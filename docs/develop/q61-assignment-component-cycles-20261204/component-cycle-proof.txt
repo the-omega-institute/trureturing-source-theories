@@ -1,0 +1,171 @@
+An effective component criterion for assignment additivity in Q6.1
+
+Use the synchronized width-L native model of §16. Every regular
+open letter M(t) has a finite matching. Fix an exact maximizing
+permutation pi(t) and a genuine preferred edge at each selected
+position. Define the simultaneous permutation lift
+
+    T(t,g)=(R(t), pi(t) composed with g),
+
+where g maps abstract transported labels to physical tracks. At
+each open base chart the selected permutation is fixed, hence
+T is a finite interval exchange on m! sheets. Its lengths belong
+to K and it projects to an irrational rotation. A finite
+rank-two component construction applies as in §12. For a
+component D and an abstract label a, let mu_a be the normalized
+length integral of M(t)_{g(a),pi(t)g(a)} on D.
+
+For each D form a directed graph on the labels. Put a->b if a
+nonempty open subchart of D permits the uncut position
+(g(a),pi(t)g(b)). Thus b=a is always available. Every arc is
+realized by a genuine edge on its chart. This graph is finite and
+exactly computable. A regular product can be evaluated starting
+in any lift preimage of its open chart and avoiding all component
+boundary orbits and their finite refinements. Its orbit stays in
+one minimal component. Products on boundary representatives are
+not needed for the all-realized-open-product claim.
+
+1. Exact decomposition over strongly connected components
+
+Any regular path traverses arcs of the graph. An endpoint
+permutation of finite product positions decomposes into directed
+cycles in its path-reachability relation. Therefore each
+permutation cycle is entirely within a label SCC. Every path
+realizing one of its entries stays within the same SCC, because
+the condensation graph has no returning cross-component path.
+
+In the coordinates of the specified lift, restrict every
+time-step label matrix to an SCC S. The maximum assignment of
+the full product is the sum over S of the maximum assignments
+of the restricted time-products; transport of the final physical
+column labels is a permutation and leaves the value unchanged.
+For the one-step restricted matrices the diagonal selected
+assignment is a maximum. Otherwise its improvement combined
+with the selected positions on the other SCCs would improve the
+global one-step maximum. Consequently all-product additivity is
+equivalent to additivity for each SCC's restricted time-products
+over each regular lifted component. Each summand's additivity
+gap is nonnegative by concatenating maximum assignments, so a
+positive gap in any restricted product is a full witness.
+
+2. Finite obstruction from incompatible means
+
+If some label SCC has labels a,b with mu_b>mu_a, let delta be
+their difference. Pick directed arc chains from a to b and back.
+For each constituent arc choose an open subinterval witnessing
+it. It occurs with a bounded waiting time uniformly along
+regular orbits of D. This follows by applying uniform ergodicity
+of the regular compact interval coding to a positive measure
+cylinder inside that subinterval, as in §12. The bound is
+effective by enumerating finite chart itineraries until every
+regular segment of the tested length meets the chosen chart.
+Refine by the component and preferred positions before that
+test. Automatic endpoints are not required to recur.
+
+Starting on a, follow selected edges while waiting for the
+successive arcs, switch to b, stay on b for N selected steps,
+then use the backward chain with the same waiting bounds.
+Write L for a computable bound on the total number of connector
+steps, and G for an absolute bound on finite step weights. The
+gain of the competing path minus the a-path over the middle
+block is at least delta*N/2, uniformly once both preferred
+averages are within delta/4 of their means. Uniform ergodicity
+gives a computable such horizon by finite interval tests and
+block concatenation. Choose N additionally with delta*N/2>2GL.
+Then the full path strictly improves the preferred a path while
+preserving the total duration and both physical endpoints. It
+is realized on a nonempty open phase interval because only
+finitely many boundaries were avoided in constructing the word.
+Combine this strictly improved product position with the other
+preferred positions of the full endpoint permutation. This
+gives d(P)>sum d(M_j).
+
+The obstruction is computable from finite data. It can also
+return an actual physical word by exact enumeration through
+N+L after finding the component and the two open chains. The
+witness begins at a specified physical track and regular
+phase. This tests the promise over realized open products.
+Comparison of its gain with the same two Alice words started
+from a prescribed zero Bob row is only accurate to a bounded
+min-plus comparison error. The middle dwell length can make
+the certified gap arbitrarily large, in particular greater
+than twice that error, and Alice connectors preserve the
+asymptotic comparison.
+
+2a. A uniform discrepancy test that also applies to equal means
+
+For fixed ordered labels a,b in one SCC, fix directed chains
+with waiting-plus-arc length bounds L_ab and L_ba. Consider any
+regular middle itinerary of length n in D, started at z. Start
+its backward extension L_ab steps before z in the two-sided
+regular coding. Complete the a-to-b chain before the middle
+and use preferred steps on b until z. After the middle, complete
+the b-to-a chain in at most L_ba steps. The competitors have
+the same first label, final label and actual elapsed time.
+Writing w_i(z) for the preferred weight of label i, their gain
+difference is bounded below by
+
+    sum_(j=0)^(n-1) [w_b(T^j z)-w_a(T^j z)] - 2G(L_ab+L_ba).
+
+If this bound is positive, there is a strict full assignment
+witness. Using the opposite orientation (and the same length sum)
+gives the necessary absolute uniform discrepancy bound
+
+    |sum_(j=0)^(n-1) [w_b(T^j z)-w_a(T^j z)]| <= 2G(L_ab+L_ba).
+
+Each prefix and suffix uses a regular orbit. For a finite open
+middle itinerary one may choose the starting phase outside the
+countable boundary set while retaining the entire middle.
+The same bound thus holds for all realized open middle words.
+Equality of means follows immediately. This bound also excludes
+unbounded discrepancies at equal means. At a fixed n it can
+be checked by finite exact interval arithmetic. No general
+decision procedure for arbitrary horizons is used here.
+
+3. A sufficient certificate confined to the SCCs
+
+For each lifted D and label SCC S, supply finite piecewise
+affine potentials F_a(t,g) on its regular states, and one
+common piecewise affine scalar c_S(t,g) for labels in S.
+For every finite entry a->b within S require
+    M(t)_{g(a),pi(t)g(b)} <= c_S(t,g)+F_b(T(t,g))-F_a(t,g).
+The diagonal positions must be equalities. Use the same
+potential on intermediate phase states and refine at all
+potential breakpoints and their pullbacks. All quantities
+may vary arbitrarily between SCCs. This is an exact finite
+check on K-affine intervals. Summing path inequalities and
+then over a restricted assignment telescopes the intermediate
+potentials. Composed diagonal paths attain the common bound
+and prove additivity on each SCC. The decomposition in 1
+proves global additivity, including when distinct SCCs have
+distinct means and one-way arcs. §16 then computes the
+original physical value and actual eventual-periodic
+attainment from the certified input.
+
+4. Equal means can coexist with additive failure
+
+Take two physical tracks, X=[0,1], alpha=sqrt(2)-1, and the two
+carry charts A=(0,1-alpha) and B=(1-alpha,1). Give the tracks
+constant open transfers
+
+    M_A = [[0,2],[-3,0]],   M_B = [[0,-3],[2,0]].
+
+Use both literal closed carry charts with their actual
+translation and clipping matrices (15.11) for each ordered
+track pair, with the appropriate reward above. Alice and Bob
+are both complete. Both letters have the identity as their
+unique maximum assignment, with d=0. On the simultaneous
+lift the selected means of both labels are zero and the
+deviation graph is strongly connected. However an open
+neighborhood of t=1/3 realizes AB. The first label goes to
+the second with weight 2 then returns with weight 2. The
+other preferred path has weight zero. Therefore d(M_A M_B)
+is at least 4 and the promised additivity fails. This
+witness uses genuine closed-guard physical edges and both
+Bob endpoints remain free in the realized game.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Q6.1.
+Weighted Synchronized Quadratic Strips §§5–6,12,16, Theory revision
+4c6c14fd96cf6a1638defeed6285804079b0922f.

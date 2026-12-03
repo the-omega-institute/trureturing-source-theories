@@ -1,0 +1,6 @@
+## 17. 赋值的分量环障碍与无匹配临界子交换：精确物理值及达到判定
+
+本节以 Theory pin `4c6c14fd96cf6a1638defeed6285804079b0922f` 的 §16 为基线，沿用同步宽度 $L$ 的原始物理模型：$K=\mathbb Q(\sqrt2)$，$X=[a,a+L]$ 包含零且对全部原始边不变，$a,L\in K$、$L>0$，$\alpha\in K\cap(0,1)\setminus\mathbb Q$。Alice 是任意有限本原有向多重图，Bob 是完全两状态图，原始收益矩阵的全部位置有限且属于 $K$，Bob 首尾自由、离线最小化。正规 uncut 分支是位移属于 $L(\alpha+\mathbb Z)$ 的平移；严格裁剪和恒定分支均按实际输出、实际增益作为 reset。闭守卫接触、两个不同物理端点及指定 Alice 起点全部保留。记正规原生 max-plus 转移为 $M(t)$，$t=(x-a)/L\pmod1$，$R(t)=\{t+\alpha\}$。以下的开字、开路径指在非空开相位域实现者，不能用人为选取的端点代表替代。
+
+[分量环证明](../q61-assignment-component-cycles-20261204/component-cycle-proof.txt)、[临界子交换证明](../q61-assignment-component-cycles-20261204/critical-subexchange-proof.txt)和[无匹配物理算例](../q61-assignment-component-cycles-20261204/no-matching-fixture.txt)给出本节的构造数据。
+

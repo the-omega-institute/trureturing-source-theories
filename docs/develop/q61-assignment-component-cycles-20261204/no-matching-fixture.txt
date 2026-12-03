@@ -1,0 +1,50 @@
+Four-track physical Q6.1 example with no matching
+
+Set X=[0,1], L=1, alpha=sqrt(2)-1, primitive Alice on four
+vertices and complete two-state Bob. Use constant regular transfer
+
+  [ 1  -inf -inf -inf ]
+  [ 0  -inf -inf -inf ]
+  [ -inf -2  0   -inf ]
+  [ -inf -inf -2 -1   ].
+
+For finite reward tau at entry i,j put both rotation lifts as
+distinct physical edges using §15 (15.11) on closed [0,1-alpha]
+and [1-alpha,1]. At every missing ordered pair put a constant
+reset edge of all four payoff entries -4, updating x'=0 with
+gain -4-x/2 on X. Hence Alice is complete and primitive. The
+word payoff minimizes over free Bob endpoints.
+
+The first two rows have only column 0 in all products. No
+product has a finite perfect matching. All four columns remain
+nonempty at every horizon: use the loops on 0,2,3 and finish
+the last step of a path from 2 with 2->1. For n>=2 there are
+paths from 2 to 0 and 2 but no paths from 0 to 2, so no power
+is additive rank one. These same paths avoid a recurrent two
+column bottleneck. From vertex 3 and zero Bob row the native
+best score to stay at 3 is -n, to reach 2 at n>=1 is -2, and
+to reach 0 at n>=3 is n-7. Indeed optimal departures from 3
+and then from 2 use the earliest times except that the stay
+on 2 rewards zero; the step 2->1 costs -2, 1->0 rewards
+zero, and the remaining n-3 steps reward one. The normalized
+native rows are infinite.
+
+Take critical subsystem C to be the whole regular track 0 and
+the chosen uncut rotation loop, of mean one. H=0 satisfies the
+global uncut inequality at mu=1. Outside C every internal
+uncut edge has weight <=0, including at finite open height.
+Use N=1 and epsilon=1 for (c). The physical value is therefore
+one and can also be read from the stage bound and from a top
+uncut route starting at zero. Any eventual period contains a
+strict physical loss at its fixed point, because full uncut
+period displacement p*alpha+z is nonzero and every reset or
+strict clip has gain strictly below one. The limiting rate
+transfers to any initial height by min-plus nonexpansiveness.
+
+Exact reproduction
+
+Use the stated 22 physical edges and both Bob states. Enumerate
+all legal Alice words of lengths one through four. For each, compare
+the min-plus recurrence from a zero row with the minima over all raw
+Bob walks with both endpoints free. Compare the first 32 tropical
+products with the matching, support and row formulas in this fixture.
