@@ -1,0 +1,27 @@
+**Physical experiment and target.** Write $\vartheta=(s,w,r)$, with $0<s<r<D$ and $0<w<1$. Choose a base point with distinct rates close to a positive coalescence center in the original complete-network chart, and a preliminary compact box with fixed positive gaps from these boundaries. Exact collision $s=r$ is excluded. The smooth chart realizes the law $w\delta_s+(1-w)\delta_r$ on the same labelled vertices. With $K_\vartheta$ its stiffness and $M=\operatorname{diag}(m_v)$ fixed, replace each edge by a unit interval of conductivity $c_e(\vartheta)$, add the unit loop of conductivity
+$$
+\ell_v(\vartheta)=\frac{Dm_v-(K_\vartheta)_{vv}}2>0,
+$$
+and put density $2c_e/D$ on an edge, with $\ell_v$ in place of $c_e$ on a loop. Fix $D$ sufficiently large once and for all. The operator on open intervals is $-(D/2)\partial_x^2$, with continuity and conductivity-weighted Kirchhoff balance. These graphs have common metric geometry and capacity $M_{\rm tot}=\sum_v m_v$. Compactness inside the positive chart gives the claimed coefficient bounds.
+
+The actual collocated vertex-current-to-vertex-temperature impulse is
+$$
+H_\vartheta^D(t)=B_{\rm port}^{\ast}\Phi_t^D(S_\vartheta)B_{\rm port}
+ =H_{\rm fixed}^D(t)+C f_\vartheta(t),
+\qquad
+f_\vartheta(t)=w\Phi_t^D(s)+(1-w)\Phi_t^D(r), \tag{56.2}
+$$
+where $S_\vartheta=M^{-1/2}K_\vartheta M^{-1/2}$, $B_{\rm port}=M^{-1/2}J_B$, and $C$ is a fixed nonzero positive-semidefinite rank-one matrix. In particular, full exact matrix data are equivalent to the scalar replies $f_\vartheta(t)$ after known subtraction. The multiplier is the full image sum
+$$
+\Phi_t^D(\lambda)=\sum_{k\in\mathbb Z}
+ \exp\!\left[-\frac{Dt}{2}(\theta(\lambda)+2\pi k)^2\right],
+\qquad \theta(\lambda)=\arccos(1-\lambda/D).
+$$
+No image modes are discarded and this is not the finite-network exponential impulse. The centered static correction from §50 is $\mathbf1\mathbf1^\ast/(6DM_{\rm tot})$. Since $f$ is balanced, it vanishes in the quadratic form, giving exactly
+$$
+Q_\vartheta=f^\ast R_{c,\vartheta}^D(0)f
+ =Q_{\rm fixed}+\kappa_f\left(\frac ws+\frac{1-w}{r}\right),
+\qquad \kappa_f>0. \tag{56.3}
+$$
+Thus the proof concerns the original static dipole, not a spectral surrogate.
+

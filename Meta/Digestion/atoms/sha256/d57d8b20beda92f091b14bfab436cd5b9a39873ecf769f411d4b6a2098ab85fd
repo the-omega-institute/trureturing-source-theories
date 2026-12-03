@@ -1,0 +1,15 @@
+**定理 56.1 (Policy-uniform positive Bayes absolute-risk floor, $q=2$).** In the positive rank-one Kirchhoff core chart of §§51–53, take two varying atoms and the original prescribed nonzero balanced port dipole $f$. There exist one sufficiently large finite $D$, one compact three-dimensional chart cube $B$ strictly inside the positive coefficient region, its uniform chart prior $\pi$, and a constant $c_B>0$, such that
+$$
+\inf_{\mathcal P,\,\widehat Q}
+\mathbb E_{\vartheta\sim\pi,\,U}
+ \bigl|\widehat Q(\mathcal T_{\mathcal P},U)-Q_\vartheta\bigr|
+\ge c_B>0. \tag{56.1}
+$$
+Here $U$ is independent private randomness; $\mathcal P$ ranges over all Borel causal procedures making at most two full physical heat-matrix queries, each at an arbitrary finite positive age; and $\widehat Q$ is any Borel estimator. Each age and the stopping decision may depend on $U$ and all earlier measured replies. There is no common upper age bound, lower positive age bound, minimum spacing, or bound on age ratios. The same $D,B,\pi,c_B$ work for every such policy. Geometry, masses and total heat capacity are common, and all conductivities and heat-capacity densities have uniform positive lower and finite upper bounds on $B$. The prior is absolutely continuous in the physical chart coordinates, not a full-dimensional prior on independently variable edge coefficients.
+
+The target $Q_\vartheta$ is the actual centered static dissipation of $f$. The data in (56.1) are exact physical impulses. The bound also holds for independent additive observation noise whose law is independent of the unknown coefficients and which an exact-query procedure can generate using additional independent randomness. Known common additive references may be subtracted, or retained as known terms, without changing the assertion. No unknown additive field or noise-dependent transport coefficients are introduced.
+
+The ports here are the original accessible **core vertices**, possibly of higher degree. This theorem does not assert the same unrestricted-age result for degree-one lead tips, smooth Euclidean domains, terminal-control effort, or $q>2$.
+
+*Proof.* We retain the fixed-coefficient physical construction and identify the additional infinite-age boundary explicitly.
+

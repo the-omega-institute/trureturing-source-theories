@@ -1,0 +1,181 @@
+Unrestricted-age fixed-coefficient causal risk for two Kirchhoff atoms
+
+Theorem. In the fixed positive rank-one port chart of Passive Metric
+Graph Diffusion §53 take q=2. Fix one sufficiently large finite D
+as in the original Kirchhoff construction, common geometry and
+capacity, and the original prescribed nonzero balanced dipole.
+There is one compact coefficient box strictly inside the positive
+chart, one absolutely continuous prior on it that is independent
+of policy and private seed, and a positive Bayes absolute-error
+floor for every Borel causal procedure with at most two heat
+queries at arbitrary finite positive ages. Exact observations and
+independent additive noise are allowed. The reference time stamps
+are unrestricted, and neither the box nor D depends on them.
+
+Physical reduction. The actual full temperature matrix is a known
+matrix function plus a fixed positive rank-one nonzero matrix
+times f(t)=w Phi_t(s)+(1-w) Phi_t(r). Keep the original Kirchhoff
+multipliers Phi_t(lambda) and D, and choose a base point
+0<s0<r0<D with strictly positive coalescent conductances.
+Work in a small compact physical box with uniform
+0<s<r<D and 0<w<1 and fixed positive gaps. The actual target
+is Q_fixed+kappa_f (w/s+(1-w)/r), kappa_f>0. All changes
+to the observations below are invertible on each frozen
+design. A known additive reference can be removed beforehand.
+
+1. Uniform image estimates and two late ages
+
+Put alpha(lambda)=D*arccos(1-lambda/D)^2/2. On the box
+alpha' is positive, and alpha(r)-alpha(s) is bounded below.
+The first image and uniform exponential gaps of all other
+images imply for sufficiently large t
+    log f(t)=log w - t*alpha(s) + e_t(s,w,r),
+where e_t and its parameter derivatives through order 2,
+together with their first t derivatives, are <=C exp(-c*t)
+in absolute value. This follows by factoring the principal
+slow exponential, differentiating the normally convergent
+image series and absorbing bounded powers of t by reducing c.
+The coefficients and their derivatives in the prefactor
+(1-w)/w are uniformly bounded.
+
+For ordered distinct ages t1<t2 define
+    A=(log f(t1)-log f(t2))/(t2-t1),
+    B=log f(t1)+t1*A.
+For t1 tending to infinity, the divided-difference mean-value
+bound gives (A,B) -> (alpha(s), log w) in C^2 uniformly over
+every t2>t1, including arbitrary near-coincident ages or ratios.
+Indeed the error in A is at most sup_(t>=t1)|partial_t e_t|
+and the error in B is at most |e_t1|+t1 times that supremum,
+also after parameter differentiation.
+
+Use pivot (s,w), leaving r as the fibre coordinate. The limit
+pivot Jacobian is invertible. Along a limiting fibre, s,w
+are fixed and the actual DC target has derivative
+-kappa_f*(1-w)/r^2 bounded away from zero. Thus for all
+sufficiently late pairs the normalized observation map has a
+uniform pivot inverse near the center and uniform nontrivial
+DC oscillation on fixed-length fibre segments.
+
+2. One bounded age and one late age
+
+Fix a cutoff H0 large enough for step 1. If t1<=H0 and
+t2->infinity, transform the late reply to -log f(t2)/t2.
+It tends to alpha(s) in C^2 uniformly on the physical box.
+Use the early reply with the known-mass subtraction and
+normalization h_t of §55: for z=exp(-1/(2Dt)), remove the
+constant and divide the Chebyshev series by z, with the
+known positive scalar factor removed first. This is an
+invertible affine change of the early reply. The scalar
+function h_t(lambda) extends, with derivatives, to t=0
+as T_1(1-lambda/D). For t>0 it is strictly decreasing in
+lambda on the box, by the two-column heat/minimal-mode
+determinant of §51 (or strict decrease of the Neumann
+heat column). At t=0 the slope is -1/D. It is analytic
+as a function of lambda near [0,D) for each t>0 by
+(4.3) and normal convergence in complex lambda
+neighborhoods, and also at t=0 by the explicit limit.
+The family is compact in C^2 on the chosen spectral
+compact interval including a neighborhood of zero.
+
+The limit observation map at a fixed early age is
+    (alpha(s), m_t),  m_t=w h_t(s)+(1-w)h_t(r).
+Use pivot (s,w), leaving r free. Its determinant is
+alpha'(s)*(h_t(s)-h_t(r)), uniformly positive for
+t in [0,H0] and the fixed positive box. Along a frozen
+limiting fibre, s is fixed, and
+    1-w=(h_t(s)-m_t)/(h_t(s)-h_t(r)).
+Since w is interior and s<r, the numerator is
+nonzero. The static part is
+    1/s + (h_t(s)-m_t)*(1/r-1/s)/(h_t(s)-h_t(r)).
+If constant as r varies on any nonempty interval, h_t(r)
+would have to be affine in 1/r there. Real analyticity then
+extends that affine formula to all 0<r<D. Boundedness at
+zero forces its 1/r coefficient to vanish, contrary to
+strict decrease. The same reasoning applies to t=0.
+Hence the true DC target is nonconstant on every such
+limiting fibre segment, including limiting early age zero.
+Uniform inverse and segment length on a sufficiently
+small fixed box, and compactness of early age and central
+fibre hit point, yield uniform positive integral oscillation.
+The actual mixed-age maps converge to this compact family
+as t2->infinity, so the same constants (with slack) work
+for all t2>=H1, for a finite H1>=H0.
+
+3. Bounded pairs, a common box, and causal policies
+
+Pairs t2<=H1, including duplicated limits and ages
+approaching zero, use the normalized map of §55 and its
+uniform pivot inverse, segment length and nonconstant DC
+fibre proof. That proof uses another pivot, typically
+(w,r), leaving s free. Choose a single sufficiently small
+physical box around the same base satisfying all three
+compact-family bounds. For each design use its designated
+pivot. On that common box normalized maps are injective
+in the designated pivot at fixed free variable, because
+their pivot derivatives are uniformly close to the
+appropriate invertible central derivative. They admit
+fixed-length fibre segments about any hit in the inner
+half-box by the uniform contraction argument. The
+absolute pivot determinant on the box lies between positive
+finite constants after normalization. Uniform positive
+integrated DC oscillation holds on these segments in all
+three regimes: compactness and analytic nonconstancy
+in the bounded and mixed regimes, and the explicit
+nonzero derivative in the late regime.
+
+For precision, first obtain uniform late and mixed pivot
+invertibility on a preliminary box. Compactify mixed designs
+by (t1,1/t2) in [0,H0] x [0,1/H1]. Their normalized maps
+extend continuously in C^2. At finite positive ages the
+static restriction is analytically nonconstant by §51.3.
+At t1=0 with finite t2 the early row is the first cosine,
+covered by the mixed limiting system of §55. At 1/t2=0
+use the displayed analytic ratio argument, including t1=0.
+For bounded designs, use §55's analogous compact family.
+Late-late maps approach the explicit limiting pivot map
+uniformly and have a uniform nonzero free derivative.
+Choose the final common cube only after these invertibility
+checks. On that cube recompute the common segment length
+and positive minimum integrated oscillation. This avoids
+assuming that constants from the preliminary box survive
+an arbitrary shrinking. Prior absolute continuity is in the
+three physical chart coordinates.
+
+The prior is uniform in physical chart coordinates (s,w,r)
+on this common full box. For any fixed seed, freeze each
+actual distinct age list at its observed transcript. The
+coarea/conditional change of variables of §53 gives density
+proportional to the reciprocal absolute pivot determinant
+along the fibre in its designated free variable. The
+normalization maps are locally differentiable and invertible
+as functions of the scalar replies for fixed ages. For the
+two logarithms the extra determinant is
+1/((t2-t1)*f(t1)*f(t2)), and analogous factors occur in the
+mixed case. These factors are constant on a frozen fibre,
+so cancel in the conditional law. Chronological adaptive
+selection is handled by the same sequential coarea as §53;
+sorting for analysis merely permutes the frozen rows.
+The conditioning statement also follows by first
+disintegrating along the first reply and treating the
+second chosen age as fixed on that slice.
+
+Each fibre meeting the inner box then has a conditional
+positive absolute-error floor, uniform in the design and
+fibre. In fact its free coordinate has total admissible
+length at most the full side length of the prior box,
+and on the fixed-length segment the normalized conditional
+density has an explicit positive lower bound from the
+two determinant bounds. Use the triangle inequality
+against the double integral of the static oscillation.
+Average over fibres meeting the inner box, which have
+probability at least its fixed positive prior mass,
+and finally over the independent seed. Repeat queries
+carry no new data, and shorter runs may be padded with an
+unused distinct finite age before analyzing the original
+estimator. A noisy policy can be simulated by an exact
+policy which adds the independent noise as private randomness.
+
+This uses the actual metric graph with original accessible
+temperature ports and the same balanced DC observable.
+It connects all positive ages for q=2. It makes no
+claim about q>2 or smooth-domain diffusion.

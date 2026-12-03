@@ -1,0 +1,16 @@
+**Why the old linear pivot does not suffice.** Put $\alpha(\lambda)=D\theta(\lambda)^2/2$. For the replies at $t,2t$ let $F_t=(f_\vartheta(t),f_\vartheta(2t))$ and $A_t=\partial_{(w,r)}F_t(\vartheta_0)$. Set $a=\alpha(s_0)<b=\alpha(r_0)$. The image expansion gives
+$$
+\det A_t\sim(1-w_0)\alpha'(r_0)t\,e^{-(2a+b)t}>0.
+$$
+Nevertheless, for the canonical normalization $\overline F_t=A_t^{-1}(F_t-F_t(\vartheta_0))$, every sufficiently small fixed $\varepsilon>0$ gives
+$$
+[\partial_w\overline F_t(s_0-\varepsilon,w_0,r_0)]_1
+ \sim e^{2[\alpha(s_0)-\alpha(s_0-\varepsilon)]t}\longrightarrow\infty. \tag{56.4}
+$$
+Indeed the numerator in Cramer's rule has leading exponential $e^{-(2\alpha(s_0-\varepsilon)+b)t}$. Even at the base,
+$$
+[\partial_s\overline F_t(\vartheta_0)]_2
+\sim-\frac{w_0\alpha'(s_0)}{(1-w_0)\alpha'(r_0)}e^{(b-a)t}.
+$$
+There is no bounded $C^1$ family on a fixed neighborhood under this normalization. An invertible linear recombination $L_t$ cannot repair it, since $(L_tA_t)^{-1}L_t(F_t-F_t(\vartheta_0))=\overline F_t$. This obstructs extending §55 unchanged; it does not refute (56.1).
+

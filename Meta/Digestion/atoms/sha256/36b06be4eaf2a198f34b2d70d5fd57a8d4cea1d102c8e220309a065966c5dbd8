@@ -1,0 +1,148 @@
+**定理 56.1 (Policy-uniform positive Bayes absolute-risk floor, $q=2$).** In the positive rank-one Kirchhoff core chart of §§51–53, take two varying atoms and the original prescribed nonzero balanced port dipole $f$. There exist one sufficiently large finite $D$, one compact three-dimensional chart cube $B$ strictly inside the positive coefficient region, its uniform chart prior $\pi$, and a constant $c_B>0$, such that
+$$
+\inf_{\mathcal P,\,\widehat Q}
+\mathbb E_{\vartheta\sim\pi,\,U}
+ \bigl|\widehat Q(\mathcal T_{\mathcal P},U)-Q_\vartheta\bigr|
+\ge c_B>0. \tag{56.1}
+$$
+Here $U$ is independent private randomness; $\mathcal P$ ranges over all Borel causal procedures making at most two full physical heat-matrix queries, each at an arbitrary finite positive age; and $\widehat Q$ is any Borel estimator. Each age and the stopping decision may depend on $U$ and all earlier measured replies. There is no common upper age bound, lower positive age bound, minimum spacing, or bound on age ratios. The same $D,B,\pi,c_B$ work for every such policy. Geometry, masses and total heat capacity are common, and all conductivities and heat-capacity densities have uniform positive lower and finite upper bounds on $B$. The prior is absolutely continuous in the physical chart coordinates, not a full-dimensional prior on independently variable edge coefficients.
+
+The target $Q_\vartheta$ is the actual centered static dissipation of $f$. The data in (56.1) are exact physical impulses. The bound also holds for independent additive observation noise whose law is independent of the unknown coefficients and which an exact-query procedure can generate using additional independent randomness. Known common additive references may be subtracted, or retained as known terms, without changing the assertion. No unknown additive field or noise-dependent transport coefficients are introduced.
+
+The ports here are the original accessible **core vertices**, possibly of higher degree. This theorem does not assert the same unrestricted-age result for degree-one lead tips, smooth Euclidean domains, terminal-control effort, or $q>2$.
+
+*Proof.* We retain the fixed-coefficient physical construction and identify the additional infinite-age boundary explicitly.
+
+**Physical experiment and target.** Write $\vartheta=(s,w,r)$, with $0<s<r<D$ and $0<w<1$. Choose a base point with distinct rates close to a positive coalescence center in the original complete-network chart, and a preliminary compact box with fixed positive gaps from these boundaries. Exact collision $s=r$ is excluded. The smooth chart realizes the law $w\delta_s+(1-w)\delta_r$ on the same labelled vertices. With $K_\vartheta$ its stiffness and $M=\operatorname{diag}(m_v)$ fixed, replace each edge by a unit interval of conductivity $c_e(\vartheta)$, add the unit loop of conductivity
+$$
+\ell_v(\vartheta)=\frac{Dm_v-(K_\vartheta)_{vv}}2>0,
+$$
+and put density $2c_e/D$ on an edge, with $\ell_v$ in place of $c_e$ on a loop. Fix $D$ sufficiently large once and for all. The operator on open intervals is $-(D/2)\partial_x^2$, with continuity and conductivity-weighted Kirchhoff balance. These graphs have common metric geometry and capacity $M_{\rm tot}=\sum_v m_v$. Compactness inside the positive chart gives the claimed coefficient bounds.
+
+The actual collocated vertex-current-to-vertex-temperature impulse is
+$$
+H_\vartheta^D(t)=B_{\rm port}^{\ast}\Phi_t^D(S_\vartheta)B_{\rm port}
+ =H_{\rm fixed}^D(t)+C f_\vartheta(t),
+\qquad
+f_\vartheta(t)=w\Phi_t^D(s)+(1-w)\Phi_t^D(r), \tag{56.2}
+$$
+where $S_\vartheta=M^{-1/2}K_\vartheta M^{-1/2}$, $B_{\rm port}=M^{-1/2}J_B$, and $C$ is a fixed nonzero positive-semidefinite rank-one matrix. In particular, full exact matrix data are equivalent to the scalar replies $f_\vartheta(t)$ after known subtraction. The multiplier is the full image sum
+$$
+\Phi_t^D(\lambda)=\sum_{k\in\mathbb Z}
+ \exp\!\left[-\frac{Dt}{2}(\theta(\lambda)+2\pi k)^2\right],
+\qquad \theta(\lambda)=\arccos(1-\lambda/D).
+$$
+No image modes are discarded and this is not the finite-network exponential impulse. The centered static correction from §50 is $\mathbf1\mathbf1^\ast/(6DM_{\rm tot})$. Since $f$ is balanced, it vanishes in the quadratic form, giving exactly
+$$
+Q_\vartheta=f^\ast R_{c,\vartheta}^D(0)f
+ =Q_{\rm fixed}+\kappa_f\left(\frac ws+\frac{1-w}{r}\right),
+\qquad \kappa_f>0. \tag{56.3}
+$$
+Thus the proof concerns the original static dipole, not a spectral surrogate.
+
+**Why the old linear pivot does not suffice.** Put $\alpha(\lambda)=D\theta(\lambda)^2/2$. For the replies at $t,2t$ let $F_t=(f_\vartheta(t),f_\vartheta(2t))$ and $A_t=\partial_{(w,r)}F_t(\vartheta_0)$. Set $a=\alpha(s_0)<b=\alpha(r_0)$. The image expansion gives
+$$
+\det A_t\sim(1-w_0)\alpha'(r_0)t\,e^{-(2a+b)t}>0.
+$$
+Nevertheless, for the canonical normalization $\overline F_t=A_t^{-1}(F_t-F_t(\vartheta_0))$, every sufficiently small fixed $\varepsilon>0$ gives
+$$
+[\partial_w\overline F_t(s_0-\varepsilon,w_0,r_0)]_1
+ \sim e^{2[\alpha(s_0)-\alpha(s_0-\varepsilon)]t}\longrightarrow\infty. \tag{56.4}
+$$
+Indeed the numerator in Cramer's rule has leading exponential $e^{-(2\alpha(s_0-\varepsilon)+b)t}$. Even at the base,
+$$
+[\partial_s\overline F_t(\vartheta_0)]_2
+\sim-\frac{w_0\alpha'(s_0)}{(1-w_0)\alpha'(r_0)}e^{(b-a)t}.
+$$
+There is no bounded $C^1$ family on a fixed neighborhood under this normalization. An invertible linear recombination $L_t$ cannot repair it, since $(L_tA_t)^{-1}L_t(F_t-F_t(\vartheta_0))=\overline F_t$. This obstructs extending §55 unchanged; it does not refute (56.1).
+
+**Two late ages: logarithmic slope and intercept.** On the preliminary box, $\alpha'>0$ and $\alpha(r)-\alpha(s)$ has a positive lower bound. Factoring the principal slow image yields
+$$
+\log f_\vartheta(t)=\log w-t\alpha(s)+e_t(\vartheta),
+\qquad
+\|e_t\|_{C^2}+\|\partial_t e_t\|_{C^2}\le Ce^{-ct} \tag{56.5}
+$$
+for all sufficiently large $t$. Every other image has a uniform positive exponent gap; the gaps grow quadratically in the image index. Normal convergence permits two chart derivatives and one time derivative. Their polynomial factors are absorbed by reducing $c>0$.
+
+For any ordered distinct ages $t_1<t_2$, define
+$$
+A=\frac{\log f_\vartheta(t_1)-\log f_\vartheta(t_2)}{t_2-t_1},
+\qquad B=\log f_\vartheta(t_1)+t_1A.
+$$
+The fundamental theorem of calculus applied also after each chart derivative gives
+$$
+\|A-\alpha(s)\|_{C^2}\le Ce^{-ct_1},\qquad
+\|B-\log w\|_{C^2}\le C(1+t_1)e^{-ct_1}. \tag{56.6}
+$$
+These bounds are uniform over **every** $t_2>t_1$, including arbitrarily close pairs and unbounded spacings or ratios. Use pivot $(s,w)$, with $r$ free. The limiting pivot matrix is $\operatorname{diag}(\alpha'(s),1/w)$, uniformly invertible. Along its fibres,
+$$
+\frac{dQ}{dr}=-\kappa_f\frac{1-w}{r^2},
+$$
+whose absolute value is uniformly positive. Consequently, for all $t_1\ge H_0$ with a sufficiently large finite $H_0$, the normalized maps have uniform pivot inverses and a uniform nonzero target derivative along their fibres.
+
+**One bounded age and one late age.** For $0<t_1\le H_0$, use Gaussian periodization, remove the known mass constant and positive scalar row factor, and divide the remaining early row by $z=e^{-1/(2Dt_1)}$. Its test is
+$$
+h_z(\lambda)=\sum_{n\ge1}z^{n^2-1}T_n(1-\lambda/D),
+\qquad h_0(\lambda)=1-\lambda/D.
+$$
+This is an invertible affine change of the early scalar reply at each positive age. The early family extends continuously in $C^2$ to $t_1=0$, with $h_z-h_0=O(z^3)$. Gaussian decay dominates the spectral derivatives of the Chebyshev polynomials. Each test is analytic in $\lambda$ on a neighborhood of the spectral interval, bounded at $\lambda=0$, and strictly decreasing: for positive ages this follows from §51.1 with the stationary row, and at zero from slope $-1/D$. No analyticity in physical time at zero is asserted.
+
+Normalize the late reply by $-\log f_\vartheta(t_2)/t_2$. Its $C^2$ limit is $\alpha(s)$, with error $O(1/t_2)$ by (56.5). The limiting pair is
+$$
+(\alpha(s),m_t),\qquad m_t=w h_t(s)+(1-w)h_t(r),\quad 0\le t\le H_0.
+$$
+Its $(s,w)$ pivot determinant is $\alpha'(s)[h_t(s)-h_t(r)]$, uniformly positive. On a frozen fibre, $s$ and $N=h_t(s)-m_t>0$ are fixed, and
+$$
+\frac{Q-Q_{\rm fixed}}{\kappa_f}
+=\frac1s+N\frac{1/r-1/s}{h_t(s)-h_t(r)}. \tag{56.7}
+$$
+If constant on a nonempty interval, the quotient would be a nonzero constant, forcing $h_t(r)=a+b/r$ with $b\ne0$. Spectral analyticity extends the identity throughout $0<r<D$, contradicting boundedness at zero. This also proves nonconstancy at $t=0$.
+
+Choose a finite $H_1>H_0$ large enough for uniform mixed pivot invertibility on a preliminary box. Compactify the mixed designs by
+$$
+(t_1,1/t_2)\in[0,H_0]\times[0,1/H_1].
+$$
+The normalized maps extend continuously in $C^2$ to this compact rectangle. At $1/t_2=0$, (56.7) proves nonconstancy. At finite positive ages it is §51.3; at $t_1=0$ and finite $t_2$ it is §55's mixed first-cosine/finite-age limiting system. These cover every boundary of this compact family.
+
+**Final common box and oscillation.** The three regimes cover all ordered distinct pairs: $t_1\ge H_0$; $t_1\le H_0,t_2\ge H_1$; and $t_2\le H_1$. For bounded pairs use §55's compact family, including collisions and zero-age clusters, with its designated pivot $(w,r)$ and free coordinate $s$. For mixed and late pairs use $(s,w)$ and free coordinate $r$.
+
+First establish the preliminary late and mixed inverse bounds as above and the bounded-family inverse bounds from §55. Then choose a **single final cube** $B$ about the same base, small enough that every designated pivot derivative stays uniformly close to its invertible central block. For each fixed free coordinate this ensures pivot injectivity on $B$, not merely local nonsingularity. A uniform contraction argument supplies a common $\delta>0$ and fibre segments $X(h)$, $|h|\le\delta$, lying in $B$ about every hit in its closed concentric half-sized cube $B_{1/2}$. For suitable constants,
+$$
+0<a_-\le|\det\partial_pG|\le a_+<\infty \tag{56.8}
+$$
+for every designated normalized map $G$ and pivot $p$ on $B$.
+
+On this final cube, choose the common segment length and recompute
+$$
+\Omega=\inf\int_{-\delta}^{\delta}\!\int_{-\delta}^{\delta}
+ |Q(X(h))-Q(X(k))|\,dh\,dk>0. \tag{56.9}
+$$
+For bounded and mixed designs the segments depend continuously on the compactified design and closed inner hit point. Every integral is positive by analytic nonconstancy, so its minimum is positive. Late pairs have the direct uniform derivative bound from (56.6), which gives a positive bound of the same form. Take the minimum over the regimes. In particular, oscillation constants from preliminary boxes are not carried through arbitrary shrinking. This final-box recomputation is essential.
+
+**Sequential conditioning for arbitrary Borel policies.** Give $B$ its uniform prior and fix the independent seed. The first age is fixed; condition on its raw reply before fixing the second chosen age. That age is constant on this first-reply slice. Sequential coarea for these two smooth frozen observations yields, on almost every final fibre, density proportional to
+$$
+\frac1{|\det\partial_p F|}\,du,
+$$
+where $u$ is its designated free coordinate and $F$ is the frozen raw pair. Equivalently, the coarea density is $d\mathcal H^1/\sqrt{\det(DF\,DF^\ast)}$ before this parameterization. Only observations with fixed ages are differentiated. No derivative of a Borel policy, or smoothness of the complete adaptive transcript map, is used. Causality ensures that equal frozen replies give the same selected ages and stopping decisions, so there is no further parameter-dependent restriction inside that fibre. Sorting the ages for analysis only permutes the frozen rows.
+
+The observation normalizations preserve this conditional formula. For the late pair the absolute reply-change determinant is
+$$
+\left|\det\frac{\partial(A,B)}{\partial(f(t_1),f(t_2))}\right|
+ =\frac1{(t_2-t_1)f(t_1)f(t_2)}.
+$$
+It is positive and constant on each frozen fibre, hence cancels in its normalized conditional density. The mixed logarithm and early affine calibrations have the same property, as do §55's linear transformations. Thus (56.8) may be used in the posterior calculation even though the experiment uses actual raw matrix replies.
+
+Let $L$ be the side length of $B$. Pivot injectivity bounds the total admissible free-coordinate length by $L$. The conditional density is therefore at least $a_-/(La_+)$ wherever the fibre lies in $B$. Every fibre meeting $B_{1/2}$ contains the segment in (56.9). For any estimate $a$, the triangle inequality gives
+$$
+\int_{-\delta}^{\delta}|Q(X(h))-a|\,dh\ge\frac{\Omega}{4\delta}.
+$$
+Its conditional absolute risk is at least $a_-\Omega/(4La_+\delta)$. The probability that the reached fibre meets $B_{1/2}$ is at least $\pi(B_{1/2})=1/8$. Averaging and then integrating the independent seed proves (56.1), for example with
+$$
+c_B=\frac{a_-\Omega}{32La_+\delta}>0.
+$$
+This is an existential constant; no numerical value is claimed.
+
+Repeated exact queries add no information. Runs with fewer distinct ages can be measurably padded to two using unused ages from a fixed countable positive list, while retaining the original estimator and stopping transcript. Finally, an exact-query policy can generate independent additive noise internally and execute the noisy policy on the simulated replies. Its risk is identical to the noisy experiment, so the same bound follows. Known additive references and known row calibrations can likewise be incorporated into the causal rules. $\square$
+
+The theorem closes the infinite-age boundary for $q=2$, extending §55's bounded-window floor. It is stronger than atomless conditional targets or zero probability of exact recovery in §53: neither alone supplies a positive infimum of absolute risk over policies. The two-atom proof uses the late limit $(\alpha(s),\log w)$ and the explicit mixed-fibre formula (56.7); it does not resolve the higher-atom late-age hierarchy. The [unrestricted-age two-atom proof](../kirchhoff-two-atom-unrestricted-ages-20261204/proof.txt) supplies the companion argument. This is an ordinary analytic proof, not a Lean/kernel certification.
+

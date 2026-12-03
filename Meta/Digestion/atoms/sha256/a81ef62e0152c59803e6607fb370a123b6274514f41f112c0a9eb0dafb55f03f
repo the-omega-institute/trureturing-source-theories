@@ -1,0 +1,15 @@
+**Final common box and oscillation.** The three regimes cover all ordered distinct pairs: $t_1\ge H_0$; $t_1\le H_0,t_2\ge H_1$; and $t_2\le H_1$. For bounded pairs use §55's compact family, including collisions and zero-age clusters, with its designated pivot $(w,r)$ and free coordinate $s$. For mixed and late pairs use $(s,w)$ and free coordinate $r$.
+
+First establish the preliminary late and mixed inverse bounds as above and the bounded-family inverse bounds from §55. Then choose a **single final cube** $B$ about the same base, small enough that every designated pivot derivative stays uniformly close to its invertible central block. For each fixed free coordinate this ensures pivot injectivity on $B$, not merely local nonsingularity. A uniform contraction argument supplies a common $\delta>0$ and fibre segments $X(h)$, $|h|\le\delta$, lying in $B$ about every hit in its closed concentric half-sized cube $B_{1/2}$. For suitable constants,
+$$
+0<a_-\le|\det\partial_pG|\le a_+<\infty \tag{56.8}
+$$
+for every designated normalized map $G$ and pivot $p$ on $B$.
+
+On this final cube, choose the common segment length and recompute
+$$
+\Omega=\inf\int_{-\delta}^{\delta}\!\int_{-\delta}^{\delta}
+ |Q(X(h))-Q(X(k))|\,dh\,dk>0. \tag{56.9}
+$$
+For bounded and mixed designs the segments depend continuously on the compactified design and closed inner hit point. Every integral is positive by analytic nonconstancy, so its minimum is positive. Late pairs have the direct uniform derivative bound from (56.6), which gives a positive bound of the same form. Take the minimum over the regimes. In particular, oscillation constants from preliminary boxes are not carried through arbitrary shrinking. This final-box recomputation is essential.
+
