@@ -1,14 +1,13 @@
 """Exact small replay: guard-closure saturation and a nonhalting period.
 
 Uses Fraction pairs a+b*sqrt(2). No floats, repository writes, or builds.
-The universal statements are proved in proof.txt; these are finite checks.
+Theory section 60 proves the universal closure statement.
 """
 from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import total_ordering
 from itertools import product
 import json
-from pathlib import Path
 
 
 @total_ordering
@@ -219,6 +218,19 @@ for k in (0, 1, 2, 7):
                            "two_repetitions_exact": True,
                            "arbitrary_finite_start_bound_checked": True})
 
+# Each branch has two effective cases: no check or at least one check.
+states = {ZERO}
+maximum_states = 1
+for edge in edges:
+    matrix = shift(edge["m"], K(F(1, 10))) if edge is edges[-1] else edge["m"]
+    states = {
+        successor
+        for state in states
+        for successor in (update(state, matrix), update(update(state, edge["c"]), matrix))
+    }
+    maximum_states = max(maximum_states, len(states))
+assert states == {reference}
+
 # Independent complete offline enumeration for two physical matrices.
 short = [edges[4]["c"], edges[4]["m"]]
 dp = min(update(update(ZERO, short[0]), short[1]))
@@ -226,7 +238,7 @@ walk_costs = [sum((short[t][p[t]][p[t+1]] for t in range(2)), Z)
               for p in product(range(3), repeat=3)]
 assert dp == min(walk_costs)
 
-# A singleton guard's complete, weak equality verifier is paid only once.
+# The residual verifier stabilizes after its second application.
 q = (Z, K(2), K(2))
 c = ((Z, K(2), K(2)), (K(-2), Z, O), (K(-2), O, Z))
 u = score(q[1:])
@@ -246,10 +258,11 @@ result = {"arithmetic": "exact Fraction pairs in Q(sqrt(2)); no floats",
           "base_branch_count": 28, "corrections_used_only_to_choose_edges": snaps,
           "actual_nonzero_verifier_debits_for_one_check_per_branch": debits,
           "closure_equalities_checked": closure_checks,
+          "mixed_verifier_counts": True,
+          "maximum_exact_prefix_states": maximum_states,
           "periods": period_results,
           "offline_vertex_walks_enumerated": len(walk_costs),
           "short_offline_payoff": dp.serial(),
           "singleton_repeated_verifier_checks": 19,
           "all_assertions_passed": True}
-Path(__file__).with_name("replay-results.json").write_text(json.dumps(result, indent=2)+"\n")
 print(json.dumps(result, indent=2))
