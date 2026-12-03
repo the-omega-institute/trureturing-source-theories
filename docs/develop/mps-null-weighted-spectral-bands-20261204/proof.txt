@@ -1,0 +1,229 @@
+**Result.** A null-weighted row-sum majorant gives a finite spectral-band bound uniform over every alternative prior, including \(T\)-dependent priors. Its asymptotic form yields an explicit coherent known-null rate. It does **not** establish the sharp \(B_\theta^M\) rate.
+
+Use the actual preparation at Theory `fbe8e3180398abad66dc8991b2a445a6445327d5`, §§22–24 and 31, and the known-null Gram reduction in the supplied `proof.txt`. Fix \(M\in\mathcal M_0\), put \(n=\lfloor\theta T\rfloor\), \(\ell=T-n\), and retain every singleton type and endpoint mass.
+
+For a sector \((k,z)\), write
+\[
+A=\alpha|u\rangle\langle u|,\qquad
+B=\int q_k(N)|v_N\rangle\langle v_N|\,d\pi(N),
+\]
+where
+\[
+\alpha=q_k(M)w_M,\qquad u=v_M/\sqrt{w_M}.
+\]
+Coordinates below are the original legal paths with endpoint \(z\). All coordinates of \(u\) are strictly positive.
+
+Define
+\[
+d_x=\frac{(Bu)_x}{u_x},\qquad D=\operatorname{diag}(d_x).
+\]
+
+**Finite bound.** For every prior \(\pi\), every \(\lambda,\eta>0\),
+\[
+\boxed{\quad
+\alpha\bigl\|\mathbf1_{[\lambda,\infty)}(B/\alpha)u\bigr\|^2
+\le
+\left(1+\frac{\eta}{\lambda}\right)
+\sum_x\alpha u_x^2\frac{d_x}{\eta\alpha+d_x}.
+\quad}                                                    \tag{1}
+\]
+The harmonic Gram quantity satisfies
+\[
+\boxed{\quad
+K_{kz}
+=\alpha\langle u,B(\alpha I+B)^{-1}u\rangle
+\le
+\sum_x\alpha u_x^2\frac{d_x}{\alpha+d_x}.
+\quad}                                                    \tag{2}
+\]
+
+To prove this, use entrywise nonnegativity of the actual \(B\). For every complex vector \(f\),
+\[
+\langle f,(D-B)f\rangle
+=\frac12\sum_{x,y}B_{xy}u_xu_y
+ \left|\frac{f_x}{u_x}-\frac{f_y}{u_y}\right|^2\ge0.
+\]
+Thus \(B\le D\). Since \(X\mapsto X(cI+X)^{-1}\) is operator monotone,
+\[
+B(\eta\alpha I+B)^{-1}
+\le D(\eta\alpha I+D)^{-1}.
+\]
+Combine this with the scalar inequality
+\[
+\mathbf1_{[\lambda,\infty)}(x)
+\le\left(1+\frac{\eta}{\lambda}\right)\frac{x}{\eta+x}.
+\]
+This proves (1); setting \(\eta=1\) in the resolvent comparison proves (2).
+
+These are operator inequalities used to bound the **original** Gram quantity. No path measurement or pinching has been applied.
+
+For the asymptotic consequence, define
+\[
+H_a(M,N)_{ij}=M_{ij}^{a}N_{ij}^{1-a},
+\]
+and, for \(0\le t\le1\),
+\[
+\Psi_{\theta,t}(M,N)
+=
+-\theta\log Z_{1-t}(p_M,p_N)
++(1-\theta)\left[
+\frac t2E(M,N)-\log\rho\!\left(H_{1-t/2}(M,N)\right)
+\right].
+                                                               \tag{3}
+\]
+Set
+\[
+\mathcal J_\theta^M(s)
+=
+\min_{N\in\mathcal M_h}\max_{0\le t\le1}
+       \{\Psi_{\theta,t}(M,N)-st\}.                              \tag{4}
+\]
+The alternative class may instead be either complete orientation circle.
+
+Then, uniformly over arbitrary priors,
+\[
+\boxed{\quad
+\sum_{k,z}\alpha_{kz}
+ \left\|\mathbf1_{[e^{-sT},\infty)}
+       (B_{kz}/\alpha_{kz})u_{M,z}\right\|^2
+\le C(T+1)^2e^{-T\mathcal J_\theta^M(s)}.
+\quad}                                                        \tag{5}
+\]
+Also,
+\[
+\boxed{\quad
+K_T^M\le C(T+1)^2e^{-T\mathcal J_\theta^M(0)}.
+\quad}                                                        \tag{6}
+\]
+Here \(C\) is independent of the prior and \(T\).
+
+Here is the proof, including the continuum step. For a single physical alternative \(N\), let \(d_{N,x}\) denote its row-sum majorant. Direct cancellation of the endpoint normalizations gives
+\[
+\frac{d_{N,x}}{\alpha}
+=
+\frac{q_k(N)}{q_k(M)}
+\frac{(G(M,N)^\ell)_{ij}}{(M^\ell)_{ij}}
+\frac{v_N(x)}{v_M(x)},\qquad z=(i,j).                           \tag{7}
+\]
+Consequently, exactly,
+\[
+\begin{aligned}
+&\sum_x\alpha u_x^2
+       \left(\frac{d_{N,x}}{\alpha}\right)^t\\
+&\quad=
+q_k(M)^{1-t}q_k(N)^t
+\left[\frac{(G^\ell)_{ij}}{(M^\ell)_{ij}}\right]^t
+\frac{(H_{1-t/2}^{\,\ell})_{ij}}3 .
+\end{aligned}                                                  \tag{8}
+\]
+Thus all singleton multiplicities and endpoint masses remain present.
+
+Summing over \(k\) gives \(Z_{1-t}(p_M,p_N)^n\). The uniform Perron bounds of (22.2), together with \((M^\ell)_{ij}\ge a/3\), give
+\[
+\sum_{k,z,x}\alpha u_x^2
+       \left(\frac{d_{N,x}}{\alpha}\right)^t
+\le C_0 e^{-T\Psi_{n/T,t}(M,N)},                               \tag{9}
+\]
+uniformly in \(M,N,t,T\).
+
+For completeness, passing from atoms to arbitrary priors requires no spectral approximation. The physical angular derivative bound
+\(\lvert\partial_\varphi\log N_e\rvert\le1/18\) implies
+\[
+|\partial_\varphi\log d_{N,x}|\le T/18.
+\]
+Choose an angular net of mesh \(O(T^{-2})\) on each allowed orientation circle. It has \(O(T^2)\) nodes \(N_j\), and
+\[
+d_x=\int d_{N,x}\,d\pi(N)
+\le e^{O(1/T)}\max_j d_{N_j,x}.                               \tag{10}
+\]
+For \(f_\lambda(y)=y/(\lambda+y)\),
+\[
+f_\lambda(d_x/\alpha)
+\le e^{O(1/T)}
+       \sum_j f_\lambda(d_{N_j,x}/\alpha).
+\]
+For every \(t\in[0,1]\),
+\[
+f_\lambda(y)\le(y/\lambda)^t.
+\]
+Apply (9), choosing \(t\) separately for each net node. With
+\(\lambda=e^{-sT}\), equation (1) with \(\eta=\lambda\) proves (5). Equation (2) proves (6). Replacing \(n/T\) by \(\theta\) changes only the constant.
+
+In particular, for an actual low spectral band
+\[
+P_s=\mathbf1_{[e^{-(s+\varepsilon)T},\,e^{-sT})}(B/\alpha),
+\]
+its contribution to the null-weighted capped spectral sum satisfies
+\[
+\boxed{\quad
+e^{-sT}\sum_{k,z}\alpha_{kz}\|P_su_{M,z}\|^2
+\le C(T+1)^2
+ e^{-T[s+\mathcal J_\theta^M(s+\varepsilon)]}.
+\quad}                                                        \tag{11}
+\]
+This is a direct null-weighted band estimate over arbitrary priors.
+
+For the known-null minimax problem, apply (6) to the actual maximal-simplex alternative mixture. The genuine collective POVM of §23 gives
+\[
+\boxed{\qquad
+\liminf_{T\to\infty}-T^{-1}\log R_{T,*}^M
+\ge \mathcal J_\theta^M(0).
+\qquad}                                                       \tag{12}
+\]
+
+The bound has an explicit small-contrast coefficient for the full alternative class or its circle with the orientation of the fixed null. On the opposite circle the finite band and rate bounds still hold, and the order-one gap in the independent audit excludes this small-contrast expansion. Define
+\[
+b_M=\frac18\min_{\kappa\in\mathbb R}
+ I_M\!\left(r(E_W+\kappa T_W)\right),
+\qquad
+T_W=vv^{\mathsf T}-uu^{\mathsf T},
+\]
+where \(M=M(W,0)\) and
+\(I_M(V)=\frac13\sum_{i,j}V_{ij}^2/M_{ij}\). Then
+\[
+\mathcal J_\theta^M(0)
+=\gamma_\theta b_Mh^2+O(h^3),                                 \tag{13}
+\]
+with
+\[
+\boxed{
+\gamma_\theta=
+\begin{cases}
+2(1-\theta),&0<\theta\le1/5,\\[2mm]
+\dfrac{(3+\theta)^2}{4(1+3\theta)},&1/5\le\theta<1.
+\end{cases}}
+                                                               \tag{14}
+\]
+
+Indeed, for \(N=M+\Delta\), uniformly in \(t\),
+\[
+E(M,N)=\frac14 I_M(\Delta)+O(\|\Delta\|^3),
+\]
+\[
+-\log\rho(H_{1-t/2})
+=\frac12\frac t2\left(1-\frac t2\right)I_M(\Delta)
+ +O(\|\Delta\|^3),
+\]
+and
+\[
+-\log Z_{1-t}
+=\frac12t(1-t)I_M(\Delta)+O(\|\Delta\|^3).
+\]
+Substitution into (3) gives
+\[
+\Psi_{\theta,t}
+=\frac{I_M(\Delta)}8
+ \bigl[(3+\theta)t-(1+3\theta)t^2\bigr]
+ +O(\|\Delta\|^3).
+\]
+A minimizing alternative is \(O(h)\) from \(M\): the same-frame trial is \(O(h^2)\), while the choice \(t=1\) bounds the cost below by \((1-\theta)E(M,N)\). The physical orbit tangent therefore supplies the stated minimization defining \(b_M\). Maximizing the displayed quadratic proves (13)–(14).
+
+For example, at \(\theta=1/2\),
+\[
+\mathcal J_{1/2}^M(0)=\frac{49}{40}b_Mh^2+O(h^3).
+\]
+The known-null complete-edge coefficient is \(b_M\), whereas the sharp fixed-pair benchmark has coefficient \(\frac32b_M\). Thus this supplies a coherent improvement while leaving a quantified gap to the desired sharp rate.
+
+An in-memory physical check covered all \(405\) singleton-type/endpoint sectors at \(n=2,\ell=3\), using a five-atom prior spanning both orientations. The majorant, resolvent, three spectral thresholds, and exact moment identity (8) passed floating-point checks. The all-\(T\) assertions follow from the proofs above.
+
+Neither (5) nor (11) proves the requested sharp \(B_\theta^M\)-level band estimate. They give the explicit intermediate rate (4); the sharp continuum problem and the unknown-null composite formula remain open. No added measurement, worktree, Lean build, or output artifact was created.

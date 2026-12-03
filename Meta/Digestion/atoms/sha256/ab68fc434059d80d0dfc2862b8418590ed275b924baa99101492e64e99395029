@@ -1,0 +1,22 @@
+**Scope correction and sharp benchmark.** Theorem 34.1 remains valid on the opposite orientation circle. Theorem 34.2 does not: there is no same-frame $O(h^2)$ trial there. The skew-part separation and the Perron deficit bound give
+
+$$
+\mathcal J_\theta^M(0)
+\ge(1-\theta)\frac{ar^2(2-h)^2}{8b},
+\tag{34.13}
+$$
+
+which stays bounded away from zero as $h\downarrow0$.
+
+For the full or same-orientation alternative class, the known-null complete-edge coefficient is $b_M$, whereas the fixed-pair benchmark
+
+$$
+B_\theta^M=\min_{N\in\mathcal A_h}
+ \{(1-\theta)E(M,N)+\theta C(p_M,p_N)\}
+=(2-\theta)b_Mh^2+O(h^3)
+$$
+
+is a converse bound on the known-null minimax exponent. At $\theta=1/2$, the derived coherent coefficient is $49b_M/40$, between the complete-edge coefficient $b_M$ and benchmark $3b_M/2$. Theorem 34.1 supplies an explicit intermediate spectral-band rate for every prior; it does not establish the sharp $B_\theta^M$-level band bound, the existence or sharp value of the known-null limiting exponent, or the unknown-null two-composite-class formula. It complements, rather than supersedes, §31's coherent gain for two composite classes.
+
+The mathematical source is the supplied row-sum proof, independently checked in `audit.txt`; its opposite-orientation scope correction is incorporated above. [Author proof](../mps-null-weighted-spectral-bands-20261204/proof.txt). The reported in-memory numerical checks covered all $405$ singleton-type/endpoint sectors at $n=2$, $\ell=3$ with five alternative atoms across both orientations, checking the moment identity, majorant, resolvent and three spectral thresholds. These finite floating-point checks corroborate the identities; the quantified assertions follow from the proofs above. This section makes no Lean or kernel-verification claim.
+

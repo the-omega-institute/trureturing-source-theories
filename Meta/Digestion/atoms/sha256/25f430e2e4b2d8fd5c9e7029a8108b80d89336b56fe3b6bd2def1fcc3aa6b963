@@ -1,0 +1,34 @@
+## 34. Known-null row-sum majorants and physical spectral-band rates
+
+This section uses the original preparation of §§22–24 at Theory revision `fbe8e3180398abad66dc8991b2a445a6445327d5`. Fix a known null $M\in\mathcal M_0$, $0<\theta<1$, $n=\lfloor\theta T\rfloor$ and $\ell=T-n$. Let $\mathcal A_h$ be the full alternative class $\mathcal M_h$, or either complete orientation circle in that class. The alternative prior $\pi=\pi_T$ is any probability measure on $\mathcal A_h$: atomic, continuous, mixed and $T$-dependent priors are all allowed. All constants below are independent of the prior and $T$. The results bound the original coherent experiment, without a path measurement, count pinching, or preliminary spectral measurement.
+
+Use the exact singleton types and legal long paths of (22.1)–(22.5). For $z=(i,j)$,
+
+$$
+\begin{aligned}
+q_k(N)&=\frac{n!}{\prod_e k_e!}\prod_e(N_e/3)^{k_e},\qquad \sum_e k_e=n,\\
+v_{N,z}(x)&=3^{-1/2}\prod_{s=1}^{\ell}\sqrt{N_{x_sx_{s-1}}},\qquad
+w_{N,z}=\frac{(N^\ell)_{ij}}3,\\
+A_{kz}&=\alpha_{kz}|u_{M,z}\rangle\langle u_{M,z}|,\qquad
+\alpha_{kz}=q_k(M)w_{M,z},\qquad u_{M,z}=v_{M,z}/\sqrt{w_{M,z}},\\
+B_{kz}&=\int_{\mathcal A_h}q_k(N)|v_{N,z}\rangle\langle v_{N,z}|\,d\pi(N).
+\end{aligned}
+\tag{34.1}
+$$
+
+In particular $w_{N,z}\in[a/9,b/9]$, where $a=24/25$, $b=79/75$, and $\sum_{k,z}\alpha_{kz}=1$. Endpoint masses have not been replaced by one. Write $G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}$, $E(M,N)=-2\log\rho(G(M,N))$, $H_c(M,N)_{ij}=M_{ij}^cN_{ij}^{1-c}$ and $p_N(e)=N_e/3$, with $Z_c$ as in §22. Define the explicit intermediate exponent
+
+$$
+\begin{aligned}
+\Psi_{\theta,t}(M,N)
+&=-\theta\log Z_{1-t}(p_M,p_N)
+ +(1-\theta)\left[\frac t2 E(M,N)-\log\rho(H_{1-t/2}(M,N))\right],\\
+\mathcal J_\theta^M(s)
+&=\min_{N\in\mathcal A_h}\max_{0\le t\le1}
+ \{\Psi_{\theta,t}(M,N)-st\}.
+\end{aligned}
+\tag{34.2}
+$$
+
+The minimum and maximum exist by compactness. The order of these optimizations is part of the definition.
+

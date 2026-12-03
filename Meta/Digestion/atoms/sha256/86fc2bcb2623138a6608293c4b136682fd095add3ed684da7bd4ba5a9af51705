@@ -1,0 +1,132 @@
+**Theorem 34.1 (Known-null operator majorant, all-prior physical bands, and coherent minimax achievability).** In a sector suppress $k,z$ and put $\alpha=\alpha_{kz}$, $u=u_{M,z}$, $B=B_{kz}$. In the original legal-path coordinates every $u_x>0$. Set
+
+$$
+d_x=\frac{(Bu)_x}{u_x},\qquad D=\operatorname{diag}(d_x).
+$$
+
+Then $B\le D$, and for all $\lambda,\eta>0$,
+
+$$
+\begin{aligned}
+\alpha\|\mathbf1_{[\lambda,\infty)}(B/\alpha)u\|^2
+&\le\left(1+\frac\eta\lambda\right)
+ \sum_x\alpha u_x^2\frac{d_x}{\eta\alpha+d_x},\\
+K_{kz}:=\alpha\langle u,B(\alpha I+B)^{-1}u\rangle
+&\le\sum_x\alpha u_x^2\frac{d_x}{\alpha+d_x}.
+\end{aligned}
+\tag{34.3}
+$$
+
+For every $s\ge0$, uniformly over all the priors above,
+
+$$
+\begin{aligned}
+\sum_{k,z}\alpha_{kz}
+ \|\mathbf1_{[e^{-sT},\infty)}(B_{kz}/\alpha_{kz})u_{M,z}\|^2
+&\le C(T+1)^2e^{-T\mathcal J_\theta^M(s)},\\
+K_T^M:=\sum_{k,z}K_{kz}
+&\le C(T+1)^2e^{-T\mathcal J_\theta^M(0)}.
+\end{aligned}
+\tag{34.4}
+$$
+
+In particular, for $\varepsilon>0$, let the actual sector band be
+
+$$
+P_{kz,s}=\mathbf1_{[e^{-(s+\varepsilon)T},\,e^{-sT})}
+ (B_{kz}/\alpha_{kz}).
+$$
+
+Its null-weighted capped contribution satisfies
+
+$$
+e^{-sT}\sum_{k,z}\alpha_{kz}\|P_{kz,s}u_{M,z}\|^2
+\le C(T+1)^2
+ e^{-T[s+\mathcal J_\theta^M(s+\varepsilon)]}.
+\tag{34.5}
+$$
+
+Let $R_{T,*}^M$ be the minimax maximum conditional error for the singleton null $M$ against $\mathcal A_h$. For the maximal-simplex alternative mixture of §23, set $A=\bigoplus_{k,z}A_{kz}$, $B=\bigoplus_{k,z}B_{kz}$ and use the physical effect
+
+$$
+F_T=(A+B)^{-1/2}A(A+B)^{-1/2}
+\tag{34.6}
+$$
+
+on its support, completed on the orthogonal complement and lifted through the lossless compression. With $Q_T$ from Theorem 22.2,
+
+$$
+\frac12K_T^M\le R_{T,*}^M\le R_T^M(F_T)\le4Q_TK_T^M,
+\qquad
+\liminf_{T\to\infty}-\frac1T\log R_{T,*}^M
+\ge\mathcal J_\theta^M(0).
+\tag{34.7}
+$$
+
+*Proof.* The actual $B$ is a real symmetric matrix with nonnegative entries. For any complex vector $f$,
+
+$$
+\langle f,(D-B)f\rangle
+=\frac12\sum_{x,y}B_{xy}u_xu_y
+ \left|\frac{f_x}{u_x}-\frac{f_y}{u_y}\right|^2\ge0.
+$$
+
+Thus $B\le D$. The operator monotonicity of $X\mapsto X(cI+X)^{-1}$, for $c>0$, and the scalar inequality
+
+$$
+\mathbf1_{[\lambda,\infty)}(x)
+\le(1+\eta/\lambda)\frac{x}{\eta+x},\qquad x\ge0,
+$$
+
+prove (34.3), including singular $B$. This is an operator comparison for the original Gram quantity; $D$ is not a measured state.
+
+For a single genuine alternative $N$, denote its row sum by $d_{N,x}$. The exact physical overlaps and masses give
+
+$$
+\frac{d_{N,x}}\alpha
+=\frac{q_k(N)}{q_k(M)}
+ \frac{(G(M,N)^\ell)_{ij}}{(M^\ell)_{ij}}
+ \frac{v_{N,z}(x)}{v_{M,z}(x)}.
+\tag{34.8}
+$$
+
+Consequently, for $0\le t\le1$,
+
+$$
+\sum_x\alpha u_x^2\left(\frac{d_{N,x}}\alpha\right)^t
+=q_k(M)^{1-t}q_k(N)^t
+ \left[\frac{(G^\ell)_{ij}}{(M^\ell)_{ij}}\right]^t
+ \frac{(H_{1-t/2}^{\,\ell})_{ij}}3.
+\tag{34.9}
+$$
+
+This is an exact identity in the supplied experiment, retaining singleton multiplicities and endpoint weights. Summing over $k$ gives $Z_{1-t}^n$. The uniform Perron bounds (22.2) and $(M^\ell)_{ij}\ge a/3$ therefore imply
+
+$$
+\sum_{k,z,x}\alpha_{kz}u_{M,z}(x)^2
+ \left(\frac{d_{N,x}}{\alpha_{kz}}\right)^t
+\le C_0e^{-T\Psi_{n/T,t}(M,N)},
+\tag{34.10}
+$$
+
+uniformly in $N,t,T$. In particular the amplitude overlap contributes $tE/2$ to (34.2).
+
+The continuum step bounds positive scalar row sums, rather than approximating coherent density matrices. In the physical frame angle $\varphi$, $|\partial_\varphi\log N_e|\le1/18$. Differentiating (34.8) bounds the three variable contributions by $n/18$, $\ell/36$ and $\ell/36$, respectively. Hence $|\partial_\varphi\log d_{N,x}|\le T/18$. An angular net of mesh $O(T^{-2})$ on the allowed circle or circles has $O(T^2)$ nodes $N_j$, and for every probability prior,
+
+$$
+d_x=\int d_{N,x}\,d\pi(N)
+\le e^{O(1/T)}\max_j d_{N_j,x}.
+$$
+
+For $f_\lambda(y)=y/(\lambda+y)$, monotonicity and $f_\lambda(cy)\le cf_\lambda(y)$ for $c\ge1$ give
+
+$$
+f_\lambda(d_x/\alpha)
+\le e^{O(1/T)}\sum_j f_\lambda(d_{N_j,x}/\alpha),
+\qquad f_\lambda(y)\le(y/\lambda)^t\quad(0\le t\le1).
+$$
+
+Apply (34.10), optimizing $t$ separately for each node. For $\lambda=e^{-sT}$, the first inequality of (34.3) with $\eta=\lambda$ proves the first bound of (34.4). The second inequality with $\lambda=1$ proves the second bound. Replacing $n/T$ by $\theta$ changes only a uniform constant. Band inclusion in the spectral tail at $e^{-(s+\varepsilon)T}$ proves (34.5). No regularity, fixed support or $T$-independence of $\pi$ was used.
+
+Finally the proof of Theorem 23.1 applies with one null state: simplex domination is needed only on the alternative side and gives (34.7). The detector (34.6) is the actual collective square-root POVM. All spectral projectors above are used only in inequalities. No path or spectral projection is performed on the preparation. $\square$
+
