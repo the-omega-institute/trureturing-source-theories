@@ -1,0 +1,19 @@
+## 19. Finite-support multipartite testing, coordinate blocks and recovery
+
+This continuation is based on pinned `dev` revision `bdfe60660f5da7d60ed303878f1f6a78d9a2f124` and retains the external product-experiment scope of §§15–18. The original sampling classes are Tomamichel–Hayashi, [arXiv:1511.04874v3](https://arxiv.org/abs/1511.04874v3), Eq. (41) and Proposition 15 (independent coordinate sequences, all but one permutation invariant), Eq. (44) and Proposition 18 (permutation-invariant Markov laws), and Eq. (42) and Proposition 16 (recovery with a fixed marginal). The original binary hypothesis-testing tradeoff for iid bipartite products is Lapidoth–Pfister, [arXiv:1805.11059v3](https://arxiv.org/abs/1805.11059v3), Corollary 2; their Theorem 3 identifies its Rényi biconjugate, and Example 14 already shows a gap. Here arbitrary finite supports, coordinate blocks and the exact recovery endpoint are treated directly by types. No general equality with that biconjugate or external priority is claimed.
+
+All alphabets are finite and nonempty, all logarithms are natural, and $0\log0=0$. Write $S=\operatorname{supp}P$ and $\Delta(S)$ for laws supported on $S$; $D(\nu\|P)$ is continuous there. A randomized test $T_n$ accepts $P^{\otimes n}$, with $\alpha_n=1-\mathbb E_{P^{\otimes n}}T_n$ and $\beta_n=\sup_{Q\in\mathcal Q_n}\mathbb E_QT_n$. For $R>0$ put
+
+$$
+a_n(R)=\inf_{\beta_n\le e^{-nR}}\alpha_n,\qquad
+e_P(R)=\lim_{n\to\infty}-n^{-1}\log a_n(R),\qquad
+s_P=\lim_{n\to\infty}-n^{-1}\log\inf_{T_n}(\alpha_n+\beta_n).
+$$
+
+The limits asserted below exist; using $\max(\alpha_n,\beta_n)$ instead of their sum gives the same $s_P$, and $-\log0=+\infty$. For a partition $\pi$ of the coordinates define the block total correlation
+
+$$
+C_\pi(\nu)=D\!\left(\nu\middle\|\bigotimes_{B\in\pi}\nu_B\right)
+=\sum_{B\in\pi}H(\nu_B)-H(\nu).
+$$
+

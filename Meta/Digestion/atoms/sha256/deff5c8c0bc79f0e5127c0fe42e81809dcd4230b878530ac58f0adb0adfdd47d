@@ -1,0 +1,39 @@
+**Theorem 19.5 (Fixed-marginal recovery and its exact support endpoint).** Let $P$ be on $(X,Y,Z)$, $M=P_{XY}$, and let $\mathcal Q_n=\{M^{\otimes n}Q_{Z^n\mid Y^n}\}$ as in (42). For arbitrary sequence kernels, covariant kernels, and iid kernels the same conclusions below hold. Define on $\Delta(S)$
+
+$$
+\begin{aligned}
+B(\nu)&=D(\nu_{XY}\|M)+I_\nu(X;Z\mid Y)\\
+&=D(\nu_Y\|M_Y)+\sum_{y,z}\nu(y,z)D(\nu_{X\mid y,z}\|M_{X\mid y}),\\
+b(y,z)&=\sum_{x:(x,y,z)\in S}M(x\mid y),\quad
+w=\sum_{y:M_Y(y)>0}M_Y(y)\max_z b(y,z),\quad R_0=-\log w.
+\end{aligned}
+$$
+
+Then $0<w\le1$, $\min_{\Delta(S)}B=R_0$, and at every $n$ the exact zero-error criterion is $a_n(R)=0$ if and only if $R\le R_0$. In particular equality belongs to the zero-error regime. The complete positive-rate formulas are
+
+$$
+e_P(R)=\begin{cases}
++\infty,&0<R\le R_0,\\
+\displaystyle\min_{\nu\in\Delta(S):\,B(\nu)\le R}D(\nu\|P),&R>R_0,
+\end{cases}
+\qquad
+s_P=\min_{\nu\in\Delta(S)}\max\{D(\nu\|P),B(\nu)\}.
+$$
+
+Proof. For a joint type whose $XY$ projection is supported on $M$, fix compatible $y^n,z^n$. There are $|\mathsf T_\nu|/|\mathsf T_{\nu_{YZ}}|$ strings $x^n$ making that type, all with the same $M_{X\mid Y}^{\otimes n}$ probability. Summing over the $|\mathsf T_{\nu_Y}|$ possible $y^n$ gives the exact maximum type mass
+
+$$
+\sup_{Q_{Z^n\mid Y^n}}(M^{\otimes n}Q)(\mathsf T_\nu)
+=\frac{|\mathsf T_\nu|\,|\mathsf T_{\nu_Y}|}{|\mathsf T_{\nu_{YZ}}|}
+\prod_{x,y}M(x,y)^{n\nu_{XY}(x,y)}
+=\operatorname{poly}(n)^{\pm1}e^{-nB(\nu)}.
+$$
+
+Choose a compatible output for each $y^n$ of the required type to attain it. A covariant kernel attains it by uniform choice in the conditional $Z$ type class. The iid kernel $\nu_{Z\mid Y}$ has the same type exponent and is uniform within joint types, since $D(\nu\|M\nu_{Z\mid Y})=B(\nu)$. These facts give the symmetric formula by the type proof above, and give the asymmetric achievability and converse on $B<R$.
+
+For the endpoint, conditional on $y^n,z^n$ the probability of $S^n$ is $\prod_t b(y_t,z_t)$. Maximizing each factor and then averaging over iid $M_Y$ gives $\sup_Q(M^{\otimes n}Q)(S^n)=w^n$, attained by a deterministic memoryless choice $z_*(y)\in\arg\max_zb(y,z)$. Acceptance $1_{S^n}$ thus has zero first error precisely when $R\le R_0$. Any zero-first-error randomized test must equal one at every point of $S^n$, so no such test is feasible for $R>R_0$; compactness of the finite test cube then gives $a_n(R)>0$ there. Positivity of $w$ follows because every positive $M_Y$ slice contains some support cell.
+
+To compute $\min B$, in a nonempty $(y,z)$ support fiber the least divergence from $M_{X\mid y}$ is $-\log b(y,z)$, attained by restricting and renormalizing that conditional law. Choose $z_*(y)$ and then choose $\nu_Y(y)=M_Y(y)\max_zb(y,z)/w$; the remaining minimization is the Gibbs identity with value $-\log w$. Finally $B$ is convex: it is $D(\nu_Y\|M_Y)+D(\nu\|\nu_{YZ}M_{X\mid Y})$, the second reference being affine in $\nu$. It is continuous on the finite support simplex. For $R>R_0$, mixing a point with $B=R$ toward a minimizer of $B$ supplies supported strict-sublevel approximants. This completes that converse, and only that rate range uses the closed-sublevel formula.
+
+For example, with no $Y$, uniform $X$ on $m\ge2$ symbols, and $Z=X$, one has $w=1/m$. At $R=\log m$ the equality test has zero first error for every $n$, whereas the closed-sublevel minimum is zero, and for every $R>\log m$ the actual exponent is zero. This distinguishes the exact finite-sample endpoint from a limiting Rényi-order prescription.
+
