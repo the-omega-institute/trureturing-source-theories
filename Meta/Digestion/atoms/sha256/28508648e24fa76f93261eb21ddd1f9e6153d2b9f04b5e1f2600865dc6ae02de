@@ -1,0 +1,6 @@
+**Proposition 61.2 (Expanded rotation length).** There are one-coordinate instances whose shortest feasible word has length of order $2^b$ for binary descriptions of length of order $b$.
+
+Take $m=q_1=1$ and require $0<[k\theta]_1<2^{-b}$. If $k$ is feasible and $n=\lfloor k\theta\rfloor$, then $k\theta-n$ has nonzero integer quadratic norm and conjugate magnitude less than $4k$. Thus $k>2^{b-2}$. The convergent grid used above hits the window with $k=O(2^b)$ by taking the center as the target.
+
+The arithmetic uses the Pell mesh behind Theorem 59.1. The independent Codex CLI review checked the exact witnesses on closed faces, the block reconstruction and the reduction. It identified the existing library results `silverPell_error_formula`, `quantitative_finite_circle_cover` and `Q61ClosedCircleTransfer.exists_branch` at trureturing revision `57777ef9fdedb94acf33c2aba74943f34c64d2ec`. The complexity statement is repo-derived for fixed itineraries. The field-membership question for the unrestricted asymptotic value remains open. [Meyerovitch and Young, Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1)
+

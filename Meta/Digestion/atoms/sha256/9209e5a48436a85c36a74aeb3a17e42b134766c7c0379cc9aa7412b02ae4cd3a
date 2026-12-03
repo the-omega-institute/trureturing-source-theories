@@ -1,0 +1,16 @@
+**Theorem 62.1 (Four-vertex Alice and fixed payoffs).** Given an epsilon-free binary nondeterministic finite automaton with $b$ states, let $\ell$ be the shortest rejected word length, with $\ell=\infty$ for a universal automaton. One can compute in polynomial time a Meyerovitch–Young game with four Alice vertices, $b+1$ Bob vertices, complete simple directed graphs with loops and payoff alphabet $\{-2,0,1\}$, with
+$$
+V=\frac{1}{2+2\ell},
+$$
+where the value is zero at $\ell=\infty$. Alice may start at any prescribed vertex or freely. Bob has free endpoints and minimizes over his whole walk after Alice chooses hers.
+
+Alice has vertices $s,h,a_0,a_1$. The designated edges are the start $s\to h$, the reads $h\to a_j$, the returns $a_j\to h$ and the end $h\to s$. All other Alice edges pay $-2$ on every Bob edge. Use the automaton states and one guard $g$ as Bob's vertices. The start pays zero on destinations in the initial set or at $g$, and one elsewhere. Read $j$ pays zero on the automaton's $j$-transitions and on $g\to g$, and one elsewhere. A return pays zero on the diagonal and one off it. The end pays zero on accepting sources and one elsewhere. All entries are payoffs on actual edges of Bob's complete graph.
+
+A block starting and ending at $s$, with $m$ reads and the corresponding returns between the start and end edges, has length $2+2m$. For any pair of external Bob endpoints, it has minimum payoff zero if the automaton accepts the read word and one if it rejects. A zero-cost path has to enter an initial state and follow an accepting run with zero-cost diagonal returns. The alternate zero-cost reading path through $g$ pays one at the end and is always available, including for the empty word. The start depends only on the destination and the end only on the source. Thus the block matrix is constant across external endpoints.
+
+Split any Alice word at its $p$ penalty edges. Within each of the at most $p+1$ remaining runs, take the complete blocks between successive visits to $s$. At most two residual pieces remain in each run. Taking $g$ along the read and return edges costs zero, and at most one end edge can charge one in each piece. Both the penalty edges and the constant block matrices allow the choices of consecutive pieces to be joined into one Bob walk. Each rejected full block uses at least $2+2\ell$ edges. Thus, for the unnormalized maximum $F_N$ at horizon $N$,
+$$
+F_N\le\frac{N}{2+2\ell}+2(p+1)-2p=\frac{N}{2+2\ell}+2,
+$$
+where the fraction is zero for a universal automaton. For finite $\ell$, start at $s$, repeat a shortest rejected block and pad with a prefix. Each full block contributes one for every pair of Bob endpoints, and all remaining edges have nonnegative cost. From any prescribed Alice start, one can first reach $s$ in at most two designated edges with nonnegative cost. This gives $F_N\ge\lfloor(N-2)/(2+2\ell)\rfloor$ for $N\ge2$. In the universal case any indefinitely extendible walk on designated edges gives $F_N\ge0$. These bounds give the value.
+
