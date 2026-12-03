@@ -1,0 +1,54 @@
+**Physical hypotheses and normalization.** Use column transitions and the tensors $\sqrt{M_{ij}}\,|i\rangle\langle j|$ of §1. Put
+
+$$
+P=\mathbf1\mathbf1^{\mathsf T}/3,\qquad Q=I-P,\qquad r=1/75,
+\qquad M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),
+$$
+
+where $W=(u,v)$ runs over all ordered real orthonormal frames of $\mathbf1^\perp$, including both complete $O(2)$ orientation circles. Fix $0<h\le1$, independent of $T$, and take the null class $\mathcal M_0$ and alternative class $\mathcal M_h$. Their frames are independently unknown; within each hypothesis a single frame is shared across every supplied block. The matrices are positive doubly stochastic, with entries in $[a/3,b/3]$, $a=24/25$, $b=79/75$. The length-one injectivity and the uniform parent-gap lower bound $41/81$ of §1 are unchanged.
+
+Let $\mathcal S=(\ell_1,\ldots,\ell_B)$ be any deterministic supply of positive integer lengths, $T=\sum_b\ell_b$. Its blocks are genuinely independently stationary preparations. The main experiment is one contiguous block, $B=1$; the asymptotic extension below is $B=o(T)$. Internal seven-edge cuts will only define orthogonal coordinates, not additional stationary preparations. Take any two independent Borel probability priors $\pi_0,\pi_1$, including atomic, singular and $T$-dependent priors, on the respective classes. The physical Haar priors are included, with their pushforward to the single physical alternative circle at $h=1$.
+
+For a true endpoint tuple $z=((i_b,j_b))_{b=1}^B$, the unnormalized vector is $v_{M,z}=\bigotimes_bv_{M,i_b,j_b}^{(\ell_b)}$, where on a legal path
+
+$$
+v_{M,i,j}^{(\ell)}(x_0=j,\ldots,x_\ell=i)
+=3^{-1/2}\prod_{k=1}^{\ell}\sqrt{M_{x_kx_{k-1}}}.
+$$
+
+All illegal-word coordinates vanish. In particular,
+
+$$
+\|v_{M,i,j}^{(\ell)}\|^2=\frac{(M^\ell)_{ij}}3,
+\qquad
+\langle v_{M,i,j}^{(\ell)},v_{N,i,j}^{(\ell)}\rangle
+=\frac{(G(M,N)^\ell)_{ij}}3,
+\qquad G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+$$
+
+Write $A=\bigoplus_z\int|v_{M,z}\rangle\langle v_{M,z}|\,d\pi_0(M)$ and $B_{\rm mix}=\bigoplus_z\int|v_{N,z}\rangle\langle v_{N,z}|\,d\pi_1(N)$. To simplify operator formulas below denote $B_{\rm mix}$ by $\mathsf B$, reserving $B$ for the number of blocks. Both operators have trace one, with all true endpoint masses retained. In sector $z$ use their positive spectral eigenpairs $(\lambda_i,a_i)$ and $(\mu_j,b_j)$ and set
+
+$$
+\begin{aligned}
+E&=E_{\rm pair}(h)=-2\log\max_{M\in\mathcal M_0,N\in\mathcal M_h}\rho(G(M,N))>0,\\
+F_{\mathcal S}(q)&=\sum_{z,i,j}\lambda_i\mu_j|\langle a_i,b_j\rangle|^2
+                  \frac{q^2}{(\lambda_i+\mu_j+q)^2},\\
+K_{\mathcal S}&=\sum_{z,i,j}\frac{\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}{\lambda_i+\mu_j}.
+\end{aligned}
+\tag{35.1}
+$$
+
+These are the actual continuous Gram/Sylvester quantities: in singular bases of the actual synthesis maps the cross entries are $\sqrt{\lambda_i\mu_j}\langle a_i,b_j\rangle$. No sector is normalized separately and the scalar $q$ is common to the whole experiment. All logarithms are natural.
+
+Use either local projection scheme of §19: the complements of the intersection of the two seven-edge class spans, with overlap constant $k(h)\in[1/2,1)$ from §17; or the separate orthogonal witness planes, with overlap constant $k_{\rm plane}(h)\in(0,1)$. Choose the better scheme, so $\kappa=\min\{k,k_{\rm plane}\}$; all statements also hold with $\kappa=k$. Define
+
+$$
+\begin{aligned}
+p&=\frac{224336663936}{5635986328125},&
+N&=\sum_b\lfloor\ell_b/7\rfloor,&D_T&=9^B\binom{T+8}{8},\\
+D_{\rm Ber}(t\|p)&=t\log(t/p)+(1-t)\log((1-t)/(1-p)),&&&\\
+d_t&=D_{\rm Ber}(t\|p)/7,&g_t&=-2t\log\kappa/7,&p_T(t)&=e^{-ND_{\rm Ber}(t\|p)},\quad 0<t<p.
+\end{aligned}
+\tag{35.2}
+$$
+

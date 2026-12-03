@@ -1,0 +1,54 @@
+**Theorem 35.2 (Strict enlargement of the published upper-end interval).** Let $t_0$ be the unique solution of $d_{t_0}=E$ on $(1/29,p)$, and write $g_0=g_{t_0}$, so $g_0$ is exactly the gain $g_{\rm new}(h)$ of §19 for the chosen scheme. If $g_0\ge E$, §19 already covers every $s>0$. Otherwise put
+
+$$
+0<g_0<E,\qquad s_0=E-g_0>0,
+\qquad d_{t_1}=E-g_0/2,\quad t_0<t_1<p,
+\qquad g_1=g_{t_1}>g_0,\quad s_1=E-g_1<s_0.
+\tag{35.10}
+$$
+
+For every deterministic sequence with $B=o(T)$, uniformly over both arbitrary priors,
+
+$$
+F_{\mathcal S}(e^{-sT})
+\le\exp[-(E+s)T+O_h(B+\log(T+1))],
+\qquad s\ge\max\{0,s_1\}.
+\tag{35.11}
+$$
+
+On the nonempty newly covered open interval $\max\{0,s_1\}<s<s_0$, the stronger bound is
+
+$$
+F_{\mathcal S}(e^{-sT})
+\le\exp[-(E+s+\eta(s))T+O_h(B+\log(T+1))],
+\qquad
+\eta(s)=\min\{s+g_1-E,s_0-s\}>0.
+\tag{35.12}
+$$
+
+Here $s_0$ denotes the upper-end threshold of this section, not the small-$s$ parameter named $s_0(h)$ in (15.2).
+
+*Proof and exact comparison.* The common-frame deficit estimate in §19 gives $0<E\le158/3110321$. The exact rational checks underlying its root construction are
+
+$$
+\begin{aligned}
+D_{\rm Ber}(1/29\|p)
+&\ge\frac p8-\frac{275}{2058\cdot29}
+=\frac{41237118964723}{112122312011718750}\\
+&>\frac{73}{200000}>7\frac{158}{3110321}\ge7E.
+\end{aligned}
+\tag{35.13}
+$$
+
+Indeed the Bernoulli variational bound at $\xi=7/8$ gives $D_{\rm Ber}(t\|p)\ge-t\log(8/7)-\log(1-p/8)$, while $-\log(1-p/8)\ge p/8$ and $\log(8/7)\le275/2058$. The derivative $\partial_tD_{\rm Ber}(t\|p)=\log[t(1-p)/(p(1-t))]$ is negative on $(0,p)$. Therefore $t_0$ exists uniquely. As in §19, $g_0>(2000/29)g(h)$, where $g(h)=-2\log k(h)/(7\cdot2000)$; this matches the earlier constants, rather than introducing a new local angle estimate.
+
+The function $d_t$ decreases strictly from $E$ to zero on $[t_0,p]$. Since $E-g_0/2\in(0,E)$, $t_1$ exists uniquely, and $g_t$ is strictly increasing because $0<\kappa<1$. Hence $s_1<s_0$. For $\max\{0,s_1\}\le s\le s_0$, take $t=t_1$ in (35.4). The high term has rate $2s+g_1\ge E+s$. The squared tail has rate
+
+$$
+2d_{t_1}=2E-g_0=E+s_0\ge E+s.
+$$
+
+In fact $d_{t_1}=E-g_0/2>s_0$, so the squared tail is the useful low term throughout this interval. The two excess rates over $E+s$ are $s+g_1-E$ and $s_0-s$, proving (35.12). For $s\ge s_0$, retain (19.1) at $t_0$, whose two rates are $2s+g_0$ and $s+E$. This proves (35.11), including its lower endpoint whenever nonnegative.
+
+The displayed old estimate at $t_0$ has high-term rate $2s+g_0<E+s$ for every $s<s_0$. Thus (35.12) strictly enlarges that published upper-end interval. If $c_h<s_0$, its intersection with the previous unresolved band is $\max\{c_h,0,s_1\}<s<s_0$, which has positive width; if $c_h\ge s_0$, that previous band was empty. This comparison makes no optimality claim about the previous method. For completeness, at $s_0<s<E$ the new squared-tail estimate already at $t_0$ has margin $\min\{s-s_0,E-s\}>0$. At $s=s_0$, choosing any $t\in(t_0,t_1)$ gives $g_t>g_0$ and $2d_t>2d_{t_1}=E+s_0$, so both terms have strict rate margin there as well. $\square$
+

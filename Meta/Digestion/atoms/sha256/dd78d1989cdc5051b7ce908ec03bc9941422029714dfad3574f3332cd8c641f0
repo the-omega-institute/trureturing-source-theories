@@ -1,0 +1,4 @@
+## 35. A two-sided tail product for the actual continuous Gram floor
+
+This section extends §§15 and 19–20 of the theory at commit `1139f7cf89`. Bounding both actual low-projection traces extends the proved interval for the original continuous Gram floor.
+
