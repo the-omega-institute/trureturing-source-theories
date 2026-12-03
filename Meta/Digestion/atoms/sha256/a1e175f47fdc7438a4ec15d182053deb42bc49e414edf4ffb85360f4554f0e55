@@ -1,0 +1,41 @@
+**定理 57.1 (Fixed-prior risk and a full conditional floor for late harmonic designs).** Fix an integer $q\ge2$ and the positive rank-one coalescent Kirchhoff core construction of §§50–53, with a prescribed nonzero balanced port current $f$. There exist a fixed finite $D$, a compact $(2q-1)$-dimensional physical chart cube $B$, its uniform chart prior $\pi$, a concentric interior cube $A$, and constants $t_0,c_B,c_{\rm cond}>0$ with the following properties. All geometry, masses and total heat capacity are common. Conductivities and capacity densities have uniform positive lower and finite upper bounds on $B$. Its coordinates are separated rates $0<\lambda_1<\cdots<\lambda_q<\Lambda<D/2$ and weights $w_i>0$, $\sum_iw_i=1$, with $w_q$ dependent. This is a prior on the physical chart, not on independently variable edge coefficients.
+
+For any $t\ge t_0$, take the $m=2q-2$ full actual heat-matrix replies at
+$$
+t,2t,\ldots,(2q-2)t. \tag{57.1}
+$$
+The base time may be chosen using independent private randomness $U$, but the whole schedule must be chosen before observing any replies. The same $D,B,\pi$ and constants work for every such choice, without an upper bound on $t$. If $\mathcal T_t$ is the exact transcript and $Q$ the actual centered static dissipation of $f$, then
+$$
+\inf_{\widehat Q}\mathbb E_{\vartheta\sim\pi,U}
+ |\widehat Q(\mathcal T_t,U)-Q_\vartheta|\ge c_B>0. \tag{57.2}
+$$
+For each fixed design, almost every exact fibre meeting $A$ is a single graph over the entire fastest-rate interval of $B$. Along it $Q$ decreases with a uniformly strictly negative derivative, and its conditional absolute-error risk is at least $c_{\rm cond}$ for every estimate. The unconditional floor also holds with independent additive observation noise whose parameter-independent law can be simulated from exact replies. The ports are the original core vertices. No degree-one-tip or unrestricted adaptive-age assertion for $q>2$ is made.
+
+*Proof.* **The fixed physical experiment.** Choose a small separated box about distinct rates close to a positive coalescence center, with weights bounded away from zero. As in §56, realize this smoothly on the same labelled network, and then fix $D>2\Lambda$ sufficiently large once and for all. Replace an edge of conductance $c_e$ by a unit interval of conductivity $c_e$, add a unit loop of conductivity $(Dm_v-K_{vv})/2$, and use density $2/D$ times the corresponding conductivity. The open-edge generator is $-(D/2)\partial_x^2$, with continuous temperatures and conductivity-weighted Kirchhoff conditions. The total capacity is $\sum_vm_v$. Compactness strictly inside the positive coefficient region supplies all coefficient bounds.
+
+The exact port impulse, including every propagation image, is
+$$
+H_\vartheta^D(s)=H_{\rm fixed}^D(s)+C\sum_iw_i\Phi_s^D(\lambda_i),\qquad
+\Phi_s^D(\lambda)=\sum_{\ell\in\mathbb Z}e^{-s a_\ell(\lambda)},
+$$
+$$
+\theta(\lambda)=\arccos(1-\lambda/D),\qquad
+a_\ell(\lambda)=\frac D2(\theta(\lambda)+2\pi\ell)^2,\qquad a=a_0,
+\tag{57.3}
+$$
+where $C$ is fixed, nonzero, positive semidefinite and rank one. Thus full matrices are equivalent to the scalar replies after known subtraction. The centered static correction from §50 is $\mathbf1\mathbf1^\ast/(6D\sum_vm_v)$. Since $\mathbf1^\ast f=0$, the actual target is exactly
+$$
+Q_\vartheta=Q_0+\kappa\sum_i\frac{w_i}{\lambda_i},\qquad \kappa>0. \tag{57.4}
+$$
+Neither a finite-network heat approximation nor a surrogate static functional is used.
+
+Put $x_i=e^{-t a(\lambda_i)}$, $z_{i\ell}=e^{-t a_\ell(\lambda_i)}$ for $\ell\ne0$. The raw scalar moment map is
+$$
+F_h=\sum_iw_i\left(x_i^h+\sum_{\ell\ne0}z_{i\ell}^h\right),\qquad 1\le h\le m. \tag{57.5}
+$$
+Uniformly on a slightly larger separated positive box, $x_{i+1}/x_i\le e^{-ct}$, and every nonzero image lies below $x_q$ for large $t$. Moreover, for each fixed $N$,
+$$
+\sum_{i,\ell\ne0}(1+|\ell|)^N z_{i\ell}\le C_Nx_qe^{-ct}. \tag{57.6}
+$$
+Indeed $\theta<\pi/3$ and the nonzero-image exponents have a uniform gap above every principal exponent and grow quadratically in $|\ell|$. On an open neighborhood of the positive spectral compact set, $a_\ell^{(k)}=O_k(1+|\ell|)$ for every fixed $k\ge1$. Differentiated image sums therefore converge normally, including the second derivatives needed for smooth flow dependence. Polynomial factors in $t$ are absorbed by reducing $c$. Uniform bounds on all derivatives of the resulting vector field as $t\to\infty$ are unnecessary.
+

@@ -1,0 +1,11 @@
+**Exact algebra check and scope.** The companion `check.py` was run with `python3 -B check.py`: exact SymPy rational arithmetic passed for every $q=2,3,4,5,6$. At nodes $x_i=(q+1-i)/(q+1)$ it verifies every cardinal identity (57.8), both values at $x_q$, and
+$$
+\left|\det\left[
+ (x_j^h-x_q^h)_{j<q}\ \big|\ (h x_j^{h-1})_{j<q}
+ \right]_{h=1}^{2q-2}\right|
+=\prod_{j<q}(x_j-x_q)^2\prod_{i<j<q}(x_i-x_j)^4.
+$$
+The output for each of these five integers is `q=…: exact cardinal functions and confluent pivot determinant passed`. This finite exact check supports the algebra; the Hermite and confluent Vandermonde arguments above prove it for every $q$, and the image estimates supply the analytic transfer. This is an ordinary analytic proof, not Lean/kernel certification.
+
+For $q=2$ the present harmonic design is only $(t,2t)$ with $t\ge t_0$. Theorem 56.1 is strictly stronger in its timing scope: it covers up to two unrestricted positive ages selected causally from earlier replies, including mixed early/late ages and arbitrarily close or widely separated pairs. The present theorem extends the fixed-chart late harmonic argument to every $q\ge2$; it does not establish unrestricted adaptive timing, nonharmonic late lists, or mixed early/late lists for $q>2$. The audit's original conditional-floor objection is resolved specifically by fixed-fastest-node injectivity and (57.17), not by (57.16) alone. [Detailed revised proof](../kirchhoff-late-harmonic-fibres-20261204/proof.txt)
+

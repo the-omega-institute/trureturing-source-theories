@@ -1,0 +1,35 @@
+**Hermite rows and all images.** Treat $x_q$ as a simple node and the other nodes as double nodes. For $j<q$ define
+$$
+U_j(X)=\frac{X-x_q}{x_j-x_q}
+ \prod_{i<q,\ i\ne j}\left(\frac{X-x_i}{x_j-x_i}\right)^2,
+\quad V_j(X)=[1-(X-x_j)U_j'(x_j)]U_j(X),
+\quad W_j(X)=\frac{X-x_j}{x_j}U_j(X). \tag{57.7}
+$$
+Their degrees are at most $m$. Both vanish at $x_q$, and at every slow node $x_i$, $i<q$,
+$$
+V_j(x_i)=\delta_{ij},\quad V_j'(x_i)=0,\quad
+W_j(x_i)=0,\quad x_iW_j'(x_i)=\delta_{ij}. \tag{57.8}
+$$
+No vanishing derivative at the simple node $x_q$ is asserted. On $0\le X\le x_q$,
+$$
+|V_j'(X)|+|W_j'(X)|\le C_q/x_j. \tag{57.9}
+$$
+To verify the bound, take neighboring node ratios at most $1/2$. A factor $|(X-x_i)/(x_j-x_i)|$ is at most $2$ for $i<j$ and at most $2x_i/x_j$ for $i>j$. The derivative of its square is respectively $O(1/x_i)$ or $O(x_i/x_j^2)$, both $O(1/x_j)$. The simple prefactor is $O(x_q/x_j)$ with derivative $O(1/x_j)$. The product rule gives bounded $U_j$ and $x_jU_j'$ on the small interval. Also
+$$
+U_j'(x_j)=\frac1{x_j-x_q}+2\sum_{i<q,\ i\ne j}\frac1{x_j-x_i}=O(1/x_j).
+$$
+The affine factors in (57.7) and their derivatives now give (57.9).
+
+Subtract the constant of each polynomial, writing $P=V_j-V_j(0)$ or $P=W_j-W_j(0)$. These are legal linear combinations of the observed $m$ moments, and $|P(X)|\le C_qX/x_j$ on $[0,x_q]$. At each physical point **freeze these polynomial coefficients** before applying the rows to $dF$. With pivot differentials $(dw_i,d\xi_i)_{i<q}$, where $d\xi_i=dx_i/x_i=-t a'(\lambda_i)d\lambda_i$, the principal-image pivot becomes $\operatorname{diag}(I,\operatorname{diag}(w_i))$. Constant subtraction leaves weight differences and rate derivatives unchanged.
+
+For image weight columns the perturbation is bounded by $C\sum_{i,\ell\ne0}z_{i\ell}/x_{q-1}$, including the dependent weight $w_q$. For log-rate columns use
+$$
+\frac{dz_{i\ell}}{d\xi_i}=\frac{a_\ell'(\lambda_i)}{a'(\lambda_i)}z_{i\ell}
+$$
+and (57.6), (57.9). Thus the transformed actual pivot is a uniformly $o(1)$ perturbation of the displayed diagonal block and has bounded inverse. This proves raw pivot nonsingularity without claiming uniform raw conditioning. The free fastest-rate column is $O(t x_q/x_{q-1})$ in these same rows. Solving $dF=0$ therefore gives
+$$
+\frac{dw_i}{d\lambda_q}=O(te^{-ct}),\qquad
+\frac{d\xi_i}{d\lambda_q}=O(te^{-ct}),\qquad
+\frac{d\lambda_i}{d\lambda_q}=O(e^{-ct}),\quad i<q. \tag{57.10}
+$$
+
