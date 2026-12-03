@@ -1,0 +1,51 @@
+**定理 19.1 (All-moduli short differences and the sharp residue-current list).** For every $t\ge0$ and $d\ge2$, every nonzero residue circulation supported on at most ten coordinates is $\delta W$, with $0\ne\delta\in\mathbb Z/d$, for exactly one row direction $W$ in the following table. Unlisted path coefficients and verticals are zero.
+
+$$
+\begin{array}{c|c|c|c}
+W&\text{path coefficients on row }e&\text{actual verticals}&|\operatorname{supp}W|\\ \hline
+A_e&U=1,\ P=-1&0&9\\
+B_e&Q=1,\ L=-1&0&9\\
+C_e&U=1,\ L=-1&V_v=1,\ V_w=-1\quad(e:v\to w)&10
+\end{array}
+$$
+
+Each has integral gain $H(W)=\epsilon_e$. For a full mask reply word $\rho$, define
+
+$$
+\mathcal L_5(\rho)=\{z\in Z_1(G_t;\mathbb Z/d):\operatorname{dist}(z,\rho)\le5\}.
+$$
+
+Then $|\mathcal L_5(\rho)|\le2$, sharply for every $t,d$. Two candidates differ by one of the table's nonzero multiples and have the same source totals, hence the same detour pair $(x,y)\bmod d$.
+
+There is an exhaustive description of two-candidate reply words. If their difference support has size $L$, let $a,b$ count positions on it matching respectively the first and second candidate, let $h$ count positions matching neither, and let $f$ count mismatches with their common values outside it. For $L=9$ one has $f=0$ and
+
+$$
+(a,b,h)\in\{(4,5,0),(5,4,0),(4,4,1)\};
+$$
+
+the last case is possible only when $d\ge3$. For $L=10$ one has $f=h=0$ and $a=b=5$. Conversely these patterns give distance at most five from both candidates.
+
+*Proof.* A nonzero path coefficient occupies its entire path because internal conservation has unit signs. If $T\ne0$, the support of the source circulation has no degree-one vertex: its conservation equation there would force its sole nonzero coefficient to vanish. The source is simple, so at least three rows have nonzero totals, costing at least twelve horizontal coordinates. Thus $T=0$. Each occupied row then has at least two occupied paths. Two occupied rows cost at least sixteen horizontals, and three paths in one row cost at least thirteen. Only one row and two paths remain. Their coefficients are opposite, and their support sizes, including the actual forced verticals, are
+
+$$
+UP:9,\quad LQ:9,\quad UL:10,\quad UQ:11,\quad PL:11,\quad PQ:12.
+$$
+
+This proves the classification, including nonunit coefficients and characteristic two. The displayed vertical signs follow directly from $V=-D(U+P)$.
+
+For distinct table directions $W,W'$ and any nonzero $\delta,\eta$,
+
+$$
+|\operatorname{supp}(\delta W-\eta W')|\ge11.
+$$
+
+Different rows retain at least sixteen horizontal positions. On one row, $A,B$ retain eighteen; $A,C$ retain all of $P,L$ and both verticals, totaling eleven; $B,C$ retain $Q,U$ and both verticals, again eleven. Shared-path cancellation cannot remove those positions. Any two radius-five candidates differ on at most ten positions. Fixing two candidates, the classification and this separation force every further one onto their same affine circuit line $z_0+\alpha W$. Its support length is $L=9$ or $10$, and distinct parameters have distinct values at every support position, since all coefficients there are units $\pm1$. Each radius-five candidate must match $\rho$ on at least $L-5$ such positions. Three candidates would require $3(L-5)>L$ disjoint matching positions, impossible.
+
+For two candidates the distance inequalities are exactly
+
+$$
+a+b+h=L,\qquad b+h+f\le5,\qquad a+h+f\le5.
+$$
+
+They imply precisely the listed patterns. At $d=2$ there is no third symbol for $h=1$; at $d\ge3$ such a symbol exists. To attain two, choose an integral nine-coordinate connector $W$ sign-normalized by $H(W)=1$. Let $\rho$ equal $W\bmod d$ on four of its support coordinates and zero elsewhere. Its distances from $0$ and $W\bmod d$ are four and five. Both integral codewords and the entire common reply word are fixed before any private seed. Querying all $94+19t$ mask coordinates and enumerating residue circulations returns the exact list, so the optimal guaranteed residue list size is two. This is an attainable query upper bound, not an optimal list-query cap. $\square$
+

@@ -1,0 +1,154 @@
+**Five substitutions make every nonconstant scalar mark unidentifiable on the unchanged theta. A stronger extension is possible: the entire five-error ambiguity can be classified, and its residue-current list has sharp maximum size two.** The genuine detour totals remain recoverable.
+
+I use Theory pin `959a128a93dfa46d122d4eb9e14244df1dfcc224`, including §§14–17, and the supplied proof and composite-erasure continuation. The results below retain their integral current/CSS inclusion map.
+
+Let \(t\ge0\) be the number of attached tree edges, \(m=5+t\), and \(d\ge2\) the physical reply modulus. Each row retains path lengths \((4,5,4,5)\). In working orientations,
+\[
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P),
+\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+\]
+where \(\epsilon_e\in\{\pm1\}\) restores the original source orientation. There are \(94+19t\) physical mask coordinates.
+
+Every residue circulation considered below has an integral lift: lift the core totals \((-x-y,x,x,y,y)\), impose zero tree totals, lift \(U,P,L\), and define \(Q,V\) by these integer equations.
+
+**1. Classification of all differences supported on at most ten coordinates.**
+
+For every \(d\ge2\), every nonzero circulation over \(\mathbb Z/d\) supported on at most ten physical coordinates is a nonzero multiple of exactly one of these literal row circuits:
+\[
+\begin{array}{c|c|c}
+\text{circuit}&\text{nonzero path coefficients}&\text{support size}\\ \hline
+A_e&U=1,\ P=-1&9\\
+B_e&Q=1,\ L=-1&9\\
+C_e&U=1,\ L=-1&10.
+\end{array}
+\]
+The first two have no vertical coefficient. For \(C_e\), if \(e:v\to w\), its actual normalized vertical coefficients are
+\[
+V_v=1,\qquad V_w=-1.
+\]
+All three have integral gain \(\epsilon_e\).
+
+To prove completeness, suppose first that \(T\ne0\). Its nonzero source support has no vertex of degree one, since conservation there would give \(\pm T_e=0\). The source is simple, so at least three rows have nonzero totals. Each occupies a horizontal path of length at least four, giving support at least twelve.
+
+Thus \(T=0\). Every nonzero row then occupies at least two horizontal paths. Two such rows already occupy at least sixteen coordinates, so there is only one nonzero row. Three occupied paths also exceed ten coordinates. For the six possible two-path supports, conservation forces opposite coefficients. Their physical support sizes, including required actual verticals, are
+\[
+UP:9,\quad LQ:9,\quad UL:10,\quad UQ:11,\quad PL:11,\quad PQ:12.
+\]
+This proves the classification over every modulus, including nonunit increments and characteristic two.
+
+Moreover, for distinct directions \(W,W'\) from this table and nonzero coefficients \(\delta,\eta\),
+\[
+|\operatorname{supp}(\delta W-\eta W')|\ge11. \tag{1}
+\]
+Different rows contribute at least sixteen horizontal coordinates. On the same row, \(A,B\) contribute eighteen; \(A,C\) retain \(P,L\) and both verticals, giving eleven; \(B,C\) retain \(Q,U\) and both verticals, again giving eleven. Cancellation on their shared path cannot remove these coordinates.
+
+**2. Sharp five-substitution list theorem.**
+
+For a full mask reply word \(y\), define
+\[
+\mathcal L_5(y)=
+\{z\in Z_1(G_t;\mathbb Z/d):\operatorname{dist}(z,y)\le5\}.
+\]
+Then, for every \(t\ge0,d\ge2,y\),
+\[
+\boxed{|\mathcal L_5(y)|\le2.} \tag{2}
+\]
+If there are two candidates, their difference is \(\delta A_e,\delta B_e\), or \(\delta C_e\). In particular, **they have identical source totals and identical detour coordinates \((x,y)\).**
+
+Indeed, any two candidates differ on at most ten coordinates. Fix two distinct candidates \(z_0,z_1\). By the classification and (1), every further candidate must lie on the same affine line
+\[
+z_0+\alpha W
+\]
+for one fixed \(W\) of support length \(L=9\) or \(10\). Distinct parameters give distinct values at every coordinate of that support, because its coefficients are units \(\pm1\). Each candidate within distance five must match the reply on at least \(L-5\) support coordinates. Three candidates would therefore require
+\[
+3(L-5)>L
+\]
+distinct matching positions, impossible.
+
+There is also an exact description of every two-candidate ambiguity. Let \(a,b\) count support positions where \(y\) matches only the first or second candidate, \(h\) positions matching neither, and \(f\) mismatches outside their difference support. Then
+\[
+a+b+h=L,\qquad b+h+f\le5,\qquad a+h+f\le5.
+\]
+Consequently:
+
+- For a nine-edge connector, \(f=0\), and \((a,b,h)\) is \((4,5,0)\), \((5,4,0)\), or \((4,4,1)\).
+- For the ten-edge rectangle, \(f=h=0\) and \(a=b=5\).
+
+The connector’s third-value case requires an alphabet with at least three values.
+
+The upper witness is physically attainable: query all \(94+19t\) mask coordinates once and enumerate compatible residue circulations. This returns the exact list, of size at most two.
+
+The bound two is attained statically. Choose an integral unit-gain connector \(W\), sign-normalized so \(H(W)=1\). Fix a word equal to \(W\bmod d\) on four of its nine coordinates and zero everywhere else. Its distances from zero and \(W\bmod d\) are four and five. Both inputs and this entire common reply word are fixed before any private seed.
+
+Thus the optimal guaranteed list size is exactly two. The full-mask query count above is an attainable upper bound; no optimal list-query cap is asserted.
+
+**3. Exact adaptive scalar boundary and arithmetic ambiguity.**
+
+Let the target be a cyclic label \(\lambda H\), and let \(r\ge1\) be the order of \(\lambda\), so its values are identified with \(H\bmod r\). The target can be a scalar residue, an integral Smith mark, or the same-complex CSS label.
+
+For four and five allowed substitutions, its exact adaptive hard caps—and those of its zero test—are
+\[
+\begin{array}{c|c|c}
+\text{arithmetic condition}&A_4&A_5\\ \hline
+r=1&0&0\\
+r>1,\ r\mid d&10m+5&\infty\\
+r>1,\ r\nmid d&\infty&\infty.
+\end{array} \tag{3}
+\]
+Here \(\infty\) means unidentifiable even after every physical coordinate is queried.
+
+The finite four-error entry reuses the pinned deterministic policy and its signed unit lower witnesses. When \(r\nmid d\), zero and the integral circulation \(dW\) have identical honest words modulo \(d\), but different labels.
+
+For five errors, the fixed common word constructed above accompanies inputs zero and \(W\), whose labels and zero statuses differ whenever \(r>1\). Every adaptive query receives the same answer in both instances. Private randomization therefore gives identical output distributions, which cannot be almost surely correct for both. This argument uses **fixed pre-seed corruption**, without a seed-dependent adversary.
+
+There is a sharper arithmetic statement even when precision is insufficient. Put
+\[
+a=\gcd(r,d).
+\]
+The exact maximum number of compatible **label values** after a full mask word with at most five substitutions is
+\[
+\boxed{\min(2,a)\,\frac r a.} \tag{4}
+\]
+For one fixed residue circulation, its integral lifts have gains \(h+d\mathbb Z\): adding \(djW\) realizes every such gain without changing the residue current. Its compatible labels therefore form one coset of \(\langle d\rangle\subseteq\mathbb Z/r\), of size \(r/a\). By (2), there are at most two residue candidates, hence at most two such cosets. There are only \(a\) cosets altogether.
+
+If \(a=1\), every honest residue word already permits all \(r\) labels. If \(a\ge2\), the static zero/unit-connector example realizes the two distinct cosets indexed by \(0,1\bmod a\). This proves attainment in every arithmetic case.
+
+For the unchanged integral/CSS construction,
+\[
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad i_*z=cH(z)[u],
+\]
+with \(n\ge2\), \(1\le c<n\), the relevant orders are
+\[
+r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac{\gcd(n,q)}{\gcd(\gcd(n,q),c)}
+\quad(q\ge2).
+\]
+Equations (3)–(4) apply with either order. The CSS code dimension remains \(\gcd(n,q)\), and whole-mask erasure remains correctable exactly when \(r_{\rm CSS}=1\). No attachment, inclusion map, or physical coordinate has changed.
+
+**4. Positive five-error readout: the genuine detour pair.**
+
+Although scalar gain fails, the detour pair remains recoverable with five substitutions. Its exact minimum **fixed** query count on this same mask is
+\[
+\boxed{72.} \tag{5}
+\]
+This also supplies an adaptive upper bound of 72.
+
+For attainment, query the same number of copies on all four paths of each core row, with row weights
+\[
+(w_{ab},w_{ac},w_{cb},w_{ad},w_{db})=(4,4,3,4,3).
+\]
+This uses \(4(4+4+3+4+3)=72\) actual horizontal coordinates. The three branch weights are \((4,7,7)\). Different source totals change at least two branches, so their queried words differ on at least eleven coordinates. Radius-five decoding therefore determines the detour pair uniquely.
+
+For necessity, in each layer let the row weight be the smaller query count on its two parallel paths, and let \(W_0,W_1,W_2\) be the branch sums. Each pair of branches supports an actual unit source circuit entirely in that layer, with zero vertical current, routed through the cheaper paths. Five-error separation requires
+\[
+W_i+W_j\ge11.
+\]
+The shared row has \(W_0\le4\), hence \(W_1,W_2\ge11-W_0\), giving
+\[
+W_0+W_1+W_2\ge18.
+\]
+Each layer requires at least twice this many horizontal queries: 36 per layer, totaling 72. Vertical, tree, and off-mask probes do not hit these witnesses.
+
+The new five-error conclusion is therefore structural: scalar ambiguity is exactly local to one connector or rectangle, while the two actual theta detour totals survive.
+
+A read-only, in-memory check on the signed 94-edge mask verified 16,420 integral row lifts over moduli \(2,3,4,6,8,9,12\), classified 555 short nonzero residue currents, and checked 4,095 distinct-direction distances. These corroborate the quantified proof. No Lean, repository writes, network mutations, worktrees, or temporary artifacts were created.

@@ -860,3 +860,149 @@ For the joint upper bound use the two returns and the sharp scalar policy of The
 For a deterministic lower bound every correct branch needs two root queries. At every other vertex a mirror frame cancels the simultaneous odd conjugation, and at a sole root query the real symmetric reply admits an odd reflection in its commutant. Hence any branch with at most one root reply has a matching transcript under the opposite class. For private randomized strategies draw independent stationary Haar frames as in §9. For a fixed scalar instance and seed, the transcript before the first root query then has the same law under the two classes. The time of that query is independent of the root frame, and its conditional reply law is the same by the single-block reflection. The stopped transcript before a second root query also has the same law, so pointwise zero error forces two such queries almost surely. The scalar input and static word have finitely many residue possibilities. Intersect the probability-one events over all of them on one fixed class. Fix a tuple of frames and seed in that intersection. Simulating its heat replies turns the strategy into a deterministic scalar decoder whose hard cap is reduced by at least two, proving the matching joint lower bound. The same reasoning uses exact heat replies inside the permitted noisy model.
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Five-substitution ambiguity, cyclic label cosets and fixed detour recovery
+
+Retain the literal mask $G_t$ of §§11–15: the source has edges $ab,ac,cb,ad,db$, directed along the three $a$–$b$ branches, and a rooted forest with $t\ge0$ attached source edges. Put $m=5+t$. Each row has paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$ and each source vertex has its actual lower-to-upper vertical. The mask has $94+19t$ physical coordinates. In working orientations, with head-positive source incidence $D$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P),\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+$$
+
+where $\epsilon_e\in\{\pm1\}$ restores the original source orientation. All distance statements count actual physical coordinates, including the verticals. For every reply modulus $d\ge2$, an input is an integral mask circulation read modulo $d$; a coordinate is queried at most once. The input and entire substituted reply word are fixed before any private seed. Zero-error randomized policies mean pointwise almost-sure correctness with a uniform almost-sure hard cap. Finite candidate-set computation is unrestricted.
+
+Every residue circulation lifts integrally: its core totals are $(-x-y,x,x,y,y)$ and its tree totals vanish. Lift $x,y,U,P,L$ to integers, impose those exact totals, and set $Q=T-U-P-L$ and $V=-D(U+P)$. Thus the residue candidates below are genuine reductions of physical integral inputs. The complete source is [the five-substitution proof](../theta-five-substitution-list-20261204/proof.txt); the four-error comparison uses the cyclic theorem of §14, not an inference from prime-power coefficients alone.
+
+**定理 19.1 (All-moduli short differences and the sharp residue-current list).** For every $t\ge0$ and $d\ge2$, every nonzero residue circulation supported on at most ten coordinates is $\delta W$, with $0\ne\delta\in\mathbb Z/d$, for exactly one row direction $W$ in the following table. Unlisted path coefficients and verticals are zero.
+
+$$
+\begin{array}{c|c|c|c}
+W&\text{path coefficients on row }e&\text{actual verticals}&|\operatorname{supp}W|\\ \hline
+A_e&U=1,\ P=-1&0&9\\
+B_e&Q=1,\ L=-1&0&9\\
+C_e&U=1,\ L=-1&V_v=1,\ V_w=-1\quad(e:v\to w)&10
+\end{array}
+$$
+
+Each has integral gain $H(W)=\epsilon_e$. For a full mask reply word $\rho$, define
+
+$$
+\mathcal L_5(\rho)=\{z\in Z_1(G_t;\mathbb Z/d):\operatorname{dist}(z,\rho)\le5\}.
+$$
+
+Then $|\mathcal L_5(\rho)|\le2$, sharply for every $t,d$. Two candidates differ by one of the table's nonzero multiples and have the same source totals, hence the same detour pair $(x,y)\bmod d$.
+
+There is an exhaustive description of two-candidate reply words. If their difference support has size $L$, let $a,b$ count positions on it matching respectively the first and second candidate, let $h$ count positions matching neither, and let $f$ count mismatches with their common values outside it. For $L=9$ one has $f=0$ and
+
+$$
+(a,b,h)\in\{(4,5,0),(5,4,0),(4,4,1)\};
+$$
+
+the last case is possible only when $d\ge3$. For $L=10$ one has $f=h=0$ and $a=b=5$. Conversely these patterns give distance at most five from both candidates.
+
+*Proof.* A nonzero path coefficient occupies its entire path because internal conservation has unit signs. If $T\ne0$, the support of the source circulation has no degree-one vertex: its conservation equation there would force its sole nonzero coefficient to vanish. The source is simple, so at least three rows have nonzero totals, costing at least twelve horizontal coordinates. Thus $T=0$. Each occupied row then has at least two occupied paths. Two occupied rows cost at least sixteen horizontals, and three paths in one row cost at least thirteen. Only one row and two paths remain. Their coefficients are opposite, and their support sizes, including the actual forced verticals, are
+
+$$
+UP:9,\quad LQ:9,\quad UL:10,\quad UQ:11,\quad PL:11,\quad PQ:12.
+$$
+
+This proves the classification, including nonunit coefficients and characteristic two. The displayed vertical signs follow directly from $V=-D(U+P)$.
+
+For distinct table directions $W,W'$ and any nonzero $\delta,\eta$,
+
+$$
+|\operatorname{supp}(\delta W-\eta W')|\ge11.
+$$
+
+Different rows retain at least sixteen horizontal positions. On one row, $A,B$ retain eighteen; $A,C$ retain all of $P,L$ and both verticals, totaling eleven; $B,C$ retain $Q,U$ and both verticals, again eleven. Shared-path cancellation cannot remove those positions. Any two radius-five candidates differ on at most ten positions. Fixing two candidates, the classification and this separation force every further one onto their same affine circuit line $z_0+\alpha W$. Its support length is $L=9$ or $10$, and distinct parameters have distinct values at every support position, since all coefficients there are units $\pm1$. Each radius-five candidate must match $\rho$ on at least $L-5$ such positions. Three candidates would require $3(L-5)>L$ disjoint matching positions, impossible.
+
+For two candidates the distance inequalities are exactly
+
+$$
+a+b+h=L,\qquad b+h+f\le5,\qquad a+h+f\le5.
+$$
+
+They imply precisely the listed patterns. At $d=2$ there is no third symbol for $h=1$; at $d\ge3$ such a symbol exists. To attain two, choose an integral nine-coordinate connector $W$ sign-normalized by $H(W)=1$. Let $\rho$ equal $W\bmod d$ on four of its support coordinates and zero elsewhere. Its distances from $0$ and $W\bmod d$ are four and five. Both integral codewords and the entire common reply word are fixed before any private seed. Querying all $94+19t$ mask coordinates and enumerating residue circulations returns the exact list, so the optimal guaranteed residue list size is two. This is an attainable query upper bound, not an optimal list-query cap. $\square$
+
+**定理 19.2 (All compatible cyclic labels and the scalar boundary on the native complex).** Let the target be $\lambda H$, where $\lambda$ has finite order $r\ge1$, identifying its cyclic values with $H\bmod r$. Put $a=\gcd(r,d)$. For every full reply word $\rho$, its complete set of integral-input labels compatible with at most five substitutions is exactly
+
+$$
+\mathcal C_5(\rho)=
+\bigcup_{z\in\mathcal L_5(\rho)}
+\left(H(\widetilde z)+\langle d\rangle\right)
+\subseteq\mathbb Z/r,
+$$
+
+where $\widetilde z$ is any integral lift and $\langle d\rangle$ is the subgroup generated by $d$ modulo $r$. Each coset has $r/a$ elements. With two residue candidates the cosets coincide exactly when their lifted gains agree modulo $a$. The exact maximum, over admissible full words, is
+
+$$
+\max_\rho|\mathcal C_5(\rho)|=\min(2,a)\frac r a.
+$$
+
+For both the label and its zero test, the exact adaptive hard caps with four or five substitutions are
+
+$$
+\begin{array}{c|c|c}
+\text{arithmetic condition}&A_4&A_5\\ \hline
+r=1&0&0\\
+r>1,\ r\mid d&10m+5&\infty\\
+r>1,\ r\nmid d&\infty&\infty
+\end{array}
+$$
+
+Here $\infty$ means unidentifiable even from all physical coordinates.
+
+In particular retain the native simplicial construction of §§14–15, for $n\ge2$ and $1\le c<n$:
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad i_*[z]=cH(z)[u].
+$$
+
+For the integral mark and the same-complex $q$-level CSS mask label, respectively, use
+
+$$
+r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac g{\gcd(g,c)},\qquad g=\gcd(n,q),\quad q\ge2.
+$$
+
+The CSS code dimension is $g$, and erasure of the entire physical mask is correctable exactly when $r_{\rm CSS}=1$. These readout caps concern scalar coordinate queries for logical labels.
+
+*Proof.* Two integral lifts of a fixed residue current differ coordinatewise by multiples of $d$, so their gains differ by a multiple of $d$. Conversely adding $djW$ for an integral unit-gain connector realizes every gain in $H(\widetilde z)+d\mathbb Z$ without changing its residue word. This proves the exact union, including every compatible coset, and its independence of the chosen lifts. The subgroup has index $a$ and size $r/a$. Theorem 19.1 gives at most two cosets, among $a$ available cosets. If $a=1$, any honest residue word already permits all $r$ labels. If $a\ge2$, the fixed zero/unit-connector word in Theorem 19.1 realizes the distinct cosets indexed by $0,1\bmod a$, attaining the bound.
+
+When $r\mid d$ and $r>1$, §14's cyclic four-error decoder applies after reducing replies modulo $r$, which cannot increase the number of substitutions. It gives $10m+5$. Its signed integral unit lower witnesses retain their supports modulo every $d$ and distinguish these labels and their zero tests, giving the same lower bound, including private randomization as in §14. This uses the established all-cyclic theorem, with its difference-equation certificates and witnessed disequalities; it requires neither division by nonunits nor distinct opposite increments. If $r\nmid d$, the integral inputs $0,dW$ have identical honest words modulo $d$ and distinct labels and zero statuses. This proves impossibility even without errors.
+
+For five substitutions and any $r>1$, the fixed inputs $0,W$ and fixed common word from Theorem 19.1 have distinct labels and zero statuses. Set every off-mask reply to their common honest value zero as well. Every adaptive policy sees the same answers in both instances. Private randomization produces identical output distributions, which cannot be almost surely correct for both. The codewords and corruptions were fixed before the seed; no seed-dependent adversary is needed. A constant target requires zero queries.
+
+The native map is the integral inclusion supplied by the same unit-pivot digit relations and unimodular mixed block of §15, realized by its actual graph cylinder and private strip-and-ear simplicial attachments; none of these is replaced here. Reducing those integer relations gives $H_1(X;\mathbb Z/q)=\mathbb Z/g[u]$, with mask image generated by $c[u]$. These generators have precisely the stated orders. The CSS basis is indexed by cycles modulo triangle boundaries, so the dimension is $g$, also over composite $q$. Every modular mask cycle lifts integrally, hence the supported $Z$ logical group vanishes exactly when $g\mid c$. A mask-supported ambient cocycle evaluates to zero on the off-mask generator $u$, so it is a coboundary; thus the supported $X$ logical group always vanishes. Composite-dimensional Weyl operators span the erased operator algebra, giving the full erasure criterion of §15. All mask edges, the inclusion map and the off-mask representative are unchanged. $\square$
+
+**定理 19.3 (Exact fixed five-substitution detour recovery and an adaptive upper bound).** For every $t\ge0$ and $d\ge2$, the genuine source detour pair $(x,y)\bmod d$, with core totals $(-x-y,x,x,y,y)$, has exact minimum fixed query count
+
+$$
+N^{\rm fixed}_5(x,y)=72.
+$$
+
+A deterministic fixed allocation attains it on the actual mask. Consequently $A^{\rm detour}_5\le72$. No adaptive lower bound for detour recovery is asserted here.
+
+*Proof.* On each of the four paths of core row $e$, query $w_e$ distinct physical coordinates, where
+
+$$
+(w_{ab},w_{ac},w_{cb},w_{ad},w_{db})=(4,4,3,4,3).
+$$
+
+The lengths $(4,5,4,5)$ permit this allocation, using $4(4+4+3+4+3)=72$ queries. Its three branch weights are $(4,7,7)$. A nonzero difference of source totals changes at least two branches. On each changed row at least one path coefficient changes, costing at least $w_e$ queried discrepancies. Thus different detour pairs have queried words at distance at least $4+7=11$. Radius-five decoding determines the pair uniquely, irrespective of vertical or tree currents.
+
+For necessity fix any query set. In the upper layer let each row weight be the smaller of its query counts on $U,P$; in the lower layer use the smaller count on $L,Q$. In either layer write $W_0,W_1,W_2$ for the sums along the shared branch $ab$ and the two detour branches $ac,cb$ and $ad,db$. Each pair of branches carries an actual integral unit source circuit, routed entirely through the cheaper path on every row of that layer. Its vertical current is zero since the routed source flow is itself conserved. It changes the detour pair and meets exactly $W_i+W_j$ queried coordinates. If this were at most ten, a single queried reply word could be split within five substitutions of both it and zero; extend separately by honest values on unqueried coordinates to obtain two full static admissible words. Fixed recovery therefore requires
+
+$$
+W_i+W_j\ge11\qquad(i\ne j).
+$$
+
+The shared branch is one row and its shorter path has length four, so $W_0\le4$. Consequently
+
+$$
+W_0+W_1+W_2\ge W_0+2(11-W_0)=22-W_0\ge18.
+$$
+
+Each row's two path query counts sum to at least twice its smaller count. Each layer thus requires at least $36$ core horizontal queries, totaling $72$. These witnesses have zero vertical, tree and off-mask coordinates, so such probes cannot reduce the lower bound. If the fixed query set is privately randomized, there are finitely many possible sets on the fixed complex; any deficient set of positive probability supplies a fixed ambiguous input/word pair contradicting pointwise almost-sure zero error. The lower bound concerns fixed sets only; the displayed allocation supplies the stated adaptive upper bound. $\square$
+
+## 追加锚（本行以下为增补区）

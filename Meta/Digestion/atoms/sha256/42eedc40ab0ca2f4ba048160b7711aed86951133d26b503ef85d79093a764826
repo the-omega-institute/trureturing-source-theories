@@ -1,0 +1,12 @@
+## 19. Five-substitution ambiguity, cyclic label cosets and fixed detour recovery
+
+Retain the literal mask $G_t$ of §§11–15: the source has edges $ab,ac,cb,ad,db$, directed along the three $a$–$b$ branches, and a rooted forest with $t\ge0$ attached source edges. Put $m=5+t$. Each row has paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$ and each source vertex has its actual lower-to-upper vertical. The mask has $94+19t$ physical coordinates. In working orientations, with head-positive source incidence $D$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad V=-D(U+P),\qquad H=\sum_e\epsilon_e(U_e+Q_e),
+$$
+
+where $\epsilon_e\in\{\pm1\}$ restores the original source orientation. All distance statements count actual physical coordinates, including the verticals. For every reply modulus $d\ge2$, an input is an integral mask circulation read modulo $d$; a coordinate is queried at most once. The input and entire substituted reply word are fixed before any private seed. Zero-error randomized policies mean pointwise almost-sure correctness with a uniform almost-sure hard cap. Finite candidate-set computation is unrestricted.
+
+Every residue circulation lifts integrally: its core totals are $(-x-y,x,x,y,y)$ and its tree totals vanish. Lift $x,y,U,P,L$ to integers, impose those exact totals, and set $Q=T-U-P-L$ and $V=-D(U+P)$. Thus the residue candidates below are genuine reductions of physical integral inputs. The complete source is [the five-substitution proof](../theta-five-substitution-list-20261204/proof.txt); the four-error comparison uses the cyclic theorem of §14, not an inference from prime-power coefficients alone.
+
