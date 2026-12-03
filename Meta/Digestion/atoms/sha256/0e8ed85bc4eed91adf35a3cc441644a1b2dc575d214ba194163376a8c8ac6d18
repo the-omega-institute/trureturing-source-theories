@@ -1,0 +1,19 @@
+**Fixed-fastest-node injectivity and the full conditional floor.** The integrated argument alone would not prove a uniform conditional floor. Here it can be strengthened. Fix $r\in I$ and compare two $q$-atom laws in $B$ with the same exact replies. Both contain $r$, so their union has at most $2q-1$ distinct nodes. Their signed difference annihilates mass and all $m$ actual heat tests. For a union of $n$ nodes, select mass and the first $n-1$ harmonic tests. Gaussian periodization identifies these tests, up to nonzero row factors and an ordering permutation, with the reflected heat rows of §51.1, including the stationary row for mass. Its strict evaluation determinant makes this $n$-by-$n$ system invertible. The signed difference is zero. Ordered distinct nodes and positive weights then identify all chart coordinates. This is global injectivity in $y$ at each fixed $r$, not just local pivot invertibility.
+
+For a fibre meeting $A$, (57.11) supplies a point in $B$ at every $r\in I$. Fixed-$r$ injectivity excludes every other branch. Thus its whole intersection with $B$ is exactly that continuation graph over $I$. The uniform prior and coarea, or the local change of coordinates $(y,r)\mapsto(F,r)$, give conditional density
+$$
+p(r\mid F)=
+\frac{|\det\partial_yF(y(r),r)|^{-1}}
+ {\displaystyle\int_I|\det\partial_yF(y(s),s)|^{-1}ds}.
+\tag{57.17}
+$$
+As usual this conditional statement is for almost every transcript. If $L=|I|$, determinant comparability gives $p(r\mid F)\ge1/(2L)$ throughout $I$. By (57.12), $|Q(r)-Q(s)|\ge d|r-s|$. For any estimate $b$,
+$$
+2L\int_I|Q(r)-b|dr
+\ge\int_I\int_I|Q(r)-Q(s)|dr\,ds
+\ge dL^3/3.
+$$
+Hence the conditional risk is at least $dL/12=:c_{\rm cond}$. The probability of reaching a fibre meeting $A$ is at least $\pi(A)$, so (57.2) follows also with $c_B=\pi(A)dL/12$. One may take the smaller of this constant and that in (57.16).
+
+Condition on the independent private seed to fix $t$ and apply the same constants, then average. An exact-query procedure can generate the specified independent additive noise internally and run any noisy estimator on the simulated record. Its risk equals the noisy risk, proving the same lower bound. $\square$
+

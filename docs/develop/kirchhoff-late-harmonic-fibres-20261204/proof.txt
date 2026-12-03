@@ -1,0 +1,186 @@
+Kirchhoff late harmonic schedules: a uniformly nontrivial fast-rate fibre
+for arbitrary q on the original fixed-coefficient model
+
+Fix q>=2 in the physical rank-one positive coalescent core chart of
+PASSIVE_METRIC_GRAPH_DIFFUSION §§53–56. Fix separated strictly positive
+nodes lambda_1<...<lambda_q in a small closed chart cube, all <Lambda<D/2.
+Fix D and a uniform-prior subcube in this chart, independent of the
+schedule or private seed. Write w_i>0, sum w_i=1, with w_q dependent.
+The original port matrix is known plus fixed nonzero rank-one matrix
+times a weighted Kirchhoff scalar heat law. The true balanced DC target
+is Q_0+kappa sum_i w_i/lambda_i with kappa>0.
+
+For all sufficiently large t, use the m=2q-2 queries at t,2t,...,m*t.
+An exact frozen transcript retains a fixed-length interval in the
+fastest physical rate lambda_q through every point of a sufficiently
+small interior prior cube. Over that interval all slow rates and
+independent weights change by O(t e^(-ct)), and the actual static target
+is uniformly strictly decreasing. The corresponding posterior has a
+uniform conditional absolute-error floor on fibres meeting the inner
+cube. Thus one fixed pre-seed physical prior gives positive Bayes
+absolute risk uniformly in every such harmonic schedule. Independent
+additive noise is included by simulation.
+
+Notation and main moments. Put theta(lambda)=arccos(1-lambda/D),
+a(lambda)=D*theta(lambda)^2/2, and a_l(lambda)=D*(theta(lambda)+2*pi*l)^2/2.
+For a design t let x_i=e^(-t a(lambda_i)) and
+z_il=e^(-t a_l(lambda_i)) for l!=0. Then the exact vector of heat replies
+after known subtraction is
+    F_h=sum_i w_i [x_i^h+sum_(l!=0) z_il^h], 1<=h<=m.
+The total mass is fixed. In the compact separated chart we have
+0<x_q<...<x_1<1, x_(i+1)/x_i<=rho_t=e^(-ct), and every z_il<x_q
+for large t, with a uniform positive image gap. The sum of z_il times
+any bounded power of |l| is exponentially smaller than x_q. This
+follows because |theta|<pi/3 when lambda<D/2 and the nonzero-image
+exponents grow at least quadratically in |l|, uniformly. Derivatives
+of a_l in lambda of any fixed positive order are O(1+|l|) on
+an open neighborhood of the positive spectral compact set.
+The Gaussian decay in the image index justifies normal
+convergence and fixed-design smooth dependence of the flow.
+
+Hermite data coordinates at a physical point. Regard x_q as the
+simple node and x_1,...,x_(q-1) as double nodes. For j<q define
+    U_j(X)=(X-x_q)/(x_j-x_q)
+            * product_(i<q,i!=j) ((X-x_i)/(x_j-x_i))^2,
+    V_j(X)=(1-(X-x_j)U_j'(x_j))*U_j(X),
+    W_j(X)=(X-x_j)*U_j(X)/x_j.
+These polynomials have degree <=m. Both vanish at x_q. V_j takes
+value delta_ij at each slow x_i and zero derivative at every slow x_i. W_j has
+all values zero and x_i*W_j'(x_i)=delta_ij. Subtract their constants,
+so evaluation against the physical reply is legal as a linear
+combination of the m observed moments. This subtraction leaves the
+main weight derivative differences and rate derivatives unchanged.
+
+On 0<=X<=x_q we claim
+    |V_j'(X)|+|W_j'(X)| <= C_q/x_j.
+For large t all neighboring ratios are <=1/2. Each factor
+|(X-x_i)/(x_j-x_i)| is at most 2 for i<j and at most 2*x_i/x_j
+for i>j. In the derivative of its square on the small interval
+the estimate is O(1/x_i) for i<j, and O(x_i/x_j^2) for i>j.
+Both are O(1/x_j). The simple prefactor is O(x_q/x_j) there
+and its derivative is O(1/x_j). Thus U_j and x_j U'_j are
+uniformly bounded. Also |U_j'(x_j)|<=C_q/x_j directly by its
+log derivative at x_j. On this interval the affine factors in
+V_j and W_j are bounded with O(1/x_j) derivatives. This proves
+the claim. After subtraction of the constant, |P_j(X)| is
+therefore <=C_q X/x_j for either test.
+
+At the fixed physical point apply these linear combinations to
+the differential of F, keeping the coefficients frozen. In the
+pivot variables use differentials dw_i and dxi_i=dx_i/x_i;
+the latter is -t a'(lambda_i) d(lambda_i). With only the first
+image, the Hermite rows send these pivot variables to dw_j and
+w_j dxi_j, exactly. The remaining image contribution to the
+pivot matrix is uniformly o(1). For a weight column its magnitude
+is bounded by C_q sum_(i,l!=0) z_il/x_(q-1), since w_q is dependent.
+For a log-rate column, use dz_il/dxi_i =
+[a_l'(lambda_i)/a'(lambda_i)] z_il and the derivative bound.
+The images are exponentially smaller than x_q, and the weights
+are bounded below. Thus the actual pivot matrix in these frozen
+data coordinates has a uniformly bounded inverse. In particular
+the original raw pivot is nonsingular everywhere in the box.
+
+If lambda_q varies, the derivative of its principal image contributes
+at most C_q t x_q/x_(q-1) in the same transformed rows. Its other
+images are smaller still. Solving the zero-reply tangent equations
+therefore yields
+    |d w_i/d lambda_q|+|d xi_i/d lambda_q| <= C t e^(-ct).
+As a'(lambda_i)>0 uniformly, this implies small derivatives in
+the original physical pivot coordinates for all fixed designs.
+
+Fibre continuation. Use the physical ODE y'(r)=
+-(partial_y F)^(-1) partial_r F with r=lambda_q and y the slow
+rates and independent weights. The vector field is smooth in the
+fixed cube for each design with a uniform small unscaled bound.
+A solution beginning in the inner cube exists over a fixed interval
+in r on both sides and stays in the larger cube. Differentiating F
+shows its heat transcript is unchanged. The DC derivative along it
+is -kappa w_q/lambda_q^2+O(t e^(-ct)), hence bounded away from zero.
+This establishes true same-transcript alternatives with a fixed
+strict DC gap, even with all actual image modes.
+
+Bayes floor without a global fibre parametrization. Let Phi_delta
+denote the ODE flow which increases lambda_q by the fixed small
+positive amount delta while keeping F fixed. From a fixed inner
+cube A it stays within the prior cube at all intermediate rates.
+It is injective there, with inverse given by the reverse ODE.
+The raw differential determinant satisfies
+
+    |det D Phi_delta(z)|
+      = |det partial_y F(z)| / |det partial_y F(Phi_delta(z))|.
+
+Indeed apply the inverse function theorem for (F,r) at z and
+Phi_delta(z); in those local coordinates Phi_delta is translation
+in r and identity in F. This controls change of variables on A
+and requires no global one-to-one parameterization of the fibre.
+
+For the principal image the absolute pivot determinant is
+
+    [product_(j<q) w_j t a'(lambda_j) x_j]
+    [product_(j<q) (x_j-x_q)^2]
+    [product_(i<j<q) (x_i-x_j)^4].
+
+This is the monomial confluent Vandermonde determinant with one
+simple node x_q and q-1 double nodes. To obtain the pivot
+matrix, append the mass row and the x_q evaluation column, then
+subtract that column from the other value columns and expand in
+the mass row. The factors w_j t a'(lambda_j) x_j are the slow
+node derivative factors. The satellite estimate above multiplies
+that determinant by det(I+o(1)), uniformly, since the transformed
+principal pivot (in log coordinates) is diagonal up to the
+bounded weights and the actual pivot is its uniform small
+perturbation.
+
+Along the flow the slow rates vary by O(exp(-ct)) and the
+independent weights by O(t exp(-ct)). Thus the ratios of the
+slow x_j at its two ends tend uniformly to 1. In each difference
+x_i-x_j factor off the larger x_i and use x_j/x_i<=rho_t.
+In particular x_q may move by a very large relative factor
+without spoiling the estimate, because its ratio to any
+slow x_j remains exponentially small at both endpoints.
+Each pivot determinant ratio therefore tends uniformly to 1.
+For sufficiently large t, |det D Phi_delta| >= 1/2 on A.
+
+For any estimator of Q and each z in A, its value at the
+two inputs z and Phi_delta(z) is identical, because the exact
+replies are identical. Sum the two absolute errors and obtain
+at least the fixed physical gap c_0 delta. Integrate over A and
+change variables on Phi_delta(A). The sum of the two integrals
+is at most three times the error integral over the full uniform
+prior cube, by the Jacobian bound. Hence its normalized Bayes
+absolute risk is at least |A| c_0 delta / (3 |box|), independent
+of t and estimator. This also handles a design seeded before
+observations among harmonic schedules and independent
+observation noise, by conditioning on the seed and simulating
+the noise with the exact replies. The proof does not require
+that the inner cube and its image be disjoint.
+
+Uniform conditional floor in the interior. The flow can in fact
+be continued from the inner cube across the entire fastest-rate
+interval of the prior cube. The same uniform O(t exp(-ct)) vector
+field bound, times the fixed interval length, keeps every slow
+coordinate inside the outer cube for sufficiently late t.
+At fixed fastest r, two q-atom laws with the same replies have
+a union of at most 2q-1 nodes since both include r.
+Their signed difference annihilates mass and all harmonic heat
+tests. Theorem 51.1 of the same Theory volume provides the strict
+determinants for a list of that many positive nodes and the
+necessary initial sublist of tests plus the mass row. Hence the
+two measures coincide. This is injectivity in the slow pivot
+for each fixed r, on the actual physical chart. There are no
+other branches over that r. It proves the whole prior fibre of
+any inner hit is the single continuation graph over the entire
+r interval. The conditional coarea density with respect to r is
+proportional to 1/|det partial_y F|. The same determinant-ratio
+estimate along this graph is uniform for the entire bounded
+r interval, so after normalization the density is bounded below
+by a fixed positive constant. The strict DC derivative then
+gives a conditional absolute-error floor on all such fibres,
+with uniform constants for every sufficiently late design.
+
+The fixed physical prior and arbitrary q conclusion is valid
+for sufficiently late harmonic designs with one fixed base
+schedule parameter per private seed. Progressive choices of
+non-harmonic ages or mixed early/late age lists for q>2 require
+additional estimates. At q=2 the stronger unrestricted causal
+result is already in Theory §56.

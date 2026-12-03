@@ -1,0 +1,39 @@
+**Continuation and exact determinant transfer.** Write $r=\lambda_q$ and let $y$ collect the slow rates and independent weights. For each fixed $t$, solve the smooth physical ODE
+$$
+y'(r)=-(\partial_yF)^{-1}\partial_rF. \tag{57.11}
+$$
+Choose the final prior cube $B$ inside the larger box and a fixed concentric smaller cube $A$. The uniform displacement bound (57.10) lets every solution starting in $A$ continue over the entire $r$-interval $I$ of $B$, staying strictly inside its slow-coordinate faces, for sufficiently large $t$. Its exact transcript is constant, and
+$$
+\frac{dQ}{dr}=-\frac{\kappa w_q}{r^2}+O(te^{-ct})\le-d<0 \tag{57.12}
+$$
+with $d$ fixed. All these cubes and constants are chosen before the design or seed.
+
+For a fixed small $\delta>0$, chosen so a forward $r$-shift from $A$ remains in $B$, let $\Psi_\delta$ be this flow. It is injective, with reverse-flow inverse. Applying $(F,r)$ at its two ends yields the exact identity
+$$
+|\det D\Psi_\delta(z)|
+ =\frac{|\det\partial_yF(z)|}{|\det\partial_yF(\Psi_\delta(z))|}. \tag{57.13}
+$$
+This uses only local inverse charts: $D(F,r)(\Psi_\delta z)D\Psi_\delta(z)=D(F,r)(z)$. No global fibre parameterization is required for this transfer.
+
+For the principal image alone the raw physical pivot determinant has absolute value
+$$
+\Delta_t=
+\prod_{j<q}[w_jt a'(\lambda_j)x_j]\,
+\prod_{j<q}(x_j-x_q)^2\,
+\prod_{i<j<q}(x_i-x_j)^4. \tag{57.14}
+$$
+Append the mass row and the evaluation column at $x_q$ to the monomial confluent Vandermonde matrix, subtract that column from the other value columns, and expand in the mass row. Multiplying the slow derivative columns by $-w_jt a'(\lambda_j)x_j$ gives (57.14). There is no $w_q$ factor or missing factorial. The frozen Hermite transformation above shows, for the **actual** image sum,
+$$
+|\det\partial_yF|=\Delta_t(1+o(1)) \tag{57.15}
+$$
+uniformly on the box; the same row transformation is applied to the principal and actual matrices, so its possibly large determinant cancels.
+
+Between any two points of one continued graph, slow rates change by $O(e^{-ct})$ and weights by $O(te^{-ct})$. Thus slow-node ratios at its ends tend uniformly to one. In each difference in (57.14) factor out the larger node; the remaining factor is $1+O(e^{-ct})$. The possibly large relative motion of $x_q$ causes no difficulty since $x_q/x_j$ remains exponentially small for every $j<q$ at both ends. Consequently the actual determinant ratio tends uniformly to one over the whole interval $I$. Increase $t_0$ so all these ratios lie in $[1/2,2]$.
+
+For $E(z)=|\widehat Q(F(z))-Q(z)|$, identical replies and (57.12) give $E(z)+E(\Psi_\delta z)\ge d\delta$. Integration and the exact Jacobian bound from (57.13) imply
+$$
+d\delta|A|\le\int_A(E+E\circ\Psi_\delta)\le3\int_BE.
+\tag{57.16}
+$$
+The two sets need not be disjoint. This already proves the fixed-prior bound $d\delta|A|/(3|B|)$.
+

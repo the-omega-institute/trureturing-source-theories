@@ -1,0 +1,145 @@
+**定理 57.1 (Fixed-prior risk and a full conditional floor for late harmonic designs).** Fix an integer $q\ge2$ and the positive rank-one coalescent Kirchhoff core construction of §§50–53, with a prescribed nonzero balanced port current $f$. There exist a fixed finite $D$, a compact $(2q-1)$-dimensional physical chart cube $B$, its uniform chart prior $\pi$, a concentric interior cube $A$, and constants $t_0,c_B,c_{\rm cond}>0$ with the following properties. All geometry, masses and total heat capacity are common. Conductivities and capacity densities have uniform positive lower and finite upper bounds on $B$. Its coordinates are separated rates $0<\lambda_1<\cdots<\lambda_q<\Lambda<D/2$ and weights $w_i>0$, $\sum_iw_i=1$, with $w_q$ dependent. This is a prior on the physical chart, not on independently variable edge coefficients.
+
+For any $t\ge t_0$, take the $m=2q-2$ full actual heat-matrix replies at
+$$
+t,2t,\ldots,(2q-2)t. \tag{57.1}
+$$
+The base time may be chosen using independent private randomness $U$, but the whole schedule must be chosen before observing any replies. The same $D,B,\pi$ and constants work for every such choice, without an upper bound on $t$. If $\mathcal T_t$ is the exact transcript and $Q$ the actual centered static dissipation of $f$, then
+$$
+\inf_{\widehat Q}\mathbb E_{\vartheta\sim\pi,U}
+ |\widehat Q(\mathcal T_t,U)-Q_\vartheta|\ge c_B>0. \tag{57.2}
+$$
+For each fixed design, almost every exact fibre meeting $A$ is a single graph over the entire fastest-rate interval of $B$. Along it $Q$ decreases with a uniformly strictly negative derivative, and its conditional absolute-error risk is at least $c_{\rm cond}$ for every estimate. The unconditional floor also holds with independent additive observation noise whose parameter-independent law can be simulated from exact replies. The ports are the original core vertices. No degree-one-tip or unrestricted adaptive-age assertion for $q>2$ is made.
+
+*Proof.* **The fixed physical experiment.** Choose a small separated box about distinct rates close to a positive coalescence center, with weights bounded away from zero. As in §56, realize this smoothly on the same labelled network, and then fix $D>2\Lambda$ sufficiently large once and for all. Replace an edge of conductance $c_e$ by a unit interval of conductivity $c_e$, add a unit loop of conductivity $(Dm_v-K_{vv})/2$, and use density $2/D$ times the corresponding conductivity. The open-edge generator is $-(D/2)\partial_x^2$, with continuous temperatures and conductivity-weighted Kirchhoff conditions. The total capacity is $\sum_vm_v$. Compactness strictly inside the positive coefficient region supplies all coefficient bounds.
+
+The exact port impulse, including every propagation image, is
+$$
+H_\vartheta^D(s)=H_{\rm fixed}^D(s)+C\sum_iw_i\Phi_s^D(\lambda_i),\qquad
+\Phi_s^D(\lambda)=\sum_{\ell\in\mathbb Z}e^{-s a_\ell(\lambda)},
+$$
+$$
+\theta(\lambda)=\arccos(1-\lambda/D),\qquad
+a_\ell(\lambda)=\frac D2(\theta(\lambda)+2\pi\ell)^2,\qquad a=a_0,
+\tag{57.3}
+$$
+where $C$ is fixed, nonzero, positive semidefinite and rank one. Thus full matrices are equivalent to the scalar replies after known subtraction. The centered static correction from §50 is $\mathbf1\mathbf1^\ast/(6D\sum_vm_v)$. Since $\mathbf1^\ast f=0$, the actual target is exactly
+$$
+Q_\vartheta=Q_0+\kappa\sum_i\frac{w_i}{\lambda_i},\qquad \kappa>0. \tag{57.4}
+$$
+Neither a finite-network heat approximation nor a surrogate static functional is used.
+
+Put $x_i=e^{-t a(\lambda_i)}$, $z_{i\ell}=e^{-t a_\ell(\lambda_i)}$ for $\ell\ne0$. The raw scalar moment map is
+$$
+F_h=\sum_iw_i\left(x_i^h+\sum_{\ell\ne0}z_{i\ell}^h\right),\qquad 1\le h\le m. \tag{57.5}
+$$
+Uniformly on a slightly larger separated positive box, $x_{i+1}/x_i\le e^{-ct}$, and every nonzero image lies below $x_q$ for large $t$. Moreover, for each fixed $N$,
+$$
+\sum_{i,\ell\ne0}(1+|\ell|)^N z_{i\ell}\le C_Nx_qe^{-ct}. \tag{57.6}
+$$
+Indeed $\theta<\pi/3$ and the nonzero-image exponents have a uniform gap above every principal exponent and grow quadratically in $|\ell|$. On an open neighborhood of the positive spectral compact set, $a_\ell^{(k)}=O_k(1+|\ell|)$ for every fixed $k\ge1$. Differentiated image sums therefore converge normally, including the second derivatives needed for smooth flow dependence. Polynomial factors in $t$ are absorbed by reducing $c$. Uniform bounds on all derivatives of the resulting vector field as $t\to\infty$ are unnecessary.
+
+**Hermite rows and all images.** Treat $x_q$ as a simple node and the other nodes as double nodes. For $j<q$ define
+$$
+U_j(X)=\frac{X-x_q}{x_j-x_q}
+ \prod_{i<q,\ i\ne j}\left(\frac{X-x_i}{x_j-x_i}\right)^2,
+\quad V_j(X)=[1-(X-x_j)U_j'(x_j)]U_j(X),
+\quad W_j(X)=\frac{X-x_j}{x_j}U_j(X). \tag{57.7}
+$$
+Their degrees are at most $m$. Both vanish at $x_q$, and at every slow node $x_i$, $i<q$,
+$$
+V_j(x_i)=\delta_{ij},\quad V_j'(x_i)=0,\quad
+W_j(x_i)=0,\quad x_iW_j'(x_i)=\delta_{ij}. \tag{57.8}
+$$
+No vanishing derivative at the simple node $x_q$ is asserted. On $0\le X\le x_q$,
+$$
+|V_j'(X)|+|W_j'(X)|\le C_q/x_j. \tag{57.9}
+$$
+To verify the bound, take neighboring node ratios at most $1/2$. A factor $|(X-x_i)/(x_j-x_i)|$ is at most $2$ for $i<j$ and at most $2x_i/x_j$ for $i>j$. The derivative of its square is respectively $O(1/x_i)$ or $O(x_i/x_j^2)$, both $O(1/x_j)$. The simple prefactor is $O(x_q/x_j)$ with derivative $O(1/x_j)$. The product rule gives bounded $U_j$ and $x_jU_j'$ on the small interval. Also
+$$
+U_j'(x_j)=\frac1{x_j-x_q}+2\sum_{i<q,\ i\ne j}\frac1{x_j-x_i}=O(1/x_j).
+$$
+The affine factors in (57.7) and their derivatives now give (57.9).
+
+Subtract the constant of each polynomial, writing $P=V_j-V_j(0)$ or $P=W_j-W_j(0)$. These are legal linear combinations of the observed $m$ moments, and $|P(X)|\le C_qX/x_j$ on $[0,x_q]$. At each physical point **freeze these polynomial coefficients** before applying the rows to $dF$. With pivot differentials $(dw_i,d\xi_i)_{i<q}$, where $d\xi_i=dx_i/x_i=-t a'(\lambda_i)d\lambda_i$, the principal-image pivot becomes $\operatorname{diag}(I,\operatorname{diag}(w_i))$. Constant subtraction leaves weight differences and rate derivatives unchanged.
+
+For image weight columns the perturbation is bounded by $C\sum_{i,\ell\ne0}z_{i\ell}/x_{q-1}$, including the dependent weight $w_q$. For log-rate columns use
+$$
+\frac{dz_{i\ell}}{d\xi_i}=\frac{a_\ell'(\lambda_i)}{a'(\lambda_i)}z_{i\ell}
+$$
+and (57.6), (57.9). Thus the transformed actual pivot is a uniformly $o(1)$ perturbation of the displayed diagonal block and has bounded inverse. This proves raw pivot nonsingularity without claiming uniform raw conditioning. The free fastest-rate column is $O(t x_q/x_{q-1})$ in these same rows. Solving $dF=0$ therefore gives
+$$
+\frac{dw_i}{d\lambda_q}=O(te^{-ct}),\qquad
+\frac{d\xi_i}{d\lambda_q}=O(te^{-ct}),\qquad
+\frac{d\lambda_i}{d\lambda_q}=O(e^{-ct}),\quad i<q. \tag{57.10}
+$$
+
+**Continuation and exact determinant transfer.** Write $r=\lambda_q$ and let $y$ collect the slow rates and independent weights. For each fixed $t$, solve the smooth physical ODE
+$$
+y'(r)=-(\partial_yF)^{-1}\partial_rF. \tag{57.11}
+$$
+Choose the final prior cube $B$ inside the larger box and a fixed concentric smaller cube $A$. The uniform displacement bound (57.10) lets every solution starting in $A$ continue over the entire $r$-interval $I$ of $B$, staying strictly inside its slow-coordinate faces, for sufficiently large $t$. Its exact transcript is constant, and
+$$
+\frac{dQ}{dr}=-\frac{\kappa w_q}{r^2}+O(te^{-ct})\le-d<0 \tag{57.12}
+$$
+with $d$ fixed. All these cubes and constants are chosen before the design or seed.
+
+For a fixed small $\delta>0$, chosen so a forward $r$-shift from $A$ remains in $B$, let $\Psi_\delta$ be this flow. It is injective, with reverse-flow inverse. Applying $(F,r)$ at its two ends yields the exact identity
+$$
+|\det D\Psi_\delta(z)|
+ =\frac{|\det\partial_yF(z)|}{|\det\partial_yF(\Psi_\delta(z))|}. \tag{57.13}
+$$
+This uses only local inverse charts: $D(F,r)(\Psi_\delta z)D\Psi_\delta(z)=D(F,r)(z)$. No global fibre parameterization is required for this transfer.
+
+For the principal image alone the raw physical pivot determinant has absolute value
+$$
+\Delta_t=
+\prod_{j<q}[w_jt a'(\lambda_j)x_j]\,
+\prod_{j<q}(x_j-x_q)^2\,
+\prod_{i<j<q}(x_i-x_j)^4. \tag{57.14}
+$$
+Append the mass row and the evaluation column at $x_q$ to the monomial confluent Vandermonde matrix, subtract that column from the other value columns, and expand in the mass row. Multiplying the slow derivative columns by $-w_jt a'(\lambda_j)x_j$ gives (57.14). There is no $w_q$ factor or missing factorial. The frozen Hermite transformation above shows, for the **actual** image sum,
+$$
+|\det\partial_yF|=\Delta_t(1+o(1)) \tag{57.15}
+$$
+uniformly on the box; the same row transformation is applied to the principal and actual matrices, so its possibly large determinant cancels.
+
+Between any two points of one continued graph, slow rates change by $O(e^{-ct})$ and weights by $O(te^{-ct})$. Thus slow-node ratios at its ends tend uniformly to one. In each difference in (57.14) factor out the larger node; the remaining factor is $1+O(e^{-ct})$. The possibly large relative motion of $x_q$ causes no difficulty since $x_q/x_j$ remains exponentially small for every $j<q$ at both ends. Consequently the actual determinant ratio tends uniformly to one over the whole interval $I$. Increase $t_0$ so all these ratios lie in $[1/2,2]$.
+
+For $E(z)=|\widehat Q(F(z))-Q(z)|$, identical replies and (57.12) give $E(z)+E(\Psi_\delta z)\ge d\delta$. Integration and the exact Jacobian bound from (57.13) imply
+$$
+d\delta|A|\le\int_A(E+E\circ\Psi_\delta)\le3\int_BE.
+\tag{57.16}
+$$
+The two sets need not be disjoint. This already proves the fixed-prior bound $d\delta|A|/(3|B|)$.
+
+**Fixed-fastest-node injectivity and the full conditional floor.** The integrated argument alone would not prove a uniform conditional floor. Here it can be strengthened. Fix $r\in I$ and compare two $q$-atom laws in $B$ with the same exact replies. Both contain $r$, so their union has at most $2q-1$ distinct nodes. Their signed difference annihilates mass and all $m$ actual heat tests. For a union of $n$ nodes, select mass and the first $n-1$ harmonic tests. Gaussian periodization identifies these tests, up to nonzero row factors and an ordering permutation, with the reflected heat rows of §51.1, including the stationary row for mass. Its strict evaluation determinant makes this $n$-by-$n$ system invertible. The signed difference is zero. Ordered distinct nodes and positive weights then identify all chart coordinates. This is global injectivity in $y$ at each fixed $r$, not just local pivot invertibility.
+
+For a fibre meeting $A$, (57.11) supplies a point in $B$ at every $r\in I$. Fixed-$r$ injectivity excludes every other branch. Thus its whole intersection with $B$ is exactly that continuation graph over $I$. The uniform prior and coarea, or the local change of coordinates $(y,r)\mapsto(F,r)$, give conditional density
+$$
+p(r\mid F)=
+\frac{|\det\partial_yF(y(r),r)|^{-1}}
+ {\displaystyle\int_I|\det\partial_yF(y(s),s)|^{-1}ds}.
+\tag{57.17}
+$$
+As usual this conditional statement is for almost every transcript. If $L=|I|$, determinant comparability gives $p(r\mid F)\ge1/(2L)$ throughout $I$. By (57.12), $|Q(r)-Q(s)|\ge d|r-s|$. For any estimate $b$,
+$$
+2L\int_I|Q(r)-b|dr
+\ge\int_I\int_I|Q(r)-Q(s)|dr\,ds
+\ge dL^3/3.
+$$
+Hence the conditional risk is at least $dL/12=:c_{\rm cond}$. The probability of reaching a fibre meeting $A$ is at least $\pi(A)$, so (57.2) follows also with $c_B=\pi(A)dL/12$. One may take the smaller of this constant and that in (57.16).
+
+Condition on the independent private seed to fix $t$ and apply the same constants, then average. An exact-query procedure can generate the specified independent additive noise internally and run any noisy estimator on the simulated record. Its risk equals the noisy risk, proving the same lower bound. $\square$
+
+**Exact algebra check and scope.** The companion `check.py` was run with `python3 -B check.py`: exact SymPy rational arithmetic passed for every $q=2,3,4,5,6$. At nodes $x_i=(q+1-i)/(q+1)$ it verifies every cardinal identity (57.8), both values at $x_q$, and
+$$
+\left|\det\left[
+ (x_j^h-x_q^h)_{j<q}\ \big|\ (h x_j^{h-1})_{j<q}
+ \right]_{h=1}^{2q-2}\right|
+=\prod_{j<q}(x_j-x_q)^2\prod_{i<j<q}(x_i-x_j)^4.
+$$
+The output for each of these five integers is `q=…: exact cardinal functions and confluent pivot determinant passed`. This finite exact check supports the algebra; the Hermite and confluent Vandermonde arguments above prove it for every $q$, and the image estimates supply the analytic transfer. This is an ordinary analytic proof, not Lean/kernel certification.
+
+For $q=2$ the present harmonic design is only $(t,2t)$ with $t\ge t_0$. Theorem 56.1 is strictly stronger in its timing scope: it covers up to two unrestricted positive ages selected causally from earlier replies, including mixed early/late ages and arbitrarily close or widely separated pairs. The present theorem extends the fixed-chart late harmonic argument to every $q\ge2$; it does not establish unrestricted adaptive timing, nonharmonic late lists, or mixed early/late lists for $q>2$. The audit's original conditional-floor objection is resolved specifically by fixed-fastest-node injectivity and (57.17), not by (57.16) alone. [Detailed revised proof](../kirchhoff-late-harmonic-fibres-20261204/proof.txt)
+
