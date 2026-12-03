@@ -1,0 +1,4 @@
+## 168. Entropy charged to score loss under environment compression
+
+Use the supported finite-dimensional conventions of the first volume, with retained system $R=\mathbb C^2$, source $\rho$, reference $\sigma$, marginals $P,Q$, and $Q>0$. Let $e$, $\Delta>0$ and $S=e^2/\Delta$ denote the ordinary full trace-norm error, Umegaki loss and score. Under an environment CPTP map write $e_T,\Delta_T,S_T$ for the recomputed quantities and set $S_T=0$ at $\Delta_T=0$. [Ordinary Petz definitions and protected compression](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md) · [Retained-qubit bound](https://github.com/the-omega-institute/trureturing/blob/25695425c149b63c11803d3e036367b882d5db3c/D5/S3/Quantum/Recovery/PetzRetainedQubitPairing.lean)
+

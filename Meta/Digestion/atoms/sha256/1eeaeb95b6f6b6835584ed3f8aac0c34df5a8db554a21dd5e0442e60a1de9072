@@ -1,0 +1,22 @@
+**Proposition 168.2 (Bounded reflection pressure at a fixed marginal).** Fix a faithful joint reference $\sigma$ and a faithful retained source marginal $P$. Let $\mathcal F$ be the densities with this marginal, $d=D(P\Vert Q)$, and $Y$ be their common ordinary benchmark. For Hermitian $H$ define
+$$
+\Psi(H)=\inf_{Z=Z^\ast}\big[\log\operatorname{Tr}\exp(\log\sigma+H+Z\otimes I)-\operatorname{Tr}PZ\big],
+$$
+where $Z$ acts on the retained space. For any $c>0$,
+$$
+\max_{\rho\in\mathcal F}\big[\|\rho-Y\|_1^2-c\Delta(\rho)\big]
+=c\max_{0\le u\le4/c,\ K=K^\ast=K^{-1}}
+\big[\Psi(uK)-u\operatorname{Tr}(KY)-cu^2/4+d\big].
+$$
+If this maximum is positive then each maximizing $\rho$ is faithful and has an invertible residual $\rho-Y$ when the environment dimension is at least two. It satisfies $\log\rho=\log\sigma+u\operatorname{sign}(\rho-Y)+Z\otimes I$ with $u=2\|\rho-Y\|_1/c$ and the field $Z$ enforcing the retained marginal.
+
+Minimize $\operatorname{Tr}\exp(\log\sigma+H+Z\otimes I)-\operatorname{Tr}PZ$ over Hermitian $Z$. Its Hessian is the positive logarithmic-mean quadratic form for the positive exponential. For eigenvalue extremes $m\le M$ of $Z$, least eigenvalue $a$ of $\log\sigma+H$, and $p=\lambda_{\min}(P)>0$, the objective is at least $e^{a+M}-M+p(M-m)$. Sublevels are compact. Stationarity gives the unique $\omega_H=\exp(\log\sigma+H+Z_H\otimes I)$ with retained marginal $P$. The trace is one. The constrained Gibbs identity is
+$$
+\operatorname{Tr}H\rho-D(\rho\Vert\sigma)
+=\Psi(H)-D(\rho\Vert\omega_H),\qquad
+\Psi(H)=-\operatorname{Tr}PZ_H .
+$$
+Indeed each field gives an upper bound on the left by the variational formula for the normalized exponential. Equality holds at $\rho=\omega_H$ and $Z=Z_H$. Optimize the scalar identity $e^2/c=\max_{0\le u\le4/c}(ue-cu^2/4)$ using trace duality over Hermitian joint reflections $K$. Compactness gives the stated identity. Freeze a maximizing $u$ and a sign reflection at a positive optimizer. Gibbs uniqueness forces the optimizer to be $\omega_{uK}$. If the residual has a kernel vector $v$, both sign extensions differing by $2|v\rangle\langle v|$ must produce the same $\rho$. Subtracting the two logarithm identities gives a rank-one nonzero matrix of the form $(Z_--Z_+)\otimes I$. This is impossible for environment dimension at least two.
+
+For a fixed actual compressed source, the same variational expression holds with the additional term $-D(\rho_T\Vert\omega_{T,uK})$ inside the maximum over $u,K$, using its recomputed benchmark and faithful compressed reference. This term follows from the constrained Gibbs identity before optimizing the source. The universal sign of the reflection pressure at $c=6$ remains open.
+
