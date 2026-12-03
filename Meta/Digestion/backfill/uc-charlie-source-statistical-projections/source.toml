@@ -1,0 +1,5 @@
+source_id = "uc-charlie-source-statistical-projections"
+path = "docs/develop/theory/UC_CHARLIE_SOURCE_STATISTICAL_PROJECTIONS.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

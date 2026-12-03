@@ -1,0 +1,11 @@
+## 1. The observed class and its exact capacities
+
+Let $\mathcal U$ denote the full binary independent-source class of the previous volume. Define $\mathcal C\subseteq\mathcal U$ by
+
+$$
+Q(a,b,c)=\gamma_c\int A(a\mid b,\alpha)B(b\mid\alpha,c)\,d\lambda(\alpha),
+\qquad \gamma_0+\gamma_1=1.
+$$
+
+Here the left source $\alpha$ and right binary source label $c$ are independent; Charlie returns $c$ for both values of $b$. Alice and Bob may randomize, and latent alphabets are unrestricted. Extra right-source randomness conditional on $c$ is absorbed into Bob's response by independence. All probability laws are normalized, null laws may have zeros, logarithms are natural, and $0\log0=0$ with the usual infinite-KL convention. Unless a fixed marginal is explicitly imposed, every observed probability may vary in a projection onto $\mathcal C$.
+

@@ -1,0 +1,24 @@
+**Proposition 5.2 (Induced norm and a conditional interchange criterion).** Write $W_z=M^{\circ z}$ for entrywise powers, $p=1/(1-z)$, $q=1/z$, and
+
+$$
+F(z)=\max_{u,v\in\Delta_2}A(z;M,uv^{\mathsf T})
+=\|W_z\|_{\ell_p^2\to\ell_q^2},\qquad 0<z<1.
+$$
+
+This is also the maximal affinity over $\det N\le0$. The exact general formula, without an interchange assumption, is
+
+$$
+E(P)=-\log\max_{u,v}\inf_{0<z<1}A(z;M,uv^{\mathsf T}).
+$$
+
+The envelope $F$ is strictly convex in the interior, has endpoint limits one, and has a unique interior minimizer $z_*$. If some maximizing product $R_*$ at $z_*$ has $\partial_z A(z_*;M,R_*)=0$, then it forms the saddle
+
+$$
+A(z_*;M,N)\le A(z_*;M,R_*)\le A(z;M,R_*)
+\quad(\det N\le0,\ 0<z<1),
+$$
+
+and $E(P)=-\log F(z_*)$. Uniqueness of the maximizing product at $z_*$ is a sufficient condition for that derivative criterion.
+
+Proof. Substitute $x_i=u_i^{1-z}$, $y_j=v_j^{1-z}$, so $\|x\|_p=\|y\|_p=1$ and the affinity is $x^{\mathsf T}W_zy$. Duality gives the norm formula; absolute values show that restricting to nonnegative vectors loses nothing. The determinant reduction is the simultaneous segment argument in Theorem 5.1. Every fixed-$z$ maximizing product is positive: adding a small missing coordinate gives a gain of order $\epsilon^{1-z}$ against normalization loss of order $\epsilon$. For strict convexity choose a maximizing product at an interior convex combination of two parameters. It is positive and differs from $M$, so its own sum of exponentials has strictly positive second derivative, giving the strict convexity inequality for $F$. Hölder gives $F(z)<1$ inside, and any positive product bounds its endpoint limits below by one; the upper bound is one. Therefore $z_*$ is unique and interior. A zero derivative makes $z_*$ minimize the convex fixed-$R_*$ affinity, proving the saddle and interchange. If the maximizer at $z_*$ is unique, compactness forces every sequence of maximizing products at parameters tending to $z_*$ to converge to it. The difference-quotient bounds then identify the envelope derivative at $z_*$ with its partial derivative. That partial derivative extends continuously to product boundary points on compact interior $z$ intervals because $q^{1-z}\log q\to0$. Thus $F'(z_*)=0$ proves the sufficient condition.
+

@@ -1,0 +1,19 @@
+**Theorem 5.3 (Asymmetric weak-coupling saddle and failure of a single likelihood ratio).** If $0<J\le1$, the saddle of Proposition 5.2 exists with a unique $R_*$ and a unique eight-cell least-favorable law. For the original physical violating branch this always applies. Nonetheless the likelihood-ratio test against that single law at threshold one can have worst null error equal to one for every sample size.
+
+Proof. For fixed $z$, holding one product marginal fixed gives the unique best response $u_i\propto(\sum_jM_{ij}^zv_j^{1-z})^{1/z}$, and similarly for $v$. In log odds $x=\log(u_0/u_1)$, $y=\log(v_0/v_1)$ the simultaneous updates are
+
+$$
+x'=\frac1z\log\frac{r^ze^{(1-z)y}+A^z}{B^ze^{(1-z)y}+t^z},\qquad
+y'=\frac1z\log\frac{r^ze^{(1-z)x}+B^z}{A^ze^{(1-z)x}+t^z}.
+$$
+
+For positive $a,b,c,d$ with $ad>bc$, the maximal derivative of $\log[(ae^s+b)/(ce^s+d)]$ is $(\sqrt{ad}-\sqrt{bc})/(\sqrt{ad}+\sqrt{bc})$, attained at $e^s=\sqrt{bd/(ac)}$. Thus each update has Lipschitz constant
+
+$$
+L_z=\frac{1-z}{z}\tanh(zJ)<(1-z)J\le1-z<1.
+$$
+
+A positive global maximizing pair exists and is a fixed point; contraction on finite log odds gives uniqueness and geometric convergence from any starting point. The envelope criterion now gives the saddle. More generally $L_{z_*}<1$ alone suffices at the envelope minimizer, even if $J>1$. A determinant-negative table improves strictly on the segment at $z_*$ and cannot maximize there. Any least-favorable table must maximize this same affinity, so the aggregate is unique; strict Hölder inside positive fibers gives the unique lift. The physical bound in §4 makes the contraction factor uniformly at most $\frac14\log(17/13)$ over its entire violated branch.
+
+For the likelihood-ratio assertion choose an aggregate cell $j$ with $M_j>R_{*,j}$, which exists since $M\ne R_*$. The point mass on that aggregate cell has zero determinant and lifts to $\mathcal C$ with $P$'s conditionals. Under this fixed iid null the full likelihood ratio is $(M_j/R_{*,j})^n>1$ with probability one. Hence that single-pair test accepts $P$ surely. The uniform exponent is attained by the type test, not certified by a uniform error bound for this likelihood-ratio rule.
+

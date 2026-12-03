@@ -1,0 +1,13 @@
+## 5. Fixed unknown iid testing, exact exponent and saddle criteria
+
+In this section $P>0$ and $P\notin\mathcal C$. A randomized test $T_n$ accepts $P$ with probability $T_n(x^n)$. The experiment has alternative $P^{\otimes n}$ and null $\{Q^{\otimes n}:Q\in\mathcal C\}$: one unknown $Q$ generates all observations. Define
+
+$$
+R_n=\inf_{T_n}\max\left\{\mathbb E_{P^{\otimes n}}(1-T_n),\
+\sup_{Q\in\mathcal C}\mathbb E_{Q^{\otimes n}}T_n\right\},\quad
+A(z;P,Q)=\sum_xP_x^zQ_x^{1-z},\quad
+C(P,Q)=-\log\inf_{0<z<1}A(z;P,Q).
+$$
+
+For a null law with zeros, $A(0+;P,Q)=1$ and $A(1-;P,Q)=P(\operatorname{supp}Q)$, not necessarily one. Endpoint values below always mean these one-sided limits. In particular an infimum for a fixed $Q$ may occur only at an endpoint.
+

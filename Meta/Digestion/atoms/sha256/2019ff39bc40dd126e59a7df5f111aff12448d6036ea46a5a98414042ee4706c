@@ -1,0 +1,83 @@
+**Proposition 3.1 (A full-classical law at positive distance from the smaller class).** Keep exactly the three-label left source, depolarized Bell right source, Alice tables, separable Bob projections and fixed Charlie effects of the previous volume, Proposition 1.1. At $u=1/8$, visibility $v=1$ and $s=7v/10=7/10$, the eight probabilities in order $000,001,010,011,100,101,110,111$ are
+
+$$
+P=\frac1{320}(17,3,34,6,3,17,120,120).
+$$
+
+This law belongs to $\mathcal U$ but not $\mathcal C$. Its offending pair is $(b,a)=(1,0)$ for $c=0$ and $(1,1)$ for $c=1$, and
+
+$$
+M=\frac1{160}\begin{pmatrix}17&70\\13&60\end{pmatrix},\quad
+\Delta=\frac{11}{2560},\quad m=\frac{87}{160},\quad n=M_{\rm col}(0)=\frac3{16}.
+$$
+
+The exact TV distances, with free and fixed Charlie marginal respectively, are $11/2080$ and $11/1392$. The forward-KL and squared Hellinger distances are the strictly positive values of Theorem 2.3 for this $M$.
+
+Proof. The original family has $k=u(1+s)/4$, $l=u(1-s)/4$, $d_c=1/2-u$ and tables $P(a,0,c)=\left(\begin{smallmatrix}k&l\\l&k\end{smallmatrix}\right)$, $P(a,1,c)=\left(\begin{smallmatrix}2k&2l\\d_c&d_c\end{smallmatrix}\right)$. These give the displayed probabilities directly. In the previous volume's witness notation, $D^2=2809/25600$, $D=53/160$ and $W=19/25600>0$. Its Theorem 3.1 gives full-classical attainment; indeed $1/8>16660/167157$. The positive determinant proves exclusion from $\mathcal C$ independently of that full-classical construction.
+
+For free marginal, $\Delta/(b+d)=11/2080<d-c=57/160$. Transfer this amount from $r$ to $B$, obtaining
+
+$$
+N_{\rm free}=\begin{pmatrix}21/208&7/16\\9/104&3/8\end{pmatrix}.
+$$
+
+It has zero determinant and first-row mass $7/13$, different from $87/160$. For fixed marginal transfer $11/1392$ from $t$ to $B$, obtaining
+
+$$
+N_{\rm fixed}=\begin{pmatrix}17/160&7/16\\1241/13920&511/1392\end{pmatrix}.
+$$
+
+Both tables lift as in Lemma 2.1. The forward-KL product table is $\frac1{2560}\left(\begin{smallmatrix}261&1131\\219&949\end{smallmatrix}\right)$, which also keeps the Charlie marginal. In particular the exact positive KL distance is
+
+$$
+\frac1{160}\left(17\log\frac{272}{261}+70\log\frac{1120}{1131}
++13\log\frac{208}{219}+60\log\frac{960}{949}\right),
+$$
+
+and the exact positive Hellinger value is Theorem 2.3 with $\sqrt{rt}-\sqrt{AB}=(\sqrt{1020}-\sqrt{910})/160$. This is a strict observable separation of the two classical classes for the original physical construction.
+
+The following rational calculation recomputes the fixture from the Bell trace identity, rather than taking its eight-cell table as input. Here $X,Z$ are Pauli matrices and the weights and response tables are the original ones. It checks this finite fixture and its attained table distances.
+
+```python
+from fractions import Fraction as F
+I = ((F(1), F(0)), (F(0), F(1)))
+X = ((F(0), F(1)), (F(1), F(0)))
+Z = ((F(1), F(0)), (F(0), F(-1)))
+zero = ((F(0), F(0)), (F(0), F(0)))
+def combine(A, B, a=F(1), b=F(1)):
+    return tuple(tuple(a*A[i][j]+b*B[i][j] for j in range(2)) for i in range(2))
+H0 = (combine(I, X, F(1,2), F(1,2)),
+      combine(I, Z, F(1,2), F(1,2)), zero)
+O = (combine(X, Z, F(7,10), F(-7,10)),
+     combine(X, Z, F(-7,10), F(-7,10)))
+weights = (F(1,8), F(1,8), F(3,4))
+alice = ((0,0), (1,0), (0,1))
+P = {(a,b,c): F(0) for a in range(2) for b in range(2) for c in range(2)}
+for x, w in enumerate(weights):
+    for b in range(2):
+        H = H0[x] if b == 0 else combine(I, H0[x], F(1), F(-1))
+        for c in range(2):
+            C = combine(I, O[b], F(1,2), F((-1)**c,2))
+            # <Phi+|H tensor C|Phi+> = Tr(H^T C)/2.
+            P[alice[x][b],b,c] += w*sum(H[i][j]*C[i][j] for i in range(2) for j in range(2))/2
+assert [P[k] for k in sorted(P)] == [F(x,320) for x in (17,3,34,6,3,17,120,120)]
+r, t = P[0,1,0], P[1,1,1]
+m = sum(p for (a,b,c),p in P.items() if c == 0)
+A, B = m-r, 1-m-t
+M = (r,A,B,t)
+delta = r*t-A*B
+assert delta == F(11,2560) and m == F(87,160)
+dfree, dfixed = delta/(t+A), delta/max(m,1-m)
+assert (dfree,dfixed) == (F(11,2080),F(11,1392))
+for N, cost in (((r-dfree,A,B+dfree,t),dfree),
+                ((r,A,B+dfixed,t-dfixed),dfixed)):
+    assert sum(N) == 1 and min(N) >= 0 and N[0]*N[3] == N[1]*N[2]
+    assert sum(abs(p-q) for p,q in zip(M,N))/2 == cost
+s, u = F(7,10), F(1,8)
+Bs = (4-3*s+s*s)/(1+s)
+D2 = F(1,4)-(1+3*s)*u/2+(s+3)**2*u*u/4
+assert D2 == F(53,160)**2
+assert 2*P[0,0,0]*(F(53,160)-F(1,2)+Bs*u) == F(19,25600)
+print("EXACT_UC_PROJECTION_FIXTURE_PASSED")
+```
+
