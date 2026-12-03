@@ -1,0 +1,53 @@
+**Continuation and determinant transfer on full physical fibres.** Let $M_0$ be the raw independent slow principal pivot in the physical coordinates $y$, before mass compensation and image corrections. Reorder its columns into pairs when computing the absolute determinant. Equation (59.2) gives
+$$
+\Delta_{\boldsymbol t}(\vartheta):=|\det M_0|
+ =C(\tau)\prod_{j=1}^n[w_j\alpha'(\lambda_j)]
+ e^{-2T\sum_j a_j}\prod_{i<j\le n}(a_j-a_i)^4 Z(b). \tag{59.17}
+$$
+There is no $w_q$ factor. Apply the same frozen row transformation and physical column scaling to $M_0$ and $\partial_yF$. These transformations cancel in their determinant quotient. From (59.15),
+$$
+\frac{|\det\partial_yF|}{\Delta_{\boldsymbol t}}=1+O(\varepsilon_T). \tag{59.18}
+$$
+This is a relative estimate for the actual full-image determinant, even when raw determinants are very small.
+
+Along an exact fibre, the ages and hence $C(\tau)$ are fixed. By (59.4),
+$$
+\frac{d}{dr}\log Z(b(r))=-2\sum_{j=1}^n\mu_j\frac{da_j}{dr}.
+$$
+Equation (59.16) bounds this by $C\varepsilon_T$, since $\mu_j\le\sigma_j$. The logarithmic derivative of $e^{-2T\sum a_j}$ is $O(T\varepsilon_T)$. Positive weight bounds, bounds on $\alpha'$ and its derivative, and slow-node separation bound the logarithmic derivatives of all other factors in (59.17) by $C\varepsilon_T$. Thus
+$$
+\left|\frac{d}{dr}\log\Delta_{\boldsymbol t}(y(r),r)\right|
+ \le C(1+T)\varepsilon_T. \tag{59.19}
+$$
+No upper bound on any $\mu_j$ or age is imposed.
+
+Choose a fixed cube $B$ inside the enlarged box and its closed concentric half-sized cube $A$. Let $I$ be the full $r$ interval of $B$, and $L=|I|>0$. Increase $T_0\ge1$ until the drift in (59.16), integrated over $I$, is smaller than the slow-coordinate margin from $A$ to the faces of $B$. The smooth ODE
+$$
+y'(r)=-(\partial_yF)^{-1}\partial_rF
+$$
+then continues every fibre starting in $A$ across all of $I$. Indeed it cannot reach a slow-coordinate face, and pivot invertibility and ordinary continuation on the enlarged box exclude any other finite obstruction. Integrating (59.19), and using (59.18) at both endpoints, allows a further fixed increase of $T_0$ so that
+$$
+\frac{|\det\partial_yF(y(r),r)|}
+ {|\det\partial_yF(y(s),s)|}\in[1/2,2],\qquad r,s\in I. \tag{59.20}
+$$
+All choices of $D,B,A,T_0$ have been made independently of the age list, policy and seed. Equivalently, the shift flow $\Psi_h$ along such a physical fibre satisfies
+$$
+|\det D\Psi_h(z)|=
+ \frac{|\det\partial_yF(z)|}{|\det\partial_yF(\Psi_h z)|},
+$$
+by differentiating $(F,r)\circ\Psi_h=(F,r+h)$.
+
+Differentiate the actual target (59.13) along the same fibre. The slow weight and rate contributions, including $w_q'=-\sum_{j\le n}w_j'$, are $O(\varepsilon_T)$. Therefore, after increasing $T_0$ once more,
+$$
+\frac{dQ_\vartheta}{dr}=-\frac{\kappa w_q}{r^2}+O(\varepsilon_T)
+ \le-d_0<0 \tag{59.21}
+$$
+with a fixed $d_0>0$.
+
+We must identify the whole fibre in the prior cube. At a fixed $r$, two candidate positive $q$-atom laws share that fastest node; their union has at most $2q-1$ nodes. Their signed difference annihilates mass and the $2q-2$ actual heat tests. If the union has $s$ distinct nodes, select mass and any $s-1$ of the distinct tests. Gaussian periodization gives
+$$
+\Phi_t^D(\lambda)=\frac{\pi}{\sqrt{2\pi Dt}}
+ h_{1/(2Dt)}(\theta(\lambda)).
+$$
+Thus, up to positive row factors and a permutation, the selected evaluation matrix is the one in Theorem 51.1, with its stationary mass row. Its determinant is nonzero. Every signed coefficient vanishes, and ordered positive atoms identify the chart point. This proves global injectivity in $y$ at each fixed $r$. The continuation from $A$ supplies a point at every $r\in I$; fixed-$r$ injectivity excludes any other branch anywhere in $B$. Hence every frozen fibre meeting $A$ is exactly the continued single graph over all of $I$, with (59.20) and (59.21) on its whole support.
+

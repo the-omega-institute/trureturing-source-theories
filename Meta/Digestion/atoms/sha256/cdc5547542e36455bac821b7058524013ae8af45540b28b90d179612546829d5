@@ -1,0 +1,28 @@
+**The conditional and unconditional floors.** For almost every reached padded transcript and seed whose fibre meets $A$, its entire conditional support is the graph over $I$ just proved. The uniform physical chart density and (59.20) imply
+$$
+p(r\mid\mathcal T_{\rm pad},U)=
+\frac{|\det\partial_yF(y(r),r)|^{-1}}
+ {\displaystyle\int_I|\det\partial_yF(y(s),s)|^{-1}\,ds}
+ \ge\frac1{2L}. \tag{59.24}
+$$
+Equation (59.21) gives $|Q(r)-Q(s)|\ge d_0|r-s|$. For any real estimate $v$ fixed on that transcript,
+$$
+2L\int_I|Q(r)-v|\,dr
+ \ge\int_I\int_I|Q(r)-Q(s)|\,dr\,ds
+ \ge\frac{d_0L^3}{3}.
+$$
+Combining this with (59.24) gives conditional absolute risk at least
+$$
+c_{\rm cond}=\frac{d_0L}{12}>0. \tag{59.25}
+$$
+The event that the reached fibre meets $A$ has probability at least $\pi(A)$: every parameter in $A$ lies on such a fibre for its own selected design. This event is measurable; for frozen ages and replies, meeting the compact cube $A$ is expressed by the vanishing of the minimum over $A$ of the continuous reply discrepancy. The minimum is continuous in the finite frozen ages and replies, and these are Borel functions of the reached history. Average the conditional bound, and then average over the independent seed, to obtain (59.12) with
+$$
+c_B=\pi(A)\frac{d_0L}{12}>0,
+\qquad \pi(A)=2^{-(2q-1)}
+$$
+for the chosen half-sized inner cube. The original estimate ignores padding, so this proves the original early-stopping and repeated-query assertions as well.
+
+Finally, an exact-query policy can draw the prescribed parameter-independent additive noise from extra independent randomness and execute a noisy policy on the simulated matrix replies. The auxiliary probability space carries the original seed and the synthetic noise draws independently of the physical parameter. Padding uses the deterministic rule above. Conditioning on this enlarged seed leaves the physical prior unchanged, so the exact bound applies. The selected ages remain Borel functions of earlier exact replies and the fixed simulated noise. Repeated ages reuse the cached exact matrix while receiving the required fresh simulated noise draws. This uses no more than the original number of distinct exact acquisitions; pad afterwards as above. The simulated original transcript and estimate have exactly the noisy experiment's law, so its risk obeys the same $c_B$. For $q=1$, with no acquisitions, strict monotonicity of $Q_0+\kappa/\lambda_1$ on a fixed nondegenerate interval supplies a positive absolute-risk floor directly. $\square$
+
+The reusable input is the unitary determinant interpolation estimate, with the Gelfand–Tsetlin minor law and Prékopa's marginal theorem supplying its Laplace bounds. The physical realization, strict reflected-heat determinants, static identity and sequential conditioning are those of §§50–53 and 56–58. The present result removes all relative timing restrictions for sufficiently late causal schedules at every $q\ge2$. For $q=2$ it is covered by the stronger §56 theorem at arbitrary positive ages. For general $q>2$, schedules mixing early and late ages remain outside this uniform-risk argument; §53's zero-exact-success result still applies at arbitrary positive ages. GPT Pro independently checked the orbital interpolation, pairwise determinant bound and sequential conditioning. The result is an analytic proof. Lean formalization remains open.
+

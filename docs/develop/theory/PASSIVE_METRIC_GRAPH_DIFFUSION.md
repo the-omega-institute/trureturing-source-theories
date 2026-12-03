@@ -2660,3 +2660,334 @@ For each of these four $q$ values the output is `q=…: weighted Hermite and det
 The theorem extends §57 from harmonic ages to every sufficiently late arithmetic list, with arbitrary small spacing or unbounded gaps and a step selected after the first actual reply. For $q=2$, §56 already allows arbitrary causal positive ages, including early ones. For general $q>2$, uniformly quantitative fixed-prior risk for non-arithmetic late schedules, freely adaptive later ages and mixed early/late lists remains a natural open direction; the exact-success obstruction of §53 continues to apply there.
 
 ## 追加锚（本行以下为增补区）
+
+## 59. Arbitrary late causal heat probes on one physical Kirchhoff chart
+
+The late arithmetic restriction in §58 can be removed, including when every new age is selected from all preceding replies. The determinant estimate below controls arbitrarily large age spreads by an exponentially tilted unitary orbit, rather than by an upper bound on the ages or their ratios.
+
+**引理 59.1 (Unitary determinant interpolation with unrestricted age spread).** Fix an integer $n\ge1$, a compact interval $[a_-,a_+]\subset(0,\infty)$, and positive constants $\delta,g$. Put $m=2n$. Let
+$$
+a_-\le a_1<\cdots<a_n\le a_+,\qquad a_{j+1}-a_j\ge\delta,
+\qquad 1\le t_1<\cdots<t_m<\infty.
+$$
+Write $T=t_1$, $\tau_k=t_k-T$, $f_s=(e^{-t_k s})_{k=1}^m$, and let $f'_s$ denote differentiation in $s$. The confluent interpolation matrix
+$$
+M=[f_{a_1},f'_{a_1},\ldots,f_{a_n},f'_{a_n}]
+$$
+is invertible. Define its interpolation functions by
+$$
+f_s=\sum_{j=1}^n\bigl[V_j(s)f_{a_j}+W_j(s)f'_{a_j}\bigr]. \tag{59.1}
+$$
+Let $U$ have normalized Haar law on $\mathrm U(m)$, and put
+$$
+X_i=(U^*\operatorname{diag}(\tau_1,\ldots,\tau_m)U)_{ii}\ge0,
+\qquad b=(a_1,a_1,\ldots,a_n,a_n),
+$$
+$$
+Z(b)=\mathbb E e^{-\sum_i b_iX_i},\qquad
+\frac{d\mathbb P_b}{d\mathbb P}=\frac{e^{-\sum_i b_iX_i}}{Z(b)},
+\qquad \mu_j=\mathbb E_b X_{2j-1}=\mathbb E_b X_{2j},\quad \sigma_j=1+\mu_j.
+$$
+Then
+$$
+|\det M|=C(\tau)e^{-2T\sum_j a_j}
+ \prod_{i<j}(a_j-a_i)^4 Z(b),
+\qquad
+C(\tau)=\frac{\prod_{k<\ell}(\tau_\ell-\tau_k)}{\prod_{k=1}^{m-1}k!}>0. \tag{59.2}
+$$
+There are finite constants $C,N$, depending only on $n,[a_-,a_+],\delta,g$, such that, for every such list of distinct finite ages, every $s\ge a_n+g$, every $j$, and $k=0,1$,
+$$
+|V_j^{(k)}(s)|+\sigma_j|W_j^{(k)}(s)|
+ \le C(1+T)^2(1+s)^N e^{-T(s-a_j)}. \tag{59.3}
+$$
+There is no bound on $t_m$, on any successive gap, on a reciprocal gap, or on $t_m/T$. With the ages held fixed, the orbital factor also satisfies
+$$
+\partial_{a_j}\log Z(b)=-2\mu_j. \tag{59.4}
+$$
+
+*Proof.* **The unitary determinant and its confluent limit.** Use the unitary Harish-Chandra–Itzykson–Zuber identity in the normalization
+$$
+\mathbb E e^{-\operatorname{tr}(\operatorname{diag}(c)U^*\operatorname{diag}(\tau)U)}
+ =\left(\prod_{k=1}^{m-1}k!\right)
+ \frac{\det[e^{-\tau_k c_i}]_{k,i=1}^m}{\Delta(-\tau)\Delta(c)},
+\qquad \Delta(c)=\prod_{i<j}(c_j-c_i). \tag{59.5}
+$$
+For the determinant identity see C. Itzykson and J.-B. Zuber, *The planar approximation. II*, DOI: 10.1063/1.524438. Initially the $c_i$ are distinct; the integral is smooth at all repeated spectral coordinates. Factor $e^{-Tc_i}$ from each exponential column and let successive pairs of $c_i$ tend to $a_j$, subtracting the first column of each pair from the second and dividing by the within-pair gap. The within-pair Vandermonde factors cancel these divisions. Every two different pairs contribute $(a_j-a_i)^4$. This proves (59.2), hence invertibility. Differentiating the defining finite orbital integral gives (59.4); the equal-coordinate tilt is invariant under exchanging the two columns in each pair. Equation (59.1) immediately gives
+$$
+V_j(a_i)=\delta_{ij},\quad V'_j(a_i)=0,\quad
+W_j(a_i)=0,\quad W'_j(a_i)=\delta_{ij}. \tag{59.6}
+$$
+
+**Log-concavity and two Laplace estimates.** The ordered spectra of all leading principal minors of a uniform unitary orbit with distinct top spectrum $\tau$ have uniform joint density on the Gelfand–Tsetlin interlacing polytope. The minor-orbit description is the one used in Y. Baryshnikov, *GUEs and queues*, DOI: 10.1007/PL00008760. Here its needed density can be obtained directly. For a $k$-dimensional orbit with ordered eigenvalues $x_1<\cdots<x_k$, the squared coordinates $p_\ell$ of the deleted unit vector are uniform on the simplex $p_\ell>0$, $\sum p_\ell=1$. If $y_1<\cdots<y_{k-1}$ are the interlacing minor eigenvalues, then
+$$
+\frac{\prod_{r=1}^{k-1}(z-y_r)}{\prod_{\ell=1}^k(z-x_\ell)}
+ =\sum_{\ell=1}^k\frac{p_\ell}{z-x_\ell},\qquad
+p_\ell=\frac{\prod_r(x_\ell-y_r)}{\prod_{d\ne\ell}(x_\ell-x_d)}>0.
+$$
+The Jacobian from $y$ to $(p_1,\ldots,p_{k-1})$ has absolute value $\Delta(y)/\Delta(x)$: differentiate the displayed residues and apply the Cauchy determinant formula. Thus the transition density is
+$$
+(k-1)!\frac{\Delta(y)}{\Delta(x)}.
+$$
+Conjugation invariance makes the minor eigenvectors conditionally Haar. Iterating the transition densities telescopes all intermediate Vandermondes, leaving a constant density on the convex interlacing polytope with top row $\tau$.
+
+For the orbit matrix in the statement, $X_i$ is the trace of its leading $i$-minor minus the trace of its leading $(i-1)$-minor, with the zero-dimensional trace taken as zero. It is therefore an affine function of the interlacing array. The tilt $e^{-\sum b_iX_i}$ is the exponential of an affine function on that polytope. Its density is log-concave, and Prékopa's marginal theorem implies that each $X_i$ under $\mathbb P_b$ has a log-concave marginal density.
+
+For the marginal theorem see András Prékopa, *On logarithmic concave measures and functions*, Acta Scientiarum Mathematicarum (Szeged) 34 (1973), 335–343.
+
+For completeness, if a nonnegative log-concave random variable $X$ has positive mean $\mu$, then
+$$
+\mu\,\mathbb E e^{-dX}\le\frac{C}{d},\qquad d>0. \tag{59.7}
+$$
+For a nondegenerate continuous law let $M_X>0$ be a median and $S(x)=\mathbb P(X>x)$. Its survival function is log-concave, again by Prékopa's marginal theorem. Since $S(0)=1$ and $S(M_X)=1/2$, concavity of $\log S$ gives
+$$
+S(x)\ge e^{-(\log2)x/M_X}\quad(0\le x\le M_X),\qquad
+S(x)\le e^{-(\log2)x/M_X}\quad(x\ge M_X).
+$$
+It follows that
+$$
+\mu=\int_0^\infty S(x)\,dx
+ \le M_X\left(1+\frac1{2\log2}\right),\qquad
+\mathbb P(X\le x)\le\frac{x}{M_X}\quad(x\ge0).
+$$
+Integration by parts against $e^{-dx}$ yields $\mathbb E e^{-dX}\le1/(dM_X)$, proving (59.7). If $X$ is deterministic, use $xe^{-dx}\le1/(ed)$; the zero variable causes no difficulty. Peeling off half the exponent, and using $\sup_{x\ge0}x^k e^{-dx/2}\le C_g$ for $d\ge g$ and $k=0,1$, now gives
+$$
+(1+\mathbb E_b X_J)\,
+ \mathbb E_b[X_J^k e^{-dX_J}]\le C_g,
+\qquad d\ge g,\quad k=0,1. \tag{59.8}
+$$
+
+We also need a mixed estimate for the equal pair $J=2j$, $K=2j-1$. Condition on their two-dimensional column subspace and on all other ordered columns of $U$. The tilt depends on this pair only through $a_j(X_J+X_K)$, so the remaining ordered orthonormal basis of the subspace is uniform. If $l\le h$ are the two eigenvalues of the compression of $\operatorname{diag}(\tau)$ to this subspace, then $0\le l\le h$, $X_J$ is uniform on $[l,h]$, and $X_K=l+h-X_J$. For $h>l$, writing $A_d=(h-l)^{-1}\int_l^h e^{-dx}\,dx$, we have
+$$
+\mathbb E_b[X_K e^{-dX_J}\mid\text{subspace and other columns}]
+ \le(l+h)A_d
+ \le2l e^{-dl}+\frac{e^{-dl}}d
+ \le\frac{2}{ed}+\frac1d<\frac3d.
+$$
+The same bound holds when $h=l$, using $le^{-dl}\le1/(ed)$. Averaging and peeling off half the exponent once more proves
+$$
+\mathbb E_b[X_K X_J^k e^{-dX_J}]\le C_g,
+\qquad d\ge g,\quad k=0,1. \tag{59.9}
+$$
+These estimates do not use the size of the top spectrum $\tau_m$.
+
+**Exact off-node interpolation.** Set
+$$
+p_j(s,u)=(s-u)\prod_{i\ne j}
+ \left[\frac{(s-a_i)(u-a_i)}{(a_j-a_i)^2}\right]^2,
+\qquad d=s-a_j,
+$$
+$$
+L_j(d)=\mathbb E_b e^{-dX_J},\qquad
+B_j(d)=\mathbb E_b[X_K e^{-dX_J}].
+$$
+Cramer's rule, (59.5), and confluence at all unchanged pairs give the exact ratio when the $j$th pair is replaced by $(f_u,f_s)$:
+$$
+\frac{\det[f_{a_1},f'_{a_1},\ldots,f_u,f_s,\ldots,f_{a_n},f'_{a_n}]}{\det M}
+ =e^{-T(s+u-2a_j)}p_j(s,u)
+ \mathbb E_b e^{-(s-a_j)X_J-(u-a_j)X_K}. \tag{59.10}
+$$
+This identity holds near $u=a_j$ for $s>a_n$. Moving $f_s$ past later pairs makes an even number of column transpositions, so the displayed sign is unchanged. Setting $u=a_j$ replaces the derivative column and gives $W_j(s)$. Taking minus the $u$ derivative at $u=a_j$ replaces the value column by $f_s$ while retaining $f'_{a_j}$ as the second column. Therefore
+$$
+W_j(s)=e^{-Td}p_j(s,a_j)L_j(d),
+$$
+$$
+V_j(s)=e^{-Td}\left[
+ \bigl(Tp_j(s,a_j)-\partial_u p_j(s,a_j)\bigr)L_j(d)
+ +p_j(s,a_j)B_j(d)\right]. \tag{59.11}
+$$
+The smoothness of the orbital integral at repeated spectral coordinates justifies both confluent limits and differentiation. On the separated slow-node box, $p_j$ and its needed derivatives $\partial_s p_j,\partial_u p_j,\partial_s\partial_u p_j$ are bounded by a fixed polynomial in $1+s$. Differentiation in $s$ of $L_j$ inserts $-X_J$; differentiation of $B_j$ inserts $-X_KX_J$. Apply (59.8) to $\sigma_j W_j$ and its derivative, and (59.8)–(59.9) to $V_j$ and its derivative. Differentiating the factor $e^{-Td}$ and the explicit $T$ term costs at most $(1+T)^2$. This proves (59.3). $\square$
+
+**定理 59.2 (One physical prior for every all-late causal design).** Fix any integer $q\ge2$, the positive coalescent rank-one Kirchhoff core-port construction of §§50–53, and a prescribed nonzero balanced port current $f$. There exist one finite $D$, one compact physical chart cube $B$ of dimension $2q-1$, its uniform chart prior $\pi$, a concentric inner cube $A$, and constants $T_0,c_B,c_{\rm cond}>0$ such that the following holds. The labelled metric geometry, vertex masses and total heat capacity are fixed on this family; all conductivities and capacity densities have uniform positive lower and finite upper bounds. The prior is on these actual physical graphs and is fixed before, and independently of, every policy and private seed.
+
+Let $U$ be any independent private seed. Every Borel causal policy making at most $m=2q-2$ actual full port heat-matrix queries at finite ages $t\ge T_0$, and every Borel estimator of the actual centered static dissipation $Q_\vartheta$ of $f$, satisfy
+$$
+\mathbb E_{\vartheta\sim\pi,U}
+ \left|\widehat Q(\mathcal T,U)-Q_\vartheta\right|\ge c_B>0. \tag{59.12}
+$$
+Every age and stopping decision may depend on $U$ and all earlier measured replies. Ages may be repeated, requested in any order, arbitrarily close, or arbitrarily far apart. There is no upper age bound, minimum positive spacing, or restriction on gaps or age ratios. The same constants work for all these policies. In the padded exact experiment described below, almost every reached conditional fibre meeting $A$ is one graph over the entire fastest-rate interval $I$ of $B$ and has conditional absolute-error risk at least $c_{\rm cond}$. The unconditional bound (59.12) also holds with independent additive observation noise of parameter-independent law, generated using additional independent randomness.
+
+For $q=1$ the associated zero-query assertion follows from a fixed nondegenerate prior on its one free rate. The all-late observation assertion above concerns $q\ge2$. For $q=2$, §56 already supplies the stronger unrestricted-positive-age result, including early and mixed early/late ages.
+
+*Proof.* **A fixed physical experiment and its actual static target.** Set $n=q-1$. Work in the smooth positive spectral chart with
+$$
+0<\lambda_1<\cdots<\lambda_q<\Lambda<D/2,\qquad
+w_i>0,\quad \sum_{i=1}^q w_i=1.
+$$
+Choose a separated compact box and a slightly enlarged box strictly inside the positive coalescent chart. The original network conductances remain positive there. Fix $D$ sufficiently large once, replace every original edge by a unit interval of its network conductivity, and add the unit loop of conductivity
+$$
+\ell_v(\vartheta)=\frac{Dm_v-(K_\vartheta)_{vv}}2>0.
+$$
+The density is $2/D$ times the conductivity on each edge and loop. The total incident conductivity at $v$, counting its loop twice, is $Dm_v$, so the total heat capacity is $\sum_v m_v$, independent of $\vartheta$. The open-edge operator is $-(D/2)\partial_x^2$, with continuous temperatures and conductivity-weighted Kirchhoff balance. Compactness gives the stated positive coefficient bounds. The accessible ports are the original core vertices.
+
+For this actual current-to-temperature impulse, §§50–53 give
+$$
+H_\vartheta^D(t)=H_{\rm fixed}^D(t)
+ +C\sum_{i=1}^q w_i\Phi_t^D(\lambda_i),\qquad C\ne0,
+$$
+$$
+\Phi_t^D(\lambda)=e^{-t\alpha(\lambda)}
+ +\sum_{\ell\ne0}e^{-t\beta_\ell(\lambda)},\qquad
+\alpha(\lambda)=\frac D2\theta(\lambda)^2,\quad
+\beta_\ell(\lambda)=\frac D2(\theta(\lambda)+2\pi\ell)^2,
+\quad \theta(\lambda)=\arccos(1-\lambda/D),
+$$
+$$
+Q_\vartheta=f^*R_{c,\vartheta}^D(0)f
+ =Q_0+\kappa\sum_{i=1}^q\frac{w_i}{\lambda_i},\qquad \kappa>0. \tag{59.13}
+$$
+Here $C$ is a fixed nonzero positive-semidefinite rank-one matrix. Full matrix replies and the scalar moment replies are exactly equivalent after subtracting the known $H_{\rm fixed}^D(t)$. The centered static correction of the metric lift is $\mathbf1\mathbf1^*/(6D\sum_v m_v)$; it vanishes on the balanced $f$. Thus (59.13) is the actual static dissipation, with every physical propagation image retained in the data.
+
+Put $a_i=\alpha(\lambda_i)$. On the enlarged box, $\alpha'>0$ is bounded above and away from zero. The principal exponents are separated, $a_q-a_n$ is uniformly positive, and all nonprincipal $\beta_\ell(\lambda_i)$ lie a uniform positive distance above $a_q$. They grow quadratically in $|\ell|$; each fixed-order physical rate derivative is $O(1+|\ell|)$. In particular, all image series and differentiated series used below converge normally for $t\ge1$.
+
+**A pivot for every frozen distinct late design.** First fix $m=2n$ distinct finite ages, sort them for analysis, and write $T=\min_k t_k\ge1$. Let
+$$
+F_k(\vartheta)=\sum_{i=1}^q w_i\Phi_{t_k}^D(\lambda_i),\qquad
+y=(w_1,\ldots,w_n,\lambda_1,\ldots,\lambda_n),\qquad
+r=\lambda_q,\quad w_q=1-\sum_{i=1}^n w_i. \tag{59.14}
+$$
+Apply Lemma 59.1 at the slow exponents $a_1,\ldots,a_n$. Its interpolation functions are row combinations of $e^{-t_k s}$. At a given physical point, freeze these row coefficients and use the rows $V_j,\sigma_jW_j$. Normalize the slow rate differential slots as $\sigma_i\,da_i$ and keep the weight slots $dw_i$. These are pointwise tangent scalings; no globally defined new coordinate or derivative of the scalings is required. For the independent slow principal columns alone, the transformed pivot is
+$$
+\operatorname{diag}(I_n,\operatorname{diag}(w_i)).
+$$
+The actual weight columns also contain the fast mass compensation $-\Phi_{t_k}^D(r)$. Every other correction is a true propagation image. Bound the row evaluations and their exponent derivatives by (59.3). For instance all the slow-image tails are bounded by sums of the form
+$$
+C(1+T)^2\sum_{i,\ell\ne0}
+ (1+\beta_\ell(\lambda_i))^N
+ e^{-T(\beta_\ell(\lambda_i)-a_j)}.
+$$
+Choose a uniform gap $g>0$ so that $\beta_\ell-a_j\ge g$ for every image in the enlarged chart. For $T\ge1$, split the exponential as $e^{-T(\beta_\ell-a_j)}\le e^{-Tg/2}e^{-(\beta_\ell-a_j)/2}$. Quadratic growth gives a summable Gaussian in $|\ell|$ uniformly in the chart, even after multiplication by any of the indicated polynomial factors or a physical rate derivative. This bounds the sum by $C(1+T)^{N'}e^{-cT}$ independently of the spacing and the largest age. In a normalized slow rate column the image chain factor is
+$$
+\frac{\beta_\ell'(\lambda_i)}{\sigma_i\alpha'(\lambda_i)},
+$$
+which has a uniform polynomial bound because $\sigma_i\ge1$. The fast principal compensation and the $r$ derivative obey the same estimates, using $a_q$ and its images. Consequently, with constants independent of the frozen ages, write
+$$
+\varepsilon_T=C(1+T)^{N_0}e^{-cT}.
+$$
+The full transformed pivot and the transformed fast derivative satisfy
+$$
+R\,\partial_{(w,\,\sigma da)}F
+ =\operatorname{diag}(I_n,\operatorname{diag}(w_i))+O(\varepsilon_T),
+\qquad R\,\partial_rF=O(\varepsilon_T). \tag{59.15}
+$$
+The notation on the left means precisely the pointwise column scaling just specified. The constants may be enlarged below without introducing any age dependence other than $T$.
+
+For sufficiently large $T$, the normalized pivot has a uniformly bounded inverse. The raw physical pivot $\partial_yF$ is therefore nonsingular. Solving its exact zero-reply tangent system gives
+$$
+\left|\frac{dw_j}{dr}\right|+\sigma_j\left|\frac{da_j}{dr}\right|
+ \le C\varepsilon_T. \tag{59.16}
+$$
+The row transformations and scalings can change along the fibre: (59.16) is obtained at each point from the original implicit equations with coefficients frozen there.
+
+**Continuation and determinant transfer on full physical fibres.** Let $M_0$ be the raw independent slow principal pivot in the physical coordinates $y$, before mass compensation and image corrections. Reorder its columns into pairs when computing the absolute determinant. Equation (59.2) gives
+$$
+\Delta_{\boldsymbol t}(\vartheta):=|\det M_0|
+ =C(\tau)\prod_{j=1}^n[w_j\alpha'(\lambda_j)]
+ e^{-2T\sum_j a_j}\prod_{i<j\le n}(a_j-a_i)^4 Z(b). \tag{59.17}
+$$
+There is no $w_q$ factor. Apply the same frozen row transformation and physical column scaling to $M_0$ and $\partial_yF$. These transformations cancel in their determinant quotient. From (59.15),
+$$
+\frac{|\det\partial_yF|}{\Delta_{\boldsymbol t}}=1+O(\varepsilon_T). \tag{59.18}
+$$
+This is a relative estimate for the actual full-image determinant, even when raw determinants are very small.
+
+Along an exact fibre, the ages and hence $C(\tau)$ are fixed. By (59.4),
+$$
+\frac{d}{dr}\log Z(b(r))=-2\sum_{j=1}^n\mu_j\frac{da_j}{dr}.
+$$
+Equation (59.16) bounds this by $C\varepsilon_T$, since $\mu_j\le\sigma_j$. The logarithmic derivative of $e^{-2T\sum a_j}$ is $O(T\varepsilon_T)$. Positive weight bounds, bounds on $\alpha'$ and its derivative, and slow-node separation bound the logarithmic derivatives of all other factors in (59.17) by $C\varepsilon_T$. Thus
+$$
+\left|\frac{d}{dr}\log\Delta_{\boldsymbol t}(y(r),r)\right|
+ \le C(1+T)\varepsilon_T. \tag{59.19}
+$$
+No upper bound on any $\mu_j$ or age is imposed.
+
+Choose a fixed cube $B$ inside the enlarged box and its closed concentric half-sized cube $A$. Let $I$ be the full $r$ interval of $B$, and $L=|I|>0$. Increase $T_0\ge1$ until the drift in (59.16), integrated over $I$, is smaller than the slow-coordinate margin from $A$ to the faces of $B$. The smooth ODE
+$$
+y'(r)=-(\partial_yF)^{-1}\partial_rF
+$$
+then continues every fibre starting in $A$ across all of $I$. Indeed it cannot reach a slow-coordinate face, and pivot invertibility and ordinary continuation on the enlarged box exclude any other finite obstruction. Integrating (59.19), and using (59.18) at both endpoints, allows a further fixed increase of $T_0$ so that
+$$
+\frac{|\det\partial_yF(y(r),r)|}
+ {|\det\partial_yF(y(s),s)|}\in[1/2,2],\qquad r,s\in I. \tag{59.20}
+$$
+All choices of $D,B,A,T_0$ have been made independently of the age list, policy and seed. Equivalently, the shift flow $\Psi_h$ along such a physical fibre satisfies
+$$
+|\det D\Psi_h(z)|=
+ \frac{|\det\partial_yF(z)|}{|\det\partial_yF(\Psi_h z)|},
+$$
+by differentiating $(F,r)\circ\Psi_h=(F,r+h)$.
+
+Differentiate the actual target (59.13) along the same fibre. The slow weight and rate contributions, including $w_q'=-\sum_{j\le n}w_j'$, are $O(\varepsilon_T)$. Therefore, after increasing $T_0$ once more,
+$$
+\frac{dQ_\vartheta}{dr}=-\frac{\kappa w_q}{r^2}+O(\varepsilon_T)
+ \le-d_0<0 \tag{59.21}
+$$
+with a fixed $d_0>0$.
+
+We must identify the whole fibre in the prior cube. At a fixed $r$, two candidate positive $q$-atom laws share that fastest node; their union has at most $2q-1$ nodes. Their signed difference annihilates mass and the $2q-2$ actual heat tests. If the union has $s$ distinct nodes, select mass and any $s-1$ of the distinct tests. Gaussian periodization gives
+$$
+\Phi_t^D(\lambda)=\frac{\pi}{\sqrt{2\pi Dt}}
+ h_{1/(2Dt)}(\theta(\lambda)).
+$$
+Thus, up to positive row factors and a permutation, the selected evaluation matrix is the one in Theorem 51.1, with its stationary mass row. Its determinant is nonzero. Every signed coefficient vanishes, and ordered positive atoms identify the chart point. This proves global injectivity in $y$ at each fixed $r$. The continuation from $A$ supplies a point at every $r\in I$; fixed-$r$ injectivity excludes any other branch anywhere in $B$. Hence every frozen fibre meeting $A$ is exactly the continued single graph over all of $I$, with (59.20) and (59.21) on its whole support.
+
+**Caching, padding and sequential coarea for fully adaptive ages.** Give $B$ its uniform density in the physical coordinates $(y,r)$ and fix the private seed. Replay repeated exact requests from their cache. After the original stopping decision, pad to $m$ distinct ages using the first unused values from a fixed countable list of finite ages in $[T_0,\infty)$. Retain the original estimator and transcript. This is a more informative Borel exact experiment; there are at most $m$ distinct original acquisitions, so the padding respects that number. Its query order need not agree with the sorted order used in the determinant calculation, which only permutes rows.
+
+At any numerical prefix, the executed distinct ages are fixed constants. The corresponding prefix map has independent slow gradients: provisionally extend these ages to $m$ distinct late values and use the invertibility of the full actual slow pivot proved above. Every next fresh frozen observation therefore has nonzero tangential differential on the preceding level. Apply sequential scalar coarea as in §53, conditioning on the numerical reply before evaluating the Borel rule for the next age.
+
+The conditional-law statement used here applies to any smoothly age-parameterized family of observation maps on an open Euclidean chart, with every distinct frozen prefix having full row rank there and the initial parameter law having a density supported on a compact subset. For a Borel age-selection rule it gives measurable conditional kernels on the reached frozen fibres, with density proportional to the initial density divided by the corresponding normal Jacobian. To prove the statement, for a reached prefix $h$ of length $k$, let $F_h$ be its fixed-age map and
+$$
+S_h=\{\vartheta\in B:F_h(\vartheta)=h\},\qquad
+J_h=\sqrt{\det(DF_hDF_h^*)},\qquad J_\varnothing=1.
+$$
+Inductively the conditional density on $S_h$, relative to its intrinsic Hausdorff measure, is proportional to $\pi(\vartheta)/J_h(\vartheta)$. The next age $t(h)$ is fixed on this slice, so apply scalar coarea there to the smooth function $F_{t(h)}$. The Gram determinant identity gives
+$$
+J_{h,\,t(h)}=J_h\,\|\nabla_{S_h}F_{t(h)}\|. \tag{59.22}
+$$
+Hence the successive reciprocal Jacobians telescope to that of the augmented frozen map. The normalizing factors at earlier steps depend only on the reached prefix, and cancel within the normalized final fibre.
+
+This induction supplies measurable conditional kernels for Borel, possibly discontinuous, age rules. To see this without assuming a differentiable adaptive transcript map, use the joint variables consisting of physical parameters and distinct frozen ages. A nonzero minor gives an implicit-coordinate chart with the frozen moments as the first coordinates. Their local inverses are continuous in the frozen ages. Cover by countably many such charts and partition their domains into disjoint Borel pieces. Ordinary change of variables on each piece, integration in the remaining coordinates, and division by the reached reply marginal give Borel conditional kernels. Substitute the selected Borel ages into these kernels at each step. This is the §53 construction, now with full pivot invertibility ensuring every prefix rank. No derivative of the policy or of its selected ages is taken.
+
+There is also no further parameter-dependent selection factor on the final frozen fibre. A point giving the same frozen replies reproduces the first reply, hence the second chosen age, then the second reply and the next chosen age, and so on. It reproduces all cached replies, stopping decisions and padding choices by the same induction. Thus that entire frozen fibre is compatible with the realized causal history.
+
+For the final $m$ fixed observations $F$, parameterize the fibre by $r$. The coarea weight becomes
+$$
+\frac{d\mathcal H^1}{\sqrt{\det(DFDF^*)}}
+ =\frac{dr}{|\det\partial_yF|}. \tag{59.23}
+$$
+Indeed if $A_y=\partial_yF$ and $b_r=\partial_rF$, then $y'=-A_y^{-1}b_r$ and
+$$
+\det(DFDF^*)=(\det A_y)^2(1+|A_y^{-1}b_r|^2),\qquad
+d\mathcal H^1=\sqrt{1+|y'|^2}\,dr.
+$$
+All determinants here differentiate observations at fixed ages.
+
+**The conditional and unconditional floors.** For almost every reached padded transcript and seed whose fibre meets $A$, its entire conditional support is the graph over $I$ just proved. The uniform physical chart density and (59.20) imply
+$$
+p(r\mid\mathcal T_{\rm pad},U)=
+\frac{|\det\partial_yF(y(r),r)|^{-1}}
+ {\displaystyle\int_I|\det\partial_yF(y(s),s)|^{-1}\,ds}
+ \ge\frac1{2L}. \tag{59.24}
+$$
+Equation (59.21) gives $|Q(r)-Q(s)|\ge d_0|r-s|$. For any real estimate $v$ fixed on that transcript,
+$$
+2L\int_I|Q(r)-v|\,dr
+ \ge\int_I\int_I|Q(r)-Q(s)|\,dr\,ds
+ \ge\frac{d_0L^3}{3}.
+$$
+Combining this with (59.24) gives conditional absolute risk at least
+$$
+c_{\rm cond}=\frac{d_0L}{12}>0. \tag{59.25}
+$$
+The event that the reached fibre meets $A$ has probability at least $\pi(A)$: every parameter in $A$ lies on such a fibre for its own selected design. This event is measurable; for frozen ages and replies, meeting the compact cube $A$ is expressed by the vanishing of the minimum over $A$ of the continuous reply discrepancy. The minimum is continuous in the finite frozen ages and replies, and these are Borel functions of the reached history. Average the conditional bound, and then average over the independent seed, to obtain (59.12) with
+$$
+c_B=\pi(A)\frac{d_0L}{12}>0,
+\qquad \pi(A)=2^{-(2q-1)}
+$$
+for the chosen half-sized inner cube. The original estimate ignores padding, so this proves the original early-stopping and repeated-query assertions as well.
+
+Finally, an exact-query policy can draw the prescribed parameter-independent additive noise from extra independent randomness and execute a noisy policy on the simulated matrix replies. The auxiliary probability space carries the original seed and the synthetic noise draws independently of the physical parameter. Padding uses the deterministic rule above. Conditioning on this enlarged seed leaves the physical prior unchanged, so the exact bound applies. The selected ages remain Borel functions of earlier exact replies and the fixed simulated noise. Repeated ages reuse the cached exact matrix while receiving the required fresh simulated noise draws. This uses no more than the original number of distinct exact acquisitions; pad afterwards as above. The simulated original transcript and estimate have exactly the noisy experiment's law, so its risk obeys the same $c_B$. For $q=1$, with no acquisitions, strict monotonicity of $Q_0+\kappa/\lambda_1$ on a fixed nondegenerate interval supplies a positive absolute-risk floor directly. $\square$
+
+The reusable input is the unitary determinant interpolation estimate, with the Gelfand–Tsetlin minor law and Prékopa's marginal theorem supplying its Laplace bounds. The physical realization, strict reflected-heat determinants, static identity and sequential conditioning are those of §§50–53 and 56–58. The present result removes all relative timing restrictions for sufficiently late causal schedules at every $q\ge2$. For $q=2$ it is covered by the stronger §56 theorem at arbitrary positive ages. For general $q>2$, schedules mixing early and late ages remain outside this uniform-risk argument; §53's zero-exact-success result still applies at arbitrary positive ages. GPT Pro independently checked the orbital interpolation, pairwise determinant bound and sequential conditioning. The result is an analytic proof. Lean formalization remains open.
+
+## 追加锚（本行以下为增补区）

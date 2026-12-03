@@ -1,0 +1,53 @@
+**引理 59.1 (Unitary determinant interpolation with unrestricted age spread).** Fix an integer $n\ge1$, a compact interval $[a_-,a_+]\subset(0,\infty)$, and positive constants $\delta,g$. Put $m=2n$. Let
+$$
+a_-\le a_1<\cdots<a_n\le a_+,\qquad a_{j+1}-a_j\ge\delta,
+\qquad 1\le t_1<\cdots<t_m<\infty.
+$$
+Write $T=t_1$, $\tau_k=t_k-T$, $f_s=(e^{-t_k s})_{k=1}^m$, and let $f'_s$ denote differentiation in $s$. The confluent interpolation matrix
+$$
+M=[f_{a_1},f'_{a_1},\ldots,f_{a_n},f'_{a_n}]
+$$
+is invertible. Define its interpolation functions by
+$$
+f_s=\sum_{j=1}^n\bigl[V_j(s)f_{a_j}+W_j(s)f'_{a_j}\bigr]. \tag{59.1}
+$$
+Let $U$ have normalized Haar law on $\mathrm U(m)$, and put
+$$
+X_i=(U^*\operatorname{diag}(\tau_1,\ldots,\tau_m)U)_{ii}\ge0,
+\qquad b=(a_1,a_1,\ldots,a_n,a_n),
+$$
+$$
+Z(b)=\mathbb E e^{-\sum_i b_iX_i},\qquad
+\frac{d\mathbb P_b}{d\mathbb P}=\frac{e^{-\sum_i b_iX_i}}{Z(b)},
+\qquad \mu_j=\mathbb E_b X_{2j-1}=\mathbb E_b X_{2j},\quad \sigma_j=1+\mu_j.
+$$
+Then
+$$
+|\det M|=C(\tau)e^{-2T\sum_j a_j}
+ \prod_{i<j}(a_j-a_i)^4 Z(b),
+\qquad
+C(\tau)=\frac{\prod_{k<\ell}(\tau_\ell-\tau_k)}{\prod_{k=1}^{m-1}k!}>0. \tag{59.2}
+$$
+There are finite constants $C,N$, depending only on $n,[a_-,a_+],\delta,g$, such that, for every such list of distinct finite ages, every $s\ge a_n+g$, every $j$, and $k=0,1$,
+$$
+|V_j^{(k)}(s)|+\sigma_j|W_j^{(k)}(s)|
+ \le C(1+T)^2(1+s)^N e^{-T(s-a_j)}. \tag{59.3}
+$$
+There is no bound on $t_m$, on any successive gap, on a reciprocal gap, or on $t_m/T$. With the ages held fixed, the orbital factor also satisfies
+$$
+\partial_{a_j}\log Z(b)=-2\mu_j. \tag{59.4}
+$$
+
+*Proof.* **The unitary determinant and its confluent limit.** Use the unitary Harish-Chandra–Itzykson–Zuber identity in the normalization
+$$
+\mathbb E e^{-\operatorname{tr}(\operatorname{diag}(c)U^*\operatorname{diag}(\tau)U)}
+ =\left(\prod_{k=1}^{m-1}k!\right)
+ \frac{\det[e^{-\tau_k c_i}]_{k,i=1}^m}{\Delta(-\tau)\Delta(c)},
+\qquad \Delta(c)=\prod_{i<j}(c_j-c_i). \tag{59.5}
+$$
+For the determinant identity see C. Itzykson and J.-B. Zuber, *The planar approximation. II*, DOI: 10.1063/1.524438. Initially the $c_i$ are distinct; the integral is smooth at all repeated spectral coordinates. Factor $e^{-Tc_i}$ from each exponential column and let successive pairs of $c_i$ tend to $a_j$, subtracting the first column of each pair from the second and dividing by the within-pair gap. The within-pair Vandermonde factors cancel these divisions. Every two different pairs contribute $(a_j-a_i)^4$. This proves (59.2), hence invertibility. Differentiating the defining finite orbital integral gives (59.4); the equal-coordinate tilt is invariant under exchanging the two columns in each pair. Equation (59.1) immediately gives
+$$
+V_j(a_i)=\delta_{ij},\quad V'_j(a_i)=0,\quad
+W_j(a_i)=0,\quad W'_j(a_i)=\delta_{ij}. \tag{59.6}
+$$
+

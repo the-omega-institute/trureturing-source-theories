@@ -1,0 +1,42 @@
+**定理 59.2 (One physical prior for every all-late causal design).** Fix any integer $q\ge2$, the positive coalescent rank-one Kirchhoff core-port construction of §§50–53, and a prescribed nonzero balanced port current $f$. There exist one finite $D$, one compact physical chart cube $B$ of dimension $2q-1$, its uniform chart prior $\pi$, a concentric inner cube $A$, and constants $T_0,c_B,c_{\rm cond}>0$ such that the following holds. The labelled metric geometry, vertex masses and total heat capacity are fixed on this family; all conductivities and capacity densities have uniform positive lower and finite upper bounds. The prior is on these actual physical graphs and is fixed before, and independently of, every policy and private seed.
+
+Let $U$ be any independent private seed. Every Borel causal policy making at most $m=2q-2$ actual full port heat-matrix queries at finite ages $t\ge T_0$, and every Borel estimator of the actual centered static dissipation $Q_\vartheta$ of $f$, satisfy
+$$
+\mathbb E_{\vartheta\sim\pi,U}
+ \left|\widehat Q(\mathcal T,U)-Q_\vartheta\right|\ge c_B>0. \tag{59.12}
+$$
+Every age and stopping decision may depend on $U$ and all earlier measured replies. Ages may be repeated, requested in any order, arbitrarily close, or arbitrarily far apart. There is no upper age bound, minimum positive spacing, or restriction on gaps or age ratios. The same constants work for all these policies. In the padded exact experiment described below, almost every reached conditional fibre meeting $A$ is one graph over the entire fastest-rate interval $I$ of $B$ and has conditional absolute-error risk at least $c_{\rm cond}$. The unconditional bound (59.12) also holds with independent additive observation noise of parameter-independent law, generated using additional independent randomness.
+
+For $q=1$ the associated zero-query assertion follows from a fixed nondegenerate prior on its one free rate. The all-late observation assertion above concerns $q\ge2$. For $q=2$, §56 already supplies the stronger unrestricted-positive-age result, including early and mixed early/late ages.
+
+*Proof.* **A fixed physical experiment and its actual static target.** Set $n=q-1$. Work in the smooth positive spectral chart with
+$$
+0<\lambda_1<\cdots<\lambda_q<\Lambda<D/2,\qquad
+w_i>0,\quad \sum_{i=1}^q w_i=1.
+$$
+Choose a separated compact box and a slightly enlarged box strictly inside the positive coalescent chart. The original network conductances remain positive there. Fix $D$ sufficiently large once, replace every original edge by a unit interval of its network conductivity, and add the unit loop of conductivity
+$$
+\ell_v(\vartheta)=\frac{Dm_v-(K_\vartheta)_{vv}}2>0.
+$$
+The density is $2/D$ times the conductivity on each edge and loop. The total incident conductivity at $v$, counting its loop twice, is $Dm_v$, so the total heat capacity is $\sum_v m_v$, independent of $\vartheta$. The open-edge operator is $-(D/2)\partial_x^2$, with continuous temperatures and conductivity-weighted Kirchhoff balance. Compactness gives the stated positive coefficient bounds. The accessible ports are the original core vertices.
+
+For this actual current-to-temperature impulse, §§50–53 give
+$$
+H_\vartheta^D(t)=H_{\rm fixed}^D(t)
+ +C\sum_{i=1}^q w_i\Phi_t^D(\lambda_i),\qquad C\ne0,
+$$
+$$
+\Phi_t^D(\lambda)=e^{-t\alpha(\lambda)}
+ +\sum_{\ell\ne0}e^{-t\beta_\ell(\lambda)},\qquad
+\alpha(\lambda)=\frac D2\theta(\lambda)^2,\quad
+\beta_\ell(\lambda)=\frac D2(\theta(\lambda)+2\pi\ell)^2,
+\quad \theta(\lambda)=\arccos(1-\lambda/D),
+$$
+$$
+Q_\vartheta=f^*R_{c,\vartheta}^D(0)f
+ =Q_0+\kappa\sum_{i=1}^q\frac{w_i}{\lambda_i},\qquad \kappa>0. \tag{59.13}
+$$
+Here $C$ is a fixed nonzero positive-semidefinite rank-one matrix. Full matrix replies and the scalar moment replies are exactly equivalent after subtracting the known $H_{\rm fixed}^D(t)$. The centered static correction of the metric lift is $\mathbf1\mathbf1^*/(6D\sum_v m_v)$; it vanishes on the balanced $f$. Thus (59.13) is the actual static dissipation, with every physical propagation image retained in the data.
+
+Put $a_i=\alpha(\lambda_i)$. On the enlarged box, $\alpha'>0$ is bounded above and away from zero. The principal exponents are separated, $a_q-a_n$ is uniformly positive, and all nonprincipal $\beta_\ell(\lambda_i)$ lie a uniform positive distance above $a_q$. They grow quadratically in $|\ell|$; each fixed-order physical rate derivative is $O(1+|\ell|)$. In particular, all image series and differentiated series used below converge normally for $t\ge1$.
+
