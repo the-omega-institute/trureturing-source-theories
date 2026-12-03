@@ -1,0 +1,12 @@
+## 36. Exact seven-edge projection weights and the optimized floor threshold
+
+Retain the physical frame classes, supplies, endpoint masses, arbitrary independent priors, and common Gram floor of §35. In either of its two local projection schemes the same Chernoff argument permits the larger parameter
+$$
+ p_+=\frac{2099675017496}{48944091796875}.
+$$
+Write $N=\sum_b\lfloor\ell_b/7\rfloor$, $D_T=9^B\binom{T+8}{8}$, and $a_\kappa=-2\log\kappa/7>0$. Use
+$$
+ d(t)=D_{\rm Ber}(t\|p_+)/7,\qquad g(t)=a_\kappa t
+$$
+for $0\le t\le p_+$, extending the divergence continuously at zero.
+

@@ -2431,3 +2431,58 @@ Together with (15.1), the remaining possible interval for the $E+s$ floor bound 
 The exact replay of the inherited §19 local construction passed all nine path sectors, the witness weights, and the rational checks of its plane identities and thresholds. Independent analytic review verified the two-sided operator bound, threshold extension and collective measurement estimate. Lean formalization remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 36. Exact seven-edge projection weights and the optimized floor threshold
+
+Retain the physical frame classes, supplies, endpoint masses, arbitrary independent priors, and common Gram floor of §35. In either of its two local projection schemes the same Chernoff argument permits the larger parameter
+$$
+ p_+=\frac{2099675017496}{48944091796875}.
+$$
+Write $N=\sum_b\lfloor\ell_b/7\rfloor$, $D_T=9^B\binom{T+8}{8}$, and $a_\kappa=-2\log\kappa/7>0$. Use
+$$
+ d(t)=D_{\rm Ber}(t\|p_+)/7,\qquad g(t)=a_\kappa t
+$$
+for $0\le t\le p_+$, extending the divergence continuously at zero.
+
+**Lemma 36.1 (Uniform informative probability from exact plane projection).** For each physical $M=M(W,\delta)$ with $\delta\in\{0,h\}$ and each initial vertex $j$, the informative-outcome probability for the seven-edge experiment in §35, summed with its actual final-vertex distribution, is at least $p_+$.
+
+*Proof.* Set $m=8/25$, $L=1+2r=77/75$ and $C_\delta=1/3+r^2(1+\delta)^2/(6L^2)$. On a plane of §35 with orthogonal vectors $u,v$ of squared norms $S,V$, respectively, the two bridge inner products are $C_\delta L^2 f$ and $(1-C_\delta)L^2 f$. Here $f^2$ is the backbone transition product, including a padding loop when used, divided by the actual $(M^7)_{ij}$. The squared projection is therefore $L^4 f^2 A_{S,V}(C_\delta)$, where
+$$
+ A_{S,V}(C)=\frac{C^2}{S}+\frac{(1-C)^2}{V}
+ =\frac1{S+V}+\frac{S+V}{SV}\left(C-\frac{S}{S+V}\right)^2.
+$$
+The two norm pairs are $(11/5,20/3)$ and $(3,12)$. Their values of $S/(S+V)$ are $33/133$ and $1/5$, both below $1/3<C_0$. Since $C_\delta\ge C_0=3953/11858$, the two plane factors are bounded below by
+$$
+ A_0=\frac{103564535}{883847888},\qquad
+ B_0=\frac{124993861}{1687345968},
+$$
+respectively. Each of the two normals $u-C_\delta(u+v)$ annihilates the intersection of the class spans. They are linearly independent because $C_h>C_0$. Thus the whole plane contributes to the informative projection in the intersection-complement scheme as well.
+
+The planes for a fixed ordered endpoint pair have disjoint supports. The two three-edge backbones have distinct off-diagonal transition counts. The two-edge backbone for unequal endpoints has a different number of off-diagonal transitions. For its three padded planes, the vertex of odd loop multiplicity identifies the padding vertex. Within each plane the profiles with all four loops at one vertex and those with two loops at each of two vertices are disjoint. Consequently the plane probabilities sum. For each final vertex there are two three-edge products bounded below by $m^3$. For unequal endpoints, the three padded two-edge products sum to $M_{ik}M_{kj}\sum_v M_{vv}=L M_{ik}M_{kj}\ge Lm^2$, where $k$ is the remaining vertex. Multiplying each bridge probability by $(M^7)_{ij}$ and summing in $i$ gives
+$$
+ L^4(6m^3 A_0+2Lm^2 B_0)
+ =p_+>\frac{224336663936}{5635986328125}.
+$$
+The difference is $2878275782984/929937744140625$. $\square$
+
+**Theorem 36.2 (Optimized interval from the two physical tails).** Let $E=E_{\rm pair}(h)$. For $0<s<E$, the two exponents in (35.4) with $p=p_+$ can simultaneously be at least $E+s$ exactly when
+$$
+ u(s)=\frac{E-s}{a_\kappa}<p_+,
+ \qquad 2d(u(s))\ge E+s.                                      \tag{36.1}
+$$
+On this set the physical Gram floor satisfies $F_{\mathcal S}(e^{-sT})\le\exp[-(E+s)T+O_h(B+\log(T+1))]$, uniformly over the two priors. Let $s_*$ be the supremum of the failing $s\in(0,E)$, with $s_*=0$ if this set is empty. The bound holds on $[s_*,E]$, and for $s\ge E$ by the $D_Tq^2/4$ bound. If $s_*>0$, then $u(s_*)<p_+$ and $2d(u(s_*))=E+s_*$.
+
+*Proof.* Lemma 36.1 bounds the sum of every column of the marked moment transfer by $1-p_++\xi p_+$ for $0<\xi<1$. Thus (35.3) and (35.4) hold with $p_+$ and the corresponding divergence. The high term requires $t\ge u(s)$. The low term requires $\max(s+d(t),2d(t))\ge E+s$. This is equivalent to $d(t)\ge(E+s)/2$ because $s<E$. As $d$ strictly decreases on $[0,p_+]$, the optimal feasibility test chooses $t=u(s)$. The original bound $d_{\mathrm{old}}(1/29)>E$ from §35 and the increase of the divergence in its second argument give $d(0)>E$. Thus (36.1) holds near $s=E$. At a positive supremum of failures it holds by continuity from the right. The inequality $u(s_*)<p_+$ follows since $d(p_+)=0$. Continuity from the left along failures then gives equality. If $s_*=0$, continuity from the right gives the same non-strict inequalities at zero. At $s=E$ one can choose any sufficiently small positive $t$. The rate estimate has a uniform overhead in $t$ because $0\le D_{\rm Ber}(t\|p_+)\le-\log(1-p_+)$, $g(t)\le a_\kappa p_+$, and $T/7-N\le B$. $\square$
+
+**Corollary 36.3 (Strict gain and consequence for the collective measurement).** Let $t_0$ solve $d(t_0)=E$ and put $g_0=g(t_0)$. If $g_0\ge E$, then $s_*=0$. Otherwise let $t_1$ solve $d(t_1)=E-g_0/2$. Then $s_*=0$ when $g(t_1)\ge E$, and $s_*<E-g(t_1)$ when $g(t_1)<E$. In particular the upper-end interval in §35 is strictly enlarged wherever its endpoint is positive. With the $c_h$ of (15.1), for arbitrary independent priors and $B=o(T)$,
+$$
+ K_{\mathcal S}\le\exp\left[-T\min\left\{E,\frac{2E+c_h-s_*}{2}\right\}
+                         +O_h(B+\log(T+1))\right].             \tag{36.2}
+$$
+The grouped square-root measurement on the original supplied edges achieves this decay bound up to the factors of Proposition 14.1 and the Haar Loewner comparison. For the two physical Haar priors the worst conditional error attains the pair benchmark if $c_h\ge s_*$. The possibly unresolved floor interval is $c_h<s<s_*$.
+
+*Proof.* The first case uses $t_0$ throughout. In the second case $t_1>t_0$ and the fixed choice $t_1$ covers $[\max(0,E-g(t_1)),E-g_0]$, while $t_0$ covers the interval above $E-g_0$. If $E-g(t_1)>0$, (36.1) has positive slack $g(t_1)-g_0$ in its second inequality at that left endpoint, and $t_1<p_+$. Continuity extends coverage strictly below it. When comparing to §35, increasing $p$ strictly increases $t_0$ at fixed $E$. In the case where both $t_1$ cuts are used, it also strictly increases $t_1$ since its target divergence decreases as $g_0$ increases. The cases where either endpoint is already zero follow from the coverage established above.
+
+To integrate, put $q_*=e^{-s_*T}$. On $[e^{-ET},q_*]$ Theorem 36.2 gives $F_{\mathcal S}(q)\le e^{-ET+O_h(B+\log(T+1))}q$. Below $e^{-ET}$ use $D_Tq^2/4$, and above $1$ use the unweighted transfer estimate. These integrals against $dq/q^2$ cost at most $e^{-ET+O_h(B+\log(T+1))}$. If $s_*>0$, use $t=u(s_*)$ on $[q_*,1]$. The squared-tail term is at most $L_-$ of rate $2d(t)=E+s_*$ and the high term is $Hq^2$ with $H$ of rate $g(t)=E-s_*$. Equation (15.1) on the same interval bounds $F_{\mathcal S}(q)$ by $Uq+R$, with $U$ of rate $E$ and $R$ of rate $E+c_h$. Thus $F_{\mathcal S}(q)\le Uq+L_-+\min(R,Hq^2)$. The integrals of the first two terms cost at most $e^{-ET+O_h(B+\log(T+1))}$. The last integral is bounded by $2\sqrt{RH}$, its integral over $(0,\infty)$. This proves (36.2) using (16.1). For $s_*=0$ the interval $[q_*,1]$ has zero length and the other intervals already give rate $E$. $\square$
+
+## 追加锚（本行以下为增补区）

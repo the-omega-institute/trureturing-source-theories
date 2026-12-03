@@ -1,0 +1,9 @@
+**Theorem 36.2 (Optimized interval from the two physical tails).** Let $E=E_{\rm pair}(h)$. For $0<s<E$, the two exponents in (35.4) with $p=p_+$ can simultaneously be at least $E+s$ exactly when
+$$
+ u(s)=\frac{E-s}{a_\kappa}<p_+,
+ \qquad 2d(u(s))\ge E+s.                                      \tag{36.1}
+$$
+On this set the physical Gram floor satisfies $F_{\mathcal S}(e^{-sT})\le\exp[-(E+s)T+O_h(B+\log(T+1))]$, uniformly over the two priors. Let $s_*$ be the supremum of the failing $s\in(0,E)$, with $s_*=0$ if this set is empty. The bound holds on $[s_*,E]$, and for $s\ge E$ by the $D_Tq^2/4$ bound. If $s_*>0$, then $u(s_*)<p_+$ and $2d(u(s_*))=E+s_*$.
+
+*Proof.* Lemma 36.1 bounds the sum of every column of the marked moment transfer by $1-p_++\xi p_+$ for $0<\xi<1$. Thus (35.3) and (35.4) hold with $p_+$ and the corresponding divergence. The high term requires $t\ge u(s)$. The low term requires $\max(s+d(t),2d(t))\ge E+s$. This is equivalent to $d(t)\ge(E+s)/2$ because $s<E$. As $d$ strictly decreases on $[0,p_+]$, the optimal feasibility test chooses $t=u(s)$. The original bound $d_{\mathrm{old}}(1/29)>E$ from §35 and the increase of the divergence in its second argument give $d(0)>E$. Thus (36.1) holds near $s=E$. At a positive supremum of failures it holds by continuity from the right. The inequality $u(s_*)<p_+$ follows since $d(p_+)=0$. Continuity from the left along failures then gives equality. If $s_*=0$, continuity from the right gives the same non-strict inequalities at zero. At $s=E$ one can choose any sufficiently small positive $t$. The rate estimate has a uniform overhead in $t$ because $0\le D_{\rm Ber}(t\|p_+)\le-\log(1-p_+)$, $g(t)\le a_\kappa p_+$, and $T/7-N\le B$. $\square$
+
