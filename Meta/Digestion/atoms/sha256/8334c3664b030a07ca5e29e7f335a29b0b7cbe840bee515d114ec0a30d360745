@@ -1,0 +1,98 @@
+## 15. A second real frequency on a fixed conformal branch
+
+Let $(M,g)$ be a smooth compact connected Riemannian manifold of dimension
+$n\ge3$ with nonempty smooth connected boundary $\Sigma$. Set
+$$
+a=n-2,\qquad p=\frac{n+2}{a},\qquad r=\frac4a,\qquad
+d=\frac{2n}{a},\qquad \kappa=\frac{4\lambda_0}{a}.
+$$
+Use $\Delta_g=\operatorname{div}_g\nabla_g$ and the real spectral
+parameter in $(-\Delta_g-\mu)u=0$. Assume
+$$
+\lambda_1(-\Delta_g)>\max\{\lambda_0,-\kappa,0\}. \tag{15.1}
+$$
+Fix nonempty relatively open patches $D,N$ with disjoint closures and
+$\overline{D\cup N}\subsetneq\Sigma$. These stronger patch conditions
+allow independent smooth boundary constants and unmeasured bumps; the
+operator identities for an existing branch need only disjoint open
+patches. No regularity of patch edges is needed. Write $H_D,H_N$ for the
+closures of $C_c^\infty(D),C_c^\infty(N)$ in the ambient
+$H^{1/2}(\Sigma)$ norm. A cross block maps $H_D$ to $H_N^\vee$.
+The identities also hold for the original DKN inputs: global
+$H^{1/2}(\Sigma)$ traces whose distributional support is contained in
+$D$. Fix real nonnegative nonzero probes
+$f\in C_c^\infty(D)$ and $\psi\in C_c^\infty(N)$.
+
+For a metric $h$ and a nonresonant $\mu$, let $P_h(\mu)f$ be the solution
+with global Dirichlet trace $f$. Its actual outward flux density is
+defined by
+$$
+\langle F_h(\mu)f,\varphi\rangle
+=B_{h,\mu}(P_h(\mu)f,V),\qquad
+B_{h,\mu}(u,V)=\int_M
+\bigl(\langle\nabla_hu,\nabla_hV\rangle_h-\mu uV\bigr)\,dV_h,
+\quad V|_\Sigma=\varphi. \tag{15.2}
+$$
+The weak equation makes this independent of the lift. The mass term is
+essential at nonzero frequency; it is absent from the energy-only weak
+display following DKN (1.2). The scalar output of DKN (1.4)–(1.5) is
+$S_h(\mu)=F_h(\mu)/dS_h$. Define the two distinct readings by
+$$
+m_h^S(\mu)=\int_N(S_h(\mu)f)\psi\,dS_g,\qquad
+m_h^F(\mu)=\langle F_h(\mu)f,\psi\rangle. \tag{15.3}
+$$
+Scalar outputs are represented with the same reference density $dS_g$;
+the flux output incorporates each metric's own surface density.
+
+Consider a fixed smooth positive semilinear branch
+$$
+w_0=1,\qquad \Delta_gw_t=\lambda_0(w_t^p-w_t),\qquad
+c_t=w_t^{1/a},\qquad g_t=c_t^4g,\qquad \rho_t=w_t^r. \tag{15.4}
+$$
+Smooth dependence on $t$ in $C^{2,\alpha}(M)$, $0<\alpha<1$, suffices
+below. In the scalar convention prescribe
+$c_t|_D=e^{nt/a},\ c_t|_N=e^t$; in the flux-density convention prescribe
+$c_t|_D=e^{-t},\ c_t|_N=e^t$. Extra boundary data are fixed as part of
+the branch before varying the second frequency. The two conventions
+describe separate choices of branch and readout.
+
+Put $\delta=\mu-\lambda_0$ and $q_t(\delta)=-\delta(\rho_t-1)$.
+For $v=w_tu$, conformal conjugation gives the exact identity
+$$
+c_t^{n+2}(-\Delta_{g_t}-\mu)u
+=\left[-\Delta_g+\frac{\Delta_gw_t}{w_t}-\mu\rho_t\right]v
+=\bigl[-\Delta_g-\mu+q_t(\delta)\bigr]v
+=\bigl[-\Delta_g-\lambda_0-\delta\rho_t\bigr]v. \tag{15.5}
+$$
+Let $U_t(\delta)$ be the Dirichlet solution operator for the last
+operator. Write $F_{g,q}(\mu)$ for the potential flux map defined using
+$\int_M(\nabla u\cdot\nabla V+(q-\mu)uV)dV_g$, and
+$S_{g,q}(\mu)=F_{g,q}(\mu)/dS_g$. The full boundary identities are
+$$
+\begin{aligned}
+P_{g_t}(\mu)f&=w_t^{-1}U_t(\delta)(w_tf),\\
+S_{g_t}(\mu)f&=c_t^{-n}
+ \bigl[S_{g,q_t}(\mu)(w_tf)-f\,\partial_{\nu_g}w_t\bigr],\\
+F_{g_t}(\mu)f&=w_tF_{g,q_t}(\mu)(w_tf)
+ -w_tf\,\partial_{\nu_g}w_t\,dS_g.
+\end{aligned} \tag{15.6}
+$$
+Indeed $\nu_{g_t}=c_t^{-2}\nu_g$ and
+$dS_{g_t}=c_t^{2n-2}dS_g$. Alternatively these formulas follow from
+(15.2) by the product rule and Green's identity; smooth multiplication
+is bounded on the ambient trace spaces and their duals. Local boundary
+regularity identifies the output with the outward normal derivative
+on $N$. Since $f|_N=0$, the last terms vanish there. If
+$\alpha=c_t|_D$ and $\beta=c_t|_N$, the forward multipliers are
+$\alpha^a\beta^{-n}$ for the scalar output and $(\alpha\beta)^a$ for
+the flux density. The selected multiplier is one at every $\mu$ under
+the corresponding patch prescription. Thus either selected reading is
+exactly
+$$
+m(t,\delta)=\langle F_{g,q_t(\delta)}(\lambda_0+\delta)f,\psi\rangle.
+\tag{15.7}
+$$
+At $\delta=0$ the entire selected forward block is independent of $t$.
+For reciprocal density the reverse block agrees as well. Scalar reverse
+equality is not asserted.
+

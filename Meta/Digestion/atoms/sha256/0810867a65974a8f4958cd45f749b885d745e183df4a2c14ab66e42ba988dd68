@@ -1,0 +1,121 @@
+**Theorem 17.2 (Exact fixed-volume ambiguity for one second-frequency
+reading).** In the cap geometry of Theorem 16.1, with one sufficiently
+small fixed cap scale and the same fixed probes, each convention also
+admits a positive smooth branch with exact background volume, exact
+background first-frequency forward block, and exact background value
+of the chosen single reading at a prescribed sufficiently close
+$\mu\ne\lambda_0$. These branches change the measured induced metrics.
+For reciprocal density the first-frequency reverse block agrees too.
+
+*Proof.* Retain the two unmeasured bumps $\chi_H,\chi_R$ in that
+geometry. Define
+$$
+V_j=\int_MZ_j\,dV_g,\qquad
+M_j(\mu)=\int_MZ_jP_g(\mu)fP_g(\mu)\psi\,dV_g,
+\qquad j=H,R.
+$$
+The estimates (16.4) and boundedness of the fixed $Z_R$ give
+$$
+\frac{M_H(\lambda_0)}{V_H}\ge c\epsilon,\qquad
+\frac{M_R(\lambda_0)}{V_R}\le C\epsilon^n,\qquad
+V_H,V_R>0. \tag{17.5}
+$$
+Choose and fix $\epsilon$ small enough for strict inequality between
+these ratios, as well as for Theorem 16.1. Continuity preserves their
+inequality for $\mu$ in a neighborhood of $\lambda_0$.
+
+Let $w(t,s_H,s_R)$ have the scalar or reciprocal-density measured
+boundary trace, plus $s_H\chi_H+s_R\chi_R$, and no other varying
+parameters. The semilinear IFT applies at $(0,0,0)$. For fixed
+$\delta=\mu-\lambda_0\ne0$ consider the two constraints
+$$
+\mathcal V=\int_Mw^d\,dV_g-\operatorname{Vol}_g(M),\qquad
+\mathcal J=\frac{m_g^\bullet(\mu)-m_{w^rg}^\bullet(\mu)}{\delta},
+\tag{17.6}
+$$
+where $\bullet=S$ or $F$ denotes the selected actual readout of
+(15.3). Both constraints vanish at the origin. Formula (15.12)
+shows that $\mathcal J$ is the integral in (17.3), with both bump
+parameters allowed. At the origin the factor $\rho-1$ vanishes, so
+no derivative of a probe solution contributes. The Jacobian in the
+two bump directions is exactly
+$$
+D_{(s_H,s_R)}(\mathcal V,\mathcal J)
+=\begin{pmatrix}
+dV_H&dV_R\\ rM_H(\mu)&rM_R(\mu)
+\end{pmatrix}. \tag{17.7}
+$$
+Its determinant is $drV_HV_R(M_R(\mu)/V_R-M_H(\mu)/V_H)\ne0$.
+The finite-dimensional IFT therefore gives smooth $s_H(t),s_R(t)$,
+both zero at zero, satisfying both constraints exactly for small $t$.
+Shrinking the interval preserves positivity and spectral admissibility.
+Both bumps are supported off the measured closures, so first-frequency
+full-block equality and the measured-metric gauge obstruction persist.
+This proves the theorem without an unresolved rank assumption in this
+explicit geometry.
+
+The detecting branches of Theorem 16.1 and the canceling branches of
+Theorem 17.2 have different unmeasured boundary data. In the latter
+construction the chosen second frequency and probes can enter the
+branch definition. Thus there is no contradiction with detection on
+a branch fixed in advance: its detecting rectangle depends on its
+mixed moment and other branch bounds. Even when the fitted branch has
+$A\ne0$, that rectangle need not contain the frequency used to fit it.
+For arbitrary preassigned patches, simultaneous cancellation with fixed
+volume requires the rank-two condition in (17.7); (17.5) proves it for
+the chosen caps. Additional finitely many readings require the
+corresponding larger moment-rank condition, which is not proved here.
+
+The distinction from a full two-frequency inverse theorem is essential.
+All first-frequency equalities above hold on full partial Sobolev
+blocks. Theorem 15.1 proves full selected block inequality along a
+detecting branch at sufficiently close distinct frequencies, because
+one probe pair already distinguishes its points. In contrast, the
+second-frequency equality in Theorem 17.2 concerns only one fixed probe
+pair. It does not establish equality of the full second-frequency
+block. To show that every allowed nonzero tangent is detected by some
+probes on arbitrary disjoint patches would require, for example, an
+injectivity result of the form
+$$
+\int_M zP_g(\lambda_0)fP_g(\lambda_0)\psi\,dV_g=0
+\quad\hbox{for all }f\in C_c^\infty(D),\ \psi\in C_c^\infty(N)
+\quad\Longrightarrow\quad z=0,
+\qquad Lz=0,
+\tag{17.8}
+$$
+with the relevant boundary restrictions on $z$. No such product
+completeness theorem is established here. Unique continuation for
+each individual factor does not supply it. Nor does failure of this
+linearized test by itself imply nonlinear full-block equality.
+
+Literal DKN Q5(1) is the scalar, single-frequency question on a smooth
+connected boundary, with no prescribed measured induced metric. Its
+normalized conformal gauge requires $c=1$ on both patches and
+$\overline{D\cup N}\subsetneq\Sigma$; the closure is explicit in the
+original TeX. The scalar examples retain the fixed-frequency
+counterexample to that literal statement from §7. The present results
+neither assert general anisotropic two-frequency uniqueness nor give
+a full two-frequency counterexample. A single positive factor solving
+(15.4) at two distinct frequencies would indeed be one, by subtraction;
+equality of two measured blocks does not imply those two interior
+semilinear equations. The identities and mixed expansion can also be
+used at nonresonant parameters without (15.1) when a smooth branch is
+given, but the automatic positivity arguments then do not follow.
+No uniform estimate through a Dirichlet pole or a resonant semilinear
+linearization is asserted.
+
+The conformal conjugation and normalized gauge are from Daudé, Kamran
+and Nicoleau, [arXiv:1701.09056v2, (1.12)–(1.15), Definition 2.2 and
+Q5(1)](https://arxiv.org/pdf/1701.09056v2). The near-identity semilinear
+branch, scalar/flux patch multipliers and exact volume adjustment are
+those of §§6–8. The second-frequency comparison uses the classical
+Alessandrini Green identity and subcritical Dirichlet positivity. The
+results here add the fixed-probe uniform mixed observation, explicit
+fixed-volume detecting cap constructions, and exact single-reading
+obstructions. Literature priority for their combination is not
+determined. They are mathematical prose results, without a claimed
+Lean verification. The second-frequency block generally is not a
+scalar multiple of its background block, so §§12–14's specified
+positive-ray Gaussian experiment does not automatically apply to this
+new observation; no statistical conclusion is asserted here.
+

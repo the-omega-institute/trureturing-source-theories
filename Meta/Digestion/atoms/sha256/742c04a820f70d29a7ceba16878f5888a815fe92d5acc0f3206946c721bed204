@@ -1,0 +1,123 @@
+**Theorem 16.1 (Fixed-volume detecting examples).** For every $n\ge3$
+and prescribed real $\lambda_0$, there is a fixed sufficiently small
+Euclidean ball, fixed separated patches $D,N$, and fixed nonnegative
+nonzero smooth probes for which both of the following exist, separately:
+a scalar branch and a reciprocal-density branch satisfying (15.4),
+the respective patch prescription in §15, exact fixed volume, and
+$A>0$. Each branch has the exact first-frequency block equalities of
+§15 and the second-frequency separation (15.10).
+
+*Proof.* Choose the ball first so that (15.1) holds. In one boundary
+chart place three caps $D_\epsilon,N_\epsilon,H_\epsilon$ whose radii
+and mutual separations are comparable to $\epsilon$. They are scaled
+copies of three fixed separated caps. For example, take chart centers
+$-3\epsilon e_1,3\epsilon e_1,0$, patch radii $\epsilon/4$, and cutoff
+support radii $\epsilon/2$. Choose rescaled fixed smooth cutoffs
+$0\le\chi_D,\chi_N,\chi_H\le1$, supported in those larger still-disjoint
+caps and equal to one near their respective closures. Choose
+$f_\epsilon,\psi_\epsilon$ as rescalings of fixed nonnegative nonzero
+smooth profiles supported strictly inside the first two caps. Their
+amplitudes are fixed; the profiles do not degenerate as $\epsilon$
+shrinks. Choose a fixed nonnegative nonzero remote bump $\chi_R$
+supported outside this chart. All these choices leave open unmeasured
+boundary regions.
+
+Write $Z_j=E\chi_j$ and
+$W_\epsilon=P_g(\lambda_0)f_\epsilon\,
+P_g(\lambda_0)\psi_\epsilon$. Uniformly for small $\epsilon$,
+$$
+\begin{gathered}
+\|Z_j\|_\infty\le C,\qquad
+0<\int_MZ_j\,dV_g\le C\epsilon^{n-1}\quad(j=D,N,H),\\
+\int_MW_\epsilon\,dV_g\le C\epsilon^n,\\
+\int_MZ_DW_\epsilon\,dV_g\ge c_D\epsilon^n,\qquad
+\int_MZ_HW_\epsilon\,dV_g\ge c_H\epsilon^n,
+\quad c_D,c_H>0.
+\end{gathered} \tag{16.4}
+$$
+To verify the estimates, the positive Poisson kernels of the two fixed
+subcritical operators $L$ and $-\Delta_g-\lambda_0$ have upper bound
+$C\operatorname{dist}(x,\Sigma)/|x-y|^n$. In a rescaled boundary chart
+they have a corresponding positive lower bound when the distances are
+comparable to $\epsilon$. For these constant-potential operators on a
+fixed smooth ball, the local estimate follows by flattening and
+rescaling: the zero-order term becomes $\epsilon^2$ times its fixed
+value and the limiting kernel is the positive half-space Poisson
+kernel. Smooth boundary estimates and positivity control the part
+away from the diagonal. More explicitly, for $-\Delta_g+V$ on this
+Euclidean ball the Poisson kernel is the integral of
+$e^{-V\tau}[-\partial_{\nu_y}K_D(\tau,x,y)]$, where $K_D$ is the
+Dirichlet heat kernel. The short-time bound for this positive boundary
+kernel is
+$C\operatorname{dist}(x,\Sigma)\tau^{-(n+2)/2}
+\exp(-|x-y|^2/(C\tau))$; integrating gives the stated upper bound.
+The large-time bound is
+$C\operatorname{dist}(x,\Sigma)e^{-\lambda_1\tau}$, whose shifted
+integral converges since $\lambda_1+V>0$. It is absorbed by the same
+upper bound on the fixed ball. Thus the constants may depend on the
+fixed subcritical spectral gaps.
+
+The $Z_j$ sup bound follows by integrating the kernel. Formula (16.3)
+with $W=1$ gives the $O(\epsilon^{n-1})$ integral bound. A cap-supported
+probe extension is bounded by $C$ within distance $C\epsilon$ of the
+cap and by $C\epsilon^{n-1}R^{1-n}$ at distance
+$R\ge C\epsilon$ from its center. Consequently
+$$
+\|P_g(\lambda_0)f_\epsilon\|_2^2
+\le C\epsilon^n+C\epsilon^{2n-2}
+\int_\epsilon^{C_0}R^{1-n}\,dR
+\le C'\epsilon^n,\qquad n\ge3. \tag{16.5}
+$$
+The same bound for $\psi_\epsilon$ and Cauchy–Schwarz give the $W$
+upper bound. Choose an interior box of volume comparable to
+$\epsilon^n$, depth comparable to $\epsilon$, and distances
+$O(\epsilon)$ from all three caps. The local kernel lower bound and
+the fixed nonzero profiles bound each of $Z_D,Z_H$ and both probe
+extensions below by a positive constant on that box. This proves the
+two lower bounds. These are actual smooth probes, not point sources.
+
+For scalar equality prescribe
+$$
+w(t,s)|_\Sigma
+=1+(e^{nt}-1)\chi_D+(e^{at}-1)\chi_N+s\chi_R. \tag{16.6}
+$$
+The semilinear Dirichlet IFT gives $w(t,s)$ and the volume IFT gives
+$s(t)$. Before volume adjustment $z_0=nZ_D+aZ_N$, so
+$\int_Mz_0=O(\epsilon^{n-1})$. Since $Z_R$ is fixed and bounded, the
+corrected tangent satisfies
+$$
+\int_MzW_\epsilon\,dV_g
+\ge nc_D\epsilon^n-C\epsilon^{2n-1}>0 \tag{16.7}
+$$
+for small $\epsilon$. For reciprocal density instead prescribe
+$$
+w(t,s)|_\Sigma
+=1+(e^{-at}-1)\chi_D+(e^{at}-1)\chi_N
+ +Kt\chi_H+s\chi_R. \tag{16.8}
+$$
+Now $z_0=-aZ_D+aZ_N+KZ_H$ and
+$$
+\int_Mz_0W_\epsilon\,dV_g
+\ge(Kc_H-aC)\epsilon^n.
+$$
+Choose $K>0$ once to make this coefficient positive. Its volume
+correction changes the moment by at most
+$C(1+K)\epsilon^{2n-1}$. Then choose and fix $\epsilon>0$ small enough
+for both constructions. Equations (16.1) and (16.4) prove $A>0$.
+All frequency and deformation limits are taken after fixing this
+geometry, these probes, and $K$. The volume and first-frequency
+equalities hold exactly, rather than only to first order. This proves
+the theorem.
+
+For $t\ne0$ all these branches change the induced metric on both
+measured patches. A diffeomorphism fixing those patches pointwise
+preserves their induced metrics, as does any normalized conformal move
+with $c=1$ there, including DKN (2.21). The invariant is preserved by
+inverses and finite compositions. Thus each resulting metric is
+inequivalent to $g$ under those listed moves. In the scalar convention
+these remain smooth connected-boundary counterexamples to the literal
+single-frequency Q5(1), with exact volume imposed. The reciprocal-density
+statement is a distinct experiment and does not assert scalar
+first-frequency equality in both directions. No common boundary collar
+or prescribed measured boundary metric is imposed.
+
