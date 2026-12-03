@@ -1937,3 +1937,83 @@ The second term is at most $\sup_k P_+(S_N=k)/(1-e^{-2\eta})$. The Fourier modul
 For $\kappa<8/3$, the tilted equivalent gives the rate, using $\log(w_N/\pi_{\min})=|\lambda_N|/2$ and a prefactor with logarithm $O(\log m)$. For $\kappa>8/3$, $z_N\to+\infty$. At $\kappa=8/3$, along any subsequence on which $z_N$ stays bounded below the normalized risk stays bounded away from zero. Along a subsequence with $z_N\to-\infty$, the mean-value theorem for $K'$ between $\theta_N$ and the corresponding physical tilt $\pm\eta$ gives $(\eta-|\theta_N|)\sqrt{v_N}\sim -z_N$. The sharp equivalent therefore still applies. Its geometric prefactor has logarithm $o(m)$, by that separation and $\eta\sqrt{v_N}\asymp\sqrt m$. The rate is zero also along that subsequence. Together these prove the asserted rate. The prior enters only through the decision and the change of measure. The compressed states remain the identical pair of §171.
 
 ## 追加锚（本行以下为增补区）
+
+## 174. The physical flag experiment and its two-group benchmark
+
+**定理 174.1 (Exact two-group partition risk on a growing midpoint grid).** Let $z_j$ be the $2m$ equal-weight midpoints of $[-1,1]$, with $m\to\infty$, and write $E$ for their average and $v=Ez_j^2$. Take $c,t\downarrow0$ with $t(1+|\log t|)=o(c^2)$ and set
+$$
+\begin{gathered}
+\alpha=2t^2-2t^4,\quad k_t=(1-2t^2)\sqrt{1-t^2},\quad
+n_j=(1-\alpha)(1-tc z_j),\quad k_j=k_t+c z_j,\quad s_j^2=1-c^2z_j^2,\\
+b_t=\alpha/t^2-E(k_j^2/n_j),\qquad W_j=b_t\,s_j^2/(1-c^2 v).
+\end{gathered}
+$$
+Use source and reference states $\rho=\bigoplus_j w_j A_j$, $\sigma=\bigoplus_j w_j B_j$, with $w_j=1/(2m)$ and
+$$
+A_j=\begin{pmatrix}n_j&t k_j\\ t k_j&t^2(k_j^2/n_j+W_j)\end{pmatrix},\qquad
+B_j=\begin{pmatrix}1-t^2&t\sqrt{1-t^2}\,c z_j\\t\sqrt{1-t^2}\,c z_j&t^2\end{pmatrix}.
+$$
+Here the environment is the flag and the retained system is the qubit. Write $P,Q$ for the retained marginals, $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$, and $\varepsilon=tc$. Then $\Delta\sim\frac32\varepsilon^2v$, and the optimal $N$-copy equal-prior Bayes risk among encoders which partition the flag into at most two classical groups and recompute the ordinary benchmark converges to $\Phi(-3\sqrt{\Lambda/8})$ when $N\Delta\to\Lambda\in(0,\infty)$. The original ordinary benchmark has conditional flag weights $w_j(1+2\varepsilon z_j+O(t^2))$, uniformly in the grid.
+
+*Proof.* Since $Ez=0$, the marginals are exactly
+$$
+P=\begin{pmatrix}1-\alpha&t k_t\\t k_t&\alpha\end{pmatrix},\qquad Q=\operatorname{diag}(1-t^2,t^2).
+$$
+The source Schur coefficients are $t^2W_j$ and the reference ones are $t^2s_j^2$. Uniformly in the flags, $W_j=s_j^2+O(t)$, so all blocks are positive for small parameters. The retained entropy is $(1-2t^2)t^2\log((1-t^2)/t^2)$.
+
+For the joint entropy expansion let $u=c z_j$, $k=1+u$, and $s^2=1-u^2$. The source high eigenvalue is $1-tu+t^2(-2+k^2)+O(t^3)$ and the low eigenvalue is $t^2W_j(1+O(t^2))$. The low reference eigenvalue is $t^2s^2(1+O(t^2))$ and its unit vector has upper component $-tu+O(t^3)$. The source population of this line is $t^2(1+W_j)+O(t^3)$. Thus the leading joint logarithmic term is $-t^2\log t^2$ and cancels the retained entropy term. The remaining joint coefficient after averaging is
+$$
+E[-2+k^2+u^2/2+s^2-\log s^2]=c^2v/2+E[-\log(1-c^2z^2)] .
+$$
+This follows by expanding the high eigenvalue times its logarithm and using $W_j=s^2+O(t)$ in the low logarithms. The normalized regular error is $O(t(1+|\log t|))$ because $s^2,W_j$ have common positive floors and all entries are uniformly bounded. The equal flag weights cancel inside the logarithmic differences. Hence $\Delta\sim 3\varepsilon^2v/2$.
+
+For a partition let $r_g=E[z\mid g]$ and $w_g$ be the group weights. The average reference block is exactly $B_j$ with $z_j$ replaced by $r_g$. Its square root has leading entries $(1,tc r_g,t\sqrt{1-c^2r_g^2})$ in high diagonal, off-diagonal and low diagonal order, with errors $O(t^2)$. Use the actual likelihood $Q^{-1/2}PQ^{-1/2}$, whose respective entries are $(1+O(t^2),1+O(t^2),2+O(t^2))$. The recomputed benchmark then has group weights $w_g(1+2\varepsilon r_g+O(t^2))$. The source weights are $w_g(1-\varepsilon r_g+O(t^2))$. Taking singleton groups gives the original flag statement.
+
+The normalized group states of the source and benchmark have cross coefficients $t(1+c r_g)+O(t^2)$ and $t(c r_g+\sqrt{1-c^2r_g^2})+O(t^2)$, respectively. Both have leading rare Schur coefficient $t^2(1-c^2r_g^2)$. For the source this follows from $E[s_j^2\mid g]+\operatorname{Var}(c z\mid g)=1-c^2r_g^2$. For the benchmark it follows either by its determinant or by multiplying the two square roots around the likelihood, whose determinant is $1+O(t^2)$. For positive qubit blocks $U,V$ the squared root fidelity is $\operatorname{Tr}(UV)+2\sqrt{\det U\det V}$. Expanding it at the displayed entries bounds the conditional squared Bures distance by $O(t^2c^4+t^3)$ uniformly in $g$. Indeed the coefficient of $t^2$ for normalized blocks is the squared cross-coefficient difference plus the squared difference of square roots of the two rare Schur coefficients after factoring out $t^2$. Thus common preparation of the normalized source qubit conditional on the flag simulates the group experiment in both directions with vanishing product error, since $N(t^2c^4+t^3)=o(1)$. The $O(t^2)$ errors in the weights can be removed with squared Hellinger cost $O(t^4)$ and vanish in products as well.
+
+The resulting classical binary experiment has weights $w_g(1-\varepsilon r_g)$ and $w_g(1+2\varepsilon r_g)$. If $E r_g^2$ has a limit, its log-likelihood increments have leading opposing means of magnitude $\frac92\varepsilon^2 E r_g^2$ and variance $9\varepsilon^2 E r_g^2$. Boundedness gives the triangular central limit theorem and a limiting risk $\Phi(-\frac32\sqrt{\lim N\varepsilon^2 E r_g^2})$. At a zero limiting second moment the same expression follows from the vanishing product Hellinger distance. The estimates were uniform over partitions.
+
+The maximum limiting $E r_g^2$ for at most two groups is $1/4$. For the uniform continuum law, a cell of length $\ell$ contributes at least $\ell^3/24$ to squared quantization error, since at fixed measure the minimum of the integral of squared distance to a prescribed center is attained by the interval centered there. Summing and minimizing over the two cell lengths gives the lower bound $1/12$ on error, attained by the two equal intervals. The minimum grid error converges to the same value. Given any grid partition, assign each point's entire centered grid interval to its group and use its grid center for the continuum error. The continuum error differs by $O(1/m^2)$ from the grid error, because the conditional interval displacement has zero mean and variance $O(1/m^2)$. Conversely the two equal grid halves achieve the limit. Now $v\to1/3$ and $N\varepsilon^2\to2\Lambda$, proving the sharp risk.
+
+## 175. Noncommuting qubit flags separate forward transport and recomputation
+
+**定理 175.1 (A qubit flag encoder strictly improves the two-group recomputed risk).** Use the same physical states and limit as in Theorem 174.1, with $N\Delta$ always normalized by the original input loss. There is a measure-and-prepare flag CPTP map into a qubit with noncommuting output states, preserving $P,Q$, for which the recomputed benchmark and source admit an $N$-copy test with limiting risk strictly below $\Phi(-3\sqrt{\Lambda/8})$ for every fixed $\Lambda>0$. The forward image of the original benchmark and the recomputed benchmark also have a strictly positive limiting lower bound on their $N$-copy trace distance.
+
+*Proof.* Let $X,Z$ be Pauli matrices, and encode flag $z_j$ as the pure state
+$$
+\tau_j=\tfrac12\left(I+\frac{\lambda Z+z_j X}{\sqrt{\lambda^2+z_j^2}}\right),\qquad \lambda>0.
+$$
+The map measures the original orthogonal flag and prepares $\tau_j$, so it is trace preserving and leaves the retained marginals invariant. Write $A=E\tau_j=(I+a Z)/2$ and $B=E[z_j\tau_j]=(b/2)X$, exactly by symmetry. For fixed $\lambda$ their limits are
+$$
+H=\operatorname{arsinh}(1/\lambda),\qquad
+a_*=\lambda H,\qquad b_*=\tfrac12(\sqrt{1+\lambda^2}-\lambda^2 H).
+$$
+The limiting $a_*$ is strictly between zero and one, so the finite $A$ have a common positive spectral floor. The flag marginal of the compressed source is $A-\varepsilon B+O(t^2)$. Its compressed reference is
+$$
+\Sigma=\begin{pmatrix}
+(1-t^2)A&t\sqrt{1-t^2}\,cB\\
+t\sqrt{1-t^2}\,cB&t^2 A
+\end{pmatrix}.
+$$
+Write $\sqrt{\Sigma}=\begin{pmatrix}J&tK\\tK^*&tF\end{pmatrix}$. Squaring gives $K^*K+F^2=A$, $J^2=(1-t^2)A-t^2KK^*$, and $JK+tKF=\sqrt{1-t^2}\,cB$. The first equation bounds $K,F$. The second gives $J=\sqrt A+O(t^2)$ using the common spectral floor. From the last equation, absorb the term $tJ^{-1}KF$ for small $t$ to get $K=O(c)$ and then $K=c A^{-1/2}B+O(tc)$.
+
+The ordinary benchmark is $\sqrt{\Sigma}(Q^{-1/2}P Q^{-1/2}\otimes I)\sqrt{\Sigma}$. Taking its flag marginal, the high retained block has the order-$t$ contribution $t(JK^*+KJ)$ and the low block is $O(t^2)$. Its flag marginal is therefore
+$$
+A+\varepsilon\bigl(A^{1/2}B A^{-1/2}+A^{-1/2}B A^{1/2}\bigr)+O(t^2)
+=A+\frac{2\varepsilon}{\sqrt{1-a^2}}B+O(t^2).
+$$
+The last equality uses the off-diagonal position of $B$ in the eigenbasis of $A$. Measure $X$ on each output flag. The positive-outcome probabilities are $1/2-\varepsilon b/2+O(t^2)$ and $1/2+\varepsilon b/\sqrt{1-a^2}+O(t^2)$. Their equal-prior $N$-copy optimal risk tends to
+$$
+\Phi\!\left(-\sqrt{\Lambda/2}\,b_*\left(1+\frac{2}{\sqrt{1-a_*^2}}\right)\right).
+$$
+For Bernoulli probabilities near $1/2$ separated by $\delta$, the log-likelihood means are asymptotic to $\pm2\delta^2$ and its variance to $4\delta^2$. This gives the formula by the triangular central limit theorem, since $t^2=o(\varepsilon)$ and $N\varepsilon^2\to2\Lambda$. A collective measurement on the physical output can in particular use this test.
+
+Strictness already holds at $\lambda=1/8$. The estimates $11/4<\operatorname{arsinh}(8)<14/5$ follow by comparing the exponentials of the bounds with $16<8+\sqrt{65}<161/10$. The positive exponential Taylor series through degree 20 gives the upper comparison at $14/5$, and bounding the remaining geometric tail gives the lower comparison at $11/4$. Also $\sqrt{65}/8>1007/1000$. Thus $a_*>11/32$, $b_*>3853/8000$, and $\sqrt{1-a_*^2}<47/50$. Their resulting lower bound $(3853/8000)(147/47)$ on the coefficient exceeds $3/2$.
+
+Finally the forward image of the original benchmark has flag marginal $A+2\varepsilon B+O(t^2)$ by Theorem 174.1. The difference between its positive $X$ probability and the recomputed one is first-order $\varepsilon b(1/\sqrt{1-a^2}-1)$ in absolute value. The same Bernoulli comparison shows that the lower limit of the half trace norm between the two benchmark products is at least
+$$
+1-2\Phi\!\left(-\sqrt{2\Lambda}\,b_*\left(\frac1{\sqrt{1-a_*^2}}-1\right)\right)>0 .
+$$
+This bound uses the actual forward map and the benchmark recomputed from the actual retained marginals and compressed reference.
+
+## 追加锚（本行以下为增补区）

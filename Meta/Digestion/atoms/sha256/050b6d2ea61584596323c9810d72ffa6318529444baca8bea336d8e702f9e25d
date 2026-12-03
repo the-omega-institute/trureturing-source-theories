@@ -1,0 +1,39 @@
+**定理 175.1 (A qubit flag encoder strictly improves the two-group recomputed risk).** Use the same physical states and limit as in Theorem 174.1, with $N\Delta$ always normalized by the original input loss. There is a measure-and-prepare flag CPTP map into a qubit with noncommuting output states, preserving $P,Q$, for which the recomputed benchmark and source admit an $N$-copy test with limiting risk strictly below $\Phi(-3\sqrt{\Lambda/8})$ for every fixed $\Lambda>0$. The forward image of the original benchmark and the recomputed benchmark also have a strictly positive limiting lower bound on their $N$-copy trace distance.
+
+*Proof.* Let $X,Z$ be Pauli matrices, and encode flag $z_j$ as the pure state
+$$
+\tau_j=\tfrac12\left(I+\frac{\lambda Z+z_j X}{\sqrt{\lambda^2+z_j^2}}\right),\qquad \lambda>0.
+$$
+The map measures the original orthogonal flag and prepares $\tau_j$, so it is trace preserving and leaves the retained marginals invariant. Write $A=E\tau_j=(I+a Z)/2$ and $B=E[z_j\tau_j]=(b/2)X$, exactly by symmetry. For fixed $\lambda$ their limits are
+$$
+H=\operatorname{arsinh}(1/\lambda),\qquad
+a_*=\lambda H,\qquad b_*=\tfrac12(\sqrt{1+\lambda^2}-\lambda^2 H).
+$$
+The limiting $a_*$ is strictly between zero and one, so the finite $A$ have a common positive spectral floor. The flag marginal of the compressed source is $A-\varepsilon B+O(t^2)$. Its compressed reference is
+$$
+\Sigma=\begin{pmatrix}
+(1-t^2)A&t\sqrt{1-t^2}\,cB\\
+t\sqrt{1-t^2}\,cB&t^2 A
+\end{pmatrix}.
+$$
+Write $\sqrt{\Sigma}=\begin{pmatrix}J&tK\\tK^*&tF\end{pmatrix}$. Squaring gives $K^*K+F^2=A$, $J^2=(1-t^2)A-t^2KK^*$, and $JK+tKF=\sqrt{1-t^2}\,cB$. The first equation bounds $K,F$. The second gives $J=\sqrt A+O(t^2)$ using the common spectral floor. From the last equation, absorb the term $tJ^{-1}KF$ for small $t$ to get $K=O(c)$ and then $K=c A^{-1/2}B+O(tc)$.
+
+The ordinary benchmark is $\sqrt{\Sigma}(Q^{-1/2}P Q^{-1/2}\otimes I)\sqrt{\Sigma}$. Taking its flag marginal, the high retained block has the order-$t$ contribution $t(JK^*+KJ)$ and the low block is $O(t^2)$. Its flag marginal is therefore
+$$
+A+\varepsilon\bigl(A^{1/2}B A^{-1/2}+A^{-1/2}B A^{1/2}\bigr)+O(t^2)
+=A+\frac{2\varepsilon}{\sqrt{1-a^2}}B+O(t^2).
+$$
+The last equality uses the off-diagonal position of $B$ in the eigenbasis of $A$. Measure $X$ on each output flag. The positive-outcome probabilities are $1/2-\varepsilon b/2+O(t^2)$ and $1/2+\varepsilon b/\sqrt{1-a^2}+O(t^2)$. Their equal-prior $N$-copy optimal risk tends to
+$$
+\Phi\!\left(-\sqrt{\Lambda/2}\,b_*\left(1+\frac{2}{\sqrt{1-a_*^2}}\right)\right).
+$$
+For Bernoulli probabilities near $1/2$ separated by $\delta$, the log-likelihood means are asymptotic to $\pm2\delta^2$ and its variance to $4\delta^2$. This gives the formula by the triangular central limit theorem, since $t^2=o(\varepsilon)$ and $N\varepsilon^2\to2\Lambda$. A collective measurement on the physical output can in particular use this test.
+
+Strictness already holds at $\lambda=1/8$. The estimates $11/4<\operatorname{arsinh}(8)<14/5$ follow by comparing the exponentials of the bounds with $16<8+\sqrt{65}<161/10$. The positive exponential Taylor series through degree 20 gives the upper comparison at $14/5$, and bounding the remaining geometric tail gives the lower comparison at $11/4$. Also $\sqrt{65}/8>1007/1000$. Thus $a_*>11/32$, $b_*>3853/8000$, and $\sqrt{1-a_*^2}<47/50$. Their resulting lower bound $(3853/8000)(147/47)$ on the coefficient exceeds $3/2$.
+
+Finally the forward image of the original benchmark has flag marginal $A+2\varepsilon B+O(t^2)$ by Theorem 174.1. The difference between its positive $X$ probability and the recomputed one is first-order $\varepsilon b(1/\sqrt{1-a^2}-1)$ in absolute value. The same Bernoulli comparison shows that the lower limit of the half trace norm between the two benchmark products is at least
+$$
+1-2\Phi\!\left(-\sqrt{2\Lambda}\,b_*\left(\frac1{\sqrt{1-a_*^2}}-1\right)\right)>0 .
+$$
+This bound uses the actual forward map and the benchmark recomputed from the actual retained marginals and compressed reference.
+
