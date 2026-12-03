@@ -1,0 +1,32 @@
+**定理 31.1 (Actual Sylvester bound and a strict fixed-contrast gain).** Keep the stationary continuous-$O(2)$ model of §22, with the original tensors, endpoint states and adjacent-edge parent. Fix a singleton density $\theta\in(0,1)$. Supply $\lfloor\theta T\rfloor$ actual stationary singletons and one stationary coherent block of the remaining edges. There are $\epsilon_\theta,h_\theta>0$ such that for every fixed $0<h<h_\theta$ and for arbitrary priors on the two complete frame classes, their actual mixture blocks $A_{kz},B_{kz}$ obey
+$$
+K_T=\sum_{k,z,i,j}\frac{\lambda_i\mu_j}{\lambda_i+\mu_j}
+                |\langle a_i,b_j\rangle|^2
+\le C_{\theta,h}(T+1)^2 e^{-T(b_E+\epsilon_\theta)h^2}.
+$$
+The eigenpairs here retain the unnormalized masses of the singleton and endpoint sectors. The constant $b_E$ is the original full-edge contrast coefficient of §10. The joint square-root POVM of Theorem 23.1 on the actual unpinched state satisfies
+$$
+\liminf_{T\to\infty}-T^{-1}\log R_T(D_T)
+\ge A_\theta^\star(h)+\frac{\epsilon_\theta}{2}h^2 ,
+$$
+where $A_\theta^\star(h)$ is the full-composite exponent after exact count pinching. The constants may be chosen uniformly for $\theta$ in a compact subinterval of $(0,1)$.
+
+*Proof.* At this supply density the number of disjoint buffered windows in Theorem 10.1 is linear in $T$. Its common-tilt physical detector gives a strict small-contrast gain beyond the full-edge coefficient. Independently, the seven-edge construction below realizes the same implication with explicit constants. Combining either detector with the any-effect bound in Theorem 23.1 controls the actual mixture numerator. [Full proof, §§2–9](../mps-actual-sylvester-positive-density-20261203/proof.txt)
+
+Use the physical path backbone $1\to2\to3\to1$ with four inserted loops. Let $U$ be the sum of word averages with all four loops at one vertex and $V$ twice the sum of word averages with two loops at each of two vertices. On their fourteen-word support put $\xi=(1-C_0)U-C_0V$, with $C_0=3953/11858$. Then $\|\xi\|^2=103564535/60262356$. The fixed projection $P_0$ onto $\xi$ annihilates the normalized seven-edge return bridge of every null frame. Its squared projected contrast derivative is
+$$
+\frac{r^4 M_{21}M_{32}M_{13}}
+     {9(M^7)_{11}\|\xi\|^2}
+\ge\lambda_\ast:=\frac{r^4a^3}{81b\|\xi\|^2}>0
+$$
+at every null frame, where $r=1/75$, $a=24/25$ and $b=79/75$ are the original band parameters. An angle derivative is annihilated because the whole null orbit is annihilated. Use a click effect $P_0/64$ and measure path coordinates after the filter $(I-P_0/64)^{1/2}$ on the remaining branch. The good probabilities are at least $49/64$ times the original bridge probabilities throughout the physical band.
+
+For a pair at angular separation of order $h$, the ratio of conditional good to edge affinities at a common tilt $s\in[1/4,1/2)$ is
+$$
+1-\frac{\lambda}{64}(1-s)(1-2s)h^2+O(h^3),
+\qquad \lambda\ge\lambda_\ast .
+$$
+The missing good mass is part of this expansion. On the actual long block use disjoint nine-edge groups, read the two buffering edges and apply the fixed detector on the marked middle return bridge. In the normalized real edge likelihood tilt, the conditional marked-bridge probability given the outer endpoints is at least $a^9/(9b)$. Thus a positive density of those bridges contributes a linear gain in $1/2-s$, while moving the full-edge tilt from $1/2$ costs quadratically in $1/2-s$. The singletons exclude frame pairs farther apart than a large constant times $h$ at the target exponent scale. One common tilt then gives an affinity gain $\epsilon_\theta h^2$ beyond $b_E h^2$. An angular likelihood net of mesh $(T+1)^{-2}$ for each orientation turns this into one physical test with maximum conditional risk at most $C_{\theta,h}(T+1)^2e^{-T(b_E+\epsilon_\theta)h^2}$. This net is used for classical likelihood evaluation of the measurement outcomes. The quantum mixture sectors remain the actual ones. At $\theta=1/2$ the explicit choice in the proof has $\epsilon_{1/2}>1.23\cdot10^{-26}$.
+
+For $Y_{kz}=\sqrt{A_{kz}}\sqrt{B_{kz}}$, the displayed $K_T$ is exactly the sum of $\langle Y_{kz},(L_{A_{kz}}+R_{B_{kz}})^+Y_{kz}\rangle$. Theorem 23.1 bounds it by the sum of the conditional mixture errors of any test. Averaging the constructed physical test over the independent priors therefore proves the first bound. Apply the upper comparison $R_T(D_T)\le4 Q_TK_T$ from that theorem with $Q_T$ polynomial in $T$. The actual pinched exponent satisfies $A_\theta^\star(h)\le b_Eh^2+O(h^3)$ by testing the minimizing full-edge tangent pair in the physical model. Reducing $h_\theta$ gives the strict separation. [Portable finite replay](../mps-actual-sylvester-positive-density-20261203/replay.py)
+
