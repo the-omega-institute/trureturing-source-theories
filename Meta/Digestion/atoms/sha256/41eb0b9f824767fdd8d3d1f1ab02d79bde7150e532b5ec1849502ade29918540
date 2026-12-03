@@ -1,0 +1,9 @@
+## 170. Ordinary decoder error for noncommuting flag cuts
+
+Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ for the entropy loss at the actual retained marginals $P,Q$. For $M=\operatorname{id}_R\otimes T$, use the recomputed compressed loss $\Delta_T$, the ordinary Petz reverse map $D_\sigma$ of $M$, and
+$$
+L=\Delta-\Delta_T,
+\qquad q=\|\rho-D_\sigma(M\rho)\|_1.
+$$
+Use the full trace norm and natural logarithms. The qubit is retained throughout. The environment is $E=\mathbb C^3$, the head projection is $J=|0\rangle\langle0|$, and $T$ reads the head or tail into two orthogonal flags. Its Kraus operators are $|h\rangle\langle0|$, $|f\rangle\langle1|$ and $|f\rangle\langle2|$. It preserves both retained marginals for every joint input.
+
