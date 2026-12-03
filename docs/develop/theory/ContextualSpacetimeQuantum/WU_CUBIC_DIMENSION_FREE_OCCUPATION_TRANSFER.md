@@ -1613,3 +1613,47 @@ $$
 since $3N_0\ge N_1$ and $s\le1/2$. The one-mode inequality gives $E_2(T;e)\ge\alpha(2)D(T\Vert d_2)$, while $\alpha(R)\le\alpha(16)<\alpha(2)$ and $3\log2\,\alpha(16)=765/1456<7/4$. Since $a<b$, the signed warm remainder is nonnegative. This proves the stronger margin in the two ranges handled by the direct calculation, and the first claim follows by combining the occupation sectors. All expressions use positive powers and continuous entropies on PSD matrices, including the rank-one case $a=0$.
 
 ## 追加锚（本行以下为增补区）
+
+## 52. Recoverability near cold entropy saturation
+
+Keep the notation of §§46 and 50, with $0<s<1/2$ and the normalized purifying conditional states $\omega_0,\omega_1$. Write $v=u/[s(1-s)]$. The following inequality controls the actual conditional states when the cold measurement nearly preserves their Holevo information.
+
+**定理 52.1 (Quantitative conditional-state separation).** For every complex two-mode density, $0\le v\le1$ and
+$$
+H_s(u)-K\ge \frac{s(1-s)v^2}{4}\,\|\omega_0-\omega_1\|_1^2
+\ge s(1-s)v^2(1-v)^2 .
+$$
+This includes singular joint states.
+
+*Proof.* The identity $s(1-s)-u=\|\rho^{1/4}(P_0-sI)\rho^{1/4}\|_2^2$ follows by expanding the square and using $\operatorname{Tr}(\rho P_0)=s$ and $\operatorname{Tr}(\sqrt{\rho}P_0\sqrt{\rho}P_0)=s-u$. For the second cold measurement apply the universal rotated Petz inequality to both conditional states with reference $\rho=(s\omega_0+(1-s)\omega_1)$. Each conditional state is supported on the reference. The classical reference commutes with all measurement outputs. Therefore the common universal recovery acts on outcome $j$ as $\omega_j\mapsto\mathcal U(\omega_j)$, where $\mathcal U$ averages unitary conjugations by powers of $\rho$ on its support. This map is trace-norm contractive and fixes $\rho$. [Junge–Renner–Sutter–Wilde–Winter v3, Theorem 2.1 and Remark 2.2](https://arxiv.org/abs/1509.07127v3)
+
+Put $D=\omega_0-\omega_1$. The recovered average is $\rho$. The two conditional measurement laws have difference $(1-v)(1,-1)$, so the recovered conditional states have difference $(1-v)\mathcal U(D)$. Their errors are thus $(1-s)(D-(1-v)\mathcal U(D))$ and $-s(D-(1-v)\mathcal U(D))$. The trace norm of the common factor is at least $v\|D\|_1$. The relative entropy loss of each conditional is at least one quarter of its squared trace-norm error by the universal fidelity bound and the Fuchs–van de Graaf inequality. Weighting by $s,1-s$ proves the first estimate. The output measurements have trace-norm difference $2(1-v)$ and contractivity gives the second estimate.
+
+**定理 52.2 (Sharp warm energy per unit coherence on a collapsing cold marginal).** Let $s\to0$ through a sequence of complex two-mode cubic CAR densities with $u>0$ and warm odds in a compact interval $[1,r_0]$. Then $\liminf E_r(\rho)/u\ge9/4$, with sharpness from the family in Theorem 50.1. Every relative rate of $u$ and $s$ is allowed.
+
+*Proof.* Take a subsequence with bounded $E_r/u$ when testing a finite lower limit, and pass to $r\to r_\ast$. Write the positive square root in cold eigenspace blocks as
+$$
+S=\sqrt{\rho}=\begin{pmatrix}A&C\\ C^\ast&B\end{pmatrix}.
+$$
+Then $\operatorname{Tr}A^2=s-u\le s$ and $\|C\|_2^2=u$. Since $E_r\to0$, the square-root bound $E_r\ge2(v_{\rm w}+z_{\rm w})$ of §45.2 makes the warm off-block and thermal difference block tend to zero. In the limit the positive square root is the product of $\sqrt{d_{r_\ast}}$ and a cold PSD matrix. The cold marginal in these coordinates tends to the dominant projection, so $B\to\sqrt{d_{r_\ast}}$.
+
+The spectral subspace for the two eigenvalues of $S$ bounded away from zero is the graph of a matrix $L_s$ from the dominant cold sector to the rare sector. For an eigenvector $(x,y)$ in this subspace, $x=(\lambda I-A)^{-1}Cy=O(\sqrt{u})\|y\|$. An orthonormal basis of the two eigenvectors therefore has an invertible matrix of dominant components with uniformly bounded inverse, so $\|L_s\|=O(\sqrt{u})$. The equation $AL_s+C=L_s(B+C^\ast L_s)$ gives, along a further subsequence, $L_s/\sqrt{u}\to L$ and $C/\sqrt{u}\to L\sqrt{d_{r_\ast}}$. Thus $\operatorname{Tr}(d_{r_\ast}L^\ast L)=1$ by the definition of $u$. From $\operatorname{Tr}(AC+CB)=0$ for the cold marginal one gets $\operatorname{Tr}(d_{r_\ast}L)=0$.
+
+The low eigenvalues of $S$ are at most $\|A\|=O(\sqrt{s})$ by the min-max principle with the rare cold sector as test subspace. Split $\rho$ into its high and low spectral parts. The energy's linear term splits exactly. The physical warm jump has the same matrix $e$ on both cold sectors. The high-low blocks of the jump are $O(\sqrt{u})$ since the graph differs by $O(\sqrt{u})$ from the dominant cold sector. In either cubic mixed trace each cross term has a squared jump matrix element of order $u$ and a factor from the low spectrum of order at most $s^{1/3}$. Summing gives $o(u)$. The low spectral part's own warm energy is nonnegative by homogeneity. Hence $E_r(\rho)\ge E_r(\rho_{\rm high})-o(u)$.
+
+Write the unnormalized high part as $V_sT_s V_s^\ast$, where $T_s\to d_{r_\ast}$ and $V_s=\binom{L_s}{I}(I+L_s^\ast L_s)^{-1/2}$. For any fixed warm matrix $F$,
+$$
+V_s^\ast(F\oplus F)V_s=F+u[L^\ast FL-(L^\ast LF+FL^\ast L)/2]+o(u).
+$$
+Apply this to $e$ and $ee^\ast$. Let $a=(1+r_\ast^3)^{-1}$, $b=r_\ast^3a$, and write $L=\left(\begin{smallmatrix}x&y\\ z&w\end{smallmatrix}\right)$. At the limiting $T_s=d_{r_\ast}$ the linear field derivative excluding $\gamma_{r_\ast}$ is $(r_\ast^3-1)(b|y|^2-a|z|^2)$. In each of the two weighted mixed traces the base contribution is $b$ and its derivative is $2b\operatorname{Re}(\bar xw-\|L\|_2^2/2)$, using the $(0,1)$ entry of the first-order warm jump. Thus the energy has nonnegative base term $E_r(T_s;e)$ and first-order coefficient tending to
+$$
+\gamma_{r_\ast}[2b|x-w|^2+r_\ast^3|y|^2+|z|^2]
+=\frac94(1+a|x|^2+b|w|^2)\ge\frac94.
+$$
+The equality formula uses $ax+bw=0$ and $\operatorname{Tr}(d_{r_\ast}L^\ast L)=1$. Keeping the base term at $T_s$ makes the expansion valid at arbitrary rates of its convergence to $d_{r_\ast}$. This proves the lower limit, including $r_\ast=1$. The Gibbs flip family has $u=s(1-s)$ and $E_r=(9/4)s+O(s^2)$, so it attains the limit.
+
+**推论 52.3 (Rare-mode near saturation).** If in addition $H_s(u)-K=o(s)$ and $\liminf u/s>0$, then $\liminf E_r/s\ge9/4$. The same is true under the single hypothesis $h(s)-K=o(s)$, with the same matching family.
+
+*Proof.* In the first case Theorem 52.1 gives $\|\omega_0-\omega_1\|_1\to0$ and hence $v\to1$, so $u/s\to1$. In the second case $H_s(u)\le h(s)$ by the measured mutual information identity. Uniformly in $0\le u\le s$, $H_s(u)=u\log(1/s)+O(s)$ by expanding binary entropy and bounding $u\log(s/u)$ by $s/e$. Comparing with $h(s)=s\log(1/s)+O(s)$ gives $u/s\to1$ again. Apply Theorem 52.2.
+
+## 追加锚（本行以下为增补区）
