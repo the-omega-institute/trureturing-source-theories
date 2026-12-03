@@ -1,0 +1,62 @@
+An exact algorithm with one Alice vertex and two physical matrices
+
+Meyerovitch–Young Q6.1 over K=Q(sqrt(2)). Suppose Alice has one vertex
+and any number of labelled loops using at most two physical payoff
+matrices. Bob has two states with all four edges, and both Bob endpoints
+are free. The exact offline value is computable in K. For an arbitrary
+primitive Alice controller, the same algorithm applies throughout the
+subclass of translation pairs whose reward slope lies in [-1/2,1/2].
+
+Use the two-state normal form, bounds and finite-orbit cases of proof.txt.
+All cases with finitely many reachable phases can be evaluated by the
+maximum reachable cycle mean. For two rationally independent shifts of
+the same sign every uncut run has length bounded by
+1+floor(2B/min(|κ_1|,|κ_2|)), since its start and end lie in [-B,B].
+The finitely many reset seeds then make the reachable phases finite too.
+The remaining two-translation case has shifts p and -q with p,q>0 and
+p/q irrational.
+
+For that case, take the exact coefficients λ and H satisfying
+τ_i=λ+Hκ_i. For every actual step write
+
+  x'=clip_[l_i+κ_i,u_i+κ_i](x+κ_i),  z=x+κ_i-x'.
+
+The exact mean-score gain from proof.txt gives
+
+  r_i(x)-λ = H(x'-x)+ H z-|z|/2.                         (1)
+
+If |H|≤1/2 the last two terms have sum at most zero. Telescoping shows
+that every physical word has rate at most λ up to O(1/n). If the closed
+uncut lifespan is unbounded, the arbitrarily long uncut witnesses of
+proof.txt attain λ in the limit. If the lifespan is bounded, section 3
+of owner-uncut-mortality.txt computes a bound. The reset seeds and that
+bound show that direct exact finite-state exploration terminates.
+The mortality decision therefore yields an unconditional algorithm
+in this slope subclass for arbitrary finite primitive Alice control.
+
+If H>1/2, then
+
+  H z-|z|/2 ≤ (H-1/2) z
+
+for both signs of z. Summing (1), replacing Σz by Σκ_i-(x_n-x_0)
+and using the bounded phase gives
+
+  total mean gain ≤ n λ+(H-1/2) Σκ_i+(x_n-x_0)/2
+                  ≤ n [λ+(H-1/2)p]+O(1).
+
+For the one-vertex Alice graph the p-loop can be repeated. Iterating
+its clipped translation enters its upper fixed endpoint in finitely
+many steps, with z=p thereafter. Its limiting rate is
+τ_+-p/2=λ+(H-1/2)p, attaining the upper bound.
+
+If H<-1/2, then H z-|z|/2 ≤ (H+1/2)z. Since H+1/2<0 and κ_i≥-q,
+the analogous upper bound is n[λ-(H+1/2)q]+O(1). The -q-loop
+reaches its lower fixed endpoint in finitely many steps and has
+z=-q thereafter, giving exactly τ_- - q/2 = λ-(H+1/2)q.
+
+In all cases the true final minimum of Bob's two scores differs from
+the mean by |x_n|/2≤B/2. The initial score vector is physical zero,
+and the finite-state and uncut arguments preserve the exact offline
+minimization. The comparisons and iteration bounds are effective in
+K. The arbitrary-controller case with slope outside [-1/2,1/2] and
+no repeatable loop of the favored matrix remains open in this argument.
