@@ -1,0 +1,59 @@
+**Example 7.2 (Strict physical separation from global finite closure).** Put $\alpha=\sqrt2-1$, $\beta=1/20$, $s=1-\alpha$, $L=1$, and $X=[0,1]$. Alice has vertices $a,b$. For a shift $\kappa$, reward $\tau$, and closed input guard $[l,u]$, use the complete two-state Bob payoff matrix
+
+$$
+Q(\kappa,\tau,l,u)=
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+$$
+
+Install the following four $a$-loops, displayed as $(\kappa,\tau,[l,u])$:
+
+$$
+(\alpha,1,[0,\beta]),\quad
+(\alpha,0,[\beta,s]),\quad
+(\alpha-1,-1,[s,s+\beta]),\quad
+(\alpha-1,0,[s+\beta,1]).
+$$
+
+For each of $b\to b$ and $a\to b$, install
+
+$$
+(\alpha,0,[0,s]),\qquad (\alpha-1,0,[s,1]).
+$$
+
+Finally install $b\to a$ with all four payoff entries equal to $-1$. It always resets to phase zero. Retain all strict clipping sides of the nonconstant matrices. Each translated guard lies in $X$, and clipping projects to its translated guard, so $X$ is invariant. Both original graphs are primitive, and Bob's two endpoints are free.
+
+Let $f(t)=\mathbf1_{(0,\beta)}(t)$ on the circle, with value zero at the cuts. Away from the four physical circle cuts $0,\beta,s,s+\beta$, the $a$-loop reward is $f(t)-f(Rt)$. Every uncut path consists of $a$-loops, at most one $a\to b$ step, and $b$-loops, or just $b$-loops. The latter edges have reward zero, and $b\to a$ is never uncut. An irrational orbit visits each cut at most once. Direct literal endpoint evaluation gives a defect of absolute value at most one at each cut. Thus every uncut path, at every initial phase and length and with every literal tied choice, has integer reward of absolute value at most five. Every live normalized row entry is consequently an integer in $[-10,0]$. This proves the admissible finiteness hypothesis, including all genuine seed tails. A full zero-reward $b$ orbit gives $c=0$.
+
+On the open cell $s<t<s+\beta$, only height zero is valid, and the generic transfer on $(a,b)$ is
+
+$$
+M=
+\begin{pmatrix}
+-1&0\\
+-\infty&0
+\end{pmatrix}.
+$$
+
+The normalized row from the $a$ singleton under its unrestricted $n$th power is $(-n,0)$ for every $n\ge1$. Hence no finite globally closed normalized-row set containing that singleton exists. These repetitions are extra symbolic words. Indeed $R(s,s+\beta)=(0,\beta)$ is disjoint from $(s,s+\beta)$. The separation is witnessed by actual complete two-state Bob matrices satisfying the physical hypotheses, rather than by an abstract weighted automaton.
+
+The physical value is strictly above the uncut mean. Set
+
+$$
+\lambda=1-\alpha/2=(3-\sqrt2)/2.
+$$
+
+For each nonconstant edge, $\tau\le\lambda+\kappa/2$. If $p$ is the projection of $x$ to its input guard, the physical recurrence has $x'=p+\kappa$ and
+
+$$
+g_e(x)=\tau-\tfrac12|x-p|
+\le\tau+\tfrac12(p-x)
+\le\lambda+\tfrac12(x'-x).
+$$
+
+The constant reset has $x'=0$ and $g_e(x)=-1-x/2$, so it satisfies the same inequality on $X$. Summing from the physical zero start and using the terminal free-endpoint minimum gives an upper bound $n\lambda$ for every Alice word. Repeating the $a$-loop of reward $1$ and shift $\alpha$ fixes the phase at $\beta+\alpha$ after its short startup and has subsequent mean gain $\lambda$. In fact its exact free-endpoint payoff is $n\lambda$ for every $n\ge1$. From $b$, prefix the constant $b\to a$ reset and then use the same loop. Thus $V=\lambda$, attained by an eventually periodic word from either prescribed Alice start. [Full construction and proof](../q61-admissible-weighted-rows-20261204/proof.txt)
+
+Theorem 7.1 and Example 7.2 are December 4, 2026 repo-derived extensions of §6. The literature inputs remain the MSO criterion of Muchnik–Pritykin–Semenov, Theorem 3.1.6, and the Boshernitzan interval-exchange results cited there. The local exact `replay-result.json` reports `PASS` over $\mathbb Q(\sqrt2)$. It checks all initial open cells and literal endpoints through uncut horizon 40, 26,630 legal transitions, and 1,185 Alice words of lengths one through four against 33,492 independently enumerated free-endpoint Bob walks. Its all-length coboundary and affine-potential certificates support the bounds above. The finite-horizon enumerations alone do not prove finiteness or the value theorem. This append claims no Lean verification, no generic finiteness decision outside the stated hypothesis, and no solution of unrestricted Meyerovitch–Young Question 6.1.
+

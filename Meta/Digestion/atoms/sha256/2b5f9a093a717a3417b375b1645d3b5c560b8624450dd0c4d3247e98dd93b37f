@@ -1,0 +1,5 @@
+**定理 7.1 (Admissible finite normalized rows).** Retain the physical hypotheses and notation of Theorem 6.1, including $K=\mathbb Q(\sqrt2)$, the bounded invariant interval $X$, complete two-state Bob with free endpoints, primitive Alice, and the common irrational rotation $R(t)=\{t+\alpha\}$. In the case of unbounded uncut lifespan, require finiteness only of the union of the following normalized rows:
+
+1. Rows obtained from each singleton zero row by every prefix of every realizable open rotation factor of the generic transfer matrices.
+2. Rows obtained from each genuine reset or zero seed by its literal uncut prefix through its last physical phase cut, followed by prefixes of that seed's own exact forward generic tail.
+

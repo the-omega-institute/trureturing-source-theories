@@ -479,3 +479,118 @@ For uncut edges this follows from $\tau_e\le\lambda+\kappa_e/2$. Strict clipping
 Theorem 6.1 is a December 4, 2026 repo-derived certificate result. The literature supplies the offline question (Meyerovitch–Young, arXiv:2603.21449v1, Eq. (6) and Q6.1), the MSO criterion (Muchnik–Pritykin–Semenov, arXiv:0903.5316v1, Theorem 3.1.6), and the interval-exchange results (Boshernitzan, Theorem 1.1 and Theorems 2.16–2.17). The proof's recorded background pins are Theory `b2517d4333b0314a74b390a72ea98634589a87fe`, assignment-threshold §§20 and 63–65 and weighted strips §5, and main `2b6792e9565f8e60bdc9564488b12851bfe855f5`, `D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean`. These are source references, not a claim of Lean verification of Theorem 6.1. Example 6.2's finite replay is corroboration of its physical formulas, not a replacement for the proof. The unrestricted Question 6.1 remains open. [Meyerovitch–Young v1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [Muchnik–Pritykin–Semenov](https://arxiv.org/abs/0903.5316v1) · [Boshernitzan](https://doi.org/10.1017/S0143385700004521)
 
 ## 追加锚（本行以下为增补区）
+
+## 7. Finite weighted rows along realizable rotation itineraries
+
+This append extends Theorem 6.1 at Theory commit `2029fc773ee70d4df4a16f5853634029a4d1bcb9`. It weakens the finite-row hypothesis while retaining the physical hypotheses, exact value conclusion and eventual-periodic attainment decision.
+
+**定理 7.1 (Admissible finite normalized rows).** Retain the physical hypotheses and notation of Theorem 6.1, including $K=\mathbb Q(\sqrt2)$, the bounded invariant interval $X$, complete two-state Bob with free endpoints, primitive Alice, and the common irrational rotation $R(t)=\{t+\alpha\}$. In the case of unbounded uncut lifespan, require finiteness only of the union of the following normalized rows:
+
+1. Rows obtained from each singleton zero row by every prefix of every realizable open rotation factor of the generic transfer matrices.
+2. Rows obtained from each genuine reset or zero seed by its literal uncut prefix through its last physical phase cut, followed by prefixes of that seed's own exact forward generic tail.
+
+Here a tail begins immediately after the last literal cut step, or at time zero if there is no cut hit. The row at its start retains every literal closed-guard choice and its relative weight. It need not be a singleton. The fixed tails in the second condition are not allowed arbitrary continuations from other phases.
+
+Under this hypothesis a terminating exact algorithm computes the original offline value $V\in K$ and decides whether an eventually periodic Alice word attains it, for any prescribed initial Alice vertex. There is an effective finite certificate for the hypothesis, and enumeration finds one whenever the indicated union is finite. Bounded uncut lifespan requires no finite-row hypothesis. No generic additive rank-one factor is required.
+
+*Proof.* Use the finite physical phase partition of §6. It includes validity and closed-guard endpoints, the origin and carry boundary, and changes in reset opportunity or formula. All cuts lie in $K$. For a seed phase $t_a\in K$, a hit of a cut $d\in K$ solves
+
+$$
+n\alpha=d-t_a+m,\qquad n\in\mathbb Z_{\ge0},\quad m\in\mathbb Z.
+$$
+
+Writing $\alpha=a+b\sqrt2$ with $b\ne0$, comparison of the irrational coefficients determines the sole possible $n$. Its nonnegative integrality and the rational congruence are then checked exactly. Thus every seed has an effectively known finite literal prefix. This computation uses actual physical cuts, not a convention assigning a tied physical move to one adjacent open cell.
+
+Choose a candidate finite set $P$ of normalized rows over $K\cup\{-\infty\}$. Include every singleton zero row, the dead row, and the literal tail-start row of each genuine seed. For each generic matrix form a total transformation of $P\cup\{\mathsf{overflow}\}$. Compute the exact normalized product. A dead product goes to the dead row, a product in $P$ goes to that row, and any other live product goes to a separate absorbing overflow state. The dead row is absorbing too. Overflow and physical death are distinct in this verification.
+
+Take a computable generic rotation word whose forward orbit avoids all partition cuts. Its contiguous factors are exactly the realizable open factors, by density. For each singleton, ask whether some finite interval of this word, read with that singleton as the initial automaton state, ends in overflow. For each literal tail-start row, ask whether some prefix of its own exact tail word ends in overflow. These are MSO questions about finite-state runs with specified initial states. The first test quantifies over arbitrary interval starts, whereas the second fixes the start of the supplied one-sided tail.
+
+Both kinds of word are computable and effectively uniformly recurrent. A factor's nonempty open realization set is computed by exact rotation pullbacks and field comparisons. A recurrence bound is found by searching for a finite cover of the circle by its translates, using exact interval arithmetic. Every boundary-free seed tail has the same open factor language. Muchnik–Pritykin–Semenov, Theorem 3.1.6, therefore decides the two overflow tests. Passing is precisely containment of all required normalized trajectories in $P$. Enumerate the rows reached through increasing lengths of realizable singleton factors and actual seed tails, and test the resulting candidates. If their union is finite, some candidate contains it and passes. This is a terminating search under the stated hypothesis, not a decision procedure for finiteness on every input.
+
+After certification, replace overflow by the dead row to obtain total transformations of $P$. An update leaving $P$ is now an artificial death. Certified singleton trajectories on realizable factors and certified fixed seed tails never undergo artificial death. Every live transition of this finite system is still an exact normalized physical transfer. In particular, after one live update its support consists of valid physical tracks. Artificial death deletes trajectories and creates no live rewards or supports.
+
+Apply the effective minimum-rank construction used in §6 to these total transformations along the rotation language. A minimum-rank factor and an effective recurrence bound give a uniform horizon $N$ such that the image $F(t)$ of the preceding $N$ transformations has constant cardinality on regular charts and the next transformation bijects $F(t)$ with $F(Rt)$. The dead row is fixed and is removed from the live fibres. If uncut lifespan is unbounded, a live fibre exists. Otherwise a sufficiently long realizable product would kill all singleton starts, contradicting the Boolean nonmortality alternative of §6.
+
+The remaining live fibres give an exact finite interval-exchange lift of the base rotation, as in §6. Refine charts by the required finite pullbacks and by support and reward changes. Their endpoints and translations remain in $K$, and the lift projects to $R$. Connections are computed using the same exact phase congruences followed by the finite sheet itinerary check. A base phase hit alone does not assert a connection or a return on a specified sheet. The resulting aperiodic exchanges have rank two over $\mathbb Q$, so the component decomposition and Boshernitzan unique-ergodicity argument of §6 apply. Their scalar normalization rewards have exact component means $c_D\in K$. Put $c=\max_D c_D$.
+
+Here is why the scalar maximum arguments survive the loss of global closure. On a live itinerary with initial row $p$, exact max-plus multiplication gives
+
+$$
+pM(t)\cdots M(R^{n-1}t)=S_n+p_n,\qquad
+\max_i(p_n)_i=0.
+$$
+
+The scalar $S_n$ is the sum of the successive normalization rewards. It is a maximum of actual uncut path gains plus the corresponding initial entries of $p$. All those entries are nonpositive and supported on valid tracks. Hence some actual uncut path has gain at least $S_n$. This packs the lower bound into genuine physical words even when $p$ itself arose from an unrestricted artificial input history.
+
+For the upper bound, split any actual uncut path at its literal physical cut hits. Start each intervening open stretch from its own singleton zero row. The first overflow test keeps its exact row inside $P$. After at most $N$ steps it is either physically dead or lies on a stabilized live sheet. There are only boundedly many cut hits, and startup gains are uniformly bounded. The compact coding and uniform component-average argument of §6 therefore gives $U_n/n\to c$ for the exact scalar maximum $U_n$ over all virtual uncut starts. The second overflow test gives the exact same conclusion for every genuine fixed seed tail, including its branching weighted prefix. Literal prefixes retain their accumulated scalar gains as well as their normalized rows.
+
+These facts supply every use of finite global closure in the Bellman reduction of §6. At $V=c$ the bounded physical potential induces, on each live chart,
+
+$$
+H(t,p)=\max_{i\in\operatorname{supp}p}\bigl(p_i+h_{v_i}(x_i(t))\bigr).
+$$
+
+Exact live transfers give its regular Bellman inequality. On a critical component its nonnegative slack has integral zero, and the Lipschitz and ergodicity argument makes $H$ affine on each chart. The actual supported-track reset inequalities use the physical piecewise-affine reset gains. Split at all formula and eligibility changes and test the one-sided limits. An excluded clipping contact gives only a limiting inequality, never a literal reset witness.
+
+Additional chart or component cuts belong to $K$ too. For each seed compute their possible hits by the same congruence, simulate through the last such hit and stabilization, and retain every actual first-reset possibility in the finite prefix. This finite auxiliary refinement does not demand closure under other itineraries. Noncritical tails have effective strict negative centered drift. Critical tails telescope the affine inequalities. Consequently the finite linear system over $K$, its necessity and sufficiency, and the effective return cutoffs are exactly those of §6. If it is infeasible, the enumeration above a certified rate greater than $c$ and the scalar block bound produce the exact maximizing reset cycle. If it is feasible, tight-return testing uses density in the appropriate finite-lift component for open pieces and exact literal hits for endpoint-only zeros. Its finite graph has a cycle precisely when eventual periodic attainment holds. Physical nonexpansiveness and primitive connectors transfer the value and attainment conclusion to a prescribed Alice start. The bounded-lifespan alternative is handled by the finite physical graph of §6 before any row certificate is sought. $\square$ [Full proof](../q61-admissible-weighted-rows-20261204/proof.txt)
+
+**Example 7.2 (Strict physical separation from global finite closure).** Put $\alpha=\sqrt2-1$, $\beta=1/20$, $s=1-\alpha$, $L=1$, and $X=[0,1]$. Alice has vertices $a,b$. For a shift $\kappa$, reward $\tau$, and closed input guard $[l,u]$, use the complete two-state Bob payoff matrix
+
+$$
+Q(\kappa,\tau,l,u)=
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+$$
+
+Install the following four $a$-loops, displayed as $(\kappa,\tau,[l,u])$:
+
+$$
+(\alpha,1,[0,\beta]),\quad
+(\alpha,0,[\beta,s]),\quad
+(\alpha-1,-1,[s,s+\beta]),\quad
+(\alpha-1,0,[s+\beta,1]).
+$$
+
+For each of $b\to b$ and $a\to b$, install
+
+$$
+(\alpha,0,[0,s]),\qquad (\alpha-1,0,[s,1]).
+$$
+
+Finally install $b\to a$ with all four payoff entries equal to $-1$. It always resets to phase zero. Retain all strict clipping sides of the nonconstant matrices. Each translated guard lies in $X$, and clipping projects to its translated guard, so $X$ is invariant. Both original graphs are primitive, and Bob's two endpoints are free.
+
+Let $f(t)=\mathbf1_{(0,\beta)}(t)$ on the circle, with value zero at the cuts. Away from the four physical circle cuts $0,\beta,s,s+\beta$, the $a$-loop reward is $f(t)-f(Rt)$. Every uncut path consists of $a$-loops, at most one $a\to b$ step, and $b$-loops, or just $b$-loops. The latter edges have reward zero, and $b\to a$ is never uncut. An irrational orbit visits each cut at most once. Direct literal endpoint evaluation gives a defect of absolute value at most one at each cut. Thus every uncut path, at every initial phase and length and with every literal tied choice, has integer reward of absolute value at most five. Every live normalized row entry is consequently an integer in $[-10,0]$. This proves the admissible finiteness hypothesis, including all genuine seed tails. A full zero-reward $b$ orbit gives $c=0$.
+
+On the open cell $s<t<s+\beta$, only height zero is valid, and the generic transfer on $(a,b)$ is
+
+$$
+M=
+\begin{pmatrix}
+-1&0\\
+-\infty&0
+\end{pmatrix}.
+$$
+
+The normalized row from the $a$ singleton under its unrestricted $n$th power is $(-n,0)$ for every $n\ge1$. Hence no finite globally closed normalized-row set containing that singleton exists. These repetitions are extra symbolic words. Indeed $R(s,s+\beta)=(0,\beta)$ is disjoint from $(s,s+\beta)$. The separation is witnessed by actual complete two-state Bob matrices satisfying the physical hypotheses, rather than by an abstract weighted automaton.
+
+The physical value is strictly above the uncut mean. Set
+
+$$
+\lambda=1-\alpha/2=(3-\sqrt2)/2.
+$$
+
+For each nonconstant edge, $\tau\le\lambda+\kappa/2$. If $p$ is the projection of $x$ to its input guard, the physical recurrence has $x'=p+\kappa$ and
+
+$$
+g_e(x)=\tau-\tfrac12|x-p|
+\le\tau+\tfrac12(p-x)
+\le\lambda+\tfrac12(x'-x).
+$$
+
+The constant reset has $x'=0$ and $g_e(x)=-1-x/2$, so it satisfies the same inequality on $X$. Summing from the physical zero start and using the terminal free-endpoint minimum gives an upper bound $n\lambda$ for every Alice word. Repeating the $a$-loop of reward $1$ and shift $\alpha$ fixes the phase at $\beta+\alpha$ after its short startup and has subsequent mean gain $\lambda$. In fact its exact free-endpoint payoff is $n\lambda$ for every $n\ge1$. From $b$, prefix the constant $b\to a$ reset and then use the same loop. Thus $V=\lambda$, attained by an eventually periodic word from either prescribed Alice start. [Full construction and proof](../q61-admissible-weighted-rows-20261204/proof.txt)
+
+Theorem 7.1 and Example 7.2 are December 4, 2026 repo-derived extensions of §6. The literature inputs remain the MSO criterion of Muchnik–Pritykin–Semenov, Theorem 3.1.6, and the Boshernitzan interval-exchange results cited there. The local exact `replay-result.json` reports `PASS` over $\mathbb Q(\sqrt2)$. It checks all initial open cells and literal endpoints through uncut horizon 40, 26,630 legal transitions, and 1,185 Alice words of lengths one through four against 33,492 independently enumerated free-endpoint Bob walks. Its all-length coboundary and affine-potential certificates support the bounds above. The finite-horizon enumerations alone do not prove finiteness or the value theorem. This append claims no Lean verification, no generic finiteness decision outside the stated hypothesis, and no solution of unrestricted Meyerovitch–Young Question 6.1.
+
+## 追加锚（本行以下为增补区）
