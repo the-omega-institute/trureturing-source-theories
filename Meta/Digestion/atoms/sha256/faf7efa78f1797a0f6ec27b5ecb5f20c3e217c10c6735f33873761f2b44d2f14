@@ -1,0 +1,39 @@
+**A pivot for every frozen distinct late design.** First fix $m=2n$ distinct finite ages, sort them for analysis, and write $T=\min_k t_k\ge1$. Let
+$$
+F_k(\vartheta)=\sum_{i=1}^q w_i\Phi_{t_k}^D(\lambda_i),\qquad
+y=(w_1,\ldots,w_n,\lambda_1,\ldots,\lambda_n),\qquad
+r=\lambda_q,\quad w_q=1-\sum_{i=1}^n w_i. \tag{59.14}
+$$
+Apply Lemma 59.1 at the slow exponents $a_1,\ldots,a_n$. Its interpolation functions are row combinations of $e^{-t_k s}$. At a given physical point, freeze these row coefficients and use the rows $V_j,\sigma_jW_j$. Normalize the slow rate differential slots as $\sigma_i\,da_i$ and keep the weight slots $dw_i$. These are pointwise tangent scalings; no globally defined new coordinate or derivative of the scalings is required. For the independent slow principal columns alone, the transformed pivot is
+$$
+\operatorname{diag}(I_n,\operatorname{diag}(w_i)).
+$$
+The actual weight columns also contain the fast mass compensation $-\Phi_{t_k}^D(r)$. Every other correction is a true propagation image. Bound the row evaluations and their exponent derivatives by (59.3). For instance all the slow-image tails are bounded by sums of the form
+$$
+C(1+T)^2\sum_{i,\ell\ne0}
+ (1+\beta_\ell(\lambda_i))^N
+ e^{-T(\beta_\ell(\lambda_i)-a_j)}.
+$$
+Choose a uniform gap $g>0$ so that $\beta_\ell-a_j\ge g$ for every image in the enlarged chart. For $T\ge1$, split the exponential as $e^{-T(\beta_\ell-a_j)}\le e^{-Tg/2}e^{-(\beta_\ell-a_j)/2}$. Quadratic growth gives a summable Gaussian in $|\ell|$ uniformly in the chart, even after multiplication by any of the indicated polynomial factors or a physical rate derivative. This bounds the sum by $C(1+T)^{N'}e^{-cT}$ independently of the spacing and the largest age. In a normalized slow rate column the image chain factor is
+$$
+\frac{\beta_\ell'(\lambda_i)}{\sigma_i\alpha'(\lambda_i)},
+$$
+which has a uniform polynomial bound because $\sigma_i\ge1$. The fast principal compensation and the $r$ derivative obey the same estimates, using $a_q$ and its images. Consequently, with constants independent of the frozen ages, write
+$$
+\varepsilon_T=C(1+T)^{N_0}e^{-cT}.
+$$
+The full transformed pivot and the transformed fast derivative satisfy
+$$
+R\,\partial_{(w,\,\sigma da)}F
+ =\operatorname{diag}(I_n,\operatorname{diag}(w_i))+O(\varepsilon_T),
+\qquad R\,\partial_rF=O(\varepsilon_T). \tag{59.15}
+$$
+The notation on the left means precisely the pointwise column scaling just specified. The constants may be enlarged below without introducing any age dependence other than $T$.
+
+For sufficiently large $T$, the normalized pivot has a uniformly bounded inverse. The raw physical pivot $\partial_yF$ is therefore nonsingular. Solving its exact zero-reply tangent system gives
+$$
+\left|\frac{dw_j}{dr}\right|+\sigma_j\left|\frac{da_j}{dr}\right|
+ \le C\varepsilon_T. \tag{59.16}
+$$
+The row transformations and scalings can change along the fibre: (59.16) is obtained at each point from the original implicit equations with coefficients frozen there.
+

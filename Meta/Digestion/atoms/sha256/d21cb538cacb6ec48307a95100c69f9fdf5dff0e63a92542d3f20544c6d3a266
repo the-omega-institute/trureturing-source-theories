@@ -1,0 +1,31 @@
+**Caching, padding and sequential coarea for fully adaptive ages.** Give $B$ its uniform density in the physical coordinates $(y,r)$ and fix the private seed. Replay repeated exact requests from their cache. After the original stopping decision, pad to $m$ distinct ages using the first unused values from a fixed countable list of finite ages in $[T_0,\infty)$. Retain the original estimator and transcript. This is a more informative Borel exact experiment; there are at most $m$ distinct original acquisitions, so the padding respects that number. Its query order need not agree with the sorted order used in the determinant calculation, which only permutes rows.
+
+At any numerical prefix, the executed distinct ages are fixed constants. The corresponding prefix map has independent slow gradients: provisionally extend these ages to $m$ distinct late values and use the invertibility of the full actual slow pivot proved above. Every next fresh frozen observation therefore has nonzero tangential differential on the preceding level. Apply sequential scalar coarea as in §53, conditioning on the numerical reply before evaluating the Borel rule for the next age.
+
+The conditional-law statement used here applies to any smoothly age-parameterized family of observation maps on an open Euclidean chart, with every distinct frozen prefix having full row rank there and the initial parameter law having a density supported on a compact subset. For a Borel age-selection rule it gives measurable conditional kernels on the reached frozen fibres, with density proportional to the initial density divided by the corresponding normal Jacobian. To prove the statement, for a reached prefix $h$ of length $k$, let $F_h$ be its fixed-age map and
+$$
+S_h=\{\vartheta\in B:F_h(\vartheta)=h\},\qquad
+J_h=\sqrt{\det(DF_hDF_h^*)},\qquad J_\varnothing=1.
+$$
+Inductively the conditional density on $S_h$, relative to its intrinsic Hausdorff measure, is proportional to $\pi(\vartheta)/J_h(\vartheta)$. The next age $t(h)$ is fixed on this slice, so apply scalar coarea there to the smooth function $F_{t(h)}$. The Gram determinant identity gives
+$$
+J_{h,\,t(h)}=J_h\,\|\nabla_{S_h}F_{t(h)}\|. \tag{59.22}
+$$
+Hence the successive reciprocal Jacobians telescope to that of the augmented frozen map. The normalizing factors at earlier steps depend only on the reached prefix, and cancel within the normalized final fibre.
+
+This induction supplies measurable conditional kernels for Borel, possibly discontinuous, age rules. To see this without assuming a differentiable adaptive transcript map, use the joint variables consisting of physical parameters and distinct frozen ages. A nonzero minor gives an implicit-coordinate chart with the frozen moments as the first coordinates. Their local inverses are continuous in the frozen ages. Cover by countably many such charts and partition their domains into disjoint Borel pieces. Ordinary change of variables on each piece, integration in the remaining coordinates, and division by the reached reply marginal give Borel conditional kernels. Substitute the selected Borel ages into these kernels at each step. This is the §53 construction, now with full pivot invertibility ensuring every prefix rank. No derivative of the policy or of its selected ages is taken.
+
+There is also no further parameter-dependent selection factor on the final frozen fibre. A point giving the same frozen replies reproduces the first reply, hence the second chosen age, then the second reply and the next chosen age, and so on. It reproduces all cached replies, stopping decisions and padding choices by the same induction. Thus that entire frozen fibre is compatible with the realized causal history.
+
+For the final $m$ fixed observations $F$, parameterize the fibre by $r$. The coarea weight becomes
+$$
+\frac{d\mathcal H^1}{\sqrt{\det(DFDF^*)}}
+ =\frac{dr}{|\det\partial_yF|}. \tag{59.23}
+$$
+Indeed if $A_y=\partial_yF$ and $b_r=\partial_rF$, then $y'=-A_y^{-1}b_r$ and
+$$
+\det(DFDF^*)=(\det A_y)^2(1+|A_y^{-1}b_r|^2),\qquad
+d\mathcal H^1=\sqrt{1+|y'|^2}\,dr.
+$$
+All determinants here differentiate observations at fixed ages.
+

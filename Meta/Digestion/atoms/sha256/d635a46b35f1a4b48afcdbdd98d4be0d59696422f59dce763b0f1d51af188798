@@ -1,0 +1,52 @@
+**Log-concavity and two Laplace estimates.** The ordered spectra of all leading principal minors of a uniform unitary orbit with distinct top spectrum $\tau$ have uniform joint density on the Gelfand–Tsetlin interlacing polytope. The minor-orbit description is the one used in Y. Baryshnikov, *GUEs and queues*, DOI: 10.1007/PL00008760. Here its needed density can be obtained directly. For a $k$-dimensional orbit with ordered eigenvalues $x_1<\cdots<x_k$, the squared coordinates $p_\ell$ of the deleted unit vector are uniform on the simplex $p_\ell>0$, $\sum p_\ell=1$. If $y_1<\cdots<y_{k-1}$ are the interlacing minor eigenvalues, then
+$$
+\frac{\prod_{r=1}^{k-1}(z-y_r)}{\prod_{\ell=1}^k(z-x_\ell)}
+ =\sum_{\ell=1}^k\frac{p_\ell}{z-x_\ell},\qquad
+p_\ell=\frac{\prod_r(x_\ell-y_r)}{\prod_{d\ne\ell}(x_\ell-x_d)}>0.
+$$
+The Jacobian from $y$ to $(p_1,\ldots,p_{k-1})$ has absolute value $\Delta(y)/\Delta(x)$: differentiate the displayed residues and apply the Cauchy determinant formula. Thus the transition density is
+$$
+(k-1)!\frac{\Delta(y)}{\Delta(x)}.
+$$
+Conjugation invariance makes the minor eigenvectors conditionally Haar. Iterating the transition densities telescopes all intermediate Vandermondes, leaving a constant density on the convex interlacing polytope with top row $\tau$.
+
+For the orbit matrix in the statement, $X_i$ is the trace of its leading $i$-minor minus the trace of its leading $(i-1)$-minor, with the zero-dimensional trace taken as zero. It is therefore an affine function of the interlacing array. The tilt $e^{-\sum b_iX_i}$ is the exponential of an affine function on that polytope. Its density is log-concave, and Prékopa's marginal theorem implies that each $X_i$ under $\mathbb P_b$ has a log-concave marginal density.
+
+For the marginal theorem see András Prékopa, *On logarithmic concave measures and functions*, Acta Scientiarum Mathematicarum (Szeged) 34 (1973), 335–343.
+
+For completeness, if a nonnegative log-concave random variable $X$ has positive mean $\mu$, then
+$$
+\mu\,\mathbb E e^{-dX}\le\frac{C}{d},\qquad d>0. \tag{59.7}
+$$
+For a nondegenerate continuous law let $M_X>0$ be a median and $S(x)=\mathbb P(X>x)$. Its survival function is log-concave, again by Prékopa's marginal theorem. Since $S(0)=1$ and $S(M_X)=1/2$, concavity of $\log S$ gives
+$$
+S(x)\ge e^{-(\log2)x/M_X}\quad(0\le x\le M_X),\qquad
+S(x)\le e^{-(\log2)x/M_X}\quad(x\ge M_X).
+$$
+It follows that
+$$
+\mu=\int_0^\infty S(x)\,dx
+ \le M_X\left(1+\frac1{2\log2}\right),\qquad
+\mathbb P(X\le x)\le\frac{x}{M_X}\quad(x\ge0).
+$$
+Integration by parts against $e^{-dx}$ yields $\mathbb E e^{-dX}\le1/(dM_X)$, proving (59.7). If $X$ is deterministic, use $xe^{-dx}\le1/(ed)$; the zero variable causes no difficulty. Peeling off half the exponent, and using $\sup_{x\ge0}x^k e^{-dx/2}\le C_g$ for $d\ge g$ and $k=0,1$, now gives
+$$
+(1+\mathbb E_b X_J)\,
+ \mathbb E_b[X_J^k e^{-dX_J}]\le C_g,
+\qquad d\ge g,\quad k=0,1. \tag{59.8}
+$$
+
+We also need a mixed estimate for the equal pair $J=2j$, $K=2j-1$. Condition on their two-dimensional column subspace and on all other ordered columns of $U$. The tilt depends on this pair only through $a_j(X_J+X_K)$, so the remaining ordered orthonormal basis of the subspace is uniform. If $l\le h$ are the two eigenvalues of the compression of $\operatorname{diag}(\tau)$ to this subspace, then $0\le l\le h$, $X_J$ is uniform on $[l,h]$, and $X_K=l+h-X_J$. For $h>l$, writing $A_d=(h-l)^{-1}\int_l^h e^{-dx}\,dx$, we have
+$$
+\mathbb E_b[X_K e^{-dX_J}\mid\text{subspace and other columns}]
+ \le(l+h)A_d
+ \le2l e^{-dl}+\frac{e^{-dl}}d
+ \le\frac{2}{ed}+\frac1d<\frac3d.
+$$
+The same bound holds when $h=l$, using $le^{-dl}\le1/(ed)$. Averaging and peeling off half the exponent once more proves
+$$
+\mathbb E_b[X_K X_J^k e^{-dX_J}]\le C_g,
+\qquad d\ge g,\quad k=0,1. \tag{59.9}
+$$
+These estimates do not use the size of the top spectrum $\tau_m$.
+

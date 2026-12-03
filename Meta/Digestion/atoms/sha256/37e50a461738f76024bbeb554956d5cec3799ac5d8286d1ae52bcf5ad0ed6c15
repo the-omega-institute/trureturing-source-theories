@@ -1,0 +1,27 @@
+**Exact off-node interpolation.** Set
+$$
+p_j(s,u)=(s-u)\prod_{i\ne j}
+ \left[\frac{(s-a_i)(u-a_i)}{(a_j-a_i)^2}\right]^2,
+\qquad d=s-a_j,
+$$
+$$
+L_j(d)=\mathbb E_b e^{-dX_J},\qquad
+B_j(d)=\mathbb E_b[X_K e^{-dX_J}].
+$$
+Cramer's rule, (59.5), and confluence at all unchanged pairs give the exact ratio when the $j$th pair is replaced by $(f_u,f_s)$:
+$$
+\frac{\det[f_{a_1},f'_{a_1},\ldots,f_u,f_s,\ldots,f_{a_n},f'_{a_n}]}{\det M}
+ =e^{-T(s+u-2a_j)}p_j(s,u)
+ \mathbb E_b e^{-(s-a_j)X_J-(u-a_j)X_K}. \tag{59.10}
+$$
+This identity holds near $u=a_j$ for $s>a_n$. Moving $f_s$ past later pairs makes an even number of column transpositions, so the displayed sign is unchanged. Setting $u=a_j$ replaces the derivative column and gives $W_j(s)$. Taking minus the $u$ derivative at $u=a_j$ replaces the value column by $f_s$ while retaining $f'_{a_j}$ as the second column. Therefore
+$$
+W_j(s)=e^{-Td}p_j(s,a_j)L_j(d),
+$$
+$$
+V_j(s)=e^{-Td}\left[
+ \bigl(Tp_j(s,a_j)-\partial_u p_j(s,a_j)\bigr)L_j(d)
+ +p_j(s,a_j)B_j(d)\right]. \tag{59.11}
+$$
+The smoothness of the orbital integral at repeated spectral coordinates justifies both confluent limits and differentiation. On the separated slow-node box, $p_j$ and its needed derivatives $\partial_s p_j,\partial_u p_j,\partial_s\partial_u p_j$ are bounded by a fixed polynomial in $1+s$. Differentiation in $s$ of $L_j$ inserts $-X_J$; differentiation of $B_j$ inserts $-X_KX_J$. Apply (59.8) to $\sigma_j W_j$ and its derivative, and (59.8)–(59.9) to $V_j$ and its derivative. Differentiating the factor $e^{-Td}$ and the explicit $T$ term costs at most $(1+T)^2$. This proves (59.3). $\square$
+
