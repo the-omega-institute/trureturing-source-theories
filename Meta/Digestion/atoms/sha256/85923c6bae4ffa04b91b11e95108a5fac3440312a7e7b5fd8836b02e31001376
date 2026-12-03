@@ -1,0 +1,121 @@
+### 57.5. Self-contained exact replay and scope
+
+The following standard-library Python 3 script is a complete exact replay of the rational certificate. Every assertion uses integers or `Fraction`; the concluding display has no role in admission. The observed replay of the supplied `replay.py` returned `PASS` and reproduced the fields of `exact-test.json`: 4600 cells, minimum cell 253, minimum $z=359/16$, all cell bounds above $1/9800$, and inherited large-$s$ bound $72/512125$. The embedded replay strengthens the per-cell assertion to $1/9800$ and checks that margin also for the large-energy branch. No external file is needed to reimplement or run the certificate.
+
+```python
+from fractions import Fraction as Q
+from functools import lru_cache
+
+
+@lru_cache(None)
+def log_bounds(x):
+    assert x > 0
+    k = 0
+    while x >= 2:
+        x /= 2
+        k += 1
+    while x < 1:
+        x *= 2
+        k -= 1
+
+    def series(v):
+        z = (v - 1) / (v + 1)
+        n = 16
+        lo = 2 * sum((z ** (2*j+1) / (2*j+1) for j in range(n)), Q(0))
+        hi = lo + 2*z**(2*n+1)/((2*n+1)*(1-z*z))
+        return lo, hi
+
+    lo, hi = series(x)
+    l2, u2 = series(Q(2))
+    return (lo+k*l2, hi+k*u2) if k >= 0 else (lo+k*u2, hi+k*l2)
+
+
+def root_upper(x):
+    scale = 10**7
+    lo, hi = 0, scale
+    while lo < hi:
+        m = (lo+hi)//2
+        if Q(m**3, scale**3) >= x:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo, scale)
+    assert ans**3 >= x
+    assert lo == 0 or Q(lo-1, scale)**3 < x
+    return ans
+
+
+def main():
+    l2, u2 = log_bounds(Q(2))
+    alo, ahi = Q(255, 1456)/u2, Q(255, 1456)/l2
+    theta, gamma = Q(71,156), Q(9,4*4097)
+    c = 1-ahi/gamma*log_bounds(Q(4097,4096))[1]
+    lam, q0 = Q(1056,273), Q(3,40)
+    # exp(-2 theta/alpha)=2^(-3976/765) < 7/256, exactly.
+    assert 7**765 > 2**2144
+    assert 2*theta/Q(255,1456) == Q(3976,765)
+    cexp = Q(7,256)
+    target = Q(1,10000)
+    minimum = None
+    derivative_min = None
+    for i in range(4600):
+        a, b = Q(i,200000), Q(i+1,200000)
+        X = root_upper(b)
+        A1, B1 = 1-X*X, 1-X
+        A2, B2 = 1-X, 1-X*X
+
+        def F1(v): return (X*X+A1*v)*(1-B1*v)
+        def F2(v): return (X+A2*v)*(1-B2*v)
+        def dF1(v): return A1-B1*X*X-2*A1*B1*v
+        def dF2(v): return A2-B2*X-2*A2*B2*v
+
+        assert dF1(Q(1,10)) > 0 and dF2(Q(1,10)) > 0
+        v0 = q0-Q(4,5)*a
+        derivative = -lam+256*(1-dF1(v0))+16*(1-dF2(v0))
+        assert derivative > 0
+        derivative_min = derivative if derivative_min is None else min(derivative_min, derivative)
+        ha = Q(0) if a == 0 else a*(log_bounds(1/a)[0]+1-a)
+        cold = gamma*(c-lam*q0+256*(q0-F1(v0))+16*(q0-F2(v0)))+alo*ha
+        # Choose a rational z near the entropy-dual optimum. The polynomial
+        # has exactly one positive root; choose its upper 1/16 grid point.
+        def dual_derivative_polynomial(j):
+            zz = Q(j,16)
+            return b*zz*zz+cexp*(2*b-1)*zz-(1-b)*cexp
+        left, right = 1, 1048576
+        assert dual_derivative_polynomial(right) > 0
+        while left < right:
+            mid = (left+right)//2
+            if dual_derivative_polynomial(mid) >= 0:
+                right = mid
+            else:
+                left = mid+1
+        z = Q(left,16)
+        L1 = log_bounds(1+z)[1]
+        L2 = log_bounds(1+cexp/z)[1]
+        assert L1 >= L2
+        penalty = ahi*(b*L1+(1-b)*L2)
+        bound = cold-penalty
+        assert bound > Q(1,9800), i
+        if minimum is None or bound < minimum[0]:
+            minimum = (bound, i, z)
+    # E>1/3: delta_16(sigma)>=0, K<=h(s).
+    hcap = Q(23,1000)*(1+log_bounds(Q(1000,23))[1])
+    large_energy = theta/3-ahi*hcap
+    assert large_energy > Q(1,9800)
+    # s>=23/1000: inherited Theorem 45.2, all q<=1/5.
+    large_s = gamma*256/1000
+    assert large_s > target
+    bound, i, z = minimum
+    # A compact exact lower floor for the entire finite replay.
+    assert bound > Q(1,9800)
+    assert i == 253 and z == Q(359,16)
+    assert large_s == Q(72,512125)
+    print('PASS', 4600, i, z, bound)
+
+
+if __name__ == '__main__':
+    main()
+```
+
+Combining Theorem 57.1 with Theorem 49.1, Theorem 42.2 and Theorem 40.1 gives strict positivity for every $q\ge3/40$ at $(2,16)$, using the respective inherited margins outside this section. The uniform margin $1/10000$ proved here is asserted on $[3/40,1/10]$. The unrestricted region $q<3/40$, arbitrary unequal odds, and Wu's full Conjecture 3.14 remain unresolved by this argument.
+

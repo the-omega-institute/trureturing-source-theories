@@ -1,0 +1,22 @@
+### 57.4. The remaining regimes and all singular states
+
+For $0<s\le23/1000$ and $E>1/3$, (57.3), $\delta_{16}(\sigma)\ge0$ from the one-qubit theorem, and $K\le h(s)$ from §45.1 give
+$$
+\Delta>\frac\theta3-\alpha_+\frac{23}{1000}
+ [1+U(1000/23)]>\frac1{10000}.                                 \tag{57.15}
+$$
+Here $h(s)\le s[1+\log(1/s)]$, whose right side increases on the range. The exact replay verifies the final rational inequality; its lower bound is approximately $0.12397585749780657$. For $s\ge23/1000$, Theorem 45.2 applies because $q\le1/10<1/5$ and yields
+$$
+\Delta>\gamma\frac{16^2}{1000}=\frac{72}{512125}>\frac1{10000}.  \tag{57.16}
+$$
+Feasibility gives $s\le q\le1/10$, so these cases and (57.14) exhaust $s>0$ and every warm energy.
+
+The inherited PSD statements already include a singular joint state with faithful cold marginal. Alternatively regularize by $(1-\varepsilon)\rho+\varepsilon(I/2)\otimes\sigma$, preserving that marginal. Fractional powers and entropy are continuous, including at zero eigenvalues. For the small-$s$, small-energy branch one may apply (57.5) directly to PSD states; if using regularization at $E=1/3$, either nearby energy branch has a uniform margin exceeding $1/10000$.
+
+If $s=0$, use instead
+$$
+\rho_\varepsilon=(1-\varepsilon)\rho+
+\varepsilon(I/2)\otimes\operatorname{diag}(q,1-q).
+$$
+This is faithful, preserves the physical $q$ exactly and has least cold eigenvalue tending to zero. For small $\varepsilon$, it lies in the small-$s$ range. Both energy branches have a bound exceeding $1/9800$ (the rational bound in (57.15) also exceeds $1/9800$). Continuity therefore gives $\Delta(\rho)\ge1/9800>1/10000$. No rank padding or realification is an assumption on the input. This proves Theorem 57.1 for all spectra and ranks.
+
