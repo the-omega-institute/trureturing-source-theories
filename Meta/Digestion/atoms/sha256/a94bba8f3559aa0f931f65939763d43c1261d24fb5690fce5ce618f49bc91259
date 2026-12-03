@@ -1,0 +1,9 @@
+**Proposition 28.3 (The logarithmic depth correction for the certified rate).** For binary depth $L=\lfloor a(\log_2 n)^2\rfloor$ with fixed $a>0$, use $k=\lfloor\log_2(d/(\log n)^3)\rfloor$ and $r=\lceil L/k\rceil$. Then the upper bound $C_r$ is $\Theta_a(n^{4a}(\log n)^{48a})$. It is $o(n^{9/4})$ exactly in the depth regimes in which $r\log A-(9/4)\log n\to-\infty$. The real-valued depth at which the two logarithms balance is
+$$
+\frac{k(9/4)\log n}{\log A}
+=\frac9{16}(\log_2 n)^2-\frac{27}{4}(\log_2 n)(\log_2\log n)+O(\log n).
+$$
+Subtracting a diverging number of groups from this exact real-valued boundary gives a sufficient margin for little-oh. The estimate describes the certified bound for the restricted family. The unrestricted intermediate-density problem remains open. [Chapman–Peled v2, Theorem 1.1 and Remark 1.5](https://arxiv.org/html/2509.21566v2)
+
+Write $t=\log n$. Then $k=(t/4-3\log t)/\log2+O(1)$, $A=2+12/t+O(t^{-2})$ and $\log A=\log2+6/t+O(t^{-2})$. For the specified $L$, division gives $r=4at/\log2+48a\log t/\log2+O_a(1)$. Since $\log C_r=r\log A+O(1)$, both the power and logarithmic factor follow. Expanding the exact balance with the same estimates gives the displayed depth.
+

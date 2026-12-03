@@ -680,3 +680,30 @@ Split the levels into groups of size at most $K$, starting from the root. Each g
 At this density, $\omega(n^{-9/4})$ is the scale in the hypothesis of Chapman–Peled's Theorem 1.1. Their hypothesis quantifies over arbitrary finite permutation cochains, and the unrestricted intermediate-density question remains open. [Chapman–Peled v2, Theorem 1.1](https://arxiv.org/html/2509.21566v2)
 
 ## 追加锚（本行以下为增补区）
+
+## 28. Nonuniform hierarchies and a refined depth bound
+
+**Theorem 28.1 (One root for invariant weighted blocks).** Work on the event of Theorems 15.1 and 19.1 for the original $X=Y(n,n^{-3/4})$. Put $d=n^{1/4}$, $M=\lfloor d/(\log n)^3\rfloor$, $c=(1+d^{-1/4})/(1-8/\log n)$ and $A=(1+3c)/2$. Let $Q$ act on a finite block alphabet with invariant positive weights summing to one. If every orbit has size at most $M$, its cochains admit $Q$-valued frame repair with cost at most $c$ times the weighted defect. For an individual cochain it suffices that its complete-triangle moved count on each orbit be at most $M$.
+
+Apply the sampling inequality of Theorem 19.1 separately to each orbit. The weights are uniform within each orbit, so summing with the per-atom weights gives $Z\ge(1-8/\log n)pH$, where $H$ and $Z$ are the full and sampled counts of weighted triangle movements, respectively. Average over root gauges that make one root star trivial. The average weighted support is $3H/n$, since every complete triangle contributes once at each root in it. Choose one root attaining at most this average. The degree bound from Theorem 19.1 gives descending cost at most $(1+d^{-1/4})pH/F$, hence at most $cZ/F$. This single root uses the whole $Q$-valued labels, so correlated movements on different orbits are retained. The argument runs on one event uniformly over all invariant weights and all finite orbit decompositions.
+
+**Corollary 28.2 (Unequal fibres, colored trees and terminal cyclic actions).** Let a full finite colored rooted tree action be cut into a hierarchy with at most $r$ cuts along each route and orbit size at most $M$ at every cut. Its cochains admit same-sheet frames inside that action with cost at most
+$$
+C_r\,\delta,\qquad C_r=c(A^r-1)/(A-1).
+$$
+One can replace terminal singletons by independent regular cyclic actions of arbitrary orders constant within each type. In this case use $C_r+A^r(1+d^{-1/4})/(1-d^{-1/4})$.
+
+For a cut, its induced action sends blocks only to blocks with isomorphic lower colored rooted trees. Fix one identification of each lower subtree with a representative of its type. These identifications lift the block permutations by maps through the representative and compose exactly, and the kernel fixing the cut is the product of the independent lower automorphism groups. Use each block's proportion of physical leaves for its weight. The original quotient prefixes preserve these weights. The path argument for Theorem 27.1 gives the same incidence and defect bounds with those weights, and independent fibre repairs average with them. Apply Theorem 28.1 at each cut and iterate $C_r=c+A C_{r-1}$ with singleton constant zero. For a regular cyclic terminal action, every nonidentity permutation moves every sheet. The abelian bound of Theorem 15.1 therefore gives constant $(1+d^{-1/4})/(1-d^{-1/4})$ for all cyclic orders simultaneously. Iteration gives the displayed terminal correction. The independent fibre actions, lifted quotient gauges and assembled frame all act on the original sheets.
+
+At a frontier vertex the quotient orbit size is the product along its root path of the multiplicity of the selected child's colored subtree type at each parent. An automorphism can send that child to any of its isomorphic siblings, and independent lower automorphisms give every continuation at each choice. Distinct child choices yield disjoint images. The formula also applies to the truncated upper tree when lower types are marked as colors. Thus a bound $B$ on each multiplicity of equal child types gives orbit size at most $B^k$ in a group of $k$ consecutive levels, even with arbitrarily many inequivalent children. Using $k=\lfloor\log(d/(\log n)^3)/\log B\rfloor$ gives at most $\lceil L/k\rceil$ cuts for height $L$. Theorems 15.1 and 19.1 hold on the same original complex, so the full integral row span and the prime-alphabet CSS rank of §17 also hold there.
+
+**Proposition 28.3 (The logarithmic depth correction for the certified rate).** For binary depth $L=\lfloor a(\log_2 n)^2\rfloor$ with fixed $a>0$, use $k=\lfloor\log_2(d/(\log n)^3)\rfloor$ and $r=\lceil L/k\rceil$. Then the upper bound $C_r$ is $\Theta_a(n^{4a}(\log n)^{48a})$. It is $o(n^{9/4})$ exactly in the depth regimes in which $r\log A-(9/4)\log n\to-\infty$. The real-valued depth at which the two logarithms balance is
+$$
+\frac{k(9/4)\log n}{\log A}
+=\frac9{16}(\log_2 n)^2-\frac{27}{4}(\log_2 n)(\log_2\log n)+O(\log n).
+$$
+Subtracting a diverging number of groups from this exact real-valued boundary gives a sufficient margin for little-oh. The estimate describes the certified bound for the restricted family. The unrestricted intermediate-density problem remains open. [Chapman–Peled v2, Theorem 1.1 and Remark 1.5](https://arxiv.org/html/2509.21566v2)
+
+Write $t=\log n$. Then $k=(t/4-3\log t)/\log2+O(1)$, $A=2+12/t+O(t^{-2})$ and $\log A=\log2+6/t+O(t^{-2})$. For the specified $L$, division gives $r=4at/\log2+48a\log t/\log2+O_a(1)$. Since $\log C_r=r\log A+O(1)$, both the power and logarithmic factor follow. Expanding the exact balance with the same estimates gives the displayed depth.
+
+## 追加锚（本行以下为增补区）
