@@ -1,0 +1,24 @@
+**Theorem 10.1 (Bonet obstruction, fixed-marginal distance and contextual fraction).** For $0<\eta\le1/2$, take three instrument levels and binary treatment and outcome, in readout order $(0,0),(0,1),(1,0),(1,1)$:
+
+$$
+q_0=(0,0,\eta,1-\eta),\qquad
+q_1=(0,\eta,0,1-\eta),\qquad
+q_2=(\eta,0,0,1-\eta).
+$$
+
+Every pair admits a common table, but the three together do not. With fixed positive instrument masses $m_0,m_1,m_2$, their exact joint TV distance to the three-level common-table model with those same masses is $\eta\min_c m_c$. Their contextual fraction is exactly $\eta$, where this fraction is the least $\lambda$ expressing the conditional family as $(1-\lambda)$ times a common-table family plus $\lambda$ times an arbitrary conditional family, with the same $\lambda$ at every level.
+
+Proof. For $(q_0,q_1)$ and $(q_0,q_2)$ the treatment-1 capacity in Theorem 9.1 is one and the treatment-0 capacity is $\eta$. For $(q_1,q_2)$ the two capacities are $2\eta$ and $1-\eta$. Thus all pairs pass, including at $\eta=1/2$. But the table $(A_0,A_1)=(0,0)$ has zero prior mass under $q_1$, since neither of its possible readouts occurs there; $(1,0)$ similarly has zero mass under $q_2$. Together these force $A_1=1$, contradicting $q_0(1,0)=\eta$.
+
+More quantitatively set $E_0=\{(1,0)\}$, $E_1=\{(0,1),(1,1)\}$ and $E_2=\{(0,0),(1,1)\}$. For a fixed Alice table, eligibility for these events sums to at most two: if $A_1=1$, $E_0$ is impossible; if $A_1=0$, exactly one of $E_1,E_2$ is eligible. Actual event probabilities are bounded by eligibility, so every common-table family obeys
+
+$$
+W=q_0(1,0)+q_1(0,1)+q_1(1,1)+q_2(0,0)+q_2(1,1)\le2.
+$$
+
+Our family has $W=2+\eta$. This is exactly Bonet's original [Instrumentality Tests Revisited, UAI 2001, arXiv:1301.2258v1, §5, Eq. (11)](https://arxiv.org/pdf/1301.2258v1), under $z_3=c_0,z_2=c_1,z_1=c_2$, $x_1=b_1,x_2=b_0,y_1=a_0,y_2=a_1$. Its five terms in original order become $q_1(1,1),q_0(1,0),q_2(1,1),q_1(0,1),q_2(0,0)$. The inequality and qualitative obstruction are known, rather than a new instrumental facet.
+
+Any repair must decrease $W$ by at least $\eta$. A slice's event change is at most its TV, hence fixed-marginal joint TV is at least $\eta\min_c m_c$. If level zero is cheapest, move its $\eta$ mass from $(1,0)$ to $(1,1)$. A common table distribution places mass $\eta$ on $(A_0,A_1)=(0,1)$ and $1-\eta$ on $(1,1)$. At level zero always choose $B=1$; at level two choose $B=0$ on table $(0,1)$; at level one choose $B=0$ on a fraction $\eta/(1-\eta)$ of table $(1,1)$; otherwise choose $B=1$. This is valid since $\eta\le1/2$. If level one is cheapest, move its rare $(0,1)$ mass to $(0,0)$, making it identical to level two. Use tables $(0,0),(1,1)$ with masses $\eta,1-\eta$: always choose $B=1$ at level zero, and choose $B=0$ just on table $(0,0)$ at the other levels. If level two is cheapest, move its rare $(0,0)$ mass to $(0,1)$ and use tables $(1,0),(1,1)$ with the same masses, choosing $B=1$ at level zero and $B=0$ just on $(1,0)$ at the other levels. These attain the bound, also for ties.
+
+For contextual fraction, $W\le2$ on the common-table part and $W\le3$ on every conditional family, so $2+\eta\le2+\lambda$. Conversely subtract weight $\eta$ of the deterministic conditional family reading $(1,0),(0,1),(0,0)$ at levels zero, one, two respectively. The remaining weight $1-\eta$ always reads $(1,1)$ and has a common table. Thus $\lambda=\eta$ exactly, independently of the instrument masses.
+

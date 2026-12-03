@@ -1,0 +1,17 @@
+**Theorem 12.3 (Nonzero equal fields at every strength).** If $A=B$ and $r\ne t$, there is a unique fixed-$z$ global maximizing product for every interior $z$, hence a unique saddle product. Equivalently this covers nonzero equal fields $h=k$ at every $J>0$.
+
+Proof. By jointly reversing spins assume $r>t$. The symmetric powered matrix $M^{\circ z}$ is positive definite. Cauchy–Schwarz in its inner product shows the maximum is attained with equal marginals; equality forces every maximizing pair to have equal normalized marginals. With their first mass $p$, maximize
+
+$$
+G_z(p)=d_1p^{2\beta}+d_2(1-p)^{2\beta}+2o[p(1-p)]^\beta,
+\qquad d_1=r^z>d_2=t^z,\quad o=A^z.
+$$
+
+For $p<1/2$ its complement has strictly larger value, and $G_z'(1/2)>0$, so every maximum has $p>1/2$. If $\beta\le1/2$, the first two terms are concave and the last is strictly concave, proving uniqueness. Otherwise put $\xi=\tfrac12\log[p/(1-p)]>0$, $\kappa=2\beta-1\in(0,1)$. Differentiation gives the sign of $G_z'$ as the sign of
+
+$$
+\frac{(d_1-d_2)\cosh(\kappa\xi)+(d_1+d_2)\sinh(\kappa\xi)}{2\sinh\xi}-o.
+$$
+
+Both ratios in the numerator over $\sinh\xi$ strictly decrease: their log derivatives are $\kappa\tanh(\kappa\xi)-\coth\xi<0$ and $\kappa\coth(\kappa\xi)-\coth\xi<0$. The latter follows since $q\coth q$ increases, with derivative numerator $\sinh q\cosh q-q>0$. Their positive sum decreases from infinity to zero, crossing $o$ exactly once. Boundary marginals cannot maximize by the inward perturbation argument. Thus the global maximum is unique, and Proposition 5.2 supplies the saddle. This does not assert uniqueness of all stationary points. The zero equal field is instead the symmetry transition of §6.
+
