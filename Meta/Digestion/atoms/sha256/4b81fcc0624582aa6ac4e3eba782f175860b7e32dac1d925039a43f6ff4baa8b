@@ -1,0 +1,5 @@
+**定理 8.1 (A decidable complete-product and reward-lattice certificate).** Retain the physical hypotheses and notation of Theorem 7.1: $K=\mathbb Q(\sqrt2)$, a bounded invariant score interval $X$ containing $0$, primitive Alice, complete two-state Bob, free Bob endpoints, and uncut translations $\kappa_e\in L(\alpha+\mathbb Z)$ with common irrational rotation $R(t)=\{t+\alpha\}$. Suppose the following two conditions hold.
+
+1. Some nonempty realizable open rotation factor has native uncut product finite on the entire rectangle of physically valid source tracks and physically valid terminal tracks. Both endpoint masks are nonempty. Completeness is tested on these full masks, not just on the product's surviving support.
+2. There are $\lambda_0,H,U(v)\in K$ and $\delta\in K_{>0}$ such that, for every nonconstant uncut edge $e:v\to w$, including closed guard contacts,
+

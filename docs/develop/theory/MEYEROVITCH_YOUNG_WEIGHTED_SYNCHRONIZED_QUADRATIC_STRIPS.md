@@ -594,3 +594,176 @@ The constant reset has $x'=0$ and $g_e(x)=-1-x/2$, so it satisfies the same ineq
 Theorem 7.1 and Example 7.2 are December 4, 2026 repo-derived extensions of §6. The literature inputs remain the MSO criterion of Muchnik–Pritykin–Semenov, Theorem 3.1.6, and the Boshernitzan interval-exchange results cited there. The local exact `replay-result.json` reports `PASS` over $\mathbb Q(\sqrt2)$. It checks all initial open cells and literal endpoints through uncut horizon 40, 26,630 legal transitions, and 1,185 Alice words of lengths one through four against 33,492 independently enumerated free-endpoint Bob walks. Its all-length coboundary and affine-potential certificates support the bounds above. The finite-horizon enumerations alone do not prove finiteness or the value theorem. This append claims no Lean verification, no generic finiteness decision outside the stated hypothesis, and no solution of unrestricted Meyerovitch–Young Question 6.1.
 
 ## 追加锚（本行以下为增补区）
+
+## 8. Recurrent complete products and reward lattices
+
+This section extends §7 at Theory commit `35c0500f91d4d5cbfc6a43ca1286cab347eef653`. It gives a decidable sufficient certificate for the admissible finite-row hypothesis, followed by a critical equality fixture and its transfer to the literal pair shift of Meyerovitch–Young Question 6.2. All matrices below are physical payoff matrices or their native uncut transfers.
+
+**定理 8.1 (A decidable complete-product and reward-lattice certificate).** Retain the physical hypotheses and notation of Theorem 7.1: $K=\mathbb Q(\sqrt2)$, a bounded invariant score interval $X$ containing $0$, primitive Alice, complete two-state Bob, free Bob endpoints, and uncut translations $\kappa_e\in L(\alpha+\mathbb Z)$ with common irrational rotation $R(t)=\{t+\alpha\}$. Suppose the following two conditions hold.
+
+1. Some nonempty realizable open rotation factor has native uncut product finite on the entire rectangle of physically valid source tracks and physically valid terminal tracks. Both endpoint masks are nonempty. Completeness is tested on these full masks, not just on the product's surviving support.
+2. There are $\lambda_0,H,U(v)\in K$ and $\delta\in K_{>0}$ such that, for every nonconstant uncut edge $e:v\to w$, including closed guard contacts,
+
+$$
+\tau_e-\lambda_0-H\kappa_e-U(v)+U(w)\in\delta\mathbb Z.
+\tag{8.1}
+$$
+
+Then the union of admissible normalized rows in Theorem 7.1 is finite. Consequently a terminating exact algorithm computes $V\in K$ and decides eventual-periodic attainment, from any prescribed Alice start. Both conditions above, including existence of a complete factor and existence of a lattice witness, are decidable over the supplied physical data. This is a sufficient certificate, not a decision procedure for admissible row finiteness on all inputs. No additive rank-one product is assumed.
+
+*Proof. native completeness and bounded spread.* Refine the generic phase alphabet by the validity masks $I(t)$ and $I(Rt)$, as well as the physical cuts already used in §7. For a word of length $m$, its initial mask is $I(t)$ and its final mask is $I(R^m t)$. Boolean multiplication checks whether its native product is full on their rectangle. It must not discard an unreachable terminal track before making this comparison. There are finitely many Boolean matrices and masks. A finite product automaton stores the initial mask, the accumulating Boolean product and the current terminal mask, and accepts precisely the nonempty complete factors. Existence of an accepted finite interval in the computable, effectively uniformly recurrent rotation word is an MSO question, decidable by the criterion used in §7. This decides existence. In the positive case enumeration of realizable open factors recovers a witness. Exact pullbacks compute their open realization sets.
+
+Fix such a factor, with weighted product $P$, and put $\Delta=\max P_{ij}-\min P_{ij}$ on its full finite rectangle. If a live physical input row has maximum $p$, some valid coordinate $i_0$ attains $p$. For every valid output $j$,
+
+$$
+p+\min P_{ij}\le (aP)_j\le p+\max P_{ij}.
+$$
+
+The lower bound uses the path from $i_0$ to $j$. Thus all valid outputs are live and their spread is at most $\Delta$, independently of the incoming spread. Effective uniform recurrence gives $N$ such that every open factor of length $N$ contains this complete factor. Let $G$ bound the absolute uncut one-step rewards. Over a further live stretch of $r\le N$ steps, every surviving output is a maximum of starting entries plus gains in $[-rG,rG]$. Starting spread $C$ therefore grows to at most $C+2NG$ for live outputs. Before the first complete factor, a singleton zero row has spread at most $2NG$. Afterwards the last complete factor bounds the spread by $\Delta+2NG$.
+
+For genuine reset and zero seeds, compute their finite literal prefixes through their last cut hit exactly as in §7. Their branching rows and accumulated weights are retained. There are finitely many such prefixes and tail-start rows. Their own cut-free tails have the same open factor language and recurrence bound. If $S_*$ is the largest spread of a live literal prefix row, take $C_*=\max(0,\Delta,S_*)+2NG$. This does not assert closure under unrealizable repetitions of generic matrices.
+
+*Proof. lattice discreteness of normalized differences.* An uncut path of length $n$ from $(v_0,x_0)$ to $(v,x)$ has reward in
+
+$$
+n\lambda_0+H(x-x_0)+U(v_0)-U(v)+\delta\mathbb Z.
+\tag{8.2}
+$$
+
+This telescopes (8.1), including every literal tied choice. Each finite maximum is attained, so the best reward at a supported coordinate belongs to the same coset. At a fixed phase, tracks $i=(v_i,k_i)$ and $j=(v_j,k_j)$ have $x_i-x_j=L(k_i-k_j)$. Subtracting their cosets gives
+
+$$
+a_i-a_j\in HL(k_i-k_j)-U(v_i)+U(v_j)+\delta\mathbb Z.
+\tag{8.3}
+$$
+
+Only finitely many height and vertex pairs occur. Normalize by a coordinate attaining the maximum. Every finite normalized entry lies in $[-C_*,0]$ and in one of the finitely many cosets (8.3). Each such intersection is finite and effectively enumerable. There are finitely many supports, so there are finitely many rows. Formula (8.2) also applies to the whole uncut continuation of each genuine singleton seed, even when its literal prefix branches. Thus a weighted tail-start row is not mistakenly replaced by a new zero row. The finitely many literal prefix rows cause no additional difficulty. This proves precisely the two admissible finiteness conditions of Theorem 7.1.
+
+*Proof. rational elimination for the lattice witness.* Number the $m$ nonconstant uncut edges, and regard $\tau,\kappa$ as vectors in $K^m$. Let
+
+$$
+W=\operatorname{span}_K\{\mathbf1,\kappa,
+ (\mathbf1_{v=\operatorname{src}(e)}-\mathbf1_{v=\operatorname{dst}(e)})_{e}:v\in A\}.
+$$
+
+Exact field elimination constructs a matrix $B$ with $\ker B=W$. Condition (8.1) is equivalent to
+
+$$
+\tau=w+\delta n,\qquad w\in W,\quad\delta\in K_{>0},\quad n\in\mathbb Z^m.
+\tag{8.4}
+$$
+
+It is also equivalent to the existence of $s\in K\setminus\{0\}$ and $q\in\mathbb Q^m$ with
+
+$$
+Bq=sB\tau.
+\tag{8.5}
+$$
+
+Indeed (8.4) gives $q=n$ and $s=1/\delta$. Conversely change the signs of both $s,q$ if needed so that $s>0$. With a positive common denominator $D$ of $q$, set $n=Dq$, $\delta=1/(sD)$, and $w=\tau-q/s$. Equation (8.5) says $w\in W$, proving (8.4). Recover $\lambda_0,H,U$ by field elimination in the displayed spanning family.
+
+For completeness write $B=B_0+\sqrt2 B_1$, $B\tau=y_0+\sqrt2 y_1$, and $s=a+b\sqrt2$. Equation (8.5) becomes the homogeneous rational system
+
+$$
+B_0q=ay_0+2by_1,\qquad B_1q=ay_1+by_0.
+$$
+
+Its rational nullspace contains a solution with $(a,b)\ne(0,0)$ exactly when its projection to those two coordinates has positive dimension. Rational Gaussian elimination decides that condition and produces such a solution. The case $B\tau=0$ is included: take $q=0,s=1$. Exact ordering in $K$ chooses the positive sign. Thus the witness search has no hidden integer enumeration or assumed bound on denominators. Theorem 7.1 now supplies the claimed value and attainment algorithms. $\square$ [Full certificate proof](../q61-complete-reward-lattice-20261204/proof.txt)
+
+**Example 8.2 (Complete coupling at equality, without periodic attainment).** Put $\alpha=\sqrt2-1$, $s=1-\alpha=2-\sqrt2$, $L=1$, and $X=[0,1]$. Alice has vertices $a,b$. For each ordered pair $v,w$, install two edges with data
+
+$$
+(\kappa,l,u)=(\alpha,0,s),\qquad(\alpha-1,s,1),
+\qquad \tau=\begin{cases}0&v=w,\\-1&v\ne w.\end{cases}
+$$
+
+The physical payoff matrix, with Bob source indexing rows and Bob target indexing columns, is
+
+$$
+Q(\kappa,\tau,l,u)=
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+\tag{8.6}
+$$
+
+Explicitly, the two matrices are
+
+$$
+Q_+(\tau)=\begin{pmatrix}
+\tau+(\sqrt2-1)/2&\tau+(1-\sqrt2)/2\\
+\tau+(3-\sqrt2)/2&\tau+(1-\sqrt2)/2
+\end{pmatrix},\quad
+Q_-(\tau)=\begin{pmatrix}
+\tau+(\sqrt2-2)/2&\tau+(\sqrt2-2)/2\\
+\tau+\sqrt2/2&\tau+(2-\sqrt2)/2
+\end{pmatrix}.
+$$
+
+All four Bob transitions are present. Both graphs are primitive. If $x=A_0-A_1$, $m=(A_0+A_1)/2$, and $p=\max(l,\min(u,x))$, taking the two column minima in (8.6) gives
+
+$$
+x'=p+\kappa,\qquad m'-m=\tau-\tfrac12|x-p|.
+\tag{8.7}
+$$
+
+Both branches preserve $X$. Strict clipping has strictly negative gain. Closed contacts are uncut. On either open rotation cell there is one valid height and two vertex tracks, with native transfer
+
+$$
+M=\begin{pmatrix}0&-1\\-1&0\end{pmatrix},\qquad M^2=M.
+$$
+
+Thus a one-step factor is complete on its actual endpoint masks and recurs with $N=1$. The finite entry range is $\Delta=1$. Its diagonal and off-diagonal cross sums are $0$ and $-2$, so no positive power is additive rank one. A lattice witness is $\lambda_0=H=U(a)=U(b)=0$, $\delta=1$. Generic singleton rows become $(0,-1)$ or $(-1,0)$ after one step. Literal branching at phase $s$ must still be retained. The strict-reset outputs in $X$ are $0$ and $1$ (the value $\alpha$ also occurs as a closed-contact output).
+
+All actual increments in (8.7) are nonpositive, hence $V\le0$. From physical zero scores choose an uncut self-loop at the current vertex forever. Then $m_n=0$, $x_n=\{n\alpha\}$, and the free-endpoint payoff is $-x_n/2\in[-1/2,0]$. Therefore the actual values are
+
+$$
+c=V_{\rm nc}=V=0.
+$$
+
+The exact positive-horizon offline optimum for either prescribed Alice start is
+
+$$
+A_n=-\tfrac12\operatorname{dist}(n\alpha,\mathbb Z).
+$$
+
+Indeed for $J$ Alice vertex changes and overshoots $d_j=x_{j-1}+\kappa_j-x_j$, the free-endpoint payoff from phase zero is $-J-(\sum_j|d_j|+x_n)/2$. The sum of the displacements has absolute value at most $x_n+\sum_j|d_j|$ and equals $n\alpha$ minus an integer. This proves the upper bound. Put $t=\{n\alpha\}$. Following the uncut self-loops gives $-t/2$. When $t>1/2$, follow those choices for only $n-1$ steps. Since $t>\alpha$, the phase then is $t-\alpha<1-\alpha$. Taking the negative shift last clips to zero with overshoot $1-t$, giving $-(1-t)/2$.
+
+No eventually periodic Alice word attains $0$. For a period of length $d$, an uncut traversal has displacement $d\alpha-r$ for an integer $r$, which is nonzero. Infinitely many consecutive periods cannot therefore remain uncut inside $X$, even if closed contacts occur. There are infinitely many strict resets. Each reset lands at $0$ or $1$; together with position modulo $d$ these give finitely many exact states. Determinism forces an eventual repeated reset cycle. Every step on that cycle has gain at most zero and some step has gain strictly below zero, so its rate is strictly negative. The endpoint correction is bounded, and any finite prefix changes no asymptotic rate. For concrete losing periods, repeating $Q_+(0)$ fixes $x=1$ with rate $(1-\sqrt2)/2$, while repeating $Q_-(0)$ fixes $x=0$ with rate $(\sqrt2-2)/2$. This is the equality/no-period outcome of the attained-tight-return test, on a fully coupled native fixture.
+
+The exact replay compared 680 legal Alice words of lengths one through four with 18,720 free-endpoint Bob walks. Uncut choices were checked through horizon 2,048 from both Alice starts. Each of 2,092 tested periodic words had a negative exact reset cycle. [Full fixture and checks](../q61-complete-reward-lattice-20261204/proof.txt)
+
+**推论 8.3 (Transfer to the literal Q6.2 pair shift).** For the same critical physical fixture, the literal non-improvable pair shift $Y^\dagger$ in Meyerovitch–Young, Equation (19), is nonempty, has no periodic point, and is not sofic. Here Alice comparisons preserve length and both Alice endpoints, and Bob optimality preserves both Bob endpoints. Moreover every bi-infinite Alice point in $X_H^\dagger$ has at most one vertex switch. The negative Q6.2 conclusion already has a Lean proof in [trureturing #31676](https://github.com/the-omega-institute/trureturing/pull/31676). Here the same conclusion follows for the coupled Q6.1 fixture.
+
+*Proof. literal nonemptiness with fixed endpoints.* For an Alice word $w$ let $M(w;i,j)$ be its minimum Bob cost with fixed endpoints $i,j$. The strict order used in the paper means strict inequality at all four entries. Choose a bi-infinite irrational rotation orbit $t_j\in(0,1)$ avoiding the physical boundary phases. Keep Alice at $a$ and select at each step the uncut self-loop containing $t_j$. For a finite block starting at $t$, give Bob virtual initial scores $(t/2,-t/2)$. Equation (8.7) gives total mean gain zero. If a same-length Alice competitor with the same Alice endpoints strictly increased all four entries of $M(w)$, its action on this same initial vector would strictly increase both terminal scores. Its mean would become positive. This contradicts (8.7), since every competitor preserves $X$ and has nonpositive mean increments. Thus every finite block is literally non-improvable.
+
+Pair this Alice sequence with Bob's constant $0$ loop sequence. For an uncut input $x\in[l,u]$, input state $0$ realizes the minimum in output column $0$: the required inequality is $x\le u$. Induction along the block shows that its virtual final score at $0$ is its virtual initial score at $0$ plus the cost of the all-$0$ Bob walk. A strictly cheaper $0$-to-$0$ walk would lower that virtual final score, a contradiction. Hence every Bob block realizes the fixed-$0$-to-$0$ minimum for its Alice block. This proves membership in the literal $Y^\dagger$, not merely in a rotation coding or an auxiliary transfer system.
+
+*Proof. recoloring and periodic exclusion.* Keep the $+$/$-$ branch choices of any finite Alice word but recolor its vertices while retaining its starting and ending vertices. Completeness of Alice supplies every recolored edge. The two physical matrices depend on color only through the scalar $\tau=-\mathbf1_{v\ne w}$, added to all four entries. The recolored block uses zero switches for equal endpoints and exactly one for different endpoints. Reducing the number of switches increases every entry of the word's min-plus matrix by the same positive integer. A non-improvable finite block therefore has no switches when its endpoints agree and at most one when they differ. A bi-infinite non-improvable word cannot have two switches: a finite block containing both would admit this strict fixed-endpoint improvement.
+
+Here is a quantitative fixed-endpoint comparison excluding all periodic Alice words, independently of that restriction. Let $w$ be a legal closed Alice period of length $d$. Its phase map is continuous from $[0,1]$ to itself, so it has a fixed phase $x_*$. During this period some step must be strictly clipped, since otherwise the displacement modulo $1$ would be $d\alpha\notin\mathbb Z$. Its total mean gain $Q$ at $x_*$ is strictly negative. The virtual initial vector $(x_*/2,-x_*/2)$ is within $1/2$ of zero in sup norm. Min-plus nonexpansiveness consequently bounds the free-endpoint minimum for $w^k$ from zero by $kQ+1/2$.
+
+In this fixture the maximum absolute one-step payoff is
+
+$$
+M_0=2-\sqrt2/2.
+$$
+
+For $kd\ge2$, change only the initial and final Bob states of a free-endpoint minimizing walk to obtain any prescribed $i,j$. Bob completeness preserves legality. At most two edge costs change and each changes by at most $2M_0$. Thus
+
+$$
+M(w^k;i,j)\le kQ+\tfrac12+4M_0\qquad(i,j\in\{0,1\}).
+$$
+
+At the same Alice starting/ending vertex choose an uncut self-loop word $u$ of length $kd$ from phase zero. Its mean stays zero and its free-endpoint minimum is at least $-1/2$. Every fixed-endpoint entry is at least that free minimum, so $M(u;i,j)\ge-1/2$. Taking $k$ with $kd\ge2$ and $kQ+1/2+4M_0<-1/2$ gives
+
+$$
+M(u;i,j)>M(w^k;i,j)\quad\text{for all four fixed Bob endpoint pairs}.
+$$
+
+Both Alice endpoints and the length agree exactly. Hence $w^k$ is an improvable block in the paper's literal order. No periodic Alice point belongs to $X_H^\dagger$, and no periodic pair point belongs to $Y^\dagger$. Finally every nonempty sofic shift has a periodic point: a finite labeled presentation of a bi-infinite path contains a directed cycle, whose repetition supplies a periodic label sequence. The nonempty $Y^\dagger$ above is therefore nonsofic. $\square$ [Full Q6.2 transfer proof](../q61-complete-reward-lattice-20261204/q62.txt)
+
+Theorem 8.1 is a sufficient-certificate extension of §7, with the same MSO and interval-exchange inputs. Example 8.2 and Corollary 8.3 connect the critical equality fixture to the original fixed-endpoint definitions in Meyerovitch–Young, arXiv:2603.21449v1, Sections 3–4, Equation (19), and Question 6.2. The proof links above reserve both the complete reward-lattice argument and the separate pair-shift transfer in the companion proof directory. The original Q6.2 conclusion was formalized in [trureturing #31676](https://github.com/the-omega-institute/trureturing/pull/31676). Unrestricted Question 6.1 is not settled by this certificate.
+
+## 追加锚（本行以下为增补区）

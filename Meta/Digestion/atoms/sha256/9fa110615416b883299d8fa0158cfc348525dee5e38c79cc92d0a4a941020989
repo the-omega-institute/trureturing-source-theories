@@ -1,0 +1,64 @@
+**Example 8.2 (Complete coupling at equality, without periodic attainment).** Put $\alpha=\sqrt2-1$, $s=1-\alpha=2-\sqrt2$, $L=1$, and $X=[0,1]$. Alice has vertices $a,b$. For each ordered pair $v,w$, install two edges with data
+
+$$
+(\kappa,l,u)=(\alpha,0,s),\qquad(\alpha-1,s,1),
+\qquad \tau=\begin{cases}0&v=w,\\-1&v\ne w.\end{cases}
+$$
+
+The physical payoff matrix, with Bob source indexing rows and Bob target indexing columns, is
+
+$$
+Q(\kappa,\tau,l,u)=
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+\tag{8.6}
+$$
+
+Explicitly, the two matrices are
+
+$$
+Q_+(\tau)=\begin{pmatrix}
+\tau+(\sqrt2-1)/2&\tau+(1-\sqrt2)/2\\
+\tau+(3-\sqrt2)/2&\tau+(1-\sqrt2)/2
+\end{pmatrix},\quad
+Q_-(\tau)=\begin{pmatrix}
+\tau+(\sqrt2-2)/2&\tau+(\sqrt2-2)/2\\
+\tau+\sqrt2/2&\tau+(2-\sqrt2)/2
+\end{pmatrix}.
+$$
+
+All four Bob transitions are present. Both graphs are primitive. If $x=A_0-A_1$, $m=(A_0+A_1)/2$, and $p=\max(l,\min(u,x))$, taking the two column minima in (8.6) gives
+
+$$
+x'=p+\kappa,\qquad m'-m=\tau-\tfrac12|x-p|.
+\tag{8.7}
+$$
+
+Both branches preserve $X$. Strict clipping has strictly negative gain. Closed contacts are uncut. On either open rotation cell there is one valid height and two vertex tracks, with native transfer
+
+$$
+M=\begin{pmatrix}0&-1\\-1&0\end{pmatrix},\qquad M^2=M.
+$$
+
+Thus a one-step factor is complete on its actual endpoint masks and recurs with $N=1$. The finite entry range is $\Delta=1$. Its diagonal and off-diagonal cross sums are $0$ and $-2$, so no positive power is additive rank one. A lattice witness is $\lambda_0=H=U(a)=U(b)=0$, $\delta=1$. Generic singleton rows become $(0,-1)$ or $(-1,0)$ after one step. Literal branching at phase $s$ must still be retained. The strict-reset outputs in $X$ are $0$ and $1$ (the value $\alpha$ also occurs as a closed-contact output).
+
+All actual increments in (8.7) are nonpositive, hence $V\le0$. From physical zero scores choose an uncut self-loop at the current vertex forever. Then $m_n=0$, $x_n=\{n\alpha\}$, and the free-endpoint payoff is $-x_n/2\in[-1/2,0]$. Therefore the actual values are
+
+$$
+c=V_{\rm nc}=V=0.
+$$
+
+The exact positive-horizon offline optimum for either prescribed Alice start is
+
+$$
+A_n=-\tfrac12\operatorname{dist}(n\alpha,\mathbb Z).
+$$
+
+Indeed for $J$ Alice vertex changes and overshoots $d_j=x_{j-1}+\kappa_j-x_j$, the free-endpoint payoff from phase zero is $-J-(\sum_j|d_j|+x_n)/2$. The sum of the displacements has absolute value at most $x_n+\sum_j|d_j|$ and equals $n\alpha$ minus an integer. This proves the upper bound. Put $t=\{n\alpha\}$. Following the uncut self-loops gives $-t/2$. When $t>1/2$, follow those choices for only $n-1$ steps. Since $t>\alpha$, the phase then is $t-\alpha<1-\alpha$. Taking the negative shift last clips to zero with overshoot $1-t$, giving $-(1-t)/2$.
+
+No eventually periodic Alice word attains $0$. For a period of length $d$, an uncut traversal has displacement $d\alpha-r$ for an integer $r$, which is nonzero. Infinitely many consecutive periods cannot therefore remain uncut inside $X$, even if closed contacts occur. There are infinitely many strict resets. Each reset lands at $0$ or $1$; together with position modulo $d$ these give finitely many exact states. Determinism forces an eventual repeated reset cycle. Every step on that cycle has gain at most zero and some step has gain strictly below zero, so its rate is strictly negative. The endpoint correction is bounded, and any finite prefix changes no asymptotic rate. For concrete losing periods, repeating $Q_+(0)$ fixes $x=1$ with rate $(1-\sqrt2)/2$, while repeating $Q_-(0)$ fixes $x=0$ with rate $(\sqrt2-2)/2$. This is the equality/no-period outcome of the attained-tight-return test, on a fully coupled native fixture.
+
+The exact replay compared 680 legal Alice words of lengths one through four with 18,720 free-endpoint Bob walks. Uncut choices were checked through horizon 2,048 from both Alice starts. Each of 2,092 tested periodic words had a negative exact reset cycle. [Full fixture and checks](../q61-complete-reward-lattice-20261204/proof.txt)
+

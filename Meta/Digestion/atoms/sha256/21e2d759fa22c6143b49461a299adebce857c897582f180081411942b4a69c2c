@@ -1,0 +1,4 @@
+## 8. Recurrent complete products and reward lattices
+
+This section extends §7 at Theory commit `35c0500f91d4d5cbfc6a43ca1286cab347eef653`. It gives a decidable sufficient certificate for the admissible finite-row hypothesis, followed by a critical equality fixture and its transfer to the literal pair shift of Meyerovitch–Young Question 6.2. All matrices below are physical payoff matrices or their native uncut transfers.
+
