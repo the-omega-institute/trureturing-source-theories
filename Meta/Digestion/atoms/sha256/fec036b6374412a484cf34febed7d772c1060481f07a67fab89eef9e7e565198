@@ -1,0 +1,28 @@
+**定理 52.1 (Exact terminal effort with a positive final gap).** In the scalar Kirchhoff lift of Theorem 50.1 fix a nonzero balanced port current $f$, a terminal time $T>0$ and a target scalar temperature $y\ne0$. Drive the physical graph by $f h(t)$ from zero initial state and read the same dipole temperature at time $T$. If $h$ vanishes on the last $\varepsilon$ of the time interval, the attained minimum of $\int_0^T |h(t)|^2\,dt$ is
+$$
+E_x(\varepsilon,T)=\frac{y^2}{\displaystyle\int_\varepsilon^T k_x(t)^2\,dt},
+\qquad
+k_x(t)=f^\ast H_x^D(t)f.
+$$
+Without a required positive final gap the infimum over well-defined controls is zero. Put $c=f^\ast M_B^{-1}f/\sqrt{2\pi D}$. For the matching pair of §51 with padded distinct ages $t_1<\cdots<t_{2q-2}$ and different static response, and for $0<T\le t_1$, one has
+$$
+\lim_{\varepsilon\downarrow0}\log^2(T/\varepsilon)
+  [E_+(\varepsilon,T)-E_-(\varepsilon,T)]
+=-\frac{y^2}{c^4}\int_0^T[k_+(t)^2-k_-(t)^2]\,dt\ne0.
+$$
+For $q=1$ the assertion holds for any $T>0$.
+
+*Proof.* The positive gap bounds the heat propagation from the form-dual vertex load to its terminal point trace, so the terminal scalar is the pairing of $h(v)$ with $k_x(T-v)$ on $[0,T-\varepsilon]$. Cauchy–Schwarz and its equality case give the displayed minimum and a control attaining it. Gaussian periodization of Theorem 50.1 gives, at fixed $D$,
+$$
+k_x(t)= c t^{-1/2}+O(t^{-1/2}e^{-1/(2Dt)}).
+$$
+Hence the integral in the denominator is
+$$
+c^2\log(T/\varepsilon)+A_x(T)+o(1),
+\qquad
+A_x(T)=\int_0^T[k_x(t)^2-c^2/t]\,dt.
+$$
+The latter integral converges absolutely at zero. The attained costs tend to zero as the gap shrinks, which gives the infimum claim using controls with actual finite readout.
+
+The scalar difference of the two exactly matching laws has at most $2q$ distinct nodes, zero total mass, and the padded $2q-2$ prescribed zeros. An additional distinct positive-time zero would identify the entire scalar law by Theorem 51.1 and its mass row. The difference of the dipole kernels therefore has strict constant sign before the first padded age. If there are no prescribed ages and $q=1$, it has strict constant sign throughout $t>0$. Each kernel is positive since it integrates positive heat weights against the nonzero spectral measure of the balanced load. Thus $A_+(T)-A_-(T)$ is the finite nonzero integral in the claim. Subtracting the two reciprocal costs gives the stated limit.
+
