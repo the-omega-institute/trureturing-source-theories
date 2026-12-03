@@ -1,0 +1,319 @@
+Exact offline values from one rank-one weighted rotation factor
+
+Let K=Q(sqrt(2)). Alice has a finite primitive directed multigraph.
+Bob has two vertices and all four transitions, with both endpoints
+free in the literal offline minimum of Meyerovitch–Young equation (6).
+The finitely many actual payoff matrices have entries in K. Each
+nonconstant projective branch is a translation on its closed uncut
+guard. Suppose its shift belongs to L(alpha+Z) for supplied L>0 in K
+and irrational alpha in K∩(0,1). Constant branches count as resets.
+Include the initial zero in a supplied invariant phase interval X with
+endpoints in K. Uncut rewards can be arbitrary field elements.
+
+Theorem. The exact value and eventual periodic attainment are
+computable if one finite product of the uncut max-plus transfers
+along an open phase itinerary has nonempty rectangular support and
+additive rank one there. Any such factor serves as a certificate.
+For a single-vertex Alice with width(X)<2L, the algorithm terminates
+for every synchronized alphabet, without a supplied certificate.
+
+The result extends the finite full-support weighted synchronization
+in Weighted Synchronized Quadratic Strips, Theorem 2.1, to a single
+factor with possibly missing rows and columns and arbitrary two-state
+clipping intervals. It uses the synchronized translation geometry of
+the continuation volume §65 and retains the actual mean reward on
+each closed uncut guard.
+
+1. Exact finite track formulation
+
+Write x=A_0-A_1 for the physical Bob difference and m for their mean.
+For an edge e:v→w with nonconstant translation branch, the exact
+column-minimum recurrence is
+
+  x'=clip_[l_e,u_e](x)+kappa_e,
+  m'-m=tau_e-|x-clip_[l_e,u_e](x)|/2.
+
+This is the formula of continuation §63. A strict clip resets x
+to a fixed endpoint. For a constant branch the new phase is fixed
+and the reward is affine on either side of its singleton threshold.
+Count every such branch as a reset, including at its threshold.
+Fix a bound B for |x| on X and a bound G for absolute step gains
+on X. All these data are effective in K. The actual terminal minimum
+is m-|x|/2. For a word from a virtual start of mean zero, its actual
+zero-start free-endpoint payoff differs from its virtual mean gain
+by at most B, by min-plus nonexpansiveness and the terminal bound.
+
+Write x=x_min+L(k+t) with 0<=t<1. There are finitely many integer
+heights k and a finite track set E of vertex-height pairs. At an
+uncut step the next fraction is R(t)={t+alpha}, and the height
+increment is floor(t+alpha) plus the integer in kappa_e/L-alpha.
+Put M(t)_{ij} equal to the maximum actual uncut gain tau_e over edges
+from track i to track j satisfying both phase bounds and their
+closed guard, and -infinity for an empty set. Constants have no
+uncut arcs. The phase cuts for all guard, height, wrap and reset-side
+comparisons are finite and belong to K. Use literal values at cuts.
+An entry of a finite max-plus product is exactly the best reward
+of the corresponding feasible uncut paths, with actual duration.
+
+2. Effective recurrence and rank-one propagation
+
+Use a rational initial phase avoiding all cut orbits. This can be
+found by comparing the two coefficients in K for membership in
+Z+Z alpha. Its one-sided word of matrices has exactly the finite
+factors appearing on open itinerary cells. It has an effective
+uniform recurrence regulator, obtained by enumerating itinerary
+cells and finding finite covers by their backward rotations.
+
+Use the mortality test of continuation §63.2. Explicitly, the
+existence of an empty-support generic factor is an MSO sentence
+in the rotation word, since this condition is regular on the
+Boolean support products. Its decidability is Muchnik, Pritykin
+and Semenov's Theorem 3.1.6. If an empty factor exists, recurrence
+forces it on every cut-free tail. An infinite uncut trajectory
+has such a tail because an irrational orbit visits each cut at
+most once. Arbitrarily long closed-guard uncut words would yield
+an infinite one by compactness and finite branching, so the
+uncut lifespan is bounded. Find an empty horizon by enumeration
+and closed-interval phase feasibility for each word. The finitely
+many reset outputs and the initial zero then give a finite
+reachable score graph. Its maximum reachable cycle mean gives
+the value and an eventually periodic optimizer.
+
+In the remaining case every generic factor is nonempty. A max-plus
+matrix P is additive rank one on rectangular support when
+P_ij=a_i+b_j, where entire missing rows or columns are represented
+by -infinity in a or b. For any C,D the product CPD has this form:
+
+  (CPD)_ij = max_k(C_ik+a_k) + max_l(b_l+D_lj).
+
+The product may be empty. For generic factors emptiness has already
+been excluded. The given nonempty rank-one factor recurs within
+every generic factor of some effective length N. Every generic
+product of length at least N therefore has rank one on its
+own nonempty rectangular support.
+
+If Alice has one vertex and width(X)<2L, some open phase interval
+has at most one admissible height. In the unbounded branch it must
+have one, since at a phase with no track a generic product would
+be empty. A length-two product passing through that phase has only
+one possible intermediate track, so is nonempty and rank one.
+The open itinerary cell is found by finite arithmetic on the cuts.
+This supplies the certificate for the narrow interval automatically.
+
+3. The scalar reward on the rotation
+
+For a generic phase t let p(t) be the row obtained from the all-zero
+row at R^(-N)t by applying the preceding N matrices and subtracting
+its maximum. It has maximum zero and its finite support may depend
+on t. The normalized row is the same for every nonempty output
+of that length-N product, by rank one. To compute the next shape,
+compare the length-N+1 output with the last N factors from
+R^(-N+1)t. It is nonempty. Consequently
+
+  p(t) M(t) = rho(t) + p(Rt),
+
+where rho(t) is the maximum on the left. Here and below the
+equality includes all -infinity coordinates. The sets of cuts
+of p and rho are finite translates of the original cuts. Both
+functions have field-valued finite open-cell data. A row started
+from one actual seed, if still nonempty after N consecutive
+generic steps, has this same shape and then follows the scalar
+recurrence on that stretch. The identity guarantees continued
+nonemptiness along a cut-free tail.
+
+Let mu be the length-weighted integral of rho on the phase circle.
+It lies in K. The sums of rho over n rotations divided by n
+converge uniformly to mu. For each convergent denominator q the
+rotation grid is within 1/q of a translated rational grid of
+mesh 1/q. For a step function each such q-block has O(1)
+discrepancy uniformly in starting phase. Splitting into blocks
+of a sufficiently large fixed q and a remainder proves uniform
+convergence.
+
+On an open-cell stretch the best virtual mean gain from a free
+track after its initial N steps is the scalar sum plus a bounded
+startup term. The bound is uniform because the matrices come
+from a finite alphabet and the first N exact gains are bounded.
+The upper bound holds also if a specified seed dies. Every
+literal uncut orbit hits the finite fine cut set at most once
+per cut. Excise those individual edges, bounding their reward
+by G, and apply the open-cell bound on the remaining finite
+number of stretches. Thus the free-start maximum U_n of
+no-clipping gain satisfies U_n/n→mu, with a uniform upper
+estimate. The lower estimate follows on any cut-free orbit
+by the all-zero initial row. For a fixed n, compute U_n by
+evaluating all open cells of the n-step cut partition and all
+literal singleton phases. A feasible track and phase is a
+genuine virtual start, so the physical comparison and bounded
+primitive connectors give V>=mu.
+
+4. The jump test and a strictly better physical rate
+
+The following scalar argument is the one in Weighted Synchronized
+Quadratic Strips, Theorem 2.1. Write F=rho-mu and group its circular
+jumps by phase differences in Z+Z alpha. The class and relative
+integer index of each cut are computed by comparing the two field
+coefficients. If a class has nonzero total jump J, the sum
+S_qF=Σ_(j=0)^(q-1) F∘R^j has at least q-O(1) jumps of size J.
+Distinct translated cuts are at circular distance at least c/q
+for a positive input-dependent c. After clearing the fixed
+denominators a nonzero shortest difference has nonzero integer
+quadratic norm and conjugate of size O(q). Thus the L1 norm of
+S_qF stays bounded below for large q, since an interval adjacent
+to each jump has magnitude at least |J|/2 and can be charged at
+most twice.
+
+Uniform boundedness above of all positive centered sums, away
+from exceptional cut orbits, would make B(t)=sup_(n>=0) S_nF(t)
+a bounded measurable function. The inequality B>=F+B∘R becomes
+equality almost everywhere by integration. Along convergent
+denominators q, the resulting telescoping sum tends to zero
+in L1 by continuity of translations, a contradiction. Thus
+finite open-cell uncut paths have arbitrarily large positive
+mean excess over n mu. The bounded startup comparison preserves
+this property for the best virtual track. Convert its reward
+to the actual free-endpoint payoff with error at most B, then
+close the Alice word by a bounded primitive connector. For
+sufficient excess the resulting physical repeatable block has
+rate r0>mu. Exact enumeration finds such a word and connector.
+Repetition uses free-endpoint superadditivity of the actual
+Bob minima. This proves V>=r0 in this unbalanced branch.
+
+5. Balanced jumps and actual first-reset suprema
+
+If the jump sum in every orbit class vanishes, give a periodic
+piecewise-affine function u the finite jump tails of F along
+each class and common slope opposite their total. The jumps
+of u-u∘R are exactly those of F, the slope difference is zero,
+and the means agree. Hence F=u-u∘R on the open cells. The
+coefficients of u are in K. Refine the cuts by those of u
+and the final strict-reset opportunities. This bounds centered
+no-clipping reward uniformly above on every actual path, including
+those with finitely many exceptional cut hits, by section 3.
+
+For each actual post-reset profile a, simulate first-reset
+opportunities through a prefix ending after the last hit of
+any refined cut plus N steps. Each candidate hit time is
+exactly computable from the two field coefficients of
+t_cut-t_a modulo Z. This handles singleton guards, closures,
+literal equality choices and all genuine isolated contacts.
+The virtual weighted row starts at the one track a with
+reward zero. If it dies, the prefix accounts for every return.
+Otherwise its shape on the tail is p(t). Telescoping the
+primitive shows that the best uncut reward on supported
+track i at tail time n is
+
+  n mu + C_a - u(t_n) + p_i(t_n),
+
+where C_a is computed from the actual prefix row. On an open
+cell the support and all strict reset sides are constant. The
+reward for a strict final edge to profile b is its actual
+mean increment, affine in phase there. Thus the best return
+excess over (n+1) mu on each eligible piece is affine in
+t_n. The dense tail gives its exact supremum as the larger
+endpoint limit. Prefix opportunities are compared literally.
+A supremum is attained exactly if a prefix opportunity attains
+it or an eligible open piece has constant excess at that value.
+Missing rows or columns cause no artificial exits because only
+the finite coordinates of p are used for the seed.
+
+The resulting finite graph on actual reset profiles has a
+positive-excess cycle exactly when an actual reset cycle
+has positive excess. Independent arc approximations concatenate
+at the exact reset profiles. If the graph has no positive cycle,
+cycle deletion gives O(1) total excess on every finite return
+chain. The initial and terminal pieces are uniformly bounded
+by the centered no-clipping estimate and the one-edge bound.
+Hence V=mu in this case. If positive, enumerate an actual
+cycle with rate r0>mu. At value mu periodic attainment is
+equivalent to a zero-excess cycle on the edges with attained
+supremum. An eventually periodic physical word must have
+infinitely many resets, since each fully uncut period advances
+the base rotation by a nonzero multiple of alpha. The pair of
+reset profile and position in the repeated word then repeats,
+giving an actual zero cycle if this word attains the value.
+
+6. Finite duration cutoff above the no-clipping mean
+
+With a witnessed r0>mu, whether from section 4 or section 5,
+find m with B0=U_m/m<r0. This search terminates by the uniform
+no-clipping estimate. Split the uncut part of every return
+into length-m blocks and a remainder. Including its reset,
+a return of duration d has gain at most d B0 + C, where
+C=m(G-B0). The same estimate applies to the initial and
+terminal pieces, increasing C if needed. Let M be the number
+of possible finite reset profiles. A simple reset cycle above
+an intermediate rate r' strictly between B0 and r0 has
+duration at most floor(M C/(r'-B0)). These cycles can be
+enumerated by actual words and matching profiles. Deleting
+cycles from every finite reset chain, using at most M-1
+remaining returns and the same bound on both boundary pieces,
+gives the following upper bound on the limiting physical value.
+Each simple cycle inside the duration cap has rate at most the
+enumerated maximum. Each simple cycle outside it has rate at
+most r'. The residual returns and both boundary pieces contribute
+only bounded excess over the larger of the two rates. Since V is
+at least r0 and r' is smaller, the enumerated maximum is at least r0.
+The best enumerated cycle is therefore an exact maximizer.
+Any virtual reset start differs uniformly from physical zero,
+and primitivity transfers the limiting rate to any prescribed
+Alice vertex. This proves the theorem.
+
+7. Three distinct matrices with nonaffine rewards and missing support
+
+Take alpha=sqrt(2)-1, L=1, X=[0,3/2], with one Alice vertex.
+Use shifts alpha-1, alpha, alpha+1 and uncut rewards 0,0,1,
+respectively. Give the three branches output intervals [0,U_i]
+with U_i=3/2, 1, 10/7 respectively. Their physical matrices are
+
+  Q(κ,τ,U) = [[τ+κ/2,   τ+κ/2],
+              [τ-κ/2+U, τ-κ/2]].
+
+The literal update is clip_[0,U](x+κ) with mean increment
+τ-|x+κ-x'|/2. Each matrix really has an open uncut guard in
+X, and their uncut rewards are not affine in displacement.
+Both graphs are primitive. The widths are different. Even
+viewed as track products, some active upper target tracks are
+missing. The negative shift can never reach an upper height
+uncut from X, the middle branch cannot reach one on an open
+cell, and the highest shift reaches one only at phases t' in
+(alpha,3/7). Thus, for example, an active upper target at a
+phase in (0,1/10) cannot be reached by an uncut product of any
+positive length.
+
+Put beta=10/7-sqrt(2)>0. The large positive move can be taken
+uncut only at a lower phase t in [0,beta]. The middle and
+negative moves realize the rotation in the lower height.
+Whenever t is in [0,beta], take the large move to x'=1+t+alpha,
+then the negative move to x''=t+2alpha in the lower height.
+Neither intervening phase belongs to [0,beta]. Thus every
+eligible large move can be used, and the no-clipping rate is
+mu=beta by rotation frequency. The indicator of these large
+moves has jumps in different orbit classes, since beta has
+noninteger rational coefficient in the basis (1,alpha).
+At each generic initial phase the optimal uncut reward is
+exactly the occupation count of [0,beta]. This count differs
+from the corresponding scalar sum of rho by a bounded startup
+term. Section 4 gives unbounded positive centered counts,
+so the scalar reward rho cannot satisfy the balanced jump test.
+
+For the full game let lambda=(1-alpha)/2. Each uncut reward
+satisfies τ<=lambda+κ/2, with equality for the extreme
+shifts. For any actual step, subtracting half the absolute
+overshoot gives gain at most lambda+(x'-x)/2. This telescopes
+to an upper rate lambda. Repeating the large positive move
+reaches its upper endpoint 10/7, then gains 1-(1+alpha)/2
+per step. Hence the original V=lambda=(2-sqrt(2))/2>mu.
+
+Sources
+
+Meyerovitch–Young arXiv:2603.21449v1, equation (6) and Q6.1.
+https://arxiv.org/html/2603.21449v1#S4.E6
+Muchnik, Pritykin and Semenov arXiv:0903.5316v1, Theorem 3.1.6.
+https://arxiv.org/abs/0903.5316v1
+Theory pin 33b20557ec1c26e86220712773ef8ea23bc5f233,
+Weighted Synchronized Quadratic Strips Theorem 2.1 for the scalar
+jump dichotomy and bounded duration argument, and the assignment
+threshold continuation §§63–65 for closed guards and rotation coding.
+Main pin 062eedccdae3f3a2816aa520436647a03bc88ad1,
+D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean.
