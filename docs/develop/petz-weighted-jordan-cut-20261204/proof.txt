@@ -1,0 +1,156 @@
+Weighted ordinary Petz head compression through a Jordan defect
+
+Let R be the retained finite factor, E the actual environment, and
+density matrices rho,sigma on R tensor E with supp(rho) contained in supp(sigma). Write P,Q for
+their retained marginals. Restrict the retained reference to its
+support and set A=Q^(-1/2)P Q^(-1/2), extended as A⊗I_E below.
+Define Y=sqrt(sigma) A sqrt(sigma), true loss Delta and ordinary
+full residual e as in Theory §183. Let J be any environmental
+projection, Pi=I_R⊗J, and Qtail=I-Pi (Qtail is a projection, not
+the retained reference Q). Both Pi and Qtail commute with A.
+
+Define four discarded quantities
+    u=Tr rho Qtail,
+    v=Tr sigma Qtail,
+    a_out=Tr Y Qtail,
+    a_in=Tr A sigma Qtail.
+The last term is nonnegative by commutation of A with Qtail.
+Let Kminus=(A sqrt(sigma)+sqrt(sigma) A)_- and k=||Kminus||_2.
+For compression which keeps JE and replaces the complementary
+environment by one distinct flag, compute the true new ordinary
+return Y_J. Then the actual residual satisfies
+    e_J >= e - 2 sqrt(u) - 2 sqrt(2 a_out+a_in+(k/2)sqrt(v)).  (1)
+The new true loss satisfies 0<=Delta_J<=Delta and both actual
+retained marginals are unchanged. In particular the bound uses
+no factor ||A|| multiplying the whole reference tail.
+
+Proof. Across Pi, write sqrt(sigma)=[[H,G],[G*,C]], with A
+block diagonal diag(A_H,A_T). Set D=sqrt(H^2+GG*) and X=D-H>=0.
+Use the §183 Sylvester estimate ||X||_2<=||C||_2/2<=sqrt(v)/2.
+The exact identity
+    Tr A_H X^2
+       = Tr A_H GG* - Tr (A_H H+H A_H) X
+       <= Tr A_H GG* + k ||X||_2
+follows by trace cyclicity and positive X. For the last step
+A_H H+H A_H is the Pi compression of the full Jordan product.
+The min-max eigenvalue principle bounds the Hilbert–Schmidt norm
+of its negative part by k, including singular cases. The old and
+kept-head amplitudes are L=sqrt(sigma) sqrt(A) and
+L_H=(D⊕0)sqrt(A). Thus
+    ||L-L_H||_2^2
+       = Tr A_H X^2 + Tr A_H GG* + Tr A_T(G*G+C^2)
+       <= 2 a_out + a_in + (k/2)sqrt(v).
+Here Tr A_H GG* <= a_out, since a_out also contains Tr A_T C^2.
+Both amplitudes have norm at most one. The difference of Grams
+bound and the gentle estimate ||rho-Pi rho Pi||_1<=2 sqrt(u)
+give (1), by taking the head block of the compressed residual.
+As before data processing gives the stated loss and marginal
+conditions, and zero compressed loss enforces exact recovery.
+
+Write gamma=sqrt(6+eta)-sqrt(6+eta/2). For genuine strict excess
+e^2/Delta>6+eta, if
+    u+2 a_out+a_in+(k/2)sqrt(v) <= gamma^2 Delta/8,
+then positivity, data processing and (1) give
+e_J^2/Delta_J>6+eta/2 with Delta_J>0.
+
+A cut-independent spectral sufficient condition follows when the
+actual Jordan product is nonnegative, so k=0. The nonnegative
+environment operator
+    Omega_g = rho_E + 2 Y_E + Tr_R(sqrt(A) sigma sqrt(A))
+has exactly u+2 a_out+a_in as the discarded mass. Thus the
+power- or square-root-tail tests of §183 apply to Omega_g instead
+of rho_E+2||A||sigma_E. This permits off-diagonal reference blocks
+and arbitrary collapsing retained spectrum. Positivity of the
+Jordan product is sufficient, not forced by positive A and sigma.
+In the general case the same tail criterion suffices with the
+explicit defect (k/2)sqrt(v) included in the chosen budget.
+
+For the original binary experiment (rho,Y), the common embedding
+of the flagged benchmark has a normalized amplitude differing
+from L in squared norm by at most
+    2 a_out+2 a_in+(k/2)sqrt(v).
+Indeed the extra flag amplitude is in an orthogonal summand
+and has squared norm a_in. Via fidelity and the product decoder
+of Theory §9.3 this yields two-way N-copy simulation with worst
+unhalved trace error at most
+    min(2, 2 sqrt(N max(2u, 2 a_out+2 a_in+(k/2)sqrt(v)))).
+Consequently bounded N Delta and o(Delta) for this budget
+give vanishing error for actual collective binary POVMs.
+This binary claim does not imply a similar weighted control
+of the separate reference hypothesis sigma.
+
+Exact separation of the two spectral budgets. Take R and E
+both qubits, environment J=|0><0|. For 0<t<1/4 define
+    S_t = [[1, t^2],[t^2,2t^4]]/(1+2t^4),
+    T_t = diag(t,1-t),
+    sigma = t |0><0|⊗S_t + (1-t)|1><1|⊗T_t,
+    rho = (1-t^2)|0><0|⊗|0><0| + t^2 |1><1|⊗|1><1|.
+S_t,T_t are faithful. The likelihood A is diagonal in R with
+entries (1-t^2)/t and t^2/(1-t), so k=0. Pi does not reduce
+sigma. The discarded reference weight stays bounded away from
+zero, so ||A|| v diverges. Meanwhile a_in=a_out=
+(1-t^2)2t^4/(1+2t^4)+t^2(1-t); u=t^2. Thus the new binary
+coefficient is O(t^2). This fixture separates the two bounds
+using physical supported states. It does not claim a
+strict-excess seed, and it makes no claim that this O(t^2)
+budget is smaller than the true loss of this particular fixture.
+
+Nontrivial finite-copy transfer at the true loss scale
+
+There is a physical rank-collapsing family for which the weighted
+budget is o(Delta), ||A|| v diverges, and the binary risk has a
+strictly nontrivial limit at bounded positive N Delta. Use R=C^2,
+E=C^3 and J=|0><0|+|1><1|. For 0<t<1/4 set
+    z=t sqrt(log(1/t)), b=(1-t^4)/2,
+    S=diag(b,b,t^4)+t^3(|0><2|+|2><0|),
+    T=diag(t/2,t/2,1-t),
+    rho0=diag(1/2+z,1/2-z,0), rho1=|0><0|.
+Define sigma with R weights (t,1-t) and conditional blocks S,T.
+Define rho with R weights (1-t^2,t^2) and conditional blocks
+rho0,rho1. S is faithful because b t^4>t^6 on the stated region.
+The marginal Q is diag(t,1-t), so the actual likelihood A is
+diag((1-t^2)/t,t^2/(1-t)). It commutes with the full reference
+root, so k=0, even though J does not reduce sigma. The ordinary
+return has the same R weights as rho and conditional blocks S,T.
+One has
+    u=0,  a_out=a_in=(1-t^2)t^4+t^2(1-t)=O(t^2),
+    v=t^5+(1-t)^2,   ||A|| v -> infinity.
+
+Blockwise relative entropy cancels the R marginal term exactly:
+    Delta=(1-t^2) D(rho0||S) + t^2 log(2/t).
+The eigenvalues lambda_+,lambda_- of the 0,2 block of S satisfy
+lambda_+=b+O(t^6) and lambda_-=t^4+O(t^6). Indeed the gap
+b-t^4 is bounded below and rationalizing the quadratic formula
+bounds the correction by t^6/(b-t^4). The squared weight of |0>
+on the lower eigenvector is O(t^6), by the same gap and the
+two-coordinate eigenvector equation. Thus
+<0|log S|0>=log b+O(t^6 log(1/t)), while <1|log S|1>=log b.
+This gives
+    D(rho0||S)=D(Ber(1/2+z)||Ber(1/2))
+               +O(t^4)+O(t^6 log(1/t)).
+The scalar Bernoulli entropy Taylor expansion equals 2z^2+O(z^4).
+Therefore Delta~3 t^2 log(1/t). For any N=N(t) with N Delta->ell
+for finite positive ell, the binary simulation bound above tends
+to zero, whereas N ||A|| v tends to infinity.
+
+The actual original binary experiment also has a nontrivial
+limit. In a common embedding compare rho,Y to the binary diagonal
+pair supported on R=0 and the head, with Bernoulli probabilities
+1/2+z and 1/2. The unhalved trace errors are O(t^2) for rho
+and O(t^2+t^3+t^4) for Y, by the R mixture, the off-diagonal
+entries of S and its tail respectively. Telescoping tensor
+differences gives total errors o(1), since N t^2->0.
+For the simple Bernoulli product pair the natural log likelihood
+under either hypothesis has limiting normal mean ±2ell/3 and
+variance 4ell/3, as follows by the second-order expansion of
+log(1±2z) and the elementary triangular-array CLT. The Bayes
+error of that pair with equal priors tends to
+    Phi(-sqrt(ell/3)).
+The tensor error transfers this limit to the actual optimal
+collective measurement on the original pair and to the
+compressed pair. This gives genuine bounded-N Delta finite-copy
+simulation at a collapsing retained eigenvalue.
+
+Sources
+
+Theory pin fbe8e3180398abad66dc8991b2a445a6445327d5, ordinary Petz §§9,10,183.

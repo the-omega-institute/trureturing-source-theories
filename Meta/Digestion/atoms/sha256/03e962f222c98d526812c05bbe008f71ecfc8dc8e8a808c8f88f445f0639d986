@@ -1,0 +1,126 @@
+**Theorem 184.1 (Weighted nonreducing compression, true loss and finite spectral budgets).** Let $\rho,\sigma$ be density matrices on $R\otimes E$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict $R$ to the support of its actual reference marginal, and put
+$$
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma>0,\qquad
+A=Q^{-1/2}PQ^{-1/2},\qquad M=A\otimes I_E,
+$$
+$$
+Y=\sqrt\sigma M\sqrt\sigma,\qquad
+e=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+The retained dimension is arbitrary; the above-six strict-excess assertion below applies in particular to the retained qubit problem. No uniform lower bound on $Q$ is assumed, and $P$ and the joint reference may be singular. For an environment projection $J$, write $\Pi=I_R\otimes J$ and $\Pi^\perp=I-\Pi$. Define
+$$
+u=\operatorname{Tr}\rho\Pi^\perp,\quad v=\operatorname{Tr}\sigma\Pi^\perp,\quad
+a_{\rm out}=\operatorname{Tr}Y\Pi^\perp,\quad
+a_{\rm in}=\operatorname{Tr}M\sigma\Pi^\perp,
+$$
+$$
+K=M\sqrt\sigma+\sqrt\sigma M,\qquad
+\kappa=\|K_-\|_2,\qquad
+b_J=2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v.
+$$
+Here $K_-$ is the positive negative part of the self-adjoint Jordan product. All four discarded masses are nonnegative; in particular $M$ commutes with $\Pi^\perp$.
+
+Use the environment-local channel
+$$
+\mathcal F_J(Z)=JZJ\oplus\operatorname{Tr}((I_E-J)Z)|f\rangle\langle f|,
+\qquad \Lambda_J=\operatorname{id}_R\otimes\mathcal F_J,
+\qquad E_J=JE\oplus\mathbb C f.
+$$
+For $\rho_J=\Lambda_J(\rho)$ and $\sigma_J=\Lambda_J(\sigma)$, recompute the ordinary return and the exact loss:
+$$
+Y_J=\sqrt{\sigma_J}(A\otimes I_{E_J})\sqrt{\sigma_J},\qquad
+e_J=\|\rho_J-Y_J\|_1,\qquad
+\Delta_J=D(\rho_J\Vert\sigma_J)-D(P\Vert Q).
+$$
+Then
+$$
+\operatorname{Tr}_{E_J}\rho_J=P,\qquad
+\operatorname{Tr}_{E_J}\sigma_J=Q,\qquad
+0\le\Delta_J\le\Delta,\qquad \dim E_J\le\operatorname{rank}J+1,
+$$
+$$
+e_J\ge e-2\sqrt u-2\sqrt{b_J}
+       \ge e-\sqrt{8(u+b_J)}. \tag{184.1}
+$$
+For $\eta>0$, let $\gamma=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If $\Delta>0$, $e^2/\Delta>6+\eta$, and
+$$
+u+2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v
+\le\frac{\gamma^2\Delta}{8}, \tag{184.2}
+$$
+then $\Delta_J>0$ and $e_J^2/\Delta_J>6+\eta/2$.
+
+If the actual Jordan product $K$ is positive semidefinite, a cut-independent positive environment operator suffices:
+$$
+\Omega_g=\rho_E+2Y_E+
+\operatorname{Tr}_R(\sqrt M\,\sigma\sqrt M),\qquad
+\operatorname{Tr}\Omega_g=4. \tag{184.3}
+$$
+Write its eigenvalues in decreasing order as $\lambda_j$, padded with zeros. Under the strict-excess hypothesis, either of the following assumptions gives an actual compressed datum satisfying the preceding strict-excess conclusion. For $r\ge1$, $\beta>0$, $B\ge0$, the power-tail assumption and sufficient dimension are
+$$
+\lambda_{r+j}\le B\Delta j^{-1-\beta}\quad(j\ge1),\qquad
+m=\max\left\{1,\left\lceil
+\left(\frac{8B}{\beta\gamma^2}\right)^{1/\beta}
+\right\rceil\right\},\qquad \dim E_J\le r+m+1. \tag{184.4}
+$$
+Alternatively, the square-root-tail assumption and sufficient dimension are
+$$
+\sum_{j>r}\sqrt{\lambda_j}\le B\sqrt\Delta,\qquad
+m=\left\lceil\frac{8B^2}{\gamma^2}\right\rceil,\qquad
+\dim E_J\le r+m+1. \tag{184.5}
+$$
+Thus uniform specified tail parameters give finite uniform budgets without a retained spectral floor or reference-reducing cut. Positivity of $K$ is an additional sufficient hypothesis, not a consequence of positivity of $M$ and $\sigma$.
+
+*Proof.* The Kraus operators of $\mathcal F_J$ are the kept inclusion composed with $J$ and $|f\rangle\langle w|$ for an orthonormal basis $w$ of $(I_E-J)E$. Their adjoint products sum to $I_E$. On a joint input the flag block is a retained matrix, namely the partial trace of the discarded block. This proves preservation of both marginals, not just their traces. Support containment survives the channel because $\rho\le c\sigma$ for some finite $c$. Data processing first for $\Lambda_J$ and then for the compressed partial trace proves both exact-loss inequalities.
+
+Block the reference root across $\Pi\oplus\Pi^\perp$:
+$$
+\sqrt\sigma=\begin{pmatrix}H&G\\G^*&C\end{pmatrix},\qquad
+M=\operatorname{diag}(A_H,A_T),\qquad
+D=(H^2+GG^*)^{1/2},\qquad X=D-H\ge0.
+$$
+Theorem 183.1, including its singular-support argument, gives
+$$
+\|X\|_2\le\tfrac12\|C\|_2\le\tfrac12\sqrt v.
+$$
+Since $HX+XH+X^2=GG^*$, cyclicity gives the exact identity
+$$
+\operatorname{Tr}A_HX^2
+=\operatorname{Tr}A_HGG^*
+ -\operatorname{Tr}(A_HH+HA_H)X.
+$$
+The head Jordan product is the compression of $K$. By the min-max principle the squared sum of its negative eigenvalues is at most that of $K$, hence its negative-part Hilbert–Schmidt norm is at most $\kappa$. As $X\ge0$, the last display implies
+$$
+\operatorname{Tr}A_HX^2\le
+\operatorname{Tr}A_HGG^*+\frac\kappa2\sqrt v. \tag{184.6}
+$$
+Set $L=\sqrt\sigma\sqrt M$ and $L_H=(D\oplus0)\sqrt M$. The exact amplitude comparison is
+$$
+\begin{aligned}
+\|L-L_H\|_2^2
+&=\operatorname{Tr}A_HX^2+\operatorname{Tr}A_HGG^*
+ +\operatorname{Tr}A_T(G^*G+C^2)\\
+&\le2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v=b_J,
+\end{aligned} \tag{184.7}
+$$
+because
+$$
+a_{\rm out}=\operatorname{Tr}A_HGG^*+\operatorname{Tr}A_TC^2,
+\qquad a_{\rm in}=\operatorname{Tr}A_T(G^*G+C^2).
+$$
+Both amplitudes have Hilbert–Schmidt norm at most one, with $\|L\|_2^2=\operatorname{Tr}AQ=1$. Their left Gram products are respectively $Y$ and the head block of the recomputed $Y_J$, extended by zero. Consequently their trace-norm difference is at most $2\sqrt{b_J}$. The gentle estimate $\|\rho-\Pi\rho\Pi\|_1\le2\sqrt u$ and restriction of the compressed residual to its head prove (184.1). No equality $Y_J=\Lambda_J(Y)$ is used.
+
+Under (184.2), $e_J\ge e-\gamma\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta$. If $\Delta_J=0$, equality in supported relative-entropy data processing for the compressed partial trace forces exact ordinary recovery, contradicting $e_J>0$. This proves strict-excess transfer with the true positive compressed loss.
+
+When $K\ge0$, $\kappa=0$ and
+$$
+\operatorname{Tr}\Omega_g(I_E-J)=u+2a_{\rm out}+a_{\rm in}.
+$$
+Choose $J$ to retain the leading $r+m$ eigenvectors, or all of $E$ if fewer exist. Under (184.4), integral comparison gives discarded mass at most $B\Delta/(\beta m^\beta)\le\gamma^2\Delta/8$. Under (184.5), with $L_0=\sum_{j>r}\sqrt{\lambda_j}$, monotonicity gives
+$$
+\sum_{j>r+m}\lambda_j
+\le\sqrt{\lambda_{r+m+1}}\sum_{j>r+m}\sqrt{\lambda_j}
+\le\frac{L_0^2}{m+1}\le\frac{\gamma^2\Delta}{8}.
+$$
+This includes $B=0$, with zero tail and $m=0$. For general $K$, the same spectral mass estimate can be used only with the explicit additional defect $(\kappa/2)\sqrt v$ included in (184.2). $\square$
+
