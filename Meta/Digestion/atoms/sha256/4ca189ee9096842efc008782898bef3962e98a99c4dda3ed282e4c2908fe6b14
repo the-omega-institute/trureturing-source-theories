@@ -1,0 +1,4 @@
+## 184. Weighted Jordan control of physical environment compression and loss-scale binary experiments
+
+This section continues §183 at Theory pin `fbe8e3180398abad66dc8991b2a445a6445327d5`. All spaces are finite dimensional, logarithms are natural, and trace norms are unhalved. The [weighted Jordan proof companion](../petz-weighted-jordan-cut-20261204/proof.txt) supplies the construction. The cut is on the actual environment and need not reduce the reference. The second theorem gives a physical collapsing-spectrum family which both separates the weighted and norm-weighted budgets and realizes a nontrivial finite-copy testing limit.
+

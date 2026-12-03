@@ -2672,3 +2672,281 @@ Theorem 182.1 provides finitely many retained-spectrum-adapted resolvent certifi
 Thus coefficient $2$ is sharp precisely for (183.1). No optimality is asserted for the residual or dimension constants. Uniform tail parameters for the entire genuine strict-excess class, existence of above-six physical seeds, and an unconditional assertion $C(2)=6$ are not established here. Arbitrary retained spectra, supported singular inputs, full trace norms and the original positive true loss are retained throughout the conditional transfer; no substitute score or deleted modular entries are used.
 
 ## 追加锚（本行以下为增补区）
+
+## 184. Weighted Jordan control of physical environment compression and loss-scale binary experiments
+
+This section continues §183 at Theory pin `fbe8e3180398abad66dc8991b2a445a6445327d5`. All spaces are finite dimensional, logarithms are natural, and trace norms are unhalved. The [weighted Jordan proof companion](../petz-weighted-jordan-cut-20261204/proof.txt) supplies the construction. The cut is on the actual environment and need not reduce the reference. The second theorem gives a physical collapsing-spectrum family which both separates the weighted and norm-weighted budgets and realizes a nontrivial finite-copy testing limit.
+
+**Theorem 184.1 (Weighted nonreducing compression, true loss and finite spectral budgets).** Let $\rho,\sigma$ be density matrices on $R\otimes E$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Restrict $R$ to the support of its actual reference marginal, and put
+$$
+P=\operatorname{Tr}_E\rho,\qquad Q=\operatorname{Tr}_E\sigma>0,\qquad
+A=Q^{-1/2}PQ^{-1/2},\qquad M=A\otimes I_E,
+$$
+$$
+Y=\sqrt\sigma M\sqrt\sigma,\qquad
+e=\|\rho-Y\|_1,\qquad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+$$
+The retained dimension is arbitrary; the above-six strict-excess assertion below applies in particular to the retained qubit problem. No uniform lower bound on $Q$ is assumed, and $P$ and the joint reference may be singular. For an environment projection $J$, write $\Pi=I_R\otimes J$ and $\Pi^\perp=I-\Pi$. Define
+$$
+u=\operatorname{Tr}\rho\Pi^\perp,\quad v=\operatorname{Tr}\sigma\Pi^\perp,\quad
+a_{\rm out}=\operatorname{Tr}Y\Pi^\perp,\quad
+a_{\rm in}=\operatorname{Tr}M\sigma\Pi^\perp,
+$$
+$$
+K=M\sqrt\sigma+\sqrt\sigma M,\qquad
+\kappa=\|K_-\|_2,\qquad
+b_J=2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v.
+$$
+Here $K_-$ is the positive negative part of the self-adjoint Jordan product. All four discarded masses are nonnegative; in particular $M$ commutes with $\Pi^\perp$.
+
+Use the environment-local channel
+$$
+\mathcal F_J(Z)=JZJ\oplus\operatorname{Tr}((I_E-J)Z)|f\rangle\langle f|,
+\qquad \Lambda_J=\operatorname{id}_R\otimes\mathcal F_J,
+\qquad E_J=JE\oplus\mathbb C f.
+$$
+For $\rho_J=\Lambda_J(\rho)$ and $\sigma_J=\Lambda_J(\sigma)$, recompute the ordinary return and the exact loss:
+$$
+Y_J=\sqrt{\sigma_J}(A\otimes I_{E_J})\sqrt{\sigma_J},\qquad
+e_J=\|\rho_J-Y_J\|_1,\qquad
+\Delta_J=D(\rho_J\Vert\sigma_J)-D(P\Vert Q).
+$$
+Then
+$$
+\operatorname{Tr}_{E_J}\rho_J=P,\qquad
+\operatorname{Tr}_{E_J}\sigma_J=Q,\qquad
+0\le\Delta_J\le\Delta,\qquad \dim E_J\le\operatorname{rank}J+1,
+$$
+$$
+e_J\ge e-2\sqrt u-2\sqrt{b_J}
+       \ge e-\sqrt{8(u+b_J)}. \tag{184.1}
+$$
+For $\eta>0$, let $\gamma=\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If $\Delta>0$, $e^2/\Delta>6+\eta$, and
+$$
+u+2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v
+\le\frac{\gamma^2\Delta}{8}, \tag{184.2}
+$$
+then $\Delta_J>0$ and $e_J^2/\Delta_J>6+\eta/2$.
+
+If the actual Jordan product $K$ is positive semidefinite, a cut-independent positive environment operator suffices:
+$$
+\Omega_g=\rho_E+2Y_E+
+\operatorname{Tr}_R(\sqrt M\,\sigma\sqrt M),\qquad
+\operatorname{Tr}\Omega_g=4. \tag{184.3}
+$$
+Write its eigenvalues in decreasing order as $\lambda_j$, padded with zeros. Under the strict-excess hypothesis, either of the following assumptions gives an actual compressed datum satisfying the preceding strict-excess conclusion. For $r\ge1$, $\beta>0$, $B\ge0$, the power-tail assumption and sufficient dimension are
+$$
+\lambda_{r+j}\le B\Delta j^{-1-\beta}\quad(j\ge1),\qquad
+m=\max\left\{1,\left\lceil
+\left(\frac{8B}{\beta\gamma^2}\right)^{1/\beta}
+\right\rceil\right\},\qquad \dim E_J\le r+m+1. \tag{184.4}
+$$
+Alternatively, the square-root-tail assumption and sufficient dimension are
+$$
+\sum_{j>r}\sqrt{\lambda_j}\le B\sqrt\Delta,\qquad
+m=\left\lceil\frac{8B^2}{\gamma^2}\right\rceil,\qquad
+\dim E_J\le r+m+1. \tag{184.5}
+$$
+Thus uniform specified tail parameters give finite uniform budgets without a retained spectral floor or reference-reducing cut. Positivity of $K$ is an additional sufficient hypothesis, not a consequence of positivity of $M$ and $\sigma$.
+
+*Proof.* The Kraus operators of $\mathcal F_J$ are the kept inclusion composed with $J$ and $|f\rangle\langle w|$ for an orthonormal basis $w$ of $(I_E-J)E$. Their adjoint products sum to $I_E$. On a joint input the flag block is a retained matrix, namely the partial trace of the discarded block. This proves preservation of both marginals, not just their traces. Support containment survives the channel because $\rho\le c\sigma$ for some finite $c$. Data processing first for $\Lambda_J$ and then for the compressed partial trace proves both exact-loss inequalities.
+
+Block the reference root across $\Pi\oplus\Pi^\perp$:
+$$
+\sqrt\sigma=\begin{pmatrix}H&G\\G^*&C\end{pmatrix},\qquad
+M=\operatorname{diag}(A_H,A_T),\qquad
+D=(H^2+GG^*)^{1/2},\qquad X=D-H\ge0.
+$$
+Theorem 183.1, including its singular-support argument, gives
+$$
+\|X\|_2\le\tfrac12\|C\|_2\le\tfrac12\sqrt v.
+$$
+Since $HX+XH+X^2=GG^*$, cyclicity gives the exact identity
+$$
+\operatorname{Tr}A_HX^2
+=\operatorname{Tr}A_HGG^*
+ -\operatorname{Tr}(A_HH+HA_H)X.
+$$
+The head Jordan product is the compression of $K$. By the min-max principle the squared sum of its negative eigenvalues is at most that of $K$, hence its negative-part Hilbert–Schmidt norm is at most $\kappa$. As $X\ge0$, the last display implies
+$$
+\operatorname{Tr}A_HX^2\le
+\operatorname{Tr}A_HGG^*+\frac\kappa2\sqrt v. \tag{184.6}
+$$
+Set $L=\sqrt\sigma\sqrt M$ and $L_H=(D\oplus0)\sqrt M$. The exact amplitude comparison is
+$$
+\begin{aligned}
+\|L-L_H\|_2^2
+&=\operatorname{Tr}A_HX^2+\operatorname{Tr}A_HGG^*
+ +\operatorname{Tr}A_T(G^*G+C^2)\\
+&\le2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v=b_J,
+\end{aligned} \tag{184.7}
+$$
+because
+$$
+a_{\rm out}=\operatorname{Tr}A_HGG^*+\operatorname{Tr}A_TC^2,
+\qquad a_{\rm in}=\operatorname{Tr}A_T(G^*G+C^2).
+$$
+Both amplitudes have Hilbert–Schmidt norm at most one, with $\|L\|_2^2=\operatorname{Tr}AQ=1$. Their left Gram products are respectively $Y$ and the head block of the recomputed $Y_J$, extended by zero. Consequently their trace-norm difference is at most $2\sqrt{b_J}$. The gentle estimate $\|\rho-\Pi\rho\Pi\|_1\le2\sqrt u$ and restriction of the compressed residual to its head prove (184.1). No equality $Y_J=\Lambda_J(Y)$ is used.
+
+Under (184.2), $e_J\ge e-\gamma\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta$. If $\Delta_J=0$, equality in supported relative-entropy data processing for the compressed partial trace forces exact ordinary recovery, contradicting $e_J>0$. This proves strict-excess transfer with the true positive compressed loss.
+
+When $K\ge0$, $\kappa=0$ and
+$$
+\operatorname{Tr}\Omega_g(I_E-J)=u+2a_{\rm out}+a_{\rm in}.
+$$
+Choose $J$ to retain the leading $r+m$ eigenvectors, or all of $E$ if fewer exist. Under (184.4), integral comparison gives discarded mass at most $B\Delta/(\beta m^\beta)\le\gamma^2\Delta/8$. Under (184.5), with $L_0=\sum_{j>r}\sqrt{\lambda_j}$, monotonicity gives
+$$
+\sum_{j>r+m}\lambda_j
+\le\sqrt{\lambda_{r+m+1}}\sum_{j>r+m}\sqrt{\lambda_j}
+\le\frac{L_0^2}{m+1}\le\frac{\gamma^2\Delta}{8}.
+$$
+This includes $B=0$, with zero tail and $m=0$. For general $K$, the same spectral mass estimate can be used only with the explicit additional defect $(\kappa/2)\sqrt v$ included in (184.2). $\square$
+
+**Theorem 184.2 (Two-way binary product simulation and an exact physical Bayes limit).** In the notation of Theorem 184.1, define
+$$
+c_J=\max\left\{2u,\ 2a_{\rm out}+2a_{\rm in}+\frac\kappa2\sqrt v\right\},
+\qquad \varepsilon_N=\min\{2,2\sqrt{Nc_J}\}. \tag{184.8}
+$$
+There are channels in both directions between the binary experiments $(\rho^{\otimes N},Y^{\otimes N})$ and $(\rho_J^{\otimes N},Y_J^{\otimes N})$ such that, for either hypothesis, the output differs from its target by unhalved trace norm at most $\varepsilon_N$. The channels are common to the two hypotheses and can be chosen as tensor powers of one-copy channels. Thus every actual collective binary POVM can be transported in either direction with each outcome probability changed by at most $\varepsilon_N/2$. In particular, along any sequence with bounded $N\Delta$ and $c_J=o(\Delta)$, these experiments have vanishing two-way simulation error. This assertion concerns $(\rho,Y)$; it does not assert weighted simulation of the separate hypothesis $\sigma$.
+
+There is a supported physical family with $R=\mathbb C^2$, $E=\mathbb C^3$, a nonreducing environment cut and collapsing retained reference eigenvalue for which this regime is nontrivial. For $0<t<1/4$, set
+$$
+J=|0\rangle\langle0|+|1\rangle\langle1|,\qquad
+z=t\sqrt{\log(1/t)},\qquad b=(1-t^4)/2,
+$$
+$$
+S=\operatorname{diag}(b,b,t^4)
++t^3(|0\rangle\langle2|+|2\rangle\langle0|),\qquad
+T=\operatorname{diag}(t/2,t/2,1-t),
+$$
+$$
+\rho_0=\operatorname{diag}(1/2+z,1/2-z,0),\qquad
+\rho_1=|0\rangle\langle0|,
+$$
+$$
+\sigma=t|0\rangle\langle0|_R\otimes S
+ +(1-t)|1\rangle\langle1|_R\otimes T,
+\qquad
+\rho=(1-t^2)|0\rangle\langle0|_R\otimes\rho_0
+ +t^2|1\rangle\langle1|_R\otimes\rho_1. \tag{184.9}
+$$
+For this family $K\ge0$ and
+$$
+\Delta\sim3t^2\log(1/t),\qquad
+c_J=4\big((1-t^2)t^4+t^2(1-t)\big)=o(\Delta),
+\qquad \|A\|_\infty v\longrightarrow\infty. \tag{184.10}
+$$
+If integers $N=N(t)$ satisfy $N\Delta\to\ell\in(0,\infty)$, the optimal equal-prior Bayes errors of both actual binary experiments converge to
+$$
+\Phi\big(-\sqrt{\ell/3}\big), \tag{184.11}
+$$
+where $\Phi$ is the standard normal distribution function. Thus the weighted bound yields actual collective-testing transfer at bounded positive total true loss, whereas the norm-weighted tail bound is vacuous on the same family.
+
+*Proof of two-way simulation.* Embed the original space and $R\otimes E_J$ into the common space $\mathcal H=(R\otimes E)\oplus(R\otimes\mathbb C f)$, identifying their heads. Their embedded source densities have normalized amplitudes
+$$
+U=\begin{pmatrix}\sqrt\rho&0\\0&0\end{pmatrix},\qquad
+U_J=\begin{pmatrix}\Pi\sqrt\rho&0\\0&\sqrt{\rho_T}\end{pmatrix},
+\qquad \rho_T=\operatorname{Tr}_E(\Pi^\perp\rho\Pi^\perp),
+$$
+with squared Hilbert–Schmidt distance $2u$. Their embedded return densities have amplitudes given by $L$ and $L_H$ in the original summand and an additional orthogonal flag amplitude $\sqrt{\sigma_T}\sqrt A$ for the compressed return, where $\sigma_T=\operatorname{Tr}_E(\Pi^\perp\sigma\Pi^\perp)$. Its squared norm is $\operatorname{Tr}A\sigma_T=a_{\rm in}$. Both full amplitudes are normalized, and (184.7) bounds their squared distance by $b_J+a_{\rm in}$.
+
+For any two normalized amplitudes with squared distance $d^2$, root fidelity is at least $1-d^2/2$. Fidelity multiplicativity and the pure-state trace-distance bound therefore give product trace distance at most $\min\{2,2\sqrt{Nd^2}\}$: when $Nd^2<1$, use $1-F^2\le d^2$ and $1-(F^2)^N\le N(1-F^2)$; otherwise the trivial bound is enough. This proves the common-embedding estimate with (184.8).
+
+Each isometric embedding has a CPTP retraction, obtained by projecting onto its range and replacing the orthogonal complement by any fixed density. Composing the other embedding with this retraction gives a hypothesis-independent channel in each direction. Contractivity transfers the common-space bound to their outputs, and tensor powers give the claimed product channels, as in §9.3. Pullback of a collective POVM by their adjoints gives physical measurements. The factor $1/2$ for outcome probabilities follows because the differences have trace zero. In particular, if $R_N^*$ and $R_{N,J}^*$ denote optimal equal-prior Bayes errors, then
+$$
+|R_N^*-R_{N,J}^*|\le\varepsilon_N/2.
+$$
+
+*Verification of the physical family and the entropy constant.* On the stated interval, $z<1/2$ and $bt^4>t^6$, so $S,T$ are faithful densities and (184.9) consists of physical supported densities. Their actual marginals and ordinary return are
+$$
+P=\operatorname{diag}(1-t^2,t^2),\quad
+Q=\operatorname{diag}(t,1-t),\quad
+A=\operatorname{diag}\left(\frac{1-t^2}{t},\frac{t^2}{1-t}\right),
+$$
+$$
+Y=(1-t^2)|0\rangle\langle0|_R\otimes S
++t^2|1\rangle\langle1|_R\otimes T.
+$$
+Here $M$ commutes with $\sqrt\sigma$, whence $K=2M\sqrt\sigma\ge0$, although $\Pi$ does not commute with $\sigma$ because of its $t^3$ off-diagonal block. Direct computation gives
+$$
+u=0,\qquad a_{\rm in}=a_{\rm out}=h_t:=(1-t^2)t^4+t^2(1-t),\qquad
+v=t^5+(1-t)^2.
+$$
+Thus $c_J=4h_t=O(t^2)$ and $\|A\|_\infty v\sim1/t$. No second, weaker fixture is needed for separation.
+
+Blockwise relative entropy cancels the retained classical term exactly:
+$$
+\Delta=(1-t^2)D(\rho_0\Vert S)+t^2\log(2/t). \tag{184.12}
+$$
+To verify its leading constant, write $g=b-t^4$, which is bounded below by a positive constant, and
+$$
+\delta_t=\frac{2t^6}{\sqrt{g^2+4t^6}+g}=O(t^6).
+$$
+The two eigenvalues of the $0,2$ block of $S$ are exactly
+$$
+\lambda_+=b+\delta_t,\qquad \lambda_-=t^4-\delta_t.
+$$
+The squared overlap of $|0\rangle$ with the lower eigenvector is
+$$
+w_t=\frac{\delta_t}{g+2\delta_t}=O(t^6).
+$$
+Consequently
+$$
+\langle0|\log S|0\rangle
+=(1-w_t)\log(b+\delta_t)+w_t\log(t^4-\delta_t)
+=\log b+O(t^6\log(1/t)),
+$$
+while $\langle1|\log S|1\rangle=\log b$. It follows, with $p=1/2+z$, that
+$$
+\begin{aligned}
+D(\rho_0\Vert S)
+&=D(\operatorname{Ber}(p)\Vert\operatorname{Ber}(1/2))
+ -\log(1-t^4)+O(t^6\log(1/t))\\
+&=2z^2+O(z^4)+O(t^4)+O(t^6\log(1/t)).
+\end{aligned}
+$$
+The first term of (184.12) contributes $2t^2\log(1/t)$ and the second contributes $t^2\log(1/t)$, proving the coefficient $3$ in (184.10). In particular,
+$$
+Nt^2\to0,\qquad Nz^2\to\ell/3,\qquad Nc_J\to0,
+\qquad N\|A\|_\infty v\to\infty. \tag{184.13}
+$$
+
+*Verification of the testing and estimator constants.* Let $\bar\rho$ and $\bar Y$ be the densities supported entirely on $R=0$ and the two head coordinates, with respective Bernoulli laws $\operatorname{Ber}(1/2+z)$ and $\operatorname{Ber}(1/2)$. Their one-copy errors satisfy the explicit bounds
+$$
+\|\rho-\bar\rho\|_1=2t^2,\qquad
+\|Y-\bar Y\|_1\le2t^2+2t^3+2t^4. \tag{184.14}
+$$
+For the second inequality, $\|S-\operatorname{diag}(1/2,1/2,0)\|_1\le2t^3+2t^4$ by separating the off-diagonal and diagonal parts. Telescoping tensor products and (184.13) show that both $N$-copy errors are $o(1)$. These estimates compare the full quantum densities, so they justify the limiting optimal collective risk, not only the risk of a selected classical measurement.
+
+For completeness, take the Bernoulli outcome labelled zero as a success and let $K_N$ count successes. The exact natural log likelihood of the alternative $\operatorname{Ber}(1/2+z)$ against the null $\operatorname{Ber}(1/2)$ is
+$$
+L_N=K_N\log(1+2z)+(N-K_N)\log(1-2z).
+$$
+The equal-prior likelihood-ratio estimator selects the alternative when $K_N>N\theta_z$, with arbitrary randomization at equality, where
+$$
+\theta_z=\frac{-\log(1-2z)}{\log((1+2z)/(1-2z))}
+=\frac12+\frac z2+\frac{z^3}{3}+O(z^5). \tag{184.15}
+$$
+Under the null and alternative respectively, the one-copy means and variances of the log likelihood are
+$$
+\mu_0=\tfrac12\log(1-4z^2)=-2z^2+O(z^4),\qquad
+\mu_1=2z^2+O(z^4),
+$$
+$$
+s_0^2=\tfrac14\left[\log\frac{1+2z}{1-2z}\right]^2
+=4z^2+O(z^4),\qquad
+s_1^2=(\tfrac14-z^2)\left[\log\frac{1+2z}{1-2z}\right]^2
+=4z^2+O(z^4).
+$$
+The centered one-copy values are $O(z)$, whereas $Ns_i^2\to4\ell/3>0$, so the triangular-array Lindeberg condition holds. Therefore
+$$
+L_N\ \Longrightarrow\
+\mathcal N(-2\ell/3,4\ell/3)\quad\hbox{under the null},\qquad
+\mathcal N(2\ell/3,4\ell/3)\quad\hbox{under the alternative}.
+$$
+Equivalently, under the null the threshold in (184.15) has standardized limit $\sqrt N z\to\sqrt{\ell/3}$; under the alternative it has limit $-\sqrt{\ell/3}$. The continuous Gaussian limits make the tie probability vanish, and both error probabilities tend to $\Phi(-\sqrt{\ell/3})$. The full-state comparison (184.14) transfers this optimal equal-prior limit to $(\rho^{\otimes N},Y^{\otimes N})$. Two-way simulation transfers the same limit to the recomputed compressed pair. $\square$
+
+The family proves loss-scale testing separation with collapsing $Q$ and an actual nonreducing cut. It is not a strict-excess seed: indeed $e=2z+o(z)$ and $e^2/\Delta\to4/3$. Theorem 184.1 remains conditional on a genuine above-six input and on the stated tail budget. No uniform weighted spectral-tail theorem for the entire strict-excess class, existence of above-six seeds, or unconditional resolution of $C(2)=6$ follows. The present Jordan condition supplies an additional weighted case beyond §183; it does not remove the noncommuting obstruction of §9 without that condition or its explicit negative-part defect. These are ordinary analytic proofs, without a claim of Lean or official formal acceptance.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,146 @@
+**Theorem 184.2 (Two-way binary product simulation and an exact physical Bayes limit).** In the notation of Theorem 184.1, define
+$$
+c_J=\max\left\{2u,\ 2a_{\rm out}+2a_{\rm in}+\frac\kappa2\sqrt v\right\},
+\qquad \varepsilon_N=\min\{2,2\sqrt{Nc_J}\}. \tag{184.8}
+$$
+There are channels in both directions between the binary experiments $(\rho^{\otimes N},Y^{\otimes N})$ and $(\rho_J^{\otimes N},Y_J^{\otimes N})$ such that, for either hypothesis, the output differs from its target by unhalved trace norm at most $\varepsilon_N$. The channels are common to the two hypotheses and can be chosen as tensor powers of one-copy channels. Thus every actual collective binary POVM can be transported in either direction with each outcome probability changed by at most $\varepsilon_N/2$. In particular, along any sequence with bounded $N\Delta$ and $c_J=o(\Delta)$, these experiments have vanishing two-way simulation error. This assertion concerns $(\rho,Y)$; it does not assert weighted simulation of the separate hypothesis $\sigma$.
+
+There is a supported physical family with $R=\mathbb C^2$, $E=\mathbb C^3$, a nonreducing environment cut and collapsing retained reference eigenvalue for which this regime is nontrivial. For $0<t<1/4$, set
+$$
+J=|0\rangle\langle0|+|1\rangle\langle1|,\qquad
+z=t\sqrt{\log(1/t)},\qquad b=(1-t^4)/2,
+$$
+$$
+S=\operatorname{diag}(b,b,t^4)
++t^3(|0\rangle\langle2|+|2\rangle\langle0|),\qquad
+T=\operatorname{diag}(t/2,t/2,1-t),
+$$
+$$
+\rho_0=\operatorname{diag}(1/2+z,1/2-z,0),\qquad
+\rho_1=|0\rangle\langle0|,
+$$
+$$
+\sigma=t|0\rangle\langle0|_R\otimes S
+ +(1-t)|1\rangle\langle1|_R\otimes T,
+\qquad
+\rho=(1-t^2)|0\rangle\langle0|_R\otimes\rho_0
+ +t^2|1\rangle\langle1|_R\otimes\rho_1. \tag{184.9}
+$$
+For this family $K\ge0$ and
+$$
+\Delta\sim3t^2\log(1/t),\qquad
+c_J=4\big((1-t^2)t^4+t^2(1-t)\big)=o(\Delta),
+\qquad \|A\|_\infty v\longrightarrow\infty. \tag{184.10}
+$$
+If integers $N=N(t)$ satisfy $N\Delta\to\ell\in(0,\infty)$, the optimal equal-prior Bayes errors of both actual binary experiments converge to
+$$
+\Phi\big(-\sqrt{\ell/3}\big), \tag{184.11}
+$$
+where $\Phi$ is the standard normal distribution function. Thus the weighted bound yields actual collective-testing transfer at bounded positive total true loss, whereas the norm-weighted tail bound is vacuous on the same family.
+
+*Proof of two-way simulation.* Embed the original space and $R\otimes E_J$ into the common space $\mathcal H=(R\otimes E)\oplus(R\otimes\mathbb C f)$, identifying their heads. Their embedded source densities have normalized amplitudes
+$$
+U=\begin{pmatrix}\sqrt\rho&0\\0&0\end{pmatrix},\qquad
+U_J=\begin{pmatrix}\Pi\sqrt\rho&0\\0&\sqrt{\rho_T}\end{pmatrix},
+\qquad \rho_T=\operatorname{Tr}_E(\Pi^\perp\rho\Pi^\perp),
+$$
+with squared Hilbert–Schmidt distance $2u$. Their embedded return densities have amplitudes given by $L$ and $L_H$ in the original summand and an additional orthogonal flag amplitude $\sqrt{\sigma_T}\sqrt A$ for the compressed return, where $\sigma_T=\operatorname{Tr}_E(\Pi^\perp\sigma\Pi^\perp)$. Its squared norm is $\operatorname{Tr}A\sigma_T=a_{\rm in}$. Both full amplitudes are normalized, and (184.7) bounds their squared distance by $b_J+a_{\rm in}$.
+
+For any two normalized amplitudes with squared distance $d^2$, root fidelity is at least $1-d^2/2$. Fidelity multiplicativity and the pure-state trace-distance bound therefore give product trace distance at most $\min\{2,2\sqrt{Nd^2}\}$: when $Nd^2<1$, use $1-F^2\le d^2$ and $1-(F^2)^N\le N(1-F^2)$; otherwise the trivial bound is enough. This proves the common-embedding estimate with (184.8).
+
+Each isometric embedding has a CPTP retraction, obtained by projecting onto its range and replacing the orthogonal complement by any fixed density. Composing the other embedding with this retraction gives a hypothesis-independent channel in each direction. Contractivity transfers the common-space bound to their outputs, and tensor powers give the claimed product channels, as in §9.3. Pullback of a collective POVM by their adjoints gives physical measurements. The factor $1/2$ for outcome probabilities follows because the differences have trace zero. In particular, if $R_N^*$ and $R_{N,J}^*$ denote optimal equal-prior Bayes errors, then
+$$
+|R_N^*-R_{N,J}^*|\le\varepsilon_N/2.
+$$
+
+*Verification of the physical family and the entropy constant.* On the stated interval, $z<1/2$ and $bt^4>t^6$, so $S,T$ are faithful densities and (184.9) consists of physical supported densities. Their actual marginals and ordinary return are
+$$
+P=\operatorname{diag}(1-t^2,t^2),\quad
+Q=\operatorname{diag}(t,1-t),\quad
+A=\operatorname{diag}\left(\frac{1-t^2}{t},\frac{t^2}{1-t}\right),
+$$
+$$
+Y=(1-t^2)|0\rangle\langle0|_R\otimes S
++t^2|1\rangle\langle1|_R\otimes T.
+$$
+Here $M$ commutes with $\sqrt\sigma$, whence $K=2M\sqrt\sigma\ge0$, although $\Pi$ does not commute with $\sigma$ because of its $t^3$ off-diagonal block. Direct computation gives
+$$
+u=0,\qquad a_{\rm in}=a_{\rm out}=h_t:=(1-t^2)t^4+t^2(1-t),\qquad
+v=t^5+(1-t)^2.
+$$
+Thus $c_J=4h_t=O(t^2)$ and $\|A\|_\infty v\sim1/t$. No second, weaker fixture is needed for separation.
+
+Blockwise relative entropy cancels the retained classical term exactly:
+$$
+\Delta=(1-t^2)D(\rho_0\Vert S)+t^2\log(2/t). \tag{184.12}
+$$
+To verify its leading constant, write $g=b-t^4$, which is bounded below by a positive constant, and
+$$
+\delta_t=\frac{2t^6}{\sqrt{g^2+4t^6}+g}=O(t^6).
+$$
+The two eigenvalues of the $0,2$ block of $S$ are exactly
+$$
+\lambda_+=b+\delta_t,\qquad \lambda_-=t^4-\delta_t.
+$$
+The squared overlap of $|0\rangle$ with the lower eigenvector is
+$$
+w_t=\frac{\delta_t}{g+2\delta_t}=O(t^6).
+$$
+Consequently
+$$
+\langle0|\log S|0\rangle
+=(1-w_t)\log(b+\delta_t)+w_t\log(t^4-\delta_t)
+=\log b+O(t^6\log(1/t)),
+$$
+while $\langle1|\log S|1\rangle=\log b$. It follows, with $p=1/2+z$, that
+$$
+\begin{aligned}
+D(\rho_0\Vert S)
+&=D(\operatorname{Ber}(p)\Vert\operatorname{Ber}(1/2))
+ -\log(1-t^4)+O(t^6\log(1/t))\\
+&=2z^2+O(z^4)+O(t^4)+O(t^6\log(1/t)).
+\end{aligned}
+$$
+The first term of (184.12) contributes $2t^2\log(1/t)$ and the second contributes $t^2\log(1/t)$, proving the coefficient $3$ in (184.10). In particular,
+$$
+Nt^2\to0,\qquad Nz^2\to\ell/3,\qquad Nc_J\to0,
+\qquad N\|A\|_\infty v\to\infty. \tag{184.13}
+$$
+
+*Verification of the testing and estimator constants.* Let $\bar\rho$ and $\bar Y$ be the densities supported entirely on $R=0$ and the two head coordinates, with respective Bernoulli laws $\operatorname{Ber}(1/2+z)$ and $\operatorname{Ber}(1/2)$. Their one-copy errors satisfy the explicit bounds
+$$
+\|\rho-\bar\rho\|_1=2t^2,\qquad
+\|Y-\bar Y\|_1\le2t^2+2t^3+2t^4. \tag{184.14}
+$$
+For the second inequality, $\|S-\operatorname{diag}(1/2,1/2,0)\|_1\le2t^3+2t^4$ by separating the off-diagonal and diagonal parts. Telescoping tensor products and (184.13) show that both $N$-copy errors are $o(1)$. These estimates compare the full quantum densities, so they justify the limiting optimal collective risk, not only the risk of a selected classical measurement.
+
+For completeness, take the Bernoulli outcome labelled zero as a success and let $K_N$ count successes. The exact natural log likelihood of the alternative $\operatorname{Ber}(1/2+z)$ against the null $\operatorname{Ber}(1/2)$ is
+$$
+L_N=K_N\log(1+2z)+(N-K_N)\log(1-2z).
+$$
+The equal-prior likelihood-ratio estimator selects the alternative when $K_N>N\theta_z$, with arbitrary randomization at equality, where
+$$
+\theta_z=\frac{-\log(1-2z)}{\log((1+2z)/(1-2z))}
+=\frac12+\frac z2+\frac{z^3}{3}+O(z^5). \tag{184.15}
+$$
+Under the null and alternative respectively, the one-copy means and variances of the log likelihood are
+$$
+\mu_0=\tfrac12\log(1-4z^2)=-2z^2+O(z^4),\qquad
+\mu_1=2z^2+O(z^4),
+$$
+$$
+s_0^2=\tfrac14\left[\log\frac{1+2z}{1-2z}\right]^2
+=4z^2+O(z^4),\qquad
+s_1^2=(\tfrac14-z^2)\left[\log\frac{1+2z}{1-2z}\right]^2
+=4z^2+O(z^4).
+$$
+The centered one-copy values are $O(z)$, whereas $Ns_i^2\to4\ell/3>0$, so the triangular-array Lindeberg condition holds. Therefore
+$$
+L_N\ \Longrightarrow\
+\mathcal N(-2\ell/3,4\ell/3)\quad\hbox{under the null},\qquad
+\mathcal N(2\ell/3,4\ell/3)\quad\hbox{under the alternative}.
+$$
+Equivalently, under the null the threshold in (184.15) has standardized limit $\sqrt N z\to\sqrt{\ell/3}$; under the alternative it has limit $-\sqrt{\ell/3}$. The continuous Gaussian limits make the tie probability vanish, and both error probabilities tend to $\Phi(-\sqrt{\ell/3})$. The full-state comparison (184.14) transfers this optimal equal-prior limit to $(\rho^{\otimes N},Y^{\otimes N})$. Two-way simulation transfers the same limit to the recomputed compressed pair. $\square$
+
+The family proves loss-scale testing separation with collapsing $Q$ and an actual nonreducing cut. It is not a strict-excess seed: indeed $e=2z+o(z)$ and $e^2/\Delta\to4/3$. Theorem 184.1 remains conditional on a genuine above-six input and on the stated tail budget. No uniform weighted spectral-tail theorem for the entire strict-excess class, existence of above-six seeds, or unconditional resolution of $C(2)=6$ follows. The present Jordan condition supplies an additional weighted case beyond §183; it does not remove the noncommuting obstruction of §9 without that condition or its explicit negative-part defect. These are ordinary analytic proofs, without a claim of Lean or official formal acceptance.
+
