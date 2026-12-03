@@ -1,0 +1,4 @@
+## 35. Separation under unknown record loadings
+
+Use the same physical Robin pair, noise and reset conditions as in §34. Fix a deterministic tuple of drives and denote the resulting current difference by $h=(h_1,\ldots,h_N)$. The nuisance now consists of sums of at most $r$ products of a record vector and an arbitrary deterministic $L^2$ time function. Its parameters are fixed before noise and may differ under the two labels. Let $H$ be the matrix of the gap rows in an orthonormal basis for their joint time span.
+

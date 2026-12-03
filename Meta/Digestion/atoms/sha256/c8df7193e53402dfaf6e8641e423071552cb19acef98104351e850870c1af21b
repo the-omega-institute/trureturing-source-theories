@@ -1,0 +1,14 @@
+**Theorem 35.1 (Rank criterion and small-noise minimax exponent).** Put $d=\operatorname{rank}H$ and $\delta=(\sum_{j>2r}s_j(H)^2)^{1/2}$. The two sets of possible physical means intersect exactly if $d\le2r$. In that case the minimax error for this deterministic design is $1/2$. Otherwise, with $R^*(\sigma)$ its minimax error at variance rate $\sigma^2$,
+$$
+\Phi\!\left(-\frac{\delta}{2\sigma}\right)
+\le R^*(\sigma)
+\le \Pr\!\left(\chi_{Nd}\ge\frac{\delta}{2\sigma}\right),
+\qquad
+-\sigma^2\log R^*(\sigma)\longrightarrow\frac{\delta^2}{8}.
+$$
+For any fixed positive budget per reset there are $2r+1$ admissible zero-net pulse drives whose actual gap rows have full rank.
+
+Subtract the average physical integrated current and project each record onto the gap time span. The mean matrices under the two labels have the form $\pm H/2+U$ with $\operatorname{rank}U\le r$, and the noise entries are independent centered normals of variance $\sigma^2$. Every such matrix nuisance has an admissible representation in the basis time functions. Differences of two rank-at-most-$r$ matrices are exactly the matrices of rank at most $2r$, by splitting a singular-value decomposition. Thus the mean-set distance is $\delta$ by the Eckart–Young theorem. The same distance holds for the full currents since projection is a contraction and an attaining pair uses only the finite time span. A closest fixed pair gives the lower bound. Choosing the nearer closed mean set makes no error whenever the noise norm is smaller than $\delta/2$, giving the upper bound. The fixed-dimensional normal and chi tails have the same small-noise exponent. At $\delta=0$ the fixed coincident pair and a fair guess give equality.
+
+Choose distinct positive pulse starts before $T/2$ and common width $b$ at most the budget and less than $T/8$. Put the negative mass $-b$ in a final unit pulse on $[T-b,T]$. Before its start each gap row is zero, and it is strictly positive immediately after its start by the physical impulse estimate of §30. Restriction in order to intervals between consecutive starts proves independence of the rows. This constructs a deterministic experiment that separates unknown loadings without amplitude bounds on the nuisance.
+

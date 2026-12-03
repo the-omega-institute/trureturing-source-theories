@@ -2484,3 +2484,51 @@ For the second statement, write a fixed signed gap as $s h_B$ and let the known 
 The lower-bound experiment uses the fixed-label nuisance conventions and Brownian reset observations of §31. These results use the physical envelopes of §30 and the uniform boundary layer of §32.
 
 ## 追加锚（本行以下为增补区）
+
+## 35. Separation under unknown record loadings
+
+Use the same physical Robin pair, noise and reset conditions as in §34. Fix a deterministic tuple of drives and denote the resulting current difference by $h=(h_1,\ldots,h_N)$. The nuisance now consists of sums of at most $r$ products of a record vector and an arbitrary deterministic $L^2$ time function. Its parameters are fixed before noise and may differ under the two labels. Let $H$ be the matrix of the gap rows in an orthonormal basis for their joint time span.
+
+**Theorem 35.1 (Rank criterion and small-noise minimax exponent).** Put $d=\operatorname{rank}H$ and $\delta=(\sum_{j>2r}s_j(H)^2)^{1/2}$. The two sets of possible physical means intersect exactly if $d\le2r$. In that case the minimax error for this deterministic design is $1/2$. Otherwise, with $R^*(\sigma)$ its minimax error at variance rate $\sigma^2$,
+$$
+\Phi\!\left(-\frac{\delta}{2\sigma}\right)
+\le R^*(\sigma)
+\le \Pr\!\left(\chi_{Nd}\ge\frac{\delta}{2\sigma}\right),
+\qquad
+-\sigma^2\log R^*(\sigma)\longrightarrow\frac{\delta^2}{8}.
+$$
+For any fixed positive budget per reset there are $2r+1$ admissible zero-net pulse drives whose actual gap rows have full rank.
+
+Subtract the average physical integrated current and project each record onto the gap time span. The mean matrices under the two labels have the form $\pm H/2+U$ with $\operatorname{rank}U\le r$, and the noise entries are independent centered normals of variance $\sigma^2$. Every such matrix nuisance has an admissible representation in the basis time functions. Differences of two rank-at-most-$r$ matrices are exactly the matrices of rank at most $2r$, by splitting a singular-value decomposition. Thus the mean-set distance is $\delta$ by the Eckart–Young theorem. The same distance holds for the full currents since projection is a contraction and an attaining pair uses only the finite time span. A closest fixed pair gives the lower bound. Choosing the nearer closed mean set makes no error whenever the noise norm is smaller than $\delta/2$, giving the upper bound. The fixed-dimensional normal and chi tails have the same small-noise exponent. At $\delta=0$ the fixed coincident pair and a fair guess give equality.
+
+Choose distinct positive pulse starts before $T/2$ and common width $b$ at most the budget and less than $T/8$. Put the negative mass $-b$ in a final unit pulse on $[T-b,T]$. Before its start each gap row is zero, and it is strictly positive immediately after its start by the physical impulse estimate of §30. Restriction in order to intervals between consecutive starts proves independence of the rows. This constructs a deterministic experiment that separates unknown loadings without amplitude bounds on the nuisance.
+
+**Theorem 35.2 (Sharp scale for the third gap singular value).** Write the physical step gap of §30 as $d(t)=C t^{-1/2}e^{-A/t}(1+O(e^{-c/t}))$ after orienting its sign. For three fixed distinct $a_i\ge0$, take pulse starts $a_iT^2/A$ and width $T/8$, with common negative balancing pulse on $[7T/8,T]$. Put $w_i=e^{-a_i}$ and let $P_w$ project off $w$ and $aw$ in record space. Then
+$$
+s_3(H)\sim \frac{C}{\sqrt2}\|P_w(a^2w)\|(T/A)^{5/2}e^{-A/T}.
+$$
+Every three-row tuple of deterministic physical drives with $|V_i|\le1$ has $s_3(H)=O((T/A)^{5/2}e^{-A/T})$ uniformly. The displayed pulses attain the optimal order for the budget $T/8$.
+
+Set $\epsilon=T/A$, $x=A(T-t)/T^2$ and $S_T=C\sqrt{T/A}e^{-A/T}$. In the isometric $L^2$ coordinate $x$, divide all row functions by $S_T$. The balancing pulse, the shifted trailing edge and the higher paths in §30 are exponentially smaller. Define $F_\epsilon(u)=(1-\epsilon u)^{-1/2}\exp[-u/(1-\epsilon u)]$ for $u<1/\epsilon$ and zero past that point. The three leading rows are $F_\epsilon(x+a_i)$. With $f(x)=F_\epsilon(x)$ and $w_{\epsilon,i}=F_\epsilon(a_i)$ their expansion is
+$$
+w_{\epsilon,i}f(x)\big[1-2\epsilon a_i x+\epsilon^2(2a_i^2x^2+a_i x/2-3a_i x^2-3a_i^2x)\big]+O_{L^2}(\epsilon^3).
+$$
+Expand on $x\le\epsilon^{-1/4}$ with denominators bounded away from zero. The Taylor error is bounded by $\epsilon^3$ times a fixed polynomial times $e^{-x/2}$. On the complementary interval the factors $(1-\epsilon u)^{-1/2}$ are absorbed by the stronger exponential in $F_\epsilon$, giving an exponentially small $L^2$ tail.
+
+Use orthonormal bases starting with $w_\epsilon,aw_\epsilon$ and $f,xf$ after Gram–Schmidt. The leading block has two singular values of orders $1$ and $\epsilon$, respectively. The block between the complements has its leading coefficient solely from $2\epsilon^2a_i^2x^2w_{\epsilon,i}f(x)$. Each off-diagonal block joining that complement to the first two coordinates is $O(\epsilon^2)$. Their elimination uses operators $I+O(\epsilon)$ and changes the last block by $O(\epsilon^3)$ since the inverse leading block is $O(\epsilon^{-1})$. Thus the third singular value divided by $S_T$ is asymptotic to $2\epsilon^2\|P_w(a^2w)\|$ times the norm of $x^2e^{-x}$ projected off $e^{-x},xe^{-x}$. The latter is $(x^2-2x+1/2)e^{-x}$ with squared norm $1/8$. The record projection is nonzero by the Vandermonde determinant.
+
+For the uniform upper bound, the leading impulse kernel in the same coordinates is
+$$
+(1-\epsilon z)^{-5/2}\big[1-\epsilon(1-\epsilon z)/2\big]
+  \exp[-z/(1-\epsilon z)],\qquad z=x+y,quad y=Au/T^2 ,
+$$
+with zero extension after $1/\epsilon$. Its linear expansion is $e^{-x-y}[1+\epsilon(-1/2+(5/2)(x+y)-(x+y)^2)]$. Taylor and tail bounds as above make the kernel error after convolution $O(\epsilon^2)$ in $L^2_x$ uniformly for bounded inputs. For the scaled input $v_i(y)=V_i(T^2 y/A)$ put $m_{j,i}=\int y^j e^{-y}v_i(y)\,dy$. Replacing each row by
+$$
+[m_{0,i}+\epsilon((5/2)m_{1,i}-m_{2,i})]e^{-x}[1+\epsilon(-1/2+(5/2)x-x^2)]
+       -2\epsilon m_{1,i}xe^{-x}
+$$
+has only $O(\epsilon^2)$ error. Those rows span at most two dimensions. The rank-two approximation bound gives the result after rescaling by $S_T$.
+
+For one unknown loading the separation parameter in Theorem 35.1 is precisely the third singular value. Consequently the optimal order of its squared value for three deterministic resets with budget $T/8$ is $T^5e^{-2A/T}$. The small-noise exponent is for a fixed design with unknown rank-constrained drift. Optimizing causal policies under unknown loadings remains a distinct problem.
+
+## 追加锚（本行以下为增补区）
