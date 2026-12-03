@@ -1,0 +1,38 @@
+**Theorem 47.1 (Exceptional histories lie on countably many analytic curves).** Fix the prefix specifications (44.2) on $J_0$. More generally fix any actual two-heat/one-frequency design on a fixed physical node interval for which $f''$ and $k''$ are nowhere zero and $(k''/f'')'$ has exactly one simple zero. For every such fixed design there is a Borel null envelope of a countable union of one-dimensional analytic images in three-dimensional numerical history space with this property: outside it, every genuinely fresh admissible fourth action has joint intrinsic rank two with DC almost everywhere on each nonempty connected history component. The exceptional set is uniform over the fourth-action parameters for that fixed design.
+
+*Proof.* The zero-count argument of Theorem 45.1 applies to this hypothesis. Write the interpolant as
+
+$$
+I_k(z)=\gamma(x)+\alpha(x)z+\beta(x)f(z),\qquad
+\mathcal C(x)=(\gamma,\alpha,\beta).
+$$
+
+With $E_{ij}=(1,x_i,f(x_i))_j$, differentiation gives $d\mathcal C=E^{-1}\operatorname{diag}(H'(x_i))$. At most one diagonal entry vanishes. At such an index $i$, $H''(x_i)\ne0$, since a triple zero there and the other two interpolation zeros would contradict the four-zero bound. Here $e_i$ is in $\ker d\mathcal C$ and tangent to the history by (45.2); $d(H'(x_i))[e_i]=H''(x_i)\ne0$. Hence the singular locus has no relative interior in a history surface. Every open history patch meets a chart where $\mathcal C$ is an analytic local diffeomorphism. In that chart the history $(m,b,h)=(M_x,M_f,M_k)$ is the plane
+
+$$
+\gamma=h-m\alpha-b\beta.                                 \tag{47.1}
+$$
+
+For a permitted analytic one-parameter family $g_t$ of fresh reweighted observation rows put $r(z)=(z+A)/z$. Let $D(t,x)$ be the value/first-derivative determinant of the six functions $1,z,f,k,g_t,r$ at the three nodes. The unrestricted six-variable weight/node Jacobian is $\prod_i b_i$ times this determinant. The four prefix rows have rank four, so $D\ne0$ is exactly intrinsic rank two of the last observation and DC on the fixed mass/history fiber.
+
+The actual fourth-order families are a new heat value at any finite $t>0$ distinct from the old ages, a value at any different positive frequency shift, or the next first derivative at the already sampled shift $A$, after triangular prefix conversion. These are jointly analytic on their genuine domains. More generally each fixed integer derivative-order family is analytic when its preceding orders have actually been acquired; integer orders give only countably many families. No unacquired prefix is silently granted. Repeats are handled separately below.
+
+For every frozen fresh parameter the six rows are independent. Dividing by $z+A$ reduces this to $1,(z+A)^{-1}$, the two old heat rows, the fresh heat or rational row, and $1/z$; Lemma 35.2 removes rational principal parts and then separates distinct ages by their entire Taylor-coefficient asymptotics. Analytic independence implies a nonidentically-zero six-function Wronskian: choose linear combinations with distinct initial Taylor orders and use the falling-factorial Vandermonde. The confluent limit at three nearby distinct double nodes then gives $D(t,\cdot)\not\equiv0$ on the connected ordered-node domain, hence on every open coefficient chart. Write its analytic transform as $\Delta(t,\gamma,\alpha,\beta)$.
+
+Suppose $D$ vanishes on an open piece of a history surface for some parameter. In a small product box choose three noncollinear rational pairs $(\alpha_i,\beta_i)$ within the plane patch's open projection, such that each vertical function $\Delta(t,\cdot,\alpha_i,\beta_i)$ is not identically zero. Such pairs form an open dense set: failure on an open pair set would force $\Delta(t,\cdot)\equiv0$ in a three-dimensional box. At the intersection heights $\gamma_i=h-m\alpha_i-b\beta_i$ let their finite positive zero multiplicities be $k_i$. Fix these three multiplicities. The equations
+
+$$
+\partial_\gamma^{k_i-1}\Delta(t,\gamma_i,\alpha_i,\beta_i)=0
+\qquad(i=1,2,3)
+$$
+
+have nonzero diagonal Jacobian in the three heights. On that multiplicity stratum the analytic implicit function theorem gives locally $\gamma_i=G_i(t)$. Noncollinearity recovers $(m,b,h)$ linearly from the three heights, so exceptional histories locally lie on one analytic curve. There are countably many position charts, rational triples, multiplicity triples and graph neighborhoods, by second countability. Taking their union and then the countable union over genuine action families proves the asserted incidence bound. Compact exhaustion of the analytic images supplies a Borel null envelope. This is a uniform argument over the last action, not an uncountable union of fixed-action null sets.
+
+Outside that envelope no action determinant vanishes on an open history patch. Its analytic zero set is intrinsically null on each connected surface, also after restriction to any open physical subchart. The passage to calibrated replies preserves dimension: with $C=(m+A)^{-1}$,
+
+$$
+(m,b,h)\longmapsto(C,Cb,Ch),\qquad \det D\Phi=-C^4\ne0,      \tag{47.2}
+$$
+
+followed by known invertible physical calibrations and a possible permutation. $\square$
+

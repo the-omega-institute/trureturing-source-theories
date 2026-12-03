@@ -1,0 +1,19 @@
+**APPROVE**, within the stated scope of fixed first-three action specifications. I found no counterexample or substantive gap in the [audited theorem](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-half-lead-q3-four-orders-20261203/finite-shift/mixed-curvature-fixed-prefix-adaptive-fourth.txt).
+
+- **Interpolant rank and transversality:** With \(E_{ij}=(1,x_i,f(x_i))_j\),
+  \[
+  dC=E^{-1}\operatorname{diag}(H'(x_i)).
+  \]
+  The multiplicity bound permits at most one vanishing \(H'(x_i)\), so \(dC\) has rank three or two. At a singular point, \(H''(x_i)\ne0\), and \(e_i\) is tangent to the history surface with \(d(H'(x_i))[e_i]=H''(x_i)\ne0\). Thus the singular locus meets that surface locally in a curve and cannot contain an open history patch.
+
+- **Nonzero analytic determinant:** The six-variable weight/node Jacobian has determinant \((w_1w_2w_3)D\); the four prefix rows have rank four. Hence \(D\ne0\) is exactly the required intrinsic rank-two condition. Dividing the scalar rows by \(x+A\) reduces independence to the actual heat kernels, rational observation rows, and \(1/x\), as in [two-heat-prefix-chebyshev.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-half-lead-q3-four-orders-20261203/two-heat-prefix-chebyshev.txt). Principal parts separate the rational rows; the heat Taylor-coefficient asymptotics separate distinct ages. Analytic independence and the confluent Vandermonde limit therefore establish \(D(t,\cdot)\not\equiv0\) for every fresh \(t\).
+
+- **Rational anchors:** The good vertical slices form an open dense set in the projected product box. Intersecting this with the open projection of the defective plane patch allows three noncollinear rational anchors. Vertical analyticity makes the zero multiplicity at each intersection finite and positive.
+
+- **Multiplicity strata and countability:** This step is valid because the proof explicitly fixes the three multiplicities. On that stratum, the equations \(\partial_\gamma^{k_i-1}\Delta=0\) have an invertible diagonal Jacobian in the three anchor heights. Their solutions lie locally on analytic graphs over \(t\). Noncollinearity then recovers \((m,b,h)\) linearly. Second countability supplies countably many neighborhoods per stratum, yielding a countable union of analytic curves containing all exceptional histories. These images are null and have Borel null envelopes by compact exhaustion. This establishes the required uniformity over \(t\).
+
+- **Conditional coarea and Borel action:** The fixed prefix is a submersion, so every absolutely continuous chart prior gives a history density and almost-everywhere conditional fiber densities. Outside the single exceptional set, every frozen fresh action gives an absolutely continuous joint law of fourth reply and DC. Conditioning additionally on the independent seed freezes any Borel action choice; measurable estimator graphs have planar measure zero. Repeats also fail because DC already has an absolutely continuous marginal, obtained using any fixed fresh hypothetical action.
+
+I reran the exact rational physical certificate: **PASS, exit 0**. It confirms nonzero curvature and the unique simple Wronskian zero in \((0.0999981,0.0999982)\), with the stated positive physical realization.
+
+The conclusion remains restricted to fixed prefix specifications. No builds, publication, file changes, or temporary artifacts were made.

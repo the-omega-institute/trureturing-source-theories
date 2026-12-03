@@ -1,0 +1,35 @@
+**Theorem 43.2 (Every finite pair in the common-curvature cones).** Fix $0<a<b$, $J=(0,\Lambda)$, $\Lambda<D/4$, and $f_t(x)=(x+A)\phi_t(x)$. Set $R_t=Q_t'/Q_t''$, $T_t=Q_t'''/Q_t''$, evaluated at $2D-x$, and $L=A+x$. Then $R_a>R_b$, $T_a<T_b$, and
+
+$$
+\left(\frac{f_b''}{f_a''}\right)'<0
+\quad\text{if }L>2R_a\text{ or }L<2R_b.                    \tag{43.1}
+$$
+
+In particular this holds throughout $J$ whenever
+
+$$
+A\ge A_{\rm cvx}:=2R_a(2D),
+\qquad\text{or}\qquad
+0<A\le A_{\rm low}:=2R_b(2D-\Lambda)-\Lambda
+\quad(A_{\rm low}>0).                                    \tag{43.2}
+$$
+
+These are exactly the everywhere common-convexity and common-concavity ranges, respectively. Endpoint equality is valid on open $J$. There is no intermediate failure window within either common-curvature cone.
+
+*Proof.* Remove one coordinate $\lambda$ from a product and write $Q=H+\lambda B$. Lemma 43.1 gives
+
+$$
+\partial_\lambda R=\frac{2(c_0c_2-c_1^2)}{(Q'')^2}<0,
+\qquad \partial_\lambda T=\frac{12(c_2^2-c_1c_3)}{(Q'')^2}>0,
+\qquad RT<\frac32.
+$$
+
+For $C=A+2D$, $U=(C-w)H$, $V=(C-w)B$, one has $V=wU+C-w$ modulo the displayed affine term, and
+
+$$
+U''V'''-U'''V''=3(U'')^2-2U'U'''
+=12[bL^2+(c_0c_3-c_1c_2)L+a]>0.
+$$
+
+Since $x=2D-w$, $\partial_\lambda(f'''/f'')<0$ wherever $f''\ne0$. In either stated cone, $L-2R$ keeps one nonzero sign along every coordinatewise interpolation between the age lists. The first coordinate increase is strict; all subsequent increases preserve that strict loss. Normal convergence dominated by the larger exponential list passes it to the infinite product. Thus $f_b'''/f_b''<f_a'''/f_a''$, and their same-sign curvatures imply (43.1). Finally $h_t(x)=2R_t(2D-x)-x$ has $h_t'=2R_tT_t-3<0$. Its endpoint extrema give precisely (43.2). $\square$
+

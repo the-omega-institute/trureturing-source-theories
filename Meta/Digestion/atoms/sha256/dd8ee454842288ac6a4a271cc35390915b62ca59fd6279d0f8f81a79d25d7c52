@@ -1,0 +1,38 @@
+**Lemma 43.1 (Strict translated divided-product inequality).** Let $B(w)=\prod_n(1+\beta_nw)$ have infinitely many positive coordinates with an exponential tail. For $H=(B-1)/w$, $w\ge0$, and $c_j=H^{(j)}(w)/j!$, put $a=c_1^2-c_0c_2$, $b=c_2^2-c_1c_3$. Then
+
+$$
+a>0,\qquad b>0,\qquad
+4ab-(c_1c_2-c_0c_3)^2>0,
+$$
+
+and $bL^2+(c_0c_3-c_1c_2)L+a>0$ for every real $L$.
+
+*Proof.* The classical Pólya–Schur multiplier theorem applies to $\gamma_k=1/k!$: its Jensen polynomials are $L_n(-z)$, whose zeros are negative by Laguerre orthogonality. The exponential Borel transform of a finite product has negative real zeros; its derivative is the Borel transform of the divided product. Translation before the Borel transform needs a further argument. For a polynomial $H$ set
+
+$$
+F_w(z)=\sum_{k\ge0}\frac{H^{(k)}(w)}{(k!)^2}z^k,
+\qquad \partial_wF_w=zF_{w,zz}+F_{w,z}.
+$$
+
+For simple zeros $-y_i<0$, the root equations are $y_i'=1+2y_iS_i$, $S_i=\sum_{j\ne i}(y_i-y_j)^{-1}$. Direct differentiation gives
+
+$$
+\frac d{dw}\log\prod_{i<j}(y_i-y_j)^2=4\sum_i y_iS_i^2\ge0,
+\qquad \frac d{dw}\sum_i y_i=n^2.
+$$
+
+Thus no collision occurs, roots remain bounded on finite intervals, and no first contact with zero occurs because its velocity would be $1$. Approximation handles repeated roots. For the infinite product, finite transforms converge locally uniformly, dominated by $H(w+|z|)$. Exponential tails give logarithmic maximum growth $O(\log^2(2+|z|))$. The limit is an entire function of order zero with positive coefficients in every degree. Hurwitz and Hadamard factorization give
+
+$$
+F_w(z)=c_0\prod_i(1+\alpha_i z),\qquad
+\alpha_i>0,\quad\sum_i\alpha_i<\infty,
+$$
+
+with infinitely many factors. Put $p_j=\sum_i\alpha_i^j$. Differentiation at zero yields $c_1/c_0=p_1$, $c_2/c_0=p_1^2-p_2$, $c_3/c_0=p_1^3-3p_1p_2+2p_3$. Hence $a/c_0^2=p_2>0$ and
+
+$$
+\frac{4ab-(c_1c_2-c_0c_3)^2}{c_0^4}=4(p_2^3-p_3^2)>0.
+$$
+
+Strictness follows from at least two positive factors. It also forces $b>0$ and a negative quadratic discriminant, proving the assertion without losing strictness in the infinite limit. The full translation and factorization argument is in the [finite-shift proof](../next-metric-half-lead-q3-four-orders-20261203/finite-shift/proof.txt). $\square$
+

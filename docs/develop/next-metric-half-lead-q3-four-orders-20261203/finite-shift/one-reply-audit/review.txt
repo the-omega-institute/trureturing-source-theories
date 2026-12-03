@@ -1,0 +1,22 @@
+**APPROVE.** The [adaptive-prefix argument](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-metric-half-lead-q3-four-orders-20261203/finite-shift/one-reply-adaptive-prefix.txt) correctly applies the stronger incidence result.
+
+- **Incidence bound:** I checked the interpolant-map transversality, nontrivial analytic determinant, and rational-anchor argument with fixed multiplicity strata. They give a countable union of analytic curves covering exceptional histories, uniformly over the permitted fourth actions, for each frozen prefix design.
+
+- **Conditioning and dimension:** Fix the independent seed and first reply \(u\). Both remaining settings then become fixed. If \(Y=(Y_1,Y_2,Y_3)\) is the frozen physical prefix, its rank-three differential gives
+  \[
+  \operatorname{rank}d(Y_2,Y_3)|_{\ker dY_1}=2.
+  \]
+  Coarea therefore gives a two-dimensional reply density conditional on \(Y_1=u\), followed by intrinsic densities on the two-dimensional final fibers. Every exceptional curve has zero area in **every** plane \(Y_1=u\), even when contained in that plane. No uniform exceptional set across prefix designs, or differentiation of the Borel policy, is needed.
+
+- **Physical coordinates:** With \(C=(m+A)^{-1}>0\), the moment-to-reply map is
+  \[
+  (m,b,h)\longmapsto(C,Cb,Ch),
+  \qquad \det D\Phi=-C^4\ne0,
+  \]
+  before the known invertible calibrations and permutation. Thus the curve dimension and rank claims transfer to actual numerical replies. On each good fiber, the frozen fresh fourth reply and DC have a joint density; every measurable estimator graph is null. Repeats fail because DC already has an absolutely continuous marginal there.
+
+- **Literal open parameter region:** The strict curvature bounds, opposite endpoint signs of \(N\), and certified \(N_x>57.8688\) on \([0.09,0.11]\) persist under small independent changes of \((a,b,A)\). Normal convergence supplies the required continuity. Since \(A=D(\cosh\sqrt{\tau s}-1)\) is a local diffeomorphism for \(s>0\), this is also an open region in literal positive ages and physical frequency \(s\). The relation \(b=2a\) is unnecessary.
+
+The admissible policy should be stated precisely: the seed fixes the first action; **both** remaining prefix settings are Borel functions solely of that seed and first reply. The completed prefix consists of two distinct positive heat ages and the frequency **value** \(F_A\), and lies in the admissible region almost surely. Retain the incidence theorem’s permitted fourth-action families and row-independence requirement. No continuity of the policy or uniform distance from the region’s boundary is required. Updating the third setting after the second reply remains outside this proof.
+
+Exact rational replay: **PASS, exit 0**. No builds, publication, file changes, or temporary artifacts.

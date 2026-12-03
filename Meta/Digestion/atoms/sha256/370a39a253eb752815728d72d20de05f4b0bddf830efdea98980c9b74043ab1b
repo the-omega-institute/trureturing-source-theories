@@ -1,0 +1,51 @@
+## 42. Finite-shift continuation in the positive three-atom half-lead experiment
+
+This batch continues §41 on the fixed $q=3$ family, with literal lead length $\ell=1/2$. It proves finite common-curvature ranges for every pair of positive heat ages, exhibits an actual mixed-curvature failure of the four-function Chebyshev criterion, and proves regular prefixes and conditional fourth-order exclusion on a neighborhood of that example. The final policy class allows both remaining prefix settings to depend on the first reply and an independent seed; the seed fixes the first input. The fully adaptive third-setting case remains open. All predecessor bytes and numbering are retained.
+
+Keep the fixed positive Householder graph, topology, diagonal vertex masses, physical current, $\tau,\kappa,D_0$ and positivity interval of §§8, 21 and 34. The same rank-one calculation as Proposition 35.1 applies to three visible atoms. Write $\mu=\sum_{i=1}^3w_i\delta_{x_i}$ for the transformed spectral probability law, with $0<x_1<x_2<x_3<\Lambda$, $w_i>0$ and $\sum_iw_i=1$. This spectral mass one is distinct from the fixed graph heat capacity
+
+$$
+D=D_0-\kappa\frac{\sum_{i\in B}m_i}{\sum_vm_v}>4\Lambda,
+\qquad C_*=\frac{\tau D_0\sum_vm_v}{2}.
+$$
+
+Put $\eta=\kappa/D$, $c_0=(1+\eta)^{-1}$, $z=\sqrt{\tau s}$ and $A=h(s)=D(\cosh z-1)$. The actual variable response block, the calibrated heat moments and the physical DC target are
+
+$$
+\begin{aligned}
+B_{1/2}(s)&=\frac{\tanh(z/2)}{\kappa z}
++c_0\frac{2\tanh(z/2)}z F_A,
+&F_A&=M_{(x+A)^{-1}}(\mu),\\
+H_t&=M_{\phi_t}(\mu),
+&\mathcal D_j&=\frac12\sum_{i\in B}\frac{j_i^2}{\kappa m_i}
++\Gamma c_0M_{1/x}(\mu),\qquad \mathcal E_j=C_*\mathcal D_j.
+\end{aligned}                                                    \tag{42.1}
+$$
+
+Here the physical heat block is its known common contribution plus $c_0H_t$, and all other matrix blocks are common. Thus these are invertible calibrations of measured replies, not additional measurements. Response/admittance Taylor inversion and $h'(s)>0$ convert each acquired frequency prefix triangularly, with nonzero diagonal, to $M_{(x+A)^{-k}}$. One finite positive heat age costs one; a frequency prefix costs its number of previously unseen orders. A frequency derivative without its required preceding orders is not a free fourth action.
+
+The exact kernels from Theorem 1.1 and (35.3) are
+
+$$
+\begin{aligned}
+\Phi_t(x)&=\frac{1+2\sum_{n\ge1}e^{-n^2\tau/(4t)}T_n(1-x/D)}{D\sqrt{\pi\tau t}},\\
+\phi_t(x)&=\frac{2D[\Phi_t(x)-\Phi_t(2D)]}{2D-x},
+&\mathcal L[\phi_t(x)](s)&=\frac{2\tanh(z/2)}{z(h(s)+x)}.
+\end{aligned}                                                    \tag{42.2}
+$$
+
+All ages below are arbitrary finite positive numbers unless a local design region is expressly specified. With $w=2D-x$ the theta product gives
+
+$$
+\phi_t(2D-w)=c_tQ_t(w),\quad c_t=2D\Phi_t(2D)>0,\quad
+Q_t(w)=\frac{P_t(w)-1}{w},\quad
+P_t(w)=\prod_{n\ge1}(1+\lambda_n(t)w),
+$$
+
+$$
+\lambda_n(t)=\frac1{D[\cosh((2n-1)\tau/(4t))-1]}
+=\frac{2q_t^{2n-1}}{D(1-q_t^{2n-1})^2},\qquad q_t=e^{-\tau/(4t)}.       \tag{42.3}
+$$
+
+These products and derivatives converge normally on compact sets. Their positive coordinate lists increase strictly with age. The product derivation and original three-atom physical reduction are retained in the [model companion](../next-metric-half-lead-q3-four-orders-20261203/proof.txt); the exact two-heat conditional boundary argument is in the [prefix companion](../next-metric-half-lead-q3-four-orders-20261203/two-heat-prefix-chebyshev.txt). Their other claims are not added to this batch merely by attaching the complete originals.
+
