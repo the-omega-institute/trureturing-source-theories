@@ -1,0 +1,22 @@
+**Theorem 9.1 (Polynomial cost away from the critical normal).** Given a closed $K$-endpoint rectangle $R\subseteq[0,1]^2$, $(u,v)\in\mathbb Q^2\setminus\{(0,0)\}$ with $2u+v\ne0$, and $\gamma\in K$, one can decide whether
+
+$$
+(x_n,y_n)\in R,\qquad ux_n+vy_n=\gamma
+$$
+
+for some $n\ge0$, and return the earliest such $n$, with a number of bit operations polynomial in the input length.
+
+*Proof.* Test $n=0$ separately. Clear denominators of the normal, scaling $\gamma$ at the same time, to make $u,v$ integers, and write the scaled target $a+b\theta$ with $a,b\in\mathbb Q$. Since $x_n=n\theta-\lfloor n\theta\rfloor$ and $y_n=S_n\theta-\lfloor S_n\theta\rfloor$, a hit requires $b\in\mathbb Z$ and
+
+$$
+2b=(2u+v)n+vD_n.                                                \tag{9.1}
+$$
+
+If $b$ is not integral reject positive horizons. Put $A=2u+v$. Since $|A|\ge1$, Lemma 8.1 bounds every candidate by
+
+$$
+n\le2|b|+|v|(2+2\log_2(n+1)).
+$$
+
+Let $M=2+2|b|+4|v|$ and $B=\max(16,4M^2)$. For $n\ge16$, the elementary inequality $1+\log_2(n+1)\le2\sqrt n$ gives $n\le4M^2$; hence $n\le B$ in all cases. There are only $O(\log(M+2))$ possible integers $D$ in $1\le D\le2+2\log_2(B+1)$. For each, solve (9.1) for $n=(2b-vD)/A$ and retain positive integral candidates. Compute the actual $D_n$ by Lemma 8.1, $S_n=(n+D_n)/2$, and the two exact representatives. Check the full equality, including its rational coefficient, and all closed inequalities of $R$. Take the smallest accepted $n$. The bound $B$ has polynomial binary length, so all these operations and the output have polynomial cost. $\square$
+

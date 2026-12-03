@@ -1,0 +1,29 @@
+**Lemma 8.2 (Complete reverse legal digits).** The six seed horizons $n=1,\ldots,6$, together with the following reverse edges, produce every positive horizon, each with its unique predecessor chain. At a source horizon $J\ge1$ write
+
+$$
+z=J-1,\qquad h=\lceil\delta z\rceil,\qquad e=h-\delta z\in[0,1).
+$$
+
+For $q,r\in\{1,\ldots,6\}$ form
+
+$$
+\begin{aligned}
+t&=6z-h+q,\\
+z^+&=6t-(z+1)+r,\qquad h^+=t+1,\\
+e_{\rm int}&=1+\delta(e-q),\\
+e^+&=\delta^2 e+b_{q,r},\qquad
+b_{q,r}=q+1-\delta(6q-1+r).
+\end{aligned}                                                   \tag{8.2}
+$$
+
+The digit pair is legal exactly when $0<e_{\rm int}<1$ and $0<e^+<1$. Its destination is $n=z^++1>J$, with $h^+=\lceil\delta z^+\rceil$, and
+
+$$
+D_n=D_J+1+\mathbf1_{r\ {
+m odd}}(-1)^{t-J}.                       \tag{8.3}
+$$
+
+Thus the discrepancy increment is zero, one or two, and its value and the new residues $(z^+,h^+)\bmod4$ depend only on $(z,h)\bmod4$ and the digits.
+
+*Proof.* For $n\ge7$, equation (8.1) has $m\ge2$ and $J\ge1$. The integers $t=m-1$ with $\lceil t\delta\rceil=J$ are exactly $U_{J-1}+1,\ldots,U_J$. Hence $t=6z-h+q$ with $1\le q\le6$. The first strict inequality in the lemma is precisely $0<J-\delta t<1$. For this $t$, the integers $n-1$ with $\lceil(n-1)\delta\rceil=t+1$ are $U_t+1,\ldots,U_{t+1}$, giving $z^+=6t-J+r$, $1\le r\le6$. The second strict inequality is precisely $0<t+1-\delta z^+<1$. These endpoints are strict because $t,z^+$ are positive integers and $\delta$ is irrational. Expanding this last error using $\delta^2-6\delta+1=0$ gives (8.2). Conversely, the two inequalities certify exactly those two ceilings, so reconstruct (8.1) with its unique $m,J,r$. They also force $n\ge7$ and $J<n$. Horizons with $m=1$, together with $n=1$, are precisely the six seeds. Equation (8.3) follows from (8.1), and its parity follows from the displayed integer formulas. $\square$
+

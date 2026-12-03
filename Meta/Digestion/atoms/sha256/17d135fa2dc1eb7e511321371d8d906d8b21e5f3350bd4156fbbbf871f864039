@@ -1,0 +1,48 @@
+**Lemma 8.1 (Unique tight trajectory from actual zero).** The four-rectangle tight relation has exactly one infinite trajectory starting at $(x_0,y_0)=(0,0)$. Put
+
+$$
+S_n=\sum_{j=0}^{n-1}\mathbf1_{[0,1/2)}(\{j\theta\}),\qquad D_n=2S_n-n.
+$$
+
+Its points are $x_n=\{n\theta\}$ and $y_n=\{S_n\theta\}$. We have $D_0=0$ and $D_n\ge1$ for $n\ge1$. The function $D_n$ is exactly computable using $O(\log(n+2))$ quadratic-field arithmetic steps, with operands of $O(\log(n+2))$ bits, and
+
+$$
+D_n\le 2+2\log_2(n+1).
+$$
+
+Every positive integer occurs as some $D_n$.
+
+*Proof.* At zero only branch 1 applies. On the proposed trajectory no positive $x_n$ equals $0$, $1/2$ or $1-\theta$: each such equality would make a nonzero integer multiple of $\theta$ rational. The $y$ wrap ambiguity would require $\{S_n\theta\}=1-\theta$, likewise impossible for $S_n\ge0$. Starting from zero, the four closed branches therefore give the displayed half-open rule uniquely, including its square lifts. The negative connectors and auxiliary part in the realization of Theorem 4.1 supply no additional tight continuation from this phase. This proves the trajectory formula and uniqueness.
+
+Here is the exact block calculation needed for the later reverse construction. For $j\ge0$ put
+
+$$
+d_j=2\mathbf1_{[0,1/2)}(\{j\theta\})-1
+    =(-1)^{\lfloor2j\theta\rfloor}
+    =(-1)^{j-\lceil j\delta\rceil},\qquad
+U_m=\lfloor m/\delta\rfloor=6m-\lceil m\delta\rceil.
+$$
+
+For $m\ge1$ the indices with $\lceil j\delta\rceil=m$ are exactly $U_{m-1}+1,\ldots,U_m$. Their number is five or six, their signs alternate, and their first sign is $d_{m-1}$. An odd block occurs precisely at an upward crossing of $\lceil m\delta\rceil$. Its index is $m=U_{s-1}+1$ for that crossing $s$, and its sum is $d_{U_{s-1}}=d_{s-1}$. Indeed $\lceil U_{s-1}\delta\rceil=s-1$ and the identity for $U_{s-1}$ gives this parity equality, also when $s=1$. Adding the singleton $j=0$ and all completed blocks yields
+
+$$
+D_{U_m+1}=1+D_{\lceil m\delta\rceil}\quad(m\ge0).
+$$
+
+For an arbitrary $n\ge2$ define
+
+$$
+m=\lceil(n-1)\delta\rceil,\qquad
+J=\lceil(m-1)\delta\rceil,\qquad
+r=n-U_{m-1}-1.
+$$
+
+The completed blocks before block $m$ and its first $r$ alternating signs give
+
+$$
+D_n=1+D_J+\mathbf1_{r\ {
+m odd}}(-1)^{m-1-J}.                 \tag{8.1}
+$$
+
+If $m=1$, then $J=0$ and the final sign is positive. Otherwise $1\le J<n$, so induction gives strict positivity. Also $J\le\delta^2(n-1)+1<n/2$ for $n\ge3$; each reduction adds at most two. Together with $D_1=1$, $D_2=2$ this proves the stated bound and logarithmic recursion depth. Exact ceilings of quadratic irrationals are obtained by integer-square-root comparisons, using integers of the stated size. Finally, given $k\ge1$, set $m=U_{k-1}+1$. Then $\lceil m\delta\rceil=k$ and $D_{U_m+1}=1+D_k$. Starting with $D_1=1$ realizes every positive discrepancy. $\square$
+
