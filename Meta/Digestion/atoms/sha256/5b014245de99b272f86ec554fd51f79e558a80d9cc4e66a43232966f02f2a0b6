@@ -1,0 +1,4 @@
+## 50. Cold measurement sufficiency and the sharp warm cost
+
+Keep the two-mode CAR system and variables of §46. The eigenprojection for the smaller cold eigenvalue $s$ gives a projection $P_0$ on the joint system, acting as the identity on the warm mode. Write $P_1=I-P_0$ and $\Pi=\operatorname{supp}\rho$. The logarithmic Sobolev normalization and the cubic physical energies are those of §45. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+

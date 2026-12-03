@@ -1536,3 +1536,44 @@ For each cell the [rational replay](../../wu-all-cold-spectra-20261203/replay.py
 For $E_2>1/3$ use $K\le h(s)$ and $h(s)\le (23/1000)(1+\log(1000/23))<3/20$. Each cell passes the rational comparison $C_{a,b}+\theta/3-(51/200)(3/20)>1/6000$. These bounds apply to a singular joint density with faithful cold marginal by the marginal-preserving regularization of §48. If $s=0$, mix instead with $(I_{\rm warm}/2)\otimes\operatorname{diag}(q,1-q)$ in the physical cold basis. This produces faithful states with the same occupation and with smaller cold eigenvalue tending to zero. For sufficiently small mixture weights they lie in the certified interval, and continuity preserves a margin at least $1/6000>1/8000$. This covers every feasible cold eigenvalue. The normalization of §45 gives the corresponding bound for positive observables in Wu’s original formulation. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
 
 ## 追加锚（本行以下为增补区）
+
+## 50. Cold measurement sufficiency and the sharp warm cost
+
+Keep the two-mode CAR system and variables of §46. The eigenprojection for the smaller cold eigenvalue $s$ gives a projection $P_0$ on the joint system, acting as the identity on the warm mode. Write $P_1=I-P_0$ and $\Pi=\operatorname{supp}\rho$. The logarithmic Sobolev normalization and the cubic physical energies are those of §45. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+**定理 50.1 (Equality in the entropy bound and its warm cost).** For every complex two-mode density with $0<s<1/2$, the equality $K=H_s(u)$ in Theorem 46.1 holds exactly when $u=0$ or $\Pi P_0\Pi=s\Pi$. In the latter case $u=s(1-s)$, $K=h(s)$ and $\operatorname{rank}\rho\le2$. Over states of the latter type at fixed $s$, the infimum of the physical warm energy satisfies
+$$
+\inf_{\rho:\,\lambda_{\min}(\sigma)=s,\ \Pi P_0\Pi=s\Pi} E_r(\rho)
+=\frac94 s+o(s),\qquad s\downarrow0,
+$$
+uniformly over warm odds $r$ in each compact interval $[1,r_0]$. A rank-two family attains the leading coefficient.
+
+*Proof.* Vectorize $\sqrt{\rho}$ as in Theorem 46.1. Suppressing the basis transpose on the purifying system, its conditional states after the first cold eigenbasis measurement are $\omega_i=\sqrt{\rho}P_i\sqrt{\rho}/s_i$, where $(s_0,s_1)=(s,1-s)$. Their average is $\rho$. Their Holevo information minus the classical mutual information after the second cold measurement is $H_s(u)-K$. Each conditional relative entropy loses a nonnegative amount under this second measurement. Equality of the sum gives equality for both conditional states. The Petz channel for the measurement and reference $\rho$ sends outcome $j$ to $\omega_j$, including for singular $\rho$ by using its support. Thus, if $u>0$, exact recovery of $\omega_i$ from the row with off-diagonal probability $u/s_i$ is equivalent to $\omega_0=\omega_1=\rho$. This is equivalent to $\Pi P_0\Pi=s\Pi$. The latter gives independent measured outcomes and hence $u=s(1-s)$ and $K=h(s)$. Both coordinate projections restrict to injective maps on the support when the compression condition holds. Each sector has dimension two, so $\operatorname{rank}\rho\le2$. At $u=0$ the cold block off-diagonals of $\sqrt{\rho}$ vanish, giving $K=H_s(0)=0$. [Support-aware Petz equality in trureturing](https://github.com/the-omega-institute/trureturing/blob/48408f54fb6b01bbefa40233067ce49996163c95/D5/S3/Quantum/Recovery/CanonicalPetzEquality.lean)
+
+Group the two cold eigenspaces as a direct sum, keeping the physical warm coordinates in each. On the compression locus one can write $\rho=VTV^\ast$ with a two-by-two density $T$, a warm unitary $W$, and
+$$
+V=\binom{\sqrt{s}\,W}{\sqrt{1-s}\,I}.
+$$
+Indeed after rescaling, the coordinate projections of the support are isometries into the two copies of the warm qubit. In rank one the isometry relating the two unit vectors extends to a warm unitary. In this basis the cold off-diagonal is zero exactly when $\operatorname{Tr}(TW)=0$. The physical warm jump acts as $e$ on both summands. With $A=ee^\ast$, $A_s=(1-s)A+sW^\ast AW$ and $e_s=(1-s)e+sW^\ast eW$, its energy is
+$$
+\begin{aligned}
+E_r(VTV^\ast)/\gamma_r
+={}&\operatorname{Tr}T[I+(r^3-1)A_s]\\
+ &-r^2\operatorname{Tr}(T^{2/3}e_sT^{1/3}e_s^\ast)
+  -r\operatorname{Tr}(T^{1/3}e_sT^{2/3}e_s^\ast).
+\end{aligned}
+$$
+Here $V^\ast J_rJ_r^\ast V=A_s$ and $V^\ast J_rV=e_s$. The polynomial in $s$ has constant term $E_r(T;e)/\gamma_r$ and a uniformly bounded quadratic coefficient on each compact odds interval.
+
+For a sequence testing the lower bound with $E_r/s$ bounded, pass to a subsequence on which $r\to r_*$ and $W\to W_*$. By continuity and the one-mode sharp inequality, the constant term tends to zero only if $T\to d_{r_*}=\operatorname{diag}(a,b)$, where $a=(1+r_*^3)^{-1}$ and $b=r_*^3a$. Consequently $\operatorname{Tr}(d_{r_*}W_*)=0$. When $r_*>1$ the diagonal entries of a two-by-two unitary have equal modulus and $a\ne b$. Both diagonal entries of $W_*$ must vanish. Its conjugates of $A,e$ are then $I-A$ and a phase times $e^\ast$. The mixed-trace cross terms at $T=d_{r_*}$ vanish. The linear coefficient divided by $\gamma_{r_*}$ is
+$$
+(r_*^3-1)(b-a)+2\bigl(r_*^2a^{2/3}b^{1/3}+r_*a^{1/3}b^{2/3}\bigr)
+=(r_*^3-1)(b-a)+4b=1+r_*^3 .
+$$
+The energy coefficient is therefore $9/4$. At $r_*=1$ the limit $W_*$ is a phase times a traceless Hermitian unitary $H$. The linear field is constant in $s$ and the two mixed traces sum to $\operatorname{Tr}(e_se_s^\ast)$ at $T=I/2$. Since $\operatorname{Re}\operatorname{Tr}(e^\ast H e H)=-|H_{00}|^2$, the energy coefficient is $(9/4)(1+|H_{00}|^2)$. Dropping the nonnegative constant term and dividing the bounded quadratic remainder by $s$ proves the uniform lower asymptotic. Taking $T=d_r$ and $W=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ gives constant term zero, coefficient $9/4$ and uniformly bounded remainder $O(s^2)$. This proves attainment.
+
+**推论 50.2 (Exact recovery cost of forgetting the measurement outcome).** On any rank-two support of the second type in Theorem 50.1, the cold eigenbasis measurement with its outcome retained is exactly reversible on the support. If the outcome and cold mode are discarded, the minimax recovery error in half trace norm is $s$. The same error holds when allowing arbitrary reference systems. The rank-two states attaining the leading warm cost in Theorem 50.1 have this exact recovery gap.
+
+*Proof.* Use the isometry $V$ from Theorem 50.1. For any logical input $X$ the flagged measurement output has blocks $sWXW^\ast$ and $(1-s)X$. Conditional application of $W^\ast$ or $I$ followed by re-encoding recovers the input, also with a reference. The reduced warm output is $(1-s)X+sWXW^\ast$. Since $T$ is faithful and $\operatorname{Tr}(TW)=0$, the two eigenvalues of $W$ admit zero as a positive convex combination. They are antipodal. The two orthogonal equatorial logical states in that eigenbasis have output half trace distance $1-2s$. Contractivity and the triangle inequality force every recovery map to incur error at least $s$ on one of this pair. The identity on the logical qubit followed by $V$ attains $s$ since the channel is a mixture of the identity and a unitary conjugation with weights $1-s,s$. The same upper bound holds after tensoring with a reference.
+
+## 追加锚（本行以下为增补区）
