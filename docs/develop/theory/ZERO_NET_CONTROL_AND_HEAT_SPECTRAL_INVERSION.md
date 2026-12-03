@@ -2323,3 +2323,91 @@ Take a fixed right inverse $R$ of the six jets. For $j=0,\ldots,5$ set $F_j(T,s)
 For attainment take $T^j\ell_j$ to be the polynomial coefficients of $2\delta C_5(2s-1)/(1+CT)$ and apply the right inverse. For fixed large $C$, the uniform feature error is absorbed by the factor $1+CT$ and the signal difference is at most $2\delta$ on the entire interval. The chord has norm $O(\delta/T^5)=o(1)$ in the ambient chord space and lies in the interior neighborhood of a physical chord polytope. The highest coefficient is $1024\delta/(1+CT)$ and the lower coefficients give $O(T\delta/T^5)$ in the target. The fixed pair attains the leading coefficient by the chord lower bound of §28. At zero error the invertible feature matrix recovers all six jets.
 
 ## 追加锚（本行以下为增补区）
+
+## 30. A zero-net-mass drive on the positive metric lift
+
+Use the four-vertex reflected Laplacians of §27 and their positive unit-edge lift with four degree-one tips, capacity four, core conductance matrices $B_\pm=h_\tau(L_\pm)$, and lead conductance $c=1/(2\tau)$. Start the graph at zero temperature. Drive the original tip $0$, ground two hidden tips, and impose zero flux at the remaining tip $j$. Read the integrated current at tip $0$ in additive Brownian noise of variance rate $\sigma^2>0$. The control is predictable in the observed record and a private seed. It obeys $|V|\le1$, $\int_0^T V=0$ and $\int_0^T|V|\le 2B$ on each path, with $0<B\le T/2$. Use controls for which the observation equation with the specified seed has uniqueness in law under the models in question. Discontinuous temperature pulses are permitted through the weak integrated response. [Positive metric lift, §26](PASSIVE_METRIC_GRAPH_DIFFUSION.md#26-exact-positive-spectral-lift-to-four-degree-one-tips)
+
+In Laplace variable $p$, put $z=\sqrt{\tau p}$, $w=e^{-z}$, $\mu=c(3\cosh z-2)$ and $\phi=(z/\sinh z)/(3\cosh z-2)^2$. The four-tip admittance is
+$$
+S_i=c(z/\sinh z)\big[\cosh z\,I-c(B_i+\mu I)^{-1}\big]
+=R I+\phi B_i(I+B_i/\mu)^{-1},
+\qquad R=c(z/\sinh z)\,[\cosh z-c/\mu].
+$$
+Indeed an interval of conductivity $k$ gives the conormal matrix $k(z/\sinh z)\left(\begin{smallmatrix}\cosh z&-1\\-1&\cosh z\end{smallmatrix}\right)$. The core incidence conductance is $2c$ with each loop counted twice, and a lead adds $c$, giving the indicated Schur complement. Since the reflection fixes tip $0$, the two $S_{i,00}$ coincide. Terminating at tip $j$ leaves the difference $S_{-,j0}^2/S_{-,jj}-S_{+,j0}^2/S_{+,jj}$. Each $S_i/z$ is analytic in $w$ near zero, with value $cI$, and $(S_i/z)_{j0}=(8/9)w^3B_{i,j0}+O(w^4)$. Hence the difference is $z\sum_{n\ge6}d_nw^n$, with $d_6=-K_j$ and
+$$
+K_j=\frac{64}{81c}(B_{+,j0}^2-B_{-,j0}^2).
+$$
+For the graph pair in §27, $K_j\ne0$ for all three $j$ at sufficiently small fixed $\tau$. In the centered three-dimensional coordinates $h_\tau(J)_{12}=-a+O(\tau)$, $a>0$. Reflection reverses this entry and fixes the other two coordinates in the column from tip $0$. The $j$th physical component of the signed direction has nonzero coefficient, so $B_{+,j0}-B_{-,j0}\ne0$ at sufficiently small $\tau$. Both entries are strictly negative by positivity of the lift.
+
+The step response gap is the inverse Laplace transform of $z\sum_n d_ne^{-nz}/p$:
+$$
+d(t)=\sqrt{\tau/(\pi t)}\sum_{n\ge6}d_n e^{-n^2\tau/(4t)}.
+$$
+Analyticity at $w=0$ bounds the coefficients geometrically. The series and each time derivative converge absolutely on compact positive time intervals by the Gaussian term. At sufficiently large positive $p$ the sums of absolute Laplace integrals converge geometrically. Thus the transform identifies the causal step response. Orient the labels so $d(t)>0$ for small $t$. With $A=9\tau$ and $C=|K_j|\sqrt{\tau/\pi}$,
+$$
+d(t)=C t^{-1/2}e^{-A/t}\big[1+O(e^{-13\tau/(4t)})\big].
+$$
+Its derivative $g$ is positive and increasing for sufficiently small positive time. This follows by differentiating the normally convergent series, since both the first and second derivatives of the $n=6$ term have positive leading coefficients and the $n\ge7$ terms have exponentially smaller magnitude. Extend $g$ by zero to nonpositive lag. The actual difference of integrated currents under a single realized drive is the time integral of $h_V=g*V$.
+
+**Theorem 30.1 (Exact known-background zero-net-mass optimum).** For sufficiently small $T$ the deterministic drive $V_B=\mathbf1_{[0,B]}-\mathbf1_{[T-B,T]}$ maximizes the absolute gap pointwise among admissible paths. Put $h_B=g*V_B$. With known background the exact minimax error for any causal policy is $\Phi(-\|h_B\|_2/(2\sigma))$, attained by $V_B$. Its energy satisfies
+$$
+\|h_B\|_2^2\sim
+\big(1-e^{-AB/T^2}\big)^2\frac{K_j^2T}{18\pi}e^{-2A/T}
+$$
+uniformly over $0<B\le T/2$.
+
+For each observation time $t$, the weight $g(t-s)$ decreases in $s$. An admissible path has equal positive and negative masses $k\le B$. Moving positive mass to $[0,k]$ and negative mass to $[T-k,T]$ maximizes the signed weighted difference by monotone rearrangement. The resulting difference increases with $k$ up to $T/2$, and changing the sign of the drive bounds the other sign by the same envelope. Hence $|h_V|\le h_B$. Under the minus label the actual Brownian innovation $W$ gives log likelihood $M_T-Q_T/2$, with $M_T=\int h_V\,dW/\sigma$ and $Q_T=\int h_V^2/\sigma^2\le I=\|h_B\|^2/\sigma^2$. This is the exponential change of measure for the difference of the integrated responses. Its martingale has bounded quadratic variation, and uniqueness in law identifies the tilted controlled observation. Conditional on the transcript, add a scalar of variance $I-Q_T$, centered under minus and with mean $I-Q_T$ under plus. The new log likelihood is $M_T$ plus that scalar minus $I/2$. Its law under minus is normal with mean $-I/2$ and variance $I$ by the bounded quadratic-variation characteristic-function identity. Under plus the law is its exponential tilt. Thus its equal-prior Bayes error is $\Phi(-\sqrt I/2)$. This lower bounds the original worst-label error. The deterministic $V_B$ attains the normal likelihood with the same error under both labels.
+
+For the energy, let $f_B(t)=d(t)-d(t-B)$ using zero negative times. The delayed subtractive pulse gives $(1-C_0 e^{-A/T})f_B\le h_B\le f_B$, because $T-B\ge T/2$ and $g(x/2)/g(x)\le C_0e^{-A/T}$ for $0<x\le T$. Write $L=T^2/A$ and $\mu_B=1-e^{-B/L}$. At $t=T/(1+yT/A)$ for fixed $y$, the ratio $f_B(t)/(\mu_B d(t))$ tends uniformly to one over the budgets. For $B/L$ in a bounded positive interval this follows by integrating $(\log d)'=A/t^2-1/(2t)+O(t^{-2}e^{-13\tau/(4t)})$ over $[t-B,t]$. For $B/L\to0$ integrate the same derivative and use $1-e^{-x}\sim x$. For $B/L\to\infty$ use the lower derivative bound $A/(2t^2)$, or $f_B=d$ if $B\ge t$. In all cases the ratio is bounded by a constant times $(T/t)^2$ by $f_B/d\le\min(1,C_1B/t^2)$ and $\mu_B\ge c_1\min(1,B/L)$. After the endpoint substitution, dominated convergence gives $\|h_B\|^2\sim (\mu_B d(T))^2 L/2$, the displayed value.
+
+## 31. Exact causal minimax with a finite-dimensional drift
+
+**Theorem 31.1 (Projected information and deterministic attainment).** In the observation model of §30 let the unknown additive current belong to any finite-dimensional real subspace $\mathcal F$ of $L^2(0,T)$. Its coefficients can differ across the two labels and are fixed before the seed. With $\Pi$ the orthogonal projection onto $\mathcal F$, put
+$$
+J=\max_V\|(I-\Pi)(g*V)\|_2^2
+$$
+over deterministic admissible paths. The exact minimax error over all admissible causal policies is $\Phi(-\sqrt J/(2\sigma))$. The same conclusion holds with $NJ$ for $N$ repetitions, independent Brownian noises, separate budgets and an arbitrary drift in $\mathcal F$ in each repetition, even with policy adaptation across repetitions.
+
+Let $f(t)$ be an orthonormal basis vector of functions for $\mathcal F$. Under each label choose the same $N(0,\ell^2 I)$ prior for its coefficient vector, independently of the private seed. For the observed record minus the actually driven physical integrated mean write $X_\theta$. On identical records $dX_+=dX_--h_V\,dt$. Relative to the zero-background law of label $\theta$, a prescribed drift coefficient $\xi$ gives log likelihood $\xi^\top z_\theta-\xi^\top G_t\xi/(2\sigma^2)$, where $z_\theta=\sigma^{-2}\int_0^t f\,dX_\theta$ and $G_t=\int_0^tff^\top$. The deterministic $L^2$ change of drift is a true exponential martingale, and uniqueness in law identifies the new record with its seed. Gaussian integration gives a log evidence of the form $c_t+z_\theta^\top A_tz_\theta/2$, where $A_t=(\ell^{-2}I+\sigma^{-2}G_t)^{-1}$. Under the minus mixture the posterior mean is $a_t=A_tz_-(t)$. The compensated process $dI_-=(dX_--f^\top a_t\,dt)/\sigma$ is Brownian in the observation filtration because the conditional drift is the posterior mean and its quadratic variation is $dt$. Differentiation gives $da_t=A_tf\,dI_-/\sigma$.
+
+Put $H_t=\int_0^t f h_V$ and $u_t=\sigma^{-2}A_tH_t$. Since $z_+-z_-=-\sigma^{-2}H_t$, subtract the log evidences and add the physical likelihood between zero-background reference laws. This gives
+$$
+\log\frac{dP_+}{dP_-}
+=\sigma^{-2}\int h_V\,dX_- -\frac{\|h_V\|^2}{2\sigma^2}
+ -\sigma^{-2}a_T^\top H_T+\frac{H_T^\top A_TH_T}{2\sigma^4}.
+$$
+After inserting the innovation, integration by parts in $a^\top H$ gives the stochastic part $\int(h_V-f^\top u_t)\,dI_-/\sigma$. The derivative of $H_t^\top A_tH_t/\sigma^4$ is $[2h_V f^\top u_t-(f^\top u_t)^2]/\sigma^2$. Thus the likelihood has the compensated martingale form of Theorem 30.1 with quadratic variation
+$$
+Q_T=\sigma^{-2}\left(\|(I-\Pi)h_V\|^2+
+  \frac{\sigma^2}{\sigma^2+\ell^2}\|\Pi h_V\|^2\right).
+$$
+This uses $G_T=I$. The formula holds for each realized control path. The bound is at most $\sigma^{-2}\big[J+\sigma^2\sup_V\|h_V\|^2/(\sigma^2+\ell^2)\big]$. Gaussian completion gives the corresponding prior Bayes lower bound for every policy, and the minimax over prescribed drift coefficients is at least the prior bound. Let $\ell$ tend to infinity. Independent priors in separate repetitions give the same inequality by concatenating the innovations and adding their quadratic variations.
+
+The amplitude, total net mass and absolute mass constraints define a weak-star compact subset of $L^\infty$. The translates of the continuous lag kernel are norm compact in $L^1(0,T)$, so weak-star convergence of drives gives uniform convergence of their convolved gaps. Hence a maximizing deterministic drive exists. For that drive subtract the known average integrated physical mean and integrate the increments against $(I-\Pi)h_V$. This statistic has variance $\sigma^2\|(I-\Pi)h_V\|^2$ and means $\pm\|(I-\Pi)h_V\|^2/2$ for every drift. Sum these statistics in repeated observations. Their sign tests attain the stated error when $J>0$. For $J=0$ an independent fair choice attains risk $1/2$.
+
+## 32. A sharp growing-degree polynomial threshold
+
+**Theorem 32.1 (Limiting information fraction).** In Theorem 31.1 let $\mathcal F$ be the polynomials of degree at most $m(T)$. If $m(T)\sqrt{T/A}\to\lambda\in[0,\infty]$, then $J/\|h_B\|^2\to e^{-2\lambda^2}$ uniformly over $0<B\le T/2$. For finite $\lambda$, $V_B$ attains the same leading projected information. For a fixed target risk in $(0,1/2)$ the leading repetition count is multiplied by $e^{2\lambda^2}$ relative to the known-background experiment.
+
+Take $L=T^2/A$ and $u_T(t)=e^{-(T-t)/L}$. Uniformly in all admissible drives and budgets,
+$$
+\|h_V-h_V(T)u_T\|_2=o(\mu_B d(T)\sqrt L).
+$$
+To prove this, take $t=T-Ly$ for bounded $y\ge0$. For input times $s\le T^{3/2}$ the ratio $g(T-Ly-s)/g(T-s)$ tends uniformly to $e^{-y}$ by the leading physical impulse term. Indeed the reciprocal-lag exponential difference is $yT^2/[(T-Ly-s)(T-s)]$, which tends to $y$. The later input times contribute at most $\min\{2B g(T-T^{3/2}),d(T-T^{3/2})\}$, exponentially small relative to $\mu_B d(T)$ uniformly in $B$ since $\mu_B$ is comparable to $\min(1,B/L)$. The pointwise envelope gives a uniform bound on $|h_V(t)|/(\mu_B d(T))$ by $C_2(T/t)^{5/2}e^{-A(1/t-1/T)}$. In variable $y$ this is bounded by $C_3e^{-y/2}$. Dominated convergence proves the estimate. The endpoint value of $h_B$ is asymptotic to $\mu_B d(T)$ uniformly, and its squared norm is asymptotic to $(\mu_B d(T))^2L/2$.
+
+Rescale time to $x=t/T\in[0,1]$ and put $\epsilon=T/A$. The vector is $v_\epsilon(x)=e^{-(1-x)/\epsilon}$. The orthonormal polynomials are $\sqrt{2n+1}P_n(2x-1)$, where $P_n(1)=1$. For bounded $n\sqrt\epsilon$ and bounded $y\ge0$, $P_n(1-2\epsilon y)-J_0(2n\sqrt{\epsilon y})\to0$ uniformly. This follows from the exact series with coefficients $(-1)^k\binom nk\binom{n+k}{k}$ on powers of $\epsilon y$. For each fixed $k>0$, the scaled coefficient approaches $(-1)^k(n^2\epsilon)^k/(k!)^2$ uniformly on bounded $n\sqrt\epsilon$. The bound $(2n^2\epsilon y)^k/(k!)^2$ controls the tails. Since $|P_n|$ and $|J_0|$ are at most one on the respective real domains, the projection integrals are uniformly
+$$
+\int_0^1v_\epsilon(x)P_n(2x-1)\,dx
+=\epsilon\,\big[e^{-n^2\epsilon}+o(1)\big].
+$$
+Here $\int_0^\infty e^{-y}J_0(2a\sqrt y)\,dy=e^{-a^2}$ by the absolutely integrable power series. The total squared norm is $\epsilon(1-e^{-2/\epsilon})/2$. Squaring and summing through $m$ gives the Riemann integral $\int_0^\lambda 4r e^{-2r^2}\,dr=1-e^{-2\lambda^2}$ for the projected fraction at finite $\lambda$. Monotonicity in $m$ gives projected fraction one for $\lambda=\infty$.
+
+The pointwise envelope forces $|h_V(T)|\le h_B(T)$. Orthogonal projection has norm one, so the uniform approximation gives
+$$
+\sup_V\|(I-\Pi)h_V\|_2
+=h_B(T)\|(I-\Pi)u_T\|_2+o(\|h_B\|).
+$$
+The upper bound uses the endpoint envelope and the lower bound uses $V_B$. The residual information fraction and repetition factor follow from Theorem 31.1. At infinite scaled degree the normalized information vanishes. Simultaneous hidden boundary control and the uniform limit over degenerating graph parameters remain open.
+
+## 追加锚（本行以下为增补区）
