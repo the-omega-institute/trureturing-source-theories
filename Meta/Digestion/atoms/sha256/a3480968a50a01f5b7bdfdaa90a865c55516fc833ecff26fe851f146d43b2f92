@@ -1,0 +1,37 @@
+**Example 10.2 (A fully coupled physical game with dense normalized rows and an attained value).** Put $\alpha=\sqrt2-1$, $s=1-\alpha$, $X=[0,1]$, and Alice vertices $a,b$. For every ordered pair of vertices install both shifts $\kappa=\alpha,\alpha-1$, with guards $[0,s]$ and $[s,1]$, respectively. An edge of reward $\tau$ and guard $[l,u]$ is the actual complete two-state payoff matrix
+
+$$
+Q(\kappa,\tau,l,u)=
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+\tag{10.6}
+$$
+
+Its physical update is $x'=\operatorname{clip}_{[l,u]}(x)+\kappa$ and its mean gain is $\tau-\tfrac12\operatorname{dist}(x,[l,u])$. Retain every strict clipping side. On $a$-loops put $\tau=\kappa/2$, on $b$-loops put $\tau=0$, and on both cross directions put $\tau=-2$. All translated guards lie in $X$, so $X$ is invariant. Alice is primitive and Bob is complete. Every generic transfer is complete on both vertex tracks, and literal self-loop coverage holds.
+
+Theorem 10.1 applies with $c=0$, $H_a=1/2$, $H_b=0$, and $\eta=1$. The reduced cross rewards are $-2+x/2$ for $a\to b$ and $-2-(x+\kappa)/2$ for $b\to a$. On their closed guards these are at most $-3/2$ and $-2$, respectively.
+
+From the literal zero seed at $a$, let $x_n=\{n\alpha\}$ and $x_0=0$. After time zero this orbit hits neither the origin nor the guard threshold $s$; it also never has physical phase $1$. Every uncut color path has this same phase. The exact best gains at $a,b$, for $n\ge1$, are
+
+$$
+A_n=\frac{x_n}{2},\qquad
+B_n=-2+\frac12\max_{0\le j<n}x_j.
+\tag{10.7}
+$$
+
+Indeed any uninterrupted $a$-loop episode telescopes to half its phase difference, of absolute value at most $1/2$. A path with $k$ crosses has gain at most $-2k+(k+1)/2$. For $k\ge2$ this is at most $-5/2$, below both the no-cross $a$ gain and an available one-cross gain, which is at least $-2$. One cross after $j$ initial $a$-loops gives $x_j/2-2$, proving (10.7).
+
+Since $A_n>B_n$, the normalized row is $(0,B_n-A_n)$. Density gives $\max_{j<n}x_j\to1$, and subsequences have $x_n\to t$ for every $t\in[0,1]$. Hence the accumulation set of the second normalized entry is exactly $[-2,-3/2]$. In particular these bounded normalized rows are infinite, so even the admissible finite-row hypothesis fails. Full generic coupling alone does not restore finiteness.
+
+Nevertheless the full physical value is $V=0$, and it is attained. On any physical $a$-loop, writing $p=\operatorname{clip}_{[l,u]}(x)$ gives
+
+$$
+g_e(x)=\kappa/2-|x-p|/2\le(x'-x)/2.
+$$
+
+Each physical $a$-episode gains at most $1/2$. The $b$ self-loops gain at most zero and each cross at most $-2$. A word with $k$ crosses has total mean gain at most $(k+1)/2-2k\le1/2$. The free-endpoint minimum differs from the mean score by $-|x_n|/2$, a bounded terminal correction, so this proves $V\le0$. For attainment, repeat the positive-shift $a$-loop. Its physical phase reaches $1$ after finitely many steps; thereafter the clipping distance is $\alpha$ and the gain is $\alpha/2-\alpha/2=0$. A primitive connector permits this eventually periodic word from either Alice start. Thus $V=0$ is attained despite the dense accumulation of normalized rows. [Full proof and dense fixture](../q61-bounded-optimal-switches-20261204/dense-fixture.txt)
+
+The exact replay from the zero seed checked 8,192 steps and observed 5,746 distinct normalized rows. It compared 2,728 finite Alice words against 149,792 enumerated Bob walks with free endpoints. The unrestricted Meyerovitch–Young Question 6.1 remains open.
+

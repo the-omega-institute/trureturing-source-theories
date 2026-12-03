@@ -1,0 +1,5 @@
+Assume the following supplied conditions.
+
+1. At every regular phase, each Alice vertex has an eligible uncut self-loop, and every ordered pair of distinct vertices has an eligible uncut edge. At every literal phase $x\in X$, each vertex has an eligible uncut self-loop. Completeness on open cells concerns the full vertex set.
+2. There are $c,H_v\in K$ and $\eta\in K_{>0}$ such that every uncut self-loop at $v$ has $\tau_e=c+H_v\kappa_e$. With $\Phi_v(x)=H_vx$, every nonself uncut edge $e:v\to w$ satisfies
+

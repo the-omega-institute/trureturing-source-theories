@@ -1,0 +1,4 @@
+## 10. Bounded optimal switches with densely accumulating weighted rows
+
+This section extends Weighted Synchronized Quadratic Strips at Theory revision `e43e0cf8f92f56f9fddc2166da5a033ed2daf5fa`. It gives a sufficient alternative to the finite normalized-row hypotheses of §§6–8. The bound is on switches in a maximizing exact return; the set of normalized rows may be infinite.
+

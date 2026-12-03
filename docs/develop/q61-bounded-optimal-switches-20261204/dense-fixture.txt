@@ -1,0 +1,69 @@
+Bounded dense normalized rows with complete physical support
+
+Retain the two-vertex complete clipping architecture of Example 8.2.
+Put alpha=sqrt(2)-1, X=[0,1], shifts k=alpha and alpha-1, and
+closed guards [0,1-alpha] and [1-alpha,1]. For each ordered pair
+include both shifts as actual payoff matrices using the physical
+normal form. Change only the uncut reward: on an a-loop use k/2,
+on a b-loop use zero, and on either cross edge use -2.
+All generic transfers are complete on the two valid vertex tracks.
+Thus the normalized row spread is uniformly bounded everywhere
+after the first generic update.
+
+From the literal zero seed at a, the physical uncut choices have
+the common phase x_n={n*alpha} for every color path. No later phase
+is 0 or 1-alpha. After n>=1 steps the exact best uncut gains at a
+and b are respectively
+
+  A_n=x_n/2,  B_n=-2 + (1/2) max_{0<=j<n} x_j.
+
+The staying-a path achieves the first gain. For any episode spent
+on a-loops the gain telescopes to half a phase difference and
+has absolute value at most 1/2, even for literal closed guards.
+Every path with at least two cross edges is dominated by staying
+in a, and every path ending in b with at least three cross edges
+is dominated by a one-cross path. In detail, k cross edges permit
+at most k+1 a episodes, so their total gain is at most
+-2k+(k+1)/2. If k>=2 this is at most -5/2, below the
+no-switch a gain and the minimum available one-switch gain -2.
+For a single cross after j a-loops, the gain is x_j/2-2, giving
+the second formula by maximization.
+
+Thus B_n-A_n is the nonzero normalized entry. Along subsequences
+with x_n tending to any t in [0,1], the earlier phase record tends
+to 1. The normalized entries accumulate on the full interval
+[-2,-3/2]. The model has no admissible finite weighted-row
+certificate despite complete generic one-step support, and the entire row sequence is uniformly bounded.
+
+The physical value is 0. On an a-loop, its actual mean increment
+is at most (x'-x)/2 by the clipping formula. On a b-loop it is
+at most zero. A physical word with k crosses has at most k+1
+a-loop episodes and each cross costs at most -2; hence its total
+gain is at most 1/2. Zero is attained asymptotically by the
+b-only uncut rotation. It is also attained by repeating the
+positive a-loop. At its upper clipping output x=1 the gain is
+alpha/2-alpha/2=0. A bounded primitive connector covers either
+prescribed Alice start. Therefore this is a dense-row test case
+with an exact optimizer, suitable for weakening the finite
+certificate without sacrificing physical rewards.
+
+For beta in K with 0<beta<=1/2, change the a-loop reward to beta*k.
+The same formulas replace x_n/2 and its record by beta*x_n and
+beta times the record. This gives precisely [-2,-2+beta] as the
+accumulation set of the second normalized entry. The proof of value
+and periodic attainment for this family is in Corollary 10.4.
+At beta=1/2 the horizon optimum from a is zero for every n. Indeed
+the potential Phi_a(x)=x/2 and Phi_b(x)=0 bounds all accumulated
+mean gains by Phi at the final state, and the terminal free Bob
+minimum subtracts x_n/2. The positive a-loop has equality at every
+step from zero. From b a path with any cross has mean gain at most
+-2 plus 1/2, by the same potential slack inequality. Therefore a
+finite-horizon optimum from b stays at b and equals
+-dist(n*alpha,Z)/2 by the calculation in Example 8.2.
+
+The reward-lattice condition of Theorem 8.1 fails for every beta>0.
+Subtracting the b-loop instance from the a-loop instance of that
+condition forces both beta*alpha and beta*(alpha-1) to belong to
+delta*Z. Their difference is beta, forcing alpha to be a rational
+ratio of two integer multiples of delta. This contradicts its
+irrationality.

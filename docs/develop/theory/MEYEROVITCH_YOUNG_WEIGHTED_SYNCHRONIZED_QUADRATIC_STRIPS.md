@@ -800,3 +800,117 @@ $$
 Corollary 8.3 supplies a point of the literal pair shift, so its entropy is zero. $\square$ [Full entropy proof](../q61-complete-reward-lattice-20261204/entropy.txt) · [Equation (19) and the nonempty pair](../q61-complete-reward-lattice-20261204/q62.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 10. Bounded optimal switches with densely accumulating weighted rows
+
+This section extends Weighted Synchronized Quadratic Strips at Theory revision `e43e0cf8f92f56f9fddc2166da5a033ed2daf5fa`. It gives a sufficient alternative to the finite normalized-row hypotheses of §§6–8. The bound is on switches in a maximizing exact return; the set of normalized rows may be infinite.
+
+**定理 10.1 (Uniformly negative reduced switches).** Retain the physical complete two-state Bob model of §6, with free Bob endpoints, finite primitive Alice graph, payoff entries in $K=\mathbb Q(\sqrt2)$, invariant interval $X=[0,1]$, and spatial unit $L=1$. Every nonconstant uncut branch is a translation $x\mapsto x+\kappa_e$ on its literal closed guard, with constant mean increment $\tau_e\in K$, where $\kappa_e\in\alpha+\mathbb Z$ for a common irrational $\alpha\in K\cap(0,1)$. Thus regular phases have one physical representative and advance by $R(t)=\{t+\alpha\}$. Constant branches and strict clipping sides remain physical resets, with their actual gains and output states.
+
+Assume the following supplied conditions.
+
+1. At every regular phase, each Alice vertex has an eligible uncut self-loop, and every ordered pair of distinct vertices has an eligible uncut edge. At every literal phase $x\in X$, each vertex has an eligible uncut self-loop. Completeness on open cells concerns the full vertex set.
+2. There are $c,H_v\in K$ and $\eta\in K_{>0}$ such that every uncut self-loop at $v$ has $\tau_e=c+H_v\kappa_e$. With $\Phi_v(x)=H_vx$, every nonself uncut edge $e:v\to w$ satisfies
+
+$$
+r_e(x):=\tau_e-c+\Phi_v(x)-\Phi_w(x+\kappa_e)\le-\eta
+\tag{10.1}
+$$
+
+throughout its closed guard, including every literal contact.
+
+These conditions are finitely checkable on the physical phase partition. Under them a terminating exact algorithm computes the original offline value $V\in K$ and decides whether an eventually periodic Alice word attains it, for any prescribed Alice start. The uncut baseline is $c$. No finiteness assumption on normalized reward rows is required.
+
+*Telescoping and literal prefixes.* For any uncut path of length $n$ from $(v,x)$ to $(w,y)$,
+
+$$
+G-nc=\Phi_w(y)-\Phi_v(x)+\sum_{\text{nonself steps }e}r_e(x_e).
+\tag{10.2}
+$$
+
+Choose effective bounds $B=\max_{v,x\in X}|\Phi_v(x)|$ and $D\ge0$ with $-D\le r_e(x)\le-\eta$ on all nonself closed guards. When there are no such edges take $D=0$. Every virtual uncut gain is at most $nc+2B$; self-loops supply a path of gain at least $nc-2B$ from every literal start. Hence the arbitrary-start uncut maximum $U_n$ satisfies $U_n/n\to c$, with uniformly bounded centered error. Physical nonexpansiveness compares these virtual starts to the zero score start at bounded total cost. Primitive connectors give the same lower bound from each prescribed Alice vertex, so $V\ge c$.
+
+Use all genuine post-reset vertex/phase states and zero starts as seeds. Refine the finite physical cuts by guard endpoints, carry and validity boundaries, and every change of reset eligibility or affine formula. All lie in $K$. For a seed phase $t$ and a cut $d$, a possible hit solves $n\alpha=d-t+m$ with integers $n\ge0,m$. Comparing the rational and $\sqrt2$ coefficients gives at most one candidate $n$, whose integrality and congruence are checked exactly. Set the prefix length to one plus the last hit time, or zero if there is no hit. Retain the closed physical representatives $x=0$ and $x=1$ separately during literal simulation. Record every actual reset exit before the end of this prefix and every tied uncut choice with its weight. The remaining uncut tail starts with its exact finite row of prefix gains, possibly on several vertices. It is never replaced by a singleton zero row. A dead row has no longer return. Otherwise its subsequent phases are regular and avoid all physical cuts. At a closed contact use the literal uncut transition. Count reset attainment only at actual eligible phases.
+
+*Bounding the number of vertex changes.* Fix a supported prefix record for an actual candidate path with tail duration $d\ge1$. A competitor from that exact record can switch to the desired terminal vertex at the first step if necessary and then use self-loops. Its reduced tail cost is at least $-D$, while $k$ vertex changes give reduced reward at most $-\eta k$. The duration, phase and both endpoint potentials match, so a maximizing path can use
+
+$$
+k\le N:=\left\lfloor\frac{D}{\eta}\right\rfloor.
+\tag{10.3}
+$$
+
+The comparison preserves exact duration, terminal vertex and terminal phase. It therefore also preserves eligibility and gain of any specified final reset side. For $d=0$, evaluate the literal tail-start exit directly. The bound in (10.3) is uniform over all live seed rows and durations. Their preceding literal prefixes are already finite and exhaustive. This is a bound on a choice of optimizer at every fixed duration, not on every legal path.
+
+*Chronological density and exact attainment.* Enumerate chains of at most $N$ nonself edge labels, their eligible open cells, and a final reset side and open cell. Also choose the exact supported prefix record. Intermediate gaps are filled with self-loops at the current vertex. By (10.2), the total centered return reward has the form
+
+$$
+C+\sum_{i=1}^{k}r_{e_i}(t_i)
+ +\Phi_w(t_{k+1})+g_f(t_{k+1})-c,
+\tag{10.4}
+$$
+
+where $C$ includes the actual prefix centered gain and the negative initial potential; $f$ is the final reset, and $w$ its source vertex. Each event variable lies in its selected open interval, and each summand is affine over $K$ there. The final reset is one actual elapsed edge in (10.4).
+
+The orbit of the fixed tail-start phase is dense. Given nonempty neighborhoods of any chosen event phases, choose a hit for the first event, a later hit for the second, and so on, each as late as necessary. Self-loops fill all intervening steps. This proves density in the product of event intervals subject to chronological order; it does not prescribe a common return duration. Consequently the supremum of (10.4), over all durations for this chain, is exactly $C$ plus the sum of the individual affine suprema. All are finite and belong to $K$. The supremum for the chain is attained precisely when every summand attains its supremum in its open interval. A nonconstant affine summand does not; a constant one does everywhere, and chronological density supplies an actual finite witness when all are constant. Enumerated literal returns handle exact boundary hits separately. Maximize over this finite list and the finite literal exceptions, retaining an attainment flag for each maximizing alternative.
+
+Thus, for each ordered pair of exact reset seeds, we obtain the supremum $W_{pq}\in K$ of actual first-reset excess $G-cd$, and whether it is realized. An absent return gives no arc. Zero starts serve only as initial records. They are not made repeatable reset states without an actual reset into them. Finite normalized-row closure has not entered the construction.
+
+*Cycle sign and the finite value cutoff.* On the finite reset graph a positive cycle of supremum weights yields an actual positive-excess cycle by approximating its arcs closely enough to keep the total excess positive and concatenating at the exact reset states. Enumeration finds these literal witnesses. Conversely, if there is no positive cycle, deletion of nonpositive cycles bounds every reset chain's centered gain by a finite simple-path bound. Initial pieces and final uncut suffixes have bounded centered gain as well. Therefore $V=c$.
+
+In this equality case, eventual-periodic attainment holds exactly when the graph of attained arcs contains a cycle with total weight zero. Such a cycle gives an actual repeatable word. Conversely, a repeating physical optimizer cannot remain uncut forever: an uncut word of period $p>0$ translates by $p\alpha+z\ne0$ and cannot repeat indefinitely in $[0,1]$. Repetition with resets yields a literal reset cycle of zero excess, by resolving the finitely many reset states and word positions. Its supremum cycle is nonpositive, while its realized weight is zero. Hence its supremum weight is zero and every arc realizes its supremum. This proves the criterion.
+
+If there is a positive cycle, its actual witness has rate $r_0>c$. Choose $m\ge1$ with $b:=U_m/m<r_0$, let $G_*$ bound every physical one-step gain above, and put $C_*=m(G_*-b)$. Each first-reset segment of duration $d$ has gain at most $bd+C_*$: split its uncut prefix into $m$-step blocks and leave between one and $m$ edges, including the reset, for the bound $G_*$. With $M$ exact reset states, every simple reset cycle of rate at least $r_0$ consequently has total duration at most
+
+$$
+T=\left\lfloor\frac{MC_*}{r_0-b}\right\rfloor.
+\tag{10.5}
+$$
+
+The witnessed cycle decomposes into simple cycles, one of rate at least $r_0$. Enumerate actual returns up to $T$, keeping the best realized gain for each endpoint pair and exact duration, and combine them on simple cycles within the same total duration bound. The resulting maximum $R\ge r_0$ lies in $K$. Any simple cycle of greater rate would also satisfy (10.5), a contradiction. For an upper bound on arbitrary long words, apply the same estimate at the intermediate rate $(b+r_0)/2$: cycles above it have bounded duration, and residual simple-path segments contribute only bounded excess above $R$. Together with the bounded initial and terminal contributions this gives $V\le R$. Repeating a maximizing literal cycle gives $V\ge R$, so $V=R$ and an eventually periodic optimizer exists. Nonexpansiveness and a bounded primitive connector transfer both the value and the optimizer to every prescribed Alice start, without asserting exact reachability of a virtual phase. $\square$ [Full proof](../q61-bounded-optimal-switches-20261204/proof.txt)
+
+**Example 10.2 (A fully coupled physical game with dense normalized rows and an attained value).** Put $\alpha=\sqrt2-1$, $s=1-\alpha$, $X=[0,1]$, and Alice vertices $a,b$. For every ordered pair of vertices install both shifts $\kappa=\alpha,\alpha-1$, with guards $[0,s]$ and $[s,1]$, respectively. An edge of reward $\tau$ and guard $[l,u]$ is the actual complete two-state payoff matrix
+
+$$
+Q(\kappa,\tau,l,u)=
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+\tag{10.6}
+$$
+
+Its physical update is $x'=\operatorname{clip}_{[l,u]}(x)+\kappa$ and its mean gain is $\tau-\tfrac12\operatorname{dist}(x,[l,u])$. Retain every strict clipping side. On $a$-loops put $\tau=\kappa/2$, on $b$-loops put $\tau=0$, and on both cross directions put $\tau=-2$. All translated guards lie in $X$, so $X$ is invariant. Alice is primitive and Bob is complete. Every generic transfer is complete on both vertex tracks, and literal self-loop coverage holds.
+
+Theorem 10.1 applies with $c=0$, $H_a=1/2$, $H_b=0$, and $\eta=1$. The reduced cross rewards are $-2+x/2$ for $a\to b$ and $-2-(x+\kappa)/2$ for $b\to a$. On their closed guards these are at most $-3/2$ and $-2$, respectively.
+
+From the literal zero seed at $a$, let $x_n=\{n\alpha\}$ and $x_0=0$. After time zero this orbit hits neither the origin nor the guard threshold $s$; it also never has physical phase $1$. Every uncut color path has this same phase. The exact best gains at $a,b$, for $n\ge1$, are
+
+$$
+A_n=\frac{x_n}{2},\qquad
+B_n=-2+\frac12\max_{0\le j<n}x_j.
+\tag{10.7}
+$$
+
+Indeed any uninterrupted $a$-loop episode telescopes to half its phase difference, of absolute value at most $1/2$. A path with $k$ crosses has gain at most $-2k+(k+1)/2$. For $k\ge2$ this is at most $-5/2$, below both the no-cross $a$ gain and an available one-cross gain, which is at least $-2$. One cross after $j$ initial $a$-loops gives $x_j/2-2$, proving (10.7).
+
+Since $A_n>B_n$, the normalized row is $(0,B_n-A_n)$. Density gives $\max_{j<n}x_j\to1$, and subsequences have $x_n\to t$ for every $t\in[0,1]$. Hence the accumulation set of the second normalized entry is exactly $[-2,-3/2]$. In particular these bounded normalized rows are infinite, so even the admissible finite-row hypothesis fails. Full generic coupling alone does not restore finiteness.
+
+Nevertheless the full physical value is $V=0$, and it is attained. On any physical $a$-loop, writing $p=\operatorname{clip}_{[l,u]}(x)$ gives
+
+$$
+g_e(x)=\kappa/2-|x-p|/2\le(x'-x)/2.
+$$
+
+Each physical $a$-episode gains at most $1/2$. The $b$ self-loops gain at most zero and each cross at most $-2$. A word with $k$ crosses has total mean gain at most $(k+1)/2-2k\le1/2$. The free-endpoint minimum differs from the mean score by $-|x_n|/2$, a bounded terminal correction, so this proves $V\le0$. For attainment, repeat the positive-shift $a$-loop. Its physical phase reaches $1$ after finitely many steps; thereafter the clipping distance is $\alpha$ and the gain is $\alpha/2-\alpha/2=0$. A primitive connector permits this eventually periodic word from either Alice start. Thus $V=0$ is attained despite the dense accumulation of normalized rows. [Full proof and dense fixture](../q61-bounded-optimal-switches-20261204/dense-fixture.txt)
+
+The exact replay from the zero seed checked 8,192 steps and observed 5,746 distinct normalized rows. It compared 2,728 finite Alice words against 149,792 enumerated Bob walks with free endpoints. The unrestricted Meyerovitch–Young Question 6.1 remains open.
+
+**推论 10.3 (Phase-dependent availability of vertex changes).** The conclusion of Theorem 10.1 holds if intervertex uncut edges are available only on their native open cells. The other hypotheses, including the self-loops on every phase and the strict negative reduced reward of every uncut vertex change, suffice.
+
+*Proof.* Form the directed graph of intervertex edges eligible on at least one nonempty open phase cell. For each such edge fix an eligible open interval. Exact finite covers by backward rotation translates give a uniform $N$ so each chosen interval is hit in the next $N$ positions from every phase. The endpoints of any actual cut-free tail are connected in this graph. With $m$ Alice vertices, a simple path between them uses at most $m-1$ intervertex edges. One can realize that path in at most $T=(m-1)N$ steps by waiting with self-loops. For any specified duration $d\ge T$, fill the remaining steps with self-loops at the terminal vertex. The replacement starts with the same prefix record and ends at the same vertex and physical phase, because the terminal phase is $R^d(t)$. Its reduced reward is at least $-(m-1)D$, where $-D$ bounds the reduced intervertex rewards below. Both endpoint potentials cancel in the comparison. A tail with $k$ changes has reduced reward at most $-\eta k$. Hence an optimum for any specified terminal track at duration $d\ge T$ can use at most $\lfloor((m-1)D)/\eta\rfloor$ changes. Shorter tails use fewer than $T$ changes. The chronological density argument of Theorem 10.1 then applies with this uniform bound and the native eligible cells. If there are no eligible open intervertex edges, the regular tails use self-loops. Literal opportunities at cuts lie in the exact seed prefixes. $\square$ [Proof](../q61-bounded-optimal-switches-20261204/proof.txt)
+
+**推论 10.4 (Dense rows with both attainment outcomes).** In Example 10.2 replace the $a$ self-loop reward by $\beta\kappa$ for $\beta\in K\cap(0,1/2]$. The normalized rows from the zero seed at $a$ have accumulation interval $[-2,-2+\beta]$ in their second entry. The physical value is zero, and an eventually periodic word attains it exactly when $\beta=1/2$.
+
+*Proof.* The best uncut gains are $\beta x_n$ at $a$ and $-2+\beta\max_{j<n}x_j$ at $b$, by the same telescoping and switching-cost argument as in Example 10.2. Density gives the stated accumulation set. Write $p$ for the projection onto an edge's uncut guard and put $d=x-p$. Use potentials $\Phi_a(x)=\beta x$ and $\Phi_b(x)=0$. For any edge, the excess of potential increase over physical mean gain is $|d|/2-\beta d$ on an $a$ self-loop, $|d|/2$ on a $b$ self-loop, and at least $2-\beta$ on a cross edge. These are nonnegative. Telescoping and uncut rotation prove $V=0$. A periodic word with vertex changes loses at a positive rate by the cross-edge lower bound. A loop-only period of length $p_0$ has net uncut displacement $D_0=p_0\alpha-r\ne0$ for an integer $r$. Over $q$ periods the total absolute overshoot is at least $q|D_0|-1$. If $\beta<1/2$ the loss is at least $(1/2-\beta)$ times that overshoot and hence the rate is strictly negative. For $\beta=1/2$ the positive $a$ self-loop attains rate zero. $\square$ [Exact physical fixture](../q61-bounded-optimal-switches-20261204/dense-fixture.txt)
+
+## 追加锚（本行以下为增补区）
