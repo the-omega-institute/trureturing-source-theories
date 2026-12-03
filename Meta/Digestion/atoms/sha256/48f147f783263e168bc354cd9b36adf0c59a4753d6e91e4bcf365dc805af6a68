@@ -1,0 +1,29 @@
+**Theorem 19.4 (Free-marginal conditional independence transfer).** Let $P$ be on $(Y,X_1,\ldots,X_k)$. In the null, $Y^n$ has any law and the $X_i^n$ are independent conditional on $Y^n$. All but a specified subset $J$ of the sequence kernels are covariant: $Q_i(\sigma x_i^n\mid\sigma y^n)=Q_i(x_i^n\mid y^n)$ for every position permutation $\sigma$. Use $\pi_J$ as above and put
+
+$$
+G_\pi(\nu)=\sum_{B\in\pi}H_\nu(X_B\mid Y)-H_\nu(X_1,\ldots,X_k\mid Y)
+=\sum_y\nu_Y(y)C_\pi(\nu_{X\mid y}).
+$$
+
+Then for every $R>0$,
+
+$$
+e_P(R)=\min_{\nu\in\Delta(S):\,G_{\pi_J}(\nu)\le R}D(\nu\|P),\qquad
+s_P=\min_{\nu\in\Delta(S)}\max\{D(\nu\|P),G_{\pi_J}(\nu)\}.
+$$
+
+The same exponents hold for iid conditionally independent block laws. When at most one leaf kernel is unrestricted, the blocks are singletons and these formulas apply to iid conditionally independent leaves and to the original fully permutation-invariant Markov class (44). A finite union of allowed $J$ uses $\min_JG_{\pi_J}$.
+
+Proof. At each fixed $y^n$ a grouped $J$ kernel is a mixture of products of Dirac outputs. Its pointwise worst acceptance is attained by such a tuple, so grouping again changes no supremum, including before symmetrization. Simultaneous averaging preserves the iid $P$ law and the null class. Given $y^n$, the stabilizer of that string acts transitively on each conditional type class. A covariant kernel is therefore uniform conditional on its $(Y,X_B)$ type. The number of joint outputs of type $\nu$ is $|\mathsf T_\nu|/|\mathsf T_{\nu_Y}|$. Dividing by the conditional block-type sizes $|\mathsf T_{\nu_{YB}}|/|\mathsf T_{\nu_Y}|$ gives the exact fiber ratio
+
+$$
+m_Y(\nu\mid(\nu_{YB})_B)
+=\frac{|\mathsf T_\nu|\,|\mathsf T_{\nu_Y}|^{|\pi|-1}}
+{\prod_{B\in\pi}|\mathsf T_{\nu_{YB}}|}
+=\operatorname{poly}(n)^{\pm1}e^{-nG_\pi(\nu)}.
+$$
+
+If there is an exceptional block, fix its output string too; the stabilizer of $y^n$ is transitive on its conditional type, so the same equal-fiber counting proves the ratio. Conditioning on all marginal types bounds any null type probability by the upper polynomial bound. Each compatible tuple is attained by fixing a $y^n$ and the exceptional output, and drawing the other outputs conditionally uniform. These kernels extend covariantly to the whole orbit of $y^n$ because their conditional uniform laws are invariant under its stabilizer; define them by uniform independent outputs on other orbits. A deterministic exceptional tuple splits into the original unrestricted coordinate kernels. With no exception use conditional uniform outputs on every leaf. Thus the exact symmetrized supremum is the maximum of the corresponding fiber sums, just as in Proposition 19.2.
+
+For the original class (44), take $Y^n$ uniform on its type class and all conditional outputs uniform in their designated types. This is an invariant joint Markov law and attains the same ratio. Conversely an invariant joint Markov law admits covariant conditional kernels on its positive-probability input orbits, extended as above elsewhere, so it satisfies the upper bound. The empirical iid Markov block law $\nu_Y\prod_B\nu_{B\mid Y}$ has divergence $G_\pi(\nu)$ from $\nu$, joint-type probability at least a reciprocal polynomial times $e^{-nG_\pi(\nu)}$, and uniform conditional distribution within the joint type. Consequently the type arguments of Theorem 19.3 prove both rate bounds for all these classes. At a boundary $G_\pi(\nu)=R>0$, some positive-weight $Y$ slice has positive block correlation; apply Lemma 19.1 only in that slice, keeping $\nu_Y$ fixed and every positive support cell positive. This decreases $G_\pi$ and preserves support, supplying the required strict approximants. The symmetric proof and the finite-union argument require no other change.
+

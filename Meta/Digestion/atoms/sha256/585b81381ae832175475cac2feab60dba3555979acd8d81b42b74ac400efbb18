@@ -1,0 +1,15 @@
+**Lemma 19.1 (Strict descent by positive noisy posteriors).** If $C_\pi(\nu)>0$, there are laws arbitrarily close to $\nu$, with exactly its support, having strictly smaller $C_\pi$. More precisely, regarding the $b=|\pi|$ blocks as variables $A_i$, observe each through $K_i=\delta\operatorname{Id}+(1-\delta)U_i$, $0<\delta<1$, where $U_i$ outputs the uniform law on its alphabet. With observations $W_i$, and $\nu^w=\operatorname{law}(A\mid W=w)$,
+
+$$
+C_\pi(\nu)=\operatorname{TC}(W)
++\sum_{i=1}^b I(A_i;W_{-i}\mid W_i)
++\sum_w\Pr(W=w)C_\pi(\nu^w),
+\qquad
+\operatorname{TC}(W)\ge\tfrac12(\delta/2)^{2b}
+\left\|\nu-\bigotimes_i\nu_i\right\|_1^2>0.
+$$
+
+Every posterior has exactly the support of $\nu$; as $\delta\downarrow0$ all of them tend to $\nu$ uniformly in $w$. At least one has correlation at most $C_\pi(\nu)-\operatorname{TC}(W)$.
+
+Proof. The total correlation of the coordinate pairs $(A_i,W_i)$ equals $C_\pi(\nu)$: conditional independence and locality of the channels cancel $\sum_iH(W_i\mid A_i)$ against $H(W\mid A)$. Expanding instead first in $W$ gives $\operatorname{TC}(W)+\sum_iH(A_i\mid W_i)-H(A\mid W)$. Inserting $H(A_i\mid W_i)=H(A_i\mid W)+I(A_i;W_{-i}\mid W_i)$ gives the identity and the posterior bound. All likelihood factors are positive and converge uniformly to the same positive constant for each output, proving the support and convergence assertions. Moreover $K_i^{-1}=\delta^{-1}\operatorname{Id}-(\delta^{-1}-1)U_i$ has induced $\ell^1$ norm at most $2/\delta$. The difference between the observed joint law and the product of its marginals is $(\bigotimes_iK_i)(\nu-\bigotimes_i\nu_i)$. Applying the inverse norm bound and Pinsker's inequality proves the displayed strict lower bound. This works also for dependence invisible in every pairwise marginal.
+

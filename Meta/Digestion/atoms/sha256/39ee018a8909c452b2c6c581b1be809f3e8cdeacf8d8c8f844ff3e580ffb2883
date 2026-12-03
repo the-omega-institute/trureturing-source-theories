@@ -1,0 +1,59 @@
+**Proposition 19.6 (Opening rare support: exact lift and matching binomial count).** Let $P_0,P_1$ have the same $XY$ marginal $M$, and suppose $P_1$ is positive on $A=\{(x,y,z):M(x,y)>0\}$. Put $S_0=\operatorname{supp}P_0$, $P_\epsilon=(1-\epsilon)P_0+\epsilon P_1$, and compute $w<1$ and $R_0=-\log w$ from $S_0$ as in Theorem 19.5. Set $u=1-w$. For $0<R<R_0$ there is a unique $m_R\in(0,u)$ with $d(m_R\|u)=R$, where $d$ is binary relative entropy, and
+
+$$
+\begin{aligned}
+e_{P_\epsilon}(R)&=m_R\log(1/\epsilon)
++\min_{\substack{\nu\in\Delta(A):\,B(\nu)\le R\\\nu(S_0^c)=m_R}}F(\nu)+o(1),\\
+F(\nu)&=\sum_{a\in S_0}\nu(a)\log\frac{\nu(a)}{P_0(a)}
++\sum_{a\in A\setminus S_0}\nu(a)\log\frac{\nu(a)}{P_1(a)}.
+\end{aligned}
+$$
+
+Here $B$ uses the fixed $M$, and $a$ denotes a full triple. These formulas hold for each of the three recovery classes in Theorem 19.5. For $R\ge R_0$,
+
+$$
+\lim_{\epsilon\downarrow0}e_{P_\epsilon}(R)
+=\min_{\nu\in\Delta(S_0):\,B(\nu)\le R}D(\nu\|P_0).
+$$
+
+At $R=R_0$ this finite limit differs from $e_{P_0}(R_0)=+\infty$; for $R>R_0$ it equals $e_{P_0}(R)$.
+
+Proof. For any $\nu\in\Delta(A)$ the KL chain rule gives
+
+$$
+B(\nu)=\min_qD(\nu\|Mq),\qquad
+D(\nu\|Mq)=B(\nu)+\sum_y\nu_Y(y)D(\nu_{Z\mid y}\|q_{Z\mid y}).
+$$
+
+Every recovery law $Mq$ puts mass at least $u$ on $S_0^c$. For $m=\nu(S_0^c)\le u$, binary coarse graining and monotonicity in its second argument give $B(\nu)\ge d(m\|u)$. This bound has an exact lift: take $Q_*=Mq_*$ with $q_*(z\mid y)=1_{z=z_*(y)}$ maximizing support probability, so $Q_*(S_0)=w$, and set
+
+$$
+\nu_m(a)=\begin{cases}
+\dfrac{1-m}{w}Q_*(a),&a\in S_0,\\
+\dfrac{m}{u}Q_*(a),&a\in A\setminus S_0.
+\end{cases}
+\qquad
+B(\nu_m)=D(\nu_m\|Q_*)=d(m\|u)\quad(0\le m\le u).
+$$
+
+The equality follows from the upper bound $B\le D(\cdot\|Q_*)$ and the matching coarse-graining lower bound. The function $d(m\|u)$ strictly decreases from $R_0$ to zero on $[0,u]$, so $m_R$ is exactly the least outside mass in the compact feasible set $K_R=\{\nu\in\Delta(A):B(\nu)\le R\}$, and its minimum-mass face is nonempty.
+
+Uniformly on $\Delta(A)$,
+
+$$
+D(\nu\|P_\epsilon)=\nu(S_0^c)\log(1/\epsilon)+F(\nu)+O(\epsilon).
+$$
+
+Indeed on $S_0$ the logarithms of $P_\epsilon/P_0$ are uniformly $O(\epsilon)$, and off $S_0$ one has $P_\epsilon=\epsilon P_1$ exactly. The continuous $F$ is bounded. The support $A$ has recovery endpoint zero, so Theorem 19.5 identifies $e_{P_\epsilon}(R)$ with the minimum of this expression on $K_R$. A minimizer on the minimum-mass face gives the asserted upper bound. Any minimizing sequence $\nu_\epsilon$ has outside mass tending to $m_R$, since otherwise its positive excess times $\log(1/\epsilon)$ would exceed that upper bound. Compactness, continuity of $F$, and nonnegativity of that excess give the matching constant by taking subsequences. For $R\ge R_0$, the minimum feasible outside mass is zero; the same argument gives the second formula, since $F=D(\cdot\|P_0)$ on $\Delta(S_0)$. For $R<R_0$ the first formula diverges to $+\infty$, agreeing with the hard-support exponent; the exceptional positive-rate limit is at equality.
+
+There is also exact finite-sample attainment of the leading coefficient. Let $N=\sum_{t=1}^n1_{(X_t,Y_t,Z_t)\notin S_0}$ and let $g:\{0,\ldots,n\}\to[0,1]$ be nonincreasing. Conditional on the entire $y^n,z^n$ under any recovery kernel, the indicators are independent Bernoulli variables with probabilities $1-b(y_t,z_t)\ge u(y_t):=1-\max_zb(y_t,z)$. Coupling these Bernoulli variables with common uniforms proves that the maximal expectation of $g(N)$ is attained by the coordinatewise deterministic kernel $z_*(y_t)$. Averaging iid $Y_t\sim M_Y$, the resulting indicators are iid Bernoulli with parameter $\sum_yM_Y(y)u(y)=u$. Under $P_\epsilon$ they are iid Bernoulli with parameter $p_\epsilon=\epsilon v$, $v=P_1(S_0^c)>0$. Hence the two exact risks for the acceptance test $g(N)$ are
+
+$$
+\beta_n(g)=\sum_{j=0}^ng(j)\binom nj u^j(1-u)^{n-j},\qquad
+\alpha_n(g)=1-\sum_{j=0}^ng(j)\binom nj p_\epsilon^j(1-p_\epsilon)^{n-j}.
+$$
+
+For small $\epsilon$ with $p_\epsilon<m_R$, use the randomized lower-count threshold that fills null probability exactly $e^{-nR}$. Binomial type bounds, or Stirling's formula, give $-n^{-1}\log\Pr\{\operatorname{Bin}(n,u)\le\lfloor nm\rfloor\}\to d(m\|u)$ for $0<m<u$; strict monotonicity forces its threshold divided by $n$ to tend to $m_R$. The first error lies between the two upper tails with and without the boundary count, so its exponent is $d(m_R\|p_\epsilon)=m_R\log(1/\epsilon)+O(1)$. This proves the matching coefficient by a statistic with an exact worst-null binomial law, while the full type test supplies the constant term above.
+
+The author/reviewer inputs for this continuation are `support-preserving-multipartite-rates.txt`, `multipartite-type-fibers-and-noisy-descent.txt`, `conditional-independence-testing-and-recovery-endpoint.txt` and `rare-support-opening-recovery-rates.txt` (2026-12-03), assembled here by Codex; Lemma 19.1 uses their posterior construction in place of analytic descent. The cited local Tomamichel–Hayashi v3 and Lapidoth–Pfister v3 extracts were read for sampling and attribution scope. External priority remains unclaimed. This is an ordinary mathematical source continuation, with no new UC-network reduction or formal-verification assertion. Earlier manuscript bytes, numbering, authorship, source metadata and licenses are retained.
+

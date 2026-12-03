@@ -1,0 +1,28 @@
+**Proposition 19.2 (Exact type fibers and unrestricted coordinate blocks).** Let $P$ be on $\mathcal X_1\times\cdots\times\mathcal X_k$. Fix a subset $J$ of coordinates. In $\mathcal Q_n^J$, the coordinate sequence laws are independent, arbitrary for $i\in J$, and permutation invariant for $i\notin J$. If $J\ne\varnothing$, let $\pi_J$ consist of the block $J$ and the remaining singleton blocks; if $J=\varnothing$, use all singleton blocks. At every $n$, for every test, its worst acceptance over $\mathcal Q_n^J$ is unchanged if the sequences in $J$ are allowed one arbitrary joint block law. After averaging the test over simultaneous permutations of all positions, write $t_\nu$ for its acceptance on joint type $\nu$ and $\mathsf T_\nu$ for that type class. Then the exact worst acceptance is
+
+$$
+\beta_n(t)=\max_\lambda\sum_{\nu:\,\nu_B=\lambda_B\ (B\in\pi_J)}
+m_\pi(\nu\mid\lambda)t_\nu,
+\qquad
+m_\pi(\nu\mid\lambda)=\frac{|\mathsf T_\nu|}{\prod_{B\in\pi_J}|\mathsf T_{\lambda_B}|}.
+$$
+
+Here $\lambda$ ranges over tuples of block $n$-types. For a prescribed $\beta\in[0,1]$, maximal $P^{\otimes n}$ acceptance separates into one finite Neyman–Pearson optimization per $\lambda$: fill mass $\beta$ in decreasing order of $P^{\otimes n}(\mathsf T_\nu)/m_\pi(\nu\mid\lambda)$, with at most one randomized boundary type in each fiber (unused mass and zero-ratio ties are harmless).
+
+Proof. Fix the laws outside $J$. Every joint string in $J$ is realizable by a product of Dirac laws on its separate coordinates. Every joint block law is a convex combination of these strings, so the supremum of the linear acceptance functional is unchanged. The null class is stable under simultaneous permutations, while $P^{\otimes n}$ is invariant; averaging therefore preserves first error and cannot increase worst acceptance.
+
+For a block type $\lambda_B$, an invariant sequence law is uniform conditional on that type. If there is an arbitrary block, fix any one of its strings of type $\lambda_J$. The number of compatible collections of the other block strings with joint type $\nu$ is $|\mathsf T_\nu|/|\mathsf T_{\lambda_J}|$: simultaneous permutations act transitively on the exceptional type class and give equal fibers over its strings. Dividing by the other type-class sizes gives $m_\pi$. With no exceptional block the ratio follows directly by independent uniform sampling. Conditioning arbitrary null laws on their block types proves the upper bound, and fixing the exceptional string and taking the other blocks uniform attains every fiber distribution. The exceptional string splits into Dirac coordinate laws, so this attainment is in the original class. Each $\nu$ belongs to exactly one $\lambda$; thus the constraints $\sum m_\pi t_\nu\le\beta$ are independent knapsack problems with fractional choices $0\le t_\nu\le1$, giving the stated ordering.
+
+For later use, multinomial bounds give, uniformly over $n$-types,
+
+$$
+\operatorname{poly}(n)^{-1}e^{-nC_\pi(\nu)}
+\le m_\pi(\nu\mid(\nu_B)_B)
+\le\operatorname{poly}(n)e^{-nC_\pi(\nu)},\qquad
+\operatorname{poly}(n)^{-1}e^{-nD(\nu\|P)}
+\le P^{\otimes n}(\mathsf T_\nu)\le e^{-nD(\nu\|P)}
+\quad(\nu\in\Delta(S)).
+$$
+
+The second probability is zero for unsupported types. Throughout this section polynomial factors have fixed degrees depending only on the finite alphabets and the specified finite family of partitions. For iid products over the block alphabets, the displayed formula for $\beta_n(t)$ is an upper bound and a lower bound up to a polynomial factor: the empirical block product assigns its tuple of marginal types probability at least $(n+1)^{-\sum_B|\mathcal X_B|}$ and has conditional joint-type law $m_\pi$ there. This comparison concerns block-iid products; for $|J|>1$ they need not be independent across the original coordinates.
+

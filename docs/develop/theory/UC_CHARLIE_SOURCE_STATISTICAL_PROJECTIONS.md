@@ -1526,3 +1526,211 @@ If $|\log P'_{ij}-\log P_{ij}|\le\eta$, every affinity, and hence $V,W$, changes
 The supplied inputs are `perturbation-proof.txt`, `rational-witness-proof.txt` and `rational-symmetric-gap.py` (2026-12-03). Codex assembled the analytic argument and embedded the complete certificate, replayed with Python-flint 0.6.0; its output is `Certified logarithmic gap > 5e-13`, partition size `7351`, and `RATIONAL_RECTANGULAR_SYMMETRIC_GAP_PASSED`. Earlier manuscript bytes, atoms, numbering, authorship, source metadata and licenses are retained. Independent review and final publication are caller-owned; these are source-level proofs without a Lean-verification claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Finite-support multipartite testing, coordinate blocks and recovery
+
+This continuation is based on pinned `dev` revision `bdfe60660f5da7d60ed303878f1f6a78d9a2f124` and retains the external product-experiment scope of §§15–18. The original sampling classes are Tomamichel–Hayashi, [arXiv:1511.04874v3](https://arxiv.org/abs/1511.04874v3), Eq. (41) and Proposition 15 (independent coordinate sequences, all but one permutation invariant), Eq. (44) and Proposition 18 (permutation-invariant Markov laws), and Eq. (42) and Proposition 16 (recovery with a fixed marginal). The original binary hypothesis-testing tradeoff for iid bipartite products is Lapidoth–Pfister, [arXiv:1805.11059v3](https://arxiv.org/abs/1805.11059v3), Corollary 2; their Theorem 3 identifies its Rényi biconjugate, and Example 14 already shows a gap. Here arbitrary finite supports, coordinate blocks and the exact recovery endpoint are treated directly by types. No general equality with that biconjugate or external priority is claimed.
+
+All alphabets are finite and nonempty, all logarithms are natural, and $0\log0=0$. Write $S=\operatorname{supp}P$ and $\Delta(S)$ for laws supported on $S$; $D(\nu\|P)$ is continuous there. A randomized test $T_n$ accepts $P^{\otimes n}$, with $\alpha_n=1-\mathbb E_{P^{\otimes n}}T_n$ and $\beta_n=\sup_{Q\in\mathcal Q_n}\mathbb E_QT_n$. For $R>0$ put
+
+$$
+a_n(R)=\inf_{\beta_n\le e^{-nR}}\alpha_n,\qquad
+e_P(R)=\lim_{n\to\infty}-n^{-1}\log a_n(R),\qquad
+s_P=\lim_{n\to\infty}-n^{-1}\log\inf_{T_n}(\alpha_n+\beta_n).
+$$
+
+The limits asserted below exist; using $\max(\alpha_n,\beta_n)$ instead of their sum gives the same $s_P$, and $-\log0=+\infty$. For a partition $\pi$ of the coordinates define the block total correlation
+
+$$
+C_\pi(\nu)=D\!\left(\nu\middle\|\bigotimes_{B\in\pi}\nu_B\right)
+=\sum_{B\in\pi}H(\nu_B)-H(\nu).
+$$
+
+**Lemma 19.1 (Strict descent by positive noisy posteriors).** If $C_\pi(\nu)>0$, there are laws arbitrarily close to $\nu$, with exactly its support, having strictly smaller $C_\pi$. More precisely, regarding the $b=|\pi|$ blocks as variables $A_i$, observe each through $K_i=\delta\operatorname{Id}+(1-\delta)U_i$, $0<\delta<1$, where $U_i$ outputs the uniform law on its alphabet. With observations $W_i$, and $\nu^w=\operatorname{law}(A\mid W=w)$,
+
+$$
+C_\pi(\nu)=\operatorname{TC}(W)
++\sum_{i=1}^b I(A_i;W_{-i}\mid W_i)
++\sum_w\Pr(W=w)C_\pi(\nu^w),
+\qquad
+\operatorname{TC}(W)\ge\tfrac12(\delta/2)^{2b}
+\left\|\nu-\bigotimes_i\nu_i\right\|_1^2>0.
+$$
+
+Every posterior has exactly the support of $\nu$; as $\delta\downarrow0$ all of them tend to $\nu$ uniformly in $w$. At least one has correlation at most $C_\pi(\nu)-\operatorname{TC}(W)$.
+
+Proof. The total correlation of the coordinate pairs $(A_i,W_i)$ equals $C_\pi(\nu)$: conditional independence and locality of the channels cancel $\sum_iH(W_i\mid A_i)$ against $H(W\mid A)$. Expanding instead first in $W$ gives $\operatorname{TC}(W)+\sum_iH(A_i\mid W_i)-H(A\mid W)$. Inserting $H(A_i\mid W_i)=H(A_i\mid W)+I(A_i;W_{-i}\mid W_i)$ gives the identity and the posterior bound. All likelihood factors are positive and converge uniformly to the same positive constant for each output, proving the support and convergence assertions. Moreover $K_i^{-1}=\delta^{-1}\operatorname{Id}-(\delta^{-1}-1)U_i$ has induced $\ell^1$ norm at most $2/\delta$. The difference between the observed joint law and the product of its marginals is $(\bigotimes_iK_i)(\nu-\bigotimes_i\nu_i)$. Applying the inverse norm bound and Pinsker's inequality proves the displayed strict lower bound. This works also for dependence invisible in every pairwise marginal.
+
+**Proposition 19.2 (Exact type fibers and unrestricted coordinate blocks).** Let $P$ be on $\mathcal X_1\times\cdots\times\mathcal X_k$. Fix a subset $J$ of coordinates. In $\mathcal Q_n^J$, the coordinate sequence laws are independent, arbitrary for $i\in J$, and permutation invariant for $i\notin J$. If $J\ne\varnothing$, let $\pi_J$ consist of the block $J$ and the remaining singleton blocks; if $J=\varnothing$, use all singleton blocks. At every $n$, for every test, its worst acceptance over $\mathcal Q_n^J$ is unchanged if the sequences in $J$ are allowed one arbitrary joint block law. After averaging the test over simultaneous permutations of all positions, write $t_\nu$ for its acceptance on joint type $\nu$ and $\mathsf T_\nu$ for that type class. Then the exact worst acceptance is
+
+$$
+\beta_n(t)=\max_\lambda\sum_{\nu:\,\nu_B=\lambda_B\ (B\in\pi_J)}
+m_\pi(\nu\mid\lambda)t_\nu,
+\qquad
+m_\pi(\nu\mid\lambda)=\frac{|\mathsf T_\nu|}{\prod_{B\in\pi_J}|\mathsf T_{\lambda_B}|}.
+$$
+
+Here $\lambda$ ranges over tuples of block $n$-types. For a prescribed $\beta\in[0,1]$, maximal $P^{\otimes n}$ acceptance separates into one finite Neyman–Pearson optimization per $\lambda$: fill mass $\beta$ in decreasing order of $P^{\otimes n}(\mathsf T_\nu)/m_\pi(\nu\mid\lambda)$, with at most one randomized boundary type in each fiber (unused mass and zero-ratio ties are harmless).
+
+Proof. Fix the laws outside $J$. Every joint string in $J$ is realizable by a product of Dirac laws on its separate coordinates. Every joint block law is a convex combination of these strings, so the supremum of the linear acceptance functional is unchanged. The null class is stable under simultaneous permutations, while $P^{\otimes n}$ is invariant; averaging therefore preserves first error and cannot increase worst acceptance.
+
+For a block type $\lambda_B$, an invariant sequence law is uniform conditional on that type. If there is an arbitrary block, fix any one of its strings of type $\lambda_J$. The number of compatible collections of the other block strings with joint type $\nu$ is $|\mathsf T_\nu|/|\mathsf T_{\lambda_J}|$: simultaneous permutations act transitively on the exceptional type class and give equal fibers over its strings. Dividing by the other type-class sizes gives $m_\pi$. With no exceptional block the ratio follows directly by independent uniform sampling. Conditioning arbitrary null laws on their block types proves the upper bound, and fixing the exceptional string and taking the other blocks uniform attains every fiber distribution. The exceptional string splits into Dirac coordinate laws, so this attainment is in the original class. Each $\nu$ belongs to exactly one $\lambda$; thus the constraints $\sum m_\pi t_\nu\le\beta$ are independent knapsack problems with fractional choices $0\le t_\nu\le1$, giving the stated ordering.
+
+For later use, multinomial bounds give, uniformly over $n$-types,
+
+$$
+\operatorname{poly}(n)^{-1}e^{-nC_\pi(\nu)}
+\le m_\pi(\nu\mid(\nu_B)_B)
+\le\operatorname{poly}(n)e^{-nC_\pi(\nu)},\qquad
+\operatorname{poly}(n)^{-1}e^{-nD(\nu\|P)}
+\le P^{\otimes n}(\mathsf T_\nu)\le e^{-nD(\nu\|P)}
+\quad(\nu\in\Delta(S)).
+$$
+
+The second probability is zero for unsupported types. Throughout this section polynomial factors have fixed degrees depending only on the finite alphabets and the specified finite family of partitions. For iid products over the block alphabets, the displayed formula for $\beta_n(t)$ is an upper bound and a lower bound up to a polynomial factor: the empirical block product assigns its tuple of marginal types probability at least $(n+1)^{-\sum_B|\mathcal X_B|}$ and has conditional joint-type law $m_\pi$ there. This comparison concerns block-iid products; for $|J|>1$ they need not be independent across the original coordinates.
+
+**Theorem 19.3 (Finite-support product rates and the sharp loss of symmetry).** For $\mathcal Q_n^J$ and every $R>0$,
+
+$$
+e_P(R)=\min_{\nu\in\Delta(S):\,C_{\pi_J}(\nu)\le R}D(\nu\|P),\qquad
+s_P=\min_{\nu\in\Delta(S)}\max\{D(\nu\|P),C_{\pi_J}(\nu)\}.
+$$
+
+These are also the exponents for iid products over the blocks of $\pi_J$. In particular, for all-but-one invariant coordinate sequences, and for fully iid coordinate products, $C_{\pi_J}$ is the ordinary total correlation $\sum_iH(\nu_i)-H(\nu)$, on every finite support. If $J$ may be chosen from a fixed nonempty finite family, use $C(\nu)=\min_J C_{\pi_J}(\nu)$ in both formulas.
+
+Proof. Symmetrize first as in Proposition 19.2. There are polynomially many types. Accept only supported types with $C(\nu)>R+c\log(n+1)/n$, where $c$ absorbs the type count and all upper polynomial factors. This ensures the exact constraint $\beta_n\le e^{-nR}$. The type bounds and compactness of $\Delta(S)$ show $\liminf -n^{-1}\log a_n(R)\ge\min_{C\le R}D(\nu\|P)$.
+
+Conversely fix $\nu\in\Delta(S)$ with $C(\nu)<R$, choose an attaining partition, and approximate $\nu$ by supported $n$-types $\nu_n$. The null attaining its type fiber has mass at least $\operatorname{poly}(n)^{-1}e^{-nC_{\pi}(\nu_n)}$ on that type. Thus every admissible symmetrized test has $t_{\nu_n}\le\operatorname{poly}(n)e^{-n(R-C_\pi(\nu_n))}\to0$, and its first error is at least $(1-o(1))P^{\otimes n}(\mathsf T_{\nu_n})$. The resulting upper exponent is $D(\nu\|P)$. For a point with $C(\nu)=R>0$, apply Lemma 19.1 to a partition attaining the minimum: its nearby posteriors stay in $S$ and have $C\le C_\pi<R$. Continuity of divergence therefore makes the strict-sublevel infimum equal the closed-sublevel minimum. This proves the asymmetric limit. The empirical block-iid null has the same type exponent and is uniform within each type, so the same converse holds for block-iid products even without first symmetrizing; the achieving test already works for the larger class.
+
+For the symmetric bound, reject unsupported types and supported types with $D(\nu\|P)\ge C(\nu)$. Each rejected supported type has first-error cost $D=\max(D,C)$, and each accepted type has null-error cost at least $C=\max(D,C)$. Summing gives the lower bound on the symmetric exponent. Conversely approximate a minimizing supported law by supported types and use the fiber null for an attaining partition. On that type the two errors contribute $p(1-t)$ and $qt$, where $p=P^{\otimes n}(\mathsf T_\nu)$ and $q\ge\operatorname{poly}(n)^{-1}e^{-nC(\nu)}$ up to a vanishing change of exponent. Their sum is at least $\min(p,q)$ and their maximum at least half that value, giving the upper exponent $\max(D,C)$. The empirical block-iid null gives the identical bound. No descent argument is needed for this symmetric formula. A finite union of classes changes only the fixed polynomial factors; in the converse choose an attaining partition, also at a closed-sublevel boundary.
+
+The all-but-one condition is sharp for general guarantees. If $J$ contains two alphabets with at least two symbols, choose a positive correlated law on that pair and independent positive laws on all remaining coordinates. Then $C_{\pi_J}(P)=0$ but ordinary total correlation is positive. Compactness and $D(\nu\|P)=0$ only at $P$ give strictly positive symmetric exponent and strictly positive first-error exponent for $0<R<\operatorname{TC}(P)$ under the iid coordinate-product null. Both exponents for $\mathcal Q_n^J$ are zero. Indeed $P^{\otimes n}$ itself is a mixture of nulls obtained by fixing the unrestricted pair's two sequences and using the unchanged iid laws on the other coordinates; hence $a_n(R)=1-e^{-nR}$ and $\inf(\alpha_n+\beta_n)=1$ at every $n$.
+
+**Theorem 19.4 (Free-marginal conditional independence transfer).** Let $P$ be on $(Y,X_1,\ldots,X_k)$. In the null, $Y^n$ has any law and the $X_i^n$ are independent conditional on $Y^n$. All but a specified subset $J$ of the sequence kernels are covariant: $Q_i(\sigma x_i^n\mid\sigma y^n)=Q_i(x_i^n\mid y^n)$ for every position permutation $\sigma$. Use $\pi_J$ as above and put
+
+$$
+G_\pi(\nu)=\sum_{B\in\pi}H_\nu(X_B\mid Y)-H_\nu(X_1,\ldots,X_k\mid Y)
+=\sum_y\nu_Y(y)C_\pi(\nu_{X\mid y}).
+$$
+
+Then for every $R>0$,
+
+$$
+e_P(R)=\min_{\nu\in\Delta(S):\,G_{\pi_J}(\nu)\le R}D(\nu\|P),\qquad
+s_P=\min_{\nu\in\Delta(S)}\max\{D(\nu\|P),G_{\pi_J}(\nu)\}.
+$$
+
+The same exponents hold for iid conditionally independent block laws. When at most one leaf kernel is unrestricted, the blocks are singletons and these formulas apply to iid conditionally independent leaves and to the original fully permutation-invariant Markov class (44). A finite union of allowed $J$ uses $\min_JG_{\pi_J}$.
+
+Proof. At each fixed $y^n$ a grouped $J$ kernel is a mixture of products of Dirac outputs. Its pointwise worst acceptance is attained by such a tuple, so grouping again changes no supremum, including before symmetrization. Simultaneous averaging preserves the iid $P$ law and the null class. Given $y^n$, the stabilizer of that string acts transitively on each conditional type class. A covariant kernel is therefore uniform conditional on its $(Y,X_B)$ type. The number of joint outputs of type $\nu$ is $|\mathsf T_\nu|/|\mathsf T_{\nu_Y}|$. Dividing by the conditional block-type sizes $|\mathsf T_{\nu_{YB}}|/|\mathsf T_{\nu_Y}|$ gives the exact fiber ratio
+
+$$
+m_Y(\nu\mid(\nu_{YB})_B)
+=\frac{|\mathsf T_\nu|\,|\mathsf T_{\nu_Y}|^{|\pi|-1}}
+{\prod_{B\in\pi}|\mathsf T_{\nu_{YB}}|}
+=\operatorname{poly}(n)^{\pm1}e^{-nG_\pi(\nu)}.
+$$
+
+If there is an exceptional block, fix its output string too; the stabilizer of $y^n$ is transitive on its conditional type, so the same equal-fiber counting proves the ratio. Conditioning on all marginal types bounds any null type probability by the upper polynomial bound. Each compatible tuple is attained by fixing a $y^n$ and the exceptional output, and drawing the other outputs conditionally uniform. These kernels extend covariantly to the whole orbit of $y^n$ because their conditional uniform laws are invariant under its stabilizer; define them by uniform independent outputs on other orbits. A deterministic exceptional tuple splits into the original unrestricted coordinate kernels. With no exception use conditional uniform outputs on every leaf. Thus the exact symmetrized supremum is the maximum of the corresponding fiber sums, just as in Proposition 19.2.
+
+For the original class (44), take $Y^n$ uniform on its type class and all conditional outputs uniform in their designated types. This is an invariant joint Markov law and attains the same ratio. Conversely an invariant joint Markov law admits covariant conditional kernels on its positive-probability input orbits, extended as above elsewhere, so it satisfies the upper bound. The empirical iid Markov block law $\nu_Y\prod_B\nu_{B\mid Y}$ has divergence $G_\pi(\nu)$ from $\nu$, joint-type probability at least a reciprocal polynomial times $e^{-nG_\pi(\nu)}$, and uniform conditional distribution within the joint type. Consequently the type arguments of Theorem 19.3 prove both rate bounds for all these classes. At a boundary $G_\pi(\nu)=R>0$, some positive-weight $Y$ slice has positive block correlation; apply Lemma 19.1 only in that slice, keeping $\nu_Y$ fixed and every positive support cell positive. This decreases $G_\pi$ and preserves support, supplying the required strict approximants. The symmetric proof and the finite-union argument require no other change.
+
+**Theorem 19.5 (Fixed-marginal recovery and its exact support endpoint).** Let $P$ be on $(X,Y,Z)$, $M=P_{XY}$, and let $\mathcal Q_n=\{M^{\otimes n}Q_{Z^n\mid Y^n}\}$ as in (42). For arbitrary sequence kernels, covariant kernels, and iid kernels the same conclusions below hold. Define on $\Delta(S)$
+
+$$
+\begin{aligned}
+B(\nu)&=D(\nu_{XY}\|M)+I_\nu(X;Z\mid Y)\\
+&=D(\nu_Y\|M_Y)+\sum_{y,z}\nu(y,z)D(\nu_{X\mid y,z}\|M_{X\mid y}),\\
+b(y,z)&=\sum_{x:(x,y,z)\in S}M(x\mid y),\quad
+w=\sum_{y:M_Y(y)>0}M_Y(y)\max_z b(y,z),\quad R_0=-\log w.
+\end{aligned}
+$$
+
+Then $0<w\le1$, $\min_{\Delta(S)}B=R_0$, and at every $n$ the exact zero-error criterion is $a_n(R)=0$ if and only if $R\le R_0$. In particular equality belongs to the zero-error regime. The complete positive-rate formulas are
+
+$$
+e_P(R)=\begin{cases}
++\infty,&0<R\le R_0,\\
+\displaystyle\min_{\nu\in\Delta(S):\,B(\nu)\le R}D(\nu\|P),&R>R_0,
+\end{cases}
+\qquad
+s_P=\min_{\nu\in\Delta(S)}\max\{D(\nu\|P),B(\nu)\}.
+$$
+
+Proof. For a joint type whose $XY$ projection is supported on $M$, fix compatible $y^n,z^n$. There are $|\mathsf T_\nu|/|\mathsf T_{\nu_{YZ}}|$ strings $x^n$ making that type, all with the same $M_{X\mid Y}^{\otimes n}$ probability. Summing over the $|\mathsf T_{\nu_Y}|$ possible $y^n$ gives the exact maximum type mass
+
+$$
+\sup_{Q_{Z^n\mid Y^n}}(M^{\otimes n}Q)(\mathsf T_\nu)
+=\frac{|\mathsf T_\nu|\,|\mathsf T_{\nu_Y}|}{|\mathsf T_{\nu_{YZ}}|}
+\prod_{x,y}M(x,y)^{n\nu_{XY}(x,y)}
+=\operatorname{poly}(n)^{\pm1}e^{-nB(\nu)}.
+$$
+
+Choose a compatible output for each $y^n$ of the required type to attain it. A covariant kernel attains it by uniform choice in the conditional $Z$ type class. The iid kernel $\nu_{Z\mid Y}$ has the same type exponent and is uniform within joint types, since $D(\nu\|M\nu_{Z\mid Y})=B(\nu)$. These facts give the symmetric formula by the type proof above, and give the asymmetric achievability and converse on $B<R$.
+
+For the endpoint, conditional on $y^n,z^n$ the probability of $S^n$ is $\prod_t b(y_t,z_t)$. Maximizing each factor and then averaging over iid $M_Y$ gives $\sup_Q(M^{\otimes n}Q)(S^n)=w^n$, attained by a deterministic memoryless choice $z_*(y)\in\arg\max_zb(y,z)$. Acceptance $1_{S^n}$ thus has zero first error precisely when $R\le R_0$. Any zero-first-error randomized test must equal one at every point of $S^n$, so no such test is feasible for $R>R_0$; compactness of the finite test cube then gives $a_n(R)>0$ there. Positivity of $w$ follows because every positive $M_Y$ slice contains some support cell.
+
+To compute $\min B$, in a nonempty $(y,z)$ support fiber the least divergence from $M_{X\mid y}$ is $-\log b(y,z)$, attained by restricting and renormalizing that conditional law. Choose $z_*(y)$ and then choose $\nu_Y(y)=M_Y(y)\max_zb(y,z)/w$; the remaining minimization is the Gibbs identity with value $-\log w$. Finally $B$ is convex: it is $D(\nu_Y\|M_Y)+D(\nu\|\nu_{YZ}M_{X\mid Y})$, the second reference being affine in $\nu$. It is continuous on the finite support simplex. For $R>R_0$, mixing a point with $B=R$ toward a minimizer of $B$ supplies supported strict-sublevel approximants. This completes that converse, and only that rate range uses the closed-sublevel formula.
+
+For example, with no $Y$, uniform $X$ on $m\ge2$ symbols, and $Z=X$, one has $w=1/m$. At $R=\log m$ the equality test has zero first error for every $n$, whereas the closed-sublevel minimum is zero, and for every $R>\log m$ the actual exponent is zero. This distinguishes the exact finite-sample endpoint from a limiting Rényi-order prescription.
+
+**Proposition 19.6 (Opening rare support: exact lift and matching binomial count).** Let $P_0,P_1$ have the same $XY$ marginal $M$, and suppose $P_1$ is positive on $A=\{(x,y,z):M(x,y)>0\}$. Put $S_0=\operatorname{supp}P_0$, $P_\epsilon=(1-\epsilon)P_0+\epsilon P_1$, and compute $w<1$ and $R_0=-\log w$ from $S_0$ as in Theorem 19.5. Set $u=1-w$. For $0<R<R_0$ there is a unique $m_R\in(0,u)$ with $d(m_R\|u)=R$, where $d$ is binary relative entropy, and
+
+$$
+\begin{aligned}
+e_{P_\epsilon}(R)&=m_R\log(1/\epsilon)
++\min_{\substack{\nu\in\Delta(A):\,B(\nu)\le R\\\nu(S_0^c)=m_R}}F(\nu)+o(1),\\
+F(\nu)&=\sum_{a\in S_0}\nu(a)\log\frac{\nu(a)}{P_0(a)}
++\sum_{a\in A\setminus S_0}\nu(a)\log\frac{\nu(a)}{P_1(a)}.
+\end{aligned}
+$$
+
+Here $B$ uses the fixed $M$, and $a$ denotes a full triple. These formulas hold for each of the three recovery classes in Theorem 19.5. For $R\ge R_0$,
+
+$$
+\lim_{\epsilon\downarrow0}e_{P_\epsilon}(R)
+=\min_{\nu\in\Delta(S_0):\,B(\nu)\le R}D(\nu\|P_0).
+$$
+
+At $R=R_0$ this finite limit differs from $e_{P_0}(R_0)=+\infty$; for $R>R_0$ it equals $e_{P_0}(R)$.
+
+Proof. For any $\nu\in\Delta(A)$ the KL chain rule gives
+
+$$
+B(\nu)=\min_qD(\nu\|Mq),\qquad
+D(\nu\|Mq)=B(\nu)+\sum_y\nu_Y(y)D(\nu_{Z\mid y}\|q_{Z\mid y}).
+$$
+
+Every recovery law $Mq$ puts mass at least $u$ on $S_0^c$. For $m=\nu(S_0^c)\le u$, binary coarse graining and monotonicity in its second argument give $B(\nu)\ge d(m\|u)$. This bound has an exact lift: take $Q_*=Mq_*$ with $q_*(z\mid y)=1_{z=z_*(y)}$ maximizing support probability, so $Q_*(S_0)=w$, and set
+
+$$
+\nu_m(a)=\begin{cases}
+\dfrac{1-m}{w}Q_*(a),&a\in S_0,\\
+\dfrac{m}{u}Q_*(a),&a\in A\setminus S_0.
+\end{cases}
+\qquad
+B(\nu_m)=D(\nu_m\|Q_*)=d(m\|u)\quad(0\le m\le u).
+$$
+
+The equality follows from the upper bound $B\le D(\cdot\|Q_*)$ and the matching coarse-graining lower bound. The function $d(m\|u)$ strictly decreases from $R_0$ to zero on $[0,u]$, so $m_R$ is exactly the least outside mass in the compact feasible set $K_R=\{\nu\in\Delta(A):B(\nu)\le R\}$, and its minimum-mass face is nonempty.
+
+Uniformly on $\Delta(A)$,
+
+$$
+D(\nu\|P_\epsilon)=\nu(S_0^c)\log(1/\epsilon)+F(\nu)+O(\epsilon).
+$$
+
+Indeed on $S_0$ the logarithms of $P_\epsilon/P_0$ are uniformly $O(\epsilon)$, and off $S_0$ one has $P_\epsilon=\epsilon P_1$ exactly. The continuous $F$ is bounded. The support $A$ has recovery endpoint zero, so Theorem 19.5 identifies $e_{P_\epsilon}(R)$ with the minimum of this expression on $K_R$. A minimizer on the minimum-mass face gives the asserted upper bound. Any minimizing sequence $\nu_\epsilon$ has outside mass tending to $m_R$, since otherwise its positive excess times $\log(1/\epsilon)$ would exceed that upper bound. Compactness, continuity of $F$, and nonnegativity of that excess give the matching constant by taking subsequences. For $R\ge R_0$, the minimum feasible outside mass is zero; the same argument gives the second formula, since $F=D(\cdot\|P_0)$ on $\Delta(S_0)$. For $R<R_0$ the first formula diverges to $+\infty$, agreeing with the hard-support exponent; the exceptional positive-rate limit is at equality.
+
+There is also exact finite-sample attainment of the leading coefficient. Let $N=\sum_{t=1}^n1_{(X_t,Y_t,Z_t)\notin S_0}$ and let $g:\{0,\ldots,n\}\to[0,1]$ be nonincreasing. Conditional on the entire $y^n,z^n$ under any recovery kernel, the indicators are independent Bernoulli variables with probabilities $1-b(y_t,z_t)\ge u(y_t):=1-\max_zb(y_t,z)$. Coupling these Bernoulli variables with common uniforms proves that the maximal expectation of $g(N)$ is attained by the coordinatewise deterministic kernel $z_*(y_t)$. Averaging iid $Y_t\sim M_Y$, the resulting indicators are iid Bernoulli with parameter $\sum_yM_Y(y)u(y)=u$. Under $P_\epsilon$ they are iid Bernoulli with parameter $p_\epsilon=\epsilon v$, $v=P_1(S_0^c)>0$. Hence the two exact risks for the acceptance test $g(N)$ are
+
+$$
+\beta_n(g)=\sum_{j=0}^ng(j)\binom nj u^j(1-u)^{n-j},\qquad
+\alpha_n(g)=1-\sum_{j=0}^ng(j)\binom nj p_\epsilon^j(1-p_\epsilon)^{n-j}.
+$$
+
+For small $\epsilon$ with $p_\epsilon<m_R$, use the randomized lower-count threshold that fills null probability exactly $e^{-nR}$. Binomial type bounds, or Stirling's formula, give $-n^{-1}\log\Pr\{\operatorname{Bin}(n,u)\le\lfloor nm\rfloor\}\to d(m\|u)$ for $0<m<u$; strict monotonicity forces its threshold divided by $n$ to tend to $m_R$. The first error lies between the two upper tails with and without the boundary count, so its exponent is $d(m_R\|p_\epsilon)=m_R\log(1/\epsilon)+O(1)$. This proves the matching coefficient by a statistic with an exact worst-null binomial law, while the full type test supplies the constant term above.
+
+The author/reviewer inputs for this continuation are `support-preserving-multipartite-rates.txt`, `multipartite-type-fibers-and-noisy-descent.txt`, `conditional-independence-testing-and-recovery-endpoint.txt` and `rare-support-opening-recovery-rates.txt` (2026-12-03), assembled here by Codex; Lemma 19.1 uses their posterior construction in place of analytic descent. The cited local Tomamichel–Hayashi v3 and Lapidoth–Pfister v3 extracts were read for sampling and attribution scope. External priority remains unclaimed. This is an ordinary mathematical source continuation, with no new UC-network reduction or formal-verification assertion. Earlier manuscript bytes, numbering, authorship, source metadata and licenses are retained.
+
+## 追加锚（本行以下为增补区）
