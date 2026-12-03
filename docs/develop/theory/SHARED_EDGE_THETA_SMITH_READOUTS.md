@@ -1006,3 +1006,145 @@ $$
 Each row's two path query counts sum to at least twice its smaller count. Each layer thus requires at least $36$ core horizontal queries, totaling $72$. These witnesses have zero vertical, tree and off-mask coordinates, so such probes cannot reduce the lower bound. If the fixed query set is privately randomized, there are finitely many possible sets on the fixed complex; any deficient set of positive probability supplies a fixed ambiguous input/word pair contradicting pointwise almost-sure zero error. The lower bound concerns fixed sets only; the displayed allocation supplies the stated adaptive upper bound. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 20. Sharp six-substitution lists and cyclic ambiguity on the native mask
+
+Retain the five-edge source core $ab,ac,cb,ad,db$, its three branches directed from $a$ to $b$, and arbitrary finite rooted trees, each meeting the core only at its root and creating no further source cycle. Here $t\ge0$ continues to count attached source edges, $m=5+t$, and the substitution budget is six. Every source row has the original four private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$ and every source vertex has its actual lower-to-upper vertical. Thus the unchanged mask $G_t$ has $94+19t$ physical coordinates. In working orientations, with head-positive incidence $D$ and original source-orientation signs $\epsilon_e\in\{\pm1\}$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad
+V=-D(U+P),\qquad H=\sum_e\epsilon_e(U_e+Q_e).
+$$
+
+Let $R=\mathbb Z/d$ for an arbitrary $d\ge2$. Inputs are integral mask circulations, read modulo $d$, and a coordinate can be queried at most once. The input and the entire substituted word are fixed before any private seed. Randomized zero error means pointwise almost-sure correctness with a uniform almost-sure hard cap. Computation on finite candidate sets is unrestricted. For a full physical mask reply $\rho$, put
+
+$$
+\mathcal L_6(\rho)=
+\{z\in Z_1(G_t;R):\operatorname{dist}(z,\rho)\le6\}.
+$$
+
+Distances count individual physical segments and actual verticals. If ambient off-mask replies are included, their discrepancies from the common honest value zero also spend the same budget; all sharp witnesses below set these replies to zero. Partitioning a list by $T$, or describing the case of a common $T$, conditions on the candidates in this full reply list. No source total, path coefficient or normalized endpoint value is supplied as an additional observation.
+
+Every residue candidate has an integral lift. Its core totals are $(-x-y,x,x,y,y)$ and its tree totals vanish. Lift $x,y$ and the three independent path coefficients $U,P,L$ on each row to integers, impose these exact integral totals, and set $Q=T-U-P-L$ and $V=-D(U+P)$. This preserves every physical residue coordinate and proves $DT=0$ integrally.
+
+**定理 20.1 (All short differences and the sharp six-substitution current list).** Every nonzero residue circulation of support at most twelve is one of the following:
+
+1. A circulation on a single source row $e:v\to w$ using exactly two paths. In the table, the first named path has coefficient $\delta$, the second has coefficient $-\delta$, where $0\ne\delta\in R$; all other paths and verticals vanish.
+
+   $$
+   \begin{array}{c|c|c|c}
+   \text{paths}&(V_v,V_w)&\text{physical support}&H\\ \hline
+   UP&(0,0)&9&\epsilon_e\delta\\
+   LQ&(0,0)&9&-\epsilon_e\delta\\
+   UL&(\delta,-\delta)&10&\epsilon_e\delta\\
+   UQ&(\delta,-\delta)&11&0\\
+   PL&(\delta,-\delta)&11&0\\
+   PQ&(\delta,-\delta)&12&-\epsilon_e\delta
+   \end{array}
+   $$
+
+2. A nonzero multiple of the signed unit circulation around one of the two core triangles, carried entirely by its three $U$ paths or entirely by its three $L$ paths. It has twelve horizontal coordinates and no vertical support.
+
+Consequently,
+
+$$
+\max_{\rho:\,\mathcal L_6(\rho)\ne\varnothing}
+|\mathcal L_6(\rho)|=4
+\qquad(t\ge0,\ d\ge2).
+$$
+
+If two detour pairs occur in a list, the list has exactly two currents. They differ by a circulation of type 2 on one triangle and one layer. Their common reply agrees with each on exactly six of the twelve differing coordinates and agrees with their common values everywhere else. Conversely every such six/six split is compatible with the two currents. If all detour pairs agree, translating by any candidate places every nonzero difference on one common source row. The two-path supports either are all one fixed pair, or are distinct and form a subfamily of a three-edge star or a triangle on the four path positions, with equal coefficients at every shared position. This is a statement about actual full replies.
+
+*Proof.* Internal path conservation has unit signs, so a nonzero path coefficient occupies its entire path. Any two members of $\mathcal L_6(\rho)$ differ on at most twelve physical coordinates. First classify all circulations within this support bound.
+
+If $T=0$, every occupied row has at least two nonzero paths. Two occupied rows cost at least sixteen horizontal coordinates, and three nonzero paths on one row cost at least $4+4+5=13$. Hence precisely one row and two paths remain, with opposite nonzero coefficients. Their upper sum is zero for $UP,LQ$ and is $\delta$ for the other four pairs in the stated convention. Since $D_{v,e}=-1$ and $D_{w,e}=1$, the actual verticals forced by $V=-D(U+P)$ are exactly the displayed ones. This gives all six support sizes and gains. It also proves that every displayed nonzero multiple retains its support, including nonunits and elements of order two.
+
+If $T\ne0$, its source support has no degree-one vertex: the equation there would force its sole nonzero coefficient to vanish. Thus it has at least three rows, each costing at least four horizontal coordinates. The bound twelve forces exactly three rows, one length-four path on each, and no verticals. These source rows form a triangle. Attached trees create no cycles, so it is one of the two core triangles. The only length-four choices are $U,L$. Since $V=0$, the rows using $U$ themselves form a source circulation. A nonempty proper subset of a triangle has a leaf, so all three rows use $U$ or all three use $L$. Triangle conservation fixes their coefficients to a common nonzero $\delta$ times its signed unit direction. This proves the exhaustive short-difference classification without division in $R$.
+
+Suppose $z_0,z_1$ have different totals. If $T(z_2)=T(z_0)$, both $z_1-z_0$ and $z_1-z_2$ have the same nonzero total. That total determines the triangle and its signed coefficient. Its only two short realizations are the all-$U$ and all-$L$ ones. Equal realizations give $z_2=z_0$; distinct realizations differ on twenty-four horizontal coordinates, which is impossible in a radius-six list. Applying this argument with either total shows that every total group is a singleton whenever different totals occur.
+
+Fix $z_0$ in that case. Every other candidate differs from it along one triangle in one layer. Two such differences in different layers have disjoint twelve-coordinate supports and mutual distance twenty-four. On different triangles in the same layer, the four nonshared source rows alone give mutual distance at least sixteen. Thus all candidates lie on one affine triangle line, of physical length twelve. Distinct line parameters give distinct values at every position of that support, because its direction entries are units $\pm1$. Each candidate must match $\rho$ on at least six such positions, and these matching positions are disjoint across distinct parameters. There are at most two candidates. For two, the triangle inequality is saturated: each has six discrepancies, the reply uses only their respective values on the support, and no discrepancy occurs outside it. This proves both necessity and sufficiency of the stated split.
+
+Now suppose all totals agree and fix $z_0$. Every nonzero $z-z_0$ is of type 1. Two such differences on different rows would have mutual distance at least sixteen on horizontals, so they share one source row. Record them by their four path coefficients. Each has exactly two nonzero entries, opposite in sign. Every pair differs in exactly two path coefficients, since three occupied paths would cost at least thirteen horizontal coordinates.
+
+If all nonzero differences have one fixed two-path support, the candidates lie on an affine row-circuit line of physical length $L\in\{9,10,11,12\}$. Each must match on at least $L-6$ support positions, disjoint across distinct parameters. Hence
+
+$$
+|\mathcal L_6(\rho)|\le
+\left\lfloor\frac{L}{L-6}\right\rfloor\le3.
+$$
+
+Otherwise their two-element supports intersect pairwise: disjoint supports would leave four nonzero path coefficients in a mutual difference. At a shared position their coefficients must agree, since the two exclusive positions already differ. There cannot be two distinct nonzero differences with one support and a third with another support, because agreement at the shared position would fix both coefficients of the first two. Thus all these supports are distinct. A pairwise intersecting family of two-subsets of four positions has at most three members: either all share one position, forming a star, or three of them form a triangle. Including $z_0$ gives at most four currents and proves the asserted structure.
+
+For sharpness choose any row $e:v\to w$ and an integral coefficient $\beta=1$. Take four integral currents, zero off that row and its endpoints, with the following working path coefficients and actual verticals. Let the full common reply have value $\beta$ on all four $U$ segments, actual endpoint replies $(\rho_{V_v},\rho_{V_w})=(\beta,0)$, and zero elsewhere.
+
+$$
+\begin{array}{c|c|c|c}
+\text{current}&(U,P,L,Q)&(V_v,V_w)&
+\operatorname{dist}(z\bmod d,\rho)\\ \hline
+z_0&(0,0,0,0)&(0,0)&4+1=5\\
+z_P&(\beta,-\beta,0,0)&(0,0)&5+1=6\\
+z_L&(\beta,0,-\beta,0)&(\beta,-\beta)&4+1=5\\
+z_Q&(\beta,0,0,-\beta)&(\beta,-\beta)&5+1=6
+\end{array}
+$$
+
+These are four distinct residue currents for every $d\ge2$. Restoring each original horizontal segment sign is a coordinatewise bijection and preserves all four distances; the table already uses the actual lower-to-upper verticals. This attains the upper bound with fixed integral inputs and one fixed full word before any seed. Querying all $94+19t$ mask coordinates and enumerating the residue circulations returns the exact mask list, with optimal guaranteed list size four. This supplies a query upper bound, without asserting a minimum query count for list recovery. $\square$
+
+**定理 20.2 (Exact cyclic ambiguity, native labels and pre-seed impossibility).** Let the target be $\lambda H$, where $\lambda$ has finite order $r\ge1$, identifying its values with $H\bmod r$, and put $a=\gcd(r,d)$. For every full reply word, the complete compatible integral-input label set is
+
+$$
+\mathcal C_6(\rho)=
+\bigcup_{z\in\mathcal L_6(\rho)}
+\bigl(H(\widetilde z)+\langle d\rangle\bigr)
+\subseteq\mathbb Z/r,
+$$
+
+where $\widetilde z$ is any integral lift and $\langle d\rangle$ is generated by $d$ modulo $r$. Each coset has $r/a$ elements; two cosets coincide exactly when their lifted gains agree modulo $a$. Thus the exact label count for a given word is $(r/a)$ times the number of distinct such gain classes modulo $a$, and
+
+$$
+\max_{\rho:\,\mathcal L_6(\rho)\ne\varnothing}
+|\mathcal C_6(\rho)|=
+\min(3,a)\frac r a.
+$$
+
+A four-current list has at most two gain classes. Three distinct gain classes can occur only for three currents on an affine nine-coordinate connector line.
+
+The genuine detour pair and the full residue current are unidentifiable after six substitutions, even from the entire physical word. For the cyclic label and its zero test the six-substitution adaptive hard cap is zero when $r=1$ and is infinite when $r>1$. These impossibilities hold under the stated private randomization model, with fixed witnesses before the seed. If $r\nmid d$, the cyclic label and its zero test are already unidentifiable without substitutions.
+
+For the native simplicial construction with $n\ge2$ and $1\le c<n$,
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad
+i_*[z]=cH(z)[u],
+$$
+
+the integral mark has order $r_{\rm int}=n/\gcd(n,c)$. On the same complex at qudit dimension $q\ge2$, put $g=\gcd(n,q)$. Its supported CSS $Z$ label has order $r_{\rm CSS}=g/\gcd(g,c)$. Substituting either order for $r$ gives exactly the displayed ambiguity and impossibility statements. The CSS codespace still has dimension $g$, and whole-mask erasure is correctable exactly when $r_{\rm CSS}=1$; these are scalar coordinate-readout assertions for the unchanged physical mask.
+
+*Proof.* Two integral lifts of a fixed residue current differ coordinatewise by multiples of $d$, so their integral gains differ by a multiple of $d$. Conversely choose an integral unit-gain connector $W$. Adding $djW$, for any $j\in\mathbb Z$, preserves the entire residue word and realizes every gain in $H(\widetilde z)+d\mathbb Z$. Thus each residue current contributes exactly the stated coset, independently of its chosen lift. The subgroup has index $a$ and size $r/a$. This proves the exact union, including all compatible integral lifts.
+
+It remains to bound the number of distinct gain classes. Lists with different totals have at most two currents. For a common total and one row-circuit line, there are at most three currents; only length nine can permit three. The length-nine directions are the unit-gain connectors, up to sign.
+
+For the other common-total configurations, translate by $z_0$ and write the row gain functional as $\epsilon_e$ times the sum of the $U,Q$ entries. In a star, let the common path coordinate have nonzero value $b$. Every exclusive coordinate then has value $-b$. If the common coordinate belongs to $\{U,Q\}$, the possible gain increments are $0,\epsilon_e b$; otherwise they are $0,-\epsilon_e b$. These include the zero increment of $z_0$.
+
+For three supports forming a triangle, denote its path positions by $i,j,k$. Agreement on shared positions and opposite coefficients on each pair force the three vectors to have the form
+
+$$
+b(\mathbf e_i-\mathbf e_j),\qquad
+b(\mathbf e_i-\mathbf e_k),\qquad
+b(\mathbf e_j-\mathbf e_k),\qquad 2b=0,
+$$
+
+with $b\ne0$. Their gains, together with zero, lie in $\{0,\epsilon_e b\}$. With only two nonzero supports the star argument applies. Consequently every four-current list has at most two residue gains, and every list has at most three. Reducing modulo $a\mid d$ cannot increase these counts. There are only $a$ cosets in total, yielding the upper bound $\min(3,a)r/a$ and the stated condition for three distinct gain classes.
+
+For sharpness when $a\ge3$, take an integral connector $W$ with $H(W)=1$ and support nine. Partition its physical support into three groups of three. On group $j\in\{0,1,2\}$ let the common reply be $jW\bmod d$, and put zero elsewhere. The three fixed integral inputs $0,W,2W$ each have exactly six physical discrepancies. Their gains $0,1,2$ are distinct modulo $a$, so they contribute three disjoint cosets. When $a=2$, use $0,W$ and a reply equal to $W$ on four of its support coordinates and zero elsewhere. Its distances are four and five, giving both gain classes modulo two. When $a=1$, every single admissible residue current already permits all $r$ labels through its integral lifts. These constructions prove the exact maximum in every case, including $r=1$.
+
+For detour impossibility choose an integral signed unit core-triangle circulation $K$ entirely on its $U$ paths, with zero verticals. It has twelve physical coordinates and a nonzero detour pair modulo every $d\ge2$. Fix the reply to equal $K$ on any six of these coordinates and zero elsewhere. The integral inputs $0,K$ both fit this same full word with exactly six substitutions, and have distinct detour pairs and currents. All off-mask replies are fixed to zero. This is the sharp five-to-six detour transition: five substitutions still permit unique recovery, whereas six fail even after every physical coordinate has been read.
+
+For the cyclic label with $r>1$, the fixed connector inputs $0,W$ and the four/five-discrepancy word above have distinct labels and distinct zero statuses. They remain admissible with a six-substitution budget. If $r\nmid d$, the integral inputs $0,dW$ instead have identical honest words modulo $d$ and distinct labels and zero statuses. A constant target needs no queries. In every nonconstant ambiguous pair, every adaptive policy receives exactly the same full static reply word in the two instances. Its output distributions under private seeds are identical, so they cannot both be almost surely correct. No corruption depends on the private seed.
+
+Finally the native integral inclusion identifies the scalar mark with $H\bmod r_{\rm int}$. Reducing the same integral presentation modulo $q$ leaves $H_1(X;\mathbb Z/q)=\mathbb Z/g[u]$ and mask image $\langle c[u]\rangle$, of order $r_{\rm CSS}$. Every modular mask cycle lifts integrally, and a unit-gain connector realizes this image generator. The off-mask survivor $u$ forces every mask-supported ambient cocycle to have zero homology evaluation and hence to be a coboundary. Thus the supported $X$ logical group is trivial, while the supported $Z$ logical group is exactly the displayed cyclic image. Cycles modulo boundaries index a codespace of size $g$, and the supported Pauli criterion gives whole-mask erasure precisely when that image vanishes. The label substitution therefore uses the actual integral inclusion and actual physical coordinates. $\square$
+
+The physical hypotheses, orientation conventions and native integral/CSS realization are those of §§11, 14–15 and 19, at Theory commit `fa81e89d31487d0b5b11d785bcae79d5362943fd`. The five-error detour recovery and exact fixed count $72$ remain Theorem 19.3; no optimal adaptive five-error detour cap is inferred. For nontrivial cyclic labels with $r\mid d$, the established four-error cap is $10m+5$, while five and six substitutions are unidentifiable; insufficient precision $r\nmid d$ already fails for honest replies. These are the comparisons with Theorems 14.1 and 19.1–19.3. The present proofs incorporate the six-substitution derivation and its independent audit; neither a conditional known-total calculation nor a four-current maximum is being used as a count of compatible cyclic labels.
+
+## 追加锚（本行以下为增补区）
