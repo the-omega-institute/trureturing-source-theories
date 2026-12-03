@@ -1,0 +1,14 @@
+**定理 48.1 (Uniform signed deficit throughout the intermediate rectangle).** At cubic $(r,R)=(2,16)$ use the warm-first signed two-mode CAR convention of §§45–46, with the literal cold jump $Z\otimes e$. For every complex trace-one PSD density $\rho$ whose cold marginal has physical empty occupation $q\in[1/10,1/5]$ and least eigenvalue $s\in[1/600,1/500]$, the complete deficit satisfies $\Delta>1/15000$.
+
+*Proof.* Keep the exact decomposition of Theorem 46.1,
+$$
+\Delta=\delta_{16}(\sigma)+G_{16}+\theta E_2(\rho)
+       +(1-\theta)(J_\sigma+R_\sigma)-\alpha K,\qquad
+\theta=\frac{71}{156},\quad \alpha=\frac{255}{1456\log2}.
+$$
+The three remainder terms are nonnegative. We first bound the actual cold deficit. Write $x=s^{1/3}$, $y=(1-s)^{1/3}$ and $\xi=(q-s)/(1-2s)$. Use two closed cells $[s_-,s_+]$ and the following rational upper bounds $X$ on $x$.
+
+| $s_-$ | $s_+$ | $X$ |
+| --- | --- | --- |
+| $1/600$ | $11/6000$ | $153/1250$ |
+| $11/6000$ | $1/500$ | $63/500$ |

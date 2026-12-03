@@ -1461,3 +1461,50 @@ The mix changes the entropy terms by $O(\epsilon^2|\log\epsilon|)$. For the corn
 The proof reuses the binary-pinch derivative bound and the signed marginal decomposition. The new condition-number estimate and the logarithmic family concern the actual cold-eigenbasis entropy, with the physical cold jump held fixed in the energy comparison. The latter family rules out a uniform bound $K\le C u$ from faithfulness and a fixed cold marginal alone in this sector. Wu's unrestricted signed two-mode inequality and Conjecture 3.14 remain open. [Wu, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
 
 ## 追加锚（本行以下为增补区）
+
+## 48. The full warm-energy range on an intermediate rectangle
+
+**定理 48.1 (Uniform signed deficit throughout the intermediate rectangle).** At cubic $(r,R)=(2,16)$ use the warm-first signed two-mode CAR convention of §§45–46, with the literal cold jump $Z\otimes e$. For every complex trace-one PSD density $\rho$ whose cold marginal has physical empty occupation $q\in[1/10,1/5]$ and least eigenvalue $s\in[1/600,1/500]$, the complete deficit satisfies $\Delta>1/15000$.
+
+*Proof.* Keep the exact decomposition of Theorem 46.1,
+$$
+\Delta=\delta_{16}(\sigma)+G_{16}+\theta E_2(\rho)
+       +(1-\theta)(J_\sigma+R_\sigma)-\alpha K,\qquad
+\theta=\frac{71}{156},\quad \alpha=\frac{255}{1456\log2}.
+$$
+The three remainder terms are nonnegative. We first bound the actual cold deficit. Write $x=s^{1/3}$, $y=(1-s)^{1/3}$ and $\xi=(q-s)/(1-2s)$. Use two closed cells $[s_-,s_+]$ and the following rational upper bounds $X$ on $x$.
+
+| $s_-$ | $s_+$ | $X$ |
+| --- | --- | --- |
+| $1/600$ | $11/6000$ | $153/1250$ |
+| $11/6000$ | $1/500$ | $63/500$ |
+
+On either cell $\xi=q-s(1-2q)/(1-2s)\le q-3s_-/5$ and $y\le1$. Bound each positive factor in the mixed traces of §46 to obtain
+$$
+M_1\le F_1(\xi)=(X^2+(1-X^2)\xi)(1-(1-X)\xi),\qquad
+M_2\le F_2(\xi)=(X+(1-X)\xi)(1-(1-X^2)\xi).
+$$
+Both $F_i$ increase on $[0,1/5]$ because their derivatives are decreasing and positive at $1/5$ in each cell. Use $\xi\le q-3s_-/5$ in both. For the exact cold field expression,
+$$
+\delta_{16}(\sigma)=\gamma[c-\lambda q+256(q-M_1)+16(q-M_2)]+\alpha h(s),
+$$
+use $\gamma=9/(4\cdot4097)$, $c>887/1000$, $\lambda<4$, and $\alpha>1/4$, as in §46. The resulting bracket lower bound increases with $q$, since its derivative is at least $-4+256(1-F_1'(0))+16(1-F_2'(0))>0$ in both cells. Also $h(s)\ge s_-(31/5+1-s_-)$, using monotonicity on this interval, $-\log(1-s_-)\ge s_-$, and $\log500>31/5$. The latter follows from the exponential series through degree 28 with its geometric upper tail. At $q=1/10$ the respective cold lower bounds are
+$$
+\frac{75719356956391333}{36008789062500000000},\qquad
+\frac{262652735562353999}{115228125000000000000}.
+$$
+Both exceed $21/10000$ by exact rational comparison.
+
+Now put $E=E_2(\rho)$. For $E\le1/3$, Theorem 46.1 gives $E\ge2u$ and $K\le H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$ for $0\le u\le s$. For binary entropy, $h(p)-kp\le\log(1+e^{-k})$ for any real $k$, by maximizing the concave function on $[0,1]$. Set $k_1=-4\log2$ and $k_2=2\theta/\alpha+4\log2$. Since $2\theta/\alpha=(3976/765)\log2>5\log2$, one obtains
+$$
+\alpha K-\theta E
+\le\alpha H_s(u)-2\theta u
+\le\alpha[s\log17+(1-s)\log(1+1/512)]
+<\frac{51}{200}\left(\frac3{500}+\frac1{512}\right)
+=\frac{25959}{12800000}.
+$$
+Here $\log17<3$ follows from the positive exponential sum through degree seven and $\log(1+1/512)<1/512$ from concavity. Thus the complete deficit is greater than $21/10000-25959/12800000=921/12800000>1/15000$.
+
+For $E>1/3$, the pinching bound of §45.1 gives $K\le h(s)\le(1+\log500)/500<8/500$. The warm gain $\theta E>\theta/3$ then gives the same margin. All estimates apply directly to PSD states by the continuous energies and entropy, including the boundary of the state space. The [rational replay](../../wu-all-energy-rectangle-20261203/replay.py) checks the two cold enclosures and both energy regimes.
+
+## 追加锚（本行以下为增补区）
