@@ -1,0 +1,626 @@
+Scalar Kirchhoff diffusion of the original coalescent port fibre:
+uniform impulse approximation, exact static dipoles, and the trace obstruction
+3 December 2026. Ordinary mathematical proof; no Lean build or kernel claim.
+
+1. Outcome, quantifiers, and what is inherited
+
+The answer is affirmative for quantitative noisy transfer to an actual
+scalar metric-graph heat operator. The core construction below uses
+exactly the original finite-network conductances, not newly fitted
+moment laws. It keeps total heat capacity fixed, keeps every coefficient
+strictly positive, and preserves the static dipole difference exactly.
+Its calibrated impulse error is at most 2 Lambda ||M_B^{-1}||/D at ALL
+positive times, including times tending to zero or infinity. Only a known
+common term is subtracted. An extension places every observed port at a
+degree-one terminal, uniformly on any [t_*,T] with 0<t_*<T<infinity.
+The full finite-dimensional impulse law cannot be realized exactly by
+collocated scalar vertex-current/vertex-temperature measurements. Section
+10 proves the precise trace obstruction, without claiming that finitely
+many prescribed values cannot coincide.
+
+Original forward model, used as an input theorem. Fix p>=2, q>=1,
+n=p+q, positive prescribed masses m_v, a positive coalescence center
+a_0, and a specified nonzero f in R^p with 1^T f=0. Let K_x be the
+positive complete-network stiffness in the already proved scalar moment
+chart, M=diag(m_v), S_x=M^{-1/2}K_x M^{-1/2}, J the labelled port
+inclusion, B=M^{-1/2}J, u=M^{1/2}1/sqrt(M_tot). Then
+
+ H_x(t)=B^T exp(-t S_x)B,
+ R_x(s)=J^T(K_x+sM)^{-1}J
+       =11^T/(M_tot s)+R_{c,x}(s),
+ Q_x=f^T R_{c,x}(0)f.                                      (1.1)
+
+On the varying q-dimensional block, the full matrix law is a fixed
+matrix-valued function plus C phi_x(t), where C=g vv^T is fixed and
+nonzero, phi_x(t)=sum_j w_j exp(-lambda_j t), w_j>0, sum w_j=1.
+The scalar DC coordinate is d_x=sum_j w_j/lambda_j. The dipole target
+is Q_x=Q_fixed+kappa_f d_x, kappa_f=||M_B^{-1/2} f||^2>0.
+
+We use a compact closure Theta of a sufficiently small open box in this
+chart. All S_x have spectrum in [0,Lambda], all positive eigenvalues
+are >=a_0/2, all ordinary conductances are in the original strict
+reference box, and the masses, ports and f are fixed. Any particular
+pair from the same-transcript coalescent construction can instead be
+used throughout. The original model x is not replaced by a different
+fitted law in the continuum construction.
+
+The forward theorem also supplies, for any H>0, an input distribution
+pi with a density on such a box, independent of the sampling policy,
+and c_H>0, such that every jointly measurable policy with an independent
+private seed and at most m=2q-2 full-matrix queries in (0,H] has Bayes
+absolute error at least c_H for Q_x. The conditional fibre bound in
+port-adaptive-coalescent-moment-fibre/proof.txt, section 7, proves this
+Bayes statement before taking the supremum over x. This is an inherited
+finite-network theorem, not a new result of this note. q=1 has m=0.
+
+New transfer assertion with its order of quantifiers. Given Theta,H,
+and any sigma>0, choose D and, if desired, a terminal length ell using
+the uniform bounds below. These choices depend on Theta,H,sigma (and
+t_* in the terminal case), never on the private seed or on its realized
+queries. This fixes a family of scalar local operators with common
+geometry and total heat capacity M_tot. Push pi forward to this family.
+For each physical x choose ONE bounded analytic error field E_x(t),
+also before and independently of the seed. Every allowed private-seed
+policy, with these physical data and errors, has Bayes error >=c_H.
+Consequently its worst-case expected error is >=c_H. Section 8 gives
+two fixed physical alternatives and fixed error fields as well.
+
+The sigma-dependent family is essential to the statement: D can grow
+as sigma shrinks. We do not assert this floor on one uniformly elliptic
+coefficient box independent of sigma, or exact 2q-1-sample recovery for
+the continuum experiment. The degree-one version uses [t_*,H], which
+is a subset of the original admissible time window.
+
+2. Actual scalar operator and physical port experiment
+
+Fix D>=2 Lambda, with D>0, and tau=2/D. Replace every original
+network edge {v,w} by a length-one interval of conductivity
+c_vw=-(K_x)_vw>0. Add a length-one loop at v of conductivity
+
+                 l_v=(D m_v-(K_x)_vv)/2>0.                    (2.1)
+
+Indeed (K_x)_vv/m_v=(S_x)_vv<=Lambda<D, allowing D=2 Lambda
+when Lambda>0. A loop can be split into three edges of length 1/3
+and the same conductivity. This produces a conventional finite metric
+graph without loop edges and changes neither the forms nor observations.
+Give every interval e heat capacity density rho_e=tau c_e.
+
+Use the Hilbert space L^2(Gamma_x,rho dx), with no vertex atoms, and
+the energy form a_x(z,z)=sum_e int_e c_e |z'_e|^2 dx on continuous
+edgewise H^1 functions. The domain is dense by interior test functions;
+it is closed by interval trace continuity and the positive coefficients.
+Compactness of the H^1-to-L^2 embedding on finitely many intervals
+gives compact resolvent. The associated operator is
+
+                 A_x z=-(D/2) z'' on every open edge,          (2.2)
+
+with continuity and sum_e c_e partial_into_edge z(v)=0 at each
+vertex. Integration by parts proves exactly these conditions and H^2
+regularity on edges. Thus this is scalar local diffusion with ordinary
+weighted Kirchhoff flux balance, not a matrix reaction system. The form
+is Markov under normal contractions, and constants span its kernel.
+
+Let C_B z=(z(v)) at the p marked original vertices. External integrated
+currents I impose the weak boundary load sum_i I_i z(v_i). Equivalently
+the sum of the outward conormals -c_e partial_into_edge at a loaded
+vertex is I_i. The output is its temperature, at the very same vertices.
+These are accessible current ports at possibly higher-degree vertices;
+section 7 moves them to degree-one vertices if 'boundary' is restricted
+to leaves. No interior initial-state encoding is used.
+
+The capacity is EXACTLY the original total mass for every x,D:
+
+ int_Gamma rho dx = (2/D)(sum_edges c_e+sum_v l_v)
+                 = (2/D)(D sum_v m_v/2)=M_tot.                (2.3)
+
+Let U=C_B(A_x+1)^(-1/2), bounded by the interval trace inequality.
+The physical zero-initial-state current impulse and loaded response are
+
+ H_x^D(t)=U(A_x+1) exp(-tA_x)U^*, t>0,
+ R_x^D(s)=U(A_x+1)(A_x+s)^(-1)U^*, s>0.                       (2.4)
+
+The latter is also the weak solution of (a_x+s<.,.>)(z,psi)
+=I^T C_B psi. Spectral expansion and diagonal Tonelli, followed by
+polarization, show that R_x^D is the Laplace transform of H_x^D.
+All heat matrices are real analytic for t>0.
+
+3. Exact response formula and the static witness
+
+Put z=sqrt(2s/D), F_D(s)=z/sinh z, h_D(s)=D(cosh z-1).
+Solving z_e''=tau s z_e on a unit interval with endpoint values X,Y
+gives its conormal matrix c_e z/sinh z times [[cosh z,-1],[-1,cosh z]].
+A loop contributes 2 l_v z(cosh z-1)/sinh z at v. The total incidence
+conductivity at v, with a loop counted twice, is D m_v. Assembly gives
+the full vertex matrix F_D(s)[K_x+h_D(s)M]. Hence
+
+                 R_x^D(s)=F_D(s)^(-1) R_x(h_D(s)).            (3.1)
+
+At DC each original edge is affine and each loop constant; the vertex
+stiffness is exactly K_x. In particular the static port admittance,
+and the balanced current-to-voltage quadratic Q_x, are unchanged.
+For precision, the full centered finite part obeys
+
+ R_{c,x}^D(0)=R_{c,x}(0)+11^T/(6D M_tot).                    (3.2)
+
+To verify the common correction, h_D(s)=s+s^2/(6D)+O(s^3) and
+F_D(s)^(-1)=1+s/(3D)+O(s^2). Substitute (1.1) into (3.1), subtract
+11^T/(M_tot s), and take s to zero. Thus the ENTIRE centered static
+matrix difference between two alternatives is unchanged, and in
+particular f^T(R_{c,+}^D(0)-R_{c,-}^D(0))f=Q_+-Q_- exactly.
+Positivity and the constant kernel identify static admittance with
+the inverse of the balanced compression of this Neumann response.
+
+4. Exact boundary heat multiplier, including the additional modes
+
+For 0<=lambda<=Lambda let theta(lambda)=arccos(1-lambda/D), and set
+
+ Phi_t^D(lambda)=sum_{k in Z} exp[-(Dt/2)(theta(lambda)+2pi k)^2].
+
+Then the actual, unprojected port impulse is
+
+                       H_x^D(t)=B^T Phi_t^D(S_x)B.            (4.1)
+
+This retains the infinitely many propagation modes. A short verification
+also avoids any assumption about invisible Dirichlet modes. The elementary
+periodized resolvent identity is
+
+ sum_k 1/[z^2+(theta+2pi k)^2]
+                =sinh z/[2z(cosh z-cos theta)], z>0.          (4.2)
+
+For example, periodizing (z^2+y^2)^(-1) gives Fourier coefficients
+exp(-z|n|)/(2z); summing the resulting geometric series proves (4.2).
+Termwise positive Laplace transformation of Phi gives
+
+ int_0^infinity exp(-st) Phi_t^D(lambda)dt
+       =sinh z/[D z(cosh z-cos theta)]
+       =F_D(s)^(-1)/(h_D(s)+lambda).
+
+The finite spectral theorem and (3.1), with uniqueness of Laplace
+transforms of continuous exponentially integrable functions, prove
+(4.1). Invisible modes have zero trace and cannot add a boundary residue.
+
+Poisson periodization of the Gaussian alternatively gives
+
+ Phi_t^D(lambda)=[1/sqrt(2pi Dt)]
+       [1+2 sum_{n>=1} exp(-n^2/(2Dt)) cos(n theta(lambda))].   (4.3)
+
+5. Uniform approximation through arbitrarily early times: explicit bound
+
+THEOREM. Define the known common matrix
+
+             Z_D(t)=(Phi_t^D(0)-1) M_B^{-1}.
+
+For every x in Theta and every t>0,
+
+ ||H_x^D(t)-Z_D(t)-H_x(t)||_op <= eta_D,
+             eta_D=2 Lambda ||M_B^{-1}||_op/D.                (5.1)
+
+In Frobenius norm replace eta_D by sqrt(p) eta_D. This bound is uniform
+over the WHOLE positive half-line. It is independent of sample locations,
+their separation, the policy, and the coalescence spacing. In particular
+it does not deteriorate when sample times collide or tend to zero.
+
+Proof. It suffices to prove the following scalar bound:
+
+ sup_{t>0}|Phi_t^D(lambda)-Phi_t^D(0)+1-exp(-lambda t)|
+                                                       <=2lambda/D. (5.2)
+
+Set a=Dt/2 and theta=theta(lambda) in [0,pi/3]. Put
+r=2(1-cos theta)=2lambda/D. Separate the k=0 image. Its error is
+|exp(-a theta^2)-exp(-a r)|. For theta>0, the mean-value theorem
+and max_{a>0} a exp(-ar)=1/(er) bound this by
+
+ (theta^2-r)/(er) <= (theta^4/12)/(er)
+                 <= pi^2 theta^2/(48e) < theta^2/8,          (5.3)
+
+using r>=4theta^2/pi^2 for 0<=theta<=pi. The case theta=0 is zero.
+
+Let G_a(theta)=sum_{k!=0} exp[-a(2pi k+theta)^2]. Its first derivative
+at zero is zero by symmetry. For y!=0,
+
+ |(d^2/dy^2) exp(-a y^2)|
+ <=(16/e^2+2/e)/y^2 <3/y^2.
+
+For |theta|<=pi/3, |2pi k+theta|>=(5pi/3)|k|. The second derivatives
+are uniformly summable, with
+
+ sup_{a>0,|theta|<=pi/3}|G_a''(theta)|
+           <=3 sum_{k!=0}[(5pi/3)|k|]^(-2)=9/25.
+
+Taylor's integral remainder therefore bounds |G_a(theta)-G_a(0)|
+by 9theta^2/50. Combining this with (5.3) gives at most
+61theta^2/200. Since theta^2<=pi^2 lambda/(2D)<5lambda/D,
+this is <2lambda/D. This proves (5.2). Apply finite symmetric
+functional calculus and multiply by B^T,B. Here B^T B=M_B^{-1};
+the subtracted scalar is consequently the same for every network.
+The Frobenius bound follows from ||T||_F<=sqrt(p)||T||_op. QED.
+
+Remark. The calibration Z_D is not a model-dependent fitted subtraction.
+It depends only on D and prescribed port masses, and is known exactly
+in the experiment. It is analytic on t>0 and need not be bounded at zero.
+The REMAINING error in (5.1) is bounded. For the raw difference of two
+physical responses, the calibration cancels:
+
+ ||(H_+^D-H_-^D)-(H_+-H_-)||_op <=2 eta_D.                  (5.4)
+
+6. Direct transfer of the original same-transcript pair
+
+Take either of the two positive fixed-mass coalescent networks from
+the forward model, with the original prescribed schedule t_i. Apply
+sections 2-5 to the SAME two stiffness matrices and the same D.
+All ordinary edge conductances, their positivity box and their static
+dipole difference are retained exactly; the added positive loops supply
+distributed storage instead of the original point masses. At the common
+sample ages, the physical matrix discrepancies are <=2 eta_D, and
+opposite midpoint errors of norm <=eta_D make those data exactly equal.
+The physical heat laws generally do not coincide at those ages without
+error, and no such exact claim is being made.
+
+For a deterministic causal policy, its finite-network collision likewise
+transfers by using the fixed fields of section 9: their whole reported
+curves are the finite-network curves plus the known calibration, so the
+causal replay is exact. This observation alone does NOT prove the claim
+for a pair chosen after a private seed; the valid seed-independent
+quantifiers are given in sections 8 and 9 instead.
+
+7. Genuine degree-one terminal version on a bounded positive-time window
+
+Fix 0<t_*<T and k>0. Choose D>8 Lambda, keep tau=2/D, and attach
+to each old port i a lead of length ell and conductivity k m_i, with
+capacity density tau k m_i. The only accessible ports are now the lead
+tips. Core edges retain the original conductances. In (2.1) replace D
+inside the loop conductivity by
+
+ D_ell=D-2 k ell M_Bsum/M_tot,
+                 M_Bsum=sum_{i in B}m_i.                    (7.1)
+
+Choose ell_0>0 so D_ell>4 Lambda for 0<=ell<=ell_0. All coefficients
+are strictly positive. Total capacity remains EXACTLY M_tot, since
+the capacity removed from loops equals that added to leads. After loop
+subdivision the tips are precisely all degree-one vertices.
+
+For fixed Theta,D,ell_0 there is a finite, rigorously specified constant
+L_D(t_*,T) such that
+
+ sup_{x in Theta,t in [t_*,T]}
+     ||H_x^{D,ell}(t)-Z_D(t)-H_x(t)||_op
+                       <=eta_D+ell L_D(t_*,T).               (7.2)
+
+Here is the constant and its justification. Work on the contour C
+with rays arg s=+-vartheta, |s|>=1, and the radius-one connecting arc
+through the right half-plane, where pi/2<vartheta<pi. Normalize a port
+resolvent by Rhat=M_B^{1/2} R M_B^{1/2}. With z=sqrt(tau s), the
+normalized core resolvent is
+
+ N(s,ell)=F_D(s)^(-1) J^T(S_x+D_ell(cosh z-1)I)^(-1)J.
+
+Put b=tanh(ell z)/(k z), d=k z tanh(ell z), a=sech(ell z), and
+T_ell=N(I+dN)^(-1). Solving the lead endpoint equations gives
+
+                  Rhat_tip=b I+a^2 T_ell.                   (7.3)
+
+All these formulas have their continuous values at ell=0. Define
+
+ M_D=sup_{x in Theta,0<=ell<=ell_0,s in C}
+       ||partial_ell R_tip(s,ell,x)||_op/(1+|s|).             (7.4)
+
+This is finite, not a presumed regularity hypothesis. Rotate the weak
+form a+s b by exp(-i arg(s)/2); its real part controls
+cos(vartheta/2)(a+|s| b). Core traces are uniformly bounded in this
+norm. Tip-minus-core trace is bounded by sqrt(ell/(k m_i)) times
+the energy norm. Thus N,T_ell,Rhat_tip are bounded uniformly on the
+sector. Differentiating the core loop coefficients gives bounded
+partial_ell N by the coercive-form inverse differentiation identity.
+In the sector |arg(ell z)|<=vartheta/2<pi/2, tanh and sech are
+uniformly bounded. Their derivatives give d=O(sqrt(|s|)), d'=O(|s|),
+(a^2)'=O(sqrt(|s|)), b'=O(1), uniformly down to ell=0.
+Writing P=(I+dN)^(-1)=I-d T_ell,
+
+       partial_ell T_ell=P (partial_ell N)P-d' T_ell^2
+
+is O(1+|s|). Equation (7.3) proves finiteness of (7.4), including
+the bounded connecting arc by coercivity there. The compact coefficient
+box and positive minimum core coefficients supply the uniform constants.
+This is the same short-lead form estimate already proved in the cited
+metric-diffusion-boundary-leads proof, section 3; the calculation is
+included to specify the modulus used here.
+
+Let c=-cos(vartheta)>0, b_*=c t_*. Contour inversion of (2.4), and
+integration of partial_ell R, now give (7.2) with, for example,
+
+ L_D(t_*,T)=(M_D/pi)[2 vartheta exp(T)
+                       +exp(-b_*)(2/b_*+1/b_*^2)].          (7.5)
+
+Indeed this bounds (2pi)^(-1) int_C exp(t Re s) M_D(1+|s|)|ds|
+uniformly over the indicated time interval. It is a quantitative finite
+constant; only its size, not its finiteness, can depend on D and Theta.
+
+For the SAME balanced current f, the actual terminal DC dissipation is
+
+ Q_x^{D,ell}=Q_x+(ell/k) sum_i f_i^2/m_i.                    (7.6)
+
+Steady current is constant on a lead, so its temperature drop is
+ell f_i/(k m_i). Core DC is exactly K_x, independently of the loop
+change. This proves (7.6) and exact preservation of the gap between the
+two original alternatives. More generally their balanced static Neumann
+matrix differences are exactly those of the original networks. One may
+subtract the known lead quadratic when estimating Q_x.
+
+For any sigma>0 first choose D>8 Lambda so eta_D<=sigma/2, and then
+0<ell<=min(ell_0,sigma/[2 L_D(t_*,T)]); if L_D=0 any such ell works.
+The uniform error is <=sigma, with D,ell fixed before the seed. No claim
+of uniformity down to zero age is made for the lead perturbation.
+
+8. Two physical alternatives fixed before every private sampling seed
+
+This explicit two-point consequence is independent of the number of
+queries and permits arbitrary adaptive positive times at the core ports.
+In the original chart fix the weights, spectators and other rates, and
+increase the least rate s_0 by 0<h<=h_*, small enough to retain strict
+conductance positivity, distinct rates and the original reference box.
+Let A=||C||_op w_1>0. The two ORIGINAL finite-network heat laws satisfy
+
+ sup_{t>0}||H_+(t)-H_-(t)||_op <= A h/(e s_0),
+ Delta_Q=|Q_+-Q_-|=kappa_f w_1 h/[s_0(s_0+h)].              (8.1)
+
+For an absolute error bound sigma>0 choose
+
+ h=min(h_*,e s_0 sigma/A),
+ D>=max(2 Lambda,4 Lambda ||M_B^{-1}||_op/sigma).             (8.2)
+
+Then (5.4) makes the actual scalar-graph heat discrepancy at most
+2sigma at EVERY positive time. The two error fields
+
+ E_+(t)=(H_-^D(t)-H_+^D(t))/2,
+ E_-(t)=(H_+^D(t)-H_-^D(t))/2                               (8.3)
+
+are analytic, uniformly bounded by sigma, and fixed BEFORE the seed.
+They produce the very same entire reported curve. Thus any measurable
+randomized causal policy, with any query budget, produces identical
+transcript laws in these two fixed worlds. For every estimator Qhat,
+the triangle inequality pointwise in its independent seed gives
+
+ max_{world=+,-} E_seed |Qhat-Q_world| >= Delta_Q/2.          (8.4)
+
+This lower bound uses two physical alternatives selected before private
+sampling, not an adversary choosing its model after a sampled time.
+At degree-one terminals the same statement on [t_*,T] holds if
+eta_D+ell L_D<=sigma/2, by (7.2) and the same midpoint construction;
+the static gap remains exactly Delta_Q by (7.6).
+
+Alternatively apply (5.1) to the original scheduled coalescent alias
+pair. Its original, possibly high-order-in-spacing static gap is kept
+exactly. Choose D large enough relative to the desired noise or that
+gap. No change of its moment weights or conductances is needed.
+
+9. Matching the original causal sampling obstruction with fixed-first data
+
+The stronger query-budget statement uses the fixed continuous prior
+from section 1, rather than a seed-dependent collision pair. For core
+ports choose D so eta_D<=sigma and set, for each x,
+
+                 E_x(t)=H_x(t)+Z_D(t)-H_x^D(t).              (9.1)
+
+Each field is fixed for all queries and has norm <=sigma by (5.1).
+The reported matrix is exactly H_x(t)+Z_D(t). Since Z_D is known,
+subtracting it gives exactly the original observation. Any policy for
+the continuum data can therefore be simulated in the finite experiment:
+at a requested age add Z_D, feed the resulting matrix to the policy,
+and retain the same seed. Induction gives the same next ages, repeats,
+stopping decision and estimate. The continuum balanced static target
+is exactly Q_x. Hence its Bayes risk under the pushforward of pi and
+these fixed fields is >=c_H for <=2q-2 queries in (0,H].
+
+For leaves use E_x(t)=H_x(t)+Z_D(t)-H_x^{D,ell}(t) on [t_*,H]
+and the choice below (7.6); then subtract the known lead contribution
+from the estimator. The same proof gives >=c_H. The fields can be
+defined as zero outside the allowed window if a global bounded field
+is required; their restriction to the observed window is analytic.
+
+The joint prior on (physical x,error field E_x) is selected independently
+of, and before, the private seed. Its marginal on physical models is
+also independent of the policy. For each policy there is therefore a
+fixed physical model/error world with seed-averaged error >=c_H (or
+arbitrarily close to it if the supremum is not attained). Worst-case
+unknown-error models allow different fixed nuisance fields in the two
+worlds. We do not assume one identical unknown error function is shared
+between different physical alternatives, or independent mean-zero errors
+in (9.1). Those would be different noise experiments.
+
+There is also a Gaussian version if mean-zero noise is required. In
+orthonormal coordinates of Sym(p), use independent N(0,sigma^2) errors
+on each matrix query and a hard cap N=m. Let e_D=sqrt(p) eta_D (or
+sqrt(p)(eta_D+ell L_D) for leaves). Compare the actual mean H_x^D to
+the ideal mean H_x+Z_D with the same Gaussian noise and seed. For each
+fixed past history the next action kernel is the same, and the conditional
+KL divergence is <=e_D^2/(2sigma^2). Pad stopped paths by identical
+noise-only variables. The chain rule and Pinsker give total variation
+<=sqrt(N)e_D/(2sigma) for each x and for the fixed prior mixture.
+Clip the target estimate to its compact range, of length W_Q. This
+cannot increase its loss. The ideal experiment has Bayes risk >=c_H,
+since an exact finite-graph query can simulate the independent Gaussian
+noise using its own seed. The actual Bayes risk is consequently at least
+
+                 c_H-W_Q sqrt(N)e_D/(2sigma).               (9.2)
+
+Choosing D (and ell) so e_D<=sigma c_H/[W_Q sqrt(N)] gives >=c_H/2.
+All parameters and the physical prior are again fixed before the seed.
+For m=0 no comparison is needed. This is a comparison bound, not an
+assertion of exact equality of the two Gaussian experiments.
+
+10. Essential obstruction to an exact scalar collocated impulse chart
+
+First, (4.3) gives in our constructed family
+
+ H_x^D(t)= M_B^{-1}/sqrt(2pi Dt)
+                         +O(t^(-1/2) exp[-1/(2Dt)])          (10.1)
+
+as t decreases to zero, for each fixed D. The bound follows uniformly
+in the finite spectral interval by |cos(n theta)|<=1. In contrast
+H_x(t) tends to M_B^{-1}. Thus the raw continuum impulse cannot equal
+the finite impulse on all positive times, or even on any nonempty open
+positive-time interval, by real analyticity. The subtraction in (5.1)
+is necessary for this approximation, although it cancels automatically
+when comparing two models.
+
+The obstruction is intrinsic to scalar graph point traces, not just
+this particular lift. Let A be ANY compact finite metric graph diffusion
+with positive, finite, piecewise smooth conductivity and heat capacity,
+no vertex atoms, and continuous Kirchhoff conditions at an accessible
+vertex v. Write a mass-orthonormal eigenbasis phi_n, eigenvalues nu_n.
+The collocated impulse quadratic is
+
+                   h_v(t)=sum_n exp(-nu_n t)|phi_n(v)|^2.     (10.2)
+
+It is finite and analytic for t>0 by form-bounded trace evaluation.
+But sum_n |phi_n(v)|^2=infinity. Otherwise Cauchy-Schwarz would make
+evaluation at v bounded in L^2 on finite spectral sums. The spectral
+partial sums of every form-domain function converge in the form norm;
+trace continuity then extends this L^2 bound to the entire form domain.
+Take a continuous tent with value one at v, supported within distance
+epsilon on its incident edges. Its mass L^2 norm tends to zero. This
+contradicts that bound. Monotone convergence in (10.2) proves
+h_v(t) tends to infinity as t decreases to zero. Subtracting the finite
+stationary residue does not remove this divergence.
+
+Every finite-dimensional positive self-adjoint block with finite port
+vectors has impulse bounded at zero. Accordingly no equality
+C exp(-tA) C^*=B^T exp(-tS)B on an open time interval is possible
+for these scalar point-current/point-temperature ports. An exact
+invariant initial-state lift E with C E=I only proves
+C exp(-tA) E=exp(-tL). It does not identify the collocated load C^*
+with E times a finite mass inverse. It leaves infinitely many boundary
+spectral weights outside the lifted block. This is precisely why the
+existing positive initial-state lift is not already a solution to the
+present boundary impulse problem.
+
+There is a further elementary locality obstruction for piecewise
+constant 'lumped' subspaces: a continuous H^1 function constant on each
+open edge of a connected graph has the same constant everywhere. Such
+functions span only the stationary line, not an n-dimensional network
+chart. Spectrally chosen distributed input/output profiles could evade
+the point-trace argument, but would change the measurement in this task.
+
+These arguments forbid exact equality of full impulse laws. They do
+NOT forbid scalar PDEs realizing a prescribed finite list of equalities;
+the prior Theory results already do that. They do not forbid the
+uniform noise-stable approximation proved above.
+
+11. Positivity, degeneration and scope of the inverse-problem conclusion
+
+Every fixed D,ell used here has positive scalar coefficients and physical
+vertex conditions. Within its compact Theta family the coefficients
+have positive upper and lower bounds. Ordinary core conductances remain
+the original ones, even as D grows. Loops have conductivity of order D,
+core capacity densities are 2 c_e/D, and diffusivity is D/2. Thus this
+sequence is NOT uniformly elliptic in one D-independent coefficient
+box. It fixes total storage while concentrating storage in fast loop
+components. The result gives no claim about one smooth fixed Euclidean
+domain, a uniform geometric regularity class, or the full spatial
+Calderon map. The scalar metric-graph case is the rigorous case delivered.
+
+The physical meaning of the lower target is exact: equilibrium static
+Neumann dissipation Q_x and balanced admittance, witnessed by the SAME
+specified f. At unit-mass equilibrium, inverse-mobility dissipation is
+M_tot Q_x, since each edge mobility is c_e/M_tot. Minimizing steady
+edge-current energy gives this formula by integration by parts, or by
+the usual constant-current resistance on each interval. The common
+capacity factor preserves every gap and lower bound. This supplies
+the direction-4 steady transport consumer without identifying it with
+the separate unknown-initial-state control experiment.
+
+12. Source search, attribution, latest-source checks, and declarations
+
+Both shared checkouts were only read. Their observed HEADs equal the
+requested pins: main 0697ffb173c49c6913e4ef737ae8d36384513c15;
+Theory beab711887de28f5cad546cdc95f847a4fb4ec3d.
+
+Read first: goal.json direction 6 and related direction-4/6 obligations;
+port-coalescent-heat-resolvent-separation/proof.txt, especially sections
+1-4; port-adaptive-coalescent-moment-fibre/proof.txt, sections 1-3 and
+6-8; calderon-harmonic-boundary-rescaling-20261202/proof.txt;
+calderon-directed-measurement-graph-20261202/proof.txt. The conformal
+cross-map proofs distinguish scalar unit normals from flux densities.
+They concern fixed-frequency spatial cross operators, not the present
+collocated temporal impulse, and cannot be used to identify these data.
+
+Existing Theory searched before selecting this result:
+  docs/develop/theory/PASSIVE_METRIC_GRAPH_DIFFUSION.md,
+  docs/develop/theory/METRIC_GRAPH_CAUSAL_HEAT_HORIZONS.md,
+  docs/develop/theory/ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION.md,
+  docs/develop/theory/SCALAR_EUCLIDEAN_NEUMANN_FINITE_DATA_ALIAS.md,
+  docs/develop/reversible-positive-metric-lift-20261202/proof.txt,
+  docs/develop/four-vertex-dc-pde-transfer-next/proof.txt,
+and the local boundary-pde-theory-20261201 and
+metric-diffusion-boundary-leads-20261201 proofs.
+
+The weighted equilateral lift, its theta heat multiplier, short-lead
+calculus, exact finite-schedule scalar aliases, fixed-window priors,
+and initial-state positive lifts are PRIOR RESULTS. They are credited
+and reused. In particular this note does not present an old scalar
+finite-schedule alias theorem as new, or the finite graph as a PDE.
+The added result is the fixed-total-capacity normalization tau=2/D,
+the explicit all-positive-time calibrated error (5.1), and its
+fixed-before-seed transfer to the ORIGINAL coalescent families with
+their EXACT dipole gaps. No corresponding all-positive-time error
+estimate was located in the searched pinned Theory. This is a bounded
+repository/literature search, not a global priority claim.
+
+External live sources, checked 3 December 2026:
+  Olaf Post, Equilateral quantum graphs and boundary triples,
+  https://arxiv.org/abs/0712.1501 ; latest listed v2, 15 January 2008.
+  Read https://arxiv.org/html/0712.1501v2, Lemma 5.5 and Theorem 5.7:
+  the equilateral Weyl function and parameter 1-cos(sqrt(lambda)).
+  The weighted formulas here are derived explicitly in sections 2-4.
+
+  Alberti, Poletti, Sanna, Santacesaria, Analytic inverse problems with
+  finitely many random measurements, https://arxiv.org/abs/2608.14324 ;
+  latest listed v2, 7 October 2026. The abstract requires infinite-data
+  injectivity and gives 2d+1 random scalar measurements for exact
+  identifiability. Neither its dimension count nor its exact-data
+  hypothesis contradicts the noise-dependent scalar families here.
+  Section 1.4 explicitly credits Sontag's analytic identification counts.
+  Section 1.5 asks about fewer full input-response experiments and
+  quantitative stability. The present port experiment does not settle
+  one-shot recovery from a generic full spatial boundary response.
+  No assertion that its general Calderon problem is solved is made.
+
+  Daude, Kamran, Nicoleau, On the hidden mechanism behind non-uniqueness
+  for the anisotropic Calderon problem with data on disjoint sets,
+  https://arxiv.org/abs/1701.09056 ; latest listed v2, 26 June 2017.
+  Its disjoint spatial-data mechanism and the adjacent boundary-scale
+  classification are separate from the observation experiment here.
+
+Local source/declaration reading at the pinned main checkout:
+  D5/S3/Analytic/ExponentialSum/DescartesRule.lean:
+    exponentialSum and zero-counting declarations used by the forward
+    model; these do not formalize a continuum graph operator.
+  D5/S3/Analytic/Interpolation/ConfluentHermiteObservation.lean:
+    noisy within-derivative Hermite recovery, a different observation.
+  D5/S3/Combinatorics/SpectralGraph/BoundaryHeatFullVisibilityObstruction.lean:
+    boundary_heat_full_visibility_obstruction, finite matrices only.
+  D5/S3/Combinatorics/SpectralGraph/UnequalMassPortHeatResistance.lean:
+    triangle_certificate and result, also finite matrices.
+  Mathlib/Analysis/InnerProductSpace/Spectrum.lean:
+    invariant_orthogonalComplement_eigenspace, orthogonalFamily_eigenspaces,
+    direct_sum_isInternal (finite-dimensional symmetric spectral theory).
+  Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean:
+    exp_diagonal, exp_transpose, IsSymm.exp, exp_units_conj'.
+  Mathlib/Analysis/Normed/Operator/Compact/Basic.lean:
+    IsCompactOperator and image compactness declarations.
+The form construction, graph trace estimates, Poisson formulas and
+statistical comparison in this note are ordinary proofs above, not
+purported existing Lean declarations. No Lean compilation was run.
+
+13. Reproducible evidence and artifact scope
+
+replay.py checks the explicit multiplier bound numerically over log-scaled
+ages, including the early-time Poisson representation, and replays a
+p=q=2 positive coalescent alias pair, total capacities and exact DC
+correction. Numerical checks supplement, and do not replace, the proofs.
+replay-result.json records its actual output. external-fetch.json and
+external-excerpts.txt preserve the successful live source metadata and
+relevant source text. Runner result.json names this proof and its scope.
+No shared source was edited, no build/push/GitHub mutation was performed,
+and no worktree was created. Only persistent research artifacts and the
+explicitly requested runner-owned result/sentinel are written.

@@ -1974,3 +1974,37 @@ The predecessor is the complete volume through §41 at Theory commit `fe03c739cb
 The local interval restriction in §§44–48 is substantive. The finite cones in §43 cover every distinct positive age pair in their stated ranges; they do not classify every intervening shift. The actual mixed-curvature failure is a criterion failure, while the local conditional theorem follows from incidence. The fully adaptive third-setting problem remains open, as do the broader unsettled cases inherited from §41. Native ingestion records source claims without Lean/kernel verification, freezing, coverage or remote acceptance. [Requests #1185](https://github.com/the-omega-institute/trureturing-requests/issues/1185) retains its outstanding broader problem.
 
 ## 追加锚（本行以下为增补区）
+
+## 50. Fixed-capacity scalar diffusion for the coalescent heat fibre
+
+**定理 50.1 (Calibrated heat convergence with exact static differences).** Let $K$ be a connected finite positive network stiffness, $M=\operatorname{diag}(m_v)>0$ its fixed masses, and $J_B$ its marked vertex inclusion. Put $S=M^{-1/2}KM^{-1/2}$, $B=M^{-1/2}J_B$, $H(t)=B^\ast e^{-tS}B$, and suppose $0\le S\le\Lambda I$. For every $D\ge2\Lambda$ with $D>0$ there is a scalar Kirchhoff metric graph of total heat capacity $\sum_v m_v$ preserving the original edge conductances. Its physical collocated current-to-temperature impulse $H^D(t)$ has a known calibration $Z_D(t)$ depending only on $D$ and the port masses such that
+$$
+\sup_{t>0}\|H^D(t)-Z_D(t)-H(t)\|_{\rm op}
+ \le \frac{2\Lambda\|M_B^{-1}\|_{\rm op}}{D}.
+$$
+Its centered static resolvent at the ports equals the original centered static resolvent plus $\mathbf 1\mathbf 1^\ast/(6D\sum_v m_v)$. All centered static differences in the fixed-mass fibre and all balanced dipole dissipations are preserved exactly.
+
+*Proof.* Replace each original edge of conductance $c_e$ by a unit interval of conductivity $c_e$. Add a unit loop of conductivity $(D m_v-K_{vv})/2>0$ at vertex $v$. On every edge use density $2c_e/D$, with the loop conductivity in place of $c_e$ on loops. The total incident conductivity at $v$ is $D m_v$, counting each loop twice. The capacity is therefore exactly $\sum_v m_v$. The diffusion is $-(D/2)\partial_x^2$ on the open edges with continuity and conductivity-weighted Kirchhoff balance. The closed energy form on continuous edgewise $H^1$ functions defines the current load by the actual vertex trace.
+
+For resolvent shift $\zeta>0$ put $z=\sqrt{2\zeta/D}$. The unit-edge two-end conormal matrix is $c_e z(\sinh z)^{-1}\left(\begin{smallmatrix}\cosh z&-1\\-1&\cosh z\end{smallmatrix}\right)$. Assembling it gives the vertex matrix
+$$
+\frac{z}{\sinh z}\bigl[K+D(\cosh z-1)M\bigr].
+$$
+Since $D(\cosh z-1)=\zeta+\zeta^2/(6D)+O(\zeta^3)$ and $\sinh z/z=1+\zeta/(3D)+O(\zeta^2)$, the original stationary pole $\mathbf 1\mathbf 1^\ast/(\zeta\sum_v m_v)$ yields the stated finite correction.
+
+For $\lambda\in[0,\Lambda]$ let $\theta=\arccos(1-\lambda/D)$ and $\Phi_t^D(\lambda)=\sum_{k\in\mathbb Z}\exp[-Dt(\theta+2\pi k)^2/2]$. The periodized scalar resolvent identity
+$$
+\sum_{k\in\mathbb Z}\frac{1}{z^2+(\theta+2\pi k)^2}
+=\frac{\sinh z}{2z(\cosh z-\cos\theta)}
+$$
+and Laplace transform uniqueness give the actual physical impulse $H^D(t)=B^\ast\Phi_t^D(S)B$. Take $Z_D(t)=(\Phi_t^D(0)-1)M_B^{-1}$. Set $a=Dt/2$ and $r=2(1-\cos\theta)$. The error of the $k=0$ term relative to $e^{-ar}$ is at most $(\theta^2-r)/(er)\le\theta^2/8$. For $k\ne0$, pair opposite $k$ and expand about $\theta=0$. Since $|(e^{-ay^2})''|\le3/y^2$ for $y\ne0$ and $|\theta|\le\pi/3$, the sum of the second derivative bounds is at most $9/25$. Hence the nonzero images differ from their values at zero by at most $9\theta^2/50$. Using $\theta^2\le\pi^2\lambda/(2D)$ proves the bound $2\lambda/D$ for the calibrated scalar error, then functional calculus proves the matrix estimate. [Detailed proof, §§2–5](../kirchhoff-coalescent-capacity-20261203/proof.txt) · [Post v2, equilateral Weyl formula](https://arxiv.org/abs/0712.1501v2)
+
+**推论 50.2 (Fixed-before-seed noisy transfer).** For the positive coalescent moment fibre with fixed masses and $q$ varying spectral atoms, take the finite-network prior giving Bayes absolute-error floor $c_H>0$ for a balanced static dipole under at most $2q-2$ causal heat queries in $(0,H]$. For every bounded-error allowance $\delta>0$, there is a fixed-capacity scalar Kirchhoff family and a prior independent of the sampling seed that retain this floor. In the independent symmetric-matrix Gaussian experiment with variance $\delta^2$ per orthonormal coordinate, the lower bound is $c_H/2$ after increasing $D$. On any window $[t_\ast,H]$ with $t_\ast>0$ the same assertions hold with every observed port at a degree-one lead tip.
+
+*Proof.* For every network $x$ fix its physical lift and the full error field $H_x(t)+Z_D(t)-H_x^D(t)$ before any seed is sampled. Choosing $D$ by Theorem 50.1 makes this field have norm at most $\delta$. The resulting reported curve is exactly the finite experiment plus a known common function. This gives an exact causal simulation and preserves the dipole target. For Gaussian noise, if the Frobenius error between the two means is uniformly $e_D$, the conditional divergence at each of at most $N=2q-2$ queries is at most $e_D^2/(2\delta^2)$. Chain rule and Pinsker give transcript total variation at most $\sqrt N e_D/(2\delta)$. Clipping to a compact target range of width $W$ bounds the absolute-risk change by $W\sqrt N e_D/(2\delta)$. The ideal noisy experiment inherits $c_H$ by simulation from exact finite queries. This proves the lower bound when $D$ is fixed large enough. For degree-one terminals, the short-lead resolvent estimate gives an additional uniform error $O(\ell)$ on $[t_\ast,H]$ at fixed $D$. Removing matching storage from the loops keeps total capacity fixed. The static dissipation adds only $\ell\sum_i f_i^2/(k m_i)$ for lead length $\ell$, conductivity $k m_i$ and balanced current $f$. Subtract this known common term. [Detailed proof, §§6–9](../kirchhoff-coalescent-capacity-20261203/proof.txt) · [Numerical replay](../kirchhoff-coalescent-capacity-20261203/replay.py)
+
+**命题 50.3 (Point-trace obstacle to exact impulse realization).** For a compact finite scalar metric graph with positive finite piecewise smooth coefficients, ordinary continuous Kirchhoff conditions and no vertex mass atoms, the collocated vertex impulse at any nonisolated port diverges as $t\downarrow0$. It cannot agree with a finite-dimensional network impulse on any open positive-time interval.
+
+*Proof.* In a mass-orthonormal spectral basis $(\phi_n)$ the diagonal impulse is $\sum_n e^{-t\lambda_n}|\phi_n(v)|^2$. The form-bounded vertex trace makes it finite and analytic for $t>0$. The mass of its spectral weights is infinite, because otherwise evaluation at $v$ would be bounded by the mass norm on finite spectral sums and hence on the form domain. A tent of height one supported on intervals of length $\epsilon$ adjacent to $v$ contradicts that bound. Monotone convergence proves divergence. Analyticity extends any open-interval equality to the positive half-line, while a finite-dimensional impulse has a finite limit at zero. In Theorem 50.1 the divergence has leading matrix $M_B^{-1}/\sqrt{2\pi Dt}$ by Gaussian periodization. [Detailed proof, §10](../kirchhoff-coalescent-capacity-20261203/proof.txt)
+
+## 追加锚（本行以下为增补区）
