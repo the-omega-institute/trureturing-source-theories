@@ -1,0 +1,99 @@
+**定理 179.1 (Sharp uniform score for transverse collapses).** Use the real flag family of §174 and any sequence of qubit flag encoders with preparations $\tau_j$. Assume
+$$
+A=E\tau_j=\operatorname{diag}(a,\delta),\quad a=1-\delta,\qquad
+B=E(z_j\tau_j)=\beta\sqrt{a\delta}\,X,
+$$
+where $\beta$ is real, $|\beta|\le1$, and $X$ is Pauli $X$. Let $t,c,\delta\downarrow0$ at arbitrary relative rates. The actual compressed ordinary score satisfies $\limsup e_T^2/\Delta_T\le4$ on positive-loss instances, with sharp constant four. The preparations, their higher moments and $\beta$ may vary with the parameters, including $\beta=0$.
+
+If $|\beta|$ stays bounded away from zero, write $s=\delta/t^2$. Then, uniformly over the entire positive $s$ axis,
+$$
+\Delta_T=(1+o(1))c^2\beta^2\delta\, f(s),\qquad
+\frac{e_T^2}{\Delta_T}
+=\frac{4(\sqrt s-1)^2}{s-1-\log s}+o(1),
+\qquad
+f(s)=\frac{s-1-\log s}{(s-1)^2}.
+$$
+The score expression has continuous values $0,2,4$ at $s=0,1,\infty$, respectively, and $f(1)=1/2$.
+
+*Proof.* Write $r=t^2$, $q=1-r$, $d=q-r$, $p=1-\alpha$, $b=\beta\sqrt{a\delta}$, and use $R,S$ for the actual encoded source and reference. At $c=0$ they are $R_0=P\otimes A$, $S_0=Q\otimes A$. Factoring the original retained blocks by $\operatorname{diag}(1,t)$ bounds their $c$ derivatives and gives a uniform positive floor for the factored $c=0$ blocks. Hence the physical encoded pair is Loewner-comparable to the products by factors $1\pm O(c)$, uniformly in the flag law and $\delta$. In Lemma 178.1, the residual vanishes at these products and is linear in the exact endpoint increments, since $P,Q,K_u$ are fixed. Replacing $T_u^{-1}$ there by its product counterpart changes the integral by a relative factor $1+O(c)$. Denote the resulting quadratic by $Q_0(X_0,Y_0)$ for increments $X_0=R-R_0$ and $Y_0=S-S_0$.
+
+For use in its spectral computation,
+$$
+Q_0(X_0,Y_0)
+=\tfrac12\operatorname{Tr}X_0 D\log_{R_0}(X_0)
+-\operatorname{Tr}X_0D\log_{S_0}(Y_0)
+-\tfrac12\operatorname{Tr}R_0 D^2\log_{S_0}[Y_0,Y_0].
+$$
+Indeed, replace the increments by $vX_0,vY_0$ along the linear path keeping the two retained marginals. Divide the exact residual identity by $v^2$ and send $v$ to zero, using the two-sided Loewner comparison. Differentiating the entropy along the same path gives the displayed half Hessian. This calculation fixes $t,\delta>0$ only for the differentiation, with the uniform comparison coming from the residual formula.
+
+Let $V=E[(k_j^2/n_j+W_j)\tau_j]$, $h_t=(2k_t+t k_t^2)/p$, and set
+$$
+H=\begin{pmatrix}-pt&t\\t&r h_t\end{pmatrix},\qquad
+X_m=cH\otimes B,\qquad D=r\bigl(V-(\alpha/r)A-c h_t B\bigr).
+$$
+Exactly $X_0=X_m+|1\rangle\langle1|\otimes D$ and $Y_0=ct\sqrt q\,X\otimes B$. Moreover $\operatorname{Tr}D=0$ and $\|A^{-1/2} D A^{-1/2}\|\le Cr c^2$. For the bound, the constant and linear $c$ coefficients of $k_j^2/n_j+W_j$ are $\alpha/r$ and $h_t z_j$, respectively. The second derivatives are uniformly bounded for the bounded real flags. Multiply the scalar remainder by $\tau_j$, average and compare in Loewner order with $A$.
+
+Write $Q_m=Q_0(X_m,Y_0)$ and $Q_D=Q_0(|1\rangle\langle1|\otimes D,0)$. With $K_A(D)=\operatorname{Tr}D\,D\log_A(D)$, pinching the retained blocks in the entropy Hessian gives
+$$
+Q_D\ge K_A(D)/(2\alpha)\ge\|D\|_1^2/(2\alpha).
+$$
+For the last bound, the inverse logarithm derivative has the eigenbasis coefficients given by logarithmic means, bounded by the arithmetic means. Weighted Cauchy–Schwarz against $\operatorname{sign}(D)$ then bounds the squared trace norm by $K_A(D)\operatorname{Tr}A=K_A(D)$.
+
+For the spectral computation write $\ell(x,y)=(\log x-\log y)/(x-y)$ with continuous values at equality, and
+$$
+I(x,y)=\int_0^\infty(x+u)^{-2}(y+u)^{-1}\,du
+=\frac{\ell(x,y)-1/x}{x-y}.
+$$
+Set $x_1=qa$, $y_1=r\delta$, $x_2=q\delta$, $y_2=ra$, and define
+$$
+\ell_A=\ell(a,\delta),\quad
+L_*=\ell(x_1,y_1)+\ell(x_2,y_2),\quad
+J_i=y_i I(y_i,x_i).
+$$
+Let $h_0,h_1,h_2$ be the diagonal, off-diagonal, and other diagonal entries of $U^{\mathsf T}HU$, with $U$ the retained rotation in §178. Its literal entries give $h_0=-t+O(t^2)$, $h_1=t+O(t^2)$ and
+$$
+h_2=-t^4(4t^5-5t^3+2t+2\sqrt q)/p=O(t^4).
+$$
+In the source eigenbasis the first Hessian term, divided by $c^2b^2$, is $h_1^2L_*+(h_0^2/q+h_2^2/r)\ell_A$. In the reference eigenbasis the source-reference cross term contributes $-2r\sqrt q\,L_*$. The second derivative of the reference log uses the two pairs $(x_i,y_i)$, and contributes
+$$
+rq\bigl[pa I(x_1,y_1)+\alpha\delta I(y_1,x_1)
++p\delta I(x_2,y_2)+\alpha a I(y_2,x_2)\bigr].
+$$
+Use $xI(x,y)+yI(y,x)=\ell(x,y)$ and $q\alpha/r-p=d$ to write this as $r[pL_*+d(J_1+J_2)]$. Thus
+$$
+Q_m=c^2 b^2\left(
+(h_1^2-2r\sqrt q+rp)L_*+(h_0^2/q+h_2^2/r)\ell_A+rd(J_1+J_2)\right).
+$$
+
+The term $rJ_2$ controls the bracket uniformly. To check the endpoint bounds let $s'=q\delta/(ra)$. Scaling the resolvent integral gives $J_2=f(s')/(ra)$ and $J_2\ge1/(2\max(x_2,y_2))$. For $s'\le1$, $f(s')$ is comparable to $1+|\log s'|$. For $s'\ge1$, $f(s')\ge1/(2s')$. Also $J_1=O(1)$, and
+$$
+L_*/J_2\le C(1+|\log r|),\qquad J_2/\ell_A\le 1/r,\qquad
+\ell_A/J_2\le C\bigl(\delta(1+|\log\delta|)+r(1+|\log r|)\bigr).
+$$
+For the first estimate the ratio $\ell(x_2,y_2)/J_2$ equals $(s'-1)\log(s')/(s'-1-\log s')$. It is bounded for $s'\le1$ and grows at most logarithmically for $s'\ge1$. For $\ell(x_1,y_1)$ and $\ell_A$, split at $\delta=r$ and apply the two bounds on $f$, writing $|\log\delta|=|\log r|+\log(r/\delta)$ if $\delta\le r$. The middle estimate follows from $J_2\le\ell(x_2,y_2)$ and monotonicity of the divided difference in each entry. Since the first bracket multiplying $L_*$ is $O(t^3)$, these estimates give $Q_m=(1+o(1))c^2b^2 rJ_2=(1+o(1))c^2\beta^2\delta f(s)$. The last replacement is uniform because $s'/s\to1$ and the positive integral for $f$ gives $|d\log f(s)/d\log s|\le1$.
+
+The cross term between $X_m$ and $D$ cannot cancel this leading contribution. Its reference-log first derivative has zero low retained block. The low retained block of $D\log_{R_0}(H\otimes B)$ is $g_t B$, with
+$$
+g_t=(r h_0/q+q h_2/r)\ell_A+t\sqrt q\,h_1 L_*,
+\qquad
+|g_t|\le Cr(\ell_A+L_*).
+$$
+This follows by rotating the divided differences from the $P$ eigenbasis back to the retained physical basis. The dual logarithm derivative norm of $B$ is $2b^2/\ell_A$. If $C_D$ denotes the mixed quadratic term, Cauchy–Schwarz gives
+$$
+|C_D|^2\le c^2g_t^2(2b^2/\ell_A)K_A(D)
+\le O(r(1+|\log r|)^2)\,Q_mQ_D.
+$$
+The second inequality uses $Q_D\ge K_A(D)/(2\alpha)$, the leading $Q_m$, and the displayed scalar bounds. The inequality also holds when either quadratic vanishes. Combining with the exact residual comparison yields $\Delta_T=(1+o(1))(Q_m+Q_D)$ with no lower bound on $|\beta|$.
+
+The recomputed benchmark depends on $A,B$ and the fixed marginals alone. Its two reference root blocks are those of §178 with $k=c\beta$. The relative root expansion there gives
+$$
+\|X_m-(Y-R_0)\|_1=2|c\beta|\,\frac{t\sqrt\delta}{t+\sqrt\delta}(1+o(1))
+$$
+uniformly when $\beta\ne0$, where $Y$ is the recomputed benchmark. The estimate uses the same dominant cross root and $\|X_m\|_1=O(|c\beta|t\sqrt\delta)$. At $\beta=0$ both terms on the left vanish. By $F(s)\ge L(s)^2$ from §178, this error is at most $\sqrt{(4+o(1))Q_m}$. Since the actual source also has the low-block increment $D$, the triangle inequality bounds $e_T$ by $\sqrt{(4+o(1))Q_m}+\sqrt{2\alpha Q_D}$. Squaring by Cauchy–Schwarz and using $\alpha\to0$ proves the uniform score bound even when the higher moments dominate. In particular when $\beta=0$, the reference is $S_0$, the benchmark is $R_0$, and $e_T=\|D\|_1$.
+
+Finally, the entropy Hessian also gives $Q_D\le C K_A(D)/r$. Indeed $P$ is uniformly comparable to $\operatorname{diag}(1,r)$ after factoring $t$. In the resolvent formula for $D\log$ the corresponding tensor products of inverses preserve this comparison, reducing the $D$ estimate to its low diagonal block. The relative bound on $D$ and $\operatorname{Tr}D=0$ imply its diagonals are $O(rc^2\delta)$ and its cross entry is $O(rc^2\sqrt\delta)$. Thus $K_A(D)\le Cr^2c^4\delta(1+|\log\delta|)$ by diagonal evaluation. Comparing with $Q_m$ gives
+$$
+Q_D/Q_m\le \frac{Cc^2}{\beta^2}\bigl(\delta(1+|\log\delta|)+r(1+|\log r|)\bigr).
+$$
+This tends to zero for $|\beta|$ bounded below. The norm and loss formulas then give the stated crossover and both endpoint limits. The phase-aligned sign preparations of §178 attain the sharp limit along any such sequence with $s\to\infty$ and bounded positive $\beta$.
+
