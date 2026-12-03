@@ -1,0 +1,381 @@
+**Theorem 10.1 (Simultaneous physical expansion).** Suppose
+
+$$
+\alpha_j\longrightarrow0,\qquad
+0<\delta_j:=U_j-T_j\le D<\infty,\qquad
+r_j^{\mathrm{tr}}:=A_j^{1/6}(1+j)^{1/4}
+=o(\alpha_j^5\delta_j^2).
+\tag{10.3}
+$$
+
+Here $r_j^{\mathrm{tr}}$ denotes a transfer error scale, not the Pell ratio. Then
+
+$$
+R_j^{\mathrm{pass}}-R_j^{\mathrm{fb}}
+=\alpha_jG_j(T_j)
+-\frac{\pi^4a_j}{180}e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++o(\alpha_j^5\delta_j^2),
+\tag{10.4}
+$$
+
+and
+
+$$
+R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}
+=\alpha_j\bigl[G_j(T_j)-G_j(U_j)\bigr]
+-\frac{\pi^4a_j}{180}e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++o(\alpha_j^5\delta_j^2).
+\tag{10.5}
+$$
+
+Both conclusions also hold when both inequalities in (10.2) are required to be exact equalities. The bracket in (10.5) uses the finite-row rates and the actual integer horizon, without a Taylor replacement. Within the fixed design family, the coefficient $\pi^4a_j e^{c_j\delta_j/2}/180$ is bounded above and bounded away from zero. Thus the opportunity deficit in (10.4) has matching positive constants along the joint regime (10.3); this is not an assertion uniform over arbitrarily small budgets at each fixed row.
+
+The transfer window is nonempty even with a shrinking excess horizon. For example,
+
+$$
+\alpha_j=e^{-j},\qquad
+M_j=\left\lfloor\frac{T_j+e^{-j}}{w_j}\right\rfloor,
+\qquad \delta_j=e^{-j}+O(w_j)>0
+\tag{10.6}
+$$
+
+satisfies (10.3), since $A_j^{1/6}=e^{-9.305152\ldots j}$. The correction resolved in (10.4) has order $e^{-7j}$. In (10.5), replacing the bracket by $a_j\delta_j^2$ would in general discard a cubic contribution of order $\alpha_j\delta_j^3=O(e^{-4j})$, larger than that correction.
+
+### 10.1. Physical inputs and a quantitative stopping transfer
+
+We use the conditional estimates proved in §8.1, at actual action boundaries and uniformly in the past and the current first window. For the exact second-window log-likelihood increment $X$,
+
+$$
+\begin{gathered}
+|X|\le CA_j,\qquad
+\mathbb E_hX=(2h-1)w_jF_j(x^2)/2+O(w_j^2),\\
+\mathbb E_hX^2=w_jF_j(x^2)+O(w_j^2),\qquad
+\mathbb E_h|X|^3\le CA_j^3.
+\end{gathered}
+\tag{10.7}
+$$
+
+The first-window marginal and action-selection kernels contribute no arm likelihood. For posterior log odds $l$ and $u=nw_j$ remaining physical time, put
+
+$$
+H_j(u,l)=\int_{c_ju}^{d_ju}
+\frac{e^{-s/8-l^2/(2s)}}{4\sqrt{2\pi s}\cosh(l/2)}\,ds.
+\tag{10.8}
+$$
+
+Every causal continuation improves on passive continuation by at most $H_j(u,l)+CA_j$. A constant kick at any maximizer of $F_j$ attains this comparison to $CA_j$. These estimates include boundaries at which the current first window has already been read.
+
+For $Q=\sum_i x_i^2>0$, §8.2 gives, conditional on the complete observable transcript and seed,
+
+$$
+\mathbb P_h(W>0\mid\mathrm{record})\ge c_0>0,\qquad
+\mathbb P_h(W\le0\mid\mathrm{record})\le Ce^{-Q/16}.
+\tag{10.9}
+$$
+
+They follow by comparing the conditional latent-momentum product tilt with independent standard Gaussians, under which work is $N(Q,4Q)$. At $Q=0$, work is exactly zero. These are bounds on the actual signed-work event, rather than a replacement of that event by charge or activation.
+
+Here is the required quantitative passive stopping comparison. Abbreviate $A=A_j$, $w=w_j$. Under arm 0 the exact passive log odds $\Lambda_k$ have independent identically distributed increments. Compare them with
+
+$$
+L_t=\sqrt{c_j}B_t-c_jt/2.
+$$
+
+Partition the bounded physical time interval into blocks of length $\Delta\asymp A^{2/3}$, rounded to physical runs. There are $N=O(A^{-2/3})$ blocks. The one-dimensional Wasserstein normal approximation and (10.7) give for each block
+
+$$
+W_1\bigl(\mathcal L_0(\Lambda_{\mathrm{block}}),
+N(-c_j\Delta/2,c_j\Delta)\bigr)\le CA.
+\tag{10.10}
+$$
+
+Indeed the centered-sum bound is $C\sum\mathbb E|X-\mathbb EX|^3/\sum\operatorname{Var}X\le CA$, and the mean and variance corrections are smaller. Backward induction for uniformly bounded Lipschitz stopping rewards accumulates error $CNA=O(A^{1/3})$. It bounds arbitrary history-dependent block rules: conditional on a completed passive block, future records are fresh, so extra past memory cannot improve the Markov upper bound.
+
+Rounding a finer stop upward costs its Lipschitz constant times the maximum within-block modulus. Bernstein's inequality and a union bound give
+
+$$
+\mathbb E_0\max_{\mathrm{blocks}}\sup_{\mathrm{within\ block}}
+|\Lambda-\Lambda_{\mathrm{block\ start}}|
+\le C\{\sqrt{\Delta\log(N+1)}+A\log(N+1)+\Delta\}.
+$$
+
+The Brownian modulus has the same bound. Thus the stopping-value transfer error is
+
+$$
+\eta_j=O\bigl(A_j^{1/3}\sqrt{1+j}\bigr)
+=O\bigl((r_j^{\mathrm{tr}})^2\bigr).
+\tag{10.11}
+$$
+
+Completing a physical run after its first window changes log odds by at most $CA_j$ and is covered by this error. The relevant penalized payoff under arm 0 is
+
+$$
+q_{j,\lambda}(t,l)=
+\left[\frac{1+e^l}{2}\{H_j(U_j-t,l)-\lambda\}\right]_+.
+\tag{10.12}
+$$
+
+For $\lambda$ near $G_j(T_j)>0$, its positive support has bounded $l$ and remaining time bounded away from zero. It is uniformly bounded and Lipschitz, including as $\delta_j\downarrow0$. Negative-payoff stops can be discarded. The factor $(1+e^l)/2$ is the exact stopped-likelihood change from arm 0 to the equal-prior mixture.
+
+### 10.2. Brownian opportunity loss on the shrinking scale
+
+For this subsection suppress row subscripts, write $U=T+\delta$, and let $g(t,l)=H(U-t,l)$, $g_*=G(T)$. The unique maximum is $(\delta,0)$ and, uniformly over the fixed design family,
+
+$$
+g_*-g(t,l)=a(t-\delta)^2+\beta l^2
++o\bigl((t-\delta)^2+l^2\bigr),\qquad a,\beta>0.
+\tag{10.13}
+$$
+
+Under the passive equal-prior mixture, the log-odds density at zero at time $\delta$ is
+
+$$
+f_\delta=\frac{e^{-c\delta/8}}{\sqrt{2\pi c\delta}},\qquad
+\mathcal M_\delta=2f_\delta\sqrt{3c/\pi}
+=\frac{\sqrt6}{\pi\sqrt\delta}e^{-c\delta/8}.
+\tag{10.14}
+$$
+
+All local assertions below are along $h/\delta\to0$, with $0<\delta\le D$. They are not uniform for independently varying positive $\delta$ and $h$. This restriction ensures that the stopping window lies after time zero and that its starting density is asymptotically flat on the spatial scale $\sqrt{ch}$.
+
+Activate at the first zero of $L$ in $[\delta-h/2,\delta+h]$, and never activate if there is no such zero. Reflection exchanges the two arms, so their activation probabilities agree. Integration of the first-passage density gives
+
+$$
+p(h)=\mathcal M_\delta\sqrt h\,[1+o(1)],\qquad
+\mathbb E\left[\left(\frac{\sigma-\delta}{h}\right)^2
+\,\middle|\,\mathrm{activation}\right]=\frac15+o(1).
+\tag{10.15}
+$$
+
+For example, in the flat-density zero-drift limit the first-hit density after the left endpoint is proportional to $v^{-1/2}$ for $0<v<3/2$. Its total mass gives $2\sqrt{3c/\pi}$ in (10.14), and its normalized moment of $(v-1/2)^2$ is $1/5$. Density variation and drift are negligible when $h/\delta\to0$. Choose $p(h)=\alpha$. Continuity and (10.15) give
+
+$$
+h=(\alpha/\mathcal M_\delta)^2[1+o(1)],\qquad
+\frac h\delta=O(\alpha^2)\longrightarrow0.
+\tag{10.16}
+$$
+
+Since the stopping log odds are zero, (10.13) gives the attainable gain
+
+$$
+\alpha g_*-\frac{a\alpha^5}{5\mathcal M_\delta^4}
++o(\alpha^5\delta^2).
+\tag{10.17}
+$$
+
+We prove the matching upper bound for all randomized stopping rules, including rules using history before the local window. Put $\lambda=g_*-\epsilon$ and
+
+$$
+K(\lambda)=\sup_\sigma\mathbb E_{\mathrm{mix}}
+[g(\sigma,L_\sigma)-\lambda]_+.
+\qquad \mathrm{gain}\le\alpha\lambda+K(\lambda).
+\tag{10.18}
+$$
+
+Scale time about $\delta$ by $h=\sqrt{\epsilon/a}$ and space by $\sqrt{ch}$. The positive reward lies in a band $|y|\le b_h$, $b_h\to0$, and its normalized payoff is bounded above by $(1-u^2)_++e_h$, $e_h\to0$. This follows from (10.13): $|t-\delta|=O(h)$ and $|l|=O(h)$ on the positive set, hence $b_h=O(\sqrt h)$. The time support is $[-1-o(1),1+o(1)]$.
+
+For standard Brownian motion, let $p_v(y)$ be the heat kernel and define
+
+$$
+\begin{gathered}
+k(s)=\frac{8\sqrt{1-s}(2s+1)}{3\sqrt{2\pi}},\qquad -\tfrac12\le s\le1,\\
+\mathcal U(u,y)=\int_{\max(u,-1/2)}^1 k(s)p_{s-u}(y)\,ds,
+\qquad -2\le u<1.
+\end{gathered}
+\tag{10.19}
+$$
+
+Extend it by zero for $u\ge1$. It is the expected remaining integral of $k$ against local time at zero. Since $k\ge0$, the Markov property makes $\mathcal U$ a supermartingale potential. Abel integration gives
+
+$$
+\mathcal U(u,0)=1-u^2\quad(-1/2\le u\le1),\qquad
+\mathcal U(u,0)\ge(1-u^2)_+\quad(u<-1/2),
+$$
+
+and
+
+$$
+\int_{\mathbb R}\mathcal U(-2,y)\,dy
+=\int_{-1/2}^1 k(s)\,ds=\frac{8\sqrt3}{5\sqrt\pi}.
+\tag{10.20}
+$$
+
+For the earlier inequality, $\mathcal U(u,0)$ is convex on $u<-1/2$, with value $3/4$ and left derivative $1$ at $-1/2$; its tangent $u+5/4$ majorizes $1-u^2$ on $[-1,-1/2]$. Optional sampling therefore bounds every zero-only rule by $\mathcal U$. First zero after time $-1/2$, if before time $1$, attains equality, since no weighted local time accumulates before it.
+
+The passage from a narrow band to zero must preserve its small hit probability. Condition under arm $h_0\in\{0,1\}$ on all passive history and seed at time $\delta-2h$. Denote that arm's log-odds density there by $f_{h_0,\delta-2h}$. The scaled starting density is
+
+$$
+\rho_{h_0,h,\delta}(y)=\sqrt{ch}\,
+ f_{h_0,\delta-2h}(\sqrt{ch}\,y).
+$$
+
+When $h/\delta\to0$, uniformly in the arm,
+
+$$
+\rho_{h_0,h,\delta}(y)\le C\sqrt h\,f_\delta,\qquad
+\frac{\rho_{h_0,h,\delta}(y)}{\sqrt{ch}f_\delta}
+\longrightarrow1
+\quad\text{locally uniformly in }y.
+\tag{10.21}
+$$
+
+These follow directly from the $N((2h_0-1)ct/2,ct)$ densities. Under zero drift, the chance of hitting $[-b_h,b_h]$ somewhere in scaled $[-2,2]$, for $b_h\le1$, is bounded by the integrable envelope
+
+$$
+J(y)=\min\{1,4e^{-((|y|-1)_+)^2/8}\}.
+$$
+
+Both $J$ and $\sqrt J$ are integrable. At a selected positive-payoff stop, wait at most $v_h=\sqrt{b_h}$ for zero and give up if no eligible hit occurs by time $1$. The reflection principle bounds the conditional missed-hit probability by $Cb_h/\sqrt{v_h}$. Since $(1-u^2)_+$ is globally $2$-Lipschitz, the zero-drift normalized expectation, starting at $y$, is at most
+
+$$
+\mathcal U(-2,y)
++\left(e_h+2v_h+Cb_h/\sqrt{v_h}\right)J(y).
+\tag{10.22}
+$$
+
+Stops just after time $1$ have only $o(1)$ positive normalized reward and are covered by the same error. Crucially, the error is multiplied by the band-hit envelope. Integrating (10.22) against (10.21) gives replacement error $o(\sqrt h\,f_\delta)$, rather than merely $o(1)$.
+
+The scaled arm drift is $\mu_{h_0}=(2h_0-1)\sqrt{ch}/2$. On the interval of length four its likelihood relative to zero drift has second-moment deviation $e^{4\mu_{h_0}^2}-1=O(h)$. Cauchy–Schwarz on the band-hit event bounds its effect by $C\sqrt h\sqrt{J(y)}$. Integration against (10.21) gives drift error $O(hf_\delta)=o(\sqrt h f_\delta)$. All these bounds hold after conditioning on arbitrary past history and randomization. Dominated convergence in (10.20)–(10.22), and the first-zero lower construction, now yield
+
+$$
+K(g_*-\epsilon)
+=\epsilon\sqrt h\left[\frac45\mathcal M_\delta
++o(\mathcal M_\delta)\right],
+\qquad h=\sqrt{\epsilon/a},\quad h/\delta\to0.
+\tag{10.23}
+$$
+
+Choose $\epsilon=a(\alpha/\mathcal M_\delta)^4$ in (10.18). Then $h/\delta=O(\alpha^2)$ as required, and (10.23) gives (10.17) as an upper bound too. No assertion of (10.23) is made outside this scale restriction: always $K(g_*-\epsilon)\le\epsilon$, which already excludes unrestricted uniformity when $\delta$ is too small relative to $h$. Finally,
+
+$$
+\frac{a}{5\mathcal M_\delta^4}
+=\frac{\pi^4a}{180}\delta^2e^{c\delta/2}.
+\tag{10.24}
+$$
+
+### 10.3. Converse for unrestricted physical feedback
+
+Apply the erasure construction of §8.2 with virtual-charge threshold $H=32\log(1/A_j)$. It suppresses physical requests until the virtual cumulative charge first exceeds $H$, then executes the original continuation. Its transcript distance from the original policy, in arm $h$, is at most $C\alpha_jA_j\sqrt{1+j}$; its trigger probability is at most $\alpha_j[1+O(A_j\sqrt{1+j})]$. These bounds retain each arm's budget factor. Through the trigger, the law is passive. The trigger can depend on the entire record, seed and current first window.
+
+Bound continuation improvement by (10.8), price the trigger at the multiplier in (10.18), and apply the quantitative comparison (10.11)–(10.12). Equations (10.17) and (10.24) give
+
+$$
+\begin{aligned}
+R_j^{\mathrm{pass}}-R_j^{\mathrm{fb}}
+\le{}&\alpha_jG_j(T_j)
+-\frac{\pi^4a_j}{180}e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++o(\alpha_j^5\delta_j^2)\\
+&+O(\eta_j+\alpha_jA_j\sqrt{1+j}).
+\end{aligned}
+$$
+
+Condition (10.3) absorbs the last errors. This argument has imposed no memory restriction and has used the actual work constraints only through the proven physical erasure estimates.
+
+### 10.4. A causal reaching policy from physical trajectories
+
+A matching policy can be built without observing work or momentum. Run passively in the blocks of §10.1. At a completed block calculate its exact passive log-likelihood increment $S$. Under arm 0, apply the randomized probability-integral transform
+
+$$
+V=F_S(S-)+V'[F_S(S)-F_S(S-)],
+$$
+
+where $V'$ is an independent uniform variable. Map $V$ through the quantile of $N(-c_j\Delta/2,c_j\Delta)$ and generate independent conditional Brownian bridges between the resulting endpoints. This is the monotone coupling in (10.10). Under arm 0 the simulated path is exactly $L$, with
+
+$$
+\mathbb E_0\max_{\mathrm{block\ endpoints}}|\Lambda-L|
+\le CNA_j.
+$$
+
+The bridges are controller randomization, not additional physical observations. Condition (10.3) also implies $\Delta=o(\alpha_j^2\delta_j)$, so the block delay is smaller than the stopping-window scale $h\asymp\alpha_j^2\delta_j$. Use the first-zero rule of §10.2 on this simulated path. A hit inside a block is recognized only when that block finishes; a maximizing kick starts on the next run. Thus no action is retroactive. If $\tau$ is the resulting candidate trigger, the coupling and block modulus give
+
+$$
+\mathbb E_0[|\Lambda_\tau|;\ \mathrm{candidate\ activation}]
+\le C\eta_j.
+\tag{10.25}
+$$
+
+Discard a candidate when $|\Lambda_\tau|>r_j^{\mathrm{tr}}$. Its discarded arm-0 probability is $O(r_j^{\mathrm{tr}})$. On the retained stopping event $E_j$, exact stopped-likelihood tilting gives
+
+$$
+P_1(E_j)-P_0(E_j)
+=\mathbb E_0[(e^{\Lambda_\tau}-1)1_{E_j}]
+=O(\eta_j).
+\tag{10.26}
+$$
+
+In particular, the construction assumes neither finite-row reflection symmetry nor a simulated Brownian law under arm 1. At a retained trigger apply a fixed kick $x=\sqrt{q_j^\dagger}$ maximizing $F_j$ on every remaining run; otherwise remain passive. Uniform rate convergence and $d>c$ keep every such $q_j^\dagger$ bounded away from zero, including at maximizer ties.
+
+Starting with Brownian target probability $\alpha_j$, an independent thinning coin makes both retained activation probabilities at most $\alpha_j$. Equation (10.26) shows that this thinning loses only $O(\eta_j)$ gain. Since work is identically zero without activation,
+
+$$
+P_h(W>0)\le P_h(\mathrm{activation})\le\alpha_j
+$$
+
+holds exactly in both arms. The continuation estimate, delayed activation, coupling and discarded candidates together change Brownian gain by $O(r_j^{\mathrm{tr}})$. This bound also controls the arm-1 contribution by (10.26) and the bounded retained stopped likelihood. Hence the reaching gain is the right side of (10.4), with additional error $O(r_j^{\mathrm{tr}})$. Condition (10.3) makes that error negligible and proves (10.4) for inequality budgets. All readouts remain available to the final exact decoder.
+
+### 10.5. Explicit exact-budget mixture and the independent benchmark
+
+For exact equality budgets, rebuild the preceding reaching policy with Brownian target $\alpha_j+Kr_j^{\mathrm{tr}}$, for a sufficiently large fixed $K$, and do not thin it to $\alpha_j$. This target is asymptotic to $\alpha_j$ and still satisfies the transfer condition. Let $H_0,H_1$ be its actual positive-work probabilities. The preceding loss bounds give $H_h=\alpha_j+Kr_j^{\mathrm{tr}}+O(r_j^{\mathrm{tr}})$ and $|H_0-H_1|=O(\eta_j)$. To see the latter assertion for work as well as activation, retained triggers leave a scaled continuation time near $T_j$, bounded away from zero. Their charge is at least $c_*/w_j$. By (10.9), nonpositive work on activation has exponentially small probability in $1/w_j$, negligible here. Choose $K$ so that both $H_h$ exceed $\alpha_j$ with slack of order $r_j^{\mathrm{tr}}$.
+
+If $H_\ell<H_r$, use the following auxiliary risk-neutral policy. Remain passive through the penultimate run. Make one fixed nonzero final kick only on a completed-prefix log-odds event favoring arm $\ell$ by a fixed positive amount. The bounded final increment in (10.7) cannot change the Bayes decision on that event for large $j$. On its complement the row is passive. Conditional on the prefix, both choices therefore have exactly the same decision risk, so the auxiliary branch has exactly passive full-row Bayes risk. Its actual work probabilities $F_\ell,F_r$ satisfy $F_\ell-F_r\ge c_*>0$: the trigger ignores the final first window, the kicked momentum is fresh, and its work probability is $\Phi(\sqrt q/2)$ times the arm-specific passive-prefix event probability. Exact likelihood tilting and the positive normal tails of that prefix give the asserted strictly positive difference.
+
+Set
+
+$$
+u=\frac{H_r-H_\ell}{F_\ell-F_r},\qquad
+C=H_r+uF_r=H_\ell+uF_\ell,
+\tag{10.27}
+$$
+
+Use respectively the main, auxiliary and entirely passive branches with probabilities
+
+$$
+\frac{\alpha_j}{C},\qquad
+\frac{u\alpha_j}{C},\qquad
+1-\frac{(1+u)\alpha_j}{C}.
+\tag{10.28}
+$$
+
+Here $u=O(\eta_j)$ and the initial $Kr_j^{\mathrm{tr}}$ slack ensures $C\ge(1+u)\alpha_j$, so all probabilities are nonnegative. Each arm's actual work cost is exactly
+
+$$
+\frac{\alpha_j}{C}(H_h+uF_h)=\alpha_j.
+$$
+
+If $H_0=H_1$, take $u=0$, $C=H_0$. Since the auxiliary and passive branches have zero gain, (10.28) changes the gain by $O(r_j^{\mathrm{tr}})$. This proves the same expansion for both exact budgets. The inequality-budget converse applies automatically to equality-feasible policies. Throughout, strict work ties $W=0$ remain uncharged; likelihood atoms are handled by the randomized transform, and decision and rate-maximizer ties admit measurable choices.
+
+For clarity, the exact finite-row independent optimization of §8.3 is retained. For a deterministic schedule $\mathbf x$ with $Q(\mathbf x)>0$, let $\mathcal G_j(\mathbf x)$ be its exact gain over passive and define
+
+$$
+\gamma_j=\max_{Q(\mathbf x)>0}
+\frac{\mathcal G_j(\mathbf x)}{\Phi(\sqrt{Q(\mathbf x)}/2)}.
+$$
+
+For all sufficiently large rows its maximizing schedules have charge of order $M_j$. The independent optimum, for inequalities or exact common budgets, obeys
+
+$$
+R_j^{\mathrm{pass}}-R_j^{\mathrm{ind}}
+=\alpha_j\gamma_j,\qquad
+\gamma_j=G_j(U_j)+O(A_j).
+\tag{10.29}
+$$
+
+Thus one may first subtract the exact quantity $\alpha_j\gamma_j$ from (10.4); (10.3) then absorbs $O(\alpha_jA_j)$ and gives precisely (10.5). This subtraction keeps the entire finite-row bracket, rather than identifying it with its quadratic approximation. Theorem 10.1 follows. $\square$
+
+### 10.6. Scope and attribution
+
+The theorem establishes an actual simultaneous supercritical signed-work expansion in a positive transfer window, including (10.6), not merely an ordered Gaussian stopping limit. Both Pell characters, all physical readouts, arbitrary causal memory and the current first-window dependence remain in the experiment. The local stopping proof is uniform along $h/\delta\to0$, which is verified at the optimizing multiplier; it asserts no unrestricted two-parameter uniformity in $\epsilon$ and $\delta$.
+
+Outside (10.3), the budget-uniform bounds of §8 remain available, with their original fixed-design hypotheses:
+
+$$
+C_-\alpha_jA_j e^{-bM_j/8+1/A_j}
+\le R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}
+\le\alpha_j\left[
+G_j(\min(U_j,T_j))-G_j(U_j)+C_+A_j\sqrt{1+j}\right].
+$$
+
+The new expansion does not determine the unrestricted microscopic gap at $\delta_j\le0$, or the transition where transfer error competes with $\alpha_j^5\delta_j^2$. The constants here belong to a fixed positive-cap physical design with $c_j\to c>0$ and $d_j\to d>c$; no uniformity over degenerating designs is claimed.
+
+The physical conditional moments, continuation comparison, erasure estimates and risk-neutral correction are inputs from §§7–8 at Theory pin `959a128a93dfa46d122d4eb9e14244df1dfcc224`. The simultaneous transfer and shrinking-horizon derivation, with the three audit qualifications made explicit above, are recorded in [proof.txt](../rotor-joint-shrinking-stop-20261204/proof.txt). This is an ordinary analytic proof relative to those physical inputs; no new Lean or kernel verification is claimed.
+

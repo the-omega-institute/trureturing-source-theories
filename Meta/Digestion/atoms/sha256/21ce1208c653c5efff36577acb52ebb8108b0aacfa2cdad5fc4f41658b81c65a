@@ -1,0 +1,49 @@
+### 10.5. Explicit exact-budget mixture and the independent benchmark
+
+For exact equality budgets, rebuild the preceding reaching policy with Brownian target $\alpha_j+Kr_j^{\mathrm{tr}}$, for a sufficiently large fixed $K$, and do not thin it to $\alpha_j$. This target is asymptotic to $\alpha_j$ and still satisfies the transfer condition. Let $H_0,H_1$ be its actual positive-work probabilities. The preceding loss bounds give $H_h=\alpha_j+Kr_j^{\mathrm{tr}}+O(r_j^{\mathrm{tr}})$ and $|H_0-H_1|=O(\eta_j)$. To see the latter assertion for work as well as activation, retained triggers leave a scaled continuation time near $T_j$, bounded away from zero. Their charge is at least $c_*/w_j$. By (10.9), nonpositive work on activation has exponentially small probability in $1/w_j$, negligible here. Choose $K$ so that both $H_h$ exceed $\alpha_j$ with slack of order $r_j^{\mathrm{tr}}$.
+
+If $H_\ell<H_r$, use the following auxiliary risk-neutral policy. Remain passive through the penultimate run. Make one fixed nonzero final kick only on a completed-prefix log-odds event favoring arm $\ell$ by a fixed positive amount. The bounded final increment in (10.7) cannot change the Bayes decision on that event for large $j$. On its complement the row is passive. Conditional on the prefix, both choices therefore have exactly the same decision risk, so the auxiliary branch has exactly passive full-row Bayes risk. Its actual work probabilities $F_\ell,F_r$ satisfy $F_\ell-F_r\ge c_*>0$: the trigger ignores the final first window, the kicked momentum is fresh, and its work probability is $\Phi(\sqrt q/2)$ times the arm-specific passive-prefix event probability. Exact likelihood tilting and the positive normal tails of that prefix give the asserted strictly positive difference.
+
+Set
+
+$$
+u=\frac{H_r-H_\ell}{F_\ell-F_r},\qquad
+C=H_r+uF_r=H_\ell+uF_\ell,
+\tag{10.27}
+$$
+
+Use respectively the main, auxiliary and entirely passive branches with probabilities
+
+$$
+\frac{\alpha_j}{C},\qquad
+\frac{u\alpha_j}{C},\qquad
+1-\frac{(1+u)\alpha_j}{C}.
+\tag{10.28}
+$$
+
+Here $u=O(\eta_j)$ and the initial $Kr_j^{\mathrm{tr}}$ slack ensures $C\ge(1+u)\alpha_j$, so all probabilities are nonnegative. Each arm's actual work cost is exactly
+
+$$
+\frac{\alpha_j}{C}(H_h+uF_h)=\alpha_j.
+$$
+
+If $H_0=H_1$, take $u=0$, $C=H_0$. Since the auxiliary and passive branches have zero gain, (10.28) changes the gain by $O(r_j^{\mathrm{tr}})$. This proves the same expansion for both exact budgets. The inequality-budget converse applies automatically to equality-feasible policies. Throughout, strict work ties $W=0$ remain uncharged; likelihood atoms are handled by the randomized transform, and decision and rate-maximizer ties admit measurable choices.
+
+For clarity, the exact finite-row independent optimization of §8.3 is retained. For a deterministic schedule $\mathbf x$ with $Q(\mathbf x)>0$, let $\mathcal G_j(\mathbf x)$ be its exact gain over passive and define
+
+$$
+\gamma_j=\max_{Q(\mathbf x)>0}
+\frac{\mathcal G_j(\mathbf x)}{\Phi(\sqrt{Q(\mathbf x)}/2)}.
+$$
+
+For all sufficiently large rows its maximizing schedules have charge of order $M_j$. The independent optimum, for inequalities or exact common budgets, obeys
+
+$$
+R_j^{\mathrm{pass}}-R_j^{\mathrm{ind}}
+=\alpha_j\gamma_j,\qquad
+\gamma_j=G_j(U_j)+O(A_j).
+\tag{10.29}
+$$
+
+Thus one may first subtract the exact quantity $\alpha_j\gamma_j$ from (10.4); (10.3) then absorbs $O(\alpha_jA_j)$ and gives precisely (10.5). This subtraction keeps the entire finite-row bracket, rather than identifying it with its quadratic approximation. Theorem 10.1 follows. $\square$
+

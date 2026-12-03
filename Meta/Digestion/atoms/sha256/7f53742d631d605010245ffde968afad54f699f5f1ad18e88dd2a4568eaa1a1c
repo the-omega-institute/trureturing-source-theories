@@ -1,0 +1,42 @@
+### 10.4. A causal reaching policy from physical trajectories
+
+A matching policy can be built without observing work or momentum. Run passively in the blocks of §10.1. At a completed block calculate its exact passive log-likelihood increment $S$. Under arm 0, apply the randomized probability-integral transform
+
+$$
+V=F_S(S-)+V'[F_S(S)-F_S(S-)],
+$$
+
+where $V'$ is an independent uniform variable. Map $V$ through the quantile of $N(-c_j\Delta/2,c_j\Delta)$ and generate independent conditional Brownian bridges between the resulting endpoints. This is the monotone coupling in (10.10). Under arm 0 the simulated path is exactly $L$, with
+
+$$
+\mathbb E_0\max_{\mathrm{block\ endpoints}}|\Lambda-L|
+\le CNA_j.
+$$
+
+The bridges are controller randomization, not additional physical observations. Condition (10.3) also implies $\Delta=o(\alpha_j^2\delta_j)$, so the block delay is smaller than the stopping-window scale $h\asymp\alpha_j^2\delta_j$. Use the first-zero rule of §10.2 on this simulated path. A hit inside a block is recognized only when that block finishes; a maximizing kick starts on the next run. Thus no action is retroactive. If $\tau$ is the resulting candidate trigger, the coupling and block modulus give
+
+$$
+\mathbb E_0[|\Lambda_\tau|;\ \mathrm{candidate\ activation}]
+\le C\eta_j.
+\tag{10.25}
+$$
+
+Discard a candidate when $|\Lambda_\tau|>r_j^{\mathrm{tr}}$. Its discarded arm-0 probability is $O(r_j^{\mathrm{tr}})$. On the retained stopping event $E_j$, exact stopped-likelihood tilting gives
+
+$$
+P_1(E_j)-P_0(E_j)
+=\mathbb E_0[(e^{\Lambda_\tau}-1)1_{E_j}]
+=O(\eta_j).
+\tag{10.26}
+$$
+
+In particular, the construction assumes neither finite-row reflection symmetry nor a simulated Brownian law under arm 1. At a retained trigger apply a fixed kick $x=\sqrt{q_j^\dagger}$ maximizing $F_j$ on every remaining run; otherwise remain passive. Uniform rate convergence and $d>c$ keep every such $q_j^\dagger$ bounded away from zero, including at maximizer ties.
+
+Starting with Brownian target probability $\alpha_j$, an independent thinning coin makes both retained activation probabilities at most $\alpha_j$. Equation (10.26) shows that this thinning loses only $O(\eta_j)$ gain. Since work is identically zero without activation,
+
+$$
+P_h(W>0)\le P_h(\mathrm{activation})\le\alpha_j
+$$
+
+holds exactly in both arms. The continuation estimate, delayed activation, coupling and discarded candidates together change Brownian gain by $O(r_j^{\mathrm{tr}})$. This bound also controls the arm-1 contribution by (10.26) and the bounded retained stopped likelihood. Hence the reaching gain is the right side of (10.4), with additional error $O(r_j^{\mathrm{tr}})$. Condition (10.3) makes that error negligible and proves (10.4) for inequality budgets. All readouts remain available to the final exact decoder.
+

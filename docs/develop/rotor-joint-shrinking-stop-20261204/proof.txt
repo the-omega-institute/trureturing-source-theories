@@ -1,0 +1,389 @@
+A simultaneous physical stopping asymptotic can be proved beyond the existing ordered-limit result. It includes a shrinking supercritical excess horizon. The bound below is sufficient, rather than a claim about the optimal transfer window.
+
+Use the physical experiment and finite-row two-character rates \(F_j,c_j,d_j,T_j\) of §§7–8 at Theory pin `959a128a93dfa46d122d4eb9e14244df1dfcc224`. Thus
+\[
+A_j=e^{-4\sqrt2\pi^2j},\qquad w_j=A_j^2,\qquad
+U_j=M_jw_j,\qquad
+T_j=\frac{4\log(d_j/c_j)}{d_j-c_j}.
+\]
+Both characters are retained, including at exact and moving Pell ties. Put
+\[
+R(s)=\Phi(-\sqrt{s}/2),\qquad G_j(u)=R(c_ju)-R(d_ju),
+\]
+and
+\[
+a_j=
+\frac{(d_j-c_j)\sqrt{c_j}\,e^{-c_jT_j/8}}
+     {64\sqrt{2\pi T_j}}.
+\]
+The budget throughout is the actual mechanical event
+\[
+\mathbb P_h(W>0)\le\alpha_j,\qquad
+W=\sum_{i=1}^{M_j}(x_i^2+2x_iZ_i),\qquad h=0,1.
+\tag{1}
+\]
+
+**Claim.** Suppose
+\[
+\alpha_j\downarrow0,\qquad
+0<\delta_j:=U_j-T_j\le D<\infty,
+\]
+and
+\[
+\boxed{\quad
+A_j^{1/6}(1+j)^{1/4}
+=o(\alpha_j^5\delta_j^2).
+\quad}
+\tag{2}
+\]
+Then, for unrestricted causal feedback,
+\[
+\boxed{
+R_j^{\rm pass}-R_j^{\rm fb}
+=
+\alpha_jG_j(T_j)
+-
+\frac{\pi^4a_j}{180}
+e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++
+o(\alpha_j^5\delta_j^2).
+}
+\tag{3}
+\]
+Consequently,
+\[
+\boxed{
+R_j^{\rm ind}-R_j^{\rm fb}
+=
+\alpha_j\!\left[G_j(T_j)-G_j(U_j)\right]
+-
+\frac{\pi^4a_j}{180}
+e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++
+o(\alpha_j^5\delta_j^2).
+}
+\tag{4}
+\]
+The converse permits arbitrary memory, current-first-window dependence and independent randomization. Both formulas also hold when the two budgets in (1) must be equalities.
+
+For example, take
+\[
+\alpha_j=e^{-j},\qquad
+M_j=\left\lfloor\frac{T_j+e^{-j}}{w_j}\right\rfloor.
+\tag{5}
+\]
+Then \(\delta_j=e^{-j}+O(w_j)\), and (3) resolves a correction of order \(e^{-7j}\). Condition (2) holds because
+\[
+A_j^{1/6}=e^{-9.305152\ldots j}.
+\]
+In (4) the finite-row bracket must remain intact: replacing it by \(a_j\delta_j^2\) would discard terms larger than the correction being resolved.
+
+Here is the proof.
+
+**1. Physical estimates used.**
+
+The pinned §8.1 supplies, uniformly at every actual action boundary,
+\[
+|X|\le CA_j,\quad
+\mathbb E_hX=(2h-1)w_jF_j(x^2)/2+O(w_j^2),
+\]
+\[
+\mathbb E_hX^2=w_jF_j(x^2)+O(w_j^2),\qquad
+\mathbb E_h|X|^3\le CA_j^3,
+\tag{6}
+\]
+where \(X\) is the exact conditional second-window log likelihood. First-window and action-selection kernels contribute no arm likelihood.
+
+The continuation comparison proved there gives, with posterior log odds \(l\) and \(u=nw_j\) runs remaining,
+\[
+H_j(u,l)=
+\int_{c_ju}^{d_ju}
+\frac{e^{-s/8-l^2/(2s)}}
+ {4\sqrt{2\pi s}\cosh(l/2)}\,ds.
+\tag{7}
+\]
+Every causal continuation improves on the passive continuation by at most \(H_j(u,l)+CA_j\). Constant kicks at any maximizer of \(F_j\) attain this bound to \(CA_j\). These statements remain uniform when the current first window has already been read.
+
+The same source proves, conditional on the complete observable transcript and seed,
+\[
+\mathbb P_h(W>0\mid\text{record})\ge c_0\quad(Q>0),
+\]
+\[
+\mathbb P_h(W\le0\mid\text{record})
+\le C e^{-Q/16}\quad(Q>0),
+\qquad Q=\sum_i x_i^2.
+\tag{8}
+\]
+These are estimates for signed work, not a substitution of charge for work.
+
+Finally,
+\[
+R_j^{\rm pass}-R_j^{\rm ind}
+=\alpha_j[G_j(U_j)+O(A_j)].
+\tag{9}
+\]
+
+**2. A quantitative passive stopping comparison.**
+
+For this paragraph abbreviate \(A=A_j\), \(w=w_j\). Let \(\Lambda_k\) be the exact log likelihood of \(k\) passive runs under arm 0. Its increments are independent and identically distributed.
+
+Compare it with
+\[
+L_t=\sqrt{c_j}B_t-c_jt/2.
+\]
+Use blocks of scaled length
+\[
+\Delta\asymp A^{2/3},
+\]
+rounded to an integer number of physical runs. There are \(N=O(A^{-2/3})\) blocks.
+
+For each block, the one-dimensional Wasserstein normal approximation and (6) give
+\[
+W_1\!\left(
+\mathcal L_0(\Lambda_{\rm block}),
+N(-c_j\Delta/2,c_j\Delta)
+\right)\le CA.
+\tag{10}
+\]
+Indeed, the centered-sum bound is
+\[
+C\frac{\sum\mathbb E|X-\mathbb EX|^3}
+        {\sum\operatorname{Var}X}\le CA;
+\]
+the accumulated mean and variance corrections in (6) are smaller.
+
+For a uniformly bounded, uniformly Lipschitz stopping payoff, backward induction therefore changes the block-grid stopping value by at most
+\[
+CNA=O(A^{1/3}).
+\]
+This bounds all history-dependent grid rules: conditional on a completed passive block, future passive records are fresh, so additional past memory cannot improve the Markov upper bound.
+
+Rounding a finer stopping rule upward to a block endpoint costs at most its payoff Lipschitz constant times the expected block modulus. Bounded-increment Bernstein estimates, followed by a union bound over blocks, give
+\[
+\mathbb E_0\max_{\rm blocks}
+\sup_{\text{within block}}
+|\Lambda-\Lambda_{\rm block\ start}|
+\le
+C\{\sqrt{\Delta\log(N+1)}+A\log(N+1)+\Delta\}.
+\]
+The analogous Brownian bound holds as well. Thus the total stopping-value error is
+\[
+\eta_j:=C A_j^{1/3}(1+j)^{1/2}.
+\tag{11}
+\]
+A stop at a first-window boundary is covered too: completing that physical run changes log likelihood by at most \(CA_j\).
+
+The payoffs needed below satisfy the stated Lipschitz bounds uniformly. For \(\lambda\) near \(G_j(T_j)>0\), write the mixture penalized payoff under arm 0 as
+\[
+q_{j,\lambda}(t,l)=
+\left[
+\frac{1+e^l}{2}
+\{H_j(U_j-t,l)-\lambda\}
+\right]_+.
+\tag{12}
+\]
+Its positive support has bounded \(l\), and remaining time bounded away from zero. It is therefore uniformly bounded and Lipschitz, even when \(\delta_j\downarrow0\). Taking the positive part is legitimate: a negative-payoff stop can instead be discarded.
+
+**3. The Brownian opportunity loss, uniformly as the excess horizon shrinks.**
+
+Temporarily write \(c,d,T,\delta\) for \(c_j,d_j,T_j,\delta_j\), with \(U=T+\delta\). Define
+\[
+g(t,l)=H(U-t,l),\qquad g_*=G(T).
+\]
+The unique reward maximum is \((t,l)=(\delta,0)\), and locally
+\[
+g_*-g(t,l)
+=a(t-\delta)^2+\beta l^2
++o((t-\delta)^2+l^2),
+\qquad a,\beta>0.
+\tag{13}
+\]
+The derivatives and the remainder are uniform over the parameter family here.
+
+The passive mixture density at zero at time \(\delta\) is
+\[
+f_\delta=\frac{e^{-c\delta/8}}{\sqrt{2\pi c\delta}}.
+\]
+Set
+\[
+\mathcal M_\delta
+=2f_\delta\sqrt{3c/\pi}
+=\frac{\sqrt6}{\pi\sqrt\delta}e^{-c\delta/8}.
+\tag{14}
+\]
+
+Consider the first zero of \(L\) in
+\[
+[\delta-h/2,\delta+h],
+\]
+with no activation if there is no zero. Reflection interchanges the two arms, so the activation probabilities are equal. The first-passage density gives
+\[
+p(h)=\mathcal M_\delta\sqrt h\,[1+o(1)].
+\tag{15}
+\]
+Conditionally on activation,
+\[
+\mathbb E\!\left[\left(\frac{\sigma-\delta}{h}\right)^2
+ \,\middle|\,\text{activation}\right]\longrightarrow\frac15.
+\tag{16}
+\]
+Choose \(h\) so that \(p(h)=\alpha\). Then
+\[
+h=(\alpha/\mathcal M_\delta)^2[1+o(1)],
+\qquad h/\delta=O(\alpha^2).
+\tag{17}
+\]
+Equations (13)–(17) yield gain
+\[
+\alpha g_*-\frac{a\alpha^5}{5\mathcal M_\delta^4}
++o(\alpha^5\delta^2).
+\tag{18}
+\]
+
+For completeness, the matching upper bound applies to every randomized stopping rule. With \(\lambda=g_*-\epsilon\), use
+\[
+\text{gain}\le\alpha\lambda+K(\lambda),\qquad
+K(\lambda)=\sup_\sigma
+\mathbb E_{\rm mix}[g(\sigma,L_\sigma)-\lambda]_+.
+\tag{19}
+\]
+Scale time by \(h=\sqrt{\epsilon/a}\) around \(\delta\), and space by \(\sqrt{ch}\). The positive reward lies in a band shrinking to zero, with normalized time reward \((1-u^2)_+\).
+
+The zero-only limiting stopping problem has the supermartingale potential
+\[
+\mathcal U(u,y)=
+\int_{\max(u,-1/2)}^1
+\frac{8\sqrt{1-s}(2s+1)}{3\sqrt{2\pi}}\,
+p_{s-u}(y)\,ds.
+\tag{20}
+\]
+Here \(p_v\) is the standard heat kernel. Direct Abel integration gives
+\[
+\mathcal U(u,0)=1-u^2\quad(-1/2\le u\le1),
+\]
+and \(\mathcal U(u,0)\ge(1-u^2)_+\) earlier. Moreover,
+\[
+\int_{\mathbb R}\mathcal U(-2,y)\,dy
+=\frac{8\sqrt3}{5\sqrt\pi}.
+\]
+Optional sampling bounds arbitrary zero-only rules; the first-zero rule attains equality. Rules stopping in the shrinking spatial band reduce to zero-only rules by waiting a vanishing additional scaled time for zero. The reflection principle bounds the missed-hit probability by \(o(1)\), uniformly in the selected stop.
+
+Consequently,
+\[
+K(g_*-\epsilon)
+=\epsilon\sqrt h\,[4\mathcal M_\delta/5+o(\mathcal M_\delta)].
+\tag{21}
+\]
+Choosing \(\epsilon=a(\alpha/\mathcal M_\delta)^4\) in (19) proves the upper counterpart of (18).
+
+These estimates are uniform for \(0<\delta\le D\). In the scaling just used, \(h/\delta=O(\alpha^2)\); hence the starting Gaussian density divided by \(f_\delta\) converges locally uniformly to one. The scaled drift is \(O(\sqrt h)\), and the time window remains strictly after zero. These facts supply uniformity even when \(\delta\downarrow0\).
+
+Finally,
+\[
+\frac{a}{5\mathcal M_\delta^4}
+=\frac{\pi^4a}{180}\delta^2e^{c\delta/2}.
+\tag{22}
+\]
+
+**4. Unrestricted physical converse.**
+
+Apply the pinned erasure argument with virtual-charge threshold
+\[
+H=32\log(1/A_j).
+\]
+It physically suppresses requests until their virtual cumulative charge first exceeds \(H\), then executes the original continuation. For each arm separately, its transcript distance from the original policy is at most
+\[
+C\alpha_j A_j\sqrt{1+j}.
+\tag{23}
+\]
+Its trigger probability is at most
+\[
+\alpha_j[1+O(A_j\sqrt{1+j})].
+\tag{24}
+\]
+Through the trigger, its prefix law is passive. The trigger may depend on the entire record, seed and current first window.
+
+Use the continuation upper bound (7), then price activation at the \(\lambda\) chosen in (19). The quantitative stopping comparison (11)–(12) bounds its penalized passive stopping value by the Brownian value plus \(C\eta_j\). Combining (18)–(24) gives
+\[
+R_j^{\rm pass}-R_j^{\rm fb}
+\le
+\alpha_jG_j(T_j)
+-\frac{\pi^4a_j}{180}e^{c_j\delta_j/2}
+ \alpha_j^5\delta_j^2
++o(\alpha_j^5\delta_j^2)
++O(\eta_j+\alpha_jA_j\sqrt{1+j}).
+\]
+Condition (2) absorbs the displayed errors. No finite-memory restriction was introduced.
+
+**5. Reaching policy from physical trajectories.**
+
+Here is a causal physical implementation, with an explicit error bound.
+
+Run passively in the blocks of §2. At each completed block, calculate its exact passive log-likelihood increment \(S\). Under arm 0, turn \(S\) into a uniform variable using its exact distribution function, with randomized probability-integral transformation at atoms:
+\[
+V=F_S(S-)+V'\,[F_S(S)-F_S(S-)].
+\]
+Map \(V\) through the quantile of
+\(N(-c_j\Delta/2,c_j\Delta)\). This realizes the monotone coupling in (10). Generate independent conditional Brownian bridges between these Gaussian endpoints.
+
+Under arm 0, the simulated path is exactly the required drift Brownian path, and
+\[
+\mathbb E_0\max_{\rm block\ endpoints}
+|\Lambda-L|\le CNA.
+\]
+The simulated bridges are controller randomization, not additional physical observations.
+
+Use the first-zero rule of §3 on this simulated path. A hit inside a block is recognized only after that block finishes; activation begins on the next physical run. Thus no action is applied retroactively. If \(\tau\) is this completed-block trigger,
+\[
+\mathbb E_0[
+|\Lambda_\tau|\,;\text{candidate activation}]
+\le C\eta_j.
+\tag{25}
+\]
+Let
+\[
+r_j=A_j^{1/6}(1+j)^{1/4}.
+\]
+Discard a candidate if \(|\Lambda_\tau|>r_j\). By (25), the discarded arm-0 probability is \(O(r_j)\). At the retained stopping event \(E_j\), exact likelihood tilting gives
+\[
+P_1(E_j)-P_0(E_j)
+=\mathbb E_0[(e^{\Lambda_\tau}-1)1_{E_j}]
+=O(\eta_j).
+\tag{26}
+\]
+Thus neither finite-row reflection symmetry nor a Gaussian approximation under arm 1 is being assumed.
+
+On activation, use a fixed maximizing kick \(x=\sqrt{q_j^\dagger}\) on every remaining run; otherwise remain entirely passive. Uniform convergence of \(F_j\) and \(d>c\) ensure \(q_j^\dagger\) stays bounded away from zero, regardless of maximizer ties.
+
+An independent thinning coin makes both activation probabilities at most \(\alpha_j\); (26) shows that thinning loses only \(O(\eta_j)\) gain. Since work is exactly zero without activation,
+\[
+P_h(W>0)\le P_h(E_j)\le\alpha_j
+\]
+holds exactly in both arms. This establishes feasibility directly for signed work.
+
+The continuation estimate, block delay, coupling and discarded candidates together change the Brownian gain by \(O(r_j)\). Hence the physical policy attains the right side of (3), up to
+\[
+o(\alpha_j^5\delta_j^2)+O(r_j).
+\]
+Condition (2) absorbs this last error and proves the matching lower bound. All passive and active readouts remain available to the exact Bayes decoder.
+
+**6. Exact budgets and ties.**
+
+Exact saturation can be obtained without changing the expansion. Start the construction with Brownian target probability
+\(\alpha_j+Kr_j\), for a sufficiently large fixed \(K\). Its actual work costs \(H_0,H_1\) exceed \(\alpha_j\), while
+\[
+|H_0-H_1|=O(\eta_j).
+\]
+Indeed, activated trajectories have charge at least \(c/w_j\), so (8) makes their nonpositive-work probability exponentially small in \(1/w_j\).
+
+Use the pinned risk-neutral correction: remain passive through the penultimate run, and make one fixed final kick only when the completed passive-prefix odds favor the lower-cost arm by a fixed positive amount. The final likelihood increment cannot change that decision for large \(j\), so this auxiliary branch has exactly passive Bayes risk. Its two work costs have a fixed positive difference.
+
+An \(O(\eta_j)\) amount of that branch equalizes \(H_0,H_1\); thinning the equalized construction then makes both costs exactly \(\alpha_j\). The initial \(Kr_j\) slack ensures the mixture probabilities fit. Its gain changes by \(O(r_j)\), already negligible under (2).
+
+Physical work ties remain strict: \(W=0\) is never charged. Likelihood atoms use the randomized transform above; decision ties admit any common measurable convention. The proof also retains both physical harmonics and permits any finite-row rate maximizer.
+
+Subtracting (9) from (3) proves (4).
+
+This resolves a simultaneous supercritical stopping regime, including the joint example (5). It does **not** determine the unrestricted microscopic rate at \(\delta_j\le0\), or when \(\alpha_j^5\delta_j^2\) is comparable to the transfer error.
+
+The main-pin posterior-sufficiency sources were read as related library inputs; no physical stopping theorem was inferred from them. No Lean, repository mutation, network mutation, new worktree or deliverable file was created.

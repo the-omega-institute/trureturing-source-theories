@@ -1,0 +1,29 @@
+## 10. Simultaneous signed-work expansion with a shrinking excess horizon
+
+Use the physical experiment, observation convention and two-character finite-row rates of §§7–8. The design parameters and the positive kick cap $b$ are fixed. The Pell ratio is either the exact tie $r_j=L$ or the moving tie $r_j=L\exp(\zeta/j+o(j^{-1}))$ with fixed $\zeta$. In particular, the rate $F_j$ is the full sum over $k=0,-1$ in (7.1), with one common physical argument $q=x^2$ for both characters. Set
+
+$$
+\begin{gathered}
+A_j=e^{-4\sqrt2\pi^2j},\qquad w_j=A_j^2,\qquad U_j=M_jw_j,\\
+c_j=F_j(0)\longrightarrow c>0,\qquad
+ d_j=\max_{0\le q\le b}F_j(q)\longrightarrow d>c,\\
+T_j=\frac{4\log(d_j/c_j)}{d_j-c_j},\qquad
+R(s)=\Phi(-\sqrt{s}/2),\qquad G_j(u)=R(c_ju)-R(d_ju),\\
+a_j=-\frac12G_j''(T_j)
+=\frac{(d_j-c_j)\sqrt{c_j}\,e^{-c_jT_j/8}}
+ {64\sqrt{2\pi T_j}}.
+\end{gathered}
+\tag{10.1}
+$$
+
+Every action satisfies $|x_i|\le\sqrt b$. Its actual normalized mechanical work is counted before the arm-0 reset:
+
+$$
+W=\sum_{i=1}^{M_j}(x_i^2+2x_iZ_i),\qquad
+\mathbb P_0(W>0)\le\alpha_j,\qquad
+\mathbb P_1(W>0)\le\alpha_j.
+\tag{10.2}
+$$
+
+The momenta and realized work are latent. Both readouts of every run, including passive runs, and the revealed independent seed go to the exact Bayes decoder. Write $R_j^{\mathrm{pass}},R_j^{\mathrm{ind}},R_j^{\mathrm{fb}}$ for the actual finite-row risks of §8. Feedback may use arbitrary causal memory, the current first window and independent randomization. The independent class fixes its actions using the initial seed alone.
+

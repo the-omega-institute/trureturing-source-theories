@@ -1,0 +1,18 @@
+### 10.3. Converse for unrestricted physical feedback
+
+Apply the erasure construction of §8.2 with virtual-charge threshold $H=32\log(1/A_j)$. It suppresses physical requests until the virtual cumulative charge first exceeds $H$, then executes the original continuation. Its transcript distance from the original policy, in arm $h$, is at most $C\alpha_jA_j\sqrt{1+j}$; its trigger probability is at most $\alpha_j[1+O(A_j\sqrt{1+j})]$. These bounds retain each arm's budget factor. Through the trigger, the law is passive. The trigger can depend on the entire record, seed and current first window.
+
+Bound continuation improvement by (10.8), price the trigger at the multiplier in (10.18), and apply the quantitative comparison (10.11)–(10.12). Equations (10.17) and (10.24) give
+
+$$
+\begin{aligned}
+R_j^{\mathrm{pass}}-R_j^{\mathrm{fb}}
+\le{}&\alpha_jG_j(T_j)
+-\frac{\pi^4a_j}{180}e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++o(\alpha_j^5\delta_j^2)\\
+&+O(\eta_j+\alpha_jA_j\sqrt{1+j}).
+\end{aligned}
+$$
+
+Condition (10.3) absorbs the last errors. This argument has imposed no memory restriction and has used the actual work constraints only through the proven physical erasure estimates.
+

@@ -1,0 +1,136 @@
+### 10.2. Brownian opportunity loss on the shrinking scale
+
+For this subsection suppress row subscripts, write $U=T+\delta$, and let $g(t,l)=H(U-t,l)$, $g_*=G(T)$. The unique maximum is $(\delta,0)$ and, uniformly over the fixed design family,
+
+$$
+g_*-g(t,l)=a(t-\delta)^2+\beta l^2
++o\bigl((t-\delta)^2+l^2\bigr),\qquad a,\beta>0.
+\tag{10.13}
+$$
+
+Under the passive equal-prior mixture, the log-odds density at zero at time $\delta$ is
+
+$$
+f_\delta=\frac{e^{-c\delta/8}}{\sqrt{2\pi c\delta}},\qquad
+\mathcal M_\delta=2f_\delta\sqrt{3c/\pi}
+=\frac{\sqrt6}{\pi\sqrt\delta}e^{-c\delta/8}.
+\tag{10.14}
+$$
+
+All local assertions below are along $h/\delta\to0$, with $0<\delta\le D$. They are not uniform for independently varying positive $\delta$ and $h$. This restriction ensures that the stopping window lies after time zero and that its starting density is asymptotically flat on the spatial scale $\sqrt{ch}$.
+
+Activate at the first zero of $L$ in $[\delta-h/2,\delta+h]$, and never activate if there is no such zero. Reflection exchanges the two arms, so their activation probabilities agree. Integration of the first-passage density gives
+
+$$
+p(h)=\mathcal M_\delta\sqrt h\,[1+o(1)],\qquad
+\mathbb E\left[\left(\frac{\sigma-\delta}{h}\right)^2
+\,\middle|\,\mathrm{activation}\right]=\frac15+o(1).
+\tag{10.15}
+$$
+
+For example, in the flat-density zero-drift limit the first-hit density after the left endpoint is proportional to $v^{-1/2}$ for $0<v<3/2$. Its total mass gives $2\sqrt{3c/\pi}$ in (10.14), and its normalized moment of $(v-1/2)^2$ is $1/5$. Density variation and drift are negligible when $h/\delta\to0$. Choose $p(h)=\alpha$. Continuity and (10.15) give
+
+$$
+h=(\alpha/\mathcal M_\delta)^2[1+o(1)],\qquad
+\frac h\delta=O(\alpha^2)\longrightarrow0.
+\tag{10.16}
+$$
+
+Since the stopping log odds are zero, (10.13) gives the attainable gain
+
+$$
+\alpha g_*-\frac{a\alpha^5}{5\mathcal M_\delta^4}
++o(\alpha^5\delta^2).
+\tag{10.17}
+$$
+
+We prove the matching upper bound for all randomized stopping rules, including rules using history before the local window. Put $\lambda=g_*-\epsilon$ and
+
+$$
+K(\lambda)=\sup_\sigma\mathbb E_{\mathrm{mix}}
+[g(\sigma,L_\sigma)-\lambda]_+.
+\qquad \mathrm{gain}\le\alpha\lambda+K(\lambda).
+\tag{10.18}
+$$
+
+Scale time about $\delta$ by $h=\sqrt{\epsilon/a}$ and space by $\sqrt{ch}$. The positive reward lies in a band $|y|\le b_h$, $b_h\to0$, and its normalized payoff is bounded above by $(1-u^2)_++e_h$, $e_h\to0$. This follows from (10.13): $|t-\delta|=O(h)$ and $|l|=O(h)$ on the positive set, hence $b_h=O(\sqrt h)$. The time support is $[-1-o(1),1+o(1)]$.
+
+For standard Brownian motion, let $p_v(y)$ be the heat kernel and define
+
+$$
+\begin{gathered}
+k(s)=\frac{8\sqrt{1-s}(2s+1)}{3\sqrt{2\pi}},\qquad -\tfrac12\le s\le1,\\
+\mathcal U(u,y)=\int_{\max(u,-1/2)}^1 k(s)p_{s-u}(y)\,ds,
+\qquad -2\le u<1.
+\end{gathered}
+\tag{10.19}
+$$
+
+Extend it by zero for $u\ge1$. It is the expected remaining integral of $k$ against local time at zero. Since $k\ge0$, the Markov property makes $\mathcal U$ a supermartingale potential. Abel integration gives
+
+$$
+\mathcal U(u,0)=1-u^2\quad(-1/2\le u\le1),\qquad
+\mathcal U(u,0)\ge(1-u^2)_+\quad(u<-1/2),
+$$
+
+and
+
+$$
+\int_{\mathbb R}\mathcal U(-2,y)\,dy
+=\int_{-1/2}^1 k(s)\,ds=\frac{8\sqrt3}{5\sqrt\pi}.
+\tag{10.20}
+$$
+
+For the earlier inequality, $\mathcal U(u,0)$ is convex on $u<-1/2$, with value $3/4$ and left derivative $1$ at $-1/2$; its tangent $u+5/4$ majorizes $1-u^2$ on $[-1,-1/2]$. Optional sampling therefore bounds every zero-only rule by $\mathcal U$. First zero after time $-1/2$, if before time $1$, attains equality, since no weighted local time accumulates before it.
+
+The passage from a narrow band to zero must preserve its small hit probability. Condition under arm $h_0\in\{0,1\}$ on all passive history and seed at time $\delta-2h$. Denote that arm's log-odds density there by $f_{h_0,\delta-2h}$. The scaled starting density is
+
+$$
+\rho_{h_0,h,\delta}(y)=\sqrt{ch}\,
+ f_{h_0,\delta-2h}(\sqrt{ch}\,y).
+$$
+
+When $h/\delta\to0$, uniformly in the arm,
+
+$$
+\rho_{h_0,h,\delta}(y)\le C\sqrt h\,f_\delta,\qquad
+\frac{\rho_{h_0,h,\delta}(y)}{\sqrt{ch}f_\delta}
+\longrightarrow1
+\quad\text{locally uniformly in }y.
+\tag{10.21}
+$$
+
+These follow directly from the $N((2h_0-1)ct/2,ct)$ densities. Under zero drift, the chance of hitting $[-b_h,b_h]$ somewhere in scaled $[-2,2]$, for $b_h\le1$, is bounded by the integrable envelope
+
+$$
+J(y)=\min\{1,4e^{-((|y|-1)_+)^2/8}\}.
+$$
+
+Both $J$ and $\sqrt J$ are integrable. At a selected positive-payoff stop, wait at most $v_h=\sqrt{b_h}$ for zero and give up if no eligible hit occurs by time $1$. The reflection principle bounds the conditional missed-hit probability by $Cb_h/\sqrt{v_h}$. Since $(1-u^2)_+$ is globally $2$-Lipschitz, the zero-drift normalized expectation, starting at $y$, is at most
+
+$$
+\mathcal U(-2,y)
++\left(e_h+2v_h+Cb_h/\sqrt{v_h}\right)J(y).
+\tag{10.22}
+$$
+
+Stops just after time $1$ have only $o(1)$ positive normalized reward and are covered by the same error. Crucially, the error is multiplied by the band-hit envelope. Integrating (10.22) against (10.21) gives replacement error $o(\sqrt h\,f_\delta)$, rather than merely $o(1)$.
+
+The scaled arm drift is $\mu_{h_0}=(2h_0-1)\sqrt{ch}/2$. On the interval of length four its likelihood relative to zero drift has second-moment deviation $e^{4\mu_{h_0}^2}-1=O(h)$. Cauchy–Schwarz on the band-hit event bounds its effect by $C\sqrt h\sqrt{J(y)}$. Integration against (10.21) gives drift error $O(hf_\delta)=o(\sqrt h f_\delta)$. All these bounds hold after conditioning on arbitrary past history and randomization. Dominated convergence in (10.20)–(10.22), and the first-zero lower construction, now yield
+
+$$
+K(g_*-\epsilon)
+=\epsilon\sqrt h\left[\frac45\mathcal M_\delta
++o(\mathcal M_\delta)\right],
+\qquad h=\sqrt{\epsilon/a},\quad h/\delta\to0.
+\tag{10.23}
+$$
+
+Choose $\epsilon=a(\alpha/\mathcal M_\delta)^4$ in (10.18). Then $h/\delta=O(\alpha^2)$ as required, and (10.23) gives (10.17) as an upper bound too. No assertion of (10.23) is made outside this scale restriction: always $K(g_*-\epsilon)\le\epsilon$, which already excludes unrestricted uniformity when $\delta$ is too small relative to $h$. Finally,
+
+$$
+\frac{a}{5\mathcal M_\delta^4}
+=\frac{\pi^4a}{180}\delta^2e^{c\delta/2}.
+\tag{10.24}
+$$
+
