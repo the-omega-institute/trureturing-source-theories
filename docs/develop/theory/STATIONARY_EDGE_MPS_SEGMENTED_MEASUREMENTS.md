@@ -1554,3 +1554,44 @@ The claims here are `repo-derived` ordinary analytic results. The current audit 
 **open 29.1 (Fixed contrast and arbitrary segmentation remain open).** Equation (28.6) concerns only fixed finite labels at $d_i/\sqrt T$ in the specified singleton-plus-long-block supply. It does not give exponentially accurate approximation at a fixed positive contrast, settle the unpinched continuum exponent or mixture-denominator question of open 24.4, or resolve the original measurement problem over all deterministic segmentations. The earlier open statements and their scopes are retained. Narrow charts without a common parallel coordinate, coalescing or growing label lists, and efficient receiver implementation are not asserted by these theorems. No Lean build, kernel check, frozen declaration, coverage receipt, native ingestion result, or remote required-check acceptance is claimed by this draft. Existing source metadata, authorship and licensing are preserved; scoped native ingestion is an eventual publication operation.
 
 ## 追加锚（本行以下为增补区）
+
+## 30. Exponential cost of truncating the singleton frame posterior
+
+**Theorem 30.1 (Equal support and exponential denominator loss).** Fix $h,\theta\in(0,1)$, or allow $h=1$. Use the physical supply with $n=\lfloor\theta T\rfloor$ true singletons and one length-$\ell=T-n$ block. Both Haar mixtures retain both frame orientations. In the sector with all singleton labels $(1,1)$ and long-block endpoints $(2,2)$, let $A_{\delta,T}$ be the actual mixture block for $\delta\in\{0,h\}$. Truncate the two conditional frame posteriors to angular distance at most $n^{-1/3}$ from their singleton likelihood maxima and normalize each restricted block $A_{\delta,T}^{c}$ to its original block trace. Each core has conditional probability tending to one and each full and restricted block has the same kernel. If
+$$
+\mathcal S_T(X)=A_{0,T}X+XA_{h,T},
+\qquad
+\mathcal S_T^{c}(X)=A_{0,T}^{c}X+XA_{h,T}^{c},
+$$
+then there is a physical rank-one test $X_T$ for which
+$$
+\lim_{T\to\infty}\frac1T\log
+\frac{\langle X_T,\mathcal S_T X_T\rangle}{\langle X_T,\mathcal S_T^{c}X_T\rangle}
+\ge \frac{24}{10693}(1-\theta)^2.
+$$
+Thus a two-sided subexponential Loewner comparison of these denominators fails on their common support.
+
+Write $r=1/75$, $P=\mathbf1\mathbf1^\top/3$ and $Q=I-P$. In the plane $\mathbf1^\perp$ take $e=(2,-1,-1)/\sqrt6$ and $f=(0,-1,1)/\sqrt2$. Set $J=ef^\top-fe^\top$ and $S(x)=\cos x(ee^\top-ff^\top)+\sin x(ef^\top+fe^\top)$. The frames of the two orientations are exactly
+$$
+M_{\delta,\sigma}(x)=P+rQ+\tfrac{r(1+\delta)}2 S(x)+\tfrac{\sigma r(1-\delta)}2 J,qquad \sigma\in\{-1,1\}.
+$$
+This is the original ordered-frame formula after a planar rotation by $x/2$, with the two skew signs. Put $c=77/225$, $d_\delta=(1+\delta)/225$. The diagonal entries are $c+d_\delta\cos x$ and the two shifts by $\pm2\pi/3$. The squared norm of the physical path vector $v_{M,z}$ in endpoint sector $z=(2,2)$ is $(M^\ell)_{22}/3\in[a/9,b/9]$ by the entry band of §22. The actual block averages $q(M)|v_{M,z}\rangle\langle v_{M,z}|$ over both charts, with $q(M)=(M_{11}/3)^n$. Thus the conditional posterior weights are proportional to $q(M)\|v_{M,z}\|^2$, including the endpoint factor.
+
+The interval $|x|\le n^{-1/2}$ has probability density relative to the peak likelihood bounded below by a fixed positive constant. Outside the core $|x|\le n^{-1/3}$ the singleton likelihood is bounded by its maximum times $\exp(-c_1n^{1/3})$ for a fixed $c_1>0$, by $1-\cos x\ge2x^2/\pi^2$. The endpoint band changes these estimates by bounded factors. The core probability $p_{\delta,T}$ therefore tends to one. The restricted block is the integral over the core divided by $p_{\delta,T}$. A vector in its kernel has scalar inner products with the physical paths vanishing on an open interval in each orientation. Analyticity of the square-root entries under the positive entry band makes them vanish throughout each circle. This gives equality of kernels.
+
+Let $y_T$ be the literal path with all its long edges equal to $(2,2)$ and take $X_T=|y_T\rangle\langle y_T|$. The full quadratic form for an individual block equals
+$$
+3^{-(n+1)}\int_{-\pi}^{\pi}
+[c+d_\delta\cos x]^n[c+d_\delta\cos(x-2\pi/3)]^\ell\,\frac{dx}{2\pi}.
+$$
+For the core form restrict to $|x|\le n^{-1/3}$ and divide by $p_{\delta,T}$. Put $F_\delta(x)=\theta\log[c+d_\delta\cos x]+(1-\theta)\log[c+d_\delta\cos(x-2\pi/3)]$. Compact Laplace estimates give rates $-\theta\log3+\max F_\delta$ and $-\theta\log3+F_\delta(0)$ for the full and core forms, respectively. In the shrinking integral the interval has subexponential length and the limiting exponent is uniform on it. Both class masses are thus retained in the two sums defining the denominator forms.
+
+Direct differentiation gives $F_\delta'(0)=(1-\theta)\sqrt3(1+\delta)/(153-\delta)$. The physical entry band bounds $|F_\delta''|$ by $L=37/1296$. Taylor's inequality gives $\max F_\delta-F_\delta(0)\ge F_\delta'(0)^2/(2L)\ge (24/10693)(1-\theta)^2$. The summed forms take the maximum exponent over the two closures. Applying the individual gap bound for the closure that attains the core maximum gives the assertion. Restriction to the common support permits taking inverses in the Loewner comparison, so the opposite direction for the inverse denominators also needs an exponential factor.
+
+**Corollary 30.2 (The same loss on typical singleton types).** For either closure $\delta\in\{0,h\}$, fix $M_*=M_{\delta,+}(0)$, round the singleton counts to the type $M_*/3$ with errors at most one, and retain the same endpoint sector and angular cores. The one-class covariance comparison with its trace-preserving posterior restriction fails with the same exponential lower bound. The chosen types have polynomial probability under $M_*$.
+
+The multinomial term is common to the full and restricted integrals. With $p_*=M_*/3$, the limiting singleton log likelihood for a candidate matrix is $f(M)=\sum_e p_{*,e}\log(M_e/3)$, maximized at $M_*$. Rounding changes the log likelihood by a bounded amount, with the common multinomial term left aside. The deficit in $f$ is $D(p_*\Vert M/3)$. The positive entry band and Taylor's inequality give $D(p_*\Vert M/3)\ge a\|M-M_*\|_F^2/(2b^2)$, and the symmetric rotating part alone bounds the squared difference below by $2r^2(1+\delta)^2\sin^2(x/2)$. The core mass tends to one by the same neighborhood estimates. The derivative of the plus-chart likelihood vanishes at $x=0$ because the entries sum to a constant. Its second derivative is bounded by $L$ since the entry amplitudes are at most $d_\delta$. Adding the long-path logarithm recovers the derivative and the Taylor gain of Theorem 30.1. Stirling's bounds at counts within one of their means give type probability bounded below by a positive constant times $n^{-4}$.
+
+These results use the literal physical count compression and unnormalized mixture blocks of §§22–23. They establish a denominator comparison obstruction. The unpinched composite exponent and numerator-weighted denominator estimates in open 24.4 remain open. The replay checks the physical chart and rational constants, with numerical integral evaluations as corroboration. [Replay](../mps-posterior-core-denominator-20261203/replay.py)
+
+## 追加锚（本行以下为增补区）
