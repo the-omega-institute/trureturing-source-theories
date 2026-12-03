@@ -1,0 +1,35 @@
+**定理 182.1 (Finite adaptive certificate for the ordinary recovery error).** Let $\Phi$ be any finite CPTP map and $\rho,\sigma$ density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Assume the actual output reference $Q=\Phi(\sigma)$ has rank two, and write $P=\Phi(\rho)$. On the support of $Q$, let $b_1<\cdots<b_m$ be the distinct active ratios $q_l/p_k$ of the spectral decompositions of $Q,P$, using $p_k>0$ and nonzero products $Q_lJ_k$ of their spectral projections. Thus $1\le m\le4$. Set $s_j=2^{j-1}b_j$ and $C_m=m2^{2+m(m-1)}9^{m-1}$. With $G$ the exact nonnegative loss integrand of Theorem 180.1 and $e=\|\rho-\mathcal R_{\sigma,\Phi}(P)\|_1$, one has
+$$
+e^2\le4C_m\sum_{j=1}^m s_jG(s_j).
+$$
+In particular $e^2/\Delta>6+\eta$ implies $\sum_j s_jG(s_j)/\Delta>(6+\eta)/(4C_m)$ for every $\Delta>0$. The constant is independent of all input spectra and environment dimensions. The same estimate applies with a retained reference of any finite rank $k$, with $m\le k^2$ and the same dependence on $m$.
+
+*Proof.* Use a Stinespring isometry to write the actual channel as a partial trace, and denote the lifted states again by $\rho,\sigma$. Both marginals are kept. Isometric invariance preserves $e,\Delta$ and the difference of the two resolvent terms giving $G$. Write $\Psi(K)=K\otimes I$, $M_u=L_\sigma+uR_\rho$, $K_u=(L_Q+uR_P)^{-1}P$, and $E_u=\rho-M_u\Psi(K_u)$. The lift gives $G(u)=\langle E_u,M_u^+E_u\rangle$, with the support inverse. Define $F=\sqrt{\rho}-\sqrt{\sigma}\Psi(Q^{-1/2}\sqrt P)$. The second term has Hilbert–Schmidt norm one using $\operatorname{Tr}_E\sigma=Q$, so taking the difference of left Grams gives $e\le2\|F\|_2$.
+
+In the mixed retained bases, $K_u=\sum_{lk}(u+q_l/p_k)^{-1}Q_lJ_k$ over active pairs. With $p(u)=\prod_j(u+b_j)$, the polynomial $p(u)K_u$ has degree at most $m-1$. The degree-$m$ coefficient in $p(u)E_u$ vanishes since $uK_u\to\Pi_P$ and $\Psi(\Pi_P)\rho=\rho$ by positivity and the actual marginal $P$. Thus
+$$
+E_u=\sum_j R_j(u)E_{s_j},\qquad
+R_j(u)=\frac{p(s_j)}{p(u)}\prod_{h\ne j}\frac{u-s_h}{s_j-s_h}.
+$$
+The scalar square-root integral gives
+$$
+F=\frac{\sqrt{\sigma}}{\pi}
+       \int_0^\infty u^{-1/2}M_u^+E_u\,du .
+$$
+For mixed input eigenvalues $x>0$ of $\sigma$ and $r>0$ of $\rho$, the source part uses $\pi^{-1}\int_0^\infty u^{-1/2}r/(x+ur)\,du=\sqrt{r/x}$. Integrating the retained trial term instead gives $\Psi(Q^{-1/2}\sqrt P)$. At $r=0$ the source term vanishes, and rows with $x=0$ vanish in both amplitudes by the support assumption.
+
+Put $A_m=2^{1+m(m-1)/2}3^{m-1}$. Since $s_{j+1}/s_j\ge2$, one has
+$$
+|R_j(u)|\le 2^{1+m(m-1)/2}\frac{s_j}{u+s_j}
+       \prod_{h\ne j}\frac{s_j+s_h}{|s_j-s_h|}
+\le A_m\frac{s_j}{u+s_j}.
+$$
+The first estimate uses $u+b_h\ge2^{-(h-1)}(u+s_h)$ and $p(s_j)\le\prod_h(s_j+s_h)$. For $a=x/r>0$, the coefficient multiplying a mixed entry of $E_{s_j}/\sqrt{x+s_jr}$ in the integral is bounded in modulus by
+$$
+\frac{A_m\sqrt{a(a+s_j)}}{\pi}
+       \int_0^\infty\frac{u^{-1/2}s_j\,du}{(a+u)(s_j+u)}
+=A_m\sqrt{s_j}\frac{\sqrt{a+s_j}}{\sqrt a+\sqrt{s_j}}
+\le A_m\sqrt{s_j}.
+$$
+At $r=0$ the same bound follows directly from the single-denominator integral $\pi^{-1}\int_0^\infty u^{-1/2}s_j/(u+s_j)\,du=\sqrt{s_j}$. Cauchy–Schwarz over $j$ and summation over all mixed input entries give $\|F\|_2^2\le m A_m^2\sum_j s_jG(s_j)$, as claimed.
+
