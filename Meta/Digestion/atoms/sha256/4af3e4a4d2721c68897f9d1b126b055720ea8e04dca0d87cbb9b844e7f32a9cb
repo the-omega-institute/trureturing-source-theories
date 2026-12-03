@@ -1,0 +1,11 @@
+**Proposition 5.1 (Family sufficiency and exact same-weight KL).** Within the physical family the three categories $\{110,111\}$, $\{000,101,010\}$ and $\{001,100,011\}$ have probabilities $1-2u,u(1+s),u(1-s)$. Their conditional cell laws are parameter independent: fair on the first category and $(1/4,1/4,1/2)$ on each other category. Consequently their counts are exactly sufficient in this family,
+
+$$
+I_{uu}=\frac{2}{u(1-2u)},\quad I_{ss}=\frac{2u}{1-s^2},\quad I_{us}=0,
+\qquad
+D(P_{u,s}\Vert P_{u,s'})
+=2uD_{\rm Bern}\left(\frac{1+s}{2}\middle\Vert\frac{1+s'}2\right).
+$$
+
+Proof. Sum the entries in Proposition 1.1 and divide each cell by its category total. Exact reconstruction uses these parameter-independent conditional laws. Differentiating the three categorical log probabilities gives the information matrix. The common category contributes zero to same-weight KL; the other two give the stated Bernoulli divergence. All logarithms in this volume are natural. This sufficiency statement is only about the physical family, not the whole classical null.
+

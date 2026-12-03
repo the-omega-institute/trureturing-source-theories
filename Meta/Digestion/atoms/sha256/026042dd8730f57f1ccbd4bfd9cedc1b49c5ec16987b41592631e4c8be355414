@@ -1,0 +1,46 @@
+**Proposition 1.1 (The literal independent-source experiment).** For $0<u<1/2$ and $0\le v\le1$, set $s=7v/10$. Let $X_{\rm P},Z_{\rm P}$ be the Pauli matrices, $P_X=(I+X_{\rm P})/2$, $P_Z=(I+Z_{\rm P})/2$, and $|\Phi^+\rangle=(|00\rangle+|11\rangle)/\sqrt2$. Use the physical state
+
+$$
+\left(\sum_{x=0}^2 w_x|xx\rangle\langle xx|_{AB_1}\right)
+\otimes\left(v|\Phi^+\rangle\langle\Phi^+|_{B_2C}
++(1-v)I_4/4\right),\qquad (w_0,w_1,w_2)=(u,u,1-2u).
+$$
+
+Alice's effects are $A_{0|0}=\operatorname{diag}(1,0,1)$ and $A_{0|1}=\operatorname{diag}(1,1,0)$, with complementary effects for outcome one. Thus her $(a_0,a_1)$ tables at $x=0,1,2$ are $(0,0),(1,0),(0,1)$. Bob's effects are the complementary separable projections
+
+$$
+\begin{aligned}
+E_0&=|0\rangle\langle0|\otimes P_X+|1\rangle\langle1|\otimes P_Z,\\
+E_1&=|0\rangle\langle0|\otimes(I-P_X)
++|1\rangle\langle1|\otimes(I-P_Z)+|2\rangle\langle2|\otimes I.
+\end{aligned}
+$$
+
+Charlie keeps the fixed observables $O_0=(7/10)(X_{\rm P}-Z_{\rm P})$, $O_1=-(7/10)(X_{\rm P}+Z_{\rm P})$ and effects $C_{c|b}=(I+(-1)^cO_b)/2$. With rows $a$ and columns $c$, the resulting observed distribution is
+
+$$
+P_{u,s}(a,0,c)=\begin{pmatrix}k&l\\l&k\end{pmatrix},
+\qquad P_{u,s}(a,1,c)=\begin{pmatrix}2k&2l\\d_c&d_c\end{pmatrix},
+\quad k=\frac{u(1+s)}4,\quad l=\frac{u(1-s)}4,\quad d_c=\frac12-u.
+$$
+
+Proof. The state is a tensor product of two normalized positive states; the right eigenvalues are $(1+3v)/4$ and three copies of $(1-v)/4$. The Bob terms are positive products across $B_1|B_2$ and orthogonal projection blocks, so $E_0,E_1$ are separable projections of ranks two and four. They can be implemented by reading $x$ and then using $H_{0|x}=P_X,P_Z,0$, respectively, with $H_{1|x}=I-H_{0|x}$. Only the final binary $b$ is broadcast. Also $O_b^2=49I/50$, so Charlie's effects are positive.
+
+For a right effect $H$ and $C=(I+\epsilon O)/2$, the Bell trace identity and $\operatorname{Tr}O=0$ give
+
+$$
+\operatorname{Tr}[(H\otimes C)\rho_v]
+=\frac v2\operatorname{Tr}(H^TC)+\frac{1-v}{4}\operatorname{Tr}H
+=\frac12\operatorname{Tr}\left[H^T\frac{I+\epsilon vO}{2}\right].
+$$
+
+This is an identity for the noisy source with the actual fixed Charlie measurements. The internal $(b,c)$ tables are
+
+$$
+q_0=\frac14\begin{pmatrix}1+s&1-s\\1+s&1-s\end{pmatrix},
+\quad q_1=\frac14\begin{pmatrix}1-s&1+s\\1+s&1-s\end{pmatrix},
+\quad q_2=\frac12\begin{pmatrix}0&0\\1&1\end{pmatrix}.
+$$
+
+Summing $w_x1_{\{a=a_b(x)\}}q_x(b,c)$ proves the formula. The law $w_x$ is a source law, not a posterior given $b$. At $u=5/66,v=1$, the eight lexicographic probabilities are $(17,3,34,6,3,17,224,224)/528$, exactly the original project fixture.
+

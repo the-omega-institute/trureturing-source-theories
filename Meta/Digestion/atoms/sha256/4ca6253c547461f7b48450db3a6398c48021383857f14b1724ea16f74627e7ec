@@ -1,0 +1,45 @@
+**Theorem 10.1 (Exact two-mean minimax calibration).** There is a unique pair $(\nu,H)$ with $-d<\nu<rd$, $H>0$, $F_{\nu,H}(0)>\alpha$, satisfying
+
+$$
+F_{\nu,H}(d,\nu)=\alpha,\qquad
+\left.\frac{\partial}{\partial m_1}F_{\nu,H}(d,m_1)\right|_{m_1=\nu}=0.
+$$
+
+The derivative varies only the Gaussian mean; the rejection set $C_{\nu,H}$, and thus $a,b,H$, is held fixed. The unique optimal Gaussian test, up to Lebesgue-null sets, is the deterministic indicator of $C_{\nu,H}$. Its two active null means are $(d,\nu)$ and $(\nu,d)$, and the equal mixture of these means is least favorable. The optimal power is $F_{\nu,H}(0)$.
+
+Proof of primal and dual attainment. Let $p_m$ denote the Gaussian density. Tests $0\le\phi\le1$ form a weak-star compact convex set in $L^\infty(p_0)$, and each null constraint is continuous because $p_m/p_0\in L^1(p_0)$. For finite nonnegative measures $\lambda$ on $\Theta_d$ consider
+
+$$
+\mathcal L(\phi,\lambda)
+=\int\phi p_0+\int_{\Theta_d}\left(\alpha-\int\phi p_m\right)d\lambda(m).
+$$
+
+It is affine and separately continuous in the weak-star test topology and total-variation measure norm; the mixed density is integrable relative to $p_0$. Sion's minimax theorem gives the exact dual value
+
+$$
+\inf_{\lambda\ge0}\left[
+\alpha\lambda(\Theta_d)+
+\int\left(p_0(y)-\int_{\Theta_d}p_m(y)d\lambda(m)\right)_+dy\right].
+$$
+
+The objective at zero is one and bounds $\alpha\lambda(\Theta_d)$, so restrict to uniformly bounded masses. On the locally compact second-countable closed set $\Theta_d$, a minimizing sequence has a vaguely convergent subsequence. For fixed $y$, $m\mapsto p_m(y)$ belongs to $C_0(\Theta_d)$, so mixtures converge pointwise. Positive parts are dominated by $p_0$, and total mass is lower semicontinuous under vague convergence. Thus the dual infimum is attained, including possible escaping mass. It is nonzero by the scalar upper bound in Theorem 9.1.
+
+Complementary slackness and pointwise maximization imply rejection where
+
+$$
+\int_{\Theta_d}
+\exp(m^T\Sigma^{-1}y-m^T\Sigma^{-1}m/2)\,d\lambda(m)<1.
+$$
+
+The integral extends locally holomorphically in $y$: Gaussian damping in real $m$ dominates uniformly on compact complex $y$ sets. It is not identically one, since characteristic functions would then force $\lambda=\delta_0$, incompatible with its support. Hence its tie set has Lebesgue measure zero. Every primal optimum is its deterministic sublevel indicator; this proves uniqueness. Its set $C$ is nonempty, open and convex. Symmetry and uniqueness make it exchange invariant; symmetrizing a dual optimizer preserves optimality.
+
+Proof that exactly two means carry the dual measure. Put $F(m)=\Pr_m(C)$. Gaussian convolution makes $F$ real analytic; Prékopa's theorem makes it positive and log-concave. By Theorem 9.1, $F(0)>\alpha$. An active null mean with $\max(m_0,m_1)>d$ could be radially contracted to maximum $d$; log-concavity would give power strictly above $\alpha$ there. Thus active means lie on the two facets with maximum exactly $d$, and complementary slackness supports the dual measure on them.
+
+Two distinct active points on one facet would force $F=\alpha$ on the interval between them by log-concavity and feasibility, and then on the entire line by analyticity. Suppose, for example, $F(d,v)=\alpha$ for every real $v$. Choose a radius whose Gaussian tail is smaller than $\alpha$. Then $C$ meets balls of this radius about $(d,v)$ for $v\to\pm\infty$, giving remote points with bounded first coordinate. For any interior ball of $C$, convex combinations with those remote points, with coefficients tending to zero, retain a positive radius and place their centers at any prescribed vertical displacement, while their first coordinates approach the original one. Every vertical translate of the ball's center therefore belongs to $C$. Thus $C$ is vertically invariant, making $F(0,d)=F(0,0)>\alpha$, a contradiction. At most one active point lies on each facet.
+
+A nonzero symmetric dual measure is consequently either a corner atom $(d,d)$ or two exchanged equal atoms. The corner gives a threshold rule on $Y_0+Y_1$, whose size tends to one as the unrestricted nuisance mean tends to $-\infty$ on one branch. Hence the pair is $(d,\nu),(\nu,d)$ with $\nu<d$, and each attains size $\alpha$. Their equal exponential constants and weights combine into the threshold $H$ above.
+
+Proof of the strict range. Since $\nu<d$, $a>0$. If $\nu>rd$, also $b>0$, and on one null branch sending its nuisance mean to $-\infty$ makes rejection tend to one. If $\nu=rd$, $b=0$ and that tail size equals $\Phi(\log H/a-d)$, strictly exceeding $F(d,rd)=\alpha$: the other positive exponential cuts away positive probability from the one-coordinate event. Thus $\nu<rd$. If $\nu<-d$, $a+b<0$, and sending both means to $+\infty$ again makes rejection tend to one. If $\nu=-d$, the rule depends only on $Y_0-Y_1$, preserving its power $>\alpha$ along null means $(M,M)$. Hence $-d<\nu$.
+
+Proof of calibration, sufficiency and uniqueness. Nuisance stationarity at $(d,\nu)$ follows because it is an interior maximum along the full line $m_0=d$. Conversely, if the two displayed equations hold with $F(0)>\alpha$, positive log-concavity makes that stationary point a global maximum along its line, and symmetry handles the exchanged line. If a point in either half-plane had power $>\alpha$, its segment toward zero would cross one of these lines with power $>\alpha$, a contradiction. The rule is therefore feasible. It is Neyman–Pearson for the equal pair mixture with size exactly $\alpha$, hence optimal. Primal uniqueness fixes its rejection set. In the coordinates below its asymptotic boundary slope determines $\nu$ strictly monotonically, and its intercept determines $H$. This proves unique calibration. For fixed $\nu$, size increases continuously and strictly from zero to one as $H$ increases, so its size calibration also is unique.
+

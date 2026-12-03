@@ -1,0 +1,43 @@
+Cubic sample cost at the optimized separable-UC source-noise boundary
+
+Use the same observed separable Bob experiment and independent depolarized Bell source in proof.txt. Let s_*=4sqrt(2)−5, s=s_*+δ with δ>0 small, and allow the positive left weight u to be chosen to certify nonclassicality at that s. Observe n independent complete triples (a,b,c), with the internal first result unobserved. At any fixed errors ε_I,ε_II in (0,1) with ε_I+ε_II<1, the optimal sample order is Θ(δ^(-3)). The null class is the full classical independent-source UC model, with every stochastic response and latent alphabet allowed. The lower bound applies to arbitrary observational tests and any physical u producing the nonclassical behavior. The upper bound gives an actual uniform test against the full null and explicit u=ηδ. It uses an exact witness and probability confidence sets, not a fitted restricted classical model.
+
+1. The exact behavior is statistically equivalent to a three-count experiment within the family.
+
+Call the cells with (a,b)=(1,1) common, and the other six rare. The common cells have total mass 1−2u, with conditional c fair. In the rare cells there are two contrast classes, having probabilities u(1+s) and u(1−s). For each contrast class the conditional probabilities of its three cells are 1/4,1/4,1/2, independent of u and s. This is immediate from p_0=(k,l;l,k), p_1=(2k,2l;d,d). Hence the three-count statistic is sufficient in this physical family, with an exact reconstruction by those common conditionals. Its Fisher information is diagonal:
+    I_uu=2/[u(1−2u)],   I_ss=2u/(1−s²),   I_us=0.
+This finite calculation is not an assumption about the full UC null class.
+
+Let C_s and J_s=L_s²−B_s² be the witness coefficients in proof.txt. At s=s_* one has C_s=0, C'_*>0, J_*>0. Thus
+    u_*(s_*+δ)=K δ+O(δ²),    K=C'_*/J_*>0.
+The full-weight construction in full-weight-classicality.txt shows that all nonclassical weights satisfy u<u_* (for the chosen s). In particular u≤Cδ.
+
+2. Lower bound for any observational test.
+
+The point (u,s_*) with the same u is a genuinely classical independent-source behavior, including equality. The exact sufficient three-count form gives
+    D(P_(u,s)||P_(u,s_*))
+       = 2u D(Bern((1+s)/2)||Bern((1+s_*)/2))
+       ≤ C u δ² ≤ C' δ³.
+The scalar KL bound follows from its second derivative on a fixed compact interval interior to (0,1). Under n independent samples, KL is additive. By Pinsker, the difference in acceptance probabilities of any possibly randomized test is at most sqrt(n C' δ³/2). Tests with the stated uniform type-I and type-II errors require that difference to be at least 1−ε_I−ε_II. Hence n≥c δ^(-3) for every nonclassical choice of u. No endpoint with an assumed hidden source variable is observed.
+
+3. Stable witness coordinates and the actual decision rule.
+
+Take any fixed η with 0<η<K and choose u=ηδ. Then W≤−c_W δ³ for all sufficiently small δ. To see the order, the square-root removal in proof.txt gives
+    W=−2k u (C_s−J_s u)/(D+1/2−B_s u),
+where the denominator tends to one, k is proportional to u, and C_s−J_s u=[C'_*−J_*η]δ+O(δ²)>cδ.
+
+For an arbitrary eight-cell normalized distribution p in a neighborhood of this physical point, use M=max(p_000,p_101), G=p_001+p_100+p_011, t=p_010 and r=p_111. Put R=1−t−r and
+    X=(R−sqrt(R²−4tr))/2=2tr/(R+sqrt(R²−4tr)).
+The external witness then has exact expression
+    W=(2M+G)^2−4MX.
+Indeed R−p_110=M+m+G after adding the remaining probabilities, and R+D=2(R−X), where D=sqrt(R²−4tr). In a fixed neighborhood with r near 1/2 and t small the discriminant stays bounded below by a positive constant. There X=O(t), ∂_t X=(X+r)/(R−2X)=O(1), and ∂_r X=(X+t)/(R−2X)=O(t), by differentiating X(R−X)=tr. When the six rare probabilities used in M,G,t are O(u), the resulting Lipschitz bound for W in each rare coordinate is O(u), and in the common coordinate r it is O(u²). The max defining M is one-Lipschitz in its two entries, so the calculation includes equality of those entries. These unequal sensitivities use the normalization identity above, including at the true common probability d.
+
+Construct a simultaneous confidence set of normalized eight-cell distributions q by requiring for every cell i
+    |hat p_i−q_i| ≤ K_e sqrt(q_i/n),
+where hat p gives the empirical frequency. Choose K_e large enough for both error levels. For every actual p, including zero cells, the binomial variance bound and the union bound over eight cells give Pr(p outside the set)≤8/K_e². If both a true p and a candidate q are in the set, then
+    |q_i−p_i| ≤ C_e [sqrt(p_i/n)+1/n].
+One way to see it is to bound sqrt(q_i)≤sqrt(hat p_i)+K_e/sqrt(n) from the defining inequality, do the same for hat p_i relative to the true p_i, and substitute back into the two inequalities. No estimate of the hidden distribution enters the confidence set.
+
+Reject only if the set is nonempty and every q in it has W(q) strictly negative with a real witness discriminant. Every classical p satisfies the original necessary W≥0. Thus the coverage bound gives type-I error at most ε_I for the entire classical null, whether or not it belongs to this physical family. At the intended p and on confidence coverage, for n≥C_ε δ^(-3) all q stay in the stated smooth witness neighborhood, the rare-coordinate errors are O(δ²/sqrt(C_ε)+δ³/C_ε), and the common error is O(δ^(3/2)/sqrt(C_ε)). The unequal sensitivities yield |W(q)−W(p)|≤ C δ³/sqrt(C_ε)+O(δ^(7/2)), strictly smaller than c_W δ³ for large enough C_ε. Therefore every q in the set is certified nonclassical, and the type-II error is at most ε_II. This is an actual observational test, conceptually a finite-dimensional inequality search over a compact confidence region.
+
+This establishes the matching sample exponent. It uses positivity, source independence and the same observed witness to represent both the attainability and the lower bound at the noise boundary. It makes no optimal constant claim for testing against the full nonlinear classical set.

@@ -1,0 +1,27 @@
+**Theorem 7.1 (Actual local experiment and exact tangent null).** Let $s\downarrow s_*$ through nonclassical physical points and suppose $nug^2\to\kappa\in(0,\infty)$. For $h\in\mathbb R^7$, change the six rare cells of $p=P_{u,s}$ by $ugh_i$, cell 111 by $\sqrt u\,gh_7$, and cell 110 by the negative sum. Call the normalized result $Q_h$. On every fixed bounded $h$ set it is positive eventually, and
+
+$$
+\frac{W_j(Q_h)}{u^2g}=-A+L_jh_{\rm rare}+o(1)
+$$
+
+uniformly there. The exact limiting null is the union $\{L_0h_{\rm rare}\ge A\}\cup\{L_1h_{\rm rare}\ge A\}$. After independent centered unit-width uniform jitter of the seven selected counts and scaling empirical deviations by $ug$ in rare coordinates and $\sqrt u\,g$ in coordinate 111, the law converges in total variation, uniformly on compact $h$ sets, to
+
+$$
+N\left(h,\frac1\kappa\operatorname{diag}(\rho_1,\ldots,\rho_6,1/4)\right).
+$$
+
+Rounding recovers the original selected count vector exactly from its jittered version, so the approximation transfers randomized tests in both directions.
+
+Proof of the tangent statement. Integrate the gradients from §6. The common-coordinate contribution after normalization is $O(\sqrt u)$; the exact physical deficit has relative limit $A$ even if $g\ll\delta$. By Theorem 4.1 every bounded classical $h$ is at uniformly vanishing distance from the displayed union (correct the selected nonzero linear functional by $o(1)$). Conversely every fixed strict-null $h$ is eventually genuinely classical. Boundary points are limits of strict-null points.
+
+Proof of total variation. All eight expected counts diverge uniformly on compact $h$ sets: in particular $nu\sim\kappa/g^2\to\infty$. Center at $nQ_h$ and scale the six rare count deviations by $\sqrt{nu}$ and the selected common deviation by $\sqrt n$. On every fixed box, normalization also bounds the eighth deviation in its $\sqrt n$ scale. Uniform Stirling expansion gives the multinomial mass
+
+$$
+(2\pi n)^{-7/2}\left(\prod_iQ_h(i)\right)^{-1/2}
+\exp\left[-\frac1{2n}\sum_i\frac{(N_i-nQ_h(i))^2}{Q_h(i)}\right](1+o(1)).
+$$
+
+The factorial remainder is $O(1/\min_i nQ_h(i))$ and the cubic Taylor remainder is $O((\min_i nQ_h(i))^{-1/2})$ on the box, uniformly in bounded $h$. The rare quadratic terms converge to independent variances $\rho_i$. The two common deviations are opposite up to $O(\sqrt u)$ from the rare coordinates, so their combined quadratic term is $4x_7^2$, giving variance $1/4$, not $1/2$.
+
+Divide the masses by the scaled lattice-cell volumes. Jitter makes piecewise constant densities on shrinking rectangles; their diameters tend to zero and the densities converge in $L^1$ on the box with the stated Gaussian normalization. Seven coordinatewise Chebyshev bounds make the omitted tails uniformly small as the box grows. Transform to empirical scales using $\sqrt{nu}\,g\to\sqrt\kappa$, and translate by $h$. This proves uniform total variation for arbitrary relative rates of $u$ and $g$. Rounding uses a fixed harmless count vector whenever a Gaussian value would round to an invalid vector.
+

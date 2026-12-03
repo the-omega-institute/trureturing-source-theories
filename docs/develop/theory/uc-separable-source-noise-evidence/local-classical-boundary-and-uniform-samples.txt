@@ -1,0 +1,35 @@
+The full local UC boundary and the sample cost at every small nonclassical weight
+
+Let s_*=4sqrt(2)−5. In the family and notation of proof.txt, let s_b(u) denote the classical boundary at fixed u for all sufficiently small u>0. This boundary is analytic at u=0 and satisfies s_b(0)=s_*, s_b'(0)=1/K where K=C'_(s_*)/J_(s_*) as in observational-sample-threshold.txt. Two assertions hold.
+
+(i) In a uniform observed-coordinate neighborhood of the physical P_(u,s_*), with relative rare-cell errors and absolute common-cell errors both bounded by a sufficiently small fixed constant, the full classical UC null is exactly W≥0. This allows all eight observed cells to vary subject to normalization and positivity. The same canonical necessity witness and an explicit independent-source decoder establish equality.
+
+(ii) For every nonclassical P_(u,s) with s>s_* sufficiently near s_*, define g=s−s_b(u)>0. At any fixed positive pair of test error bounds with sum less than 1, the number of iid observed triples required against the full classical UC null is Θ(1/(u g²)), uniformly in all such u and s. The optimal design order Θ((s−s_*)^(-3)) follows, while extremely small weights and weights arbitrarily close to the opposing boundary incur additional sample cost.
+
+1. A complete local criterion in the observed simplex.
+
+Let q be normalized. Use t=q_010, w=q_011, h=q_110, r=q_111. Let p0 be its two-by-two table at b=0, let M and m be the maximum and minimum diagonal entries of p0, and let e,f be its two off-diagonal entries. Thus G=e+f+w. Choose the label of the dominant diagonal corner within the following construction to be the corner with mass M. Put R=1−t−r, X=(R−sqrt(R²−4tr))/2 and Y=R−X. These solve X+Y=R and XY=tr. If t,r,X,Y are positive, the independent endpoint (A_1,C_1) rectangles can be made to have masses (t,X,Y,r): use Pr(A_1=0)=t+X and Pr(C_1=1)=r+X, since (t+X)(r+X)=X. The b=1 masses demanded in cross rectangles 01 and 10 are w and h.
+
+The following strict inequalities hold at every q in the stated neighborhood for all sufficiently small u:
+  X>w, Y>h, X>M,
+  (sqrt(X)−sqrt(M))²<m,
+  sqrt(MX)−M>max(e,f), and Y/4>max entries(p0).
+To verify uniformity, set k_*=u(1+s_*)/4 and l_*=u(1−s_*)/4. At the physical center, as u→0, t/k_*→2, w/k_*→2l_*/k_*, X/k_*→2, r,Y→1/2, and M/k_*=m/k_*=1. Also e/k_*=f/k_*=l_*/k_*=(sqrt(2)−1)/2. We have X/t=2r/(R+sqrt(R²−4tr))→1. For Y−h use the exact normalization identity
+  Y−h = (M+m+e+f)+w−X,
+whose ratio to k_* tends to 4l_*/k_*>0. Each strict bound therefore persists uniformly, by continuity after scaling the six rare cells by u. For the common cells r,h allow absolute perturbation at most the same small fixed constant, using normalization in the identity above. This argument includes M=m. In particular the witness discriminant stays bounded away from zero.
+
+Choose independent conditional A_0,C_0 in rectangle 01 so that the conditional probability for each endpoint coordinate of its value at the dominant corner is sqrt(M/X). The unnormalized product table U has dominant entry M, opposite diagonal (sqrt(X)−sqrt(M))², and both off-diagonals d_*=sqrt(MX)−M. The choice is consistent with product endpoints because A_0 depends only on A_1 and C_0 depends only on C_1. In rectangle 10 set both conditionals uniform, using the as-yet-unspecified conditional on the other value of each endpoint's setting-1 bit. The two remaining rectangles always choose b=1.
+
+The mass of the entrywise minimum min(U,p0) is exactly X−(2d_*−e−f) by the strict inequalities above. Because X,M>0, W≥0 is equivalent to 2d_*≤G. Thus min(U,p0) has at least X−w mass. Scale it down by a single nonnegative scalar to get a subtable F_01 of total X−w. Set F_10=p0−F_01. Every entry of F_10 is at most the uniform product capacity Y/4, and its mass is exactly Y−h. Within either cross rectangle the ratio of F to its product capacity is the stochastic probability of choosing b=0. The experiment reproduces both tables of q. Source independence holds by the construction of the two entire endpoint tables. Conversely the direct rectangle argument in the reviewed #1303 comment proves W≥0 for every classical q. This proves (i).
+
+2. The uniform sample law.
+
+The condition for nonclassicality near (u,s)=(0,s_*) is C_s−J_s u>0, with the positive guard 1/2−B_s u automatically valid there. Since dC_s/ds>0 at s_*, the analytic implicit function theorem gives a unique s_b(u) solving C_(s_b(u))−J_(s_b(u))u=0. Differentiate at 0 to obtain s_b'(0)=J_*/C'_* >0. By the exact two-parameter classification all nonclassical u satisfy u=O(s−s_*), so every nonclassical point for s just above s_* lies in this neighborhood. By the mean-value theorem, uniformly on those points
+  C_s−J_s u is bounded above and below by positive fixed multiples of g=s−s_b(u).
+The exact factored witness in observational-sample-threshold.txt then gives constants 0<c_W<C_W<infinity, independent of u and s, such that c_W u² g≤−W(P_(u,s))≤C_W u² g throughout this nonclassical neighborhood. For the universal lower bound compare with the actual classical P_(u,s_b(u)). The exact three-count reduction gives
+  D(P_(u,s)||P_(u,s_b(u))) = 2u D(Bern((1+s)/2)||Bern((1+s_b(u))/2)) ≤ C u g².
+Pinsker supplies n≥c/(u g²) for every test with the fixed chosen errors.
+
+For the upper bound use the simultaneous probability confidence set from observational-sample-threshold.txt. At n≥A/(u g²), on coverage all rare-cell errors are bounded by C u g/sqrt(A)+C u g²/A and the common-cell error is bounded by C sqrt(u) g/sqrt(A)+C u g²/A. They stay in a fixed uniform simplex neighborhood of the actual physical distribution, where the witness sensitivities in each of the six rare coordinates are O(u), and in the remaining free common coordinate O(u²), with constants independent of u and s. Consequently the maximum witness error in the confidence set is at most C' u² g/sqrt(A) for A≥1, using u,g small. Choose A so that this is strictly less than the actual witness gap. The same confidence inversion gives uniform type-I control over the full classical null, even outside the local neighborhood. It now achieves the matching order at every nonclassical physical weight near s_*.
+
+Optimization uses u≤Cδ and g≤δ, where δ=s−s_*. For u=ηδ with fixed 0<η<K, one has g=(1−η/K)δ+O(δ²). This gives both sides of the optimized exponent and identifies the dependence on the exact distance to either weight boundary.

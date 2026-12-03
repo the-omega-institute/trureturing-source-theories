@@ -1,0 +1,37 @@
+## 11. Scalar probability integral and fixed-set differentiation
+
+The calibration in Theorem 10.1 is operationally specified by ordinary one-dimensional Gaussian integrals. Define independent unit-variance coordinates
+
+$$
+S=\frac{Y_0+Y_1}{\sqrt{2(1+r)}},\quad
+T=\frac{Y_0-Y_1}{\sqrt{2(1-r)}},\quad
+a_S=\frac{d+\nu}{\sqrt{2(1+r)}}>0,\quad
+a_T=\frac{d-\nu}{\sqrt{2(1-r)}}>0,
+$$
+
+and $h_{\nu,H}(t)=[\log H-\log(2\cosh(a_Tt))]/a_S$. Then $C_{\nu,H}=\{S<h_{\nu,H}(T)\}$. For a Gaussian mean $m=(m_0,m_1)$ put $m_S=(m_0+m_1)/\sqrt{2(1+r)}$, $m_T=(m_0-m_1)/\sqrt{2(1-r)}$. With $\varphi$ the standard normal density,
+
+$$
+F_{\nu,H}(m)
+=\int_{\mathbb R}\varphi(t-m_T)
+\Phi(h_{\nu,H}(t)-m_S)\,dt.
+$$
+
+For calibration, differentiate only $m$, holding the entire function $h_{\nu,H}$ fixed:
+
+$$
+\partial_{m_1}F_{\nu,H}(m)
+=\int\varphi(t-m_T)\left[
+-\frac{\varphi(h_{\nu,H}(t)-m_S)}{\sqrt{2(1+r)}}
+-\frac{(t-m_T)\Phi(h_{\nu,H}(t)-m_S)}{\sqrt{2(1-r)}}\right]dt.
+$$
+
+Equivalently this derivative is
+
+$$
+E_m\left[1_{C_{\nu,H}}(Y)
+\frac{Y_1-m_1-r(Y_0-m_0)}{1-r^2}\right].
+$$
+
+Evaluate it at $m=(d,\nu)$ for the second calibration equation. Differentiating the candidate mean $\nu$ inside the rejection boundary as well would be a different equation and is not the nuisance stationarity condition. Finally $h_{\nu,H}(t)/t\to-a_T/a_S$ as $t\to+\infty$; this slope is strictly monotone in $\nu\in(-d,rd)$, justifying the uniqueness step in §10.
+

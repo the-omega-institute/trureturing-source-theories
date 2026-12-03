@@ -1,0 +1,83 @@
+**Theorem 3.1 (Complete physical classicality and exact thresholds).** Throughout $0<u<1/2$, $0\le s\le7/10$, $P_{u,s}$ is classical if and only if $W(P_{u,s})\ge0$. Its nonclassical region is exactly
+
+$$
+s>s_*,\qquad 0<u<\min\left(\frac12,u_*(s)\right),
+\qquad u_*(s)=\frac{C_s}{J_s}\quad(s>s_*).
+$$
+
+Thus the optimized source visibility is the strict condition $v>(10/7)(4\sqrt2-5)$. The critical value is an infimum over positive weights; at equality every weight is classical. At $s=7/10$, $u_*(s)=16660/167157$. At the original fixed weight $u=5/66$, classicality holds at and below $v_{\rm fixed}=(10/7)s_{\rm fixed}$, where $s_{\rm fixed}$ is the unique zero in $(1/2,7/10)$ of
+
+$$
+15s^4-28s^3+1682s^2-204s-649.
+$$
+
+Proof of the exact negative region. Substitution gives
+
+$$
+W=2k(D-\tfrac12+B_su),\qquad
+D^2=\frac14-\frac{1+3s}{2}u+\frac{(s+3)^2}{4}u^2,
+\qquad(\tfrac12-B_su)^2-D^2=u(C_s-J_su).
+$$
+
+The quadratic defining $D^2$ has positive leading coefficient and discriminant $2(s^2-1)<0$, so $D>0$. Since $B_s>0$, negativity requires both $u<1/(2B_s)$ and $C_s-J_su>0$. At the upper guard endpoint the latter affine expression is
+
+$$
+\frac{1+3s}{2}-\frac{B_s^2+L_s^2}{2B_s}
+\le\frac{1+3s}{2}-L_s=s-1<0.
+$$
+
+If $C_s\le0$, it cannot be positive between zero and that endpoint. If $C_s>0$, its slope is negative and it crosses zero at $u_*(s)<1/(2B_s)$. Finally $C_s>0$ precisely when $s>s_*$ in the physical range. Theorem 2.1 excludes exactly those negative-witness points. The following constructions prove attainment of all remaining points, including equality.
+
+Proof of classical attainment for $s\le1/2$. In the effective pure-Bell representation from Proposition 1.1 use the joint POVM
+
+$$
+G_{c_0,c_1}=\frac{I+(-1)^{c_0}s(X_{\rm P}-Z_{\rm P})
+-(-1)^{c_1}s(X_{\rm P}+Z_{\rm P})}{4}.
+$$
+
+Its eigenvalues are $(1\pm2s)/4$, and its marginals are the two effective Charlie POVMs. Sample $\beta=(c_0,c_1)$ with Bell probability $\pi(\beta)=\operatorname{Tr}[(I\otimes G_\beta)|\Phi^+\rangle\langle\Phi^+|]=1/4$, independently of $x$. Bob's conditional probability is $\operatorname{Tr}[(H_{b|x}\otimes G_\beta)|\Phi^+\rangle\langle\Phi^+|]/\pi(\beta)$. Alice returns $a_b(x)$ and Charlie returns $c_b$. Summing the unused bit reproduces $P_{u,s}$ with one genuine product-source law.
+
+Proof of classical attainment for $1/2\le s\le7/10$, $u\le1/5$, $W\ge0$. Here $X+Y=R$, $XY=2kd_c$. For $Q(z)=z(R-z)-2kd_c$,
+
+$$
+Q(2k)=2ku(1-s)>0,\quad Q(d_c)=d_cu(1-s)>0,\quad
+Q(k)=k(1-3k-3d_c)<0,
+$$
+
+because $1-3k-3d_c=-1/2+3u(3-s)/4\le-1/8$. Hence $k<X<\min(2k,d_c)$, $Y>\max(2k,d_c)$, and $X>k\ge2l$. Moreover
+
+$$
+Y-4k>R-6k=\frac12-u(1+2s)\ge\frac1{50}.
+$$
+
+Choose independent setting-one bits with $\Pr(A_1=0)=2k+X$, $\Pr(C_1=1)=d_c+X$. The identity $(2k+X)(d_c+X)=X$ gives their rectangle masses $(2k,X,Y,d_c)$.
+
+Conditional on $A_1=0$ and on $C_1=1$, independently choose the respective setting-zero bit to be zero with probability $z=\sqrt{k/X}$. For the other value of each setting-one bit use a fair conditional bit. These specify the entire two endpoint-pair laws, drawn independently. Rectangle 01 has product capacity
+
+$$
+U=\begin{pmatrix}
+k&\sqrt{kX}-k\\
+\sqrt{kX}-k&(\sqrt X-\sqrt k)^2
+\end{pmatrix},
+$$
+
+and rectangle 10 has capacity $Y/4$ in each entry. The witness identity $W=4[(k+2l)^2-kX]$ shows that the off-diagonal entries of $U$ are at most $2l$; its diagonals are at most $k$. Put $p_0=\left(\begin{smallmatrix}k&l\\l&k\end{smallmatrix}\right)$ and $Z_0=\sum\min(U,p_0)$. The only excesses are off-diagonal, each at most $l$, so $Z_0\ge X-2l>0$. Set
+
+$$
+F_{01}=\frac{X-2l}{Z_0}\min(U,p_0),\qquad F_{10}=p_0-F_{01}.
+$$
+
+These are nonnegative subtables within their capacities; $F_{10}\le k<Y/4$ entrywise. Their total masses are $X-2l$ and $Y-d_c$, respectively. In each cross rectangle Bob chooses zero with probability equal to its $F$ entry divided by its capacity, and in both same-bit rectangles always chooses one. A zero capacity can be assigned any response. The $b=0$ table is $p_0$, and the $b=1$ rectangle masses are $(2k,2l,d_c,d_c)$, as required. At $W=0$, this construction still works: $F_{01}=\left(\begin{smallmatrix}k&l\\l&4l^2/k\end{smallmatrix}\right)$ and $F_{10}=\left(\begin{smallmatrix}0&0\\0&k-4l^2/k\end{smallmatrix}\right)$. Equality is attained directly.
+
+Proof of attainment at complementary weights. For any binary distribution with $0<p_C(0)<1$, write $q_c(b,a)=p(a,b,c)/p_C(c)$. If
+
+$$
+q_0(b,a)+q_1(b,1-a)\le1\quad\text{for every }b,a,
+$$
+
+couple potentials $(b_0,a_0),(b_1,a_1)$ with these marginals, forbidding the four pairs with equal $b$ and different $a$. The allowed graph is $K_{4,4}$ minus a perfect matching. Its singleton weighted Hall inequalities are exactly the displayed inequalities, and every set of at least two rows has every column as a neighbor. Finite transport therefore supplies the coupling. Let the left source sample these coupled potentials, the independent right source sample $c$ with law $p_C$, Bob return $b_c$, and Charlie return $c$ regardless of $b$. The forbidden matching ensures that the potentials define a consistent Alice response table. This reproduces $p$.
+
+In our family $p_C(0)=(1+su)/2$. The largest $b=0$ constraint is $u(1+s)/(1-s^2u^2)\le1$, since $u(1+s)+s^2u^2\le389/400$. After multiplying the two $b=1$ constraints by $1-s^2u^2$ and subtracting that denominator, their residuals are $u(2s-1-3su)$ and $u(-1-2s+3su)$. They are nonpositive when $u\ge(2s-1)/(3s)$. This threshold is at most $4/21<1/5$ for $1/2\le s\le7/10$. Thus the two constructions overlap and leave no uncovered weight interval.
+
+For the fixed original weight, the sign guard is positive because $B_s\le4$ and $1/2-4(5/66)>0$. Multiplying $C_s-J_s(5/66)$ by $264(1+s)^2$ gives the stated polynomial. Its derivative $4(15s^3-21s^2+841s-51)$ is positive on $[1/2,7/10]$, and its endpoint values are $-5329/16$ and $10551/400$. Its root is between $687495/10^6$ and $687496/10^6$. These facts prove the fixed-weight statement, separately from optimization over $u$.
+

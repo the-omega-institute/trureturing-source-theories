@@ -1,0 +1,42 @@
+**Theorem 8.1 (Operational Gaussian power limit).** Under Theorem 7.1,
+
+$$
+\beta_n(\alpha;P_{u,s})\longrightarrow\beta_G(\alpha,d;r_G),
+\qquad
+d=A\sqrt{\kappa/V},\quad
+r_G=1-\frac{a_*(16b_*)^2}{V}\in(0,1),
+$$
+
+where $\beta_G$ is the maximum centered-alternative power for $Y\sim N(\mu,\Sigma)$, $\Sigma=\left(\begin{smallmatrix}1&r_G\\r_G&1\end{smallmatrix}\right)$, under the union null
+
+$$
+\Theta_d=\{\mu:\mu_0\ge d\}\ \cup\ \{\mu:\mu_1\ge d\}.
+$$
+
+The nuisance mean on either half-plane is unrestricted. Numerically $r_G\approx0.841982853$.
+
+Proof of the upper power transfer. Take a subsequence realizing the limsup of nearly optimal count tests, compose with rounding, and regard the resulting Gaussian-coordinate tests as the unit ball of $L^\infty$ of the centered seven-dimensional Gaussian. Its $L^1$ predual is separable, so a weak-star convergent subsequence exists. Every shifted Gaussian has an $L^1$ density relative to this reference. For each strict-null $h$, $Q_h$ is eventually classical, and Theorem 7.1 transfers the finite size bound to the shifted Gaussian. Mean continuity extends it to the boundary. At $h=0$ the limiting power is the subsequential limsup, bounded by the Gaussian value.
+
+Proof of attainable power with global finite-null size. Choose a nearly optimal Gaussian test with size $\alpha-\epsilon$, obtainable by scaling a size-$\alpha$ test. Truncate it to a fixed box $|Z|_\infty\le R_0$ and implement it on jittered counts. On any larger fixed local box $|h|_\infty\le T$, exact classical parameters are uniformly $o(1)$ from the tangent null. Uniform total variation and continuity in the Gaussian mean give size at most $\alpha-\epsilon+o(1)$ there.
+
+To control every remaining distribution, choose a coordinate with $|h_i|>T>2R_0$. For a rare cell its probability of entering the rejection box is at most
+
+$$
+\frac{C(1+g|h_i|)}
+{(|h_i|-R_0-o(1))^2}
+\le C'/T^2+C'g/T.
+$$
+
+This is Chebyshev with $Q_i\le Cu+ug|h_i|$ and $nug^2$ bounded below. For the selected common coordinate, variance at most $1/(4n)$ gives $C'/T^2$. Jitter contributes the uniformly vanishing displacement shown in the denominator. Choose $T$ so these far-null bounds are below $\alpha$. The compact-local bound is also at most $\alpha$ eventually, giving actual global size, not merely asymptotic pointwise size. Let $R_0$ grow and $\epsilon\downarrow0$; a diagonal choice proves the lower power transfer.
+
+Proof of two-dimensional reduction. In the seven-dimensional limit project onto $(L_0Z_{\rm rare},L_1Z_{\rm rare})$. Their covariance is
+
+$$
+\frac V\kappa\begin{pmatrix}1&r_G\\r_G&1\end{pmatrix},
+\qquad
+\operatorname{Cov}(L_0Z_{\rm rare},L_1Z_{\rm rare})
+=\frac{V-a_*(16b_*)^2}{\kappa}.
+$$
+
+The remaining five-dimensional Gaussian regression residual is independent, and its mean is unrestricted for every projected mean. A projected test works for the whole null. Conversely restrict the residual mean to zero and average any full test over its alternative residual law; this preserves alternative power and all projected-null size bounds. Rescaling the projected variables by $\sqrt{\kappa/V}$ gives exactly $\Theta_d$ and the stated covariance. No sufficiency assertion about the finite full-null model is used.
+

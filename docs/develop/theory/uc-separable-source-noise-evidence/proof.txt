@@ -1,0 +1,58 @@
+The exact Sihag–Patra–Pan witness threshold under depolarization of one independent source
+
+In the construction of Requests #1303 for Sihag–Patra–Pan arXiv:2612.00261v1 §IX, keep the left classical three-outcome source independent and keep Bob's two separable projectors. Replace the Bell source by v|Φ+><Φ+|+(1−v)I_4/4, v∈[0,1]. Keep Charlie's original measurements and put s=7v/10. Let the left source weights be (u,u,1−2u) with 0<u<1/2. Then the exact observed witness W from the paper is negative for some u precisely when
+    s > 4 sqrt(2)−5.
+For each such s the exact detected interval in u is given below. For 0<u≤1/10, this is also the exact classicality test pointwise: the observed distribution is classical exactly when W≥0. Thus the optimized critical source visibility in this weight interval is (10/7)(4sqrt(2)−5), and equality is classical for the entire interval. For s≤1/2 there is a separate explicit independent-source model for every u. All claims concern depolarization of one actual source in the binary observational network.
+
+1. The same physical preparation gives a two-parameter family.
+
+Bob's first measurement reads the left source x. Conditional on x=0,1, he measures the unchanged right P_X or P_Z, broadcasting only his binary output b. At x=2 use the original deterministic b=1. Alice uses the original three tables (0,0),(1,0),(0,1). Charlie uses O_0=(7/10)(X−Z), O_1=−(7/10)(X+Z). Conditional probabilities for the depolarized source equal those for the Bell source with Charlie's observables scaled by v because partial traces of the positive effects separate and each O_b is traceless. Thus in rows a and columns c the observable probabilities by b are
+    p(a,0,c)=[[k,l],[l,k]],     p(a,1,c)=[[2k,2l],[d,d]],
+    k=u(1+s)/4,   l=u(1−s)/4,   d=(1−2u)/2.
+The fixed Bob projectors are positive product sums across the independent source cut for both outcomes, exactly as in #1303.
+
+2. Exact removal of the square root in the observed witness.
+
+Theorem 1 of the external paper gives R=1−2k−d, D=sqrt(R²−8kd), M=m=k and G=4l for these observed probabilities. After factoring out 2k, the witness is
+    W=2k[D−1/2+B_s u],
+    B_s=(4−3s+s²)/(1+s),
+    D²=1/4−(1+3s)u/2+(s+3)²u²/4 .
+The discriminant of this quadratic in u is (1+3s)²/4−(s+3)²/4<0 for 0≤s<1, so D is strictly positive. Define L_s=(s+3)/2 and C_s=(1+3s)/2−B_s. Then
+    (1/2−B_s u)²−D² = u[C_s+(B_s²−L_s²)u].
+The condition W<0 is equivalent to u<1/(2B_s) and strict positivity of this expression. Note B_s>0 in the physical range 0≤s≤7/10. At u=1/(2B_s) the coefficient in brackets is
+    (1+3s)/2 −(B_s²+L_s²)/(2B_s) ≤ (1+3s)/2−L_s = s−1<0.
+Thus if C_s≤0, the affine bracket is nonpositive on the whole feasible interval regardless of its slope. If C_s>0, its slope is strictly negative and it vanishes exactly at
+    u_*(s)= C_s/(L_s²−B_s²) < 1/(2B_s).
+Since C_s=(s²+10s−7)/(2(1+s)), it is positive exactly when s>4sqrt(2)−5 in the physical range. Hence the full witness detection region in this physical family is
+    s>4sqrt(2)−5,   0<u<min(1/2,u_*(s)).
+At s=7/10 it reproduces u_*=16660/167157 from #1303. The optimized physical Bell-source visibility for this particular observed witness is v> (10/7)(4sqrt(2)−5). At every tested visibility any fixed valid u in the displayed interval gives an admissible nonclassical observed distribution. The other source is never mixed jointly with the right noise.
+
+3. An actual independent-source simulation from joint measurements.
+
+For s≤1/2 use the effective scaled Charlie observables s(X−Z) and −s(X+Z) in the pure Bell model. The positive two-setting joint POVM can be written explicitly with outcomes (c_0,c_1):
+    G_(c_0,c_1)=[I+(-1)^c_0 s(X−Z)−(-1)^c_1 s(X+Z)]/4.
+The operator in addition to I is either ±2sX or ±2sZ, so each G is positive on the entire stated range. Summing over either output gives the corresponding Charlie effect. Use the right classical hidden variable β=(c_0,c_1) with law π(β)=Tr[(I⊗G_β)|Φ+><Φ+|]. It is independent of left variable x. Where π(β)>0 have Bob answer b with probabilities Tr[(H_(b|x)⊗G_β)|Φ+><Φ+|]/π(β), a normalized response by completeness. Charlie returns c_b and Alice her original a_b(x). Summing this explicit independent-source model over the unused Charlie outcome reproduces the physical p. Zero prior classes can be omitted, and no extra outcome is observed. This gives classicality for v≤5/7 without making any assumption of convexity of the observational UC set.
+
+4. The witness is sharp on the entire small-weight physical slice.
+
+Suppose 1/2≤s≤7/10 and 0<u≤1/10. Let X=(R−D)/2 and Y=(R+D)/2. Then X+Y=R and XY=2kd. Rewrite the witness exactly as
+    W=4[(k+2l)^2−kX].
+Indeed Y−d=2k+4l−X by normalization, so the earlier expression is 4k(Y−d−k)+16l². Thus it remains to construct an independent-source model whenever X≤(k+2l)^2/k.
+
+Presample independent binary A_1 and C_1 with probabilities Pr(A_1=0)=2k+X and Pr(C_1=1)=d+X. Their joint rectangles in (A_1,C_1) order (00,01,10,11) have masses (2k,X,Y,d). To see that these are legitimate and independent, let Q(z)=z(R−z)−2kd. It has roots X,Y, and Q(2k)=2k u(1−s)>0 and Q(d)=d u(1−s)>0. In particular X<min(2k,d), while Y>max(2k,d). Also Q(k)=k(1−3k−3d)<0 because 1−3k−3d=−1/2+3u−3k<0. Since Q(2k)>0, k<X<2k. The root equation says (2k+X)(d+X)=X. The two Bernoulli marginals are strictly between zero and one because all four asserted masses are positive and sum to one. This proves the rectangle identities. These estimates also give X>k≥2l and Y=R−X>R−2k=1/2−su≥43/100. In particular Y/4>k throughout the stated range.
+
+Inside the 01 rectangle choose independently A_0 and C_0 each with probability sqrt(k/X) of zero. Their unnormalized product table U for (A_0,C_0) has entries
+    U_00=k,  U_01=U_10=sqrt(kX)−k,  U_11=(sqrt(X)−sqrt(k))².
+Its two diagonals are at most k, since X<2k. Its other entries are at most 2l, since W≥0. Thus the entrywise capacity table min(U,p_0) has total at least X−2l: the only possible excess of U over p_0 consists of the two off-diagonal excesses, each at most l. Select F_01 as a common scalar multiple in [0,1] of that minimum table with total exactly X−2l. In the 10 rectangle use independent uniform A_0,C_0, so its unnormalized capacity table is (Y/4) on every entry. Set F_10=p_0−F_01. It is nonnegative and entrywise dominated by that capacity, since every p_0 entry is at most k<Y/4. Its total is Y−d by the same normalization identity.
+
+These different conditional choices specify a single law of Alice's response pair (A_0,A_1) and a single law of Charlie's pair (C_0,C_1). In particular the choice of A_0 depends only on A_1, with the choices for A_1=0 and A_1=1 specified by the 01 and 10 rectangles. The choice of C_0 depends only on C_1 and is specified in the same way. Draw the two pairs independently using those laws. Bob chooses b=0 in either cross rectangle with probability given by the corresponding F table entry divided by its product capacity entry. If a capacity is zero use any response there. In 00 and 11 Bob always chooses b=1. Alice and Charlie output A_b and C_b. Thus the b=0 table is F_01+F_10=p_0. The b=1 table is (2k,2l,d,d) in rectangle order, since the cross leftovers are 2l and d, and so is exactly p_1. This supplies the classical model at W=0 and throughout W>0 on the slice. Below s=1/2 the model in Step 3 covers all u, and any negative W contradicts the source paper's necessary condition. Thus W≥0 is necessary and sufficient at every physical s on the small-weight slice, including the original weight 5/66. The threshold for existence over that slice follows since any positive interval (0,u_*(s)) contains weights at most 1/10.
+
+5. Exact endpoint at the original fixed weights.
+
+At u=5/66, the factor 1/2−B_s u is strictly positive on 0≤s≤7/10, since B_s≤4 there. Multiply C_s+(B_s²−L_s²)u by 264(1+s)² to obtain
+    F(s)=15s^4−28s^3+1682s²−204s−649.
+It is strictly increasing on [1/2,7/10], since
+    F'(s)=4(15s³−21s²+841s−51)>0
+by 841s≥841/2 and 21s²≤21·49/100. It takes opposite signs at the endpoints, F(1/2)=−5329/16 and F(7/10)=10551/400. The exact fixed-experiment threshold is therefore v_fixed=(10/7) s_fixed, where s_fixed is the unique zero of F in (1/2,7/10). The actual behavior is classical at and below v_fixed and nonclassical above it, by Steps 2–4. For orientation, s_fixed is between the exact rational bounds 687495/1000000 and 687496/1000000, which isolate the root by direct substitution. This fixed-weight threshold differs from the optimum over freely selected small positive weights.
+
+Sources. The source model, binary witness and open question are in Sihag–Patra–Pan arXiv:2612.00261v1, (4), (7) and §IX. The exact noiseless positive solution and direct independent-source exclusion are in Requests #1303 comments 7362467335 and 7362484347. The noise calculation extends that fixture, and proves exact classicality within the stated small-weight slice.

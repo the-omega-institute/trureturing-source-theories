@@ -1,0 +1,25 @@
+## 5. Exact boundary gap and observational sample cost
+
+For sufficiently small $u\ge0$ let $s_b(u)$ solve $C_{s_b(u)}-uJ_{s_b(u)}=0$. Since $C'_{s_*}=2+\sqrt2>0$ and $J_{s_*}=80\sqrt2-112>0$, the implicit function theorem gives an analytic boundary with
+
+$$
+s_b(0)=s_*,\quad s_b'(0)=1/K_b,\qquad
+K_b=\frac{C'_{s_*}}{J_{s_*}}=\frac{24+17\sqrt2}{16}.
+$$
+
+For a nonclassical physical point near $s_*$ put $\delta=s-s_*>0$ and $g=s-s_b(u)>0$. All such weights satisfy $u=O(\delta)$. The exact identity
+
+$$
+C_s-uJ_s
+=g\int_0^1\left[C'(s_b(u)+\theta g)-uJ'(s_b(u)+\theta g)\right]\,d\theta
+$$
+
+gives relative control even when $g$ is arbitrarily smaller than $\delta$. In particular, with constants independent of $u,s$,
+
+$$
+0<c_W\le\frac{-W(P_{u,s})}{u^2g}\le C_W<\infty,\qquad
+-W(P_{u,s})=[A+o(1)]u^2g,\quad A=2\sqrt2,
+$$
+
+using $W=-2ku(C_s-uJ_s)/(D+1/2-B_su)$ in this neighborhood. This is the explicit uniform formulation requested by the local review.
+

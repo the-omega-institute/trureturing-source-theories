@@ -1,0 +1,23 @@
+**Theorem 12.1 (Strict Gaussian monotonicity and necessary optimal weight scale).** For fixed $\alpha\in(0,1)$ and $r\in(0,1)$, $\beta_G(\alpha,d;r)$ is strictly increasing in $d>0$. In the physical family, if $n\delta^3\to c\in(0,\infty)$, then every asymptotically optimal sequence of nonclassical weights satisfies
+
+$$
+\frac u\delta\longrightarrow\frac{K_b}{3}.
+$$
+
+This scale attains the limiting optimal power with
+
+$$
+\kappa_{\rm opt}=\frac{4cK_b}{27},\qquad
+d_{\rm opt}=A\sqrt{\frac{4cK_b}{27V}}.
+$$
+
+Proof of strict monotonicity. For $d_2>d_1>0$, put $\rho_c=d_1/d_2$. Scale a Gaussian observation by $\rho_c$ and add independent noise with covariance $(1-\rho_c^2)\Sigma$. The centered alternative is unchanged; every null for $d_2$ maps into the null for $d_1$. Applying the optimal $d_1$ rule yields a feasible $d_2$ rule attaining its value. As a randomized function of the original observation it takes values strictly between zero and one everywhere: full-support Gaussian smoothing preserves positive probabilities of both acceptance and rejection. It cannot be optimal at $d_2$, whose optimum is uniquely deterministic by Theorem 10.1. Thus the increase is strict.
+
+Proof of the operational design conclusion. Along any subsequence $u/\delta\to\eta\in[0,K_b]$, the exact boundary expansion yields
+
+$$
+nug^2\longrightarrow c\eta(1-\eta/K_b)^2.
+$$
+
+For interior $\eta$, Theorem 8.1 identifies actual attainable power with $\beta_G$ at the corresponding $d$. At either endpoint the exact classical-boundary KL comparison and Pinsker give limiting power at most $\alpha$; constant randomization attains it. The cubic expression has a unique maximum at $\eta=K_b/3$, and strict Gaussian monotonicity makes every other interior limit strictly worse. Compactness of weight proportions handles arbitrary varying sequences, proving necessity as well as attainment. This necessity uses $n\delta^3\to c\in(0,\infty)$; it is not asserted in degenerate sample regimes.
+

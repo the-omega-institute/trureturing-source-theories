@@ -1,0 +1,10 @@
+## 8. Full-null operational power and the bivariate Gaussian limit
+
+For fixed $\alpha\in(0,1)$ define the actual finite-experiment value
+
+$$
+\beta_n(\alpha;P)=\sup_{0\le\phi\le1}
+\left\{E_{P^{\otimes n}}\phi:
+\sup_{Q\in\mathcal U}E_{Q^{\otimes n}}\phi\le\alpha\right\}.
+$$
+

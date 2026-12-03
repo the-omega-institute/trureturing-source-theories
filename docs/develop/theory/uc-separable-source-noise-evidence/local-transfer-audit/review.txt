@@ -1,0 +1,107 @@
+| Claim in the [audited proof](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/local-classical-boundary-and-uniform-samples.txt) | Verdict |
+|---|---|
+| (i) Local full-simplex classicality iff \(W\ge0\) | **APPROVE** |
+| (ii) Uniform sample complexity \(\Theta(1/(ug^2))\) | **APPROVE** |
+
+Both follow, including exact source independence, witness equality, and arbitrary admissible parameter sequences. One sentence needs a precise wording correction, given below.
+
+**For (i), the construction defines one product-source model.** If \(v\) assigns probability \(z=\sqrt{M/X}\) to the dominant diagonal’s endpoint value, the entire endpoint-pair laws are explicitly
+\[
+\Pr(A_0=a,A_1=0)=(t+X)v_a,\qquad
+\Pr(A_0=a,A_1=1)=\frac{r+Y}{2},
+\]
+\[
+\Pr(C_0=c,C_1=1)=(r+X)v_c,\qquad
+\Pr(C_0=c,C_1=0)=\frac{t+Y}{2}.
+\]
+Draw these two pairs independently. Using \(XY=tr\) and \(t+r+X+Y=1\), their setting-1 rectangle masses are exactly \((t,X,Y,r)\). Their cross-rectangle capacities are precisely \(U\) and the uniform table \(Y/4\). Thus the rectangle choices are compatible globally.
+
+Writing \(d_*=\sqrt{MX}-M\), the strict inequalities give
+\[
+Z:=\sum\min(U,p_0)=X-2d_*+e+f.
+\]
+Moreover,
+\[
+W\ge0\iff 2d_*\le e+f+w
+\iff Z\ge X-w.
+\]
+Therefore
+\[
+F_{01}=\frac{X-w}{Z}\min(U,p_0),\qquad F_{10}=p_0-F_{01}
+\]
+are legitimate allocations. Their masses are \(X-w\) and \(Y-h\); the remaining \(b=1\) masses are exactly \(w,h\). At \(W=0\), the scaling factor is exactly one, so equality is attained directly.
+
+**The six-coordinate continuity argument is valid.** The stable expression
+\[
+\frac Xu=\frac{2(t/u)r}{R+\sqrt{R^2-4tr}}
+\]
+extends continuously to \(u=0\), with all six rare coordinates scaled by \(u\) and \(r\) retained as the free common coordinate. The maximum and minimum defining \(M,m\) remain continuous at their tie.
+
+The delicate inequality is \(Y>h\): convergence of both quantities to \(1/2\) would not suffice. The supplied normalization identity does:
+\[
+\frac{Y-h}{u}
+=\frac{M+m+e+f+w-X}{u}
+\longrightarrow \frac{4l_*}{u}>0.
+\]
+Consequently one fixed neighborhood radius and one upper bound on \(u\) make every required inequality hold uniformly.
+
+For necessity, the primary-source rectangle method generalizes to arbitrary \(q\). If \(\xi\) is the \(01\) rectangle mass and \(x_0,x_1\) its contributions to the two diagonal \(b=0\) cells, independence gives \(X\le\xi\). Product capacities give
+\[
+V:=\xi-x_0-x_1\ge2\sqrt{x_0x_1},\qquad V\le G.
+\]
+Hence
+\[
+W\ge(2M+V)^2-4M\xi
+\ge4(M-x_0)(M-x_1)\ge0.
+\]
+Independent endpoint presampling covers stochastic responses and arbitrary latent alphabets. This establishes the full-null quantifier directly.
+
+**For (ii), the exact gap avoids any restriction on relative rates.** Put \(F(u,s)=C_s-uJ_s\). Near \((0,s_*)\),
+\[
+0<c\le\partial_sF(u,s)\le C.
+\]
+Since \(F(u,s_b(u))=0\), the mean-value theorem yields
+\[
+F(u,s)\asymp g.
+\]
+The exact factorization then gives
+\[
+-W(P_{u,s})
+=\frac{2ku\,F(u,s)}{D+\tfrac12-B_su}
+\asymp u^2g,
+\]
+uniformly, even when \(g\) is arbitrarily smaller than \(u\) or \(\delta=s-s_*\).
+
+The classical comparison point is genuinely attained:
+\[
+Q=P_{u,s_b(u)},\qquad
+D(P_{u,s}\Vert Q)
+=2uD_{\rm Bern}\!\left(\frac{1+s}{2}\middle\Vert
+\frac{1+s_b(u)}2\right)
+\le Cug^2.
+\]
+Pinsker therefore proves the lower sample bound.
+
+For the upper bound, eliminating \(q_{110}\) by normalization is essential. In these coordinates,
+\[
+X_t=(X+r)/D=O(1),\qquad X_r=(X+t)/D=O(u).
+\]
+Thus the six rare-coordinate witness sensitivities are \(O(u)\), and the free common-coordinate sensitivity is \(O(u^2)\). The stated confidence-set errors at \(n\ge A/(ug^2)\) consequently imply
+\[
+\sup_{q\in\mathcal C_n}|W(q)-W(P_{u,s})|
+\le C A^{-1/2}u^2g.
+\]
+A single sufficiently large \(A\), depending on the fixed errors, works throughout the parameter region. Confidence coverage supplies type-I control over the entire iid classical null.
+
+Precisely, one sequence of tests works for every nearby nonclassical point whenever \(nug^2\ge A\). No lower bound on \(u/\delta\) or \(g/\delta\) is needed. At the opposing boundary,
+\[
+F(u,s)=J_s\bigl(u_*(s)-u\bigr),
+\qquad g\asymp u_*(s)-u.
+\]
+The optimized \(\Theta(\delta^{-3})\) conclusion follows from \(u=O(\delta)\), \(g\le\delta\), and the interior choice \(u=\eta\delta\).
+
+**Precise wording correction:** replace the sentence beginning “The same holds” at [line 29](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/local-classical-boundary-and-uniform-samples.txt:29) with:
+
+> There exist constants \(0<c_W<C_W<\infty\), independent of \(u,s\), such that \(c_Wu^2g\le -W(P_{u,s})\le C_Wu^2g\) throughout the stated nonclassical neighborhood.
+
+Independent symbolic checks passed. Supplementary checks covered 512 off-family perturbation corners and both dominant diagonal choices. No builds, publication, file changes, or new worktrees were made.

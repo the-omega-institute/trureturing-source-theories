@@ -1,0 +1,5 @@
+source_id = "uc-separable-source-noise-and-gaussian-testing"
+path = "docs/develop/theory/UC_SEPARABLE_SOURCE_NOISE_AND_GAUSSIAN_TESTING.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

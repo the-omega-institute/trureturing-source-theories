@@ -1,0 +1,41 @@
+Sharp local KL distance to the whole classical UC null
+
+Use the preceding local classical-boundary theorem and its physical P_(u,s). For every nonclassical point with s>s_* approaching s_*=4sqrt(2)−5, put g=s−s_b(u)>0. Let U be the entire classical UC model with two independent sources. Then
+    inf_(Q in U) D(P_(u,s)||Q)
+       = [(55+39sqrt(2))/136 + o(1)] u g².
+The relative o(1) holds along every sequence of such points, including when u or g tends to zero arbitrarily faster than s−s_*. Optimizing the leading divergence over u at s=s_*+delta yields u=(K/3+o(1)) delta and optimal divergence
+    [(55+39sqrt(2))/136] (4K/27) delta³ + o(delta³),
+where K=(24+17sqrt(2))/16. These are claims about the exact observed KL distance, without identifying the finite-level minimax testing constant.
+
+1. Gradients of the two local witness branches.
+
+Let a=(1+s_*)/4=sqrt(2)−1 and b=(1−s_*)/4=3/2−sqrt(2). Use as free coordinates the six rare probabilities (000,001,010,011,100,101) and the common probability r=p_111, eliminating p_110 by normalization. The rare masses divided by u tend to
+    rho=(a,b,2a,2b,b,a).
+As in the local classification, set M=max(p_000,p_101), G=p_001+p_100+p_011 and X=(R−sqrt(R²−4tr))/2. Define W_0,W_1 by substituting p_000 and p_101 respectively for M in W=(2M+G)²−4MX. In the proportionate neighborhood of the physical point the derivative with respect to M is strictly positive, since (8M+4G−4X)/u tends to 16b>0 at that point. Taking the neighborhood sufficiently small gives W=max(W_0,W_1) there. At the symmetric physical point the branch values coincide exactly. Their negative has leading coefficient A=2sqrt(2):
+    −W(P)/(u² g) → A.
+Indeed the exact factorization includes the limiting factor 2k/u=2a, the denominator tends to one, and (C_s−J_s u)/g→C'_* =2+sqrt(2), by the mean-value theorem at the exact boundary. The small parameter in this division is the exact positive gap g, so no additive O(delta²) is used for the gap.
+
+For branch 0, the rare gradient divided by u tends to
+    L=(16b, 4a+8b, −4a, 4a+8b, 4a+8b, 0).
+Branch 1 swaps the first and last entries. This follows by differentiating the two squared expressions and using X/u→2a, X_t→1, G/u→4b and M/u→a. The derivative in r is O(u²) on the proportional neighborhood. For either branch
+    V=Σ_i rho_i L_i² = 1248sqrt(2)−1760 >0.
+
+2. An actual nearby classical point gives the upper bound.
+
+Prescribe the rare coordinate increments d_i=(1+eta) (A/V) u g rho_i L_i for one branch, with eta>0 fixed for the moment, and fix r. Adjust p_110 by the opposite of the sum of the increments. Since g→0, both tables remain strictly positive and the point lies in the uniform neighborhood from the local classification. Along its joining segment to P, the normalized rare gradient tends to L. Thus the selected witness branch is positive for sufficiently small s−s_*: its increment divided by u²g tends to (1+eta)A while its initial value tends to −A. The explicit independent-source simulation in the local theorem makes this point genuinely classical. The Taylor expansion
+    D(P||P+d) = (1/2) Σ_i d_i²/p_i (1+o(1))
+is valid uniformly because max_i |d_i|/p_i→0, and because the linear terms cancel exactly by normalization. The common contribution is O(u²g²). The resulting limsup after division by u g² is at most (1+eta)² A²/(2V). Send eta down to zero.
+
+3. Localization and lower bound for the full null.
+
+It suffices to consider classical Q with D(P||Q)≤C u g² for a fixed C>A²/(2V); the upper bound constructs eligible competitors, and the others already exceed the desired leading lower bound. Write d=Q−P and f(x)=x−1−log x. The exact identity D(P||Q)=Σ p_i f(q_i/p_i), with each term nonnegative, gives f(q_i/p_i)=O(g²) for every rare cell and O(u g²) for both common cells. Since f has its unique zero at 1 and f'' there is one, this forces d_i=O(u g) for rare cells and O(sqrt(u)g) for both common cells. Therefore every such Q lies in the small proportional neighborhood. The branch whose value at Q is nonnegative has witness increment
+    u Σ_i L_i d_i + o(u²g)
+where the sum runs over rare coordinates and uses that branch's L. This follows by integrating the coordinate derivatives along the segment: rare gradients divided by u converge uniformly to L, and the common derivative contributes O(u^(5/2)g). As both branches are −[A+o(1)]u²g at P, that sum satisfies Σ_i L_i d_i ≥[A+o(1)]u g. By Cauchy–Schwarz,
+    (Σ_i L_i d_i)² ≤ (Σ_i rho_i L_i²)(Σ_i d_i²/rho_i).
+The same KL expansion now holds for these localized competitors and lower bounds the divergence by (1+o(1))/(2u) times the second rare sum. This proves the matching lower bound A²/(2V)=(55+39sqrt(2))/136. Localization was applied to every possible classical competitor, without constraining its hidden alphabets or response rules.
+
+4. Optimizing the design.
+
+All nonclassical u satisfy u≤(K+o(1))delta. Uniformly for such u,
+    g/delta=1−u/(K delta)+O(delta),
+from the analytic fixed-u boundary. The continuous leading coefficient proportional to (u/delta)[1−u/(K delta)]² has its unique maximum at u/delta=K/3 on [0,K]. Its value there is 4K/27. The distance formula is uniform along sequences, including sequences with proportions tending to 0 or K, by the proof above with the exact g. This proves the stated optimal value and weight scale for KL separation.

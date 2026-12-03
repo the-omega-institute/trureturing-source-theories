@@ -1,0 +1,16 @@
+**Theorem 2.1 (Direct rectangle necessity).** Every $q\in\mathcal U$ has real $D$ and $W(q)\ge0$, including arbitrary latent alphabets and stochastic responses.
+
+Proof. Presample the endpoint response pairs $(A_0,A_1)$ and $(C_0,C_1)$ with independent local random seeds. Their laws remain independent, while Bob can retain any stochastic response. Let $\xi,\zeta$ be the masses of rectangles $(A_1,C_1)=01,10$. The same-bit rectangles have masses at least $t,r$. Independence of the setting-one bits gives $\xi\zeta\ge tr$, and normalization gives $\xi+\zeta\le R$. Hence $\xi(R-\xi)\ge tr$, which proves that $D$ is real and $X\le\xi$.
+
+Let $e_0,e_1$ be the contributions of rectangle 01 to $q_{000},q_{101}$. The product capacities and the two-term Cauchy–Schwarz inequality give $\sqrt{e_0}+\sqrt{e_1}\le\sqrt{\xi}$. The remainder $V_0=\xi-e_0-e_1$ therefore satisfies $V_0\ge2\sqrt{e_0e_1}$. Its only possible observed cells are $001,100,011$, so $G\ge V_0$. Also $M\ge e_0,e_1$. Consequently
+
+$$
+\begin{aligned}
+W&\ge(2M+V_0)^2-4M\xi\\
+&=4M^2-4M(e_0+e_1)+V_0^2\\
+&\ge4(M-e_0)(M-e_1)\ge0.
+\end{aligned}
+$$
+
+This proves necessity directly from source independence. The explicit argument is retained in [full-transfer-audit/review.txt](uc-separable-source-noise-evidence/full-transfer-audit/review.txt). That audit identifies an overlapping-partial-sum counting slip in Appendix B, Eqs. (55)–(57), of the external source (for example $s_{33}$ is counted twice). The proof here uses actual disjoint rectangle remainders and does not import that inference.
+

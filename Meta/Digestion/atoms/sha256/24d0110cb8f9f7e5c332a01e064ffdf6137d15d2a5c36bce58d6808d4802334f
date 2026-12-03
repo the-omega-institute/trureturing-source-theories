@@ -1,0 +1,4 @@
+## 4. The complete local observed simplex
+
+Write $I_{\rm rare}=(000,001,010,011,100,101)$. Both common probabilities $110,111$ tend to $1/2$ as $u\downarrow0$. A neighborhood below permits all eight observed probabilities to vary under positivity and normalization; there is no restriction to the two-parameter physical family.
+

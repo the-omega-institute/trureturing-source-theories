@@ -1,0 +1,27 @@
+**Overall: APPROVE** [critical-window-gaussian-testing.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/critical-window-gaussian-testing.txt). I found no substantive repair needed.
+
+The conclusions hold in the **original independent classical three-result source / depolarized Bell model**, with the eight observed cells and the entire iid classical independent-source UC null. They do not establish corresponding results for the new unflagged \(2\times2\) family.
+
+| Claim | Verdict | Audit finding |
+|---|---|---|
+| **§1: Exact null tangent** | **APPROVE** | The exact-gap factorization gives \(-W_j(p)/(u^2g)\to A\), including \(g\ll\delta\). Integrated derivatives give the stated expansion uniformly on bounded \(h\). The complete local classicality criterion supplies both required directions: bounded classical parameters approach the half-space union, and every strict-null parameter is eventually genuinely classical. |
+| **§2: Uniform triangular-array multinomial TV approximation** | **APPROVE** | Since \(nu\sim\kappa/g^2\to\infty\), every cell’s expected count diverges uniformly on compact local shifts. Stirling expansion, shrinking jitter rectangles and uniform tail bounds establish TV convergence. The common-pair quadratic contribution is \(4x_7^2\), giving variance \(1/4\). No extra relative-rate assumption on \(u\) and \(g\) is needed. |
+| **§3: Weak-star upper power transfer** | **APPROVE** | Rounding transfers count tests to Gaussian tests. Separability of the reference \(L^1\) gives a weak-star convergent subsequence; shifted Gaussian densities belong to that \(L^1\). Strict-null attainability transfers size, and continuity in the mean includes the boundary. |
+| **§3: Global far-null size control** | **APPROVE** | The cutoff genuinely controls the entire null. For a rare coordinate, the displayed Chebyshev bound implies a uniform bound \(C/T^2+Cg/T\) outside \(|h_i|>T>2R\); the common coordinate gives \(C/T^2\). Jitter contributes a uniformly vanishing displacement. Thus distant distributions cannot defeat the construction. |
+| **§3: Attainable lower power transfer** | **APPROVE** | The \(\epsilon\) size slack absorbs uniform compact-local approximation errors. Together with the far-null bound, this gives actual global level at most \(\alpha\) eventually. Truncation loses arbitrarily little alternative power, proving attainment of the Gaussian supremum asymptotically. |
+| **§4: Two-dimensional nuisance reduction** | **APPROVE** | The two gradients have rank two. Gaussian regression leaves an independent five-dimensional residual whose mean is unrestricted for each projected mean. Restricting that residual mean to zero and averaging proves the converse reduction. This does not assume finite-model sufficiency. |
+| **§4: Feasible bivariate lower bound** | **APPROVE** | Under every null, at least one coordinate has mean at least \(d\), so the intersection rejection rule has size at most \(\alpha\). Its alternative power is exactly the stated bivariate CDF. Equality with the optimal power is correctly left unresolved. |
+| **§4: Strict scalar upper bound** | **APPROVE** | Against \((d,rd)\), Neyman–Pearson gives \(\Phi(\Phi^{-1}(\alpha)+d)\). Its unique maximizing test rejects using the first coordinate alone and has size \(\Phi(\Phi^{-1}(\alpha)+d)>\alpha\) at \((0,d)\). Existence of a Gaussian optimizer makes the inequality for the union strictly smaller. |
+| **§4: Optimal physical design** | **APPROVE** | The effective parameter is \(\kappa=c\eta(1-\eta/K)^2\), maximized at \(\eta=K/3\), with maximum \(4cK/27\). Monotonicity of Gaussian power in \(d\) suffices to establish this design as optimal. Endpoint designs have limiting power \(\alpha\) by the actual classical-boundary KL comparison and Pinsker. Subsequence compactness handles varying weights. |
+
+I independently checked
+\[
+V=1248\sqrt2-1760,\qquad
+\operatorname{Cov}(L_0Z,L_1Z)=\frac{V-a(16b)^2}{\kappa},
+\qquad K=\frac{24+17\sqrt2}{16}.
+\]
+In particular, \(r\approx0.841982853\), so the reduced covariance is nonsingular.
+
+One scope qualification: the design argument proves that \(u\sim K\delta/3\) **is a maximizer**. It does not prove uniqueness among all designs maximizing operational power, because only nondecreasing Gaussian power is established. The manuscript’s stated conclusion does not require that stronger claim.
+
+No builds, publication, or file changes were performed.

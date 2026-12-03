@@ -1,0 +1,34 @@
+**Theorem 5.2 (Uniform full-null sample order).** Fix $\varepsilon_I,\varepsilon_{II}\in(0,1)$ with $\varepsilon_I+\varepsilon_{II}<1$. The number of iid observed triples needed to test each nearby nonclassical $P_{u,s}$ against all of $\mathcal U$ is $\Theta(1/(ug^2))$, with constants uniform over the stated points. Optimizing the physical weight at $s=s_*+\delta$ gives sample order $\Theta(\delta^{-3})$. No positive lower bounds on $u/\delta$ or $g/\delta$ are required for the first statement.
+
+Proof of the lower bound. The boundary point $P_{u,s_b(u)}$ is genuinely classical by Theorem 3.1, and Proposition 5.1 bounds its comparison divergence by $Cug^2$. KL additivity and Pinsker bound the difference between rejection probabilities under $n$ samples by $\sqrt{nCug^2/2}$. The required difference is at least $1-\varepsilon_I-\varepsilon_{II}$, so $n\ge c/(ug^2)$ for any possibly randomized observational test.
+
+Proof of an actual uniform test. Choose $\lambda_e^2\ge8/\min(\varepsilon_I,\varepsilon_{II})$. For the empirical eight-cell frequencies $\widehat p$ use the compact confidence set
+
+$$
+\mathcal C_n=\left\{q\in\Delta_7:
+|\widehat p_i-q_i|\le\lambda_e\sqrt{q_i/n}\ \text{for all eight cells}\right\}.
+$$
+
+For every distribution $p$, including zero cells, binomial variance and a union bound give $\Pr_p(p\notin\mathcal C_n)\le8/\lambda_e^2$. On coverage, every candidate obeys
+
+$$
+|q_i-p_i|\le2\lambda_e\sqrt{p_i/n}+\lambda_e^2/n.
+$$
+
+Indeed $d_i=|q_i-p_i|$ is at most $(\lambda_e/\sqrt n)(\sqrt{q_i}+\sqrt{p_i})$; division by this sum first bounds the difference of the square roots, and substitution gives the inequality. Reject only when $\mathcal C_n$ is nonempty and every candidate has real discriminant and strictly negative $W$. Theorem 2.1 and coverage prove type-I error at most $\varepsilon_I$ uniformly on the entire classical null.
+
+For power, use the six rare coordinates and $r=q_{111}$, eliminating $q_{110}$ by normalization. Differentiating $X(R-X)=tr$ gives
+
+$$
+X_t=(X+r)/D=O(1),\qquad X_r=(X+t)/D=O(u).
+$$
+
+Thus the rare-coordinate witness sensitivities are $O(u)$, and the free common-coordinate sensitivity is $O(u^2)$, uniformly in the neighborhood of Theorem 4.1. The tied maximum is Lipschitz. At $n\ge H_e/(ug^2)$ the rare errors on coverage are $O(ug/\sqrt{H_e}+ug^2/H_e)$ and the common error is $O(\sqrt u\,g/\sqrt{H_e}+ug^2/H_e)$. They stay in that neighborhood and give
+
+$$
+\sup_{q\in\mathcal C_n}|W(q)-W(P_{u,s})|
+\le C H_e^{-1/2}u^2g.
+$$
+
+One sufficiently large constant $H_e$, independent of $u,s$, makes this smaller than the exact witness gap. The type-II bound follows from coverage. Finally $u\le C\delta$, $g\le\delta$ imply the optimized lower order, and $u=\eta\delta$, $0<\eta<K_b$, has $g=(1-\eta/K_b)\delta+O(\delta^2)$ and attains the upper order. Uniform cubic power over every nonclassical weight is not asserted: either vanishing weight or approach to the opposing boundary can increase the cost.
+

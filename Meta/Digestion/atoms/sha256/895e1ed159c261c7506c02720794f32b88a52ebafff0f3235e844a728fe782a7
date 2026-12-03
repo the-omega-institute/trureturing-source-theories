@@ -1,0 +1,22 @@
+**Theorem 9.1 (Both elementary lower bounds and the scalar upper bound are strict).** For $0<\alpha<1$, $d>0$, $0<r_G<1$, put $z_\alpha=\Phi^{-1}(\alpha)$. Then
+
+$$
+\max\{\alpha,\Phi_2(z_\alpha+d,z_\alpha+d;r_G)\}
+<\beta_G(\alpha,d;r_G)
+<\Phi(z_\alpha+d)<1.
+$$
+
+Proof of the rectangular lower bound and its strict improvement. The rule $R_0=\{Y_0<c,Y_1<c\}$, $c=d+z_\alpha$, has size at most $\alpha$ on either half-plane and the displayed bivariate power. Choose a bounded open rectangle $B$, symmetric under exchange, near $(c+\eta,c+\eta)$, disjoint from $R_0$, where both linear forms $\ell_i=y_{1-i}-r_Gy_i$ exceed $c(1-r_G)+3\tau$ for some $\tau>0$. For branch $i$, choose a small comparison rectangle $S_i$ near the corner with $y_i<c,y_{1-i}>c$ and $\ell_i<c(1-r_G)+\tau$. Since $R_0,S_i$ are disjoint within $\{Y_i<c\}$, its null size slack is at least $\Pr_\mu(S_i)>0$.
+
+The ratio $\Pr_\mu(B)/(\alpha-\Pr_\mu(R_0))$ is uniformly bounded on both null half-planes. On branch zero, if $\mu_0\ge d+1$ the first marginal gives fixed positive slack. For $\mu_0\in[d,d+1]$, $\mu_1\to+\infty$ makes $\Pr(R_0)\to0$ uniformly. As $\mu_1\to-\infty$, the Gaussian density tilt on the two bounded rectangles is
+
+$$
+\exp\left(\frac{\mu_0(y_0-r_Gy_1)+\mu_1(y_1-r_Gy_0)}{1-r_G^2}\right);
+$$
+
+comparison with $S_0$ bounds the ratio by a constant times $\exp(2\tau\mu_1/(1-r_G^2))\to0$. On the remaining compact set slack has a positive minimum. Swap coordinates for the other branch. Hence $1_{R_0}+\epsilon1_B$ is feasible for some $0<\epsilon\le1$ and has strictly larger centered power.
+
+Proof of strict separation from randomization. The centered Gaussian density is outside the closed convex hull in $L^1$ of null Gaussian densities. Otherwise mixing laws $\pi_n$ supported on the closed $\Theta_d$ would have $G_0*\pi_n\to G_0$ in $L^1$. Nonvanishing Gaussian characteristic functions then imply $\widehat\pi_n\to1$, so Lévy's continuity theorem gives $\pi_n\Rightarrow\delta_0$, impossible because the closed support set excludes zero. Hahn–Banach separation gives a bounded score whose alternative expectation strictly exceeds its worst-null expectation. Affinely normalize into $[0,1]$. Its worst size is in $(0,1)$ by full support and strict separation. Mixing with zero or one to reach any prescribed $\alpha$ retains positive score weight and strictly beats constant randomization.
+
+Proof of the strict upper bound. Against the single null $(d,r_Gd)$, Neyman–Pearson gives upper power $\Phi(z_\alpha+d)$ and a unique maximizing rule $1_{\{Y_0<c\}}$. That rule has size $\Phi(z_\alpha+d)>\alpha$ at the other null $(0,d)$, so it is infeasible. The Gaussian feasible test set is weak-star compact and its power functional continuous, giving attainment and therefore a strict gap. These arguments separate actual testing values without replacing the finite classical UC set by its convex hull.
+

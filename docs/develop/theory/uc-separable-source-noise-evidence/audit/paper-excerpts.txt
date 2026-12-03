@@ -1,0 +1,87 @@
+Primary source: https://arxiv.org/html/2612.00261v1
+Fetched 2026-12-03 for this audit.
+Original full HTML SHA256: 1d66da9374509155dac5eb32cdad43a09849e08faf4c393246be8b6638796b39
+The following excerpts preserve the extracted primary text and TeX math.
+
+In a classical causal model, two independent sources
+S_{1}
+and
+S_{2}
+produce the ontological variables
+\alpha
+and
+\beta
+, respectively, according to the distributions
+p(\alpha)
+and
+p(\beta)
+. The observed statistics
+p(a,b,c)
+can be written as,
+\displaystyle p(a,b,c)=\sum_{\alpha,\ \beta}p(\alpha)p(\beta)\,p(a,b,c|\alpha,\beta)
+(1)
+Using Bayes’ rule, we obtain
+\displaystyle p(a,b,c)=\sum_{\alpha,\ \beta}p(\alpha)p(\beta)\,p(a|b,c,\alpha,\beta)\ p(c|b,\alpha,\beta)p(b|\alpha,\beta)
+(2)
+The notion of local causality
+[
+2
+]
+states that one party’s outcome depends only on their local measurement choice and the shared random variables. Therefore, in no-input UC scenario, Alice and Charlie’s outcomes depend only on shared variables and the message from Bob. Mathematically,
+\displaystyle p(a|b,c,\alpha,\beta)=p(a|b,\alpha),\quad p(c|b,\alpha,\beta)=p(c\mid b,\beta).
+(3)
+Substituting these relations into Eq. (
+2
+) yields,
+p(a,b,c)=\sum_{\alpha,\ \beta}p(\alpha)p(\beta)p(a|b,\alpha)\,p(b|\alpha,\beta)\,p(c|b,\beta)
+(4)
+This establishes the classical causal framework of the correlations. Any distribution that is incompatible with this structure is considered nonclassical, which we refer to as UC nonclassical.
+
+
+Theorem 1
+.
+Consider the following functional (up to relabeling symmetries):
+\mathcal{W}=2M\Bigl(R+D-2p(a_{-},b_{-},c_{+})-2m\Bigr)+G^{2},
+(7)
+where
+a_{\pm}
+is shorthand notation for
+a=\pm 1
+(and similarly
+b_{\pm}
+and
+c_{\pm}
+), and
+\displaystyle R
+\displaystyle:=1-p(a_{+},b_{-},c_{+})-p(a_{-},b_{-},c_{-}),
+\displaystyle D
+\displaystyle:=\sqrt{R^{2}-4p(a_{+},b_{-},c_{+})\,p(a_{-},b_{-},c_{-})},
+\displaystyle M
+\displaystyle:=\max\bigl(p(a_{+},b_{+},c_{+}),\,p(a_{-},b_{+},c_{-})\bigr),
+\displaystyle m
+\displaystyle:=\min\bigl(p(a_{+},b_{+},c_{+}),\,p(a_{-},b_{+},c_{-})\bigr),
+\displaystyle G
+\displaystyle:=p(a_{+},b_{+},c_{-})+p(a_{-},b_{+},c_{+})+p(a_{+},b_{-},c_{-}).
+For every behavior
+\{p(a,b,c)\}
+that admits the UC causal model in Eq. (
+6
+),
+\mathcal{W}
+is real and satisfies
+\mathcal{W}\geq 0
+.
+
+
+IX
+Summary and Discussions
+In sum, we provide a non-trivial characterization of classical correlation set in minimal no-input casual network referred to as the UC scenario. For emperically testing the non-classicality, we introduce a novel causal witness whose classical lower bound is derived by using a fully analytical approach. The witness separates classical from non-classical correlations for a family of quantum distributions. We analyze its noise threshold and show that it is within the achievable limit of existing experimental technology. This then demonstrates the noise robust non-classicality in minimal no-input network without allowing any intervention, a feature which has not been hitherto demonstrated. Finally, we introduce a broader framework of characterizing non-classicality through the supply-demand theorem for bipartite graphs that enables to establish the necessary and sufficient conditions for UC-classicality.
+There are several open problems following our work. The nonclassicality demonstrated here by considering Bob’s measurement to be entangled basis. A recent work
+[
+25
+]
+showed that separable measurement is sufficient to demonstrate the full-network-nonlocality in a standard bilocal scenario. It is thus an interesting open question whether Bob’s separable measurement can reveal nonclassicality in the no-input UC scenario. We further note that in a no-input triangle network, the classical set of correlations is not fully characterized. We conjecture that the broader framework of supply-demand theorem developed here can be a useful tool for a complete characterization of classicality. Also, in minimal triangle network, only a logical proof of nonclassicality is proved
+[
+8
+]
+, and no noise robust witness is derived. Our analytical derivation of the noise-robust witness can provide a strong motivation for deriving such a witness in no-input network scenarios.

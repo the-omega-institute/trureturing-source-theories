@@ -1,0 +1,32 @@
+**APPROVE** both [gaussian-least-favorable-pair.txt](../gaussian-least-favorable-pair.txt) and the needed claims in [strict-gaussian-power-bounds.txt](../strict-gaussian-power-bounds.txt), under their stated nondegenerate hypotheses. I found no substantive gap or counterexample.
+
+- **Sion and vague compactness:** Separate continuity holds in the specified topologies, with the test space compact. The dual objective bounds \(\alpha\lambda(\Theta_d)\). Under bounded-mass vague convergence, the Gaussian kernel belongs to \(C_0(\Theta_d)\), so the mixture densities converge pointwise; the positive parts are dominated by \(p_0\). Escaping mass causes no problem because total mass is lower semicontinuous in the required direction.
+
+- **Analyticity, ties and convexity:** Gaussian damping gives the claimed locally uniform holomorphic extension, even for an unbounded mixing support. An identically-one likelihood integral would force \(\lambda=\delta_0\), which is excluded. Thus ties are Lebesgue-null and the optimum is uniquely deterministic. The rejection set is open and convex; Prékopa applies to \(1_C(y)p_\mu(y)\), giving positive, log-concave power.
+
+- **Facets and vertical invariance:** Radial interpolation from \(0\), using \(F(0)>\alpha\), excludes active means with \(\max\mu_i>d\). Two active points on one facet would force constant power on its entire line by log-concavity and analyticity. The remote-point argument is valid: convex combinations of an interior ball with points escaping vertically retain a positive radius, establishing actual membership of every vertical translate. This contradicts feasibility at \((0,d)\). The corner-only dual measure is also correctly excluded.
+
+- **Range and calibration:** All four exclusions establishing \(-d<v<rd\) work. For fixed \(v\), \(F(d,v)\) increases continuously and strictly from \(0\) to \(1\) as \(K\) increases, so its size calibration is unique. Nuisance stationarity must hold **with the rejection set fixed**, as the note intends. Log-concavity then gives the global line bounds, and radial interpolation establishes feasibility on both full half-planes. Neyman–Pearson optimality and the strictly monotone asymptotic boundary slope establish unique \(v\).
+
+- **Strict power bounds:** The separation argument is sound: characteristic functions and Lévy’s theorem prohibit approximation of the centered density by null mixtures. The rectangle improvement also controls both noncompact nuisance tails; choose additionally \(\epsilon\le1\) to keep the test in \([0,1]\).
+
+- **Strict monotonicity:** Gaussian contraction and added noise produce a feasible test at \(d_2\) attaining the \(d_1\) value. Its conditional rejection probability is everywhere strictly between zero and one, contradicting deterministic optimality if the two values were equal.
+
+Two scope/wording clarifications should remain explicit:
+
+1. At \(v=rd\), the quantity exceeding \(\alpha\) is the **marginal/tail size**
+   \[
+   \Phi(\log K/a-d)>F(d,rd)=\alpha.
+   \]
+2. Necessity of \(u/\delta\to K_{\rm boundary}/3\) uses the referenced regime \(n\delta^3\to c\in(0,\infty)\). It does not extend to degenerate sample regimes.
+
+The original Gaussian limit is preserved: alternative \(N(0,\Sigma)\), the **union** null \(\{\mu_0\ge d\}\cup\{\mu_1\ge d\}\), and
+\[
+V=1248\sqrt2-1760,\qquad
+r=1-\frac{(\sqrt2-1)[16(3/2-\sqrt2)]^2}{V}
+ \approx0.841982853,\qquad
+d=2\sqrt2\sqrt{\kappa/V}.
+\]
+I independently checked the covariance from the actual six rare-cell gradients.
+
+No files changed, builds run, or publication performed.

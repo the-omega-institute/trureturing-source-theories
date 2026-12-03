@@ -1,0 +1,26 @@
+Exact classicality for all weights in the depolarized separable UC family
+
+In the physical family of proof.txt, the classical set on the entire parameter range 0<u<1/2, 0≤s≤7/10 is exactly W≥0. The observed witness is therefore complete on this whole two-parameter family. The optimized source-noise threshold and original fixed-weight threshold both retain their sharp attainments. This extends the first proof's small-weight slice using an independent-source model on the complementary weights.
+
+1. Extend the independent-rectangle construction to u≤1/5.
+
+Keep 1/2≤s≤7/10 and use X,Y,k,l,d from Step 4 of proof.txt. The only numerical bounds there to extend are Q(k)<0 and Y/4>k. For 0<u≤1/5,
+    1−3k−3d=−1/2+3u(3−s)/4≤−1/8,
+and
+    Y−4k>R−2k−4k=1/2−u(1+2s)≥1/50.
+All other bounds follow from Q(2k)>0, Q(d)>0 and k≥2l as before. Thus every W≥0 point with u≤1/5 has exactly the same two independent pre-sampled tables and capacity-allocation Bob response as in that step. This includes all cases on the witness zero curve in that range.
+
+2. An explicit Charlie-ignoring-Bob submodel covers the other weights.
+
+For any normalized binary UC behavior with 0<p_C(0)<1, put q_c(b,a)=p(a,b,c)/p_C(c). If
+    q_0(b,a)+q_1(b,1−a)≤1 for every b,a,
+then there is a single classical independent-source model with Charlie returning his source label c for either choice of b. To see it, take two potential pairs (b_0,a_0),(b_1,a_1) with these two marginals and forbid the four matchings where b_0=b_1 and a_0≠a_1. The allowed graph is the complete four-by-four bipartite graph minus a disjoint matching. The four displayed inequalities are exactly the singleton capacity inequalities for a coupling. All row sets of two or more have every column as a neighbor, so their supply inequalities are automatic. The finite transport theorem (or the augmenting-path argument in the antecedent #1303 comment) gives a full coupling. Alice's source samples that pair of potential pairs, independently of Charlie's source label c with observed law p_C. Bob outputs b_c. Alice's output table is well defined: if both potentials use the same b their A outputs agree, while if they use different b each prescribes its own A output. Then the aggregate observed p is reproduced.
+
+For the physical family p_C(0)=(1+su)/2. At b=0 the largest of the two capacity left sides is
+    k/[p_C(0)(1−p_C(0))]= u(1+s)/(1−s²u²),
+which is at most one, because u≤1/2 and s≤7/10 give u(1+s)+s²u²≤389/400<1. At b=1 the two left sides respectively are
+    u(1+s)/(1+su)+(1−2u)/(1−su),
+    (1−2u)/(1+su)+u(1−s)/(1−su).
+After multiplying by the strictly positive 1−s²u² and subtracting its right-hand side, the first becomes u(2s−1−3su), and the second becomes u(−1−2s+3su)<0. Thus the coupling works whenever u≥(2s−1)/(3s) for 1/2≤s≤7/10. This threshold is at most 4/21<1/5, so the rectangle regime and the coupling regime overlap. The latter is a single explicit product-source law, including arbitrary large physical weights up to the endpoint of the range. For s≤1/2, the joint-measurement construction in proof.txt already covers every u.
+
+Therefore every W≥0 point is classically attainable on the full two-parameter family, while every W<0 point is excluded by the same verified nonlinear witness. In the upper-weight region the construction itself also forces W≥0 by the original theorem. For s≤4sqrt(2)−5 every weight is classical. For s>4sqrt(2)−5 the exact negative-witness interval from proof.txt gives all nonclassical weights, and the classical model at equality gives both sharp opposing cases. The argument uses no convexification of the UC set and no modification to the physical source or Bob measurements.

@@ -1,0 +1,10 @@
+## 10. The unique deterministic optimum and its two active means
+
+For this section write $r=r_G$ and keep $d>0$, $\alpha\in(0,1)$ fixed. For a candidate nuisance coordinate $\nu$ and threshold $H>0$ define
+
+$$
+a=\frac{d-r\nu}{1-r^2},\qquad b=\frac{\nu-rd}{1-r^2},\qquad
+C_{\nu,H}=\{y:e^{ay_0+by_1}+e^{by_0+ay_1}<H\},
+\quad F_{\nu,H}(m)=\Pr_{N(m,\Sigma)}(C_{\nu,H}).
+$$
+
