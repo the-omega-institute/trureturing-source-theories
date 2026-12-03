@@ -1,0 +1,24 @@
+**Gaussian quadrant integrals.** These probabilities are genuine bivariate Gaussian half-plane intersections. To evaluate them, put
+
+$$
+\begin{aligned}
+D&=W_{i2}-W_{i1},&\mu_i&=D_{i2}-D_{i1},\\
+v_D&=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}>0,&
+s_0^2&=\det\Sigma/v_D>0,\\
+b_i(t)&=D_{i1}+\frac{\Sigma_{12}-\Sigma_{11}}{v_D}(t-\mu_i),&
+f_i(t)&=\frac{e^{-(t-\mu_i)^2/(2v_D)}}{\sqrt{2\pi v_D}},\\
+t_i^+&=p+A+\eta+h_{i2}-h_{i1},&
+t_i^-&=-q-A-\eta+h_{i2}-h_{i1}.
+\end{aligned}
+$$
+
+The conditional law of $W_{i1}$ given $D=t$ is $N(b_i(t),s_0^2)$, and $W_{i2}=W_{i1}+t$. Hence, with $\Phi$ the standard normal CDF,
+
+$$
+\boxed{\Gamma_i(x_1,x_2)=
+\int_{t_i^+}^{\infty}\Phi\!\left(\frac{x_1-b_i(t)}{s_0}\right)f_i(t)\,dt
++\int_{-\infty}^{t_i^-}\Phi\!\left(\frac{x_2-t-b_i(t)}{s_0}\right)f_i(t)\,dt.}
+$$
+
+Conditioning proves the formula without independence assumptions. Tonelli applies to the nonnegative integrands. Differentiation in either threshold is justified by the bound $1/(s_0\sqrt{2\pi})$ times the integrable density $f_i$; both partial derivatives are strictly positive at every finite threshold pair. Each sector tail has positive probability.
+

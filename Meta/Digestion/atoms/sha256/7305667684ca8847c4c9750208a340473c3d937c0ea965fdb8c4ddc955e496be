@@ -1,0 +1,58 @@
+**Exact sector mass obstruction and the unresolved middle strip.** Put $s_D=\sqrt{v_D}$ and $\nu_i=\mu_i-h_{i2}+h_{i1}$, so $J_i\sim N(\nu_i,v_D)$. The exact limiting sector and omitted masses are
+
+$$
+\begin{aligned}
+p_i^E
+&=\Phi\!\left(\frac{-q-A-\eta-\nu_i}{s_D}\right)
++1-\Phi\!\left(\frac{p+A+\eta-\nu_i}{s_D}\right),\\
+\kappa_i:=1-p_i^E
+&=\Phi\!\left(\frac{p+A+\eta-\nu_i}{s_D}\right)
+-\Phi\!\left(\frac{-q-A-\eta-\nu_i}{s_D}\right)>0.
+\end{aligned}
+$$
+
+In particular $0<p_i^E<1$ under both nulls and
+
+$$
+\lim_{x\to\infty}\Gamma(x+c_1,x+c_2)=p_*^E<1,
+\qquad 1-p_*^E=\min_i\kappa_i>0.
+$$
+
+There is also an exact finite-copy algebraic distinction. With $p_{i,m}^E=\operatorname{Tr}(\rho_{i,m}^{\otimes m}E_m)$, define the sector loss $\ell_{i,m}^E(T)$ as above. For every effect,
+
+$$
+\operatorname{Tr}(\rho_{i,m}^{\otimes m}(I-T))
+=\ell_{i,m}^E(T)+\operatorname{Tr}(\rho_{i,m}^{\otimes m}(I-E_m)(I-T)).
+$$
+
+One may replace $T$ by $E_mTE_m$ without changing sector losses or increasing either cost. For this supported effect the identity becomes exactly
+
+$$
+\operatorname{Tr}(\rho_{i,m}^{\otimes m}(I-T))
+=\ell_{i,m}^E(T)+1-p_{i,m}^E.
+$$
+
+Consequently, if $\Pi_m^{\mathrm{full}}$ denotes the risk with the full rejection loss and the same two budgets,
+
+$$
+\Pi_m^E\le\Pi_m^{\mathrm{full}}\le\Pi_m^E+\max_i(1-p_{i,m}^E).
+$$
+
+Rejecting the omitted blocks in the theorem's common construction gives the sharper explicit upper bound, at each fixed threshold pair in the window,
+
+$$
+\limsup_m\Pi_m^{\mathrm{full}}(x_1,x_2)
+\le\max_i\{\Gamma_i(x_1,x_2)+\kappa_i\}.
+$$
+
+Neither the exact additive row masses nor their maximum can be discarded or replaced by normalization of $\Gamma$. This is the algebraic obstruction to identifying the sector law with the full-loss law.
+
+The missing spectral step is substantive as well. At equal budgets the two endpoint domination ratios are exactly
+
+$$
+\frac{\|X_2(B)\|}{a_{i1}}=e^{n(H_{i1,m}-J_m)},\qquad
+\frac{\|X_1(B)\|}{a_{i2}}=e^{n(H_{i2,m}+J_m)}.
+$$
+
+Choose $0<\delta<\frac14\min_{i,j}h_{ij}$. The limiting middle event $|J_i|<\delta$ has strictly positive probability under each actual null. On its typical finite-copy blocks both exponents are bounded below by a positive constant, since $H_{ij,m}\to h_{ij}$. Both ratios therefore grow exponentially, so neither endpoint domination argument applies. More generally the weighted exponents are $H_{i1,m}-J_m-r$ and $H_{i2,m}+J_m+r$, and the same failure occurs around $J_i+r=0$ for each fixed relative offset $r$. This establishes failure of the endpoint proof on positive null mass, not impossibility of a full spectral law. Evaluating the sum of the two displaced spin thermal matrices through that strip remains unresolved; the common reversible channel retains exactly those matrices.
+
