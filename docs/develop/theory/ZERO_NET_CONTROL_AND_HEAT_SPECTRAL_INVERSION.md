@@ -2532,3 +2532,46 @@ has only $O(\epsilon^2)$ error. Those rows span at most two dimensions. The rank
 For one unknown loading the separation parameter in Theorem 35.1 is precisely the third singular value. Consequently the optimal order of its squared value for three deterministic resets with budget $T/8$ is $T^5e^{-2A/T}$. The small-noise exponent is for a fixed design with unknown rank-constrained drift. Optimizing causal policies under unknown loadings remains a distinct problem.
 
 ## 追加锚（本行以下为增补区）
+
+## 36. Optimal short-time constants at fixed loading rank
+
+Keep the fixed graph and separate deterministic zero-net budgets $T/8$ of §35. Set $\epsilon=T/A$ and $S_T=C\sqrt{T/A}e^{-A/T}$.
+
+**Theorem 36.1 (All fixed singular-value orders).** For any fixed $N$ and distinct fixed $a_i\ge0$, the pulses of §35 started at $a_iT^2/A$ have gap operator $H_T$ satisfying, for $k=0,\ldots,N-1$,
+$$
+s_{k+1}(H_T)\sim \frac{S_T\epsilon^k}{\sqrt2}\|P_k(a^kw)\|,
+\qquad w_i=e^{-a_i},
+$$
+where $P_k$ projects off $w,aw,\ldots,a^{k-1}w$ and $P_0=I$. For every tuple of $N$ deterministic bounded physical drives one has $s_{k+1}(H_T)=O(S_T\epsilon^k)$ uniformly.
+
+On the support of $F_\epsilon$, the order-$j$ coefficient of $\log F_\epsilon(u)+u$ is $u^j/(2j)-u^{j+1}$ for $j\ge1$. The cross terms at $u=x+a$ have degree at most $j$ in each variable, with total degree at most $j+1$. In the expansion of $F_\epsilon(x+a)/(F_\epsilon(x)F_\epsilon(a))$, the order-$j$ coefficient has degree at most $j$ in each variable, and its $x^ja^j$ coefficient is $(-2)^j/j!$. To get total degree $2j$, one must multiply $j$ cross terms of order one, each equal to $-2xa$. At any fixed expansion order the Taylor argument of §35 gives the corresponding $L^2$ remainder. On $x\le\epsilon^{-1/4}$ all Taylor denominators stay bounded away from zero and the polynomial error is absorbed by $e^{-x/2}$. The complementary tail is smaller than each fixed power of $\epsilon$, including the trailing and balancing pulse terms.
+
+Use the ordered Gram–Schmidt bases from the row monomials $a^jF_\epsilon(a)$ and time monomials $x^jF_\epsilon(x)$. The $(i,j)$ entry, numbered from zero, has order $\epsilon^{\max(i,j)}$. After deleting index $l<\min(i,j)$, its Schur correction has order at least $\epsilon^{i+j-l}$ and is strictly higher order. The leading diagonal pivot at $j$ is therefore $\epsilon^j(-2)^j/j!$ times the record and time residual norms of the degree-$j$ monomials. Both norms have positive limits, by the Vandermonde determinant and polynomial independence. The time residual is the monic Laguerre polynomial $(-1)^j j! L_j(2x)/2^j$ times $e^{-x}$, with norm $j!/(2^j\sqrt2)$. The elimination operators and their inverses have norms $1+O(\epsilon)$, and the discarded time columns are $O(\epsilon^N)$. This gives the claimed singular values.
+
+For general drives use the normalized impulse $K_\epsilon$ of §35. Factor its convolution kernel into $K_\epsilon(x)K_\epsilon(y)/K_\epsilon(0)$ times the exponential of the cross part of $\log K_\epsilon(x+y)$. In addition to $\log F_\epsilon$ it has contributions $-2\log(1-\epsilon u)$ and $\log(1-\epsilon/2+\epsilon^2u/2)$. At each order $j$ their degrees in $u$ are at most $j$, so the same cross degree and diagonal coefficient conclusions hold. Truncation through order $k-1$ gives time rank at most $k$. The error after integration against any bounded input is $O(\epsilon^k)$ in normalized $L^2_x$. Indeed on $x+y\le\epsilon^{-1/4}$ the Taylor bounds are $\epsilon^k$ times a polynomial in $x+y$ times $e^{-(x+y)/2}$. Outside this set the same exponential bound, including at the support edge, gives a negligible absolute convolution tail. Thus the rank-$k$ approximation bound proves the uniform estimate.
+
+**Theorem 36.2 (Sharp coefficient over all deterministic designs).** Put $k=2r$ and $N=k+1$. Define
+$$
+D_k=\min_{\deg p<k}\int_0^\infty e^{-y}|y^k-p(y)|\,dy,
+$$
+with $p=0$ when $k=0$. The optimal physical separation for unknown rank-at-most-$r$ loading satisfies
+$$
+\lim_{T\downarrow0}\sup_{V_1,\ldots,V_N}
+          \frac{s_{k+1}(H_T)}{S_T\epsilon^k}=\sqrt{N/2}\,D_k .
+$$
+
+Let $q_j$ be the orthonormal time basis from $x^jK_\epsilon(x)$. Put $\mu_{l,i}=\int y^lK_\epsilon(y)v_i(y)\,dy/K_\epsilon(0)$ for the scaled input. The same kernel expansion through order $k$ gives the normalized record coefficient at $q_j$ as $c_j=\epsilon^j A_j\mu+O(\epsilon^{j+1})$. The matrix $A$ is lower triangular in moment order. Its diagonal is $(-2)^j/j!$ times the degree-$j$ residual time norm, which tends to $(-1)^j/\sqrt2$ after this multiplication. The normalized error outside the displayed time span is $O(\epsilon^{k+1})$ uniformly. For an approximating polynomial $p(y)=\sum_{l<k}\beta_l y^l$, choose bounded $\gamma_j$ with
+$$
+A_k-\sum_{j<k}\gamma_j A_j=A_{kk}\Big(e_k^\top-\sum_{l<k}\beta_l e_l^\top\Big)
+$$
+by triangular inversion. Use the rank-$k$ approximating directions $q_j+\epsilon^{k-j}\gamma_j q_k$ for $j<k$, with their original coefficients $c_j$. The remaining coefficient at $q_k$ is $\epsilon^kA_{kk}(\mu_k-\sum_{l<k}\beta_l\mu_l)+O(\epsilon^{k+1})$. Weighted $L^1$ convergence of $K_\epsilon(y)/K_\epsilon(0)$ to $e^{-y}$ gives a uniform upper bound of $\epsilon^k(D_k/\sqrt2+o(1))$ per row using a minimizing polynomial. The rank-$k$ approximation error therefore has the claimed upper constant.
+
+The minimizing polynomial exists by coercivity on the finite-dimensional coefficient space. Its residual is monic, with a finite zero set, so differentiation of the integral shows that $v_*=\operatorname{sgn}(y^k-p(y))$ has zero lower moments and degree-$k$ moment $D_k$. Choose $k$ bounded indicator profiles on successive disjoint intervals. Their lower moment matrix is invertible since its determinant is the integral of a positive Vandermonde on those intervals against the product weight. Mix these profiles into $(1-\eta)v_*$ with total amplitude weight $\eta$ using $k$ linearly independent record vectors perpendicular to $\mathbf1$. Scale the vectors so the total signed weight per record has absolute sum at most $\eta$. The first $k$ moment vectors span $\mathbf1^\perp$ and the $k$-th projects onto $(1-\eta)D_k\mathbf1$. Truncate all the scaled profiles at $y=\epsilon^{-1/4}$ and balance the mass by a late pulse. The drive length in physical time is $O(T\epsilon^{3/4})$ before balancing, which fits $T/8$ for small $T$, and the affected endpoint moments and late pulse signal give errors smaller than any power of $\epsilon$ on the normalized scale. For $k=0$ use the one profile $v_*=1$ with the same truncation and balance.
+
+For fixed $\eta>0$ use Gram–Schmidt on the actual weighted moment vectors as record basis generators. Their limits are independent. The entry of index $(i,j)$ again has order $\epsilon^{\max(i,j)}$ because the cross polynomial at order $l$ uses degrees at most $l$ in both variables. The final pivot equals $\epsilon^k A_{kk}$ times the degree-$k$ record residual norm up to a higher order. The limiting constant is therefore $(1-\eta)\sqrt{N/2}D_k$. Sending $\eta$ to zero after the window limit proves equality.
+
+For $r=1$, the best quadratic residual has roots $r_1<r_2$ with $e^{-r_1}-e^{-r_2}=1/2$ and $r_1e^{-r_1}=r_2e^{-r_2}$. These equations force the zeroth and first exponential moments of its sign to vanish. Writing $u=e^{-r_1}$ and $v=u-1/2$, the second equation reduces to a strictly decreasing continuous function of $v\in(0,1/2)$ with opposite endpoint signs. Direct integration gives $D_2=2r_1 e^{-r_1}(r_2-r_1)$.
+
+By Theorem 35.1, $s_{k+1}$ is the physical mean-set distance for $N=2r+1$. The squared optimal distance consequently has order $T^{4r+1}e^{-2A/T}$, with the constant above. The small-noise risk interpretation uses the exponent at fixed physical drives and a fixed time window.
+
+## 追加锚（本行以下为增补区）

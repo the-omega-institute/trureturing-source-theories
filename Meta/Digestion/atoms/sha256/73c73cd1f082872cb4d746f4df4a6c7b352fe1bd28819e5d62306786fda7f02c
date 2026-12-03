@@ -1,0 +1,4 @@
+## 36. Optimal short-time constants at fixed loading rank
+
+Keep the fixed graph and separate deterministic zero-net budgets $T/8$ of §35. Set $\epsilon=T/A$ and $S_T=C\sqrt{T/A}e^{-A/T}$.
+
