@@ -1,0 +1,14 @@
+## 16. The exact sharp local time for positive inputs
+
+Define the original sandwiched norm and the source time function by
+
+$$
+\begin{gathered}
+\|X\|_{q,D}=\left(\operatorname{Tr}|D^{1/(2q)}XD^{1/(2q)}|^q\right)^{1/q},\\
+R_b(q)=\frac{\sinh((1-1/q)b/2)}{\sinh(b/(2q))}\quad(b>0),
+\qquad R_0(q)=q-1,\\
+T(s,r,b)=\tfrac12\log\frac{R_b(r)}{R_b(s)}.
+\end{gathered}
+\tag{16.1}
+$$
+

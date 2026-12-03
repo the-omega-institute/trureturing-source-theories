@@ -1,0 +1,73 @@
+Sharp physical (s,r) time on a common Gibbs neighborhood
+
+Use the result of proof.txt for a fixed finite n and a compact exponent
+interval contained in (1,infinity). At every actual finite signed-spin
+bias tuple with maximum b_* in [0,B], for any s<r in that interval, the
+original semigroup is locally contractive from the s sandwiched norm to
+the r sandwiched norm at time t precisely when
+
+ t >= T(s,r,b_*) = (1/2) log(R_(b_*)(r)/R_(b_*)(s)),
+ R_b(q) = sinh((1−1/q)b/2)/sinh(b/(2q)),  R_0(q)=q−1.
+
+There is a single neighborhood of the Gibbs ray for all these tuples,
+exchange signs, exponents and allowed t. At the threshold and above
+the norm estimate is strict for every positive input in the neighborhood
+apart from scalars. Below threshold actual positive inputs arbitrarily
+close to the Gibbs ray violate it. This is the local form of the time
+in Wu v1 Conjecture 3.14. Here b_* is the maximum actual bias.
+
+Write D for the Gibbs density, X_t=P_t X for the literal Wu semigroup,
+G_q=D^(1/(2q)), M=G_q X_t G_q, and S=Tr M^q. The semigroup is unital,
+positive and Gibbs preserving by the actual finite Lindblad expression.
+For X in the normalized section Tr(DX)=1, order contraction keeps
+||X_t−I||_op<=||X−I||_op. Thus every state of the interpolation belongs
+to the common neighborhood in proof.txt. In particular every M is
+positive definite there. For a differentiable q(t), direct trace-power
+differentiation gives
+
+ d/dt log ||X_t||_(q,D)
+ = (q'(t)/q²) H_D(M^q)/S
+   − Tr(M^(q−1) G_q L(X_t) G_q)/S.
+
+The q derivative follows by differentiating G_q, which yields
+−{log D,M}/(2q²) at fixed X_t, and then differentiating q^−1 log S.
+It is precisely the normalized entropy H_D(P)=Tr P(log P−log D)
+−Tr(P) log Tr(P), as in (3.54). There is no change of norm or trace.
+With q'=4(q−1)α_q(b_*), the right side equals
+
+ −4 Δ_q(M)/[(q q_conj) S],    q_conj=q/(q−1).
+
+It is nonpositive by the uniform local deficit. It is negative at
+nonscalar X, since P_t on this finite-dimensional space is an invertible
+linear map and fixes scalars. Integrating reaches q=r at
+∫_s^r [4(q−1)α_q(b_*)]^−1 dq. From (3.55), elementary hyperbolic identities
+give (1/2) d(log R_b(q))/dq=[4(q−1)α_q(b)]^−1 for b>0, and the b=0
+formula is its limit. This gives T. For any additional nonnegative time,
+apply the proven threshold to the semigroup image after that extra time.
+The same order contraction keeps the image in the common neighborhood.
+
+For the converse select any actual mode with bias b_*. Its centered
+Hermitian degree-one coherence U has L(U)=U and Tr(DU)=0. In the signed
+occupation order with that mode last, its coherence is the literal
+single-mode flip, tensored with spectator identity. The signed
+permutation implementing this order fixes the Gibbs data up to the
+same relabeling, as verified in the underlying quartic audit. At fixed
+q let d_0,d_1 be the active mode's two Gibbs weights, d_1/d_0=e^(b_*).
+The spectators contribute trace one to the norm of the relative input
+I+εU, so a 2-by-2 divided difference gives
+
+ log ||I+εU||_(q,D)
+  = sqrt(d_0 d_1) R_(b_*)(q) ε² + o(ε²).
+
+Indeed the two diagonal entries of the active sandwiched base are
+r_i=d_i^(1/q) and the perturbation off-diagonal is sqrt(r_0 r_1) ε.
+The coefficient of ε² in q^−1 log Tr(M^q) is
+r_0 r_1 (r_1^(q−1)−r_0^(q−1))/(r_1−r_0). Its expression is the displayed
+one, and the equal-entry derivative gives (q−1)/2 for b_*=0.
+Since P_t(I+εU)=I+e^(−t)εU, the output-minus-input log norm has leading
+coefficient sqrt(d_0d_1)[e^(−2t)R_(b_*)(r)−R_(b_*)(s)]. It is positive
+for t<T. For small ε these are faithful, and their arbitrarily small
+perturbation rules out every local neighborhood at those times. The
+sufficiency covers positive inputs in the stated neighborhood, and
+this necessity already uses positive inputs. The unrestricted global
+assertion and dimension-uniform radii remain open.

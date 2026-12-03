@@ -807,3 +807,246 @@ The [additive formalization request][sharp-request] specifies the new targets fo
 [sharp-request]: ../../wu-sharp-exceptional-margin-20261203/requests-1144-addendum.txt
 
 ## 追加锚（本行以下为增补区）
+
+## 15. A common local Wu neighborhood through saturation changes
+
+This append follows §14 at Theory PR [#253](https://github.com/the-omega-institute/trureturing-source-theories/pull/253), merge `93b23f889cbbf1abd081fb8786daabbef4d114a2`. It adds the two approved local results in the complete [uniform-neighborhood proof][crossing-proof] and [sharp-time proof][crossing-time], with the independent [physical-source recheck][crossing-review]. Sections 15–16 concern arbitrary exchange signs at each fixed finite number of modes. They extend the available local scope without changing any earlier byte, numbering, authorship, or ledger disposition. The statements of what was open when §§1–14 were written retain their historical meaning. Requests [#1144][request1144] remains the advancement thread.
+
+For this append, let $n\ge1$ be a fixed finite number of modes. Write $\varepsilon_{ij}\in\{1,-1\}$ for arbitrary symmetric exchange signs, $\beta_j\ge0$ for the actual biases, and $\beta$ for a cap satisfying $\beta_j\le\beta$. All traces are ordinary matrix traces. To distinguish the Gibbs occupation weight from the cap, put
+
+$$
+a_j=(1+e^{\beta_j})^{-1},\qquad b_j=1-a_j,\qquad
+D=\bigotimes_{j=1}^n\operatorname{diag}(a_j,b_j),\qquad
+G_s=D^{1/(2s)},\quad M_s=G_sXG_s,\quad s'=s/(s-1).
+\tag{15.1}
+$$
+
+Here $L=L_W$ is Wu's original signed-Wick degree generator, and $P_t=e^{-tL}$. Its physical Lindblad realization is important. With $\ell_j=|0\rangle\langle1|$ on site $j$, $Z_j=I-2N_j$, and occupation bits $\mathbf m$, define
+
+$$
+\begin{gathered}
+W_j=\left(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\right)\ell_j,
+\qquad C|\mathbf m\rangle=(-1)^{\sum_{i<j:\,\varepsilon_{ij}=-1}m_im_j}|\mathbf m\rangle,\\
+V_j=CW_jC=\left(\prod_{k>j:\,\varepsilon_{jk}=-1}Z_k\right)\ell_j,
+\qquad K_V(Y)=\tfrac12\{V^\ast V,Y\}-V^\ast YV,\\
+L_W=\sum_j\bigl(2a_jK_{V_j}+2b_jK_{V_j^\ast}\bigr)
+=\operatorname{Ad}_C\,L_{\rm bare}\,\operatorname{Ad}_C,
+\qquad L_{\rm bare}=\sum_j\bigl(2a_jK_{W_j}+2b_jK_{W_j^\ast}\bigr).
+\end{gathered}
+\tag{15.2}
+$$
+
+The recheck verifies these identities for every sign matrix and identifies $L_W$ with the original degree action on the whole matrix algebra. Since $CD=DC$, this conjugation preserves positivity, the energy and entropy below, sandwiched norms, and operator-norm distance from $I$. In the two-CAR realization of §2 the literal jumps give $L_{\rm bare}$; (15.2) is the precise transport to the original Wick frame. A bare jump or unsigned flip is not silently substituted for an original Wick eigenvector.
+
+Use the same coefficient $A_s$ as (2.3), including $A_s(0)=1/2$, and set
+
+$$
+\begin{aligned}
+\mathcal H_D(Q)&=\operatorname{Tr}[Q(\log Q-\log D)]
+-\operatorname{Tr}(Q)\log\operatorname{Tr}(Q),\\
+\Delta_{s,\beta}(X)&=\frac{ss'}4\operatorname{Tr}\bigl[M_s^{s-1}G_sL(X)G_s\bigr]
+-A_s(\beta)\mathcal H_D(M_s^s).
+\end{aligned}
+\tag{15.3}
+$$
+
+The actual biases and signs in $D,L$ remain implicit in $\Delta_{s,\beta}$. Formula (15.3) is precisely the deficit in Wu v1 (3.54), with the source's coefficient (3.55); it retains both the Gibbs field and the mass-normalization entropy term. It is homogeneous of degree $s$ in positive scaling of $X$. Near the normalized Gibbs point $X=I$ it is real analytic in the Hermitian entries, real exponent, cap, and actual biases.
+
+**定理 15.1 (uniform local deficit at fixed finite dimension).** Fix $n\ge1$, $0\le B<\infty$, and $1<s_-\le s_+<\infty$. There exists $\rho=\rho(n,B,s_-,s_+)>0$, which can be chosen below $1$, such that for every exchange-sign matrix, every $s\in[s_-,s_+]$, every $0\le\beta\le B$, every $\beta_j\in[0,\beta]$, and every Hermitian $X$ satisfying
+
+$$
+\operatorname{Tr}(DX)=1,\qquad \|X-I\|_{\rm op}<\rho,
+\tag{15.4}
+$$
+
+one has $\Delta_{s,\beta}(X)\ge0$, with equality exactly at $X=I$. In particular these inputs are positive definite. The same radius works through every tie, gain or loss of saturation, including $\beta=0$, and requires no lower bound on any unsaturated gap $\beta-\beta_j$. Equivalently, for $X>0$ apply (15.4) to $\widehat X=X/\operatorname{Tr}(DX)$; the deficit is strictly positive off $X=\lambda I$, $\lambda>0$. In sandwiched coordinates this is the ray $M_s=\lambda D^{1/s}$.
+
+Proof. We give the reduction from the complete physical inputs checked in [recheck §§2–4][crossing-review]. On the Gibbs-centered section $\operatorname{Tr}(D(X-I))=0$, the quadratic form splits orthogonally by actual signed-Wick degree $d$ and modular frequency $\omega$. Each nonzero sector has a strictly positive divided-difference factor, and its sign is that of
+
+$$
+dA_s(|\omega|)-A_s(\beta),\qquad |\omega|\le d\beta.
+\tag{15.5}
+$$
+
+The coefficient decreases, and $vA_s(v)$ strictly increases for $v>0$. Hence every $d\ge2$ sector is strictly positive, also directly at cap zero. Degree one consists of the full complex coherence plane of each physical mode. Its quadratic form is nonnegative and vanishes exactly at the saturated modes $\beta_j=\beta$. Degree zero is removed by the section. Both quadratures and all signs are included.
+
+Fix one allowed parameter tuple $\theta_0$ and sign matrix. Let $z$ be the true Hessian-kernel coordinates at that tuple and $w$ its Hilbert–Schmidt orthogonal complement in the centered section. Transport the fixed section to nearby Gibbs-centered sections by
+
+$$
+Y\longmapsto Y-\operatorname{Tr}(D_\theta Y)I.
+\tag{15.6}
+$$
+
+The inverse centers using $D_{\theta_0}$. This analytic isomorphism commutes with total occupation parity. Retain these coordinate blocks even when some of their initially saturated modes become unsaturated; no basis for the changing kernel is required. If $z$ is empty, positive definiteness immediately gives a common local ball near $\theta_0$.
+
+Otherwise the analytic implicit function theorem solves $\partial_w\Delta(z,w;\theta)=0$ as $w=w_\theta(z)$ on uniform small balls near $\theta_0$. Its transverse Hessian stays uniformly positive. Stationarity gives $w_\theta(0)=0$, and $D_zw_{\theta_0}(0)=0$. The integral second-derivative formula yields
+
+$$
+\Delta(z,w;\theta)\ge g_\theta(z)+c\|w-w_\theta(z)\|^2,
+\qquad g_\theta(z)=\Delta(z,w_\theta(z);\theta),\qquad c>0.
+\tag{15.7}
+$$
+
+Parity is minus identity on $z$ and preserves the complement, even when that complement has odd directions. Uniqueness makes the solution equivariant, so $g_\theta(-z)=g_\theta(z)$. Analyticity gives, uniformly on smaller balls,
+
+$$
+g_\theta(z)=Q_\theta(z)+P_\theta(z)+O(\|z\|^6),
+\tag{15.8}
+$$
+
+where $Q_\theta$ and $P_\theta$ are the quadratic and quartic terms. The full Hessian is semidefinite at every allowed tuple. Its quadratic restriction to the tangent graph of $w_\theta$ is $Q_\theta$, so $Q_\theta\ge0$, including at nearby tuples with mixed blocks.
+
+At $\theta_0$ the quartic is exactly the complete minimized quartic of the physical deficit. For $\beta_0>0$, in the source coherence normalization it is
+
+$$
+c_s(\beta_0)\left[\sum_j|z_j|^4
++2\sum_{\substack{i<j\\\varepsilon_{ij}=-1}}|z_i|^2|z_j|^2\right],
+\qquad c_s(\beta_0)>0,
+\tag{15.9}
+$$
+
+where the sums are over the saturated modes. This is the minimum over all transverse Hermitian variations, including spectator directions, as checked by the signed permutation and full-gradient calculation in recheck §3. At cap zero recheck §4 separately verifies the strictly positive optimized tracial quartic: writing $v=\tau K^2$, its factor $3v^2-\tau K^4$ is at least $2v^2/n$. Thus the zero-cap input does not rely on continuing a singular positive-bias chart.
+
+The analytic change from source coordinates preserves strict positivity of this optimized quartic on the true kernel. Its minimum on the unit sphere is positive at fixed $n$. Continuity of the quartic coefficients preserves a lower bound $c'\|z\|^4$ near $\theta_0$. Absorb the uniform sixth-order remainder in half this bound to get
+
+$$
+\Delta(z,w;\theta)\ge Q_\theta(z)+\tfrac12c'\|z\|^4
++c\|w-w_\theta(z)\|^2.
+\tag{15.10}
+$$
+
+This is strict unless $z=w=0$, including when initially saturated modes lose saturation. Analytic coordinate maps and their inverses have bounded norms on smaller parameter neighborhoods. Transfer each local ball to an operator-norm ball. The allowed set
+
+$$
+s\in[s_-,s_+],\qquad 0\le\beta\le B,\qquad 0\le\beta_j\le\beta
+\tag{15.11}
+$$
+
+is compact, and at fixed $n$ there are only finitely many sign matrices. A finite subcover and then a finite minimum give $\rho>0$ for the full family. Shrink it below one for faithfulness. Positive homogeneity gives the scale-free assertion. This is the argument of [the preserved proof][crossing-proof], with its physical inputs verified in the preserved recheck. $\square$
+
+For two CAR modes the theorem and (15.2) give a genuine physical neighborhood of the true Gibbs ray with unrestricted complex Hermitian perturbations, including four distinct positive roots as the biases approach equality within any compact finite positive-temperature range. The conclusion is strict off the actual Gibbs ray; the Gibbs ray itself remains a zero. This local statement does not replace the different, strictly positive exceptional-orbit neighborhoods of §§12–13 or their radius estimates.
+
+## 16. The exact sharp local time for positive inputs
+
+Define the original sandwiched norm and the source time function by
+
+$$
+\begin{gathered}
+\|X\|_{q,D}=\left(\operatorname{Tr}|D^{1/(2q)}XD^{1/(2q)}|^q\right)^{1/q},\\
+R_b(q)=\frac{\sinh((1-1/q)b/2)}{\sinh(b/(2q))}\quad(b>0),
+\qquad R_0(q)=q-1,\\
+T(s,r,b)=\tfrac12\log\frac{R_b(r)}{R_b(s)}.
+\end{gathered}
+\tag{16.1}
+$$
+
+**定理 16.1 (actual sharp local $(s,r)$ time).** Fix $n\ge1$, $0\le B<\infty$ and $1<s_-\le s_+<\infty$. There is one radius $\rho>0$ for every exchange-sign matrix, every actual bias tuple in $[0,B]^n$, every $s<r$ in $[s_-,s_+]$, and every finite $t\ge0$, with the following properties. Put $b_*=\max_j\beta_j$. If $X>0$ and
+
+$$
+\left\|\frac{X}{\operatorname{Tr}(DX)}-I\right\|_{\rm op}<\rho,
+\tag{16.2}
+$$
+
+then
+
+$$
+t\ge T(s,r,b_*)\quad\Longrightarrow\quad
+\|P_tX\|_{r,D}\le\|X\|_{s,D},
+\tag{16.3}
+$$
+
+with strict inequality for every nonscalar such $X$, including at the threshold. For every fixed tuple, $s<r$ and $0\le t<T(s,r,b_*)$, faithful positive inputs arbitrarily close to $I$ violate (16.3). Thus this is the exact local threshold on positive inputs. Ties for the maximal bias and $b_*=0$ are included. A common radius does not assert a common positive strictness margin as $r-s$ tends to zero.
+
+Proof. Use Theorem 15.1 with cap $\beta=b_*$. Normalize $\operatorname{Tr}(DX)=1$. The literal finite Lindblad semigroup is unital, positive and Gibbs preserving, so
+
+$$
+\|P_uX-I\|_{\rm op}\le\|X-I\|_{\rm op},\qquad
+\operatorname{Tr}(DP_uX)=1\qquad(u\ge0).
+\tag{16.4}
+$$
+
+Every interpolation input therefore stays in the same neighborhood. Let $X_u=P_uX$, $G_q=D^{1/(2q)}$, $M=G_qX_uG_q$, and $S=\operatorname{Tr}M^q$. Real-power differentiation at a differentiable $q=q(u)$ gives
+
+$$
+\frac{d}{du}\log\|X_u\|_{q,D}
+=\frac{q'}{q^2}\frac{\mathcal H_D(M^q)}S
+-\frac{\operatorname{Tr}(M^{q-1}G_qL(X_u)G_q)}S.
+\tag{16.5}
+$$
+
+Indeed the derivative of $M$ with respect to $q$ at fixed $X_u$ is $-\{\log D,M\}/(2q^2)$; differentiating $q^{-1}\log S$ supplies exactly the normalized entropy in (15.3). With $q'=4(q-1)A_q(b_*)$, (16.5) becomes
+
+$$
+-\frac{4\Delta_{q,b_*}(X_u)}{q q^\ast S},
+\qquad q^\ast=q/(q-1).
+\tag{16.6}
+$$
+
+Here $q^\ast$ is the conjugate exponent. This expression is nonpositive by Theorem 15.1. For a nonscalar input it is strictly negative: at every finite time $P_u$ is an invertible linear map and fixes scalars, so $X_u$ cannot become scalar.
+
+The exponent reaches $r$ from $s$ in time
+
+$$
+\int_s^r\frac{dq}{4(q-1)A_q(b_*)}
+=\tfrac12\log\frac{R_{b_*}(r)}{R_{b_*}(s)}.
+\tag{16.7}
+$$
+
+For $b>0$ this follows by differentiating (16.1) and using (3.55): $\tfrac12\partial_q\log R_b(q)=[4(q-1)A_q(b)]^{-1}$. At $b=0$ it follows from $A_q(0)=1/2$ and $R_0(q)=q-1$. Integration proves strictness at the threshold. At a fixed exponent, $\mathcal H_D(M^q)\ge0$ and (15.3) make the energy nonnegative in this same neighborhood, so (16.5) with $q'=0$ gives fixed-exponent norm contraction for the extra nonnegative time. Combining this with the strict threshold estimate proves the assertion for every larger finite time; (16.4) keeps all inputs in the neighborhood. Homogeneity removes normalization.
+
+For necessity choose an actual maximal-bias mode $j$ and its original signed-Wick coherence $U=W_j+W_j^\ast$. Then
+
+$$
+L_WU=U,\qquad \operatorname{Tr}(DU)=0,\qquad U^2=I,
+\qquad P_t(I+\eta U)=I+e^{-t}\eta U.
+\tag{16.8}
+$$
+
+The [recheck §6][crossing-review] makes precise the representation shorthand in the frozen sharp-time proof. When this mode is ordered last, $U$ can carry a spectator $Z$-string in the original Wick frame. Each spectator occupation block has the same one-qubit norm because its off-diagonal sign does not affect that norm. Equivalently (15.2) transports to the bare frame where the last-mode flip is literal. A signed permutation alone is not that entire transport. Formula (16.8) uses the actual signed eigenvector, so no new generator assumption is needed.
+
+Let $d_0,d_1$ be this mode's Gibbs weights, $d_1/d_0=e^{b_*}$. The two-by-two divided difference, with spectator mass one, gives
+
+$$
+\log\|I+\eta U\|_{q,D}
+=\sqrt{d_0d_1}R_{b_*}(q)\eta^2+O(\eta^4).
+\tag{16.9}
+$$
+
+The equal-weight value is $(q-1)\eta^2/2+O(\eta^4)$ at $b_*=0$. Consequently the output-minus-input log norm has leading coefficient
+
+$$
+\sqrt{d_0d_1}\left[e^{-2t}R_{b_*}(r)-R_{b_*}(s)\right],
+\tag{16.10}
+$$
+
+which is strictly positive for $t<T(s,r,b_*)$. Taking sufficiently small nonzero $|\eta|<1$ gives faithful inputs $I+\eta U$ in every neighborhood, normalized by $\operatorname{Tr}(D(I+\eta U))=1$. They prove failure below the threshold for the same physical semigroup and positive-input class. This completes the approved [sharp-time argument][crossing-time] with the reviewed frame clarification. $\square$
+
+## 17. Attribution, preserved inputs, and the open formalization boundary
+
+Jinsong Wu's *Sharp Logarithmic Sobolev Inequalities for $q$-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1][wu], is the original source. Its (2.1), (2.4), (3.20)–(3.27), (3.54)–(3.55), and Theorem 3.1 are `literature-attested` inputs for the entropy, energy, signed-Wick structure, coefficient, and one-qubit calculation. The time in §16 is the finite-model local form of v1 (3.53), Conjecture 3.14. Remark 3.15 proposes the general inequality as a sufficient hypothesis and does not prove arbitrary-sign tensorization. Wu retains credit for these definitions, the original conjecture, the candidate time and the one-mode theorem. The compact local argument and its application to exact local time here are `repo-derived`; no exhaustive literature novelty claim is made.
+
+Proof credit for the two frozen inputs belongs to the supplied author task `next-wu-uniform-saturation-crossing-20261203`. Independent checking credit belongs to its supplied `source-recheck` task. That review records `APPROVE`, verifies the three underlying physical proof inputs and their audits, and closes the physical-source obligation left by the preliminary review. Its approval includes the original-frame clarification now made explicit in (16.8)–(16.10). The sharp-time author's original shorthand is preserved in the exact companion; the recheck and this append explain its intended frame without editing it. These are the supplied author/reviewer roles, not a new referee verdict, a verified model-identity claim, or a claim of blind consensus.
+
+The following complete companions are preserved byte for byte:
+
+| Companion | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [Uniform-neighborhood proof][crossing-proof] | 7756 | `4149045703de432f8ee234890469cf1c757b11380575088f204fe13408fcbfbd` |
+| [Sharp local-time proof][crossing-time] | 3934 | `c8d799a1c1693ba9467b569526a46f04afce9be533325e8e23a6972db1a891b4` |
+| [Independent physical-source recheck][crossing-review] | 11599 | `b837843723da93f694e2b45d414f90dd850c38c4ffa29afe605973dce585d7aa` |
+
+The relative input names in the frozen proofs are historical research-artifact references. The recheck records its direct examination of `local-all-powers-gibbs.txt`, `signed-spin-local-quartic-factorization.txt`, `uniform-near-tracial-all-powers.txt`, their available audits, and `signed-wick-conjugation.txt`; those dependencies are not represented as newly included files. The recheck also records reading the existing Wu v1 HTML with SHA-256 `c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892`. This editorial staging makes no new retrieval or independent hash claim about that HTML. Its main-repository comparison at `90d8466173547e793adedfead10f9ae2b7375399` supplies normalization context, not formal acceptance of these local results; that comparison is reviewer-reported and was not rerun here.
+
+The editorial worker read Theory `AGENTS.md`, `theory-volume-template`, `codex-theory-ingest`, the append template, and the canonical claim-disposition code at merge `93b23f889cbbf1abd081fb8786daabbef4d114a2`. It assembled the approved statements and proofs sequentially within the user-owned scope, without another agent or an additional research extension. The exact predecessor had 809 lines, 56,347 bytes and SHA-256 `1dbaf28af9f8172c02e7257bfbe20bed5cd729857d1edd7a2bb9533a7f6fb268`; the whole predecessor, including its tail anchor, is an unchanged prefix. The [source and claim pins][crossing-pins] retain these identities. This append adds numbered formalizable statements using the pinned canonical `定理` genre and leaves all existing atom and source records untouched.
+
+The [additive formalization request][crossing-request] gives the two targets for existing Requests #1144, with their exact physical model and hypotheses. A later integrator can use the canonical writer on this volume and inspect the resulting new claim text and write set. Any source or atom identity and any subsequent frozen coverage must come from that actual operation; none is invented here. No ingestion, cover, settlement, compiler run, Lean/kernel acceptance, official acceptance, Git write, remote mutation, or publication has been performed by this research staging. Caller-owned integration and any later publication remain separate from the ordinary mathematical approval recorded in the companion.
+
+Wu's global $q$-Araki-Woods Conjecture 3.14, the all-state inequality outside the stated neighborhoods, and a radius uniform as $n$ grows remain open here. The new local-time theorem covers positive inputs, not arbitrary non-Hermitian inputs. No explicit radius, unbounded-cap uniformity, exponent endpoint $1$, unbounded exponent interval, exact optimal radius coefficient, or dimension-uniform strictness is claimed. The reviewed quartic sphere minimum can decay as $1/n$ for commuting signs. Earlier outstanding records retain their dispositions until a later authorized canonical operation supplies its own evidence.
+
+[crossing-proof]: ../../wu-uniform-saturation-crossing-20261203/author/proof.txt
+[crossing-time]: ../../wu-uniform-saturation-crossing-20261203/author/sharp-local-time.txt
+[crossing-review]: ../../wu-uniform-saturation-crossing-20261203/audit/review.txt
+[crossing-pins]: ../../wu-uniform-saturation-crossing-20261203/source-claim-pins.json
+[crossing-request]: ../../wu-uniform-saturation-crossing-20261203/requests-1144-addendum.txt
+
+## 追加锚（本行以下为增补区）

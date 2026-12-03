@@ -1,0 +1,81 @@
+**定理 16.1 (actual sharp local $(s,r)$ time).** Fix $n\ge1$, $0\le B<\infty$ and $1<s_-\le s_+<\infty$. There is one radius $\rho>0$ for every exchange-sign matrix, every actual bias tuple in $[0,B]^n$, every $s<r$ in $[s_-,s_+]$, and every finite $t\ge0$, with the following properties. Put $b_*=\max_j\beta_j$. If $X>0$ and
+
+$$
+\left\|\frac{X}{\operatorname{Tr}(DX)}-I\right\|_{\rm op}<\rho,
+\tag{16.2}
+$$
+
+then
+
+$$
+t\ge T(s,r,b_*)\quad\Longrightarrow\quad
+\|P_tX\|_{r,D}\le\|X\|_{s,D},
+\tag{16.3}
+$$
+
+with strict inequality for every nonscalar such $X$, including at the threshold. For every fixed tuple, $s<r$ and $0\le t<T(s,r,b_*)$, faithful positive inputs arbitrarily close to $I$ violate (16.3). Thus this is the exact local threshold on positive inputs. Ties for the maximal bias and $b_*=0$ are included. A common radius does not assert a common positive strictness margin as $r-s$ tends to zero.
+
+Proof. Use Theorem 15.1 with cap $\beta=b_*$. Normalize $\operatorname{Tr}(DX)=1$. The literal finite Lindblad semigroup is unital, positive and Gibbs preserving, so
+
+$$
+\|P_uX-I\|_{\rm op}\le\|X-I\|_{\rm op},\qquad
+\operatorname{Tr}(DP_uX)=1\qquad(u\ge0).
+\tag{16.4}
+$$
+
+Every interpolation input therefore stays in the same neighborhood. Let $X_u=P_uX$, $G_q=D^{1/(2q)}$, $M=G_qX_uG_q$, and $S=\operatorname{Tr}M^q$. Real-power differentiation at a differentiable $q=q(u)$ gives
+
+$$
+\frac{d}{du}\log\|X_u\|_{q,D}
+=\frac{q'}{q^2}\frac{\mathcal H_D(M^q)}S
+-\frac{\operatorname{Tr}(M^{q-1}G_qL(X_u)G_q)}S.
+\tag{16.5}
+$$
+
+Indeed the derivative of $M$ with respect to $q$ at fixed $X_u$ is $-\{\log D,M\}/(2q^2)$; differentiating $q^{-1}\log S$ supplies exactly the normalized entropy in (15.3). With $q'=4(q-1)A_q(b_*)$, (16.5) becomes
+
+$$
+-\frac{4\Delta_{q,b_*}(X_u)}{q q^\ast S},
+\qquad q^\ast=q/(q-1).
+\tag{16.6}
+$$
+
+Here $q^\ast$ is the conjugate exponent. This expression is nonpositive by Theorem 15.1. For a nonscalar input it is strictly negative: at every finite time $P_u$ is an invertible linear map and fixes scalars, so $X_u$ cannot become scalar.
+
+The exponent reaches $r$ from $s$ in time
+
+$$
+\int_s^r\frac{dq}{4(q-1)A_q(b_*)}
+=\tfrac12\log\frac{R_{b_*}(r)}{R_{b_*}(s)}.
+\tag{16.7}
+$$
+
+For $b>0$ this follows by differentiating (16.1) and using (3.55): $\tfrac12\partial_q\log R_b(q)=[4(q-1)A_q(b)]^{-1}$. At $b=0$ it follows from $A_q(0)=1/2$ and $R_0(q)=q-1$. Integration proves strictness at the threshold. At a fixed exponent, $\mathcal H_D(M^q)\ge0$ and (15.3) make the energy nonnegative in this same neighborhood, so (16.5) with $q'=0$ gives fixed-exponent norm contraction for the extra nonnegative time. Combining this with the strict threshold estimate proves the assertion for every larger finite time; (16.4) keeps all inputs in the neighborhood. Homogeneity removes normalization.
+
+For necessity choose an actual maximal-bias mode $j$ and its original signed-Wick coherence $U=W_j+W_j^\ast$. Then
+
+$$
+L_WU=U,\qquad \operatorname{Tr}(DU)=0,\qquad U^2=I,
+\qquad P_t(I+\eta U)=I+e^{-t}\eta U.
+\tag{16.8}
+$$
+
+The [recheck §6][crossing-review] makes precise the representation shorthand in the frozen sharp-time proof. When this mode is ordered last, $U$ can carry a spectator $Z$-string in the original Wick frame. Each spectator occupation block has the same one-qubit norm because its off-diagonal sign does not affect that norm. Equivalently (15.2) transports to the bare frame where the last-mode flip is literal. A signed permutation alone is not that entire transport. Formula (16.8) uses the actual signed eigenvector, so no new generator assumption is needed.
+
+Let $d_0,d_1$ be this mode's Gibbs weights, $d_1/d_0=e^{b_*}$. The two-by-two divided difference, with spectator mass one, gives
+
+$$
+\log\|I+\eta U\|_{q,D}
+=\sqrt{d_0d_1}R_{b_*}(q)\eta^2+O(\eta^4).
+\tag{16.9}
+$$
+
+The equal-weight value is $(q-1)\eta^2/2+O(\eta^4)$ at $b_*=0$. Consequently the output-minus-input log norm has leading coefficient
+
+$$
+\sqrt{d_0d_1}\left[e^{-2t}R_{b_*}(r)-R_{b_*}(s)\right],
+\tag{16.10}
+$$
+
+which is strictly positive for $t<T(s,r,b_*)$. Taking sufficiently small nonzero $|\eta|<1$ gives faithful inputs $I+\eta U$ in every neighborhood, normalized by $\operatorname{Tr}(D(I+\eta U))=1$. They prove failure below the threshold for the same physical semigroup and positive-input class. This completes the approved [sharp-time argument][crossing-time] with the reviewed frame clarification. $\square$
+

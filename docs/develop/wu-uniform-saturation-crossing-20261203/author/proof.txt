@@ -1,0 +1,132 @@
+Uniform local Wu (3.54) through changes in the saturated modes
+
+Fix a finite number n of physical signed-spin modes, an exponent interval
+1<s_-<=s<=s_+<infinity, and a finite cap bound B. Let 0<=beta<=B and
+let every actual bias beta_j lie in [0,beta], with arbitrary exchange
+signs. Then there is one positive radius r for these parameters and all
+sign matrices at the chosen n. Normalize the input X by Tr(D X)=1, with
+D the actual Gibbs density of the signed-spin model. For Hermitian X
+with ||X-I||_op<r, the exact physical sharp deficit of Wu v1 (3.54) is
+nonnegative, and vanishes only at X=I. Hence the scale-free version is
+strict off the Gibbs ray. The radius is independent of the distance of
+any nonsaturating bias from the cap. This includes a four-root physical
+neighborhood of the true two-CAR Gibbs ray for b,c approaching one
+another in any compact finite positive-temperature range.
+
+Inputs. The actual jump convention and divided-difference Hessian are
+proved in ../wu-parity-orbit/local-all-powers-gibbs.txt, with its audit
+and the signed Wick identification. The saturation quartic on a fixed
+positive-temperature tuple is the established complete minimized value
+in ../wu-parity-orbit/signed-spin-local-quartic-factorization.txt, whose
+independent audit gives the signed permutation, cross-gradient, and
+coefficient checks. At beta=0 all modes saturate and the strictly
+positive optimized quartic is in
+../wu-parity-orbit/uniform-near-tracial-all-powers.txt. Those physical
+proofs provide the following exact inputs, stated with their parameters.
+The fixed-set uniform conclusion in local-all-powers-gibbs.txt imposes
+a positive separation of all unsaturated biases. The proof below removes
+that separation for fixed dimension while reusing the actual quartics.
+
+1. Full family and physical Hessian.
+
+Use the original finite signed-spin degree generator L, Gibbs D,
+M=D^(1/(2s)) X D^(1/(2s)) and the ordinary trace in Wu. The α_s(β)
+coefficient is precisely (3.55), with α_s(0)=1/2. Near X=I the deficit
+is a real analytic function of the Hermitian entries, s, beta and all
+actual biases. This follows from finite-dimensional analytic functional
+calculus on positive definite matrices and the elementary removable
+value of α at zero. At X=I the deficit and its derivative vanish, by
+stationarity, trace adjoint stationarity of the embedded energy, and
+vanishing of the normalized relative entropy gradient.
+
+In the Gibbs-centered section Tr(D(X-I))=0, the deficit Hessian splits
+into actual signed Wick degree d and modular frequencies ω. Its sign
+on a simultaneous nonzero sector is the sign of
+
+ d α_s(|ω|) − α_s(beta).
+
+The prefactor on that sector is a strictly positive divided-difference
+quadratic form. The phase-charge and Wick-degree decomposition is
+orthogonal for the weighted quadratic form. The signs and constants
+here refer to the actual two-sided CAR or signed-spin jumps in the
+source, and |ω|≤d beta. For d≥2, the sign is strictly positive since
+α_s decreases and x α_s(x) strictly increases for x>0. At beta=0 it is
+strictly positive directly. In degree one the Hermitian space is the
+complex coherence of each physical mode. Each such quadratic block is
+nonnegative throughout the allowed parameter set, and it vanishes
+exactly when that bias saturates the cap. Constant degree zero is
+removed by the section. No sign or coherence directions are discarded.
+
+2. Follow the formerly saturated modes across the parameter change.
+
+Fix one tuple θ0=(s,beta,(beta_j)) and one sign matrix. Let z be
+coordinates on its true scale-fixed Hessian kernel, consisting of the
+complex degree-one coherences at that tuple's saturated modes. Let w
+be any orthogonal complement in the scale-fixed section at θ0,
+using the Hilbert–Schmidt product. Total occupation parity fixes the
+section, acts by minus identity on z, and preserves the complement.
+Transport this fixed section to the varying Gibbs-centered sections by
+Y↦Y−Tr(D_θ Y) I. The map is an analytic isomorphism near θ0 (in fact
+its inverse centers using D_θ0). It commutes with parity. Thus both
+coordinate blocks move analytically without choosing a basis for the
+varying kernel. Retain them when some initially saturated modes lose
+saturation. If the z block is empty the whole Hessian is positive near
+θ0 and gives a ball directly.
+
+Otherwise solve ∂_w Δ(z,w;θ)=0 by the analytic implicit function theorem.
+The w Hessian is positive definite at θ0, so it remains bounded below
+by a positive constant nearby. At z=0 the solution is w_θ(0)=0. At θ0
+the mixed block vanishes because z is the Hessian kernel, so
+D_z w_θ0(0)=0. Choose uniform small balls for z,w and an ordinary parameter
+neighborhood. Positive definiteness gives, after shrinking the balls,
+
+ Δ(z,w;θ) ≥ g_θ(z)+c ||w−w_θ(z)||²,
+ g_θ(z)=Δ(z,w_θ(z);θ),       c>0.
+
+This is the integral second-derivative formula on the segment to
+w_θ(z). The balls can be chosen with w_θ(z) in the smaller half of the
+w-ball. Total occupation parity preserves both coordinate blocks and the
+actual deficit. The local solution is equivariant by uniqueness. In particular g_θ(−z)=g_θ(z) for every θ.
+Thus its Taylor expansion is g_θ(z)=Q_θ(z)+P_θ(z)+R_θ(z), where Q is the
+quadratic term of the reduced function, P is homogeneous quartic, and
+|R_θ(z)|<=C ||z||^6 on uniform small balls after parameter shrinkage. The full Hessian is semidefinite at every
+allowed parameter. Its quadratic form restricted to the tangent graph
+z↦(z,D_z w_θ(0)z) is exactly Q, since the full first derivative is zero.
+Hence Q is nonnegative even if a mixed block occurs at nearby parameters.
+
+At θ0 every coordinate of z is in the true Hessian kernel. The quartic
+P_θ0 is exactly the previously computed minimized quartic. Its strict
+positivity on the unit sphere follows at beta_0>0 from the explicit
+positive one-mode coefficient times
+Σ|z_j|^4 + 2Σ_(anticommuting j,k)|z_j|²|z_k|².
+At beta_0=0 the tracial minimized expansion likewise has a positive
+minimum for fixed n. A change from the source density coordinates to
+the present analytic coordinates multiplies the tangent by an invertible
+linear map. The quadratic restriction vanishes at θ0, so this preserves
+strict positivity of the optimized quartic. By continuity of the
+quartic coefficients and compactness of the unit sphere, P_θ remains
+bounded below by c' ||z||^4 as θ varies nearby. Shrink the state radius
+so that the remainder is at most half that quartic. We obtain uniformly
+on this parameter neighborhood
+
+ Δ(z,w;θ) ≥ Q_θ(z)+(c'/2)||z||^4+c||w−w_θ(z)||².
+
+At θ0 and at nearby allowed parameters the deficit is strictly positive
+unless z=w=0. This argument includes loss of saturation of any subset
+of the initially saturated modes. It also covers cap zero without
+requiring an analytic choice of the kernel as the cap changes.
+
+3. Compact uniformity and physical use.
+
+The allowed parameter set is compact in (s,beta,beta_1,...,beta_n).
+For each point the coordinate change and its local inverse have
+uniformly bounded norms on a smaller parameter neighborhood. Translate
+the local balls to a positive common operator-norm radius there, and
+take the minimum over a finite subcover and the finitely many sign
+matrices. Decrease r below 1 to ensure faithfulness. This proves the
+statement and the two-CAR consequence. The original positive homogeneity
+of the deficit restores arbitrary positive scaling. All signs, actual
+biases, full complex Hermitian inputs and original coefficient remain
+in the argument. This is a uniform local estimate in fixed dimension.
+It leaves the all-state inequality outside this neighborhood and
+uniformity as n grows open. There is no new Lean acceptance claim.

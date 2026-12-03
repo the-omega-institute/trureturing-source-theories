@@ -1,0 +1,65 @@
+Addendum to existing Requests #1144 — two approved local Wu targets
+
+Thread: https://github.com/the-omega-institute/Requests/issues/1144
+Status: proposed additive comment only; not posted. Keep the original request open.
+Theory predecessor: PR #253, merge 93b23f889cbbf1abd081fb8786daabbef4d114a2.
+Publication target: docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md, appended §§15–17.
+
+The approved ordinary proofs establish two local advances toward Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1. They use the original (3.54)–(3.55) deficit and the candidate time (3.53) in Conjecture 3.14. They do not settle that global conjecture. Please treat these as additional formalization targets under this existing request, with no new completion claim for the original target.
+
+Common physical model and definitions
+
+Fix n>=1 finite, a finite B>=0 and 1<s_-<=s_+<infinity. Every symmetric exchange-sign matrix is allowed. For actual biases beta_j>=0 let a_j=1/(1+exp(beta_j)), b_j=1-a_j and D=tensor_j diag(a_j,b_j), with ordinary trace. Write W_j=(product of earlier Z_i at negative exchange signs) ell_j. The original signed-Wick degree generator is
+  L_W=sum_j [2a_j K_(V_j)+2b_j K_(V_j*)],
+  V_j=C W_j C=(product of later negative-exchange Z_k) ell_j,
+  C|m>=(-1)^(sum_(i<j,epsilon_ij=-1) m_i m_j)|m>,
+  K_V(Y)={V*V,Y}/2-V*YV.
+Its conjugate L_bare uses jumps W_j; Ad_C preserves D, positivity, both energy and entropy, the norms and the distance from I. Retain this exact bridge to the literal two-CAR realization in manuscript §2. An uncorrected bare jump is not automatically an original Wick eigenletter.
+
+Let G_q=D^(1/(2q)), M_q=G_q X G_q, q_conj=q/(q-1), and
+  H_D(Q)=Tr[Q(log Q-log D)]-Tr(Q) log Tr(Q),
+  A_q(v)=q q_conj sinh(v/(2q)) sinh(v/(2q_conj))/(v sinh(v/2)) (v>0),
+  A_q(0)=1/2,
+  Delta_(q,beta)(X)=(q q_conj/4) Tr[M_q^(q-1) G_q L_W(X) G_q]
+                    -A_q(beta) H_D(M_q^q).
+The norm is ||X||_(q,D)=(Tr|G_q X G_q|^q)^(1/q), and P_t=exp(-t L_W). No change to trace, generator, signs, energy prefactor, Gibbs field or mass entropy is permitted in covering these targets.
+
+Target 1 — manuscript 定理 15.1
+
+For each fixed n,B,[s_-,s_+] there exists a single 0<rho<1 such that, for every sign matrix, s in the interval, 0<=beta<=B and 0<=beta_j<=beta, all Hermitian X with Tr(DX)=1 and ||X-I||_op<rho have Delta_(s,beta)(X)>=0, with equality exactly at X=I. The same rho works at ties, through any saturation change, and at beta=0. It is independent of every unsaturated gap beta-beta_j. By homogeneity it applies to positive X after normalizing X/Tr(DX), and is strict off X=lambda I (the Gibbs ray M_s=lambda D^(1/s)). No dimension-uniform rho is asserted.
+
+The proof obligations include the actual signed degree/frequency Hessian; all complex coherence quadratures; the complete minimized quartic over all transverse and spectator directions; its separate strictly positive tracial value; parity-equivariant analytic reduction in fixed base-kernel coordinates; nonnegativity of the reduced quadratic even across saturation changes; and compact coverage of the finite-dimensional parameter family and finite sign set. A fixed positive unsaturated gap would weaken the target and does not cover it.
+
+Target 2 — manuscript 定理 16.1
+
+For the same fixed n,B and real exponent interval there is one neighborhood as above, common to all actual tuples beta_j in [0,B], signs, s<r in the interval, and finite t>=0. Put b_*=max_j beta_j,
+  R_b(q)=sinh((1-1/q)b/2)/sinh(b/(2q)) (b>0), R_0(q)=q-1,
+  T(s,r,b_*)=(1/2) log(R_(b_*)(r)/R_(b_*)(s)).
+For every positive X in that normalized neighborhood and t>=T,
+  ||P_t X||_(r,D)<=||X||_(s,D),
+strictly for every nonscalar X, also at the threshold. For each tuple, s<r and 0<=t<T there are faithful positive inputs arbitrarily close to I that violate this norm inequality. This proves the exact local threshold for positive inputs, not arbitrary non-Hermitian inputs. Ties and b_*=0 are included, with T(s,r,0)=(1/2)log((r-1)/(s-1)). No uniform positive strictness margin as r-s tends to zero is asserted.
+
+The sufficiency obligations are the real-exponent differentiation formula, q'=4(q-1)A_q(b_*), exact integration to T, and preservation of the common neighborhood by the literal unital Gibbs-preserving semigroup. Necessity uses an ACTUAL original signed eigenvector U=W_j+W_j* for a maximal-bias mode: L_WU=U, Tr(DU)=0, U^2=I. Its spectator string does not change the one-qubit norm; an unsigned last-mode flip is literal only after the complete conjugate-frame transport, not merely after a signed permutation. The faithful witnesses are I+eta U, 0<|eta|<1, with output-minus-input log-norm leading coefficient
+  sqrt(d_0 d_1)[exp(-2t) R_(b_*)(r)-R_(b_*)(s)] eta^2,
+where d_1/d_0=exp(b_*). The coefficient is positive below T.
+
+Exact ordinary proof and review companions
+
+docs/develop/wu-uniform-saturation-crossing-20261203/author/proof.txt
+  7756 bytes; SHA256 4149045703de432f8ee234890469cf1c757b11380575088f204fe13408fcbfbd
+
+docs/develop/wu-uniform-saturation-crossing-20261203/author/sharp-local-time.txt
+  3934 bytes; SHA256 c8d799a1c1693ba9467b569526a46f04afce9be533325e8e23a6972db1a891b4
+
+docs/develop/wu-uniform-saturation-crossing-20261203/audit/review.txt
+  11599 bytes; SHA256 b837843723da93f694e2b45d414f90dd850c38c4ffa29afe605973dce585d7aa
+
+The preserved source recheck records APPROVE for both exact proof inputs and verifies their physical dependencies. Its §6 supplies the frame clarification just used. Proof attribution belongs to the supplied author task next-wu-uniform-saturation-crossing-20261203; independent checking attribution belongs to the supplied source-recheck task. Wu retains original source and conjecture attribution. This editor claims no new independent verdict or literature novelty survey.
+
+Formalization and intake boundary
+
+This is a staged formalization addendum, not a Lean submission or acceptance receipt. No compiler, ingestion, atom creation, cover, settlement, or official acceptance occurred here. The predecessor's 809 lines and tail anchor are preserved exactly. Integrate the append after §14 and after the existing final anchor. On a changed upstream volume, preserve all intervening bytes and reconcile numbering without touching previously published content.
+
+The integration owner may later use the canonical scoped writer on this volume, inspect the new claim text and append-only generated write set, and carry its real source/atom/revision identities into this request. Do not invent those IDs from the manuscript labels. Future frozen declarations must match the full statements above before any cover is recorded. Existing source metadata, atoms, outstanding records and their dispositions remain unchanged by this packet.
+
+Global q-Araki-Woods Conjecture 3.14, the all-state inequality outside these neighborhoods, dimension-uniform radii, unbounded cap/exponent ranges and exponent endpoint 1 remain open here. Keep #1144 open; do not close it or assert completion based on this local publication. Caller owns integration; user owns scope. No remote publication or issue comment was posted by this staging worker.

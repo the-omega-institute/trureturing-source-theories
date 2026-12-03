@@ -1,0 +1,44 @@
+## 15. A common local Wu neighborhood through saturation changes
+
+This append follows §14 at Theory PR [#253](https://github.com/the-omega-institute/trureturing-source-theories/pull/253), merge `93b23f889cbbf1abd081fb8786daabbef4d114a2`. It adds the two approved local results in the complete [uniform-neighborhood proof][crossing-proof] and [sharp-time proof][crossing-time], with the independent [physical-source recheck][crossing-review]. Sections 15–16 concern arbitrary exchange signs at each fixed finite number of modes. They extend the available local scope without changing any earlier byte, numbering, authorship, or ledger disposition. The statements of what was open when §§1–14 were written retain their historical meaning. Requests [#1144][request1144] remains the advancement thread.
+
+For this append, let $n\ge1$ be a fixed finite number of modes. Write $\varepsilon_{ij}\in\{1,-1\}$ for arbitrary symmetric exchange signs, $\beta_j\ge0$ for the actual biases, and $\beta$ for a cap satisfying $\beta_j\le\beta$. All traces are ordinary matrix traces. To distinguish the Gibbs occupation weight from the cap, put
+
+$$
+a_j=(1+e^{\beta_j})^{-1},\qquad b_j=1-a_j,\qquad
+D=\bigotimes_{j=1}^n\operatorname{diag}(a_j,b_j),\qquad
+G_s=D^{1/(2s)},\quad M_s=G_sXG_s,\quad s'=s/(s-1).
+\tag{15.1}
+$$
+
+Here $L=L_W$ is Wu's original signed-Wick degree generator, and $P_t=e^{-tL}$. Its physical Lindblad realization is important. With $\ell_j=|0\rangle\langle1|$ on site $j$, $Z_j=I-2N_j$, and occupation bits $\mathbf m$, define
+
+$$
+\begin{gathered}
+W_j=\left(\prod_{i<j:\,\varepsilon_{ij}=-1}Z_i\right)\ell_j,
+\qquad C|\mathbf m\rangle=(-1)^{\sum_{i<j:\,\varepsilon_{ij}=-1}m_im_j}|\mathbf m\rangle,\\
+V_j=CW_jC=\left(\prod_{k>j:\,\varepsilon_{jk}=-1}Z_k\right)\ell_j,
+\qquad K_V(Y)=\tfrac12\{V^\ast V,Y\}-V^\ast YV,\\
+L_W=\sum_j\bigl(2a_jK_{V_j}+2b_jK_{V_j^\ast}\bigr)
+=\operatorname{Ad}_C\,L_{\rm bare}\,\operatorname{Ad}_C,
+\qquad L_{\rm bare}=\sum_j\bigl(2a_jK_{W_j}+2b_jK_{W_j^\ast}\bigr).
+\end{gathered}
+\tag{15.2}
+$$
+
+The recheck verifies these identities for every sign matrix and identifies $L_W$ with the original degree action on the whole matrix algebra. Since $CD=DC$, this conjugation preserves positivity, the energy and entropy below, sandwiched norms, and operator-norm distance from $I$. In the two-CAR realization of §2 the literal jumps give $L_{\rm bare}$; (15.2) is the precise transport to the original Wick frame. A bare jump or unsigned flip is not silently substituted for an original Wick eigenvector.
+
+Use the same coefficient $A_s$ as (2.3), including $A_s(0)=1/2$, and set
+
+$$
+\begin{aligned}
+\mathcal H_D(Q)&=\operatorname{Tr}[Q(\log Q-\log D)]
+-\operatorname{Tr}(Q)\log\operatorname{Tr}(Q),\\
+\Delta_{s,\beta}(X)&=\frac{ss'}4\operatorname{Tr}\bigl[M_s^{s-1}G_sL(X)G_s\bigr]
+-A_s(\beta)\mathcal H_D(M_s^s).
+\end{aligned}
+\tag{15.3}
+$$
+
+The actual biases and signs in $D,L$ remain implicit in $\Delta_{s,\beta}$. Formula (15.3) is precisely the deficit in Wu v1 (3.54), with the source's coefficient (3.55); it retains both the Gibbs field and the mass-normalization entropy term. It is homogeneous of degree $s$ in positive scaling of $X$. Near the normalized Gibbs point $X=I$ it is real analytic in the Hermitian entries, real exponent, cap, and actual biases.
+
