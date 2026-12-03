@@ -2436,3 +2436,51 @@ $$
 This is convex on the cube because $0\le\beta_T\le1$ and $(\sum_i a_i)^2\le N\sum_i a_i^2$. A maximum occurs at a vertex by expressing every point as a convex combination of the vertices. There $\sum_i a_i^2=N$, and the minimal absolute sign sum is zero for even $N$ and one for odd $N$. These endpoint values occur on the actual deterministic designs $a_iV_B$. The polynomial projection limit of Theorem 32.1 is $\beta_T\to1-e^{-2\lambda^2}$, giving the odd-record formula. The graph and the hidden zero-flux action stay fixed in this time limit.
 
 ## 追加锚（本行以下为增补区）
+
+## 34. Exact record contrasts for shared heat-current nuisance
+
+Use the physical Robin pair, Brownian observations of integrated current, and zero-net pathwise input budgets of §§30–33. Keep the selected hidden action fixed and use a sufficiently short window for its physical envelope. The noise variance rate is $\sigma^2$ with $\sigma>0$, and each budget satisfies $0<B_i\le T/2$. On each label the deterministic nuisance lies in $L\otimes L^2(0,T)$ for a known record subspace $L\subseteq\mathbb R^N$. The time functions are fixed before the private seed. Let $P$ be the Euclidean projection onto $L^\perp$. The admissible policies may adapt within and across records. Their observation laws are well posed as in §31.
+
+**Theorem 34.1 (Exact minimax energy for a known record subspace).** For equal positive budgets and the physical envelope $h_B$ of §30, put $E_B=\|h_B\|_2^2$ and $C(L)=\max_{s\in\{-1,1\}^N}\|Ps\|^2$. The minimax error is
+$$
+\Phi\!\left(-\frac{\sqrt{E_B C(L)}}{2\sigma}\right).
+$$
+Opposing pulses with a deterministic maximizing sign vector attain it.
+
+Take increasing finite-dimensional time subspaces $F_m$ with dense union. For nuisance restricted to $L\otimes F_m$, the proof of Theorem 31.1 on the concatenated reset intervals gives the exact deterministic projected energy
+$$
+J_m=\max_{h}\|(I-\Pi_{L\otimes F_m})h\|_2^2 .
+$$
+Here $h$ ranges over the compact set of actual deterministic gap tuples. It is compact because the bounded pathwise input sets are weak-star compact and the Volterra convolution against the continuous gap kernel has a uniformly equicontinuous image. Pointwise convergence under weak-star convergence and the uniform modulus give uniform convergence on the time interval. Orthogonal projection onto $L\otimes F_m$ converges strongly to that onto $L\otimes L^2$, uniformly on this compact set by the projection norm bound and a finite net. Thus $J_m$ tends to $J=\max_h\|Ph\|_2^2$. The restricted nuisance minimax risks give lower bounds on the full minimax risk and converge to the Gaussian expression with energy $J$.
+
+At every time the simultaneous physical envelope puts $h(t)$ in $|h_B(t)|[-1,1]^N$. The positive semidefinite quadratic $v\mapsto\|Pv\|^2$ is convex and achieves its cube maximum at a sign vertex. Hence $J\le E_B C(L)$. The same sign vertex is realized at every time by the corresponding signed physical pulses, giving equality. A projected matched-filter test cancels every $L\otimes L^2$ drift and gives the attained Gaussian error. The lower bound from finite-dimensional restrictions holds for arbitrary controls allowed by the sequential observation model.
+
+**Corollary 34.2 (Exact shared drift and integer calibration).** If $L=\operatorname{span}\{a\}$ for a known nonzero gain vector $a$, the information coefficient is
+$$
+C(L)=N-\frac{\min_{s\in\{-1,1\}^N}(a^\top s)^2}{\|a\|^2}.
+$$
+For $a=\mathbf1$ this is $N$ at even $N$ and $N-1/N$ at odd $N$. For positive binary integer gains, deciding whether the entire known-background information $N E_B$ is attainable is weakly NP-complete. If it is unattainable the information loss is at least $E_B/\|a\|^2$.
+
+The displayed formula is the projection onto the orthogonal complement of $a$. With integer gains, an equal-sum partition is equivalent to a sign vector of zero sum against $a$, with the gains as weights. If no such sum exists its absolute value is at least one. Subset-sum dynamic programming in the total gain finds a minimizing absolute sum and yields the attaining pulse signs. This classification concerns exact balance of the deterministic physical design.
+
+**Proposition 34.3 (Different reset budgets).** Fix the number $N$ of records. Allow positive budgets $B_i\le T/2$ and a known subspace $L$ that can vary with $T$. Write $u_T(t)=\exp[-A(T-t)/T^2]$, $a_i=|h_{B_i}(T)|$, and
+$$
+Q_T=\max_{s\in\{-1,1\}^N}\|P\operatorname{diag}(a)s\|^2.
+$$
+The exact optimal projected energy $J_T$ satisfies $\sqrt{J_T}=\|u_T\|_2\sqrt{Q_T}(1+o(1))$ uniformly in the budgets and subspace. If $Q_T=0$ then $J_T=0$. The signed envelope pulses of a maximizing vertex attain the leading energy.
+
+Section 32 gives $h_i=b_i u_T+r_i$ with $|b_i|\le a_i$ and $\|r_i\|_2\le\eta(T)a_i\|u_T\|_2$ for a common $\eta(T)\to0$. The same bounds apply to the signed envelope pulses, which realize every vertex coefficient vector. By averaging squared norms over independent fair signs, $Q_T\ge\sum_i a_i^2\|Pe_i\|^2$, with $e_i$ the record basis. The projected residual obeys
+$$
+\|P r\|_2\le\sum_i\|Pe_i\|\|r_i\|_2\le\sqrt N\eta(T)\sqrt{Q_T}\|u_T\|_2 .
+$$
+The same uniform error thus controls both the maximal norm and the value at a maximizing pulse tuple, including arbitrarily small projected amplitudes. Compact exhaustion as in Theorem 34.1 proves the exact Gaussian reduction for the different physical budget sets.
+
+**Proposition 34.4 (Affine reset drift and uncertain loadings).** For three equal-budget resets with arbitrary time functions in the affine reset subspace $L=\operatorname{span}\{(1,1,1),(-1,0,1)\}$, the optimal energy is $8E_B/3$. For any fixed signed-pulse tuple, an arbitrarily small open neighborhood of the constant loading vector permits indistinguishable labels if the shared drift amplitude is unbounded.
+
+For the first statement, $L^\perp$ is generated by $(1,-2,1)$, whose squared projection on the sign vector $(1,-1,1)$ is $16/6$ and is maximal by the triangle inequality. The signed pulses and the second-difference matched-filter statistic attain this energy and cancel both time functions throughout the whole window.
+
+For the second statement, write a fixed signed gap as $s h_B$ and let the known mean be subtracted as in §31. Given a loading tolerance $\epsilon>0$, choose $C>\max(1,1/(2\epsilon))$. Use the two fixed label-dependent parameter points with the common current $b=C h_B$ and positive loadings $a_\theta=\mathbf1-\theta s/(2C)$ for $\theta\in\{-1,1\}$. Then $\theta s h_B/2+a_\theta b$ equals $C\mathbf1 h_B$ in both worlds. The displayed indistinguishability holds for the deterministic signed-pulse designs. A design that learns the unknown loadings or uses nonseparable time codes requires a separate analysis.
+
+The lower-bound experiment uses the fixed-label nuisance conventions and Brownian reset observations of §31. These results use the physical envelopes of §30 and the uniform boundary layer of §32.
+
+## 追加锚（本行以下为增补区）

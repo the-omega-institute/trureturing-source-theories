@@ -1,0 +1,4 @@
+## 34. Exact record contrasts for shared heat-current nuisance
+
+Use the physical Robin pair, Brownian observations of integrated current, and zero-net pathwise input budgets of §§30–33. Keep the selected hidden action fixed and use a sufficiently short window for its physical envelope. The noise variance rate is $\sigma^2$ with $\sigma>0$, and each budget satisfies $0<B_i\le T/2$. On each label the deterministic nuisance lies in $L\otimes L^2(0,T)$ for a known record subspace $L\subseteq\mathbb R^N$. The time functions are fixed before the private seed. Let $P$ be the Euclidean projection onto $L^\perp$. The admissible policies may adapt within and across records. Their observation laws are well posed as in §31.
+

@@ -1,0 +1,8 @@
+**Corollary 34.2 (Exact shared drift and integer calibration).** If $L=\operatorname{span}\{a\}$ for a known nonzero gain vector $a$, the information coefficient is
+$$
+C(L)=N-\frac{\min_{s\in\{-1,1\}^N}(a^\top s)^2}{\|a\|^2}.
+$$
+For $a=\mathbf1$ this is $N$ at even $N$ and $N-1/N$ at odd $N$. For positive binary integer gains, deciding whether the entire known-background information $N E_B$ is attainable is weakly NP-complete. If it is unattainable the information loss is at least $E_B/\|a\|^2$.
+
+The displayed formula is the projection onto the orthogonal complement of $a$. With integer gains, an equal-sum partition is equivalent to a sign vector of zero sum against $a$, with the gains as weights. If no such sum exists its absolute value is at least one. Subset-sum dynamic programming in the total gain finds a minimizing absolute sum and yields the attaining pulse signs. This classification concerns exact balance of the deterministic physical design.
+
