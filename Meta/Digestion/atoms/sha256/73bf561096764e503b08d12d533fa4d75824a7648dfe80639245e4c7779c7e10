@@ -1,0 +1,41 @@
+**Theorem 9.2 (Singly exponential critical decision and earliest BFS).** For the same input with $2u+v=0$, existence and the earliest binary horizon are computable in $2^{p(L)}$ bit operations for some polynomial $p$ of the input length $L$. Consequently all rational affine normals admit exact terminal-face decision on this physical trajectory.
+
+*Proof.* Test zero first and divide the equality by $u\ne0$ to write $x_n-2y_n=a-k\theta$. At a positive hit, comparison of coefficients requires $a\in\mathbb Z$ and $k=D_n\in\mathbb Z_{\ge1}$. If these tests fail there is no positive hit. In particular, discrepancy zero only needs the zero-horizon test.
+
+Fix $k\ge1$. On a reverse state with $D_n=k$, put $z=n-1$, $h=\lceil\delta z\rceil$ and $e=h-\delta z$. Direct substitution gives
+
+$$
+x_n=\left\{\frac{z+1-h+e-\delta}{2}\right\},\qquad
+y_n=\left\{\frac{z+1+k-h+e-(1+k)\delta}{4}\right\}.              \tag{9.2}
+$$
+
+For each residue pair $(z,h)\bmod4$ these are piecewise affine functions of $e$, with cuts in $K$. On each piece $x_n-2y_n$ is constant in $e$. Thus the equality and the rectangle test give a finite union of open intervals and singleton cuts, with exact endpoint inclusion and all endpoints in $K$.
+
+Take as initial cuts $0,1$, all boundaries of the two strict legality tests for every digit pair in Lemma 8.2, and every modulo-one and terminal cut from (9.2), for all residue pairs. Keep cuts in $[0,1]$. Repeatedly add every $\phi_{q,r}^{-1}(c)$ lying in $[0,1]$, where $\phi_{q,r}(e)=\delta^2e+b_{q,r}$. This exact pullback closure is finite. Choose a common denominator $N$ so all initial cuts and all $b_{q,r}$ belong to $N^{-1}\mathbb Z[\delta]$. As $\delta$ is a unit, pullbacks stay in this lattice. Under the other real embedding, denoted by a prime, $\delta'=\delta^{-1}>1$ and
+
+$$
+c'\longmapsto\frac{c'-b_{q,r}'}{(\delta')^2}.
+$$
+
+If $B_0=\max_{q,r}|b_{q,r}'|$, every generated conjugate has modulus at most
+
+$$
+C=\max\left(\max_{\text{initial }c}|c'|,\frac{B_0}{(\delta')^2-1}\right).
+$$
+
+The two embeddings of $N^{-1}\mathbb Z[\delta]$ form a discrete lattice, and generated cuts lie in $[0,1]\times[-C,C]$. There are finitely many. Moreover $N,C$ have polynomial binary length in $L$, so the number of these lattice points is at most $2^{p_0(L)}$, and their two integer coefficients have polynomial bit length. This proves both termination and an effective singly exponential bound for constructing the cuts.
+
+Partition $[0,1)$ into singleton cuts and the intervening open intervals. A branch is either illegal on a whole cell or legal on a whole cell, and a legal cell has its image inside one cell: otherwise an intervening target cut would have an unrecorded preimage in the source cell. Singleton images are retained exactly. Form graph states from a cell, the two residues modulo four, and a counter $D\in\{1,\ldots,k\}$. Use (8.2) and (8.3) for edges and discard transitions with counter greater than $k$. This loses no path because the counter never decreases. Initialize with the six exact seed states. Accept precisely states with counter $k$ satisfying the terminal test. Every graph path replays a genuine horizon because legality holds on the entire cell; conversely Lemma 8.2 supplies every positive horizon. Finite reachability therefore decides existence, including equalities on cuts.
+
+For the earliest witness, use multi-source breadth-first search, starting the six seeds in increasing horizon order, and order each vertex's outgoing digits lexicographically by $(q,r)$. This ordering must be justified in physical time. Define the predecessor to be zero on the seeds and, for $n\ge7$, to be
+
+$$
+J(n)=\left\lceil\delta\left(\lceil\delta(n-1)\rceil-1\right)\right\rceil.
+$$
+
+It is nondecreasing and strictly less than $n$. Consequently the depth of a horizon in the predecessor forest is nondecreasing with that horizon, by induction using $\operatorname{depth}(n)=1+\operatorname{depth}(J(n))$ above the seeds. Within a depth, the children of distinct predecessors occupy disjoint ordered fibers of this nondecreasing map. Within one fiber, increasing $q$ increases $t$ to the next block, and increasing $r$ increases $n$ within that block. Induction on depth proves that seed order followed by lexicographic digit order is exactly increasing physical horizon order at each depth.
+
+When distinct paths first reach the same finite graph state, retaining only the first is sound even for earliest hitting. Every suffix of digits is legal and has the same acceptance from either represented error value. Appending that same suffix preserves comparison by depth (smaller depth first), and at equal depth preserves the seed-and-digit order just proved. Thus a discarded later path cannot yield an earlier accepted horizon than the retained path with the same suffix. The first accepting BFS path replays the actual earliest positive hit.
+
+There are at most $16k$ times the number of cells states and at most 36 outgoing digit pairs per state. The numerical value $k$ is at most exponential in its binary length. All graph and cut arithmetic therefore has singly exponential cost. A first-visit path has length at most the number of states. Each reverse update has a fixed integer matrix and bounded digits, so it increases the binary length of $z,h$ by at most a constant. Replaying the BFS witness, including the earliest binary horizon itself, has the same singly exponential bound. $\square$
+

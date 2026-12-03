@@ -1,0 +1,4 @@
+## 9. Exact rational affine faces and their bit costs
+
+Input rationals are encoded in binary, elements of $K$ by their two rational coefficients in the basis $(1,\theta)$, and an output horizon in binary. A closed rectangle may be degenerate and may include a coordinate endpoint $1$; that endpoint is tested literally against the representatives, so the singleton coordinate $1$ is unreachable.
+

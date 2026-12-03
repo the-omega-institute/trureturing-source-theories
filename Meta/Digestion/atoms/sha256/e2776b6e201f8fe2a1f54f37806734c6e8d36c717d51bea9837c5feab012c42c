@@ -1,0 +1,12 @@
+**Lemma 11.1 (Extrema and gap endpoints are in the quadratic field).** Let a finite directed graph have finitely many seeds in $K\cap[0,1]$ and edge maps $\phi(e)=\lambda e+b$ with $\lambda=\delta^2\in(0,1)$ and $b\in K$. Suppose each edge is legal on its whole source cell and maps that cell into its target cell, and all actually reachable values lie in $[0,1]$. Delete states inaccessible from the seeds. For a remaining state $v$, let $C_v$ be the closure of its values reachable by finite seed paths. Then $C_v$ is nonempty compact, both its extrema lie in $K$, and any endpoint belonging to $C_v$ of an open interval $(a,b)$ disjoint from $C_v$ lies in $K$.
+
+*Proof.* Continuity, finite unions and compactness give the exact set identities
+
+$$
+C_v=\operatorname{seeds}(v)\ \cup\!!\bigcup_{w\to v}\phi_{w\to v}(C_w).       \tag{11.1}
+$$
+
+This includes limits on excluded cell boundaries: the affine maps extend continuously there, and their images are limits of legal finite-path values. For each state, its minimum is either a seed or the image of a predecessor minimum, because the edge maps are increasing. Fix one such attaining choice for every state. Following these choices backwards either reaches a seed or repeats a state. In the second case the minimum on the resulting cycle is the unique fixed point of a composition $e\mapsto\lambda^\ell e+B$ with $B\in K$ and $\ell\ge1$. It equals $B/(1-\lambda^\ell)\in K$. Back-substitution gives all preceding minima in $K$. The identical argument with maxima proves the other extremum statement.
+
+Iterating (11.1) to depth $\ell$ expresses $C_v$ as a finite union of seed-path points of length less than $\ell$ and images of sets $C_w$ under length-$\ell$ paths. Every such component has diameter at most $\lambda^\ell$ and has extrema in $K$. Suppose $(a,b)\cap C_v=\varnothing$ and $a\in C_v$. Choose $\ell$ with $\lambda^\ell<b-a$. A component containing $a$ cannot reach $b$ and has no point in $(a,b)$, so its maximum is $a$. Hence $a\in K$. If $b\in C_v$, use the minimum of a component containing $b$. $\square$
+

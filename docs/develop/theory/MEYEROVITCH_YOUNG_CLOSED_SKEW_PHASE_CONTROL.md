@@ -179,3 +179,241 @@ Theorems 3.1 and 4.1 cover the specified skew translation with rational noninteg
 The vector companion extends closed-guard survival to every finite number of skew coordinates using the lattice of actual cut-class sums. Its game transfer keeps a fixed starting Alice phase and both Bob endpoints free. The audited parameter-wall example compares a surviving upper seam lift with a four-step obstruction at the lower lift. [Vector step companion](MEYEROVITCH_YOUNG_QUADRATIC_VECTOR_STEP_SKEW.md)
 
 ## 追加锚（本行以下为增补区）
+
+## 8. The physical zero start and an exact Pell recurrence
+
+This continuation concerns the four rectangles of Proposition 5.1, with their displayed closed domains and translations, and the physical initial score $(0,0,0)$ of Theorem 4.1. Write $\theta=\sqrt2-1$, $K=\mathbb Q(\theta)$ and $\delta=\theta^2=3-2\sqrt2$. In particular $2\theta=1-\delta$, $\delta^{-1}=6-\delta$ and $\delta^2-6\delta+1=0$. All terminal coordinates below are literal representatives in $[0,1)^2$. A terminal guard is tested only at the requested horizon; it is not imposed on every intermediate point. The uniform open-box recurrence in Lemma 2.2 does not by itself decide these exact terminal predicates. [Original physical guard, Proposition 5.1 at the base revision](https://github.com/the-omega-institute/trureturing-source-theories/blob/3576d414aa016530bec4c57021e18c34cddd0feb/docs/develop/theory/MEYEROVITCH_YOUNG_CLOSED_SKEW_PHASE_CONTROL.md#5-rank-four-equality-and-the-six-step-obstruction) · [Physical free-endpoint reduction, Theorem 4.1](#4-primitive-realization-and-the-free-endpoint-value) · [Uniform recurrence, Lemma 2.2](#2-haar-distribution-and-effective-hitting)
+
+**Lemma 8.1 (Unique tight trajectory from actual zero).** The four-rectangle tight relation has exactly one infinite trajectory starting at $(x_0,y_0)=(0,0)$. Put
+
+$$
+S_n=\sum_{j=0}^{n-1}\mathbf1_{[0,1/2)}(\{j\theta\}),\qquad D_n=2S_n-n.
+$$
+
+Its points are $x_n=\{n\theta\}$ and $y_n=\{S_n\theta\}$. We have $D_0=0$ and $D_n\ge1$ for $n\ge1$. The function $D_n$ is exactly computable using $O(\log(n+2))$ quadratic-field arithmetic steps, with operands of $O(\log(n+2))$ bits, and
+
+$$
+D_n\le 2+2\log_2(n+1).
+$$
+
+Every positive integer occurs as some $D_n$.
+
+*Proof.* At zero only branch 1 applies. On the proposed trajectory no positive $x_n$ equals $0$, $1/2$ or $1-\theta$: each such equality would make a nonzero integer multiple of $\theta$ rational. The $y$ wrap ambiguity would require $\{S_n\theta\}=1-\theta$, likewise impossible for $S_n\ge0$. Starting from zero, the four closed branches therefore give the displayed half-open rule uniquely, including its square lifts. The negative connectors and auxiliary part in the realization of Theorem 4.1 supply no additional tight continuation from this phase. This proves the trajectory formula and uniqueness.
+
+Here is the exact block calculation needed for the later reverse construction. For $j\ge0$ put
+
+$$
+d_j=2\mathbf1_{[0,1/2)}(\{j\theta\})-1
+    =(-1)^{\lfloor2j\theta\rfloor}
+    =(-1)^{j-\lceil j\delta\rceil},\qquad
+U_m=\lfloor m/\delta\rfloor=6m-\lceil m\delta\rceil.
+$$
+
+For $m\ge1$ the indices with $\lceil j\delta\rceil=m$ are exactly $U_{m-1}+1,\ldots,U_m$. Their number is five or six, their signs alternate, and their first sign is $d_{m-1}$. An odd block occurs precisely at an upward crossing of $\lceil m\delta\rceil$. Its index is $m=U_{s-1}+1$ for that crossing $s$, and its sum is $d_{U_{s-1}}=d_{s-1}$. Indeed $\lceil U_{s-1}\delta\rceil=s-1$ and the identity for $U_{s-1}$ gives this parity equality, also when $s=1$. Adding the singleton $j=0$ and all completed blocks yields
+
+$$
+D_{U_m+1}=1+D_{\lceil m\delta\rceil}\quad(m\ge0).
+$$
+
+For an arbitrary $n\ge2$ define
+
+$$
+m=\lceil(n-1)\delta\rceil,\qquad
+J=\lceil(m-1)\delta\rceil,\qquad
+r=n-U_{m-1}-1.
+$$
+
+The completed blocks before block $m$ and its first $r$ alternating signs give
+
+$$
+D_n=1+D_J+\mathbf1_{r\ {
+m odd}}(-1)^{m-1-J}.                 \tag{8.1}
+$$
+
+If $m=1$, then $J=0$ and the final sign is positive. Otherwise $1\le J<n$, so induction gives strict positivity. Also $J\le\delta^2(n-1)+1<n/2$ for $n\ge3$; each reduction adds at most two. Together with $D_1=1$, $D_2=2$ this proves the stated bound and logarithmic recursion depth. Exact ceilings of quadratic irrationals are obtained by integer-square-root comparisons, using integers of the stated size. Finally, given $k\ge1$, set $m=U_{k-1}+1$. Then $\lceil m\delta\rceil=k$ and $D_{U_m+1}=1+D_k$. Starting with $D_1=1$ realizes every positive discrepancy. $\square$
+
+**Lemma 8.2 (Complete reverse legal digits).** The six seed horizons $n=1,\ldots,6$, together with the following reverse edges, produce every positive horizon, each with its unique predecessor chain. At a source horizon $J\ge1$ write
+
+$$
+z=J-1,\qquad h=\lceil\delta z\rceil,\qquad e=h-\delta z\in[0,1).
+$$
+
+For $q,r\in\{1,\ldots,6\}$ form
+
+$$
+\begin{aligned}
+t&=6z-h+q,\\
+z^+&=6t-(z+1)+r,\qquad h^+=t+1,\\
+e_{\rm int}&=1+\delta(e-q),\\
+e^+&=\delta^2 e+b_{q,r},\qquad
+b_{q,r}=q+1-\delta(6q-1+r).
+\end{aligned}                                                   \tag{8.2}
+$$
+
+The digit pair is legal exactly when $0<e_{\rm int}<1$ and $0<e^+<1$. Its destination is $n=z^++1>J$, with $h^+=\lceil\delta z^+\rceil$, and
+
+$$
+D_n=D_J+1+\mathbf1_{r\ {
+m odd}}(-1)^{t-J}.                       \tag{8.3}
+$$
+
+Thus the discrepancy increment is zero, one or two, and its value and the new residues $(z^+,h^+)\bmod4$ depend only on $(z,h)\bmod4$ and the digits.
+
+*Proof.* For $n\ge7$, equation (8.1) has $m\ge2$ and $J\ge1$. The integers $t=m-1$ with $\lceil t\delta\rceil=J$ are exactly $U_{J-1}+1,\ldots,U_J$. Hence $t=6z-h+q$ with $1\le q\le6$. The first strict inequality in the lemma is precisely $0<J-\delta t<1$. For this $t$, the integers $n-1$ with $\lceil(n-1)\delta\rceil=t+1$ are $U_t+1,\ldots,U_{t+1}$, giving $z^+=6t-J+r$, $1\le r\le6$. The second strict inequality is precisely $0<t+1-\delta z^+<1$. These endpoints are strict because $t,z^+$ are positive integers and $\delta$ is irrational. Expanding this last error using $\delta^2-6\delta+1=0$ gives (8.2). Conversely, the two inequalities certify exactly those two ceilings, so reconstruct (8.1) with its unique $m,J,r$. They also force $n\ge7$ and $J<n$. Horizons with $m=1$, together with $n=1$, are precisely the six seeds. Equation (8.3) follows from (8.1), and its parity follows from the displayed integer formulas. $\square$
+
+## 9. Exact rational affine faces and their bit costs
+
+Input rationals are encoded in binary, elements of $K$ by their two rational coefficients in the basis $(1,\theta)$, and an output horizon in binary. A closed rectangle may be degenerate and may include a coordinate endpoint $1$; that endpoint is tested literally against the representatives, so the singleton coordinate $1$ is unreachable.
+
+**Theorem 9.1 (Polynomial cost away from the critical normal).** Given a closed $K$-endpoint rectangle $R\subseteq[0,1]^2$, $(u,v)\in\mathbb Q^2\setminus\{(0,0)\}$ with $2u+v\ne0$, and $\gamma\in K$, one can decide whether
+
+$$
+(x_n,y_n)\in R,\qquad ux_n+vy_n=\gamma
+$$
+
+for some $n\ge0$, and return the earliest such $n$, with a number of bit operations polynomial in the input length.
+
+*Proof.* Test $n=0$ separately. Clear denominators of the normal, scaling $\gamma$ at the same time, to make $u,v$ integers, and write the scaled target $a+b\theta$ with $a,b\in\mathbb Q$. Since $x_n=n\theta-\lfloor n\theta\rfloor$ and $y_n=S_n\theta-\lfloor S_n\theta\rfloor$, a hit requires $b\in\mathbb Z$ and
+
+$$
+2b=(2u+v)n+vD_n.                                                \tag{9.1}
+$$
+
+If $b$ is not integral reject positive horizons. Put $A=2u+v$. Since $|A|\ge1$, Lemma 8.1 bounds every candidate by
+
+$$
+n\le2|b|+|v|(2+2\log_2(n+1)).
+$$
+
+Let $M=2+2|b|+4|v|$ and $B=\max(16,4M^2)$. For $n\ge16$, the elementary inequality $1+\log_2(n+1)\le2\sqrt n$ gives $n\le4M^2$; hence $n\le B$ in all cases. There are only $O(\log(M+2))$ possible integers $D$ in $1\le D\le2+2\log_2(B+1)$. For each, solve (9.1) for $n=(2b-vD)/A$ and retain positive integral candidates. Compute the actual $D_n$ by Lemma 8.1, $S_n=(n+D_n)/2$, and the two exact representatives. Check the full equality, including its rational coefficient, and all closed inequalities of $R$. Take the smallest accepted $n$. The bound $B$ has polynomial binary length, so all these operations and the output have polynomial cost. $\square$
+
+**Theorem 9.2 (Singly exponential critical decision and earliest BFS).** For the same input with $2u+v=0$, existence and the earliest binary horizon are computable in $2^{p(L)}$ bit operations for some polynomial $p$ of the input length $L$. Consequently all rational affine normals admit exact terminal-face decision on this physical trajectory.
+
+*Proof.* Test zero first and divide the equality by $u\ne0$ to write $x_n-2y_n=a-k\theta$. At a positive hit, comparison of coefficients requires $a\in\mathbb Z$ and $k=D_n\in\mathbb Z_{\ge1}$. If these tests fail there is no positive hit. In particular, discrepancy zero only needs the zero-horizon test.
+
+Fix $k\ge1$. On a reverse state with $D_n=k$, put $z=n-1$, $h=\lceil\delta z\rceil$ and $e=h-\delta z$. Direct substitution gives
+
+$$
+x_n=\left\{\frac{z+1-h+e-\delta}{2}\right\},\qquad
+y_n=\left\{\frac{z+1+k-h+e-(1+k)\delta}{4}\right\}.              \tag{9.2}
+$$
+
+For each residue pair $(z,h)\bmod4$ these are piecewise affine functions of $e$, with cuts in $K$. On each piece $x_n-2y_n$ is constant in $e$. Thus the equality and the rectangle test give a finite union of open intervals and singleton cuts, with exact endpoint inclusion and all endpoints in $K$.
+
+Take as initial cuts $0,1$, all boundaries of the two strict legality tests for every digit pair in Lemma 8.2, and every modulo-one and terminal cut from (9.2), for all residue pairs. Keep cuts in $[0,1]$. Repeatedly add every $\phi_{q,r}^{-1}(c)$ lying in $[0,1]$, where $\phi_{q,r}(e)=\delta^2e+b_{q,r}$. This exact pullback closure is finite. Choose a common denominator $N$ so all initial cuts and all $b_{q,r}$ belong to $N^{-1}\mathbb Z[\delta]$. As $\delta$ is a unit, pullbacks stay in this lattice. Under the other real embedding, denoted by a prime, $\delta'=\delta^{-1}>1$ and
+
+$$
+c'\longmapsto\frac{c'-b_{q,r}'}{(\delta')^2}.
+$$
+
+If $B_0=\max_{q,r}|b_{q,r}'|$, every generated conjugate has modulus at most
+
+$$
+C=\max\left(\max_{\text{initial }c}|c'|,\frac{B_0}{(\delta')^2-1}\right).
+$$
+
+The two embeddings of $N^{-1}\mathbb Z[\delta]$ form a discrete lattice, and generated cuts lie in $[0,1]\times[-C,C]$. There are finitely many. Moreover $N,C$ have polynomial binary length in $L$, so the number of these lattice points is at most $2^{p_0(L)}$, and their two integer coefficients have polynomial bit length. This proves both termination and an effective singly exponential bound for constructing the cuts.
+
+Partition $[0,1)$ into singleton cuts and the intervening open intervals. A branch is either illegal on a whole cell or legal on a whole cell, and a legal cell has its image inside one cell: otherwise an intervening target cut would have an unrecorded preimage in the source cell. Singleton images are retained exactly. Form graph states from a cell, the two residues modulo four, and a counter $D\in\{1,\ldots,k\}$. Use (8.2) and (8.3) for edges and discard transitions with counter greater than $k$. This loses no path because the counter never decreases. Initialize with the six exact seed states. Accept precisely states with counter $k$ satisfying the terminal test. Every graph path replays a genuine horizon because legality holds on the entire cell; conversely Lemma 8.2 supplies every positive horizon. Finite reachability therefore decides existence, including equalities on cuts.
+
+For the earliest witness, use multi-source breadth-first search, starting the six seeds in increasing horizon order, and order each vertex's outgoing digits lexicographically by $(q,r)$. This ordering must be justified in physical time. Define the predecessor to be zero on the seeds and, for $n\ge7$, to be
+
+$$
+J(n)=\left\lceil\delta\left(\lceil\delta(n-1)\rceil-1\right)\right\rceil.
+$$
+
+It is nondecreasing and strictly less than $n$. Consequently the depth of a horizon in the predecessor forest is nondecreasing with that horizon, by induction using $\operatorname{depth}(n)=1+\operatorname{depth}(J(n))$ above the seeds. Within a depth, the children of distinct predecessors occupy disjoint ordered fibers of this nondecreasing map. Within one fiber, increasing $q$ increases $t$ to the next block, and increasing $r$ increases $n$ within that block. Induction on depth proves that seed order followed by lexicographic digit order is exactly increasing physical horizon order at each depth.
+
+When distinct paths first reach the same finite graph state, retaining only the first is sound even for earliest hitting. Every suffix of digits is legal and has the same acceptance from either represented error value. Appending that same suffix preserves comparison by depth (smaller depth first), and at equal depth preserves the seed-and-digit order just proved. Thus a discarded later path cannot yield an earlier accepted horizon than the retained path with the same suffix. The first accepting BFS path replays the actual earliest positive hit.
+
+There are at most $16k$ times the number of cells states and at most 36 outgoing digit pairs per state. The numerical value $k$ is at most exponential in its binary length. All graph and cut arithmetic therefore has singly exponential cost. A first-visit path has length at most the number of states. Each reverse update has a fixed integer matrix and bounded digits, so it increases the binary length of $z,h$ by at most a constant. Replaying the BFS witness, including the earliest binary horizon itself, has the same singly exponential bound. $\square$
+
+## 10. Conjugate reduction of exact algebraic curves
+
+**Theorem 10.1 (Finite horizon and critical-line covering).** For a nonzero $P\in K[X,Y]$, one can compute integers $N\ge0$ and $k_{\max}\ge0$ such that every zero-start orbit hit of $P(x_n,y_n)=0$ either has $n\le N$ or belongs to one of the finitely many critical lines
+
+$$
+x_n-2y_n=a-k\theta,\qquad
+1\le k\le k_{\max},\quad a\in\mathbb Z,\quad -2<a-k\theta<1.
+$$
+
+This is a covering of possible hits, with the original polynomial equality still to be checked on each line.
+
+*Proof.* Conjugate the equality in $K$. Set $U=x_n'$ and $V=x_n'-2y_n'$. The representative formulas give
+
+$$
+U=x_n-2\sqrt2\,n,\qquad
+V=x_n-2y_n+2\sqrt2\,D_n.
+$$
+
+Thus $|U|\ge n$ for $n\ge1$, whereas $|V|\le2+2\sqrt2D_n\le C_2(1+\log(n+2))$ for an effective constant $C_2$. The invertible substitution gives a nonzero polynomial
+
+$$
+Q(U,V)=P'\left(U,\frac{U-V}{2}\right)=\sum_{j=0}^m a_j(V)U^j,
+\qquad a_m\ne0.
+$$
+
+Choose computable $V_0,C_0,C_1\ge1$ and integer $d\ge0$ so for $|V|\ge V_0$,
+
+$$
+|a_m(V)|\ge C_0^{-1},\qquad
+|a_j(V)|\le C_1(1+|V|)^d\quad(0\le j\le m).
+$$
+
+For example, leading-coefficient dominance outside a computable interval gives the lower bound, and coefficient sums give the upper bounds. If $m=0$, no such $V$ is a root. If $m\ge1$, moving the lower terms and using $|U|\ge1$ gives
+
+$$
+|U|\le m C_0C_1(1+|V|)^d.
+$$
+
+Therefore a root with $|V|\ge V_0$ must satisfy $n\le C_3(1+\log(n+2))^d$ for an effective $C_3$. This gives a computable finite horizon bound. Explicitly, on $2^j\le n<2^{j+1}$ the right side is at most $C_4(j+4)^d$. For $j\ge4d+4$ the ratio $C_4(j+4)^d/2^j$ decreases by a factor at most $e^{1/4}/2<1$ at each increment. Search until it is below one; all larger dyadic blocks are then excluded. Take the resulting power of two as $N$.
+
+For any later root we have $|V|<V_0$. Since $|x_n-2y_n|<2$, this forces $D_n<(V_0+2)/(2\sqrt2)$; choose an integer upper bound $k_{\max}$. Finally
+
+$$
+x_n-2y_n=-D_n\theta-\lfloor n\theta\rfloor+2\lfloor S_n\theta\rfloor.
+$$
+
+The last two terms are an integer $a$, and the physical range is $(-2,1)$. There are only finitely many such $a$ for each of the finitely many $k$. The zero horizon is already in the direct finite part. $\square$
+
+## 11. Graph closure extrema and algebraic terminal cuts
+
+**Lemma 11.1 (Extrema and gap endpoints are in the quadratic field).** Let a finite directed graph have finitely many seeds in $K\cap[0,1]$ and edge maps $\phi(e)=\lambda e+b$ with $\lambda=\delta^2\in(0,1)$ and $b\in K$. Suppose each edge is legal on its whole source cell and maps that cell into its target cell, and all actually reachable values lie in $[0,1]$. Delete states inaccessible from the seeds. For a remaining state $v$, let $C_v$ be the closure of its values reachable by finite seed paths. Then $C_v$ is nonempty compact, both its extrema lie in $K$, and any endpoint belonging to $C_v$ of an open interval $(a,b)$ disjoint from $C_v$ lies in $K$.
+
+*Proof.* Continuity, finite unions and compactness give the exact set identities
+
+$$
+C_v=\operatorname{seeds}(v)\ \cup\!!\bigcup_{w\to v}\phi_{w\to v}(C_w).       \tag{11.1}
+$$
+
+This includes limits on excluded cell boundaries: the affine maps extend continuously there, and their images are limits of legal finite-path values. For each state, its minimum is either a seed or the image of a predecessor minimum, because the edge maps are increasing. Fix one such attaining choice for every state. Following these choices backwards either reaches a seed or repeats a state. In the second case the minimum on the resulting cycle is the unique fixed point of a composition $e\mapsto\lambda^\ell e+B$ with $B\in K$ and $\ell\ge1$. It equals $B/(1-\lambda^\ell)\in K$. Back-substitution gives all preceding minima in $K$. The identical argument with maxima proves the other extremum statement.
+
+Iterating (11.1) to depth $\ell$ expresses $C_v$ as a finite union of seed-path points of length less than $\ell$ and images of sets $C_w$ under length-$\ell$ paths. Every such component has diameter at most $\lambda^\ell$ and has extrema in $K$. Suppose $(a,b)\cap C_v=\varnothing$ and $a\in C_v$. Choose $\ell$ with $\lambda^\ell<b-a$. A component containing $a$ cannot reach $b$ and has no point in $(a,b)$, so its maximum is $a$. Hence $a\in K$. If $b\in C_v$, use the minimum of a component containing $b$. $\square$
+
+**Theorem 11.2 (Effective algebraic endpoint tests at fixed discrepancy).** Given $k\ge1$ and a semialgebraic terminal condition on $(x_n,y_n)$ with effectively given real algebraic coefficients, it is decidable whether a horizon with $D_n=k$ satisfies that condition.
+
+*Proof.* For each residue pair in (9.2), substitution and univariate real-algebraic root isolation partition the terminal condition into finitely many intervals and singleton points of $e$, with real algebraic endpoints and the prescribed open or closed inclusion. Membership of an algebraic number in $K$ is decidable, for example by exact arithmetic in the compositum of its number field with $K$ and testing whether its coordinates outside the $K$ subspace vanish.
+
+Build the finite graph of Theorem 9.2, putting every terminal cut that belongs to $K$ into its initial cuts, as well as the branch and modulo-one cuts. Leave terminal endpoints outside $K$ out of this cut construction. On a cell, any restriction from a $K$ endpoint is constant, so retain exactly the states and terminal singleton cells permitted by that restriction; this filtering concerns terminal acceptance, not the intermediate graph paths. Singleton terminal targets in $K$ are decided by reachability of their singleton cells with the required residues and counter. Singleton targets outside $K$ are impossible, since all finite-path values lie in $K$. Inclusion at a non-$K$ endpoint can be replaced by exclusion for the same reason.
+
+It remains, state by state with counter $k$, to test an open interval $I$ whose finite endpoints lie outside $K$. One-sided intervals are allowed; replace an infinite far endpoint by a bound outside $[0,1]$ lying outside $K$. Apply Lemma 11.1 to the full accessible graph, retaining counters $1,\ldots,k$. If $I$ meets $C_v$ in its interior, the definition of closure supplies a reachable value inside $I$. If it does not, the gap-endpoint conclusion prevents contact at either endpoint of $I$, so the compact set $C_v$ has positive distance from $I$ (unless it is empty, a case already removed). This also proves the assertion for a one-sided interval.
+
+Both alternatives have effective semidecisions. For a positive answer enumerate finite paths and compare their exact $K$ values to the algebraic endpoints. For a negative answer, expand (11.1) to depth $\ell$, replacing each terminal $C_w$ in that expansion by $[0,1]$ and retaining the finite seed-path points. This gives a finite union $O_{v,\ell}$ of closed intervals and points, containing $C_v$. Every length-$\ell$ cylinder begins at an accessible state $w$. Choose one actual reachable value at $w$; extending along that cylinder gives a value in $C_v$ within $\lambda^\ell$ of every point of the cylinder interval. Thus every point of $O_{v,\ell}$ is within $\lambda^\ell$ of $C_v$. When $C_v$ has positive distance from $I$, an expansion eventually has $O_{v,\ell}\cap I=\varnothing$, certified by exact algebraic comparisons. Alternate these two searches. One terminates by the preceding dichotomy. The finite union over intervals, residues and terminal states decides the requested predicate, preserving every equality and endpoint convention. $\square$
+
+## 12. Closed semialgebraic zero-start hitting and the original question
+
+**Theorem 12.1 (Exact semialgebraic hitting from physical zero).** For the unique trajectory of Lemma 8.1, it is decidable whether there exists $n\ge0$ with $(x_n,y_n)$ in any given closed semialgebraic subset of the physical square, described by finitely many effectively given real algebraic polynomial signs and equalities. If a hit exists, the earliest horizon can be returned in binary. The same decidability assertion holds for arbitrary Boolean combinations of such conditions. The polynomial and singly exponential bit bounds of Theorems 9.1 and 9.2 apply to their stated rational affine subclasses; no corresponding bound is asserted here for the general semialgebraic problem.
+
+*Proof.* Effective real algebraic procedures decide whether the set has nonempty Euclidean interior. If so, Lemma 2.2 applied to this trajectory gives a hit: every nonempty open part contains an interior box. Exact sequential enumeration of the orbit finds the earliest one.
+
+Suppose instead that the interior is empty. After evaluating identically zero and constant defining polynomials, every member of the set lies on the zero set of a nonzero defining polynomial or on a side of the square. Indeed, away from this finite union all polynomial signs and square constraints are constant on a neighborhood; membership would give an interior neighborhood. Include the square boundary polynomials $X,Y,X-1,Y-1$ among the candidates.
+
+First assume all coefficients lie in $K$. Apply Theorem 10.1 to each candidate polynomial. This gives a finite list of direct horizons and critical lines covering every possible hit. At the direct horizons compute the orbit exactly and test the original Boolean formula. On every critical line $x-2y=a-k\theta$, retain its line equality together with the original formula and use Theorem 11.2 at discrepancy $k$. This finite union decides existence. If any branch is positive, direct exact enumeration from zero terminates at the earliest horizon; existence has already been decided, so this last search is an effective total witness procedure on positive instances.
+
+For arbitrary real algebraic coefficients take a finite compositum $E$ containing them and $K$. Expand each nonzero candidate polynomial in a $K$-basis of $E$ as $P=\sum_i\beta_iP_i$ with $P_i\in K[X,Y]$. At every orbit point, which lies in $K^2$, $P=0$ forces every $P_i=0$ by linear independence. Choose any nonzero $P_i$ and apply Theorem 10.1 to obtain a covering of all possible zeros of $P$ along the orbit. Keep the original algebraic signs and equalities in all finite and critical-line tests. Theorem 11.2 already admits these coefficients and endpoints. Hence the same finite reduction works. Literal representative endpoints, including unattainable singleton coordinate $1$, are preserved throughout. $\square$
+
+Tom Meyerovitch and Aidan Young's *Rationality and computability of the covering radius for sofic shifts*, arXiv:2603.21449v1, equation (6), defines $V(G,H,P)=\lim_{n\to\infty}V_n(G,H,P)/n$. The displayed finite-horizon definition immediately before it is the maximum over whole Alice walks in $H$ of the minimum over whole Bob walks in $G$, with both Bob endpoints free. Question 6.1 asks, for two primitive graphs and $\mathbb Q(\sqrt2)$-valued payoffs, whether an algorithm returns an exact value in finite time and whether that value belongs to $\mathbb Q(\sqrt2)$. The present results concern terminal reachability on one already specified tight trajectory in the cap-zero fixture of Proposition 5.1. They do not give an algorithm for those general input games or establish general field membership. [Original equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) · [Original Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [arXiv source and authors](https://arxiv.org/abs/2603.21449v1)
+
+The derivations in §§8–12 develop the authored research notes *Exact renormalization of the signed visit discrepancy at the physical zero start*, *Exact closed affine-face hitting on the four-rectangle Meyerovitch–Young Q6.1 zero-start orbit*, and *Exact hits of algebraic curves and semialgebraic sets on the same physical Q6.1 orbit*, supplied for this continuation on 3 December 2026. Their persistent source filenames are `zero-start-pell-discrepancy.txt`, `all-rational-affine-closed-face-hits.txt` and `closed-semialgebraic-zero-start-hits.txt`. The physical construction, its value-zero realization and recurrence are the previously published Theory claims cited in §8; the new proofs use that same construction. The original article's authorship and CC BY 4.0 license remain attributed to Meyerovitch and Young; the existing manuscript, provenance and source metadata are preserved. No academic priority is claimed, including for the classical strict-heavy phenomenon in half-interval rotation sums. General Question 6.1 and formalization of this continuation remain outstanding.
+
+## 追加锚（本行以下为增补区）
