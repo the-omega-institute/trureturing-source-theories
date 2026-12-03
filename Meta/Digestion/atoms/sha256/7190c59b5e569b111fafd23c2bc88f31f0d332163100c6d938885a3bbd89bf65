@@ -1,0 +1,46 @@
+**Physical multiscale family.** For an integer $m\ge2$, put
+$$
+a_i=m^{-2i}\quad(1\le i\le m),\qquad
+b_m=\frac{a_m^2}{2m}.
+$$
+On $2m+1$ classical labels $(i,+),(i,-),0$, define
+$$
+\beta_{i,+}=\beta_{i,-}=\frac{b_m}{2a_i^2},\qquad
+\beta_0=1-\sum_{i=1}^m\frac{b_m}{a_i^2},
+$$
+$$
+x_{i,+}=a_i,\qquad x_{i,-}=-a_i,\qquad x_0=0,
+\qquad \alpha_j=\beta_j(1+x_j).
+\tag{188.1}
+$$
+Each term in the sum subtracted from $\beta_0$ is at most $1/(2m)$, so $\beta_0\ge1/2$. All $\alpha_j,\beta_j$ are positive, $\sum_j\beta_jx_j=0$, and
+$$
+v_m:=\sum_j\beta_jx_j^2=mb_m,\qquad
+\max_j|x_j|=m^{-2}.
+\tag{188.2}
+$$
+Each paired level contributes exactly $b_m$ to the variance.
+
+Fix a faithful qubit density $P$ and take the actual source and reference
+$$
+\rho_m=P\otimes\operatorname{diag}(\alpha),\qquad
+\sigma_m=P\otimes\operatorname{diag}(\beta)
+\tag{188.3}
+$$
+for the retained partial trace. Both are faithful with the same genuine rank-two retained marginal $P$. Their ordinary return is exactly $Y_m=\sigma_m$, and their true loss is $\Delta_m=D(\alpha\Vert\beta)$. This is (187.1) with $k=1$, $\sigma_C=P$, and every conditional source equal to $P$.
+
+Uniform Taylor expansion of $(1+x)\log(1+x)$ on $|x|\le1/2$, together with $\sum\beta_jx_j=0$ and $\sum\beta_j|x_j|^3\le m^{-2}v_m$, gives
+$$
+\Delta_m=\frac{v_m}{2}+O(v_m/m^2)>0.
+\tag{188.4}
+$$
+The full residual is
+$$
+e_m=\sum_j\beta_j|x_j|=\sum_{i=1}^m\frac{b_m}{a_i}
+\le\frac{b_m}{a_m(1-m^{-2})},
+\qquad
+\frac{e_m}{\sqrt{v_m}}\le\frac1{\sqrt2\,m(1-m^{-2})}\longrightarrow0.
+\tag{188.5}
+$$
+Thus $e_m=o(\sqrt{\Delta_m})$ and $e_m^2/\Delta_m\to0$. Erasing the whole environment and resetting it to $\operatorname{diag}(\beta)$ is already the actual completed reference Petz decoder, with this error. The family supplies no above-six seed.
+

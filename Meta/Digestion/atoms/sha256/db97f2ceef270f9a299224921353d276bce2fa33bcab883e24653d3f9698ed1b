@@ -1,0 +1,4 @@
+## 187. Loss-scale localization with a bounded quantum core and classical environment labels
+
+Sections 185–186 distinguish preservation of a one-copy ordinary Petz score from preservation of collective decisions on the original loss scale. This section gives a dimension-uniform one-copy localization theorem for a product-reference classical-label model with a bounded quantum core. Section 188 shows that even this structural class admits a collective obstruction. These are ordinary finite-dimensional proofs; no Lean verification is asserted. All logarithms are natural and all trace norms are full, unhalved norms. The external antecedents used below are stated explicitly at the end of §188.
+

@@ -1,0 +1,16 @@
+**Proposition 187.3 (Relative-coherence extension).** Keep $\sigma=\sigma_C\otimes\beta$, but allow a general source $\rho$ supported on $\sigma$, including coherences between labels. Let $\mathcal P_A$ be label pinching, set $\rho^{\rm d}=\mathcal P_A\rho$, and compute $\delta^{\rm d}$ from its conditional blocks as in (187.4). Then $r=\operatorname{Tr}_A\rho$ and the retained pair are unchanged, and
+$$
+c=D(\rho\Vert\rho^{\rm d})=S(\rho^{\rm d})-S(\rho),
+\qquad \Delta=\Delta_C+\delta^{\rm d}+c.
+\tag{187.21}
+$$
+For any $0<b\le1$ and cap $\delta^{\rm d}\le D_*$, Theorem 187.1 applied to $\rho^{\rm d}$ gives an actual compression with
+$$
+\|\rho-\mathcal D_\sigma(M\rho)\|_1
+\le\sqrt{2c}+b\sqrt{\delta^{\rm d}}.
+\tag{187.22}
+$$
+In particular, if $0<a\le1$ and $c\le a^2\Delta/8$, choosing $b=a/2$ gives $q\le a\sqrt\Delta$. The dimension is bounded by (187.7) with $a$ replaced by $a/2$. A cap on the original $\Delta$ is also a cap on $\delta^{\rm d}$; hence for the strict-score class one again takes $D_*=2/3$. Under $0<a<\min\{1,\gamma_\eta\}$ the same strict transfer (187.20) follows.
+
+*Proof.* Positivity ensures $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^{\rm d}$, for example by the finite pinching inequality $\rho\le n\rho^{\rm d}$. Pinching fixes $\sigma$; expectations of both block-diagonal logarithms can be evaluated in $\rho^{\rm d}$, proving the entropy identities, including singular supports. The Kraus channel (187.14) already removes label coherences, so $M\rho=M\rho^{\rm d}$ and its reference decoder is still (187.16). The triangle inequality, Pinsker for $\rho,\rho^{\rm d}$, and Theorem 187.1 give (187.22), even with $7b/8$ in place of $b$. Now $\sqrt{2c}\le(a/2)\sqrt\Delta$ and $(a/2)\sqrt{\delta^{\rm d}}\le(a/2)\sqrt\Delta$. The return and retained pair are unchanged, so the proof of Corollary 187.2 applies. $\square$
+

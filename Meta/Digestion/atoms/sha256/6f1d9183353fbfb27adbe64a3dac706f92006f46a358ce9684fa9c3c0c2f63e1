@@ -1,0 +1,54 @@
+**Corollary 188.2 (Conditional common three-state obstruction with strict scores).** Assume there exists a sequence of physical supported native Stinespring pairs $(\rho_n,\sigma_n)$ on $R\otimes E_n$, with $\dim R=2$, genuine rank-two retained reference, and
+$$
+0<\Delta_n\longrightarrow0,\qquad
+e_n^2/\Delta_n\ge6+\eta_0
+\quad\text{for a fixed }\eta_0>0.
+\tag{188.15}
+$$
+The return and loss here are the actual ordinary return and true loss for these pairs. Fix any $0<\eta<\eta_0$ and then choose $\tau>0$ such that
+$$
+\frac{6+\eta_0}{1+2\tau}>6+\eta.
+\tag{188.16}
+$$
+For all sufficiently large $n$, choose the largest integer $m=m_n\ge2$ with
+$$
+m^{-4m}\ge4\tau\Delta_n,
+\qquad a_i=m^{-2i},\qquad b=2\tau\Delta_n/m.
+\tag{188.17}
+$$
+Use (188.1) with this $b$ to form label distributions $\alpha,\beta$. On $R\otimes(E_n\otimes A_n)$ consider the common three-state experiment
+$$
+\Sigma_n=\sigma_n\otimes\operatorname{diag}(\beta),\qquad
+H_{0,n}=\rho_n\otimes\operatorname{diag}(\beta),\qquad
+H_{1,n}=\rho_n\otimes\operatorname{diag}(\alpha).
+\tag{188.18}
+$$
+Both source states, against the same reference $\Sigma_n$ and under the same retained partial trace, have genuine ordinary Petz scores strictly greater than $6+\eta$ eventually.
+
+Let $N_n$ be any positive integer sequence with $N_n\Delta_n\to\ell\in(0,\infty)$. For every sequence of single environment CPTP channels $T_n:E_n\otimes A_n\to F_n$, common to all three states and applied to each copy, with $k_n=\dim F_n=o(m_n)$, the compressed $H_{0,n},H_{1,n}$ product hypotheses have contrast tending to zero. The native pair has optimal equal-prior risk tending to $\Phi(-\sqrt{\tau\ell/2})$. Consequently, if $O_n^{(3)}$ is the native three-state product experiment and $C_n^{(3)}$ its actual compression, then
+$$
+\delta_{1/2}(O_n^{(3)}\to C_n^{(3)})=0,
+\qquad
+\liminf_n\delta_{1/2}(C_n^{(3)}\to O_n^{(3)})
+\ge\frac12-\Phi(-\sqrt{\tau\ell/2})>0.
+\tag{188.19}
+$$
+The reverse decoder is one common CPTP map for all three labels and may act collectively on all copies.
+
+*Proof.* The function $m^{-4m}$ strictly decreases to zero for integers $m\ge2$. Since $\Delta_n\to0$, the largest integer in (188.17) exists eventually and $m_n\to\infty$. Its defining inequality gives $b\le a_m^2/(2m)$, ensuring positive reference weights. Now $v_n=mb=2\tau\Delta_n$, and the same uniform Taylor estimate gives the label loss
+$$
+\delta_n=D(\alpha\Vert\beta)
+=\tau\Delta_n(1+O(m_n^{-2})).
+\tag{188.20}
+$$
+All three states are physically supported under the same partial trace. Both sources have retained marginal $\operatorname{Tr}_{E_n}\rho_n$, and their common ordinary return is $Y_n\otimes\operatorname{diag}(\beta)$, where $Y_n$ is the old actual return. The losses against $\Sigma_n$ are exactly $\Delta_n$ and $\Delta_n+\delta_n$. The first source residual is $e_n$; tracing the label out of the second residual proves it is at least $e_n$. Eventually $\delta_n\le2\tau\Delta_n$, so (188.15)–(188.16) give a score at least $6+\eta_0>6+\eta$ for $H_{0,n}$ and a score at least $(6+\eta_0)/(1+2\tau)>6+\eta$ for $H_{1,n}$.
+
+For a common $T_n$, define quantum label densities
+$$
+\tau_j=(\operatorname{id}_R\otimes T_n)
+(\rho_n\otimes|j\rangle\langle j|).
+$$
+They live on $R\otimes F_n$ of dimension $2k_n$. The compressed $H_{0,n},H_{1,n}$ are precisely $B=\sum\beta_j\tau_j$ and $A=\sum\alpha_j\tau_j$. Apply (188.11) with $h=2k_n$ and $v=v_n$; since $N_nv_n\to2\tau\ell$ and $k_n=o(m_n)$, (188.12) proves vanishing compressed contrast uniformly. The native pair has a common factor $\rho_n^{\otimes N_n}$ under its two hypotheses, so discarding or preparing that factor gives exact statistical equivalence to the label pair. Equations (188.13)–(188.14) now hold with $\ell$ replaced by $\tau\ell$, proving its risk limit. Restricting any common three-state reverse decoder to these two labels and applying the testing argument in Theorem 188.1 gives (188.19). The actual forward compression has zero deficiency. $\square$
+
+This corollary is conditional on the entire small-loss strict-score sequence (188.15), rather than on a single strict finite datum. It does not establish existence of that sequence or of any above-six seed. Its conclusion is an obstruction to one common reverse decoder for $\{\Sigma_n,H_{0,n},H_{1,n}\}$. It does not settle individual two-state compression for either $\{\Sigma_n,H_{0,n}\}$ or $\{\Sigma_n,H_{1,n}\}$. The core $E_n$ in this conditional construction need not be bounded, so (187.7) cannot be applied with a uniform core parameter merely from the corollary's assumptions. Neither result resolves $C(2)=6$ or the unrestricted above-six compression problem.
+

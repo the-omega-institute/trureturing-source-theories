@@ -1,0 +1,20 @@
+**Corollary 188.3 (Fisher information of the same encoded path).** Consider the label path $\alpha_j(t)=\beta_j(1+t x_j)$ about $t=0$ in Theorem 188.1. The native Fisher information is $v_m$ because the score on label $j$ is $x_j$. The actual quantum output path is $B+tH$ with $H=A-B$. On the support of $B$ let $(b_u)_u$ denote its positive eigenvalues. The symmetric logarithmic derivative has entries $2H_{uv}/(b_u+b_v)$, by its defining equation $H=(BL+LB)/2$. Its Fisher information satisfies
+$$
+J_{\rm SLD}=\sum_{u,v}\frac{2|H_{uv}|^2}{b_u+b_v}
+\le\sum_{u,v}\frac{|H_{uv}|^2}{\sqrt{b_u b_v}}
+=\operatorname{Tr}\!\left[(B^{-1/4} H B^{-1/4})^2\right]=\chi .
+\tag{188.21}
+$$
+The inequality is arithmetic–geometric mean. Thus the same finite-dimensional estimate (188.11) sends the retained Fisher fraction to zero whenever $h_m=o(m)$.
+
+**External antecedents used in §§187–188.** The following standard results are the external inputs; the scalar partition, conditional-matrix covering constants, multiscale family, Gram trace estimate and their combinations above are proved explicitly here.
+
+1. Stinespring's dilation theorem: a finite CPTP map has an isometry $V$ with $\Phi(X)=\operatorname{Tr}_E(VXV^*)$. See W. F. Stinespring, *Positive Functions on C*-Algebras*, Proceedings of the American Mathematical Society 6 (1955), 211–216. Its use in §187 is the source-first lift and exact transfer of the actual return, not a representation theorem for (187.1).
+2. Umegaki relative-entropy data processing under CPTP maps, and the supported equality characterization by the ordinary reference Petz map. See G. Lindblad, *Completely positive maps and entropy inequalities*, Communications in Mathematical Physics 40 (1975), 147–151; D. Petz, *Sufficient subalgebras and the relative entropy of states of a von Neumann algebra*, Communications in Mathematical Physics 105 (1986), 123–131. Data processing supplies nonnegativity and true-loss contraction; equality supplies only the zero-loss implication used in Corollary 187.2. No quantitative recovery remainder theorem is assumed.
+3. Classical Pinsker and its quantum consequence, with natural logs and full trace norm: $\|u-v\|_1^2\le2D(u\Vert v)$. The quantum form follows by measuring the positive spectral projection of $u-v$, applying data processing, and using binary classical Pinsker. It is used in (187.11) and (187.22), including supported singular states.
+4. Finite-dimensional normed-space volume comparison, giving a packing bound $(1+2R/\varepsilon)^q$ for $\varepsilon$-separated points in a radius-$R$ ball of real dimension $q$; Schatten Hölder $\|AXB\|_1\le\|A\|_4\|X\|_2\|B\|_4$. These elementary matrix and finite-dimensional analysis tools are used in (187.12) and (188.12); see, for the matrix inequalities, R. Bhatia, *Matrix Analysis*, Springer (1997). No asymptotic dimension-reduction theorem is invoked.
+5. The binary Helstrom rule $R^*=1/2-\|u-v\|_1/4$ for equal priors, and the effect bound $|\operatorname{Tr}E(u-v)|\le\|u-v\|_1/2$ for $0\le E\le I$. See C. W. Helstrom, *Detection theory and quantum mechanics*, Information and Control 10 (1967), 254–291. These are used for optimal collective binary decisions and the deficiency lower bounds.
+6. The Lindeberg central limit theorem for independent triangular arrays: when the summed variances converge to a positive finite limit and Lindeberg's condition holds, the centered sums converge to the corresponding normal law. See W. Feller, *An Introduction to Probability Theory and Its Applications*, Volume II, second edition, Wiley (1971). The means, variances and vanishing-increment hypothesis required for its uses are verified in (188.13) and in the proof of Corollary 188.2.
+
+These citations identify the antecedents actually used; no exhaustive literature search or literature-originality claim is made. The direct-sum entropy identities, support cancellations, completed-decoder formula and product norm identity have been derived above, so none relies on a numerical strict-excess fixture or an unproved recoverability hypothesis.
+

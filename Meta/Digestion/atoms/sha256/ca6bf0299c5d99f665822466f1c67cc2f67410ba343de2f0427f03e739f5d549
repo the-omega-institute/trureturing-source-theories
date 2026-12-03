@@ -1,0 +1,53 @@
+## 187. Loss-scale localization with a bounded quantum core and classical environment labels
+
+Sections 185–186 distinguish preservation of a one-copy ordinary Petz score from preservation of collective decisions on the original loss scale. This section gives a dimension-uniform one-copy localization theorem for a product-reference classical-label model with a bounded quantum core. Section 188 shows that even this structural class admits a collective obstruction. These are ordinary finite-dimensional proofs; no Lean verification is asserted. All logarithms are natural and all trace norms are full, unhalved norms. The external antecedents used below are stated explicitly at the end of §188.
+
+**Physical setting and source-first support.** Use retained-first tensor order. Let $R=\mathbb C^2$, let $K$ have dimension $k\ge1$, set $C=R\otimes K$ with $d=2k$, and let $A$ have orthonormal basis $(|j\rangle)_{j=1}^n$. The actual joint source and reference on $R\otimes(K\otimes A)$ are
+$$
+\rho=\sum_j\alpha_j\rho_j\otimes|j\rangle\langle j|,
+\qquad
+\sigma=\sigma_C\otimes\beta,
+\qquad
+\beta=\sum_j\beta_j|j\rangle\langle j|.
+\tag{187.1}
+$$
+Here $\alpha,\beta$ are probability vectors, $\beta_j>0$, and $\rho_j,\sigma_C$ are densities with $\operatorname{supp}\rho_j\subseteq\operatorname{supp}\sigma_C$ whenever $\alpha_j>0$. A zero-reference label has zero source weight by support containment and can first be removed. Conditional states at zero source weight can be chosen to equal the average source $r$ below. The matrices $\rho_j$ may be complex and mutually noncommuting. There is no positive lower bound on any core or label eigenvalue, and no upper or lower likelihood-ratio bound.
+
+Define the actual marginals and return by
+$$
+\begin{gathered}
+r=\sum_j\alpha_j\rho_j,\qquad P=\operatorname{Tr}_K r,
+\qquad Q=\operatorname{Tr}_K\sigma_C,\qquad B=Q^{-1/2}PQ^{-1/2},\\
+Y_C=\sqrt{\sigma_C}(B\otimes I_K)\sqrt{\sigma_C},
+\qquad Y=Y_C\otimes\beta.
+\end{gathered}
+\tag{187.2}
+$$
+Restrict $R$ to $\operatorname{supp}Q$ when necessary; in the genuine rank-two problem $Q>0$ on $\mathbb C^2$. All subsequent inverse powers are support inverses. Tensor functional calculus verifies that $Y$ is the ordinary Petz return computed from (187.1) and its actual retained source marginal. In particular $Y$ is a density. The true loss, residual and score are
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+e=\|\rho-Y\|_1,\qquad S=e^2/\Delta\quad(\Delta>0).
+\tag{187.3}
+$$
+
+For a native supported pair and channel $\Phi$, first take its actual Stinespring isometry $V$ into $R\otimes E$ and lift both states by $V$. Hypothesis (187.1) must hold for these physical lifted states, after an environment unitary identifying $E$ with $K\otimes A$, possibly after removing unused zero-reference coordinates. It is a condition on the source as well as the reference. Stinespring's identity $V^*(B\otimes I_E)V=\Phi^*(B)$ and isometric functional calculus give $Y=VY_{\rm native}V^*$. Both relative entropies and $e$ are preserved. Conversely, (187.1) itself is a physical datum for $\operatorname{Tr}_{KA}$, with identity Stinespring isometry. Thus no unrelated reference matrix or independently chosen retained state is substituted for the original problem.
+
+**Exact entropy budget.** Put
+$$
+\begin{aligned}
+\Delta_C&=D(r\Vert\sigma_C)-D(P\Vert Q)\ge0,\\
+\delta&=D(\alpha\Vert\beta)+\sum_j\alpha_jD(\rho_j\Vert r)\ge0.
+\end{aligned}
+$$
+The exact decomposition is
+$$
+\Delta=\Delta_C+\delta.
+\tag{187.4}
+$$
+Indeed, direct-sum logarithms first give $D(\rho\Vert\sigma)=D(\alpha\Vert\beta)+\sum_j\alpha_jD(\rho_j\Vert\sigma_C)$. Expanding the traces gives
+$\sum_j\alpha_jD(\rho_j\Vert\sigma_C)=D(r\Vert\sigma_C)+\sum_j\alpha_jD(\rho_j\Vert r)$. Every positive-weight $\rho_j$ is supported on $r$, so singular $r$ causes no undefined logarithm expectation. Data processing under $\operatorname{Tr}_K$ gives $\Delta_C\ge0$. In particular $0\le\delta\le\Delta$. Also $e\le2$, so a genuine datum with $S>6+\eta$ satisfies
+$$
+0<\Delta<\frac4{6+\eta}<\frac23.
+\tag{187.5}
+$$
+

@@ -1,0 +1,19 @@
+**Exact entropy budget.** Put
+$$
+\begin{aligned}
+\Delta_C&=D(r\Vert\sigma_C)-D(P\Vert Q)\ge0,\\
+\delta&=D(\alpha\Vert\beta)+\sum_j\alpha_jD(\rho_j\Vert r)\ge0.
+\end{aligned}
+$$
+The exact decomposition is
+$$
+\Delta=\Delta_C+\delta.
+\tag{187.4}
+$$
+Indeed, direct-sum logarithms first give $D(\rho\Vert\sigma)=D(\alpha\Vert\beta)+\sum_j\alpha_jD(\rho_j\Vert\sigma_C)$. Expanding the traces gives
+$\sum_j\alpha_jD(\rho_j\Vert\sigma_C)=D(r\Vert\sigma_C)+\sum_j\alpha_jD(\rho_j\Vert r)$. Every positive-weight $\rho_j$ is supported on $r$, so singular $r$ causes no undefined logarithm expectation. Data processing under $\operatorname{Tr}_K$ gives $\Delta_C\ge0$. In particular $0\le\delta\le\Delta$. Also $e\le2$, so a genuine datum with $S>6+\eta$ satisfies
+$$
+0<\Delta<\frac4{6+\eta}<\frac23.
+\tag{187.5}
+$$
+

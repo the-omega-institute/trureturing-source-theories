@@ -3336,3 +3336,474 @@ For a kept channel with multiple Kraus operators the effect alone gives insuffic
 Theorems 186.1–186.2 concern the product-reference slice. Their score limits are at most two by Pinsker. The general above-six compression problem remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 187. Loss-scale localization with a bounded quantum core and classical environment labels
+
+Sections 185–186 distinguish preservation of a one-copy ordinary Petz score from preservation of collective decisions on the original loss scale. This section gives a dimension-uniform one-copy localization theorem for a product-reference classical-label model with a bounded quantum core. Section 188 shows that even this structural class admits a collective obstruction. These are ordinary finite-dimensional proofs; no Lean verification is asserted. All logarithms are natural and all trace norms are full, unhalved norms. The external antecedents used below are stated explicitly at the end of §188.
+
+**Physical setting and source-first support.** Use retained-first tensor order. Let $R=\mathbb C^2$, let $K$ have dimension $k\ge1$, set $C=R\otimes K$ with $d=2k$, and let $A$ have orthonormal basis $(|j\rangle)_{j=1}^n$. The actual joint source and reference on $R\otimes(K\otimes A)$ are
+$$
+\rho=\sum_j\alpha_j\rho_j\otimes|j\rangle\langle j|,
+\qquad
+\sigma=\sigma_C\otimes\beta,
+\qquad
+\beta=\sum_j\beta_j|j\rangle\langle j|.
+\tag{187.1}
+$$
+Here $\alpha,\beta$ are probability vectors, $\beta_j>0$, and $\rho_j,\sigma_C$ are densities with $\operatorname{supp}\rho_j\subseteq\operatorname{supp}\sigma_C$ whenever $\alpha_j>0$. A zero-reference label has zero source weight by support containment and can first be removed. Conditional states at zero source weight can be chosen to equal the average source $r$ below. The matrices $\rho_j$ may be complex and mutually noncommuting. There is no positive lower bound on any core or label eigenvalue, and no upper or lower likelihood-ratio bound.
+
+Define the actual marginals and return by
+$$
+\begin{gathered}
+r=\sum_j\alpha_j\rho_j,\qquad P=\operatorname{Tr}_K r,
+\qquad Q=\operatorname{Tr}_K\sigma_C,\qquad B=Q^{-1/2}PQ^{-1/2},\\
+Y_C=\sqrt{\sigma_C}(B\otimes I_K)\sqrt{\sigma_C},
+\qquad Y=Y_C\otimes\beta.
+\end{gathered}
+\tag{187.2}
+$$
+Restrict $R$ to $\operatorname{supp}Q$ when necessary; in the genuine rank-two problem $Q>0$ on $\mathbb C^2$. All subsequent inverse powers are support inverses. Tensor functional calculus verifies that $Y$ is the ordinary Petz return computed from (187.1) and its actual retained source marginal. In particular $Y$ is a density. The true loss, residual and score are
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+e=\|\rho-Y\|_1,\qquad S=e^2/\Delta\quad(\Delta>0).
+\tag{187.3}
+$$
+
+For a native supported pair and channel $\Phi$, first take its actual Stinespring isometry $V$ into $R\otimes E$ and lift both states by $V$. Hypothesis (187.1) must hold for these physical lifted states, after an environment unitary identifying $E$ with $K\otimes A$, possibly after removing unused zero-reference coordinates. It is a condition on the source as well as the reference. Stinespring's identity $V^*(B\otimes I_E)V=\Phi^*(B)$ and isometric functional calculus give $Y=VY_{\rm native}V^*$. Both relative entropies and $e$ are preserved. Conversely, (187.1) itself is a physical datum for $\operatorname{Tr}_{KA}$, with identity Stinespring isometry. Thus no unrelated reference matrix or independently chosen retained state is substituted for the original problem.
+
+**Exact entropy budget.** Put
+$$
+\begin{aligned}
+\Delta_C&=D(r\Vert\sigma_C)-D(P\Vert Q)\ge0,\\
+\delta&=D(\alpha\Vert\beta)+\sum_j\alpha_jD(\rho_j\Vert r)\ge0.
+\end{aligned}
+$$
+The exact decomposition is
+$$
+\Delta=\Delta_C+\delta.
+\tag{187.4}
+$$
+Indeed, direct-sum logarithms first give $D(\rho\Vert\sigma)=D(\alpha\Vert\beta)+\sum_j\alpha_jD(\rho_j\Vert\sigma_C)$. Expanding the traces gives
+$\sum_j\alpha_jD(\rho_j\Vert\sigma_C)=D(r\Vert\sigma_C)+\sum_j\alpha_jD(\rho_j\Vert r)$. Every positive-weight $\rho_j$ is supported on $r$, so singular $r$ causes no undefined logarithm expectation. Data processing under $\operatorname{Tr}_K$ gives $\Delta_C\ge0$. In particular $0\le\delta\le\Delta$. Also $e\le2$, so a genuine datum with $S>6+\eta$ satisfies
+$$
+0<\Delta<\frac4{6+\eta}<\frac23.
+\tag{187.5}
+$$
+
+**Theorem 187.1 (Quantitative bounded-core localization).** Suppose (187.1) holds, $\delta\le D_*$ for a number $D_*>0$, and $0<a\le1$. There is an environment CPTP map $T:K\otimes A\to K\otimes\mathbb C^m$ such that $M=\operatorname{id}_R\otimes T$ preserves the retained partial trace for every input matrix. Write $\rho_T=M\rho$, $\sigma_T=M\sigma$, and let $Y_T$ be the recomputed ordinary return for this actual compressed pair. Its completed reference Petz decoder $\mathcal D_\sigma$ can be chosen with reference reset, and satisfies
+$$
+\begin{gathered}
+q:=\|\rho-\mathcal D_\sigma(\rho_T)\|_1
+\le\frac{7a}{8}\sqrt\delta\le a\sqrt\Delta,\\
+0\le\Delta_T:=D(\rho_T\Vert\sigma_T)-D(P\Vert Q)\le\Delta,\\
+Y_T=MY,\qquad \mathcal D_\sigma(Y_T)=Y.
+\end{gathered}
+\tag{187.6}
+$$
+The output environment dimension has the sufficient bound
+$$
+\dim(K\otimes\mathbb C^m)\le
+k\left[\left\lceil\frac{1024\exp(1+16\sqrt{D_*}/a)}{a^2}\right\rceil+3\right]
+\left[\left\lceil(1+256/a^2)^{(2k)^2-1}\right\rceil+1\right].
+\tag{187.7}
+$$
+Only nonempty cells are used, so the actual dimension is also at most $kn$. For $\delta=0$ one may erase $A$ entirely, obtaining dimension $k$, $q=0$, and $\Delta_T=\Delta$. All bounds are independent of $n$, the core and label spectra, and the positive loss scale. They assert neither optimal rates nor computational efficiency.
+
+*Proof: scalar likelihood partition.* First assume $0<\delta\le D_*$. Set
+$$
+\ell_j=\alpha_j/\beta_j,\quad h(\ell)=\ell\log\ell-\ell+1,\quad h(0)=1,
+$$
+$$
+H=\exp(1+16\sqrt{D_*}/a),\qquad U=32H/a,\qquad v=a/16.
+\tag{187.8}
+$$
+Then $\mathbb E_\beta\ell=1$ and $\mathbb E_\beta h(\ell)=D(\alpha\Vert\beta)\le\delta$. Since $h''(\ell)=1/\ell$ and $h(1)=h'(1)=0$,
+$$
+(\ell-1)^2\le2Hh(\ell)\quad(0\le\ell\le H),
+\qquad
+\ell-1\le\frac{h(\ell)}{\log H-1}\quad(\ell>H).
+\tag{187.9}
+$$
+For the first inequality integrate $h''\ge1/H$ between $1$ and $\ell$, extending to zero by continuity. For the second, subtract the proposed right-side denominator times $\ell-1$ from $h(\ell)$:
+$h(\ell)-(\log H-1)(\ell-1)=\ell\log(\ell/H)+\log H\ge0$.
+
+On labels satisfying $\ell_j\le H$ and $|\ell_j-1|\le U\sqrt\delta$, partition by
+$\lfloor(\ell_j-1)/(v\sqrt\delta)\rfloor$. Represent a cell by the corresponding left endpoint of the likelihood interval, clipped at zero. The error within such a cell is at most $v\sqrt\delta$. Put every other label into one tail cell, represented by likelihood $1$. The normalized central interval has length $2U$, so at most $\lceil2U/v\rceil+2$ integer cells meet it; including the tail gives
+$$
+N_\ell=\lceil1024H/a^2\rceil+3.
+$$
+Write $c_j$ for the scalar representative assigned to label $j$. The two tail sets, $\ell\le H$ outside the central interval and $\ell>H$, are disjoint. Enlarging their nonnegative integrals and using (187.9) gives
+$$
+\begin{aligned}
+\mathbb E_\beta|\ell-c|
+&\le v\sqrt\delta+
+\frac{\mathbb E_\beta[(\ell-1)^2\mathbf1_{\ell\le H}]}{U\sqrt\delta}
++\frac{\delta}{\log H-1}\\
+&\le\left(\frac a{16}+\frac a{16}+\frac a{16}\right)\sqrt\delta
+=\frac{3a}{16}\sqrt\delta.
+\end{aligned}
+\tag{187.10}
+$$
+The last term uses $\sqrt\delta\le\sqrt{D_*}$. The cutoff $H$ is part of the proof, not a likelihood hypothesis. The representatives need not form a probability vector; the physical decoder below uses cell means instead.
+
+*Proof: partition of conditional matrices.* Quantum Pinsker with the present conventions gives
+$$
+\sum_j\alpha_j\|\rho_j-r\|_1^2
+\le2\sum_j\alpha_jD(\rho_j\Vert r)\le2\delta.
+\tag{187.11}
+$$
+Put $W=16/a$. Among the actual conditional densities with $\|\rho_j-r\|_1\le W\sqrt\delta$, choose a maximal subset separated by more than $\varepsilon=a\sqrt\delta/8$ and assign each such label to a nearest selected density, with a fixed tie rule. Maximality bounds the assignment error by $\varepsilon$. The real affine space of trace-one Hermitian $d\times d$ matrices has dimension $d^2-1$. Trace-norm balls of radius $\varepsilon/2$ around the selected points are disjoint and lie in the ball about $r$ of radius $W\sqrt\delta+\varepsilon/2$. Comparing volumes in the entire trace-zero real vector space bounds the number of selected points by
+$$
+\left(1+\frac{2W\sqrt\delta}{\varepsilon}\right)^{d^2-1}
+=(1+256/a^2)^{d^2-1}.
+\tag{187.12}
+$$
+The small balls need not consist of densities; their centers do. No spectral floor is needed. Put remaining labels into one additional cell represented by $r$. Their weighted distance from $r$ is at most
+$2\delta/(W\sqrt\delta)=a\sqrt\delta/8$ by (187.11). Thus, writing $\theta_j$ for the state representative,
+$$
+\sum_j\alpha_j\|\rho_j-\theta_j\|_1\le\frac a4\sqrt\delta,
+\qquad
+N_s=\left\lceil(1+256/a^2)^{d^2-1}\right\rceil+1
+\tag{187.13}
+$$
+bounds the state-cell count. This groups classical labels according to their known conditional matrices; it does not measure a quantum-core observable or require simultaneous diagonalization.
+
+*Proof: the actual channel and decoder.* Take the common refinement of these two partitions. Index its nonempty cells by $b=1,\ldots,m$, with $m\le N_\ell N_s$, and write $g(j)$ for the cell of $j$. Use the environment Kraus operators
+$$
+L_j=I_K\otimes|g(j)\rangle\langle j|.
+\tag{187.14}
+$$
+They satisfy $\sum_jL_j^*L_j=I_{KA}$, so they define a CPTP map on all inputs, including those entangled with $R$. Consequently $\operatorname{Tr}_{K\mathbb C^m}M=\operatorname{Tr}_{KA}$ on every matrix, rather than merely on the selected pair. Removed zero-reference labels can be sent to an existing cell to extend this map to the original carrier. Put
+$$
+\beta_b=\sum_{g(j)=b}\beta_j>0,\qquad
+\alpha_b=\sum_{g(j)=b}\alpha_j,\qquad
+X_b=\sum_{g(j)=b}\alpha_j\rho_j.
+$$
+The actual outputs are
+$$
+\rho_T=\sum_bX_b\otimes|b\rangle\langle b|,
+\qquad
+\sigma_T=\sigma_C\otimes\sum_b\beta_b|b\rangle\langle b|.
+\tag{187.15}
+$$
+Let $s_T=\operatorname{supp}\sigma_T$. The completed reference Petz map is
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-s_T)Z]\,\sigma.
+\tag{187.16}
+$$
+Its supported reverse Kraus operators are $\sqrt\sigma(I_R\otimes L_j^*)\sigma_T^{-1/2}$. The first term in (187.16) has trace $\operatorname{Tr}(s_TZ)$, and the reset is CP with complementary trace. Thus this is a genuine CPTP decoder and $\mathcal D_\sigma(\sigma_T)=\sigma$.
+
+On $\rho_T$ its exact $j$-block is
+$$
+(\mathcal D_\sigma\rho_T)_j=\frac{\beta_j}{\beta_{g(j)}}X_{g(j)}.
+\tag{187.17}
+$$
+Indeed the core factors $\sqrt{\sigma_C}\sigma_C^{-1/2}$ reduce to the support projection on both sides of $X_b$, and support containment removes those projections. The reset vanishes. This derives the decoder from the actual compression, rather than choosing a different simulator. The product reference also gives $Y_T=MY=Y_C\otimes\operatorname{diag}(\beta_b)$ and $\mathcal D_\sigma(Y_T)=Y$ directly. Reverse benchmark transport is consistent with the general composition identity of first-volume Theorem 10.1; the additional forward identity $Y_T=MY$ is verified here for this structural class and is not presumed for the nonreducing cuts of §§185–186.
+
+*Proof: quantitative residual and exact compressed loss.* For $\alpha_b>0$ put $\rho_b=X_b/\alpha_b$ and $\bar\ell_b=\alpha_b/\beta_b$. Zero-$\alpha_b$ cells have zero source and decoded blocks. In each refined cell the scalar representative $c_b$ and matrix representative $\theta_b$ are inherited from the original partitions. Insert $\alpha_j\theta_b$ and $\beta_j\bar\ell_b\theta_b$ between the two blocks in (187.17). Convexity and $\sum_{j\in b}\beta_j\bar\ell_b=\alpha_b$ give
+$$
+q\le\sum_j\beta_j|\ell_j-\bar\ell_{g(j)}|
++2\sum_j\alpha_j\|\rho_j-\theta_{g(j)}\|_1.
+$$
+As $\bar\ell_b$ is the $\beta$-weighted cell mean,
+$$
+\sum_{j\in b}\beta_j|\ell_j-\bar\ell_b|
+\le2\sum_{j\in b}\beta_j|\ell_j-c_b|.
+$$
+Refinement does not change either representative assigned to a label. Equations (187.10) and (187.13) therefore imply
+$$
+q\le\left(\frac{3a}{8}+\frac a2\right)\sqrt\delta
+=\frac{7a}{8}\sqrt\delta\le a\sqrt\Delta.
+\tag{187.18}
+$$
+The retained pair remains $P,Q$. Data processing first under $M$ and then under the compressed retained partial trace yields $0\le\Delta_T\le\Delta$. More explicitly,
+$$
+\begin{gathered}
+\delta_T=D((\alpha_b)_b\Vert(\beta_b)_b)+\sum_b\alpha_bD(\rho_b\Vert r),\\
+\Delta_T=\Delta_C+\delta_T,\qquad
+0\le\delta_T\le\delta,\qquad
+\Delta-\Delta_T=\delta-\delta_T.
+\end{gathered}
+\tag{187.19}
+$$
+These are exact Umegaki losses; no tangent quotient or marginal surrogate is used. The cell counts prove (187.7). If $\delta=0$, both nonnegative label-budget terms vanish, so $\alpha=\beta$ and $\rho_j=r$ at positive weight. Erasing $A$ and decoding it to $\beta$ is exact and leaves $\Delta_C=\Delta$. This treats the endpoint without division by $\sqrt\delta$. $\square$
+
+**Corollary 187.2 (Conditional strict-excess transfer).** Fix $\eta>0$, define
+$$
+\gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2},
+\qquad 0<a<\min\{1,\gamma_\eta\}.
+$$
+Every genuine datum (187.1) with $\Delta>0$ and $e^2/\Delta>6+\eta$ has an actual environment compression satisfying
+$$
+q\le a\sqrt\Delta,\qquad 0<\Delta_T\le\Delta,
+\qquad \frac{\|\rho_T-Y_T\|_1^2}{\Delta_T}>6+\eta/2,
+\tag{187.20}
+$$
+with the dimension bound (187.7) using the universal cap $D_*=2/3$. No such strict datum is asserted to exist.
+
+*Proof.* Equation (187.5) justifies the cap. Contractivity of the actual decoder and reverse benchmark transport give, with $e_T=\|\rho_T-Y_T\|_1$,
+$$
+e_T\ge e-q>
+(\sqrt{6+\eta}-a)\sqrt\Delta>
+\sqrt{6+\eta/2}\sqrt\Delta>0.
+$$
+If $\Delta_T=0$, Petz's supported equality theorem for the compressed retained partial trace would give $\rho_T=Y_T$, a contradiction. Hence $\Delta_T>0$, and division using $\Delta_T\le\Delta$ proves (187.20). The retained reference still has rank two and all support containments remain valid. For a native input, one may follow (187.16) by the CPTP map
+$Z\mapsto V^*ZV+\operatorname{Tr}[(I-VV^*)Z]\sigma_{\rm native}$. The image of (187.16) is supported on the lifted reference and hence on $\operatorname{ran}V$, so this return to the native carrier does not increase $q$. No additional retained copy is introduced. $\square$
+
+**Proposition 187.3 (Relative-coherence extension).** Keep $\sigma=\sigma_C\otimes\beta$, but allow a general source $\rho$ supported on $\sigma$, including coherences between labels. Let $\mathcal P_A$ be label pinching, set $\rho^{\rm d}=\mathcal P_A\rho$, and compute $\delta^{\rm d}$ from its conditional blocks as in (187.4). Then $r=\operatorname{Tr}_A\rho$ and the retained pair are unchanged, and
+$$
+c=D(\rho\Vert\rho^{\rm d})=S(\rho^{\rm d})-S(\rho),
+\qquad \Delta=\Delta_C+\delta^{\rm d}+c.
+\tag{187.21}
+$$
+For any $0<b\le1$ and cap $\delta^{\rm d}\le D_*$, Theorem 187.1 applied to $\rho^{\rm d}$ gives an actual compression with
+$$
+\|\rho-\mathcal D_\sigma(M\rho)\|_1
+\le\sqrt{2c}+b\sqrt{\delta^{\rm d}}.
+\tag{187.22}
+$$
+In particular, if $0<a\le1$ and $c\le a^2\Delta/8$, choosing $b=a/2$ gives $q\le a\sqrt\Delta$. The dimension is bounded by (187.7) with $a$ replaced by $a/2$. A cap on the original $\Delta$ is also a cap on $\delta^{\rm d}$; hence for the strict-score class one again takes $D_*=2/3$. Under $0<a<\min\{1,\gamma_\eta\}$ the same strict transfer (187.20) follows.
+
+*Proof.* Positivity ensures $\operatorname{supp}\rho\subseteq\operatorname{supp}\rho^{\rm d}$, for example by the finite pinching inequality $\rho\le n\rho^{\rm d}$. Pinching fixes $\sigma$; expectations of both block-diagonal logarithms can be evaluated in $\rho^{\rm d}$, proving the entropy identities, including singular supports. The Kraus channel (187.14) already removes label coherences, so $M\rho=M\rho^{\rm d}$ and its reference decoder is still (187.16). The triangle inequality, Pinsker for $\rho,\rho^{\rm d}$, and Theorem 187.1 give (187.22), even with $7b/8$ in place of $b$. Now $\sqrt{2c}\le(a/2)\sqrt\Delta$ and $(a/2)\sqrt{\delta^{\rm d}}\le(a/2)\sqrt\Delta$. The return and retained pair are unchanged, so the proof of Corollary 187.2 applies. $\square$
+
+**Scope.** The localized escape consists of arbitrarily many classical labels, arbitrary classical likelihood extremes, and arbitrary noncommuting conditional matrices on a bounded quantum core. Joint ranks can grow and retained spectra can collapse. Splitting each label into many identical sublabels can drive the mass of every fixed-rank head to zero while leaving this construction unchanged. Thus this theorem does not require a low-rank head or the spectral-tail hypotheses of §183. It uses no nonreducing reference-root comparison of the type obstructed in §§185–186.
+
+The missing general bridge is a bounded-core product-reference classical-label representation for arbitrary physical lifted pairs, or a quantitative replacement such as (187.21) with a relative coherence bound. Neither retained rank two, strict score, nor a finite adaptive resolvent certificate supplies that bridge here. Small absolute coherence does not imply the required condition as $\Delta\downarrow0$. The unrestricted above-six compression problem, existence of a strict seed, and $C(2)=6$ remain open. The estimate $q\le a\sqrt\Delta$ is a one-copy conclusion; it makes no assertion of vanishing collective reverse error when $N\Delta$ stays positive and bounded.
+
+## 188. Bounded quantum outputs and loss of collective testing at the true loss scale
+
+The family below lies in the product-reference bounded-core class of §187. Its one-copy completed-Petz residual can be $o(\sqrt\Delta)$, yet every bounded-dimensional quantum environment output erases all binary testing advantage on the original scale $N\Delta\to\ell\in(0,\infty)$. The quantum-output estimate permits noncommuting encoded states and singular output references. It bounds a single-copy encoder applied to each copy; collective reverse channels are unrestricted.
+
+**Physical multiscale family.** For an integer $m\ge2$, put
+$$
+a_i=m^{-2i}\quad(1\le i\le m),\qquad
+b_m=\frac{a_m^2}{2m}.
+$$
+On $2m+1$ classical labels $(i,+),(i,-),0$, define
+$$
+\beta_{i,+}=\beta_{i,-}=\frac{b_m}{2a_i^2},\qquad
+\beta_0=1-\sum_{i=1}^m\frac{b_m}{a_i^2},
+$$
+$$
+x_{i,+}=a_i,\qquad x_{i,-}=-a_i,\qquad x_0=0,
+\qquad \alpha_j=\beta_j(1+x_j).
+\tag{188.1}
+$$
+Each term in the sum subtracted from $\beta_0$ is at most $1/(2m)$, so $\beta_0\ge1/2$. All $\alpha_j,\beta_j$ are positive, $\sum_j\beta_jx_j=0$, and
+$$
+v_m:=\sum_j\beta_jx_j^2=mb_m,\qquad
+\max_j|x_j|=m^{-2}.
+\tag{188.2}
+$$
+Each paired level contributes exactly $b_m$ to the variance.
+
+Fix a faithful qubit density $P$ and take the actual source and reference
+$$
+\rho_m=P\otimes\operatorname{diag}(\alpha),\qquad
+\sigma_m=P\otimes\operatorname{diag}(\beta)
+\tag{188.3}
+$$
+for the retained partial trace. Both are faithful with the same genuine rank-two retained marginal $P$. Their ordinary return is exactly $Y_m=\sigma_m$, and their true loss is $\Delta_m=D(\alpha\Vert\beta)$. This is (187.1) with $k=1$, $\sigma_C=P$, and every conditional source equal to $P$.
+
+Uniform Taylor expansion of $(1+x)\log(1+x)$ on $|x|\le1/2$, together with $\sum\beta_jx_j=0$ and $\sum\beta_j|x_j|^3\le m^{-2}v_m$, gives
+$$
+\Delta_m=\frac{v_m}{2}+O(v_m/m^2)>0.
+\tag{188.4}
+$$
+The full residual is
+$$
+e_m=\sum_j\beta_j|x_j|=\sum_{i=1}^m\frac{b_m}{a_i}
+\le\frac{b_m}{a_m(1-m^{-2})},
+\qquad
+\frac{e_m}{\sqrt{v_m}}\le\frac1{\sqrt2\,m(1-m^{-2})}\longrightarrow0.
+\tag{188.5}
+$$
+Thus $e_m=o(\sqrt{\Delta_m})$ and $e_m^2/\Delta_m\to0$. Erasing the whole environment and resetting it to $\operatorname{diag}(\beta)$ is already the actual completed reference Petz decoder, with this error. The family supplies no above-six seed.
+
+**Theorem 188.1 (Arbitrary quantum-output collective obstruction).** Let $N_m$ be any positive integer sequence with $N_m\Delta_m\to\ell\in(0,\infty)$. For each $m$, let $T_m$ be any CPTP environment encoder into dimension at most $h_m$, common to the two hypotheses and applied separately and identically to all $N_m$ copies. The encoder may depend on $m$ and $N_m$. If $h_m=o(m)$, then the full trace contrast of the compressed product hypotheses tends to zero, uniformly over these encoders with their prescribed dimension bounds. Their optimal equal-prior collective Bayes error tends to $1/2$, whereas the native error tends to
+$$
+\Phi\bigl(-\sqrt{\ell/2}\bigr),
+\tag{188.6}
+$$
+where $\Phi$ is the standard normal distribution function. In particular this holds for every fixed output dimension.
+
+Define directed half-trace deficiency for finite labeled experiments by
+$$
+\delta_{1/2}(U\to V)=
+\inf_{\Gamma\ {\rm CPTP}}\max_\theta
+\frac12\|\Gamma(U_\theta)-V_\theta\|_1,
+\tag{188.7}
+$$
+where one common channel serves every label. Writing $O_m$ for the native $N_m$-copy binary experiment $(\rho_m,\sigma_m)$ and $C_m$ for its compressed experiment, one has
+$$
+\delta_{1/2}(O_m\to C_m)=0,\qquad
+\lim_m\delta_{1/2}(C_m\to O_m)
+=\frac12-\Phi\bigl(-\sqrt{\ell/2}\bigr)>0.
+\tag{188.8}
+$$
+The infimum in the reverse direction includes arbitrary collective quantum decoders, not only Petz decoders. This is the half-trace convention used in Theorem 186.2; it differs by a factor of two from the full-trace deficiency of Theorem 185.2.
+
+*Proof: finite-dimensional quantum estimate.* Suppress $m$ in $T_m$ and put $h=h_m$. The encoded label densities and actual mixtures are
+$$
+\tau_j=T(|j\rangle\langle j|),\qquad
+B=\sum_j\beta_j\tau_j,\qquad A=\sum_j\alpha_j\tau_j.
+$$
+The compressed source and reference are $P\otimes A,P\otimes B$, and their recomputed ordinary return is $P\otimes B$. Every $\tau_j$ is supported on $\operatorname{supp}B$ because $\beta_j>0$. Let $r_B=\operatorname{rank}B\le h$. On this support define
+$$
+\mathsf K_{ij}=\beta_j\operatorname{Tr}(\tau_iB^{-1/2}\tau_jB^{-1/2}),
+\qquad
+\mathsf S_{ij}=\sqrt{\beta_i\beta_j}\operatorname{Tr}(\tau_iB^{-1/2}\tau_jB^{-1/2}).
+\tag{188.9}
+$$
+The entries of $\mathsf K$ are nonnegative, its row sums are one, and trace cyclicity gives detailed balance $\beta_i\mathsf K_{ij}=\beta_j\mathsf K_{ji}$. The real symmetric matrix $\mathsf S$ is similar to $\mathsf K$ via $\operatorname{diag}(\sqrt\beta)$ and is the Hilbert–Schmidt Gram matrix of the Hermitian vectors $\sqrt{\beta_j}B^{-1/4}\tau_jB^{-1/4}$. It is positive semidefinite of rank at most $r_B^2$. The stochastic row bound puts every eigenvalue of $\mathsf K$ in the closed unit disk; hence $0\le\mathsf S\le I$.
+
+The trace estimate is sharper than the rank estimate. Since $0\le\tau_j\le I$ and $B^{-1/2}\tau_jB^{-1/2}\ge0$,
+$$
+\begin{aligned}
+\operatorname{Tr}\mathsf S
+&=\sum_j\beta_j\operatorname{Tr}(\tau_jB^{-1/2}\tau_jB^{-1/2})\\
+&\le\sum_j\beta_j\operatorname{Tr}(B^{-1}\tau_j)
+=r_B\le h.
+\end{aligned}
+\tag{188.10}
+$$
+The unit vector $w=(\sqrt{\beta_j})_j$ satisfies $\mathsf Sw=w$. Thus $\mathsf Q=\mathsf S-ww^{\mathsf t}\ge0$ and $\operatorname{Tr}\mathsf Q\le h-1$.
+
+Put $y_j=\sqrt{\beta_j}x_j$ and
+$$
+Z=B^{-1/4}(A-B)B^{-1/4},\qquad
+\chi=\operatorname{Tr}Z^2=y^{\mathsf t}\mathsf S y\ge0.
+$$
+For a paired level $i$, let $y^{(i)}$ be the restriction of $y$ to its two labels. Its squared Euclidean norm is $b_m$, and it is orthogonal to the restriction of $w$ because the paired reference weights are equal. Its same-level quadratic contribution therefore satisfies
+$$
+(y^{(i)})^{\mathsf t}\mathsf S_{ii}y^{(i)}
+=(y^{(i)})^{\mathsf t}\mathsf Q_{ii}y^{(i)}
+\le b_m\operatorname{Tr}\mathsf Q_{ii}.
+$$
+Summing these terms bounds them by $b_m(h-1)$. For different levels, if label $q$ is later than label $p$, then $|x_q|\le|x_p|/m^2$. Since
+$y_p\mathsf S_{pq}y_q=\beta_p x_p\mathsf K_{pq}x_q$, the absolute contribution from all ordered pairs directed to later levels is at most
+$$
+\frac1{m^2}\sum_{p\ne0}\beta_px_p^2
+\sum_{q\text{ later than }p}\mathsf K_{pq}
+\le\frac{v_m}{m^2}.
+$$
+Detailed balance gives the same bound for the reversed ordered pairs; label zero contributes nothing. Consequently the finite estimate is
+$$
+0\le\chi\le v_m\left(\frac{h-1}{m}+\frac2{m^2}\right).
+\tag{188.11}
+$$
+This applies to arbitrary noncommuting $\tau_j$ and uses no lower eigenvalue bound for $B$. The same proof remains valid if $b_m$ in (188.1) is replaced by any $0<b\le a_m^2/(2m)$, with $v=mb$.
+
+*Proof: tensor contrast.* For any positive integer $N$, let $B_N=B^{\otimes N}$. Schatten Hölder on its support gives
+$$
+\begin{aligned}
+\|A^{\otimes N}-B^{\otimes N}\|_1
+&\le\|B_N^{1/4}\|_4^2
+\|B_N^{-1/4}(A^{\otimes N}-B^{\otimes N})B_N^{-1/4}\|_2\\
+&=\sqrt{(1+\chi)^N-1}.
+\end{aligned}
+\tag{188.12}
+$$
+Here $\|B_N^{1/4}\|_4=1$. To verify the equality, set $C=B^{-1/4}AB^{-1/4}=B^{1/2}+Z$. Then
+$\operatorname{Tr}(ZB^{1/2})=\operatorname{Tr}(A-B)=0$,
+$\|C\|_2^2=1+\chi$, and $\langle C,B^{1/2}\rangle_{\rm HS}=1$. Expanding the squared norm of $C^{\otimes N}-(B^{1/2})^{\otimes N}$ gives $(1+\chi)^N-1$ exactly. Tensoring the common retained state $P^{\otimes N}$ changes neither contrast nor optimal binary risk.
+
+By (188.4), $N_mv_m\to2\ell$. Thus (188.11) implies $N_m\chi\to0$ uniformly when $h_m=o(m)$, and (188.12) tends to zero. Helstrom's equal-prior formula $R^*=1/2-\|U_0-U_1\|_1/4$ gives the compressed risk limit.
+
+*Proof: native Gaussian decision limit.* Under the native reference labels, the single-copy log likelihood is $L=\log(1+x_j)$. Its mean and variance satisfy
+$$
+\begin{array}{ll}
+\mathbb E_\beta L=-v_m/2+O(v_m/m^2),
+&\operatorname{Var}_\beta L=v_m(1+O(m^{-2})),\\
+\mathbb E_\alpha L=\Delta_m=v_m/2+O(v_m/m^2),
+&\operatorname{Var}_\alpha L=v_m(1+O(m^{-2})).
+\end{array}
+\tag{188.13}
+$$
+For the variances, $L^2=x^2+O(|x|^3)$ uniformly, and weighting by $1+x$ changes this second moment by at most $O(v_m/m^2)$. The squared means are $O(v_m^2)$, absorbed in the displayed relative errors since $v_m\le a_m^2/2$. The centered increments are uniformly $O(m^{-2})$. Their $N_m$-fold variance tends to $2\ell>0$, so the triangular-array Lindeberg condition holds. Under $\beta^{\otimes N_m}$ and $\alpha^{\otimes N_m}$ the summed log likelihood therefore converges respectively to
+$$
+\mathcal N(-\ell,2\ell),\qquad \mathcal N(\ell,2\ell).
+\tag{188.14}
+$$
+The exact equal-prior likelihood test uses threshold zero. Both limiting distributions have no atom there, so both conditional errors and their average tend to (188.6). The common qubit factor conveys no additional information.
+
+*Proof of the exact deficiency limit.* A binary effect changes its outcome probability by at most half the full trace norm of the state difference. Therefore a reverse decoder with maximal per-hypothesis half-trace error $d$ would, followed by the native optimal test, yield a test on $C_m$ with average error at most $R^*(O_m)+d$. Hence $d\ge R^*(C_m)-R^*(O_m)$. Conversely the constant reverse channel returning the midpoint of the native hypotheses has maximal half-trace error $1/2-R^*(O_m)$ by the equal-prior Helstrom formula. These bounds converge to the same value. The forward channel is exactly $(\operatorname{id}_R\otimes T_m)^{\otimes N_m}$, so its deficiency is zero. $\square$
+
+Equation (188.12) also quantifies the output dimension requirement: a sequence of such encoders with testing advantage bounded below by a fixed positive constant must have $h_m=\Omega(m)$ on that sequence. Indeed (188.11), (188.12), and $N_mv_m\to2\ell$ force a positive lower bound on $h_m/m$. Keeping the original $2m+1$ classical labels attains the native advantage with dimension of order $m$. The statement concerns one environment CPTP encoder applied to each copy. It makes no assertion about a direct collective encoder acting on the entire $N_m$-copy input.
+
+**Corollary 188.2 (Conditional common three-state obstruction with strict scores).** Assume there exists a sequence of physical supported native Stinespring pairs $(\rho_n,\sigma_n)$ on $R\otimes E_n$, with $\dim R=2$, genuine rank-two retained reference, and
+$$
+0<\Delta_n\longrightarrow0,\qquad
+e_n^2/\Delta_n\ge6+\eta_0
+\quad\text{for a fixed }\eta_0>0.
+\tag{188.15}
+$$
+The return and loss here are the actual ordinary return and true loss for these pairs. Fix any $0<\eta<\eta_0$ and then choose $\tau>0$ such that
+$$
+\frac{6+\eta_0}{1+2\tau}>6+\eta.
+\tag{188.16}
+$$
+For all sufficiently large $n$, choose the largest integer $m=m_n\ge2$ with
+$$
+m^{-4m}\ge4\tau\Delta_n,
+\qquad a_i=m^{-2i},\qquad b=2\tau\Delta_n/m.
+\tag{188.17}
+$$
+Use (188.1) with this $b$ to form label distributions $\alpha,\beta$. On $R\otimes(E_n\otimes A_n)$ consider the common three-state experiment
+$$
+\Sigma_n=\sigma_n\otimes\operatorname{diag}(\beta),\qquad
+H_{0,n}=\rho_n\otimes\operatorname{diag}(\beta),\qquad
+H_{1,n}=\rho_n\otimes\operatorname{diag}(\alpha).
+\tag{188.18}
+$$
+Both source states, against the same reference $\Sigma_n$ and under the same retained partial trace, have genuine ordinary Petz scores strictly greater than $6+\eta$ eventually.
+
+Let $N_n$ be any positive integer sequence with $N_n\Delta_n\to\ell\in(0,\infty)$. For every sequence of single environment CPTP channels $T_n:E_n\otimes A_n\to F_n$, common to all three states and applied to each copy, with $k_n=\dim F_n=o(m_n)$, the compressed $H_{0,n},H_{1,n}$ product hypotheses have contrast tending to zero. The native pair has optimal equal-prior risk tending to $\Phi(-\sqrt{\tau\ell/2})$. Consequently, if $O_n^{(3)}$ is the native three-state product experiment and $C_n^{(3)}$ its actual compression, then
+$$
+\delta_{1/2}(O_n^{(3)}\to C_n^{(3)})=0,
+\qquad
+\liminf_n\delta_{1/2}(C_n^{(3)}\to O_n^{(3)})
+\ge\frac12-\Phi(-\sqrt{\tau\ell/2})>0.
+\tag{188.19}
+$$
+The reverse decoder is one common CPTP map for all three labels and may act collectively on all copies.
+
+*Proof.* The function $m^{-4m}$ strictly decreases to zero for integers $m\ge2$. Since $\Delta_n\to0$, the largest integer in (188.17) exists eventually and $m_n\to\infty$. Its defining inequality gives $b\le a_m^2/(2m)$, ensuring positive reference weights. Now $v_n=mb=2\tau\Delta_n$, and the same uniform Taylor estimate gives the label loss
+$$
+\delta_n=D(\alpha\Vert\beta)
+=\tau\Delta_n(1+O(m_n^{-2})).
+\tag{188.20}
+$$
+All three states are physically supported under the same partial trace. Both sources have retained marginal $\operatorname{Tr}_{E_n}\rho_n$, and their common ordinary return is $Y_n\otimes\operatorname{diag}(\beta)$, where $Y_n$ is the old actual return. The losses against $\Sigma_n$ are exactly $\Delta_n$ and $\Delta_n+\delta_n$. The first source residual is $e_n$; tracing the label out of the second residual proves it is at least $e_n$. Eventually $\delta_n\le2\tau\Delta_n$, so (188.15)–(188.16) give a score at least $6+\eta_0>6+\eta$ for $H_{0,n}$ and a score at least $(6+\eta_0)/(1+2\tau)>6+\eta$ for $H_{1,n}$.
+
+For a common $T_n$, define quantum label densities
+$$
+\tau_j=(\operatorname{id}_R\otimes T_n)
+(\rho_n\otimes|j\rangle\langle j|).
+$$
+They live on $R\otimes F_n$ of dimension $2k_n$. The compressed $H_{0,n},H_{1,n}$ are precisely $B=\sum\beta_j\tau_j$ and $A=\sum\alpha_j\tau_j$. Apply (188.11) with $h=2k_n$ and $v=v_n$; since $N_nv_n\to2\tau\ell$ and $k_n=o(m_n)$, (188.12) proves vanishing compressed contrast uniformly. The native pair has a common factor $\rho_n^{\otimes N_n}$ under its two hypotheses, so discarding or preparing that factor gives exact statistical equivalence to the label pair. Equations (188.13)–(188.14) now hold with $\ell$ replaced by $\tau\ell$, proving its risk limit. Restricting any common three-state reverse decoder to these two labels and applying the testing argument in Theorem 188.1 gives (188.19). The actual forward compression has zero deficiency. $\square$
+
+This corollary is conditional on the entire small-loss strict-score sequence (188.15), rather than on a single strict finite datum. It does not establish existence of that sequence or of any above-six seed. Its conclusion is an obstruction to one common reverse decoder for $\{\Sigma_n,H_{0,n},H_{1,n}\}$. It does not settle individual two-state compression for either $\{\Sigma_n,H_{0,n}\}$ or $\{\Sigma_n,H_{1,n}\}$. The core $E_n$ in this conditional construction need not be bounded, so (187.7) cannot be applied with a uniform core parameter merely from the corollary's assumptions. Neither result resolves $C(2)=6$ or the unrestricted above-six compression problem.
+
+**Corollary 188.3 (Fisher information of the same encoded path).** Consider the label path $\alpha_j(t)=\beta_j(1+t x_j)$ about $t=0$ in Theorem 188.1. The native Fisher information is $v_m$ because the score on label $j$ is $x_j$. The actual quantum output path is $B+tH$ with $H=A-B$. On the support of $B$ let $(b_u)_u$ denote its positive eigenvalues. The symmetric logarithmic derivative has entries $2H_{uv}/(b_u+b_v)$, by its defining equation $H=(BL+LB)/2$. Its Fisher information satisfies
+$$
+J_{\rm SLD}=\sum_{u,v}\frac{2|H_{uv}|^2}{b_u+b_v}
+\le\sum_{u,v}\frac{|H_{uv}|^2}{\sqrt{b_u b_v}}
+=\operatorname{Tr}\!\left[(B^{-1/4} H B^{-1/4})^2\right]=\chi .
+\tag{188.21}
+$$
+The inequality is arithmetic–geometric mean. Thus the same finite-dimensional estimate (188.11) sends the retained Fisher fraction to zero whenever $h_m=o(m)$.
+
+**External antecedents used in §§187–188.** The following standard results are the external inputs; the scalar partition, conditional-matrix covering constants, multiscale family, Gram trace estimate and their combinations above are proved explicitly here.
+
+1. Stinespring's dilation theorem: a finite CPTP map has an isometry $V$ with $\Phi(X)=\operatorname{Tr}_E(VXV^*)$. See W. F. Stinespring, *Positive Functions on C*-Algebras*, Proceedings of the American Mathematical Society 6 (1955), 211–216. Its use in §187 is the source-first lift and exact transfer of the actual return, not a representation theorem for (187.1).
+2. Umegaki relative-entropy data processing under CPTP maps, and the supported equality characterization by the ordinary reference Petz map. See G. Lindblad, *Completely positive maps and entropy inequalities*, Communications in Mathematical Physics 40 (1975), 147–151; D. Petz, *Sufficient subalgebras and the relative entropy of states of a von Neumann algebra*, Communications in Mathematical Physics 105 (1986), 123–131. Data processing supplies nonnegativity and true-loss contraction; equality supplies only the zero-loss implication used in Corollary 187.2. No quantitative recovery remainder theorem is assumed.
+3. Classical Pinsker and its quantum consequence, with natural logs and full trace norm: $\|u-v\|_1^2\le2D(u\Vert v)$. The quantum form follows by measuring the positive spectral projection of $u-v$, applying data processing, and using binary classical Pinsker. It is used in (187.11) and (187.22), including supported singular states.
+4. Finite-dimensional normed-space volume comparison, giving a packing bound $(1+2R/\varepsilon)^q$ for $\varepsilon$-separated points in a radius-$R$ ball of real dimension $q$; Schatten Hölder $\|AXB\|_1\le\|A\|_4\|X\|_2\|B\|_4$. These elementary matrix and finite-dimensional analysis tools are used in (187.12) and (188.12); see, for the matrix inequalities, R. Bhatia, *Matrix Analysis*, Springer (1997). No asymptotic dimension-reduction theorem is invoked.
+5. The binary Helstrom rule $R^*=1/2-\|u-v\|_1/4$ for equal priors, and the effect bound $|\operatorname{Tr}E(u-v)|\le\|u-v\|_1/2$ for $0\le E\le I$. See C. W. Helstrom, *Detection theory and quantum mechanics*, Information and Control 10 (1967), 254–291. These are used for optimal collective binary decisions and the deficiency lower bounds.
+6. The Lindeberg central limit theorem for independent triangular arrays: when the summed variances converge to a positive finite limit and Lindeberg's condition holds, the centered sums converge to the corresponding normal law. See W. Feller, *An Introduction to Probability Theory and Its Applications*, Volume II, second edition, Wiley (1971). The means, variances and vanishing-increment hypothesis required for its uses are verified in (188.13) and in the proof of Corollary 188.2.
+
+These citations identify the antecedents actually used; no exhaustive literature search or literature-originality claim is made. The direct-sum entropy identities, support cancellations, completed-decoder formula and product norm identity have been derived above, so none relies on a numerical strict-excess fixture or an unproved recoverability hypothesis.
+
+## 追加锚（本行以下为增补区）

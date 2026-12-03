@@ -1,0 +1,9 @@
+**Corollary 188.3 (Fisher information of the same encoded path).** Consider the label path $\alpha_j(t)=\beta_j(1+t x_j)$ about $t=0$ in Theorem 188.1. The native Fisher information is $v_m$ because the score on label $j$ is $x_j$. The actual quantum output path is $B+tH$ with $H=A-B$. On the support of $B$ let $(b_u)_u$ denote its positive eigenvalues. The symmetric logarithmic derivative has entries $2H_{uv}/(b_u+b_v)$, by its defining equation $H=(BL+LB)/2$. Its Fisher information satisfies
+$$
+J_{\rm SLD}=\sum_{u,v}\frac{2|H_{uv}|^2}{b_u+b_v}
+\le\sum_{u,v}\frac{|H_{uv}|^2}{\sqrt{b_u b_v}}
+=\operatorname{Tr}\!\left[(B^{-1/4} H B^{-1/4})^2\right]=\chi .
+\tag{188.21}
+$$
+The inequality is arithmetic–geometric mean. Thus the same finite-dimensional estimate (188.11) sends the retained Fisher fraction to zero whenever $h_m=o(m)$.
+
