@@ -1,0 +1,19 @@
+**Proposition 11.3 (Exact free-marginal physical TV curve).** Throughout the original range $0<u<1/2$, $0\le s\le7/10$,
+
+$$
+\inf_{Q\in\mathcal C}\operatorname{TV}(P_{u,s},Q)
+=\frac u2\left[s-\frac1{2-3u}\right]_+.
+$$
+
+For fixed $u$ and strictly positive distance $D$, this is the exact calibration $s=1/(2-3u)+2D/u$.
+
+Proof. The largest $b=0$ conditional capacity is $u(1+s)/(1-s^2u^2)\le340/351<1$. Multiplying each $b=1$ capacity minus one by $1-s^2u^2$ gives $u(2s-1-3su)$ and $u(-1-2s+3su)$; the latter is negative throughout the range. Thus violation occurs precisely when $s>1/2$, $u<(2s-1)/(3s)\le4/21$. On this branch
+
+$$
+r=\frac{u(1+s)}2,\quad A=\frac{1-u}2,\quad
+B=\frac{u(2-s)}2,\quad t=\frac{1-2u}2,
+\qquad\Delta=\frac{u(2s-1-3su)}4.
+$$
+
+Here $t>r$, $A>B$, and $A-B\ge11/42>17/105\ge r$. Therefore moving mass from $r$ to $B$ reaches determinant zero before the off-diagonals balance: its cost is at most $r<A-B$. The linear branch of Theorem 2.2 is exact and gives $\Delta/(t+A)$, with $t+A=(2-3u)/2$. Simplification gives the formula. Outside this branch the capacities hold, so the distance is zero. Rearrangement in the positive-distance case gives the calibration.
+

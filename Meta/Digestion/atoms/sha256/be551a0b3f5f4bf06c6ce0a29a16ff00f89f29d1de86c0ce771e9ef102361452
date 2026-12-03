@@ -1,0 +1,11 @@
+## 12. Four further sufficient Chernoff saddle cases
+
+Let $M=\left(\begin{smallmatrix}r&A\\B&t\end{smallmatrix}\right)$ be positive, normalized and determinant-positive, with $J,h,k$ as in Theorem 4.1. For $0<z<1$, write $\beta=1-z$, $\mathscr A_z(R)=\sum M_{ij}^zR_{ij}^{\beta}$, and $F(z)=\max_{R\in\mathcal K}\mathscr A_z(R)$, where $\mathcal K$ is the compact set of product probability tables. Proposition 5.2 gives strict convexity of $F$, endpoint limits one, and a unique interior minimizer $z_*$. A maximizing product is interior: adding a missing marginal coordinate gains order $\epsilon^\beta$ against order $\epsilon$ loss. In log odds $x=\log(u_0/u_1)$, $y=\log(v_0/v_1)$, put $a=r^z,b=A^z,c=B^z,d=t^z$. The unique coordinate maximizers are
+
+$$
+f_z(y)=\frac1z\log\frac{ae^{\beta y}+b}{ce^{\beta y}+d},\qquad
+g_z(x)=\frac1z\log\frac{ae^{\beta x}+c}{be^{\beta x}+d}.
+$$
+
+Both are strictly increasing, with global Lipschitz constant $L_z=(\beta/z)\tanh(zJ)$. A saddle product below means $\mathscr A_{z_*}(R)\le\mathscr A_{z_*}(R_*)\le\mathscr A_z(R_*)$ for all products $R$ and all interior $z$. The segment argument of §5 extends the first inequality to every aggregate null $\det N\le0$. Thus each such product lifts to a least-favorable eight-cell null and gives $E(P)=-\log F(z_*)$; uniqueness refers to observed laws, with the unique lift when $P$ is positive.
+

@@ -1,0 +1,32 @@
+**Theorem 13.2 (Strict gap iff the two active slopes are opposed and nonzero).** Define the two ordered affinity values
+
+$$
+V=\max_{R\in\mathcal K}\inf_{0<z<1}\mathscr A_z(R),\qquad
+W=\min_{0<z<1}\max_{R\in\mathcal K}\mathscr A_z(R)=F(z_*).
+$$
+
+Then $V=W$ if and only if some product maximizing at $z_*$ has zero partial tilt derivative. Otherwise there are exactly two active products $R_-,R_+$ and
+
+$$
+\partial_z\mathscr A_{z_*}(R_-)<0<\partial_z\mathscr A_{z_*}(R_+),\qquad V<W.
+$$
+
+Conversely those two strict signs force the strict gap. The actual iid exponent is $-\log V$; the envelope expression is $-\log W$, so in the strict case the former is larger.
+
+Proof. On any compact interior tilt interval, both the affinity and its first tilt derivative are jointly continuous on $\mathcal K$, including zero product cells, because $q^\epsilon\log q\to0$ at zero for every $\epsilon>0$. Compactness and optimizing difference-quotient bounds therefore give, with $\mathcal T(z)$ the active set,
+
+$$
+F'_-(z)=\min_{R\in\mathcal T(z)}\partial_z\mathscr A_z(R),\qquad
+F'_+(z)=\max_{R\in\mathcal T(z)}\partial_z\mathscr A_z(R).
+$$
+
+For example, evaluation at a fixed active product gives one bound; subsequences of neighboring optimizers converge to active products and the uniform first-order expansion gives the other. Thus at $z_*$ the minimum active slope is nonpositive and the maximum is nonnegative. A zero active slope makes $z_*$ minimize that product's convex affinity, proving the saddle and $V=W$.
+
+Conversely $R\mapsto\inf_z\mathscr A_z(R)$ is upper semicontinuous, as the infimum of continuous functions, so its maximum is attained on compact $\mathcal K$. If $V=W$, choose an attaining $\widehat R$. Then
+
+$$
+W=\inf_z\mathscr A_z(\widehat R)\le\mathscr A_{z_*}(\widehat R)\le F(z_*)=W.
+$$
+
+All inequalities are equalities. Thus $\widehat R$ is an interior active product whose affinity has an interior minimum at $z_*$, and its partial derivative is zero. No endpoint extension for zero product cells is used. If no active slope is zero, Theorem 13.1 and the envelope slope bounds force exactly two active products with the displayed strict opposite signs. The attained-maximum argument then excludes equality, giving $V<W$. Conversely the two strict signs, with at most two active products, exclude every zero active slope and give the same conclusion. The exact product max-inf exponent is Proposition 5.2.
+

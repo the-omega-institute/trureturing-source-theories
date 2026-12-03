@@ -1,0 +1,4 @@
+## 9. Two instrument levels and arbitrary finite readouts
+
+This continuation extends the finite coupling argument of §1, gives an exact finite-sample transfer criterion, and supplies four further sufficient saddle cases for the question left open in §8. The notation and proofs of §§1–7 remain in force. For finite nonempty alphabets $B,A$, the source-label model is the instrumental model with instrument $C$, treatment $B$ and outcome $A$: a single random response table $(A_b)_{b\in B}$ is independent of $C$, and Bob selects $b$ conditional on that table and $C$. Equivalently, the potential readouts at all instrument levels have a common joint law in which equal treatments always have equal outcomes. Sampling this joint law independently of $C$ constructs the response model; presampling the responses gives the converse.
+

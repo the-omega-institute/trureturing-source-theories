@@ -1,0 +1,24 @@
+**Proposition 11.2 (Exact physical interval and a full-classical fixture).** On the physical violated branch $1/2<s\le7/10$, $0<u<(2s-1)/(3s)$, the criterion of Theorem 11.1 is exactly
+
+$$
+u\ge\frac{1-s}{3-2s}.
+$$
+
+Thus a nonempty interval of physical violations with this exact finite-sample reduction exists exactly when
+
+$$
+\frac{5-\sqrt{13}}2<s\le\frac7{10},\qquad
+\frac{1-s}{3-2s}\le u<\frac{2s-1}{3s}.
+$$
+
+In particular $u=19/100,s=7/10$ is full-classical in $\mathcal U$, has $\Delta=19/400000>0$, and admits the exact four-cell minimax reduction against $\mathcal C$.
+
+Proof. Put $k=u(1+s)/4$, $l=u(1-s)/4$, $A=(1-u)/2$, $B=u(2-s)/2$ as in §3. The two $b=0$ complement sums are $k/A+k/B$ and $l/A+l/B$. Since $u<4/21$ and $s\le7/10$, their larger value is bounded by
+
+$$
+\frac{(4/21)(17/10)}{2(1-4/21)}+
+\frac{17/10}{2(2-7/10)}=\frac{111}{130}<1.
+$$
+
+The remaining sum is $(1-2u)/(1-u)+(1-s)/(2-s)$, which is at most one exactly at the stated lower bound for $u$. Comparing that bound with the strict violated upper bound gives $s^2-5s+3<0$, hence precisely the displayed visibility interval. At $s=7/10$ the weight bounds are $3/16$ and $4/21$, strictly enclosing $19/100$. Substitution into $\Delta=u(2s-1-3su)/4$ gives $19/400000$. Finally $19/100>16660/167157$, so the complete physical classicality theorem in the previous volume, Theorem 3.1, gives membership in $\mathcal U$. Positive determinant excludes $\mathcal C$ and yields the positive fixed unknown iid testing exponent of §5.
+

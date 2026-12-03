@@ -1,0 +1,4 @@
+**Theorem 12.4 (Opposite fields at every strength).** If $r=t$, a saddle product exists for every $J>0$, including arbitrary opposite fields $h=-k$. This assertion does not require uniqueness of the product.
+
+Proof. The transformation $(x,y)\mapsto(-y,-x)$ swaps the two diagonal product cells and fixes each off-diagonal cell, so it preserves the entire affinity and its partial tilt derivative. Distinct stationary products are strictly ordered in both coordinates, since $y=g_z(x)$ is strictly increasing. By Theorem 13.1 below there are at most two global maximizing products. The symmetry reverses their order, so if there are two it exchanges them. Therefore all active products have the same tilt derivative. The left and right envelope slopes in Theorem 13.2 consequently agree at every tilt. At $z_*$ all active slopes are zero; each active product is a saddle by convexity of its fixed-product affinity.
+

@@ -381,3 +381,238 @@ For the original violated branch, $\Delta=u(2s-1-3su)/4$. Near a transverse posi
 For a general positive asymmetric aggregate with $J>1$, outside the contraction criterion $L_{z_*}<1$ or the explicit zero-derivative saddle criterion, existence of a common affinity saddle remains open here. The exact type exponent and the product max-inf formula in Theorem 5.1 and Proposition 5.2 do not depend on resolving that question. The fixed-$z$ norm formula, or the nonuniqueness example, alone proves neither unconditional interchange nor its failure. The symmetric theorem resolves only its stated specialization. None of these source-only projection statements replaces the full-classical boundary or Gaussian minimax results of the previous volume.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Two instrument levels and arbitrary finite readouts
+
+This continuation extends the finite coupling argument of §1, gives an exact finite-sample transfer criterion, and supplies four further sufficient saddle cases for the question left open in §8. The notation and proofs of §§1–7 remain in force. For finite nonempty alphabets $B,A$, the source-label model is the instrumental model with instrument $C$, treatment $B$ and outcome $A$: a single random response table $(A_b)_{b\in B}$ is independent of $C$, and Bob selects $b$ conditional on that table and $C$. Equivalently, the potential readouts at all instrument levels have a common joint law in which equal treatments always have equal outcomes. Sampling this joint law independently of $C$ constructs the response model; presampling the responses gives the converse.
+
+**Theorem 9.1 (Minimum incompatible mass and fixed-instrument TV).** Let $p(b,a),q(b,a)$ be the conditional readout laws at two instrument levels. A pair of readouts is incompatible exactly when their treatments agree and their outcomes differ. The minimum incompatible mass over all couplings is
+
+$$
+e=\max_{b\in B}\left[\sum_{a\in A}\max\{p(b,a),q(b,a)\}-1\right]_+.
+$$
+
+Thus a common-table model exists exactly when every displayed capacity is at most one. If the instrument masses are fixed at $m,1-m>0$, the exact joint observed TV distance to this model with the same masses is $\min(m,1-m)e$, attained by a response model.
+
+Proof. Write $P_b=\sum_a p(b,a)$, $Q_b=\sum_a q(b,a)$ and $G_b=\sum_a\min(p(b,a),q(b,a))$. Every coupling puts at least $P_b+Q_b-1$ mass in the common treatment block $b$, at most $G_b$ of which can agree in outcome. This proves the lower bound, since $\sum_a\max(p,q)=P_b+Q_b-G_b$.
+
+We use the following elementary finite coupling fact, also the antecedent identified in §14: two normalized treatment masses have a coupling attaining every diagonal lower bound $[P_b+Q_b-1]_+$ simultaneously. Indeed, minimize total diagonal mass over the compact coupling polytope. If its $b$ diagonal exceeds that bound, the mass outside both its row and column is $1-P_b-Q_b+w_{bb}>0$. Choose a positive entry $w_{jk}$ there and move a small equal mass from $(b,b),(j,k)$ to $(b,k),(j,b)$. Both new entries are off diagonal; no other diagonal increases, and total diagonal decreases, a contradiction.
+
+At most one treatment $i$ has $P_i+Q_i>1$. If there is none, the preceding fact gives a zero-diagonal treatment coupling; lift its blocks with the conditional outcome laws, omitting zero blocks. Otherwise put $E=P_i+Q_i-1>0$ and $D=\min(E,G_i)$. First couple $D$ exact agreements in block $i$, assigning $D\min(p(i,a),q(i,a))/G_i$ to outcome $a$ if $G_i>0$; if $G_i=0$, $D=0$ and this step is empty. Remove these masses from both marginals. Their residual total is $M_0=1-D$. If it is zero we are done. Otherwise normalize by $M_0$ and apply the finite coupling fact to the residual treatment masses. For $b\ne i$, $P_b+Q_b\le1-E\le1-D$, so their residual diagonal lower bounds are zero. The residual $i$ diagonal is exactly $E-D$. Lift all positive blocks with the residual conditional outcome laws. If $E-D>0$, then $D=G_i$ exhausted every common outcome mass at $i$, so its residual outcome supports are disjoint. Precisely $E-D$ is incompatible. If $E-D=0$, none is incompatible. This attains $e$ and handles all zero-mass cases.
+
+If $e>0$, use its offending treatment $i$ and $S=\{a:p(i,a)\ge q(i,a)\}$. Compatible readouts cannot simultaneously belong to the events $(i,S)$ in the first slice and $(i,A\setminus S)$ in the second. Their original probability sum is $1+e$. Any compatible repair must decrease that sum by at least $e$. Each slice's event change is bounded by its conditional TV, so weighted joint TV is at least $\min(m,1-m)e$. For attainment take the optimal coupling above. On each incompatible pair replace the less-weighted slice's outcome by its partner's outcome, keeping its treatment. The repaired pair is compatible, the other slice is unchanged, and the changed slice has conditional TV at most $e$. Sampling these repaired potentials independently of $C$ realizes the matching upper bound. For $e=0$ use the original compatible coupling. For binary outcomes the capacities reduce to $p(b,0)+q(b,1)\le1$ and $p(b,1)+q(b,0)\le1$, besides normalization bounds; these recover §1's inequalities.
+
+## 10. A three-level obstruction with sharp quantitative repairs
+
+**Theorem 10.1 (Bonet obstruction, fixed-marginal distance and contextual fraction).** For $0<\eta\le1/2$, take three instrument levels and binary treatment and outcome, in readout order $(0,0),(0,1),(1,0),(1,1)$:
+
+$$
+q_0=(0,0,\eta,1-\eta),\qquad
+q_1=(0,\eta,0,1-\eta),\qquad
+q_2=(\eta,0,0,1-\eta).
+$$
+
+Every pair admits a common table, but the three together do not. With fixed positive instrument masses $m_0,m_1,m_2$, their exact joint TV distance to the three-level common-table model with those same masses is $\eta\min_c m_c$. Their contextual fraction is exactly $\eta$, where this fraction is the least $\lambda$ expressing the conditional family as $(1-\lambda)$ times a common-table family plus $\lambda$ times an arbitrary conditional family, with the same $\lambda$ at every level.
+
+Proof. For $(q_0,q_1)$ and $(q_0,q_2)$ the treatment-1 capacity in Theorem 9.1 is one and the treatment-0 capacity is $\eta$. For $(q_1,q_2)$ the two capacities are $2\eta$ and $1-\eta$. Thus all pairs pass, including at $\eta=1/2$. But the table $(A_0,A_1)=(0,0)$ has zero prior mass under $q_1$, since neither of its possible readouts occurs there; $(1,0)$ similarly has zero mass under $q_2$. Together these force $A_1=1$, contradicting $q_0(1,0)=\eta$.
+
+More quantitatively set $E_0=\{(1,0)\}$, $E_1=\{(0,1),(1,1)\}$ and $E_2=\{(0,0),(1,1)\}$. For a fixed Alice table, eligibility for these events sums to at most two: if $A_1=1$, $E_0$ is impossible; if $A_1=0$, exactly one of $E_1,E_2$ is eligible. Actual event probabilities are bounded by eligibility, so every common-table family obeys
+
+$$
+W=q_0(1,0)+q_1(0,1)+q_1(1,1)+q_2(0,0)+q_2(1,1)\le2.
+$$
+
+Our family has $W=2+\eta$. This is exactly Bonet's original [Instrumentality Tests Revisited, UAI 2001, arXiv:1301.2258v1, §5, Eq. (11)](https://arxiv.org/pdf/1301.2258v1), under $z_3=c_0,z_2=c_1,z_1=c_2$, $x_1=b_1,x_2=b_0,y_1=a_0,y_2=a_1$. Its five terms in original order become $q_1(1,1),q_0(1,0),q_2(1,1),q_1(0,1),q_2(0,0)$. The inequality and qualitative obstruction are known, rather than a new instrumental facet.
+
+Any repair must decrease $W$ by at least $\eta$. A slice's event change is at most its TV, hence fixed-marginal joint TV is at least $\eta\min_c m_c$. If level zero is cheapest, move its $\eta$ mass from $(1,0)$ to $(1,1)$. A common table distribution places mass $\eta$ on $(A_0,A_1)=(0,1)$ and $1-\eta$ on $(1,1)$. At level zero always choose $B=1$; at level two choose $B=0$ on table $(0,1)$; at level one choose $B=0$ on a fraction $\eta/(1-\eta)$ of table $(1,1)$; otherwise choose $B=1$. This is valid since $\eta\le1/2$. If level one is cheapest, move its rare $(0,1)$ mass to $(0,0)$, making it identical to level two. Use tables $(0,0),(1,1)$ with masses $\eta,1-\eta$: always choose $B=1$ at level zero, and choose $B=0$ just on table $(0,0)$ at the other levels. If level two is cheapest, move its rare $(0,0)$ mass to $(0,1)$ and use tables $(1,0),(1,1)$ with the same masses, choosing $B=1$ at level zero and $B=0$ just on $(1,0)$ at the other levels. These attain the bound, also for ties.
+
+For contextual fraction, $W\le2$ on the common-table part and $W\le3$ on every conditional family, so $2+\eta\le2+\lambda$. Conversely subtract weight $\eta$ of the deterministic conditional family reading $(1,0),(0,1),(0,0)$ at levels zero, one, two respectively. The remaining weight $1-\eta$ always reads $(1,1)$ and has a common table. Thus $\lambda=\eta$ exactly, independently of the instrument masses.
+
+**Proposition 10.2 (An exact counterexample to dropping the fixed marginal).** The fixed-marginal qualifier in Theorem 10.1 is essential. At $\eta=1/2$, $m_c=1/3$, its fixed-marginal distance is $1/6$, whereas a free-marginal repair costs only $1/9$.
+
+Proof. Move joint mass $1/9$ from $(C,B,A)=(0,1,0)$ to $(1,0,0)$. The new instrument marginal is $(2/9,4/9,1/3)$ and the conditional vectors are
+
+$$
+(0,0,1/4,3/4),\qquad(1/4,3/8,0,3/8),\qquad(1/2,0,0,1/2).
+$$
+
+Sample tables $(0,0),(0,1),(1,1)$ with masses $1/4,1/4,1/2$, independently of this new instrument. At level zero choose $B=1$. At level two choose $B=A_0$. At level one choose $B=0$ on $(0,0)$, $B=1$ on $(0,1)$, and $B=0$ with probability $3/4$ on $(1,1)$. These give exactly the displayed vectors. The joint TV of the move is $1/9<1/6$; no claim that $1/9$ is the free-marginal optimum is needed.
+
+## 11. Exact finite-sample transfer and the physical TV curve
+
+**Theorem 11.1 (Sharp criterion for the proportional reverse kernel).** Return to binary $A,B,C$. Fix $P\notin\mathcal C$ with offending pair $i,f(i)$, and suppose both complementary fiber masses are positive. Write $x=P(i\mid0)$, $y=P(f(i)\mid1)$ and, for the three other indices $j$, put
+
+$$
+p'_j=\frac{P(j\mid0)}{1-x},\qquad
+q'_j=\frac{P(f(j)\mid1)}{1-y},\qquad
+d=\left[\max_j(p'_j+q'_j)-1\right]_+.
+$$
+
+Let $T$ be the four-cell aggregation of §2 and $L$ its Markov reverse kernel using $P$'s conditionals within each fiber, so $L(M)=P$. Then $L$ sends every normalized $N$ with $\det N\le0$ into $\mathcal C$ if and only if $d=0$. Under this condition the original and four-cell experiments have the same attainable coordinatewise upper bounds on alternative error and worst null error, for every sample size $n$ and randomized tests against one fixed unknown iid null. Consequently every minimax risk monotone in these two errors agrees. For arbitrary complement vectors the exact obstruction to this particular kernel is
+
+$$
+\max_{N:\det N\le0}\ \inf_{\substack{Q\in\mathcal C\\Q_C=(L(N))_C}}
+\operatorname{TV}(L(N),Q)=\frac d2.
+$$
+
+Proof. With positive row masses let $a,b$ be the offending conditional probabilities under $N$. Its null constraint is $a+b\le1$. The other three capacities under $L(N)$ are $(1-a)p'_j+(1-b)q'_j\le p'_j+q'_j$. Thus $d=0$ is sufficient; zero rows are automatic by Theorem 1.1. For necessity choose any positive row masses and $a=b=0$: every upper bound is then attained. This proves the iff for the stated kernel, without claiming necessity for every possible reverse randomization.
+
+Given an original test, independently apply $L$ to each aggregate observation before using it. Its alternative error is identical because $L(M)=P$; its worst aggregate-null error is at most the original worst null error. Conversely compose an aggregate test with $T$ observationwise: every original null maps to an aggregate null, and the alternative maps to $M$. These two constructions prove equality of the achievable upper bounds, and hence of the stated risks. They use one fixed law throughout the iid sample, as in §5.
+
+For the quantitative assertion, the offending capacity is at most one and every other capacity excess is at most $d$. For row masses $m,1-m$, Theorem 2.2 (equivalently the binary case of Theorem 9.1) gives fixed-marginal distance at most $\min(m,1-m)d\le d/2$. A zero row has distance zero. Take $a=b=0$ and $m=1/2$, namely $N=\left(\begin{smallmatrix}0&1/2\\1/2&0\end{smallmatrix}\right)$. Its largest capacity excess is exactly $d$, so it attains $d/2$.
+
+**Proposition 11.2 (Exact physical interval and a full-classical fixture).** On the physical violated branch $1/2<s\le7/10$, $0<u<(2s-1)/(3s)$, the criterion of Theorem 11.1 is exactly
+
+$$
+u\ge\frac{1-s}{3-2s}.
+$$
+
+Thus a nonempty interval of physical violations with this exact finite-sample reduction exists exactly when
+
+$$
+\frac{5-\sqrt{13}}2<s\le\frac7{10},\qquad
+\frac{1-s}{3-2s}\le u<\frac{2s-1}{3s}.
+$$
+
+In particular $u=19/100,s=7/10$ is full-classical in $\mathcal U$, has $\Delta=19/400000>0$, and admits the exact four-cell minimax reduction against $\mathcal C$.
+
+Proof. Put $k=u(1+s)/4$, $l=u(1-s)/4$, $A=(1-u)/2$, $B=u(2-s)/2$ as in §3. The two $b=0$ complement sums are $k/A+k/B$ and $l/A+l/B$. Since $u<4/21$ and $s\le7/10$, their larger value is bounded by
+
+$$
+\frac{(4/21)(17/10)}{2(1-4/21)}+
+\frac{17/10}{2(2-7/10)}=\frac{111}{130}<1.
+$$
+
+The remaining sum is $(1-2u)/(1-u)+(1-s)/(2-s)$, which is at most one exactly at the stated lower bound for $u$. Comparing that bound with the strict violated upper bound gives $s^2-5s+3<0$, hence precisely the displayed visibility interval. At $s=7/10$ the weight bounds are $3/16$ and $4/21$, strictly enclosing $19/100$. Substitution into $\Delta=u(2s-1-3su)/4$ gives $19/400000$. Finally $19/100>16660/167157$, so the complete physical classicality theorem in the previous volume, Theorem 3.1, gives membership in $\mathcal U$. Positive determinant excludes $\mathcal C$ and yields the positive fixed unknown iid testing exponent of §5.
+
+**Proposition 11.3 (Exact free-marginal physical TV curve).** Throughout the original range $0<u<1/2$, $0\le s\le7/10$,
+
+$$
+\inf_{Q\in\mathcal C}\operatorname{TV}(P_{u,s},Q)
+=\frac u2\left[s-\frac1{2-3u}\right]_+.
+$$
+
+For fixed $u$ and strictly positive distance $D$, this is the exact calibration $s=1/(2-3u)+2D/u$.
+
+Proof. The largest $b=0$ conditional capacity is $u(1+s)/(1-s^2u^2)\le340/351<1$. Multiplying each $b=1$ capacity minus one by $1-s^2u^2$ gives $u(2s-1-3su)$ and $u(-1-2s+3su)$; the latter is negative throughout the range. Thus violation occurs precisely when $s>1/2$, $u<(2s-1)/(3s)\le4/21$. On this branch
+
+$$
+r=\frac{u(1+s)}2,\quad A=\frac{1-u}2,\quad
+B=\frac{u(2-s)}2,\quad t=\frac{1-2u}2,
+\qquad\Delta=\frac{u(2s-1-3su)}4.
+$$
+
+Here $t>r$, $A>B$, and $A-B\ge11/42>17/105\ge r$. Therefore moving mass from $r$ to $B$ reaches determinant zero before the off-diagonals balance: its cost is at most $r<A-B$. The linear branch of Theorem 2.2 is exact and gives $\Delta/(t+A)$, with $t+A=(2-3u)/2$. Simplification gives the formula. Outside this branch the capacities hold, so the distance is zero. Rearrangement in the positive-distance case gives the calibration.
+
+## 12. Four further sufficient Chernoff saddle cases
+
+Let $M=\left(\begin{smallmatrix}r&A\\B&t\end{smallmatrix}\right)$ be positive, normalized and determinant-positive, with $J,h,k$ as in Theorem 4.1. For $0<z<1$, write $\beta=1-z$, $\mathscr A_z(R)=\sum M_{ij}^zR_{ij}^{\beta}$, and $F(z)=\max_{R\in\mathcal K}\mathscr A_z(R)$, where $\mathcal K$ is the compact set of product probability tables. Proposition 5.2 gives strict convexity of $F$, endpoint limits one, and a unique interior minimizer $z_*$. A maximizing product is interior: adding a missing marginal coordinate gains order $\epsilon^\beta$ against order $\epsilon$ loss. In log odds $x=\log(u_0/u_1)$, $y=\log(v_0/v_1)$, put $a=r^z,b=A^z,c=B^z,d=t^z$. The unique coordinate maximizers are
+
+$$
+f_z(y)=\frac1z\log\frac{ae^{\beta y}+b}{ce^{\beta y}+d},\qquad
+g_z(x)=\frac1z\log\frac{ae^{\beta x}+c}{be^{\beta x}+d}.
+$$
+
+Both are strictly increasing, with global Lipschitz constant $L_z=(\beta/z)\tanh(zJ)$. A saddle product below means $\mathscr A_{z_*}(R)\le\mathscr A_{z_*}(R_*)\le\mathscr A_z(R_*)$ for all products $R$ and all interior $z$. The segment argument of §5 extends the first inequality to every aggregate null $\det N\le0$. Thus each such product lifts to a least-favorable eight-cell null and gives $E(P)=-\log F(z_*)$; uniqueness refers to observed laws, with the unique lift when $P$ is positive.
+
+**Theorem 12.1 (A one-point criterion including the contraction threshold).** For $J>1$ let $z_c\in(0,1/2)$ be the unique positive root of $e^{-2Jz_c}=1-2z_c$. The fixed-$z$ maximizing product is unique for every $z\ge z_c$, including equality. In particular $F'(z_c)$ exists. If $F'(z_c)\le0$, then $z_*\ge z_c$ and there is a unique saddle product. The derivative condition is equivalent to $z_*\ge z_c$, rather than a necessary condition for a saddle outside that region.
+
+Proof. The function $\tanh q/q$ strictly decreases for $q>0$, since $q<\sinh q\cosh q$. Hence $L_z$ strictly decreases from $J$ to zero, and $L_z=1$ is equivalent to the displayed equation with its zero endpoint root excluded. For $z>z_c$ the two best responses are contractions. At equality each response derivative is at most one and equals one at only one input; integration gives strict shortening between any two distinct finite inputs. Two distinct simultaneous fixed points would therefore satisfy both $|x_1-x_2|<|y_1-y_2|$ and the reverse strict inequality, an impossibility. Existence follows from an interior global maximum. Thus the maximum is unique also at equality. The compact optimizing difference-quotient argument of Proposition 5.2 gives differentiability there and at every unique maximum. Strict convexity gives $F'(z_c)\le0$ iff $z_*\ge z_c$. At that minimizer the unique active product has partial tilt derivative zero, proving its saddle by convexity in $z$.
+
+Equality does not give a uniform geometric rate: at $M=\left(\begin{smallmatrix}27&1\\1&27\end{smallmatrix}\right)/56$, $z=1/3$, one has $J=(3/2)\log3$, $L_z=1$. Since $f=g$ is increasing, $f(f(x))=x$ forces $f(x)=x$. With $w=e^{x/3}$ this equation is $(w-1)^3=0$. The uniform product is the sole stationary product but $(f\circ g)'(0)=1$. Its exact tilt slope satisfies $\partial_z\mathscr A_z/\mathscr A_z=(1/4)\log(27^3/14^4)<0$. In contrast $M=\left(\begin{smallmatrix}64&1\\1&64\end{smallmatrix}\right)/130$, $z=1/3$, has $L_z=6/5>1$ and equation $(w-1)(w^2-3w+1)=0$. Its three positive roots are $1,(3\pm\sqrt5)/2$. The central profile is a minimum since $(f\circ g)'(0)=36/25>1$; the other two are equal global maxima with equal tilt slopes by spin reversal. This is a two-peak example, without establishing a strict minimax gap.
+
+**Theorem 12.2 (Strong asymmetric field).** If $k=0$ and $h\ge3J>0$, the fixed-$z$ global maximizing product is unique at every interior tilt, and there is a unique saddle product for arbitrarily large $J$. Joint reversal of the two spins and exchange of the spins give the corresponding other field directions.
+
+Proof. The coefficient ratios put $f_z(\mathbb R)$ inside $I=[2(h-J),2(h+J)]$. Direct differentiation gives
+
+$$
+g_z'(x)=\frac\beta z\frac{\sinh(2zJ)}{\cosh(\beta x+2zh)+\cosh(2zJ)}.
+$$
+
+On $I$, $\beta x+2zh\ge2(h-J)$. Convexity of $\sinh$ gives $\sinh(2zJ)\le z\sinh(2J)$, so $g_z$ is Lipschitz there by $\sinh(2J)/\cosh(2(h-J))$. Globally $f_z$ is $J$-Lipschitz because $L_z<\beta J<J$. Thus $f_z\circ g_z$ contracts $I$ by at most $J\sinh(2J)/\cosh(2(h-J))<1$: indeed
+
+$$
+J\sinh(2J)<\tfrac12Je^{2J}<\tfrac12e^{4J}\le\cosh(4J)\le\cosh(2(h-J)),
+$$
+
+using $J<e^{2J}$. Every fixed point lies in $I$, so the global maximum is unique at every $z$. The differentiable-envelope argument at $z_*$ gives the unique saddle.
+
+**Theorem 12.3 (Nonzero equal fields at every strength).** If $A=B$ and $r\ne t$, there is a unique fixed-$z$ global maximizing product for every interior $z$, hence a unique saddle product. Equivalently this covers nonzero equal fields $h=k$ at every $J>0$.
+
+Proof. By jointly reversing spins assume $r>t$. The symmetric powered matrix $M^{\circ z}$ is positive definite. Cauchy–Schwarz in its inner product shows the maximum is attained with equal marginals; equality forces every maximizing pair to have equal normalized marginals. With their first mass $p$, maximize
+
+$$
+G_z(p)=d_1p^{2\beta}+d_2(1-p)^{2\beta}+2o[p(1-p)]^\beta,
+\qquad d_1=r^z>d_2=t^z,\quad o=A^z.
+$$
+
+For $p<1/2$ its complement has strictly larger value, and $G_z'(1/2)>0$, so every maximum has $p>1/2$. If $\beta\le1/2$, the first two terms are concave and the last is strictly concave, proving uniqueness. Otherwise put $\xi=\tfrac12\log[p/(1-p)]>0$, $\kappa=2\beta-1\in(0,1)$. Differentiation gives the sign of $G_z'$ as the sign of
+
+$$
+\frac{(d_1-d_2)\cosh(\kappa\xi)+(d_1+d_2)\sinh(\kappa\xi)}{2\sinh\xi}-o.
+$$
+
+Both ratios in the numerator over $\sinh\xi$ strictly decrease: their log derivatives are $\kappa\tanh(\kappa\xi)-\coth\xi<0$ and $\kappa\coth(\kappa\xi)-\coth\xi<0$. The latter follows since $q\coth q$ increases, with derivative numerator $\sinh q\cosh q-q>0$. Their positive sum decreases from infinity to zero, crossing $o$ exactly once. Boundary marginals cannot maximize by the inward perturbation argument. Thus the global maximum is unique, and Proposition 5.2 supplies the saddle. This does not assert uniqueness of all stationary points. The zero equal field is instead the symmetry transition of §6.
+
+**Theorem 12.4 (Opposite fields at every strength).** If $r=t$, a saddle product exists for every $J>0$, including arbitrary opposite fields $h=-k$. This assertion does not require uniqueness of the product.
+
+Proof. The transformation $(x,y)\mapsto(-y,-x)$ swaps the two diagonal product cells and fixes each off-diagonal cell, so it preserves the entire affinity and its partial tilt derivative. Distinct stationary products are strictly ordered in both coordinates, since $y=g_z(x)$ is strictly increasing. By Theorem 13.1 below there are at most two global maximizing products. The symmetry reverses their order, so if there are two it exchanges them. Therefore all active products have the same tilt derivative. The left and right envelope slopes in Theorem 13.2 consequently agree at every tilt. At $z_*$ all active slopes are zero; each active product is a saddle by convexity of its fixed-product affinity.
+
+## 13. Two peaks and the exact remaining gap criterion
+
+**Theorem 13.1 (At most two fixed-tilt optimizer peaks).** Every positive determinant-positive $2\times2$ table has at most three stationary products and at most two local maxima of its fixed-$z$ product affinity, for every $0<z<1$. In particular there are at most two global maximizing products, including possible degenerate maxima.
+
+Proof. Each increasing response has derivative $f'(s)=C/[\cosh(\beta(s-s_0))+K]$, $C,K>0$. For $\ell=\log f'$,
+
+$$
+\ell''=-\beta^2\frac{K\cosh(\beta(s-s_0))+1}{[\cosh(\beta(s-s_0))+K]^2}<0,
+\qquad Sf=\ell''-\tfrac12(\ell')^2<0.
+$$
+
+The same holds for $g$. The Schwarzian chain rule for $H=f\circ g$ gives $SH=(Sf\circ g)(g')^2+Sg<0$, hence $((H')^{-1/2})''=-(SH)(H')^{-1/2}/2>0$. Also $H'(x)\to0$ at both infinite ends because $g'(x)\to0$ and $f'$ is bounded. Strict convexity therefore makes $\{H'>1\}$ either empty or a single bounded interval. Thus $H(x)-x$ strictly decreases, possibly then strictly increases and decreases again; if the interval is empty it strictly decreases, since equality $H'=1$ can occur at at most one point. As $H$ is bounded, $H(x)-x$ tends to positive infinity on the left and negative infinity on the right. There are at most three zeros and at most two crossings from positive to negative; tangencies add no maxima.
+
+Profile the affinity by the unique smooth column optimizer $y=g(x)$. Its column derivative vanishes, and strict concavity of the row objective in its first probability gives the profile derivative the sign of $f(g(x))-x$. Stationary products are precisely the zeros just counted. Local maxima correspond to decreasing sign crossings, including a degenerate decreasing crossing. Boundaries cannot be local maxima because a missing marginal coordinate has a strictly improving inward perturbation. This proves the count for both profile and joint affinity.
+
+**Theorem 13.2 (Strict gap iff the two active slopes are opposed and nonzero).** Define the two ordered affinity values
+
+$$
+V=\max_{R\in\mathcal K}\inf_{0<z<1}\mathscr A_z(R),\qquad
+W=\min_{0<z<1}\max_{R\in\mathcal K}\mathscr A_z(R)=F(z_*).
+$$
+
+Then $V=W$ if and only if some product maximizing at $z_*$ has zero partial tilt derivative. Otherwise there are exactly two active products $R_-,R_+$ and
+
+$$
+\partial_z\mathscr A_{z_*}(R_-)<0<\partial_z\mathscr A_{z_*}(R_+),\qquad V<W.
+$$
+
+Conversely those two strict signs force the strict gap. The actual iid exponent is $-\log V$; the envelope expression is $-\log W$, so in the strict case the former is larger.
+
+Proof. On any compact interior tilt interval, both the affinity and its first tilt derivative are jointly continuous on $\mathcal K$, including zero product cells, because $q^\epsilon\log q\to0$ at zero for every $\epsilon>0$. Compactness and optimizing difference-quotient bounds therefore give, with $\mathcal T(z)$ the active set,
+
+$$
+F'_-(z)=\min_{R\in\mathcal T(z)}\partial_z\mathscr A_z(R),\qquad
+F'_+(z)=\max_{R\in\mathcal T(z)}\partial_z\mathscr A_z(R).
+$$
+
+For example, evaluation at a fixed active product gives one bound; subsequences of neighboring optimizers converge to active products and the uniform first-order expansion gives the other. Thus at $z_*$ the minimum active slope is nonpositive and the maximum is nonnegative. A zero active slope makes $z_*$ minimize that product's convex affinity, proving the saddle and $V=W$.
+
+Conversely $R\mapsto\inf_z\mathscr A_z(R)$ is upper semicontinuous, as the infimum of continuous functions, so its maximum is attained on compact $\mathcal K$. If $V=W$, choose an attaining $\widehat R$. Then
+
+$$
+W=\inf_z\mathscr A_z(\widehat R)\le\mathscr A_{z_*}(\widehat R)\le F(z_*)=W.
+$$
+
+All inequalities are equalities. Thus $\widehat R$ is an interior active product whose affinity has an interior minimum at $z_*$, and its partial derivative is zero. No endpoint extension for zero product cells is used. If no active slope is zero, Theorem 13.1 and the envelope slope bounds force exactly two active products with the displayed strict opposite signs. The attained-maximum argument then excludes equality, giving $V<W$. Conversely the two strict signs, with at most two active products, exclude every zero active slope and give the same conclusion. The exact product max-inf exponent is Proposition 5.2.
+
+## 14. Attribution and the outstanding asymmetric case
+
+The original physical network antecedent remains Sihag–Patra–Pan, [arXiv:2612.00261v1](https://arxiv.org/html/2612.00261v1), in the scope specified at the start of this volume. Bonet's original paper cited in Theorem 10.1 supplies the known qualitative instrumental tests and three-level inequality. It reports two-instrument sufficiency for its specified small alphabet sizes; arbitrary finite readout sufficiency here is supplied by Theorem 9.1's coupling proof, rather than attributed to an arbitrary-alphabet assertion in Bonet. No literature novelty of the quantitative extensions is asserted by this attribution.
+
+The verified and merged main-repository [Lean PR #38824, finite forbidden-matching coupling bounds](https://github.com/the-omega-institute/trureturing/pull/38824), is an antecedent only for simultaneous minimum diagonal mass for arbitrary finite normalized nonnegative coupling marginals over an ordered field, its forbidden-matching reindexing, and the sufficient Boolean application constructing one Alice table, Bob potentials and independent-source weights. This citation does not certify the arbitrary-outcome instrumental transfer, the projection distances, the three-level quantitative results, finite-sample testing or strong-coupling Chernoff claims of this continuation.
+
+The supplied source proofs are `source-label-instrumental-transfer.txt`, `charlie-aggregate-finite-sample.txt`, `charlie-chernoff-asymmetric-strong-field.txt`, and the exact physical curve in `statistical-projections-charlie-source-only.txt` (2026-12-03). Codex assembled the continuation from them. The independent analytic approve reviews in `symmetry-and-instrument-review` and `asymmetric-chernoff-review` check the instrumental/symmetry transfer and strong-coupling arguments, respectively; the finite-sample result was directly checked by the caller. Proposition 10.2 and the exact examples in Theorem 12.1 retain the reviews' scope checks. These are source-level mathematical arguments; formalization and coverage remain governed by the main repository's ledger.
+
+The four sufficient cases in §12 extend the resolved scope of §8. The general positive asymmetric case outside these criteria remains outstanding: it is still unknown here whether two equal global peaks with strictly opposed nonzero tilt slopes can occur at the envelope minimizer, or whether such a configuration is impossible. Theorem 13.2 characterizes that possible obstruction without claiming to realize or exclude it. The symmetric two-peak examples in §§5–6 and Theorem 12.1 do not resolve it. The exact max-inf testing exponent remains valid independently of this open question.
+
+## 追加锚（本行以下为增补区）

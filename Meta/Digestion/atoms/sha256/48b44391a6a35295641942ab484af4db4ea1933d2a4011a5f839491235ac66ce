@@ -1,0 +1,13 @@
+**Theorem 13.1 (At most two fixed-tilt optimizer peaks).** Every positive determinant-positive $2\times2$ table has at most three stationary products and at most two local maxima of its fixed-$z$ product affinity, for every $0<z<1$. In particular there are at most two global maximizing products, including possible degenerate maxima.
+
+Proof. Each increasing response has derivative $f'(s)=C/[\cosh(\beta(s-s_0))+K]$, $C,K>0$. For $\ell=\log f'$,
+
+$$
+\ell''=-\beta^2\frac{K\cosh(\beta(s-s_0))+1}{[\cosh(\beta(s-s_0))+K]^2}<0,
+\qquad Sf=\ell''-\tfrac12(\ell')^2<0.
+$$
+
+The same holds for $g$. The Schwarzian chain rule for $H=f\circ g$ gives $SH=(Sf\circ g)(g')^2+Sg<0$, hence $((H')^{-1/2})''=-(SH)(H')^{-1/2}/2>0$. Also $H'(x)\to0$ at both infinite ends because $g'(x)\to0$ and $f'$ is bounded. Strict convexity therefore makes $\{H'>1\}$ either empty or a single bounded interval. Thus $H(x)-x$ strictly decreases, possibly then strictly increases and decreases again; if the interval is empty it strictly decreases, since equality $H'=1$ can occur at at most one point. As $H$ is bounded, $H(x)-x$ tends to positive infinity on the left and negative infinity on the right. There are at most three zeros and at most two crossings from positive to negative; tangencies add no maxima.
+
+Profile the affinity by the unique smooth column optimizer $y=g(x)$. Its column derivative vanishes, and strict concavity of the row objective in its first probability gives the profile derivative the sign of $f(g(x))-x$. Stationary products are precisely the zeros just counted. Local maxima correspond to decreasing sign crossings, including a degenerate decreasing crossing. Boundaries cannot be local maxima because a missing marginal coordinate has a strictly improving inward perturbation. This proves the count for both profile and joint affinity.
+

@@ -1,0 +1,21 @@
+**Theorem 11.1 (Sharp criterion for the proportional reverse kernel).** Return to binary $A,B,C$. Fix $P\notin\mathcal C$ with offending pair $i,f(i)$, and suppose both complementary fiber masses are positive. Write $x=P(i\mid0)$, $y=P(f(i)\mid1)$ and, for the three other indices $j$, put
+
+$$
+p'_j=\frac{P(j\mid0)}{1-x},\qquad
+q'_j=\frac{P(f(j)\mid1)}{1-y},\qquad
+d=\left[\max_j(p'_j+q'_j)-1\right]_+.
+$$
+
+Let $T$ be the four-cell aggregation of §2 and $L$ its Markov reverse kernel using $P$'s conditionals within each fiber, so $L(M)=P$. Then $L$ sends every normalized $N$ with $\det N\le0$ into $\mathcal C$ if and only if $d=0$. Under this condition the original and four-cell experiments have the same attainable coordinatewise upper bounds on alternative error and worst null error, for every sample size $n$ and randomized tests against one fixed unknown iid null. Consequently every minimax risk monotone in these two errors agrees. For arbitrary complement vectors the exact obstruction to this particular kernel is
+
+$$
+\max_{N:\det N\le0}\ \inf_{\substack{Q\in\mathcal C\\Q_C=(L(N))_C}}
+\operatorname{TV}(L(N),Q)=\frac d2.
+$$
+
+Proof. With positive row masses let $a,b$ be the offending conditional probabilities under $N$. Its null constraint is $a+b\le1$. The other three capacities under $L(N)$ are $(1-a)p'_j+(1-b)q'_j\le p'_j+q'_j$. Thus $d=0$ is sufficient; zero rows are automatic by Theorem 1.1. For necessity choose any positive row masses and $a=b=0$: every upper bound is then attained. This proves the iff for the stated kernel, without claiming necessity for every possible reverse randomization.
+
+Given an original test, independently apply $L$ to each aggregate observation before using it. Its alternative error is identical because $L(M)=P$; its worst aggregate-null error is at most the original worst null error. Conversely compose an aggregate test with $T$ observationwise: every original null maps to an aggregate null, and the alternative maps to $M$. These two constructions prove equality of the achievable upper bounds, and hence of the stated risks. They use one fixed law throughout the iid sample, as in §5.
+
+For the quantitative assertion, the offending capacity is at most one and every other capacity excess is at most $d$. For row masses $m,1-m$, Theorem 2.2 (equivalently the binary case of Theorem 9.1) gives fixed-marginal distance at most $\min(m,1-m)d\le d/2$. A zero row has distance zero. Take $a=b=0$ and $m=1/2$, namely $N=\left(\begin{smallmatrix}0&1/2\\1/2&0\end{smallmatrix}\right)$. Its largest capacity excess is exactly $d$, so it attains $d/2$.
+

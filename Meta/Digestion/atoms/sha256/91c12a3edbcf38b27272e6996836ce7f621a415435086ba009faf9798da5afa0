@@ -1,0 +1,16 @@
+**Theorem 12.2 (Strong asymmetric field).** If $k=0$ and $h\ge3J>0$, the fixed-$z$ global maximizing product is unique at every interior tilt, and there is a unique saddle product for arbitrarily large $J$. Joint reversal of the two spins and exchange of the spins give the corresponding other field directions.
+
+Proof. The coefficient ratios put $f_z(\mathbb R)$ inside $I=[2(h-J),2(h+J)]$. Direct differentiation gives
+
+$$
+g_z'(x)=\frac\beta z\frac{\sinh(2zJ)}{\cosh(\beta x+2zh)+\cosh(2zJ)}.
+$$
+
+On $I$, $\beta x+2zh\ge2(h-J)$. Convexity of $\sinh$ gives $\sinh(2zJ)\le z\sinh(2J)$, so $g_z$ is Lipschitz there by $\sinh(2J)/\cosh(2(h-J))$. Globally $f_z$ is $J$-Lipschitz because $L_z<\beta J<J$. Thus $f_z\circ g_z$ contracts $I$ by at most $J\sinh(2J)/\cosh(2(h-J))<1$: indeed
+
+$$
+J\sinh(2J)<\tfrac12Je^{2J}<\tfrac12e^{4J}\le\cosh(4J)\le\cosh(2(h-J)),
+$$
+
+using $J<e^{2J}$. Every fixed point lies in $I$, so the global maximum is unique at every $z$. The differentiable-envelope argument at $z_*$ gives the unique saddle.
+
