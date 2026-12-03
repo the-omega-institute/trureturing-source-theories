@@ -1,0 +1,13 @@
+## 15. Universal binary saddle, zero cells and exact block stability
+
+This continuation closes the opposed-tilt-derivative case left outstanding in §14, on the canonical [Theory #263](https://github.com/the-omega-institute/trureturing-source-theories/pull/263) revision `af47ef65282f6eca318234d0c881904227908ed4`. The original network antecedent is Sihag–Patra–Pan, [arXiv:2612.00261v1](https://arxiv.org/html/2612.00261v1), Eq. (4) and §IX, through [Theory #261](https://github.com/the-omega-institute/trureturing-source-theories/pull/261) and current [Requests #1303](https://github.com/the-omega-institute/trureturing-requests/issues/1303). The results here concern the downstream binary determinant-null problem of §§2 and 5. They do not apply that reduction to the separate unflagged source construction in the request.
+
+For a normalized binary table $M$ with $\det M>0$, put $\mathcal K=\{uv^{\mathsf T}:u,v\in\Delta_2\}$, $\mathcal D=\{N\ge0:\sum N_{ij}=1,\det N\le0\}$, $\beta=1-z$ and
+
+$$
+\mathscr A_z(N)=\sum_{ij}M_{ij}^zN_{ij}^{1-z},\qquad
+F(z)=\max_{R\in\mathcal K}\mathscr A_z(R),\qquad 0<z<1.
+$$
+
+Zero to a strictly positive power is zero. All logarithms are natural. For positive $M$, use its spin parameters $J>0,h,k$ from Theorem 4.1, so $M_{\sigma\tau}=e^{J\sigma\tau+h\sigma+k\tau}/Z$, with the first row and column labeled $+1$.
+

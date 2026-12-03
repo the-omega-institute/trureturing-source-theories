@@ -1,0 +1,12 @@
+**Theorem 15.3 (Saddle with zero cells).** Let $M$ instead be any normalized nonnegative binary table with $\det M>0$, so its diagonal masses $r,t$ are positive. The envelope $F$ remains strictly convex with endpoint limits one and a unique interior minimizing tilt $z_*$. At least one product $R_*$ gives the saddle of Theorem 15.2 against all $\mathcal D$, and the fixed unknown iid exponent is again $-\log F(z_*)>0$. Differentiability of the limiting envelope and uniqueness of the saddle product are not assumed.
+
+Proof. Choose strictly positive normalized determinant-positive $M_\epsilon\to M$. On any closed interior tilt interval the affinities converge uniformly over products by joint continuity on a compact domain, hence so do their envelopes. The positive-table saddle tilts stay uniformly away from both endpoints. Near zero use the first diagonal point mass to get $F_\epsilon(z)\ge r_\epsilon^z$. Near one use the uniform product to get
+
+$$
+F_\epsilon(z)\ge4^{-(1-z)}\sum_{ij}(M_\epsilon)_{ij}^z\ge4^{-(1-z)}.
+$$
+
+Both bounds approach one uniformly at the respective endpoints, whereas at any fixed interior tilt strict Hölder and compactness give $F(z)<1$ because $M$ is not a product. A subsequence of saddle pairs converges to $(z_*,R_*)$ with interior tilt. For every fixed interior $z$ and every product $R$, pass the saddle inequalities to the limit. The segment argument then extends the left inequality to $\mathcal D$.
+
+For strict convexity select a product maximizing at an interior interpolation. If it has full support, its positive-overlap ratios $M_{ij}/R_{ij}$ cannot all be one: equality on the support of $M$ would exhaust the unit mass of $R$ and force $R=M$. Thus its exponential-sum profile is strictly convex. If it is on the boundary, at least one coordinate is deterministic. Optimizing the other coordinate by Hölder gives the normalized restriction of $M$ to that row or column, and the profile is $m^z$. Its mass $m$ lies strictly between zero and one since $r,t>0$, so this too is strictly convex. The active-product interpolation argument proves strict convexity of $F$; the same two endpoint bounds give its limits one and uniqueness of $z_*$. The finite-alphabet type proof in Theorem 5.1 still applies with zeros: types outside a law's support have infinite divergence, and entropy minimization is taken on the common support. It yields the same Chernoff variational formula, now evaluated by the saddle. No continuity at a joint zero-cell/endpoint-tilt parameter was used.
+
