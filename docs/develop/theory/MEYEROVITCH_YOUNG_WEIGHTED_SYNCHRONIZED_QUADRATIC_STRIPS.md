@@ -767,3 +767,36 @@ Both Alice endpoints and the length agree exactly. Hence $w^k$ is an improvable 
 Theorem 8.1 is a sufficient-certificate extension of §7, with the same MSO and interval-exchange inputs. Example 8.2 and Corollary 8.3 connect the critical equality fixture to the original fixed-endpoint definitions in Meyerovitch–Young, arXiv:2603.21449v1, Sections 3–4, Equation (19), and Question 6.2. The proof links above reserve both the complete reward-lattice argument and the separate pair-shift transfer in the companion proof directory. The original Q6.2 conclusion was formalized in [trureturing #31676](https://github.com/the-omega-institute/trureturing/pull/31676). Unrestricted Question 6.1 is not settled by this certificate.
 
 ## 追加锚（本行以下为增补区）
+
+## 9. Zero entropy for the coupled pair shift
+
+**定理 9.1 (Zero entropy in the literal pair shift).** The nonempty pair shift of Meyerovitch–Young Equation (19) for the fully coupled clipping game of Example 8.2 has topological entropy zero.
+
+*Proof.* Write $F(w)=\min_{i,j}M(w;i,j)$ for Alice's free-endpoint payoff on a fixed Alice word $w$. Let $M_0$ bound the absolute one-step payoffs. For length $n\ge2$, completeness of Bob allows us to change the two endpoint states of a free minimizer at a cost of at most $4M_0$. Thus $\max M(w)\le F(w)+4M_0$. From the zero phase a competitor of the same length can follow uncut rotation, using self-loops and only a possible last-edge Alice switch to match both Alice endpoints. Its total mean gain is at least $-1$, and its terminal phase is in $[0,1]$. Every one of its four fixed-endpoint costs is at least $-3/2$. If $w$ is non-improvable, it follows that $F(w)\ge-3/2-4M_0$. The physical clipping formula gives $F(w)=-J-E/2-x_n/2$, where $J$ is the number of Alice vertex switches and $E$ the total absolute overshoot. Hence $E\le 3+8M_0$. Corollary 8.3 bounds $J$ by one.
+
+Every strict clip lands at phase $0$ or $1$. Starting at either phase, a string of uncut steps follows the base orbit $\{j\alpha\}$. None of those phases is the shared guard threshold $1-\alpha$, so each has a unique uncut direction, including the initial physical endpoint. For each fixed length $L$, a clip ending a run of length at most $L$ has an overshoot bounded below by some $\delta_L>0$, since the set of possible input phases in such a run is finite. The number of clips in a block of length $n$ is consequently at most $(3+8M_0)/\delta_L+n/L$. Its maximum $R_n$ is $o(n)$. The initial Alice vertex, optional vertex switch and the set of strict clip positions determine the whole word.
+
+For an allowed pair block, let $i_j$ be Bob's state at time $j$ and $A_i(j)$ the conditional minimum to state $i$, initialized by $A_i(0)=0$. Each chosen edge has nonnegative reduced cost
+
+$$
+d_j=A_{i_{j-1}}(j-1)+P_{e_j}(i_{j-1},i_j)-A_{i_j}(j).
+$$
+
+The sum telescopes to Bob's path cost minus $A_{i_n}(n)$. Changing the initial state of a minimizer of $A_{i_n}(n)$ to $i_0$ changes at most the first edge cost, by at most $2M_0$. The actual Bob word minimizes with its own fixed endpoints, so $\sum_j d_j\le2M_0$. On an uncut step with guard $[l,u]$, the two off-diagonal reduced costs are $x-l$ and $u-x$. A Bob switch outside the $\varepsilon$-neighborhood of the physical cut set $\{0,1-\alpha,1\}$ costs at least $\varepsilon$.
+
+The remaining uncut switches lie in visits to that neighborhood. Its circle measure is at most $4\varepsilon$. For any $\eta>0$, uniform rotation averages bound visits on an uncut stretch of length $m$ by $(4\varepsilon+\eta)m+K_{\varepsilon,\eta}$. This follows from uniform averages of continuous upper approximations and division into fixed-length blocks. At most $R_n+1$ uncut stretches occur. The maximum number $S_n$ of Bob switches in an allowed length-$n$ pair block therefore satisfies
+
+$$
+S_n\le R_n+2M_0/\varepsilon+(4\varepsilon+\eta)n+K_{\varepsilon,\eta}(R_n+1).
+$$
+
+First send $n$ to infinity and then $\varepsilon,\eta$ to zero to obtain $S_n=o(n)$. Bob's initial vertex and switch positions specify his path. Consequently the number of length-$n$ paired edge blocks is at most
+
+$$
+4(n+1)\left(\sum_{r\le R_n}\binom nr\right)
+       \left(\sum_{s\le S_n}\binom ns\right)=\exp(o(n)).
+$$
+
+Corollary 8.3 supplies a point of the literal pair shift, so its entropy is zero. $\square$ [Full entropy proof](../q61-complete-reward-lattice-20261204/entropy.txt) · [Equation (19) and the nonempty pair](../q61-complete-reward-lattice-20261204/q62.txt)
+
+## 追加锚（本行以下为增补区）
