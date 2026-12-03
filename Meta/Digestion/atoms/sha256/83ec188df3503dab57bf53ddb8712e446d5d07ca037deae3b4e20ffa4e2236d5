@@ -1,0 +1,44 @@
+**Theorem 34.2 (Exact small-contrast coefficient of the derived rate).** Suppose $\mathcal A_h$ is the full alternative class or the complete circle with the same orientation as the fixed null $M=M(W,0)$. Write $W=(u,v)$ for its orthonormal frame on the zero-sum plane, $r=1/75$, and define
+
+$$
+E_W=vu^{\mathsf T},\qquad T_W=vv^{\mathsf T}-uu^{\mathsf T},\qquad
+I_M(V)=\frac13\sum_{i,j}\frac{V_{ij}^2}{M_{ij}},\qquad
+b_M=\frac18\min_{\kappa\in\mathbb R}I_M\bigl(r(E_W+\kappa T_W)\bigr).
+$$
+
+Then, as $h\downarrow0$ at fixed $\theta$ and $M$,
+
+$$
+\mathcal J_\theta^M(0)=\gamma_\theta b_Mh^2+O(h^3),\qquad
+\gamma_\theta=
+\begin{cases}
+2(1-\theta),&0<\theta\le1/5,\\[1mm]
+\dfrac{(3+\theta)^2}{4(1+3\theta)},&1/5\le\theta<1.
+\end{cases}
+\tag{34.11}
+$$
+
+This is the exact leading coefficient of the explicit lower bound on the minimax exponent, not a sharpness assertion for that exponent.
+
+*Proof.* Put $N=M+\Delta$. Uniformly for $t\in[0,1]$, expansion at the positive doubly stochastic $M$ gives
+
+$$
+\begin{aligned}
+E(M,N)&=\tfrac14I_M(\Delta)+O(\|\Delta\|^3),\\
+-\log\rho(H_{1-t/2})
+&=\tfrac12\tfrac t2(1-\tfrac t2)I_M(\Delta)+O(\|\Delta\|^3),\\
+-\log Z_{1-t}&=\tfrac12t(1-t)I_M(\Delta)+O(\|\Delta\|^3).
+\end{aligned}
+$$
+
+Thus
+
+$$
+\Psi_{\theta,t}(M,N)
+=\frac{I_M(\Delta)}8
+ \bigl[(3+\theta)t-(1+3\theta)t^2\bigr]+O(\|\Delta\|^3).
+\tag{34.12}
+$$
+
+A same-frame trial has cost $O(h^2)$, while $t=1$ gives $\Psi_{\theta,1}=(1-\theta)E(M,N)$ and the uniform quadratic separation bound of §24. Hence any minimizing alternative is $O(h)$ from $M$. The local physical orbit has contrast direction $rE_W$ and angular tangent proportional to $rT_W$; minimizing its quadratic Fisher cost gives $8b_Mh^2+O(h^3)$. The maximizing tilt of the quadratic in (34.12) is $t=1$ for $\theta\le1/5$ and $t=(3+\theta)/(2(1+3\theta))$ otherwise. Its maximum proves (34.11). $\square$
+

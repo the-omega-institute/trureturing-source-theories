@@ -1891,3 +1891,237 @@ The mathematical source is the research proof *Coherent reduction to a single or
 For the surrounding binary composite discrimination question, the author proof cites Mosonyi–Szilágyi–Weiner, arXiv:2011.04645v2, rechecked there on 3 December 2026. The fidelity comparison is due to Fuchs–van de Graaf, arXiv:quant-ph/9712042. The reduction uses the particular physical winding readout of this project model. [Mosonyi–Szilágyi–Weiner](https://arxiv.org/abs/2011.04645v2) · [Fuchs–van de Graaf](https://arxiv.org/abs/quant-ph/9712042)
 
 ## 追加锚（本行以下为增补区）
+
+## 34. Known-null row-sum majorants and physical spectral-band rates
+
+This section uses the original preparation of §§22–24 at Theory revision `fbe8e3180398abad66dc8991b2a445a6445327d5`. Fix a known null $M\in\mathcal M_0$, $0<\theta<1$, $n=\lfloor\theta T\rfloor$ and $\ell=T-n$. Let $\mathcal A_h$ be the full alternative class $\mathcal M_h$, or either complete orientation circle in that class. The alternative prior $\pi=\pi_T$ is any probability measure on $\mathcal A_h$: atomic, continuous, mixed and $T$-dependent priors are all allowed. All constants below are independent of the prior and $T$. The results bound the original coherent experiment, without a path measurement, count pinching, or preliminary spectral measurement.
+
+Use the exact singleton types and legal long paths of (22.1)–(22.5). For $z=(i,j)$,
+
+$$
+\begin{aligned}
+q_k(N)&=\frac{n!}{\prod_e k_e!}\prod_e(N_e/3)^{k_e},\qquad \sum_e k_e=n,\\
+v_{N,z}(x)&=3^{-1/2}\prod_{s=1}^{\ell}\sqrt{N_{x_sx_{s-1}}},\qquad
+w_{N,z}=\frac{(N^\ell)_{ij}}3,\\
+A_{kz}&=\alpha_{kz}|u_{M,z}\rangle\langle u_{M,z}|,\qquad
+\alpha_{kz}=q_k(M)w_{M,z},\qquad u_{M,z}=v_{M,z}/\sqrt{w_{M,z}},\\
+B_{kz}&=\int_{\mathcal A_h}q_k(N)|v_{N,z}\rangle\langle v_{N,z}|\,d\pi(N).
+\end{aligned}
+\tag{34.1}
+$$
+
+In particular $w_{N,z}\in[a/9,b/9]$, where $a=24/25$, $b=79/75$, and $\sum_{k,z}\alpha_{kz}=1$. Endpoint masses have not been replaced by one. Write $G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}$, $E(M,N)=-2\log\rho(G(M,N))$, $H_c(M,N)_{ij}=M_{ij}^cN_{ij}^{1-c}$ and $p_N(e)=N_e/3$, with $Z_c$ as in §22. Define the explicit intermediate exponent
+
+$$
+\begin{aligned}
+\Psi_{\theta,t}(M,N)
+&=-\theta\log Z_{1-t}(p_M,p_N)
+ +(1-\theta)\left[\frac t2 E(M,N)-\log\rho(H_{1-t/2}(M,N))\right],\\
+\mathcal J_\theta^M(s)
+&=\min_{N\in\mathcal A_h}\max_{0\le t\le1}
+ \{\Psi_{\theta,t}(M,N)-st\}.
+\end{aligned}
+\tag{34.2}
+$$
+
+The minimum and maximum exist by compactness. The order of these optimizations is part of the definition.
+
+**Theorem 34.1 (Known-null operator majorant, all-prior physical bands, and coherent minimax achievability).** In a sector suppress $k,z$ and put $\alpha=\alpha_{kz}$, $u=u_{M,z}$, $B=B_{kz}$. In the original legal-path coordinates every $u_x>0$. Set
+
+$$
+d_x=\frac{(Bu)_x}{u_x},\qquad D=\operatorname{diag}(d_x).
+$$
+
+Then $B\le D$, and for all $\lambda,\eta>0$,
+
+$$
+\begin{aligned}
+\alpha\|\mathbf1_{[\lambda,\infty)}(B/\alpha)u\|^2
+&\le\left(1+\frac\eta\lambda\right)
+ \sum_x\alpha u_x^2\frac{d_x}{\eta\alpha+d_x},\\
+K_{kz}:=\alpha\langle u,B(\alpha I+B)^{-1}u\rangle
+&\le\sum_x\alpha u_x^2\frac{d_x}{\alpha+d_x}.
+\end{aligned}
+\tag{34.3}
+$$
+
+For every $s\ge0$, uniformly over all the priors above,
+
+$$
+\begin{aligned}
+\sum_{k,z}\alpha_{kz}
+ \|\mathbf1_{[e^{-sT},\infty)}(B_{kz}/\alpha_{kz})u_{M,z}\|^2
+&\le C(T+1)^2e^{-T\mathcal J_\theta^M(s)},\\
+K_T^M:=\sum_{k,z}K_{kz}
+&\le C(T+1)^2e^{-T\mathcal J_\theta^M(0)}.
+\end{aligned}
+\tag{34.4}
+$$
+
+In particular, for $\varepsilon>0$, let the actual sector band be
+
+$$
+P_{kz,s}=\mathbf1_{[e^{-(s+\varepsilon)T},\,e^{-sT})}
+ (B_{kz}/\alpha_{kz}).
+$$
+
+Its null-weighted capped contribution satisfies
+
+$$
+e^{-sT}\sum_{k,z}\alpha_{kz}\|P_{kz,s}u_{M,z}\|^2
+\le C(T+1)^2
+ e^{-T[s+\mathcal J_\theta^M(s+\varepsilon)]}.
+\tag{34.5}
+$$
+
+Let $R_{T,*}^M$ be the minimax maximum conditional error for the singleton null $M$ against $\mathcal A_h$. For the maximal-simplex alternative mixture of §23, set $A=\bigoplus_{k,z}A_{kz}$, $B=\bigoplus_{k,z}B_{kz}$ and use the physical effect
+
+$$
+F_T=(A+B)^{-1/2}A(A+B)^{-1/2}
+\tag{34.6}
+$$
+
+on its support, completed on the orthogonal complement and lifted through the lossless compression. With $Q_T$ from Theorem 22.2,
+
+$$
+\frac12K_T^M\le R_{T,*}^M\le R_T^M(F_T)\le4Q_TK_T^M,
+\qquad
+\liminf_{T\to\infty}-\frac1T\log R_{T,*}^M
+\ge\mathcal J_\theta^M(0).
+\tag{34.7}
+$$
+
+*Proof.* The actual $B$ is a real symmetric matrix with nonnegative entries. For any complex vector $f$,
+
+$$
+\langle f,(D-B)f\rangle
+=\frac12\sum_{x,y}B_{xy}u_xu_y
+ \left|\frac{f_x}{u_x}-\frac{f_y}{u_y}\right|^2\ge0.
+$$
+
+Thus $B\le D$. The operator monotonicity of $X\mapsto X(cI+X)^{-1}$, for $c>0$, and the scalar inequality
+
+$$
+\mathbf1_{[\lambda,\infty)}(x)
+\le(1+\eta/\lambda)\frac{x}{\eta+x},\qquad x\ge0,
+$$
+
+prove (34.3), including singular $B$. This is an operator comparison for the original Gram quantity; $D$ is not a measured state.
+
+For a single genuine alternative $N$, denote its row sum by $d_{N,x}$. The exact physical overlaps and masses give
+
+$$
+\frac{d_{N,x}}\alpha
+=\frac{q_k(N)}{q_k(M)}
+ \frac{(G(M,N)^\ell)_{ij}}{(M^\ell)_{ij}}
+ \frac{v_{N,z}(x)}{v_{M,z}(x)}.
+\tag{34.8}
+$$
+
+Consequently, for $0\le t\le1$,
+
+$$
+\sum_x\alpha u_x^2\left(\frac{d_{N,x}}\alpha\right)^t
+=q_k(M)^{1-t}q_k(N)^t
+ \left[\frac{(G^\ell)_{ij}}{(M^\ell)_{ij}}\right]^t
+ \frac{(H_{1-t/2}^{\,\ell})_{ij}}3.
+\tag{34.9}
+$$
+
+This is an exact identity in the supplied experiment, retaining singleton multiplicities and endpoint weights. Summing over $k$ gives $Z_{1-t}^n$. The uniform Perron bounds (22.2) and $(M^\ell)_{ij}\ge a/3$ therefore imply
+
+$$
+\sum_{k,z,x}\alpha_{kz}u_{M,z}(x)^2
+ \left(\frac{d_{N,x}}{\alpha_{kz}}\right)^t
+\le C_0e^{-T\Psi_{n/T,t}(M,N)},
+\tag{34.10}
+$$
+
+uniformly in $N,t,T$. In particular the amplitude overlap contributes $tE/2$ to (34.2).
+
+The continuum step bounds positive scalar row sums, rather than approximating coherent density matrices. In the physical frame angle $\varphi$, $|\partial_\varphi\log N_e|\le1/18$. Differentiating (34.8) bounds the three variable contributions by $n/18$, $\ell/36$ and $\ell/36$, respectively. Hence $|\partial_\varphi\log d_{N,x}|\le T/18$. An angular net of mesh $O(T^{-2})$ on the allowed circle or circles has $O(T^2)$ nodes $N_j$, and for every probability prior,
+
+$$
+d_x=\int d_{N,x}\,d\pi(N)
+\le e^{O(1/T)}\max_j d_{N_j,x}.
+$$
+
+For $f_\lambda(y)=y/(\lambda+y)$, monotonicity and $f_\lambda(cy)\le cf_\lambda(y)$ for $c\ge1$ give
+
+$$
+f_\lambda(d_x/\alpha)
+\le e^{O(1/T)}\sum_j f_\lambda(d_{N_j,x}/\alpha),
+\qquad f_\lambda(y)\le(y/\lambda)^t\quad(0\le t\le1).
+$$
+
+Apply (34.10), optimizing $t$ separately for each node. For $\lambda=e^{-sT}$, the first inequality of (34.3) with $\eta=\lambda$ proves the first bound of (34.4). The second inequality with $\lambda=1$ proves the second bound. Replacing $n/T$ by $\theta$ changes only a uniform constant. Band inclusion in the spectral tail at $e^{-(s+\varepsilon)T}$ proves (34.5). No regularity, fixed support or $T$-independence of $\pi$ was used.
+
+Finally the proof of Theorem 23.1 applies with one null state: simplex domination is needed only on the alternative side and gives (34.7). The detector (34.6) is the actual collective square-root POVM. All spectral projectors above are used only in inequalities. No path or spectral projection is performed on the preparation. $\square$
+
+**Theorem 34.2 (Exact small-contrast coefficient of the derived rate).** Suppose $\mathcal A_h$ is the full alternative class or the complete circle with the same orientation as the fixed null $M=M(W,0)$. Write $W=(u,v)$ for its orthonormal frame on the zero-sum plane, $r=1/75$, and define
+
+$$
+E_W=vu^{\mathsf T},\qquad T_W=vv^{\mathsf T}-uu^{\mathsf T},\qquad
+I_M(V)=\frac13\sum_{i,j}\frac{V_{ij}^2}{M_{ij}},\qquad
+b_M=\frac18\min_{\kappa\in\mathbb R}I_M\bigl(r(E_W+\kappa T_W)\bigr).
+$$
+
+Then, as $h\downarrow0$ at fixed $\theta$ and $M$,
+
+$$
+\mathcal J_\theta^M(0)=\gamma_\theta b_Mh^2+O(h^3),\qquad
+\gamma_\theta=
+\begin{cases}
+2(1-\theta),&0<\theta\le1/5,\\[1mm]
+\dfrac{(3+\theta)^2}{4(1+3\theta)},&1/5\le\theta<1.
+\end{cases}
+\tag{34.11}
+$$
+
+This is the exact leading coefficient of the explicit lower bound on the minimax exponent, not a sharpness assertion for that exponent.
+
+*Proof.* Put $N=M+\Delta$. Uniformly for $t\in[0,1]$, expansion at the positive doubly stochastic $M$ gives
+
+$$
+\begin{aligned}
+E(M,N)&=\tfrac14I_M(\Delta)+O(\|\Delta\|^3),\\
+-\log\rho(H_{1-t/2})
+&=\tfrac12\tfrac t2(1-\tfrac t2)I_M(\Delta)+O(\|\Delta\|^3),\\
+-\log Z_{1-t}&=\tfrac12t(1-t)I_M(\Delta)+O(\|\Delta\|^3).
+\end{aligned}
+$$
+
+Thus
+
+$$
+\Psi_{\theta,t}(M,N)
+=\frac{I_M(\Delta)}8
+ \bigl[(3+\theta)t-(1+3\theta)t^2\bigr]+O(\|\Delta\|^3).
+\tag{34.12}
+$$
+
+A same-frame trial has cost $O(h^2)$, while $t=1$ gives $\Psi_{\theta,1}=(1-\theta)E(M,N)$ and the uniform quadratic separation bound of §24. Hence any minimizing alternative is $O(h)$ from $M$. The local physical orbit has contrast direction $rE_W$ and angular tangent proportional to $rT_W$; minimizing its quadratic Fisher cost gives $8b_Mh^2+O(h^3)$. The maximizing tilt of the quadratic in (34.12) is $t=1$ for $\theta\le1/5$ and $t=(3+\theta)/(2(1+3\theta))$ otherwise. Its maximum proves (34.11). $\square$
+
+**Scope correction and sharp benchmark.** Theorem 34.1 remains valid on the opposite orientation circle. Theorem 34.2 does not: there is no same-frame $O(h^2)$ trial there. The skew-part separation and the Perron deficit bound give
+
+$$
+\mathcal J_\theta^M(0)
+\ge(1-\theta)\frac{ar^2(2-h)^2}{8b},
+\tag{34.13}
+$$
+
+which stays bounded away from zero as $h\downarrow0$.
+
+For the full or same-orientation alternative class, the known-null complete-edge coefficient is $b_M$, whereas the fixed-pair benchmark
+
+$$
+B_\theta^M=\min_{N\in\mathcal A_h}
+ \{(1-\theta)E(M,N)+\theta C(p_M,p_N)\}
+=(2-\theta)b_Mh^2+O(h^3)
+$$
+
+is a converse bound on the known-null minimax exponent. At $\theta=1/2$, the derived coherent coefficient is $49b_M/40$, between the complete-edge coefficient $b_M$ and benchmark $3b_M/2$. Theorem 34.1 supplies an explicit intermediate spectral-band rate for every prior; it does not establish the sharp $B_\theta^M$-level band bound, the existence or sharp value of the known-null limiting exponent, or the unknown-null two-composite-class formula. It complements, rather than supersedes, §31's coherent gain for two composite classes.
+
+The mathematical source is the supplied row-sum proof, independently checked in `audit.txt`; its opposite-orientation scope correction is incorporated above. [Author proof](../mps-null-weighted-spectral-bands-20261204/proof.txt). The reported in-memory numerical checks covered all $405$ singleton-type/endpoint sectors at $n=2$, $\ell=3$ with five alternative atoms across both orientations, checking the moment identity, majorant, resolvent and three spectral thresholds. These finite floating-point checks corroborate the identities; the quantified assertions follow from the proofs above. This section makes no Lean or kernel-verification claim.
+
+## 追加锚（本行以下为增补区）
