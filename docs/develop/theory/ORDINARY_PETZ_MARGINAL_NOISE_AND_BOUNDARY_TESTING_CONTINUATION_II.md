@@ -1860,3 +1860,80 @@ The two compressed states agree because $T$ erases the entries of $H$. Every rev
 The same source $\rho$ of Theorem 170.2 and either reference sign yield the limits stated there. This follows from the diagonal sign change on the middle environmental coordinate, which conjugates $H$ to $-H$ and preserves the source and flags. The two retained marginals and the channel are therefore shared by the decoder calculation and the statistical experiment.
 
 ## 追加锚（本行以下为增补区）
+
+## 172. Sharp large-window risk of the physical sign experiment
+
+**定理 172.1 (Sharp risk and first relative Gaussian correction).** Use exactly the pair of reference states and the environmental cut in Theorem 171.1. Write $R_N$ for the minimax risk of its $N$-copy binary experiment. For $t\downarrow0$ with $m=Nt^6\to\infty$, put
+$$
+Z=1-\frac{2t^4}{3}(1-\sqrt{1-2t^2}),\qquad
+\eta=\operatorname{atanh}(\sqrt2t).
+$$
+Then
+$$
+R_N\sim \frac{\sqrt3}{2\sqrt{2\pi m}}\,Z^N,\qquad
+\frac{R_N}{\Phi(-2\sqrt{m/3})}
+=(1+o(1))\exp\!\left(-Nt^8(1/3+O(t^2))\right).
+$$
+In particular the exponent on scale $m$ is $2/3$, and the relative Gaussian approximation holds exactly when $Nt^8\to0$. If $Nt^8\to\zeta\in[0,\infty]$, the displayed ratio tends to $\exp(-\zeta/3)$. The cut has minimax risk $1/2$ at every $N$.
+
+*Proof.* The common product eigenbasis makes every collective measurement a classical postprocessing, as in §171. Under the positive sign the sufficient observation takes values $1,-1,0$ with respective probabilities $a=t^4(1+\sqrt2t)/3$, $b=t^4(1-\sqrt2t)/3$, and $1-a-b$. The negative sign interchanges $a,b$. Sign reflection and the fair tie rule make the equal-prior test minimax. Define $p=\sqrt{ab}/Z$, so the symmetric tilted law has probability $p$ at each of $1,-1$ and $1-2p$ at zero. Write $S_N$ for the sum under its product law $P_*$. The two product densities with respect to $P_*$ are $Z^N e^{\pm\eta S_N}$. If $v=2Np$, the risk is
+$$
+R_N=Z^N\left(\sum_{k\ge1}e^{-\eta k}P_*(S_N=k)+\tfrac12P_*(S_N=0)\right).
+$$
+
+The tilted characteristic function is $\varphi_t(u)=1-2p(1-\cos u)$. For small $t$ it is nonnegative on $[-\pi,\pi]$ and $\varphi_t(u)^N\le e^{-2vu^2/\pi^2}$. At $u=x/\sqrt v$ it converges after taking the $N$th power to $e^{-x^2/2}$ by Taylor expansion, since $v\to\infty$. Extend the rescaled function by zero outside $[-\pi\sqrt v,\pi\sqrt v]$. Dominated convergence gives convergence in $L^1$ there and Fourier inversion gives
+$$
+\sup_{k\in\mathbb Z}\left|\sqrt v\,P_*(S_N=k)-\phi(k/\sqrt v)\right|\longrightarrow0,
+$$
+where $\phi$ is the standard normal density. The supremum is bounded by the same rescaled Fourier integral of the absolute difference since the inverse factors have modulus one. This estimate permits the rare probabilities $p$ to vanish.
+
+The geometric weights in the risk have total $1/(e^\eta-1)+1/2\sim1/\eta$. For $0\le k\le A/\eta$, $k/\sqrt v$ tends uniformly to zero for each fixed $A$, because $\eta\sqrt v\sim 2\sqrt{m/3}\to\infty$. The normalized remaining weight tends to $e^{-A}$. The uniform estimate and bounded normal density give $R_N\sim Z^N/(\eta\sqrt{2\pi v})$. Applying Mills' ratio and $-\log Z=(2/3)t^6+(1/3)t^8+O(t^{10})$ proves the relative statement. The two compressed references coincide exactly.
+
+## 173. Varying priors on the same reference pair
+
+**定理 173.1 (Exact exponent, prefactor and transition for moving priors).** Continue the regime of Theorem 172.1, with prior $\pi_N\in(0,1)$ on the positive sign. Put $\lambda_N=\log((1-\pi_N)/\pi_N)$, $s_N=\lambda_N/(2\eta)$, $w_N=\sqrt{\pi_N(1-\pi_N)}$, and $\pi_{\min}=\min(\pi_N,1-\pi_N)$. Define
+$$
+K(\theta)=\log(1-2p+2p\cosh\theta).
+$$
+If $\lambda_N/m$ stays in a fixed compact subset of $(-8/3,8/3)$, let $\theta_N$ solve $K'(\theta_N)=s_N/N$ and let $J_N=\theta_N s_N-NK(\theta_N)$, $v_N=NK''(\theta_N)$. The actual Bayes risk $B_N$ satisfies
+$$
+B_N\sim
+\frac{Z^N w_N e^{-J_N}}{\sqrt{2\pi v_N}}
+\left(\frac1{\eta-\theta_N}+\frac1{\eta+\theta_N}\right).
+$$
+The same equivalent holds approaching the boundary if $|\theta_N|<\eta$ and $(\eta-|\theta_N|)\sqrt{v_N}\to\infty$.
+
+Let $\mu=a-b$, $\sigma^2=a+b-(a-b)^2$, $D_N=2\eta N\mu$, $A_N=2\eta\sqrt{N\sigma^2}$, and $z_N=(|\lambda_N|-D_N)/A_N$. Uniformly in the prior,
+$$
+\frac{B_N}{\pi_{\min}}=\Phi(z_N)+O(m^{-1/2}),\qquad
+D_N=\tfrac83m+\tfrac{16}{9}Nt^8+O(Nt^{10}),\qquad
+A_N\sim\tfrac4{\sqrt3}\sqrt m .
+$$
+The cut has Bayes risk $\pi_{\min}$ exactly. If $|\lambda_N|/m\to\kappa\ge0$, the rate of improvement beyond that risk is
+$$
+-\frac1m\log(B_N/\pi_{\min})
+\longrightarrow
+\frac3{32}\bigl(\max(8/3-\kappa,0)\bigr)^2.
+$$
+
+*Proof.* By exact likelihood comparison,
+$$
+B_N=Z^N w_N E_*\!\left[e^{-\eta|S_N-s_N|}\right].
+$$
+The further tilt by $e^{\theta S_N-NK(\theta)}$ gives mean $s_N$ at $\theta=\theta_N$, with variance $v_N$. The solution exists uniquely since $K'$ is strictly increasing onto $(-1,1)$ and $s_N/N$ is in that interval in the prefactor regime. For bounded $\lambda_N/m$, expansion of $K'$ and monotonicity give $\theta_N=O(t)$, $\theta_N/\eta-3\lambda_N/(8m)\to0$, $v_N\sim2Np$, and $J_N/m-3(\lambda_N/m)^2/32\to0$.
+
+For completeness, under the second tilt the single-sample probabilities $p_+,p_-,p_0$ have $p_\pm\sim p$ and $p_0\to1$. The squared modulus of their characteristic function is
+$$
+1-2p_0(p_++p_-)(1-\cos u)-2p_+p_-(1-\cos(2u)).
+$$
+This bounds the modulus of its $N$th power by $e^{-C v_Nu^2}$ on $[-\pi,\pi]$ for some absolute $C>0$ when $\theta_N=O(t)$. The centered third absolute moment is at most twice its variance. Taylor expansion of the centered characteristic function at $u=x/\sqrt{v_N}$ and the same inversion argument as in §172 give a uniform local normal approximation of $\sqrt{v_N}P_{\theta_N}(S_N=k)$ by $\phi((k-s_N)/\sqrt{v_N})$. The inverse change of measure produces the factor $e^{-J_N}$ and weights $e^{-\eta|k-s_N|-\theta_N(k-s_N)}$. Their two geometric sums have total asymptotic to the bracket in the theorem, uniformly in the fractional part of $s_N$. If $(\eta-|\theta_N|)\sqrt{v_N}\to\infty$, the portion within $A/(\eta-|\theta_N|)$ samples the normal density at zero uniformly, and the relative weight beyond it is bounded by a constant times $e^{-A}$. This proves the sharp equivalent. The compact-interior condition implies this separation automatically.
+
+For the transition, exchange labels if necessary so that the positive law is the minority prior and now write $s=|\lambda_N|/(2\eta)$. Exactly,
+$$
+B_N/\pi_{\min}=P_+(S_N\le s)+E_+\!\left[e^{-2\eta(S_N-s)}\,\mathbf1_{\{S_N>s\}}\right].
+$$
+The second term is at most $\sup_k P_+(S_N=k)/(1-e^{-2\eta})$. The Fourier modulus bound just proved, applied at $\theta=\eta$, bounds that supremum by $O((Nt^4)^{-1/2})$. Thus the second term is $O(m^{-1/2})$. Berry–Esseen applies to the first term with error $O((Nt^4)^{-1/2})$ since the third centered absolute moment is $O(t^4)$ and the variance is comparable to $t^4$. This proves the uniform critical law. Expanding $\eta$ gives the displayed exact centering and width.
+
+For $\kappa<8/3$, the tilted equivalent gives the rate, using $\log(w_N/\pi_{\min})=|\lambda_N|/2$ and a prefactor with logarithm $O(\log m)$. For $\kappa>8/3$, $z_N\to+\infty$. At $\kappa=8/3$, along any subsequence on which $z_N$ stays bounded below the normalized risk stays bounded away from zero. Along a subsequence with $z_N\to-\infty$, the mean-value theorem for $K'$ between $\theta_N$ and the corresponding physical tilt $\pm\eta$ gives $(\eta-|\theta_N|)\sqrt{v_N}\sim -z_N$. The sharp equivalent therefore still applies. Its geometric prefactor has logarithm $o(m)$, by that separation and $\eta\sqrt{v_N}\asymp\sqrt m$. The rate is zero also along that subsequence. Together these prove the asserted rate. The prior enters only through the decision and the change of measure. The compressed states remain the identical pair of §171.
+
+## 追加锚（本行以下为增补区）
