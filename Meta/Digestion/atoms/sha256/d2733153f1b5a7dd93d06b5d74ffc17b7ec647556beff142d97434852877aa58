@@ -1,0 +1,4 @@
+## 188. Bounded quantum outputs and loss of collective testing at the true loss scale
+
+The family below lies in the product-reference bounded-core class of §187. Its one-copy completed-Petz residual can be $o(\sqrt\Delta)$, yet every bounded-dimensional quantum environment output erases all binary testing advantage on the original scale $N\Delta\to\ell\in(0,\infty)$. The quantum-output estimate permits noncommuting encoded states and singular output references. It bounds a single-copy encoder applied to each copy; collective reverse channels are unrestricted.
+

@@ -1,0 +1,22 @@
+**Corollary 187.2 (Conditional strict-excess transfer).** Fix $\eta>0$, define
+$$
+\gamma_\eta=\sqrt{6+\eta}-\sqrt{6+\eta/2},
+\qquad 0<a<\min\{1,\gamma_\eta\}.
+$$
+Every genuine datum (187.1) with $\Delta>0$ and $e^2/\Delta>6+\eta$ has an actual environment compression satisfying
+$$
+q\le a\sqrt\Delta,\qquad 0<\Delta_T\le\Delta,
+\qquad \frac{\|\rho_T-Y_T\|_1^2}{\Delta_T}>6+\eta/2,
+\tag{187.20}
+$$
+with the dimension bound (187.7) using the universal cap $D_*=2/3$. No such strict datum is asserted to exist.
+
+*Proof.* Equation (187.5) justifies the cap. Contractivity of the actual decoder and reverse benchmark transport give, with $e_T=\|\rho_T-Y_T\|_1$,
+$$
+e_T\ge e-q>
+(\sqrt{6+\eta}-a)\sqrt\Delta>
+\sqrt{6+\eta/2}\sqrt\Delta>0.
+$$
+If $\Delta_T=0$, Petz's supported equality theorem for the compressed retained partial trace would give $\rho_T=Y_T$, a contradiction. Hence $\Delta_T>0$, and division using $\Delta_T\le\Delta$ proves (187.20). The retained reference still has rank two and all support containments remain valid. For a native input, one may follow (187.16) by the CPTP map
+$Z\mapsto V^*ZV+\operatorname{Tr}[(I-VV^*)Z]\sigma_{\rm native}$. The image of (187.16) is supported on the lifted reference and hence on $\operatorname{ran}V$, so this return to the native carrier does not increase $q$. No additional retained copy is introduced. $\square$
+

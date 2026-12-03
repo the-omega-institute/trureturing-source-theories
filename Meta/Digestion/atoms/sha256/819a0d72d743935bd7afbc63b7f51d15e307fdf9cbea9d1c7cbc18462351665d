@@ -1,0 +1,111 @@
+**Theorem 188.1 (Arbitrary quantum-output collective obstruction).** Let $N_m$ be any positive integer sequence with $N_m\Delta_m\to\ell\in(0,\infty)$. For each $m$, let $T_m$ be any CPTP environment encoder into dimension at most $h_m$, common to the two hypotheses and applied separately and identically to all $N_m$ copies. The encoder may depend on $m$ and $N_m$. If $h_m=o(m)$, then the full trace contrast of the compressed product hypotheses tends to zero, uniformly over these encoders with their prescribed dimension bounds. Their optimal equal-prior collective Bayes error tends to $1/2$, whereas the native error tends to
+$$
+\Phi\bigl(-\sqrt{\ell/2}\bigr),
+\tag{188.6}
+$$
+where $\Phi$ is the standard normal distribution function. In particular this holds for every fixed output dimension.
+
+Define directed half-trace deficiency for finite labeled experiments by
+$$
+\delta_{1/2}(U\to V)=
+\inf_{\Gamma\ {\rm CPTP}}\max_\theta
+\frac12\|\Gamma(U_\theta)-V_\theta\|_1,
+\tag{188.7}
+$$
+where one common channel serves every label. Writing $O_m$ for the native $N_m$-copy binary experiment $(\rho_m,\sigma_m)$ and $C_m$ for its compressed experiment, one has
+$$
+\delta_{1/2}(O_m\to C_m)=0,\qquad
+\lim_m\delta_{1/2}(C_m\to O_m)
+=\frac12-\Phi\bigl(-\sqrt{\ell/2}\bigr)>0.
+\tag{188.8}
+$$
+The infimum in the reverse direction includes arbitrary collective quantum decoders, not only Petz decoders. This is the half-trace convention used in Theorem 186.2; it differs by a factor of two from the full-trace deficiency of Theorem 185.2.
+
+*Proof: finite-dimensional quantum estimate.* Suppress $m$ in $T_m$ and put $h=h_m$. The encoded label densities and actual mixtures are
+$$
+\tau_j=T(|j\rangle\langle j|),\qquad
+B=\sum_j\beta_j\tau_j,\qquad A=\sum_j\alpha_j\tau_j.
+$$
+The compressed source and reference are $P\otimes A,P\otimes B$, and their recomputed ordinary return is $P\otimes B$. Every $\tau_j$ is supported on $\operatorname{supp}B$ because $\beta_j>0$. Let $r_B=\operatorname{rank}B\le h$. On this support define
+$$
+\mathsf K_{ij}=\beta_j\operatorname{Tr}(\tau_iB^{-1/2}\tau_jB^{-1/2}),
+\qquad
+\mathsf S_{ij}=\sqrt{\beta_i\beta_j}\operatorname{Tr}(\tau_iB^{-1/2}\tau_jB^{-1/2}).
+\tag{188.9}
+$$
+The entries of $\mathsf K$ are nonnegative, its row sums are one, and trace cyclicity gives detailed balance $\beta_i\mathsf K_{ij}=\beta_j\mathsf K_{ji}$. The real symmetric matrix $\mathsf S$ is similar to $\mathsf K$ via $\operatorname{diag}(\sqrt\beta)$ and is the Hilbert–Schmidt Gram matrix of the Hermitian vectors $\sqrt{\beta_j}B^{-1/4}\tau_jB^{-1/4}$. It is positive semidefinite of rank at most $r_B^2$. The stochastic row bound puts every eigenvalue of $\mathsf K$ in the closed unit disk; hence $0\le\mathsf S\le I$.
+
+The trace estimate is sharper than the rank estimate. Since $0\le\tau_j\le I$ and $B^{-1/2}\tau_jB^{-1/2}\ge0$,
+$$
+\begin{aligned}
+\operatorname{Tr}\mathsf S
+&=\sum_j\beta_j\operatorname{Tr}(\tau_jB^{-1/2}\tau_jB^{-1/2})\\
+&\le\sum_j\beta_j\operatorname{Tr}(B^{-1}\tau_j)
+=r_B\le h.
+\end{aligned}
+\tag{188.10}
+$$
+The unit vector $w=(\sqrt{\beta_j})_j$ satisfies $\mathsf Sw=w$. Thus $\mathsf Q=\mathsf S-ww^{\mathsf t}\ge0$ and $\operatorname{Tr}\mathsf Q\le h-1$.
+
+Put $y_j=\sqrt{\beta_j}x_j$ and
+$$
+Z=B^{-1/4}(A-B)B^{-1/4},\qquad
+\chi=\operatorname{Tr}Z^2=y^{\mathsf t}\mathsf S y\ge0.
+$$
+For a paired level $i$, let $y^{(i)}$ be the restriction of $y$ to its two labels. Its squared Euclidean norm is $b_m$, and it is orthogonal to the restriction of $w$ because the paired reference weights are equal. Its same-level quadratic contribution therefore satisfies
+$$
+(y^{(i)})^{\mathsf t}\mathsf S_{ii}y^{(i)}
+=(y^{(i)})^{\mathsf t}\mathsf Q_{ii}y^{(i)}
+\le b_m\operatorname{Tr}\mathsf Q_{ii}.
+$$
+Summing these terms bounds them by $b_m(h-1)$. For different levels, if label $q$ is later than label $p$, then $|x_q|\le|x_p|/m^2$. Since
+$y_p\mathsf S_{pq}y_q=\beta_p x_p\mathsf K_{pq}x_q$, the absolute contribution from all ordered pairs directed to later levels is at most
+$$
+\frac1{m^2}\sum_{p\ne0}\beta_px_p^2
+\sum_{q\text{ later than }p}\mathsf K_{pq}
+\le\frac{v_m}{m^2}.
+$$
+Detailed balance gives the same bound for the reversed ordered pairs; label zero contributes nothing. Consequently the finite estimate is
+$$
+0\le\chi\le v_m\left(\frac{h-1}{m}+\frac2{m^2}\right).
+\tag{188.11}
+$$
+This applies to arbitrary noncommuting $\tau_j$ and uses no lower eigenvalue bound for $B$. The same proof remains valid if $b_m$ in (188.1) is replaced by any $0<b\le a_m^2/(2m)$, with $v=mb$.
+
+*Proof: tensor contrast.* For any positive integer $N$, let $B_N=B^{\otimes N}$. Schatten Hölder on its support gives
+$$
+\begin{aligned}
+\|A^{\otimes N}-B^{\otimes N}\|_1
+&\le\|B_N^{1/4}\|_4^2
+\|B_N^{-1/4}(A^{\otimes N}-B^{\otimes N})B_N^{-1/4}\|_2\\
+&=\sqrt{(1+\chi)^N-1}.
+\end{aligned}
+\tag{188.12}
+$$
+Here $\|B_N^{1/4}\|_4=1$. To verify the equality, set $C=B^{-1/4}AB^{-1/4}=B^{1/2}+Z$. Then
+$\operatorname{Tr}(ZB^{1/2})=\operatorname{Tr}(A-B)=0$,
+$\|C\|_2^2=1+\chi$, and $\langle C,B^{1/2}\rangle_{\rm HS}=1$. Expanding the squared norm of $C^{\otimes N}-(B^{1/2})^{\otimes N}$ gives $(1+\chi)^N-1$ exactly. Tensoring the common retained state $P^{\otimes N}$ changes neither contrast nor optimal binary risk.
+
+By (188.4), $N_mv_m\to2\ell$. Thus (188.11) implies $N_m\chi\to0$ uniformly when $h_m=o(m)$, and (188.12) tends to zero. Helstrom's equal-prior formula $R^*=1/2-\|U_0-U_1\|_1/4$ gives the compressed risk limit.
+
+*Proof: native Gaussian decision limit.* Under the native reference labels, the single-copy log likelihood is $L=\log(1+x_j)$. Its mean and variance satisfy
+$$
+\begin{array}{ll}
+\mathbb E_\beta L=-v_m/2+O(v_m/m^2),
+&\operatorname{Var}_\beta L=v_m(1+O(m^{-2})),\\
+\mathbb E_\alpha L=\Delta_m=v_m/2+O(v_m/m^2),
+&\operatorname{Var}_\alpha L=v_m(1+O(m^{-2})).
+\end{array}
+\tag{188.13}
+$$
+For the variances, $L^2=x^2+O(|x|^3)$ uniformly, and weighting by $1+x$ changes this second moment by at most $O(v_m/m^2)$. The squared means are $O(v_m^2)$, absorbed in the displayed relative errors since $v_m\le a_m^2/2$. The centered increments are uniformly $O(m^{-2})$. Their $N_m$-fold variance tends to $2\ell>0$, so the triangular-array Lindeberg condition holds. Under $\beta^{\otimes N_m}$ and $\alpha^{\otimes N_m}$ the summed log likelihood therefore converges respectively to
+$$
+\mathcal N(-\ell,2\ell),\qquad \mathcal N(\ell,2\ell).
+\tag{188.14}
+$$
+The exact equal-prior likelihood test uses threshold zero. Both limiting distributions have no atom there, so both conditional errors and their average tend to (188.6). The common qubit factor conveys no additional information.
+
+*Proof of the exact deficiency limit.* A binary effect changes its outcome probability by at most half the full trace norm of the state difference. Therefore a reverse decoder with maximal per-hypothesis half-trace error $d$ would, followed by the native optimal test, yield a test on $C_m$ with average error at most $R^*(O_m)+d$. Hence $d\ge R^*(C_m)-R^*(O_m)$. Conversely the constant reverse channel returning the midpoint of the native hypotheses has maximal half-trace error $1/2-R^*(O_m)$ by the equal-prior Helstrom formula. These bounds converge to the same value. The forward channel is exactly $(\operatorname{id}_R\otimes T_m)^{\otimes N_m}$, so its deficiency is zero. $\square$
+
+Equation (188.12) also quantifies the output dimension requirement: a sequence of such encoders with testing advantage bounded below by a fixed positive constant must have $h_m=\Omega(m)$ on that sequence. Indeed (188.11), (188.12), and $N_mv_m\to2\ell$ force a positive lower bound on $h_m/m$. Keeping the original $2m+1$ classical labels attains the native advantage with dimension of order $m$. The statement concerns one environment CPTP encoder applied to each copy. It makes no assertion about a direct collective encoder acting on the entire $N_m$-copy input.
+

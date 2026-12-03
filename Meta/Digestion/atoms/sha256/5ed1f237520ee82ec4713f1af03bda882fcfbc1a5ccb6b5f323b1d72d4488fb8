@@ -1,0 +1,139 @@
+**Theorem 187.1 (Quantitative bounded-core localization).** Suppose (187.1) holds, $\delta\le D_*$ for a number $D_*>0$, and $0<a\le1$. There is an environment CPTP map $T:K\otimes A\to K\otimes\mathbb C^m$ such that $M=\operatorname{id}_R\otimes T$ preserves the retained partial trace for every input matrix. Write $\rho_T=M\rho$, $\sigma_T=M\sigma$, and let $Y_T$ be the recomputed ordinary return for this actual compressed pair. Its completed reference Petz decoder $\mathcal D_\sigma$ can be chosen with reference reset, and satisfies
+$$
+\begin{gathered}
+q:=\|\rho-\mathcal D_\sigma(\rho_T)\|_1
+\le\frac{7a}{8}\sqrt\delta\le a\sqrt\Delta,\\
+0\le\Delta_T:=D(\rho_T\Vert\sigma_T)-D(P\Vert Q)\le\Delta,\\
+Y_T=MY,\qquad \mathcal D_\sigma(Y_T)=Y.
+\end{gathered}
+\tag{187.6}
+$$
+The output environment dimension has the sufficient bound
+$$
+\dim(K\otimes\mathbb C^m)\le
+k\left[\left\lceil\frac{1024\exp(1+16\sqrt{D_*}/a)}{a^2}\right\rceil+3\right]
+\left[\left\lceil(1+256/a^2)^{(2k)^2-1}\right\rceil+1\right].
+\tag{187.7}
+$$
+Only nonempty cells are used, so the actual dimension is also at most $kn$. For $\delta=0$ one may erase $A$ entirely, obtaining dimension $k$, $q=0$, and $\Delta_T=\Delta$. All bounds are independent of $n$, the core and label spectra, and the positive loss scale. They assert neither optimal rates nor computational efficiency.
+
+*Proof: scalar likelihood partition.* First assume $0<\delta\le D_*$. Set
+$$
+\ell_j=\alpha_j/\beta_j,\quad h(\ell)=\ell\log\ell-\ell+1,\quad h(0)=1,
+$$
+$$
+H=\exp(1+16\sqrt{D_*}/a),\qquad U=32H/a,\qquad v=a/16.
+\tag{187.8}
+$$
+Then $\mathbb E_\beta\ell=1$ and $\mathbb E_\beta h(\ell)=D(\alpha\Vert\beta)\le\delta$. Since $h''(\ell)=1/\ell$ and $h(1)=h'(1)=0$,
+$$
+(\ell-1)^2\le2Hh(\ell)\quad(0\le\ell\le H),
+\qquad
+\ell-1\le\frac{h(\ell)}{\log H-1}\quad(\ell>H).
+\tag{187.9}
+$$
+For the first inequality integrate $h''\ge1/H$ between $1$ and $\ell$, extending to zero by continuity. For the second, subtract the proposed right-side denominator times $\ell-1$ from $h(\ell)$:
+$h(\ell)-(\log H-1)(\ell-1)=\ell\log(\ell/H)+\log H\ge0$.
+
+On labels satisfying $\ell_j\le H$ and $|\ell_j-1|\le U\sqrt\delta$, partition by
+$\lfloor(\ell_j-1)/(v\sqrt\delta)\rfloor$. Represent a cell by the corresponding left endpoint of the likelihood interval, clipped at zero. The error within such a cell is at most $v\sqrt\delta$. Put every other label into one tail cell, represented by likelihood $1$. The normalized central interval has length $2U$, so at most $\lceil2U/v\rceil+2$ integer cells meet it; including the tail gives
+$$
+N_\ell=\lceil1024H/a^2\rceil+3.
+$$
+Write $c_j$ for the scalar representative assigned to label $j$. The two tail sets, $\ell\le H$ outside the central interval and $\ell>H$, are disjoint. Enlarging their nonnegative integrals and using (187.9) gives
+$$
+\begin{aligned}
+\mathbb E_\beta|\ell-c|
+&\le v\sqrt\delta+
+\frac{\mathbb E_\beta[(\ell-1)^2\mathbf1_{\ell\le H}]}{U\sqrt\delta}
++\frac{\delta}{\log H-1}\\
+&\le\left(\frac a{16}+\frac a{16}+\frac a{16}\right)\sqrt\delta
+=\frac{3a}{16}\sqrt\delta.
+\end{aligned}
+\tag{187.10}
+$$
+The last term uses $\sqrt\delta\le\sqrt{D_*}$. The cutoff $H$ is part of the proof, not a likelihood hypothesis. The representatives need not form a probability vector; the physical decoder below uses cell means instead.
+
+*Proof: partition of conditional matrices.* Quantum Pinsker with the present conventions gives
+$$
+\sum_j\alpha_j\|\rho_j-r\|_1^2
+\le2\sum_j\alpha_jD(\rho_j\Vert r)\le2\delta.
+\tag{187.11}
+$$
+Put $W=16/a$. Among the actual conditional densities with $\|\rho_j-r\|_1\le W\sqrt\delta$, choose a maximal subset separated by more than $\varepsilon=a\sqrt\delta/8$ and assign each such label to a nearest selected density, with a fixed tie rule. Maximality bounds the assignment error by $\varepsilon$. The real affine space of trace-one Hermitian $d\times d$ matrices has dimension $d^2-1$. Trace-norm balls of radius $\varepsilon/2$ around the selected points are disjoint and lie in the ball about $r$ of radius $W\sqrt\delta+\varepsilon/2$. Comparing volumes in the entire trace-zero real vector space bounds the number of selected points by
+$$
+\left(1+\frac{2W\sqrt\delta}{\varepsilon}\right)^{d^2-1}
+=(1+256/a^2)^{d^2-1}.
+\tag{187.12}
+$$
+The small balls need not consist of densities; their centers do. No spectral floor is needed. Put remaining labels into one additional cell represented by $r$. Their weighted distance from $r$ is at most
+$2\delta/(W\sqrt\delta)=a\sqrt\delta/8$ by (187.11). Thus, writing $\theta_j$ for the state representative,
+$$
+\sum_j\alpha_j\|\rho_j-\theta_j\|_1\le\frac a4\sqrt\delta,
+\qquad
+N_s=\left\lceil(1+256/a^2)^{d^2-1}\right\rceil+1
+\tag{187.13}
+$$
+bounds the state-cell count. This groups classical labels according to their known conditional matrices; it does not measure a quantum-core observable or require simultaneous diagonalization.
+
+*Proof: the actual channel and decoder.* Take the common refinement of these two partitions. Index its nonempty cells by $b=1,\ldots,m$, with $m\le N_\ell N_s$, and write $g(j)$ for the cell of $j$. Use the environment Kraus operators
+$$
+L_j=I_K\otimes|g(j)\rangle\langle j|.
+\tag{187.14}
+$$
+They satisfy $\sum_jL_j^*L_j=I_{KA}$, so they define a CPTP map on all inputs, including those entangled with $R$. Consequently $\operatorname{Tr}_{K\mathbb C^m}M=\operatorname{Tr}_{KA}$ on every matrix, rather than merely on the selected pair. Removed zero-reference labels can be sent to an existing cell to extend this map to the original carrier. Put
+$$
+\beta_b=\sum_{g(j)=b}\beta_j>0,\qquad
+\alpha_b=\sum_{g(j)=b}\alpha_j,\qquad
+X_b=\sum_{g(j)=b}\alpha_j\rho_j.
+$$
+The actual outputs are
+$$
+\rho_T=\sum_bX_b\otimes|b\rangle\langle b|,
+\qquad
+\sigma_T=\sigma_C\otimes\sum_b\beta_b|b\rangle\langle b|.
+\tag{187.15}
+$$
+Let $s_T=\operatorname{supp}\sigma_T$. The completed reference Petz map is
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-s_T)Z]\,\sigma.
+\tag{187.16}
+$$
+Its supported reverse Kraus operators are $\sqrt\sigma(I_R\otimes L_j^*)\sigma_T^{-1/2}$. The first term in (187.16) has trace $\operatorname{Tr}(s_TZ)$, and the reset is CP with complementary trace. Thus this is a genuine CPTP decoder and $\mathcal D_\sigma(\sigma_T)=\sigma$.
+
+On $\rho_T$ its exact $j$-block is
+$$
+(\mathcal D_\sigma\rho_T)_j=\frac{\beta_j}{\beta_{g(j)}}X_{g(j)}.
+\tag{187.17}
+$$
+Indeed the core factors $\sqrt{\sigma_C}\sigma_C^{-1/2}$ reduce to the support projection on both sides of $X_b$, and support containment removes those projections. The reset vanishes. This derives the decoder from the actual compression, rather than choosing a different simulator. The product reference also gives $Y_T=MY=Y_C\otimes\operatorname{diag}(\beta_b)$ and $\mathcal D_\sigma(Y_T)=Y$ directly. Reverse benchmark transport is consistent with the general composition identity of first-volume Theorem 10.1; the additional forward identity $Y_T=MY$ is verified here for this structural class and is not presumed for the nonreducing cuts of §§185–186.
+
+*Proof: quantitative residual and exact compressed loss.* For $\alpha_b>0$ put $\rho_b=X_b/\alpha_b$ and $\bar\ell_b=\alpha_b/\beta_b$. Zero-$\alpha_b$ cells have zero source and decoded blocks. In each refined cell the scalar representative $c_b$ and matrix representative $\theta_b$ are inherited from the original partitions. Insert $\alpha_j\theta_b$ and $\beta_j\bar\ell_b\theta_b$ between the two blocks in (187.17). Convexity and $\sum_{j\in b}\beta_j\bar\ell_b=\alpha_b$ give
+$$
+q\le\sum_j\beta_j|\ell_j-\bar\ell_{g(j)}|
++2\sum_j\alpha_j\|\rho_j-\theta_{g(j)}\|_1.
+$$
+As $\bar\ell_b$ is the $\beta$-weighted cell mean,
+$$
+\sum_{j\in b}\beta_j|\ell_j-\bar\ell_b|
+\le2\sum_{j\in b}\beta_j|\ell_j-c_b|.
+$$
+Refinement does not change either representative assigned to a label. Equations (187.10) and (187.13) therefore imply
+$$
+q\le\left(\frac{3a}{8}+\frac a2\right)\sqrt\delta
+=\frac{7a}{8}\sqrt\delta\le a\sqrt\Delta.
+\tag{187.18}
+$$
+The retained pair remains $P,Q$. Data processing first under $M$ and then under the compressed retained partial trace yields $0\le\Delta_T\le\Delta$. More explicitly,
+$$
+\begin{gathered}
+\delta_T=D((\alpha_b)_b\Vert(\beta_b)_b)+\sum_b\alpha_bD(\rho_b\Vert r),\\
+\Delta_T=\Delta_C+\delta_T,\qquad
+0\le\delta_T\le\delta,\qquad
+\Delta-\Delta_T=\delta-\delta_T.
+\end{gathered}
+\tag{187.19}
+$$
+These are exact Umegaki losses; no tangent quotient or marginal surrogate is used. The cell counts prove (187.7). If $\delta=0$, both nonnegative label-budget terms vanish, so $\alpha=\beta$ and $\rho_j=r$ at positive weight. Erasing $A$ and decoding it to $\beta$ is exact and leaves $\Delta_C=\Delta$. This treats the endpoint without division by $\sqrt\delta$. $\square$
+
