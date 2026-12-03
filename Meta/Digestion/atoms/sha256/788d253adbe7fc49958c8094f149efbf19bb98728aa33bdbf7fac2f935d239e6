@@ -1,0 +1,9 @@
+**Proposition 167.2 (Exact one-copy testing gap).** For the states of Theorem 167.1, the original and recomputed compressed contrasts have full trace norms
+$$
+e_t=\|\rho_t-Y_t\|_1=(\sqrt{313}+5)|t|/10,\qquad
+e'_t=\|M\rho_t-Y'_t\|_1=(\sqrt{13}+1)|t|/2 .
+$$
+The compressed equal-prior success probability exceeds the original one by $(e'_t-e_t)/4>0$. Any joint CPTP simulation from the original two labels to the compressed labels incurs worst full trace error at least $(e'_t-e_t)/2$.
+
+In the $(u,v)$ block the compressed contrast is $t\left(\begin{smallmatrix}a&-b\\-b&-a\end{smallmatrix}\right)$ with $a=7/8$, $b=\sqrt3/8$. The other two basis lines contribute $|t|/2$. In flag component $f$ the two-by-two original block has entries $a c_1 t,-a c_2 t,-b\sqrt{c_1c_2}\,t$, with $c_i=(C_i)_{ff}$. Its eigenvalues have opposite signs. The trace norm is $|t|\sqrt{a^2(c_1+c_2)^2+4b^2c_1c_2}$. Each flag has $c_1+c_2=1$, $c_1c_2=9/100$, and the two other lines again contribute $|t|/2$. These formulas give the stated norms. Helstrom's formula gives the success gap, and the norm triangle inequality after any CPTP map gives the simulation bound.
+

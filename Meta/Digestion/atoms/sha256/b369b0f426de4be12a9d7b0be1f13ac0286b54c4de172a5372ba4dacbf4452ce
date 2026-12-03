@@ -1,0 +1,13 @@
+**Corollary 167.3 (Critical-copy deficiency).** For a fixed $h>0$ set $t_N=h/\sqrt N$ for sufficiently large $N$. Let $\varepsilon_N$ denote the infimum worst full trace error over all collective CPTP maps from the $N$-copy original two-label experiment to the $N$-copy recomputed compressed one. Then $N\Delta_{t_N}\to7h^2/2$ and
+$$
+\liminf_{N\to\infty}\varepsilon_N
+\ge \tfrac14\big(e^{-169h^2/200}-e^{-7h^2/8}\big)^2>0.
+$$
+The reverse deficiency equals zero for every such $N$.
+
+Use root fidelity $f(B,C)=\|\sqrt B\sqrt C\|_1$. For analytic density paths with $B_0=C_0=S>0$ and $L=B'_0-C'_0$, one has $f(B_t,C_t)=1-t^2J_S(L)/8+o(t^2)$, where $J_S(L)=2\sum_{ij}|L_{ij}|^2/(s_i+s_j)$ in an eigenbasis of $S$. To see this, minimize $(\operatorname{Tr}BH+\operatorname{Tr}CH^{-1})/2$ over $H>0$. Its positive minimizer solves $HBH=C$. Completing the Hilbert–Schmidt square around this solution gives the minimum $\operatorname{Tr}(B^{1/2}CB^{1/2})^{1/2}=f(B,C)$. The derivative of the minimizing $H$ at zero has entries $K_{ij}=-L_{ij}/(s_i+s_j)$. Expanding the objective cancels the second derivative of $H$ and leaves the coefficient $(\operatorname{Tr}LK+\operatorname{Tr}SK^2)/2=-J_S(L)/8$.
+
+In both experiments the diagonal part of $J_S$ is $53/8$. In the two-by-two block the compressed off-diagonal part is $3/8$. For the original sum over flags it is $(3/8)\cdot4(9/100)=27/200$. Thus the total coefficients are $169/25$ and $7$, respectively. By multiplicativity the corresponding $N$-copy fidelities converge to $e^{-169h^2/200}$ and $e^{-7h^2/8}$. Changing one label costs at most the square root of its full trace error in root fidelity. This follows from Schatten Hölder and the Powers–Størmer inequality for the difference of positive square roots. Fidelity monotonicity for a proposed simulator and two applications of this continuity bound give $f_{\rm original}^{\,N}\le f_{\rm compressed}^{\,N}+2\sqrt{\varepsilon}$ when its worst error is $\varepsilon$. Taking the infimum and then the limit gives the inequality. Tensoring the decoder of Theorem 167.1 gives the exact reverse simulation.
+
+Theorem 167.1 implies that a uniform transport-defect bound by a function of the lost source–reference entropy that vanishes at zero fails even with $Q=I/2$ and a fixed faithful joint reference. The strict-excess bounded-output compression problem and $C(2)=6$ remain open. These conclusions have ordinary mathematical status.
+
