@@ -2659,3 +2659,153 @@ $$
 Choose $0<\delta<\frac14\min_{i,j}h_{ij}$. The limiting middle event $|J_i|<\delta$ has strictly positive probability under each actual null. On its typical finite-copy blocks both exponents are bounded below by a positive constant, since $H_{ij,m}\to h_{ij}$. Both ratios therefore grow exponentially, so neither endpoint domination argument applies. More generally the weighted exponents are $H_{i1,m}-J_m-r$ and $H_{i2,m}+J_m+r$, and the same failure occurs around $J_i+r=0$ for each fixed relative offset $r$. This establishes failure of the endpoint proof on positive null mass, not impossibility of a full spectral law. Evaluating the sum of the two displaced spin thermal matrices through that strip remains unresolved; the common reversible channel retains exactly those matrices.
 
 ## 追加锚（本行以下为增补区）
+
+## 51. An operator reverse on new common mass inside the central strip
+
+Use exactly the calibrated gauge-invariant quasi-free fermionic family of §§36–40 and the common spin coordinates of §50. The reference is the connected real, zero-onsite Jacobi KMS state at inverse temperature $1$, with hopping $t>0$ except for $0<s<t$ at $(4,5)$. The observation is on sites $1,2$, the retained subsystem starts at site $2$, and the input perturbations have four onsite fields and changes to the first two bonds. Assume the original small-coupling and cutoff hypotheses, including $12t<1$ and $(12t)^3<y^2$, the positive-bond analytic inverse branch with a uniform faithful collar, and complementary occupations $p_-+p_+=1$, $p_+<1/2$, with a sufficiently small positive displacement $p_+-d_+(t,s)$ from the reference occupation. Keep the original transverse tie, its fixed positive $a$, $\tau,k,b(a)$, and $\gamma>0$. Keep the finite $M$ chosen in §39, satisfying $M>1+\max_jL_{1j}+|C_2-C_1|$ and $M>\eta_*+1$ with the original midpoint $C_i$ and §41 constant $\eta_*$. Both inputs and the reference delete the same bond $(N,N+1)$, and recovery is ordinary Petz using that cut reference. Use every sufficiently large even $N-4$, the rounded counts (127), and the exact calibration (128). Independent copies and arbitrary collective effects are allowed. All four offsets (129), nonzero physical-site hopping covariances, and both actual nulls and recovered alternatives are retained. No further smallness of $a$, freely chosen orbital rotation, numerical inverse certificate, or subsequence is assumed.
+
+Write $n=\sqrt m$, $s_i=A_i-B_1$ and $v=B_2-B_1$. The original physical ordering gives $s_i>v>0$. In each block let
+
+$$
+X_j=S_j e^{-g_{j,m}K_j},\quad \Omega_B=(X_1+X_2)/2,\quad
+\xi_{i,B}=e^{-g_{i,m}^{\rho}K_i^{\rho}}/Z_{i,d},\quad
+w_i(B)=v_BR_i(B)Z_{i,d}.
+$$
+
+Here $K_j$ is the sum of the actual one-copy low-orbital projections restricted to $\operatorname{Sym}^d(\mathbb C^2)$; scalar occupation and determinant factors remain in $R_i,S_j$. Thus $\sum_Bw_i(B)=1$ and $\sum_Bv_BR_i(B)\le1$. The mixture is the arithmetic sum of two whole tensor powers. Retain $t_{ij,m},H_{ij,m},Q_{ij,m},J_m$, $W_i=Z+D_i$ and $h_{ij}$ from §50, with $\Sigma=V\Xi\Xi^T>0$ and $d/m\to\Delta$ under either null. Put $p_m=\max_iH_{i1,m}$, $q_m=\max_iH_{i2,m}$, $p=\max_ih_{i1}$ and $q=\max_ih_{i2}$.
+
+Choose fixed constants
+
+$$
+\begin{aligned}
+R&=\frac{\min_i s_i^2}{v^2}>1,& R_*&=(1+R)/2,&
+X&=\frac{R_*e^{g_2}}{e^{g_2}-1+R_*},&\zeta&=\tfrac12\log X,\\
+c(\zeta,r)&=\frac{(e^\zeta-1)(1-e^{-r})}{1-e^{\zeta-r}},&
+\kappa_0&=\tfrac12\Delta\zeta(\min_i s_i^2-v^2),&
+\beta_0&=\min(p,\kappa_0)/64>0.
+\end{aligned}
+$$
+
+For the actual low-orbital projections $P_{j,m}$ define
+
+$$
+\nu_m=\left\|e^{\zeta P_{1,m}/2}e^{-g_{2,m}P_{2,m}}e^{\zeta P_{1,m}/2}\right\|,
+\qquad D_{i,m}^{\rm tilt}=\frac dn(\zeta t_{i1,m}-\log\nu_m).
+$$
+
+The following event of whole blocks is one common projection, fixed independently of the threshold and the null label:
+
+$$
+S_m=\{p_m>8\beta_0,\ \min_iD_{i,m}^{\rm tilt}\ge8\beta_0,
+\quad p_m-2\beta_0<J_m<p_m-\beta_0\}.
+$$
+
+**Theorem 51.1 (Central-band operator reverse and strict original-risk improvement).** Put $J_i=W_{i2}-W_{i1}-h_{i2}+h_{i1}$ and $S_i=\{p-2\beta_0<J_i<p-\beta_0\}$. Then $\Pr_i(S_m)\to s_i^S:=\Pr(S_i)>0$ under each actual null. The common $S_m$ lies inside $\{-q_m\le J_m\le p_m\}$ and is disjoint from the two equal-budget tails. For the actual operator sub-CDF
+
+$$
+F_{i,m}^{\Omega,S}(x)=\sum_{B\in S_m}w_i(B)\operatorname{Tr}\xi_{i,B}
+1_{\{(\log R_i-\log\Omega_B-mI)/n\le x\}},
+\qquad T_i(x)=\Pr(S_i,W_{i1}\le x),
+$$
+
+one has $\max_i\sup_x|F_{i,m}^{\Omega,S}(x)-T_i(x)|\to0$. The same limit holds for the exact continuum weighted-geometric-envelope sub-CDF on $S_m$.
+
+To specify that envelope, let $M_{j,m}$ be the actual one-particle blocks and $e_{i,m}$ the actual null high orbital, and set
+
+$$
+C_{i,m}(\lambda,B)=\frac dn\left\langle e_{i,m},\left[\log(M_{1,m}\#_\lambda M_{2,m})
+-(1-\lambda)\log M_{1,m}-\lambda\log M_{2,m}\right]e_{i,m}\right\rangle.
+$$
+
+The base-first means use their actual traces. Their scores are exactly $(1-\lambda)Q_{i1,m}+\lambda Q_{i2,m}-C_{i,m}(\lambda,B)$. Let $C_i$ be the limiting correction, uniformly in $\lambda$ in each null probability, and set $M_i(w)=\min_{0\le\lambda\le1}[(1-\lambda)w_1+\lambda w_2-C_i(\lambda)]$. Then
+
+$$
+M_i(W_i)=W_{i1}\quad\hbox{on }S_i\hbox{ almost surely},\qquad
+\Pr(S_i,M_i(W_i)\le x)=T_i(x).
+$$
+
+There is an explicit correlated Gaussian formula. With $\mu_i=D_{i2}-D_{i1}$,
+
+$$
+\begin{aligned}
+v_D&=\Sigma_{11}+\Sigma_{22}-2\Sigma_{12}>0,& s_0^2&=\det\Sigma/v_D>0,\\
+b_i(t)&=D_{i1}+\frac{\Sigma_{12}-\Sigma_{11}}{v_D}(t-\mu_i),&
+\ell_i&=p-2\beta_0+h_{i2}-h_{i1},\quad u_i=p-\beta_0+h_{i2}-h_{i1},
+\end{aligned}
+$$
+
+and $f_i$ the density of $N(\mu_i,v_D)$,
+
+$$
+T_i(x)=\int_{\ell_i}^{u_i}\Phi\!\left(\frac{x-b_i(t)}{s_0}\right)f_i(t)\,dt.
+$$
+
+In particular $0<T_i(x)<s_i^S$ for every finite $x$.
+
+Let $E_m=\{J_m>p_m\}\cup\{J_m<-q_m\}$, $E_i=\{J_i>p\}\cup\{J_i<-q\}$, $e_i=\Pr(E_i)$, and
+
+$$
+G_i(x)=\Pr(J_i>p,W_{i1}\le x)+\Pr(J_i<-q,W_{i2}\le x).
+$$
+
+For the original full risk with both separate constraints $\operatorname{Tr}(\sigma_{j,m}^{\otimes m}T)\le e^{-L}$, $j=1,2$,
+
+$$
+\begin{aligned}
+\max_i\Pr(M_i(W_i)\le x)
+&\le\liminf_m\pi_m(mI+nx)\le\limsup_m\pi_m(mI+nx)\le U_{\rm new}(x),\\
+U_{\rm new}(x)&=\max_i[1-e_i-s_i^S+G_i(x)+T_i(x)]\\
+&\le U_{\rm old}(x)-\min_i[s_i^S-T_i(x)]<U_{\rm old}(x),\\
+U_{\rm old}(x)&=\max_i[1-e_i+G_i(x)]\qquad(x\in\mathbb R).
+\end{aligned}
+$$
+
+The sector risk on $S_m$ converges uniformly to $\max_iT_i(x)$; on $E_m\cup S_m$ it converges uniformly to $\max_i[G_i(x)+T_i(x)]$. These losses are unnormalized.
+
+**Proof.** First, $0<\zeta<g_2/2$ and $c(\zeta,g_2)/\zeta<R_*<R$. Indeed $(e^\zeta-1)/\zeta<e^\zeta$, and $x(e^{g_2}-1)/(e^{g_2}-x)$ is increasing, taking the value $R_*$ at $x=X>\sqrt X=e^\zeta$. Consequently $\kappa_i:=\Delta[\zeta s_i^2-c(\zeta,g_2)v^2]>\kappa_0$.
+
+The needed compression is exact. For $r>\zeta>0$, $K_j=\sum_{a=1}^dP_j^{(a)}$ on $\operatorname{Sym}^d(\mathbb C^2)$, and any projection $Q$ supported on $K_1\ge b$,
+
+$$
+Qe^{-rK_2}Q\le e^{-\zeta b}\nu^dQ,\qquad
+\nu=\|e^{\zeta P_1/2}e^{-rP_2}e^{\zeta P_1/2}\|.
+$$
+
+Factor $e^{-rK_2/2}Q$ through $e^{\zeta K_1/2}e^{-\zeta K_1/2}Q$. Symmetric tensor powers preserve products and adjoints; the first factor has squared norm $\nu^d$, and the last has squared norm at most $e^{-\zeta b}$. If $u=\sin^2(\phi_{2,m}-\phi_{1,m})$, direct multiplication gives trace $1+e^{\zeta-r}+u(e^\zeta-1)(1-e^{-r})$ and determinant $e^{\zeta-r}$ for the two-dimensional tilted matrix. Its simple top eigenvalue at $u=0$ is $1$, so $\log\nu_m=c(\zeta,g_{2,m})u+O(u^2)$, uniformly for the moving gaps. Thus $D_{i,m}^{\rm tilt}\to\kappa_i$ and $p_m\to p$ in both null laws. Gaussian boundary probabilities vanish, proving the claimed band masses. On $S_m$, $J_m>6\beta_0>0$ and $J_m<p_m$. For a row attaining $p_m$ the old norm ratios are $e^{n(p_m-J_m)}>e^{n\beta_0}$ and $e^{n(H_{i2,m}+J_m)}>e^{6n\beta_0}$, so the old global norm criterion cannot cover this common band.
+
+The leakage bound of §50 remains true under the weaker hypothesis $QBQ\le aQ$, where $A=ae^{-U}$, $\Omega=(A+B)/2$ and $Q=1_{\{|U|\le w/2\}}$:
+
+$$
+\operatorname{Tr}\xi\,1_{\{|\log a-\log\Omega|>w\}}
+\le16\operatorname{Tr}(\xi U^2)/w^2+6e^{-w/2}.
+$$
+
+Indeed $\Omega\ge ae^{-w/2}Q/2$ gives squared overlap of its lower tail with $Q$ at most $2e^{-w/2}$. Functional calculus in $\Omega$ and the compressed upper bound give squared upper-tail overlap at most $e^{-w/2}$. Split $P\sqrt\xi$ through $Q$ and $I-Q$ for each tail and use Chebyshev. This compares overlaps, without ordering spectral projections of different matrices.
+
+Apply compression with $a=S_1e^{-dg_{1,m}t_{i1,m}}$, $U=g_{1,m}(K_1-dt_{i1,m})$, $B=X_2$, $w=zn$. It gives
+
+$$
+QBQ/a\le\exp\!\left(n[H_{i1,m}-J_m-D_{i,m}^{\rm tilt}+\zeta z/(2g_{1,m})]\right)Q\le e^{-5n\beta_0}Q
+$$
+
+on $S_m$, for $0<z\le\beta_0g_1/\zeta$ and large $m$. The exact spin moment estimate of §40 is $\operatorname{Tr}(\xi_{i,B}U^2)\le C(1+n)$ uniformly in every block. Hence the scalar-score and operator sub-CDFs satisfy the sandwich with error
+
+$$
+r_n(z)=\frac{16C(1+n)}{z^2n^2}+6e^{-zn/2}.
+$$
+
+Averaging uses $w_i(B)$ and introduces no block-count factor. Conditioning the joint Gaussian on $W_{i2}-W_{i1}=t$ proves the displayed integral, whose derivative is positive and bounded by $1/(\sqrt{2\pi}s_0)$. Joint convergence and converging masses give uniform scalar sub-CDF convergence; the sandwich with $z=n^{-1/3}$ proves uniform operator convergence.
+
+For completeness, the envelope identification requires no curvature premise. Scalar and determinant interpolation gives the exact comparison score above. Uniform convergence of $C_{i,m}$ follows by expanding the determinant-one identity $X\#_\lambda Y=a_\lambda(x)X+b_\lambda(x)Y$, where $a_\lambda(x)=\sinh((1-\lambda)x)/\sinh x$, $b_\lambda(x)=\sinh(\lambda x)/\sinh x$, and $\cosh x=\cosh(u_2-u_1)+2\sinh u_1\sinh u_2\sin^2(\phi_2-\phi_1)$, at the actual moving half-gaps $u_{j,m}=g_{j,m}/2$. Analyticity on the faithful collar makes the fourth-order angle remainder uniform in $\lambda$; $nh^2=1$ and $d\le n^2$ make its contribution vanish.
+
+Every original feasible effect has cost at most $e^{-L}$ against each $(\sigma_{1,m}\#_\lambda\sigma_{2,m})^{\otimes m}$ by tensor multiplicativity and the arithmetic-mean order inequality. For a fixed finite grid $\Lambda$, assign one witnessing comparison to each block of $S_m$ whose grid minimum score is at most $L-zn$. Its centered log-excitation projection onto $(-\infty,zn/2]$ discards total null mass $O_z(1/n)$ by §40. The comparison dominates $R_ie^{-L+zn/2}$ on that projection; summing the compressed accepted mass costs at most $|\Lambda|e^{-zn/2}$. A Hilbert–Schmidt split bounds total acceptance on those blocks by $(\sqrt{|\Lambda|e^{-zn/2}}+\sqrt{O_z(1/n)})^2=o(1)$, separately for each null.
+
+For null $i$, the actual mixture spectral test supported on $S_m$, with accepting threshold $L+\log(2(m+1))$, has mixture cost at most $e^{-L}/2$ and thus satisfies both original costs. Its sector rejection tends to $T_i(x)$. Applying the preceding converse to this test, then letting $z\downarrow0$ and refining fixed grids, gives $T_i(x)\ge\Pr(S_i,M_i(W_i)\le x)$. The reverse inequality follows from $M_i(w)\le w_1$. All boundaries have zero probability because, conditional on the score difference, the minimum retains a Gaussian residual of variance $s_0^2$. Equality of sub-CDFs and the pointwise ordering prove the asserted almost-sure equality, and uniform finite-envelope sub-CDF convergence follows. This argument does not assume the operator reverse it proves or a growing-grid estimate.
+
+The equal-budget zero-margin tails used here follow from the proof of §50: on $J_m>p_m$ the other alternative obeys $\|X_2\|\le a_{i1}$, and on $J_m<-q_m$ it obeys $\|X_1\|\le a_{i2}$, for both nulls. The leakage estimate requires no positive exponential margin, so the same proof gives their uniform sub-CDF limits $G_i$. The envelope is the corresponding endpoint on these tails, either from the secant bounds $C_{i,m}(\lambda)\le\lambda H_{i2,m}$ and $C_{i,m}(\lambda)\le(1-\lambda)H_{i1,m}$ or the fixed-grid converse just used.
+
+Finally apply Proposition 27.1 on either common central sector. For achievability use the union of the two accepting projections in the same $\Omega_B$ spectral resolution with threshold shift $\log(4(m+1))$. They commute; each branch has mixture cost at most $e^{-L}/4$, since $d+1\le m+1$ and $\sum_Bv_BR_i\le1$. Their union costs at most $e^{-L}/2$ and hence at most $e^{-L}$ under each actual alternative. The low-score compression proves the matching converse with error $2e^{-u/2}+e^{-u}$ and shift $u/n$. Taking $1\ll u\ll n$ gives the sector limits. Rejecting the complement of $E_m\cup S_m$ adds its exact finite null mass in row $i$, whose limit is $1-e_i-s_i^S$, giving $U_{\rm new}$. Since $s_i^S-T_i(x)>0$ in each row at every finite $x$, the improvement over $U_{\rm old}$ is strict. The full continuum lower bound follows from the same finite-grid converse without restriction to a sector. $\square$
+
+This analytic result settles a positive-mass band adjacent to the positive boundary of the omitted strip. It does not evaluate the remaining strip, its interior-minimizer region, or the exact full collective coefficient. It makes no new Lean/kernel, empirical-realization, or literature-novelty claim.
+
+## 追加锚（本行以下为增补区）
