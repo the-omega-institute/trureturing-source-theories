@@ -1,0 +1,4 @@
+## 55. Sharp real-frustration phase criterion and an unequal-temperature complex neighborhood
+
+This section continues the cubic $s=3$ study of Wu, arXiv:2610.33686v1, Conjecture 3.14 and equation (3.54), in the physical normalization of §39.1 and §40. It is based on Theory dev `b7d39f3adf7949fab33110b1557d74a6731d73c1`. The phase criterion below concerns the genuine signed four-edge family, with four independently prescribed moduli; the absolute lower bounds in Theorem 55.2 concern its equal-pair-modulus subfamily and a full matrix neighborhood. [Wu v1, Conjecture 3.14](https://arxiv.org/html/2610.33686v1#S3) · [Wu v1, (3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) · [Sharp four-edge phase proof](../../wu-sharp-four-edge-phase-20261204/proof.txt).
+
