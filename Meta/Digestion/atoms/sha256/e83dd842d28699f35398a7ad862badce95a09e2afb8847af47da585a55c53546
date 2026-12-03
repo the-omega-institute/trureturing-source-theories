@@ -1,0 +1,14 @@
+**Theorem 34.1 (Exact minimax energy for a known record subspace).** For equal positive budgets and the physical envelope $h_B$ of §30, put $E_B=\|h_B\|_2^2$ and $C(L)=\max_{s\in\{-1,1\}^N}\|Ps\|^2$. The minimax error is
+$$
+\Phi\!\left(-\frac{\sqrt{E_B C(L)}}{2\sigma}\right).
+$$
+Opposing pulses with a deterministic maximizing sign vector attain it.
+
+Take increasing finite-dimensional time subspaces $F_m$ with dense union. For nuisance restricted to $L\otimes F_m$, the proof of Theorem 31.1 on the concatenated reset intervals gives the exact deterministic projected energy
+$$
+J_m=\max_{h}\|(I-\Pi_{L\otimes F_m})h\|_2^2 .
+$$
+Here $h$ ranges over the compact set of actual deterministic gap tuples. It is compact because the bounded pathwise input sets are weak-star compact and the Volterra convolution against the continuous gap kernel has a uniformly equicontinuous image. Pointwise convergence under weak-star convergence and the uniform modulus give uniform convergence on the time interval. Orthogonal projection onto $L\otimes F_m$ converges strongly to that onto $L\otimes L^2$, uniformly on this compact set by the projection norm bound and a finite net. Thus $J_m$ tends to $J=\max_h\|Ph\|_2^2$. The restricted nuisance minimax risks give lower bounds on the full minimax risk and converge to the Gaussian expression with energy $J$.
+
+At every time the simultaneous physical envelope puts $h(t)$ in $|h_B(t)|[-1,1]^N$. The positive semidefinite quadratic $v\mapsto\|Pv\|^2$ is convex and achieves its cube maximum at a sign vertex. Hence $J\le E_B C(L)$. The same sign vertex is realized at every time by the corresponding signed physical pulses, giving equality. A projected matched-filter test cancels every $L\otimes L^2$ drift and gives the attained Gaussian error. The lower bound from finite-dimensional restrictions holds for arbitrary controls allowed by the sequential observation model.
+

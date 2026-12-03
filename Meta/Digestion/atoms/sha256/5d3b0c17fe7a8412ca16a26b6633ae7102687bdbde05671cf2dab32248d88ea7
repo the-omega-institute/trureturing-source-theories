@@ -1,0 +1,12 @@
+**Proposition 34.3 (Different reset budgets).** Fix the number $N$ of records. Allow positive budgets $B_i\le T/2$ and a known subspace $L$ that can vary with $T$. Write $u_T(t)=\exp[-A(T-t)/T^2]$, $a_i=|h_{B_i}(T)|$, and
+$$
+Q_T=\max_{s\in\{-1,1\}^N}\|P\operatorname{diag}(a)s\|^2.
+$$
+The exact optimal projected energy $J_T$ satisfies $\sqrt{J_T}=\|u_T\|_2\sqrt{Q_T}(1+o(1))$ uniformly in the budgets and subspace. If $Q_T=0$ then $J_T=0$. The signed envelope pulses of a maximizing vertex attain the leading energy.
+
+Section 32 gives $h_i=b_i u_T+r_i$ with $|b_i|\le a_i$ and $\|r_i\|_2\le\eta(T)a_i\|u_T\|_2$ for a common $\eta(T)\to0$. The same bounds apply to the signed envelope pulses, which realize every vertex coefficient vector. By averaging squared norms over independent fair signs, $Q_T\ge\sum_i a_i^2\|Pe_i\|^2$, with $e_i$ the record basis. The projected residual obeys
+$$
+\|P r\|_2\le\sum_i\|Pe_i\|\|r_i\|_2\le\sqrt N\eta(T)\sqrt{Q_T}\|u_T\|_2 .
+$$
+The same uniform error thus controls both the maximal norm and the value at a maximizing pulse tuple, including arbitrarily small projected amplitudes. Compact exhaustion as in Theorem 34.1 proves the exact Gaussian reduction for the different physical budget sets.
+
