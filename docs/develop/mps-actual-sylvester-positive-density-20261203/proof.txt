@@ -1,0 +1,645 @@
+POSITIVE SINGLETON DENSITY: A STRICT FIXED-CONTRAST GAP FOR THE ACTUAL
+UNPINCHED JOINT POVM, THROUGH ITS ACTUAL SYLVESTER NUMERATOR
+3 December 2026. Ordinary analytic proof, not a Lean verification.
+
+1. RESULT, QUANTIFIERS, AND WHAT IS NEW RELATIVE TO THE INPUT
+
+Fix any theta in (0,1). There are explicitly defined positive constants
+epsilon_theta and h_theta such that, for EVERY FIXED 0<h<h_theta, the
+literal continuous-O(2) experiment with n=floor(theta T) independent
+stationary singletons and ONE stationary coherent block of ell=T-n
+edges has the following properties. Both orientations and independently
+chosen nuisance frames in the two hypotheses are included.
+
+Let A_T,B_T be ANY two mixtures of the actual supplied states, with any
+independent probability priors on the two complete frame classes. In
+each actual singleton-count/long-endpoint sector retain their positive
+eigenpairs (lambda_i,a_i),(mu_j,b_j), INCLUDING their sector masses. Put
+
+ K(A_T,B_T)=sum_{k,z,i,j} lambda_i mu_j/(lambda_i+mu_j)
+                                      |<a_i,b_j>|^2.
+
+For a constant C_theta,h independent of T and of both priors,
+
+ K(A_T,B_T) <= C_theta,h (T+1)^2
+                         exp[-T(b_E+epsilon_theta)h^2].       (1.1)
+
+Here b_E is the ORIGINAL full-edge small-contrast coefficient, defined
+in (3.1) below. This is an upper bound on the actual inverse-Sylvester
+quadratic form at its actual overlap numerator. Neither a posterior
+core, a fixed-frame restriction, an angular-grid substitute for the
+state, nor a discarded sector is used in (1.1).
+
+In particular use the precise maximal-simplex mixtures and joint
+square-root POVM D_T of native Theory Theorem 23.1. With its ORIGINAL
+Q_T=1024(2T+1)+4,
+
+ R_T(D_T) <= 4 Q_T C_theta,h (T+1)^2
+                         exp[-T(b_E+epsilon_theta)h^2].       (1.2)
+
+By reducing h_theta if necessary, the fine-count-pinched full-composite
+experiment has exponent A_theta^*(h) satisfying
+
+ liminf_T [-log R_T(D_T)]/T >= (b_E+epsilon_theta)h^2
+       >= A_theta^*(h)+(epsilon_theta/2)h^2.                 (1.3)
+
+Thus this IS a strict full-composite FIXED-POSITIVE-CONTRAST separation
+for the actual unpinched joint POVM on a nonempty interval of contrasts.
+It asserts no existence of its limiting exponent and no equality to
+B_theta(h). All constants can be chosen uniformly when theta ranges
+over any fixed compact subinterval of (0,1).
+
+An immediate genuine small-floor consequence, with the SAME actual
+sector eigenvalues, x=lambda_i+mu_j and w=lambda_i mu_j|<a_i,b_j>|^2,
+is, for EVERY q>0,
+
+ sum w q^2/(x+q)^2 <= (q/4) K(A_T,B_T),
+ sum_{x<=q} w <= q K(A_T,B_T).                              (1.4)
+
+At q=exp(-sT), this gives the rate (b_E+epsilon_theta)h^2+s for every
+fixed s>0. It is NOT the unresolved full target B_theta+s or E_pair+s.
+
+There is a short conceptual bridge already implicit in the inputs:
+native Theorem 10.1 gives a uniform physical buffered-window test at
+positive window density, and the LOWER inequality in the proof of
+Theorem 23.1 bounds the actual K by the sum of the errors of ANY test.
+Their combination already yields the qualitative strict conclusion
+above, since W_2/T tends to (1-theta)/2 here. Hence the assertion in
+open 24.4 that no strict full-composite separation has been proved is
+too broad for sufficiently small fixed h, when §§9--10 are retained.
+The equality question at B_theta and the other fixed contrasts remain.
+
+For a self-contained verification, Sections 3--7 below give a simpler
+seven-edge weak-instrument proof of the needed physical test, using the
+actual real likelihood tilt. It reuses the seven-edge polynomial witness
+idea of §19, not the sixteen-window resultant of §10. The inference to
+the actual Sylvester numerator and actual joint detector is made in §8.
+This is a repo-derived synthesis and explicit construction, with NO
+claim of literature priority, independent review, or Pro consensus.
+
+2. EXACT MODEL, ACTUAL SECTORS, AND UNCHANGED PARENT
+
+P=11^t/3, Q=I-P, r=1/75, a=24/25, b=79/75. For every ordered real
+orthonormal frame W=(u,v) in 1-perp, including BOTH orientations, set
+
+ M(W,delta)=P+rQ+r(uv^t+delta vu^t), 0<=delta<=1.
+
+The hypotheses use delta=0 and delta=h, respectively. A hypothesis uses
+ONE frame throughout all its supplied true blocks. The two hypotheses
+may choose different frames. M is doubly stochastic and
+
+                 a/3 <= M_ij <= b/3.                       (2.1)
+
+The physical tensors are EXACTLY sqrt(M_ij)|i><j|. In endpoint sector
+z=(i,j) of the single length-ell block its vector has coordinates
+
+ v_M,z(x)=3^(-1/2) product_{s=1}^ell sqrt(M_{x_s x_{s-1}}),
+ x_0=j, x_ell=i,
+ ||v_M,z||^2=(M^ell)_ij/3 in [a/9,b/9].                     (2.2)
+
+The n true singleton laws are p_M(i,j)=M_ij/3. For counts k with sum n,
+q_k(M)=n! product_e p_M(e)^{k_e}/product_e k_e!. The supplied state is
+statistically equivalent to the exact, STILL COHERENT, direct sum
+
+            R_M = direct_sum_{k,z} q_k(M)|v_M,z><v_M,z|.     (2.3)
+
+Singleton order can be recovered uniformly within each type. No long
+transition count is measured in (2.3). If its common count coordinates
+are used, the vector coordinate is sqrt(L_z(m)/3) product_e M_e^{m_e/2};
+all off-diagonal count terms remain. In particular there is no 9^n
+overhead or replacement of singleton probabilities by a boundary cost.
+
+All nine physical tensors have positive coefficients, giving length-one
+injectivity. Keep the ORIGINAL internal adjacent-edge support-complement
+parent. Singletons contribute no terms. An invalid seam costs at least
+one and seam statuses are invariant. In every legal fixed-endpoint path
+sector conjugation by the square root of the positive path law gives
+the negative rate-one single-vertex heat-bath generator. The band (2.1)
+is inside [0.9/3,1.1/3]; changing one neighbor changes conditional total
+variation by at most 20/81. Maximal coupling removes one disagreement
+at rate one and creates at most 40/81 disagreements at neighboring
+updates. Hamming path coupling, applied to a nonconstant eigenfunction,
+therefore gives the same ORIGINAL uniform gap at least 41/81. We do
+not redefine the parent after a receiver performs a measurement.
+
+3. THE ORIGINAL EDGE COEFFICIENT AND LOCAL GEOMETRY
+
+On either orientation choose angle phi with u'=v,v'=-u. Put
+
+ A_W=M(W,0), X_W=r(vv^t-uu^t), V_W=rvu^t,
+ I_A(U)=(1/3)sum_ij U_ij^2/A_ij,
+ b_E=(1/8) min_{W,kappa in R} I_A(V_W+kappa X_W).            (3.1)
+
+X and V are Frobenius orthogonal, with squared norms 2r^2 and r^2.
+The band makes the minimization coercive in kappa; the minimum is
+attained on the two compact circles and
+
+                 r^2/(8b) <= b_E <= r^2/(8a).              (3.2)
+
+Here and below coordinate angles are modulo pi, since W and -W give
+the same matrix. Within an orientation,
+||M(W(phi),0)-M(W(psi),0)||_F=sqrt(2)r|sin(phi-psi)|.
+Nulls of opposite orientation have skew-part separation sqrt(2)r.
+For h<=1 an oppositely oriented cross pair has separation at least
+r/sqrt(2). Also ||M(W,h)-M(W,0)||_F=rh.
+
+Consequently, given a fixed K, for sufficiently small h every pair
+||A_W-M(W',h)||_F<=Kh has the SAME orientation and an EXACT expression
+
+ N=M(W(phi+kappa h),h), |kappa|<=K'
+ K'=pi(K+r)/(2sqrt(2)r),
+ N=A+h(V_W+kappa X_W)+O_K(h^2).                             (3.3)
+
+The angle bound follows from |sin t|>=2|t|/pi on [-pi/2,pi/2]. All
+expansions on this bounded parameter set are uniform in both circles.
+
+For H_s=A^{odot s} odot N^{odot(1-s)} and
+Z_s=sum_e p_A(e)^s p_N(e)^{1-s}, the actual complete-edge affinity is
+
+ H_edge(s)=Z_s^n (1/3)1^t H_s^ell 1.                        (3.4)
+
+H_s is row and column substochastic and has entries in [a/3,b/3]. The
+positive-band Perron comparison, proved by conjugating H_s/rho(H_s)
+with its positive left eigenvector into a column-stochastic matrix,
+gives
+
+ (1/3)1^t H_s^ell 1 <= g_+ rho(H_s)^ell,
+                         g_+=(b/a)^3.                     (3.5)
+
+For completeness its normalized left eigenvector has coordinate ratios
+in [a/b,b/a]. The conjugated stochastic matrix has entries in
+[(a/b)^2/3,(b/a)^2/3]; powers retain that band by convex combinations.
+Undoing the similarity gives (3.5).
+
+Write U=V_W+kappa X_W and c_s=s(1-s)/2. Since both row and column sums
+of the exact N-A vanish, the entrywise Taylor formula
+
+ H_s=A+(1-s)(N-A)-c_s (N-A)^{odot2}/A+O_K(h^3)
+
+has first-order part killing constants on both sides. Simple Perron
+eigenvalue perturbation at the doubly stochastic A therefore gives
+
+ -log rho(H_s)=c_s I_A(U)h^2+O_K(h^3),
+ -log Z_s=c_s I_A(U)h^2+O_K(h^3).                           (3.6)
+
+This can also be seen without a spectral expansion: the normalized map
+v -> H_s v/(1^tH_s v) contracts mass-zero differences uniformly below
+one. Its value at 1/3 differs from 1/3 by O(h^2), so its fixed point is
+1/3+O(h^2). Column sums are 1+O(h^2); its Perron multiplier consequently
+differs from (1/3)1^tH_s1 by O(h^4). This proves the first formula.
+Uniformity follows from the positive band, bounded kappa and compactness.
+Thus a finite C_E(K) gives
+
+ -log H_edge(s) >= T c_s I_A(U)h^2-C_E(K)Th^3-log g_+.       (3.7)
+
+No stationary factors in (3.4) have been removed.
+
+4. A FIXED SEVEN-EDGE NULL-DARK EFFECT WITH POSITIVE GOOD SUPPORT
+
+This paragraph makes the §19 witness explicit in physical path words.
+Fix the backbone 1 -> 2 -> 3 -> 1. Insert four self-loops into this
+backbone, distributing loops at a repeated vertex over its occurrences.
+For profile four loops at vertex i, let F_i be its set of seven-edge
+words. Its cardinalities are (5,1,1). For profile two loops at each of
+vertices i,j, let F_ij be its word set; their cardinalities for
+(12),(13),(23) are (3,3,1). These six sets are disjoint. Define actual
+vectors in endpoint sector (1,1), and zero on its complement, by
+
+ U_0=sum_i |F_i|^(-1)sum_{x in F_i}|x>,
+ V_0=2sum_{i<j}|F_ij|^(-1)sum_{x in F_ij}|x>.
+
+They are orthogonal, ||U_0||^2=11/5 and ||V_0||^2=20/3; their combined
+word support has exactly fourteen elements. Put
+
+ L=1+2r,
+ C_delta=1/3+r^2(1+delta)^2/(6L^2),
+ zeta=(1-C_0)U_0-C_0 V_0,
+ Z=||zeta||^2=(1-C_0)^2(11/5)+C_0^2(20/3),
+ P_0=|zeta><zeta|/Z, t_0=1/64,
+ J_0=sqrt(I-t_0 P_0)=I-(1-sqrt(1-t_0))P_0.                 (4.1)
+
+The diagonal entries d_i=M_ii satisfy sum d_i=L and
+sum d_i^2=L^2 C_delta. This follows directly by writing their rotating
+symmetric parts as (r(1+delta)/3)cos(x+2pi i/3); the skew part has zero
+diagonal. If B(M)=M_21 M_32 M_13, then on the normalized seven-edge
+bridge w_M in endpoint (1,1),
+
+ <zeta,w_M>=[r^2((1+delta)^2-1)/6]
+                          sqrt(B(M)/(M^7)_11).             (4.2)
+
+Indeed the inner products of U_0,V_0 with the unnormalized bridge are
+the common backbone amplitude times sum d_i^2 and 2sum_{i<j}d_i d_j.
+The stationary 1/sqrt(3) cancels only upon this conditional normalization;
+the ACTUAL endpoint mass is retained by the measurement below.
+
+Equation (4.2) proves P_0 w_A=0 for EVERY null frame and orientation.
+Its contrast derivative has the uniform squared norm
+
+ lambda(W)=||P_0 partial_delta w_M|_0||^2
+       =r^4 B(A)/[9(A^7)_11 Z]
+       >= lambda_*:=r^4 a^3/(81bZ)>0.                     (4.3)
+
+Angular differentiation is killed by P_0, so for every local pair (3.3)
+the projected derivative is exactly the same contrast derivative.
+
+Use the seven-edge POVM with click effect t_0P_0 and good effects
+J_0|x><x|J_0, one for every legal path x. Complete on unused physical
+sectors by their ordinary path effects. The effects sum to I. On the
+marked bridge its good probabilities are q_M(x)=|(J_0w_M)_x|^2.
+They stay uniformly positive across the ENTIRE physical parameter band:
+
+ |(P_0w_M)_x|/(w_M)_x
+ <= sqrt(14)(b/a)^(7/2)<8,
+ (J_0w_M)_x >= (7/8)(w_M)_x,
+                   q_M(x)>=(49/64)(w_M)_x^2.              (4.4)
+
+On the fourteen coordinates, the numerator of P_0w_M equals
+zeta_x <zeta,w_M>/||zeta||^2. Bound |zeta_x| by ||zeta|| and
+|<zeta,w_M>| by ||zeta|| times the Euclidean norm of the fourteen
+coordinates of w_M. Divide by the smallest of those positive
+coordinates. The ratio of the largest to smallest normalized
+seven-edge amplitude is at most (b/a)^(7/2); the same conditional
+normalizer appears in each coordinate. Outside the support the
+projection is zero. Since b/a<9/8 and (9/8)^4<2,
+the bound is <8. Finally 1-sqrt(1-t_0)<=t_0. In particular all good
+log probabilities have bounded derivatives on compact physical charts.
+No exponentially small, T-dependent receiver coefficient is introduced.
+
+5. REAL CONDITIONAL LIKELIHOOD TILT, INCLUDING ITS ACTUAL SECTOR MASS
+
+For a local pair (3.3) set w=w_A, dot w=partial_h w_N|_0,
+J=4||dot w||^2 and lambda=||P_0 dot w||^2>=lambda_*.
+For fixed s in [1/4,1/2] let f_E(s) be the conditional bridge edge
+affinity and f_J(s) its good affinity after (4.1). The click contributes
+zero because its null probability is exactly zero. Differentiation gives
+
+ f_E(s)=1-c_s J h^2+O_K(h^3),
+ f_J(s)=1-[(1-s)t_0lambda+c_s(J-4t_0lambda)]h^2+O_K(h^3),
+ f_J(s)/f_E(s)
+       =1-t_0lambda(1-s)(1-2s)h^2+O_K(h^3).                (5.1)
+
+Here the good mass is 1-t_0lambda h^2+O(h^3), not one. Its first
+derivative is 2w_x(J_0 dot w)_x and its Fisher sum is
+4||J_0 dot w||^2=J-4t_0lambda. Expanding the finite positive good
+probabilities proves (5.1), including the displayed mass term. Omitting
+that term would miss the gain. Remainders are uniform on both circles
+and bounded kappa by (4.4). For s=1/2-u, 0<u<=1/4,
+(1-s)(1-2s)=u+2u^2>=u. Thus for sufficiently small h,
+
+            f_J(s)/f_E(s)<=1-(t_0lambda_* u/2)h^2.        (5.2)
+
+Partition the TRUE long block into G=floor(ell/9) consecutive nine-edge
+groups and a remainder. In each group fully read the first and last
+edge and record the endpoints of the intervening seven-edge bridge.
+If those endpoints are (1,1), apply (4.1); otherwise fully read that
+bridge. Fully read the remainder and all supplied true singletons.
+All outcomes retain all buffer and endpoint records. Conditional on
+these measured vertices the physical amplitude factors into independent
+bridge vectors: this is a receiver measurement on the original block,
+not a new supply of independently stationary nine-edge preparations.
+There is still only ONE factor 1/3 for the long stationary block.
+
+On a null every click is impossible and the all-good record is EXACTLY
+the original edge-path law. On an alternative the all-good record is
+its actual subprobability law. Let H_J(s) be their affinity. Let nu_s
+be the normalized REAL full-edge likelihood tilt, with path weights
+proportional to (1/3) product H_s and singleton weights proportional to
+p_A^s p_N^(1-s). Let E_j be the event that the seven middle endpoints
+of group j are (1,1). Exact conditional factorization gives
+
+ H_J(s)/H_edge(s)
+   = E_{nu_s} product_{j=1}^G
+          [1+(f_J(s)/f_E(s)-1)1_{E_j}].                   (5.3)
+
+This is the actual likelihood tilt, not a posterior restricted to its
+singleton-only maximizers. Its group mass can be controlled explicitly.
+Conditional on a group's outer endpoints j,i,
+
+ nu_s(E_j | outer endpoints)
+    = (H_s)_{1j}(H_s^7)_{11}(H_s)_{i1}/(H_s^9)_{ij}
+    >= rho_*:=a^9/(9b)>0.                                (5.4)
+
+Indeed H_s>=aP entrywise, hence H_s^7>=a^7P, whereas its column
+substochasticity gives H_s^9<=b/3 entrywise. This lower bound averages
+over ALL actual endpoint records; none is conditioned away. Given all
+group outer vertices, disjoint interiors are independent in nu_s.
+Integrating the nonnegative factors in (5.3), using (5.2)--(5.4), yields
+
+ H_J(s)<=H_edge(s)
+                  exp[-rho_*G t_0lambda_* u h^2/2].        (5.5)
+
+This calculation explains how the real tilt produces a real testing
+gain while leaving the actual covariance denominator untouched.
+
+6. GLOBAL FULL-O(2) LOCALIZATION AND QUANTIFIED POSITIVE CONSTANTS
+
+For n>=theta T/2, the singletons retained by this same receiver give
+uniform localization at the EXPONENT scale. For any cross pair A,N,
+
+ -log Z_{1/2} >= ||A-N||_F^2/(8b),
+ -log Z_s >=2s[-log Z_{1/2}] for 1/4<=s<=1/2.
+
+The first is the square-root identity and the entry band; the second
+is Holder between tilt 0 and tilt 1/2. Coarsening the full receiver to
+the singletons increases affinity, so
+
+       -T^(-1)log H_J(s)>=theta||A-N||_F^2/(32b).          (6.1)
+
+Fix the following constants, all positive and independent of T,h:
+
+ K=8sqrt(b/theta), K'=pi(K+r)/(2sqrt(2)r),
+ g_theta=(1-theta)/18,
+ d_theta=g_theta rho_*t_0lambda_*/2,
+ b_bar=r^2/(8a), u_theta=min(1/4,d_theta/(8b_bar)),
+ epsilon_theta=d_theta u_theta/4.                         (6.2)
+
+For T>=max(2/theta,18/(1-theta)) we have n/T>=theta/2 and G/T>=g_theta.
+The exact rational formulas imply b_E<1 and epsilon_theta<1. Pairs with
+distance >Kh have cost at least 2h^2 in (6.1), sufficient for our target.
+For all remaining pairs take h small enough for (3.3). At the SAME
+tilt s_theta=1/2-u_theta, (3.7) and (5.5) give
+
+ -T^(-1)log H_J(s_theta)
+ >=[(1-4u_theta^2)b_E+d_theta u_theta]h^2
+                                  -C_E(K)h^3-(log g_+)/T
+ >=[b_E+d_theta u_theta/2]h^2
+                                  -C_E(K)h^3-(log g_+)/T. (6.3)
+
+Choose a positive h_theta small enough that (5.2) is uniform, orientations
+in (3.3) agree, and C_E(K)h_theta<=epsilon_theta. Then for ALL pairs
+in BOTH original full classes,
+
+ H_J(s_theta;A,N)
+           <=g_+ exp[-T(b_E+epsilon_theta)h^2].            (6.4)
+
+There is a precise derivative-supremum prescription for h_theta if a
+numerical threshold is desired. First restrict h to a fixed sufficiently
+small h_geom<min(1/2,r/(2K)); the angle and positive-band arguments apply
+on the compact set W in both circles, |kappa|<=K', h in [0,h_geom].
+Let C_R be a bound for one sixth of the absolute third h derivative of
+the ratio in (5.1), uniformly also in s in [1/4,1/2]. Let C_E bound
+the third-order remainders in both scalar functions (3.6) on that set.
+These are finite by analyticity and uniform simple Perron eigenvalues.
+One may take, with C_pin as defined in §9,
+
+ h_theta = min(h_geom,
+       t_0lambda_*u_theta/[2(1+C_R)],
+       epsilon_theta/(1+C_E),
+       epsilon_theta/[2(1+C_pin)]).                       (6.5)
+
+For example at the FIXED singleton density theta=1/2 the conservative
+constant in (6.2) is the explicit positive rational
+
+ epsilon_{1/2}=
+ 286148028464764277628532666480459776 /
+ 23190532361663249428475330748966598548577167093753814697265625
+ > 1.23 * 10^(-26).
+
+This intentionally conservative constant is independent of T and h.
+The receiver strength t_0 is the fixed rational 1/64. No exponential
+in T is inserted into the receiver to manufacture an exponent gap.
+The constants are determined by finite explicit functions and compact
+suprema; the proof does not assert an evaluated decimal h threshold.
+They prove a NONEMPTY interval of genuine FIXED h, not merely a LAN
+statement at h=d/sqrt(T). For theta in [theta_-,theta_+] inside (0,1),
+use theta_- in K and (1-theta_+) in g_theta throughout. This proves
+the stated uniform robustness over singleton density and nuisance.
+
+7. ONE REAL COMPOSITE TEST, WITH EXPONENTIALLY SMALL ACTUAL ERROR
+
+Decide alternative on any click. On the all-good record compare the
+largest null and alternative likelihoods over angular nets of mesh
+(T+1)^(-2) on EACH orientation circle of EACH hypothesis. Use a fixed
+tie rule. There are O((T+1)^2) nodes per hypothesis. These nets are
+used ONLY to maximize the classical likelihood of an actual measurement
+record; they do not approximate quantum vectors, Gram inverses or
+posterior covariance operators.
+
+For every all-good record its log probability is O(T)-Lipschitz in the
+frame angle, uniformly over the full band. Each original path factor
+has uniformly positive entries by (2.1). Each marked, normalized
+good-bridge probability is a smooth function of the entries on a
+fixed finite outcome space, bounded below uniformly by (4.4) and
+the endpoint bounds. Every other measured factor also has bounded
+log derivative on the compact parameter circles. There are O(T)
+such factors in the exact path factorization, including the
+stationary and conditional endpoint probabilities. Thus the likelihood of the nearest point in the
+TRUE class differs from the true likelihood by exp(O(1/T)), pointwise.
+Under a true null an error requires Q/P>=exp(-O(1/T)) for an opposite
+net point; Markov at power 1-s_theta bounds its probability by
+exp(O(1/T)) H_J(s_theta;A,N). Under a true alternative, the error is on
+the good record and Markov at power s_theta gives the same bound using
+its ORIGINAL subprobability law. The missing click mass is never
+renormalized. A union bound over the opposing net and (6.4) prove
+
+ R_T(F_T)<=C_theta,h(T+1)^2
+                          exp[-T(b_E+epsilon_theta)h^2].   (7.1)
+
+Enlarge C_theta,h to cover the finitely many T below the displayed
+thresholds, using any fixed binary effect on those short supplies.
+
+This is one physical binary POVM, common to all nuisance frames. It
+does not know the true frame, or assume the two hypotheses share one.
+Its conditional construction is a valid POVM by summing the positive
+effects over complete endpoint/buffer/click records. This establishes
+a fixed-h exponential claim, rather than turning a local limit of a
+decision problem into an exponential statement.
+
+8. THE ACTUAL SYLVESTER NUMERATOR AND THE ACTUAL UNPINCHED JOINT POVM
+
+For ANY finite positive matrices A,B, including subnormalized sector
+blocks, set Y=sqrt(A)sqrt(B) and S(X)=AX+XB. In eigenoperator bases,
+
+ <Y,S^+Y>_HS=sum_{i,j}lambda_i mu_j/(lambda_i+mu_j)
+                                             |<a_i,b_j>|^2. (8.1)
+
+Y has zero component on the kernel of S. For any effect 0<=F<=I,
+split <a_i,b_j> through F and I-F and apply weighted Cauchy:
+
+ lambda_i mu_j/(lambda_i+mu_j)|<a_i,b_j>|^2
+ <=mu_j|<a_i,Fb_j>|^2+lambda_i|<a_i,(I-F)b_j>|^2.
+
+Sum and use Bessel, F^2<=F and (I-F)^2<=I-F. This gives the exact,
+denominator-weighted inequality
+
+                 K(A,B)<=Tr BF+Tr A(I-F).                 (8.2)
+
+Apply it blockwise to the actual A_{kz},B_{kz}, or directly to their
+orthogonal sum (2.3), and to the test F_T in §7. Integration over any
+priors preserves (7.1), so K<=2R_T(F_T), proving (1.1), with constants
+enlarged. In particular the numerator is precisely
+sqrt(A_{kz})sqrt(B_{kz}), and its denominator is precisely
+Left_{A_{kz}}+Right_{B_{kz}}. There is no direction-of-inverse-order
+claim about singleton posterior cores. Long-block coherence in these
+operators remains that of (2.3). The auxiliary receiver in §5 is used
+only to BOUND this exact coherent quantity through (8.2).
+
+Here is also the finite-dimensional joint-detector argument so that
+the inference to (1.2) is self-contained. The linear span of either
+complete family's density matrices has dimension at most
+L_T=1024(2T+1). On each orientation M_e is affine in cos(2phi),sin(2phi).
+Every density coordinate has form product M_e^{k_e+(m_e+m'_e)/2}.
+Factoring the nine exponent parities leaves one of 512 products of
+square roots times a trigonometric polynomial of degree at most T.
+This gives 512(2T+1) functions per orientation, hence L_T.
+
+Choose in each full compressed class a maximum-volume simplex in its
+affine span, with p_i<=L_T genuine density vertices, and average them
+to A or B. Trace one reduces affine dimension by one. If a state R
+has affine coordinates c_j, replacing a vertex by R multiplies volume
+by c_j, so |c_j|<=1. Therefore p_i A-R=sum_j(1-c_j)R_j>=0. It follows
+that EVERY original state in class i is <=Q_T times its respective
+mixture. Existence follows from compactness in the finite-dimensional
+affine span; any fixed tie convention gives the specified construction.
+
+For C=A+B, D=C^(-1/2)AC^(-1/2) on its support, complete D by I on
+the unused complement. Its two mixture conditional errors are each
+<=4K(A,B). One direct proof: take spectral synthesis columns U,V and
+H=[U,V]^*[U,V], J=diag(U^*U,V^*V). Polar decomposition makes either
+mixture error the squared Hilbert--Schmidt norm of the off-diagonal
+block of sqrt(H). Along H_t=(1-t)J+tH, differentiation of the square
+root and (sqrt(x)+sqrt(y))^2>=x+y imply
+
+ ||d sqrt(H_t)/dt||_HS^2
+ <=<H-J,(Left_{H_t}+Right_{H_t})^(-1)(H-J)>_HS
+ <=2K(A,B)/(1-t).
+
+The last inequality is inverse order from H_t>=(1-t)J, where J is
+positive definite after deleting zero spectral columns. Integrating
+gives ||sqrt(H)-sqrt(J)||_HS^2<=8K. The two off-diagonal blocks have
+equal norm, so either error is <=4K. This remains valid at singular H
+by continuity. Transferring through R<=Q_T A or Q_T B proves
+R_T(D)<=4Q_TK, and hence (1.2). This D acts directly on the complete
+unpinched supplied state; it does not perform the bridge measurement.
+
+Finally (1.4) is termwise: q^2 x/(x+q)^2<=q/4 and w<=q w/x when
+x<=q. It controls the real overlap numerator on every spectral scale,
+without falsely promoting the result to the full B_theta target.
+
+9. STRICT COMPARISON WITH THE REAL PINCHED COMPOSITE EXPERIMENT
+
+Define, with the original physical classes,
+
+ A_theta(M,N)=max_{0<=s<=1}[-(1-theta)log rho(H_s)
+                                      -theta log Z_s],
+ A_theta^*(h)=min_{M,N} A_theta(M,N).                       (9.1)
+
+Exact transition-count pinching of the coherent block makes its
+normalized count-sector vectors independent of M; hence that experiment
+is exactly equivalent to the classical complete-edge count record.
+Its full-composite exponent is (9.1). To recall the finite argument:
+the likelihood is determined by counts; parameter nets with pointwise
+multiplicative accuracy and Chernoff Markov bounds give the common
+upper risk at exponent (9.1). For the converse fix a minimizing pair.
+Take a minimizing tilt s_T of the exact finite-supply affinity. For
+distinct positive laws it lies in (0,1), and differentiation shows
+the log likelihood has mean zero under the normalized exact tilt.
+The long-block tilted path is comparable by a bounded density to the
+column-stochastic Doob path for H_s: if ell is a positive left Perron
+vector, its transition is H_s(i,j) ell_i/[rho(H_s) ell_j].
+The ratio ell_i/ell_j is at least a/b and rho(H_s)<=1, so every
+transition is at least a^2/(3b). This gives a uniform Doeblin mass
+a^2/b. Conjugating back multiplies the path law only by an endpoint
+ratio, bounded above and below uniformly before normalization.
+Together with the independent tilted singleton outcomes, the Doob
+path has log-likelihood variance O(T): the increments are uniformly
+bounded and their covariances decay geometrically in the edge
+separation by the Doeblin contraction. The same variance upper bound
+holds under the exact tilt by the bounded density, using the Doob
+mean as a trial centering constant. Chebyshev on two standard
+deviations under the exact centered tilt bounds the Bayes error
+below by (3/8)exp[-T A_theta(M,N)-O(sqrt(T))]. The two-sided Perron
+comparison by the same bounded endpoint ratios shows uniform
+convergence of the normalized log affinity in s, including its
+minimum. This proves the exponent with n/T->theta. More generally sublinear-diameter count
+cells have the same exponent: the ratio of amplitudes within a cell
+varies by at most exp(O(d_T)), so the residual normalized overlap is
+at least exp(-O(d_T)); the rank-two Helstrom formula then compares the
+pinched pair risk to the edge risk at that subexponential cost. This is
+the physical count-pinching argument of native Theorem 24.2.
+
+Choose a minimizer W,kappa for (3.1), and the ACTUAL cross pair
+(A_W,M(W(phi+kappa h),h)). Uniformly in s, (3.6) gives
+
+ A_theta^*(h)<=max_s c_s I_A(V+kappa X)h^2+C_pin h^3
+                         =b_E h^2+C_pin h^3.              (9.2)
+
+C_pin is a finite remainder bound on this compact minimizing set; it
+can be chosen independent of theta in [0,1]. Equation (6.5) ensures
+C_pin h<=epsilon_theta/2. Combining (9.2) with (1.2) proves (1.3).
+The proof compares complete continuum composite classes throughout.
+It neither substitutes a least pair's detector for a common detector
+nor invokes a local Gaussian experiment to claim a fixed-h exponent.
+
+The result leaves open the exact unpinched exponent, its existence as
+a limit, and whether it equals B_theta. The known multiplicative core
+replacement obstruction of §30 remains true and is fully compatible
+with the one-numerator inequality (8.2).
+
+10. PINNED REUSE, ORIGINAL SOURCES, VALIDATION, AND WORKSPACE BOUNDARY
+
+The main checkout was read at requested SHA
+54600497c5a998de506a626581d30b0cd70681af; Theory at requested SHA
+e062d17dc200555b39fc42a1455a450c48e404f2. Relevant native manuscript:
+docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md,
+§§22--30, also §§1,3,9--10,19--20. The three specifically requested
+prior research directories were read unchanged. goal.json direction 7
+and its MPS positive-density/small-floor follow-up records were read.
+
+At the main pin the actual declarations were opened, not just names:
+MarkovAdditiveGlobal.lean: Stationary.perronVector_spec and
+globalDoob_stochastic (finite irreducible row-transition Perron/Doob);
+ConditionalBornFisher.lean: normalizer_eq_power and
+endpoint_power_formula (Boolean legal-word normalizer/powers);
+ChernoffInformationZeroCriterion.lean:
+same_law_iff_chernoff_information_zero (finite positive-law criterion);
+QuantumChannels/Pinching.lean: pinching_apply, pinching_idempotent,
+pinching_annihilates_offdiagonal (standard-basis qubit dephasing).
+Their carriers and conclusions do not state the present three-state
+continuous composite bound. They are bounded reuse context, not a
+negative claim about the entire library or a new kernel receipt.
+
+External original/version checked directly: Eldar--Megretski--Verghese,
+Designing Optimal Quantum Detectors Via Semidefinite Programming,
+https://arxiv.org/pdf/quant-ph/0205178v1, watermark 28 May 2002, pages
+1--3 and 12, especially Theorem 1's weighted finite-state primal/dual
+POVM problem. The exact PDF was read in memory, its SHA-256 and those
+pages' extracted text retained in external-original-extract.txt; no
+downloaded PDF or extraction directory remains. This is a finite-state
+detection precedent, not a continuous-O(2) fixed-contrast exponent theorem.
+No external paper is claimed to establish the present theorem. In particular
+the actual finite-dimensional inequalities and likelihood argument
+needed here have been proved above. The relation to the already
+published buffered-window gain is stated at the outset: this proof
+does not claim to discover that general gain for the first time.
+
+Validation command: /opt/homebrew/bin/python3.12 replay.py > check-output.txt.
+Exit 0, Python 3.12.13. replay.py checks exact rational witness norms,
+lambda_* and the explicit epsilon_{1/2}; 32 physical seven-edge cases
+including both orientations and contrasts 0,.2,.7,1; 288 actual real-tilt
+endpoint-mass bounds; six 75-digit evaluations of the conditional
+affinity expansion, with errors decreasing upon halving h; and 1053
+actual singleton/endpoint mixture sectors across five finite supplies.
+The latter retain trace-one totals and check the harmonic K lower-risk
+bound and the actual joint square-root receiver's conditional-error
+bounds, plus twenty common-scalar floor/tail comparisons. The finite
+mixture check uses numerical eigendecompositions with a stated tolerance
+and removes numerically unresolved modes only in the inverse square
+root; it is corroboration, not an exact spectral or kernel certificate.
+check-results.json also records exact pinned source hashes and
+declaration names. These tests corroborate finite identities and signs;
+they do not replace the analytic continuum or all-T arguments or
+evaluate h_theta numerically. No Lean or kernel acceptance is claimed.
+
+Both shared checkouts advanced through other owners while this run was
+working. The requested main and Theory SHA bytes were successfully
+re-read by direct git show with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. No history fetch or checkout movement was requested.
+The results and source references above are to those pins, not to the
+subsequently observed HEADs.
+
+Only the dedicated persistent research directory and the explicitly
+requested worker-owned runner artifacts are written. Shared checkouts,
+prior research, source files and GitHub are read-only. No Lean builds,
+worktrees, commits, pushes, repository changes, or GitHub mutations are
+performed. There is no disposable build tree to retain or clean up.
