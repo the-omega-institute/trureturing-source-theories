@@ -1,0 +1,180 @@
+PHYSICAL TWO-COLOR PREFERRED-PERMUTATION FIXTURE
+
+Exact field: K=Q(sqrt(2)). In replay-result.json each [a,b] denotes
+ a+b sqrt(2), with a,b written as rational strings. All comparisons are exact.
+Run: python3 replay.py (standard library only, no external solver or Lean).
+K, raw_step, raw_word and brute_bob are copied verbatim from
+../next-q61-value-membership-finite-alphabet-20261203/replay.py.
+
+1. Construction and literal endpoint convention
+
+X=[0,1], alpha=sqrt(2)-1, beta=1/4, L=1/5, U=1/4,
+S=(L,U), J=1_S. Let m(t)=max(0,min(t,U)-L),
+ F_a(t)=beta(t-m(t)), F_b(t)=beta m(t).
+These continuous potentials take values in [0,1/4] and are beta-Lipschitz.
+J is zero at BOTH endpoints of S.
+
+The ordered cuts are
+ 0, 1/5, 1/4, 2-sqrt(2), 11/5-sqrt(2), 9/4-sqrt(2), 1.
+For each successive open cell C=(l,u), take its unique rotation shift
+k=alpha or alpha-1, and pi(i)=i xor J(t) xor J(t+k), t in C.
+The swap signs of the six cells are respectively 0,1,0,0,1,0.
+For EVERY ordered Alice pair i,j add a separate physical edge with
+closed guard [l,u], shift k, and
+ tau=1+F_j(t+k)-F_i(t) if j=pi(i), and tau=-2 otherwise.
+On a preferred edge the two differentiated potentials have the same
+slope: F_i'=beta iff i=J(t), and F_pi(i)'=beta iff i=J(t).
+Thus tau is constant on C. Continuity extends its defining equality to
+both closed guard endpoints, even if the literal J there changes pi.
+There are 24 edges; adjacent guards are NOT merged or made half-open.
+
+Its Bob matrix, with row input acting on the LEFT in min-plus, is
+ [tau+k/2,     tau-k/2-l]
+ [tau+k/2+u,   tau-k/2  ].
+All entries are finite. Alice and Bob graphs are complete with loops,
+so each has primitive adjacency matrix. The exact edge/matrix inventory
+is included below and in replay-result.json.
+
+For a Bob row (s+x/2,s-x/2), literal multiplication gives
+ p=clamp(x,l,u), y=p+k, g=tau-|x-p|/2,
+ row'=(s+g+y/2,s+g-y/2).
+In particular uncut reward is tau, not a matrix-entry proxy.
+At the carry x=2-sqrt(2), BOTH outputs 1 (left guard) and 0
+(right guard) exist. At x=1 the physical representative is retained.
+One must not identify F(1) with F(0). The replay checks all closed
+contacts and strict clipping pieces using the actual matrices.
+
+2. Exact physical value and strict clipping slack
+
+Fix ANY physical edge i->j and source x in X; write p,y,g as above.
+On a preferred edge
+ 1+F_j(y)-F_i(x)-g
+   =F_i(p)-F_i(x)+|x-p|/2 >= (1/2-beta)|x-p|.
+On a nonpreferred edge, 1+F_j(y)-F_i(p)-tau >=3-beta=11/4;
+its slack is at least 11/4+(1/2-beta)|x-p|.
+Consequently every edge obeys
+ g <= 1+F_j(y)-F_i(x),
+with positive slack whenever it clips strictly. All literal endpoints
+are included in this inequality. Telescoping gives total scalar gain
+<=n+1/4 from a zero row, and the free-Bob terminal minimum is scalar
+gain minus |x_n|/2. Hence V<=1 for either prescribed Alice start.
+
+Starting from actual zero x_0=0, choose a containing rotation cell at
+each step and follow its preferred permutation. No later phase is a
+cut: n alpha modulo 1 cannot equal any listed cut for n>=1, by comparing
+rational and sqrt(2) coefficients. All steps are uncut. Their scalar
+gain is exactly n+F_i_n(x_n)-F_i_0(0). The literal Bob minimum differs
+from n by a bounded amount. Thus V=1 and the preferred uncut mean is 1.
+
+3. No eventually periodic optimizer
+
+Any nonempty closed Alice word defines a continuous clipped-translation
+period map X->X and has a fixed phase. If all its steps at that fixed
+phase were uncut, its displacement would be n alpha -m, m integer,
+which cannot vanish. At least one step clips strictly. Summing the
+slack inequalities around this closed vertex/phase cycle gives period
+gain <n. Repeating it therefore has rate strictly below 1.
+
+This is also the rate from any initial Bob row: multiplication by a
+finite min-plus matrix is nonexpansive in sup norm, so changing the
+initial row to the fixed-phase row changes all later terminal minima
+by a uniformly bounded amount. A finite prefix is equally immaterial.
+There is no eventually periodic word attaining V=1. The finite replay
+checks all connected periodic words of lengths 1,2,3, without requiring
+their fixed phases to belong to the edges' uncut guards.
+
+4. Every generic uncut product fails rank one
+
+Here a generic product is the 2x2 MAX-plus Alice transfer product over
+a regular rotation itinerary. It is distinct from its native MIN-plus
+Bob matrices. At phase t this transfer has all four entries tau_ij.
+Transport labels along the preferred permutations. Gauge each edge by
+adding F_source(t)-F_target(Rt) to its reward. Preferred entries are 1.
+Every other entry is 1+r, with
+ r=-3+F_source(t)-F_target(Rt) in [-13/4,-11/4].
+All deviations therefore cost strictly. In any product of n letters,
+both transported diagonal entries after gauge are exactly n: the
+preferred paths attain n and every path with a deviation is lower.
+Both offdiagonal entries are finite and strictly less than n, since
+such a path requires an odd, nonzero number of deviations.
+Their diagonal sum is strictly greater than the offdiagonal sum.
+Thus the finite 2x2 product is not max-plus rank one; row/column gauges
+and permutations preserve this conclusion. This proof applies to every
+length and every generic itinerary, not just the tested products.
+
+5. Literal zero seed, one-deviation formula and interval accumulation
+
+Start Alice at a and the actual Bob row at (0,0). Set t_n={n alpha},
+P(t)=F_J(t)(t), Q(t)=F_(1-J(t))(t). Here the subscripts mean
+P(t)=F_a(t) when J=0 and F_b(t) when J=1; Q is the opposite.
+The reference terminal after n preferred steps is ref=J(t_n).
+It is important that the cumulative scores below are Alice's best
+UNCUT SCALAR gains by Alice terminal, not the two entries of a Bob row.
+Their associated Bob row is (score+t_n/2,score-t_n/2).
+
+For j=0,...,n-1 define the reduced cross reward
+ d_j=-3+P(t_j)-Q(t_(j+1)), D_n=max_(0<=j<n) d_j.
+Then for every n>=1 the exact terminal scalar scores are
+ A_n=n+P(t_n), B_n=n+Q(t_n)+D_n,
+where A is the transported reference terminal and B the other.
+Indeed a reference path has an even number of deviations; zero is best.
+An alternative path has an odd number; any path with >=3 deviations
+costs at most -33/4, whereas every one-deviation choice costs at least
+-13/4. Thus exactly one deviation is optimal, and all times are available.
+In particular A_n>B_n, since P-Q-D_n>=-1/4+11/4>0.
+The same estimates also show that any >=2 deviations are worse than
+any single deviation, whenever terminal parity allows that comparison.
+
+D_n is nondecreasing (NOT strictly increasing at every step). On each
+open phase cell d(t)=-3+P(t)-Q(Rt) is affine, so its exact supremum is
+the maximum of its one-sided endpoint limits. The table below computes
+ D*=-111/40<0.
+The value arises as t->1 from the left, where
+ P(t)=t/4-1/80 and Q(Rt)=1/80, hence d(t)=-3+t/4-1/40.
+Irrational rotation is dense and visits every open interval infinitely
+often, so the running maximum D_n converges to D*. No assertion that
+an endpoint limit is literally attained is needed.
+
+In the fixed physical Alice order a,b, on the entire chart
+1/4<t<2-sqrt(2) we have ref=a and
+ score_a-score_b=F_a(t)-F_b(t)-D_n=t/4-1/40-D_n.
+Choose any z in [1/3,1/2]. Density supplies arbitrarily late subsequences
+with t_n->z; along them the difference tends to z/4+11/4. Thus the
+accumulation set contains the nondegenerate closed interval
+ [17/6,23/8]. In particular the zero-seed score differences are infinite,
+although the exact physical value is 1, no periodic optimizer exists,
+and every generic uncut product has nonzero projective width.
+
+6. Scope of verification
+
+The universal claims above are proved analytically; finite testing does
+not replace irrationality or density. The executable checks exact affine
+pieces (closed endpoints and interior witnesses), both permutation signs,
+all generic itinerary charts through length 8, long native Bob row
+updates and transported products, short legal words against the ORIGINAL
+independent brute_bob optimization with free Bob endpoints, and all
+periodic words through length 3 at their exact fixed phases.
+The uncut legal-word enumeration includes endpoints and both carry
+representatives. The independent brute_bob comparison uses zero input
+as required by that original helper; a separate comparison uses each
+legal word's physical phase row. No floating-point comparisons occur.
+
+EXACT INVENTORY (a+b*sqrt(2))
+Cell 0: [(0)+(0)*sqrt(2), (1/5)+(0)*sqrt(2)], k=(-1)+(1)*sqrt(2), swap=0
+  tau rows (a,b): [['(59/80)+(1/4)*sqrt(2)', '(-2)+(0)*sqrt(2)'], ['(-2)+(0)*sqrt(2)', '(81/80)+(0)*sqrt(2)']]
+  one-sided d endpoint limits: (-241/80)+(0)*sqrt(2), (-237/80)+(0)*sqrt(2)
+Cell 1: [(1/5)+(0)*sqrt(2), (1/4)+(0)*sqrt(2)], k=(-1)+(1)*sqrt(2), swap=1
+  tau rows (a,b): [['(-2)+(0)*sqrt(2)', '(77/80)+(0)*sqrt(2)'], ['(63/80)+(1/4)*sqrt(2)', '(-2)+(0)*sqrt(2)']]
+  one-sided d endpoint limits: (-241/80)+(0)*sqrt(2), (-3)+(0)*sqrt(2)
+Cell 2: [(1/4)+(0)*sqrt(2), (2)+(-1)*sqrt(2)], k=(-1)+(1)*sqrt(2), swap=0
+  tau rows (a,b): [['(3/4)+(1/4)*sqrt(2)', '(-2)+(0)*sqrt(2)'], ['(-2)+(0)*sqrt(2)', '(1)+(0)*sqrt(2)']]
+  one-sided d endpoint limits: (-237/80)+(0)*sqrt(2), (-101/40)+(-1/4)*sqrt(2)
+Cell 3: [(2)+(-1)*sqrt(2), (11/5)+(-1)*sqrt(2)], k=(-2)+(1)*sqrt(2), swap=0
+  tau rows (a,b): [['(41/80)+(1/4)*sqrt(2)', '(-2)+(0)*sqrt(2)'], ['(-2)+(0)*sqrt(2)', '(79/80)+(0)*sqrt(2)']]
+  one-sided d endpoint limits: (-201/80)+(-1/4)*sqrt(2), (-197/80)+(-1/4)*sqrt(2)
+Cell 4: [(11/5)+(-1)*sqrt(2), (9/4)+(-1)*sqrt(2)], k=(-2)+(1)*sqrt(2), swap=1
+  tau rows (a,b): [['(-2)+(0)*sqrt(2)', '(37/80)+(1/4)*sqrt(2)'], ['(83/80)+(0)*sqrt(2)', '(-2)+(0)*sqrt(2)']]
+  one-sided d endpoint limits: (-201/80)+(-1/4)*sqrt(2), (-5/2)+(-1/4)*sqrt(2)
+Cell 5: [(9/4)+(-1)*sqrt(2), (1)+(0)*sqrt(2)], k=(-2)+(1)*sqrt(2), swap=0
+  tau rows (a,b): [['(1/2)+(1/4)*sqrt(2)', '(-2)+(0)*sqrt(2)'], ['(-2)+(0)*sqrt(2)', '(1)+(0)*sqrt(2)']]
+  one-sided d endpoint limits: (-197/80)+(-1/4)*sqrt(2), (-111/40)+(0)*sqrt(2)

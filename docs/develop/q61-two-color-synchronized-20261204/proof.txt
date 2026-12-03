@@ -1,0 +1,404 @@
+Exact synchronized width-one values with two Alice vertices
+
+Theorem. In the original offline game, let Bob be complete on two
+vertices with both endpoints free. Let Alice be primitive and have
+two vertices. Assume the payoff entries belong to K=Q(sqrt(2)), and
+a supplied closed invariant interval X for the physical Bob score
+difference has endpoints in K, contains zero and has width L>0. Suppose every nonconstant uncut
+branch is a translation on its literal closed guard with displacement
+in L(alpha+Z), for a supplied irrational alpha in K intersect (0,1).
+Constant branches and strict clipping actions give exact physical
+resets, with their original gains. There is a terminating algorithm
+computing the exact offline value in K and deciding whether an
+eventually periodic Alice word attains it. The same conclusions hold
+from any prescribed Alice vertex. Arbitrary structural zeros and
+K-valued rewards in the generic uncut transfer are allowed.
+
+1. Physical model and exact reductions
+
+The finite two-state min-plus recurrence is that of weighted strips
+§§5–6 and assignment-threshold continuation §63. Denote the physical
+Bob score difference by x, and its mean by m. In X, any Alice edge
+is available as a physical move and updates x by a continuous
+piecewise-affine map. Uncut steps translate on the prescribed closed
+guards with constant mean gain. Every remaining strict clipping
+side has fixed output phase and affine gain. Constant branches are
+resets, possibly with a piecewise-affine gain. Finitely many exact
+reset profiles and zero starts are seeds. A physical contact of a
+nonconstant branch retains its literal uncut choice.
+
+Set t=(x-min X)/L mod 1 and R(t)={t+alpha}. There is one physical
+representative off the origin. Retain both at the origin when
+evaluating exact guards. Refine the finite phase cuts by the carry,
+physical guards, validity, and reset-output and gain-formula
+boundaries. Each open cell has a 2x2 max-plus transfer M(t) on
+Alice vertices, with the maximum gain on uncut edges for each
+ordered vertex pair and -infinity for a missing pair. Every actual
+word contributing to M advances on R. At singleton cuts simulate
+the true guard, keeping the output x, not just its circle phase.
+
+Let U_n be the free-start supremum of virtual uncut mean gain over
+length n. Its finite exact computation partitions by the first n
+pullbacks of physical cuts and tests open cells and literal singleton
+phases. Maxima of the uncut gains are attained whenever paths exist,
+since each gain is constant on an eligible itinerary. There is a
+uniform bound on the absolute difference between the virtual mean
+gain and the physical zero-start free-endpoint payoff for the same
+Alice word. This follows from sup-norm nonexpansiveness of min-plus
+and the bounded terminal spread. A primitive connector of fixed
+length from a prescribed Alice vertex transfers limiting lower
+rates with bounded cost. Thus V is at least limsup U_n/n.
+
+Test empty Boolean products of realized open factors by the finite
+support automaton and MSO of the effective rotation word. If one
+exists, its recurrence excludes any infinite uncut path, because
+each orbit visits each cut at most once. Closed guards, compactness
+and finite branching imply bounded literal uncut lifespan, and the
+finite physical score graph gives the exact answer as in §5.
+After this branch every realized open product is nonempty. Any
+nonempty open letter lacking a finite perfect matching has all its
+support in one row or one column, hence is additive rank one.
+Use §5 immediately in that case. In the remaining cases each letter
+has a finite perfect matching. Choose a maximum-sum matching
+pi(t), breaking ties by a fixed order. Its edge reward is w(t,i)
+at Alice vertex i. Choose actual edges that realize these rewards.
+
+Effectively decide existence of a complete-support realized open
+factor by the finite Boolean product automaton on the rotation word.
+If it exists, find one by finite enumeration. Treat this case in
+section 2. Otherwise use section 3. These support tests use
+Muchnik–Pritykin–Semenov, Theorem 3.1.6, as in §§5–7. In particular
+only factors realized on nonempty open rotation itineraries are
+used. Their recurrence bounds are computed by finite backward
+rotation covers of their open realization sets.
+
+2. Complete support in some open factor
+
+Let rho(t)=(w(t,0)+w(t,1))/2. Its phase integral mu_0 is in K.
+Always V>=mu_0, since over every generic itinerary the two actual
+selected paths have total reward equal to twice the sum of rho.
+Their better path gives the lower bound, by the uniform rotation
+averages and the physical comparison.
+
+Assume for now that no realized open factor is rank one. A max-plus
+matrix with a finite matching acts on an input difference z by
+a clipped translation or reflection. The endpoints can be infinite
+for a sparse matrix. For a finite matrix with entries a,b,c,d in
+row order, the two column maximizers switch at c-a and d-b. On
+the intervening open interval their selected input indices are
+different, and they implement the maximum-sum permutation. For
+a sparse matrix a missing competitor leaves the corresponding
+threshold at infinity. This yields the same assertion, including
+the monomial maps, whose affine domain is the whole line. Ties of
+the two finite assignment sums make the map constant. The two
+selected entries add 2*rho to the row's total score on this
+nonflat interval.
+
+The product of two-track matrices with a finite matching still has
+a finite matching. Its difference map on finite rows is constant
+exactly when the product is additive rank one. Indeed its two
+columns must then differ by a constant on common support, as can
+be checked by taking the input difference to both infinities.
+The matching forces such proportional columns to have full support.
+Every nonconstant composition has an open interval where each
+individual map is used on its nonflat branch. This follows by
+refining the finitely many affine pieces and choosing a piece
+with nonzero derivative. There each step uses the selected
+permutation.
+
+A fixed complete-support factor controls the difference uniformly
+on its output, for every finite initial row. Because it recurs
+with bounded gaps, extend any realized open length-n itinerary
+backward by a uniformly bounded number of steps to include such
+a factor before the start. Choose its entire extended itinerary
+on a phase avoiding every cut. No extended product is rank one,
+so choose an input whose selected assignments are used all the
+way through the extended itinerary. The score difference at the
+actual itinerary start is uniformly bounded, because a full
+product bounds it and subsequent perfect-matching steps change
+its absolute bound by at most twice the one-step reward bound.
+The difference at the end is uniformly bounded for the same
+reason: a long segment contains a complete factor near its end,
+and a short segment has bounded length. These bounds are
+independent of both n and the open itinerary.
+
+Center the input row at the actual itinerary start. Its mean at
+the end is exactly the sum of rho. Max-plus maps along the
+itinerary are sup-norm nonexpansive on finite rows, so their
+maximum final reward from the all-zero row differs from this
+sum by a uniform constant. The sum of the two selected path
+rewards is twice the sum of rho, and their difference is bounded
+as well, by comparing the initial and final row differences.
+Thus each selected path has uniform time average mu_0. At most
+finitely many literal cuts are visited along any uncut trajectory.
+Split there and bound the finitely many exceptional gains
+separately. It follows that U_n/n tends to mu_0.
+
+To use this implication without deciding nonexistence of rank
+one, run three searches in parallel. The first enumerates realized
+open products and invokes §5 upon finding a rank-one product.
+The second tests the sufficient affine Bellman certificate at
+mu_0 described in section 4. The third searches actual literal
+reset cycles of rate r and finite horizons m with r>U_m/m.
+With such a witness, the exact strict algorithm of section 6
+is sound on its own. If no rank-one factor exists, the second
+or third branch will succeed by sections 4 and 6. A failed
+equality certificate alone never asserts strictness in a case
+where the no-rank-one implication has not yet been used.
+
+3. Sparse products with no complete support
+
+Transport the two labels along the selected permutations. In
+these transported labels the selected choices keep the label.
+An edge not among their two matrix positions is a deviation
+and changes that label. If opposite deviations are both
+available in a single finite regular itinerary, one path can
+use the first appropriate deviation and selected edges otherwise,
+and another can use the opposite deviation and selected edges
+otherwise. Together with the two selected paths, these give
+all four support entries for the product. This argument also
+covers opposite deviations at the same time. Therefore every
+actual regular uncut path has at most one deviation.
+
+The selected permutation lift T(t,i)=(R t,pi(t)(i)) is an
+aperiodic finite interval exchange on two sheets with field
+endpoints and translations. Use the effective component
+construction below. Each minimal component D has selected
+mean mu_D equal to its exact normalized length integral of w.
+There are at most two components. For a component its number
+of sheets over t is invariant under R almost everywhere and
+hence constant and positive. If there are two components
+each has one sheet over every regular chart. A deviation then
+changes component, and can occur at most once per regular
+path. If there is only one component, every regular path stays
+in it.
+
+Put mu=max_D mu_D. Each component's selected paths have
+uniform time average mu_D, by the rank-two IET uniform coding
+argument below. Any actual regular path has at most two such
+pieces and one bounded deviation. Literal cut steps contribute
+only a bounded total, hence U_n/n tends to mu. For the lower
+bound take a selected orbit of a maximizing component. Thus
+V>=mu. This conclusion needs no weighted semigroup test:
+with a finite matching, a rank-one product would necessarily
+have full support, which this branch excludes.
+
+4. Critical Bellman rigidity and certification
+
+Construct the selected lift T in both cases as a finite
+interval exchange on [0,2) with sheet coordinates i+t.
+It projects to irrational rotation and is aperiodic. Its rank
+over Q is at most two because all lengths are in K. Any
+restricted minimal component is aperiodic and cannot have
+rank one, since commensurable lengths leave only finitely
+many positions in the orbit of each point. Thus each is
+uniquely ergodic by Boshernitzan's rank-two theorem. To compute
+minimal components use his Theorems 2.16–2.17 as in
+assignment-threshold continuation Theorem 65.1. For any two
+formal cuts the projected equality n*alpha=d'-d mod 1 has at
+most one positive solution by irrational-coefficient comparison
+in K. Check the sheet by exact iteration and retain the complete
+connecting orbit segments. This gives the computable finite
+component chart partition. Add the projections of the component
+boundaries to the physical cuts. Compact two-sided interval
+coding records the base wrap and projects continuously to the
+circle via arbitrarily fine rotation pullbacks. All invariant
+coding measures have Lebesgue base marginal, hence put zero
+mass over projected boundary orbits. Away from them the coding
+reconstructs the regular exchange. The component coding is
+therefore uniquely ergodic, and continuous cylinder weights
+have uniform orbit averages. Every finite open itinerary
+extends to a regular two-sided code by choosing its initial
+point outside the countably many boundary preimages. This is exactly the uniformity
+construction of weighted strips §6.
+
+At equality V=mu, define h_i(x) as the supremum over all finite
+physical Alice paths from i, including the empty path, of
+virtual mean gain minus mu times duration. A uniform effective
+W bounds h on [0,W]. Indeed close the path with a fixed-length
+primitive connector and repeat it. The physical comparison and
+the lower one-step payoff bound show the desired uniform
+upper bound explicitly. For a path of length n and virtual
+mean gain G, its free-endpoint payoff is at least G-C.
+A fixed connector of length d has payoff at least -d*M,
+where M bounds absolute one-step payoffs. Any Bob response
+on repetitions restricts to a legal free-endpoint response
+on every block, so the periodic lower bound is
+V >= (G-C-d*M)/(n+d). At V=mu this implies
+G-n*mu <= C+d*(M+|mu|) uniformly. This gives the effective
+bound W for h.
+All fixed-path virtual mean functions are 1/2-Lipschitz in x
+by min-plus nonexpansiveness, so h is too. It obeys
+h_i(x)>=g_e(x)-mu+h_j(f_e(x)) for every physical edge e:i->j.
+
+In the complete-factor branch without rank one all selected
+component means equal mu_0 by the bounded path reward difference
+from section 2. Use mu=mu_0 there. In the sparse branch call a
+component critical if its mean is mu. On a critical component
+the Bellman slack of a selected edge has integral zero: its
+weight integrates to mu and invariant length makes the two
+h terms cancel. The slack is nonnegative and continuous on
+each open selection cell, hence zero there. Differentiating
+gives an invariant derivative of h along translations. The
+critical component is ergodic, so the derivative is constant
+almost everywhere. Absolute continuity shows h is affine on
+every one of its component charts. Both physical endpoints
+are treated as points of X, with no artificial circle gluing.
+
+When all components are critical, use finitely many independent
+affine values on charts, glued to continuous functions on X.
+Impose all physical-edge Bellman inequalities, splitting at
+the source and mapped-target formula boundaries and testing
+one-sided endpoints. Test the literal values separately as
+needed. This is an exact K-linear feasibility problem. It is
+necessary at equality when every component mean is the
+uncut mean, and sufficient for V<=mu by telescoping. In the
+complete-factor parallel race the proposed mu_0 is always
+a lower bound even if a rank-one factor exists, so this
+certificate is sound without a negative rank-one decision.
+
+5. The sparse case with a subcritical component
+
+Here there is one critical sheet and one subcritical sheet
+over each regular phase. Use unknown h_a in [0,W] at each
+exact seed a, and affine h in [0,W] on the critical charts.
+Continuity of actual h implies the finite endpoint consistency
+conditions on adjacent critical charts. It is also valid to
+omit them for sufficiency, using interval chart values only.
+Uncut selected motion remains in its component. A regular
+path can change component at most once. If a regular selected
+subcritical run has length n, its centered gain is at most
+C_0-epsilon*n, for a computable positive epsilon. Indeed
+choose epsilon less than its mean gap and search a finite
+block length on which every open itinerary has that upper
+block mean. Uniform coding guarantees termination, and a
+bounded remainder gives C_0. Any literal phase cuts are
+dealt with before using this estimate.
+
+Fix a finite cutoff H so C_0-epsilon*n plus the largest
+possible fixed initial or final step charges is strictly
+below -W for n>H. For seed-specific literal prefixes,
+include their exact centered accumulated weights in the
+bound. These prefixes are finite. One may first choose H
+for critical-to-seed exits independently of the seeds,
+refine the base cuts by the pullbacks needed for these
+bounded open macro paths, then choose the larger seed
+cutoffs after literal simulation. The possible seed visit
+time for each base cut is evaluated by coefficient comparison.
+Simulate through the transition out of the last such cut,
+recording all actual earlier first resets, and all best
+uncut weights at the end of the prefix over its surviving
+tracks. Every later generic tail from that seed is cut-free.
+
+Use the following finite Bellman inequalities, centered at mu.
+For each listed transition or finite path the source potential
+is at least centered gain plus target potential.
+
+(a) Seed-to-seed literal first resets in the exceptional prefix,
+    and later first resets through at most H subcritical steps
+    without entering the critical sheet.
+(b) Seed-to-critical entry paths from the end of a seed prefix,
+    including immediate entry or an initial subcritical run up
+    to its seed cutoff followed by the deviation to critical.
+    Use exact reachable endpoint phase and accumulated gain.
+(c) Critical-to-critical uncut steps and direct critical resets.
+(d) Critical-to-seed exits with a deviation to the subcritical
+    sheet, a selected subcritical run of at most H steps and
+    a final physical reset, with no intermediate reset.
+
+The bounds for each item with subcritical motion can be chosen
+by adding the appropriate uniform one-step charges and exact
+prefix gains to C_0. Paths on an extended subcritical run have strictly positive
+Bellman slack even for the least favorable endpoint values
+in [0,W].
+In items (c) and (d) refine the source into finitely many open
+itinerary cells for the finite horizon, also by the target
+and reset formula. Their centered gains and h inequalities
+are affine, so one-sided endpoint tests suffice. The seed
+tail is cut-free over the underlying partition. Future
+boundary values in the finite open tests represent limits
+only. Literal visits from seeds occur in the exact prefixes.
+
+Necessity uses actual h at equality and its rigid critical
+restriction. Sufficiency splits each path between physical
+resets into these macros and telescopes in the critical
+sheet. Long subcritical pieces are bounded by the omitted
+strict inequalities. A final uncut suffix contributes at
+most a constant in excess of mu: either it stays in the
+subcritical sheet, or it uses at most one component change,
+with bounded entry, critical drift by the potential and
+subcritical tail drift bounded above. Therefore all original
+finite physical words have centered gain bounded above, giving
+V=mu. No regular subcritical potential is needed.
+
+6. Exact strict value and periodic attainment
+
+If an equality test is necessary and fails, then V>mu. Close
+a sufficiently profitable long physical word with a primitive
+connector, yielding a repeating word with guaranteed rate
+strictly above mu by free-endpoint superadditivity. A repeated
+word cannot remain uncut forever. Each fixed Alice edge
+has a fixed uncut displacement. An all-uncut period of
+length p would translate the real x by L*(p*alpha+z) for
+an integer z. This is nonzero and would accumulate over
+successive periods, contradicting x in X. The
+normalized physical state at a reset is one of finitely
+many literal profiles. Its recurring pair with word position
+gives a literal reset cycle of rate r>mu. Since U_n/n tends
+to mu in the relevant branch, some finite horizon m certifies
+r>U_m/m. Enumerate witnesses of this form.
+
+For any such witness put b=U_m/m and choose G bounding actual
+one-step gains above. Every first-reset segment of length d
+has gain at most b*d+C where C=m(G-b) by splitting the uncut
+prefix into m-blocks and a remainder with the final reset.
+If there are q reset profiles, a simple reset cycle of rate
+at least r has length at most floor(q*C/(r-b)). Enumerate
+literal simple cycles under that bound. One has rate at
+least r by decomposition of the witness cycle. All other
+simple cycles have rate below r. Deleting cycles in arbitrary
+reset chains and bounding the final uncut suffix above b
+shows that the best enumerated rate is V. Repeating it
+attains the rate, with the usual connector for prescribed
+Alice start.
+
+At equality choose an exact K-valued feasible solution of
+the applicable finite linear system. In the all-critical
+case, a first-reset segment has zero slack exactly when every
+uncut edge and the final reset are tight. In the mixed
+critical case it must have tight entry, critical steps and
+exit macros, or a tight direct macro. Longer omitted
+subcritical pieces have strict slack and cannot contribute.
+A zero of a nonnegative affine slack on an open interval
+is interior only if that affine slack is identically zero.
+Thus its eligibility on generic cells is a finite Boolean
+predicate. Exact exceptional prefix tests handle literal
+pointwise opportunities and the finitely many ready exact
+entry phases after seed transfer. From a ready entry use
+a finite subset automaton tracking tight uncut critical
+paths and checking reachable specified tight reset exits
+(including bounded exit macros). Existence of an accepted
+prefix of the exact cut-free seed rotation word is an MSO
+question in its computable effectively uniformly recurrent
+coding. Exact finite enumeration recovers a witness after
+a positive decision. In the all-critical case this same
+procedure uses the ordinary tight transfer. The resulting
+finite graph represents actual tight first-reset returns.
+
+A cycle concatenates exact physical reset states. All macro
+potential changes telescope, so it gives an attaining
+eventually periodic word. Conversely an eventually periodic
+attaining word has a recurring literal reset cycle as above.
+Nonnegative slack and its zero total force every constituent
+reset return to be tight. This decides attainment at equality.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, Equation (6), Q6.1.
+Weighted Synchronized Quadratic Strips, §§5–7, 10–11, and
+Assignment Threshold and Coupled Rotation Continuation I,
+§§63,65, Theory pin e03d6ad7d36632226609f3743ddf1d687e979776.
+Muchnik–Pritykin–Semenov, arXiv:0903.5316v1, Theorem 3.1.6.
+Boshernitzan, Rank Two Interval Exchange Transformations,
+Ergodic Theory and Dynamical Systems 8 (1988), 379–394,
+Theorems 1.1, 2.16 and 2.17.
