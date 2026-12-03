@@ -1,0 +1,136 @@
+Q6.1. Transported-label loop erasure under assignment additivity
+
+Start from Theorem 15.1 in Theory PR #327 and retain its physical
+width-L, synchronized-field and literal reset hypotheses. Write
+d(M) for the maximum finite assignment. Drop complete support and
+instead assume that every realized open product P=M_1...M_n satisfies
+
+    d(P)=d(M_1)+...+d(M_n),
+
+with every letter having a finite perfect matching. This condition
+allows product and letter ties. Choose one maximizing permutation for
+every open letter with a fixed tie rule. By composing the chosen
+permutations, the resulting m preferred paths sum to d(P). Consequently
+each realizes its product entry: any improvement for one of the m
+disjoint endpoint positions would exceed d(P).
+
+Fix an open itinerary and transport its initial labels via these
+permutations. The same identity applies to every contiguous subword.
+If a path revisits a transported label after one or more deviations,
+replace the intervening middle by the preferred path on that label.
+The start and end tracks, literal regular input and output phases,
+and elapsed time are unchanged. Gain weakly increases by product-entry
+optimality. Each such replacement strictly decreases the number of
+deviations. Apply it until the consecutive different transported
+labels are distinct. The result has at most m-1 deviations, including
+when the given physical endpoint pair is prescribed.
+
+Use the preferred rank-two interval exchange with finitely many sheets.
+Each component D has its exact normalized length mean mu_D in K.
+Put mu=max_D mu_D. Uniform component averaging implies that for every
+epsilon>0 the gain of any preferred segment of length n is bounded
+above by (mu+epsilon)n+C(epsilon) with a constant uniform over
+component charts, and there is a regular selected component attaining
+rate mu. The bounded-deviation reduction gives the same asymptotic
+upper rate for all open paths, without recurrent complete support.
+Cut phases can occur at most once per cut along an uncut path.
+Split before and after each cut and bound their finite total contribution.
+Hence U_n/n -> mu for literal uncut paths. The virtual-to-physical
+min-plus comparison, with primitive Alice connectors, implies V>=mu.
+The strict physical branch V>mu retains the terminating literal
+reset-cycle algorithm of §12.
+
+A weak globally compatible gauge with all preferred entries at the
+same scalar reward and other entries bounded above by it proves
+assignment additivity by telescoping, allowing equality on deviation
+edges. This supplies a finite sufficient certificate without checking
+all products. The constant three-track obstruction in §15 loses
+uniqueness at power four. Its first failure of additivity is at
+power five, since d(M^n)=3n-8 for n>=4 and d(M)=1.
+
+Equality and actual eventual-periodic attainment
+
+Use as landmarks all regular critical chart states, all literal cut
+states (including both endpoint representatives), all physical reset
+outputs, and the chosen zero starts. The last three classes are a
+finite set of exact seeds. Leave finitely many physical moves from
+seed cut states explicit. The Bellman unknowns are affine h on
+critical open charts and individual h values at the seeds, in [0,W].
+Real h gives these values at equality. Overlapping chart and seed
+values agree. The affine bounds extend to one-sided limits, while
+each literal seed uses its discrete checked value.
+
+A first-hit macro has endpoints among the landmarks and no internal
+landmark. Except for at most the first and last edges its itinerary
+is open and subcritical. It cannot reset internally by definition.
+An internal loop erasure stays subcritical under the preferred lift.
+It can create a new seed hit only if the intermediate phase is the
+phase of one of the isolated seeds. These finitely many phases can
+instead all be added to the cut set and subdivided before applying
+the erasure. At a fixed regular phase all scores inside the remaining
+open macro are computed on the actual native tracks.
+
+For a uniform computable bound, choose rational epsilon>0 with
+mu_D <= mu-2*epsilon on all subcritical components. Enumerate lengths
+N until every legal N-step preferred run within every subcritical
+component has centered gain <= -epsilon*N. Finite chart arithmetic
+checks this inequality. Unique ergodicity of each rank-two component
+on its regular symbolic coding proves termination. Repeated N-blocks
+plus the uniformly bounded final short block bound every preferred
+run by -epsilon*length+C. After loop erasure a first-hit macro has at
+most m preferred interior runs and m-1 interior deviations, together
+with the bounded first and last gains, so its centered gain is at
+most -epsilon*length+C'. With B bounding absolute centered gains,
+C=(N-1)*(B+epsilon) bounds the preferred run remainder and
+C'=m*C+(m+1)*(B+epsilon) bounds the macro remainder. Once it drops below -W,
+the complete Bellman macro inequality follows from 0<=h<=W. This
+also excludes such a macro from a tight return, for the ORIGINAL path
+weight is no greater than the normalized path weight at the same
+length and endpoints. The same estimate on all-subcritical terminal
+suffixes gives a common upper bound, which is sufficient to telescope
+and prove V<=mu from the LP.
+
+After reading the finite literal prefix from each seed, the regular
+phase is fixed by the rotation up to the next reset. Only the finite
+set of first-hit macros below the cutoff need be checked for
+tightness. Each uses one finite phase itinerary, with an affine
+nonnegative slack on open charts. It is tight in an open cell iff
+the slack is identically zero there. The exact seed prefix supplies
+singleton opportunities. A finite automaton on the regular rotation
+coding guesses bounded-length physical macro blocks, with current
+Alice vertex, cut/phase-cell data, and compatible target track. It
+accepts iff the path reaches the designated actual reset at zero
+slack before any intervening reset. Thus existence of a truly tight
+first-reset word remains the same effective MSO question as §12.
+Every accepted block uses an original path, preserving its time and
+closed-guard updates. A positive answer yields the word by enumeration.
+The algorithm checks the original bounded words. Loop erasure is used
+to exclude long macros by a strict bound, so the proof does not require
+an inverse to a gain-improving shortcut.
+
+A physical tight reset-return graph has a cycle iff an eventually
+periodic word attains V. For sufficiency concatenate actual returns
+and telescope their gains. A primitive connector and comparison of
+initial Bob score vectors transfer its limiting rate to any prescribed
+Alice start. For necessity a fixed period cannot remain forever uncut
+because its total phase displacement is p*alpha+z with p>0. A repeated
+reset state and word position certify a literal physical cycle. At an
+attaining rate, that cycle's total slack vanishes, so all its actual
+first-reset returns are tight.
+
+The finite LP is necessary at equality by the physical supremum
+potential of §12. The uniform bound W follows from the primitive
+closing-word estimate. On the selected critical components the
+nonnegative slack integrates to zero. Hence it vanishes on each regular
+chart. The derivative of h is invariant under the preferred lift where
+the orbit is regular. Component ergodicity and absolute continuity make
+h affine on the finitely many charts. This is the origin of the affine
+unknowns. If there are no subcritical components, all macros between
+landmarks are one step and the finite cutoff may be taken as 1.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Q6.1.
+Weighted Synchronized Quadratic Strips, §§5–6,12,15,
+Theory revision 7dd7f2adce9470842777a83c7dcbb4621c651a9c.
+Independent audit and exact three-track fixtures accompany this proof.

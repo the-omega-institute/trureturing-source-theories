@@ -1,0 +1,4 @@
+## 16. 稀疏支撑与平局下的赋值可加性：精确值及实际最终周期达到
+
+本节在 Theory pin `7dd7f2adce9470842777a83c7dcbb4621c651a9c` 的 §§5–6、12、15 上继续，保留原始离线 Bob 最小化、自由 Bob 首尾、原始物理时长及字面闭守卫。新增假设是所有实现开乘积的赋值可加性；不再要求完整因子或赋值唯一。[证明源稿](../q61-sparse-assignment-additivity-20261204/proof.txt)与[稀疏物理算例](../q61-sparse-assignment-additivity-20261204/fixture.txt)对应本节。
+

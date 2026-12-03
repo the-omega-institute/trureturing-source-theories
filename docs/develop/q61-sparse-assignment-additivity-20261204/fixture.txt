@@ -1,0 +1,62 @@
+Physical separation of sparse assignment additivity from §15
+
+Take three Alice vertices 0,1,2, a complete two-state Bob graph,
+X=[0,1], L=1, alpha=sqrt(2)-1. The common open transfer is
+
+    M = [[1, 1, -inf],
+         [1, 1, -inf],
+         [-2, -inf, 0]].
+
+For each finite entry tau=M_ij use the two physical edges Q of
+§15 (15.11) for k=alpha with [0,1-alpha] and k=alpha-1 with
+[1-alpha,1]. Add a physical reset edge i->j with all four matrix
+entries -3 for each missing position. Such resets keep the graph
+complete and primitive, output x'=0, and have mean increment
+-3-x/2 on X. They never contribute to the open uncut transfer.
+All original matrices are finite and their guards and resets
+preserve the actual closed physical state interval.
+
+Every product on an open itinerary is M^n. Its upper left block
+has all four entries n and the third diagonal is zero. Its top
+two rows still have no entry into column 2. Every finite
+assignment fixes track 2, and the other two tracks can be
+permuted either way. Thus d(M^n)=2n=n*d(M) at every horizon, with
+a two-way tie. No product is full or has fewer than three
+nonempty output columns. The two critical preferred sheets have
+mean 1, and the subcritical preferred sheet has mean zero for
+the identity tie rule.
+
+The physical payoff is at most n because every single mean
+gain is at most one. A wholly uncut top-track rotation from
+zero gives free-endpoint payoff n-{n*alpha}/2. From vertex 2
+a fixed connector gives the same limiting lower rate. Hence
+the physical value is one at every prescribed Alice start.
+
+Given a fixed closed word, its continuous physical height map
+has a fixed point. If it uses no reset and never strictly clips
+there, the total shift is p*alpha+z for its positive period
+length p and an integer z, which is nonzero. Thus there is a
+strict loss at least once in the word, whether from a reset or
+strict clipping. The per-cycle centered mean is then negative.
+Min-plus nonexpansiveness transfers this strict rate to every
+actual initial Bob row, so no eventually periodic word attains
+the value.
+
+From Alice vertex 2 and the zero Bob row the actual uncut
+native terminal scores at n>=2 are (n-3,n-3,0). To reach
+top track it is optimal to take the edge 2->0 at step one and
+collect one per step thereafter. To reach track 2 one stays
+there throughout. Thus normalized rows are infinite, even
+with the original closed guards and from a prescribed start.
+This gives a physical separation from full support, persistent
+uniqueness, finite weighted rows and the two-output-column
+hypothesis.
+
+Exact reproduction
+
+Enumerate all composable words of lengths 1 through 4 using the 15
+physical edges above. For each word compare the two-state min-plus
+terminal minimum from a zero row with the minimum over all raw Bob
+walks with free endpoints. Iterate the max-plus matrix M up to power
+32 and compare both finite assignments and the native last row
+with the explicit formulas. All comparisons use exact Q(sqrt(2)).
