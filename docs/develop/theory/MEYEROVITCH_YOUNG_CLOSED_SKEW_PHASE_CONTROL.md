@@ -502,3 +502,175 @@ is a certified inclusive finite cutoff: no hit has $n>H$. Enumerate direct horiz
 This continuation develops the supplied research note `semialgebraic-return-finiteness.txt` (3 December 2026). The read-only independent review under `return-finiteness-audit/consensus-rnd/sshx/3089ac4071a400c256223b80/attempt-1` approved the cycle, limit-set, endpoint and cutoff arguments; its independent exact arithmetic replay compared 12,001 horizons and 1,746 inverse edges, including finite and unbounded physical strict-segment examples. That finite replay corroborates the proofs above. Existing authorship and licenses remain as attributed in §12. Meyerovitch–Young Question 6.1 still asks for finite-time exact computation and $\mathbb Q(\sqrt2)$ membership of the asymptotic offline value for arbitrary primitive input graphs, with whole Alice and Bob walks and free Bob endpoints. This section decides exact return times only on the already specified physical zero-start tight trajectory of Proposition 5.1; it does not resolve that general question. General Q6.1 and formalization of this continuation remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Exact counting rates of terminal critical affine returns
+
+Continue only on the unique physical zero-start trajectory of Lemma 8.1, with the literal representatives $(x_n,y_n)\in[0,1)^2$, $K=\mathbb Q(\sqrt2)$, $\delta=3-2\sqrt2$, and $\kappa=\delta^{-2}=17+12\sqrt2$. Fix a positive discrepancy $k$, an integer $a$, and a closed $K$-endpoint rectangle $R\subseteq[0,1]^2$. Define
+
+$$
+H_{k,a,R}(N)=\#\{1\le n\le N:(x_n,y_n)\in R,\ D_n=k,\ x_n-2y_n=a-k\theta\}.
+$$
+
+The zero horizon is absent because $k>0$. The terminal condition is tested with the actual representatives, including the literal exclusion of the coordinate endpoint $1$.
+
+**Theorem 15.1 (Finite or exact power-logarithmic terminal return rate).** Refine the finite reverse graph of Theorems 9.2 and 11.2 by the terminal cuts for the equality and rectangle above. Keep a distinct labelled edge for every legal digit pair $(q,r)$, including parallel edges, and keep every actual seed occurrence. Delete states that are unreachable from a seed or that cannot reach an accepting terminal state. If the resulting graph has no directed cycle, then $H_{k,a,R}(N)$ is eventually constant, and all hits occur below an effective finite bound supplied by the finite case of Theorem 14.3.
+
+Otherwise, for each remaining strongly connected component $C$ let $A_C$ be its adjacency matrix with edge multiplicities, let $\rho$ be the largest spectral radius among the components, and let $j$ be the largest number of components of radius $\rho$ occurring on one directed route from a seed to an accepting state in the condensation graph. Then $\rho\ge1$, $j\ge1$, and
+
+$$
+H_{k,a,R}(N)=
+\begin{cases}
+\Theta\!\left(N^{\log\rho/\log\kappa}(\log N)^{j-1}\right),&\rho>1,\\[2mm]
+\Theta\!\left((\log N)^j\right),&\rho=1.
+\end{cases}
+$$
+
+Both $\rho$ and $j$ are effectively computable by finite exact algebraic operations. The exponent in the first line is strictly less than one. The finite/unbounded alternative and the effective finite cutoff used in the first paragraph are exactly the classification of §14; this theorem supplies the rate in its unbounded case.
+
+*Proof.* Lemma 8.2 gives a bijection between actual horizons and paths in the reverse multigraph: a nonseed horizon has one predecessor and one digit pair, while each seed occurrence is retained separately. Thus graph paths are counted with their labelled edges and seed multiplicities; merging two paths at a state is allowed only for future-state computation and never for their multiplicity. The counter is nondecreasing, so deleting states with counter above $k$ loses no accepting path. The terminal equality and the closed rectangle are constant on the retained terminal cells, including singleton cells.
+
+Let $C(L)$ be the number of accepting paths of depth at most $L$. For a source horizon $n\ge1$, put $e=\lceil\delta(n-1)\rceil-\delta(n-1)$. Equation (8.2) gives, for every legal digit pair,
+
+$$
+ n'-1=\kappa(n-1)+6q+r-1-6e,
+ \qquad 0<6q+r-1-6e\le41.                         \tag{15.1}
+$$
+
+Hence $n'-1\ge\kappa(n-1)$ and $n'-1\le\kappa(n-1)+41$. Seeds $2,\ldots,6$ satisfy the same comparison from depth zero, and every child of seed $1$ has horizon between $7$ and $42$. Consequently one may take $A=6/\kappa$ and $B=6+41/(\kappa-1)$: iterating the upper bound gives $n\le1+5\kappa^\ell+41(\kappa^\ell-1)/(\kappa-1)$, while the lower bound for seed $1$ starts with $n-1\ge6$ after its first edge. These choices also cover depth zero. Thus a path of depth $\ell$ has
+
+$$
+ A\kappa^\ell\le n\le B\kappa^\ell.                 \tag{15.2}
+$$
+
+In particular, for all sufficiently large $N$,
+
+$$
+ C(\lfloor\log_\kappa(N/B)\rfloor)
+ \le H_{k,a,R}(N)
+ \le C(\lfloor\log_\kappa(N/A)\rfloor).             \tag{15.3}
+$$
+
+The no-cycle alternative is finite by Lemma 14.1; the empty trimmed graph has no hits. In the cyclic alternative, a directed integer-adjacency cycle gives spectral radius at least one, so $\rho\ge1$ and $j\ge1$.
+
+There are finitely many routes through the condensation DAG. Fix one route, its seed and target vertices, and one connecting edge between each successive pair of components; the remaining walk lengths lie inside the components. In an irreducible component of radius $r$, Perron--Frobenius applied to the primitive diagonal blocks of a period-th power gives $O(r^\ell)$ walks between fixed entry and exit vertices, and a positive constant times $r^\ell$ on every sufficiently large permitted residue class. This statement preserves periods and does not assume eventual positivity of the original block.
+
+Suppose first that $\rho>1$. Along a fixed route, lengths spent in components of radius less than $\rho$ have a convergent normalized geometric sum. If the route has $s$ components of radius $\rho$, the remaining internal lengths have $O((L+1)^{s-1})$ weak compositions, so the route contributes $O(\rho^L(L+1)^{s-1})$. A route with no critical component contributes $O(\rho^L)$ by the convergent product of normalized noncritical sums; an acyclic singleton permits only zero internal length. Summing over exact lengths up to $L$ preserves $O(\rho^L(L+1)^{j-1})$ because $\rho>1$. Summing the finitely many routes therefore gives that cumulative upper bound. For a route attaining $j$, fix permitted connector walks and permitted base lengths in the critical components. Choose a common multiple of their periods and add that multiple times nonnegative integers whose sum fills the available depth to within a fixed residue error. There are $\Theta((L+1)^{j-1})$ choices, each contributing $\Theta(\rho^L)$ paths. This gives the matching cumulative lower bound for all sufficiently large $L$, despite periodic gaps in individual exact depths.
+
+If $\rho=1$, every cyclic component is critical: any component containing a cycle has radius at least one. All other components are acyclic singletons. The fixed-entry--exit counts are bounded on their permitted residues, and allowing the $j$ critical lengths to have total at most $L$ gives $\Theta((L+1)^j)$ choices. The same composition argument gives the upper bound. Substitution of (15.2) proves the two displayed rates.
+
+The set $\{(x,y)\in R:x-2y=a-k\theta\}$ has Haar measure zero. Haar empirical distribution from Lemma 2.2, applied on the torus to arbitrarily small neighborhoods of the compact image of this line-square intersection (including seam points), gives $H_{k,a,R}(N)=o(N)$. If $\rho\ge\kappa$, the lower bound for $\rho>1$ would be at least a positive multiple of $N$, since $j\ge1$, a contradiction. Thus $\rho<\kappa$ and $\log\rho/\log\kappa<1$. Compute the strongly connected components and their integer adjacency characteristic polynomials; real algebraic root isolation and comparison compute their Perron radii exactly. Weight a component by one when its radius is $\rho$ and by zero otherwise. A longest weighted seed-to-target route in the condensation DAG computes $j$. These operations are finite and exact. The no-cycle alternative is precisely the finite alternative already proved in §14. $\square$
+
+The exact audited full-square fixtures make the rates concrete. For $R=[0,1]^2$, the pullback cuts are $0,\delta,2\delta,1$ at $k=1$ and $0,\delta,3\delta,1$ at $k=2$; in either case there are six cells.
+
+| discrepancy | intercepts $a$ | reachable/trimmed states | labelled edges | maximal $\rho$ | $j$ | rate |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| $k=1$ | $-1,0$ | $9/9$ | $78$ | $9$ | $1$ | $\Theta(N^\alpha)$ |
+| $k=2$ | $-1,0,1$ | $33/33$ | $432$ | $9$ | $2$ | $\Theta(N^\alpha\log N)$ |
+
+Here
+
+$$
+\alpha=\frac{\log 9}{\log(17+12\sqrt2)}
+      =\frac{\log 3}{\log(3+2\sqrt2)}
+      \approx0.6232387178649079.
+$$
+
+For $k=1$, each intercept has one radius-nine eight-state component, period one, with characteristic polynomial
+$\lambda^4(\lambda-9)(\lambda-3)^2(\lambda-1)$ and positive right eigenvector $(1,\ldots,1)$. In the audit state order $1,\ldots,8$, its exact adjacency matrix is
+
+$$
+\begin{pmatrix}
+2&1&0&0&2&1&2&1\\
+1&2&0&0&1&2&1&2\\
+0&0&2&1&2&1&2&1\\
+0&0&1&2&1&2&1&2\\
+2&1&0&0&2&1&2&1\\
+1&2&0&0&1&2&1&2\\
+0&0&2&1&2&1&2&1\\
+0&0&1&2&1&2&1&2
+\end{pmatrix}.
+$$
+
+Every row sums to nine and there are self-loops; the audit checks irreducibility. The remaining state is transient with six outgoing labelled edges. The full-square target $a=1$ at $k=1$ is empty. The exact accepting depth counts for $a=-1$ are
+
+$$
+1,12,108,972,8748,78732,708588,6377292,57395628,516560652,4649045868,41841412812,376572715308,3389154437772,30502389939948,
+$$
+
+and for $a=0$ they are
+
+$$
+2,12,108,972,8748,78732,708588,6377292,57395628,516560652,4649045868,41841412812,376572715308,3389154437772,30502389939948.
+$$
+
+From depth one onward both sequences equal $12\cdot9^{\ell-1}$. The maximizing route witnesses are seed horizon $3$ for $a=-1$ and seed horizon $5$ for $a=0$.
+
+For $k=2$, there are two radius-nine eight-state components, four singleton radius-one components with loops, and thirteen acyclic singleton components. Each radius-nine component has the same characteristic polynomial and period one as above, with all-ones positive right eigenvector and exact row sum nine. All three intercepts have $j=2$. Their exact accepting depth counts through depth fourteen are respectively
+
+$$
+\begin{aligned}
+a=-1:;&0,8,140,1836,21708,242028,2598156,27162540,278475084,2812385772,28066462092,277393070124,2719691832780,26485614309996,256446019124748,\\
+a=0:;&2,36,516,6372,72900,796068,8424324,87156324,886443588,8896322340,88331871492,869371577316,8493806800836,82469424652452,796451292876420,\\
+a=1:;&1,28,376,4536,51192,554040,5826168,59993784,607968504,6083936568,60265409400,591978507192,5774114968056,55983810342456,540005273751672.
+\end{aligned}
+$$
+
+The exact maximizing transitions replay as $3\xrightarrow{(2,4)}80$ for $a=-1$, $3\xrightarrow{(2,2)}78$ for $a=0$, and $3\xrightarrow{(4,2)}90$ for $a=1$. Independent exact replay through $N=100000$ checked all $100000$ literal discrepancies and all $99994$ nonseed inverse steps with no missing or duplicate horizons. It found $1188$ horizons with $D_n\le1$ and $8167$ with $D_n\le2$; the terminal counts $(a=-1,0)$ at $k=1$ were $(594,594)$, and $(a=-1,0,1)$ at $k=2$ were $(986,3490,2503)$.
+
+**Theorem 15.2 (Explicit complete-discrepancy-level formula).** For every fixed $k\ge1$, without restricting the integer intercept or a terminal rectangle, let
+
+$$
+H_k(N)=\#\{1\le n\le N:D_n=k\}.
+$$
+
+Then
+
+$$
+H_k(N)=\Theta_k\!\left(N^\alpha(\log N)^{k-1}\right),
+\qquad
+\alpha=\frac{\log 9}{\log(\delta^{-2})}
+       =\frac{\log 3}{\log(\delta^{-1})}.
+$$
+
+*Proof.* On a reverse edge from a source with $z=J-1$ and $h=\lceil\delta z\rceil$, equation (8.3) has zero increment exactly when $r$ is odd and $t-J$ is odd. Since $t=6z-h+q$, this is equivalent to $q\equiv z-h\pmod2$. There are at most three choices of $q$ of the required parity and three odd choices of $r$, hence at most nine zero-increment edges. For odd $r$, (8.2) gives $z^+\equiv z$ and $h^+\equiv h+q+1\pmod2$; under $q\equiv z-h$, their difference is odd. From an odd-parity state all nine pairs
+
+$$
+(q,r)\in\{1,3,5\}\times\{1,3,5\}
+$$
+are legal on the whole error interval $0\le e<1$. Indeed, $e_{\rm int}=1+\delta(e-q)$ lies strictly between zero and one, and
+
+$$
+e^+=1+\delta(1-r)+\delta^2(e-q).
+$$
+
+Its upper bound is strict because $e<1\le q$ and $r\ge1$; the lower bounds for the nine choices follow from
+
+$$
+1-5\delta>0,\qquad 1-4\delta-5\delta^2>0,
+$$
+
+since $0<\delta<1/5$. These nine edges have zero increment and keep odd parity. The pair $(q,r)=(2,2)$ has increment one; for even $r$, $z^+-h^+\equiv z-h-q\pmod2$, so it also keeps odd parity. Its first error satisfies $0<1+\delta(e-2)<1$, and its second is $1-\delta+\delta^2(e-2)\in(0,1)$, using
+
+$$
+1-\delta-2\delta^2>0.
+$$
+
+Seed horizon $1$ has $z=h=e=0$ and $D_1=1$. The initial pair $(2,1)$ is legal since $1-2\delta\in(0,1)$ and $1-2\delta^2\in(0,1)$. It has zero increment and reaches horizon $13$, where $z^+-h^+=12-3=9$ is odd. Therefore, at depth $\ell\ge k$, choose the first edge $(2,1)$, choose $k-1$ of the remaining $\ell-1$ positions for $(2,2)$, and choose any of the nine odd pairs elsewhere. This gives
+
+$$
+\binom{\ell-1}{k-1}9^{\ell-k}
+$$
+
+distinct horizons of discrepancy $k$ at depth $\ell$. Conversely, every positive increment is one or two, every seed discrepancy is at least one, and a path ending at discrepancy $k$ has at most $k-1$ positive-increment positions. Choosing their positions and their at most $36$ digit labels gives
+
+$$
+O_k\!\left(9^\ell(\ell+1)^{k-1}\right)
+$$
+
+paths at depth $\ell$. The depth-horizon comparison (15.2), followed by summation over depths, turns these matching bounds into the displayed formula. For a nonempty cyclic terminal graph, $H_{k,a,R}(N)\le H_k(N)$; Theorem 15.1 would contradict this comparison if $\rho>9$, regardless of the fixed logarithmic factors. Thus every individual terminal critical-face spectral radius is at most $9$. $\square$
+
+This continuation develops the supplied research note `critical-return-count-growth.txt` (3 December 2026), including its final complete-level argument; its SHA-256 is `9f445bbe3c3a6c640881c07786d4b8e525af58a2e2318ce6ad74595e8c783919`. The independent review at `critical-count-growth-audit/consensus-rnd/sshx/b282a4d89d67d4d0bea5dda3/attempt-1` approved both arguments; `exact-results.json`, `graph-k1.json`, `graph-k2.json` and `spectral-certificates.json` retain the exact finite replay and spectral certificates. These finite checks corroborate the proofs and are not substituted for them.
+
+This section uses §14's finite/unbounded return classification and the exact terminal graph of Theorem 9.2 only for the fixed arithmetic condition on the original four-rectangle zero-start orbit. It makes no claim about general Question 6.1, no claim for arbitrary input games or trajectories, and no external priority claim. Existing authorship and licenses remain as attributed in §12. General Q6.1 and formalization of this continuation remain outstanding.
+
+## 追加锚（本行以下为增补区）
