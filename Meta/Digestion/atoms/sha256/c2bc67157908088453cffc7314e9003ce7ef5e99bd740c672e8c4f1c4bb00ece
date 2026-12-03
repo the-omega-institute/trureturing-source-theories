@@ -1,0 +1,24 @@
+**Corollary 18.3 (All alphabet shapes and the two sampling classes).** A strictly positive rational law with $V<W$ exists on an $m\times n$ alphabet exactly when $\min(m,n)\ge2$ and $\max(m,n)\ge3$. Thus five is the minimum total alphabet size, even if zero cells are allowed in smaller shapes. For each positive law considered here, the symmetric maximum-error exponent for either the fixed unknown iid products or the larger one-permutation-invariant-marginal class of §16 is
+
+$$
+E(P)=\min_\nu\max\{D(\nu\|P),I_\nu\}=-\log V(P).
+$$
+
+Consequently the rational witness has $E(P)-[-\log W(P)]>5\times10^{-13}$; the analytic examples also have strict separation. The gap persists on an open set of positive normalized tables.
+
+Proof. A singleton alphabet makes every law a product and $V=W=1$. For binary-binary tables, determinant zero means a product; otherwise relabel a coordinate to make the determinant positive and apply Theorems 15.2–15.3, including every zero-cell support. This proves necessity.
+
+For a larger allowed shape embed the rational $2\times3$ witness, transposing if necessary, on a subrectangle with mass $c=1-10^{-40}$ and distribute the remaining rational mass uniformly over all other cells. Use the witness itself if there are no other cells. A base-supported product has affinity $c^z$ times its former affinity. The lower-tangent proof of Theorem 18.2 therefore gives $W_{\rm new}\ge c e^L$. For any new product, its restriction to the subrectangle is a subprobability product; if both restricted marginal masses are nonzero, normalize them. At the one of $z_0\pm\delta$ selected by this normalized row's side of $1/2$, its inner contribution is at most the old profiled affinity, hence at most $e^U$, since $c^z$ and both marginal-mass factors are at most one. If either mass is zero the inner contribution is zero and either tilt works. Hölder bounds the outside contribution by $(1-c)^z\le10^{-16}$, since both selected tilts exceed $2/5$. Thus $V_{\rm new}\le e^U+10^{-16}$. With $x=5\times10^{-13}$ the certificate gives
+
+$$
+e^L-e^U>e^{-1}(1-e^{-x})>x/6>10^{-14},
+$$
+
+using $e^{-1}>1/3$ and $1-e^{-x}>x/2$ for $0<x<1$. Also $e^L\le1$ by Hölder. The mass loss is at most $10^{-40}$, so $c e^L>e^U+10^{-16}$. This supplies a positive rational witness in every allowed shape.
+
+For the exponent, let $R_n=\inf_{T_n}\max\{1-\mathbb E_{P^{\otimes n}}T_n,\sup_{Q\in\mathcal Q_n}\mathbb E_QT_n\}$, with either original sampling class. Accept $P$ on types satisfying $D(\nu\|P)<I_\nu$. The type bound in Theorem 16.1 bounds each alternative type probability by a polynomial times $e^{-nI_\nu}$ in the larger class, while the $P$-type bound is a polynomial times $e^{-nD(\nu\|P)}$. Every error type therefore has exponent at least $\min_\nu\max\{D(\nu\|P),I_\nu\}$, up to the polynomial type count. Conversely each fixed iid product belongs to both classes and gives the ordinary Chernoff converse. Finally $I_\nu=\min_{Q=u v^{\mathsf T}}D(\nu\|Q)$; commute the two minima through the maximum with fixed $D(\nu\|P)$, then use the fixed-$Q$ Gibbs Chernoff identity, with its one-sided endpoints as in Theorem 5.1. This proves the formula and the common limit. It preserves the distinction between iid products and independent sequence laws with one invariant marginal; it does not identify their finite-sample risks.
+
+If $|\log P'_{ij}-\log P_{ij}|\le\eta$, every affinity, and hence $V,W$, changes by a factor between $e^{-\eta}$ and $e^\eta$. Their logarithmic gap changes by at most $2\eta$, proving open persistence. This also gives rational existence from Theorem 18.1, separately from the specified witness.
+
+The supplied inputs are `perturbation-proof.txt`, `rational-witness-proof.txt` and `rational-symmetric-gap.py` (2026-12-03). Codex assembled the analytic argument and embedded the complete certificate, replayed with Python-flint 0.6.0; its output is `Certified logarithmic gap > 5e-13`, partition size `7351`, and `RATIONAL_RECTANGULAR_SYMMETRIC_GAP_PASSED`. Earlier manuscript bytes, atoms, numbering, authorship, source metadata and licenses are retained. Independent review and final publication are caller-owned; these are source-level proofs without a Lean-verification claim.
+

@@ -1,0 +1,59 @@
+**Theorem 18.1 (Continuation of the split binary saddle).** There is a strictly positive $2\times3$ law $P$ and an interior tilt $z_e$ at which exactly two products maximize affinity, with equal heights and strictly opposed nonzero logarithmic tilt slopes. The tilt $z_e$ uniquely minimizes $F$, and $V(P)<W(P)$.
+
+Proof. Choose $J$ sufficiently large and take $P^0_{xy}=e^{Jxy}/(4\cosh J)$, $x,y\in\{-1,+1\}$. By Theorem 6.1 its saddle tilt $z_*$ lies strictly below the splitting threshold $z_c<1/2$: the positive root of $e^{-2Jz_c}=1-2z_c$ tends to $1/2$, whereas the uniform-branch minimizing tilt $\operatorname{atanh}(\log(\cosh J)/J)/J$ tends to zero. Near $z_*$ there are exactly two maximizing products, with equal row and column first masses $p(z)>1/2$ or $1-p(z)$. They are nondegenerate after optimizing the column marginal. To see nondegeneracy explicitly, specialize Theorem 15.1 to zero fields: its nonzero root $s>0$ satisfies $W(s)=s-\psi(s)=0$ and $W'(s)>0$, since $\psi'$ strictly decreases there and $\psi(s)/s=1$. Thus the composed best-response derivative is $\psi'(s)^2<1$. The row-profile derivative has the sign of the composed response minus the row variable, with positive smooth proportionality at its root; its second derivative is therefore strictly negative. The implicit-function theorem gives analytic maximizing branches. Reflection preserves their entire tilt profiles, so both have zero tilt slope at $z_*$ by Theorem 15.2.
+
+For $b>0$, small $\epsilon>0$ and real $h$, multiply the first two entries in row $+$ by $e^h$, those in row $-$ by $e^{-h}$, and adjoin the column $\epsilon(1,b)^{\mathsf T}$. Call the raw table $m$ and its mass $Z(h,\epsilon)$. Hölder optimization over the column marginal gives the row-profiled affinity $[G/Z]^z$, where
+
+$$
+\begin{aligned}
+G(p,z,h,\epsilon)&=\sum_{j=1}^2
+\left[e^{zh}(P^0_{+j})^z p^{1-z}
++e^{-zh}(P^0_{-j})^z(1-p)^{1-z}\right]^{1/z}
++\epsilon C_z(p;b),\\
+C_z(p;b)&=[p^{1-z}+b^z(1-p)^{1-z}]^{1/z}.
+\end{aligned}
+$$
+
+The linear expression in $\epsilon$ extends analytically through zero near the two interior maxima. Their disjoint small neighborhoods can be chosen with $G_{pp}<0$ at the base. The compact complement in $[0,1]$ has strictly smaller height. Uniform convergence on $[0,1]$ and uniform $C^2$ convergence on those neighborhoods preserve these properties for nearby parameters. Each neighborhood consequently contains exactly one continued local maximum, and all global maxima belong to this pair.
+
+Write their analytic heights as $G_+,G_-$, their difference as $D$, and their common base height as $H(z)$. At $h=\epsilon=0$, stationarity gives
+
+$$
+D_h=2(2p(z)-1)H(z)>0,\qquad
+D_\epsilon=C_z(p(z);b)-C_z(1-p(z);b).
+$$
+
+Indeed a normalized tilted joint law at a maximizing product has that product's marginals, by Lemma 16.2. Differentiating its raw affinity in $h$ gives $z$ times its row-sign mean; taking the $1/z$ power gives $\partial_h\log G_\pm=\pm(2p-1)$. Optimizer variations vanish by stationarity. The implicit-function theorem now gives an analytic global tie $h=h(z,\epsilon)$ with
+
+$$
+h(z,\epsilon)=-\epsilon r_b(z)+O(\epsilon^2),\qquad
+r_b(z)=\frac{C_z(p(z);b)-C_z(1-p(z);b)}{2(2p(z)-1)H(z)},
+$$
+
+also after one $z$ derivative. Some fixed $b>0$ satisfies $r_b'(z_*)\ne0$. For a proof, put $d=(1-z)/z$, $\beta=1-z$, and expand locally as $b\downarrow0$:
+
+$$
+C_z(p;b)=p^d+z^{-1}p^{d-\beta}(1-p)^\beta b^z+O(b^{2z}).
+$$
+
+The remainder has $z$ derivative $O(b^{2z}(1+|\log b|))$, including differentiation of the analytic branch $p(z)$. The coefficient $K(z)$ of $b^z$ in $r_b(z)$ is positive at $z_*$, because $p>1/2$ and $d-\beta>\beta$ when $z_*<1/2$. Hence
+
+$$
+r_b'(z_*)=r_0'(z_*)+b^{z_*}[K'(z_*)+K(z_*)\log b]
++O(b^{2z_*}(1+|\log b|)).
+$$
+
+If $r_0'(z_*)\ne0$ the constant term persists; otherwise the nonzero $b^{z_*}\log b$ term dominates. Either case proves the choice of $b$ analytically.
+
+At a tie let $\sigma_\pm$ be the partial $z$ derivatives of the two log affinities, holding $h,\epsilon$ fixed. Profiling preserves the fixed-product partial slope by stationarity of both marginal optimizations. Differentiating $z\log(G/Z)$ and the identity $D(z,h(z,\epsilon),\epsilon)=0$ gives
+
+$$
+\sigma_+-\sigma_- =\frac{zD_z}{G_+}
+=-\frac{zD_hh_z}{G_+}
+=\epsilon\frac{z_*D_h(z_*,0,0)}{H(z_*)}r_b'(z_*)+O(\epsilon^2)
+$$
+
+at $z=z_*+O(\epsilon)$. The mean slope on the tie is analytic and vanishes at $(z_*,0)$. Its $z$ derivative there is strictly positive. In fact the smooth binary log envelope touches from above the fixed-product log affinity through a base optimizer. The latter has second derivative equal to the variance of $\log(P^0/Q)$ under its positive tilt, strictly positive since $P^0$ is not a product. The envelope's second derivative is at least that variance. A further implicit-function theorem therefore gives $z_e=z_*+O(\epsilon)$ at which the mean slope is zero. The displayed nonzero first-order difference makes the two slopes strictly opposed for every sufficiently small positive $\epsilon$. The tied branches are exactly the global maximizers, and $m/Z$ is strictly positive.
+
+For fixed positive $Q$, $\log A_z(Q)$ is convex as a log sum of exponentials. Its tangent at $z_e$ on the positive-slope branch is strictly above the tied value to the right, and the negative-slope branch gives the same strict inequality to the left. Thus $z_e$ uniquely minimizes $F$. Finally $Q\mapsto\inf_z A_z(Q)$ is upper semicontinuous on the compact product simplex, hence attains $V$. Equality $V=W$ would force its optimizer to maximize at $z_e$ and to minimize its own tilt profile there. Neither of the two active products has zero slope, a contradiction. This proves strict separation.
+
