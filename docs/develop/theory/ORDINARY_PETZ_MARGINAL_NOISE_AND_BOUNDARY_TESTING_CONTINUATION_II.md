@@ -1678,3 +1678,45 @@ The explicit upper bound advances Theorem 155.1; it does not compute $q_*$ or de
 [endpoint-explicit-review]: ../petz-explicit-cap-bound-20261203/explicit-audit/review.txt
 
 ## 追加锚（本行以下为增补区）
+
+## 167. Exact benchmark and fidelity gaps at a fixed faithful reference
+
+Theorems 10.5 and 12.1 of the first volume give entropy-exact testing improvements and a critical Poisson regime. The following three-qubit partial trace gives explicit trace-norm and fidelity constants at one fixed faithful reference, with a quadratic relative-entropy scale. The exact reverse benchmark identity also follows from the normalized Kraus composition in the main library. [First volume, §§10 and 12](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md) · [Petz benchmark decoder](https://github.com/the-omega-institute/trureturing/blob/25695425c149b63c11803d3e036367b882d5db3c/D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean)
+
+**Theorem 167.1 (Exact sufficiency and benchmark transport defect).** Let $R,E,F$ be qubits. In $R\otimes E$ use the ordered orthonormal basis
+$$
+u=(\sqrt3\,|00\rangle+|11\rangle)/2,\quad
+v=(|00\rangle-\sqrt3\,|11\rangle)/2,\quad |01\rangle,\quad |10\rangle ,
+$$
+with projectors $L_j$. Put $C_1=\operatorname{diag}(9/10,1/10)$, $C_2=\operatorname{diag}(1/10,9/10)$ and $C_3=C_4=I/2$ on $F$. Set $\sigma=\sum_j L_j\otimes C_j/4$ and $\rho_t=\sum_j p_jL_j\otimes C_j$, where $p=(1/4+t,1/4-t,1/4,1/4)$ and $0<|t|<1/4$. Let $M=\operatorname{Tr}_F$ and use $R$ for the retained system of the ordinary Petz reduction both before and after $M$. Write $P_t=\operatorname{Tr}_{EF}\rho_t$ and $Q=\operatorname{Tr}_{EF}\sigma$, and set $A=Q^{-1/2}P_tQ^{-1/2}$. For the ordinary benchmarks $Y_t=\sqrt{\sigma}(A\otimes I)\sqrt{\sigma}$ and $Y'_t=\sqrt{M\sigma}(A\otimes I)\sqrt{M\sigma}$ one has
+$$
+D(\rho_t\Vert\sigma)=D(M\rho_t\Vert M\sigma),\qquad
+\|Y'_t-MY_t\|_1=\sqrt3\,|t|/10 .
+$$
+The common Umegaki loss is positive, with expansion $\Delta_t=(7/2)t^2+O(t^4)$. One fixed CPTP decoder recovers $\rho_t,\sigma,Y_t$ from $M\rho_t,M\sigma,Y'_t$, respectively, throughout the parameter interval.
+
+The partial traces give $P_t=\operatorname{diag}(1+t,1-t)/2$, $Q=I/2$ and $M\sigma=I/4$. The conditional flag densities are the same under both labels, so both joint relative entropies equal $\sum_jp_j\log(4p_j)$. The marginal relative entropy is $[(1+t)\log(1+t)+(1-t)\log(1-t)]/2$. For every $k\ge1$ the coefficient of $t^{2k}$ in the difference is $(4^{2k}/2-1)/[(2k)(2k-1)]$, giving positivity and the expansion throughout $|t|<1/4$. The sole off-diagonal pair of $A\otimes I_E$ is $(u,v)$ with entry $\sqrt3\,t/2$. In this basis $MY_t$ multiplies each entry of $Y'_t=(A\otimes I_E)/4$ by $\operatorname{Tr}(\sqrt{C_j}\sqrt{C_k})$. This multiplier is $3/5$ at $(u,v)$ and one on the diagonal. The defect is therefore an off-diagonal pair of amplitude $\sqrt3\,t/20$. The decoder $B\mapsto4\sqrt\sigma(B\otimes I_F)\sqrt\sigma$ is CP and trace preserving since $M\sigma=I/4$. Substitution proves each recovery identity.
+
+**Proposition 167.2 (Exact one-copy testing gap).** For the states of Theorem 167.1, the original and recomputed compressed contrasts have full trace norms
+$$
+e_t=\|\rho_t-Y_t\|_1=(\sqrt{313}+5)|t|/10,\qquad
+e'_t=\|M\rho_t-Y'_t\|_1=(\sqrt{13}+1)|t|/2 .
+$$
+The compressed equal-prior success probability exceeds the original one by $(e'_t-e_t)/4>0$. Any joint CPTP simulation from the original two labels to the compressed labels incurs worst full trace error at least $(e'_t-e_t)/2$.
+
+In the $(u,v)$ block the compressed contrast is $t\left(\begin{smallmatrix}a&-b\\-b&-a\end{smallmatrix}\right)$ with $a=7/8$, $b=\sqrt3/8$. The other two basis lines contribute $|t|/2$. In flag component $f$ the two-by-two original block has entries $a c_1 t,-a c_2 t,-b\sqrt{c_1c_2}\,t$, with $c_i=(C_i)_{ff}$. Its eigenvalues have opposite signs. The trace norm is $|t|\sqrt{a^2(c_1+c_2)^2+4b^2c_1c_2}$. Each flag has $c_1+c_2=1$, $c_1c_2=9/100$, and the two other lines again contribute $|t|/2$. These formulas give the stated norms. Helstrom's formula gives the success gap, and the norm triangle inequality after any CPTP map gives the simulation bound.
+
+**Corollary 167.3 (Critical-copy deficiency).** For a fixed $h>0$ set $t_N=h/\sqrt N$ for sufficiently large $N$. Let $\varepsilon_N$ denote the infimum worst full trace error over all collective CPTP maps from the $N$-copy original two-label experiment to the $N$-copy recomputed compressed one. Then $N\Delta_{t_N}\to7h^2/2$ and
+$$
+\liminf_{N\to\infty}\varepsilon_N
+\ge \tfrac14\big(e^{-169h^2/200}-e^{-7h^2/8}\big)^2>0.
+$$
+The reverse deficiency equals zero for every such $N$.
+
+Use root fidelity $f(B,C)=\|\sqrt B\sqrt C\|_1$. For analytic density paths with $B_0=C_0=S>0$ and $L=B'_0-C'_0$, one has $f(B_t,C_t)=1-t^2J_S(L)/8+o(t^2)$, where $J_S(L)=2\sum_{ij}|L_{ij}|^2/(s_i+s_j)$ in an eigenbasis of $S$. To see this, minimize $(\operatorname{Tr}BH+\operatorname{Tr}CH^{-1})/2$ over $H>0$. Its positive minimizer solves $HBH=C$. Completing the Hilbert–Schmidt square around this solution gives the minimum $\operatorname{Tr}(B^{1/2}CB^{1/2})^{1/2}=f(B,C)$. The derivative of the minimizing $H$ at zero has entries $K_{ij}=-L_{ij}/(s_i+s_j)$. Expanding the objective cancels the second derivative of $H$ and leaves the coefficient $(\operatorname{Tr}LK+\operatorname{Tr}SK^2)/2=-J_S(L)/8$.
+
+In both experiments the diagonal part of $J_S$ is $53/8$. In the two-by-two block the compressed off-diagonal part is $3/8$. For the original sum over flags it is $(3/8)\cdot4(9/100)=27/200$. Thus the total coefficients are $169/25$ and $7$, respectively. By multiplicativity the corresponding $N$-copy fidelities converge to $e^{-169h^2/200}$ and $e^{-7h^2/8}$. Changing one label costs at most the square root of its full trace error in root fidelity. This follows from Schatten Hölder and the Powers–Størmer inequality for the difference of positive square roots. Fidelity monotonicity for a proposed simulator and two applications of this continuity bound give $f_{\rm original}^{\,N}\le f_{\rm compressed}^{\,N}+2\sqrt{\varepsilon}$ when its worst error is $\varepsilon$. Taking the infimum and then the limit gives the inequality. Tensoring the decoder of Theorem 167.1 gives the exact reverse simulation.
+
+Theorem 167.1 implies that a uniform transport-defect bound by a function of the lost source–reference entropy that vanishes at zero fails even with $Q=I/2$ and a fixed faithful joint reference. The strict-excess bounded-output compression problem and $C(2)=6$ remain open. These conclusions have ordinary mathematical status.
+
+## 追加锚（本行以下为增补区）

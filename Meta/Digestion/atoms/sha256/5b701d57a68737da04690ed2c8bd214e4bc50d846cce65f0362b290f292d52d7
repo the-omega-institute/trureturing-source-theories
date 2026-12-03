@@ -1,0 +1,14 @@
+**Theorem 167.1 (Exact sufficiency and benchmark transport defect).** Let $R,E,F$ be qubits. In $R\otimes E$ use the ordered orthonormal basis
+$$
+u=(\sqrt3\,|00\rangle+|11\rangle)/2,\quad
+v=(|00\rangle-\sqrt3\,|11\rangle)/2,\quad |01\rangle,\quad |10\rangle ,
+$$
+with projectors $L_j$. Put $C_1=\operatorname{diag}(9/10,1/10)$, $C_2=\operatorname{diag}(1/10,9/10)$ and $C_3=C_4=I/2$ on $F$. Set $\sigma=\sum_j L_j\otimes C_j/4$ and $\rho_t=\sum_j p_jL_j\otimes C_j$, where $p=(1/4+t,1/4-t,1/4,1/4)$ and $0<|t|<1/4$. Let $M=\operatorname{Tr}_F$ and use $R$ for the retained system of the ordinary Petz reduction both before and after $M$. Write $P_t=\operatorname{Tr}_{EF}\rho_t$ and $Q=\operatorname{Tr}_{EF}\sigma$, and set $A=Q^{-1/2}P_tQ^{-1/2}$. For the ordinary benchmarks $Y_t=\sqrt{\sigma}(A\otimes I)\sqrt{\sigma}$ and $Y'_t=\sqrt{M\sigma}(A\otimes I)\sqrt{M\sigma}$ one has
+$$
+D(\rho_t\Vert\sigma)=D(M\rho_t\Vert M\sigma),\qquad
+\|Y'_t-MY_t\|_1=\sqrt3\,|t|/10 .
+$$
+The common Umegaki loss is positive, with expansion $\Delta_t=(7/2)t^2+O(t^4)$. One fixed CPTP decoder recovers $\rho_t,\sigma,Y_t$ from $M\rho_t,M\sigma,Y'_t$, respectively, throughout the parameter interval.
+
+The partial traces give $P_t=\operatorname{diag}(1+t,1-t)/2$, $Q=I/2$ and $M\sigma=I/4$. The conditional flag densities are the same under both labels, so both joint relative entropies equal $\sum_jp_j\log(4p_j)$. The marginal relative entropy is $[(1+t)\log(1+t)+(1-t)\log(1-t)]/2$. For every $k\ge1$ the coefficient of $t^{2k}$ in the difference is $(4^{2k}/2-1)/[(2k)(2k-1)]$, giving positivity and the expansion throughout $|t|<1/4$. The sole off-diagonal pair of $A\otimes I_E$ is $(u,v)$ with entry $\sqrt3\,t/2$. In this basis $MY_t$ multiplies each entry of $Y'_t=(A\otimes I_E)/4$ by $\operatorname{Tr}(\sqrt{C_j}\sqrt{C_k})$. This multiplier is $3/5$ at $(u,v)$ and one on the diagonal. The defect is therefore an off-diagonal pair of amplitude $\sqrt3\,t/20$. The decoder $B\mapsto4\sqrt\sigma(B\otimes I_F)\sqrt\sigma$ is CP and trace preserving since $M\sigma=I/4$. Substitution proves each recovery identity.
+

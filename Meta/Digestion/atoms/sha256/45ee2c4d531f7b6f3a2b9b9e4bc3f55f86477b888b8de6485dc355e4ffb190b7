@@ -1,0 +1,4 @@
+## 167. Exact benchmark and fidelity gaps at a fixed faithful reference
+
+Theorems 10.5 and 12.1 of the first volume give entropy-exact testing improvements and a critical Poisson regime. The following three-qubit partial trace gives explicit trace-norm and fidelity constants at one fixed faithful reference, with a quadratic relative-entropy scale. The exact reverse benchmark identity also follows from the normalized Kraus composition in the main library. [First volume, §§10 and 12](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md) · [Petz benchmark decoder](https://github.com/the-omega-institute/trureturing/blob/25695425c149b63c11803d3e036367b882d5db3c/D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean)
+
