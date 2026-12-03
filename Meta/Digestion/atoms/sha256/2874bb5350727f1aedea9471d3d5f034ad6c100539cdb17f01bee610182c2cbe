@@ -1,0 +1,29 @@
+## 56. Uniform absolute positivity for four independent moduli at unequal warm temperatures
+
+This section continues §55 at Theory pin `fbe8e3180398abad66dc8991b2a445a6445327d5`. The four edge moduli are independent throughout. The absolute positivity result extends (55.24), while the exact obstruction below shows that comparison with the paired RMS representative cannot justify that extension. See also the [independent four-modulus gap proof](../../wu-independent-four-modulus-gap-20261204/proof.txt).
+
+Retain precisely the physical normalization (55.1)–(55.2), at
+$$
+(r,R)=(3/2,2),\qquad e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),
+\qquad J_r=e\otimes I,\qquad J_R=Z\otimes e,
+$$
+$$
+\gamma_t=\frac9{4(1+t^3)},\qquad
+D=d_{3/2}\otimes d_2=\frac1{315}\operatorname{diag}(8,64,27,216),
+\qquad \alpha=\frac9{28\log2}.
+\tag{56.1}
+$$
+Explicitly, with ordinary traces and natural logarithms,
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\left[
+\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right],\\
+D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}(\rho\log\rho)-\operatorname{Tr}(\rho\log D),\\
+\Delta(\rho)&=E_{3/2}(\rho;J_r)+E_2(\rho;J_R)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+\tag{56.2}
+$$
+The convention at zero is $0\log0=0$. In particular, the cold jump is the signed CAR jump $Z\otimes e$.
+
