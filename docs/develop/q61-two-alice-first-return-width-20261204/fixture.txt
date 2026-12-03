@@ -1,0 +1,153 @@
+PHYSICAL WIDTH 5/4, TWO ALICE VERTICES, EXACT FIRST RETURNS
+
+Run python3 -B replay.py. Only the Python standard library is used.
+Every field element is exact in Q(sqrt(2)); JSON [a,b] means a+b sqrt(2).
+K, raw_step, raw_word and brute_bob are borrowed verbatim from
+../next-q61-value-membership-finite-alphabet-20261203/replay.py.
+This fixture tests proof.txt's physical two-height and first-return claims;
+it does not purport to verify the general decision algorithm in proof.txt.
+
+1. Native game and actual invariant width
+
+Let alpha=sqrt(2)-1, W=5/4, sigma=1/4 and X=[0,W]. Alice vertices
+are 0,1. For EVERY ordered pair i,j there are two physical edges:
+ + : [l,u]=[0,W-alpha], k=alpha;
+ - : [l,u]=[1-alpha,W], k=alpha-1.
+Their uncut scalar reward tau is 1 if i!=j and 0 if i=j. The native
+Bob matrix (left row, min-plus action) is
+ ((tau+k/2, tau-k/2-l), (tau+k/2+u, tau-k/2)).
+The guards specify where the edge is UNCUT, not where it is available:
+outside the guard it is a legal clipped edge. Guards are closed, so
+both edges are uncut on the entire overlap [1-alpha,W-alpha].
+At each vertex add one reset loop with both Bob rows
+ (-2+5/8, -2-5/8).
+There are ten edges; Alice adjacency and two-state Bob are primitive.
+All Bob entries are finite. The JSON contains the exact full inventory.
+
+Write an actual Bob row as (s+x/2,s-x/2). For a translation edge,
+ p=clamp(x,l,u), y=p+k, g=tau-|x-p|/2,
+and the new row is (s+g+y/2,s+g-y/2). For a reset,
+ y=W, g=-2-|x|/2.
+Thus '-2' is the reset's parameter, not a falsely constant scalar
+increment at every x. All ten maps preserve X. A reset sends the real
+zero row to (-2+5/8,-2-5/8), so any invariant interval containing zero
+also contains W and has width at least W. Hence W is a physical minimal
+width, not just a chosen enclosure of a width-one game.
+
+Two genuinely reachable heights occur at phase 3alpha-1 in (0,1/4):
+from zero use three cross edges with signs ++- or +++. Both are entirely
+uncut and have gain 3. Their endpoints are 3alpha-1 and 3alpha, differing
+by exactly one. Both are in X. A real non-reset edge word reaching W is
+four successive cross '+' edges (0+1,1+0,0+1,1+0). Its first three
+steps are uncut; its fourth clips strictly and reaches W. Its total
+scalar gain is 4-(4alpha-W)/2; its free-Bob payoff is 4-2alpha.
+The one-edge reset 0r0 also reaches W. Both are replayed natively.
+
+2. Exact first-return charts with physical path witnesses
+
+Let phase(x)=x mod 1 and R(t)=t+alpha mod 1, retaining literal physical
+representatives at 0,1,W. Take the OPEN section J=(1/4,1). Every phase
+in J has exactly one representative in X. Put
+ C=1-alpha=2-sqrt(2), D=W-alpha=9/4-sqrt(2).
+The open charts are exactly:
+ source interval       ell     physical sign paths      target
+ (1/4,C)                1     +                        t+alpha
+ (C,D)                  2     +- and -+                t+2alpha-1
+ (D,1)                  1     -                        t+alpha-1.
+In the middle chart '+' first reaches (1,W), whereas '-' first reaches
+(0,1/4); both lie outside the physical J section and have the same phase.
+Their second steps return to the SAME physical point of J. These are
+actual legal edge paths, common to every color sequence, not formal
+circle paths substituted for physical paths. Guard inequalities on each
+entire chart are checked at its exact limiting endpoints; intermediate
+and terminal membership are certified by the same affine bounds.
+All sign patterns are independently enumerated at an interior witness.
+
+The literal internal boundaries t=C and t=D BOTH have first-return time
+2, and BOTH sign paths +- and -+ remain valid. Their intermediate heights
+are respectively {0,1} and {1/4,5/4}, none in the open J. These boundary
+strata are checked separately. The excluded section endpoints 1/4 and
+physical 1 have first ENTRY time 1 (signs '+' and '-', respectively).
+There is no half-open reassignment of these physical tests. The next
+entry to J from any phase takes at most two rotation steps: the excluded
+phase arc [0,1/4] translates strictly inside J in one step.
+
+3. Exact induced Alice transfers and strict defect at every length
+
+The following matrices are MAX-plus transfers between Alice tracks,
+NOT the native MIN-plus Bob matrices. For a fixed chart duration ell,
+all-swap color paths have gain ell and endpoint j=i xor (ell mod 2).
+To reach the other endpoint use exactly one self edge, at any time, and
+swap at all remaining times; its gain is ell-1. Every self costs one,
+so this is optimal. The physical sign path can be held fixed across all
+these color choices. Consequently the exact first-return transfers are
+ T_1=((0,1),(1,0)), T_2=((2,1),(1,2)).
+The replay enumerates every color choice and both physical paths, stores
+actual maximizing edge-word witnesses, and checks their native Bob rows.
+
+For ANY concatenation of these charts with original elapsed horizon
+H=sum ell, the product has entries H at parity endpoint i xor (H mod 2)
+and H-1 at the opposite endpoint. Zero selves attain the first; one self
+attains the second; parity and the unit self cost prove upper bounds.
+After transport by the total preferred parity its matrix is
+ ((H,H-1),(H-1,H)).
+The diagonal sum minus offdiagonal sum is exactly 2>0 at EVERY length.
+All entries are finite, so every product has a perfect matching, is
+complete, and fails additive rank one. Multiple physical lifts in the
+middle chart do not alter this product. The replay additionally refines
+all realized open macro itineraries through depth eight by exact interval
+intersection, checks their products, and natively replays an original
+physical all-swap edge word for each. It uses H, never macro count, as
+the horizon and checks the free-Bob endpoint correction -x_H/2.
+
+This distinction is visible even in the exact integrals:
+ |J|=3/4; integral_J ell = integral_J rho = 1.
+Hence physical mu=integral rho/integral ell=1, whereas the normalized
+mean reward per macro is 4/3. Normalizing by macro count would be wrong.
+
+4. Physical value and impossibility of periodic attainment
+
+For every legal edge and x in X, scalar gain g<=1. From a zero row the
+free-Bob payoff is s_n-|x_n|/2, so every original n-step payoff is <=n.
+For either prescribed Alice start, always swap and choose '+' when
+x<1-alpha and '-' otherwise. Beginning at zero, this follows the standard
+rotation representative x_n={n alpha} in [0,1), all edges uncut, with
+s_n=n. Thus the actual free-Bob payoff is n-x_n/2, strictly greater than
+n-1/2. Therefore V=1, attained as a limiting rate by this uncut swapping
+strategy. Its finite payoffs are not asserted to equal n.
+
+Every nonempty periodic Alice edge word is a closed vertex word. Its
+physical period map is a continuous clipped translation X->X (or a
+constant if it contains a reset), so it has a fixed point x*. At this
+physical fixed point a reset incurs loss 1-g>=3. If there is no reset
+and all steps are uncut, total displacement is p alpha-q, p>0, q integer,
+which cannot be zero. Hence at least one step must clip STRICTLY. This
+incurs positive loss |x-p_guard|/2; self edges also incur unit loss.
+The sum of all losses 1-g over the fixed physical period is positive,
+so its scalar period gain is strictly less than its ORIGINAL duration.
+A mere boundary contact is not counted as strict clipping.
+
+At x* the repeated native Bob row gains the same scalar amount each
+period; its endpoint correction stays bounded. Finite min-plus matrix
+action is nonexpansive in row sup norm: replacing a prefix-produced row
+by (x*/2,-x*/2) changes every subsequent free-terminal minimum by at most
+the fixed initial sup-norm distance. Therefore every repeated word,
+including after any finite prefix, has this same rate strictly below 1.
+There is no eventually periodic optimizer from either Alice start.
+This proof covers all periods; finite enumeration alone would not.
+
+5. Replay scope and retained outputs
+
+The executable checks exact native affine pieces and closed ties; reachable
+two heights and actual words reaching W; all first-return charts and their
+literal boundary strata; every color choice on physical macro witnesses;
+all realized open macro itineraries through depth eight; all legal words
+through original horizon four from BOTH Alice starts against the borrowed
+independent brute_bob (both Bob endpoints free); every closed word among
+them at its exact physical period fixed point; and 1024 original uncut
+swapping steps with exact free-Bob payoffs. No floating-point comparisons,
+external dependencies, repository operations, Lean, or network writes.
+Universal conclusions use the arguments above, not extrapolation from
+finite tests. replay-result.json records actual assertion-checked results.
+Only fixture.txt, replay.py and replay-result.json are created here;
+no temporary artifacts or worktrees are needed.

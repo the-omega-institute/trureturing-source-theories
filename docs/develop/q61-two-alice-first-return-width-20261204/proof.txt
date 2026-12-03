@@ -1,0 +1,203 @@
+First-return induction below twice the common phase unit
+
+Retain the physical synchronized clipping setup, with two Alice vertices,
+complete two-state Bob, free Bob endpoints, primitive Alice, all data in
+K=Q(sqrt(2)), and an invariant closed K-endpoint interval X containing
+zero. All nonconstant uncut translations have shift in L(alpha+Z).
+Assume its actual width W satisfies 0<=W<2L. The exact value belongs
+to K and eventual periodic attainment is decidable from any prescribed
+Alice start.
+
+This extends the width-L argument in
+../q61-two-color-synchronized-20261204/proof.txt.
+The new feature is a genuine two-height sector. Rewards and durations
+of first-return transfers are the actual sums and lengths of the
+original physical words.
+
+1. An effective two-track induced transfer
+
+When W<L, the phase circle has a missing nonempty open arc, which every
+orbit hits in bounded time by irrational rotation and the effective
+finite covering criterion. Hence literal uncut lifespan is bounded
+and the finite reset-state case applies. Now assume L<=W<2L. Put
+sigma=W/L-1 and use the phase t=(x-min X)/L mod 1. Choose a nonempty
+open subinterval J of (sigma,1) with endpoints in K. Every phase in
+J has one physical representative, hence just two Alice tracks.
+Use a half-open convention for the formal induced map R_J, but
+keep the physical endpoint rules for the original edges.
+
+Irrational rotation gives a uniform integer N bounding the next
+visit to J from every phase. One obtains it by testing finite covers
+of the circle by backward translates of J. Off finitely many cuts
+the first-return time ell(t) is constant on intervals in J, lies
+in [1,N], and the induced translation is R_J(t)=R^ell(t)(t).
+Refine each branch by the original guards and cuts encountered at
+every step of its ell(t)-step itinerary. Each cell is an open
+interval over K. Its 2x2 max-plus transfer is the actual product of
+the original height-aware uncut matrices. Every
+intermediate height remains present and both endpoints are their
+two-track J fibers. Each finite entry has weight the best reward of
+an actual physical word of length ell(t). Retain a legal word
+witness whenever a finite maximum is used.
+
+The induced factor language is effectively uniformly recurrent.
+Indeed a finite open macro itinerary is a union of finitely many
+open raw rotation itineraries, each of length at most N times the
+macro length. Test their realization by exact interval arithmetic.
+Any nonempty realization interval recurs within a computable number
+of original rotation steps, by a backward rotation cover, and hence
+within a computable number of successive visits to J. Choosing a
+base point avoiding all cut orbits gives a computable induced word
+with just this language. This supplies the conditions for the same
+MSO support and prefix tests as in the width-one proof. The exact
+cut-free induced tails from physical seeds have the same factor
+language and computable recurrence regulator.
+
+Empty induced Boolean products and found additive rank-one
+induced products are handled as before. A nonempty induced letter
+lacking a perfect matching is a rank-one rectangular factor and
+can be checked immediately. An induced realized factor
+is itself a finite realized open factor of original transfers,
+with both actual source and target tracks restricted to their
+two-track J fibers. Rank one here is rank one on the full original
+active rectangle. An empty recurring induced factor likewise
+excludes every indefinitely uncut literal path. Thus assume each
+induced letter has a finite perfect matching and choose the
+preferred permutation. The support test for a full induced
+product remains a finite Boolean MSO decision.
+
+2. Rate calculations preserve elapsed physical time
+
+Use the same no-rank-one projective argument on the induced alphabet
+if a complete factor exists. Its recurrence bounds selected endpoint
+differences for every open induced itinerary. Both selected paths
+have reward within O(1) of the sum of the selected mean rho over
+the induced letters. For the all-zero max-plus row, the actual
+macro product's maximum differs from that sum by O(1) too. Without
+a full induced factor, the transported support argument still gives
+at most one deviation per regular sequence of complete blocks.
+
+The selected permutation lift over R_J is a two-sheet interval
+exchange. The base R_J is aperiodic and uniquely ergodic with
+normalized length on J. For example, an invariant probability can
+be lifted back to R by the bounded return-time tower average.
+The tower measure is rotation invariant and its normalized
+restriction to J is the given measure, proving uniqueness. With
+unit circle length the tower also gives integral_J ell(t) dt=1.
+There is at most one candidate positive elapsed time for a
+connection between projected cuts, computed by the exact rotation
+congruence. To check its lifted sheet, iterate the branch maps with
+their elapsed times until the candidate time is reached or passed.
+This inherits the effective finite minimal-component algorithm
+and rank-two unique ergodicity.
+
+For uniform component averages, use the compact two-sided coding
+that records the complete finite raw rotation itinerary within
+each induced letter. Concatenating letters recovers the wrap codes
+on the original rotation at bounded elapsed gaps, so the coding
+projects continuously to the original base phase. An invariant
+coding probability suspended by the bounded integer elapsed time
+projects to Lebesgue for R. Its induced marginal therefore charges
+no projected boundary orbit. Unique ergodicity and continuity of
+finite-cylinder rewards and durations now yield uniform averages.
+
+In the complete-factor case with no rank one, the exact physical
+uncut rate is
+  mu_0 = integral_J rho(t) dt / integral_J ell(t) dt.
+Both selected paths on each component have this ratio, using their
+bounded difference and the unique induced base marginal. The same
+mu_0 is a universal lower bound even if a rank-one factor exists.
+In the no-full-factor case take the largest component ratio
+  mu_D = integral_D w / integral_D ell.
+All ratios lie in K. At most one deviation only adds a bounded
+edge and separates two genuine component stretches. In either
+case, discarded initial and terminal partial blocks use at most
+N steps on each regular stretch. Every literal uncut path has
+at most finitely many projected cut hits, so literal exceptional
+steps and bounded initial and terminal fragments leave the limiting
+rate unchanged. This proves U_n/n tends to the stated mu for the
+original physical horizon, not a block-count normalization.
+
+3. Physical equality and periodic attainment
+
+At V=mu the physical Bellman potential is the supremum of all
+virtual centered finite-path gains, including the empty path.
+If C is the virtual-to-physical comparison bound, d a common Alice
+connector length and M an absolute payoff bound, repeating a closed
+word gives G-n*mu <= C+d*(M+|mu|). Thus h is bounded in [0,B] for
+B=C+d*(M+|mu|), independent of return lengths. The min-plus
+comparison makes h 1/2-Lipschitz in the physical phase x. It obeys
+each selected macro path inequality on J. Its centered
+weight is w(t,i)-mu*ell(t), whose integral is zero on a critical
+component by the ratio definition. Equality and invariant
+derivative force h to be affine on the finitely many critical
+J charts. This argument never asserts affine potentials on
+the two-height sector.
+
+Keep affine unknowns only on critical J charts and separate exact
+values at physical reset and zero seeds. Constrain all values to [0,B],
+using both chart endpoint limits for the affine values. In the complete-factor
+race use every J chart as critical for the prospective mu_0.
+From a reset seed, simulate all literal uncut possibilities through
+the transition out of its last special cut, recording first resets
+during the prefix. Continue at most N steps to the first visit to J
+on this now regular tail, recording every first reset during this
+short fragment and its actual surviving weights at entry. For
+the regular portion of a first-reset return, use complete induced
+blocks until the last visit to J, followed by an uncut partial
+block and a reset before the next J visit. This final fragment
+has length at most N and affine gain on its finite itinerary
+partition. Thus even the all-critical case only needs LP tests
+at the seed-to-J, J-to-J, and bounded J-to-reset transitions.
+Impose a J-to-J inequality for each finite macro transfer entry
+with its actual weight and elapsed time. The preferred matching
+only provides rigidity and does not restrict feasible actions.
+
+When the selected lift has a subcritical component, its centered
+block rewards w-mu*ell have strictly negative mean. Uniform
+averages give the effective block cutoff for each subcritical
+selected run, exactly as in the width-one proof. A regular
+sequence of complete blocks changes transported component at most
+once. Bound subcritical macros using that cutoff, with original
+prefix and final fragment gains included. Choose each cutoff so that
+the resulting centered gain beyond it is strictly below -B. Such
+omitted macros have positive slack for every permitted LP solution
+and never create a tight return. On critical-to-reset
+macros split by source, final fragment guard and mapped target
+charts. The inequalities remain affine because all steps before
+the last reset are translations and their uncut gains are constant
+on a cell. Literal cuts are processed before ready entry as above.
+Include the finite projections of all chosen auxiliary chart
+breaks before the last-cut computation. Seed-specific finite
+cutoffs can then be computed from the exact prefix weights.
+
+For sufficiency telescope every covered uncut and reset macro,
+using the strict subcritical remainder estimate for omitted long
+runs. A final partial block contributes a bounded constant. If
+the true V=mu, necessity comes from the physical potential, so
+this proves equality exactly. In the complete-factor case the
+same three-way dovetail remains sound: realized rank-one search,
+sufficient equality LP, and the actual finite strict witness.
+The strict duration cutoff uses U_m of the original physical
+paths and a witnessed literal reset cycle, so it is unchanged.
+
+At equality actual tight first-reset returns are decidable.
+Finite exact seed prefixes and bounded final fragments retain all
+literal successes. A ready entry to J has a cut-free induced
+word with computable uniform recurrence. Read the finite tight
+block transfers and possible tight exits as consecutive letters
+in a prefix automaton. The literal first-return and final-fragment
+duration is included in each weight and predicate. MSO gives
+actual tight return arcs. Tight cycles concatenate original
+exact physical reset states. Conversely real period displacement
+excludes an eventually permanent uncut tail, and a periodic
+attainer yields an actual tight reset cycle. Thus the original
+eventual-periodic attainment decision is preserved.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, Equation (6), Q6.1.
+Weighted Synchronized Quadratic Strips, §12, Theory revision
+2fd52d5b471f122499c48d5d708704fe20ece5b3.
+The interval-exchange and effective MSO ingredients are the same
+as in that result.
