@@ -1,0 +1,41 @@
+## 16. Detecting branches at exactly fixed volume
+
+Pointwise order is not necessary for Theorem 15.1. Exact fixed volume
+$\int_Mw_t^d\,dV_g=\operatorname{Vol}_g(M)$ implies
+$\int_Mz\,dV_g=0$. A nonzero tangent, and each nontrivial finite
+deformation relative to one, must then change sign. Reciprocal-density
+patch traces force sign changes even without the volume constraint.
+Neither condition alone forces the mixed moment (15.8) to vanish.
+
+Here is the precise volume adjustment. Let $h_0$ be the boundary tangent
+of an initial branch, $z_0=Eh_0$, and choose a nonnegative nonzero smooth
+bump $\chi_R$ supported in the open unmeasured region. Set
+$Z_R=E\chi_R$ and $J_R=\int_MZ_R\,dV_g>0$. Adding $s\chi_R$ to the
+boundary trace gives a smooth semilinear solution $w(t,s)$ near one.
+For $V(t,s)=\int_Mw(t,s)^d\,dV_g$ one has
+$\partial_sV(0,0)=dJ_R>0$. Thus an ordinary IFT gives an exact
+fixed-volume branch $s=s(t)$, with
+$$
+s'(0)=-\frac{\int_Mz_0\,dV_g}{J_R},\qquad
+z=z_0-\frac{\int_Mz_0\,dV_g}{J_R}Z_R. \tag{16.1}
+$$
+The necessary and sufficient condition for a nonzero mixed first
+variation for these probes is
+$$
+\int_Mz_0u_fu_\psi\,dV_g
+-\frac{\int_Mz_0\,dV_g}{J_R}\int_MZ_Ru_fu_\psi\,dV_g\ne0. \tag{16.2}
+$$
+This is a condition on a specified branch, not an automatic consequence
+of positivity of the probe solutions.
+
+For a useful boundary test, let $R_L$ be the zero-Dirichlet inverse of
+$L$, and $k_W=-\partial_{\nu_g}R_LW$. Green's identity gives
+$$
+\int_M(Eh)W\,dV_g=\int_\Sigma h k_W\,dS_g. \tag{16.3}
+$$
+For $W=1$ and $W=u_fu_\psi$, these kernels are strictly positive by
+the maximum principle and Hopf's lemma. Among arbitrary smooth tangent
+variations supported on a free unmeasured open patch, a zero-volume
+variation can change the mixed moment exactly when $k_W/k_1$ is not
+constant there. Positivity alone does not prove that independence.
+

@@ -1,0 +1,54 @@
+**Proposition 17.1 (An exact symmetric probe obstruction).** On the
+small ball choose a reflection $R$ and patches $N=R(D)$ with disjoint
+closures. Use $\chi_N=\chi_D\circ R$, an $R$-invariant nonnegative
+nonzero unmeasured volume bump, and the reciprocal-density boundary trace
+$$
+1+(e^{-at}-1)\chi_D+(e^{at}-1)\chi_N+s\chi_R.
+$$
+Local uniqueness of the semilinear branch gives
+$w(-t,s)=w(t,s)\circ R$. Its volume is even in $t$, so uniqueness of
+the volume adjustment gives $s(-t)=s(t)$ and
+$g_{-t}=R^*g_t$. Take $\psi=f\circ R$ on $N$, with fixed nonnegative
+nonzero $f$ on $D$. The tangent $z$ is odd and $u_fu_\psi$ is even;
+therefore $A=0$. More strongly, at every common admissible real
+frequency,
+$$
+m^F_{g_{-t}}(\mu)=m^F_{g_t}(\mu). \tag{17.1}
+$$
+Indeed pullback covariance changes the forward reading for $g_{-t}$
+into the reverse reading for $g_t$ with swapped probes. Symmetry of
+the actual flux form (15.2) equates the latter with the forward reading.
+This argument uses densities; scalar reciprocity with the fixed
+reference measure would be a different assertion. Smoothness, evenness
+and exact equality at $\lambda_0$ also give locally
+$$
+|m^F_{g_t}(\lambda_0+\delta)-m^F_g(\lambda_0+\delta)|
+\le C|\delta|t^2. \tag{17.2}
+$$
+The same conclusions hold without the volume adjustment. These probes
+cannot distinguish $t$ and $-t$ even using many common admissible
+frequencies. This is not equality of their full forward blocks.
+The reflection exchanges the patches and is not a patch-pointwise-fixed
+diffeomorphism in Q5(1).
+
+There is a second obstruction even without symmetry. On any background
+and patches satisfying §15, add a free unmeasured bump $s\chi$ to
+either measured-scale prescription, where $\chi\ge0$ is smooth and
+nonzero. Let $w(t,s)$ be the semilinear solution, $\rho=w^r$, and set
+$$
+H(t,s,\delta)=\int_M(\rho(t,s)-1)
+ U_{t,s}(\delta)f\,P_g(\lambda_0+\delta)\psi\,dV_g. \tag{17.3}
+$$
+The actual reading differs from the background by $-\delta H$.
+At $(t,s)=(0,0)$,
+$$
+\partial_sH(0,0,\delta)
+=r\int_M(E\chi)P_g(\mu)fP_g(\mu)\psi\,dV_g>0. \tag{17.4}
+$$
+For any fixed sufficiently small $\delta_*\ne0$, an ordinary IFT
+chooses $s=s(t)$ so that the one reading agrees exactly with the
+background at $\lambda_0+\delta_*$. The first-frequency full block
+still agrees because the measured traces are unchanged. These
+perturbations change the measured induced metrics for $t\ne0$.
+This one-bump argument imposes no volume condition.
+

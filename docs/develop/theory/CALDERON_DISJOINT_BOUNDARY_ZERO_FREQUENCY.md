@@ -405,3 +405,571 @@ The allocation formula uses Elfving's classical finite-design $c$-optimality geo
 The addition to the cited Calderón sources is the physical Gaussian experiment with its pathwise-budget adaptive risk bound and the exact location-dependent chain penalty, including the fixed-total-volume family. Literature priority for the combined claim remains open. An independent audit of the 2 December 2026 research proof checked the operator reduction, scalar Bayesian information bound, cost-weighted design duality and chain calculation. The exact replay independently solves rational chain systems, checks the closed forms and uses exhaustive rational basis enumeration for small full menus. [Exact replay](../calderon-gaussian-design-20261202/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 15. A second real frequency on a fixed conformal branch
+
+Let $(M,g)$ be a smooth compact connected Riemannian manifold of dimension
+$n\ge3$ with nonempty smooth connected boundary $\Sigma$. Set
+$$
+a=n-2,\qquad p=\frac{n+2}{a},\qquad r=\frac4a,\qquad
+d=\frac{2n}{a},\qquad \kappa=\frac{4\lambda_0}{a}.
+$$
+Use $\Delta_g=\operatorname{div}_g\nabla_g$ and the real spectral
+parameter in $(-\Delta_g-\mu)u=0$. Assume
+$$
+\lambda_1(-\Delta_g)>\max\{\lambda_0,-\kappa,0\}. \tag{15.1}
+$$
+Fix nonempty relatively open patches $D,N$ with disjoint closures and
+$\overline{D\cup N}\subsetneq\Sigma$. These stronger patch conditions
+allow independent smooth boundary constants and unmeasured bumps; the
+operator identities for an existing branch need only disjoint open
+patches. No regularity of patch edges is needed. Write $H_D,H_N$ for the
+closures of $C_c^\infty(D),C_c^\infty(N)$ in the ambient
+$H^{1/2}(\Sigma)$ norm. A cross block maps $H_D$ to $H_N^\vee$.
+The identities also hold for the original DKN inputs: global
+$H^{1/2}(\Sigma)$ traces whose distributional support is contained in
+$D$. Fix real nonnegative nonzero probes
+$f\in C_c^\infty(D)$ and $\psi\in C_c^\infty(N)$.
+
+For a metric $h$ and a nonresonant $\mu$, let $P_h(\mu)f$ be the solution
+with global Dirichlet trace $f$. Its actual outward flux density is
+defined by
+$$
+\langle F_h(\mu)f,\varphi\rangle
+=B_{h,\mu}(P_h(\mu)f,V),\qquad
+B_{h,\mu}(u,V)=\int_M
+\bigl(\langle\nabla_hu,\nabla_hV\rangle_h-\mu uV\bigr)\,dV_h,
+\quad V|_\Sigma=\varphi. \tag{15.2}
+$$
+The weak equation makes this independent of the lift. The mass term is
+essential at nonzero frequency; it is absent from the energy-only weak
+display following DKN (1.2). The scalar output of DKN (1.4)–(1.5) is
+$S_h(\mu)=F_h(\mu)/dS_h$. Define the two distinct readings by
+$$
+m_h^S(\mu)=\int_N(S_h(\mu)f)\psi\,dS_g,\qquad
+m_h^F(\mu)=\langle F_h(\mu)f,\psi\rangle. \tag{15.3}
+$$
+Scalar outputs are represented with the same reference density $dS_g$;
+the flux output incorporates each metric's own surface density.
+
+Consider a fixed smooth positive semilinear branch
+$$
+w_0=1,\qquad \Delta_gw_t=\lambda_0(w_t^p-w_t),\qquad
+c_t=w_t^{1/a},\qquad g_t=c_t^4g,\qquad \rho_t=w_t^r. \tag{15.4}
+$$
+Smooth dependence on $t$ in $C^{2,\alpha}(M)$, $0<\alpha<1$, suffices
+below. In the scalar convention prescribe
+$c_t|_D=e^{nt/a},\ c_t|_N=e^t$; in the flux-density convention prescribe
+$c_t|_D=e^{-t},\ c_t|_N=e^t$. Extra boundary data are fixed as part of
+the branch before varying the second frequency. The two conventions
+describe separate choices of branch and readout.
+
+Put $\delta=\mu-\lambda_0$ and $q_t(\delta)=-\delta(\rho_t-1)$.
+For $v=w_tu$, conformal conjugation gives the exact identity
+$$
+c_t^{n+2}(-\Delta_{g_t}-\mu)u
+=\left[-\Delta_g+\frac{\Delta_gw_t}{w_t}-\mu\rho_t\right]v
+=\bigl[-\Delta_g-\mu+q_t(\delta)\bigr]v
+=\bigl[-\Delta_g-\lambda_0-\delta\rho_t\bigr]v. \tag{15.5}
+$$
+Let $U_t(\delta)$ be the Dirichlet solution operator for the last
+operator. Write $F_{g,q}(\mu)$ for the potential flux map defined using
+$\int_M(\nabla u\cdot\nabla V+(q-\mu)uV)dV_g$, and
+$S_{g,q}(\mu)=F_{g,q}(\mu)/dS_g$. The full boundary identities are
+$$
+\begin{aligned}
+P_{g_t}(\mu)f&=w_t^{-1}U_t(\delta)(w_tf),\\
+S_{g_t}(\mu)f&=c_t^{-n}
+ \bigl[S_{g,q_t}(\mu)(w_tf)-f\,\partial_{\nu_g}w_t\bigr],\\
+F_{g_t}(\mu)f&=w_tF_{g,q_t}(\mu)(w_tf)
+ -w_tf\,\partial_{\nu_g}w_t\,dS_g.
+\end{aligned} \tag{15.6}
+$$
+Indeed $\nu_{g_t}=c_t^{-2}\nu_g$ and
+$dS_{g_t}=c_t^{2n-2}dS_g$. Alternatively these formulas follow from
+(15.2) by the product rule and Green's identity; smooth multiplication
+is bounded on the ambient trace spaces and their duals. Local boundary
+regularity identifies the output with the outward normal derivative
+on $N$. Since $f|_N=0$, the last terms vanish there. If
+$\alpha=c_t|_D$ and $\beta=c_t|_N$, the forward multipliers are
+$\alpha^a\beta^{-n}$ for the scalar output and $(\alpha\beta)^a$ for
+the flux density. The selected multiplier is one at every $\mu$ under
+the corresponding patch prescription. Thus either selected reading is
+exactly
+$$
+m(t,\delta)=\langle F_{g,q_t(\delta)}(\lambda_0+\delta)f,\psi\rangle.
+\tag{15.7}
+$$
+At $\delta=0$ the entire selected forward block is independent of $t$.
+For reciprocal density the reverse block agrees as well. Scalar reverse
+equality is not asserted.
+
+**Theorem 15.1 (Uniform mixed observation on a fixed branch).** Let
+$z=\partial_tw_t|_{t=0}$, $u_f=P_g(\lambda_0)f$ and
+$u_\psi=P_g(\lambda_0)\psi$, and put
+$$
+A=r\int_M z u_fu_\psi\,dV_g. \tag{15.8}
+$$
+On a sufficiently small rectangle of deformation and frequency
+parameters,
+$$
+m(t,\delta)-m(s,\delta)
+=-\delta(t-s)\bigl[A+\mathcal E(t,s,\delta)\bigr],\qquad
+|\mathcal E(t,s,\delta)|\le C(|t|+|s|+|\delta|). \tag{15.9}
+$$
+The bracket extends smoothly to $t=s$. If $A\ne0$, there are
+$\varepsilon_t,\varepsilon_\delta,c,C_1>0$, depending on the fixed
+branch, geometry and probes, such that
+$$
+\begin{gathered}
+c|\delta|\,|t-s|\le|m(t,\delta)-m(s,\delta)|
+ \le C_1|\delta|\,|t-s|,\\
+\operatorname{sign}(m(t,\delta)-m(s,\delta))
+=-\operatorname{sign}(\delta(t-s)A)
+\quad(t\ne s),
+\end{gathered} \tag{15.10}
+$$
+for $|s|,|t|<\varepsilon_t$ and
+$0<|\delta|<\varepsilon_\delta$. One may take $c=|A|/2$ after shrinking
+the rectangle. At each such fixed second frequency the same one
+reading identifies $t$, with inverse Lipschitz constant at most
+$1/(c|\delta|)$. The norm of the selected actual block difference is
+at least the lower bound in (15.10) divided by
+$\|f\|_{H_D}\|\psi\|_{H_N}$.
+
+*Proof.* Set $\lambda_1=\lambda_1(-\Delta_g)$ and
+$\eta=\min\{1,1-\lambda_0/\lambda_1\}>0$. On a small closed branch
+interval, $\rho_t$ is uniformly bounded. For zero-trace $v$,
+$$
+Q_{t,\delta}(v)=\int_M
+\bigl(|\nabla v|^2-\lambda_0v^2-\delta\rho_tv^2\bigr)dV_g
+\ge\left(\eta-\frac{|\delta|\sup_t\|\rho_t\|_\infty}{\lambda_1}\right)
+\int_M|\nabla v|^2dV_g. \tag{15.11}
+$$
+It is uniformly coercive for small $|\delta|$. For zero-trace $u$ the
+product identity also gives
+$B_{g_t,\mu}(u,u)=Q_{t,\delta}(w_tu)$. Multiplication by $w_t$ is a
+uniform $H_0^1$ isomorphism. Consequently one fixed interval about
+$\lambda_0$ lies below the first Dirichlet eigenvalues of $g$ and all
+these $g_t$. These statements concern the actual unshifted metric
+Laplacians, whose Dirichlet spectra are positive; no full isospectrality
+is claimed. Coercivity gives a uniform inverse for the transformed
+operator. Negative-part testing and the strong maximum principle give
+$U_t(\delta)f,U_t(\delta)\psi>0$ in the connected interior.
+
+The two real symmetric potential forms give Alessandrini's identity
+$$
+\begin{aligned}
+m(t,\delta)-m(s,\delta)
+&=\int_M(q_t-q_s)U_t(\delta)f\,U_s(\delta)\psi\,dV_g\\
+&=-\delta\int_M(\rho_t-\rho_s)
+                 U_t(\delta)f\,U_s(\delta)\psi\,dV_g.
+\end{aligned} \tag{15.12}
+$$
+One obtains it by testing the first form on its $f$ solution and the
+second form's $\psi$ solution, then subtracting and using their weak
+equations on zero-trace differences. This proves the identity on the
+fixed partial Sobolev spaces as well. It is a bilinear identity for a
+rectangular block, not an assertion of quadratic-form order for that
+block.
+
+At $\delta=0$ the transformed operator is independent of $t$. The
+Dirichlet inverse identity with fixed trace lifts gives
+$U_t(\delta)f=u_f+O(|\delta|)$ and
+$U_s(\delta)\psi=u_\psi+O(|\delta|)$ in $H^1$, uniformly for small
+$s,t$. Smoothness gives
+$$
+\frac{\rho_t-\rho_s}{t-s}
+=\int_0^1\partial_t\rho_{s+\theta(t-s)}\,d\theta
+=rz+O(|t|+|s|)\quad\hbox{in }C^0(M).
+$$
+Substitution in (15.12), with Cauchy–Schwarz for the solution products,
+proves (15.9). Continuity keeps the bracket within $|A|/2$ of $A$ on
+a smaller rectangle, proving (15.10). In particular
+$$
+\partial_\mu\partial_tm(0,0)=-A,\qquad
+|\partial_tm(t,\delta)+\delta A|
+ \le C|\delta|(|t|+|\delta|). \tag{15.13}
+$$
+Here $\partial_\mu$ means differentiation with respect to
+$\mu=\lambda_0+\delta$. There is also the exact identity
+$$
+\left.\partial_\mu
+ \bigl[m(t,\mu-\lambda_0)-m(0,\mu-\lambda_0)\bigr]
+ \right|_{\mu=\lambda_0}
+=-\int_M(\rho_t-1)u_fu_\psi\,dV_g. \tag{15.14}
+$$
+It follows by dividing (15.12), with $s=0$, by $\delta$ and taking the
+limit. This completes the proof.
+
+There is an ordered scalar branch for which $A>0$ for every fixed
+nonnegative nonzero probe pair. Choose disjointly supported smooth
+cutoffs $0\le\chi_D,\chi_N\le1$, equal to one near the measured
+closures, and prescribe
+$$
+w_t|_\Sigma=1+(e^{nt}-1)\chi_D+(e^{at}-1)\chi_N. \tag{15.15}
+$$
+The semilinear Dirichlet map has linearization
+$\Delta_g-\kappa=-L$, where $L=-\Delta_g+\kappa$. Its zero-trace form
+satisfies
+$$
+\int_M(|\nabla v|^2+\kappa v^2)dV_g
+\ge\min\{1,1+\kappa/\lambda_1\}\int_M|\nabla v|^2dV_g>0
+\quad(v\ne0).
+$$
+The Dirichlet IFT and Schauder regularity give the positive smooth
+branch near one. If $E$ denotes the Poisson extension for $L$, then
+$z=E(n\chi_D+a\chi_N)>0$ in the interior, so (15.8) is positive.
+Moreover $\partial_tw_t$ solves the linear equation with potential
+$\lambda_0(pw_t^{p-1}-1)$ and nonnegative nonzero boundary trace. Its
+zero-trace form remains coercive for small $t$; hence
+$\partial_tw_t>0$. Equation (15.12) gives the exact sign
+$-\operatorname{sign}(\delta(t-s))$ there.
+
+## 16. Detecting branches at exactly fixed volume
+
+Pointwise order is not necessary for Theorem 15.1. Exact fixed volume
+$\int_Mw_t^d\,dV_g=\operatorname{Vol}_g(M)$ implies
+$\int_Mz\,dV_g=0$. A nonzero tangent, and each nontrivial finite
+deformation relative to one, must then change sign. Reciprocal-density
+patch traces force sign changes even without the volume constraint.
+Neither condition alone forces the mixed moment (15.8) to vanish.
+
+Here is the precise volume adjustment. Let $h_0$ be the boundary tangent
+of an initial branch, $z_0=Eh_0$, and choose a nonnegative nonzero smooth
+bump $\chi_R$ supported in the open unmeasured region. Set
+$Z_R=E\chi_R$ and $J_R=\int_MZ_R\,dV_g>0$. Adding $s\chi_R$ to the
+boundary trace gives a smooth semilinear solution $w(t,s)$ near one.
+For $V(t,s)=\int_Mw(t,s)^d\,dV_g$ one has
+$\partial_sV(0,0)=dJ_R>0$. Thus an ordinary IFT gives an exact
+fixed-volume branch $s=s(t)$, with
+$$
+s'(0)=-\frac{\int_Mz_0\,dV_g}{J_R},\qquad
+z=z_0-\frac{\int_Mz_0\,dV_g}{J_R}Z_R. \tag{16.1}
+$$
+The necessary and sufficient condition for a nonzero mixed first
+variation for these probes is
+$$
+\int_Mz_0u_fu_\psi\,dV_g
+-\frac{\int_Mz_0\,dV_g}{J_R}\int_MZ_Ru_fu_\psi\,dV_g\ne0. \tag{16.2}
+$$
+This is a condition on a specified branch, not an automatic consequence
+of positivity of the probe solutions.
+
+For a useful boundary test, let $R_L$ be the zero-Dirichlet inverse of
+$L$, and $k_W=-\partial_{\nu_g}R_LW$. Green's identity gives
+$$
+\int_M(Eh)W\,dV_g=\int_\Sigma h k_W\,dS_g. \tag{16.3}
+$$
+For $W=1$ and $W=u_fu_\psi$, these kernels are strictly positive by
+the maximum principle and Hopf's lemma. Among arbitrary smooth tangent
+variations supported on a free unmeasured open patch, a zero-volume
+variation can change the mixed moment exactly when $k_W/k_1$ is not
+constant there. Positivity alone does not prove that independence.
+
+**Theorem 16.1 (Fixed-volume detecting examples).** For every $n\ge3$
+and prescribed real $\lambda_0$, there is a fixed sufficiently small
+Euclidean ball, fixed separated patches $D,N$, and fixed nonnegative
+nonzero smooth probes for which both of the following exist, separately:
+a scalar branch and a reciprocal-density branch satisfying (15.4),
+the respective patch prescription in §15, exact fixed volume, and
+$A>0$. Each branch has the exact first-frequency block equalities of
+§15 and the second-frequency separation (15.10).
+
+*Proof.* Choose the ball first so that (15.1) holds. In one boundary
+chart place three caps $D_\epsilon,N_\epsilon,H_\epsilon$ whose radii
+and mutual separations are comparable to $\epsilon$. They are scaled
+copies of three fixed separated caps. For example, take chart centers
+$-3\epsilon e_1,3\epsilon e_1,0$, patch radii $\epsilon/4$, and cutoff
+support radii $\epsilon/2$. Choose rescaled fixed smooth cutoffs
+$0\le\chi_D,\chi_N,\chi_H\le1$, supported in those larger still-disjoint
+caps and equal to one near their respective closures. Choose
+$f_\epsilon,\psi_\epsilon$ as rescalings of fixed nonnegative nonzero
+smooth profiles supported strictly inside the first two caps. Their
+amplitudes are fixed; the profiles do not degenerate as $\epsilon$
+shrinks. Choose a fixed nonnegative nonzero remote bump $\chi_R$
+supported outside this chart. All these choices leave open unmeasured
+boundary regions.
+
+Write $Z_j=E\chi_j$ and
+$W_\epsilon=P_g(\lambda_0)f_\epsilon\,
+P_g(\lambda_0)\psi_\epsilon$. Uniformly for small $\epsilon$,
+$$
+\begin{gathered}
+\|Z_j\|_\infty\le C,\qquad
+0<\int_MZ_j\,dV_g\le C\epsilon^{n-1}\quad(j=D,N,H),\\
+\int_MW_\epsilon\,dV_g\le C\epsilon^n,\\
+\int_MZ_DW_\epsilon\,dV_g\ge c_D\epsilon^n,\qquad
+\int_MZ_HW_\epsilon\,dV_g\ge c_H\epsilon^n,
+\quad c_D,c_H>0.
+\end{gathered} \tag{16.4}
+$$
+To verify the estimates, the positive Poisson kernels of the two fixed
+subcritical operators $L$ and $-\Delta_g-\lambda_0$ have upper bound
+$C\operatorname{dist}(x,\Sigma)/|x-y|^n$. In a rescaled boundary chart
+they have a corresponding positive lower bound when the distances are
+comparable to $\epsilon$. For these constant-potential operators on a
+fixed smooth ball, the local estimate follows by flattening and
+rescaling: the zero-order term becomes $\epsilon^2$ times its fixed
+value and the limiting kernel is the positive half-space Poisson
+kernel. Smooth boundary estimates and positivity control the part
+away from the diagonal. More explicitly, for $-\Delta_g+V$ on this
+Euclidean ball the Poisson kernel is the integral of
+$e^{-V\tau}[-\partial_{\nu_y}K_D(\tau,x,y)]$, where $K_D$ is the
+Dirichlet heat kernel. The short-time bound for this positive boundary
+kernel is
+$C\operatorname{dist}(x,\Sigma)\tau^{-(n+2)/2}
+\exp(-|x-y|^2/(C\tau))$; integrating gives the stated upper bound.
+The large-time bound is
+$C\operatorname{dist}(x,\Sigma)e^{-\lambda_1\tau}$, whose shifted
+integral converges since $\lambda_1+V>0$. It is absorbed by the same
+upper bound on the fixed ball. Thus the constants may depend on the
+fixed subcritical spectral gaps.
+
+The $Z_j$ sup bound follows by integrating the kernel. Formula (16.3)
+with $W=1$ gives the $O(\epsilon^{n-1})$ integral bound. A cap-supported
+probe extension is bounded by $C$ within distance $C\epsilon$ of the
+cap and by $C\epsilon^{n-1}R^{1-n}$ at distance
+$R\ge C\epsilon$ from its center. Consequently
+$$
+\|P_g(\lambda_0)f_\epsilon\|_2^2
+\le C\epsilon^n+C\epsilon^{2n-2}
+\int_\epsilon^{C_0}R^{1-n}\,dR
+\le C'\epsilon^n,\qquad n\ge3. \tag{16.5}
+$$
+The same bound for $\psi_\epsilon$ and Cauchy–Schwarz give the $W$
+upper bound. Choose an interior box of volume comparable to
+$\epsilon^n$, depth comparable to $\epsilon$, and distances
+$O(\epsilon)$ from all three caps. The local kernel lower bound and
+the fixed nonzero profiles bound each of $Z_D,Z_H$ and both probe
+extensions below by a positive constant on that box. This proves the
+two lower bounds. These are actual smooth probes, not point sources.
+
+For scalar equality prescribe
+$$
+w(t,s)|_\Sigma
+=1+(e^{nt}-1)\chi_D+(e^{at}-1)\chi_N+s\chi_R. \tag{16.6}
+$$
+The semilinear Dirichlet IFT gives $w(t,s)$ and the volume IFT gives
+$s(t)$. Before volume adjustment $z_0=nZ_D+aZ_N$, so
+$\int_Mz_0=O(\epsilon^{n-1})$. Since $Z_R$ is fixed and bounded, the
+corrected tangent satisfies
+$$
+\int_MzW_\epsilon\,dV_g
+\ge nc_D\epsilon^n-C\epsilon^{2n-1}>0 \tag{16.7}
+$$
+for small $\epsilon$. For reciprocal density instead prescribe
+$$
+w(t,s)|_\Sigma
+=1+(e^{-at}-1)\chi_D+(e^{at}-1)\chi_N
+ +Kt\chi_H+s\chi_R. \tag{16.8}
+$$
+Now $z_0=-aZ_D+aZ_N+KZ_H$ and
+$$
+\int_Mz_0W_\epsilon\,dV_g
+\ge(Kc_H-aC)\epsilon^n.
+$$
+Choose $K>0$ once to make this coefficient positive. Its volume
+correction changes the moment by at most
+$C(1+K)\epsilon^{2n-1}$. Then choose and fix $\epsilon>0$ small enough
+for both constructions. Equations (16.1) and (16.4) prove $A>0$.
+All frequency and deformation limits are taken after fixing this
+geometry, these probes, and $K$. The volume and first-frequency
+equalities hold exactly, rather than only to first order. This proves
+the theorem.
+
+For $t\ne0$ all these branches change the induced metric on both
+measured patches. A diffeomorphism fixing those patches pointwise
+preserves their induced metrics, as does any normalized conformal move
+with $c=1$ there, including DKN (2.21). The invariant is preserved by
+inverses and finite compositions. Thus each resulting metric is
+inequivalent to $g$ under those listed moves. In the scalar convention
+these remain smooth connected-boundary counterexamples to the literal
+single-frequency Q5(1), with exact volume imposed. The reciprocal-density
+statement is a distinct experiment and does not assert scalar
+first-frequency equality in both directions. No common boundary collar
+or prescribed measured boundary metric is imposed.
+
+## 17. Fixed-probe obstructions and the full-block boundary
+
+A nonzero mixed moment is a condition on the branch and probes. It
+cannot be replaced by a universal assertion for arbitrary reciprocal
+branches, nor can one reading identify unrestricted unmeasured boundary
+freedom.
+
+**Proposition 17.1 (An exact symmetric probe obstruction).** On the
+small ball choose a reflection $R$ and patches $N=R(D)$ with disjoint
+closures. Use $\chi_N=\chi_D\circ R$, an $R$-invariant nonnegative
+nonzero unmeasured volume bump, and the reciprocal-density boundary trace
+$$
+1+(e^{-at}-1)\chi_D+(e^{at}-1)\chi_N+s\chi_R.
+$$
+Local uniqueness of the semilinear branch gives
+$w(-t,s)=w(t,s)\circ R$. Its volume is even in $t$, so uniqueness of
+the volume adjustment gives $s(-t)=s(t)$ and
+$g_{-t}=R^*g_t$. Take $\psi=f\circ R$ on $N$, with fixed nonnegative
+nonzero $f$ on $D$. The tangent $z$ is odd and $u_fu_\psi$ is even;
+therefore $A=0$. More strongly, at every common admissible real
+frequency,
+$$
+m^F_{g_{-t}}(\mu)=m^F_{g_t}(\mu). \tag{17.1}
+$$
+Indeed pullback covariance changes the forward reading for $g_{-t}$
+into the reverse reading for $g_t$ with swapped probes. Symmetry of
+the actual flux form (15.2) equates the latter with the forward reading.
+This argument uses densities; scalar reciprocity with the fixed
+reference measure would be a different assertion. Smoothness, evenness
+and exact equality at $\lambda_0$ also give locally
+$$
+|m^F_{g_t}(\lambda_0+\delta)-m^F_g(\lambda_0+\delta)|
+\le C|\delta|t^2. \tag{17.2}
+$$
+The same conclusions hold without the volume adjustment. These probes
+cannot distinguish $t$ and $-t$ even using many common admissible
+frequencies. This is not equality of their full forward blocks.
+The reflection exchanges the patches and is not a patch-pointwise-fixed
+diffeomorphism in Q5(1).
+
+There is a second obstruction even without symmetry. On any background
+and patches satisfying §15, add a free unmeasured bump $s\chi$ to
+either measured-scale prescription, where $\chi\ge0$ is smooth and
+nonzero. Let $w(t,s)$ be the semilinear solution, $\rho=w^r$, and set
+$$
+H(t,s,\delta)=\int_M(\rho(t,s)-1)
+ U_{t,s}(\delta)f\,P_g(\lambda_0+\delta)\psi\,dV_g. \tag{17.3}
+$$
+The actual reading differs from the background by $-\delta H$.
+At $(t,s)=(0,0)$,
+$$
+\partial_sH(0,0,\delta)
+=r\int_M(E\chi)P_g(\mu)fP_g(\mu)\psi\,dV_g>0. \tag{17.4}
+$$
+For any fixed sufficiently small $\delta_*\ne0$, an ordinary IFT
+chooses $s=s(t)$ so that the one reading agrees exactly with the
+background at $\lambda_0+\delta_*$. The first-frequency full block
+still agrees because the measured traces are unchanged. These
+perturbations change the measured induced metrics for $t\ne0$.
+This one-bump argument imposes no volume condition.
+
+**Theorem 17.2 (Exact fixed-volume ambiguity for one second-frequency
+reading).** In the cap geometry of Theorem 16.1, with one sufficiently
+small fixed cap scale and the same fixed probes, each convention also
+admits a positive smooth branch with exact background volume, exact
+background first-frequency forward block, and exact background value
+of the chosen single reading at a prescribed sufficiently close
+$\mu\ne\lambda_0$. These branches change the measured induced metrics.
+For reciprocal density the first-frequency reverse block agrees too.
+
+*Proof.* Retain the two unmeasured bumps $\chi_H,\chi_R$ in that
+geometry. Define
+$$
+V_j=\int_MZ_j\,dV_g,\qquad
+M_j(\mu)=\int_MZ_jP_g(\mu)fP_g(\mu)\psi\,dV_g,
+\qquad j=H,R.
+$$
+The estimates (16.4) and boundedness of the fixed $Z_R$ give
+$$
+\frac{M_H(\lambda_0)}{V_H}\ge c\epsilon,\qquad
+\frac{M_R(\lambda_0)}{V_R}\le C\epsilon^n,\qquad
+V_H,V_R>0. \tag{17.5}
+$$
+Choose and fix $\epsilon$ small enough for strict inequality between
+these ratios, as well as for Theorem 16.1. Continuity preserves their
+inequality for $\mu$ in a neighborhood of $\lambda_0$.
+
+Let $w(t,s_H,s_R)$ have the scalar or reciprocal-density measured
+boundary trace, plus $s_H\chi_H+s_R\chi_R$, and no other varying
+parameters. The semilinear IFT applies at $(0,0,0)$. For fixed
+$\delta=\mu-\lambda_0\ne0$ consider the two constraints
+$$
+\mathcal V=\int_Mw^d\,dV_g-\operatorname{Vol}_g(M),\qquad
+\mathcal J=\frac{m_g^\bullet(\mu)-m_{w^rg}^\bullet(\mu)}{\delta},
+\tag{17.6}
+$$
+where $\bullet=S$ or $F$ denotes the selected actual readout of
+(15.3). Both constraints vanish at the origin. Formula (15.12)
+shows that $\mathcal J$ is the integral in (17.3), with both bump
+parameters allowed. At the origin the factor $\rho-1$ vanishes, so
+no derivative of a probe solution contributes. The Jacobian in the
+two bump directions is exactly
+$$
+D_{(s_H,s_R)}(\mathcal V,\mathcal J)
+=\begin{pmatrix}
+dV_H&dV_R\\ rM_H(\mu)&rM_R(\mu)
+\end{pmatrix}. \tag{17.7}
+$$
+Its determinant is $drV_HV_R(M_R(\mu)/V_R-M_H(\mu)/V_H)\ne0$.
+The finite-dimensional IFT therefore gives smooth $s_H(t),s_R(t)$,
+both zero at zero, satisfying both constraints exactly for small $t$.
+Shrinking the interval preserves positivity and spectral admissibility.
+Both bumps are supported off the measured closures, so first-frequency
+full-block equality and the measured-metric gauge obstruction persist.
+This proves the theorem without an unresolved rank assumption in this
+explicit geometry.
+
+The detecting branches of Theorem 16.1 and the canceling branches of
+Theorem 17.2 have different unmeasured boundary data. In the latter
+construction the chosen second frequency and probes can enter the
+branch definition. Thus there is no contradiction with detection on
+a branch fixed in advance: its detecting rectangle depends on its
+mixed moment and other branch bounds. Even when the fitted branch has
+$A\ne0$, that rectangle need not contain the frequency used to fit it.
+For arbitrary preassigned patches, simultaneous cancellation with fixed
+volume requires the rank-two condition in (17.7); (17.5) proves it for
+the chosen caps. Additional finitely many readings require the
+corresponding larger moment-rank condition, which is not proved here.
+
+The distinction from a full two-frequency inverse theorem is essential.
+All first-frequency equalities above hold on full partial Sobolev
+blocks. Theorem 15.1 proves full selected block inequality along a
+detecting branch at sufficiently close distinct frequencies, because
+one probe pair already distinguishes its points. In contrast, the
+second-frequency equality in Theorem 17.2 concerns only one fixed probe
+pair. It does not establish equality of the full second-frequency
+block. To show that every allowed nonzero tangent is detected by some
+probes on arbitrary disjoint patches would require, for example, an
+injectivity result of the form
+$$
+\int_M zP_g(\lambda_0)fP_g(\lambda_0)\psi\,dV_g=0
+\quad\hbox{for all }f\in C_c^\infty(D),\ \psi\in C_c^\infty(N)
+\quad\Longrightarrow\quad z=0,
+\qquad Lz=0,
+\tag{17.8}
+$$
+with the relevant boundary restrictions on $z$. No such product
+completeness theorem is established here. Unique continuation for
+each individual factor does not supply it. Nor does failure of this
+linearized test by itself imply nonlinear full-block equality.
+
+Literal DKN Q5(1) is the scalar, single-frequency question on a smooth
+connected boundary, with no prescribed measured induced metric. Its
+normalized conformal gauge requires $c=1$ on both patches and
+$\overline{D\cup N}\subsetneq\Sigma$; the closure is explicit in the
+original TeX. The scalar examples retain the fixed-frequency
+counterexample to that literal statement from §7. The present results
+neither assert general anisotropic two-frequency uniqueness nor give
+a full two-frequency counterexample. A single positive factor solving
+(15.4) at two distinct frequencies would indeed be one, by subtraction;
+equality of two measured blocks does not imply those two interior
+semilinear equations. The identities and mixed expansion can also be
+used at nonresonant parameters without (15.1) when a smooth branch is
+given, but the automatic positivity arguments then do not follow.
+No uniform estimate through a Dirichlet pole or a resonant semilinear
+linearization is asserted.
+
+The conformal conjugation and normalized gauge are from Daudé, Kamran
+and Nicoleau, [arXiv:1701.09056v2, (1.12)–(1.15), Definition 2.2 and
+Q5(1)](https://arxiv.org/pdf/1701.09056v2). The near-identity semilinear
+branch, scalar/flux patch multipliers and exact volume adjustment are
+those of §§6–8. The second-frequency comparison uses the classical
+Alessandrini Green identity and subcritical Dirichlet positivity. The
+results here add the fixed-probe uniform mixed observation, explicit
+fixed-volume detecting cap constructions, and exact single-reading
+obstructions. Literature priority for their combination is not
+determined. They are mathematical prose results, without a claimed
+Lean verification. The second-frequency block generally is not a
+scalar multiple of its background block, so §§12–14's specified
+positive-ray Gaussian experiment does not automatically apply to this
+new observation; no statistical conclusion is asserted here.
+
+## 追加锚（本行以下为增补区）

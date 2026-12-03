@@ -1,0 +1,122 @@
+**Theorem 15.1 (Uniform mixed observation on a fixed branch).** Let
+$z=\partial_tw_t|_{t=0}$, $u_f=P_g(\lambda_0)f$ and
+$u_\psi=P_g(\lambda_0)\psi$, and put
+$$
+A=r\int_M z u_fu_\psi\,dV_g. \tag{15.8}
+$$
+On a sufficiently small rectangle of deformation and frequency
+parameters,
+$$
+m(t,\delta)-m(s,\delta)
+=-\delta(t-s)\bigl[A+\mathcal E(t,s,\delta)\bigr],\qquad
+|\mathcal E(t,s,\delta)|\le C(|t|+|s|+|\delta|). \tag{15.9}
+$$
+The bracket extends smoothly to $t=s$. If $A\ne0$, there are
+$\varepsilon_t,\varepsilon_\delta,c,C_1>0$, depending on the fixed
+branch, geometry and probes, such that
+$$
+\begin{gathered}
+c|\delta|\,|t-s|\le|m(t,\delta)-m(s,\delta)|
+ \le C_1|\delta|\,|t-s|,\\
+\operatorname{sign}(m(t,\delta)-m(s,\delta))
+=-\operatorname{sign}(\delta(t-s)A)
+\quad(t\ne s),
+\end{gathered} \tag{15.10}
+$$
+for $|s|,|t|<\varepsilon_t$ and
+$0<|\delta|<\varepsilon_\delta$. One may take $c=|A|/2$ after shrinking
+the rectangle. At each such fixed second frequency the same one
+reading identifies $t$, with inverse Lipschitz constant at most
+$1/(c|\delta|)$. The norm of the selected actual block difference is
+at least the lower bound in (15.10) divided by
+$\|f\|_{H_D}\|\psi\|_{H_N}$.
+
+*Proof.* Set $\lambda_1=\lambda_1(-\Delta_g)$ and
+$\eta=\min\{1,1-\lambda_0/\lambda_1\}>0$. On a small closed branch
+interval, $\rho_t$ is uniformly bounded. For zero-trace $v$,
+$$
+Q_{t,\delta}(v)=\int_M
+\bigl(|\nabla v|^2-\lambda_0v^2-\delta\rho_tv^2\bigr)dV_g
+\ge\left(\eta-\frac{|\delta|\sup_t\|\rho_t\|_\infty}{\lambda_1}\right)
+\int_M|\nabla v|^2dV_g. \tag{15.11}
+$$
+It is uniformly coercive for small $|\delta|$. For zero-trace $u$ the
+product identity also gives
+$B_{g_t,\mu}(u,u)=Q_{t,\delta}(w_tu)$. Multiplication by $w_t$ is a
+uniform $H_0^1$ isomorphism. Consequently one fixed interval about
+$\lambda_0$ lies below the first Dirichlet eigenvalues of $g$ and all
+these $g_t$. These statements concern the actual unshifted metric
+Laplacians, whose Dirichlet spectra are positive; no full isospectrality
+is claimed. Coercivity gives a uniform inverse for the transformed
+operator. Negative-part testing and the strong maximum principle give
+$U_t(\delta)f,U_t(\delta)\psi>0$ in the connected interior.
+
+The two real symmetric potential forms give Alessandrini's identity
+$$
+\begin{aligned}
+m(t,\delta)-m(s,\delta)
+&=\int_M(q_t-q_s)U_t(\delta)f\,U_s(\delta)\psi\,dV_g\\
+&=-\delta\int_M(\rho_t-\rho_s)
+                 U_t(\delta)f\,U_s(\delta)\psi\,dV_g.
+\end{aligned} \tag{15.12}
+$$
+One obtains it by testing the first form on its $f$ solution and the
+second form's $\psi$ solution, then subtracting and using their weak
+equations on zero-trace differences. This proves the identity on the
+fixed partial Sobolev spaces as well. It is a bilinear identity for a
+rectangular block, not an assertion of quadratic-form order for that
+block.
+
+At $\delta=0$ the transformed operator is independent of $t$. The
+Dirichlet inverse identity with fixed trace lifts gives
+$U_t(\delta)f=u_f+O(|\delta|)$ and
+$U_s(\delta)\psi=u_\psi+O(|\delta|)$ in $H^1$, uniformly for small
+$s,t$. Smoothness gives
+$$
+\frac{\rho_t-\rho_s}{t-s}
+=\int_0^1\partial_t\rho_{s+\theta(t-s)}\,d\theta
+=rz+O(|t|+|s|)\quad\hbox{in }C^0(M).
+$$
+Substitution in (15.12), with Cauchy–Schwarz for the solution products,
+proves (15.9). Continuity keeps the bracket within $|A|/2$ of $A$ on
+a smaller rectangle, proving (15.10). In particular
+$$
+\partial_\mu\partial_tm(0,0)=-A,\qquad
+|\partial_tm(t,\delta)+\delta A|
+ \le C|\delta|(|t|+|\delta|). \tag{15.13}
+$$
+Here $\partial_\mu$ means differentiation with respect to
+$\mu=\lambda_0+\delta$. There is also the exact identity
+$$
+\left.\partial_\mu
+ \bigl[m(t,\mu-\lambda_0)-m(0,\mu-\lambda_0)\bigr]
+ \right|_{\mu=\lambda_0}
+=-\int_M(\rho_t-1)u_fu_\psi\,dV_g. \tag{15.14}
+$$
+It follows by dividing (15.12), with $s=0$, by $\delta$ and taking the
+limit. This completes the proof.
+
+There is an ordered scalar branch for which $A>0$ for every fixed
+nonnegative nonzero probe pair. Choose disjointly supported smooth
+cutoffs $0\le\chi_D,\chi_N\le1$, equal to one near the measured
+closures, and prescribe
+$$
+w_t|_\Sigma=1+(e^{nt}-1)\chi_D+(e^{at}-1)\chi_N. \tag{15.15}
+$$
+The semilinear Dirichlet map has linearization
+$\Delta_g-\kappa=-L$, where $L=-\Delta_g+\kappa$. Its zero-trace form
+satisfies
+$$
+\int_M(|\nabla v|^2+\kappa v^2)dV_g
+\ge\min\{1,1+\kappa/\lambda_1\}\int_M|\nabla v|^2dV_g>0
+\quad(v\ne0).
+$$
+The Dirichlet IFT and Schauder regularity give the positive smooth
+branch near one. If $E$ denotes the Poisson extension for $L$, then
+$z=E(n\chi_D+a\chi_N)>0$ in the interior, so (15.8) is positive.
+Moreover $\partial_tw_t$ solves the linear equation with potential
+$\lambda_0(pw_t^{p-1}-1)$ and nonnegative nonzero boundary trace. Its
+zero-trace form remains coercive for small $t$; hence
+$\partial_tw_t>0$. Equation (15.12) gives the exact sign
+$-\operatorname{sign}(\delta(t-s))$ there.
+
