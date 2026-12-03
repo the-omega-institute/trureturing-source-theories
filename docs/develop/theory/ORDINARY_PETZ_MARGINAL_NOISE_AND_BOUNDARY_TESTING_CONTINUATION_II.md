@@ -2385,7 +2385,7 @@ $$
 g_{\mathrm{low}}=r h_0/q+q h_2/r+2t\sqrt q\,h_1\ell(q,r)
 =O(r(1+|\log r|)).
 $$
-This is the low diagonal of $D\log_P(H)$. The reference first derivative has zero such diagonal. Weighted Cauchy–Schwarz and the bound $Q_D\ge K_A(D)/(2\alpha)$ of §179 imply that the squared mixed term is at most $O(r^2(1+|\log r|)^2)Q_\parallel Q_D$. Combining this with the transverse mixed estimate gives
+This is the low diagonal of $D\log_P(H)$. The reference first derivative has zero such diagonal. Weighted Cauchy–Schwarz and the bound $Q_D\ge K_A(D)/(2\alpha)$ of §179 imply that the squared mixed term is at most $O(r^2(1+|\log r|)^2)Q_\parallel Q_D$. For example $K_A(D)\ge\sum_i |D_{ii}|^2/a_i$ directly from its positive divided differences. With the transverse mixed estimate, the sum of both cross terms is bounded in absolute value by $o(1)(Q_\perp+Q_\parallel+Q_D)$ using $2\sqrt{xy}\le x+y$. This gives
 $$
 \Delta_T=(1+o(1))(Q_\perp+Q_\parallel+Q_D)
 $$
@@ -2419,6 +2419,12 @@ Z(K)=K(L\otimes I)\sqrt{S_0}+\sqrt{S_0}(L\otimes I)K .
 $$
 The remaining benchmark terms have full trace norm $O(c)(\sqrt{Q_\perp}+\sqrt{Q_\parallel})$, by the uniform root estimate and $\|K\|_{\rm HS}=O(c)$. Its zero-order value is $R_0$.
 
-The transverse source tangent minus $Z(K_\perp)$ has full trace norm at most $\sqrt{(4+o(1))Q_\perp}$ by §179. In a diagonal flag block the longitudinal norm of the source tangent and $Z(K_\parallel)$ is $O(tc|b_i|)$, since the factor $a_i^{-1/2}$ from $K_\parallel$ meets the factor $a_i^{1/2}$ from the product root in the same flag. As $\sum_i|b_i|=2|b|$, the longitudinal error is $O(\sqrt\delta)\sqrt{Q_\parallel}$. The low-block remainder has norm at most $\sqrt{2\alpha Q_D}$ by §179. Summing these estimates and applying Cauchy–Schwarz to the three quadratic sizes gives $e_T^2\le(4+o(1))\Delta_T$. The sharp transverse sequences from §179 belong to this class and attain four.
+The transverse source tangent minus $Z(K_\perp)$ has full trace norm at most $\sqrt{(4+o(1))Q_\perp}$ by §179. In a diagonal flag block the longitudinal norm of the source tangent and $Z(K_\parallel)$ is $O(tc|b_i|)$, since the factor $a_i^{-1/2}$ from $K_\parallel$ meets the factor $a_i^{1/2}$ from the product root in the same flag. As $\sum_i|b_i|=2|b|$, the longitudinal error is $O(\sqrt\delta)\sqrt{Q_\parallel}$. The low-block remainder has norm at most $\sqrt{2\alpha Q_D}$ by §179. In particular $\alpha=2t^2(1-t^2)\to0$. The triangle inequality gives
+$$
+e_T \le \bigl(\sqrt{4+o(1)}+O(c)\bigr)\sqrt{Q_\perp}
+      +O(c+\sqrt\delta)\sqrt{Q_\parallel}
+      +\sqrt{2\alpha}\sqrt{Q_D}.
+$$
+The sum of the squares of these three coefficients is $4+o(1)$, since only the transverse coefficient has a nonzero limit. Scalar Cauchy–Schwarz gives $e_T^2\le(4+o(1))(Q_\perp+Q_\parallel+Q_D)$ and hence $e_T^2\le(4+o(1))\Delta_T$. The sharp transverse sequences from §179 belong to this class and attain four.
 
 ## 追加锚（本行以下为增补区）
