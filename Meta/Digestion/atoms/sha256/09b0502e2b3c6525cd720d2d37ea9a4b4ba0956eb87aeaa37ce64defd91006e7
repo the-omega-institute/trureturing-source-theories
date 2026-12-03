@@ -1,0 +1,109 @@
+**Theorem 183.2 (Actual ordinary Petz transfer under physical environment tails).** Let $R=\mathbb C^2$ and let $\rho,\sigma$ be joint densities on $R\otimes E$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Write their actual retained marginals and ordinary return as
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma>0,\quad
+A=Q^{-1/2}PQ^{-1/2},\quad a=\|A\|_\infty,\quad
+Y=\sqrt\sigma(A\otimes I_E)\sqrt\sigma.
+$$
+Here $Q$ is arbitrary faithful on the retained support: there is no uniform spectral floor, $P$ may be singular, and the joint reference may be singular. In case the original $Q$ is singular, first restrict to its support; positivity and support containment place both joint densities there, with no change of quantities. Define the true loss and ordinary residual
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)>0,\qquad e=\|\rho-Y\|_1.
+$$
+For every environment projection $J$, let $\Pi=I_R\otimes J$, $w=\operatorname{Tr}\rho(I-\Pi)$ and $v=\operatorname{Tr}\sigma(I-\Pi)$. There exists an environment-local CPTP flag channel to $E_J=JE\oplus\mathbb C f$, of dimension at most $\operatorname{rank}J+1$, preserving both retained marginals exactly, whose recomputed ordinary quantities satisfy
+$$
+0\le\Delta_J\le\Delta,\qquad
+e_J\ge e-2\sqrt w-2\sqrt{2av}
+       \ge e-\sqrt{8(w+2av)}. \tag{183.8}
+$$
+In particular, fix $\eta>0$ and put
+$$
+\gamma=\sqrt{6+\eta}-\sqrt{6+\eta/2}>0,\qquad
+\Omega=\rho_E+2a\sigma_E.
+$$
+Let $\lambda_j$ be the decreasing eigenvalues of this unnormalized positive environment matrix, padded with zeros. Suppose $e^2/\Delta>6+\eta$. Either of the following sufficient conditions produces an actual compressed datum with
+$$
+0<\Delta_J\le\Delta,\qquad \frac{e_J^2}{\Delta_J}>6+\eta/2. \tag{183.9}
+$$
+(a) **Power tail.** If there are an integer $r\ge1$, $\beta>0$ and $B\ge0$ such that
+$$
+\lambda_{r+j}\le\frac{B\Delta}{j^{1+\beta}}\quad(j\ge1),
+$$
+then one can take
+$$
+k=\max\left\{1,\left\lceil\left(\frac{8B}{\beta\gamma^2}\right)^{1/\beta}\right\rceil\right\},\qquad
+\dim E_J\le r+k+1. \tag{183.10}
+$$
+(b) **Square-root tail.** If there are an integer $r\ge1$ and $B\ge0$ such that
+$$
+\sum_{j>r}\sqrt{\lambda_j}\le B\sqrt\Delta,
+$$
+then one can take
+$$
+k=\left\lceil\frac{8B^2}{\gamma^2}\right\rceil,\qquad
+\dim E_J\le r+k+1. \tag{183.11}
+$$
+Uniform $r,B,\beta$ in (a), or uniform $r,B$ in (b), give uniform dimension bounds on that specified class. Their validity is an assumption about the physical environment tails at the true loss scale, not a conclusion about all strict-excess inputs.
+
+*Proof.* On environment operators define
+$$
+\mathcal F_J(Z)=JZJ\oplus\operatorname{Tr}((I_E-J)Z)\,|f\rangle\langle f|,
+\qquad \Lambda_J=\operatorname{id}_R\otimes\mathcal F_J. \tag{183.12}
+$$
+The kept inclusion composed with $J$, together with $|f\rangle\langle u|$ for an orthonormal basis $u$ of $(I_E-J)E$, are Kraus operators whose adjoint products sum to $I_E$. Thus this is a genuine environment channel, including on entangled inputs. Its flag block on a joint input is the retained matrix obtained by tracing the discarded environment, not the scalar joint discarded mass times an arbitrarily chosen retained state. Consequently
+$$
+\operatorname{Tr}_{E_J}\Lambda_J(\rho)=P,\qquad
+\operatorname{Tr}_{E_J}\Lambda_J(\sigma)=Q. \tag{183.13}
+$$
+In finite dimension support containment gives $\rho\le c\sigma$ for some finite $c$; applying $\Lambda_J$ preserves this inequality, so the compressed inputs remain supported. Let $\rho_J=\Lambda_J(\rho)$, $\sigma_J=\Lambda_J(\sigma)$, and recompute
+$$
+Y_J=\sqrt{\sigma_J}(A\otimes I_{E_J})\sqrt{\sigma_J},\quad
+e_J=\|\rho_J-Y_J\|_1,\quad
+\Delta_J=D(\rho_J\Vert\sigma_J)-D(P\Vert Q).
+$$
+Equation (183.13) is why the same $A$ occurs. Data processing for $\Lambda_J$ gives $\Delta_J\le\Delta$; data processing for the compressed partial trace gives $\Delta_J\ge0$. These are true relative-entropy losses.
+
+For the error comparison put $S=\sqrt\sigma$ and let $D$ be its head root as in Theorem 183.1. Extend that head root by zero to the original space, writing $S_H=D\oplus0$, and set $M=A\otimes I_E$. Since $\Pi$ commutes with $M$, the two amplitudes $U=S\sqrt M$ and $V=S_H\sqrt M$ obey
+$$
+UU^*=Y,\qquad VV^*=Y_{H,J},\qquad
+\|U\|_2^2=\operatorname{Tr}(AQ)=1,\qquad
+\|V\|_2^2=\operatorname{Tr}(M\Pi\sigma\Pi)\le1. \tag{183.14}
+$$
+Here $Y_{H,J}$ is exactly the head block of the recomputed $Y_J$, extended by zero; no equality with $\Lambda_J(Y)$ is asserted. Theorem 183.1 and the ideal inequality give
+$$
+\|U-V\|_2\le\sqrt a\,\|S-S_H\|_2\le\sqrt{2av},
+$$
+so factoring the difference of the left Gram products yields
+$$
+\|Y-Y_{H,J}\|_1
+\le(\|U\|_2+\|V\|_2)\|U-V\|_2\le2\sqrt{2av}. \tag{183.15}
+$$
+The projection gentle bound is $\|\rho-\Pi\rho\Pi\|_1\le2\sqrt w$. Both compressed densities and their recomputed ordinary return are block diagonal across head and flag. The full compressed residual norm therefore dominates its head-block norm, whence
+$$
+\begin{aligned}
+e_J&\ge\|\Pi\rho\Pi-Y_{H,J}\|_1\\
+&\ge e-\|\rho-\Pi\rho\Pi\|_1-\|Y-Y_{H,J}\|_1\\
+&\ge e-2\sqrt w-2\sqrt{2av}\ge e-\sqrt{8(w+2av)}.
+\end{aligned}
+$$
+The last inequality is scalar Cauchy–Schwarz. Neither the cut nor $A$ was required to commute with $\sigma$.
+
+Choose $J$ to keep the leading $r+k$ environment eigenvectors of $\Omega$, or all of $E$ if that number exceeds its dimension. The discarded mass is exactly
+$$
+t=w+2av=\sum_{j>r+k}\lambda_j. \tag{183.16}
+$$
+Under (a), integral comparison for $k\ge1$ gives
+$$
+t\le B\Delta\sum_{j>k}j^{-1-\beta}
+\le\frac{B\Delta}{\beta k^\beta}\le\frac{\gamma^2\Delta}{8}.
+$$
+Under (b), put $L=\sum_{j>r}\sqrt{\lambda_j}$. Monotonicity gives $(k+1)\sqrt{\lambda_{r+k+1}}\le L$, also when $k=0$, and therefore
+$$
+t\le\sqrt{\lambda_{r+k+1}}\sum_{j>r+k}\sqrt{\lambda_j}
+\le\frac{L^2}{k+1}\le\frac{B^2\Delta}{k+1}\le\frac{\gamma^2\Delta}{8}.
+$$
+This includes $B=0$, when the tail vanishes and $k=0$ is allowed. In either case (183.8) and the strict input margin give
+$$
+e_J\ge e-\gamma\sqrt\Delta
+>\sqrt{6+\eta/2}\,\sqrt\Delta>0. \tag{183.17}
+$$
+If $\Delta_J=0$, the supported equality case of relative-entropy data processing for $\operatorname{Tr}_{E_J}$ forces exact ordinary Petz recovery, $\rho_J=Y_J$. This contradicts (183.17). Thus $\Delta_J>0$, and $\Delta_J\le\Delta$ proves (183.9). $\square$
+

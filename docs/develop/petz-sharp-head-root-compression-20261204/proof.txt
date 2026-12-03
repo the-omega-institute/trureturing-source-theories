@@ -1,0 +1,87 @@
+A sharp Hilbert–Schmidt projection bound for ordinary Petz compression
+
+Original finite physical data: retained R=C^2, environmental E, joint
+supported densities rho and sigma, actual P,Q=Tr_E rho,sigma with Q>0,
+A=Q^(-1/2) P Q^(-1/2), a=||A||, Y=sqrt(sigma)(A⊗I)sqrt(sigma),
+Delta=D(rho||sigma)-D(P||Q)>0 and e=||rho-Y||_1.
+
+Lemma. For any density sigma and any orthogonal projection Pi,
+with v=Tr sigma(I-Pi), the head square root, extended by zero,
+satisfies the sharp inequality
+    ||sqrt(sigma)-sqrt(Pi sigma Pi)||_2^2 <= 2v.
+
+Proof. Write sqrt(sigma)=[[H,G],[G*,C]] across Pi. Then
+D=sqrt(H^2+GG*) is the head root and X=D-H>=0. Positivity gives
+G=H^(1/2) K C^(1/2) for a contraction K (verify via Schur complement
+with H+epsilon and C+epsilon and take a limit). Also G has range in
+the support of H. On that support H is strictly positive, and
+    H X+X H=GG*-X^2<=GG*.
+The Sylvester inverse S_H^(-1) is positive, by the integral of
+e^(-tH) B e^(-tH). Hence 0<=X<=S_H^(-1)(GG*).
+In an H eigenbasis, the inverse on GG* multiplies the matrix
+of K C K* entrywise by sqrt(h_i h_j)/(h_i+h_j)<=1/2.
+Thus ||X||_2<=||S_H^(-1)(GG*)||_2<=||C||_2/2, since
+Hilbert–Schmidt norm is monotone in the Loewner order on positive
+operators, and ||K||<=1. If H=0 then G=0 and the assertion is direct.
+Consequently
+    ||sqrt(sigma)-(D⊕0)||_2^2
+      =||X||_2^2+2||G||_2^2+||C||_2^2
+      <=2||G||_2^2+(5/4)||C||_2^2<=2v.
+For sharpness take rank-one sigma with head weight 1-v and tail
+weight v. The exact squared norm is 2-v-2(1-v)^(3/2), whose
+ratio to v tends to 2 as v decreases to zero. Tensoring with a
+faithful retained qubit keeps the same ratio for Pi=I_R⊗J.
+
+Physical transfer. For Pi=I_R⊗J, keep JE by projection and
+send the discarded environment to a single flag. This is CPTP.
+Both retained states remain P,Q. Its reference has head root
+D and recomputed return has head Y_H=(D⊕0)(A⊗I)(D⊕0).
+The amplitude Hilbert–Schmidt norms of sqrt(sigma)(sqrt(A)⊗I)
+and (D⊕0)(sqrt(A)⊗I) are at most one, as their squared norms are
+Tr sigma(A⊗I)=1 and Tr Pi sigma Pi(A⊗I)<=1. Hence the trace
+norm difference of their Grams is at most 2 sqrt(2av).
+With w=Tr rho(I-Pi), the projection gentle-measurement bound
+is ||rho-Pi rho Pi||_1<=2 sqrt(w). The new true Petz residual
+norm obeys e_T>=e-2sqrt(w)-2sqrt(2av)>=e-sqrt(8(w+2av)).
+This does not assume any commutation between Pi and sigma.
+True compressed loss lies in [0,Delta] by joint data processing.
+
+Fix eta>0 and set gamma=sqrt(6+eta)-sqrt(6+eta/2).
+Let Omega=rho_E+2a sigma_E and use its decreasing eigenvalues
+lambda_j, padded with zeros. If e^2/Delta>6+eta and there exist
+r>=1, beta>0, B>=0 with
+    lambda_{r+j} <= B*Delta / j^(1+beta)   for all j>=1,
+then keep the leading r+k eigenvectors and one flag, where
+    k=max(1, ceil((8B/(beta gamma^2))^(1/beta))).
+Indeed w+2av=sum_{j>k} lambda_{r+j} <= B*Delta/(beta*k^beta)
+<= gamma^2*Delta/8. Therefore e_T>sqrt((6+eta/2)*Delta).
+If Delta_T=0, equality in relative entropy data processing
+forces exact ordinary Petz recovery, contradicting e_T>0.
+Thus e_T^2/Delta_T>6+eta/2 in environment dimension at most
+r+k+1. The earlier square-root tail condition is another
+sufficient way to bound the same discarded mass. The algebraic
+envelope above allows beta<=1 without requiring uniformly
+summable square roots.
+
+The coefficient 2 is sharp for the Hilbert–Schmidt head-root
+lemma only. Uniform spectral control for the entire genuine
+strict-excess class, and C(2)=6, remain open.
+
+Limitation from exactly disposable spectators. If a genuine strict
+excess exists, tensor both joint states with I_d/d on a new untouched
+environmental factor. Both marginals, true loss and residual norm
+are exactly preserved since the recovered state is Y⊗I_d/d.
+The weighted environment matrix becomes Omega⊗I_d/d. Its d largest
+eigenvalues are lambda_1(Omega)/d. For fixed r,B,beta, the index
+j=d-r contradicts the power envelope for sufficiently large d.
+The square-root sum beyond r is at least
+(d-r)*sqrt(lambda_1(Omega)/d), which also diverges. Nevertheless
+tracing out the spectator is an exact environment compression.
+This observation is conditional on the nonemptiness of the strict
+class. It shows that a uniform argument can use spectral control
+after disposing of spectators, or exploit freedom beyond a head cut.
+
+Sources
+
+Ordinary Petz Marginal Noise and Boundary Testing, §§9,10, and
+Continuation II §182, pinned at a0d8481e58280fc88253cc78ff9dd8e2c62c3591.

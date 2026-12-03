@@ -1,0 +1,4 @@
+## 183. Sharp head-root cutoff and conditional ordinary Petz strict-excess compression
+
+This section continues the Theory at pin `a0d8481e58280fc88253cc78ff9dd8e2c62c3591`. All carriers below are finite dimensional, logarithms are natural, and $\|\cdot\|_1$ is the full, unhalved trace norm. The [head-root proof companion](../petz-sharp-head-root-compression-20261204/proof.txt) supplies the underlying cutoff argument. The coefficient proved sharp below concerns a Hilbert–Schmidt root estimate; the subsequent dimension bounds are sufficient conditions for transfer of the actual ordinary Petz score.
+
