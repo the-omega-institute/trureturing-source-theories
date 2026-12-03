@@ -275,12 +275,12 @@ block mean. Uniform coding guarantees termination, and a
 bounded remainder gives C_0. Any literal phase cuts are
 dealt with before using this estimate.
 
-Fix a finite cutoff H so C_0-epsilon*n plus the largest
+Fix a finite critical-exit cutoff H_exit so C_0-epsilon*n plus the largest
 possible fixed initial or final step charges is strictly
 below -W for n>H. For seed-specific literal prefixes,
-include their exact centered accumulated weights in the
-bound. These prefixes are finite. One may first choose H
-for critical-to-seed exits independently of the seeds,
+include their exact centered accumulated weights in their
+own cutoffs H_s. These prefixes are finite. First choose
+H_exit independently of the seeds,
 refine the base cuts by the pullbacks needed for these
 bounded open macro paths, then choose the larger seed
 cutoffs after literal simulation. The possible seed visit
@@ -292,10 +292,13 @@ tracks. Every later generic tail from that seed is cut-free.
 
 Use the following finite Bellman inequalities, centered at mu.
 For each listed transition or finite path the source potential
-is at least centered gain plus target potential.
+is at least centered gain plus target potential. For a regular
+tail from a live prefix record (s,v), let A_(s,v) be its exact
+centered prefix gain. The seed inequality then reads
+h_s >= A_(s,v) + centered tail gain + h_target.
 
 (a) Seed-to-seed literal first resets in the exceptional prefix,
-    and later first resets through at most H subcritical steps
+    and later first resets through at most H_s subcritical steps
     without entering the critical sheet.
 (b) Seed-to-critical entry paths from the end of a seed prefix,
     including immediate entry or an initial subcritical run up
@@ -303,7 +306,7 @@ is at least centered gain plus target potential.
     Use exact reachable endpoint phase and accumulated gain.
 (c) Critical-to-critical uncut steps and direct critical resets.
 (d) Critical-to-seed exits with a deviation to the subcritical
-    sheet, a selected subcritical run of at most H steps and
+    sheet, a selected subcritical run of at most H_exit steps and
     a final physical reset, with no intermediate reset.
 
 The bounds for each item with subcritical motion can be chosen
@@ -355,8 +358,8 @@ prefix into m-blocks and a remainder with the final reset.
 If there are q reset profiles, a simple reset cycle of rate
 at least r has length at most floor(q*C/(r-b)). Enumerate
 literal simple cycles under that bound. One has rate at
-least r by decomposition of the witness cycle. All other
-simple cycles have rate below r. Deleting cycles in arbitrary
+least r by decomposition of the witness cycle. Every simple
+cycle outside the enumerated duration bound has rate below r. Deleting cycles in arbitrary
 reset chains and bounding the final uncut suffix above b
 shows that the best enumerated rate is V. Repeating it
 attains the rate, with the usual connector for prescribed
