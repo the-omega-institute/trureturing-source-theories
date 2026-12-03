@@ -2575,3 +2575,156 @@ For $r=1$, the best quadratic residual has roots $r_1<r_2$ with $e^{-r_1}-e^{-r_
 By Theorem 35.1, $s_{k+1}$ is the physical mean-set distance for $N=2r+1$. The squared optimal distance consequently has order $T^{4r+1}e^{-2A/T}$, with the constant above. The small-noise risk interpretation uses the exponent at fixed physical drives and a fixed time window.
 
 ## 追加锚（本行以下为增补区）
+
+## 37. Exact finite maximizing-face saturation at the cubic scale
+
+Keep the original positive four-vertex graphs and mass-coupled calibration experiment of §§27–28. This section adds an explicit native-temperature elimination and a finite determinant formula for the exact leading-risk saturation threshold. The cubic risk limits and the fixed-pre-private-seed causal lower bound are imported from Proposition 27.2 and Theorems 28.1–28.2, rather than asserted as new results here.
+
+Fix $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, and the corresponding $L_+$ and $L_-=UL_+U$ of §27. The reflection $U$ fixes $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$ and $\mathbf1$. Set $Q_+=I$ and $Q_-=U$. Fix $0<m_0<H$ and $\epsilon_0,\epsilon_1,\rho>0$. In label $i$, the physical parameter is a native temperature $p\in\mathbb R^4$ and calibration $\alpha$, with
+
+$$
+p\ge0,\qquad m=\mathbf1^\top p\in[m_0,H],\qquad
+0\le\alpha_0\le\epsilon_0m,\quad
+0\le\alpha_1\le\epsilon_1m,\quad
+|\alpha_2|\le\rho m.
+$$
+
+The record and target are
+
+$$
+Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\quad t\in[0,T],\quad \|e\|_\infty\le\delta,
+\qquad X=x^\top p.
+$$
+
+The label, complete physical parameter and single Borel error curve are fixed before the independent private seed. Policies choose causal Borel ages in $[0,T]$, with repeats returning the same record value and stopping permitted within a hard cap. Use the minimax expected absolute risks $R_N$ and $R_\infty$ of §28. For a known label $i_0$, put $\mathcal I=\{(i_0,i_0)\}$; for an unknown label put $\mathcal I=\{+,-\}^2$. All maxima below use this chosen $\mathcal I$; the two known-label cases are evaluated separately.
+
+For each $(i,j)\in\mathcal I$ introduce two native temperatures $p,v\in\mathbb R^4$ and write
+
+$$
+m=\mathbf1^\top p,\qquad n=\mathbf1^\top v,\qquad
+d=Q_ip-Q_jv,\qquad
+\tau(p,v)=x^\top(p-v)=x^\top d,\qquad
+a_r(d)=\frac{(-1)^r}{r!}b^\top L_+^r d.
+$$
+
+Define $\mathcal P_{ij}\subset\mathbb R^8$ by the following full eighteen inequalities:
+
+$$
+\begin{aligned}
+-p_k&\le0 &&(k=0,1,2,3),\\
+-v_k&\le0 &&(k=0,1,2,3),\\
+-m&\le-m_0,& m&\le H,\\
+-n&\le-m_0,& n&\le H,\\
+-b^\top d-\epsilon_0m&\le0,& b^\top d-\epsilon_0n&\le0,\\
+-b^\top L_+d-\epsilon_1n&\le0,& b^\top L_+d-\epsilon_1m&\le0,\\
+-\tfrac12b^\top L_+^2d-\rho(m+n)&\le0,&
+\tfrac12b^\top L_+^2d-\rho(m+n)&\le0.
+\end{aligned}
+\tag{37.1}
+$$
+
+Thus there are eight native positivity inequalities, four mass inequalities and six calibration inequalities. In particular, positivity is imposed on $p,v$, not on $Q_ip,Q_jv$; reflection need not preserve the nonnegative orthant.
+
+**Theorem 37.1 (Exact finite maximizing-face saturation formula).** Define
+
+$$
+D=\frac12\max_{(i,j)\in\mathcal I}\max_{(p,v)\in\mathcal P_{ij}}\tau(p,v),
+\qquad
+V(c)=\frac12\max_{(i,j)\in\mathcal I}
+\max_{\substack{(p,v)\in\mathcal P_{ij}\\|a_3(d)|\le64c}}\tau(p,v).
+\tag{37.2}
+$$
+
+For each component define its global maximizing face
+
+$$
+\mathcal F_{ij}=\{(p,v)\in\mathcal P_{ij}:\tau(p,v)=2D\}.
+$$
+
+Discard empty faces and set
+
+$$
+A_{ij}=\min_{\mathcal F_{ij}}a_3(d),\qquad
+B_{ij}=\max_{\mathcal F_{ij}}a_3(d).
+$$
+
+The exact face image and saturation laws are
+
+$$
+a_3(\mathcal F_{ij})=[A_{ij},B_{ij}],\qquad
+V(c)=D\ \Longleftrightarrow\
+\text{some }[A_{ij},B_{ij}]\text{ intersects }[-64c,64c],
+\tag{37.3}
+$$
+
+and hence
+
+$$
+\boxed{\displaystyle
+c_{\rm sat}=\frac1{64}
+\min_{\substack{(i,j)\in\mathcal I\\\mathcal F_{ij}\ne\varnothing}}
+\max\{A_{ij},-B_{ij},0\}.}
+\tag{37.4}
+$$
+
+This is a finite determinant formula in the original graph coefficients and $m_0,H,\epsilon_0,\epsilon_1,\rho$, with no strict reserve hypothesis. If $T\downarrow0$ and $\delta/T^3\to c\in(0,\infty)$, the existing risk theorems give
+
+$$
+R_3(T,\delta)\longrightarrow D,\qquad
+R_N(T,\delta)\longrightarrow V(c)\quad(N\ge4),\qquad
+R_\infty(T,\delta)\longrightarrow V(c).
+\tag{37.5}
+$$
+
+Consequently, for $0<c<c_{\rm sat}$ every causal policy with at most three readings has a strict leading minimax gap, and four fixed readings are necessary and sufficient to attain the whole-record leading value. For $c\ge c_{\rm sat}$ with $c>0$, three fixed readings already attain that value. Suitable ages are $(0,T/2,T)$ for three readings and $(0,T/4,3T/4,T)$ for four. Saturation means equality of limiting risks, including at $c=c_{\rm sat}>0$; it does not assert exact finite-$T$ equality. The threshold may be zero outside the reserve sector. Neither a zero threshold nor this theorem specifies the finer regimes $\delta/T^3\to0$.
+
+**Proof.** First eliminate the calibrations exactly. At fixed endpoint masses $m,n$, write $\Delta_r=\alpha_r^{(p)}-\alpha_r^{(v)}$. The possible differences are precisely
+
+$$
+\Delta_0\in[-\epsilon_0n,\epsilon_0m],\qquad
+\Delta_1\in[-\epsilon_1n,\epsilon_1m],\qquad
+\Delta_2\in[-\rho(m+n),\rho(m+n)].
+$$
+
+They can be selected independently at those masses. Vanishing of the first three observed Taylor coefficients requires
+
+$$
+\Delta_0=-b^\top d,\qquad
+\Delta_1=b^\top L_+d,\qquad
+\Delta_2=-\tfrac12b^\top L_+^2d.
+$$
+
+Membership of these three values in the displayed intervals is exactly the last six inequalities of (37.1). Thus $\mathcal P_{ij}$ is precisely the projection of the physical endpoint pairs with zero observed jets of orders zero through two. It preserves the original mass coupling; no independent drift budgets have been substituted. On these pairs the cubic observed coefficient is $a_3(d)$, unaffected by the quadratic calibration. Therefore $D=D_3=D_*$ and $V(c)=V_3(c)$ in the notation of §§27–28, for the chosen known- or unknown-label problem.
+
+Proposition 27.2 supplies the three-reading limit (indeed its stated $D-O(\sqrt T)$ and $D+O(T)$ bounds), while Theorem 28.1 at $r=3$ supplies the whole-record value and the four fixed ages. Theorem 28.2 supplies the causal hard-cap assertion. Here $B_3=2^6=64$. These are the sources of (37.5), not additional risk-limit claims proved by the face argument. In particular the three-reading lower bound uses actual physical priors selected before the private seed, not a pair interpolated after observing the chosen ages.
+
+For precision about that imported mechanism, the common center in Proposition 27.2 can be written
+
+$$
+m_*=(m_0+H)/2,\qquad p_*=(m_*/4)\mathbf1,\qquad
+\alpha_*=(\epsilon_0m_*/2,\epsilon_1m_*/2,0).
+$$
+
+It is strictly interior and $Up_*=p_*$. After selecting cancelling endpoint calibrations, contract both complete physical parameters toward this invariant center. Every cross-label contrast and target gap scales by $1-\varepsilon$. If $V_k=(y_k,d_k)$ is a plus-coordinate mixed inverse direction of §27, with $y_k$ its centered temperature component and $d_k$ its quadratic-calibration component, its native implementation in label $i$ is $(Q_i y_k,d_k)$, with zero offset and slope perturbations. This gives the same response functions under either label. The localized comparison underlying Proposition 27.2 uses coefficients $Z\sim N(0,r^2I_3)$ conditioned on $\|Z\|\le r$, with $r=\kappa\varepsilon$ and sufficiently small fixed $\kappa>0$. Both priors are drawn before the seed. The uniform divided-difference estimates, Gaussian innovations and posterior-reconstruction truncation argument are those already proved in §27; path-dependent interpolating shifts compare conditional laws and do not select post-seed alternatives. This identifies the applicable physical mechanism without duplicating its proof.
+
+It remains to prove the new finite saturation characterization. Every $\mathcal P_{ij}$ is compact. The pair $p=v=p_*$ satisfies all eighteen inequalities strictly, since $Q_ip_*=Q_jp_*=p_*$ and all calibration widths are positive. Thus each component is full dimensional in the eight native coordinates. Write (37.1) as $C_{ij}z\le h_{ij}$, $z=(p,v)\in\mathbb R^8$, with eighteen rows. For every eight-row subset $S$ with $\det C_{ij,S}\ne0$, compute
+
+$$
+z_S=C_{ij,S}^{-1}h_{ij,S},\qquad
+(z_S)_k=\frac{\det C_{ij,S}^{[k\leftarrow h_{ij,S}]}}{\det C_{ij,S}}
+\quad(k=1,\ldots,8),
+\tag{37.6}
+$$
+
+where the numerator replaces column $k$ by the right-hand side. Retain precisely the solutions satisfying all eighteen inequalities and remove duplicates if desired. These are all vertices: a vertex has eight independent active normals, and conversely a feasible intersection of eight independent boundaries is a vertex. Degenerate vertices are included through any independent active subset. There are at most $\binom{18}{8}$ candidate bases per component.
+
+Take $2D$ to be the largest $\tau$ over all retained vertices in all permitted components. A nonempty $\mathcal F_{ij}$ is a face of its component, and its vertices are exactly that component's vertices attaining $\tau=2D$. Consequently $A_{ij},B_{ij}$ are obtained simply by taking the minimum and maximum of $a_3$ on those retained maximizing vertices. No enumeration of a new polytope, limiting optimization or reserve horizon is required.
+
+The linear image of a nonempty compact convex face under $a_3$ is a compact interval; its extrema are the just computed $A_{ij},B_{ij}$, and every intermediate value is attained on a line segment between extremizers. This proves the exact interval law in (37.3). The constrained maximum $V(c)$ equals $D$ exactly when a global maximizing face contains a point with $|a_3|\le64c$. The distance from zero to $[A_{ij},B_{ij}]$ is $\max\{A_{ij},-B_{ij},0\}$. Taking the smallest such distance and dividing by $64$ gives (37.4). Below that value no global maximizer is feasible; compactness makes the constrained optimum strictly less than $D$. At and above it a global maximizing pair is feasible. Combining this with (37.5) proves the reading-budget conclusions. $\square$
+
+The strict reserve sector of §27 gives a positive-gap cubic range and its local affine certificate for $V(c)$; in that sector $c_{\rm sat}>0$. Its reserve edge is the endpoint of that particular active-face certificate. It is not identified with global saturation: another face can govern after the certificate ceases to apply, and only (37.4) tests all global maximizing faces. The formula applies equally when no strict reserve is available.
+
+The ordinary proof and its physical-coordinate derivation are recorded in [proof.txt](../robin-cubic-saturation-threshold-20261204/proof.txt). This section is based on that derivation and its independent audit against Theory pin `293504072d40a42309fd009c67714e3671e10fa2`; the new contribution is (37.1) and the finite maximizing-face characterization (37.3)–(37.6). The risk limits and actual pre-seed causal lower mechanism remain attributed to §§27–28. The statement concerns the original mass-coupled temperature experiment, with all measurement ages inside $[0,T]$. Any transfer to metric initial profiles requires the separate positive-lift premise from the Robin records, not merely the risk theorems cited here. The finite-dimensional argument is an ordinary mathematical proof; no new Lean or kernel verification is claimed.
+
+## 追加锚（本行以下为增补区）

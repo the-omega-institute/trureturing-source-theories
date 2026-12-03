@@ -1,0 +1,234 @@
+The cubic regime has an exact threshold for whether three adaptive readings attain the whole-record leading risk. The threshold can be expressed by finitely many determinants in the original vertex temperatures and physical mass constraints. It does not require the strict reserve assumption of Theory §27.
+
+I use the graph definitions at Main `b508ec349b8807c52dbc7c08df0a987284214929` and the mass-coupled observation model at Theory `959a128a93dfa46d122d4eb9e14244df1dfcc224`, §§27–28 of *ZERO_NET_CONTROL_AND_HEAT_SPECTRAL_INVERSION*. The supplied Robin records distinguish that model from the zero-initial-state, driven-current experiment. The result below concerns the original mass-coupled temperature experiment on the same positive metric graphs; their exact positive lift preserves its entire temperature record.
+
+Keep
+\[
+ b=e_0,\qquad x=\frac{(-3,0,1,2)}{\sqrt{14}},
+ \qquad L_-=UL_+U,
+\]
+with the original positive graph parameters
+\[
+ M>0,\quad 0<\gamma\le M/256,\quad 0<q\le\gamma^2/M.
+\]
+The reflection \(U\) fixes \(b,x,\mathbf1\). Keep the physical constraints
+\[
+ p\ge0,\quad m=\mathbf1^\top p\in[m_0,H],\qquad
+ 0\le\alpha_0\le\epsilon_0m,\quad
+ 0\le\alpha_1\le\epsilon_1m,\quad
+ |\alpha_2|\le\rho m,
+\]
+where \(0<m_0<H\) and all three calibration widths are positive. Measurements occur only at actual ages \(t\in[0,T]\):
+\[
+ Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+ \qquad \|e\|_\infty\le\delta.
+\]
+The label, temperature, calibration and single Borel error curve are fixed before the independent private seed. Repeated readings return the same record value.
+
+Here is an explicit physical-coordinate construction of the threshold.
+
+Put \(Q_+=I,Q_-=U\). For each permitted ordered label pair \((i,j)\), introduce two **native nonnegative temperature vectors** \(p,q\), and write
+\[
+ m=\mathbf1^\top p,\quad n=\mathbf1^\top q,\quad
+ d=Q_ip-Q_jq,
+\]
+\[
+ a_r(d)=\frac{(-1)^r}{r!}\,b^\top L_+^r d,
+ \qquad \tau(p,q)=x^\top(p-q)=x^\top d.
+\]
+Define the eight-dimensional polytope \(\mathcal P_{ij}\) by
+\[
+\begin{gathered}
+ p,q\ge0,\qquad m,n\in[m_0,H],\\
+ -\epsilon_0m\le b^\top d\le\epsilon_0n,\\
+ -\epsilon_1n\le b^\top L_+d\le\epsilon_1m,\\
+ \left|\frac12b^\top L_+^2d\right|\le\rho(m+n).
+ \tag{1}
+\end{gathered}
+\]
+Use only \((i,i)\) for a known label, and all four pairs for an unknown label.
+
+These are precisely the physical endpoint pairs whose first three observed Taylor coefficients can be cancelled by admissible calibration differences. Indeed, the required differences are
+\[
+ D_0=-b^\top d,\qquad D_1=b^\top L_+d,\qquad
+ D_2=-\tfrac12b^\top L_+^2d.
+\]
+At masses \(m,n\), their exact permissible intervals are
+\[
+ [-\epsilon_0n,\epsilon_0m],\quad
+ [-\epsilon_1n,\epsilon_1m],\quad
+ [-\rho(m+n),\rho(m+n)],
+\]
+which gives (1). Thus (1) retains the mass coupling rather than replacing it by independent drift budgets.
+
+Set
+\[
+ D=\frac12\max_{i,j}\max_{\mathcal P_{ij}}\tau(p,q),
+ \tag{2}
+\]
+and
+\[
+ V(c)=\frac12\max_{i,j}
+ \max_{\substack{(p,q)\in\mathcal P_{ij}\\|a_3(d)|\le64c}}
+ \tau(p,q).
+ \tag{3}
+\]
+For every component attaining the maximum \(2D\), let
+\[
+ \mathcal F_{ij}
+   =\{(p,q)\in\mathcal P_{ij}:\tau(p,q)=2D\},
+\]
+and define
+\[
+ A_{ij}=\min_{\mathcal F_{ij}}a_3(d),\qquad
+ B_{ij}=\max_{\mathcal F_{ij}}a_3(d).
+\]
+Then the exact saturation threshold is
+\[
+ \boxed{\displaystyle
+ c_{\mathrm{sat}}
+ =\frac1{64}\min_{\mathcal F_{ij}\ne\varnothing}
+       \max\{A_{ij},-B_{ij},0\}.}
+ \tag{4}
+\]
+
+For \(\delta/T^3\to c\in(0,\infty)\),
+\[
+ \boxed{\displaystyle
+ R_3(T,\delta)\longrightarrow D,\qquad
+ R_N(T,\delta)\longrightarrow V(c)\quad(N\ge4),}
+ \tag{5}
+\]
+including whole-record access in the second assertion. Consequently,
+\[
+\begin{cases}
+ c<c_{\mathrm{sat}}:
+ &V(c)<D,\text{ so every three-reading causal policy has a strict leading gap};\\
+ c\ge c_{\mathrm{sat}}:
+ &V(c)=D,\text{ so three fixed readings attain the whole-record leading risk}.
+\end{cases}
+\tag{6}
+\]
+In the first case four readings are necessary and sufficient for the whole-record leading value. This is a threshold for leading minimax risk, not a claim of exact finite-\(T\) equality at its boundary.
+
+Formula (4) involves only finite vertex arithmetic. Each \(\mathcal P_{ij}\) has eighteen explicit linear inequalities in eight native temperature coordinates. Enumerate intersections of eight independent boundary hyperplanes and retain the feasible intersections. These give all vertices. Compute \(2D\) as the largest vertex value of \(\tau\); among vertices attaining it, take the minimum and maximum of \(a_3\) within each component. Those are \(A_{ij},B_{ij}\). Thus (4) is an exact finite determinant formula in the original graph coefficients, \(m_0,H,\epsilon_0,\epsilon_1,\rho\), with no limiting optimization or unknown reserve horizon hidden in its definition.
+
+To prove (5), first consider the whole record. For any two physical parameters let \(G(t)\) be their noiseless record difference and \(X\) their target difference. The exact whole-record minimax risk is
+\[
+ \frac12\max\{X:\ |G(t)|\le2\delta\text{ for every }t\in[0,T]\}.
+ \tag{7}
+\]
+For the lower bound, assign the two fixed error curves \(-G/2\) and \(G/2\). Their complete records coincide. They therefore produce identical transcripts under every seed, every adaptive choice of ages and every stopping rule. The triangle inequality gives half the target gap. For the upper bound, return the midpoint of the compatible target range. Compactness of the physical parameter sets makes the extrema attained.
+
+Uniformly over all physical endpoint pairs,
+\[
+ G(Ts)=\ell_0+T\ell_1s+T^2\ell_2s^2+T^3a_3(d)s^3+O(T^4),
+ \qquad 0\le s\le1.
+ \tag{8}
+\]
+Here
+\[
+ \ell_0=b^\top d+D_0,\quad
+ \ell_1=-b^\top L_+d+D_1,\quad
+ \ell_2=\tfrac12b^\top L_+^2d+D_2.
+\]
+
+Use the four actual measurement ages
+\[
+ 0,\quad T/4,\quad 3T/4,\quad T.
+ \tag{9}
+\]
+If a chord is compatible with these measurements, its four differences have magnitude at most \(2\delta\). The fixed Vandermonde inverse in (8) forces \(\ell_0,\ell_1,\ell_2\to0\). The weights extracting a cubic coefficient at the four normalized nodes are
+\[
+ \left(-\frac{16}{3},\frac{32}{3},
+       -\frac{32}{3},\frac{16}{3}\right),
+\]
+whose absolute sum is \(32\). Hence
+\[
+ |a_3(d)|\le64\,\frac{\delta}{T^3}+O(T).
+ \tag{10}
+\]
+Every limiting compatible pair therefore belongs to (1) and satisfies the constraint in (3). Compactness and the compatible-target midpoint give
+\[
+ \limsup R_4(T,\delta)\le V(c).
+ \tag{11}
+\]
+
+For the matching lower bound, choose a maximizing pair in (3). Move both endpoints a fraction \(\varepsilon>0\) toward one common strictly interior physical parameter with uniform temperature and calibration at the componentwise midpoints. This center is fixed by the reflection U. This preserves cancellation of the first three jets, supplies strict physical slack and multiplies the chord by \(1-\varepsilon\).
+
+The original graph has a bounded physical right inverse for the first three jets while keeping the cubic jet fixed. One may use the mixed columns \(V_0,V_1,V_2\) of frozen Theory §27: their centered temperature and quadratic-calibration components change the first three jets independently, while their cubic jets vanish. Their existence follows directly from the nonzero determinant
+\[
+ -\frac{c_b^3\lambda a^2q}{2},
+ \qquad c_b=\sqrt3/2,\quad\lambda=M/8,\quad a=\sqrt2\gamma.
+\]
+If \(v\) is the cubic coefficient after contraction, prescribe the lower jets
+\[
+ \ell_0=-vT^3/32,\qquad
+ \ell_1=9vT^2/16,\qquad
+ \ell_2=-3vT/2.
+\]
+This changes the physical chord by \(O(T)\), so it remains feasible for sufficiently small \(T\) at fixed \(\varepsilon\). Its whole-interval contrast is
+\[
+ G(Ts)=\frac{vT^3}{32}
+       \bigl(32s^3-48s^2+18s-1\bigr)+O(T^4).
+ \tag{12}
+\]
+The polynomial in parentheses has sup norm one on \([0,1]\). Because contraction gives \(|v|\le64(1-\varepsilon)c\), (12) lies within \(2\delta\) for all sufficiently small \(T\). The fixed opposite errors in (7) make the entire records identical. Letting \(T\to0\), then \(\varepsilon\to0\), proves
+\[
+ \liminf R_\infty(T,\delta)\ge V(c).
+ \tag{13}
+\]
+Together with (11), this proves the second assertion of (5).
+
+The three-reading lower bound requires a different argument: a pair interpolated *after seeing the private ages* would not suffice.
+
+Choose a maximizing pair in (2). Contract its endpoints toward the same interior parameter by \(\varepsilon\). Its noiseless contrast is \(O(T^3)\) in normalized \(C^2[0,1]\). Around each contracted endpoint, draw a symmetric Gaussian perturbation in the three physical directions \(V_0,V_1,V_2\), conditioned to a coefficient ball of radius \(r\asymp\varepsilon\). Use isotropic coefficient covariance r^2 I before truncation and apply each direction in physical label i by reflecting its native temperature component with Q_i. Draw the entire parameter before the seed, and take \(e=0\). These priors are physically admissible.
+
+For any list of at most three distinct ages, the perturbation rows are
+\[
+ \bigl(F_0(Ts),F_1(Ts),F_2(Ts)\bigr),
+\]
+where
+\[
+ F_0(Ts)=1+O(T^4),\qquad
+ F_1(Ts)=Ts+O(T^4),\qquad
+ F_2(Ts)=T^2s^2.
+\]
+Newton divided differences transform their scaled rows into a uniformly invertible perturbation of the quadratic interpolation matrix. The normalized \(C^2\) contrast bound controls those divided differences even when the ages coalesce arbitrarily fast. Undoing the largest scaling \(T^2\) shows that a coefficient displacement of norm at most \(CT\) interpolates the base contrast at every such list.
+
+This bound also controls an adaptive transcript. Before truncation, successive Gaussian conditioning applies because the next row is determined by the numerical past and seed. Along each path, the normalized innovation rows are orthonormal. The terminal interpolating displacement has norm at most \(CT\); its projections supply all prefix displacements. The Gaussian relative-entropy chain rule therefore gives
+\[
+ \mathrm{KL}(\mathsf P_+,\mathsf P_-)
+ \le C T^2/r^2,
+\]
+uniformly over all three-reading Borel policies, including repeated ages and early stopping. Thus the untruncated transcript laws have total variation \(O(T/r)\).
+
+Truncation retains this order. Reconstruct the conditional Gaussian coefficient using the terminal posterior mean and an independent Gaussian in the unobserved row-null space. On a common augmented transcript the two reconstructed coefficients differ by \(O(T)\). Their radius-\(r\) cutoff events can disagree only in a Gaussian shell of width \(O(T)\), whose probability is \(O(T/r)\). Conditioning on the cutoff, which has fixed positive probability, gives the same total-variation bound.
+
+Clip estimates to the physical target range
+\[
+ [-3H/\sqrt{14},\,2H/\sqrt{14}].
+\]
+Symmetry preserves the base target means under both truncated priors. The triangle inequality and the total-variation bound yield
+\[
+ R_3(T,\delta)\ge (1-\varepsilon)D-C T/\varepsilon.
+\]
+Taking \(\varepsilon=\sqrt T\) proves
+\[
+ R_3(T,\delta)\ge D-O(\sqrt T).
+ \tag{14}
+\]
+Every prior here is drawn before the seed. Hence its Bayes lower bound is a lower bound on the supremum over fixed physical alternatives.
+
+For the upper bound use the three actual ages \(0,T/2,T\). Quadratic interpolation of (8), with \(\delta=O(T^3)\), forces the first three jets of every compatible chord to tend to zero. Compactness then bounds its limiting target half-gap by \(D\). The compatible-target midpoint proves \(\limsup R_3\le D\), completing (5).
+
+Finally, (4) follows exactly, without an asymptotic argument. On each maximizing face \(\mathcal F_{ij}\), the continuous linear functional \(a_3\) takes the entire interval \([A_{ij},B_{ij}]\). Equation (3) equals \(D\) precisely when one such interval intersects \([-64c,64c]\). The first intersection occurs at (4). Below it, compactness forces \(V(c)<D\); at and above it, a maximizing physical pair is feasible.
+
+Under the strict reserve sector of frozen Theory §27, the already established local formula
+\[
+ V(c)=-\frac{A_0\beta_0+A_1\beta_1}{2}+32\beta_3c,
+ \qquad \beta_3>0,
+\]
+shows that \(c_{\mathrm{sat}}>0\). Its reserve edge is the endpoint of that particular active-face certificate; formula (4), rather than that edge, is the exact saturation threshold.
+
+All ages above remain inside the original measured interval \([0,T]\). The metric lift retains the original positive conductivities, distributed capacity four and exact one-tip temperature trace. No active-current envelope, Brownian reset model, independently enlarged drift class or post-seed alternative is used.
