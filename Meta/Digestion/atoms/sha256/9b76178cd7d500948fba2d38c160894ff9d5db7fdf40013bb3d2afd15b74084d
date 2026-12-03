@@ -1,0 +1,21 @@
+**Theorem 33.1 (Exact cancellation and the odd-record limit).** Use the model of §§30–32 with $N$ independent noise records beginning from zero temperature and with separate signed drive budgets. Suppose that, conditional on the hypothesis, the same deterministic unknown current $b\in L^2(0,T)$ occurs in each record. The two labels may have different currents, fixed before the private seed. For even $N$ and arbitrary shared currents, the exact minimax risk is the known-background value $\Phi(-\sqrt N\|h_B\|/(2\sigma))$ for sufficiently small $T$. When $b$ ranges over a finite-dimensional subspace $\mathcal F$, the exact minimax risk for every $N$ is $\Phi(-\sqrt{J_N}/(2\sigma))$, where
+$$
+J_N=\max_{V_1,\ldots,V_N}
+\left[\sum_{i=1}^N\|h_{V_i}\|^2-\frac1N\left\|\Pi\sum_{i=1}^N h_{V_i}\right\|^2\right]
+$$
+and $\Pi$ is the projection onto $\mathcal F$. For fixed odd $N$, let $\mathcal F$ consist of polynomials through degree $m(T)$ with $m(T)\sqrt{T/A}\to\lambda\in[0,\infty]$. Then
+$$
+\frac{J_N}{\|h_B\|^2}\ \longrightarrow\ N-\frac{1-e^{-2\lambda^2}}{N}
+$$
+uniformly over $0<B\le T/2$. Pulse signs with total sign one or minus one attain the leading energy.
+
+For even $N$ select deterministic signs $a_i\in\{-1,1\}$ summing to zero and use $a_iV_B$. Subtract the known average of the two physical integrated means from each observation. The corrected readout increments $dX_i$ have current $\pm a_i h_B/2+b$. The statistic $\sum_i a_i\int h_B\,dX_i$ removes the shared current exactly. Its means are $\pm N\|h_B\|^2/2$ and its variance is $N\sigma^2\|h_B\|^2$. The known-background lower bound applies to the prescribed zero drift under both labels and allows arbitrary feedback across observations. It follows by adding the quadratic variations from Theorem 30.1 over the reset records.
+
+For a finite-dimensional $\mathcal F$, regard the reset records as disjoint segments of one sequential experiment. Apply the likelihood proof of Theorem 31.1 to the shared drift subspace $\{(b,\ldots,b):b\in\mathcal F\}$ on this disjoint union. Its orthonormal basis repeats each basis function divided by $\sqrt N$ on every segment. The Gaussian nuisance coefficient is therefore sampled once before the record and seed. Its posterior persists across the resets. The information identity applies to the realized path on the whole disjoint union. The product path set is weak-star compact and the projected norm attains its maximum there. The common component of the orthogonal projection of $(h_{V_i})_i$ is $\Pi(\sum_i h_{V_i})/N$. Substitution gives $J_N$, and the deterministic projected statistic attains its risk under every prescribed drift.
+
+Use $u_T$ from Theorem 32.1. Uniformly over admissible paths each $h_{V_i}$ differs from $h_{V_i}(T)u_T$ by $o(\|h_B\|)$ in $L^2$. Set $a_i=h_{V_i}(T)/h_B(T)\in[-1,1]$ and $\beta_T=\|\Pi u_T\|^2/\|u_T\|^2$. Up to an error $o(1)$ uniform over the budgets and controls, the normalized projected energy is
+$$
+\sum_i a_i^2-\frac{\beta_T}{N}\left(\sum_i a_i\right)^2.
+$$
+This is convex on the cube because $0\le\beta_T\le1$ and $(\sum_i a_i)^2\le N\sum_i a_i^2$. A maximum occurs at a vertex by expressing every point as a convex combination of the vertices. There $\sum_i a_i^2=N$, and the minimal absolute sign sum is zero for even $N$ and one for odd $N$. These endpoint values occur on the actual deterministic designs $a_iV_B$. The polynomial projection limit of Theorem 32.1 is $\beta_T\to1-e^{-2\lambda^2}$, giving the odd-record formula. The graph and the hidden zero-flux action stay fixed in this time limit.
+
