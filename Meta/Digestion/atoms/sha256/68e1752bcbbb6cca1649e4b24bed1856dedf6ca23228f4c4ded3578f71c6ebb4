@@ -1,0 +1,50 @@
+## 37. Exact finite maximizing-face saturation at the cubic scale
+
+Keep the original positive four-vertex graphs and mass-coupled calibration experiment of §§27–28. This section adds an explicit native-temperature elimination and a finite determinant formula for the exact leading-risk saturation threshold. The cubic risk limits and the fixed-pre-private-seed causal lower bound are imported from Proposition 27.2 and Theorems 28.1–28.2, rather than asserted as new results here.
+
+Fix $M>0$, $0<\gamma\le M/256$, $0<q\le\gamma^2/M$, and the corresponding $L_+$ and $L_-=UL_+U$ of §27. The reflection $U$ fixes $b=e_0$, $x=(-3,0,1,2)/\sqrt{14}$ and $\mathbf1$. Set $Q_+=I$ and $Q_-=U$. Fix $0<m_0<H$ and $\epsilon_0,\epsilon_1,\rho>0$. In label $i$, the physical parameter is a native temperature $p\in\mathbb R^4$ and calibration $\alpha$, with
+
+$$
+p\ge0,\qquad m=\mathbf1^\top p\in[m_0,H],\qquad
+0\le\alpha_0\le\epsilon_0m,\quad
+0\le\alpha_1\le\epsilon_1m,\quad
+|\alpha_2|\le\rho m.
+$$
+
+The record and target are
+
+$$
+Y(t)=b^\top e^{-tL_i}p+\alpha_0+\alpha_1t+\alpha_2t^2+e(t),
+\quad t\in[0,T],\quad \|e\|_\infty\le\delta,
+\qquad X=x^\top p.
+$$
+
+The label, complete physical parameter and single Borel error curve are fixed before the independent private seed. Policies choose causal Borel ages in $[0,T]$, with repeats returning the same record value and stopping permitted within a hard cap. Use the minimax expected absolute risks $R_N$ and $R_\infty$ of §28. For a known label $i_0$, put $\mathcal I=\{(i_0,i_0)\}$; for an unknown label put $\mathcal I=\{+,-\}^2$. All maxima below use this chosen $\mathcal I$; the two known-label cases are evaluated separately.
+
+For each $(i,j)\in\mathcal I$ introduce two native temperatures $p,v\in\mathbb R^4$ and write
+
+$$
+m=\mathbf1^\top p,\qquad n=\mathbf1^\top v,\qquad
+d=Q_ip-Q_jv,\qquad
+\tau(p,v)=x^\top(p-v)=x^\top d,\qquad
+a_r(d)=\frac{(-1)^r}{r!}b^\top L_+^r d.
+$$
+
+Define $\mathcal P_{ij}\subset\mathbb R^8$ by the following full eighteen inequalities:
+
+$$
+\begin{aligned}
+-p_k&\le0 &&(k=0,1,2,3),\\
+-v_k&\le0 &&(k=0,1,2,3),\\
+-m&\le-m_0,& m&\le H,\\
+-n&\le-m_0,& n&\le H,\\
+-b^\top d-\epsilon_0m&\le0,& b^\top d-\epsilon_0n&\le0,\\
+-b^\top L_+d-\epsilon_1n&\le0,& b^\top L_+d-\epsilon_1m&\le0,\\
+-\tfrac12b^\top L_+^2d-\rho(m+n)&\le0,&
+\tfrac12b^\top L_+^2d-\rho(m+n)&\le0.
+\end{aligned}
+\tag{37.1}
+$$
+
+Thus there are eight native positivity inequalities, four mass inequalities and six calibration inequalities. In particular, positivity is imposed on $p,v$, not on $Q_ip,Q_jv$; reflection need not preserve the nonnegative orthant.
+
