@@ -1508,3 +1508,31 @@ Here $\log17<3$ follows from the positive exponential sum through degree seven a
 For $E>1/3$, the pinching bound of §45.1 gives $K\le h(s)\le(1+\log500)/500<8/500$. The warm gain $\theta E>\theta/3$ then gives the same margin. For a singular $\rho$, use $\rho_\epsilon=(1-\epsilon)\rho+\epsilon(I_{\rm warm}/2)\otimes\sigma$ with $\epsilon>0$. The state is faithful since $s>0$ and its cold marginal is exactly $\sigma$. The signed energies are continuous on PSD matrices by continuity of the positive powers $1/3$ and $2/3$. The entropy is continuous with $0\log0=0$, and the Gibbs reference is faithful and fixed. Thus $\Delta(\rho_\epsilon)\to\Delta(\rho)$. The lower bound $921/12800000$ in both regimes is strictly greater than $1/15000$, so the strict conclusion follows also at the limit. The [rational replay](../../wu-all-energy-rectangle-20261203/replay.py) checks the two cold enclosures and both energy regimes.
 
 ## 追加锚（本行以下为增补区）
+
+## 49. All cold spectra on the intermediate occupation interval
+
+**定理 49.1 (Full cold-spectrum slice at $(2,16)$).** At cubic $(r,R)=(2,16)$, every complex trace-one PSD state on the signed two-mode CAR system of §45 with physical cold empty occupation $q\in[1/10,1/5]$ satisfies $\Delta>1/8000$. The cold marginal spectrum and warm energy may vary throughout their physical ranges.
+
+*Proof.* If $s=\lambda_{\min}(\sigma)\ge23/1000$, Theorem 45.2 gives the lower bound $\gamma_{16}16^2/1000>1/8000$, after dropping its nonnegative gain. It remains to treat $0<s\le23/1000$. Use the exact energy and entropy decomposition of Theorem 46.1 with $G_{16},J_\sigma,R_\sigma\ge0$ for all complex densities, and use the parameters $\theta,\alpha,\gamma,c,\lambda$ as in Theorem 48.1.
+
+Partition $[0,23/1000]$ into 92 closed cells $[a,b]=[i/4000,(i+1)/4000]$. On a cell take $X$ to be the least multiple of $1/10000$ whose cube is at least $b$. As in §48, define $F_1,F_2$ from this $X$ and use the exact cold marginal coordinate $\xi=(q-s)/(1-2s)$. Since $0\le\xi\le q-3a/5\le1/5$, the mixed traces are bounded above by $F_1(q-3a/5),F_2(q-3a/5)$. The replay verifies both endpoint derivatives $F_i'(1/5)>0$, which suffice since the derivatives decrease. For the cold bracket $B(q)$ with $c$ replaced by $887/1000$ and $\lambda$ by $4$, one has $B''=-256F_1''-16F_2''\ge0$ at the shared shifted argument. Its derivative is therefore at least its left endpoint value
+$$
+-4+256(1-F_1'(1/10-3a/5))+16(1-F_2'(1/10-3a/5)).
+$$
+The replay checks that this is positive in every cell and verifies $1/4<\alpha<51/200$ from the logarithm enclosure. Thus we may evaluate the bracket at $q_*=1/10$. A strict lower bound for the cold marginal deficit in this cell is
+$$
+C_{a,b}=\gamma\left[\frac{887}{1000}-4q_*
+ +256\bigl(q_*-F_1(q_*-3a/5)\bigr)
+ +16\bigl(q_*-F_2(q_*-3a/5)\bigr)\right]+\frac14 H_a ,
+$$
+where $H_0=0$ and, for $a>0$, $H_a=a[\operatorname{lowerlog}(1/a)+1-a]$. This uses monotonicity of binary entropy and $-\log(1-a)\ge a$.
+
+For $E_2\le1/3$ use $E_2\ge2u$ and $K\le H_s(u)$ from §46. In the binary entropy split of §48 take $k_1=-j\log 2$, $k_2=2\theta/\alpha+j\log 2$ for an integer $0\le j\le12$. Since $2\theta/\alpha>5\log2$, the resulting penalty is at most
+$$
+P_{b,j}=\frac{51}{200}\left[b\,\operatorname{upperlog}(1+2^j)+2^{-5-j}\right].
+$$
+For each cell the [rational replay](../../wu-all-cold-spectra-20261203/replay.py) chooses the minimum among these 13 bounds and verifies $C_{a,b}-\min_jP_{b,j}>1/6000$. The logarithm bounds there first reduce a positive rational argument to $[1,2)$ by powers of two. For the reduced argument $x$ use ten terms of the positive series $2\sum_{n\ge0}((x-1)/(x+1))^{2n+1}/(2n+1)$ and its geometric upper tail. The same series at $x=2$ encloses $\log2$. Thus each endpoint, root bound, derivative and comparison uses rational arithmetic. The least certified margin occurs at cell $i=5$ with $j=4$.
+
+For $E_2>1/3$ use $K\le h(s)$ and $h(s)\le (23/1000)(1+\log(1000/23))<3/20$. Each cell passes the rational comparison $C_{a,b}+\theta/3-(51/200)(3/20)>1/6000$. These bounds apply to a singular joint density with faithful cold marginal by the marginal-preserving regularization of §48. If $s=0$, mix instead with $(I_{\rm warm}/2)\otimes\operatorname{diag}(q,1-q)$ in the physical cold basis. This produces faithful states with the same occupation and with smaller cold eigenvalue tending to zero. For sufficiently small mixture weights they lie in the certified interval, and continuity preserves a margin at least $1/6000>1/8000$. This covers every feasible cold eigenvalue. The normalization of §45 gives the corresponding bound for positive observables in Wu’s original formulation. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 追加锚（本行以下为增补区）
