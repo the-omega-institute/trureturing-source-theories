@@ -1,0 +1,32 @@
+**定理 51.1 (Strict cubic deficit on the warm-diagonal equality family).** In §45's physical two-mode CAR normalization take warm odds $r=2$ and any finite cold odds $R\ge16$. Suppose $0<s<1/2$ and $\Pi P_0\Pi=s\Pi$ as in Theorem 50.1. Let the normalized warm state conditioned on the dominant cold eigenvector be diagonal in the warm Gibbs basis. Then $\Delta>\gamma_R/20$ at every physical cold occupation. If that conditional state is $d_2$, the stronger bound $\Delta>\gamma_R(887/1000-1/68)$ holds. In particular the rank-two family attaining the sharp warm cost has this stronger bound over the full cold occupation interval. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+*Proof.* Group the two cold eigenspaces as in Theorem 50.1, with $T=\operatorname{diag}(a,b)$, $a+b=1$. For the first claim, the previously certified occupation sectors handle $q\ge1/5$ by Theorems 42.2 and 40.1, and $w\ge4/25$ with $q\le1/5$ by Theorem 44.2. Their bounds exceed $\gamma_R/20$ since $R\ge16$. In the remaining range $w<4/25$, the condition $\operatorname{Tr}(TW)=0$ implies $a\ne b$ and both diagonal entries of $W$ vanish. If $a=b$, the warm marginal would be $I/2$. If $a\ne b$, the diagonal entries of a two-by-two unitary have equal modulus, so their weighted sum vanishes only when both vanish. A phase of $W$ can be absorbed into the cold eigenbasis. A diagonal warm rotation then makes $W=X$, the Pauli flip, without changing either physical energy or the Gibbs cross entropy. This gives $w=a+(1-2a)s$, so $a<4/25$. For the stronger claim put $T=d_2$ from the start. The same argument gives $W=X$ after phases and $a=1/9$, regardless of $w$.
+
+Let $\xi$ be the weight of the larger-eigenvalue cold eigenvector at the physical empty basis state, so $q=\xi+s(1-2\xi)$. Write $e_{ij}$ for the entries of the physical cold jump $e$ in the cold eigenbasis. Then $e_{11}=-e_{00}$, $|e_{00}|^2=\xi(1-\xi)$ and $|e_{01}|+|e_{10}|=1$ by evaluating the two rotated occupation vectors. In this direct sum the actual signed cold jump compresses as
+$$
+V^\ast J_R V=-e_{00}Z+\sqrt{s(1-s)}(e_{10}-e_{01})ZX .
+$$
+The diagonal and off-diagonal summands are orthogonal in each of the two mixed traces because $T$ is diagonal. The spectral powers of $\rho=VTV^\ast$ equal $VT^\beta V^\ast$ for $\beta>0$, so either cold mixed trace is at most $\xi(1-\xi)+m\,s(1-s)$, where $m=a^{2/3}b^{1/3}+a^{1/3}b^{2/3}$. Thus
+$$
+q-M_i\ge(\xi-s)^2+(1-m)s(1-s),\qquad i=1,2 .
+$$
+The scalar $m$ is concave and symmetric in $a,1-a$, by concavity of the weighted geometric means. It increases for $0\le a\le1/2$. At $a=4/25$ the respective cube-root upper bounds $11/20$ and $19/20$ give $m<4/5$. The same conclusion holds at $a=1/9$.
+
+The cold Gibbs cross entropy is $\log(1+R^{-3})+3q\log R$. Subtracting this with coefficient $\alpha(R)$ from the cold energy gives exactly the field in §44.1,
+$$
+\gamma_R[c_R-\lambda_R q+R^2(q-M_1)+R(q-M_2)] .
+$$
+Use $q\le\xi+s$, $\lambda_R<4$, and $(R^2+R)(1-m)(1-s)>272/10>2\lambda_R$. The lower bound is at least $\gamma_R[c_R-\lambda_R(\xi-s)+(R^2+R)(\xi-s)^2]$, which is strictly greater than $\gamma_R(887/1000-1/68)$ by completing the square.
+
+It remains to subtract the warm Gibbs cross entropy minus the full state entropy. The latter equals $S(T)$, so this difference is $D(T\Vert d_2)+3\log2\,(b-a)s$. Put
+$$
+N_0=4a^{2/3}b^{1/3}+2a^{1/3}b^{2/3},\qquad
+N_1=4a^{1/3}b^{2/3}+2a^{2/3}b^{1/3}.
+$$
+The warm polynomial in Theorem 50.1 gives
+$$
+E_2(\rho)-E_2(T;e)=\frac{s}{4}[7(b-a)+2N_0-s(N_0+N_1)]
+\ge\frac74(b-a)s,
+$$
+since $3N_0\ge N_1$ and $s\le1/2$. The one-mode inequality gives $E_2(T;e)\ge\alpha(2)D(T\Vert d_2)$, while $\alpha(R)\le\alpha(16)<\alpha(2)$ and $3\log2\,\alpha(16)=765/1456<7/4$. Since $a<b$, the signed warm remainder is nonnegative. This proves the stronger margin in the two ranges handled by the direct calculation, and the first claim follows by combining the occupation sectors. All expressions use positive powers and continuous entropies on PSD matrices, including the rank-one case $a=0$.
+
