@@ -1,0 +1,14 @@
+## 13. Exact earliest-horizon search by numerical labels
+
+The finite graph of Theorem 9.2 also admits a label-setting algorithm with the actual binary horizon as key. This supplies a direct dominance proof for merging states. For a fixed legal digit pair $(q,r)$, (8.2) gives
+
+$$
+n'=35(n-1)-6\lceil\delta(n-1)\rceil+6q+r.
+$$
+
+If $n_2>n_1$, the corresponding ceiling difference is at most $n_2-n_1$ because $0<\delta<1$ and $n_2-n_1$ is an integer. Therefore the successor difference is at least $29(n_2-n_1)>0$. Every continuation from one graph state is valid for every actual horizon represented by that state, with identical successor states and acceptance. Replacing a label by a smaller horizon consequently gives a smaller horizon throughout any common continuation. Each inverse edge also strictly increases its own horizon.
+
+Initialize the priority queue with the six seeds and retain only the smallest horizon and its exact integer pair at each state. When the queue pops its smallest unsettled label, that label is final. If a smaller path to that state existed, consider its first unsettled state. Its predecessor, if any, already had a settled label no greater than that path's predecessor by induction. The edge and dominance property would have queued the first unsettled state with a label at most its actual prefix horizon, hence smaller than the popped label. The same contradiction follows if this first state was an initial seed. The first accepting state popped returns the true earliest positive horizon. Test horizon zero separately using the original predicate, as in Theorem 9.2.
+
+Each settled state is expanded once. A label stored by the queue extends a path of settled predecessors and has at most the number of graph states inverse steps. In each step the bit length grows by at most a constant, so this algorithm has the same singly exponential bound for exact earliest reconstruction. Independent exact replay of the numerical-label search and the ordered breadth-first search agreed on 84 critical target and rectangle pairs.
+
