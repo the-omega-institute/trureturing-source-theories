@@ -1,0 +1,21 @@
+**Theorem 47.1 (Sharp condition-number bound for a binary pinch).** For any faithful density $\rho$ and any binary orthogonal pinch, with $u$ defined in the same way and $\kappa=\lambda_{\max}(\rho)/\lambda_{\min}(\rho)$, one has
+$$
+K\le c(\kappa)u,
+\qquad
+c(k)=\frac{\sqrt k+1}{\sqrt k-1}\log k,
+\qquad
+c(1)=4.
+$$
+For each $\kappa>1$ the coefficient is optimal across binary pinches, including pinches in a cold marginal eigenbasis of two-mode densities.
+
+Write the pinch as $P=(\rho+U\rho U)/2$ for a Hermitian reflection $U$ and put $H=\rho-P$. The even-power entropy integral in §13 of [the rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md) gives $K\le D(\rho\Vert U\rho U)/4$. In detail, writing $P=\operatorname{diag}(A,B)$ and $C$ for the off-block of $H$, put $M_x=(A+xI)^{-1/2}C(B+xI)^{-1}C^*(A+xI)^{-1/2}$. The entropy increment at $P+tH$ is $\int_0^\infty-\log\det(I-t^2M_x)\,dx$. The scalar inequality $-\log(1-y)\le y/(1-y)$ on $[0,1)$ bounds this increment at $t=1$ by half its derivative. That derivative is $\operatorname{Tr}H\log\rho=D(\rho\Vert U\rho U)/2$.
+
+In an eigenbasis of $\rho$ with eigenvalues $\lambda_i$, Hermiticity of $U$ gives
+$$
+\begin{aligned}
+\tfrac14D(\rho\Vert U\rho U)&=\tfrac18\sum_{i,j}(\lambda_i-\lambda_j)(\log\lambda_i-\log\lambda_j)|U_{ij}|^2,\\
+u&=\tfrac18\sum_{i,j}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2|U_{ij}|^2 .
+\end{aligned}
+$$
+For unequal positive eigenvalues the ratio of the scalar factors is $c(k)$ for their larger-to-smaller ratio $k$. It increases since $c(e^{4x})=4x\coth x$. To attain the constant in the limit, rotate a diagonal qubit density with eigenvalues $a,b$ and $a/b=\kappa$ by angle $\epsilon$. Pinching back to the original basis gives leading terms $\epsilon^2(a-b)\log(a/b)$ and $\epsilon^2(\sqrt a-\sqrt b)^2$ for $K$ and $u$. Placing half of the resulting states with angles $\epsilon$ and $-\epsilon$ on the two warm blocks cancels the marginal off-diagonals and preserves the ratio.
+

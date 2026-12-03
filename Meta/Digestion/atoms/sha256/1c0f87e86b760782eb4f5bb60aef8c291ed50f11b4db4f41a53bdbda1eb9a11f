@@ -1,0 +1,11 @@
+**Proposition 47.3 (Fixed-marginal logarithmic behavior beyond the old energy cutoff).** At the same physical $(r,R)=(2,16)$, there is a faithful two-mode family with fixed cold marginal, $q,s$ strictly inside the rectangle above, and $1/650<E_2<1/600$, for which $K/(u\log(1/u))\to1$ as $u\downarrow0$.
+
+In the cold eigenbasis set $s=1/513$, $A=(1-s)9261/73261$, $B=(1-s)64000/73261$. In warm-first order take the diagonal $(\epsilon,A,s-\epsilon,B)$ and corner entry $\rho_{03}=i\sqrt{\epsilon B}$ with its conjugate at $(3,0)$. The corner block is rank one and the cold marginal is $\operatorname{diag}(s,1-s)$. Mix with weight $\epsilon^2$ of $d_2\otimes\operatorname{diag}(s,1-s)$ to make the state faithful with the same marginal. Before the mix,
+$$
+u=\frac{\epsilon B}{B+\epsilon},
+\qquad K=(B+\epsilon)\log(B+\epsilon)-B\log B-\epsilon\log\epsilon.
+$$
+The mix changes the entropy terms by $O(\epsilon^2|\log\epsilon|)$. For the corner block $Q$, $|(\sqrt Q)_{01}|^2=|Q_{01}|^2/(\operatorname{Tr}Q+2\sqrt{\det Q})$, so the mixed $u$ remains asymptotic to $\epsilon$. Conjugate the state by the cold unitary with rows $(35,-12)/37,(12,35)/37$. Its physical empty occupation is now $(35^2s+12^2(1-s))/37^2$ in the required interval. The warm jump commutes with that unitary. At $\epsilon=0$ the rare cold conditional contributes $s/4$ to the warm energy, and the other conditional, with warm root odds $21/40$, contributes $(1-s)82/73261$. Their sum is $80399/50110524$ in the stated interval. Continuity gives the same strict bounds for small positive $\epsilon$.
+
+The proof reuses the binary-pinch derivative bound and the signed marginal decomposition. The new condition-number estimate and the logarithmic family concern the actual cold-eigenbasis entropy, with the physical cold jump held fixed in the energy comparison. The latter family rules out a uniform bound $K\le C u$ from faithfulness and a fixed cold marginal alone in this sector. Wu's unrestricted signed two-mode inequality and Conjecture 3.14 remain open. [Wu, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+

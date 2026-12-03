@@ -1414,3 +1414,50 @@ In this region the measured envelope of (42.1) can be negative even with its tru
  The replay evaluates the actual signed energies in the rational complex eigenframe and uses outward rational enclosures for the logarithms and positive roots. [Exact replay](../../wu-warm-energy-20261203/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 47. Spectral control of cold pinching entropy
+
+Use the signed CAR conventions of §§45–46. Let $u$ be the squared Hilbert–Schmidt norm of the cold off-block of $\sqrt\rho$ in a cold marginal eigenbasis, and let $K=S(P_\sigma\rho)-S(\rho)$ for the corresponding pinch.
+
+**Theorem 47.1 (Sharp condition-number bound for a binary pinch).** For any faithful density $\rho$ and any binary orthogonal pinch, with $u$ defined in the same way and $\kappa=\lambda_{\max}(\rho)/\lambda_{\min}(\rho)$, one has
+$$
+K\le c(\kappa)u,
+\qquad
+c(k)=\frac{\sqrt k+1}{\sqrt k-1}\log k,
+\qquad
+c(1)=4.
+$$
+For each $\kappa>1$ the coefficient is optimal across binary pinches, including pinches in a cold marginal eigenbasis of two-mode densities.
+
+Write the pinch as $P=(\rho+U\rho U)/2$ for a Hermitian reflection $U$ and put $H=\rho-P$. The even-power entropy integral in §13 of [the rank-two and unequal-temperature volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md) gives $K\le D(\rho\Vert U\rho U)/4$. In detail, writing $P=\operatorname{diag}(A,B)$ and $C$ for the off-block of $H$, put $M_x=(A+xI)^{-1/2}C(B+xI)^{-1}C^*(A+xI)^{-1/2}$. The entropy increment at $P+tH$ is $\int_0^\infty-\log\det(I-t^2M_x)\,dx$. The scalar inequality $-\log(1-y)\le y/(1-y)$ on $[0,1)$ bounds this increment at $t=1$ by half its derivative. That derivative is $\operatorname{Tr}H\log\rho=D(\rho\Vert U\rho U)/2$.
+
+In an eigenbasis of $\rho$ with eigenvalues $\lambda_i$, Hermiticity of $U$ gives
+$$
+\begin{aligned}
+\tfrac14D(\rho\Vert U\rho U)&=\tfrac18\sum_{i,j}(\lambda_i-\lambda_j)(\log\lambda_i-\log\lambda_j)|U_{ij}|^2,\\
+u&=\tfrac18\sum_{i,j}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2|U_{ij}|^2 .
+\end{aligned}
+$$
+For unequal positive eigenvalues the ratio of the scalar factors is $c(k)$ for their larger-to-smaller ratio $k$. It increases since $c(e^{4x})=4x\coth x$. To attain the constant in the limit, rotate a diagonal qubit density with eigenvalues $a,b$ and $a/b=\kappa$ by angle $\epsilon$. Pinching back to the original basis gives leading terms $\epsilon^2(a-b)\log(a/b)$ and $\epsilon^2(\sqrt a-\sqrt b)^2$ for $K$ and $u$. Placing half of the resulting states with angles $\epsilon$ and $-\epsilon$ on the two warm blocks cancels the marginal off-diagonals and preserves the ratio.
+
+**Corollary 47.2 (Faithful intermediate CAR sector).** At $(r,R)=(2,16)$ and cubic exponent, assume $1/10\le q\le11/100$, $1/600\le s\le1/500$, $\kappa\le4096$ and $E_2\le1/3$. The full physical deficit of §46 satisfies
+$$
+\Delta>\frac{4106571979}{3687300000000}-\frac{9617}{15288}E_2+G_{16}
+       +\frac{85}{156}(J_\sigma+R_\sigma).
+$$
+For $E_2\le1/750$ the lower bound after the displayed remainders exceeds $1/4000$. For $E_2\le1/600$ it exceeds $1/16000$.
+
+Keep the exact deficit decomposition in §46. Use the better of $K\le H_s(u)$ and Theorem 47.1. The bound $u\le E_2/2$ applies on the stated energy range. With $\theta=71/156$ and $\alpha=255/(1456\log2)$, one has $\alpha c(4096)=425/196$ and $\alpha c(4096)/2-\theta=9617/15288$. Subtracting this loss from the inherited cold floor proves the bound, and rational substitution proves the two endpoint floors. The accompanying rational-interval replay includes a faithful complex fixture with $E_2\in(161,162)/100000$ and the full older measured bound below zero. It uses the physical cold jump $Z\otimes e$ in its original occupation order. [Exact replay](../../wu-intermediate-spectral-entropy-20261203/replay.py)
+
+**Proposition 47.3 (Fixed-marginal logarithmic behavior beyond the old energy cutoff).** At the same physical $(r,R)=(2,16)$, there is a faithful two-mode family with fixed cold marginal, $q,s$ strictly inside the rectangle above, and $1/650<E_2<1/600$, for which $K/(u\log(1/u))\to1$ as $u\downarrow0$.
+
+In the cold eigenbasis set $s=1/513$, $A=(1-s)9261/73261$, $B=(1-s)64000/73261$. In warm-first order take the diagonal $(\epsilon,A,s-\epsilon,B)$ and corner entry $\rho_{03}=i\sqrt{\epsilon B}$ with its conjugate at $(3,0)$. The corner block is rank one and the cold marginal is $\operatorname{diag}(s,1-s)$. Mix with weight $\epsilon^2$ of $d_2\otimes\operatorname{diag}(s,1-s)$ to make the state faithful with the same marginal. Before the mix,
+$$
+u=\frac{\epsilon B}{B+\epsilon},
+\qquad K=(B+\epsilon)\log(B+\epsilon)-B\log B-\epsilon\log\epsilon.
+$$
+The mix changes the entropy terms by $O(\epsilon^2|\log\epsilon|)$. For the corner block $Q$, $|(\sqrt Q)_{01}|^2=|Q_{01}|^2/(\operatorname{Tr}Q+2\sqrt{\det Q})$, so the mixed $u$ remains asymptotic to $\epsilon$. Conjugate the state by the cold unitary with rows $(35,-12)/37,(12,35)/37$. Its physical empty occupation is now $(35^2s+12^2(1-s))/37^2$ in the required interval. The warm jump commutes with that unitary. At $\epsilon=0$ the rare cold conditional contributes $s/4$ to the warm energy, and the other conditional, with warm root odds $21/40$, contributes $(1-s)82/73261$. Their sum is $80399/50110524$ in the stated interval. Continuity gives the same strict bounds for small positive $\epsilon$.
+
+The proof reuses the binary-pinch derivative bound and the signed marginal decomposition. The new condition-number estimate and the logarithmic family concern the actual cold-eigenbasis entropy, with the physical cold jump held fixed in the energy comparison. The latter family rules out a uniform bound $K\le C u$ from faithfulness and a fixed cold marginal alone in this sector. Wu's unrestricted signed two-mode inequality and Conjecture 3.14 remain open. [Wu, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 追加锚（本行以下为增补区）

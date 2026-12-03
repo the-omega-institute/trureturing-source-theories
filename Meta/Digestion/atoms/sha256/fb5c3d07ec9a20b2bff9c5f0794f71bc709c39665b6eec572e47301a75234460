@@ -1,0 +1,9 @@
+**Corollary 47.2 (Faithful intermediate CAR sector).** At $(r,R)=(2,16)$ and cubic exponent, assume $1/10\le q\le11/100$, $1/600\le s\le1/500$, $\kappa\le4096$ and $E_2\le1/3$. The full physical deficit of §46 satisfies
+$$
+\Delta>\frac{4106571979}{3687300000000}-\frac{9617}{15288}E_2+G_{16}
+       +\frac{85}{156}(J_\sigma+R_\sigma).
+$$
+For $E_2\le1/750$ the lower bound after the displayed remainders exceeds $1/4000$. For $E_2\le1/600$ it exceeds $1/16000$.
+
+Keep the exact deficit decomposition in §46. Use the better of $K\le H_s(u)$ and Theorem 47.1. The bound $u\le E_2/2$ applies on the stated energy range. With $\theta=71/156$ and $\alpha=255/(1456\log2)$, one has $\alpha c(4096)=425/196$ and $\alpha c(4096)/2-\theta=9617/15288$. Subtracting this loss from the inherited cold floor proves the bound, and rational substitution proves the two endpoint floors. The accompanying rational-interval replay includes a faithful complex fixture with $E_2\in(161,162)/100000$ and the full older measured bound below zero. It uses the physical cold jump $Z\otimes e$ in its original occupation order. [Exact replay](../../wu-intermediate-spectral-entropy-20261203/replay.py)
+
