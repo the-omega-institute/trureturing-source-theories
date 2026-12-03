@@ -1,0 +1,56 @@
+**Theorem 17.3 (Positive continuation, strict rate interval and minimal alphabet size).** There is $v_0>0$ and a real-analytic function $k(v)$ near zero with $k(0)=k_*$ such that, for every $0<v<v_0$,
+
+$$
+\epsilon=v^5,\qquad
+P_v=\frac1{2(k(v)+\epsilon+1)}
+\begin{pmatrix}k(v)&\epsilon&1\\\epsilon&k(v)&1\end{pmatrix}>0
+$$
+
+has exactly three maximizing products at $z_0=1/5$. Their row parameters are $1/2,p(v),1-p(v)$, with $p(0)=p_*$, and their column marginals are the unique Hölder responses. If $\sigma_c(v),\sigma_o(v)$ are their logarithmic affinity slopes and $\ell_v=-\log F_v$, put
+
+$$
+I_c=\ell_v(z_0)+z_0\sigma_c(v),\qquad
+I_o=\ell_v(z_0)+z_0\sigma_o(v).
+$$
+
+Then $0<I_c<I_o<I_{P_v}$. For every $I_c<R<I_o$, in both sampling classes of §16,
+
+$$
+e_{P_v}(R)>\sup_{0<z<1}\frac{\ell_v(z)-(1-z)R}{z}
+=\frac{\ell_v(z_0)-(1-z_0)R}{z_0}.
+$$
+
+Equality holds at $R=I_c,I_o$. Thus total alphabet size $|\mathcal X|+|\mathcal Y|=5$ is sufficient and necessary for a strict asymmetric positive-rate gap, even allowing zero cells in the smaller alphabets.
+
+Proof. At $z_0$, the unnormalized profiled sum for this perturbation is
+
+$$
+G(p,k,v)=[k^{1/5}p^{4/5}+v(1-p)^{4/5}]^5
++[vp^{4/5}+k^{1/5}(1-p)^{4/5}]^5+C(p).
+$$
+
+It is real analytic near the three interior maxima with $k>0$, and invariant under $p\mapsto1-p$. The implicit-function theorem at the nondegenerate ordered maximum gives a stationary branch $p=p(k,v)$ near $p_*$. For its height excess over the center,
+
+$$
+\Phi(k,v)=G(p(k,v),k,v)-G(1/2,k,v),\qquad
+\partial_k\Phi(k_*,0)=A(p_*)-1/8>0.
+$$
+
+The derivative of the optimizing $p$ contributes zero by stationarity. A second implicit-function theorem therefore gives $k(v)$ with $\Phi(k(v),v)=0$. The center stays stationary by reflection, and reflection gives the third branch.
+
+This continues global coexistence, not just stationary ties. Choose three disjoint closed interior neighborhoods of the original maxima small enough that $G_{pp}<0$ on each at $(k_*,0)$. On the compact complement the original value is separated from its maximum by a strictly positive amount. Uniform convergence of $G$ on $[0,1]$ preserves that exclusion, and uniform $C^2$ convergence on the neighborhoods preserves strict concavity there. Each neighborhood thus has exactly one maximizing critical point, the branch just constructed, and their tied heights make all three global, with no others. Normalization and taking the positive power $z_0$ preserve the maximizing set. The uniquely optimized column marginal is positive and strictly concave in its column directions.
+
+The partial tilt derivatives converge as $v\downarrow0$: the only potentially singular new terms contain $\epsilon^{z_0}\log\epsilon\to0$, while all three row and column marginals stay interior. Thus $\sigma_o(v)-\sigma_c(v)\to\Delta/(5H)>0$. The active tilted laws have exactly the two displayed mutual informations, by Lemma 16.2 and $D-I=-\sigma$. They have positive information: the first two columns of $P_v^{\circ z_0}$ have nonzero determinant since $k(v)>\epsilon$, and multiplication by positive row and column factors preserves rank. Their divergences $D_c,D_o$ to $P_v$ are also positive: equality would make the tilt $P_v$, hence its product $Q=P_v$ by full-support Gibbs equality, contrary to that rank. Comparing the affine minimum with $\nu=P_v$ gives
+
+$$
+z_0D_j+(1-z_0)I_j=\ell_v(z_0)\le(1-z_0)I_{P_v},\qquad j=c,o,
+$$
+
+so $I_j<I_{P_v}$. At zero the exact information separation is $I_o-I_c=\Delta/(25H)$; continuity makes it positive for the asserted positive perturbations.
+
+For $I_c<R<I_o$, every feasible $\nu$ has $D(\nu\|P_v)\ge[\ell_v(z_0)-(1-z_0)R]/z_0$. Equality forces $I_\nu=R$ and makes $\nu$ an affine minimizer at $z_0$. The complete three-product classification and Lemma 16.2 allow only $I_c$ or $I_o$, a contradiction. Compactness makes the inequality strictly positive at the constrained minimum. Interpolating the two active points $(I_j,D_j)$ in the information-divergence plane proves that every dual affine bound is at most the displayed line, while the $z_0$ bound attains it. The active tilted laws prove equality at the two endpoints. This establishes an asymmetric low-rate gap; it does not require opposed signs of the slopes or assert that $z_0$ minimizes $F_v$.
+
+If either alphabet is a singleton, every law is independent, giving exponent and dual zero at all $R>0$. Every pair with total size below five is either of this kind or binary-binary, which Theorem 17.1 covers including all zero-cell cases. The positive $2\times3$ construction proves sufficiency at five and completes minimality.
+
+The inputs for this appendix are the supplied derivations `binary-hoeffding-zero-cells.txt` and `rectangular-rate-gap.txt`, and the rational arithmetic in `rectangular-certificate.py` and `ternary-certificate.py` (2026-12-03). Codex assembled the proofs and the self-contained replay above; no private path is needed to check its inequalities. Earlier source bytes, numbering, authorship, metadata and licenses are retained. Independent audit and release are caller-owned.
+

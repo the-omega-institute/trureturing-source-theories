@@ -1013,3 +1013,240 @@ For the block assertion, condition on the first symbols as in Theorem 15.5. Inte
 The supplied derivations are `universal-chernoff/hoeffding-transfer.txt`, `ternary-obstruction.txt`, `ternary-certificate.py`, `ternary-semigroup.txt` and `triangular-support.txt` (2026-12-03), assembled here by Codex with the exact-rational certificate replayed. The local extracts of Tomamichel–Hayashi v3 and Lapidoth–Pfister v3 were read for the cited scope. Independent audit and release are caller-owned; this continuation asserts ordinary mathematical proofs and finite rational calculations, with no external-priority or Lean-verification claim. Earlier manuscript bytes, numbering, authorship, source metadata and licenses are retained.
 
 ## 追加锚（本行以下为增补区）
+
+## 17. Zero-cell binary rates and the minimal rectangular asymmetric gap
+
+This appendix follows merged [Theory #265](https://github.com/the-omega-institute/trureturing-source-theories/pull/265), at canonical `dev` revision `968be6cdba0a49993a071624989f9e14368bb0e5`. It completes the zero-cell rate boundary left explicit in Theorem 16.1, then gives a strictly positive $2\times3$ asymmetric Hoeffding duality gap of minimal total alphabet size. The sampling classes, errors, $e_P(R)$, $F$, $\ell$ and $I_z^{\downarrow\downarrow}$ are those of §16, now with $D(\nu\|P)=+\infty$ unless $\nu$ is supported on $S=\operatorname{supp}P$. Zero to a positive power is zero. The Tomamichel–Hayashi and Lapidoth–Pfister antecedents and the external product-experiment scope in §16 remain in force: in particular Lapidoth–Pfister already established general failure and a ternary example. This section asserts neither priority nor a $2\times3$ symmetric Chernoff gap; the positive $3\times3$ symmetric gap remains Theorem 16.4 and Corollary 16.5. It makes no additional UC-network reduction or Lean-proof claim.
+
+**Theorem 17.1 (Every nonnegative binary law, at every positive rate).** For any normalized nonnegative $2\times2$ law $P$, every $R>0$, and either sampling class of Theorem 16.1,
+
+$$
+e_P(R)=\min_{\substack{\nu\in\Delta(S)\\ I_\nu\le R}}D(\nu\|P)
+=\sup_{0<z<1}\frac{\ell(z)-(1-z)R}{z}
+=\sup_{0<z<1}\frac{1-z}{z}\bigl(I_z^{\downarrow\downarrow}(X:Y)-R\bigr).
+$$
+
+The value is zero for $R\ge I_P$. In particular, for $P=\operatorname{diag}(1/2,1/2)$ it is $[\log2-R]_+$, despite the corner of $\ell$ at $z=1/2$.
+
+Proof. If $\det P=0$, $P$ is a product (also when a marginal is deterministic), so $a_n(R)\ge1-e^{-nR}$, $F(z)=1$ and all asserted values are zero. Otherwise relabel one coordinate so $\det P>0$. The diagonal entries are positive; the support is full, triangular up to transposition, or diagonal. The full-support case is Theorem 16.3.
+
+The type proof of Theorem 16.1 applies on $\Delta(S)$: unsupported types have $P$-probability zero, supported types approximate every supported law, and $D(\cdot\|P)$ is continuous on this compact simplex. Only approximation of $I_\nu=R>0$ from below needs repair. For triangular support write $\nu=\left(\begin{smallmatrix}x&1-x-y\\0&y\end{smallmatrix}\right)$. Then
+
+$$
+I_\nu=-(1-x)\log(1-x)-(1-y)\log(1-y)+(1-x-y)\log(1-x-y).
+$$
+
+Positive information forces $x,y>0$. Mixing toward the supported off-diagonal point replaces them by $(1-\epsilon)x,(1-\epsilon)y$. Where $1-x-y>0$, the partial derivatives are $\log[(1-x)/(1-x-y)]$ and $\log[(1-y)/(1-x-y)]$, both strictly positive. Thus every such mixture strictly lowers information. If initially $x+y=1$, the same conclusion follows by continuity at zero and strict decrease on every positive mixture interval. Divergence tends to its original value. For diagonal support, $I_\nu=h(x)$ for $\nu=\operatorname{diag}(x,1-x)$; mix toward its more massive diagonal point, choosing either at equality. Binary entropy strictly decreases from any positive value and divergence remains continuous. These support-preserving approximations supply precisely the missing converse boundary step; compactness supplies the direct bound as before. This proves the constrained type formula for both sampling classes.
+
+The Gibbs argument of Lemma 16.2 remains valid on $S\cap\operatorname{supp}Q$, giving
+
+$$
+\ell(z)=\min_{\nu\in\Delta(S)}\{zD(\nu\|P)+(1-z)I_\nu\}.
+$$
+
+Its equality classification also remains valid: all minimizers are normalized tilts of maximizing products and each such product is the product of its tilt's marginals. For triangular $P$, Proposition 16.7 gives either a unique interior optimizer or a reflected pair with identical partial tilt derivatives. Hence $\ell$ is differentiable at every interior $z$, including its bifurcation. Indeed on a closed interior tilt interval the partial derivatives of the affinity are continuous on the compact product simplex, using $t^{1-z}\log t\to0$ at $t=0$ and omitting $P$'s zero cells; the compact envelope argument applies.
+
+For unequal diagonal $P=\operatorname{diag}(r,t)$, Proposition 15.4 gives
+
+$$
+F(z)=\begin{cases}\max(r,t)^z,&0<z\le1/2,\\
+(r^{z/(2z-1)}+t^{z/(2z-1)})^{2z-1},&1/2<z<1.
+\end{cases}
+$$
+
+At $z=1/2$ the unique optimizer is the larger diagonal point mass. Its partial logarithmic derivative is $\log\max(r,t)$, and the same compact envelope argument proves differentiability there; away from that order the optimizer is unique as well. Thus in both triangular and unequal-diagonal cases $\ell$ is differentiable and concave, with continuous derivative. For every active tilt $\nu_z$,
+
+$$
+I_{\nu_z}=\ell(z)-z\ell'(z),\qquad
+\ell'(z)=D(\nu_z\|P)-I_{\nu_z}.
+$$
+
+Comparison with any supported point mass $\delta$ gives $(1-z)I_{\nu_z}\le zD(\delta\|P)$, hence $I_{\nu_z}\to0$ at zero. Comparison with $P$ gives $zD(\nu_z\|P)\le(1-z)I_P$, hence $\nu_z\to P$ and $I_{\nu_z}\to I_P$ at one. The continuous information therefore attains every $0<R<I_P$. The active tilt at that information attains the affine lower bound, proving the Rényi equality. For $R\ge I_P$, use $P$ in the constrained minimum and let $z\uparrow1$ in the dual, whose value tends to zero.
+
+Finally, on balanced diagonal support $D(\nu\|P)=\log2-I_\nu$, and every entropy in $[0,\log2]$ occurs. This proves the stated constrained minimum. Here $\ell(z)=z\log2$ for $z\le1/2$ and $(1-z)\log2$ for $z\ge1/2$. For $R<\log2$ the dual is attained at $1/2$ and equals $\log2-R$; for $R\ge\log2$ its supremum is zero as $z\uparrow1$. At $z=1/2$ every product with common marginal $(p,1-p)$ maximizes and its normalized tilt is $\operatorname{diag}(p,1-p)$. Their entropies fill the entire missing subgradient interval; differentiability at this balanced corner is neither true nor needed.
+
+**Theorem 17.2 (Exact rectangular coexistence and its slope difference).** Put $z_0=1/5$ and, for $0\le p\le1$,
+
+$$
+A(p)=p^4+(1-p)^4,\quad C(p)=(p^{4/5}+(1-p)^{4/5})^5,\quad
+K(y)=\frac{2-C(p)}{A(p)-1/8},\qquad p=\frac{y^5}{1+y^5},\quad y>1.
+$$
+
+Define $B(w)$ and the exact root by
+
+$$
+\begin{aligned}
+B(w)&=7w^{10}+146w^9+1295w^8+6342w^7+18599w^6+33054w^5\\
+&\quad+34212w^4+18520w^3+3944w^2-272w-160,\\
+B(w_*)&=0,\quad w_*>0,\quad
+y_* =\frac{w_*+2+\sqrt{(w_*+2)^2-4}}2,\\
+\frac{1488203562409}{10^{12}}&<y_*<\frac{1488203562410}{10^{12}},\quad
+p_* =\frac{y_*^5}{1+y_*^5},\quad k_* =K(y_*).
+\end{aligned}
+$$
+
+For $P_0=[\left(\begin{smallmatrix}k_*&0&1\\0&k_*&1\end{smallmatrix}\right)]/[2(k_*+1)]$, exactly three products maximize the $z_0$ affinity. Their row marginals are $(p,1-p)$ with $p=1/2,p_*,1-p_*$; their unique column marginals are
+
+$$
+q(p)=\frac{(k_*p^4,\ k_*(1-p)^4,\ C(p))}{H},\qquad H=k_*/8+2.
+$$
+
+All three are nondegenerate maxima after profiling over $q$. Write $\sigma_c,\sigma_o$ for the central and either ordered logarithmic affinity derivative, respectively. With $t=1-p_*$, $C=C(p_*)$, and
+
+$$
+\begin{aligned}
+\Delta={}&-25k_*[p_*^4\log p_*+t^4\log t]\\
+&-5C\left[\log C+\frac{y_*^4\log p_*+\log t}{y_*^4+1}\right]
+-\frac{25k_*}{8}\log2,
+\end{aligned}
+$$
+
+the exact slope difference and its strict certificate are
+
+$$
+\frac{14}{100}<\Delta<\frac{15}{100},\qquad
+\sigma_o-\sigma_c=\frac{\Delta}{5H}>0.
+$$
+
+Proof. For a fixed row marginal and any tilt, put $c_j=\sum_iP_{ij}^z u_i^{1-z}$. Hölder, or strict concavity in the column marginal, gives the unique best response $q_j=c_j^{1/z}/\sum_l c_l^{1/z}$ when all $c_j>0$, and the optimized affinity $(\sum_jc_j^{1/z})^z$. Thus for the unnormalized table at $z_0$ the profiled sum is $H(p)=k_*A(p)+C(p)$ and the normalized affinity is $(H(p)/[2(k_*+1)])^{1/5}$. At $p=1/2$ it is based on $H=k_*/8+2$.
+
+Exact differentiation gives
+
+$$
+K'(y)=\frac{160y^{13}(y-1)(y+1)(y^2+1)B(y+y^{-1}-2)}{(7y^{10}+10y^5+7)^2(y^4+y^3+y^2+y+1)^3}.
+$$
+
+The coefficients of $B$ have exactly one sign change, $B(0)<0$, and its leading coefficient is positive. Descartes' rule, counting multiplicity, gives exactly one positive root, and it is simple. Since $y+y^{-1}-2$ strictly increases on $y>1$, $K$ strictly decreases to $y_*$ and strictly increases thereafter, with $K''(y_*)>0$. Also $K(1+)=16/15$, so $k_*<16/15$. For $p>1/2$,
+
+$$
+H(1/2)-H(p)=(A(p)-1/8)(K(y)-k_*)\ge0,
+$$
+
+with equality only at $p_*$. Reflection supplies $1-p_*$. The endpoints are strictly lower, since $K$ strictly increases beyond $y_*$ and has its finite limit at infinity. The center is nondegenerate because $A''(1/2)=6$ and $H''(1/2)=6(k_*-16/15)<0$. At $p_*$ the displayed difference and $K''(y_*)>0$ prove a strictly negative second derivative. Thus these are all global maxima, each interior, and their column responses are the stated positive vectors.
+
+For general tilt at fixed $k_*$ set
+
+$$
+H_z(p)=k_*[p^{(1-z)/z}+(1-p)^{(1-z)/z}]
++(p^{1-z}+(1-p)^{1-z})^{1/z}.
+$$
+
+Differentiation at $z_0$ gives the first two terms in $\Delta$ for the ordered point and $\partial_zH_z(1/2)|_{z_0}=(25k_*/8)\log2$ for the center. The logarithmic derivative of $(H_z/[2(k_*+1)])^z$ at a tie differs by $z_0\Delta/H$, giving the formula. Profiling has not changed the partial tilt slope of each active product: the unique interior column optimum has zero derivative in its feasible column directions. The following standalone Python replay proves the root bracket and strict rational bounds. It uses only rational arithmetic. For $1\le x\le2$, the 16-term logarithm sum has positive remainder at most $2a^{33}/[33(1-a^2)]$, $a=(x-1)/(x+1)$; reduction by powers of two and $\log x=-\log(1/x)$ cover the other arguments.
+
+```python
+from fractions import Fraction as Q
+def iv(x):
+    return x if isinstance(x, tuple) else (Q(x), Q(x))
+def add(x, y):
+    a, b = iv(x); c, d = iv(y)
+    return a+c, b+d
+def scale(x, c):
+    return tuple(sorted(a*c for a in iv(x)))
+def mul(x, y):
+    v = [a*b for a in iv(x) for b in iv(y)]
+    return min(v), max(v)
+def div(x, y):
+    a, b = iv(y)
+    assert a > 0
+    return mul(x, (1/b, 1/a))
+def power(x, n):
+    a, b = iv(x)
+    assert a >= 0
+    return a**n, b**n
+def logs(x):
+    assert 1 <= x <= 2
+    a = (x-1)/(x+1)
+    v = 2*sum(a**(2*j+1)/Q(2*j+1) for j in range(16))
+    return v, v+2*a**33/(33*(1-a*a))
+def logp(x):
+    assert x >= 1
+    k = 0
+    while x > 2:
+        x /= 2; k += 1
+    return add(logs(x), scale(logs(Q(2)), k))
+def logiv(x):
+    a, b = iv(x)
+    return logp(a)[0], logp(b)[1]
+def logprob(x):
+    return scale(logiv(div(1, x)), -1)
+def B(w):
+    v = Q(0)
+    for c in (7,146,1295,6342,18599,33054,34212,18520,3944,-272,-160):
+        v = v*w+c
+    return v
+y = Q(1488203562409, 10**12), Q(1488203562410, 10**12)
+assert B(y[0]+1/y[0]-2) < 0 < B(y[1]+1/y[1]-2)
+fifth = power(y, 5)
+p = tuple(a/(1+a) for a in fifth)
+t = div(1, add(fifth, 1))
+y4 = power(y, 4)
+C = div(power(add(y4, 1), 5), power(add(fifth, 1), 4))
+A = add(power(p, 4), power(t, 4))
+k = div(add(2, scale(C, -1)), add(A, Q(-1, 8)))
+assert 0 < k[0] <= k[1] < Q(16, 15)
+outer = add(mul(power(p, 4), logprob(p)), mul(power(t, 4), logprob(t)))
+inner = div(add(mul(y4, logprob(p)), logprob(t)), add(y4, 1))
+ordered = add(scale(mul(k, outer), -25), scale(mul(C, add(logiv(C), inner)), -5))
+central = scale(mul(k, logiv(2)), Q(25, 8))
+delta = add(ordered, scale(central, -1))
+assert Q(14, 100) < delta[0] < delta[1] < Q(15, 100)
+print("EXACT_RECTANGULAR_COEXISTENCE_CERTIFICATE_PASSED")
+```
+
+**Theorem 17.3 (Positive continuation, strict rate interval and minimal alphabet size).** There is $v_0>0$ and a real-analytic function $k(v)$ near zero with $k(0)=k_*$ such that, for every $0<v<v_0$,
+
+$$
+\epsilon=v^5,\qquad
+P_v=\frac1{2(k(v)+\epsilon+1)}
+\begin{pmatrix}k(v)&\epsilon&1\\\epsilon&k(v)&1\end{pmatrix}>0
+$$
+
+has exactly three maximizing products at $z_0=1/5$. Their row parameters are $1/2,p(v),1-p(v)$, with $p(0)=p_*$, and their column marginals are the unique Hölder responses. If $\sigma_c(v),\sigma_o(v)$ are their logarithmic affinity slopes and $\ell_v=-\log F_v$, put
+
+$$
+I_c=\ell_v(z_0)+z_0\sigma_c(v),\qquad
+I_o=\ell_v(z_0)+z_0\sigma_o(v).
+$$
+
+Then $0<I_c<I_o<I_{P_v}$. For every $I_c<R<I_o$, in both sampling classes of §16,
+
+$$
+e_{P_v}(R)>\sup_{0<z<1}\frac{\ell_v(z)-(1-z)R}{z}
+=\frac{\ell_v(z_0)-(1-z_0)R}{z_0}.
+$$
+
+Equality holds at $R=I_c,I_o$. Thus total alphabet size $|\mathcal X|+|\mathcal Y|=5$ is sufficient and necessary for a strict asymmetric positive-rate gap, even allowing zero cells in the smaller alphabets.
+
+Proof. At $z_0$, the unnormalized profiled sum for this perturbation is
+
+$$
+G(p,k,v)=[k^{1/5}p^{4/5}+v(1-p)^{4/5}]^5
++[vp^{4/5}+k^{1/5}(1-p)^{4/5}]^5+C(p).
+$$
+
+It is real analytic near the three interior maxima with $k>0$, and invariant under $p\mapsto1-p$. The implicit-function theorem at the nondegenerate ordered maximum gives a stationary branch $p=p(k,v)$ near $p_*$. For its height excess over the center,
+
+$$
+\Phi(k,v)=G(p(k,v),k,v)-G(1/2,k,v),\qquad
+\partial_k\Phi(k_*,0)=A(p_*)-1/8>0.
+$$
+
+The derivative of the optimizing $p$ contributes zero by stationarity. A second implicit-function theorem therefore gives $k(v)$ with $\Phi(k(v),v)=0$. The center stays stationary by reflection, and reflection gives the third branch.
+
+This continues global coexistence, not just stationary ties. Choose three disjoint closed interior neighborhoods of the original maxima small enough that $G_{pp}<0$ on each at $(k_*,0)$. On the compact complement the original value is separated from its maximum by a strictly positive amount. Uniform convergence of $G$ on $[0,1]$ preserves that exclusion, and uniform $C^2$ convergence on the neighborhoods preserves strict concavity there. Each neighborhood thus has exactly one maximizing critical point, the branch just constructed, and their tied heights make all three global, with no others. Normalization and taking the positive power $z_0$ preserve the maximizing set. The uniquely optimized column marginal is positive and strictly concave in its column directions.
+
+The partial tilt derivatives converge as $v\downarrow0$: the only potentially singular new terms contain $\epsilon^{z_0}\log\epsilon\to0$, while all three row and column marginals stay interior. Thus $\sigma_o(v)-\sigma_c(v)\to\Delta/(5H)>0$. The active tilted laws have exactly the two displayed mutual informations, by Lemma 16.2 and $D-I=-\sigma$. They have positive information: the first two columns of $P_v^{\circ z_0}$ have nonzero determinant since $k(v)>\epsilon$, and multiplication by positive row and column factors preserves rank. Their divergences $D_c,D_o$ to $P_v$ are also positive: equality would make the tilt $P_v$, hence its product $Q=P_v$ by full-support Gibbs equality, contrary to that rank. Comparing the affine minimum with $\nu=P_v$ gives
+
+$$
+z_0D_j+(1-z_0)I_j=\ell_v(z_0)\le(1-z_0)I_{P_v},\qquad j=c,o,
+$$
+
+so $I_j<I_{P_v}$. At zero the exact information separation is $I_o-I_c=\Delta/(25H)$; continuity makes it positive for the asserted positive perturbations.
+
+For $I_c<R<I_o$, every feasible $\nu$ has $D(\nu\|P_v)\ge[\ell_v(z_0)-(1-z_0)R]/z_0$. Equality forces $I_\nu=R$ and makes $\nu$ an affine minimizer at $z_0$. The complete three-product classification and Lemma 16.2 allow only $I_c$ or $I_o$, a contradiction. Compactness makes the inequality strictly positive at the constrained minimum. Interpolating the two active points $(I_j,D_j)$ in the information-divergence plane proves that every dual affine bound is at most the displayed line, while the $z_0$ bound attains it. The active tilted laws prove equality at the two endpoints. This establishes an asymmetric low-rate gap; it does not require opposed signs of the slopes or assert that $z_0$ minimizes $F_v$.
+
+If either alphabet is a singleton, every law is independent, giving exponent and dual zero at all $R>0$. Every pair with total size below five is either of this kind or binary-binary, which Theorem 17.1 covers including all zero-cell cases. The positive $2\times3$ construction proves sufficiency at five and completes minimality.
+
+The inputs for this appendix are the supplied derivations `binary-hoeffding-zero-cells.txt` and `rectangular-rate-gap.txt`, and the rational arithmetic in `rectangular-certificate.py` and `ternary-certificate.py` (2026-12-03). Codex assembled the proofs and the self-contained replay above; no private path is needed to check its inequalities. Earlier source bytes, numbering, authorship, metadata and licenses are retained. Independent audit and release are caller-owned.
+
+## 追加锚（本行以下为增补区）
