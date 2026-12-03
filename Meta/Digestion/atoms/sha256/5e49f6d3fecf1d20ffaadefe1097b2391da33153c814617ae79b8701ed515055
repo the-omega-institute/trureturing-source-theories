@@ -1,0 +1,6 @@
+**引理 17.1 (Minimum support of a nonzero mask gain).** Over every $\mathbb Z/q$ with $q\ge2$, a cycle on $G_t$ of nonzero gain has at least nine supported edges. A unit-gain cycle of support nine exists on every source row.
+
+*Proof.* At each internal path vertex the boundary equation uses two unit signs, so after normalization the coefficients are constant along each horizontal path. A nonzero coefficient occupies the entire path. If the source total vector $T$ is nonzero, its support has no degree-one vertex because its equation there would be $\pm T_e=0$. Since the source is simple, that support has at least three rows. Each such row uses at least four physical edges, giving at least twelve edges.
+
+If $T=0$ and the gain is nonzero, some row has $U+Q\ne0$. On that row $P+L=-(U+Q)$ is also nonzero. The path pairs $UP,UL,QP,QL$ have total lengths $9,8,10,9$ respectively. Three horizontal paths use at least twelve edges. With at most eight edges the only possible support is the full $U$ and $L$ paths of this row. It has no verticals. At the upper tail of the row, the sole surviving incident coefficient is the signed nonzero $U$, a contradiction. All comparisons take place in $\mathbb Z/q$, including the test for $T=0$ and the case of increments of order two. The signed upper connector $U-P$ has unit gain and nine edges.
+
