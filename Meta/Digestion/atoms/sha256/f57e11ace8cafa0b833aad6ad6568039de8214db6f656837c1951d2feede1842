@@ -1,0 +1,40 @@
+## 51. An operator reverse on new common mass inside the central strip
+
+Use exactly the calibrated gauge-invariant quasi-free fermionic family of §§36–40 and the common spin coordinates of §50. The reference is the connected real, zero-onsite Jacobi KMS state at inverse temperature $1$, with hopping $t>0$ except for $0<s<t$ at $(4,5)$. The observation is on sites $1,2$, the retained subsystem starts at site $2$, and the input perturbations have four onsite fields and changes to the first two bonds. Assume the original small-coupling and cutoff hypotheses, including $12t<1$ and $(12t)^3<y^2$, the positive-bond analytic inverse branch with a uniform faithful collar, and complementary occupations $p_-+p_+=1$, $p_+<1/2$, with a sufficiently small positive displacement $p_+-d_+(t,s)$ from the reference occupation. Keep the original transverse tie, its fixed positive $a$, $\tau,k,b(a)$, and $\gamma>0$. Keep the finite $M$ chosen in §39, satisfying $M>1+\max_jL_{1j}+|C_2-C_1|$ and $M>\eta_*+1$ with the original midpoint $C_i$ and §41 constant $\eta_*$. Both inputs and the reference delete the same bond $(N,N+1)$, and recovery is ordinary Petz using that cut reference. Use every sufficiently large even $N-4$, the rounded counts (127), and the exact calibration (128). Independent copies and arbitrary collective effects are allowed. All four offsets (129), nonzero physical-site hopping covariances, and both actual nulls and recovered alternatives are retained. No further smallness of $a$, freely chosen orbital rotation, numerical inverse certificate, or subsequence is assumed.
+
+Write $n=\sqrt m$, $s_i=A_i-B_1$ and $v=B_2-B_1$. The original physical ordering gives $s_i>v>0$. In each block let
+
+$$
+X_j=S_j e^{-g_{j,m}K_j},\quad \Omega_B=(X_1+X_2)/2,\quad
+\xi_{i,B}=e^{-g_{i,m}^{\rho}K_i^{\rho}}/Z_{i,d},\quad
+w_i(B)=v_BR_i(B)Z_{i,d}.
+$$
+
+Here $K_j$ is the sum of the actual one-copy low-orbital projections restricted to $\operatorname{Sym}^d(\mathbb C^2)$; scalar occupation and determinant factors remain in $R_i,S_j$. Thus $\sum_Bw_i(B)=1$ and $\sum_Bv_BR_i(B)\le1$. The mixture is the arithmetic sum of two whole tensor powers. Retain $t_{ij,m},H_{ij,m},Q_{ij,m},J_m$, $W_i=Z+D_i$ and $h_{ij}$ from §50, with $\Sigma=V\Xi\Xi^T>0$ and $d/m\to\Delta$ under either null. Put $p_m=\max_iH_{i1,m}$, $q_m=\max_iH_{i2,m}$, $p=\max_ih_{i1}$ and $q=\max_ih_{i2}$.
+
+Choose fixed constants
+
+$$
+\begin{aligned}
+R&=\frac{\min_i s_i^2}{v^2}>1,& R_*&=(1+R)/2,&
+X&=\frac{R_*e^{g_2}}{e^{g_2}-1+R_*},&\zeta&=\tfrac12\log X,\\
+c(\zeta,r)&=\frac{(e^\zeta-1)(1-e^{-r})}{1-e^{\zeta-r}},&
+\kappa_0&=\tfrac12\Delta\zeta(\min_i s_i^2-v^2),&
+\beta_0&=\min(p,\kappa_0)/64>0.
+\end{aligned}
+$$
+
+For the actual low-orbital projections $P_{j,m}$ define
+
+$$
+\nu_m=\left\|e^{\zeta P_{1,m}/2}e^{-g_{2,m}P_{2,m}}e^{\zeta P_{1,m}/2}\right\|,
+\qquad D_{i,m}^{\rm tilt}=\frac dn(\zeta t_{i1,m}-\log\nu_m).
+$$
+
+The following event of whole blocks is one common projection, fixed independently of the threshold and the null label:
+
+$$
+S_m=\{p_m>8\beta_0,\ \min_iD_{i,m}^{\rm tilt}\ge8\beta_0,
+\quad p_m-2\beta_0<J_m<p_m-\beta_0\}.
+$$
+
