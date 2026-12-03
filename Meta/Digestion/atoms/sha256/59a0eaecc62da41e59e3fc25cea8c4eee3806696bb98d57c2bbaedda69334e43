@@ -1,0 +1,4 @@
+## 11. Open-cycle criteria beyond uniformly negative vertex changes
+
+This section extends Weighted Synchronized Quadratic Strips at Theory dev `e4f9689dd8606a769540992640be9db18ff89524`. It removes the strict negative-margin hypothesis on vertex changes in Theorem 10.1 and Corollary 10.3. The width-one physical model, the common irrational displacement class, and the self-loop identities and coverage remain unchanged. A zero cycle of open suprema is allowed, including cases with infinitely many actual normalized rows.
+

@@ -914,3 +914,151 @@ The exact replay from the zero seed checked 8,192 steps and observed 5,746 disti
 *Proof.* The best uncut gains are $\beta x_n$ at $a$ and $-2+\beta\max_{j<n}x_j$ at $b$, by the same telescoping and switching-cost argument as in Example 10.2. Density gives the stated accumulation set. Write $p$ for the projection onto an edge's uncut guard and put $d=x-p$. Use potentials $\Phi_a(x)=\beta x$ and $\Phi_b(x)=0$. For any edge, the excess of potential increase over physical mean gain is $|d|/2-\beta d$ on an $a$ self-loop, $|d|/2$ on a $b$ self-loop, and at least $2-\beta$ on a cross edge. These are nonnegative. Telescoping and uncut rotation prove $V=0$. A periodic word with vertex changes loses at a positive rate by the cross-edge lower bound. A loop-only period of length $p_0$ has net uncut displacement $D_0=p_0\alpha-r\ne0$ for an integer $r$. Over $q$ periods the total absolute overshoot is at least $q|D_0|-1$. If $\beta<1/2$ the loss is at least $(1/2-\beta)$ times that overshoot and hence the rate is strictly negative. For $\beta=1/2$ the positive $a$ self-loop attains rate zero. $\square$ [Exact physical fixture](../q61-bounded-optimal-switches-20261204/dense-fixture.txt)
 
 ## 追加锚（本行以下为增补区）
+
+## 11. Open-cycle criteria beyond uniformly negative vertex changes
+
+This section extends Weighted Synchronized Quadratic Strips at Theory dev `e4f9689dd8606a769540992640be9db18ff89524`. It removes the strict negative-margin hypothesis on vertex changes in Theorem 10.1 and Corollary 10.3. The width-one physical model, the common irrational displacement class, and the self-loop identities and coverage remain unchanged. A zero cycle of open suprema is allowed, including cases with infinitely many actual normalized rows.
+
+**定理 11.1 (Exact baseline equality from open vertex-change cycles).** Retain the complete two-state Bob model with free endpoints, finite primitive Alice graph with $m$ vertices, exact data in $K=\mathbb Q(\sqrt2)$, invariant interval $X=[0,1]$, and spatial unit $L=1$ of Theorem 10.1. Every nonconstant uncut branch is a translation $x\mapsto x+\kappa_e$ with mean gain $\tau_e$, where $\kappa_e\in\alpha+\mathbb Z$ for a common irrational $\alpha\in K\cap(0,1)$. Regular phases have a unique physical representative and advance by $R(t)=\{t+\alpha\}$. Constant branches and strict clipping sides retain their actual gains and reset outputs. At every literal phase, every vertex has an eligible uncut self-loop, and every uncut self-loop at $v$ satisfies
+
+$$
+\tau_e=c+H_v\kappa_e,\qquad \Phi_v(x)=H_vx,
+\qquad c,H_v\in K.
+\tag{11.1}
+$$
+
+Allow arbitrary nonself reduced rewards
+
+$$
+r_e(x)=\tau_e-c+\Phi_v(x)-\Phi_w(x+\kappa_e),
+\qquad e:v\to w,
+\tag{11.2}
+$$
+
+on their actual uncut guards. Vertex changes need only be available on their native open cells, as in Corollary 10.3.
+
+Refine the finite physical partition by all guard, carry, validity and reset-formula boundaries. Construct the finite directed multigraph $\mathcal O$ on Alice vertices by giving every eligible nonself edge on each nonempty open source cell $I=(l,u)$ an arc of weight
+
+$$
+\omega(e,I)=\sup_{x\in I}r_e(x)
+            =\max\{r_e(l^+),r_e(u^-)\}.
+\tag{11.3}
+$$
+
+The one-sided values use the affine formula and target $x+\kappa_e$ belonging to that cell. They do not assert eligibility or attainment at either source endpoint. Singleton-only uncut contacts are not arcs of $\mathcal O$.
+
+The following alternatives and algorithms hold.
+
+1. If $\mathcal O$ has a positive-weight directed cycle, then
+   $\limsup_n U_n/n>c$ and $V>c$, where $U_n$ is the arbitrary-start maximum uncut gain. Thus the true uncut rate is strictly above $c$.
+2. If $\mathcal O$ has no positive cycle, then $U_n=nc+O(1)$ uniformly over literal starts. On every regular cut-free stretch, an optimal path of any fixed duration and fixed endpoints can be chosen to have a simple vertex-change path, hence at most $m-1$ changes. The exact first-reset suprema and their attainment flags are computable by a finite construction. Write $W_{pq}$ for the supremum of $G-cd$ over actual first-reset returns of duration $d$ from exact reset state $p$ to exact reset state $q$. Then
+
+   $$
+   V=c\quad\Longleftrightarrow\quad
+   \text{the finite reset graph }W\text{ has no positive cycle}.
+   \tag{11.4}
+   $$
+
+   In this regime a terminating exact algorithm computes $V\in K$ and decides eventual-periodic attainment from any prescribed Alice start. If $V=c$, attainment is equivalent to a zero-weight cycle of supremum arcs all of whose suprema are attained. If $V>c$, a maximizing literal reset cycle exists and gives an eventually periodic optimizer.
+3. For all these inputs, whether $V=c$ is decidable: first test $\mathcal O$, and, only if it has no positive cycle, test $W$.
+
+The exact-value algorithm in item 2 is a conclusion for the **no-positive-open-cycle regime**. Item 1 supplies strict rise but does not in general compute the value above the now higher true uncut rate.
+
+*Positive open cycles.* For a positive cycle choose, on each of its open source cells, a nonempty open subinterval and a lower bound in $K$ for its reduced reward, so that the sum of these lower bounds remains positive, say $\delta>0$. Affine inequalities find such choices even when a supremum is approached only at an excluded endpoint. Irrational rotation and a finite cover by backward translates give a uniform bound on the time to hit each chosen interval from every starting phase. Start at the cycle's vertex on a generic orbit, wait with uncut self-loops until the next chosen interval, take its vertex change, and repeat in cycle order. Waiting has zero reduced gain by (11.1). Each traversal earns at least $\delta$ in a uniformly bounded number of steps. In
+
+$$
+G-nc=\Phi_w(y)-\Phi_v(x)
+        +\sum_{\text{vertex changes }e}r_e(x_e),
+\tag{11.5}
+$$
+
+the potential term is bounded. This produces long uncut words with a uniform strictly positive excess per step. Physical free-endpoint comparison and bounded primitive connectors, as in Theorem 10.1, give $V>c$. This is a sustained rate improvement, not merely a positive finite prefix.
+
+*Deleting repeated vertices without changing time.* Suppose instead that $\mathcal O$ has no positive cycle. Consider a regular cut-free uncut path. If its sequence of changed vertices visits a vertex twice, replace the entire time interval between those visits by eligible uncut self-loops at that vertex. All uncut moves advance the same circle rotation, so the replacement has exactly the same duration and final phase. Regularity makes the final physical representative unique; the endpoint vertex is also unchanged. The removed vertex changes constitute a closed walk in $\mathcal O$. Their actual reduced gain is at most the sum of the corresponding arc weights. Every directed closed walk has nonpositive weight, by decomposition into cycles. The replacement therefore weakly increases gain and preserves both endpoint potentials in (11.5). Iteration leaves a simple path of at most $m-1$ vertex changes. Zero cycles cause no difficulty and no uniform negative margin is used.
+
+The statement applies to the regular tail of every best first-reset return, for each exact duration and specified final reset input vertex and phase. A final reset keeps the same eligibility, output and gain after replacement. The literal prefix itself is retained, rather than being simplified by an open-cell argument.
+
+Reduced rewards on the finite open cells and all potentials are uniformly bounded. The simple-path reduction thus bounds the centered gain of any regular uncut stretch above by an effective constant. A literal uncut orbit meets each projected physical cut at most once, because the rotation is irrational. Separate the finitely many exceptional steps and the intervening regular stretches. Literal singleton transitions have bounded one-step gains, so they contribute only a uniformly bounded total. This gives $U_n\le nc+C$. Self-loop coverage and telescoping give $U_n\ge nc-C'$ from every literal start. Consequently the true uncut mean is exactly $c$ in this alternative.
+
+*Literal prefixes, source endpoints and first resets.* Use every genuine post-reset vertex/phase state as a repeatable seed; include physical zero-score starts only as initial records. For a seed phase $t$ and a projected cut $d$, compute a possible hit time from $n\alpha=d-t+z$, with integers $n\ge0,z$, by comparing rational and $\sqrt2$ coefficients. Each cut has at most one candidate time. Simulate the finite prefix through the last such hit exactly, keeping the closed guards, both physical representatives $0,1$, every tied choice, and the complete row of live prefix scores. Record all earlier actual reset exits. Do not replace this row by a zero row or discard a source-endpoint opportunity.
+
+For each supported prefix record, enumerate the finitely many simple vertex paths, the labels and native open cells of their changes, and a final actual reset side and source cell. Fill gaps with self-loops. Formula (11.5) gives the centered return reward as
+
+$$
+C+\sum_{i=1}^k r_{e_i}(x_i)
+       +\Phi_w(x_{k+1})+g_f(x_{k+1})-c,
+\qquad k\le m-1,
+\tag{11.6}
+$$
+
+where $C$ contains the exact prefix score and initial potential, and $g_f$ is the physical mean gain of the final reset. The last reset counts as one elapsed edge. An empty regular tail is evaluated directly from its literal prefix record.
+
+Successive visits of the actual seed rotation can approximate any finite list of chosen event phases in chronological order: choose each visit after the preceding one and fill intervening times with self-loops. Thus the supremum of (11.6), over all durations for this alternative, is the sum of its individual affine suprema plus $C$. This density statement does not prescribe a common duration. On open cells such a supremum is attained exactly when every affine summand is constant. Literal finite-prefix alternatives are tested separately, and an overall maximum is flagged attained if at least one maximizing alternative is attained.
+
+Use the actual overshoot in $g_f$, including its sign and its physical output. A zero-overshoot endpoint limit from a strict clipping side is valid for the supremum only; at the endpoint the literal closed contact is uncut and is not an attained reset. Source endpoints are never made available merely by taking an affine limit. A constant reset branch is likewise evaluated with its actual eligibility and output. These conventions compute $W$ and its flags exactly in $K$, including returns affected by singleton cuts. Zero starts become repeatable states only if an actual reset lands there.
+
+*Equality, exact value and periodicity.* A positive cycle of $W$ can be approximated by actual finite first-reset segments closely enough to retain positive total excess. They concatenate at the exact reset states and give a repeatable rate $r_0>c$. If $W$ has no positive cycle, delete its nonpositive cycles to bound every reset chain's centered gain. The initial piece and final uncut suffix have bounded centered gain too. Together with $V\ge c$, this proves (11.4).
+
+When $V=c$, a zero cycle of attained arcs repeats at rate $c$. Conversely, an eventually periodic optimizer cannot stay uncut indefinitely: a period of length $p>0$ has uncut displacement $p\alpha+z\ne0$ for some integer $z$, incompatible with bounded physical positions. Its recurring resets, resolved by word position and exact reset state, give a literal zero-excess reset cycle. As the corresponding supremum cycle is nonpositive, every used arc attains its supremum. This proves the stated equality-case criterion.
+
+If $W$ has a positive cycle, use its actual witness $r_0>c$. Since $U_n/n\to c$, find $h\ge1$ with $b=U_h/h<r_0$. Let $G_*$ bound all physical one-step gains above, put $C_*=h(G_*-b)$, and let $M$ be the number of exact reset states. A first-reset segment of duration $d$ has gain at most $bd+C_*$ by blocking its uncut prefix and including its last reset in the remainder. Every simple reset cycle of rate at least $r_0$ therefore has total duration at most
+
+$$
+T=\left\lfloor\frac{MC_*}{r_0-b}\right\rfloor.
+\tag{11.7}
+$$
+
+Enumerate the literal returns and simple cycles up to this bound. The same intermediate-rate argument as in Theorem 10.1 bounds all longer cycles below the resulting maximum, and bounds initial and terminal residual pieces. Hence that realized maximum is exactly $V\in K$. Its cycle supplies a periodic optimizer; nonexpansiveness and primitive connectors transfer eventual-periodic attainment to each prescribed Alice start. This use of (11.7) relies on the proved uncut mean $c$ and is not justified in the positive-open-cycle alternative. $\square$
+
+[Full proof](../q61-open-switch-cycles-20261204/proof.txt) · [Exact physical fixture](../q61-open-switch-cycles-20261204/fixture.txt)
+
+**Example 11.2 (A zero-supremum open cycle, dense rows, and both attainment outcomes).** Use the complete physical fixture and translation-clipping payoff matrices $Q(\kappa,\tau,l,u)$ of (10.6). Put $\alpha=\sqrt2-1$, $s=1-\alpha$, and install both shifts $\alpha,\alpha-1$, with closed guards $[0,s],[s,1]$, on every ordered pair of Alice vertices $a,b$. Retain every strict clipping side. Fix $\beta\in K\cap(0,1/2]$. Assign rewards $\beta\kappa$ to the $a$ self-loops, zero to the $b$ self-loops, $1$ to both $a\to b$ edges, and $-1-\beta$ to both $b\to a$ edges.
+
+Here $c=0$, $\Phi_a(x)=\beta x$ and $\Phi_b(x)=0$. The reduced cross rewards are
+
+$$
+r_{ab}(x)=1+\beta x,\qquad
+r_{ba}(x)=-1-\beta-\beta(x+\kappa).
+\tag{11.8}
+$$
+
+The largest open arc weights in the two directions are $1+\beta$ and $-1-\beta$. They are source-cell suprema, with the second using the limiting output phase $x+\kappa\to0$. The maximal elementary two-vertex cycle has weight zero; every other such cycle is nonpositive. Thus $\mathcal O$ has no positive cycle. Vertex-dependent constant offsets change arc weights by a coboundary and cannot turn this zero cycle into a strictly negative one. In particular they cannot make both directions uniformly strictly negative. Both shifts on each self-loop force the stated slopes and $c=0$ in (11.1).
+
+From the literal zero seed at $a$, put $x_n=\{n\alpha\}$ and $M_n=\max_{0\le j<n}x_j$. All uncut color paths have the same phase. The same cycle removal also applies at the time-zero contact in this fixture, since its literal cross rewards obey the corresponding supremum bounds. The exact best uncut gains, for $n\ge1$, are
+
+$$
+A_n=\beta x_n,\qquad B_n=1+\beta M_n.
+\tag{11.9}
+$$
+
+The first is realized without a vertex change; the second uses exactly one $a\to b$ change, after a maximizing initial $a$-loop prefix. Since $B_n>A_n$, the normalized row is
+
+$$
+\bigl(-1+\beta(x_n-M_n),\ 0\bigr).
+\tag{11.10}
+$$
+
+Density gives $M_n\to1$, and $x_n$ has subsequential limits throughout $[0,1]$. The accumulation set is exactly $[-1-\beta,-1]\times\{0\}$. Thus the actual rows are infinite and densely accumulate on a nontrivial interval despite the zero open-cycle supremum.
+
+To compute the full physical value, use $\Psi_a(x)=\beta x$ and $\Psi_b(x)=1+\beta$. For an edge let $p$ be the projection of its source $x$ onto its closed uncut guard and let $x'=p+\kappa$. The slack $\Psi_w(x')-\Psi_v(x)-g_e(x)$ is, respectively,
+
+$$
+\begin{array}{c|c}
+\text{edge type}&\text{slack}\\ \hline
+a\to a&|x-p|/2-\beta(x-p)\\
+b\to b&|x-p|/2\\
+a\to b&\beta(1-x)+|x-p|/2\\
+b\to a&\beta x'+|x-p|/2
+\end{array}
+\tag{11.11}
+$$
+
+All slacks are nonnegative, including at literal endpoints. Telescoping proves $V\le0$, while uncut self-loop rotation gives $V\ge0$. Hence $V=0$.
+
+If $0<\beta<1/2$, every strict clipping edge has strictly positive slack. Any periodic Alice word has a continuous period map of $[0,1]$ into itself and therefore a fixed phase. At that phase its period contains a strict clip, since otherwise its net displacement would be $p\alpha+z\ne0$. The period has strictly negative total gain by (11.11). Nonexpansiveness transfers this strict negative asymptotic rate to every initial score vector. A finite initial prefix cannot change it. No eventually periodic word attains $V=0$.
+
+If $\beta=1/2$, repeat the positive-shift $a$ self-loop. The physical phase eventually stays at $1$, where its gain is $\beta\alpha-\alpha/2=0$. This attains $V=0$, with a finite connector if needed. The example therefore has dense rows and a zero-supremum open cycle for both attainment outcomes.
+
+Finally, adding any $\varepsilon\in K_{>0}$ to both $b\to a$ rewards makes the maximal open-cycle weight $\varepsilon$. Theorem 11.1 then gives a true uncut rate strictly above zero and $V>0$. It does not assert an exact-value computation for that positive-open-cycle family. [Fixture and calculations](../q61-open-switch-cycles-20261204/fixture.txt)
+
+## 追加锚（本行以下为增补区）

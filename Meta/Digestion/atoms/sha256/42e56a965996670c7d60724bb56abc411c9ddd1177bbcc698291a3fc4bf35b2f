@@ -1,0 +1,15 @@
+The following alternatives and algorithms hold.
+
+1. If $\mathcal O$ has a positive-weight directed cycle, then
+   $\limsup_n U_n/n>c$ and $V>c$, where $U_n$ is the arbitrary-start maximum uncut gain. Thus the true uncut rate is strictly above $c$.
+2. If $\mathcal O$ has no positive cycle, then $U_n=nc+O(1)$ uniformly over literal starts. On every regular cut-free stretch, an optimal path of any fixed duration and fixed endpoints can be chosen to have a simple vertex-change path, hence at most $m-1$ changes. The exact first-reset suprema and their attainment flags are computable by a finite construction. Write $W_{pq}$ for the supremum of $G-cd$ over actual first-reset returns of duration $d$ from exact reset state $p$ to exact reset state $q$. Then
+
+   $$
+   V=c\quad\Longleftrightarrow\quad
+   \text{the finite reset graph }W\text{ has no positive cycle}.
+   \tag{11.4}
+   $$
+
+   In this regime a terminating exact algorithm computes $V\in K$ and decides eventual-periodic attainment from any prescribed Alice start. If $V=c$, attainment is equivalent to a zero-weight cycle of supremum arcs all of whose suprema are attained. If $V>c$, a maximizing literal reset cycle exists and gives an eventually periodic optimizer.
+3. For all these inputs, whether $V=c$ is decidable: first test $\mathcal O$, and, only if it has no positive cycle, test $W$.
+
