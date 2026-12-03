@@ -1,0 +1,18 @@
+**定理 20.1 (All short differences and the sharp six-substitution current list).** Every nonzero residue circulation of support at most twelve is one of the following:
+
+1. A circulation on a single source row $e:v\to w$ using exactly two paths. In the table, the first named path has coefficient $\delta$, the second has coefficient $-\delta$, where $0\ne\delta\in R$; all other paths and verticals vanish.
+
+   $$
+   \begin{array}{c|c|c|c}
+   \text{paths}&(V_v,V_w)&\text{physical support}&H\\ \hline
+   UP&(0,0)&9&\epsilon_e\delta\\
+   LQ&(0,0)&9&-\epsilon_e\delta\\
+   UL&(\delta,-\delta)&10&\epsilon_e\delta\\
+   UQ&(\delta,-\delta)&11&0\\
+   PL&(\delta,-\delta)&11&0\\
+   PQ&(\delta,-\delta)&12&-\epsilon_e\delta
+   \end{array}
+   $$
+
+2. A nonzero multiple of the signed unit circulation around one of the two core triangles, carried entirely by its three $U$ paths or entirely by its three $L$ paths. It has twelve horizontal coordinates and no vertical support.
+

@@ -1,0 +1,64 @@
+**定理 20.1 (All short differences and the sharp six-substitution current list).** Every nonzero residue circulation of support at most twelve is one of the following:
+
+1. A circulation on a single source row $e:v\to w$ using exactly two paths. In the table, the first named path has coefficient $\delta$, the second has coefficient $-\delta$, where $0\ne\delta\in R$; all other paths and verticals vanish.
+
+   $$
+   \begin{array}{c|c|c|c}
+   \text{paths}&(V_v,V_w)&\text{physical support}&H\\ \hline
+   UP&(0,0)&9&\epsilon_e\delta\\
+   LQ&(0,0)&9&-\epsilon_e\delta\\
+   UL&(\delta,-\delta)&10&\epsilon_e\delta\\
+   UQ&(\delta,-\delta)&11&0\\
+   PL&(\delta,-\delta)&11&0\\
+   PQ&(\delta,-\delta)&12&-\epsilon_e\delta
+   \end{array}
+   $$
+
+2. A nonzero multiple of the signed unit circulation around one of the two core triangles, carried entirely by its three $U$ paths or entirely by its three $L$ paths. It has twelve horizontal coordinates and no vertical support.
+
+Consequently,
+
+$$
+\max_{\rho:\,\mathcal L_6(\rho)\ne\varnothing}
+|\mathcal L_6(\rho)|=4
+\qquad(t\ge0,\ d\ge2).
+$$
+
+If two detour pairs occur in a list, the list has exactly two currents. They differ by a circulation of type 2 on one triangle and one layer. Their common reply agrees with each on exactly six of the twelve differing coordinates and agrees with their common values everywhere else. Conversely every such six/six split is compatible with the two currents. If all detour pairs agree, translating by any candidate places every nonzero difference on one common source row. The two-path supports either are all one fixed pair, or are distinct and form a subfamily of a three-edge star or a triangle on the four path positions, with equal coefficients at every shared position. This is a statement about actual full replies.
+
+*Proof.* Internal path conservation has unit signs, so a nonzero path coefficient occupies its entire path. Any two members of $\mathcal L_6(\rho)$ differ on at most twelve physical coordinates. First classify all circulations within this support bound.
+
+If $T=0$, every occupied row has at least two nonzero paths. Two occupied rows cost at least sixteen horizontal coordinates, and three nonzero paths on one row cost at least $4+4+5=13$. Hence precisely one row and two paths remain, with opposite nonzero coefficients. Their upper sum is zero for $UP,LQ$ and is $\delta$ for the other four pairs in the stated convention. Since $D_{v,e}=-1$ and $D_{w,e}=1$, the actual verticals forced by $V=-D(U+P)$ are exactly the displayed ones. This gives all six support sizes and gains. It also proves that every displayed nonzero multiple retains its support, including nonunits and elements of order two.
+
+If $T\ne0$, its source support has no degree-one vertex: the equation there would force its sole nonzero coefficient to vanish. Thus it has at least three rows, each costing at least four horizontal coordinates. The bound twelve forces exactly three rows, one length-four path on each, and no verticals. These source rows form a triangle. Attached trees create no cycles, so it is one of the two core triangles. The only length-four choices are $U,L$. Since $V=0$, the rows using $U$ themselves form a source circulation. A nonempty proper subset of a triangle has a leaf, so all three rows use $U$ or all three use $L$. Triangle conservation fixes their coefficients to a common nonzero $\delta$ times its signed unit direction. This proves the exhaustive short-difference classification without division in $R$.
+
+Suppose $z_0,z_1$ have different totals. If $T(z_2)=T(z_0)$, both $z_1-z_0$ and $z_1-z_2$ have the same nonzero total. That total determines the triangle and its signed coefficient. Its only two short realizations are the all-$U$ and all-$L$ ones. Equal realizations give $z_2=z_0$; distinct realizations differ on twenty-four horizontal coordinates, which is impossible in a radius-six list. Applying this argument with either total shows that every total group is a singleton whenever different totals occur.
+
+Fix $z_0$ in that case. Every other candidate differs from it along one triangle in one layer. Two such differences in different layers have disjoint twelve-coordinate supports and mutual distance twenty-four. On different triangles in the same layer, the four nonshared source rows alone give mutual distance at least sixteen. Thus all candidates lie on one affine triangle line, of physical length twelve. Distinct line parameters give distinct values at every position of that support, because its direction entries are units $\pm1$. Each candidate must match $\rho$ on at least six such positions, and these matching positions are disjoint across distinct parameters. There are at most two candidates. For two, the triangle inequality is saturated: each has six discrepancies, the reply uses only their respective values on the support, and no discrepancy occurs outside it. This proves both necessity and sufficiency of the stated split.
+
+Now suppose all totals agree and fix $z_0$. Every nonzero $z-z_0$ is of type 1. Two such differences on different rows would have mutual distance at least sixteen on horizontals, so they share one source row. Record them by their four path coefficients. Each has exactly two nonzero entries, opposite in sign. Every pair differs in exactly two path coefficients, since three occupied paths would cost at least thirteen horizontal coordinates.
+
+If all nonzero differences have one fixed two-path support, the candidates lie on an affine row-circuit line of physical length $L\in\{9,10,11,12\}$. Each must match on at least $L-6$ support positions, disjoint across distinct parameters. Hence
+
+$$
+|\mathcal L_6(\rho)|\le
+\left\lfloor\frac{L}{L-6}\right\rfloor\le3.
+$$
+
+Otherwise their two-element supports intersect pairwise: disjoint supports would leave four nonzero path coefficients in a mutual difference. At a shared position their coefficients must agree, since the two exclusive positions already differ. There cannot be two distinct nonzero differences with one support and a third with another support, because agreement at the shared position would fix both coefficients of the first two. Thus all these supports are distinct. A pairwise intersecting family of two-subsets of four positions has at most three members: either all share one position, forming a star, or three of them form a triangle. Including $z_0$ gives at most four currents and proves the asserted structure.
+
+For sharpness choose any row $e:v\to w$ and an integral coefficient $\beta=1$. Take four integral currents, zero off that row and its endpoints, with the following working path coefficients and actual verticals. Let the full common reply have value $\beta$ on all four $U$ segments, actual endpoint replies $(\rho_{V_v},\rho_{V_w})=(\beta,0)$, and zero elsewhere.
+
+$$
+\begin{array}{c|c|c|c}
+\text{current}&(U,P,L,Q)&(V_v,V_w)&
+\operatorname{dist}(z\bmod d,\rho)\\ \hline
+z_0&(0,0,0,0)&(0,0)&4+1=5\\
+z_P&(\beta,-\beta,0,0)&(0,0)&5+1=6\\
+z_L&(\beta,0,-\beta,0)&(\beta,-\beta)&4+1=5\\
+z_Q&(\beta,0,0,-\beta)&(\beta,-\beta)&5+1=6
+\end{array}
+$$
+
+These are four distinct residue currents for every $d\ge2$. Restoring each original horizontal segment sign is a coordinatewise bijection and preserves all four distances; the table already uses the actual lower-to-upper verticals. This attains the upper bound with fixed integral inputs and one fixed full word before any seed. Querying all $94+19t$ mask coordinates and enumerating the residue circulations returns the exact mask list, with optimal guaranteed list size four. This supplies a query upper bound, without asserting a minimum query count for list recovery. $\square$
+

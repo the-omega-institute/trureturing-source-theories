@@ -1,0 +1,20 @@
+## 20. Sharp six-substitution lists and cyclic ambiguity on the native mask
+
+Retain the five-edge source core $ab,ac,cb,ad,db$, its three branches directed from $a$ to $b$, and arbitrary finite rooted trees, each meeting the core only at its root and creating no further source cycle. Here $t\ge0$ continues to count attached source edges, $m=5+t$, and the substitution budget is six. Every source row has the original four private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$ and every source vertex has its actual lower-to-upper vertical. Thus the unchanged mask $G_t$ has $94+19t$ physical coordinates. In working orientations, with head-positive incidence $D$ and original source-orientation signs $\epsilon_e\in\{\pm1\}$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad
+V=-D(U+P),\qquad H=\sum_e\epsilon_e(U_e+Q_e).
+$$
+
+Let $R=\mathbb Z/d$ for an arbitrary $d\ge2$. Inputs are integral mask circulations, read modulo $d$, and a coordinate can be queried at most once. The input and the entire substituted word are fixed before any private seed. Randomized zero error means pointwise almost-sure correctness with a uniform almost-sure hard cap. Computation on finite candidate sets is unrestricted. For a full physical mask reply $\rho$, put
+
+$$
+\mathcal L_6(\rho)=
+\{z\in Z_1(G_t;R):\operatorname{dist}(z,\rho)\le6\}.
+$$
+
+Distances count individual physical segments and actual verticals. If ambient off-mask replies are included, their discrepancies from the common honest value zero also spend the same budget; all sharp witnesses below set these replies to zero. Partitioning a list by $T$, or describing the case of a common $T$, conditions on the candidates in this full reply list. No source total, path coefficient or normalized endpoint value is supplied as an additional observation.
+
+Every residue candidate has an integral lift. Its core totals are $(-x-y,x,x,y,y)$ and its tree totals vanish. Lift $x,y$ and the three independent path coefficients $U,P,L$ on each row to integers, impose these exact integral totals, and set $Q=T-U-P-L$ and $V=-D(U+P)$. This preserves every physical residue coordinate and proves $DT=0$ integrally.
+
