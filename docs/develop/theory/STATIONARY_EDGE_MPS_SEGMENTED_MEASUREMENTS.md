@@ -2125,3 +2125,309 @@ is a converse bound on the known-null minimax exponent. At $\theta=1/2$, the der
 The mathematical source is the supplied row-sum proof, independently checked in `audit.txt`; its opposite-orientation scope correction is incorporated above. [Author proof](../mps-null-weighted-spectral-bands-20261204/proof.txt). The reported in-memory numerical checks covered all $405$ singleton-type/endpoint sectors at $n=2$, $\ell=3$ with five alternative atoms across both orientations, checking the moment identity, majorant, resolvent and three spectral thresholds. These finite floating-point checks corroborate the identities; the quantified assertions follow from the proofs above. This section makes no Lean or kernel-verification claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 35. A two-sided tail product for the actual continuous Gram floor
+
+This section extends §§15 and 19–20 of the theory at commit `1139f7cf89`. Bounding both actual low-projection traces extends the proved interval for the original continuous Gram floor.
+
+**Physical hypotheses and normalization.** Use column transitions and the tensors $\sqrt{M_{ij}}\,|i\rangle\langle j|$ of §1. Put
+
+$$
+P=\mathbf1\mathbf1^{\mathsf T}/3,\qquad Q=I-P,\qquad r=1/75,
+\qquad M(W,\delta)=P+rQ+r(uv^{\mathsf T}+\delta vu^{\mathsf T}),
+$$
+
+where $W=(u,v)$ runs over all ordered real orthonormal frames of $\mathbf1^\perp$, including both complete $O(2)$ orientation circles. Fix $0<h\le1$, independent of $T$, and take the null class $\mathcal M_0$ and alternative class $\mathcal M_h$. Their frames are independently unknown; within each hypothesis a single frame is shared across every supplied block. The matrices are positive doubly stochastic, with entries in $[a/3,b/3]$, $a=24/25$, $b=79/75$. The length-one injectivity and the uniform parent-gap lower bound $41/81$ of §1 are unchanged.
+
+Let $\mathcal S=(\ell_1,\ldots,\ell_B)$ be any deterministic supply of positive integer lengths, $T=\sum_b\ell_b$. Its blocks are genuinely independently stationary preparations. The main experiment is one contiguous block, $B=1$; the asymptotic extension below is $B=o(T)$. Internal seven-edge cuts will only define orthogonal coordinates, not additional stationary preparations. Take any two independent Borel probability priors $\pi_0,\pi_1$, including atomic, singular and $T$-dependent priors, on the respective classes. The physical Haar priors are included, with their pushforward to the single physical alternative circle at $h=1$.
+
+For a true endpoint tuple $z=((i_b,j_b))_{b=1}^B$, the unnormalized vector is $v_{M,z}=\bigotimes_bv_{M,i_b,j_b}^{(\ell_b)}$, where on a legal path
+
+$$
+v_{M,i,j}^{(\ell)}(x_0=j,\ldots,x_\ell=i)
+=3^{-1/2}\prod_{k=1}^{\ell}\sqrt{M_{x_kx_{k-1}}}.
+$$
+
+All illegal-word coordinates vanish. In particular,
+
+$$
+\|v_{M,i,j}^{(\ell)}\|^2=\frac{(M^\ell)_{ij}}3,
+\qquad
+\langle v_{M,i,j}^{(\ell)},v_{N,i,j}^{(\ell)}\rangle
+=\frac{(G(M,N)^\ell)_{ij}}3,
+\qquad G(M,N)_{ij}=\sqrt{M_{ij}N_{ij}}.
+$$
+
+Write $A=\bigoplus_z\int|v_{M,z}\rangle\langle v_{M,z}|\,d\pi_0(M)$ and $B_{\rm mix}=\bigoplus_z\int|v_{N,z}\rangle\langle v_{N,z}|\,d\pi_1(N)$. To simplify operator formulas below denote $B_{\rm mix}$ by $\mathsf B$, reserving $B$ for the number of blocks. Both operators have trace one, with all true endpoint masses retained. In sector $z$ use their positive spectral eigenpairs $(\lambda_i,a_i)$ and $(\mu_j,b_j)$ and set
+
+$$
+\begin{aligned}
+E&=E_{\rm pair}(h)=-2\log\max_{M\in\mathcal M_0,N\in\mathcal M_h}\rho(G(M,N))>0,\\
+F_{\mathcal S}(q)&=\sum_{z,i,j}\lambda_i\mu_j|\langle a_i,b_j\rangle|^2
+                  \frac{q^2}{(\lambda_i+\mu_j+q)^2},\\
+K_{\mathcal S}&=\sum_{z,i,j}\frac{\lambda_i\mu_j|\langle a_i,b_j\rangle|^2}{\lambda_i+\mu_j}.
+\end{aligned}
+\tag{35.1}
+$$
+
+These are the actual continuous Gram/Sylvester quantities: in singular bases of the actual synthesis maps the cross entries are $\sqrt{\lambda_i\mu_j}\langle a_i,b_j\rangle$. No sector is normalized separately and the scalar $q$ is common to the whole experiment. All logarithms are natural.
+
+Use either local projection scheme of §19: the complements of the intersection of the two seven-edge class spans, with overlap constant $k(h)\in[1/2,1)$ from §17; or the separate orthogonal witness planes, with overlap constant $k_{\rm plane}(h)\in(0,1)$. Choose the better scheme, so $\kappa=\min\{k,k_{\rm plane}\}$; all statements also hold with $\kappa=k$. Define
+
+$$
+\begin{aligned}
+p&=\frac{224336663936}{5635986328125},&
+N&=\sum_b\lfloor\ell_b/7\rfloor,&D_T&=9^B\binom{T+8}{8},\\
+D_{\rm Ber}(t\|p)&=t\log(t/p)+(1-t)\log((1-t)/(1-p)),&&&\\
+d_t&=D_{\rm Ber}(t\|p)/7,&g_t&=-2t\log\kappa/7,&p_T(t)&=e^{-ND_{\rm Ber}(t\|p)},\quad 0<t<p.
+\end{aligned}
+\tag{35.2}
+$$
+
+**Theorem 35.1 (Finite-supply two-sided arbitrary-prior bound).** Under all the physical hypotheses above, for every finite supply, $0<t<p$ and $q>0$,
+
+$$
+\begin{aligned}
+\sqrt{F_{\mathcal S}(q)}
+&\le\frac q2\sqrt{D_T}\,\kappa^{tN}
+       +\min\left\{\frac12\sqrt{q p_T(t)},p_T(t)\right\},\\
+F_{\mathcal S}(q)
+&\le\frac{D_T}{2}q^2\kappa^{2tN}
+       +\min\left\{\frac q2p_T(t),2p_T(t)^2\right\}.
+\end{aligned}
+\tag{35.3}
+$$
+
+In particular, at the literal floor $q=e^{-sT}$, $s\ge0$,
+
+$$
+F_{\mathcal S}(e^{-sT})
+\le e^{O_{h,t}(B+\log(T+1))}
+\left(e^{-(2s+g_t)T}
+       +\min\{e^{-(s+d_t)T},e^{-2d_tT}\}\right).
+\tag{35.4}
+$$
+
+Thus the guaranteed rate is $\min\{2s+g_t,\max(s+d_t,2d_t)\}$, uniformly over both priors. This is a lower bound on the decay rate, not its exact value.
+
+*Proof: the physical seven-edge constants and Chernoff bound.* We reproduce the input of §19 to fix the constants and the preparation. Put $L=1+2r$, $m=8/25$ and
+
+$$
+C_\delta=\frac13+\frac{r^2(1+\delta)^2}{6L^2}.
+$$
+
+The diagonal entries of $M(W,\delta)$ sum to $L$, have squared sum $L^2C_\delta$ and are individually at least $1/3$. Every transition entry is at least $m$. In each endpoint sector there are two loopless three-edge backbones visiting all three vertices: the two three-cycles for equal endpoints; for $i\ne j$ and remaining vertex $k$, the paths $(j,k,j,i)$ and $(j,i,k,i)$. Adding four loops at one vertex gives three profiles of multiplicities $(5,1,1)$; adding two loops at each of two vertices gives multiplicities $(3,3,1)$. Let $u_*$ be the sum of the first three basis-word averages and $v_*$ twice the sum of the second three. Their disjoint supports give squared norms $(S,V)=(11/5,20/3)$. For $i\ne j$, also take the two-edge backbone $(j,k,i)$ with a padding loop at one of its three vertices and then the additional four-loop profiles; the norm pair is $(3,12)$. The odd loop count identifies the padding vertex, and deleting loops identifies the backbone, so these witness supports are mutually disjoint.
+
+For a normalized seven-edge bridge $\psi$ at closure $\delta$,
+
+$$
+\langle u_*,\psi\rangle=C_\delta L^2f,
+\qquad \langle u_*+v_*,\psi\rangle=L^2f,
+$$
+
+where $f^2$ is the backbone transition product, including its padding loop if any, divided by $(M^7)_{ij}$. The normal $(1-C_\delta)u_*-C_\delta v_*$ annihilates the closure-$\delta$ class span. Since $C_h\ne C_0$, their common intersection is orthogonal to the witness plane. Thus each normalized $u_*+v_*$ supplies a lower bound on informative probability in either scheme. Multiplying by the true bridge mass and summing gives
+
+$$
+\begin{aligned}
+(M^7)_{ij}p_{ij}(M)
+&\ge L^4\left(\frac{30}{133}m^3+\mathbf1_{i\ne j}\frac{m^2}{15}\right),\\
+\sum_i(M^7)_{ij}p_{ij}(M)
+&\ge L^4\left(\frac{90}{133}m^3+\frac{2}{15}m^2\right)
+=\frac{224336663936}{5635986328125}=p.
+\end{aligned}
+\tag{35.5}
+$$
+
+In a witness plane the projected class lies on the line orthogonal to its class normal. For either norm pair the squared cosine of the angle between the normals, equivalently between these lines, is
+
+$$
+1-\frac{SV(C_h-C_0)^2}
+ {((1-C_0)^2S+C_0^2V)((1-C_h)^2S+C_h^2V)}.
+\tag{35.6}
+$$
+
+Their inner product is positive and their determinant is nonzero. Taking the maximum of the two positive cosines defines $0<k_{\rm plane}<1$. In this scheme keep the orthogonal planes as separate outcomes.
+
+Internally cut each true block into seven-edge windows and a possible remainder. Conditional on all cut vertices, the fixed-frame vector is a tensor product of normalized bridges. Its cut-vertex weights are those of the original Markov law, with one stationary initial factor per true block. If $X$ is the number of informative window outcomes, its moment for $0<\xi<1$ is the contraction of the nonnegative transfers
+
+$$
+H_\xi(M)_{ij}=(M^7)_{ij}[1-(1-\xi)p_{ij}(M)].
+$$
+
+Every column sums to at most $1-p+p\xi$ by (35.5). Each remainder is stochastic, and each true initial distribution has total mass one. Products within blocks, followed by products over the genuinely independent blocks, therefore give
+
+$$
+\mathbb E_M\xi^X\le(1-p+p\xi)^N.
+$$
+
+No independence of windows after averaging a shared frame is assumed. Markov's inequality on $X<tN$ yields
+
+$$
+\Pr_M\{X<tN\}\le\xi^{-tN}(1-p+p\xi)^N.
+$$
+
+Choose $\xi=t(1-p)/(p(1-t))\in(0,1)$. Then $1-p+p\xi=(1-p)/(1-t)$ and
+
+$$
+-t\log\xi+\log(1-p+p\xi)=-D_{\rm Ber}(t\|p).
+$$
+
+This proves the tail before either prior average. Let $Q_-$ project onto the patterns $X<tN$ in the orthogonal sum over legal cut tuples and $Q_+=I-Q_-$ on the legal space. They preserve the original true endpoint sectors. Consequently
+
+$$
+\operatorname{Tr}(AQ_-),\ \operatorname{Tr}(\mathsf BQ_-)\le p_T(t).
+\tag{35.7}
+$$
+
+At every informative position the two local class images have overlap norm at most $\kappa$. Tensor products, then orthogonal sums over outcomes and cuts, imply an overlap norm at most $\kappa^{tN}$ through $Q_+$ between the original mixture ranges in each true sector. A coherent path coordinate depends on its frame through the nine total directed-edge counts. Thus each sector mixture has rank at most $\binom{T+8}{8}$; this is a rank argument, not a count measurement. Summing the squared Hilbert–Schmidt bounds over the $9^B$ true tuples gives
+
+$$
+\sum_{z,i,j}|\langle a_i,Q_+b_j\rangle|^2\le D_T\kappa^{2tN}.
+\tag{35.8}
+$$
+
+When $N=0$, the low-pattern projection is zero and these inequalities remain valid.
+
+*Proof: the two-trace operator estimate.* For any positive operators $A,\mathsf B$ in these finite-dimensional blocks and an orthogonal projection $R$ preserving the blocks, set
+
+$$
+F_R(q)=\sum_{z,i,j}\lambda_i\mu_j\frac{q^2}{(\lambda_i+\mu_j+q)^2}
+             |\langle a_i,Rb_j\rangle|^2,
+\quad a_R=\operatorname{Tr}(AR),\quad b_R=\operatorname{Tr}(\mathsf BR).
+$$
+
+For $\lambda,\mu\ge0$, $q>0$,
+
+$$
+\frac{q\mu}{(\lambda+\mu+q)^2}\le\frac14,
+\qquad
+\frac{\lambda\mu}{(\lambda+\mu+q)^2}\le\frac14.
+$$
+
+The first inequality and Bessel's inequality show
+
+$$
+F_R(q)\le\frac q4\sum_{z,i}\lambda_i\|Ra_i\|^2
+=\frac q4a_R.
+$$
+
+Interchanging the operators gives $F_R(q)\le qb_R/4$. Dropping the floor multiplier instead gives the additional estimate
+
+$$
+\begin{aligned}
+F_R(q)&\le\sum_{z,i,j}\lambda_i\mu_j|\langle a_i,Rb_j\rangle|^2
+=\operatorname{Tr}(AR\mathsf BR)\\
+&=\operatorname{Tr}[(RAR)(R\mathsf BR)]
+\le\operatorname{Tr}(RAR)\operatorname{Tr}(R\mathsf BR)=a_Rb_R.
+\end{aligned}
+$$
+
+The trace identity follows from the spectral expansions and $R^2=R$, regardless of noncommutativity, kernels or repeated eigenvalues. For positive $U,V$, $V\le\operatorname{Tr}(V)I$ proves $\operatorname{Tr}(UV)\le\operatorname{Tr}(U)\operatorname{Tr}(V)$. Equivalently one can apply this in each block and bound the sum of trace products by the product of global traces. We have proved the exact lemma
+
+$$
+F_R(q)\le\min\left\{\frac q4\min(a_R,b_R),a_Rb_R\right\}.
+\tag{35.9}
+$$
+
+If both traces are positive, equality in the final trace-product inequality requires the two normalized compressed operators to be the same rank-one projection. Failure of this equality at finite $T$ alone supplies no exponential gain. The quantitative gain here comes from the two exponential tails in (35.7).
+
+Finally split the original overlap through $Q_++Q_-$. Apply the triangle inequality to the arrays weighted by $\sqrt{\lambda_i\mu_j}q/(\lambda_i+\mu_j+q)$. Equation (35.8) and the second scalar inequality give
+
+$$
+\sqrt{F_{Q_+}(q)}\le\frac q2\sqrt{D_T}\kappa^{tN}.
+$$
+
+Equations (35.7) and (35.9) give $\sqrt{F_{Q_-}(q)}\le\min\{\sqrt{qp_T(t)}/2,p_T(t)\}$. Their sum proves the first line of (35.3); $(x+y)^2\le2x^2+2y^2$ proves the second, with exactly the displayed constants. No channel $A\mapsto Q_+AQ_++Q_-AQ_-$ is applied and no exponent-preservation claim for pinching is used. Since $7N\ge T-6B$,
+
+$$
+\frac{D_T}{2}q^2\kappa^{2tN}
+\le\frac12\binom{T+8}{8}e^{(\log9+6g_t)B}q^2e^{-g_tT},
+\quad p_T(t)\le e^{6d_tB}e^{-d_tT}.
+$$
+
+These explicit finite-supply estimates prove (35.4). $\square$
+
+**Theorem 35.2 (Strict enlargement of the published upper-end interval).** Let $t_0$ be the unique solution of $d_{t_0}=E$ on $(1/29,p)$, and write $g_0=g_{t_0}$, so $g_0$ is exactly the gain $g_{\rm new}(h)$ of §19 for the chosen scheme. If $g_0\ge E$, §19 already covers every $s>0$. Otherwise put
+
+$$
+0<g_0<E,\qquad s_0=E-g_0>0,
+\qquad d_{t_1}=E-g_0/2,\quad t_0<t_1<p,
+\qquad g_1=g_{t_1}>g_0,\quad s_1=E-g_1<s_0.
+\tag{35.10}
+$$
+
+For every deterministic sequence with $B=o(T)$, uniformly over both arbitrary priors,
+
+$$
+F_{\mathcal S}(e^{-sT})
+\le\exp[-(E+s)T+O_h(B+\log(T+1))],
+\qquad s\ge\max\{0,s_1\}.
+\tag{35.11}
+$$
+
+On the nonempty newly covered open interval $\max\{0,s_1\}<s<s_0$, the stronger bound is
+
+$$
+F_{\mathcal S}(e^{-sT})
+\le\exp[-(E+s+\eta(s))T+O_h(B+\log(T+1))],
+\qquad
+\eta(s)=\min\{s+g_1-E,s_0-s\}>0.
+\tag{35.12}
+$$
+
+Here $s_0$ denotes the upper-end threshold of this section, not the small-$s$ parameter named $s_0(h)$ in (15.2).
+
+*Proof and exact comparison.* The common-frame deficit estimate in §19 gives $0<E\le158/3110321$. The exact rational checks underlying its root construction are
+
+$$
+\begin{aligned}
+D_{\rm Ber}(1/29\|p)
+&\ge\frac p8-\frac{275}{2058\cdot29}
+=\frac{41237118964723}{112122312011718750}\\
+&>\frac{73}{200000}>7\frac{158}{3110321}\ge7E.
+\end{aligned}
+\tag{35.13}
+$$
+
+Indeed the Bernoulli variational bound at $\xi=7/8$ gives $D_{\rm Ber}(t\|p)\ge-t\log(8/7)-\log(1-p/8)$, while $-\log(1-p/8)\ge p/8$ and $\log(8/7)\le275/2058$. The derivative $\partial_tD_{\rm Ber}(t\|p)=\log[t(1-p)/(p(1-t))]$ is negative on $(0,p)$. Therefore $t_0$ exists uniquely. As in §19, $g_0>(2000/29)g(h)$, where $g(h)=-2\log k(h)/(7\cdot2000)$; this matches the earlier constants, rather than introducing a new local angle estimate.
+
+The function $d_t$ decreases strictly from $E$ to zero on $[t_0,p]$. Since $E-g_0/2\in(0,E)$, $t_1$ exists uniquely, and $g_t$ is strictly increasing because $0<\kappa<1$. Hence $s_1<s_0$. For $\max\{0,s_1\}\le s\le s_0$, take $t=t_1$ in (35.4). The high term has rate $2s+g_1\ge E+s$. The squared tail has rate
+
+$$
+2d_{t_1}=2E-g_0=E+s_0\ge E+s.
+$$
+
+In fact $d_{t_1}=E-g_0/2>s_0$, so the squared tail is the useful low term throughout this interval. The two excess rates over $E+s$ are $s+g_1-E$ and $s_0-s$, proving (35.12). For $s\ge s_0$, retain (19.1) at $t_0$, whose two rates are $2s+g_0$ and $s+E$. This proves (35.11), including its lower endpoint whenever nonnegative.
+
+The displayed old estimate at $t_0$ has high-term rate $2s+g_0<E+s$ for every $s<s_0$. Thus (35.12) strictly enlarges that published upper-end interval. If $c_h<s_0$, its intersection with the previous unresolved band is $\max\{c_h,0,s_1\}<s<s_0$, which has positive width; if $c_h\ge s_0$, that previous band was empty. This comparison makes no optimality claim about the previous method. For completeness, at $s_0<s<E$ the new squared-tail estimate already at $t_0$ has margin $\min\{s-s_0,E-s\}>0$. At $s=s_0$, choosing any $t\in(t_0,t_1)$ gives $g_t>g_0$ and $2d_t>2d_{t_1}=E+s_0$, so both terms have strict rate margin there as well. $\square$
+
+**Corollary 35.3 (Full energy and the original collective POVM).** In the case $0<g_0<E$ above, let $c=c_h>0$ be the remainder constant of (15.1). For $B=o(T)$ and arbitrary independent priors,
+
+$$
+K_{\mathcal S}\le
+\exp\left[-T\min\left\{E,\frac{E+c+g_1}{2}\right\}
+                 +O_h(B+\log(T+1))\right].
+\tag{35.14}
+$$
+
+*Proof.* Termwise integration of (35.1) gives the exact identity $K_{\mathcal S}=\int_0^\infty F_{\mathcal S}(q)\,dq/q^2$. Set $q_{\rm old}=e^{-s_0T}$. On $q_{\rm old}\le q\le1$, (35.3) at $t_1$ gives $F\le H_1q^2+L_-$, with rates $g_1$ and $2d_{t_1}=E+s_0$ respectively. Section 15 gives $F\le A_0q+R$, with rates $E$ and $E+c$ respectively. This holds for arbitrary priors; for Haar the stronger $q^2$ term also implies it since $q^2\le q$. All coefficients have overhead $e^{O_h(B+\log(T+1))}$. For nonnegative scalars the two estimates imply
+
+$$
+F(q)\le A_0q+L_-+\min\{R,H_1q^2\}.
+$$
+
+The integral of $A_0/q$ on this range is $A_0s_0T$, and that of $L_-/q^2$ is at most $L_-/q_{\rm old}$, both of rate $E$. Splitting at $q=\sqrt{R/H_1}$ gives exactly
+
+$$
+\int_0^\infty\min\{R,H_1q^2\}\,\frac{dq}{q^2}=2\sqrt{RH_1},
+$$
+
+of rate $(E+c+g_1)/2$. Below $e^{-ET}$ use $F(q)\le D_Tq^2/4$. Between $e^{-ET}$ and $q_{\rm old}$ use the original §19 estimate at $t_0$: its quadratic coefficient has rate $g_0$, so its integral has rate $g_0+s_0=E$, while its linear term has rate $E$ and costs at most $ET$. Above $1$, use the physical transfer bound $F(q)\le\operatorname{Tr}(A\mathsf B)\le4^{-B}e^{-ET}$ from §13. These pieces prove (35.14), without assuming an unavailable all-$q$ bound having both high coefficient $g_1$ and linear-tail coefficient $E$. $\square$
+
+The actual collective effect is still $D=(A+\mathsf B)^{-1/2}A(A+\mathsf B)^{-1/2}$ on the joint support, completed by the orthogonal-complement projector, with the other effect $I-D$. It is a genuine real binary POVM on the original supplied edges. Proposition 14.1 gives equal-weight Bayes error at most $4K_{\mathcal S}$ for arbitrary priors. For both physical Haar priors, the existing Haar Loewner comparison gives worst conditional risk $R_T(D)\le C_h(T+1)K_{\mathcal S}$. The guaranteed exponent in (35.14) is strictly larger than the published $\min\{E,(E+c+g_0)/2\}$ whenever the latter is below $E$. If $c+g_1\ge E$, the pair benchmark is attained; no claim that this condition holds for every $h$ is made.
+
+Together with (15.1), the remaining possible interval for the $E+s$ floor bound is $c_h<s<\max\{0,E-g_1\}$ when this interval is nonempty. The exact continuous minimax exponent and the matching Haar rate in the newly covered band remain open. The overhead is $O_h(\log(T+1))$ for one contiguous block and $o(T)$ for $B=o(T)$. The finite-supply inequality (35.3) retains its explicit overhead for all supplies in the statement.
+
+The exact replay of the inherited §19 local construction passed all nine path sectors, the witness weights, and the rational checks of its plane identities and thresholds. Independent analytic review verified the two-sided operator bound, threshold extension and collective measurement estimate. Lean formalization remains open.
+
+## 追加锚（本行以下为增补区）

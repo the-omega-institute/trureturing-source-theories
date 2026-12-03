@@ -1,0 +1,29 @@
+**Corollary 35.3 (Full energy and the original collective POVM).** In the case $0<g_0<E$ above, let $c=c_h>0$ be the remainder constant of (15.1). For $B=o(T)$ and arbitrary independent priors,
+
+$$
+K_{\mathcal S}\le
+\exp\left[-T\min\left\{E,\frac{E+c+g_1}{2}\right\}
+                 +O_h(B+\log(T+1))\right].
+\tag{35.14}
+$$
+
+*Proof.* Termwise integration of (35.1) gives the exact identity $K_{\mathcal S}=\int_0^\infty F_{\mathcal S}(q)\,dq/q^2$. Set $q_{\rm old}=e^{-s_0T}$. On $q_{\rm old}\le q\le1$, (35.3) at $t_1$ gives $F\le H_1q^2+L_-$, with rates $g_1$ and $2d_{t_1}=E+s_0$ respectively. Section 15 gives $F\le A_0q+R$, with rates $E$ and $E+c$ respectively. This holds for arbitrary priors; for Haar the stronger $q^2$ term also implies it since $q^2\le q$. All coefficients have overhead $e^{O_h(B+\log(T+1))}$. For nonnegative scalars the two estimates imply
+
+$$
+F(q)\le A_0q+L_-+\min\{R,H_1q^2\}.
+$$
+
+The integral of $A_0/q$ on this range is $A_0s_0T$, and that of $L_-/q^2$ is at most $L_-/q_{\rm old}$, both of rate $E$. Splitting at $q=\sqrt{R/H_1}$ gives exactly
+
+$$
+\int_0^\infty\min\{R,H_1q^2\}\,\frac{dq}{q^2}=2\sqrt{RH_1},
+$$
+
+of rate $(E+c+g_1)/2$. Below $e^{-ET}$ use $F(q)\le D_Tq^2/4$. Between $e^{-ET}$ and $q_{\rm old}$ use the original §19 estimate at $t_0$: its quadratic coefficient has rate $g_0$, so its integral has rate $g_0+s_0=E$, while its linear term has rate $E$ and costs at most $ET$. Above $1$, use the physical transfer bound $F(q)\le\operatorname{Tr}(A\mathsf B)\le4^{-B}e^{-ET}$ from §13. These pieces prove (35.14), without assuming an unavailable all-$q$ bound having both high coefficient $g_1$ and linear-tail coefficient $E$. $\square$
+
+The actual collective effect is still $D=(A+\mathsf B)^{-1/2}A(A+\mathsf B)^{-1/2}$ on the joint support, completed by the orthogonal-complement projector, with the other effect $I-D$. It is a genuine real binary POVM on the original supplied edges. Proposition 14.1 gives equal-weight Bayes error at most $4K_{\mathcal S}$ for arbitrary priors. For both physical Haar priors, the existing Haar Loewner comparison gives worst conditional risk $R_T(D)\le C_h(T+1)K_{\mathcal S}$. The guaranteed exponent in (35.14) is strictly larger than the published $\min\{E,(E+c+g_0)/2\}$ whenever the latter is below $E$. If $c+g_1\ge E$, the pair benchmark is attained; no claim that this condition holds for every $h$ is made.
+
+Together with (15.1), the remaining possible interval for the $E+s$ floor bound is $c_h<s<\max\{0,E-g_1\}$ when this interval is nonempty. The exact continuous minimax exponent and the matching Haar rate in the newly covered band remain open. The overhead is $O_h(\log(T+1))$ for one contiguous block and $o(T)$ for $B=o(T)$. The finite-supply inequality (35.3) retains its explicit overhead for all supplies in the statement.
+
+The exact replay of the inherited §19 local construction passed all nine path sectors, the witness weights, and the rational checks of its plane identities and thresholds. Independent analytic review verified the two-sided operator bound, threshold extension and collective measurement estimate. Lean formalization remains open.
+

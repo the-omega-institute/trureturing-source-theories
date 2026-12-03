@@ -1,0 +1,163 @@
+**Theorem 35.1 (Finite-supply two-sided arbitrary-prior bound).** Under all the physical hypotheses above, for every finite supply, $0<t<p$ and $q>0$,
+
+$$
+\begin{aligned}
+\sqrt{F_{\mathcal S}(q)}
+&\le\frac q2\sqrt{D_T}\,\kappa^{tN}
+       +\min\left\{\frac12\sqrt{q p_T(t)},p_T(t)\right\},\\
+F_{\mathcal S}(q)
+&\le\frac{D_T}{2}q^2\kappa^{2tN}
+       +\min\left\{\frac q2p_T(t),2p_T(t)^2\right\}.
+\end{aligned}
+\tag{35.3}
+$$
+
+In particular, at the literal floor $q=e^{-sT}$, $s\ge0$,
+
+$$
+F_{\mathcal S}(e^{-sT})
+\le e^{O_{h,t}(B+\log(T+1))}
+\left(e^{-(2s+g_t)T}
+       +\min\{e^{-(s+d_t)T},e^{-2d_tT}\}\right).
+\tag{35.4}
+$$
+
+Thus the guaranteed rate is $\min\{2s+g_t,\max(s+d_t,2d_t)\}$, uniformly over both priors. This is a lower bound on the decay rate, not its exact value.
+
+*Proof: the physical seven-edge constants and Chernoff bound.* We reproduce the input of §19 to fix the constants and the preparation. Put $L=1+2r$, $m=8/25$ and
+
+$$
+C_\delta=\frac13+\frac{r^2(1+\delta)^2}{6L^2}.
+$$
+
+The diagonal entries of $M(W,\delta)$ sum to $L$, have squared sum $L^2C_\delta$ and are individually at least $1/3$. Every transition entry is at least $m$. In each endpoint sector there are two loopless three-edge backbones visiting all three vertices: the two three-cycles for equal endpoints; for $i\ne j$ and remaining vertex $k$, the paths $(j,k,j,i)$ and $(j,i,k,i)$. Adding four loops at one vertex gives three profiles of multiplicities $(5,1,1)$; adding two loops at each of two vertices gives multiplicities $(3,3,1)$. Let $u_*$ be the sum of the first three basis-word averages and $v_*$ twice the sum of the second three. Their disjoint supports give squared norms $(S,V)=(11/5,20/3)$. For $i\ne j$, also take the two-edge backbone $(j,k,i)$ with a padding loop at one of its three vertices and then the additional four-loop profiles; the norm pair is $(3,12)$. The odd loop count identifies the padding vertex, and deleting loops identifies the backbone, so these witness supports are mutually disjoint.
+
+For a normalized seven-edge bridge $\psi$ at closure $\delta$,
+
+$$
+\langle u_*,\psi\rangle=C_\delta L^2f,
+\qquad \langle u_*+v_*,\psi\rangle=L^2f,
+$$
+
+where $f^2$ is the backbone transition product, including its padding loop if any, divided by $(M^7)_{ij}$. The normal $(1-C_\delta)u_*-C_\delta v_*$ annihilates the closure-$\delta$ class span. Since $C_h\ne C_0$, their common intersection is orthogonal to the witness plane. Thus each normalized $u_*+v_*$ supplies a lower bound on informative probability in either scheme. Multiplying by the true bridge mass and summing gives
+
+$$
+\begin{aligned}
+(M^7)_{ij}p_{ij}(M)
+&\ge L^4\left(\frac{30}{133}m^3+\mathbf1_{i\ne j}\frac{m^2}{15}\right),\\
+\sum_i(M^7)_{ij}p_{ij}(M)
+&\ge L^4\left(\frac{90}{133}m^3+\frac{2}{15}m^2\right)
+=\frac{224336663936}{5635986328125}=p.
+\end{aligned}
+\tag{35.5}
+$$
+
+In a witness plane the projected class lies on the line orthogonal to its class normal. For either norm pair the squared cosine of the angle between the normals, equivalently between these lines, is
+
+$$
+1-\frac{SV(C_h-C_0)^2}
+ {((1-C_0)^2S+C_0^2V)((1-C_h)^2S+C_h^2V)}.
+\tag{35.6}
+$$
+
+Their inner product is positive and their determinant is nonzero. Taking the maximum of the two positive cosines defines $0<k_{\rm plane}<1$. In this scheme keep the orthogonal planes as separate outcomes.
+
+Internally cut each true block into seven-edge windows and a possible remainder. Conditional on all cut vertices, the fixed-frame vector is a tensor product of normalized bridges. Its cut-vertex weights are those of the original Markov law, with one stationary initial factor per true block. If $X$ is the number of informative window outcomes, its moment for $0<\xi<1$ is the contraction of the nonnegative transfers
+
+$$
+H_\xi(M)_{ij}=(M^7)_{ij}[1-(1-\xi)p_{ij}(M)].
+$$
+
+Every column sums to at most $1-p+p\xi$ by (35.5). Each remainder is stochastic, and each true initial distribution has total mass one. Products within blocks, followed by products over the genuinely independent blocks, therefore give
+
+$$
+\mathbb E_M\xi^X\le(1-p+p\xi)^N.
+$$
+
+No independence of windows after averaging a shared frame is assumed. Markov's inequality on $X<tN$ yields
+
+$$
+\Pr_M\{X<tN\}\le\xi^{-tN}(1-p+p\xi)^N.
+$$
+
+Choose $\xi=t(1-p)/(p(1-t))\in(0,1)$. Then $1-p+p\xi=(1-p)/(1-t)$ and
+
+$$
+-t\log\xi+\log(1-p+p\xi)=-D_{\rm Ber}(t\|p).
+$$
+
+This proves the tail before either prior average. Let $Q_-$ project onto the patterns $X<tN$ in the orthogonal sum over legal cut tuples and $Q_+=I-Q_-$ on the legal space. They preserve the original true endpoint sectors. Consequently
+
+$$
+\operatorname{Tr}(AQ_-),\ \operatorname{Tr}(\mathsf BQ_-)\le p_T(t).
+\tag{35.7}
+$$
+
+At every informative position the two local class images have overlap norm at most $\kappa$. Tensor products, then orthogonal sums over outcomes and cuts, imply an overlap norm at most $\kappa^{tN}$ through $Q_+$ between the original mixture ranges in each true sector. A coherent path coordinate depends on its frame through the nine total directed-edge counts. Thus each sector mixture has rank at most $\binom{T+8}{8}$; this is a rank argument, not a count measurement. Summing the squared Hilbert–Schmidt bounds over the $9^B$ true tuples gives
+
+$$
+\sum_{z,i,j}|\langle a_i,Q_+b_j\rangle|^2\le D_T\kappa^{2tN}.
+\tag{35.8}
+$$
+
+When $N=0$, the low-pattern projection is zero and these inequalities remain valid.
+
+*Proof: the two-trace operator estimate.* For any positive operators $A,\mathsf B$ in these finite-dimensional blocks and an orthogonal projection $R$ preserving the blocks, set
+
+$$
+F_R(q)=\sum_{z,i,j}\lambda_i\mu_j\frac{q^2}{(\lambda_i+\mu_j+q)^2}
+             |\langle a_i,Rb_j\rangle|^2,
+\quad a_R=\operatorname{Tr}(AR),\quad b_R=\operatorname{Tr}(\mathsf BR).
+$$
+
+For $\lambda,\mu\ge0$, $q>0$,
+
+$$
+\frac{q\mu}{(\lambda+\mu+q)^2}\le\frac14,
+\qquad
+\frac{\lambda\mu}{(\lambda+\mu+q)^2}\le\frac14.
+$$
+
+The first inequality and Bessel's inequality show
+
+$$
+F_R(q)\le\frac q4\sum_{z,i}\lambda_i\|Ra_i\|^2
+=\frac q4a_R.
+$$
+
+Interchanging the operators gives $F_R(q)\le qb_R/4$. Dropping the floor multiplier instead gives the additional estimate
+
+$$
+\begin{aligned}
+F_R(q)&\le\sum_{z,i,j}\lambda_i\mu_j|\langle a_i,Rb_j\rangle|^2
+=\operatorname{Tr}(AR\mathsf BR)\\
+&=\operatorname{Tr}[(RAR)(R\mathsf BR)]
+\le\operatorname{Tr}(RAR)\operatorname{Tr}(R\mathsf BR)=a_Rb_R.
+\end{aligned}
+$$
+
+The trace identity follows from the spectral expansions and $R^2=R$, regardless of noncommutativity, kernels or repeated eigenvalues. For positive $U,V$, $V\le\operatorname{Tr}(V)I$ proves $\operatorname{Tr}(UV)\le\operatorname{Tr}(U)\operatorname{Tr}(V)$. Equivalently one can apply this in each block and bound the sum of trace products by the product of global traces. We have proved the exact lemma
+
+$$
+F_R(q)\le\min\left\{\frac q4\min(a_R,b_R),a_Rb_R\right\}.
+\tag{35.9}
+$$
+
+If both traces are positive, equality in the final trace-product inequality requires the two normalized compressed operators to be the same rank-one projection. Failure of this equality at finite $T$ alone supplies no exponential gain. The quantitative gain here comes from the two exponential tails in (35.7).
+
+Finally split the original overlap through $Q_++Q_-$. Apply the triangle inequality to the arrays weighted by $\sqrt{\lambda_i\mu_j}q/(\lambda_i+\mu_j+q)$. Equation (35.8) and the second scalar inequality give
+
+$$
+\sqrt{F_{Q_+}(q)}\le\frac q2\sqrt{D_T}\kappa^{tN}.
+$$
+
+Equations (35.7) and (35.9) give $\sqrt{F_{Q_-}(q)}\le\min\{\sqrt{qp_T(t)}/2,p_T(t)\}$. Their sum proves the first line of (35.3); $(x+y)^2\le2x^2+2y^2$ proves the second, with exactly the displayed constants. No channel $A\mapsto Q_+AQ_++Q_-AQ_-$ is applied and no exponent-preservation claim for pinching is used. Since $7N\ge T-6B$,
+
+$$
+\frac{D_T}{2}q^2\kappa^{2tN}
+\le\frac12\binom{T+8}{8}e^{(\log9+6g_t)B}q^2e^{-g_tT},
+\quad p_T(t)\le e^{6d_tB}e^{-d_tT}.
+$$
+
+These explicit finite-supply estimates prove (35.4). $\square$
+
