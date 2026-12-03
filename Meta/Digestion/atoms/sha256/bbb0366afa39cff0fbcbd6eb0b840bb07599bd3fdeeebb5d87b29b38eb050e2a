@@ -1,0 +1,128 @@
+**Theorem 17.2 (Exact rectangular coexistence and its slope difference).** Put $z_0=1/5$ and, for $0\le p\le1$,
+
+$$
+A(p)=p^4+(1-p)^4,\quad C(p)=(p^{4/5}+(1-p)^{4/5})^5,\quad
+K(y)=\frac{2-C(p)}{A(p)-1/8},\qquad p=\frac{y^5}{1+y^5},\quad y>1.
+$$
+
+Define $B(w)$ and the exact root by
+
+$$
+\begin{aligned}
+B(w)&=7w^{10}+146w^9+1295w^8+6342w^7+18599w^6+33054w^5\\
+&\quad+34212w^4+18520w^3+3944w^2-272w-160,\\
+B(w_*)&=0,\quad w_*>0,\quad
+y_* =\frac{w_*+2+\sqrt{(w_*+2)^2-4}}2,\\
+\frac{1488203562409}{10^{12}}&<y_*<\frac{1488203562410}{10^{12}},\quad
+p_* =\frac{y_*^5}{1+y_*^5},\quad k_* =K(y_*).
+\end{aligned}
+$$
+
+For $P_0=[\left(\begin{smallmatrix}k_*&0&1\\0&k_*&1\end{smallmatrix}\right)]/[2(k_*+1)]$, exactly three products maximize the $z_0$ affinity. Their row marginals are $(p,1-p)$ with $p=1/2,p_*,1-p_*$; their unique column marginals are
+
+$$
+q(p)=\frac{(k_*p^4,\ k_*(1-p)^4,\ C(p))}{H},\qquad H=k_*/8+2.
+$$
+
+All three are nondegenerate maxima after profiling over $q$. Write $\sigma_c,\sigma_o$ for the central and either ordered logarithmic affinity derivative, respectively. With $t=1-p_*$, $C=C(p_*)$, and
+
+$$
+\begin{aligned}
+\Delta={}&-25k_*[p_*^4\log p_*+t^4\log t]\\
+&-5C\left[\log C+\frac{y_*^4\log p_*+\log t}{y_*^4+1}\right]
+-\frac{25k_*}{8}\log2,
+\end{aligned}
+$$
+
+the exact slope difference and its strict certificate are
+
+$$
+\frac{14}{100}<\Delta<\frac{15}{100},\qquad
+\sigma_o-\sigma_c=\frac{\Delta}{5H}>0.
+$$
+
+Proof. For a fixed row marginal and any tilt, put $c_j=\sum_iP_{ij}^z u_i^{1-z}$. Hölder, or strict concavity in the column marginal, gives the unique best response $q_j=c_j^{1/z}/\sum_l c_l^{1/z}$ when all $c_j>0$, and the optimized affinity $(\sum_jc_j^{1/z})^z$. Thus for the unnormalized table at $z_0$ the profiled sum is $H(p)=k_*A(p)+C(p)$ and the normalized affinity is $(H(p)/[2(k_*+1)])^{1/5}$. At $p=1/2$ it is based on $H=k_*/8+2$.
+
+Exact differentiation gives
+
+$$
+K'(y)=\frac{160y^{13}(y-1)(y+1)(y^2+1)B(y+y^{-1}-2)}{(7y^{10}+10y^5+7)^2(y^4+y^3+y^2+y+1)^3}.
+$$
+
+The coefficients of $B$ have exactly one sign change, $B(0)<0$, and its leading coefficient is positive. Descartes' rule, counting multiplicity, gives exactly one positive root, and it is simple. Since $y+y^{-1}-2$ strictly increases on $y>1$, $K$ strictly decreases to $y_*$ and strictly increases thereafter, with $K''(y_*)>0$. Also $K(1+)=16/15$, so $k_*<16/15$. For $p>1/2$,
+
+$$
+H(1/2)-H(p)=(A(p)-1/8)(K(y)-k_*)\ge0,
+$$
+
+with equality only at $p_*$. Reflection supplies $1-p_*$. The endpoints are strictly lower, since $K$ strictly increases beyond $y_*$ and has its finite limit at infinity. The center is nondegenerate because $A''(1/2)=6$ and $H''(1/2)=6(k_*-16/15)<0$. At $p_*$ the displayed difference and $K''(y_*)>0$ prove a strictly negative second derivative. Thus these are all global maxima, each interior, and their column responses are the stated positive vectors.
+
+For general tilt at fixed $k_*$ set
+
+$$
+H_z(p)=k_*[p^{(1-z)/z}+(1-p)^{(1-z)/z}]
++(p^{1-z}+(1-p)^{1-z})^{1/z}.
+$$
+
+Differentiation at $z_0$ gives the first two terms in $\Delta$ for the ordered point and $\partial_zH_z(1/2)|_{z_0}=(25k_*/8)\log2$ for the center. The logarithmic derivative of $(H_z/[2(k_*+1)])^z$ at a tie differs by $z_0\Delta/H$, giving the formula. Profiling has not changed the partial tilt slope of each active product: the unique interior column optimum has zero derivative in its feasible column directions. The following standalone Python replay proves the root bracket and strict rational bounds. It uses only rational arithmetic. For $1\le x\le2$, the 16-term logarithm sum has positive remainder at most $2a^{33}/[33(1-a^2)]$, $a=(x-1)/(x+1)$; reduction by powers of two and $\log x=-\log(1/x)$ cover the other arguments.
+
+```python
+from fractions import Fraction as Q
+def iv(x):
+    return x if isinstance(x, tuple) else (Q(x), Q(x))
+def add(x, y):
+    a, b = iv(x); c, d = iv(y)
+    return a+c, b+d
+def scale(x, c):
+    return tuple(sorted(a*c for a in iv(x)))
+def mul(x, y):
+    v = [a*b for a in iv(x) for b in iv(y)]
+    return min(v), max(v)
+def div(x, y):
+    a, b = iv(y)
+    assert a > 0
+    return mul(x, (1/b, 1/a))
+def power(x, n):
+    a, b = iv(x)
+    assert a >= 0
+    return a**n, b**n
+def logs(x):
+    assert 1 <= x <= 2
+    a = (x-1)/(x+1)
+    v = 2*sum(a**(2*j+1)/Q(2*j+1) for j in range(16))
+    return v, v+2*a**33/(33*(1-a*a))
+def logp(x):
+    assert x >= 1
+    k = 0
+    while x > 2:
+        x /= 2; k += 1
+    return add(logs(x), scale(logs(Q(2)), k))
+def logiv(x):
+    a, b = iv(x)
+    return logp(a)[0], logp(b)[1]
+def logprob(x):
+    return scale(logiv(div(1, x)), -1)
+def B(w):
+    v = Q(0)
+    for c in (7,146,1295,6342,18599,33054,34212,18520,3944,-272,-160):
+        v = v*w+c
+    return v
+y = Q(1488203562409, 10**12), Q(1488203562410, 10**12)
+assert B(y[0]+1/y[0]-2) < 0 < B(y[1]+1/y[1]-2)
+fifth = power(y, 5)
+p = tuple(a/(1+a) for a in fifth)
+t = div(1, add(fifth, 1))
+y4 = power(y, 4)
+C = div(power(add(y4, 1), 5), power(add(fifth, 1), 4))
+A = add(power(p, 4), power(t, 4))
+k = div(add(2, scale(C, -1)), add(A, Q(-1, 8)))
+assert 0 < k[0] <= k[1] < Q(16, 15)
+outer = add(mul(power(p, 4), logprob(p)), mul(power(t, 4), logprob(t)))
+inner = div(add(mul(y4, logprob(p)), logprob(t)), add(y4, 1))
+ordered = add(scale(mul(k, outer), -25), scale(mul(C, add(logiv(C), inner)), -5))
+central = scale(mul(k, logiv(2)), Q(25, 8))
+delta = add(ordered, scale(central, -1))
+assert Q(14, 100) < delta[0] < delta[1] < Q(15, 100)
+print("EXACT_RECTANGULAR_COEXISTENCE_CERTIFICATE_PASSED")
+```
+

@@ -1,0 +1,47 @@
+**Theorem 17.1 (Every nonnegative binary law, at every positive rate).** For any normalized nonnegative $2\times2$ law $P$, every $R>0$, and either sampling class of Theorem 16.1,
+
+$$
+e_P(R)=\min_{\substack{\nu\in\Delta(S)\\ I_\nu\le R}}D(\nu\|P)
+=\sup_{0<z<1}\frac{\ell(z)-(1-z)R}{z}
+=\sup_{0<z<1}\frac{1-z}{z}\bigl(I_z^{\downarrow\downarrow}(X:Y)-R\bigr).
+$$
+
+The value is zero for $R\ge I_P$. In particular, for $P=\operatorname{diag}(1/2,1/2)$ it is $[\log2-R]_+$, despite the corner of $\ell$ at $z=1/2$.
+
+Proof. If $\det P=0$, $P$ is a product (also when a marginal is deterministic), so $a_n(R)\ge1-e^{-nR}$, $F(z)=1$ and all asserted values are zero. Otherwise relabel one coordinate so $\det P>0$. The diagonal entries are positive; the support is full, triangular up to transposition, or diagonal. The full-support case is Theorem 16.3.
+
+The type proof of Theorem 16.1 applies on $\Delta(S)$: unsupported types have $P$-probability zero, supported types approximate every supported law, and $D(\cdot\|P)$ is continuous on this compact simplex. Only approximation of $I_\nu=R>0$ from below needs repair. For triangular support write $\nu=\left(\begin{smallmatrix}x&1-x-y\\0&y\end{smallmatrix}\right)$. Then
+
+$$
+I_\nu=-(1-x)\log(1-x)-(1-y)\log(1-y)+(1-x-y)\log(1-x-y).
+$$
+
+Positive information forces $x,y>0$. Mixing toward the supported off-diagonal point replaces them by $(1-\epsilon)x,(1-\epsilon)y$. Where $1-x-y>0$, the partial derivatives are $\log[(1-x)/(1-x-y)]$ and $\log[(1-y)/(1-x-y)]$, both strictly positive. Thus every such mixture strictly lowers information. If initially $x+y=1$, the same conclusion follows by continuity at zero and strict decrease on every positive mixture interval. Divergence tends to its original value. For diagonal support, $I_\nu=h(x)$ for $\nu=\operatorname{diag}(x,1-x)$; mix toward its more massive diagonal point, choosing either at equality. Binary entropy strictly decreases from any positive value and divergence remains continuous. These support-preserving approximations supply precisely the missing converse boundary step; compactness supplies the direct bound as before. This proves the constrained type formula for both sampling classes.
+
+The Gibbs argument of Lemma 16.2 remains valid on $S\cap\operatorname{supp}Q$, giving
+
+$$
+\ell(z)=\min_{\nu\in\Delta(S)}\{zD(\nu\|P)+(1-z)I_\nu\}.
+$$
+
+Its equality classification also remains valid: all minimizers are normalized tilts of maximizing products and each such product is the product of its tilt's marginals. For triangular $P$, Proposition 16.7 gives either a unique interior optimizer or a reflected pair with identical partial tilt derivatives. Hence $\ell$ is differentiable at every interior $z$, including its bifurcation. Indeed on a closed interior tilt interval the partial derivatives of the affinity are continuous on the compact product simplex, using $t^{1-z}\log t\to0$ at $t=0$ and omitting $P$'s zero cells; the compact envelope argument applies.
+
+For unequal diagonal $P=\operatorname{diag}(r,t)$, Proposition 15.4 gives
+
+$$
+F(z)=\begin{cases}\max(r,t)^z,&0<z\le1/2,\\
+(r^{z/(2z-1)}+t^{z/(2z-1)})^{2z-1},&1/2<z<1.
+\end{cases}
+$$
+
+At $z=1/2$ the unique optimizer is the larger diagonal point mass. Its partial logarithmic derivative is $\log\max(r,t)$, and the same compact envelope argument proves differentiability there; away from that order the optimizer is unique as well. Thus in both triangular and unequal-diagonal cases $\ell$ is differentiable and concave, with continuous derivative. For every active tilt $\nu_z$,
+
+$$
+I_{\nu_z}=\ell(z)-z\ell'(z),\qquad
+\ell'(z)=D(\nu_z\|P)-I_{\nu_z}.
+$$
+
+Comparison with any supported point mass $\delta$ gives $(1-z)I_{\nu_z}\le zD(\delta\|P)$, hence $I_{\nu_z}\to0$ at zero. Comparison with $P$ gives $zD(\nu_z\|P)\le(1-z)I_P$, hence $\nu_z\to P$ and $I_{\nu_z}\to I_P$ at one. The continuous information therefore attains every $0<R<I_P$. The active tilt at that information attains the affine lower bound, proving the Rényi equality. For $R\ge I_P$, use $P$ in the constrained minimum and let $z\uparrow1$ in the dual, whose value tends to zero.
+
+Finally, on balanced diagonal support $D(\nu\|P)=\log2-I_\nu$, and every entropy in $[0,\log2]$ occurs. This proves the stated constrained minimum. Here $\ell(z)=z\log2$ for $z\le1/2$ and $(1-z)\log2$ for $z\ge1/2$. For $R<\log2$ the dual is attained at $1/2$ and equals $\log2-R$; for $R\ge\log2$ its supremum is zero as $z\uparrow1$. At $z=1/2$ every product with common marginal $(p,1-p)$ maximizes and its normalized tilt is $\operatorname{diag}(p,1-p)$. Their entropies fill the entire missing subgradient interval; differentiability at this balanced corner is neither true nor needed.
+
