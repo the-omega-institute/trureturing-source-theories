@@ -1,0 +1,43 @@
+**Theorem 10.1 (Simultaneous physical expansion).** Suppose
+
+$$
+\alpha_j\longrightarrow0,\qquad
+0<\delta_j:=U_j-T_j\le D<\infty,\qquad
+r_j^{\mathrm{tr}}:=A_j^{1/6}(1+j)^{1/4}
+=o(\alpha_j^5\delta_j^2).
+\tag{10.3}
+$$
+
+Here $r_j^{\mathrm{tr}}$ denotes a transfer error scale, not the Pell ratio. Then
+
+$$
+R_j^{\mathrm{pass}}-R_j^{\mathrm{fb}}
+=\alpha_jG_j(T_j)
+-\frac{\pi^4a_j}{180}e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++o(\alpha_j^5\delta_j^2),
+\tag{10.4}
+$$
+
+and
+
+$$
+R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}
+=\alpha_j\bigl[G_j(T_j)-G_j(U_j)\bigr]
+-\frac{\pi^4a_j}{180}e^{c_j\delta_j/2}\alpha_j^5\delta_j^2
++o(\alpha_j^5\delta_j^2).
+\tag{10.5}
+$$
+
+Both conclusions also hold when both inequalities in (10.2) are required to be exact equalities. The bracket in (10.5) uses the finite-row rates and the actual integer horizon, without a Taylor replacement. Within the fixed design family, the coefficient $\pi^4a_j e^{c_j\delta_j/2}/180$ is bounded above and bounded away from zero. Thus the opportunity deficit in (10.4) has matching positive constants along the joint regime (10.3); this is not an assertion uniform over arbitrarily small budgets at each fixed row.
+
+The transfer window is nonempty even with a shrinking excess horizon. For example,
+
+$$
+\alpha_j=e^{-j},\qquad
+M_j=\left\lfloor\frac{T_j+e^{-j}}{w_j}\right\rfloor,
+\qquad \delta_j=e^{-j}+O(w_j)>0
+\tag{10.6}
+$$
+
+satisfies (10.3), since $A_j^{1/6}=e^{-9.305152\ldots j}$. The correction resolved in (10.4) has order $e^{-7j}$. In (10.5), replacing the bracket by $a_j\delta_j^2$ would in general discard a cubic contribution of order $\alpha_j\delta_j^3=O(e^{-4j})$, larger than that correction.
+

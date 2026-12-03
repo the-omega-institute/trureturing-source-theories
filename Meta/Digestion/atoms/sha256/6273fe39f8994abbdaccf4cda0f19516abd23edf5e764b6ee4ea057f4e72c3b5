@@ -1,0 +1,17 @@
+### 10.6. Scope and attribution
+
+The theorem establishes an actual simultaneous supercritical signed-work expansion in a positive transfer window, including (10.6), not merely an ordered Gaussian stopping limit. Both Pell characters, all physical readouts, arbitrary causal memory and the current first-window dependence remain in the experiment. The local stopping proof is uniform along $h/\delta\to0$, which is verified at the optimizing multiplier; it asserts no unrestricted two-parameter uniformity in $\epsilon$ and $\delta$.
+
+Outside (10.3), the budget-uniform bounds of §8 remain available, with their original fixed-design hypotheses:
+
+$$
+C_-\alpha_jA_j e^{-bM_j/8+1/A_j}
+\le R_j^{\mathrm{ind}}-R_j^{\mathrm{fb}}
+\le\alpha_j\left[
+G_j(\min(U_j,T_j))-G_j(U_j)+C_+A_j\sqrt{1+j}\right].
+$$
+
+The new expansion does not determine the unrestricted microscopic gap at $\delta_j\le0$, or the transition where transfer error competes with $\alpha_j^5\delta_j^2$. The constants here belong to a fixed positive-cap physical design with $c_j\to c>0$ and $d_j\to d>c$; no uniformity over degenerating designs is claimed.
+
+The physical conditional moments, continuation comparison, erasure estimates and risk-neutral correction are inputs from §§7–8 at Theory pin `959a128a93dfa46d122d4eb9e14244df1dfcc224`. The simultaneous transfer and shrinking-horizon derivation, with the three audit qualifications made explicit above, are recorded in [proof.txt](../rotor-joint-shrinking-stop-20261204/proof.txt). This is an ordinary analytic proof relative to those physical inputs; no new Lean or kernel verification is claimed.
+

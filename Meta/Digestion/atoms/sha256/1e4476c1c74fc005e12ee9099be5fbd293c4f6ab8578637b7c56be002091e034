@@ -1,0 +1,76 @@
+### 10.1. Physical inputs and a quantitative stopping transfer
+
+We use the conditional estimates proved in §8.1, at actual action boundaries and uniformly in the past and the current first window. For the exact second-window log-likelihood increment $X$,
+
+$$
+\begin{gathered}
+|X|\le CA_j,\qquad
+\mathbb E_hX=(2h-1)w_jF_j(x^2)/2+O(w_j^2),\\
+\mathbb E_hX^2=w_jF_j(x^2)+O(w_j^2),\qquad
+\mathbb E_h|X|^3\le CA_j^3.
+\end{gathered}
+\tag{10.7}
+$$
+
+The first-window marginal and action-selection kernels contribute no arm likelihood. For posterior log odds $l$ and $u=nw_j$ remaining physical time, put
+
+$$
+H_j(u,l)=\int_{c_ju}^{d_ju}
+\frac{e^{-s/8-l^2/(2s)}}{4\sqrt{2\pi s}\cosh(l/2)}\,ds.
+\tag{10.8}
+$$
+
+Every causal continuation improves on passive continuation by at most $H_j(u,l)+CA_j$. A constant kick at any maximizer of $F_j$ attains this comparison to $CA_j$. These estimates include boundaries at which the current first window has already been read.
+
+For $Q=\sum_i x_i^2>0$, §8.2 gives, conditional on the complete observable transcript and seed,
+
+$$
+\mathbb P_h(W>0\mid\mathrm{record})\ge c_0>0,\qquad
+\mathbb P_h(W\le0\mid\mathrm{record})\le Ce^{-Q/16}.
+\tag{10.9}
+$$
+
+They follow by comparing the conditional latent-momentum product tilt with independent standard Gaussians, under which work is $N(Q,4Q)$. At $Q=0$, work is exactly zero. These are bounds on the actual signed-work event, rather than a replacement of that event by charge or activation.
+
+Here is the required quantitative passive stopping comparison. Abbreviate $A=A_j$, $w=w_j$. Under arm 0 the exact passive log odds $\Lambda_k$ have independent identically distributed increments. Compare them with
+
+$$
+L_t=\sqrt{c_j}B_t-c_jt/2.
+$$
+
+Partition the bounded physical time interval into blocks of length $\Delta\asymp A^{2/3}$, rounded to physical runs. There are $N=O(A^{-2/3})$ blocks. The one-dimensional Wasserstein normal approximation and (10.7) give for each block
+
+$$
+W_1\bigl(\mathcal L_0(\Lambda_{\mathrm{block}}),
+N(-c_j\Delta/2,c_j\Delta)\bigr)\le CA.
+\tag{10.10}
+$$
+
+Indeed the centered-sum bound is $C\sum\mathbb E|X-\mathbb EX|^3/\sum\operatorname{Var}X\le CA$, and the mean and variance corrections are smaller. Backward induction for uniformly bounded Lipschitz stopping rewards accumulates error $CNA=O(A^{1/3})$. It bounds arbitrary history-dependent block rules: conditional on a completed passive block, future records are fresh, so extra past memory cannot improve the Markov upper bound.
+
+Rounding a finer stop upward costs its Lipschitz constant times the maximum within-block modulus. Bernstein's inequality and a union bound give
+
+$$
+\mathbb E_0\max_{\mathrm{blocks}}\sup_{\mathrm{within\ block}}
+|\Lambda-\Lambda_{\mathrm{block\ start}}|
+\le C\{\sqrt{\Delta\log(N+1)}+A\log(N+1)+\Delta\}.
+$$
+
+The Brownian modulus has the same bound. Thus the stopping-value transfer error is
+
+$$
+\eta_j=O\bigl(A_j^{1/3}\sqrt{1+j}\bigr)
+=O\bigl((r_j^{\mathrm{tr}})^2\bigr).
+\tag{10.11}
+$$
+
+Completing a physical run after its first window changes log odds by at most $CA_j$ and is covered by this error. The relevant penalized payoff under arm 0 is
+
+$$
+q_{j,\lambda}(t,l)=
+\left[\frac{1+e^l}{2}\{H_j(U_j-t,l)-\lambda\}\right]_+.
+\tag{10.12}
+$$
+
+For $\lambda$ near $G_j(T_j)>0$, its positive support has bounded $l$ and remaining time bounded away from zero. It is uniformly bounded and Lipschitz, including as $\delta_j\downarrow0$. Negative-payoff stops can be discarded. The factor $(1+e^l)/2$ is the exact stopped-likelihood change from arm 0 to the equal-prior mixture.
+
