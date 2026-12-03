@@ -1,0 +1,33 @@
+**Example 6.2 (Two vertices, branching literal seeds, no generic rank-one factor).** Put $\alpha=\sqrt2-1$, $L=1$, $\beta=1/20$, and $X=[0,3/2]$. At each Alice vertex $a,b$ use the following shift, uncut reward and closed input guard:
+
+$$
+(\alpha-1,0,[1-\alpha,3/2]),\quad
+(\alpha,0,[\beta,1-\alpha]),\quad
+(\alpha+1,1,[0,\beta]).
+$$
+
+The negative-shift edge stays at its vertex. The middle- and high-shift edges change vertex. For $(\kappa,\tau,[l,u])$ the physical payoff matrix is
+
+$$
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+$$
+
+At each vertex add a reset loop with two identical rows $(-1+\beta/2,-1-\beta/2)$, of constant output $\beta$. Retain the literal clipping sides of every nonconstant edge. Alice and Bob are primitive. The uncut rewards are nonaffine in displacement even after a vertex coboundary. The negative loops together with the two middle edges force both the common drift and displacement coefficient to vanish, contradicting the total reward of the two high edges.
+
+Every generic uncut step is deterministic on legal tracks and commutes with exchanging the two vertex colors. Starting at a common legal height at the two colors therefore gives, through every generic itinerary, two singleton output rows at distinct colors. The support is nonrectangular, so no nonempty generic product is additive rank one on rectangular support. At the literal phase $t=\beta$, however, middle and high choices give two heights with gains $0,1$. At $t=\beta+\alpha$, the middle edge from the low height and the negative edge from the high height land at common lower height $\beta+2\alpha$, at distinct vertices with normalized gains $-1,0$. The later orbit avoids all literal cuts, and both colors persist under subsequent generic dynamics.
+
+The finite-row certificate includes these branching literal prefixes from every reset and zero seed. For $0<t<\beta$, the two-height generic map swaps heights, changing color only on the low-to-high edge. Its normalized fourth power is the identity. For $\beta<t<1/2$, it merges heights. Other generic cells have at most one source height. Once all supported tracks have a common height, both colors undergo the same permutation and reward, preserving their normalized difference. Thus a finite seed list has finite generic closure, without restricting the seed support to one vertex. The exact replay finds 13 certificate rows and checks all 52 generic transitions. It also compares all 2,728 legal Alice words of lengths one through five with 149,792 independently enumerated free-endpoint Bob walks.
+
+The generic uncut reward counts visits of the base rotation to $(0,\beta)$, up to bounded startup, so $c=\beta$. Put $\lambda=(1-\alpha)/2$. The actual physical gain on every edge satisfies
+
+$$
+g_e(x)\le\lambda+\tfrac12(x'-x).
+$$
+
+For uncut edges this follows from $\tau_e\le\lambda+\kappa_e/2$. Strict clipping subtracts half the absolute overshoot and preserves the bound. For the reset loop use its actual gain $-1-|x|/2$ and $x'=\beta$. Alternating the two largest-shift edges reaches the upper clipping output and then has gain $\lambda$ at every step. Hence $V=(2-\sqrt2)/2$, attained by this period from either prescribed Alice start. [Full fixture and replay checks, §7](../q61-finite-weighted-rows-20261204/proof.txt)
+
+Theorem 6.1 is a December 4, 2026 repo-derived certificate result. The literature supplies the offline question (Meyerovitch–Young, arXiv:2603.21449v1, Eq. (6) and Q6.1), the MSO criterion (Muchnik–Pritykin–Semenov, arXiv:0903.5316v1, Theorem 3.1.6), and the interval-exchange results (Boshernitzan, Theorem 1.1 and Theorems 2.16–2.17). The proof's recorded background pins are Theory `b2517d4333b0314a74b390a72ea98634589a87fe`, assignment-threshold §§20 and 63–65 and weighted strips §5, and main `2b6792e9565f8e60bdc9564488b12851bfe855f5`, `D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean`. These are source references, not a claim of Lean verification of Theorem 6.1. Example 6.2's finite replay is corroboration of its physical formulas, not a replacement for the proof. The unrestricted Question 6.1 remains open. [Meyerovitch–Young v1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [Muchnik–Pritykin–Semenov](https://arxiv.org/abs/0903.5316v1) · [Boshernitzan](https://doi.org/10.1017/S0143385700004521)
+

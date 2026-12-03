@@ -1,0 +1,568 @@
+Exact synchronized offline values with finitely many normalized reward rows
+
+Let K=Q(sqrt(2)). Bob is the complete two-state graph with free
+initial and terminal vertices. Alice is any finite primitive
+directed multigraph. The edge payoff matrices are in K. Assume
+a bounded invariant phase interval X containing zero with endpoints
+in K. All nonconstant uncut branches are translations by kappa_e
+in L(alpha+Z), for supplied L>0 and irrational alpha in (0,1), both
+in K. Every constant branch is a reset. A nonconstant branch
+resets exactly outside its closed uncut guard. Uncut rewards are
+arbitrary field elements.
+
+Theorem. An effectively checkable finite normalized-row certificate
+defined below implies that the original offline value and eventual
+periodic attainment are computable exactly: V belongs to K, a terminating
+algorithm returns it in K, and decides whether an eventually periodic
+Alice word attains V. These conclusions hold also for any prescribed
+initial Alice vertex. The certificate permits
+generic weighted products with no rank-one factor. It is enough to
+enumerate the indicated finite rows when they exist.
+
+1. Physical phase, weights, and the certificate
+
+Write x=A_0-A_1 and m=(A_0+A_1)/2 for the two exact Bob scores.
+The min-plus recurrence of the assignment-threshold continuation
+§63 gives a translation branch x'=x+kappa_e with mean gain tau_e
+on each closed uncut guard. A strict clipping side has a constant
+output and an affine mean gain. Constant branches also have fixed
+output and piecewise-affine gain. Include each side's endpoints
+and any singleton threshold among the physical cuts.
+
+Choose B≥max_X |x| and a bound G≥0 on the absolute mean increment
+of any step in X. A virtual start at x has scores (x/2,-x/2).
+Min-plus nonexpansiveness and the terminal minimum m-|x|/2 show
+that its total mean gain and the same word's physical zero-start
+free-endpoint payoff differ by at most B. Let Y contain all
+post-reset pairs (Alice vertex, output phase) and all actual
+zero-start pairs. This is a finite set of exact field profiles.
+All virtual comparisons use the same Alice word. If d is a common
+primitive connector length and M bounds absolute payoff entries,
+prefixing a d-edge connector transfers a free-start word to any
+prescribed Alice start at a loss bounded independently of word length.
+Indeed the free Bob minimum of a concatenation is at least the sum
+of its separate free minima, and the connector minimum is at least
+-dM. Thus the limiting value is independent of Alice's start. The
+bounded terminal spread and concatenation estimates also give the
+existence of this limit, as in Weighted Strips Theorem 2.1.
+
+Write x=x_min+L(k+t), 0≤t<1. The finite track set E consists of
+Alice vertices times a finite integer height range covering X.
+For an uncut move the phase advances by R(t)={t+alpha}; height
+increments are the carry plus kappa_e/L-alpha. On E use the
+max-plus matrix M(t) of actual uncut rewards. An entry is the
+maximum gain of the eligible edges and -infinity when none is
+eligible. Eligibility includes both x_i(t) in X at the source and
+x_j(Rt) in X at the target, as well as the literal edge guard and
+Alice incidence. Invalid source rows and invalid target columns are
+identically -infinity on each generic cell. Include the boundaries
+of these validity sets, the origin, the wrap, all uncut domain cuts
+and all reset opportunity cuts in a finite phase cut set D
+over K. Open-cell matrices are called generic. At each cut
+use the literal closed guard, including all tied choices.
+
+A row stores the best uncut gain on each track. The dead row
+is identically -infinity. Normalize each other row by subtracting
+its largest entry, so its maximum is zero. The certificate is a
+finite set P of normalized rows over K with the dead row included.
+It must contain every singleton row of score zero and be closed
+under normalized multiplication by every generic matrix.
+For each seed a in Y it must also contain the normalized row
+obtained by literal simulation from its singleton to just after
+the last hit of D (use time zero when there is no hit).
+
+These are finite checks. For a field start t_a, a hit R^n(t_a)=d
+requires n alpha=d-t_a modulo Z. Comparing the two coefficients
+gives at most one n≥0, checked by integrality and the exact rational
+congruence. All of D can be checked. One may enumerate the closure
+of the indicated finite seed list under the generic transfers.
+If it is finite this enumeration ends and produces the certificate.
+The closure is allowed to include normalized rows from infeasible
+unrestricted sequences of generic letters. A row that has just
+evolved under a physical transfer always obeys the actual support.
+An abstract certificate row need not be valid at every phase; it
+is its transferred image, at the corresponding target phase, that
+has physical support. All these support assertions are tested on
+each phase chart, not on the union of supports over phases.
+
+2. Finite state reduction and aperiodic interval exchange
+
+First decide bounded uncut lifespan by the Boolean mortality
+test of continuation §63.2, applied to these finite synchronized
+relations. The effective rotation word has exactly the open
+itinerary factors. Existence of an empty Boolean product is an
+MSO property recognized by a finite product automaton. If such a
+factor exists, its open itinerary recurs on every cut-free tail.
+Every base orbit hits each physical cut at most once. An infinite
+literal closed-guard uncut path would therefore have a cut-free
+tail, on which the recurring empty factor is impossible. Conversely,
+if no generic factor is empty, there are uncut words of every
+length, already on open cells. Closed guards, compactness of X,
+finitely many Alice vertices and finite branching imply that
+arbitrarily long literal uncut words, including endpoint-only
+words, have an infinite subsequential path. Hence the empty-factor
+test is equivalent to bounded literal lifespan at all endpoints.
+In the bounded branch enumerate horizons until the literal uncut
+product is empty at every phase, testing open cells and singleton
+cuts separately. This search terminates by the compactness argument.
+Then enumerate all reachable phases from the initial zero. Finitely
+many reset phases and a bounded number of uncut steps between resets
+make this finite. An ordinary maximum reachable cycle mean gives
+the exact value in K and an eventually periodic optimizer, also
+from a prescribed start by restricting initial reachability.
+
+A generic factor is a matrix sequence realized on a nonempty
+open rotation itinerary. In the unbounded branch every such factor
+is nonempty. For a generic t
+let f_t:P→P be the normalized update by M(t). The dead state
+is fixed. For live p with nondead image let rho(t,p) be the
+largest entry of p M(t), so p M(t)=rho(t,p)+f_t(p).
+
+Use continuation Theorem 65.1's effective minimum-rank reduction
+on the finite transformations f_t. Briefly, the generic rotation
+word is effectively uniformly recurrent. MSO decides occurrence
+of a factor of a given transformation rank by recognizing its
+finite composition. Choose a minimum-rank factor and an effective
+length N≥1 so every length-N generic factor contains it. The image F(t)
+of P after the preceding N transformations is a finite step
+function in phase of constant cardinality r. The update f_t
+bijects F(t) onto F(Rt), by comparing a length-N+1 product with
+its last N letters. Each F(t) contains the dead row, and the
+bijection preserves the complementary live rows. Compute F(t)
+separately on each open chart of the preceding-N itinerary. Since
+N≥1, every row in its live fibre has support only at the physically
+valid tracks at that phase. Refine the charts whenever F(t), the
+ordered fibre list, or a row support changes. This is the augmented
+support membership used below; membership is always chart-specific.
+
+Order the live rows in each F(t). With a sheet coordinate and
+the phase coordinate t, the open regular maps form a finite
+interval exchange using the left-closed right-open convention.
+Its projection is exactly R, so it is aperiodic and has rank two
+over Q. The exchanged intervals have endpoints and translations
+in K. Its connections are computed as in continuation §65 by
+solving the phase congruence for each ordered pair of formal cuts
+and checking the unique possible positive iterate. For every
+connection, include the whole connecting orbit segment in the cut
+set used for the component computation. Boshernitzan's
+Theorems 2.16–2.17 then give finitely many minimal components,
+each a union of explicit intervals. Their exchanges are uniquely
+ergodic by his rank-two Theorem 1.1. Each live component carries
+the piecewise-constant reward rho.
+
+3. Computing the no-clipping mean
+
+For a live component D write c_D for its integral of rho under
+normalized length and put c=max_D c_D. These are field elements.
+There is a live component because every generic product is
+nonempty and the initial set included singleton rows.
+
+Regular orbit averages converge uniformly within each component.
+Here is the compact coding justification, including its boundary
+behaviour. Refine the exchanged-interval and reward partition by the
+base partition at 0 and 1-alpha, recording its cell in the alphabet,
+and take the closure of the bi-infinite codes of
+regular points in the component. At a boundary retain the separate
+one-sided limiting codes. Pullbacks of the base cut under R have
+arbitrarily small mesh: the orbit of an irrational rotation is
+dense. Thus longer central code blocks constrain the base point
+to closed arcs of diameter tending uniformly to zero. Their unique
+limiting point defines a continuous projection pi from this compact
+coding to the base circle, with pi composed with shift equal to
+R composed with pi, including the one-sided codes.
+Every invariant coding measure therefore has Lebesgue marginal,
+by unique ergodicity of R. In particular it gives zero mass to
+the full inverse image of the countable union of projected boundary
+orbits. Off that set the code reconstructs the ordinary exchange
+point (the sheet is recorded in the alphabet). The coding measure
+then induces an invariant measure on the component, which must be
+normalized length by its unique ergodicity. Conversely the ordinary
+coding gives its unique lift off the null boundary set. Hence the
+compact coding is uniquely ergodic. The reward is a continuous
+cylinder function there. Compactness of empirical measures and
+invariance of their limits prove uniform convergence of its averages.
+Every finite open itinerary is realized by a regular phase, so this
+estimate covers all such finite itineraries uniformly.
+
+Let U_n be the largest virtual mean gain of any length-n uncut
+word over all virtual phases and starting Alice vertices. For
+each n it is computable by the finite partition of the phase
+circle by the first n pullbacks of the physical cuts, including
+literal singletons. This computes a numerical gain for each
+nonempty track product. Each actual uncut word has boundedly
+many cut hits. Between them, start the weight row at a singleton
+for the purpose of an upper bound. Its first N steps have
+bounded gain, and the rest lies in a stabilized live sheet.
+There is a uniform upper bound n(c+o(1)) on these total gains,
+including the finitely many starts and exceptional steps, since
+G bounds their gains and N is fixed. Additional finite chart
+or component cuts can be treated in the same way. For a lower
+bound consider a generic live orbit in a maximizing component.
+Each initial row has maximum zero and finite entries at valid
+tracks. The normalized scalar sum is realized by some word
+plus one of those nonpositive initial offsets. Its actual
+virtual mean gain is at least that sum. Hence U_n/n→c.
+The uniform physical comparison gives V≥c, also from a prescribed
+Alice start after the bounded connector. In particular c in K is
+an effective global lower bound, not merely a formal sheet mean.
+
+4. Why critical values admit finite affine potentials
+
+Let d be a common primitive connector length for Alice and M
+a bound on all absolute matrix entries. If V=c, define h_v(x)
+to be the supremum over all finite virtual words from (v,x)
+of total mean gain minus c times length. Include the empty word.
+For any such word, closing it with a d-edge Alice connector
+and repeating gives a lower rate for V. A connector costs
+at least -d M and the physical comparison costs at most B.
+More explicitly, a word of length n and virtual gain Q has
+free-endpoint payoff at least Q-B. Concatenating independent copies
+of that word with a d-edge closing connector gives rate at least
+(Q-B-dM)/(n+d). At V=c this implies Q-nc≤B+d(M+c),
+and hence 0≤h_v(x)≤W for W=B+d(M+|c|). As a supremum of
+functions with a common 1/2-Lipschitz constant, h_v is
+1/2-Lipschitz. The constant comes from comparing the virtual
+initial score vectors and then taking the mean of the
+nonexpansive output scores. Prefixing an edge proves the
+Bellman inequality h_v(x)≥g_e(x)-c+h_w(x').
+
+For a live regular row p define
+
+  H(t,p)=max_i [p_i+h_(v_i)(x_i(t))]
+
+over the support of p in its current chart. These are actual
+physical tracks by N≥1 and the preceding-N construction.
+It belongs to [0,W], since p has
+maximum zero, and is Lipschitz on every chart with fixed p.
+For each regular transition y→Ty, multiply the physical
+Bellman inequalities in max-plus form. This gives
+
+  H(y)≥rho(y)-c+H(Ty).
+
+Call a live component critical if its mean is c. On a critical
+component the slack has integral zero, since length is invariant.
+The slack is nonnegative and continuous in each open transition
+cell, so equality holds there. Differentiating on these cells
+gives H'(y)=H'(Ty) almost everywhere, since T is a translation
+and rho is constant there. Ergodicity gives a constant derivative
+almost everywhere on the component. Absolute continuity on
+each chart then gives one affine piece of H on each chart
+interval. The pieces on different charts may use separate
+one-sided endpoint values.
+
+5. A finite exact equality test
+
+Use the following linear constraints over K. The variables are
+H_a in [0,W] for a in Y and the one-sided nodal values of an
+affine H on each critical chart interval, also in [0,W].
+Refine the charts by physical cuts, component endpoints, support
+and reward changes and reset-side cuts. These are finitely
+many exact field points. Support and stabilized-fibre membership
+are computed on each chart; an abstract row is never used on a
+chart merely because it occurs on another one.
+
+On critical open charts impose the regular inequality
+H(y)≥rho(y)-c+H(Ty). For each supported track i and each eligible
+strict reset e to b impose
+H(y)≥p_i+g_e(x_i(t))-c+H_b.
+Here g_e is the actual affine mean gain of this strict clipping
+side, not its uncut reward tau_e; for a constant branch use its
+actual piecewise-affine gain. Include all such constant branches,
+including their literal threshold cases. Split each inequality
+wherever its source, target, gain formula or reset eligibility
+changes, and impose it only on a nonempty eligible open piece.
+Both one-sided endpoint limits of the affine inequality suffice
+for nonnegativity throughout that piece. A strict clipping side
+can have its supremum at an excluded contact; its limiting formula
+is used only for this inequality, and does not create an actual
+reset at contact. Literal nonconstant contacts retain their closed
+uncut choices. All literal cut values of actual paths, including
+constant-branch thresholds, are handled by finite seed prefixes.
+
+Finalize the auxiliary cut list after the inequality refinement,
+including source preimages of target formula boundaries.
+For each seed a, simulate the actual weighted row through
+the last cut hit of D and all auxiliary chart and component
+cuts, plus N+1 steps. The hits are exact via the phase equation.
+At every prefix time include all eligible actual next-edge resets,
+using their exact physical gains and output profiles. Include
+H_a≥R-nc+H_b for every such first-reset return to b of
+total length n and best gain R, including its final edge.
+The tail is dead or already in a known live stabilized component. For a critical live entry
+y with mean-gain maximum S at time n_a, include the inequality
+
+  H_a≥S-n_a c+H(y).
+
+On a noncritical tail choose an exact rate a' strictly between
+its mean and c. From the uniform bound in section 3 choose
+a finite length m for which every generic m-step scalar gain
+in that component is at most m a'. Each finite horizon test
+uses the finitely many open itinerary cells. The block estimate
+gives tail gain at most d a'+C for duration d, with
+C=(m-1) max(0,G-a'). Each scalar normalization gain is at
+most G because the input row has maximum zero. Add the fixed prefix gain and at most G for the
+final reset. The centered first-reset gain is strictly below
+-W past an effective finite cutoff. Include all remaining
+first-reset inequalities through that cutoff. Since both
+seed variables are in [0,W], omitted inequalities hold
+strictly.
+
+Necessity at V=c follows from actual h and the induced H of
+section 4, with H_a=h at seed a. In particular the seed entry
+inequality is just the result of prefixing an actual uncut
+path to every reachable track and maximizing. The finite
+linear program may leave one-sided values independent.
+
+For sufficiency, each actual first-reset excess is bounded
+by H_a-H_b. For a long critical return, telescope the seed
+entry and open regular inequalities before using the actual
+final-reset inequality. The finite and noncritical cases
+follow from their tests. The chain begins at an actual zero
+seed in Y. The final no-reset suffix has bounded excess,
+either by critical telescoping and the bound on H, by the
+noncritical block estimate, or by the finite prefix. Thus
+every complete physical word has uniformly bounded excess
+over c times length. This gives V≤c. Therefore the finite
+linear feasibility test decides V=c exactly. All its coefficients,
+including W, nodal interpolation factors, c and literal gains,
+belong to the ordered field K. Finite linear elimination over K
+decides feasibility. A feasible real weak linear system over K
+has a K-valued solution (for example by elimination and back
+substitution between K-valued bounds). Thus one can select all
+potential values exactly in K; no numerical feasibility oracle or
+extra arithmetic hypothesis is needed.
+
+6. Finding a maximizing cycle and deciding periodic attainment
+
+If the test is infeasible, V>c. Enumerate literal physical
+words with bounded primitive connectors until a repeatable
+block has a certified free-endpoint lower rate r0>c. The
+existence follows from the definition of V and the bounded
+connector loss. Find m with U_m/m<r0. The block estimate of
+Weighted Synchronized Quadratic Strips §5 bounds every
+first-reset excursion of duration d by d times U_m/m plus
+a uniform constant. Put r' strictly between U_m/m and r0.
+With b=U_m/m, use C=m max(0,G-b). The d-1 uncut steps
+consist of complete m-blocks and a remainder of fewer than m
+steps, and the final reset uses one more step of gain at most G.
+The excursion therefore has gain at most d b+C.
+The same block bound holds for initial and final pieces. A simple
+reset cycle with rate at least r' has total duration at most
+floor(|Y| C/(r'-b)), since it uses at most |Y| arcs. Enumerate
+these actual cycles.
+Cycle deletion on arbitrary words shows that the largest
+enumerated rate is V and at least r0, since all other simple
+cycles have rate below r' and initial and terminal pieces
+have bounded excess against the larger rate.
+
+At equality use any feasible solution of the LP. Every return
+has nonnegative slack relative to H_a-H_b. Critical regular
+inequalities are equalities on their open cells by integrating
+against length, also for this solution. The slack of a long critical return using a maximal prefix
+is the sum of the seed-entry slack and the final-reset slack.
+All regular slacks in between are zero. A maximizing prefix
+exists because the length and the edge set are finite.
+On an open affine piece the latter slack is nonnegative and
+vanishes at an interior point exactly when it is identically
+zero. Density decides visits to each such nonempty piece.
+Only pieces with their actual supported track and eligible reset
+are tested, in the chart of the seed's attained component. Density
+of that seed orbit gives a real witness for an identically tight
+nonempty open piece; literal enumeration finds its finite hit.
+An isolated zero at a chart endpoint does not count by a limiting
+argument: its possible exact hit is in the simulated exceptional
+prefix. Literal exceptional prefix cases and all noncritical tight
+possibilities are included in the finite tests. Thus the finite
+graph of actually tight return arcs is computable. A cycle consists
+of literal first-reset segments, so its phases
+match exactly and its virtual rewards add. Repeating its Alice
+word attains its cycle rate from its virtual profile. To implement
+it from a prescribed Alice vertex, prefix a connector to its start
+vertex and repeat that same word. Physical nonexpansiveness compares
+the entire repeated suffix from the actual post-connector score
+vector to the virtual cycle: after subtracting its scalar mean,
+their initial vectors differ by a bounded amount. Their free-endpoint
+totals therefore differ by a constant independent of repetitions.
+The connector is finite and does not change the limiting rate.
+Actual reachability of the virtual cycle profile is unnecessary.
+The same argument applies to any maximizing cycle above c.
+Conversely, an eventually periodic word cannot remain uncut forever,
+since
+each uncut repeated period has nonzero irrational circle
+advance and nonzero phase displacement. Its repeated word
+position and reset profile eventually recur. The normalized
+physical recurrence is deterministic, so this recurrence yields
+a repeating literal return cycle with the word's limiting rate. If the word attains c, every arc in that cycle
+is tight by summing the nonnegative slack. This decides
+eventual periodic attainment. In the finite-score case, the
+maximum cycle mean already supplies an attaining word.
+
+7. Primitive physical example with no generic rank-one factor
+
+Put alpha=sqrt(2)-1, beta=1/20, L=1 and X=[0,3/2]. Alice has
+vertices a,b. At each vertex the negative edge N stays there,
+while the middle edge M and high edge H go to the other vertex.
+Their (shift kappa, uncut mean gain tau, closed guard) are exactly
+
+  N: (alpha-1, 0, [1-alpha,3/2]),
+  M: (alpha,   0, [beta,1-alpha]),
+  H: (alpha+1, 1, [0,beta]).
+
+For each triple use the physical min-plus matrix
+
+  [[tau+kappa/2,   tau-kappa/2-l],
+   [tau+kappa/2+u, tau-kappa/2]].
+
+Also put a reset loop at each vertex, with matrix
+
+  [[-1+beta/2, -1-beta/2],
+   [-1+beta/2, -1-beta/2]].
+
+It resets x to beta with mean gain -1-x/2 on X. All strict
+clipping sides of N,M,H remain physical resets, with the same
+Alice target as their edge. If p=max(l,min(u,x)), their exact
+physical output and gain are x'=p+kappa and g=tau-|x-p|/2.
+All outputs lie in X. Alice's adjacency matrix is [[2,2],[2,2]];
+Bob is the complete two-state graph, with free endpoints. Both
+graphs are positive already at power one, hence primitive.
+The three uncut gains are not affine in their shifts: consecutive
+unit shift differences have reward differences 0 and 1.
+
+Write x=h+t, 0<=t<1. Height 0 is always legal; height 1 is legal
+exactly for t<=1/2. With v the source color and bar(v) its other
+color, the complete open-cell uncut table is
+
+  phase cell          height 0 output/gain    height 1 output/gain
+  (0,beta)            (bar(v),1)/1            (v,0)/0
+  (beta,1/2)          (bar(v),0)/0            (v,0)/0
+  (1/2,1-alpha)       (bar(v),0)/0            illegal
+  (1-alpha,1)         (v,0)/0                 illegal
+
+Every output has phase R(t)={t+alpha}. These four letters are
+called A,B,C,D. To check target-height legality, split B also at
+1/2-alpha: below it both target heights are legal; above it only
+height 0 is legal. On A,D both target heights are legal; on C only
+height 0 is legal. Exact endpoint inequalities verify every
+listed transfer. The physical cut set is {0,beta,1/2,1-alpha}.
+The origin includes the wrap/chart convention. At 0 use A's
+table; at 1/2 use B's table including the legal upper endpoint.
+At beta the low source has BOTH M and H; at 1-alpha the low
+source has BOTH N and M, outputting (v,0) and (bar(v),1), both
+with gain 0 and output phase 0. No closed-guard ties are discarded.
+
+For every phase-compatible generic product, take the common legal
+starting height 0 at both colors. Each of these two input rows
+has exactly one finite output. Inductively their heights and
+rewards coincide and their colors differ: every legal local row
+is deterministic, and changing only its source color changes
+only its target color. Legality supplies continuation at every
+step. Thus the product has two singleton output rows at distinct
+columns. Its support is nonrectangular, so it is not additive
+rank one. This induction proves the assertion at every length.
+Here generic factors follow the rotation; certificate closure
+below also tests unrestricted sequences of letters, which may die.
+
+The constant reset makes the exceptional beta prefix literal and
+reachable. Starting at (v,beta), M and H produce height 0 and
+height 1 at phase beta+alpha, both at bar(v), with gains 0 and 1.
+Now M from the lower height and N from the upper height both
+land at x=beta+2alpha<1. Their colors are v and bar(v), respectively,
+and the normalized gains are -1 and 0. In particular the support
+is no longer confined to one Alice vertex.
+
+There are no further literal cuts: if t=a+b*sqrt(2) and
+d=c+e*sqrt(2), a future hit R^n(t)=d requires n=e-b to be a
+nonnegative integer and c-a+n to be an integer. At beta+alpha
+and beta+2alpha the sqrt(2) coefficients are 1 and 2; all cuts
+have coefficients 0 or -1. The auxiliary target-chart cut
+1/2-alpha also has coefficient -1. The two colors then persist
+forever: at a common legal height they undergo the same color
+permutation and add the same reward. Their normalized gap stays 1.
+
+All actual reset outputs, at EACH color, are
+
+  0                    (N, strict lower side),
+  beta+alpha           (M, strict lower side),
+  1                    (M, strict upper side),
+  beta+alpha+1          (H, strict upper side),
+  beta                 (constant reset loop).
+
+The other clipping sides are empty on X. The two zero-start
+profiles are already in this ten-profile set. For x=0 and x=1
+the only cut hit is phase 0 at time zero; for x=beta it is beta
+at time zero. The other two heights have phase beta+alpha and
+no future cut hit. Thus six literal transfers, over all ten
+profiles, exhaust the exceptional prefixes. Include their rows,
+all four singleton rows and the dead row, and close under all
+four generic letters on the full four-track space.
+
+In track order (a0,a1,b0,b1), with '-' denoting minus infinity,
+the exact resulting certificate consists of these 13 rows:
+
+  (-1, 0, -, -)    ( 0, -, -, -)    ( -, 0, -, -)
+  ( -, -,-1, 0)    ( -, -, 0, -)    ( -, -, -, 0)
+  ( -, -, -, -)    ( 0, -, -, 0)    ( 0, -,-1, -)
+  ( -, 0, 0, -)    (-1, -, 0, -)    ( -,-1, -, 0)
+  ( -, 0, -,-1)
+
+The replay checks all 52 normalized transitions and records their
+row IDs. There is no one-vertex support assumption. Letter A
+cycles a0->b1->b0->a1->a0 with gains 1,0,1,0: A^4=2I,
+so its normalized order is four. B merges heights; C,D have at
+most one eligible height. At a fixed source height both colors
+share one color permutation and one reward. The computed closure
+contains one dead row, four singleton rows and eight two-entry
+rows, including the persistent two-color rows above.
+
+The no-clipping mean is beta. On a generic orbit the only upper
+height outputs come from H at t in (0,beta). Their next phases
+lie in (alpha,alpha+beta), disjoint from (0,beta). Consequently,
+after at most one initial step the reward at phase t is exactly
+the indicator of (0,beta), regardless of color. Irrational
+rotation has interval frequency beta. Literal orbits meet each
+cut at most once, so their finitely many exceptional choices do
+not change the mean. Thus c=beta, with unbounded uncut lifespan.
+
+For the full physical game let lambda=(1-alpha)/2=(2-sqrt(2))/2.
+Every edge satisfies the exact drift inequality
+
+  g(x) <= lambda + (x'-x)/2.
+
+For an uncut edge the slack is lambda+kappa/2-tau, equal to
+0,1/2,0 for N,M,H. On an upper clipping side it is unchanged;
+on a lower clipping side add l-x>=0. On a reset loop the slack
+is lambda+1+beta/2>0. These formulas prove the inequality on
+every affine piece, including its closed endpoints. From zero
+start, telescoping and taking Bob's free terminal minimum gives
+min(raw_word)<=n*lambda for every legal word of length n.
+
+Alternating the two H cross edges attains this bound exactly:
+the free-endpoint payoff is n*lambda for every n>=1. After two
+steps x=beta+alpha+1 is fixed by upper clipping of H and each
+further mean gain is lambda. Hence V=lambda>beta, attained by
+the period-two Alice cycle a->b->a.
+
+Exact replay: python3 -B replay.py. The adjacent original replay
+supplies K, raw_word and independently exhaustive brute_bob by
+local import. All arithmetic is integer/rational in Q(sqrt(2)).
+The result records 24 physical affine pieces, 48 normal-form and
+48 drift endpoint checks, all four literal cut matrices, all ten
+seed profiles, all 13 certificate rows and 52 closure transitions.
+It also checks 246 open itinerary cells through lengths 1..12
+(2,028 twin-row steps), all 2,728 legal Alice words of lengths
+1..5 from both vertices, all 149,792 free-endpoint Bob walks,
+and 64 maximizing H-word cases.
+
+Sources
+
+Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Q6.1.
+https://arxiv.org/html/2603.21449v1#S4.E6
+Muchnik–Pritykin–Semenov, arXiv:0903.5316v1, Theorem 3.1.6.
+https://arxiv.org/abs/0903.5316v1
+Boshernitzan, Rank two interval exchange transformations,
+Theorem 1.1 and Theorems 2.16–2.17.
+https://doi.org/10.1017/S0143385700004521
+Theory pin b2517d4333b0314a74b390a72ea98634589a87fe, assignment
+threshold §§20 and 63–65 and Weighted Synchronized Quadratic
+Strips §5. Main pin 2b6792e9565f8e60bdc9564488b12851bfe855f5,
+D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean.

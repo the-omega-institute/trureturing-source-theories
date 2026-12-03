@@ -403,3 +403,79 @@ With a witnessed $r_0>\mu$, find a horizon $m$ with $U_m/m<r_0$. Splitting actua
 The unrestricted finite alphabets of Question 6.1 remain open. [Meyerovitch–Young, v1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [Muchnik–Pritykin–Semenov](https://arxiv.org/abs/0903.5316v1)
 
 ## 追加锚（本行以下为增补区）
+
+## 6. Exact values with finitely many normalized weighted rows
+
+**定理 6.1 (Finite normalized-row certificate).** Let $K=\mathbb Q(\sqrt2)$. In the original offline game let Alice be a finite primitive directed multigraph, let Bob be complete on two states with both endpoints free, and let every edge payoff matrix have entries in $K$. Supply a bounded closed invariant score-difference interval $X$ containing $0$, with endpoints in $K$. Suppose every nonconstant uncut branch is a translation $x\mapsto x+\kappa_e$ on its literal closed guard, with constant mean gain $\tau_e\in K$, and
+
+$$
+\kappa_e\in L(\alpha+\mathbb Z),\qquad
+L\in K_{>0},\qquad \alpha\in K\cap(0,1)\setminus\mathbb Q.
+$$
+
+Every constant branch is a reset. A nonconstant branch resets precisely on the strict sides outside its closed uncut guard. Reset gains are the actual piecewise-affine mean increments of the physical min-plus recurrence. No affine relation between the uncut rewards and displacements is assumed.
+
+Write $x=x_{\min}+L(k+t)$, $0\le t<1$, with finitely many Alice-vertex/height tracks covering $X$. The max-plus uncut transfer $M(t)$ records the best eligible uncut reward between tracks. Invalid source and target tracks have no entries. Its generic matrices are its values on the open cells cut by physical validity, guard, carry and reset-opportunity boundaries. A generic factor is realized on a nonempty open rotation itinerary. At singleton cuts use all literal closed choices. Let $Y$ consist of all post-reset vertex/phase profiles and all zero-start profiles. A supplied certificate is a finite set $P$ of rows over $K\cup\{-\infty\}$, each live row normalized to maximum $0$, which contains the dead row and every singleton zero row, is closed under normalized multiplication by every generic matrix, and contains the normalized row obtained from each seed in $Y$ by literal simulation just past its last physical cut hit (at time $0$ if there is no hit). Each condition is effectively checkable.
+
+Under this certificate a terminating exact algorithm computes the offline value $V\in K$ and decides whether an eventually periodic Alice word attains $V$. Both conclusions hold for any prescribed initial Alice vertex. Enumerating the closure of the indicated seed rows finds such a certificate whenever that closure is finite. A generic additive rank-one factor is not required.
+
+*Proof.* The two-score recurrence gives the stated transfers and the actual reset gains. Sup-norm nonexpansiveness compares a virtual phase start with the physical zero start at bounded total cost, uniformly in the entire word. A common-length primitive Alice connector transfers lower bounds and repeating words to a prescribed start, again at bounded cost.
+
+First decide Boolean mortality by the effective uniformly recurrent rotation word and its finite Boolean product automaton, using Muchnik–Pritykin–Semenov's MSO criterion. An empty generic factor recurs on every cut-free tail. Each orbit hits each cut at most once, so no infinite literal closed-guard path can survive such a factor. Closed guards and compactness turn arbitrarily long literal paths, including endpoint-only ones, into an infinite path. Thus this is exactly the bounded-lifespan case. Searching literal closed horizons finds a bound. The resulting finite physical score graph gives an exact cycle mean and an attaining period.
+
+Otherwise use the minimum-rank construction of assignment-threshold continuation Theorem 65.1 on the finite transformations of $P$. For an effective $N\ge1$, the image $F(t)$ under the preceding $N$ transfers has constant cardinality, and the next transfer bijects successive fibres. The dead row is fixed. Live fibres have physically valid support, computed separately on each chart. Ordering these live rows gives an aperiodic interval exchange projecting to $t\mapsto\{t+\alpha\}$. All lengths and translations lie in $K$. Exact rotation congruences compute its connections and components. Boshernitzan's component and rank-two theorems give unique ergodicity on each component. Integrating the scalar normalization reward $\rho$ gives component means $c_D\in K$. Set $c=\max_D c_D$.
+
+For uniform open-itinerary averages, take the compact closure of regular bi-infinite codes, keeping separate one-sided boundary codes and recording the base partition at $0$ and $1-\alpha$. Arbitrarily fine pullbacks of that cut define a continuous projection to the base rotation. Every invariant coding measure has Lebesgue marginal and hence gives zero mass over projected boundary orbits. Off them it reconstructs the uniquely ergodic component exchange. Uniform cylinder-weight averages follow. Bounded startup and finitely many literal cut hits consequently give $U_n/n\to c$, where $U_n$ is the exactly computable largest virtual uncut gain of length $n$. Physical comparison and a connector give $V\ge c$.
+
+At $V=c$, the physical Bellman potential $h_v(x)$, the supremum of virtual gain minus $c$ times duration, is bounded by closing each word with a connector. It is $1/2$-Lipschitz by nonexpansiveness. On a live chart define
+
+$$
+H(t,p)=\max_{i\in\operatorname{supp}p}\bigl(p_i+h_{v_i}(x_i(t))\bigr).
+$$
+
+It satisfies $H\ge\rho-c+H\circ T$. On a component of mean $c$, the nonnegative slack integrates to zero. Equality holds on open transition cells. Differentiation and ergodicity make the derivative constant almost everywhere on the component. Thus $H$ is affine on each chart.
+
+This gives a finite necessary and sufficient linear system with bounded seed values, affine critical-chart values, regular Bellman inequalities and the actual reset inequalities
+
+$$
+H(t,p)\ge p_i+g_e(x_i(t))-c+H_b
+$$
+
+on eligible supported tracks. Here $g_e$ is the piecewise-affine gain of the physical reset. Split at every formula or eligibility change and test one-sided endpoint limits. An excluded clipping contact supplies a limiting inequality, never an actual reset witness. Literal exceptional returns are simulated from each seed through its last physical or auxiliary cut hit and stabilization. Noncritical tails have uniform drift strictly below $c$, giving an effective cutoff beyond which return inequalities hold strictly. Critical tails telescope the affine inequalities. Necessity follows from $h$. Conversely, the inequalities bound every reset chain and final uncut suffix by $nc+O(1)$. All coefficients lie in $K$. Exact linear elimination decides feasibility and supplies a $K$-valued solution whenever feasible.
+
+If infeasible, $V>c$. Enumerate words with connectors until a certified lower rate $r_0>c$ is found, then find $m$ with $U_m/m<r_0$. The no-clipping block bound gives a finite duration cutoff for simple reset cycles above an intermediate rate. Exact enumeration and cycle deletion yield an attained maximum equal to $V$, in $K$. At equality, regular inequalities on critical components are equalities even for the chosen feasible solution. Enumerate finite exceptions and noncritical possibilities to check tight returns. On eligible open pieces an affine nonnegative final slack vanishes at an interior point exactly when it is identically zero. Density then gives an actual return. Endpoint-only zeros require literal hits. A directed cycle of attained tight returns is exactly the criterion for periodic attainment. Every eventually periodic optimizer must reset, since an uncut period has nonzero irrational displacement. Conversely a literal return cycle repeats virtually, and a connector followed by physical nonexpansiveness transfers its rate to any prescribed Alice start without requiring exact physical reachability of its phase. $\square$ [Full proof](../q61-finite-weighted-rows-20261204/proof.txt)
+
+**Example 6.2 (Two vertices, branching literal seeds, no generic rank-one factor).** Put $\alpha=\sqrt2-1$, $L=1$, $\beta=1/20$, and $X=[0,3/2]$. At each Alice vertex $a,b$ use the following shift, uncut reward and closed input guard:
+
+$$
+(\alpha-1,0,[1-\alpha,3/2]),\quad
+(\alpha,0,[\beta,1-\alpha]),\quad
+(\alpha+1,1,[0,\beta]).
+$$
+
+The negative-shift edge stays at its vertex. The middle- and high-shift edges change vertex. For $(\kappa,\tau,[l,u])$ the physical payoff matrix is
+
+$$
+\begin{pmatrix}
+\tau+\kappa/2&\tau-\kappa/2-l\\
+\tau+\kappa/2+u&\tau-\kappa/2
+\end{pmatrix}.
+$$
+
+At each vertex add a reset loop with two identical rows $(-1+\beta/2,-1-\beta/2)$, of constant output $\beta$. Retain the literal clipping sides of every nonconstant edge. Alice and Bob are primitive. The uncut rewards are nonaffine in displacement even after a vertex coboundary. The negative loops together with the two middle edges force both the common drift and displacement coefficient to vanish, contradicting the total reward of the two high edges.
+
+Every generic uncut step is deterministic on legal tracks and commutes with exchanging the two vertex colors. Starting at a common legal height at the two colors therefore gives, through every generic itinerary, two singleton output rows at distinct colors. The support is nonrectangular, so no nonempty generic product is additive rank one on rectangular support. At the literal phase $t=\beta$, however, middle and high choices give two heights with gains $0,1$. At $t=\beta+\alpha$, the middle edge from the low height and the negative edge from the high height land at common lower height $\beta+2\alpha$, at distinct vertices with normalized gains $-1,0$. The later orbit avoids all literal cuts, and both colors persist under subsequent generic dynamics.
+
+The finite-row certificate includes these branching literal prefixes from every reset and zero seed. For $0<t<\beta$, the two-height generic map swaps heights, changing color only on the low-to-high edge. Its normalized fourth power is the identity. For $\beta<t<1/2$, it merges heights. Other generic cells have at most one source height. Once all supported tracks have a common height, both colors undergo the same permutation and reward, preserving their normalized difference. Thus a finite seed list has finite generic closure, without restricting the seed support to one vertex. The exact replay finds 13 certificate rows and checks all 52 generic transitions. It also compares all 2,728 legal Alice words of lengths one through five with 149,792 independently enumerated free-endpoint Bob walks.
+
+The generic uncut reward counts visits of the base rotation to $(0,\beta)$, up to bounded startup, so $c=\beta$. Put $\lambda=(1-\alpha)/2$. The actual physical gain on every edge satisfies
+
+$$
+g_e(x)\le\lambda+\tfrac12(x'-x).
+$$
+
+For uncut edges this follows from $\tau_e\le\lambda+\kappa_e/2$. Strict clipping subtracts half the absolute overshoot and preserves the bound. For the reset loop use its actual gain $-1-|x|/2$ and $x'=\beta$. Alternating the two largest-shift edges reaches the upper clipping output and then has gain $\lambda$ at every step. Hence $V=(2-\sqrt2)/2$, attained by this period from either prescribed Alice start. [Full fixture and replay checks, §7](../q61-finite-weighted-rows-20261204/proof.txt)
+
+Theorem 6.1 is a December 4, 2026 repo-derived certificate result. The literature supplies the offline question (Meyerovitch–Young, arXiv:2603.21449v1, Eq. (6) and Q6.1), the MSO criterion (Muchnik–Pritykin–Semenov, arXiv:0903.5316v1, Theorem 3.1.6), and the interval-exchange results (Boshernitzan, Theorem 1.1 and Theorems 2.16–2.17). The proof's recorded background pins are Theory `b2517d4333b0314a74b390a72ea98634589a87fe`, assignment-threshold §§20 and 63–65 and weighted strips §5, and main `2b6792e9565f8e60bdc9564488b12851bfe855f5`, `D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean`. These are source references, not a claim of Lean verification of Theorem 6.1. Example 6.2's finite replay is corroboration of its physical formulas, not a replacement for the proof. The unrestricted Question 6.1 remains open. [Meyerovitch–Young v1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [Muchnik–Pritykin–Semenov](https://arxiv.org/abs/0903.5316v1) · [Boshernitzan](https://doi.org/10.1017/S0143385700004521)
+
+## 追加锚（本行以下为增补区）
