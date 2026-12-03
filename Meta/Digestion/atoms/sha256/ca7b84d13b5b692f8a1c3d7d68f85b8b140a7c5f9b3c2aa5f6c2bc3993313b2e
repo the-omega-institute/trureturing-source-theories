@@ -1,0 +1,24 @@
+**Theorem 36.2 (Sharp coefficient over all deterministic designs).** Put $k=2r$ and $N=k+1$. Define
+$$
+D_k=\min_{\deg p<k}\int_0^\infty e^{-y}|y^k-p(y)|\,dy,
+$$
+with $p=0$ when $k=0$. The optimal physical separation for unknown rank-at-most-$r$ loading satisfies
+$$
+\lim_{T\downarrow0}\sup_{V_1,\ldots,V_N}
+          \frac{s_{k+1}(H_T)}{S_T\epsilon^k}=\sqrt{N/2}\,D_k .
+$$
+
+Let $q_j$ be the orthonormal time basis from $x^jK_\epsilon(x)$. Put $\mu_{l,i}=\int y^lK_\epsilon(y)v_i(y)\,dy/K_\epsilon(0)$ for the scaled input. The same kernel expansion through order $k$ gives the normalized record coefficient at $q_j$ as $c_j=\epsilon^j A_j\mu+O(\epsilon^{j+1})$. The matrix $A$ is lower triangular in moment order. Its diagonal is $(-2)^j/j!$ times the degree-$j$ residual time norm, which tends to $(-1)^j/\sqrt2$ after this multiplication. The normalized error outside the displayed time span is $O(\epsilon^{k+1})$ uniformly. For an approximating polynomial $p(y)=\sum_{l<k}\beta_l y^l$, choose bounded $\gamma_j$ with
+$$
+A_k-\sum_{j<k}\gamma_j A_j=A_{kk}\Big(e_k^\top-\sum_{l<k}\beta_l e_l^\top\Big)
+$$
+by triangular inversion. Use the rank-$k$ approximating directions $q_j+\epsilon^{k-j}\gamma_j q_k$ for $j<k$, with their original coefficients $c_j$. The remaining coefficient at $q_k$ is $\epsilon^kA_{kk}(\mu_k-\sum_{l<k}\beta_l\mu_l)+O(\epsilon^{k+1})$. Weighted $L^1$ convergence of $K_\epsilon(y)/K_\epsilon(0)$ to $e^{-y}$ gives a uniform upper bound of $\epsilon^k(D_k/\sqrt2+o(1))$ per row using a minimizing polynomial. The rank-$k$ approximation error therefore has the claimed upper constant.
+
+The minimizing polynomial exists by coercivity on the finite-dimensional coefficient space. Its residual is monic, with a finite zero set, so differentiation of the integral shows that $v_*=\operatorname{sgn}(y^k-p(y))$ has zero lower moments and degree-$k$ moment $D_k$. Choose $k$ bounded indicator profiles on successive disjoint intervals. Their lower moment matrix is invertible since its determinant is the integral of a positive Vandermonde on those intervals against the product weight. Mix these profiles into $(1-\eta)v_*$ with total amplitude weight $\eta$ using $k$ linearly independent record vectors perpendicular to $\mathbf1$. Scale the vectors so the total signed weight per record has absolute sum at most $\eta$. The first $k$ moment vectors span $\mathbf1^\perp$ and the $k$-th projects onto $(1-\eta)D_k\mathbf1$. Truncate all the scaled profiles at $y=\epsilon^{-1/4}$ and balance the mass by a late pulse. The drive length in physical time is $O(T\epsilon^{3/4})$ before balancing, which fits $T/8$ for small $T$, and the affected endpoint moments and late pulse signal give errors smaller than any power of $\epsilon$ on the normalized scale. For $k=0$ use the one profile $v_*=1$ with the same truncation and balance.
+
+For fixed $\eta>0$ use Gram–Schmidt on the actual weighted moment vectors as record basis generators. Their limits are independent. The entry of index $(i,j)$ again has order $\epsilon^{\max(i,j)}$ because the cross polynomial at order $l$ uses degrees at most $l$ in both variables. The final pivot equals $\epsilon^k A_{kk}$ times the degree-$k$ record residual norm up to a higher order. The limiting constant is therefore $(1-\eta)\sqrt{N/2}D_k$. Sending $\eta$ to zero after the window limit proves equality.
+
+For $r=1$, the best quadratic residual has roots $r_1<r_2$ with $e^{-r_1}-e^{-r_2}=1/2$ and $r_1e^{-r_1}=r_2e^{-r_2}$. These equations force the zeroth and first exponential moments of its sign to vanish. Writing $u=e^{-r_1}$ and $v=u-1/2$, the second equation reduces to a strictly decreasing continuous function of $v\in(0,1/2)$ with opposite endpoint signs. Direct integration gives $D_2=2r_1 e^{-r_1}(r_2-r_1)$.
+
+By Theorem 35.1, $s_{k+1}$ is the physical mean-set distance for $N=2r+1$. The squared optimal distance consequently has order $T^{4r+1}e^{-2A/T}$, with the constant above. The small-noise risk interpretation uses the exponent at fixed physical drives and a fixed time window.
+
