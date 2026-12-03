@@ -1,0 +1,51 @@
+**Weighted Hermite rows.** Freeze a design $(T,h)$ and put
+$$
+x_i=e^{-ha_i},\qquad b=T/h,\qquad h_*=\max(1,h),\qquad X=e^{-ha}.
+$$
+The scalar observations are
+$$
+F_k=\sum_{i=1}^q w_i\left[e^{-(T+kh)a_i}
+ +\sum_{\ell\ne0}e^{-(T+kh)\beta_\ell(\lambda_i)}\right],
+\qquad 0\le k\le2n-1. \tag{58.5}
+$$
+Every function $X^bP(X)$ with $\deg P\le2n-1$ is a legal linear combination of these rows, evaluated at each principal or image exponent. At the $n$ slow double nodes define
+$$
+L_j(X)=\prod_{\substack{i\le n\\i\ne j}}
+ \left(\frac{X-x_i}{x_j-x_i}\right)^2,
+$$
+$$
+V_j(a)=\left(\frac X{x_j}\right)^b
+ \left[1-(X-x_j)\left(\frac b{x_j}+L_j'(x_j)\right)\right]L_j(X),
+\qquad
+W_j(a)=-\frac{h_*}{h}\frac{X-x_j}{x_j}
+ \left(\frac X{x_j}\right)^bL_j(X). \tag{58.6}
+$$
+Here $L_j'$ differentiates in $X$; derivatives of $V_j,W_j$ below differentiate in $a$. The polynomial parts have degree at most $2n-1$, even when $b$ is not integral. Direct differentiation, using $dX/da=-hX$ and the double zeros, gives
+$$
+V_j(a_i)=\delta_{ij},\quad V_j'(a_i)=0,\quad
+W_j(a_i)=0,\quad \frac{W_j'(a_i)}{h_*}=\delta_{ij},
+\qquad i,j\le n. \tag{58.7}
+$$
+Use slow differential coordinates $dw_i,d\xi_i$ with $d\xi_i=h_*\,da_i$. Freeze the row coefficients at the physical point before multiplying its data differential. The ideal pivot consisting only of the independent slow principal columns is then $\operatorname{diag}(I_n,\operatorname{diag}(w_i))$.
+
+We need bounds on the same rows at every fast exponent, not just the nodes. Uniformly for $a\ge a_q$, $T\ge1$, $h>0$,
+$$
+|V_j(a)|+|W_j(a)|+|V_j'(a)|+|W_j'(a)|
+ \le C(1+T)^2(1+a)^{2n+4}e^{-T(a-a_j)}. \tag{58.8}
+$$
+For $0<h\le1$, compact slow rates and separation give $|x_j-x_i|\ge ch$, whereas $|e^{-ha}-x_i|\le h|a-a_i|$. Thus each ratio in $L_j$ is $O(1+a)$ and its $a$ derivative is $O(1)$. Also
+$$
+L_j'(x_j)=2\sum_{i\ne j}\frac1{x_j-x_i}=O(h^{-1}),
+$$
+so $(X-x_j)L_j'(x_j)$ and its $a$ derivative are bounded by $C(1+a)$ and $C$. With $u=a-a_j\ge0$,
+$$
+\left|\frac{(X-x_j)b}{x_j}\right|\le Tu,\qquad
+\left|\frac d{da}\frac{(X-x_j)b}{x_j}\right|\le T,
+\qquad
+\left|\frac{X-x_j}{hx_j}\right|\le u,\qquad
+\left|\frac d{da}\frac{X-x_j}{hx_j}\right|\le1. \tag{58.9}
+$$
+Since $h_*=1$, these estimates and $(X/x_j)^b=e^{-T(a-a_j)}$ prove (58.8) in the small-step regime.
+
+For $h\ge1$, separation instead gives $|x_j-x_i|\ge c\max(x_i,x_j)$. On $a\ge a_q$ every ratio in $L_j$ is bounded, and its $a$ derivative is $O(he^{-h\gamma})$ for a fixed $\gamma>0$. The same bounds hold for the product and its derivative. Moreover $x_jL_j'(x_j)=O(1)$, $|(X-x_j)/x_j|\le1$, and the derivative of this last factor is bounded by $he^{-h\gamma}$. Now $h_*/h=1$. The two bounds for the $b$ term in (58.9) remain valid, and differentiating the weight contributes exactly $-T e^{-T(a-a_j)}$. This proves (58.8) also for arbitrarily large steps, without bounding $h/T$.
+

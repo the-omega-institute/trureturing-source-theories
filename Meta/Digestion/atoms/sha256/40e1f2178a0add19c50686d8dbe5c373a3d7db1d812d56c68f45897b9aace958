@@ -1,0 +1,35 @@
+**Raw determinants, actual images and full physical fibres.** Let $M_0$ be the raw slow principal pivot, before fast compensation and image terms, in the physical coordinates $y$. Its absolute determinant is
+$$
+\Delta_{T,h}=|\det M_0|
+ =\prod_{j\le n}\bigl[w_jh\alpha'(\lambda_j)x_j\bigr]
+   \prod_{j\le n}x_j^{2b}
+   \prod_{i<j\le n}(x_i-x_j)^4. \tag{58.13}
+$$
+Indeed its value columns are $x_j^{b+k}$ and its rate columns are $-w_jh\alpha'(\lambda_j)(b+k)x_j^{b+k}$. Factor $x_j^b$ from each value column, subtract the corresponding weight-derivative multiple from each derivative column, and factor $x_j^b$ from that column too. The ordinary double-node confluent Vandermonde and the chain factor $h\alpha'(\lambda_j)x_j$ give (58.13). There is no $w_q$ factor.
+
+Apply the same frozen row transformation and coordinate scaling to $M_0$ and the actual pivot. Their determinants cancel these transformations exactly. Equation (58.10) thus gives the relative, full-image estimate
+$$
+\frac{|\det\partial_yF|}{\Delta_{T,h}}=1+O(\varepsilon(T)), \tag{58.14}
+$$
+uniformly on the box and over all positive steps. This comparison includes both the fast principal compensation and the infinite sum of physical images.
+
+Take any two points $z,z'$ on one continued graph over $I$. By (58.11), the slow exponent displacements are $O(\varepsilon(T)/h_*)$ and the weight displacements are $O(\varepsilon(T))$. The logarithmic change in $x_j^{2b}=e^{-2Ta_j}$ is therefore $O(T\varepsilon(T))$. For $i<j$ use
+$$
+\log(x_i-x_j)=-ha_i+\log(1-e^{-h(a_j-a_i)}).
+$$
+Each exponent derivative has magnitude at most $h+1/(a_j-a_i)$. Its product with the slow displacement is $O(\varepsilon(T))$, since $h/h_*\le1$. The factors $x_j$, $w_j$ and $\alpha'(\lambda_j)$ in (58.13) have the same uniform logarithmic control; $h$ is fixed along the graph. Enlarging the polynomial in $T$ if necessary,
+$$
+\left|\log\frac{\Delta_{T,h}(z)}{\Delta_{T,h}(z')}\right|
+ \le C(1+T)\varepsilon(T),\qquad
+\frac{|\det\partial_yF(z)|}{|\det\partial_yF(z')|}=1+o_{T\to\infty}(1), \tag{58.15}
+$$
+uniformly in $h$ and both endpoints over the whole interval $I$. Increase $T_0$ so every actual determinant ratio lies in $[1/2,2]$. Equivalently, a fixed-$r$-shift fibre flow $\Psi_\delta$ has the exact physical Jacobian
+$$
+|\det D\Psi_\delta(z)|
+ =\frac{|\det\partial_yF(z)|}
+ {|\det\partial_yF(\Psi_\delta z)|}, \tag{58.16}
+$$
+by differentiating $(F,r)\circ\Psi_\delta=(F,r+\delta)$. Thus determinant transfer is for the actual physical fibres, not just a principal-image approximation.
+
+We also need their full extent inside the prior cube. At fixed $r$, two candidate $q$-atom laws share that node, so their union has at most $2q-1$ nodes. Their signed difference annihilates mass and all $2q-2$ actual heat tests. For a union of $s$ nodes select mass and the first $s-1$ tests at the distinct positive ages in (58.1). Gaussian periodization converts them, up to nonzero row factors and a permutation, to the reflected heat rows of Theorem 51.1, including its stationary mass row. Its strictly signed evaluation determinant is nonzero. The signed difference vanishes, and ordered positive atoms identify the chart coordinates. Hence the actual map is globally injective in $y$ at each fixed $r$. Continuation from $A$ supplies a point at every $r\in I$, and this injectivity excludes all other branches. Every physical fibre meeting $A$ is exactly that one graph throughout $B$.
+

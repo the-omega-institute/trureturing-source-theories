@@ -1,0 +1,36 @@
+**定理 58.1 (A common physical-prior floor for all late arithmetic designs).** Fix any integer $q\ge2$, the positive rank-one coalescent Kirchhoff core-port chart of §§50–53 and a prescribed nonzero balanced port current $f$. There exist one finite $D$, a compact physical chart cube $B$ of dimension $2q-1$, its uniform chart prior $\pi$, a concentric inner cube $A$, and constants $T_0,c_B,c_{\rm cond}>0$ such that the following holds. The chart has separated positive ordered rates $\lambda_1<\cdots<\lambda_q<\Lambda<D/2$, positive weights bounded away from zero, and $w_q=1-\sum_{i<q}w_i$. Geometry, vertex masses and total heat capacity are fixed; conductivities and capacity densities have uniform positive lower and finite upper bounds. The prior is on these actual physical graphs and is fixed independently of the policy, design and private seed.
+
+Put $m=2q-2$. The first age $T\ge T_0$ may be chosen from an independent private seed $U$. After the first actual full heat-matrix reply $H_\vartheta^D(T)$, choose any finite positive step
+$$
+h=\eta\bigl(U,H_\vartheta^D(T)\bigr)>0
+$$
+with $\eta$ Borel, and take at most $m$ readings along
+$$
+T,T+h,\ldots,T+(m-1)h. \tag{58.1}
+$$
+Early stopping is allowed. There is no lower bound on $h$ or upper bound on $h,T$ or $h/T$. For the resulting transcript $\mathcal T$ and actual centered static dissipation $Q_\vartheta$ of $f$, every Borel estimator satisfies
+$$
+\mathbb E_{\vartheta\sim\pi,U}
+ \left|\widehat Q(\mathcal T,U)-Q_\vartheta\right|\ge c_B>0. \tag{58.2}
+$$
+The same constants work for all these policies. For the padded exact experiment, almost every conditional fibre meeting $A$ is a single graph over the entire fastest-rate interval $I$ of $B$, and its conditional absolute-error risk is at least $c_{\rm cond}$. The unconditional bound also holds with independent additive observation noise of parameter-independent law, including a step chosen from the first noisy reply. For $q=1$, the corresponding zero-query statement is immediate from a fixed nondegenerate prior on the one free rate; the arithmetic observation assertion concerns $q\ge2$.
+
+*Proof.* **Actual heat and the static target.** Work on the same labelled positive physical construction as §57: unit edges with conductivity equal to the network conductance, unit loops of conductivity $(Dm_v-K_{vv})/2$, and density $2/D$ times conductivity. Fix $D$ once, sufficiently large that all these coefficients stay strictly positive on a slightly enlarged separated chart box. The generator on open edges is $-(D/2)\partial_x^2$ with continuous temperatures and conductivity-weighted Kirchhoff conditions at vertices. The exact original-port heat matrix and balanced static target are
+$$
+H_\vartheta^D(s)=H_{\rm fixed}^D(s)+C\sum_{i=1}^q w_i\Phi_s^D(\lambda_i),
+\qquad
+Q_\vartheta=Q_0+\kappa\sum_{i=1}^q\frac{w_i}{\lambda_i},
+\quad \kappa>0, \tag{58.3}
+$$
+where $C$ is a fixed nonzero rank-one positive semidefinite matrix and
+$$
+\Phi_s^D(\lambda)=e^{-s\alpha(\lambda)}+
+ \sum_{\ell\ne0}e^{-s\beta_\ell(\lambda)},\qquad
+\alpha(\lambda)=\frac D2\theta(\lambda)^2,\quad
+\beta_\ell(\lambda)=\frac D2(\theta(\lambda)+2\pi\ell)^2,
+\quad \theta(\lambda)=\arccos(1-\lambda/D). \tag{58.4}
+$$
+The centered static correction from the metric lift vanishes on $f$ because $\mathbf1^\ast f=0$. Thus (58.3) is the actual static dissipation, and full matrices are equivalent to the scalar replies after known subtraction. No propagation image is removed from the experiment.
+
+Write $n=q-1$, $a_i=\alpha(\lambda_i)$. On the enlarged box $\alpha'>0$, the principal exponents are uniformly separated, and every nonprincipal $\beta_\ell(\lambda_i)$ lies a uniform positive distance above $a_q$ and grows quadratically in $|\ell|$. For every fixed derivative order $k\ge1$, $\beta_\ell^{(k)}=O_k(1+|\ell|)$. Consequently all differentiated image sums used below converge normally. Constants may depend on $q$ and the fixed box, but not on $T\ge1$ or $h>0$.
+
