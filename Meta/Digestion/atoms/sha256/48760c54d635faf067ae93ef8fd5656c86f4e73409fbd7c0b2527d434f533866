@@ -1,0 +1,27 @@
+**Theorem 16.3 (Binary all-positive-rate Rényi equality).** If $|\mathcal X|=|\mathcal Y|=2$ and $P$ is strictly positive, then, for every $R>0$ and for either sampling class of Theorem 16.1,
+
+$$
+e_P(R)=\sup_{0<z<1}\frac{\ell(z)-(1-z)R}{z}
+=\sup_{0<z<1}\frac{1-z}{z}\bigl(I_z^{\downarrow\downarrow}(X:Y)-R\bigr).
+$$
+
+This is the all-positive-rate extension of the first formula in Eq. (57) for positive binary tables, allowing all orders $0<z<1$. For $R\ge I_P$ the value is zero.
+
+Proof. If $P$ is independent, $\ell=0$ and both sides are zero. Otherwise relabel one coordinate if necessary to make its determinant positive. Theorem 15.1 and its reflection symmetry show that all active products have the same partial tilt derivative at every interior $z$, not just at the Chernoff minimizer. The compact envelope argument of Theorem 15.2 makes $\ell$ differentiable. It is concave by Lemma 16.2, and its derivative is continuous in the interior (a derivative has the intermediate-value property, excluding jumps of this monotone derivative).
+
+Let $\nu_z$ be any active tilt. Lemma 16.2 and the supporting affine function give
+
+$$
+\ell'(z)=D(\nu_z\|P)-I_{\nu_z},\qquad
+I_{\nu_z}=\ell(z)-z\ell'(z).
+$$
+
+Thus its mutual information is a continuous function of $z$, independent of the choice of active product. Comparison in Lemma 16.2 with any fixed point mass $\delta$ gives $(1-z)I_{\nu_z}\le zD(\delta\|P)$, so $I_{\nu_z}\to0$ as $z\downarrow0$. Comparison with $\nu=P$ gives $zD(\nu_z\|P)\le(1-z)I_P$, so $\nu_z\to P$ and $I_{\nu_z}\to I_P$ as $z\uparrow1$. For $0<R<I_P$, some interior $z$ therefore has $I_{\nu_z}=R$. Every $\nu$ with $I_\nu\le R$ obeys
+
+$$
+D(\nu\|P)\ge\frac{\ell(z)-(1-z)I_\nu}{z}
+\ge\frac{\ell(z)-(1-z)R}{z}.
+$$
+
+At the chosen $z$, $\nu_z$ attains equality, proving the formula. If $R\ge I_P$, the constrained minimum is zero using $P$; every affine bound is nonpositive because $\ell(z)\le(1-z)I_P$, and its limit as $z\uparrow1$ is zero. Relabeling preserves all quantities and both sampling classes.
+

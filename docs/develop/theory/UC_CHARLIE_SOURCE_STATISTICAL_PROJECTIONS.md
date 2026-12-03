@@ -741,3 +741,275 @@ The sampling distinction is exact. With only one observed block of growing lengt
 The supplied proof sources are `universal-chernoff/proof.txt` and `universal-chernoff/boundary-and-blocks.txt` (2026-12-03). Codex assembled this continuation from them while their independent audit was ongoing; no completed independent audit is claimed here. These are ordinary source-level proofs closing the stated binary gap, with no external-priority claim or claim of Lean verification. Earlier source bytes, atom identities and the historical outstanding statement in §14 remain intact; the present section supplies its subsequent resolution.
 
 ## 追加锚（本行以下为增补区）
+
+## 16. All-positive-rate binary transfer and exact ternary coexistence
+
+This continuation follows [Theory #264](https://github.com/the-omega-institute/trureturing-source-theories/pull/264), on canonical `dev` revision `0aee4dc675fe52ee33a968abd28f9822c932d5cd`. Its external testing reference is Tomamichel–Hayashi, [arXiv:1511.04874v3](https://arxiv.org/abs/1511.04874v3), §III-B.2, Proposition 15, and §IV-A.3, Eqs. (56)–(58). For two coordinates their sampling class permits independent sequence laws with just one permutation-invariant marginal. Their error-exponent formula near the mutual-information threshold uses orders greater than $1/2$; the paragraph after (58) asks about smaller orders. Lapidoth–Pfister, [arXiv:1805.11059v3](https://arxiv.org/abs/1805.11059v3), already give the iid-product type tradeoff in Corollary 2, its Rényi Fenchel biconjugate in Theorem 3, and a ternary counterexample with small diagonal entries in Example 14. The results below supply binary equality at every positive rate, a direct type proof for the larger sampling class, and a different, diagonal-dominant ternary example with an exact optimizer set and rate interval. No priority for the existence of a general ternary gap is asserted.
+
+Let $P$ be a strictly positive law on finite $\mathcal X\times\mathcal Y$. A randomized test $T_n\in[0,1]$ accepts $P^{\otimes n}$, with errors
+
+$$
+\alpha_n=1-\mathbb E_{P^{\otimes n}}T_n,\qquad
+\beta_n=\sup_{Q\in\mathcal Q_n}\mathbb E_QT_n,
+\quad
+\mathcal Q_n=\{U\times V:U\text{ or }V\text{ is permutation invariant}\}.
+$$
+
+Here $U,V$ are arbitrary laws on $\mathcal X^n,\mathcal Y^n$; invariance means invariance under every permutation of the $n$ positions. Write $a_n(R)=\inf\{\alpha_n:\beta_n\le e^{-nR}\}$ for $R>0$. Also set
+
+$$
+I_\nu=D(\nu\|\nu_X\nu_Y),\quad
+A_z(Q)=\sum_{xy}P_{xy}^zQ_{xy}^{1-z},\quad
+F(z)=\max_{Q=u v^{\mathsf T}}A_z(Q),\quad
+\ell(z)=-\log F(z),\quad 0<z<1.
+$$
+
+All logarithms are natural. Product marginals may have zeros, with the usual KL support convention. These finite-alphabet product alternatives are an external testing class. The ternary construction does not assert a ternary version of the UC reduction: the original Sihag–Patra–Pan [arXiv:2612.00261v1](https://arxiv.org/html/2612.00261v1), the Charlie-source class, and the separate unflagged construction retain the scope specified in §§1 and 15.
+
+**Theorem 16.1 (Exact exponent with one permutation-invariant marginal).** For every strictly positive finite table $P$ and every $R>0$, the limit exists and
+
+$$
+e_P(R):=\lim_{n\to\infty}-\frac1n\log a_n(R)
+=\min_{\nu:I_\nu\le R}D(\nu\|P).
+$$
+
+The same limit holds if $\mathcal Q_n$ is restricted to the unknown iid products $(u v^{\mathsf T})^{\otimes n}$.
+
+Proof. Put $d=|\mathcal X||\mathcal Y|$ and $k=|\mathcal X|+|\mathcal Y|$. For a joint $n$-type $\nu$, let $\mathsf T_\nu$ be its type class. If $U$ is permutation invariant, it is uniform conditional on each $X$-type. For a fixed $y^n$ of type $\nu_Y$, the fraction of the $X$-type class compatible with joint type $\nu$ is
+
+$$
+\frac{|\mathsf T_\nu|}{|\mathsf T_{\nu_X}||\mathsf T_{\nu_Y}|}
+\le(n+1)^k e^{-nI_\nu}.
+$$
+
+The fraction is independent of the particular $y^n$, since permutations act transitively on its type class. Conditioning on $y^n$ and the $X$-type proves this bound for $(U\times V)(\mathsf T_\nu)$ even when $V$ has arbitrary dependence across positions. Interchanging the coordinates proves the bound when only $V$ is invariant. Accept $P$ exactly on types with $I_\nu>R+(k+d+1)\log(n+1)/n$. There are at most $(n+1)^d$ types, so $\beta_n\le e^{-nR}$. Under $P^{\otimes n}$ the probability of a type is at most $e^{-nD(\nu\|P)}$. Summation and compactness give the lower bound on the asserted exponent: minima over $I_\nu\le R+o(1)$ tend to the minimum over $I_\nu\le R$.
+
+Conversely fix $\nu$ with $I_\nu<R$ and approximate it by $n$-types $\nu_n$. Under $Q_n=(\nu_{n,X}\nu_{n,Y})^{\otimes n}$, the type has probability at least $(n+1)^{-d}e^{-nI_{\nu_n}}$. Conditional on that joint type, both $Q_n$ and $P^{\otimes n}$ are uniform. Thus every admissible test has conditional acceptance at most $(n+1)^d e^{-n(R-I_{\nu_n})}\to0$. Its $P$-error is at least $(1-o(1))(n+1)^{-d}e^{-nD(\nu_n\|P)}$. This bounds the upper exponent by $D(\nu\|P)$. For $I_\nu=R>0$, use $\nu_t=(1-t)\nu+t\nu_X\nu_Y$: its marginals stay fixed, $I_{\nu_t}\le(1-t)I_\nu<R$, and $D(\nu_t\|P)\to D(\nu\|P)$ by positivity of $P$. This includes the boundary in the converse. The converse products are iid and the achieving test works for the larger class, proving both claims. This argument does not extend the positive-table boundary step to tables with zeros, since that mixing can leave their support.
+
+**Lemma 16.2 (Affine variational identity and all active laws).** For $0<z<1$,
+
+$$
+\ell(z)=\min_\nu\{zD(\nu\|P)+(1-z)I_\nu\}
+=(1-z)I_z^{\downarrow\downarrow}(X:Y),
+$$
+
+where $I_z^{\downarrow\downarrow}=\min_{u,v}D_z(P\|u v^{\mathsf T})$ is exactly Eq. (58) of Tomamichel–Hayashi. Every minimizing $\nu$ is the normalized tilt $P^zQ^{1-z}/A_z(Q)$ of an affinity-maximizing product $Q$, and conversely every such tilt minimizes the displayed expression. In each case $Q=\nu_X\nu_Y$.
+
+Proof. For a fixed product $Q$, on its support the Gibbs identity gives
+
+$$
+zD(\nu\|P)+(1-z)D(\nu\|Q)
+=D\!\left(\nu\middle\|\frac{P^zQ^{1-z}}{A_z(Q)}\right)-\log A_z(Q).
+$$
+
+Outside that support the left side is infinite. Minimizing first over $\nu$ and then over products, or in the opposite order, gives the identity, since $\min_{u,v}D(\nu\|uv^{\mathsf T})=I_\nu$. A minimizing pair must attain both minima: the Gibbs equality fixes the tilt, and the KL marginal decomposition fixes $Q=\nu_X\nu_Y$. Conversely, pairing a maximizing $Q$ with its tilt attains the joint minimum and therefore both separate minima. In particular every maximizing product is interior: fixing either marginal gives a strictly positive coefficient for each coordinate power with exponent $1-z<1$, so opening a missing coordinate strictly improves the affinity. The Rényi identity follows directly from $D_z(P\|Q)=\log A_z(Q)/(z-1)$.
+
+**Theorem 16.3 (Binary all-positive-rate Rényi equality).** If $|\mathcal X|=|\mathcal Y|=2$ and $P$ is strictly positive, then, for every $R>0$ and for either sampling class of Theorem 16.1,
+
+$$
+e_P(R)=\sup_{0<z<1}\frac{\ell(z)-(1-z)R}{z}
+=\sup_{0<z<1}\frac{1-z}{z}\bigl(I_z^{\downarrow\downarrow}(X:Y)-R\bigr).
+$$
+
+This is the all-positive-rate extension of the first formula in Eq. (57) for positive binary tables, allowing all orders $0<z<1$. For $R\ge I_P$ the value is zero.
+
+Proof. If $P$ is independent, $\ell=0$ and both sides are zero. Otherwise relabel one coordinate if necessary to make its determinant positive. Theorem 15.1 and its reflection symmetry show that all active products have the same partial tilt derivative at every interior $z$, not just at the Chernoff minimizer. The compact envelope argument of Theorem 15.2 makes $\ell$ differentiable. It is concave by Lemma 16.2, and its derivative is continuous in the interior (a derivative has the intermediate-value property, excluding jumps of this monotone derivative).
+
+Let $\nu_z$ be any active tilt. Lemma 16.2 and the supporting affine function give
+
+$$
+\ell'(z)=D(\nu_z\|P)-I_{\nu_z},\qquad
+I_{\nu_z}=\ell(z)-z\ell'(z).
+$$
+
+Thus its mutual information is a continuous function of $z$, independent of the choice of active product. Comparison in Lemma 16.2 with any fixed point mass $\delta$ gives $(1-z)I_{\nu_z}\le zD(\delta\|P)$, so $I_{\nu_z}\to0$ as $z\downarrow0$. Comparison with $\nu=P$ gives $zD(\nu_z\|P)\le(1-z)I_P$, so $\nu_z\to P$ and $I_{\nu_z}\to I_P$ as $z\uparrow1$. For $0<R<I_P$, some interior $z$ therefore has $I_{\nu_z}=R$. Every $\nu$ with $I_\nu\le R$ obeys
+
+$$
+D(\nu\|P)\ge\frac{\ell(z)-(1-z)I_\nu}{z}
+\ge\frac{\ell(z)-(1-z)R}{z}.
+$$
+
+At the chosen $z$, $\nu_z$ attains equality, proving the formula. If $R\ge I_P$, the constrained minimum is zero using $P$; every affine bound is nonpositive because $\ell(z)\le(1-z)I_P$, and its limit as $z\uparrow1$ is zero. Relabeling preserves all quantities and both sampling classes.
+
+**Theorem 16.4 (Exact diagonal-dominant ternary coexistence).** Put
+
+$$
+z_0=\frac37,\quad \beta_0=\frac47,\quad s_*=4^{1/7},\quad U=s_*^4,
+\quad \rho=\frac2{U-2},\quad L=\rho^{7/3},\quad b=\frac1{3L+6}.
+$$
+
+On $\{1,2,3\}^2$, let $P_{ii}=Lb$ and $P_{ij}=b$ for $i\ne j$. This is strictly positive and diagonal dominant. At $z_0$, its maximizing products are exactly $u u^{\mathsf T}$ with $u=(1/3,1/3,1/3)$ or one of the three permutations of $(2/3,1/6,1/6)$. Set $F_0=F(z_0)=b^{3/7}(\rho+2)3^{-1/7}$ and $R_0=-\log F_0>0$. The normalized active slopes $\sigma=\partial_z A_{z_0}(u u^{\mathsf T})/F_0$ satisfy
+
+$$
+\begin{aligned}
+\sigma_+&=-\log(3L+6)+\frac{\rho}{\rho+2}\log L+2\log3
+\in(17/100,19/100),\\
+\sigma_-&=-\log(3L+6)+\frac{\rho(U^2+2)}{3U(\rho+2)}\log L
++2\log3-\tfrac23\log2
+\in(-13/100,-11/100).
+\end{aligned}
+$$
+
+The plus sign labels the uniform product; the minus sign labels each ordered product.
+
+Proof. The powered matrix is $P^{z_0}=b^{z_0}[(\rho-1)I+\mathbf1\mathbf1^{\mathsf T}]$, a positive definite matrix. Cauchy–Schwarz in its matrix inner product bounds an arbitrary bilinear affinity by the geometric mean of its two equal-marginal affinities. Equality forces the marginal-power vectors to be proportional, hence their normalized marginals equal. Maximizing marginals are interior by the argument in Lemma 16.2. It remains to maximize, on the ternary simplex,
+
+$$
+G(u)=\kappa\sum_i u_i^{2\beta_0}+S^2,
+\qquad \kappa=\rho-1>0,\quad S=\sum_i u_i^{\beta_0}.
+$$
+
+The stationary coordinates have a common value of $\phi(x)=\kappa x^{2\beta_0-1}+Sx^{\beta_0-1}$. With $S$ fixed, $\phi'$ has exactly one positive zero and changes there from negative to positive. Thus there are at most two coordinate sizes. If two larger coordinates are equal, perturb them oppositely. The first variation of $S$ vanishes, while the second variation of $G$ is $4\beta_0\phi'(u_{\rm large})>0$. Such a point cannot maximize. Every nonuniform maximum consequently has the form $u=(s^7,1,1)/(s^7+2)$, up to permutation, with $s>1$.
+
+Stationarity along this profile is equivalent to
+
+$$
+\kappa=K(s)=\frac{(s^4+2)(s^2+s+1)}{s^3}
+=s^3+s^2+s+2/s+2/s^2+2/s^3.
+$$
+
+Direct differentiation gives the profile derivative the sign of $\kappa-K(s)$ for $s>1$. Also $K''(s)=6s+2+4/s^3+12/s^4+24/s^5>0$, $K'(1)=-6$, and $K(s)\to\infty$. The relation $s_*^7=4$ gives $K(s_*)=(4-U)/(U-2)=\kappa$. The exact bounds below give $\kappa<K(1)=9$ and $K'(s_*)>0$. Hence there are precisely two roots on $s>1$; the smaller is a strict profile minimum and the larger is $s_*$. Every global maximum is therefore uniform or one of the three stated ordered points. Their values agree, since after clearing the profile denominators the difference is
+
+$$
+\kappa(U^2+2)+(U+2)^2-3U(\kappa+3)
+=(U-1)[\kappa(U-2)+U-4]=0.
+$$
+
+Existence of a maximum now makes all four candidates global maxima, with no others. The uniform value gives $F_0$. Strict Hölder makes $F_0<1$, since $P$ is not a product.
+
+For an active product the normalized tilt has both marginals $u$ by Lemma 16.2. Differentiating the affinity thus gives $\sigma=\log b+D_{\rm diag}\log L+2H(u)$. At the uniform and ordered points the diagonal tilted masses are respectively $\rho/(\rho+2)$ and $\rho(U^2+2)/[3U(\rho+2)]$, while their marginal entropies are $\log3$ and $\log3-(\log2)/3$. These give the two explicit slopes.
+
+Here is a runnable exact-rational certificate for their strict signs and the two inequalities used in the optimizer proof. It brackets $s_*$ by $12190136542/10^{10}$ and $12190136543/10^{10}$ and $L$ by $1962081/10^4$ and $1962082/10^4$. For $1\le x\le2$, the logarithm series with $t=(x-1)/(x+1)$ is $2\sum_{j\ge0}t^{2j+1}/(2j+1)$; after 16 terms its remainder is between zero and $2t^{33}/[33(1-t^2)]$. Range reduction uses powers of two. Thus every endpoint and assertion below is rational, with no floating-point or root-finding assumption.
+
+```python
+from fractions import Fraction as Q
+def iv(x):
+    return x if isinstance(x, tuple) else (Q(x), Q(x))
+def add(x, y):
+    a, b = iv(x); c, d = iv(y)
+    return a+c, b+d
+def scale(x, c):
+    a, b = iv(x)
+    return tuple(sorted((a*c, b*c)))
+def mul(x, y):
+    v = [a*b for a in iv(x) for b in iv(y)]
+    return min(v), max(v)
+def div(x, y):
+    a, b = iv(y)
+    assert a > 0
+    return mul(x, (1/b, 1/a))
+def logs(x):
+    assert 1 <= x <= 2
+    t = (x-1)/(x+1)
+    v = 2*sum(t**(2*j+1)/Q(2*j+1) for j in range(16))
+    return v, v+2*t**33/(33*(1-t*t))
+def logp(x):
+    assert x >= 1
+    k = 0
+    while x > 2:
+        x /= 2; k += 1
+    return add(logs(x), scale(logs(Q(2)), k))
+def logiv(x):
+    a, b = iv(x)
+    return logp(a)[0], logp(b)[1]
+s = Q(12190136542, 10**10), Q(12190136543, 10**10)
+assert s[0]**7 < 4 < s[1]**7
+u = s[0]**4, s[1]**4
+rho = div(2, add(u, -2))
+L = Q(1962081, 10000), Q(1962082, 10000)
+assert L[0]**3 < rho[0]**7 and rho[1]**7 < L[1]**3
+assert rho[1] < 10
+x = s[0]
+assert 3*x*x+2*x+1-2/x**2-4/x**3-6/x**4 > 0
+du = div(rho, add(rho, 2))
+do = div(mul(rho, add(mul(u, u), 2)), scale(mul(u, add(rho, 2)), 3))
+shared = add(scale(logiv(add(scale(L, 3), 6)), -1), scale(logiv(3), 2))
+sp = add(shared, mul(logiv(L), du))
+sm = add(add(shared, mul(logiv(L), do)), scale(logiv(2), Q(-2, 3)))
+assert Q(17, 100) < sp[0] < sp[1] < Q(19, 100)
+assert Q(-13, 100) < sm[0] < sm[1] < Q(-11, 100)
+print("EXACT_TERNARY_COEXISTENCE_CERTIFICATE_PASSED")
+```
+
+**Corollary 16.5 (Strict saddle gap and an attained open rate interval).** For the ternary $P$ of Theorem 16.4, $z_0$ is the unique minimizer of $F$, and
+
+$$
+\max_{Q\text{ product}}\inf_{0<z<1}A_z(Q)
+<\inf_{0<z<1}\max_{Q\text{ product}}A_z(Q)=F_0.
+$$
+
+Let $\nu_-,\nu_+$ be respectively an ordered and the uniform active tilt, and set
+
+$$
+I_-=R_0+\tfrac37\sigma_-,\quad
+I_+=R_0+\tfrac37\sigma_+,\qquad
+D_\pm=R_0-\tfrac47\sigma_\pm.
+$$
+
+These are exactly $(I_{\nu_\pm},D(\nu_\pm\|P))$, and $0<I_-<R_0<I_+<I_P$. For every $I_-<R<I_+$, in both sampling classes of Theorem 16.1,
+
+$$
+e_P(R)>\sup_{0<z<1}\frac{\ell(z)-(1-z)R}{z}
+=\frac{R_0-(4/7)R}{3/7}.
+$$
+
+At either endpoint $I_\pm$ equality holds. In particular the open interval contains $(R_0-33/700,R_0+51/700)$ and $e_P(R_0)>R_0$, whereas the full-order Rényi expression equals $R_0$ there.
+
+Proof. Each fixed-product affinity is convex in $z$. The tangent of the positive-slope active profile forces $F(z)>F_0$ for $z>z_0$; the negative-slope profile forces the same for $z<z_0$. If the two ordered optimum values were equal, upper semicontinuity of $Q\mapsto\inf_z A_z(Q)$ on the compact product simplex would supply an attaining $Q$. The inequalities $\inf_z A_z(Q)\le A_{z_0}(Q)\le F_0$ would both be equalities. This would be one of the four active products, with zero derivative at its interior profile minimum, contradicting Theorem 16.4. This proves the strict saddle gap.
+
+For any active tilt, Lemma 16.2 and the fixed-product derivative give $D-I=-\sigma$ and $z_0D+(1-z_0)I=R_0$, proving the endpoint formulas. Both $I$ and $D$ are positive: diagonal scaling of $P^{z_0}$ leaves rank greater than one, so its tilt is not independent; a tilt equal to $P$ would force its product $Q$ to equal $P$, also impossible. Comparison of the affine minimum with $\nu=P$ gives $R_0\le(1-z_0)I_P$, and hence $I_+\le I_P-z_0D_+/(1-z_0)<I_P$. The slope signs give the remaining ordering and the stated rational interval bounds.
+
+For any $\nu$ with $I_\nu\le R$, Lemma 16.2 gives $D(\nu\|P)\ge[R_0-(1-z_0)R]/z_0$. Equality would force $I_\nu=R$ and make $\nu$ an affine minimizer at $z_0$. Lemma 16.2 and the complete active set show that its mutual information must then be $I_-$ or $I_+$. Compactness of the constrained simplex therefore makes the inequality strict at every intermediate rate. To identify the Rényi supremum there, interpolate the two points $(I_-,D_-)$ and $(I_+,D_+)$ in the plane to a point with first coordinate $R$. Every affine support inequality from Lemma 16.2 lies below its second coordinate, while the $z_0$ support equals that coordinate. This proves the displayed supremum without asserting that the interpolated point is realized by a single law. At the endpoints the actual tilted laws attain the bound.
+
+One can also express the symmetric obstruction as $\min_\nu\max\{D(\nu\|P),I_\nu\}>R_0$. Indeed equality or a smaller value would contradict $e_P(R_0)>R_0$, and the minimum is attained. This minimum equals $-\log\max_Q\inf_z A_z(Q)$: write $I_\nu=\min_QD(\nu\|Q)$, commute the two minima through the maximum with fixed $D(\nu\|P)$, and use the simple Chernoff variational identity for each fixed $Q$. That identity follows by minimizing the Gibbs formula over $\nu$ and maximizing its affine weight over $z\in[0,1]$; on the support of $Q$ this is convex minimax on compact simplexes, and the endpoint values are the one-sided limits. Thus both the saddle obstruction and the rate interval describe the external product-law experiment, with the iid portion consistent with Lapidoth–Pfister's prior biconjugate theorem and different Example 14.
+
+**Corollary 16.6 (Sharp resampling time and complete equality cases).** On the uniform three-point probability space let $E$ be averaging, $p=7/4$, and $\lambda=(\rho-1)/(\rho+2)$. For every real function $f$,
+
+$$
+\lambda E(f^2)+(1-\lambda)(Ef)^2\le(E|f|^p)^{2/p}.
+$$
+
+Equality holds exactly for constant functions and scalar multiples of permutations of $(U,1,1)$, including zero. No larger $\lambda$ satisfies the inequality for every $f$. The Markov semigroup $S_t=\exp[-t(I-E)]$ is contractive from $L^p$ to $L^2$ exactly for $t\ge-\tfrac12\log\lambda$, with those same equality cases at the threshold.
+
+Proof. Replacing $f$ by $|f|$ increases the left side strictly if nonzero entries have opposite signs, since $1-\lambda>0$. For nonnegative nonzero $f$ put $u_i=f_i^p/\sum_jf_j^p$. After scaling, the inequality is precisely $G(u)\le(\rho+2)3^{1-2/p}$, the uniform maximum in Theorem 16.4. That theorem gives all equality cases; the ordered vector has $f$-ratio $4^{1/p}:1:1=U:1:1$. The quadratic form increases strictly with $\lambda$ on a nonconstant vector, proving sharpness using an ordered equality vector. Finally $S_t=E+e^{-t}(I-E)$ is self-adjoint and $S_t^2=E+e^{-2t}(I-E)$, so $\|S_tf\|_2^2=\langle f,S_{2t}f\rangle$ is exactly the displayed quadratic form with parameter $e^{-2t}$. This proves the time threshold and equality transfer. The two equality types have the opposite tilt slopes in Theorem 16.4; this is the equality mechanism relating sharp resampling to failure of the testing saddle, without a priority claim about hypercontractivity.
+
+The strict saddle gap also survives all sufficiently small positive entry perturbations, including ones breaking permutation symmetry. If $|\log P'_{ij}-\log P_{ij}|\le\epsilon$, every affinity, and hence each of the two ordered optimum values, changes by a factor between $e^{-\epsilon}$ and $e^\epsilon$. Their logarithmic gap changes by at most $2\epsilon$. Taking $\epsilon$ less than half the original positive gap proves persistence; exact coexistence and its equality classification are asserted for the displayed symmetric table.
+
+**Proposition 16.7 (Complete triangular fixed-tilt classification and block count).** For $M=\left(\begin{smallmatrix}r&A\\0&t\end{smallmatrix}\right)$ with $r,A,t>0$ and $r+A+t=1$, every fixed-$z$ maximizing product is interior. It is unique if $r\ne t$. If $r=t$, let $\eta=(1-z)/z$ and let $d_*$ be the unique solution of
+
+$$
+d_*=\log(A/r)+\eta\log(1+e^{-d_*}).
+$$
+
+There is one maximizing product if $\eta/(1+e^{d_*})\le1$, and two otherwise, exchanged by $(p,q)\mapsto(1-q,1-p)$. Their partial tilt derivatives agree. In Theorem 15.5 the product-block maximizers for this triangular support also factor over time, giving $m_z^n$ fixed-tilt maximizers and one or $2^n$ saddle products according as $m_{z_*}=1$ or $2$.
+
+Proof. A boundary maximizer, after optimizing its nondeterministic marginal, is the normalized restriction of $M$ to a row or column. A restriction containing two cells makes opening the deterministic marginal strictly improve the affinity, since both remaining coefficients are positive. A one-cell restriction is a diagonal point mass, from which an adjacent positive cell gives the same improvement in the other coordinate. Thus no boundary product maximizes; strict coordinate concavity gives unique best responses.
+
+Use log odds $x,y$, $\beta=1-z$, $u=\beta x+z\log(A/t)$, $v=-\beta y+z\log(A/r)$, and $B(w)=\log(1+e^{-w})$. The best-response equations, obtained by differentiating in the two marginal probabilities, are
+
+$$
+u=\log(A/t)+\eta B(v),\qquad v=\log(A/r)+\eta B(u).
+$$
+
+Put $s=(u-v)/2$, $d=(u+v)/2$, $c=\tfrac12\log(A^2/(rt))$ and $H=\tfrac12\log(r/t)$. The equations become
+
+$$
+d=c+\tfrac\eta2[B(d+s)+B(d-s)],\qquad
+W(s):=s+\tfrac\eta2[B(d+s)-B(d-s)]=H.
+$$
+
+For each $s$ the first equation has a unique solution $d(s)$: its left side minus right side is strictly increasing from minus to plus infinity. It is even and $d(s)\ge c$. For $s\ge0$, set $a=\eta/(1+e^{d+s})$, $b=\eta/(1+e^{d-s})$. Implicit differentiation gives
+
+$$
+d'(s)=\frac{b-a}{2+a+b}\ge0,\qquad W'(s)=\frac{2(1-ab)}{2+a+b}.
+$$
+
+For $g(w)=\log[\eta/(1+e^w)]$, $g'$ is negative and strictly decreasing. The partial derivatives of $g(d+s)+g(d-s)$ in $s>0$ and $d$ are respectively $g'(d+s)-g'(d-s)<0$ and $g'(d+s)+g'(d-s)<0$. Hence $ab$ strictly decreases on $s>0$. Since $d\ge c$, $a\to0$ and $b\le\eta$; thus $W'\to2/(2+b)$ up to a vanishing error and is eventually bounded below by a positive constant. Consequently $W$ is odd, tends to infinity, and on the positive axis either increases throughout or first decreases to one minimum and then increases.
+
+If $r>t$, the stated reflection preserves off-diagonal product masses and exchanges diagonal masses, so a maximizing product has $x+y\ge0$. It then has $s=[\beta(x+y)+z\log(r/t)]/2>0$. The positive-axis shape gives exactly one root of $W(s)=H>0$, proving uniqueness. Joint reversal followed by transposition covers $r<t$. If $r=t$, the central root is $s=0$, $d=d_*$. When $a b\le1$ there, it is the sole root. Otherwise there are three roots; the center is a strict profile minimum, since the product of the two log-odds response derivatives is $[\eta/(1+e^{d_*})]^2>1$. Existence and reflection make the remaining pair global maxima. Reflection preserves the affinity for every $z$ when $r=t$, so their partial tilt derivatives agree. This supplies all least-favorable products at $z_*$ directly, with the saddle already ensured by Theorem 15.3.
+
+For the block assertion, condition on the first symbols as in Theorem 15.5. Interior first marginals make every allowed first-symbol pair contribute positively, so equality forces the conditional product on the remaining $n-1$ positions to maximize for each allowed pair. Inductively it is a tensor of one-step maximizers. The bipartite support graph has edges $(0,0),(0,1),(1,1)$ and is connected. At every later position, each optimal row marginal has a unique optimal column partner, and conversely, by strict best-response concavity. Following these three edges forces all conditional choices at that position to agree across the first symbols. Induction proves the full temporal factorization. The $m_z$ choices at each time yield $m_z^n$ distinct products. The common active derivative and the envelope minimum make every factor's derivative zero at $z_*$, giving precisely the stated saddle count.
+
+The supplied derivations are `universal-chernoff/hoeffding-transfer.txt`, `ternary-obstruction.txt`, `ternary-certificate.py`, `ternary-semigroup.txt` and `triangular-support.txt` (2026-12-03), assembled here by Codex with the exact-rational certificate replayed. The local extracts of Tomamichel–Hayashi v3 and Lapidoth–Pfister v3 were read for the cited scope. Independent audit and release are caller-owned; this continuation asserts ordinary mathematical proofs and finite rational calculations, with no external-priority or Lean-verification claim. Earlier manuscript bytes, numbering, authorship, source metadata and licenses are retained.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,32 @@
+**Corollary 16.5 (Strict saddle gap and an attained open rate interval).** For the ternary $P$ of Theorem 16.4, $z_0$ is the unique minimizer of $F$, and
+
+$$
+\max_{Q\text{ product}}\inf_{0<z<1}A_z(Q)
+<\inf_{0<z<1}\max_{Q\text{ product}}A_z(Q)=F_0.
+$$
+
+Let $\nu_-,\nu_+$ be respectively an ordered and the uniform active tilt, and set
+
+$$
+I_-=R_0+\tfrac37\sigma_-,\quad
+I_+=R_0+\tfrac37\sigma_+,\qquad
+D_\pm=R_0-\tfrac47\sigma_\pm.
+$$
+
+These are exactly $(I_{\nu_\pm},D(\nu_\pm\|P))$, and $0<I_-<R_0<I_+<I_P$. For every $I_-<R<I_+$, in both sampling classes of Theorem 16.1,
+
+$$
+e_P(R)>\sup_{0<z<1}\frac{\ell(z)-(1-z)R}{z}
+=\frac{R_0-(4/7)R}{3/7}.
+$$
+
+At either endpoint $I_\pm$ equality holds. In particular the open interval contains $(R_0-33/700,R_0+51/700)$ and $e_P(R_0)>R_0$, whereas the full-order Rényi expression equals $R_0$ there.
+
+Proof. Each fixed-product affinity is convex in $z$. The tangent of the positive-slope active profile forces $F(z)>F_0$ for $z>z_0$; the negative-slope profile forces the same for $z<z_0$. If the two ordered optimum values were equal, upper semicontinuity of $Q\mapsto\inf_z A_z(Q)$ on the compact product simplex would supply an attaining $Q$. The inequalities $\inf_z A_z(Q)\le A_{z_0}(Q)\le F_0$ would both be equalities. This would be one of the four active products, with zero derivative at its interior profile minimum, contradicting Theorem 16.4. This proves the strict saddle gap.
+
+For any active tilt, Lemma 16.2 and the fixed-product derivative give $D-I=-\sigma$ and $z_0D+(1-z_0)I=R_0$, proving the endpoint formulas. Both $I$ and $D$ are positive: diagonal scaling of $P^{z_0}$ leaves rank greater than one, so its tilt is not independent; a tilt equal to $P$ would force its product $Q$ to equal $P$, also impossible. Comparison of the affine minimum with $\nu=P$ gives $R_0\le(1-z_0)I_P$, and hence $I_+\le I_P-z_0D_+/(1-z_0)<I_P$. The slope signs give the remaining ordering and the stated rational interval bounds.
+
+For any $\nu$ with $I_\nu\le R$, Lemma 16.2 gives $D(\nu\|P)\ge[R_0-(1-z_0)R]/z_0$. Equality would force $I_\nu=R$ and make $\nu$ an affine minimizer at $z_0$. Lemma 16.2 and the complete active set show that its mutual information must then be $I_-$ or $I_+$. Compactness of the constrained simplex therefore makes the inequality strict at every intermediate rate. To identify the Rényi supremum there, interpolate the two points $(I_-,D_-)$ and $(I_+,D_+)$ in the plane to a point with first coordinate $R$. Every affine support inequality from Lemma 16.2 lies below its second coordinate, while the $z_0$ support equals that coordinate. This proves the displayed supremum without asserting that the interpolated point is realized by a single law. At the endpoints the actual tilted laws attain the bound.
+
+One can also express the symmetric obstruction as $\min_\nu\max\{D(\nu\|P),I_\nu\}>R_0$. Indeed equality or a smaller value would contradict $e_P(R_0)>R_0$, and the minimum is attained. This minimum equals $-\log\max_Q\inf_z A_z(Q)$: write $I_\nu=\min_QD(\nu\|Q)$, commute the two minima through the maximum with fixed $D(\nu\|P)$, and use the simple Chernoff variational identity for each fixed $Q$. That identity follows by minimizing the Gibbs formula over $\nu$ and maximizing its affine weight over $z\in[0,1]$; on the support of $Q$ this is convex minimax on compact simplexes, and the endpoint values are the one-sided limits. Thus both the saddle obstruction and the rate interval describe the external product-law experiment, with the iid portion consistent with Lapidoth–Pfister's prior biconjugate theorem and different Example 14.
+

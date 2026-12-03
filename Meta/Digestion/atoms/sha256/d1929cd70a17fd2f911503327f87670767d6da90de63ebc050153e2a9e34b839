@@ -1,0 +1,20 @@
+**Theorem 16.1 (Exact exponent with one permutation-invariant marginal).** For every strictly positive finite table $P$ and every $R>0$, the limit exists and
+
+$$
+e_P(R):=\lim_{n\to\infty}-\frac1n\log a_n(R)
+=\min_{\nu:I_\nu\le R}D(\nu\|P).
+$$
+
+The same limit holds if $\mathcal Q_n$ is restricted to the unknown iid products $(u v^{\mathsf T})^{\otimes n}$.
+
+Proof. Put $d=|\mathcal X||\mathcal Y|$ and $k=|\mathcal X|+|\mathcal Y|$. For a joint $n$-type $\nu$, let $\mathsf T_\nu$ be its type class. If $U$ is permutation invariant, it is uniform conditional on each $X$-type. For a fixed $y^n$ of type $\nu_Y$, the fraction of the $X$-type class compatible with joint type $\nu$ is
+
+$$
+\frac{|\mathsf T_\nu|}{|\mathsf T_{\nu_X}||\mathsf T_{\nu_Y}|}
+\le(n+1)^k e^{-nI_\nu}.
+$$
+
+The fraction is independent of the particular $y^n$, since permutations act transitively on its type class. Conditioning on $y^n$ and the $X$-type proves this bound for $(U\times V)(\mathsf T_\nu)$ even when $V$ has arbitrary dependence across positions. Interchanging the coordinates proves the bound when only $V$ is invariant. Accept $P$ exactly on types with $I_\nu>R+(k+d+1)\log(n+1)/n$. There are at most $(n+1)^d$ types, so $\beta_n\le e^{-nR}$. Under $P^{\otimes n}$ the probability of a type is at most $e^{-nD(\nu\|P)}$. Summation and compactness give the lower bound on the asserted exponent: minima over $I_\nu\le R+o(1)$ tend to the minimum over $I_\nu\le R$.
+
+Conversely fix $\nu$ with $I_\nu<R$ and approximate it by $n$-types $\nu_n$. Under $Q_n=(\nu_{n,X}\nu_{n,Y})^{\otimes n}$, the type has probability at least $(n+1)^{-d}e^{-nI_{\nu_n}}$. Conditional on that joint type, both $Q_n$ and $P^{\otimes n}$ are uniform. Thus every admissible test has conditional acceptance at most $(n+1)^d e^{-n(R-I_{\nu_n})}\to0$. Its $P$-error is at least $(1-o(1))(n+1)^{-d}e^{-nD(\nu_n\|P)}$. This bounds the upper exponent by $D(\nu\|P)$. For $I_\nu=R>0$, use $\nu_t=(1-t)\nu+t\nu_X\nu_Y$: its marginals stay fixed, $I_{\nu_t}\le(1-t)I_\nu<R$, and $D(\nu_t\|P)\to D(\nu\|P)$ by positivity of $P$. This includes the boundary in the converse. The converse products are iid and the achieving test works for the larger class, proving both claims. This argument does not extend the positive-table boundary step to tables with zeros, since that mixing can leave their support.
+

@@ -1,0 +1,37 @@
+**Proposition 16.7 (Complete triangular fixed-tilt classification and block count).** For $M=\left(\begin{smallmatrix}r&A\\0&t\end{smallmatrix}\right)$ with $r,A,t>0$ and $r+A+t=1$, every fixed-$z$ maximizing product is interior. It is unique if $r\ne t$. If $r=t$, let $\eta=(1-z)/z$ and let $d_*$ be the unique solution of
+
+$$
+d_*=\log(A/r)+\eta\log(1+e^{-d_*}).
+$$
+
+There is one maximizing product if $\eta/(1+e^{d_*})\le1$, and two otherwise, exchanged by $(p,q)\mapsto(1-q,1-p)$. Their partial tilt derivatives agree. In Theorem 15.5 the product-block maximizers for this triangular support also factor over time, giving $m_z^n$ fixed-tilt maximizers and one or $2^n$ saddle products according as $m_{z_*}=1$ or $2$.
+
+Proof. A boundary maximizer, after optimizing its nondeterministic marginal, is the normalized restriction of $M$ to a row or column. A restriction containing two cells makes opening the deterministic marginal strictly improve the affinity, since both remaining coefficients are positive. A one-cell restriction is a diagonal point mass, from which an adjacent positive cell gives the same improvement in the other coordinate. Thus no boundary product maximizes; strict coordinate concavity gives unique best responses.
+
+Use log odds $x,y$, $\beta=1-z$, $u=\beta x+z\log(A/t)$, $v=-\beta y+z\log(A/r)$, and $B(w)=\log(1+e^{-w})$. The best-response equations, obtained by differentiating in the two marginal probabilities, are
+
+$$
+u=\log(A/t)+\eta B(v),\qquad v=\log(A/r)+\eta B(u).
+$$
+
+Put $s=(u-v)/2$, $d=(u+v)/2$, $c=\tfrac12\log(A^2/(rt))$ and $H=\tfrac12\log(r/t)$. The equations become
+
+$$
+d=c+\tfrac\eta2[B(d+s)+B(d-s)],\qquad
+W(s):=s+\tfrac\eta2[B(d+s)-B(d-s)]=H.
+$$
+
+For each $s$ the first equation has a unique solution $d(s)$: its left side minus right side is strictly increasing from minus to plus infinity. It is even and $d(s)\ge c$. For $s\ge0$, set $a=\eta/(1+e^{d+s})$, $b=\eta/(1+e^{d-s})$. Implicit differentiation gives
+
+$$
+d'(s)=\frac{b-a}{2+a+b}\ge0,\qquad W'(s)=\frac{2(1-ab)}{2+a+b}.
+$$
+
+For $g(w)=\log[\eta/(1+e^w)]$, $g'$ is negative and strictly decreasing. The partial derivatives of $g(d+s)+g(d-s)$ in $s>0$ and $d$ are respectively $g'(d+s)-g'(d-s)<0$ and $g'(d+s)+g'(d-s)<0$. Hence $ab$ strictly decreases on $s>0$. Since $d\ge c$, $a\to0$ and $b\le\eta$; thus $W'\to2/(2+b)$ up to a vanishing error and is eventually bounded below by a positive constant. Consequently $W$ is odd, tends to infinity, and on the positive axis either increases throughout or first decreases to one minimum and then increases.
+
+If $r>t$, the stated reflection preserves off-diagonal product masses and exchanges diagonal masses, so a maximizing product has $x+y\ge0$. It then has $s=[\beta(x+y)+z\log(r/t)]/2>0$. The positive-axis shape gives exactly one root of $W(s)=H>0$, proving uniqueness. Joint reversal followed by transposition covers $r<t$. If $r=t$, the central root is $s=0$, $d=d_*$. When $a b\le1$ there, it is the sole root. Otherwise there are three roots; the center is a strict profile minimum, since the product of the two log-odds response derivatives is $[\eta/(1+e^{d_*})]^2>1$. Existence and reflection make the remaining pair global maxima. Reflection preserves the affinity for every $z$ when $r=t$, so their partial tilt derivatives agree. This supplies all least-favorable products at $z_*$ directly, with the saddle already ensured by Theorem 15.3.
+
+For the block assertion, condition on the first symbols as in Theorem 15.5. Interior first marginals make every allowed first-symbol pair contribute positively, so equality forces the conditional product on the remaining $n-1$ positions to maximize for each allowed pair. Inductively it is a tensor of one-step maximizers. The bipartite support graph has edges $(0,0),(0,1),(1,1)$ and is connected. At every later position, each optimal row marginal has a unique optimal column partner, and conversely, by strict best-response concavity. Following these three edges forces all conditional choices at that position to agree across the first symbols. Induction proves the full temporal factorization. The $m_z$ choices at each time yield $m_z^n$ distinct products. The common active derivative and the envelope minimum make every factor's derivative zero at $z_*$, giving precisely the stated saddle count.
+
+The supplied derivations are `universal-chernoff/hoeffding-transfer.txt`, `ternary-obstruction.txt`, `ternary-certificate.py`, `ternary-semigroup.txt` and `triangular-support.txt` (2026-12-03), assembled here by Codex with the exact-rational certificate replayed. The local extracts of Tomamichel–Hayashi v3 and Lapidoth–Pfister v3 were read for the cited scope. Independent audit and release are caller-owned; this continuation asserts ordinary mathematical proofs and finite rational calculations, with no external-priority or Lean-verification claim. Earlier manuscript bytes, numbering, authorship, source metadata and licenses are retained.
+

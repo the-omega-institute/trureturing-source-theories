@@ -1,0 +1,24 @@
+## 16. All-positive-rate binary transfer and exact ternary coexistence
+
+This continuation follows [Theory #264](https://github.com/the-omega-institute/trureturing-source-theories/pull/264), on canonical `dev` revision `0aee4dc675fe52ee33a968abd28f9822c932d5cd`. Its external testing reference is Tomamichel–Hayashi, [arXiv:1511.04874v3](https://arxiv.org/abs/1511.04874v3), §III-B.2, Proposition 15, and §IV-A.3, Eqs. (56)–(58). For two coordinates their sampling class permits independent sequence laws with just one permutation-invariant marginal. Their error-exponent formula near the mutual-information threshold uses orders greater than $1/2$; the paragraph after (58) asks about smaller orders. Lapidoth–Pfister, [arXiv:1805.11059v3](https://arxiv.org/abs/1805.11059v3), already give the iid-product type tradeoff in Corollary 2, its Rényi Fenchel biconjugate in Theorem 3, and a ternary counterexample with small diagonal entries in Example 14. The results below supply binary equality at every positive rate, a direct type proof for the larger sampling class, and a different, diagonal-dominant ternary example with an exact optimizer set and rate interval. No priority for the existence of a general ternary gap is asserted.
+
+Let $P$ be a strictly positive law on finite $\mathcal X\times\mathcal Y$. A randomized test $T_n\in[0,1]$ accepts $P^{\otimes n}$, with errors
+
+$$
+\alpha_n=1-\mathbb E_{P^{\otimes n}}T_n,\qquad
+\beta_n=\sup_{Q\in\mathcal Q_n}\mathbb E_QT_n,
+\quad
+\mathcal Q_n=\{U\times V:U\text{ or }V\text{ is permutation invariant}\}.
+$$
+
+Here $U,V$ are arbitrary laws on $\mathcal X^n,\mathcal Y^n$; invariance means invariance under every permutation of the $n$ positions. Write $a_n(R)=\inf\{\alpha_n:\beta_n\le e^{-nR}\}$ for $R>0$. Also set
+
+$$
+I_\nu=D(\nu\|\nu_X\nu_Y),\quad
+A_z(Q)=\sum_{xy}P_{xy}^zQ_{xy}^{1-z},\quad
+F(z)=\max_{Q=u v^{\mathsf T}}A_z(Q),\quad
+\ell(z)=-\log F(z),\quad 0<z<1.
+$$
+
+All logarithms are natural. Product marginals may have zeros, with the usual KL support convention. These finite-alphabet product alternatives are an external testing class. The ternary construction does not assert a ternary version of the UC reduction: the original Sihag–Patra–Pan [arXiv:2612.00261v1](https://arxiv.org/html/2612.00261v1), the Charlie-source class, and the separate unflagged construction retain the scope specified in §§1 and 15.
+

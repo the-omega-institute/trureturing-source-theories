@@ -1,0 +1,12 @@
+**Corollary 16.6 (Sharp resampling time and complete equality cases).** On the uniform three-point probability space let $E$ be averaging, $p=7/4$, and $\lambda=(\rho-1)/(\rho+2)$. For every real function $f$,
+
+$$
+\lambda E(f^2)+(1-\lambda)(Ef)^2\le(E|f|^p)^{2/p}.
+$$
+
+Equality holds exactly for constant functions and scalar multiples of permutations of $(U,1,1)$, including zero. No larger $\lambda$ satisfies the inequality for every $f$. The Markov semigroup $S_t=\exp[-t(I-E)]$ is contractive from $L^p$ to $L^2$ exactly for $t\ge-\tfrac12\log\lambda$, with those same equality cases at the threshold.
+
+Proof. Replacing $f$ by $|f|$ increases the left side strictly if nonzero entries have opposite signs, since $1-\lambda>0$. For nonnegative nonzero $f$ put $u_i=f_i^p/\sum_jf_j^p$. After scaling, the inequality is precisely $G(u)\le(\rho+2)3^{1-2/p}$, the uniform maximum in Theorem 16.4. That theorem gives all equality cases; the ordered vector has $f$-ratio $4^{1/p}:1:1=U:1:1$. The quadratic form increases strictly with $\lambda$ on a nonconstant vector, proving sharpness using an ordered equality vector. Finally $S_t=E+e^{-t}(I-E)$ is self-adjoint and $S_t^2=E+e^{-2t}(I-E)$, so $\|S_tf\|_2^2=\langle f,S_{2t}f\rangle$ is exactly the displayed quadratic form with parameter $e^{-2t}$. This proves the time threshold and equality transfer. The two equality types have the opposite tilt slopes in Theorem 16.4; this is the equality mechanism relating sharp resampling to failure of the testing saddle, without a priority claim about hypercontractivity.
+
+The strict saddle gap also survives all sufficiently small positive entry perturbations, including ones breaking permutation symmetry. If $|\log P'_{ij}-\log P_{ij}|\le\epsilon$, every affinity, and hence each of the two ordered optimum values, changes by a factor between $e^{-\epsilon}$ and $e^\epsilon$. Their logarithmic gap changes by at most $2\epsilon$. Taking $\epsilon$ less than half the original positive gap proves persistence; exact coexistence and its equality classification are asserted for the displayed symmetric table.
+
