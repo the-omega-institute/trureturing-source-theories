@@ -1,0 +1,4 @@
+## 33. Coherent reduction to a single orientation
+
+Use the physical experiment of §§1 and 22 at Theory commit `568e10fa63cecc4c0d25561feba6920f7fb94ffa`, with $r=1/75$, $a=24/25$ and $b=79/75$. Each hypothesis uses one unknown frame for all its supplied blocks; the two hypotheses choose their frames independently. The null closure is $\delta=0$ and the alternative closure is $\delta=h$. Let $\mathcal S=(\ell_1,\ldots,\ell_B)$ be any deterministic schedule of independent stationary blocks of positive integer lengths summing to $T$. Write $R(T,h)$ for the full continuous-$O(2)$ minimax error, with the maximum of the two worst classwise conditional errors as in §22, and $R_+(T,h)$ for the same risk when both hypotheses are restricted to the positive skew orientation. The schedule is suppressed in this notation.
+
