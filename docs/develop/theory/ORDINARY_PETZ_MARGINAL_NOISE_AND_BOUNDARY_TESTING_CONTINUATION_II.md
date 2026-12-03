@@ -2428,3 +2428,58 @@ $$
 The sum of the squares of these three coefficients is $4+o(1)$, since only the transverse coefficient has a nonzero limit. Scalar Cauchy–Schwarz gives $e_T^2\le(4+o(1))(Q_\perp+Q_\parallel+Q_D)$ and hence $e_T^2\le(4+o(1))\Delta_T$. The sharp transverse sequences from §179 belong to this class and attain four.
 
 ## 追加锚（本行以下为增补区）
+
+## 182. Retained-spectrum shifts for the ordinary Petz error
+
+**定理 182.1 (Finite adaptive certificate for the ordinary recovery error).** Let $\Phi$ be any finite CPTP map and $\rho,\sigma$ density matrices with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Assume the actual output reference $Q=\Phi(\sigma)$ has rank two, and write $P=\Phi(\rho)$. On the support of $Q$, let $b_1<\cdots<b_m$ be the distinct active ratios $q_l/p_k$ of the spectral decompositions of $Q,P$, using $p_k>0$ and nonzero products $Q_lJ_k$ of their spectral projections. Thus $1\le m\le4$. Set $s_j=2^{j-1}b_j$ and $C_m=m2^{2+m(m-1)}9^{m-1}$. With $G$ the exact nonnegative loss integrand of Theorem 180.1 and $e=\|\rho-\mathcal R_{\sigma,\Phi}(P)\|_1$, one has
+$$
+e^2\le4C_m\sum_{j=1}^m s_jG(s_j).
+$$
+In particular $e^2/\Delta>6+\eta$ implies $\sum_j s_jG(s_j)/\Delta>(6+\eta)/(4C_m)$ for every $\Delta>0$. The constant is independent of all input spectra and environment dimensions. The same estimate applies with a retained reference of any finite rank $k$, with $m\le k^2$ and the same dependence on $m$.
+
+*Proof.* Use a Stinespring isometry to write the actual channel as a partial trace, and denote the lifted states again by $\rho,\sigma$. Both marginals are kept. Isometric invariance preserves $e,\Delta$ and the difference of the two resolvent terms giving $G$. Write $\Psi(K)=K\otimes I$, $M_u=L_\sigma+uR_\rho$, $K_u=(L_Q+uR_P)^{-1}P$, and $E_u=\rho-M_u\Psi(K_u)$. The lift gives $G(u)=\langle E_u,M_u^+E_u\rangle$, with the support inverse. Define $F=\sqrt{\rho}-\sqrt{\sigma}\Psi(Q^{-1/2}\sqrt P)$. The second term has Hilbert–Schmidt norm one using $\operatorname{Tr}_E\sigma=Q$, so taking the difference of left Grams gives $e\le2\|F\|_2$.
+
+In the mixed retained bases, $K_u=\sum_{lk}(u+q_l/p_k)^{-1}Q_lJ_k$ over active pairs. With $p(u)=\prod_j(u+b_j)$, the polynomial $p(u)K_u$ has degree at most $m-1$. The degree-$m$ coefficient in $p(u)E_u$ vanishes since $uK_u\to\Pi_P$ and $\Psi(\Pi_P)\rho=\rho$ by positivity and the actual marginal $P$. Thus
+$$
+E_u=\sum_j R_j(u)E_{s_j},\qquad
+R_j(u)=\frac{p(s_j)}{p(u)}\prod_{h\ne j}\frac{u-s_h}{s_j-s_h}.
+$$
+The scalar square-root integral gives
+$$
+F=\frac{\sqrt{\sigma}}{\pi}
+       \int_0^\infty u^{-1/2}M_u^+E_u\,du .
+$$
+For mixed input eigenvalues $x>0$ of $\sigma$ and $r>0$ of $\rho$, the source part uses $\pi^{-1}\int_0^\infty u^{-1/2}r/(x+ur)\,du=\sqrt{r/x}$. Integrating the retained trial term instead gives $\Psi(Q^{-1/2}\sqrt P)$. At $r=0$ the source term vanishes, and rows with $x=0$ vanish in both amplitudes by the support assumption.
+
+Put $A_m=2^{1+m(m-1)/2}3^{m-1}$. Since $s_{j+1}/s_j\ge2$, one has
+$$
+|R_j(u)|\le 2^{1+m(m-1)/2}\frac{s_j}{u+s_j}
+       \prod_{h\ne j}\frac{s_j+s_h}{|s_j-s_h|}
+\le A_m\frac{s_j}{u+s_j}.
+$$
+The first estimate uses $u+b_h\ge2^{-(h-1)}(u+s_h)$ and $p(s_j)\le\prod_h(s_j+s_h)$. For $a=x/r>0$, the coefficient multiplying a mixed entry of $E_{s_j}/\sqrt{x+s_jr}$ in the integral is bounded in modulus by
+$$
+\frac{A_m\sqrt{a(a+s_j)}}{\pi}
+       \int_0^\infty\frac{u^{-1/2}s_j\,du}{(a+u)(s_j+u)}
+=A_m\sqrt{s_j}\frac{\sqrt{a+s_j}}{\sqrt a+\sqrt{s_j}}
+\le A_m\sqrt{s_j}.
+$$
+At $r=0$ the same bound follows directly from the single-denominator integral $\pi^{-1}\int_0^\infty u^{-1/2}s_j/(u+s_j)\,du=\sqrt{s_j}$. Cauchy–Schwarz over $j$ and summation over all mixed input entries give $\|F\|_2^2\le m A_m^2\sum_j s_jG(s_j)$, as claimed.
+
+**定理 182.2 (Recovered spectral tails at the loss scale).** In the lift above write $T=\sqrt{\sigma}\Psi(Q^{-1/2}\sqrt P)$. Let $R_L$ be the sum of $|T_{ji}|^2$ over mixed input entries for which $x_j/r_i$ is outside every window $[b_c e^{-L},b_c e^L]$, counting zero source columns as infinite ratios. Then
+$$
+R_L\le m\Delta+m^2\left[\frac{L/2}{\sinh(L/2)}\right]^2 .
+$$
+If physical seeds with $e^2/\Delta>6+2\eta$ and $\Delta\to0$ exist, then for every sequence of widths $L_n\to\infty$ there are physical data with both retained marginals of the corresponding seeds, score above $6+\eta$, losses tending to zero, and $R_{L_n}/\Delta$ bounded below by a positive constant.
+
+*Proof.* Group the recovered amplitude into active-pole cells $T_c=\sqrt{\sigma}\Psi(Q_lJ_k)/\sqrt{b_c}$, summed at coinciding poles. The orthogonal cell masses sum to one by the actual reference marginal. By the completed upper-boundary identity of §180's underlying supported Stinespring model, the time-averaged squared upper-boundary error is at most $\Delta$. On positive source columns each cell evolves by phase $\exp(it\log(x_j/(r_i b_c)))$. On the kernel the reference completion supplies a unit-modulus common phase and the source amplitude is zero. The probability density $w(t)=\pi/(\cosh(2\pi t)+1)$ has Fourier transform $k(z)=(z/2)/\sinh(z/2)$. These formulas on singular states also follow by mixing both lifted states with the same faithful scalar density, since the lost terms at zero $p_k$ have vanishing squared cell mass. [Yang v2, §II.1, equations (II.2)–(II.5)](https://arxiv.org/abs/2609.33815v2)
+
+For any $m$ phases $\omega_c$, the weighted squared integral of $\sum_c z_c e^{it\omega_c}$ is at least $|\sum_c z_c|^2/m$. Indeed the matrix of pairwise Fourier coefficients $k(\omega_c-\omega_d)$ is the Hilbert–Schmidt Gram of the rank-one projections onto the unit vectors $x^{i\omega_c/(2\pi)}$ in $L^2(e^{-x}dx)$. For their linear combination the Hilbert–Schmidt norm controls the squared trace divided by the dimension of their span. On the tail entries let $N_L$ be the source squared-amplitude mass. The tail cross terms in the upper-boundary error have modulus at most $2\sqrt m\,k(L)\sqrt{N_L}$, by Cauchy–Schwarz and the orthogonal cell masses. Hence
+$$
+\Delta\ge N_L+R_L/m-2\sqrt m\,k(L)\sqrt{N_L}
+       \ge R_L/m-m k(L)^2.
+$$
+
+For the conditional assertion append a discarded classical environment qubit with source $\operatorname{diag}(1-\epsilon,\epsilon)$ and reference $\operatorname{diag}(1-h,h)$, with $0<\epsilon<h<1/2$. Both retained marginals stay fixed. The recovered amplitude tensors with the square root of the reference qubit, and the ordinary return tensors with that qubit. The loss increases by $d(\epsilon\Vert h)\le2h$ and the error decreases by at most $2h$, by additivity and the trace-norm triangle inequality. With $c=\eta/[4(6+\eta)]$ and $h=c\Delta_{\rm seed}$, the new score exceeds $6+\eta$ for all sufficiently small seed losses, since $(6+\eta)(1+2c)=6+3\eta/2<6+2\eta$. Taking $\epsilon$ sufficiently small moves the rare qubit's recovered amplitude mass $h$ beyond every prescribed window by multiplying its positive modular ratios by $h/\epsilon$. Thus $R_{L_n}/\Delta\ge c/(1+2c)$. This tail assertion is about squared recovered amplitudes. It leaves the existence of strict-excess seeds and the score-preserving CPTP compression question open. [Replay](../petz-adaptive-resolvent-20261203/replay.py)
+
+## 追加锚（本行以下为增补区）
