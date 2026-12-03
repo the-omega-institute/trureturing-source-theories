@@ -1,0 +1,34 @@
+**Theorem 20.1 (The support endpoint over all joint channels).** Let $\Pi$ be the support projection of any $\tau_{XYZ}$ and let $w=\max_{\mathcal R}\operatorname{Tr}(\Pi\sigma_{\mathcal R})$ on one copy. Then
+
+$$
+\min_{T:\alpha_n(T)=0}\beta_n(T)=w^n.
+$$
+
+In particular zero first error under the budget $\beta_n\le e^{-nR}$ is possible exactly for $R\le-\log w$, including equality, with $-\log0=+\infty$.
+
+Proof. If $\operatorname{Tr}((I-T)\tau^{\otimes n})=0$, positivity implies $(I-T)\Pi^{\otimes n}=0$. Self-adjointness kills both cross blocks, so $T\succeq\Pi^{\otimes n}$. Consequently the least worst acceptance is obtained by the support effect itself.
+
+Here is the positive-payoff product argument, including the physical input. Purify $\tau_{XY}$ as $\sum_i|u_i\rangle_{XE}|i\rangle_Y$ and define $V|i\rangle=|u_i\rangle$. For a one-copy effect $P$ on $X$ and the channel output $O=YZ$, the input-first Choi matrix and its positive payoff coefficient are
+
+$$
+J_{\mathcal R}=\sum_{ij}|i\rangle\langle j|\otimes\mathcal R(|i\rangle\langle j|),\quad
+C=(V^\dagger\otimes I_O)(P\otimes I_E)(V\otimes I_O)\succeq0.
+$$
+
+In this formula the middle operator is reordered to the factor order $X,E,O$. Expanding matrix units shows that retaining the purifying $E$ gives $(V\otimes I_O)J_{\mathcal R}(V^\dagger\otimes I_O)$, hence the actual payoff is $\operatorname{Tr}(CJ_{\mathcal R})$. The channel optimization and its dual are
+
+$$
+\max_{J\succeq0,\ \operatorname{Tr}_O J=I_Y}\operatorname{Tr}(CJ)
+=\min_{\Lambda=\Lambda^\dagger,\ \Lambda\otimes I_O\succeq C}\operatorname{Tr}\Lambda.
+$$
+
+The primal has the positive definite feasible point $I_Y\otimes I_O/\dim O$, and a sufficiently large scalar $\Lambda$ is strictly dual feasible. The primal set is compact and finite-dimensional SDP duality gives attainment on both sides. Every dual feasible $\Lambda$ is positive because $\Lambda\otimes I_O\succeq C\succeq0$. If $A\succeq C\succeq0$ and $B\succeq C'\succeq0$, then
+
+$$
+A\otimes B-C\otimes C'=(A-C)\otimes B+C\otimes(B-C')\succeq0.
+$$
+
+Tensoring optimal dual variables therefore bounds the two-copy maximum by the product of one-copy maxima; product optimal channels give the reverse bound. Apply this inductively to the product input and $P=\Pi$, using $\operatorname{supp}(\tau^{\otimes n})=\Pi^{\otimes n}$. This proves the formula and the stated endpoint.
+
+This positive maximum-payoff rule is the scope of Molina–Watrous, [arXiv:1104.1140v2, §4(a)](https://arxiv.org/abs/1104.1140v2), with the SDP-product antecedent Mittal–Szegedy, *Product Rules in Semidefinite Programming*, FCT 2007. Berta–Tomamichel, [arXiv:1502.07973v2, Proposition 2](https://arxiv.org/abs/1502.07973v2), proves multiplicativity of optimized fidelity of recovery. In the pure-target case used below its squared fidelity is this support payoff. For a mixed target the support payoff and fidelity are distinct, and the present positive-SDP proof supplies the support statement directly.
+

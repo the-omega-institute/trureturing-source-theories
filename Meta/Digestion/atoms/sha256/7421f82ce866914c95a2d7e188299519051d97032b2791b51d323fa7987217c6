@@ -1,0 +1,35 @@
+**Theorem 20.6 (Exactly when ordinary Petz is optimal).** In the general family of Theorem 20.2 let $M=\sum_i p_i|z_i\rangle\langle z_i|$. The ordinary, unrotated Petz channel for discarding $Z$, with reference $\tau_{YZ}$, has Gram $Q=G$ and score $\operatorname{Tr}(M^2)$. It maximizes the support payoff if and only if every $z_i$ is an eigenvector of $M$. If the graph joining $i,j$ when $G_{ij}\ne0$ is connected, this criterion is equivalent to $M$ being scalar on its support. Furthermore
+
+$$
+I(X:Z\mid Y)_\tau=H(M),\qquad
+\max_{\mathcal R}F_{\mathrm{sq}}(\tau,\sigma_{\mathcal R})=e^{-I(X:Z\mid Y)_\tau}
+\quad\Longleftrightarrow\quad M\text{ has flat nonzero spectrum}.
+$$
+
+Proof. The physical marginals are $\tau_Y=D_p$ and $\tau_{YZ}=\sum_i p_i|i,z_i\rangle\langle i,z_i|$. The ordinary Petz formula gives
+
+$$
+\mathcal P(A)=\tau_{YZ}^{1/2}(D_p^{-1/2}AD_p^{-1/2}\otimes I_Z)\tau_{YZ}^{1/2},\qquad
+\mathcal P(|i\rangle\langle j|)=G_{ij}|i,z_i\rangle\langle j,z_j|.
+$$
+
+Here $p_i>0$, so $D_p$ is faithful and the formula is already a full-space CPTP map. This is the supported-core convention in [ReferencePetzChannel, `completed_reference_petz_channel`](https://github.com/the-omega-institute/trureturing/blob/9551c4348fadb1a4691378cbe83f18d93477c645/Blueprint/D5/S3/Quantum/Recovery/ReferencePetzChannel.md): its complement reset is zero for a faithful input reference. Substitution in Theorem 20.2 gives $Q=G$ and $\sum_{ij}p_ip_j|G_{ij}|^2=\operatorname{Tr}(M^2)$.
+
+The correlation SDP with $H=D_pGD_p$ has dual $\min\operatorname{Tr}\Lambda$ over real diagonal $\Lambda\succeq H$. The primal $Q=I$ and a large dual diagonal are strictly feasible. With $G=WW^\dagger$, complementary slackness says that $Q=G$ is optimal exactly when a dual feasible $\Lambda$ satisfies
+
+$$
+(\Lambda-H)W=0,\qquad
+\Lambda_{ii}\langle z_i|=p_i\langle z_i|M.
+$$
+
+Necessity of the eigenvector condition follows. For sufficiency suppose $Mz_i=\mu_i z_i$ and take $\Lambda_{ii}=p_i\mu_i$. Distinct eigenvalue blocks are orthogonal. On a block of eigenvalue $\mu$, the matrix $F=D_p^{1/2}W$ satisfies $F^\dagger F=\mu P$ on its spanned eigenspace, since all contributions to that eigenspace come from this block. Its nonzero squared singular values equal $\mu$, so $\mu I-FF^\dagger\succeq0$. Congruence by $D_p^{1/2}$ gives the block inequality $\Lambda-H\succeq0$. The annihilation equation also holds, proving optimality. Nonorthogonal eigenvectors of a Hermitian matrix have the same eigenvalue, proving the connected-graph assertion. For example, two vectors with overlap modulus $0<c<1$ and weights $p,1-p$ have optimum $p^2+(1-p)^2+2p(1-p)c$, whereas Petz gives the same expression with $c^2$ in place of $c$; ordinary Petz is not universally optimal.
+
+The target is pure, so $H(XYZ)=0$, $H(XY)=H(M)$, and the equal nonzero spectra of $\tau_{YZ}$ and $\tau_Y$ are $p$. This gives the conditional information formula. If the positive eigenvalues $\lambda_j$ of $M$ are not all equal, strict Jensen with weights $\lambda_j$ gives
+
+$$
+\log\operatorname{Tr}(M^2)=\log\sum_j\lambda_j\lambda_j
+>\sum_j\lambda_j\log\lambda_j=-H(M).
+$$
+
+Even the Petz score then exceeds $e^{-H(M)}$. If $M=P/k$ on a rank-$k$ support, every $z_i$ belongs to that support, Petz is optimal by the criterion, and its score is $1/k=e^{-H(M)}$. This proves the equivalence. The comparison is the recovery bound of Fawzi–Renner, [arXiv:1410.0664v3](https://arxiv.org/abs/1410.0664v3), expressed with natural logarithms and squared fidelity as $F_{\mathrm{sq}}^{\mathrm{rec}}\ge e^{-I}$. That theorem guarantees a recovery channel; it does not assert that ordinary Petz attains the optimum. The criterion and the saturation classification above are derived for this family. In particular the tetrahedral and Weyl frames saturate the bound on every tensor power while requiring exponential exact Kraus rank.
+

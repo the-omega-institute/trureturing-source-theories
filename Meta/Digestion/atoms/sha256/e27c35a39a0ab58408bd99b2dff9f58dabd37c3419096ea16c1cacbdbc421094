@@ -1,0 +1,14 @@
+**Theorem 20.5 (Every forced rank and the sharp $d^2$ label count).** For every integer $d\ge2$ there is a uniform-weight Gram family with $m=d^2$ labels and $Z=\mathbb C^d$ whose unique optimal correlation matrix has rank $d$. Its optimum is $1/d$, and the exact minimum Kraus rank on $n$ copies is $d^n$. Within Gram families fewer than $d^2$ labels cannot force minimum optimal Kraus rank $d$.
+
+Proof. On the basis indexed by $\mathbb Z/d\mathbb Z$, put $X|k\rangle=|k+1\rangle$, $Z|k\rangle=\omega^k|k\rangle$, $\omega=e^{2\pi i/d}$, and $W_{ab}=X^aZ^b$. Then $ZX=\omega XZ$ and the $d^2$ Weyl matrices are orthogonal for the Hilbert–Schmidt inner product. Choose a unit $v$ with $\langle v|W_{ab}|v\rangle\ne0$ for all $(a,b)$. Such $v$ exists: a nonzero complex matrix cannot have identically zero quadratic form, by complex polarization. The squared modulus of each form is a nonzero real homogeneous polynomial. Their finite product is nonzero and cannot vanish on an open set. If it vanished everywhere on the unit sphere, homogeneity would make it vanish on every vector, a contradiction.
+
+Set $z_{ab}=W_{ab}v$. Conjugating a Weyl basis matrix by $W_{ab}$ multiplies it by the character $\omega^{bs-at}$, for its indices $(s,t)$. These characters of $(\mathbb Z/d\mathbb Z)^2$ are pairwise distinct, including when $d$ is composite. Summing them shows
+
+$$
+\sum_{ab}|z_{ab}\rangle\langle z_{ab}|=dI_d.
+$$
+
+Moreover every Weyl coefficient of $|v\rangle\langle v|$ is nonzero, because the adjoint of a Weyl matrix is another one up to phase. Fourier projection of the orbit onto each character therefore produces a nonzero multiple of the corresponding Weyl matrix. The complex span of the orbit projectors is the full matrix algebra. Since they are Hermitian, their real span is $\operatorname{Herm}(d)$: taking the Hermitian part of a complex linear combination gives its real-coefficient expression for any Hermitian target.
+
+For $W$ with rows $\langle z_{ab}|$, tightness gives $W^\dagger W=dI$, so $G\preceq dI$. The bound $\operatorname{Tr}(GQ)\le d\operatorname{Tr}Q\le dm$ is attained by $G$. Equality forces $Q=WLW^\dagger$ with $\langle z_{ab}|L|z_{ab}\rangle=1$, and informational completeness forces $L=I$. The normalized value is $d/m=1/d$. Tensoring the frame and its spanning projectors gives the same uniqueness proof with dimension $d^n$ and $d^{2n}$ labels. Apply Theorem 20.2. Finally if $m<d^2$, the Li–Tam argument in Theorem 20.4 supplies an extreme maximizing correlation matrix of rank at most $\lfloor\sqrt m\rfloor<d$. Its physical realization rules out a forced rank $d$. No equiangularity assumption or SIC existence conjecture is used.
+

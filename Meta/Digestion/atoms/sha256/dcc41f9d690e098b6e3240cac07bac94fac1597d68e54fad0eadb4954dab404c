@@ -1,0 +1,43 @@
+**Theorem 20.7 (Rank versus relative precision through a tight POVM).** Assume uniform weights and $\sum_i|z_i\rangle\langle z_i|=(m/d)I_d$. For $1\le r\le d$ let $V_r$ be the best score over channels of Kraus rank at most $r$. Then
+
+$$
+V_r=\frac1d\max_{\rho\succeq0,\ \operatorname{Tr}\rho=1,\ \operatorname{rank}\rho\le r}
+\left(\sum_i\sqrt{\frac{q_i(\rho)}m}\right)^2,\qquad
+q_i(\rho)=\frac dm\langle z_i|\rho|z_i\rangle.
+$$
+
+Thus the parenthesized sum is classical affinity to the uniform law for the POVM $E_i=(d/m)|z_i\rangle\langle z_i|$. If the projectors span $\operatorname{Herm}(d)$, equality $V_r=1/d$ requires $r=d$. For every tight frame,
+
+$$
+dV_r\ge\frac dr\left[\frac{\Gamma(r+1/2)\Gamma(d)}{\Gamma(r)\Gamma(d+1/2)}\right]^2
+\ge\left[\frac{\Gamma(r+1/2)}{\sqrt r\,\Gamma(r)}\right]^2
+\ge\left(1-\frac1{2r}\right)^2.
+$$
+
+All these statements apply to tensor frames. In particular, for $0<\epsilon<1$, rank $\min(d^n,\lceil1/\epsilon\rceil)$ attains at least $(1-\epsilon)d^{-n}$ on $n$ copies, uniformly in $n$.
+
+Proof. For a rank-at-most-$r$ channel, Theorem 20.2 yields $Q=AA^\dagger$ with $A$ having $r$ columns and each row in the unit ball. The score is $m^{-2}\|W^\dagger A\|_F^2$. Successively maximizing this positive quadratic objective in each row ball gives a row-unit matrix with at least the same score. Such a matrix is physically realizable with at most $r$ Kraus operators. Frobenius duality therefore gives
+
+$$
+m\sqrt{V_r}=\max_{\|B\|_F=1}\ \max_{\|A_{i\cdot}\|=1}
+\operatorname{Re}\operatorname{Tr}(B^\dagger W^\dagger A)
+=\max_{\|B\|_F=1}\sum_i\|\langle z_i|B\|.
+$$
+
+Here $B$ is $d\times r$, and independent row alignment attains the inner maximum. The matrices $BB^\dagger$ are exactly the states of rank at most $r$. Squaring gives the formula and its scaling. Cauchy–Schwarz bounds the squared affinity by one, with equality precisely when $q_i=1/m$ for all $i$. Informational completeness then forces $\rho=I_d/d$, because all $\langle z_i|(\rho-I_d/d)|z_i\rangle$ vanish.
+
+Choose $\rho=P_r/r$ for a Haar-uniform rank-$r$ orthogonal projection. For $r<d$, each $X_i=\langle z_i|P_r|z_i\rangle$ has $\operatorname{Beta}(r,d-r)$ law, with density $x^{r-1}(1-x)^{d-r-1}/B(r,d-r)$; for $r=d$, $X_i=1$ deterministically. Hence
+
+$$
+\mathbb E\sqrt{X_i}=\frac{\Gamma(r+1/2)\Gamma(d)}{\Gamma(r)\Gamma(d+1/2)}.
+$$
+
+The maximum sum of square roots is at least its expectation, which proves the first lower bound, also at $r=d$. Jensen for a gamma variable of shape $d$ gives the second bound as in Theorem 20.4. For a unit-scale gamma variable $T$ of mean and variance $r$,
+
+$$
+\mathbb E(\sqrt T-\sqrt r)^2\le\frac{\mathbb E(T-r)^2}{r}=1,\qquad
+\mathbb E(\sqrt T-\sqrt r)^2=2r-2\sqrt r\,\mathbb E\sqrt T.
+$$
+
+Thus $\Gamma(r+1/2)/(\sqrt r\Gamma(r))\ge1-1/(2r)$, proving the last bound. Tensor-frame tightness and informational completeness are preserved, so replace $d$ by $d^n$. Finally $(1-1/(2r))^2\ge1-1/r$, which gives the precision assertion; if $d^n$ is smaller, the exact optimum uses rank $d^n$.
+
