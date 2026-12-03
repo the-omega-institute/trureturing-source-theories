@@ -1,0 +1,73 @@
+Zero topological entropy for the coupled clipping fixture
+
+Use the same exact game and literal pair shift as proof.txt. In this
+fixture the topological entropy of the pair shift (19) is zero.
+
+Let M0 bound absolute edge payoffs. For any length n>=2 block w of
+a non-improvable Alice word, a rotation-guard word from zero of the
+same length and Alice endpoints has total mean gain at least -1:
+stay at the initial Alice vertex and make the only possible vertex
+switch on the last edge. Its final phase lies in [0,1], so all its
+fixed-endpoint Bob payoffs are at least -3/2. The given non-improvable
+word must therefore have some fixed-endpoint matrix entry >=-3/2.
+Endpoint modification gives max M(w) <= freeMin(w)+4*M0.
+It follows that freeMin(w) >= -3/2-4*M0. From zero its total mean
+gain is freeMin(w)+|x_final|/2, so its total clipping overshoot is
+at most C=3+8*M0. The cost of each Alice vertex switch only improves
+this overshoot bound. Recoloring a word with two or more switches,
+holding its direction labels and endpoints fixed, strictly improves
+all four entries. Hence a non-improvable word has at most one switch.
+
+Each strict clip sends the phase to 0 or 1. The zero-start phase
+also lies in that pair. Fix L>=1. The positive overshoot of a strict
+clip occurring at most L steps after one of these starts is at
+least some delta_L>0, since there are only finitely many phase
+possibilities through L steps. More explicitly on an uncut run
+the base phase is {j*alpha}. The guard breakpoint s=1-alpha cannot
+occur at j>=0. At j=0 the physical phase is one of 0,1, and at
+1<=j<L it is the unique representative in (0,1). Thus there is a
+unique uncut direction at every step of that run. At most C/delta_L
+excursions ending with a strict clip are short, and at most n/L
+are long. Letting n increase and then L increase shows that the
+number of strict clips is uniformly o(n). The Alice word is
+specified by its starting vertex, at most one vertex-switch time,
+and its clipping positions. This already gives subexponential
+Alice block complexity.
+
+Now fix a block (w,z) of the pair shift, so Bob's path z minimizes
+with its own fixed endpoints. Let A_i(j) be the usual conditional
+score after the first j Alice edges, started with A_i(0)=0. If
+z visits vertices i_j, its reduced costs are
+
+  d_j=A_{i_(j-1)}(j-1)+payoff_j(i_(j-1),i_j)-A_{i_j}(j) >= 0.
+
+They sum by telescoping to the path payoff minus the free-initial,
+fixed-final score A_{i_n}(n). Modify the initial state of the latter's
+minimizer to i_0, which changes only the first edge cost by at most
+2*M0. Fixed-endpoint optimality thus gives sum_j d_j <= 2*M0.
+On an uncut step, the off-diagonal reduced costs are x-l and u-x,
+where [l,u] is the closed guard for that direction and x is the
+input phase. A Bob switch outside an epsilon-neighborhood of
+{0,s,1} then costs at least epsilon. That accounts for at most
+2*M0/epsilon such switches over the whole block.
+
+Inside the neighborhood, the uncut stretches follow irrational
+rotation. Fix epsilon and any eta>0. Uniform rotation averages for
+finite unions of intervals bound the number of visits on each
+stretch of length m by (length of the neighborhood + eta)*m + K,
+for a uniform constant K, by subdividing into fixed-length rotation
+blocks. Coverage of 0 and 1 counts as the same circle neighborhood.
+Any start at a literal endpoint contributes at most one extra visit.
+The number of stretches is o(n), and individually clipped positions
+are o(n). After division by n and letting epsilon and eta decrease,
+the number of Bob switches is uniformly o(n). The Bob word is
+determined by its first state and its switch positions, so it too
+has subexponential complexity uniformly over admissible Alice words.
+
+The elementary binomial entropy bound gives
+log(sum_{j<=epsilon*n} binomial(n,j))/n <= h(epsilon)+o(1)
+for each fixed epsilon in (0,1/2). Apply it to the clipping and Bob
+switch sets. Both entropies vanish, and the simultaneous pair
+language has zero topological entropy. Nonemptiness is explicit in
+proof.txt. This is separate from the previously merged Q6.2 example
+at a different payoff.
