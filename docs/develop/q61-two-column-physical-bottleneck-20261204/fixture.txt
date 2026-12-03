@@ -1,0 +1,127 @@
+A physical, genuinely three-vertex two-column bottleneck
+
+This fixture instantiates the bottleneck in proof.txt; it does not purport to
+certify every general assertion of that proof. All numbers lie in Q(sqrt(2)).
+Use alpha=sqrt(2)-1, p=1/5, q=1/4, L=1, X=[0,5/2]. Bob has two states,
+all four transitions, and free initial and terminal states. Alice starts at a
+with physical coordinate 0. The same value follows from any Alice start.
+
+For each ordered pair u,v in {a,b}, include two distinct edges:
+  k=alpha,   [l,u]=[0,1-alpha];
+  k=alpha-1, [l,u]=[1-alpha,1].
+The reward parameter tau is 1 when the vertices differ, and 0 otherwise.
+Include ac with k=alpha, guard [p,q], tau=1, and ca with k=alpha-1,
+guard [p+alpha,q+alpha], tau=1. Each edge is the literal physical matrix
+  [[tau+k/2,   tau-k/2-l],
+   [tau+k/2+u, tau-k/2  ]].
+Finally include a reset self-loop at a with both rows (-3/4,-13/4).
+It has the same formula with tau=-2, k=5/2 and guard [0,0]. Its output
+coordinate is always 5/2. Its actual mean increment is -2-|x|/2, not -2
+away from zero. All guards are closed. Parallel edges remain distinct.
+
+If the two conditional Bob minima are (g+x/2,g-x/2), multiplying any
+edge gives x'=clip_[l,u](x)+k and
+  g'=g+tau-dist(x,[l,u])/2.
+Consequently the literal offline Bob optimum for a word is g_n-|x_n|/2,
+starting at g_0=x_0=0. replay.py imports K, raw_word and brute_bob directly
+from the specified sibling replay.py, and independently checks this identity
+against every complete Bob walk for every graph word of lengths 1 through 4
+from all three Alice starts. The reset and clipped words are included.
+
+All maps preserve X: ordinary outputs lie in [alpha-1+1-alpha,alpha+1-alpha]
+=[0,1]; ac outputs [p+alpha,q+alpha], ca outputs
+[p+2alpha-1,q+2alpha-1], and reset outputs 5/2. More precisely the ordinary
+plus outputs [alpha,1] and minus outputs [0,alpha]. The zero start and the
+immediately usable reset at a force every invariant interval containing this
+start and all its trajectories to have width at least 5/2. Thus this example
+cannot be reduced by claiming a true invariant width less than 2L. Alice's
+length-two adjacency matrix is strictly positive: for example c->a->c,
+b->a->c, c->a->b, and the a,b loops supply all other pairs. It is primitive.
+
+Let R(t)=t+alpha modulo 1. Native tracks at phase t in (0,1) are (v,h),
+x=t+h in X, v in {a,b,c}, h in {0,1,2} when physically valid. Take
+  I=(p+alpha,q+alpha),
+  J=R(I)=(p+2alpha-1,q+2alpha-1).
+On all of I only height zero can have uncut outgoing edges. Ordinary minus
+edges reach a and b at height zero; ca reaches a at height zero; ac is not
+enabled. The reset is strictly clipped there and hence is not a native
+uncut translation. The length-one generic factor has exactly the two
+nonempty output columns (a,0),(b,0), not just a selected two-column minor.
+There are many other physically valid native tracks, including positive
+heights. In contrast ac is generically available on the nonempty interval
+(p,q). It is neither a ghost edge nor an inaccessible component.
+
+Induce on the first return to the OPEN interval J. replay-result.json lists
+the exact finite disjoint open charts, their original elapsed durations,
+and the literal closed-guard returns at every internal chart boundary.
+The chart construction splits still unreturned intervals at all rotation
+preimages of native guard boundaries, the rotation cut and J boundaries.
+At termination no open cell remains. Internal endpoints are separately
+checked by exact rotation, so no endpoint is silently assigned a generic
+itinerary. Explicitly, with s=sqrt(2), the chart table is
+  (-14/5+2s, 17-12s)       d=17
+  (17-12s, 85/4-15s)        d=17
+  (85/4-15s, 71/5-10s)      d=29
+  (71/5-10s, -11/4+2s)      d=12.
+The three internal endpoints in order have literal return times 17,29,29.
+J's own endpoints are outside the inducing section. Their
+orbits, if needed for an original trajectory, enter J by irrational rotation.
+
+For a return of elapsed duration d the actual restricted max-plus uncut
+reward matrix, with rows/columns a,b, is
+  d even: [[d,d-1],[d-1,d]],
+  d odd:  [[d-1,d],[d,d-1]].
+Here elapsed time is d original matrix applications, never one unit per
+return. The replay optimizes over ALL intermediate physical states,
+including c and all native heights, restricting only the return endpoints.
+
+Proof of these entries is uniform, including literal closed-guard phases.
+Ordinary uncut paths follow rotation and may freely choose a or b at each
+step. Every c excursion is consecutive ac,ca, has two high-reward steps,
+and begins and ends at a. It therefore mimics two ordinary swaps. Along
+any path with endpoints in {a,b}, deleting these excursions shows that
+endpoint parity equals d minus the number of ordinary self steps modulo 2.
+All tau are at most 1, and every self step has tau=0; a reset to 5/2
+has no subsequent uncut edge, and cannot end in J. Hence parity-preferred
+entries are at most d and the other entries at most d-1. Ordinary swaps
+alone realize the preferred entry; replacing one swap by a self realizes
+the other, with exactly the same physical rotation and elapsed time.
+This also proves the formula without relying on the finite chart tests.
+
+The physical value is V=1. The normalization gives g_n<=n for every word
+and hence min Bob score<=n. For the reverse bound always take ordinary
+swaps, choosing the uncut shift according to phase. This gives g_n=n,
+0<=x_n<=1 and literal score at least n-1/2. Thus the optimal normalized
+finite-horizon scores converge to 1, and this infinite word has rate 1.
+There are also true optimal uncut words using c: at a with x in [p,q]
+take ac, then necessarily ca, and otherwise swap. This is high reward at
+every step forever. Such excursions preserve vertex parity, so the a-phase
+suborbit under R^2 is dense; it reaches (p,q) infinitely often. Equivalently,
+replace available pairs of swaps by excursions in an all-swap word.
+The replay supplies an explicit 512-step all-high physical trajectory from
+(a,0), records its actual c hits, then continues to a and takes the reset.
+The resulting SAME trajectory reaches c and the high endpoint 5/2; the
+reset continuation itself is not claimed to remain optimal.
+
+No eventually periodic Alice edge word attains 1. A period containing a
+reset has average tau at most 1-3/m for period length m, and clipping only
+lowers mean gain. For a reset-free period, write its fixed REAL translation
+displacement D=m*alpha-z, z an integer (not a displacement modulo 1).
+Irrationality makes D nonzero. In N repeated periods, let epsilon_i be
+clip(x_i)-x_i. Then x_end-x_start=N*D+sum epsilon_i. Boundedness of X gives
+  sum |epsilon_i| >= N*|D|-5/2.
+Thus the long-run mean gain is at most average(tau)-|D|/(2m)<1.
+The terminal charge and any finite prefix contribute only bounded terms.
+This proves nonattainment for every actual eventually periodic word,
+including ones that clip repeatedly, not merely periodic uncut itineraries.
+Starting from b or c can reach a in bounded physical time; thereafter the
+ordinary maps put the coordinate in [0,1], so the same value and strict
+periodic bound apply.
+
+Run: python3 replay.py
+The script deterministically writes replay-result.json in this directory.
+Finite arithmetic displacement checks are corroboration only; the universal
+irrationality and clipping argument above proves the infinite assertion.
+No Lean, repository modification, network service or approximate arithmetic
+is used. proof.txt is left unchanged. No worktree or temporary tree is made;
+the three requested deliverables are retained here.
