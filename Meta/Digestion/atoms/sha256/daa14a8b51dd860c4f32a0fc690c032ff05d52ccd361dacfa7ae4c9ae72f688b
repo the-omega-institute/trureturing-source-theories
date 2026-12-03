@@ -1,0 +1,16 @@
+## 6. Sharp KL distance to the entire classical set
+
+Set $a_*=\sqrt2-1$, $b_*=3/2-\sqrt2$ and
+
+$$
+\rho=(a_*,b_*,2a_*,2b_*,b_*,a_*),\qquad
+L_0=(16b_*,4a_*+8b_*,-4a_*,4a_*+8b_*,4a_*+8b_*,0),
+$$
+
+and let $L_1$ swap the first and last entries of $L_0$. Define
+
+$$
+V=\sum_i\rho_iL_{0i}^2=1248\sqrt2-1760>0,\qquad
+c_{\rm KL}=\frac{A^2}{2V}=\frac{55+39\sqrt2}{136}.
+$$
+

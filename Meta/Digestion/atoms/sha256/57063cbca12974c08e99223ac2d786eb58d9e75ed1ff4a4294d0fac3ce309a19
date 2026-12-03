@@ -1,0 +1,55 @@
+**Theorem 6.1 (Uniform exact leading KL constant).** Along every nonclassical sequence $s\downarrow s_*$, with $g=s-s_b(u)>0$,
+
+$$
+\inf_{Q\in\mathcal U}D(P_{u,s}\Vert Q)
+=[c_{\rm KL}+o(1)]ug^2.
+$$
+
+The relative remainder allows arbitrarily small $u/\delta$ or $g/\delta$. The optimized divergence at $\delta=s-s_*$ is
+
+$$
+\sup_{\text{nonclassical }u}\inf_{Q\in\mathcal U}D(P_{u,s}\Vert Q)
+=\frac{2646+1871\sqrt2}{14688}\delta^3+o(\delta^3),
+$$
+
+with uniquely optimal asymptotic weight scale $u/\delta\to K_b/3$ for this divergence.
+
+Proof of the local gradients. Define $W_0,W_1$ by replacing $M$ in §2 by $q_{000},q_{101}$ respectively. Near the physical point the derivative of $(2z+G)^2-4zX$ in $z$ is positive: divided by $u$, it tends to $16b_*>0$. Hence $W=\max(W_0,W_1)$, and the local null is the union of their nonnegative regions. The physical branch values coincide. The exact gap formula of §5 gives $-W_j(P)/(u^2g)\to A$. Differentiation in normalized coordinates gives $\nabla_{\rm rare}W_j/u\to L_j$, while $\partial_rW_j=O(u^2)$. Also $p_i/u\to\rho_i$. These limits are uniform on shrinking proportional neighborhoods.
+
+Proof of the upper bound. For one branch and fixed $\eta>0$, change the rare probabilities by
+
+$$
+d_i=(1+\eta)(A/V)ug\,\rho_iL_{ji},
+$$
+
+fix $r$, and adjust the other common cell by the negative sum. Relative rare changes are $O(g)$, so positivity persists. The selected branch increment is $[(1+\eta)A+o(1)]u^2g$, exceeding its initial deficit. Theorem 4.1 makes this an actual classical point. Normalization cancels the linear terms in KL, and $\max_i|d_i|/p_i\to0$ gives
+
+$$
+D(P\Vert P+d)=\frac12\sum_i\frac{d_i^2}{p_i}(1+o(1)).
+$$
+
+The common contribution is $O(u^2g^2)$ (indeed $\sum_i\rho_iL_{ji}=0$). The resulting upper coefficient is $(1+\eta)^2A^2/(2V)$; let $\eta\downarrow0$.
+
+Proof of the unrestricted lower bound. Competitors with divergence above a fixed $Cug^2$, $C>c_{\rm KL}$, need no further analysis. For all others put $d=Q-P$ and use the nonnegative-term identity
+
+$$
+D(P\Vert Q)=\sum_i p_i f(q_i/p_i),\qquad f(x)=x-1-\log x.
+$$
+
+The unique zero and quadratic expansion of $f$ at one force $d_i=O(ug)$ on rare cells and $O(\sqrt u\,g)$ on common cells. Thus every such classical competitor is in the complete local neighborhood. Select a branch nonnegative at $Q$ and integrate its gradient on the joining segment. The common derivative contributes only $O(u^{5/2}g)$, giving
+
+$$
+\sum_{i\in I_{\rm rare}}L_{ji}d_i\ge[A+o(1)]ug.
+$$
+
+Weighted Cauchy–Schwarz bounds the square of the left side by $V\sum_i d_i^2/\rho_i$. The same KL expansion, retaining the rare terms, proves the lower coefficient $A^2/(2V)$. The proof localizes every competitive full-null distribution, without assuming that a minimizer exists or constraining hidden responses.
+
+For optimization, uniformly over nonclassical weights,
+
+$$
+u\le(K_b+o(1))\delta,\qquad
+\frac g\delta=1-\frac{u}{K_b\delta}+O(\delta).
+$$
+
+The continuous function $x(1-x/K_b)^2$ on $[0,K_b]$ has its unique maximum $4K_b/27$ at $x=K_b/3$. Multiplication by $c_{\rm KL}$ gives the displayed optimized coefficient. This is a KL result; exact finite-level testing power is established separately below.
+

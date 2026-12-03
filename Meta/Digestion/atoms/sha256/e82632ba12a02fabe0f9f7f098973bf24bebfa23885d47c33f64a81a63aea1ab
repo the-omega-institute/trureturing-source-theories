@@ -1,0 +1,50 @@
+**Theorem 4.1 (Local full-null sufficiency, including equality).** There are $\epsilon,u_0>0$ such that for $0<u<u_0$, every normalized $q$ with $|q_i-P_{u,s_*}(i)|\le\epsilon u$ on $I_{\rm rare}$ and $|q_i-P_{u,s_*}(i)|\le\epsilon$ on the two common cells has real positive $D$, and $q\in\mathcal U$ if and only if $W(q)\ge0$.
+
+Proof. Let $p_0$ be the $b=0$ table, with diagonal maximum/minimum $M,m$ and off-diagonals $e,f$. Write $w=q_{011}$, in addition to $t,r,h$ from §2. In a sufficiently small fixed neighborhood the following inequalities hold:
+
+$$
+X>w,\quad Y>h,\quad X>M,\quad
+(\sqrt X-\sqrt M)^2<m,\quad
+\sqrt{MX}-M>\max(e,f),\quad
+Y/4>\max p_0.
+$$
+
+Here is a uniform justification, including the subtle $Y>h$ inequality. At the physical centers, $k_*=u(1+s_*)/4$, $l_*=u(1-s_*)/4$, and
+
+$$
+\frac{t}{k_*}\to2,\quad \frac{w}{k_*}\to\frac{2l_*}{k_*},
+\quad \frac{X}{k_*}\to2,\quad
+\frac{M}{k_*}=\frac{m}{k_*}=1,\quad
+\frac e{k_*}=\frac f{k_*}=\frac{\sqrt2-1}{2}.
+$$
+
+The stable formula $X/u=2(t/u)r/(R+D)$ extends continuously to $u=0$ in the six scaled rare coordinates and the free common coordinate $r$. All strict inequalities follow by this continuity, with $r,Y\to1/2$. For $Y-h$, use normalization rather than just these identical limits:
+
+$$
+Y-h=M+m+e+f+w-X,\qquad
+\frac{Y-h}{k_*}\longrightarrow\frac{4l_*}{k_*}>0.
+$$
+
+The discriminant tends to $1/4$ and stays bounded away from zero. Maximum and minimum remain continuous at the tied diagonals.
+
+Let $z=\sqrt{M/X}$ and let $v_a$ assign probability $z$ to the endpoint value at the dominant diagonal corner, and $1-z$ to the other. Specify the complete endpoint-pair laws by
+
+$$
+\begin{aligned}
+\Pr(A_0=a,A_1=0)&=(t+X)v_a,&
+\Pr(A_0=a,A_1=1)&=(r+Y)/2,\\
+\Pr(C_0=c,C_1=1)&=(r+X)v_c,&
+\Pr(C_0=c,C_1=0)&=(t+Y)/2.
+\end{aligned}
+$$
+
+Draw them independently. The identities $XY=tr$ and $t+r+X+Y=1$ give rectangle masses $(t,X,Y,r)$. Rectangle 01 has product table $U$ with dominant diagonal $M$, opposite diagonal $(\sqrt X-\sqrt M)^2$ and off-diagonals $d_*=\sqrt{MX}-M$. Rectangle 10 is uniform with entries $Y/4$. Hence
+
+$$
+Z_0=\sum\min(U,p_0)=X-2d_*+e+f,\qquad
+W\ge0\ \Longleftrightarrow\ 2d_*\le e+f+w
+\ \Longleftrightarrow\ Z_0\ge X-w.
+$$
+
+Set $F_{01}=(X-w)\min(U,p_0)/Z_0$, $F_{10}=p_0-F_{01}$. They lie within their product capacities and have totals $X-w,Y-h$. Bob's same response rule as in §3 reproduces all eight cells, with $b=1$ masses $(t,w,h,r)$. At equality the scale factor is exactly one. This is a single product-source model, not independently chosen incompatible rectangle laws. Necessity follows from Theorem 2.1.
+

@@ -1,0 +1,12 @@
+## 3. Exact depolarization boundary at all weights
+
+For the physical family define
+
+$$
+\begin{aligned}
+B_s&=\frac{4-3s+s^2}{1+s},& L_s&=\frac{s+3}{2},\\
+C_s&=\frac{1+3s}{2}-B_s=\frac{s^2+10s-7}{2(1+s)},&
+J_s&=L_s^2-B_s^2,\qquad s_*=4\sqrt2-5.
+\end{aligned}
+$$
+

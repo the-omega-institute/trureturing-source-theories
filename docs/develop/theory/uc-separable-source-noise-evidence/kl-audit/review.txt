@@ -1,0 +1,94 @@
+**APPROVE** — the [KL note](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/local-kullback-leibler-distance.txt) proves the stated distance to the **entire classical UC null**, with natural logarithms. Its constant, rate uniformity, and optimization are correct.
+
+1. **Exact physical family and two branches.** Independently tracing the depolarized source gives, in lexicographic order,
+   \[
+   P=(k,l,2k,2l,l,k,d,d),\qquad
+   k=\frac{u(1+s)}4,\quad l=\frac{u(1-s)}4,\quad d=\frac12-u.
+   \]
+   With \(F(z)=(2z+G)^2-4zX\), its derivative satisfies
+   \[
+   F'(z)=8z+4G-4X>0
+   \]
+   throughout a sufficiently small uniform neighborhood: at the limiting physical point, \(F'(z)/u\to16b>0\). Consequently
+   \[
+   W=\max(W_0,W_1),\qquad
+   \mathcal U_{\rm local}=\{W_0\ge0\}\cup\{W_1\ge0\}.
+   \]
+   Requiring only one branch to reach nonnegativity is correct. Both gradients stated in the note are correct.
+
+2. **Locality represents the full null.** The [companion construction](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/local-classical-boundary-and-uniform-samples.txt:11) specifies compatible laws for the entire endpoint response pairs, drawn independently. The rectangle allocations reproduce every observed cell, including equality \(W=0\). Conversely, the rectangle necessity argument accommodates arbitrary latent alphabets and stochastic responses. Thus the upper construction reaches an actual classical distribution, and the lower bound covers every classical competitor.
+
+3. **Upper reaching and unrestricted lower localization are valid.** For the upper bound, the prescribed direction gives
+   \[
+   W_j(P+d)-W_j(P)
+      =[(1+\eta)A+o(1)]u^2g,
+   \]
+   exceeding the initial deficit. Positivity persists because the rare relative changes are \(O(g)\). Independently, I find
+   \[
+   \sum_i\rho_iL_i=0,
+   \]
+   so this particular direction actually leaves both common cells unchanged. The note’s weaker common-contribution bound remains valid.
+
+   For the lower bound, the nonnegative-term identity
+   \[
+   D(P\|Q)=\sum_i p_i\left[\frac{q_i}{p_i}-1-\log\frac{q_i}{p_i}\right]
+   \]
+   correctly forces every competitor with \(D(P\|Q)\le Cug^2\) to satisfy
+   \[
+   d_{\rm rare}=O(ug),\qquad d_{\rm common}=O(\sqrt u\,g).
+   \]
+   These bounds place the entire joining segment in the required neighborhood. The free common coordinate contributes only
+   \[
+   O(u^2)\,O(\sqrt u\,g)=o(u^2g).
+   \]
+   Selecting a nonnegative branch at \(Q\), integrating its gradient, and applying weighted Cauchy–Schwarz therefore gives
+   \[
+   D(P\|Q)\ge
+   \left[\frac{A^2}{2V}+o(1)\right]ug^2.
+   \]
+   No assumption about a minimizing distribution or restricted classical parametrization is needed.
+
+4. **Arbitrarily fast vanishing is handled correctly.** The essential identity is
+   \[
+   C_s-uJ_s
+   =g\int_0^1
+   \bigl[C'(s_b(u)+\theta g)-uJ'(s_b(u)+\theta g)\bigr]\,d\theta.
+   \]
+   Together with the exact witness factorization, this proves
+   \[
+   -W(P)=[A+o(1)]u^2g
+   \]
+   without dividing an additive \(O(\delta^2)\) error by \(g\). The localized gradient and KL remainders likewise remain relative errors under every admissible sequence. Neither \(u/\delta\) nor \(g/\delta\) needs a positive lower bound.
+
+5. **Constants and optimization independently verified.**
+
+   | Quantity | Exact value |
+   |---|---|
+   | \(C'_*\) | \(2+\sqrt2\) |
+   | \(J_*\) | \(80\sqrt2-112\) |
+   | \(K=C'_*/J_*\) | \((24+17\sqrt2)/16\) |
+   | \(A\) | \(2\sqrt2\) |
+   | \(V\) | \(1248\sqrt2-1760\) |
+   | \(A^2/(2V)\) | \((55+39\sqrt2)/136\approx0.809958300975\) |
+
+   Writing \(x=u/\delta\), the uniform distance formula gives
+   \[
+   \frac{\inf_{Q\in\mathcal U}D(P\|Q)}{\delta^3}
+   =\frac{55+39\sqrt2}{136}\,
+     x(1-x/K)^2+o(1).
+   \]
+   The unique maximizing scale is \(x=K/3\). The optimized coefficient is
+   \[
+   \frac{55+39\sqrt2}{136}\frac{4K}{27}
+   =\frac{2646+1871\sqrt2}{14688}
+   \approx0.360293680229.
+   \]
+   The expansion of \(g/\delta\) is used here only with absolute error, so it causes no problem near the opposing boundary.
+
+One wording clarification in the companion: its ambiguous “The same holds” at [line 29](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/local-classical-boundary-and-uniform-samples.txt:29) should explicitly read
+\[
+0<c_W\le\frac{-W(P_{u,s})}{u^2g}\le C_W<\infty.
+\]
+The KL note already states the stronger, correct limit.
+
+Symbolic checks passed. Supplementary 240-digit calculations checked both branches and independent-source reconstruction, including \(u=10^{-80}\) and \(g=10^{-80}\) cases. No builds, file edits, public writes, or new worktrees were made.

@@ -1,0 +1,13 @@
+## 1. Physical scope and the full classical null
+
+Write $\mathcal U$ for all binary distributions with two independent sources and responses
+
+$$
+q(a,b,c)=\int A(a\mid b,\alpha)B(b\mid\alpha,\beta)
+C(c\mid b,\beta)\,d\lambda(\alpha)\,d\gamma(\beta).
+$$
+
+The latent alphabets and stochastic responses are unrestricted. Only $(a,b,c)\in\{0,1\}^3$ is observed. In particular, Bob's first internal result is not an observed input or an additional output. All testing nulls below are the entire iid class $\{Q^{\otimes n}:Q\in\mathcal U\}$.
+
+This volume concerns precisely the original three-label qutrit left source and a depolarized Bell right source. The distinct unflagged $2\times2$ construction is outside this volume and belongs to another pipeline. No conclusion here transfers its boundary, dimension, resource count or statistical constants to that construction.
+

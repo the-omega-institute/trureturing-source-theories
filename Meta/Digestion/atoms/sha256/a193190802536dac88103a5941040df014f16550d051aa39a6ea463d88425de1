@@ -1,0 +1,12 @@
+## 2. A direct witness necessity over the entire null
+
+For a normalized $q$, put $t=q_{010}$, $r=q_{111}$, $h=q_{110}$, $M=\max(q_{000},q_{101})$, $m=\min(q_{000},q_{101})$, $G=q_{001}+q_{100}+q_{011}$ and $R=1-t-r$. Where the discriminant is nonnegative define
+
+$$
+D=\sqrt{R^2-4tr},\qquad
+X=\frac{R-D}{2},\quad Y=\frac{R+D}{2},\qquad
+W=(2M+G)^2-4MX.
+$$
+
+Normalization gives $R=M+m+G+h$, so this is precisely the source witness $2M(R+D-2h-2m)+G^2$.
+

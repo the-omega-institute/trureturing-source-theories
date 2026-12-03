@@ -1,0 +1,290 @@
+INDEPENDENT REVIEW — Bell-source-only depolarization of Requests #1303
+Overall verdict: APPROVE.
+
+Audited candidate: ../proof.txt, SHA256
+5c84f249e337a3e5edaea96d3af6db687c32037bb6c9665d83bf3de23b24870c.
+No material mathematical error or missing condition was found. The exact
+classicality equivalence is approved on 0<u<=1/10, 0<=s<=7/10. The optimized
+witness detection calculation is approved on the full stated 0<u<1/2 range.
+The separate all-u classical construction is approved for s<=1/2.
+
+1. SOURCE AND ORIGINAL-REQUEST ALIGNMENT — APPROVE
+
+Read the primary HTML at https://arxiv.org/html/2612.00261v1, specifically
+(4), Theorem 1/(7), its repetition in Appendix B, and Section IX. Theorem 1
+states, with 0 denoting '+' and 1 denoting '-',
+ R=1-p(0,1,0)-p(1,1,1),
+ D^2=R^2-4p(0,1,0)p(1,1,1),
+ M=max(p(0,0,0),p(1,0,1)), m=min of the same entries,
+ G=p(0,0,1)+p(1,0,0)+p(0,1,1),
+ W=2M[R+D-2p(1,1,0)-2m]+G^2.
+Every independent-source classical UC behavior has real W>=0. Section IX
+explicitly asks whether Bob's separable measurement can demonstrate
+nonclassicality in the binary no-input UC scenario.
+
+Read with authenticated gh GET only:
+ https://github.com/the-omega-institute/trureturing-requests/issues/1303
+ https://github.com/the-omega-institute/trureturing-requests/issues/1303#issuecomment-7362467335
+ https://github.com/the-omega-institute/trureturing-requests/issues/1303#issuecomment-7362484347
+The first comment supplies exactly the sources, Alice tables, Bob effects,
+Charlie measurements and weights used here. The second is the direct
+independent-rectangle exclusion for the original rational behavior. The
+request requires source independence, both Bob effects separable, and only
+binary b broadcast. The audited extension preserves all three. Its scope is
+the source-noise extension of that fixture; it makes no new claim about the
+request's other finite-model formalization tasks.
+
+The source theorem's statement and its specialization were checked against
+the primary text. In addition, Section 6 below independently derives the
+needed necessary inequality for this family, avoiding dependence on an
+unreviewed inference from the full general theorem.
+
+2. LITERAL SOURCE NOISE AND OBSERVED PROBABILITIES — APPROVE
+
+The physical preparation is
+ [sum_x w_x |xx><xx|_AB1] tensor
+ [v|Phi+><Phi+|_B2C+(1-v)I_4/4],
+ w=(u,u,1-2u), s=7v/10.
+Thus no shared noise flag correlates the two sources. The right state has
+eigenvalues (1+3v)/4 and (1-v)/4, the latter threefold.
+
+Bob has
+ E0=|0><0| tensor P_X+|1><1| tensor P_Z,
+ E1=|0><0| tensor (I-P_X)+|1><1| tensor (I-P_Z)
+    +|2><2| tensor I.
+These are complementary projections of ranks 2 and 4. Every displayed term
+is a positive product across B1|B2, so both effects are separable. Alice's
+three (a0,a1) tables are (0,0),(1,0),(0,1). Charlie keeps the original
+O0=(7/10)(X-Z), O1=-(7/10)(X+Z); O_b^2=49I/50 guarantees valid effects.
+
+For any H and Charlie effect C=(I+epsilon O)/2,
+ Tr[(H tensor C)rho_v]
+ =v Tr(H^T C)/2+(1-v)Tr(H)Tr(C)/4
+ =Tr[H^T(I+epsilon vO)/2]/2,
+because Tr(C)=1 and O is traceless. This proves the effective measurement
+scaling while the physical Charlie measurement remains fixed.
+Direct symbolic density-matrix traces give, with rows b and columns c,
+ q0=[[1+s,1-s],[1+s,1-s]]/4,
+ q1=[[1-s,1+s],[1+s,1-s]]/4,
+ q2=[[0,0],[1,1]]/2.
+Therefore, with rows a and columns c,
+ p0=[[k,l],[l,k]], p1=[[2k,2l],[d,d]],
+ k=u(1+s)/4, l=u(1-s)/4, d=(1-2u)/2.
+All eight entries and normalization were checked symbolically. At u=5/66,
+v=1 they recover (17,3,34,6,3,17,224,224)/528 in lexicographic (a,b,c)
+order, and W=-5/23232 exactly.
+
+3. WITNESS AND GUARDED REMOVAL OF THE ROOT — APPROVE
+
+The source definitions give R=1-2k-d, M=m=k, G=l+l+2l=4l and
+ D^2=1/4-(1+3s)u/2+(s+3)^2u^2/4.
+Its discriminant as a quadratic in u is 2(s^2-1)<0 throughout the physical
+s range, and its leading coefficient is positive. Hence D>0.
+
+Set B=(4-3s+s^2)/(1+s)>0, L=(s+3)/2 and
+ C=(1+3s)/2-B=(s^2+10s-7)/(2(1+s)). Exact identities are
+ W=2k[D-1/2+Bu],
+ (1/2-Bu)^2-D^2=u[C+(B^2-L^2)u].
+Thus W<0 is equivalent to BOTH
+ u<1/(2B) and C+(B^2-L^2)u>0.
+The sign guard is necessary and is present in the proof.
+
+At the upper guard endpoint the bracket is
+ (1+3s)/2-(B^2+L^2)/(2B)
+ <=(1+3s)/2-L=s-1<0.
+If C<=0, an affine function with these two nonpositive endpoint values
+cannot become positive inside. If C>0, its slope is negative and it has the
+unique root u_*=C/(L^2-B^2), strictly before 1/(2B). Consequently the exact
+witness detection region is
+ s>4sqrt(2)-5, 0<u<min(1/2,u_*(s)).
+At u=u_* the witness equals zero; beyond the guard it is strictly positive.
+At s=7/10, u_*=16660/167157, exactly as in the original comment.
+
+4. ALL-u CLASSICAL MODEL FOR s<=1/2 — APPROVE, INCLUDING s=1/2
+
+The four joint effects
+ G_(c0,c1)=[I+(-1)^c0 s(X-Z)-(-1)^c1 s(X+Z)]/4
+have eigenvalues (1+2s)/4 and (1-2s)/4 and the required Charlie marginals.
+Their Bell-state probabilities are exactly 1/4 each. Sample beta=(c0,c1)
+with this law independently of x. Bob's conditional response is
+ Tr[(H_(b|x) tensor G_beta)|Phi+><Phi+|]/(1/4).
+It is nonnegative and sums to one; Charlie outputs c_b, Alice a_b(x).
+Summing the unused Charlie bit gives the observed p above. This includes
+s=0 and the rank-deficient joint effects at s=1/2. No convexity assumption
+on the UC set is used.
+
+5. EXPLICIT PRODUCT LAW AND EVERY RECTANGLE — APPROVE
+
+For 1/2<=s<=7/10, 0<u<=1/10, define X=(R-D)/2, Y=(R+D)/2.
+Then X+Y=R and XY=2kd. With Q(z)=z(R-z)-2kd,
+ Q(2k)=2ku(1-s)>0, Q(d)=du(1-s)>0,
+ Q(k)=k(1-3k-3d)<0,
+where 1-3k-3d=-1/2+3u-3k<0. Therefore
+ k<X<min(2k,d), Y>max(2k,d), and X>k>=2l.
+Also Y>R-2k=1/2-su>=43/100, while k<=17/400, so Y/4>k.
+
+Here is a fully explicit single product law, expanding the proof's prose.
+Put t=sqrt(k/X), f=(t,1-t)^T, e=(1/2,1/2)^T.
+In pair order 00,01,10,11, sample
+ P_A(A0,A1)=((2k+X)t, (Y+d)/2, (2k+X)(1-t), (Y+d)/2),
+ P_C(C0,C1)=((2k+Y)/2, (X+d)t, (2k+Y)/2, (X+d)(1-t)),
+and use the literal joint law P_A tensor P_C on all 16 atoms.
+Each pair law is positive and normalized: 2k+d+X+Y=1 and 0<t<1.
+No endpoint law depends on the other endpoint's bit or on the rectangle
+jointly.
+
+The four (A1,C1) rectangle identities, all checked algebraically, are
+ (2k+X)(2k+Y)=2k,
+ (2k+X)(d+X)=X,
+ (d+Y)(2k+Y)=Y,
+ (d+Y)(d+X)=d.
+In particular r00*r11=r01*r10=2kd, with row masses 2k+X,Y+d and
+column masses 2k+Y,X+d. The complete unnormalized (A0,C0) capacity tables
+inside these rectangles are respectively
+ T00=2k f e^T, T01=X f f^T, T10=Y e e^T, T11=d e f^T.
+All four are product tables, have the asserted total mass and determinant
+zero, and are induced by the SAME two independent pair laws. This checks
+more than just the cross-rectangle masses.
+
+6. EXACT SUFFICIENCY, NECESSITY AND WITNESS EQUALITY — APPROVE
+
+Algebra gives W=4[(k+2l)^2-kX]. If W>=0, the 01 capacity is
+ U=[[k,sqrt(kX)-k],[sqrt(kX)-k,(sqrt(X)-sqrt(k))^2]].
+Its diagonal entries are <=k, and its off-diagonal entries are <=2l.
+Let Z=sum_entrywise min(U,p0). Then
+ Z=X-2 max(0,sqrt(kX)-k-l)>=X-2l>0.
+The completely specified choice
+ F01=(X-2l) min(U,p0)/Z
+has total X-2l and is entrywise between 0 and both U and p0.
+Set F10=p0-F01. Its entries are between 0 and k<Y/4, and its total is
+ 2(k+l)-(X-2l)=2k+4l-X=Y-d.
+
+Given a product atom in rectangle 01, Bob chooses b=0 with probability
+F01(A0,C0)/T01(A0,C0); in 10 use F10/T10; in 00 and 11 use zero.
+These are legitimate probabilities. The resulting b=0 table is exactly
+F01+F10=p0. The b=1 masses in (A1,C1) order 00,01,10,11 are
+ 2k, X-(X-2l), Y-(Y-d), d = 2k,2l,d,d,
+which is precisely p1. This is an actual independent-source simulation.
+
+At W=0, X=(k+2l)^2/k and t=k/(k+2l); the construction simplifies to
+ F01=[[k,l],[l,4l^2/k]], F10=[[0,0],[0,k-4l^2/k]].
+The scalar in F01 is exactly 1. All capacity bounds remain weakly valid.
+Thus equality is included, rather than inferred from a limit or closure.
+
+For an independent necessity check, consider ANY classical model and let
+X',Y' be its two cross-rectangle masses. Independence and the observed
+same-bit b=1 probabilities imply X'Y'>=2kd and X'+Y'<=R, hence X'>=X.
+In rectangle 01 let h0,h1 be the contributions to the two diagonal b=0
+entries, so 0<=h0,h1<=k. Its remaining mass V=X'-h0-h1 is at most
+l+l+2l=4l. Product capacities and Cauchy-Schwarz give
+ (sqrt(h0)+sqrt(h1))^2<=X', so V>=2sqrt(h0h1).
+Also (k-h0)(k-h1)>=0 gives h0h1>=k(X'-V)-k^2. Therefore
+ 4kX' <= (V+2k)^2 <= (4l+2k)^2,
+and kX<=(k+2l)^2. This is exactly W>=0 for this family. It handles
+arbitrary hidden alphabets and stochastic responses after independent
+endpoint presampling. Together with the model, it proves the claimed iff.
+
+7. OPTIMIZED AND FIXED-WEIGHT THRESHOLDS — SEPARATELY APPROVE
+
+Optimized small-weight threshold:
+ v_opt=(10/7)(4sqrt(2)-5)
+      =0.9383632135605431360096498526268461632553... .
+For v>v_opt there is an allowed positive u with W<0; for v<=v_opt every
+0<u<=1/10 is classical by the constructions above. This is an infimum over
+positive weights; the limiting optimum does not supply one fixed positive
+weight detecting every v>v_opt. Nonclassical source noise 1-v is strictly
+less than 0.06163678643945686399035014737315383674473... .
+At v=v_opt the whole small-weight interval is classical.
+
+Original fixed u=5/66 threshold:
+ F(s)=15s^4-28s^3+1682s^2-204s-649.
+The exact identity
+ 264(1+s)^2[C+(B^2-L^2)5/66]=F(s)
+was checked. The guard 1/2-Bu>0 holds throughout the physical range since
+B<=4 and 1/2-4(5/66)=13/66>0. For s<=1/2 the model applies. On
+[1/2,7/10], F'=4(15s^3-21s^2+841s-51)>0, and
+ F(1/2)=-5329/16, F(7/10)=10551/400.
+So the unique zero s_fixed gives exact classicality below and at it, and
+nonclassicality above it. Its rational isolation is
+ 687495/1000000 < s_fixed < 687496/1000000,
+with exact signs
+ F(687495/1000000)=-65289790688029997/320000000000000000000,
+ F(687496/1000000)=92016520913654883/48828125000000000000.
+Numerically,
+ s_fixed=0.68749509769112532002156835724537140010764832018648...,
+ v_fixed=(10/7)s_fixed=0.982135853844464742887954796064816285868069... .
+The corresponding strict noise tolerance is
+ 1-v_fixed=0.01786414615553525711204520393518371413193097... .
+At the fixed threshold, the equality construction in Section 6 applies.
+As another exact check at u=5/66,
+ Q((k+2l)^2/k)=-5F(s)/(69696(1+s)^2).
+
+8. CLOSED-EDGE FALSIFICATION ATTEMPTS — NO COUNTEREXAMPLE FOUND
+
+(a) u=1/10 at full visibility:
+ k=17/400, l=3/400, d=2/5,
+ R=103/200, D=sqrt(5169)/200, h=1/2-Bu=611/1700.
+ D^2-h^2=557/11560000>0,
+ W=(17sqrt(5169)-1222)/40000>0,
+where (17sqrt(5169))^2-1222^2=557>0. The classical model is valid at this
+closed u endpoint. Indeed 16660/167157<1/10 exactly because 166600<167157.
+For all s in [1/2,7/10], the sign bracket at u=1/10 has the sign of
+ P(s)=3s^4-12s^3+266s^2-60s-85.
+Here P(7/10)=-557/10000, and
+ P'=12s^3-36s^2+532s-60>0
+by 532s>=266 and 36s^2<=441/25. Hence P<0 throughout this interval.
+Below s=1/2, Section 4 supplies the model. Thus u=1/10 is classical for
+EVERY physical visibility, with no accidental endpoint detection.
+
+(b) Optimized critical s0=4sqrt(2)-5:
+ C=0, B=6sqrt(2)-7, L=2sqrt(2)-1,
+ B^2-L^2=112-80sqrt(2)<0.
+Consequently h^2-D^2=(112-80sqrt(2))u^2<0 for every u>0.
+On the small-weight interval h>0, so W>0 and Section 6 gives a model.
+This verifies critical equality without confusing a vanishing coefficient
+C with a vanishing witness at positive u.
+
+(c) Exact witness equality s=7/10, u=16660/167157:
+ (k,l,d,X,Y,t)=(14161/334314,833/111438,133837/334314,
+                25921/334314,73117/167157,17/23).
+In pair order 00,01,10,11 the fully rational laws are
+ P_A=(833/6946,253/604,147/3473,253/604),
+ P_C=(289/1107,391/1107,289/1107,46/369).
+The exact 16-atom product computation with the equality F tables reproduces
+all eight observed probabilities. Bob's responses were checked exactly in
+[0,1]. This exercises the saturated-capacity case explicitly.
+
+(d) A supplementary floating-point falsification grid tested 3,270
+classical points with 1/2<=s<=7/10 and 0.001<=u<=0.1, including the closed
+u=0.1 and critical visibility cases. It reconstructs all eight entries from
+all 16 atoms with maximum absolute error 3.3306690738754696e-16. Acceptance
+rests on the exact identities and inequalities above, rather than that grid.
+
+EVIDENCE, LIMITS AND WORKSPACE
+
+Reproducible algebra/density-matrix/equality checks: exact_checks.py.
+Run: python3 exact_checks.py; actual final exit status 0.
+Recorded output: exact-checks-output.txt.
+Source snapshots: original-request.json, source-comment-7362467335.json,
+source-comment-7362484347.json, and paper-excerpts.txt. Versioned primary
+URLs and original HTML SHA256 are in paper-excerpts.txt. GitHub issue/comment
+snapshots record the actual fetched content, since comments are mutable.
+
+No Lean, build, worktree, nested worker or remote mutation was used. No
+repository code was needed; the supplied fixed main SHA
+104ced6408e43bb25088d8a7e7a77d17202adc35 was not replaced with another base.
+The candidate proof was left unchanged. All audit work is in this directory,
+except the two explicitly requested runner-path worker artifacts.
+Discovery responses and reproducible HTML/conversion downloads were removed
+after retaining the relevant source evidence; audit deliverables are retained.
+User retains scope ownership; caller retains integration ownership.
+
+Reasoning-discipline note: The reference frame is the original binary
+observational UC product-source experiment. The known-good shape is a
+literal noisy right source, unchanged separable complementary Bob effects,
+and an explicit product law for the two endpoint response pairs. The candidate
+aligns with that shape. Primary-source premises were verified; the required
+specialized necessity and exact sufficiency were also independently checked.
+Aesthetic verdict: no material defect found. The depth boundary is the stated
+small-weight iff and full-range witness calculation; no broader classicality
+claim outside that scope is approved.

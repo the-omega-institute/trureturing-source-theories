@@ -1,0 +1,224 @@
+| Theorem | Verdict |
+|---|---|
+| [Full-weight classicality](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/full-weight-classicality.txt): classical iff \(W\ge0\) throughout the stated family | **APPROVE** |
+| [Observational sample threshold](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/observational-sample-threshold.txt): optimized sample cost \(\Theta(\delta^{-3})\) against the full classical UC null | **APPROVE** |
+
+The bounds genuinely match: the classical constructions meet the witness boundary exactly, and the statistical bounds match in exponent. They do not establish an optimal sampling constant or uniform power over every nonclassical weight.
+
+For the general witness, put
+\[
+t=p_{010},\quad r=p_{111},\quad h=p_{110},\quad
+M=\max(p_{000},p_{101}),\quad m=\min(p_{000},p_{101}),
+\]
+\[
+G=p_{001}+p_{100}+p_{011},\quad R=1-t-r,\quad
+D=\sqrt{R^2-4tr},\quad X=\frac{R-D}{2}.
+\]
+Normalization gives \(R=M+m+G+h\). Consequently the external paper’s witness is exactly
+\[
+W=2M(R+D-2h-2m)+G^2
+  =(2M+G)^2-4MX.
+\]
+This identity holds for arbitrary normalized distributions wherever the discriminant is nonnegative; it is not restricted to the physical family.
+
+Its validity over the **full classical UC null** can be reconstructed directly. Presample independent endpoint tables \((A_0,A_1)\) and \((C_0,C_1)\), allowing Bob an arbitrary stochastic response. Write
+\[
+\xi=\Pr(A_1=0,C_1=1),\qquad
+\zeta=\Pr(A_1=1,C_1=0).
+\]
+The same-bit rectangle masses dominate \(t,r\). Independence therefore gives
+\[
+\xi\zeta\ge tr,\qquad \xi+\zeta\le R,
+\]
+and hence \(\xi(R-\xi)\ge tr\). This proves that \(D\) is real and \(X\le\xi\).
+
+Let \(e_0,e_1\) be the cross rectangle’s contributions to \(p_{000},p_{101}\). Product capacities and Cauchy–Schwarz give
+\[
+\sqrt{e_0}+\sqrt{e_1}\le\sqrt{\xi}.
+\]
+Thus \(V=\xi-e_0-e_1\ge2\sqrt{e_0e_1}\), while \(G\ge V\) and \(M\ge e_0,e_1\). Therefore
+\[
+W\ge(2M+V)^2-4M\xi
+ \ge4(M-e_0)(M-e_1)\ge0.
+\]
+Adding independent local random seeds justifies the presampling for arbitrary stochastic endpoints and arbitrary latent alphabets.
+
+There is a repairable defect in the **source paper’s proof**, rather than either audited theorem: Appendix B, Eqs. (55)–(57), sums overlapping partial sums as though their total were at most one. For example, \(s_{33}\) occurs twice. Replacing those sums by their unions repairs that argument; the rectangle proof above independently establishes the required result.
+
+The full-weight capacity construction checks out. For
+\[
+k=\frac{u(1+s)}4,\quad l=\frac{u(1-s)}4,\quad d=\frac{1-2u}2,
+\]
+let \(Y=(R+D)/2\). Then
+\[
+X+Y=R,\qquad XY=2kd,\qquad
+(2k+X)(d+X)=X.
+\]
+The independent marginals
+\[
+\Pr(A_1=0)=2k+X,\qquad \Pr(C_1=1)=d+X
+\]
+therefore produce rectangle masses \((2k,X,Y,d)\).
+
+On \(1/2\le s\le7/10,\ u\le1/5\), the extended estimates are valid:
+\[
+1-3k-3d\le-\frac18,\qquad
+Y-4k>\frac12-u(1+2s)\ge\frac1{50}.
+\]
+Together with \(Q(2k)>0,Q(d)>0\), these imply \(k<X<2k\), \(X>2l\), and \(Y/4>k\).
+
+Inside the \(01\) rectangle the proposed product table has entries
+\[
+k,\quad \sqrt{kX}-k,\quad \sqrt{kX}-k,\quad
+(\sqrt X-\sqrt k)^2.
+\]
+When \(W\ge0\), its off-diagonal entries are at most \(2l\), and its diagonals are at most \(k\). Its intersection with \(p_0\) consequently has mass at least \(X-2l\). Scaling that intersection gives \(F_{01}\) of exactly that mass. Then
+\[
+F_{10}=p_0-F_{01}
+\]
+is nonnegative, has each entry at most \(k<Y/4\), and has total \(Y-d\). The cross leftovers are precisely \(2l,d\), giving the required \(b=1\) table. The conditional endpoint choices depend only on each endpoint’s own table entry, so this is one product-source model.
+
+The complementary coupling argument is also sufficient. Its allowed graph is \(K_{4,4}\) minus a perfect matching. Weighted Hall conditions reduce exactly to
+\[
+q_0(b,a)+q_1(b,1-a)\le1:
+\]
+every row subset containing at least two vertices has all columns as neighbors. The forbidden matching ensures that the coupled potentials define one consistent Alice table.
+
+For the physical family, the largest \(b=0\) constraint holds because
+\[
+u(1+s)+s^2u^2\le\frac{389}{400}<1.
+\]
+The two \(b=1\) residuals, after multiplication by \(1-s^2u^2\), are
+\[
+u(2s-1-3su),\qquad u(-1-2s+3su).
+\]
+Thus the model works for
+\[
+u\ge\frac{2s-1}{3s},\qquad
+\max_{s\in[1/2,7/10]}\frac{2s-1}{3s}
+=\frac4{21}<\frac15.
+\]
+There is no uncovered weight interval. For \(s\le1/2\), the joint POVM in [proof.txt](/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-uc-separable-source-noise-20261203/proof.txt:30) is positive; the coupling inequalities also hold directly there.
+
+The endpoint algebra independently checks:
+\[
+W=2k\left(D-\frac12+B_su\right),\qquad
+B_s=\frac{4-3s+s^2}{1+s},
+\]
+\[
+D^2=\frac14-\frac{1+3s}{2}u+\frac{(s+3)^2}{4}u^2.
+\]
+With \(L_s=(s+3)/2\), \(C_s=(1+3s)/2-B_s\), and \(J_s=L_s^2-B_s^2\),
+\[
+C_s=\frac{s^2+10s-7}{2(1+s)},\qquad
+\left(\frac12-B_su\right)^2-D^2=u(C_s-J_su).
+\]
+The sign condition required before squaring is accounted for correctly. Hence the nonclassical region is exactly
+\[
+s>s_*=4\sqrt2-5,\qquad
+0<u<\min\!\left(\frac12,\frac{C_s}{J_s}\right).
+\]
+Equality is classically attained by the constructions.
+
+At \(s=7/10\), \(u_*=16660/167157\). At \(u=5/66\), the boundary polynomial is exactly
+\[
+15s^4-28s^3+1682s^2-204s-649.
+\]
+Its derivative is positive on \([1/2,7/10]\), its endpoint values are
+\(-5329/16\) and \(10551/400\), and the stated rational root bracket is correct. Numerically,
+\[
+s_{\rm fixed}\approx0.687495097691125,\qquad
+v_{\rm fixed}\approx0.982135853844464.
+\]
+The optimized visibility is approximately \(0.938363213560543\). This optimized threshold is an **infimum for nonclassicality**, approached with \(u\downarrow0\); equality remains classical.
+
+For the statistical theorem, the three categories are exactly
+\[
+\{110,111\},\quad \{000,101,010\},\quad \{001,100,011\},
+\]
+with masses
+\[
+1-2u,\quad u(1+s),\quad u(1-s).
+\]
+Their within-category probabilities are parameter independent. Thus the sufficiency claim and Fisher information
+\[
+I_{uu}=\frac{2}{u(1-2u)},\qquad
+I_{ss}=\frac{2u}{1-s^2},\qquad I_{us}=0
+\]
+are correct within this family.
+
+The boundary expansion has the explicit constants
+\[
+C'_* =2+\sqrt2,\qquad
+J_*=16(5\sqrt2-7),\qquad
+K=\frac{24+17\sqrt2}{16}\approx3.002601910.
+\]
+Therefore every nonclassical weight satisfies \(u\le2K\delta\) for sufficiently small \(\delta\).
+
+For the lower bound, \(P_{u,s_*}\) is a valid classical null with the same \(u\), and
+\[
+D(P_{u,s}\Vert P_{u,s_*})
+=2u\,D_{\rm Bern}\!\left(\frac{1+s}{2}\middle\Vert
+                              \frac{1+s_*}{2}\right)
+\le\frac{2u\delta^2}{1-s_*^2}.
+\]
+Writing \(g=1-\varepsilon_I-\varepsilon_{II}>0\), Pinsker therefore yields
+\[
+n\ge\frac{g^2(1-s_*^2)}{u\delta^2}
+ \ge\frac{g^2(1-s_*^2)}{2K}\,\delta^{-3}.
+\]
+This applies to every nonclassical choice of \(u\) and every observational test.
+
+For the upper bound, fixed \(0<\eta<K\) and \(u=\eta\delta\) give
+\[
+W(P)=
+-\frac{1+s_*}{2}\eta^2(C'_*-J_*\eta)\delta^3
++O(\delta^4),
+\]
+with a strictly positive leading coefficient in magnitude.
+
+The claimed unequal sensitivities are correct **in normalized coordinates**, eliminating \(p_{110}\):
+\[
+X_t=\frac{X+r}{D}=O(1),\qquad
+X_r=\frac{X+t}{D}=O(u).
+\]
+Since
+\[
+W_M=8M+4G-4X,\quad W_G=4M+2G,\quad
+W_t=-4MX_t,\quad W_r=-4MX_r,
+\]
+the six rare-coordinate sensitivities are \(O(u)\), and the remaining common-coordinate sensitivity is \(O(u^2)\). The tie in \(M\) causes no problem because maximum is Lipschitz.
+
+The confidence construction provides explicit global uniformity. Choose
+\[
+\kappa^2\ge\frac8{\min(\varepsilon_I,\varepsilon_{II})}.
+\]
+For every eight-cell distribution \(p\), including distributions with zero cells,
+\[
+\Pr_p(p\notin\mathcal C_n)\le\frac8{\kappa^2}.
+\]
+If \(p,q\in\mathcal C_n\), their shared empirical center gives the sharper deterministic bound
+\[
+|q_i-p_i|
+\le2\kappa\sqrt{\frac{p_i}{n}}+\frac{\kappa^2}{n}.
+\]
+Rejecting only when every candidate has real discriminant and negative witness consequently satisfies
+\[
+\sup_{Q\in\mathcal U_{\rm classical}}
+Q^{\otimes n}(\mathrm{reject})
+\le\frac8{\kappa^2}\le\varepsilon_I.
+\]
+No restriction on latent alphabets, stochastic responses, or membership in the physical family enters this bound.
+
+At \(n=A\delta^{-3}\), rare-coordinate errors are \(O(A^{-1/2}\delta^2)\), and common-coordinate errors are \(O(A^{-1/2}\delta^{3/2})\). The sensitivities above give
+\[
+\sup_{q\in\mathcal C_n}|W(q)-W(P)|
+\le C A^{-1/2}\delta^3+O_A(\delta^{7/2}).
+\]
+A sufficiently large fixed \(A\) makes this smaller than the witness gap. All candidates also retain positive discriminant. This proves the stated type-II bound and the matching upper sample order.
+
+The uniformity distinction matters: **type-I control covers the entire iid classical UC null; power is proved along the chosen design \(u=\eta\delta\)**. Uniform \(\delta^{-3}\) power over all nonclassical weights would be false—for instance, \(u=o(\delta)\) already forces a larger lower bound.
+
+Separately, regarding prior-literature familiarity: the witness and rectangle argument come from Sihag–Patra–Pan; the noiseless separable example and its rational endpoint already appear in the supplied #1303 comments. Weighted Hall coupling, binary instrumental inequalities, joint-measurement simulation, Fisher information, KL–Pinsker bounds, and confidence inversion are familiar methods. This audit does **not** establish literature novelty of the full noisy-family classification or cubic sampling exponent.
+
+All checks were read-only, including independent symbolic algebra. No main-checkout access, builds, publication, or new artifacts were needed.

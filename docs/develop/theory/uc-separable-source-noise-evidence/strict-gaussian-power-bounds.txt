@@ -1,0 +1,21 @@
+Strict power bounds for the actual two-branch Gaussian limit
+
+Use the two-dimensional Gaussian experiment of critical-window-gaussian-testing.txt, with unit variances, correlation r∈(0,1), alternative mean (0,0), and null of either mean at least d>0. For every level α∈(0,1), its optimal power is strictly larger than both constant randomization α and the lower rectangular test's power. It is strictly smaller than the one-branch Neyman–Pearson power, as proved in the previous note. The proof gives an explicit feasible improvement direction for the rectangle without selecting a least-favorable null prior.
+
+1. A valid nonrectangular improvement
+
+Let c=d+Φ^(-1)(α). Start with R={Y_0<c,Y_1<c}. Choose a bounded open rectangle B symmetric under interchange of coordinates, centered at (c+eta,c+eta) for a fixed eta>0 and sufficiently small in width. It is disjoint from R. The linear forms ell_0=y_1−r y_0 and ell_1=y_0−r y_1 both satisfy on B
+    ell_i>c(1−r)+3delta
+for a sufficiently small delta>0. For each branch i, choose a small bounded open comparison rectangle S_i on the other side of the corner, with y_i<c and y_(1−i)>c. It can be chosen near (c,c) so that ell_i<c(1−r)+delta on S_i. Under the null branch mean_i≥d the size slack of the original rectangle satisfies
+    α−Pr(R)≥Pr(S_i)>0,
+because R and S_i are disjoint subsets of {Y_i<c}, whose probability is at most α.
+
+We claim that Pr(B)/(α−Pr(R)) is bounded uniformly on both null half-planes. On branch 0, if the mean m of Y_0 is at least d+1, the marginal bound already gives a fixed positive denominator. For m in [d,d+1], the other mean v tending to +infinity gives a denominator tending uniformly to α by the marginal of Y_1. For v tending to −infinity, compare Pr(B) with Pr(S_0). The Gaussian density factors into a common mean-dependent quadratic constant, a centered Gaussian density, and the tilt
+    exp([m(y_0−r y_1)+v(y_1−r y_0)]/(1−r²)).
+On the two bounded rectangles the m part is uniformly bounded above and below. The v part makes the ratio at most a fixed scalar times exp(2 delta v/(1−r²)), which tends to zero. On the remaining compact mean range the positive size slack has a positive minimum by continuity. This provides the required bound on branch 0, and the same reasoning with exchanged coordinates covers branch 1. Therefore 1_R+epsilon 1_B is a feasible randomized test at the same level for some fixed 0<epsilon≤1, while it strictly increases power at the actual centered alternative. This construction compares to the rectangle with exact global Gaussian size control.
+
+2. The optimal power also strictly exceeds randomization
+
+The centered Gaussian density is outside the closed convex hull, in L1, of all the null shifted Gaussian densities. Otherwise a sequence of finitely supported mixing laws mu_n on the closed null set would satisfy G_0*mu_n→G_0 in L1. In characteristic functions the nonvanishing Gaussian factor cancels, giving pointwise convergence of the characteristic functions of mu_n to one. The continuity theorem then implies mu_n converges weakly to delta_0. Each mu_n is supported on the closed set {mean_0≥d or mean_1≥d}, which excludes zero, contradicting weak convergence.
+
+The standard separating-hyperplane theorem for a point outside a closed convex subset of L1 now provides a bounded real test score whose centered expectation is strictly larger than its supremum over the null. Normalize the score by an affine change into [0,1]. Its worst-null size lies in (0,1), since all Gaussian densities have full support and the score achieves a strict gap. At any prescribed α, mix it with the constant-zero test if its size is larger, or the constant-one test if its size is smaller, choosing the mixture to attain size α. The nonconstant score keeps positive weight, so the power remains strictly larger than α. This is a nuisance-uniform separation argument for the exact limit experiment, and it does not model the finite classical UC null as a convex set.
