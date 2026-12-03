@@ -1,0 +1,19 @@
+**Proposition 15.4 (Exact diagonal boundary and balanced entropy condition).** For $M=\operatorname{diag}(r,t)$, $r,t>0$, $r+t=1$, all fixed-tilt maximizing products have equal marginals $(p,1-p)$ and
+
+$$
+F(z)=\begin{cases}
+\max(r,t)^z,&0<z\le1/2,\\
+\bigl(r^{z/(2z-1)}+t^{z/(2z-1)}\bigr)^{2z-1},&1/2<z<1.
+\end{cases}
+$$
+
+If $r\ne t$, the optimizer is the point mass on the larger diagonal for $z\le1/2$, and is unique with $p=r^{z/(2z-1)}/[r^{z/(2z-1)}+t^{z/(2z-1)}]$ for $z>1/2$. Its saddle tilt satisfies $z_*>1/2$ and its saddle product is unique. If $r=t=1/2$, the fixed-tilt optimizers are the two diagonal point masses for $z<1/2$, every equal-marginal product for $z=1/2$, and the uniform product for $z>1/2$. Nevertheless there are exactly two saddle products: their common marginal satisfies
+
+$$
+H(p)=-p\log p-(1-p)\log(1-p)=\tfrac12\log2.
+$$
+
+Here $z_*=1/2$ and $E=(\log2)/2$.
+
+Proof. Cauchy–Schwarz in the positive diagonal matrix with entries $r^z,t^z$ bounds the bilinear affinity by the geometric mean of the two equal-marginal objectives. Equality forces proportional marginal-power vectors and hence equal normalized marginals. It remains to maximize $r^zp^{2(1-z)}+t^z(1-p)^{2(1-z)}$. This is strictly convex when $z<1/2$, affine at $1/2$, and strictly concave when $z>1/2$, giving the displayed complete list and formula. In the unequal case the sole active product at $1/2$ has partial derivative $\max(r,t)^{1/2}\log\max(r,t)<0$; the compact envelope argument makes $F$ differentiable there, so its unique minimizer is to the right. In the balanced case $F(z)=2^{-z}$ on the left and $2^{z-1}$ on the right. At $z=1/2$, an equal-marginal product has partial derivative $2^{-1/2}[2H(p)-\log2]$. Its convex tilt profile is minimized there exactly when this derivative vanishes. Binary entropy increases strictly from zero to $\log2$ on $[0,1/2]$ and is reflection symmetric, giving exactly two solutions. The continuum of fixed-tilt maximizers thus does not imply a continuum of saddles, and the limiting envelope has a corner.
+

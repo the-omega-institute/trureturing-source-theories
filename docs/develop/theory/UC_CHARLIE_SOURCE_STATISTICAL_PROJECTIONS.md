@@ -616,3 +616,128 @@ The supplied source proofs are `source-label-instrumental-transfer.txt`, `charli
 The four sufficient cases in §12 extend the resolved scope of §8. The general positive asymmetric case outside these criteria remains outstanding: it is still unknown here whether two equal global peaks with strictly opposed nonzero tilt slopes can occur at the envelope minimizer, or whether such a configuration is impossible. Theorem 13.2 characterizes that possible obstruction without claiming to realize or exclude it. The symmetric two-peak examples in §§5–6 and Theorem 12.1 do not resolve it. The exact max-inf testing exponent remains valid independently of this open question.
 
 ## 追加锚（本行以下为增补区）
+
+## 15. Universal binary saddle, zero cells and exact block stability
+
+This continuation closes the opposed-tilt-derivative case left outstanding in §14, on the canonical [Theory #263](https://github.com/the-omega-institute/trureturing-source-theories/pull/263) revision `af47ef65282f6eca318234d0c881904227908ed4`. The original network antecedent is Sihag–Patra–Pan, [arXiv:2612.00261v1](https://arxiv.org/html/2612.00261v1), Eq. (4) and §IX, through [Theory #261](https://github.com/the-omega-institute/trureturing-source-theories/pull/261) and current [Requests #1303](https://github.com/the-omega-institute/trureturing-requests/issues/1303). The results here concern the downstream binary determinant-null problem of §§2 and 5. They do not apply that reduction to the separate unflagged source construction in the request.
+
+For a normalized binary table $M$ with $\det M>0$, put $\mathcal K=\{uv^{\mathsf T}:u,v\in\Delta_2\}$, $\mathcal D=\{N\ge0:\sum N_{ij}=1,\det N\le0\}$, $\beta=1-z$ and
+
+$$
+\mathscr A_z(N)=\sum_{ij}M_{ij}^zN_{ij}^{1-z},\qquad
+F(z)=\max_{R\in\mathcal K}\mathscr A_z(R),\qquad 0<z<1.
+$$
+
+Zero to a strictly positive power is zero. All logarithms are natural. For positive $M$, use its spin parameters $J>0,h,k$ from Theorem 4.1, so $M_{\sigma\tau}=e^{J\sigma\tau+h\sigma+k\tau}/Z$, with the first row and column labeled $+1$.
+
+**Theorem 15.1 (Complete positive fixed-tilt bifurcation).** Let $M$ be strictly positive and $0<z<1$. If its diagonal cells differ, its maximizing product is unique, without any restriction on the off-diagonal cells. If its diagonal cells agree, transpose the table if necessary so $h-k\ge0$, and define
+
+$$
+\psi(t)=\frac{\beta}{z}\log\frac{e^{zJ}e^t+e^{-zJ}}{e^{-zJ}e^t+e^{zJ}},\qquad
+d_0+\psi(d_0)=h-k.
+$$
+
+There is exactly one maximizing product if $\psi'(d_0)\le1$, including equality, and exactly two if $\psi'(d_0)>1$. In the latter case the products are exchanged by $(p,q)\mapsto(1-q,1-p)$, where $p,q$ are their first-row and first-column probabilities. This covers arbitrary unequal off-diagonal cells.
+
+Proof. Every maximizing marginal is interior: fixing the other marginal leaves a strictly positive coefficient on each coordinate power $u_i^\beta$, and an inward perturbation at zero gains order $\epsilon^\beta$ against order $\epsilon$ loss. Strict concavity in either marginal gives its unique best response. In log odds $x=\log[p/(1-p)]$, $y=\log[q/(1-q)]$, set $X=\beta x+2zh$, $Y=\beta y+2zk$. The stationary equations are
+
+$$
+X=2h+\psi(Y),\qquad Y=2k+\psi(X),\qquad
+\psi'(t)=\frac{\beta}{z}\frac{\sinh(2zJ)}{\cosh t+\cosh(2zJ)}.
+$$
+
+The function $\psi$ is odd, bounded and increasing. For $L=\log\psi'$,
+
+$$
+L''(t)=-\frac{1+\cosh(2zJ)\cosh t}{[\cosh t+\cosh(2zJ)]^2}<0.
+$$
+
+Transpose if necessary to have $D=h-k\ge0$. With $s=(X+Y)/2$, $d=(X-Y)/2$, the first stationary equation after subtraction becomes
+
+$$
+d+\tfrac12[\psi(s+d)-\psi(s-d)]=D.
+$$
+
+For every real $s$ its left side is strictly increasing in $d$, ranges from minus to plus infinity and is zero at $d=0$. Thus it defines a unique $d(s)\ge0$, even in $s$. The remaining equation is $W(s)=H$, where $H=h+k$ and
+
+$$
+W(s)=s-\tfrac12[\psi(s+d(s))+\psi(s-d(s))].
+$$
+
+For $s\ge0$ put $a=\psi'(s+d(s))$, $b=\psi'(s-d(s))$. Evenness and decrease of $\psi'$ with absolute argument give $a\le b$ and
+
+$$
+d'(s)=\frac{b-a}{2+a+b}\ge0,\qquad W'(s)=\frac{2(1-ab)}{2+a+b}.
+$$
+
+The product $ab$ strictly decreases for $s>0$. Indeed, at fixed $s,d\ge0$, the partial derivatives of $L(s+d)+L(s-d)$ are $L'(s+d)+L'(s-d)<0$ for $s>0$ and $L'(s+d)-L'(s-d)\le0$; these signs follow from oddness and strict decrease of $L'$. Combine them with $d'\ge0$. Boundedness of $\psi$ bounds $d(s)$, so $ab\to0$ and $W(s)\to\infty$. Also $W$ is odd with $W(0)=0$. Hence on the positive half-line $W$ either increases strictly throughout or decreases to one minimum and then increases strictly.
+
+Joint spin reversal, followed by transposition if needed, permits $H\ge0$ while retaining $D\ge0$. If $H>0$, then $M_{++}>M_{--}$. The reflection $(p,q)\mapsto(1-q,1-p)$ preserves each off-diagonal product mass and exchanges the diagonal masses. It strictly improves affinity when $p+q<1$. Every maximizer therefore has $x+y\ge0$ and $s=\beta(x+y)/2+zH>0$. The shape just proved gives exactly one positive root of $W(s)=H$. A maximizer exists and is stationary, so it is unique. Reversing the relabelings covers both unequal-diagonal orders.
+
+If $H=0$, the reflection preserves affinity for every tilt and sends $s$ to $-s$. At $s=0$, $d=d_0$ and $ab=\psi'(d_0)^2$. If this is at most one, strict decrease of $ab$ gives only the root $s=0$. Otherwise there are exactly three roots $0,\pm s_*$. The central root cannot maximize: in the original log odds write the best responses as $x=f(y)$, $y=g(x)$. The derivative of the affinity profiled over $y$ has the sign of $f(g(x))-x$. At the central root the derivative of this difference is $\psi'(d_0)^2-1>0$, making it a strict local minimum of the profile. Existence and reflection then force both remaining roots to be global maxima. This proves the full classification, including the threshold.
+
+**Theorem 15.2 (Universal positive saddle and closure of the gap).** For every strictly positive normalized $M$ with $\det M>0$, $F$ is differentiable and strictly convex on $(0,1)$, with endpoint limits one and a unique interior minimizer $z_*$. Every maximizing product $R_*$ at $z_*$ satisfies
+
+$$
+\mathscr A_{z_*}(N)\le\mathscr A_{z_*}(R_*)\le\mathscr A_z(R_*)
+\quad(N\in\mathcal D,\ 0<z<1).
+$$
+
+Consequently $V=W$ in Theorem 13.2 and the fixed unknown iid exponent is $E=-\log F(z_*)>0$. The least-favorable products are precisely the fixed-$z_*$ maximizers in Theorem 15.1. In particular the least-favorable product is unique for unequal diagonal cells. For a positive eight-cell $P$ outside the Charlie-source class $\mathcal C$, these conclusions apply to its offending aggregate, and each such product has the unique proportional-fiber lift of Lemma 2.1; this gives all least-favorable laws in $\mathcal C$.
+
+Proof. At each tilt the active products are either a singleton or a reflected pair. In the pair case $M$ has equal diagonals and reflection is an invariance for every tilt, so the two active partial tilt derivatives agree. On a closed interior tilt interval these derivatives extend continuously to boundary products because $t^{1-z}\log t\to0$ uniformly as $t\downarrow0$. The compact maximum-envelope argument of Theorem 13.2 therefore gives differentiability and the common active slope. For strict convexity choose an active positive product at an interior interpolation of two tilts. It differs from $M$, so its exponential-sum affinity has strictly positive second derivative. Comparing its endpoint values with $F$ proves the strict convexity inequality. Strict Hölder gives $F(z)<1$; any fixed positive product has affinity tending to one at both endpoints. Thus $z_*$ exists uniquely in the interior, and every active product there has partial derivative $F'(z_*)=0$. Its convex tilt profile is minimized there.
+
+For $\det N<0$, move on the segment from $N$ toward $M$ to the first determinant-zero point $R=(1-t)N+tM$, $0<t<1$. Concavity and Hölder give $\mathscr A_z(R)\ge(1-t)\mathscr A_z(N)+t>\mathscr A_z(N)$, since $N\ne M$. Every normalized determinant-zero table is a product, so this proves the left saddle inequality for all $\mathcal D$. The attained type argument of Theorem 5.1 gives the exponent and the saddle gives its envelope formula. Any least-favorable product $R$ must satisfy $\inf_z\mathscr A_z(R)=F(z_*)$, hence must maximize at $z_*$; conversely all active products are saddles. Strict segment improvement excludes determinant-negative least-favorable tables. Aggregation and the attained lifts in Lemma 2.1 transfer the result to positive $P$. Equality at $z_*$ forces its positive-fiber conditionals by strict Hölder. The previously hypothetical opposed nonzero slopes cannot occur.
+
+**Theorem 15.3 (Saddle with zero cells).** Let $M$ instead be any normalized nonnegative binary table with $\det M>0$, so its diagonal masses $r,t$ are positive. The envelope $F$ remains strictly convex with endpoint limits one and a unique interior minimizing tilt $z_*$. At least one product $R_*$ gives the saddle of Theorem 15.2 against all $\mathcal D$, and the fixed unknown iid exponent is again $-\log F(z_*)>0$. Differentiability of the limiting envelope and uniqueness of the saddle product are not assumed.
+
+Proof. Choose strictly positive normalized determinant-positive $M_\epsilon\to M$. On any closed interior tilt interval the affinities converge uniformly over products by joint continuity on a compact domain, hence so do their envelopes. The positive-table saddle tilts stay uniformly away from both endpoints. Near zero use the first diagonal point mass to get $F_\epsilon(z)\ge r_\epsilon^z$. Near one use the uniform product to get
+
+$$
+F_\epsilon(z)\ge4^{-(1-z)}\sum_{ij}(M_\epsilon)_{ij}^z\ge4^{-(1-z)}.
+$$
+
+Both bounds approach one uniformly at the respective endpoints, whereas at any fixed interior tilt strict Hölder and compactness give $F(z)<1$ because $M$ is not a product. A subsequence of saddle pairs converges to $(z_*,R_*)$ with interior tilt. For every fixed interior $z$ and every product $R$, pass the saddle inequalities to the limit. The segment argument then extends the left inequality to $\mathcal D$.
+
+For strict convexity select a product maximizing at an interior interpolation. If it has full support, its positive-overlap ratios $M_{ij}/R_{ij}$ cannot all be one: equality on the support of $M$ would exhaust the unit mass of $R$ and force $R=M$. Thus its exponential-sum profile is strictly convex. If it is on the boundary, at least one coordinate is deterministic. Optimizing the other coordinate by Hölder gives the normalized restriction of $M$ to that row or column, and the profile is $m^z$. Its mass $m$ lies strictly between zero and one since $r,t>0$, so this too is strictly convex. The active-product interpolation argument proves strict convexity of $F$; the same two endpoint bounds give its limits one and uniqueness of $z_*$. The finite-alphabet type proof in Theorem 5.1 still applies with zeros: types outside a law's support have infinite divergence, and entropy minimization is taken on the common support. It yields the same Chernoff variational formula, now evaluated by the saddle. No continuity at a joint zero-cell/endpoint-tilt parameter was used.
+
+**Proposition 15.4 (Exact diagonal boundary and balanced entropy condition).** For $M=\operatorname{diag}(r,t)$, $r,t>0$, $r+t=1$, all fixed-tilt maximizing products have equal marginals $(p,1-p)$ and
+
+$$
+F(z)=\begin{cases}
+\max(r,t)^z,&0<z\le1/2,\\
+\bigl(r^{z/(2z-1)}+t^{z/(2z-1)}\bigr)^{2z-1},&1/2<z<1.
+\end{cases}
+$$
+
+If $r\ne t$, the optimizer is the point mass on the larger diagonal for $z\le1/2$, and is unique with $p=r^{z/(2z-1)}/[r^{z/(2z-1)}+t^{z/(2z-1)}]$ for $z>1/2$. Its saddle tilt satisfies $z_*>1/2$ and its saddle product is unique. If $r=t=1/2$, the fixed-tilt optimizers are the two diagonal point masses for $z<1/2$, every equal-marginal product for $z=1/2$, and the uniform product for $z>1/2$. Nevertheless there are exactly two saddle products: their common marginal satisfies
+
+$$
+H(p)=-p\log p-(1-p)\log(1-p)=\tfrac12\log2.
+$$
+
+Here $z_*=1/2$ and $E=(\log2)/2$.
+
+Proof. Cauchy–Schwarz in the positive diagonal matrix with entries $r^z,t^z$ bounds the bilinear affinity by the geometric mean of the two equal-marginal objectives. Equality forces proportional marginal-power vectors and hence equal normalized marginals. It remains to maximize $r^zp^{2(1-z)}+t^z(1-p)^{2(1-z)}$. This is strictly convex when $z<1/2$, affine at $1/2$, and strictly concave when $z>1/2$, giving the displayed complete list and formula. In the unequal case the sole active product at $1/2$ has partial derivative $\max(r,t)^{1/2}\log\max(r,t)<0$; the compact envelope argument makes $F$ differentiable there, so its unique minimizer is to the right. In the balanced case $F(z)=2^{-z}$ on the left and $2^{z-1}$ on the right. At $z=1/2$, an equal-marginal product has partial derivative $2^{-1/2}[2H(p)-\log2]$. Its convex tilt profile is minimized there exactly when this derivative vanishes. Binary entropy increases strictly from zero to $\log2$ on $[0,1/2]$ and is reflection symmetric, giving exactly two solutions. The continuum of fixed-tilt maximizers thus does not imply a continuum of saddles, and the limiting envelope has a corner.
+
+**Theorem 15.5 (Exact block tensorization and optimizer count).** Fix an integer $n\ge1$. On pairs of binary sequences let $\mathcal P_n=\{U\times V:U,V\text{ arbitrary laws on }\{0,1\}^n\}$; dependence across times within either coordinate is allowed. Let $\mathcal D_n$ be the laws whose conditional next-pair table has determinant at most zero at every time given every full two-coordinate past of positive probability. For every nonnegative normalized $M$ with $\det M>0$ and every $0<z<1$,
+
+$$
+\max_{N\in\mathcal P_n}\sum_w(M^{\otimes n}_w)^zN_w^{1-z}
+=\max_{N\in\mathcal D_n}\sum_w(M^{\otimes n}_w)^zN_w^{1-z}
+=F(z)^n.
+$$
+
+Any one-step saddle product from Theorem 15.3 tensors to a saddle against either block null. For iid repetitions of one fixed unknown block law, with $n$ fixed and the number of repetitions tending to infinity, the minimax Chernoff exponent per repetition is $nE$ for either null.
+
+If $M$ is strictly positive, let $m_z\in\{1,2\}$ be the number of one-step maximizing products in Theorem 15.1. Every fixed-$z$ maximizer in $\mathcal P_n$ is a tensor over time of one-step maximizers, and there are exactly $m_z^n$. At $z_*$ these are precisely all saddle products in $\mathcal P_n$, so their count is one or $2^n$. This count is asserted for the unrestricted product block null and strictly positive $M$.
+
+Proof. For $\mathcal P_n$, condition each sequence law on its own first symbol. The conditional remaining sequences still have a product law, so induction bounds their affinity by $F(z)^{n-1}$. The outer sum is the affinity of the first-symbol product marginals and is at most $F(z)$. The same induction for $\mathcal D_n$ uses its conditional determinant constraint and the one-step bound over $\mathcal D$; zero-probability histories contribute zero. Tensors of one-step optimizers attain equality in both classes. A one-step saddle $R_*$ therefore gives $F(z_*)^n$ on the left and the profile $\mathscr A_z(R_*)^n$ on the right, proving the block saddle. Both block families are compact: the conditional determinant conditions can be written as homogeneous polynomial inequalities in history-and-next-symbol masses. The finite-alphabet type proof applies to a fixed block alphabet and gives exponent $-\log F(z_*)^n=nE$ for a single fixed unknown iid block law.
+
+For the positive-table count, factor a product-block affinity at the last time. It is at most $F(z)$ times the affinity of the product history marginals, itself at most $F(z)^{n-1}$. Equality forces the history product to maximize and, at every separately reachable pair of histories, forces the pair of last conditional marginals to be a one-step maximizing pair. Induction makes all history masses positive, since all one-step maximizers are interior. Those conditional marginal pairs range over a Cartesian product of the two sets of histories. Each marginal has a unique partner by strict concavity of the one-step best response. Fixing either history therefore forces the other conditional marginal to be constant across all its histories, and then forces the first to be constant too. This proves temporal factorization by induction. The $m_z$ distinct one-step choices yield exactly $m_z^n$ distinct tensors. At $z_*$ each factor has zero tilt derivative by Theorem 15.2, so each tensor profile does too and is a block saddle. Conversely a saddle must use the unique envelope-minimizing tilt and maximize there, completing the count.
+
+The sampling distinction is exact. With only one observed block of growing length $n$, if the null is all of $\mathcal P_n$ (or $\mathcal D_n$), its arbitrary deterministic sequence laws include every point mass. For a randomized alternative-acceptance function $\phi$, the worst null acceptance is at least $\mathbb E_{M^{\otimes n}}\phi$. Hence its maximum error is at least $\max\{1-\mathbb E\phi,\mathbb E\phi\}\ge1/2$, and the constant test $\phi=1/2$ attains equality for every $n$. This does not conflict with the exponent for iid repetitions of one fixed unknown block law.
+
+The supplied proof sources are `universal-chernoff/proof.txt` and `universal-chernoff/boundary-and-blocks.txt` (2026-12-03). Codex assembled this continuation from them while their independent audit was ongoing; no completed independent audit is claimed here. These are ordinary source-level proofs closing the stated binary gap, with no external-priority claim or claim of Lean verification. Earlier source bytes, atom identities and the historical outstanding statement in §14 remain intact; the present section supplies its subsequent resolution.
+
+## 追加锚（本行以下为增补区）

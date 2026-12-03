@@ -1,0 +1,46 @@
+**Theorem 15.1 (Complete positive fixed-tilt bifurcation).** Let $M$ be strictly positive and $0<z<1$. If its diagonal cells differ, its maximizing product is unique, without any restriction on the off-diagonal cells. If its diagonal cells agree, transpose the table if necessary so $h-k\ge0$, and define
+
+$$
+\psi(t)=\frac{\beta}{z}\log\frac{e^{zJ}e^t+e^{-zJ}}{e^{-zJ}e^t+e^{zJ}},\qquad
+d_0+\psi(d_0)=h-k.
+$$
+
+There is exactly one maximizing product if $\psi'(d_0)\le1$, including equality, and exactly two if $\psi'(d_0)>1$. In the latter case the products are exchanged by $(p,q)\mapsto(1-q,1-p)$, where $p,q$ are their first-row and first-column probabilities. This covers arbitrary unequal off-diagonal cells.
+
+Proof. Every maximizing marginal is interior: fixing the other marginal leaves a strictly positive coefficient on each coordinate power $u_i^\beta$, and an inward perturbation at zero gains order $\epsilon^\beta$ against order $\epsilon$ loss. Strict concavity in either marginal gives its unique best response. In log odds $x=\log[p/(1-p)]$, $y=\log[q/(1-q)]$, set $X=\beta x+2zh$, $Y=\beta y+2zk$. The stationary equations are
+
+$$
+X=2h+\psi(Y),\qquad Y=2k+\psi(X),\qquad
+\psi'(t)=\frac{\beta}{z}\frac{\sinh(2zJ)}{\cosh t+\cosh(2zJ)}.
+$$
+
+The function $\psi$ is odd, bounded and increasing. For $L=\log\psi'$,
+
+$$
+L''(t)=-\frac{1+\cosh(2zJ)\cosh t}{[\cosh t+\cosh(2zJ)]^2}<0.
+$$
+
+Transpose if necessary to have $D=h-k\ge0$. With $s=(X+Y)/2$, $d=(X-Y)/2$, the first stationary equation after subtraction becomes
+
+$$
+d+\tfrac12[\psi(s+d)-\psi(s-d)]=D.
+$$
+
+For every real $s$ its left side is strictly increasing in $d$, ranges from minus to plus infinity and is zero at $d=0$. Thus it defines a unique $d(s)\ge0$, even in $s$. The remaining equation is $W(s)=H$, where $H=h+k$ and
+
+$$
+W(s)=s-\tfrac12[\psi(s+d(s))+\psi(s-d(s))].
+$$
+
+For $s\ge0$ put $a=\psi'(s+d(s))$, $b=\psi'(s-d(s))$. Evenness and decrease of $\psi'$ with absolute argument give $a\le b$ and
+
+$$
+d'(s)=\frac{b-a}{2+a+b}\ge0,\qquad W'(s)=\frac{2(1-ab)}{2+a+b}.
+$$
+
+The product $ab$ strictly decreases for $s>0$. Indeed, at fixed $s,d\ge0$, the partial derivatives of $L(s+d)+L(s-d)$ are $L'(s+d)+L'(s-d)<0$ for $s>0$ and $L'(s+d)-L'(s-d)\le0$; these signs follow from oddness and strict decrease of $L'$. Combine them with $d'\ge0$. Boundedness of $\psi$ bounds $d(s)$, so $ab\to0$ and $W(s)\to\infty$. Also $W$ is odd with $W(0)=0$. Hence on the positive half-line $W$ either increases strictly throughout or decreases to one minimum and then increases strictly.
+
+Joint spin reversal, followed by transposition if needed, permits $H\ge0$ while retaining $D\ge0$. If $H>0$, then $M_{++}>M_{--}$. The reflection $(p,q)\mapsto(1-q,1-p)$ preserves each off-diagonal product mass and exchanges the diagonal masses. It strictly improves affinity when $p+q<1$. Every maximizer therefore has $x+y\ge0$ and $s=\beta(x+y)/2+zH>0$. The shape just proved gives exactly one positive root of $W(s)=H$. A maximizer exists and is stationary, so it is unique. Reversing the relabelings covers both unequal-diagonal orders.
+
+If $H=0$, the reflection preserves affinity for every tilt and sends $s$ to $-s$. At $s=0$, $d=d_0$ and $ab=\psi'(d_0)^2$. If this is at most one, strict decrease of $ab$ gives only the root $s=0$. Otherwise there are exactly three roots $0,\pm s_*$. The central root cannot maximize: in the original log odds write the best responses as $x=f(y)$, $y=g(x)$. The derivative of the affinity profiled over $y$ has the sign of $f(g(x))-x$. At the central root the derivative of this difference is $\psi'(d_0)^2-1>0$, making it a strict local minimum of the profile. Existence and reflection then force both remaining roots to be global maxima. This proves the full classification, including the threshold.
+
