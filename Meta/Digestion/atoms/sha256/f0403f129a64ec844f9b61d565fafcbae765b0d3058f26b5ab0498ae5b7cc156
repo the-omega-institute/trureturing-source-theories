@@ -1,0 +1,92 @@
+### 58.3. Exact cold marginal and rational continuum bounds
+
+For $s<1/2$, set
+$$
+x=s^{1/3},\qquad y=(1-s)^{1/3},\qquad
+\xi=\frac{q-s}{1-2s}.
+$$
+The spectral projection of $\sigma$ for eigenvalue $1-s$ has empty-basis weight $\xi$. The directed mixed traces are therefore
+$$
+\begin{aligned}
+M_1&=(\sigma^{2/3})_{00}(\sigma^{1/3})_{11}
+=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\\
+M_2&=(\sigma^{1/3})_{00}(\sigma^{2/3})_{11}
+=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi).
+\end{aligned}
+$$
+These formulas retain arbitrary complex marginal phases. With
+$$
+c=1-\frac\alpha\gamma\log\frac{4097}{4096},\qquad
+\lambda=\frac{1056}{273},
+$$
+equation (57.8) reads
+$$
+\delta_{16}(\sigma)
+=\gamma[c-\lambda q+256(q-M_1)+16(q-M_2)]+\alpha h(s).           \tag{58.8}
+$$
+Indeed the original energy bracket is $1+4095q-256M_1-16M_2$, and the reference relative entropy is $\log(4097/4096)+12q\log2-h(s)$. The rational identity
+$$
+4095-\frac{12(255/1456)}\gamma=272-\lambda
+$$
+fixes both the field and the directed order of the mixed traces. Combining (58.4)–(58.8) gives, when $E\le1/3$,
+$$
+\Delta\ge\gamma[c-\lambda q+256(q-M_1)+16(q-M_2)]+\alpha t(s).   \tag{58.9}
+$$
+
+We certify this lower bound on the entire closed rectangle
+$$
+0\le s\le s_c,\qquad q_0\le q\le q_1,\qquad
+q_0=\frac{69}{1000},\quad q_1=\frac3{40}.
+$$
+Here $s_c<q_0$ and $q_1<1/2$, so the spectral feasibility conditions $s\le q\le1-s$ hold throughout.
+
+On a closed $s$-cell $[a,b]$, let $X$ be the least multiple of $10^{-12}$ whose cube is at least $b$, and $Y$ the least such multiple whose cube is at least $1-a$. Thus $x\le X<Y\le1$ and $y\le Y$. Define
+$$
+\begin{gathered}
+A=Y^2-X^2,\qquad B=Y-X,\qquad v_a(q)=\frac{q-a}{1-2a},\\
+F_1(v)=(X^2+Av)(Y-Bv),\qquad
+F_2(v)=(X+Bv)(Y^2-Av).
+\end{gathered}
+$$
+At fixed $\xi\in[0,1]$, all the factors defining $M_i$ increase with $x,y$. Moreover $\partial_s\xi=(2q-1)/(1-2s)^2<0$, whence $\xi\le v_a(q)\le v_a(q_1)$. The derivatives
+$$
+F_1'(v)=AY-BX^2-2ABv,\qquad
+F_2'(v)=BY^2-AX-2ABv
+$$
+decrease. Exact checks of $F_i'(v_a(q_1))>0$ therefore prove the continuum bounds
+$$
+M_i\le F_i(v_a(q))                                             \tag{58.10}
+$$
+on each whole cell and the whole $q$ interval.
+
+Let $\ell(v),U(v)$ be the outward rational logarithm enclosures below, and put
+$$
+\alpha_- =\frac{255/1456}{U(2)},\qquad
+\alpha_+ =\frac{255/1456}{\ell(2)},\qquad
+c_-=1-\frac{\alpha_+}\gamma U(4097/4096).
+$$
+The rational bracket
+$$
+B_{a,b}(q)=c_--\lambda q
++256[q-F_1(v_a(q))]+16[q-F_2(v_a(q))]
+$$
+has $B_{a,b}''(q)=544AB/(1-2a)^2\ge0$. The replay checks
+$$
+B_{a,b}'(q_0)
+=-\lambda+272-
+\frac{256F_1'(v_a(q_0))+16F_2'(v_a(q_0))}{1-2a}>0              \tag{58.11}
+$$
+in every tested cell. Thus its minimum on the whole $q$ interval is at $q_0$. By (58.7) and the nonnegative correction coefficient, (58.9) gives the uniform rational bound
+$$
+\Delta\ge C_{a,b}:=\gamma B_{a,b}(q_0)
++\alpha_-a\,\ell\!\left(\frac{110}{3+107a}\right).              \tag{58.12}
+$$
+At $a=0$ the last summand is exactly zero.
+
+The logarithm enclosure uses only rational arithmetic. Reduce $v>0$ as $v=2^k w$ with $1\le w<2$, set $z=(w-1)/(w+1)$, and take
+$$
+\ell_0(w)=2\sum_{j=0}^{15}\frac{z^{2j+1}}{2j+1},\qquad
+U_0(w)=\ell_0(w)+\frac{2z^{33}}{33(1-z^2)}.
+$$
+The positive arctanh series and geometric tail give $\ell_0(w)\le\log w\le U_0(w)$. The same formula at $2$ encloses $\log2$. For $k\ge0$ restore $k\log2$ using the corresponding lower and upper endpoints; for $k<0$ reverse those endpoints. This defines $\ell,U$ for every positive rational input.
+

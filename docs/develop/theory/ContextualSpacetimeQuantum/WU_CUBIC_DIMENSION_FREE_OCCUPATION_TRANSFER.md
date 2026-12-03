@@ -2719,3 +2719,420 @@ if __name__ == '__main__':
 Combining Theorem 57.1 with Theorem 49.1, Theorem 42.2 and Theorem 40.1 gives strict positivity for every $q\ge3/40$ at $(2,16)$, using the respective inherited margins outside this section. The uniform margin $1/10000$ proved here is asserted on $[3/40,1/10]$. The unrestricted region $q<3/40$, arbitrary unequal odds, and Wu's full Conjecture 3.14 remain unresolved by this argument.
 
 ## 追加锚（本行以下为增补区）
+
+## 58. A complete lower cold-occupation interval at unequal odds $(2,16)$
+
+This section extends the complete occupation fibers of §57 by an analytic cancellation of the marginal entropy before rational interval evaluation. It uses the exact signed marginal identity and coherence bounds of Theorem 46.1, the one-qubit and pinching entropy bounds of §45.1, and the large cold-eigenvalue bound of Theorem 45.2. The physical normalization remains that of §57.1 and §2 of `WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES`. The result concerns Wu's cubic exponent at the actual cap and coefficient of v1 (3.54)–(3.55). [Wu v1](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+### 58.1. Physical signature and full-fiber statement
+
+Use warm-first occupation order $00,01,10,11$, ordinary unnormalized traces and partial traces, and
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_r=e\otimes I,\qquad J_R=Z\otimes e,\qquad (r,R)=(2,16).
+$$
+The cube-root Gibbs odds are $(2,16)$, the Gibbs ratios are $(8,4096)$, and the actual cap is $\beta=3\log16=12\log2$. Put
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_2\otimes d_{16},\qquad
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\alpha_3^*(3\log16)=\frac{255}{1456\log2}.
+$$
+For a complex trace-one positive semidefinite density $\rho\in M_4(\mathbb C)$, the normalized physical deficit is
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\big[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\big],\\
+D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}(\rho\log\rho)-\operatorname{Tr}(\rho\log D),\\
+\Delta(\rho)&=E_2(\rho;J_r)+E_{16}(\rho;J_R)-\alpha D_{\rm rel}(\rho\Vert D),\\
+\sigma&=\operatorname{Tr}_{\rm warm}\rho,\qquad q=\sigma_{00},\qquad
+s=\lambda_{\min}(\sigma).
+\end{aligned}                                                     \tag{58.1}
+$$
+All logarithms are natural, powers are positive spectral powers, and $0\log0=0$. In particular, $q$ is the physical cold empty occupation, while $s$ is a marginal eigenvalue. The literal cold jump is $Z\otimes e$, including in every joint-state remainder below.
+
+**Theorem 58.1 (Closed lower occupation interval, all complex spectra and ranks).** Every density in (58.1) with
+$$
+\frac{69}{1000}\le q\le\frac3{40}
+$$
+satisfies
+$$
+\boxed{\qquad \Delta(\rho)>\frac1{200000}.\qquad}                    \tag{58.2}
+$$
+Each entire occupation fiber is covered: the warm energy and occupation, feasible cold marginal spectrum, four-level spectrum, multiplicities and complex eigenframe are unrestricted. Ranks $1,2,3,4$ are included. There is no assumption of real phases, faithfulness, matched bases, entropy equality or a four-edge root-matrix form.
+
+For any nonzero physical observable $X\ge0$, let $G=D^{1/6}$, $Y=GXG$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. The original homogeneous deficit is
+$$
+\begin{aligned}
+\mathfrak D(X)
+&=\frac98\operatorname{Tr}\big(Y^2G\mathcal L(X)G\big)-\alpha H_D(Y)
+=T\Delta(\rho),\\
+H_D(Y)&=\operatorname{Tr}(Y^3\log Y^3)-T\log T-\operatorname{Tr}(Y^3\log D),
+\end{aligned}                                                     \tag{58.3}
+$$
+with Wu's positive physical generator $\mathcal L$ in the cited normalization. Thus $\mathfrak D(X)>T/200000$ whenever the induced $q$ lies in $[69/1000,3/40]$. Conversely every density arises from $X=D^{-1/6}\rho^{1/3}D^{-1/6}$, for which $T=1$. At $X=0$ the homogeneous deficit is zero. The new complete-fiber coverage relative to §57 is $[69/1000,3/40)$; the endpoint $3/40$ retains the stronger inherited margin.
+
+### 58.2. Signed decomposition and analytic entropy cancellation
+
+Write $E=E_2(\rho;J_r)$, $\gamma=9/(4\cdot4097)$ and
+$$
+\alpha(2)=\frac9{28\log2},\qquad
+\theta=1-\frac\alpha{\alpha(2)}=\frac{71}{156}.
+$$
+Let $\mathcal P_\sigma$ pinch in a cold eigenbasis, set $K=S(\mathcal P_\sigma\rho)-S(\rho)$, and let $u$ be the squared Hilbert–Schmidt norm of one cold off-diagonal block of $\sqrt\rho$ in that basis. Theorem 46.1 gives
+$$
+\Delta=\delta_{16}(\sigma)+G_{16}+\theta E
++(1-\theta)(J_\sigma+R_\sigma)-\alpha K,                         \tag{58.4}
+$$
+where
+$$
+\begin{aligned}
+\delta_{16}(\sigma)&=E_{16}(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_{16}),\\
+G_{16}&=E_{16}(\rho;Z\otimes e)-E_{16}(\sigma;e),\\
+J_\sigma&=E_2(\rho;e\otimes I)-E_2(\mathcal P_\sigma\rho;e\otimes I),\\
+R_\sigma&=\sum_i s_i\big[E_2(\tau_i;e)-\alpha(2)D_{\rm rel}(\tau_i\Vert d_2)\big].
+\end{aligned}
+$$
+Here $s_i$ and $\tau_i$ are the actual cold eigenvalues and corresponding normalized warm conditionals; zero-mass summands contribute zero. The three remainders $G_{16},J_\sigma,R_\sigma$ are nonnegative for the signed physical jumps. For $E\le1/3$ and $0<s<1/2$, the same theorem supplies
+$$
+E\ge2u,\qquad 0\le u\le s,\qquad
+K\le H_s(u):=s h(u/s)+(1-s)h(u/(1-s)),                          \tag{58.5}
+$$
+where $h(p)=-p\log p-(1-p)\log(1-p)$. Hence
+$$
+\Delta\ge\delta_{16}(\sigma)-L(s),\qquad
+L(s)=\max_{0\le u\le s}\{\alpha H_s(u)-2\theta u\}.
+$$
+Put $k=2\theta/\alpha=(3976/765)\log2$ and $c_*=e^{-k}$. The exact integer inequality
+$$
+3^{765}2^{3976}>110^{765}
+$$
+proves $c_*<c_0:=3/110$. Applying $h(p)-ap\le\log(1+e^{-a})$ at $a_1=-\log z$ and $a_2=k+\log z$ gives, for every $z>0$,
+$$
+H_s(u)-ku
+\le s\log(1+z)+(1-s)\log(1+c_*/z)
+\le s\log(1+z)+(1-s)\log(1+c_0/z).
+$$
+Choose the single explicit parameter $z=c_0(1-s)/s$. With
+$$
+d(s)=c_0+(1-c_0)s=\frac{3+107s}{110},\qquad
+t(s)=s\log\frac1{d(s)},\qquad t(0)=0,
+$$
+the final expression is exactly $h(s)+s\log d(s)$. Consequently
+$$
+\alpha h(s)-L(s)\ge\alpha t(s)
+=\alpha s\log\frac{110}{3+107s}.                              \tag{58.6}
+$$
+This cancellation occurs before any interval enclosure. It requires no discretization or evaluation of the entropy-dual optimizer. It is a sufficient lower bound, with no assertion of joint sharpness of the marginal, energy and entropy estimates.
+
+Set $s_c=23/1000$. The rational comparison $d(s_c)<1/16$ and $\log2>1/2$ imply, throughout $[0,s_c]$,
+$$
+t'(s)=\log\frac1{d(s)}-\frac{107s}{3+107s}
+>4\log2-1>1.                                                  \tag{58.7}
+$$
+Thus the combined correction is increasing, including at its continuous value at zero.
+
+### 58.3. Exact cold marginal and rational continuum bounds
+
+For $s<1/2$, set
+$$
+x=s^{1/3},\qquad y=(1-s)^{1/3},\qquad
+\xi=\frac{q-s}{1-2s}.
+$$
+The spectral projection of $\sigma$ for eigenvalue $1-s$ has empty-basis weight $\xi$. The directed mixed traces are therefore
+$$
+\begin{aligned}
+M_1&=(\sigma^{2/3})_{00}(\sigma^{1/3})_{11}
+=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\\
+M_2&=(\sigma^{1/3})_{00}(\sigma^{2/3})_{11}
+=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi).
+\end{aligned}
+$$
+These formulas retain arbitrary complex marginal phases. With
+$$
+c=1-\frac\alpha\gamma\log\frac{4097}{4096},\qquad
+\lambda=\frac{1056}{273},
+$$
+equation (57.8) reads
+$$
+\delta_{16}(\sigma)
+=\gamma[c-\lambda q+256(q-M_1)+16(q-M_2)]+\alpha h(s).           \tag{58.8}
+$$
+Indeed the original energy bracket is $1+4095q-256M_1-16M_2$, and the reference relative entropy is $\log(4097/4096)+12q\log2-h(s)$. The rational identity
+$$
+4095-\frac{12(255/1456)}\gamma=272-\lambda
+$$
+fixes both the field and the directed order of the mixed traces. Combining (58.4)–(58.8) gives, when $E\le1/3$,
+$$
+\Delta\ge\gamma[c-\lambda q+256(q-M_1)+16(q-M_2)]+\alpha t(s).   \tag{58.9}
+$$
+
+We certify this lower bound on the entire closed rectangle
+$$
+0\le s\le s_c,\qquad q_0\le q\le q_1,\qquad
+q_0=\frac{69}{1000},\quad q_1=\frac3{40}.
+$$
+Here $s_c<q_0$ and $q_1<1/2$, so the spectral feasibility conditions $s\le q\le1-s$ hold throughout.
+
+On a closed $s$-cell $[a,b]$, let $X$ be the least multiple of $10^{-12}$ whose cube is at least $b$, and $Y$ the least such multiple whose cube is at least $1-a$. Thus $x\le X<Y\le1$ and $y\le Y$. Define
+$$
+\begin{gathered}
+A=Y^2-X^2,\qquad B=Y-X,\qquad v_a(q)=\frac{q-a}{1-2a},\\
+F_1(v)=(X^2+Av)(Y-Bv),\qquad
+F_2(v)=(X+Bv)(Y^2-Av).
+\end{gathered}
+$$
+At fixed $\xi\in[0,1]$, all the factors defining $M_i$ increase with $x,y$. Moreover $\partial_s\xi=(2q-1)/(1-2s)^2<0$, whence $\xi\le v_a(q)\le v_a(q_1)$. The derivatives
+$$
+F_1'(v)=AY-BX^2-2ABv,\qquad
+F_2'(v)=BY^2-AX-2ABv
+$$
+decrease. Exact checks of $F_i'(v_a(q_1))>0$ therefore prove the continuum bounds
+$$
+M_i\le F_i(v_a(q))                                             \tag{58.10}
+$$
+on each whole cell and the whole $q$ interval.
+
+Let $\ell(v),U(v)$ be the outward rational logarithm enclosures below, and put
+$$
+\alpha_- =\frac{255/1456}{U(2)},\qquad
+\alpha_+ =\frac{255/1456}{\ell(2)},\qquad
+c_-=1-\frac{\alpha_+}\gamma U(4097/4096).
+$$
+The rational bracket
+$$
+B_{a,b}(q)=c_--\lambda q
++256[q-F_1(v_a(q))]+16[q-F_2(v_a(q))]
+$$
+has $B_{a,b}''(q)=544AB/(1-2a)^2\ge0$. The replay checks
+$$
+B_{a,b}'(q_0)
+=-\lambda+272-
+\frac{256F_1'(v_a(q_0))+16F_2'(v_a(q_0))}{1-2a}>0              \tag{58.11}
+$$
+in every tested cell. Thus its minimum on the whole $q$ interval is at $q_0$. By (58.7) and the nonnegative correction coefficient, (58.9) gives the uniform rational bound
+$$
+\Delta\ge C_{a,b}:=\gamma B_{a,b}(q_0)
++\alpha_-a\,\ell\!\left(\frac{110}{3+107a}\right).              \tag{58.12}
+$$
+At $a=0$ the last summand is exactly zero.
+
+The logarithm enclosure uses only rational arithmetic. Reduce $v>0$ as $v=2^k w$ with $1\le w<2$, set $z=(w-1)/(w+1)$, and take
+$$
+\ell_0(w)=2\sum_{j=0}^{15}\frac{z^{2j+1}}{2j+1},\qquad
+U_0(w)=\ell_0(w)+\frac{2z^{33}}{33(1-z^2)}.
+$$
+The positive arctanh series and geometric tail give $\ell_0(w)\le\log w\le U_0(w)$. The same formula at $2$ encloses $\log2$. For $k\ge0$ restore $k\log2$ using the corresponding lower and upper endpoints; for $k<0$ reverse those endpoints. This defines $\ell,U$ for every positive rational input.
+
+### 58.4. Reproducible rational bisection certificate
+
+Start from $[0,23/1000]$. For each cell compute (58.12) with the cube-root grid and logarithm bounds just specified. Accept the cell only if $C_{a,b}>1/180000$; otherwise bisect at the exact rational midpoint. Visit the left half before the right half. A depth guard fails at an unresolved cell of depth $35$. Every accepted left endpoint must equal the previous accepted right endpoint, the final endpoint must be $23/1000$, and the sum of accepted widths must be exactly $23/1000$.
+
+The exact replay gives 373 accepted closed cells, 745 tested cells and maximum accepted depth 15. The smallest accepted bound occurs on
+$$
+[a,b]=\left[\frac{19297}{16384000},\frac{483}{409600}\right]
+$$
+at depth 14. Its value is approximately $5.5611775507649846\times10^{-6}$. The minimum accepted bracket derivative is the exact rational number
+$$
+\frac{193420393779041069211846540962748751151}
+{5554199218750000000000000000000000000}>0,
+$$
+approximately $34.82417287555834$. Accepted widths range from $23/32768000$ to $23/4000$. The admission statements are exact rational comparisons:
+$$
+C_{a,b}>\frac1{180000}>\frac1{200000}                            \tag{58.13}
+$$
+on every accepted closed cell. Shared endpoints are included. The decimal displays play no role in acceptance.
+
+The following complete replay uses only the Python standard library. Run it with Python 3.12 or later and bytecode writes disabled, for example `python3.12 -B replay.py` after saving the code as that file. It performs no file writes, subprocesses or network operations. All acceptance tests, root bisections and partition checks use integers or `Fraction`.
+
+```python
+from fractions import Fraction as Q
+from functools import lru_cache
+import sys
+
+assert sys.version_info >= (3, 12)
+Q0, Q1, SC = Q(69, 1000), Q(3, 40), Q(23, 1000)
+TARGET, FLOOR = Q(1, 200000), Q(1, 180000)
+THETA, GAMMA = Q(71, 156), Q(9, 4 * 4097)
+LAM, C0, SCALE = Q(1056, 273), Q(3, 110), 10**12
+
+
+def series(v):
+    assert 1 <= v <= 2
+    z = (v - 1) / (v + 1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2 * power / (2*j + 1)
+        power *= z2
+    return lo, lo + 2*power / (33*(1-z2))
+
+
+L2, U2 = series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = series(v)
+    if k >= 0:
+        return lo + k*L2, hi + k*U2
+    return lo + k*U2, hi + k*L2
+
+
+@lru_cache(maxsize=512)
+def root(v):
+    assert 0 <= v <= 1
+    left, right = 0, SCALE
+    while left < right:
+        mid = (left + right)//2
+        if mid**3 * v.denominator >= v.numerator * SCALE**3:
+            right = mid
+        else:
+            left = mid + 1
+    ans = Q(left, SCALE)
+    assert ans**3 >= v
+    assert left == 0 or Q(left-1, SCALE)**3 < v
+    return ans
+
+
+ALO, AHI = Q(255, 1456)/U2, Q(255, 1456)/L2
+CLO = 1 - AHI/GAMMA * logs(Q(4097, 4096))[1]
+
+
+def cell(a, b):
+    assert 0 <= a < b <= SC < Q0 < Q1 < Q(1, 2)
+    X, Y = root(b), root(1-a)
+    assert 0 <= X < Y <= 1
+    A, B = Y*Y-X*X, Y-X
+
+    def f1(v): return (X*X+A*v)*(Y-B*v)
+    def f2(v): return (X+B*v)*(Y*Y-A*v)
+    def df1(v): return A*Y-B*X*X-2*A*B*v
+    def df2(v): return B*Y*Y-A*X-2*A*B*v
+
+    v0, v1 = (Q0-a)/(1-2*a), (Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 <= Q1
+    assert df1(v1) > 0 and df2(v1) > 0
+    derivative = -LAM+272-(256*df1(v0)+16*df2(v0))/(1-2*a)
+    assert derivative > 0
+    cold = GAMMA*(CLO-LAM*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    d = C0+(1-C0)*a
+    loglo, _ = logs(1/d)
+    assert loglo > 0
+    return cold+ALO*a*loglo, derivative
+
+
+def main():
+    assert 2*THETA/Q(255, 1456) == Q(3976, 765)
+    assert 4095-12*Q(255, 1456)/GAMMA == 272-LAM
+    assert 3**765 * 2**3976 > 110**765
+    assert L2 > Q(1, 2) and 0 < ALO <= AHI
+    assert C0+(1-C0)*SC < Q(1, 16)
+    stack = [(Q(0), SC, 0)]
+    endpoint, width_sum = Q(0), Q(0)
+    leaves, tested, max_depth = 0, 0, 0
+    minimum, dmin, wmin, wmax = None, None, None, Q(0)
+    while stack:
+        a, b, depth = stack.pop()
+        tested += 1
+        bound, derivative = cell(a, b)
+        if bound <= FLOOR:
+            assert depth < 35, (a, b, bound)
+            mid = (a+b)/2
+            stack.append((mid, b, depth+1))
+            stack.append((a, mid, depth+1))
+            continue
+        assert a == endpoint
+        endpoint = b
+        width_sum += b-a
+        leaves += 1
+        max_depth = max(max_depth, depth)
+        wmin = b-a if wmin is None else min(wmin, b-a)
+        wmax = max(wmax, b-a)
+        dmin = derivative if dmin is None else min(dmin, derivative)
+        if minimum is None or bound < minimum[0]:
+            minimum = (bound, a, b, depth)
+    assert endpoint == SC and width_sum == SC
+    assert tested == 2*leaves-1
+    high_energy = THETA/3-AHI*SC*(1+logs(1/SC)[1])
+    high_s = GAMMA*256/1000
+    assert high_s == Q(72, 512125)
+    bound, a, b, depth = minimum
+    assert high_energy > bound and high_s > bound > FLOOR > TARGET
+    assert (leaves, tested, max_depth) == (373, 745, 15)
+    assert (a, b, depth) == (Q(19297, 16384000), Q(483, 409600), 14)
+    assert (wmin, wmax) == (Q(23, 32768000), Q(23, 4000))
+    assert dmin == Q(193420393779041069211846540962748751151,
+                    5554199218750000000000000000000000000)
+    print('PASS', leaves, tested, max_depth)
+    print('minimum cell:', a, b, depth)
+    print('minimum bound, exact:', bound)
+    print('minimum derivative, exact:', dmin)
+    print('high-energy bound, exact:', high_energy)
+    print('large-s bound, exact:', high_s)
+
+
+if __name__ == '__main__':
+    main()
+```
+
+### 58.5. Remaining energy regimes and singular states
+
+If $0<s\le s_c$ and $E>1/3$, use (58.4), $\delta_{16}(\sigma)\ge0$, the nonnegative signed remainders, and $K\le h(s)$. Since $h(s)\le s[1+\log(1/s)]$ and the right side increases here,
+$$
+\Delta>\frac\theta3-\alpha_+\frac{23}{1000}
+\left[1+U\!\left(\frac{1000}{23}\right)\right]
+>\frac1{180000}>\frac1{200000}.                                \tag{58.14}
+$$
+The rational lower bound is approximately $0.12397585749780657$. For $s\ge23/1000$, Theorem 45.2 applies because $q\le3/40<1/5$, and gives
+$$
+\Delta>(1-\theta)J_r^{\rm gain}+\gamma\frac{256}{1000}
+\ge\frac{72}{512125}>\frac1{180000}>\frac1{200000}.              \tag{58.15}
+$$
+Here $J_r^{\rm gain}$ is the nonnegative warm gain for cold occupation pinching from §45, distinct from the cold eigenbasis gain $J_\sigma$. Feasibility gives $0\le s\le q\le3/40$, so these branches exhaust every cold spectrum and every warm energy, including both thresholds $E=1/3$ and $s=23/1000$.
+
+For $s>0$, the inherited signed decomposition and entropy bounds apply to singular joint PSD states as well. Positive spectral powers and entropy are continuous at zero joint eigenvalues. No lower bound on $\lambda_{\min}(\rho)$ is used.
+
+If $s=0$, positivity and the pure cold marginal imply
+$$
+\operatorname{supp}\rho\subseteq\mathbb C^2\otimes\operatorname{supp}\sigma.
+$$
+Thus $\rho$ is supported on one cold eigenblock, $K=u=0$, and (58.4) gives $\Delta\ge\delta_{16}(\sigma)$. Formula (58.8) still holds with $x=0$, $y=1$, $\xi=q$, $h(0)=0$. Since $t(0)=0$, the first certified closed cell bounds this case directly. This completes Theorem 58.1 for all ranks, with no regularization hypothesis on the input.
+
+### 58.6. Combined coverage and precise remaining boundaries
+
+At these fixed odds and the cubic exponent, Theorem 44.1 covers the complete fibers $0\le q\le2/(5\cdot16^3)=1/10240$. Combining Theorem 58.1 with Theorems 57.1, 49.1, 42.2 and 40.1 gives complete-fiber strict positivity on
+$$
+\boxed{\quad
+\left[0,\frac1{10240}\right]\ \cup
+\left[\frac{69}{1000},1\right].
+\quad}                                                        \tag{58.16}
+$$
+The margin $1/200000$ in (58.2) is asserted on $[69/1000,3/40]$. The inherited margin $1/10000$ on $[3/40,1/10]$ is preserved, and the other intervals retain their own inherited margins. This result does not assert a common margin for the whole union in (58.16).
+
+The remaining occupation interval without a complete-fiber strict-positive theorem is exactly
+$$
+\frac1{10240}<q<\frac{69}{1000}.                               \tag{58.17}
+$$
+Further inherited exclusions still apply inside this interval. For a hypothetical negative state, or a non-Gibbs state with $\Delta\le0$, let $w=\rho_{00,00}+\rho_{01,01}$ be the warm empty occupation. Theorems 44.2, 45.1 and 45.2 require
+$$
+\begin{gathered}
+\frac1{14}<w<\frac4{25},\\
+\max\!\left\{\frac1{32768},\left(\frac{3q}{4}\right)^3\right\}
+<s<\frac{23}{1000},\qquad s\le q,\\
+E_2(\rho;J_r)\le\frac{\alpha h(s)}\theta<\frac13.
+\end{gathered}                                                 \tag{58.18}
+$$
+The energy condition follows directly from (58.4), $\delta_{16}\ge0$ and $K\le h(s)$; the strict upper bound follows from the positive high-energy bound in (58.14). These are necessary conditions, to be combined with all applicable signed, spectral, matched-basis, high-purity and marginal tests. They do not classify every state in (58.17).
+
+At $q=1/4097$ the Gibbs density $D$ has $\Delta(D)=0$, so a universal strict-positive assertion on an occupation interval containing that state would be false. No negative state is exhibited here. The unrestricted unequal-odds two-mode inequality and Wu's full Conjecture 3.14 remain unresolved by this result. The proof supplied here is analytic with an exact rational scalar replay; no new Lean verification is asserted.
+
+## 追加锚（本行以下为增补区）
