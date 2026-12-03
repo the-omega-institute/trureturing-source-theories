@@ -1,0 +1,323 @@
+Exact values for the two-matrix offline game with arbitrary primitive Alice
+
+Let K=Q(sqrt(2)). Alice has any finite primitive directed multigraph.
+Bob has two vertices with all four transitions. Each Alice edge uses
+one of at most two physical 2 by 2 payoff matrices over K. The literal
+offline free-endpoint value of Meyerovitch–Young, equation (6), is
+computable exactly in K. The same limit holds from any prescribed
+Alice vertex. This includes arbitrary reward slopes, closed boundary
+ties, and nondeterministic choices among edges with the same matrix.
+
+1. Reduction to the infinite-phase case
+
+In the column-minimum recurrence, the initial vector is (0,0) and the
+terminal payoff is the smaller of the two scores. Write x=A_0-A_1 and
+m=(A_0+A_1)/2. Theory §§63–64 provide the exact clipping formula,
+the invariant bounded phase interval X=[-B,B], and effective finite
+orbit algorithms for the dependent, reflected, and constant cases.
+In the remaining case both nonconstant branches are translations
+with irrationally related nonzero shifts. If their signs agree, a
+bounded uncut path has bounded length because x travels monotonically
+by at least the smaller shift. The finitely many reset outputs then
+give a finite score graph. For opposite signs write the shifts as
+p,-q with p,q>0, put L=p+q and alpha=p/L, and write the two uncut
+step rewards as tau_i=lambda+H kappa_i. These coefficients are
+explicit field elements by interpolation at the two distinct shifts.
+
+An occurrence is a reset if its input phase is strictly outside its
+closed clipping guard. Each strict side maps to a fixed phase, so
+the reset profiles (Alice vertex, output phase) form a finite set
+R. The mean gain over an uncut prefix from (v,x_0) is
+lambda times its length plus H(x_end-x_0). The two scores of any
+virtual phase x in X may be initialized as (x/2,-x/2). Comparing
+with physical zero by min-plus nonexpansiveness changes the terminal
+offline payoff by at most B/2. A bounded connector in the primitive
+Alice graph permits any prescribed initial vertex. These inherited
+comparisons are the ones used in §63 for the reset-cycle formula.
+
+Use §63.2 to decide whether the uncut lifespan is bounded. In the
+bounded branch there is a computable length bound, so exact finite
+score exploration and a maximum cycle mean give the value. The
+following construction treats the branch with unbounded lifespan.
+
+2. Exact reachable subsets over a rotation
+
+Write x=-B+L(k+t) with finite integer height k and phase 0<=t<1.
+An uncut + step changes k by floor(t+alpha), and an uncut - step
+changes it by floor(t+alpha)-1. In both cases the new phase is
+R(t)={t+alpha}. Use a finite set E of pairs (Alice vertex,height)
+large enough for X. For every t let A(t) be the relation on E
+allowing precisely those Alice edges that satisfy the closed
+uncut guard and both physical phase bounds in X at their given heights.
+If several edges have the same endpoints, the relation records their
+existence. The gain on any uncut prefix to a given endpoint depends
+only on its duration and x_end-x_0, so this existential operation
+preserves the gain used below.
+
+There is a finite cut set D in K on the phase circle, containing
+0 and the carry cut, so that A(t) is constant on each open cell.
+Use the actual guard values at cut points. Include any additional
+phase cuts for strict reset-side and physical x-bound comparisons
+at each height in D. This refines the phase cells by finitely many
+explicit field points. Put Q=P(E), the finite set of subsets of E,
+and let f_t be the map Q to Q taking the image under A(t).
+From an exact starting profile the single reachable subset evolves
+deterministically as U_(n+1)=f_(t_n)(U_n). Unlike a choice of one
+path, this retains every uncut history that can reach any member.
+
+3. Effective minimal transformation rank
+
+Choose a rational beta whose rotation orbit avoids D. For each cut
+d, test beta-d in Z+Z alpha by comparing its two rational field
+coefficients. Since alpha is irrational, the rational elements of
+this lattice are precisely the integers. For each d at most one
+rational beta in [0,1) is forbidden. The forward orbit of beta
+therefore gives a computable one-sided word W of maps on Q. Its
+finite factors are exactly the words that occur on open phase cells.
+Indeed the cuts and their finitely many inverse rotations partition
+the phase circle at each finite length, and the orbit is dense and
+avoids all the cuts.
+
+There is a computable uniform recurrence regulator for W. For a
+fixed factor length, enumerate the open cells by exact field
+arithmetic. The backward rotations of any such cell cover the
+circle. Find a finite initial subcover by exhaustive exact interval
+tests, which terminate by compactness. Taking a maximum over the
+finitely many cells gives the regulator. Theorem 3.1.6 of Muchnik,
+Pritykin and Semenov gives effective decidability of the monadic
+second-order theory of this word, as in the uncut-mortality proof.
+
+For an integer r, the finite words whose transformation on Q has
+image size at most r form a regular language. A finite automaton
+stores the composite map on the finite set Q. An MSO sentence can
+assert the existence of a factor in the language, using two endpoints
+and monadic sets for automaton states. Decide these sentences to find
+the least possible image size r among finite factors, then find an
+actual minimum-rank factor by enumeration. Its recurrence bound
+gives an effective N>=1 such that each length-N factor contains that
+factor. Composition cannot increase image size, and no factor can
+fall below r. Every factor of length at least N thus has rank r.
+This computation is common to all reset seeds.
+
+4. A finite interval exchange with exact circle projection
+
+First consider phases whose bi-infinite rotation orbit avoids D.
+For each such t define F(t) to be the image of all of Q under the
+N letters at phases R^(-N)t through R^(-1)t in chronological order.
+It has r elements and is a step function with finitely many cuts in
+K. Also f_t maps F(t) bijectively onto F(Rt). Applying all N+1
+letters has rank r. Its image is contained in the image after the
+last N letters, which is F(Rt) and also has size r.
+
+Order Q once and use the order on F(t) to index its elements by
+0,...,r-1. In these coordinates the map sends (t,j) to (Rt,pi_t(j))
+for a permutation pi_t. The permutation is constant on each cell of
+the partition by the cuts of A, F, F∘R, and the rotation wrap.
+Each open cell therefore defines a translation on the interval
+coordinate j+t in [0,r). Extend each cell to a left-closed,
+right-open interval, using the data immediately to its right.
+The permutation remains a bijection at such endpoints in this
+auxiliary map. For fixed t the right-hand extension is still a
+permutation on all r sheets, and the base rotation is a bijection.
+Thus this is a bijective finite interval exchange T, whose cuts and
+translations lie in K. Its base phase is always Rt, including at
+all formal cuts. It has no periodic points, since a period would
+give a nonzero integer multiple of alpha in Z.
+
+Compute its finite interval components by Boshernitzan,
+Theorems 2.16–2.17. Here the connection set is effective directly.
+For every ordered pair of formal cuts e,e', a positive time n with
+T^n(e)=e' must satisfy n alpha=t(e')-t(e) modulo Z, where t denotes
+the fractional part. Since the coefficient of sqrt(2) in alpha is
+nonzero, exact coefficient comparison gives at most one candidate
+n. Check that it is a positive integer and that the rational
+coefficient agrees modulo Z. For each candidate compute T^n(e)
+exactly and, if it equals e', record the finite connection orbit.
+These are all connections between formal cuts. Partition at their
+points and the two interval ends. The transition graph of the
+partition intervals is explicitly computable by intersecting
+half-open images with the intervals. Theorem 2.17 identifies its
+connected components with the interval components of T. As T
+has no periodic points, Theorem 2.16 gives density of each forward
+orbit in its component. If there are no connections, this follows
+also from the infinite distinct orbit condition and Keane's
+Theorem 2.6 in the same source. All component endpoints lie in K.
+
+5. Exact return excess for a fixed physical seed
+
+Fix any profile a in R with initial field phase x_0 and initial
+singleton subset of E. The physical input may hit closed endpoints.
+Use the exact A(t) at all finite iterates in the following prefix.
+For each point in D and each phase projection of every auxiliary
+chart and component endpoint, compute its possible hit time from
+the initial t by the same two-coefficient test. Each point can be
+hit at most once. Advance to a time strictly after all these
+nonnegative hits plus N. Check all query opportunities before
+that time individually with the actual guards and subsets.
+
+On the tail, all last N transitions were on open cells. The actual
+subset consequently lies in F(t) as defined on the open cells,
+and now follows the corresponding T-orbit. Even if the initial
+rotation orbit hit a cut at an earlier time, the tail uses only
+the step-function values on the interiors that were proved using
+generic phases. The time cutoff excludes every auxiliary cut
+from the tail. The orbit in the auxiliary component is dense.
+
+For a profile b in R consider the opportunities to use a strict
+reset to b as the final physical step. Split each component
+interval at the finite chart, physical guard and query cuts.
+On each open piece the actual subset at the encoded sheet is
+fixed. For each member (v,k) there and each Alice edge from v,
+test whether the corresponding x=-B+L(k+t) satisfies the strict
+side producing b. The comparisons are constant on the piece.
+This yields a finite collection of open intervals, each with
+a field-affine value for the return excess
+
+    g - lambda L_ret
+      = H(x-x_0) + r_e(x) - lambda.
+
+Both endpoints and affine coefficients lie in K. The formula uses
+the mean gain r_e(x) of the final reset, which is affine on the
+strict side. The physical duration L_ret counts this last edge.
+Every opportunity on a nonempty open piece is approached along
+the dense orbit. Therefore its exact return-excess supremum is
+the larger endpoint limit of the affine function. It may be
+unattained. Actual opportunities at isolated cut phases were
+already handled in the finite prefix. Taking the maximum over
+prefix opportunities and the interval suprema, with -infinity
+for no opportunity, computes the exact supremum C(a,b).
+All data were computed for the fixed seed a with the true physical
+initial subset, so the component is never chosen freely.
+
+6. Exact value from the finite supremum graph
+
+Use R as vertices and C(a,b) as the finite ordered-pair weights,
+omitting empty relations. There is a positive-total cycle in
+this graph if and only if an actual concatenable reset cycle
+has positive total excess over lambda. One direction is monotonic.
+For the converse choose, on each arc of a positive cycle, an
+actual return within a sufficiently small fraction of the
+positive total margin. Endpoints are exactly the fixed reset
+profiles throughout, so these returns concatenate. This step
+does not treat the supremum as attained.
+
+In particular the component associated to a profile b has no
+dependence on the route by which the previous return ended.
+A strict clipping reset gives the same vertex and exact phase
+for all routes contributing to b. The next uncut reachability
+calculation is initialized with that singleton, and its entire
+finite prefix and eventual component are deterministic functions
+of b. A common additive shift of the two Bob scores carries
+forward separately and has no effect on the subset trajectory
+or on the return excess. Thus neither a component choice nor a
+supremum witness from one seed is reused at a different seed.
+
+Compute the sign test by enumerating the finite simple cycles.
+If there is no positive cycle, the unbounded-uncut branch of
+the prior reset formula gives V=lambda. Otherwise enumerate
+actual return cycles until finding one with rate r0>lambda,
+which terminates by the sign test. Apply the duration cutoff
+of §63 with that witnessed rate. Only finitely many actual
+cycles of bounded duration can beat it, and the one attaining
+the largest rate is found with exact field comparisons. This
+computes V. The bounded branch was settled in section 1.
+
+The same return computation decides whether an eventually periodic
+Alice word attains the value. The finite-score and strict V>lambda
+branches have periodic optimizers. At V=lambda, store for each
+nonempty C(a,b) whether its supremum is attained. This occurs
+exactly when the finite prefix finds an opportunity with that
+value, or the affine return excess on a nonempty open component
+piece is constant with that value. A nonconstant affine function
+cannot attain its supremum in the interior of an open interval.
+Since every cycle total in the supremum graph is nonpositive,
+an actual zero cycle exists exactly when the edges with attained
+supremum contain a zero-total cycle.
+
+To see necessity for eventual periodic attainment, fix its
+repeated Alice word. An all-uncut run of whole repetitions has
+nonzero displacement per period, since each phase step advances
+by alpha modulo one. Boundedness rules out infinitely many
+consecutive uncut repetitions. Hence the eventually periodic
+sequence has infinitely many resets. The pair consisting of the
+post-reset profile and the position in the repeated word takes
+finitely many values. At its first repetition the rule for the
+next word and phase repeats forever. The resulting reset cycle
+has the limiting gain of this Alice word, and thus zero excess
+at V=lambda. Conversely an actual zero cycle can be repeated,
+using the physical start comparison from section 1. In particular
+the algorithm also distinguishes an unattained zero supremum
+cycle from a periodic optimizer.
+
+7. Synchronized translations
+
+The proof also gives the following extension. Allow finitely many
+physical matrices. Suppose every nonconstant branch is an uncut
+translation by kappa_e with kappa_e/L in alpha+Z for common
+L>0 and irrational alpha in K∩(0,1). Constant branches count
+as resets. Suppose in addition that for field elements lambda,H
+and a vertex potential U the uncut steps obey
+tau_e=lambda+H kappa_e+U(v)-U(w). All these hypotheses can be
+checked from supplied L,alpha and field coefficients, using
+linear equations for the reward identity.
+
+Use the same finite heights, with the carry increased by
+the integer part of kappa_e/L. The mortality proof of §63.2
+depends only on the common irrational phase advance and
+closed guards, so applies with these finitely many translation
+choices. A constant branch has a single reset output and
+its mean gain is affine on each side of its singleton clipping
+threshold. Its occurrence at the threshold is a reset as well.
+Add these thresholds to D so isolated opportunities enter the
+finite prefix exactly. Nonconstant strict resets are as before.
+The uncut potential telescopes, adding U(start)-U(pre-reset)
+to the return excess, a fixed term on each opportunity.
+The same effective interval exchange and finite cycle comparison
+give exact values in this synchronized subclass.
+
+8. A primitive controller outside the earlier exact-value cases
+
+Take p=sqrt(2), q=1 and L=p+1. Alice has vertices a,b, a plus edge
+a→b, a minus edge b→a and a minus loop at a. Both Alice and Bob
+are primitive. For (kappa,tau) equal to (p,p) or (-1,-1) take
+
+    Q(kappa,tau) =
+      [[tau+kappa/2,   tau+kappa/2],
+       [tau-kappa/2+L, tau-kappa/2]].
+
+The exact phase update is clip_[0,L](x+kappa), the mean gain is
+tau-|x+kappa-x'|/2, and the interpolation gives lambda=0, H=1.
+There is no all-plus cycle. Uncut words of every length exist
+from phase zero at a. Use plus when x<1 and minus otherwise.
+The update is rotation by p modulo L on [0,L), and plus takes
+the phase above 1, so the compulsory minus from b is allowed.
+
+For any word put z=x+kappa-x'. The gain is
+(x'-x)+z-|z|/2, which is at most (x'-x)+z/2.
+There can be at most (n+1)/2 plus steps, since every plus is
+followed by a minus unless it ends the word. Summing the bound
+gives an asymptotic rate at most (p-1)/4. Repeating the plus-minus
+pair drives the phase to the two-cycle with phase p immediately
+before plus, and phase L immediately after plus. On that cycle
+the clipping displacement is p-1 on plus and zero on minus.
+The total mean gain per pair is (p-1)/2, so the exact value is
+(sqrt(2)-1)/4>lambda. The last minus may be at its closed guard
+endpoint. This example preserves the literal Bob minimization,
+the two-entry initial and terminal conventions, and the actual
+primitive Alice controller.
+
+Sources
+
+Meyerovitch–Young arXiv:2603.21449v1, equation (6) and Q6.1.
+Version 1 checked on 4 December 2026.
+https://arxiv.org/html/2603.21449v1#S4.E6
+Muchnik, Pritykin and Semenov, Sequences close to periodic,
+arXiv:0903.5316v1, Theorem 3.1.6.
+https://arxiv.org/abs/0903.5316v1
+Boshernitzan, Rank two interval exchange transformations,
+Ergodic Theory and Dynamical Systems 8 (1988), 379–394,
+Definition 2.7, Theorems 2.6, 2.16–2.17 and Remark 2.18.
+https://doi.org/10.1017/S0143385700004521
+Theory pin 7781fae0604ff9b7596142166e2d939d0e7d548f, compiler volume
+§20 and continuation §§63–64. Main pin 27ecda011575d3d91a8dfec6d221fb5cf47b2313,
+D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean.
