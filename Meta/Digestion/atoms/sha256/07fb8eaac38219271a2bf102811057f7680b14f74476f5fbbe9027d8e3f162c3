@@ -1,0 +1,10 @@
+**Observation 186.3 (Kept Kraus labels and the weighted tail certificate).** Let $L:E\to K$ be a contraction, $F=L^*L$, and keep $LXL^*$ with a distinct flag for the rest. The isometry $v\mapsto Lv\oplus\sqrt{I-F}\,v$ identifies this with the projective channel in §184 on the dilated environment. Its square root and Jordan product are the isometric images of the original operators, so the budget of (184.2) becomes
+$$
+B(F)=\operatorname{Tr}\Omega_g(I-F)+\tfrac{\kappa}{2}\sqrt{\operatorname{Tr}\sigma_E(I-F)}.
+$$
+At fixed permitted kept rank the support projection of $F$ minimizes this bound among filters with that support, since $F\le\operatorname{supp}F$ and both weights are positive. The true score of Theorem 186.1 can nevertheless increase under attenuation on that support.
+
+For a kept channel with multiple Kraus operators the effect alone gives insufficient information. Take input source $\tau\otimes\operatorname{diag}(3/4,1/4)$ and reference $\tau\otimes I_2/2$ with faithful $\tau$. The two kept Kraus operators $|h\rangle\langle0|,|h\rangle\langle1|$ have total effect $I$ and Jordan negative part zero. The input residual is $1/2$ with positive loss, while both output hypotheses equal $\tau\otimes|h\rangle\langle h|$. The isometric proof for a single kept Kraus operator generalizes if the multiple Kraus labels are retained coherently. Erasing that label changes the experiment even with all effect tails zero.
+
+Theorems 186.1–186.2 concern the product-reference slice. Their score limits are at most two by Pinsker. The general above-six compression problem remains open.
+

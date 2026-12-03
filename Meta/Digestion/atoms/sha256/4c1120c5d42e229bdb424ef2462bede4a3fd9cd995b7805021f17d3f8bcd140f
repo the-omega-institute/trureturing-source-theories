@@ -1,0 +1,4 @@
+## 186. Optimal attenuation and the loss scale of ordinary Petz testing
+
+All logarithms are natural and the score uses the unhalved trace norm. The true loss is the joint Umegaki divergence minus the retained divergence.
+

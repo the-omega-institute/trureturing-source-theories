@@ -1,0 +1,46 @@
+**Theorem 186.1 (Unique optimal attenuation on a fixed kept support).** Let $P,Q$ be retained states with $Q>0$, and on the environment set $s=\left(\begin{smallmatrix}q&b\\\bar b&1-q\end{smallmatrix}\right)>0$ with $0<q<1$. Take the physical source and reference
+$$
+\rho=P\otimes |0\rangle\langle0|,\qquad \sigma=Q\otimes s.
+$$
+Use the single kept Kraus operator $L_x=\sqrt{x}|h\rangle\langle0|$ for $0<x\le1$ and send the unsuccessful part to a distinct flag. The true loss and full residual after this channel are
+$$
+d_q(x)=x\log(1/q)+(1-x)\log\frac{1-x}{1-qx},
+\qquad e_q(x)=2x(1-q).
+$$
+The actual score $S_q(x)=4x^2(1-q)^2/d_q(x)$ has a unique maximizer $x_q\in(0,1)$, characterized by $2d_q(x_q)=x_qd'_q(x_q)$. In particular $S_q(x_q)>S_q(1)$. With $h=1-q\downarrow0$,
+$$
+x_q=\tfrac12+\tfrac h3+O(h^2),\qquad
+d_q(x_q)=\tfrac{h^2}{2}+O(h^3),\qquad
+S_q(x_q)=2-\tfrac{h^2}{9}+O(h^3).
+$$
+At the other endpoint,
+$$
+\frac{1-x_q}{q}\longrightarrow e^{-1},\qquad
+\frac{\log^2(1/q)}q\,\bigl(S_q(x_q)-S_q(1)\bigr)\longrightarrow 4e^{-1}
+\quad(q\downarrow0).
+$$
+
+*Proof.* The output source and reference are $P\otimes\operatorname{diag}(x,1-x)$ and $Q\otimes\operatorname{diag}(qx,1-qx)$. The recomputed return is $P\otimes\operatorname{diag}(qx,1-qx)$, so the retained divergences cancel. The formulas hold for every allowed coherence $b$ since the channel sends only the two occupation weights to the kept and flag outputs. Direct differentiation gives
+$$
+d'_q(x)=\log\frac{1-qx}{q(1-x)}-\frac{1-q}{1-qx},\qquad
+d''_q(x)=\frac{(1-q)^2}{(1-x)(1-qx)^2},\qquad d'''_q(x)>0.
+$$
+For $H(x)=2d_q(x)-xd'_q(x)$ we have $H(0)=0$, $H'(0)=d'_q(0)>0$, $H''=-xd'''_q<0$ and $H(1-)=-\infty$. This gives precisely one interior zero and the score derivative has the sign of $H$. On compact interior $x$ intervals the expansion is
+$$
+d_q(x)=\frac{h^2x}{2(1-x)}
++\frac{h^3x(1-2x)}{3(1-x)^2}
++\frac{h^4x((1-x)^3+x^3)}{4(1-x)^3}+O(h^5).
+$$
+It follows by the convergent power series for the two logarithms. Write $S_q=f_0+hf_1+h^2f_2+O(h^3)$. Then $f_0=8x(1-x)$, $f_1=-(16/3)x(1-2x)$, $f_2(1/2)=-1$. The implicit function theorem gives displacement $-hf'_1(1/2)/f''_0(1/2)=h/3$. Substitution gives the quadratic score coefficient $-1+8/9=-1/9$. Uniqueness ensures that the local optimizer describes the optimum over the entire allowed interval.
+
+For $q\downarrow0$, put $L=\log(1/q)$, $y=1-x_q$, $u=1-qx_q$. For each fixed interior $x$ one has $H(x)=xL+O_x(1)>0$ eventually. Hence $x_q\to1$. The stationary equation is
+$$
+\log(y/u)=-\frac{x_q}{1+y}\left(L+\frac{h}{u}\right).
+$$
+It implies $\log y/L\to-1$ and $yL\to0$. Adding $L$ to the identity then gives $\log(y/q)\to-1$. Finally
+$$
+x_q^2 L-d_q(x_q)=\frac{y x_q}{1+y}\left(\frac{h}{u}-yL\right),\qquad
+S_q(x_q)-S_q(1)=4h^2\frac{x_q^2L-d_q(x_q)}{L d_q(x_q)}.
+$$
+As $d_q(x_q)/L\to1$, these identities give the second endpoint constant. $\square$
+
