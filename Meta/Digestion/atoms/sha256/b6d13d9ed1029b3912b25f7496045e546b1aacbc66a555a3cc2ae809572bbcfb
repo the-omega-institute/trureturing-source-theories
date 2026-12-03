@@ -1,0 +1,72 @@
+### 11.2. A split by the fixed prefix charge
+
+Condition on the entire independent seed, including uniforms for
+later randomization. Let $Q_p$ be the now deterministic charge of
+the first $M_j-m$ actions, $g$ the branch's gain over the full passive
+row, $h_h$ its actual arm-$h$ work chance and $h=(h_0+h_1)/2$.
+Set $K=32\log(1/A_j)$, so $e^{-K/16}=A_j^2$.
+
+If $Q_p>K$, every record has $Q>K$. Equation (11.12) gives
+$h_h\ge1-CA_j^2$. Compare the branch with the deterministic schedule
+using the same prefix and $m$ fixed maximizing kicks. By (11.11)
+the branch improves on that reference by at most $2CA_j$. The
+reference's gain is at most
+$\gamma_jp_{\mathrm{work}}(Q_{\mathrm{ref}})\le\gamma_j$.
+For nonnegative $g$, division by the lower bound on $h$ gives
+
+$$
+g\le h(\gamma_j+CA_j).
+\tag{11.13}
+$$
+
+Negative gains satisfy this bound as well.
+
+If $Q_p\le K$, erase virtual requests until the first one taking
+their cumulative squared size above $2K$, and execute that request
+and all later requests. Evaluate the original request functions on
+the comparison experiment's own observations and virtual action
+record. The comparison prefix is passive. Its trigger cannot occur
+among the first $M_j-m$ runs, so at most $m$ runs remain, including
+the trigger run.
+
+Use common observation-and-seed coordinates, reconstructing each
+policy's executed actions separately. Let $E$ be the first nonzero
+virtual-request event. The original and erased laws in arm $h$
+have common mass $p_h$ on $E$, agree on $E^c$ and agree through the
+first request. The suppressed charge is at most $2K\mathbf1_E$.
+The KL chain rule and disintegration on $E$ give
+
+$$
+\begin{aligned}
+D_{\mathrm{KL}}(P_h\Vert P_h^{\mathrm{erase}})&\le Cw_jKp_h,\\
+\|P_h-P_h^{\mathrm{erase}}\|_{\mathrm{TV}}
+ &\le Cp_hA_j\sqrt K\le Ch_hA_j\sqrt K,\\
+\mathbb P_h^{\mathrm{erase}}(\mathrm{trigger})
+ &\le h_h[1+Ce^{-2K/16}+CA_j\sqrt K].
+\end{aligned}
+\tag{11.14}
+$$
+
+The last line uses that the trigger is $\{Q>2K\}$ on original
+coordinates and then applies (11.12) and total variation. For $p_h=0$
+the laws agree. The localization on $E$ is what preserves the factor
+$h_h$; global Pinsker alone would lose it.
+
+Through the triggering first window the erased and fully passive
+experiments have identical stopped-prefix laws. On no trigger their
+full laws agree. At every trigger, the posterior is therefore common,
+and (11.11) bounds continuation gain by
+$\mathcal B_j(mw_j)+CA_j$. Integrate under the equal-prior mixture,
+use (11.14), and return to the original experiment to obtain
+
+$$
+g\le h[\mathcal B_j(mw_j)+CA_j\sqrt{1+j}].
+\tag{11.15}
+$$
+
+If $h=0$, (11.12) forces zero charge almost surely and $g=0$.
+For all other branches use (11.13) or (11.15). Revealing the seed
+makes both risk and each arm's chance cost decompose exactly, and
+$\mathbb E_{\mathrm{seed}}h\le\alpha_j$. Averaging proves (11.4).
+Equality-feasible policies satisfy the same converse.
+

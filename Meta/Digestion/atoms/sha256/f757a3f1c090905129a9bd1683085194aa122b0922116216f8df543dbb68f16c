@@ -1,0 +1,31 @@
+**Theorem 11.3 (Attained rare-budget suffix coefficient).** Let
+$m_jw_j\to v$ with $0<v\le U$ and let $\alpha_j\to0$ at any rate.
+For inequalities or exact equalities in (11.1),
+
+$$
+\begin{aligned}
+R_j^{\mathrm{pass}}-R_j^{(m_j)}
+ &=\alpha_j\left[\max\{G(U),\mathcal B(v)\}+o(1)\right],\\
+R_j^{\mathrm{ind}}-R_j^{(m_j)}
+ &=\alpha_j\left[(\mathcal B(v)-G(U))_++o(1)\right].
+\end{aligned}
+\tag{11.8}
+$$
+
+Finite-row physical policies attain the coefficients with both work
+budgets exactly saturated. No relation between $\alpha_j$ and $A_j$
+is required. If $U>T$, there is a unique $v_{\mathrm{crit}}(U)\in(0,T)$
+such that $G(v_{\mathrm{crit}})=G(U)$. The feedback coefficient in
+the second line is positive exactly when $v>v_{\mathrm{crit}}$, and
+equals the unrestricted rare-budget coefficient when $v\ge T$.
+For the same physical design with total horizon $U=2$,
+
+$$
+v_{\mathrm{crit}}(2)\in(0.3809,0.3811),\qquad
+\mathcal B(1/2)-G(2)\in(0.00753,0.00755).
+\tag{11.9}
+$$
+
+For the original total horizon $U=1/2$, the feedback coefficient in
+(11.8) is zero for every $0<v\le U$.
+

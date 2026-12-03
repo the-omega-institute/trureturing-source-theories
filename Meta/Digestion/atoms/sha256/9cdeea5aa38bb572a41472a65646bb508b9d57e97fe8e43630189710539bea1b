@@ -1,0 +1,21 @@
+### 11.5. A sublinear bound for the exact finite-depth hierarchy
+
+Use precisely the ideal action laws of the joint-depth proof. For
+independent Haar phases $u_0,u_1$ and $0\le\theta\le B$, put
+$\eta=2^{-L^2}$,
+$a_0(\theta)=\sqrt{5/4-\cos\theta}$,
+$a_1(\theta)=\sqrt{1+\eta^2-2\eta\cos(L\theta)}$ and
+$D_\theta=2a_0(\theta)\cos(2\pi u_0)+2a_1(\theta)\cos(2\pi u_1)$.
+These centered symmetric laws have a common finite support bound.
+Write $I(\theta)=\mathbb ED_\theta^2$, $I(\theta_*)=d$ and
+
+$$
+\begin{gathered}
+r_\theta(s)=\tfrac12[\mathbb E|s+D_\theta|-|s|],\qquad V_0=0,\\
+V_m(s)=\max_{0\le\theta\le B}
+       \{r_\theta(s)+\mathbb EV_{m-1}(s+D_\theta)\},\qquad
+J_m=\int_{\mathbb R}V_m(s)\,ds-\frac{md}{2}.
+\end{gathered}
+\tag{11.18}
+$$
+

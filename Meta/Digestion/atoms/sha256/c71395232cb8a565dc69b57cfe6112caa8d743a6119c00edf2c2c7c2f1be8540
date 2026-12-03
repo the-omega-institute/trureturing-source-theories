@@ -1,0 +1,73 @@
+### 11.4. Exact physical attainment without a shrinking-band local limit
+
+Put $u=\min\{v,T\}$. In the remaining case $\mathcal B(v)>G(U)$,
+one has $u<U$. Choose
+$n_j=\min\{m_j,\lfloor T_j/w_j\rfloor\}$ and $k_j=M_j-n_j$.
+Then $n_jw_j\to u>0$ and $k_jw_j\to U-u>0$. Remain passive for
+the first $k_j$ completed runs. On activation use the fixed positive
+kick $x=\sqrt{q_j^\dagger}$ on all $n_j$ remaining runs, where
+$F_j(q_j^\dagger)=d_j$; otherwise remain passive. Uniform rate
+convergence and $d>c$ imply $\inf_jq_j^\dagger>0$ for large $j$.
+Since $n_j\le m_j$, this policy is in the required suffix class.
+Its activation rule ignores the next first window, while the
+decoder still receives that window.
+
+Let $\Lambda_j$ be the exact completed passive-prefix log likelihood.
+The independent-increment moments in (11.10) imply, under arm $h$,
+
+$$
+\Lambda_j\ \Longrightarrow\
+N((2h-1)c(U-u)/2,c(U-u)).
+$$
+
+For fixed $e>0$ define $A_+=\{e/2<\Lambda_j<e\}$ and
+$A_-=\{-e<\Lambda_j<-e/2\}$. Put
+
+$$
+\begin{gathered}
+\Delta_+=P_1(A_+)-P_0(A_+),\qquad
+\Delta_-=P_0(A_-)-P_1(A_-),\\
+a_+=\min\{1,\Delta_-/\Delta_+\},\qquad
+a_-=\min\{1,\Delta_+/\Delta_-\},\\
+z_j(e)=a_+P_h(A_+)+a_-P_h(A_-).
+\end{gathered}
+\tag{11.16}
+$$
+
+Exact tilting $dP_1=e^{\Lambda_j}dP_0$ makes both imbalances positive
+and the last mass independent of $h$, for all sufficiently large
+rows at each fixed $e$. The fixed-radius normal limit gives a
+positive lower bound on $z_j(e)$. From $1,1/2,\ldots,1/j$ take the
+smallest qualifying radius $e_j$ with positive imbalances and
+$z_j(e_j)\ge2\alpha_j$. Every fixed grid radius eventually qualifies,
+so $e_j$ exists eventually and tends to zero at any rate of
+$\alpha_j\to0$. This uses no local limit on a prescribed shrinking
+band and no finite-row arm-reflection identity.
+
+Conditional on activation and the completed prefix, fresh momenta
+on the active runs are independent standard normals in either arm.
+Consequently the actual work is $N(Q_j,4Q_j)$ with
+$Q_j=n_jq_j^\dagger$, and
+$p_j=\Phi(\sqrt{Q_j}/2)\to1$, with $p_j\ge1/2$. On $A_\pm$
+activate with independent probability
+$a_\pm\alpha_j/[p_jz_j(e_j)]\le1$. Thus, exactly at each sufficiently
+large finite row,
+
+$$
+\mathbb P_h(\mathrm{activation})=\frac{\alpha_j}{p_j},\qquad
+\mathbb P_h(W>0)=\frac{\alpha_j}{p_j}p_j=\alpha_j
+\quad(h=0,1).
+\tag{11.17}
+$$
+
+Without activation $W=0$. The acceptance kernel is common to the
+arms and adds no likelihood conditional on the observed prefix and
+seed. Every accepted prefix has $|\Lambda_j|\le e_j$. By (11.11)
+its conditional continuation gain is
+$H_j(n_jw_j,\Lambda_j)+O(A_j)=G(u)+o(1)$ uniformly. Averaging over
+the common mixture activation mass $\alpha_j/p_j$ gives gain
+$\alpha_j[\mathcal B(v)+o(1)]$. All work and all passive observations
+are retained. Taking the better of this policy and the independent
+optimizer proves (11.8) with exact budgets as well as inequalities.
+Strict monotonicity of $G$ on $(0,T)$ proves the threshold assertion.
+

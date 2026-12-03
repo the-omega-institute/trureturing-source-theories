@@ -2174,3 +2174,505 @@ The new expansion does not determine the unrestricted microscopic gap at $\delta
 The physical conditional moments, continuation comparison, erasure estimates and risk-neutral correction are inputs from §§7–8 at Theory pin `959a128a93dfa46d122d4eb9e14244df1dfcc224`. The simultaneous transfer and shrinking-horizon derivation, with the three audit qualifications made explicit above, are recorded in [proof.txt](../rotor-joint-shrinking-stop-20261204/proof.txt). This is an ordinary analytic proof relative to those physical inputs; no new Lean or kernel verification is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 11. Positive adaptive suffixes under physical signed-work budgets
+
+Use Definitions 1.1–1.2 and the exact-tie design of §9. Thus
+$L=1+\sqrt2$, $L'=1-\sqrt2$, $g=4\pi^2$, $\mu=2\sqrt2$,
+$r_j=L$, $\kappa=(L-L')^2\log(2)/(gL)$, $B=3.27$ and
+$b=B^2/(L\log(2))$. Put $A_j=e^{-g\mu j/2}$, $w_j=A_j^2$ and
+$U_j=M_jw_j\to U\in(0,\infty)$. The arm prior is equal and every run
+has a fresh physical preparation conditional on the arm. The two
+wrapped windows of every run, including zero-kick runs, and the
+revealed independent seed are available to the Bayes decoder. At an
+actual boundary the controller sees the current first window before
+choosing $|x_i|\le\sqrt b$. Momentum and realized work remain latent.
+The constraints are the two separate unconditional probabilities
+
+$$
+W=\sum_{i=1}^{M_j}(x_i^2+2x_iZ_i),\qquad
+\mathbb P_0(W>0)\le\alpha_j,\qquad
+\mathbb P_1(W>0)\le\alpha_j,\qquad 0<\alpha_j\le\tfrac12.
+\tag{11.1}
+$$
+
+Here $Z_i$ is the actual normalized pre-impulse momentum. Work is
+counted before the arm-0 Gibbs reset, and $W=0$ is uncharged.
+Probabilities in (11.1) integrate over the seed and the physical
+records; no budget is imposed separately on each realized prefix.
+
+Let $R_j^{(m)}$ be the infimum when the seed fixes the first $M_j-m$
+actions and the last $m$ actions can use all available observations
+and further independent randomization. Each class optimizes its own
+prefix and initial mixture. Thus $R_j^{(0)}=R_j^{\mathrm{ind}}$,
+$R_j^{(M_j)}=R_j^{\mathrm{fb}}$, and the classes are nested. Acquisition
+continues to the deterministic cap even when kicking stops.
+
+Retain both finite-row characters in $F_j$ from (7.1), with the same
+physical argument $q=x^2$ in both terms. Write
+
+$$
+\begin{gathered}
+c_j=F_j(0),\qquad d_j=\max_{0\le q\le b}F_j(q),\qquad
+T_j=\frac{4\log(d_j/c_j)}{d_j-c_j},\\
+R(s)=\Phi(-\sqrt{s}/2),\qquad G_j(u)=R(c_ju)-R(d_ju),\\
+\mathcal B_j(t)=\max_{0\le u\le t}G_j(u)
+              =G_j(\min\{t,T_j\}).
+\end{gathered}
+\tag{11.2}
+$$
+
+Denote their limits by $c,d,T,G,\mathcal B$. In this design
+$T\in(0.9679,0.9680)$. For a deterministic schedule $a$ with
+$Q(a)=\sum_i a_i^2>0$, its exact work chance in either arm is
+$p_{\mathrm{work}}(Q)=\Phi(\sqrt Q/2)$. With its exact gain
+$g_j(a)=R_j^{\mathrm{pass}}-R_j(a)$, §8.3 and (10.29) give
+
+$$
+\gamma_j=\max_{Q(a)>0}\frac{g_j(a)}{p_{\mathrm{work}}(Q(a))},\qquad
+R_j^{\mathrm{pass}}-R_j^{\mathrm{ind}}=\alpha_j\gamma_j,\qquad
+\gamma_j=G_j(U_j)+O(A_j).
+\tag{11.3}
+$$
+
+The same exact independent optimum holds for equality budgets. A
+maximizing deterministic schedule has charge of order $M_j$ and can
+be mixed with the passive schedule with probability
+$\alpha_j/p_{\mathrm{work}}(Q)$.
+
+**Theorem 11.1 (Finite-row suffix bound).** A constant $C$, depending
+on the fixed design and limiting horizon but not on the budget or
+suffix length, satisfies, for all sufficiently large rows and every
+$0\le m\le M_j$,
+
+$$
+R_j^{\mathrm{pass}}-R_j^{(m)}
+\le\alpha_j\max\left\{\gamma_j+CA_j,
+             \mathcal B_j(mw_j)+CA_j\sqrt{1+j}\right\}.
+\tag{11.4}
+$$
+
+The bound also holds when both constraints are exact equalities.
+
+**Theorem 11.2 (Proper subcritical suffixes).** If $U\le T$ and
+$0<\bar v<U$ is fixed, then, uniformly over $0<\alpha_j\le1/2$ and
+integers $m$ with $mw_j\le\bar v$,
+
+$$
+0\le R_j^{\mathrm{ind}}-R_j^{(m)}\le C_{\bar v}\alpha_jA_j.
+\tag{11.5}
+$$
+
+If $U<T$, the uniform small-horizon bound of Theorem A in the
+[joint-depth proof](../next-rotor-joint-stopping-scale-20261203/proof.txt)
+also gives, for $1\le m$ in this range,
+
+$$
+0\le R_j^{\mathrm{ind}}-R_j^{(m)}
+\le C_{\bar v}\alpha_j\min\{mw_j,A_j\}.
+\tag{11.6}
+$$
+
+These statements include exact equality budgets. In particular,
+at $U=1/2$, every fixed proper positive duration $0<v<U$ with
+$m_jw_j\to v$ has gain $O(\alpha_jA_j)$, without requiring
+$\alpha_j\to0$ or a lower bound on $\alpha_j$.
+
+There is also a sufficient condition for approaching the whole row.
+If $U<T$, $n_j=M_j-m_j$ and
+
+$$
+\frac{n_jw_j}{A_j\sqrt{1+j}}\longrightarrow\infty,
+\tag{11.7}
+$$
+
+then $R_j^{\mathrm{ind}}-R_j^{(m_j)}=O(\alpha_jA_j)$. At $n_j=0$
+the bound supplied here remains the unrestricted
+$O(\alpha_jA_j\sqrt{1+j})$ bound from (8.2). Neither its improvement
+to $O(\alpha_jA_j)$ at that endpoint nor a sharp transition scale is
+asserted.
+
+**Theorem 11.3 (Attained rare-budget suffix coefficient).** Let
+$m_jw_j\to v$ with $0<v\le U$ and let $\alpha_j\to0$ at any rate.
+For inequalities or exact equalities in (11.1),
+
+$$
+\begin{aligned}
+R_j^{\mathrm{pass}}-R_j^{(m_j)}
+ &=\alpha_j\left[\max\{G(U),\mathcal B(v)\}+o(1)\right],\\
+R_j^{\mathrm{ind}}-R_j^{(m_j)}
+ &=\alpha_j\left[(\mathcal B(v)-G(U))_++o(1)\right].
+\end{aligned}
+\tag{11.8}
+$$
+
+Finite-row physical policies attain the coefficients with both work
+budgets exactly saturated. No relation between $\alpha_j$ and $A_j$
+is required. If $U>T$, there is a unique $v_{\mathrm{crit}}(U)\in(0,T)$
+such that $G(v_{\mathrm{crit}})=G(U)$. The feedback coefficient in
+the second line is positive exactly when $v>v_{\mathrm{crit}}$, and
+equals the unrestricted rare-budget coefficient when $v\ge T$.
+For the same physical design with total horizon $U=2$,
+
+$$
+v_{\mathrm{crit}}(2)\in(0.3809,0.3811),\qquad
+\mathcal B(1/2)-G(2)\in(0.00753,0.00755).
+\tag{11.9}
+$$
+
+For the original total horizon $U=1/2$, the feedback coefficient in
+(11.8) is zero for every $0<v\le U$.
+
+### 11.1. Uniform physical inputs
+
+At an actual action boundary put
+$X=\log(p_{1,j}^x(Y_2\mid t)/p_{0,j}^x(Y_2\mid t))$. The first
+window and the action-selection kernel contribute no arm likelihood.
+The fourth-order cancellations of §8.1 give, uniformly in history,
+current first window, chosen action and arm,
+
+$$
+\begin{gathered}
+|X|\le CA_j,\qquad
+\mathbb E_hX=(2h-1)w_jF_j(x^2)/2+O(w_j^2),\\
+\mathbb E_hX^2=w_jF_j(x^2)+O(w_j^2),\qquad
+\mathbb E_hX^3=O(w_j^2),\qquad
+\mathbb E_h|X|^4=O(w_j^2),\\
+D_{\mathrm{KL}}(p_{h,j}^x(\cdot\mid t)\Vert
+                        p_{h,j}^0(\cdot\mid t))\le Cw_jx^2.
+\end{gathered}
+\tag{11.10}
+$$
+
+For posterior log odds $l$ and $n$ remaining runs, §8.1 bounds the
+gain of every causal continuation over the same passive continuation
+by $H_j(nw_j,l)+CA_j$, where
+
+$$
+H_j(u,l)=\int_{c_ju}^{d_ju}
+\frac{e^{-s/8-l^2/(2s)}}{4\sqrt{2\pi s}\cosh(l/2)}\,ds
+\le G_j(u).
+\tag{11.11}
+$$
+
+A fixed maximizing kick attains this comparison to $CA_j$. Thus an
+arbitrary continuation can improve on that fixed continuation by at
+most $2CA_j$, from every common prefix history. The estimate includes
+an already exposed first window. Its uniform error is essential:
+with terminal smoothing time $w_j$, the drifted heat-semigroup
+remainders sum to
+$\sum_{k<n}Cw_j^2[1+(w_j+kd_jw_j)^{-3/2}]=O(A_j)$; removal of the
+smoothing has the same order. This uses the signed third moment in
+(11.10), not just a third absolute-moment bound.
+
+On a complete observed record and seed, all requested actions are
+fixed. The actual conditional momentum density relative to product
+standard Gaussians is a product of mean-one factors $1+O(A_j)$.
+Its second moment and reciprocal first moment are bounded by
+$(1+Cw_j)^{M_j}\le C$. Reference work is $N(Q,4Q)$ for $Q>0$.
+Cauchy–Schwarz therefore gives the actual conditional bounds
+
+$$
+\mathbb P_h(W>0\mid\mathrm{record})\ge c_{\mathrm{work}}>0,
+\qquad
+\mathbb P_h(W\le0\mid\mathrm{record})\le Ce^{-Q/16}
+\quad(Q>0).
+\tag{11.12}
+$$
+
+At $Q=0$ work is exactly zero. On any fixed seed branch, if its
+unconditional arm-$h$ work chance is $h_h$, then
+$\mathbb P_h(Q>0)\le Ch_h$ and
+$\mathbb P_h(Q>K)\le h_h/(1-Ce^{-K/16})$ for sufficiently large $K$.
+These statements retain action/readout/momentum dependence; they do
+not identify positive work with activation or positive charge.
+
+### 11.2. A split by the fixed prefix charge
+
+Condition on the entire independent seed, including uniforms for
+later randomization. Let $Q_p$ be the now deterministic charge of
+the first $M_j-m$ actions, $g$ the branch's gain over the full passive
+row, $h_h$ its actual arm-$h$ work chance and $h=(h_0+h_1)/2$.
+Set $K=32\log(1/A_j)$, so $e^{-K/16}=A_j^2$.
+
+If $Q_p>K$, every record has $Q>K$. Equation (11.12) gives
+$h_h\ge1-CA_j^2$. Compare the branch with the deterministic schedule
+using the same prefix and $m$ fixed maximizing kicks. By (11.11)
+the branch improves on that reference by at most $2CA_j$. The
+reference's gain is at most
+$\gamma_jp_{\mathrm{work}}(Q_{\mathrm{ref}})\le\gamma_j$.
+For nonnegative $g$, division by the lower bound on $h$ gives
+
+$$
+g\le h(\gamma_j+CA_j).
+\tag{11.13}
+$$
+
+Negative gains satisfy this bound as well.
+
+If $Q_p\le K$, erase virtual requests until the first one taking
+their cumulative squared size above $2K$, and execute that request
+and all later requests. Evaluate the original request functions on
+the comparison experiment's own observations and virtual action
+record. The comparison prefix is passive. Its trigger cannot occur
+among the first $M_j-m$ runs, so at most $m$ runs remain, including
+the trigger run.
+
+Use common observation-and-seed coordinates, reconstructing each
+policy's executed actions separately. Let $E$ be the first nonzero
+virtual-request event. The original and erased laws in arm $h$
+have common mass $p_h$ on $E$, agree on $E^c$ and agree through the
+first request. The suppressed charge is at most $2K\mathbf1_E$.
+The KL chain rule and disintegration on $E$ give
+
+$$
+\begin{aligned}
+D_{\mathrm{KL}}(P_h\Vert P_h^{\mathrm{erase}})&\le Cw_jKp_h,\\
+\|P_h-P_h^{\mathrm{erase}}\|_{\mathrm{TV}}
+ &\le Cp_hA_j\sqrt K\le Ch_hA_j\sqrt K,\\
+\mathbb P_h^{\mathrm{erase}}(\mathrm{trigger})
+ &\le h_h[1+Ce^{-2K/16}+CA_j\sqrt K].
+\end{aligned}
+\tag{11.14}
+$$
+
+The last line uses that the trigger is $\{Q>2K\}$ on original
+coordinates and then applies (11.12) and total variation. For $p_h=0$
+the laws agree. The localization on $E$ is what preserves the factor
+$h_h$; global Pinsker alone would lose it.
+
+Through the triggering first window the erased and fully passive
+experiments have identical stopped-prefix laws. On no trigger their
+full laws agree. At every trigger, the posterior is therefore common,
+and (11.11) bounds continuation gain by
+$\mathcal B_j(mw_j)+CA_j$. Integrate under the equal-prior mixture,
+use (11.14), and return to the original experiment to obtain
+
+$$
+g\le h[\mathcal B_j(mw_j)+CA_j\sqrt{1+j}].
+\tag{11.15}
+$$
+
+If $h=0$, (11.12) forces zero charge almost surely and $g=0$.
+For all other branches use (11.13) or (11.15). Revealing the seed
+makes both risk and each arm's chance cost decompose exactly, and
+$\mathbb E_{\mathrm{seed}}h\le\alpha_j$. Averaging proves (11.4).
+Equality-feasible policies satisfy the same converse.
+
+### 11.3. The subcritical gap and the rare-budget converse
+
+The function $G$ increases strictly to $T$ and decreases strictly
+after $T$. If $U\le T$ and $\bar v<U$, then
+$\mathcal B(\bar v)=G(\bar v)<G(U)$. Uniform convergence of the
+rates, (11.3), and $A_j\sqrt{1+j}\to0$ show that the second term in
+(11.4) is below $\gamma_j$ for all $mw_j\le\bar v$ and sufficiently
+large rows. Subtract (11.3) to obtain (11.5). Nesting gives its
+nonnegative lower bound for both budget classes.
+
+For $U<T$, Theorem A of the joint-depth proof supplies
+$C\alpha_jmw_j$ whenever $mw_j\le\delta_0$ for a fixed
+$\delta_0>0$. Apply it when $mw_j\le A_j$ and apply (11.5) otherwise;
+this proves (11.6). No fixed-depth asymptotic remainder is used.
+
+For (11.7), $G_j'$ has a uniform positive lower bound near $U<T$.
+When $m_jw_j$ approaches $U_j$,
+$G_j(U_j)-\mathcal B_j(m_jw_j)\ge c_*n_jw_j$; away from $U$ the
+gap is bounded below by a positive constant. Condition (11.7)
+therefore makes (11.15) smaller than $h\gamma_j$, and (11.13)
+gives the asserted $O(\alpha_jA_j)$ bound.
+
+For $m_jw_j\to v>0$, (11.4) and (11.3) give the converse in (11.8).
+The independent optimizer already attains the coefficient $G(U)$
+with both budgets exact. It remains to attain $\mathcal B(v)$ when
+that number is strictly larger than $G(U)$.
+
+### 11.4. Exact physical attainment without a shrinking-band local limit
+
+Put $u=\min\{v,T\}$. In the remaining case $\mathcal B(v)>G(U)$,
+one has $u<U$. Choose
+$n_j=\min\{m_j,\lfloor T_j/w_j\rfloor\}$ and $k_j=M_j-n_j$.
+Then $n_jw_j\to u>0$ and $k_jw_j\to U-u>0$. Remain passive for
+the first $k_j$ completed runs. On activation use the fixed positive
+kick $x=\sqrt{q_j^\dagger}$ on all $n_j$ remaining runs, where
+$F_j(q_j^\dagger)=d_j$; otherwise remain passive. Uniform rate
+convergence and $d>c$ imply $\inf_jq_j^\dagger>0$ for large $j$.
+Since $n_j\le m_j$, this policy is in the required suffix class.
+Its activation rule ignores the next first window, while the
+decoder still receives that window.
+
+Let $\Lambda_j$ be the exact completed passive-prefix log likelihood.
+The independent-increment moments in (11.10) imply, under arm $h$,
+
+$$
+\Lambda_j\ \Longrightarrow\
+N((2h-1)c(U-u)/2,c(U-u)).
+$$
+
+For fixed $e>0$ define $A_+=\{e/2<\Lambda_j<e\}$ and
+$A_-=\{-e<\Lambda_j<-e/2\}$. Put
+
+$$
+\begin{gathered}
+\Delta_+=P_1(A_+)-P_0(A_+),\qquad
+\Delta_-=P_0(A_-)-P_1(A_-),\\
+a_+=\min\{1,\Delta_-/\Delta_+\},\qquad
+a_-=\min\{1,\Delta_+/\Delta_-\},\\
+z_j(e)=a_+P_h(A_+)+a_-P_h(A_-).
+\end{gathered}
+\tag{11.16}
+$$
+
+Exact tilting $dP_1=e^{\Lambda_j}dP_0$ makes both imbalances positive
+and the last mass independent of $h$, for all sufficiently large
+rows at each fixed $e$. The fixed-radius normal limit gives a
+positive lower bound on $z_j(e)$. From $1,1/2,\ldots,1/j$ take the
+smallest qualifying radius $e_j$ with positive imbalances and
+$z_j(e_j)\ge2\alpha_j$. Every fixed grid radius eventually qualifies,
+so $e_j$ exists eventually and tends to zero at any rate of
+$\alpha_j\to0$. This uses no local limit on a prescribed shrinking
+band and no finite-row arm-reflection identity.
+
+Conditional on activation and the completed prefix, fresh momenta
+on the active runs are independent standard normals in either arm.
+Consequently the actual work is $N(Q_j,4Q_j)$ with
+$Q_j=n_jq_j^\dagger$, and
+$p_j=\Phi(\sqrt{Q_j}/2)\to1$, with $p_j\ge1/2$. On $A_\pm$
+activate with independent probability
+$a_\pm\alpha_j/[p_jz_j(e_j)]\le1$. Thus, exactly at each sufficiently
+large finite row,
+
+$$
+\mathbb P_h(\mathrm{activation})=\frac{\alpha_j}{p_j},\qquad
+\mathbb P_h(W>0)=\frac{\alpha_j}{p_j}p_j=\alpha_j
+\quad(h=0,1).
+\tag{11.17}
+$$
+
+Without activation $W=0$. The acceptance kernel is common to the
+arms and adds no likelihood conditional on the observed prefix and
+seed. Every accepted prefix has $|\Lambda_j|\le e_j$. By (11.11)
+its conditional continuation gain is
+$H_j(n_jw_j,\Lambda_j)+O(A_j)=G(u)+o(1)$ uniformly. Averaging over
+the common mixture activation mass $\alpha_j/p_j$ gives gain
+$\alpha_j[\mathcal B(v)+o(1)]$. All work and all passive observations
+are retained. Taking the better of this policy and the independent
+optimizer proves (11.8) with exact budgets as well as inequalities.
+Strict monotonicity of $G$ on $(0,T)$ proves the threshold assertion.
+
+### 11.5. A sublinear bound for the exact finite-depth hierarchy
+
+Use precisely the ideal action laws of the joint-depth proof. For
+independent Haar phases $u_0,u_1$ and $0\le\theta\le B$, put
+$\eta=2^{-L^2}$,
+$a_0(\theta)=\sqrt{5/4-\cos\theta}$,
+$a_1(\theta)=\sqrt{1+\eta^2-2\eta\cos(L\theta)}$ and
+$D_\theta=2a_0(\theta)\cos(2\pi u_0)+2a_1(\theta)\cos(2\pi u_1)$.
+These centered symmetric laws have a common finite support bound.
+Write $I(\theta)=\mathbb ED_\theta^2$, $I(\theta_*)=d$ and
+
+$$
+\begin{gathered}
+r_\theta(s)=\tfrac12[\mathbb E|s+D_\theta|-|s|],\qquad V_0=0,\\
+V_m(s)=\max_{0\le\theta\le B}
+       \{r_\theta(s)+\mathbb EV_{m-1}(s+D_\theta)\},\qquad
+J_m=\int_{\mathbb R}V_m(s)\,ds-\frac{md}{2}.
+\end{gathered}
+\tag{11.18}
+$$
+
+**Theorem 11.4 (Sublinear ideal hierarchy).** There is a constant
+$C<\infty$ such that
+
+$$
+0\le J_m\le C\sqrt{m\log(m+2)},\qquad J_m/m\longrightarrow0.
+\tag{11.19}
+$$
+
+**Proof.** Let $U_m(s)=|s|+2V_m(s)$ and let
+$U_m^*(s)=\mathbb E|s+D_{\theta_*,1}+\cdots+D_{\theta_*,m}|$ for
+independent increments. Then
+$U_m(s)=\max_\theta\mathbb EU_{m-1}(s+D_\theta)$ and
+$U_m\ge U_m^*\ge|s|$. Backward conditioning identifies $U_m$ with
+the supremum of $\mathbb E|s+S_m|$ for causal choices of centered
+bounded increments.
+
+For $t\ge1$ put $\psi_t(s)=\mathbb E|s+\sqrt{dt}N|$. It is convex
+and $\|\psi_t^{(4)}\|_\infty\le Ct^{-3/2}$. Taylor expansion through
+degree three, symmetry and $\mathbb ED_\theta^2\le d$ give
+
+$$
+\mathbb E\psi_t(s+D_\theta)
+\le\psi_t(s)+\frac d2\psi_t''(s)+Ct^{-3/2}
+\le\psi_{t+1}(s)+C't^{-3/2}.
+$$
+
+The last comparison follows from the same expansion for an independent
+$N(0,d)$ increment. At $\theta_*$ both comparisons have two-sided
+absolute error $Ct^{-3/2}$. Since
+$|s|\le\psi_1(s)\le|s|+C$ and $\sum_{t\ge1}t^{-3/2}<\infty$,
+monotone induction bounds the controlled and fixed recursions against
+the same $\psi_{m+1}$, giving
+$0\le U_m(s)-U_m^*(s)\le C_0$ uniformly in $s,m$.
+
+Azuma–Hoeffding for each controlled bounded-increment martingale,
+and the mean-zero crossing identity, also give
+$U_m(s)-|s|\le C_1\sqrt m\exp[-s^2/(C_2m)]$. For $s\ge0$ the
+identity is
+$\mathbb E|s+S_m|-s=2\int_s^\infty\mathbb P(S_m<-z)\,dz$;
+the other half-line is analogous. Therefore
+
+$$
+0\le U_m-U_m^*
+\le\min\{C_0,C_1\sqrt m\,e^{-s^2/(C_2m)}\}.
+$$
+
+For the fixed policy,
+$\int_{\mathbb R}(U_m^*(s)-|s|)/2\,ds
+=\mathbb E(S_m^*)^2/2=md/2$. Hence
+$J_m=\tfrac12\int(U_m-U_m^*)$. Split at
+$|s|=\sqrt{K_0m\log(m+2)}$ with $K_0>2C_2$. The uniform bound
+controls the inner integral by $C\sqrt{m\log(m+2)}$, and the
+Gaussian tail makes the outer integral bounded. This proves
+(11.19). $\square$
+
+The strict increase of $J_m$ proved in the joint-depth proof is
+compatible with (11.19). This theorem concerns the exact limiting
+recursion. It does not insert $m_j\to\infty$ into that proof's
+nonuniform fixed-depth physical expansion. The physical joint-limit
+claims (11.4)–(11.8) have their separate proofs above. Boundedness of
+$J_m$, and the sharp microscopic physical remainder for positive
+suffix duration, remain unresolved here.
+
+### 11.6. Sources, verification and limits
+
+The physical conditional moments, posterior-uniform continuation
+comparison, latent-work bounds and exact independent optimization
+are reused from §§8.1–8.3 and (10.29). The policy class, the uniform
+small-horizon estimate used in (11.6), and the exact ideal recursion
+are from the [joint-depth proof](../next-rotor-joint-stopping-scale-20261203/proof.txt).
+The two-band balancing construction is the exact physical method
+of §3, applied here at a deterministic completed prefix with a
+restricted remaining suffix.
+
+The [proof](../next-rotor-positive-mesoscopic-feedback-20261204/proof.txt)
+provides the seed-branch split, the strict-gap improvement, the
+attained suffix coefficient and the sublinear hierarchy estimate.
+The [independent audit](../next-rotor-positive-mesoscopic-feedback-20261204/independent-audit.txt)
+checks these claims relative to this theory at pin
+`59eed46b006e3b8ad57abcabc29d14ce9a168011`.
+The [interval replay](../next-rotor-positive-mesoscopic-feedback-20261204/replay.py),
+using Python 3.12 or newer and mpmath, certifies the rate maximum,
+$T\in(0.9679,0.9680)$, $G(1/2)-G(1/4)>0.0206$ and (11.9).
+It uses an explicit Taylor-integral remainder for Gaussian tails;
+it is neither a simulation nor a verification of the analytic proof.
+
+These are ordinary analytic results under the stated physical model.
+No new Lean/kernel verification, literature novelty, sharp
+$O(\alpha_jA_j)$ lower bound, or unrestricted higher-order expansion
+outside §10's transfer window is claimed. The first-order result
+(11.8) requires $\alpha_j\to0$; the finite-row bounds (11.4)–(11.6)
+do not. Equality of first-order coefficients leaves room for the
+strict finite-row separations established in §9 and the joint-depth
+proof.
+
+## 追加锚（本行以下为增补区）

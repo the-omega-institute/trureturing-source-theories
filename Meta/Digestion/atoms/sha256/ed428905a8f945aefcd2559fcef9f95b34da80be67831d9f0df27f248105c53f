@@ -1,0 +1,27 @@
+### 11.3. The subcritical gap and the rare-budget converse
+
+The function $G$ increases strictly to $T$ and decreases strictly
+after $T$. If $U\le T$ and $\bar v<U$, then
+$\mathcal B(\bar v)=G(\bar v)<G(U)$. Uniform convergence of the
+rates, (11.3), and $A_j\sqrt{1+j}\to0$ show that the second term in
+(11.4) is below $\gamma_j$ for all $mw_j\le\bar v$ and sufficiently
+large rows. Subtract (11.3) to obtain (11.5). Nesting gives its
+nonnegative lower bound for both budget classes.
+
+For $U<T$, Theorem A of the joint-depth proof supplies
+$C\alpha_jmw_j$ whenever $mw_j\le\delta_0$ for a fixed
+$\delta_0>0$. Apply it when $mw_j\le A_j$ and apply (11.5) otherwise;
+this proves (11.6). No fixed-depth asymptotic remainder is used.
+
+For (11.7), $G_j'$ has a uniform positive lower bound near $U<T$.
+When $m_jw_j$ approaches $U_j$,
+$G_j(U_j)-\mathcal B_j(m_jw_j)\ge c_*n_jw_j$; away from $U$ the
+gap is bounded below by a positive constant. Condition (11.7)
+therefore makes (11.15) smaller than $h\gamma_j$, and (11.13)
+gives the asserted $O(\alpha_jA_j)$ bound.
+
+For $m_jw_j\to v>0$, (11.4) and (11.3) give the converse in (11.8).
+The independent optimizer already attains the coefficient $G(U)$
+with both budgets exact. It remains to attain $\mathcal B(v)$ when
+that number is strictly larger than $G(U)$.
+

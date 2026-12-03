@@ -1,0 +1,32 @@
+### 11.6. Sources, verification and limits
+
+The physical conditional moments, posterior-uniform continuation
+comparison, latent-work bounds and exact independent optimization
+are reused from §§8.1–8.3 and (10.29). The policy class, the uniform
+small-horizon estimate used in (11.6), and the exact ideal recursion
+are from the [joint-depth proof](../next-rotor-joint-stopping-scale-20261203/proof.txt).
+The two-band balancing construction is the exact physical method
+of §3, applied here at a deterministic completed prefix with a
+restricted remaining suffix.
+
+The [proof](../next-rotor-positive-mesoscopic-feedback-20261204/proof.txt)
+provides the seed-branch split, the strict-gap improvement, the
+attained suffix coefficient and the sublinear hierarchy estimate.
+The [independent audit](../next-rotor-positive-mesoscopic-feedback-20261204/independent-audit.txt)
+checks these claims relative to this theory at pin
+`59eed46b006e3b8ad57abcabc29d14ce9a168011`.
+The [interval replay](../next-rotor-positive-mesoscopic-feedback-20261204/replay.py),
+using Python 3.12 or newer and mpmath, certifies the rate maximum,
+$T\in(0.9679,0.9680)$, $G(1/2)-G(1/4)>0.0206$ and (11.9).
+It uses an explicit Taylor-integral remainder for Gaussian tails;
+it is neither a simulation nor a verification of the analytic proof.
+
+These are ordinary analytic results under the stated physical model.
+No new Lean/kernel verification, literature novelty, sharp
+$O(\alpha_jA_j)$ lower bound, or unrestricted higher-order expansion
+outside §10's transfer window is claimed. The first-order result
+(11.8) requires $\alpha_j\to0$; the finite-row bounds (11.4)–(11.6)
+do not. Equality of first-order coefficients leaves room for the
+strict finite-row separations established in §9 and the joint-depth
+proof.
+

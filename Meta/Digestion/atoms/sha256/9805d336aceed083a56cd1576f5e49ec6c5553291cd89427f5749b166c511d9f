@@ -1,0 +1,64 @@
+### 11.1. Uniform physical inputs
+
+At an actual action boundary put
+$X=\log(p_{1,j}^x(Y_2\mid t)/p_{0,j}^x(Y_2\mid t))$. The first
+window and the action-selection kernel contribute no arm likelihood.
+The fourth-order cancellations of §8.1 give, uniformly in history,
+current first window, chosen action and arm,
+
+$$
+\begin{gathered}
+|X|\le CA_j,\qquad
+\mathbb E_hX=(2h-1)w_jF_j(x^2)/2+O(w_j^2),\\
+\mathbb E_hX^2=w_jF_j(x^2)+O(w_j^2),\qquad
+\mathbb E_hX^3=O(w_j^2),\qquad
+\mathbb E_h|X|^4=O(w_j^2),\\
+D_{\mathrm{KL}}(p_{h,j}^x(\cdot\mid t)\Vert
+                        p_{h,j}^0(\cdot\mid t))\le Cw_jx^2.
+\end{gathered}
+\tag{11.10}
+$$
+
+For posterior log odds $l$ and $n$ remaining runs, §8.1 bounds the
+gain of every causal continuation over the same passive continuation
+by $H_j(nw_j,l)+CA_j$, where
+
+$$
+H_j(u,l)=\int_{c_ju}^{d_ju}
+\frac{e^{-s/8-l^2/(2s)}}{4\sqrt{2\pi s}\cosh(l/2)}\,ds
+\le G_j(u).
+\tag{11.11}
+$$
+
+A fixed maximizing kick attains this comparison to $CA_j$. Thus an
+arbitrary continuation can improve on that fixed continuation by at
+most $2CA_j$, from every common prefix history. The estimate includes
+an already exposed first window. Its uniform error is essential:
+with terminal smoothing time $w_j$, the drifted heat-semigroup
+remainders sum to
+$\sum_{k<n}Cw_j^2[1+(w_j+kd_jw_j)^{-3/2}]=O(A_j)$; removal of the
+smoothing has the same order. This uses the signed third moment in
+(11.10), not just a third absolute-moment bound.
+
+On a complete observed record and seed, all requested actions are
+fixed. The actual conditional momentum density relative to product
+standard Gaussians is a product of mean-one factors $1+O(A_j)$.
+Its second moment and reciprocal first moment are bounded by
+$(1+Cw_j)^{M_j}\le C$. Reference work is $N(Q,4Q)$ for $Q>0$.
+Cauchy–Schwarz therefore gives the actual conditional bounds
+
+$$
+\mathbb P_h(W>0\mid\mathrm{record})\ge c_{\mathrm{work}}>0,
+\qquad
+\mathbb P_h(W\le0\mid\mathrm{record})\le Ce^{-Q/16}
+\quad(Q>0).
+\tag{11.12}
+$$
+
+At $Q=0$ work is exactly zero. On any fixed seed branch, if its
+unconditional arm-$h$ work chance is $h_h$, then
+$\mathbb P_h(Q>0)\le Ch_h$ and
+$\mathbb P_h(Q>K)\le h_h/(1-Ce^{-K/16})$ for sufficiently large $K$.
+These statements retain action/readout/momentum dependence; they do
+not identify positive work with activation or positive charge.
+

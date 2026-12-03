@@ -1,0 +1,38 @@
+**Theorem 11.2 (Proper subcritical suffixes).** If $U\le T$ and
+$0<\bar v<U$ is fixed, then, uniformly over $0<\alpha_j\le1/2$ and
+integers $m$ with $mw_j\le\bar v$,
+
+$$
+0\le R_j^{\mathrm{ind}}-R_j^{(m)}\le C_{\bar v}\alpha_jA_j.
+\tag{11.5}
+$$
+
+If $U<T$, the uniform small-horizon bound of Theorem A in the
+[joint-depth proof](../next-rotor-joint-stopping-scale-20261203/proof.txt)
+also gives, for $1\le m$ in this range,
+
+$$
+0\le R_j^{\mathrm{ind}}-R_j^{(m)}
+\le C_{\bar v}\alpha_j\min\{mw_j,A_j\}.
+\tag{11.6}
+$$
+
+These statements include exact equality budgets. In particular,
+at $U=1/2$, every fixed proper positive duration $0<v<U$ with
+$m_jw_j\to v$ has gain $O(\alpha_jA_j)$, without requiring
+$\alpha_j\to0$ or a lower bound on $\alpha_j$.
+
+There is also a sufficient condition for approaching the whole row.
+If $U<T$, $n_j=M_j-m_j$ and
+
+$$
+\frac{n_jw_j}{A_j\sqrt{1+j}}\longrightarrow\infty,
+\tag{11.7}
+$$
+
+then $R_j^{\mathrm{ind}}-R_j^{(m_j)}=O(\alpha_jA_j)$. At $n_j=0$
+the bound supplied here remains the unrestricted
+$O(\alpha_jA_j\sqrt{1+j})$ bound from (8.2). Neither its improvement
+to $O(\alpha_jA_j)$ at that endpoint nor a sharp transition scale is
+asserted.
+
