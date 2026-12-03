@@ -1,0 +1,4 @@
+## 52. Recoverability near cold entropy saturation
+
+Keep the notation of §§46 and 50, with $0<s<1/2$ and the normalized purifying conditional states $\omega_0,\omega_1$. Write $v=u/[s(1-s)]$. The following inequality controls the actual conditional states when the cold measurement nearly preserves their Holevo information.
+

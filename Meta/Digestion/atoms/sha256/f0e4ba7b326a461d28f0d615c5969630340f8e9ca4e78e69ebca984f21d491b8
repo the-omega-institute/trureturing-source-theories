@@ -1,0 +1,11 @@
+**定理 52.1 (Quantitative conditional-state separation).** For every complex two-mode density, $0\le v\le1$ and
+$$
+H_s(u)-K\ge \frac{s(1-s)v^2}{4}\,\|\omega_0-\omega_1\|_1^2
+\ge s(1-s)v^2(1-v)^2 .
+$$
+This includes singular joint states.
+
+*Proof.* The identity $s(1-s)-u=\|\rho^{1/4}(P_0-sI)\rho^{1/4}\|_2^2$ follows by expanding the square and using $\operatorname{Tr}(\rho P_0)=s$ and $\operatorname{Tr}(\sqrt{\rho}P_0\sqrt{\rho}P_0)=s-u$. For the second cold measurement apply the universal rotated Petz inequality to both conditional states with reference $\rho=(s\omega_0+(1-s)\omega_1)$. Each conditional state is supported on the reference. The classical reference commutes with all measurement outputs. Therefore the common universal recovery acts on outcome $j$ as $\omega_j\mapsto\mathcal U(\omega_j)$, where $\mathcal U$ averages unitary conjugations by powers of $\rho$ on its support. This map is trace-norm contractive and fixes $\rho$. [Junge–Renner–Sutter–Wilde–Winter v3, Theorem 2.1 and Remark 2.2](https://arxiv.org/abs/1509.07127v3)
+
+Put $D=\omega_0-\omega_1$. The recovered average is $\rho$. The two conditional measurement laws have difference $(1-v)(1,-1)$, so the recovered conditional states have difference $(1-v)\mathcal U(D)$. Their errors are thus $(1-s)(D-(1-v)\mathcal U(D))$ and $-s(D-(1-v)\mathcal U(D))$. The trace norm of the common factor is at least $v\|D\|_1$. The relative entropy loss of each conditional is at least one quarter of its squared trace-norm error by the universal fidelity bound and the Fuchs–van de Graaf inequality. Weighting by $s,1-s$ proves the first estimate. The output measurements have trace-norm difference $2(1-v)$ and contractivity gives the second estimate.
+

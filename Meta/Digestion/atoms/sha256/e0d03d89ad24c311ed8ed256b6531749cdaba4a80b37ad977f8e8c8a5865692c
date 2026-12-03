@@ -1,0 +1,4 @@
+**推论 52.3 (Rare-mode near saturation).** If in addition $H_s(u)-K=o(s)$ and $\liminf u/s>0$, then $\liminf E_r/s\ge9/4$. The same is true under the single hypothesis $h(s)-K=o(s)$, with the same matching family.
+
+*Proof.* In the first case Theorem 52.1 gives $\|\omega_0-\omega_1\|_1\to0$ and hence $v\to1$, so $u/s\to1$. In the second case $H_s(u)\le h(s)$ by the measured mutual information identity. Uniformly in $0\le u\le s$, $H_s(u)=u\log(1/s)+O(s)$ by expanding binary entropy and bounding $u\log(s/u)$ by $s/e$. Comparing with $h(s)=s\log(1/s)+O(s)$ gives $u/s\to1$ again. Apply Theorem 52.2.
+
