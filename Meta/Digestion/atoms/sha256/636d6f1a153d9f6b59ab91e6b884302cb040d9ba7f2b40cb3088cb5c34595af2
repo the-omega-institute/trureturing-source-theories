@@ -1,0 +1,4 @@
+## 47. Spectral control of cold pinching entropy
+
+Use the signed CAR conventions of §§45–46. Let $u$ be the squared Hilbert–Schmidt norm of the cold off-block of $\sqrt\rho$ in a cold marginal eigenbasis, and let $K=S(P_\sigma\rho)-S(\rho)$ for the corresponding pinch.
+
