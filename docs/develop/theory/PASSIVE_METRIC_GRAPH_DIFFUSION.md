@@ -2991,3 +2991,352 @@ Finally, an exact-query policy can draw the prescribed parameter-independent add
 The reusable input is the unitary determinant interpolation estimate, with the Gelfand–Tsetlin minor law and Prékopa's marginal theorem supplying its Laplace bounds. The physical realization, strict reflected-heat determinants, static identity and sequential conditioning are those of §§50–53 and 56–58. The present result removes all relative timing restrictions for sufficiently late causal schedules at every $q\ge2$. For $q=2$ it is covered by the stronger §56 theorem at arbitrary positive ages. For general $q>2$, schedules mixing early and late ages remain outside this uniform-risk argument; §53's zero-exact-success result still applies at arbitrary positive ages. GPT Pro independently checked the orbital interpolation, pairwise determinant bound and sequential conditioning. The result is an analytic proof. Lean formalization remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 60. Arbitrary positive causal heat ages on one physical Kirchhoff chart
+
+Theorem 55.1 treats a whole bounded positive-time window, including its zero-age compactification. Theorem 59.2 treats arbitrarily spread all-late schedules. The following result joins these regimes, with one prior fixed before the schedule, without a prescribed separating time or a small-rate approximation. The reference text is §§55 and 59 at theory dev `60fb26cc83146bf11aa9bcb2c549730724f17501`.
+
+**Theorem 60.1 (One fixed physical prior for all positive causal ages).** Fix an integer $q\ge2$ and a prescribed nonzero balanced port current $f$ in the positive rank-one Kirchhoff core-port family of §§50–53. There exist one finite $D$, a compact physical coordinate box $B$ of dimension $2q-1$, its uniform coordinate prior $\pi$, and $c_B>0$ such that every Borel causal policy using at most $2q-2$ actual full port heat-matrix queries satisfies
+$$
+\mathbb E_{\vartheta\sim\pi,U}
+ \bigl|\widehat Q(\mathcal T,U)-Q_\vartheta\bigr|\ge c_B>0. \tag{60.1}
+$$
+Here $U$ is any independent private seed, $\widehat Q$ is any Borel estimator, and every age is an arbitrary strictly positive finite number. Ages and stopping may depend on all earlier measured replies and $U$. Repeats, any query order, arbitrarily small spacings, and simultaneous early/late choices are allowed. The same $B,\pi,c_B$ work for all these policies and for independent additive observation noise of parameter-independent law.
+
+The geometry, masses and total capacity are fixed; all conductivities and capacity densities have uniform positive lower and finite upper bounds. The target is the actual balanced static dissipation and the observations retain every propagation image. For $q=1$ the zero-query assertion holds separately. The matching exact upper count is $2q-1$ distinct positive ages, by Theorem 51.2, and it holds at any such fixed schedule. No assertion about other metric-graph topologies or lead-tip observations is made here.
+
+We first give three reusable inputs, then prove the uniform local property needed for (60.1).
+
+**Lemma 60.2 (Strict terminal spectral confluence).** In Theorem 54.1, and in the mixed finite-age/cosine determinants in the proof of Theorem 55.1, allow any finite multiplicity at each strictly interior spectral node. Use consecutive derivative columns starting with evaluation. The oriented determinant remains strictly of the same sign. The optional spectral endpoint zero is still used only once, as an evaluation. The assertion applies to every selector prefix specified in §55. In particular a value-and-derivative pair may collide with a separate anchor evaluation to give a strict triple interior column.
+
+*Proof.* It suffices to strengthen the terminal part of the simultaneous chamber-kernel comparison of Theorem 54.1. That proof already handles the initial even derivatives at the reflecting endpoint. Work first in position coordinates on $(0,\pi)$, where the simultaneous kernel is
+$$
+\mathcal K_b(y,x)=\det[K_b(y_i,x_j)]
+$$
+on the ordered particle chamber. It is the positive product diffusion killed on collisions, with reflecting outer endpoints, as in Theorem 51.1.
+
+Surround each proposed interior terminal cluster of $k$ particles by its own interval $J=(d,d+\ell)$, with disjoint intervals for distinct clusters. On the ordered $k$-particle chamber of $J$, kill at both endpoints and on collisions. Its eigenfunctions are normalized antisymmetric products of
+$$
+\sin\!\left(m\pi(x-d)/\ell\right),\qquad m=1,2,\ldots.
+$$
+For a mode list $1\le m_1<\cdots<m_k$, put $v=\pi(x-d)/\ell$ and use
+$$
+\sin(mv)=\sin v\,U_{m-1}(\cos v).
+$$
+After factoring $\prod_j\sin v_j$, the ground determinant, with indices $(1,\ldots,k)$, is a nonzero constant times the Vandermonde in the $\cos v_j$. Choose its sign so the ground function $\psi_0$ is positive on the chamber. Dividing any other polynomial determinant by this Vandermonde gives the determinant of consecutive divided differences of the polynomials $U_{m_i-1}$. The bounds $\|U_{m-1}\|_{[-1,1]}\le m$ and the Markov inequality for each fixed derivative order give
+$$
+\sup_{x\text{ in the chamber}}\left|\frac{\psi_{\boldsymbol m}(x)}{\psi_0(x)}\right|
+ \le P_k(\boldsymbol m),
+$$
+where $P_k$ is a fixed polynomial bound independent of $\ell$. This follows also at limiting collisions from the integral formula for divided differences. Normalization factors common to the antisymmetric sine products cancel in the ratio.
+
+For a fixed propagation duration $b>0$, every excited spectral gap is $\pi^2\ell^{-2}(\sum m_i^2-\sum_{i=1}^k i^2)$. Shrink $\ell$ until
+$$
+\sum_{\boldsymbol m\ne(1,\ldots,k)}
+ P_k(\boldsymbol m)^2 e^{-b(E_{\boldsymbol m}-E_0)}<\tfrac12.
+$$
+The series converges by quadratic growth. The killed chamber kernel is consequently bounded below, at all interior arguments, by
+$$
+\tfrac12 e^{-bE_0}\psi_0(y)\psi_0(x).
+$$
+If all $k$ terminal positions approach a fixed interior point of $J$, the ground function divided by $\prod_{i<j}(x_j-x_i)$ has a strictly positive limit: the sine factors are positive and the derivative of $\cos(\pi(x-d)/\ell)$ there is nonzero. The fixed orientation of its Vandermonde accounts for its sign. Products of these killed chambers handle all clusters simultaneously; single noncolliding coordinates use ordinary small intervals. A possible single reflecting endpoint coordinate uses the Neumann factor of §§51 and 54.
+
+Domain comparison makes the full chamber kernel dominate this killed product kernel on that subdomain. Split the full propagation into three positive durations. On the first duration use the initial endpoint-cluster comparison already proved in Theorem 54.1; on the last use the terminal comparison just proved. Restrict both intermediate integrations to compact interior sets. The middle chamber kernel has a positive minimum on their product. After division by the initial square Vandermondes and all terminal within-cluster Vandermondes, this gives a strictly positive lower limit. Analytic antisymmetry gives existence of the confluent limit and identifies it with the corresponding derivative determinant, up to positive factorials. Thus strictness was obtained from a lower bound, not inferred from an unquantified limit of positive determinants.
+
+The induction on finite Neumann-age groups in Theorem 54.1 now uses this strengthened simultaneous kernel. The induction for mixed age/cosine rows in §55 uses the same kernel and the same strictly positive cosine propagation factors. The pure cosine case is its ordinary confluent polynomial Vandermonde. Both inductions therefore preserve strictness with the enlarged terminal multiplicities, including the selector prefixes of §55. Finally $\theta=\arccos(1-\lambda/D)$ has positive derivative at every strictly positive interior spectral point; changing terminal derivatives from $\theta$ to $\lambda$ is triangular with positive diagonal. At zero only evaluation is asserted. This proves the lemma. $\square$
+
+**Lemma 60.3 (Anchored analytic nonconstancy by an auxiliary pole).** Let $N\ge2$, $n=N-1$, and let $f_1,\ldots,f_{2n-1}$ be any compactified early test system from §55, with the mass row $1$ separate. Fix a positive anchored least rate $a$, and a positive $N$-atom probability law at
+$$
+a=u_0<u_1<\cdots<u_n<L<2D.
+$$
+On the fibre fixing $a$, mass, and these $2n-1$ moments, the reciprocal moment $\sum_{i=0}^n w_i/u_i$ is nonconstant in every neighborhood of the given physical law. The rate $u_n$ is a valid local coordinate on this fibre. The same assertion holds for any fixed positive total mass by rescaling.
+
+*Proof.* All the tests are real analytic on a neighborhood of $[0,L]$. At zero this assertion uses the full periodized heat multiplier, as in Corollary 51.3; individual image exponents need not be analytic there. Define the analytic divided differences
+$$
+h_j(u)=\frac{f_j(u)-f_j(a)}{u-a},\qquad h_j(a)=f_j'(a),
+\qquad v_i=w_i(u_i-a)>0\quad(1\le i\le n).
+$$
+The fixed mass and early moments are equivalent to the $2n-1$ equations
+$$
+\sum_{i=1}^n v_i h_j(u_i)=c_j. \tag{60.2}
+$$
+Near the original law this is an analytic change of coordinates, since $w_i=v_i/(u_i-a)$ for $i\ge1$ and $w_0=1-\sum_{i\ge1}w_i$. Direct algebra gives the exact target identity
+$$
+\sum_{i=0}^n\frac{w_i}{u_i}
+ =\frac1a-\frac1a\sum_{i=1}^n\frac{v_i}{u_i}. \tag{60.3}
+$$
+We will continue (60.2) in positive $v$ coordinates. We do not require the reconstructed $w_0$ to remain positive, or even the reconstructed original weights to remain regular when a node passes $a$.
+
+First establish the strict determinants needed for (60.2). Select $k$ tests by the prefixes of §55, append the mass row and an evaluation column at $a$ to a $k$-column determinant of their $h$ functions. For nodes different from $a$, subtract the anchor column from each value column and use
+$$
+f(u)=f(a)+(u-a)h(u),\qquad
+f'(u)=h(u)+(u-a)h'(u).
+$$
+A node of multiplicity $r_i$ contributes the divisor $(u_i-a)^{r_i}$; expanding the mass row removes the anchor column. Moving that column to sorted position has sign $(-1)^{\sum_{u_i<a}r_i}$, exactly the sign of the divisor. Thus the $h$ determinants have one fixed nonzero sign across the anchor, for singleton and paired nodes and an optional single evaluation at zero.
+
+At a paired node equal to $a$, the original columns become the triple $f(a),f'(a),f''(a)$; the divided-difference limit contributes the positive factor $1/2$. Lemma 60.2 makes this limit strictly nonzero. A singleton at $a$ requires just the ordinary double confluence. These facts prove all required $h$ determinants, also at crossings, rather than merely away from $a$.
+
+There is a strictly one-signed function in the span of the $h_j$. If the compactified system has a nonempty zero-age cosine block, use $f(u)=T_1(1-u/D)$, whose divided difference is $-1/D$. Otherwise use a finite positive Neumann-heat value row. Its mass-plus-paired determinant in Theorem 51.1 gives $f'(u)<0$ at positive interior rates, so its divided difference from $a$ is strictly negative on $[0,L]$. Continuity, including the value at $a$, bounds its negative away from zero. Its fixed moment bounds $\sum_i v_i$ above on every positive solution of (60.2).
+
+The Jacobian of (60.2) in alternating weight/rate coordinates has full rank $2n-1$: deleting any one rate column leaves $n$ value columns and $n-1$ positively weighted derivative columns, whose determinant is strict. The deleted rate columns all have the same parity. Their cofactor tangent coordinates therefore have the same strict sign. Parameterize the analytic fibre by its least free rate $s=u_1$, and decrease $s$. Every other free rate decreases with it. All rates have limits in $[0,u_n^{\rm initial}]$ at a left endpoint, and the positive $v$ weights have bounded total mass.
+
+No collision or lost weight can occur at that endpoint. Indeed such an event leaves a limiting positive measure with $r\le n-1$ distinct support points. If none is zero, use $2r+1\le2n-1$ selector-prefix $h$ tests to form the determinant with double zeros at those $r$ nodes and a variable evaluation column. It has one strict sign at every other point of $[0,L]$, by the strict $h$ determinants. If zero is in the support, use its single evaluation zero and double zeros at the other $r-1$ nodes; this uses $2r\le2n-1$ tests and is strictly one-signed on positive points outside the support. In either case choose the sign positive. The zero-support case uses just a one-signed $h$ test. The limiting measure integrates the selector to zero, whereas the original $n$-node positive auxiliary measure integrates it strictly positively, since at least one of its nodes is outside the smaller support. This contradicts equality of all the fixed moments. The argument applies to every convergent subsequence of weights.
+
+Thus limiting nodes are distinct and all limiting weights are positive. Their weight vector is unique by a strict evaluation minor, so the weights themselves converge. A positive left endpoint extends by the analytic implicit function theorem, using the minor with the $s$ derivative deleted. Crossings of $a$ cause no obstruction, by the strict divided-difference determinants above. Hence continuation reaches $s=0$, with $v_1(0)>0$ and all other nodes distinct and positive. At this endpoint the same implicit minor is strict, since zero is only a value column. It extends the auxiliary solution analytically through $s=0$.
+
+Equation (60.3) now has the simple pole $-v_1(0)/(as)$. If the target were constant on any neighborhood of the original physical fibre, the real analytic identity theorem on this connected continued auxiliary fibre would extend that identity to $s>0$ arbitrarily close to zero, contradicting the pole. The fastest free rate is also a valid local coordinate, because its cofactor is nonzero. This proves the assertion at every original separated positive law. Only the original neighborhood is asserted physical; the auxiliary continuation is solely a proof against a local analytic identity. $\square$
+
+**Lemma 60.4 (Odd derivative-column orbital tilt).** Let $l=2p+1\ge1$, let $a_1<\cdots<a_p<u$ range in a compact positive separated chart, and let $t_1<\cdots<t_l$ be arbitrary distinct finite ages with $t=t_1\ge1$. Put $\tau_k=t_k-t$ and $f_z=(e^{-t_kz})_k$. Define
+$$
+A_0=[f_{a_1},f'_{a_1},\ldots,f_{a_p},f'_{a_p},f_u],\qquad
+A_1=[f_{a_1},f'_{a_1},\ldots,f_{a_p},f'_{a_p},f'_u].
+$$
+For the unitary orbit of dimension $l$, set $b=(a_1,a_1,\ldots,a_p,a_p,u)$, let $\mathbb P_b$ be the exponential tilt of Lemma 59.1, and use $L$ for the singleton coordinate. Set
+$$
+G=t+X_L,\quad \gamma=\mathbb E_bG,\quad
+\frac{d\mathbb P_*}{d\mathbb P_b}=\frac G\gamma,
+\quad \sigma_j=1+\mathbb E_*X_{2j-1}=1+\mathbb E_*X_{2j},
+\quad \sigma_u=\gamma.
+$$
+For sufficiently large $t$, uniformly over every spread and spacing of the ages, $A_1$ is invertible. Its interpolation coefficients, defined by
+$$
+f_z=\sum_{j=1}^p[V_j(z)f_{a_j}+W_j(z)f'_{a_j}]+S(z)f'_u,
+$$
+satisfy, for $k=0,1$,
+$$
+|V_j^{(k)}(z)|+\sigma_j|W_j^{(k)}(z)|
+ \le C(1+t)^N(1+z)^N e^{-t(z-a_j)},\qquad z\ge u, \tag{60.4}
+$$
+$$
+\gamma|S^{(k)}(z)|\le C(1+t)^N(1+z)^N e^{-t(z-u)},
+ \qquad z\ge u+g, \tag{60.5}
+$$
+for any fixed gap $g>0$. At coincidence $|\gamma S(u)|\le C$. In the unscaled basis the coefficient of $f'_u$ in the interpolation of $f'_u$ is $S'(u)=1$. This is the derivative of the coefficient function $S$ at $u$. The value $S(u)$ instead interpolates the probe column $f_u$. Moreover
+$$
+\frac{\det A_1}{\det A_0}=-\gamma+h_0,
+\qquad h_0=2\sum_{j=1}^p\frac1{u-a_j},
+\qquad \mathbb E_*X_L\le C\gamma. \tag{60.6}
+$$
+Empty pair lists are allowed.
+
+*Proof.* Apply the HCIZ identity (59.5), now in odd dimension, confluent at the $p$ pairs. Up to its fixed orientation,
+$$
+\det A_0=C(\tau)e^{-t(2\sum_j a_j+u)}
+ \prod_{i<j}(a_j-a_i)^4\prod_j(u-a_j)^2 Z(b).
+$$
+Only the last column depends on $u$. Differentiation gives the first identity of (60.6). Here $h_0$ is uniformly bounded and $\gamma\ge t$, so $|\det A_1/\det A_0|=\gamma(1-h_0/\gamma)$, with the last factor $1+O(1/t)$ bounded away from zero. In particular the positive orbital factor for the absolute determinant can be written
+$$
+Z_\gamma(b)=\mathbb E[G e^{-\sum_i b_iX_i}],
+$$
+with the same exponential and Vandermonde factors as $A_0$, and the endpoint correction $1-h_0/\gamma$.
+
+The Gelfand–Tsetlin polytope proof in Lemma 59.1 applies after multiplying its log-concave density by the positive affine function $G$. Indeed $\log G$ is concave on that polytope. Each marginal under $\mathbb P_*$ is log-concave. Also $X_L$, and hence $G$, is unchanged when the basis of an equal-exponent pair is rotated, with its two-dimensional subspace and all other columns fixed. The uniform conditional pair law used in (59.9) is therefore unchanged. Consequently (59.8)–(59.9) give
+$$
+\sigma_j\mathbb E_*[X_J^k e^{-dX_J}]\le C_g,
+\qquad
+\mathbb E_*[X_KX_J^k e^{-dX_J}]\le C_g,
+\quad d\ge g,\quad k=0,1, \tag{60.7}
+$$
+where $(J,K)$ is an equal pair. These estimates have no dependence on $\max\tau_k$.
+
+The original marginal $X_L$ under $\mathbb P_b$ is nonnegative and log-concave. The median survival estimate in the proof of (59.7), together with $\mathbb E_bX_L\ge M/2$, yields
+$$
+\mathbb E_bX_L^2=2\int_0^\infty x\,\mathbb P_b(X_L>x)\,dx
+ \le C(\mathbb E_bX_L)^2.
+$$
+The deterministic and zero cases satisfy the same bound directly. Thus
+$$
+\mathbb E_*X_L
+ =\frac{t\mathbb E_bX_L+\mathbb E_bX_L^2}{t+\mathbb E_bX_L}
+ \le C\gamma,
+$$
+proving the other assertion of (60.6).
+
+For clarity, derive the paired interpolation estimate before taking any coincidence. Replace pair $j$ of $A_0$ by $(f_v,f_z)$. Its determinant divided by $\det A_0$ equals
+$$
+e^{-t(z+v-2a_j)}p_j(z,v,u)
+ \mathbb E_b e^{-(z-a_j)X_J-(v-a_j)X_K}, \tag{60.8}
+$$
+where
+$$
+p_j(z,v,u)=(z-v)
+ \prod_{i\ne j}\left[\frac{(z-a_i)(v-a_i)}{(a_j-a_i)^2}\right]^2
+ \frac{(z-u)(v-u)}{(a_j-u)^2}.
+$$
+This is the exact Vandermonde ratio. All its spectral denominators are uniformly separated from zero. To replace $A_0$ by $A_1$, differentiate the numerator determinant in $u$, holding $z,v$ fixed. Differentiating its unnormalized orbital exponential inserts $-G$; differentiating its Vandermonde gives $\partial_up_j+h_0p_j$. With $I=e^{-(z-a_j)X_J-(v-a_j)X_K}$, the resulting determinant ratio to $\det A_1$ is exactly
+$$
+e^{-t(z+v-2a_j)}
+ \frac{\mathbb E_b[(\partial_up_j+h_0p_j-Gp_j)I]}{h_0-\gamma}. \tag{60.9}
+$$
+At $v=a_j$ this is $W_j(z)$; its negative $v$ derivative there is $V_j(z)$. Differentiation in $v$ inserts $t+X_K$ in addition to polynomial derivatives, and differentiation in $z$ inserts $t+X_J$. The $G$ term in (60.9) is evaluated under $\mathbb P_*$ after cancellation of $\gamma$. For every nonnegative integrand $H$, the remaining terms obey
+$$
+\gamma^{-1}\mathbb E_bH\le t^{-1}\mathbb E_*H.
+$$
+Use (60.7) for the resulting $1,X_J,X_K,X_JX_K$ factors. On $z\ge u$, the gap $z-a_j$ is uniformly positive. The polynomial factors and all required mixed derivatives have a fixed polynomial bound in $1+z$. This proves (60.4). In particular $z-u$ is a numerator factor throughout (60.8)–(60.9): differentiating at fixed $z$ before setting $z=u$ produces no reciprocal $z-u$. Thus the bound is valid at the coincidence, not just beyond it.
+
+Cramer's rule at the singleton gives the exact formula
+$$
+S(z)=\frac{e^{-t(z-u)}p_L(z)\,
+ \mathbb E_b e^{-(z-u)X_L}}{h_0-\gamma},
+\qquad p_L(z)=\prod_j\left(\frac{z-a_j}{u-a_j}\right)^2. \tag{60.10}
+$$
+For $z-u\ge g$, use $xe^{-gx}\le C_g$ to bound its first derivative; its other factors are polynomially bounded. Since $\gamma/|h_0-\gamma|\le C$, this proves (60.5). At $z=u$, $p_L(u)=1$ and $S(u)=(h_0-\gamma)^{-1}$. Since $p_L'(u)=h_0$, differentiation of the formula gives $S'(u)=(h_0-t-\mathbb E_b X_L)/(h_0-\gamma)=1$. In the scaled coordinates the row is $\gamma S$ and the selected rate column uses $f'_u/\gamma$, so the selected unweighted derivative entry is still one. The interpolation of $f_u$ has singleton entry $\gamma/(h_0-\gamma)$, proving the coincident bound. Differentiating the defining interpolation identity at $z=u$ simply gives the selected $f'_u$ column. All identities extend analytically across reordered replacement slots by the determinant formulas. $\square$
+
+**Proposition 60.5 (Uniform local determinant comparison and target oscillation).** Fix a sufficiently small separated physical box $B$, a closed concentric inner box $A$ with positive prior mass, and a slightly enlarged box $B^+$ strictly inside the same positive chart. They can be fixed independently of every design. Use the physical coordinates
+$$
+y=(w_1,\ldots,w_{q-1},\lambda_1,\ldots,\lambda_{q-1}),
+\qquad r=\lambda_q,\qquad w_q=1-\sum_{i<q}w_i.
+$$
+Let $R>0$ be the width of the $r$ interval of $B$. For every list of $m=2q-2$ distinct strictly positive finite ages, let $F$ be its actual scalar observation map and write
+$$
+d_F(\vartheta)=|\det\partial_yF(\vartheta)|.
+$$
+There exist $K<\infty$ and $\omega>0$, independent of the age list and the hit point, such that every point of $A$ has a closed nondegenerate fibre interval $J$ through its $r$ coordinate, whose graph stays in $B$, and on which
+$$
+\frac{d_F(s)}{d_F(s')}\le K\quad(s,s'\in J),\qquad
+\int_J\!\int_J|Q(s)-Q(s')|\,ds\,ds'\ge\omega. \tag{60.11}
+$$
+The interval is allowed to depend on the design and point. Determinants at distant components of the fibre are not compared.
+
+*Proof.* Fix the physical family exactly as in (59.13):
+$$
+F_k=\sum_{i=1}^q w_i\Phi^D_{t_k}(\lambda_i),\qquad
+Q=Q_0+\kappa\sum_{i=1}^q\frac{w_i}{\lambda_i},\quad \kappa>0.
+$$
+Choose finite compatible $D$ and a separated interior chart with $0<\lambda_i<L<D/2$, positive weight margins, and positive network conductances, then choose $B,A,B^+$. The unit-edge and loop construction, fixed total capacity, scalar/full-matrix equivalence and vanishing balanced static correction are already proved in Theorem 50.1 and (59.13). No subsequent choice ties these rates or this chart to a bounded-age cutoff.
+
+At every physical point the pivot $\partial_yF$ is nonsingular by Theorem 51.1: restoring the mass equation gives all $q$ value columns and the $q-1$ derivative columns except that of $r$, each multiplied by a positive weight. At fixed $r$, the map in $y$ is globally injective on $B^+$. Two laws there share their fastest node, so their union has at most $2q-1$ nodes. Mass and the appropriate number of distinct actual heat rows separate that union by Theorem 51.1 and the periodization identity in Theorem 51.2. Their signed difference is zero, and ordered positive atoms identify their physical coordinates. This is the fixed-$r$ argument used in §59, and does not require late ages.
+
+Suppose (60.11) failed uniformly. For each integer $n$ choose a design and a hit point $\vartheta_n\in A$ for which no interval has both comparison constant $n$ and oscillation at least $1/n$. Sort each design only for analysis. Pass to a subsequence along which all ages converge in $[0,\infty]$ and $\vartheta_n\to\vartheta_*\in A$. Let $l$ ages tend to infinity, and $e=m-l$ remain bounded. If $l>0$, let $t_n$ be the least of these late ages, so $t_n\to\infty$; no restriction is put on their relative divergence. The $e$ early ages lie in some finite window along this subsequence, with arbitrary zero limits and finite clusters.
+
+The proof of Theorem 55.1 supplies design-only invertible early row changes, with mass separate, whose tests converge in $C^2$ on a common spectral compact interval to a mixed finite-Neumann-age/cosine system. Its selector prefixes are precisely those described there: initial consecutive positive cosine degrees with mass, then consecutive finite-age prefixes. Constants may depend on this subsequential limit. We have not chosen a common early cutoff in advance.
+
+If $l=0$, the full normalized $y$ pivot converges near $\vartheta_*$ to an invertible pivot. All rate-deleted minors are strict by §55, so the fastest rate is as valid a local fibre coordinate as the least rate used in that section. The implicit graphs through $\vartheta_n$ converge on a fixed small $r$ interval to the graph through $\vartheta_*$. The target on the limiting graph is analytic and locally nonconstant by the pole continuation of §55 and Corollary 51.3. The normalized determinants are bounded above and away from zero there. Their row factors depend only on the design, so the same pairwise comparison holds for the raw determinants. This proves the required subsequential local property in this case.
+
+For $l>0$ put $a_i=\alpha(\lambda_i)$, with the principal exponent $\alpha$ in (59.13). All principal rates are uniformly separated, $\alpha'$ is bounded above and away from zero, and all nonprincipal images lie uniformly above $a_q$. We record the block estimates, including their determinant transfer, to handle both parities.
+
+If $l=2p$, select the first $p$ pairs of late slots $(w_i,a_i)$. Use the interpolating rows of Lemma 59.1 on just these $l$ late ages, scaled by $\sigma_i=1+\mathbb E_bX_i$, and the pointwise differential slots $dw_i,\sigma_i da_i$. The selected principal late block is diagonal, with entries $1$ on weight slots and $w_i$ on derivative slots. Every late column on the remaining atoms, every fast mass compensation, and every image correction is
+$$
+O(\varepsilon_n),\qquad
+\varepsilon_n=C(1+t_n)^N e^{-ct_n}\longrightarrow0. \tag{60.12}
+$$
+Here and below constants are uniform on a fixed neighborhood of $\vartheta_*$ and independent of all late-age spacings. Indeed (59.3) gives the principal spectral gaps; for images the split
+$$
+e^{-t_n(\beta-a_i)}\le e^{-ct_n/2}e^{-(\beta-a_i)/2}
+$$
+and quadratic image growth give a uniformly summable Gaussian tail after every required polynomial chain factor, exactly as in the proof of (59.15). Dividing rate columns by $\sigma_i\ge1$ cannot worsen this estimate.
+
+Freeze those first $p$ physical pairs for the reduced early equations. The remaining $N=q-p$ atoms have fixed positive total mass and $e=2N-2$ early rows. Delete the derivative at $r$ from their mass-augmented Jacobian. The result is a strict square minor of the compactified early system. Let $C_n$ be its mass-eliminated early pivot; on a fixed small neighborhood $C_n\to C_\infty$ uniformly, with $C_\infty$ invertible. All early entries in the selected late slots are bounded, since their differential rate scaling only divides by $\sigma_i$. The coupled normalized matrix consequently has the form
+$$
+\begin{pmatrix}A+O(\varepsilon_n)&O(\varepsilon_n)\\ B_n&C_n\end{pmatrix},
+$$
+with bounded $B_n$ and a uniformly invertible diagonal $A$. Schur complementation proves that residual velocities in the exact fibre with $r$ free are bounded and converge uniformly to those of the reduced early fibre, while
+$$
+|w_i'|+\sigma_i|a_i'|=O(\varepsilon_n),\quad i\le p. \tag{60.13}
+$$
+A prime here and henceforth means differentiation along the fibre in $r$, with every observed age fixed. The limiting target is locally nonconstant by §55 applied to the residual mass-normalized atoms. If $N=1$, it is instead the strictly monotone contribution of its positive mass divided by $r$.
+
+For determinant comparison let $\Delta_L$ be the absolute raw principal selected late determinant in physical coordinates. The same row transforms and differential scalings applied to this principal block and the actual block cancel in their determinant quotient, as in (59.18). Hence
+$$
+d_F=c_n\Delta_L\,|\det(C_n+O(\varepsilon_n))|[1+O(\varepsilon_n)], \tag{60.14}
+$$
+where $c_n>0$ depends only on the early row change and the design. The early determinant is bounded above and away from zero; when $e=0$ it equals one. The HCIZ product for $\Delta_L$ includes its true weight and $\alpha'$ factors. Its orbital logarithmic derivative is $-2\sum_{i\le p}\mathbb E_bX_i\,a_i'$, bounded by (60.13), and its common exponential costs $O(t_n\varepsilon_n)$. Separation and positive weight margins bound all other logarithmic derivatives. Thus the principal late determinant has bounded pairwise ratios on every local segment of bounded $r$ length. No derivative of a pointwise row change or scaling is taken.
+
+If $l=2p+1$, select the first $p$ pairs and the exponent $u=a_{p+1}$, leaving the weight of this anchored atom in the residual early coordinates. There are $N=q-p\ge2$ residual atoms, fixed positive residual mass, and $e=2N-3$ early rows. Freeze the pairs and $u$ in the reduced problem. Its early $r$-deleted pivot $C_n$ is strict: after restoring mass it has all $N$ value columns and derivative columns at all residual nodes except the anchor and $r$. Again $C_n$ converges locally to an invertible pivot. The limiting residual target is locally nonconstant by Lemma 60.3, with residual mass rescaled; the selected first $p$ atoms contribute just a constant.
+
+For the selected late block use $A_1$ of Lemma 60.4, rows scaled by $\sigma_i$ and $\gamma$ on its derivative coefficients, and differential slots $dw_i,\sigma_i da_i,\gamma du$. Its principal block is diagonal with the positive physical weights on derivative slots. Equations (60.4)–(60.5) and the same Gaussian tail estimate give (60.12) for every image and every residual principal node strictly above $u$. The residual anchor weight column is the one exception: its singleton entry is $O(1)$, by (60.10) at $z=u$, while its paired entries are $O(\varepsilon_n)$. Its compensation at $a_q$ is small. This exception must be retained.
+
+The early block sees the singleton differential slot with coefficient $O(1/\gamma)=O(1/t_n)$. In the Schur product the bounded exceptional residual column therefore costs only $O(1/t_n)$; its paired components cost $O(\varepsilon_n)$. The residual Schur complement is
+$$
+C_n+O(1/t_n)+O(\varepsilon_n).
+$$
+Solving the full tangent system gives bounded residual velocities converging uniformly to the reduced anchored early vector field, and
+$$
+|w_i'|+\sigma_i|a_i'|=O(\varepsilon_n)\ (i\le p),
+\qquad \gamma|u'|=O(1). \tag{60.15}
+$$
+In particular all selected physical rates and weights converge to constants along a fixed local interval, whereas the unselected anchor weight may move with bounded speed. These conclusions require early-pivot invertibility, not a nonzero derivative of the static target.
+
+The counterpart of (60.14) is
+$$
+d_F=c_n\Delta_L\,
+ |\det(C_n+O(1/t_n)+O(\varepsilon_n))|[1+O(\varepsilon_n)]. \tag{60.16}
+$$
+Now $\Delta_L$ is the raw principal determinant of the paired slots and the singleton derivative, including $w_{p+1}\alpha'(\lambda_{p+1})$. By Lemma 60.4 it is its positive weight/chain factors times
+$$
+C(\tau)e^{-t_n(2\sum_{i\le p}a_i+u)}
+ \prod_{i<j\le p}(a_j-a_i)^4\prod_{i\le p}(u-a_i)^2
+ Z_\gamma(b)\,(1-h_0/\gamma).
+$$
+Holding ages fixed, $G=t_n+X_L$ is independent of the exponents. Therefore
+$$
+\frac{d}{dr}\log Z_\gamma
+ =-2\sum_{i\le p}\mathbb E_*X_i\,a_i'
+   -\mathbb E_*X_L\,u'. \tag{60.17}
+$$
+Equations (60.6) and (60.15) bound this by $O(1)$. The common exponential contributes $O(t_n\varepsilon_n)+O(t_n/\gamma)=O(1)$, and all separated Vandermonde, positive weight and chain factors have bounded logarithmic drift. The correction $1-h_0/\gamma=1+O(1/t_n)$ is compared at the two endpoints; its derivative need not be bounded. Hence $\Delta_L$, and by (60.16) the full raw determinant, have a common finite pairwise comparison constant on the local segments under consideration. The case $p=0$ is included; then there are no paired drift terms.
+
+Complete the sequential compactness argument as follows. In either late parity, the exact implicit fibre vector fields in physical coordinates converge uniformly on a fixed neighborhood of $\vartheta_*$ to the reduced early vector field with selected late coordinates frozen. They also have a common finite speed bound there. The reduced field is smooth. A sufficiently short fixed $r$ interval about $r_*=\lambda_q(\vartheta_*)$ keeps its limiting graph in the interior of $B$. For all sufficiently large $n$, it contains the $r$ coordinate of $\vartheta_n$, and the exact graphs through those points exist throughout a slightly shortened common closed interval $J$ and remain in $B$. To justify this without differentiating the orbital scalings, solve the smooth raw implicit tangent ODE; compare its integral equation with the limiting smooth field. Uniform convergence of fields, the Lipschitz bound for the limiting field and Gronwall give uniform graph convergence. A premature endpoint in the fixed neighborhood would extend by the nonsingular raw pivot. The same reasoning is ordinary implicit-function convergence when $l=0$.
+
+On $J$ the targets converge uniformly to the target on the limiting analytic fibre. That target is nonconstant in every neighborhood of the starting point, by §55 in the even and no-late cases and Lemma 60.3 in the odd case. Thus
+$$
+\int_J\!\int_J|Q_\infty(s)-Q_\infty(s')|\,ds\,ds'>0.
+$$
+Uniform convergence gives a common positive lower bound $\omega_*$ for these integrals along the subsequence. The local determinant comparisons just proved give a common $K_*<\infty$ on the same interval. For large $n$, $K_*\le n$ and $\omega_*\ge1/n$, contradicting the defining failure of the designs and hit points. This proves universal $K,\omega$ on the original fixed boxes. Different subsequences may have different early cutoffs and neighborhood sizes; only their existence is used in this contradiction. All possible early/late counts and relative rates of divergence have been included. $\square$
+
+**Lemma 60.6 (Local intervals give a conditional mass bound).** Suppose a uniform physical-coordinate prior on $B$ has a submersion $F:B\to\mathbb R^{2q-2}$ with a nonsingular $y$ pivot, at most one fibre point at every $r$, and the local property (60.11) through every point of $A$. At almost every conditioned fibre, for every fixed real estimate $v$,
+$$
+\mathbb E[|Q-v|\mid F]
+ \ge\frac{\omega}{2R^2K}\,\mathbb P(A\mid F). \tag{60.18}
+$$
+The same statement holds conditional on any causal transcript and seed for which the frozen coarea law is that of §§53 and 59.
+
+*Proof.* Let $S$ be the measurable set of $r$ coordinates of the conditional support, and write $d(r)=d_F(y(r),r)>0$. The graph/coarea identity (59.23) gives conditional density
+$$
+\frac{d(r)^{-1}}Z\,dr,\qquad
+Z=\int_S d(s)^{-1}\,ds,
+$$
+with $0<Z<\infty$ on the almost-sure set where this disintegration is defined. Let $S_A$ denote the $r$ coordinates whose points lie in $A$, and put
+$$
+N=\int_S|Q(s)-v|\,d(s)^{-1}\,ds.
+$$
+For each $r\in S_A$, choose just for this point an interval $J$ in (60.11). All its graph points belong to this same fibre and $|J|\le R$. The triangle inequality implies
+$$
+\omega\le\int_J\!\int_J|Q(s)-Q(s')|\,ds\,ds'
+ \le2R\int_J|Q(s)-v|\,ds.
+$$
+Since $d(s)\le Kd(r)$ on $J$,
+$$
+N\ge\frac{\omega}{2RK}\,d(r)^{-1}\qquad(r\in S_A). \tag{60.19}
+$$
+This pointwise inference requires no measurable choice of intervals. Integrating (60.19) over $S_A$ and using $|S_A|\le R$ gives
+$$
+R N\ge |S_A|N\ge\frac{\omega}{2RK}\int_{S_A}d(r)^{-1}\,dr.
+$$
+Division by $RZ$ proves (60.18). If $S_A$ has zero Lebesgue measure its conditional mass is zero, so the assertion is immediate; infinite $N$ is also harmless. No connectedness of $S$, lower bound on its posterior density, or determinant comparison between distinct components was used. $\square$
+
+*Proof of Theorem 60.1.* Use the fixed physical boxes of Proposition 60.5 and the uniform prior on $B$. Fix the private seed. Cache repeated exact requests and pad after any stop to $m=2q-2$ distinct positive finite ages using the first unused ages in a fixed countable list. Retain the original estimate, which ignores the padding. Every frozen distinct prefix is a submersion by Theorem 51.1, restoring mass and selecting a permitted value/derivative minor, as in the proof of Theorem 53.1.
+
+Apply the measurable sequential coarea construction of Theorem 53.1 and the proof of Theorem 59.2, specifically (59.22)–(59.23), to the raw actual replies. At a reached history, the next selected age is a constant on the current slice. The Gram identity (59.22) telescopes the successive reciprocal tangential Jacobians to that of the final frozen map. The joint implicit-coordinate charts in physical parameters and distinct age lists provide measurable conditional kernels even for discontinuous Borel age rules. Thus no derivative of a policy or selected age is taken. The heat family is smooth for every finite positive age, which is all that this construction requires; no compact global age domain is needed.
+
+There is no extra selection factor on the final fixed-age fibre. Every point giving those same frozen replies reproduces, inductively, every chosen age, cached reply, stop and padding choice. The final conditional law is therefore precisely the raw fixed-fibre law used in Lemma 60.6, after the full-matrix/scalar equivalence of (59.13). Global fixed-$r$ injectivity from Proposition 60.5 makes its support a single-valued graph over a measurable subset $S$, without requiring $S$ to be one interval. Sorting the ages in the compactness proof merely permuted rows and did not alter the actual query order.
+
+For the estimate fixed by the completed transcript $\mathcal T_{\rm pad}$ and seed $U$, Lemma 60.6 gives
+$$
+\mathbb E[|Q-\widehat Q|\mid\mathcal T_{\rm pad},U]
+ \ge\frac{\omega}{2R^2K}\,
+       \mathbb P(\vartheta\in A\mid\mathcal T_{\rm pad},U).
+$$
+Average this inequality and then the seed. The tower property yields (60.1) with the definite policy-independent constant
+$$
+c_B=\pi(A)\frac{\omega}{2R^2K}>0. \tag{60.20}
+$$
+The normalization uses the full prior box $B$. The lower bound averages the conditional mass in the inner box $A$.
+
+For additive noise, an exact-query policy draws the noise independently of the unknown parameter and simulates the noisy policy, as at the end of the proof of Theorem 59.2. At repeated ages it reuses only the exact matrix, adding fresh synthetic noise whenever the original experiment calls for it. Include the seed and all synthetic draws in the independent auxiliary seed and pad afterwards. The simulated transcript and estimate have exactly the noisy experiment's law, so (60.20) still applies. For $q=1$, choose a nondegenerate compact positive rate interval; $Q_0+\kappa/\lambda_1$ is strictly monotone and has positive optimal zero-query absolute risk.
+
+Finally, Theorem 51.2 recovers the full centered law and static response from any $2q-1$ distinct positive exact heat ages on this same physical family. Together with (60.1) this gives the matching $2q-1$ count. The proof retains all physical images. Analytic continuation to the divided-difference pole supplies local nonconstancy even at stationary points of the static target. $\square$
+
+This extends the general-$q$ all-late risk theorem of §59 to all strictly positive finite causal ages on one fixed physical prior, while retaining the exact-recovery threshold of §51. An independent analytic audit verified the mixed-block determinant estimates, anchored continuation, and local conditional-mass inequality. Lean formalization remains open.
+
+## 追加锚（本行以下为增补区）

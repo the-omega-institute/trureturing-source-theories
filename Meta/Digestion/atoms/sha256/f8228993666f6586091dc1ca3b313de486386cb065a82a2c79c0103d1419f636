@@ -1,0 +1,4 @@
+## 60. Arbitrary positive causal heat ages on one physical Kirchhoff chart
+
+Theorem 55.1 treats a whole bounded positive-time window, including its zero-age compactification. Theorem 59.2 treats arbitrarily spread all-late schedules. The following result joins these regimes, with one prior fixed before the schedule, without a prescribed separating time or a small-rate approximation. The reference text is §§55 and 59 at theory dev `60fb26cc83146bf11aa9bcb2c549730724f17501`.
+

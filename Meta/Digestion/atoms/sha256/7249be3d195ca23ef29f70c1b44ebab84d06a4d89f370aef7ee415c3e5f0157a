@@ -1,0 +1,96 @@
+**Lemma 60.4 (Odd derivative-column orbital tilt).** Let $l=2p+1\ge1$, let $a_1<\cdots<a_p<u$ range in a compact positive separated chart, and let $t_1<\cdots<t_l$ be arbitrary distinct finite ages with $t=t_1\ge1$. Put $\tau_k=t_k-t$ and $f_z=(e^{-t_kz})_k$. Define
+$$
+A_0=[f_{a_1},f'_{a_1},\ldots,f_{a_p},f'_{a_p},f_u],\qquad
+A_1=[f_{a_1},f'_{a_1},\ldots,f_{a_p},f'_{a_p},f'_u].
+$$
+For the unitary orbit of dimension $l$, set $b=(a_1,a_1,\ldots,a_p,a_p,u)$, let $\mathbb P_b$ be the exponential tilt of Lemma 59.1, and use $L$ for the singleton coordinate. Set
+$$
+G=t+X_L,\quad \gamma=\mathbb E_bG,\quad
+\frac{d\mathbb P_*}{d\mathbb P_b}=\frac G\gamma,
+\quad \sigma_j=1+\mathbb E_*X_{2j-1}=1+\mathbb E_*X_{2j},
+\quad \sigma_u=\gamma.
+$$
+For sufficiently large $t$, uniformly over every spread and spacing of the ages, $A_1$ is invertible. Its interpolation coefficients, defined by
+$$
+f_z=\sum_{j=1}^p[V_j(z)f_{a_j}+W_j(z)f'_{a_j}]+S(z)f'_u,
+$$
+satisfy, for $k=0,1$,
+$$
+|V_j^{(k)}(z)|+\sigma_j|W_j^{(k)}(z)|
+ \le C(1+t)^N(1+z)^N e^{-t(z-a_j)},\qquad z\ge u, \tag{60.4}
+$$
+$$
+\gamma|S^{(k)}(z)|\le C(1+t)^N(1+z)^N e^{-t(z-u)},
+ \qquad z\ge u+g, \tag{60.5}
+$$
+for any fixed gap $g>0$. At coincidence $|\gamma S(u)|\le C$. In the unscaled basis the coefficient of $f'_u$ in the interpolation of $f'_u$ is $S'(u)=1$. This is the derivative of the coefficient function $S$ at $u$. The value $S(u)$ instead interpolates the probe column $f_u$. Moreover
+$$
+\frac{\det A_1}{\det A_0}=-\gamma+h_0,
+\qquad h_0=2\sum_{j=1}^p\frac1{u-a_j},
+\qquad \mathbb E_*X_L\le C\gamma. \tag{60.6}
+$$
+Empty pair lists are allowed.
+
+*Proof.* Apply the HCIZ identity (59.5), now in odd dimension, confluent at the $p$ pairs. Up to its fixed orientation,
+$$
+\det A_0=C(\tau)e^{-t(2\sum_j a_j+u)}
+ \prod_{i<j}(a_j-a_i)^4\prod_j(u-a_j)^2 Z(b).
+$$
+Only the last column depends on $u$. Differentiation gives the first identity of (60.6). Here $h_0$ is uniformly bounded and $\gamma\ge t$, so $|\det A_1/\det A_0|=\gamma(1-h_0/\gamma)$, with the last factor $1+O(1/t)$ bounded away from zero. In particular the positive orbital factor for the absolute determinant can be written
+$$
+Z_\gamma(b)=\mathbb E[G e^{-\sum_i b_iX_i}],
+$$
+with the same exponential and Vandermonde factors as $A_0$, and the endpoint correction $1-h_0/\gamma$.
+
+The Gelfand–Tsetlin polytope proof in Lemma 59.1 applies after multiplying its log-concave density by the positive affine function $G$. Indeed $\log G$ is concave on that polytope. Each marginal under $\mathbb P_*$ is log-concave. Also $X_L$, and hence $G$, is unchanged when the basis of an equal-exponent pair is rotated, with its two-dimensional subspace and all other columns fixed. The uniform conditional pair law used in (59.9) is therefore unchanged. Consequently (59.8)–(59.9) give
+$$
+\sigma_j\mathbb E_*[X_J^k e^{-dX_J}]\le C_g,
+\qquad
+\mathbb E_*[X_KX_J^k e^{-dX_J}]\le C_g,
+\quad d\ge g,\quad k=0,1, \tag{60.7}
+$$
+where $(J,K)$ is an equal pair. These estimates have no dependence on $\max\tau_k$.
+
+The original marginal $X_L$ under $\mathbb P_b$ is nonnegative and log-concave. The median survival estimate in the proof of (59.7), together with $\mathbb E_bX_L\ge M/2$, yields
+$$
+\mathbb E_bX_L^2=2\int_0^\infty x\,\mathbb P_b(X_L>x)\,dx
+ \le C(\mathbb E_bX_L)^2.
+$$
+The deterministic and zero cases satisfy the same bound directly. Thus
+$$
+\mathbb E_*X_L
+ =\frac{t\mathbb E_bX_L+\mathbb E_bX_L^2}{t+\mathbb E_bX_L}
+ \le C\gamma,
+$$
+proving the other assertion of (60.6).
+
+For clarity, derive the paired interpolation estimate before taking any coincidence. Replace pair $j$ of $A_0$ by $(f_v,f_z)$. Its determinant divided by $\det A_0$ equals
+$$
+e^{-t(z+v-2a_j)}p_j(z,v,u)
+ \mathbb E_b e^{-(z-a_j)X_J-(v-a_j)X_K}, \tag{60.8}
+$$
+where
+$$
+p_j(z,v,u)=(z-v)
+ \prod_{i\ne j}\left[\frac{(z-a_i)(v-a_i)}{(a_j-a_i)^2}\right]^2
+ \frac{(z-u)(v-u)}{(a_j-u)^2}.
+$$
+This is the exact Vandermonde ratio. All its spectral denominators are uniformly separated from zero. To replace $A_0$ by $A_1$, differentiate the numerator determinant in $u$, holding $z,v$ fixed. Differentiating its unnormalized orbital exponential inserts $-G$; differentiating its Vandermonde gives $\partial_up_j+h_0p_j$. With $I=e^{-(z-a_j)X_J-(v-a_j)X_K}$, the resulting determinant ratio to $\det A_1$ is exactly
+$$
+e^{-t(z+v-2a_j)}
+ \frac{\mathbb E_b[(\partial_up_j+h_0p_j-Gp_j)I]}{h_0-\gamma}. \tag{60.9}
+$$
+At $v=a_j$ this is $W_j(z)$; its negative $v$ derivative there is $V_j(z)$. Differentiation in $v$ inserts $t+X_K$ in addition to polynomial derivatives, and differentiation in $z$ inserts $t+X_J$. The $G$ term in (60.9) is evaluated under $\mathbb P_*$ after cancellation of $\gamma$. For every nonnegative integrand $H$, the remaining terms obey
+$$
+\gamma^{-1}\mathbb E_bH\le t^{-1}\mathbb E_*H.
+$$
+Use (60.7) for the resulting $1,X_J,X_K,X_JX_K$ factors. On $z\ge u$, the gap $z-a_j$ is uniformly positive. The polynomial factors and all required mixed derivatives have a fixed polynomial bound in $1+z$. This proves (60.4). In particular $z-u$ is a numerator factor throughout (60.8)–(60.9): differentiating at fixed $z$ before setting $z=u$ produces no reciprocal $z-u$. Thus the bound is valid at the coincidence, not just beyond it.
+
+Cramer's rule at the singleton gives the exact formula
+$$
+S(z)=\frac{e^{-t(z-u)}p_L(z)\,
+ \mathbb E_b e^{-(z-u)X_L}}{h_0-\gamma},
+\qquad p_L(z)=\prod_j\left(\frac{z-a_j}{u-a_j}\right)^2. \tag{60.10}
+$$
+For $z-u\ge g$, use $xe^{-gx}\le C_g$ to bound its first derivative; its other factors are polynomially bounded. Since $\gamma/|h_0-\gamma|\le C$, this proves (60.5). At $z=u$, $p_L(u)=1$ and $S(u)=(h_0-\gamma)^{-1}$. Since $p_L'(u)=h_0$, differentiation of the formula gives $S'(u)=(h_0-t-\mathbb E_b X_L)/(h_0-\gamma)=1$. In the scaled coordinates the row is $\gamma S$ and the selected rate column uses $f'_u/\gamma$, so the selected unweighted derivative entry is still one. The interpolation of $f_u$ has singleton entry $\gamma/(h_0-\gamma)$, proving the coincident bound. Differentiating the defining interpolation identity at $z=u$ simply gives the selected $f'_u$ column. All identities extend analytically across reordered replacement slots by the determinant formulas. $\square$
+
