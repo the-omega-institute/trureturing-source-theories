@@ -1,0 +1,54 @@
+**Theorem 21.4 (Physical attainment in both actual half trace distances).** In Theorem 21.3, every support direction $(1,s)$, $0<s<\infty$, is attained by a label-preserving Stinespring channel with environment dimension $D$. Let $\xi=\xi_n(s)$ and
+
+$$
+h_n(\xi)=\mathbb E(\xi-\lambda^K)^{-2}.
+$$
+
+Its actual agreements are
+
+$$
+q_{YZ}=\frac1{s^2h_n(\xi)}=\xi_n'(s),\qquad
+q_{XY}=\xi-\frac1{s h_n(\xi)}=\xi-s\xi_n'(s).
+$$
+
+Consequently the compact downward-closed feasible set of lower bounds on $(q_{XY},q_{YZ})$ inside $[0,1]^2$ is determined exactly by these support numbers and the axis values one. Equivalently these formulas describe the complete finite-copy frontier for upper budgets on both physical marginal distances.
+
+Proof. Use an environment identified with $\overline{\mathbb C^d}$ in each copy. On one copy put
+
+$$
+A_i=z_i\otimes\overline{z_i}=\operatorname{vec}(P_i),\qquad
+B=\operatorname{vec}(I_d/d),\qquad C_i=A_i-B.
+$$
+
+Then $PA=B$, $NB=A/d$, $\langle B,C_i\rangle=0$, $\|B\|^2=1/d$ and $\|C_i\|^2=1-1/d$ for every label. On $n$ copies take $v=A^{\otimes n}$ and $\widetilde w=(\xi I-L_n)^{-1}v$. The compressed-resolvent maximum of Theorem 21.3 gives $N\widetilde w=R_n(\xi)v=v/s$, and thus $(L_n+sN)\widetilde w=\xi\widetilde w$. More explicitly,
+
+$$
+\widetilde w_{\boldsymbol i}
+=\sum_{S\subseteq[n]}\frac1{\xi-\lambda^{|S|}}
+\bigotimes_{a\in S}C_{i_a}\ \bigotimes_{a\notin S}B,
+$$
+
+with factors put in coordinate order. Rowwise orthogonality of these tensor terms proves $\|\widetilde w_{\boldsymbol i}\|^2=h_n(\xi)>0$, independent of $\boldsymbol i$. Set $w_{\boldsymbol i}=\widetilde w_{\boldsymbol i}/\sqrt{h_n(\xi)}$ and define the full isometry $U|\boldsymbol i\rangle=|\boldsymbol i\rangle_{Y^n}w_{\boldsymbol i}$. Distinct returned labels are orthogonal, so this is a physical CPTP channel on the entire input algebra. Its two support expectations sum to $\xi$ with weight $s$.
+
+It is necessary to verify that these expectations equal the actual agreements. For $XY$, the returned matrix is supported on $|\boldsymbol i\boldsymbol i\rangle$ and has entries of $\tau_{XY}^{\otimes n}$ multiplied by $\langle w_{\boldsymbol j},w_{\boldsymbol i}\rangle$. In one coordinate
+
+$$
+\langle B,C_i\rangle=0,\qquad
+\langle C_j,C_i\rangle=|G_{ij}|^2-1/d.
+$$
+
+Equiangularity makes the latter depend only on whether $i=j$. Expanding the tensor expression for $w$ therefore makes its row Gram depend only on the coordinatewise equality pattern. Multiplying by the true marginal entries shows that the returned $XY$ matrix belongs to the algebra spanned by tensor products of $I_m$ and $\overline G$. It commutes with the true support projection and is scalar on that support. The true marginal itself is uniform there, of rank $D$. If a density matrix is scalar on the rank-$r$ support of a reference $\Pi/r$, with no cross block, its scalar there is at most $1/r$; splitting the difference into the support and its complement gives half trace distance exactly $1-\operatorname{Tr}(\Pi\omega)$. This proves $q_{XY}=E_{XY}$ here.
+
+For $YZ$, tracing out $X^n$ makes the state block diagonal in $Y^n$, with blocks $M^{-1}\operatorname{Tr}_E|w_{\boldsymbol i}\rangle\langle w_{\boldsymbol i}|$. The elementary vectorization identities are
+
+$$
+\operatorname{Tr}_E|B\rangle\langle B|=I_d/d^2,\quad
+\operatorname{Tr}_E|A_i\rangle\langle B|=P_i/d,\quad
+\operatorname{Tr}_E|B\rangle\langle A_i|=P_i/d,\quad
+\operatorname{Tr}_E|A_i\rangle\langle A_i|=P_i.
+$$
+
+After expanding the tensor rows, every block is a linear combination of tensor products of $I_d$ and the corresponding $P_{i_a}$. It commutes with $P_{\boldsymbol i}$ and has a label-independent eigenvalue on that line. Thus the whole returned marginal is scalar on the true $YZ$ support, with no cross block there; that reference is uniform on its rank-$M$ support. The same distance calculation gives $q_{YZ}=E_{YZ}=\|Nw\|^2$, in the actual half trace norm. Since $N\widetilde w=v/s$ and $\|v\|=1$, this is $1/(s^2h_n(\xi))$; the eigenvalue equation gives the other formula. Differentiating $sR_n(\xi_n(s))=1$ and using $R_n'=-h_n$ gives the derivative identity.
+
+The set of channels is compact in its finite-dimensional Choi representation, and trace distance is continuous. The set of lower agreement bounds is therefore compact; it is convex because channel mixtures make each distance no larger than its corresponding mixture, and it is downward closed inside the square. Exact $XY$ preservation and exact $YZ$ preservation are separately possible, giving both axis values one. Separation of a convex downward-closed set uses only nonnegative support directions: a negative coefficient can be replaced by zero by decreasing that coordinate. Thus all the stated support values, attained by the preceding physical channels, determine the whole feasible budget set.
+

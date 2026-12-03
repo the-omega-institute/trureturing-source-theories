@@ -1,0 +1,43 @@
+**Theorem 21.6 (Unique channel and minimum exact Kraus rank on interior support directions).** Suppose the equiangular tight frame is informationally complete: the real span of $P_1,\ldots,P_m$ is $\operatorname{Herm}(d)$. For every $n\ge1$ and $0<s<\infty$, there is exactly one channel attaining the unrestricted optimum $q_{XY}+s q_{YZ}=\xi_n(s)$. Its minimum Kraus rank is $D=d^n$. In particular this holds on every tetrahedral tensor power. The bound of Theorem 21.3 remains valid under any rank cap, but a cap smaller than $D$ excludes exact attainment. The statement is about full channels, independent of a chosen environment representation, and about the interior support directions; it makes no uniqueness assertion at the axis endpoints.
+
+Proof. Fix an arbitrary Stinespring environment for an attaining channel. The upper-bound chain in Theorem 21.3 and $\xi_n(s)>s$ force $\|w\|^2=1$ and $w$ to belong to the top eigenspace of $L_n+sN$. Each diagonal row initially has norm at most one; their average squared norm is now one, so every row has norm one. Thus no isometry output has a component with a returned $Y$ label different from its input, and the entire channel is determined by its diagonal fields, not merely its support tests.
+
+Put $v=(\xi I-L_n)w=sNw$. It is in $\operatorname{Ran}N$ and satisfies $N(\xi I-L_n)^{-1}Nv=v/s$. Conversely this compressed-resolvent eigenspace maps bijectively to the top eigenspace by $(\xi I-L_n)^{-1}$. The strict maximization in Theorem 21.3 identifies its coefficient fields, in each environment component, with $\operatorname{Ran}(G^{\otimes n})$. Such a coefficient field has the form $\langle z_{\boldsymbol i}|u\rangle$ for a common $u\in\mathbb C^D$. Consequently $v_{\boldsymbol i}=P_{\boldsymbol i}u$ in that component, up to a common scalar absorbed in $u$. Tightness makes this parametrization injective and shows that it covers the whole $D$-dimensional coefficient subspace. This explicitly identifies the top eigenspace before making any restriction on the environment.
+
+Expand the resolvent in a norm-convergent geometric series. On one copy, $L^\ell$ sends the matrix field $P_i$ to $\lambda^\ell P_i+(1-\lambda^\ell)I_d/d$. Therefore the fields in the top eigenspace are precisely $w_{\boldsymbol i}=F_{\boldsymbol i}u$ componentwise in the environment, where the Hermitian positive matrices are
+
+$$
+F_{\boldsymbol i}=\sum_{\ell=0}^{\infty}\xi^{-\ell-1}
+\bigotimes_{a=1}^n\left[\lambda^\ell P_{i_a}+(1-\lambda^\ell)I_d/d\right].
+$$
+
+Each $F_{\boldsymbol i}$ is positive definite: already the $\ell=1$ tensor term is positive definite. Write the common environment-component vectors as the columns of a $D$-by-$\dim E$ matrix $B_0$, and set $C_0=B_0B_0^\dagger\succeq0$. Row normalization, the entire remaining trace-preservation constraint for the label-preserving isometry, is
+
+$$
+\operatorname{Tr}(F_{\boldsymbol i}^2 C_0)=1\qquad\hbox{for every }\boldsymbol i.
+$$
+
+We now prove independently that the test matrices $F_{\boldsymbol i}^2$ span $\operatorname{Herm}(D)$. Put $Q=I_d/d$. Expanding $F$ in tensor words choosing $P_{i_a}$ or $Q$ in each coordinate gives a strictly positive coefficient for every word: the single term $\ell=1$ already has this property. Squaring preserves nonnegative word coefficients because $P_i^2=P_i$, $P_iQ=QP_i=P_i/d$, and $Q^2=Q/d$. Every word still has a strictly positive coefficient, for example from its product with the all-$Q$ word. Now put $T_i=P_i-Q$. Replacing each $P_i$ by $Q+T_i$ gives
+
+$$
+F_{\boldsymbol i}^2=\sum_{S\subseteq[n]}c_S
+\bigotimes_{a\in S}T_{i_a}\ \bigotimes_{a\notin S}Q,
+\qquad c_S>0,
+$$
+
+again in coordinate order, with coefficients independent of labels. To isolate a specified subset $S$, average this family over every label outside $S$ and apply identity-minus-label-average in every coordinate in $S$. Tightness gives $m^{-1}\sum_i T_i=0$, so this linear combination of family members kills every other subset and leaves exactly the displayed $S$ term with its nonzero coefficient $c_S$. Informational completeness says that the $T_i$ span the traceless Hermitian space; $Q$ spans its scalar complement. Tensor products of these real spaces span $\operatorname{Herm}(D)$, by the Hilbert–Schmidt pairing or an orthogonal Hermitian basis. Varying the remaining labels and $S$ therefore proves the asserted full span, including its identity component. This averaging argument proves actual spanning rather than merely counting the number of constraints.
+
+The eigenvalues of $F_{\boldsymbol i}$ depend only on which of the $n$ factors lie on their frame line or its orthogonal complement. Hence $h=\operatorname{Tr}F_{\boldsymbol i}^2$ is positive and independent of the label. The scalar solution $C_0=I_D/h$ satisfies every row constraint. Since the $F_{\boldsymbol i}^2$ span the full Hermitian space, it is the unique Hermitian solution and in particular the unique positive solution. The construction in Theorem 21.4 is exactly this solution, by vectorizing $F_{\boldsymbol i}$; its $h$ is $h_n(\xi)$.
+
+For every input matrix unit the channel is consequently fixed as
+
+$$
+\mathcal R(|\boldsymbol i\rangle\langle\boldsymbol j|)
+=|\boldsymbol i\rangle\langle\boldsymbol j|\otimes
+F_{\boldsymbol i} C_0 F_{\boldsymbol j}.
+$$
+
+This proves full-channel uniqueness, including all input coherences. To compute its exact Kraus rank, stack the vectorized Kraus columns: their coefficient map is the composition of $B_0$ with $u\mapsto(F_{\boldsymbol i}u)_{\boldsymbol i}$. This latter map is injective, either from the resolvent parametrization or from positive definiteness of each $F_{\boldsymbol i}$. The resulting Choi rank is therefore $\operatorname{rank}B_0=\operatorname{rank}C_0=D$. Any Kraus representation has at least its Choi rank in columns, while the explicit $D$-dimensional environment attains it. This also shows why allowing an arbitrary environment does not remove the rank lower bound. All equality constraints used above were necessary for the actual two-distance optimum, so no other channel can evade the conclusion through slack support tests.
+
+The supplied continuation up through the centered transition had, according to the caller, an independent Pro review with no blockers. The final environment-rank argument was checked here directly through the strict compressed-resolvent eigenspace, the subset-averaging spanning proof and the full matrix-unit channel formula; no new external review is asserted. All conclusions in this appendix have the mathematical scope stated in their hypotheses. Earlier sources and the §20 literature retain their attribution, and external priority remains unclaimed.
+

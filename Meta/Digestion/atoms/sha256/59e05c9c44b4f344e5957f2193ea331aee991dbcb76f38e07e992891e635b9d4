@@ -1,0 +1,36 @@
+**Theorem 21.1 (The uniform high-copy coefficient).** Let $V_n(\delta)$ be the maximum of $\operatorname{Tr}(\tau^{\otimes n}\sigma)$ subject only to $\delta_{XY}\le\delta$, $0\le\delta\le1$. For every integer $0\le k<n$,
+
+$$
+\begin{aligned}
+D V_n(\delta)&\ge D^{-1}+\delta(1-D^{-1}),\\
+D V_n(\delta)&\le\min\left\{1,\left[\sqrt{Q_{n,k}}+\sqrt{\frac{\delta}{1-\lambda^{k+1}}}\right]^2\right\},\qquad
+Q_{n,k}=\sum_{j=0}^k\binom nj d^{-(n-j)}.
+\end{aligned}
+$$
+
+For each fixed $0<\eta<\log d$ this implies the uniform relative limit
+
+$$
+\sup_{e^{-n(\log d-\eta)}\le\delta\le1}
+\left|\frac{d^n V_n(\delta)}{\delta}-1\right|\longrightarrow0.
+$$
+
+Consequently $V_n(\delta_n)=(\delta_n+o(\delta_n))/d^n$ for every $0<\delta_n\le1$ with $\limsup_n n^{-1}\log(1/\delta_n)<\log d$, including every fixed positive budget.
+
+Proof. The first field identity gives $\langle w,L_nw\rangle\ge1-\delta$, hence $\langle w,(I-L_n)w\rangle\le\delta$, because $\|w\|^2\le1$. Decompose label functions orthogonally by subsets $S\subseteq\{1,\ldots,n\}$: the $S$ component is centered in each coordinate in $S$ and constant in the others. The restriction of $L_n$ to it has norm at most $\lambda^{|S|}$. Thus, writing low for $|S|\le k$ and high for $|S|>k$,
+
+$$
+\|w_{\mathrm{high}}\|^2\le\frac{\delta}{1-\lambda^{k+1}}.
+$$
+
+Define the contraction $(Af)_{\boldsymbol i}=(\langle z_{\boldsymbol i}|\otimes I_E)f_{\boldsymbol i}$. An $S$ component depends only on $i_S$. Independently averaging the other coordinates in its squared amplitude inserts $I_d/d$ in each missing $Z$ coordinate by tightness, while the remaining rank-one projections are bounded by the identity. This proves, with the arbitrary environment retained,
+
+$$
+\|Af_S\|^2\le d^{-(n-|S|)}\|f_S\|^2,\qquad
+\|Aw_{\mathrm{low}}\|\le\sqrt{Q_{n,k}}\,\|w_{\mathrm{low}}\|\le\sqrt{Q_{n,k}}.
+$$
+
+The second inequality is the triangle inequality followed by Cauchy–Schwarz over the orthogonal $S$ components. The Gram-score bound from Theorem 20.10 is $\operatorname{Tr}(\tau^{\otimes n}\sigma)\le\|Aw\|^2/D$. Apply the contraction bound to the high part and combine the two norms. The unrestricted score is $1/D$ by Theorem 20.6, giving the other upper bound.
+
+For the lower bound, the channel appending a fixed pure extension preserves $XY$ exactly and has score $D^{-2}$. Ordinary Petz has score $D^{-1}$ and disturbance at most one. Their mixture with Petz weight $\delta$ is physical and proves the stated lower bound. Take $k=\lfloor\sqrt n\rfloor$ for sufficiently large $n$. Since $Q_{n,k}\le d^{-n}(k+1)(nd)^k=d^{-n+o(n)}$ and $\lambda^{k+1}\to0$, uniformly for the displayed budget interval one has $Q_{n,k}/\delta\le e^{-\eta n+o(n)}\to0$. The upper relative bound tends to one, while the lower relative bound is at least one. This proves the uniform statement and its sequential consequence.
+

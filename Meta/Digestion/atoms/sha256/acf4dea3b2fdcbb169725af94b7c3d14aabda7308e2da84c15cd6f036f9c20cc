@@ -1,0 +1,48 @@
+**Theorem 21.3 (The finite-copy equiangular resolvent bound).** Suppose now that the one-copy frame is complex equiangular and tight with $m>d\ge2$. Then
+
+$$
+|G_{ij}|^2=\frac{m-d}{d(m-1)}\quad(i\ne j),\qquad
+L=P+\lambda(I-P),\quad \lambda=\frac{d-1}{m-1}\in(0,1),
+$$
+
+where $P$ is the constant-label projection. Let $K\sim\operatorname{Bin}(n,1-1/d)$ and define, for $\xi>1$,
+
+$$
+R_n(\xi)=\mathbb E\frac1{\xi-\lambda^K}
+=\sum_{k=0}^n\frac{\binom nk d^{-(n-k)}(1-1/d)^k}{\xi-\lambda^k}.
+$$
+
+For every $s>0$ the equation $sR_n(\xi)=1$ has exactly one root $\xi=\xi_n(s)>1$. Every joint channel satisfies $q_{XY}+s q_{YZ}\le\xi_n(s)$. In fact this is the exact support value for the actual two-distance budget set, with physical attainment proved in Theorem 21.4. For the tetrahedron its root equation is
+
+$$
+s\sum_{k=0}^n\frac{\binom nk 2^{-n}}{\xi-3^{-k}}=1.
+$$
+
+Proof. Tightness and equiangularity give the overlap value by summing $|G_{ij}|^2=m/d$ in a row, and then give the stated two eigenvalues of $L$. The field bounds yield
+
+$$
+q_{XY}+s q_{YZ}\le\langle w,(L_n+sN)w\rangle+s(1-\|w\|^2)
+\le\lambda_{\max}(L_n+sN).
+$$
+
+The last step uses $\|w\|\le1$ and $\lambda_{\max}(L_n+sN)\ge s$, by testing a unit vector in $\operatorname{Ran}N$. The operator acts identically on every environment component, so its largest eigenvalue is independent of environment dimension.
+
+Identify $\operatorname{Ran}N$ with scalar coefficient fields by $u_{\boldsymbol i}\mapsto z_{\boldsymbol i}u_{\boldsymbol i}$, tensor the identity if an environment is present. On one copy the compression $NPN$ is $G/m$ in these coordinates; its eigenvalues are $1/d$ on the $d$-dimensional range of $G$ and zero on its complement. The compression of $I-P$ is its complement. The spectral subset expansion of $(\xi I-L_n)^{-1}$ therefore has commuting compressed factors. In their simultaneous diagonalization its eigenvalues are
+
+$$
+\mathbb E\frac1{\xi-\lambda^{K'}},\qquad
+K'=\sum_{a=1}^n B_a,\quad
+\Pr(B_a=1)=1-p_a,\quad p_a\in\{1/d,0\},
+$$
+
+with independent Bernoulli variables. The function $k\mapsto(\xi-\lambda^k)^{-1}$ strictly decreases. Coupling Bernoulli variables shows that this mean is largest precisely when every $p_a=1/d$; replacing even one by zero strictly lowers it. Thus the compressed resolvent has norm $R_n(\xi)$, with maximal eigenspace exactly the tensor product of the one-copy $\operatorname{Ran}G$ subspaces, of dimension $D$ before adjoining the environment.
+
+For $\xi>1$, congruence by $(\xi I-L_n)^{-1/2}$ shows
+
+$$
+L_n+sN\preceq\xi I\quad\Longleftrightarrow\quad
+s\|N(\xi I-L_n)^{-1}N\|_{\mathrm{op}}\le1.
+$$
+
+Here the norm equality for the two products with the square root follows from their common nonzero singular values. The term $\Pr(K=0)/ (\xi-1)$ is positive, so $R_n$ decreases continuously from infinity to zero. Its unique root is therefore exactly $\lambda_{\max}(L_n+sN)$, proving the bound and the eigenspace description. Moreover $L_n\succeq\lambda^n I$ gives $\xi_n(s)\ge s+\lambda^n>s$.
+

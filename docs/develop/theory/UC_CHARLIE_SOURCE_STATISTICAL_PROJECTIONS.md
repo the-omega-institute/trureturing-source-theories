@@ -2128,3 +2128,292 @@ $$
 This establishes the exact disturbance needed for unrestricted attainment in this example, alongside the rank threshold and the stable variation bounds.
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Recovery coefficients, the exact two-marginal frontier and its environment rank
+
+This append-only continuation of §20 uses Theory `dev` revision `7503303c101014618ca7f5a4530132a3db7e4767` and the supplied source `quantum-marginal-disturbance-leading-coefficient.txt` (2026-12-03), assembled here by Codex. It refines the recovery experiment of Theorems 20.9–20.10 without changing any earlier statement, bytes, numbering, authorship, source metadata or license. The positive-payoff, recovery, correlation-matrix and trace-distance references in §20 retain their stated scopes. The related mechanism that converts a connected graph of overlapping input states into channel rigidity and quantitative stability is also attributed to Mayer–Knill, *Quantum Process Fidelity Bounds from Sets of Input States*, Physical Review A **98**, 052326 (2018), [doi:10.1103/PhysRevA.98.052326](https://doi.org/10.1103/PhysRevA.98.052326). That attribution concerns the graph/stability mechanism; the particular matched-input experiment and formulas below are proved here. No research priority is claimed, and these source proofs make no formalization or freezing assertion.
+
+Retain the finite-dimensional CPTP and half trace-distance conventions of §20. Unless an equiangular hypothesis is specified, let $z_1,\ldots,z_m\in\mathbb C^d$, $d\ge2$, be unit vectors with $\sum_i|z_i\rangle\langle z_i|=(m/d)I_d$ and connected nonzero-overlap graph. Put $G_{ij}=\langle z_i|z_j\rangle$, $P_i=|z_i\rangle\langle z_i|$, and
+
+$$
+|\tau\rangle=m^{-1/2}\sum_i|ii\rangle|z_i\rangle,\qquad
+L_{ij}=\frac dm|G_{ij}|^2,\qquad
+\lambda=\|L|_{\mathbf1^\perp}\|_{\mathrm{op}}<1.
+$$
+
+Here $L$ is positive semidefinite, symmetric and stochastic, as proved in Theorem 20.10. On $n\ge1$ copies write $M=m^n$, $D=d^n$, $z_{\boldsymbol i}=\bigotimes_{a=1}^nz_{i_a}$, $P_{\boldsymbol i}=|z_{\boldsymbol i}\rangle\langle z_{\boldsymbol i}|$, and $L_n=L^{\otimes n}$. A joint channel $\mathcal R:Y^n\to Y^nZ^n$ has actual output $\sigma=(\mathrm{id}_{X^n}\otimes\mathcal R)(\tau_{XY}^{\otimes n})$. Its two disturbances and agreements are
+
+$$
+\delta_{XY}=\tfrac12\|\sigma_{X^nY^n}-\tau_{XY}^{\otimes n}\|_1,\quad
+\epsilon_{YZ}=\tfrac12\|\sigma_{Y^nZ^n}-\tau_{YZ}^{\otimes n}\|_1,\qquad
+q_{XY}=1-\delta_{XY},\quad q_{YZ}=1-\epsilon_{YZ}.
+$$
+
+The input is always the true $XY$ marginal. In particular, the two output constraints are separate physical conditions, not restrictions on an auxiliary Gram matrix. Environments in Stinespring representations may have arbitrary finite dimension; no bound on Kraus rank is imposed until Theorem 21.6.
+
+For later use, choose a Stinespring isometry $U:Y^n\to Y^nZ^nE$ and its diagonal field $w_{\boldsymbol i}=(\langle\boldsymbol i|_{Y^n}\otimes I)U|\boldsymbol i\rangle$. On fields use $\langle f,g\rangle=M^{-1}\sum_{\boldsymbol i}\langle f_{\boldsymbol i},g_{\boldsymbol i}\rangle$, so $\|w\|^2\le1$. Let $N$ be the fiber projection $(Nf)_{\boldsymbol i}=(P_{\boldsymbol i}\otimes I_E)f_{\boldsymbol i}$. If $E_{XY}$ and $E_{YZ}$ denote the expectations of the support projections of the two true marginals in the corresponding returned marginals, direct expansion gives
+
+$$
+q_{XY}\le E_{XY}=\langle w,L_nw\rangle,\qquad
+q_{YZ}\le E_{YZ}\le\langle w,Nw\rangle+1-\|w\|^2.
+$$
+
+Indeed the true $XY$ support projection on the diagonal-label span is $(D/M)\overline{G^{\otimes n}}$, giving the first identity exactly as in Theorem 20.10. The true $YZ$ support projection is $\sum_{\boldsymbol j}|\boldsymbol j,z_{\boldsymbol j}\rangle\langle\boldsymbol j,z_{\boldsymbol j}|$. Since the channel input on $Y^n$ is $I_M/M$, its expectation has diagonal-label contribution $\langle w,Nw\rangle$; the contributions with returned $Y$ label different from its input are at most their total probability $1-\|w\|^2$. Finally, for any support projection $\Pi$ of a reference state $\rho$, the variational formula for half trace distance gives $1-D(\omega,\rho)\le\operatorname{Tr}(\Pi\omega)$. These facts apply to all joint channels, including those that change the label.
+
+**Theorem 21.1 (The uniform high-copy coefficient).** Let $V_n(\delta)$ be the maximum of $\operatorname{Tr}(\tau^{\otimes n}\sigma)$ subject only to $\delta_{XY}\le\delta$, $0\le\delta\le1$. For every integer $0\le k<n$,
+
+$$
+\begin{aligned}
+D V_n(\delta)&\ge D^{-1}+\delta(1-D^{-1}),\\
+D V_n(\delta)&\le\min\left\{1,\left[\sqrt{Q_{n,k}}+\sqrt{\frac{\delta}{1-\lambda^{k+1}}}\right]^2\right\},\qquad
+Q_{n,k}=\sum_{j=0}^k\binom nj d^{-(n-j)}.
+\end{aligned}
+$$
+
+For each fixed $0<\eta<\log d$ this implies the uniform relative limit
+
+$$
+\sup_{e^{-n(\log d-\eta)}\le\delta\le1}
+\left|\frac{d^n V_n(\delta)}{\delta}-1\right|\longrightarrow0.
+$$
+
+Consequently $V_n(\delta_n)=(\delta_n+o(\delta_n))/d^n$ for every $0<\delta_n\le1$ with $\limsup_n n^{-1}\log(1/\delta_n)<\log d$, including every fixed positive budget.
+
+Proof. The first field identity gives $\langle w,L_nw\rangle\ge1-\delta$, hence $\langle w,(I-L_n)w\rangle\le\delta$, because $\|w\|^2\le1$. Decompose label functions orthogonally by subsets $S\subseteq\{1,\ldots,n\}$: the $S$ component is centered in each coordinate in $S$ and constant in the others. The restriction of $L_n$ to it has norm at most $\lambda^{|S|}$. Thus, writing low for $|S|\le k$ and high for $|S|>k$,
+
+$$
+\|w_{\mathrm{high}}\|^2\le\frac{\delta}{1-\lambda^{k+1}}.
+$$
+
+Define the contraction $(Af)_{\boldsymbol i}=(\langle z_{\boldsymbol i}|\otimes I_E)f_{\boldsymbol i}$. An $S$ component depends only on $i_S$. Independently averaging the other coordinates in its squared amplitude inserts $I_d/d$ in each missing $Z$ coordinate by tightness, while the remaining rank-one projections are bounded by the identity. This proves, with the arbitrary environment retained,
+
+$$
+\|Af_S\|^2\le d^{-(n-|S|)}\|f_S\|^2,\qquad
+\|Aw_{\mathrm{low}}\|\le\sqrt{Q_{n,k}}\,\|w_{\mathrm{low}}\|\le\sqrt{Q_{n,k}}.
+$$
+
+The second inequality is the triangle inequality followed by Cauchy–Schwarz over the orthogonal $S$ components. The Gram-score bound from Theorem 20.10 is $\operatorname{Tr}(\tau^{\otimes n}\sigma)\le\|Aw\|^2/D$. Apply the contraction bound to the high part and combine the two norms. The unrestricted score is $1/D$ by Theorem 20.6, giving the other upper bound.
+
+For the lower bound, the channel appending a fixed pure extension preserves $XY$ exactly and has score $D^{-2}$. Ordinary Petz has score $D^{-1}$ and disturbance at most one. Their mixture with Petz weight $\delta$ is physical and proves the stated lower bound. Take $k=\lfloor\sqrt n\rfloor$ for sufficiently large $n$. Since $Q_{n,k}\le d^{-n}(k+1)(nd)^k=d^{-n+o(n)}$ and $\lambda^{k+1}\to0$, uniformly for the displayed budget interval one has $Q_{n,k}/\delta\le e^{-\eta n+o(n)}\to0$. The upper relative bound tends to one, while the lower relative bound is at least one. This proves the uniform statement and its sequential consequence.
+
+**Theorem 21.2 (Both tetrahedral endpoints and their limiting region).** For the tetrahedral frame of Theorem 20.3 put $a_n=(2/3)^n$ and $b_n=2^{-n}$. Exact preservation of the returned $YZ$ marginal forces $\delta_{XY}\ge1-a_n$, and ordinary Petz attains equality. Every joint channel obeys
+
+$$
+1-\delta_{XY}\le\bigl(\sqrt{a_n}+\sqrt{\epsilon_{YZ}}\bigr)^2.
+$$
+
+Exact $XY$ preservation forces $\epsilon_{YZ}\ge1-b_n$, attained by appending $I_D/D$. The limit points of feasible upper-budget pairs $(\delta,\epsilon)\in[0,1]^2$ are exactly $\delta+\epsilon\ge1$. More precisely, mixing Petz with the channel appending $I_D/D$, with Petz weight $t\in[0,1]$, gives the actual pair
+
+$$
+(\delta_{XY},\epsilon_{YZ})=(t(1-a_n),(1-t)(1-b_n)).
+$$
+
+For the score in Theorem 21.1 the tetrahedral lower bound can also use Petz weight $\min\{1,\delta/(1-a_n)\}$. The unrestricted value $2^{-n}$ is reached exactly when $\delta\ge1-a_n$.
+
+Proof. Decompose the diagonal field as $w_{\boldsymbol i}=z_{\boldsymbol i}\otimes u_{\boldsymbol i}+v_{\boldsymbol i}$, with $v_{\boldsymbol i}$ orthogonal to the frame line in its $Z^n$ factor. The $YZ$ support bound above gives $\|v\|^2=\|w\|^2-\|Nw\|^2\le\epsilon_{YZ}$, and $\|u\|^2\le1$. On the line-valued part the $L_n$ quadratic form is represented on $u$ by $(L\circ G)^{\otimes n}$, where $\circ$ is entrywise product. For the tetrahedron $L\circ G=I_4/3+G/6$, whose top eigenvalue is $2/3$. Since $0\preceq L_n\preceq I$, the triangle inequality for $\sqrt{L_n}w$ proves the asserted inequality. Setting $\epsilon_{YZ}=0$ proves its endpoint lower bound. Petz maps $I_M/M$ to the true $YZ$ marginal, and Theorem 20.10 gives its exact $XY$ disturbance $1-a_n$.
+
+At the opposite endpoint Theorem 20.9 and connectedness force the entire recovered state to be $\tau_{XY}^{\otimes n}\otimes\theta$. Its $YZ$ marginal is $I_M/M\otimes\theta$. Testing the true $YZ$ support gives expectation $M^{-1}\sum_{\boldsymbol i}\operatorname{Tr}(P_{\boldsymbol i}\theta)=1/D=b_n$. Hence its distance is at least $1-b_n$. For $\theta=I_D/D$, each $Y$ block commutes with its reference rank-one state, and diagonalizing it gives distance exactly $1-b_n$. Each endpoint channel realizes one true marginal exactly. Homogeneity of the norm on the segment from that reference marginal therefore gives both exact mixture distances, not just upper estimates. Passing to limits in the universal inequality forces $\delta+\epsilon\ge1$. These mixtures approach every boundary point; increasing upper budgets gives the rest of the half-plane in the square. Finally the improved score mixture uses Petz's actual disturbance. Uniqueness of the unrestricted tetrahedral attaining channel in Theorem 20.10 excludes attainment below that disturbance threshold.
+
+**Theorem 21.3 (The finite-copy equiangular resolvent bound).** Suppose now that the one-copy frame is complex equiangular and tight with $m>d\ge2$. Then
+
+$$
+|G_{ij}|^2=\frac{m-d}{d(m-1)}\quad(i\ne j),\qquad
+L=P+\lambda(I-P),\quad \lambda=\frac{d-1}{m-1}\in(0,1),
+$$
+
+where $P$ is the constant-label projection. Let $K\sim\operatorname{Bin}(n,1-1/d)$ and define, for $\xi>1$,
+
+$$
+R_n(\xi)=\mathbb E\frac1{\xi-\lambda^K}
+=\sum_{k=0}^n\frac{\binom nk d^{-(n-k)}(1-1/d)^k}{\xi-\lambda^k}.
+$$
+
+For every $s>0$ the equation $sR_n(\xi)=1$ has exactly one root $\xi=\xi_n(s)>1$. Every joint channel satisfies $q_{XY}+s q_{YZ}\le\xi_n(s)$. In fact this is the exact support value for the actual two-distance budget set, with physical attainment proved in Theorem 21.4. For the tetrahedron its root equation is
+
+$$
+s\sum_{k=0}^n\frac{\binom nk 2^{-n}}{\xi-3^{-k}}=1.
+$$
+
+Proof. Tightness and equiangularity give the overlap value by summing $|G_{ij}|^2=m/d$ in a row, and then give the stated two eigenvalues of $L$. The field bounds yield
+
+$$
+q_{XY}+s q_{YZ}\le\langle w,(L_n+sN)w\rangle+s(1-\|w\|^2)
+\le\lambda_{\max}(L_n+sN).
+$$
+
+The last step uses $\|w\|\le1$ and $\lambda_{\max}(L_n+sN)\ge s$, by testing a unit vector in $\operatorname{Ran}N$. The operator acts identically on every environment component, so its largest eigenvalue is independent of environment dimension.
+
+Identify $\operatorname{Ran}N$ with scalar coefficient fields by $u_{\boldsymbol i}\mapsto z_{\boldsymbol i}u_{\boldsymbol i}$, tensor the identity if an environment is present. On one copy the compression $NPN$ is $G/m$ in these coordinates; its eigenvalues are $1/d$ on the $d$-dimensional range of $G$ and zero on its complement. The compression of $I-P$ is its complement. The spectral subset expansion of $(\xi I-L_n)^{-1}$ therefore has commuting compressed factors. In their simultaneous diagonalization its eigenvalues are
+
+$$
+\mathbb E\frac1{\xi-\lambda^{K'}},\qquad
+K'=\sum_{a=1}^n B_a,\quad
+\Pr(B_a=1)=1-p_a,\quad p_a\in\{1/d,0\},
+$$
+
+with independent Bernoulli variables. The function $k\mapsto(\xi-\lambda^k)^{-1}$ strictly decreases. Coupling Bernoulli variables shows that this mean is largest precisely when every $p_a=1/d$; replacing even one by zero strictly lowers it. Thus the compressed resolvent has norm $R_n(\xi)$, with maximal eigenspace exactly the tensor product of the one-copy $\operatorname{Ran}G$ subspaces, of dimension $D$ before adjoining the environment.
+
+For $\xi>1$, congruence by $(\xi I-L_n)^{-1/2}$ shows
+
+$$
+L_n+sN\preceq\xi I\quad\Longleftrightarrow\quad
+s\|N(\xi I-L_n)^{-1}N\|_{\mathrm{op}}\le1.
+$$
+
+Here the norm equality for the two products with the square root follows from their common nonzero singular values. The term $\Pr(K=0)/ (\xi-1)$ is positive, so $R_n$ decreases continuously from infinity to zero. Its unique root is therefore exactly $\lambda_{\max}(L_n+sN)$, proving the bound and the eigenspace description. Moreover $L_n\succeq\lambda^n I$ gives $\xi_n(s)\ge s+\lambda^n>s$.
+
+**Theorem 21.4 (Physical attainment in both actual half trace distances).** In Theorem 21.3, every support direction $(1,s)$, $0<s<\infty$, is attained by a label-preserving Stinespring channel with environment dimension $D$. Let $\xi=\xi_n(s)$ and
+
+$$
+h_n(\xi)=\mathbb E(\xi-\lambda^K)^{-2}.
+$$
+
+Its actual agreements are
+
+$$
+q_{YZ}=\frac1{s^2h_n(\xi)}=\xi_n'(s),\qquad
+q_{XY}=\xi-\frac1{s h_n(\xi)}=\xi-s\xi_n'(s).
+$$
+
+Consequently the compact downward-closed feasible set of lower bounds on $(q_{XY},q_{YZ})$ inside $[0,1]^2$ is determined exactly by these support numbers and the axis values one. Equivalently these formulas describe the complete finite-copy frontier for upper budgets on both physical marginal distances.
+
+Proof. Use an environment identified with $\overline{\mathbb C^d}$ in each copy. On one copy put
+
+$$
+A_i=z_i\otimes\overline{z_i}=\operatorname{vec}(P_i),\qquad
+B=\operatorname{vec}(I_d/d),\qquad C_i=A_i-B.
+$$
+
+Then $PA=B$, $NB=A/d$, $\langle B,C_i\rangle=0$, $\|B\|^2=1/d$ and $\|C_i\|^2=1-1/d$ for every label. On $n$ copies take $v=A^{\otimes n}$ and $\widetilde w=(\xi I-L_n)^{-1}v$. The compressed-resolvent maximum of Theorem 21.3 gives $N\widetilde w=R_n(\xi)v=v/s$, and thus $(L_n+sN)\widetilde w=\xi\widetilde w$. More explicitly,
+
+$$
+\widetilde w_{\boldsymbol i}
+=\sum_{S\subseteq[n]}\frac1{\xi-\lambda^{|S|}}
+\bigotimes_{a\in S}C_{i_a}\ \bigotimes_{a\notin S}B,
+$$
+
+with factors put in coordinate order. Rowwise orthogonality of these tensor terms proves $\|\widetilde w_{\boldsymbol i}\|^2=h_n(\xi)>0$, independent of $\boldsymbol i$. Set $w_{\boldsymbol i}=\widetilde w_{\boldsymbol i}/\sqrt{h_n(\xi)}$ and define the full isometry $U|\boldsymbol i\rangle=|\boldsymbol i\rangle_{Y^n}w_{\boldsymbol i}$. Distinct returned labels are orthogonal, so this is a physical CPTP channel on the entire input algebra. Its two support expectations sum to $\xi$ with weight $s$.
+
+It is necessary to verify that these expectations equal the actual agreements. For $XY$, the returned matrix is supported on $|\boldsymbol i\boldsymbol i\rangle$ and has entries of $\tau_{XY}^{\otimes n}$ multiplied by $\langle w_{\boldsymbol j},w_{\boldsymbol i}\rangle$. In one coordinate
+
+$$
+\langle B,C_i\rangle=0,\qquad
+\langle C_j,C_i\rangle=|G_{ij}|^2-1/d.
+$$
+
+Equiangularity makes the latter depend only on whether $i=j$. Expanding the tensor expression for $w$ therefore makes its row Gram depend only on the coordinatewise equality pattern. Multiplying by the true marginal entries shows that the returned $XY$ matrix belongs to the algebra spanned by tensor products of $I_m$ and $\overline G$. It commutes with the true support projection and is scalar on that support. The true marginal itself is uniform there, of rank $D$. If a density matrix is scalar on the rank-$r$ support of a reference $\Pi/r$, with no cross block, its scalar there is at most $1/r$; splitting the difference into the support and its complement gives half trace distance exactly $1-\operatorname{Tr}(\Pi\omega)$. This proves $q_{XY}=E_{XY}$ here.
+
+For $YZ$, tracing out $X^n$ makes the state block diagonal in $Y^n$, with blocks $M^{-1}\operatorname{Tr}_E|w_{\boldsymbol i}\rangle\langle w_{\boldsymbol i}|$. The elementary vectorization identities are
+
+$$
+\operatorname{Tr}_E|B\rangle\langle B|=I_d/d^2,\quad
+\operatorname{Tr}_E|A_i\rangle\langle B|=P_i/d,\quad
+\operatorname{Tr}_E|B\rangle\langle A_i|=P_i/d,\quad
+\operatorname{Tr}_E|A_i\rangle\langle A_i|=P_i.
+$$
+
+After expanding the tensor rows, every block is a linear combination of tensor products of $I_d$ and the corresponding $P_{i_a}$. It commutes with $P_{\boldsymbol i}$ and has a label-independent eigenvalue on that line. Thus the whole returned marginal is scalar on the true $YZ$ support, with no cross block there; that reference is uniform on its rank-$M$ support. The same distance calculation gives $q_{YZ}=E_{YZ}=\|Nw\|^2$, in the actual half trace norm. Since $N\widetilde w=v/s$ and $\|v\|=1$, this is $1/(s^2h_n(\xi))$; the eigenvalue equation gives the other formula. Differentiating $sR_n(\xi_n(s))=1$ and using $R_n'=-h_n$ gives the derivative identity.
+
+The set of channels is compact in its finite-dimensional Choi representation, and trace distance is continuous. The set of lower agreement bounds is therefore compact; it is convex because channel mixtures make each distance no larger than its corresponding mixture, and it is downward closed inside the square. Exact $XY$ preservation and exact $YZ$ preservation are separately possible, giving both axis values one. Separation of a convex downward-closed set uses only nonnegative support directions: a negative coefficient can be replaced by zero by decreasing that coordinate. Thus all the stated support values, attained by the preceding physical channels, determine the whole feasible budget set.
+
+**Theorem 21.5 (Centered balanced transition and the SIC scale).** Under the equiangular assumptions set
+
+$$
+t_n=d^{-n/2},\qquad
+H_n(\xi)=\mathbb E\frac{1_{\{K\ge1\}}}{\xi-\lambda^K},\qquad
+s_c=\frac1{H_n(1)}.
+$$
+
+Then $s_c\to1$. Uniformly for $\theta$ in compact real intervals,
+
+$$
+\xi_n(s_c+\theta t_n)
+=1+t_n\frac{\theta+\sqrt{\theta^2+4}}2+o(t_n).
+$$
+
+Writing $b_n^*=\max_{\mathcal R}\min\{q_{XY},q_{YZ}\}$ for the best balanced agreement, one has
+
+$$
+b_n^*=\frac1{1+s_c}+\frac{t_n}{2}+o(t_n),\qquad
+\min_{\mathcal R}\max\{\delta_{XY},\epsilon_{YZ}\}
+=\frac{s_c}{1+s_c}-\frac{t_n}{2}+o(t_n).
+$$
+
+If the frame is symmetric informationally complete (SIC), so $m=d^2$, then $s_c=1+O((2/(d+1))^n)=1+o(t_n)$. The root transition can then be centered at $s=1$, and the balanced disturbance is $1/2-d^{-n/2}/2+o(d^{-n/2})$. In particular the tetrahedral transition at $s=1+\theta2^{-n/2}$ and its balanced disturbance have these formulas with $d=2$.
+
+Proof. Since $K\to\infty$ in probability and $\lambda^K\le\lambda<1$ on $K\ge1$, bounded convergence gives $H_n(1)\to1$ and $H_n'(1)\to-1$. Its first two derivatives on $\xi\ge1$ are uniformly bounded by constants depending only on $\lambda$. As $\Pr(K=0)=d^{-n}=t_n^2$, for $x$ in any fixed compact subset of $(0,\infty)$,
+
+$$
+R_n(1+xt_n)=\frac{t_n}{x}+H_n(1)+xt_n H_n'(1)+O(t_n^2).
+$$
+
+Multiplication by $s_c+\theta t_n$ in the root equation gives, after subtraction of one and division by $t_n$, $\theta+1/x-x+o(1)=0$, uniformly on those sets. The unique positive solution is $x=(\theta+\sqrt{\theta^2+4})/2$. For bounded $\theta$, choose fixed positive lower and upper $x$ bracketing all these roots. Strict monotonicity in $\xi$ first localizes the true roots in that compact interval, and bracketing on either side of the limiting root then proves uniform convergence. This also justifies the stated $o(t_n)$ without presupposing root localization.
+
+By the full convex support description in Theorem 21.4,
+
+$$
+b_n^*=\inf_{s\ge0}\frac{\xi_n(s)}{1+s},
+$$
+
+including the two axis limits. Indeed $(b,b)$ belongs to the downward-closed set exactly when $b(1+s)$ is at most every support value. Let $x=(\theta+\sqrt{\theta^2+4})/2$. In the centered window the derivative formula gives
+
+$$
+\xi_n'(s_c+\theta t_n)\longrightarrow\frac{x^2}{1+x^2},\qquad
+\frac{\xi_n(s_c+\theta t_n)}{1+s_c+\theta t_n}
+=\frac1{1+s_c}+\frac{t_n}{4}\sqrt{\theta^2+4}+o(t_n),
+$$
+
+uniformly for bounded $\theta$. For the first formula the $K=0$ contribution to $h_n(1+xt_n)$ is $1/x^2$, and the remaining contribution tends uniformly to one. The derivative of the ratio has numerator $g_n(s)=(1+s)\xi_n'(s)-\xi_n(s)$. The function $\xi_n$ is convex, being the top eigenvalue of an affine Hermitian pencil, and is smooth by its strictly monotone root equation. Thus $g_n'(s)=(1+s)\xi_n''(s)\ge0$. At each fixed negative $\theta$ the limiting numerator is negative, and at each fixed positive $\theta$ it is positive. A global minimum is therefore bracketed in the centered window; applying this for arbitrarily small fixed $|\theta|$ puts any minimizer at $s=s_c+o(t_n)$. The ratio expansion gives the claimed balanced value and disturbance.
+
+For a SIC, $\lambda=1/(d+1)$ and $\mathbb E\lambda^K=(1/d+(1-1/d)\lambda)^n=(2/(d+1))^n$. Also
+
+$$
+H_n(1)-1=-t_n^2+\mathbb E\left[1_{\{K\ge1\}}\frac{\lambda^K}{1-\lambda^K}\right].
+$$
+
+Its absolute value is $O((2/(d+1))^n)$ because $1-\lambda^K\ge1-\lambda$ on $K\ge1$. The same bound holds for $s_c-1$. The strict inequality $2/(d+1)<d^{-1/2}$ for $d\ge2$ proves the stated smaller-than-transition scale and all specializations.
+
+**Theorem 21.6 (Unique channel and minimum exact Kraus rank on interior support directions).** Suppose the equiangular tight frame is informationally complete: the real span of $P_1,\ldots,P_m$ is $\operatorname{Herm}(d)$. For every $n\ge1$ and $0<s<\infty$, there is exactly one channel attaining the unrestricted optimum $q_{XY}+s q_{YZ}=\xi_n(s)$. Its minimum Kraus rank is $D=d^n$. In particular this holds on every tetrahedral tensor power. The bound of Theorem 21.3 remains valid under any rank cap, but a cap smaller than $D$ excludes exact attainment. The statement is about full channels, independent of a chosen environment representation, and about the interior support directions; it makes no uniqueness assertion at the axis endpoints.
+
+Proof. Fix an arbitrary Stinespring environment for an attaining channel. The upper-bound chain in Theorem 21.3 and $\xi_n(s)>s$ force $\|w\|^2=1$ and $w$ to belong to the top eigenspace of $L_n+sN$. Each diagonal row initially has norm at most one; their average squared norm is now one, so every row has norm one. Thus no isometry output has a component with a returned $Y$ label different from its input, and the entire channel is determined by its diagonal fields, not merely its support tests.
+
+Put $v=(\xi I-L_n)w=sNw$. It is in $\operatorname{Ran}N$ and satisfies $N(\xi I-L_n)^{-1}Nv=v/s$. Conversely this compressed-resolvent eigenspace maps bijectively to the top eigenspace by $(\xi I-L_n)^{-1}$. The strict maximization in Theorem 21.3 identifies its coefficient fields, in each environment component, with $\operatorname{Ran}(G^{\otimes n})$. Such a coefficient field has the form $\langle z_{\boldsymbol i}|u\rangle$ for a common $u\in\mathbb C^D$. Consequently $v_{\boldsymbol i}=P_{\boldsymbol i}u$ in that component, up to a common scalar absorbed in $u$. Tightness makes this parametrization injective and shows that it covers the whole $D$-dimensional coefficient subspace. This explicitly identifies the top eigenspace before making any restriction on the environment.
+
+Expand the resolvent in a norm-convergent geometric series. On one copy, $L^\ell$ sends the matrix field $P_i$ to $\lambda^\ell P_i+(1-\lambda^\ell)I_d/d$. Therefore the fields in the top eigenspace are precisely $w_{\boldsymbol i}=F_{\boldsymbol i}u$ componentwise in the environment, where the Hermitian positive matrices are
+
+$$
+F_{\boldsymbol i}=\sum_{\ell=0}^{\infty}\xi^{-\ell-1}
+\bigotimes_{a=1}^n\left[\lambda^\ell P_{i_a}+(1-\lambda^\ell)I_d/d\right].
+$$
+
+Each $F_{\boldsymbol i}$ is positive definite: already the $\ell=1$ tensor term is positive definite. Write the common environment-component vectors as the columns of a $D$-by-$\dim E$ matrix $B_0$, and set $C_0=B_0B_0^\dagger\succeq0$. Row normalization, the entire remaining trace-preservation constraint for the label-preserving isometry, is
+
+$$
+\operatorname{Tr}(F_{\boldsymbol i}^2 C_0)=1\qquad\hbox{for every }\boldsymbol i.
+$$
+
+We now prove independently that the test matrices $F_{\boldsymbol i}^2$ span $\operatorname{Herm}(D)$. Put $Q=I_d/d$. Expanding $F$ in tensor words choosing $P_{i_a}$ or $Q$ in each coordinate gives a strictly positive coefficient for every word: the single term $\ell=1$ already has this property. Squaring preserves nonnegative word coefficients because $P_i^2=P_i$, $P_iQ=QP_i=P_i/d$, and $Q^2=Q/d$. Every word still has a strictly positive coefficient, for example from its product with the all-$Q$ word. Now put $T_i=P_i-Q$. Replacing each $P_i$ by $Q+T_i$ gives
+
+$$
+F_{\boldsymbol i}^2=\sum_{S\subseteq[n]}c_S
+\bigotimes_{a\in S}T_{i_a}\ \bigotimes_{a\notin S}Q,
+\qquad c_S>0,
+$$
+
+again in coordinate order, with coefficients independent of labels. To isolate a specified subset $S$, average this family over every label outside $S$ and apply identity-minus-label-average in every coordinate in $S$. Tightness gives $m^{-1}\sum_i T_i=0$, so this linear combination of family members kills every other subset and leaves exactly the displayed $S$ term with its nonzero coefficient $c_S$. Informational completeness says that the $T_i$ span the traceless Hermitian space; $Q$ spans its scalar complement. Tensor products of these real spaces span $\operatorname{Herm}(D)$, by the Hilbert–Schmidt pairing or an orthogonal Hermitian basis. Varying the remaining labels and $S$ therefore proves the asserted full span, including its identity component. This averaging argument proves actual spanning rather than merely counting the number of constraints.
+
+The eigenvalues of $F_{\boldsymbol i}$ depend only on which of the $n$ factors lie on their frame line or its orthogonal complement. Hence $h=\operatorname{Tr}F_{\boldsymbol i}^2$ is positive and independent of the label. The scalar solution $C_0=I_D/h$ satisfies every row constraint. Since the $F_{\boldsymbol i}^2$ span the full Hermitian space, it is the unique Hermitian solution and in particular the unique positive solution. The construction in Theorem 21.4 is exactly this solution, by vectorizing $F_{\boldsymbol i}$; its $h$ is $h_n(\xi)$.
+
+For every input matrix unit the channel is consequently fixed as
+
+$$
+\mathcal R(|\boldsymbol i\rangle\langle\boldsymbol j|)
+=|\boldsymbol i\rangle\langle\boldsymbol j|\otimes
+F_{\boldsymbol i} C_0 F_{\boldsymbol j}.
+$$
+
+This proves full-channel uniqueness, including all input coherences. To compute its exact Kraus rank, stack the vectorized Kraus columns: their coefficient map is the composition of $B_0$ with $u\mapsto(F_{\boldsymbol i}u)_{\boldsymbol i}$. This latter map is injective, either from the resolvent parametrization or from positive definiteness of each $F_{\boldsymbol i}$. The resulting Choi rank is therefore $\operatorname{rank}B_0=\operatorname{rank}C_0=D$. Any Kraus representation has at least its Choi rank in columns, while the explicit $D$-dimensional environment attains it. This also shows why allowing an arbitrary environment does not remove the rank lower bound. All equality constraints used above were necessary for the actual two-distance optimum, so no other channel can evade the conclusion through slack support tests.
+
+The supplied continuation up through the centered transition had, according to the caller, an independent Pro review with no blockers. The final environment-rank argument was checked here directly through the strict compressed-resolvent eigenspace, the subset-averaging spanning proof and the full matrix-unit channel formula; no new external review is asserted. All conclusions in this appendix have the mathematical scope stated in their hypotheses. Earlier sources and the §20 literature retain their attribution, and external priority remains unclaimed.
+
+## 追加锚（本行以下为增补区）
