@@ -1,0 +1,11 @@
+**Corollary 27.2 (Quantitative growth of tree depth).** Let $X=Y(n,n^{-3/4})$ have the original independent face law, and set $d=n^{1/4}$. On the same high-probability event as Theorem 19.1, let $K=\lfloor\log_2(d/(\log n)^3)\rfloor$. For all sufficiently large $n$, every cochain of the binary tree action of depth $L\ge1$ admits a same-sheet frame within the tree action with cost at most $C_{\lceil L/K\rceil}\delta$, where
+$$
+c_n=\frac{1+d^{-1/4}}{1-8/\log n},\qquad
+C_b=c_n\sum_{j=0}^{b-1}\left(\frac{1+3c_n}{2}\right)^j .
+$$
+The estimate is simultaneous over all depths on that event. If $L=O(\log n)$ the factor is bounded. If $L\le a(\log n)^2$ then $C_{\lceil L/K\rceil}\le n^{4a(\log 2)^2+o(1)}$. In particular, for $a<9/[16(\log 2)^2]$ the lower stability scale of this restricted action is $\omega(n^{-9/4})$.
+
+Split the levels into groups of size at most $K$, starting from the root. Each group acts on at most $d/(\log n)^3$ points, so its maximum complete triangle movement count is below the cutoff in Theorem 19.1. That theorem's anchored gauge uses products and inverses of edge labels and stays within the group of the action. It gives constant at most $c_n$ for each group, simultaneously. The full tree action is an iterated wreath action on these groups. Apply Theorem 27.1 from the lowest remaining group upward. The recurrence $C_b=c_n+(1+3c_n)C_{b-1}/2$ gives the finite formula. The same bound applies to homogeneous layered trees with each group's product of branching widths at most $d/(\log n)^3$. The exponent follows from $K\sim \log n/(4\log 2)$ and $(1+3c_n)/2=2+O(1/\log n)$.
+
+At this density, $\omega(n^{-9/4})$ is the scale in the hypothesis of Chapman–Peled's Theorem 1.1. Their hypothesis quantifies over arbitrary finite permutation cochains, and the unrestricted intermediate-density question remains open. [Chapman–Peled v2, Theorem 1.1](https://arxiv.org/html/2509.21566v2)
+

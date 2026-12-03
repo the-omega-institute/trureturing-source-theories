@@ -1,0 +1,17 @@
+**Theorem 27.1 (Wreath repair with the original quotient path).** Suppose the block action $Q$ and equal-sized fibre action $H$ admit same-sheet frame repair constants $c_Q\ge1/3$ and $c_H$, measured using their respective moved-fraction defects with the descending weights. Then their wreath action admits a same-sheet frame in the action at cost at most
+$$
+\left[c_Q+\frac{1+3c_Q}{2}c_H\right]\delta .
+$$
+The same bound holds for the flexible metric.
+
+Repair the quotient by a frame and lift its vertex gauge to the total action. In these coordinates the repaired block map is identity on each edge, at weighted cost $D_Q\le c_Q\delta_Q$, with $\delta_Q$ the block defect. Reset each old block permutation to identity and retain its source-block fibre maps in one orientation. Use inverse maps in the opposite orientation. The reset costs precisely $D_Q$ because the old and new maps agree on fixed blocks and every sheet in a moved block changes its output block.
+
+On each oriented triangle follow the original block path from a uniformly chosen starting block. Let $L$ count steps at which the edge moves the block it receives. Write $E=\{L\ge1\}$ and $B=\{\text{the old product moves the starting block}\}$. If $L=0$, the reset follows the same path with the same fibre product. If $L=1$, the old product moves the starting block since the two other steps fix their received blocks. Thus $B\subseteq E$ and $2\Pr(E)\le\mathbb E[L]+\Pr(B)$. Each old prefix preserves uniform measure on blocks, so averaging over faces gives $\mathbb E[L]=3D_Q$ and $\Pr(B)=\delta_Q$. On $B$ the original full action moves every sheet of the starting block. On $E$ the reset moves at most its whole fibre. The reset defect therefore satisfies
+$$
+\delta_{\rm fibre}\le\delta-\delta_Q+\Pr(E)
+\le\delta+(3D_Q-\delta_Q)/2 .
+$$
+Repair the fibres individually and assemble their frames. The total cost is at most $D_Q+c_H\delta_{\rm fibre}$. Substitute $D_Q\le c_Q\delta_Q$ and use $\delta_Q\le\delta$ together with $c_Q\ge1/3$. The frame stays in the wreath action because the lifted quotient gauge and all fibre gauges belong to it.
+
+The edit inequality is attained for a fixed comparison frame on one triangle with four blocks of two sheets each. Along its cyclic orientations take block permutations $(0\,1),(0\,1),(2\,3)$. Make the first fibre map flip only on source block $0$, the second flip only on source block $1$, and the third flip on blocks $2,3$. The old products on blocks $0,1$ return their sheets. The latter two blocks move every sheet. Thus $\delta=\delta_Q=1/2$. Against the identity block frame $D_Q=1/2$. The reset flips every fibre, giving $\delta_{\rm fibre}=1$ and equality in the edit inequality. Global optimality after selecting a comparison frame remains a separate question.
+

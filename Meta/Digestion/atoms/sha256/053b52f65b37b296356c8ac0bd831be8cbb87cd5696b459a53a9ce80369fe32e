@@ -1,0 +1,4 @@
+## 27. Repair of growing-depth hierarchical actions
+
+Use Chapman–Peled v2's moved-fraction defect $\delta$, descending edge measure and flexible comparison metric. We first give a deterministic estimate with output on the original sheets. It improves the wreath step of Theorem 15.2 by counting the original quotient path on each face. [Chapman–Peled v2, Definition 2.2 and Remark 1.5](https://arxiv.org/html/2509.21566v2)
+

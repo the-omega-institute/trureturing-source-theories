@@ -646,3 +646,37 @@ The pinned inputs are *Shared Edge Theta Smith Readouts*, Theorems 5 and 7.1, at
 The companion [full proof](../smith-arbitrary-prime-bounded-degree-20261202/proof.txt) is preserved byte-for-byte, SHA-256 `32390c7d893e0236e82ed3c799cd402d27ad3c57e5e1630557aa12f33a9d6c30`. The [independent audit](../smith-arbitrary-prime-bounded-degree-20261202/audit.txt), [nonabelian supplement](../smith-arbitrary-prime-bounded-degree-20261202/nonabelian-css-supplement.txt) and [its audit](../smith-arbitrary-prime-bounded-degree-20261202/nonabelian-css-audit.txt) accompany it. Running `/opt/homebrew/bin/python3.12 -I -B replay.py` in the companion directory reproduces [result.json](../smith-arbitrary-prime-bounded-degree-20261202/result.json) for $(p,k)=(2,2),(3,3),(5,3),(17,2),(257,2)$. The [replay](../smith-arbitrary-prime-bounded-degree-20261202/replay.py) constructs actual simplices, checks circuit exponents, old face sums, the unique new-face defect, counts, descending incidence charges and the six-cycle link. The observed local maxima are $38,54,12$; the uniform theorem uses $66,92,22$. These finite checks support the general proof and do not certify the scalar adaptive policy anew. Formalization and freezing remain outstanding in the main repository.
 
 ## 追加锚（本行以下为增补区）
+
+## 27. Repair of growing-depth hierarchical actions
+
+Use Chapman–Peled v2's moved-fraction defect $\delta$, descending edge measure and flexible comparison metric. We first give a deterministic estimate with output on the original sheets. It improves the wreath step of Theorem 15.2 by counting the original quotient path on each face. [Chapman–Peled v2, Definition 2.2 and Remark 1.5](https://arxiv.org/html/2509.21566v2)
+
+**Theorem 27.1 (Wreath repair with the original quotient path).** Suppose the block action $Q$ and equal-sized fibre action $H$ admit same-sheet frame repair constants $c_Q\ge1/3$ and $c_H$, measured using their respective moved-fraction defects with the descending weights. Then their wreath action admits a same-sheet frame in the action at cost at most
+$$
+\left[c_Q+\frac{1+3c_Q}{2}c_H\right]\delta .
+$$
+The same bound holds for the flexible metric.
+
+Repair the quotient by a frame and lift its vertex gauge to the total action. In these coordinates the repaired block map is identity on each edge, at weighted cost $D_Q\le c_Q\delta_Q$, with $\delta_Q$ the block defect. Reset each old block permutation to identity and retain its source-block fibre maps in one orientation. Use inverse maps in the opposite orientation. The reset costs precisely $D_Q$ because the old and new maps agree on fixed blocks and every sheet in a moved block changes its output block.
+
+On each oriented triangle follow the original block path from a uniformly chosen starting block. Let $L$ count steps at which the edge moves the block it receives. Write $E=\{L\ge1\}$ and $B=\{\text{the old product moves the starting block}\}$. If $L=0$, the reset follows the same path with the same fibre product. If $L=1$, the old product moves the starting block since the two other steps fix their received blocks. Thus $B\subseteq E$ and $2\Pr(E)\le\mathbb E[L]+\Pr(B)$. Each old prefix preserves uniform measure on blocks, so averaging over faces gives $\mathbb E[L]=3D_Q$ and $\Pr(B)=\delta_Q$. On $B$ the original full action moves every sheet of the starting block. On $E$ the reset moves at most its whole fibre. The reset defect therefore satisfies
+$$
+\delta_{\rm fibre}\le\delta-\delta_Q+\Pr(E)
+\le\delta+(3D_Q-\delta_Q)/2 .
+$$
+Repair the fibres individually and assemble their frames. The total cost is at most $D_Q+c_H\delta_{\rm fibre}$. Substitute $D_Q\le c_Q\delta_Q$ and use $\delta_Q\le\delta$ together with $c_Q\ge1/3$. The frame stays in the wreath action because the lifted quotient gauge and all fibre gauges belong to it.
+
+The edit inequality is attained for a fixed comparison frame on one triangle with four blocks of two sheets each. Along its cyclic orientations take block permutations $(0\,1),(0\,1),(2\,3)$. Make the first fibre map flip only on source block $0$, the second flip only on source block $1$, and the third flip on blocks $2,3$. The old products on blocks $0,1$ return their sheets. The latter two blocks move every sheet. Thus $\delta=\delta_Q=1/2$. Against the identity block frame $D_Q=1/2$. The reset flips every fibre, giving $\delta_{\rm fibre}=1$ and equality in the edit inequality. Global optimality after selecting a comparison frame remains a separate question.
+
+**Corollary 27.2 (Quantitative growth of tree depth).** Let $X=Y(n,n^{-3/4})$ have the original independent face law, and set $d=n^{1/4}$. On the same high-probability event as Theorem 19.1, let $K=\lfloor\log_2(d/(\log n)^3)\rfloor$. For all sufficiently large $n$, every cochain of the binary tree action of depth $L\ge1$ admits a same-sheet frame within the tree action with cost at most $C_{\lceil L/K\rceil}\delta$, where
+$$
+c_n=\frac{1+d^{-1/4}}{1-8/\log n},\qquad
+C_b=c_n\sum_{j=0}^{b-1}\left(\frac{1+3c_n}{2}\right)^j .
+$$
+The estimate is simultaneous over all depths on that event. If $L=O(\log n)$ the factor is bounded. If $L\le a(\log n)^2$ then $C_{\lceil L/K\rceil}\le n^{4a(\log 2)^2+o(1)}$. In particular, for $a<9/[16(\log 2)^2]$ the lower stability scale of this restricted action is $\omega(n^{-9/4})$.
+
+Split the levels into groups of size at most $K$, starting from the root. Each group acts on at most $d/(\log n)^3$ points, so its maximum complete triangle movement count is below the cutoff in Theorem 19.1. That theorem's anchored gauge uses products and inverses of edge labels and stays within the group of the action. It gives constant at most $c_n$ for each group, simultaneously. The full tree action is an iterated wreath action on these groups. Apply Theorem 27.1 from the lowest remaining group upward. The recurrence $C_b=c_n+(1+3c_n)C_{b-1}/2$ gives the finite formula. The same bound applies to homogeneous layered trees with each group's product of branching widths at most $d/(\log n)^3$. The exponent follows from $K\sim \log n/(4\log 2)$ and $(1+3c_n)/2=2+O(1/\log n)$.
+
+At this density, $\omega(n^{-9/4})$ is the scale in the hypothesis of Chapman–Peled's Theorem 1.1. Their hypothesis quantifies over arbitrary finite permutation cochains, and the unrestricted intermediate-density question remains open. [Chapman–Peled v2, Theorem 1.1](https://arxiv.org/html/2509.21566v2)
+
+## 追加锚（本行以下为增补区）
