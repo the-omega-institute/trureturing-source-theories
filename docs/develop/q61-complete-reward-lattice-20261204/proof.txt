@@ -1,0 +1,117 @@
+A recurrent complete uncut factor yields an effective finite-row certificate
+
+Under the synchronized physical hypotheses of Weighted Synchronized
+Quadratic Strips, suppose there exist field elements lambda0, H, U(v),
+and delta>0 such that every uncut reward satisfies
+
+  tau_e - lambda0 - H*kappa_e - U(v) + U(w) belongs to delta Z.
+
+Suppose some nonempty open itinerary has a positive-length transfer product
+with finite entries from every physically valid starting track to every
+physically valid terminal track. Require both masks nonempty. Include those two sets in the word
+alphabet by refining the phase partition at source and target validity
+cuts. Then the admissible weighted-row set is finite. Theorem 7.1 gives
+the exact value and decides eventual periodic attainment. A supplied
+complete factor can be verified by Boolean multiplication and
+exact testing of its nonempty open realization set. Existence is
+also decidable by the finite product automaton on the rotation word
+with initial and terminal validity masks. Existence of an accepted
+factor is MSO on the effectively uniformly recurrent rotation word.
+
+Proof. Choose the complete factor with its fixed endpoint masks. Let
+Delta be the range of its finite entries. From any live physical input
+row a, the largest entry p of that input is at a valid track. Each
+output entry is at least p plus the smallest finite product entry, by
+using that track. Every output entry is at most p plus the largest
+finite entry. Thus the spread of the output is at most Delta.
+
+Uniform recurrence yields a computable N such that every length-N
+open itinerary contains the complete factor. In a live row at the
+end of a stretch of fewer than N further uncut steps, the spread
+increases by at most 2NG, where G bounds all absolute one-step gains.
+Indeed every live terminal coordinate uses some finite starting
+coordinate and its path gain lies in [-NG,NG]. Before the first full
+factor an open singleton start also has spread at most 2NG. The
+finitely many literal seed prefixes have finite spreads, and every
+live tail after such a prefix has the same uniform bound with a
+possibly larger startup constant. Writing S_* for the maximum live
+spread in the finite seed prefixes, the common bound is
+max(0,Delta,S_*)+2NG. A recurrent empty factor instead implies
+bounded uncut lifespan by §6.
+
+For any of the certified trajectories all path rewards from its
+physical starting singleton to the same terminal track have the form
+
+  n*lambda0 + H*(x_end-x_start) + U(start)-U(end) + delta Z.
+
+This holds also at closed contacts that are treated as uncut.
+The best gain at a supported track belongs to its indicated coset
+because the finite maximum is attained. For a fixed time and base
+phase, x_i-x_j=L(k_i-k_j) across tracks. Hence normalized entries
+lie in a finite union of translates of delta Z, using only finite
+height and vertex differences. Their support is finite and their
+above-established spread is uniformly bounded. Thus only finitely
+many actual normalized rows occur, including literal tail values.
+
+Physical equality example with no eventually periodic optimizer
+
+Take X=[0,1], alpha=sqrt(2)-1, L=1, and two Alice vertices. Between
+each ordered pair v,w put both shifts alpha and alpha-1 with closed
+guards [0,1-alpha] and [1-alpha,1]. Use uncut reward 0 for v=w and
+-1 otherwise. For guard [l,u], shift kappa and reward tau let the
+actual payoff matrix be
+
+  [[tau+kappa/2,   tau-kappa/2-l],
+   [tau+kappa/2+u, tau-kappa/2]].
+
+Every open phase has one valid height. Its generic two-track reward
+matrix is the full max-plus matrix [[0,-1],[-1,0]]. It is idempotent
+and has no rank-one power. No-clipping reward zero for all horizons
+is realized by following the closed rotation guards at a fixed
+Alice vertex. All actual increments are at most zero, so V=c=0.
+A physically strict reset has negative gain. Every eventually
+periodic word has infinitely many resets, because an uncut period
+has nonzero real displacement d*alpha-r. The finite reset profiles
+and repeated word positions yield a repeating reset cycle, whose
+rate is strictly negative. Therefore no eventually periodic word
+attains c. Alice and Bob are both primitive and Bob endpoints are
+free. This fixture exercises the critical equality and attained
+tight-return test with full generic coupling.
+
+At every horizon n, the free-endpoint optimum is
+A_n = -dist(n*alpha,Z)/2. From zero a word with J Alice vertex
+switches, overshoots d_j=x_(j-1)+kappa_j-x_j and terminal phase x_n
+has payoff -J-(sum_j |d_j|+x_n)/2. The net uncut displacement
+sum_j kappa_j is n*alpha minus an integer and has absolute value at
+most sum_j |d_j|+x_n. This gives the upper bound. Write t={n*alpha}.
+Uncut self-loops at the prescribed initial vertex give -t/2.
+If t>1/2, take those choices for the first n-1 steps. The phase
+before the last step is t-alpha in (0,1-alpha). The negative shift
+last clips to zero with overshoot 1-t and gives -(1-t)/2. Exact replay includes 680 legal Alice
+words and 18,720 independent Bob endpoint-free walks. It checks
+uncut runs through horizon 2,048 from both Alice starts and 2,092
+periodic words with negative reset cycles.
+
+Effective existence of the reward-lattice representation
+
+Use K=Q(sqrt2), and number the m nonconstant edges. Let W be the
+K-linear subspace of K^m spanned by the common reward vector 1,
+the shift vector, and vertex-incidence coboundaries. Let B be a
+matrix over K with kernel W, formed by exact row reduction.
+For the reward vector tau, the following are equivalent.
+
+1. tau=w+delta*n for w in W, delta>0 in K, and n in Z^m.
+2. There are nonzero s in K and q in Q^m with Bq=s*Btau.
+
+The first condition implies the second by s=1/delta and q=n.
+For the converse, change signs of s and q together so s>0.
+Choose a common positive denominator D of q. Then
+w=tau-q/s belongs to W, n=Dq has integer coordinates, and
+delta=1/(sD). Solve the linear equations for the coefficients of w.
+
+Write s=a+b*sqrt2 with a,b rational. Splitting Bq=s*Btau into
+its two rational coefficient equations gives a homogeneous system
+over Q in m+2 unknowns. The required solution exists precisely if
+the projection of its rational nullspace onto the (a,b) coordinates
+has positive dimension. This is decidable by rational elimination
+and reconstructs a witness when one exists.

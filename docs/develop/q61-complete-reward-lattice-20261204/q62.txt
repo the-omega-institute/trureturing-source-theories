@@ -1,0 +1,115 @@
+An aperiodic non-improvable pair shift for primitive graphs
+
+For Meyerovitch and Young, arXiv:2603.21449v1, Equation (19)
+and Question 6.2, the coupled clipping fixture gives a nonempty, nonsofic shift
+without periodic points. The earlier Lean solution is trureturing
+#31676, using a different physical payoff. The present example has primitive two-state Alice and Bob
+and all payoffs in Q(sqrt(2)).
+
+Let alpha=sqrt(2)-1 and X=[0,1]. Bob has the complete directed
+graph on vertices 0 and 1, with loops. Alice has vertices a,b.
+For every ordered pair v,w of Alice vertices, use one Alice
+edge for each of these two clipping translations:
+
+  (k,l,u)=(alpha,0,1-alpha) and (alpha-1,1-alpha,1).
+
+Use tau=0 when v=w and tau=-1 when v differs from w. The
+entry in row i, column j below is the payoff for Bob i-to-j:
+
+  [[tau+k/2,   tau-k/2-l],
+   [tau+k/2+u, tau-k/2]].
+
+Both adjacency matrices are already positive. For the min-plus
+conditional Bob scores let x=A_0-A_1 and m=(A_0+A_1)/2.
+On Alice edge e set p=max(l,min(u,x)). The update gives
+
+  x'=p+k,   m'-m=tau-|x-p|/2.
+
+This follows by taking the two column minima. Every x in X is
+sent into X. The mean increment is nonpositive, and a strict
+clipping step has strictly negative increment. Every nonclipping
+step, including a guard endpoint, advances x modulo 1 by alpha.
+
+There is a point of the pair shift (19). Choose a bi-infinite
+irrational rotation orbit (t_j) in (0,1) avoiding the guards'
+boundary phases, where t_{j+1}={t_j+alpha}. At the fixed Alice
+vertex a select the self-loop whose uncut guard contains t_j.
+For every finite block w of this word, start virtually at the
+corresponding t_j with Bob score vector (t_j/2,-t_j/2). The
+accumulated mean gain is zero. If another Alice block of the
+same length and endpoints strictly improved all four entries
+of M(w), application to this same virtual initial vector would
+strictly improve both final scores. Its mean gain would then
+be positive, which is impossible on X. Here strict improvement
+of every coordinate is exactly the order in Section 3 of the
+original paper. Hence every block of the bi-infinite word belongs
+to the original set of non-improvable walks.
+
+For Bob choose the loop 0-to-0 at every step. Whenever x is in
+the closed uncut guard, the input 0 realizes the minimum in
+output column 0, since x<=u. Along our entire virtual uncut
+block the conditional final score at 0 is therefore the initial
+score at 0 plus the payoff of the all-0 walk. A cheaper Bob
+walk with the same 0-to-0 endpoints would also lower the virtual
+final score at 0. Thus every Bob block attains the fixed-endpoint
+minimum for the corresponding Alice block. This proves membership
+in Y^dagger directly.
+
+Now take any legal periodic Alice word with positive period w
+of length d. The composition of its phase maps is continuous
+from [0,1] to itself and has a fixed point. Along the period
+starting at that fixed phase, not every step can be uncut:
+otherwise the phase modulo 1 advances by d*alpha, which is
+nonzero modulo 1. Some step is strictly clipped. All other
+increments are nonpositive. The total mean gain per period at
+the fixed phase is a strictly negative number Q.
+
+For the word w^k from zero initial scores the free endpoint
+minimum is at most kQ+1/2. In fact min-plus is nonexpansive in
+sup norm and the virtual fixed-phase initial vector is within
+1/2 of zero, while the virtual terminal minimum is at most its
+mean kQ. Write M0 for the maximum absolute one-step payoff in
+the finite game. Every fixed-endpoint matrix entry M(w^k;i,j)
+is at most this free endpoint minimum plus 4 M0 for lengths
+at least two. To see this, modify only the first and last Bob
+states of a minimizing free endpoint walk. Bob's completeness
+makes the modified walk legal and at most two edge costs change.
+
+For the same Alice starting and ending vertex, there is a word
+u of length kd which follows the closed uncut choices from
+zero with self-loops only. Its gain is zero and its terminal
+free endpoint minimum is at least -1/2, since its phase is
+in [0,1]. All four endpoint minima M(u;i,j) are therefore
+at least -1/2. For sufficiently large k, kQ+1/2+4M0<-1/2.
+Thus M(u;i,j)>M(w^k;i,j) simultaneously for every Bob endpoint
+pair, within the exact Alice endpoint class used in the paper.
+The periodic word has an improvable finite block. This excludes
+every periodic point of X_H^dagger, hence of Y^dagger.
+
+A nonempty sofic shift has a periodic point. A finite labeled
+graph presenting a nonempty shift has a directed cycle on a
+presented path, and repeating that cycle gives a periodic label
+sequence. The explicitly nonempty Y^dagger is therefore not sofic.
+
+Every bi-infinite non-improvable Alice word switches vertex at
+most once. For each block fix its sequence of translation choices.
+The payoff matrix of each edge differs from the translation-only
+matrix by minus one on a vertex switch. Recoloring the same sequence
+to connect the same endpoints with zero or one switch is possible
+because both shifts are present between every ordered pair. Each
+Bob endpoint minimum increases by exactly the excess switch count.
+A block containing exactly two switches has equal endpoints and can
+be strictly improved at all four entries.
+
+This uses the same two-score recurrence as the Q6.1
+finite weighted rows studies. The generic two-track controller
+has the full idempotent reward matrix [[0,-1],[-1,0]] on both
+open rotation cells. The obstruction concerns the literal
+non-improvable pair shift and its fixed-endpoint payoff matrices.
+
+Sources
+
+Tom Meyerovitch and Aidan Young, Rationality and computability
+of the covering radius for sofic shifts, arXiv:2603.21449v1.
+Sections 3, 4, Equation (19), and Question 6.2.
+https://arxiv.org/html/2603.21449v1#S6.Thmlemma2

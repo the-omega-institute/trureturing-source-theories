@@ -1,0 +1,71 @@
+**定理 8.1 (A decidable complete-product and reward-lattice certificate).** Retain the physical hypotheses and notation of Theorem 7.1: $K=\mathbb Q(\sqrt2)$, a bounded invariant score interval $X$ containing $0$, primitive Alice, complete two-state Bob, free Bob endpoints, and uncut translations $\kappa_e\in L(\alpha+\mathbb Z)$ with common irrational rotation $R(t)=\{t+\alpha\}$. Suppose the following two conditions hold.
+
+1. Some nonempty realizable open rotation factor has native uncut product finite on the entire rectangle of physically valid source tracks and physically valid terminal tracks. Both endpoint masks are nonempty. Completeness is tested on these full masks, not just on the product's surviving support.
+2. There are $\lambda_0,H,U(v)\in K$ and $\delta\in K_{>0}$ such that, for every nonconstant uncut edge $e:v\to w$, including closed guard contacts,
+
+$$
+\tau_e-\lambda_0-H\kappa_e-U(v)+U(w)\in\delta\mathbb Z.
+\tag{8.1}
+$$
+
+Then the union of admissible normalized rows in Theorem 7.1 is finite. Consequently a terminating exact algorithm computes $V\in K$ and decides eventual-periodic attainment, from any prescribed Alice start. Both conditions above, including existence of a complete factor and existence of a lattice witness, are decidable over the supplied physical data. This is a sufficient certificate, not a decision procedure for admissible row finiteness on all inputs. No additive rank-one product is assumed.
+
+*Proof. native completeness and bounded spread.* Refine the generic phase alphabet by the validity masks $I(t)$ and $I(Rt)$, as well as the physical cuts already used in §7. For a word of length $m$, its initial mask is $I(t)$ and its final mask is $I(R^m t)$. Boolean multiplication checks whether its native product is full on their rectangle. It must not discard an unreachable terminal track before making this comparison. There are finitely many Boolean matrices and masks. A finite product automaton stores the initial mask, the accumulating Boolean product and the current terminal mask, and accepts precisely the nonempty complete factors. Existence of an accepted finite interval in the computable, effectively uniformly recurrent rotation word is an MSO question, decidable by the criterion used in §7. This decides existence. In the positive case enumeration of realizable open factors recovers a witness. Exact pullbacks compute their open realization sets.
+
+Fix such a factor, with weighted product $P$, and put $\Delta=\max P_{ij}-\min P_{ij}$ on its full finite rectangle. If a live physical input row has maximum $p$, some valid coordinate $i_0$ attains $p$. For every valid output $j$,
+
+$$
+p+\min P_{ij}\le (aP)_j\le p+\max P_{ij}.
+$$
+
+The lower bound uses the path from $i_0$ to $j$. Thus all valid outputs are live and their spread is at most $\Delta$, independently of the incoming spread. Effective uniform recurrence gives $N$ such that every open factor of length $N$ contains this complete factor. Let $G$ bound the absolute uncut one-step rewards. Over a further live stretch of $r\le N$ steps, every surviving output is a maximum of starting entries plus gains in $[-rG,rG]$. Starting spread $C$ therefore grows to at most $C+2NG$ for live outputs. Before the first complete factor, a singleton zero row has spread at most $2NG$. Afterwards the last complete factor bounds the spread by $\Delta+2NG$.
+
+For genuine reset and zero seeds, compute their finite literal prefixes through their last cut hit exactly as in §7. Their branching rows and accumulated weights are retained. There are finitely many such prefixes and tail-start rows. Their own cut-free tails have the same open factor language and recurrence bound. If $S_*$ is the largest spread of a live literal prefix row, take $C_*=\max(0,\Delta,S_*)+2NG$. This does not assert closure under unrealizable repetitions of generic matrices.
+
+*Proof. lattice discreteness of normalized differences.* An uncut path of length $n$ from $(v_0,x_0)$ to $(v,x)$ has reward in
+
+$$
+n\lambda_0+H(x-x_0)+U(v_0)-U(v)+\delta\mathbb Z.
+\tag{8.2}
+$$
+
+This telescopes (8.1), including every literal tied choice. Each finite maximum is attained, so the best reward at a supported coordinate belongs to the same coset. At a fixed phase, tracks $i=(v_i,k_i)$ and $j=(v_j,k_j)$ have $x_i-x_j=L(k_i-k_j)$. Subtracting their cosets gives
+
+$$
+a_i-a_j\in HL(k_i-k_j)-U(v_i)+U(v_j)+\delta\mathbb Z.
+\tag{8.3}
+$$
+
+Only finitely many height and vertex pairs occur. Normalize by a coordinate attaining the maximum. Every finite normalized entry lies in $[-C_*,0]$ and in one of the finitely many cosets (8.3). Each such intersection is finite and effectively enumerable. There are finitely many supports, so there are finitely many rows. Formula (8.2) also applies to the whole uncut continuation of each genuine singleton seed, even when its literal prefix branches. Thus a weighted tail-start row is not mistakenly replaced by a new zero row. The finitely many literal prefix rows cause no additional difficulty. This proves precisely the two admissible finiteness conditions of Theorem 7.1.
+
+*Proof. rational elimination for the lattice witness.* Number the $m$ nonconstant uncut edges, and regard $\tau,\kappa$ as vectors in $K^m$. Let
+
+$$
+W=\operatorname{span}_K\{\mathbf1,\kappa,
+ (\mathbf1_{v=\operatorname{src}(e)}-\mathbf1_{v=\operatorname{dst}(e)})_{e}:v\in A\}.
+$$
+
+Exact field elimination constructs a matrix $B$ with $\ker B=W$. Condition (8.1) is equivalent to
+
+$$
+\tau=w+\delta n,\qquad w\in W,\quad\delta\in K_{>0},\quad n\in\mathbb Z^m.
+\tag{8.4}
+$$
+
+It is also equivalent to the existence of $s\in K\setminus\{0\}$ and $q\in\mathbb Q^m$ with
+
+$$
+Bq=sB\tau.
+\tag{8.5}
+$$
+
+Indeed (8.4) gives $q=n$ and $s=1/\delta$. Conversely change the signs of both $s,q$ if needed so that $s>0$. With a positive common denominator $D$ of $q$, set $n=Dq$, $\delta=1/(sD)$, and $w=\tau-q/s$. Equation (8.5) says $w\in W$, proving (8.4). Recover $\lambda_0,H,U$ by field elimination in the displayed spanning family.
+
+For completeness write $B=B_0+\sqrt2 B_1$, $B\tau=y_0+\sqrt2 y_1$, and $s=a+b\sqrt2$. Equation (8.5) becomes the homogeneous rational system
+
+$$
+B_0q=ay_0+2by_1,\qquad B_1q=ay_1+by_0.
+$$
+
+Its rational nullspace contains a solution with $(a,b)\ne(0,0)$ exactly when its projection to those two coordinates has positive dimension. Rational Gaussian elimination decides that condition and produces such a solution. The case $B\tau=0$ is included: take $q=0,s=1$. Exact ordering in $K$ chooses the positive sign. Thus the witness search has no hidden integer enumeration or assumed bound on denominators. Theorem 7.1 now supplies the claimed value and attainment algorithms. $\square$ [Full certificate proof](../q61-complete-reward-lattice-20261204/proof.txt)
+
