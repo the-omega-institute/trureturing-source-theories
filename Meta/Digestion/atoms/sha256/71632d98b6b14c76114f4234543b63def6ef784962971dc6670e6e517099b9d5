@@ -1,0 +1,53 @@
+**Theorem 15.1 (Finite or exact power-logarithmic terminal return rate).** Refine the finite reverse graph of Theorems 9.2 and 11.2 by the terminal cuts for the equality and rectangle above. Keep a distinct labelled edge for every legal digit pair $(q,r)$, including parallel edges, and keep every actual seed occurrence. Delete states that are unreachable from a seed or that cannot reach an accepting terminal state. If the resulting graph has no directed cycle, then $H_{k,a,R}(N)$ is eventually constant, and all hits occur below an effective finite bound supplied by the finite case of Theorem 14.3.
+
+Otherwise, for each remaining strongly connected component $C$ let $A_C$ be its adjacency matrix with edge multiplicities, let $\rho$ be the largest spectral radius among the components, and let $j$ be the largest number of components of radius $\rho$ occurring on one directed route from a seed to an accepting state in the condensation graph. Then $\rho\ge1$, $j\ge1$, and
+
+$$
+H_{k,a,R}(N)=
+\begin{cases}
+\Theta\!\left(N^{\log\rho/\log\kappa}(\log N)^{j-1}\right),&\rho>1,\\[2mm]
+\Theta\!\left((\log N)^j\right),&\rho=1.
+\end{cases}
+$$
+
+Both $\rho$ and $j$ are effectively computable by finite exact algebraic operations. The exponent in the first line is strictly less than one. The finite/unbounded alternative and the effective finite cutoff used in the first paragraph are exactly the classification of §14; this theorem supplies the rate in its unbounded case.
+
+*Proof.* Lemma 8.2 gives a bijection between actual horizons and paths in the reverse multigraph: a nonseed horizon has one predecessor and one digit pair, while each seed occurrence is retained separately. Thus graph paths are counted with their labelled edges and seed multiplicities; merging two paths at a state is allowed only for future-state computation and never for their multiplicity. The counter is nondecreasing, so deleting states with counter above $k$ loses no accepting path. The terminal equality and the closed rectangle are constant on the retained terminal cells, including singleton cells.
+
+Let $C(L)$ be the number of accepting paths of depth at most $L$. For a source horizon $n\ge1$, put $e=\lceil\delta(n-1)\rceil-\delta(n-1)$. Equation (8.2) gives, for every legal digit pair,
+
+$$
+ n'-1=\kappa(n-1)+6q+r-1-6e,
+ \qquad 0<6q+r-1-6e\le41.                         \tag{15.1}
+$$
+
+Hence $n'-1\ge\kappa(n-1)$ and $n'-1\le\kappa(n-1)+41$. Seeds $2,\ldots,6$ satisfy the same comparison from depth zero, and every child of seed $1$ has horizon between $7$ and $42$. Consequently one may take $A=6/\kappa$ and $B=6+41/(\kappa-1)$: iterating the upper bound gives $n\le1+5\kappa^\ell+41(\kappa^\ell-1)/(\kappa-1)$, while the lower bound for seed $1$ starts with $n-1\ge6$ after its first edge. These choices also cover depth zero. Thus a path of depth $\ell$ has
+
+$$
+ A\kappa^\ell\le n\le B\kappa^\ell.                 \tag{15.2}
+$$
+
+In particular, for all sufficiently large $N$,
+
+$$
+ C(\lfloor\log_\kappa(N/B)\rfloor)
+ \le H_{k,a,R}(N)
+ \le C(\lfloor\log_\kappa(N/A)\rfloor).             \tag{15.3}
+$$
+
+The no-cycle alternative is finite by Lemma 14.1; the empty trimmed graph has no hits. In the cyclic alternative, a directed integer-adjacency cycle gives spectral radius at least one, so $\rho\ge1$ and $j\ge1$.
+
+There are finitely many routes through the condensation DAG. Fix one route, its seed and target vertices, and one connecting edge between each successive pair of components; the remaining walk lengths lie inside the components. In an irreducible component of radius $r$, Perron--Frobenius applied to the primitive diagonal blocks of a period-th power gives $O(r^\ell)$ walks between fixed entry and exit vertices, and a positive constant times $r^\ell$ on every sufficiently large permitted residue class. This statement preserves periods and does not assume eventual positivity of the original block.
+
+Suppose first that $\rho>1$. Along a fixed route, lengths spent in components of radius less than $\rho$ have a convergent normalized geometric sum. If the route has $s$ components of radius $\rho$, the remaining internal lengths have $O((L+1)^{s-1})$ weak compositions, so the route contributes $O(\rho^L(L+1)^{s-1})$. A route with no critical component contributes $O(\rho^L)$ by the convergent product of normalized noncritical sums; an acyclic singleton permits only zero internal length. Summing over exact lengths up to $L$ preserves $O(\rho^L(L+1)^{j-1})$ because $\rho>1$. Summing the finitely many routes therefore gives that cumulative upper bound. For a route attaining $j$, fix permitted connector walks and permitted base lengths in the critical components. Choose a common multiple of their periods and add that multiple times nonnegative integers whose sum fills the available depth to within a fixed residue error. There are $\Theta((L+1)^{j-1})$ choices, each contributing $\Theta(\rho^L)$ paths. This gives the matching cumulative lower bound for all sufficiently large $L$, despite periodic gaps in individual exact depths.
+
+If $\rho=1$, every cyclic component is critical: any component containing a cycle has radius at least one. All other components are acyclic singletons. The fixed-entry--exit counts are bounded on their permitted residues, and allowing the $j$ critical lengths to have total at most $L$ gives $\Theta((L+1)^j)$ choices. The same composition argument gives the upper bound. Substitution of (15.2) proves the two displayed rates.
+
+The set $\{(x,y)\in R:x-2y=a-k\theta\}$ has Haar measure zero. Haar empirical distribution from Lemma 2.2, applied on the torus to arbitrarily small neighborhoods of the compact image of this line-square intersection (including seam points), gives $H_{k,a,R}(N)=o(N)$. If $\rho\ge\kappa$, the lower bound for $\rho>1$ would be at least a positive multiple of $N$, since $j\ge1$, a contradiction. Thus $\rho<\kappa$ and $\log\rho/\log\kappa<1$. Compute the strongly connected components and their integer adjacency characteristic polynomials; real algebraic root isolation and comparison compute their Perron radii exactly. Weight a component by one when its radius is $\rho$ and by zero otherwise. A longest weighted seed-to-target route in the condensation DAG computes $j$. These operations are finite and exact. The no-cycle alternative is precisely the finite alternative already proved in §14. $\square$
+
+The exact audited full-square fixtures make the rates concrete. For $R=[0,1]^2$, the pullback cuts are $0,\delta,2\delta,1$ at $k=1$ and $0,\delta,3\delta,1$ at $k=2$; in either case there are six cells.
+
+| discrepancy | intercepts $a$ | reachable/trimmed states | labelled edges | maximal $\rho$ | $j$ | rate |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| $k=1$ | $-1,0$ | $9/9$ | $78$ | $9$ | $1$ | $\Theta(N^\alpha)$ |
+| $k=2$ | $-1,0,1$ | $33/33$ | $432$ | $9$ | $2$ | $\Theta(N^\alpha\log N)$ |

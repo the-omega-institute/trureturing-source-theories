@@ -1,0 +1,56 @@
+**Theorem 15.2 (Explicit complete-discrepancy-level formula).** For every fixed $k\ge1$, without restricting the integer intercept or a terminal rectangle, let
+
+$$
+H_k(N)=\#\{1\le n\le N:D_n=k\}.
+$$
+
+Then
+
+$$
+H_k(N)=\Theta_k\!\left(N^\alpha(\log N)^{k-1}\right),
+\qquad
+\alpha=\frac{\log 9}{\log(\delta^{-2})}
+       =\frac{\log 3}{\log(\delta^{-1})}.
+$$
+
+*Proof.* On a reverse edge from a source with $z=J-1$ and $h=\lceil\delta z\rceil$, equation (8.3) has zero increment exactly when $r$ is odd and $t-J$ is odd. Since $t=6z-h+q$, this is equivalent to $q\equiv z-h\pmod2$. There are at most three choices of $q$ of the required parity and three odd choices of $r$, hence at most nine zero-increment edges. For odd $r$, (8.2) gives $z^+\equiv z$ and $h^+\equiv h+q+1\pmod2$; under $q\equiv z-h$, their difference is odd. From an odd-parity state all nine pairs
+
+$$
+(q,r)\in\{1,3,5\}\times\{1,3,5\}
+$$
+are legal on the whole error interval $0\le e<1$. Indeed, $e_{\rm int}=1+\delta(e-q)$ lies strictly between zero and one, and
+
+$$
+e^+=1+\delta(1-r)+\delta^2(e-q).
+$$
+
+Its upper bound is strict because $e<1\le q$ and $r\ge1$; the lower bounds for the nine choices follow from
+
+$$
+1-5\delta>0,\qquad 1-4\delta-5\delta^2>0,
+$$
+
+since $0<\delta<1/5$. These nine edges have zero increment and keep odd parity. The pair $(q,r)=(2,2)$ has increment one; for even $r$, $z^+-h^+\equiv z-h-q\pmod2$, so it also keeps odd parity. Its first error satisfies $0<1+\delta(e-2)<1$, and its second is $1-\delta+\delta^2(e-2)\in(0,1)$, using
+
+$$
+1-\delta-2\delta^2>0.
+$$
+
+Seed horizon $1$ has $z=h=e=0$ and $D_1=1$. The initial pair $(2,1)$ is legal since $1-2\delta\in(0,1)$ and $1-2\delta^2\in(0,1)$. It has zero increment and reaches horizon $13$, where $z^+-h^+=12-3=9$ is odd. Therefore, at depth $\ell\ge k$, choose the first edge $(2,1)$, choose $k-1$ of the remaining $\ell-1$ positions for $(2,2)$, and choose any of the nine odd pairs elsewhere. This gives
+
+$$
+\binom{\ell-1}{k-1}9^{\ell-k}
+$$
+
+distinct horizons of discrepancy $k$ at depth $\ell$. Conversely, every positive increment is one or two, every seed discrepancy is at least one, and a path ending at discrepancy $k$ has at most $k-1$ positive-increment positions. Choosing their positions and their at most $36$ digit labels gives
+
+$$
+O_k\!\left(9^\ell(\ell+1)^{k-1}\right)
+$$
+
+paths at depth $\ell$. The depth-horizon comparison (15.2), followed by summation over depths, turns these matching bounds into the displayed formula. For a nonempty cyclic terminal graph, $H_{k,a,R}(N)\le H_k(N)$; Theorem 15.1 would contradict this comparison if $\rho>9$, regardless of the fixed logarithmic factors. Thus every individual terminal critical-face spectral radius is at most $9$. $\square$
+
+This continuation develops the supplied research note `critical-return-count-growth.txt` (3 December 2026), including its final complete-level argument; its SHA-256 is `9f445bbe3c3a6c640881c07786d4b8e525af58a2e2318ce6ad74595e8c783919`. The independent review at `critical-count-growth-audit/consensus-rnd/sshx/b282a4d89d67d4d0bea5dda3/attempt-1` approved both arguments; `exact-results.json`, `graph-k1.json`, `graph-k2.json` and `spectral-certificates.json` retain the exact finite replay and spectral certificates. These finite checks corroborate the proofs and are not substituted for them.
+
+This section uses §14's finite/unbounded return classification and the exact terminal graph of Theorem 9.2 only for the fixed arithmetic condition on the original four-rectangle zero-start orbit. It makes no claim about general Question 6.1, no claim for arbitrary input games or trajectories, and no external priority claim. Existing authorship and licenses remain as attributed in §12. General Q6.1 and formalization of this continuation remain outstanding.
+

@@ -1,0 +1,10 @@
+## 15. Exact counting rates of terminal critical affine returns
+
+Continue only on the unique physical zero-start trajectory of Lemma 8.1, with the literal representatives $(x_n,y_n)\in[0,1)^2$, $K=\mathbb Q(\sqrt2)$, $\delta=3-2\sqrt2$, and $\kappa=\delta^{-2}=17+12\sqrt2$. Fix a positive discrepancy $k$, an integer $a$, and a closed $K$-endpoint rectangle $R\subseteq[0,1]^2$. Define
+
+$$
+H_{k,a,R}(N)=\#\{1\le n\le N:(x_n,y_n)\in R,\ D_n=k,\ x_n-2y_n=a-k\theta\}.
+$$
+
+The zero horizon is absent because $k>0$. The terminal condition is tested with the actual representatives, including the literal exclusion of the coordinate endpoint $1$.
+
