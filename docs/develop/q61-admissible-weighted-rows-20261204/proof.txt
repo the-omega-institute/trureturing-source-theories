@@ -1,0 +1,152 @@
+Finite weighted rows along admissible rotation itineraries
+
+Retain the physical hypotheses of the finite normalized-row theorem
+in ../next-q61-finite-weighted-profiles-20261204/proof.txt. Replace
+closure under unrestricted generic words by the following condition.
+The set of normalized rows is finite when one uses (i) singleton
+starts along all realized open rotation factors and (ii) each actual
+reset and zero seed after its last literal physical cut, followed
+along that seed's exact forward generic itinerary. The bounded
+uncut-lifespan case needs no such hypothesis.
+
+This condition has an effective finite certificate. A candidate
+finite set P contains all singleton rows and the dead row, plus the
+literal seed rows at the start of the generic tails. Define each
+generic letter as a total finite transformation. It takes the exact
+normalized update when the update belongs to P and sends every other
+result to a separate absorbing overflow state. Actual deaths still go
+to the absorbing dead row. For each singleton, use MSO on one generic
+rotation word to decide whether an occurrence of any contiguous factor
+takes that singleton to overflow. Its factors are exactly the realized
+open factors by rotation density. For each fixed seed, decide whether
+a prefix of its exact tail word takes the supplied tail row to
+overflow, again by MSO. These statements are recognized by finite
+automata with the indicated starting row. Each infinite word here is
+computable and effectively uniformly recurrent by exact phase
+arithmetic and the finite covering test for its nonempty open factors. Compute
+each open cylinder by intersecting exact rotation pullbacks, then
+search for finitely many backward translates covering the circle.
+Density and compactness guarantee that the search terminates.
+The resulting recurrence bounds are effective.
+Consequently Muchnik–Pritykin–Semenov Theorem 3.1.6 applies to both
+tests. The candidate passes exactly when every required update stays
+inside P. Enumerate candidates by increasing lengths in (i) and (ii)
+and check at each level. Any finite actual row set is eventually
+contained in a candidate, and that candidate passes. Candidate
+verification terminates for every supplied finite list. The search
+for a passing list terminates on the finite-row class.
+
+After verification, send an update outside P to the dead row in
+the finite transformation system. The certified singleton-factor
+paths and exact seed tails never use this artificial death.
+Let F_n(t) be the image of P by the preceding n transformations.
+These images are nested as n increases. Take minimum transformation
+rank over rotation-realizable factors. Uniform recurrence gives
+N>=1 such that F_N(t) has constant cardinality, and comparing
+the image by N+1 transfers with the image by its last N transfers
+shows that the next transfer bijects F_N(t) onto F_N(Rt).
+The dead row is fixed. Bijectivity ensures that a stabilized live
+row can undergo neither physical nor artificial death. Its support
+is physically valid after the preceding exact live transfer.
+
+The interval exchange, component decomposition and uniform coding
+from §6 apply to these live fibres. Every live scalar sum is an
+actual uncut path gain plus an initial normalized entry p_i<=0.
+This gives a lower bound on the maximum uncut mean from stabilized
+orbits, even for an abstract row. For the upper bound, start each
+cut-free stretch from its own singleton. That row never overflows
+by the first test. After the uniform horizon it lies on a live
+stabilized orbit if there is still an actual path. At most one
+visit to each exceptional cut and bounded startup terms leave
+the upper limiting average unchanged. Thus U_n/n tends to the
+largest live component mean c, as in §6.
+
+On every stabilized live chart the exact transfer gives
+`H(t,p)>=rho(t,p)-c+H(Rt,p')`, where H is the maximum over valid
+tracks of p_i+h_{v_i}(x_i(t)). The physical Bellman inequality
+for each uncut edge proves this directly. At V=c, integrating
+over a critical component and differentiating on the cells
+again gives affine H. For sufficiency, the anchored overflow test
+preserves the whole actual seed row, including nonmaximal entries
+that may be used by a final reset. Simulate through all auxiliary
+cut visits before applying the critical inequalities or the
+noncritical duration cutoff. The slack of a maximal critical
+return is the sum of its entry, regular, and final reset slacks.
+The regular slacks vanish on the critical component, and the
+literal attained-return criterion of §6 applies. Artificial death
+contributes no arc to the reset graph. The strict-value branch
+and finite-lifespan branch of §6 apply with the same proofs.
+
+Physical separation from global finite closure
+
+Set alpha=sqrt(2)-1, beta=1/20, s=1-alpha, L=1, and X=[0,1].
+There are two Alice vertices a and b. For a translation shift k,
+uncut reward tau, and closed guard [l,u], use the physical matrix
+
+  [[tau+k/2,   tau-k/2-l],
+   [tau+k/2+u, tau-k/2]].
+
+Install four a-to-a edges, with (guard, shift, reward) given by
+
+  ([0,beta],   alpha,    1)
+  ([beta,s],   alpha,    0)
+  ([s,s+beta], alpha-1, -1)
+  ([s+beta,1], alpha-1,  0).
+
+For each of b-to-b and a-to-b install two edges
+
+  ([0,s], alpha,   0)
+  ([s,1], alpha-1, 0).
+
+Install a b-to-a edge whose four matrix entries are -1. It always
+resets to 0. Each translated guard lies in X, so X is invariant
+even under clipping. Both graphs are primitive. On the circle set
+f(t)=1 for 0<t<beta and f(t)=0 on the other open cells. On the
+four a-to-a open cells the reward is f(t)-f(Rt). All uncut paths
+have at most one a-to-b step and no b-to-a step. On their initial
+a-to-a stretch rewards telescope apart from the at most one visit
+to each physical cut. Each exceptional reward minus the desired
+telescoping term has absolute value at most two. The b-to-b stretch
+has zero reward. Therefore every uncut path has uniformly bounded
+integer reward, over every length and every initial phase, including
+all literal ties. All actual normalized rows have entries in a
+fixed finite set of integers or -infinity. The admissible
+certificate exists and the maximum uncut mean is zero, since b
+supports a full zero-reward uncut orbit.
+
+By contrast, on the open cell s<t<s+beta only height zero is
+available and the generic matrix on (a,b) is
+
+  [[-1, 0],
+   [-infinity, 0]].
+
+Its unrestricted nth power applied to the a singleton has normalized
+row (-n,0), for every n>=1. Thus no finite globally closed
+normalized-row set can contain the singleton. The failure concerns
+the extra words admitted by global closure and is witnessed on
+actual complete two-state Bob matrices.
+
+For the physical value set lambda=1-alpha/2. Each nonconstant
+edge satisfies tau<=lambda+k/2. Writing p for the guard
+projection, the physical increment is
+tau-|x-p|/2 <= tau+(p-x)/2 <= lambda+(x'-x)/2.
+The constant reset also satisfies the bound. Repeat the a-to-a
+edge with reward 1 and shift alpha. After two steps the phase
+is beta+alpha, and every later step has mean increment lambda.
+The physical value is lambda by the bounded free-endpoint
+comparison, and the period attains it. A primitive connector
+also permits a prescribed start at b.
+
+Exact replay over Q(sqrt2) tested the physical affine formulas,
+six reset and zero profiles, and 26,630 legal transitions covering
+the open cells and literal cuts through horizon 40. It independently
+compared 1,185 legal Alice words of lengths at most four against
+33,492 walks with both Bob endpoints free. The all-length bound
+above comes from the explicit coboundary and the finite cut count.
+
+Sources
+
+Weighted Synchronized Quadratic Strips, Theorem 6.1, Theory revision
+2029fc773ee70d4df4a16f5853634029a4d1bcb9.
+Meyerovitch–Young, arXiv:2603.21449v1, Q6.1.
+Muchnik–Pritykin–Semenov, arXiv:0903.5316v1, Theorem 3.1.6.

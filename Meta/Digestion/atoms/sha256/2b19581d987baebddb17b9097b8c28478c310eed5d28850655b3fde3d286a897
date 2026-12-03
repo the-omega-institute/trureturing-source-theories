@@ -1,0 +1,4 @@
+## 7. Finite weighted rows along realizable rotation itineraries
+
+This append extends Theorem 6.1 at Theory commit `2029fc773ee70d4df4a16f5853634029a4d1bcb9`. It weakens the finite-row hypothesis while retaining the physical hypotheses, exact value conclusion and eventual-periodic attainment decision.
+
