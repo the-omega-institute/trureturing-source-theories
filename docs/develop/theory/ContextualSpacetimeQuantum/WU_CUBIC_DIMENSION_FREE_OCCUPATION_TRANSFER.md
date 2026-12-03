@@ -2399,3 +2399,323 @@ $$
 The proof is the exact calculation (56.19)–(56.24), not these decimals. Thus the paired RMS comparison fails within the strictly positive physical family, while uniform absolute positivity holds on the entire complex four-modulus family by Theorem 56.1. Neither optimality of $B$ nor an unrestricted two-mode conclusion outside (56.3) is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 57. All spectra on a lower cold-occupation interval at unequal odds $(2,16)$
+
+This section continues §56 and studies the actual cubic physical inequality of Wu, arXiv:2610.33686v1, Conjecture 3.14 and equations (3.54)–(3.55). The normalization is that of §2 of `WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES` and §§40.2 and 45 of this volume. The inherited results used below are exactly Theorem 46.1 (signed marginal decomposition and coherence–energy/entropy bounds), §45.1 (the pinching entropy bound and the nonnegative one-qubit deficit), and Theorem 45.2 (the large cold-eigenvalue bound). The source for these inherited sections and the comparison through §56 is Theory dev `1139f7cf89`. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+### 57.1. Normalization and full-fiber statement
+
+Use warm-first occupation order $00,01,10,11$, and put
+$$
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_r=e\otimes I,\quad J_R=Z\otimes e,\quad (r,R)=(2,16),
+$$
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_2\otimes d_{16},\qquad \gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\alpha_3^*(3\log16)=\frac{255}{1456\log2}.
+$$
+All logarithms are natural. For a complex trace-one PSD matrix $\rho$, define
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\big[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\big],\\
+\Delta(\rho)&=E_2(\rho;J_r)+E_{16}(\rho;J_R)
+-\alpha D_{\rm rel}(\rho\Vert D),\\
+D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}(\rho\log\rho)-\operatorname{Tr}(\rho\log D),
+\qquad \sigma=\operatorname{Tr}_{\rm warm}\rho,\quad q=\sigma_{00}.
+\end{aligned}                                                    \tag{57.1}
+$$
+Fractional powers are the positive spectral powers, and $0\log0=0$.
+
+**Theorem 57.1 (Closed lower occupation slice, all spectra and ranks).** Every complex trace-one PSD two-mode CAR density satisfying
+$$
+\frac3{40}\le q\le\frac1{10}
+$$
+satisfies the strict normalized actual physical signed bound
+$$
+                         \Delta(\rho)>\frac1{10000}.             \tag{57.2}
+$$
+There is no restriction on the four-level spectrum, eigenvalue multiplicities, complex eigenframe, warm energy, warm occupation, or feasible cold marginal spectrum. Ranks $1,2,3,4$ are all included. The literal cold jump is $Z\otimes e$ throughout.
+
+For any nonzero physical observable $X\ge0$, set $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3$ and $\rho=Y^3/T$. The original homogeneous deficit in Wu v1 (3.54) is $T\Delta(\rho)$ and hence exceeds $T/10000$ whenever the induced $q$ lies in the stated closed interval. Conversely every density in the theorem arises by $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. At $X=0$ the homogeneous deficit is zero.
+
+Theorem 49.1 already covers all cold spectra for $q\in[1/10,1/5]$ with its own margin. The new full-fiber coverage here is $[3/40,1/10)$. The rectangle of Theorem 48.1 has an additional cold spectral restriction. Sections 50–54 concern entropy equality, recovery and collapsing-marginal asymptotics, and §§55–56 concern four-edge root-matrix families and neighborhoods; these restrictions are not imposed here. In particular the real-phase comparison of §55 fails at $R=16$ and is not used.
+
+### 57.2. Exact algebraic reduction
+
+Put $s=\lambda_{\min}(\sigma)$, $E=E_2(\rho;J_r)$, $\theta=71/156$ and $\gamma=\gamma_{16}=9/(4\cdot4097)$. Let $\mathcal P_\sigma$ denote cold eigenbasis pinching, let $K=S(\mathcal P_\sigma\rho)-S(\rho)$, and let $u$ be the squared Hilbert–Schmidt norm of one cold off-diagonal block of $\sqrt\rho$ in that basis. Theorem 46.1 gives the exact identity
+$$
+\Delta=\delta_{16}(\sigma)+G_{16}+\theta E
+ +(1-\theta)(J_\sigma+R_\sigma)-\alpha K,                        \tag{57.3}
+$$
+where $\delta_{16}(\sigma)=E_{16}(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_{16})$, $G_{16}=E_{16}(\rho;J_R)-E_{16}(\sigma;e)$ and $J_\sigma=E-E_2(\mathcal P_\sigma\rho;J_r)$. If $s_i$ and $\tau_i$ are the eigenvalues of $\sigma$ and the corresponding normalized warm conditional states, then
+$$
+R_\sigma=\sum_i s_i\big[E_2(\tau_i;e)-\alpha(2)D_{\rm rel}(\tau_i\Vert d_2)\big],
+\qquad \alpha(2)=\frac9{28\log2}.
+$$
+All three remainders in (57.3) are nonnegative by that theorem. These are the signed physical remainders, including the actual cold sign. If $E\le1/3$, the same theorem gives
+$$
+E\ge2u,\qquad K\le H_s(u):=s h(u/s)+(1-s)h(u/(1-s)),\qquad 0\le u\le s, \tag{57.4}
+$$
+where $h(p)=-p\log p-(1-p)\log(1-p)$. Thus for $0<s<1/2$,
+$$
+\Delta\ge\delta_{16}(\sigma)-L(s),\qquad
+L(s)=\max_{0\le u\le s}\{\alpha H_s(u)-2\theta u\}.              \tag{57.5}
+$$
+This scalar maximum is explicit. Set $k=2\theta/\alpha$ and $c_*=e^{-k}=2^{-3976/765}$. Since
+$$
+H_s'(u)=\log\frac{(s-u)(1-s-u)}{u^2},
+$$
+strict concavity gives the unique maximizer
+$$
+u_* =\frac{2s(1-s)}{1+\sqrt{1+4(e^k-1)s(1-s)}}.                \tag{57.6}
+$$
+Equivalently, for the unique positive root $z_*$ of
+$$
+sz_*^2+c_*(2s-1)z_*-c_*(1-s)=0,
+$$
+$$
+L(s)=\alpha\big[s\log(1+z_*)+(1-s)\log(1+c_*/z_*)\big].         \tag{57.7}
+$$
+Indeed $h(p)-ap\le\log(1+e^{-a})$. Apply this at $a_1=-\log z$, $a_2=k+\log z$ to the two terms of $H_s$, so $a_1+a_2=k$. Equality in both terms gives the displayed quadratic. Every chosen $z>0$ yields an upper bound in (57.7), even without solving the quadratic. This is an exact reduction of the entropy-versus-warm-energy loss; it is not a claim that (57.5) is the exact physical infimum.
+
+The cold marginal deficit is exactly determined by $(s,q)$, without choosing real marginal phases. Write
+$$
+x=s^{1/3},\qquad y=(1-s)^{1/3},\qquad \xi=\frac{q-s}{1-2s}.
+$$
+The spectral projection for eigenvalue $1-s$ has physical empty-basis diagonal entry $\xi$. Consequently the literal mixed traces are
+$$
+\begin{aligned}
+M_1&=(\sigma^{2/3})_{00}(\sigma^{1/3})_{11}
+=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\\
+M_2&=(\sigma^{1/3})_{00}(\sigma^{2/3})_{11}
+=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi).
+\end{aligned}
+$$
+With $c=1-(\alpha/\gamma)\log(4097/4096)$ and $\lambda=1056/273$, direct substitution in (57.1) gives
+$$
+\begin{aligned}
+\delta_{16}(\sigma)
+&=\gamma[1+4095q-256M_1-16M_2]
+-\alpha[\log(4097/4096)+12q\log2-h(s)]\\
+&=\gamma[c-\lambda q+256(q-M_1)+16(q-M_2)]+\alpha h(s).          \tag{57.8}
+\end{aligned}
+$$
+The field identity is $4095-12\alpha\log2/\gamma=272-\lambda$. This also fixes the directed order of the two mixed traces.
+
+### 57.3. Rational interval certificate on the entire small-$s$ range
+
+Partition $[0,23/1000]$ into 4600 **closed** cells
+$$
+[a,b]=[i/200000,(i+1)/200000],\qquad 0\le i<4600.
+$$
+In a cell let $X$ be the least multiple of $10^{-7}$ with $X^3\ge b$, and define
+$$
+F_1(v)=(X^2+(1-X^2)v)(1-(1-X)v),\quad
+F_2(v)=(X+(1-X)v)(1-(1-X^2)v).
+$$
+Since $q\le1/10$,
+$$
+0\le\xi=q-\frac{s(1-2q)}{1-2s}\le q-\frac45a.
+$$
+Each factor defining $M_i$ is increasing in $x,y$ on $0\le\xi\le1$, so $x\le X$, $y\le1$ give $M_i\le F_i(\xi)$. Each $F_i'$ decreases linearly. Exact checks of $F_i'(1/10)>0$ in every cell therefore prove
+$$
+M_i\le F_i(q-4a/5).                                           \tag{57.9}
+$$
+Let $\ell(v),U(v)$ be the rational logarithm enclosures specified below. Set
+$$
+\alpha_-=\frac{255/1456}{U(2)},\quad
+\alpha_+=\frac{255/1456}{\ell(2)},\quad
+c_-=1-\frac{\alpha_+}{\gamma}U(4097/4096),
+$$
+$$
+H_a=\begin{cases}0&a=0,\\a[\ell(1/a)+1-a]&a>0.\end{cases}
+$$
+Monotonicity of $h$ on $[0,1/2]$ and $-\log(1-a)\ge a$ give $h(s)\ge H_a$. The rational bracket
+$$
+B(q)=c_--\lambda q+256[q-F_1(q-4a/5)]+16[q-F_2(q-4a/5)]
+$$
+is convex. Its derivative at $q_0=3/40$ is
+$$
+-\lambda+256[1-F_1'(q_0-4a/5)]+16[1-F_2'(q_0-4a/5)]>0,        \tag{57.10}
+$$
+as checked exactly in every cell. Thus throughout the whole physical $q$ interval,
+$$
+\delta_{16}(\sigma)\ge C_{a,b}:=\gamma B(q_0)+\alpha_-H_a.       \tag{57.11}
+$$
+
+For the loss, the integer inequality $7^{765}>2^{2144}$ proves $c_*<c_0:=7/256$. The variational inequality used in (57.7) implies, for every $z>0$,
+$$
+L(s)\le\alpha[s\log(1+z)+(1-s)\log(1+c_0/z)].                 \tag{57.12}
+$$
+Choose $z=j/16$, with $j$ the least positive integer for which
+$$
+b(j/16)^2+c_0(2b-1)(j/16)-(1-b)c_0\ge0.
+$$
+The quadratic has one positive root. Integer bisection selects its upper grid point. Put $U_1=U(1+z)$, $U_2=U(1+c_0/z)$. The replay checks $U_1\ge U_2$, so the rational affine upper bound in $s$ is increasing and
+$$
+L(s)\le P_{a,b}:=\alpha_+[bU_1+(1-b)U_2].                     \tag{57.13}
+$$
+All logarithm upper bounds here are positive. Thus replacing $\alpha$ by $\alpha_+$ preserves the direction. There is no numerical optimization assumption in the choice of $z$.
+
+The exact finite replay below proves
+$$
+C_{a,b}-P_{a,b}>\frac1{9800}>\frac1{10000}
+\quad\hbox{in all 4600 cells}.                                \tag{57.14}
+$$
+Its minimum occurs at $i=253$, $z=359/16$ and is approximately $0.00010284467462470463$. The minimum bracket derivative is approximately $36.91801425265842$. These decimals are orientation only; the certificate uses rational comparisons. Closed shared endpoints leave no gaps.
+
+For completeness the logarithm enclosure is elementary. After reducing a positive rational $v$ by a power of two to $w\in[1,2)$, put $t=(w-1)/(w+1)$ and use
+$$
+\ell_0(w)=2\sum_{j=0}^{15}\frac{t^{2j+1}}{2j+1},\qquad
+U_0(w)=\ell_0(w)+\frac{2t^{33}}{33(1-t^2)}.
+$$
+The positive arctanh series and its geometric tail give $\ell_0(w)\le\log w\le U_0(w)$. Apply the same formula at $2$ to bound $\log2$, and restore the power of two with the correct interval sign. All root bounds, parameter selections, derivative checks and admission comparisons then use fractions of integers only.
+
+### 57.4. The remaining regimes and all singular states
+
+For $0<s\le23/1000$ and $E>1/3$, (57.3), $\delta_{16}(\sigma)\ge0$ from the one-qubit theorem, and $K\le h(s)$ from §45.1 give
+$$
+\Delta>\frac\theta3-\alpha_+\frac{23}{1000}
+ [1+U(1000/23)]>\frac1{10000}.                                 \tag{57.15}
+$$
+Here $h(s)\le s[1+\log(1/s)]$, whose right side increases on the range. The exact replay verifies the final rational inequality; its lower bound is approximately $0.12397585749780657$. For $s\ge23/1000$, Theorem 45.2 applies because $q\le1/10<1/5$ and yields
+$$
+\Delta>\gamma\frac{16^2}{1000}=\frac{72}{512125}>\frac1{10000}.  \tag{57.16}
+$$
+Feasibility gives $s\le q\le1/10$, so these cases and (57.14) exhaust $s>0$ and every warm energy.
+
+The inherited PSD statements already include a singular joint state with faithful cold marginal. Alternatively regularize by $(1-\varepsilon)\rho+\varepsilon(I/2)\otimes\sigma$, preserving that marginal. Fractional powers and entropy are continuous, including at zero eigenvalues. For the small-$s$, small-energy branch one may apply (57.5) directly to PSD states; if using regularization at $E=1/3$, either nearby energy branch has a uniform margin exceeding $1/10000$.
+
+If $s=0$, use instead
+$$
+\rho_\varepsilon=(1-\varepsilon)\rho+
+\varepsilon(I/2)\otimes\operatorname{diag}(q,1-q).
+$$
+This is faithful, preserves the physical $q$ exactly and has least cold eigenvalue tending to zero. For small $\varepsilon$, it lies in the small-$s$ range. Both energy branches have a bound exceeding $1/9800$ (the rational bound in (57.15) also exceeds $1/9800$). Continuity therefore gives $\Delta(\rho)\ge1/9800>1/10000$. No rank padding or realification is an assumption on the input. This proves Theorem 57.1 for all spectra and ranks.
+
+### 57.5. Self-contained exact replay and scope
+
+The following standard-library Python 3 script is a complete exact replay of the rational certificate. Every assertion uses integers or `Fraction`; the concluding display has no role in admission. The observed replay of the supplied `replay.py` returned `PASS` and reproduced the fields of `exact-test.json`: 4600 cells, minimum cell 253, minimum $z=359/16$, all cell bounds above $1/9800$, and inherited large-$s$ bound $72/512125$. The embedded replay strengthens the per-cell assertion to $1/9800$ and checks that margin also for the large-energy branch. No external file is needed to reimplement or run the certificate.
+
+```python
+from fractions import Fraction as Q
+from functools import lru_cache
+
+
+@lru_cache(None)
+def log_bounds(x):
+    assert x > 0
+    k = 0
+    while x >= 2:
+        x /= 2
+        k += 1
+    while x < 1:
+        x *= 2
+        k -= 1
+
+    def series(v):
+        z = (v - 1) / (v + 1)
+        n = 16
+        lo = 2 * sum((z ** (2*j+1) / (2*j+1) for j in range(n)), Q(0))
+        hi = lo + 2*z**(2*n+1)/((2*n+1)*(1-z*z))
+        return lo, hi
+
+    lo, hi = series(x)
+    l2, u2 = series(Q(2))
+    return (lo+k*l2, hi+k*u2) if k >= 0 else (lo+k*u2, hi+k*l2)
+
+
+def root_upper(x):
+    scale = 10**7
+    lo, hi = 0, scale
+    while lo < hi:
+        m = (lo+hi)//2
+        if Q(m**3, scale**3) >= x:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo, scale)
+    assert ans**3 >= x
+    assert lo == 0 or Q(lo-1, scale)**3 < x
+    return ans
+
+
+def main():
+    l2, u2 = log_bounds(Q(2))
+    alo, ahi = Q(255, 1456)/u2, Q(255, 1456)/l2
+    theta, gamma = Q(71,156), Q(9,4*4097)
+    c = 1-ahi/gamma*log_bounds(Q(4097,4096))[1]
+    lam, q0 = Q(1056,273), Q(3,40)
+    # exp(-2 theta/alpha)=2^(-3976/765) < 7/256, exactly.
+    assert 7**765 > 2**2144
+    assert 2*theta/Q(255,1456) == Q(3976,765)
+    cexp = Q(7,256)
+    target = Q(1,10000)
+    minimum = None
+    derivative_min = None
+    for i in range(4600):
+        a, b = Q(i,200000), Q(i+1,200000)
+        X = root_upper(b)
+        A1, B1 = 1-X*X, 1-X
+        A2, B2 = 1-X, 1-X*X
+
+        def F1(v): return (X*X+A1*v)*(1-B1*v)
+        def F2(v): return (X+A2*v)*(1-B2*v)
+        def dF1(v): return A1-B1*X*X-2*A1*B1*v
+        def dF2(v): return A2-B2*X-2*A2*B2*v
+
+        assert dF1(Q(1,10)) > 0 and dF2(Q(1,10)) > 0
+        v0 = q0-Q(4,5)*a
+        derivative = -lam+256*(1-dF1(v0))+16*(1-dF2(v0))
+        assert derivative > 0
+        derivative_min = derivative if derivative_min is None else min(derivative_min, derivative)
+        ha = Q(0) if a == 0 else a*(log_bounds(1/a)[0]+1-a)
+        cold = gamma*(c-lam*q0+256*(q0-F1(v0))+16*(q0-F2(v0)))+alo*ha
+        # Choose a rational z near the entropy-dual optimum. The polynomial
+        # has exactly one positive root; choose its upper 1/16 grid point.
+        def dual_derivative_polynomial(j):
+            zz = Q(j,16)
+            return b*zz*zz+cexp*(2*b-1)*zz-(1-b)*cexp
+        left, right = 1, 1048576
+        assert dual_derivative_polynomial(right) > 0
+        while left < right:
+            mid = (left+right)//2
+            if dual_derivative_polynomial(mid) >= 0:
+                right = mid
+            else:
+                left = mid+1
+        z = Q(left,16)
+        L1 = log_bounds(1+z)[1]
+        L2 = log_bounds(1+cexp/z)[1]
+        assert L1 >= L2
+        penalty = ahi*(b*L1+(1-b)*L2)
+        bound = cold-penalty
+        assert bound > Q(1,9800), i
+        if minimum is None or bound < minimum[0]:
+            minimum = (bound, i, z)
+    # E>1/3: delta_16(sigma)>=0, K<=h(s).
+    hcap = Q(23,1000)*(1+log_bounds(Q(1000,23))[1])
+    large_energy = theta/3-ahi*hcap
+    assert large_energy > Q(1,9800)
+    # s>=23/1000: inherited Theorem 45.2, all q<=1/5.
+    large_s = gamma*256/1000
+    assert large_s > target
+    bound, i, z = minimum
+    # A compact exact lower floor for the entire finite replay.
+    assert bound > Q(1,9800)
+    assert i == 253 and z == Q(359,16)
+    assert large_s == Q(72,512125)
+    print('PASS', 4600, i, z, bound)
+
+
+if __name__ == '__main__':
+    main()
+```
+
+Combining Theorem 57.1 with Theorem 49.1, Theorem 42.2 and Theorem 40.1 gives strict positivity for every $q\ge3/40$ at $(2,16)$, using the respective inherited margins outside this section. The uniform margin $1/10000$ proved here is asserted on $[3/40,1/10]$. The unrestricted region $q<3/40$, arbitrary unequal odds, and Wu's full Conjecture 3.14 remain unresolved by this argument.
+
+## 追加锚（本行以下为增补区）

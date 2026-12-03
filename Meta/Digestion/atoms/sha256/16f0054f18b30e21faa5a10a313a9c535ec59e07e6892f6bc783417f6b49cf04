@@ -1,0 +1,14 @@
+**Theorem 57.1 (Closed lower occupation slice, all spectra and ranks).** Every complex trace-one PSD two-mode CAR density satisfying
+$$
+\frac3{40}\le q\le\frac1{10}
+$$
+satisfies the strict normalized actual physical signed bound
+$$
+                         \Delta(\rho)>\frac1{10000}.             \tag{57.2}
+$$
+There is no restriction on the four-level spectrum, eigenvalue multiplicities, complex eigenframe, warm energy, warm occupation, or feasible cold marginal spectrum. Ranks $1,2,3,4$ are all included. The literal cold jump is $Z\otimes e$ throughout.
+
+For any nonzero physical observable $X\ge0$, set $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3$ and $\rho=Y^3/T$. The original homogeneous deficit in Wu v1 (3.54) is $T\Delta(\rho)$ and hence exceeds $T/10000$ whenever the induced $q$ lies in the stated closed interval. Conversely every density in the theorem arises by $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. At $X=0$ the homogeneous deficit is zero.
+
+Theorem 49.1 already covers all cold spectra for $q\in[1/10,1/5]$ with its own margin. The new full-fiber coverage here is $[3/40,1/10)$. The rectangle of Theorem 48.1 has an additional cold spectral restriction. Sections 50–54 concern entropy equality, recovery and collapsing-marginal asymptotics, and §§55–56 concern four-edge root-matrix families and neighborhoods; these restrictions are not imposed here. In particular the real-phase comparison of §55 fails at $R=16$ and is not used.
+

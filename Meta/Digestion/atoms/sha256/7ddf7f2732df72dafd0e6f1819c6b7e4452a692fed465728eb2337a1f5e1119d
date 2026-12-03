@@ -1,0 +1,4 @@
+## 57. All spectra on a lower cold-occupation interval at unequal odds $(2,16)$
+
+This section continues §56 and studies the actual cubic physical inequality of Wu, arXiv:2610.33686v1, Conjecture 3.14 and equations (3.54)–(3.55). The normalization is that of §2 of `WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES` and §§40.2 and 45 of this volume. The inherited results used below are exactly Theorem 46.1 (signed marginal decomposition and coherence–energy/entropy bounds), §45.1 (the pinching entropy bound and the nonnegative one-qubit deficit), and Theorem 45.2 (the large cold-eigenvalue bound). The source for these inherited sections and the comparison through §56 is Theory dev `1139f7cf89`. [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
