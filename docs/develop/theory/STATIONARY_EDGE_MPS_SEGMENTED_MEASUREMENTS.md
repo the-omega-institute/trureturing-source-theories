@@ -1641,4 +1641,113 @@ For $q=e^{-sT}$ and every fixed $s>0$, both quantities thus have lower decay exp
 
 Theorem 31.1 settles the strict separation question in §24.4 for the stated nonempty contrast interval. Existence and evaluation of the unpinched limiting exponent, its comparison with $B_\theta$, and the full small-regularization rate at arbitrary fixed contrast remain open. The qualitative implication uses the original buffered detector and the any-effect comparison already proved in this volume. The seven-edge weak instrument gives a direct construction with explicit uniform positive constants. [Author derivation and source scope](../mps-actual-sylvester-positive-density-20261203/proof.txt)
 
+## 32. Exact single-block minimum for a universal null-dark bridge
+
+This append uses Theory dev `7c46e1d04c0f55922c94de07f95445844851444e` and the original stationary three-state tensors of §§1 and 22. Write $r=1/75$, $a=24/25$, $b=79/75$ and $L=1+2r$. The null has closure $\delta=0$ and the alternative has closure $\delta=h$. Each class includes both complete orientation circles of $O(2)$, with independent frame choices. A null-dark effect means one fixed physical effect whose click probability vanishes on every null frame.
+
+**定理 32.1 (Five edges are necessary and sufficient in one coherent block).** For every fixed $h\in(0,1]$, the minimum length of a single supplied stationary coherent block admitting a null-dark effect with strictly positive click probability at every alternative frame is exactly five. The same minimum holds if positivity is required at only one alternative frame. A rank-one projection on six physical words realizes five edges, independently of $h$. For every length $m\le4$, any positive complex effect that is null-dark also has zero click probability on every alternative, including effects mixing endpoint sectors.
+
+**Construction.** Put $d_i=M_{ii}$. On either orientation circle choose an angular coordinate $\phi$ with
+
+$$
+\begin{aligned}
+d_i&=L/3+D_\delta\cos(\phi+\gamma_i),&
+D_\delta&=r(1+\delta)/3,&
+\{\gamma_1,\gamma_2,\gamma_3\}&=\{0,2\pi/3,-2\pi/3\},\\
+S_\delta:=\sum_i d_i^2&=L^2/3+r^2(1+\delta)^2/6,&
+c_\delta&=r(1-\delta)/(2\sqrt3),&
+M_{ij}M_{ji}&=(d_k-r)^2-c_\delta^2\quad(\{i,j,k\}=\{1,2,3\}).
+\end{aligned}
+$$
+
+Indeed the symmetric traceless part on the zero-sum plane has radius $r(1+\delta)/2$. The projected coordinate vectors have squared norm $2/3$ and equally spaced angles, giving the diagonal formula. Symmetrized row sums give off-diagonal entry $d_k-r$. The skew part has cyclic entries of magnitude $c_\delta$, with orientation affecting only their signs. All entries remain in $[a/3,b/3]$.
+
+Use the six complete vertex words, each going from vertex 1 to vertex 2 in five edges,
+
+$$
+111112,\quad111222,\quad122222,\quad123232,\quad131312,\quad121212.
+$$
+
+With $x=d_1$, $y=d_2$, their physical amplitudes, divided by $\sqrt{M_{21}/3}$, are respectively
+
+$$
+x^2,\quad xy,\quad y^2,\quad (x-r)^2-c_\delta^2,\quad
+(y-r)^2-c_\delta^2,\quad(L-x-y-r)^2-c_\delta^2.
+$$
+
+Set $R=L-r$, $k_0=r^2-c_0^2$ and define the exact rational coefficients
+
+$$
+\begin{aligned}
+\beta&=\frac{L^2-S_0-2Lk_0/r}{R^2-c_0^2-2Rk_0/r}
+       =\frac{45736}{67639},&
+\alpha&=\frac{L-R\beta}{r}=\frac{1732267}{67639},\\
+r\alpha+R\beta&=L,&
+2\alpha k_0+\beta(R^2-c_0^2)&=L^2-S_0.
+\end{aligned}
+$$
+
+Let $\xi$ have coefficients $(2-\alpha-\beta,\,2-2\beta,\,2-\alpha-\beta,\,\alpha,\,\alpha,\,\beta)$ on these words and zero elsewhere, and put $Z=\|\xi\|^2>0$. The two displayed equations make its weighted polynomial at $\delta=0$ equal to $2x^2+2xy+2y^2-2L(x+y)+L^2-S_0$. At general $\delta$ its only further change is $-(2\alpha+\beta)(c_\delta^2-c_0^2)$. On the physical diagonals the polynomial is therefore
+
+$$
+\begin{aligned}
+Q(\delta)&=S_\delta-S_0+(2\alpha+\beta)(c_0^2-c_\delta^2)\\
+&=r^2\delta\left[\frac{2+\delta}{6}
+                   +\frac{(2\alpha+\beta)(2-\delta)}{12}\right],&
+2\alpha+\beta&=\frac{3510270}{67639}>0.
+\end{aligned}
+$$
+
+The projection $P_5=|\xi\rangle\langle\xi|/Z$, extended by zero to all other sectors, has overlap $\langle\xi,v_{M,2,1}\rangle=\sqrt{M_{21}/3}\,Q(\delta)$. Its click probability on the actual trace-one stationary block is
+
+$$
+\operatorname{Tr}(P_5\rho_M^{(5)})=\frac{M_{21}Q(\delta)^2}{3Z},
+\qquad
+\operatorname{Tr}(P_5\rho_M^{(5)})\big|_{\delta=h}
+\ge\frac{aQ(h)^2}{9Z}>0.
+$$
+
+The true sector mass is $(M^5)_{21}/3$; it has not been replaced by one. Conditional on endpoints 1 and 2, the click probability is $M_{21}Q(h)^2/((M^5)_{21}Z)\ge aQ(h)^2/(bZ)$, since stochastic powers inherit the entry band. Since $Q(0)=0$ and $Q(h)>0$ throughout $(0,1]$, these assertions hold for every angle on both orientation circles.
+
+**Lower bound.** Fix one null orientation and one endpoint sector. Paths with the same nine directed edge counts $n=(n_e)$ have equal amplitudes. Their normalized word sums form an orthonormal count basis. Multiplicities contribute positive constant factors. We show that the null sector vectors span this entire count space for $m\le4$.
+
+Write $z=e^{i\phi}$. Each of the nine null entries is a Laurent polynomial $C+D_0\cos(\phi+\gamma_k)$, with $C$ one of $L/3$, $L/3-r+c_0$, $L/3-r-c_0$. For each $k$ these constants are distinct and exceed $D_0>0$. In $w=ze^{i\gamma_k}$ the roots solve $w^2+(2C/D_0)w+1=0$, so they are distinct, negative real and nonzero. Distinct constants cannot share a root, because a nonzero root determines $C/D_0$. Distinct $k$ give disjoint rays. Thus each entry has its own two simple roots, disjoint from those of every other entry.
+
+Decompose $n=s+2j$ with $s\in\{0,1\}^9$. The amplitude is the parity radical $\prod_e M_e^{s_e/2}$ times the Laurent polynomial $\prod_e M_e^{j_e}$. These radicals are independent over $\mathbb C(z)$. A relation on the real circle vanishes as an analytic germ. Continuation around a single simple root of entry $e$, avoiding every other root and the origin, reverses just $\sqrt{M_e}$. Successive half-sums and half-differences under these continuations isolate each parity term. This argument applies to the positive square-root branches in the physical vectors.
+
+It remains to prove independence within each parity and endpoint class. The degree $\sum_e j_e$ is at most two, and there are only the following cases.
+
+- Degree zero has one count vector.
+- At degree one, the fixed parity and endpoints fix the divergence of the one doubled edge. A nonzero divergence identifies at most one directed edge. Zero divergence allows loops only, giving a subset of $d_1,d_2,d_3$. Their constant and both first Fourier coefficients are independent by the three equally spaced phases.
+- Degree two requires $m=4$ and $s=0$. Even divergence forces the endpoints to coincide, say at $i$. The reduced two-edge balanced graph is two loops or an opposite pair. Connected path support forces both loops to be at $i$, or the pair to contain $i$. The polynomials are consequently a subset of $d_i^2$, $(d_j-r)^2-c_0^2$, $(d_k-r)^2-c_0^2$, where $j,k$ are the other vertices. In a complex linear relation, both second Fourier coefficients force the three coefficients to be equal. For equal coefficient $t$, the first harmonic of their sum is $2tD_0r\cos(\phi+\gamma_i)$, forcing $t=0$.
+
+The null span is thus the full count space in every sector. If $0\le F\le I$ has zero null expectation, then $0=\sum_{u,v}\|F^{1/2}v_{M,v,u}\|^2$ for every null frame. Each term vanishes separately, so $F^{1/2}$ kills each sector's count space. Every alternative sector vector belongs to the same count space. Hence its expectation under $F$ is also zero, even when $F$ has off-diagonal endpoint blocks. Together with $P_5$ this proves both minimum assertions. $\square$
+
+**命题 32.2 (Transfer to seven-edge buffered receiver groups).** The five-edge construction can replace the seven-edge bridge inside the physical weak-filter receiver of §31, reducing its disjoint buffered groups from nine edges to seven.
+
+*Proof.* At $\delta=0$ the squared norm of the projected conditional contrast derivative is at least
+
+$$
+\lambda_5=\frac ab\frac{[r^2(2+2\alpha+\beta)/6]^2}{Z}>0.
+$$
+
+This follows by differentiating $Q$: derivatives of the sector normalization and of $\sqrt{M_{21}}$ multiply $Q(0)=0$. An angular derivative is annihilated since $P_5$ kills the entire null orbit. Use click effect $P_5/64$ and coordinate readout after $J=(I-P_5/64)^{1/2}$ on the good branch. The five-edge normalized bridge $w$ has positive amplitudes with largest-to-smallest ratio at most $(b/a)^{5/2}$. The projection is supported on six coordinates, so $|(P_5w)_x|/w_x\le\sqrt6(b/a)^{5/2}<8$. Since $J=I-(1-\sqrt{63/64})P_5$, the relative amplitude change is below $1/8$. Every good coordinate probability is at least $49/64$ of its bridge probability. The projected contrast derivative supplies the same positive local receiver term.
+
+On the actual long block put one buffer edge on each side of the five-edge bridge and mark its inner endpoints 1 and 2. For the real edge likelihood tilt $H_{ij}=M_{ij}^{\tau}N_{ij}^{1-\tau}$, $0\le\tau\le1$, Hölder makes $H$ substochastic and its entries lie in $[a/3,b/3]$. Given outer endpoints $u,v$, the marked event has conditional tilted probability
+
+$$
+\frac{H_{1u}(H^5)_{21}H_{v2}}{(H^7)_{vu}}
+\ge\frac{a^7}{9b}>0.
+$$
+
+Indeed $(H^5)_{21}\ge a^5/3$ by summing the $3^4$ inner paths, while substochasticity gives $(H^7)_{vu}\le b/3$. The real tilted path law supplies this bound with its actual endpoint weights. Applying the receiver on disjoint seven-edge groups preserves the supplied preparation. The original tensors, injectivity and parent gap of §31 are preserved. $\square$
+
+Theorem 32.1 concerns a single supplied block. The detector of §10 operates jointly on sixteen conditioned two-edge bridges.
+
+The residual question is the existence and sharp value of the unpinched continuous-frame minimax exponent at fixed contrast, including its comparison with $B_\theta$ for the hybrid supply. The full small-floor rate and the original $E_{\rm pair}(h)+s$ target remain open in their unresolved ranges.
+
+Sections 22 and 31 supply the physical count coordinates, parent gap and receiver transfer. Main at `daf7d48d1b627026afa5c1d9389eb877020dd425` supplies finite endpoint normalizers. Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679` supplies general Kummer extension infrastructure. The author proof gives the specific continuation argument. The detector SDP of Eldar–Megretski–Verghese provides the general quantum testing precedent. [Author proof](../mps-minimal-null-dark-bridge-20261203/proof.txt) · [Eldar–Megretski–Verghese, Theorem 1](https://arxiv.org/abs/quant-ph/0205178v1)
+
+Run the portable replay with Python 3.12 to check the rational identities, six physical paths, all shorter parity classes and sampled angular values. [Portable replay](../mps-minimal-null-dark-bridge-20261203/replay.py)
+
 ## 追加锚（本行以下为增补区）

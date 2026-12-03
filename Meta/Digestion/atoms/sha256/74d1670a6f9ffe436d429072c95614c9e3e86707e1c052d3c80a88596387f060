@@ -1,0 +1,62 @@
+**Construction.** Put $d_i=M_{ii}$. On either orientation circle choose an angular coordinate $\phi$ with
+
+$$
+\begin{aligned}
+d_i&=L/3+D_\delta\cos(\phi+\gamma_i),&
+D_\delta&=r(1+\delta)/3,&
+\{\gamma_1,\gamma_2,\gamma_3\}&=\{0,2\pi/3,-2\pi/3\},\\
+S_\delta:=\sum_i d_i^2&=L^2/3+r^2(1+\delta)^2/6,&
+c_\delta&=r(1-\delta)/(2\sqrt3),&
+M_{ij}M_{ji}&=(d_k-r)^2-c_\delta^2\quad(\{i,j,k\}=\{1,2,3\}).
+\end{aligned}
+$$
+
+Indeed the symmetric traceless part on the zero-sum plane has radius $r(1+\delta)/2$. The projected coordinate vectors have squared norm $2/3$ and equally spaced angles, giving the diagonal formula. Symmetrized row sums give off-diagonal entry $d_k-r$. The skew part has cyclic entries of magnitude $c_\delta$, with orientation affecting only their signs. All entries remain in $[a/3,b/3]$.
+
+Use the six complete vertex words, each going from vertex 1 to vertex 2 in five edges,
+
+$$
+111112,\quad111222,\quad122222,\quad123232,\quad131312,\quad121212.
+$$
+
+With $x=d_1$, $y=d_2$, their physical amplitudes, divided by $\sqrt{M_{21}/3}$, are respectively
+
+$$
+x^2,\quad xy,\quad y^2,\quad (x-r)^2-c_\delta^2,\quad
+(y-r)^2-c_\delta^2,\quad(L-x-y-r)^2-c_\delta^2.
+$$
+
+Set $R=L-r$, $k_0=r^2-c_0^2$ and define the exact rational coefficients
+
+$$
+\begin{aligned}
+\beta&=\frac{L^2-S_0-2Lk_0/r}{R^2-c_0^2-2Rk_0/r}
+       =\frac{45736}{67639},&
+\alpha&=\frac{L-R\beta}{r}=\frac{1732267}{67639},\\
+r\alpha+R\beta&=L,&
+2\alpha k_0+\beta(R^2-c_0^2)&=L^2-S_0.
+\end{aligned}
+$$
+
+Let $\xi$ have coefficients $(2-\alpha-\beta,\,2-2\beta,\,2-\alpha-\beta,\,\alpha,\,\alpha,\,\beta)$ on these words and zero elsewhere, and put $Z=\|\xi\|^2>0$. The two displayed equations make its weighted polynomial at $\delta=0$ equal to $2x^2+2xy+2y^2-2L(x+y)+L^2-S_0$. At general $\delta$ its only further change is $-(2\alpha+\beta)(c_\delta^2-c_0^2)$. On the physical diagonals the polynomial is therefore
+
+$$
+\begin{aligned}
+Q(\delta)&=S_\delta-S_0+(2\alpha+\beta)(c_0^2-c_\delta^2)\\
+&=r^2\delta\left[\frac{2+\delta}{6}
+                   +\frac{(2\alpha+\beta)(2-\delta)}{12}\right],&
+2\alpha+\beta&=\frac{3510270}{67639}>0.
+\end{aligned}
+$$
+
+The projection $P_5=|\xi\rangle\langle\xi|/Z$, extended by zero to all other sectors, has overlap $\langle\xi,v_{M,2,1}\rangle=\sqrt{M_{21}/3}\,Q(\delta)$. Its click probability on the actual trace-one stationary block is
+
+$$
+\operatorname{Tr}(P_5\rho_M^{(5)})=\frac{M_{21}Q(\delta)^2}{3Z},
+\qquad
+\operatorname{Tr}(P_5\rho_M^{(5)})\big|_{\delta=h}
+\ge\frac{aQ(h)^2}{9Z}>0.
+$$
+
+The true sector mass is $(M^5)_{21}/3$; it has not been replaced by one. Conditional on endpoints 1 and 2, the click probability is $M_{21}Q(h)^2/((M^5)_{21}Z)\ge aQ(h)^2/(bZ)$, since stochastic powers inherit the entry band. Since $Q(0)=0$ and $Q(h)>0$ throughout $(0,1]$, these assertions hold for every angle on both orientation circles.
+
