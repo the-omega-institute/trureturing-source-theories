@@ -1,0 +1,20 @@
+**Theorem 171.1 (Exact reverse deficiency and its scaling window).** Use the reference states of Theorem 170.2 and replace the first conditional reference by $\sigma_0^a=(I+a tH)/3$ for sign $a\in\{-1,1\}$. Let $R_N$ be the minimax probability of error for the two $N$-copy references over all collective measurements. The compression produces identical states and has reverse deficiency $1/2-R_N$ in the half-trace-norm convention. If $t\downarrow0$ and $Nt^6\to\lambda\in[0,\infty]$, then
+$$
+R_N\longrightarrow\Phi(-2\sqrt{\lambda/3}),
+$$
+with endpoint values $1/2$ and $0$, where $\Phi$ is the standard normal distribution function.
+
+The two references commute. Measure the retained label and, on the first block, measure $H$. Give the eigenvalues $\sqrt2,-\sqrt2$ the outcomes $1,-1$ and combine the other outcomes into $0$. A single outcome $X$ has probabilities $e(1+a\sqrt2 t)/3$, $e(1-a\sqrt2 t)/3$ and $1-2e/3$, respectively. The full common eigenbasis measurement is sufficient for every collective POVM because both density operators are diagonal in its product basis. The likelihood ratio depends on the sum $S_N$ of the stated outcomes and increases through one at $S_N=0$. The sign test with a fair tie decision equalizes the two error probabilities, so it attains
+$$
+R_N=\Pr_{+}(S_N<0)+\tfrac12\Pr_{+}(S_N=0).
+$$
+For finite positive $\lambda$, the mean and variance under the positive label are $2\sqrt2 Net/3$ and $2Ne/3+o(Ne)$. Since $e=t^4$, one has $Ne\to\infty$. Bounded increments give the Lindeberg condition, and the mean divided by the standard deviation tends to $2\sqrt{\lambda/3}$. Continuity of the normal limit also makes the probability of a tie vanish. At $\lambda=\infty$, Chebyshev's inequality gives error tending to zero. At $\lambda=0$, the one-copy relative entropy between the two outcome laws is
+$$
+\frac{2e\sqrt2t}{3}\log\frac{1+\sqrt2t}{1-\sqrt2t}=O(t^6).
+$$
+The product relative entropy and Pinsker's inequality give the endpoint error $1/2$.
+
+The two compressed states agree because $T$ erases the entries of $H$. Every reverse channel therefore prepares a common state for the two labels. The triangle inequality forces its worst-label half trace distance to be at least one quarter of the trace distance between the two true product states. The channel preparing their midpoint attains that bound. The equal-prior Helstrom expression is $R_N=1/2-\| (\sigma^+)^{\otimes N}-(\sigma^-)^{\otimes N}\|_1/4$, which proves the exact deficiency. Forward deficiency is zero by the actual channel $M$.
+
+The same source $\rho$ of Theorem 170.2 and either reference sign yield the limits stated there. This follows from the diagonal sign change on the middle environmental coordinate, which conjugates $H$ to $-H$ and preserves the source and flags. The two retained marginals and the channel are therefore shared by the decoder calculation and the statistical experiment.
+

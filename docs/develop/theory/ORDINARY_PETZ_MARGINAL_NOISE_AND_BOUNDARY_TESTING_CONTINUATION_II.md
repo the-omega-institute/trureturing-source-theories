@@ -1789,3 +1789,74 @@ In the forward direction, each Kraus image of $|jf\rangle$ for $j=1,2$ is propor
 In the reverse direction the Kraus images of $|j\rangle$ have output sector $j=1,2$. Their squared coefficients at $|jf\rangle$ sum to $c_{jf}$ because $L_j$ maps to $W_j$. Thus the absolute output $(1f,2f)$ coherence supplied by the benchmark is at most $a_sbt\sqrt{c_{1f}c_{2f}}$. The target requires $bt\sqrt{c_{1f}c_{2f}}$ for each $f$, which forces $a_s=1$. The decoder of §167 attains the exact simulation there. Compactness of the finite-dimensional CPTP maps and continuity of the worst-label error give the strict deficiency whenever exact simulation fails.
 
 ## 追加锚（本行以下为增补区）
+
+## 170. Ordinary decoder error for noncommuting flag cuts
+
+Write $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ for the entropy loss at the actual retained marginals $P,Q$. For $M=\operatorname{id}_R\otimes T$, use the recomputed compressed loss $\Delta_T$, the ordinary Petz reverse map $D_\sigma$ of $M$, and
+$$
+L=\Delta-\Delta_T,
+\qquad q=\|\rho-D_\sigma(M\rho)\|_1.
+$$
+Use the full trace norm and natural logarithms. The qubit is retained throughout. The environment is $E=\mathbb C^3$, the head projection is $J=|0\rangle\langle0|$, and $T$ reads the head or tail into two orthogonal flags. Its Kraus operators are $|h\rangle\langle0|$, $|f\rangle\langle1|$ and $|f\rangle\langle2|$. It preserves both retained marginals for every joint input.
+
+**Theorem 170.1 (A uniformly faithful reference).** There are faithful pairs with $P=Q=I_2/2$, uniformly faithful reference and no nontrivial reducing environmental projection such that the source tail mass, the cut commutator norm and $L$ tend to zero, with $q^2/L\to2$.
+
+Let $Z,X$ be the Pauli diagonal and exchange matrices, $D=\operatorname{diag}(1,0,-1)$ and $H=|0\rangle\langle1|+|1\rangle\langle0|+|1\rangle\langle2|+|2\rangle\langle1|$. For $0<t<1/4$ set
+$$
+\sigma=\frac{I_6+t Z\otimes D+t X\otimes H}{6},
+\qquad
+\rho=\frac{I_2}{2}\otimes\operatorname{diag}(1-w,w/2,w/2),\quad w=t^4.
+$$
+The two parity blocks of $6\sigma$ are $I+tK$ with $K$ having rows $(1,1,0),(1,0,1),(0,1,-1)$. Its eigenvalues are $0,\pm\sqrt3$, and each diagonal entry of $K^2$ is two. Thus the reference has a uniform positive spectral floor. A reducing environmental operator must commute with both $D$ and $H$. The simple diagonal of $D$ and the connected chain of $H$ imply it is scalar. The cut commutator has trace norm $2t/3$. Both actual Petz benchmarks are their respective references because $P=Q$.
+
+In the two flag blocks the compressed reference is $(I_2+tZ)/6$ and $(2I_2-tZ)/6$, and the compressed source is $(1-w) I_2/2$ and $w I_2/2$. In each parity block evaluate $\log(I+tK)$ by interpolation at $0,\pm\sqrt3$. The coefficient of $K^2$ is $\log(1-3t^2)/6$ and the two source blocks have zero combined expectation of $K$. Computing the compressed entropy in the flag basis gives
+$$
+L=-\tfrac13\log(1-3t^2)+\tfrac{1-w}{2}\log(1-t^2)+\tfrac w2\log(1-t^2/4)
+  =\tfrac12t^2+o(t^2).
+$$
+In the ordinary decoder $\sqrt\sigma M^*((M\sigma)^{-1/2}(M\rho)(M\sigma)^{-1/2})\sqrt\sigma$, the diagonal terms in its first derivative cancel. In fact the head block of the inside matrix is $3(1-w)(I_2+tZ)^{-1}$ and each tail block is $3w(2I_2-tZ)^{-1}$. Expanding $\sqrt{6\sigma}=I+t(Z\otimes D+X\otimes H)/2+O(t^2)$ leaves the derivative $X\otimes(|0\rangle\langle1|+|1\rangle\langle0|)/4$, of trace norm one. Therefore $q/t\to1$. Pinsker gives both scores at most two.
+
+**Theorem 170.2 (Vanishing source and reference tails).** Fix $p\in(0,1)$. There are faithful pairs for the same flag channel with fixed $P=\operatorname{diag}(p,1-p)$, both absolute tail masses tending to zero, $\|[\sigma,I_R\otimes J]\|_1\to0$, and
+$$
+\Delta,\Delta_T\longrightarrow p\log3,
+\qquad L/t^2\longrightarrow p/2,
+\qquad q^2/L\longrightarrow2p .
+$$
+
+Set $e=t^4$, $Q=\operatorname{diag}(e,1-e)$ and use classical retained blocks. Take $\sigma_0=(I+tH)/3$, $\rho_0=\operatorname{diag}(1-e,e/2,e/2)$ and $\sigma_1=\rho_1=\operatorname{diag}(1-2e,3e/2,e/2)$. The joint reference uses weights $(e,1-e)$ and the joint source $(p,1-p)$. Commuting with $\sigma_1$ forces a diagonal environmental operator and commuting with $\sigma_0$ then forces a scalar. The absolute source and reference tails are $pe+2(1-p)e$ and $2e/3+2(1-e)e$. The cut commutator has norm $2et/3$. The ordinary benchmark is $p\sigma_0\oplus(1-p)\sigma_1$ and its tail is $2p/3+2(1-p)e$. These formulas follow from the central retained likelihood ratio.
+
+The relative entropy chain rule cancels the retained term exactly, giving $\Delta=pD(\rho_0\Vert\sigma_0)$ and the analogous compressed identity. The ordinary decoder acts blockwise since the block weights cancel in its inverse square roots and square roots. The second source block is recovered exactly. The first flag reference is $\operatorname{diag}(1/3,2/3)$, so the first decoded conditional state is $\sqrt{I+tH}\,\rho_0\sqrt{I+tH}$. Its first derivative relative to $\rho_0$ is $(H J+J H)/2$, of trace norm one. Thus $q/t\to p$. The uniform-tail diagonal reference at $t=0$ has no entropy loss for this source and channel, giving
+$$
+L=-p\operatorname{Tr}\rho_0\log(I+tH).
+$$
+The expansion of the logarithm, $\operatorname{Tr}\rho_0 H=0$ and $\operatorname{Tr}\rho_0 H^2\to1$ prove the stated limits. Both scores are at most $2p$ by Pinsker on the only contributing retained block.
+
+The two examples give positive limits of $q^2/L$ where the upper estimate of Theorem 168.1 would have a vanishing coefficient if applied without its reducing hypothesis. In the second example the reference marginal has a vanishing spectral floor and the conditional tail of the first reference block stays at $2/3$. Both examples use scores below the strict-excess domain. The unrestricted score and strict-excess compression problems remain open.
+
+The constructions are repo-derived. Ordinary benchmark transitivity and the retained-score interface use the existing declarations in `PetzBenchmarkDecoder.lean`. The independent Codex CLI review derived the decoder and entropy expressions again and corroborated their constants with six finite matrix calculations using the actual Kraus operators.
+
+## 追加锚（本行以下为增补区）
+
+## 171. Collective detection of the erased sign
+
+**Theorem 171.1 (Exact reverse deficiency and its scaling window).** Use the reference states of Theorem 170.2 and replace the first conditional reference by $\sigma_0^a=(I+a tH)/3$ for sign $a\in\{-1,1\}$. Let $R_N$ be the minimax probability of error for the two $N$-copy references over all collective measurements. The compression produces identical states and has reverse deficiency $1/2-R_N$ in the half-trace-norm convention. If $t\downarrow0$ and $Nt^6\to\lambda\in[0,\infty]$, then
+$$
+R_N\longrightarrow\Phi(-2\sqrt{\lambda/3}),
+$$
+with endpoint values $1/2$ and $0$, where $\Phi$ is the standard normal distribution function.
+
+The two references commute. Measure the retained label and, on the first block, measure $H$. Give the eigenvalues $\sqrt2,-\sqrt2$ the outcomes $1,-1$ and combine the other outcomes into $0$. A single outcome $X$ has probabilities $e(1+a\sqrt2 t)/3$, $e(1-a\sqrt2 t)/3$ and $1-2e/3$, respectively. The full common eigenbasis measurement is sufficient for every collective POVM because both density operators are diagonal in its product basis. The likelihood ratio depends on the sum $S_N$ of the stated outcomes and increases through one at $S_N=0$. The sign test with a fair tie decision equalizes the two error probabilities, so it attains
+$$
+R_N=\Pr_{+}(S_N<0)+\tfrac12\Pr_{+}(S_N=0).
+$$
+For finite positive $\lambda$, the mean and variance under the positive label are $2\sqrt2 Net/3$ and $2Ne/3+o(Ne)$. Since $e=t^4$, one has $Ne\to\infty$. Bounded increments give the Lindeberg condition, and the mean divided by the standard deviation tends to $2\sqrt{\lambda/3}$. Continuity of the normal limit also makes the probability of a tie vanish. At $\lambda=\infty$, Chebyshev's inequality gives error tending to zero. At $\lambda=0$, the one-copy relative entropy between the two outcome laws is
+$$
+\frac{2e\sqrt2t}{3}\log\frac{1+\sqrt2t}{1-\sqrt2t}=O(t^6).
+$$
+The product relative entropy and Pinsker's inequality give the endpoint error $1/2$.
+
+The two compressed states agree because $T$ erases the entries of $H$. Every reverse channel therefore prepares a common state for the two labels. The triangle inequality forces its worst-label half trace distance to be at least one quarter of the trace distance between the two true product states. The channel preparing their midpoint attains that bound. The equal-prior Helstrom expression is $R_N=1/2-\| (\sigma^+)^{\otimes N}-(\sigma^-)^{\otimes N}\|_1/4$, which proves the exact deficiency. Forward deficiency is zero by the actual channel $M$.
+
+The same source $\rho$ of Theorem 170.2 and either reference sign yield the limits stated there. This follows from the diagonal sign change on the middle environmental coordinate, which conjugates $H$ to $-H$ and preserves the source and flags. The two retained marginals and the channel are therefore shared by the decoder calculation and the statistical experiment.
+
+## 追加锚（本行以下为增补区）

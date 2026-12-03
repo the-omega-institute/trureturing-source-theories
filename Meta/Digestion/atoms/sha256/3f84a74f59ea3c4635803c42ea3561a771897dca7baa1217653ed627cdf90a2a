@@ -1,0 +1,17 @@
+**Theorem 170.1 (A uniformly faithful reference).** There are faithful pairs with $P=Q=I_2/2$, uniformly faithful reference and no nontrivial reducing environmental projection such that the source tail mass, the cut commutator norm and $L$ tend to zero, with $q^2/L\to2$.
+
+Let $Z,X$ be the Pauli diagonal and exchange matrices, $D=\operatorname{diag}(1,0,-1)$ and $H=|0\rangle\langle1|+|1\rangle\langle0|+|1\rangle\langle2|+|2\rangle\langle1|$. For $0<t<1/4$ set
+$$
+\sigma=\frac{I_6+t Z\otimes D+t X\otimes H}{6},
+\qquad
+\rho=\frac{I_2}{2}\otimes\operatorname{diag}(1-w,w/2,w/2),\quad w=t^4.
+$$
+The two parity blocks of $6\sigma$ are $I+tK$ with $K$ having rows $(1,1,0),(1,0,1),(0,1,-1)$. Its eigenvalues are $0,\pm\sqrt3$, and each diagonal entry of $K^2$ is two. Thus the reference has a uniform positive spectral floor. A reducing environmental operator must commute with both $D$ and $H$. The simple diagonal of $D$ and the connected chain of $H$ imply it is scalar. The cut commutator has trace norm $2t/3$. Both actual Petz benchmarks are their respective references because $P=Q$.
+
+In the two flag blocks the compressed reference is $(I_2+tZ)/6$ and $(2I_2-tZ)/6$, and the compressed source is $(1-w) I_2/2$ and $w I_2/2$. In each parity block evaluate $\log(I+tK)$ by interpolation at $0,\pm\sqrt3$. The coefficient of $K^2$ is $\log(1-3t^2)/6$ and the two source blocks have zero combined expectation of $K$. Computing the compressed entropy in the flag basis gives
+$$
+L=-\tfrac13\log(1-3t^2)+\tfrac{1-w}{2}\log(1-t^2)+\tfrac w2\log(1-t^2/4)
+  =\tfrac12t^2+o(t^2).
+$$
+In the ordinary decoder $\sqrt\sigma M^*((M\sigma)^{-1/2}(M\rho)(M\sigma)^{-1/2})\sqrt\sigma$, the diagonal terms in its first derivative cancel. In fact the head block of the inside matrix is $3(1-w)(I_2+tZ)^{-1}$ and each tail block is $3w(2I_2-tZ)^{-1}$. Expanding $\sqrt{6\sigma}=I+t(Z\otimes D+X\otimes H)/2+O(t^2)$ leaves the derivative $X\otimes(|0\rangle\langle1|+|1\rangle\langle0|)/4$, of trace norm one. Therefore $q/t\to1$. Pinsker gives both scores at most two.
+
