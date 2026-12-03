@@ -1,0 +1,6 @@
+## 16. Sources and replay for the cyclic extension
+
+The cap extends §§7–8 and §11 by checking their physical certificates at coinciding opposite increments and at nonunit total differences. The simplicial construction extends Theorem 5 and §12 by implementing $n$ and $c$ with unit-pivot digit relations and checking both supported Pauli groups over composite coefficients. These are extensions of the repository proofs. The cap concerns scalar coordinate queries with four substitutions. The CSS statement concerns full physical erasure on the same edges.
+
+[Exact finite replay](../smith-theta-cyclic-20261203/replay.py) uses the previously published transfer code, including its independent terminal join. It checks signed static words, sharp continuations at the tested tree sizes, and unit and nonunit increments at binary powers and mixed moduli. The quantified result follows from the proofs above.
+
