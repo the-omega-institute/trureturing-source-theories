@@ -1,0 +1,38 @@
+**Lemma 60.2 (Strict terminal spectral confluence).** In Theorem 54.1, and in the mixed finite-age/cosine determinants in the proof of Theorem 55.1, allow any finite multiplicity at each strictly interior spectral node. Use consecutive derivative columns starting with evaluation. The oriented determinant remains strictly of the same sign. The optional spectral endpoint zero is still used only once, as an evaluation. The assertion applies to every selector prefix specified in §55. In particular a value-and-derivative pair may collide with a separate anchor evaluation to give a strict triple interior column.
+
+*Proof.* It suffices to strengthen the terminal part of the simultaneous chamber-kernel comparison of Theorem 54.1. That proof already handles the initial even derivatives at the reflecting endpoint. Work first in position coordinates on $(0,\pi)$, where the simultaneous kernel is
+$$
+\mathcal K_b(y,x)=\det[K_b(y_i,x_j)]
+$$
+on the ordered particle chamber. It is the positive product diffusion killed on collisions, with reflecting outer endpoints, as in Theorem 51.1.
+
+Surround each proposed interior terminal cluster of $k$ particles by its own interval $J=(d,d+\ell)$, with disjoint intervals for distinct clusters. On the ordered $k$-particle chamber of $J$, kill at both endpoints and on collisions. Its eigenfunctions are normalized antisymmetric products of
+$$
+\sin\!\left(m\pi(x-d)/\ell\right),\qquad m=1,2,\ldots.
+$$
+For a mode list $1\le m_1<\cdots<m_k$, put $v=\pi(x-d)/\ell$ and use
+$$
+\sin(mv)=\sin v\,U_{m-1}(\cos v).
+$$
+After factoring $\prod_j\sin v_j$, the ground determinant, with indices $(1,\ldots,k)$, is a nonzero constant times the Vandermonde in the $\cos v_j$. Choose its sign so the ground function $\psi_0$ is positive on the chamber. Dividing any other polynomial determinant by this Vandermonde gives the determinant of consecutive divided differences of the polynomials $U_{m_i-1}$. The bounds $\|U_{m-1}\|_{[-1,1]}\le m$ and the Markov inequality for each fixed derivative order give
+$$
+\sup_{x\text{ in the chamber}}\left|\frac{\psi_{\boldsymbol m}(x)}{\psi_0(x)}\right|
+ \le P_k(\boldsymbol m),
+$$
+where $P_k$ is a fixed polynomial bound independent of $\ell$. This follows also at limiting collisions from the integral formula for divided differences. Normalization factors common to the antisymmetric sine products cancel in the ratio.
+
+For a fixed propagation duration $b>0$, every excited spectral gap is $\pi^2\ell^{-2}(\sum m_i^2-\sum_{i=1}^k i^2)$. Shrink $\ell$ until
+$$
+\sum_{\boldsymbol m\ne(1,\ldots,k)}
+ P_k(\boldsymbol m)^2 e^{-b(E_{\boldsymbol m}-E_0)}<\tfrac12.
+$$
+The series converges by quadratic growth. The killed chamber kernel is consequently bounded below, at all interior arguments, by
+$$
+\tfrac12 e^{-bE_0}\psi_0(y)\psi_0(x).
+$$
+If all $k$ terminal positions approach a fixed interior point of $J$, the ground function divided by $\prod_{i<j}(x_j-x_i)$ has a strictly positive limit: the sine factors are positive and the derivative of $\cos(\pi(x-d)/\ell)$ there is nonzero. The fixed orientation of its Vandermonde accounts for its sign. Products of these killed chambers handle all clusters simultaneously; single noncolliding coordinates use ordinary small intervals. A possible single reflecting endpoint coordinate uses the Neumann factor of §§51 and 54.
+
+Domain comparison makes the full chamber kernel dominate this killed product kernel on that subdomain. Split the full propagation into three positive durations. On the first duration use the initial endpoint-cluster comparison already proved in Theorem 54.1; on the last use the terminal comparison just proved. Restrict both intermediate integrations to compact interior sets. The middle chamber kernel has a positive minimum on their product. After division by the initial square Vandermondes and all terminal within-cluster Vandermondes, this gives a strictly positive lower limit. Analytic antisymmetry gives existence of the confluent limit and identifies it with the corresponding derivative determinant, up to positive factorials. Thus strictness was obtained from a lower bound, not inferred from an unquantified limit of positive determinants.
+
+The induction on finite Neumann-age groups in Theorem 54.1 now uses this strengthened simultaneous kernel. The induction for mixed age/cosine rows in §55 uses the same kernel and the same strictly positive cosine propagation factors. The pure cosine case is its ordinary confluent polynomial Vandermonde. Both inductions therefore preserve strictness with the enlarged terminal multiplicities, including the selector prefixes of §55. Finally $\theta=\arccos(1-\lambda/D)$ has positive derivative at every strictly positive interior spectral point; changing terminal derivatives from $\theta$ to $\lambda$ is triangular with positive diagonal. At zero only evaluation is asserted. This proves the lemma. $\square$
+

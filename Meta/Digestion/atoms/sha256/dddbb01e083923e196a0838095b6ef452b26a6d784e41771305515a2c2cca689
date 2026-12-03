@@ -1,0 +1,55 @@
+**Lemma 60.6 (Local intervals give a conditional mass bound).** Suppose a uniform physical-coordinate prior on $B$ has a submersion $F:B\to\mathbb R^{2q-2}$ with a nonsingular $y$ pivot, at most one fibre point at every $r$, and the local property (60.11) through every point of $A$. At almost every conditioned fibre, for every fixed real estimate $v$,
+$$
+\mathbb E[|Q-v|\mid F]
+ \ge\frac{\omega}{2R^2K}\,\mathbb P(A\mid F). \tag{60.18}
+$$
+The same statement holds conditional on any causal transcript and seed for which the frozen coarea law is that of §§53 and 59.
+
+*Proof.* Let $S$ be the measurable set of $r$ coordinates of the conditional support, and write $d(r)=d_F(y(r),r)>0$. The graph/coarea identity (59.23) gives conditional density
+$$
+\frac{d(r)^{-1}}Z\,dr,\qquad
+Z=\int_S d(s)^{-1}\,ds,
+$$
+with $0<Z<\infty$ on the almost-sure set where this disintegration is defined. Let $S_A$ denote the $r$ coordinates whose points lie in $A$, and put
+$$
+N=\int_S|Q(s)-v|\,d(s)^{-1}\,ds.
+$$
+For each $r\in S_A$, choose just for this point an interval $J$ in (60.11). All its graph points belong to this same fibre and $|J|\le R$. The triangle inequality implies
+$$
+\omega\le\int_J\!\int_J|Q(s)-Q(s')|\,ds\,ds'
+ \le2R\int_J|Q(s)-v|\,ds.
+$$
+Since $d(s)\le Kd(r)$ on $J$,
+$$
+N\ge\frac{\omega}{2RK}\,d(r)^{-1}\qquad(r\in S_A). \tag{60.19}
+$$
+This pointwise inference requires no measurable choice of intervals. Integrating (60.19) over $S_A$ and using $|S_A|\le R$ gives
+$$
+R N\ge |S_A|N\ge\frac{\omega}{2RK}\int_{S_A}d(r)^{-1}\,dr.
+$$
+Division by $RZ$ proves (60.18). If $S_A$ has zero Lebesgue measure its conditional mass is zero, so the assertion is immediate; infinite $N$ is also harmless. No connectedness of $S$, lower bound on its posterior density, or determinant comparison between distinct components was used. $\square$
+
+*Proof of Theorem 60.1.* Use the fixed physical boxes of Proposition 60.5 and the uniform prior on $B$. Fix the private seed. Cache repeated exact requests and pad after any stop to $m=2q-2$ distinct positive finite ages using the first unused ages in a fixed countable list. Retain the original estimate, which ignores the padding. Every frozen distinct prefix is a submersion by Theorem 51.1, restoring mass and selecting a permitted value/derivative minor, as in the proof of Theorem 53.1.
+
+Apply the measurable sequential coarea construction of Theorem 53.1 and the proof of Theorem 59.2, specifically (59.22)–(59.23), to the raw actual replies. At a reached history, the next selected age is a constant on the current slice. The Gram identity (59.22) telescopes the successive reciprocal tangential Jacobians to that of the final frozen map. The joint implicit-coordinate charts in physical parameters and distinct age lists provide measurable conditional kernels even for discontinuous Borel age rules. Thus no derivative of a policy or selected age is taken. The heat family is smooth for every finite positive age, which is all that this construction requires; no compact global age domain is needed.
+
+There is no extra selection factor on the final fixed-age fibre. Every point giving those same frozen replies reproduces, inductively, every chosen age, cached reply, stop and padding choice. The final conditional law is therefore precisely the raw fixed-fibre law used in Lemma 60.6, after the full-matrix/scalar equivalence of (59.13). Global fixed-$r$ injectivity from Proposition 60.5 makes its support a single-valued graph over a measurable subset $S$, without requiring $S$ to be one interval. Sorting the ages in the compactness proof merely permuted rows and did not alter the actual query order.
+
+For the estimate fixed by the completed transcript $\mathcal T_{\rm pad}$ and seed $U$, Lemma 60.6 gives
+$$
+\mathbb E[|Q-\widehat Q|\mid\mathcal T_{\rm pad},U]
+ \ge\frac{\omega}{2R^2K}\,
+       \mathbb P(\vartheta\in A\mid\mathcal T_{\rm pad},U).
+$$
+Average this inequality and then the seed. The tower property yields (60.1) with the definite policy-independent constant
+$$
+c_B=\pi(A)\frac{\omega}{2R^2K}>0. \tag{60.20}
+$$
+The normalization uses the full prior box $B$. The lower bound averages the conditional mass in the inner box $A$.
+
+For additive noise, an exact-query policy draws the noise independently of the unknown parameter and simulates the noisy policy, as at the end of the proof of Theorem 59.2. At repeated ages it reuses only the exact matrix, adding fresh synthetic noise whenever the original experiment calls for it. Include the seed and all synthetic draws in the independent auxiliary seed and pad afterwards. The simulated transcript and estimate have exactly the noisy experiment's law, so (60.20) still applies. For $q=1$, choose a nondegenerate compact positive rate interval; $Q_0+\kappa/\lambda_1$ is strictly monotone and has positive optimal zero-query absolute risk.
+
+Finally, Theorem 51.2 recovers the full centered law and static response from any $2q-1$ distinct positive exact heat ages on this same physical family. Together with (60.1) this gives the matching $2q-1$ count. The proof retains all physical images. Analytic continuation to the divided-difference pole supplies local nonconstancy even at stationary points of the static target. $\square$
+
+This extends the general-$q$ all-late risk theorem of §59 to all strictly positive finite causal ages on one fixed physical prior, while retaining the exact-recovery threshold of §51. An independent analytic audit verified the mixed-block determinant estimates, anchored continuation, and local conditional-mass inequality. Lean formalization remains open.
+

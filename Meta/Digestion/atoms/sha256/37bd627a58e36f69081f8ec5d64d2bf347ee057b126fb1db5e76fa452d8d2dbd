@@ -1,0 +1,11 @@
+**Theorem 60.1 (One fixed physical prior for all positive causal ages).** Fix an integer $q\ge2$ and a prescribed nonzero balanced port current $f$ in the positive rank-one Kirchhoff core-port family of §§50–53. There exist one finite $D$, a compact physical coordinate box $B$ of dimension $2q-1$, its uniform coordinate prior $\pi$, and $c_B>0$ such that every Borel causal policy using at most $2q-2$ actual full port heat-matrix queries satisfies
+$$
+\mathbb E_{\vartheta\sim\pi,U}
+ \bigl|\widehat Q(\mathcal T,U)-Q_\vartheta\bigr|\ge c_B>0. \tag{60.1}
+$$
+Here $U$ is any independent private seed, $\widehat Q$ is any Borel estimator, and every age is an arbitrary strictly positive finite number. Ages and stopping may depend on all earlier measured replies and $U$. Repeats, any query order, arbitrarily small spacings, and simultaneous early/late choices are allowed. The same $B,\pi,c_B$ work for all these policies and for independent additive observation noise of parameter-independent law.
+
+The geometry, masses and total capacity are fixed; all conductivities and capacity densities have uniform positive lower and finite upper bounds. The target is the actual balanced static dissipation and the observations retain every propagation image. For $q=1$ the zero-query assertion holds separately. The matching exact upper count is $2q-1$ distinct positive ages, by Theorem 51.2, and it holds at any such fixed schedule. No assertion about other metric-graph topologies or lead-tip observations is made here.
+
+We first give three reusable inputs, then prove the uniform local property needed for (60.1).
+

@@ -1,0 +1,41 @@
+**Lemma 60.3 (Anchored analytic nonconstancy by an auxiliary pole).** Let $N\ge2$, $n=N-1$, and let $f_1,\ldots,f_{2n-1}$ be any compactified early test system from §55, with the mass row $1$ separate. Fix a positive anchored least rate $a$, and a positive $N$-atom probability law at
+$$
+a=u_0<u_1<\cdots<u_n<L<2D.
+$$
+On the fibre fixing $a$, mass, and these $2n-1$ moments, the reciprocal moment $\sum_{i=0}^n w_i/u_i$ is nonconstant in every neighborhood of the given physical law. The rate $u_n$ is a valid local coordinate on this fibre. The same assertion holds for any fixed positive total mass by rescaling.
+
+*Proof.* All the tests are real analytic on a neighborhood of $[0,L]$. At zero this assertion uses the full periodized heat multiplier, as in Corollary 51.3; individual image exponents need not be analytic there. Define the analytic divided differences
+$$
+h_j(u)=\frac{f_j(u)-f_j(a)}{u-a},\qquad h_j(a)=f_j'(a),
+\qquad v_i=w_i(u_i-a)>0\quad(1\le i\le n).
+$$
+The fixed mass and early moments are equivalent to the $2n-1$ equations
+$$
+\sum_{i=1}^n v_i h_j(u_i)=c_j. \tag{60.2}
+$$
+Near the original law this is an analytic change of coordinates, since $w_i=v_i/(u_i-a)$ for $i\ge1$ and $w_0=1-\sum_{i\ge1}w_i$. Direct algebra gives the exact target identity
+$$
+\sum_{i=0}^n\frac{w_i}{u_i}
+ =\frac1a-\frac1a\sum_{i=1}^n\frac{v_i}{u_i}. \tag{60.3}
+$$
+We will continue (60.2) in positive $v$ coordinates. We do not require the reconstructed $w_0$ to remain positive, or even the reconstructed original weights to remain regular when a node passes $a$.
+
+First establish the strict determinants needed for (60.2). Select $k$ tests by the prefixes of §55, append the mass row and an evaluation column at $a$ to a $k$-column determinant of their $h$ functions. For nodes different from $a$, subtract the anchor column from each value column and use
+$$
+f(u)=f(a)+(u-a)h(u),\qquad
+f'(u)=h(u)+(u-a)h'(u).
+$$
+A node of multiplicity $r_i$ contributes the divisor $(u_i-a)^{r_i}$; expanding the mass row removes the anchor column. Moving that column to sorted position has sign $(-1)^{\sum_{u_i<a}r_i}$, exactly the sign of the divisor. Thus the $h$ determinants have one fixed nonzero sign across the anchor, for singleton and paired nodes and an optional single evaluation at zero.
+
+At a paired node equal to $a$, the original columns become the triple $f(a),f'(a),f''(a)$; the divided-difference limit contributes the positive factor $1/2$. Lemma 60.2 makes this limit strictly nonzero. A singleton at $a$ requires just the ordinary double confluence. These facts prove all required $h$ determinants, also at crossings, rather than merely away from $a$.
+
+There is a strictly one-signed function in the span of the $h_j$. If the compactified system has a nonempty zero-age cosine block, use $f(u)=T_1(1-u/D)$, whose divided difference is $-1/D$. Otherwise use a finite positive Neumann-heat value row. Its mass-plus-paired determinant in Theorem 51.1 gives $f'(u)<0$ at positive interior rates, so its divided difference from $a$ is strictly negative on $[0,L]$. Continuity, including the value at $a$, bounds its negative away from zero. Its fixed moment bounds $\sum_i v_i$ above on every positive solution of (60.2).
+
+The Jacobian of (60.2) in alternating weight/rate coordinates has full rank $2n-1$: deleting any one rate column leaves $n$ value columns and $n-1$ positively weighted derivative columns, whose determinant is strict. The deleted rate columns all have the same parity. Their cofactor tangent coordinates therefore have the same strict sign. Parameterize the analytic fibre by its least free rate $s=u_1$, and decrease $s$. Every other free rate decreases with it. All rates have limits in $[0,u_n^{\rm initial}]$ at a left endpoint, and the positive $v$ weights have bounded total mass.
+
+No collision or lost weight can occur at that endpoint. Indeed such an event leaves a limiting positive measure with $r\le n-1$ distinct support points. If none is zero, use $2r+1\le2n-1$ selector-prefix $h$ tests to form the determinant with double zeros at those $r$ nodes and a variable evaluation column. It has one strict sign at every other point of $[0,L]$, by the strict $h$ determinants. If zero is in the support, use its single evaluation zero and double zeros at the other $r-1$ nodes; this uses $2r\le2n-1$ tests and is strictly one-signed on positive points outside the support. In either case choose the sign positive. The zero-support case uses just a one-signed $h$ test. The limiting measure integrates the selector to zero, whereas the original $n$-node positive auxiliary measure integrates it strictly positively, since at least one of its nodes is outside the smaller support. This contradicts equality of all the fixed moments. The argument applies to every convergent subsequence of weights.
+
+Thus limiting nodes are distinct and all limiting weights are positive. Their weight vector is unique by a strict evaluation minor, so the weights themselves converge. A positive left endpoint extends by the analytic implicit function theorem, using the minor with the $s$ derivative deleted. Crossings of $a$ cause no obstruction, by the strict divided-difference determinants above. Hence continuation reaches $s=0$, with $v_1(0)>0$ and all other nodes distinct and positive. At this endpoint the same implicit minor is strict, since zero is only a value column. It extends the auxiliary solution analytically through $s=0$.
+
+Equation (60.3) now has the simple pole $-v_1(0)/(as)$. If the target were constant on any neighborhood of the original physical fibre, the real analytic identity theorem on this connected continued auxiliary fibre would extend that identity to $s>0$ arbitrarily close to zero, contradicting the pole. The fastest free rate is also a valid local coordinate, because its cofactor is nonzero. This proves the assertion at every original separated positive law. Only the original neighborhood is asserted physical; the auxiliary continuation is solely a proof against a local analytic identity. $\square$
+

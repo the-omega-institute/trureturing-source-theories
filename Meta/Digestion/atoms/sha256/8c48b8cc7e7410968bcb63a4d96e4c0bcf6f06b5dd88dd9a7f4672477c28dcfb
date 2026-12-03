@@ -1,0 +1,102 @@
+**Proposition 60.5 (Uniform local determinant comparison and target oscillation).** Fix a sufficiently small separated physical box $B$, a closed concentric inner box $A$ with positive prior mass, and a slightly enlarged box $B^+$ strictly inside the same positive chart. They can be fixed independently of every design. Use the physical coordinates
+$$
+y=(w_1,\ldots,w_{q-1},\lambda_1,\ldots,\lambda_{q-1}),
+\qquad r=\lambda_q,\qquad w_q=1-\sum_{i<q}w_i.
+$$
+Let $R>0$ be the width of the $r$ interval of $B$. For every list of $m=2q-2$ distinct strictly positive finite ages, let $F$ be its actual scalar observation map and write
+$$
+d_F(\vartheta)=|\det\partial_yF(\vartheta)|.
+$$
+There exist $K<\infty$ and $\omega>0$, independent of the age list and the hit point, such that every point of $A$ has a closed nondegenerate fibre interval $J$ through its $r$ coordinate, whose graph stays in $B$, and on which
+$$
+\frac{d_F(s)}{d_F(s')}\le K\quad(s,s'\in J),\qquad
+\int_J\!\int_J|Q(s)-Q(s')|\,ds\,ds'\ge\omega. \tag{60.11}
+$$
+The interval is allowed to depend on the design and point. Determinants at distant components of the fibre are not compared.
+
+*Proof.* Fix the physical family exactly as in (59.13):
+$$
+F_k=\sum_{i=1}^q w_i\Phi^D_{t_k}(\lambda_i),\qquad
+Q=Q_0+\kappa\sum_{i=1}^q\frac{w_i}{\lambda_i},\quad \kappa>0.
+$$
+Choose finite compatible $D$ and a separated interior chart with $0<\lambda_i<L<D/2$, positive weight margins, and positive network conductances, then choose $B,A,B^+$. The unit-edge and loop construction, fixed total capacity, scalar/full-matrix equivalence and vanishing balanced static correction are already proved in Theorem 50.1 and (59.13). No subsequent choice ties these rates or this chart to a bounded-age cutoff.
+
+At every physical point the pivot $\partial_yF$ is nonsingular by Theorem 51.1: restoring the mass equation gives all $q$ value columns and the $q-1$ derivative columns except that of $r$, each multiplied by a positive weight. At fixed $r$, the map in $y$ is globally injective on $B^+$. Two laws there share their fastest node, so their union has at most $2q-1$ nodes. Mass and the appropriate number of distinct actual heat rows separate that union by Theorem 51.1 and the periodization identity in Theorem 51.2. Their signed difference is zero, and ordered positive atoms identify their physical coordinates. This is the fixed-$r$ argument used in §59, and does not require late ages.
+
+Suppose (60.11) failed uniformly. For each integer $n$ choose a design and a hit point $\vartheta_n\in A$ for which no interval has both comparison constant $n$ and oscillation at least $1/n$. Sort each design only for analysis. Pass to a subsequence along which all ages converge in $[0,\infty]$ and $\vartheta_n\to\vartheta_*\in A$. Let $l$ ages tend to infinity, and $e=m-l$ remain bounded. If $l>0$, let $t_n$ be the least of these late ages, so $t_n\to\infty$; no restriction is put on their relative divergence. The $e$ early ages lie in some finite window along this subsequence, with arbitrary zero limits and finite clusters.
+
+The proof of Theorem 55.1 supplies design-only invertible early row changes, with mass separate, whose tests converge in $C^2$ on a common spectral compact interval to a mixed finite-Neumann-age/cosine system. Its selector prefixes are precisely those described there: initial consecutive positive cosine degrees with mass, then consecutive finite-age prefixes. Constants may depend on this subsequential limit. We have not chosen a common early cutoff in advance.
+
+If $l=0$, the full normalized $y$ pivot converges near $\vartheta_*$ to an invertible pivot. All rate-deleted minors are strict by §55, so the fastest rate is as valid a local fibre coordinate as the least rate used in that section. The implicit graphs through $\vartheta_n$ converge on a fixed small $r$ interval to the graph through $\vartheta_*$. The target on the limiting graph is analytic and locally nonconstant by the pole continuation of §55 and Corollary 51.3. The normalized determinants are bounded above and away from zero there. Their row factors depend only on the design, so the same pairwise comparison holds for the raw determinants. This proves the required subsequential local property in this case.
+
+For $l>0$ put $a_i=\alpha(\lambda_i)$, with the principal exponent $\alpha$ in (59.13). All principal rates are uniformly separated, $\alpha'$ is bounded above and away from zero, and all nonprincipal images lie uniformly above $a_q$. We record the block estimates, including their determinant transfer, to handle both parities.
+
+If $l=2p$, select the first $p$ pairs of late slots $(w_i,a_i)$. Use the interpolating rows of Lemma 59.1 on just these $l$ late ages, scaled by $\sigma_i=1+\mathbb E_bX_i$, and the pointwise differential slots $dw_i,\sigma_i da_i$. The selected principal late block is diagonal, with entries $1$ on weight slots and $w_i$ on derivative slots. Every late column on the remaining atoms, every fast mass compensation, and every image correction is
+$$
+O(\varepsilon_n),\qquad
+\varepsilon_n=C(1+t_n)^N e^{-ct_n}\longrightarrow0. \tag{60.12}
+$$
+Here and below constants are uniform on a fixed neighborhood of $\vartheta_*$ and independent of all late-age spacings. Indeed (59.3) gives the principal spectral gaps; for images the split
+$$
+e^{-t_n(\beta-a_i)}\le e^{-ct_n/2}e^{-(\beta-a_i)/2}
+$$
+and quadratic image growth give a uniformly summable Gaussian tail after every required polynomial chain factor, exactly as in the proof of (59.15). Dividing rate columns by $\sigma_i\ge1$ cannot worsen this estimate.
+
+Freeze those first $p$ physical pairs for the reduced early equations. The remaining $N=q-p$ atoms have fixed positive total mass and $e=2N-2$ early rows. Delete the derivative at $r$ from their mass-augmented Jacobian. The result is a strict square minor of the compactified early system. Let $C_n$ be its mass-eliminated early pivot; on a fixed small neighborhood $C_n\to C_\infty$ uniformly, with $C_\infty$ invertible. All early entries in the selected late slots are bounded, since their differential rate scaling only divides by $\sigma_i$. The coupled normalized matrix consequently has the form
+$$
+\begin{pmatrix}A+O(\varepsilon_n)&O(\varepsilon_n)\\ B_n&C_n\end{pmatrix},
+$$
+with bounded $B_n$ and a uniformly invertible diagonal $A$. Schur complementation proves that residual velocities in the exact fibre with $r$ free are bounded and converge uniformly to those of the reduced early fibre, while
+$$
+|w_i'|+\sigma_i|a_i'|=O(\varepsilon_n),\quad i\le p. \tag{60.13}
+$$
+A prime here and henceforth means differentiation along the fibre in $r$, with every observed age fixed. The limiting target is locally nonconstant by §55 applied to the residual mass-normalized atoms. If $N=1$, it is instead the strictly monotone contribution of its positive mass divided by $r$.
+
+For determinant comparison let $\Delta_L$ be the absolute raw principal selected late determinant in physical coordinates. The same row transforms and differential scalings applied to this principal block and the actual block cancel in their determinant quotient, as in (59.18). Hence
+$$
+d_F=c_n\Delta_L\,|\det(C_n+O(\varepsilon_n))|[1+O(\varepsilon_n)], \tag{60.14}
+$$
+where $c_n>0$ depends only on the early row change and the design. The early determinant is bounded above and away from zero; when $e=0$ it equals one. The HCIZ product for $\Delta_L$ includes its true weight and $\alpha'$ factors. Its orbital logarithmic derivative is $-2\sum_{i\le p}\mathbb E_bX_i\,a_i'$, bounded by (60.13), and its common exponential costs $O(t_n\varepsilon_n)$. Separation and positive weight margins bound all other logarithmic derivatives. Thus the principal late determinant has bounded pairwise ratios on every local segment of bounded $r$ length. No derivative of a pointwise row change or scaling is taken.
+
+If $l=2p+1$, select the first $p$ pairs and the exponent $u=a_{p+1}$, leaving the weight of this anchored atom in the residual early coordinates. There are $N=q-p\ge2$ residual atoms, fixed positive residual mass, and $e=2N-3$ early rows. Freeze the pairs and $u$ in the reduced problem. Its early $r$-deleted pivot $C_n$ is strict: after restoring mass it has all $N$ value columns and derivative columns at all residual nodes except the anchor and $r$. Again $C_n$ converges locally to an invertible pivot. The limiting residual target is locally nonconstant by Lemma 60.3, with residual mass rescaled; the selected first $p$ atoms contribute just a constant.
+
+For the selected late block use $A_1$ of Lemma 60.4, rows scaled by $\sigma_i$ and $\gamma$ on its derivative coefficients, and differential slots $dw_i,\sigma_i da_i,\gamma du$. Its principal block is diagonal with the positive physical weights on derivative slots. Equations (60.4)–(60.5) and the same Gaussian tail estimate give (60.12) for every image and every residual principal node strictly above $u$. The residual anchor weight column is the one exception: its singleton entry is $O(1)$, by (60.10) at $z=u$, while its paired entries are $O(\varepsilon_n)$. Its compensation at $a_q$ is small. This exception must be retained.
+
+The early block sees the singleton differential slot with coefficient $O(1/\gamma)=O(1/t_n)$. In the Schur product the bounded exceptional residual column therefore costs only $O(1/t_n)$; its paired components cost $O(\varepsilon_n)$. The residual Schur complement is
+$$
+C_n+O(1/t_n)+O(\varepsilon_n).
+$$
+Solving the full tangent system gives bounded residual velocities converging uniformly to the reduced anchored early vector field, and
+$$
+|w_i'|+\sigma_i|a_i'|=O(\varepsilon_n)\ (i\le p),
+\qquad \gamma|u'|=O(1). \tag{60.15}
+$$
+In particular all selected physical rates and weights converge to constants along a fixed local interval, whereas the unselected anchor weight may move with bounded speed. These conclusions require early-pivot invertibility, not a nonzero derivative of the static target.
+
+The counterpart of (60.14) is
+$$
+d_F=c_n\Delta_L\,
+ |\det(C_n+O(1/t_n)+O(\varepsilon_n))|[1+O(\varepsilon_n)]. \tag{60.16}
+$$
+Now $\Delta_L$ is the raw principal determinant of the paired slots and the singleton derivative, including $w_{p+1}\alpha'(\lambda_{p+1})$. By Lemma 60.4 it is its positive weight/chain factors times
+$$
+C(\tau)e^{-t_n(2\sum_{i\le p}a_i+u)}
+ \prod_{i<j\le p}(a_j-a_i)^4\prod_{i\le p}(u-a_i)^2
+ Z_\gamma(b)\,(1-h_0/\gamma).
+$$
+Holding ages fixed, $G=t_n+X_L$ is independent of the exponents. Therefore
+$$
+\frac{d}{dr}\log Z_\gamma
+ =-2\sum_{i\le p}\mathbb E_*X_i\,a_i'
+   -\mathbb E_*X_L\,u'. \tag{60.17}
+$$
+Equations (60.6) and (60.15) bound this by $O(1)$. The common exponential contributes $O(t_n\varepsilon_n)+O(t_n/\gamma)=O(1)$, and all separated Vandermonde, positive weight and chain factors have bounded logarithmic drift. The correction $1-h_0/\gamma=1+O(1/t_n)$ is compared at the two endpoints; its derivative need not be bounded. Hence $\Delta_L$, and by (60.16) the full raw determinant, have a common finite pairwise comparison constant on the local segments under consideration. The case $p=0$ is included; then there are no paired drift terms.
+
+Complete the sequential compactness argument as follows. In either late parity, the exact implicit fibre vector fields in physical coordinates converge uniformly on a fixed neighborhood of $\vartheta_*$ to the reduced early vector field with selected late coordinates frozen. They also have a common finite speed bound there. The reduced field is smooth. A sufficiently short fixed $r$ interval about $r_*=\lambda_q(\vartheta_*)$ keeps its limiting graph in the interior of $B$. For all sufficiently large $n$, it contains the $r$ coordinate of $\vartheta_n$, and the exact graphs through those points exist throughout a slightly shortened common closed interval $J$ and remain in $B$. To justify this without differentiating the orbital scalings, solve the smooth raw implicit tangent ODE; compare its integral equation with the limiting smooth field. Uniform convergence of fields, the Lipschitz bound for the limiting field and Gronwall give uniform graph convergence. A premature endpoint in the fixed neighborhood would extend by the nonsingular raw pivot. The same reasoning is ordinary implicit-function convergence when $l=0$.
+
+On $J$ the targets converge uniformly to the target on the limiting analytic fibre. That target is nonconstant in every neighborhood of the starting point, by §55 in the even and no-late cases and Lemma 60.3 in the odd case. Thus
+$$
+\int_J\!\int_J|Q_\infty(s)-Q_\infty(s')|\,ds\,ds'>0.
+$$
+Uniform convergence gives a common positive lower bound $\omega_*$ for these integrals along the subsequence. The local determinant comparisons just proved give a common $K_*<\infty$ on the same interval. For large $n$, $K_*\le n$ and $\omega_*\ge1/n$, contradicting the defining failure of the designs and hit points. This proves universal $K,\omega$ on the original fixed boxes. Different subsequences may have different early cutoffs and neighborhood sizes; only their existence is used in this contradiction. All possible early/late counts and relative rates of divergence have been included. $\square$
+
