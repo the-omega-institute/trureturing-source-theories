@@ -1,0 +1,8 @@
+**Three-to-two environment cut.** Embed the supported example by adjoining a zero third environment level and send the full complement of level zero to one flag. Isometric inclusion preserves both Umegaki entropies and the ordinary return. The compressed reference and source are exactly the preceding kept and flagged blocks. For the faithful version use $S_t+\varepsilon I_6$ before normalization, with $S_t$ extended by zero. The extra environment level adds $\varepsilon^2 I_R$ to the unnormalized flagged reference. Its square root before scalar normalization is
+$$
+\operatorname{diag}\bigl(\sqrt{2}\varepsilon,\sqrt{1+(2+\varepsilon)^2+\varepsilon^2}\bigr).
+$$
+The total reference normalization changes by $O(\varepsilon)$ and the reference on the old three-dimensional active space retains its positive spectral floor. The kept and flag root formulas, the entropy estimates in (185.24), and tensor telescoping thus give the same limits for this three-to-two channel with faithful source and reference. Its discarded masses satisfy $u,a_{\rm out},a_{\rm in}=O(\varepsilon)$, and the Jordan matrix changes by $O(\varepsilon)$ in Hilbert–Schmidt norm.
+
+Both score limits lie below one. General above-six compression and the conjecture $C(2)=6$ remain open. The quadratic coefficients, collective limits and faithful transfer were checked in independent analytic review. Lean formalization remains open.
+

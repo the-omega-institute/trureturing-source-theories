@@ -1,0 +1,142 @@
+**Theorem 185.1 (Zero-weighted-tail vanishing-loss obstruction).** There is a supported physical family with retained reference uniformly bounded below near $t=0$ and a fixed nonreducing environment cut, such that $u=a_{\rm out}=a_{\rm in}=0$ identically, while $\Delta,\Delta_J$ vanish quadratically and are strictly positive for small $t>0$. Define
+$$
+A_* =\frac2{2+\sqrt{10}},\qquad B_* =\frac2{2+\sqrt5},\qquad D_* =\frac12,
+\qquad \alpha=D_*-A_*,\quad \beta=B_*-A_*.
+\tag{185.2}
+$$
+Then $0<\beta<\alpha$, and the family has
+$$
+\Delta=L_0t^2+O(t^4),\quad \Delta_J=L_1t^2+O(t^4),\quad
+e=2\alpha t+O(t^3),\quad e_J=2\beta t+O(t^3),
+\tag{185.3}
+$$
+where the explicit coefficients below satisfy
+$$
+\begin{aligned}
+0.08103&<L_0<0.08104,&0.05603&<L_1<0.05604,\\
+0.6255&<4\alpha^2/L_0<0.6256,&
+0.5122&<4\beta^2/L_1<0.5124.
+\end{aligned}\tag{185.4}
+$$
+Thus the actual squared score strictly decreases under this cut for all sufficiently small $t>0$, although all three weighted tails vanish. Moreover,
+$$
+\frac{(\kappa/2)\sqrt v}{t^2}\longrightarrow\frac{\sqrt5}{32},
+\qquad
+\frac{\|Y-Y_J\|_1^2}{t^2}\longrightarrow4(D_*-B_*)^2>0
+\tag{185.5}
+$$
+in the common kept/flag embedding. In particular the omitted Jordan defect is of the same order as the true loss, not $o(\Delta)$.
+
+*Proof: physical states and actual returns.* On coordinates $(00,01,11)$ take
+$$
+S_t=\begin{pmatrix}2&t&0\\t&2&1\\0&1&2\end{pmatrix},\qquad
+Z_t^2=14+2t^2,\qquad 0<t\le1,
+\tag{185.6}
+$$
+and extend $S_t$ by zero on coordinate $10$. Its leading principal minors on the active subspace are $2$, $4-t^2$, and $6-2t^2$, so it is strictly positive there. Set $\sigma_t=S_t^2/Z_t^2$. Its trace is one. Its kept and discarded block numerators, and its retained reference numerator, are respectively
+$$
+C_t=\begin{pmatrix}4+t^2&4t\\4t&5+t^2\end{pmatrix},\qquad
+T_0=\operatorname{diag}(0,5),\qquad
+Q_{0,t}=C_t+T_0=\begin{pmatrix}4+t^2&4t\\4t&10+t^2\end{pmatrix}.
+\tag{185.7}
+$$
+Thus $Q_t=Q_{0,t}/Z_t^2$ tends to $\operatorname{diag}(4,10)/14>0$. Put $r_t=4+t^2$ and define retained unit vectors
+$$
+p_t=\frac{Q_{0,t}^{1/2}e_0}{\sqrt{r_t}},\quad
+z_t=\frac{C_t^{1/2}e_0}{\sqrt{r_t}},\quad
+y_t=\frac{2e_0+te_1}{\sqrt{r_t}}.
+\tag{185.8}
+$$
+Take $\rho_t=P_{|0\rangle\otimes p_t}$. Its support is in the active subspace, hence in $\operatorname{supp}\sigma_t$. Its retained state is $P_{p_t}$ and direct inversion of the actual $Q_t^{1/2}$ gives
+$$
+A_t=\frac{Z_t^2}{r_t}P_{e_0}.
+\tag{185.9}
+$$
+The two columns of $S_t$ selected by $I_E\otimes P_{e_0}$ are $S_te_{00}=2e_{00}+te_{01}$ and $S_te_{10}=0$. Consequently
+$$
+Y_t=P_{|0\rangle\otimes y_t},\qquad
+\rho_{t,J}=P_{|0\rangle\otimes p_t},\qquad
+Y_{t,J}=P_{|0\rangle\otimes z_t}.
+\tag{185.10}
+$$
+For the last identity the compressed reference is $(C_t\oplus T_0)/Z_t^2$, and $T_0^{1/2}e_0=0$. This verifies recomputation of the return and its unit trace. Both the source and old return are kept, so $u=a_{\rm out}=0$; also $a_{\rm in}=\operatorname{Tr}A_tT_0/Z_t^2=0$. The reference cross block is nonzero (its numerator is $\left(\begin{smallmatrix}0&t\\0&4\end{smallmatrix}\right)$), so the cut does not reduce the reference. At $t=1$, (185.6)–(185.10) are exactly the supported example of Proposition 9.2, with its normalization $Z_1^2=16$.
+
+*Proof: slopes and true-loss coefficients.* For a positive two-by-two matrix $H$,
+$$
+H^{1/2}=\frac{H+\sqrt{\det H}\,I}{\sqrt{\operatorname{Tr}H+2\sqrt{\det H}}}.
+$$
+It follows that the slopes (second coordinate divided by first) of $p_t,z_t,y_t$ are
+$$
+\frac{4t}{r_t+\sqrt{\det Q_{0,t}}}=A_*t+O(t^3),\qquad
+\frac{4t}{r_t+\sqrt{\det C_t}}=B_*t+O(t^3),\qquad D_*t.
+\tag{185.11}
+$$
+The inequalities $0<A_*<B_*<D_*$ follow immediately from $2<\sqrt5<\sqrt{10}$. For positive-first-coordinate real unit vectors with slopes $h,k$, the unhalved projector distance is
+$$
+\frac{2|h-k|}{\sqrt{(1+h^2)(1+k^2)}}.
+\tag{185.12}
+$$
+This proves the residual expansions in (185.3) and the benchmark-distance limit in (185.5).
+
+Both the joint source and retained source are pure, so their entropy terms cancel in the loss. The reference normalization logarithms also cancel. Therefore the exact losses are
+$$
+\Delta_t=\langle p_t,\log Q_{0,t}\,p_t\rangle
+ -\langle \widetilde p_t,2\log S_t\,\widetilde p_t\rangle,
+\qquad
+\Delta_{t,J}=\langle p_t,(\log Q_{0,t}-\log C_t)p_t\rangle,
+\tag{185.13}
+$$
+where $\widetilde p_t=(p_{t,0},p_{t,1},0)$ in the active three coordinates, and the logarithm of $S_t$ is taken on that positive subspace.
+
+For $x\ne v$, define the scalar divided differences
+$$
+L(x,v)=\frac{\log(v/x)}{v-x},\qquad
+U(x,v)=\frac{L(x,v)-1/x}{v-x}.
+$$
+The verifiable coefficient formulas are
+$$
+\begin{aligned}
+F(v)&=\frac14+16U(4,v)+8A_*L(4,v)+A_*^2\log(v/4),\\
+G&=\sum_{v\in\{1,3\}}\big[U(2,v)+2A_*L(2,v)+A_*^2\log(v/2)\big],\\
+L_0&=F(10)-G,\qquad L_1=F(10)-F(5).
+\end{aligned}\tag{185.14}
+$$
+Here is a derivation, including the state normalization contribution. If
+$H(t)=H_0+tV+t^2W$ is positive near zero, the contour-resolvent expansion of $f(H(t))$ gives, in an eigenbasis of $H_0$, first coefficient $f^{[1]}(x_i,x_j)V_{ij}$ and second coefficient
+$$
+f^{[1]}(x_i,x_j)W_{ij}
++\sum_k f^{[2]}(x_i,x_k,x_j)V_{ik}V_{kj}.
+\tag{185.15}
+$$
+Indeed these terms are the contour integrals of $RVR$, $RWR$, and $RVRVR$ with $R=(z-H_0)^{-1}$; their scalar integrals are the indicated divided differences, including repeated nodes. For $f=\log$, $f^{[2]}(x,v,x)=U(x,v)$.
+
+For $H(t)=\left(\begin{smallmatrix}4+t^2&4t\\4t&v+t^2\end{smallmatrix}\right)$ and the normalized vector $p_t=e_0+A_*te_1-\tfrac12A_*^2t^2e_0+O(t^3)$, the $00$ log coefficient is $1/4+16U(4,v)$; the first off-diagonal coefficient contributes $8A_*L(4,v)$ to the expectation; the vector's quadratic contribution is $A_*^2(\log v-\log4)$. Thus the expectation is $\log4+F(v)t^2+O(t^4)$ for $v=10,5$.
+
+For $S_0$, the vector $e_{00}$ has eigenvalue $2$ and the complementary $(01,11)$ block has eigenvalues $1,3$. The vector $e_{01}$ has squared overlap $1/2$ with each complementary eigenspace. The perturbation couples $e_{00}$ to $e_{01}$ with coefficient one, and there is no quadratic matrix term. Applying (185.15) with $f=2\log$ gives the $00$ coefficient $\sum_{v=1,3}U(2,v)$. The state/matrix cross coefficient is $2A_*\sum_{v=1,3}L(2,v)$, and the normalized-state contribution is $A_*^2\sum_{v=1,3}\log(v/2)$. Their sum is $G$. At zero this expectation is $2\log2=\log4$, so the constant terms cancel in (185.13). All these scalar expectations are analytic near zero. Conjugation by reflection of the first active coordinate changes $t$ to $-t$ and sends the source vector to its negative reflected vector; hence the expectations are even. This proves the $O(t^4)$ remainders and (185.3), with the coefficients (185.14).
+
+*Exact interval certification.* Use rational interval arithmetic. For $m=5,10$, integer square root at scale $10^{25}$ brackets $\sqrt m$ with width $10^{-25}$. For positive rational $q$, put $z=(q-1)/(q+1)$; then
+$$
+\log q=2\sum_{j=0}^{89}\frac{z^{2j+1}}{2j+1}+R,
+\qquad |R|\le\frac{2|z|^{181}}{181(1-z^2)}.
+\tag{185.16}
+$$
+This follows by integrating the geometric series for $2/(1-z^2)$ or summing the absolute tail. Every denominator interval is checked not to contain zero. Multiplication encloses all endpoint products (including the use of `square`), so dependence can widen an interval but cannot invalidate it. The strict rational containment assertions prove (185.4), rather than relying on rounded floating-point samples.
+
+Evaluating (185.14) with these intervals gives the four strict enclosures in (185.4).
+In particular $L_0,L_1>0$, and the disjoint score intervals imply $e_J^2/\Delta_J<e^2/\Delta$ for all sufficiently small positive $t$.
+
+*Proof: Jordan scale.* From (185.9), the only nonzero block of $K_t$ is on $(00,01)$ and is
+$$
+\frac{Z_t}{r_t}\begin{pmatrix}4&t\\t&0\end{pmatrix}.
+$$
+Its eigenvalues are $(Z_t/r_t)(2\pm\sqrt{4+t^2})$, so
+$$
+\kappa_t=\frac{Z_t}{r_t}(\sqrt{4+t^2}-2),\quad
+v_t=\frac5{Z_t^2},\quad
+\frac{\kappa_t}{2}\sqrt{v_t}
+=\frac{\sqrt5}{2r_t}(\sqrt{4+t^2}-2)
+=\frac{\sqrt5}{32}t^2+O(t^4).
+\tag{185.17}
+$$
+This proves (185.5). In particular $K_t$ is not positive for $t>0$; positivity cannot be inferred from the zero weighted tails. $\square$
+

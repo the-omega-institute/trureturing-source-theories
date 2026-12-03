@@ -1,0 +1,119 @@
+**Theorem 185.2 (Loss-scale collective decisions and faithful transfer).** Let $N=N(t)$ be positive integers with $N\Delta_t\to\ell\in(0,\infty)$, and put $X=\ell/L_0$. Let
+$$
+O_{N,t}=(\rho_t^{\otimes N},Y_t^{\otimes N}),\qquad
+C_{N,t}=(\rho_{t,J}^{\otimes N},Y_{t,J}^{\otimes N}).
+$$
+For a fixed prior $\pi\in(0,1)$ on the first hypothesis, their optimal collective binary Bayes errors tend respectively to
+$$
+\mathcal B_\alpha(X,\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)e^{-\alpha^2X}}}{2},\qquad
+\mathcal B_\beta(X,\pi)=\frac{1-\sqrt{1-4\pi(1-\pi)e^{-\beta^2X}}}{2}.
+\tag{185.18}
+$$
+The compressed limit is strictly larger. With directed full-trace deficiency defined by
+$$
+\delta(U\to V)=\inf_{\Gamma\ {\rm CPTP}}\max_{i=0,1}\|\Gamma(U_i)-V_i\|_1,
+$$
+where each channel is common to the two hypotheses and may act collectively on all copies, the limits are
+$$
+\delta(O_{N,t}\to C_{N,t})\longrightarrow0,\qquad
+\delta(C_{N,t}\to O_{N,t})\longrightarrow
+\sqrt{1-e^{-\alpha^2X}}-\sqrt{1-e^{-\beta^2X}}>0.
+\tag{185.19}
+$$
+There is also a family with both joint states faithful, the same fixed cut, $u,a_{\rm out},a_{\rm in}=o(\Delta)$, the same two quadratic loss coefficients and score limits, and exactly the limits (185.18)–(185.19) when its own original loss satisfies $N\Delta\to\ell$. Thus smallness of just these three weighted tails relative to the true loss does not suffice for vanishing two-way collective simulation error on bounded positive total-loss windows.
+
+*Proof: pure collective experiments and attainability.* By (185.3), $Nt^2\to X$ and $N\to\infty$. If
+$$
+c_h(t)=|\langle p_t,y_t\rangle|,\qquad c_d(t)=|\langle p_t,z_t\rangle|,
+$$
+then (185.11) gives
+$$
+c_h(t)^2=1-\alpha^2t^2+O(t^4),\qquad
+c_d(t)^2=1-\beta^2t^2+O(t^4).
+$$
+Taking logarithms yields $c_h(t)^{2N}\to e^{-\alpha^2X}$ and $c_d(t)^{2N}\to e^{-\beta^2X}$, since $Nt^4\to0$. The two pure-state Helstrom formula is $(1-\sqrt{1-4\pi(1-\pi)c^{2N}})/2$, proving (185.18) for the actual optimal collective POVMs. Its strict comparison follows from $0<\beta<\alpha$ and $X>0$.
+
+For all sufficiently small $t>0$, $0<c_h(t)<c_d(t)<1$. The pure CPTP attainability theorem in §10.3 of the first volume, applied to overlaps $c_h(t)^N,c_d(t)^N$, gives the exact finite-copy identities
+$$
+\delta(O_{N,t}\to C_{N,t})=0,\qquad
+\delta(C_{N,t}\to O_{N,t})=
+\sqrt{1-c_h(t)^{2N}}-\sqrt{1-c_d(t)^{2N}}.
+\tag{185.20}
+$$
+For clarity, the first equality is realized by mapping the two original pure vectors isometrically to the compressed vectors tensored with two ancilla vectors of overlap $(c_h/c_d)^N$, and tracing out the ancilla; matching Gram matrices proves the isometry. For the reverse optimizer, use the orthonormal sum/difference encodings $U,V$ of the compressed and original pairs. In those coordinates the two states are $(I\pm s_a X+aZ)/2$ on input and $(I\pm s_b X+bZ)/2$ on target, where $a=c_d^N$, $b=c_h^N$, $s_x=\sqrt{1-x^2}$. Apply $W\mapsto qW+(1-q)XWX$ with $q=(1+b/a)/2$. It fixes the $X$ coefficient and changes $aZ$ to $bZ$. Each output error is $s_b-s_a$ in full trace norm. Extend to the full carriers by sending the complement of the pair span to any fixed density, as in §10.3. These are genuine common CPTP maps; their errors attain the lower bound from contraction of the pair contrast and the triangle inequality. Thus (185.19) concerns optimal collective simulators, not just the prescribed environment compressor. Taking limits in (185.20) proves it.
+
+*Proof: an explicit faithful regularization.* Put $\varepsilon=t^4$ and define
+$$
+W_{t,\varepsilon}=\|S_t+\varepsilon I_4\|_2^2
+=14+2t^2+12\varepsilon+4\varepsilon^2,\qquad
+\sigma_{t,\varepsilon}=\frac{(S_t+\varepsilon I_4)^2}{W_{t,\varepsilon}},\quad
+Q_{t,\varepsilon}=T\sigma_{t,\varepsilon}.
+$$
+Let
+$$
+p_{t,\varepsilon}=\frac{Q_{t,\varepsilon}^{1/2}e_0}
+ {\sqrt{(Q_{t,\varepsilon})_{00}}},\qquad
+\rho_{t,\varepsilon}=(1-\varepsilon)P_{|0\rangle\otimes p_{t,\varepsilon}}
+ +\varepsilon\sigma_{t,\varepsilon}.
+\tag{185.21}
+$$
+For small $t>0$, both joint states are strictly positive: the reference root is strictly positive, and the source dominates $\varepsilon\sigma_{t,\varepsilon}$. Their actual likelihood is exactly
+$$
+A_{t,\varepsilon}=
+\frac{1-\varepsilon}{(Q_{t,\varepsilon})_{00}}P_{e_0}+\varepsilon I_R.
+\tag{185.22}
+$$
+The retained reference retains a uniform positive floor.
+
+Here are explicit blocks and tails, avoiding any appeal to a generic square-root continuity bound at a singular matrix. Put
+$$
+H_{t,\varepsilon}=\begin{pmatrix}2+\varepsilon&t\\t&2+\varepsilon\end{pmatrix},\quad
+C_{t,\varepsilon}=H_{t,\varepsilon}^2+\operatorname{diag}(0,1),\quad
+T_\varepsilon=\operatorname{diag}(\varepsilon^2,1+(2+\varepsilon)^2),
+$$
+$$
+r_{t,\varepsilon}=(2+\varepsilon)^2+t^2+\varepsilon^2.
+$$
+The kept and flag blocks of the compressed reference are $C_{t,\varepsilon}/W_{t,\varepsilon}$ and $T_\varepsilon/W_{t,\varepsilon}$, and $(Q_{t,\varepsilon})_{00}=r_{t,\varepsilon}/W_{t,\varepsilon}$. Its exact flag root before scalar normalization is
+$\operatorname{diag}(\varepsilon,\sqrt{1+(2+\varepsilon)^2})$. Substitution into the budget definitions gives
+$$
+\begin{aligned}
+v_{t,\varepsilon}&=\frac{\varepsilon^2+1+(2+\varepsilon)^2}{W_{t,\varepsilon}},\\
+u_{t,\varepsilon}&=\varepsilon v_{t,\varepsilon},\\
+a_{{\rm out},t,\varepsilon}=a_{{\rm in},t,\varepsilon}
+&=\frac{(1-\varepsilon)\varepsilon^2}{r_{t,\varepsilon}}
+ +\varepsilon v_{t,\varepsilon}=O(\varepsilon).
+\end{aligned}\tag{185.23}
+$$
+Indeed the pure-likelihood contribution to the original return is
+$$
+\frac{1-\varepsilon}{r_{t,\varepsilon}}
+\bigl(|(2+\varepsilon)e_{00}+te_{01}\rangle
+\langle(2+\varepsilon)e_{00}+te_{01}|+\varepsilon^2P_{e_{10}}\bigr),
+$$
+and its mixture contribution is $\varepsilon\sigma_{t,\varepsilon}$. For the compressed return replace the kept ket by the embedded $C_{t,\varepsilon}^{1/2}e_0$ and the tail projector by $P_{f0}$; its mixture contribution is $\varepsilon\sigma_{t,\varepsilon,J}$. This proves the tail identities and shows directly that each regularized source and each return differs from its pure predecessor at the same $t$ by $O(\varepsilon)$ in full trace norm. The positive kept square root and retained square root are uniformly smooth here, so their changes are $O(\varepsilon)$; the explicit flag root shows that no $O(\sqrt\varepsilon)$ loss enters these estimates.
+
+For completeness the two true losses obey, uniformly for small $t$,
+$$
+\Delta_{t,\varepsilon}-\Delta_t=O(\varepsilon|\log\varepsilon|),\qquad
+\Delta_{t,\varepsilon,J}-\Delta_{t,J}=O(\varepsilon|\log\varepsilon|).
+\tag{185.24}
+$$
+To verify this at the singular predecessor, expand relative entropy as $-S(\rho)-\operatorname{Tr}\rho\log\sigma$. On the fixed active three-dimensional subspace, $S_t$ has a uniform positive floor near $t=0$, so the regularized reference logarithm there changes by $O(\varepsilon)$. The pure source in (185.21) stays on that subspace and moves by $O(\varepsilon)$. The pure predecessor has no component on the kernel. The mixed-source contribution has weight $\varepsilon$ and logarithm bounded by $O(1+|\log\varepsilon|)$, since the smallest regularized reference eigenvalue is $\varepsilon^2/W_{t,\varepsilon}$. The same argument applies after compression: the kept reference is uniformly positive, the pure source is kept, and the flag eigenvalues have minimum $\varepsilon^2/W_{t,\varepsilon}$. The source entropies change by $O(\varepsilon|\log\varepsilon|)$ by the fixed-dimensional entropy modulus. Finally, both retained states move by $O(\varepsilon)$, the retained reference has a uniform floor, and the retained source entropy has the same entropy modulus. Subtracting the retained relative entropy proves (185.24).
+
+With $\varepsilon=t^4$, (185.24) is $o(t^2)$. Thus both faithful losses have the coefficients $L_0,L_1$ in (185.3), each tail in (185.23) is $o(\Delta_{t,\varepsilon})$, and the $O(\varepsilon)$ residual perturbations preserve the two score limits and their strict ordering. If $N\Delta_{t,\varepsilon}\to\ell$, then $Nt^2\to X$ and $N\varepsilon\to0$. Telescoping tensor products gives, for each of the four source/return states $W$,
+$$
+\|W_{t,\varepsilon}^{\otimes N}-W_t^{\otimes N}\|_1
+\le N\|W_{t,\varepsilon}-W_t\|_1=O(N\varepsilon)=o(1).
+\tag{185.25}
+$$
+Helstrom's formula transfers the optimal Bayes limits. For directed deficiency, if the maximal per-hypothesis changes of two experiments are $d_U,d_V$, contraction and the triangle inequality bound the change in every channel objective by $d_U+d_V$. Taking infima, and interchanging the perturbed and original experiments, proves the same bound for the absolute change in deficiency. Apply this with (185.25) to transfer both limits (185.19). In particular the strictly positive reverse limit survives optimization over every collective CPTP simulator in the faithful model. $\square$
+
+**Three-to-two environment cut.** Embed the supported example by adjoining a zero third environment level and send the full complement of level zero to one flag. Isometric inclusion preserves both Umegaki entropies and the ordinary return. The compressed reference and source are exactly the preceding kept and flagged blocks. For the faithful version use $S_t+\varepsilon I_6$ before normalization, with $S_t$ extended by zero. The extra environment level adds $\varepsilon^2 I_R$ to the unnormalized flagged reference. Its square root before scalar normalization is
+$$
+\operatorname{diag}\bigl(\sqrt{2}\varepsilon,\sqrt{1+(2+\varepsilon)^2+\varepsilon^2}\bigr).
+$$
+The total reference normalization changes by $O(\varepsilon)$ and the reference on the old three-dimensional active space retains its positive spectral floor. The kept and flag root formulas, the entropy estimates in (185.24), and tensor telescoping thus give the same limits for this three-to-two channel with faithful source and reference. Its discarded masses satisfy $u,a_{\rm out},a_{\rm in}=O(\varepsilon)$, and the Jordan matrix changes by $O(\varepsilon)$ in Hilbert–Schmidt norm.
+
+Both score limits lie below one. General above-six compression and the conjecture $C(2)=6$ remain open. The quadratic coefficients, collective limits and faithful transfer were checked in independent analytic review. Lean formalization remains open.
+

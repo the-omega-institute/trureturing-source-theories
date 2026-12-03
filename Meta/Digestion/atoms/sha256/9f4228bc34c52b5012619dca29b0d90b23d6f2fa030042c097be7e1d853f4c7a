@@ -1,0 +1,25 @@
+## 185. Zero weighted tails at vanishing loss and faithful collective decision transfer
+
+This section continues §184 at Theory pin `1139f7cf894f469e63e99bc32198fa7db213643e`. Proposition 9.2 of *Ordinary Petz Marginal Noise and Boundary Testing* is the $t=1$ special case of the supported family. The additional assertions here concern $t\downarrow0$, the true-loss scale, and faithful regularizations on that scale. All logarithms are natural and all trace norms are unhalved.
+
+We use environment-first order $E\otimes R$, with $E=R=\mathbb C^2$; this is just the tensor permutation of §184. Let $T=\operatorname{Tr}_E$, $P=T\rho$, $Q=T\sigma$, $A=Q^{-1/2}PQ^{-1/2}$, $M=I_E\otimes A$, and $Y=\sqrt\sigma M\sqrt\sigma$. Keep environment level zero and send level one to an external flag, using the channel $\Lambda_J$ of §184 with $J=P_{|0\rangle}$. Put $\Pi=J\otimes I_R$ and recompute $Y_J$ from $\sigma_J=\Lambda_J\sigma$ and the actual retained pair, rather than substituting $\Lambda_JY$. Write
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad
+\Delta_J=D(\rho_J\Vert\sigma_J)-D(P\Vert Q),\quad
+e=\|\rho-Y\|_1,\quad e_J=\|\rho_J-Y_J\|_1.
+$$
+The budget definitions throughout are exactly those of §184:
+$$
+u=\operatorname{Tr}\rho\Pi^\perp,\quad
+v=\operatorname{Tr}\sigma\Pi^\perp,\quad
+a_{\rm out}=\operatorname{Tr}Y\Pi^\perp,\quad
+a_{\rm in}=\operatorname{Tr}M\sigma\Pi^\perp,
+$$
+$$
+K=M\sqrt\sigma+\sqrt\sigma M,\quad \kappa=\|K_-\|_2,\quad
+b_J=2a_{\rm out}+a_{\rm in}+\frac\kappa2\sqrt v,\quad
+c_J=\max\{2u,2a_{\rm out}+2a_{\rm in}+\tfrac\kappa2\sqrt v\}.
+\tag{185.1}
+$$
+Here $K_-$ denotes the positive negative part and $\|\cdot\|_2$ is the Hilbert–Schmidt norm.
+
