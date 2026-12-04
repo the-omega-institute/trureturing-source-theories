@@ -1,0 +1,14 @@
+**定理 67.2 (Complete occupation fibers on the wider window).** At cubic root odds $(2,16)$, each complex trace-one PSD physical CAR density with $333/5000\le q\le27/400$ has signed normalized deficit $\Delta>10^{-7}$. This includes every warm energy, arbitrary complex phases and all joint ranks. The homogeneous conclusion in the normalization of Wu (3.54) is $\Delta_{\rm Wu}(X)>T/10^7$ for the observables with the stated powered-density occupation, with $T$ as in Theorem 66.1.
+
+*Proof.* Use the complementary scalar floors of Theorem 66.1. In addition to its two closed cold sectors, the replay verifies the all-energy deficit $>10^{-5}$ on the following three closed boxes. The coordinates are $(s,v,q)$.
+$$
+\begin{aligned}
+&[1/1250,3/2500]\times[23/25,1]\times[33/500,17/250],\\
+&[1/1250,3/2000]\times[47/50,1]\times[8/125,17/250],\\
+&[3/2500,1/625]\times[47/50,1]\times[33/500,17/250].
+\end{aligned}
+$$
+It uses the signed spectral lower bound of Theorem 65.1, the complementary $E\ge4u$ branch of Theorem 65.2, and the exact $E/u$ bins between $2$ and $4$. The respective accepted cold boxes have 56, 392 and 380 cells.
+
+In the full cover, a closed tile entirely inside a certified cold sector uses its all-energy bound. Other tiles use the scalar floor from §62 and a finite warm correction proportional to $\theta s(1-s)v$. Its coefficient is $49/2304$ on the closed region of Theorem 64.1, by its final estimate, and $1/50$ on the additional region of Theorem 67.1. The split endpoints include the boundaries of all four spectrum and coherence conditions. Every tile is checked by exact rational inequalities, including when the gain is zero on complementary tiles. The argument for $s=0$, $s\ge23/1000$ and $E>1/3$ is the one in Theorem 66.1 and has the same margin. The complete calculation covers 1,294 closed spectrum cells and 23,955 coherence tiles.
+

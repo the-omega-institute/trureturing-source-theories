@@ -1,0 +1,8 @@
+**定理 67.1 (Wider region for the finite warm estimate).** The bound $E_2\ge (101/50)u$ holds throughout $0<s\le1/625$ and $17/20\le v\le1$ at warm root odds $2$, for every complex PSD density.
+
+*Proof.* Use the notation and exact matrix identities from Theorem 64.1. If $E_2>(21/10)u$, the conclusion holds. Otherwise $E_2\le21/6250<(29/500)^2$ and $\operatorname{Tr}A^2=s-u\le(1/625)(3/20+1/625)<(39/2500)^2$. In $B=tL+F$, the bounds are $\|F\|_2<29/500$ and $t^2\ge1-2/625-21/6250>(249/250)^2$. Hence $B\succeq (137/500)I$ and $\|A\|_2+\|B-L\|_2<2/25$.
+
+The separated eigenframe yields $\|P-Q\|\le\sqrt u/(137/500-39/2500)<4\sqrt u\le4/25$. The cold trace cancellation then gives $\|\operatorname{Off}_Q(D_1)\|_2^2\ge (9-18(2/25)^2)u>(149/50)^2u$. Using $\|D_1\|_2<(31/10)\sqrt u$ in the difference of the two off-diagonal maps gives $\|\operatorname{Off}_P(D_1)\|_2>(99/50)\sqrt u$.
+
+On a crossing pair, the ratio of low to high eigenvalues of $S$ is below $(39/2500)/(137/500)<57/1000$. In the cubic scalar ratio of Theorem 64.1, $z=\min(\sqrt x,\sqrt y)/\max(\sqrt x,\sqrt y)$ satisfies $z^6<8(57/1000)^2<(11/20)^6$. The polynomial $2-2z-2z^2-z^3$ is decreasing and positive on $[0,11/20]$. The excess ratio over $8/9$ is at least $(1-z)^2/9>9/400$. Summing the crossing gain and the square-root lower bound yields $E_2\ge2u+(1/4)(9/400)(99/50)^2u>(101/50)u$.
+

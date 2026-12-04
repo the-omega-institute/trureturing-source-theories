@@ -1,0 +1,628 @@
+### 67.1. Exact rational replay
+
+The standard-library replay includes both the three additional cold-sector checks and the complete occupation cover.
+
+```python
+"""Exact full-fiber certificate with independently proved wider finite warm gain.
+
+Root odds (2,16), q in [333/5000,27/400], every complex PSD rank/energy.
+Merged section 66 rational primitives are retained verbatim. Three supplied
+extra cold sectors are replayed with the pinned original interval engine;
+the two original cold theorems are consumed. Standard library, one process,
+no network/subprocess/file writes. Read only this file for its digest.
+Run: python3.12 -B replay.py > receipt.json
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+from math import isqrt
+import json
+import sys
+import hashlib
+from pathlib import Path
+import time
+import resource
+
+assert sys.version_info >= (3, 12)
+sys.dont_write_bytecode = True
+Q0, Q1 = Q(333,5000), Q(27,400)
+SC = Q(23,1000)
+S_GAIN, V_GAIN = Q(1,500), Q(19,20)  # Original section 64 rectangle.
+S_WIDE, V_WIDE = Q(1,625), Q(17,20)
+S_WIDTH = SC / 2**14
+S_CUTS = [Q(0), Q(1,1250), Q(3,2500), Q(3,2000), S_WIDE, S_GAIN, SC]
+TARGET, FLOOR = Q(1,10_000_000), Q(11,100_000_000)
+THETA, GAMMA = Q(71,156), Q(9,4*4097)
+WARM_GAIN, WIDE_GAIN = Q(49,2304), Q(1,50)
+EXTRA_GAIN = WARM_GAIN-Q(1,50)
+LAMBDA = Q(1056,273)
+CEXP, TILT = Q(27254048792,10**12), Q(26,25)
+SCALE = 10**12
+V_CUTS = [Q(0), V_WIDE, Q(9,10), Q(23,25), Q(47,50), V_GAIN,
+          Q(97,100), Q(39,40), Q(977,1000), Q(489,500), Q(979,1000),
+          Q(1959,2000), Q(49,50), Q(197,200), Q(99,100), Q(993,1000),
+          Q(199,200), Q(997,1000), Q(1)]
+V_SECTOR_CUTS = [Q(0), V_WIDE, Q(23,25), Q(47,50), V_GAIN, Q(49,50), Q(1)]
+
+def sqrt_up(v):
+    """Least multiple of 10^-12 whose square is >= v."""
+    assert v >= 0
+    n = isqrt(v.numerator*SCALE*SCALE//v.denominator)
+    if n*n*v.denominator < v.numerator*SCALE*SCALE:
+        n += 1
+    ans = Q(n,SCALE)
+    assert ans*ans >= v
+    assert n == 0 or Q(n-1,SCALE)**2 < v
+    return ans
+
+
+def hellinger_tile(a,b,l,r):
+    """Lower bound for weighted measured-recovery Hellinger on a closed tile.
+
+    Uses (p-q)^2/(p+q+2 sqrt(pq)), with factored homogeneous
+    complementary terms. All denominators are bounded ABOVE.
+    """
+    g = min(l*l*(1-l)**2, r*r*(1-r)**2)
+    # Row 0, outcome 0: both probabilities increase in s, decrease in v.
+    p, q = 1-(1-b)*l, 1-(1-b)*l*(2-l)
+    d0 = p+q+2*sqrt_up(p*q)
+    # Row 1, outcome 1: both probabilities decrease in s and v.
+    p, q = 1-a*l, 1-a*l*(2-l)
+    d1 = p+q+2*sqrt_up(p*q)
+    # The two other terms combine exactly as
+    # 2 s(1-s) v(1-v)^2 / (1+sqrt(2-v))^2.
+    h = min(l*(1-l)**2, r*(1-r)**2)
+    d2 = (1+sqrt_up(2-l))**2
+    return (a*(1-a)**2*g/d0 + a*a*(1-a)*g/d1
+            +2*a*(1-a)*h/d2)
+
+
+def log_series(v):
+    assert 1 <= v <= 2
+    z = (v-1)/(v+1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2*power/(2*j+1)
+        power *= z2
+    return lo, lo+2*power/(33*(1-z2))
+
+
+L2, U2 = log_series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = log_series(v)
+    if k >= 0:
+        return lo+k*L2, hi+k*U2
+    return lo+k*U2, hi+k*L2
+
+
+AL, AU = Q(255,1456)/U2, Q(255,1456)/L2
+CL = 1-AU/GAMMA*logs(Q(4097,4096))[1]
+
+
+@lru_cache(maxsize=512)
+def cube_up(v):
+    assert 0 <= v <= 1
+    lo, hi = 0, SCALE
+    while lo < hi:
+        m = (lo+hi)//2
+        if m**3*v.denominator >= v.numerator*SCALE**3:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo,SCALE)
+    assert ans**3 >= v
+    assert lo == 0 or Q(lo-1,SCALE)**3 < v
+    return ans
+
+
+@lru_cache(maxsize=512)
+def entropy_lower(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[1]-(1-s)*logs(1-s)[1]
+
+
+def entropy_upper(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[0]-(1-s)*logs(1-s)[0]
+
+
+def alpha_lower_times(value):
+    return (AL if value >= 0 else AU)*value
+
+
+def alpha_upper_times(value):
+    return (AU if value >= 0 else AL)*value
+
+
+def cold_cell(a,b):
+    """Signed cold nonentropy part, uniformly on [a,b] x [Q0,Q1]."""
+    x,y = cube_up(b),cube_up(1-a)
+    assert 0 <= x < y <= 1
+    A,B = y*y-x*x,y-x
+    def f1(v): return (x*x+A*v)*(y-B*v)
+    def f2(v): return (x+B*v)*(y*y-A*v)
+    def d1(v): return A*y-B*x*x-2*A*B*v
+    def d2(v): return B*y*y-A*x-2*A*B*v
+    v0,v1 = (Q0-a)/(1-2*a),(Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 < 1
+    assert d1(v1)>0 and d2(v1)>0
+    derivative = -LAMBDA+272-(256*d1(v0)+16*d2(v0))/(1-2*a)
+    assert derivative > 0
+    bound = GAMMA*(CL-LAMBDA*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    return bound,derivative
+
+
+def dual_correction_lower(a):
+    """Increasing, analytically cancelled tilted entropy-dual correction."""
+    d = CEXP*TILT+(1-CEXP*TILT)*a
+    e = 1-(1-1/TILT)*a
+    f = -a*logs(d)[1]-(1-a)*logs(e)[1]
+    assert f >= 0
+    return AL*f
+
+
+def kl_tile(a,b,l,r):
+    # Joint monotonicity of d(p||q) along each ordered coordinate.
+    p0, q0 = 1-(1-a)*r, 1-(1-b)*l*(2-l)
+    p1, q1 = b*r, a*l*(2-l)
+    def lower(p,q):
+        return p*logs(p/q)[0]+(1-p)*logs((1-p)/(1-q))[0]
+    row0 = lower(p0,q0) if 0<q0<p0<1 else Q(0)
+    row1 = lower(p1,q1) if 0<p1<q1<1 else Q(0)
+    return a*max(Q(0),row0)+(1-b)*max(Q(0),row1)
+
+
+def recovery_correction_lower(a,b,l,r):
+    """Uniform lower bound for the full entropy/warm cost on a v-cell.
+
+    Two entropy tangents give a function affine in v and concave in s.
+    Its four corners suffice. The extra recovery term is bounded below
+    on the whole cell, not merely evaluated at its corners.
+    """
+    assert 0 < a < b <= SC and 0 <= l < r <= 1
+    m = (a+b)/2
+    anchor = min(r,max(l,Q(994,1000)))
+    assert 0 < anchor < 1
+    p1,p2 = (1-m)*anchor,m*anchor
+    z,w = p1/(1-p1),p2/(1-p2)
+    lz = logs(z*w)[0]
+    L1,L2v = logs(1+z)[1],logs(1+w)[1]
+    # A = 2 theta + alpha log(z*w) >= -4. Then the tangent
+    # function has second s-derivative <= -alpha/[s(1-s)]+8 < 0.
+    assert 2*THETA+alpha_lower_times(lz) >= -4
+    assert AL > Q(1,4) and SC*(1-SC) < Q(1,32)
+    corners=[]
+    for s in (a,b):
+        for v in (l,r):
+            u=s*(1-s)*v
+            expr=entropy_lower(s)-s*L1-(1-s)*L2v+u*lz
+            corners.append(2*THETA*u+alpha_lower_times(expr))
+    g=min(l*l*(1-l)*(1-l),r*r*(1-r)*(1-r))
+    recovery=AL*max(a*(1-a)*g,hellinger_tile(a,b,l,r),kl_tile(a,b,l,r))
+    # Uniform minimum of theta*u/50 on a tile wholly in the gain regime.
+    gain = THETA*a*(1-a)*l/50 if b<=S_GAIN and l>=V_GAIN else Q(0)
+    return min(corners)+recovery+gain,recovery
+
+
+def algebra_audit():
+    """Exact arithmetic for every finite warm-gain constant and physical CAR."""
+    emax=Q(21,10)*S_GAIN
+    assert emax==Q(21,5000) < Q(1,3)
+    assert emax < Q(13,200)**2
+    b2min=1-2*S_GAIN
+    t2min=b2min-emax
+    assert b2min==Q(249,250) and t2min==Q(4959,5000)
+    assert t2min>Q(199,200)**2
+    assert Q(199,200)/3-Q(13,200)==Q(4,15)
+    amin2=S_GAIN*(1-V_GAIN+S_GAIN*V_GAIN)
+    assert amin2==Q(519,5000000) < Q(13,125000) < Q(103,10000)**2
+    assert Q(103,10000)+Q(13,200)+Q(1,200) < Q(81,1000)
+    gap=Q(4,15)-Q(103,10000)
+    assert gap>Q(1,4)
+    assert 16*S_GAIN < Q(9,50)**2
+    assert 9-18*Q(81,1000)**2 > Q(29,10)**2
+    assert Q(189,20)<Q(31,10)**2
+    off_floor=Q(29,10)-2*Q(9,50)*Q(31,10)
+    assert off_floor==Q(223,125)>Q(7,4)
+    assert Q(103,10000)/Q(4,15)<Q(1,25)
+    # Cubing 2*(1/25)^(2/3)<1/4 eliminates every irrational.
+    assert Q(8,625)<Q(1,64)
+    # For 0<=z<=1/2, 2-2z-2z^2-z^3 >=3/8.
+    assert 2-2*Q(1,2)-2*Q(1,2)**2-Q(1,2)**3==Q(3,8)>0
+    assert Q(1,4)/9==Q(1,36)
+    assert Q(1,4)*Q(1,36)==Q(1,144)
+    assert Q(1,144)*Q(7,4)**2==Q(49,2304)>Q(1,50)
+    assert Q(2)+Q(49,2304)>Q(101,50)
+
+    def poly_mul(a,b):
+        out=[Q(0)]*(len(a)+len(b)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                out[i+j]+=x*y
+        return out
+    # 9(1+z)^2(1+z^2)-8(1+z+z^2)^2
+    #       = (1-z)^2(1+4z+z^2).
+    lhs=[9*x-8*y for x,y in zip(poly_mul([1,2,1],[1,0,1]),
+                                       poly_mul([1,1,1],[1,1,1]))]
+    assert lhs==poly_mul([1,-2,1],[1,4,1])
+    # Difference of numerator and denominator in the second ratio.
+    assert [x-y for x,y in zip([1,4,1,0,0],
+                               poly_mul([1,1,1],[1,1,1]))]==[0,2,-2,-2,-1]
+    # ||Off_Q D||^2 identity: diag coefficients and Re(c00 conj(c11)).
+    # m=(c00+sqrt(8)c11)/3; cross coefficients here divide out sqrt(8).
+    assert [18-2,18-16,-4]==[16,2,-4]
+
+    jw=[[0,0,1,0],[0,0,0,1],[0,0,0,0],[0,0,0,0]]
+    jc=[[0,1,0,0],[0,0,0,0],[0,0,0,-1],[0,0,0,0]]
+    ident=[[int(i==j) for j in range(4)] for i in range(4)]
+    zero=[[0]*4 for _ in range(4)]
+    def mm(a,b):
+        return [[sum(a[i][k]*b[k][j] for k in range(4))
+                 for j in range(4)] for i in range(4)]
+    def adj(a): return [list(row) for row in zip(*a)]
+    def add(a,b): return [[a[i][j]+b[i][j] for j in range(4)]
+                          for i in range(4)]
+    for j in (jw,jc):
+        assert mm(j,j)==zero
+        assert add(mm(j,adj(j)),mm(adj(j),j))==ident
+    assert add(mm(jw,jc),mm(jc,jw))==zero
+    assert add(mm(jw,adj(jc)),mm(adj(jc),jw))==zero
+    d=[Q(1,9*4097),Q(4096,9*4097),Q(8,9*4097),Q(8*4096,9*4097)]
+    for jump,t in ((jw,2),(jc,16)):
+        for i in range(4):
+            for j in range(4):
+                if jump[i][j]:
+                    assert d[j]==t**3*d[i]
+    assert 1-Q(255,1456)/Q(9,28)==THETA
+    assert GAMMA==Q(9,4*(1+16**3))
+    assert Q(9,4*(1+2**3))==Q(1,4)
+    assert Q(8,9)*Q(1,4)==Q(2,9)
+    return {'warm_small_energy_cap':str(emax),
+            'rare_block_norm_square_upper':str(amin2),
+            'spectral_gap_lower':str(gap),
+            'crossing_off_norm_coefficient_lower':str(off_floor),
+            'proved_energy_gain_coefficient':str(Q(49,2304)),
+            'used_energy_gain_coefficient':'1/50',
+            'signed_CAR_and_Gibbs_ratios':'PASS',
+            'directed_scalar_ratio_identity':'PASS'}
+
+
+
+def wider_warm_audit():
+    """Every rational step of the independent complex-matrix proof."""
+    emax=Q(21,10)*S_WIDE
+    assert emax==Q(21,6250)<Q(29,500)**2 and emax<Q(1,3)
+    rare2=S_WIDE*(1-V_WIDE+S_WIDE)
+    assert rare2<Q(39,2500)**2
+    t2=1-2*S_WIDE-emax
+    assert t2>Q(249,250)**2
+    assert Q(249,250)/3-Q(29,500)==Q(137,500)
+    thermal_error=Q(39,2500)+Q(29,500)+Q(1,250)
+    assert thermal_error<Q(2,25)
+    gap=Q(137,500)-Q(39,2500)
+    assert gap>Q(1,4)
+    assert 16*S_WIDE==Q(4,25)**2
+    assert 9-18*Q(2,25)**2>Q(149,50)**2
+    assert Q(189,20)<Q(31,10)**2
+    off=Q(149,50)-2*Q(4,25)*Q(31,10)
+    assert off==Q(497,250)>Q(99,50)
+    ratio=Q(39,2500)/Q(137,500)
+    assert ratio<Q(57,1000)
+    assert 8*Q(57,1000)**2<Q(11,20)**6
+    z=Q(11,20)
+    assert 2-2*z-2*z*z-z**3==Q(1029,8000)>0
+    crossing_gap=(1-z)**2/9
+    assert crossing_gap==Q(9,400)
+    proved=Q(1,4)*crossing_gap*Q(99,50)**2
+    assert proved==Q(88209,4000000)>WIDE_GAIN
+    assert WIDE_GAIN<WARM_GAIN<Q(1,10)
+    return {'small_energy_cap':str(emax),
+            'rare_block_norm_square_upper':str(rare2),
+            'thermal_t_square_lower':str(t2),
+            'high_eigenvalue_lower':'137/500',
+            'low_eigenvalue_upper':'39/2500',
+            'spectral_gap_lower':str(gap),
+            'thermal_error_upper':str(thermal_error),
+            'crossing_off_norm_coefficient_lower':str(off),
+            'crossing_S_eigenvalue_ratio_upper':str(ratio),
+            'directed_scalar_ratio_gap_lower':str(crossing_gap),
+            'proved_extra_coefficient':str(proved),
+            'used_extra_coefficient':str(WIDE_GAIN),
+            'large_energy_branch':'2+1/50 < 21/10',
+            'complex_phases':'trace/modulus identity, complex Sylvester equation and unitarily invariant norms',
+            'ranks':'zero low eigenvalues admitted; high projection rank two'}
+
+
+# Priority preserves both original cold sectors; all extra boxes are admitted
+# only after the actual exact cold replay below has succeeded.
+COLD_SECTORS = [
+    ('cold_original_1', Q(1,1250), Q(3,2500), Q(19,20), Q(1),
+     Q(1,25), Q(17,250), Q(1,50000)),
+    ('cold_original_2', Q(3,2500), Q(1,500), Q(49,50), Q(1),
+     Q(1,25), Q(17,250), Q(1,100000)),
+    ('cold_extra_56', Q(1,1250), Q(3,2500), Q(23,25), Q(1),
+     Q(33,500), Q(17,250), Q(1,100000)),
+    ('cold_extra_392', Q(1,1250), Q(3,2000), Q(47,50), Q(1),
+     Q(8,125), Q(17,250), Q(1,100000)),
+    ('cold_extra_380', Q(3,2500), Q(1,625), Q(47,50), Q(1),
+     Q(33,500), Q(17,250), Q(1,100000)),
+]
+
+
+def cold_sector(a,b,l,r):
+    for name,sa,sb,va,vb,qa,qb,margin in COLD_SECTORS:
+        if sa<=a<b<=sb and va<=l<r<=vb and qa<=Q0<=Q1<=qb:
+            return name,margin
+    return None
+
+
+def gain_on_tile(a,b,l,r):
+    # Both conclusions hold in the overlap; retain the larger OLD gain there.
+    if b<=S_GAIN and l>=V_GAIN:
+        return WARM_GAIN,'original_warm_gain_recovery'
+    if b<=S_WIDE and l>=V_WIDE:
+        return WIDE_GAIN,'wider_warm_gain_recovery'
+    return Q(0),'baseline_recovery'
+
+
+def tile_cover(a,b,cold,raw):
+    cuts=V_SECTOR_CUTS if raw>FLOOR else V_CUTS
+    todo=[(l,r,0) for l,r in zip(cuts,cuts[1:])]
+    todo.sort(key=lambda t:-abs((t[0]+t[1])/2-Q(939,1000)))
+    accepted=[]
+    tested=0
+    while todo:
+        l,r,depth=todo.pop()
+        assert all(not l<c<r for c in V_SECTOR_CUTS)
+        tested+=1
+        sector=cold_sector(a,b,l,r)
+        if sector is not None:
+            mode,value=sector
+        elif raw>FLOOR:
+            mode,value='tilted_dual',raw
+        else:
+            correction,_=recovery_correction_lower(a,b,l,r)
+            gain,mode=gain_on_tile(a,b,l,r)
+            # The inherited primitive ALREADY includes theta*u/50 on the old
+            # rectangle. Add only the difference to the selected union gain.
+            inherited=Q(1,50) if b<=S_GAIN and l>=V_GAIN else Q(0)
+            assert gain>=inherited
+            correction+=THETA*a*(1-a)*l*(gain-inherited)
+            value=cold+correction
+        if value>FLOOR:
+            accepted.append((l,r,value,depth,mode))
+        elif depth<10:
+            m=(l+r)/2
+            todo.extend([(m,r,depth+1),(l,m,depth+1)])
+        else:
+            return None,tested
+    accepted.sort()
+    end=Q(0)
+    for l,r,_,_,_ in accepted:
+        assert l==end
+        end=r
+    assert end==1 and sum((r-l for l,r,_,_,_ in accepted),Q(0))==1
+    return accepted,tested
+
+
+
+COLD_SOURCE = '"""Outward fixed-rational continuum certificate for cold_bound.py.\n\nOnly Python\'s integer arithmetic is used for certificate inequalities.\nRun: python3 exact_replay.py\n"""\nfrom fractions import Fraction as Q\nfrom math import isqrt\nimport hashlib\nimport json\nimport sys\nfrom pathlib import Path\nfrom functools import lru_cache\n\nsys.dont_write_bytecode=True\n\nSCALE=10**24\n\n\ndef floor_ratio(n,d):\n    return n//d\n\n\ndef ceil_ratio(n,d):\n    return -((-n)//d)\n\n\ndef icbrt(n):\n    assert n>=0\n    a,b=0,1 << ((n.bit_length()+2)//3)\n    while a+1<b:\n        m=(a+b)//2\n        if m**3<=n:\n            a=m\n        else:\n            b=m\n    return b if b**3<=n else a\n\n\nclass I:\n    __slots__=(\'lo\',\'hi\')\n    def __init__(self,a,b=None,raw=False):\n        if raw:\n            self.lo,self.hi=a,b\n        else:\n            a=Q(a)\n            b=a if b is None else Q(b)\n            self.lo=floor_ratio(a.numerator*SCALE,a.denominator)\n            self.hi=ceil_ratio(b.numerator*SCALE,b.denominator)\n        assert self.lo<=self.hi\n    @staticmethod\n    def lift(x):\n        return x if isinstance(x,I) else I(x)\n    def __add__(self,y):\n        y=I.lift(y)\n        return I(self.lo+y.lo,self.hi+y.hi,raw=True)\n    __radd__=__add__\n    def __neg__(self):\n        return I(-self.hi,-self.lo,raw=True)\n    def __sub__(self,y):\n        return self+-I.lift(y)\n    def __rsub__(self,y):\n        return I.lift(y)+-self\n    def __mul__(self,y):\n        y=I.lift(y)\n        z=[self.lo*y.lo,self.lo*y.hi,self.hi*y.lo,self.hi*y.hi]\n        return I(floor_ratio(min(z),SCALE),ceil_ratio(max(z),SCALE),raw=True)\n    __rmul__=__mul__\n    def inv(self):\n        assert self.lo>0 or self.hi<0\n        return I(floor_ratio(SCALE*SCALE,self.hi),ceil_ratio(SCALE*SCALE,self.lo),raw=True)\n    def __truediv__(self,y):\n        return self*I.lift(y).inv()\n    def __rtruediv__(self,y):\n        return I.lift(y)*self.inv()\n    def __pow__(self,n):\n        assert isinstance(n,int) and n>=0\n        if n==0:\n            return I(1)\n        if n==2:\n            a,b=self.lo,self.hi\n            low=0 if a<=0<=b else min(a*a,b*b)\n            return I(floor_ratio(low,SCALE),ceil_ratio(max(a*a,b*b),SCALE),raw=True)\n        z=I(1)\n        for _ in range(n):\n            z=z*self\n        return z\n    def sqrt(self):\n        assert self.lo>=0\n        a=isqrt(self.lo*SCALE)\n        b=isqrt(self.hi*SCALE)\n        return I(a,b+(b*b<self.hi*SCALE),raw=True)\n    def cbrt(self):\n        assert self.lo>=0\n        a=icbrt(self.lo*SCALE*SCALE)\n        b=icbrt(self.hi*SCALE*SCALE)\n        return I(a,b+(b**3<self.hi*SCALE*SCALE),raw=True)\n    def log(self):\n        assert self.lo>0\n        a=log_point(Q(self.lo,SCALE))\n        b=log_point(Q(self.hi,SCALE))\n        return I(a[0],b[1])\n    def cap(self,upper):\n        upper=I.lift(upper)\n        return I(min(self.lo,upper.lo),min(self.hi,upper.hi),raw=True)\n    def show(self):\n        return [str(Q(self.lo,SCALE)),str(Q(self.hi,SCALE))]\n\n\ndef log_series(x):\n    z=(x-1)/(x+1)\n    z2=z*z\n    p=z\n    sm=Q(0)\n    for j in range(24):\n        sm+=2*p/(2*j+1)\n        p*=z2\n    return sm,sm+2*p/(49*(1-z2))\n\n\nLOG2=log_series(Q(2))\n\n\n@lru_cache(maxsize=2048)\ndef log_point(x):\n    j=0\n    while x>=2:\n        x/=2\n        j+=1\n    while x<1:\n        x*=2\n        j-=1\n    a,b=log_series(x)\n    c,d=LOG2 if j>=0 else LOG2[::-1]\n    return a+j*c,b+j*d\n\n\nLN2=I(*LOG2)\nALPHA=I(Q(255,1456))/LN2\nGAMMA=I(Q(9,4*4097))\nTHETA=I(Q(71,156))\nLAM=I(Q(1056,273))\nCC=1-ALPHA/GAMMA*I(Q(4097,4096)).log()\n\n\n@lru_cache(maxsize=2048)\ndef hpoint(x):\n    if x==0 or x==1:\n        return I(0)\n    x=I(x)\n    return -x*x.log()-(1-x)*(1-x).log()\n\n\ndef entropy(x):\n    """Range from endpoint concavity/monotonicity, including zero."""\n    assert 0<=x.lo<=x.hi<=SCALE\n    a,b=Q(x.lo,SCALE),Q(x.hi,SCALE)\n    ha,hb=hpoint(a),hpoint(b)\n    low=min(ha.lo,hb.lo)\n    high=LN2.hi if 2*x.lo<=SCALE<=2*x.hi else max(ha.hi,hb.hi)\n    return I(low,high,raw=True)\n\n\ndef cell_bounds(sa,sb,va,vb,qa,qb,ka,kb):\n    s,v,q=I(sa,sb),I(va,vb),I(qa,qb)\n    u=s*(1-s)*v\n    Ehi=I(kb)*u\n    # Lower and upper energy ratios are independent of the physical variables.\n    Elo=I(ka)*u\n    ell=s-u\n    # s-u = s[1-(1-s)v] has dependency; this form keeps ell nonnegative.\n    ell=s*(1-(1-s)*v)\n    assert ell.lo>=0\n    beta=(1-s-u-Ehi).sqrt()/3-Ehi.sqrt()\n    rare=ell.sqrt()\n    assert beta.lo>rare.hi\n    angle=(u.sqrt()/(beta-rare)).cap(s.sqrt()/beta)\n    assert angle.hi<SCALE\n    graph=angle/(1-angle**2).sqrt()\n    m=beta**2-ell\n    assert m.lo>0\n    kappa=(1-s-m)/m\n    assert kappa.lo>=SCALE\n    rootk=kappa.sqrt()\n    traceL=(1+I(8).sqrt())/3\n    tau=traceL+(2-traceL**2).sqrt()*Ehi.sqrt()\n    z=tau*(Ehi/2).sqrt()+s/2\n    d=2*z*(1/m+1/(1-s-ell-m)).sqrt()\n    xi=(q-s)/(1-2*s)\n    assert 0<xi.lo<xi.hi<SCALE//2\n    a=(xi*(1-xi)).sqrt()\n    b,c=1-xi,xi\n    coef=(176*(b+c*rootk+a*graph)**2\n          +96*(b*rootk+c+a*graph)**2\n          +544*a*a*rootk-272*a*a)\n    assert coef.lo>0\n    over=(272*a*ell+2*a*(176*c+96*b)*d*s.sqrt()+s*coef)\n    lhigh=(b+2*a*angle+c*angle**2).cap(1)\n    hlow=(c+2*a*angle+b*angle**2).cap(1)\n    ll=(a*(1+angle**2)+angle).cap(1)\n    eroot=ell.cbrt()\n    cross=((256*eroot**2+16*eroot)*lhigh**2\n           +(256*eroot+16*eroot**2)*hlow**2+272*ell*ll**2)\n    x,y=s.cbrt(),(1-s).cbrt()\n    surplus=((256*x*x*y+16*x*y*y)*(1-xi)**2\n             +(256*x*y*y+16*x*x*y)*xi**2)\n    cold=GAMMA*(surplus-over-cross)\n    base=CC-LAM*q+272*(s*(1-2*q)/(1-2*s)+xi**2)\n    H=s*entropy((1-s)*v)+(1-s)*entropy(s*v)\n    deficit=GAMMA*(base-over-cross)+THETA*Elo+ALPHA*(entropy(s)-H)\n    return cold,deficit\n\n\ndef warm_only(sa,sb,va,vb,qa,qb,k):\n    s,v,q=I(sa,sb),I(va,vb),I(qa,qb)\n    xi=(q-s)/(1-2*s)\n    x,y=s.cbrt(),(1-s).cbrt()\n    surplus=((256*x*x*y+16*x*y*y)*(1-xi)**2\n             +(256*x*y*y+16*x*x*y)*xi**2)\n    base=CC-LAM*q+272*(s*(1-2*q)/(1-2*s)+xi**2)\n    H=s*entropy((1-s)*v)+(1-s)*entropy(s*v)\n    return GAMMA*(base-surplus)+THETA*k*s*(1-s)*v+ALPHA*(entropy(s)-H)\n\n\ndef uniform_grid(a,b,n):\n    return [a+(b-a)*i/n for i in range(n+1)]\n\n\ndef certify(domain,energy_intervals,cold_target=None,delta_target=None):\n    """A partition proves entire closed cells; unsuccessful cells bisect."""\n    # The widths normalize bisection, not any analytic estimate.\n    widths=[b-a for a,b in domain]\n    stack=[tuple(domain)]\n    count=0\n    mincold=None\n    mindelta=None\n    mincoldcell=None\n    mindeltacell=None\n    maxdepth=0\n    total_volume=Q(0)\n    depths=[0]\n    while stack:\n        box=stack.pop()\n        depth=depths.pop()\n        (sa,sb),(va,vb),(qa,qb)=box\n        cs=[]\n        ds=[]\n        for ka,kb in energy_intervals:\n            c,d=cell_bounds(sa,sb,va,vb,qa,qb,ka,kb)\n            cs.append(c.lo)\n            ds.append(d.lo)\n        if delta_target is not None:\n            ds.append(warm_only(sa,sb,va,vb,qa,qb,energy_intervals[-1][1]).lo)\n        cmin,dmin=min(cs),min(ds)\n        ok=(cold_target is None or Q(cmin,SCALE)>cold_target)\n        ok=ok and (delta_target is None or Q(dmin,SCALE)>delta_target)\n        if ok:\n            count+=1\n            volume=Q(1)\n            for aa,bb in box:\n                volume*=bb-aa\n            total_volume+=volume\n            if mincold is None or cmin<mincold:\n                mincold,mincoldcell=cmin,box\n            if mindelta is None or dmin<mindelta:\n                mindelta,mindeltacell=dmin,box\n            maxdepth=max(maxdepth,depth)\n            continue\n        if depth>=24:\n            raise AssertionError((\'uncertified\',box,Q(cmin,SCALE),Q(dmin,SCALE)))\n        dim=max(range(3),key=lambda i:(box[i][1]-box[i][0])/widths[i])\n        left,right=list(box),list(box)\n        a,b=box[dim]\n        m=(a+b)/2\n        left[dim]=(a,m)\n        right[dim]=(m,b)\n        stack.extend([tuple(left),tuple(right)])\n        depths.extend([depth+1,depth+1])\n    domain_volume=Q(1)\n    for aa,bb in domain:\n        domain_volume*=bb-aa\n    assert total_volume==domain_volume\n    result=dict(accepted_closed_cells=count,max_bisection_depth=maxdepth,\n                exact_partition_volume=str(total_volume))\n    if cold_target is not None:\n        result.update(min_cold_lower_exact=str(Q(mincold,SCALE)),\n                      cold_minimum_cell=[[str(a),str(b)] for a,b in mincoldcell])\n    if delta_target is not None:\n        result.update(min_deficit_lower_exact=str(Q(mindelta,SCALE)),\n                      deficit_minimum_cell=[[str(a),str(b)] for a,b in mindeltacell])\n    return result\n\n'
+
+SOURCE_SHA256 = {'../next-wu-cold-warm-combined-fibers-20261204/proof.txt': '6ae7d67f2dbf4526df6824e8683c5bd467af4f82dc01a0ba9cbfa9c42f5ce9d8', '../next-wu-cold-warm-combined-fibers-20261204/replay.py': '36acc97ce4b86c97627f23894b96411e5ff7720d8f87da5c8c8c72a57bf44356', '../next-wu-cold-warm-combined-fibers-20261204/receipt.json': '2c685c19c6823771d91375069711b923d9bddeb44e1f917267802d5156aade93', '../next-wu-finite-warm-coherence-20261204/proof.txt': '0ab1f517044642af35d9c00b161eacc38100775046d39ad8e08d7f53ffc3baae', '../next-wu-finite-warm-coherence-20261204/replay.py': '3dd688fedcd10f9c56ea1720e653ed02701b7d7ad0727fc89d4a17c9a0eca121', '../next-wu-cold-cross-spectral-gap-20261204/proof.txt': '2e423a2058160d28a804e912c858c75c585554e8ca085de06b73edae6e46426b', '../next-wu-cold-cross-spectral-gap-20261204/exact_replay.py': '7da821343a044ff013f9580b31e6ad8d9ea79fe7c59ddc4c68cac82329d9a428', '../next-wu-cold-cross-spectral-gap-20261204/exact-test.json': 'f121afa6e2b907f5ee49526f90b6d030461e3a8c86db0e96e1bff6f60e67e197', '../next-wu-cold-warm-lower-fibers-20261204/brief.txt': '4f0c36c67cdd357b53ee101b83f5c32a13b6d22d60333db080ee1c9e6e876e4a', '../next-wu-cold-warm-lower-fibers-20261204/wider-warm-bound.txt': '40d57efedcc1437905120eed4ff384d83b31a6a6d9a5530c38bb53832cf3c33e'}
+
+INHERITED_PRIMITIVE_AST_SHA256 = {'sqrt_up': 'ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d', 'hellinger_tile': '211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313', 'log_series': '4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959', 'logs': '4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96', 'cube_up': '9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682', 'entropy_lower': 'aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2', 'entropy_upper': 'ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04', 'alpha_lower_times': '3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4', 'alpha_upper_times': 'e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab', 'cold_cell': '94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148', 'dual_correction_lower': '69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec', 'kl_tile': 'f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996', 'recovery_correction_lower': '634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4', 'algebra_audit': '9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52'}
+
+def replay_extra_cold_sectors():
+    ns={'__name__':'pinned_cold_interval_engine'}
+    exec(compile(COLD_SOURCE,'<embedded pinned cold interval engine>','exec'),ns)
+    energies=[(Q(2)+Q(i,8),Q(2)+Q(i+1,8)) for i in range(16)]
+    result=[]
+    for sector,expected in zip(COLD_SECTORS[2:],(56,392,380)):
+        name,sa,sb,va,vb,qa,qb,margin=sector
+        started=time.monotonic()
+        cert=ns['certify']([(sa,sb),(va,vb),(qa,qb)],energies,delta_target=margin)
+        assert cert['accepted_closed_cells']==expected
+        assert Q(cert['min_deficit_lower_exact'])>margin>FLOOR
+        result.append({'sector':name,'closed_domain_s_v_q':[
+            [str(sa),str(sb)],[str(va),str(vb)],[str(qa),str(qb)]],
+            'all_energy_strict_margin':str(margin),
+            'energy_ratio_bin_endpoints':[str(energies[0][0])]+[str(b) for _,b in energies],
+            'energy_above_4u':'included by unconditional cold nonnegativity and warm_only floor',
+            'certificate':cert,
+            'elapsed_seconds_display_only':time.monotonic()-started})
+        print(name+': exact all-energy PASS ('+str(expected)+' cells)',file=sys.stderr,flush=True)
+    return result
+
+
+def main():
+    started=time.monotonic()
+    old_audit=algebra_audit()
+    wide_audit=wider_warm_audit()
+    old_audit['inherited_primitive_gain_coefficient']=old_audit['used_energy_gain_coefficient']
+    old_audit['used_energy_gain_coefficient']=str(WARM_GAIN)
+    old_audit['additional_gain_over_inherited_primitive']=str(EXTRA_GAIN)
+    assert Q(0)<EXTRA_GAIN and Q(1,50)+EXTRA_GAIN==WARM_GAIN
+    assert CEXP.numerator**765*2**3976>CEXP.denominator**765
+    assert 2*THETA/Q(255,1456)==Q(3976,765)
+    assert 4095-12*Q(255,1456)/GAMMA==272-LAMBDA
+    assert 0<CEXP*TILT<1 and TILT>1
+    assert CEXP*TILT+(1-CEXP*TILT)*SC<Q(1,16)
+    assert L2>Q(1,2) and FLOOR>TARGET
+    assert S_WIDE<S_GAIN<SC<Q0<Q1<Q(1,5)
+    assert Q0==Q(333,5000) and Q1==Q(27,400)
+    assert all(a<b for a,b in zip(S_CUTS,S_CUTS[1:]))
+    assert all(a<b for a,b in zip(V_CUTS,V_CUTS[1:]))
+    assert all(a<b for a,b in zip(V_SECTOR_CUTS,V_SECTOR_CUTS[1:]))
+    assert S_CUTS[0]==0 and S_CUTS[-1]==SC
+    assert V_CUTS[0]==0 and V_CUTS[-1]==1
+    assert set(V_SECTOR_CUTS)<=set(V_CUTS)
+    assert {Q(1,1250),Q(3,2500),Q(3,2000),S_WIDE,S_GAIN}<=set(S_CUTS)
+    assert {V_WIDE,Q(23,25),Q(47,50),V_GAIN,Q(49,50)}<=set(V_SECTOR_CUTS)
+    extra_cold_certificates=replay_extra_cold_sectors()
+    scalar_started=time.monotonic()
+    roots=list(zip(S_CUTS,S_CUTS[1:]))
+    stack=[(a,b,0) for a,b in reversed(roots)]
+    methods=[s[0] for s in COLD_SECTORS]+[
+        'tilted_dual','original_warm_gain_recovery','wider_warm_gain_recovery','baseline_recovery']
+    counts={k:0 for k in methods}
+    areas={k:Q(0) for k in methods}
+    minima={k:None for k in methods}
+    partition=hashlib.sha256()
+    endpoint,total=Q(0),Q(0)
+    tested=leaves=v_tested=max_s_depth=max_v_depth=0
+    failed_covers=recovery_strips=0
+    minimum=min_derivative=min_raw=None
+    for_s_cuts=set()
+    recovery_hull=None
+    while stack:
+        a,b,depth=stack.pop()
+        tested+=1
+        assert all(not a<c<b for c in S_CUTS)
+        cold,derivative=cold_cell(a,b)
+        raw=cold+dual_correction_lower(a)
+        cover=None
+        if raw>FLOOR or (a>0 and b-a<=S_WIDTH):
+            cover,nt=tile_cover(a,b,cold,raw)
+            v_tested+=nt
+            if cover is None:
+                failed_covers+=1
+        if cover is None:
+            assert depth<32,(str(a),str(b),str(raw))
+            m=(a+b)/2
+            stack.extend([(m,b,depth+1),(a,m,depth+1)])
+            continue
+        assert a==endpoint
+        endpoint=b
+        total+=b-a
+        for_s_cuts.update((a,b))
+        leaves+=1
+        max_s_depth=max(max_s_depth,depth)
+        min_derivative=derivative if min_derivative is None else min(min_derivative,derivative)
+        min_raw=raw if min_raw is None else min(min_raw,raw)
+        if any('recovery' in t[4] for t in cover):
+            recovery_strips+=1
+            recovery_hull=([a,b] if recovery_hull is None
+                           else [min(a,recovery_hull[0]),max(b,recovery_hull[1])])
+        for l,r,value,vd,mode in cover:
+            sector=cold_sector(a,b,l,r)
+            assert (sector is None)==(not mode.startswith('cold_'))
+            if sector is not None:
+                assert (mode,value)==sector
+            assert value>FLOOR>TARGET
+            counts[mode]+=1
+            areas[mode]+=(b-a)*(r-l)
+            max_v_depth=max(max_v_depth,vd)
+            cell=[str(a),str(b),str(l),str(r)]
+            partition.update(('|'.join(cell+[mode])+'\n').encode('ascii'))
+            item=(value,cell,mode)
+            if minima[mode] is None or value<minima[mode][0]:
+                minima[mode]=item
+            if minimum is None or value<minimum[0]:
+                minimum=item
+    assert endpoint==SC and total==SC and set(S_CUTS)<=for_s_cuts
+    assert tested==2*leaves-len(roots)
+    assert sum(areas.values(),Q(0))==SC
+    expected_cold_areas={'cold_original_1':Q(1,50000),
+        'cold_original_2':Q(1,62500),'cold_extra_56':Q(3,250000),
+        'cold_extra_392':Q(3,250000),'cold_extra_380':Q(1,250000)}
+    for name,area in expected_cold_areas.items():
+        assert areas[name]==area and counts[name]>0
+    assert sum(expected_cold_areas.values(),Q(0))==Q(1,15625)
+    assert counts['original_warm_gain_recovery']>0
+    assert counts['wider_warm_gain_recovery']>0 and min_raw<0
+    large_e=THETA/3-AU*SC*(1+logs(1/SC)[1])
+    large_s=GAMMA*Q(256,1000)
+    assert large_e>FLOOR and large_s>FLOOR
+    bound,cell,method=minimum
+    result={
+        'status':'PASS',
+        'verification_kind':'independent analytic wider warm proof, inherited signed physical lemmas, exact rational continuum replay; no Lean',
+        'replay_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'read_source_sha256':SOURCE_SHA256,
+        'inherited_primitive_ast_sha256':INHERITED_PRIMITIVE_AST_SHA256,
+        'embedded_cold_source_prefix_sha256':hashlib.sha256(COLD_SOURCE.encode()).hexdigest(),
+        'root_odds':[2,16],
+        'physical_jumps':['|0><1| tensor I','diag(1,-1) tensor |0><1|'],
+        'scope':'every complex trace-one PSD state, all warm occupations/energies, complex phases, multiplicities and ranks 1-4',
+        'closed_q_interval':[str(Q0),str(Q1)],
+        'strict_physical_margin':str(TARGET),
+        'all_accepted_tile_bounds_exceed':str(FLOOR),
+        'warm_gain_union':[
+            {'region':'original section 64','positive_s_at_most':str(S_GAIN),
+             'v_at_least':str(V_GAIN),'extra_E_over_2u':str(WARM_GAIN)},
+            {'region':'independent wider variant','positive_s_at_most':str(S_WIDE),
+             'v_at_least':str(V_WIDE),'extra_E_over_2u':str(WIDE_GAIN)}],
+        'gain_overlap_rule':'maximum of available proved coefficients; no double counting',
+        'original_warm_constant_audit':old_audit,
+        'independent_wider_warm_constant_audit':wide_audit,
+        'original_cold_dependencies':[
+            {'sector':'cold_original_1','source_accepted_cells':173,
+             'source_minimum_exact':'10247636115406463313/500000000000000000000000'},
+            {'sector':'cold_original_2','source_accepted_cells':1912,
+             'source_minimum_exact':'10039626021932962223/1000000000000000000000000'}],
+        'cold_sector_priority':[{'sector':name,'s':[str(sa),str(sb)],
+             'v':[str(va),str(vb)],'q':[str(qa),str(qb)],
+             'all_energy_strict_margin':str(margin)}
+             for name,sa,sb,va,vb,qa,qb,margin in COLD_SECTORS],
+        'reproduced_extra_cold_certificates':extra_cold_certificates,
+        'cold_admission':'whole closed tile containment, first priority; extra sectors independently replayed before scalar cover',
+        'small_s_interval':['0',str(SC)],
+        'initial_s_cuts':[str(x) for x in S_CUTS],
+        'initial_v_cuts':[str(x) for x in V_CUTS],
+        'raw_dual_v_cuts':[str(x) for x in V_SECTOR_CUTS],
+        'accepted_s_cells':leaves,'tested_s_cells':tested,
+        'accepted_v_tiles':sum(counts.values()),'tested_v_tiles':v_tested,
+        'discarded_partial_v_covers':failed_covers,
+        'accepted_tiles_by_method':counts,
+        'exact_sv_area_by_method':{k:str(v) for k,v in areas.items()},
+        'exact_total_cold_sv_area':str(sum(expected_cold_areas.values(),Q(0))),
+        'exact_total_sv_area':str(sum(areas.values(),Q(0))),
+        'exact_total_sqv_volume':str(SC*(Q1-Q0)),
+        'max_s_bisection_depth_within_root':max_s_depth,
+        'max_additional_v_bisection_depth':max_v_depth,
+        'recovery_required_s_cells':recovery_strips,
+        'recovery_s_hull':[str(x) for x in recovery_hull],
+        'exact_s_partition_total_width':str(total),
+        'all_required_s_and_v_cuts_respected':True,
+        'closed_tile_partition_sha256':partition.hexdigest(),
+        'partition_digest_format':'accepted s strips left to right, each v cover left to right; a|b|l|r|method plus newline',
+        'minimum_bound_exact':str(bound),'minimum_bound_display_only':float(bound),
+        'minimum_cell_s_v':cell,'minimum_cell_method':method,
+        'minimum_by_method':{
+            k:({'lower_exact':str(v[0]),'lower_display_only':float(v[0]),
+                's_v_cell':v[1]} if v else None) for k,v in minima.items()},
+        'minimum_cold_bracket_derivative_exact':str(min_derivative),
+        'minimum_cold_bracket_derivative_display_only':float(min_derivative),
+        'lowest_accepted_raw_dual_bound_exact':str(min_raw),
+        'lowest_accepted_raw_dual_bound_display_only':float(min_raw),
+        'large_energy_lower_bound_exact':str(large_e),
+        'inherited_large_s_lower_bound_exact':str(large_s),
+        'large_s_dependency':'pinned Theory 45.2: 4071 cells; inherited, not rerun',
+        'arithmetic':'integer/Fraction; outward root/log bounds; no floating admission',
+        'implementation':'one process; depth-first partitions; bounded LRU caches; no external packages',
+        'python_version':sys.version.split()[0],
+        'scalar_replay_elapsed_seconds_display_only':time.monotonic()-scalar_started,
+        'elapsed_seconds_display_only':time.monotonic()-started,
+        'maximum_resident_set_size_platform_units':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        'resource_platform':sys.platform,
+        'writes':'only requested replay.py, proof.txt, receipt.json; no Lean, worktrees, Git/network writes',
+    }
+    print(json.dumps(result,indent=2))
+
+
+if __name__=='__main__':
+    main()
+```
+
