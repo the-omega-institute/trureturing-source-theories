@@ -1,0 +1,69 @@
+**Theorem 223.1 (Bounded-output grouping in the paired-block class).** Fix $d=2n$, $c,C$, $D_*>0$ and $a_*>0$. Every supported experiment (201.1) in the class (220.1)–(220.2), with $0\le\Delta\le D_*$, admits a deterministic encoder $M$ acting only on its original external label, with output label count bounded in terms of $d,c,C,D_*,a_*$ alone, whose actual completed ordinary reference decoder satisfies
+
+$$
+\|\rho-\mathcal D_\sigma M\rho\|_1\le a_*\sqrt\Delta,\qquad
+0\le\Delta_T\le\Delta,\qquad \mathcal D_\sigma(Y_T)=Y.
+\tag{223.1}
+$$
+
+The bound is independent of positive spectra, the input label count, heterogeneous source conditionals and their label weights. The fixed core dimension and common paired relative chart remain hypotheses.
+
+*Proof.* We first make the physical dependencies explicit. Put $F_j=\ell_j\rho_j-Y_j$, $X_b=\sum_{j\in b}\alpha_j\rho_j$, and use the actual $\beta$-weighted quantities in (201.3). On the common support $E$, the decoder branch is $\sqrt{\lambda_j}V_j$, with $V_j=\sqrt{T_j}S_b^{-1/2}$. Direct multiplication gives
+
+$$
+\begin{gathered}
+\sum_{j\in b}\lambda_jV_j^*V_j=I_E,\qquad
+V_j\Phi(S_b)V_j^*=\Phi(T_j),\\
+X_b=\beta_b\bigl(\Phi(S_b)+\bar F_b+W_b\bigr).
+\end{gathered}
+\tag{223.2}
+$$
+
+Completing by the usual reset outside the reference support makes the decoder CPTP. Its action on $\beta_b\Phi(S_b)$ is exactly $\beta_j\Phi(T_j)$ in label $j$, proving $\mathcal D_\sigma(Y_T)=Y$ independently of any approximation. Completeness also makes the direct-sum decoder contractive on Hermitian cell inputs. Inserting $\bar F_b$ in the actual source error consequently gives precisely the three terms in (201.4).
+
+The residual estimates (201.5)–(201.6) apply with the present arbitrary weights and coherent source conditionals. To identify their scope, put $p_j=\operatorname{Tr}_K\rho_j$. Their loss decomposition is
+$\Delta=I+c_{\rm lab}+\chi$,
+where $I=\sum_j\alpha_j[D(\rho_j\Vert T_j)-D(p_j\Vert Q)]$,
+$c_{\rm lab}=D(\alpha\Vert\beta)$ and $\chi=\sum_j\alpha_jD(p_j\Vert P)$.
+The conditional ordinary maps are CPTP; the retained-qubit bound and Pinsker give
+$\sum_j\beta_j\|F_j\|_1\le\sqrt{(8+2\sqrt2)I}+\sqrt{2c_{\rm lab}}+\sqrt{2\chi}\le B_0\sqrt\Delta$.
+The likelihood-tail estimate and finite-dimensional signed partition in Lemma 201.2 use these same weights. They give at most $N_{\rm res}(d,D_*,\zeta)$ cells and, after any refinement,
+$\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2\zeta\sqrt\Delta$.
+No matched-weight or common-conditional-source assumption enters either estimate; zero-source labels have $F_j=-Y_j$ and are included.
+
+Now suppose $\Delta>0$ and choose $0<r\le c/2$. In $B$-relative coordinates the references have norm at most $C$ in real dimension at most $d^2$. A maximal $r/2$-separated set covers at radius $r/2$; assigned cells have diameter at most $r$. Packing bounds their number by $(1+4C/r)^{d^2}$. Refine by this physical signed-residual partition. There are at most
+
+$$
+(1+4C/r)^{d^2}N_{\rm res}(d,D_*,\zeta)
+\tag{223.3}
+$$
+
+cells. Refinement preserves the residual estimate and diameter bound. Actual $\beta$-weighted means $S_b$ stay in the paired chart, have physical marginal $Q$, and satisfy $|T_j-S_b|_B\le r$.
+
+Use the actual $S_b,\lambda_j,D_j=T_j-S_b,W_b$ of (201.3) and (215.2). Taylor's exact identity (215.5) cancels the first derivative at the actual mean. Theorem 222.1 and $e_B(S_b+tD_j)\le e_B(S_b)+te_B(D_j)$ give
+
+$$
+\|W_b\|_1\le C_1\left[
+\left(\frac r2+\frac{r^2}6\right)\sum_{j\in b}\lambda_je_B(D_j)
++\frac{r^2}2e_B(S_b)\right].
+$$
+
+Now $\sum\lambda_je_B(D_j)\le2\sum\lambda_je_B(T_j)$ and $e_B(S_b)\le\sum\lambda_je_B(T_j)$. Theorem 221.1 yields
+
+$$
+\sum_b\beta_b\|W_b\|_1
+\le C_1\sqrt{2/c_*}\left(r+\frac{5r^2}6\right)\sqrt\Delta.
+\tag{223.4}
+$$
+
+The signed-residual term of the actual decoder estimate (201.4) is at most $2\zeta\sqrt\Delta$. Moreover $-rB\le T_j-S_b\le rB$ and $S_b\ge cB$, giving $(1-r/c)S_b\le T_j\le(1+r/c)S_b$ on $E$. Lemma 193.3 of Continuation II, with $r/c\le1/2$, implies $\|V_j-I_E\|\le v_r:=\sqrt{6d}\,r/c$. Expansion gives $\|F-V_jFV_j^*\|_1\le(2+v_r)v_r\|F\|_1$ for every supported Hermitian $F$. Lemma 201.2 and $\sum_b\beta_b\|\bar F_b\|_1\le\sum_j\beta_j\|F_j\|_1$ yield the complete certificate
+
+$$
+\frac{\|\rho-\mathcal D_\sigma M\rho\|_1}{\sqrt\Delta}
+\le2\zeta+C_1\sqrt{2/c_*}\left(r+\frac{5r^2}6\right)
++B_0(2+v_r)v_r,\qquad B_0=\sqrt{12+2\sqrt2}.
+\tag{223.5}
+$$
+
+Take $r,\zeta>0$ small enough to make this at most $a_*$. The other assertions follow from Lemma 201.1. If $\Delta=0$, supported Petz equality for the whole channel gives $\rho=Y$; grouping to a single label and exact reverse benchmark transport give $\mathcal D_\sigma M\rho=\rho$. This proves the zero-loss case as well. $\square$
+

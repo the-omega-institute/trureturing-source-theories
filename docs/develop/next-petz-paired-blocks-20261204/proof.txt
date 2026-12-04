@@ -1,0 +1,235 @@
+A counterexample to the diagonal Petz Hessian bound and a block-weighted grouping theorem
+
+The quantities are those of trureturing-source-theories dev
+a8c53038192a22997cc00fc18f41615553358ccb, Ordinary Petz continuation III
+§§201,209–215 and continuation II §193. In particular Φ(T)=sqrt(T)Lsqrt(T) uses the actual
+retained pair, L=Q^(-1/2)P Q^(-1/2) tensor I, and d_S is the
+retained-only all-shift quadratic form with weight du/(1+u).
+
+1. Same-Q counterexample to (215.1)
+
+Put 0<b<1/4, a=1-b, z=b/2, P=I/2 and Q=diag(a,b). On a
+two-dimensional classical environment take reference blocks
+ B_0=z I,  B_1=diag(a-z,z).
+Their direct sum B is faithful and has retained marginal Q. Take
+ J_0=z X, J_1=-z X, where X is the retained Pauli flip. Then
+Tr_K J=0 and |J|_B=||B^(-1/2)J B^(-1/2)||=1. The second block
+contributes relative norm sqrt(z/(a-z))<1. B is an exact sufficient
+reference: r_B=Φ(B) is diagonal with the same conditional environment
+laws as B for each value of the retained register. Hence d_S(B)=0.
+
+Write l_0=1/(2a), l_1=1/(2b), k=l_1-l_0. In the first environment
+block, the ordinary root is sqrt(z) sqrt(I+tX). Its second derivative
+in Φ(B+tJ) at zero is (z/2)(X L X-L). That block alone has trace norm
+z k=(a-b)/(4a), tending to 1/4 as b tends to zero. This uses the
+actual Hessian, with both directions equal and an exactly sufficient
+base point. Meanwhile the normalized retained Pauli coefficient of
+J has squared Hilbert–Schmidt norm 4z²=b². Thus
+ d_S(J)^2=b² s(2a,2b) ~ b/4
+by §§212.2–212.4. Taking the same base and chart center T=B, the
+right side of (215.1) tends to zero for every uniform constant.
+Every matrix is faithful, the retained states commute, the reference
+and source dimensions stay fixed, and one can take fixed reference
+chart constants, for example c=1/2 and C=3/2.
+
+2. Physical two-label drift and true loss
+
+Fix 0<h<1/2 and let the two reference conditionals be T_±=B±hJ
+with both reference weights 1/2. Let both source conditionals be
+r_B, also with weights 1/2. The pair is supported, both retained
+marginals are the stated P,Q, and T_± are in the same fixed chart.
+The actual grouped reference is B. At a block diag(A_i,D_i) with
+off-diagonal entry ±hz, set
+ U_i=A_i+D_i+2 sqrt(A_iD_i-h²z²).
+The positive two by two square root is (T_i+sqrt(det T_i)I)/sqrt(U_i).
+The symmetry cancels the averaged off-diagonal term in Φ, and the
+first diagonal entry of the average moves by k h²z²/U_i, while the
+other moves by its negative. The trace norm of the actual drift is
+  2 k h² z² (U_0^(-1)+U_1^(-1))
+      -> (1-sqrt(1-h²))/4.
+On the other hand d_S(T_±)=h d_S(J)->0. The finite-cell d_S Jensen bound (215.3) is also false. This
+counterexample has positive limiting actual loss at fixed h. The
+direct entropy-based estimate (215.4) remains a separate question.
+
+The true relative-entropy loss is Tr r_B [log B-(log T_++log T_-)/2].
+In block zero this is -log(1-h²)/(8a), since the average logarithm
+is log z + log(1-h²)/2 times the identity, and Tr (r_B)_0=1/(4a).
+Block one has nonnegative loss and contributes O(b) for fixed h.
+Indeed in the logarithm resolvent formula its symmetric difference
+is D_v^(-1/2) K_v²(I-K_v²)^(-1) D_v^(-1/2), integrated in v>0,
+where D_v=diag(A_1+v,D_1+v) and
+K_v=hz X/sqrt((A_1+v)(D_1+v)). Since ||K_v||<=h, its trace against
+(r_B)_1 is at most
+ [h² z²/(1-h²)] Tr (r_B)_1 /(A_1 D_1).
+Here we used the two estimates
+int [(A_1+v)^2(D_1+v)]^(-1) dv <=1/(A_1 D_1), and its reverse,
+which follow by replacing the linear denominator by its value at
+zero. Thus the limiting loss is -log(1-h²)/8. In the subsequent
+h->0 limit the actual drift and actual loss are both ~h²/8,
+and drift/sqrt(loss) ~h/(2 sqrt(2)). The all-shift relaxation loses
+the environmental scale even though the original loss sees it.
+
+3. A block-weighted seminorm with an actual heterogeneous loss budget
+
+Take exactly the labelled physical states from (201.1). Keep the
+retained system a qubit. Assume P,Q commute, Q>0, and every T_j is
+block diagonal in a single classical environment basis. Assume
+cB<=T_j<=CB for common positive constants c,C and a reference
+density B of marginal Q which is diagonal both in the retained
+common eigenbasis and in that environment basis. No bound on positive
+spectra is needed. The conditional source states can have coherent
+environment entries and different retained marginals; all source
+probabilities, including zero, are permitted.
+
+First take a faithful P=diag(p,w) and Q=diag(a,b). If needed exchange
+the two retained coordinates so x=a/p>=y=b/w. Put k=1/y-1/x>=0.
+For each environment i let B_i=diag(A_i,D_i), m_i=sqrt(D_i/(A_i+D_i))
+for occupied blocks, and define e_B(Z)^2=k² sum_i m_i² |Z_(0i,1i)|².
+Set the terms for empty blocks to zero. For a missing diagonal entry
+the off-diagonal direction is zero on the common supported chart.
+Write ℓ_j=α_j/β_j and M_j=max(1,ℓ_j).
+
+There is a constant c_*(C)>0 depending on C alone such that
+  c_*(C) sum_j β_j e_B(T_j)^2/M_j <= Δ.
+In particular sum_j β_j e_B(T_j) <=sqrt(2/c_*) sqrt(Δ).
+For matched weights the squared bound directly uses M_j=1.
+
+Use the full supported Sylvester identity (209.3) on the actual
+channel tracing out label and environment. Applied to the diagonal
+label blocks it gives Δ=sum_j β_j g_j, where g_j is the full shift
+integral using source ℓ_jρ_j, reference T_j and the common retained
+P,Q. In any block the Sylvester operator is at most
+ M_j (C L_B+u I)
+since T_j<=CB and ℓ_jρ_j<=M_j I. Its quadratic pseudoinverse
+on the actual residual therefore dominates the positive inverse of
+this latter operator. For clarity, this follows from the variational
+identity for a positive operator H and E∈ran H,
+ <E,H^dagger E> = sup_X [2 Re<E,X>-<X,H X>].
+Replacing H by a larger positive definite operator gives a lower
+bound. The full-space residual lies in the range by (209.3),
+also at singular supported source or reference. Since the inverse
+upper comparison is diagonal in the retained/environment basis of
+matrix entries, we may keep just the (0i,1i) entry for every i.
+
+For X_0=ℓ_j(ρ_j)_(0i,1i), Z=(T_j)_(0i,1i), the entry of the
+residual is
+ (x/(x+u)) [X_0-Z(1/x+k y/(y+u))].
+On y<=u<=2y its prefactor is at least 1/3. The comparison denominator
+is at most M_j (C A_i+2y). After t=u/y, minimizing over the single
+complex number X_0 gives
+ g_j >= sum_i [v_0 y k²/(9 M_j(C A_i+2y))] |(T_j)_(0i,1i)|²,
+where
+ v_0 = int_1^2 (1/(1+t)-log(3/2))² dt >0.
+The constant remains strictly positive since the function is strictly
+decreasing. Here the Euclidean minimization is a lower bound for
+the actual coefficient, with no substitution of a candidate source
+state. Since D_i<=b=wy<=y, we have
+ y/(C A_i+2y) >= [1/max(C,2)] D_i/(A_i+D_i).
+Indeed y A_i>=D_i A_i, and the other products cancel after clearing
+A_i+y. This proves the bound with c_*=v_0/[9 max(C,2)].
+Cauchy–Schwarz uses sum_j β_j M_j=1+TV(α,β)<=2.
+
+The same statement holds for singular P. Mix the full source with
+the full reference with probability ε so that P_ε=(1-ε)P+εQ is
+faithful and diagonal, and all probabilities and likelihood caps
+converge to the original ones. The coefficient k is the ordered
+difference of p/a and w/b and is multiplied by 1-ε, so the indexing
+can be held fixed. Entropies are continuous on the fixed support of
+the full reference and of Q. Taking the finite-dimensional limit
+proves the budget. This uses no positive lower eigenvalue bound.
+
+4. The diagonal Hessian bound in the block-weighted seminorm
+
+A common constant C_1(c,C,dim K) gives, for every T in this chart and
+Hermitian J classical on the reference environment and supported
+in B,
+ ||D²Φ(T)[J,J]||_1 <=
+ C_1 ( |J|_B e_B(J) + |J|_B² e_B(T) ).
+Here D² is the actual second derivative in T along a real line;
+cell directions automatically have Tr_K J=0. The ambient Hessian
+claim does not require this last restriction.
+
+To prove it, consider a full block with A=A_i>0,D=D_i>0, S=A+D
+and m=sqrt(D/S). Write
+ T_i = [[A α, sqrt(A D) z], [sqrt(A D) conjugate(z), D β]],
+ J_i = [[A α', sqrt(A D) z'], [sqrt(A D) conjugate(z'), D β']].
+The two by two normalized T matrix has eigenvalues in [c,C].
+Thus α,β,Re z,Im z are bounded by C, determinant at least c²,
+and an affine normalized direction has each entry derivative at
+most j_*=|J|_B. Put δ=sqrt(αβ-|z|²), Z=sqrt(A D)z, and
+ U=Aα+Dβ+2sqrt(A D)δ.
+The scalar functions U/S and its reciprocal have uniformly bounded
+values, and first/second directional derivatives bounded by constants
+times j_* and j_*². The same holds for α,β,δ, with constants depending
+only on c,C. For δ this follows by differentiating the quadratic
+determinant and the square root on [c²,C²]. For U/S use
+c<=U/S<=2C and sqrt(A D)/S<=1/2, then differentiate its inverse.
+
+As l_0=1/x, Φ(T_i)=l_0 T_i+k sqrt(T_i) Π_1 sqrt(T_i).
+Subtract from sqrt(T_i) Π_1 sqrt(T_i) its affine part diag(0,Dβ).
+The remainder has diagonal ±|Z|²/U and upper entry Z R, where
+ R=(Dβ+sqrt(A D)δ)/U.
+Both D/S and sqrt(A D)/S are at most m. Therefore R and its first
+and second directional derivatives are bounded by C_2 m,
+C_2 m j_*, and C_2 m j_*², respectively. The second derivative
+of Z R is bounded by C_3 m (|Z'| j_*+|Z| j_*²) since Z is affine.
+For the diagonal term, use product rule with
+U^(-1)=S^(-1)(U/S)^(-1). The terms are bounded by a constant
+times S^(-1)(|Z'|²+|Z'||Z| j_*+|Z|² j_*²). Now
+ |Z'|/S<=m j_*,  |Z|/S<=C m.
+Thus the same bound holds for the diagonal second derivative.
+Multiply by k, bound two by two trace norm by twice the sum of
+these absolute values, sum the environment blocks and use
+Cauchy–Schwarz over them. Rank-zero/one B_i restricts Φ to an affine
+map in that block with supported directions, so contributes zero.
+This proves the Hessian claim.
+
+For the counterexample above, B_0 has m_0²=1/2. Thus its single
+contribution to e_B(J)^2 is k² z²/2, which has a positive limit
+1/32. It retains the scale lost by d_S, while its budget follows
+from the actual physical entropy loss.
+
+5. Deterministic physical grouping and strict-score transport in the class
+
+For 0<Δ<=D_* fix a relative-net radius 0<r<=c/2. A maximal r/2-separated
+net of the reference matrices in the |.|_B norm gives cells of
+diameter at most r, with number bounded in terms of d=dim(R⊗K),
+c,C and r alone by the usual real finite-dimensional volume packing.
+The bound also holds on a smaller common support. Refine it by the
+physical signed-residual partition (201.6) of size at most
+N_res(d,D_*,z) for any z>0. All refs in a cell have |T_j-S_b|_B<=r.
+
+Write D_j=T_j-S_b. Taylor's formula in the actual compact chart
+gives W_b=sum λ_j int_0^1(1-t)D²Φ(S_b+tD_j)[D_j,D_j]dt.
+Because e_B is a seminorm, the Hessian bound and triangle inequality
+give
+ ||W_b||_1 <= C_1[
+   (r/2+r²/6) sum_j λ_j e_B(D_j)+(r²/2)e_B(S_b)].
+Here λ_j are the reference weights divided by the mass of the actual
+cell. Since sum λ_j e_B(D_j)<=2 sum λ_j e_B(T_j) and
+e_B(S_b)<=sum λ_j e_B(T_j), this proves
+ sum_b β_b||W_b||_1 <= C_1 sqrt(2/c_*) (r+5r²/6) sqrt(Δ).
+There is no hypothesis of a common source, a common comparison
+entropy, an imposed proximity to sufficient anchors, or matched
+label weights. Every reference is classical on the same environment
+and has the same retained Q, with the diagonal common chart above.
+
+Lastly apply the actual completed ordinary decoder (201.4).
+Its first error is at most 2z sqrt(Δ) by (201.6).
+The supported relative-order root estimate in Lemma 193.3 gives
+||V_j-I||<=C_d r/c, since |T_j-S_b|_B<=r and S_b>=cB. Then
+||F-V_j F V_j*||_1 <= (2+C_d r/c)(C_d r/c)||F||_1
+by expanding the conjugation difference. After weighting it is
+O(r) sqrt(Δ) by (201.5) and
+sum_b β_b||bar F_b||_1<=sum_j β_j||F_j||_1.
+Given any target a_*>0 choose r,z positive sufficiently small.
+Thus a deterministic, bounded-output physical encoder in this class
+achieves ||ρ-D_σ Mρ||_1<=a_* sqrt(Δ), while Δ_T<=Δ and
+D_σ(Y_T)=Y exactly. The cell bound depends only on d,c,C,D_*,a_*.
+Combining trace norm contraction of D_σ, the reverse transport and
+triangle inequality retains score >6+η/2 for any input score >6+η
+in the class when a_*<sqrt(6+η)-sqrt(6+η/2). The grouping theorem
+is conditional on class membership. It constructs no above-six
+seed and retains the separate bounded-loss and common-chart
+hypotheses. Extension to noncommuting retained marginals and to
+coherent reference environments remains open in this argument.

@@ -1,0 +1,385 @@
+THE PRECISE DIAGONAL HESSIAN (H) IS FALSE
+2026-12-04. Ordinary mathematical proof, with exact two-by-two Sylvester
+expansions and a finite-matrix replay. No Lean or external acceptance claim.
+
+Result. In physical dimension four there are faithful, same-Q references
+and directions in the fixed relative chart (1/2)B <= T <= (3/2)B such that
+
+  |J|_B=1,  d_S(B)=0,  d_S(J) ~ sqrt(b)/2,
+  ||D^2 Phi(B)[J,J]||_1 -> 1/4.                              (0.1)
+
+Here b is the smaller retained-reference eigenvalue. Thus the ratio in (H)
+is asymptotic to 1/(2 sqrt(b)), and no K_{4,1/2,3/2} can exist. This already
+uses a fixed faithful commuting source P=I/2. Section 5 below strengthens
+the refutation to an explicit faithful NONCOMMUTING source P_b with a
+nonzero but vanishing d_S(B); that term cannot repair (H). Section 6 gives
+the exact actual Jensen drift and refutes the local spectral drift bridge
+(22). This does not refute every entropy-based Jensen bound or grouping.
+
+1. Pinned input, normalizations, and the statement being refuted
+
+The shared theory checkout was read only, at the user-pinned commit
+
+  /Users/macstudio/omega/trureturing-source-theories
+  a8c53038192a22997cc00fc18f41615553358ccb
+
+In docs/develop/theory/
+ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md,
+the inputs reused here are (210.3)--(210.5) (real-Hermitian source
+elimination), (211.1) (ordinary benchmark), and (212.1)--(212.4) (closed
+commuting spectral eigenvalue). The target is the open inequality (215.1),
+equivalently ../next-petz-sufficient-spectral-transverse-20261204/proof.txt
+Section 7, (H). Section 203.2 supplies no spectral-transverse refinement.
+No source-repository bytes or Git state were changed.
+
+All norms ||.||_1 are full trace norms, and logarithms are natural. The
+physical channel is Tr_K, with R=K=C^2. For fixed retained P,Q write
+
+  L=Q^(-1/2) P Q^(-1/2),
+  Phi(T)=sqrt(T)(L tensor I_K)sqrt(T),
+  |J|_B=||B^(-1/2) J B^(-1/2)||.
+
+The proposed statement asks for a finite constant, independent of all
+positive eigenvalues, in
+
+  ||D^2 Phi(T)[J,J]||_1
+   <= K [ |J|_B d_S(J)+|J|_B^2 d_S(T) ].                        (H)
+
+Throughout an individual path, P,Q,B and the observable S_{P,Q} remain
+fixed. Only the reference moves. Across the collapse family b decreases;
+the physical dimension and the chart constants c=1/2,C=3/2 remain fixed.
+
+2. A faithful two-environment-block family with the physical marginal
+
+For 0<b<1/4 set
+
+  a=1-b,  d=b/2,  A=a-d=1-3b/2,
+  Q=diag(a,b),  P=diag(p,w),  p,w>0, p+w=1.
+
+Let E_0,E_1 be the environmental coordinate projections, and X,Z the
+ordinary unnormalized Pauli matrices. Define
+
+  B = d I_R tensor E_0 + diag(A,d)_R tensor E_1,
+  J = d X_R tensor (E_0-E_1).                                  (2.1)
+
+Equivalently, in ENVIRONMENT block order these are
+
+  B=(d I_2) direct_sum diag(A,d),   J=(d X) direct_sum (-d X).
+
+In the usual R-tensor-K order B=diag(d,A,d,d), with J_02=J_20=d and
+J_13=J_31=-d. This specifies genuine bipartite matrices; the environment
+block order is only a permutation for convenient calculations.
+
+One has
+
+  Tr B=2d+A+d=1,   Tr_K B=diag(d+A,2d)=Q,
+  Tr_K J=dX-dX=0,  Tr_R J=0.                                   (2.2)
+
+The two blocks of B^(-1/2)JB^(-1/2) are X and -sqrt(d/A)X.
+Since A>d>0,
+
+  |J|_B=1.                                                      (2.3)
+
+For every |t|<=1/2 the references T_t=B+tJ have trace one, marginal Q,
+and are faithful, with
+
+  (1-|t|)B <= T_t <= (1+|t|)B.
+
+Thus the whole segment belongs to the fixed chart c=1/2,C=3/2. Its actual
+midpoint is B. In particular the Hessian at T=B in direction J is along
+a two-sided physical same-Q curve, not an arbitrary ambient direction.
+
+For commuting P,Q the benchmark at B is the actual faithful density
+
+  rho_0=Phi(B)
+        =(d diag(p/a,w/b)) direct_sum diag(pA/a,w/2).             (2.4)
+
+It has marginal P. Direct evaluation, since B and rho_0 are diagonal,
+gives D(rho_0||B)=D(P||Q). Thus B is exactly sufficient; this fact requires
+no classification result. All source and reference supports are full.
+
+3. Exact all-shift distance: the right side tends to zero
+
+Set x=a/p, y=b/w, and define
+
+  I(x,y)=integral_0^infinity du/[(1+u)(x+u)(y+u)],
+  f(x)=log(x)/(x-1),
+  I(x,y)=(f(x)-f(y))/(y-x),  I(x,x)=-f'(x).
+
+The continuous limiting values apply at repeated poles. In the normalized
+Pauli X/sqrt(2) and Y/sqrt(2) directions the shared observable has the
+eigenvalue
+
+  s(x,y)=(1/2)[I(x,x)+I(y,y)
+     -(x+y)^2 I(x,y)^2/(x^2 I(x,x)+y^2 I(y,y))].                 (3.1)
+
+Its diagonal retained directions are zero. This is precisely the
+all-positive-shift observable of the question, not a finite-shift proxy.
+It follows either from (212.3), or by minimizing over the Hermitian
+off-diagonal source coefficient the integrated sum of
+
+  |x X_01/(x+u)-T_01/(y+u)|^2
+       +|y conjugate(X_01)/(y+u)-conjugate(T_01)/(x+u)|^2.
+
+Because B is retained-diagonal and J=d X tensor Z, with
+||X||_2^2=||Z||_2^2=2,
+
+  d_S(B)=0,
+  d_S(J)^2=4d^2 s(x,y)=b^2 s(a/p,b/w).                          (3.2)
+
+For completeness, as b goes to zero at fixed p,w, I(y,y)~1/y,
+I(x,y)=O(log(1/y)), and x^2 I(x,x)+y^2 I(y,y) stays bounded away
+from zero. Hence the subtracted term in (3.1) is O(log(1/y)^2), and
+
+  s(a/p,b/w) ~ w/(2b),
+  d_S(J) ~ sqrt(wb/2).                                          (3.3)
+
+4. Exact Sylvester derivatives: the left side stays positive
+
+The calculation is on an actual retained 2 by 2 block. Let
+D=diag(u,v)>0, H=hX, and L=diag(l_0,l_1). Put S=sqrt(D).
+Root differentiation gives unique Hermitian solutions
+
+  S U+U S=H,
+  S V+V S=-2U^2,
+
+where U=D sqrt(D)[H], V=D^2 sqrt(D)[H,H]. Explicitly,
+
+  U=gX,  g=h/(sqrt(u)+sqrt(v)),
+  V=-g^2 diag(1/sqrt(u),1/sqrt(v)).
+
+The exact second product derivative is
+
+  D^2 Phi(D)[H,H]=VLS+SLV+2ULU
+                =2g^2(l_1-l_0)Z.                              (4.1)
+
+In (2.1) let l_0=p/a,l_1=w/b. Both environment blocks give the same
+sign of Z, regardless of the sign of H. Since ||Z||_1=2 and a direct
+sum has the sum of trace norms, (4.1) proves the EXACT formula
+
+  ||D^2 Phi(B)[J,J]||_1
+    =4d^2 |l_1-l_0| [1/(4d)+1/(sqrt(A)+sqrt(d))^2]
+    =|w-b|/(2a)
+          [1+2b/(sqrt(A)+sqrt(b/2))^2]
+    -> w/2.                                                     (4.2)
+
+Combining (2.3), (3.2)--(3.3), and (4.2), the ratio of the left side
+of (H) to its right side without the proposed constant is
+
+  ||D^2 Phi(B)[J,J]||_1 /
+       (|J|_B d_S(J)+|J|_B^2 d_S(B))
+    ~ sqrt(w/(2b)) -> infinity.                                 (4.3)
+
+For the fixed faithful choice p=w=1/2 this is exactly the asymptotic
+claimed in (0.1). It alone disproves (H), in the stipulated faithful
+neighborhood of commuting retained pairs. Even shrinking the actual
+direction to tJ does not help: both terms in (H) are homogeneous of
+degree two in J, as is the Hessian.
+
+5. Explicit faithful NONCOMMUTING variant; the second term still fails
+
+Keep exactly the references B,J,Q of (2.1), but now put
+
+  P_e=I/2+(e/2)X,   e=b^2.
+
+For every b in (0,1/4) this is faithful with minimum eigenvalue >=1/4,
+and [P_e,Q]!=0; its commutator trace norm is e(a-b). The retained Q and
+all joint reference eigenvalues are positive at every member of the
+sequence, while min spec(Q)=b and min spec(B)=b/2 collapse. There is also
+an explicit actual faithful source of this marginal:
+
+  rho_e=rho_0+(e/4)X tensor I_K,
+
+where rho_0 is (2.4) for p=w=1/2. Its smallest unperturbed eigenvalue
+is b/(4a), which exceeds ||(e/4)X tensor I||=b^2/4. Hence it is positive
+with trace one and marginal P_e; full support makes it admissible for
+every T_t above.
+
+Here write d_e for the SAME all-shift distance defined by P_e,Q. We give
+explicit bounds that do not rely on an unquantified continuity argument.
+The source-elimination formula, valid for every Hermitian Z, is
+
+  d_e(Z)^2=min_{Y=Y*} integral ||Y-ZK_e-uK_eY||_2^2 du/(1+u),
+  Q K_e+u K_e P_e=P_e.                                         (5.1)
+
+Retained matrices in (5.1) act tensored with I_K on joint matrices.
+For the retained Hilbert--Schmidt norm, the Sylvester inverse has norm
+at most 1/(b+u/4). Thus
+
+  ||K_e|| <= ||K_e||_2 <= 4/(b+u).
+
+Use Y=0 as a competitor for Z=J, and ||J||_2=b, to obtain
+
+  d_e(J)^2 <= 16 b^2 integral du/[(1+u)(b+u)^2] <= 16b.           (5.2)
+
+To bound d_e(B), use the fixed physical rho_0 from the commuting source
+as a Hermitian competitor Y in (5.1). It has operator norm <=1 and
+solves Y-BK_0-uK_0Y=0 exactly. Subtract the retained Sylvester equations:
+
+  Q(K_e-K_0)+u(K_e-K_0)P_e=(I-uK_0)(P_e-P_0).
+
+Now
+
+  I-uK_0=diag(2a/(2a+u),2b/(2b+u)),
+  ||I-uK_0|| <= 2/(1+u),  ||P_e-P_0||_2=e/sqrt(2).
+
+Consequently
+
+  ||K_e-K_0||_2 <= 4 sqrt(2)e/[(1+u)(b+u)].
+
+On the physical joint space a retained matrix tensored with I_K has
+Hilbert--Schmidt norm sqrt(2) times its retained norm. Since ||B||<=1
+and ||rho_0||<=1, the joint residual at Y=rho_0 has norm at most
+
+  (1+u)sqrt(2)||K_e-K_0||_2 <= 8e/(b+u).
+
+Integrating the square gives the explicit bound
+
+  d_e(B)^2 <= 64e^2/b,   d_e(B)<=8 b^(3/2).                     (5.3)
+
+The extra sqrt(2) here is the physical environmental tensor factor;
+it is not omitted in this estimate.
+
+The Hessian cannot tend to zero. In the first, scalar block dI, formula
+(4.1) holds for an arbitrary Hermitian L as
+
+  D^2 Phi(dI)[dX,dX]=(d/2)(X L X-L).
+
+For P_e, L has unchanged diagonal entries l_0=1/(2a),l_1=1/(2b)
+and a real off-diagonal multiple of X. That multiple commutes with X
+and contributes zero to this scalar-block expression. Therefore the
+first block alone has trace norm
+
+  d|l_1-l_0|=(a-b)/(4a) ->1/4.                                 (5.4)
+
+The joint reference and direction are environment-block diagonal, so
+the full Hessian is a direct sum and its norm is at least (5.4). But
+the right side of (H) without K is, by (2.3), (5.2), and (5.3), at most
+
+  4 sqrt(b)+8b^(3/2) ->0.                                      (5.5)
+
+Thus (H) fails also along this explicit genuinely noncommuting, faithful
+sequence, with a ratio at least a positive constant times b^(-1/2).
+There is even a finite explicit threshold: for 0<b<1/4, the left side
+is >=1/6 and (5.5) is <=6sqrt(b). Any proposed K>0 is contradicted by
+choosing b<min(1/4,1/(1296 K^2)).
+No commuting-kernel-only loophole or omission of the base-point term
+can explain away the counterexample.
+
+6. Exact actual Jensen drift in the same physical chart
+
+For the commuting source P=diag(p,w), take equal label probabilities
+and T_+=B+tJ,T_-=B-tJ, 0<t<=1/2. The actual cell mean is S_b=B and its
+radius is |tJ|_B=t. Define the RECOMPUTED ordinary drift
+
+  W=[Phi(T_+)+Phi(T_-)]/2-Phi(B).                               (6.1)
+
+For a positive 2 by 2 matrix M,
+
+  sqrt(M)=[M+sqrt(det M)I]/sqrt(Tr M+2sqrt(det M)).
+
+Apply this exact identity to M=diag(u,v) +/- thX. The two roots have
+the same diagonal entries and opposite off-diagonal entries
+ +/- th/sqrt(u+v+2sqrt(uv-t^2h^2)). After averaging, the off-diagonal
+benchmark entries vanish. Because sqrt(M)^2=M, the difference of its
+diagonal benchmark from diag(u,v)L is exactly
+
+  t^2 h^2(l_1-l_0)Z/[u+v+2sqrt(uv-t^2h^2)].                   (6.2)
+
+This uses the actual positive root and the original fixed P,Q. Summing
+the two physical environment blocks gives
+
+  ||W||_1=2|l_1-l_0|t^2d^2 [
+    1/(2d+2d sqrt(1-t^2))
+      +1/(A+d+2sqrt(Ad-t^2d^2)) ].                             (6.3)
+
+In particular, for fixed t,
+
+  ||W||_1 -> (w/2)(1-sqrt(1-t^2))>0.                            (6.4)
+
+The block-diagonal B is in ker(S), so the same common observable gives
+
+  d_S(T_+)=d_S(T_-)=t d_S(J),
+  d_S(T_+-B)=d_S(T_--B)=t d_S(J),  d_S(S_b)=0.
+
+The right side of (22) in the question, without its claimed constant,
+is exactly (t^2/2+t^3/6)d_S(J)=O(t^2 sqrt(b)), whereas (6.3) is of
+order t^2 uniformly for 0<t<=1/2 and small b. Thus that local spectral
+Jensen bridge itself is false, even for the actual physical two-point
+cell and the exact recomputed benchmark. For the vanishing-radius
+choice t=b, the exact scaling is
+
+  ||W||_1 ~ w b^2/4,
+  (t^2/2+t^3/6)d_S(J) ~ (sqrt(w/2)/2)b^(5/2),
+  their ratio ~ sqrt(w/(2b)).                                  (6.5)
+
+The same scalar-block diagonal witness preserves this drift lower
+bound for P_e above; the other block cannot cancel a direct-sum norm.
+Moreover d_e(T_+/-)<=d_e(B)+t d_e(J). For t=b their average is
+O(b^(3/2)), so an alternative local bound of the form
+||W||_1<=K t average_j d_e(T_j) fails there as well.
+
+7. Actual entropy loss: the logical limit of the refutation
+
+This section uses P=diag(p,w) and the actual physical source rho_0 in
+(2.4) in BOTH labels, with matched weights alpha=beta=(1/2,1/2).
+Trace out the environment and the label. The actual entropy loss is
+
+  Delta=(1/2)sum_{+,-}D(rho_0||T_+/-)-D(P||Q)
+       =Tr rho_0[log B-(log T_++log T_-)/2].                     (7.1)
+
+In the scalar block, average log(d(I+/-tX)) is
+log(d)I+(1/2)log(1-t^2)I. Hence its contribution is EXACTLY
+
+  Delta_0=-[bp/(4a)+w/4] log(1-t^2).                            (7.2)
+
+The second block contributes the nonnegative ordered-resolvent integral
+
+  Delta_1=t^2 d^2 integral_0^infinity
+    [ (pA/a)/((A+v)^2(d+v))
+        +(w/2)/((d+v)^2(A+v)) ]
+       /[1-t^2 d^2/((A+v)(d+v))] dv.                           (7.3)
+
+For b<1/4 and t<=1/2 the denominator is bounded below by a fixed
+positive constant, since d/A<1. The first integral without its
+coefficient is O(log(1/b)); the second is <=1/(Ad). Thus, uniformly
+over these t,
+
+  0<=Delta_1=O(t^2[b+b^2 log(1/b)]).
+
+For fixed t the limit of the actual loss is
+-w log(1-t^2)/4. For t=b, (7.1)--(7.3) yield
+
+  Delta ~ w b^2/4,  ||W||_1 ~ w b^2/4.                         (7.4)
+
+Accordingly ||W||_1/(t sqrt(Delta))->sqrt(w)/2, a finite number.
+The example refutes (H) and its LOCAL SPECTRAL drift bridge; it does
+not refute every actual-entropy Jensen estimate such as (24) obtained
+by some different argument, nor unrestricted physical grouping. The
+entropy-controlled lower estimate d_S(T)<=sqrt(Delta) can be very slack
+here: for t=b, d_S(T_+/-)^2~wb^3/2 while Delta~wb^2/4.
+
+The mechanism is explicit: within the rare environment block BOTH
+retained-reference eigenvalues are b/2. A relative off-diagonal motion
+of size b therefore rotates reference eigenspaces at order one, while
+the likelihood w/b transfers an order-one source weight through that
+block. The retained all-shift HS weight is only O(1/b), giving a
+distance O(sqrt(b)) for this motion. It cannot replace the physical
+entropy curvature. This is distinct from the one-factor mixed-Hessian
+obstruction in Section 6 of the predecessor.
+
+8. Replay, scope, and artifact custody
+
+verify.py replays ordinary positive roots, exact Sylvester Hessians,
+actual tensor partial traces, chart inequalities, the closed all-shift
+formula with high precision, an independent real-Hermitian all-shift
+least-squares quadrature, the noncommuting perturbation, and the exact
+Jensen/actual-entropy scaling. Its output is verification.json. The
+finite computations corroborate the analytic proof; the divergence
+is proved above, not inferred from sampled numerical ratios.
+
+No worktree, build, Lean task, external service, or shared-theory write
+was used. No temporary downloads or test copies were created. The
+persistent proof/replay/evidence in this task directory are the intended
+deliverable and remain here. Only the two user-required atomic SSHX
+result/sentinel artifacts are published outside this directory.

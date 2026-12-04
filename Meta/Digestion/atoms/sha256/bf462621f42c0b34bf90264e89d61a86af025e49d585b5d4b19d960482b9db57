@@ -1,0 +1,32 @@
+## 220. The physical paired-block class and its environmental weights
+
+Use exactly the labelled physical experiment (201.1), with $R=\mathbb C^2$, $\dim K=n$, and $d=2n$. Thus $\beta_j>0$, $\alpha_j\ge0$, both vectors sum to one, and the actual global retained source is $P=\sum_j\alpha_j\operatorname{Tr}_K\rho_j$. Every positive-source conditional is supported by its reference; zero-source conditionals may be any supported density. Assume $Q>0$ and $[P,Q]=0$. Conditional source marginals need not agree, and their environmental entries may be coherent.
+
+Choose a common diagonal retained basis and two fixed orthonormal bases $(u_i)_{i=1}^n$, $(v_i)_{i=1}^n$ of the original environment. Assume every reference $T_j$ preserves the mutually orthogonal spaces
+
+$$
+E_i=\operatorname{span}\{|0\rangle\otimes u_i,\ |1\rangle\otimes v_i\},
+\quad B|_{E_i}=\operatorname{diag}(A_i,D_i),\quad cB\le T_j\le CB
+\tag{220.1}
+$$
+
+for a density $B$ of marginal $Q$ and fixed $0<c\le C<\infty$. The supported inverse defining $|\cdot|_B$ acts on $E=\operatorname{supp}B$. Every reference, cell mean and interpolation has this common support. The physical marginal hypothesis is retained explicitly:
+
+$$
+\operatorname{Tr}_KT_j=Q,\qquad
+\sum_i(T_j)_{0u_i,1v_i}\langle v_i,u_i\rangle=0.
+\tag{220.2}
+$$
+
+The off-diagonal entry of the physical partial trace is exactly this complex sum; the diagonal entries are the sums of the two block diagonals. No retained-controlled change of the physical channel is made. The classical-environment case is $u_i=v_i$; the larger class permits coherent and entangled references.
+
+For faithful $P=\operatorname{diag}(p,w)$, $Q=\operatorname{diag}(a,b)$, exchange retained coordinates if necessary so that $x=a/p\ge y=b/w$ and $k=1/y-1/x\ge0$. For singular $P$, use directly the ordering of the finite likelihoods $p/a,w/b$ and their difference $k$. Define
+
+$$
+m_i=\sqrt{\frac{D_i}{A_i+D_i}},\qquad
+e_B(Z)^2=k^2\sum_i m_i^2|Z_{0u_i,1v_i}|^2.
+\tag{220.3}
+$$
+
+An empty block contributes zero. If exactly one of $A_i,D_i$ vanishes, every supported off-diagonal entry vanishes, so that block also contributes zero. For $P=Q$, $k=0$, $\Phi(T)=T$ and all drift statements are immediate.
+

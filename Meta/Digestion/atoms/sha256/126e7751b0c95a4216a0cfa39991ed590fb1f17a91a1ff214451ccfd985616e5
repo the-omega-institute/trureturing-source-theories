@@ -1,0 +1,13 @@
+## 217. Correction: a same-direction counterexample to the diagonal spectral Hessian bridge
+
+This batch continues §§209–216 at source revision a8c53038192a22997cc00fc18f41615553358ccb. Proposition 217.1 disproves the proposed diagonal Hessian inequality (215.1), and Proposition 218.1 disproves the intermediate spectral-seminorm Jensen estimate (215.3). The true-loss drift inequality (215.4) is not refuted: its conditional derivation has lost its premise, but its conclusion remains a separate question. Section 219 gives an explicit faithful noncommuting counterexample. Sections 220–224 replace the unsuccessful spectral bridge by an environmental block-weighted seminorm and prove actual physical grouping for commuting aggregate retained states and common paired two-by-two reference blocks. All earlier manuscript bytes, including historical open statements, remain unchanged.
+
+Throughout this batch logarithms are natural, $\|\cdot\|_1$ is the full trace norm, and $\|\cdot\|_2$ is the Hilbert–Schmidt norm. Retained operators in physical products are tensored with the environmental identity. The ordinary benchmark is always
+
+$$
+L=Q^{-1/2}PQ^{-1/2}\otimes I_K,\qquad \Phi(T)=\sqrt T L\sqrt T.
+\tag{217.1}
+$$
+
+The actual retained $P,Q$, and therefore $L$ and the all-positive-shift observable $S_{P,Q}$ of §210, stay fixed when differentiating or grouping a given experiment.
+

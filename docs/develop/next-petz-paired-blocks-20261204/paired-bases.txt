@@ -1,0 +1,54 @@
+Coherent-reference extension of the block-weighted Petz theorem
+
+Replace the common classical environment basis in proof.txt §§3–5
+by two possibly different fixed orthonormal bases (u_i) and (v_i)
+of the environment K. Require all reference conditionals to preserve
+the two-dimensional mutually orthogonal spaces
+  E_i = span{|0>⊗u_i, |1>⊗v_i}
+in the common diagonal retained basis of P,Q. The chart reference
+B is diagonal on the displayed vectors, with diagonal entries
+A_i,D_i on E_i. Retain the true physical marginal condition Tr_K T_j=Q.
+The same coefficients m_i, e_B, entropy budget, Hessian bound, and
+bounded-output grouping theorem hold, with the same quantitative
+constants. In particular the encoder acts only on the original
+external environment label and the completed ordinary decoder is
+for the actual original states.
+
+The exact reason is that K_u and L act by scalars separately on each
+retained sector. The residual entry from |1>⊗v_i to |0>⊗u_i in the
+physical Sylvester identity therefore has precisely the expression
+of §3. The inverse of C L_B+uI is diagonal in matrix entries for the
+full orthonormal basis (|0>⊗u_i, |1>⊗v_i); that residual entry still
+has denominator C A_i+u. Its proof uses only D_i<=sum_i D_i=b and
+the actual retained P,Q from the unchanged original partial trace.
+The square root and every derivative of Φ along the relative chart
+decompose on the same E_i, so the two by two calculation in §4
+applies as written. Averages, convex interpolation, support and
+relative order all preserve the common E_i decomposition.
+The physical decoder and residual partition in §5 were stated for
+the original partial trace and require no classicality of the
+environment. The theorem follows in the original basis, without
+applying any retained-controlled transformation to the physical
+channel. True marginal Q can require the complex balance constraint
+sum_i (T_j)_(0i,1i) <v_i,u_i>=0, which is kept as a hypothesis.
+
+This extension admits faithful entangled references. For two qubits
+take u_0=|0>, u_1=|1>, v_0=|1>, v_1=|0>. In the even parity block
+(|00>,|11>) use B_0=diag(3/8,3/8) and
+ T_0=[[3/8,1/4],[1/4,3/8]].
+In the odd parity block (|01>,|10>) use T_1=B_1=I/8.
+The retained Q is I/2, and T is faithful with (1/3)B<=T<=(5/3)B.
+The partial transpose on R sends the off-diagonal entry 1/4 to
+the odd parity block, which then has eigenvalue 1/8-1/4=-1/8.
+A separable reference has positive partial transpose, so T is
+entangled. A commuting physical retained P can be any diagonal
+qubit state; for example with P=diag(3/4,1/4), choose the supported
+source P⊗I/2. The example has strictly nonzero Λ=L-(min L)I and
+uses the same two physical qubits, not an added classical register.
+
+For strict score transport the bounded-loss range can be chosen
+universally as D_*=2/3: ordinary input and benchmark are densities,
+so score >6+η implies Δ<4/(6+η)<2/3. Thus in this chart class the
+encoder retains score >6+η/2 with an output dimension depending
+only on fixed core factor dimension, chart constants and η. This
+consequence includes the above class with entangled references.

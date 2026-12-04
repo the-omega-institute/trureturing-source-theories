@@ -1,0 +1,43 @@
+**Theorem 222.1 (Block-weighted diagonal Hessian).** There is a finite constant $C_1=C_1(c,C,n)$ such that every $T$ preserving the paired blocks with $cB\le T\le CB$ and every Hermitian $J$ preserving those blocks and supported on $E$ satisfy
+
+$$
+\|D^2\Phi(T)[J,J]\|_1
+\le C_1\bigl(|J|_B e_B(J)+|J|_B^2e_B(T)\bigr).
+\tag{222.1}
+$$
+
+Here $P,Q,B$ stay fixed. The within-class Hessian statement needs no condition $\operatorname{Tr}_KJ=0$, although physical cell directions satisfy it. The constant contains no positive spectral minimum.
+
+*Proof.* In a full block put $A=A_i>0$, $D=D_i>0$, $S=A+D$, $m=\sqrt{D/S}$ and
+
+$$
+T_i=\begin{pmatrix}A\alpha&\sqrt{AD}\,z\\
+\sqrt{AD}\,\overline z&D\beta\end{pmatrix},\qquad
+J_i=\begin{pmatrix}A\alpha'&\sqrt{AD}\,z'\\
+\sqrt{AD}\,\overline{z'}&D\beta'\end{pmatrix}.
+$$
+
+The normalized $T_i$ lies between $cI$ and $CI$, and its normalized direction has norm at most $j=|J|_B$, bounding each entry derivative by $j$. Set
+$\delta=\sqrt{\alpha\beta-|z|^2}$, $Z=\sqrt{AD}z$ and $U=A\alpha+D\beta+2\sqrt{AD}\delta$.
+Then $c\le\delta\le C$ and $c\le U/S\le2C$. Differentiating the quadratic determinant and its square root on $[c^2,C^2]$ bounds $\delta',\delta''$ by constants depending only on $c,C$ times $j,j^2$. The same bounds hold for $U/S$ and its reciprocal, since $\sqrt{AD}/S\le1/2$.
+
+With $l_0=p/a$ and $L=l_0I+k\Pi_1$, subtract the affine terms $l_0T_i$ and $k\operatorname{diag}(0,D\beta)$ from $\Phi(T_i)$. Formula (218.3) gives the exact remainder
+
+$$
+k\begin{pmatrix}|Z|^2/U&ZR\\
+\overline ZR&-|Z|^2/U\end{pmatrix},
+\qquad R=\frac{D\beta+\sqrt{AD}\delta}{U}.
+\tag{222.2}
+$$
+
+Both $D/S$ and $\sqrt{AD}/S$ are at most $m$, so $R,R',R''$ are bounded by constants times $m,mj,mj^2$. Since $Z$ is affine, $(ZR)''$ is bounded by a constant times $m(|Z'|j+|Z|j^2)$. Differentiating $|Z|^2/U$ bounds its second derivative by a constant times
+
+$$
+S^{-1}(|Z'|^2+|Z'||Z|j+|Z|^2j^2)
+\le C_2m(|Z'|j+|Z|j^2),
+$$
+
+using $|Z'|/S\le mj$ and $|Z|/S\le Cm$. The two-by-two trace norm is at most twice the sum of the diagonal and off-diagonal magnitudes in (222.2). Sum over blocks and use $\sum_i km_i|Z_i'|\le\sqrt n\,e_B(J)$ and $\sum_i km_i|Z_i|\le\sqrt n\,e_B(T)$. Rank-zero and rank-one blocks have only affine supported contributions. This proves (222.1), also for singular $P$. $\square$
+
+In (217.3), $m_0^2=1/2$ and the first block alone contributes $k^2z^2/2\to1/32$ to $e_B(J)^2$. This weight retains the environmental scale missed by $d_S$, while Theorem 221.1 controls it by the actual loss.
+

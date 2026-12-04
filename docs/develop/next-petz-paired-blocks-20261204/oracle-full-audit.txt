@@ -1,0 +1,360 @@
+Independent mathematical auditOverall verdict: the original diagonal Petz Hessian estimate is genuinely false, but the proposed block-weighted replacement has a sound mathematical mechanism and survives the main two-by-two tests. The counterexample in §1 is effective even after correcting the target from  $d_S(J)^2$  to  $|J|_B d_S(J)$ . The physical-source construction in §2 also gives a genuine finite-displacement obstruction, not merely an infinitesimal Hessian obstruction.My assessment separates three questions:Whether the displayed finite-dimensional calculations are correct.Whether they imply the claimed uniform estimates.Whether the estimates suffice for the completed physical grouping and score-transport theorem.The first question has several positive answers. The second is substantially positive for §§3–4. The third still requires care concerning the exact supported decoder identities and the signed-residual partition.1. Same- $Q$  counterexampleVerdict: Valid counterexampleLet
+$$a=1-b,\qquad z=b/2,\qquad
+L=\begin{pmatrix}1/(2a)&0\\0&1/(2b)\end{pmatrix}.$$
+In the first environment block,
+$$B_0=zI,\qquad J_0=zX.$$
+The square-root expansion is
+$$\sqrt{B_0+tJ_0}
+=\sqrt z\left(I+\frac t2X-\frac{t^2}{8}I
++O(t^3)\right).$$
+Consequently,
+$$D^2\Phi(B)[J,J]_0
+=\frac z2(XLX-L)
+=\frac{zk}{2}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix},$$
+where
+$$k=\frac1{2b}-\frac1{2a}
+=\frac{a-b}{2ab}.$$
+Thus
+$$\boxed{
+\|D^2\Phi(B)[J,J]_0\|_1
+=zk=\frac{a-b}{4a}\longrightarrow\frac14.
+}$$
+The second block cannot cancel this contribution: the Hessian is block diagonal in the environment decomposition, and the trace norm of a direct sum is additive.The relative norm calculation is also correct:
+$$|J|_B
+=\max\left\{1,\sqrt{\frac z{a-z}}\right\}=1.$$
+The retained marginal of  $J$  vanishes, and the reference is exactly sufficient. Therefore
+$$d_S(B)=0.$$
+The decisive point is the asymptotic behavior of the retained-only seminorm:
+$$d_S(J)^2=b^2s(2a,2b)\sim\frac b4,$$
+hence
+$$d_S(J)\sim\frac{\sqrt b}{2}.$$
+This disproves not only a proposed estimate involving  $d_S(J)^2$ , but also the corrected target
+$$\|D^2\Phi(B)[J,J]\|_1
+\le C\bigl(
+|J|_B d_S(J)+|J|_B^2d_S(B)
+\bigr).$$
+Indeed, its right-hand side tends to zero while its left-hand side tends to  $1/4$ .Important distinction: the failure is not caused by an uncontrolled reference condition number in the relative chart. The reference is faithful, and the fixed chart constants  $c=1/2,C=3/2$  are available. The missing information is the environmental distribution of the retained off-diagonal perturbation.This is a genuine failure of the proposed seminorm, not a defect in a particular proof of its estimate.2. Physical two-label drift and actual entropy lossVerdict: Valid obstructionThis construction correctly uses the actual source conditionals
+$$\rho_+=\rho_-=r_B,
+\qquad
+\alpha_+=\alpha_-=\beta_+=\beta_-=\frac12.$$
+It does not replace them by  $\Phi(T_\pm)$ . That distinction matters.For a two-by-two positive matrix
+$$T=\begin{pmatrix}A&c\\\bar c&D\end{pmatrix},$$
+write
+$$U=A+D+2\sqrt{AD-|c|^2}.$$
+The positive square root is
+$$\sqrt T=\frac{T+\sqrt{\det T}\,I}{\sqrt U}.$$
+In particular,
+$$\sqrt T\,\Pi_1\sqrt T
+=
+\begin{pmatrix}
+|c|^2/U&
+c(D+\sqrt{\det T})/U\\
+\bar c(D+\sqrt{\det T})/U&
+D-|c|^2/U
+\end{pmatrix}.$$
+The two signs of  $c$  cancel the off-diagonal average. The remaining diagonal displacement is
+$$k|c|^2/U.$$
+Applying this to the two blocks gives exactly the displayed drift:
+$$\|\Phi(B)-\tfrac12\Phi(T_+)-\tfrac12\Phi(T_-)\|_1
+=
+2kh^2z^2(U_0^{-1}+U_1^{-1}).$$
+The limiting calculation uses
+$$U_0=2z(1+\sqrt{1-h^2}),
+\qquad U_1\longrightarrow a$$
+and yields
+$$\boxed{
+\lim_{b\downarrow0}\text{drift}
+=\frac{1-\sqrt{1-h^2}}4.
+}$$
+This is positive for every fixed  $h>0$ .The entropy calculation has an independent check. In block zero,
+$$\frac12(\log T_{+,0}+\log T_{-,0})
+=
+\left(\log z+\frac12\log(1-h^2)\right)I.$$
+Since
+$$\operatorname{Tr}(r_B)_0=\frac1{4a},$$
+the block-zero loss is
+$$-\frac{\log(1-h^2)}{8a}.$$
+For block one, operator concavity of the logarithm gives
+$$\frac12(\log T_{+,1}+\log T_{-,1})
+\le \log B_1.$$
+Thus its loss is nonnegative. The stated resolvent estimate also gives an  $O(b)$  upper bound for fixed  $h$ .Therefore
+$$\boxed{
+\Delta\longrightarrow-\frac18\log(1-h^2).
+}$$
+As  $h\downarrow0$ ,
+$$\text{drift}\sim\frac{h^2}{8},
+\qquad
+\Delta\sim\frac{h^2}{8}.$$
+The finite-cell construction is particularly important: it shows that the obstruction is not removed by replacing a differential Hessian argument with a finite Jensen argument.Conclusion: a direct bridge from the original all-shift seminorm to physical grouping loss cannot be correct.3. Block-weighted physical entropy budgetVerdict: Core estimate valid, with a boundary-case gapThis is the strongest part of the proposed replacement.3.1 Heterogeneous coefficientsThe correct likelihood parameter is
+$$\ell_j=\frac{\alpha_j}{\beta_j},
+\qquad M_j=\max(1,\ell_j).$$
+The useful identity is
+$$\sum_j\beta_jM_j
+=\sum_j\max(\alpha_j,\beta_j)
+=1+\operatorname{TV}(\alpha,\beta)
+\le2.$$
+This is exactly the estimate needed to avoid assuming matched weights.In particular, it is not legitimate to replace all  $\ell_j$  by one common coefficient. The proposed proof correctly retains the individual  $M_j$ .3.2 Full supported loss lower boundThe variational identity is correctly oriented. If
+$$0<H\le G,$$
+then, on the appropriate supported range,
+$$\langle E,G^{-1}E\rangle
+\le \langle E,H^{-1}E\rangle.$$
+The pseudoinverse formulation is also valid when  $E\in\operatorname{ran}G$ , with the variational supremum taken over the supported space.Consequently, if the stated superoperator comparison
+$$\mathcal H_{j,u}
+\le M_j(C L_B+uI)$$
+is indeed the operator comparison supplied by (209.3), the inverse comparison has the correct direction.This is important: the proof uses the full physical Sylvester residual and only subsequently discards nonnegative contributions. It does not replace the source by a convenient reference-derived state.3.3 The interval  $[y,2y]$ The proposed minimization is correct.Put  $t=u/y$ . The residual contains
+$$X_0-Z\left(\frac1x+\frac{k}{1+t}\right).$$
+For every complex  $X_0/Z$ , including the case  $Z=0$ , the integrated squared residual satisfies
+$$\begin{aligned}
+&\int_1^2
+\left|X_0-Z\left(\frac1x+\frac{k}{1+t}\right)\right|^2dt\\
+&\qquad\ge
+|Z|^2 k^2
+\int_1^2
+\left(\frac1{1+t}-\log\frac32\right)^2dt.
+\end{aligned}$$
+The minimizer is the mean of the real function  $1/(1+t)$ . Thus the constant
+$$v_0=
+\int_1^2
+\left(\frac1{1+t}-\log\frac32\right)^2dt$$
+is strictly positive.The other estimates are
+$$\frac{x}{x+u}\ge\frac13
+\quad (x\ge y,\ y\le u\le2y)$$
+and
+$$M_j(CA_i+u)\le M_j(CA_i+2y).$$
+Combining them gives the stated factor  $v_0/9$ . I find no missing factor of two in this calculation.3.4 The environmental comparisonThe key inequality
+$$\frac{y}{CA_i+2y}
+\ge
+\frac1{\max(C,2)}
+\frac{D_i}{A_i+D_i}$$
+is correct when  $0\le D_i\le y$ .Indeed, after clearing denominators, it suffices to use  $D_i\le y$  and  $\max(C,2)\ge C,2$ .Therefore the displayed entropy budget follows:
+$$\boxed{
+c_*(C)
+\sum_j\frac{\beta_j}{M_j}e_B(T_j)^2
+\le\Delta,
+\qquad
+c_*(C)=\frac{v_0}{9\max(C,2)}.
+}$$
+Cauchy–Schwarz then gives
+$$\boxed{
+\sum_j\beta_j e_B(T_j)
+\le\sqrt{\frac{2\Delta}{c_*(C)}}.
+}$$
+This establishes the desired dependence on heterogeneous coefficients.3.5 Important gap: zero reference label probabilitiesThere is one boundary case not covered by the displayed proof.The statement permits zero source probabilities, but it also appears to permit zero reference probabilities.If
+$$\beta_j=0,\qquad\alpha_j>0,$$
+then
+$$\ell_j=\alpha_j/\beta_j$$
+is undefined, and the finite- $M_j$  Sylvester comparison cannot be applied as written.The formal expression
+$$\beta_jM_j=\max(\alpha_j,\beta_j)$$
+suggests the correct limiting convention, but does not prove the identity or the budget at that boundary.Required repair: approximate the label weights by strictly positive reference weights, establish the estimate uniformly, and pass to the limit using continuity of the actual grouped loss and the finite-dimensional supported expressions. Alternatively, state the theorem with  $\beta_j>0$ .This is a repairable gap, not a counterexample to the proposed bound.3.6 Singular retained  $P$ Verdict: Valid limiting strategyThe proposed regularization is appropriate:
+$$P_\varepsilon=(1-\varepsilon)P+\varepsilon Q.$$
+Because  $Q>0$ , this is faithful. Furthermore,
+$$\frac{p_\varepsilon}{a}
+-\frac{w_\varepsilon}{b}
+=
+(1-\varepsilon)
+\left(\frac pa-\frac wb\right).$$
+Thus the ordered coefficient  $k$  is multiplied by  $1-\varepsilon$ , and the same retained-coordinate indexing can be maintained.There is no need for a uniform positive lower eigenvalue bound on  $P$ .The limiting argument does require that the regularized source and reference remain in the same supported finite-dimensional setting and that the entropy is continuous there. Under the stated faithful-reference and support hypotheses, this is reasonable.I would make one improvement to the written proof: explicitly define the regularized conditional source states and show that the physical channel, reference, and source marginals converge to the original ones. Merely writing that the full source is mixed with the reference does not spell out this construction.4. Two-by-two Hessian estimateVerdict: Correct mechanism and scalingThis is a genuine replacement for the failed diagonal Hessian estimate.Write
+$$\Phi(T)=l_0T+k\sqrt T\,\Pi_1\sqrt T.$$
+The first term is affine. All curvature comes from the second.For
+$$T=\begin{pmatrix}
+A\alpha&\sqrt{AD}\,z\\
+\sqrt{AD}\,\bar z&D\beta
+\end{pmatrix},$$
+put
+$$Z=\sqrt{AD}\,z,\qquad
+\delta=\sqrt{\alpha\beta-|z|^2},$$
+and
+$$U=A\alpha+D\beta+2\sqrt{AD}\,\delta.$$
+The exact identity is
+$$\sqrt T\,\Pi_1\sqrt T
+=
+\begin{pmatrix}
+|Z|^2/U&ZR\\
+\bar ZR&D\beta-|Z|^2/U
+\end{pmatrix},
+\qquad
+R=\frac{D\beta+\sqrt{AD}\delta}{U}.$$
+This identity is the right starting point because it isolates all nonlinear behavior into the off-diagonal entry and a quadratic diagonal correction.4.1 Uniform two-by-two constantsFrom
+$$cI\le B^{-1/2}TB^{-1/2}\le CI$$
+one obtains uniform bounds on  $\alpha,\beta,z,\delta$ , with
+$$c\le\delta\le C.$$
+Also,
+$$c\le U/(A+D)\le2C,$$
+and
+$$\frac{\sqrt{AD}}{A+D}
+\le \sqrt{\frac D{A+D}}=m.$$
+Differentiating the determinant and square root is legitimate uniformly because  $\delta\ge c$ .Thus, with  $j=|J|_B$ ,
+$$|R|\le C_2m,\qquad
+|R'|\le C_2mj,\qquad
+|R''|\le C_2mj^2.$$
+These are the essential estimates. They do not require an upper bound on the original positive spectra  $A,D$ .For the off-diagonal entry,
+$$(ZR)''
+=2Z'R'+ZR'',$$
+which yields
+$$|(ZR)''|
+\le C_3m\bigl(|Z'|j+|Z|j^2\bigr).$$
+For the diagonal correction,
+$$q=\frac{|Z|^2}{U},$$
+the second derivative is controlled by
+$$|q''|
+\le C_4\frac1{A+D}
+\left(
+|Z'|^2+|Z'||Z|j+|Z|^2j^2
+\right).$$
+Using
+$$\frac{|Z'|}{A+D}\le mj,\qquad
+\frac{|Z|}{A+D}\le Cm$$
+gives the same structural bound.Finally, summing over environment blocks and using Cauchy–Schwarz produces
+$$\boxed{
+\|D^2\Phi(T)[J,J]\|_1
+\le C_1
+\left(
+|J|_B e_B(J)+|J|_B^2e_B(T)
+\right).
+}$$
+The dimension dependence arises from summing the blockwise estimates. This is compatible with the proposed  $C_1(c,C,\dim K)$ .4.2 Diagonal and rank-deficient blocksThe rank-zero and rank-one treatment is correct under the supported-chart condition.If  $B_i$  has rank one and  $cB_i\le T_i\le CB_i$ , then  $T_i$  has exactly the same support. Supported directions cannot introduce a new off-diagonal component in that block. The square-root map is affine there.There is no need to extend the two-by-two formula by dividing by a vanishing determinant.For  $k=0$ , the whole map is affine:
+$$\Phi(T)=l_0T.$$
+The proposed Hessian bound also correctly vanishes.4.3 A presentational issueThe proof should explicitly state that the normalized direction bound
+$$\|B_i^{-1/2}J_iB_i^{-1/2}\|_{\mathrm{op}}
+\le |J|_B$$
+is being used blockwise on the supported space.It should also distinguish the two uses of  $e_B$ : the first term measures the off-diagonal part of the direction, whereas the second measures the off-diagonal part of the base point.This distinction is mathematically essential. The estimate is not a disguised version of the failed  $d_S$ -estimate.The counterexample itself demonstrates the improvement:
+$$e_B(J)^2
+\ge k^2m_0^2z^2
+\longrightarrow\frac1{32}.$$
+Thus the new seminorm sees exactly the environmental scale that the old seminorm lost.5. Deterministic physical grouping and score transportVerdict: Conditional theorem; several dependencies need explicit closureThe proposed grouping argument is structurally appropriate. In particular, it uses the correct order of operations:Cover the reference family in the relative  $B$ -norm.Refine by the actual physical signed-residual partition.Bound the nonlinear Jensen remainder using the new block-weighted Hessian estimate.Apply the completed physical decoder.Transport the strict score by trace-norm estimates.This avoids the invalid step of trying to infer physical drift directly from the old all-shift seminorm.5.1 Relative netFor every reference,
+$$cB\le T_j\le CB.$$
+Consequently, the normalized matrices
+$$B^{-1/2}T_jB^{-1/2}$$
+belong to a bounded subset of a fixed finite-dimensional real vector space on the common support.A maximal  $r/2$ -separated net therefore has a covering number bounded in terms of
+$$d,\ c,\ C,\ r.$$
+Convexity preserves the chart inequalities:
+$$cB\le S_b\le CB.$$
+This part is correct, including the common-support formulation.5.2 Jensen remainderThe proposed Taylor remainder is
+$$W_b=
+\sum_j\lambda_j
+\int_0^1(1-t)
+D^2\Phi(S_b+tD_j)[D_j,D_j]\,dt.$$
+Using the new Hessian estimate gives
+$$\begin{aligned}
+\|W_b\|_1\le C_1\bigg[
+&\left(\frac r2+\frac{r^2}{6}\right)
+\sum_j\lambda_j e_B(D_j)\\
+&+\frac{r^2}{2}e_B(S_b)
+\bigg].
+\end{aligned}$$
+The constants are consistent:
+$$\sum_j\lambda_j e_B(D_j)
+\le2\sum_j\lambda_j e_B(T_j),$$
+and
+$$e_B(S_b)\le\sum_j\lambda_j e_B(T_j).$$
+Therefore the resulting coefficient is
+$$r+\frac{5r^2}{6}.$$
+After summation over cells, the entropy budget yields
+$$\boxed{
+\sum_b\beta_b\|W_b\|_1
+\le
+C_1\sqrt{\frac2{c_*}}
+\left(r+\frac{5r^2}{6}\right)\sqrt\Delta.
+}$$
+I find no error in the Taylor integration or the coefficient  $5/6$ .There is, however, a distinction worth preserving: this estimates the reference-side nonlinear Jensen remainder. It does not, by itself, estimate the difference between the actual source and reference after grouping. That is why the physical signed-residual partition is necessary.5.3 Heterogeneous weights and the physical partitionThe proof correctly avoids treating
+$$\lambda_j=\frac{\beta_j}{\beta_b}$$
+as the source weights.When  $\alpha_j\ne\beta_j$ , the grouped source conditional is generally not the reference-weighted average. The signed-residual partition must control precisely this discrepancy.I therefore regard the claimed bound as dependent on the actual content of (201.5) and (201.6), not merely on the Taylor estimate.In particular, the following two facts must hold with the same physical grouping:The first decoder error is bounded by  $2z\sqrt\Delta$ .The residual norms satisfy
+\[
+\sum_b\beta_b|\bar F_b|_1
+\le\sum_j\beta_j|F_j|_1
+=O(\sqrt\Delta).
+\]If these are the established supported physical identities, the heterogeneous weights cause no further difficulty.If instead the residual partition is proved only for matched label weights, the present argument does not establish the general theorem.5.4 Actual decoderVerdict: Correct transport calculation, conditional on the supported decoder lemmaThis is an important positive feature: the proposed decoder acts on the original external environment label. It does not require a retained-controlled basis change or an artificial physical register.The relative-order estimate gives
+$$\|V_j-I\|\le\delta_r,
+\qquad
+\delta_r=C_d r/c.$$
+Expanding the conjugation,
+$$F_j-V_jF_jV_j^*
+=(I-V_j)F_j+V_jF_j(I-V_j^*),$$
+hence
+$$\boxed{
+\|F_j-V_jF_jV_j^*\|_1
+\le(2+\delta_r)\delta_r\|F_j\|_1.
+}$$
+The coefficient is correct.Averaging over the labels and using the residual bound gives an  $O(r)\sqrt\Delta$  contribution.Combining this with the Jensen and signed-residual errors yields
+$$\|\rho-D_\sigma M\rho\|_1
+\le
+\left[
+2z+
+O\left(
+r+\frac{r^2}{c_*}
++\frac{r}{c}
+\right)
+\right]\sqrt\Delta,$$
+where constants depend on the fixed chart and dimension parameters.Thus, choosing  $r,z$  sufficiently small achieves the claimed arbitrary coefficient  $a_*>0$ .The exact equality
+$$D_\sigma(Y_T)=Y$$
+is a separate requirement of the completed decoder identity. It should not be inferred from the approximation estimate.5.5 Strict-score transportThe score calculation is correct under the stated score and contraction conventions.If the input score is greater than  $6+\eta$ , and
+$$\Delta\le \frac4{6+\eta},$$
+then, for density inputs and benchmarks,
+$$\Delta<\frac23.$$
+Choose
+$$a_*<
+\sqrt{6+\eta}-\sqrt{6+\eta/2}.$$
+The trace-distance error then preserves the strict inequality
+$$\operatorname{score}_{\rm out}>6+\eta/2.$$
+The dimension bound depends on the fixed core dimension, chart parameters, and  $\eta$ , not on the original number of external labels.Scope qualification: this is a compression/transport theorem conditional on an input already in the above-six class. It does not construct such an input. The distinction in the proposed text is correct.6. Paired-basis coherent-reference extensionVerdict: The two-by-two extension is valid under the stated orthogonal-decomposition hypothesesThis extension is more substantial than simply changing notation for a classical environment.Let
+$$e_{0i}=|0\rangle\otimes u_i,\qquad
+e_{1i}=|1\rangle\otimes v_i.$$
+The family
+$$\{e_{0i},e_{1i}\}_i$$
+is an orthonormal basis of the full physical system. The spaces  $E_i$  are mutually orthogonal and exhaust the system.This is the key observation.6.1 Physical partial traceFor a block
+$$T_i=
+\begin{pmatrix}
+A_i&Z_i\\
+\overline Z_i&D_i
+\end{pmatrix}_{E_i},$$
+the retained off-diagonal marginal receives the contribution
+$$Z_i\langle v_i,u_i\rangle.$$
+Consequently, the physical marginal constraint is
+$$\sum_i Z_i\langle v_i,u_i\rangle=0.$$
+The complex conjugation depends on the matrix-element convention, but the vanishing condition is invariant.The important fact is that this constraint is not being discarded. It is an additional constraint on the allowed reference matrices.6.2 The full Sylvester operatorThe operator
+$$L=Q^{-1/2}PQ^{-1/2}\otimes I_K$$
+acts by the scalar  $p/a$  on the entire retained-zero sector and by  $w/b$  on the retained-one sector.It is therefore diagonal in the paired basis, even though the environment bases differ.The inverse comparison with  $CL_B+uI$  is consequently diagonal on matrix entries in this basis.The selected entry
+$$(e_{0i},e_{1i})$$
+has the same comparison denominator  $CA_i+u$  and the same coefficient difference  $k$  as in the classical calculation.The proof does not require applying a retained-controlled unitary to the physical channel.This addresses the most important potential objection to the paired-basis construction.6.3 Square-root decompositionBecause every reference preserves  $E_i$ ,
+$$\sqrt T=\bigoplus_i\sqrt{T_i}.$$
+The same decomposition holds for the first and second derivatives along a relative-chart line.Thus the two-by-two calculation of §4 applies independently on each  $E_i$ .The partial-trace marginal constraint does not interfere with the derivative calculation. It restricts the allowed directions but does not change the block formula.6.4 Entangled exampleVerdict: Example is correctThe proposed example has
+$$B_0=\frac38I,\qquad B_1=\frac18I,$$
+and
+$$T_0=
+\begin{pmatrix}
+3/8&1/4\\
+1/4&3/8
+\end{pmatrix},
+\qquad T_1=\frac18I.$$
+Its total trace is one, and its retained marginal is
+$$Q=\frac12I.$$
+The eigenvalues of  $T_0$  are
+$$\frac58,\qquad\frac18,$$
+while those of  $B_0$  are  $3/8,3/8$ .The relative eigenvalue ratios are therefore
+$$\frac53,\qquad\frac13.$$
+The odd block has relative eigenvalues equal to one. Hence
+$$\boxed{\frac13B\le T\le\frac53B.}$$
+After partial transpose, the  $1/4$  off-diagonal entry moves to the odd-parity block. Its eigenvalues become
+$$\frac38,\qquad-\frac18.$$
+Thus the partial transpose is not positive, proving entanglement.This establishes that the paired-basis class genuinely includes faithful entangled references. It is not merely a classical environment with a relabelling.6.5 Remaining scope restrictionThe argument depends on all reference conditionals preserving the same fixed decomposition  $E_i$ .It does not establish the theorem for arbitrary coherent references. In particular, it does not cover:Reference matrices coupling different  $E_i$ .A reference family without a common paired orthogonal decomposition.A noncommuting retained  $P,Q$  pair.An arbitrary change of environment basis separately for each label.The proposed text correctly keeps these extensions open.7. Consolidated verdictsItemVerdictPrincipal finding§1: same- $Q$  counterexampleValidRefutes both squared and corrected linear  $d_S(J)$  Hessian bounds§2: actual physical sourceValidUses  $\rho_\pm=r_B$ , equal weights, and produces nonvanishing physical drift§2: true entropy lossValidLimit is  $-\log(1-h^2)/8$ §3: full supported lossValid conditionallyCorrect inverse comparison and two-by-two minimization§3: heterogeneous coefficientsValid $\sum\beta_jM_j\le2$  is exactly the required estimate§3: singular  $P$ Valid conditionallyFaithful regularization preserves the ordered coefficient§3: zero source probabilitiesValid $\alpha_j=0,\beta_j>0$  causes no difficulty§3: zero reference probabilitiesNeeds extensionThe displayed likelihood-ratio proof does not cover  $\beta_j=0,\alpha_j>0$ §4: two-by-two HessianValidCorrect nonlinear decomposition and environmental scaling§4: singular environment blocksValidSupported rank-one blocks are affine§5: relative netValidFinite-dimensional packing is uniform§5: Jensen remainderValidTaylor coefficients, including  $5/6$ , are correct§5: physical signed-residual partitionConditionalRequires the full heterogeneous-weight versions of (201.5)–(201.6)§5: actual decoderValid conditionallyConjugation error estimate is correct§5: strict-score transportValid conditionallyCorrect square-root threshold and dimension dependencePaired-basis extensionValidSame full physical partial trace, no controlled basis changeEntangled-reference exampleValidPPT obstruction and relative chart bounds check out8. What I would require before accepting the complete theoremThere are four specific proof obligations.A. Close the zero-reference-weight boundary.Either impose  $\beta_j>0$  explicitly or give the limiting argument for zero reference weights. This is the clearest actual omission in §3.B. Display the heterogeneous physical decoder identities.The proof should explicitly state that (201.5) and (201.6) apply with arbitrary  $\alpha_j,\beta_j$ , including  $\alpha_j=0$ , and with coherent source conditionals. The Jensen calculation alone cannot supply this.C. State the supported superoperator comparison in full.The key estimate is
+$$\mathcal H_{j,u}
+\le M_j(C L_B+uI).$$
+It should be written as an inequality of positive quadratic forms on the actual supported operator space, with the residual-range condition stated. This eliminates ambiguity about which inverse and pseudoinverse are being compared.D. Keep the decoder equality separate from approximate transport.Prove
+$$D_\sigma(Y_T)=Y$$
+from the completed physical decoder identity itself. Do not derive it from the small trace-distance error.These are closure requirements, not reasons to discard the block-weighted approach.9. Final mathematical conclusionThe important conceptual change is that the correct Hessian control is not determined by retained-only displacement.It must retain the environmental allocation of the off-diagonal direction:
+$$e_B(J)^2
+=
+k^2\sum_i
+\frac{D_i}{A_i+D_i}
+|J_{(0i,1i)}|^2.$$
+The original counterexample has
+$$d_S(J)\longrightarrow0,
+\qquad
+|J|_B=1,$$
+but
+$$e_B(J)^2\longrightarrow\frac1{32}.$$
+The new entropy budget controls precisely this missing quantity:
+$$\sum_j\beta_j\frac{e_B(T_j)^2}{M_j}
+\lesssim\Delta.$$
+That gives the correct bridge from physical entropy loss to nonlinear grouping.My overall judgment: the counterexample and physical obstruction are established; the block-weighted entropy budget and two-by-two Hessian estimate are mathematically credible and, under their stated supported identities, correct. The deterministic grouping theorem is a strong conditional result, with the heterogeneous decoder identities and zero-reference-weight boundary still needing explicit closure. The paired-basis extension passes the central algebraic and entanglement tests.I would retain the proposed theorem as the main research direction, but would not yet label §§3–5 an unconditional complete proof.One important boundary should remain explicit: none of these arguments proves the existence of an above-six seed or extends the result to arbitrary coherent reference environments.
