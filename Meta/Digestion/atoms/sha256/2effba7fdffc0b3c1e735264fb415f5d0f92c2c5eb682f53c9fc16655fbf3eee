@@ -1,0 +1,89 @@
+**Lemma 19.1 (Poisson bounds, continuation and the full local form).**
+For a smooth real potential $V$ with invertible Dirichlet realization
+$A_V=-\Delta+V$, its Poisson kernel obeys
+
+$$
+|P_V(x,y)|\le C\frac{\operatorname{dist}(x,\Sigma)}{|x-y|^n},
+\qquad \sup_{x\in B}\int_\Sigma|P_V(x,y)|\,dS_g(y)\le C.
+\tag{19.8}
+$$
+
+No coercivity is required; constants can deteriorate near resonance.
+If $z$ is smooth and analytic across a connected relatively open
+$A\subset\Sigma$, and $\mu$ is outside the background Dirichlet
+spectrum, then
+
+$$
+K_z(y,x)=\int_B z(\xi)P_\mu(\xi,y)P_\mu(\xi,x)\,d\xi
+\tag{19.9}
+$$
+
+is separately real analytic on $A\times A$ off the diagonal. Vanishing
+on $N\times D$, for $D,N\subset A$, implies vanishing of the entire
+local bilinear form on $A\times A$, including overlapping trace tests.
+The same assertion holds for the difference of two potential DN maps
+when both smooth nonresonant potentials are analytic across $A$.
+Individual potential DN kernels are separately analytic off the
+diagonal there, although they are not $L^1$ kernels.
+
+*Proof.* For fixed $T>0$ use the finite-time heat decomposition
+
+$$
+A_V^{-1}=\int_0^T e^{-tA_V}\,dt+A_V^{-1}e^{-TA_V}.
+\tag{19.10}
+$$
+
+Integrating short-time boundary Gaussian estimates for the first
+kernel gives (19.8). The second term has a smooth Dirichlet kernel;
+after taking its normal derivative in the boundary variable it still
+vanishes at the boundary in the interior variable and is bounded by
+$C\operatorname{dist}(x,\Sigma)$. Finite negative eigenvalues cause
+no difficulty at fixed $T$. This is not a claim that a generic
+resolvent difference has a globally smooth Poisson kernel.
+
+Tonelli's theorem now gives
+
+$$
+\int_{\Sigma\times\Sigma}\int_B
+ |z(\xi)P_\mu(\xi,y)P_\mu(\xi,x)|\,d\xi\,dS_g(y)dS_g(x)
+ \le C^2\|z\|_{L^1(B)}.
+\tag{19.11}
+$$
+
+Consequently (19.9) represents the full bilinear form
+$T_z(f,\psi)=\int_BzP_\mu fP_\mu\psi$ for all smooth traces, not just
+disjoint ones. There is no additional distribution on the diagonal.
+For fixed $x$, let $v=R_\mu[zP_\mu(\cdot,x)]$, where $R_\mu$ is the
+zero-Dirichlet inverse, interpreted via its Green kernel if needed.
+The source is integrable at $x$. Near any $y\in A\setminus\{x\}$,
+the Poisson solution has analytic equation and zero analytic boundary
+data; hence the source and $v$ extend analytically by local analytic
+Dirichlet regularity. Green's identity gives
+$K_z(y,x)=-\partial_\nu v(y)$. Symmetry supplies the other variable.
+
+For two potentials, the full Alessandrini difference kernel is
+
+$$
+H(y,x)=\int_B(V_1-V_2)(\xi)
+                     P_{V_1}(\xi,y)P_{V_2}(\xi,x)\,d\xi.
+\tag{19.12}
+$$
+
+The two versions of (19.8) prove it is $L^1$ on the entire boundary
+square and represents the DN difference for all smooth traces. The
+resolvent $R_{V_1}[(V_1-V_2)P_{V_2}(\cdot,x)]$ proves analyticity in
+the first variable off $x$; symmetry of the DN difference proves it
+in the other. Individual DN kernels have the corresponding local
+analyticity by applying boundary regularity to their Poisson kernels.
+
+The dimension of $A$ is $n-1\ge2$, so removing one point leaves it
+connected. Fix $x\in D$ and continue the zero function from $N$ to
+$A\setminus\{x\}$ in $y$. Then fix any $y\in A$ and continue in $x$
+from $D\setminus\{y\}$ to $A\setminus\{y\}$. This proves zero off the
+diagonal. For (19.9) and (19.12), the $L^1$ representation and the
+measure-zero diagonal imply zero of the full local form. Separate
+analyticity suffices. Analytic multiplication by endpoint weights
+also preserves the off-diagonal continuation, even when the weighted
+scalar map is not symmetric. The $L^1$ conclusion is used only for
+the unweighted difference kernels just proved to have that property.
+

@@ -1,0 +1,49 @@
+**Theorem 19.6 (Exact Picard criterion and the scale-plus-control nullspace).**
+Let $(\sigma_j,u_j,v_j)$ be all nonzero singular triplets of $A_s$:
+$\sigma_j>0$, the $u_j$ span $(\ker A_s)^\perp$ and the $v_j$ span
+$\overline{\operatorname{Ran}A_s}$. There is a solution of (19.27)
+in the specified $X_s$ if and only if both
+
+$$
+y_b\perp\ker A_s^*,\qquad
+\sum_j\frac{|\langle y_b,v_j\rangle_Y|^2}{\sigma_j^2}<\infty.
+\tag{19.29}
+$$
+
+All solutions are
+
+$$
+h=h_*+k,\qquad
+h_* =\sum_j\frac{\langle y_b,v_j\rangle_Y}{\sigma_j}u_j,
+\qquad k\in\ker A_s.
+\tag{19.30}
+$$
+
+More generally $z=E(\tau b+h)$ has zero full physical derivative
+exactly when $A_sh=\tau y_b$. If $y_b\notin\operatorname{Ran}A_s$,
+the null tangents have $\tau=0$, $h\in\ker A_s$. If it is in the
+range, they are exactly $E(\tau(b+h_*)+k)$. For the disjoint-cap
+space $\ker A_s=0$: thus failure of (19.29) is equivalent to
+injectivity of the scale-plus-control family; success gives precisely
+one null line and a unique compensator.
+
+*Proof.* Expand a putative solution in the singular vectors and its
+kernel component. Orthogonality gives the first condition and Parseval
+gives the second. Conversely (19.29) makes the series (19.30) converge
+in $X_s$, and continuity maps it to the expansion of $y_b$ in the
+range closure. The perpendicular condition makes this expansion all
+of $y_b$. Subtracting this minimum-norm solution leaves exactly the
+kernel. The scale assertions follow from $A_sh=\tau y_b$ by division
+when $\tau\ne0$. In the cap space Theorem 19.5 applies also at this
+regularity: the extension is analytic and locally smooth off $K$,
+where all boundary recovery occurs, and is bounded globally by
+Sobolev embedding. The kernel is therefore zero.
+
+Range closure alone is insufficient: the first condition detects an
+annihilating output, while divergence of the second prevents finite
+$H^s$ compensation even in the range closure. Changing the cutoffs
+changes this existence conclusion only by a range element when the
+two versions of $b$ differ within the same chosen $X_s$. For a
+prescribed cap class, moving transition supports outside that class
+changes the physical family and is not a harmless cutoff change.
+

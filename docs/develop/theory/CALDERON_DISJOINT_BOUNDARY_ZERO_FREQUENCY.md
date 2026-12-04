@@ -1812,3 +1812,903 @@ append draft is written here; publication and any repository checks
 belong to the owner's later delivery.
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Unknown analytic boundary traces, full-block rigidity and an exact infinitesimal range barrier
+
+**Batch navigation.** On the fixed ball and identified boundary of §18,
+this appendix proves a full second-frequency rigidity theorem for
+positive semilinear factors with individually real analytic, initially
+unknown traces on one connected boundary region joining the measured
+patches. The actual cross block first recovers those traces, without
+assuming a common measured metric, and then recovers the factors.
+The normalized case is a corollary of that single proof. The appendix
+also proves an infinitesimal support barrier and an exact finite-norm
+range criterion for §18's distinct, nonzero measured scale direction.
+The latter forcing has not been tested for range membership. These
+results extend the full-block boundary in (18.40); they do not change
+the finite-experiment conclusions or any earlier manuscript bytes.
+The source baseline through §18 is
+`48ffab4addfefa3f160ee6b6b9448a857b72efcd`.
+
+### 19.1. Fixed geometry, physical conventions and the scale direction
+
+Let $B=B_R\subset\mathbb R^n$, $n\ge3$, have Euclidean metric $g$,
+boundary $\Sigma$ and outward normal $\nu$. Fix nonempty connected
+relatively open patches $D,N\subset\Sigma$ with disjoint closures,
+positive separation and a nonempty open unmeasured region. The ball,
+patches and identification of the boundary remain fixed throughout
+each assertion. Write
+
+$$
+a=n-2,\quad p=\frac{n+2}{a},\quad r=\frac4a,\quad
+\ell=\frac{2n}{a},\quad \kappa=\frac{4\lambda_0}{a},\quad
+L=-\Delta+\kappa,\quad \delta=\mu-\lambda_0.
+\tag{19.1}
+$$
+
+Thus $\ell$ is §18's volume exponent $d$. A semilinear conformal factor
+and its metric satisfy
+
+$$
+\Delta w=\lambda_0(w^p-w),\qquad w>0,\qquad
+c=w^{1/a},\qquad h=w^r g.
+\tag{19.2}
+$$
+
+Positivity is on the closed ball. Smooth factors mean
+$C^\infty(\overline B)$. Retain precisely the scalar and flux conventions
+of (18.1): $S_h(\mu)f=\partial_{\nu_h}u$ is paired against fixed
+$dS_g$ on $N$, while $F_h(\mu)f$ is the actual flux density, with
+
+$$
+\langle F_h(\mu)f,\psi\rangle
+=\int_B\bigl(\langle\nabla_hu,\nabla_hV\rangle_h
+                  -\mu uV\bigr)\,dV_h,
+\qquad V|_\Sigma=\psi.
+\tag{19.3}
+$$
+
+The mass term is part of the definition. In particular,
+$dV_h=w^\ell dx$, $dS_h=c^{2n-2}dS_g$ and
+$\nu_h=c^{-2}\nu$. Let $\Lambda_q(\mu)$ be the Euclidean scalar DN
+map for $-\Delta-\mu+q$. Conjugation by $v=wu$ gives
+
+$$
+\begin{aligned}
+c^{n+2}(-\Delta_h-\mu)u&=(-\Delta-\mu+q)v,
+&q&=-\delta(w^r-1),\\
+S_h(\mu)f&=c^{-n}\bigl[\Lambda_q(\mu)(wf)
+                                  -f\partial_\nu w\bigr],\\
+F_h(\mu)f&=\bigl[w\Lambda_q(\mu)(wf)
+                                  -wf\partial_\nu w\bigr]dS_g.
+\end{aligned}
+\tag{19.4}
+$$
+
+The correction is supported on the boundary diagonal and disappears
+on the measured cross block. If $c=\alpha$ on $D$ and $c=\beta$ on
+$N$, the forward multipliers are $\alpha^a\beta^{-n}$ for $S$ and
+$(\alpha\beta)^a$ for $F$. The two separate families of §18 use
+
+$$
+\begin{array}{c|cc|cc}
+ &\alpha&\beta&\dot w|_D&\dot w|_N\\ \hline
+S&e^{nt/a}&e^t&n\tau&a\tau\\
+F&e^{-t}&e^t&-a\tau&a\tau
+\end{array}
+\qquad \tau=\dot t(0).
+\tag{19.5}
+$$
+
+Their respective multipliers are identically one at every frequency.
+At $\lambda_0$, $q=0$, giving exact equality of the entire selected
+first-frequency cross block. They are separate experiments, not
+simultaneous scalar and flux cancellation. Their measured metric
+factors are respectively $(e^{4nt/a},e^{4t})$ and $(e^{-4t},e^{4t})$.
+
+For the near-identity constructions choose the ball with
+
+$$
+\lambda_1(-\Delta)>
+\max\{\lambda_0,\mu,-\kappa,0\}.
+\tag{19.6}
+$$
+
+This supplies the local Dirichlet implicit function theorem, positivity
+and spectral gaps. The nonlinear rigidity theorem below uses only its
+explicit nonresonances, not (19.6). Write $P_\mu$ for the background
+Poisson operator and $U_w$ for that of $-\Delta-\mu+q$, with unweighted
+boundary trace $f$. For either multiplier-canceling family,
+
+$$
+\begin{aligned}
+m_h^\bullet(\mu;f,\psi)-m_g^\bullet(\mu;f,\psi)
+ &=-\delta\int_B(w^r-1)U_w f\,P_\mu\psi\,dx,\\
+Lz&=0,\qquad z=\dot w(0),\\
+\dot m^\bullet(\mu;f,\psi)
+ &=-\delta r\int_B zP_\mu f\,P_\mu\psi\,dx,
+&\dot{\operatorname{Vol}}&=\ell\int_Bz\,dx.
+\end{aligned}
+\tag{19.7}
+$$
+
+Here and below $f\in C_c^\infty(D)$, $\psi\in C_c^\infty(N)$ unless
+otherwise specified. At a genuine second frequency $\delta\ne0$,
+full infinitesimal equality in these families is exactly vanishing
+of every displayed product moment. The physical multiplier $-\delta r$
+is retained in quantitative statements. Arbitrary boundary-varying
+families have endpoint terms, recorded in §19.4.
+
+### 19.2. Analytic continuation and local recovery of two boundary coefficients
+
+**Lemma 19.1 (Poisson bounds, continuation and the full local form).**
+For a smooth real potential $V$ with invertible Dirichlet realization
+$A_V=-\Delta+V$, its Poisson kernel obeys
+
+$$
+|P_V(x,y)|\le C\frac{\operatorname{dist}(x,\Sigma)}{|x-y|^n},
+\qquad \sup_{x\in B}\int_\Sigma|P_V(x,y)|\,dS_g(y)\le C.
+\tag{19.8}
+$$
+
+No coercivity is required; constants can deteriorate near resonance.
+If $z$ is smooth and analytic across a connected relatively open
+$A\subset\Sigma$, and $\mu$ is outside the background Dirichlet
+spectrum, then
+
+$$
+K_z(y,x)=\int_B z(\xi)P_\mu(\xi,y)P_\mu(\xi,x)\,d\xi
+\tag{19.9}
+$$
+
+is separately real analytic on $A\times A$ off the diagonal. Vanishing
+on $N\times D$, for $D,N\subset A$, implies vanishing of the entire
+local bilinear form on $A\times A$, including overlapping trace tests.
+The same assertion holds for the difference of two potential DN maps
+when both smooth nonresonant potentials are analytic across $A$.
+Individual potential DN kernels are separately analytic off the
+diagonal there, although they are not $L^1$ kernels.
+
+*Proof.* For fixed $T>0$ use the finite-time heat decomposition
+
+$$
+A_V^{-1}=\int_0^T e^{-tA_V}\,dt+A_V^{-1}e^{-TA_V}.
+\tag{19.10}
+$$
+
+Integrating short-time boundary Gaussian estimates for the first
+kernel gives (19.8). The second term has a smooth Dirichlet kernel;
+after taking its normal derivative in the boundary variable it still
+vanishes at the boundary in the interior variable and is bounded by
+$C\operatorname{dist}(x,\Sigma)$. Finite negative eigenvalues cause
+no difficulty at fixed $T$. This is not a claim that a generic
+resolvent difference has a globally smooth Poisson kernel.
+
+Tonelli's theorem now gives
+
+$$
+\int_{\Sigma\times\Sigma}\int_B
+ |z(\xi)P_\mu(\xi,y)P_\mu(\xi,x)|\,d\xi\,dS_g(y)dS_g(x)
+ \le C^2\|z\|_{L^1(B)}.
+\tag{19.11}
+$$
+
+Consequently (19.9) represents the full bilinear form
+$T_z(f,\psi)=\int_BzP_\mu fP_\mu\psi$ for all smooth traces, not just
+disjoint ones. There is no additional distribution on the diagonal.
+For fixed $x$, let $v=R_\mu[zP_\mu(\cdot,x)]$, where $R_\mu$ is the
+zero-Dirichlet inverse, interpreted via its Green kernel if needed.
+The source is integrable at $x$. Near any $y\in A\setminus\{x\}$,
+the Poisson solution has analytic equation and zero analytic boundary
+data; hence the source and $v$ extend analytically by local analytic
+Dirichlet regularity. Green's identity gives
+$K_z(y,x)=-\partial_\nu v(y)$. Symmetry supplies the other variable.
+
+For two potentials, the full Alessandrini difference kernel is
+
+$$
+H(y,x)=\int_B(V_1-V_2)(\xi)
+                     P_{V_1}(\xi,y)P_{V_2}(\xi,x)\,d\xi.
+\tag{19.12}
+$$
+
+The two versions of (19.8) prove it is $L^1$ on the entire boundary
+square and represents the DN difference for all smooth traces. The
+resolvent $R_{V_1}[(V_1-V_2)P_{V_2}(\cdot,x)]$ proves analyticity in
+the first variable off $x$; symmetry of the DN difference proves it
+in the other. Individual DN kernels have the corresponding local
+analyticity by applying boundary regularity to their Poisson kernels.
+
+The dimension of $A$ is $n-1\ge2$, so removing one point leaves it
+connected. Fix $x\in D$ and continue the zero function from $N$ to
+$A\setminus\{x\}$ in $y$. Then fix any $y\in A$ and continue in $x$
+from $D\setminus\{y\}$ to $A\setminus\{y\}$. This proves zero off the
+diagonal. For (19.9) and (19.12), the $L^1$ representation and the
+measure-zero diagonal imply zero of the full local form. Separate
+analyticity suffices. Analytic multiplication by endpoint weights
+also preserves the off-diagonal continuation, even when the weighted
+scalar map is not symmetric. The $L^1$ conclusion is used only for
+the unweighted difference kernels just proved to have that property.
+
+**Lemma 19.2 (Local boundary layers and their normal sign).** Let
+$A_j=-\Delta+V_j$ be smooth real nonresonant Dirichlet operators. In a
+boundary chart let $t$ be inward distance, $\chi$ a compactly supported
+smooth cutoff and $\phi$ a real smooth phase with $d\phi\ne0$ on its
+support. Set $f_k=\chi e^{ik\phi}$ and $Q=V_1-V_2$. With complex
+bilinear pairings,
+
+$$
+\begin{aligned}
+\lim_{k\to\infty}k\langle(\Lambda_{V_1}-\Lambda_{V_2})
+                                f_k,\overline{f_k}\rangle
+ &=\int_\Sigma\frac{Q(y,0)|\chi|^2}{2|d\phi|}\,dS_g,\\
+\lim_{k\to\infty}k^2\langle(\Lambda_{V_1}-\Lambda_{V_2})
+                                f_k,\overline{f_k}\rangle
+ &=\int_\Sigma\frac{\partial_tQ(y,0)|\chi|^2}{4|d\phi|^2}\,dS_g
+ \quad\text{if }Q|_\Sigma=0\text{ near }\operatorname{supp}\chi.
+\end{aligned}
+\tag{19.13}
+$$
+
+The identical limits hold for $T_z$ with $Q$ replaced by $z$ and both
+Poisson operators equal to $P_\mu$. Since $\partial_t=-\partial_\nu$,
+the second coefficient has the negative outward-normal sign.
+Local vanishing of $T_z$ recovers $z=\partial_\nu z=0$ on the patch.
+Local DN equality for potentials already equal on the patch recovers
+equality of their outward derivatives.
+
+*Proof.* The leading Poisson boundary layer for $f_k$ is
+$e^{ik\phi(y)}e^{-kt|d\phi(y)|}\chi(y)$. The local eikonal and
+transport equations correct its phase and amplitudes to arbitrary
+finite order: the inward imaginary phase is positive and the normal
+transport coefficient is $2|d\phi|\ne0$. Taylor construction and
+cutoffs give a residual smaller than any prescribed inverse power
+of $k$ in a fixed Sobolev norm. Correct it and its trace error with
+the fixed Dirichlet inverse. Taking enough terms gives an
+$o(k^{-2})$ remainder in $L^2(B)$, including outside the chart, with
+exact supported trace $f_k$.
+
+The two leading layers have the same amplitude, $L^2$ norm
+$O(k^{-1/2})$, and product
+$e^{-2kt|d\phi|}(|\chi|^2+O(k^{-1}))$ in the needed rescaled integrals.
+The boundary Jacobian and amplitude corrections are $O(t)+O(k^{-1})$.
+If $Q$ vanishes on the boundary, write
+$Q=t\partial_tQ+O(t^2)$. Rescale $t=s/k$ and use
+
+$$
+\int_0^\infty e^{-2kdt}\,dt=\frac1{2kd},\qquad
+\int_0^\infty t e^{-2kdt}\,dt=\frac1{4k^2d^2},
+\qquad d=|d\phi|.
+\tag{19.14}
+$$
+
+All corrections have lower order, including after the $k^2$ scaling
+in the second limit. Green's identity yields (19.13); the same
+calculation with multiplier $z$ yields the assertion for $T_z$.
+Localizing $\chi$ recovers the coefficients pointwise. Real tests
+suffice by polarization. These are supported local parametrices,
+without a global supported Runge assertion.
+
+### 19.3. Nonlinear rigidity with recovered, initially unknown analytic traces
+
+**Theorem 19.3 (Unknown analytic traces and actual boundary recovery).**
+Let $w_1,w_2\in C^\infty(\overline B)$ be strictly positive solutions
+of (19.2) for the same real $\lambda_0$. Suppose each trace $w_j|_A$
+is real analytic on one common connected relatively open region
+$A\subset\Sigma$ containing $D$ and $N$. Their traces need not be
+equal or known. Let $\mu\ne\lambda_0$ be outside the Dirichlet spectra
+of both metrics $h_j=w_j^r g$. Equality of the full actual
+$D$-to-$N$ cross blocks at $\mu$ in either one fixed scalar convention
+or, separately, the actual flux-density convention implies $w_1=w_2$.
+The continued actual kernel determines their boundary trace on $A$
+by (19.18) below. No common measured induced metric, volume, boundary
+collar, smallness or coercivity is assumed. Nonresonance of the
+Euclidean background at $\mu$ is not required for this theorem.
+
+*Proof.* Set
+
+$$
+V_j=-\lambda_0-\delta w_j^r,\qquad A_j=-\Delta+V_j.
+\tag{19.15}
+$$
+
+Conjugation (19.4) makes their Dirichlet invertibility equivalent to
+the assumed metric invertibility. Positive semilinear analytic
+Dirichlet regularity gives analytic extensions of $w_j,V_j$ across
+$A$: the geometry, traces and the nonlinearity on the positive range
+are analytic. Let $K_j(y,x)$ be the DN kernel of $A_j$ relative to
+$dS_g$, with output $y$ and input $x$. Off the diagonal the actual
+kernel is
+
+$$
+\mathcal K_j^\bullet(y,x)=a_j^\bullet(y)b_j(x)K_j(y,x),
+\qquad b_j=w_j,\quad a_j^S=w_j^{-n/a},\quad a_j^F=w_j.
+\tag{19.16}
+$$
+
+The correction in (19.4) is diagonal. By Lemma 19.1, the $K_j$ are
+separately analytic off the diagonal; the endpoint weights preserve
+this property for the actual kernels. Equality of all measured
+supported pairings gives equality of (19.16) on $N\times D$ and then,
+by sequential analytic continuation, for every $y\ne x$ in $A$.
+
+We first recover the weights from the leading singularity. If
+$\omega_{n-1}$ is the area of the unit sphere, the zero-frequency
+Laplace Poisson kernel of $B_R$ is
+$(R^2-|\xi|^2)/(\omega_{n-1}R|\xi-x|^n)$. Its outward derivative at
+$y\ne x$ is exactly $-2/(\omega_{n-1}|y-x|^n)$, with no extra radius
+factor. Compare each $A_j$ with this zero-frequency Laplacian using
+Alessandrini's identity and (19.8):
+
+$$
+\left|K_j(y,x)+\frac{2}{\omega_{n-1}|y-x|^n}\right|
+ \le C\int_B\frac{\operatorname{dist}(\xi,\Sigma)^2}
+ {|\xi-y|^n|\xi-x|^n}\,d\xi
+ \le C'|x-y|^{2-n}.
+\tag{19.17}
+$$
+
+For completeness put $d=|x-y|$ and split into the $d/2$ balls about
+the endpoints, the remaining region within $2d$ of $y$, and the far
+region. In an endpoint ball use distance to that endpoint to bound
+$\operatorname{dist}(\xi,\Sigma)$ and use $d/2$ for the other
+denominator. Each contributes $O(d^{2-n})$. The middle region has
+volume $O(d^n)$ and integrand $O(d^{2-2n})$. In the far region the
+radii are comparable, giving $O(\int_{2d}^{O(1)}r^{1-n}dr)
+=O(d^{2-n})$ for $n\ge3$.
+
+Thus $|x-y|^nK_j(y,x)\to-2/\omega_{n-1}$. For the common continued
+actual kernel define
+
+$$
+\begin{aligned}
+J^\bullet(y)&=-\frac{\omega_{n-1}}2
+  \lim_{\substack{x\to y\\x\in A,\ x\ne y}}
+                  |x-y|^n\mathcal K^\bullet(y,x),\\
+J^S(y)&=w_j(y)^{-2/a},& w_j(y)&=(J^S(y))^{-a/2},\\
+J^F(y)&=w_j(y)^2,& w_j(y)&=\sqrt{J^F(y)}.
+\end{aligned}
+\tag{19.18}
+$$
+
+Positivity chooses the unique trace in either convention. This is a
+recovery statement from the continued actual data, not merely an
+assumption of equal boundary geometry. Analytic continuation need not
+be stable in a noisy norm; no such stability is asserted.
+
+Write the now common trace as $\rho=w_1|_A=w_2|_A>0$. Divide the
+equal endpoint factors in (19.16). The conjugated kernels are equal
+off the diagonal on $A\times A$. Their difference, unlike the
+individual kernels or the original unequal-weight actual difference,
+is the $L^1$ kernel (19.12). It therefore gives full local potential
+DN equality, including overlapping tests. Also $V_1=V_2$ on $A$.
+Lemma 19.2 now gives $\partial_\nu(V_1-V_2)=0$ there, and
+
+$$
+\partial_\nu(V_1-V_2)
+ =-\delta r\rho^{r-1}\partial_\nu(w_1-w_2).
+\tag{19.19}
+$$
+
+Since $\delta\ne0$ and $\rho>0$, the difference $v=w_1-w_2$ has
+both Cauchy data zero on $A$ and satisfies
+
+$$
+(-\Delta+W)v=0,\qquad
+W=\lambda_0\left[p\int_0^1
+ (w_2+\theta(w_1-w_2))^{p-1}\,d\theta-1\right].
+\tag{19.20}
+$$
+
+Strict positivity on the compact ball makes $W$ smooth and bounded,
+including where $w_1=w_2$. Extend $v$ by zero across a smaller boundary
+patch and extend $W$ boundedly. Both zero Cauchy data ensure no
+boundary-supported source in this distributional equation. Interior
+unique continuation, then connectedness of the ball, gives $v=0$.
+This proves the theorem, including the harmonic case $\lambda_0=0$.
+
+**Corollary 19.4 (Normalized connecting region and exact-volume slice).**
+Under the geometry and nonresonances of Theorem 19.3, requiring
+$w_1=w_2=1$ on $A$ gives the same rigidity, including the subclass
+$\operatorname{Vol}(h_1)=\operatorname{Vol}(h_2)=\operatorname{Vol}(g)$.
+In particular it holds for boundary deviations confined to finitely
+many pairwise disjoint unmeasured closed coordinate caps. No volume
+condition is needed for uniqueness.
+
+*Proof.* The sphere minus those caps is connected for $n-1\ge2$ and
+contains both measured patches; its constant traces are analytic.
+Apply Theorem 19.3. Near $w=1$ under (19.6), this exact-volume class
+is nonvacuous and infinite dimensional: prescribe small arbitrary
+cap-supported boundary deviations, solve the semilinear Dirichlet
+problem, and use one cap with nonzero volume derivative to impose
+the single volume equation by a scalar implicit function theorem.
+There is no separate repetition of the nonlinear rigidity proof.
+
+### 19.4. Infinitesimal rigidity and the support/analyticity barrier
+
+**Theorem 19.5 (Analytic connecting tangents and separating support).**
+Let $z\in C^\infty(\overline B)$ solve $Lz=0$ and extend analytically
+across a connected relatively open $A\subset\Sigma$ containing $D,N$.
+For every background nonresonant real $\mu$,
+
+$$
+\int_B zP_\mu fP_\mu\psi\,dx=0
+\quad\text{for all supported }f,\psi
+\quad\Longrightarrow\quad z=0.
+\tag{19.21}
+$$
+
+In particular, if $K$ is a finite union of pairwise disjoint closed
+coordinate caps disjoint from $\overline D\cup\overline N$, the full
+cross form is injective on all $L$-harmonic tangents whose trace is
+supported in $K$, not only on a finite span. No mean-zero or volume
+condition is needed. A nonzero homogeneous null tangent with zero
+trace on $D,N$ must have boundary support separating these patches.
+More generally $D,N$ cannot lie in the same connected component of
+the open set where its boundary trace is real analytic.
+
+*Proof.* The cross tests give $K_z=0$ on $N\times D$. Lemma 19.1 gives
+zero of the full local form on $A\times A$, and Lemma 19.2 gives
+$z=\partial_\nu z=0$ on $A$. Boundary unique continuation for
+$-\Delta+\kappa$, justified by the zero extension used in (19.20),
+gives $z=0$.
+
+The complement $\Sigma\setminus K$ is connected. The zero Dirichlet
+trace there and analytic boundary/operator give analytic extension
+across it by analytic Dirichlet regularity. Thus (19.21) applies to
+the entire cap-supported space, including §18's remote volume cap
+once its fixed positive cap radius has been chosen. Two full-block
+compensators for the same prescribed scale in this class must
+therefore coincide; existence has not been proved.
+
+If $D,N$ instead lie in one component of
+$\Sigma\setminus\operatorname{supp}(z|_\Sigma)$, use that component
+as $A$. If they lie in one component where the boundary trace is
+analytic, analytic Dirichlet regularity again supplies the needed
+extension. Both possibilities contradict a nonzero null tangent.
+This is a necessary support/analyticity barrier, not a construction
+of a separating nullspace.
+
+Finite spherical-harmonic and globally analytic boundary tangents are
+therefore detected. At $\lambda_0=0$ radial harmonic tangents are
+constant; zero tangent volume already makes those zero. A rotation
+interchanging $D,N$ only relates transformed kernel entries and does
+not annul all independently chosen pairings.
+
+For arbitrary smooth boundary-varying physical families, one must
+retain the endpoint terms that cancel only for (19.5). At $w=1$ the
+actual off-diagonal derivatives are, with $K_\mu$ the background DN
+kernel,
+
+$$
+\begin{aligned}
+\dot{\mathcal K}^S(y,x)
+ &=\left[z(x)-\frac na z(y)\right]K_\mu(y,x)-\delta rK_z(y,x),\\
+\dot{\mathcal K}^F(y,x)
+ &=[z(x)+z(y)]K_\mu(y,x)-\delta rK_z(y,x).
+\end{aligned}
+\tag{19.22}
+$$
+
+For analytic connecting $z$ these kernels also continue. Estimate
+(19.17) gives $K_z=O(|x-y|^{2-n})$, while the leading diagonal
+coefficients of (19.22) are $(-2/a)z$ and $2z$, respectively, times
+the nonzero Laplace coefficient. A zero actual derivative first
+forces $z|_A=0$. The endpoint terms then vanish on $A\times A$ and,
+at $\mu\ne\lambda_0$, Theorem 19.5 finishes the physical injectivity
+claim. Formula (19.21) itself is meaningful at every nonresonant
+background $\mu$; its physical second-frequency use needs
+$\delta\ne0$.
+
+The nonzero scale direction (19.5) lies outside this connecting
+analytic class. An analytic trace constant on $D$ is the same constant
+throughout connected $A$, whereas the two prescribed constants differ
+when $\tau\ne0$ in both conventions. The same is true of the nonlinear
+patch constants when $t\ne0$. Interior analyticity supplies no boundary
+analyticity across arbitrary smooth transition regions. The following
+criterion keeps those transitions and the actual scales.
+
+### 19.5. Exact range criterion on one fixed geometry
+
+Specialize first to $\lambda_0=0$, $E=P_0$ and a fixed real
+$\mu\ne0$ with $\mu<\lambda_1(-\Delta)$. Fix $B,D,N$ once and for
+all. Choose smooth cutoffs $\chi_D,\chi_N$ equal to one near their
+respective measured closures and satisfying the essential cross
+conditions
+
+$$
+\chi_D=0\text{ near }\overline N,\qquad
+\chi_N=0\text{ near }\overline D.
+\tag{19.23}
+$$
+
+Disjoint supports suffice and are possible by separation. Let
+$\chi_R$ be supported in the unmeasured region with nonzero integral.
+For $b_D=n$ in the scalar convention or $b_D=-a$ in the flux convention,
+put
+
+$$
+\begin{aligned}
+b&=b_D\chi_D+a\chi_N-\gamma\chi_R,\\
+\gamma&=\frac{\int_\Sigma(b_D\chi_D+a\chi_N)\,dS_g}
+                   {\int_\Sigma\chi_R\,dS_g},
+&\int_B Eh\,dx&=\frac Rn\int_\Sigma h\,dS_g.
+\end{aligned}
+\tag{19.24}
+$$
+
+The last identity follows by spherical averaging or the torsion
+function $(R^2-|x|^2)/(2n)$. Hence $b$ has the prescribed $\tau=1$
+patch traces and exactly zero tangent volume, including the factor
+$\ell$ in (19.7).
+
+Fix an integer $s>(n-1)/2+3$. Use the real Hilbert space
+
+$$
+X_s=\left\{h\in H^s(\Sigma):h|_{D\cup N}=0,
+                                  \int_\Sigma h\,dS_g=0\right\}.
+\tag{19.25}
+$$
+
+One may instead use its closed subspace with support in a specified
+closed unmeasured $K$; all range assertions below use whichever
+space is chosen. For numerical normalization, take harmonics
+$Y_{l\beta}$ orthonormal on the unit sphere, coefficients
+$h_{l\beta}=\int_{S^{n-1}}h(R\omega)Y_{l\beta}(\omega)d\omega$, and
+
+$$
+\|h\|_{H^s(\Sigma)}^2=R^{n-1}\sum_{l,\beta}
+ \left(1+\frac{l(l+n-2)}{R^2}\right)^s|h_{l\beta}|^2.
+\tag{19.26}
+$$
+
+Equivalent Sobolev norms preserve range membership and boundedness
+of the minima below, but not their individual numerical values.
+Set, with the first coordinate now the input point,
+
+$$
+\begin{aligned}
+Y&=L^2(D\times N,dS_g\,dS_g),\\
+(A_sh)(x,y)&=K_{Eh}(y,x),&
+y_b(x,y)&=-K_{Eb}(y,x),\\
+A_sh&=y_b,& z&=E(b+h).
+\end{aligned}
+\tag{19.27}
+$$
+
+The last line is exactly the full zero-derivative scale problem, with
+the common nonzero physical factor $-\mu r$ in both terms of (19.7).
+This equality of kernels is equivalent to every supported smooth
+cross test. No scalar/flux convention or volume constraint is exchanged.
+
+The operator $A_s$ is compact. Positive patch separation gives
+
+$$
+\sup_{x\in D,\ y\in N}
+ \int_B|P_\mu(\xi,x)P_\mu(\xi,y)|\,d\xi<\infty.
+\tag{19.28}
+$$
+
+Near either endpoint the other kernel is
+$O(\operatorname{dist}(\xi,\Sigma))$, making the singularity uniformly
+integrable; elsewhere both are smooth. Harmonic extension is bounded
+on $C^0$ by the maximum principle, so the kernel map is bounded from
+$C^0(\Sigma)$ to $Y$. Compact embedding $H^s\hookrightarrow C^0$
+proves compactness. Its kernel is continuous off the boundary diagonal,
+which also proves the asserted equivalence with all cross tests.
+
+**Theorem 19.6 (Exact Picard criterion and the scale-plus-control nullspace).**
+Let $(\sigma_j,u_j,v_j)$ be all nonzero singular triplets of $A_s$:
+$\sigma_j>0$, the $u_j$ span $(\ker A_s)^\perp$ and the $v_j$ span
+$\overline{\operatorname{Ran}A_s}$. There is a solution of (19.27)
+in the specified $X_s$ if and only if both
+
+$$
+y_b\perp\ker A_s^*,\qquad
+\sum_j\frac{|\langle y_b,v_j\rangle_Y|^2}{\sigma_j^2}<\infty.
+\tag{19.29}
+$$
+
+All solutions are
+
+$$
+h=h_*+k,\qquad
+h_* =\sum_j\frac{\langle y_b,v_j\rangle_Y}{\sigma_j}u_j,
+\qquad k\in\ker A_s.
+\tag{19.30}
+$$
+
+More generally $z=E(\tau b+h)$ has zero full physical derivative
+exactly when $A_sh=\tau y_b$. If $y_b\notin\operatorname{Ran}A_s$,
+the null tangents have $\tau=0$, $h\in\ker A_s$. If it is in the
+range, they are exactly $E(\tau(b+h_*)+k)$. For the disjoint-cap
+space $\ker A_s=0$: thus failure of (19.29) is equivalent to
+injectivity of the scale-plus-control family; success gives precisely
+one null line and a unique compensator.
+
+*Proof.* Expand a putative solution in the singular vectors and its
+kernel component. Orthogonality gives the first condition and Parseval
+gives the second. Conversely (19.29) makes the series (19.30) converge
+in $X_s$, and continuity maps it to the expansion of $y_b$ in the
+range closure. The perpendicular condition makes this expansion all
+of $y_b$. Subtracting this minimum-norm solution leaves exactly the
+kernel. The scale assertions follow from $A_sh=\tau y_b$ by division
+when $\tau\ne0$. In the cap space Theorem 19.5 applies also at this
+regularity: the extension is analytic and locally smooth off $K$,
+where all boundary recovery occurs, and is bounded globally by
+Sobolev embedding. The kernel is therefore zero.
+
+Range closure alone is insufficient: the first condition detects an
+annihilating output, while divergence of the second prevents finite
+$H^s$ compensation even in the range closure. Changing the cutoffs
+changes this existence conclusion only by a range element when the
+two versions of $b$ differ within the same chosen $X_s$. For a
+prescribed cap class, moving transition supports outside that class
+changes the physical family and is not a harmless cutoff change.
+
+### 19.6. Explicit coefficients and the exact finite-norm barrier
+
+Every coefficient in (19.27) can be specified without a supported
+global Runge assumption. With the spherical convention of (19.26), set
+
+$$
+F_l(v,\rho)=\sum_{j\ge0}
+ \frac{(-v\rho^2/4)^j}{j!(l+n/2)_j},\qquad
+\rho_l(v,t)=t^l\frac{F_l(v,Rt)}{F_l(v,R)},\quad 0\le t\le1.
+\tag{19.31}
+$$
+
+The denominator is nonzero at a Dirichlet nonresonant $v$. Substitution
+of $\rho^l\sum_j a_j\rho^{2j}$ into $(\Delta+v)u=0$ gives
+$a_{j+1}=-va_j/[4(j+1)(l+n/2+j)]$, proving the formula and
+
+$$
+P_v f(Rt\omega)=\sum_{l,\beta}
+                 \rho_l(v,t)f_{l\beta}Y_{l\beta}(\omega).
+\tag{19.32}
+$$
+
+For harmonic $Eh$ put
+
+$$
+\begin{aligned}
+\mathcal G_{k\alpha,l\beta,m\gamma}
+ &=\int_{S^{n-1}}Y_{k\alpha}Y_{l\beta}Y_{m\gamma}\,d\omega,\\
+C_{klm}(\mu)&=R^n\int_0^1t^{n-1+k}
+                               \rho_l(\mu,t)\rho_m(\mu,t)\,dt,\\
+\int_B(Eh)P_\mu fP_\mu\psi\,dx
+ &=\sum_{k\alpha,l\beta,m\gamma}
+   h_{k\alpha}f_{l\beta}\psi_{m\gamma}
+                 \mathcal G_{k\alpha,l\beta,m\gamma}C_{klm}(\mu).
+\end{aligned}
+\tag{19.33}
+$$
+
+Smooth harmonic truncations and continuity justify the formula, and
+then its $H^s$ version. The $R^n$ is the volume Jacobian; boundary
+pairings use $dS_g=R^{n-1}d\omega$. The check
+$C_{klm}(0)=R^n/(n+k+l+m)$ confirms this normalization; it is not a
+second-frequency claim at $\lambda_0=0$.
+
+Choose real orthonormal $L^2$ bases $(f_i)$ on $D$ and $(\psi_j)$ on
+$N$ consisting of smooth compactly supported functions, by
+Gram–Schmidt from dense smooth sequences. Enumerate their product
+basis $e_\alpha(x,y)=f_i(x)\psi_j(y)$ of $Y$, and let $P_J$ project
+onto its first $J$ elements. Define
+
+$$
+G_J[\alpha,\beta]
+ =\langle A_s^*e_\alpha,A_s^*e_\beta\rangle_{X_s},\qquad
+b_J[\alpha]=\langle y_b,e_\alpha\rangle_Y,
+\quad 1\le\alpha,\beta\le J.
+\tag{19.34}
+$$
+
+Here the adjoint and Riesz identification use the constrained $H^s$
+space, not unrestricted boundary $L^2$. Before that identification,
+the row functional is explicitly
+
+$$
+k_\alpha=-\partial_\nu R_0[(P_\mu f_i)(P_\mu\psi_j)],\qquad
+\langle A_sh,e_\alpha\rangle_Y
+                    =\int_\Sigma h k_\alpha\,dS_g.
+\tag{19.35}
+$$
+
+The sign follows from Green's identity with the outward normal.
+Thus (19.33) or (19.35), followed by the $H^s$ Riesz map and projection
+to $X_s$, specifies every entry, including the support and mean-zero
+constraints.
+
+**Theorem 19.7 (Equivalent monotone finite Gram tests).** Set $M_J=+\infty$
+if $b_J\notin\operatorname{Ran}G_J$. Otherwise set
+
+$$
+M_J^2=b_J^{\mathsf T}G_J^\dagger b_J,
+\tag{19.36}
+$$
+
+where $\dagger$ is the Moore–Penrose inverse. Then $M_J$ is the least
+$H^s$ norm satisfying the first $J$ exact cross constraints, is
+nondecreasing, and
+
+$$
+A_sh=y_b\text{ is solvable in }X_s
+\quad\Longleftrightarrow\quad \sup_JM_J<\infty.
+\tag{19.37}
+$$
+
+When solvable, $M_J$ increases to the norm of the full minimum-norm
+solution. Failure is either a finite inconsistency or unbounded
+compensation norms on this one fixed geometry even if every finite
+system is consistent.
+
+*Proof.* For $T_J=P_JA_s$, $G_J=T_JT_J^*$, so its range is that of
+$T_J$ and the finite Hilbert-space minimum is (19.36). The feasible
+affine spaces are nested, proving monotonicity. A full solution bounds
+every minimum. Conversely bounded finite minimizers have a weakly
+convergent subsequence in $X_s$. Each fixed row is continuous and
+holds for all sufficiently large $J$, so it passes to the weak limit.
+Completeness of the product basis proves $A_sh=y_b$. Weak lower
+semicontinuity and the reverse bound by the full minimum also show
+$M_J\uparrow\|h_*\|_{X_s}$. This proves necessity and sufficiency.
+An infinite output annihilator need not be a finite combination of
+these rows, so the unbounded-norm alternative cannot be omitted.
+
+For infinite-dimensional cap-supported $X_s$, the compact operator
+$A_s$ is injective by Theorem 19.5; consequently it has infinitely
+many positive singular values tending to zero. In particular no
+constant $C$ satisfies
+
+$$
+\|h\|_{H^s}\le C\|A_sh\|_Y\quad\text{for all }h\in X_s.
+\tag{19.38}
+$$
+
+Otherwise its inverse on the range composed with the compact map
+would make the identity compact. This excludes a bounded-cost inverse
+in the specified data norm, without asserting a universal rate or
+excluding conditional logarithmic estimates in weaker norms.
+
+The construction extends to general $\lambda_0$ under (19.6): replace
+$E$ by the $L$-Poisson extension and $t^k$ in (19.33) by
+$\rho_k(-\kappa,t)$. Rotation invariance makes its volume moment a
+constant times the boundary mean; positivity under (19.6) makes that
+constant nonzero. Use that extension in $A_s,y_b$ and retain the
+physical factor $-\delta r$. The same compactness, Picard and Gram
+arguments apply. The harmonic specialization above supplies the
+explicit moment $R/n$ and the direct realizing curve below.
+
+### 19.7. Realizable tangents, Sobolev limits and the remaining question
+
+For the harmonic case, each solution $h\in X_s$ of (19.27) is an
+actual realizable tangent with exact nonlinear volume and exact first
+frequency block, in the corresponding regularity. Prescribe
+
+$$
+\begin{aligned}
+\eta(t,\xi)&=1+(e^{b_Dt}-1)\chi_D+(e^{at}-1)\chi_N
+                   +t(h-\gamma\chi_R)+\xi\chi_R,\\
+w(t,\xi)&=E\eta(t,\xi).
+\end{aligned}
+\tag{19.39}
+$$
+
+Its $t$ derivative at zero is $E(b+h)$ with zero volume derivative,
+whereas
+$\partial_\xi\int_Bw^\ell\,dx=\ell\int_BE\chi_R\,dx\ne0$.
+The scalar implicit function theorem therefore supplies
+$\xi(t)=O(t^2)$ imposing exact volume. By (19.23) and the zero
+measured traces of $h,\chi_R$, the boundary values are precisely
+$e^{b_Dt}$ on $D$ and $e^{at}$ on $N$, giving the exact patch constants
+of (19.5). For small $t$ the harmonic factor is positive and the
+second-frequency problem remains nonresonant. The entire selected
+first-frequency block agrees exactly, and the second-frequency
+derivative vanishes. The latter gives error $o(t)$, not exact
+nonlinear second-frequency equality.
+
+Sobolev embedding for the stated $s$ and smoothness of positive
+powers justify the same construction for $H^s$ data. A smooth
+compensator yields a smooth metric curve; one $H^s$ solution yields
+only that finite regularity. Conversely any $C^1$ family with these
+patch constants, exact volume, exact first-frequency data and zero
+second-frequency derivative supplies (19.27). In the cap class the
+unique compensator is smooth exactly when the criteria hold at
+every higher integer $s$: uniqueness identifies all those solutions.
+For unrestricted unmeasured controls, separate finite-regularity
+solutions do not select a common smooth solution; smooth solvability
+requires a smooth member of the affine set (19.30).
+
+Local supported Runge approximation on compact interior sets does
+not by itself control the needed global product moment. If supported
+solutions $u_j,v_j$ approximate desired solutions on $K_j\nearrow B$,
+the missing quantity is
+
+$$
+\int_{B\setminus K_j}z u_jv_j\,dx.
+\tag{19.40}
+$$
+
+Growing boundary control norms can defeat this remainder; positivity
+does not resolve the sign-changing zero-volume tangent. A valid
+product argument must bound (19.40), or approximate the appropriate
+harmonic projection in its dual norm. Even global individual-solution
+$L^2$ Runge fails without qualification: for a proper boundary patch
+$P$, choose nonzero smooth $b_*$ supported in an open set disjoint
+from it. In an inward collar take $v=t b_*$ with a cutoff, so
+$v|_\Sigma=0$, $\partial_\nu v=-b_*$. Set $F=(-\Delta-\mu)v$.
+For every $P$-supported Dirichlet solution $u_f$,
+
+$$
+\int_BFu_f\,dx=-\int_\Sigma\partial_\nu v f\,dS_g=0,
+\qquad
+\int_BFu_{b_*}\,dx=\int_\Sigma b_*^2\,dS_g\ne0.
+\tag{19.41}
+$$
+
+This actual annihilator refutes that individual-solution density
+claim; it does not settle the restricted product projection. Nor are
+full-boundary Fourier-exponential traces supported in $D,N$.
+
+The finite designs of §18 change with their finite dimensions and
+give no uniform tangent compensation bound. They therefore imply
+neither (19.29) nor (19.37) for this fixed geometry. The prescribed
+$y_b$ has not been evaluated for range membership or for boundedness
+of $M_J$. The criteria are exact characterizations, not a proved
+terminating finite algorithm for arbitrary patches. No unrestricted
+null tangent or full nonlinear two-frequency counterexample is
+constructed. Even success of the infinitesimal test leaves smooth
+solvability and integration to exact nonlinear second-frequency
+equality to be established. The unknown analytic traces theorem
+answers its stated connecting class; it does not add that analyticity
+to the distinct nonzero-scale family.
+
+### 19.8. Sources, attribution and verification boundary
+
+The literature-attested inputs are the actual outward unit-normal
+convention, conformal identity and normalized gauge in
+Daudé–Kamran–Nicoleau,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2),
+(1.4)–(1.5), (1.12)–(1.15), Definition 2.2/(2.21) and Q5(1).
+Q5(1) requires connected boundary without a prescribed measured metric
+or collar; its normalized conformal gauge sets $c=1$ on the measured
+sets and retains the proper-closure condition. The original energy-only
+weak display following (1.2) omits the Helmholtz mass term; (19.3)
+retains it. DKN supplies neither the new analytic argument nor the
+range conclusions by itself. The retained original TeX has SHA-256
+`4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d`.
+
+The repo-derived antecedents are §18, especially (18.10)–(18.12),
+(18.39)–(18.40), and its supplied finite-menu proof and rectangular
+supplement. The present supplied `proof.txt` develops the analytic
+connecting tangent theorem, normalized pairwise rigidity, support
+barrier and exact range/norm formulation. The stronger unknown-trace
+Theorem 19.3 and its diagonal-singularity proof originate in the
+separately supplied `owner-analytic-boundary-trace.txt`. They are
+combined here with one proof of the stronger theorem and its
+normalized corollary. No comprehensive priority search or claim of
+literature novelty is made.
+
+The supplied independent `audit.txt` gives PASS for these analytic
+rigidity and Hilbert-space equivalences. Its two local clarifications
+were incorporated in the supplied proof before publication: the
+finite-time heat justification (19.10) for possibly noncoercive
+operators and the cross-vanishing cutoffs (19.23). Its other explicit
+boundaries, including the untested scale forcing, inward-normal sign,
+actual weighted kernels and finite Sobolev regularity, are retained.
+The audit used the same supplied context and the original TeX; it is
+not a blind referee report or formal verification. A single Codex
+publication pass used the repository's `theory-volume-template` and
+`codex-theory-ingest` skills to prepare this appendix and preserve the
+existing manuscript and atom bytes. The source snapshot through §18
+has SHA-256
+`d4d685a65943a0aad90f385e0d74338a819fea9dc2dbd703f2972752bcda4942`.
+The persistent publication receipts identify the exact supplied source
+versions and canonical readbacks. The mathematics uses the stated
+smooth elliptic estimates, analytic boundary regularity, local layer
+calculation, unique continuation, spherical expansion and compact
+Hilbert-space arguments. No Lean verification, native implementation,
+new independent referee vote or external mathematical acceptance is
+claimed.
+
+## 追加锚（本行以下为增补区）

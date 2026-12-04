@@ -1,0 +1,109 @@
+### 19.1. Fixed geometry, physical conventions and the scale direction
+
+Let $B=B_R\subset\mathbb R^n$, $n\ge3$, have Euclidean metric $g$,
+boundary $\Sigma$ and outward normal $\nu$. Fix nonempty connected
+relatively open patches $D,N\subset\Sigma$ with disjoint closures,
+positive separation and a nonempty open unmeasured region. The ball,
+patches and identification of the boundary remain fixed throughout
+each assertion. Write
+
+$$
+a=n-2,\quad p=\frac{n+2}{a},\quad r=\frac4a,\quad
+\ell=\frac{2n}{a},\quad \kappa=\frac{4\lambda_0}{a},\quad
+L=-\Delta+\kappa,\quad \delta=\mu-\lambda_0.
+\tag{19.1}
+$$
+
+Thus $\ell$ is §18's volume exponent $d$. A semilinear conformal factor
+and its metric satisfy
+
+$$
+\Delta w=\lambda_0(w^p-w),\qquad w>0,\qquad
+c=w^{1/a},\qquad h=w^r g.
+\tag{19.2}
+$$
+
+Positivity is on the closed ball. Smooth factors mean
+$C^\infty(\overline B)$. Retain precisely the scalar and flux conventions
+of (18.1): $S_h(\mu)f=\partial_{\nu_h}u$ is paired against fixed
+$dS_g$ on $N$, while $F_h(\mu)f$ is the actual flux density, with
+
+$$
+\langle F_h(\mu)f,\psi\rangle
+=\int_B\bigl(\langle\nabla_hu,\nabla_hV\rangle_h
+                  -\mu uV\bigr)\,dV_h,
+\qquad V|_\Sigma=\psi.
+\tag{19.3}
+$$
+
+The mass term is part of the definition. In particular,
+$dV_h=w^\ell dx$, $dS_h=c^{2n-2}dS_g$ and
+$\nu_h=c^{-2}\nu$. Let $\Lambda_q(\mu)$ be the Euclidean scalar DN
+map for $-\Delta-\mu+q$. Conjugation by $v=wu$ gives
+
+$$
+\begin{aligned}
+c^{n+2}(-\Delta_h-\mu)u&=(-\Delta-\mu+q)v,
+&q&=-\delta(w^r-1),\\
+S_h(\mu)f&=c^{-n}\bigl[\Lambda_q(\mu)(wf)
+                                  -f\partial_\nu w\bigr],\\
+F_h(\mu)f&=\bigl[w\Lambda_q(\mu)(wf)
+                                  -wf\partial_\nu w\bigr]dS_g.
+\end{aligned}
+\tag{19.4}
+$$
+
+The correction is supported on the boundary diagonal and disappears
+on the measured cross block. If $c=\alpha$ on $D$ and $c=\beta$ on
+$N$, the forward multipliers are $\alpha^a\beta^{-n}$ for $S$ and
+$(\alpha\beta)^a$ for $F$. The two separate families of §18 use
+
+$$
+\begin{array}{c|cc|cc}
+ &\alpha&\beta&\dot w|_D&\dot w|_N\\ \hline
+S&e^{nt/a}&e^t&n\tau&a\tau\\
+F&e^{-t}&e^t&-a\tau&a\tau
+\end{array}
+\qquad \tau=\dot t(0).
+\tag{19.5}
+$$
+
+Their respective multipliers are identically one at every frequency.
+At $\lambda_0$, $q=0$, giving exact equality of the entire selected
+first-frequency cross block. They are separate experiments, not
+simultaneous scalar and flux cancellation. Their measured metric
+factors are respectively $(e^{4nt/a},e^{4t})$ and $(e^{-4t},e^{4t})$.
+
+For the near-identity constructions choose the ball with
+
+$$
+\lambda_1(-\Delta)>
+\max\{\lambda_0,\mu,-\kappa,0\}.
+\tag{19.6}
+$$
+
+This supplies the local Dirichlet implicit function theorem, positivity
+and spectral gaps. The nonlinear rigidity theorem below uses only its
+explicit nonresonances, not (19.6). Write $P_\mu$ for the background
+Poisson operator and $U_w$ for that of $-\Delta-\mu+q$, with unweighted
+boundary trace $f$. For either multiplier-canceling family,
+
+$$
+\begin{aligned}
+m_h^\bullet(\mu;f,\psi)-m_g^\bullet(\mu;f,\psi)
+ &=-\delta\int_B(w^r-1)U_w f\,P_\mu\psi\,dx,\\
+Lz&=0,\qquad z=\dot w(0),\\
+\dot m^\bullet(\mu;f,\psi)
+ &=-\delta r\int_B zP_\mu f\,P_\mu\psi\,dx,
+&\dot{\operatorname{Vol}}&=\ell\int_Bz\,dx.
+\end{aligned}
+\tag{19.7}
+$$
+
+Here and below $f\in C_c^\infty(D)$, $\psi\in C_c^\infty(N)$ unless
+otherwise specified. At a genuine second frequency $\delta\ne0$,
+full infinitesimal equality in these families is exactly vanishing
+of every displayed product moment. The physical multiplier $-\delta r$
+is retained in quantitative statements. Arbitrary boundary-varying
+families have endpoint terms, recorded in §19.4.
+

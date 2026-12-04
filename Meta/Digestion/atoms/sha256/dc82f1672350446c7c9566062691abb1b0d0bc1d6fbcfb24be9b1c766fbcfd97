@@ -1,0 +1,84 @@
+### 19.7. Realizable tangents, Sobolev limits and the remaining question
+
+For the harmonic case, each solution $h\in X_s$ of (19.27) is an
+actual realizable tangent with exact nonlinear volume and exact first
+frequency block, in the corresponding regularity. Prescribe
+
+$$
+\begin{aligned}
+\eta(t,\xi)&=1+(e^{b_Dt}-1)\chi_D+(e^{at}-1)\chi_N
+                   +t(h-\gamma\chi_R)+\xi\chi_R,\\
+w(t,\xi)&=E\eta(t,\xi).
+\end{aligned}
+\tag{19.39}
+$$
+
+Its $t$ derivative at zero is $E(b+h)$ with zero volume derivative,
+whereas
+$\partial_\xi\int_Bw^\ell\,dx=\ell\int_BE\chi_R\,dx\ne0$.
+The scalar implicit function theorem therefore supplies
+$\xi(t)=O(t^2)$ imposing exact volume. By (19.23) and the zero
+measured traces of $h,\chi_R$, the boundary values are precisely
+$e^{b_Dt}$ on $D$ and $e^{at}$ on $N$, giving the exact patch constants
+of (19.5). For small $t$ the harmonic factor is positive and the
+second-frequency problem remains nonresonant. The entire selected
+first-frequency block agrees exactly, and the second-frequency
+derivative vanishes. The latter gives error $o(t)$, not exact
+nonlinear second-frequency equality.
+
+Sobolev embedding for the stated $s$ and smoothness of positive
+powers justify the same construction for $H^s$ data. A smooth
+compensator yields a smooth metric curve; one $H^s$ solution yields
+only that finite regularity. Conversely any $C^1$ family with these
+patch constants, exact volume, exact first-frequency data and zero
+second-frequency derivative supplies (19.27). In the cap class the
+unique compensator is smooth exactly when the criteria hold at
+every higher integer $s$: uniqueness identifies all those solutions.
+For unrestricted unmeasured controls, separate finite-regularity
+solutions do not select a common smooth solution; smooth solvability
+requires a smooth member of the affine set (19.30).
+
+Local supported Runge approximation on compact interior sets does
+not by itself control the needed global product moment. If supported
+solutions $u_j,v_j$ approximate desired solutions on $K_j\nearrow B$,
+the missing quantity is
+
+$$
+\int_{B\setminus K_j}z u_jv_j\,dx.
+\tag{19.40}
+$$
+
+Growing boundary control norms can defeat this remainder; positivity
+does not resolve the sign-changing zero-volume tangent. A valid
+product argument must bound (19.40), or approximate the appropriate
+harmonic projection in its dual norm. Even global individual-solution
+$L^2$ Runge fails without qualification: for a proper boundary patch
+$P$, choose nonzero smooth $b_*$ supported in an open set disjoint
+from it. In an inward collar take $v=t b_*$ with a cutoff, so
+$v|_\Sigma=0$, $\partial_\nu v=-b_*$. Set $F=(-\Delta-\mu)v$.
+For every $P$-supported Dirichlet solution $u_f$,
+
+$$
+\int_BFu_f\,dx=-\int_\Sigma\partial_\nu v f\,dS_g=0,
+\qquad
+\int_BFu_{b_*}\,dx=\int_\Sigma b_*^2\,dS_g\ne0.
+\tag{19.41}
+$$
+
+This actual annihilator refutes that individual-solution density
+claim; it does not settle the restricted product projection. Nor are
+full-boundary Fourier-exponential traces supported in $D,N$.
+
+The finite designs of §18 change with their finite dimensions and
+give no uniform tangent compensation bound. They therefore imply
+neither (19.29) nor (19.37) for this fixed geometry. The prescribed
+$y_b$ has not been evaluated for range membership or for boundedness
+of $M_J$. The criteria are exact characterizations, not a proved
+terminating finite algorithm for arbitrary patches. No unrestricted
+null tangent or full nonlinear two-frequency counterexample is
+constructed. Even success of the infinitesimal test leaves smooth
+solvability and integration to exact nonlinear second-frequency
+equality to be established. The unknown analytic traces theorem
+answers its stated connecting class; it does not add that analyticity
+to the distinct nonzero-scale family.
+

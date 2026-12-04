@@ -1,0 +1,116 @@
+**Theorem 19.3 (Unknown analytic traces and actual boundary recovery).**
+Let $w_1,w_2\in C^\infty(\overline B)$ be strictly positive solutions
+of (19.2) for the same real $\lambda_0$. Suppose each trace $w_j|_A$
+is real analytic on one common connected relatively open region
+$A\subset\Sigma$ containing $D$ and $N$. Their traces need not be
+equal or known. Let $\mu\ne\lambda_0$ be outside the Dirichlet spectra
+of both metrics $h_j=w_j^r g$. Equality of the full actual
+$D$-to-$N$ cross blocks at $\mu$ in either one fixed scalar convention
+or, separately, the actual flux-density convention implies $w_1=w_2$.
+The continued actual kernel determines their boundary trace on $A$
+by (19.18) below. No common measured induced metric, volume, boundary
+collar, smallness or coercivity is assumed. Nonresonance of the
+Euclidean background at $\mu$ is not required for this theorem.
+
+*Proof.* Set
+
+$$
+V_j=-\lambda_0-\delta w_j^r,\qquad A_j=-\Delta+V_j.
+\tag{19.15}
+$$
+
+Conjugation (19.4) makes their Dirichlet invertibility equivalent to
+the assumed metric invertibility. Positive semilinear analytic
+Dirichlet regularity gives analytic extensions of $w_j,V_j$ across
+$A$: the geometry, traces and the nonlinearity on the positive range
+are analytic. Let $K_j(y,x)$ be the DN kernel of $A_j$ relative to
+$dS_g$, with output $y$ and input $x$. Off the diagonal the actual
+kernel is
+
+$$
+\mathcal K_j^\bullet(y,x)=a_j^\bullet(y)b_j(x)K_j(y,x),
+\qquad b_j=w_j,\quad a_j^S=w_j^{-n/a},\quad a_j^F=w_j.
+\tag{19.16}
+$$
+
+The correction in (19.4) is diagonal. By Lemma 19.1, the $K_j$ are
+separately analytic off the diagonal; the endpoint weights preserve
+this property for the actual kernels. Equality of all measured
+supported pairings gives equality of (19.16) on $N\times D$ and then,
+by sequential analytic continuation, for every $y\ne x$ in $A$.
+
+We first recover the weights from the leading singularity. If
+$\omega_{n-1}$ is the area of the unit sphere, the zero-frequency
+Laplace Poisson kernel of $B_R$ is
+$(R^2-|\xi|^2)/(\omega_{n-1}R|\xi-x|^n)$. Its outward derivative at
+$y\ne x$ is exactly $-2/(\omega_{n-1}|y-x|^n)$, with no extra radius
+factor. Compare each $A_j$ with this zero-frequency Laplacian using
+Alessandrini's identity and (19.8):
+
+$$
+\left|K_j(y,x)+\frac{2}{\omega_{n-1}|y-x|^n}\right|
+ \le C\int_B\frac{\operatorname{dist}(\xi,\Sigma)^2}
+ {|\xi-y|^n|\xi-x|^n}\,d\xi
+ \le C'|x-y|^{2-n}.
+\tag{19.17}
+$$
+
+For completeness put $d=|x-y|$ and split into the $d/2$ balls about
+the endpoints, the remaining region within $2d$ of $y$, and the far
+region. In an endpoint ball use distance to that endpoint to bound
+$\operatorname{dist}(\xi,\Sigma)$ and use $d/2$ for the other
+denominator. Each contributes $O(d^{2-n})$. The middle region has
+volume $O(d^n)$ and integrand $O(d^{2-2n})$. In the far region the
+radii are comparable, giving $O(\int_{2d}^{O(1)}r^{1-n}dr)
+=O(d^{2-n})$ for $n\ge3$.
+
+Thus $|x-y|^nK_j(y,x)\to-2/\omega_{n-1}$. For the common continued
+actual kernel define
+
+$$
+\begin{aligned}
+J^\bullet(y)&=-\frac{\omega_{n-1}}2
+  \lim_{\substack{x\to y\\x\in A,\ x\ne y}}
+                  |x-y|^n\mathcal K^\bullet(y,x),\\
+J^S(y)&=w_j(y)^{-2/a},& w_j(y)&=(J^S(y))^{-a/2},\\
+J^F(y)&=w_j(y)^2,& w_j(y)&=\sqrt{J^F(y)}.
+\end{aligned}
+\tag{19.18}
+$$
+
+Positivity chooses the unique trace in either convention. This is a
+recovery statement from the continued actual data, not merely an
+assumption of equal boundary geometry. Analytic continuation need not
+be stable in a noisy norm; no such stability is asserted.
+
+Write the now common trace as $\rho=w_1|_A=w_2|_A>0$. Divide the
+equal endpoint factors in (19.16). The conjugated kernels are equal
+off the diagonal on $A\times A$. Their difference, unlike the
+individual kernels or the original unequal-weight actual difference,
+is the $L^1$ kernel (19.12). It therefore gives full local potential
+DN equality, including overlapping tests. Also $V_1=V_2$ on $A$.
+Lemma 19.2 now gives $\partial_\nu(V_1-V_2)=0$ there, and
+
+$$
+\partial_\nu(V_1-V_2)
+ =-\delta r\rho^{r-1}\partial_\nu(w_1-w_2).
+\tag{19.19}
+$$
+
+Since $\delta\ne0$ and $\rho>0$, the difference $v=w_1-w_2$ has
+both Cauchy data zero on $A$ and satisfies
+
+$$
+(-\Delta+W)v=0,\qquad
+W=\lambda_0\left[p\int_0^1
+ (w_2+\theta(w_1-w_2))^{p-1}\,d\theta-1\right].
+\tag{19.20}
+$$
+
+Strict positivity on the compact ball makes $W$ smooth and bounded,
+including where $w_1=w_2$. Extend $v$ by zero across a smaller boundary
+patch and extend $W$ boundedly. Both zero Cauchy data ensure no
+boundary-supported source in this distributional equation. Interior
+unique continuation, then connectedness of the ball, gives $v=0$.
+This proves the theorem, including the harmonic case $\lambda_0=0$.
+

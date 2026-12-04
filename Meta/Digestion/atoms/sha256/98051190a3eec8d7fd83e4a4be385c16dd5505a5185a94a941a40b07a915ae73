@@ -1,0 +1,17 @@
+**Corollary 19.4 (Normalized connecting region and exact-volume slice).**
+Under the geometry and nonresonances of Theorem 19.3, requiring
+$w_1=w_2=1$ on $A$ gives the same rigidity, including the subclass
+$\operatorname{Vol}(h_1)=\operatorname{Vol}(h_2)=\operatorname{Vol}(g)$.
+In particular it holds for boundary deviations confined to finitely
+many pairwise disjoint unmeasured closed coordinate caps. No volume
+condition is needed for uniqueness.
+
+*Proof.* The sphere minus those caps is connected for $n-1\ge2$ and
+contains both measured patches; its constant traces are analytic.
+Apply Theorem 19.3. Near $w=1$ under (19.6), this exact-volume class
+is nonvacuous and infinite dimensional: prescribe small arbitrary
+cap-supported boundary deviations, solve the semilinear Dirichlet
+problem, and use one cap with nonzero volume derivative to impose
+the single volume equation by a scalar implicit function theorem.
+There is no separate repetition of the nonlinear rigidity proof.
+

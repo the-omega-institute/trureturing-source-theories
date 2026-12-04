@@ -1,0 +1,17 @@
+## 19. Unknown analytic boundary traces, full-block rigidity and an exact infinitesimal range barrier
+
+**Batch navigation.** On the fixed ball and identified boundary of §18,
+this appendix proves a full second-frequency rigidity theorem for
+positive semilinear factors with individually real analytic, initially
+unknown traces on one connected boundary region joining the measured
+patches. The actual cross block first recovers those traces, without
+assuming a common measured metric, and then recovers the factors.
+The normalized case is a corollary of that single proof. The appendix
+also proves an infinitesimal support barrier and an exact finite-norm
+range criterion for §18's distinct, nonzero measured scale direction.
+The latter forcing has not been tested for range membership. These
+results extend the full-block boundary in (18.40); they do not change
+the finite-experiment conclusions or any earlier manuscript bytes.
+The source baseline through §18 is
+`48ffab4addfefa3f160ee6b6b9448a857b72efcd`.
+
