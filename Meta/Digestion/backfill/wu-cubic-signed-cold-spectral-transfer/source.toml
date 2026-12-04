@@ -1,0 +1,5 @@
+source_id = "wu-cubic-signed-cold-spectral-transfer"
+path = "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md"
+atomizer = "generic-v1"
+genre_registry_check = "no-registry"
+unregistered_genres = []

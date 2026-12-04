@@ -1,0 +1,4 @@
+## 65. The signed cold energy across high and low spectral subspaces
+
+Set $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and use $J_w=e\otimes I$, $J_c=Z\otimes e$ in warm-first occupation order. The root odds are $(2,16)$, $\gamma=9/(4\cdot4097)$, $\alpha=255/(1456\log2)$, and $\theta=71/156$. Let $\sigma=\operatorname{Tr}_w\rho$, $q=\sigma_{00}$, $s=\lambda_{\min}(\sigma)$, $E=E_2(\rho)$, and $G=E_{16}(\rho;Z\otimes e)-E_{16}(\sigma;e)$. In the cold eigenbasis, order the rare subspace first. Write $S=\sqrt\rho=\left(\begin{smallmatrix}A&C\\C^\ast&B\end{smallmatrix}\right)$, $u=\|C\|_2^2$, $v=u/[s(1-s)]$ for $0<s<1/2$, and $\eta=s-u$. The subscript 2 on norms of matrix blocks denotes Hilbert–Schmidt norm.
+

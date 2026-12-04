@@ -1,0 +1,14 @@
+**定理 65.2 (All-energy occupation sectors).** At the same root odds, on $q\in[1/25,17/250]$ the following closed regions hold for every complex PSD physical density.
+
+- On $s\in[1/1250,3/2500]$ and $v\in[19/20,1]$, if $E\le3u$ then $G>1/5000$. For every $E$ in that region the full deficit exceeds $1/50000$.
+- On $s\in[3/2500,1/500]$ and $v\in[49/50,1]$, the full deficit exceeds $1/100000$ for every $E$.
+
+*Proof.* In the signed decomposition from §59.2 use $K\le H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$, where $h$ is binary entropy. Set
+$$
+C_0=1-(\alpha/\gamma)\log(4097/4096)-(1056/273)q
+     +272\,[s(1-2q)/(1-2s)+\xi^2].
+$$
+Theorem 65.1 then gives $\Delta\ge\gamma(C_0-O-T_c)+\theta E+\alpha[h(s)-H_s(u)]$. In the complementary large-energy branch, the unconditional $G\ge0$ from Theorem 46.1 gives $\Delta\ge\gamma(C_0-M_c)+\theta E+\alpha[h(s)-H_s(u)]$. The square-root inequality gives $E\ge2u$ whenever $E\le1/3$. Since $4u<1/3$ in these sectors, it suffices to cover $E/u\in[2,4]$ using the first bound and $E\ge4u$ using the second.
+
+The continuum replay bounds each closed $(s,v,q)$ cell with rational arithmetic rounded outward at denominator $10^{24}$. In the sixteen energy bins between $2u$ and $4u$ it uses the lower endpoint for $\theta E$ and the upper endpoint for $\bar E$ in Theorem 65.1, checking the positive-gap conditions throughout the cell. For the assertion about $G$ it uses $\bar E=3u$. Square and cube root bounds use integer comparisons. Logarithms use range reduction and a geometric tail for the $\operatorname{arctanh}$ series. The $G$ test accepts 53 closed cells, the first deficit test 173, and the extension 1,912. These bounds use only positive powers and remain valid at singular states. The hypothesis $E\le3u$ is realized because the Gibbs flip family of §50 has $v=1$ and $E/u\to9/4$.
+
