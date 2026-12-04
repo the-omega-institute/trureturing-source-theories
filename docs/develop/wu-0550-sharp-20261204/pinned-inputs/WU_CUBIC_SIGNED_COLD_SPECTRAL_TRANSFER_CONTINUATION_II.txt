@@ -1,0 +1,3722 @@
+# Signed cold spectral transfer for Wu's cubic inequality, second continuation
+
+This volume continues [§§70–71 of the first continuation](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md#71-residual-and-orthogonal-crossing-warm-gains-on-the-lower-signed-car-slab). That volume has 4,819 lines at the source pin `a8c53038192a22997cc00fc18f41615553358ccb`; the complete proof, runnable arithmetic and receipts for §72 require a linked volume to respect the 5,000-line limit. The earlier volumes retain their bytes, numbering, authorship and source licenses.
+
+This is an append-only theory manuscript, using the repository's `generic-v1` ingestion. It gives an analytic matrix proof and a finite exact rational continuum certificate relative to the explicit inherited physical inputs. It does not assert Lean/kernel verification or official acceptance. Corrections and later results belong after the append anchor.
+
+## 72. Combined thermal-residual coercivity on the physical signed-CAR slab
+
+**Continuation navigation.** The new closed cold-occupation interval is $[29/500,3/50]$. Together with the earlier certificates, the interval is $[29/500,271/4000]$, at the same strict full-fiber margin. Sections 72.1–72.4 present the physical statement and the new residual argument; subsequent sections preserve the author-sealed proof, executable arithmetic, exact receipts and terminal independent audit. Historical statements about pending review inside the author artifacts describe their author stage; the later audit record states the actual review boundary.
+
+### 72.1. Physical normalization and all-state statement
+
+Use ordinary trace, the warm-first basis $00,01,10,11$, and
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_w=e\otimes I,\qquad J_c=Z\otimes e.
+$$
+
+In particular the literal signed cold entries are $J_c[0,1]=1$ and $J_c[2,3]=-1$. Put
+
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_2\otimes d_{16},\qquad \gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\frac{255}{1456\log2},\qquad \theta=\frac{71}{156}.
+$$
+
+For a complex trace-one PSD matrix $\rho\in M_4(\mathbb C)$, define
+
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+E&=E_2(\rho;J_w),\\
+\Delta(\rho)&=E+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+Let $\sigma=\operatorname{Tr}_w\rho$ be the ordinary tensor partial trace and $q=\sigma_{00}$. This $q$ is the physical cold-empty occupation; it is distinct from the deformation parameter in Wu's paper.
+
+**Theorem 72.1 (Strict physical signed cubic deficit on the new closed slab).** Relative to the physical residual, recovery, signed cold and large-marginal inputs explicitly recorded in §§45–46, 59–65 and 69–71, every complex trace-one PSD $\rho\in M_4(\mathbb C)$ satisfies
+
+$$
+\frac{29}{500}\le q\le\frac3{50}
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac1{10000000}.
+$$
+
+The quantifiers include every warm occupation and energy, all complex phases and eigenframes, all spectral multiplicities and ranks $1,2,3,4$. Combining this theorem with the antecedent gives the same strict inequality for every $q\in[29/500,271/4000]$.
+
+For the original homogeneous cubic problem, every nonzero PSD $X$ has $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$; the inherited normalization identifies its homogeneous deficit with $T\Delta(\rho)$. Thus the new occupation slab has strict margin $T/10000000$. The Gibbs equality occupation $1/4097$ is outside this slab.
+
+Proof. The matrix estimates below strengthen the warm input to the same physical signed cold/recovery decomposition as §71. The closed rational cover and the separate endpoint, high-energy and large-marginal branches complete the argument. The full analytic proof and exact executable are preserved below; their inherited dependencies are stated rather than presented as newly re-executed results.
+
+### 72.2. Coercivity of the combined diagonal thermal residual
+
+In a cold marginal eigenbasis with the rare coordinate first, write
+
+$$
+S=\sqrt\rho=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\qquad
+s=\lambda_{\min}(\sigma),\qquad u=\|C\|_{\rm HS}^2,\qquad
+\eta=s-u,\qquad B_0=1-s-u.
+$$
+
+For $s>0$ put $v=u/[s(1-s)]\in[0,1]$. All norms below are Hilbert–Schmidt unless marked otherwise. Let $p$ be the squared distance of $S$ from the Hermitian thermal warm product subspace and put
+
+$$
+\begin{aligned}
+L&=\sqrt{d_2}=\operatorname{diag}(1,\sqrt8)/3,&
+a&=\operatorname{Tr}(LA),&t&=\operatorname{Tr}(LB),&c&=\operatorname{Tr}(LC),\\
+X&=A-aL,&F&=B-tL,&r&=\|X\|^2+\|F\|^2,&C_0&=C-cL.
+\end{aligned}
+$$
+
+**Lemma 72.2 (Same-state combined residual).** On $0\le s\le23/1000$, $0\le u\le s(1-s)$, the following hold for the same physical state:
+
+$$
+\begin{aligned}
+p&=r+2u-2|c|^2,\\
+(a+t)c&=-\operatorname{Tr}((X+F)C_0),\\
+|c|^2&\le\frac{2ru}{B_0+r},\\
+E&\ge p\ge2u+d r,\qquad d=1-\frac{4u}{B_0}>0.
+\end{aligned}
+$$
+
+For a rational $k\ge2$, in the branch $E\le ku$, put $R_k=(k-2)u/d$. Then
+
+$$
+r\le R_k,\qquad \|F\|^2\le R_k,\qquad
+\frac{|c|^2}{u}\le\frac{2R_k}{B_0+R_k}\quad(u>0).
+$$
+
+Proof. Marginal diagonality gives $\operatorname{Tr}((A+B)C)=0$. Orthogonality gives $\operatorname{Tr}(LC_0)=\operatorname{Tr}((X+F)L)=0$. Expanding proves the exact trace identity even for complex $C$. Since $A,B,L$ are PSD, $a,t\ge0$, and Cauchy–Schwarz gives
+
+$$
+(a+t)^2|c|^2\le2r(u-|c|^2).
+$$
+
+Also $t^2=B_0-\|F\|^2$, so $(a+t)^2+2r\ge B_0+r>0$. This proves the trace bound, including $r=0$. Substitute it into the projection identity to obtain
+
+$$
+p\ge2u+r\left(1-\frac{4u}{B_0+r}\right)\ge2u+d r.
+$$
+
+The denominator is positive because $B_0-4u=1-s-5u\ge1-6s\ge431/500$. The inherited inequality $E\ge p$ then gives the cap bounds, using monotonicity of $2r/(B_0+r)$. This argument inverts no eigenvalue of $\rho$ and applies to singular states.
+
+### 72.3. Direct residual gain at every warm energy
+
+Retain the antecedent's three finite thermal updates, with $w_0=ku$, $T_0=\sqrt{B_0-w_0}$ and $\delta_0=\sqrt\eta+\sqrt{w_0}+1-T_0$:
+
+$$
+\begin{aligned}
+w_{j+1}&=\min\{w_j,(k-2+2\delta_j^2)u\},\\
+T_{j+1}&=\sqrt{B_0-w_{j+1}},\\
+\delta_{j+1}&=\min\{\delta_j,(\sqrt\eta+\sqrt{w_{j+1}})/T_{j+1}\},\qquad j=0,1,2.
+\end{aligned}
+$$
+
+Use $w=\min(w_3,R_k)$, $T=\sqrt{B_0-w}$, $\delta_2^{\rm tr}=\min\{\delta_3^2,2R_k/(B_0+R_k)\}$, $\beta=T/3-\sqrt w$, and
+
+$$
+\epsilon=\min\left\{\frac{\sqrt u}{\beta-\sqrt\eta},\frac{\sqrt s}{\beta}\right\}.
+$$
+
+Here $\delta_2^{\rm tr}$ denotes a squared trace bound, not the second finite-update iterate. Every use checks $ku\le1/3$, $\beta>\sqrt\eta$, $\epsilon<1/2$ and the positive denominators on the whole tile. Let $Q$ project on the dominant cold coordinate and $P$ on the high spectral pair of $S$. The inherited Sylvester/min–max argument gives $\|P-Q\|_{\rm op}\le\epsilon$, allowing repeated high and zero low eigenvalues. For $\mathcal O_WH=WH(I-W)+(I-W)HW$, the inherited orthogonal-crossing estimate is
+
+$$
+\|\mathcal O_PH\|\ge\sqrt{1-4\epsilon^2}\,\|\mathcal O_QH\|-2\epsilon\,\|(I-\mathcal O_Q)H\|.
+$$
+
+**Lemma 72.3 (Direct combined-residual all-energy gain).** Put $D_w=\sqrt8\,S J_w-J_wS$ and
+
+$$
+\begin{aligned}
+A_{\rm cross}&=\sqrt{1-4\epsilon^2}\sqrt{9(1-\delta_2^{\rm tr})},\\
+z&=\sqrt2\,(\sqrt\eta/\beta)^{1/3}<1,\\
+f(z)&=\frac{(1-z)^2(1+4z+z^2)}{9(1+z+z^2)^2},\qquad \kappa=f(z)/4.
+\end{aligned}
+$$
+
+Then any certified nonnegative $g_k\le k-2$ satisfying
+
+$$
+g_k\le\kappa\left(A_{\rm cross}-6\epsilon\sqrt{R_k/u}\right)_+^2
+$$
+
+gives $E\ge(2+g_k)u$ at every warm energy, provided the preceding domain conditions hold in the branch $E\le ku$, $u>0$.
+
+Proof. For Hermitian $H=\left(\begin{smallmatrix}h&z_0\\\overline z_0&j\end{smallmatrix}\right)$, the map $D(H)=\sqrt8 He-eH$ satisfies
+
+$$
+\|D(H)\|^2=9|z_0|^2+(\sqrt8h-j)^2\le9\|H\|^2,\qquad D(L)=0.
+$$
+
+Thus $\|(I-\mathcal O_Q)D_w\|^2\le9r\le9R_k$. The exact complex off-block identity is
+
+$$
+\|\mathcal O_QD_w\|^2=9u+9(|C_{00}|^2+|C_{11}|^2)-18|c|^2\ge9(u-|c|^2).
+$$
+
+The crossing estimate gives $\|\mathcal O_PD_w\|/\sqrt u\ge(A_{\rm cross}-6\epsilon\sqrt{r/u})_+$. The inherited directed cubic scalar ratio proves
+
+$$
+E\ge\frac29\|D_w\|^2+\kappa\|\mathcal O_PD_w\|^2\ge p+\kappa\|\mathcal O_PD_w\|^2.
+$$
+
+Its algebra is $9(a+b)^2(a^2+b^2)-8(a^2+ab+b^2)^2=(a-b)^2(a^2+4ab+b^2)$ and $f'(z)=2z(z-1)(z+1)/(z^2+z+1)^3\le0$. Both directed high/low crossings are bounded; zero spectral cells use the continuous value. Combining $p\ge2u$ with $r\le R_k$ proves the gain for $E\le ku$. For $E>ku$ the cap $g_k\le k-2$ proves the same result. At $u=0$ no energy-ratio division is needed.
+
+The full slab executable uses this direct gain, taking the maximum over $k=41/20,21/10,11/5$ and the inherited variable gain, including the applicable $49/2304$. It does not use the separate completed-square supplement. Gains are maximized, never added. Each newly computed combined-residual gain is rounded down to a multiple of $10^{-6}$; inherited exact rational coefficients may be retained. A failed domain contributes no new gain.
+
+### 72.4. Signed cold/recovery floors and exact coverage
+
+Retain the physical decomposition
+
+$$
+\Delta=\delta_{16}(\sigma)+G+\theta E+(1-\theta)(J_\sigma+R_\sigma)-\alpha K,
+$$
+
+with $\delta_{16},G,J_\sigma,R_\sigma\ge0$, $K\le h(s)$ and $K\le H_s(u)-R_{\rm rec}(s,v)$. Here $H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$ with supported endpoint values, and $R_{\rm rec}$ is the inherited maximum of the original, full squared-Hellinger and Bernoulli-KL recovery terms for the same physical state. The squared-Hellinger convention has no factor $1/2$.
+
+The signed cold bound retains $J_c=Z\otimes e$ and weights $256,16$. Its residual in each $E/u$ bin $[k_a,k_b]$ uses the inherited three-update bound for $k_b$; its positive warm term remains the total $\theta k_a u$. The new combined residual changes the admissible all-energy endpoint $2+g$, without spending this warm energy twice. The complete cold formula and all capped norm derivatives are retained in the executable.
+
+The exact cover first tries the entropy-dual floor, then covers every closed $v$ tile, all closed energy bins from $2+g$ to $4$, and the tail $E\ge4u$. It checks whole-slab $q$ derivatives of the actual sufficient floors before evaluating at $q=29/500$. Energy, $v$ and $s$ adjacency, binary-tree identities and widths are checked explicitly; area equality is an additional invariant. Only the inherited all-energy sectors with $s\in[1/1250,3/2500]$, $v\in[19/20,1]$, and with $s\in[3/2500,1/500]$, $v\in[49/50,1]$, on $q\in[1/25,17/250]$, are reused. The sector requiring $q\ge8/125$ is excluded.
+
+For $s\le23/1000$, $E>1/3$, the bound $\Delta>\theta/3-\alpha h(s)$ exceeds $11/100000000$. For $s\ge23/1000$, the inherited 4,071-cell Theorem 45.2 gives $\Delta>72/512125$. The first raw strip includes $s=0$, where positivity forces $u=K=0$; the $u=0$ branch uses the universal floor directly. These cases retain all singular ranks and every warm energy. Choosing a cold eigenbasis never replaces the physical signed jump.
+
+The successful full replay accepts 2,382 of 4,757 tested $s$ cells and 33,018 of 44,598 tested $v$ tiles; it checks 54,982 finite energy bins, including 25,209 signed cold/recovery bins. The exact $sv$ area is $23/1000$ and the $sqv$ volume is $23/500000$. Its least accepted sufficient floor is
+
+$$
+\frac{27637305910945091}{250000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+The partition digest is `36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931`. The least floor is not asserted to be the physical infimum. Every mathematical decision uses integer/rational outward intervals, checked roots and logarithm series; CPU, recursion, cell and cache bounds abort on exhaustion.
+
+### 72.5. Attribution, provenance and verification limits
+
+The source problem remains Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), cubic exponent $3$, cap $12\log2$, Gibbs odds $8,4096$. Recovery inputs retain their attribution to entropy data processing; Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2; Sutter–Berta–Tomamichel, arXiv:1604.03023v3, Corollary 4.2. The new combined-residual proof is repository-derived; no literature novelty claim is made.
+
+The author artifacts were supplied from the SSHX research flight `6b1260f45e0ca3adee367531`; the assigned independent Codex CLI audit is flight `6b126625ce2ee747eaf2135b`. The publication editor uses the repository's theory-volume-template instructions and preserves those distinct roles. This is a serial author/reviewer/publication handoff, not a claim of independent model-family consensus. Only actual terminal audit results and actual executions are reported below.
+
+The inherited sector certificates and the 4,071-cell large-$s$ result are dependencies, not newly replayed or independently re-proved here. The manuscript proves this physical two-mode signed-CAR occupation slab, not arbitrary finite signed spins or the full hypercontractivity conjecture.
+
+The separate exploratory target $[.0550,.0600]$ exhausted its 480-second CPU budget with exit 152, produced no JSON receipt and no whole-slab PASS. It is a saved calculation checkpoint, not a theorem, counterexample or mathematical failure. No completed full-occupation assertion below $29/500$ is made.
+
+### 72.6. Preservation and reproduction instructions
+
+The following artifacts preserve the supplied bytes, including author-stage review statements and historical local paths. Those paths are provenance strings; the full-slab replay reads only itself. Save the Python block as `replay.py` and run `python3.12 -B replay.py > fresh-receipt.json`. Compare all non-observational receipt fields recursively; elapsed time, peak RSS, Python version and platform are observations. Do not replace the sealed receipt with a new run.
+
+### 72.7. Verbatim author-sealed proof
+
+`proof.txt`: 21,934 bytes; SHA-256 `6426b101ae4b78f3e07444b9b921c9a7ea43e5a782e24183507f3392cd1e24f7`.
+
+```text
+Combined thermal-residual coercivity for the full complex signed cubic fiber
+4 December 2026
+
+RESULT: for every complex trace-one PSD signed two-mode density,
+ 29/500 <= q <= 3/50  =>  Delta(rho)>1/10000000.
+This extends the lower endpoint from .0600 to .0580, with every rank,
+phase and warm energy retained, relative to the inherited inputs below.
+Combined with the antecedent, the certified interval is
+ [29/500,271/4000]. There is also a stronger new warm-coupling theorem
+with a separately replayed uniform improvement witness.
+
+This is a continuation of ../next-wu-full-slab-below-629-20261204, at theory
+source dev a8c53038192a22997cc00fc18f41615553358ccb. Final exact execution
+counts and hashes are recorded below.
+
+1. Physical problem and inherited inputs.
+
+Use ordinary trace, warm-first basis 00,01,10,11, e=|0><1|,
+Z=diag(1,-1), J_w=e tensor I and J_c=Z tensor e. Put
+ d_t=diag(1,t^3)/(1+t^3), D=d_2 tensor d_16,
+ gamma_t=9/[4(1+t^3)], gamma=gamma_16,
+ alpha=255/(1456 log 2), theta=71/156,
+ E_t(rho;J)=gamma_t[Tr rho(t^3 JJ*+J*J)
+  -t^2 Tr(rho^(2/3)J rho^(1/3)J*)
+  -t Tr(rho^(1/3)J rho^(2/3)J*)],
+ E=E_2(rho;J_w), Delta=E+E_16(rho;J_c)-alpha D_rel(rho||D).
+Here q=(Tr_w rho)00 is an occupation, not Wu's deformation parameter.
+The signed jump retains its literal entries J_c[0,1]=1,J_c[2,3]=-1.
+Every statement concerns complex trace-one PSD 4x4 rho, all phases,
+all warm occupations and energies, multiplicities and ranks 1--4.
+
+Let sigma=Tr_w rho, s=lambda_min(sigma), and S=sqrt(rho). In a cold
+marginal eigenbasis with rare coordinate first write
+ S=[[A,C],[C*,B]], u=||C||_HS^2, eta=s-u=Tr A^2,
+ Tr B^2=1-s-u, v=u/[s(1-s)] when s>0.
+Positivity and Hilbert--Schmidt Cauchy--Schwarz give eta>=s^2 and
+0<=v<=1. Let p be the squared HS distance from S to the Hermitian
+thermal warm product subspace, and D_w=sqrt8 S J_w-J_w S.
+
+The physical inputs retained from pinned theory Sections 45--46,
+59--65 and 69--71 are
+ Delta=delta_16(sigma)+G+theta E
+       +(1-theta)(J_sigma+R_sigma)-alpha K,
+ delta_16,G,J_sigma,R_sigma>=0, p<=E, K<=h(s),
+ K<=H_s(u)-R_rec(s,v), H_s(u)=s h(u/s)+(1-s)h(u/(1-s)),
+ E<=1/3 => (2/9)||D_w||^2>=p>=2u.
+Here h is binary entropy with natural logarithms and
+ p0=1-(1-s)v, r0=1-(1-s)v(2-v), p1=sv, r1=sv(2-v),
+ R_old=s(1-s)v^2(1-v)^2,
+ R_H=s H2(p0,r0)+(1-s)H2(p1,r1),
+ R_KL=s d(p0||r0)+(1-s)d(p1||r1),
+ R_rec=max(R_old,R_H,R_KL),
+ H2(p,r)=(sqrt(p)-sqrt(r))^2+(sqrt(1-p)-sqrt(1-r))^2.
+There is no factor 1/2 in H2. Recovery refers throughout to the SAME
+physical state. Attribution is entropy data processing; Junge--Renner--
+Sutter--Wilde--Winter, arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2;
+Sutter--Berta--Tomamichel, arXiv:1604.03023v3, Corollary 4.2.
+
+The nonnegative physical G retains the signed cold jump: warm pinching
+contracts cold energy by convexity and covariance; the pinched jumps
+e and -e have equal one-mode energies; convexity and homogeneity then
+give the marginal bound. Pinching need not preserve the whole energy.
+These inherited theorems and older certificates are stated dependencies,
+not newly proved or newly independently reviewed in this continuation.
+
+2. New coercivity of the COMBINED diagonal thermal residual.
+
+Put L=sqrt(d_2)=diag(1,sqrt8)/3, a=Tr(LA), t=Tr(LB), c=Tr(LC),
+ X=A-aL, F=B-tL, r=||X||^2+||F||^2, B0=1-s-u.
+All norms here are HS unless indicated otherwise. A,B,L are PSD, so
+a,t>=0. The thermal projection identity is exactly
+ p=r+2u-2|c|^2,  t^2=B0-||F||^2.
+Let C0=C-cL. Then Tr(LC0)=0 and ||C0||^2=u-|c|^2. Marginal diagonality
+and orthogonality give the stronger exact identity
+ (a+t)c=-Tr((X+F)C0).
+This holds for complex C without changing a conjugation convention.
+Indeed Tr((A+B)C)=0; the terms Tr(L C0) and Tr((X+F)L) vanish.
+Cauchy--Schwarz and ||X+F||^2<=2r yield
+ (a+t)^2 |c|^2 <= 2r(u-|c|^2).
+Since (a+t)^2>=t^2=B0-||F||^2 and ||F||^2<=r, we have
+ [(a+t)^2+2r]>=B0+r>0, hence
+ |c|^2 <= 2ru/(B0+r).                                    (1)
+The only denominator is a positive scalar B0+r. No inverse of rho or
+a low eigenvalue is used. If r=0 the inequality gives c=0 directly.
+
+Consequently, whenever B0>4u,
+ E>=p>=2u+r[1-4u/(B0+r)]>=2u+d r,
+ d=1-4u/B0>0.                                            (2)
+On 0<=s<=23/1000, 0<=u<=s(1-s), the condition is automatic:
+B0-4u=1-s-5u>=1-6s>=431/500>0. Formula (2) actually gives E>=2u
+on this small-s region at arbitrary energy, although the replay still
+uses the inherited large-energy branch separately.
+
+For a rational cap k>=2 in the branch E<=k u put
+ R_k=(k-2)u/d.                                           (3)
+Equations (1)--(2), and monotonicity of 2r/(B0+r), prove
+ r<=R_k, ||F||^2<=R_k, |c|^2/u<=2R_k/(B0+R_k), for u>0.  (4)
+These statements concern the same physical r, c and E. They are not
+separate scalar optimizations or an assumption of equality attainment.
+
+3. Crossing estimates using the same residual.
+
+The predecessor's finite thermal recurrence remains available. For
+E<=k u<=1/3 start w0=k u, T0=sqrt(B0-w0),
+delta0=sqrt(eta)+sqrt(w0)+1-T0, and make exactly three updates
+ w_{j+1}=min(w_j,(k-2+2 delta_j^2)u),
+ T_{j+1}=sqrt(B0-w_{j+1}),
+ delta_{j+1}=min(delta_j,(sqrt(eta)+sqrt(w_{j+1}))/T_{j+1}).
+On checked domains this gives ||F||^2<=w3, |c|<=delta3 sqrt(u).
+It is finite induction, not an unproved limiting or fixed-point claim.
+Use
+ w=min(w3,R_k), T=sqrt(B0-w),
+ delta2=min(delta3^2,2R_k/(B0+R_k)),
+ beta=T/3-sqrt(w), A0=sqrt(eta),
+ epsilon=min(sqrt(u)/(beta-A0),sqrt(s)/beta).
+Then B>=beta I. For beta>A0, min--max separates the two largest S
+eigenvalues from the other two. With Q projecting on the dominant cold
+coordinate and P on that high pair, the inherited Sylvester/min--max
+argument gives ||P-Q||_op<=epsilon. Repeated high eigenvalues and zero
+low eigenvalues are allowed.
+
+For any projection W put O_W H=WH(I-W)+(I-W)HW. These are orthogonal
+projections on complex HS space. Their reflection formula gives
+||O_P-O_Q||<=2 epsilon; orthogonality and reverse triangle inequality give
+ ||O_P H|| >= sqrt(1-4 epsilon^2)||O_Q H||
+                   -2 epsilon||(I-O_Q)H||,              (5)
+provided epsilon<1/2. This is the predecessor's orthogonal-crossing
+lemma, applied without changing its complex-matrix scope.
+
+For Hermitian H=[[h,z],[conj(z),j]], define D(H)=sqrt8 H e-eH. Directly,
+ ||D(H)||^2=9|z|^2+(sqrt8 h-j)^2<=9||H||^2.
+The difference is (h+sqrt8 j)^2+9|z|^2>=0. Since D(L)=0, the new
+combined residual gives the sharper bound
+ ||(I-O_Q)D_w||^2=||D(X)||^2+||D(F)||^2<=9r<=9R_k.        (6)
+This replaces the predecessor's bound 8eta+9w3. Also the exact identity
+ ||O_Q D_w||^2=9u+9(|C00|^2+|C11|^2)-18|c|^2
+and |c|^2<=|C00|^2+|C11|^2 imply
+ ||O_Q D_w||^2>=9(u-|c|^2)>=9(1-delta2)u.                (7)
+No restriction on phases is used.
+
+For completeness, the warm coercivity used in (9) also follows directly
+from these same 2x2 identities. If Tr(LH)=0, then h=-sqrt8 j and
+ ||D(H)||^2-(9/2)||H||^2=(81/2)j^2>=0.
+Apply this to X,F and combine with the first inequality in (7):
+ (2/9)||D_w||^2>=r+2(u-|c|^2)=p.
+Thus this part of (9) holds without an extra small-energy assumption.
+The universal directed ratio 8/9 below also gives E>=(2/9)||D_w||^2,
+so p<=E has a direct proof here as well. In the actual replay each
+spectral cap is nevertheless checked to satisfy k*u<=1/3.
+
+Put A_cross=sqrt(1-4epsilon^2)*sqrt(9(1-delta2)). Equations (5)--(7)
+then give, retaining the ACTUAL residual r,
+ ||O_P D_w||/sqrt(u) >= (A_cross-6epsilon sqrt(r/u))_+.    (8)
+The direct bound obtained by substituting r<=R_k is valid as well.
+
+4. Completion of squares and an all-energy gain.
+
+The directed cubic spectral calculation of inherited Lemma 69.2 gives
+ z=sqrt2 (sqrt(eta)/beta)^(1/3)<1,
+ f(z)=(1-z)^2(1+4z+z^2)/[9(1+z+z^2)^2], kappa=f(z)/4,
+ E>=(2/9)||D_w||^2+kappa||O_P D_w||^2
+   >=p+kappa||O_P D_w||^2.                              (9)
+Its scalar algebra is
+ 9(a+b)^2(a^2+b^2)-8(a^2+ab+b^2)^2
+  =(a-b)^2(a^2+4ab+b^2),
+ f'(z)=2z(z-1)(z+1)/(z^2+z+1)^3<=0.
+The positive high/low spectral gap and z<1 bound BOTH crossing
+directions. Zero spectral cells have their continuous value. This is
+the same directed spectral proof as the predecessor, with the improved
+thermal quantities; it does not require rho to be faithful.
+
+Combining (2), (8), (9), with x=sqrt(r/u), b=6epsilon, gives
+ (E-2u)/u >= d x^2+kappa(A_cross-bx)_+^2
+             >= kappa A_cross^2 d/(d+kappa b^2).         (10)
+For the last inequality, A_cross<=(A_cross-bx)_++bx and weighted
+Cauchy--Schwarz give
+ A_cross^2<=[d x^2+kappa(A_cross-bx)_+^2]*(b^2/d+1/kappa).
+Here d,kappa>0. This proves (10) for all x>=0, including the region
+where the positive part is zero. It keeps the two contributions to
+THE SAME energy; no separately valid bounds are added together.
+
+Let g_k be a certified nonnegative lower bound for the right side of
+(10), capped by k-2. If E>k u, E>=(2+g_k)u follows from that cap. If
+E<=k u<=1/3, the checked preceding proof applies. Therefore the bound
+ E>=(2+g_k)u                                             (11)
+holds at EVERY warm energy. A certified direct gain from (8), with
+r<=R_k, is also valid. The maximum of these gains, the inherited
+variable gain, and applicable 49/2304 is valid. Gains are not summed.
+Whole-tile domain failures contribute no new gain. All returned gains
+are rounded down to a multiple of 10^-6.
+
+The successful FULL slab replay uses the direct gain from (8), substituting
+r<=R_k and then squaring its checked positive right side. Its
+joint_warm_gain takes the maximum over k=41/20,21/10,11/5 and the
+inherited variable gain (including applicable 49/2304). This is exactly
+the implementation in replay.py, with no completion term. The stronger
+completion theorem (10) is additionally verified in coupling-replay.py.
+It has its own exact witness receipt, coupling-receipt.json. It is not
+used to claim a completed slab below .0580.
+
+5. Combination with signed cold energy, entropy and recovery.
+
+Retain the exact marginal cold identity of inherited Sections 59,69:
+ x=s^(1/3), y=(1-s)^(1/3), xi=(q-s)/(1-2s),
+ M1=(x^2+(y^2-x^2)xi)(y-(y-x)xi),
+ M2=(x+(y-x)xi)(y^2-(y^2-x^2)xi),
+ c0=1-(alpha/gamma)log(4097/4096), lambda=1056/273,
+ C=gamma[c0-lambda q+256(q-M1)+16(q-M2)],
+ delta_16(sigma)=C+alpha h(s).
+The retained universal floor is
+ Delta>=C+theta E+alpha[h(s)-H_s(u)+R_rec(s,v)].           (12)
+
+The predecessor's signed cold graph formula is retained verbatim.
+For each E/u bin [ka,kb], its cold residual uses the inherited w3 for
+k=kb, not the new combined residual; its positive warm term uses the
+TOTAL energy lower bound theta*ka*u. It gives
+ Delta>=gamma[Bbase-O(w3)-Tc(w3)]
+       +theta*ka*u+alpha[h(s)-H_s(u)+R_rec(s,v)],          (13)
+ Bbase=c0-lambda q+272[s(1-2q)/(1-2s)+xi^2].
+The full formulas O,Tc, their capped directed norms, literal signed Z,
+weights 256,16, and exact a.e. q derivatives are in the unchanged
+cold_formula in replay.py and inherited Theorem 65.1/Sections 69--70.
+Its proof inverts only a checked positive high block and bounds total
+low mass by eta. The new work changes the allowed all-energy endpoint
+2+g, preserving these signed estimates and their provenance.
+
+For 0<=s<=23/1000 first try the inherited entropy-dual floor, uniform
+in v. Otherwise cover all v in [0,1] by closed rectangles. Remove the
+old fixed 1/50 gain from the inherited entropy primitive before using
+the full new energy endpoint. Cover closed E/u bins from 2+g to 4,
+using (12) or (13), and use (12) on the whole tail E>=4u. A v tile
+passes only when every energy bin and the tail pass. An s strip passes
+only when its entire v cover passes. Warm energy appears once in the
+final deficit floor. Full recovery is retained as the original maximum.
+
+On (12) cold_cell checks the derivative on the whole q slab. For (13)
+the replay checks the derivative of that same explicit sufficient floor,
+including capped norm crossings, on the whole q slab before evaluating
+at its lower endpoint. The residual and gain do not depend on q. Positive
+certified derivative proves monotonicity of this locally Lipschitz floor;
+the derivative interval includes zero at a cap crossing as required.
+Failures trigger subdivision or another valid floor, never admission.
+
+The only inherited all-energy sectors consumed are
+ s in [1/1250,3/2500], v in [19/20,1], q in [1/25,17/250],
+ Delta>1/50000;
+ s in [3/2500,1/500], v in [49/50,1], q in [1/25,17/250],
+ Delta>1/100000.
+They contain the entire new q slab. Sector B, requiring q>=8/125, is
+excluded. These sector proofs are inherited, not newly executed.
+
+Coverage checks exact adjacency of energy endpoints 2+g through 4,
+v endpoints 0 through 1, and s endpoints 0 through 23/1000, together
+with binary-tree counts, widths and method areas. Area equality alone
+is not a coverage argument. Every accepted floor is strictly greater
+than 11/100000000, which exceeds the claimed margin 1/10000000.
+
+For E>1/3 and s<=23/1000, the nonnegative physical remainders and
+K<=h(s) give Delta>theta/3-alpha h(s); the exact logarithm brackets
+check a floor >11/100000000. For s>=23/1000, inherited Theorem 45.2
+(4,071-cell certificate, not newly replayed) applies at odds 2,16 and
+q<=1/5, giving Delta>gamma*256/1000=72/512125. At s=0 positivity
+forces u=K=0 and the first raw strip includes the endpoint without
+s division. At s>0,u=0 use (12) directly; no E/u division is needed.
+All new branches require positive u and checked domains. These cases
+exhaust ranks 1--4 and every warm energy, including singular rho and
+repeated spectral values. A cold eigenbasis is a coordinate choice,
+not a replacement of the physical signed jump.
+
+6. Arithmetic and verification boundary.
+
+All mathematical decisions use integer/rational outward intervals.
+Cold and new gain calculations round outward at denominator 10^24;
+square/cube roots use integer comparisons; logarithms use positive
+range-reduced arctanh series with explicit remainder bounds. Inherited
+warm/recovery routines use Fractions, sixteen logarithm terms and
+10^-12 checked roots. The new replay is standard-library Python 3.12,
+single-process, bounded in CPU time, cell counts, recursion and caches.
+Exhausting any budget aborts and cannot produce PASS. No Lean, network,
+external mutation, model service or multiprocessing is used. Runtime
+and memory measurements are observations, not admission criteria.
+
+Source bytes were read at the exact supplied theory SHA from the
+existing read-only source repository. The three volume hashes and the
+actual immediate antecedent hashes are embedded in the final receipt.
+The freshly executed antecedent replay agrees with every supplied
+non-observational receipt field. Its independent audit is inherited;
+there is no independent review of the new theorem in this continuation.
+AST audits identify exactly which inherited arithmetic and physical
+formula implementations remain unchanged. The new analytic matrix
+lemma and rational replay are conditional on the stated inherited
+physical inputs. This is not Lean/kernel or official acceptance.
+
+Attribution remains Jinsong Wu, Sharp Logarithmic Sobolev Inequalities
+for q-Araki-Woods Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1,
+(3.54)--(3.55), cubic exponent 3, cap beta=12 log 2, Gibbs odds 8,4096.
+For any nonzero PSD X put Y=D^(1/6) X D^(1/6), T=Tr Y^3>0,
+rho=Y^3/T. The inherited normalization equates the original homogeneous
+deficit to T Delta(rho). Thus the certified occupation slab supplies
+the margin T/10000000 for that homogeneous problem. This is not a
+proof for arbitrary finite signed spins or the full hypercontractivity
+conjecture. The Gibbs equality occupation 1/4097 lies outside this slab.
+
+7. Final exact full-fiber execution.
+
+VERDICT: PROVED relative to the explicitly inherited physical inputs.
+For EVERY complex trace-one PSD physical signed two-mode CAR density,
+
+  29/500 <= q <= 3/50  =>  Delta(rho)>1/10000000.
+
+The new lower endpoint is .0580, a decrease of 1/500=.0020. The supplied
+antecedent and its preceding certificates give the combined closed
+interval [29/500,271/4000], with the same strict full-fiber margin.
+
+Actual successful command, one process:
+ python3.12 -B -u replay.py --progress > receipt.json.tmp 2> replay-progress.txt
+The process exited 0. After checking all fields and the source hash,
+receipt.json.tmp was renamed to receipt.json. Its source was preserved
+during the subsequent lower search and is restored byte-for-byte as
+replay.py. The receipt source hash equals the final executable hash.
+The optional --progress changes stderr only. Reproduce with
+ python3.12 -B replay.py > receipt.json
+
+Accepted/tested s cells: 2382/4757.
+Accepted/tested v tiles: 33018/44598.
+Finite energy bins: 54982; signed cold/recovery bins: 25209.
+Maximum s/v/energy depths: 14/6/11.
+No tentative partial v covers were discarded.
+Accepted tile counts by method: {"cold_original_1": 1024, "cold_original_2": 896, "joint_energy": 17742, "tilted_dual": 468, "variable_warm": 12888}.
+Exact sv method areas: {"cold_original_1": "1/50000", "cold_original_2": "1/62500", "joint_energy": "3802813/8192000000", "tilted_dual": "1059/51200", "variable_warm": "595131/327680000"}.
+Their sum is 23/1000; the exact sqv volume is 23/500000.
+
+Least accepted tile floor (a sufficient bound, NOT the physical infimum):
+ 27637305910945091/250000000000000000000000
+ >11/100000000>1/10000000, on [s_lo,s_hi,v_lo,v_hi]=
+ ['3309/2560000', '207/160000', '3/4', '4/5'].
+This tile uses joint_energy, gain 47299/1000000,
+12 energy bins, 8 cold bins.
+Minimum used whole-slab cold q-derivative enclosure:
+ 3975077121519907381853/1000000000000000000000000>0.
+Recorded gain range: ['0', '131939/1000000'].
+Partition SHA-256: 36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931.
+Full replay SHA-256: 30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3.
+Observed wall time: 220.4330317080021 seconds; peak RSS
+50184192 bytes on Darwin; Python 3.12.13.
+Hard CPU limit: 360 seconds. Structural limits: 12000 tested s cells,
+250000 tested v tiles, maximum s/v/energy depths 26/11/11.
+
+8. Uniform new physical-coupling witness and its exact replay.
+
+On the ENTIRE closed rectangle
+ s in [14999/10000000,15001/10000000],
+ v in [8999/10000,9001/10000],
+at comparison cap k=21/10, the new exact supplement proves
+ original inherited rounded all-energy gain = 55047/1000000,
+ direct combined-residual gain = 59177/1000000,
+ completed-square rounded all-energy gain = 69269/1000000.
+Therefore every physical state on this rectangle, at EVERY warm energy,
+ satisfies E >= (2069269/1000000)u >= (2069/1000)u.
+The gain improvement over the inherited coefficient is
+ 7111/500000 > 13/1000.
+The old diagonal-norm upper-bound expression divided by u is >17/10;
+the new valid upper-bound expression is <1 throughout the rectangle.
+The new |c|^2/u upper bound is <1/3000. These are comparisons of
+sufficient estimates, with no physical attainment assertion.
+
+Actual command, one process:
+ python3.12 -B coupling-replay.py > coupling-receipt.json.tmp
+It exited 0; validated output was atomically renamed to
+coupling-receipt.json. The witness checks whole-rectangle integer/rational
+intervals, the exact square-completion polynomial identity and the
+global positive denominator 1-s-5u>=431/500 on the small-s region.
+It also pins 33 unchanged immediate-antecedent function ASTs,
+the embedded cold arithmetic and the full executable source SHA.
+Coupling replay SHA-256: 8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89.
+Observed time 0.030561915948055685 seconds, peak RSS
+37486592 bytes. Hard CPU limit: 30 seconds.
+
+9. Inheritance, bounded lower exploration and cleanup.
+
+The fresh antecedent replay in inherited-replay.json exited 0 and
+equals every non-observational field of the supplied receipt. Observed
+time was 153.16487654205412 seconds, RSS 51986432 bytes.
+The antecedent audit hashes agree with theory Section 71.9. This
+continuation has no separate independent reviewer or official acceptance.
+
+At the exact supplied theory SHA, the read-only volume bytes matched
+the pinned objects. Their SHA-256 hashes are:
+ WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md:
+ 63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6 (304582 bytes).
+ WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md:
+ 8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5 (196420 bytes).
+ WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md:
+ 452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d (216616 bytes).
+
+The retained original Wu TeX was reread at labels qubit:energy,
+same:spin-lsi, same:alpha, spin:relations and spin:Sblocks. Its hash is
+ c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c.
+
+An additional exploratory full-cover run targeted [.0550,.0600], using
+the completed-square gain. It was single-process with hard CPU limit
+480 seconds and exited 152 (=128+SIGXCPU 24). It produced NO JSON receipt
+and NO whole-slab PASS. The last emitted progress was 1200 accepted
+s strips, endpoint 26703/20480000, and 28314 v tiles. This is a
+calculation budget boundary, not evidence of a negative physical state
+or failure of Wu. No completed occupation claim below .0580 is made.
+The exact attempt source and progress are preserved as
+below-0550-replay.py and below-0550-progress.txt for same-problem recovery.
+Its new matrix identities and uniform witness have been preserved and
+verified in the separate coupling supplement regardless of that limit.
+
+All mathematical work and durable evidence are in this directory.
+Duplicate temporary source copies, the diagnostic probe and redundant
+provenance/progress files have been removed. The successful full replay,
+coupling replay, their receipts, fresh antecedent receipt and the bounded
+lower-search recovery source/log are retained. No worktree was created,
+and no Lean or external source writes were performed. Only the requested
+runner result envelope and completion sentinel are published outside
+this directory, at the explicitly specified attempt path.
+```
+
+### 72.8. Complete runnable full-slab arithmetic
+
+`replay.py`: 58,786 bytes; SHA-256 `30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3`.
+
+```python
+"""Exact residual-coupled full fibers for physical signed CAR, q in [.0580,.0600], with combined diagonal thermal-residual warm gains.
+
+Pinned variable warm gain, recovery primitives and cold interval arithmetic.
+New residual-assisted and orthogonal-crossing warm gains; inherited cold bins.
+All mathematical decisions use integer/rational arithmetic. Standard library,
+one process, no network or subprocesses, no file writes; reads only itself.
+Run: python3.12 -B replay.py > receipt.json
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+from math import isqrt
+import json
+import sys
+import hashlib
+from pathlib import Path
+import time
+import resource
+
+assert sys.version_info >= (3, 12)
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument('--progress',action='store_true')
+ARGS=parser.parse_args()
+Q0,Q1=Q(29,500),Q(3,50)
+SC = Q(23, 1000)
+S_GAIN, V_GAIN = Q(1,500), Q(19,20)
+S_WIDTH = SC / 2**14
+S_CUTS = [Q(0), Q(1,2000), Q(1,1250), Q(3,2500), Q(3,2000), Q(1,625), S_GAIN, SC]
+TARGET = Q(1, 10_000_000)
+FLOOR = Q(11, 100_000_000)
+THETA, GAMMA = Q(71, 156), Q(9, 4*4097)
+WARM_GAIN = Q(49,2304)  # Proved in warm sibling, proof.txt (9), before rounding.
+EXTRA_GAIN = WARM_GAIN-Q(1,50)
+LAMBDA = Q(1056, 273)
+CEXP = Q(27254048792, 10**12)
+TILT = Q(26, 25)
+SCALE = 10**12
+V_CUTS=[Q(0),Q(4,5),Q(17,20),Q(22,25),Q(9,10),Q(23,25),Q(47,50),Q(19,20),Q(49,50),Q(1)]
+
+
+def sqrt_up(v):
+    """Least multiple of 10^-12 whose square is >= v."""
+    assert v >= 0
+    n = isqrt(v.numerator*SCALE*SCALE//v.denominator)
+    if n*n*v.denominator < v.numerator*SCALE*SCALE:
+        n += 1
+    ans = Q(n,SCALE)
+    assert ans*ans >= v
+    assert n == 0 or Q(n-1,SCALE)**2 < v
+    return ans
+
+
+def hellinger_tile(a,b,l,r):
+    """Lower bound for weighted measured-recovery Hellinger on a closed tile.
+
+    Uses (p-q)^2/(p+q+2 sqrt(pq)), with factored homogeneous
+    complementary terms. All denominators are bounded ABOVE.
+    """
+    g = min(l*l*(1-l)**2, r*r*(1-r)**2)
+    # Row 0, outcome 0: both probabilities increase in s, decrease in v.
+    p, q = 1-(1-b)*l, 1-(1-b)*l*(2-l)
+    d0 = p+q+2*sqrt_up(p*q)
+    # Row 1, outcome 1: both probabilities decrease in s and v.
+    p, q = 1-a*l, 1-a*l*(2-l)
+    d1 = p+q+2*sqrt_up(p*q)
+    # The two other terms combine exactly as
+    # 2 s(1-s) v(1-v)^2 / (1+sqrt(2-v))^2.
+    h = min(l*(1-l)**2, r*(1-r)**2)
+    d2 = (1+sqrt_up(2-l))**2
+    return (a*(1-a)**2*g/d0 + a*a*(1-a)*g/d1
+            +2*a*(1-a)*h/d2)
+
+
+def log_series(v):
+    assert 1 <= v <= 2
+    z = (v-1)/(v+1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2*power/(2*j+1)
+        power *= z2
+    return lo, lo+2*power/(33*(1-z2))
+
+
+L2, U2 = log_series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = log_series(v)
+    if k >= 0:
+        return lo+k*L2, hi+k*U2
+    return lo+k*U2, hi+k*L2
+
+
+AL, AU = Q(255,1456)/U2, Q(255,1456)/L2
+CL = 1-AU/GAMMA*logs(Q(4097,4096))[1]
+
+
+@lru_cache(maxsize=512)
+def cube_up(v):
+    assert 0 <= v <= 1
+    lo, hi = 0, SCALE
+    while lo < hi:
+        m = (lo+hi)//2
+        if m**3*v.denominator >= v.numerator*SCALE**3:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo,SCALE)
+    assert ans**3 >= v
+    assert lo == 0 or Q(lo-1,SCALE)**3 < v
+    return ans
+
+
+@lru_cache(maxsize=512)
+def entropy_lower(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[1]-(1-s)*logs(1-s)[1]
+
+
+def entropy_upper(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[0]-(1-s)*logs(1-s)[0]
+
+
+def alpha_lower_times(value):
+    return (AL if value >= 0 else AU)*value
+
+
+def alpha_upper_times(value):
+    return (AU if value >= 0 else AL)*value
+
+
+def cold_cell(a,b):
+    """Signed cold nonentropy part, uniformly on [a,b] x [Q0,Q1]."""
+    x,y = cube_up(b),cube_up(1-a)
+    assert 0 <= x < y <= 1
+    A,B = y*y-x*x,y-x
+    def f1(v): return (x*x+A*v)*(y-B*v)
+    def f2(v): return (x+B*v)*(y*y-A*v)
+    def d1(v): return A*y-B*x*x-2*A*B*v
+    def d2(v): return B*y*y-A*x-2*A*B*v
+    v0,v1 = (Q0-a)/(1-2*a),(Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 < 1
+    assert d1(v1)>0 and d2(v1)>0
+    derivative = -LAMBDA+272-(256*d1(v0)+16*d2(v0))/(1-2*a)
+    assert derivative > 0
+    bound = GAMMA*(CL-LAMBDA*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    return bound,derivative
+
+
+def dual_correction_lower(a):
+    """Increasing, analytically cancelled tilted entropy-dual correction."""
+    d = CEXP*TILT+(1-CEXP*TILT)*a
+    e = 1-(1-1/TILT)*a
+    f = -a*logs(d)[1]-(1-a)*logs(e)[1]
+    assert f >= 0
+    return AL*f
+
+
+def kl_tile(a,b,l,r):
+    # Joint monotonicity of d(p||q) along each ordered coordinate.
+    p0, q0 = 1-(1-a)*r, 1-(1-b)*l*(2-l)
+    p1, q1 = b*r, a*l*(2-l)
+    def lower(p,q):
+        return p*logs(p/q)[0]+(1-p)*logs((1-p)/(1-q))[0]
+    row0 = lower(p0,q0) if 0<q0<p0<1 else Q(0)
+    row1 = lower(p1,q1) if 0<p1<q1<1 else Q(0)
+    return a*max(Q(0),row0)+(1-b)*max(Q(0),row1)
+
+
+def recovery_correction_lower(a,b,l,r):
+    """Uniform lower bound for the full entropy/warm cost on a v-cell.
+
+    Two entropy tangents give a function affine in v and concave in s.
+    Its four corners suffice. The extra recovery term is bounded below
+    on the whole cell, not merely evaluated at its corners.
+    """
+    assert 0 < a < b <= SC and 0 <= l < r <= 1
+    m = (a+b)/2
+    anchor = min(r,max(l,Q(994,1000)))
+    assert 0 < anchor < 1
+    p1,p2 = (1-m)*anchor,m*anchor
+    z,w = p1/(1-p1),p2/(1-p2)
+    lz = logs(z*w)[0]
+    L1,L2v = logs(1+z)[1],logs(1+w)[1]
+    # A = 2 theta + alpha log(z*w) >= -4. Then the tangent
+    # function has second s-derivative <= -alpha/[s(1-s)]+8 < 0.
+    assert 2*THETA+alpha_lower_times(lz) >= -4
+    assert AL > Q(1,4) and SC*(1-SC) < Q(1,32)
+    corners=[]
+    for s in (a,b):
+        for v in (l,r):
+            u=s*(1-s)*v
+            expr=entropy_lower(s)-s*L1-(1-s)*L2v+u*lz
+            corners.append(2*THETA*u+alpha_lower_times(expr))
+    g=min(l*l*(1-l)*(1-l),r*r*(1-r)*(1-r))
+    recovery=AL*max(a*(1-a)*g,hellinger_tile(a,b,l,r),kl_tile(a,b,l,r))
+    # Uniform minimum of theta*u/50 on a tile wholly in the gain regime.
+    gain = THETA*a*(1-a)*l/50 if b<=S_GAIN and l>=V_GAIN else Q(0)
+    return min(corners)+recovery+gain,recovery
+
+
+
+def floor24(value):
+    return Q(value.numerator*10**24//value.denominator,10**24)
+
+def ceil24(value):
+    return -floor24(-value)
+
+def algebra_audit():
+    """Exact arithmetic for every finite warm-gain constant and physical CAR."""
+    emax=Q(21,10)*S_GAIN
+    assert emax==Q(21,5000) < Q(1,3)
+    assert emax < Q(13,200)**2
+    b2min=1-2*S_GAIN
+    t2min=b2min-emax
+    assert b2min==Q(249,250) and t2min==Q(4959,5000)
+    assert t2min>Q(199,200)**2
+    assert Q(199,200)/3-Q(13,200)==Q(4,15)
+    amin2=S_GAIN*(1-V_GAIN+S_GAIN*V_GAIN)
+    assert amin2==Q(519,5000000) < Q(13,125000) < Q(103,10000)**2
+    assert Q(103,10000)+Q(13,200)+Q(1,200) < Q(81,1000)
+    gap=Q(4,15)-Q(103,10000)
+    assert gap>Q(1,4)
+    assert 16*S_GAIN < Q(9,50)**2
+    assert 9-18*Q(81,1000)**2 > Q(29,10)**2
+    assert Q(189,20)<Q(31,10)**2
+    off_floor=Q(29,10)-2*Q(9,50)*Q(31,10)
+    assert off_floor==Q(223,125)>Q(7,4)
+    assert Q(103,10000)/Q(4,15)<Q(1,25)
+    # Cubing 2*(1/25)^(2/3)<1/4 eliminates every irrational.
+    assert Q(8,625)<Q(1,64)
+    # For 0<=z<=1/2, 2-2z-2z^2-z^3 >=3/8.
+    assert 2-2*Q(1,2)-2*Q(1,2)**2-Q(1,2)**3==Q(3,8)>0
+    assert Q(1,4)/9==Q(1,36)
+    assert Q(1,4)*Q(1,36)==Q(1,144)
+    assert Q(1,144)*Q(7,4)**2==Q(49,2304)>Q(1,50)
+    assert Q(2)+Q(49,2304)>Q(101,50)
+
+    def poly_mul(a,b):
+        out=[Q(0)]*(len(a)+len(b)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                out[i+j]+=x*y
+        return out
+    # 9(1+z)^2(1+z^2)-8(1+z+z^2)^2
+    #       = (1-z)^2(1+4z+z^2).
+    lhs=[9*x-8*y for x,y in zip(poly_mul([1,2,1],[1,0,1]),
+                                       poly_mul([1,1,1],[1,1,1]))]
+    assert lhs==poly_mul([1,-2,1],[1,4,1])
+    # Difference of numerator and denominator in the second ratio.
+    assert [x-y for x,y in zip([1,4,1,0,0],
+                               poly_mul([1,1,1],[1,1,1]))]==[0,2,-2,-2,-1]
+    # ||Off_Q D||^2 identity: diag coefficients and Re(c00 conj(c11)).
+    # m=(c00+sqrt(8)c11)/3; cross coefficients here divide out sqrt(8).
+    assert [18-2,18-16,-4]==[16,2,-4]
+
+    jw=[[0,0,1,0],[0,0,0,1],[0,0,0,0],[0,0,0,0]]
+    jc=[[0,1,0,0],[0,0,0,0],[0,0,0,-1],[0,0,0,0]]
+    ident=[[int(i==j) for j in range(4)] for i in range(4)]
+    zero=[[0]*4 for _ in range(4)]
+    def mm(a,b):
+        return [[sum(a[i][k]*b[k][j] for k in range(4))
+                 for j in range(4)] for i in range(4)]
+    def adj(a): return [list(row) for row in zip(*a)]
+    def add(a,b): return [[a[i][j]+b[i][j] for j in range(4)]
+                          for i in range(4)]
+    for j in (jw,jc):
+        assert mm(j,j)==zero
+        assert add(mm(j,adj(j)),mm(adj(j),j))==ident
+    assert add(mm(jw,jc),mm(jc,jw))==zero
+    assert add(mm(jw,adj(jc)),mm(adj(jc),jw))==zero
+    d=[Q(1,9*4097),Q(4096,9*4097),Q(8,9*4097),Q(8*4096,9*4097)]
+    for jump,t in ((jw,2),(jc,16)):
+        for i in range(4):
+            for j in range(4):
+                if jump[i][j]:
+                    assert d[j]==t**3*d[i]
+    assert 1-Q(255,1456)/Q(9,28)==THETA
+    assert GAMMA==Q(9,4*(1+16**3))
+    assert Q(9,4*(1+2**3))==Q(1,4)
+    assert Q(8,9)*Q(1,4)==Q(2,9)
+    return {'warm_small_energy_cap':str(emax),
+            'rare_block_norm_square_upper':str(amin2),
+            'spectral_gap_lower':str(gap),
+            'crossing_off_norm_coefficient_lower':str(off_floor),
+            'proved_energy_gain_coefficient':str(Q(49,2304)),
+            'used_energy_gain_coefficient':'1/50',
+            'signed_CAR_and_Gibbs_ratios':'PASS',
+            'directed_scalar_ratio_identity':'PASS'}
+
+def warm_point_enclosures(s,v,q):
+    """Two-sided enclosure of the inherited sufficient scalar bound."""
+    assert 0<s<SC and 0<v<1 and s<q<1-s
+    u=s*(1-s)*v
+    xi=(q-s)/(1-2*s)
+    xu,yu=cube_up(s),cube_up(1-s)
+    xl,yl=max(Q(0),xu-Q(1,SCALE)),max(Q(0),yu-Q(1,SCALE))
+    assert xl**3<=s<=xu**3 and yl**3<=1-s<=yu**3
+    def mix(x,y):
+        return ((x*x+(y*y-x*x)*xi)*(y-(y-x)*xi),
+                (x+(y-x)*xi)*(y*y-(y*y-x*x)*xi))
+    m1l,m2l=mix(xl,yl)
+    m1u,m2u=mix(xu,yu)
+    cu=1-AL/GAMMA*logs(Q(4097,4096))[0]
+    cold_lo=GAMMA*(CL-LAMBDA*q+256*(q-m1u)+16*(q-m2u))
+    cold_hi=GAMMA*(cu-LAMBDA*q+256*(q-m1l)+16*(q-m2l))
+    ilo=entropy_lower(s)-s*entropy_upper(u/s)-(1-s)*entropy_upper(u/(1-s))
+    ihi=entropy_upper(s)-s*entropy_lower(u/s)-(1-s)*entropy_lower(u/(1-s))
+    bare_lo=cold_lo+2*THETA*u+alpha_lower_times(ilo)
+    bare_hi=cold_hi+2*THETA*u+alpha_upper_times(ihi)
+    old=s*(1-s)*v*v*(1-v)**2
+    def h_upper(p,q):
+        def term(x,y):
+            root_floor=max(Q(0),sqrt_up(x*y)-Q(1,SCALE))
+            assert root_floor**2<=x*y
+            return (x-y)**2/(x+y+2*root_floor)
+        return term(p,q)+term(1-p,1-q)
+    def kl_upper(p,q):
+        assert 0<p<1 and 0<q<1
+        return p*logs(p/q)[1]+(1-p)*logs((1-p)/(1-q))[1]
+    p0,q0=1-(1-s)*v,1-(1-s)*v*(2-v)
+    p1,q1=s*v,s*v*(2-v)
+    hhi=s*h_upper(p0,q0)+(1-s)*h_upper(p1,q1)
+    khi=s*kl_upper(p0,q0)+(1-s)*kl_upper(p1,q1)
+    rlo=max(old,hellinger_tile(s,s,v,v),kl_tile(s,s,v,v))
+    rhi=max(old,hhi,khi)
+    assert 0<=rlo<=rhi
+    prior_lo,prior_hi=bare_lo+AL*rlo,bare_hi+AU*rhi
+    gain=THETA*u/50 if s<=S_GAIN and v>=V_GAIN else Q(0)
+    new_lo,new_hi=prior_lo+gain,prior_hi+gain
+    assert prior_lo <= prior_hi and new_lo <= new_hi
+    extra=THETA*u*EXTRA_GAIN if s<=S_GAIN and v>=V_GAIN else Q(0)
+    full_lo,full_hi=new_lo+extra,new_hi+extra
+    assert full_lo<=full_hi
+    return full_lo,full_hi
+
+COLD_SOURCE = r'''
+"""Outward fixed-rational continuum certificate for cold_bound.py.
+
+Only Python's integer arithmetic is used for certificate inequalities.
+Run: python3 exact_replay.py
+"""
+from fractions import Fraction as Q
+from math import isqrt
+import hashlib
+import json
+import sys
+from pathlib import Path
+from functools import lru_cache
+
+sys.dont_write_bytecode=True
+
+SCALE=10**24
+
+
+def floor_ratio(n,d):
+    return n//d
+
+
+def ceil_ratio(n,d):
+    return -((-n)//d)
+
+
+def icbrt(n):
+    assert n>=0
+    a,b=0,1 << ((n.bit_length()+2)//3)
+    while a+1<b:
+        m=(a+b)//2
+        if m**3<=n:
+            a=m
+        else:
+            b=m
+    return b if b**3<=n else a
+
+
+class I:
+    __slots__=('lo','hi')
+    def __init__(self,a,b=None,raw=False):
+        if raw:
+            self.lo,self.hi=a,b
+        else:
+            a=Q(a)
+            b=a if b is None else Q(b)
+            self.lo=floor_ratio(a.numerator*SCALE,a.denominator)
+            self.hi=ceil_ratio(b.numerator*SCALE,b.denominator)
+        assert self.lo<=self.hi
+    @staticmethod
+    def lift(x):
+        return x if isinstance(x,I) else I(x)
+    def __add__(self,y):
+        y=I.lift(y)
+        return I(self.lo+y.lo,self.hi+y.hi,raw=True)
+    __radd__=__add__
+    def __neg__(self):
+        return I(-self.hi,-self.lo,raw=True)
+    def __sub__(self,y):
+        return self+-I.lift(y)
+    def __rsub__(self,y):
+        return I.lift(y)+-self
+    def __mul__(self,y):
+        y=I.lift(y)
+        z=[self.lo*y.lo,self.lo*y.hi,self.hi*y.lo,self.hi*y.hi]
+        return I(floor_ratio(min(z),SCALE),ceil_ratio(max(z),SCALE),raw=True)
+    __rmul__=__mul__
+    def inv(self):
+        assert self.lo>0 or self.hi<0
+        return I(floor_ratio(SCALE*SCALE,self.hi),ceil_ratio(SCALE*SCALE,self.lo),raw=True)
+    def __truediv__(self,y):
+        return self*I.lift(y).inv()
+    def __rtruediv__(self,y):
+        return I.lift(y)*self.inv()
+    def __pow__(self,n):
+        assert isinstance(n,int) and n>=0
+        if n==0:
+            return I(1)
+        if n==2:
+            a,b=self.lo,self.hi
+            low=0 if a<=0<=b else min(a*a,b*b)
+            return I(floor_ratio(low,SCALE),ceil_ratio(max(a*a,b*b),SCALE),raw=True)
+        z=I(1)
+        for _ in range(n):
+            z=z*self
+        return z
+    def sqrt(self):
+        assert self.lo>=0
+        a=isqrt(self.lo*SCALE)
+        b=isqrt(self.hi*SCALE)
+        return I(a,b+(b*b<self.hi*SCALE),raw=True)
+    def cbrt(self):
+        assert self.lo>=0
+        a=icbrt(self.lo*SCALE*SCALE)
+        b=icbrt(self.hi*SCALE*SCALE)
+        return I(a,b+(b**3<self.hi*SCALE*SCALE),raw=True)
+    def log(self):
+        assert self.lo>0
+        a=log_point(Q(self.lo,SCALE))
+        b=log_point(Q(self.hi,SCALE))
+        return I(a[0],b[1])
+    def cap(self,upper):
+        upper=I.lift(upper)
+        return I(min(self.lo,upper.lo),min(self.hi,upper.hi),raw=True)
+    def show(self):
+        return [str(Q(self.lo,SCALE)),str(Q(self.hi,SCALE))]
+
+
+def log_series(x):
+    z=(x-1)/(x+1)
+    z2=z*z
+    p=z
+    sm=Q(0)
+    for j in range(24):
+        sm+=2*p/(2*j+1)
+        p*=z2
+    return sm,sm+2*p/(49*(1-z2))
+
+
+LOG2=log_series(Q(2))
+
+
+@lru_cache(maxsize=2048)
+def log_point(x):
+    j=0
+    while x>=2:
+        x/=2
+        j+=1
+    while x<1:
+        x*=2
+        j-=1
+    a,b=log_series(x)
+    c,d=LOG2 if j>=0 else LOG2[::-1]
+    return a+j*c,b+j*d
+
+
+LN2=I(*LOG2)
+ALPHA=I(Q(255,1456))/LN2
+GAMMA=I(Q(9,4*4097))
+THETA=I(Q(71,156))
+LAM=I(Q(1056,273))
+CC=1-ALPHA/GAMMA*I(Q(4097,4096)).log()
+
+
+@lru_cache(maxsize=2048)
+def hpoint(x):
+    if x==0 or x==1:
+        return I(0)
+    x=I(x)
+    return -x*x.log()-(1-x)*(1-x).log()
+
+
+def entropy(x):
+    """Range from endpoint concavity/monotonicity, including zero."""
+    assert 0<=x.lo<=x.hi<=SCALE
+    a,b=Q(x.lo,SCALE),Q(x.hi,SCALE)
+    ha,hb=hpoint(a),hpoint(b)
+    low=min(ha.lo,hb.lo)
+    high=LN2.hi if 2*x.lo<=SCALE<=2*x.hi else max(ha.hi,hb.hi)
+    return I(low,high,raw=True)
+
+
+def cell_bounds(sa,sb,va,vb,qa,qb,ka,kb):
+    s,v,q=I(sa,sb),I(va,vb),I(qa,qb)
+    u=s*(1-s)*v
+    Ehi=I(kb)*u
+    # Lower and upper energy ratios are independent of the physical variables.
+    Elo=I(ka)*u
+    ell=s-u
+    # s-u = s[1-(1-s)v] has dependency; this form keeps ell nonnegative.
+    ell=s*(1-(1-s)*v)
+    assert ell.lo>=0
+    beta=(1-s-u-Ehi).sqrt()/3-Ehi.sqrt()
+    rare=ell.sqrt()
+    assert beta.lo>rare.hi
+    angle=(u.sqrt()/(beta-rare)).cap(s.sqrt()/beta)
+    assert angle.hi<SCALE
+    graph=angle/(1-angle**2).sqrt()
+    m=beta**2-ell
+    assert m.lo>0
+    kappa=(1-s-m)/m
+    assert kappa.lo>=SCALE
+    rootk=kappa.sqrt()
+    traceL=(1+I(8).sqrt())/3
+    tau=traceL+(2-traceL**2).sqrt()*Ehi.sqrt()
+    z=tau*(Ehi/2).sqrt()+s/2
+    d=2*z*(1/m+1/(1-s-ell-m)).sqrt()
+    xi=(q-s)/(1-2*s)
+    assert 0<xi.lo<xi.hi<SCALE//2
+    a=(xi*(1-xi)).sqrt()
+    b,c=1-xi,xi
+    coef=(176*(b+c*rootk+a*graph)**2
+          +96*(b*rootk+c+a*graph)**2
+          +544*a*a*rootk-272*a*a)
+    assert coef.lo>0
+    over=(272*a*ell+2*a*(176*c+96*b)*d*s.sqrt()+s*coef)
+    lhigh=(b+2*a*angle+c*angle**2).cap(1)
+    hlow=(c+2*a*angle+b*angle**2).cap(1)
+    ll=(a*(1+angle**2)+angle).cap(1)
+    eroot=ell.cbrt()
+    cross=((256*eroot**2+16*eroot)*lhigh**2
+           +(256*eroot+16*eroot**2)*hlow**2+272*ell*ll**2)
+    x,y=s.cbrt(),(1-s).cbrt()
+    surplus=((256*x*x*y+16*x*y*y)*(1-xi)**2
+             +(256*x*y*y+16*x*x*y)*xi**2)
+    cold=GAMMA*(surplus-over-cross)
+    base=CC-LAM*q+272*(s*(1-2*q)/(1-2*s)+xi**2)
+    H=s*entropy((1-s)*v)+(1-s)*entropy(s*v)
+    deficit=GAMMA*(base-over-cross)+THETA*Elo+ALPHA*(entropy(s)-H)
+    return cold,deficit
+
+
+def warm_only(sa,sb,va,vb,qa,qb,k):
+    s,v,q=I(sa,sb),I(va,vb),I(qa,qb)
+    xi=(q-s)/(1-2*s)
+    x,y=s.cbrt(),(1-s).cbrt()
+    surplus=((256*x*x*y+16*x*y*y)*(1-xi)**2
+             +(256*x*y*y+16*x*x*y)*xi**2)
+    base=CC-LAM*q+272*(s*(1-2*q)/(1-2*s)+xi**2)
+    H=s*entropy((1-s)*v)+(1-s)*entropy(s*v)
+    return GAMMA*(base-surplus)+THETA*k*s*(1-s)*v+ALPHA*(entropy(s)-H)
+
+
+def uniform_grid(a,b,n):
+    return [a+(b-a)*i/n for i in range(n+1)]
+
+
+def certify(domain,energy_intervals,cold_target=None,delta_target=None):
+    """A partition proves entire closed cells; unsuccessful cells bisect."""
+    # The widths normalize bisection, not any analytic estimate.
+    widths=[b-a for a,b in domain]
+    stack=[tuple(domain)]
+    count=0
+    mincold=None
+    mindelta=None
+    mincoldcell=None
+    mindeltacell=None
+    maxdepth=0
+    total_volume=Q(0)
+    depths=[0]
+    while stack:
+        box=stack.pop()
+        depth=depths.pop()
+        (sa,sb),(va,vb),(qa,qb)=box
+        cs=[]
+        ds=[]
+        for ka,kb in energy_intervals:
+            c,d=cell_bounds(sa,sb,va,vb,qa,qb,ka,kb)
+            cs.append(c.lo)
+            ds.append(d.lo)
+        if delta_target is not None:
+            ds.append(warm_only(sa,sb,va,vb,qa,qb,energy_intervals[-1][1]).lo)
+        cmin,dmin=min(cs),min(ds)
+        ok=(cold_target is None or Q(cmin,SCALE)>cold_target)
+        ok=ok and (delta_target is None or Q(dmin,SCALE)>delta_target)
+        if ok:
+            count+=1
+            volume=Q(1)
+            for aa,bb in box:
+                volume*=bb-aa
+            total_volume+=volume
+            if mincold is None or cmin<mincold:
+                mincold,mincoldcell=cmin,box
+            if mindelta is None or dmin<mindelta:
+                mindelta,mindeltacell=dmin,box
+            maxdepth=max(maxdepth,depth)
+            continue
+        if depth>=24:
+            raise AssertionError(('uncertified',box,Q(cmin,SCALE),Q(dmin,SCALE)))
+        dim=max(range(3),key=lambda i:(box[i][1]-box[i][0])/widths[i])
+        left,right=list(box),list(box)
+        a,b=box[dim]
+        m=(a+b)/2
+        left[dim]=(a,m)
+        right[dim]=(m,b)
+        stack.extend([tuple(left),tuple(right)])
+        depths.extend([depth+1,depth+1])
+    domain_volume=Q(1)
+    for aa,bb in domain:
+        domain_volume*=bb-aa
+    assert total_volume==domain_volume
+    result=dict(accepted_closed_cells=count,max_bisection_depth=maxdepth,
+                exact_partition_volume=str(total_volume))
+    if cold_target is not None:
+        result.update(min_cold_lower_exact=str(Q(mincold,SCALE)),
+                      cold_minimum_cell=[[str(a),str(b)] for a,b in mincoldcell])
+    if delta_target is not None:
+        result.update(min_deficit_lower_exact=str(Q(mindelta,SCALE)),
+                      deficit_minimum_cell=[[str(a),str(b)] for a,b in mindeltacell])
+    return result
+
+'''
+
+INHERITED_FUNCTION_AST_SHA256 = {'sqrt_up': 'ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d', 'hellinger_tile': '211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313', 'log_series': '4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959', 'logs': '4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96', 'cube_up': '9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682', 'entropy_lower': 'aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2', 'entropy_upper': 'ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04', 'alpha_lower_times': '3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4', 'alpha_upper_times': 'e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab', 'cold_cell': '94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148', 'dual_correction_lower': '69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec', 'kl_tile': 'f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996', 'recovery_correction_lower': '634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4', 'algebra_audit': '9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52'}
+
+COLD_PREFIX_AST_SHA256 = '20ca9c3beb3322c15e5c169c418e28f1a45359c4e4cc009472869f172750de2d'
+
+_cold_namespace={'__name__':'embedded_cold_replay'}
+exec(compile(COLD_SOURCE,'<pinned cold exact replay>','exec'),_cold_namespace)
+from types import SimpleNamespace
+COLD=SimpleNamespace(**_cold_namespace)
+I=COLD.I
+
+
+def variable_warm_gain(a,b,l,r):
+    """Proved finite coefficient g with E >= (2+g)u on a whole tile.
+
+    The small-energy branch is E<=21u/10; its complementary branch
+    gives g=1/10. The directed cubic spectral-ratio gap decreases in z.
+    No sample or floating value enters the coefficient.
+    """
+    assert 0<a<=b<=SC and 0<=l<=r<=1
+    fixed=WARM_GAIN if b<=S_GAIN and l>=V_GAIN else Q(0)
+    if b>Q(1,500) or l<Q(4,5):
+        return fixed
+    s,v=I(a,b),I(l,r)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    cap=I(Q(21,10))*u
+    assert 3*cap.hi<COLD.SCALE
+    amin=eta.sqrt()
+    tmin=(1-s-u-cap).sqrt()
+    beta=tmin/3-cap.sqrt()
+    if beta.lo<=amin.hi:
+        return fixed
+    eps=(u.sqrt()/(beta-amin)).cap(s.sqrt()/beta)
+    if eps.hi>=COLD.SCALE:
+        return fixed
+    delta=amin+cap.sqrt()+1-tmin
+    offsq=9-18*delta**2
+    if offsq.lo<=0:
+        return fixed
+    off=offsq.sqrt()-2*eps*I(Q(189,20)).sqrt()
+    z=I(2).sqrt()*(amin/beta).cbrt()
+    if off.lo<=0 or z.hi>=COLD.SCALE:
+        return fixed
+    # f'(z)=2z(z-1)(z+1)/(z^2+z+1)^3 <= 0 on [0,1].
+    zu=I(Q(z.hi,COLD.SCALE))
+    gap=(1-zu)**2*(1+4*zu+zu**2)/(9*(1+zu+zu**2)**2)
+    gain=gap*I(Q(off.lo,COLD.SCALE))**2/4
+    # Round down to keep all subsequent energy endpoints small rationals.
+    rounded=Q(gain.lo*10**6//COLD.SCALE,10**6)
+    return max(fixed,min(Q(1,10),rounded))
+
+
+
+def coupled_thermal_residual(s,v,k,rounds=3):
+    """Upper bound for the dominant-block thermal residual, at E<=k*u.
+
+    The exact projection identity gives F^2 <= (k-2+2*delta^2)*u.
+    Each finite update uses only a previously proved trace bound delta.
+    The returned intervals enclose the pointwise bound functions.
+    """
+    assert k>=2 and rounds>=0
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    fbar=I(k)*u
+    assert 3*fbar.hi<=COLD.SCALE
+    tmin=(1-s-u-fbar).sqrt()
+    assert tmin.lo>0
+    delta=eta.sqrt()+fbar.sqrt()+1-tmin
+    for _ in range(rounds):
+        fbar=fbar.cap((I(k-2)+2*delta**2)*u)
+        tmin=(1-s-u-fbar).sqrt()
+        assert tmin.lo>0
+        delta=delta.cap((eta.sqrt()+fbar.sqrt())/tmin)
+    return fbar,tmin,delta
+
+def residual_warm_gain(a,b,l,r,details=False):
+    """All-energy gain from a finite residual upper bound in a low-energy branch.
+
+    Every candidate cap K is considered independently: E>K*u implies
+    gain K-2; E<=K*u supplies coupled_thermal_residual, a sharper high
+    eigenvalue floor, and a smaller trace obstruction. Orthogonal HS splitting further reduces
+    the crossing loss, using only the diagonal residual. The proof of the
+    directed relative gain is otherwise exactly Lemma 69.2.
+    """
+    inherited=variable_warm_gain(a,b,l,r)
+    best=inherited
+    records=[]
+    if a<=0 or l<=0:
+        return (best,records) if details else best
+    s,v=I(a,b),I(l,r)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    amin=eta.sqrt()
+    for cap in (Q(41,20),Q(21,10),Q(11,5)):
+        try:
+            w,t,delta=coupled_thermal_residual(s,v,cap)
+            beta=t/3-w.sqrt()
+            assert beta.lo>amin.hi
+            eps=(u.sqrt()/(beta-amin)).cap(s.sqrt()/beta)
+            assert eps.hi<COLD.SCALE
+            offsq=9-18*delta**2
+            assert offsq.lo>0
+            total_off=offsq.sqrt()-2*eps*(I(Q(9,2)*cap)).sqrt()
+            orth_off=None
+            if 2*eps.hi<COLD.SCALE:
+                orth_off=(1-4*eps**2).sqrt()*offsq.sqrt()-2*eps*((8*eta+9*w)/u).sqrt()
+            offlower=total_off.lo if orth_off is None else max(total_off.lo,orth_off.lo)
+            off=I(Q(offlower,COLD.SCALE))
+            z=I(2).sqrt()*(amin/beta).cbrt()
+            assert off.lo>0 and z.hi<COLD.SCALE
+            zu=I(Q(z.hi,COLD.SCALE))
+            gap=(1-zu)**2*(1+4*zu+zu**2)/(9*(1+zu+zu**2)**2)
+            gain=gap*I(Q(off.lo,COLD.SCALE))**2/4
+            rounded=Q(gain.lo*10**6//COLD.SCALE,10**6)
+            accepted=max(Q(0),min(cap-2,rounded))
+            best=max(best,accepted)
+            records.append(dict(cap=str(cap),gain=str(accepted),
+                residual_ratio=(w/u).show(),trace_ratio=delta.show(),
+                beta=beta.show(),epsilon=eps.show(),z=z.show(),
+                crossing_norm_lower=off.show(),total_crossing_enclosure=total_off.show(),
+                orthogonal_crossing_enclosure=None if orth_off is None else orth_off.show(),
+                gap=gap.show()))
+        except (AssertionError,ZeroDivisionError):
+            records.append(dict(cap=str(cap),gain='0',domain_certified=False))
+    return (best,records) if details else best
+
+
+def cap_derivative(value,derivative):
+    """Interval for the a.e. derivative of min(1,value)."""
+    if value.hi<=COLD.SCALE:
+        return derivative
+    if value.lo>=COLD.SCALE:
+        return I(0)
+    return I(min(0,derivative.lo),max(0,derivative.hi),raw=True)
+
+
+def joint_thermal_bounds(s,v,cap):
+    """Bound BOTH diagonal thermal residuals by the excess E-2u.
+
+    X=A-Tr(LA)L, F=B-Tr(LB)L, r=||X||^2+||F||^2.
+    Marginal diagonality gives (a+t)c=-Tr((X+F)(C-cL)), hence
+    |c|^2 <= 2*r*u/(1-s-u+r).  The exact projection identity gives
+    E >= p >= 2*u + (1-4*u/(1-s-u))*r.
+    The returned R bounds r in the branch E<=cap*u.
+    """
+    assert cap>=2
+    u=s*(1-s)*v
+    b0=1-s-u
+    d=1-4*u/b0
+    assert b0.lo>0 and d.lo>0
+    R=I(cap-2)*u/d
+    trace2=2*R/(b0+R)
+    oldw,oldt,olddelta=coupled_thermal_residual(s,v,cap)
+    w=oldw.cap(R)
+    t=(b0-w).sqrt()
+    assert t.lo>0
+    trace2=trace2.cap(olddelta**2)
+    return R,w,t,trace2
+
+
+def joint_warm_gain(a,b,l,r,details=False):
+    """All-energy directed warm gain using the combined residual.
+
+    Diag_Q D_w=D(X) direct-sum D(F), so its squared norm is <=9*R.
+    The exact off-block identity and |Tr(LC)|^2<=||diag C||^2 give
+    ||Off_Q D_w||^2 >= 9*(1-trace2)*u.
+    Other spectral steps are the inherited orthogonal-crossing proof.
+    """
+    best=variable_warm_gain(a,b,l,r)
+    records=[]
+    if a<=0 or l<=0:
+        return (best,records) if details else best
+    s,v=I(a,b),I(l,r)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    for cap in (Q(41,20),Q(21,10),Q(11,5)):
+        try:
+            assert (I(cap)*u).hi*3<=COLD.SCALE
+            R,w,t,trace2=joint_thermal_bounds(s,v,cap)
+            beta=t/3-w.sqrt()
+            assert beta.lo>eta.sqrt().hi
+            eps=(u.sqrt()/(beta-eta.sqrt())).cap(s.sqrt()/beta)
+            assert 2*eps.hi<COLD.SCALE
+            offsq=9*(1-trace2)
+            assert offsq.lo>0
+            off=(1-4*eps**2).sqrt()*offsq.sqrt()-2*eps*(9*R/u).sqrt()
+            z=I(2).sqrt()*(eta.sqrt()/beta).cbrt()
+            assert off.lo>0 and z.hi<COLD.SCALE
+            zu=I(Q(z.hi,COLD.SCALE))
+            gap=(1-zu)**2*(1+4*zu+zu**2)/(9*(1+zu+zu**2)**2)
+            gain=gap*I(Q(off.lo,COLD.SCALE))**2/4
+            accepted=max(Q(0),min(cap-2,Q(gain.lo*10**6//COLD.SCALE,10**6)))
+            best=max(best,accepted)
+            records.append(dict(cap=str(cap),gain=str(accepted),
+                joint_residual_ratio=(R/u).show(),cold_residual_ratio=(w/u).show(),
+                trace_ratio_square=trace2.show(),beta=beta.show(),epsilon=eps.show(),
+                z=z.show(),crossing_norm=off.show(),gap=gap.show()))
+        except (AssertionError,ZeroDivisionError):
+            records.append(dict(cap=str(cap),gain='0',domain_certified=False))
+    return (best,records) if details else best
+
+
+def cold_formula(sa,sb,va,vb,qa,qb,ka,kb,derivative=False):
+    """Residual-refined physical signed deficit floor, plus q derivative.
+
+    The q derivative is that of the same explicit sufficient expression,
+    with the coupled thermal residual from E<=kb*u; theta*ka*u stays total energy. It proves continuum
+    monotonicity when used over [Q0,Q1]; no derivative of rho is taken.
+    """
+    s,v,q=I(sa,sb),I(va,vb),I(qa,qb)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    ebar,tmin,_=coupled_thermal_residual(s,v,kb)
+    beta=tmin/3-ebar.sqrt()
+    assert beta.lo>eta.sqrt().hi
+    eps=(u.sqrt()/(beta-eta.sqrt())).cap(s.sqrt()/beta)
+    assert eps.hi<COLD.SCALE
+    g=eps/(1-eps**2).sqrt()
+    m=beta**2-eta
+    assert m.lo>0
+    kap=(1-s-m)/m
+    assert kap.lo>=COLD.SCALE
+    assert (1-s-eta-2*m).lo>0
+    rootk=kap.sqrt()
+    tau0=(1+I(8).sqrt())/3
+    tau=tau0+(2-tau0**2).sqrt()*ebar.sqrt()
+    zz=tau*(ebar/2).sqrt()+s/2
+    d=2*zz*(1/m+1/(1-s-eta-m)).sqrt()
+    xi=(q-s)/(1-2*s)
+    assert 0<xi.lo<=xi.hi<COLD.SCALE//2
+    aa=(xi*(1-xi)).sqrt()
+    bb,cc=1-xi,xi
+    f1=bb+cc*rootk+aa*g
+    f2=bb*rootk+cc+aa*g
+    over=272*aa*eta+2*aa*(176*cc+96*bb)*d*s.sqrt()+s*(176*f1**2+96*f2**2+544*aa**2*rootk-272*aa**2)
+    bd=bb+2*aa*eps+cc*eps**2
+    cd=cc+2*aa*eps+bb*eps**2
+    ld=aa*(1+eps**2)+eps
+    B,C,L=bd.cap(1),cd.cap(1),ld.cap(1)
+    er=eta.cbrt()
+    cb,ccross=256*er**2+16*er,256*er+16*er**2
+    cross=cb*B**2+ccross*C**2+272*eta*L**2
+    base=COLD.CC-COLD.LAM*q+272*(s*(1-2*q)/(1-2*s)+xi**2)
+    if not derivative:
+        H=s*COLD.entropy((1-s)*v)+(1-s)*COLD.entropy(s*v)
+        return COLD.GAMMA*(base-over-cross)+COLD.THETA*I(ka)*u+COLD.ALPHA*(COLD.entropy(s)-H)
+    dx=1/(1-2*s)
+    da=dx*(1-2*xi)/(2*aa)
+    df1=-dx+dx*rootk+da*g
+    df2=-dx*rootk+dx+da*g
+    dover=272*da*eta+2*d*s.sqrt()*(da*(176*cc+96*bb)+80*aa*dx)+s*(352*f1*df1+192*f2*df2+(1088*rootk-544)*aa*da)
+    dB=cap_derivative(bd,-dx+2*da*eps+dx*eps**2)
+    dC=cap_derivative(cd,dx+2*da*eps-dx*eps**2)
+    dL=cap_derivative(ld,da*(1+eps**2))
+    dcross=2*cb*B*dB+2*ccross*C*dC+544*eta*L*dL
+    dbase=-COLD.LAM+544*(xi-s)/(1-2*s)
+    return COLD.GAMMA*(dbase-dover-dcross)
+
+
+def predecessor_cold_formula(sa,sb,va,vb,qa,qb,ka,kb,derivative=False):
+    """Theorem 65.1's actual signed deficit floor, plus q derivative.
+
+    The q derivative is that of the same explicit sufficient expression,
+    with Ebar=kb*u and the energy cost theta*ka*u. It proves continuum
+    monotonicity when used over [Q0,Q1]; no derivative of rho is taken.
+    """
+    s,v,q=I(sa,sb),I(va,vb),I(qa,qb)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    ebar=I(kb)*u
+    beta=(1-s-u-ebar).sqrt()/3-ebar.sqrt()
+    assert beta.lo>eta.sqrt().hi
+    eps=(u.sqrt()/(beta-eta.sqrt())).cap(s.sqrt()/beta)
+    assert eps.hi<COLD.SCALE
+    g=eps/(1-eps**2).sqrt()
+    m=beta**2-eta
+    assert m.lo>0
+    kap=(1-s-m)/m
+    assert kap.lo>=COLD.SCALE
+    assert (1-s-eta-2*m).lo>0
+    rootk=kap.sqrt()
+    tau0=(1+I(8).sqrt())/3
+    tau=tau0+(2-tau0**2).sqrt()*ebar.sqrt()
+    zz=tau*(ebar/2).sqrt()+s/2
+    d=2*zz*(1/m+1/(1-s-eta-m)).sqrt()
+    xi=(q-s)/(1-2*s)
+    assert 0<xi.lo<=xi.hi<COLD.SCALE//2
+    aa=(xi*(1-xi)).sqrt()
+    bb,cc=1-xi,xi
+    f1=bb+cc*rootk+aa*g
+    f2=bb*rootk+cc+aa*g
+    over=272*aa*eta+2*aa*(176*cc+96*bb)*d*s.sqrt()+s*(176*f1**2+96*f2**2+544*aa**2*rootk-272*aa**2)
+    bd=bb+2*aa*eps+cc*eps**2
+    cd=cc+2*aa*eps+bb*eps**2
+    ld=aa*(1+eps**2)+eps
+    B,C,L=bd.cap(1),cd.cap(1),ld.cap(1)
+    er=eta.cbrt()
+    cb,ccross=256*er**2+16*er,256*er+16*er**2
+    cross=cb*B**2+ccross*C**2+272*eta*L**2
+    base=COLD.CC-COLD.LAM*q+272*(s*(1-2*q)/(1-2*s)+xi**2)
+    if not derivative:
+        H=s*COLD.entropy((1-s)*v)+(1-s)*COLD.entropy(s*v)
+        return COLD.GAMMA*(base-over-cross)+COLD.THETA*I(ka)*u+COLD.ALPHA*(COLD.entropy(s)-H)
+    dx=1/(1-2*s)
+    da=dx*(1-2*xi)/(2*aa)
+    df1=-dx+dx*rootk+da*g
+    df2=-dx*rootk+dx+da*g
+    dover=272*da*eta+2*d*s.sqrt()*(da*(176*cc+96*bb)+80*aa*dx)+s*(352*f1*df1+192*f2*df2+(1088*rootk-544)*aa*da)
+    dB=cap_derivative(bd,-dx+2*da*eps+dx*eps**2)
+    dC=cap_derivative(cd,dx+2*da*eps-dx*eps**2)
+    dL=cap_derivative(ld,da*(1+eps**2))
+    dcross=2*cb*B*dB+2*ccross*C*dC+544*eta*L*dL
+    dbase=-COLD.LAM+544*(xi-s)/(1-2*s)
+    return COLD.GAMMA*(dbase-dover-dcross)
+
+
+SECTORS=[
+ ('cold_original_1',Q(1,1250),Q(3,2500),Q(19,20),Q(1),Q(1,25),Q(17,250),Q(1,50000)),
+ ('cold_original_2',Q(3,2500),Q(1,500),Q(49,50),Q(1),Q(1,25),Q(17,250),Q(1,100000)),
+ ('cold_extra_B',Q(1,1250),Q(3,2000),Q(47,50),Q(1),Q(8,125),Q(17,250),Q(1,100000)),
+]
+
+
+def sector(a,b,l,r):
+    for name,sa,sb,vl,vr,ql,qr,margin in SECTORS:
+        if sa<=a<b<=sb and vl<=l<r<=vr and ql<=Q0<=Q1<=qr:
+            return name,margin
+    return None
+
+
+def entropy_warm_lower(a,b,l,r):
+    value,recovery=recovery_correction_lower(a,b,l,r)
+    # Remove the inherited primitive's fixed gain; all energy is accounted
+    # by ka in the calling code, using the newly proved variable floor.
+    if b<=S_GAIN and l>=V_GAIN:
+        value-=THETA*a*(1-a)*l/50
+    return value,recovery
+
+
+def energy_cover(a,b,l,r,cold,correction,recovery,gain):
+    """Exact closed energy-ratio cover with an unbounded warm tail."""
+    ulow=a*(1-a)*l
+    start=2+gain
+    baseline=cold+correction
+    def warm(k):
+        return baseline+THETA*(k-2)*ulow
+    if warm(start)>FLOOR:
+        return floor24(warm(start)),dict(method='variable_warm',gain=str(gain))
+    if warm(Q(4))<=FLOOR:
+        return None
+    todo=[(start,Q(4),0)]
+    accepted=[]
+    minimum=None
+    md=None
+    while todo:
+        ka,kb,depth=todo.pop()
+        value=warm(ka)
+        method='warm_energy'
+        deriv=None
+        if value<=FLOOR:
+            try:
+                # All q dependence of the cold expression is monotone,
+                # proved with the exact derivative on this whole q slab.
+                deriv=cold_formula(a,b,l,r,Q0,Q1,ka,kb,True)
+                if deriv.lo>0:
+                    bound=cold_formula(a,b,l,r,Q0,Q0,ka,kb)
+                    cv=Q(bound.lo,COLD.SCALE)+recovery
+                    if cv>value:
+                        value=cv
+                        method='joint_cold_recovery'
+            except (AssertionError,ZeroDivisionError):
+                pass
+        if value>FLOOR:
+            value=floor24(value)
+            if value<=FLOOR:
+                return None
+            accepted.append((ka,kb,value,method,depth))
+            minimum=value if minimum is None else min(minimum,value)
+            if method=='joint_cold_recovery':
+                dl=Q(deriv.lo,COLD.SCALE)
+                md=dl if md is None else min(md,dl)
+        elif depth<11:
+            m=(ka+kb)/2
+            todo.extend([(m,kb,depth+1),(ka,m,depth+1)])
+        else:
+            return None
+    accepted.sort()
+    end=start
+    for ka,kb,value,method,depth in accepted:
+        assert ka==end and value>FLOOR
+        end=kb
+    assert end==4
+    minimum=min(minimum,floor24(warm(Q(4))))
+    return minimum,dict(method='joint_energy',gain=str(gain),energy_cells=len(accepted),
+                        max_energy_depth=max(t[4] for t in accepted),
+                        cold_energy_cells=sum(t[3]=='joint_cold_recovery' for t in accepted),
+                        q_derivative_lower=str(md),
+                        energy_partition_sha256=hashlib.sha256(repr(accepted).encode()).hexdigest())
+
+
+def tile_cover(a,b,cold,raw):
+    todo=[(l,r,0) for l,r in zip(V_CUTS,V_CUTS[1:])]
+    todo.sort(key=lambda x:-abs((x[0]+x[1])/2-Q(179,200)))
+    accepted=[]
+    tested=0
+    while todo:
+        l,r,depth=todo.pop()
+        tested+=1
+        sec=sector(a,b,l,r)
+        if sec:
+            name,value=sec
+            details=dict(method=name)
+        elif raw>FLOOR:
+            value,details=raw,dict(method='tilted_dual')
+        else:
+            correction,recovery=entropy_warm_lower(a,b,l,r)
+            gain=joint_warm_gain(a,b,l,r)
+            result=energy_cover(a,b,l,r,cold,correction,recovery,gain)
+            value,details=(Q(-1),{}) if result is None else result
+        value=floor24(value)
+        if value>FLOOR:
+            accepted.append((l,r,value,depth,details))
+        elif depth<11:
+            mid=(l+r)/2
+            todo.extend([(mid,r,depth+1),(l,mid,depth+1)])
+        else:
+            return None,tested
+    accepted.sort()
+    end=Q(0)
+    for l,r,_,_,_ in accepted:
+        assert l==end
+        end=r
+    assert end==1
+    assert sum(r-l for l,r,_,_,_ in accepted)==1
+    return accepted,tested
+
+
+def full_cover():
+    roots=list(zip(S_CUTS,S_CUTS[1:]))
+    stack=[(a,b,0) for a,b in reversed(roots)]
+    endpoint=Q(0)
+    tested=leaves=vtested=maxsd=maxvd=failed=0
+    counts={};areas={};minima={};gain_range=[]
+    energy_cells=cold_energy_cells=max_energy_depth=0
+    mind=None
+    minimum=None
+    digest=hashlib.sha256()
+    while stack:
+        a,b,depth=stack.pop()
+        tested+=1
+        assert tested<=12000, 'bounded s-cell budget exhausted'
+        cold,derivative=cold_cell(a,b)
+        raw=cold+dual_correction_lower(a)
+        cover=None
+        if raw>FLOOR or (a>0 and b-a<=S_WIDTH):
+            cover,nt=tile_cover(a,b,cold,raw)
+            vtested+=nt
+            assert vtested<=250000, 'bounded v-cell budget exhausted'
+            failed+=cover is None
+        if cover is None:
+            assert depth<26,('uncovered s strip',str(a),str(b))
+            mid=(a+b)/2
+            stack.extend([(mid,b,depth+1),(a,mid,depth+1)])
+            continue
+        assert a==endpoint
+        endpoint=b
+        leaves+=1
+        maxsd=max(maxsd,depth)
+        for l,r,value,vd,detail in cover:
+            method=detail['method']
+            counts[method]=counts.get(method,0)+1
+            areas[method]=areas.get(method,Q(0))+(b-a)*(r-l)
+            if method not in minima or value<minima[method][0]:
+                minima[method]=(value,[str(x) for x in (a,b,l,r)])
+            maxvd=max(maxvd,vd)
+            if minimum is None or value<minimum[0]:
+                minimum=(value,[str(x) for x in (a,b,l,r)],detail)
+            if 'gain' in detail:
+                gain_range.append(Q(detail['gain']))
+            if method=='joint_energy':
+                energy_cells+=detail['energy_cells']
+                cold_energy_cells+=detail['cold_energy_cells']
+                max_energy_depth=max(max_energy_depth,detail['max_energy_depth'])
+                if detail['q_derivative_lower']!='None':
+                    dl=Q(detail['q_derivative_lower'])
+                    mind=dl if mind is None else min(mind,dl)
+            digest.update(json.dumps([*[str(x) for x in (a,b,l,r,value)],detail],sort_keys=True).encode()+b'\n')
+        if ARGS.progress and leaves%100==0:
+            print('accepted s',leaves,'endpoint',str(endpoint),'v tiles',sum(counts.values()),file=sys.stderr,flush=True)
+    assert endpoint==SC
+    assert tested==2*leaves-len(roots)
+    assert sum(areas.values(),Q(0))==SC
+    assert areas['cold_original_1']==Q(1,50000)
+    assert areas['cold_original_2']==Q(1,62500)
+    assert areas.get('cold_extra_B',Q(0))==0
+    value,cell,detail=minimum
+    assert value>FLOOR>TARGET
+    return dict(status='PASS',closed_q_interval=[str(Q0),str(Q1)],
+                accepted_s_cells=leaves,tested_s_cells=tested,
+                accepted_v_tiles=sum(counts.values()),tested_v_tiles=vtested,
+                discarded_partial_v_covers=failed,
+                max_s_depth=maxsd,max_v_depth=maxvd,
+                accepted_tiles_by_method=counts,
+                exact_sv_area_by_method={k:str(v) for k,v in areas.items()},
+                exact_total_sv_area=str(SC),exact_total_sqv_volume=str(SC*(Q1-Q0)),
+                minimum_lower_exact=str(value),minimum_s_v_cell=cell,minimum_detail=detail,
+                minimum_by_method={k:dict(lower_exact=str(v[0]),s_v_cell=v[1]) for k,v in minima.items()},
+                gain_range=[str(min(gain_range)),str(max(gain_range))],
+                energy_cells=energy_cells,cold_energy_cells=cold_energy_cells,
+                max_energy_depth=max_energy_depth,minimum_cold_q_derivative_exact=str(mind),
+                partition_sha256=digest.hexdigest())
+
+
+SOURCE_AUDIT = {'versioned_read_checks': [{'repository': '/Users/macstudio/omega/trureturing-source-theories', 'pin': 'a8c53038192a22997cc00fc18f41615553358ccb', 'path': 'docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md', 'bytes': 304582, 'sha256': '63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6', 'working_file_equal_to_pin': True}, {'repository': '/Users/macstudio/omega/trureturing-source-theories', 'pin': 'a8c53038192a22997cc00fc18f41615553358ccb', 'path': 'docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md', 'bytes': 196420, 'sha256': '8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5', 'working_file_equal_to_pin': True}, {'repository': '/Users/macstudio/omega/trureturing-source-theories', 'pin': 'a8c53038192a22997cc00fc18f41615553358ccb', 'path': 'docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md', 'bytes': 216616, 'sha256': '452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d', 'working_file_equal_to_pin': True}], 'inherited_source_read_audit': {'versioned_read_checks': [{'repository': '/Users/macstudio/omega/trureturing-source-theories', 'pin': '6c765e0b69787d4144d0c37b71a4c2d802f8f917', 'path': 'docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md', 'bytes': 304582, 'sha256': '63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6', 'working_file_equal_to_pin': True}, {'repository': '/Users/macstudio/omega/trureturing-source-theories', 'pin': '6c765e0b69787d4144d0c37b71a4c2d802f8f917', 'path': 'docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md', 'bytes': 196420, 'sha256': '8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5', 'working_file_equal_to_pin': True}], 'predecessor_artifacts': {'../next-wu-explicit-cold-warm-deficit-20261204/proof.txt': 'a72a7b448fbb98f1561790345a467e2ba3e9573279014604266cbf11c3a2d341', '../next-wu-explicit-cold-warm-deficit-20261204/replay.py': 'c3a577dd35fb5b4d825036b86a927ca5761cd7af284fb38c8bc32aad9600322e', '../next-wu-explicit-cold-warm-deficit-20261204/receipt.json': 'd8381d931e4784328e83b31800fab71881c7ceac7298d48a66d08bba3f5f32db'}, 'inherited_source_read_audit': {'versioned_read_checks': [{'repository': '/Users/macstudio/omega/trureturing-source-theories', 'pin': '48ffab4addfefa3f160ee6b6b9448a857b72efcd', 'path': 'docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md', 'bytes': 304582, 'sha256': '63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6', 'working_file_equal_to_pin': True}, {'repository': '/Users/macstudio/omega/trureturing-source-theories', 'pin': '48ffab4addfefa3f160ee6b6b9448a857b72efcd', 'path': 'docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md', 'bytes': 130406, 'sha256': 'cecc4f68ee933eca57a6402a8b881800ca19395c278f99fe287170beb05beccb', 'working_file_equal_to_pin': True}, {'repository': '/Users/macstudio/omega/trureturing', 'pin': '215ec50cd34bbfafe3a88b03651ff473afb5e2ad', 'path': 'D5/S3/Quantum/Semigroups/TwistedTwoModeOUComparison.lean', 'bytes': 6232, 'sha256': 'c4666606e3304a2a1009214ef36ee7ae5efddeae417b92a5e75f954ab7a9422b', 'working_file_equal_to_pin': True}], 'artifact_sha256': {'../next-wu-cold-warm-lower-fibers-20261204/proof.txt': '64bff000199398577ba05d0c587b367fd2f6f673417923d100e5a365502de12f', '../next-wu-cold-warm-lower-fibers-20261204/replay.py': '7c0302f7993127fdbbbc1a40b480a71516bc52129fef705a3ee145a900499e9c', '../next-wu-cold-warm-lower-fibers-20261204/receipt.json': '569e0571ab83de2d5fdf6e4a442993b340cc953ce3e0841e00e00ad66a7b6da4', '../next-wu-cold-warm-combined-fibers-20261204/proof.txt': '6ae7d67f2dbf4526df6824e8683c5bd467af4f82dc01a0ba9cbfa9c42f5ce9d8', '../next-wu-cold-warm-combined-fibers-20261204/replay.py': '36acc97ce4b86c97627f23894b96411e5ff7720d8f87da5c8c8c72a57bf44356', '../next-wu-cold-warm-combined-fibers-20261204/receipt.json': '2c685c19c6823771d91375069711b923d9bddeb44e1f917267802d5156aade93', '../next-wu-conditional-power-ancilla-obstruction-20261203/audit/wu-v1-Arakiv2_copy.tex': 'c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c'}, 'paper': {'author': 'Jinsong Wu', 'title': 'Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups', 'version': 'arXiv:2610.33686v1', 'url': 'https://arxiv.org/html/2610.33686v1#S3.E54', 'checked_tex_labels': ['qubit:entropy', 'qubit:energy', 'qubit:main-theorem', 'spin:relations', 'spin:state', 'spin:Sblocks', 'spin:factor', 'con:hyper', 'same:spin-lsi', 'same:alpha'], 'scope': 'Cubic exponent s=3, cap beta=12 log 2, two CAR signs -1, root odds 2 and 16; not the deformation q in the paper title. The finite signed-spin LSI is a sufficient condition for Conjecture 3.14, not the full conjecture.'}}}}
+
+
+ADDITIONAL_UNCHANGED_AST_SHA256 = {'variable_warm_gain': '22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e', 'cap_derivative': '9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe', 'entropy_warm_lower': 'f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da', 'energy_cover': '6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557', 'predecessor_cold_formula': '346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6'}
+
+def provenance_audit():
+    import ast
+    def digest(node):
+        return hashlib.sha256(ast.dump(node,include_attributes=False).encode()).hexdigest()
+    own=ast.parse(Path(__file__).read_text())
+    actual={node.name:digest(node) for node in own.body
+            if isinstance(node,ast.FunctionDef) and node.name in INHERITED_FUNCTION_AST_SHA256}
+    assert actual==INHERITED_FUNCTION_AST_SHA256 and len(actual)==14
+    assert digest(ast.parse(COLD_SOURCE))==COLD_PREFIX_AST_SHA256
+    extra={node.name:digest(node) for node in own.body
+        if isinstance(node,ast.FunctionDef) and node.name in ADDITIONAL_UNCHANGED_AST_SHA256}
+    assert extra==ADDITIONAL_UNCHANGED_AST_SHA256
+    return dict(status='PASS',unchanged_inherited_functions=actual,
+                verbatim_cold_prefix_ast_sha256=COLD_PREFIX_AST_SHA256,additional_unchanged_functions=extra)
+
+
+def analytic_audit():
+    # The original entropy-dual hypotheses, unchanged from the predecessor.
+    assert CEXP.numerator**765*2**3976>CEXP.denominator**765
+    assert 2*THETA/Q(255,1456)==Q(3976,765)
+    assert 4095-12*Q(255,1456)/GAMMA==272-LAMBDA
+    assert 0<CEXP*TILT<1 and TILT>1
+    assert CEXP*TILT+(1-CEXP*TILT)*SC<Q(1,16)
+    assert L2>Q(1,2) and FLOOR>TARGET
+    assert Q0<Q1<=Q(629,10000)
+    def mul(a,b):
+        z=[0]*(len(a)+len(b)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                z[i+j]+=x*y
+        return z
+    def diff(a):
+        return [i*a[i] for i in range(1,len(a))]
+    p=mul([1,-2,1],[1,4,1])
+    den=[1,1,1]
+    lhs=mul(diff(p),den)
+    rhs=mul(p,diff(den))
+    assert [x-2*y for x,y in zip(lhs,rhs)]==[0,-18,0,18,0,0]
+    # This identity proves f'(z)=2z(z-1)(z+1)/(z^2+z+1)^3.
+    box=[Q(7,5000),Q(3,2000),Q(22,25),Q(47,50)]
+    box_gain=variable_warm_gain(*box)
+    assert box_gain==Q(15463,500000)>Q(3,100)
+    s,v,q=Q(143,100000),Q(91,100),Q(657,10000)
+    oldlo,oldhi=warm_point_enclosures(s,v,q)
+    coldold=COLD.cell_bounds(s,s,v,v,q,q,Q(2),Q(17,8))[1]
+    gain=variable_warm_gain(s,s,v,v)
+    assert gain==Q(36651,1000000)
+    newlo,newhi=oldlo+THETA*gain*s*(1-s)*v,oldhi+THETA*gain*s*(1-s)*v
+    assert oldhi<-Q(3,10_000_000) and coldold.hi<0
+    assert newlo>Q(1,50000)
+    return dict(status='PASS',directed_spectral_gap_derivative_identity='PASS',
+                entropy_dual_hypotheses='PASS',
+                uniform_warm_gain=dict(s=[str(x) for x in box[:2]],v=[str(x) for x in box[2:]],
+                    exact_gain=str(box_gain),simple_proved_energy_coefficient='203/100',
+                    all_warm_energies=True),
+                same_point_improvement=dict(q=str(q),s=str(s),v=str(v),
+                    old_warm_enclosure=[str(floor24(oldlo)),str(ceil24(oldhi))],
+                    old_16_bin_cold_floor_enclosure=coldold.show(),
+                    new_gain=str(gain),
+                    new_warm_enclosure=[str(floor24(newlo)),str(ceil24(newhi))],
+                    new_strict_floor='1/50000',
+                    interpretation='sufficient estimates at the same coordinates, not physical attainment or a negative state'))
+
+
+
+def direct_recovery_interval(s,v):
+    """Two-sided enclosure of the unchanged complete recovery maximum.
+
+    Used only for the uniform analytic improvement witness, interior to
+    the probability domain. The full cover retains the inherited tile
+    lower bounds, which also handle all its boundary cases.
+    """
+    p0,r0=1-(1-s)*v,1-(1-s)*v*(2-v)
+    p1,r1=s*v,s*v*(2-v)
+    def H(p,r):
+        return (p.sqrt()-r.sqrt())**2+((1-p).sqrt()-(1-r).sqrt())**2
+    def KL(p,r):
+        return p*(p/r).log()+(1-p)*((1-p)/(1-r)).log()
+    old=s*(1-s)*v**2*(1-v)**2
+    hel=s*H(p0,r0)+(1-s)*H(p1,r1)
+    kl=s*KL(p0,r0)+(1-s)*KL(p1,r1)
+    return I(max(old.lo,hel.lo,kl.lo),max(old.hi,hel.hi,kl.hi),raw=True)
+
+
+def coupling_audit():
+    Q0,Q1=Q(629,10000),Q(643,10000)
+    sa,sb,vl,vr=Q(14999,10**7),Q(15001,10**7),Q(8999,10**4),Q(9001,10**4)
+    ka,kb=Q(51,25),Q(41,20)
+    s,v=I(sa,sb),I(vl,vr)
+    u=s*(1-s)*v
+    recovery=COLD.ALPHA*direct_recovery_interval(s,v)
+    old=predecessor_cold_formula(sa,sb,vl,vr,Q0,Q0,ka,kb)+recovery
+    new=cold_formula(sa,sb,vl,vr,Q0,Q0,ka,kb)+recovery
+    residual,tmin,trace=coupled_thermal_residual(s,v,kb)
+    residual_ratio=residual/u
+    derivative=cold_formula(sa,sb,vl,vr,Q0,Q1,ka,kb,True)
+    assert Q(old.hi,COLD.SCALE)<-Q(1,100000)
+    assert Q(new.lo,COLD.SCALE)>Q(3,5000)
+    assert Q(residual_ratio.hi,COLD.SCALE)<Q(51,1000)
+    assert Q(derivative.lo,COLD.SCALE)>Q(1,80)
+    # The witness is separated from boundary/domain ambiguity on its
+    # entire closed rectangle, not merely evaluated at a midpoint.
+    assert sa<sb and vl<vr and ka<kb and Q0<Q1
+    return dict(status='PASS',finite_residual_updates=3,
+        projection_identity='p=||A_perp||^2+||F||^2+2u-2|Tr(LC)|^2',
+        trace_identity='t Tr(LC)=-Tr((A+F)C)',
+        witness=dict(s=[str(sa),str(sb)],v=[str(vl),str(vr)],
+            q=str(Q0),energy_ratio=[str(ka),str(kb)],
+            old_joint_enclosure=old.show(),new_joint_enclosure=new.show(),
+            identical_complete_recovery_enclosure=recovery.show(),
+            refined_residual_ratio_enclosure=residual_ratio.show(),
+            refined_cold_q_derivative_enclosure=derivative.show(),
+            old_upper_less_than='-1/100000',new_lower_greater_than='3/5000',
+            residual_ratio_upper_less_than='51/1000',
+            q_derivative_lower_greater_than='1/80',
+            interpretation='uniform sufficient bin-floor comparisons; no physical attainment or negative state asserted'),
+        residual_usage='only cold beta,tau,d; positive theta*ka*u remains total energy',
+        variable_warm_gain='unchanged predecessor',recovery='unchanged max of old,Hellinger,KL')
+
+
+ANTECEDENT_ARTIFACT_AUDIT = {'directory': '/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-full-slab-below-629-20261204', 'proof.txt': '07d804e2f6c75e189e4f479d406e0917b6638ebfd82960854c446cc19fc80261', 'replay.py': 'e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685', 'receipt.json': '71081b9e83ddb8c5349e4b25ebe1decab264694045e4b71dbb5e7518f10daf3f', 'independent/audit.txt': '316c7416c624ad95363ab6aecfb71ce902a458ca163f84a641cee12fd4082472', 'independent/replay-receipt.json': 'fad7ffb623edee8e945e630840e1d870a154c7b5305d83595493e8a2fc84dc4a', 'actual_pre_run_hash_checks': 'PASS', 'fresh_inherited_replay': 'inherited-replay.json', 'fresh_replay_nonobservational_fields_equal': True, 'scope': 'immediate antecedent audited PASS as recorded in theory Section 71.9; no independent audit claimed for current extension'}
+
+
+def relative_gain_expression(s,v,cap,kind):
+    """Two-sided interval for the explicit scalar sufficient gain function.
+
+    Used for a uniform witness only. The cover uses certified rounded
+    constant gains and independently checked whole-tile domains.
+    """
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    if kind=='original':
+        w=I(cap)*u
+        t=(1-s-u-w).sqrt()
+        delta=eta.sqrt()+w.sqrt()+1-t
+    else:
+        w,t,delta=coupled_thermal_residual(s,v,cap)
+    beta=t/3-w.sqrt()
+    assert beta.lo>eta.sqrt().hi
+    eps=(u.sqrt()/(beta-eta.sqrt())).cap(s.sqrt()/beta)
+    assert 2*eps.hi<COLD.SCALE
+    offsq=9-18*delta**2
+    assert offsq.lo>0
+    off=offsq.sqrt()-2*eps*I(Q(9,2)*cap).sqrt()
+    if kind=='orthogonal':
+        orth=(1-4*eps**2).sqrt()*offsq.sqrt()-2*eps*((8*eta+9*w)/u).sqrt()
+        off=I(max(off.lo,orth.lo),max(off.hi,orth.hi),raw=True)
+    assert off.lo>0
+    z=I(2).sqrt()*(eta.sqrt()/beta).cbrt()
+    assert z.hi<COLD.SCALE
+    f=(1-z)**2*(1+4*z+z**2)/(9*(1+z+z**2)**2)
+    return (f*off**2/4).cap(cap-2)
+
+
+def new_gain_audit():
+    sa,sb=Q(14999,10**7),Q(15001,10**7)
+    va,vb=Q(8999,10**4),Q(9001,10**4)
+    s,v=I(sa,sb),I(va,vb)
+    cap=Q(21,10)
+    old=relative_gain_expression(s,v,cap,'original')
+    residual=relative_gain_expression(s,v,cap,'residual')
+    orth=relative_gain_expression(s,v,cap,'orthogonal')
+    assert Q(old.hi,COLD.SCALE)<Q(17,500)
+    assert Q(residual.lo,COLD.SCALE)>Q(21,500)
+    assert Q(orth.lo,COLD.SCALE)>Q(11,200)
+    assert Q(orth.lo-old.hi,COLD.SCALE)>Q(21,1000)
+    gain,records=residual_warm_gain(sa,sb,va,vb,details=True)
+    assert gain>Q(11,200)
+    return dict(status='PASS',s=[str(sa),str(sb)],v=[str(va),str(vb)],
+        comparison_cap=str(cap),original_gain_expression=old.show(),
+        residual_gain_expression=residual.show(),orthogonal_gain_expression=orth.show(),
+        original_gain_upper_less_than='17/500',residual_gain_lower_greater_than='21/500',
+        orthogonal_gain_lower_greater_than='11/200',
+        orthogonal_minus_original_lower_greater_than='21/1000',
+        rounded_all_energy_gain=str(gain),proved_simple_energy_floor='E >= (411/200) u',
+        finite_cap_records=records,
+        new_inequality='||Off_P D|| >= sqrt(1-4 eps^2)||Off_Q D|| - 2 eps||Diag_Q D||',
+        diagonal_residual_bound='||Diag_Q D_w||^2 <= 8 eta + 9 w3',
+        interpretation='uniform sufficient gain expressions; no state attainability or negative physical state asserted')
+
+
+def main():
+    resource.setrlimit(resource.RLIMIT_CPU,(360,360))
+    started=time.monotonic()
+    provenance=provenance_audit()
+    analytic=analytic_audit()
+    audit=algebra_audit()
+    audit['used_energy_gain_coefficient']='maximum of inherited and new residual/orthogonal-crossing certified gains'
+    coupling=coupling_audit()
+    new_gain=new_gain_audit()
+    result=full_cover()
+    large_e=THETA/3-AU*SC*(1+logs(1/SC)[1])
+    large_s=GAMMA*Q(256,1000)
+    assert min(large_e,large_s)>FLOOR
+    result.update(strict_full_fiber_margin=str(TARGET),
+                  verification='analytic physical signed proof plus exact rational interval replay; no Lean or official acceptance claim',
+                  root_odds=[2,16],physical_jumps=['|0><1| tensor I','diag(1,-1) tensor |0><1|'],
+                  scope='all complex trace-one PSD two-mode densities; all warm occupations and energies, joint multiplicities, phases and ranks 1-4',
+                  predecessor_closed_q_interval=['3/50','271/4000'],
+                  predecessor_strict_margin=str(TARGET),
+                  combined_closed_q_interval=[str(Q0),'271/4000'],
+                  lower_endpoint_extension=str(Q(3,50)-Q0),
+                  provenance_audit=provenance,source_read_audit=SOURCE_AUDIT,
+                  inherited_all_energy_sectors=[dict(name=n,s=[str(a),str(b)],v=[str(l),str(r)],q=[str(ql),str(qr)],strict_margin=str(m)) for n,a,b,l,r,ql,qr,m in SECTORS if ql<=Q0<=Q1<=qr],
+                  inherited_sector_certificates_newly_replayed=False,
+                  excluded_sector='cold_extra_B: q>=8/125 does not contain the new whole q slab',
+                  inherited_variable_gain_audit=analytic,inherited_residual_coupling_audit=coupling,
+                  inherited_relative_gain_audit=new_gain,antecedent_artifact_audit=ANTECEDENT_ARTIFACT_AUDIT,
+                  new_gain_caps=['41/20','21/10','11/5'],
+                  computational_budget=dict(cpu_seconds_hard_limit=360,max_tested_s_cells=12000,max_tested_v_tiles=250000,
+                    max_s_depth=26,max_v_depth=11,max_energy_depth=11),
+                  all_tile_floors_exceed=str(FLOOR),
+                  large_energy_lower_exact=str(large_e),
+                  inherited_large_s_lower_exact=str(large_s),
+                  literal_CAR_audit=audit,
+                  elapsed_seconds_display_only=time.monotonic()-started,
+                  python_version=sys.version.split()[0],
+                  maximum_resident_set_size_platform_units=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                  resource_platform=sys.platform,
+                  arithmetic='integer and rational outward intervals, roots and logarithm series; no floating mathematical decisions',
+                  implementation='standalone standard library; one process; bounded caches; reads only itself; no network, subprocesses or file writes',
+                  replay_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    print(json.dumps(result,indent=2))
+
+
+if __name__=='__main__':
+    main()
+```
+
+### 72.9. Complete original full-slab receipt
+
+`receipt.json`: 23,157 bytes; SHA-256 `7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9`.
+
+```json
+{
+  "status": "PASS",
+  "closed_q_interval": [
+    "29/500",
+    "3/50"
+  ],
+  "accepted_s_cells": 2382,
+  "tested_s_cells": 4757,
+  "accepted_v_tiles": 33018,
+  "tested_v_tiles": 44598,
+  "discarded_partial_v_covers": 0,
+  "max_s_depth": 14,
+  "max_v_depth": 6,
+  "accepted_tiles_by_method": {
+    "tilted_dual": 468,
+    "variable_warm": 12888,
+    "joint_energy": 17742,
+    "cold_original_1": 1024,
+    "cold_original_2": 896
+  },
+  "exact_sv_area_by_method": {
+    "tilted_dual": "1059/51200",
+    "variable_warm": "595131/327680000",
+    "joint_energy": "3802813/8192000000",
+    "cold_original_1": "1/50000",
+    "cold_original_2": "1/62500"
+  },
+  "exact_total_sv_area": "23/1000",
+  "exact_total_sqv_volume": "23/500000",
+  "minimum_lower_exact": "27637305910945091/250000000000000000000000",
+  "minimum_s_v_cell": [
+    "3309/2560000",
+    "207/160000",
+    "3/4",
+    "4/5"
+  ],
+  "minimum_detail": {
+    "method": "joint_energy",
+    "gain": "47299/1000000",
+    "energy_cells": 12,
+    "max_energy_depth": 7,
+    "cold_energy_cells": 8,
+    "q_derivative_lower": "5342218483242670194441/500000000000000000000000",
+    "energy_partition_sha256": "7231b356a5eccda7224d46a9b26c19a3a03d7b886642dbd5c874e81eec7bd1a0"
+  },
+  "minimum_by_method": {
+    "tilted_dual": {
+      "lower_exact": "252312957310966557/1000000000000000000000000",
+      "s_v_cell": [
+        "1381/512000",
+        "44213/16384000",
+        "0",
+        "4/5"
+      ]
+    },
+    "variable_warm": {
+      "lower_exact": "124801714888914207/1000000000000000000000000",
+      "s_v_cell": [
+        "2047/1280000",
+        "1/625",
+        "59/80",
+        "3/4"
+      ]
+    },
+    "joint_energy": {
+      "lower_exact": "27637305910945091/250000000000000000000000",
+      "s_v_cell": [
+        "3309/2560000",
+        "207/160000",
+        "3/4",
+        "4/5"
+      ]
+    },
+    "cold_original_1": {
+      "lower_exact": "1/50000",
+      "s_v_cell": [
+        "1/1250",
+        "41/51200",
+        "19/20",
+        "49/50"
+      ]
+    },
+    "cold_original_2": {
+      "lower_exact": "1/100000",
+      "s_v_cell": [
+        "3/2500",
+        "123/102400",
+        "49/50",
+        "1"
+      ]
+    }
+  },
+  "gain_range": [
+    "0",
+    "131939/1000000"
+  ],
+  "energy_cells": 54982,
+  "cold_energy_cells": 25209,
+  "max_energy_depth": 11,
+  "minimum_cold_q_derivative_exact": "3975077121519907381853/1000000000000000000000000",
+  "partition_sha256": "36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931",
+  "strict_full_fiber_margin": "1/10000000",
+  "verification": "analytic physical signed proof plus exact rational interval replay; no Lean or official acceptance claim",
+  "root_odds": [
+    2,
+    16
+  ],
+  "physical_jumps": [
+    "|0><1| tensor I",
+    "diag(1,-1) tensor |0><1|"
+  ],
+  "scope": "all complex trace-one PSD two-mode densities; all warm occupations and energies, joint multiplicities, phases and ranks 1-4",
+  "predecessor_closed_q_interval": [
+    "3/50",
+    "271/4000"
+  ],
+  "predecessor_strict_margin": "1/10000000",
+  "combined_closed_q_interval": [
+    "29/500",
+    "271/4000"
+  ],
+  "lower_endpoint_extension": "1/500",
+  "provenance_audit": {
+    "status": "PASS",
+    "unchanged_inherited_functions": {
+      "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+      "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+      "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+      "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+      "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+      "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+      "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+      "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+      "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+      "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+      "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+      "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+      "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+      "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52"
+    },
+    "verbatim_cold_prefix_ast_sha256": "20ca9c3beb3322c15e5c169c418e28f1a45359c4e4cc009472869f172750de2d",
+    "additional_unchanged_functions": {
+      "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+      "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+      "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+      "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+      "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557"
+    }
+  },
+  "source_read_audit": {
+    "versioned_read_checks": [
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+        "working_file_equal_to_pin": true
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+        "working_file_equal_to_pin": true
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md",
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+        "working_file_equal_to_pin": true
+      }
+    ],
+    "inherited_source_read_audit": {
+      "versioned_read_checks": [
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+          "bytes": 304582,
+          "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+          "working_file_equal_to_pin": true
+        },
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+          "bytes": 196420,
+          "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+          "working_file_equal_to_pin": true
+        }
+      ],
+      "predecessor_artifacts": {
+        "../next-wu-explicit-cold-warm-deficit-20261204/proof.txt": "a72a7b448fbb98f1561790345a467e2ba3e9573279014604266cbf11c3a2d341",
+        "../next-wu-explicit-cold-warm-deficit-20261204/replay.py": "c3a577dd35fb5b4d825036b86a927ca5761cd7af284fb38c8bc32aad9600322e",
+        "../next-wu-explicit-cold-warm-deficit-20261204/receipt.json": "d8381d931e4784328e83b31800fab71881c7ceac7298d48a66d08bba3f5f32db"
+      },
+      "inherited_source_read_audit": {
+        "versioned_read_checks": [
+          {
+            "repository": "/Users/macstudio/omega/trureturing-source-theories",
+            "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+            "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+            "bytes": 304582,
+            "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+            "working_file_equal_to_pin": true
+          },
+          {
+            "repository": "/Users/macstudio/omega/trureturing-source-theories",
+            "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+            "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+            "bytes": 130406,
+            "sha256": "cecc4f68ee933eca57a6402a8b881800ca19395c278f99fe287170beb05beccb",
+            "working_file_equal_to_pin": true
+          },
+          {
+            "repository": "/Users/macstudio/omega/trureturing",
+            "pin": "215ec50cd34bbfafe3a88b03651ff473afb5e2ad",
+            "path": "D5/S3/Quantum/Semigroups/TwistedTwoModeOUComparison.lean",
+            "bytes": 6232,
+            "sha256": "c4666606e3304a2a1009214ef36ee7ae5efddeae417b92a5e75f954ab7a9422b",
+            "working_file_equal_to_pin": true
+          }
+        ],
+        "artifact_sha256": {
+          "../next-wu-cold-warm-lower-fibers-20261204/proof.txt": "64bff000199398577ba05d0c587b367fd2f6f673417923d100e5a365502de12f",
+          "../next-wu-cold-warm-lower-fibers-20261204/replay.py": "7c0302f7993127fdbbbc1a40b480a71516bc52129fef705a3ee145a900499e9c",
+          "../next-wu-cold-warm-lower-fibers-20261204/receipt.json": "569e0571ab83de2d5fdf6e4a442993b340cc953ce3e0841e00e00ad66a7b6da4",
+          "../next-wu-cold-warm-combined-fibers-20261204/proof.txt": "6ae7d67f2dbf4526df6824e8683c5bd467af4f82dc01a0ba9cbfa9c42f5ce9d8",
+          "../next-wu-cold-warm-combined-fibers-20261204/replay.py": "36acc97ce4b86c97627f23894b96411e5ff7720d8f87da5c8c8c72a57bf44356",
+          "../next-wu-cold-warm-combined-fibers-20261204/receipt.json": "2c685c19c6823771d91375069711b923d9bddeb44e1f917267802d5156aade93",
+          "../next-wu-conditional-power-ancilla-obstruction-20261203/audit/wu-v1-Arakiv2_copy.tex": "c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c"
+        },
+        "paper": {
+          "author": "Jinsong Wu",
+          "title": "Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups",
+          "version": "arXiv:2610.33686v1",
+          "url": "https://arxiv.org/html/2610.33686v1#S3.E54",
+          "checked_tex_labels": [
+            "qubit:entropy",
+            "qubit:energy",
+            "qubit:main-theorem",
+            "spin:relations",
+            "spin:state",
+            "spin:Sblocks",
+            "spin:factor",
+            "con:hyper",
+            "same:spin-lsi",
+            "same:alpha"
+          ],
+          "scope": "Cubic exponent s=3, cap beta=12 log 2, two CAR signs -1, root odds 2 and 16; not the deformation q in the paper title. The finite signed-spin LSI is a sufficient condition for Conjecture 3.14, not the full conjecture."
+        }
+      }
+    }
+  },
+  "inherited_all_energy_sectors": [
+    {
+      "name": "cold_original_1",
+      "s": [
+        "1/1250",
+        "3/2500"
+      ],
+      "v": [
+        "19/20",
+        "1"
+      ],
+      "q": [
+        "1/25",
+        "17/250"
+      ],
+      "strict_margin": "1/50000"
+    },
+    {
+      "name": "cold_original_2",
+      "s": [
+        "3/2500",
+        "1/500"
+      ],
+      "v": [
+        "49/50",
+        "1"
+      ],
+      "q": [
+        "1/25",
+        "17/250"
+      ],
+      "strict_margin": "1/100000"
+    }
+  ],
+  "inherited_sector_certificates_newly_replayed": false,
+  "excluded_sector": "cold_extra_B: q>=8/125 does not contain the new whole q slab",
+  "inherited_variable_gain_audit": {
+    "status": "PASS",
+    "directed_spectral_gap_derivative_identity": "PASS",
+    "entropy_dual_hypotheses": "PASS",
+    "uniform_warm_gain": {
+      "s": [
+        "7/5000",
+        "3/2000"
+      ],
+      "v": [
+        "22/25",
+        "47/50"
+      ],
+      "exact_gain": "15463/500000",
+      "simple_proved_energy_coefficient": "203/100",
+      "all_warm_energies": true
+    },
+    "same_point_improvement": {
+      "q": "657/10000",
+      "s": "143/100000",
+      "v": "91/100",
+      "old_warm_enclosure": [
+        "-170302271022411889/500000000000000000000000",
+        "-340604475278751953/1000000000000000000000000"
+      ],
+      "old_16_bin_cold_floor_enclosure": [
+        "-77929415606711911/200000000000000000000000",
+        "-389647078033559547/1000000000000000000000000"
+      ],
+      "new_gain": "36651/1000000",
+      "new_warm_enclosure": [
+        "10667607411452463111/500000000000000000000000",
+        "21335214889670998047/1000000000000000000000000"
+      ],
+      "new_strict_floor": "1/50000",
+      "interpretation": "sufficient estimates at the same coordinates, not physical attainment or a negative state"
+    }
+  },
+  "inherited_residual_coupling_audit": {
+    "status": "PASS",
+    "finite_residual_updates": 3,
+    "projection_identity": "p=||A_perp||^2+||F||^2+2u-2|Tr(LC)|^2",
+    "trace_identity": "t Tr(LC)=-Tr((A+F)C)",
+    "witness": {
+      "s": [
+        "14999/10000000",
+        "15001/10000000"
+      ],
+      "v": [
+        "8999/10000",
+        "9001/10000"
+      ],
+      "q": "629/10000",
+      "energy_ratio": [
+        "51/25",
+        "41/20"
+      ],
+      "old_joint_enclosure": [
+        "-18522066477783976633/1000000000000000000000000",
+        "-12867557232336621027/1000000000000000000000000"
+      ],
+      "new_joint_enclosure": [
+        "606899721489589604817/1000000000000000000000000",
+        "612331786142775091531/1000000000000000000000000"
+      ],
+      "identical_complete_recovery_enclosure": [
+        "25783311546471016753/500000000000000000000000",
+        "27004790924246810913/500000000000000000000000"
+      ],
+      "refined_residual_ratio_enclosure": [
+        "6354204807240266791693/125000000000000000000000",
+        "50871024992296505016503/1000000000000000000000000"
+      ],
+      "refined_cold_q_derivative_enclosure": [
+        "3135332061830651166567/250000000000000000000000",
+        "13081178293224741309031/1000000000000000000000000"
+      ],
+      "old_upper_less_than": "-1/100000",
+      "new_lower_greater_than": "3/5000",
+      "residual_ratio_upper_less_than": "51/1000",
+      "q_derivative_lower_greater_than": "1/80",
+      "interpretation": "uniform sufficient bin-floor comparisons; no physical attainment or negative state asserted"
+    },
+    "residual_usage": "only cold beta,tau,d; positive theta*ka*u remains total energy",
+    "variable_warm_gain": "unchanged predecessor",
+    "recovery": "unchanged max of old,Hellinger,KL"
+  },
+  "inherited_relative_gain_audit": {
+    "status": "PASS",
+    "s": [
+      "14999/10000000",
+      "15001/10000000"
+    ],
+    "v": [
+      "8999/10000",
+      "9001/10000"
+    ],
+    "comparison_cap": "21/10",
+    "original_gain_expression": [
+      "33741645666708366627293/1000000000000000000000000",
+      "33796852421023306941687/1000000000000000000000000"
+    ],
+    "residual_gain_expression": [
+      "21053781215514991509489/500000000000000000000000",
+      "21084243367192582232599/500000000000000000000000"
+    ],
+    "orthogonal_gain_expression": [
+      "13758129824569119043793/250000000000000000000000",
+      "2755982625090657473659/50000000000000000000000"
+    ],
+    "original_gain_upper_less_than": "17/500",
+    "residual_gain_lower_greater_than": "21/500",
+    "orthogonal_gain_lower_greater_than": "11/200",
+    "orthogonal_minus_original_lower_greater_than": "21/1000",
+    "rounded_all_energy_gain": "55047/1000000",
+    "proved_simple_energy_floor": "E >= (411/200) u",
+    "finite_cap_records": [
+      {
+        "cap": "41/20",
+        "gain": "1/20",
+        "residual_ratio": [
+          "6354204807240266791693/125000000000000000000000",
+          "50871024992296505016503/1000000000000000000000000"
+        ],
+        "trace_ratio": [
+          "10316011039782444061201/500000000000000000000000",
+          "20646601713196470467883/1000000000000000000000000"
+        ],
+        "beta": [
+          "81141673788079789343673/250000000000000000000000",
+          "324568383685274726849353/1000000000000000000000000"
+        ],
+        "epsilon": [
+          "58786385279756722804881/500000000000000000000000",
+          "29399802666333951939541/250000000000000000000000"
+        ],
+        "z": [
+          "475323397422083893382889/1000000000000000000000000",
+          "475491050920444646829579/1000000000000000000000000"
+        ],
+        "crossing_norm_lower": [
+          "330024071946915474643973/125000000000000000000000",
+          "330024071946915474643973/125000000000000000000000"
+        ],
+        "total_crossing_enclosure": [
+          "571090030545975124440623/250000000000000000000000",
+          "2284522539836743405212127/1000000000000000000000000"
+        ],
+        "orthogonal_crossing_enclosure": [
+          "330024071946915474643973/125000000000000000000000",
+          "2640552207699835936447321/1000000000000000000000000"
+        ],
+        "gap": [
+          "16512074608376729657901/500000000000000000000000",
+          "8256037304188364828951/250000000000000000000000"
+        ]
+      },
+      {
+        "cap": "21/10",
+        "gain": "55047/1000000",
+        "residual_ratio": [
+          "101119662593514241228259/1000000000000000000000000",
+          "101193096308545647310557/1000000000000000000000000"
+        ],
+        "trace_ratio": [
+          "4807065038995169573567/200000000000000000000000",
+          "12025249152748577008117/500000000000000000000000"
+        ],
+        "beta": [
+          "160578631569722635847523/500000000000000000000000",
+          "64231909271736593749103/200000000000000000000000"
+        ],
+        "epsilon": [
+          "59435251012001262420871/500000000000000000000000",
+          "59448762289671223931937/500000000000000000000000"
+        ],
+        "z": [
+          "476999201051797516714133/1000000000000000000000000",
+          "47716774893667475957937/100000000000000000000000"
+        ],
+        "crossing_norm_lower": [
+          "1295989116593352156894929/500000000000000000000000",
+          "1295989116593352156894929/500000000000000000000000"
+        ],
+        "total_crossing_enclosure": [
+          "1133630985051051876617143/500000000000000000000000",
+          "113371514973975493579219/50000000000000000000000"
+        ],
+        "orthogonal_crossing_enclosure": [
+          "1295989116593352156894929/500000000000000000000000",
+          "648086808749598596731939/250000000000000000000000"
+        ],
+        "gap": [
+          "3277421710083475899733/100000000000000000000000",
+          "8193554275208689749333/250000000000000000000000"
+        ]
+      },
+      {
+        "cap": "11/5",
+        "gain": "5107/100000",
+        "residual_ratio": [
+          "100796805280562612832991/500000000000000000000000",
+          "201738948924422050666821/1000000000000000000000000"
+        ],
+        "trace_ratio": [
+          "28854490072719024661897/1000000000000000000000000",
+          "28870515067659332884729/1000000000000000000000000"
+        ],
+        "beta": [
+          "79080946146155085180563/250000000000000000000000",
+          "158163461502050838861493/500000000000000000000000"
+        ],
+        "epsilon": [
+          "120760138909922504896791/1000000000000000000000000",
+          "15098503217857537268731/125000000000000000000000"
+        ],
+        "z": [
+          "119854005668656968239439/250000000000000000000000",
+          "239792937051481977905577/500000000000000000000000"
+        ],
+        "crossing_norm_lower": [
+          "627593441128582339845347/250000000000000000000000",
+          "627593441128582339845347/250000000000000000000000"
+        ],
+        "total_crossing_enclosure": [
+          "447479427239401255129291/200000000000000000000000",
+          "89503016055329809601499/40000000000000000000000"
+        ],
+        "orthogonal_crossing_enclosure": [
+          "627593441128582339845347/250000000000000000000000",
+          "251076855025421114401277/100000000000000000000000"
+        ],
+        "gap": [
+          "32415665715911650998369/1000000000000000000000000",
+          "32415665715911650998371/1000000000000000000000000"
+        ]
+      }
+    ],
+    "new_inequality": "||Off_P D|| >= sqrt(1-4 eps^2)||Off_Q D|| - 2 eps||Diag_Q D||",
+    "diagonal_residual_bound": "||Diag_Q D_w||^2 <= 8 eta + 9 w3",
+    "interpretation": "uniform sufficient gain expressions; no state attainability or negative physical state asserted"
+  },
+  "antecedent_artifact_audit": {
+    "directory": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-full-slab-below-629-20261204",
+    "proof.txt": "07d804e2f6c75e189e4f479d406e0917b6638ebfd82960854c446cc19fc80261",
+    "replay.py": "e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685",
+    "receipt.json": "71081b9e83ddb8c5349e4b25ebe1decab264694045e4b71dbb5e7518f10daf3f",
+    "independent/audit.txt": "316c7416c624ad95363ab6aecfb71ce902a458ca163f84a641cee12fd4082472",
+    "independent/replay-receipt.json": "fad7ffb623edee8e945e630840e1d870a154c7b5305d83595493e8a2fc84dc4a",
+    "actual_pre_run_hash_checks": "PASS",
+    "fresh_inherited_replay": "inherited-replay.json",
+    "fresh_replay_nonobservational_fields_equal": true,
+    "scope": "immediate antecedent audited PASS as recorded in theory Section 71.9; no independent audit claimed for current extension"
+  },
+  "new_gain_caps": [
+    "41/20",
+    "21/10",
+    "11/5"
+  ],
+  "computational_budget": {
+    "cpu_seconds_hard_limit": 360,
+    "max_tested_s_cells": 12000,
+    "max_tested_v_tiles": 250000,
+    "max_s_depth": 26,
+    "max_v_depth": 11,
+    "max_energy_depth": 11
+  },
+  "all_tile_floors_exceed": "11/100000000",
+  "large_energy_lower_exact": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+  "inherited_large_s_lower_exact": "72/512125",
+  "literal_CAR_audit": {
+    "warm_small_energy_cap": "21/5000",
+    "rare_block_norm_square_upper": "519/5000000",
+    "spectral_gap_lower": "7691/30000",
+    "crossing_off_norm_coefficient_lower": "223/125",
+    "proved_energy_gain_coefficient": "49/2304",
+    "used_energy_gain_coefficient": "maximum of inherited and new residual/orthogonal-crossing certified gains",
+    "signed_CAR_and_Gibbs_ratios": "PASS",
+    "directed_scalar_ratio_identity": "PASS"
+  },
+  "elapsed_seconds_display_only": 220.4330317080021,
+  "python_version": "3.12.13",
+  "maximum_resident_set_size_platform_units": 50184192,
+  "resource_platform": "darwin",
+  "arithmetic": "integer and rational outward intervals, roots and logarithm series; no floating mathematical decisions",
+  "implementation": "standalone standard library; one process; bounded caches; reads only itself; no network, subprocesses or file writes",
+  "replay_sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3"
+}
+```
+
+### 72.10. Terminal independent audit and essential full-slab receipt
+
+The assigned audit is terminal: APPROVE, mathematical PASS conditional on the inherited physical inputs, exact replay and arithmetic PASS. It executed the sealed full-cover replay once, exited 0 with no stderr and matched all 50 non-observational fields (356 scalar leaves). The full canonical non-observational receipt digest is `f25b2a328daf8dc2405b8de8020016ab31a063e65f4ef9a93315bfa8edd93eb5`. The complete original receipt above and the minimal independent receipt below preserve the essential certificate.
+
+The following audit is verbatim; its specific boundaries, including inherited inputs and the separate supplement, remain part of the review record.
+
+#### Assigned independent analytic audit
+
+`audit.txt`: 19,648 bytes; SHA-256 `6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366`.
+
+```text
+Independent review of the sealed exact .0580--.0600 Wu continuation
+4 December 2026
+
+VERDICT: APPROVE. Mathematical PASS conditional on the explicitly inherited
+physical theorems and certificates; exact replay and arithmetic PASS.
+No mathematical or arithmetic discrepancy was found in the claimed slab.
+
+The statement checked is exactly: every complex trace-one PSD physical
+signed two-mode CAR density rho, with root odds (2,16) and
+29/500 <= q <= 3/50, has Delta(rho)>1/10000000. Every warm occupation,
+warm energy, complex phase, joint eigenframe, multiplicity and rank 1--4
+is retained. With the supplied antecedent the closed certified interval
+is [29/500,271/4000]. This is an analytic matrix proof and exact rational
+certificate, conditional on its stated inherited inputs. It is neither
+Lean/kernel verification nor official acceptance of the full Wu problem.
+
+Sealed inputs and actual source-pin verification
+
+Directly read ../proof.txt, ../replay.py and ../receipt.json. Their
+SHA-256 digests at review were:
+  proof.txt: 6426b101ae4b78f3e07444b9b921c9a7ea43e5a782e24183507f3392cd1e24f7
+  replay.py: 30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3
+  receipt.json: 7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9
+The executable agrees with the user-specified seal and the receipt.
+
+Independently resolved theory commit
+a8c53038192a22997cc00fc18f41615553358ccb in the existing read-only
+/Users/macstudio/omega/trureturing-source-theories repository. No Git
+command was invoked: a standard-library reader decompressed its existing
+loose commit, tree and blob objects, verified each object's SHA-1 and
+declared length, and followed exact tree entries to the three volumes.
+All working-file bytes equal their pinned blobs, whose SHA-256 values are:
+  WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md, 304582 bytes,
+    blob dcc54489251f0da806d6521f14e8e4256d11d7f1,
+    63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md, 196420 bytes,
+    blob 40024815582015c85ed91f7e174f3c42c014964f,
+    8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md, 216616 bytes,
+    blob 71ecd399a936161ee186bb15362658081148de03,
+    452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d
+Read the pertinent physical arguments in Sections 41,45--46,59--60,65,
+69--71, including the corrected cold-pinching argument, signed graph
+estimate, spectral ratio and actual antecedent independent-review record.
+The standalone replay's embedded SOURCE_AUDIT is historical metadata,
+not a runtime verification of these files; the verification above is new.
+
+Also reread the retained original Wu TeX at qubit:energy, spin:relations,
+spin:state, spin:Sblocks, spin:factor, same:spin-lsi and same:alpha.
+Its 119020 bytes have SHA-256
+c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c.
+No network retrieval or new verification of the external recovery papers
+was performed; their stated theorem inputs and attribution are retained.
+
+True physical normalization and signs
+
+The warm-first jumps are literally Jw[0,2]=Jw[1,3]=1 and
+Jc[0,1]=1, Jc[2,3]=-1. They obey the CAR relations. Their nonzero
+entries have Gibbs source/target ratios 8 and 4096, respectively, for
+D=d_2 tensor d_16, d_t=diag(1,t^3)/(1+t^3). The relative cold minus sign
+cannot be discarded, and is retained in the signed compression argument.
+An arbitrary cold eigenbasis changes e into e' while preserving the warm
+factor Z in the physical cold jump; it is only a coordinate change.
+
+For G=D^(1/6), Y=GXG, the conjugation GJG^(-1)=t^(-1/2)J transforms the
+physical positive generator
+  2 K_J/(1+t^3)+2t^3 K_(J*)/(1+t^3),
+  K_J(X)={J*J,X}/2-J*XJ.
+The cubic Dirichlet prefactor is pp'/4=9/8. Anticommutators therefore
+give Tr(Y^3(t^3 JJ*+J*J)) with coefficient gamma_t=9/[4(1+t^3)].
+The two gain traces have exactly coefficients t^2 and t, in the order
+used in proof.txt. Thus at T=Tr Y^3>0 the homogeneous deficit is exactly
+T times the displayed Delta(rho), rho=Y^3/T; the entropy is T D_rel.
+Every density is realized by X=D^(-1/6)rho^(1/3)D^(-1/6).
+This argument extends to PSD observables by continuous positive powers.
+The zero observable has zero homogeneous deficit, and is not assigned
+the strict nonzero-observable margin.
+
+At beta=12 log 2, Wu's coefficient is alpha=255/(1456 log 2).
+Independently checked its exact sinh reduction using 15/8,255/32,4095/128,
+and theta=1-alpha/alpha(2)=71/156. Ordinary trace, natural logarithms,
+gamma_2=1/4, gamma_16=9/(4*4097), and the directed weights 256,16 agree.
+Cold occupation q is not the deformation parameter in Wu's paper.
+This does not prove arbitrary signed-spin LSI or the full conjecture.
+The Gibbs equality occupation 1/4097 is outside the claimed interval.
+
+New combined diagonal thermal residual: direct analytic check
+
+Let S=[[A,C],[C*,B]] in the rare-first cold eigenbasis, L=diag(1,sqrt8)/3,
+a=Tr(LA), t=Tr(LB), c=Tr(LC), X=A-aL, F=B-tL, C0=C-cL,
+r=||X||^2+||F||^2, B0=1-s-u. Thermal projection is an orthogonal
+projection on the full complex Hilbert--Schmidt space. Its coefficient
+matrix [[a,c],[conj(c),t]] is Hermitian, giving
+  p=r+2u-2|c|^2, ||C0||^2=u-|c|^2, t^2=B0-||F||^2.
+
+The off-diagonal entry of Tr_w(S^2) is Tr(AC+CB)=0. Cyclicity and
+Tr(LC0)=Tr(LX)=Tr(LF)=0 then give
+  (a+t)c=-Tr((X+F)C0).
+This is an ordinary bilinear trace identity; it does not require real C.
+The Hilbert--Schmidt bound |Tr(MN)|<=||M|| ||N|| applies to this trace
+by taking M* in the inner product. Consequently
+  [(a+t)^2+2r]|c|^2 <= 2ru.
+A,B,L are PSD, so a,t>=0; the denominator is at least
+t^2+2r >= B0+r. Hence |c|^2<=2ru/(B0+r), including r=0.
+There is no inverse of rho and no division by a small eigenvalue.
+
+Substitution into p gives p>=2u+d*r, d=1-4u/B0, when B0>4u.
+On the entire small-s region u<=s(1-s),
+B0-4u=1-s-5u>=1-6s>=431/500>0. Thus this is a global all-energy
+inequality on that region, without the inherited E<=1/3 restriction.
+In E<=k*u, r<=R_k=(k-2)u/d. Since 2r/(B0+r) increases in r,
+  ||F||^2<=R_k and |c|^2/u<=2R_k/(B0+R_k), for u>0.
+These bounds concern the same actual state and residual. No assumption
+of simultaneous equality attainment or independent scalar minimizers
+enters their use. The old three-step finite recurrence supplies a second
+upper bound for ||F||^2 and c, and taking their minima is valid.
+
+For arbitrary Hermitian H=[[h,z],[conj(z),j]], direct multiplication gives
+  ||sqrt8 H e-eH||^2=9|z|^2+(sqrt8 h-j)^2<=9||H||^2.
+The difference is (h+sqrt8 j)^2+9|z|^2. D(L)=0, so the two diagonal
+blocks of D_w have squared norm <=9r. If Tr(LH)=0, h=-sqrt8*j and
+  ||D(H)||^2-(9/2)||H||^2=(81/2)j^2>=0.
+For arbitrary complex C the two off-block squared norms sum exactly to
+  9u+9(|C00|^2+|C11|^2)-18|c|^2.
+Since |c|^2<=|C00|^2+|C11|^2, this is >=9(u-|c|^2).
+These formulas prove (2/9)||D_w||^2>=p directly and establish both new
+crossing estimates without a phase restriction.
+
+All ratio and spectral conditions
+
+The new gain implementation requires positive s and v before dividing
+by u=s(1-s)v. For each independent cap k in {41/20,21/10,11/5} it checks
+k*u<=1/3 on the entire tile. joint_thermal_bounds checks B0>0,d>0 and
+positive t=sqrt(B0-w), with w=min(w3,R_k). It encloses the pointwise
+trace-ratio bound min(delta3^2,2R_k/(B0+R_k)). Interval dependency only
+enlarges bounds; it never asserts common extremizers.
+
+The subsequent checks are beta=t/3-sqrt(w)>sqrt(eta),
+epsilon=min(sqrt(u)/(beta-sqrt(eta)),sqrt(s)/beta)<1/2,
+9(1-trace2)>0, a strictly positive final crossing lower bound, and
+z=sqrt2*(sqrt(eta)/beta)^(1/3)<1. The reciprocal and root domains are
+checked throughout the tile. A failed domain supplies no new gain.
+
+The inherited min--max/Sylvester proof gives the two high S eigenvalues
+>=beta and the low two <=sqrt(eta), and ||P-Q||<=epsilon. It inverts
+only the positive separating gap. O_P and O_Q are orthogonal projections
+on complex matrix Hilbert space even though D_w is not Hermitian.
+The reflection formula gives ||O_P-O_Q||<=2epsilon. Orthogonality and
+reverse triangle yield the stated sqrt(1-4epsilon^2) crossing inequality.
+Using the new diagonal norm and trace bounds gives exactly the direct
+off expression in joint_warm_gain; its strictly positive lower endpoint
+is checked before squaring it.
+
+For a directed warm cell set Xc=2lambda_i^(1/3), Yc=lambda_j^(1/3).
+Its energy is |Jij|^2(Xc-Yc)^2(Xc+Yc)/4, and its D_w norm weight is
+|Jij|^2(Xc^(3/2)-Yc^(3/2))^2. The ratio before the factor 1/4 is
+8/9+f(min(sqrt(Xc),sqrt(Yc))/max(sqrt(Xc),sqrt(Yc))). Independently
+verified the displayed polynomial identity and derivative identity.
+For a high-to-low cell the smaller/larger root ratio is
+(low/high)^(1/3)/sqrt2; for the reverse direction it is
+sqrt2*(low/high)^(1/3), with the ordering guaranteed by z<1.
+Thus BOTH directions are <=z. f decreases on [0,1], giving precisely
+  E>=(2/9)||D_w||^2+(f(z)/4)||O_P D_w||^2.
+No odds factor or factor 1/4 is lost. Equal spectral cells use their
+continuous ratio; zero/zero cells contribute zero. Repeated eigenvalues
+within either separated group and zero low eigenvalues are allowed.
+
+The gain is capped by k-2, so the complementary branch E>k*u proves
+the same all-energy coefficient. Maxima over independent caps, the
+inherited variable gain and the applicable exact 49/2304 are legitimate;
+the gains are not summed. Newly computed gains round downward to 10^-6.
+The inherited fixed rational coefficient may be retained exactly.
+
+The completion-of-squares theorem is also analytically valid: with
+x=sqrt(r/u), b=6epsilon, kappa=f(z)/4, the SAME spectral energy bound
+and p>=2u+d*r give d*x^2+kappa*(A_cross-b*x)_+^2. Weighted
+Cauchy--Schwarz using A_cross<=(A_cross-b*x)_++b*x proves its displayed
+lower bound with positive denominator d+kappa*b^2. One has not added
+two unrelated lower bounds for E. The sealed full-slab executable uses
+the direct gain, without this completion term. The separate coupling
+supplement's numerical witness was not independently rerun here, and
+is not needed for this slab verdict. The below-.055 probe was neither
+run nor used as evidence for any occupation claim.
+
+Inherited bounds, signed cold terms and accounting
+
+Checked the actual immediate antecedent in
+../../next-wu-full-slab-below-629-20261204 against all five supplied hashes:
+  proof.txt: 07d804e2f6c75e189e4f479d406e0917b6638ebfd82960854c446cc19fc80261
+  replay.py: e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685
+  receipt.json: 71081b9e83ddb8c5349e4b25ebe1decab264694045e4b71dbb5e7518f10daf3f
+  independent/audit.txt:
+    316c7416c624ad95363ab6aecfb71ce902a458ca163f84a641cee12fd4082472
+  independent/replay-receipt.json:
+    fad7ffb623edee8e945e630840e1d870a154c7b5305d83595493e8a2fc84dc4a
+Its supplied original, independent and ../inherited-replay.json receipts
+agree on all non-observational fields. No ancestor replay was executed.
+
+Direct AST comparison with that antecedent finds 33 unchanged functions,
+including cold_formula, coupled_thermal_residual, energy_cover,
+entropy_warm_lower, full_cover and the arithmetic/recovery primitives.
+The embedded COLD_SOURCE is byte-identical. Only main and tile_cover
+change among existing functions, and joint_thermal_bounds and
+joint_warm_gain are new. Their implementations were reviewed directly.
+The literal new Q0=29/500 and inherited constants are checked separately
+from function AST equality.
+
+The inherited physical decomposition supplies nonnegative delta_16,G,
+J_sigma,R_sigma. Warm pinching contracts the actual signed cold energy
+by convexity/covariance; it does not preserve that entire energy. Its
+two pinched jumps e and -e have equal energies. Convexity and homogeneity
+give G>=0 for the actual marginal. Recovery is for the SAME physical
+state, and is max(old,Hellinger,KL), never their sum. Hellinger has no
+factor 1/2. The tangent entropy bound is affine in v and concave in s;
+the four corners bound the whole rectangle. Its recovery lower bounds
+hold throughout rectangles, with sign-correct alpha brackets.
+
+The refined signed cold estimate still uses the inherited w3 at kb,
+not the new R_k. Its legitimate substitution is only for ||F||^2 in
+beta,tau,d. In particular |B01|=|F01|<=sqrt(w3/2), and the high dominant
+block has |H01|<=tau*sqrt(w3/2)+s/2. The graph proof keeps literal Z,
+the different directed weights 256,16, and low mass <=eta. The only
+matrix inverse is on its certified positive high block. Cold domains
+check epsilon<1, m=beta^2-eta>0, (1-s-m)/m>=1, and
+1-s-eta>2m, in addition to the radical and gap conditions.
+
+The positive energy term is always theta*ka*u, the TOTAL warm energy.
+The inherited primitive's fixed theta*u/50 floor is explicitly removed
+before using the full new endpoint. Baseline 2u, the new gain and full
+recovery are each counted once. No assertion E<=w3 or E<=R_k is made.
+
+Every used cold bin checks the derivative of its SAME sufficient floor
+throughout q in [29/500,3/50] before evaluating at q=29/500. w3 and gain
+depend on s,v,kb, not q. Differentiation gives the stated coefficient 80
+from 176c+96b and the exact base derivative
+-lambda+544*(xi-s)/(1-2s). Capped directed norms use the uncapped
+derivative below the cap, zero above, and their hull across it.
+Local Lipschitz regularity on positive domains justifies the a.e.
+monotonicity argument. No derivative of a physical state is assumed.
+The independent cold_cell surrogate also checks its directed-root and
+q derivative signs on the whole slab. Failure causes another valid
+floor or subdivision, and cannot admit a cell.
+
+The only reused all-energy sectors are precisely Theorem 65.2's
+s=[1/1250,3/2500],v=[19/20,1],margin>1/50000 and
+s=[3/2500,1/500],v=[49/50,1],margin>1/100000. Their q range
+[1/25,17/250] contains the entire new slab. Sector B requires q>=8/125
+and is correctly excluded. These sector certificates, the 4071-cell
+large-s bound, sharp one-qubit input and external recovery theorems
+remain stated inherited inputs, not freshly established results.
+
+Coverage, all energies, all complex matrices and all ranks
+
+For each accepted nontrivial v tile, closed energy bins are exactly
+adjacent from 2+gain through 4, use ka for positive energy and kb for
+residual upper bounds, and check the entire tail E>=4u. A v tile is
+accepted only after all bins and tail pass. Each accepted v cover has
+exact adjacency 0 through 1; each accepted s strip has exact adjacency
+0 through 23/1000. Binary forest counts, widths and method areas provide
+additional checks, rather than replacing coverage by an area equality.
+Failed tentative covers contribute nothing to the accepted partition.
+
+Hilbert--Schmidt Cauchy--Schwarz gives eta>=s^2, equivalently
+0<=u<=s(1-s). Thus v in [0,1] covers every physical state when s>0.
+At s=0 PSD forces support in the one-dimensional cold support, so
+u=K=0. The first raw strip includes this endpoint without division.
+At s>0,u=0, use the energy-monotone warm floor directly. In the code,
+l=0 implies ulow=0, so the starting and tail warm tests coincide;
+an accepted boundary tile cannot rely on a division by zero E/u.
+At positive u every newly divided quantity has a positive checked
+denominator. There is no faithful-state or real-matrix assumption.
+
+E=1/3 lies in the closed small-energy case. For E>1/3 and s<=23/1000,
+the explicit theta/3-alpha*h(s) bracket exceeds 11/100000000.
+For s>=23/1000 the inherited Theorem 45.2 applies at these actual odds
+and q<=1/5, yielding 72/512125. The alternatives overlap at the s
+endpoint, so no rank or energy regime is omitted. All new bounds are
+unitary/complex Hilbert-space arguments, valid at singular rho and
+repeated spectral values. Continuous positive powers suffice; rho is
+never inverted. Closed antecedent/new intervals meet exactly at 3/50.
+
+Actual independent execution, equality and exact checks
+
+Executed the exact sealed file ONCE, in one process with assertions
+enabled, from this directory:
+  python3.12 -B -u ../replay.py > replay-output.json.tmp 2> replay-stderr.txt
+The process exited 0, stderr was empty, and its source hash was unchanged.
+No supplement, ancestor or lower probe was executed. No subagent or
+second full-cover process was used. The standard-library executable has
+no subprocess, network, multiprocessing or external write path. Its
+embedded exec only defines the reviewed fixed arithmetic namespace.
+
+Complete recursive JSON comparison finds identical top-level key sets,
+54 fields in each receipt. Excluding only elapsed_seconds_display_only,
+maximum_resident_set_size_platform_units, python_version and
+resource_platform leaves 50 fields and 356 scalar leaves, all identical.
+Python/platform themselves agree, 3.12.13/darwin. Parent time and RSS:
+220.4330317080021 seconds, 50184192 bytes. Fresh time and RSS:
+235.28282374993432 seconds, 52789248 bytes. These observations do not
+enter mathematical decisions. The hard CPU cap remains 360 seconds.
+
+Matching essential results:
+  accepted/tested s cells: 2382/4757; maximum depth 14
+  accepted/tested v tiles: 33018/44598; maximum depth 6
+  discarded partial covers: 0
+  finite energy bins: 54982; signed cold/recovery bins: 25209
+  maximum energy depth: 11
+  exact total sv area: 23/1000; sqv volume: 23/500000
+  partition SHA-256:
+    36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931
+  minimum sufficient tile floor:
+    27637305910945091/250000000000000000000000
+  minimum used cold q derivative lower enclosure:
+    3975077121519907381853/1000000000000000000000000 > 0
+The sufficient tile floor is strictly above 11/100000000, which is
+strictly above the claimed margin 1/10000000. It is not a physical
+infimum or an attainment assertion.
+
+Independent Fraction computations checked the count sum, binary forest
+4757=2*2382-7, method-area sum, volume, strict margin ordering,
+positive derivative, complementary-regime floors, sector inclusion and
+exclusion, global 431/500 denominator floor, exact alpha/theta, and
+the directed-ratio polynomial and derivative. These computations did
+not call a replay function or rerun any certificate. Static AST checks
+find no floating literal or literal numeric true-division expression in
+the executable or embedded arithmetic. Signed interval products use all
+four endpoints, square handles zero crossings, reciprocal excludes zero,
+root bounds use integer comparisons, and the 16/24-term range-reduced
+arctanh logarithm tails and negative binary-exponent brackets are correct.
+Structural or CPU budget exhaustion fails instead of emitting PASS.
+
+Minimal retained receipt and cleanup
+
+replay-receipt.json records the exit, exact source seal, complete
+non-observational comparison, observations and essential certificate.
+The canonical full non-observational JSON SHA-256 (sorted keys, compact
+separators, ensure_ascii=True) is
+f25b2a328daf8dc2405b8de8020016ab31a063e65f4ef9a93315bfa8edd93eb5.
+The complete fresh stdout SHA-256 before reducing to the minimal receipt
+was 78bb4a6410407952ee69940858884fb88ef46fbdf7c1381d7107085fba74f4fd.
+The redundant full stdout, empty stderr and temporary source-pin JSON
+were removed after their checks were incorporated here. Existing
+brief.txt and flight.json were untouched. No worktree, cache, bytecode,
+download or persistent background process was created. The parent,
+antecedent, original paper and theory-source artifacts were not edited.
+No Lean process, Git command, network call or external publication was
+performed. Outside this directory only the explicitly requested
+runner-owned attempt's worker result envelope and sentinel are written,
+through .tmp files and atomic renames.
+```
+
+#### Assigned independent replay receipt
+
+`replay-receipt.json`: 2,201 bytes; SHA-256 `02a95fb91aee8d6f9892bd977e91a6b420fd3bcfa7cd6252bbb606b5d325044a`.
+
+```json
+{
+  "status": "PASS",
+  "exact_replay_runs": 1,
+  "single_process": true,
+  "command": "python3.12 -B -u ../replay.py",
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "replay_sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3",
+  "supplied_receipt_sha256": "7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9",
+  "fresh_full_stdout_sha256": "78bb4a6410407952ee69940858884fb88ef46fbdf7c1381d7107085fba74f4fd",
+  "same_top_level_keys": true,
+  "total_top_level_fields": 54,
+  "excluded_observational_fields": [
+    "elapsed_seconds_display_only",
+    "maximum_resident_set_size_platform_units",
+    "python_version",
+    "resource_platform"
+  ],
+  "compared_nonobservational_fields": 50,
+  "compared_nonobservational_scalar_leaves": 356,
+  "all_nonobservational_fields_equal": true,
+  "canonical_nonobservational_sha256": "f25b2a328daf8dc2405b8de8020016ab31a063e65f4ef9a93315bfa8edd93eb5",
+  "observations": {
+    "supplied": {
+      "elapsed_seconds_display_only": 220.4330317080021,
+      "maximum_resident_set_size_platform_units": 50184192,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    },
+    "fresh": {
+      "elapsed_seconds_display_only": 235.28282374993432,
+      "maximum_resident_set_size_platform_units": 52789248,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    }
+  },
+  "certificate": {
+    "closed_q_interval": [
+      "29/500",
+      "3/50"
+    ],
+    "combined_closed_q_interval": [
+      "29/500",
+      "271/4000"
+    ],
+    "strict_full_fiber_margin": "1/10000000",
+    "accepted_s_cells": 2382,
+    "tested_s_cells": 4757,
+    "accepted_v_tiles": 33018,
+    "tested_v_tiles": 44598,
+    "energy_cells": 54982,
+    "cold_energy_cells": 25209,
+    "max_s_depth": 14,
+    "max_v_depth": 6,
+    "max_energy_depth": 11,
+    "discarded_partial_v_covers": 0,
+    "partition_sha256": "36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931",
+    "minimum_lower_exact": "27637305910945091/250000000000000000000000",
+    "minimum_cold_q_derivative_exact": "3975077121519907381853/1000000000000000000000000",
+    "exact_total_sv_area": "23/1000",
+    "exact_total_sqv_volume": "23/500000"
+  }
+}
+```
+
+### 72.11. Independently checked completed-square supplement
+
+The assigned independent audit above analytically checked the completed-square proof. Its explicit exclusion of a numerical supplement replay is preserved verbatim. Subsequently, the publication editor, independently of the author, read the supplement implementation and ran the sealed `coupling-replay.py` once, in one process with assertions enabled. It exited 0 and matched every one of the 13 non-observational top-level fields and 238 scalar leaves of the supplied supplement receipt. This is a separate verification step, recorded in §72.14; it is not attributed to the assigned auditor and does not rerun or extend the occupation cover.
+
+**Proposition 72.4 (Completed-square same-energy gain and a uniform witness).** Under the checked branch conditions of Lemma 72.3, with the same actual residual $r$, let $x=\sqrt{r/u}$ and $b=6\epsilon$. Then
+
+$$
+\frac{E-2u}{u}\ge d x^2+\kappa(A_{\rm cross}-b x)_+^2
+\ge\frac{\kappa A_{\rm cross}^2d}{d+\kappa b^2}.
+$$
+
+Any nonnegative certified lower bound for this last expression, capped by $k-2$, gives an all-energy coefficient $E\ge(2+g_k)u$ by the same complementary-energy argument as Lemma 72.3. On the entire closed rectangle
+
+$$
+s\in\left[\frac{14999}{10000000},\frac{15001}{10000000}\right],\qquad
+v\in\left[\frac{8999}{10000},\frac{9001}{10000}\right],
+$$
+
+the supplement verifies at comparison cap $k=21/10$ the inherited rounded gain $55047/1000000$, direct combined-residual gain $59177/1000000$, and completed-square rounded gain $69269/1000000$. Every physical state in this rectangle, with all complex phases, ranks and warm energies allowed, therefore satisfies
+
+$$
+E\ge\frac{2069269}{1000000}u\ge\frac{2069}{1000}u.
+$$
+
+The gain improvement over the inherited coefficient is $7111/500000>13/1000$. Throughout the rectangle, the inherited diagonal-norm bound divided by $u$ exceeds $17/10$, the new valid bound is less than $1$, and the new $|c|^2/u$ bound is less than $1/3000$. These compare sufficient estimates and make no assertion of physical attainment.
+
+Proof. Retain the actual $r$ in both $p\ge2u+d r$ and the crossing estimate. They enter the single spectral energy inequality $E\ge p+\kappa\|\mathcal O_PD_w\|^2$, giving the first bound. Since $A_{\rm cross}\le(A_{\rm cross}-b x)_++b x$, weighted Cauchy–Schwarz gives
+
+$$
+A_{\rm cross}^2\le\bigl[d x^2+\kappa(A_{\rm cross}-b x)_+^2\bigr]
+\left(\frac{b^2}{d}+\frac1\kappa\right).
+$$
+
+The denominator is positive. This proves the bound on every $x\ge0$, including the zero-positive-part region, without adding two unrelated energy bounds. The supplement checks the corresponding polynomial identity with integer coefficients, all branch domains, the global denominator floor $431/500$, the whole-rectangle outward intervals, 33 unchanged antecedent function ASTs and the exact full-replay source hash. The numerical claims follow from its exact receipt and its independent matching replay. The full-slab theorem uses the direct gain alone; this proposition supplies no completed occupation certificate below $29/500$.
+
+To reproduce the supplement, save §72.8 as `replay.py` and §72.12 as `coupling-replay.py` in the same directory, then run `python3.12 -B coupling-replay.py > fresh-coupling-receipt.json`. Importing the full replay defines its arithmetic without running its full cover. The supplement verifies that file's exact SHA-256 and has its own 30-second hard CPU cap. Preserve the sealed original receipt separately.
+
+### 72.12. Complete runnable supplement
+
+`coupling-replay.py`: 11,039 bytes; SHA-256 `8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89`.
+
+```python
+"""Exact warm-coupling supplement to the certified [.0580,.0600] replay.
+
+Checks the new same-residual coercivity and square-completion witness.
+Does not certify a full occupation slab below .0580. Standard library,
+one process, hard CPU bound 30 seconds; no file writes or subprocesses.
+Run: python3.12 -B coupling-replay.py > coupling-receipt.json
+"""
+from replay import *
+import ast
+
+EXPECTED_FULL_REPLAY_SHA256 = '30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3'
+EXPECTED_UNCHANGED_ANTECEDENT_FUNCTIONS = {'sqrt_up': 'ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d', 'hellinger_tile': '211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313', 'log_series': '4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959', 'logs': '4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96', 'cube_up': '9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682', 'entropy_lower': 'aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2', 'entropy_upper': 'ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04', 'alpha_lower_times': '3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4', 'alpha_upper_times': 'e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab', 'cold_cell': '94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148', 'dual_correction_lower': '69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec', 'kl_tile': 'f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996', 'recovery_correction_lower': '634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4', 'floor24': 'db652a45483e49929177218ecf5937416c5738ed765fd6ade2e55304ee3bc583', 'ceil24': 'd121eacf58b026479b6c8463e5252d7bb1a4fe9481aac3637b17c55e2ab22ea1', 'algebra_audit': '9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52', 'warm_point_enclosures': '72d37a4dd2c5950233c82b387dd2588b0ed64005ed13538a56b37056cfee98c6', 'variable_warm_gain': '22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e', 'coupled_thermal_residual': 'b143545137f326f5388eca80795c6a7aad424caec19d08a92b5cca3070cff638', 'residual_warm_gain': '390b002805272d6f3371c85dc2bf813ba5c1efbe1a8333923339d035558f80bd', 'cap_derivative': '9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe', 'cold_formula': 'a9c7cd564626e82f2a8bc960f549580e74658d51947cc694ca725d97d23476f5', 'predecessor_cold_formula': '346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6', 'sector': '4da353b6c9bcecc02541bbd702f309e6cd7c312be9cced5b44100f0db15ee5db', 'entropy_warm_lower': 'f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da', 'energy_cover': '6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557', 'full_cover': 'f707f45a4d9b4b6d6d0c4aebf5ec0d4db84402a0f574f4609a93ffd7a6a7719f', 'provenance_audit': '882a1f37bf297cecc3f317312a7db0c18b0e148ca12128c9dc5e478047296207', 'analytic_audit': '8d1dae85afbb5bfd20d2035d18b9935b08dadc0020da43be60f1ac70d795e540', 'direct_recovery_interval': 'bbcb093349522004a92562c145a428a773273a9f6a142b62f9f512c7a7d211c1', 'coupling_audit': '8e02af1dd2cd0f83e7d168ca94a7314701e55ce0be18c7146cb0788aa8c8339f', 'relative_gain_expression': 'b49a4e9413c0768a7ebef10e1e02593cf9fad8edc8db0adbdc77f8ed3314f71c', 'new_gain_audit': '6be3154afe37faadfc8590404e12c3ddab730dbd002b7642c290d5ed53c26529'}
+
+def joint_thermal_bounds(s,v,cap):
+    """Bound BOTH diagonal thermal residuals by the excess E-2u.
+
+    X=A-Tr(LA)L, F=B-Tr(LB)L, r=||X||^2+||F||^2.
+    Marginal diagonality gives (a+t)c=-Tr((X+F)(C-cL)), hence
+    |c|^2 <= 2*r*u/(1-s-u+r).  The exact projection identity gives
+    E >= p >= 2*u + (1-4*u/(1-s-u))*r.
+    The returned R bounds r in the branch E<=cap*u.
+    """
+    assert cap>=2
+    u=s*(1-s)*v
+    b0=1-s-u
+    d=1-4*u/b0
+    assert b0.lo>0 and d.lo>0
+    R=I(cap-2)*u/d
+    trace2=2*R/(b0+R)
+    oldw,oldt,olddelta=coupled_thermal_residual(s,v,cap)
+    w=oldw.cap(R)
+    t=(b0-w).sqrt()
+    assert t.lo>0
+    trace2=trace2.cap(olddelta**2)
+    return R,w,t,trace2
+
+def joint_warm_gain(a,b,l,r,details=False):
+    """All-energy directed warm gain using the combined residual.
+
+    Diag_Q D_w=D(X) direct-sum D(F), so its squared norm is <=9*R.
+    The exact off-block identity and |Tr(LC)|^2<=||diag C||^2 give
+    ||Off_Q D_w||^2 >= 9*(1-trace2)*u.
+    Other spectral steps are the inherited orthogonal-crossing proof.
+    """
+    best=variable_warm_gain(a,b,l,r)
+    records=[]
+    if a<=0 or l<=0:
+        return (best,records) if details else best
+    s,v=I(a,b),I(l,r)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    for cap in (Q(41,20),Q(21,10),Q(11,5)):
+        try:
+            assert (I(cap)*u).hi*3<=COLD.SCALE
+            R,w,t,trace2=joint_thermal_bounds(s,v,cap)
+            beta=t/3-w.sqrt()
+            assert beta.lo>eta.sqrt().hi
+            eps=(u.sqrt()/(beta-eta.sqrt())).cap(s.sqrt()/beta)
+            assert 2*eps.hi<COLD.SCALE
+            offsq=9*(1-trace2)
+            assert offsq.lo>0
+            off=(1-4*eps**2).sqrt()*offsq.sqrt()-2*eps*(9*R/u).sqrt()
+            z=I(2).sqrt()*(eta.sqrt()/beta).cbrt()
+            assert off.lo>0 and z.hi<COLD.SCALE
+            zu=I(Q(z.hi,COLD.SCALE))
+            gap=(1-zu)**2*(1+4*zu+zu**2)/(9*(1+zu+zu**2)**2)
+            direct_gain=gap*I(Q(off.lo,COLD.SCALE))**2/4
+            # Retain the SAME actual residual r in both p>=2u+d*r and
+            # ||Off_P D||/sqrt(u)>=(a-6*eps*sqrt(r/u))_+.
+            # The minimum over x>=0 of d*x^2+(f/4)*(a-6*eps*x)_+^2
+            # is (f/4)*a^2*d/(d+9*f*eps^2).  These are terms in one
+            # directed spectral energy inequality, not added energy bounds.
+            d=1-4*u/(1-s-u)
+            completion_gain=gap*(1-4*eps**2)*offsq*d/(4*d+36*gap*eps**2)
+            gainlo=max(direct_gain.lo,completion_gain.lo)
+            accepted=max(Q(0),min(cap-2,Q(gainlo*10**6//COLD.SCALE,10**6)))
+            best=max(best,accepted)
+            records.append(dict(cap=str(cap),gain=str(accepted),
+                joint_residual_ratio=(R/u).show(),cold_residual_ratio=(w/u).show(),
+                trace_ratio_square=trace2.show(),beta=beta.show(),epsilon=eps.show(),
+                z=z.show(),crossing_norm=off.show(),gap=gap.show(),
+                direct_gain=direct_gain.show(),completion_gain=completion_gain.show(),
+                residual_coercivity=d.show()))
+        except (AssertionError,ZeroDivisionError):
+            records.append(dict(cap=str(cap),gain='0',domain_certified=False))
+    return (best,records) if details else best
+
+def joint_coupling_audit():
+    # A formal polynomial identity for the unconstrained square completion.
+    # Variables are d,kappa,a,b,x; exact integer coefficient dictionaries.
+    def add(p,q,scale=1):
+        z=p.copy()
+        for key,c in q.items():
+            z[key]=z.get(key,0)+scale*c
+            if z[key]==0:del z[key]
+        return z
+    def mul(p,q):
+        z={}
+        for x,c in p.items():
+            for y,e in q.items():
+                key=tuple(a+b for a,b in zip(x,y))
+                z[key]=z.get(key,0)+c*e
+        return {key:c for key,c in z.items() if c}
+    var=[{tuple(int(i==j) for j in range(5)):1} for i in range(5)]
+    d,k,a,b,x=var
+    den=add(d,mul(k,mul(b,b)))
+    ax=add(a,mul(b,x),-1)
+    total=add(mul(d,mul(x,x)),mul(k,mul(ax,ax)))
+    square=add(mul(den,x),mul(k,mul(a,b)),-1)
+    identity=add(add(mul(den,total),mul(square,square),-1),mul(k,mul(mul(a,a),d)),-1)
+    assert identity=={}
+    assert 1-6*SC==Q(431,500)>0
+    sa,sb=Q(14999,10**7),Q(15001,10**7)
+    va,vb=Q(8999,10**4),Q(9001,10**4)
+    s,v=I(sa,sb),I(va,vb)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    cap=Q(21,10)
+    old_gain=residual_warm_gain(sa,sb,va,vb)
+    new_gain,records=joint_warm_gain(sa,sb,va,vb,True)
+    R,w,t,trace2=joint_thermal_bounds(s,v,cap)
+    oldw,_,_=coupled_thermal_residual(s,v,cap)
+    old_diag=(8*eta+9*oldw)/u
+    new_diag=9*R/u
+    assert old_gain==Q(55047,10**6)
+    assert new_gain>Q(69,1000)
+    assert new_gain-old_gain>Q(13,1000)
+    assert Q(old_diag.lo,COLD.SCALE)>Q(17,10)
+    assert Q(new_diag.hi,COLD.SCALE)<1
+    assert Q(trace2.hi,COLD.SCALE)<Q(1,3000)
+    return dict(status='PASS',
+        new_identity='(a+t)c=-Tr((A-aL+B-tL)(C-cL))',
+        trace_bound='|c|^2 <= 2*r*u/(1-s-u+r)',
+        residual_coercivity='E >= p >= 2u+[1-4u/(1-s-u)]r',
+        diagonal_norm_bound='||Diag_Q D_w||^2 <= 9r',
+        offdiagonal_norm_bound='||Off_Q D_w||^2 >= 9(u-|c|^2)',
+        square_completion_polynomial_identity='PASS',
+        positive_part_proof='weighted Cauchy-Schwarz, a <= (a-bx)_+ + bx',
+        global_small_s_denominator_lower='431/500',
+        s=[str(sa),str(sb)],v=[str(va),str(vb)],comparison_cap=str(cap),
+        old_rounded_all_energy_gain=str(old_gain),new_rounded_all_energy_gain=str(new_gain),
+        simple_proved_energy_coefficient='2069/1000',
+        new_minus_old_gain_lower_greater_than='13/1000',
+        old_diagonal_norm_square_over_u=old_diag.show(),
+        new_diagonal_norm_square_over_u=new_diag.show(),
+        joint_residual_ratio=(R/u).show(),trace_ratio_square=trace2.show(),
+        finite_cap_records=records,all_complex_psd_ranks=True,all_warm_energies=True,
+        interpretation='whole-rectangle sufficient bounds for the same physical energy and residual; no state attainment asserted')
+
+def main():
+    resource.setrlimit(resource.RLIMIT_CPU,(30,30))
+    started=time.monotonic()
+    parent=Path(__file__).with_name('replay.py').read_bytes()
+    assert hashlib.sha256(parent).hexdigest()==EXPECTED_FULL_REPLAY_SHA256
+    def digest(n):
+        return hashlib.sha256(ast.dump(n,include_attributes=False).encode()).hexdigest()
+    parsed=ast.parse(parent.decode())
+    actual={n.name:digest(n) for n in parsed.body
+        if isinstance(n,ast.FunctionDef) and n.name in EXPECTED_UNCHANGED_ANTECEDENT_FUNCTIONS}
+    assert actual==EXPECTED_UNCHANGED_ANTECEDENT_FUNCTIONS
+    provenance=provenance_audit()
+    result=dict(status='PASS',scope='new analytic warm coupling and exact uniform witness; full occupation certificate is the separate replay.py/receipt.json',
+        full_fiber_closed_q_interval=['29/500','3/50'],full_replay_sha256=EXPECTED_FULL_REPLAY_SHA256,
+        unchanged_antecedent_function_count=len(actual),unchanged_antecedent_functions=actual,
+        inherited_provenance=provenance,new_combined_residual_audit=joint_coupling_audit(),
+        source_read_audit=SOURCE_AUDIT,cpu_seconds_hard_limit=30,
+        elapsed_seconds_display_only=time.monotonic()-started,
+        maximum_resident_set_size_platform_units=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        resource_platform=sys.platform,python_version=sys.version.split()[0],
+        arithmetic='integer/rational outward intervals and exact polynomial identity; no floating mathematical decisions',
+        lower_occupation_claim_below_29_over_500=False,
+        replay_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    print(json.dumps(result,indent=2))
+
+if __name__=='__main__':
+    main()
+```
+
+### 72.13. Complete original supplement receipt
+
+`coupling-receipt.json`: 19,090 bytes; SHA-256 `488023218d804e4e126ba56447a0868da187f55e9caacbdba8c8a97619a30cf6`.
+
+```json
+{
+  "status": "PASS",
+  "scope": "new analytic warm coupling and exact uniform witness; full occupation certificate is the separate replay.py/receipt.json",
+  "full_fiber_closed_q_interval": [
+    "29/500",
+    "3/50"
+  ],
+  "full_replay_sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3",
+  "unchanged_antecedent_function_count": 33,
+  "unchanged_antecedent_functions": {
+    "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+    "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+    "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+    "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+    "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+    "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+    "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+    "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+    "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+    "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+    "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+    "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+    "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+    "floor24": "db652a45483e49929177218ecf5937416c5738ed765fd6ade2e55304ee3bc583",
+    "ceil24": "d121eacf58b026479b6c8463e5252d7bb1a4fe9481aac3637b17c55e2ab22ea1",
+    "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52",
+    "warm_point_enclosures": "72d37a4dd2c5950233c82b387dd2588b0ed64005ed13538a56b37056cfee98c6",
+    "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+    "coupled_thermal_residual": "b143545137f326f5388eca80795c6a7aad424caec19d08a92b5cca3070cff638",
+    "residual_warm_gain": "390b002805272d6f3371c85dc2bf813ba5c1efbe1a8333923339d035558f80bd",
+    "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+    "cold_formula": "a9c7cd564626e82f2a8bc960f549580e74658d51947cc694ca725d97d23476f5",
+    "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+    "sector": "4da353b6c9bcecc02541bbd702f309e6cd7c312be9cced5b44100f0db15ee5db",
+    "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+    "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557",
+    "full_cover": "f707f45a4d9b4b6d6d0c4aebf5ec0d4db84402a0f574f4609a93ffd7a6a7719f",
+    "provenance_audit": "882a1f37bf297cecc3f317312a7db0c18b0e148ca12128c9dc5e478047296207",
+    "analytic_audit": "8d1dae85afbb5bfd20d2035d18b9935b08dadc0020da43be60f1ac70d795e540",
+    "direct_recovery_interval": "bbcb093349522004a92562c145a428a773273a9f6a142b62f9f512c7a7d211c1",
+    "coupling_audit": "8e02af1dd2cd0f83e7d168ca94a7314701e55ce0be18c7146cb0788aa8c8339f",
+    "relative_gain_expression": "b49a4e9413c0768a7ebef10e1e02593cf9fad8edc8db0adbdc77f8ed3314f71c",
+    "new_gain_audit": "6be3154afe37faadfc8590404e12c3ddab730dbd002b7642c290d5ed53c26529"
+  },
+  "inherited_provenance": {
+    "status": "PASS",
+    "unchanged_inherited_functions": {
+      "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+      "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+      "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+      "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+      "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+      "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+      "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+      "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+      "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+      "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+      "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+      "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+      "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+      "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52"
+    },
+    "verbatim_cold_prefix_ast_sha256": "20ca9c3beb3322c15e5c169c418e28f1a45359c4e4cc009472869f172750de2d",
+    "additional_unchanged_functions": {
+      "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+      "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+      "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+      "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+      "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557"
+    }
+  },
+  "new_combined_residual_audit": {
+    "status": "PASS",
+    "new_identity": "(a+t)c=-Tr((A-aL+B-tL)(C-cL))",
+    "trace_bound": "|c|^2 <= 2*r*u/(1-s-u+r)",
+    "residual_coercivity": "E >= p >= 2u+[1-4u/(1-s-u)]r",
+    "diagonal_norm_bound": "||Diag_Q D_w||^2 <= 9r",
+    "offdiagonal_norm_bound": "||Off_Q D_w||^2 >= 9(u-|c|^2)",
+    "square_completion_polynomial_identity": "PASS",
+    "positive_part_proof": "weighted Cauchy-Schwarz, a <= (a-bx)_+ + bx",
+    "global_small_s_denominator_lower": "431/500",
+    "s": [
+      "14999/10000000",
+      "15001/10000000"
+    ],
+    "v": [
+      "8999/10000",
+      "9001/10000"
+    ],
+    "comparison_cap": "21/10",
+    "old_rounded_all_energy_gain": "55047/1000000",
+    "new_rounded_all_energy_gain": "69269/1000000",
+    "simple_proved_energy_coefficient": "2069/1000",
+    "new_minus_old_gain_lower_greater_than": "13/1000",
+    "old_diagonal_norm_square_over_u": [
+      "226401142130423140951209/125000000000000000000000",
+      "1814090697664249560301597/1000000000000000000000000"
+    ],
+    "new_diagonal_norm_square_over_u": [
+      "180914057555869704733389/200000000000000000000000",
+      "113151985415298622613549/125000000000000000000000"
+    ],
+    "joint_residual_ratio": [
+      "20101561950652189414821/200000000000000000000000",
+      "50289771295688276717133/500000000000000000000000"
+    ],
+    "trace_ratio_square": [
+      "271749236078958915039/1000000000000000000000000",
+      "54369330981056172127/200000000000000000000000"
+    ],
+    "finite_cap_records": [
+      {
+        "cap": "41/20",
+        "gain": "1/20",
+        "joint_residual_ratio": [
+          "12563476219157618384263/250000000000000000000000",
+          "50289771295688276717133/1000000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "12563476219157618384263/250000000000000000000000",
+          "50289771295688276717133/1000000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "135883852925456266773/1000000000000000000000000",
+          "27186512470375265379/200000000000000000000000"
+        ],
+        "beta": [
+          "324614266344246787564437/1000000000000000000000000",
+          "81153964018513195166659/250000000000000000000000"
+        ],
+        "epsilon": [
+          "117554898019595803295741/1000000000000000000000000",
+          "58790648032163402413431/500000000000000000000000"
+        ],
+        "z": [
+          "475300225585019976354081/1000000000000000000000000",
+          "1485836945469424938297/3125000000000000000000"
+        ],
+        "crossing_norm": [
+          "551492325730221971167189/200000000000000000000000",
+          "551518389493860747416613/200000000000000000000000"
+        ],
+        "gap": [
+          "33027619254916295995143/1000000000000000000000000",
+          "6605523850983259199029/200000000000000000000000"
+        ],
+        "direct_gain": [
+          "62782157130852246377459/1000000000000000000000000",
+          "7847769641356530797183/125000000000000000000000"
+        ],
+        "completion_gain": [
+          "69904058503221164940699/1000000000000000000000000",
+          "6990629865090189741957/100000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      },
+      {
+        "cap": "21/10",
+        "gain": "69269/1000000",
+        "joint_residual_ratio": [
+          "20101561950652189414821/200000000000000000000000",
+          "50289771295688276717133/500000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "20101561950652189414821/200000000000000000000000",
+          "50289771295688276717133/500000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "271749236078958915039/1000000000000000000000000",
+          "54369330981056172127/200000000000000000000000"
+        ],
+        "beta": [
+          "64238571751299133113859/200000000000000000000000",
+          "80298765591587709557383/250000000000000000000000"
+        ],
+        "epsilon": [
+          "118856833547746041906459/1000000000000000000000000",
+          "118883821677287217138461/1000000000000000000000000"
+        ],
+        "z": [
+          "238490809537843996599593/500000000000000000000000",
+          "477150121201517682121133/1000000000000000000000000"
+        ],
+        "crossing_norm": [
+          "671837802170645755019463/250000000000000000000000",
+          "1343761499180985158013793/500000000000000000000000"
+        ],
+        "gap": [
+          "32776839120398030845489/1000000000000000000000000",
+          "32776839120398030845491/1000000000000000000000000"
+        ],
+        "direct_gain": [
+          "59177407316889766409597/1000000000000000000000000",
+          "59177407316889766409601/1000000000000000000000000"
+        ],
+        "completion_gain": [
+          "69269247045001738704303/1000000000000000000000000",
+          "34635768641555128757737/500000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      },
+      {
+        "cap": "11/5",
+        "gain": "68353/1000000",
+        "joint_residual_ratio": [
+          "201015619506521894148951/1000000000000000000000000",
+          "50289771295688276717133/250000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "201015619506521894148951/1000000000000000000000000",
+          "50289771295688276717133/250000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "543424608130882417709/1000000000000000000000000",
+          "543619445672100764679/1000000000000000000000000"
+        ],
+        "beta": [
+          "158173814818870315031607/500000000000000000000000",
+          "158175351889143370461931/500000000000000000000000"
+        ],
+        "epsilon": [
+          "120750693149328847504719/1000000000000000000000000",
+          "30194637940777439429101/250000000000000000000000"
+        ],
+        "z": [
+          "479404009456672658221207/1000000000000000000000000",
+          "479573824027970703656849/1000000000000000000000000"
+        ],
+        "crossing_norm": [
+          "2585347825087336680583463/1000000000000000000000000",
+          "2585580565510665869324797/1000000000000000000000000"
+        ],
+        "gap": [
+          "32417446894347041629211/1000000000000000000000000",
+          "32417446894347041629213/1000000000000000000000000"
+        ],
+        "direct_gain": [
+          "2708487160677774906309/50000000000000000000000",
+          "6771217901694437265773/125000000000000000000000"
+        ],
+        "completion_gain": [
+          "34176649476633168159219/500000000000000000000000",
+          "34177832345038920364783/500000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      }
+    ],
+    "all_complex_psd_ranks": true,
+    "all_warm_energies": true,
+    "interpretation": "whole-rectangle sufficient bounds for the same physical energy and residual; no state attainment asserted"
+  },
+  "source_read_audit": {
+    "versioned_read_checks": [
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+        "working_file_equal_to_pin": true
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+        "working_file_equal_to_pin": true
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md",
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+        "working_file_equal_to_pin": true
+      }
+    ],
+    "inherited_source_read_audit": {
+      "versioned_read_checks": [
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+          "bytes": 304582,
+          "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+          "working_file_equal_to_pin": true
+        },
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+          "bytes": 196420,
+          "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+          "working_file_equal_to_pin": true
+        }
+      ],
+      "predecessor_artifacts": {
+        "../next-wu-explicit-cold-warm-deficit-20261204/proof.txt": "a72a7b448fbb98f1561790345a467e2ba3e9573279014604266cbf11c3a2d341",
+        "../next-wu-explicit-cold-warm-deficit-20261204/replay.py": "c3a577dd35fb5b4d825036b86a927ca5761cd7af284fb38c8bc32aad9600322e",
+        "../next-wu-explicit-cold-warm-deficit-20261204/receipt.json": "d8381d931e4784328e83b31800fab71881c7ceac7298d48a66d08bba3f5f32db"
+      },
+      "inherited_source_read_audit": {
+        "versioned_read_checks": [
+          {
+            "repository": "/Users/macstudio/omega/trureturing-source-theories",
+            "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+            "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+            "bytes": 304582,
+            "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+            "working_file_equal_to_pin": true
+          },
+          {
+            "repository": "/Users/macstudio/omega/trureturing-source-theories",
+            "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+            "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+            "bytes": 130406,
+            "sha256": "cecc4f68ee933eca57a6402a8b881800ca19395c278f99fe287170beb05beccb",
+            "working_file_equal_to_pin": true
+          },
+          {
+            "repository": "/Users/macstudio/omega/trureturing",
+            "pin": "215ec50cd34bbfafe3a88b03651ff473afb5e2ad",
+            "path": "D5/S3/Quantum/Semigroups/TwistedTwoModeOUComparison.lean",
+            "bytes": 6232,
+            "sha256": "c4666606e3304a2a1009214ef36ee7ae5efddeae417b92a5e75f954ab7a9422b",
+            "working_file_equal_to_pin": true
+          }
+        ],
+        "artifact_sha256": {
+          "../next-wu-cold-warm-lower-fibers-20261204/proof.txt": "64bff000199398577ba05d0c587b367fd2f6f673417923d100e5a365502de12f",
+          "../next-wu-cold-warm-lower-fibers-20261204/replay.py": "7c0302f7993127fdbbbc1a40b480a71516bc52129fef705a3ee145a900499e9c",
+          "../next-wu-cold-warm-lower-fibers-20261204/receipt.json": "569e0571ab83de2d5fdf6e4a442993b340cc953ce3e0841e00e00ad66a7b6da4",
+          "../next-wu-cold-warm-combined-fibers-20261204/proof.txt": "6ae7d67f2dbf4526df6824e8683c5bd467af4f82dc01a0ba9cbfa9c42f5ce9d8",
+          "../next-wu-cold-warm-combined-fibers-20261204/replay.py": "36acc97ce4b86c97627f23894b96411e5ff7720d8f87da5c8c8c72a57bf44356",
+          "../next-wu-cold-warm-combined-fibers-20261204/receipt.json": "2c685c19c6823771d91375069711b923d9bddeb44e1f917267802d5156aade93",
+          "../next-wu-conditional-power-ancilla-obstruction-20261203/audit/wu-v1-Arakiv2_copy.tex": "c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c"
+        },
+        "paper": {
+          "author": "Jinsong Wu",
+          "title": "Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups",
+          "version": "arXiv:2610.33686v1",
+          "url": "https://arxiv.org/html/2610.33686v1#S3.E54",
+          "checked_tex_labels": [
+            "qubit:entropy",
+            "qubit:energy",
+            "qubit:main-theorem",
+            "spin:relations",
+            "spin:state",
+            "spin:Sblocks",
+            "spin:factor",
+            "con:hyper",
+            "same:spin-lsi",
+            "same:alpha"
+          ],
+          "scope": "Cubic exponent s=3, cap beta=12 log 2, two CAR signs -1, root odds 2 and 16; not the deformation q in the paper title. The finite signed-spin LSI is a sufficient condition for Conjecture 3.14, not the full conjecture."
+        }
+      }
+    }
+  },
+  "cpu_seconds_hard_limit": 30,
+  "elapsed_seconds_display_only": 0.030561915948055685,
+  "maximum_resident_set_size_platform_units": 37486592,
+  "resource_platform": "darwin",
+  "python_version": "3.12.13",
+  "arithmetic": "integer/rational outward intervals and exact polynomial identity; no floating mathematical decisions",
+  "lower_occupation_claim_below_29_over_500": false,
+  "replay_sha256": "8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89"
+}
+```
+
+### 72.14. Independent supplement replay and matching receipt
+
+`coupling-independent-receipt.json`: 1,809 bytes; SHA-256 `f41a479682a3b656d33f4dd325004476b0defe5dfd650dec7a50e3f05ce794dd`.
+
+```json
+{
+  "status": "PASS",
+  "review_role": "publication editor, independent of author; assigned independent audit checked square-completion proof but did not rerun this supplement",
+  "analytic_review": "../independent/audit.txt",
+  "analytic_review_sha256": "6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366",
+  "command": "python3.12 -B ../coupling-replay.py",
+  "exact_supplement_runs": 1,
+  "single_process": true,
+  "exit_code": 0,
+  "source_sha256": "8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89",
+  "full_replay_sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3",
+  "supplied_receipt_sha256": "488023218d804e4e126ba56447a0868da187f55e9caacbdba8c8a97619a30cf6",
+  "fresh_full_stdout_sha256": "b9087a31d23b26caad26097fa0895e48549ca73804cd8d535bced920652a2b30",
+  "total_top_level_fields": 17,
+  "excluded_observational_fields": [
+    "elapsed_seconds_display_only",
+    "maximum_resident_set_size_platform_units",
+    "python_version",
+    "resource_platform"
+  ],
+  "compared_nonobservational_fields": 13,
+  "compared_nonobservational_scalar_leaves": 238,
+  "all_nonobservational_fields_equal": true,
+  "canonical_nonobservational_sha256": "d054f306ef0c5997d42ad0d2a7df2c02ad5570a9f5b5efbd6d29a3e05505d89d",
+  "observations": {
+    "supplied": {
+      "elapsed_seconds_display_only": 0.030561915948055685,
+      "maximum_resident_set_size_platform_units": 37486592,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    },
+    "fresh": {
+      "elapsed_seconds_display_only": 0.0303144589997828,
+      "maximum_resident_set_size_platform_units": 36372480,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    }
+  },
+  "whole_rectangle_gain": "69269/1000000",
+  "no_lower_occupation_certificate": true
+}
+```
+
+### 72.15. Source integrity and retained evidence
+
+The author seal and all embedded artifact bytes were checked against the supplied files. The publication editor independently checked the exact count sums, binary-forest identity, method areas, volume, strict-margin ordering, derivative positivity, main source hash and the assigned audit's canonical receipt digest. The independently checked supplement remains a separate all-energy witness rather than a new occupation cover. The earlier three manuscript volumes retain their pinned bytes, including all 216,616 bytes of §§70–71. Historical local paths in the preserved artifacts are source provenance, not required replay inputs.
+
+| Essential artifact | SHA-256 |
+| --- | --- |
+| author proof | `6426b101ae4b78f3e07444b9b921c9a7ea43e5a782e24183507f3392cd1e24f7` |
+| full replay | `30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3` |
+| original full receipt | `7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9` |
+| Assigned independent analytic audit | `6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366` |
+| Assigned independent replay receipt | `02a95fb91aee8d6f9892bd977e91a6b420fd3bcfa7cd6252bbb606b5d325044a` |
+| 72.12. Complete runnable supplement | `8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89` |
+| 72.13. Complete original supplement receipt | `488023218d804e4e126ba56447a0868da187f55e9caacbdba8c8a97619a30cf6` |
+| 72.14. Independent supplement replay and matching receipt | `f41a479682a3b656d33f4dd325004476b0defe5dfd650dec7a50e3f05ce794dd` |
+
+The completed below-.055 exploration source and progress are retained in the persistent research workspace for continuation of the same problem. They are excluded from the theorem and arithmetic admission record. No main-repository or Lean writes are part of this source publication.
+
+## 追加锚（本行以下为增补区）

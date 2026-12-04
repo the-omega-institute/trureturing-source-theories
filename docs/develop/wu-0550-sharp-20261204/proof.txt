@@ -1,0 +1,364 @@
+Physical Wu Q3.14 signed cubic root-odds (2,16), continuation below .0570
+4 December 2026
+
+COMPLETED NEW CLOSED SLAB: [11/200,57/1000] = [.0550,.0570].
+Every complex trace-one PSD physical two-mode state in this slab has
+Delta(rho)>1/10000000. The two endpoints are included. All warm
+occupations, warm energies, complex phases and eigenframes, spectral
+multiplicities, and ranks 1--4 are retained. Combining the separately
+validated antecedents gives [11/200,271/4000]. An initial completed
+baseline slab [.0565,.0570] is preserved separately below.
+
+This statement is an analytic/exact interval certificate conditional on
+the explicit inherited physical inputs below. It is not a Lean, kernel,
+official acceptance, independent review of this new calculation, global
+solution of Wu's conjecture, or physical minimizer claim.
+
+1. Fixed source and recovered work.
+
+The fixed source is Theory dev d57fc4b30997e6c7bf2462ad564a251114cc4817.
+recovery.json records the four actual canonical theory byte counts and
+SHA-256 hashes, which were checked directly without invoking Git. The
+commit-to-file binding is the supplied fixed pin and the independently
+validated antecedent's recorded mapping. Historical SOURCE_AUDIT pins
+inside the executable are inherited history, not new source reads.
+
+The immediate antecedent is ../next-wu-0580-continuation-20261204.
+Its independently reviewed closed slab is [57/1000,29/500], and its
+combined interval is [57/1000,271/4000]. All twelve artifacts in its
+seal.json were freshly byte-count/hash checked here. Its independent
+audit and two independent receipts were also hashed. source-check.py
+compares 21 physical/arithmetic function ASTs directly to the canonical
+Section 72.8 code, three completed-square functions to Section 72.12,
+and the entire literal COLD_SOURCE to the published embedded source.
+source-check.json is the actual PASS output of this local provenance
+audit. source-check-sharp.json additionally checks the new runtime
+cold formula against exactly the declared changes to the published
+formula. Its original cold function is retained literally for source
+attribution and comparison; sharp_cold_formula is the explicitly
+declared runtime replacement. No independent reviewer is claimed for
+the present extension.
+
+The ../next-wu-below-0600-20261204 recovery notes and original lower
+attempt were read. That old [.0550,.0600] run exhausted 480 CPU seconds,
+with last printed s endpoint 26703/20480000 and no PASS or accepted-cell
+journal. None of its unrecorded strips is admitted here. Its timeout
+has no mathematical implication. Current accepted strips are freshly
+evaluated and immediately flushed to a source-bound hash-chained journal.
+
+2. Physical statement and inherited inputs.
+
+Use ordinary trace, warm-first basis 00,01,10,11,
+ e=|0><1|, Z=diag(1,-1), Jw=e tensor I, Jc=Z tensor e,
+ dt=diag(1,t^3)/(1+t^3), D=d2 tensor d16,
+ gamma_t=9/[4(1+t^3)], alpha=255/(1456 log 2), theta=71/156.
+For a complex trace-one PSD rho put
+ E_t=gamma_t[Tr rho(t^3 JJ*+J*J)
+  -t^2 Tr(rho^(2/3)J rho^(1/3)J*)
+  -t Tr(rho^(1/3)J rho^(2/3)J*)],
+ E=E_2(rho;Jw), Delta=E+E_16(rho;Jc)-alpha D_rel(rho||D).
+Here q=(Tr_w rho)00 is an occupation, not Wu's deformation parameter.
+The physical cold sign remains Jc[0,1]=1, Jc[2,3]=-1.
+
+The inherited dependencies are the physical decomposition, sharp qubit
+input and recovery bounds in the four fixed occupation/cold-transfer
+volumes, especially Sections 45.2,46,59.2,65,69.1--69.5,70.3--70.4,
+72.2--72.4,72.11--72.12; the two all-energy sectors below; and the
+4,071-cell large-s certificate. The inherited physical decomposition
+keeps the same state's cold marginal, warm conditionals and signed
+remainder. Warm pinching contracts cold energy by convexity/covariance;
+it need not preserve the entire energy. The corrected inherited proof
+retains the nonnegative signed remainder.
+
+Put sigma=Tr_w rho, s=lambda_min(sigma), and S=sqrt(rho). In a cold
+marginal eigenbasis, rare coordinate first, write
+ S=[[A,C],[C*,B]], u=||C||_HS^2, eta=s-u, B0=1-s-u.
+The principal blocks A,B are PSD. Positivity gives 0<=u<=s(1-s).
+When s>0 write v=u/[s(1-s)] in [0,1]. Define
+ H_s(u)=s h(u/s)+(1-s)h(u/(1-s)),
+ p0=1-(1-s)v, r0=1-(1-s)v(2-v), p1=sv, r1=sv(2-v),
+ R_old=s(1-s)v^2(1-v)^2,
+ R_H=s H2(p0,r0)+(1-s)H2(p1,r1),
+ R_KL=s d(p0||r0)+(1-s)d(p1||r1), R_rec=max(R_old,R_H,R_KL),
+ H2(p,r)=(sqrt(p)-sqrt(r))^2+(sqrt(1-p)-sqrt(1-r))^2.
+There is no factor 1/2 in H2. The recovery estimates refer to the SAME
+physical state. Attribution is Wu, arXiv:2610.33686v1; entropy data
+processing; Junge--Renner--Sutter--Wilde--Winter, arXiv:1509.07127v3,
+Theorem 2.1 and Remark 2.2; Sutter--Berta--Tomamichel,
+arXiv:1604.03023v3, Corollary 4.2.
+
+Let Ccold(s,q)=delta_16(sigma)-alpha h(s). The inherited universal
+sufficient floor is
+ Delta>=Ccold+theta E+alpha[h(s)-H_s(u)+R_rec(s,v)].       (1)
+The exact directed cold formula for Ccold is retained in cold_cell;
+its unequal weights 256 and 16 remain unchanged.
+
+3. Same-state completed-square energy gain (inherited, actually used).
+
+Set L=diag(1,sqrt8)/3, a=Tr(LA), t=Tr(LB), c=Tr(LC),
+X=A-aL, F=B-tL, r=||X||^2+||F||^2, C0=C-cL.
+The exact thermal projection and marginal diagonality identities are
+ p=r+2u-2|c|^2, t^2=B0-||F||^2,
+ (a+t)c=-Tr((X+F)C0), ||C0||^2=u-|c|^2.
+Complex bilinear trace Cauchy--Schwarz gives
+ [(a+t)^2+2r]|c|^2<=2ru, (a+t)^2+2r>=B0+r,
+ |c|^2<=2ru/(B0+r), E>=p>=2u+d r, d=1-4u/B0.
+For s<=23/1000, B0-4u>=1-6s>=431/500>0.
+Thus all denominators are positive scalars, with no inverse of rho.
+
+In the branch E<=k u, let R=(k-2)u/d. Then r<=R. In addition use the
+three inherited finite thermal updates, starting from w0=ku and
+ Tj=sqrt(B0-wj), delta0=sqrt(eta)+sqrt(w0)+1-T0,
+ w(j+1)=min(wj,(k-2+2 delta_j^2)u),
+ delta(j+1)=min(delta_j,(sqrt(eta)+sqrt(w(j+1)))/T(j+1)), j=0,1,2.
+Finite induction, not a limiting fixed point, gives ||F||^2<=w3.
+Use w=min(w3,R), tmin=sqrt(B0-w), beta=tmin/3-sqrt(w),
+ trace2=min(delta3^2,2R/(B0+R)),
+ eps=min(sqrt(u)/(beta-sqrt(eta)),sqrt(s)/beta).
+Every used cap checks k*u<=1/3, beta>sqrt(eta), eps<1/2, and all
+root and inverse domains on the ENTIRE rectangle.
+
+Min--max and the Sylvester equation give ||P-Q||op<=eps for the high
+spectral pair P of S and the dominant cold-coordinate projection Q.
+For Dw=sqrt8 S Jw-Jw S and OW H=WH(I-W)+(I-W)HW, the projections
+OW are orthogonal in complex HS space and ||OP-OQ||<=2eps. Hence
+ ||(I-OQ)Dw||^2<=9r,
+ ||OQ Dw||^2>=9(u-|c|^2)>=9(1-trace2)u,
+ ||OP Dw||/sqrt(u)>=(Acr-6eps sqrt(r/u))_+,
+ Acr^2=(1-4eps^2)*9(1-trace2).
+Set z=sqrt2*(sqrt(eta)/beta)^(1/3)<1,
+ f(z)=(1-z)^2(1+4z+z^2)/(9(1+z+z^2)^2), kappa=f(z)/4.
+The directed cubic ratio, in both crossing directions, gives ONE
+energy inequality E>=p+kappa||OP Dw||^2. Consequently
+ (E-2u)/u>=d x^2+kappa(Acr-6eps*x)_+^2
+           >=kappa*Acr^2*d/(d+36*kappa*eps^2), x=sqrt(r/u). (2)
+For the last step use Acr<=(Acr-6eps*x)_++6eps*x and weighted
+Cauchy--Schwarz. It includes the zero-positive-part region. No two
+independently valid energy bounds are added. The directed scalar
+identity and exact square-completion polynomial are checked by the
+unchanged algebra and coupling audits.
+
+Cap each certified gain by k-2, then split E<=ku/E>ku to obtain
+E>=(2+g)u at EVERY warm energy. Take maxima, never sums, over the
+independent caps 41/20,21/10,11/5 and inherited applicable gains.
+Gains are rounded down to 10^-6. No physical attainment is inferred.
+The optional actual-diagonal-norm supplement from the immediate
+antecedent is NOT used by this cover and supplies no new slab here.
+
+4. Signed cold bounds, exact coupled bins and all-state exhaustion.
+
+The original cold_formula is the physical signed graph estimate of
+the fixed theory. The baseline cover uses it unchanged. The final
+sharp_replay.py cover uses the analytically proved replacements in
+sharpening.txt: w=min(w3,R), the orthogonality-aware dominant-block
+spectral floor beta, the sharper graph angle, and the improved upper
+bound tau for Tr B. Their simultaneous physical validity and exact
+substitution boundary are proved there. In an E/u bin [ka,kb], the
+residual at kb is used solely in the high-block bounds beta,tau,d.
+The positive energy contribution is
+theta*ka*u, still the TOTAL warm energy. The phase-sensitive signed
+cancellation is retained before absolute values, with directed weights
+256,16 and high-high weights 176,96. Neither the physical sign nor
+the warm energy is replaced by an independent scalar optimizer.
+
+The sufficient signed cold expression is locally Lipschitz in q.
+The executable bounds its actual a.e. derivative over the entire
+closed q slab, taking the convex hull with zero at capped crossings.
+Only a positive whole-slab derivative permits evaluation at the lower
+q endpoint. The universal cold floor has its separate checked directed-
+root derivative. No physical state is differentiated.
+
+For each rectangle, first try the raw tilted entropy-dual floor, then
+the uniform warm/recovery floor (1), and otherwise closed coupled
+E/u bins from 2+g through 4, using (1) or the signed cold floor.
+The unbounded E>=4u tail uses (1). The old fixed gain is removed from
+the entropy primitive before inserting the total energy endpoint.
+Entropy tangents are affine in v and concave in s; their four corners
+suffice. Hellinger/KL corrections have whole-rectangle lower bounds.
+The same full recovery maximum is retained and counted once.
+
+Every v tile must pass every finite energy bin and its tail. A strip
+passes only with exact v adjacency from 0 to 1. Exact s adjacency
+is checked from 0 to 23/1000. Energy adjacency, binary forest counts,
+method areas and qsv volume are also checked; areas alone do not prove
+coverage. All admitted floors exceed 11/10^8>1/10^7.
+
+Only these two inherited all-energy sectors are used:
+ s=[1/1250,3/2500], v=[19/20,1], q=[1/25,17/250], margin 1/50000;
+ s=[3/2500,1/500], v=[49/50,1], q=[1/25,17/250], margin 1/100000.
+Both q ranges contain the whole new slab. The sector requiring
+q>=8/125 is excluded. These sector certificates are inherited, not
+newly executed. For s>=23/1000 the inherited 4,071-cell result gives
+72/512125. For s<=23/1000,E>1/3 the bound
+theta/3-alpha h(s) is checked separately and exceeds the margin.
+
+At s=0 positivity forces u=K=0, and the raw first strip includes zero
+without division. At u=0 use (1) directly, with no E/u division. The
+other branches require positive u and a checked high/low spectral
+gap. They permit zero low eigenvalues, repeated high eigenvalues and
+arbitrary complex eigenframes. Choosing a cold eigenbasis is a
+coordinate change, not a change of the signed physical jump. These
+cases exhaust every warm occupation/energy and ranks 1--4.
+
+For nonzero PSD X, set Y=D^(1/6) X D^(1/6), T=Tr Y^3, rho=Y^3/T.
+The inherited homogeneous substitution identifies its deficit with
+T Delta(rho), giving strict homogeneous margin T/10000000.
+
+5. Initial completed baseline and original-arithmetic validation.
+
+Fresh single-process command:
+ python3.12 -B replay.py --progress --cpu-limit 1200
+Its stdout was captured in receipt.json.tmp, checked for PASS, exact
+slab and margin, source/journal hashes, then atomically renamed to
+receipt.json. Exit 0. The observed wall time was 224.57699795800727
+seconds, peak RSS 67911680 bytes on Darwin. The CPU hard limit was
+1200 seconds. These resource observations are not proof conditions.
+
+The completed journal partition.jsonl has 2505 accepted s strips,
+38583 rectangles and 86787 finite energy bins. Least stored floor:
+110244546053240179/1000000000000000000000000 >11/100000000.
+Minimum used signed cold q-derivative lower enclosure:
+345803469775211856557/100000000000000000000000 >0.
+The exact journal chain, partition digest, method counts and areas,
+all source hashes, and minimum rectangle are in receipt.json.
+
+python3.12 -B validate-partition.py was then run serially, exit 0.
+validation.json freshly re-evaluates EVERY admitted rectangle and its
+entire energy cover with the ORIGINAL 16/24-term Fraction logarithms;
+fast logs are disabled for acceptance. It checks strict floors,
+derivatives, exact adjacency, sectors, areas and complementary bounds.
+It confirms all 2505 strips, 38583 rectangles and 86787 finite bins.
+Observed validation wall time: 166.9461531250272 seconds. This fresh
+re-evaluation is a same-author validation, not independent review.
+
+The primary arithmetic uses integer/rational outward intervals, roots
+verified by integer powers, and directed range-reduced logarithms.
+For 1<=x<=2 and z=(x-1)/(x+1)<=1/3, the 32-term arctanh sum has
+positive tail <=9/(260*3^65). Directed integer power/term products at
+scale 10^30 enclose the entire series. Exact powers of two implement
+range reduction with reversed error endpoints for negative powers.
+The inherited original-log replay provides an additional fresh check.
+There are no floating mathematical acceptance decisions.
+
+6. Resume, limits and scope of unfinished exploration.
+
+Each journal header binds its exact q slab and SHA-256(the active
+replay source bytes concatenated with fast_log.py bytes). For the final
+cover that source is sharp_replay.py. Every complete accepted strip
+records exact endpoints, all accepted rectangles and floors, methods,
+energy-cover summaries/digests, and a chain over the previous hash.
+The row is flushed immediately. --resume validates its source header,
+hash chain, adjacency and strict floors, reconstructs the same binary
+forest, and continues past the saved endpoint. Resume is a checkpoint
+mechanism, not a substitute for fresh mathematical evaluation.
+
+One CPU worker process runs at a time. No Lean, Git mutation, new
+worktree, publication, network, model service, external source writes
+or other worker is used. Source and accepted journals stay in this
+persistent directory. Structural/CPU-budget exhaustion cannot emit
+PASS and is not mathematical evidence of a negative physical state.
+Any farther exploration has its own journal and receipt; partial
+coverage is not silently promoted to a closed whole-state slab.
+
+7. Analytic sharpening and the completed farther cover.
+
+The separate unsharpened [.0550,.0570] computation reached a fine
+subdivision frontier near s=.0013066,v=.655, with v/energy depths 11.
+Only this own process was stopped with SIGINT after verifying its PID
+and working directory. Actual exit: 130. It produced no PASS receipt.
+The checked incomplete journal partition-0550.jsonl preserves 1359
+complete s strips, 35854 rectangles and exact accepted endpoint
+54802101/41943040000. lower-0550-incomplete.json binds its source and
+hash chain and gives a runnable resume command. No incomplete coverage
+from that run is used in the new whole-state claim.
+
+The new mathematical input is proved in sharpening.txt. For
+B=tL+F, Tr LF=0, ||F||^2<=w, Tr B^2=B0, it proves
+ B >= [sqrt(B0-w)-sqrt8 sqrt(w)]I/3,
+ Tr B <= tau0 sqrt(B0)+sqrt(2-tau0^2)sqrt(w).
+For g=beta-sqrt(eta)>0 and Dg=sqrt(g^2+4u), the high spectral pair
+satisfies the sharper angle bound
+ ||P-Q||op <= sqrt(2u/[Dg(Dg+g)]).
+The graph proof uses the exact Riccati identity, continuity from zero
+coupling, and a maximal singular pair; it allows arbitrary complex
+phases, singular PSD matrices and spectral multiplicities. These are
+simultaneous physical parameters in the same signed cold estimate,
+not independently attained scalar replacements. The original warm
+completed-square gain and the exact energy-bin cover are retained.
+
+sharp-witness.json is the actual exact whole-rectangle witness on
+ s=[130659/10^8,130661/10^8], v=[65549/10^5,65551/10^5],
+conditional on E/u in [20449/10000,409/200], at comparison q=11/200.
+It verifies a strictly
+larger beta, smaller certified angle and trace upper bound, and a
+sufficient cold-floor improvement at least
+1605205244026744613/250000000000000000000000 >0
+over the original formula's whole-box upper enclosure. It also proves
+the new expression's q derivative positive over the ENTIRE q slab.
+The witness is a comparison of sufficient expressions, not physical
+attainment or by itself an occupation cover.
+
+Fresh farther-cover command, after the prior worker had exited:
+ python3.12 -B sharp_replay.py --progress --cpu-limit 900
+Exit 0. sharp-receipt.json was admitted only after parsing PASS,
+checking exact q endpoints and margins and checking the current source
+and journal hashes. It proves the ENTIRE CLOSED [.0550,.0570] slab.
+It accepts 2751 s strips, 58907 rectangles and 222341 finite energy
+bins, including 91976 signed cold/recovery bins. Its minimum floor is
+11006560296473999/100000000000000000000000 >11/100000000.
+Its minimum used whole-slab signed cold q derivative is
+587503595474872734993/250000000000000000000000 >0.
+The exact sqv volume is 23/500000. The source-bound journal is
+sharp-partition-0550.jsonl. Source and arithmetic hashes, partition
+digest, chain, all method counts/areas and minimum rectangle are in
+sharp-receipt.json. Observed wall time: 598.5708588330308 seconds;
+peak RSS: 80445440 bytes on Darwin, with a single CPU worker.
+
+This farther proof resolves the old numerical subdivision frontier.
+No search below q=11/200 was undertaken and no maximality, exclusion
+or negative physical state is asserted there. The longest interval
+proved in this attempt is [11/200,57/1000]; with the inherited adjacent
+slabs it is [11/200,271/4000], with strict Delta margin 1/10000000.
+
+8. Final original-arithmetic validation, actual resume and cleanup.
+
+python3.12 -B validate-sharp.py exited 0. Its actual PASS receipt is
+sharp-validation.json. This freshly re-evaluates EVERY one of the
+2751 admitted strips, 58907 rectangles and 222341 finite energy bins
+with the original outer 16-term and embedded 24-term Fraction logs;
+fast logs are disabled for acceptance. It separately checks the entire
+closed energy covers, exact adjacency, strict margins, method areas,
+q derivatives, journal chain and complementary bounds. Its minimum is
+6879100185100217/62500000000000000000000 >11/100000000>1/10000000.
+Its exact original-arithmetic partition digest is
+a5022d4e818b87d74b350103a25835775630452b669d69f74ccdc4fcd1c45a1b.
+Observed wall time: 376.55242716590874 seconds; peak RSS: 60407808 bytes.
+This is a fresh same-author check, not independent review.
+
+The actual recovery command
+ python3.12 -B sharp_replay.py --resume --cpu-limit 900
+also exited 0 and restored all 2751 strips. Every non-observational
+receipt field equals the initial fresh run; only elapsed time, peak
+RSS and the restored-strip count are excluded from that comparison.
+The journal bytes were unchanged. resume-check.json records the actual
+comparison, command, source hash and unchanged journal hash. Observed
+resume wall time: 1.514566416037269 seconds; peak RSS: 146931712 bytes.
+The larger resume RSS comes from reading the saved journal, still
+modest memory. Only one CPU worker ran at a time throughout.
+
+Final primary source SHA-256:
+8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45.
+Final journal SHA-256:
+80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55.
+Final primary partition digest:
+5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c.
+
+All computation workers launched by this attempt have terminated.
+No worktree was created.
+Redundant successful progress stdout/stderr and the duplicate full
+resume output were removed after verification. Durable proof/source,
+exact receipts, the completed accepted-cell journals, the original
+baseline frontier journal and its genuine interruption evidence are
+retained. The runner result and sentinel are the explicitly requested
+out-of-directory worker publications; no external service, publication,
+Git mutation, Lean run or other worker's changes were used.

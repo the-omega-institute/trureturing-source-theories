@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "role": "publication preparation exact local Git-object readback; not a new independent review",
+  "repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "pins": {
+    "d57fc4b30997e6c7bf2462ad564a251114cc4817": {
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+        "bytes": 179247,
+        "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+      }
+    },
+    "051181fdbb078dca052e43e30b52ef0756f086ae": {
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+        "bytes": 201056,
+        "sha256": "6590a7b5486b1e0b806cac284b4e9ec8483052ae3affdd476c9326fa964dc7cb"
+      }
+    }
+  }
+}

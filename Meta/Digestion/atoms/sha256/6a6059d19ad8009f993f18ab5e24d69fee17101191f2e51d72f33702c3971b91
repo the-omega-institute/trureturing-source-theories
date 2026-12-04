@@ -1,0 +1,11 @@
+### 74.7. Sealed full partition and independent original-arithmetic acceptance
+
+The fresh author sharp run exited $0$ with `PASS` on the entire closed $[11/200,57/1000]$. It accepted 2,751 $s$ strips, 58,907 $v$ rectangles and 222,341 finite energy bins, including 91,976 signed cold/recovery bins. Maximum accepted $s,v,$ and energy depths were $14,11,11$. The exact $sv$ area is $23/1000$; multiplying by the $q$ width $1/500$ gives $sqv$ volume $23/500000$.
+
+| Accepted method | Rectangle count | Exact $sv$ area |
+| --- | --- | --- |
+| `tilted_dual` | 432 | $13363/655360$ |
+| `variable_warm` | 19,825 | $25671951/13107200000$ |
+| `joint_energy` | 36,602 | $40308949/65536000000$ |
+| `cold_original_1` | 1,024 | $1/50000$ |
+| `cold_original_2` | 1,024 | $1/62500$ |

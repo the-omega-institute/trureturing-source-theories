@@ -1,0 +1,85 @@
+{
+  "files": {
+    "proof.txt": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/proof.txt",
+      "bytes": 19681,
+      "sha256": "3e30e084bcb7d27eb6d3985def6fc088e85b9c04c212dfed9ec99558d7af66e4"
+    },
+    "sharpening.txt": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharpening.txt",
+      "bytes": 4938,
+      "sha256": "e1dedc737dc4204432c989a68efa9e899a5df619efefdca57609d58ec94f357c"
+    },
+    "sharp_replay.py": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp_replay.py",
+      "bytes": 70909,
+      "sha256": "8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45"
+    },
+    "sharp-receipt.json": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-receipt.json",
+      "bytes": 41507,
+      "sha256": "3c188f36b793b357e1eda734d0a487a2b777e7a68f9fba1c554f264d5f74f7fb"
+    },
+    "sharp-validation.json": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-validation.json",
+      "bytes": 2035,
+      "sha256": "90ad6246eaec202f6350dd7df3d4e65178dd7516dfe5af4b2e954aae21f36ddf"
+    },
+    "sharp-partition-0550.jsonl": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-partition-0550.jsonl",
+      "bytes": 16150425,
+      "sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55"
+    },
+    "validate-sharp.py": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/validate-sharp.py",
+      "bytes": 6492,
+      "sha256": "860c314a1fa77fdf3276b16c946f55506130446f1ecd6689f4a4045a2de13571"
+    },
+    "fast_log.py": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/fast_log.py",
+      "bytes": 3091,
+      "sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50"
+    },
+    "recovery.json": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/recovery.json",
+      "bytes": 6429,
+      "sha256": "262b91ed499a2c7b7a7f31290187fcfce1affb8cef5828a0f9403e77949dd4c4"
+    },
+    "source-check.py": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/source-check.py",
+      "bytes": 3048,
+      "sha256": "f3ac663f8488e4be566f61c0816dc4ab358020580e93813bcf8f18332dd4d64e"
+    },
+    "source-check.json": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/source-check.json",
+      "bytes": 2121,
+      "sha256": "0ccc015e471624efd16d7469320505adac9ed9189e48f972e64c5cc4fa64ecb9"
+    },
+    "source-check-sharp.py": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/source-check-sharp.py",
+      "bytes": 4680,
+      "sha256": "d46d8a276294f741d73e62572161e5044ce31e4bb8a0c2bc0544a563dc8239ff"
+    },
+    "source-check-sharp.json": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/source-check-sharp.json",
+      "bytes": 2374,
+      "sha256": "112d91e93c779f615532456d4bb659154c1e4d52242bc178bbbd614cb1646ee8"
+    },
+    "sharp-witness.py": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-witness.py",
+      "bytes": 2524,
+      "sha256": "a59e61ce8de3418a41a490bca425d435a0adeac94e81d80d744b87694f6f6821"
+    },
+    "sharp-witness.json": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-witness.json",
+      "bytes": 2547,
+      "sha256": "f2c35527ef0a26cf51a1e1c40bec417ed9b6ad75c241a6271c11bda6a2201b12"
+    },
+    "replay.py": {
+      "source_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/replay.py",
+      "bytes": 68447,
+      "sha256": "c002b80f7ac4a88ad94b1de906ff36216e3e7eb38b4eb33c4b985b141ed50ffe"
+    }
+  },
+  "byte_identical_at_start": true
+}

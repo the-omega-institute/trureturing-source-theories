@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "actual_exit_code": 0,
+  "closed_q_interval": [
+    "11/200",
+    "57/1000"
+  ],
+  "restored_s_strips": 2751,
+  "all_nonobservational_fields_equal": true,
+  "journal_bytes_unchanged": true,
+  "journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "source_sha256": "8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45",
+  "single_cpu_process": true,
+  "elapsed_seconds_display_only": 1.514566416037269,
+  "maximum_resident_set_size_platform_units": 146931712,
+  "command": "python3.12 -B sharp_replay.py --resume --cpu-limit 900"
+}

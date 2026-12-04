@@ -1,0 +1,387 @@
+{
+  "status": "READY_FOR_PUBLICATION_HANDOFF",
+  "section": 74,
+  "scope": "Research staging only. Author proof and existing independent sharp audit; original Wu v1 conditions and stated inherited inputs.",
+  "publication_base": "051181fdbb078dca052e43e30b52ef0756f086ae",
+  "proof_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "future_companion": "docs/develop/wu-0550-sharp-20261204/",
+  "publication_slot": "Petz publisher currently owns the one publication slot; this is an unposted local handoff.",
+  "theorem": {
+    "new_closed_q_interval": [
+      "11/200",
+      "57/1000"
+    ],
+    "combined_closed_q_interval": [
+      "11/200",
+      "271/4000"
+    ],
+    "strict_delta_margin": "1/10000000",
+    "root_odds": [
+      2,
+      16
+    ],
+    "cubic_exponent": 3,
+    "physical_jumps": [
+      "|0><1| tensor I",
+      "diag(1,-1) tensor |0><1|"
+    ],
+    "all_complex_ranks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "all_warm_occupations_and_energies": true,
+    "all_phases_eigenframes_and_multiplicities": true,
+    "homogeneous_strict_margin": "Tr((D^(1/6) X D^(1/6))^3)/10000000",
+    "earlier_0565_baseline_subsumed": true
+  },
+  "append_plan": {
+    "destination": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md",
+    "base_volume": {
+      "bytes": 201056,
+      "sha256": "6590a7b5486b1e0b806cac284b4e9ec8483052ae3affdd476c9326fa964dc7cb",
+      "lines": 4007
+    },
+    "separator_hex": "0a",
+    "appendix": {
+      "path": "../appendix-74.txt",
+      "bytes": 32389,
+      "sha256": "4d392b73bd626a4e6b98ee57b6524be7827795e1b5e05d42e7c50ae48c018e77"
+    },
+    "resulting_volume": {
+      "bytes": 233446,
+      "sha256": "9562e99dbfad7fa004d2e50a78fe29a2df71fcbe02d152eda8e74617892ba0c7",
+      "lines": 4436
+    },
+    "earlier_bytes_preserved": true,
+    "terminal_append_anchor_preserved": true,
+    "volume_line_limit": 5000
+  },
+  "publication_documents": {
+    "appendix-74.txt": {
+      "bytes": 32389,
+      "sha256": "4d392b73bd626a4e6b98ee57b6524be7827795e1b5e05d42e7c50ae48c018e77"
+    },
+    "request-1256-follow-up.txt": {
+      "bytes": 6218,
+      "sha256": "1548a4ec755ca03ec7b974ba48822a05da97679933b148249010d6e09985bba0"
+    }
+  },
+  "files": {
+    "fast_log.py": {
+      "bytes": 3091,
+      "sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50"
+    },
+    "independent/audit-receipt.json": {
+      "bytes": 832,
+      "sha256": "ab0545c6f5f34128d09f2115b2907ed0cc14d2f6447defe77c162859f56a7cc7"
+    },
+    "independent/audit.txt": {
+      "bytes": 10019,
+      "sha256": "b2d0b4652d528603d3396b7f8022b1625f72b0c108f42476ee72aa6bb74f71f5"
+    },
+    "independent/independent-checks.json": {
+      "bytes": 1387,
+      "sha256": "ff224e6b0c7b6bdab100a2cde7758735a58be47cbbc209ea5a6ded356a59f09f"
+    },
+    "independent/independent-checks.py": {
+      "bytes": 10451,
+      "sha256": "dc3485fbc098d765370414a4a1643eb607bd50e06d9376df17667b0d97d66c6e"
+    },
+    "independent/pinned-source-manifest.json": {
+      "bytes": 2202,
+      "sha256": "16863971ae5a901d378620654a63c812f0b906e42e5ea667de889ee89acd2eb0"
+    },
+    "independent/provenance.stderr.txt": {
+      "bytes": 386,
+      "sha256": "523881ed3e6fac9a288fc031bfaab998b451855a017bb00eb37b542700b08bff"
+    },
+    "independent/source-manifest.json": {
+      "bytes": 4413,
+      "sha256": "f89e7270b9cc477f7e31ae50b371e343032d9b8c7657a030783dff56c4f1686b"
+    },
+    "independent/validator.stderr.txt": {
+      "bytes": 264,
+      "sha256": "0010a8b4b6dffb6692d759f212f6954f745aabda7336ae11316da5019c43750e"
+    },
+    "independent/validator.stdout.json": {
+      "bytes": 2034,
+      "sha256": "780b57fee3c92bc95bcf536ce754c4fb37b25cbbf3bda38b08433d022f41c61a"
+    },
+    "pinned-inputs/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.txt": {
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    "pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.txt": {
+      "bytes": 196420,
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+    },
+    "pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.txt": {
+      "bytes": 216616,
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+    },
+    "pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.txt": {
+      "bytes": 179247,
+      "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+    },
+    "proof.txt": {
+      "bytes": 19681,
+      "sha256": "3e30e084bcb7d27eb6d3985def6fc088e85b9c04c212dfed9ec99558d7af66e4"
+    },
+    "publication-repeat/input-manifest.json": {
+      "bytes": 5545,
+      "sha256": "d9888f606bd909d11d2c849e72ba10f6c4ec4aa9b546341bc3f7b34294066f3d"
+    },
+    "publication-repeat/receipt.json": {
+      "bytes": 1942,
+      "sha256": "1c678d5e3fcc8d0c4dc92e7be40141749789c74c0f9f123768c8201c869fdc51"
+    },
+    "publication-repeat/sharp-receipt.json": {
+      "bytes": 41507,
+      "sha256": "cef7dff817872a7e73fef08047b910b86b1e1f7c575eb6fc2cb0b9569f1dfd2c"
+    },
+    "publication-repeat/sharp-validation.json": {
+      "bytes": 2035,
+      "sha256": "a93783b744699d5cd26a7a1f7a4c121e68993083cf38f8e91d0bc5db66455aa1"
+    },
+    "publication-repeat/sharp-witness.json": {
+      "bytes": 2547,
+      "sha256": "f2c35527ef0a26cf51a1e1c40bec417ed9b6ad75c241a6271c11bda6a2201b12"
+    },
+    "publication-repeat/source-check.json": {
+      "bytes": 484,
+      "sha256": "67ed6acc943419651576eeba29784b2b07c26a8e7edd816f2be08ae97c99f78d"
+    },
+    "recovery.json": {
+      "bytes": 6429,
+      "sha256": "262b91ed499a2c7b7a7f31290187fcfce1affb8cef5828a0f9403e77949dd4c4"
+    },
+    "replay.py": {
+      "bytes": 68447,
+      "sha256": "c002b80f7ac4a88ad94b1de906ff36216e3e7eb38b4eb33c4b985b141ed50ffe"
+    },
+    "reproduce.py": {
+      "bytes": 6570,
+      "sha256": "c93a4b82719a49aaf10955b34eac38b416e01a415ff06761ee0012f89522c274"
+    },
+    "resume-check.json": {
+      "bytes": 601,
+      "sha256": "10b7336fe39b4e81c53ab71e61c2c0ac08ffd0e9687a0a05f0764e9c6be53f6c"
+    },
+    "seal.json": {
+      "bytes": 7641,
+      "sha256": "3d8453369c150c26ae396a1c05a37ef89d66d89fd80a54f249239225263f2d81"
+    },
+    "sharp-receipt.json": {
+      "bytes": 41507,
+      "sha256": "3c188f36b793b357e1eda734d0a487a2b777e7a68f9fba1c554f264d5f74f7fb"
+    },
+    "sharp-validation.json": {
+      "bytes": 2035,
+      "sha256": "90ad6246eaec202f6350dd7df3d4e65178dd7516dfe5af4b2e954aae21f36ddf"
+    },
+    "sharp-witness.json": {
+      "bytes": 2547,
+      "sha256": "f2c35527ef0a26cf51a1e1c40bec417ed9b6ad75c241a6271c11bda6a2201b12"
+    },
+    "sharp-witness.py": {
+      "bytes": 2524,
+      "sha256": "a59e61ce8de3418a41a490bca425d435a0adeac94e81d80d744b87694f6f6821"
+    },
+    "sharp_replay.py": {
+      "bytes": 70909,
+      "sha256": "8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45"
+    },
+    "sharpening.txt": {
+      "bytes": 4938,
+      "sha256": "e1dedc737dc4204432c989a68efa9e899a5df619efefdca57609d58ec94f357c"
+    },
+    "source-check-sharp.json": {
+      "bytes": 2374,
+      "sha256": "112d91e93c779f615532456d4bb659154c1e4d52242bc178bbbd614cb1646ee8"
+    },
+    "source-check-sharp.py": {
+      "bytes": 4680,
+      "sha256": "d46d8a276294f741d73e62572161e5044ce31e4bb8a0c2bc0544a563dc8239ff"
+    },
+    "source-check.json": {
+      "bytes": 2121,
+      "sha256": "0ccc015e471624efd16d7469320505adac9ed9189e48f972e64c5cc4fa64ecb9"
+    },
+    "source-check.py": {
+      "bytes": 3048,
+      "sha256": "f3ac663f8488e4be566f61c0816dc4ab358020580e93813bcf8f18332dd4d64e"
+    },
+    "source-readback.json": {
+      "bytes": 2140,
+      "sha256": "eeed3affb7b6f8cd8c9fab5e40b363f91cca97dc26a056528554cd8d13d4bb65"
+    },
+    "validate-sharp.py": {
+      "bytes": 6492,
+      "sha256": "860c314a1fa77fdf3276b16c946f55506130446f1ecd6689f4a4045a2de13571"
+    },
+    "verify-source.py": {
+      "bytes": 5853,
+      "sha256": "3761467c2739580b6e5f2a6ac30d0117ee0c8bca34c1263d184aeb3db335b4ad"
+    }
+  },
+  "inventory_boundary": "files is the selected companion payload. The manifest excludes its own bytes; the preserved author seal is a historical superset, not a requirement to publish its omitted journals or baseline artifacts.",
+  "numeric_runtime_inputs": [
+    "sharp_replay.py",
+    "fast_log.py",
+    "recovery.json",
+    "validate-sharp.py",
+    "sharp-witness.py",
+    "sharpening.txt"
+  ],
+  "pinned_source_audit": {
+    "portable_entrypoint": "verify-source.py",
+    "pinned_snapshot_directory": "pinned-inputs/",
+    "exact_git_object_readback": "source-readback.json",
+    "original_published_asts": 21,
+    "inherited_completion_asts": 3,
+    "entire_literal_COLD_SOURCE_matched": true,
+    "declared_runtime_override": "sharp_cold_formula",
+    "full_signed_derivative_preserved": true,
+    "original_live_source_failure_preserved": "independent/provenance.stderr.txt",
+    "archival_original_checkers_keep_their_original_path_assumptions": true,
+    "base_volume_has_exact_pinned_prefix": true
+  },
+  "independent_review": {
+    "verdict": "APPROVE",
+    "flight": "6b128279f5c9b50b3d1db4f5",
+    "audit": "independent/audit.txt",
+    "validator_receipt": "independent/validator.stdout.json",
+    "validator_receipt_identity": {
+      "bytes": 2034,
+      "sha256": "780b57fee3c92bc95bcf536ce754c4fb37b25cbbf3bda38b08433d022f41c61a"
+    },
+    "validator_exit_code": 0,
+    "actual_full_validator_invocations": 1,
+    "deterministic_validator_fields_compared": 23,
+    "inherited_sectors_and_large_s_newly_replayed": false,
+    "literal_historical_role_strings_preserved": true
+  },
+  "generated_journal": {
+    "path": "sharp-partition-0550.jsonl",
+    "bytes": 16150425,
+    "sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+    "publish": false,
+    "copies_per_reproduction": 1,
+    "journal_chain": "bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9",
+    "primary_partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+    "original_arithmetic_partition_sha256": "a5022d4e818b87d74b350103a25835775630452b669d69f74ccdc4fcd1c45a1b",
+    "source_plus_arithmetic_sha256": "79b998ccc395415a00cf9f5d725b350bc36c34cf02c4bcc4b93226a1296af913",
+    "persistent_original_author_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-partition-0550.jsonl",
+    "persistent_original_independent_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/independent-sharp/sharp-partition-0550.jsonl"
+  },
+  "acceptance": {
+    "s_strips": 2751,
+    "v_rectangles": 58907,
+    "finite_energy_bins": 222341,
+    "signed_cold_bins": 91976,
+    "primary_minimum": "11006560296473999/100000000000000000000000",
+    "fresh_original_fraction_minimum": "6879100185100217/62500000000000000000000",
+    "primary_minimum_used_whole_slab_q_derivative": "587503595474872734993/250000000000000000000000",
+    "exact_sv_area": "23/1000",
+    "exact_sqv_volume": "23/500000"
+  },
+  "staging_reproduction_commands": [
+    "python3.12 -B companion/verify-source.py",
+    "python3.12 -B companion/reproduce.py /path/to/new-wu-74-replay"
+  ],
+  "publication_reproduction_commands": [
+    "python3.12 -B docs/develop/wu-0550-sharp-20261204/verify-source.py",
+    "python3.12 -B docs/develop/wu-0550-sharp-20261204/reproduce.py /path/to/new-wu-74-replay"
+  ],
+  "serial_numeric_commands_in_new_output": [
+    "python3.12 -B sharp_replay.py --progress --cpu-limit 900",
+    "python3.12 -B validate-sharp.py",
+    "python3.12 -B sharp-witness.py"
+  ],
+  "runtime_requirements": {
+    "python": "CPython 3.12",
+    "assertions_enabled": true,
+    "unix_resource_RLIMIT_CPU": true,
+    "output_directory_must_not_exist": true,
+    "fresh_cover_uses_resume": false
+  },
+  "actual_publication_packaging_repeat": {
+    "status": "PASS",
+    "wrapper_exit_code": 0,
+    "receipt": "publication-repeat/receipt.json",
+    "input_manifest": "publication-repeat/input-manifest.json",
+    "all_non_observational_replay_fields_match": true,
+    "all_23_deterministic_validator_fields_match": true,
+    "optional_witness_exact_match": true,
+    "new_independent_review_claim": false,
+    "one_exact_journal_generated": true,
+    "generated_journal_and_runtime_copies_removed": true
+  },
+  "omitted_author_seal_artifacts": {
+    "validate-partition.py": {
+      "bytes": 6468,
+      "sha256": "d49b03cb971e56f0109719812be6654303626b3f35530155f6cedb0d476cdc77",
+      "reason": "Historical baseline or incomplete-run material; not needed for the stronger closed-slab publication. Original remains in persistent author research storage."
+    },
+    "receipt.json": {
+      "bytes": 41351,
+      "sha256": "3c5759dd706c5050fa6ec88cd3f2b1ba5b68dfd6790f4f7cc5ba4f51e4180518",
+      "reason": "Historical baseline or incomplete-run material; not needed for the stronger closed-slab publication. Original remains in persistent author research storage."
+    },
+    "partition.jsonl": {
+      "bytes": 10168378,
+      "sha256": "ed46ad4fa8ef20413ec6f840ad09d18c97197dcc28f6ddae59cfa2ac3b4eed98",
+      "reason": "Historical baseline or incomplete-run material; not needed for the stronger closed-slab publication. Original remains in persistent author research storage."
+    },
+    "validation.json": {
+      "bytes": 2035,
+      "sha256": "ac75a03b01b12012391e76bfdc087424c90377aa951a45284e869690117bb57e",
+      "reason": "Historical baseline or incomplete-run material; not needed for the stronger closed-slab publication. Original remains in persistent author research storage."
+    },
+    "sharp-partition-0550.jsonl": {
+      "bytes": 16150425,
+      "sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+      "reason": "Regenerated once per reproduction, verified by exact byte identity and retained independent validation; excluded from publication."
+    },
+    "lower-0550-incomplete.json": {
+      "bytes": 944,
+      "sha256": "75ff9f18390aa943038c594b270d898cc44994ea08edb99525d900fb6c6b4e74",
+      "reason": "Historical baseline or incomplete-run material; not needed for the stronger closed-slab publication. Original remains in persistent author research storage."
+    },
+    "lower-0550-progress.txt": {
+      "bytes": 1989,
+      "sha256": "7e9d700f07db0218776e850416879a94ce1a1790b115aa6073261451ad72457c",
+      "reason": "Historical baseline or incomplete-run material; not needed for the stronger closed-slab publication. Original remains in persistent author research storage."
+    },
+    "partition-0550.jsonl": {
+      "bytes": 10523880,
+      "sha256": "95407d6ae1ab6be2f8e92c5dd51bfe681209386062e111e2b633317e7be2eec2",
+      "reason": "Historical baseline or incomplete-run material; not needed for the stronger closed-slab publication. Original remains in persistent author research storage."
+    }
+  },
+  "checks": {
+    "exact_pinned_git_objects_read": true,
+    "preserved_author_and_audit_bytes_unchanged": true,
+    "all_appendix_companion_links_resolve": true,
+    "append_only_assembly_checked_in_memory": true,
+    "no_journal_in_companion": true
+  },
+  "actions_not_performed": [
+    "worktree creation",
+    "Lean",
+    "repository mutation",
+    "GitHub writes",
+    "external research",
+    "ingestion or ledger mutation",
+    "publication"
+  ],
+  "cleanup": {
+    "worktree_created": false,
+    "own_computation_processes_running": false,
+    "generated_runtime_directory_removed": true,
+    "redundant_progress_logs_removed": true,
+    "retained": "Requested appendix, unposted follow-up draft, runnable companion, exact pinned sources, author/independent evidence and small actual-repeat receipts. Original research checkpoints and journals were left unchanged."
+  }
+}

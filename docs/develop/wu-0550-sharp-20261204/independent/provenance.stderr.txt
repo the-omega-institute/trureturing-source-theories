@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/independent-sharp/source-check-sharp.py", line 29, in <module>
+    assert actual == expected, name
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md

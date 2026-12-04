@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "role": "portable publication source check; no new independent review",
+  "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "pinned_volumes": 4,
+  "original_function_ast_matches": 21,
+  "completion_ast_matches": 3,
+  "declared_runtime_substitution_only": true,
+  "embedded_cold_source_sha256": "e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e",
+  "retained_deterministic_validation_fields_match": 23,
+  "live_checkout_read": false
+}

@@ -1,0 +1,10 @@
+### 74.10. Attribution, inherited inputs and review boundaries
+
+The source problem remains Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, equations (3.54)–(3.55): cubic exponent $3$, original cap $12\log2$, two CAR signs $-1$, root odds $2,16$ and Gibbs odds $8,4096$. The finite signed-spin logarithmic Sobolev estimate is a sufficient input toward Conjecture 3.14, not the full conjecture. The present $q$ interval concerns occupation in this fixed physical problem.
+
+The inherited sources are the four pinned volumes above, especially Theorem 45.2, §§46, 59.2, 65, 69.1–69.5, 70.3–70.4, 72.2–72.4, 72.11–72.12 and the published §73 occupation union. Recovery retains attribution to entropy data processing; Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2; and Sutter–Berta–Tomamichel, arXiv:1604.03023v3, Corollary 4.2. The new matrix arguments and their use here are repository-derived, without a literature novelty claim or external research.
+
+The author runner flight was `6b1279c9115d8866b57bfa59`; the assigned independent sharp-review flight was `6b128279f5c9b50b3d1db4f5`, verdict `APPROVE`. The latter read the physical substitution boundary and actually revalidated the full new partition. The preserved author proof and seal predate that review, so their original no-independent-review statements remain unchanged. The publication packaging is an editorial reproducibility check, without a new independent-review claim.
+
+This is an analytic and exact-interval two-mode theorem conditional on the explicit inherited inputs. It makes no Lean/kernel or official acceptance claim, no arbitrary signed-spin or full Wu-conjecture claim, and no physical minimizer or maximality claim. No search below $11/200$ is included. The strict conclusion of Theorem 74.1 and its homogeneous form are exactly the new closed slab and stated inherited union.
+

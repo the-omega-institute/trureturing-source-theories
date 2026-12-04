@@ -1,0 +1,32 @@
+**Lemma 74.3 (Separated spectral pair).** Let $S=\left(\begin{smallmatrix}A&C\\C^*&B\end{smallmatrix}\right)$ be Hermitian with $A\preceq a_0I$, $B\succeq\beta I$, $g=\beta-a_0>0$ and $\|C\|_{\rm op}\le\sqrt u$. Let $P$ project onto its high spectral pair and $Q$ onto the dominant coordinate block. Then
+
+$$
+\|P-Q\|_{\rm op}\le\sqrt{\frac{2u}{D_g(D_g+g)}},\qquad D_g=\sqrt{g^2+4u}.
+$$
+
+Proof. Replace $C$ by $zC$, $0\le z\le1$. Interlacing with the two principal blocks gives two eigenvalues at most $a_0$ and two at least $\beta$ throughout the homotopy. Thus the high projection is continuous across a fixed gap. Its projection onto the dominant coordinate is injective: a nonzero high vector $[x;0]$ would have Rayleigh quotient both at least $\beta$ and at most $a_0$. Equal dimensions make this projection invertible. Hence the high space is the continuous graph $[T_z;I]$, starting at $T_0=0$.
+
+Invariance gives $AT-TB-T(zC)^*T+zC=0$. For a maximal singular pair $Ty=t x$, $T^*x=t y$, $\|x\|=\|y\|=1$, take real parts of its $x,y$ entry:
+
+$$
+t(\langle y,By\rangle-\langle x,Ax\rangle)
+=(1-t^2)\operatorname{Re}\langle x,zCy\rangle.
+$$
+
+Continuity prevents $t=\|T_z\|$ from reaching one: at its first such point the left side is at least $g>0$ and the right side is zero. Therefore $0\le t<1$, and at $z=1$,
+
+$$
+gt\le\sqrt u(1-t^2),\qquad
+\|P-Q\|_{\rm op}=\frac{t}{\sqrt{1+t^2}}
+\le\sqrt{\frac{1-g/D_g}{2}}
+=\sqrt{\frac{2u}{D_g(D_g+g)}}.
+$$
+
+For $u=0$ the subspaces coincide and the final expression is zero. For $u>0$ the bound is smaller than $\sqrt u/g$. Only the positive gap is inverted. Repeated eigenvalues inside either pair and singular low blocks are allowed; no eigenvector phase or real-entry assumption has entered the proof.
+
+Apply this lemma with $a_0=\sqrt\eta$, because $A\succeq0$ and $\operatorname{Tr}A^2=\eta$. The independent rare-mass estimate remains available: $\rho\succeq\beta^2P$ implies $\beta^2\operatorname{Tr}((I-Q)P)\le s$, hence $\|P-Q\|_{\rm op}\le\sqrt s/\beta$. The actual cold parameter is therefore
+
+$$
+\epsilon=\min\left\{\sqrt{\frac{2u}{D_g(D_g+g)}},\frac{\sqrt s}{\beta}\right\},\qquad g=\beta-\sqrt\eta>0.
+$$
+

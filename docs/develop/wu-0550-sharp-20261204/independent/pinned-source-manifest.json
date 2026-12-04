@@ -1,0 +1,42 @@
+{
+  "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "binding": "supplied pin plus exact recorded hashes; no Git commit lookup",
+  "files": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "preserved_path": "pinned-inputs/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.txt",
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+      "current_file_bytes": 304582,
+      "current_file_sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+      "matching_pinned_prefix": true,
+      "appended_bytes": 0
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+      "preserved_path": "pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.txt",
+      "bytes": 196420,
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+      "current_file_bytes": 196420,
+      "current_file_sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+      "matching_pinned_prefix": true,
+      "appended_bytes": 0
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+      "preserved_path": "pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.txt",
+      "bytes": 216616,
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+      "current_file_bytes": 216616,
+      "current_file_sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+      "matching_pinned_prefix": true,
+      "appended_bytes": 0
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+      "preserved_path": "pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.txt",
+      "bytes": 179247,
+      "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b",
+      "current_file_bytes": 201056,
+      "current_file_sha256": "6590a7b5486b1e0b806cac284b4e9ec8483052ae3affdd476c9326fa964dc7cb",
+      "matching_pinned_prefix": true,
+      "appended_bytes": 21809
+    }
+  }
+}

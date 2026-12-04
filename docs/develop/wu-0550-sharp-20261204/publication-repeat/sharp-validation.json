@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "fresh original-Fraction-log evaluation of EVERY admitted rectangle and its energy cover",
+  "review_role": "same author session, no independent reviewer claimed",
+  "closed_q_interval": [
+    "11/200",
+    "57/1000"
+  ],
+  "revalidated_s_strips": 2751,
+  "revalidated_v_tiles": 58907,
+  "energy_cells": 222341,
+  "minimum_lower_exact": "6879100185100217/62500000000000000000000",
+  "strict_full_fiber_margin": "1/10000000",
+  "methods": {
+    "tilted_dual": 432,
+    "variable_warm": 19825,
+    "joint_energy": 36602,
+    "cold_original_1": 1024,
+    "cold_original_2": 1024
+  },
+  "exact_sv_area_by_method": {
+    "tilted_dual": "13363/655360",
+    "variable_warm": "25671951/13107200000",
+    "joint_energy": "40308949/65536000000",
+    "cold_original_1": "1/50000",
+    "cold_original_2": "1/62500"
+  },
+  "exact_total_sqv_volume": "23/500000",
+  "journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "journal_chain": "bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9",
+  "new_arithmetic_partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+  "original_arithmetic_partition_sha256": "a5022d4e818b87d74b350103a25835775630452b669d69f74ccdc4fcd1c45a1b",
+  "acceptance_arithmetic": "original 16/24-term Fraction logarithms and original integer root intervals; fast logs disabled",
+  "large_energy_lower_exact": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+  "inherited_large_s_lower_exact": "72/512125",
+  "cpu_seconds_hard_limit": 900,
+  "single_process": true,
+  "elapsed_seconds_display_only": 373.23465204203967,
+  "maximum_resident_set_size_platform_units": 59965440,
+  "validator_sha256": "860c314a1fa77fdf3276b16c946f55506130446f1ecd6689f4a4045a2de13571",
+  "replay_sha256": "8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45"
+}

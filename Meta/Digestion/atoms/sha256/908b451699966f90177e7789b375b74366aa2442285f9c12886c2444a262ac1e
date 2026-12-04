@@ -1,0 +1,4 @@
+## 74. Orthogonality and graph-angle transfer down to .0550 in the physical signed cubic problem
+
+This appendix follows published §73 (source-theories PR #390), whose closed occupation union starts at $57/1000$. It proves the new closed slab $[11/200,57/1000]$ and hence extends that union to $[11/200,271/4000]$, preserving the strict deficit margin. The new ingredients are simultaneous bounds on the same complex dominant block and its high spectral subspace. They enter the signed cold estimate at exactly its proved parameter boundary. The completed-square warm gain remains the one used in §73; its separate actual-diagonal-norm supplement is not used here. Earlier sections and their historical verification statements retain their original meaning.
+

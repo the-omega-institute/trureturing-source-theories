@@ -1,0 +1,5 @@
+legacy revalidated strips 500 endpoint 213/256000
+legacy revalidated strips 1000 endpoint 3159/2560000
+legacy revalidated strips 1500 endpoint 413/256000
+legacy revalidated strips 2000 endpoint 32873/16384000
+legacy revalidated strips 2500 endpoint 43373/16384000

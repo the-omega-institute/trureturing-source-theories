@@ -1,0 +1,17 @@
+**Theorem 74.1 (Independently approved closed occupation extension).** Relative to the inherited physical decomposition, sharp qubit, recovery, signed cold, two all-energy-sector and large-marginal inputs specified below, every such $\rho$ satisfies
+
+$$
+\frac{11}{200}\le q\le\frac{57}{1000}
+\quad\Longrightarrow\quad \Delta(\rho)>\frac1{10000000}.
+$$
+
+Both endpoints are included. Warm occupations and energies, complex phases and eigenframes, spectral multiplicities and PSD ranks $1,2,3,4$ are unrestricted. Combining this slab with Theorem 73.1 gives the same strict inequality on
+
+$$
+q\in\left[\frac{11}{200},\frac{271}{4000}\right].
+$$
+
+For nonzero PSD $X$, set $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. The inherited homogeneous identification gives deficit $T\Delta(\rho)>T/10000000$ whenever this normalized state's occupation belongs to the union. The Gibbs equality occupation $1/4097$ is outside the union.
+
+Proof. The common-state residual and warm estimate in §74.2, the matrix bounds in §§74.3–74.4 and their signed substitution in §74.5 give the floors used by the complete cover in §74.6. Section 74.7 records the exact whole-cover acceptance and its independent original-arithmetic validation. These exhaust every state quantified above. The [author proof](../../wu-0550-sharp-20261204/proof.txt), [analytic sharpening](../../wu-0550-sharp-20261204/sharpening.txt) and [independent audit](../../wu-0550-sharp-20261204/independent/audit.txt) are retained with their original bytes.
+

@@ -4005,3 +4005,432 @@ The old $[11/200,3/50]$ attempt exhausted 480 CPU seconds with no JSON `PASS`. I
 This is an analytic and exact-arithmetic physical two-mode result relative to the stated inherited inputs. It asserts neither arbitrary finite signed-spin coverage nor Wu's full hypercontractivity conjecture, and makes no Lean/kernel or official acceptance claim. The completed-square occupation cover and the separate diagonal-norm supplement establish exactly the intervals and inequalities stated above.
 
 ## 追加锚（本行以下为增补区）
+
+## 74. Orthogonality and graph-angle transfer down to .0550 in the physical signed cubic problem
+
+This appendix follows published §73 (source-theories PR #390), whose closed occupation union starts at $57/1000$. It proves the new closed slab $[11/200,57/1000]$ and hence extends that union to $[11/200,271/4000]$, preserving the strict deficit margin. The new ingredients are simultaneous bounds on the same complex dominant block and its high spectral subspace. They enter the signed cold estimate at exactly its proved parameter boundary. The completed-square warm gain remains the one used in §73; its separate actual-diagonal-norm supplement is not used here. Earlier sections and their historical verification statements retain their original meaning.
+
+### 74.1. Physical statement, endpoints and homogeneous form
+
+Use ordinary trace, the warm-first basis $00,01,10,11$, and
+
+$$
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad
+J_w=e\otimes I,\quad J_c=Z\otimes e,\quad
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\quad D=d_2\otimes d_{16}.
+$$
+
+Put $\gamma_t=9/[4(1+t^3)]$, $\alpha=255/(1456\log2)$, $\theta=71/156$, and, for complex trace-one PSD $\rho\in M_4(\mathbb C)$, define
+
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+E&=E_2(\rho;J_w),\qquad \sigma=\operatorname{Tr}_w\rho,\qquad q=\sigma_{00},\\
+\Delta(\rho)&=E+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+Relative entropy uses natural logarithms and the supported value $0\log0=0$. The parameter $q$ is cold-empty occupation, distinct from Wu's deformation parameter. The physical jump has $J_c[0,1]=1$, $J_c[2,3]=-1$.
+
+**Theorem 74.1 (Independently approved closed occupation extension).** Relative to the inherited physical decomposition, sharp qubit, recovery, signed cold, two all-energy-sector and large-marginal inputs specified below, every such $\rho$ satisfies
+
+$$
+\frac{11}{200}\le q\le\frac{57}{1000}
+\quad\Longrightarrow\quad \Delta(\rho)>\frac1{10000000}.
+$$
+
+Both endpoints are included. Warm occupations and energies, complex phases and eigenframes, spectral multiplicities and PSD ranks $1,2,3,4$ are unrestricted. Combining this slab with Theorem 73.1 gives the same strict inequality on
+
+$$
+q\in\left[\frac{11}{200},\frac{271}{4000}\right].
+$$
+
+For nonzero PSD $X$, set $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. The inherited homogeneous identification gives deficit $T\Delta(\rho)>T/10000000$ whenever this normalized state's occupation belongs to the union. The Gibbs equality occupation $1/4097$ is outside the union.
+
+Proof. The common-state residual and warm estimate in §74.2, the matrix bounds in §§74.3–74.4 and their signed substitution in §74.5 give the floors used by the complete cover in §74.6. Section 74.7 records the exact whole-cover acceptance and its independent original-arithmetic validation. These exhaust every state quantified above. The [author proof](../../wu-0550-sharp-20261204/proof.txt), [analytic sharpening](../../wu-0550-sharp-20261204/sharpening.txt) and [independent audit](../../wu-0550-sharp-20261204/independent/audit.txt) are retained with their original bytes.
+
+### 74.2. The common-state residual and the inherited warm gain
+
+In a rare-first cold marginal eigenbasis write
+
+$$
+S=\sqrt\rho=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\quad
+s=\lambda_{\min}(\sigma),\quad u=\|C\|_{\rm HS}^2,\quad
+\eta=s-u,\quad B_0=1-s-u.
+$$
+
+The principal blocks $A,B$ are PSD, $\operatorname{Tr}A^2=\eta$, $\operatorname{Tr}B^2=B_0$, and positivity gives $0\le u\le s(1-s)$. For $s>0$ put $v=u/[s(1-s)]\in[0,1]$. All unmarked norms in this subsection are Hilbert–Schmidt norms. With $L=\operatorname{diag}(1,\sqrt8)/3$, put
+
+$$
+a=\operatorname{Tr}(LA),\quad t=\operatorname{Tr}(LB),\quad c=\operatorname{Tr}(LC),\quad
+X=A-aL,\quad F=B-tL,\quad C_0=C-cL,\quad r=\|X\|^2+\|F\|^2.
+$$
+
+The exact projection and marginal identities of Lemma 72.2 are
+
+$$
+p=r+2u-2|c|^2,\qquad t^2=B_0-\|F\|^2,\qquad
+(a+t)c=-\operatorname{Tr}((X+F)C_0),\qquad \|C_0\|^2=u-|c|^2.
+$$
+
+The trace is bilinear in the last identity; complex Hilbert–Schmidt Cauchy–Schwarz still gives
+
+$$
+[(a+t)^2+2r]|c|^2\le2ru,\qquad (a+t)^2+2r\ge B_0+r,
+$$
+
+because $a,t\ge0$ and $t^2=B_0-\|F\|^2$. Consequently
+
+$$
+|c|^2\le\frac{2ru}{B_0+r},\qquad
+E\ge p\ge2u+d_0r,\qquad d_0=1-\frac{4u}{B_0}.
+$$
+
+On $s\le23/1000$, $B_0-4u=1-s-5u\ge1-6s\ge431/500>0$. In a cap branch $E\le ku$, $k\ge2$, therefore $r\le R_k=(k-2)u/d_0$. Independently retain the three finite thermal updates of §73.2:
+
+$$
+\begin{aligned}
+w_0&=ku,\quad T_0=\sqrt{B_0-w_0},\quad
+\delta_0=\sqrt\eta+\sqrt{w_0}+1-T_0,\\
+w_{j+1}&=\min\{w_j,(k-2+2\delta_j^2)u\},\quad T_{j+1}=\sqrt{B_0-w_{j+1}},\\
+\delta_{j+1}&=\min\{\delta_j,(\sqrt\eta+\sqrt{w_{j+1}})/T_{j+1}\},\qquad j=0,1,2.
+\end{aligned}
+$$
+
+Their checked induction gives $\|F\|^2\le w_3$. Thus $w=\min\{w_3,R_k\}$ bounds this same actual residual. No assertion $E\le w$ is made.
+
+The warm executable retains the conservative parameters $\beta_w=\sqrt{B_0-w}/3-\sqrt w$, $\epsilon_w=\min\{\sqrt u/(\beta_w-\sqrt\eta),\sqrt s/\beta_w\}$ and $\chi=\min\{\delta_3^2,2R_k/(B_0+R_k)\}$ from §73.2. Put
+
+$$
+A_{\rm cross}^2=9(1-4\epsilon_w^2)(1-\chi),\quad
+z=\sqrt2(\sqrt\eta/\beta_w)^{1/3},\quad
+\kappa_w=\frac{(1-z)^2(1+4z+z^2)}{36(1+z+z^2)^2}.
+$$
+
+Every use checks the whole-domain conditions $ku\le1/3$, $\beta_w>\sqrt\eta$, $\epsilon_w<1/2$, $z<1$ and all radicals and reciprocals. For $D_w=\sqrt8SJ_w-J_wS$ and $\mathcal O_WH=WH(I-W)+(I-W)HW$, orthogonal complex Hilbert–Schmidt projections give
+
+$$
+\|(I-\mathcal O_Q)D_w\|^2\le9r,\quad
+\|\mathcal O_QD_w\|^2\ge9(u-|c|^2),\quad
+\frac{\|\mathcal O_PD_w\|}{\sqrt u}\ge(A_{\rm cross}-6\epsilon_w\sqrt{r/u})_+.
+$$
+
+The directed cubic ratio supplies one energy inequality $E\ge p+\kappa_w\|\mathcal O_PD_w\|^2$. Its terms imply, with $x=\sqrt{r/u}$,
+
+$$
+\frac{E-2u}{u}\ge d_0x^2+\kappa_w(A_{\rm cross}-6\epsilon_wx)_+^2
+\ge\frac{\kappa_w A_{\rm cross}^2d_0}{d_0+36\kappa_w\epsilon_w^2}.
+$$
+
+The last step follows from $A\le(A-bx)_++bx$ and weighted Cauchy–Schwarz, including a zero positive part. Capping a certified gain by $k-2$ handles the complementary branch $E>ku$. The executable takes maxima over the certified gains for $k=41/20,21/10,11/5$ and the applicable inherited gains, rounding new gains down to $10^{-6}$. It obtains an all-energy lower bound $E\ge(2+g_*)u$. These bounds come from a single physical energy; separate lower bounds are never added. The warm functions are unchanged. The sharper matrix parameters below are used in the cold runtime formula.
+
+### 74.3. Orthogonality improves the dominant-block floor and trace bound
+
+**Lemma 74.2 (Simultaneous complex dominant-block bounds).** Suppose $B=tL+F\succeq0$, $t\ge0$, $F=F^*$, $\operatorname{Tr}(LF)=0$, $\operatorname{Tr}B^2=B_0$ and $\|F\|_{\rm HS}^2\le w\le B_0$. Define $\tau_0=\operatorname{Tr}L=(1+\sqrt8)/3$. Then
+
+$$
+B\succeq\beta I,\qquad \beta=\frac{\sqrt{B_0-w}-\sqrt8\sqrt w}{3},\qquad
+\operatorname{Tr}B\le\tau=\tau_0\sqrt{B_0}+\sqrt{2-\tau_0^2}\sqrt w.
+$$
+
+Proof. For a unit complex vector $x$, let $\ell=\langle x,Lx\rangle\in[1/3,\sqrt8/3]$. Orthogonality to $L$, whose Hilbert–Schmidt norm is one, gives
+
+$$
+|\langle x,Fx\rangle|
+=|\langle xx^*-\ell L,F\rangle_{\rm HS}|
+\le\sqrt{1-\ell^2}\,\|F\|_{\rm HS}
+\le\frac{\sqrt8}{3}\sqrt w.
+$$
+
+Also $t^2=B_0-\|F\|^2\ge B_0-w$ and $\langle x,tLx\rangle\ge t/3$. Taking every $x$ proves the matrix lower bound. For the trace, projection of the identity away from $L$ gives
+
+$$
+\operatorname{Tr}F=\langle I-\tau_0L,F\rangle_{\rm HS},\qquad
+\|I-\tau_0L\|_{\rm HS}^2=2-\tau_0^2.
+$$
+
+Since $t\le\sqrt{B_0}$, Cauchy–Schwarz proves the trace bound. Both estimates hold simultaneously for the actual $B$, with arbitrary complex off-diagonal entries. They strengthen respectively $\sqrt{B_0-w}/3-\sqrt w$ and $\tau_0+\sqrt{2-\tau_0^2}\sqrt w$ on this physical domain $B_0\le1$; they do not assert that different scalar extrema can be jointly attained.
+
+### 74.4. A graph-angle bound with complex phases and spectral multiplicities
+
+**Lemma 74.3 (Separated spectral pair).** Let $S=\left(\begin{smallmatrix}A&C\\C^*&B\end{smallmatrix}\right)$ be Hermitian with $A\preceq a_0I$, $B\succeq\beta I$, $g=\beta-a_0>0$ and $\|C\|_{\rm op}\le\sqrt u$. Let $P$ project onto its high spectral pair and $Q$ onto the dominant coordinate block. Then
+
+$$
+\|P-Q\|_{\rm op}\le\sqrt{\frac{2u}{D_g(D_g+g)}},\qquad D_g=\sqrt{g^2+4u}.
+$$
+
+Proof. Replace $C$ by $zC$, $0\le z\le1$. Interlacing with the two principal blocks gives two eigenvalues at most $a_0$ and two at least $\beta$ throughout the homotopy. Thus the high projection is continuous across a fixed gap. Its projection onto the dominant coordinate is injective: a nonzero high vector $[x;0]$ would have Rayleigh quotient both at least $\beta$ and at most $a_0$. Equal dimensions make this projection invertible. Hence the high space is the continuous graph $[T_z;I]$, starting at $T_0=0$.
+
+Invariance gives $AT-TB-T(zC)^*T+zC=0$. For a maximal singular pair $Ty=t x$, $T^*x=t y$, $\|x\|=\|y\|=1$, take real parts of its $x,y$ entry:
+
+$$
+t(\langle y,By\rangle-\langle x,Ax\rangle)
+=(1-t^2)\operatorname{Re}\langle x,zCy\rangle.
+$$
+
+Continuity prevents $t=\|T_z\|$ from reaching one: at its first such point the left side is at least $g>0$ and the right side is zero. Therefore $0\le t<1$, and at $z=1$,
+
+$$
+gt\le\sqrt u(1-t^2),\qquad
+\|P-Q\|_{\rm op}=\frac{t}{\sqrt{1+t^2}}
+\le\sqrt{\frac{1-g/D_g}{2}}
+=\sqrt{\frac{2u}{D_g(D_g+g)}}.
+$$
+
+For $u=0$ the subspaces coincide and the final expression is zero. For $u>0$ the bound is smaller than $\sqrt u/g$. Only the positive gap is inverted. Repeated eigenvalues inside either pair and singular low blocks are allowed; no eigenvector phase or real-entry assumption has entered the proof.
+
+Apply this lemma with $a_0=\sqrt\eta$, because $A\succeq0$ and $\operatorname{Tr}A^2=\eta$. The independent rare-mass estimate remains available: $\rho\succeq\beta^2P$ implies $\beta^2\operatorname{Tr}((I-Q)P)\le s$, hence $\|P-Q\|_{\rm op}\le\sqrt s/\beta$. The actual cold parameter is therefore
+
+$$
+\epsilon=\min\left\{\sqrt{\frac{2u}{D_g(D_g+g)}},\frac{\sqrt s}{\beta}\right\},\qquad g=\beta-\sqrt\eta>0.
+$$
+
+### 74.5. Exact substitution into the physical signed cold estimate
+
+For an energy-ratio bin $E/u\in[k_a,k_b]$, use $k=k_b$ in §74.2 and $w=\min\{w_3,R_{k_b}\}$. Use precisely the $\beta,\tau,\epsilon$ just proved. Define, with $\gamma=9/(4\cdot4097)$,
+
+$$
+\begin{aligned}
+g_{\rm ph}&=\epsilon/\sqrt{1-\epsilon^2},&m&=\beta^2-\eta,&\kappa_c&=(1-s-m)/m,\\
+d_c&=2[\tau\sqrt{w/2}+s/2]\sqrt{1/m+1/(1-s-\eta-m)},\\
+\xi&=(q-s)/(1-2s),&a_q&=\sqrt{\xi(1-\xi)},&b_q&=1-\xi,&c_q&=\xi.
+\end{aligned}
+$$
+
+Each admitted rectangle and energy bin checks every root and reciprocal domain, $\beta>\sqrt\eta$, $\epsilon<1$, $m>0$, $\kappa_c\ge1$, $1-s-\eta>2m$ and $0<\xi<1/2$. These parameters depend only on $s,v,k_b$ until $\xi$ is introduced. Set
+
+$$
+\begin{aligned}
+f_1&=b_q+c_q\sqrt{\kappa_c}+a_qg_{\rm ph},&
+f_2&=b_q\sqrt{\kappa_c}+c_q+a_qg_{\rm ph},\\
+O&=272a_q\eta+2a_q(176c_q+96b_q)d_c\sqrt s\\
+&\quad+s[176f_1^2+96f_2^2+544a_q^2\sqrt{\kappa_c}-272a_q^2],\\
+B_d&=\min\{1,b_q+2a_q\epsilon+c_q\epsilon^2\},\\
+C_d&=\min\{1,c_q+2a_q\epsilon+b_q\epsilon^2\},\\
+L_d&=\min\{1,a_q(1+\epsilon^2)+\epsilon\},\\
+T_c&=(256\eta^{2/3}+16\eta^{1/3})B_d^2
+ +(256\eta^{1/3}+16\eta^{2/3})C_d^2+272\eta L_d^2,\\
+B_{\rm base}&=c_0-\lambda q+272[s(1-2q)/(1-2s)+\xi^2],\\
+c_0&=1-(\alpha/\gamma)\log(4097/4096),\qquad \lambda=1056/273.
+\end{aligned}
+$$
+
+**Proposition 74.4 (Signed floor with simultaneous sharpened parameters).** Under these checked hypotheses, the same physical state obeys
+
+$$
+\Delta\ge\gamma[B_{\rm base}-O-T_c]+\theta k_a u
++\alpha\{h(s)-H_s(u)+R_{\rm rec}(s,v)\},\qquad
+H_s(u)=s h(u/s)+(1-s)h(u/(1-s)).
+$$
+
+Proof. Theorems 65.1 and §70.4 use $w$ solely as an upper bound for $\|F\|^2$, a lower bound $B\succeq\beta I$, an upper bound $\operatorname{Tr}B\le\tau$ and an angle bound $\|P-Q\|\le\epsilon$. The preceding lemmas provide all four for the same actual state. In particular $|B_{01}|=|F_{01}|\le\sqrt{w/2}$ follows from Hermiticity and diagonal $L$.
+
+To check the substitution boundary, write the high space as $[T;I]$, with isometry $V=[T;I]N$, $N=(I+T^*T)^{-1/2}$. If $\ell=\operatorname{Tr}((I-P)\rho)\le\eta$, its high density has dominant block $H=NV^*\rho VN$, rare block $THT^*$ and rare trace $p_H\le s$. Then
+
+$$
+H=B^2+C^*C-(\rho_{\rm low})_{11}\succeq mI,\quad
+1-s-\eta\le\operatorname{Tr}H\le1-s,\quad
+|H_{01}|\le(\operatorname{Tr}B)|B_{01}|+u/2+\ell/2
+\le\tau\sqrt{w/2}+s/2.
+$$
+
+Thus its condition number is at most $\kappa_c$, and, with $D_Z=ZHZ-H$,
+$\operatorname{Tr}(H^{-1}D_Z^2)\le d_c^2$. This inverse concerns only the strictly positive high block. The vanished cold-marginal off-diagonal entry gives $|\operatorname{Tr}(HT)|\le\ell/2$, while Hilbert–Schmidt Cauchy–Schwarz bounds $|\operatorname{Tr}(D_ZT)|$ and its adjoint version by $d_c\sqrt{p_H}$.
+
+The signed cold jump in this basis has blocks $e'_{ij}Z$, with $e'_{11}=-e'_{00}$. Its high compression retains
+
+$$
+M=-e'_{00}Z+e'_{01}T^*Z+e'_{10}ZT+e'_{00}T^*ZT.
+$$
+
+The inherited proof uses $\operatorname{Tr}(HT)$ before absolute values, then the $D_Z$ bound. Its two weighted high-high norms carry coefficients $176,96$, giving $272a_q^2+O$. Separate directed high/low and low/low terms carry $256,16$ and give $T_c$. The marginal mixed traces give $272a_q^2+M_c$, where, for $x=s^{1/3}$ and $y=(1-s)^{1/3}$,
+
+$$
+M_c=(256x^2y+16xy^2)b_q^2+(256xy^2+16x^2y)c_q^2.
+$$
+
+The linear field is the same on state and marginal since $Z^2=I$. Hence $G=E_{16}(\rho;J_c)-E_{16}(\sigma;e)\ge\gamma(M_c-O-T_c)$, exactly as in the fixed signed theorem. The physical decomposition and the recovery bound for that same state now give the displayed deficit floor. Here $k_b$ is used only in bounding parameters, while $\theta k_a u$ is the total positive warm-energy contribution. Recovery is counted once. No physical optimizer, independent attainment assumption, removal of $Z$, or replacement of total energy by residual energy is involved.
+
+For completeness, the monotonicity test differentiates this sufficient scalar expression in $q$ with $s,v,k_b$ fixed. Write $\xi'=1/(1-2s)$ and $a_q'=\xi'(1-2\xi)/(2a_q)$. Then
+
+$$
+\begin{aligned}
+f_1'&=-\xi'+\xi'\sqrt{\kappa_c}+a_q'g_{\rm ph},\quad
+f_2'=-\xi'\sqrt{\kappa_c}+\xi'+a_q'g_{\rm ph},\\
+O'&=272a_q'\eta+2d_c\sqrt s[a_q'(176c_q+96b_q)+80a_q\xi']\\
+&\quad+s[352f_1f_1'+192f_2f_2'+(1088\sqrt{\kappa_c}-544)a_qa_q'],\\
+T_c'&=2(256\eta^{2/3}+16\eta^{1/3})B_dB_d'
+ +2(256\eta^{1/3}+16\eta^{2/3})C_dC_d'+544\eta L_dL_d',\\
+B_{\rm base}'&=-\lambda+544(\xi-s)/(1-2s).
+\end{aligned}
+$$
+
+The uncapped derivatives in $B_d',C_d',L_d'$ are respectively $-\xi'+2a_q'\epsilon+\xi'\epsilon^2$, $\xi'+2a_q'\epsilon-\xi'\epsilon^2$ and $a_q'(1+\epsilon^2)$. Above a cap the derivative is zero; across it the interval takes the convex hull with zero. Local Lipschitz continuity and a strictly positive enclosure of $\gamma(B_{\rm base}'-O'-T_c')$ on the entire closed $q$ slab justify evaluation at $q=11/200$. A failed derivative or domain test never licenses this endpoint reduction. The universal cold floor has its own checked directed-root derivative. No physical state is differentiated.
+
+### 74.6. Complete closed coverage, recovery and exceptional boundaries
+
+Retain the exact physical decomposition of §72.4,
+
+$$
+\Delta=\delta_{16}(\sigma)+G+\theta E+(1-\theta)(J_\sigma+R_\sigma)-\alpha K,
+$$
+
+where $\delta_{16},G,J_\sigma,R_\sigma\ge0$, $K\le h(s)$ and $K\le H_s(u)-R_{\rm rec}(s,v)$. Warm pinching contracts cold energy by convexity and covariance; it need not preserve the entire energy. The inherited decomposition keeps the nonnegative signed remainder. The same-state recovery maximum is explicitly
+
+$$
+\begin{aligned}
+p_0&=1-(1-s)v,&r_0&=1-(1-s)v(2-v),&p_1&=sv,&r_1&=sv(2-v),\\
+R_{\rm old}&=s(1-s)v^2(1-v)^2,\\
+R_H&=sH_2(p_0,r_0)+(1-s)H_2(p_1,r_1),\\
+R_{\rm KL}&=s\,d(p_0\Vert r_0)+(1-s)d(p_1\Vert r_1),\\
+R_{\rm rec}&=\max\{R_{\rm old},R_H,R_{\rm KL}\}.
+\end{aligned}
+$$
+
+Here $h$ is binary entropy, $d$ is Bernoulli relative entropy with supported endpoints, and $H_2(p,r)=(\sqrt p-\sqrt r)^2+(\sqrt{1-p}-\sqrt{1-r})^2$. This full squared-Hellinger convention has no factor $1/2$.
+
+In addition to Proposition 74.4, use the universal sufficient floor
+
+$$
+\Delta\ge C(s,q)+\theta E+\alpha\{h(s)-H_s(u)+R_{\rm rec}(s,v)\},\qquad
+C(s,q)=\delta_{16}(\sigma)-\alpha h(s).
+$$
+
+The source function `cold_cell` gives the exact directed uniform lower enclosure for $C$. The cover first tries the tilted entropy-dual floor, then the universal warm/recovery floor with $E\ge(2+g_*)u$. If needed it covers every closed energy-ratio bin from $2+g_*$ to $4$ using the universal floor or Proposition 74.4. The unbounded $E\ge4u$ tail uses the universal floor. The old fixed gain is removed from the entropy primitive before inserting a total energy endpoint. Entropy tangents are affine in $v$ and concave in $s$, so their four corners suffice; recovery corrections have whole-rectangle lower bounds. Every $v$ tile must pass its entire energy cover and tail.
+
+The accepted strips have exact $s$ adjacency from $0$ to $23/1000$, and every strip has exact $v$ adjacency from $0$ to $1$. Within an energy cover the endpoints are checked consecutively from $2+g_*$ to $4$. Binary-tree depths, method areas and $sqv$ volume are additional checks; volume alone is not used as a proof of coverage. All admitted floors exceed $11/100000000>1/10000000$.
+
+Only the following inherited Theorem 65.2 all-energy sectors are used, both on $q\in[1/25,17/250]$, which contains the entire new slab:
+
+| Closed $s$ sector | Closed $v$ sector | Inherited strict deficit margin |
+| --- | --- | --- |
+| $[1/1250,3/2500]$ | $[19/20,1]$ | $1/50000$ |
+| $[3/2500,1/500]$ | $[49/50,1]$ | $1/100000$ |
+
+The sector requiring $q\ge8/125$ is excluded. These sector certificates were inherited, without a new execution in the author or independent sharp validation. For $s\ge23/1000$, the inherited 4,071-cell Theorem 45.2 gives $\Delta>72/512125$. For $s\le23/1000$, $E>1/3$, the physical decomposition gives $\Delta>\theta/3-\alpha h(s)$, and the validator checks a lower bound exceeding the admitted floor.
+
+At $s=0$, positivity forces $u=K=0$ and the first raw strip includes zero without division. At $u=0$, the universal floor is applied without forming $E/u$. The other branches have $u>0$ and their stated positive spectral gaps. All uses involve positive matrix powers, interlacing or a strictly positive high-block inverse. Zero low eigenvalues and repeated high eigenvalues remain allowed. A cold eigenbasis changes coordinates of the physical signed jump as well as the state; it never turns $Z\otimes e$ into an unsigned jump. Thus the boundary and complementary branches complete the all-rank, all-energy assertion of Theorem 74.1.
+
+### 74.7. Sealed full partition and independent original-arithmetic acceptance
+
+The fresh author sharp run exited $0$ with `PASS` on the entire closed $[11/200,57/1000]$. It accepted 2,751 $s$ strips, 58,907 $v$ rectangles and 222,341 finite energy bins, including 91,976 signed cold/recovery bins. Maximum accepted $s,v,$ and energy depths were $14,11,11$. The exact $sv$ area is $23/1000$; multiplying by the $q$ width $1/500$ gives $sqv$ volume $23/500000$.
+
+| Accepted method | Rectangle count | Exact $sv$ area |
+| --- | --- | --- |
+| `tilted_dual` | 432 | $13363/655360$ |
+| `variable_warm` | 19,825 | $25671951/13107200000$ |
+| `joint_energy` | 36,602 | $40308949/65536000000$ |
+| `cold_original_1` | 1,024 | $1/50000$ |
+| `cold_original_2` | 1,024 | $1/62500$ |
+
+The least primary stored floor and least used signed whole-slab $q$-derivative enclosure are respectively
+
+$$
+\frac{11006560296473999}{100000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000},\qquad
+\frac{587503595474872734993}{250000000000000000000000}>0.
+$$
+
+The independent reviewer then actually executed, once in one validator process with assertions enabled,
+
+```sh
+python3.12 -B validate-sharp.py > validator.stdout.json 2> validator.stderr.txt
+```
+
+It exited $0$ with `PASS`, freshly reevaluating all 2,751 strips, 58,907 rectangles and 222,341 finite energy bins using the original outer 16-term and embedded 24-term Fraction logarithms and original integer root intervals. Fast logs were disabled for acceptance. The actual runtime `sharp_cold_formula`, including its full-slab derivative tests, was exercised. Fresh minimum:
+
+$$
+\frac{6879100185100217}{62500000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+All 23 deterministic top-level validator fields match the author's original-arithmetic validation. Only elapsed time and RSS differ. The [independent validation receipt](../../wu-0550-sharp-20261204/independent/validator.stdout.json) retains its literal historical `review_role` string, which describes the program's author-session origin. The [audit](../../wu-0550-sharp-20261204/independent/audit.txt) and [audit receipt](../../wu-0550-sharp-20261204/independent/audit-receipt.json) document the actual independent execution. The separate [structural/source checks](../../wu-0550-sharp-20261204/independent/independent-checks.json) verify every journal row, chain, adjacency, binary-root depth, count, area and primary digest. Neither this independent review nor the publication packaging claims a second model-family consensus.
+
+| Sealed object | SHA-256 |
+| --- | --- |
+| Exact journal, 16,150,425 bytes | `80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55` |
+| Primary partition digest | `5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c` |
+| Fresh original-arithmetic partition digest | `a5022d4e818b87d74b350103a25835775630452b669d69f74ccdc4fcd1c45a1b` |
+| Terminal journal chain | `bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9` |
+| Primary executable `sharp_replay.py` | `8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45` |
+| Original-arithmetic validator | `860c314a1fa77fdf3276b16c946f55506130446f1ecd6689f4a4045a2de13571` |
+| Independent validator stdout | `780b57fee3c92bc95bcf536ce754c4fb37b25cbbf3bda38b08433d022f41c61a` |
+
+The byte digest, primary partition digest, original-arithmetic digest and chain identify different objects. None is a physical minimum or an optimizer claim. The earlier independently approved $[113/2000,57/1000]$ baseline is contained in this stronger slab and needs no separate occupation publication. Incomplete unsharpened runs supply no coverage to this theorem.
+
+### 74.8. Exact pinned source and one reproducibly generated journal
+
+The publication base is `051181fdbb078dca052e43e30b52ef0756f086ae`, containing published §73. The proof-input pin remains `d57fc4b30997e6c7bf2462ad564a251114cc4817` in `the-omega-institute/trureturing-source-theories`. The four source volumes at that proof pin have these exact identities:
+
+| Pinned volume in `docs/develop/theory/ContextualSpacetimeQuantum/` | Bytes | SHA-256 |
+| --- | --- | --- |
+| `WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md` | 304,582 | `63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md` | 196,420 | `8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md` | 216,616 | `452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md` | 179,247 | `c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b` |
+
+At the publication base the last file instead has 201,056 bytes and SHA-256 `6590a7b5486b1e0b806cac284b4e9ec8483052ae3affdd476c9326fa964dc7cb`: its 21,809-byte §73 append does not belong to the proof-input snapshot. The independent reviewer localized the unmodified `source-check-sharp.py` failure to this append, recovered the exact pinned prefix and checked all four pinned byte sequences. That reviewer did not perform a Git commit lookup. Publication preparation separately read the exact local Git objects at both specified commits and matched the preserved snapshots; [source-readback.json](../../wu-0550-sharp-20261204/source-readback.json) records this distinct boundary. Neither pin is silently replaced by the other.
+
+The companion `docs/develop/wu-0550-sharp-20261204/` retains the unmodified mathematical sources, author proof/seal, sharp receipts, independent audit/receipts and four exact `pinned-inputs/*.txt` snapshots. Its [manifest](../../wu-0550-sharp-20261204/manifest.json) gives the selected file identities and explicitly identifies omitted regenerable journals and historical checkpoints. The preserved original source/audit scripts retain their original path assumptions. The portable [verify-source.py](../../wu-0550-sharp-20261204/verify-source.py) uses the bundled pinned snapshots: it compares 21 §72.8 function ASTs, three §72.12 completion ASTs and the entire literal `COLD_SOURCE`, then verifies exactly the declared residual, beta, angle, trace and explanatory-text substitutions in `sharp_cold_formula`, including the unchanged full derivative body. It reads no live appended theory file.
+
+Run from the future publisher's repository root, with CPython 3.12, assertions enabled and Unix `resource.RLIMIT_CPU` support:
+
+```sh
+python3.12 -B docs/develop/wu-0550-sharp-20261204/verify-source.py
+python3.12 -B docs/develop/wu-0550-sharp-20261204/reproduce.py /path/to/new-wu-74-replay
+```
+
+The output directory must not exist. The packaging runner verifies the manifest and sealed inputs, stages the required runtime files there and executes these numeric commands serially in that directory:
+
+```sh
+python3.12 -B sharp_replay.py --progress --cpu-limit 900
+python3.12 -B validate-sharp.py
+python3.12 -B sharp-witness.py
+```
+
+It captures actual exits and fresh JSON receipts; all commands must exit $0$ with `PASS`. The first command must use no resume, reproduce every non-observational replay field and generate exactly one journal of the byte count, SHA-256, primary digest and chain in §74.7. The validator must freshly reevaluate the entire regenerated partition and match all 23 deterministic fields of the retained independent receipt. The tiny expression witness must match its frozen receipt exactly. Python patch version, platform, elapsed time and RSS are observational; arithmetic, source, endpoints, counts, minima and digests are not excluded from comparison. Assertions and CPU-budget exhaustion cannot produce a successful wrapper receipt.
+
+This complete packaging runner was actually executed in research staging and exited $0$ with `PASS`. Its fresh no-resume generator reproduced the exact journal and every non-observational replay field. Its original-Fraction validator matched all 23 deterministic independent-validation fields, including the minimum and original-arithmetic digest; the optional witness matched exactly. The [packaging repeat receipt](../../wu-0550-sharp-20261204/publication-repeat/receipt.json), fresh numeric receipts and the exact input manifest used by that run are retained under `publication-repeat/`. This is a reproducibility check, without a new independent-review claim. The generated runtime copies and journal were removed after these small receipts were preserved.
+
+Following §73.6, no generated 16 MB journal is included in the publication companion. Only an exact regeneration matching the independently validated byte identity is identified with that partition. The original author and independent journals remain in persistent research storage. Reproduction creates one matching journal for its numeric validation; its output directory is a disposable generated artifact. Resume remains an optional recovery mechanism, not a fresh validation: the author's actual `--resume --cpu-limit 900` test restored all 2,751 strips without changing any journal byte, as recorded in [resume-check.json](../../wu-0550-sharp-20261204/resume-check.json).
+
+Integer/rational outward arithmetic makes every mathematical decision. Square and cube roots are enclosed by integer-power comparisons. The supplied fast log implementation uses the directed 32-term arctanh series at scale $10^{30}$: for $1\le x\le2$ and $z=(x-1)/(x+1)\le1/3$,
+
+$$
+\log x=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}+R,\qquad
+0\le R\le\frac{2z^{65}}{65(1-z^2)}\le\frac9{260\,3^{65}}.
+$$
+
+Directed nonnegative integer products enclose every term. Binary range reduction adds $k\log2$, reversing error endpoints when $k<0$; $x=1$ is exact. The 46 reference comparisons supplement this uniform containment argument. Fresh acceptance restores the original outer 16-term and embedded 24-term Fraction logs, with their explicit tails and original integer roots. Working-directory-relative files are runtime inputs; absolute paths inside historical provenance records are preserved history, not numeric replay dependencies.
+
+### 74.9. Optional witness distinguishes expression improvement from coverage
+
+The small [witness](../../wu-0550-sharp-20261204/sharp-witness.py) compares the old and new sufficient expressions on the entire closed rectangle
+
+$$
+s\in[130659/10^8,130661/10^8],\qquad
+v\in[65549/10^5,65551/10^5],\qquad E/u\in[20449/10000,409/200],
+$$
+
+at comparison occupation $q=11/200$. It certifies a larger beta lower-bound function, smaller angle upper-bound function and smaller trace upper-bound function, with new sufficient cold floor exceeding the old expression's whole-box upper enclosure by at least
+
+$$
+\frac{1605205244026744613}{250000000000000000000000}>0.
+$$
+
+It also certifies a positive derivative of the new expression on the entire $q$ slab. Both compared raw floors are negative on this box; expression improvement alone is not a deficit-margin certificate. The full recovery and energy cover in §§74.6–74.7 supplies the occupation theorem. The independent reviewer inspected this witness without a separate execution; its frozen author receipt is preserved, and the packaging runner executes it as a small exact comparison. It asserts neither physical attainment nor an additional occupation interval.
+
+### 74.10. Attribution, inherited inputs and review boundaries
+
+The source problem remains Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, equations (3.54)–(3.55): cubic exponent $3$, original cap $12\log2$, two CAR signs $-1$, root odds $2,16$ and Gibbs odds $8,4096$. The finite signed-spin logarithmic Sobolev estimate is a sufficient input toward Conjecture 3.14, not the full conjecture. The present $q$ interval concerns occupation in this fixed physical problem.
+
+The inherited sources are the four pinned volumes above, especially Theorem 45.2, §§46, 59.2, 65, 69.1–69.5, 70.3–70.4, 72.2–72.4, 72.11–72.12 and the published §73 occupation union. Recovery retains attribution to entropy data processing; Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2; and Sutter–Berta–Tomamichel, arXiv:1604.03023v3, Corollary 4.2. The new matrix arguments and their use here are repository-derived, without a literature novelty claim or external research.
+
+The author runner flight was `6b1279c9115d8866b57bfa59`; the assigned independent sharp-review flight was `6b128279f5c9b50b3d1db4f5`, verdict `APPROVE`. The latter read the physical substitution boundary and actually revalidated the full new partition. The preserved author proof and seal predate that review, so their original no-independent-review statements remain unchanged. The publication packaging is an editorial reproducibility check, without a new independent-review claim.
+
+This is an analytic and exact-interval two-mode theorem conditional on the explicit inherited inputs. It makes no Lean/kernel or official acceptance claim, no arbitrary signed-spin or full Wu-conjecture claim, and no physical minimizer or maximality claim. No search below $11/200$ is included. The strict conclusion of Theorem 74.1 and its homogeneous form are exactly the new closed slab and stated inherited union.
+
+## 追加锚（本行以下为增补区）
+
