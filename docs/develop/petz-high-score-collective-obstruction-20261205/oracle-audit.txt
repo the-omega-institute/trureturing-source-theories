@@ -1,0 +1,284 @@
+Independent mathematical referee reportMain collective obstruction verified, subject to stated repairsOverall verdict: The proposed construction has a sound mathematical architecture. In particular, the coefficient  $3/4$  in the faithful two-flag core, the addition of a positive true-loss label component, and the fixed-output-dimension collective obstruction are mutually compatible. The argument does not require the encoded benchmark to be recomputed after an arbitrary core-mixing channel.I find no fundamental contradiction in the integrated theorem. There are, however, several points where the proof needs more precise statements. The most important are:distinguish root fidelity from squared fidelity throughout;formulate the dimension estimate for arbitrary effects, including zero-probability effects;state the collective conclusion in terms of the actual forward images of both hypotheses;make the meaning of the one-copy erasure error and its score explicit;separate the conditional strict-excess result from the unconditional near-six result.I will audit the calculations and the logical dependencies separately.1. Faithful two-flag core and the coefficient  $3/4$ Write  $v_i=p/\sqrt2$  for the original block amplitude and  $y_i$  for the returned block amplitude. In the initial  $\tau\to0$  limit, the stated expansion is
+$$y_i=v_i+i\epsilon(3/2,0)+O(\epsilon^2).$$
+Consequently,
+$$\|y_i-v_i\|^2
+=\frac94\epsilon^2+O(\epsilon^3).$$
+There are two flag blocks. Since the amplitudes are normalized jointly,
+$$\sum_i\|v_i\|^2
+=\sum_i\|y_i\|^2=1.$$
+The root fidelity between the source and the block-diagonal return is
+$$F_C=\sum_i |\langle v_i,y_i\rangle|.$$
+The positivity of the overlaps for sufficiently small  $\epsilon$  is important: it permits removing the absolute values. Therefore,
+$$\begin{aligned}
+1-F_C
+&=\frac12\sum_i\|v_i-y_i\|^2\\
+&=\frac94\epsilon^2+O(\epsilon^3).
+\end{aligned}$$
+Combining this with the supplied true-loss expansion,
+$$\Delta_C=3\epsilon^2+O(\epsilon^4),$$
+gives
+$$\boxed{\lim_{\epsilon\downarrow0}
+\frac{1-F_C}{\Delta_C}=\frac34.}$$
+This is the correct root-fidelity coefficient. It is not the coefficient for  $1-F_C^2$ , which is twice as large to leading order.The trace calculation gives
+$$\frac{\|\rho_C-Y_C\|_1^2}{\Delta_C}
+\longrightarrow
+\frac{18}{3}=6.$$
+Thus the two constants are consistent:trace-score coefficient:  $6$ ;root-fidelity loss coefficient:  $3/4$ .They measure different geometries and should not be interchanged.Faithfulness repairThe rank-one source is not faithful. The proposed perturbation
+$$P\longmapsto P_\eta=(1-\eta)P+\eta I/2$$
+is the appropriate repair. Apply it identically to both equal-flag source blocks.At fixed  $(\epsilon,\tau)$ , the reference blocks remain faithful, and the retained reference marginal remains positive definite. The ordinary Petz return is continuous in the source. The relative entropy difference is also continuous because both source and reference are now faithful.The required diagonal choice is:first choose  $\epsilon_m\downarrow0$ ;then choose  $\tau_m>0$  sufficiently small;finally choose  $\eta_m>0$  sufficiently small.The choices must preserve the loss and fidelity estimates on their respective scales:
+$$\Delta_{C,m}=3\epsilon_m^2(1+o(1)),$$
+
+$$1-F_{C,m}=\frac94\epsilon_m^2(1+o(1)),$$
+
+$$\|\rho_{C,m}-Y_{C,m}\|_1
+=3\sqrt2\,\epsilon_m(1+o(1)).$$
+There is no requirement for a uniform spectral lower bound as  $m\to\infty$ . Each finite pair is faithful, which is enough.Verdict on part 1: Correct, assuming the cited sharpness calculation establishes the stated initial- $\tau$  expansions. The fidelity calculation itself is independently verified.2. Added labels: true loss, heavy-tail control, and erasureThis part is particularly well designed: the added loss is positive, but its likelihood perturbation becomes invisible to every bounded-dimensional encoding after sufficiently many copies.Let  $S_m=\sum_{j=1}^m4^j$ . The normalization checks are
+$$\mathbb E_\beta f=0,
+\qquad
+V_m=\mathbb E_\beta f^2
+=\frac{mt_m^2}{S_m}.$$
+The weak second-moment estimate is
+$$\begin{aligned}
+\beta_*
+&=\sup_{u>0}u^2\Pr_\beta(|f|>u)\\
+&\leq \frac{4t_m^2}{3S_m}.
+\end{aligned}$$
+Indeed, if  $J$  is the largest index satisfying  $t_m2^{-J}>u$ , the tail probability is bounded by the geometric sum through  $J$ . Multiplication by  $u^2\leq t_m^24^{-J}$  gives the displayed estimate.Hence
+$$\boxed{\frac{\beta_*}{V_m}\leq\frac{4}{3m}.}$$
+The relative entropy is exactly
+$$\delta_m=\mathbb E_\beta h(f),$$
+where
+$$h(x)=\frac{(1+x)\log(1+x)+(1-x)\log(1-x)}2.$$
+Since  $h''(x)=1/(1-x^2)$ ,
+$$h(x)=\frac{x^2}{2}+O(x^4)$$
+uniformly on the shrinking range  $|x|\leq t_m$ . Therefore
+$$\delta_m=\frac{V_m}{2}(1+O(t_m^2)).$$
+For the root fidelity,
+$$F(\alpha_m,\beta_m)
+=\mathbb E_\beta\sqrt{1+f},$$
+and the zero-mean condition eliminates the linear term:
+$$\boxed{
+1-F(\alpha_m,\beta_m)
+=\frac{V_m}{8}(1+O(t_m)).
+}$$
+These constants are correct.Exact adjustment of the added lossAt  $t_m=1/m$ ,
+$$\delta_m\geq \frac{V_m}{2}
+=\frac{1}{2mS_m}.$$
+Thus the imposed condition
+$$b\Delta_{C,m}<\frac{1}{2mS_m}$$
+allows the intermediate value theorem to choose  $0<t_m\leq1/m$  satisfying
+$$\delta_m=b\Delta_{C,m}$$
+exactly.Strict monotonicity follows from
+$$\frac{d}{dt}\mathbb E_\beta h(tf_0)
+=\mathbb E_\beta[f_0h'(tf_0)]>0
+\quad(t>0),$$
+where  $f_0$  denotes the unscaled signed profile.Consequently,
+$$\Delta_m=(1+b)\Delta_{C,m}.$$
+There is no hidden approximation in this equality.Erasure and the one-copy scoreErasing the added labels is the partial trace over their register. The reference decoder is
+$$\mathcal D(Z)=Z\otimes\beta_m.$$
+Because the compressed reference is  $\sigma_C$ , its ordinary Petz decoder is precisely this append- $\beta_m$  map.It sends the compressed benchmark back exactly:
+$$\mathcal D(Y_C)=Y_C\otimes\beta_m=Y_m.$$
+Its source reconstruction error is bounded by
+$$\begin{aligned}
+\|\rho_C\otimes\alpha_m
+-\rho_C\otimes\beta_m\|_1
+&=\|\alpha_m-\beta_m\|_1\\
+&=\mathbb E_\beta|f|.
+\end{aligned}$$
+The proposed geometric estimate gives
+$$\frac{(\mathbb E_\beta|f|)^2}{V_m}
+=
+\frac{(\sum_{j=1}^m2^j)^2}{mS_m}
+=O(m^{-1}).$$
+Thus
+$$\mathbb E_\beta|f|=o(\sqrt{\Delta_m}).$$
+This is stronger than merely obtaining a small absolute error.For the uncompressed score, trace-norm tensor estimates give
+$$\left|
+\|\rho_m-Y_m\|_1-
+\|\rho_{C,m}-Y_{C,m}\|_1
+\right|
+\leq\mathbb E_\beta|f|.$$
+It follows that
+$$\frac{\|\rho_m-Y_m\|_1^2}{\Delta_m}
+\longrightarrow \frac{6}{1+b}.$$
+After erasure, the benchmark and source are the core pair, and the loss is  $\Delta_C$ . The compressed score tends to six.Therefore the one-copy score is strictly increased for all sufficiently large  $m$ .Verdict on part 2: Correct. The use of an exact relative-entropy adjustment is important and succeeds. The construction does not merely add an asymptotically negligible loss: it adds exactly the prescribed positive fraction of the core loss.3. The arbitrary-dimensional encoding estimateThis is the central technical component. I checked it without assuming that the encoding preserves the original flag decomposition.Let  $T_m$  be any environment-only CPTP map from the complete environment register to a  $k$ -dimensional output. It may mix the original flag and the added labels.Write
+$$\tau_j=M_m(\rho_C\otimes|j\rangle\langle j|),$$
+where  $j$  now includes the sign. Then
+$$\omega=\sum_j\beta_j\tau_j,
+\qquad
+X=\sum_j\beta_jf_j\tau_j.$$
+Both  $\omega$  and  $\omega+X$  are actual density operators. Moreover,
+$$0\leq\tau_j\leq I,
+\qquad
+d_{\rm out}\leq 2k.$$
+The latter is the correct dimension: the retained system has dimension two and the encoded environment has dimension  $k$ .The effect estimateFor any POVM effect  $B$ , set
+$$p=\operatorname{Tr}(B\omega),
+\qquad
+x=\operatorname{Tr}(BX).$$
+Splitting the likelihood sum at  $u>0$ , the small part satisfies
+$$\left|\sum_{|f_j|\leq u}\beta_jf_j
+\operatorname{Tr}(B\tau_j)\right|
+\leq up.$$
+For the tail, use  $\tau_j\leq I$ :
+$$\left|\sum_{|f_j|>u}\beta_jf_j
+\operatorname{Tr}(B\tau_j)\right|
+\leq
+\mathbb E_\beta[
+|f|\mathbf1_{\{|f|>u\}}]\operatorname{Tr}B.$$
+The layer-cake estimate gives
+$$\mathbb E_\beta[
+|f|\mathbf1_{\{|f|>u\}}]
+\leq\frac{2\beta_*}{u}.$$
+Hence
+$$\boxed{
+|x|\leq up+\frac{2\beta_*}{u}\operatorname{Tr}B.
+}$$
+Optimizing over  $u$  yields
+$$\frac{x^2}{p}\leq8\beta_*\operatorname{Tr}B$$
+whenever  $p>0$ .For  $p=0$ , positivity and the strict positivity of every  $\beta_j$  imply
+$$\operatorname{Tr}(B\tau_j)=0$$
+for every  $j$ , so  $x=0$ . This justifies the zero-probability convention rather than requiring an unproved division by zero.Summing over any POVM,
+$$\boxed{
+\sum_y\frac{x_y^2}{p_y}
+\leq8\beta_*d_{\rm out}.
+}$$
+This bound is uniform in the encoding, its internal mixing, and the POVM.Conversion to quantum fidelityLet  $q_y=p_y+x_y$ . Then
+$$(\sqrt{q_y}-\sqrt{p_y})^2
+\leq\frac{x_y^2}{p_y}$$
+for  $p_y>0$ , with the zero case handled as above.For the classical root fidelity,
+$$F_{\rm cl}(p,q)=\sum_y\sqrt{p_yq_y},$$
+the normalization identity gives
+$$1-F_{\rm cl}(p,q)
+=\frac12\sum_y(\sqrt{q_y}-\sqrt{p_y})^2.$$
+The Fuchs–Caves variational characterization of quantum root fidelity then gives
+$$\boxed{
+1-F(\omega+X,\omega)
+\leq4\beta_*d_{\rm out}.
+}$$
+The factor  $4$ , rather than  $8$ , is justified by the factor  $1/2$  in the classical normalization identity.This is an important point: the proof bounds the quantum fidelity itself, not just the fidelity for one selected measurement.Multiple copies and different encodersFor  $N_m$  independently encoded copies, possibly with a different encoder  $T_{m,r}$  on each copy, multiplicativity gives
+$$1-\prod_{r=1}^{N_m}
+F(\omega_r+X_r,\omega_r)
+\leq
+4\beta_*\sum_{r=1}^{N_m}d_{{\rm out},r}.$$
+If all output dimensions are at most  $2k_m$ , this is bounded by
+$$8N_m k_m\beta_*.$$
+Now
+$$N_m V_m=O(1),
+\qquad
+\frac{\beta_*}{V_m}=O(m^{-1}),$$
+so
+$$N_m k_m\beta_*=O(k_m/m).$$
+Therefore the encoded actual source and encoded unperturbed source have vanishing product Bures distance, uniformly over all these encoders, whenever
+$$\boxed{k_m=o(m).}$$
+In particular, this holds for every fixed per-copy output dimension.This also clarifies the strength of the theorem: the proof establishes a little- $o(m)$  dimension extension, not just a fixed- $k$  assertion.4. Bures separation and the collective reverse obstructionUse the root-fidelity Bures distance
+$$D_B(\rho,\sigma)=\sqrt{2-2F(\rho,\sigma)}.$$
+The first comparison is between the encoded unperturbed pair
+$$\omega=M_m(\rho_C\otimes\beta_m),
+\qquad
+\nu=M_m(Y_C\otimes\beta_m).$$
+Fidelity is monotone under CPTP maps, so
+$$F(\omega,\nu)\geq F_C.$$
+For  $N_m$  copies, the Bures separation is therefore at most
+$$\sqrt{2-2F_C^{N_m}}.$$
+The actual encoded source differs from  $\omega$  by  $X$ . Section 3 shows that this difference vanishes in product Bures distance, uniformly over the encoders.Consequently, the actual encoded binary experiment satisfies
+$$\limsup_m D_B\big(
+M_m(\rho_m)^{\otimes N_m},
+M_m(Y_m)^{\otimes N_m}
+\big)
+\leq \sqrt{2-2c_0},$$
+where
+$$c_0=\exp\left(-\frac{3\lambda}{4(1+b)}\right).$$
+Here the notation for identical per-copy encoders is understood; the same result holds for varying encoders using their tensor-product forward maps.The uncompressed separationRoot fidelity is multiplicative on tensor products. Thus the original binary experiment has root fidelity
+$$F_C^{N_m}F(\alpha_m,\beta_m)^{N_m}.$$
+Since
+$$N_m\Delta_{C,m}\longrightarrow\frac{\lambda}{1+b},$$
+the two factors converge to
+$$c_0=\exp\left(-\frac{3\lambda}{4(1+b)}\right)$$
+and
+$$c_1=\exp\left(-\frac{b\lambda}{4(1+b)}\right).$$
+Hence
+$$D_B(\rho_m^{\otimes N_m},Y_m^{\otimes N_m})
+\longrightarrow\sqrt{2-2c_0c_1}.$$
+The difference between the limiting original and encoded separation bounds is
+$$\boxed{
+g=\sqrt{2-2c_0c_1}-\sqrt{2-2c_0}>0.
+}$$
+Strict positivity follows from  $b,\lambda>0$ , which imply  $0<c_1<1$ .Conversion to reverse deficiencySuppose a common collective decoder  $\mathcal R_m$  has maximal half-trace reconstruction error  $\varepsilon_m$ :
+$$\max\left\{
+d_{\rm tr}(\mathcal R_m(\widehat\rho_m),\rho_m^{\otimes N_m}),
+d_{\rm tr}(\mathcal R_m(\widehat Y_m),Y_m^{\otimes N_m})
+\right\}
+\leq\varepsilon_m.$$
+The Fuchs–van de Graaf inequality gives
+$$1-F(\rho,\sigma)\leq d_{\rm tr}(\rho,\sigma).$$
+Therefore the Bures distance between each decoded output and its corresponding target is at most
+$$\sqrt{2\varepsilon_m}.$$
+By the triangle inequality and contractivity,
+$$D_B(\rho_m^{\otimes N_m},Y_m^{\otimes N_m})
+\leq
+D_B(\widehat\rho_m,\widehat Y_m)
++2\sqrt{2\varepsilon_m}.$$
+Combining the limiting bounds,
+$$g-o(1)\leq2\sqrt{2\varepsilon_m}.$$
+It follows that
+$$\boxed{
+\liminf_{m\to\infty}\varepsilon_m
+\geq\frac{g^2}{8}>0.
+}$$
+This is the desired collective obstruction.The important quantifier is that the constant  $g^2/8$  does not depend on the particular encoder or collective decoder, provided the per-copy output dimension has the stipulated bound.The result is stronger than an inability to reproduce a particular recovery circuit: it rules out every common CPTP reverse decoder with vanishing maximal error.5. Forward images versus recomputed ordinary Petz benchmarksThis distinction is essential, and the proposed theorem handles it correctly.Let  $M$  be the environment encoder. The binary experiment to which the Bures argument applies is
+$$\boxed{(M(\rho_m),M(Y_m)).}$$
+Both hypotheses are actual forward images. The second hypothesis is not silently replaced by a new ordinary Petz recovery output.For an encoder acting only on the added labels, the factorization gives
+$$M(\sigma_m)=\sigma_C\otimes T_m(\beta_m).$$
+The retained reference marginal is unchanged, and the ordinary Petz return after encoding is
+$$Y_C\otimes T_m(\beta_m)
+=M(Y_m).$$
+Thus the two interpretations coincide in this restricted case.For a general encoder mixing the original flag and added labels, this factorization is unavailable. In general,
+$$\mathcal R_{M(\sigma_m)}(M(\rho_{R,m}))
+\neq M(Y_m).$$
+There is no general covariance principle for ordinary Petz recovery under an arbitrary environment channel that would justify this equality.The correct additional hypothesis for transferring the argument to a recomputed benchmark is a quantitative agreement condition.For example, if  $Z_m$  denotes the recomputed benchmark and
+$$D_B(Z_m,M(Y_m))=o(\sqrt{\Delta_m})$$
+per copy, then
+$$D_B(Z_m^{\otimes N_m},M(Y_m)^{\otimes N_m})
+=o(1),$$
+because  $N_m\Delta_m\to\lambda$ .The triangle inequality therefore preserves the collective separation.An even more direct sufficient condition is
+$$N_m D_B(Z_m,M(Y_m))^2\longrightarrow0.$$
+These are sufficient agreement hypotheses, not automatic consequences of the encoder being CPTP.Verdict on part 3: The forward-image theorem is mathematically justified. The restriction on recomputing the benchmark after arbitrary core mixing is necessary, not merely a technical qualification.6. Conditional strict-excess transferThe conditional extension is also correct.Suppose a genuine fixed-dimensional core sequence satisfies
+$$\liminf_m
+\frac{\|\rho_{C,m}-Y_{C,m}\|_1^2}{\Delta_{C,m}}
+>6,$$
+and
+$$\sup_m\frac{1-F_{C,m}}{\Delta_{C,m}}<\infty.$$
+Pass to a subsequence on which
+$$\frac{1-F_{C,m}}{\Delta_{C,m}}\longrightarrow c<\infty.$$
+The label construction can then be repeated with
+$$\delta_m=b\Delta_{C,m}.$$
+The new limiting fidelities become
+$$c_0=\exp\left(-\frac{c\lambda}{1+b}\right),
+\qquad
+c_1=\exp\left(-\frac{b\lambda}{4(1+b)}\right).$$
+Even if  $c=0$ , the strict positivity of  $g$  remains valid because  $c_1<1$ .If the core score has a uniform margin
+$$\frac{\|\rho_{C,m}-Y_{C,m}\|_1^2}{\Delta_{C,m}}
+\geq6+\eta$$
+eventually, then the enlarged score has limiting lower bound
+$$\frac{6+\eta}{1+b}.$$
+For any prescribed threshold  $s$  with
+$$6<s<6+\eta,$$
+choosing  $b>0$  sufficiently small preserves a strict score above  $s$ .This proves the conditional transfer. It does not establish the existence of a core with score exceeding six.That distinction must remain explicit.7. Precise repairs needed in the theorem statementI recommend the following changes before treating this as a finished theorem.Repair 1 — Define the fidelity convention.State explicitly that  $F$  denotes root fidelity:
+$$F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1.$$
+Then use  $D_B=\sqrt{2-2F}$  consistently. This prevents a factor-of-two ambiguity in both exponential constants.Repair 2 — State the encoder domain and output dimension.Specify that the encoder is an arbitrary CPTP map
+$$T_m:\mathcal B(E_{\rm flag}\otimes L_m)
+\longrightarrow\mathcal B(K_m),$$
+where  $\dim K_m\leq k_m$ , and acts independently on each copy.The proof establishes the stronger result
+$$k_m=o(m),$$
+not merely fixed  $k$ .The retained system remains two-dimensional, so the complete encoded dimension is at most  $2k_m$ .Repair 3 — Make the zero-effect argument explicit.In the dimension lemma, include the argument
+$$p=0\implies
+\operatorname{Tr}(B\tau_j)=0\quad\forall j
+\implies x=0.$$
+This makes the likelihood estimate valid for arbitrary POVMs, including effects outside the support of the reference output.Repair 4 — Specify the reverse-decoder quantifiers.The decoder must be a single common CPTP map for the two hypotheses, with access to all retained registers and all encoded output registers.The error is the maximum of the two half-trace reconstruction errors. It is not an average over hypotheses or a hypothesis-dependent decoder.Repair 5 — Separate the two benchmark theorems.There should be two explicitly distinguished statements:The unconditional theorem concerns the actual forward images  $(M\rho_m,MY_m)$ .The recomputed-benchmark theorem applies automatically to label-only encoders, and to more general encoders only under an additional quantitative agreement condition.This is the most important scope restriction in the final presentation.Repair 6 — State the status of strict excess accurately.The unconditional construction proves every fixed threshold strictly below six. The extension above six is conditional on a genuine core seed with a strict excess and bounded normalized fidelity loss.It would be incorrect to combine these into an unconditional assertion that the construction exceeds six.8. Final theorem assessmentMathematical assessmentSubstantially validComponentVerdictFaithful two-flag coefficient  $3/4$ CorrectTrace-score limit  $6$ Correct, using supplied sharpness inputFaithfulness approximationCorrectAdded positive true lossCorrectWeak-tail estimateCorrectExact loss adjustmentCorrectOrdinary Petz label erasureCorrectStrict one-copy score improvementCorrectArbitrary environment mixingCorrectOutput dimension  $2k$ CorrectQuantum fidelity dimension boundCorrectCollective Bures obstructionCorrectUniformity over collective decodersCorrectArbitrary core-mixing recomputed benchmarkNot established; appropriately excludedConditional strict-excess transferCorrectWhat the integrated construction actually establishesFor every  $0<a<6$  and  $\lambda>0$ , there is a sequence of faithful physical pairs with
+$$\Delta_m\to0,
+\qquad
+N_m\Delta_m\to\lambda,$$
+and
+$$\liminf_m
+\frac{\|\rho_m-Y_m\|_1^2}{\Delta_m}>6-a.$$
+There is simultaneously a one-copy ordinary Petz compression with:exact benchmark reconstruction;source reconstruction error  $o(\sqrt{\Delta_m})$ ;strictly improved one-copy score.Yet for every fixed per-copy environment output dimension, the actual forward-image binary experiments have a strictly positive asymptotic reverse deficiency, even with unrestricted common collective decoding.In fact, the dimension estimate shows that the obstruction persists for output dimensions  $k_m=o(m)$ .The mechanism is worth emphasizing: the added labels carry a positive relative-entropy loss and a positive collective fidelity contribution, but their encoded perturbation is controlled by a weak second-moment tail bound whose dimension cost is only  $O(k_m/m)$ . The core contribution supplies the near-six trace score, while the added labels supply the extra collective separation that bounded-dimensional encodings cannot preserve.Final referee recommendation: Accept the integrated mathematical construction after the six presentational repairs above, conditional on the cited pure-retained sharpness calculation being available as a proved input. I would not require a new core construction or a stronger fidelity estimate. The forward-image qualification must, however, remain part of the theorem itself, rather than being relegated to a remark.The strongest result here is not simply a failure of one-copy Petz recovery. It is the coexistence of arbitrarily accurate one-copy ordinary reference decoding with a uniform many-copy obstruction against every bounded-dimensional independent environment encoding.

@@ -2940,3 +2940,266 @@ The pre-existing [independent Codex audit](../petz-finite-relative-return-202612
 These are repository-derived ordinary mathematical results, not a historical-priority, Lean/kernel, frozen-ledger or official entropy-score acceptance claim. No Lean was run. The actual entropy-loss scores $C(2)$ and $C(3)$ remain open: the sharp comparison is between $\mathcal R_\sigma(P)$ and $\mathcal R_A(P)$, not the source-recovery error divided by $\Delta=D(\rho\|\sigma)-D(P\|Q)$. Any entropy-loss transfer must keep the actual $\rho,P,Q$ and §329.1's noncommuting coherence term; no commuting entropy identity is extended here.
 
 ## 追加锚（本行以下为增补区）
+
+## 344. Near-six actual Petz data with a collective obstruction
+
+This batch continues Theory `83359950ec20b4fba56397e56bafc283906e3a7b` after §343. That section's entropy-loss boundary describes its own return-comparison increment. Here the actual source, original entropy loss and genuinely recomputed compressed benchmark are treated together. Sections 345–348 prove the construction and its dimension order; §349 limits the separate conditional strict-excess transfer. Earlier bytes and claims remain historical.
+
+Use retained-first order, natural logarithms, $D(\rho\|\sigma)=\operatorname{Tr}\rho(\log\rho-\log\sigma)$, root fidelity $F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$, Bures distance $d_B=\sqrt{2-2F}$ and half-trace distance $d_{\rm tr}=\|\rho-\sigma\|_1/2$. For $P=\operatorname{Tr}_E\rho$ and faithful $Q=\operatorname{Tr}_E\sigma$, the ordinary return and original loss mean exactly
+
+$$
+Y=\mathcal R_{\sigma,Q}(P)=\sigma^{1/2}(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sigma^{1/2},\qquad
+\Delta=D(\rho\|\sigma)-D(P\|Q).
+$$
+
+**Theorem 344.1 (Near-six recomputed-benchmark obstruction).** Fix $0<a<6$ and $\lambda>0$, and choose fixed $b>0$ with $6/(1+b)>6-a$. There are faithful pairs $(\rho_m,\sigma_m)$ with retained dimension two and environment dimension $4m$, and $N_m=\lfloor\lambda/\Delta_m\rfloor$, such that
+
+$$
+0<\Delta_m\longrightarrow0,\qquad N_m\Delta_m\longrightarrow\lambda,\qquad
+\frac{\|\rho_m-Y_m\|_1^2}{\Delta_m}\longrightarrow\frac6{1+b}>6-a.
+$$
+
+Erasing the added labels retains a two-dimensional environment, reduces the actual loss from $(1+b)\Delta_{C,m}$ to $\Delta_{C,m}$, and increases the one-copy score eventually, its limit becoming six. The completed ordinary reference decoder restores the benchmark exactly and reconstructs the source with full trace error $o(\sqrt{\Delta_m})$.
+
+For each copy $1\le r\le N_m$, allow an arbitrary CPTP environment encoder $T_{m,r}:\mathcal B(E_m)\to\mathcal B(K_{m,r})$, with $\dim K_{m,r}\le k_m$, and put $M_{m,r}=\operatorname{id}_R\otimes T_{m,r}$. These maps act independently across copies and may differ and mix the original core flags with all labels. Define the genuine recomputed benchmarks
+
+$$
+\sigma_{m,r}'=M_{m,r}\sigma_m,\qquad
+Z_{m,r}=\mathcal R_{\sigma_{m,r}',Q_m}(P_m),\qquad
+\widehat\rho_m=\bigotimes_{r=1}^{N_m}M_{m,r}\rho_m,\qquad
+\widehat Z_m=\bigotimes_{r=1}^{N_m}Z_{m,r}.
+$$
+
+Every common CPTP reverse decoder $\mathcal D_m$, receiving **all** retained registers and encoded output registers, has error
+
+$$
+\eta_m=\max\left\{
+ d_{\rm tr}(\mathcal D_m\widehat\rho_m,\rho_m^{\otimes N_m}),\qquad
+ d_{\rm tr}(\mathcal D_m\widehat Z_m,Y_m^{\otimes N_m})\right\}.
+$$
+
+Set
+
+$$
+c_0=e^{-3\lambda/[4(1+b)]},\qquad c_1=e^{-b\lambda/[4(1+b)]},\qquad
+g=\sqrt{2-2c_0c_1}-\sqrt{2-2c_0}>0.
+$$
+
+If $k_m=o(m)$, then $\liminf_m\eta_m\ge g^2/8$, uniformly over these encoders and common collective decoders. More generally, $\limsup_m\eta_m\le\eta_0<g^2/8$ requires
+
+$$
+\liminf_m\frac{k_m}{m}\ge
+\frac{3(1+b)}{128b\lambda}\bigl(g-2\sqrt{2\eta_0}\bigr)^2>0.
+$$
+
+On the explicit core schedule $\tau_m=m^{-2}$, $\epsilon_m=2^{-m}/m$, with the faithful smoothing below, $\Delta_m\sim3(1+b)4^{-m}/m^2$. Consequently, for every fixed target $\eta_0<g^2/8$, the necessary and sufficient order of the maximum per-copy environment dimension is $\Theta(\log(1/\Delta_m))$. Sufficiency retains the original $4m$ dimensions and has zero reverse error. This is a sharp order statement, not an optimal constant or an exact deficiency formula.
+
+Proof. The physical construction is in §§345–346, the uniform estimate for recomputation in §347, and the collective bounds in §348.
+
+## 345. The original two-flag core on an explicit schedule
+
+Put $p=(1,1)/\sqrt2$, $P=pp^*$, $Q_\tau=\operatorname{diag}(1-\tau,\tau)$ and $C=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. For flag signs $s=\pm1$, take
+
+$$
+B_s=Q_\tau^{1/2}(I/2+s\epsilon C)Q_\tau^{1/2},\qquad
+\sigma_C=\bigoplus_{s=\pm1}B_s,\qquad \rho_C=\bigoplus_{s=\pm1}P/2.
+$$
+
+For small $\epsilon>0$ and $0<\tau<1/2$, the reference is faithful, $\sum_sB_s=Q_\tau$, and the actual return blocks are $y_sy_s^*$ with $y_s=B_s^{1/2}Q_\tau^{-1/2}p$.
+
+**Lemma 345.1 (Uniform true-loss and witness asymptotics).** On $\tau_m=m^{-2}$, $\epsilon_m=2^{-m}/m$, the actual pure-source core satisfies
+
+$$
+\Delta_C\sim3\epsilon_m^2,\qquad
+\|\rho_C-Y_C\|_1^2\sim18\epsilon_m^2,\qquad
+1-F(\rho_C,Y_C)\sim\tfrac94\epsilon_m^2.
+$$
+
+These hold after a faithful smoothing $P\mapsto P_{\mu_m}=(1-\mu_m)P+\mu_m I/2$ with $\mu_m>0$ chosen as below.
+
+Proof. Let $x=(1-\tau)/2$, $y=\tau/2$, $A_0=\operatorname{diag}(x,y)$ and $H_0=\left(\begin{smallmatrix}2x&2\sqrt{xy}\\2\sqrt{xy}&0\end{smallmatrix}\right)$. Cancellation of source entropies and the two flag signs gives the exact original loss
+
+$$
+\Delta_C=-\tfrac12\sum_{s=\pm1}\langle p,[\log(A_0+s\epsilon H_0)-\log A_0]p\rangle.
+$$
+
+Write $R_t=(A_0+tI)^{-1}$ and $L_\tau=\int_0^\infty\langle p,R_tH_0R_tH_0R_tp\rangle\,dt$. Since $H_0=A_0^{1/2}(2C)A_0^{1/2}$, $K_t=R_t^{1/2}H_0R_t^{1/2}$ has norm at most $2\|C\|$. The averaged inverse increment, in normalized coordinates, is exactly $\epsilon^2K_t^2(I-\epsilon^2K_t^2)^{-1}$. Integrating its positive order bounds in the logarithm resolvent proves, uniformly in $\tau$,
+
+$$
+\epsilon^2 L_\tau\le\Delta_C\le
+\frac{\epsilon^2L_\tau}{1-4\epsilon^2\|C\|^2}.
+$$
+
+For $r_x=(x+t)^{-1}$, $r_y=(y+t)^{-1}$, the $00,11,01$ entries of $R_tH_0R_tH_0R_t$ are respectively
+
+$$
+4x^2r_x^3+4xy r_x^2r_y,\qquad
+4xy r_xr_y^2,\qquad4x\sqrt{xy}r_x^2r_y.
+$$
+
+The first diagonal term contributes exactly one to $L_\tau$. The second diagonal contributes $2xy\int r_xr_y^2dt\to2$, by $t=yu$ and domination by $2(1+u)^{-2}$. The remaining terms vanish since $\int r_x^2r_y dt=O(1+|\log y|)$. Thus $L_\tau\to3$, and the displayed uniform remainder proves the true-loss asymptotic on the stated schedule without exchanging an uncontrolled Taylor remainder with spectral collapse.
+
+For the return columns, put $z=\sqrt{\tau/(1-\tau)}$. The Sylvester derivative of the square root gives
+
+$$
+y_s=\frac p{\sqrt2}+s\epsilon v_\tau+O(\epsilon^2/\sqrt\tau),\qquad
+v_\tau=\left(\tfrac12+\frac1{1+z},\frac z{1+z}\right).
+$$
+
+The uniform remainder follows from §347's root estimate applied to the original flags. Here $\epsilon_m/\sqrt{\tau_m}=2^{-m}\to0$. The differentiated block has trace norm $\sqrt2\|v_\tau\|$, because the eigenvalues of $pv_\tau^*+v_\tau p^*$ are $\langle p,v_\tau\rangle\pm\|v_\tau\|$. Summing the two blocks gives squared coefficient $8\|v_\tau\|^2\to18$. For small parameters the real overlaps are positive, and both concatenated amplitudes are unit vectors. Hence $1-F_C=\frac12\sum_s\|y_s-p/\sqrt2\|^2\sim\epsilon_m^2\|v_{\tau_m}\|^2\sim9\epsilon_m^2/4$.
+
+At each finite core choose $\mu_m>0$ so that $\mu_m\le\epsilon_m^2/m$ and continuity of the actual entropy difference gives $|\Delta_C(P_{\mu_m})-\Delta_C(P)|\le\epsilon_m^2/m$. The source and its retained marginal are then faithful. The source and ordinary return each change by at most $2\mu_m$ in full trace norm, by CPTP contraction, also for every recomputed encoded return: its reference is fixed and the Petz map is CPTP on the retained input. Their Bures shifts are $O(\sqrt{\mu_m})=o(\epsilon_m)$ uniformly in the encoder. All three asymptotics survive. The actual retained reference $Q_{\tau_m}$ remains faithful at every finite $m$ while its smaller eigenvalue vanishes.
+
+## 346. Exact label loss and one-copy improvement
+
+For $m\ge2$ use $2m$ signed labels $(j,s)$, $1\le j\le m$, and set
+
+$$
+S_m=\sum_{j=1}^m4^j,\qquad
+\beta_{j,s}=\frac{4^j}{2S_m},\qquad
+f_{j,s}=s t_m2^{-j},\qquad \alpha_{j,s}=\beta_{j,s}(1+f_{j,s}).
+$$
+
+**Proposition 346.1 (Exact positive loss with negligible trace residual).** For every fixed $b>0$ and all sufficiently large $m$, there is $0<t_m\le1/m$ with $D(\alpha_m\|\beta_m)=b\Delta_{C,m}$ exactly. The faithful physical pairs
+
+$$
+\rho_m=\rho_{C,m}\otimes\alpha_m,\qquad
+\sigma_m=\sigma_{C,m}\otimes\beta_m
+$$
+
+have $P_m=P_{\mu_m}$, $Q_m=Q_{\tau_m}$, $Y_m=Y_{C,m}\otimes\beta_m$ and $\Delta_m=(1+b)\Delta_{C,m}$. They have the one-copy properties of Theorem 344.1.
+
+Proof. The signed mean is zero. Direct geometric sums give
+
+$$
+V_m=\mathbb E_\beta f^2=\frac{mt_m^2}{S_m},\qquad
+\beta_*:=\sup_{u>0}u^2\Pr_\beta(|f|>u)\le\frac{4t_m^2}{3S_m},\qquad
+\frac{(\mathbb E_\beta|f|)^2}{V_m}
+=\frac3m\frac{2^m-1}{2^m+1}.
+$$
+
+With $h(v)=((1+v)\log(1+v)+(1-v)\log(1-v))/2$, one has $h''(v)=1/(1-v^2)$. Thus $\delta_m(t)=\sum_j4^jh(t2^{-j})/S_m$ is continuous, strictly increasing for $t>0$, starts at zero and satisfies $\delta_m(1/m)\ge1/(2mS_m)>3\,4^{-m}/(8m)$. By §345, this exceeds $b\Delta_{C,m}\sim3b4^{-m}/m^2$ eventually. The exact choice follows. Uniform Taylor estimates on $|f|\le1/(2m)$ yield
+
+$$
+\delta_m\sim V_m/2,\qquad
+1-F(\alpha_m,\beta_m)\sim V_m/8,\qquad
+N_mV_m\longrightarrow\frac{2b\lambda}{1+b}.
+$$
+
+Tensor additivity of the actual relative entropies proves the exact loss identity; the ordinary block formula proves the exact benchmark factorization. Erasing labels leaves $(\rho_C,\sigma_C)$ and the recomputed return $Y_C$. Its completed ordinary reference decoder is $D_m(W)=W\otimes\beta_m$. Consequently $D_m(Y_C)=Y_m$ exactly, while
+
+$$
+\|D_m(\rho_C)-\rho_m\|_1=\mathbb E_\beta|f|
+=o(\sqrt{\Delta_m}).
+$$
+
+The half-trace error is half this expression. Also $|\|\rho_m-Y_m\|_1-\|\rho_C-Y_C\|_1|\le\mathbb E_\beta|f|$. The original score therefore tends to $6/(1+b)$ and the erased score to six; strict improvement follows eventually. The full environment consists of two core flags times $2m$ labels, hence has dimension $4m$.
+
+## 347. Uniform control of the genuinely recomputed benchmark
+
+**Lemma 347.1 (Arbitrary physical core mixing).** For every environment encoder $T$, let $M=\operatorname{id}_R\otimes T$, $\Omega=M(\rho_C\otimes\beta_m)$ and $Z=\mathcal R_{M\sigma_m,Q_m}(P_m)$. Uniformly in the encoder, its finite output dimension and its output spectrum,
+
+$$
+1-F(\Omega,Z)\le(\tfrac94+o(1))\epsilon_m^2.
+$$
+
+Proof. First take the pure $P$. Put $T_s=T(|s\rangle\langle s|\otimes\beta_m)$, $\omega=(T_++T_-)/2$ and $J=T_+-T_-$. Then $-2\omega\preceq J\preceq2\omega$, and linearity gives the actual compressed reference and unperturbed-label source
+
+$$
+M\sigma_m=A+\epsilon H,\quad A=Q\otimes\omega,\quad
+H=(Q^{1/2}CQ^{1/2})\otimes J,\quad \Omega=P\otimes\omega.
+$$
+
+Restrict to $\mathbb C^2\otimes\operatorname{supp}\omega$, which supports both $T_s$. There $H=A^{1/2}KA^{1/2}$ with $\|K\|\le2\|C\|$. Write $X_\epsilon=\sqrt{A+\epsilon H}$, $X_0=\sqrt A$, $V=|Q^{-1/2}p\rangle\otimes I$ and $F_\epsilon=X_\epsilon V$, $F_0=X_0V$. Their left Grams are exactly $Z,\Omega$, and the actual marginal $Q$ makes both Hilbert–Schmidt norms one. The amplitude overlap therefore gives
+
+$$
+1-F(Z,\Omega)\le\tfrac12\|F_\epsilon-F_0\|_{\rm HS}^2.
+$$
+
+For $|\epsilon|\|K\|\le1/2$, the root resolvent identity is
+
+$$
+X_\epsilon-X_0=\epsilon L-\epsilon^2R_\epsilon,\qquad
+L=\frac1\pi\int_0^\infty t^{1/2}(A+tI)^{-1}H(A+tI)^{-1}\,dt,
+$$
+
+$$
+R_\epsilon=\frac1\pi\int_0^\infty t^{1/2}(A+tI)^{-1}H
+(A+\epsilon H+tI)^{-1}H(A+tI)^{-1}\,dt.
+$$
+
+Since $A+\epsilon H\succeq A/2$, the middle product is at most $2HA^{-1}H\preceq2\|K\|^2A$. The scalar root derivative integral then gives $0\preceq R_\epsilon\preceq\|K\|^2\sqrt A$. Eigenvalue monotonicity yields $\|R_\epsilon\|_{\rm HS}\le\|K\|^2$ since $\operatorname{Tr}A=1$, and hence $\|R_\epsilon V\|_{\rm HS}=O(\tau^{-1/2})$. This bound has no dependence on the smallest positive eigenvalue of $\omega$.
+
+For the linear term solve $X_0L+LX_0=H$. In an eigenbasis of $\omega$, write its eigenvalues as $x_j^2>0$, $J_{jk}=x_jx_kK'_{jk}$, $\|K'\|\le2$, and $z=\sqrt{q_1/q_0}$. Direct substitution gives
+
+$$
+\|LV\|_{\rm HS}^2=\frac12\sum_{j,k}|J_{jk}|^2
+\left[\left(\frac1{x_j+x_k}+\frac1{x_j+zx_k}\right)^2
++\frac{z^2}{(zx_j+x_k)^2}\right]\le\frac92+2z^2.
+$$
+
+Indeed, increase the second reciprocal in the square to $1/x_j$ and symmetrize $j,k$. With $u=x_j/(x_j+x_k)$, $v=1-u$, the needed scalar inequality is
+
+$$
+v^2(1+u)^2+u^2(1+v)^2\le\tfrac94(u^2+v^2).
+$$
+
+Writing $w=uv\in[0,1/4]$, this is $1+2w^2\le(9/4)(1-2w)$, whose difference is decreasing and zero at $1/4$. It gives the symmetrized bound $(9/8)(x_j^2+x_k^2)$. The remaining term is at most $z^2x_j^2$. Now $|K'_{jk}|^2$ is symmetric, each row sums to at most four, and $\sum_jx_j^2=1$, proving the claimed derivative bound.
+
+Thus the amplitude remainder is $O(\epsilon^2/\sqrt\tau)=o(\epsilon)$ on the explicit schedule, and $1-F(Z,\Omega)\le(9/4+o(1))\epsilon_m^2$. Faithful smoothing changes both states by $O(\sqrt{\mu_m})=o(\epsilon_m)$ in Bures distance, uniformly by §345's two CPTP contraction arguments. It preserves the estimate. In particular $Z$ is computed from $M\sigma_m$ itself; no covariance assertion $Z=MY_m$ is used.
+
+## 348. Collective reverse lower bound and logarithmic dimension order
+
+**Proposition 348.1 (Dimension estimate and common-decoder bound).** The estimates of Theorem 344.1 hold for the actual compressed source and recomputed benchmark, with different encoders on different copies allowed.
+
+Proof. For one encoder let $\theta_\ell=M(\rho_C\otimes|\ell\rangle\langle\ell|)$, where $\ell$ ranges over signed labels. These are densities on dimension $d_{\rm out}\le2k_m$. Write $\Omega=\sum_\ell\beta_\ell\theta_\ell$, $X=\sum_\ell\beta_\ell f_\ell\theta_\ell$, so $M\rho_m=\Omega+X$. For an effect $B$, set $p=\operatorname{Tr}B\Omega$, $x=\operatorname{Tr}BX$. Since $\theta_\ell\preceq I$, the layer-cake tail estimate $\mathbb E_\beta[|f|\mathbf1_{|f|>u}]\le2\beta_*/u$ gives
+
+$$
+|x|\le up+\frac{2\beta_*}{u}\operatorname{Tr}B,\qquad
+\frac{x^2}{p}\le8\beta_*\operatorname{Tr}B.
+$$
+
+If $p=0$, positivity and all $\beta_\ell>0$ force $\operatorname{Tr}B\theta_\ell=0$ for every $\ell$, hence $x=0$; its quotient is defined as zero. Sum over any POVM. The measured squared square-root difference is at most $\sum x_y^2/p_y\le8\beta_*d_{\rm out}$. The variational characterization of quantum root fidelity therefore proves $1-F(\Omega+X,\Omega)\le4\beta_*d_{\rm out}$.
+
+Multiplicativity for the distinct encoders and $1-\prod_rF_r\le\sum_r(1-F_r)$ give
+
+$$
+d_B\left(\widehat\rho_m,\bigotimes_r\Omega_{m,r}\right)
+\le\sqrt{\frac{64}{3}\frac{N_mV_m k_m}{m}}.
+$$
+
+Lemma 347.1 is uniform in $r$, so $N_m\epsilon_m^2\to\lambda/[3(1+b)]$ yields
+
+$$
+\liminf_m F\left(\bigotimes_r\Omega_{m,r},\widehat Z_m\right)\ge c_0.
+$$
+
+The uncompressed root fidelity is $F_C^{N_m}F(\alpha_m,\beta_m)^{N_m}\to c_0c_1$. Thus the Bures triangle gives, uniformly over the encoders,
+
+$$
+d_B(\widehat\rho_m,\widehat Z_m)
+\le\sqrt{2-2c_0}+o(1)+\sqrt{\frac{64}{3}\frac{N_mV_m k_m}{m}},\qquad
+d_B(\rho_m^{\otimes N_m},Y_m^{\otimes N_m})\to\sqrt{2-2c_0c_1}.
+$$
+
+For the same reverse decoder on both hypotheses, contractivity and $d_B^2\le2d_{\rm tr}$ imply
+
+$$
+g-o(1)\le2\sqrt{2\eta_m}+\sqrt{\frac{64}{3}\frac{N_mV_m k_m}{m}}.
+$$
+
+This proves $\liminf\eta_m\ge g^2/8$ for $k_m=o(m)$. Under $\limsup\eta_m\le\eta_0<g^2/8$, rearrange and use $N_mV_m\to2b\lambda/(1+b)$ to obtain the explicit dimension lower in Theorem 344.1. A liminf error assumption alone would not give that dimension conclusion.
+
+Finally $\Delta_m\sim3(1+b)4^{-m}/m^2$ implies $\log(1/\Delta_m)=m\log4+2\log m+O(1)$. The positive linear lower in $m$ and the identity encoder of dimension $4m$ give exactly the claimed $\Theta(\log(1/\Delta_m))$ order for every sufficiently small fixed target reverse error. Uniformity means any prescribed dimension-cap sequence, including every $k_m=o(m)$, not a bound uniform over all finite dimensions without a cap.
+
+## 349. Conditional strict excess, provenance and scope
+
+**Corollary 349.1 (Conditional forward-image transfer).** Suppose a genuine faithful ordinary-Petz core sequence has retained dimension two, fixed finite environment dimension, $\Delta_C\to0$, scores eventually at least $6+\xi$ for some $\xi>0$, and $\sup_m(1-F_C)/\Delta_C<\infty$. After a subsequence let $(1-F_C)/\Delta_C\to c<\infty$. For every fixed $6<s<6+\xi$, sufficiently small fixed $b>0$ and a sufficiently small-loss subsequence permit the same exact labels, give enlarged scores eventually above $s$, and yield a positive collective reverse obstruction for the **forward-image** experiments $(\bigotimes_rM_{m,r}\rho_m,\bigotimes_rM_{m,r}Y_m)$ whenever $k_m=o(m)$.
+
+Proof. Choose the core subsequence so that $b\Delta_C<1/(2mS_m)$, and append the labels of §346. Partial-trace contraction bounds the enlarged score below by the core score divided by $1+b$. In §348 replace Lemma 347.1 by fidelity monotonicity on the forwarded unperturbed-label source and benchmark. The same proof applies with $c_0=e^{-c\lambda/(1+b)}$, the same $c_1<1$, and hence $g>0$, even when $c=0$. For label-only encoders the recomputed benchmark equals the forward image. For general encoders a sufficient additional agreement condition is $\sum_r d_B(Z_{m,r},M_{m,r}Y_m)^2=o(1)$; in particular $\max_r d_B(Z_{m,r},M_{m,r}Y_m)=o(\sqrt{\Delta_m})$ suffices. No such agreement or general recomputation estimate is supplied for an arbitrary strict-excess seed. The specific uniform estimate of §347 proves the stronger recomputed conclusion for this batch's near-six core.
+
+The supplied [source and label proof](../petz-high-score-collective-obstruction-20261205/proof.txt), its [independent Codex audit](../petz-high-score-collective-obstruction-20261205/independent-audit.json) and [GPT Pro audit](../petz-high-score-collective-obstruction-20261205/oracle-audit.txt) establish the earlier forward-image construction and its stated conditional transfer. The [recomputed-benchmark proof](../petz-high-score-recomputed-benchmark-20261205/proof.txt) supplies the physical core-mixing estimate, uniform log remainder and explicit schedule. Its [GPT Pro referee report](../petz-high-score-recomputed-benchmark-20261205/oracle-audit.txt) reviews the core-mixing argument; that report predates the added explicit-schedule and uniform-log-remainder refinement. The separate [independent Codex audit](../petz-high-score-recomputed-benchmark-20261205/independent-audit.json) reviews that refinement. The [byte manifest](../petz-high-score-recomputed-benchmark-20261205/evidence-sha256.json) pins these supplied artifacts. [Requests #1363 registration](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7423732118) identifies this increment.
+
+These are repository-derived ordinary mathematical results, using the established physical two-flag sharp-six core and multiscale likelihood mechanism. The supplied authoring and separate Codex/Pro reviews precede this publishing pass; the publishing Codex agent typeset and ingested them with `theory-volume-template` and `codex-theory-ingest`, and checked the stated scope and byte correspondence. No additional agent or reviewer was commissioned. The Pro and Codex reviews retain their actual distinct scopes; no claim of historical novelty, Lean/kernel verification, freezing or official entropy-score acceptance is made. The unconditional score tends to $6/(1+b)$ and reaches every fixed threshold below six. Genuine strict-excess seeds, the exact values of $C(2),C(3)$, and general strict-excess recomputed-benchmark control remain open.
+
+## 追加锚（本行以下为增补区）

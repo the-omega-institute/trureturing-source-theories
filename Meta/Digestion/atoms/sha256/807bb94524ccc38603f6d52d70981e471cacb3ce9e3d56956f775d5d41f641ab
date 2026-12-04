@@ -1,0 +1,10 @@
+## 346. Exact label loss and one-copy improvement
+
+For $m\ge2$ use $2m$ signed labels $(j,s)$, $1\le j\le m$, and set
+
+$$
+S_m=\sum_{j=1}^m4^j,\qquad
+\beta_{j,s}=\frac{4^j}{2S_m},\qquad
+f_{j,s}=s t_m2^{-j},\qquad \alpha_{j,s}=\beta_{j,s}(1+f_{j,s}).
+$$
+

@@ -1,0 +1,197 @@
+The near-six obstruction with the actual recomputed Petz benchmark
+
+This sharpens ../petz-high-score-collective-obstruction-20261205/proof.txt.
+Its classical-label construction and dimension estimate apply to the
+actual experiment (M rho, Y_M), with Y_M recomputed from M sigma, for
+every environment-only per-copy encoder, including those that mix the
+original two-flag core and added labels. Faithful pairs, arbitrary finite
+per-copy dimensions, different independent encoders across copies, and any
+common collective decoder are included. Use the same near-six threshold,
+loss window, explicit positive reverse-deficiency gap and linear lower
+bound on dimension in that proof. The encoder keeps the retained qubit.
+
+1. Second-order relative loss for one fixed qubit marginal
+
+Use the same two-flag core and pure P=pp*, p=(1,1)/sqrt(2).
+For q_0=1-tau, q_1=tau, put x=q_0/2, y=q_1/2. On each flag,
+the unperturbed reference is A0=diag(x,y) and the signed perturbation
+is +/- epsilon H0, with H0=[[2x,2 sqrt(xy)],[2 sqrt(xy),0]].
+The core true loss equals
+
+  -(1/2)sum_(±) <p,(log(A0±epsilon H0)-log A0)p>.
+
+At fixed tau>0 its coefficient at epsilon^2 is the expectation of
+the operator integral of R H0 R H0 R, with R=(A0+tI)^(-1) and
+0<t<infinity. This follows from the resolvent formula for log and
+the cancellation of the two signs. Write r_x=(x+t)^(-1), r_y=(y+t)^(-1).
+The 00, 11 and 01 entries of the integral's integrand are
+
+  4 x^2 r_x^3+4xy r_x^2 r_y,  4xy r_x r_y^2,
+  4x sqrt(xy) r_x^2 r_y.
+
+The expectation contributes 1 from the first diagonal term.
+The second diagonal contributes 2xy integral r_x r_y^2 ->2,
+by t=yu and dominated convergence with integrable bound (1+u)^(-2).
+The other terms vanish since integral r_x^2 r_y=O(1+|log y|) for
+x bounded away from zero and infinity. Thus the coefficient of
+epsilon^2 tends to 3 as tau decreases to zero, even in the order
+where epsilon goes to zero first at fixed tau.
+
+The coefficient also has a uniform remainder. Put
+K_t=R^(1/2) H0 R^(1/2). Its norm is bounded by ||C|| times 2,
+since H0=A0^(1/2) (2C) A0^(1/2) for the C in section 2.
+The averaged inverse after plus/minus perturbation has exact
+normalized increment epsilon^2 K_t^2 (I-epsilon^2 K_t^2)^(-1).
+In Loewner order this lies between epsilon^2 K_t^2 and
+epsilon^2 K_t^2/(1-4 epsilon^2||C||^2). Integrating against p
+in the log resolvent gives those same two scalar factors for
+the exact loss relative to its quadratic coefficient. Thus
+Delta_C/epsilon^2 ->3 on every joint path tau,epsilon->0.
+
+2. Uniform amplitude bound after arbitrary physical core mixing
+
+An environment-only encoder on the core and extra labels maps the
+two inputs |±><±| tensor beta to output densities T_±. Put
+omega=(T_++T_-)/2 and J=T_+-T_-, so -2 omega<=J<=2 omega.
+After compression the source with unperturbed label law beta is
+P tensor omega. The compressed reference is exactly
+
+  sigma_T=A+epsilon H,
+  A=Q tensor omega,
+  H=(Q^(1/2) C Q^(1/2)) tensor J,  C=[[1,1],[1,0]].
+
+These formulas use only linearity and the original physical factors.
+All computations restrict omega to its support, which supports T_±.
+Let X_e=sqrt(A+epsilon H), X_0=sqrt(A). With
+V=|Q^(-1/2)p> tensor I, let F_e=X_e V and F_0=X_0 V.
+Their left Grams are precisely the recomputed benchmark and the
+compressed unperturbed-label source. Both amplitudes have unit HS
+norm by the actual common marginal Q. Thus the fidelity of their
+left Grams is at least 1-||F_e-F_0||_HS^2/2.
+
+To control the Taylor remainder independently of the encoder's
+smallest eigenvalue, write H=A^(1/2) K A^(1/2) on the support.
+Here ||K||<=2||C||, an absolute bound. The root resolvent identity
+gives X_e-X_0=epsilon L - epsilon^2 R_e with
+
+  L=(1/pi) integral t^(1/2)(A+tI)^(-1) H (A+tI)^(-1) dt,
+  R_e=(1/pi) integral t^(1/2)(A+tI)^(-1) H
+           (A+epsilon H+tI)^(-1) H (A+tI)^(-1) dt.
+
+Choose |epsilon|||K||<=1/2. Then
+H(A+epsilon H+tI)^(-1)H<=2 H A^(-1)H<=2||K||^2 A.
+The scalar root integral derivative is
+(1/pi) integral t^(1/2)(A+tI)^(-1)A(A+tI)^(-1)dt=sqrt(A)/2.
+Consequently 0<=R_e<=||K||^2 sqrt(A). Eigenvalue monotonicity
+for positive matrices gives ||R_e||_HS<=||K||^2 because Tr A=1.
+Multiplication by V costs at most ||Q^(-1/2)p||. In particular
+||R_e V||_HS=O(tau^(-1/2)) uniformly in all encoders.
+
+For the derivative use the explicit Sylvester solution
+X_0 L+L X_0=H. In an eigenbasis of omega write x_j=sqrt(lambda_j),
+z=sqrt(q_1/q_0) and J_jk=x_j x_k K'_jk, with K' Hermitian of
+norm <=2. From the two output retained coordinates one obtains
+
+  ||LV||_HS^2 = (1/2)sum_(j,k) |J_jk|^2
+    [(1/(x_j+x_k)+1/(x_j+z x_k))^2
+                          + z^2/(z x_j+x_k)^2].
+
+Set u=x_j/(x_j+x_k), v=x_k/(x_j+x_k), so u+v=1.
+For the first term increase its second reciprocal to 1/x_j.
+After multiplication by x_j^2 x_k^2 and symmetrization of j,k,
+its average is at most (9/8)(x_j^2+x_k^2). Indeed the needed
+scalar inequality is
+
+  v^2(1+u)^2+u^2(1+v)^2 <= (9/4)(u^2+v^2).
+
+With w=uv in [0,1/4], the left side equals 1+2w^2 and the
+right side equals (9/4)(1-2w), so it follows from monotonicity
+and equality at w=1/4. The second term in the derivative,
+after multiplying by x_j^2 x_k^2, is at most z^2 x_j^2.
+Since |K'_jk|^2 is symmetric and each row has sum <=4,
+the exact derivative estimate is
+
+  ||LV||_HS^2 <= 9/2 + 2 z^2.
+
+Taking tau->0 and epsilon/sqrt(tau)->0 makes the uniform
+upper bound on the fidelity deficit (9/4+o(1)) epsilon^2.
+There is no eigenvalue lower bound on the encoded environment,
+and no comparison with a forwarded unencoded square root is used.
+
+3. Sharp original witness in the same order of limits
+
+In the unencoded core omega=I_2/2 and J=diag(1,-1).
+At fixed tau the derivatives of the two return columns in the
+original flag blocks are +/- the vector
+
+  v_tau=(1/2+1/(1+z), z/(1+z)).
+
+This follows either from the Sylvester formula or the direct
+two-by-two square root. The common unperturbed column is p/sqrt(2).
+Each differentiated projector difference has trace norm
+2||v_tau||/sqrt(2), since for real unit p the two eigenvalues
+of pv*+vp* are <p,v>±||v||. Hence the norm squared of the
+total return difference, divided by epsilon^2, tends to
+8||v_tau||^2 at fixed tau and then to 18 as tau goes to zero.
+For root fidelity the original real overlaps are positive for
+small epsilon. Thus the exact identity with the two concatenated
+unit amplitude vectors gives (1-F_C)/epsilon^2 -> ||v_tau||^2
+at fixed tau, and then ->9/4. Part 1 similarly gives
+Delta_C/epsilon^2 ->3. Choose a sequence tau_m->0 and, for each
+fixed tau_m, epsilon_m small enough to obtain all three
+asymptotics, epsilon_m/sqrt(tau_m)->0, and the loss cutoff needed
+for the dyadic label scale. All parameters stay positive.
+
+In particular one may take tau_m=m^(-2), epsilon_m=2^(-m)/m.
+The uniform log remainder above and root remainder of section 2
+give all the stated asymptotics on this explicit schedule. The
+maximal label scale 1/m has relative loss at least
+3*4^(-m)/(8m), exceeding b Delta_C for all large m, so the exact
+budget equality can be imposed. After the faithful smoothing
+below, Delta_m remains comparable to 4^(-m)/m^2. Therefore the
+linear lower bound on k_m in the number of dyadic scales is
+also a lower bound of order log(1/Delta_m), with the same
+order sufficient by keeping the original 4m dimensions.
+
+For a faithful source replace P by P_mu=(1-mu)P+mu I/2 and
+keep equal input flag weights, leaving the reference unchanged.
+Choose mu>0 at each finite core so that continuity of its actual
+relative entropies supplies an o(epsilon_m^2) loss correction,
+and also mu=o(epsilon_m^2). All three asymptotics persist.
+In fact the shift of either output (source or recomputed return)
+has trace norm <=2mu by CPTP contraction, uniformly in every
+encoder and for the recomputed return as an affine function of
+the true P. Hence their Bures shifts are O(sqrt(mu)), uniformly.
+The above upper on the fidelity deficit is preserved because
+the original Bures distance is O(epsilon_m) and sqrt(mu)=o(epsilon_m).
+
+4. Attach the same labels and retain the true compressed benchmark
+
+Apply the exact dyadic construction in the preceding proof, with
+delta_m=b Delta_C and Delta_m=(1+b)Delta_C. Use that proof's actual
+physical equal-core source, fixed reference and block Petz formula.
+For any encoder, its true compressed source differs from its
+compressed unperturbed-label source by one-copy root fidelity
+deficit at most 4 beta_* d_out, by the same encoded profile
+argument. The actual compressed reference uses beta and is exactly
+the A+epsilon H above, regardless of the label perturbation of
+the source. The genuine compressed retained marginal is P_mu.
+Thus the recomputed Y_M is exactly the output whose Bures distance
+from the unperturbed-label source is bounded in parts 2 and 3.
+
+For N_m Delta_m -> lambda, the compressed separation, for k=o(m),
+has uniform upper limit sqrt(2-2 c_0), with
+c_0=exp(-3 lambda/[4(1+b)]). This uses the product of the
+one-copy root fidelities and the Bures triangle inequality.
+The actual uncompressed experiment has limiting separation
+sqrt(2-2 c_0 c_1), c_1=exp(-b lambda/[4(1+b)]), exactly as before.
+Consequently the same positive gap g, the same g^2/8 lower
+bound on common reverse half-trace error, and the quantitative
+linear dimension lower bound all hold for the true recomputed
+compressed experiment and arbitrary per-copy encoder mixtures.
+The one-copy label erasure and actual score properties are unchanged.
+
+The conditional strict-excess transfer in the preceding proof was for
+forward images. For a different strict-excess seed, promotion to
+arbitrary recomputed benchmarks would require a suitable uniform
+estimate replacing the specific compressed core estimate proved here.

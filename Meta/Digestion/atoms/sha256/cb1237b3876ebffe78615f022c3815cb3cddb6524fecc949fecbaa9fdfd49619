@@ -1,0 +1,51 @@
+**Lemma 347.1 (Arbitrary physical core mixing).** For every environment encoder $T$, let $M=\operatorname{id}_R\otimes T$, $\Omega=M(\rho_C\otimes\beta_m)$ and $Z=\mathcal R_{M\sigma_m,Q_m}(P_m)$. Uniformly in the encoder, its finite output dimension and its output spectrum,
+
+$$
+1-F(\Omega,Z)\le(\tfrac94+o(1))\epsilon_m^2.
+$$
+
+Proof. First take the pure $P$. Put $T_s=T(|s\rangle\langle s|\otimes\beta_m)$, $\omega=(T_++T_-)/2$ and $J=T_+-T_-$. Then $-2\omega\preceq J\preceq2\omega$, and linearity gives the actual compressed reference and unperturbed-label source
+
+$$
+M\sigma_m=A+\epsilon H,\quad A=Q\otimes\omega,\quad
+H=(Q^{1/2}CQ^{1/2})\otimes J,\quad \Omega=P\otimes\omega.
+$$
+
+Restrict to $\mathbb C^2\otimes\operatorname{supp}\omega$, which supports both $T_s$. There $H=A^{1/2}KA^{1/2}$ with $\|K\|\le2\|C\|$. Write $X_\epsilon=\sqrt{A+\epsilon H}$, $X_0=\sqrt A$, $V=|Q^{-1/2}p\rangle\otimes I$ and $F_\epsilon=X_\epsilon V$, $F_0=X_0V$. Their left Grams are exactly $Z,\Omega$, and the actual marginal $Q$ makes both Hilbert–Schmidt norms one. The amplitude overlap therefore gives
+
+$$
+1-F(Z,\Omega)\le\tfrac12\|F_\epsilon-F_0\|_{\rm HS}^2.
+$$
+
+For $|\epsilon|\|K\|\le1/2$, the root resolvent identity is
+
+$$
+X_\epsilon-X_0=\epsilon L-\epsilon^2R_\epsilon,\qquad
+L=\frac1\pi\int_0^\infty t^{1/2}(A+tI)^{-1}H(A+tI)^{-1}\,dt,
+$$
+
+$$
+R_\epsilon=\frac1\pi\int_0^\infty t^{1/2}(A+tI)^{-1}H
+(A+\epsilon H+tI)^{-1}H(A+tI)^{-1}\,dt.
+$$
+
+Since $A+\epsilon H\succeq A/2$, the middle product is at most $2HA^{-1}H\preceq2\|K\|^2A$. The scalar root derivative integral then gives $0\preceq R_\epsilon\preceq\|K\|^2\sqrt A$. Eigenvalue monotonicity yields $\|R_\epsilon\|_{\rm HS}\le\|K\|^2$ since $\operatorname{Tr}A=1$, and hence $\|R_\epsilon V\|_{\rm HS}=O(\tau^{-1/2})$. This bound has no dependence on the smallest positive eigenvalue of $\omega$.
+
+For the linear term solve $X_0L+LX_0=H$. In an eigenbasis of $\omega$, write its eigenvalues as $x_j^2>0$, $J_{jk}=x_jx_kK'_{jk}$, $\|K'\|\le2$, and $z=\sqrt{q_1/q_0}$. Direct substitution gives
+
+$$
+\|LV\|_{\rm HS}^2=\frac12\sum_{j,k}|J_{jk}|^2
+\left[\left(\frac1{x_j+x_k}+\frac1{x_j+zx_k}\right)^2
++\frac{z^2}{(zx_j+x_k)^2}\right]\le\frac92+2z^2.
+$$
+
+Indeed, increase the second reciprocal in the square to $1/x_j$ and symmetrize $j,k$. With $u=x_j/(x_j+x_k)$, $v=1-u$, the needed scalar inequality is
+
+$$
+v^2(1+u)^2+u^2(1+v)^2\le\tfrac94(u^2+v^2).
+$$
+
+Writing $w=uv\in[0,1/4]$, this is $1+2w^2\le(9/4)(1-2w)$, whose difference is decreasing and zero at $1/4$. It gives the symmetrized bound $(9/8)(x_j^2+x_k^2)$. The remaining term is at most $z^2x_j^2$. Now $|K'_{jk}|^2$ is symmetric, each row sums to at most four, and $\sum_jx_j^2=1$, proving the claimed derivative bound.
+
+Thus the amplitude remainder is $O(\epsilon^2/\sqrt\tau)=o(\epsilon)$ on the explicit schedule, and $1-F(Z,\Omega)\le(9/4+o(1))\epsilon_m^2$. Faithful smoothing changes both states by $O(\sqrt{\mu_m})=o(\epsilon_m)$ in Bures distance, uniformly by §345's two CPTP contraction arguments. It preserves the estimate. In particular $Z$ is computed from $M\sigma_m$ itself; no covariance assertion $Z=MY_m$ is used.
+

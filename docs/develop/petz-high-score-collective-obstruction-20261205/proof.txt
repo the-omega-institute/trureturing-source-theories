@@ -1,0 +1,202 @@
+High-score ordinary Petz data with a collective dimension obstruction
+
+Fix any 0<a<6 and any lambda>0. There are actual faithful rank-two
+retained pairs (rho_m,sigma_m) with arbitrary finite classical label
+environment and actual ordinary return Y_m such that
+
+  Delta_m -> 0,     ||rho_m-Y_m||_1^2 / Delta_m > 6-a,
+  N_m Delta_m -> lambda.
+
+All distances below use half trace norm when denoted d_tr. The loss
+Delta is the actual difference of Umegaki entropies under the retained
+partial trace. Erasing the added labels uses an environment of dimension
+two. Its completed ordinary reference decoder has one-copy error
+o(sqrt(Delta_m)), sends the compressed benchmark back exactly, and
+increases the one-copy score for all sufficiently large m.
+
+Nevertheless, for the physical binary experiment (rho_m,Y_m), every
+environment-only CPTP encoder of any fixed per-copy output dimension k,
+applied independently to the N_m copies, leaves a positive lower bound
+on reverse deficiency, uniformly over the encoders and all common
+collective decoders with full access to retained registers. Here the
+encoded states are the actual forward images of both hypotheses.
+For encoders acting only on the extra labels the same assertion holds
+with the ordinary Petz benchmark recomputed after encoding, since it
+equals the forward image. The alternative compressed experiment that
+recomputes the benchmark after an arbitrary core-mixing encoder is a
+separate question.
+
+1. A faithful core with both sharp trace and root-fidelity asymptotics.
+
+Take the explicit two-flag family from the sharp pure-retained theorem
+in ../petz-pure-retained-sharp-six-next-proof.txt, in retained-first
+order. Use p=(1,1)/sqrt(2), P=pp*, and the equal-flag source
+rho_C=diag(P,P)/2. Put Q_tau=diag(1-tau,tau) and take reference blocks
+
+  B_+ = Q_tau^(1/2) [[1/2+epsilon,epsilon],[epsilon,1/2]] Q_tau^(1/2),
+  B_- = Q_tau^(1/2) [[1/2-epsilon,-epsilon],[-epsilon,1/2]] Q_tau^(1/2).
+
+For sufficiently small epsilon>0 and 0<tau<1/2 these are faithful
+and sum to Q_tau. The actual return has flag blocks y_i y_i* with
+y_i=B_i^(1/2) Q_tau^(-1/2) p. The established sharpness calculation
+gives, in the ordered tau->0 then epsilon->0 limit,
+
+  Delta_C = 3 epsilon^2+O(epsilon^4),
+  ||rho_C-Y_C||_1^2 = 18 epsilon^2+O(epsilon^3).
+
+In these expressions the expansions are of the initial tau limits.
+The two-by-two square-root calculation in the same proof gives, in
+that initial limit, writing i=+1,-1 and b_i=1/2+i epsilon,
+
+  y_i = (sqrt(b_i) p_0+i epsilon p_1/sqrt(b_i),
+          sqrt(1/2-epsilon^2/b_i) p_1)
+      = p/sqrt(2)+i epsilon (3/2,0)+O(epsilon^2).
+
+Here i is a real flag sign. For sufficiently small epsilon all the
+real overlaps with p are positive. Thus direct-sum root fidelity is
+F_C=sum_i <p/sqrt(2),y_i>. Both concatenated amplitudes are unit
+vectors. The exact squared-distance identity gives in the initial limit
+
+  1-F_C = (1/2) sum_i ||y_i-p/sqrt(2)||^2
+         = (9/4) epsilon^2+O(epsilon^3).
+
+In particular the ratio (1-F_C)/Delta_C tends to 3/4, alongside
+the trace score tending to 6. At each strictly positive epsilon
+choose tau sufficiently small to approximate all these limits at
+error o(epsilon^2) for the loss and the fidelity deficit, and
+o(epsilon) for the trace distance. For faithfulness, at each finite
+pair mix P with an arbitrarily small positive amount of I/2, using
+the same actual equal-flag product source. At fixed finite epsilon
+and tau, relative entropy and the ordinary return are continuous
+in the source and its retained marginal because Q and the original
+reference are faithful. Choose the mixing error small enough to
+preserve each scaled limit and positive loss. This yields a faithful
+core sequence with arbitrarily fast decreasing positive Delta_C.
+The degree of spectral collapse does not affect the calculation.
+
+2. The actual added labels and the one-copy compression.
+
+Choose a fixed b>0 so small that 6/(1+b)>6-a. For m>=2 put
+S_m=sum_(j=1)^m 4^j and use labels (j,sign) with reference weights
+beta_(j,sign)=4^j/(2 S_m). Let f_(j,sign)=sign t_m 2^(-j),
+where 0<t_m<=1/m. Their mean is zero and
+
+  V_m=E_beta f^2=t_m^2 m/S_m,
+  beta_*=sup_(u>0) u^2 P_beta(|f|>u) <= 4 t_m^2/(3 S_m),
+  E_beta |f| = (t_m/S_m) sum_(j=1)^m 2^j.
+
+The weak-moment bound follows by summing a geometric series through
+the largest index with t_m 2^(-j)>u. The new actual distribution is
+alpha_j=beta_j(1+f_j), using j also for signed labels. It is faithful.
+Its relative entropy delta_m is a continuous strictly increasing
+function of positive t_m. Indeed averaging the binary sign pair gives
+h(x)=((1+x)log(1+x)+(1-x)log(1-x))/2, with h(0)=h'(0)=0 and
+h''(x)=1/(1-x^2). Thus delta_m>=V_m/2, and uniformly
+
+  delta_m=(1+o(1))V_m/2,
+  1-F(alpha_m,beta_m)=(1+o(1))V_m/8.
+
+The latter follows from the Taylor expansion of sqrt(1+f) and zero
+mean, with error O(||f||_infty V_m). Choose core loss sufficiently
+small at each m that b Delta_C < m/(2 S_m m^2). The choice t_m<=1/m
+can then enforce delta_m=b Delta_C exactly, by continuity and the
+lower bound at t_m=1/m. All core asymptotics may be preserved at once.
+
+Define rho_m=rho_C tensor alpha_m and sigma_m=sigma_C tensor beta_m.
+Their actual retained marginals equal those of the core. The ordinary
+Petz formula gives exactly Y_m=Y_C tensor beta_m. Tensor relative
+entropy gives Delta_m=Delta_C+delta_m=(1+b)Delta_C. Partial trace
+contraction of the full trace norm gives a limiting score lower bound
+6/(1+b), so after starting sufficiently far out every score exceeds
+6-a. Set N_m=floor(lambda/Delta_m). For the label erasure, the
+recomputed benchmark is exactly Y_C and the completed reference
+decoder simply appends beta_m, preserving the benchmark exactly.
+Its source error is E_beta |f|. By the geometric sum bound,
+(E_beta |f|)^2/V_m=O(1/m); thus its error is o(sqrt(Delta_m)).
+The compressed score tends to six. In fact it is strictly larger
+eventually, since ||rho_m-Y_m||_1 differs from the core distance by
+at most E_beta |f|, giving the uncompressed score limit 6/(1+b).
+
+3. All bounded-dimension forward encoders and the collective lower.
+
+For any environment-only CPTP T_m with output dimension k, write M_m
+for its product with the retained identity. The encoded unperturbed
+label source omega is M_m(rho_C tensor beta_m). The encoded actual
+source is omega+X, with X=sum_j beta_j f_j tau_j and
+tau_j=M_m(rho_C tensor |j><j|). These are actual density operators on
+a space of dimension d_out<=2k, irrespective of how the core and labels
+were mixed. For a common output effect B, let p=Tr(B omega),
+x=Tr(B X). Since tau_j<=I, for any u>0
+
+  |x| <= u p+(2 beta_*/u)Tr B .
+
+Indeed E |f|1_(|f|>u)<=u P(|f|>u)+int_u^infty P(|f|>v)dv
+<=2 beta_*/u. Optimize u, and sum the resulting inequality over
+any POVM. One obtains sum_y x_y^2/p_y<=8 beta_* d_out, with the
+zero-p terms zero. The measured square-root difference is at most
+this sum. By the variational characterization of quantum root
+fidelity, 1-F(omega+X,omega)<=4 beta_* d_out. This is the
+dimension-bound mechanism of the pinned multiscale proof applied
+to the actual encoded core-and-label states.
+
+Since N_m V_m is bounded and beta_*/V_m=O(1/m), the N_m-copy
+Bures distance from the compressed source to omega^(tensor N_m)
+tends to zero, uniformly for bounded k. The same argument permits
+k=o(m), even with different per-copy encoders of dimensions bounded
+by k: multiply their fidelities and use 1-product F<=sum(1-F).
+Processing omega and M_m Y_m from rho_C tensor beta_m and
+Y_C tensor beta_m gives Bures distance at most
+sqrt(2-2 F_C^(N_m)) by fidelity monotonicity. By the triangle
+inequality, the compressed binary experiment has upper limiting
+Bures separation sqrt(2-2 c_0), where
+
+  c_0=exp(-3 lambda/[4(1+b)]).
+
+The actual uncompressed root fidelity equals
+F_C^(N_m) F(alpha_m,beta_m)^(N_m), and tends to c_0 c_1 with
+
+  c_1=exp(-b lambda/[4(1+b)]).
+
+The limiting difference
+  g=sqrt(2-2 c_0 c_1)-sqrt(2-2 c_0)
+is strictly positive. If a common reverse decoder has maximal
+half-trace error epsilon_m on the full pair, Bures contractivity,
+triangle inequality and 1-F<=d_tr give
+g-o(1)<=2 sqrt(2 epsilon_m). Hence liminf epsilon_m>=g^2/8,
+uniform over fixed dimensions and arbitrary collective decoders.
+More quantitatively, for maximum per-copy output dimension k_m,
+the label contribution to compressed Bures separation is at most
+sqrt((64/3) N_m V_m k_m/m), by summing 8 beta_* d_out over
+copies. Since N_m V_m -> 2b lambda/(1+b), any limiting reverse
+error at most epsilon_0<g^2/8 requires
+
+  liminf k_m/m >= 3(1+b)(g-2 sqrt(2 epsilon_0))^2/(128 b lambda).
+
+This and the uncompressed environment dimension 4m give the
+matching linear dimension order at every such target precision.
+For an encoder acting only on the labels, M_m sigma_m equals
+sigma_C tensor T_m(beta_m), so its recomputed return is
+Y_C tensor T_m(beta_m)=M_m Y_m exactly. More generally the same
+bound applies if the recomputed and forward benchmark differ
+by Bures o(sqrt(Delta_m)) per copy, by tensoring and the triangle
+inequality. A hypothesis on this agreement is needed for this argument
+when the encoder can also act on the core.
+
+4. Conditional transfer to strict excess.
+
+Parts 2 and 3 apply to any genuine fixed-size physical core sequence
+with Delta_C->0, liminf score>s_*>0 and bounded
+(1-F_C)/Delta_C. If necessary pass to a subsequence on which that
+last ratio converges to c<infty and choose the loss subsequence as
+small as required in part 2. Replace 3/4 by c in c_0. If the core
+has scores uniformly above 6+eta, small fixed b preserves any
+specified lower threshold strictly between 6 and 6+eta. This gives
+the same collective obstruction conditional on such genuine seeds.
+The proved unconditional family reaches every fixed neighborhood
+below six. Its obstruction constant depends on that neighborhood.
+
+Provenance. The core is the exact original ordinary Petz two-flag
+sharpness family. The likelihood/Fisher dimension mechanism is
+adapted from the stored ordinary Petz multiscale result and uses its
+actual encoded state profile. The new theorem combines both at
+the same positive true-loss scale.

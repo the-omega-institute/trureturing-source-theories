@@ -1,0 +1,11 @@
+## 344. Near-six actual Petz data with a collective obstruction
+
+This batch continues Theory `83359950ec20b4fba56397e56bafc283906e3a7b` after §343. That section's entropy-loss boundary describes its own return-comparison increment. Here the actual source, original entropy loss and genuinely recomputed compressed benchmark are treated together. Sections 345–348 prove the construction and its dimension order; §349 limits the separate conditional strict-excess transfer. Earlier bytes and claims remain historical.
+
+Use retained-first order, natural logarithms, $D(\rho\|\sigma)=\operatorname{Tr}\rho(\log\rho-\log\sigma)$, root fidelity $F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$, Bures distance $d_B=\sqrt{2-2F}$ and half-trace distance $d_{\rm tr}=\|\rho-\sigma\|_1/2$. For $P=\operatorname{Tr}_E\rho$ and faithful $Q=\operatorname{Tr}_E\sigma$, the ordinary return and original loss mean exactly
+
+$$
+Y=\mathcal R_{\sigma,Q}(P)=\sigma^{1/2}(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sigma^{1/2},\qquad
+\Delta=D(\rho\|\sigma)-D(P\|Q).
+$$
+
