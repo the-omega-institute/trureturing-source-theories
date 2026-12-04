@@ -1,0 +1,374 @@
+#### Supplied `receipt.json` (exact JSON)
+
+```json
+{
+  "status": "PASS",
+  "closed_q_interval": [
+    "629/10000",
+    "643/10000"
+  ],
+  "accepted_s_cells": 1893,
+  "tested_s_cells": 3779,
+  "accepted_v_tiles": 21780,
+  "tested_v_tiles": 26523,
+  "discarded_partial_v_covers": 0,
+  "max_s_depth": 14,
+  "max_v_depth": 4,
+  "accepted_tiles_by_method": {
+    "tilted_dual": 549,
+    "variable_warm": 8930,
+    "joint_energy": 10381,
+    "cold_original_1": 1024,
+    "cold_original_2": 896
+  },
+  "exact_sv_area_by_method": {
+    "tilted_dual": "435829/20480000",
+    "variable_warm": "11609871/8192000000",
+    "joint_energy": "2179617/8192000000",
+    "cold_original_1": "1/50000",
+    "cold_original_2": "1/62500"
+  },
+  "exact_total_sv_area": "23/1000",
+  "exact_total_sqv_volume": "161/5000000",
+  "minimum_lower_exact": "11038925794959623/100000000000000000000000",
+  "minimum_s_v_cell": [
+    "9263/4096000",
+    "37073/16384000",
+    "0",
+    "4/5"
+  ],
+  "minimum_detail": {
+    "method": "tilted_dual"
+  },
+  "minimum_by_method": {
+    "tilted_dual": {
+      "lower_exact": "11038925794959623/100000000000000000000000",
+      "s_v_cell": [
+        "9263/4096000",
+        "37073/16384000",
+        "0",
+        "4/5"
+      ]
+    },
+    "variable_warm": {
+      "lower_exact": "114686199582101353/1000000000000000000000000",
+      "s_v_cell": [
+        "2273/1280000",
+        "1137/640000",
+        "17/20",
+        "22/25"
+      ]
+    },
+    "joint_energy": {
+      "lower_exact": "123565465810673789/1000000000000000000000000",
+      "s_v_cell": [
+        "1211/1280000",
+        "303/320000",
+        "7/10",
+        "4/5"
+      ]
+    },
+    "cold_original_1": {
+      "lower_exact": "1/50000",
+      "s_v_cell": [
+        "1/1250",
+        "41/51200",
+        "19/20",
+        "49/50"
+      ]
+    },
+    "cold_original_2": {
+      "lower_exact": "1/100000",
+      "s_v_cell": [
+        "3/2500",
+        "123/102400",
+        "49/50",
+        "1"
+      ]
+    }
+  },
+  "gain_range": [
+    "0",
+    "97033/1000000"
+  ],
+  "energy_cells": 20629,
+  "cold_energy_cells": 10615,
+  "max_energy_depth": 11,
+  "minimum_cold_q_derivative_exact": "1533080831485586124253/250000000000000000000000",
+  "partition_sha256": "3988ba38ecceb64a8fc53361d285fe079f4af1fe9028c514a4002b55117a3ec1",
+  "strict_full_fiber_margin": "1/10000000",
+  "verification": "analytic physical signed proof plus exact rational interval replay; no Lean or official acceptance claim",
+  "root_odds": [
+    2,
+    16
+  ],
+  "physical_jumps": [
+    "|0><1| tensor I",
+    "diag(1,-1) tensor |0><1|"
+  ],
+  "scope": "all complex trace-one PSD two-mode densities; all warm occupations and energies, joint multiplicities, phases and ranks 1-4",
+  "predecessor_closed_q_interval": [
+    "643/10000",
+    "271/4000"
+  ],
+  "predecessor_strict_margin": "1/10000000",
+  "combined_closed_q_interval": [
+    "629/10000",
+    "271/4000"
+  ],
+  "lower_endpoint_extension": "7/5000",
+  "provenance_audit": {
+    "status": "PASS",
+    "unchanged_inherited_functions": {
+      "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+      "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+      "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+      "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+      "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+      "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+      "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+      "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+      "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+      "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+      "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+      "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+      "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+      "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52"
+    },
+    "verbatim_cold_prefix_ast_sha256": "20ca9c3beb3322c15e5c169c418e28f1a45359c4e4cc009472869f172750de2d",
+    "additional_unchanged_functions": {
+      "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+      "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+      "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+      "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+      "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557",
+      "tile_cover": "5422b750e4e8e885597fda612ad2c21a521781212bbb76543cc13ef37020a168"
+    }
+  },
+  "source_read_audit": {
+    "versioned_read_checks": [
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+        "working_file_equal_to_pin": true
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+        "working_file_equal_to_pin": true
+      }
+    ],
+    "predecessor_artifacts": {
+      "../next-wu-explicit-cold-warm-deficit-20261204/proof.txt": "a72a7b448fbb98f1561790345a467e2ba3e9573279014604266cbf11c3a2d341",
+      "../next-wu-explicit-cold-warm-deficit-20261204/replay.py": "c3a577dd35fb5b4d825036b86a927ca5761cd7af284fb38c8bc32aad9600322e",
+      "../next-wu-explicit-cold-warm-deficit-20261204/receipt.json": "d8381d931e4784328e83b31800fab71881c7ceac7298d48a66d08bba3f5f32db"
+    },
+    "inherited_source_read_audit": {
+      "versioned_read_checks": [
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+          "bytes": 304582,
+          "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+          "working_file_equal_to_pin": true
+        },
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+          "bytes": 130406,
+          "sha256": "cecc4f68ee933eca57a6402a8b881800ca19395c278f99fe287170beb05beccb",
+          "working_file_equal_to_pin": true
+        },
+        {
+          "repository": "/Users/macstudio/omega/trureturing",
+          "pin": "215ec50cd34bbfafe3a88b03651ff473afb5e2ad",
+          "path": "D5/S3/Quantum/Semigroups/TwistedTwoModeOUComparison.lean",
+          "bytes": 6232,
+          "sha256": "c4666606e3304a2a1009214ef36ee7ae5efddeae417b92a5e75f954ab7a9422b",
+          "working_file_equal_to_pin": true
+        }
+      ],
+      "artifact_sha256": {
+        "../next-wu-cold-warm-lower-fibers-20261204/proof.txt": "64bff000199398577ba05d0c587b367fd2f6f673417923d100e5a365502de12f",
+        "../next-wu-cold-warm-lower-fibers-20261204/replay.py": "7c0302f7993127fdbbbc1a40b480a71516bc52129fef705a3ee145a900499e9c",
+        "../next-wu-cold-warm-lower-fibers-20261204/receipt.json": "569e0571ab83de2d5fdf6e4a442993b340cc953ce3e0841e00e00ad66a7b6da4",
+        "../next-wu-cold-warm-combined-fibers-20261204/proof.txt": "6ae7d67f2dbf4526df6824e8683c5bd467af4f82dc01a0ba9cbfa9c42f5ce9d8",
+        "../next-wu-cold-warm-combined-fibers-20261204/replay.py": "36acc97ce4b86c97627f23894b96411e5ff7720d8f87da5c8c8c72a57bf44356",
+        "../next-wu-cold-warm-combined-fibers-20261204/receipt.json": "2c685c19c6823771d91375069711b923d9bddeb44e1f917267802d5156aade93",
+        "../next-wu-conditional-power-ancilla-obstruction-20261203/audit/wu-v1-Arakiv2_copy.tex": "c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c"
+      },
+      "paper": {
+        "author": "Jinsong Wu",
+        "title": "Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups",
+        "version": "arXiv:2610.33686v1",
+        "url": "https://arxiv.org/html/2610.33686v1#S3.E54",
+        "checked_tex_labels": [
+          "qubit:entropy",
+          "qubit:energy",
+          "qubit:main-theorem",
+          "spin:relations",
+          "spin:state",
+          "spin:Sblocks",
+          "spin:factor",
+          "con:hyper",
+          "same:spin-lsi",
+          "same:alpha"
+        ],
+        "scope": "Cubic exponent s=3, cap beta=12 log 2, two CAR signs -1, root odds 2 and 16; not the deformation q in the paper title. The finite signed-spin LSI is a sufficient condition for Conjecture 3.14, not the full conjecture."
+      }
+    }
+  },
+  "inherited_all_energy_sectors": [
+    {
+      "name": "cold_original_1",
+      "s": [
+        "1/1250",
+        "3/2500"
+      ],
+      "v": [
+        "19/20",
+        "1"
+      ],
+      "q": [
+        "1/25",
+        "17/250"
+      ],
+      "strict_margin": "1/50000"
+    },
+    {
+      "name": "cold_original_2",
+      "s": [
+        "3/2500",
+        "1/500"
+      ],
+      "v": [
+        "49/50",
+        "1"
+      ],
+      "q": [
+        "1/25",
+        "17/250"
+      ],
+      "strict_margin": "1/100000"
+    }
+  ],
+  "inherited_sector_certificates_newly_replayed": false,
+  "excluded_sector": "cold_extra_B: q>=8/125 does not contain the new whole q slab",
+  "inherited_variable_gain_audit": {
+    "status": "PASS",
+    "directed_spectral_gap_derivative_identity": "PASS",
+    "entropy_dual_hypotheses": "PASS",
+    "uniform_warm_gain": {
+      "s": [
+        "7/5000",
+        "3/2000"
+      ],
+      "v": [
+        "22/25",
+        "47/50"
+      ],
+      "exact_gain": "15463/500000",
+      "simple_proved_energy_coefficient": "203/100",
+      "all_warm_energies": true
+    },
+    "same_point_improvement": {
+      "q": "657/10000",
+      "s": "143/100000",
+      "v": "91/100",
+      "old_warm_enclosure": [
+        "-170302271022411889/500000000000000000000000",
+        "-340604475278751953/1000000000000000000000000"
+      ],
+      "old_16_bin_cold_floor_enclosure": [
+        "-77929415606711911/200000000000000000000000",
+        "-389647078033559547/1000000000000000000000000"
+      ],
+      "new_gain": "36651/1000000",
+      "new_warm_enclosure": [
+        "10667607411452463111/500000000000000000000000",
+        "21335214889670998047/1000000000000000000000000"
+      ],
+      "new_strict_floor": "1/50000",
+      "interpretation": "sufficient estimates at the same coordinates, not physical attainment or a negative state"
+    }
+  },
+  "new_residual_coupling_audit": {
+    "status": "PASS",
+    "finite_residual_updates": 3,
+    "projection_identity": "p=||A_perp||^2+||F||^2+2u-2|Tr(LC)|^2",
+    "trace_identity": "t Tr(LC)=-Tr((A+F)C)",
+    "witness": {
+      "s": [
+        "14999/10000000",
+        "15001/10000000"
+      ],
+      "v": [
+        "8999/10000",
+        "9001/10000"
+      ],
+      "q": "629/10000",
+      "energy_ratio": [
+        "51/25",
+        "41/20"
+      ],
+      "old_joint_enclosure": [
+        "-18522066477783976633/1000000000000000000000000",
+        "-12867557232336621027/1000000000000000000000000"
+      ],
+      "new_joint_enclosure": [
+        "606899721489589604817/1000000000000000000000000",
+        "612331786142775091531/1000000000000000000000000"
+      ],
+      "identical_complete_recovery_enclosure": [
+        "25783311546471016753/500000000000000000000000",
+        "27004790924246810913/500000000000000000000000"
+      ],
+      "refined_residual_ratio_enclosure": [
+        "6354204807240266791693/125000000000000000000000",
+        "50871024992296505016503/1000000000000000000000000"
+      ],
+      "refined_cold_q_derivative_enclosure": [
+        "3135332061830651166567/250000000000000000000000",
+        "13081178293224741309031/1000000000000000000000000"
+      ],
+      "old_upper_less_than": "-1/100000",
+      "new_lower_greater_than": "3/5000",
+      "residual_ratio_upper_less_than": "51/1000",
+      "q_derivative_lower_greater_than": "1/80",
+      "interpretation": "uniform sufficient bin-floor comparisons; no physical attainment or negative state asserted"
+    },
+    "residual_usage": "only cold beta,tau,d; positive theta*ka*u remains total energy",
+    "variable_warm_gain": "unchanged predecessor",
+    "recovery": "unchanged max of old,Hellinger,KL"
+  },
+  "all_tile_floors_exceed": "11/100000000",
+  "large_energy_lower_exact": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+  "inherited_large_s_lower_exact": "72/512125",
+  "literal_CAR_audit": {
+    "warm_small_energy_cap": "21/5000",
+    "rare_block_norm_square_upper": "519/5000000",
+    "spectral_gap_lower": "7691/30000",
+    "crossing_off_norm_coefficient_lower": "223/125",
+    "proved_energy_gain_coefficient": "49/2304",
+    "used_energy_gain_coefficient": "unchanged predecessor variable coefficient and full 49/2304 where eligible",
+    "signed_CAR_and_Gibbs_ratios": "PASS",
+    "directed_scalar_ratio_identity": "PASS"
+  },
+  "elapsed_seconds_display_only": 84.66362287499942,
+  "python_version": "3.12.13",
+  "maximum_resident_set_size_platform_units": 47185920,
+  "resource_platform": "darwin",
+  "arithmetic": "integer and rational outward intervals, roots and logarithm series; no floating mathematical decisions",
+  "implementation": "standalone standard library; one process; bounded caches; reads only itself; no network, subprocesses or file writes",
+  "replay_sha256": "a1c4c2c2833ac445293a0b7093e1f645462e6212b9d706225c5a7aa241bc5830"
+}
+```
+

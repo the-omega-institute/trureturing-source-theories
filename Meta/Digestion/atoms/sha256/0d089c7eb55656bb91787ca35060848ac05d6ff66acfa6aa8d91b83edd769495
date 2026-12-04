@@ -1,0 +1,69 @@
+### 70.4. Residual-refined signed cold estimate, with the same recovery
+
+For E/u in [ka,kb], use k=kb in (9) and set w=w3. Define
+
+  beta=sqrt(1-s-u-w)/3-sqrt(w),
+  eps=min(sqrt(u)/(beta-sqrt(eta)),sqrt(s)/beta),
+  gph=eps/sqrt(1-eps^2), m=beta^2-eta,
+  kappa=(1-s-m)/m, tau0=(1+sqrt8)/3,
+  tau=tau0+sqrt(2-tau0^2)sqrt(w),
+  d=2[tau sqrt(w/2)+s/2]sqrt(1/m+1/(1-s-eta-m)).            (10)
+
+Check every radical and reciprocal domain on the entire tile; require
+beta>sqrt(eta), eps<1, m>0, kappa>=1, 1-s-eta>2m.
+
+Every appearance of the old Ebar inside beta,tau,d in Theorem 65.1
+was solely an upper bound for ||F||^2. This can be checked directly:
+
+  B=tL+F >= [sqrt(1-s-u-w)/3-sqrt(w)] I;
+  Tr B=t tau0+Tr F <= tau0+sqrt(2-tau0^2)sqrt(w);
+  |B01|=|F01|<=sqrt(w/2).
+
+The middle inequality uses t<=1 and the orthogonal projection of I
+away from L; the last uses Hermitian F and diagonal L. In the inherited
+high spectral graph proof, these imply the same high eigenvalue floor,
+angle bounds, and |H01|<=tau sqrt(w/2)+s/2. They therefore give (10)
+and the SAME error formulas, with a=sqrt(xi(1-xi)), b=1-xi, c=xi:
+
+  O=272a eta+2a(176c+96b)d sqrt(s)
+      +s[176(b+c sqrt(kappa)+a gph)^2
+          +96(b sqrt(kappa)+c+a gph)^2
+          +544a^2 sqrt(kappa)-272a^2],
+  Bd=min(1,b+2a eps+c eps^2),
+  Cd=min(1,c+2a eps+b eps^2),
+  Ld=min(1,a(1+eps^2)+eps),
+  Tc=(256eta^(2/3)+16eta^(1/3))Bd^2
+       +(256eta^(1/3)+16eta^(2/3))Cd^2+272eta Ld^2,
+  Mc=(256x^2y+16xy^2)b^2+(256xy^2+16x^2y)c^2,
+  Bbase=c0-lambda q+272[s(1-2q)/(1-2s)+xi^2].
+
+It follows from the original phase-sensitive signed graph compression
+that G>=gamma(Mc-O-Tc). The proof preserves Z in every block, uses
+Tr(H Lgraph) before absolute values, and estimates the two directed
+high/low terms separately with weights 256,16. The low spectral mass
+is bounded by eta using interlacing, without a dimension factor. Only
+a strictly positive high block is inverted. Substituting the sharper
+bound for its actual residual changes none of these signed arguments.
+
+Retaining K<=H_s(u)-R(s,v) for the SAME physical state now gives
+
+  Delta>=gamma[Bbase-O(w3)-Tc(w3)]
+            +theta ka u+alpha[h(s)-H_s(u)+R(s,v)].          (11)
+
+In particular theta ka u is still TOTAL warm energy. It is not replaced
+by a residual energy. No assertion E<=w3 is made. Replacing the total
+energy in that positive term would be unjustified; (11) follows directly
+from the physical decomposition, (4)--(10), and the inherited cold proof.
+
+All new residual bounds depend only on s,v,kb. The q derivative algebra
+of the predecessor is consequently unchanged. The replay encloses
+exactly gamma[Bbase'-O'-Tc'] over the ENTIRE [.0629,.0643] interval,
+not at isolated q values. The capped directed norms use derivative 0
+above their cap, the uncapped derivative below it, and the convex hull
+at cap crossings. These are Lipschitz functions on the checked domain;
+a strictly positive a.e. derivative proves monotonicity on the full
+closed interval. Only after checking that positive lower bound does
+the replay use (11) at q=.0629. If a domain or derivative test fails,
+the cold bound is not used. The inherited cold_cell similarly checks
+the exact directed-root derivative signs for (3) on the full q interval.
+

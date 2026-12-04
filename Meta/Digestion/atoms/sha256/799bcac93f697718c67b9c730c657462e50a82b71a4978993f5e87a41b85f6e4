@@ -1,0 +1,94 @@
+### 70.2. Explicit inherited inputs and attribution
+
+Read both theory volumes at the exact dev commit
+6c765e0b69787d4144d0c37b71a4c2d802f8f917:
+
+  docs/develop/theory/ContextualSpacetimeQuantum/
+    WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md
+    WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md
+
+Their SHA-256 hashes and exact byte lengths are embedded in replay.py
+and emitted in receipt.json. The signed volume, Sections 65 and 69,
+contains the physical cold proof, the variable warm gain, and the joint
+cold/recovery floor. Section 69.2's corrected pinching argument is used:
+warm occupation pinching contracts cold energy by convexity/covariance;
+it does not preserve the whole energy. The two diagonal jumps e,-e
+have equal one-qubit energies. Convexity and homogeneity then imply
+E_16(rho;J_c)>=E_16(sigma;e), where sigma=Tr_warm rho. Thus the actual
+signed cold remainder G is nonnegative.
+
+The predecessor artifacts explicitly supplied for this task are
+../next-wu-explicit-cold-warm-deficit-20261204/{proof.txt,replay.py,receipt.json}.
+Their hashes are embedded in this replay. Its 14 warm/recovery primitive
+function syntax trees, the fixed-rational interval arithmetic, the
+variable warm gain, and the cap-derivative rule are retained. The cold
+formula is changed only as proved in Sections 3--4 below.
+
+Set s=lambda_min(sigma), S=sqrt(rho). In a cold marginal eigenbasis,
+rare coordinate first, write
+
+  S=[[A,C],[C*,B]], u=||C||_HS^2,
+  eta=s-u=Tr A^2, Tr B^2=1-s-u,
+  v=u/[s(1-s)] in [0,1]   if 0<s<1/2.
+
+Let h be continuous binary entropy with natural logarithms. The physical
+entropy/energy decomposition and recovery estimates are inherited:
+
+  Delta=delta_16(sigma)+G+theta E
+         +(1-theta)(J_sigma+R_sigma)-alpha K,
+  delta_16,G,J_sigma,R_sigma>=0,
+  K<=h(s), K<=H_s(u)-R(s,v),
+  H_s(u)=s h(u/s)+(1-s)h(u/(1-s)),
+  p<=E, and if E<=1/3 then E>=(2/9)||D_w||_HS^2>=p>=2u,
+  D_w=sqrt(8) S J_w-J_w S.                                (2)
+
+Here p is the squared Hilbert--Schmidt distance from S to
+{sqrt(d_2) tensor T:T=T*}. The max recovery term is UNCHANGED:
+
+  p0=1-(1-s)v, r0=1-(1-s)v(2-v), p1=sv, r1=sv(2-v),
+  R_old=s(1-s)v^2(1-v)^2,
+  R_H=s H2(p0,r0)+(1-s)H2(p1,r1),
+  R_KL=s d(p0||r0)+(1-s)d(p1||r1),
+  R=max(R_old,R_H,R_KL),
+  H2(p,r)=(sqrt(p)-sqrt(r))^2+(sqrt(1-p)-sqrt(1-r))^2.
+
+H2 has no factor 1/2. The inherited sources are entropy data processing;
+Junge--Renner--Sutter--Wilde--Winter, arXiv:1509.07127v3, Theorem 2.1
+and Remark 2.2; Sutter--Berta--Tomamichel, arXiv:1604.03023v3,
+Corollary 4.2. These are attributed inputs, not new theorems here.
+
+Put x=s^(1/3), y=(1-s)^(1/3), xi=(q-s)/(1-2s),
+
+  M1=(x^2+(y^2-x^2)xi)(y-(y-x)xi),
+  M2=(x+(y-x)xi)(y^2-(y^2-x^2)xi),
+  c0=1-(alpha/gamma)log(4097/4096), lambda=1056/273,
+  C(s,q)=gamma[c0-lambda q+256(q-M1)+16(q-M2)].
+
+The exact marginal identity is delta_16(sigma)=C(s,q)+alpha h(s),
+including arbitrary marginal phase. Therefore
+
+  Delta>=C(s,q)+theta E+alpha[h(s)-H_s(u)+R(s,v)].           (3)
+
+The variable gain of Lemma 69.2 is used unchanged: if its whole-tile
+hypotheses hold, E>=(2+g)u at EVERY energy. Its exact decreasing ratio is
+
+  f(z)=(1-z)^2(1+4z+z^2)/[9(1+z+z^2)^2],
+  f'(z)=2z(z-1)(z+1)/(z^2+z+1)^3<=0 for 0<=z<=1.
+
+Its small-energy cap is 21u/10; its complementary branch proves the
+1/10 gain. The replay retains the full inherited 49/2304 gain where
+s<=1/500 and v>=19/20. It never counts that gain twice.
+
+Only the following two established all-energy sectors are applicable
+throughout the new q slab, and are consumed as inherited theorems:
+
+  s in [1/1250,3/2500], v in [19/20,1],
+     q in [1/25,17/250] => Delta>1/50000;
+  s in [3/2500,1/500], v in [49/50,1],
+     q in [1/25,17/250] => Delta>1/100000.
+
+The extra B sector of Theorem 67.2 starts at q=8/125=.064. Its lower
+q endpoint exceeds .0629, so this replay does NOT consume it. Old
+sector subdivisions and the large-s theorem are explicit inherited
+dependencies, rather than new replay results.
+

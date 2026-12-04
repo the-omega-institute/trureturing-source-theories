@@ -1,0 +1,6 @@
+### 70.10. Exact receipt and independent audit
+
+The supplied final receipt has SHA-256 `1cd70a9ff406bbb92efed8c950d39703e908210d3c326cd1d6d9426eb676dcd9` and the supplied proof has SHA-256 `f2f6c3205a13748350899d0ceb6f82915d2e7d6b8d3f5340222bf7f53c3ae229`. The independent audit has SHA-256 `6a02ec5798b28be39569cdf4148ae0894057a6829879f152ca0540af36fd21f7`. The replay source and receipt are retained as exact machine contracts: rerunning the code under Python 3.12.13 produces `status: PASS`, the whole closed slab `[629/10000,643/10000]`, and the exact rational coverage and provenance fields below.
+
+The key non-observational receipt fields are: accepted/tested $s$ cells `1893/3779`; accepted/tested $v$ tiles `21780/26523`; maximum subdivision depths `14/4`; finite energy bins `20629`; refined cold bins `10615`; maximum energy depth `11`; exact $sv$ area `23/1000`; exact $sqv$ volume `161/5000000`; least accepted tile floor `11038925794959623/100000000000000000000000`, on `['9263/4096000','37073/16384000',0,4/5]`; least used refined cold derivative lower enclosure `1533080831485586124253/250000000000000000000000`; and partition SHA-256 `3988ba38ecceb64a8fc53361d285fe079f4af1fe9028c514a4002b55117a3ec1`. The exact method counts are `tilted_dual: 549`, `variable_warm: 8930`, `joint_energy: 10381`, `cold_original_1: 1024`, `cold_original_2: 896`.
+

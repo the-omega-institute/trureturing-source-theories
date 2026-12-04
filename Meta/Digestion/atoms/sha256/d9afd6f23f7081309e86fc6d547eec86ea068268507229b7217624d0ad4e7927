@@ -1,0 +1,54 @@
+### 70.3. New exact residual coupling
+
+Let L=sqrt(d_2)=diag(1,sqrt8)/3, so ||L||_HS=1. Define
+
+  a=Tr(LA), t=Tr(LB), c=Tr(LC), F=B-tL,
+  A_perp=A-aL, Tr(LF)=Tr(L A_perp)=0.
+
+Orthogonal projection onto the thermal subspace in (2) gives the EXACT
+identity, for arbitrary complex C,
+
+  p=||A_perp||_HS^2+||F||_HS^2+2u-2|c|^2.                 (4)
+
+Indeed the projected cold 2x2 coefficient matrix is [[a,c],[conj(c),t]],
+which is Hermitian. The two off-diagonal blocks contribute
+2||C-cL||_HS^2=2u-2|c|^2. The diagonal blocks give the other two terms.
+No positivity of a projected low eigenvalue and no inverse is used.
+
+Cold marginal diagonality means Tr(AC+CB)=0, hence
+
+  t c=-Tr((A+F)C).                                        (5)
+
+Also t>=0 because B,L are PSD, and
+
+  t^2=1-s-u-||F||_HS^2, 0<=t<=1.                         (6)
+
+Suppose u>0 and E<=ku<=1/3, with k>=2. Begin with w0=ku, justified
+by ||F||^2<=p<=E. For any already proved upper bound ||F||^2<=w_j,
+write T_j=sqrt(1-s-u-w_j). Provided T_j>0, (5), (6), and
+Hilbert--Schmidt Cauchy--Schwarz imply
+
+  |c|<=(sqrt(eta)+sqrt(w_j))sqrt(u)/T_j.                  (7)
+
+For the initial step the older bound is also valid:
+
+  |c|<=[sqrt(eta)+sqrt(w0)+1-T0]sqrt(u).                  (8)
+
+To see (8), subtract Tr(LC) from Tr((A+B)C)=0 and use
+||B-L||<=||F||+1-t<=sqrt(w0)+1-T0.
+
+The implemented explicit three-step recurrence is
+
+  d0=sqrt(eta)+sqrt(w0)+1-T0,
+  w_{j+1}=min(w_j,[k-2+2 d_j^2]u),
+  T_{j+1}=sqrt(1-s-u-w_{j+1}),
+  d_{j+1}=min(d_j,[sqrt(eta)+sqrt(w_{j+1})]/T_{j+1}),
+                    j=0,1,2.                            (9)
+
+Induction proves both ||F||^2<=w_j and |c|<=d_j sqrt(u): (4) and
+p<=E give ||F||^2<=E-2u+2|c|^2, and (7) gives the next trace bound.
+The minimum preserves both upper bounds. This is a FINITE explicit
+coupling, not a fixed point assumption or a numerical convergence claim.
+Whole-tile interval arithmetic encloses the functions w_j,T_j,d_j;
+it does not assume an independently sampled value of the physical F.
+
