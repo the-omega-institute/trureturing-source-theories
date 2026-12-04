@@ -1,0 +1,11 @@
+## 22. Exact finite reduction at eight substitutions and the first unbounded radius
+
+Use the actual mask and notation of §21 over $R=\mathbb Z/d$, $d\ge2$: five core rows $ab,ac,cb,ad,db$, arbitrary finite rooted trees, private path lengths $(4,5,4,5)$, and one shared physical vertical per source vertex. Thus
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e).
+$$
+
+Tree totals vanish. Write $\mathcal L_E(\rho)$ for the full residue-current list at physical Hamming radius $E$. Inputs and the full word are fixed before any private seed.
+

@@ -1324,3 +1324,87 @@ In each construction the finite integral input family and the whole common word 
 The global maxima at budgets $E\ge8$ and minimum query counts for optimal seven-error list recovery remain unresolved here. The exact four-error scalar cap and the five- and six-error conclusions of §§14 and 19–20 are unchanged. All new bounds above follow from the actual mask and its induced equations; no Lean/kernel verification or literature-wide novelty claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Exact finite reduction at eight substitutions and the first unbounded radius
+
+Use the actual mask and notation of §21 over $R=\mathbb Z/d$, $d\ge2$: five core rows $ab,ac,cb,ad,db$, arbitrary finite rooted trees, private path lengths $(4,5,4,5)$, and one shared physical vertical per source vertex. Thus
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad
+V=-DS,\qquad H=\sum_e\epsilon_e(U_e+Q_e).
+$$
+
+Tree totals vanish. Write $\mathcal L_E(\rho)$ for the full residue-current list at physical Hamming radius $E$. Inputs and the full word are fixed before any private seed.
+
+**Theorem 22.1 (Exact bounded-mask reduction).** Every nonempty $\mathcal L_8(\rho)$ on an arbitrary attached forest has a bijection with a full radius-eight list on a legal mask having at most $32$ attached source rows. The bijection preserves each candidate's distance, core detour pair $(x,y)$ and scalar gain $H$ in $R$. For every fixed finite target order $r$, it also preserves the complete compatible integral-lift label set in $\mathbb Z/r$.
+
+*Proof.* Choose an anchor $a\in\mathcal L_8(\rho)$ and translate to $\rho^0=\rho-a$ and candidates $z^0=z-a$. Let $B_h$ be the nonzero horizontal coordinates of $\rho^0$, and $B_v$ its nonzero vertical vertices; put $h=|B_h|$, $v=|B_v|$, so $h+v\le8$. Let $B$ contain the four core vertices, $B_v$, and both endpoints of each row containing a coordinate of $B_h$. Keep the core and the forest rows whose two endpoints belong to $B$.
+
+An omitted row has no marked horizontal. If a candidate is nonzero there, its zero tree total requires at least two nonzero paths. Their horizontal discrepancies cost at least eight. Equality forces precisely $U=x,L=-x$, with $x\ne0$, and uses the whole budget. Choose an endpoint $w\notin B$. Every other row incident to $w$ has no marked horizontal; any nonzero coefficient on such a row would add discrepancies beyond eight. All its other contributions to $DS$ therefore vanish. The single actual vertical at $w$ is consequently $\pm x$, whereas $\rho^0_w=0$. This contradiction proves that every candidate is zero on every omitted row. In particular, cancellation at a shared vertical cannot evade the budget argument.
+
+There are $q\le2h+v\le16$ noncore vertices in $B$. Retain all of $B$, including isolated vertices. Each component of the retained forest has at most one core root. Attach each rootless component to one fixed core vertex by a two-edge path through its own fresh separator; copy the old replies on retained coordinates and put zero on all new coordinates. If $s$ is the retained forest-edge count and $c$ the number of rootless components, tree counting gives $s=q-c$, hence
+
+$$
+t'=s+2c=q+c\le2q\le32.
+$$
+
+Every attachment row is unmarked and touches an unmarked separator. If it changed, its eight horizontal discrepancies would force the other row at that separator to be zero, leaving an additional nonzero actual vertical there. Thus all attachment rows are zero in every new candidate. Restriction and extension by zero are inverse maps between the two shifted lists. The actual vertical equations at $B$ agree, and deleted vertices and fresh separators contribute no discrepancy. Distances, core totals and $H$ are preserved, retaining each kept row's orientation and gain sign.
+
+To restore absolute data, restrict the old anchor's path coefficients to the core and retained forest rows and put zero on attachments, obtaining an anchor $a'_0$ with verticals set by $V=-DS$. This is a circulation with the old core totals, because every forest total is zero. On any core row let $W$ have $U=\epsilon_e$, $P=-\epsilon_e$, $L=Q=0$. Then $T(W)=S(W)=0$ and $H(W)=1$. Set
+
+$$
+a'=a'_0+\bigl(H(a)-H(a'_0)\bigr)W.
+$$
+
+Adding $a'$ to the new shifted word and candidates preserves every distance and restores the absolute core detours and residue gains. By the integral lifting and unit-connector argument of §21.2, a residue current contributes exactly
+
+$$
+H(\widetilde z)+\langle d\rangle\subseteq\mathbb Z/r.
+$$
+
+Equality of residue gains modulo $d$ makes these cosets equal, including when $r\nmid d$. Thus the whole integral-label set is preserved. $\square$
+
+**Degree-preserving variant.** If a specified maximum source degree must also be respected, $64$ attached rows suffice. At each core root take the minimal original subtree spanning that root and its $b$ marked noncore vertices. Discard irrelevant branches and suppress unmarked degree-two vertices. Its unmarked branching vertices number at most $b-1$, so the reduced tree has at most $2b-1$ edges when $b>0$. Whenever suppression would create an edge between two vertices of $B$, retain one unmarked separator on that path. This at most doubles the edge count, giving at most $4b$ rows. Summing $b\le16$ gives $64$. Degrees do not increase. Original $B$--$B$ rows are retained, and every other row has an unmarked endpoint and zero received horizontals, so the same budget argument forces it to be zero. The actual vertical equations at $B$, the list bijection and anchor restoration therefore remain valid. Pruned zero rows need not retain their literal incidences. This gives finite reduction within each specified maximum-degree class as well.
+
+**Theorem 22.2 (Finite arithmetic determination and its boundary).** Let $M_8(d)$ be the maximum full current-list size over all allowed attached forests and words. If $\mathfrak M_{32}$ denotes the finite family of allowed masks with at most $32$ attached rows, then
+
+$$
+M_8(d)=\max_{G\in\mathfrak M_{32}}\max_{\rho\in R^{N(G)}}
+|\mathcal L_8^G(\rho)|,
+\qquad
+\min(d,9)\le M_8(d)\le K:=\sum_{i=0}^{8}\binom{702}{i}.
+$$
+
+It admits an exact finite arithmetic prescription using fixed integer matrices, polynomial/gcd counts, positivity tests and a bounded maximum. At radius nine, current lists are unbounded as the number of attached rows increases, for each fixed $d\ge2$.
+
+*Proof.* Theorem 22.1 gives the equality of maxima; every bounded mask is itself allowed. Such a mask has at most $94+19\cdot32=702$ coordinates. By §20.1 the minimum nonzero current support is nine. Two distinct radius-eight candidates cannot have the same mismatch set relative to $\rho$, since their difference would then have support at most eight. This injects the list into coordinate subsets of size at most eight and proves the $d$-independent bound $K$. The lower bound is the connector-line construction of §21.3.
+
+For completeness, an exact arithmetic prescription need not enumerate residue symbols separately for every $d$. For each bounded mask and $1\le k\le K$, choose $k$ mismatch sets of size at most eight and, for each candidate pair, a coordinate witnessing their inequality. Use variables for the common received word and the $k$ physical currents. Incidence equations, agreement outside the mismatch sets, and disagreement inside them, together with the pair witnesses, form homogeneous integer linear equations and finitely many nonzero linear-form constraints modulo $d$.
+
+For each such finite pattern $\alpha$, inclusion-exclusion over its nonzero constraints counts its realizations. If forcing a subset $J$ of those forms to zero gives a matrix on $n_\alpha$ variables of rational rank $s_{\alpha,J}$ and nonzero Smith factors $a_{\alpha,J,i}$, the count is
+
+$$
+C_\alpha(d)=\sum_J(-1)^{|J|}
+d^{\,n_\alpha-s_{\alpha,J}}
+\prod_{i=1}^{s_{\alpha,J}}\gcd(d,a_{\alpha,J,i}).
+$$
+
+All these matrices are fixed independently of $d$. Each $C_\alpha(d)$ is a nonnegative integer counting the indicated solutions. Sum over the finitely many patterns for $k$ to obtain $F_k(d)$. Then
+
+$$
+M_8(d)=\max\{1\le k\le K:F_k(d)>0\}.
+$$
+
+This establishes exact finite determination without evaluating these counts or the resulting sharp maximum.
+
+At radius nine take the zero full word. On each of the $5+t$ source rows and for every $x\in R\setminus\{0\}$, use $U=x,P=-x,L=Q=0$, with all other rows zero. Here $T=S=V=0$ globally and the physical support has size $4+5=9$. These distinct residue currents all lift integrally by §21. Together with zero they give
+
+$$
+|\mathcal L_9(0)|\ge1+(5+t)(d-1).
+$$
+
+Thus nine is the first integer radius with no current-list bound uniform in the attached forest: all smaller radii inherit the radius-eight bound. This divergence concerns current lists; a label set for a fixed finite target still has at most $r$ elements. $\square$
+
+The sharp evaluated value of $M_8(d)$ remains unresolved here. The connector-line value $\min(d,9)$ is a lower bound, and $K$ is an upper bound. The bounded-mask construction uses the full received word and establishes no minimum adaptive query count. These are mathematical arguments without a Lean/kernel-verification claim.
+
+## 追加锚（本行以下为增补区）

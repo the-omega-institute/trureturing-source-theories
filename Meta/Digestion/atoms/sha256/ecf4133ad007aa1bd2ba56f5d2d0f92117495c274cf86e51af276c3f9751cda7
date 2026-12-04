@@ -1,0 +1,30 @@
+**Theorem 22.1 (Exact bounded-mask reduction).** Every nonempty $\mathcal L_8(\rho)$ on an arbitrary attached forest has a bijection with a full radius-eight list on a legal mask having at most $32$ attached source rows. The bijection preserves each candidate's distance, core detour pair $(x,y)$ and scalar gain $H$ in $R$. For every fixed finite target order $r$, it also preserves the complete compatible integral-lift label set in $\mathbb Z/r$.
+
+*Proof.* Choose an anchor $a\in\mathcal L_8(\rho)$ and translate to $\rho^0=\rho-a$ and candidates $z^0=z-a$. Let $B_h$ be the nonzero horizontal coordinates of $\rho^0$, and $B_v$ its nonzero vertical vertices; put $h=|B_h|$, $v=|B_v|$, so $h+v\le8$. Let $B$ contain the four core vertices, $B_v$, and both endpoints of each row containing a coordinate of $B_h$. Keep the core and the forest rows whose two endpoints belong to $B$.
+
+An omitted row has no marked horizontal. If a candidate is nonzero there, its zero tree total requires at least two nonzero paths. Their horizontal discrepancies cost at least eight. Equality forces precisely $U=x,L=-x$, with $x\ne0$, and uses the whole budget. Choose an endpoint $w\notin B$. Every other row incident to $w$ has no marked horizontal; any nonzero coefficient on such a row would add discrepancies beyond eight. All its other contributions to $DS$ therefore vanish. The single actual vertical at $w$ is consequently $\pm x$, whereas $\rho^0_w=0$. This contradiction proves that every candidate is zero on every omitted row. In particular, cancellation at a shared vertical cannot evade the budget argument.
+
+There are $q\le2h+v\le16$ noncore vertices in $B$. Retain all of $B$, including isolated vertices. Each component of the retained forest has at most one core root. Attach each rootless component to one fixed core vertex by a two-edge path through its own fresh separator; copy the old replies on retained coordinates and put zero on all new coordinates. If $s$ is the retained forest-edge count and $c$ the number of rootless components, tree counting gives $s=q-c$, hence
+
+$$
+t'=s+2c=q+c\le2q\le32.
+$$
+
+Every attachment row is unmarked and touches an unmarked separator. If it changed, its eight horizontal discrepancies would force the other row at that separator to be zero, leaving an additional nonzero actual vertical there. Thus all attachment rows are zero in every new candidate. Restriction and extension by zero are inverse maps between the two shifted lists. The actual vertical equations at $B$ agree, and deleted vertices and fresh separators contribute no discrepancy. Distances, core totals and $H$ are preserved, retaining each kept row's orientation and gain sign.
+
+To restore absolute data, restrict the old anchor's path coefficients to the core and retained forest rows and put zero on attachments, obtaining an anchor $a'_0$ with verticals set by $V=-DS$. This is a circulation with the old core totals, because every forest total is zero. On any core row let $W$ have $U=\epsilon_e$, $P=-\epsilon_e$, $L=Q=0$. Then $T(W)=S(W)=0$ and $H(W)=1$. Set
+
+$$
+a'=a'_0+\bigl(H(a)-H(a'_0)\bigr)W.
+$$
+
+Adding $a'$ to the new shifted word and candidates preserves every distance and restores the absolute core detours and residue gains. By the integral lifting and unit-connector argument of §21.2, a residue current contributes exactly
+
+$$
+H(\widetilde z)+\langle d\rangle\subseteq\mathbb Z/r.
+$$
+
+Equality of residue gains modulo $d$ makes these cosets equal, including when $r\nmid d$. Thus the whole integral-label set is preserved. $\square$
+
+**Degree-preserving variant.** If a specified maximum source degree must also be respected, $64$ attached rows suffice. At each core root take the minimal original subtree spanning that root and its $b$ marked noncore vertices. Discard irrelevant branches and suppress unmarked degree-two vertices. Its unmarked branching vertices number at most $b-1$, so the reduced tree has at most $2b-1$ edges when $b>0$. Whenever suppression would create an edge between two vertices of $B$, retain one unmarked separator on that path. This at most doubles the edge count, giving at most $4b$ rows. Summing $b\le16$ gives $64$. Degrees do not increase. Original $B$--$B$ rows are retained, and every other row has an unmarked endpoint and zero received horizontals, so the same budget argument forces it to be zero. The actual vertical equations at $B$, the list bijection and anchor restoration therefore remain valid. Pruned zero rows need not retain their literal incidences. This gives finite reduction within each specified maximum-degree class as well.
+
