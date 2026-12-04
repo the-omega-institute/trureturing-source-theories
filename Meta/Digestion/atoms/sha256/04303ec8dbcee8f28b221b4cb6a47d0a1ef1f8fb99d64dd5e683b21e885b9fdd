@@ -1,0 +1,21 @@
+**定理 68.3 (Nonsoficity, bounded coboundaries and the exposed aperiodic face).** The actual maximizing subshift $X$ is nonsofic. On the equality face $\int d_i\,d\mu=0$, the increment $d_i$ is a bounded Borel coboundary almost everywhere for each such $\mu$. Every block in its support satisfies $|S_1|\le22$ for $i=1$, respectively $|S_2|\le25$ for $i=2$. Moreover,
+
+$$
+X_*:=\{x\in X:x_j\in\{X^+,X^-\}\ (j\in\mathbb Z),\quad
+|S_1(v)|\le22\text{ for every block }v\text{ of }x\}
+$$
+
+is nonempty, closed, invariant and has no periodic point. Its invariant laws are exactly the exposed face of $\mathcal M_T(X)$ maximizing $\mu[X^-]$.
+
+*Proof.* In a finite labeled graph presentation, give an edge weight $1$ for label $X^-$ and $0$ otherwise. The maximum directed cycle mean $c$ is rational and its repeating cycle gives an allowed periodic point. Removing cycles from any lifted length-$n$ path leaves a path of bounded length, so its weight is at most $cn+O(1)$. Integrating shows that the maximum invariant $X^-$ frequency would be $c$. Theorem 68.1 makes this maximum the irrational $\theta$, excluding a finite presentation.
+
+Set $K_1=22$, $K_2=25$ and
+
+$$
+h_i(x)=\inf_{\ell\ge0}\sum_{j=0}^{\ell-1}d_i(x_j)\in[-K_i,0].
+$$
+
+By (68.2), these are bounded Borel functions, with $h_i=\min(0,d_i+h_i\circ T)$. Thus the slack $d_i+h_i\circ T-h_i$ is nonnegative. Under an invariant law with $\int d_i=0$, its integral vanishes; hence $d_i=h_i-h_i\circ T$ almost everywhere. Intersecting over all integer shifts and telescoping bounds every block sum by $K_i$ in absolute value. These finite-block constraints are closed, so they hold on the measure's support. Conversely, uniform two-sided block bounds imply zero mean after integration and division by block length.
+
+The pure-$X$ irrational vertex of Theorem 68.1 supplies a measure supported on $X_*$, proving nonemptiness. Its definition makes it closed and invariant. For each length-$n$ block in $X_*$, the $X^-$ count differs from $n\theta$ by at most $22$, so every point has frequency $\theta$ and cannot be periodic. The $d_1$-equality face can also contain idle and $Y$ letters. In contrast, equality in $\mu[X^-]\le\theta\mu[X^+,X^-]\le\theta$ forces pure-$X$ support and $\int d_1=0$, hence support in $X_*$. Conversely every invariant law on $X_*$ has $X^-$ frequency $\theta$. The coboundary identity is asserted almost everywhere for each equality law, not as continuity or a pointwise identity at every exceptional support point. $\square$
+

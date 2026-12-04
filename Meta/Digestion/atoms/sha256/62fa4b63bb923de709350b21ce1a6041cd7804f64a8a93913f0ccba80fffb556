@@ -1,0 +1,4 @@
+**推论 69.3 (Periodic gluing and density of periodic orbit laws).** Any finite ordered list of legal words can be repeated periodically with an independently prescribed gap of any length at least $320$ after each word, including the last. Fill a gap by $b$ and idles. Periodic orbit probabilities are weakly dense in $\mathcal M_T(X)$.
+
+*Proof.* Theorem 69.1 gives the stated literal gluing. For $\mu\in\mathcal M_T(X)$ and cylinders of lengths at most $r$, approximate its distribution on legal length-$n$ blocks by rational weights. Concatenate a finite list in those proportions, with $b$ after each block, and take its periodic orbit law. The expected interior cylinder counts under the original block distribution agree with $\mu$ by stationarity. The fraction of positions in bridges or within $r-1$ of block ends is at most $(320+r-1)/(n+320)$ for $n\ge r$. Rational approximation and then $n\to\infty$ prove the density. $\square$
+

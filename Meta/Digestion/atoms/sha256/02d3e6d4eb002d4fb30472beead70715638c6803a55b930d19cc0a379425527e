@@ -1,0 +1,24 @@
+**定理 68.1 (Exact frequency polytope and exact periodic realization).** The one-letter frequency vectors of $\mathcal M_T(X)$ are precisely
+
+$$
+\mathcal P=\left\{(i,x_+,x_-,y_+,y_-)\in[0,1]^5:
+i+x_++x_-+y_++y_-=1,\quad
+x_-\le\theta(x_++x_-),\quad y_-\le\theta(y_++y_-)\right\}. \tag{68.1}
+$$
+
+Every rational vector in $\mathcal P$ with denominator $n\ge1$ is realized by a point of $X$ fixed by $T^n$; its least period may divide $n$. In particular, the maximum $X^-$ frequency among these points is $\lfloor n\theta\rfloor/n$, and the same formula holds for $Y^-$.
+
+*Proof.* On any nonempty block $v$ in $X$, enter state $1$ on its first letter, stay there through the block, and return to $0$ on the next actual letter. Its exact cost is $22+S_1(v)$. The state-$2$ excursion costs $25+S_2(v)$. Hence
+
+$$
+S_1(v)\ge-22,\qquad S_2(v)\ge-25. \tag{68.2}
+$$
+
+Integrating length-$\ell$ blocks and dividing by $\ell\to\infty$ gives $\int d_1\,d\mu,\int d_2\,d\mu\ge0$, which are (68.1).
+
+For feasible integer counts summing to $n$, put $A_x=x_+n+x_-n$, $B_x=x_-n$ and similarly $A_y,B_y$. When $A_x>0$, use the periodic lower mechanical sign sequence of slope $r_x=B_x/A_x\le\theta$: its $j$th sign is minus exactly when $\lfloor(j+1)r_x\rfloor-\lfloor jr_x\rfloor=1$. Every $L$ consecutive signs contain strictly fewer than $Lr_x+1$ minuses, so their physical shift sum exceeds $-1$. Do the same for $Y$, omitting an empty coordinate, and concatenate the $A_x$ signs, $A_y$ signs and idle letters into one $n$-letter period. Every interval of its two-sided repetition selects consecutive signs in each coordinate subsequence, including across period boundaries. Thus both coordinate sums on every interval exceed $-1$.
+
+For any actual $0$-to-$0$ Bob walk in this repetition, each of its $r$ switches costs more than $9$, including the destination shift. Its at most $r+1$ diagonal runs each cost more than $-1$ (state-$0$ runs cost zero). If $r>0$, the total exceeds $9r-(r+1)>0$; if $r=0$, it is zero. The repetition therefore lies in $X$ and realizes the counts. For a $T^n$-fixed point, (68.1) bounds its $X^-$ count by $\lfloor n\theta\rfloor$; the all-$X$ construction attains it.
+
+Finally, $\mathcal P$ is the convex hull of the idle vertex, the $X^+$ and $Y^+$ vertices, and the two pure-coordinate vertices with plus/minus masses $(1-\theta,\theta)$. This follows by conditioning on the total idle, $X$ and $Y$ masses. Approximate either irrational vertex from below by the constructed slopes $\lfloor n\theta\rfloor/n$. Compactness gives invariant weak limits on the closed $X$ with exactly those frequencies. Convex mixtures realize every point of $\mathcal P$. $\square$
+

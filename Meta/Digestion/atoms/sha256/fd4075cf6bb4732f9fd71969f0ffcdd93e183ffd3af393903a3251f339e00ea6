@@ -1,0 +1,11 @@
+## 68. Exact ground-state frequencies and an exposed aperiodic face
+
+This continuation uses exactly the original eight-letter game of [#429](https://github.com/the-omega-institute/trureturing-source-theories/pull/429) and the maximizing subshift $X$ of [#430](https://github.com/the-omega-institute/trureturing-source-theories/pull/430), at baseline `4953e1905756c45929eab84cc9ea258e64430093`. Thus $\theta=\sqrt2-1$, the five move matrices are $M_a(i,j)=C(i,j)+d_j(a)$, and
+
+$$
+C=\begin{pmatrix}0&10&11\\12&0&13\\14&15&0\end{pmatrix},\qquad
+d_1(X^+)=d_2(Y^+)=\theta,\quad d_1(X^-)=d_2(Y^-)=\theta-1,
+$$
+
+with all other move shifts zero. The three probes and both free Bob endpoints remain those of §66. By Theorem 67.2, $X$ consists of the two-sided five-move words with no negative actual $0$-to-$0$ Bob excursion. Write $T$ for the left shift, $\mathcal M_T(X)$ for its invariant probabilities, and $S_i(v)=\sum_jd_i(v_j)$ for a finite block. These results refine the same game's maximizing support and zero-temperature pressure, without changing any earlier manuscript bytes or claims.
+
