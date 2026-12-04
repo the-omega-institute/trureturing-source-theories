@@ -1,0 +1,17 @@
+### Lemma 18.1. Physical resolvent trace with dynamic vertex masses
+
+For every graph of §1 and $s>0$, let $R_D(s)$ be the direct sum of its edge Dirichlet resolvents, extended by zero on the vertex summand. Let $P_s$ send Euclidean vertex values to their edge solutions of $c_eu_e''=s\rho_eu_e$ and to the same vertex values in the physical heat Hilbert space $H_0$. Then, with the current matrix of Lemma 2.1,
+
+$$
+\begin{aligned}
+(s+L_A)^{-1}&=R_D(s)+P_sM_A(s)^{-1}P_s^*,\\
+M_A'(s)&=P_s^*P_s,\\
+\operatorname{Tr}(s+L_A)^{-1}
+&=\operatorname{Tr}R_D(s)+\frac{d}{ds}\log\det M_A(s).
+\end{aligned} \tag{18.1}
+$$
+
+The adjoints here use the physical inner product, including all vertex masses. The resolvent is trace class.
+
+Proof. Put $q_s=q+s\langle\cdot,\cdot\rangle_{H_0}$. Integration by parts gives $q_s(P_sx,P_sy)=\langle x,M_A(s)y\rangle$ and $q_s(P_sx,v)=0$ for every zero-vertex-trace form vector $v$. Every form vector decomposes uniquely as such a vector plus a harmonic extension. Solving the two variational equations gives the first identity. The derivative of $P_sx$ has zero vertex trace, so differentiating the form identity eliminates both extension derivatives and gives the second identity. In particular differentiating $sm_v$ includes exactly the vertex part of $P_s^*P_s$. The edge Dirichlet resolvents have summable $O(j^{-2})$ eigenvalues; the correction has finite rank. Finite-rank trace cyclicity and differentiation of the positive determinant give the last identity. These arguments take place at $s>0$, without excluding coincident edge Dirichlet levels.
+

@@ -1,0 +1,24 @@
+### Theorem 19.1. Physical Hodge index and the pair's exact Gaussian risk
+
+Assume all grounds vanish. Orient the edges and let $d:\mathcal D(q)\subset H_0\to H_1$ be the edge derivative, where $H_1=\bigoplus_e L^2((0,1),c_e\,dx)$. Its closed domain is the original continuous-temperature form domain, including the dynamic vertex coordinates. Put $L_0=d^*d=L_A$ and $L_1=dd^*$. Then
+
+$$
+\dim\ker L_0=1,\quad \dim\ker L_1=\beta_1,\quad
+\operatorname{Tr}e^{-tL_0}-\operatorname{Tr}e^{-tL_1}=1-\beta_1.
+$$
+
+All positive spectral multiplicities pair. For the reflection twins,
+
+$$
+\operatorname{Tr}e^{-tL_{1,+}}-\operatorname{Tr}e^{-tL_{1,-}}
+=3+3\Theta_\nu(t).
+$$
+
+For one observation of the scalar global heat trace of these two known candidates at any fixed $t>0$, with Gaussian noise of variance $\sigma^2>0$ and equal priors, the optimal error is
+
+$$
+\Phi\!\left(-\frac{3\Theta_\nu(t)}{2\sigma}\right).
+$$
+
+Proof. Density and closedness follow from the domain argument in Lemma 2.1 and $\|du\|_{H_1}^2=q(u)$. For an oriented edge let $n_{ev}=-1$ at its initial endpoint and $+1$ at its terminal endpoint, and set $b_v(\zeta)=\sum_{e\ni v}n_{ev}c_e\zeta_e(v)$. Integration by parts gives $\mathcal D(d^*)=\bigoplus_e H^1(0,1)$, with edge component $-(c_e/\rho_e)\zeta_e'$ and vertex component $b_v(\zeta)/m_v$. Thus $\mathcal D(dd^*)$ consists of edgewise $H^2$ fields satisfying $-(c_e/\rho_e)\zeta_e'(v)=b_v(\zeta)/m_v$ at every incidence, and its edge action is $-(c_e/\rho_e)\zeta_e''$. Incidence balance is required in $\ker d^*$, rather than in all of $\mathcal D(d^*)$. Physical connectedness gives $\ker d$ equal to the constants. Interior tests show that a vector in $\ker d^*$ is constant on each edge; independent variation of vertex values gives the oriented incidence condition $\operatorname{div}(c_e\zeta_e)=0$. Conversely these conditions annihilate the derivative pairing. Their dimension is $E-V+1$; vertex masses affect the inner product but introduce no extra incidence constraints. Polar decomposition pairs the positive spectra of $d^*d$ and $dd^*$, with multiplicities. This proves the supertrace and, by (18.2), the relative one-form trace. The scalar trace separation is $3\Theta_\nu(t)>0$. The midpoint likelihood threshold for two Gaussian means gives the displayed risk. With deterministic absolute error bound $\eta$, uniform distinction is possible exactly when $\eta<3\Theta_\nu(t)/2$; at equality the midpoint is compatible with either candidate. For the same scalar observation and common nonzero grounds the Gaussian conclusion still follows from Theorem 18.2.
+

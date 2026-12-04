@@ -1,0 +1,47 @@
+### Theorem 21.1. Uniform one-query recovery and complete scalar spectral characterization
+
+Keep the fixed known calibration of §1, now allowing its nonnegative grounds, and let $A$ range over the entire admissible regular class. Define $n=k-1$, $h=\mathbf1/\sqrt k$, and $P_A(z)=\det(zI-A|_{h^\perp})$. A single scalar observation $\operatorname{Tr}(s+L_A)^{-1}$ at a sufficiently large frequency chosen solely from the calibration determines $N(A)$ and hence $\beta_1$. The rounding rule below tolerates absolute observation error strictly less than $r_\nu(s)/4$ uniformly over the class. With a fixed set of $k-3$ hidden sensors as in Lemma 4.1, exactly one additional global resolvent query is necessary and sufficient for uniform Betti recovery.
+
+Two graphs in this same calibrated class have identical full scalar spectra, with multiplicities, if and only if their hidden weighted adjacency spectra and hidden edge counts agree. In zero grounds these data also determine the full degree-one Hodge spectrum.
+
+Proof. The reducing decomposition in Lemma 2.1 gives, with the known restriction $M_{\rm vis}(s)=M_A(s)|_{V_0}$,
+
+$$
+\det M_A(s)=\det M_{\rm vis}(s)\,b(s)^nP_A(z(s)).
+$$
+
+Let $R_{\rm fix}(s)$ be the sum of the Dirichlet resolvent traces of the fixed edges. Formula (18.1) yields
+
+$$
+\operatorname{Tr}(s+L_A)^{-1}
+=R_{\rm fix}(s)+N(A)r_\nu(s)
+ +(\log\det M_{\rm vis}(s))'+n b'(s)/b(s)
+ +z'(s)\frac{P_A'(z(s))}{P_A(z(s))}. \tag{21.1}
+$$
+
+The roots $\xi_1,\ldots,\xi_n$ of $P_A$ satisfy $|\xi_j|\le d$ and $\sum_j\xi_j=-d$: the full adjacency has zero trace and $Ah=dh$. The bound $\|A\|\le d$ follows from its absolute row sums and holds even when the hidden graph is disconnected; no simplicity of the eigenvalue $d$ is assumed. Write $z=z(s)>d$ and define the known functions
+
+$$
+\begin{aligned}
+K(s)&=R_{\rm fix}(s)+(\log\det M_{\rm vis}(s))'
+ +n b'(s)/b(s)+z'(s)(n/z-d/z^2),\\
+B(s)&=\frac{nd^2z'(s)}{z(s)^2(z(s)-d)}.
+\end{aligned}
+$$
+
+Expanding $(z-\xi)^{-1}=z^{-1}+\xi z^{-2}+\xi^2/[z^2(z-\xi)]$ and using $z'(s)>0$ gives the uniform estimate
+
+$$
+\left|\operatorname{Tr}(s+L_A)^{-1}-K(s)-N(A)r_\nu(s)\right|\le B(s). \tag{21.2}
+$$
+
+In fact $B(s)=o(r_\nu(s))$. To check the required quantitative scale, put $\tau=\sqrt{\nu s}$. The calibrated formulas give $a(s)\ge ms$, $b(s)=\tau\operatorname{csch}\tau$, hence $z(s)\ge c\sqrt{s}\,e^{\sqrt{\nu s}}$ for large $s$. Every attachment contributes a fixed multiple of $\sqrt{s}\coth(c'\sqrt{s})$, so $a'(s)=m+O(s^{-1/2})$, while $|b'(s)/b(s)|=O(s^{-1/2})$. Thus $z'/z=O(s^{-1/2})$ and $B(s)=O(s^{-1/2}z^{-2})$. Retaining the first $\lfloor\sqrt{s}\rfloor$ terms of the positive sum gives $r_\nu(s)\ge c''s^{-1/2}$ for large $s$. Choose one calibrated $s$ with $B(s)<r_\nu(s)/4$. For an observed trace $Y$ with $|Y-\operatorname{Tr}(s+L_A)^{-1}|<r_\nu(s)/4$, return
+
+$$
+\widehat N=\operatorname{round}\!\left(\frac{Y-K(s)}{r_\nu(s)}\right).
+$$
+
+Its distance from the integer $N(A)$ is strictly less than $1/2$, so recovery is exact. All fixed edge and vertex counts are known. The all-frequency twins at the stated coordinate budget have different $N$; without an additional observable they cannot be distinguished. This supplies the one-query lower bound in that budget, while the rounding rule supplies the upper bound over the whole class.
+
+For the spectral characterization, equality of scalar heat spectra gives equality of resolvent traces and therefore equal $N$ by rounding. Equation (21.1) then identifies $P_A'/P_A$ on the open tail of values $z(s)$, since $z'(s)>0$. Equal logarithmic derivatives imply a constant polynomial ratio there; polynomial identity and monicity force equality of $P_A$. Conversely equal $N$ and $P_A$ give equal resolvent traces by (21.1); the Laplace and least-support argument of Theorem 18.2 gives equal scalar spectral multiplicities. Finally the full adjacency characteristic polynomial is $(z-d)P_A(z)$, including repeated $d$ eigenvalues. In zero grounds the physical graph is connected, its Hodge zero multiplicity is determined by $N$, and every positive degree-one multiplicity pairs with the scalar spectrum by Theorem 19.1.
+
