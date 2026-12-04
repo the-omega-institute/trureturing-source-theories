@@ -1,0 +1,76 @@
+## 226. Diagonal references, exact physical benchmarks and supported identities
+
+This batch continues §§217–225 at theory `d57fc4b30997e6c7bf2462ad564a251114cc4817`. Sections 227–228 prove coherence-weighted reference affinity and finite grouping for a retained qubit without requiring the aggregate retained states to commute. Sections 229–230 extend ordinary recovery and relative-chart grouping to every fixed retained dimension. Sections 231–232 remove the relative chart under positive aggregate retained populations. These extensions concern references diagonal in one common physical product basis. They do not extend the full off-diagonal paired-block reference family of §220 to noncommuting retained states. Earlier manuscript bytes remain unchanged; §233 states the updated open scope.
+
+Here $d=\dim R$, $n=\dim K$ and $m=dn$; thus $d$ denotes retained dimension, whereas the $d$ of §201 denoted the full core dimension. The physical channel traces out the environment and the original external label. Use the actual labelled experiment
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\quad
+\sigma=\bigoplus_j\beta_jT_j,\quad
+\operatorname{Tr}_KT_j=Q=\operatorname{diag}(q_k)>0,\quad
+P=\sum_j\alpha_jP_j,\quad P_j=\operatorname{Tr}_K\rho_j,
+\quad\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{226.1}
+$$
+
+All $T_j$ are diagonal in the same retained and core bases. Both weight vectors are probabilities. After removing labels with both weights zero, finite loss requires $\beta_j>0$ and $\alpha_j\ge0$. Positive-source states are supported by their actual references. At zero source weight a supported conditional can be chosen arbitrarily. No commutation of $P,Q$, equality of source weights, or common conditional source marginal is assumed.
+
+Set $L=Q^{-1/2}PQ^{-1/2}\otimes I_K$, $\Phi(T)=\sqrt T L\sqrt T$, $\ell_j=\alpha_j/\beta_j$ and $F_j=\ell_j\rho_j-\Phi(T_j)$. The actual ordinary benchmark is
+
+$$
+Y=\bigoplus_j\beta_j\Phi(T_j).
+\tag{226.2}
+$$
+
+For a deterministic grouping $g$ of the original label only, keep $R,K$ physically unchanged. Use $\beta_b=\sum_{j\in b}\beta_j$, $\lambda_j=\beta_j/\beta_b$, $S_b=\sum_{j\in b}\lambda_jT_j$, $X_b=\sum_{j\in b}\alpha_j\rho_j$, $\bar F_b=\sum_{j\in b}\lambda_jF_j$ and $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b)$. Then
+
+$$
+\rho_T=\bigoplus_bX_b,\quad\sigma_T=\bigoplus_b\beta_bS_b,
+\quad Y_T=\bigoplus_b\beta_b\Phi(S_b),\quad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q).
+\tag{226.3}
+$$
+
+Every inverse below acts on its actual support. Put $E_b=\operatorname{supp}S_b$ and $V_j=\sqrt{T_j}S_b^{-1/2}$, zero off $E_b$. On arbitrary grouped inputs $Z$, a completed physical decoder is
+
+$$
+\mathcal D_\sigma(Z)=
+\bigoplus_j\lambda_jV_jZ_{g(j),g(j)}V_j^*
++\operatorname{Tr}[(I-\Pi_T)Z],\tau_0,
+\qquad \Pi_T=\bigoplus_bE_b,
+\tag{226.4}
+$$
+
+where $\tau_0$ is any fixed density on the original space. The reset makes the map CPTP and vanishes on the physical inputs used here. The algebra of (201.4) and (201.7) is dimension independent, including varying cell supports:
+
+$$
+\begin{gathered}
+\sum_{j\in b}\lambda_jV_j^*V_j=E_b,\qquad
+V_j\Phi(S_b)V_j^*=\Phi(T_j),\qquad
+X_b=\beta_b[\Phi(S_b)+\bar F_b+W_b],\\
+\mathcal D_\sigma(Y_T)=Y,\qquad 0\le\Delta_T\le\Delta,\\
+\|\rho-\mathcal D_\sigma\rho_T\|_1
+\le\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1
++\sum_j\beta_j\|\bar F_{g(j)}-V_j\bar F_{g(j)}V_j^*\|_1
++\sum_b\beta_b\|W_b\|_1,\\
+\Delta=I+c_{\rm lab}+\chi,\quad
+I=\sum_j\alpha_j\delta_j,\quad
+\delta_j=D(\rho_j\Vert T_j)-D(P_j\Vert Q),\quad
+c_{\rm lab}=D(\alpha\Vert\beta),\quad
+\chi=\sum_j\alpha_jD(P_j\Vert P).
+\end{gathered}
+\tag{226.5}
+$$
+
+All three losses in the last line are nonnegative. Products with a zero source weight are zero. For the branch identity, $\operatorname{supp}T_j\subseteq E_b$ and the intervening $E_b$ projections cancel against the outer roots of $T_j$; no commutation with $L$ is used. The branch completeness makes the whole weighted direct-sum cell map trace-norm contractive on Hermitian inputs supported on $E_b$. Individual branches need not be contractions. Inserting $\bar F_b$ proves the displayed error estimate. Data processing along the physical grouping and then partial trace proves loss monotonicity. Reverse benchmark transport is exact; $MY=Y_T$ is not asserted.
+
+The other inherited identity is Theorem 209.1 on the full physical matrix space. For any supported physical density pair $(\omega,T)$, retained pair $(P,Q)$ with $Q>0$, and $u>0$, let $QK_u+uK_uP=P$ and $E_u=\omega-TK_u-uK_u\omega$. Then
+
+$$
+D(\omega\Vert T)-D(P\Vert Q)
+=\int_0^\infty\langle E_u,(L_T+uR_\omega)^\dagger E_u\rangle_{\rm HS}\,du.
+\tag{226.6}
+$$
+
+In particular $E_u$ belongs to the range of this positive superoperator. One can check the singular boundary directly: a null test $Z$ satisfies $TZ=0$ and $Z\omega=0$. Supportedness of $\omega$ by $T$ then makes its pairing with each of $\omega,TK_u,K_u\omega$ vanish. Thus the full-space variational formula is valid even when a trial matrix has a kernel component. Both compression Schwarz terms of §209 are retained. Natural logarithms and the full trace norm are used throughout.
+

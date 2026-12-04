@@ -1,0 +1,13 @@
+**Corollary 232.2 (Strict-score transport within the stated classes).** In Theorems 228.1, 230.2 or 232.1, every supplied positive-loss instance with $\|\rho-Y\|_1^2/\Delta>6+\eta$ has a bounded-output grouping with actual recomputed score greater than $6+\eta/2$. The output dimension is $n$ times the bounded label count, with dependencies inherited from its theorem and $\eta$.
+
+*Proof.* Both benchmarks are densities, so $0<\Delta<4/(6+\eta)<2/3$. Set $D_*=2/3$ and choose $0<a_*<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Contractivity of the completed decoder and its exact reverse benchmark identity imply
+
+$$
+\|M\rho-Y_T\|_1\ge\|\rho-Y\|_1-\|\rho-\mathcal D_\sigma M\rho\|_1
+>\sqrt{6+\eta/2}\sqrt\Delta
+\ge\sqrt{6+\eta/2}\sqrt{\Delta_T}.
+\tag{232.7}
+$$
+
+If $\Delta_T=0$, supported Petz equality would give $M\rho=Y_T$, contradicting the strict lower bound. This transports a seed as a hypothesis and constructs none. $\square$
+

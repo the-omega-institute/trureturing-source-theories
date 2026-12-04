@@ -1,0 +1,52 @@
+**Theorem 229.1 (Dimension-controlled diagonal-reference recovery).** Let $d$ be fixed, let $T$ be diagonal in a physical product basis, and let $Q=\operatorname{Tr}_KT>0$. For every supported source, with actual ordinary return $Y=\sqrt T(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt T$,
+
+$$
+\|\rho-Y\|_1\le C_d\sqrt\Delta,\qquad
+C_d=2\sqrt2+2dK_0,\qquad
+K_0=6(1+v_0^{-1/2})+1.
+\tag{229.1}
+$$
+
+This constant is independent of environment dimension, positive spectral minima and source rank. It is a bound for diagonal references, not for unrestricted $C(d)$.
+
+*Proof.* First return to the environment-pinched qubit experiment. Both $\mu R_i+(1-\mu)S_i$ and $\sqrt{R_iS_i}$ lie between $R_i,S_i$. Keeping both terms in (227.5), applying Cauchy–Schwarz with $\sum_i(R_i+S_i)=2$, gives
+
+$$
+\sum_i|z_i-z\sqrt{R_iS_i}|
+\le6(1+v_0^{-1/2})\sqrt{\Delta_{\rm coh}}.
+\tag{229.2}
+$$
+
+Also $\sum_i|\sqrt{R_iS_i}-\sqrt{A_iB_i}|\le\|\sqrt R-\sqrt A\|_2+\|\sqrt S-\sqrt B\|_2$. Multiply by $|z|$ and use $|z|^2/p+|z|^2/w\le1$ to bound this part by $\sqrt{\Delta_{\rm cl}}$. Thus
+
+$$
+\sum_i|(\rho_i-Y_i)_{01}|\le K_0\sqrt\Delta.
+\tag{229.3}
+$$
+
+If either population is zero, positivity makes the entries in question zero. No eigenvalue lower bound on the retained two-dimensional source was used.
+
+For dimension $d$, write $T_{ki,ki}=q_kA_{ki}$, where each $A_k$ is a probability vector. Environment pinching gives $\rho_{\rm env}$ with the same $P$ and
+
+$$
+\Delta= D(\rho\Vert\rho_{\rm env})+\Delta_{\rm env}.
+\tag{229.4}
+$$
+
+For a partition of retained coordinates into disjoint pairs and singletons, pinch both $\rho_{\rm env}$ and $P$ onto those subspaces. The subtracted loss is $D(\rho_{\rm env}\Vert\rho_{\rm pin})-D(P\Vert P_{\rm pin})\ge0$. References are fixed by this pinch. In the resulting direct-sum chain rules the classical group-mass divergences are identical jointly and after partial trace, and cancel. Thus the sum of source-mass-weighted conditional losses is at most $\Delta$.
+
+For a retained pair $k,l$, set $p_{kl}=p_k+p_l$, let $\delta_{kl}$ be the normalized conditional physical loss, and put $g_{kl}=p_{kl}\delta_{kl}$. Empty source groups contribute zero. The normalized source coherence is $P_{kl}/p_{kl}$ and the reference profiles are the original $A_k,A_l$. Crucially its ordinary benchmark, multiplied back by $p_{kl}$, has exactly the original entry $P_{kl}\sqrt{A_{ki}A_{li}}$. Equations (229.3) and (227.1) therefore give
+
+$$
+\begin{aligned}
+\sum_i|(\rho_{\rm env}-Y)_{ki,li}|&\le K_0\sqrt{p_{kl}g_{kl}},\\
+|P_{kl}|^2\|\sqrt A_k-\sqrt A_l\|_2^2
+&\le(54/v_0)p_{kl}g_{kl}.
+\end{aligned}
+\tag{229.5}
+$$
+
+The complete graph on $d$ retained indices decomposes into at most $d$ matchings. For even $d$, fix one vertex and rotate the remaining odd circle, pairing opposite circle indices at each rotation; for odd $d$ add a dummy vertex and remove its edges. For each matching separately, the physical pinch above gives $\sum p_{kl}\le1$ and $\sum g_{kl}\le\Delta$. Hence its first pair sum in (229.5) is at most $K_0\sqrt\Delta$, and its squared affinity budget is at most $(54/v_0)\Delta$. Different matching pinches are not charged to one joint loss decomposition.
+
+The diagonal classical conditional divergence is at most $\Delta$: pinch retained coordinates and subtract the nonnegative partial-trace coherence defect as in (227.2). Its full diagonal $\ell^1$ residual is therefore at most $\sqrt{2\Delta}$. A Hermitian matrix with only one conjugate pair of entries has trace norm twice the absolute entry. Summing (229.5) over matchings bounds the within-environment off-diagonal residual by $2dK_0\sqrt\Delta$. Finally (229.4) and Pinsker give $\|\rho-\rho_{\rm env}\|_1\le\sqrt{2\Delta}$. These three bounds prove (229.1). A zero retained reference coordinate may first be removed by true physical support. $\square$
+

@@ -1,0 +1,29 @@
+Independent audit closure
+
+The supported identity is printed as Theorem 209.1 and (209.2)–(209.3)
+in the pinned Continuation III. On the full matrix space a Sylvester
+null test X obeys T X=0 and X rho=0. Support of rho by T then makes
+its pairing with the actual E vanish separately in each term. This
+justifies the restricted quadratic-form test even at singular ranks.
+
+Equations (201.4)–(201.7) are written for beta_j>0, alpha_j>=0 and
+arbitrary supported conditional sources. Their decomposition and
+completed branch algebra are dimension independent. The qubit proof
+uses their stated qubit residual budgets. The higher-rank and
+chart-free proofs instead derive their own residual-net budgets
+from (11) and the same actual algebra. Every original benchmark is
+exactly the supported ordinary Petz return of the original retained
+P for the actual diagonal sigma. The same description applies to
+Y_T with the grouped reference. The branch identity is exact on
+supp S_b, including its zeros. At zero loss ordinary Petz equality
+gives rho=Y and data processing gives M rho=Y_T.
+
+For the two corrections raised in oracle-extensions-audit.txt:
+(i) the log bound follows with the original stated constant by pointwise
+R_i+xS_i <= m_i(η+x), using both upper bounds. This has been spelled out.
+The alternative weaker constant involving 1-η is valid as well.
+(ii) the cross-environment loss bound sums across external labels for
+one fixed physical pair. The finite number of distinct pairs is then
+absorbed in the constant. The proof does not claim a shared loss
+budget across those different pinches or use their action on P.
+Both clarifications are in the final chart-free text.

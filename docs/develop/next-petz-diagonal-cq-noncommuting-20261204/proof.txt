@@ -1,0 +1,173 @@
+Coherence-weighted environment affinity and physical Petz grouping
+
+1. Input and entropy budget
+
+Let the retained system R be a qubit. In a fixed retained basis and a
+fixed finite environment basis, let the physical reference sigma be
+diagonal, with two entries a_i,b_i in environment position i. Write
+Q=diag(a,b)>0, a=sum a_i,b=sum b_i. Let rho be any supported density,
+with retained state P having diagonal entries p,w and off-diagonal z.
+Let Delta=D(rho||sigma)-D(P||Q), using the actual partial trace.
+Set A_i=a_i/a, B_i=b_i/b, and F=sum sqrt(A_i B_i).
+With
+ v_0=int_1^2 (1/(1+t)-log(3/2))^2 dt>0,
+we prove
+ Delta >= (v_0/27) |z|^2 (1-F).                              (1)
+This has no positive spectral lower bound and no environment dimension
+factor. In particular it applies to singular source and reference and
+coherent source environments. For z=0 it follows from data processing.
+
+First pinch the source on the environment basis. This preserves its
+actual retained state P and the reference sigma, so the full loss can
+only decrease. Hence restrict to the resulting direct sum rho_i. Write
+rho_i=[[r_i,z_i],[conj(z_i),s_i]], with sums p,w,z. For z!=0 both p,w are
+positive. Set R_i=r_i/p and S_i=s_i/w. Let rho^d and P^d be their pinches
+on the displayed retained basis. The pinching relative entropy identity
+and the classical chain rule give exactly
+ Delta = [D(rho||rho^d)-D(P||P^d)]
+       + p D(R||A)+w D(S||B).                               (2)
+Each summand is nonnegative. All uses of the identity are on the
+physical supports. In particular rho is supported on rho^d and
+its full and retained pinched references are diagonal.
+
+2. Coherence loss controls the source conditional environment contrast
+
+Exchange the retained coordinates if needed so p<=w. Use the full
+supported Sylvester identity of Ordinary Petz Continuation III
+Theorem 209.1 for the physical pair (rho,rho^d) with retained (P,P^d).
+The common retained K_u solves
+ P^d K_u+u K_u P=P.
+In block i denote the Sylvester residual E_i=rho_i-rho_i^d K_u-u K_u rho_i,
+and the positive superoperator H_i=L_{rho_i^d}+u R_{rho_i}.
+The source and reference are each block diagonal on the environment.
+The full identity is the sum over i of integrals
+ <E_i,H_i^dagger E_i>, and E_i belongs to ran H_i.
+
+We lower bound its physical quadratic using tests supported on only
+the matrix entry (0,1). The variational formula on the actual range
+gives, when r_i+u s_i>0,
+ <E_i,H_i^dagger E_i> >= |(E_i)_{01}|^2/(r_i+u s_i).
+The scalar denominator is the exact quadratic form of H_i on the
+unit matrix |0><1|. This is a variational lower bound and does not
+presume that the full inverse is diagonal. An empty block contributes
+zero. The other support possibilities are covered directly, since u>0.
+
+The first row of I-u K_u equals p e_0^* (p I+u P)^(-1), and
+(K_u)_{01}=p z/det(p I+u P). Direct multiplication therefore gives
+ (E_i)_{01} =
+   [p(p+u w)/det(p I+u P)] [z_i - z (r_i+u s_i)/(p+u w)].
+For u=(p/w)t and 1<=t<=2, the prefactor is at least 1/(1+u)>=1/3.
+Indeed det(p I+u P)=p(1+u)(p+uw)-u^2|z|^2, and this determinant is
+strictly positive even if P is singular. At these shifts the denominator
+in the variational bound is p(R_i+t S_i)<=2p(R_i+S_i). The signal term
+inside the square is z_i-z[S_i+(R_i-S_i)/(1+t)]. Optimizing the integral
+over a free complex constant z_i gives
+ D(rho||rho^d)-D(P||P^d)
+   >= (v_0/(18 w)) |z|^2 sum_{i:R_i+S_i>0} (R_i-S_i)^2/(R_i+S_i)
+   >= (v_0/18)|z|^2 ||sqrt R-sqrt S||_2^2.                    (3)
+The normalization factor p/w comes from du. The last inequality follows
+from w<=1 and (sqrt R_i+sqrt S_i)^2>=R_i+S_i. Neither the source coherences
+nor the actual source masses have been replaced before using the identity.
+
+The discrete relative entropy bound D(U||V)>=||sqrt U-sqrt V||^2 follows
+by Jensen's inequality applied to -log and -2log t>=2(1-t). Since
+p,w>=|z|^2 by positivity, (2) bounds Delta below by |z|^2 times
+ ||sqrt A-sqrt R||^2+||sqrt S-sqrt B||^2
+       +(v_0/18)||sqrt R-sqrt S||^2.
+Here 0<v_0/18<1. The squared triangle inequality with three vectors
+and ||sqrt A-sqrt B||^2=2(1-F) prove (1). Returning to the original,
+possibly unpinched source only increases the original loss.
+
+3. Bounded-output grouping with noncommuting retained states
+
+Take the physical labelled setup of Continuation III (201.1) with
+common faithful Q on R. Assume every T_j is diagonal in the same
+retained basis for Q and the same environment core basis. Let the
+core have fixed finite dimension n. Assume c B_0<=T_j<=C B_0 with
+one common diagonal density B_0 of marginal Q, fixed c,C>0. This
+allows zero diagonal entries on a common support and arbitrary
+positive spectral collapse. The source conditionals and physical
+source weights are arbitrary, subject to physical support and
+finite original loss. There is no restriction on commutation of
+the actual retained P,Q.
+
+For every fixed D_*>0 and a_*>0 and every 0<=Delta<=D_*, there is a
+deterministic grouping of the original external label only, with
+output label count bounded in terms of n,c,C,D_*,a_* alone. Its
+completed ordinary decoder for the actual reference has
+  ||rho-D_sigma M rho||_1 <= a_* sqrt(Delta),
+  Delta_T<=Delta,   D_sigma(Y_T)=Y.                           (4)
+Here Y and Y_T are the actual source benchmarks before and after
+the grouping, computed with the same physical retained pair.
+
+Write diagonal entries of T_j as a X_{ji}, b Z_{ji} in environment i.
+Each of X_j,Z_j is a probability vector. Apply (1) to the full
+diagonal reference on (label, environment), whose two environment
+conditionals have masses beta_j X_{ji} and beta_j Z_{ji}. We obtain
+ |z|^2 sum_j beta_j ||sqrt X_j-sqrt Z_j||^2 <= (54/v_0) Delta. (5)
+This uses the actual global retained coherence and arbitrary
+heterogeneous and potentially coherent physical source conditionals.
+
+Partition the relative reference chart in its operator norm |.|_B0
+into sets of diameter at most r<=c/2, with a bounded number of cells.
+Such a partition is obtained by a maximal r/2-separated net of the
+finite dimensional bounded normalized coordinate set, via volume packing.
+Refine it by the signed physical residual partition of (201.6).
+For a final cell b let lambda_j=beta_j/beta_b and bars be its actual
+reference-weighted means. Every occupied coordinate satisfies
+ X_{ji}/bar X_i, Z_{ji}/bar Z_i ∈ [1-e,1+e], e=r/c<=1/2.
+If a coordinate is zero on its mean, all members have zero there.
+The ordinary root benchmark in each environment block has affine
+diagonal entries p X_{ji}, w Z_{ji}, and off-diagonal
+ z sqrt(X_{ji} Z_{ji}). Therefore the norm of the actual Jensen
+drift for the cell is 2|z| sum_i d_i, with
+ d_i=sqrt(bar X_i bar Z_i)-sum_j lambda_j sqrt(X_{ji}Z_{ji})>=0.
+Coordinates with a zero mean on either side give d_i=0.
+
+For the others put U_j=sqrt(X_{ji}/bar X_i) and V_j=sqrt(Z_{ji}/bar Z_i).
+Then the two squared lambda-means equal one, so
+ d_i= (sqrt(bar X_i bar Z_i)/2) sum_j lambda_j (U_j-V_j)^2.
+The closeness assumptions give |U_j-V_j|<=2e. Write
+ sqrt(bar X_i bar Z_i)|U_j-V_j|
+   = |sqrt(bar Z_i)sqrt(X_{ji})-sqrt(bar X_i)sqrt(Z_{ji})|.
+The triangle inequality and the reverse triangle inequality for the
+weighted Euclidean norms of (sqrt X_{ji})_j and (sqrt Z_{ji})_j bound
+the latter lambda average by
+ 2 sqrt(bar Z_i)[sum_j lambda_j (sqrt(X_{ji})-sqrt(Z_{ji}))^2]^(1/2).
+Thus sum_i d_i<=2e [sum_j lambda_j ||sqrt X_j-sqrt Z_j||^2]^(1/2)
+by Cauchy–Schwarz and sum_i bar Z_i=1. Summing the actual Jensen norms
+against beta_b and using (5) gives
+ sum_b beta_b ||W_b||_1 <=4e sqrt(54/v_0) sqrt(Delta).          (6)
+
+The physical decoder estimate (201.4) now applies with no change to
+the actual benchmark. The signed residual partition gives its first
+term at most 2 zeta sqrt(Delta) for any fixed zeta>0. Lemma 193.3 gives
+||V_j-I_E||<=C_d r/c on the common support for the actual branch
+V_j=sqrt(T_j) S_b^(-1/2). Multiplying the conjugation bound
+||F-V_j F V_j*||_1 <= ||V_j-I_E||(2+||V_j-I_E||)||F||_1
+by beta_j and using (201.5) gives a constant times e sqrt(Delta).
+Choose r,zeta sufficiently small, depending on the stated parameters.
+Together with (6) this proves the quantitative source decoding.
+The exact reverse benchmark equality follows directly from
+V_j Phi(S_b)V_j*=Phi(T_j); summing the reference-weighted supported
+branches gives D_sigma(Y_T)=Y. The completed decoder has the usual
+arbitrary reset off the actual grouped support, unused here.
+Data processing and preservation of the two retained marginals
+give Delta_T<=Delta. At Delta=0, full physical Petz equality yields
+rho=Y. Grouping to one cell, data processing again gives M rho=Y_T
+and hence exact decoding by the same supported identity.
+
+The grouping theorem and score transport use the actual finite core.
+If the original score exceeds 6+eta, the trace norm between the two
+density benchmarks gives Delta<4/(6+eta)<2/3. Using a_* smaller than
+sqrt(6+eta)-sqrt(6+eta/2) in (4) and trace contraction gives score
+above 6+eta/2 with bounded output count in this class. This conclusion
+does not construct a strict-score seed.
+
+References and remaining hypotheses. Ordinary Petz manuscript
+Continuation II §193 and Continuation III §§201,209,220–225 at theory
+dev d57fc4b30997e6c7bf2462ad564a251114cc4817. The theorem extends the
+commuting-retained result in the shared diagonal reference class.
+The general case with Pauli off-diagonal reference entries and a
+noncommuting retained pair, as well as the removal of the common
+relative chart and dimension-dependent packing, remains open here.

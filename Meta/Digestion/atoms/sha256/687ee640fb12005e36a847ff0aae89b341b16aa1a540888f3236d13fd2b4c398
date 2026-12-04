@@ -1,0 +1,80 @@
+**Lemma 231.1 (Rare physical coordinates).** Fix $d,n,D_*,\kappa>0$ in (226.1), and assume the aggregate retained populations $p_k=P_{kk}\ge\kappa$. In a fixed retained coordinate, let a set of physical environmental positions have total reference conditional mass at most $t$. The actual signed residual entries incident to such a set have a trace-norm bound $o_t(1)\sqrt\Delta$, uniformly for $0\le\Delta\le D_*$, with constants depending only on the fixed parameters. For off-environment entries this statement is applied separately to each fixed physical position pair and then summed over the finite core pairs.
+
+*Proof.* Begin with the environment-pinched qubit notation of §227 and $p,w\ge\kappa$. If $A(U)\le t$, binary data processing and binary entropy at most $\log2$ give
+
+$$
+R(U)\le\omega(t):=\min\left(1,
+\frac{D_*/\kappa+\log2}{\log(1/t)}\right)\longrightarrow0,
+\qquad 0<t<1.
+\tag{231.1}
+$$
+
+A zero reference mass forces zero source mass. Hellinger and Cauchy–Schwarz give the diagonal estimate $\sum_U|r_i-pA_i|\le\sqrt{2(\omega(t)+t)}\sqrt\Delta$.
+
+For the off-diagonal residual first compare $z_i$ to $z\sqrt{R_iS_i}$. Put $m_i=R_i+S_i$ and split $U$ at $R_i/m_i\le\eta$. Empty blocks are omitted. On the other part, $\sum m_i\le\omega(t)/\eta$. From (227.5), the arithmetic/geometric mean comparison and the squared triangle inequality,
+
+$$
+\sum_i\frac{|z_i-z\sqrt{R_iS_i}|^2}{m_i}
+\le36(1+v_0^{-1})\Delta.
+\tag{231.2}
+$$
+
+Hence that part has coefficient $O(\sqrt{\omega(t)/\eta})$.
+
+On the small-ratio part use extra shifts $u=(p/w)x$, $0<x\le\kappa$. Since $w\ge\kappa$ and $p\le1$, $u\le1$, and the prefactor in (227.4) is at least $1/2$. Keeping the actual scalar denominator in (227.3) gives
+
+$$
+\Delta_{\rm coh}\ge\frac1{4w}\sum_i\int_0^\kappa
+\frac{|z_i-z(R_i+xS_i)/(1+x)|^2}{R_i+xS_i}\,dx.
+\tag{231.3}
+$$
+
+For $x\le1$, $R_i+xS_i\ge xm_i$. The integrated squared variation from $zR_i$ is consequently at most $\kappa^2|z|^2(R_i-S_i)^2/(2m_i)$. Its sum is $O(\Delta)$ by (227.6). The squared triangle inequality proves $\sum_i|z_i-zR_i|^2\int_0^\kappa dx/(R_i+xS_i)\le K_1\Delta$, with a fixed finite $K_1$. If $R_i=0$, positivity makes $z_i=0$ and this term can be omitted.
+
+Here the logarithmic constant in the final proof follows directly from two upper bounds, without estimating $S_i$ from below:
+
+$$
+R_i\le\eta m_i,\quad S_i\le m_i
+\ \Longrightarrow\ R_i+xS_i\le m_i(\eta+x)
+\ \Longrightarrow\
+\int_0^\kappa\frac{dx}{R_i+xS_i}
+\ge\frac{\log(1+\kappa/\eta)}{m_i}.
+\tag{231.4}
+$$
+
+Thus the $\ell^1$ coefficient is $O(1/\sqrt{\log(1+\kappa/\eta)})$. The additional difference $|z||R_i-\sqrt{R_iS_i}|$ has sum at most $\sqrt{2\eta}|z|\|\sqrt R-\sqrt S\|_2=O(\sqrt\eta)\sqrt\Delta$. Set $\eta=\sqrt{\omega(t)}$ for small $t$.
+
+To replace the source geometric mean by the reference one, split $U$ into $B_i\le4A_i$ and $B_i>4A_i$. On the first set $B$ mass is at most $4t$, so $S$ mass is at most $\omega(4t)$. Expand $\sqrt{R_iS_i}-\sqrt{A_iB_i}$ using $(\sqrt R-\sqrt A)\sqrt S+\sqrt A(\sqrt S-\sqrt B)$. The classical Hellinger budgets and $|z|^2\le p,w$ give coefficient at most $\sqrt{\omega(4t)}+\sqrt t$. On the second set $(\sqrt{B_i}-\sqrt{A_i})^2\ge B_i/4$, so (227.1) implies
+
+$$
+|z|^2\sum B_i\le(216/v_0)\Delta,\qquad
+|z|^2\sum S_i\le2|z|^2\sum B_i+2\Delta.
+\tag{231.5}
+$$
+
+The two products are bounded separately by Cauchy–Schwarz, giving coefficient $O(\sqrt{\omega(t)}+\sqrt t)$. This proves a vanishing coefficient for $\sum_U|z_i-z\sqrt{A_iB_i}|$. Swap retained indices for the corresponding $B$ tail.
+
+For larger $d$, use the exact normalized pair experiments of §229. Their conditional populations are $p_k/p_{kl},p_l/p_{kl}\ge\kappa$, their losses are at most $D_*/(2\kappa)$, and their profiles are the original global reference conditionals. Multiply the conditional estimates back by the actual $p_{kl}$, obtaining the scale $\sqrt{p_{kl}g_{kl}}\le\sqrt\Delta$. Apply the diagonal binary estimate directly to each retained coordinate.
+
+It remains to control coherences between distinct core environment positions inside an original label. They vanish in $Y$. Use $D(\rho\Vert\rho_{\rm env})\le\Delta$ from (229.4). Fix one pair of physical positions $a=(k,i)$ and $b=(l,h)$, with $i\ne h$. In each external label pinch onto their two-dimensional plane and its orthogonal complement. Apply this channel to the pair $(\rho,\rho_{\rm env})$, retaining the external labels. On the plane the second state is exactly $\operatorname{diag}(r_j,s_j)$, with the same source masses as the first state $Z_j=\left(\begin{smallmatrix}r_j&v_j\\\bar v_j&s_j\end{smallmatrix}\right)$; these entries already include $\alpha_j$. Direct-sum chain rules cancel the identical group masses. The complement contributes nonnegative relative entropy. Consequently, for this one fixed pair,
+
+$$
+\sum_jD(Z_j\Vert\operatorname{diag}(r_j,s_j))
+\le D(\rho\Vert\rho_{\rm env})\le\Delta.
+\tag{231.6}
+$$
+
+No joint loss budget is claimed across different position pairs. This auxiliary pinch need not preserve $P$: it is applied to $D(\rho\Vert\rho_{\rm env})$ alone.
+
+For an unnormalized positive two-by-two block $Z=\left(\begin{smallmatrix}r&v\\\bar v&s\end{smallmatrix}\right)$,
+
+$$
+D(Z\Vert\operatorname{diag}(r,s))
+\ge |v|^2\frac{\log r-\log s}{r-s}.
+\tag{231.7}
+$$
+
+Indeed its eigenvalues have sum $m=r+s$ and difference $u=\sqrt{(r-s)^2+4|v|^2}$; the derivative of $\operatorname{Tr}Z\log Z$ with respect to $|v|^2$ is $\log((m+u)/(m-u))/u$, increasing in $u$ by the positive atanh series. Integrate from zero. At $r=s$ the divided difference is $1/r$; if either population vanishes, $v=0$. The coefficient is at least $2/m$, and for $r/m\le\eta<1/2$ it is at least $\log((1-\eta)/\eta)/m$.
+
+If the first endpoint's normalized reference mass on a label set is at most $t$, (231.1) bounds its total source mass by $\omega(t)$. Split those labels at $r_j/(r_j+s_j)\le\eta$. Equations (231.6)–(231.7) and Cauchy–Schwarz give coefficients $O(1/\sqrt{\log((1-\eta)/\eta)})$ and $O(\sqrt{\omega(t)/\eta})$, respectively, since total plane source mass is at most one. Swap endpoints for the other low-coordinate case. There are at most $\binom{dn}{2}$ physical position pairs; apply (231.6) separately to each and sum their entry estimates. This finite dimension factor preserves the vanishing coefficient. This proves the claim including all source coherences removed by the environment pinch. $\square$
+

@@ -1,0 +1,11 @@
+**Theorem 230.2 (Relative-chart grouping at fixed retained dimension).** Theorem 228.1 holds for every fixed $d,n$, with output label count depending only on $d,n,c,C,D_*,a_*$, when all references obey $cB_\star\le T_j\le CB_\star$ for one common diagonal density of marginal $Q$.
+
+*Proof.* Use a relative-reference net in dimension at most $dn$ and refine by Lemma 230.1. For every retained pair apply (229.5) to the full physical labelled experiment, whose profiles are $\beta_jX_{j,k,i}$ and $\beta_jX_{j,l,i}$, with $X_{j,k,i}=(T_j)_{ki,ki}/q_k$. The Jensen calculation (228.4) has the original multiplier $P_{kl}$ and gives drift at most $4e\sqrt{54/v_0}\sqrt{p_{kl}g_{kl}}$ after cell averaging. Sum over matchings to obtain
+
+$$
+\sum_b\beta_b\|W_b\|_1\le4ed\sqrt{54/v_0}\sqrt\Delta.
+\tag{230.4}
+$$
+
+The diagonal drift is zero. Actual branches have $\|V_j-I_E\|\le e=r/c\le1/2$, so the second decoder term is at most $B_d(2+e)e\sqrt\Delta$. Together with (230.1), choose $e,\zeta$ to make $2\zeta+B_d(2+e)e+4ed\sqrt{54/v_0}\le a_*$. Use (226.5) for exact benchmark transport and loss, and the equality argument in Theorem 228.1 at $\Delta=0$. $\square$
+

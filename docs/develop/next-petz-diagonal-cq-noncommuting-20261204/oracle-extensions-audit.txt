@@ -1,0 +1,180 @@
+Overall verdictMain architecture is sound Several proof corrections requiredI find no fundamental obstruction to the higher-retained-rank and chart-free grouping strategy. In particular, the argument does address the difficult issue of arbitrarily small reference eigenvalues without imposing a spectral lower bound.The central chain is mathematically coherent:Retain the unminimized two-dimensional coherence estimate (7).Use pair pinches to transfer the qubit estimate to arbitrary retained dimension.Obtain a dimension-controlled ordinary recovery estimate.Replace relative-chart packing by additive packing with rare-coordinate exclusion.Handle the decoder on rare coordinates through the actual weighted physical channel, rather than trying to bound individual inverse branches.However, I would not yet certify the entire proof as written. There is one explicit incorrect inequality, one aggregation issue in the cross-environment argument, and some dependencies that need to be made precise.1. Higher-retained-rank estimate (7)Accept, subject to the stated Sylvester identityThis is an important improvement over the earlier minimized estimate.Put
+$$m_i=R_i+S_i,\qquad
+h_i(t)=S_i+\frac{R_i-S_i}{1+t}.$$
+The short-window argument gives
+$$\Delta_{\rm coh}\geq
+\frac1{18w}\sum_i\int_1^2
+\frac{|z_i-z h_i(t)|^2}{m_i}\,dt.$$
+The denominator estimate follows from
+$$r_i+us_i=p(R_i+tS_i)
+\leq 2pm_i,$$
+and the Sylvester prefactor is bounded below by  $1/3$ .Now use
+$$\int_1^2\frac{dt}{1+t}=\log(3/2)=\mu$$
+and
+$$\int_1^2\left(\frac1{1+t}-\mu\right)^2dt=v_0.$$
+The exact variance decomposition is
+$$\int_1^2|z_i-zh_i(t)|^2dt
+=
+|z_i-z(\mu R_i+(1-\mu)S_i)|^2
++v_0|z|^2(R_i-S_i)^2.$$
+Consequently (7) follows.Importantly, this calculation does not require optimizing over  $z_i$ . It preserves the actual complex source coherence.Check of (8)The arithmetic and geometric means satisfy
+$$\left|\mu R_i+(1-\mu)S_i-\sqrt{R_iS_i}\right|
+\leq |R_i-S_i|.$$
+Therefore,
+$$\begin{aligned}
+&\sum_i\frac{|z_i-z\sqrt{R_iS_i}|^2}{m_i}\\
+&\quad\leq
+36\left(1+\frac1{v_0}\right)\Delta_{\rm coh}.
+\end{aligned}$$
+This gives the first contribution to (8).For the second contribution,
+$$\begin{aligned}
+|z|\sum_i
+|\sqrt{R_iS_i}-\sqrt{A_iB_i}|
+\leq |z|\big(&\|\sqrt R-\sqrt A\|_2\\
+&+\|\sqrt S-\sqrt B\|_2\big).
+\end{aligned}$$
+Using
+$$|z|^2\leq pw,\qquad
+pD(R\|A)+wD(S\|B)\leq\Delta,$$
+and the squared Hellinger bounds gives the stated additional coefficient  $1$ .Thus
+$$K=6(1+v_0^{-1/2})+1$$
+is a valid conservative choice.I accept the dimensional-reduction principle behind (8).2. Pair reductions and transfer of conditional lossesAcceptThe essential point is that the pair experiment must use its actual normalized source mass.For a pair  $k,l$ , write
+$$p_{kl}=p_k+p_l,\qquad
+g_{kl}=p_{kl}\delta_{kl}.$$
+The ordinary benchmark has the exact off-diagonal
+$$(Y_i)_{kl}
+=P_{kl}\sqrt{A_{ki}A_{li}}.$$
+Applying (8) to the normalized pair gives
+$$\sum_i|(\rho_{\rm env}-Y)_{ki,li}|
+\leq K\sqrt{p_{kl}g_{kl}}.$$
+This is the correct rescaling. In particular, one must not replace  $g_{kl}$  by an unweighted conditional loss.For each matching,
+$$\sum_{(k,l)}p_{kl}\leq1,\qquad
+\sum_{(k,l)}g_{kl}\leq\Delta.$$
+Hence
+$$\sum_{(k,l)}
+\sqrt{p_{kl}g_{kl}}
+\leq\sqrt{\Delta}.$$
+The complete graph admits at most  $d$  matchings, so the factor  $d$  in (11) is justified.The diagonal contribution is controlled by classical Pinsker, and the environment-off-diagonal contribution is controlled by quantum Pinsker.This produces
+$$\boxed{
+\|\rho-Y\|_1
+\leq
+(2\sqrt2+2dK)\sqrt{\Delta}.
+}$$
+I find the dimension dependence and the separation of the three contributions consistent.One important qualification: the matching argument uses a different physical retained pinch for each matching. It is legitimate to use each pinch separately because its conditional losses are bounded by the original loss through data processing and the exact pinching chain rule. It would not be legitimate to assume that all those separately pinched experiments coexist as one simultaneous decomposition.3. Chart-free rare-coordinate argumentThis is the most important new part, and the overall strategy is good.The population hypothesis
+$$p_k=P_{kk}\geq\kappa$$
+is doing real mathematical work.For a conditional environment distribution  $R$ , reference distribution  $A$ , and coordinate set  $U$ , the binary data-processing inequality gives
+$$D(R\|A)
+\geq R(U)\log\frac1{A(U)}-h_2(R(U)).$$
+Consequently,
+$$R(U)\leq
+\frac{D_*/\kappa+\log2}{\log(1/t)}
+\quad\text{if }A(U)\leq t.$$
+This is valid without a lower bound on any individual reference probability.The same argument applies to  $S,B$ .The useful feature is that the resulting modulus tends to zero:
+$$\omega(t)=
+\min\left\{1,
+\frac{D_*/\kappa+\log2}{\log(1/t)}
+\right\}
+\longrightarrow0.$$
+This is exactly the type of uniform integrability needed to remove the relative chart.3.1 Source geometric-mean residualThe split at
+$$R_i/(R_i+S_i)=\eta$$
+is appropriate.On the region where this ratio exceeds  $\eta$ ,
+$$\sum m_i\leq\frac{\omega(t)}{\eta}.$$
+Combining this with the quadratic estimate following (7) gives a coefficient
+$$O\left(\sqrt{\frac{\omega(t)}{\eta}}\right).$$
+On the complementary region, the additional interval  $0<x\leq\kappa$  is a useful improvement.The denominator satisfies
+$$R_i+xS_i\geq xm_i,\qquad 0<x\leq1.$$
+The integrated variation from  $zR_i$  is bounded using
+$$\int_0^\kappa
+\frac{x^2}{(1+x)^2(R_i+xS_i)}\,dx
+\leq\frac{\kappa^2}{2m_i}.$$
+This supports the claimed logarithmic gain.There is, however, a specific inequality to correct.Constant correctionThe manuscript states
+$$\int_0^\kappa\frac{dx}{R_i+xS_i}
+\geq
+\frac{\log(1+\kappa/\eta)}{m_i}$$
+when  $R_i/m_i\leq\eta$ .This is not valid as stated.Indeed,
+$$\int_0^\kappa\frac{dx}{R_i+xS_i}
+=
+\frac1{S_i}\log\left(1+\frac{\kappa S_i}{R_i}\right).$$
+Since
+$$S_i\geq(1-\eta)m_i,\qquad S_i\leq m_i,$$
+the directly justified bound is
+$$\boxed{
+\int_0^\kappa\frac{dx}{R_i+xS_i}
+\geq
+\frac1{m_i}
+\log\left(1+\frac{\kappa(1-\eta)}{\eta}\right).
+}$$
+For  $\eta\leq1/2$ , one can further use
+$$\frac1{m_i}\log\left(1+\frac{\kappa}{2\eta}\right).$$
+This still diverges as  $\eta\to0$ , so the rare-coordinate argument survives. It does require replacing the subsequent logarithmic constant.3.2 Replacing the source geometric mean by the reference geometric meanThe split
+$$B_i\leq4A_i,\qquad B_i>4A_i$$
+is well chosen.On the first part, the reference  $B$ -mass is at most  $4t$ , and the actual  $S$ -mass is controlled by  $\omega(4t)$ .On the second part,
+$$(\sqrt{B_i}-\sqrt{A_i})^2\geq B_i/4.$$
+Combining (1) with the  $S/B$  Hellinger budget controls the corresponding actual mass.The resulting error has a coefficient tending to zero with  $t$ .I find this split valid. It is particularly important that the argument does not attempt to bound  $B_i/A_i$  when  $A_i$  is close to zero.4. Cross-environment source coherencesCorrect the aggregation argumentThe two-dimensional block inequality is valid.For
+$$X=\begin{pmatrix}r&v\\\bar v&s\end{pmatrix},$$
+the coherence loss satisfies
+$$D(X\|\operatorname{diag}(r,s))
+\geq
+|v|^2\frac{\log r-\log s}{r-s},$$
+with continuous interpretation at equality and the appropriate support convention.The lower bounds
+$$\frac{\log r-\log s}{r-s}
+\geq\frac2{r+s}$$
+and
+$$\frac{\log r-\log s}{r-s}
+\geq
+\frac{\log((1-\eta)/\eta)}{r+s}$$
+when  $r/(r+s)\leq\eta<1/2$  are sound.The issue is the statement:The sum of the pair's coherence losses is at most  $\Delta$ .For different pairs, the physical pinches are different. Data processing proves that each individual pairwise coherence loss is bounded by the original loss. It does not establish that their sum is bounded by that loss.These are not interchangeable statements.Fortunately, this does not destroy the theorem.The number of physical position pairs is finite and bounded in terms of  $d,n$ . One can apply the pairwise estimate separately:
+$$\Delta_{\mathrm{pair}}\leq\Delta$$
+for every pair, then sum the resulting bounds with an explicit factor depending on the number of pairs.Since  $d,n$  are fixed, this preserves the required
+$$o_t(1)\sqrt{\Delta}$$
+uniformity.I recommend rewriting this section explicitly in that form rather than claiming a joint pair-loss budget.There is a second detail worth making explicit: for a pair of distinct environment positions, its physical pinch leaves the retained marginal unchanged, because the partial trace kills the cross-environment matrix entry. This is why the individual pair coherence loss can be compared directly with the original  $\Delta$ .5. Additive packing and near-zero coefficientsAccept the central constructionThis is the strongest part of the chart-free extension.The normalized populations are
+$$X_{j,k,i}=\frac{(T_j)_{ki,ki}}{q_k}.$$
+The binary low-coordinate mask and additive bins of width  $\varepsilon\tau$  provide finite output count without requiring a common relative chart.For high coordinates,
+$$X_{j,k,i}\geq\tau,$$
+and therefore
+$$\left|
+\frac{X_{j,k,i}}{\bar X_{b,k,i}}-1
+\right|
+\leq\varepsilon.$$
+The corresponding diagonal relative square-root branches satisfy
+$$\|V_j-I\|_{H_b}=O(\varepsilon).$$
+For low coordinates, the proof correctly avoids attempting to establish any such operator bound.The Jensen drift estimate also has the right structure:
+$$d_i=
+\frac{\sqrt{\bar X_i\bar Z_i}}2
+\|U-V\|_\lambda^2.$$
+On low coordinates, the identity
+$$\sqrt{\bar X_i\bar Z_i}\|U-V\|_\lambda
+\leq
+2\min(\sqrt{\bar X_i},\sqrt{\bar Z_i})
+\left[
+\sum_j\lambda_j
+(\sqrt{X_{ji}}-\sqrt{Z_{ji}})^2
+\right]^{1/2}$$
+is the useful replacement for relative closeness.Summing over at most  $n$  core positions produces the stated
+$$O_d(\varepsilon+\sqrt{n\tau})\sqrt{\Delta}$$
+bound.I would retain this argument.6. Actual decoder on the low coordinatesAccept, with an explicit support qualificationThis is an important distinction from a naive inverse-branch estimate.It is not necessary to prove
+$$\sup_j\|V_j\|<\infty.$$
+The correct identity is
+$$\sum_{j\in b}\lambda_jV_j^*V_j
+=
+S_b^{-1/2}
+\left(\sum_{j\in b}\lambda_jT_j\right)
+S_b^{-1/2}
+=I$$
+on the actual support of  $S_b$ .Thus the weighted direct-sum map
+$$X\longmapsto
+\bigoplus_{j\in b}
+\lambda_jV_jXV_j^*$$
+is a trace-preserving completely positive map on that support.For Hermitian  $X$ , trace-norm contraction gives
+$$\sum_j\lambda_j\|V_jXV_j^*\|_1
+\leq\|X\|_1.$$
+This justifies controlling the low residual through the completed physical channel.It does not require a uniform bound on the individual inverse branches.The support qualification matters:  $F_{\rm bar,low}$  must be supported on the actual grouped reference support. This follows if the source and reference residuals satisfy the stated physical support conditions and averaging is performed with the actual positive reference weights. It should be stated explicitly at the point where the channel is applied.The exact reverse benchmark transport is also consistent with the supported branch identity
+$$V_j\Phi(S_b)V_j^*=\Phi(T_j).$$
+7. Fixed source populations and zerosThis deserves a separate assessment because it is the main boundary of the result.IssueAssessment $P$  singularAllowedNo positive lower bound on eigenvalues of  $P$ AllowedNo positive lower bound on entries of  $Q$ AllowedZero entries of individual  $T_j$ AllowedZero entries of conditional reference profilesAllowed with support conventionsAggregate  $p_k\geq\kappa$ Essential to this proofRemoving  $\kappa$ Not establishedThe pair reduction works because
+$$p_{kl}=p_k+p_l,\qquad
+\frac{p_k}{p_{kl}}\geq\kappa,
+\quad
+\frac{p_l}{p_{kl}}\geq\kappa,$$
+where the last inequalities use  $p_{kl}\leq1$ .Thus every normalized pair experiment retains the population control required by the rare-coordinate lemma.There is no need for a positive lower bound on the smaller eigenvalue of the two-dimensional retained density matrix.This is important: population control is not spectral conditioning.For zeros, the correct convention is:If a reference coordinate is zero, supported source mass there is zero.If a conditional population vanishes, the corresponding source coherence vanishes by positivity.If a grouped mean coordinate vanishes, every positively weighted member has zero there.Inverse branches are defined only on the actual grouped support.Arbitrary decoder reset outside that support does not enter the estimates.These conventions are compatible with the proposed proof.8. Remaining dependency auditThere are three external dependencies I would require to be included or explicitly cited in the final mathematical manuscript.1. The complete supported Sylvester identity. The argument needs the identity for singular physical pairs, with the residual in the range of the positive superoperator and the variational formula applied on its actual range. A merely faithful-state version is insufficient.2. Equations (201.4)–(201.7). The grouping proof depends on their precise normalization, particularly the weighted branch identity and the residual decomposition. I have audited their use as stated here, but the referenced manuscript text was not supplied, so I cannot independently certify those identities.3. The full conditional-loss chain rule. Every use of a pair experiment must preserve its actual source mass and use the same physical retained benchmark. The higher-rank argument does this in its displayed formulas; the cross-environment argument needs the per-pair correction above.Final decisionMathematical assessmentHigher-rank estimate (7)–(11)AcceptRare-coordinate source estimateRevise constantCross-environment aggregationRevise proofAdditive packingAcceptSupported actual decoderAcceptUniform removal of  $\kappa$ Not provedMy conclusion: The proposed higher-rank and chart-free theorem is credible and its principal mechanism survives independent mathematical scrutiny. The two explicit corrections do not appear to require a new idea or invalidate the claimed finite-output conclusion. The cross-environment estimate needs dimension-dependent aggregation constants, and the logarithmic rare-coordinate estimate needs the corrected factor  $1-\eta$ .I would classify this as accept with mathematical revisions, not yet a fully closed proof.The remaining genuinely difficult boundary is removing
+$$\min_k P_{kk}\geq\kappa.$$
+The current argument uses this condition twice: to prevent conditional source mass from concentrating on reference-rare coordinates, and to keep every normalized pair experiment within a uniformly controlled loss budget. Neither use can simply be deleted by taking a limit. A separate uniform-integrability or population-adaptive grouping argument would be needed.
