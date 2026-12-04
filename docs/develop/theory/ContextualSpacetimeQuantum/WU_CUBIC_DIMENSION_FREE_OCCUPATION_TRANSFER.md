@@ -4212,3 +4212,53 @@ if __name__=='__main__':
 At cubic root odds $(2,16)$ the complete-fiber interval remaining after combining §62.1 with §59.7 is $1/10240<q<683/10000$. The broader exponent, temperature and multimode quantifiers of Wu’s conjecture remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 63. Projective recovery kernels and the BKM metric
+
+**定理 63.1 (BKM Gram of the measured recovery kernel).** Let $\rho$ be a finite-dimensional density and let $(P_i)$ be a projective measurement with masses $\pi_i=\operatorname{Tr}\rho P_i>0$. On the support of $\rho$, set $S=\sqrt{\rho}$, $X_i=SP_iS$, $\omega_i=X_i/\pi_i$ and $D=\operatorname{diag}(\pi)$. The universal rotated Petz channel for reference $\rho$ and measurement $M$ prepares $\mathcal U(\omega_i)$ on observing outcome $i$, with $\mathcal U$ as in Theorem 60.1. Define
+$$
+G_{ij}=\operatorname{Tr}(P_iX_j),\qquad H_{ij}=\operatorname{Tr}(P_i\mathcal U(X_j)).
+$$
+Then $H_{ij}=\operatorname{Tr}[X_i(D\log_\rho)(X_j)]$, and $0\preceq H\preceq G\preceq D$. With column probability vectors, the actual measurement of $\omega_j$ has law $K e_j$ for $K=GD^{-1}$. Measuring again after universal recovery has law $T e_j$ for $T=HD^{-1}GD^{-1}$. Put $A=D^{-1/2}GD^{-1/2}$, $B=D^{-1/2}HD^{-1/2}$ and $E=\sqrt{\pi}\sqrt{\pi}^{\,T}$. On the orthogonal complement of $\sqrt{\pi}$ the normalized recovered law contracts with coefficient
+$$
+\|D^{-1/2}TD^{1/2}-E\|=\|(B-E)(A-E)\|\le\beta\alpha\le\alpha^2,\qquad
+\alpha=\|A-E\|,\quad\beta=\|B-E\|.
+$$
+The bound $\alpha^2$ is attained for each $0<\alpha<1$ with any number $m\ge2$ of positive-mass outcomes. For faithful $\rho$, $m\ge2$ and $\alpha<1$, the bound is strict.
+
+*Proof.* The Fourier multiplier on a support eigenbasis with eigenvalues $\lambda_a>0$ is $f(z)=z/\sinh z$ at $z=(\log\lambda_a-\log\lambda_b)/2$, with $f(0)=1$. Indeed for real $z$ and $\beta_0(t)=\pi/[2(\cosh(\pi t)+1)]$, substituting $y=e^{\pi t}$ transforms $\int\beta_0(t)e^{izt}\,dt$ into $\int_0^\infty y^{iz/\pi}(1+y)^{-2}\,dy$. Euler's beta integral and the gamma reflection formula give $f(z)$. The entry weight in $H$ is therefore $\sqrt{\lambda_a\lambda_b}f(z)=\lambda_a\lambda_b(\log\lambda_a-\log\lambda_b)/(\lambda_a-\lambda_b)$. This is the weight from the derivative of the logarithm on $X_i,X_j$, with the continuous diagonal value. The expression is zero on entries involving a zero eigenvalue. [Sutter–Berta–Tomamichel v3, (60)–(61)](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2)
+
+For real $c_i$, put $F=\sum_i c_iP_i$. The quadratic forms of $H$ and $G$ are sums with coefficients $\sqrt{\lambda_a\lambda_b}f(z)$ and $\sqrt{\lambda_a\lambda_b}$ respectively, both multiplying $|F_{ab}|^2$. This gives $0\preceq H\preceq G$. On the whole Hilbert space, $F^2=\sum_i c_i^2 P_i$ gives $c^T(D-G)c=\|SF-FS\|_2^2/2$. The matrices have nonnegative entries, are symmetric and have row sums $\pi_i$. The recovery channel prepares $\sum_k K_{kj}\mathcal U(\omega_k)$ on the first measurement law of label $j$, giving the stated ordered product. The corresponding normalized matrix is $BA$. The two symmetric factors fix $\sqrt{\pi}$ so, on its orthogonal complement, their product has norm at most $\beta\alpha$. The square of this norm contracts classical $\chi^2$ divergence from $\pi$ after the full measurement and recovery.
+
+For attainment, let $c_i,f_i$ be orthogonal unit vectors on a $2m$-dimensional space. Measure the projections onto their pairwise spans. Set $\psi=\sum_i\sqrt{\pi_i}c_i$ and $\rho=(1-\alpha)|\psi\rangle\langle\psi|+\alpha\sum_i\pi_i|f_i\rangle\langle f_i|$. Then $\omega_i=(1-\alpha)|\psi\rangle\langle\psi|+\alpha|f_i\rangle\langle f_i|$, so the modular rotations fix each conditional and $A=B=E+\alpha(I-E)$. For faithful $\rho$, equality of the two centered top eigenvalues would give a centered unit vector with zero quadratic form for $A-B$. The strict inequality $f(z)<1$ for $z\ne0$ forces the corresponding $F$ to commute with $\rho$. Then $\operatorname{Tr}(P_i S F S)=\operatorname{Tr}(P_i\rho F)=\pi_i c_i$, making that vector a unit eigenvector of $A$ in the centered subspace. This contradicts $\alpha<1$.
+
+**定理 63.2 (Exact sufficiency and decision transfer).** In Theorem 63.1 put $\delta_j=D(\omega_j\Vert\rho)-D(Ke_j\Vert\pi)$. Then
+$$
+\delta_j\ge D(Ke_j\Vert Te_j).
+$$
+The weighted loss $\sum_j\pi_j\delta_j$ vanishes exactly when $A^2=A$. In that case the outcome labels split into classes with identical conditional states inside each class and orthogonal states across classes. The measurement identifies the class. For any prior $\nu$ and a decision problem with loss in $[0,1]$, the optimal risk after observing $M$ exceeds the optimal quantum risk by at most $\sqrt{\sum_j\nu_j\delta_j/2}$.
+
+*Proof.* Corollary 4.2 of Sutter–Berta–Tomamichel bounds each loss below by the measured relative entropy to the common recovery output. Choosing $M$ in the measurement supremum proves the displayed inequality. If the weighted loss vanishes, $K=T$, so $BA=A$. The range of $A$ lies in the unit eigenspace of $B$. As $0\preceq B\preceq A\preceq I$, this makes $A$ a projection. Conversely, separate outcomes by connected components of the undirected graph of positive entries of $G$. In a component the eigenspace of eigenvalue one of the stationary reversible kernel has dimension one, by the Dirichlet form. If $A^2=A$, each block thus has rank one. The normalized matrix $A$ is the Hilbert–Schmidt Gram of $\rho^{1/4}P_i\rho^{1/4}/\sqrt{\pi_i}$, so in a component these operators are proportional with the ratios forced by their Gram matrix $\sqrt{\pi_i\pi_j}/\sum_{k\ \text{in component}}\pi_k$. Multiplying on both sides by $\rho^{1/4}$ gives identical $\omega_i$ in the class. For distinct components $\operatorname{Tr}(P_iX_j)=0$ implies orthogonal supports, by positivity and the fact the $P_i$ sum to $I$. Preparing the class state after measurement therefore recovers all conditionals. The recovered reference is their mixture with weights $\pi_j$, and data processing in both directions gives zero loss.
+
+For the risk estimate, let $e_j$ be half the trace distance of $\omega_j$ from its universal recovery output. Optimizing a binary test in the measured relative entropy and applying Pinsker gives $2e_j^2\le\delta_j$. Composing each quantum decision with the common recovery changes the conditional expected bounded loss by at most $e_j$. The prior average is bounded by Cauchy–Schwarz. Every measured decision is already an available quantum decision by composition with $M$. [Sutter–Berta–Tomamichel v3, Corollary 4.2](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2)
+
+**命题 63.3 (Faithful qutrit with an asymmetric recovered kernel).** With the three coordinate projections, let $\rho=O\operatorname{diag}(1,4,16)O^T/21$ for
+$$
+O=\frac13
+\begin{pmatrix}1&2&2\\2&1&-2\\-2&2&-1\end{pmatrix}.
+$$
+The state is faithful and $\pi=(3/7,8/21,4/21)$. The two normalized symmetric matrices $A,B$ of Theorem 63.1 have a nonzero commutator, so the recovered law $T$ is nonreversible. Its centered operator norm strictly exceeds its centered spectral radius.
+
+*Proof.* Multiplying the rational matrices and using the logarithmic divided difference in Theorem 63.1 gives
+$$
+\begin{aligned}
+G&=\frac1{1701}\begin{pmatrix}625&100&4\\100&484&64\\4&64&256\end{pmatrix},\\
+H&=\frac1{567}\begin{pmatrix}107&92&44\\92&92&32\\44&32&32\end{pmatrix}
++\frac{\log2}{8505}\begin{pmatrix}1984&-1088&-896\\-1088&1216&-128\\-896&-128&1024\end{pmatrix}.
+\end{aligned}
+$$
+The $(1,2)$ entry of $GD^{-1}H-HD^{-1}G$ is $16(105-148\log2)/688905>0$ since $\log2<7/10$. The normalized commutator is obtained by congruence with $D^{-1/2}$. The centered space has dimension two, and the product there is similar to a positive symmetric matrix because $A$ is positive definite. If its Euclidean norm equaled its spectral radius, a real eigenvector at the top eigenvalue would also be a maximizing right singular vector. It would then be an eigenvector of the transpose with the same eigenvalue. Its one-dimensional orthogonal complement would reduce the product, making the product symmetric. The nonzero commutator excludes this.
+
+For a fixed $0<\alpha<1$, the attaining family of Theorem 63.1 also gives a limitation of entropy lower bounds based on contraction alone. Its centered spectra are fixed as $\pi$ tends to a point mass through positive vectors. Yet $D(\omega_j\Vert\rho)=\alpha\log(1/\pi_j)$, so $\sum_j\pi_j\delta_j\le\alpha H(\pi)\to0$. The outcome weights matter in addition to the spectra.
+
+## 追加锚（本行以下为增补区）
