@@ -1148,3 +1148,179 @@ Finally the native integral inclusion identifies the scalar mark with $H\bmod r_
 The physical hypotheses, orientation conventions and native integral/CSS realization are those of §§11, 14–15 and 19, at Theory commit `fa81e89d31487d0b5b11d785bcae79d5362943fd`. The five-error detour recovery and exact fixed count $72$ remain Theorem 19.3; no optimal adaptive five-error detour cap is inferred. For nontrivial cyclic labels with $r\mid d$, the established four-error cap is $10m+5$, while five and six substitutions are unidentifiable; insufficient precision $r\nmid d$ already fails for honest replies. These are the comparisons with Theorems 14.1 and 19.1–19.3. The present proofs incorporate the six-substitution derivation and its independent audit; neither a conditional known-total calculation nor a four-current maximum is being used as a count of compatible cyclic labels.
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Seven-substitution lists and variable-budget ambiguity on the native mask
+
+Retain exactly the physical mask and conventions of §§19–20. Its source has rows $ab,ac,cb,ad,db$ and a finite rooted forest meeting the core only at its roots. Let $t$ count attached source edges, $m=5+t$, and $N=94+19t$. Each row has private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$; each source vertex has one actual lower-to-upper vertical, also when several rows meet there. In working horizontal orientations, with head-positive source incidence $D$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS,
+\qquad H=\sum_e\epsilon_e(U_e+Q_e),\quad \epsilon_e\in\{\pm1\}.
+$$
+
+Let $R=\mathbb Z/d$, $d\ge2$. Inputs are integral mask circulations, queried modulo $d$, with each physical coordinate queried at most once. The input and whole substituted word are fixed before any private seed. For a full mask word $\rho$ define
+
+$$
+\mathcal L_E(\rho)=\{z\in Z_1(G_t;R):\operatorname{dist}(z,\rho)\le E\}.
+$$
+
+Distance counts individual segments and the single vertical at each vertex. Off-mask replies, if queried, have common honest value zero and spend the same error budget; all lower witnesses set them to zero. Grouping candidates by source totals supplies no extra observations. Tree totals vanish, and core totals are $(-x-y,x,x,y,y)$. Every residue candidate lifts integrally: lift $x,y,U,P,L$, impose these exact integer totals and zero tree totals, and set $Q=T-U-P-L$, $V=-D(U+P)$ over $\mathbb Z$.
+
+**定理 21.1 (Sharp seven-substitution full lists).** For every $t\ge0$ and $d\ge2$,
+
+$$
+\max_\rho|\mathcal L_7(\rho)|=4,
+\qquad
+\max_\rho|\{(x(z),y(z)):z\in\mathcal L_7(\rho)\}|=2.
+$$
+
+A four-current list can contain two detour pairs, with all four distances exactly seven and one shared vertical used in the reply. Querying all $N$ mask coordinates and enumerating the displayed equations returns the exact list. This is a sharp list-size bound, without a claim of minimum list-recovery query count.
+
+*Proof.* First classify nonzero differences supported on at most fourteen physical coordinates. A nonzero path coefficient occupies its whole path by internal conservation with unit signs. If $T=0$, each occupied row has at least two nonzero paths. Two rows cost at least sixteen horizontals. Three paths on one row cost at least thirteen horizontals; their upper sum $S$ is nonzero, since according to the missing path it equals $U,P,-L$ or $-Q$. Both endpoint verticals are then nonzero, raising the support to at least fifteen. Four paths cost eighteen. Thus precisely two paths on one row occur, with opposite nonzero coefficients $\delta,-\delta$. Their support sizes, including actual verticals, are
+
+$$
+UP:9,\quad LQ:9,\quad UL:10,\quad UQ:11,\quad PL:11,\quad PQ:12.
+$$
+
+For a first-named upper path with coefficient $\delta$ and a second-named lower path with coefficient $-\delta$, the verticals at the row's tail and head are $(\delta,-\delta)$; the same-layer pairs have none.
+
+If $T\ne0$, its source support has no degree-one vertex, since conservation there would force its sole nonzero coefficient to vanish. Trees contribute no cycles. At least three rows are occupied, and four rows already cost sixteen horizontals. Consequently there are exactly three rows, forming one of the two core triangles, with exactly one occupied path per row: a second path would cost at least $8+4+4=16$. The coefficients are a common nonzero $\delta$ times the triangle's signed unit direction. If $k$ paths have length five and $\chi$ indicates that both layers occur, the exact support is
+
+$$
+L=12+k+2\chi\le14. \tag{21.1}
+$$
+
+Indeed a single layer has no verticals, whereas a mixed triangle has exactly two switch vertices, each with vertical $\pm\delta$. Thus mixed routes use only $U,L$, and single-layer routes have at most two long paths. This classification never divides by $\delta$ and includes elements of order two.
+
+Any two radius-seven candidates differ on at most fourteen coordinates. Suppose first that all their totals agree. Translate by one candidate $z_0$. All nonzero differences are two-path circuits on one common row, since differences on different rows retain at least sixteen horizontal coordinates. If their path support is one fixed pair, the candidates lie on an affine circuit line of length $L\in\{9,10,11,12\}$. Distinct parameters have different values at every one of its $L$ coordinates, whose direction entries are $\pm1$. Each candidate matches $\rho$ on at least $L-7$ such positions, with disjoint matching sets. Hence their number is at most $\lfloor L/(L-7)\rfloor\le4$.
+
+Otherwise the two-element supports of the nonzero differences intersect pairwise; disjoint supports would leave four occupied paths. At a shared path the coefficients agree, since the exclusive paths already give two differences and a third is forbidden by the classification. Two different coefficients on one support cannot coexist with a different support: agreement at its shared path fixes both coefficients. All supports are therefore distinct. A pairwise intersecting family of two-subsets of four positions has at most three members, forming a star or triangle. Including $z_0$ gives at most four currents.
+
+Now partition by $T$. All total vectors lie on one affine triangle line: nonzero differences from a fixed group cannot use different triangles, because their mutual difference would retain four nonshared rows and at least sixteen horizontals. After unit sign changes on the triangle rows write their varying total as $\alpha$. Between different groups, each row's four path coefficients differ at exactly one position.
+
+If three groups existed, choose representatives with three distinct $\alpha$. On each row, three pairwise distance-one path vectors must vary the same coordinate; changes at different coordinates relative to the first would have mutual distance two. Comparing any further candidate with representatives of two other groups forces it onto that same coordinate. Its total determines its value there, and all coordinates outside the triangle agree. Thus there is one candidate per group, all on one affine routed-triangle line. Its direction has unit nonzero entries and physical length $L\ge12$. Three candidates would require $3(L-7)\le L$, impossible. There are at most two total groups.
+
+Let these groups be $A,B$, with fixed $A_0,B_0$. On triangle row $e$ write $\delta_e$ for their nonzero signed total difference and $j_e$ for the path used by $B_0-A_0$. For suitable path choices $k_e,\ell_e$ every candidate has
+
+$$
+A_e=(A_0)_e+\delta_e(\mathbf e_{j_e}-\mathbf e_{k_e}),
+\qquad
+B_e=(B_0)_e+\delta_e(\mathbf e_{\ell_e}-\mathbf e_{j_e}). \tag{21.2}
+$$
+
+These follow by comparing with the opposite group's fixed representative. No candidate differs outside the triangle. Within a nonsingleton group, all variation is on a single row: each difference from its representative uses one row, and variation on different rows would produce a forbidden two-row zero-total difference.
+
+If one group is a singleton, the other varies a path on one row while the other two triangle paths stay fixed. If these fixed paths use different layers, (21.1) permits only $U,L$. If they use one layer, it permits at most its two paths and the short path in the opposite layer; any mixed route with a long path costs at least fifteen. The other group has at most three members, giving four in total.
+
+If both groups vary on the same row, put $j=j_e$. Nontrivial choices $k,\ell\ne j$ give cross-group difference $\delta_e(\mathbf e_k+\mathbf e_\ell-\mathbf e_j)$. For $k\ne\ell$ three paths survive, contrary to the required one-path difference. Thus both groups have the same sole possible nontrivial choice and at most two members each. When $k=\ell$, a one-path difference requires $2\delta_e=0$; this does not enlarge either group.
+
+If they vary on different rows, every pair of choices yields a permitted routed triangle with the third path fixed. Three choices in either group would include a long path and both layers. Its long choice forces every choice of the other group and the fixed third path into that long path's layer. The other group has at least two choices, hence includes that layer's long path. This in turn forces every choice of the first group into the same layer, a contradiction. Both groups have at most two members. The four-current upper bound follows in all cases.
+
+For simultaneous sharpness of both maxima, choose any integer $\beta\not\equiv0\pmod d$ and use the triangle $ab,ac,cb$. All unlisted paths and tree rows are zero. Take
+
+$$
+\begin{aligned}
+z_0&=0,\\
+z_A&:\ U_{ac}=\beta,\ L_{ac}=-\beta,\\
+z_B&:\ U_{ab}=-\beta,\ U_{ac}=\beta,\ U_{cb}=\beta,\\
+z_C&:\ U_{ab}=-\beta,\ U_{ac}=\beta,\ L_{cb}=\beta.
+\end{aligned}
+$$
+
+The actual verticals are $(V_a,V_c)=(\beta,-\beta)$ for $z_A$, $(V_c,V_b)=(-\beta,\beta)$ for $z_C$, and zero for $z_0,z_B$. Fix $\rho$ to be $\beta$ on all four $U_{ac}$ segments, $-\beta$ on two $U_{ab}$ segments, $-\beta$ on the single $c$ vertical, and zero elsewhere. Then
+
+$$
+\begin{array}{c|c}
+z&\operatorname{dist}(z,\rho)\\ \hline
+z_0&4(U_{ac})+2(U_{ab})+1(V_c)=7\\
+z_A&4(L_{ac})+2(U_{ab})+1(V_a)=7\\
+z_B&4(U_{cb})+2(U_{ab})+1(V_c)=7\\
+z_C&4(L_{cb})+2(U_{ab})+1(V_b)=7
+\end{array}
+$$
+
+These are four distinct integral currents, with detour pairs $(0,0)$ and $(\beta,0)$. Each vertical in the table is one physical coordinate. Independent restoration of horizontal signs preserves every distance. The construction remains valid for order-two and nonunit $\beta$. $\square$
+
+**定理 21.2 (Exact cyclic labels and the native CSS/heat interfaces).** For a target $\lambda H$ with $\lambda$ of finite order $r\ge1$, identify its values with $H\bmod r$ and put $a=\gcd(r,d)$. The complete compatible integral-input label set is
+
+$$
+\mathcal C_7(\rho)=\bigcup_{z\in\mathcal L_7(\rho)}
+\bigl(H(\widetilde z)+\langle d\rangle\bigr)\subseteq\mathbb Z/r,
+\qquad
+\max_\rho|\mathcal C_7(\rho)|=\min(4,a)\frac r a,
+$$
+
+where $\widetilde z$ is any integral lift. Thus the sharp maximum exceeds the six-substitution value exactly when $a\ge4$.
+
+For the unchanged complex of Theorem 15.1 use
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad i_*[z]=cH(z)[u],
+\qquad r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac g{\gcd(g,c)},\quad g=\gcd(n,q).
+$$
+
+Substituting either order gives the corresponding exact label maximum. The $q$-level CSS codespace still has dimension $g$, and erasure of the whole physical mask is correctable exactly when $r_{\rm CSS}=1$. The classical substitution budget does not change these quantum erasure properties.
+
+In the stationary oriented root-frame heat model of Theorem 18.1 on this same complex or its specified refinement, scalar witnesses can share one fixed connection and fixed frames, so their heat returns agree at every vertex and time. In that theorem's small-time range and operator-norm noise bound $c_0h_{\rm time}^{11}$, two heat returns together with all $N$ scalar coordinates recover the heat class and the exact scalar label list. This is an attainable $N+2$ bound; the sharp scalar list-size lower bound persists. A single nonconstant scalar label, or its zero test, remains unidentifiable; for a constant label only the established two-return heat task remains.
+
+*Proof.* Integral lifts of one residue current differ coordinatewise by multiples of $d$, so their gains differ by a multiple of $d$. An integral connector $W=\epsilon_e(U_e-P_e)$ has support nine, unit gain, and zero verticals. Adding $djW$ realizes every lift gain in $H(\widetilde z)+d\mathbb Z$ without changing the residue word. Thus one current contributes exactly a coset of size $r/a$, and the cosets are indexed by gains modulo $a$. Theorem 21.1 bounds their number by $\min(4,a)$.
+
+When $a\ge4$, use $0,W,2W,3W$. Partition the nine support positions into sizes $3,2,2,2$ and assign the reply on group $j$ to $jW$. The distances are $(6,7,7,7)$, and the four gains are distinct modulo $a$. For $a=3$ use three groups of three and $0,W,2W$; for $a=2$ use a four/five split for $0,W$; for $a=1$ any honest word supplies its sole coset. All other replies are zero. This proves sharpness, including $r\nmid d$.
+
+The displayed native inclusion gives the integral order directly. Reducing its same integer presentation modulo $q$ gives $H_1(X;\mathbb Z/q)=\mathbb Z/g[u]$, with mask image $\langle c[u]\rangle$ of the asserted CSS order. Every modular mask cycle lifts integrally and a unit-gain connector realizes the image generator. A mask-supported ambient cocycle evaluates to zero on the off-mask survivor $u$, hence on all homology, and is a coboundary. The supported $X$ logical group is therefore trivial; the supported $Z$ group is precisely the displayed image. Cycles modulo boundaries index a codespace of dimension $g$. The composite-dimensional Weyl basis and scalar-compression criterion of §15 give full-mask erasure exactly when that image vanishes. No new chain complex or separate row code is introduced.
+
+For $(n,c,q)=(p^k,p^{k-1},p^s)$ the orders are $p$ integrally and $1$ for $s<k$, $p$ for $s\ge k$ in CSS. For replies modulo any $p^h$, $h\ge1$, a nontrivial mark consequently has at most and sharply $\min(4,p)$ compatible labels: two for $p=2$, three for $p=3$, and four for $p\ge5$. A four-current list does not imply four binary labels.
+
+The scalar current and connection are independent inputs in §18. Fixing the latter and its frames for every witness preserves all scalar ambiguities even with arbitrary heat queries. The two-return heat mechanism and full scalar enumeration give the upper mechanism under that section's hypotheses; heat error is a separate operator-norm bound, not part of the substitution budget. For any $r>1$, the fixed currents $0,W$ have distinct labels and zero statuses and share a reply with distances four and five. They remain ambiguous at seven. If $r\nmid d$, $0,dW$ already have identical honest residue words and distinct labels. The witnesses and connections are fixed before the seed. $\square$
+
+**定理 21.3 (Exact connector-line calculation for every budget).** On any affine integral unit-connector line $z_{\rm base}+\alpha W$, $\alpha\in R$, the maximum number of compatible residue currents is
+
+$$
+M_d(E)=
+\begin{cases}
+\min\!\left(d,\left\lfloor\dfrac9{9-E}\right\rfloor\right),&0\le E<9,\\
+d,&E\ge9.
+\end{cases}
+$$
+
+The exact maximum number of compatible integral-lift labels on this restricted line is $\min(a,M_d(E))r/a$. In particular $E=8$ permits $\min(d,9)$ currents and $\min(a,9)r/a$ labels in one full word. These are local maxima and global lower bounds; for $d\ge5$ the global four-current bound cannot extend to eight substitutions.
+
+*Proof.* Distinct line parameters disagree at each of the nine support positions and agree elsewhere. Let $f$ count off-support discrepancies and $n_\alpha$ count support positions matching $\alpha$. Since the direction entries are units $\pm1$, every support reply matches exactly one parameter. Hence
+
+$$
+\sum_{\alpha\in R}n_\alpha=9,\qquad
+\operatorname{dist}(z_{\rm base}+\alpha W,\rho)=9-n_\alpha+f.
+$$
+
+For $E<9$, every admitted parameter needs at least $9-E+f\ge9-E$ positions, giving the stated bound. Conversely choose $M_d(E)$ distinct parameters and partition the nine positions into that many groups, each of size at least $9-E$; assign each group its parameter's word and use honest off-support replies. For $E\ge9$ the base word admits all $d$ parameters. For labels there are at most $a$ gain classes modulo $a$ and at most $M_d(E)$ currents. Choose $\min(a,M_d(E))$ parameters distinct modulo $a$ and the same partition construction; their integral lifts realize the corresponding full cosets. $\square$
+
+**定理 21.4 (Variable-budget product witnesses and private seeds).** Choose $0\le b\le m$ distinct source rows and integers $2\le q_i\le d$. Put $e(q)=9-\lfloor9/q\rfloor$. One fixed full word admits $\prod_iq_i$ distinct integral-input residue currents at budget $\sum_i e(q_i)$. Another fixed word admits $4^b$ currents at budget $6b$, including when the selected rows share endpoints. These are lower bounds for adaptive zero-error list decoders with pointwise almost-sure inclusion and a uniform almost-sure list-size cap.
+
+For $d=p^h$, $b\le m$ and $p^b\mid a$, one can obtain $p^b$ distinct gain classes modulo $a$, and at least $p^b r/a$ compatible labels, at budget $b(9-\lfloor9/p\rfloor)$.
+
+*Proof.* On each chosen row let $W_i$ be its integral unit-gain $UP$ connector. Its nine horizontal coordinates are disjoint from other rows' connector supports, and all verticals vanish, including at shared endpoints. Choose $q_i$ distinct parameters and partition its support into $q_i$ balanced groups. Give each group its parameter's connector value and put zero elsewhere. Each current $\sum_i\alpha_iW_i$ has at most
+
+$$
+\sum_i\bigl(9-\lfloor9/q_i\rfloor\bigr)
+$$
+
+discrepancies. If $q_i>9$, empty groups are permitted and the row costs nine. Disjoint horizontal supports make all tuples distinct.
+
+For the prime-power label family replace $W_i$ by $p^{i-1}W_i$, $i=1,\ldots,b$, and use digits $\alpha_i\in\{0,\ldots,p-1\}$. Since $p^b\mid a\mid p^h$, all $p$ digit values are distinct on every support position modulo $d$, even for the nonunit coefficients. Balanced partitions give the stated budget. The gains are the integers $\sum_i\alpha_i p^{i-1}=0,\ldots,p^b-1$, distinct modulo $a$. Their disjoint lift cosets give the label count.
+
+For the $4^b$ family, on each row $e:v\to w$ use the four integral currents $0,U-P,U-L,U-Q$ and local center $\rho_e$ equal to one on its four $U$ segments and on the actual tail vertical $V_v$, zero elsewhere. Their actual endpoint verticals are respectively $(0,0),(0,0),(1,-1),(1,-1)$, so the distances are $(5,6,5,6)$. Let $z$ be any sum of one current per selected row and let $\rho=\sum_e\rho_e$, using the same single coordinate whenever vertical endpoints coincide. Then
+
+$$
+\operatorname{supp}(z-\rho)\subseteq
+\bigcup_e\operatorname{supp}(z_e-\rho_e),\qquad
+\operatorname{dist}(z,\rho)\le\sum_e\operatorname{dist}(z_e,\rho_e)\le6b.
+$$
+
+Cancellation at shared verticals can reduce the error count. Horizontal supports remain disjoint, and the four horizontal patterns on each row are distinct over every $R$, giving $4^b$ distinct currents. This uses one global budget and the actual summed verticals.
+
+In each construction the finite integral input family and the whole common word are fixed before the private seed. Every adaptive query, including a shared vertical or ambient edge, receives the same reply in every witnessed instance. Fix the same heat connection and frames when that interface is included. The pointwise probability-one events that the decoder includes each true current have a common probability-one intersection over the finite witness family. On it the output list must contain the whole family. For labels select one integral lift per distinct witnessed label and apply the same finite intersection. Thus a smaller uniform list cap is impossible without any seed-dependent adversary. $\square$
+
+The global maxima at budgets $E\ge8$ and minimum query counts for optimal seven-error list recovery remain unresolved here. The exact four-error scalar cap and the five- and six-error conclusions of §§14 and 19–20 are unchanged. All new bounds above follow from the actual mask and its induced equations; no Lean/kernel verification or literature-wide novelty claim is made.
+
+## 追加锚（本行以下为增补区）

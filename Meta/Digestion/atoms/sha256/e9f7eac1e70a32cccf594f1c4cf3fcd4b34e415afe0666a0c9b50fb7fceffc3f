@@ -1,0 +1,28 @@
+**定理 21.4 (Variable-budget product witnesses and private seeds).** Choose $0\le b\le m$ distinct source rows and integers $2\le q_i\le d$. Put $e(q)=9-\lfloor9/q\rfloor$. One fixed full word admits $\prod_iq_i$ distinct integral-input residue currents at budget $\sum_i e(q_i)$. Another fixed word admits $4^b$ currents at budget $6b$, including when the selected rows share endpoints. These are lower bounds for adaptive zero-error list decoders with pointwise almost-sure inclusion and a uniform almost-sure list-size cap.
+
+For $d=p^h$, $b\le m$ and $p^b\mid a$, one can obtain $p^b$ distinct gain classes modulo $a$, and at least $p^b r/a$ compatible labels, at budget $b(9-\lfloor9/p\rfloor)$.
+
+*Proof.* On each chosen row let $W_i$ be its integral unit-gain $UP$ connector. Its nine horizontal coordinates are disjoint from other rows' connector supports, and all verticals vanish, including at shared endpoints. Choose $q_i$ distinct parameters and partition its support into $q_i$ balanced groups. Give each group its parameter's connector value and put zero elsewhere. Each current $\sum_i\alpha_iW_i$ has at most
+
+$$
+\sum_i\bigl(9-\lfloor9/q_i\rfloor\bigr)
+$$
+
+discrepancies. If $q_i>9$, empty groups are permitted and the row costs nine. Disjoint horizontal supports make all tuples distinct.
+
+For the prime-power label family replace $W_i$ by $p^{i-1}W_i$, $i=1,\ldots,b$, and use digits $\alpha_i\in\{0,\ldots,p-1\}$. Since $p^b\mid a\mid p^h$, all $p$ digit values are distinct on every support position modulo $d$, even for the nonunit coefficients. Balanced partitions give the stated budget. The gains are the integers $\sum_i\alpha_i p^{i-1}=0,\ldots,p^b-1$, distinct modulo $a$. Their disjoint lift cosets give the label count.
+
+For the $4^b$ family, on each row $e:v\to w$ use the four integral currents $0,U-P,U-L,U-Q$ and local center $\rho_e$ equal to one on its four $U$ segments and on the actual tail vertical $V_v$, zero elsewhere. Their actual endpoint verticals are respectively $(0,0),(0,0),(1,-1),(1,-1)$, so the distances are $(5,6,5,6)$. Let $z$ be any sum of one current per selected row and let $\rho=\sum_e\rho_e$, using the same single coordinate whenever vertical endpoints coincide. Then
+
+$$
+\operatorname{supp}(z-\rho)\subseteq
+\bigcup_e\operatorname{supp}(z_e-\rho_e),\qquad
+\operatorname{dist}(z,\rho)\le\sum_e\operatorname{dist}(z_e,\rho_e)\le6b.
+$$
+
+Cancellation at shared verticals can reduce the error count. Horizontal supports remain disjoint, and the four horizontal patterns on each row are distinct over every $R$, giving $4^b$ distinct currents. This uses one global budget and the actual summed verticals.
+
+In each construction the finite integral input family and the whole common word are fixed before the private seed. Every adaptive query, including a shared vertical or ambient edge, receives the same reply in every witnessed instance. Fix the same heat connection and frames when that interface is included. The pointwise probability-one events that the decoder includes each true current have a common probability-one intersection over the finite witness family. On it the output list must contain the whole family. For labels select one integral lift per distinct witnessed label and apply the same finite intersection. Thus a smaller uniform list cap is impossible without any seed-dependent adversary. $\square$
+
+The global maxima at budgets $E\ge8$ and minimum query counts for optimal seven-error list recovery remain unresolved here. The exact four-error scalar cap and the five- and six-error conclusions of §§14 and 19–20 are unchanged. All new bounds above follow from the actual mask and its induced equations; no Lean/kernel verification or literature-wide novelty claim is made.
+

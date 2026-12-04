@@ -1,0 +1,33 @@
+**定理 21.2 (Exact cyclic labels and the native CSS/heat interfaces).** For a target $\lambda H$ with $\lambda$ of finite order $r\ge1$, identify its values with $H\bmod r$ and put $a=\gcd(r,d)$. The complete compatible integral-input label set is
+
+$$
+\mathcal C_7(\rho)=\bigcup_{z\in\mathcal L_7(\rho)}
+\bigl(H(\widetilde z)+\langle d\rangle\bigr)\subseteq\mathbb Z/r,
+\qquad
+\max_\rho|\mathcal C_7(\rho)|=\min(4,a)\frac r a,
+$$
+
+where $\widetilde z$ is any integral lift. Thus the sharp maximum exceeds the six-substitution value exactly when $a\ge4$.
+
+For the unchanged complex of Theorem 15.1 use
+
+$$
+H_1(X;\mathbb Z)=\mathbb Z/n[u],\qquad i_*[z]=cH(z)[u],
+\qquad r_{\rm int}=\frac n{\gcd(n,c)},\qquad
+r_{\rm CSS}=\frac g{\gcd(g,c)},\quad g=\gcd(n,q).
+$$
+
+Substituting either order gives the corresponding exact label maximum. The $q$-level CSS codespace still has dimension $g$, and erasure of the whole physical mask is correctable exactly when $r_{\rm CSS}=1$. The classical substitution budget does not change these quantum erasure properties.
+
+In the stationary oriented root-frame heat model of Theorem 18.1 on this same complex or its specified refinement, scalar witnesses can share one fixed connection and fixed frames, so their heat returns agree at every vertex and time. In that theorem's small-time range and operator-norm noise bound $c_0h_{\rm time}^{11}$, two heat returns together with all $N$ scalar coordinates recover the heat class and the exact scalar label list. This is an attainable $N+2$ bound; the sharp scalar list-size lower bound persists. A single nonconstant scalar label, or its zero test, remains unidentifiable; for a constant label only the established two-return heat task remains.
+
+*Proof.* Integral lifts of one residue current differ coordinatewise by multiples of $d$, so their gains differ by a multiple of $d$. An integral connector $W=\epsilon_e(U_e-P_e)$ has support nine, unit gain, and zero verticals. Adding $djW$ realizes every lift gain in $H(\widetilde z)+d\mathbb Z$ without changing the residue word. Thus one current contributes exactly a coset of size $r/a$, and the cosets are indexed by gains modulo $a$. Theorem 21.1 bounds their number by $\min(4,a)$.
+
+When $a\ge4$, use $0,W,2W,3W$. Partition the nine support positions into sizes $3,2,2,2$ and assign the reply on group $j$ to $jW$. The distances are $(6,7,7,7)$, and the four gains are distinct modulo $a$. For $a=3$ use three groups of three and $0,W,2W$; for $a=2$ use a four/five split for $0,W$; for $a=1$ any honest word supplies its sole coset. All other replies are zero. This proves sharpness, including $r\nmid d$.
+
+The displayed native inclusion gives the integral order directly. Reducing its same integer presentation modulo $q$ gives $H_1(X;\mathbb Z/q)=\mathbb Z/g[u]$, with mask image $\langle c[u]\rangle$ of the asserted CSS order. Every modular mask cycle lifts integrally and a unit-gain connector realizes the image generator. A mask-supported ambient cocycle evaluates to zero on the off-mask survivor $u$, hence on all homology, and is a coboundary. The supported $X$ logical group is therefore trivial; the supported $Z$ group is precisely the displayed image. Cycles modulo boundaries index a codespace of dimension $g$. The composite-dimensional Weyl basis and scalar-compression criterion of §15 give full-mask erasure exactly when that image vanishes. No new chain complex or separate row code is introduced.
+
+For $(n,c,q)=(p^k,p^{k-1},p^s)$ the orders are $p$ integrally and $1$ for $s<k$, $p$ for $s\ge k$ in CSS. For replies modulo any $p^h$, $h\ge1$, a nontrivial mark consequently has at most and sharply $\min(4,p)$ compatible labels: two for $p=2$, three for $p=3$, and four for $p\ge5$. A four-current list does not imply four binary labels.
+
+The scalar current and connection are independent inputs in §18. Fixing the latter and its frames for every witness preserves all scalar ambiguities even with arbitrary heat queries. The two-return heat mechanism and full scalar enumeration give the upper mechanism under that section's hypotheses; heat error is a separate operator-norm bound, not part of the substitution budget. For any $r>1$, the fixed currents $0,W$ have distinct labels and zero statuses and share a reply with distances four and five. They remain ambiguous at seven. If $r\nmid d$, $0,dW$ already have identical honest residue words and distinct labels. The witnesses and connections are fixed before the seed. $\square$
+
