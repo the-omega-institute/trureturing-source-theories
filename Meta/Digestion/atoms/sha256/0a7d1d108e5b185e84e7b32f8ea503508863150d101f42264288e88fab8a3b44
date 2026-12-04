@@ -1,0 +1,134 @@
+**Theorem 351.1 (Fixed-faithful coherent boundary jet).** Fix a finite-dimensional environment $E$, faithful density matrices $A,B$ on $E$, and $0<k<1$, and write $q=1-k^2$. Let
+
+$$
+P_t=\begin{pmatrix}t^2&kt\sqrt{1-t^2}\\
+kt\sqrt{1-t^2}&1-t^2\end{pmatrix},\qquad
+Q_\tau=\operatorname{diag}(1-\tau,\tau).
+$$
+
+Suppose that, in retained-first block order, $\rho_t\ge0$ has exact retained marginal $P_t$, $M_t>0$ has $\operatorname{Tr}_E M_t=I_2$, and, for fixed matrix directions,
+
+$$
+\rho_t=\begin{pmatrix}t^2R+O(t^3)&tZ+O(t^2)\\ tZ^*+O(t^2)&A+tV+O(t^2)\end{pmatrix},
+\quad
+M_t=\begin{pmatrix}B+O(t)&tW+O(t^2)\\ tW^*+O(t^2)&A+tU+O(t^2)\end{pmatrix}.
+$$
+
+Thus $\operatorname{Tr}R=1$, $\operatorname{Tr}Z=k$, $\operatorname{Tr}W=0$, and $\operatorname{Tr}V=\operatorname{Tr}U=0$. Put
+
+$$
+\sigma_{t,\tau}=\sqrt{Q_\tau}\,M_t\sqrt{Q_\tau},\qquad
+Y_{t,\tau}=\sqrt{\sigma_{t,\tau}}\bigl(Q_\tau^{-1/2}P_tQ_\tau^{-1/2}\otimes I_E\bigr)\sqrt{\sigma_{t,\tau}},
+$$
+
+and $\Delta_{t,\tau}=D(\rho_t\|\sigma_{t,\tau})-D(P_t\|Q_\tau)$. Then the following limits hold on every joint path $t,\tau\downarrow0$.
+
+If $Z\ne kA$, with $h=\|(Z-kA)A^{-1/2}\|_2^2>0$,
+
+$$
+\frac{\Delta_{t,\tau}}{t^2}=h\log(t^{-2})+O(1),
+\qquad \|\rho_t-Y_{t,\tau}\|_1=O(t),
+$$
+
+so the ordinary score tends to zero. If $Z=kA$, put
+
+$$
+\begin{aligned}
+L&=R-k^2A\ge0,& d&=D(A\|B),& E_W&=\|B^{-1/2}W\|_2^2,\\
+J&=\tfrac12\operatorname{Tr}\bigl((V-U)D\log_A[V-U]\bigr),&
+I&=\operatorname{Tr}L(\log L-\log(qB)),&
+ g&=k^2d+E_W+J+I.
+\end{aligned}
+$$
+
+Here $0\log0=0$ and $D\log_A$ is the Fréchet derivative of the logarithm. Then
+
+$$
+\frac{\Delta_{t,\tau}}{t^2}\longrightarrow g,
+$$
+
+and, with
+
+$$
+X=k(A-\sqrt B\sqrt A)-B^{-1/2}W\sqrt A,
+$$
+
+$$
+\frac{\|\rho_t-Y_{t,\tau}\|_1}{t}
+\longrightarrow
+\left\|\begin{pmatrix}0&X\\X^*&V-U\end{pmatrix}\right\|_1.
+$$
+
+For every aligned direction with $g>0$,
+
+$$
+\limsup_{t,\tau\downarrow0}\frac{\|\rho_t-Y_{t,\tau}\|_1^2}{\Delta_{t,\tau}}
+\le
+\begin{cases}
+4+4\dfrac{\|A-\sqrt B\sqrt A\|_1^2}{D(A\|B)}<6,&A\ne B,\\[1.2ex]
+4,&A=B.
+\end{cases}
+$$
+
+The assertion is for the displayed fixed-faithful opposite-pure jet class. It does not assert a bound for a flat aligned jet with $g=0$, nor a bound for the unrestricted $C(2)$.
+
+*Proof.* The root estimate needed for the coherent term is
+
+$$
+\|A-\sqrt B\sqrt A\|_1^2\le\tfrac12D(A\|B),
+$$
+
+with strict inequality when $A\ne B$. To see this, diagonalize $A$ and $B$, let $c_{ji}=\langle b_j|a_i\rangle$, let $H$ be a contraction, and set $z_{ji}=\sqrt{b_j/a_i}$. With $f(z)=z^2-1-2\log z$, the mixed-basis pairing is
+
+$$
+\sum_{i,j}\overline{h_{ji}}a_i(1-z_{ji})c_{ji}.
+$$
+
+The first Cauchy–Schwarz factor is exactly $D(A\|B)$ because the $z^2-1$ terms cancel by $\operatorname{Tr}A=\operatorname{Tr}B=1$. The scalar inequality
+
+$$
+\frac{(z-1)^2}{z^2-1-2\log z}\le\frac{z^2+5}{12}
+$$
+
+follows by differentiating $F(z)=(z^2+5)f(z)-12(z-1)^2$: $F(1)=F'(1)=F''(1)=0$ and $F'''(z)=4(z^2-1)(6z^2+5)/z^3$. The second factor is at most $1/2$ using $H^*H\le I$ and $HH^*\le I$. Trace-norm duality proves the estimate. If $A\ne B$, a maximizing contraction pairs with a nontrivial $z_{ji}\ne1$, where the scalar inequality is strict.
+
+For the two-scale reduction, write the blocks of $M_t$ as $B_t,C_t,D_t$ and put $a=\sqrt{\tau/(1-\tau)}$. After removing the scalar factor $1-\tau$, the reference is
+
+$$
+N_{t,a}=\begin{pmatrix}B_t&aC_t\\aC_t^*&a^2D_t\end{pmatrix}.
+$$
+
+The low invariant graph solves
+
+$$
+B_tK+C_t=a^2K(C_t^*K+D_t).
+$$
+
+On a fixed faithful neighborhood, a contraction argument gives uniformly $K=O(t)$ and $K+B_t^{-1}C_t=O(a^2t)$. The graph isometries $[I;-aK^*](I+a^2KK^*)^{-1/2}$ and $[aK;I](I+a^2K^*K)^{-1/2}$ therefore give high and low compressions $B_t+O(a^2t^2)$ and $a^2(F_t+O(a^2t^2))$, where $F_t=D_t-C_t^*B_t^{-1}C_t$. Consequently, after subtracting the collapsed diagonal logarithm, the logarithm error has diagonal blocks $O(a^2t^2(1+|\log a|))$ and off-diagonal blocks $O(at(1+|\log a|))$. The source off-diagonal block is $O(t)$, so its entropy pairing is $o(t^2)$ on every joint path. The same graph calculation gives
+
+$$
+\sqrt{\sigma_{t,\tau}}(Q_\tau^{-1/2}\otimes I_E)
+=\begin{pmatrix}\sqrt{B_t}&B_t^{-1/2}C_t\\0&\sqrt{F_t}\end{pmatrix}+O(at),
+$$
+
+in operator norm. Thus the genuine finite-$\tau$ benchmark, rather than a frozen comparator, has the claimed first-order jet.
+
+For the source, the low Schur cluster is $t^2(R-ZA^{-1}Z^*)+O(t^3)$ and the high cluster is $A+tV+O(t^2)$. The trace functional $x\log x$ is continuous at zero, so this expansion remains valid when the low Schur matrix is singular. Its logarithmic coefficient after subtracting the marginal entropy is
+
+$$
+\operatorname{Tr}(R-ZA^{-1}Z^*)-q
+=-\|(Z-kA)A^{-1/2}\|_2^2.
+$$
+
+This proves the nonaligned assertion. In the aligned case, the logarithms cancel and the remaining terms are $k^2d$, $E_W$, the BKM quadratic term $J$, and $I=qD(L/q\|B)$. The triangular root jet gives the displayed $X$ and $V-U$.
+
+Finally, a joint Hermitian contraction tests the two entries of the residual simultaneously. The lower-right block of $H^2\le I$ gives $H_{10}H_{01}+H_{11}^2\le I$. Schatten Cauchy–Schwarz and the logarithmic-mean bound for $D\log_A$ yield
+
+$$
+\left\|\begin{pmatrix}0&X\\X^*&V-U\end{pmatrix}\right\|_1^2
+\le
+\left(4+4\frac{\|A-\sqrt B\sqrt A\|_1^2}{d}\right)(k^2d+E_W+J).
+$$
+
+Since $I\ge0$, division by $g$ and the root estimate prove the strict coefficient below six; when $A=B$, the base term vanishes and the coefficient is four. $\square$
+

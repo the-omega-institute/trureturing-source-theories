@@ -3355,3 +3355,302 @@ The [complete supplied proof](../petz-strict-excess-hierarchy-20261205/proof.txt
 These repository-derived ordinary results extend the supplied matched-state sharp-six and physical-fiber predecessors; those results and the pure-target theorem are not claimed as new. The supplied proof and Pro review preceded this publishing pass; the publishing Codex agent typeset and ingested the append using `theory-volume-template` and `codex-theory-ingest`, without commissioning another agent or reviewer. No Lean/kernel verification, freezing or official score acceptance is asserted. No strict score above six or universal coefficient-six bound is proved. The original problem still concerns arbitrary finite physical environments/channels, actual source and reference marginals, ordinary Petz recovery and positive Umegaki loss. Nonclassical environments, other nonlinear families, general strict-excess seeds for §349, and the exact unrestricted coefficients remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 351. Arbitrary coherent environments at the opposite-pure boundary
+
+This append starts from the actual final section of the pinned base `7e07d5a596b796d61868cfd87e43df37a0e163d0`, namely §350 (Theorems 350.1–350.2 and Proposition 350.3). The supplied proof companions had referred to §§351–352; that citation is corrected here to §350. The retained marginal and ordinary Petz conventions are those of §§344–350: full trace norm, natural logarithms, an actual partial trace, and the recomputed ordinary benchmark.
+
+**Theorem 351.1 (Fixed-faithful coherent boundary jet).** Fix a finite-dimensional environment $E$, faithful density matrices $A,B$ on $E$, and $0<k<1$, and write $q=1-k^2$. Let
+
+$$
+P_t=\begin{pmatrix}t^2&kt\sqrt{1-t^2}\\
+kt\sqrt{1-t^2}&1-t^2\end{pmatrix},\qquad
+Q_\tau=\operatorname{diag}(1-\tau,\tau).
+$$
+
+Suppose that, in retained-first block order, $\rho_t\ge0$ has exact retained marginal $P_t$, $M_t>0$ has $\operatorname{Tr}_E M_t=I_2$, and, for fixed matrix directions,
+
+$$
+\rho_t=\begin{pmatrix}t^2R+O(t^3)&tZ+O(t^2)\\ tZ^*+O(t^2)&A+tV+O(t^2)\end{pmatrix},
+\quad
+M_t=\begin{pmatrix}B+O(t)&tW+O(t^2)\\ tW^*+O(t^2)&A+tU+O(t^2)\end{pmatrix}.
+$$
+
+Thus $\operatorname{Tr}R=1$, $\operatorname{Tr}Z=k$, $\operatorname{Tr}W=0$, and $\operatorname{Tr}V=\operatorname{Tr}U=0$. Put
+
+$$
+\sigma_{t,\tau}=\sqrt{Q_\tau}\,M_t\sqrt{Q_\tau},\qquad
+Y_{t,\tau}=\sqrt{\sigma_{t,\tau}}\bigl(Q_\tau^{-1/2}P_tQ_\tau^{-1/2}\otimes I_E\bigr)\sqrt{\sigma_{t,\tau}},
+$$
+
+and $\Delta_{t,\tau}=D(\rho_t\|\sigma_{t,\tau})-D(P_t\|Q_\tau)$. Then the following limits hold on every joint path $t,\tau\downarrow0$.
+
+If $Z\ne kA$, with $h=\|(Z-kA)A^{-1/2}\|_2^2>0$,
+
+$$
+\frac{\Delta_{t,\tau}}{t^2}=h\log(t^{-2})+O(1),
+\qquad \|\rho_t-Y_{t,\tau}\|_1=O(t),
+$$
+
+so the ordinary score tends to zero. If $Z=kA$, put
+
+$$
+\begin{aligned}
+L&=R-k^2A\ge0,& d&=D(A\|B),& E_W&=\|B^{-1/2}W\|_2^2,\\
+J&=\tfrac12\operatorname{Tr}\bigl((V-U)D\log_A[V-U]\bigr),&
+I&=\operatorname{Tr}L(\log L-\log(qB)),&
+ g&=k^2d+E_W+J+I.
+\end{aligned}
+$$
+
+Here $0\log0=0$ and $D\log_A$ is the Fréchet derivative of the logarithm. Then
+
+$$
+\frac{\Delta_{t,\tau}}{t^2}\longrightarrow g,
+$$
+
+and, with
+
+$$
+X=k(A-\sqrt B\sqrt A)-B^{-1/2}W\sqrt A,
+$$
+
+$$
+\frac{\|\rho_t-Y_{t,\tau}\|_1}{t}
+\longrightarrow
+\left\|\begin{pmatrix}0&X\\X^*&V-U\end{pmatrix}\right\|_1.
+$$
+
+For every aligned direction with $g>0$,
+
+$$
+\limsup_{t,\tau\downarrow0}\frac{\|\rho_t-Y_{t,\tau}\|_1^2}{\Delta_{t,\tau}}
+\le
+\begin{cases}
+4+4\dfrac{\|A-\sqrt B\sqrt A\|_1^2}{D(A\|B)}<6,&A\ne B,\\[1.2ex]
+4,&A=B.
+\end{cases}
+$$
+
+The assertion is for the displayed fixed-faithful opposite-pure jet class. It does not assert a bound for a flat aligned jet with $g=0$, nor a bound for the unrestricted $C(2)$.
+
+*Proof.* The root estimate needed for the coherent term is
+
+$$
+\|A-\sqrt B\sqrt A\|_1^2\le\tfrac12D(A\|B),
+$$
+
+with strict inequality when $A\ne B$. To see this, diagonalize $A$ and $B$, let $c_{ji}=\langle b_j|a_i\rangle$, let $H$ be a contraction, and set $z_{ji}=\sqrt{b_j/a_i}$. With $f(z)=z^2-1-2\log z$, the mixed-basis pairing is
+
+$$
+\sum_{i,j}\overline{h_{ji}}a_i(1-z_{ji})c_{ji}.
+$$
+
+The first Cauchy–Schwarz factor is exactly $D(A\|B)$ because the $z^2-1$ terms cancel by $\operatorname{Tr}A=\operatorname{Tr}B=1$. The scalar inequality
+
+$$
+\frac{(z-1)^2}{z^2-1-2\log z}\le\frac{z^2+5}{12}
+$$
+
+follows by differentiating $F(z)=(z^2+5)f(z)-12(z-1)^2$: $F(1)=F'(1)=F''(1)=0$ and $F'''(z)=4(z^2-1)(6z^2+5)/z^3$. The second factor is at most $1/2$ using $H^*H\le I$ and $HH^*\le I$. Trace-norm duality proves the estimate. If $A\ne B$, a maximizing contraction pairs with a nontrivial $z_{ji}\ne1$, where the scalar inequality is strict.
+
+For the two-scale reduction, write the blocks of $M_t$ as $B_t,C_t,D_t$ and put $a=\sqrt{\tau/(1-\tau)}$. After removing the scalar factor $1-\tau$, the reference is
+
+$$
+N_{t,a}=\begin{pmatrix}B_t&aC_t\\aC_t^*&a^2D_t\end{pmatrix}.
+$$
+
+The low invariant graph solves
+
+$$
+B_tK+C_t=a^2K(C_t^*K+D_t).
+$$
+
+On a fixed faithful neighborhood, a contraction argument gives uniformly $K=O(t)$ and $K+B_t^{-1}C_t=O(a^2t)$. The graph isometries $[I;-aK^*](I+a^2KK^*)^{-1/2}$ and $[aK;I](I+a^2K^*K)^{-1/2}$ therefore give high and low compressions $B_t+O(a^2t^2)$ and $a^2(F_t+O(a^2t^2))$, where $F_t=D_t-C_t^*B_t^{-1}C_t$. Consequently, after subtracting the collapsed diagonal logarithm, the logarithm error has diagonal blocks $O(a^2t^2(1+|\log a|))$ and off-diagonal blocks $O(at(1+|\log a|))$. The source off-diagonal block is $O(t)$, so its entropy pairing is $o(t^2)$ on every joint path. The same graph calculation gives
+
+$$
+\sqrt{\sigma_{t,\tau}}(Q_\tau^{-1/2}\otimes I_E)
+=\begin{pmatrix}\sqrt{B_t}&B_t^{-1/2}C_t\\0&\sqrt{F_t}\end{pmatrix}+O(at),
+$$
+
+in operator norm. Thus the genuine finite-$\tau$ benchmark, rather than a frozen comparator, has the claimed first-order jet.
+
+For the source, the low Schur cluster is $t^2(R-ZA^{-1}Z^*)+O(t^3)$ and the high cluster is $A+tV+O(t^2)$. The trace functional $x\log x$ is continuous at zero, so this expansion remains valid when the low Schur matrix is singular. Its logarithmic coefficient after subtracting the marginal entropy is
+
+$$
+\operatorname{Tr}(R-ZA^{-1}Z^*)-q
+=-\|(Z-kA)A^{-1/2}\|_2^2.
+$$
+
+This proves the nonaligned assertion. In the aligned case, the logarithms cancel and the remaining terms are $k^2d$, $E_W$, the BKM quadratic term $J$, and $I=qD(L/q\|B)$. The triangular root jet gives the displayed $X$ and $V-U$.
+
+Finally, a joint Hermitian contraction tests the two entries of the residual simultaneously. The lower-right block of $H^2\le I$ gives $H_{10}H_{01}+H_{11}^2\le I$. Schatten Cauchy–Schwarz and the logarithmic-mean bound for $D\log_A$ yield
+
+$$
+\left\|\begin{pmatrix}0&X\\X^*&V-U\end{pmatrix}\right\|_1^2
+\le
+\left(4+4\frac{\|A-\sqrt B\sqrt A\|_1^2}{d}\right)(k^2d+E_W+J).
+$$
+
+Since $I\ge0$, division by $g$ and the root estimate prove the strict coefficient below six; when $A=B$, the base term vanishes and the coefficient is four. $\square$
+
+**Corollary 351.2 (Arbitrary positive classical flags and sharpness).** Let $a=(a_j)_{j=1}^m$ and $b=(b_j)_{j=1}^m$ be fixed strictly positive probability laws, and let the source and effect blocks have the expansions
+
+$$
+X_j(t)=\begin{pmatrix}t^2r_j+O(t^3)&tz_j+O(t^2)\\t\overline z_j+O(t^2)&a_j+tv_j+O(t^2)\end{pmatrix},
+\quad
+M_j(t)=\begin{pmatrix}b_j+O(t)&tw_j+O(t^2)\\t\overline w_j+O(t^2)&a_j+tu_j+O(t^2)\end{pmatrix},
+$$
+
+with exact sums giving $\sum z_j=k$, $\sum r_j=1$, $\sum w_j=\sum u_j=\sum v_j=0$. If $z_j=k a_j$ for every $j$, set
+
+$$
+D=\sum_j a_j\log\frac{a_j}{b_j},\quad E=\sum_j\frac{|w_j|^2}{b_j},\quad R=\sum_j\frac{(v_j-u_j)^2}{2a_j},\quad
+L_j=r_j-k^2a_j,\quad I=\sum_jL_j\log\frac{L_j}{qb_j}.
+$$
+
+For positive limiting loss $g=k^2D+E+R+I$, the boundary score satisfies
+
+$$
+\limsup\frac{\|\rho_t-Y_{t,\tau}\|_1^2}{\Delta_{t,\tau}}
+\le4+4\frac{H_1(a,b)^2}{D},
+\qquad H_1(a,b)=\sum_j|a_j-\sqrt{a_jb_j}|.
+$$
+
+If $a\ne b$, then $H_1(a,b)^2<D/2$, so the bound is strictly below six; if $a=b$, it is four. The scalar estimate used here is
+
+$$
+\left(\sum_j|a_j-\sqrt{a_jb_j}|\right)^2\le\tfrac12D(a\|b),
+$$
+
+proved by the same $f$ inequality with $z_j=\sqrt{b_j/a_j}$ and weighted Cauchy–Schwarz. This constant is sharp as a supremum over the class. Take two flags with $a_\pm=1/2$, $b_\pm=1/2\mp e$, $u_\pm=v_\pm=0$, $L_\pm=qb_\pm$, and $w_+=-ke$, $w_-=ke$. The exact blocks
+
+$$
+X_j=\begin{pmatrix}t^2(k^2a_j+qb_j)&kt\sqrt{1-t^2}\,a_j\\kt\sqrt{1-t^2}\,a_j&(1-t^2)a_j\end{pmatrix},
+\quad
+M_j=\begin{pmatrix}b_j&tw_j\\tw_j&a_j\end{pmatrix}
+$$
+
+are faithful for sufficiently small positive $t$ and give exact marginals. For each fixed $e>0$ the limiting coefficient is below six, while it tends to six as $e\downarrow0$. No universal strict-excess or unrestricted $C(2)$ conclusion follows. $\square$
+
+## 352. Fidelity transfer and the critical-copy consumer
+
+**Theorem 352.1 (Exact quadratic fidelity coefficient).** Let $\Gamma_i(t)$, $i=1,2$, be normalized positive semidefinite states with a common faithful lower leading block $A$ and expansions
+
+$$
+\Gamma_i(t)=\begin{pmatrix}t^2R_i+o(t^2)&tZ_i+o(t)\\tZ_i^*+o(t)&A+tV_i+o(t)\end{pmatrix},
+\qquad
+L_i=R_i-Z_iA^{-1}Z_i^*\ge0.
+$$
+
+No rank condition is imposed on $L_i$. If $a_j$ are the eigenvalues of $A$, then root fidelity $F(S,T)=\|\sqrt S\sqrt T\|_1$ satisfies
+
+$$
+\frac{2(1-F(\Gamma_1(t),\Gamma_2(t)))}{t^2}\longrightarrow
+\Xi,
+$$
+
+where
+
+$$
+\Xi=\|(Z_1-Z_2)A^{-1/2}\|_2^2
++\operatorname{Tr}L_1+\operatorname{Tr}L_2-2F(L_1,L_2)
++\frac12\sum_{j,\ell}\frac{|(V_1-V_2)_{j\ell}|^2}{a_j+a_\ell}.
+$$
+
+For the physical family of Theorem 351.1, put $H=B^{-1/2}W$. The actual finite-$\tau$ ordinary benchmark has the jet
+
+$$
+R_2=B+k\sqrt B\,H^*+kH\sqrt B+HH^*,\qquad
+Z_2=(k\sqrt B+H)\sqrt A,\qquad V_2=U,qquad L_2=qB.
+$$
+
+Thus, for an aligned source with $Z_1=kA$, $L_1=L$, and $g>0$,
+
+$$
+\Xi=\|k(\sqrt A-\sqrt B)-H\|_2^2
++\operatorname{Tr}L+q-2F(L,qB)
++\frac12\sum_{j,\ell}\frac{|(V-U)_{j\ell}|^2}{a_j+a_\ell},
+$$
+
+and $\Xi\le2g$. The factor two is optimal over this fixed-faithful boundary class.
+
+If $N=N(t)$ and $N\Delta_{t,\tau}\to\lambda<\infty$, then exact fidelity tensorization gives
+
+$$
+F(\rho_t^{\otimes N},Y_{t,\tau}^{\otimes N})
+\longrightarrow
+\exp\left(-\frac{\lambda\Xi}{2g}\right).
+$$
+
+For a nonaligned source with $h=\|(Z-kA)A^{-1/2}\|_2^2>0$, the same finite-$\tau$ pair has $N t^2\to0$ and tensor fidelity tends to one; consequently its equal-prior optimal testing error tends to $1/2$. In the aligned case, writing $f=\exp(-\lambda\Xi/(2g))$ and $p_e$ for the equal-prior optimal error, fidelity alone gives the exact bounds
+
+$$
+\frac{1-\sqrt{1-f^2}}2\le\liminf p_e\le\limsup p_e\le\frac f2.
+$$
+
+It does not determine a unique aligned Helstrom limit.
+
+*Proof.* Write the exact blocks of $\Gamma_i$ as $\left(\begin{smallmatrix}B_i&C_i\\C_i^*&S_i\end{smallmatrix}\right)$ and factor
+
+$$
+T_i=\begin{pmatrix}
+\sqrt{B_i-C_iS_i^{-1}C_i^*}&C_iS_i^{-1/2}\\0&\sqrt{S_i}
+\end{pmatrix},
+\qquad T_iT_i^*=\Gamma_i.
+$$
+
+Continuity of the positive square root gives $t^{-1}\sqrt{B_i-C_iS_i^{-1}C_i^*}\to\sqrt{L_i}$, including singular $L_i$. The polar decomposition gives $F(\Gamma_1,\Gamma_2)=\|T_1^*T_2\|_1$. The upper diagonal of $T_1^*T_2$ is $t^2\sqrt{L_1}\sqrt{L_2}+o(t^2)$, its cross blocks are $O(t^2)$, and its lower diagonal is
+
+$$
+\sqrt{S_1}\sqrt{S_2}+t^2A^{-1/2}Z_1^*Z_2A^{-1/2}+o(t^2).
+$$
+
+Pinching gives the lower bound by the sum of diagonal trace norms. For the reverse bound, put the lower diagonal in a positive basis with a fixed floor $m>0$. A contraction test with lower block $K_{22}$ loses at least $m(n-\operatorname{ReTr}K_{22})$ from the optimal lower pairing, while the contraction inequalities give $\|K_{12}\|_2^2,\|K_{21}\|_2^2\le2(n-\operatorname{ReTr}K_{22})$. Maximizing the possible cross gain costs only $O(t^4)$, so the cross blocks do not change the coefficient of $t^2$.
+
+For the lower block, the trace norm is smooth at the faithful matrix $A$. If $G S_1G=S_2$ is the positive transport, then
+
+$$
+\operatorname{Tr}S_1+\operatorname{Tr}S_2-2F(S_1,S_2)=\operatorname{Tr}S_1(G-I)^2.
+$$
+
+Differentiating $GA G=A$ gives $AD+DA=V_2-V_1$, and hence
+
+$$
+\operatorname{Tr}AD^2=\frac12\sum_{j,\ell}\frac{|(V_2-V_1)_{j\ell}|^2}{a_j+a_\ell}.
+$$
+
+The normalization identities $\operatorname{Tr}R_i=\operatorname{Tr}L_i+\|Z_iA^{-1/2}\|_2^2$ then give the displayed $\Xi$ formula, with no invertibility assumption on either $L_i$.
+
+The graph estimates in Theorem 351.1 apply at every joint $t,\tau$ path. They give the displayed $R_2,Z_2,V_2,L_2$ for the actual recomputed benchmark. In the aligned case, Jensen’s inequality in the mixed eigenbasis gives
+
+$$
+\|\sqrt A-\sqrt B\|_2^2\le D(A\|B).
+$$
+
+The coherence term in $\Xi$ is therefore at most $2(k^2d+E_W)$. The logarithmic-mean bound gives the last term at most $J/2$. Finally
+
+$$
+\operatorname{Tr}L+q-2F(L,qB)
+=2q\bigl(1-F(L/q,B)\bigr)\le I.
+$$
+
+Thus $\Xi\le2g$. To see sharpness, fix $0<b<1/4$, take
+
+$$
+A=\operatorname{diag}(1-b^2,b^2),\qquad B=\operatorname{diag}(1-b,b),
+$$
+
+let $T=\sqrt A-\sqrt B$, $c=\|T\|_2^2$, $s=\operatorname{Tr}(\sqrt B T)=-c/2$, and set $T_0=T-s\sqrt B$, $H=-kT_0$, $W=\sqrt B H$, $U=V=0$, and $R=k^2A+qB$. Then $\operatorname{Tr}W=0$, $L=qB$, $I=J=0$, and
+
+$$
+\Xi=k^2(4c-3c^2/4),\qquad g=k^2(d+c-c^2/4).
+$$
+
+Since $d/b\to1$ and $c/b\to1$ as $b\downarrow0$, $\Xi/g\to2$. The exact source has low Schur pivot $t^2qB>0$ and the effect pivot is positive for sufficiently small $t$, so this is a faithful physical attaining sequence. For aligned $g>0$, $\Delta=gt^2+o(t^2)$ and $\log F(\rho_t,Y_{t,\tau})=-\Xi t^2/2+o(t^2)$. Tensorization proves the critical-copy limit. In the nonaligned case, $\Delta=t^2[h\log(t^{-2})+O(1)]$, so finite $N\Delta$ forces $Nt^2\to0$ and fidelity tends to one. The testing bounds are the Fuchs–van de Graaf inequalities. $\square$
+
+**Scope, provenance and finite checks.** These are repository-derived ordinary finite-dimensional results for fixed finite environments and fixed faithful leading $A,B$. The supplied companions were `quantum-extension.txt` (SHA-256 `1fbcedfab30feae036c12a381e2e5ae30f0352deb41c6df904fefb35ec1dabb2`), `all-joint-rates.txt` (`9df6047b6443ffe0d590d88c5bd5dc6da9eaa365c66cdcea612df69dc75b62d9`), `proof.txt` after the citation repair (`a1b1c690945f804dea459f2b9b0606080ac0005e510782965c6bf081468b6b85`), and `fidelity-transfer.txt` (`100f003ca85847fcf530040b6b6ac06d8d22eb3cd4497507d37b77940`). The independent theorem audit found no mathematical failure and required the §350 citation repair and the explicit $g>0$ qualification; its pre-repair proof hash was `e935669f4e3f37ff202525c8f0c8c3e3147779c97edd31c81e6597eda58391ab`. The separate fidelity audit approved the coefficient, actual-return jets, factor-two sharpness and critical-copy consumer. The 260-digit finite arithmetic replay passed full, rank-one and zero Schur cases, noncommuting directions, and the paths $\tau=t^{1/2},t^2,t^6,1/\log^2(1/t),\exp[-\log^2(1/t)]$; it is corroboration rather than an interval certificate or Lean verification. The registration backlink is [Requests #1363](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7426576938).
+
+The flat aligned case $g=0$ remains outside the quotient proof: a higher-order degeneration can have a nonzero later score, so the coefficient-four statement is only for positive limiting quadratic loss. No claim of general $C(2)$, strict score above six, Lean/kernel coverage, freezing, or official entropy-score acceptance is made. The exact fidelity transfer also makes no unique aligned Helstrom-error claim.
+
+## 追加锚（本行以下为增补区）
