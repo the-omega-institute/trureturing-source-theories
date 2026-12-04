@@ -1,0 +1,236 @@
+Independent audit verdictCore renewal theorem: valid Local corrections requiredVerdict: approve the finite-temperature renewal-pressure argument, with corrections to the arithmetic-state section and a qualification on the zero-temperature computational claims.The central renewal identity, existence and uniqueness of the interior pressure root, simple-pole asymptotics, real analyticity, strict convexity, and exponential probe-pressure gap are mathematically sound for the specified eight-letter example, subject to the stated uniform spread bound.I find no error in the renewal normalization or in the proposed strict-convexity argument. There is, however, an incorrect sign restriction on a quadratic-field coefficient in Section 4. The claimed polynomial-width upper bound survives that correction. The asserted lower bound and the inherited ground-language gluing estimate require separate verification against Theory #429.I distinguish below what follows directly from the supplied matrices from what depends on the earlier theories.1. Original game and quantifiersThe source is Meyerovitch–Young, Rationality and computability of the covering radius for sofic shifts, arXiv:2603.21449v1.The original definition is
+$$V_n(G,H,P)=
+\max_{p\in\mathcal W_n(H)}
+\min_{q\in\mathcal W_n(G)}
+\sum_{j=1}^n P(q_j,p_j),$$
+and
+$$V(G,H,P)=\lim_{n\to\infty}\frac{V_n(G,H,P)}n.$$
+In particular:Alice chooses her entire length- $n$  walk first.Bob observes that walk before choosing his response.Bob minimizes over all legal walks of the same length.Neither player's initial or terminal vertex is prescribed.These are important: this is not an alternating game, nor a game with a prescribed Bob initial state.The paper explicitly gives these quantifiers in Section 4, equations (6)–(7), and poses Question 6.1 for primitive graph pairs and payoffs in  $\mathbb Q(\sqrt2)$ . arXiv+1The proposed example respects these quantifiers:Alice has one vertex and eight loop labels.Bob has three states and all nine directed edges, including loops.The matrices specify source-row, destination-column costs.Initializing all three endpoint scores at zero implements Bob's free initial vertex.Taking the minimum of all three terminal scores implements his free terminal vertex.Thus the finite-word payoff really is
+$$W(w)=\min_{j=0,1,2} A_j(w).$$
+No tie-breaking convention is needed. Each endpoint minimum is attained because Bob has finitely many possible paths of a fixed length.Quantifier verdict: correct. This is a legitimate primitive graph-pair instance of Q6.1, not a relaxation of the original game.2. Exact renewal identityLet
+$$F_e(A)_j=\min_i(A_i+C_e(i,j))+d_{e,j}.$$
+The recurrence for the endpoint scores is exactly
+$$A(\,we\,)=F_e(A(w)).$$
+Because the displacement depends only on the destination, the probe matrix has the form
+$$D_i(k,j)=
+\begin{cases}
+-32,&k=i,\\
+1,&k\ne i.
+\end{cases}$$
+Consequently,
+$$F_{p_i}(A)_j
+=\min\{A_i-32,\min_{k\ne i}(A_k+1)\},$$
+independently of  $j$ .If
+$$A_i-W\le17,$$
+then
+$$A_i-32
+<
+W+1
+\le \min_{k\ne i}(A_k+1).$$
+Thus the designated row wins strictly, and
+$$F_{p_i}(A)=(A_i-32)\mathbf1.$$
+This verifies the claimed reset, including its strictness.The other essential identity is scalar translation covariance:
+$$F_e(A+c\mathbf1)=F_e(A)+c\mathbf1.$$
+After a probe, the entire endpoint vector is constant. Therefore, for every suffix  $v$ ,
+$$\boxed{
+W(up_iv)=A_i(u)-32+W(v).
+}$$
+This is exact, not an asymptotic approximation.Now partition all words according to their first probe. The alternatives are:No probe occurs: the word belongs to  $M^n$ .The first probe is  $p_i$ , preceded by  $m-1$  moves, followed by an arbitrary word of length  $n-m$ .Every original Alice word occurs exactly once. Hence
+$$Z_n=b_n+\sum_{m=1}^n a_mZ_{n-m}.$$
+The generating-function identity follows:
+$$\boxed{
+Z(z)=\frac{B(z)}{1-R(z)}.
+}$$
+In particular, the recurrence does not accidentally count Bob paths separately. It counts Alice words, with their actual minimized Bob scores.Verdict: fully verified.3. Splice inequality and the pressure rootThis is the most important technical estimate, and it checks out.For any two words  $u,v$ ,
+$$\boxed{
+W(u)+W(v)\le W(uv)\le W(u)+W(v)+17.
+}$$
+Lower bound. Every concatenated Bob path has a prefix cost at least  $W(u)$ . Its suffix, even when its initial Bob vertex is prescribed by the prefix, costs at least  $W(v)$ .Upper bound. Choose a minimizing Bob path for  $v$ , and let  $i$  be its initial vertex. Choose an optimal prefix ending at  $i$ . Since the endpoint scores have spread at most 17,
+$$A_i(u)\le W(u)+17.$$
+Concatenating these paths proves the upper bound.For real  $\beta$ , summing the resulting exponential inequalities gives
+$$e^{-K}b_nb_m\le b_{n+m}\le e^Kb_nb_m,
+\qquad K=17|\beta|.$$
+Put
+$$\lambda_0=\lim_{n\to\infty}b_n^{1/n}.$$
+The quasi-multiplicative Fekete argument gives
+$$e^{-K}\lambda_0^n
+\le b_n\le
+e^K\lambda_0^n.$$
+The inequalities also establish finiteness and positivity of  $\lambda_0$ .Since
+$$0\le A_i(u)-W(u)\le17,$$
+we have, for fixed  $\beta$ , positive constants  $c_\beta,C_\beta$  such that
+$$c_\beta b_{m-1}
+\le a_m\le C_\beta b_{m-1}.$$
+Therefore both  $B$  and  $R$  have radius
+$$\rho_0=\lambda_0^{-1}.$$
+Moreover, the lower geometric estimate gives
+$$R(z)\longrightarrow+\infty
+\qquad (z\uparrow\rho_0).$$
+Because every  $a_m>0$ ,  $R$  is strictly increasing on the positive real interval. Thus there exists exactly one
+$$0<r<\rho_0$$
+such that
+$$R(r)=1.$$
+This is a genuine interior root. It is not a boundary convergence argument.The dominant poleFor  $|z|<r$ ,
+$$|R(z)|\le R(|z|)<1.$$
+If  $|z|=r$  and  $R(z)=1$ , equality in the triangle inequality requires all the nonzero terms  $a_mz^m$  to have positive real phase. In particular, the  $m=1$  term forces  $z=r$ .Furthermore,
+$$R'(r)>0.$$
+Hence  $1-R(z)$  has a simple zero at  $r$ , and no other zero on the circle  $|z|=r$ .Since  $r$  is strictly inside the common convergence radius, the other zeros are isolated. We can therefore choose
+$$r<s<\rho_0$$
+so that  $r$  is the only zero of  $1-R$  in  $|z|\le s$ .The residue at  $r$  is
+$$-\frac{B(r)}{R'(r)}.$$
+Consequently,
+$$\boxed{
+Z_n=
+\frac{B(r)}{rR'(r)}r^{-n}
++O(s^{-n}).
+}$$
+The coefficient is strictly positive.This establishes the sharp finite-size exponential asymptotic, not merely a pressure limit.Verdict: correct.4. Real analyticityThe analyticity argument also survives.Fix a real  $\beta_0$ , and choose
+$$r(\beta_0)<\rho<\lambda_0(\beta_0)^{-1}.$$
+Every word of length  $n$  has score bounded in absolute value by  $32n$ . Thus, for complex  $\beta$  near  $\beta_0$ , the summands defining  $B$  and  $R$  acquire at most an additional factor
+$$e^{32n|\beta-\beta_0|}.$$
+Shrinking the complex neighborhood if necessary gives uniform convergence on  $|z|\le\rho$ .Therefore  $B(\beta,z)$  and  $R(\beta,z)$  are jointly holomorphic near  $(\beta_0,r(\beta_0))$ .Since
+$$\partial_z(1-R)(\beta_0,r(\beta_0))
+=-R'(\beta_0,r(\beta_0))\ne0,$$
+the analytic implicit-function theorem supplies a local holomorphic root.For real nearby parameters, positivity and strict monotonicity identify this branch with the unique positive root.As  $\beta_0$  was arbitrary,
+$$\boxed{P(\beta)=-\log r(\beta)
+\text{ is real analytic on }\mathbb R.}$$
+There is no finite real-temperature singularity hidden in this argument.One minor presentational improvement: explicitly state that the complex neighborhood is chosen small enough that  $\rho$  remains strictly inside the convergence radii of both series. The supplied estimates establish this.5. Strict convexity: independent verificationThis is particularly important because analyticity alone does not imply strict convexity.Define a random block  $B=(u,p_i)$ , with
+$$S(B)=A_i(u)-32,\qquad L(B)=|u|+1.$$
+At the root, define
+$$q(B)=e^{\beta S(B)}r^{L(B)}.$$
+Since  $R(r)=1$ ,
+$$\sum_B q(B)=1.$$
+This is a genuine probability distribution.Differentiating
+$$\sum_B e^{\beta S(B)-P(\beta)L(B)}=1$$
+once gives
+$$\boxed{
+P'(\beta)=
+\frac{\mathbb E_q[S]}{\mathbb E_q[L]}.
+}$$
+Differentiating again gives
+$$\boxed{
+P''(\beta)=
+\frac{
+\mathbb E_q[(S-P'(\beta)L)^2]
+}{
+\mathbb E_q[L]
+}.
+}$$
+The required differentiations are justified by exponential block-length tails. Indeed, the probabilities of blocks of length  $m$  are bounded by a constant times  $(r\lambda_0)^m$ , and
+$$r\lambda_0<1.$$
+Polynomial factors in  $m$ , including those from repeated differentiation, preserve summability.Now consider two particular literal blocks.Block 1:  $p_0$ .Here  $u$  is empty, so
+$$(S,L)=(-32,1).$$
+Block 2:  $Ip_0$ .The idle move has zero displacement. Since the diagonal entries of  $C$  are zero and all off-diagonal entries are positive,
+$$A(I)=(0,0,0).$$
+Consequently,
+$$(S,L)=(-32,2).$$
+Both blocks have strictly positive  $q$ -probability at every finite real  $\beta$ .Their score-to-length ratios differ:
+$$-32\ne-16.$$
+Thus  $S-P'L$  cannot vanish almost surely.Therefore
+$$\boxed{P''(\beta)>0\qquad\forall\beta\in\mathbb R.}$$
+This also works at  $\beta=0$ . In fact, the two blocks have positive probability there as well.Verdict: strict convexity is proved, including at zero temperature parameter  $\beta=0$  in the sense of finite-temperature evaluation.There is no missing nondegeneracy assumption.6. Probe-pressure gapI independently checked the constants 49 and 15.For  $\beta\ge0$ , the splice inequality has the stronger direction
+$$W(uv)\ge W(u)+W(v).$$
+Thus
+$$b_{n+m}\ge b_nb_m.$$
+By supermultiplicativity,
+$$b_n\le\lambda_0^n.$$
+Combining the two estimates,
+$$e^{-17\beta}\lambda_0^n
+\le b_n\le\lambda_0^n.$$
+Also, writing  $\delta_i(u)=A_i(u)-W(u)$ ,
+$$0\le\delta_i(u)\le17$$
+gives
+$$e^{-32\beta}e^{\beta W(u)}
+\le e^{\beta(A_i(u)-32)}
+\le e^{-15\beta}e^{\beta W(u)}.$$
+Summing over the three probes yields
+$$3e^{-49\beta}\lambda_0^n
+\le a_{n+1}
+\le3e^{-15\beta}\lambda_0^n.$$
+Now insert these bounds into the exact root equation:
+$$1=R(r)=\sum_{n\ge0}a_{n+1}r^{n+1}.$$
+Since  $r\lambda_0<1$ ,
+$$\frac{3e^{-49\beta}r}{1-\lambda_0r}
+\le1\le
+\frac{3e^{-15\beta}r}{1-\lambda_0r}.$$
+Rearranging gives
+$$\boxed{
+3e^{-49\beta}
+\le e^{P(\beta)}-e^{P_0(\beta)}
+\le3e^{-15\beta},
+}$$
+where
+$$P_0(\beta)=\log\lambda_0(\beta).$$
+The constants are correct.In particular,
+$$P(\beta)>P_0(\beta)$$
+at every finite  $\beta$ .And the probe contribution vanishes exponentially as  $\beta\to+\infty$ .The lower exponent 49 is deliberately conservative. It is not a claimed sharp asymptotic exponent. The theorem correctly acknowledges that the sharp decay rate has not been determined.Verdict: verified.7. The limiting renewal lawThere is a useful additional conclusion here: the renewal decomposition gives more than a partition-function identity.For a prescribed finite list of blocks  $B_1,\ldots,B_k$ , let
+$$L=\sum_{\nu=1}^k L(B_\nu).$$
+Under the finite-volume Gibbs measure,
+$$\Pr_n(B_1,\ldots,B_k)
+=
+e^{\beta\sum_\nu S(B_\nu)}
+\frac{Z_{n-L}}{Z_n}.$$
+For fixed  $L$ , the pole asymptotic implies
+$$\frac{Z_{n-L}}{Z_n}\longrightarrow r^L.$$
+Therefore
+$$\Pr_n(B_1,\ldots,B_k)
+\longrightarrow
+\prod_{\nu=1}^k
+e^{\beta S(B_\nu)}r^{L(B_\nu)}
+=
+\prod_{\nu=1}^kq(B_\nu).$$
+This is precisely convergence of finite-dimensional distributions to iid renewal blocks.There is one point worth making explicit in the proof: pointwise convergence on the countable set of block lists alone does not imply convergence of total mass. Here, however, the limiting probabilities sum to one:
+$$\sum_{B_1,\ldots,B_k}\prod_\nu q(B_\nu)=1.$$
+For any  $\varepsilon>0$ , choose a finite collection of lists carrying limiting mass at least  $1-\varepsilon$ . Their finite-volume probabilities converge. Hence the finite-volume probability of having fewer than  $k$  probe blocks tends to zero.This establishes the claimed renewal law, without an unproved tightness assumption.The block-length distribution has an exponential tail because
+$$r\lambda_0<1.$$
+Verdict: correct. The result is a genuine limiting law for the original free-endpoint ensembles, not an artificial process obtained by independently resetting Bob at every time step.8. Exact quadratic-field state countingThis section needs the most careful correction, although its principal complexity conclusion survives.Let
+$$x_j=A_j-W,\qquad x=A-W\mathbf1.$$
+Then
+$$0\le x_j\le17,\qquad \min_jx_j=0.$$
+Every literal path score is in  $\mathbb Z[\sqrt2]$ .For a word of length  $n$ , each individual path score has the form
+$$a+b\sqrt2,\qquad 0\le b\le n,$$
+because every move contributes either zero or one to the  $\sqrt2$ -coefficient.However, normalized coordinates are differences of two path scores. Consequently,
+$$\boxed{|b|\le n,}$$
+not necessarily  $0\le b\le n$ .This distinction matters.Corrected state-counting argumentFor fixed  $b$ , the condition
+$$0\le a+b\sqrt2\le17$$
+restricts the integer  $a$  to an interval of length 17.There are at most 18 possibilities.There are at most  $2n+1$  possible values of  $b$ . Thus each normalized coordinate has at most
+$$18(2n+1)$$
+possible values.Since one of the three coordinates is zero, the total number of normalized states is bounded by
+$$3[18(2n+1)]^2.$$
+Therefore
+$$\boxed{\#\mathcal S_n=O(n^2).}$$
+This is a valid proof of the upper bound. It does not require the stronger, incorrect sign restriction.Exact score comparisonTo compare
+$$a+b\sqrt2
+\quad\text{and}\quad
+c+d\sqrt2,$$
+one needs only determine the sign of
+$$A+B\sqrt2,\qquad A=a-c,\quad B=b-d.$$
+When  $A$  and  $B$  have opposite signs, compare
+$$A^2\quad\text{and}\quad 2B^2.$$
+All integers involved have  $O(\log(n+2))$  bits.Thus comparisons can be performed exactly in quadratic-field arithmetic, without floating-point tolerances.Weighted dynamic programmingThe normalized update is
+$$x'=F_e(x)-\min_jF_e(x)_j,$$
+with scalar increment
+$$g_e(x)=\min_jF_e(x)_j.$$
+A state of weight  $m(x)$  contributes
+$$m(x)e^{\beta g_e(x)}$$
+to the new normalized state.This correctly preserves the literal path score through translation covariance.For a probe, the multiplier is
+$$\sum_{i=0}^2 e^{\beta(x_i-32)}.$$
+Thus the weighted dynamic program computes both  $Z_n$  and the first-probe coefficients.With five move transitions per state and  $O(n^2)$  states per layer, the total number of score transitions through horizon  $N$  is
+$$\boxed{O(N^3).}$$
+The stated arithmetic-operation complexity is therefore justified, provided it is understood as an operation count on exact state keys and formal real weights, not a bit-complexity result for evaluating transcendental exponentials.Lower bound qualificationThe claimed  $\Omega(n^2)$  lower bound is attributed to the same-time physical grid from Theory #429.That is a separate assertion from the upper-bound proof above. The supplied text does not reproduce the grid construction or its injectivity argument.I therefore accept the upper bound but classify the matching lower bound as conditional on the exact physical-grid lemma in #429. It should not be presented as independently re-established by this theorem.9. Ground-language counting recurrenceThere is another instance of the coefficient-sign issue.The proposed recurrence starts with
+$$(0,+\infty,+\infty)$$
+and rejects a word as soon as coordinate zero becomes negative.The idle  $00$  loop permits a Bob path to wait at state zero with no additional cost. Consequently, a negative coordinate-zero score detects a negative-cost  $0$ -to- $0$  factor, even if that factor starts later in the word.Conversely, any negative-cost  $0$ -to- $0$  factor can be preceded by idle waiting, so it forces a negative coordinate-zero score.Thus the proposed prefix test has the right interpretation:
+$$\text{accept }u
+\iff
+uI\text{ has no negative }0\text{-to-}0\text{ factor}.$$
+This part is consistent with the original min-plus path interpretation.However, the subsequent coefficient statement must be corrected.The theorem says that the remaining coordinates have representations with
+$$0\le b\le n.$$
+The correct general statement is
+$$\boxed{|b|\le n.}$$
+Indeed, although every individual path score has a nonnegative  $\sqrt2$ -coefficient, the difference between two path scores need not.The interval restriction
+$$x_j\in[-17,17]$$
+still leaves at most 35 possible integer values of  $a$  for each fixed  $b$ . With  $|b|\le n$ , the number of possibilities per coordinate is still  $O(n)$ .Therefore the  $O(n^2)$  state-width upper bound survives.The remaining bit-complexity calculation is consistent: $O(n^2)$  states per layer;five transitions per state; $O(\log N)$  dictionary comparisons; $O(\log N)$ -bit quadratic-field comparisons; $O(N)$ -bit integer counts.This yields the claimed bound
+$$\boxed{
+O\left(N^4+N^3\log^2(N+2)\right)
+}$$
+for the counting recurrence, under the stated ordered-dictionary implementation.The explicit  $O(1/N)$  ground-entropy enclosure is a different matter. It additionally depends on the 320-letter gluing estimates and their precise error accounting in the ground-language continuation. Those estimates are not contained in the supplied theorem, so I do not certify that final numerical enclosure independently.10. Final dispositionVerified mathematical conclusionsRenewal identityPassUniform splice inequalityPassInterior renewal rootPassSimple dominant pole and sharp asymptoticPassReal analyticityPassStrict convexityPassLimiting iid renewal lawPassExponential probe-pressure gapPassRequires local correction or separate evidenceGround-state coefficient signCorrect to ±nQuadratic-width lower boundExternal lemma320-letter entropy enclosureExternal verificationGeneral Q6.1 settlementNot claimedMinimal corrections to the proofI recommend just three changes.In the ground-language recurrence, replace  $0\le b\le n$  by  $|b|\le n$ , and retain the same polynomial-width conclusion.Separate the proved  $O(n^2)$  state upper bound from the physical-grid  $\Omega(n^2)$  lower bound, explicitly citing the latter's independent construction.Make the zero-temperature entropy enclosure conditional on the verified 320-letter gluing estimates, rather than treating it as a consequence of the finite-temperature renewal theorem alone.Mathematical significanceThe most substantial result here is not merely that a pressure function exists.It is that a strict, finite-cost reset embedded in the original offline min-plus game produces an exact regenerative structure. This structure survives Bob's optimization over all paths and preserves the original eight-letter Alice alphabet.It supplies, simultaneously:an analytic finite-temperature pressure;strict convexity at every finite parameter;a canonical probability distribution on literal first-probe blocks;an iid renewal limit for finite-volume Gibbs ensembles;an explicit exponential separation from the move-only pressure;an exact polynomial-width representation of the partition recurrence.These are genuine results about the specified primitive graph pair.Final verdict: mathematically approve the core ordinary theorem after the local coefficient-sign correction. Its finite-temperature conclusions do not establish an algorithm for arbitrary primitive graph pairs, do not establish that arbitrary Q6.1 values lie in  $\mathbb Q(\sqrt2)$ , and do not settle either general question posed by Meyerovitch–Young.arXiv+2

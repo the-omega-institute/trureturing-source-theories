@@ -1,0 +1,45 @@
+**定理 71.1 (Exact renewal identity, interior root and sharp asymptotics).** Define
+
+$$
+\begin{aligned}
+Z_n(\beta)&=\sum_{w\in\mathcal A^n}e^{\beta W(w)},&
+b_n(\beta)&=\sum_{u\in\mathcal M^n}e^{\beta W(u)},\\
+a_m(\beta)&=\sum_{u\in\mathcal M^{m-1}}\sum_{i=0}^2e^{\beta(A_i(u)-32)}\quad(m\ge1),&
+B_\beta(z)&=\sum_{n\ge0}b_n(\beta)z^n,\\
+R_\beta(z)&=\sum_{m\ge1}a_m(\beta)z^m,& Z_0&=b_0=1.
+\end{aligned}
+$$
+
+The move growth rate $\lambda_0(\beta)=\lim_n b_n(\beta)^{1/n}$ exists in $(0,\infty)$. Both $B_\beta$ and $R_\beta$ have radius $1/\lambda_0$. There is a unique positive solution $r=r(\beta)<1/\lambda_0$ of $R_\beta(r)=1$, and some $s>r$ below $1/\lambda_0$ such that
+
+$$
+\begin{aligned}
+Z_n&=b_n+\sum_{m=1}^n a_mZ_{n-m},&
+\sum_{n\ge0}Z_nz^n&=\frac{B_\beta(z)}{1-R_\beta(z)},\\
+Z_n&=c(\beta)r^{-n}+O(s^{-n}),&
+c(\beta)&=\frac{B_\beta(r)}{r\,\partial_zR_\beta(r)}>0.
+\end{aligned} \tag{71.1}
+$$
+
+Thus the full pressure $P(\beta)=\lim_n n^{-1}\log Z_n=-\log r$ strictly exceeds the move-only pressure $P_0(\beta)=\log\lambda_0(\beta)$ at every finite $\beta$.
+
+*Proof.* Proposition 66.2 gives spread at most $17$ and the strict reset $A(up_i)=(A_i(u)-32)\mathbf1$. Translation covariance of literal min-plus updates therefore gives, for every suffix $v$,
+
+$$
+W(up_iv)=A_i(u)-32+W(v). \tag{71.2}
+$$
+
+Splitting each original Alice word at its first probe proves the recurrence and its formal generating function. Bob's optimization has already been taken inside $A_i(u)$; no tie rule for Bob paths or exchange of optimizations is used.
+
+The splice inequality of Lemma 67.1 implies
+$|\log b_{n+m}-\log b_n-\log b_m|\le K=17|\beta|$.
+Apply the subadditive and superadditive Fekete inequalities to $\log b_n+K$ and $\log b_n-K$. Iteration at a fixed block length gives
+
+$$
+e^{-K}\lambda_0^n\le b_n\le e^K\lambda_0^n. \tag{71.3}
+$$
+
+Bounded edge costs give finite positive exponential bounds for $b_n$, and $0\le A_i(u)-W(u)\le17$ bounds $a_{n+1}$ above and below by positive $\beta$-dependent multiples of $b_n$. The radii follow. The lower geometric bound also makes $R_\beta(z)\to\infty$ as real $z\uparrow1/\lambda_0$. Since every $a_m>0$, the function increases strictly from zero and crosses one at a unique interior $r$.
+
+For $|z|<r$, $|R_\beta(z)|<1$. On $|z|=r$, equality $R_\beta(z)=1$ forces every term $a_mz^m$ to have positive real argument; the $m=1$ term forces $z=r$. Also $\partial_zR_\beta(r)>0$. Isolation of zeros and compactness therefore give $r<s<1/\lambda_0$ with no other zero of $1-R_\beta$ in the closed $s$-disk and no zero on its boundary. Subtracting $c(\beta)/(1-z/r)$ leaves an analytic function on a neighborhood of that disk. Cauchy's coefficient estimate proves (71.1). $\square$
+

@@ -1,0 +1,245 @@
+VERDICT: APPROVE (ordinary mathematical audit, not Lean/kernel verification).
+FIRST FAILED INFERENCE: none found in the stated theorem.
+
+Scope and sources
+
+I independently checked the supplied proof, with its original eight labels,
+unchanged 72 payoffs, original offline minimization, and both Bob endpoints
+free. I did not read peer audit outputs. I read Definition/Proposition 66.1-2
+and Section 67 of the canonical Theory manuscript at
+4953e1905756c45929eab84cc9ea258e64430093 (#430). The canonical Theory path is
+/Users/macstudio/omega/trureturing-source-theories. Main comparison was
+8577ad3ae83c6b149a1dffef702fef78b8403b5b, including the freeMinimum and
+matrixMinimum definitions in MeyerovitchYoungQ61Complete.lean. Main's HEAD
+subsequently advanced externally to 4721e474b0b00344d8cb29a9b4f002ff8e752e5f;
+the final definition checks used git show at the requested fixed SHA.
+
+The ground-language gluing lemma is not in the fixed Theory #430 manuscript.
+I therefore read and independently checked its source proof at
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-ground-rotation-polytope-20261205/ground-language-gluing.txt.
+This is an explicit additional mathematical dependency, not a peer verdict.
+The self-contained justification needed for this dependency is given below.
+
+Reviewed proof SHA-256:
+06c799ed42b0abe67114da5fb062f082d4b9d40d93688eeffacd6a9df36c8b61
+Gluing proof SHA-256:
+0a9db46b324df870e4b8dd75e10d3777fcc037c721a0b33fff8888bdf739cd56
+
+1. Literal model and constants
+
+Every move entry is strictly between -1 and 16, so 17 is a valid uniform
+rowwise column-difference bound. Comparing minima using a minimizing row
+gives spread <=17 even for a fixed-start vector with infinite entries,
+provided at least one input entry is finite. After one step all are finite.
+The actual largest rowwise column difference over these five matrices is
+17-sqrt(2), so the stated constant is conservative. Undesignated probe rows
+exceed the designated candidate by at least 33-17=16. Thus the reset is
+strict and literally A(up_i)=(A_i(u)-32)1.
+
+Every edge payoff has absolute value <=32. Each conditional minimum and
+free minimum is attained by a literal path; their absolute values are <=32n.
+For moves A_0 never increases. For probes A_0 drops by at least 15. Hence
+W<=0 and I^n attains zero: V_n=0 exactly. This is a statement about this pair,
+not the unrestricted Q6.1 exact-value or field-membership questions.
+
+Splicing gives 0<=W(uv)-W(u)-W(v)<=17. The upper bound uses a prefix path
+ending at the actual initial vertex of a minimizing suffix path; neither
+endpoint is fixed globally. There is no change of optimization order.
+
+2. Renewal and complex analysis
+
+Splitting at the first actual probe is unique. Translation covariance after
+that probe proves the exact series identity Z=B/(1-R), without choosing a
+preferred Bob minimizer. It remains valid for negative beta because each
+score is minimized before exponentiation.
+
+Writing K=17|beta| and f_n=log b_n, the two almost-additive Fekete bounds
+give nP_0-K<=f_n<=nP_0+K. Also a_(n+1)/b_n is between the positive constants
+3 min(exp(-32beta),exp(-15beta)) and
+3 max(exp(-32beta),exp(-15beta)). Thus B,R share radius 1/lambda_0 and R
+diverges at its positive boundary. The interior root r exists and is unique.
+
+For |z|<r positivity gives |R(z)|<1. On |z|=r, R(z)=1 forces equality in
+the absolutely convergent triangle inequality. All summands must have the
+positive real phase; the length-one term forces z=r. The zero is simple
+since R'(r)>0. Analytic zero isolation and compactness then give an s>r,
+strictly below the common radius, with no other zero in the closed s-disk.
+The residue is -B(r)/R'(r). Therefore its pole contribution is
+C/(1-z/r), C=B(r)/(rR'(r)), exactly as stated. The remainder is analytic on
+a neighborhood of the closed s-disk, so the O(s^(-n)) error is justified.
+Both s and the error constant may depend on beta; no uniform low-temperature
+spectral gap has been proved or asserted.
+
+For real beta_0 and r<rho<1/lambda_0, choose delta>0 such that
+rho lambda_0 exp(32delta)<1. Termwise bounds at beta_0 then prove normal
+convergence for complex beta with |beta-beta_0|<delta and |z|<=rho (with an
+irrelevant fixed exp(32delta) factor for a_(n+1)). This proves joint
+holomorphy. The implicit root branch is real and positive on nearby real
+beta, and hence is the physical root there. This proves real analyticity
+at every finite real beta, not entire continuation to the complex beta plane.
+At beta=0 the amplitude is one and Z_n=8^n.
+
+For beta>=0, f_n is superadditive, so b_n<=lambda_0^n and
+b_n>=exp(-17beta)lambda_0^n. Combining these with the reset factor proves
+3 exp(-49beta)lambda_0^n <= a_(n+1)
+                           <=3 exp(-15beta)lambda_0^n.
+Inserting r gives exactly
+3 exp(-49beta)<=exp(P)-exp(P_0)<=3 exp(-15beta).
+All displayed constants 17,32,49,15 are valid.
+
+3. Renewal law and variance
+
+Let S=A_i(u)-32 and L=|u|+1. The equation
+sum_blocks exp(beta S-P L)=1 normalizes q. The coefficient bounds imply
+an exponential tail in L and |S|<=32L, so all derivative moments exist
+locally uniformly. Differentiating the normalization gives
+E(S-P'L)=0 and E[(S-P'L)^2]-P'' E L=0. These are exactly the two formulas
+in the proof; the denominator and the centering by P'L are essential.
+
+The p_0 and I p_0 blocks have (S,L)=(-32,1),(-32,2) with positive q mass
+at every finite real beta. Zero numerator would require P'=-32=-16,
+an impossibility. Thus P''>0 everywhere, including beta=0. In fact S<=-15
+for every block, so P'<0 as well. The first-k-block finite-volume limits
+follow from the pole asymptotic, and the finite-subset argument correctly
+excludes missing limiting mass from words with fewer than k probes.
+
+4. Literal quadratic width and counting complexity
+
+For normalized free-endpoint scores, each coordinate is a+b sqrt(2), with
+|b|<=n, because it is a difference of two attained path scores, each having
+sqrt(2) coefficient between 0 and n. It lies in [0,17]. For any b there
+are at most 18 possible integers a, and at least one coordinate is zero.
+An explicit upper bound is 3[18(2n+1)]^2. The fixed-time grid at depth 2k
+gives (k+1)^2 distinct states already using moves only. Thus quadratic
+asymptotic width is correct for literal states, without quotienting any
+distinct residuals. State counts over small horizons need not resemble
+their eventual asymptotic coefficient.
+
+Translation covariance justifies merging states with the same normalized
+vector and summing weights. The increment g_e adds to the original W, so
+the weighted update computes the original partition sum, not a sum over
+Bob witnesses. The O(N^3) bound counts transitions and weight arithmetic;
+it does not establish exact bit computation of arbitrary real exponentials.
+This limitation is correctly stated in the proof.
+
+For the ground-language count, initialize (0,infinity,infinity), not the
+free-start vector. Before rejection, the 00 loop and absence of negative
+returns imply A_0=0. Consequently any later start at 0 is already represented
+by an earlier path staying at 0 at zero cost. No explicit restart changes
+the dynamic minimum. After one step both other entries are finite in
+[-17,17], with sqrt(2) coefficients 0<=b<=n. Each has at most 35(n+1)
+possibilities, giving at most [35(n+1)]^2 live states. Counts are <=5^n
+and have O(n+1) bits. Exact algebraic comparisons cost O(log^2(n+2)) with
+schoolbook arithmetic. Ordered dictionary lookup contributes the same order
+per transition, and adding counts costs O(n+1). Summing the O(n^2) transitions
+per layer gives O(N^4+N^3 log^2(N+2)) bit operations as claimed.
+
+5. Ground-language dependency, idle boundary, and 320
+
+The extra I is mathematically necessary. For u=(X-)^38, the fixed-start
+coordinate A_0(u)=0: at most 37 negative arrivals can precede an in-word
+return, and 22+37(theta-1)>0. But A_1(u)=10+38(theta-1), and the idle gives
+A_0(uI)<=22+38(theta-1)=-54+38sqrt(2)<0. Testing u alone would therefore
+miscount the ground language. The proof explicitly tests uI and is correct.
+Theory #430's forbidden (X-)^39 is valid but is not a shortest excluded
+language word; there is no contradiction.
+
+Here is a direct justification of the cited gluing dependency. Necessity
+of the uI test follows because every move has the same column 0; replace
+the appended idle by the actual right neighbor in any ground-state point.
+For any word passing the test, every arbitrary-endpoint path on a nonempty
+factor has cost >=-30. Change its first source to 0 at cost increase <=15,
+then append the next letter into 0 at cost <=15; the resulting path is a
+tested 0-return. The toll matrix C satisfies the directed triangle inequality:
+one nontrivial edge costs <=15 and two such edges cost >=20.
+
+In b=(X+ Y+)^160, any walk avoiding 0 throughout costs >=60. Six switches
+already cost >=60. With r<=5 switches, the diagonal runs contribute at least
+(319-2r)theta/2 >=309theta/2 >60, using theta>2/5. Other shifts and tolls
+are nonnegative. Optional idle padding preserves this bound.
+
+Split an arbitrary 0-return excursion in a concatenation at visits to 0.
+An excursion meeting k>=2 tested words traverses k-1 complete bridges, so
+its cost is at least 60(k-1)-30k>=0. An excursion meeting one tested word
+can have its outside bridge portions replaced by entry from 0 and return
+on the extra idle, without increasing cost, by the triangle inequality and
+nonnegative bridge shifts. It therefore has nonnegative cost as well.
+Excursions meeting no tested word have nonnegative cost. Hence any such
+concatenation is in X. In particular periodic repetition of ub proves
+sufficiency of the test. If B_n counts accepted words, injection of block
+lists and subadditivity give
+log B_n/(n+320) <= h_top(X) <= log B_n/n,
+with width <=320 log 5/(n+320). This supplies the dependency absent from
+the fixed #430 manuscript without changing the theorem's model.
+
+6. Independent executable evidence
+
+audit_check.py uses integer pairs and exact signs of a+b sqrt(2); it is
+independent of supplied replay programs. It enumerated all 4,681 original
+Alice words of lengths 0 through 4 and all their 1,038,603 literal Bob
+walks. Every conditional endpoint minimum agreed with the min-plus update.
+At each horizon it checked the renewal identity as equality of exact
+score-multiplicity dictionaries, and checked normalized aggregation as
+equality of joint (state,score)-multiplicity dictionaries. Thus these finite
+checks apply simultaneously to every real beta, not just sampled temperatures.
+
+At depths 8,16,24,32, literal normalized reachable widths were respectively
+495,4845,20508,62042, for both moves and the eight-letter alphabet. All
+coefficient/spread bounds were checked, and every (k+1)^2 grid state was
+present at every even depth through 32.
+
+The ground counting DP gave B_n=5^n for all 1<=n<38 and
+B_38=5^38-1=363797880709171295166015624.
+It counted 120 excluded length-39 words and 7424 excluded length-40 words.
+The membership DP agreed on 100 longer test words with a separate direct
+enumeration of all potentially negative 0-return paths: through length 45,
+every path with >=3 switches has positive cost, so it suffices to enumerate
+the two-switch paths literally. Full numerical evidence is in enumeration.json.
+The script exited 0 using Python 3.12.13, with no builds or checkout writes.
+
+7. A quantitative positive-temperature extension
+
+The proof plus its checked gluing lemma gives a rate for the entire
+zero-temperature convergence, not just the exponentially small probe gap.
+Put h=h_top(X), c=log(5/3), and delta_N=1/(3N+1), N>=1. Then for beta>=0,
+
+0 <= P(beta)-h <=
+ [320 log 5 + log(1+exp(N c-beta/(3N+1)))]/(N+1)
+ + log(1+exp(-15beta)).                                      (E)
+
+Proof of the score gap: a negative literal return witnessing failure of
+the uI test has cost a+b sqrt(2), with a,b integers and 0<=b<=N. If its
+magnitude is <1, its conjugate has magnitude <1+2sqrt(2)N<3N+1. The norm
+is a nonzero integer, so its magnitude is >delta_N. A larger negative
+cost also has magnitude >=delta_N. Column-0 independence transfers the
+witness to any actual following move.
+
+For a stationary move measure let p be the probability that its first N
+letters do not belong to the ground language. In each aligned (N+1)-block
+with this property, Bob can take the witnessing 0-return and otherwise
+stay at 0. These paths concatenate, giving g<=-delta_N p/(N+1). There
+are 5B_N good and 5(5^N-B_N) bad (N+1)-blocks. The entropy bound by block
+entropy, followed by maximization over p, and the move-only variational
+principle (the proof of Theory #430 restricted to five letters) give
+
+P_0(beta) <= log[5B_N+5(5^N-B_N)exp(-beta delta_N)]/(N+1).
+
+The gluing lower bound h>=log B_N/(N+320), and 3^N<=B_N<=5^N, now imply
+the first term on the right of (E). Also exp(P_0)>=3, so the theorem's
+probe estimate gives P-P_0<=log(1+exp(-15beta)), the second term.
+
+In particular, for beta>=4c and N=floor(sqrt(beta/(4c))),
+
+0 <= P(beta)-h <= (320 log 5+log 2)/(N+1)+log(1+exp(-15beta)).
+
+This is an explicit O(beta^(-1/2)) bound with unchanged endpoints and costs.
+It is conservative and does not claim a sharp rate or uniform complex
+pole separation. All conclusions remain specific to this primitive pair.
+
+Side effects and completion
+
+No worktree, build, Git mutation, dependency download, or peer-output read
+was performed. Only this runner attempt directory contains new output.
+No disposable worktree or temporary package was created. Reproducibility
+evidence is retained here; atomic result/sentinel staging files are renamed
+away at publication.

@@ -1,0 +1,50 @@
+Local temperature discrimination from the same physical score
+
+Use the finite-temperature partition law of proof.txt on literal
+length-n Alice words, with probabilities
+  pi_n,beta(w)=exp(beta W(w))/Z_n(beta).
+The full offline score W concentrates under this law, and it is a
+sufficient statistic for beta because the likelihood ratio is a
+function of W. For finite real beta set J=P''(beta)>0. For fixed real
+u, equal-prior discrimination of beta from beta+u/sqrt(n) has
+optimal risk converging to Phi(-|u| sqrt(J)/2), where Phi is the
+standard normal distribution function. A single threshold on the
+physical score attains the risk. The information per letter is J
+and has the exact first-probe expression in proof.txt.
+
+To justify the required uniform approximation, take s strictly
+between the dominant pole r(beta) and the move-only radius, chosen
+as in proof.txt with no other zeros of 1-R in the closed disk.
+For complex parameter b in a sufficiently small neighborhood of
+beta, B_b and R_b are jointly holomorphic near this disk. Uniform
+continuity on |z|=s and Rouché's theorem preserve the number of
+zeros of 1-R_b inside the disk. The sole zero is the analytic
+branch r(b), and it stays simple. Subtract its principal part from
+B_b/(1-R_b), and take the maximum on |z|=s uniformly for b in
+a smaller closed neighborhood. Cauchy's estimate now gives
+  Z_n(b)=c(b) exp(n P(b)) + O(s^(-n)),
+  c(b)=B_b(r(b))/(r(b) R_b'(r(b))).
+Here c(beta)>0 and both c and P are analytic on the neighborhood,
+using the logarithm branch through the positive r(beta). Shrink
+the neighborhood once more to bound c away from zero and |r(b)|
+strictly below s. The relative exponential error is then uniform.
+
+Under pi_n,beta the cumulant generating function is the log of
+Z_n(beta+t)/Z_n(beta). Evaluating at t=z/sqrt(n) and subtracting
+z sqrt(n) P'(beta) gives z^2 J/2+o(1) for each fixed real z,
+since log c(beta+t)-log c(beta)=o(1). Thus
+  (W-n P'(beta))/sqrt(n) converges in law to Normal(0,J).
+The same expansion works along beta_n=beta+u/sqrt(n), centered
+at nP'(beta_n), with the same limiting variance. Analyticity
+also gives Var_(pi_n,beta)(W)/n -> J by two derivatives of the
+uniform approximation.
+
+The literal log likelihood of beta+u/sqrt(n) relative to beta is
+  (u/sqrt(n)) W - log Z_n(beta+u/sqrt(n)) + log Z_n(beta).
+Under the first law beta it tends to Normal(-u^2 J/2,u^2 J).
+Under the second law it tends to Normal(+u^2 J/2,u^2 J), because
+sqrt(n)(P'(beta_n)-P'(beta)) tends to uJ. For u != 0 both limiting
+laws are continuous at 0, so the finite-n likelihood threshold at
+0 gives both limiting per-hypothesis error probabilities
+Phi(-|u|sqrt(J)/2). The threshold is Bayes optimal for every n
+by the likelihood-ratio rule. For u=0 the risk is exactly 1/2.

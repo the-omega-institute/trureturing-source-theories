@@ -1,0 +1,16 @@
+**命题 71.2 (Exact normalization and exponential probe gap).** At $\beta=0$, $B_0(z)=(1-5z)^{-1}$, $R_0(z)=3z/(1-5z)$, $r(0)=1/8$, $c(0)=1$, and $Z_n(0)=8^n$. For $\beta\ge0$,
+
+$$
+3e^{-49\beta}\le e^{P(\beta)}-e^{P_0(\beta)}\le3e^{-15\beta}. \tag{71.4}
+$$
+
+In particular $P_0(\beta)$ and $P(\beta)$ have the same limit $h_{\rm top}(X)$ as $\beta\to+\infty$.
+
+*Proof.* The zero-parameter formulas count five moves and three probes directly. For $\beta\ge0$ the lower splice inequality makes $b_{n+m}\ge b_nb_m$, hence $b_n\le\lambda_0^n$; combine this with (71.3) and the spread bound to get
+
+$$
+3e^{-49\beta}\lambda_0^n\le a_{n+1}\le3e^{-15\beta}\lambda_0^n.
+$$
+
+Sum at $r$ and use $R_\beta(r)=1$: the bounding geometric sums are the constants above times $r/(1-r\lambda_0)$. Rearrangement gives (71.4). Theorem 67.3 gives $P\to h_{\rm top}(X)\ge\log3$; (71.4) then gives $P_0\to h_{\rm top}(X)$. These bounds do not identify a sharp exponential decay rate for the probe contribution. $\square$
+

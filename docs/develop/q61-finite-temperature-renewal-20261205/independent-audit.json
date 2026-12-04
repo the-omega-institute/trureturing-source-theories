@@ -1,0 +1,217 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "No failed mathematical inference found. Renewal pressure is real analytic and strictly convex at every finite real beta; the literal quadratic width and ground-language counting claims are valid.",
+    "first_failed_inference": null,
+    "proof_sha256": "06c799ed42b0abe67114da5fb062f082d4b9d40d93688eeffacd6a9df36c8b61",
+    "baselines": {
+      "theory": "4953e1905756c45929eab84cc9ea258e64430093",
+      "main": "8577ad3ae83c6b149a1dffef702fef78b8403b5b",
+      "main_final_observed_head": "4721e474b0b00344d8cb29a9b4f002ff8e752e5f",
+      "main_note": "The shared HEAD advanced externally during this audit; final relevant definitions were read using git show at the requested fixed SHA."
+    },
+    "model": {
+      "alice_letters": 8,
+      "bob_states": 3,
+      "payoffs_changed": false,
+      "free_bob_endpoints": true,
+      "scoring": "Minimize literal Bob path cost before exponentiation; no online substitution."
+    },
+    "findings": [
+      {
+        "claim": "complex analytic pressure",
+        "status": "valid",
+        "evidence": "Positive coefficients, a positive length-one term, a simple isolated interior root, and locally normally convergent joint beta/z series justify the pole asymptotic and local analytic implicit root. Constants and pole separation may depend on beta."
+      },
+      {
+        "claim": "variance and strict convexity",
+        "status": "valid",
+        "evidence": "P second derivative equals E[(S-P prime L)^2]/E[L]. Positive-mass blocks (-32,1) and (-32,2) preclude zero variance at every finite real beta."
+      },
+      {
+        "claim": "constants",
+        "status": "valid",
+        "evidence": "Spread 17 and reset margin 16 are safe. The beta>=0 coefficient bounds yield exactly the stated exponents 49 and 15. Actual maximal one-step rowwise column spread is 17-sqrt(2)."
+      },
+      {
+        "claim": "literal width",
+        "status": "valid",
+        "evidence": "At most 3[18(2n+1)]^2 normalized states; (k+1)^2 distinct literal grid states at depth 2k. Weight arithmetic is distinguished from exact transcendental bit arithmetic."
+      },
+      {
+        "claim": "zero-temperature counting",
+        "status": "valid",
+        "evidence": "A_0 remains zero before rejection, so no explicit restart is needed. Testing appended I is essential: (X-)^38 passes the bare fixed-start return test but fails on I. Counts first differ from 5^n at n=38."
+      }
+    ],
+    "dependency_clarification": {
+      "text": "The ground-language gluing lemma is absent from the fixed #430 manuscript. I checked its original mathematical proof directly and supplied a self-contained justification in review.txt; no peer verdict was used.",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-ground-rotation-polytope-20261205/ground-language-gluing.txt",
+      "sha256": "0a9db46b324df870e4b8dd75e10d3777fcc037c721a0b33fff8888bdf739cd56",
+      "bridge_length": 320,
+      "factor_cost_lower_bound": -30,
+      "bridge_avoid_zero_cost_lower_bound": 60
+    },
+    "exact_enumeration": {
+      "literal": {
+        "horizons": [
+          {
+            "n": 0,
+            "alice_words": 1,
+            "literal_bob_walks": 3,
+            "distinct_scores": 1,
+            "exact_renewal_and_aggregation": true
+          },
+          {
+            "n": 1,
+            "alice_words": 8,
+            "literal_bob_walks": 72,
+            "distinct_scores": 3,
+            "exact_renewal_and_aggregation": true
+          },
+          {
+            "n": 2,
+            "alice_words": 64,
+            "literal_bob_walks": 1728,
+            "distinct_scores": 8,
+            "exact_renewal_and_aggregation": true
+          },
+          {
+            "n": 3,
+            "alice_words": 512,
+            "literal_bob_walks": 41472,
+            "distinct_scores": 16,
+            "exact_renewal_and_aggregation": true
+          },
+          {
+            "n": 4,
+            "alice_words": 4096,
+            "literal_bob_walks": 995328,
+            "distinct_scores": 29,
+            "exact_renewal_and_aggregation": true
+          }
+        ],
+        "total_alice_words": 4681,
+        "total_literal_bob_walks": 1038603
+      },
+      "widths": {
+        "moves": {
+          "0": 1,
+          "1": 5,
+          "2": 15,
+          "4": 70,
+          "8": 495,
+          "16": 4845,
+          "24": 20508,
+          "32": 62042
+        },
+        "all_eight": {
+          "0": 1,
+          "1": 5,
+          "2": 15,
+          "4": 70,
+          "8": 495,
+          "16": 4845,
+          "24": 20508,
+          "32": 62042
+        }
+      },
+      "ground": {
+        "counts": {
+          "1": {
+            "live_states": 5,
+            "B_n": 5,
+            "excluded_words": 0
+          },
+          "2": {
+            "live_states": 12,
+            "B_n": 25,
+            "excluded_words": 0
+          },
+          "4": {
+            "live_states": 46,
+            "B_n": 625,
+            "excluded_words": 0
+          },
+          "8": {
+            "live_states": 259,
+            "B_n": 390625,
+            "excluded_words": 0
+          },
+          "16": {
+            "live_states": 2126,
+            "B_n": 152587890625,
+            "excluded_words": 0
+          },
+          "24": {
+            "live_states": 8386,
+            "B_n": 59604644775390625,
+            "excluded_words": 0
+          },
+          "32": {
+            "live_states": 24687,
+            "B_n": 23283064365386962890625,
+            "excluded_words": 0
+          },
+          "37": {
+            "live_states": 45399,
+            "B_n": 72759576141834259033203125,
+            "excluded_words": 0
+          },
+          "38": {
+            "live_states": 51061,
+            "B_n": 363797880709171295166015624,
+            "excluded_words": 1
+          },
+          "39": {
+            "live_states": 57335,
+            "B_n": 1818989403545856475830078005,
+            "excluded_words": 120
+          },
+          "40": {
+            "live_states": 64280,
+            "B_n": 9094947017729282379150383201,
+            "excluded_words": 7424
+          }
+        },
+        "independent_two_switch_samples": 100,
+        "sample_agreement": true
+      }
+    },
+    "quantitative_temperature_extension": {
+      "status": "proved as an ordinary mathematical consequence",
+      "notation": "h=h_top(X), c=log(5/3), delta_N=1/(3N+1).",
+      "all_beta_nonnegative_bound": "For every integer N>=1 and beta>=0: 0<=P(beta)-h<=[320 log(5)+log(1+exp(N c-beta/(3N+1)))]/(N+1)+log(1+exp(-15 beta)).",
+      "rate": "For beta>=4c, take N=floor(sqrt(beta/(4c))); the bound becomes [320 log(5)+log(2)]/(N+1)+log(1+exp(-15 beta)), an explicit O(beta^(-1/2)) rate.",
+      "proof_outline": "A negative return in uI has algebraic-integer score gap at least delta_N. In aligned length-(N+1) blocks, Bob concatenates negative witnesses on bad prefixes and stays at 0 elsewhere. Block entropy gives P_0<=log[5B_N+5(5^N-B_N)exp(-beta delta_N)]/(N+1). Combine B_N>=3^N, the 320-letter gluing enclosure, and P-P_0<=log(1+exp(-15beta)).",
+      "limitations": "Conservative, specific to this graph pair, and does not assert a sharp exponent or uniform complex pole separation."
+    },
+    "verification": {
+      "command": "/opt/homebrew/bin/python3.12 -B /Users/macstudio/.sshx/301ddb4e3aafe1b753c7308a/attempt-1/audit_check.py",
+      "exit_code": 0,
+      "python_version": "3.12.13",
+      "builds_run": false,
+      "lean_verification_claimed": false
+    },
+    "scope_limits": [
+      "No unrestricted Q6.1 exact-value or quadratic-field assertion follows.",
+      "No exact-bit algorithm for arbitrary real exponential weights is claimed.",
+      "Real analyticity on the real axis does not assert entire complex-beta continuation."
+    ],
+    "side_effects": {
+      "checkout_writes": false,
+      "git_writes": false,
+      "worktree_created": false,
+      "peer_outputs_read": false,
+      "artifacts_directory": "/Users/macstudio/.sshx/301ddb4e3aafe1b753c7308a/attempt-1",
+      "cleanup": "No disposable worktree or package was created; all output is retained reproducibility evidence. Atomic staging files are renamed away."
+    },
+    "artifacts": {
+      "review": "/Users/macstudio/.sshx/301ddb4e3aafe1b753c7308a/attempt-1/review.txt",
+      "script": "/Users/macstudio/.sshx/301ddb4e3aafe1b753c7308a/attempt-1/audit_check.py",
+      "enumeration": "/Users/macstudio/.sshx/301ddb4e3aafe1b753c7308a/attempt-1/enumeration.json"
+    },
+    "review_sha256": "75628cb9d6607fca8d294462523d432b431af2689affce46398d455db8257810"
+  },
+  "log_ref": "/Users/macstudio/.sshx/301ddb4e3aafe1b753c7308a/attempt-1/review.txt"
+}
