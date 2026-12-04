@@ -1,0 +1,58 @@
+**Theorem 269.1 (Actual compression at fixed physical core size).** For fixed $n,c,C,D_*>0$ as above and every $a_*>0$, every experiment (264.1)–(264.2) with $0\le\Delta\le D_*$ has a deterministic grouping of external labels only such that
+
+$$
+\|\rho-\mathcal D_\sigma(\rho_T)\|_1\le a_*\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{269.1}
+$$
+
+Both retained marginals are exactly the original $P,Q$. Here $Y_T$ is recomputed from the actual grouped reference and $\mathcal D_\sigma$ is its actual completed ordinary reference decoder. The output environment dimension is bounded in terms of $n,c,C,D_*,a_*$ alone.
+
+*Proof.* For positive loss fix $z>0$ and $0<r\le c/2$. The normalized coordinates $(G_{j1},\ldots,G_{jn})$ lie in a max-operator-norm ball of radius $C$ in real dimension $4n$. A maximal $r/2$-separated set covers at radius $r/2$ and has at most $(1+4C/r)^{4n}$ points by packing. Assign references to its representatives and refine by Lemma 268.1. Each cell has diameter at most $r$, and its actual $\beta$-mean satisfies $|T_j-S_b|_B\le r$. The number of external cells is at most $(1+4C/r)^{4n}N_{\rm res}$, so the physical output environment dimension is at most
+
+$$
+n(1+4C/r)^{4n}N_{\rm res},\qquad d=2n.
+\tag{269.2}
+$$
+
+Every $T_j,S_b$ is faithful on the actual core because all $w_i>0$ and $cB\le T_j$. Put $V_j=\sqrt{T_j}S_b^{-1/2}$. The branches $\sqrt{\lambda_j}V_j$ satisfy the exact noncommutative identities
+
+$$
+\sum_{j\in b}\lambda_jV_j^*V_j
+=S_b^{-1/2}\Big(\sum_{j\in b}\lambda_jT_j\Big)S_b^{-1/2}=I,
+\qquad V_j\Phi(S_b)V_j^*=\Phi(T_j).
+\tag{269.3}
+$$
+
+The second identity cancels adjacent square roots and assumes no commutation. Complete by a fixed reset on any ambient complement; it vanishes on the physical inputs. This is a CPTP decoder with exact reverse ordinary-benchmark transport. The actual grouped source is $X_b=\beta_b[\Phi(S_b)+\bar F_b+W_b]$, so subtracting its decoded branches from the original source gives exactly
+
+$$
+\begin{aligned}
+q_{\rm dec}\le{}&\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1
++\sum_j\beta_j\|\bar F_{g(j)}-V_j\bar F_{g(j)}V_j^*\|_1\\
+&+\sum_b\beta_b\|W_b\|_1.
+\end{aligned}
+\tag{269.4}
+$$
+
+Here completeness makes the full cell decoder contractive on Hermitian $W_b$; individual branches need not be contractions. Thus arbitrary source coherences and unequal original weights are included at dimension $2n$.
+
+The actual radius and $S_b\ge cB$ give $(1-r/c)S_b\le T_j\le(1+r/c)S_b$. Continuation II Lemma 193.3, whose proof works on any support of dimension at most $d$, gives
+
+$$
+\|V_j-I\|\le v_r=\sqrt{6d}\,r/c\qquad(r/c\le1/2).
+\tag{269.5}
+$$
+
+Consequently $\|F-V_jFV_j^*\|_1\le(2+v_r)v_r\|F\|_1$. Since $\sum_b\beta_b\|\bar F_b\|_1\le B_0\sqrt\Delta$, (264.3), (268.2) and (269.4) yield
+
+$$
+q_{\rm dec}\le[2z+\sqrt2C_{\rm chart}r+B_0(2+v_r)v_r]\sqrt\Delta.
+\tag{269.6}
+$$
+
+For example choose $z=a_*/4$, $r=\min\{c/2,a_*/(2A_{\rm alloc})\}$, where $A_{\rm alloc}=\sqrt2C_{\rm chart}+(\sqrt{6d}/c)B_0(2+\sqrt{6d}/2)$. Then the bracket is at most $a_*$. This allocation and (268.1)–(269.2) depend only on the stated fixed parameters.
+
+The grouping leaves the physical retained core unchanged and therefore preserves both $P,Q$. Data processing along the original-to-grouped-to-retained chain gives $0\le\Delta_T\le\Delta$. At $\Delta=0$, supported Petz equality for the whole channel gives $\rho=Y$ and for the grouped channel gives $\rho_T=Y_T$. Group to one external cell and use (269.3), obtaining zero decoder error without division by $\sqrt\Delta$. This also proves the endpoint. $\square$
+

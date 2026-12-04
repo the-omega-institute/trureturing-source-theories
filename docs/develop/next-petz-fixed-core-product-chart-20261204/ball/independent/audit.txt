@@ -1,0 +1,269 @@
+INDEPENDENT MATHEMATICAL AUDIT — APPROVE
+
+Candidate: ../proof.txt
+SHA256 e441d15cde46fbaa6ecfba24661315936d8eee21cb894f9233eebb97a413d0b8
+Candidate verifier: ../verify_exact.py
+SHA256 0e8dce314ad8d43a28ef6cb6c60b9603d967bf6d4cfe41069ea11163cc848115
+
+Verdict: approve as an ordinary analytic proof on precisely the stated
+three-direction physical ball, including the inherited bounded-label
+decoder consequence and conditional strict-score transfer. No blocking
+mathematical defect found. The population direction is genuinely added;
+it is not justified by treating the old disk as rotationally invariant.
+
+1. Inputs, source pin, and physical family
+
+I read the approved disk proof, its independent audit, the added
+decoder-transfer.txt, the candidate proof and verifier, and the actual
+inherited source contracts. The disk proof and verifier have the exact
+SHA256 values recorded in its earlier independent audit:
+  2536a211600dfd52a2f975bdfff0f52620d9784dadd6a0ec0d98c57585507816
+  8a932cecaa2912431c254bd6f899ded11aaa9cd777e1ccf80328a71886af413f
+The added disk decoder-transfer.txt has SHA256
+  d5f99302eb1b35ccc57b00f903c4a42c3140b55a3d1f9e3f72a57d58ab0e551b.
+
+Using authenticated read-only gh API requests, I authenticated the exact
+commit 71adfb3fad6e191ad7a24f807b6e26fe888e9323 of
+the-omega-institute/trureturing-source-theories, traversed its explicit
+docs/develop/theory trees, and compared Git blob hashes of the source bytes:
+  base:             6c8d25156cd0c2c930c65faae59dc0e7cdcf6dec;
+  Continuation II:  6c18bdcb79506fe530605b337074be76495fae26;
+  Continuation III: edd0464c7dbd7e847dc78ac4d1601e0cb46bc9a2.
+Base and III reuse the existing local pinned files. II was retrieved at
+its exact blob and retained here for the relative-root contract and the
+signed residual partition. Source-authentication.json records sizes,
+SHA256 values, the commit tree, and the complete subtree chain.
+
+The relevant inputs are base Open Problem 8.1; III (226.6), sections
+234–235, Lemmas 201.1–201.2; and II Proposition 193.1 and Lemma 193.3.
+The historically disproved (215.1) and (215.3) are not premises here.
+
+Let N_v=zZ+sX+tY. Its square is |v|^2 I, so its norm is |v|. The actual
+retained matrices are
+  M_v=[[a(1+z), x(s-it)], [x(s+it), b(1-z)]].
+Their determinant is ab(1-|v|^2) and their trace is 1+(a-b)z. The traces
+of the individual physical K blocks therefore do vary. Nevertheless
+  (M_v+M_-v)/2=Q,
+so T_v is a density with exactly marginal Q, and B/2<=T_v<=3B/2.
+The two block-relative tangents are N_h and -N_h, proving |J_h|_B=|h|.
+P has determinant ab(1-eta^2)>0 and the exact likelihood I+eta X.
+
+These facts admit every population and both coherent directions in the
+closed radius-1/2 ball, with the prescribed opposite block signs. They
+do not admit arbitrary retained P relative to Q, arbitrary reference
+blocks, or reference coherence between K blocks. Source conditionals
+remain arbitrary, including such coherence, singular sources and alpha=0.
+
+2. Whole-axis fit and the transverse obstruction
+
+The given K solves QK+uKP=P, with both displayed diagonal corrections
+  K00-1/(1+u)=-b eta^2 u/[(1+u)d0],
+  K11-1/(1+u)=-a eta^2 u/[(1+u)d1].
+The residual identities were checked by independently expanding the full
+complex matrices, reducing x^2=ab. All fits are single constant Hermitian
+matrices on the whole shift axis, with no positivity or trace restriction.
+
+For the 00 row, the added population contribution is exactly
+-J00(a+b(1-eta^2)u), hence is affine in u. On u=bv, v in [1,2], it is
+annihilated together with all original fit terms by the inherited g''
+test, where g=(v-1)^2(2-v)^2. The target retains its coefficient
+eta(s-it), so the lower bound covers both coherent directions jointly.
+The inherited rescaled second derivative includes the b^2 chain-rule
+factor and remains bounded below by m=9/2048. The exact test moments
+give (integral g)^2/integral (g'')^2=1/720. Both physical blocks give
+  e_B(J_h)>=kappa eta x sqrt(s^2+t^2),
+  kappa=m/sqrt(1800)=3/(20480 sqrt(2)).
+Relaxing to complex affine fits in this one row is legitimate for a lower
+bound. It makes no claim that the original fit can depend on u.
+
+3. Population coercivity: distinct intervals and Hermitian coupling
+
+Translating H by zP/2 and J by zQ/2 removes an exact zero residual by
+the same Sylvester equation. The translated tangent has diagonal (0,-zb)
+and off-diagonal j=x(s-it)/2. Writing the translated fit as G plus its
+off-diagonal j part leaves G Hermitian. Direct expansion gives exactly
+  d0 R01=(a+bu)G01-eta x u G11+j B_top,
+  d1 R10=(b+au)G10-eta x u G00+zb eta x+conj(j) B_bot,
+with the stated B_top and B_bot. In particular the sign and scale of the
+population term are +zb eta x, before division by b.
+
+For the TOP row the interval is u in [1,2], without b rescaling. There
+d0<=4, a+u<=3, and d1>=1. The weighted row energy thus gives
+  ||d0 R01||_L2<=sqrt(48) E(H),
+and B_top<=eta^2(1/2+4)<=5 eta^2. The polynomial 28-18u has moments
+integral f=1, integral uf=0, integral f^2=28 on this interval. Its moment
+annihilates the uG11 and buG01 terms and isolates aG01.
+
+For the BOTTOM row the interval is u=bv, v in [1,2]. Here
+  d1<=b(3+4ab)<4b, d0>=a>=3/4, b+u<=3b.
+After the change of variables the actual row energy is
+integral |R10(bv)|^2/(1+v) dv: no b factor is lost. Consequently
+  ||d1(bv) R10(bv)/b||_L2(dv)<=sqrt(48) E(H).
+Moreover B_bot/b<=2 eta^2(1/2+1/3)<8 eta^2. Using the same polynomial
+in v annihilates avG10 and vG00 and isolates G10+z eta x.
+
+The two resulting bounds are therefore precisely those stated. Crucially,
+the same G is used on both intervals, and G10=conj(G01). Allowing the
+rows independent non-Hermitian fits at this step would invalidate the
+population conclusion. The actual admissible fit supplies exactly the
+needed coupling.
+
+For explicit conservative constants put w=sqrt(s^2+t^2) and L=sqrt(1344).
+Using a>=3/4 and eta^2<=eta gives, for every such H,
+  |z| eta x <= (7L/3) E(H) + (22 sqrt(28)/3) eta x w.
+For the two physical blocks e_B(J_h)=sqrt(2) inf_H E(H), because the
+second tangent is the negative of the first and H may change sign.
+Combining with the transverse estimate gives
+  eta x |h| <= [ (7L/3)/sqrt(2)+(1+22 sqrt(28)/3)/kappa ] e_B(J_h).
+In particular c_ball=kappa/64 is valid. For example 7L/3<112,
+22 sqrt(28)/3<44, and kappa<1/1000, so the bracket times kappa is <64.
+This makes the existence of a uniform three-direction constant concrete.
+
+There is no division by b, eta, or 1-eta^2 in the final constants. The
+interval rescaling is used only at actual b>0; the whole-axis functional
+is convergent at each actual faithful P,Q by Proposition 235.2. No
+uniform tail asymptotic or exchange of limits with eta=1 is required.
+All simultaneous approaches b->0 and eta->1 from inside are covered.
+The singular endpoints themselves are not asserted as theorem inputs.
+At eta=0 the exact tangent fit H=J has zero residual and Phi is affine,
+consistent with the matching eta factors, not a uniform positive gap.
+
+4. Physical curvature with a moving trace
+
+The positive root is genuinely
+  sqrt(M_v)=(M_v+xg I)/sqrt(tau),
+  g=sqrt(1-|v|^2), tau=1+(a-b)z+2xg.
+The numerator is positive, and its square is tau M_v by Cayley–Hamilton.
+I checked both differentiated root Sylvester identities in all three
+directions and the full product-rule Hessian of A X A/tau. The derivative
+(a-b)h_z in tau is present. Using the old constant-trace disk estimates
+for derivatives of A or tau would not be justified.
+
+Here g>=sqrt(3)/2, |Dg[h]|<=|h|, |D^2g[h,h]|<=2|h|^2. Also b<=x<=1/2.
+To make the entry argument quantitative, the bounds for A and its first
+two directional derivatives, divided by 1, |h|, |h|^2 respectively, are
+  A00:  (2, 2, 2),
+  A11:  (3x, 2x, 2x),
+  A01,A10: (x/2, x, 0).
+The stated three formulas for A X A are exact, including A01^2 in the
+01 entry. They give respective uniform entry bounds 7x,11x,19x for N,
+DN/|h|,D^2N/|h|^2. Every product-rule term retains an O(x) factor even
+though DA00 can have an O(1) population term.
+
+Since tau>=1/2, |D tau|<=2|h| and |D^2 tau|<=2|h|^2, its inverse has
+corresponding bounds 2,8,72. The full trace norm of a matrix is at most
+the sum of its absolute entries, so the Hessian trace norm of N/tau is
+bounded by
+  [2(4*19)+2*8(4*11)+72(4*7)] x |h|^2
+  =2872 x |h|^2.
+The affine M term contributes zero Hessian. The two real physical blocks
+each carry eta/2, yielding C_ball=2872 for the asserted Hessian of Phi.
+Both signs of v and all tangent directions are included.
+
+5. Actual entropy, both weights, and Jensen cancellation
+
+C=2 in (235.1) is valid since T_v<=3B/2; thus C B_i=Q exactly, as in
+the disk. Applying (226.6) once on the full labelled physical space uses
+the actual aggregate P,Q, not individual retained marginals. With
+ell_j=alpha_j/beta_j and M_j=max(1,ell_j), rho_j<=I gives the comparison
+  L_Tj+u R_(ell_j rho_j) <= M_j(2 L_B+u I).
+References here are faithful, so the left side is positive definite even
+for zero or singular sources. After inversion its row weight is exactly
+(Q+uI)^(-1). Off-diagonal physical K matrix blocks are orthogonal in that
+norm and may be discarded. Each remaining source block is an admissible
+constant Hermitian fit. Thus the inherited squared and linear budgets
+apply without any restriction on source K coherence:
+  sum beta_j/M_j e_B(T_j)^2 <= Delta,
+  sum beta_j e_B(T_j) <= sqrt((1+TV(alpha,beta)) Delta).
+The exact identity sum beta_j M_j=1+TV is unchanged.
+
+The fit P/2 for Q/2 has identically zero residual. Translation proves
+e_B(T_v)=e_B(J_v) as equality of infima. For every cell its actual
+reference is S_b=T_vbar with the original beta-weighted vbar. All Taylor
+segments stay in the convex ball, and their linear terms cancel. The
+integral remainder gives (C_ball/2) eta x times the actual variance.
+The variance is at most 2r sum lambda_j |v_j|. Therefore, with
+A_ball=C_ball/c_ball, the precise inherited conclusion is
+  sum beta_b ||W_b||_1
+    <= A_ball r sqrt((1+TV(alpha,beta)) Delta).
+At zero loss the squared budget and coercivity force every v_j=0.
+There is no changed marginal, substituted weight vector, or spectral floor.
+
+6. Bounded-label decoder and conditional strict-excess transfer
+
+All hypotheses of the added disk decoder-transfer remain true on this
+ball, including trace-one T_j, common actual marginal Q and d=4. Apply
+Lemma 201.2 at fixed D_*,z>0 to the signed physical F_j. Its partition
+has at most N_res(4,D_*,z) cells and survives arbitrary refinement, with
+first decoder term <=2z sqrt(Delta) and sum beta_j||F_j||_1<=B0 sqrt(Delta),
+B0=sqrt(12+2sqrt(2)). No source-state net or matched-weight assumption
+is substituted for this signed partition.
+
+A maximal r/2-separated subset of the three-dimensional radius-1/2 ball
+covers at radius r/2. Disjoint open balls of radius r/4 fit inside the
+radius-(1/2+r/4) ball, giving at most (1+2/r)^3 representatives. Assigned
+cells, and all their residual refinements, have diameter <=r. The actual
+beta-weighted mean is within r of every member. The environment dimension
+is consequently bounded by
+  2 (1+2/r)^3 N_res(4,D_*,z).
+
+For 0<r<=1/4, S_b>=B/2 and |T_j-S_b|_B<=r give
+  (1-2r)S_b<=T_j<=(1+2r)S_b.
+The exact II Lemma 193.3 has
+v_d(epsilon)=sqrt(d) epsilon sqrt(1+epsilon)/(1-epsilon).
+At d=4, epsilon=2r<=1/2 it gives v_r=2sqrt(24)r as a valid upper bound.
+Thus ||F-V_j F V_j*||_1<=(2+v_r)v_r||F||_1, and the middle term costs
+at most B0(2+v_r)v_r sqrt(Delta). The drift is the third term, bounded
+by A_ball sqrt(2)r sqrt(Delta). Hence the completed physical decoder has
+  ||rho-D_sigma(rho_T)||_1
+    <=[2z+A_ball sqrt(2)r+B0(2+v_r)v_r] sqrt(Delta).
+Choose z=a_*/4 and
+  r=min(1/4,a_*/(2C_alloc)),
+  C_alloc=A_ball sqrt(2)+2sqrt(24)B0(2+sqrt(6)).
+Then the bracket is <=a_*, independently of spectra and original count.
+
+Branch completeness is the exact noncommutative identity
+  sum lambda_j S_b^(-1/2)T_j S_b^(-1/2)=I,
+for branches sqrt(lambda_j)sqrt(T_j)S_b^(-1/2). Cancelling the adjacent
+S_b roots in V_j Phi(S_b)V_j* gives Phi(T_j) without assuming commutation.
+This proves D_sigma(Y_T)=Y. The supported/reset completion is CPTP;
+here all occupied references are faithful. Label grouping preserves P,Q
+and data processing gives 0<=Delta_T<=Delta. At Delta=0 one may choose
+one cell; supported Petz equality gives rho=Y, rho_T=Y_T and zero decoder
+error, with bounded output dimension. No limiting division by sqrt(Delta)
+is needed, and no forward equality MY=Y_T is claimed.
+
+Finally, for an actual input with e^2/Delta>6+xi choose D_*=2/3 and
+a_*<sqrt(6+xi)-sqrt(6+xi/2). Since e<=2, Delta<4/(6+xi)<2/3. Contraction,
+the decoder error and exact reverse transport yield
+  ||rho_T-Y_T||_1 >= e-a_*sqrt(Delta)
+                    >sqrt(6+xi/2)sqrt(Delta).
+Supported equality rules out Delta_T=0, and Delta_T<=Delta gives actual
+compressed score >6+xi/2. This proves a conditional transfer; it supplies
+no strict-score seed and does not claim that such a seed exists here.
+
+7. Verification, boundaries, and artifacts
+
+The supplied ball verifier passes. The approved disk verifier was replayed
+with only its output destination replaced in memory, leaving all canonical
+files untouched. Independent exact checks additionally cover the new
+Hermitian coupling, interval rescaling, residual signs, actual moving-trace
+root derivatives, Hessian product rule, conservative constants and packing.
+All 38 independent checks and all 22 inherited disk checks pass with
+SymPy 1.14.0. The complete check list and hashes are in
+independent-verification.json.
+Analytic inequalities and the source entropy/decoder lemmas are justified
+above; a symbolic identity script is not a proof assistant.
+
+The conclusion is this prescribed ball, with R=K=C^2 and the fixed form
+P=Q+eta sqrt(ab)X. It is not arbitrary physical references, arbitrary
+retained pairs, reference coherence between K blocks, an unbounded quantum
+core, unrestricted physical compression, general C(2)=6, or an existence
+claim for a score above six. No Lean/kernel/official acceptance is claimed.
+
+Only this independent directory and the explicitly requested runner-owned
+attempt paths were written. No Lean, Git mutation, worktree, publication,
+broader numerical search, other agent or new oracle was used. No worktree
+or build tree exists to remove. Retained files are the small exact-check
+source/results, this audit, and the authenticated pinned source needed for
+the inherited root lemma; no disposable build/download staging remains.

@@ -1,0 +1,180 @@
+Independent mathematical auditConditional consequence: valid Source-level verification incompleteVerdict: The bounded-environment compression argument is mathematically consistent with the supplied physical disk and the stated theorem inputs (N1), Lemma 201.2, decoder certificate (201.4), Lemma 193.3, and supported Petz equality.I find no obstruction in the cell packing, refinement, accuracy allocation, decoder completion, or strict-above-six transfer. In particular, the argument does not require a lower bound on the smallest eigenvalue of  $P$  or  $T_v$ .The conclusion is a genuine bounded-environment theorem on the specified physical disk, conditional on the cited source lemmas. It is not a proof of unrestricted  $C(2)$ , nor does it establish that a strict-score input exists.1. Physical disk and marginal checksWrite
+$$Q=\begin{pmatrix}a&0\\0&b\end{pmatrix},
+\qquad x=\sqrt{ab}.$$
+The normalized off-diagonal perturbation satisfies
+$$Q^{-1/2}x(sX+tY)Q^{-1/2}
+=
+\begin{pmatrix}
+0&s-it\\s+it&0
+\end{pmatrix}.$$
+Its eigenvalues are  $\pm |v|$ . Consequently,
+$$M_v=Q^{1/2}(I+H_v)Q^{1/2},
+\qquad \|H_v\|=|v|\le\tfrac12.$$
+This independently gives
+$$\tfrac12Q\le M_v\le\tfrac32Q.$$
+The physical block construction therefore satisfies
+$$\tfrac12B\le T_v\le\tfrac32B.$$
+Also,
+$$\operatorname{Tr}_K T_v
+=\frac{M_v+M_{-v}}2=Q.$$
+The other physical marginal is unchanged as well: both  $M_v$  and  $M_{-v}$  have trace one, so the  $K$ -marginal is  $I/2$ .For the aggregate source, the hypothesis
+$$\sum_j\alpha_j\operatorname{Tr}_K\rho_j=P$$
+implies
+$$\sum_j\alpha_j=1.$$
+Thus both  $\alpha$  and  $\beta$  are probability vectors, as required for
+$$1+\operatorname{TV}(\alpha,\beta)\le2.$$
+The faithful-reference hypothesis is satisfied for every permitted finite parameter choice. Indeed,
+$$\det P=ab(1-\eta^2)>0.$$
+These checks are important: the result is uniform as parameters approach the singular boundary, but every individual experiment remains within the faithful physical class.2. Cell packing and refinementThe geometric argument is correct.Take a maximal  $r/2$ -separated subset
+$$\{c_1,\ldots,c_N\}$$
+of the closed disk of radius  $1/2$ .Maximality gives a covering by disks of radius  $r/2$ .The open disks of radius  $r/4$  around the  $c_i$  are pairwise disjoint. They all lie inside the disk of radius  $1/2+r/4$ . Area comparison yields
+$$N\pi(r/4)^2
+\le \pi(1/2+r/4)^2,$$
+hence
+$$\boxed{N\le(1+2/r)^2.}$$
+Assign every original  $v_j$  to one covering representative, then refine each resulting cell by the residual partition.For two points in the same refined cell,
+$$|v_j-v_k|
+\le |v_j-c_\ell|+|v_k-c_\ell|
+\le r.$$
+This is also sufficient for the actual reference-weighted mean. Since
+$$\bar v_b=\sum_{j\in b}\lambda_jv_j,
+\qquad
+\lambda_j=\frac{\beta_j}{\beta_b},$$
+we have
+$$|v_j-\bar v_b|
+=
+\left|\sum_{k\in b}\lambda_k(v_j-v_k)\right|
+\le r.$$
+The mean belongs to the disk by convexity.Thus the estimate controls precisely the quantity needed by (N1): distance to the actual cell mean, not distance to a representative or to the background reference  $B$ .Since the retained core  $K$  is unchanged and has dimension two, the environment dimension is bounded by
+$$\boxed{
+\dim E_T\le
+2(1+2/r)^2N_{\mathrm{res}}(4,D_*,z).
+}$$
+This bound has no dependence on the original number of labels,  $b,\eta$ , or the positive eigenvalues.3. Conjugation estimate and the three decoder termsThe conjugation step uses a particularly important feature of the physical construction.By the supplied norm estimate,
+$$|T_{v_j}-S_b|_B\le r,
+\qquad S_b=T_{\bar v_b}.$$
+Since  $S_b\ge B/2$ , the corresponding relative operator perturbation satisfies
+$$\left\|
+S_b^{-1/2}(T_{v_j}-S_b)S_b^{-1/2}
+\right\|\le2r.$$
+Therefore
+$$(1-2r)S_b\le T_{v_j}\le(1+2r)S_b.$$
+The hypothesis of Lemma 193.3 is met because  $r\le1/4$ . Its stated conclusion gives
+$$\|V_j-I\|\le v_r=2\sqrt{24}\,r.$$
+For any trace-class  $F$ ,
+$$\begin{aligned}
+\|F-V_jFV_j^*\|_1
+&\le \|(I-V_j)F\|_1
+   +\|V_jF(I-V_j^*)\|_1\\
+&\le (1+\|V_j\|)\|V_j-I\|\|F\|_1\\
+&\le (2+v_r)v_r\|F\|_1.
+\end{aligned}$$
+The three terms in (201.4) are consequently controlled as follows.Decoder contributionBoundResidual partition $2z\sqrt{\Delta}$ Disk-dependent conjugation $B_0(2+v_r)v_r\sqrt{\Delta}$ Reference Jensen drift $A\sqrt2\,r\sqrt{\Delta}$ For the middle term, the crucial averaging step is
+$$\sum_b\beta_b\|\bar F_b\|_1
+\le\sum_j\beta_j\|F_j\|_1
+\le B_0\sqrt{\Delta}.$$
+This follows from convexity of the trace norm and the original reference weights. It does not require equal source weights, common source conditionals, or block-diagonal source states.For the third term, (N1) applies directly to the actual means:
+$$\sum_b\beta_b\|W_b\|_1
+\le A\sqrt2\,r\sqrt{\Delta}.$$
+Hence the combined certificate is
+$$\boxed{
+\|\rho-D_\sigma(\rho_T)\|_1
+\le
+\left[
+2z+A\sqrt2\,r+
+B_0(2+v_r)v_r
+\right]\sqrt{\Delta}.
+}$$
+No term has been silently replaced by a diagonal approximation.4. Accuracy allocationSet
+$$z=\frac{a_*}{4},
+\qquad
+v_r=2\sqrt{24}\,r.$$
+Because  $r\le1/4$ ,
+$$v_r\le\sqrt6.$$
+Therefore
+$$B_0(2+v_r)v_r
+\le
+2\sqrt{24}B_0(2+\sqrt6)r.$$
+Define
+$$C=A\sqrt2+
+2\sqrt{24}B_0(2+\sqrt6).$$
+The prescribed choice
+$$r=\min\left\{\frac14,\frac{a_*}{2C}\right\}$$
+ensures  $Cr\le a_*/2$ . Also  $2z=a_*/2$ .Thus
+$$2z+A\sqrt2r+B_0(2+v_r)v_r
+\le a_*.$$
+We obtain exactly
+$$\boxed{
+\|\rho-D_\sigma(\rho_T)\|_1
+\le a_*\sqrt{\Delta}.
+}$$
+The choice is uniform in all original data. In particular, neither  $r$  nor  $z$  needs to shrink with the smallest eigenvalue.One useful distinction: the bound on the number of cells is not merely an asymptotic  $O(r^{-2})$  statement. It is the explicit bound
+$$2(1+2/r)^2N_{\rm res}(4,D_*,a_*/4).$$
+5. Decoder completion and exact transportThis is an essential part of the result, not a consequence of the trace-distance estimate alone.For each final cell  $b$ , define
+$$S_b=\sum_{j\in b}\lambda_jT_{v_j}.$$
+The equality holds because  $T_v$  is affine in  $v$ :
+$$S_b=T_{\bar v_b}.$$
+The proposed decoder branches are
+$$K_{j|b}
+=
+\sqrt{\lambda_j}\,
+\sqrt{T_{v_j}}S_b^{-1/2}.$$
+Their adjoint products satisfy
+$$\begin{aligned}
+\sum_{j\in b}K_{j|b}^*K_{j|b}
+&=
+S_b^{-1/2}
+\left(\sum_{j\in b}\lambda_jT_{v_j}\right)
+S_b^{-1/2}\\
+&=I.
+\end{aligned}$$
+Thus the decoder is trace-preserving on every compressed cell. Faithfulness of  $S_b$  ensures that the inverse square root is an ordinary inverse, not an unsupported generalized inverse.Moreover, the grouping is performed on external labels only. Consequently:The retained source marginal remains exactly  $P$ .The retained reference marginal remains exactly  $Q$ .The original source conditionals need not agree.Coherence between the physical  $K$ -blocks is not removed by an assumed source restriction.Both original weight vectors are retained in their proper roles.The completed decoder therefore has the required physical branches. The exact reverse benchmark transport is supplied by (201.4), not inferred from approximate recovery.Together with data processing, this gives
+$$0\le\Delta_T\le\Delta,
+\qquad
+D_\sigma(Y_T)=Y.$$
+This establishes the claimed bounded-environment result for positive loss.Zero-loss endpointWhen  $\Delta=0$ , data processing gives
+$$0\le\Delta_T\le0,$$
+so  $\Delta_T=0$ .The supported Petz equality input for the retained partial trace then supplies the exact recovery statement. In the notation of the question,
+$$\rho=Y,\qquad \rho_T=Y_T.$$
+The same completed decoder transports  $Y_T$  exactly to  $Y$ . Hence
+$$\|\rho-D_\sigma(\rho_T)\|_1=0.$$
+This handles the endpoint without dividing by  $\sqrt{\Delta}$  or taking a positive-loss limit.6. Strict-above-six conditional transferHere the numerical choices are correct.Let  $\xi>0$ , and choose
+$$a_*<
+\sqrt{6+\xi}-\sqrt{6+\xi/2},
+\qquad D_*=\frac23.$$
+For an input satisfying
+$$\frac{e^2}{\Delta}>6+\xi,$$
+where  $e=\|\rho-Y\|_1$ , the trace-distance bound  $e\le2$  gives
+$$\Delta<\frac4{6+\xi}<\frac23.$$
+Thus every such input lies in the specified disk.Exact reverse benchmark transport gives
+$$D_\sigma(Y_T)=Y.$$
+By the triangle inequality and trace-norm contractivity of the completed decoder,
+$$\begin{aligned}
+\|\rho_T-Y_T\|_1
+&\ge
+\|D_\sigma(\rho_T)-D_\sigma(Y_T)\|_1\\
+&\ge
+\|\rho-Y\|_1
+-\|\rho-D_\sigma(\rho_T)\|_1\\
+&\ge e-a_*\sqrt{\Delta}\\
+&>
+\sqrt{6+\xi/2}\sqrt{\Delta}.
+\end{aligned}$$
+The final strict inequality follows from the strict choice of  $a_*$ .In particular,
+$$\|\rho_T-Y_T\|_1>0.$$
+Therefore  $\Delta_T$  cannot be zero: supported Petz equality at zero compressed loss would imply  $\rho_T=Y_T$ .Since
+$$0<\Delta_T\le\Delta,$$
+we conclude
+$$\boxed{
+\frac{\|\rho_T-Y_T\|_1^2}{\Delta_T}
+>6+\frac{\xi}{2}.
+}$$
+This is the desired strict-excess transfer. Notice that it uses the exact reverse benchmark transport and trace-norm contraction, rather than an approximate identification of the compressed benchmark.7. What the argument actually establishesThe scope distinctions are important.ClaimStatusUniform N1 drift estimate on the specified complex diskSupplied theorem inputArbitrary supported source conditionalsIncludedUnequal original weightsIncludedReal and imaginary off-diagonal variationsIncludedUniform bounded environment for fixed  $D_*,a_*$ Follows conditionallyExact retained marginalsPreservedCompleted ordinary reference decoderExplicitly completedZero-loss endpointCovered by supported Petz equalityStrict-above-six transferProved conditionallyExistence of an input with score above sixNot establishedUnrestricted  $C(2)=6$ Remains openThere are two particularly valuable features of this consequence.First, it avoids a uniform spectral-gap assumption. The physical disk allows both  $P$  and  $T_v$  to approach singularity. The compression bound nevertheless depends only on  $D_*,a_*$  and the residual partition constant.Second, it does not confuse drift control with complete recovery. N1 controls the nonlinear Jensen drift. The residual partition controls another decoder contribution. The conjugation estimate controls the remaining term. All three are needed before the ordinary decoder certificate yields the claimed conclusion.8. Remaining verification qualificationI attempted to locate the exact proof.txt and the cited continuation sections in the available Library, but did not retrieve the relevant source artifact. The pinned public repository source at commit71adfb3fad6e191ad7a24f807b6e26fe888e9323was likewise not independently readable through the available public-source retrieval.Accordingly, I distinguish two levels of verification:Independent mathematical checks: physical positivity, normalization, marginal preservation, disk geometry, packing, constants, conjugation algebra, accuracy allocation, decoder Kraus completeness, and strict-score arithmetic. These checks support the argument.Inherited theorem inputs: the full proofs and exact original contracts of Lemma 201.2, (201.4), Lemma 193.3, and supported Petz equality have not been independently re-established here. Their applicability is conditional on the stated contracts, particularly the residual refinement property and the exact reverse-transport identity.I am not claiming formal verification, Lean acceptance, or independent verification of the source files.Final verdictBounded-disk consequence established conditionallyThe proposed compression closes the bounded-label grouping consequence on the specified two-dimensional complex off-diagonal physical disk.The key achievement is the combination
+$$\text{true-loss drift}
++
+\text{residual partition}
++
+\text{relative conjugation control}
++
+\text{completed decoder}.$$
+It yields a dimension bound independent of the original label count and spectral degenerations, while preserving both physical marginals and the exact reverse benchmark.The strict-above-six statement is a valid conditional transfer, not an existence theorem.The appropriate research status is therefore: bounded-environment compression solved on the specified disk, with unrestricted retained-rank-two  $C(2)=6$  and strict-score nonemptiness still open.

@@ -1,0 +1,66 @@
+Bounded-label compression on the same complex physical disk
+
+Use the physical family and notation of proof.txt, including arbitrary
+source conditionals and both original weight vectors. The actual quantum
+core K has dimension two. For fixed D_*>0 and a_*>0, every datum with
+0<=Delta<=D_* has a deterministic environment grouping to dimension
+bounded independently of b,eta, positive spectra and original label count,
+with
+
+  ||rho-D_sigma(rho_T)||_1 <= a_* sqrt(Delta),
+  0<=Delta_T<=Delta,     D_sigma(Y_T)=Y.
+
+Both retained marginals remain exactly P,Q. The decoder is the completed
+ordinary reference decoder of the actual grouping.
+
+For Delta>0 apply the signed residual partition of Lemma 201.2 with
+d=dim(R tensor K)=4, cap D_* and error parameter z>0. It gives at most
+N_res(4,D_*,z) cells. Under any refinement the first term of the actual
+decoder certificate (201.4) is at most 2z sqrt(Delta). It also gives
+sum_j beta_j ||F_j||_1<=B_0 sqrt(Delta), where B_0=sqrt(12+2sqrt(2)).
+These estimates permit unequal weights and arbitrary supported coherent
+source conditionals.
+
+Let 0<r<=1/4. A maximal r/2-separated set covers the disk of radius
+1/2 at radius r/2 and has at most (1+2/r)^2 points by disjoint open
+disks of radius r/4. Assign v_j to these representatives and refine
+by the residual partition. Every cell has diameter at most r, hence
+the actual beta-weighted mean satisfies |T_j-S_b|_B<=r. Keeping K
+unchanged, the total environment dimension is at most
+
+  2 (1+2/r)^2 N_res(4,D_*,z).
+
+The third term in (201.4) is at most A sqrt(2) r sqrt(Delta) by
+the same disk estimate (N1). For the middle term, S_b>=B/2 gives
+(1-2r)S_b<=T_j<=(1+2r)S_b. By Lemma 193.3 of Continuation II,
+||V_j-I||<=v_r=2 sqrt(24)r because 2r<=1/2. Thus
+||F-V_j F V_j^*||_1<=(2+v_r)v_r||F||_1. Summing on the actual
+weights and using sum_b beta_b||Fbar_b||_1<=sum_j beta_j||F_j||_1
+gives the bound B_0(2+v_r)v_r sqrt(Delta) on that term.
+
+Combining the three terms in (201.4) yields
+
+  ||rho-D_sigma(rho_T)||_1
+  <= [2z + A sqrt(2) r + B_0(2+v_r)v_r] sqrt(Delta).
+
+Take z=a_*/4 and r=min(1/4,a_*/(2C)), where
+C=A sqrt(2)+2sqrt(24) B_0 (2+sqrt(6)).
+This coefficient is at most a_*. Equation (201.4) gives exact
+reverse benchmark transport and the loss monotonicity. At Delta=0,
+supported Petz equality for the retained partial trace gives rho=Y.
+For any grouping the compressed loss is also zero, so rho_T=Y_T,
+and the same exact reverse benchmark transport gives zero error.
+
+For a strict score target xi>0 choose
+a_*<sqrt(6+xi)-sqrt(6+xi/2) and use D_*=2/3. Every strict-score
+input with e^2/Delta>6+xi has Delta<4/(6+xi) by e<=2. Exact
+reverse benchmark transport and contraction then give
+
+  ||rho_T-Y_T||_1 >= ||rho-Y||_1-||rho-D_sigma(rho_T)||_1
+                  > sqrt(6+xi/2) sqrt(Delta).
+
+This strict residual forces Delta_T>0 by supported Petz equality.
+Since Delta_T<=Delta, its actual compressed score exceeds 6+xi/2.
+This settles the conditional bounded-label compression on the
+specified disk. The existence of a strict-score input in the disk
+and the unrestricted C(2) problem remain open.

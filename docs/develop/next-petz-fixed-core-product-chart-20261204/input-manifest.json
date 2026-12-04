@@ -1,0 +1,77 @@
+{
+  "scope": "true-loss product-anchor chart at fixed n; exact author and audit bytes",
+  "inputs": [
+    {
+      "path": "disk/proof.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-true-loss-cell-20261204/proof.txt",
+      "bytes": 14075,
+      "sha256": "2536a211600dfd52a2f975bdfff0f52620d9784dadd6a0ec0d98c57585507816"
+    },
+    {
+      "path": "disk/verify_exact.py",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-true-loss-cell-20261204/verify_exact.py",
+      "bytes": 4986,
+      "sha256": "8a932cecaa2912431c254bd6f899ded11aaa9cd777e1ccf80328a71886af413f"
+    },
+    {
+      "path": "disk/decoder-transfer.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-true-loss-cell-20261204/decoder-transfer.txt",
+      "bytes": 3097,
+      "sha256": "d5f99302eb1b35ccc57b00f903c4a42c3140b55a3d1f9e3f72a57d58ab0e551b"
+    },
+    {
+      "path": "disk/independent/audit.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-true-loss-cell-20261204/independent/audit.txt",
+      "bytes": 13071,
+      "sha256": "24306311301f2cd02c917a690d6008bf83a42334aaeaac9032275ed586cc6ddf"
+    },
+    {
+      "path": "disk/oracle-decoder-audit.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-true-loss-cell-20261204/oracle-decoder-audit.txt",
+      "bytes": 12059,
+      "sha256": "cc8fe612dcbb2e75c9a9588568c5408181b9d62af487e3524919c69228987a18"
+    },
+    {
+      "path": "ball/proof.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/proof.txt",
+      "bytes": 6125,
+      "sha256": "e441d15cde46fbaa6ecfba24661315936d8eee21cb894f9233eebb97a413d0b8"
+    },
+    {
+      "path": "ball/verify_exact.py",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/verify_exact.py",
+      "bytes": 1528,
+      "sha256": "0e8dce314ad8d43a28ef6cb6c60b9603d967bf6d4cfe41069ea11163cc848115"
+    },
+    {
+      "path": "ball/independent/audit.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/independent/audit.txt",
+      "bytes": 14455,
+      "sha256": "20e565f7cf6648e7c8a91b3783e82f875ef211cdea73daf09eb3151dc5a6013e"
+    },
+    {
+      "path": "ball/independent/source-authentication.json",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/independent/source-authentication.json",
+      "bytes": 2247,
+      "sha256": "b397915adde7db4b08c624ad91b15d7f972343d6bf2991044c8f3c3d7dd70b80"
+    },
+    {
+      "path": "product-chart.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/product-chart.txt",
+      "bytes": 8941,
+      "sha256": "db91fd51de0d75a6d9bfb96ce316085309ebad3dd35532374ba2fccaa6106b81"
+    },
+    {
+      "path": "oracle-product-audit.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/oracle-product-audit.txt",
+      "bytes": 19147,
+      "sha256": "6e4980b46a79cf2be5ceea980ef394d1b500d17d765f701308ae87616266e8fd"
+    },
+    {
+      "path": "oracle-product-decoder-audit.txt",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/oracle-product-decoder-audit.txt",
+      "bytes": 15525,
+      "sha256": "a9968f82ff1e56f6a29c73b09d83f99e34d3d93e22077fd52d3eea8e0cea5ddf"
+    }
+  ]
+}

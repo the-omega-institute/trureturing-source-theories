@@ -1,0 +1,25 @@
+## 264. True-loss grouping in a fixed-core product-anchor chart
+
+This batch continues §§234–239 and the supported decoder identities (201.4)–(201.7). It first proves the complex-disk and three-coordinate coercivity needed for a larger product-anchor chart, then gives its actual bounded-label compression. It keeps the original heterogeneous source conditionals and weights. All earlier manuscript bytes and historical qualifications remain unchanged.
+
+Let $R=\mathbb C^2$, $K=\mathbb C^n$ in a fixed physical classical basis, and write $X,Y,Z$ for the Pauli matrices. Fix
+
+$$
+0<b<\tfrac14,\quad a=1-b,\quad x=\sqrt{ab},\quad
+0<\eta<1,\quad Q=\operatorname{diag}(a,b),\quad P=Q+\eta xX,
+\quad B=\bigoplus_{i=1}^n w_iQ,
+\quad w_i>0,\quad\sum_iw_i=1.
+\tag{264.1}
+$$
+
+Thus $P,Q$ have the same diagonal populations, $[P,Q]\ne0$, $\det P=ab(1-\eta^2)>0$, and $Q^{-1/2}PQ^{-1/2}=I+\eta X$. Fix $0<c\le1\le C<\infty$. Each actual reference $T_j$ preserves the physical $K$ blocks and satisfies
+
+$$
+cB\le T_j\le CB,\qquad \operatorname{Tr}_KT_j=Q.
+\tag{264.2}
+$$
+
+Use exactly the states, weights, aggregate marginal and true loss of (234.2): $\beta_j>0$, $\alpha_j\ge0$, both probability vectors, arbitrary supported source densities $\rho_j$, and $\sum_j\alpha_j\operatorname{Tr}_K\rho_j=P$. In particular the sources may be singular and have arbitrary coherence between physical $K$ blocks; their individual retained marginals need not equal $P$. Reference coherence between distinct $K$ blocks is outside this chart. Put $L=(I+\eta X)\otimes I_K$, $\Phi(T)=\sqrt T L\sqrt T$ and $Y_j=\Phi(T_j)$.
+
+For any grouping of external labels only, use the actual $\beta_b=\sum_{j\in b}\beta_j$, $\lambda_j=\beta_j/\beta_b$, $S_b=\sum_{j\in b}\lambda_jT_j$ and $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b)$. Define its actual radius by $r=\max_{b,j\in b}|T_j-S_b|_B$. The index $b$ for a cell is distinct from the scalar $b$ in (264.1).
+

@@ -1,0 +1,16 @@
+**Lemma 266.1 (Three-coordinate curvature on every interior ball).** For each fixed $0\le R_0<1$, put $M_v=Q+Q^{1/2}(v\cdot\sigma)Q^{1/2}$ and $\Psi(v)=\sqrt{M_v}(I+\eta X)\sqrt{M_v}$. There is a finite $K(R_0)$ such that
+
+$$
+\|D^2\Psi(v)[h,h]\|_1\le K(R_0)\eta x|h|^2
+\quad (|v|\le R_0).
+\tag{266.1}
+$$
+
+*Proof.* Set $g(v)=\sqrt{1-|v|^2}$, $A_v=M_v+xg(v)I$ and $\tau_v=\operatorname{Tr}M_v+2xg(v)$. Cayley–Hamilton gives $A_v^2=\tau_vM_v$, with $A_v>0$, hence $\sqrt{M_v}=A_v/\sqrt{\tau_v}$. Here $\operatorname{Tr}M_v=1+(a-b)v_Z$, so $\tau_v\ge1-R_0>0$; its population derivative is retained. For $\gamma=\sqrt{1-R_0^2}$, $|Dg[h]|\le R_0|h|/\gamma$ and $|D^2g[h,h]|\le(\gamma^{-1}+R_0^2\gamma^{-3})|h|^2$. Thus $\tau_v^{-1}$ has bounded first two normalized derivatives depending only on $R_0$.
+
+For $A_v,DA_v[h],D^2A_v[h,h]$, divided respectively by $1,|h|,|h|^2$, the $00$ entry is $O_{R_0}(1)$ and the other three entries are $O_{R_0}(x)$; use $b\le x\le1/2$. The $00,01,11$ entries of $A_vXA_v$ are respectively $A_{00}(A_{01}+A_{10})$, $A_{00}A_{11}+A_{01}^2$, $A_{11}(A_{01}+A_{10})$, with $10$ the conjugate. Each term and each first or second product-rule derivative retains an $O(x)$ factor. The same holds after division by $\tau_v$. The trace norm is bounded by the sum of absolute entries. Since $\Psi(v)=M_v+\eta A_vXA_v/\tau_v$, its affine part has zero Hessian and (266.1) follows.
+
+For a concrete check at $R_0=1/2$, normalized entry bounds for $A_{00}$ are $(2,2,2)$, for $A_{11}$ are $(3x,2x,2x)$ and for each off-diagonal entry are $(x/2,x,0)$. Entries of $A_vXA_v$ and their first two derivatives are bounded by $(7x,11x,19x)$. Bounds for $\tau_v^{-1}$ are $(2,8,72)$. Consequently $K(1/2)=2(4\cdot19)+16(4\cdot11)+72(4\cdot7)=2872$ is valid. This checks the moving-trace contribution as well as both coherent directions. $\square$
+
+On the complex disk $z=0$, the sharper elementary bounds $\|A_v\|\le3/2$, $\|DA_v[h]\|\le2x|h|$, $\|D^2A_v[h,h]\|\le2x|h|^2$ give the two-block Hessian bound $80\eta x|h|^2$. Lemma 265.1 then gives the disk drift constant $80/\kappa$. For the full ball use Lemma 265.2 and (266.1). In either case the exact zero fit at $B_2$ gives $e_{B_2}(T_v)=e_{B_2}(J_v)$; Taylor expansion at the actual $\beta$-weighted mean and $\sum\lambda_j|v_j-\bar v|^2\le2r\sum\lambda_j|v_j|$ give the true-loss drift through (235.2). The product-chart proof below handles the additional scalar coordinates rather than assuming they are coercive.
+

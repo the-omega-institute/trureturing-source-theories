@@ -1,0 +1,306 @@
+Mathematical auditVerdict: the new weighted coercivity and varying-scalar Jensen argument are mathematically sound, conditional on the stated single-block three-direction certificate. In particular, the small physical probabilities  $w_i$  do not cause a loss of coercivity. The cancellation of the scalar block coordinate is legitimate, and the weighted-perspective argument is the correct way to handle a varying scalar component.There is, however, an important distinction between establishing the new analytic estimate and establishing the entire bounded-label compression theorem. The former can be audited substantially from the supplied formulas. The latter still needs an explicit dimension-dependent transfer of the decoder lemmas. In particular, the constants in the original two-dimensional decoder cannot simply be carried over without checking their dependence on the core dimension.I find no demonstrated dependence of the new coercivity constant on  $\min_i w_i$ , the smallest eigenvalue of  $Q$ , or the input spectra. I identify below precisely where dependence on  $c,C,n$  is legitimate and where additional proof is needed.1. Coercivity: the physical weights scale correctlyWrite
+$$G_{j,i}=\alpha_{j,i}I+v_{j,i}\cdot\sigma.$$
+The spectral bounds imply
+$$c\leq \alpha_{j,i}\leq C,\qquad
+|v_{j,i}|\leq \alpha_{j,i}-c.$$
+In particular,
+$$|\alpha_{j,i}^{-1}v_{j,i}|
+\leq 1-\frac cC.$$
+The tangent relative to the product anchor in block  $i$  is
+$$J_{j,i}
+=w_i\left[
+(\alpha_{j,i}-1)Q+
+Q^{1/2}(v_{j,i}\cdot\sigma)Q^{1/2}
+\right].$$
+The scalar part is indeed removable. The reason is that the fitting space is linear and contains the exact fit associated with  $Q\mapsto P$ . Subtracting
+$$w_i(\alpha_{j,i}-1)P$$
+from the fitted Hermitian variable removes the scalar tangent without changing the infimum.This is important: the argument does not claim that the scalar direction itself is coercive. It proves coercivity on the quotient by the exact-fit scalar direction.1.1 Row-weight comparisonLet
+$$W_{i,u}=(Cw_iQ+uI)^{-1}.$$
+Since  $w_i\leq1$ ,
+$$Cw_iQ+uI\leq CQ+uI
+\leq C(Q+uI).$$
+Taking inverses gives
+$$W_{i,u}\geq \frac1C(Q+uI)^{-1}.$$
+Consequently, for every residual matrix  $R$ ,
+$$\operatorname{Tr}(R^*W_{i,u}R)
+\geq \frac1C
+\operatorname{Tr}\big(R^*(Q+uI)^{-1}R\big).$$
+The square-root objective therefore loses at most a factor  $\sqrt C$ , not  $C$ .The reference three-direction estimate uses the tangent
+$$J_h=\frac12Q^{1/2}(v\cdot\sigma)Q^{1/2}.$$
+The actual traceless tangent is  $2w_iJ_v$ . Since the fitting variable scales by the same factor, homogeneity of the residual objective gives
+$$\boxed{
+e_i(T_{j,i})
+\geq
+\frac{2c_0}{\sqrt C}
+w_i\eta x|v_{j,i}|.
+}$$
+This scaling is correct.1.2 Combining the physical blocksAssuming the global fitting objective is the stated sum of block row-weighted residual objectives, the block estimates combine as
+$$e_B(T_j)^2
+\geq
+\frac{4c_0^2}{C}\eta^2x^2
+\sum_{i=1}^n w_i^2|v_{j,i}|^2.$$
+Cauchy–Schwarz gives
+$$\left(\sum_iw_i|v_{j,i}|\right)^2
+\leq n\sum_iw_i^2|v_{j,i}|^2.$$
+Thus
+$$\boxed{
+\eta x\sum_iw_i|v_{j,i}|
+\leq
+\frac{\sqrt{nC}}{2c_0}e_B(T_j).
+}
+\tag{1}$$
+This is the desired weight-uniform coercivity.There is no hidden  $\min_i w_i$  in (1). The weights appear on both sides with the same first power before Cauchy–Schwarz. Replacing them by their minimum would be an unnecessary and damaging weakening.There is one structural point to make explicit in a formal proof: the block coercivity must apply to the diagonal restrictions of an arbitrary global fitted Hermitian operator. This follows if the residual objective has block-diagonal row weights and the fitting expression is blockwise affine: off-diagonal fitted blocks then do not enter the diagonal residuals. If the actual fitting constraint couples diagonal fitted blocks, separate minimization would require justification.2. Varying scalar coordinate: the weighted-perspective argument worksThis is the most important new part of the proposed proof.Suppress  $i$ , and write
+$$T_j=w\alpha_jM_{\xi_j},
+\qquad
+M_\xi=Q+Q^{1/2}(\xi\cdot\sigma)Q^{1/2},
+\qquad
+\xi_j=\frac{v_j}{\alpha_j}.$$
+The actual mean is
+$$\overline T=w\overline\alpha M_{\overline\xi},$$
+where
+$$\overline\alpha=\sum_j\lambda_j\alpha_j,
+\qquad
+\overline\xi=
+\frac{\sum_j\lambda_j\alpha_j\xi_j}
+{\overline\alpha}.$$
+In particular,
+$$\sum_j\lambda_j\alpha_j(\xi_j-\overline\xi)=0.
+\tag{2}$$
+Using the ordinary arithmetic mean of the  $\xi_j$ , instead, would be incorrect. The proposed proof avoids that error.2.1 Hessian and the perspective cancellationLet the normalized return be represented by
+$$\Phi(w\alpha M_\xi)=w\alpha\Psi(\xi),$$
+where the linear contribution is included in  $\Psi$ .The Jensen difference is
+$$w\left[
+\sum_j\lambda_j\alpha_j\Psi(\xi_j)
+-\overline\alpha\Psi(\overline\xi)
+\right].$$
+Taylor-expand around  $\overline\xi$ . The constant terms cancel because
+ $\sum\lambda_j\alpha_j=\overline\alpha$ , and the first derivatives cancel by (2).Therefore the Jensen difference is controlled exclusively by the Hessian:
+$$\left\|W_i\right\|_1
+\leq
+\frac{K}{2}w\eta x
+\sum_j\lambda_j\alpha_j
+|\xi_j-\overline\xi|^2.
+\tag{3}$$
+This is precisely the weighted-perspective Jensen inequality needed here.It also explains why the scalar direction does not need coercivity: it is an affine perspective variable, not a missing transverse direction.2.2 Uniformity of the HessianThe normalized domain satisfies
+$$|\xi|\leq 1-\frac cC.$$
+Hence the positive determinant factor
+$$g(\xi)=\sqrt{1-|\xi|^2}$$
+and its first two derivatives are bounded on the entire domain by constants depending only on  $c/C$ .For completeness, the square-root formula is
+$$\sqrt{M_\xi}
+=
+\frac{M_\xi+xg(\xi)I}
+{\sqrt{\operatorname{Tr}M_\xi+2xg(\xi)}}.$$
+The denominator is bounded away from zero in terms of  $c/C$ , because
+$$\operatorname{Tr}M_\xi
+=1+(a-b)\xi_Z
+\geq 1-|\xi|
+\geq \frac cC.$$
+The entrywise structure is also important:
+$$(A_\xi)_{00}=O_{c,C}(1),\qquad
+(A_\xi)_{01},(A_\xi)_{10},(A_\xi)_{11}
+=O_{c,C}(x),$$
+where
+$$A_\xi=M_\xi+xg(\xi)I.$$
+The entries of  $A_\xi X A_\xi$  each contain at least one  $O(x)$  factor. This remains true after up to two directional differentiations, since the normalized derivatives of  $g$  are bounded.Thus the claimed estimate
+$$\|D^2\Phi(w\alpha M_\xi)
+[\cdot,\cdot]\|_1
+\lesssim_{c,C}w\eta x$$
+in normalized transverse coordinates is justified.Crucially, this does not require a positive lower bound on  $b$ ,  $1-\eta$ , or  $1-\eta^2$ .2.3 The two radius inequalitiesThe first inequality is
+$$\alpha_j|\xi_j-\overline\xi|
+=
+|v_j-\alpha_j\overline\xi|.$$
+Since  $\overline v=\overline\alpha\,\overline\xi$ ,
+$$\alpha_j|\xi_j-\overline\xi|
+\leq
+|v_j-\overline v|
++|\alpha_j-\overline\alpha|\,|\overline\xi|
+\leq r.
+\tag{4}$$
+Here  $|\overline\xi|\leq1$ .The second inequality follows from the weighted-mean identity:
+$$\begin{aligned}
+\sum_j\lambda_j\alpha_j
+|\xi_j-\overline\xi|
+&\leq
+\sum_j\lambda_j|v_j|
++
+|\overline\xi|\sum_j\lambda_j\alpha_j\\
+&\quad\text{with the second term replaced using }
+\sum_j\lambda_j(v_j-\alpha_j\overline\xi)=0
+\end{aligned}$$
+More directly, the useful bound is
+$$\begin{aligned}
+\sum_j\lambda_j\alpha_j
+|\xi_j-\overline\xi|
+&\leq
+\sum_j\lambda_j
+\left(|v_j|+\alpha_j|\overline\xi|\right)\\
+&=
+\sum_j\lambda_j|v_j|
++
+\left|\sum_j\lambda_jv_j\right|\\
+&\leq 2\sum_j\lambda_j|v_j|.
+\end{aligned}
+\tag{5}$$
+The equality in the second line uses
+ $\overline\alpha\overline\xi=\sum_j\lambda_jv_j$ .Combining (4) and (5),
+$$\begin{aligned}
+\sum_j\lambda_j\alpha_j
+|\xi_j-\overline\xi|^2
+&\leq
+r\sum_j\lambda_j|\xi_j-\overline\xi|\\
+&\leq
+\frac r c
+\sum_j\lambda_j\alpha_j
+|\xi_j-\overline\xi|\\
+&\leq
+\frac{2r}{c}
+\sum_j\lambda_j|v_j|.
+\end{aligned}$$
+Therefore
+$$\boxed{
+\|W_i\|_1
+\leq
+\frac{K(c,C)}{c}
+r w_i\eta x
+\sum_j\lambda_j|v_{j,i}|.
+}
+\tag{6}$$
+The factor  $1/c$  is legitimate. It comes from converting an unweighted distance in  $\xi$  into the weighted distance controlled by the actual mean. It does not involve any spectral minimum of  $Q$ .3. The aggregate true-loss estimateSumming (6) over physical blocks gives
+$$\sum_i\|W_i\|_1
+\leq
+\frac{K(c,C)}c r\eta x
+\sum_iw_i\sum_j\lambda_j|v_{j,i}|.$$
+Interchanging the sums and applying (1) separately to each external label gives
+$$\sum_i\|W_i\|_1
+\leq
+\frac{K(c,C)\sqrt{nC}}{2cc_0}
+r\sum_j\lambda_j e_B(T_j).
+\tag{7}$$
+This is the correct place to use the heterogeneous entropy budget.If (235.2) is precisely
+$$\sum_j\beta_j e_B(T_j)^2
+\leq (1+\operatorname{TV}(\alpha,\beta))\Delta,
+\tag{8}$$
+then weighted Cauchy–Schwarz gives
+$$\sum_j\beta_j e_B(T_j)
+\leq
+\sqrt{(1+\operatorname{TV}(\alpha,\beta))\Delta}.$$
+Consequently,
+$$\boxed{
+\sum_{\text{cells}}\beta_{\text{cell}}
+\|W_{\text{cell}}\|_1
+\leq
+C_{\mathrm{chart}}(n,c,C)\,
+r\sqrt{(1+\operatorname{TV}(\alpha,\beta))\Delta}.
+}$$
+One qualification: the precise form of (235.2) is not reproduced in the question. The conclusion follows from (8), or an equivalent budget with the same normalization. If (235.2) contains additional factors, they must be retained.The resulting constant can be taken proportional to
+$$C_{\mathrm{chart}}(n,c,C)
+=
+\frac{K(c,C)\sqrt{nC}}{2cc_0}.$$
+This is not asserted to be optimal. It establishes the important independence properties:ParameterDependenceNumber of external labelsNoneIndividual physical weights  $w_i$ None $\min_i w_i$ None $b$ , including  $b\to0$ None $\eta$ , including  $\eta\to0$ None $1-\eta^2$ NoneQuantum-core dimension  $n$ AllowedReference bounds  $c,C$ AllowedThe dependence on  $c$  is substantive: the normalized relative domain expands as  $c/C$  decreases, and the conversion from normalized to unnormalized transverse distances costs  $1/c$ .4. A separate audit of the three-direction coercivity inputThe supplied three-direction argument is more substantial than merely extending the complex-disk result by symmetry.In particular, it addresses the genuinely missing population direction.I checked the algebraic structure of the two-interval argument.After subtracting the exact scalar fit, the relevant identities are
+$$\begin{aligned}
+d_0R_{01}
+&=(a+bu)G_{01}-\eta xuG_{11}+jB_{\rm top},\\
+d_1R_{10}
+&=(b+au)G_{10}-\eta xuG_{00}
++zb\eta x+\overline jB_{\rm bot}.
+\end{aligned}$$
+The polynomial
+$$f(v)=28-18v$$
+has the stated moments:
+$$\int_1^2f(v)\,dv=1,\qquad
+\int_1^2vf(v)\,dv=0,\qquad
+\int_1^2f(v)^2\,dv=28.$$
+Thus:On the fixed interval  $u\in[1,2]$ , the moment eliminates the  $buG_{01}$  and  $uG_{11}$  terms.On the scaled interval  $u=bv$ , after division by  $b$ , it eliminates the  $avG_{10}$  and  $vG_{00}$  terms.The remaining constant terms isolate  $G_{01}$  and  $G_{10}+z\eta x$ , respectively.The claimed conservative bounds on  $B_{\rm top}$  and  $B_{\rm bot}/b$  are consistent with the displayed ranges. In particular, the estimates
+$$B_{\rm top}\leq5\eta^2,
+\qquad
+B_{\rm bot}/b\leq8\eta^2$$
+are not where a degenerating  $b$ -constant enters.The final combination is also structurally correct:
+$$|z|\eta x
+\leq
+|G_{10}+z\eta x|+|G_{10}|,$$
+and
+$$|G_{10}|=|G_{01}|
+\leq
+\frac1a\left(
+\sqrt{28\cdot48}\,E(H)
++5\sqrt{28}\eta^2|j|
+\right).$$
+Since  $a\geq3/4$  and
+$$|j|=\frac{x}{2}\sqrt{s^2+t^2},$$
+the population estimate follows from the transverse estimate, with absolute constants.What I cannot certify from the supplied material: the first off-diagonal estimate with
+$$\kappa=\frac{3}{20480\sqrt2}$$
+depends on the actual N6–N8 certificate, which has not been reproduced. Its asserted affine-annihilation property is plausible and is exactly the right mechanism, but the numerical constant cannot be independently verified without the test function, its normalization, and the precise relation between the row-weighted objective and the two interval norms.There is also a minor logical point: the population proof uses the first transverse estimate to absorb the  $j$ -terms. It is therefore essential that the first estimate holds for every fitted Hermitian  $H$ , uniformly in all physical parameters, rather than only for a minimizing fit with some additional normalization.Subject to that input, I find the three-direction extension algebraically consistent.5. The decoder transfer: the main remaining proof obligationThis is where I would not yet certify the complete theorem.The analytic drift estimate is not itself a decoder theorem. One must verify that the actual completed decoder certificate (201.4) transfers from the two-dimensional quantum core to the present  $n$ -block chart.There are three separate issues.5.1 Dimension-dependent residual partitionThe original disk argument uses
+$$d=4,\qquad
+B_0=\sqrt{12+2\sqrt2},$$
+and a residual partition with at most
+$$N_{\rm res}(4,D_*,z)$$
+cells.In the present chart the relevant operator dimension is
+$$d=2n,$$
+and the relative block matrices occupy a real vector space of dimension  $4n$ .The proposed net estimate
+$$N_{\rm geom}\leq
+(1+4C/r)^{4n}$$
+is valid by the standard packing argument, provided the separation and covering radii are measured in the same norm.But this does not establish the residual partition estimate. One needs the dimension- $2n$  version of Lemma 201.2:
+$$N_{\rm res}(2n,D_*,z)<\infty$$
+and the corresponding bound
+$$\sum_j\beta_j\|F_j\|_1
+\leq B_{2n}\sqrt\Delta.$$
+I would retain the notation  $B_{2n}$  until the lemma has actually been checked.The numerical constant  $B_0$  from the  $d=4$  proof must not silently be assumed dimension-independent.5.2 Relative-order and conjugation estimateThis part has a straightforward extension.Suppose the actual relative-radius condition implies
+$$(1-r/c)S_b\leq T_j\leq(1+r/c)S_b.$$
+For  $r\leq c/2$ , this gives
+$$T_j\geq \frac12S_b.$$
+The relative conjugation estimate from the decoder lemma then has the form
+$$\|V_j-I\|
+\leq
+v_r,\qquad
+v_r=\frac{\sqrt{6d}\,r}{c}
+=\frac{\sqrt{12n}\,r}{c}.$$
+Thus the middle decoder term is bounded by
+$$B_{2n}(2+v_r)v_r\sqrt\Delta,$$
+assuming the dimension- $2n$  residual certificate just described.This dependence on  $\sqrt n$  is legitimate because the theorem holds at fixed core dimension.It is not legitimate to omit it when claiming a dimension-uniform result.5.3 The completed decoder, not an approximate decoderThe exact benchmark transport is essential:
+$$D_\sigma(Y_T)=Y,
+\qquad
+0\leq\Delta_T\leq\Delta.$$
+It must be proved for the actual completed reference decoder, including its residual correction and conjugation.A grouping argument that only constructs an approximate ordinary-return state does not automatically provide these identities.The original proof's completed decoder is the right object to use. But the proof must establish that its hypotheses still hold for:Arbitrary noncommuting  $2\times2$  reference blocks.The  $n$ -component classical  $K$  basis.Arbitrary inter-block source coherences.Both original weight vectors.The actual retained marginal  $P$ , not an auxiliary approximating marginal.If Lemmas 201.1–201.2 are genuinely dimension-general and require only the specified relative-order and residual hypotheses, this transfer is available. The three-direction argument alone does not prove that fact.6. Corrected decoder constantWith the dimension-dependent residual constant made explicit, the natural replacement for the proposed certificate is
+$$\boxed{
+q_{\rm dec}
+\leq
+\left[
+2z+\sqrt2 C_{\rm chart}r
++B_{2n}(2+v_r)v_r
+\right]\sqrt\Delta,
+\qquad
+v_r=\frac{\sqrt{12n}\,r}{c}.
+}
+\tag{9}$$
+Here the factor  $\sqrt2$  and the first term are conditional on the same residual-budget normalization used in the original decoder certificate.For any fixed  $n,c,C$ , and any  $a_*>0$ , one can choose
+$$z>0,\qquad 0<r\leq c/2$$
+so that the coefficient in (9) is at most  $a_*$ .The resulting environment dimension is bounded by
+$$\boxed{
+n\,N_{\rm res}(2n,D_*,z)
+\left(1+\frac{4C}{r}\right)^{4n}.
+}
+\tag{10}$$
+The precise packing constant can be improved, but it is irrelevant to the qualitative conclusion.Notice that (10) is independent of:The original number of external labels.The smallest physical weight.The eigenvalue minimum of  $Q$ . $b$  and  $\eta$ .It is permitted to depend on  $n,c,C,D_*,a_*$ .7. Zero loss and strict-score transferThese two parts should be kept logically separate.Zero loss. If supported Petz equality for the retained partial trace gives
+$$\rho=Y,$$
+then the exact benchmark transport gives
+$$\rho_T=Y_T$$
+under the compressed decoder. This is a valid way of handling  $\Delta=0$ , without dividing by  $\sqrt\Delta$ .Positive loss and strict excess. The earlier disk proof uses
+$$e\leq2,\qquad
+\frac{e^2}{\Delta}>6+\xi$$
+to obtain
+$$\Delta<\frac4{6+\xi}.$$
+Choosing
+$$a_*<
+\sqrt{6+\xi}-\sqrt{6+\xi/2}$$
+then gives the desired strict residual after compression.The same argument works on the full chart if the completed decoder has the same exact reverse benchmark transport and loss monotonicity. In particular,
+$$\|\rho_T-Y_T\|_1
+\geq
+\|\rho-Y\|_1-
+\|\rho-D_\sigma(\rho_T)\|_1.$$
+Supported Petz equality then rules out  $\Delta_T=0$  when the residual is strictly positive.However, the strict-score result remains conditional on the actual dimension-general decoder-transfer lemma. The existence of strict-score inputs is not established by this argument.8. Final theorem verdictI would distinguish the following three results.ClaimAudit verdictScalar-direction quotient and block coercivityPassWeighted-perspective Jensen with varying  $\alpha_j$ PassFull true-loss drift estimatePass, conditional on (235.2) and the three-direction certificateRelative-matrix coveringPassDimension-general residual partitionNeeds explicit lemma transferCompleted decoder with exact benchmark transportNeeds explicit lemma transferConditional strict-score transferConditionalUniformity in  $\min_i w_i$ ,  $b,\eta$ Pass for the analytic estimatesUniformity in unbounded  $n$ Not claimedThe most important mathematical conclusionThe new argument successfully resolves a genuine obstruction that would otherwise invalidate the full chart extension.A naive extension of the disk coercivity estimate would control the traceless part of each block but leave the varying scalar component untreated. That is not sufficient for a Jensen estimate around the actual physical mean.The weighted perspective
+$$(\alpha,\xi)\longmapsto \alpha\Psi(\xi),
+\qquad
+\overline\xi=
+\frac{\sum_j\lambda_j\alpha_j\xi_j}
+{\sum_j\lambda_j\alpha_j}$$
+solves precisely this problem. Its first-order cancellation is exact, and the remaining quadratic term is controlled by the physical relative radius and the transverse coercivity.This is the correct structural argument. It does not require artificial lower bounds on the physical block probabilities.My recommendation: retain the new coercivity and Jensen theorem as established conditional results, but do not yet state the entire bounded-label compression theorem as independently audited. The remaining task is to replay Lemmas 201.1–201.2 and the completed-decoder transfer with  $d=2n$ , explicitly tracking  $B_{2n}$ , the residual partition, and exact marginal preservation.That is a finite-dimensional extension problem, not a remaining analytic obstruction in the new scalar-coordinate argument.

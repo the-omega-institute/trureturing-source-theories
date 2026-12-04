@@ -1,0 +1,4 @@
+## 268. Explicit signed residual partition in dimension two times the physical core
+
+Put $d=2n$, $C_0=8+2\sqrt2$, $B_0=\sqrt{C_0+4}$ and $F_j=\ell_j\rho_j-Y_j$, where $\ell_j=\alpha_j/\beta_j$. These are arbitrary Hermitian signed matrices on the full physical core, including inter-block source coherence. Their real covering dimension is $d^2$, not $4n$.
+

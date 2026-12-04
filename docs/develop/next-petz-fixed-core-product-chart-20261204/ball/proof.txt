@@ -1,0 +1,137 @@
+A uniform true-loss bridge on the full three-direction physical ball
+
+Use the actual R=K=C^2 and the physical Q=diag(a,b), P=Q+eta*x X
+from the complex disk result, with a=1-b, x=sqrt(ab), 0<b<1/4,
+0<eta<1. Let B=(Q/2) direct sum (Q/2). For v=(z,s,t) with |v|<=1/2 put
+
+  M_v = Q + Q^(1/2)(z Z+s X+t Y) Q^(1/2),
+  T_v = (M_v/2) direct sum (M_(-v)/2).
+
+The Pauli Z direction changes actual populations in each environmental
+block. Their sum is Q, and (1/2)B<=T_v<=(3/2)B. In each of the assertions
+below the two original weight vectors and arbitrary supported source
+conditionals are allowed, with actual aggregate retained marginal P.
+Write J_h=T_h-B for the linear tangent, so |J_h|_B=|h|.
+
+There are absolute constants c,C>0 such that
+
+  e_B(J_h) >= c eta x |h|,
+  ||D^2 Phi(T_v)[J_h,J_h]||_1 <= C eta x |h|^2
+
+for every real three-component h and every physical v in the ball. The
+constants are uniform as b and 1-eta^2 collapse, including simultaneous
+collapse. As on the complex disk, these estimates give an actual Jensen
+drift bound C' r sqrt((1+TV(alpha,beta)) Delta) for arbitrary physical
+cells of relative radius r. The bounded-label compression and conditional
+strict-excess transfer use the same signed residual and decoder steps.
+
+1. The off-diagonal estimate survives arbitrary population direction
+
+For h=(z,s,t), take the first physical block
+J=(1/2)Q^(1/2)(zZ+sX+tY)Q^(1/2). Put j=x(s-it)/2 and h0=1-eta^2.
+Let K_u be the exact Sylvester solution in the complex disk proof, with
+d0=a+u+b h0 u^2 and d1=b+u+a h0 u^2. For a fitted Hermitian H the
+residual R=(I-uK_u)H-JK_u has top-left entry
+
+  d0 R00=(a+bu)H00-eta x u H10
+        - J00(a+b h0 u) - j eta x d0/d1.
+
+The extra diagonal term is affine in u. The same second-derivative
+and Cauchy–Schwarz certificate (N6)–(N8) on u=bv, 1<=v<=2 therefore
+gives
+
+  e_B(J_h) >= kappa eta x sqrt(s^2+t^2),
+  kappa=3/(20480 sqrt(2)).
+
+Indeed the test function annihilates every complex affine fit, including
+the displayed additional term. It applies to each block and its negative.
+
+2. Combining two intervals detects the population direction
+
+Let E(H) be the square root of the whole-axis objective for this single
+block. Subtract the exact zero fit zP/2 from H and zQ/2 from J. The new J
+has J00=0, J11=-zb and off-diagonal j. Write the new H as
+G+[[0,j],[conj(j),0]], with G Hermitian. In the two relevant rows the
+exact residual identities after this substitution are
+
+  d0 R01 = (a+bu)G01 - eta x u G11 + j B_top(u),
+  d1 R10 = (b+au)G10 - eta x u G00 + zb eta x + conj(j) B_bot(u),
+
+where
+
+  B_top = eta^2 u [b u + a d0/d1]/(1+u),
+  B_bot = eta^2 u [a u + b d1/d0]/(1+u).
+
+For example these follow from the diagonal differences
+K00-1/(1+u)=-b eta^2 u/[(1+u)d0] and
+K11-1/(1+u)=-a eta^2 u/[(1+u)d1]. The top expression is
+the residual contribution of j after subtracting its exact eta=0 fit,
+and the bottom expression is the same computation with a,b exchanged.
+
+Use the real polynomial f(v)=28-18v on [1,2]. Its moments are
+int f=1, int v f=0 and int f^2=28. On u in [1,2] we have
+d0<=4 and a+u<=3. Consequently ||d0 R01||_{L2([1,2])} <= sqrt(48) E(H).
+Also B_top<=5 eta^2 there: bu<=1/2, d0/d1<=4, and u/(1+u)<=1.
+Taking the f moment in the top identity gives
+
+  a |G01| <= sqrt(28*48) E(H) + 5 sqrt(28) eta^2 |j|.
+
+On u=bv, 1<=v<=2, one has d1<=4b, d0>=3/4 and b+u<=3b.
+Thus ||d1(bv) R10(bv)/b||_{L2(dv)} <= sqrt(48) E(H).
+On the same interval B_bot/b<=8 eta^2: u/b<=2,
+a u<=1/2 and b d1/d0<=1/3, so this stated bound is conservative.
+Taking the f moment after division by b gives
+
+  |G10+z eta x| <= sqrt(28*48) E(H) + 8 sqrt(28) eta^2 |j|.
+
+Since G10=conj(G01), a>=3/4, and |j|=x sqrt(s^2+t^2)/2, these imply
+
+  |z| eta x <= C1 E(H)+C2 eta x sqrt(s^2+t^2)
+
+for absolute constants, using eta^2<=eta. Taking the infimum over H
+and using the first step bounds eta x |z| by an absolute multiple of
+e_B(J_h). Together the two coordinate bounds prove the stated three-
+direction coercivity. This uses neither a lower eigenvalue bound nor
+continuity at eta=1.
+
+3. Ordinary-return curvature and true loss
+
+Put g(v)=sqrt(1-|v|^2), d(v)=x g(v),
+A_v=M_v+d(v) I, and tau_v=Tr M_v+2d(v). The positive square-root formula
+gives sqrt(M_v)=A_v/sqrt(tau_v), and now Tr M_v=1+(a-b)z.
+On the physical ball tau_v>=1/2. Its first and second directional
+derivatives are bounded by absolute multiples of |h| and |h|^2.
+The same derivative bounds therefore hold for tau_v^(-1).
+
+For A_v and its first two directional derivatives normalized by
+1,|h|,|h|^2 respectively, the 00 entry is bounded absolutely; the 01,
+10 and 11 entries are bounded by an absolute multiple of x. This follows
+directly from g>=sqrt(3)/2, its bounded first and second derivatives,
+and b<=x. The entries of A_v X A_v are
+
+  (A_v)00[(A_v)01+(A_v)10],
+  (A_v)00(A_v)11+(A_v)01^2,
+  (A_v)11[(A_v)01+(A_v)10]
+
+in positions 00,01,11, with 10 given by conjugation. Every term and
+every first or second product-rule derivative keeps at least one
+factor of size O(x). Thus the second directional derivative of
+sqrt(M_v) X sqrt(M_v) has full trace norm at most an absolute
+multiple of x |h|^2. Only this part contributes to the Hessian of
+Phi, since Phi(T_v) is T_v plus eta times this block formula.
+Both environmental signs are covered, giving the stated bound.
+
+The exact zero fit at B gives e_B(T_v)=e_B(J_v). Taylor's integral
+formula at the actual beta-weighted mean vbar consumes the Hessian,
+and sum lambda_j |v_j-vbar|^2<=2r sum lambda_j |v_j|. Using the
+coercivity and actual entropy budget (235.2) gives the announced
+uniform drift estimate with no change of marginal or weights.
+
+The complete decoder construction in the disk transfer then applies
+to these same physical cells. The only covering change is that a
+maximal r/2-separated net of a three-dimensional ball of radius
+1/2 has at most (1+2/r)^3 representatives by volume. The signed
+residual net, actual conjugation bound, benchmark transport, loss
+monotonicity and conditional strict-score theorem use the same
+source lemmas. This resolves the stated physical ball; it does
+not cover arbitrary reference blocks or an unbounded quantum core.

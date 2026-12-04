@@ -1,0 +1,27 @@
+## 265. Complex-disk certificate and population coercivity
+
+For the analytic input first take two physical blocks and $B_2=(Q/2)\oplus(Q/2)$. For $v=(z,s,t)$ with $|v|\le1/2$ put
+
+$$
+M_v=Q+Q^{1/2}(zZ+sX+tY)Q^{1/2},\qquad
+T_v=\tfrac12M_v\oplus\tfrac12M_{-v}.
+\tag{265.1}
+$$
+
+Here $\det M_v=ab(1-|v|^2)$ and $\operatorname{Tr}M_v=1+(a-b)z$. The individual block populations and traces really vary, but $(M_v+M_{-v})/2=Q$, so $T_v$ is a density with exactly marginal $Q$ and $B_2/2\le T_v\le3B_2/2$. The complex disk is precisely $z=0$; it includes both real and imaginary coherences. For the linear tangent $J_h=T_h-B_2$, $|J_h|_{B_2}=|h|$ by $(h\cdot\sigma)^2=|h|^2I$.
+
+Use (235.1) with the valid upper constant $2$, giving row weight $(Q+uI)^{-1}$ on each block. Write $h_0=1-\eta^2$ and
+
+$$
+d_0=a+u+bh_0u^2,\quad d_1=b+u+ah_0u^2,\qquad
+K_u=\begin{pmatrix}(a+bh_0u)/d_0&\eta x/d_0\\ \eta x/d_1&(b+ah_0u)/d_1\end{pmatrix}.
+\tag{265.2}
+$$
+
+This solves $QK_u+uK_uP=P$. For a single physical tangent $J=Q^{1/2}(zZ+sX+tY)Q^{1/2}/2$, let $E(H)^2=\int_0^\infty\|(Q+uI)^{-1/2}[(I-uK_u)H-JK_u]\|_2^2du$, with one constant Hermitian $H$ on the entire axis. Set $j=x(s-it)/2$ and $R=(I-uK_u)H-JK_u$. Its exact first residual row gives
+
+$$
+d_0R_{00}=(a+bu)H_{00}-\eta xuH_{10}-J_{00}(a+bh_0u)-j\eta x\,d_0/d_1.
+\tag{265.3}
+$$
+

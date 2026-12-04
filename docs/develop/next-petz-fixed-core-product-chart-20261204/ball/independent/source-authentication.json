@@ -1,0 +1,50 @@
+{
+  "commit": "71adfb3fad6e191ad7a24f807b6e26fe888e9323",
+  "commit_tree": "6cde83fe9c6eb72e36a757fb537da5010085f2d6",
+  "tree_chain": [
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "86f2d39f1430acb880d100be1ac3db17b6ba1329",
+      "url": "https://api.github.com/repos/the-omega-institute/trureturing-source-theories/git/trees/86f2d39f1430acb880d100be1ac3db17b6ba1329"
+    },
+    {
+      "path": "develop",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "db23a39cfb117fe7e452d55963d91c9e141d67e1",
+      "url": "https://api.github.com/repos/the-omega-institute/trureturing-source-theories/git/trees/db23a39cfb117fe7e452d55963d91c9e141d67e1"
+    },
+    {
+      "path": "theory",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c76d17f8ba82d01f2df9c060b5d052df9ae42bcf",
+      "url": "https://api.github.com/repos/the-omega-institute/trureturing-source-theories/git/trees/c76d17f8ba82d01f2df9c060b5d052df9ae42bcf"
+    }
+  ],
+  "sources": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-true-loss-cell-20261204/pinned-base.txt",
+      "remote": "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md",
+      "git_blob": "6c8d25156cd0c2c930c65faae59dc0e7cdcf6dec",
+      "sha256": "62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8",
+      "bytes": 481627
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-three-direction-physical-ball-20261204/independent/pinned-continuation-II.txt",
+      "remote": "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md",
+      "git_blob": "6c18bdcb79506fe530605b337074be76495fae26",
+      "sha256": "5742fff801669d418c3a193220c8d4eb5b7cfdb20dcae47c50fb64780152743d",
+      "bytes": 406996
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-true-loss-cell-20261204/pinned-continuation-III.txt",
+      "remote": "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md",
+      "git_blob": "edd0464c7dbd7e847dc78ac4d1601e0cb46bc9a2",
+      "sha256": "dfee5359d420023e82785347198f4cd40d86a4150fede359974704f91275fd27",
+      "bytes": 242704
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+INDEPENDENT MATHEMATICAL AUDIT — APPROVE
+
+Candidate: ../proof.txt, SHA256
+2536a211600dfd52a2f975bdfff0f52620d9784dadd6a0ec0d98c57585507816
+Verifier: ../verify_exact.py, SHA256
+8a932cecaa2912431c254bd6f899ded11aaa9cd777e1ccf80328a71886af413f
+
+Verdict: approve as an ordinary analytic proof of the stated uniform,
+one-sided true-loss Jensen-drift estimate on the two-dimensional physical
+off-diagonal disk. No blocking mathematical defect found. This is an
+extension of the imaginary line in the pinned §239, not a proof of arbitrary
+physical compression or C(2)=6. No Lean or official formal acceptance is claimed.
+
+1. Pinned source authentication and actual scope
+
+I read the local copies of the base Open Problem 8.1 and Continuation III
+§§215, 226.6, 234, 235 and 239 (also the intervening context explaining the
+failed spectral/gap routes). Using authenticated, read-only gh API calls,
+I traversed the exact commit 71adfb3fad6e191ad7a24f807b6e26fe888e9323:
+  commit root tree: 6cde83fe9c6eb72e36a757fb537da5010085f2d6
+  docs tree: 86f2d39f1430acb880d100be1ac3db17b6ba1329
+  develop tree: db23a39cfb117fe7e452d55963d91c9e141d67e1
+  theory tree: c76d17f8ba82d01f2df9c060b5d052df9ae42bcf
+The Git blob hashes computed from the actual local source bytes match the
+pinned remote tree entries exactly:
+  docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md
+    6c8d25156cd0c2c930c65faae59dc0e7cdcf6dec, 481627 bytes;
+  docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md
+    edd0464c7dbd7e847dc78ac4d1601e0cb46bc9a2, 242704 bytes.
+This establishes the pin by content, without trusting filenames or fetching
+an unpinned current branch. The initial whole-repository recursive API tree
+was truncated; the subsequent explicit subtree traversal supplied the
+complete relevant entries. No Git command or repository mutation was used.
+
+§215's historical Hessian premise and spectral intermediate bound are not
+used as proved facts. Its (215.4) is the actual desired true-loss drift
+conclusion. §234 permits classical environmental reference blocks with
+noncommuting retained matrices and arbitrary heterogeneous supported
+sources; §235 supplies the coupled quadratic and true entropy budget.
+§239 proves the imaginary line, not the real-and-imaginary disk. The new
+proof supplies its own disk coercivity and root-Hessian estimates.
+
+2. Physical disk and fitted variables
+
+For Q=diag(a,b), a=1-b, x=sqrt(ab), the relative physical blocks of J_h
+are ±(h1 X+h2 Y). Their operator norm is |h|. Hence the claimed relative
+radius equals the Euclidean radius, T_v has exact retained marginal Q and
+trace one, and |v|<=1/2 gives B/2<=T_v<=3B/2. Every reference is faithful.
+The common upper constant C=2 used in e_B is valid even though 3/2 suffices.
+P has determinant ab(1-eta^2)>0, trace one, and is noncommuting with Q
+throughout the stated open b,eta intervals.
+
+The admissible fit is exactly one constant Hermitian matrix per physical
+block: H=[[A,C-iD],[C+iD,E]], with four real coefficients. It is neither a
+physical source nor an independently fitted function of u. The full complex
+matrix residual is retained before any lower-bound relaxation.
+Because P,Q,K_u and the row weight are real, the three real-symmetric fit
+variables and the one imaginary-Hermitian fit variable give pointwise
+orthogonal residuals in the real weighted Hilbert space. Thus the exact
+quadratic has no real/imaginary cross term. This does NOT assert equality
+of its two directional coefficients or a rotation symmetry preserving P.
+I checked this orthogonality independently. In particular, simply importing
+the imaginary-line argument would not justify the real direction.
+
+The zero fit H=P/2 for Z=Q/2 has identically zero residual by the actual
+Sylvester equation. Translating the entire fit space by this constant
+Hermitian matrix proves e_B(T_v)=e_B(J_v), including equality of infima.
+
+3. Coercivity, both directions, and all endpoints approached from inside
+
+The displayed K_u satisfies QK_u+uK_uP=P exactly, including both diagonal
+entries. For every actual Hermitian fit, its 00 residual is exactly (N6).
+After u=bv, v in [1,2], all fit dependence in that entry becomes the single
+complex affine function q(v). Relaxing to ALL complex affine functions can
+only decrease the minimized energy, so is valid for a lower bound. The
+fixed target coefficient is eta(h1-i h2), whose squared modulus is
+eta^2(h1^2+h2^2); no real or imaginary direction is lost by cancellation.
+
+The chain-rule factor b^2 in F'' is present. The exact rational derivative
+in (N8) is correct. Uniformly for 0<b<1/4 and h0=1-eta^2 in (0,1),
+  d1<=b(3+4ab)<=15b/4<4b,
+  d0<=1+b+4b^3<=21/16<2, a+u<=5/4,
+  1-b h0>=a, a>=3/4, a-b>=1/2.
+Consequently F''>=a^2(a-b)/64>=9/2048=m. The discarded-entry weighted
+energy is at least b/5 times the scalar L2 residual energy.
+
+For g=(v-1)^2(2-v)^2 and f=g'', endpoint terms vanish, f annihilates every
+complex affine q, integral g=1/30 and integral f^2=4/5. Cauchy-Schwarz gives
+m^2/720, then one block gives b eta^2 |h|^2 m^2/3600. The other physical
+block has -Z and the identical infimum, giving both the factor two and the
+valid weakening b>=ab. Thus (N5) holds with
+  kappa=m/sqrt(1800)=3/(20480 sqrt(2)).
+This is a uniform all-direction lower bound; it does not require solving
+or claiming a closed form for the entire four-variable Gram minimum.
+
+There is no division by eta or 1-eta^2 in this compact-interval certificate.
+As eta tends to zero, coercivity has the correct eta^2 factor and the
+ordinary curvature has the matching eta factor. At eta=0 itself, K_u is
+I/(1+u), H=Z fits every tangent exactly, and Phi is affine: the theorem does
+not improperly claim an eta-independent positive lower bound. As eta tends
+to one from below, F'' retains the same lower bound. Whole-axis convergence
+and existence of the fitted Gram minimum are needed only at each actual
+faithful P; no uniform large-u asymptotic or exchange with eta=1 is used.
+The singular endpoints b=0 and eta=1 are not asserted as theorem inputs.
+
+The eigenvalue inequalities are valid from lambda_min=det/lambda_max and
+a<=lambda_max<=1. Thus reference minima are uniformly of order b on the
+disk, while lambda_min(P) is of order b(1-eta^2). These two parameters may
+collapse jointly in any way. In particular b=epsilon^2 and
+eta=sqrt(1-epsilon^2) give the claimed epsilon^2 and epsilon^4 scales.
+No hidden spectral floor is introduced.
+
+4. Actual positive-root Hessian
+
+The root formula sqrt(M_v)=(M_v+x sqrt(1-|v|^2) I)/sqrt(1+2x sqrt(1-|v|^2))
+is the positive root: its square is M_v and its numerator is positive.
+I independently checked its first and second directional derivatives against
+the differentiated root Sylvester equations, and checked the Hessian of
+sqrt(M_v) X sqrt(M_v) against the product rule for A_v X A_v/tau.
+The explicit real-and-imaginary Pauli formula is correct. In particular
+its real-direction diagonal terms are present and were not replaced by the
+imaginary-line formula.
+
+On the closed disk g>=sqrt(3)/2. The stated bounds |Dg|<=|h| and
+|D^2g|<=2|h|^2 follow directly from
+  Dg=-(v dot h)/g,
+  D^2g=-|h|^2/g-(v dot h)^2/g^3.
+The bounds for A, its derivatives and zeta=1/tau follow with x<=1/2.
+For the product Hessian the arithmetic is
+  (9/4)(8x)+2(2x)(6x)+10x=28x+24x^2<=40x.
+The dimension-two full trace-norm factor is two; the two actual physical
+blocks each carry eta/2. Therefore the total coefficient is 80 eta x,
+exactly as in (N9). There is no omitted block, half-trace convention, or
+invented Hessian surrogate.
+
+5. Heterogeneous weights and arbitrary individual sources
+
+The use of (226.6) agrees exactly with §235, applied ONCE to the full labelled
+experiment. Scaling a label by beta_j gives the same beta_j multiplier in
+its residual and positive superoperator, yielding the displayed integral.
+The retained K_u always uses the ACTUAL aggregate P and Q. No conditional
+retained marginal is substituted and no rho_j is assumed equal to a fitted
+matrix. Singular rho_j and alpha_j=0 are included; T_j>0 makes the full
+superoperator positive definite, so its ordinary inverse is legitimate.
+
+The comparison H_j<=M_j(2L_B+uI), with M_j=max(1,alpha_j/beta_j), uses only
+rho_j<=I and T_j<=2B. After inversion the row weight is exactly
+(Q+uI)^(-1/2) on each physical K block. Off-diagonal K blocks are orthogonal
+for this norm and can be discarded even when the source has K coherence.
+The remaining diagonal source block is an admissible CONSTANT Hermitian
+fit. Taking infima gives the squared entropy budget. Weighted
+Cauchy-Schwarz uses sum beta_j M_j=1+TV(alpha,beta), not a matched-weight
+substitute. This proves (N3) and (N4) for all the stated individual sources.
+
+As a diagnostic independent of the symbolic replay, I constructed one finite
+physical experiment with b=1/5, eta=1/2, alpha=(3/5,2/5,0), beta=(1/5,3/10,1/2),
+noncollinear disk parameters, and nonzero rank-one product sources having
+different retained marginals and coherent K states. Its aggregate is exactly
+P algebraically. Direct logarithmic entropy gives 1.9541288970341402; full
+matrix-space resolvent quadrature gives 1.9541288970341404. The discrepancy
+is 2.220446049250313e-16. The row-weight budget comparison also passes per
+label, including the zero-source label. These numerical results are a
+single diagnostic, not evidence replacing the universal analytic proof.
+
+6. Actual cell grouping and constants
+
+S_b is the actual beta-weighted mean, hence T_vbar, and every Taylor segment
+stays in the convex disk. First derivatives cancel with the actual lambda_j.
+The integral remainder contributes the factor 1/2, giving
+  ||W_b||_1<=40 eta x sum lambda_j |v_j-vbar|^2.
+For the actual radius r_b, the variance is bounded by
+2 r_b sum lambda_j |v_j|. Coercivity and the exact zero at B convert this
+to (80/kappa) r_b sum lambda_j e_B(T_j). Averaging with the original beta_b
+and applying the heterogeneous budget proves (N1). No source weights were
+used in place of the reference weights, and no mean was replaced by B.
+At Delta=0, the positive squared budget forces all v_j=0, so the zero-loss
+case is also covered without division by zero.
+
+The constants check exactly:
+  A=80/kappa,
+  A sqrt(2)=3276800/3,
+  K=6553600/3,
+and r/2+2r^2/3>=r/2 gives (N2). The single physical diagnostic also checks a
+nontrivial beta-weighted cell, branch completeness, and exact reverse
+benchmark transport numerically. The analytic branch identity follows
+without commutation and uses the same physical P,Q.
+
+7. Nonemptiness and limits of the conclusion
+
+The four equally weighted opposite axis directions are noncollinear and
+physical. The displayed exact root formula gives the claimed strictly
+nonzero Jensen drift. For the common source (P/2) direct-sum (P/2), opposite
+logarithmic coherences cancel; direct spectral functional calculus gives
+exactly the claimed D(Q || Q+t x Y), independently of eta. The positive-loss
+claim is therefore substantive, but is not a claim of squared score above
+six. Neither a strict-excess seed nor any score above six is supplied.
+
+This theorem controls a one-sided weighted norm of the ordinary benchmark
+Jensen drift on one fixed two-dimensional disk, with retained and core
+dimensions both two. It does not establish the other decoder-error terms
+uniformly over arbitrary physical data, unrestricted loss/score-preserving
+compression, arbitrary retained pairs/charts, variable diagonal directions,
+references coherent between K blocks, or unbounded core dimension. The
+reverse benchmark identity does not imply a forward identity MY=Y_T.
+The failed (215.1), failed (215.3), full-likelihood-gap candidate and naive
+mixed bridge are not revived, and their failures are not used to refute
+(215.4). Base Open Problem 8.1 and the unrestricted assertion C(2)=6 remain
+open. Novelty here is only the stated extension relative to the pinned §239.
+
+8. Verification and artifact handling
+
+All 22 checks in the supplied verify_exact.py passed with SymPy 1.14.0.
+The replay changed only its output destination in memory so that it did not
+overwrite ../verification.json. The original proof and verifier hashes were
+checked again after verification and are unchanged. An independent script
+passed 21 additional checks, including root derivative equations, exact
+parity, the rescaled coercivity derivative, constants and pinned source
+blob authentication. The separate single physical diagnostic passed.
+
+Evidence in this audit folder:
+  replay-verification.json; replay.stdout.log
+  independent_checks.py; independent-verification.json;
+  independent-checks.stdout.log
+  physical_spotcheck.py; physical-spotcheck.json;
+  physical-spotcheck.stdout.log
+No Lean, worktree, Git mutation, publication, external oracle, or other
+agent was used. No temporary worktree or download tree was created. All
+retained files are small audit evidence or replay source; no disposable
+build products remain. The runner result and completion sentinel are
+published to the requested attempt directory by atomic rename, result first.
