@@ -4111,3 +4111,285 @@ The source inputs are the owner's [linear-rate.txt](../next-petz-uniform-linear-
 This is a repository-derived quantitative follow-up to PR #397, using standard Schur–Weyl decomposition, Poisson coupling and coherent-state geometry. The result is one channel pair with absolute $O_M(b)$ errors over the full closed disk, arbitrary $mb\le M$ and all $0<b\le1/4$, together with the actual finite flag unitary and local intensity transfer. The inverse claim is restricted to the Schur-embedded tensor family, with full-space CPTP resets. It includes varying $c$ and singular endpoints. The fixed-family strict testing gap and the iterated large-intensity exponent in §§249–250 keep their original scopes. No simultaneous unbounded-intensity rate, general Petz $C(2)$/$C(3)$ theorem, external priority, Lean verification, frozen coverage or official formal acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 258. Three rank-one physical hypotheses: iid and balanced designs
+
+This increment uses the rank-one boundary of the physical qubit family (252.1) and the same actual labels as (255.1). Its comparison is between iid physical labels and a fixed balanced physical design. It does not identify the balanced design with the output of label erasure. The physical erasure of $j$ remains a partial trace; both labels are explicit in the iid experiment below.
+
+For $a\in\{0,1,2\}$, $h\in\{+1,-1\}$ and $0<b<1/2$, let
+
+$$
+\psi_{a,h}=\sqrt{1-b}|0\rangle+\sqrt b\,e^{2\pi i a h/3}|1\rangle.
+\tag{258.1}
+$$
+
+Its density is $M_{c,b}$ at $c=e^{2\pi i a h/3}$, hence is rank one. A physical label is $(j,k)\in\{\pm1\}\times\{0,1\}$ with $h=j(-1)^k$. For a complete ordered string $s=((j_1,k_1),\ldots,(j_N,k_N))$, put
+
+$$
+p_s=4^{-N},\quad h_\nu=j_\nu(-1)^{k_\nu},\quad
+\phi_{a,s}=\bigotimes_{\nu=1}^N\psi_{a,h_\nu},\qquad
+\rho_a^R=\sum_s p_s|s\rangle\langle s|\otimes|\phi_{a,s}\rangle\langle\phi_{a,s}|.
+\tag{258.2}
+$$
+
+Thus the full iid physical law, including both labels and their actual qubit correlations, is retained. For even $N$, choose a fixed ordered string $s_0$ with exactly $N/2$ signs of each type, for example $k_\nu=0$ throughout and $j_\nu=+1$ in the first half, $-1$ in the second. Define $\beta_a=\phi_{a,s_0}$ and $\rho_a^B=|\beta_a\rangle\langle\beta_a|$. Adjoining the fixed label $s_0$ gives an exactly equivalent version of $B_N$.
+
+Write $R_N=(\rho_a^R)_{a=0}^2$, $B_N=(\rho_a^B)_{a=0}^2$ and
+
+$$
+\delta(E,F)=\inf_{\Phi\ {m CPTP}}\max_{a=0,1,2}\mathsf T(\Phi(\rho_a^E),\rho_a^F).
+\tag{258.3}
+$$
+
+The infimum allows arbitrary collective channels, including hypothesis-dependent output label probabilities induced by the same channel.
+
+**Theorem 258.1 (Exact binary equivalence and two directional linear orders).** Every two-hypothesis subexperiment of $R_N$ is exactly equivalent in both directions to the corresponding subexperiment of $B_N$, for every even $N$ and $0<b<1/2$. For any sequence of even $N\to\infty$ and $Nb\to\ell\in(0,\infty)$,
+
+$$
+\delta(R_N,B_N)=\Theta_\ell(N^{-1}),\qquad
+\delta(B_N,R_N)=\Theta_\ell(N^{-1}).
+\tag{258.4}
+$$
+
+The lower and upper constants can be chosen positive and finite for all sufficiently large terms of the sequence. An exact asymptotic coefficient is supplied below for the equal-prior three-state testing-risk gap, not for either optimal deficiency.
+
+## 259. Conditional cyclic Gram geometry and exact binary channels
+
+**Lemma 259.1 (The physical Gram matrices).** Set
+
+$$
+z=1-b+be^{2\pi i/3},\quad \alpha=\arg z,\quad g=|z|^N,\quad
+m_s=\#\{\nu:h_\nu=+1\},\quad \theta_s=(2m_s-N)\alpha.
+\tag{259.1}
+$$
+
+With inner products linear in the second argument, the Gram matrix of $(\phi_{0,s},\phi_{1,s},\phi_{2,s})$ is $G_g(\theta_s)$, with diagonal entries one, cyclic entries $(a,a+1\bmod3)$ equal to $ge^{i\theta_s}$, and predecessor entries their conjugates. The balanced Gram matrix is $G_g(0)>0$. The eigenvalues of $G_g(\theta)$ are
+
+$$
+1+2g\cos(\theta+2\pi k/3),\qquad k=0,1,2,
+\tag{259.2}
+$$
+
+in a fixed Fourier basis, up to an irrelevant ordering. On the actual label law,
+
+$$
+\mathbb E\theta_s=0,\quad
+\mathbb E\theta_s^2=N\alpha^2,\quad
+\mathbb E\theta_s^4=(3N^2-2N)\alpha^4.
+\tag{259.3}
+$$
+
+If $Nb\to\ell>0$, then $g\to g_*=e^{-3\ell/2}\in(0,1)$ and $N^2\alpha^2\to3\ell^2/4$.
+
+*Proof.* A positive-sign single-copy cyclic overlap is $z$; a negative-sign overlap is $\bar z$. The closing pair $2\to0$ has the same overlap since $e^{2\pi i(0-2)/3}=e^{2\pi i/3}$. Their products give (259.1). Diagonalization of the circulant gives (259.2); at zero its eigenvalues are $1+2g,1-g,1-g>0$. The signs under (258.2) are independent and fair, giving their second and fourth moments in (259.3). Finally $\log|z|/b\to-3/2$ and $\alpha/b\to\sqrt3/2$ by differentiating the logarithm at $b=0$. $\square$
+
+*Proof of the binary assertion in Theorem 258.1.* For a specified pair $a\ne a'$, every conditional pair has overlap modulus $g$, equal to that of the balanced pair. Multiply one vector by a scalar phase so that its pair Gram agrees with the balanced Gram. The map between their spans preserving these two vectors is an isometry. Read $s$, apply the conditional span isometry, and discard the label to simulate the balanced pair exactly. Conversely sample the complete string with probability $4^{-N}$ and apply the inverse span isometry. Extend each map by compression to its input span and a fixed-state reset on the orthogonal complement. These are single CPTP maps for the chosen pair and restore all physical labels and their conditional qubits. The maps may depend on the chosen pair; no one common exact map for all three hypotheses follows. $\square$
+
+## 260. The actual three-state POVM and its curved risk gap
+
+**Proposition 260.1 (Exact equal-prior optimal success).** Put $S(\theta)=\sqrt{G_g(\theta)}$ on actual conditional Gram matrices and
+
+$$
+Z_g(\theta)=\sum_{k=0}^2\sqrt{1+2g\cos(\theta+2\pi k/3)},\qquad
+P_g(\theta)=Z_g(\theta)^2/9.
+\tag{260.1}
+$$
+
+The optimal equal-prior success probabilities are
+
+$$
+P_{\rm succ}(R_N)=\mathbb E_sP_g(\theta_s),\qquad
+P_{\rm succ}(B_N)=P_g(0).
+\tag{260.2}
+$$
+
+*Proof.* For a conditional physical column map $X_s e_a=\phi_{a,s}$, take its polar partial isometry $U_s=X_sG_g(\theta_s)^{\dagger/2}$, where $\dagger$ denotes the supported inverse. Then $X_s=U_sS(\theta_s)$ and $U_s^*U_s$ is the support projection of $S$. An actual POVM on the physical span is
+
+$$
+E_{a,s}=U_s|e_a\rangle\langle e_a|U_s^*.
+\tag{260.3}
+$$
+
+Its sum is the projection onto the physical span; assign the orthogonal complement to any fixed outcome to make a POVM on the whole space. It gives success $d^2$, with $d=Z_g(\theta_s)/3$, because all diagonal entries of the square root of a circulant are $d$. For optimality work in the supported coordinate realization. The operator $Y=dS/3$ is dual feasible for the equal-prior discrimination problem:
+
+$$
+Y\succeq\tfrac13S|e_a\rangle\langle e_a|S.
+\tag{260.4}
+$$
+
+On the support, conjugation by $S^{-1/2}$ reduces this to $dI\succeq|S^{1/2}e_a\rangle\langle S^{1/2}e_a|$, since the latter vector has squared norm $d$. On the kernel both sides vanish. Its dual trace is $d\operatorname{Tr}(S)/3=d^2$. This proves optimality, including rank drops in conditional tails. Measure the orthogonal physical label first and use (260.3) in each branch. As the weights $p_s$ are the same under every hypothesis, independent branch optima give the first formula; the balanced formula is the same calculation at zero. $\square$
+
+**Theorem 260.2 (Exact testing-risk coefficient).** Let $A=1+2g$, $B=1-g$. Then
+
+$$
+\begin{aligned}
+Z_g'(0)&=0,\\
+Z_g''(0)&=-\frac g{\sqrt A}+\frac g{\sqrt B}-\frac{3g^2}{2B^{3/2}}<0,\\
+P_g''(0)&=\frac{2Z_g(0)Z_g''(0)}9<0.
+\end{aligned}
+\tag{260.5}
+$$
+
+Along the sequence of Theorem 258.1,
+
+$$
+\lim N\,[P_{\rm succ}(B_N)-P_{\rm succ}(R_N)]
+=-\frac{3\ell^2}{8}P_{g_*}''(0)>0.
+\tag{260.6}
+$$
+
+This is also the limiting coefficient for $N$ times the optimal error-risk difference $e(R_N)-e(B_N)$ at equal priors, and is a lower-bound coefficient for $\delta(R_N,B_N)$.
+
+*Proof.* Differentiate (260.1) at zero to get (260.5). The strict inequality follows from
+
+$$
+\frac1{\sqrt B}-\frac1{\sqrt A}
+=\frac12\int_B^A u^{-3/2}\,du
+<\frac{3g}{2B^{3/2}}.
+\tag{260.7}
+$$
+
+For $g$ in a fixed compact neighborhood of $g_*$ choose a uniform radius $r>0$ on which all three eigenvalues are bounded below and the first three derivatives are bounded. The tail $|\theta_s|>r$ has probability $O_\ell(N^{-2})$ by the fourth moment. Its contribution to $\mathbb E\theta_s^2$ is bounded by $r^{-2}\mathbb E\theta_s^4=O_\ell(N^{-2})$. Taylor's theorem on the complementary event and $\mathbb E|\theta_s|^3\le(\mathbb E\theta_s^4)^{3/4}$ yield
+
+$$
+P_g(0)-\mathbb E P_g(\theta_s)
+=-\tfrac12P_g''(0)N\alpha^2+O_\ell(N^{-3/2}).
+\tag{260.8}
+$$
+
+Lemma 259.1 proves the limit. Compose any channel from $R_N$ to $B_N$ with the optimal balanced POVM. A maximal half-trace error $e$ changes its equal-prior success by at most $e$, giving $\delta(R_N,B_N)\ge P_{\rm succ}(B_N)-P_{\rm succ}(R_N)$. This decision bound supplies no reverse-direction lower bound, and no equality with optimal deficiency is asserted. $\square$
+
+## 261. Common polar-isometry channels in both directions
+
+**Proposition 261.1 (Two directional upper bounds).** Along the sequence of Theorem 258.1 there are common CPTP maps for the three hypotheses with error $C_\ell/N$ in each direction.
+
+*Proof.* For the forward map read $s$ and compress its physical span through $U_s^*$ into the common coordinate space $\mathbb C^3$, with a fixed reset on the orthogonal complement. It sends $\phi_{a,s}$ exactly to $S(\theta_s)e_a$. Let $U_B=X_BG_g(0)^{-1/2}$, where $X_Be_a=\beta_a$; this is an isometry on $\mathbb C^3$. Discard the label and apply $U_B$. Thus its output on hypothesis $a$ is the image under a fixed isometry of the average column projector
+
+$$
+\mathbb E_s\bigl[S(\theta_s)|e_a\rangle\langle e_a|S(\theta_s)\bigr].
+\tag{261.1}
+$$
+
+On $|\theta_s|\le r$ these projectors have uniformly bounded second derivatives in trace norm, using the fixed Fourier eigenbasis and the local positive eigenvalue bounds. The involution flipping every $j_\nu$ preserves $p_s$, sends $\theta_s$ to $-\theta_s$, and preserves this event; its first-order term cancels in the average. The residual is $O(\mathbb E\theta_s^2)=O_\ell(N^{-1})$. The tail contributes $O_\ell(N^{-2})$, since each column projector has trace one. Compare with $S(0)|e_a\rangle\langle e_a|S(0)$ and apply $U_B$. This proves the forward bound. It is the averaged channel that has this error; individual conditional strings need not have error $O(N^{-1})$.
+
+For the reverse map use the full physical strings and a coherent label copy:
+
+$$
+\chi_a=\sum_s\sqrt{p_s}|s\rangle_F|s\rangle_E|\phi_{a,s}\rangle.
+\tag{261.2}
+$$
+
+Their Gram matrix $\bar G=\mathbb E G_g(\theta_s)$ has cyclic entries $g\mathbb E\cos\theta_s$, since the phase law is symmetric. Hence
+
+$$
+\|\bar G-G_g(0)\|\le Cg\mathbb E\theta_s^2=O_\ell(N^{-1}).
+\tag{261.3}
+$$
+
+Both are positive definite with spectra bounded below for large $N$. Let $X_Fe_a=\chi_a$ and $U_F=X_F\bar G^{-1/2}$. This is an isometry. On the balanced physical span apply the isometry $U_FU_B^*$, completing it to a CPTP channel with a fixed reset on the orthogonal complement. Its output vector before discarding $E$ is
+
+$$
+U_F\sqrt{G_g(0)}e_a,
+\qquad
+\chi_a=U_F\sqrt{\bar G}e_a.
+\tag{261.4}
+$$
+
+The two Gram matrices commute in the fixed Fourier basis and have a common positive lower eigenvalue bound, so scalar square-root Lipschitz continuity gives
+
+$$
+\|\sqrt{\bar G}-\sqrt{G_g(0)}\|\le C_\ell\|\bar G-G_g(0)\|=O_\ell(N^{-1}).
+\tag{261.5}
+$$
+
+Their column-vector distance bounds their pure-state half-trace distance. Discarding $E$ sends $|\chi_a\rangle\langle\chi_a|$ exactly to (258.2), with both physical labels in their full iid law, proving the reverse bound by contraction. The constructed approximate channel itself is allowed to have label probabilities depending on $a$. $\square$
+
+## 262. Quantitative reverse obstruction for arbitrary collective channels
+
+**Theorem 262.1 (Cyclic defect, including variable output probabilities).** For any CPTP map from $B_N$ to $R_N$ with maximal half-trace error $e$,
+
+$$
+\mathbb E_s|1-e^{3i\theta_s}|^2
+\le\left(8+\frac{216}{g}+\frac{288}{g^2}\right)e.
+\tag{262.1}
+$$
+
+No preservation of the target flag probabilities is assumed. In particular
+
+$$
+\liminf N\delta(B_N,R_N)
+\ge\frac{27\ell^2}{4(8+216e^{3\ell/2}+288e^{3\ell})}>0.
+\tag{262.2}
+$$
+
+*Proof.* Dephase the output labels, which fixes every target and cannot enlarge error. Choose one Stinespring isometry for this channel, common to all three pure balanced inputs, and write its unnormalized label branches as
+
+$$
+v_{a,s}=\phi_{a,s}\otimes u_{a,s}+r_{a,s},\qquad
+(\langle\phi_{a,s}|\otimes I)r_{a,s}=0.
+\tag{262.3}
+$$
+
+Set $X_{a,s}=\operatorname{Tr}_E|v_{a,s}\rangle\langle v_{a,s}|$ and $\epsilon_{a,s}=\|X_{a,s}-p_s|\phi_{a,s}\rangle\langle\phi_{a,s}|\|_1$. Orthogonal output flags give $\sum_s\epsilon_{a,s}\le2e$. Testing the difference with the complementary projector and with the target projector, and compressing its off-diagonal column, respectively give
+
+$$
+\|r_{a,s}\|^2\le\epsilon_{a,s},\quad
+|\|u_{a,s}\|^2-p_s|\le\epsilon_{a,s},\quad
+\|(I\otimes\langle u_{a,s}|)r_{a,s}\|\le\epsilon_{a,s}.
+\tag{262.4}
+$$
+
+The last norm is exactly the trace norm of $(I-|\phi\rangle\langle\phi|)X_{a,s}|\phi\rangle\langle\phi|$. Normalization gives $\sum_s\|u_{a,s}\|^2\le1$.
+
+For each cyclic edge $i\to j=i+1\bmod3$ put
+
+$$
+D_{ij}=\tfrac12\sum_s\|u_{i,s}-e^{i\theta_s}u_{j,s}\|^2.
+\tag{262.5}
+$$
+
+The leading contribution to the real part of the Stinespring overlap is
+
+$$
+\frac g2\sum_s(\|u_{i,s}\|^2+\|u_{j,s}\|^2
+-\|u_{i,s}-e^{i\theta_s}u_{j,s}\|^2)\le g(1-D_{ij}).
+\tag{262.6}
+$$
+
+The full real overlap is exactly $\langle\beta_i,\beta_j\rangle=g$, because the common isometry preserves it. In the mixed term $\langle\phi_i\otimes u_i,r_j\rangle$, replace $u_i$ by $e^{i\theta_s}u_j$ plus its difference. Equation (262.4) bounds it by $\epsilon_{j,s}+\|u_i-e^{i\theta_s}u_j\|\|r_j\|$. In the other mixed term replace $u_j$ by $e^{-i\theta_s}u_i$ plus its difference and use the corresponding $i$ bound. On summing, the two direct terms cost at most $4e$, the two Cauchy–Schwarz terms at most $4\sqrt{eD_{ij}}$, and the residual-residual sum at most $2e$. Thus
+
+$$
+gD_{ij}\le6e+4\sqrt{eD_{ij}},\qquad
+D_{ij}\le\left(\frac{12}{g}+\frac{16}{g^2}\right)e,
+\tag{262.7}
+$$
+
+where the second inequality uses $4\sqrt{eD}\le(g/2)D+(8/g)e$.
+
+In each branch telescope the differences in (262.5) with successive multipliers $1,e^{i\theta_s},e^{2i\theta_s}$. Their sum is $(1-e^{3i\theta_s})u_{0,s}$. Squaring and using Cauchy–Schwarz gives
+
+$$
+\sum_s|1-e^{3i\theta_s}|^2\|u_{0,s}\|^2
+\le6(D_{01}+D_{12}+D_{20}).
+\tag{262.8}
+$$
+
+Replacing $\|u_{0,s}\|^2$ by $p_s$ costs at most $8e$, by (262.4) and $|1-e^{3i\theta_s}|^2\le4$. Substitute (262.7) to obtain (262.1). This explicitly accounts for hypothesis-dependent output probabilities and arbitrary mixed outputs of an unrestricted collective channel.
+
+Independence of the actual physical signs gives
+
+$$
+\mathbb E e^{3i\theta_s}=(\cos3\alpha)^N,\qquad
+N\mathbb E|1-e^{3i\theta_s}|^2=2N(1-(\cos3\alpha)^N)\longrightarrow\frac{27\ell^2}{4}.
+\tag{262.9}
+$$
+
+Here $N\alpha^2\to0$ and $N^2\alpha^2\to3\ell^2/4$; expanding the cosine and its $N$th power proves the limit. Taking the infimum in (262.1) and using $g\to g_*$ proves (262.2). Combine this bound with Proposition 261.1 and Theorem 260.2 to finish (258.4). $\square$
+
+## 263. Three-state input attribution and remaining scope
+
+The supplied [proof](../next-petz-three-hypothesis-phase-20261204/proof.txt) gives the exact physical Gram family, testing formula, curvature, binary equivalences and two upper channels. The first Pro [audit](../next-petz-three-hypothesis-phase-20261204/oracle-audit.txt) accepted the forward order and risk coefficient after clarifying the common-coordinate forward channel and the polar reverse channel, and correctly left a reverse order lower bound unproved by that first argument. Those channel clarifications are explicit in §261. The subsequent [reverse-lower.txt](../next-petz-three-hypothesis-phase-20261204/reverse-lower.txt) supplies the quantitative defect proof, independently checked in the second Pro [audit](../next-petz-three-hypothesis-phase-20261204/oracle-reverse-audit.txt), including variable output probabilities and the constants in (262.1). This later theorem supplies the missing reverse lower bound; the two audit scopes are kept distinct. The exact owner files are preserved and their hashes, together with those of the supplied numerical replay and output, are recorded in the input manifest. The numerical replay is finite evidence for the analytic coefficients, not the proof. No further Pro review of this editorial expansion is claimed.
+
+The result concerns exactly the three rank-one physical hypotheses (258.1), the complete iid four-label law (258.2), and a fixed balanced comparison for even $N$ with $Nb\to\ell\in(0,\infty)$. Every binary subexperiment has zero deficiencies exactly, while both three-hypothesis deficiencies have order $N^{-1}$. The exact curvature coefficient in (260.6) belongs to the testing-risk gap; (262.2) is an explicit lower bound, and neither is asserted to equal the optimal deficiency coefficient. This is a repository-derived use of standard pure-state Gram geometry, discrimination duality and Stinespring dilations. No external priority, general binary-versus-ternary theorem, arbitrary three-state label-erasure theorem, general Petz $C(2)$/$C(3)$ theorem, Lean verification, frozen coverage or official formal acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,40 @@
+**Theorem 260.2 (Exact testing-risk coefficient).** Let $A=1+2g$, $B=1-g$. Then
+
+$$
+\begin{aligned}
+Z_g'(0)&=0,\\
+Z_g''(0)&=-\frac g{\sqrt A}+\frac g{\sqrt B}-\frac{3g^2}{2B^{3/2}}<0,\\
+P_g''(0)&=\frac{2Z_g(0)Z_g''(0)}9<0.
+\end{aligned}
+\tag{260.5}
+$$
+
+Along the sequence of Theorem 258.1,
+
+$$
+\lim N\,[P_{\rm succ}(B_N)-P_{\rm succ}(R_N)]
+=-\frac{3\ell^2}{8}P_{g_*}''(0)>0.
+\tag{260.6}
+$$
+
+This is also the limiting coefficient for $N$ times the optimal error-risk difference $e(R_N)-e(B_N)$ at equal priors, and is a lower-bound coefficient for $\delta(R_N,B_N)$.
+
+*Proof.* Differentiate (260.1) at zero to get (260.5). The strict inequality follows from
+
+$$
+\frac1{\sqrt B}-\frac1{\sqrt A}
+=\frac12\int_B^A u^{-3/2}\,du
+<\frac{3g}{2B^{3/2}}.
+\tag{260.7}
+$$
+
+For $g$ in a fixed compact neighborhood of $g_*$ choose a uniform radius $r>0$ on which all three eigenvalues are bounded below and the first three derivatives are bounded. The tail $|\theta_s|>r$ has probability $O_\ell(N^{-2})$ by the fourth moment. Its contribution to $\mathbb E\theta_s^2$ is bounded by $r^{-2}\mathbb E\theta_s^4=O_\ell(N^{-2})$. Taylor's theorem on the complementary event and $\mathbb E|\theta_s|^3\le(\mathbb E\theta_s^4)^{3/4}$ yield
+
+$$
+P_g(0)-\mathbb E P_g(\theta_s)
+=-\tfrac12P_g''(0)N\alpha^2+O_\ell(N^{-3/2}).
+\tag{260.8}
+$$
+
+Lemma 259.1 proves the limit. Compose any channel from $R_N$ to $B_N$ with the optimal balanced POVM. A maximal half-trace error $e$ changes its equal-prior success by at most $e$, giving $\delta(R_N,B_N)\ge P_{\rm succ}(B_N)-P_{\rm succ}(R_N)$. This decision bound supplies no reverse-direction lower bound, and no equality with optimal deficiency is asserted. $\square$
+

@@ -1,0 +1,58 @@
+Three physical hypotheses distinguish random and balanced signs at order 1/N
+
+Use the actual four orthogonal physical labels (j,k) from the collapsing Petz family, with j in {+1,-1}, k in {0,1}, and h=j(-1)^k. The same physical label-erasure channel is a partial trace of j. Under hypothesis a in {0,1,2} use the conditional qubit
+
+  psi_(a,h) = sqrt(1-b)|0> + sqrt(b) exp(2 pi i a h/3)|1>.
+
+These are the actual rank-one endpoints M_c of the qubit family, with c=exp(2 pi i a h/3). In experiment R_N take N independent uniform physical labels. Conditional on their entire string s, use the tensor product of the displayed qubit vectors in the actual order. In experiment B_N, for even N, use the same physical qubits at a fixed string with N/2 positive signs and N/2 negative signs. Adjoining any fixed labels to B_N is equivalent to its qubit-only realization. The experiments are compared by the maximum half-trace error under the three specified hypotheses, minimized over all CPTP channels in the indicated direction. Thus the two-way statistical distance is max(delta(R_N,B_N),delta(B_N,R_N)).
+
+1. For even N and 0<b<1/2, every two-hypothesis subexperiment of R_N is exactly equivalent to the corresponding subexperiment of B_N.
+2. If N b -> ell in (0,infty) with N even, there are positive constants c_ell,C_ell with
+  c_ell/N <= delta(R_N,B_N) <= C_ell/N,
+  delta(B_N,R_N) <= C_ell/N
+for all sufficiently large N. The balanced triplet has strictly larger equal-prior optimal success at this scale, with an explicit limiting coefficient for the gap.
+3. If every exact label of R_N could be restored from B_N in an exact three-hypothesis simulation, its conditional Gram phases would agree with the balanced phases modulo 2 pi. They fail this condition for large N. The upper bound in the reverse direction uses one channel with a coherent auxiliary copy of the label followed by dephasing. It need not approximate each conditioned input independently.
+
+A. Exact conditional geometry
+
+Put z=1-b+b exp(2 pi i/3), g=|z|^N and theta_s=(2m_s-N) arg z, where m_s counts positive signs in s. Give each conditional triple column vectors indexed 0,1,2. Its Gram matrix G_g(theta_s) has diagonal ones, entries g exp(i theta_s) at cyclic successor positions (a,a+1 mod 3), and their conjugates at predecessor positions. This includes the cyclic closing pair since exp(2 pi i(0-2)/3)=exp(2 pi i/3). The matrix for the balanced triple is G_g(0). The matrix is circulant with eigenvalues 1+2g cos(theta_s+2 pi k/3), k=0,1,2. Since g<1, G_g(0) is positive definite. A pair chosen from a triple always has overlap modulus g. For any given pair, the conditional common Gram isometry, after an irrelevant phase change, maps between its span and the span of the balanced pair. Tensorial physical labels can be sampled and recovered with their true law. Every pair is therefore statistically equivalent, in both directions, using channels which may depend on the chosen pair.
+
+At N b tending to ell, g tends to g_*=exp(-3ell/2) in (0,1). The signed sum 2m_s-N is a sum of N independent fair signs. With alpha=arg z, it has
+  E theta_s=0,  E theta_s^2=N alpha^2,  E theta_s^4=(3N^2-2N)alpha^4.
+The argument satisfies alpha/b -> sqrt(3)/2 by the elementary differentiable logarithm at z=1, so N^2 alpha^2 -> 3ell^2/4. The maximum |theta_s| stays bounded on this sequence.
+
+B. Identification of the exact three-state testing risk
+
+For a given s, the vectors with Gram G_g(theta_s) can be identified isometrically with the columns of the positive square root of G_g(theta_s). Its diagonal entries are the same real number d(theta_s)=Tr(sqrt(G_g(theta_s)))/3, since the square root of a circulant commutes with cyclic shift. Write S(theta)=sqrt(G_g(theta)), and D_a=|S(theta)e_a><S(theta)e_a|. The measurement with coordinate projections e_a has success d(theta)^2. This is optimal: Y=d(theta) S(theta)/3 is a feasible dual operator for the equal-prior state discrimination SDP, because d(theta)S(theta) >= S(theta)|e_a><e_a|S(theta). Indeed on the support of S(theta), conjugate the inequality by its inverse square root and use ||S(theta)^(1/2)e_a||^2=d(theta). The kernel does not affect the inequality. Its dual trace is d(theta)^2. This proves the exact success formula
+
+  P_g(theta)=(sum_(k=0)^2 sqrt(1+2g cos(theta+2 pi k/3)))^2/9
+
+at each physical string, including rank drop. The optimal success for R_N is the average of P_g(theta_s) because the physical strings form orthogonal output flags with the same probabilities under the hypotheses. The optimum for B_N is P_g(0). In each pairwise problem one instead obtains identical risks for both experiments by the exact pair equivalence in A.
+
+C. Strictly curved phase dependence and the sharp risk gap
+
+Let Z_g(theta)=Tr sqrt(G_g(theta)), A=1+2g, B=1-g. Its derivative at zero vanishes, and direct differentiation gives
+
+  Z_g''(0) = -g/sqrt(A) + g/sqrt(B) - 3g^2/(2 B^(3/2)) < 0.
+
+The inequality follows by expressing 1/sqrt(B)-1/sqrt(A) as the integral of (1/2)x^(-3/2) on [B,A] and bounding strictly by (3g/2) B^(-3/2). Thus P_g''(0)=2 Z_g(0)Z_g''(0)/9<0. For g in a fixed compact neighborhood of g_* choose a common small radius r>0 about zero where all eigenvalues are strictly positive and the first three derivatives of P_g are uniformly bounded. On |theta_s|>r, the probability is O(E theta_s^4)=O(N^-2), and the contribution of theta_s^2 is at most E theta_s^4/r^2. On |theta_s|<=r, Taylor's theorem and E|theta_s|^3 <= (E theta_s^4)^(3/4) give
+  P_g(0)-E_s P_g(theta_s) = -(1/2) P_g''(0) N alpha^2 + O_ell(N^-3/2).
+It follows that N times the gap tends to
+  -(3ell^2/8) P_(g_*)''(0) > 0.
+For any channel from R_N to B_N with maximal half-trace error e, composing it with the optimal balanced test loses at most e of equal-prior success, by the variational trace norm bound for effects. The risk gap is thus a lower bound on delta(R_N,B_N).
+
+D. Two-way channels of order 1/N
+
+In the forward direction, read s and use the conditional coordinate isometry to the columns S(theta_s)e_a above in one common coordinate space C^3. Extend each span isometry to a CPTP channel by filling its orthogonal complement with any fixed output. Discard the label. Use a fixed isometry from C^3 to the physical balanced span sending S(0)e_a to the balanced physical vector for a. This last isometry is the same for all s. For g near g_* and |theta_s|<=r the column projectors are analytic functions of theta_s with second derivative uniformly bounded in trace norm, since the eigenbasis is the fixed discrete Fourier basis and the eigenvalues there stay bounded below. Their first-order terms average to zero because the label involution simultaneously flips all signs, sends theta_s to -theta_s, and preserves the small-angle event. The missing tail contributes O(N^-2) by the fourth moment. The half-trace error to the corresponding balanced column projectors is O(E theta_s^2)=O_ell(N^-1), and these projectors map exactly to B_N by the common Gram isometry.
+
+For the reverse direction, write the true conditional physical product vector as phi_(a,s) and set
+  chi_a = sum_s sqrt(p_s) |s>_F |s>_E |phi_(a,s)>.
+Here F is the required output label and E is a copy discarded at the end. The Gram matrix bar_G of this triple is the average of G_g(theta_s), and its cyclic off-diagonal entries are g E cos(theta_s). Since 1-cos theta<=theta^2/2, ||bar_G-G_g(0)||<= g E theta_s^2 up to a numerical dimension constant. Both matrices are uniformly positive for sufficiently large N. For a rank-three column map X, its polar isometry is U_X=X(X*X)^(-1/2), so X=U_X sqrt(X*X). Take X_bal and X_flag to have the balanced physical vectors and chi_a as their columns, respectively. The isometry U_flag U_bal* on the balanced span sends the a-th balanced vector to U_flag sqrt(G_g(0))e_a. Its difference from chi_a is U_flag (sqrt(G_g(0))-sqrt(bar_G))e_a. The two square roots differ by O(||bar_G-G_g(0)||) because they have the fixed Fourier eigenbasis and their eigenvalues are bounded below. Complete this span isometry to a channel on the balanced orthogonal complement. Discarding E produces the actual original physical label and qubits, with half-trace error O_ell(N^-1) by the pure-state norm bound and contraction. The same channel works for the three hypotheses.
+
+E. Exact obstruction to ancillary label restoration
+
+An exact channel from B_N to R_N would, after reading the label, have an instrument with probabilities p_s across all hypotheses and rank-one conditional outputs. In a Stinespring representation with an output label copy its conditional state vector has the form sqrt(p_s) phi_(a,s) tensor u_(a,s), with u_(a,s) of unit norm. Equality of the pairwise overlap magnitudes gives, for any a!=a',
+  g = |sum_s p_s <phi_(a,s),phi_(a',s)><u_(a,s),u_(a',s)>| <= sum_s p_s g = g.
+Equality in the finite triangle inequality and in each unit-vector overlap forces the three environment vectors to be parallel at each s. It also forces the environment-adjusted pair phases at each s to coincide with their balanced pair phases. On the product of the three cyclic overlaps, the three environmental phases cancel. Therefore every s of positive probability must have exp(3 i theta_s)=1. For large even N choose the actual strings with m_s=N/2+1. Then theta_s=2 alpha tends to zero and is strictly positive. The condition fails. The distinguishability obstruction is a cyclic phase, while all two-state overlap moduli and all prior-dependent binary risks agree exactly.
+
+Attribution and scope. This uses the previously established physical label h=j(-1)^k and the actual M_c qubit family, and standard discrimination duality for symmetric pure states, cyclic Gram matrices and coherent dilations. It compares the iid physical sign experiment to its balanced physical counterpart, with N even. The restriction to three pure boundary directions makes all pairwise comparisons exact. It quantifies one directional deficiency to leading order up to constants and gives a matching order for the symmetric comparison. It does not evaluate the leading coefficient of the deficiency itself or label-erasure deficiency of an arbitrary three-state family.

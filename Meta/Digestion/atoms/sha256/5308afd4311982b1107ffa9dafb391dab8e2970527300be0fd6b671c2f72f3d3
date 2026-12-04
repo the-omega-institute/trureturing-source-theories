@@ -1,0 +1,10 @@
+**Theorem 258.1 (Exact binary equivalence and two directional linear orders).** Every two-hypothesis subexperiment of $R_N$ is exactly equivalent in both directions to the corresponding subexperiment of $B_N$, for every even $N$ and $0<b<1/2$. For any sequence of even $N\to\infty$ and $Nb\to\ell\in(0,\infty)$,
+
+$$
+\delta(R_N,B_N)=\Theta_\ell(N^{-1}),\qquad
+\delta(B_N,R_N)=\Theta_\ell(N^{-1}).
+\tag{258.4}
+$$
+
+The lower and upper constants can be chosen positive and finite for all sufficiently large terms of the sequence. An exact asymptotic coefficient is supplied below for the equal-prior three-state testing-risk gap, not for either optimal deficiency.
+

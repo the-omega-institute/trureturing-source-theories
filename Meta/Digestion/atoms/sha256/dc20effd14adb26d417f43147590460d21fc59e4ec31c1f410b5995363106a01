@@ -1,0 +1,31 @@
+## 258. Three rank-one physical hypotheses: iid and balanced designs
+
+This increment uses the rank-one boundary of the physical qubit family (252.1) and the same actual labels as (255.1). Its comparison is between iid physical labels and a fixed balanced physical design. It does not identify the balanced design with the output of label erasure. The physical erasure of $j$ remains a partial trace; both labels are explicit in the iid experiment below.
+
+For $a\in\{0,1,2\}$, $h\in\{+1,-1\}$ and $0<b<1/2$, let
+
+$$
+\psi_{a,h}=\sqrt{1-b}|0\rangle+\sqrt b\,e^{2\pi i a h/3}|1\rangle.
+\tag{258.1}
+$$
+
+Its density is $M_{c,b}$ at $c=e^{2\pi i a h/3}$, hence is rank one. A physical label is $(j,k)\in\{\pm1\}\times\{0,1\}$ with $h=j(-1)^k$. For a complete ordered string $s=((j_1,k_1),\ldots,(j_N,k_N))$, put
+
+$$
+p_s=4^{-N},\quad h_\nu=j_\nu(-1)^{k_\nu},\quad
+\phi_{a,s}=\bigotimes_{\nu=1}^N\psi_{a,h_\nu},\qquad
+\rho_a^R=\sum_s p_s|s\rangle\langle s|\otimes|\phi_{a,s}\rangle\langle\phi_{a,s}|.
+\tag{258.2}
+$$
+
+Thus the full iid physical law, including both labels and their actual qubit correlations, is retained. For even $N$, choose a fixed ordered string $s_0$ with exactly $N/2$ signs of each type, for example $k_\nu=0$ throughout and $j_\nu=+1$ in the first half, $-1$ in the second. Define $\beta_a=\phi_{a,s_0}$ and $\rho_a^B=|\beta_a\rangle\langle\beta_a|$. Adjoining the fixed label $s_0$ gives an exactly equivalent version of $B_N$.
+
+Write $R_N=(\rho_a^R)_{a=0}^2$, $B_N=(\rho_a^B)_{a=0}^2$ and
+
+$$
+\delta(E,F)=\inf_{\Phi\ {m CPTP}}\max_{a=0,1,2}\mathsf T(\Phi(\rho_a^E),\rho_a^F).
+\tag{258.3}
+$$
+
+The infimum allows arbitrary collective channels, including hypothesis-dependent output label probabilities induced by the same channel.
+

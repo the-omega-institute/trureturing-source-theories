@@ -1,0 +1,43 @@
+**Proposition 261.1 (Two directional upper bounds).** Along the sequence of Theorem 258.1 there are common CPTP maps for the three hypotheses with error $C_\ell/N$ in each direction.
+
+*Proof.* For the forward map read $s$ and compress its physical span through $U_s^*$ into the common coordinate space $\mathbb C^3$, with a fixed reset on the orthogonal complement. It sends $\phi_{a,s}$ exactly to $S(\theta_s)e_a$. Let $U_B=X_BG_g(0)^{-1/2}$, where $X_Be_a=\beta_a$; this is an isometry on $\mathbb C^3$. Discard the label and apply $U_B$. Thus its output on hypothesis $a$ is the image under a fixed isometry of the average column projector
+
+$$
+\mathbb E_s\bigl[S(\theta_s)|e_a\rangle\langle e_a|S(\theta_s)\bigr].
+\tag{261.1}
+$$
+
+On $|\theta_s|\le r$ these projectors have uniformly bounded second derivatives in trace norm, using the fixed Fourier eigenbasis and the local positive eigenvalue bounds. The involution flipping every $j_\nu$ preserves $p_s$, sends $\theta_s$ to $-\theta_s$, and preserves this event; its first-order term cancels in the average. The residual is $O(\mathbb E\theta_s^2)=O_\ell(N^{-1})$. The tail contributes $O_\ell(N^{-2})$, since each column projector has trace one. Compare with $S(0)|e_a\rangle\langle e_a|S(0)$ and apply $U_B$. This proves the forward bound. It is the averaged channel that has this error; individual conditional strings need not have error $O(N^{-1})$.
+
+For the reverse map use the full physical strings and a coherent label copy:
+
+$$
+\chi_a=\sum_s\sqrt{p_s}|s\rangle_F|s\rangle_E|\phi_{a,s}\rangle.
+\tag{261.2}
+$$
+
+Their Gram matrix $\bar G=\mathbb E G_g(\theta_s)$ has cyclic entries $g\mathbb E\cos\theta_s$, since the phase law is symmetric. Hence
+
+$$
+\|\bar G-G_g(0)\|\le Cg\mathbb E\theta_s^2=O_\ell(N^{-1}).
+\tag{261.3}
+$$
+
+Both are positive definite with spectra bounded below for large $N$. Let $X_Fe_a=\chi_a$ and $U_F=X_F\bar G^{-1/2}$. This is an isometry. On the balanced physical span apply the isometry $U_FU_B^*$, completing it to a CPTP channel with a fixed reset on the orthogonal complement. Its output vector before discarding $E$ is
+
+$$
+U_F\sqrt{G_g(0)}e_a,
+\qquad
+\chi_a=U_F\sqrt{\bar G}e_a.
+\tag{261.4}
+$$
+
+The two Gram matrices commute in the fixed Fourier basis and have a common positive lower eigenvalue bound, so scalar square-root Lipschitz continuity gives
+
+$$
+\|\sqrt{\bar G}-\sqrt{G_g(0)}\|\le C_\ell\|\bar G-G_g(0)\|=O_\ell(N^{-1}).
+\tag{261.5}
+$$
+
+Their column-vector distance bounds their pure-state half-trace distance. Discarding $E$ sends $|\chi_a\rangle\langle\chi_a|$ exactly to (258.2), with both physical labels in their full iid law, proving the reverse bound by contraction. The constructed approximate channel itself is allowed to have label probabilities depending on $a$. $\square$
+
