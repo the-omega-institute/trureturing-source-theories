@@ -1,0 +1,11 @@
+**定理 5.2 (Complete exact recovery classification).** For the finite experiment of Theorem 5.1, the following are equivalent.
+
+- The total weighted Araki loss of the conditional preparations vanishes.
+- One normal preparation channel recovers all the $\omega_i$ from their measured columns.
+- The normalized Gram $A$ is a projection.
+- There is a partition of the outcomes into classes $C$ such that their effects on the corner have the form $E_i=(\pi_i/\pi_C)Q_C$ for $i\in C$, where $\pi_C=\sum_{i\in C}\pi_i$ and the $Q_C$ are mutually orthogonal centralizer projections summing to $s$.
+
+*Proof.* Zero loss gives exact recovery by Theorem 5.1 and the zero case of measured relative entropy. Any exact decoder preserves both the family and its reference mixture, so data processing both ways yields zero loss. If the loss vanishes, the measured relative-entropy bound gives $K=T$, or $BA=A$. Then $B$ acts as the identity on the range of $A$. From $0\preceq B\preceq A\preceq I$, $A$ also acts as the identity there, so it is a projection.
+
+Conversely assume $A$ is a projection. Split the labels into the connected components of the undirected graph of positive entries of $G$. The reversible transition in each component has a simple unit eigenvalue by the Dirichlet quadratic form. With idempotence this makes its Gram block rank one. Therefore the vectors $\Delta^{1/4}E_i\xi/\pi_i$ agree within each class. Injectivity of $\Delta^{1/4}$ and separation by $\xi$ give $E_i/\pi_i=E_j/\pi_j$ within the class. Let $Q_C=\sum_{i\in C}E_i$. Write $\Omega_C=\sum_{i\in C}\pi_i\omega_i$. The measured probabilities give $\Omega_C(Q_C)=\pi_C$ and $\Omega_{C'}(Q_C)=0$ for $C'\ne C$. The support of $\Omega_C$ lies in the unit eigenspace of $Q_C$, and the other supports lie in its kernel. These supports span the corner because their sum of functionals is faithful. Thus $Q_C$ is the support projection of $\Omega_C$, and the $Q_C$ are mutually orthogonal. The mixture $\phi=\sum_C\Omega_C$ is block diagonal across them, making each $Q_C$ centralizer-fixed. This proves the stated representation. Conversely the displayed effects split a centralizer PVM into proportional subeffects. The posterior state is identical within a class and supported on its projection. Observing any label of the class allows the common posterior state to be prepared exactly.
+
