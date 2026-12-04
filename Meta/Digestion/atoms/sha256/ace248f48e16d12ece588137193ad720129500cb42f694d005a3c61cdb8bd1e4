@@ -1,0 +1,11 @@
+**Theorem 264.1 (True-loss drift on the common product chart).** There is a finite $C_{\rm chart}=C_{\rm chart}(n,c,C)$ such that every experiment and every grouping just specified satisfy
+
+$$
+\sum_b\beta_b\|W_b\|_1
+\le C_{\rm chart}r\sqrt{[1+\operatorname{TV}(\alpha,\beta)]\Delta}
+\le\sqrt2 C_{\rm chart}r\sqrt\Delta.
+\tag{264.3}
+$$
+
+The constant is independent of the number of original external labels, every individual $w_i$, all positive spectral minima, $b$, $\eta$ and $1-\eta^2$. It may depend on the fixed physical core size $n$ and the chart bounds $c,C$. Sections 265–267 prove the theorem; §268 establishes a dimension-explicit signed partition and §269 proves the completed-decoder consequence.
+

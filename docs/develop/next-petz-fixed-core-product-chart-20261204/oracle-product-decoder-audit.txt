@@ -1,0 +1,304 @@
+Audit verdict: the dimension-dependent decoder transfer is correct, subject to the stated recovery-map and strict-loss hypothesesMathematical audit: acceptSections 3 and 4 provide a valid finite-dimensional completion of the earlier coercivity/Jensen argument. In particular, the construction does not require a lower bound on any  $w_i$ , a uniform lower spectral bound beyond the fixed chart parameter  $c$ , or a bound on the original number of reference labels.The key point is that the two partitions control different errors:The reference-coordinate partition controls the variation of the physical Petz decoder.The signed-residual partition controls the failure of the conditional source to coincide with its ordinary recovery benchmark.Their common refinement retains both estimates. The completed decoder then transports the benchmark exactly, rather than approximately.I will check the individual steps and distinguish genuine identities from the hypotheses on which they depend.1. Label and retained-loss decompositionWrite
+$$\ell_j=\frac{\alpha_j}{\beta_j},\qquad
+p_j=\operatorname{Tr}_K\rho_j,\qquad
+P=\sum_j\alpha_jp_j.$$
+The decomposition
+$$\boxed{
+\Delta=I+D(\alpha\Vert\beta)+\chi
+}$$
+with
+$$I=\sum_j\alpha_j
+\left[D(\rho_j\Vert T_j)-D(p_j\Vert Q)\right],$$
+and
+$$\chi=\sum_j\alpha_jD(p_j\Vert P)$$
+is exact.Indeed, the block-diagonal relative entropy chain rule gives
+$$D(\rho\Vert\sigma)
+=D(\alpha\Vert\beta)
++\sum_j\alpha_jD(\rho_j\Vert T_j).$$
+The retained marginal contribution is
+$$D(P\Vert Q)
+=\sum_j\alpha_jD(p_j\Vert Q)-\chi,$$
+because  $Q$  is the common retained reference marginal.Subtracting establishes the identity.All three terms are nonnegative: $D(\alpha\Vert\beta)\geq0$ . $I\geq0$  by data processing under  $\operatorname{Tr}_K$ . $\chi\geq0$  by convexity of relative entropy.This decomposition is particularly important because it preserves the original two different label distributions. Replacing  $\alpha$  with  $\beta$  in the conditional source average would invalidate the subsequent decoder calculation.2. The signed residual estimateSet
+$$Y_j=\Phi(T_j),\qquad F_j=\ell_j\rho_j-Y_j.$$
+The asserted residual inequality is valid provided the benchmark map has the stated Petz interpretation:
+$$Y_j=\mathcal R_{T_j}(P),$$
+where  $\mathcal R_{T_j}$  is CPTP and
+$$\mathcal R_{T_j}(p_j)$$
+is the ordinary recovery of the actual conditional marginal.The decomposition is
+$$\begin{aligned}
+F_j={}&(\ell_j-1)\rho_j\\
+&+\ell_j\big(\rho_j-\mathcal R_{T_j}(p_j)\big)\\
+&+\ell_j\big(\mathcal R_{T_j}(p_j)
+-\mathcal R_{T_j}(P)\big).
+\end{aligned}$$
+Consequently,
+$$\begin{aligned}
+\|F_j\|_1\leq{}&
+|\ell_j-1|\\
+&+\ell_j\|\rho_j-\mathcal R_{T_j}(p_j)\|_1\\
+&+\ell_j\|p_j-P\|_1.
+\end{aligned}$$
+This also works at  $\ell_j=0$ : the first term is one and  $F_j=-Y_j$ .The first-moment constantThe claimed
+$$B_0=\sqrt{C_0+4}$$
+is correct. It is worth checking the combination, since simply applying three-term Cauchy–Schwarz would give a worse constant.Pinsker and the label divergence give
+$$\sum_j\beta_j|\ell_j-1|
+\leq\sqrt{2D(\alpha\Vert\beta)}.$$
+The retained-qubit recovery inequality gives
+$$\sum_j\beta_j\ell_j
+\|\rho_j-\mathcal R_{T_j}(p_j)\|_1
+\leq\sqrt{C_0 I},$$
+because  $\beta_j\ell_j=\alpha_j$ .Similarly,
+$$\sum_j\beta_j\ell_j\|p_j-P\|_1
+\leq\sqrt{2\chi}.$$
+Combining the first and third estimates first,
+$$\sqrt{2D}+\sqrt{2\chi}
+\leq2\sqrt{D+\chi}.$$
+Then two-term Cauchy–Schwarz yields
+$$\boxed{
+\sum_j\beta_j\|F_j\|_1
+\leq\sqrt{C_0+4}\sqrt{\Delta}.
+}$$
+This avoids an unnecessary dimension-dependent constant.The argument requires the retained-qubit recovery inequality with constant  $C_0$  to hold for every actual  $p_j,T_j$ , not merely for the product anchor. That is the supplied recovery hypothesis, and it is the correct point at which the retained dimension two enters.3. Second moment and tail partitionThis is the most important technical part of the new construction. I find the estimates correct.3.1 Regular label regionFor  $\ell\leq\Lambda$ , Taylor's theorem and
+$$h''(t)=\frac1t$$
+give
+$$|\ell-1|^2\leq2\Lambda h(\ell).$$
+This includes  $\ell=0$  by continuity.Squaring the three-term residual estimate gives
+$$\|F_j\|_1^2
+\leq3\left(
+|\ell_j-1|^2
++\ell_j^2 R_j^2
++\ell_j^2\|p_j-P\|_1^2
+\right),$$
+where
+$$R_j=\|\rho_j-\mathcal R_{T_j}(p_j)\|_1.$$
+The important weight conversion is
+$$\beta_j\ell_j^2=\alpha_j\ell_j
+\leq\Lambda\alpha_j.$$
+Therefore,
+$$\sum_{\ell_j\leq\Lambda}
+\beta_j\ell_j^2R_j^2
+\leq\Lambda C_0 I,$$
+and
+$$\sum_{\ell_j\leq\Lambda}
+\beta_j\ell_j^2\|p_j-P\|_1^2
+\leq2\Lambda\chi.$$
+The first term contributes at most  $2\Lambda D(\alpha\Vert\beta)$ .Thus
+$$\boxed{
+\sum_{\ell_j\leq\Lambda}
+\beta_j\|F_j\|_1^2
+\leq3\Lambda C_0\Delta.
+}$$
+Here we use  $C_0\geq2$ , which holds for the supplied value.There is no missing factor of  $\ell_j$ : it is precisely the conversion above that makes the argument work.3.2 Large likelihood-ratio tailSince  $Y_j,\rho_j$  are states,
+$$\|F_j\|_1\leq\ell_j+1.$$
+For  $\ell_j>\Lambda\geq3$ ,
+$$\ell_j+1\leq2(\ell_j-1).$$
+Also,
+$$h(\ell)\geq
+(\log\Lambda-1)(\ell-1).$$
+Hence
+$$\boxed{
+\sum_{\ell_j>\Lambda}
+\beta_j\|F_j\|_1
+\leq\frac{2\Delta}{\log\Lambda-1}.
+}$$
+This is an  $L^1$  tail estimate, not an  $L^2$  estimate. That distinction is essential because no second-moment bound is available uniformly on the unbounded likelihood-ratio region.3.3 Large residual tailOn the remaining region, Markov's inequality gives
+$$\begin{aligned}
+&\sum_{\substack{\ell_j\leq\Lambda\\
+\|F_j\|_1>M\sqrt\Delta}}
+\beta_j\|F_j\|_1\\
+&\qquad\leq
+\frac{3\Lambda C_0}{M}\sqrt\Delta.
+\end{aligned}$$
+The proposed choices
+$$\log\Lambda-1\geq\frac{8\sqrt{D_*}}z,
+\qquad
+M\geq\frac{12\Lambda C_0}z$$
+therefore give at most
+$$\frac z4\sqrt\Delta$$
+for each tail.Both choices are independent of the number of labels.3.4 Covering countThe Hermitian matrices on a complex  $d$ -dimensional space form a real vector space of dimension
+$$d^2.$$
+The remaining normalized residuals
+$$F_j/\sqrt\Delta$$
+belong to the trace-norm ball of radius  $M$ .A maximal  $z/2$ -separated packing covers this ball at radius  $z/2$ . The standard volumetric argument gives
+$$N_{\mathrm{regular}}
+\leq
+\left(1+\frac{4M}{z}\right)^{d^2}.$$
+Adding the common zero representative for both tails,
+$$\boxed{
+N_{\mathrm{res}}
+=
+1+\left(1+\frac{4M}{z}\right)^{(2n)^2}.
+}$$
+The counting argument is valid for the trace norm, even though the norm is not Euclidean. Volumetric packing applies to any norm in finite dimension.3.5 Refinement factorThe initial weighted approximation error is at most
+$$z\sqrt\Delta:$$
+ $z/2$  from the two tails together and  $z/2$  from the regular cover.Now consider any refinement of the residual partition. Let  $R_b$  be the original representative for the parent cell, and let  $\overline F_a$  be the actual weighted mean in a refined subcell.The triangle inequality gives
+$$\begin{aligned}
+\sum_{j\in a}\beta_j
+\|F_j-\overline F_a\|_1
+&\leq
+\sum_{j\in a}\beta_j\|F_j-R_b\|_1\\
+&\quad+\beta_a\|\overline F_a-R_b\|_1\\
+&\leq
+2\sum_{j\in a}\beta_j\|F_j-R_b\|_1.
+\end{aligned}$$
+Summing,
+$$\boxed{
+\sum_j\beta_j\|F_j-\overline F_{g(j)}\|_1
+\leq2z\sqrt\Delta.
+}$$
+This is the correct factor for the later decoder estimate.Section 3 passes.4. Reference-coordinate partitionEach normalized block
+$$G_{j,i}=\alpha_{j,i}I+v_{j,i}\cdot\sigma$$
+is Hermitian  $2\times2$ .There are  $n$  blocks, each with four real coordinates. Thus the ambient real dimension is  $4n$ .The operator-norm bounds imply
+$$\|G_j\|_{\max}\leq C.$$
+A maximal  $r/2$ -separated set gives a covering by diameter- $r$  cells, with
+$$\boxed{
+N_G\leq
+\left(1+\frac{4C}{r}\right)^{4n}.
+}$$
+The constraints
+$$cI\leq G_{j,i}\leq CI$$
+only shrink the set being covered. They do not increase the count.Refining by the residual partition produces at most
+$$N_GN_{\mathrm{res}}$$
+cells.Importantly, this refinement does not destroy the residual estimate: the refinement inequality established in Section 3 applies precisely to this situation.5. The completed physical decoderThis is the central success of Section 4.Let
+$$S_b=\sum_{j\in b}\lambda_jT_j,
+\qquad
+\lambda_j=\frac{\beta_j}{\beta_b}.$$
+Since every  $T_j$  has retained marginal  $Q$ ,
+$$\operatorname{Tr}_K S_b=Q.$$
+Moreover,
+$$cB\leq S_b\leq CB.$$
+Thus  $S_b$  is faithful on the physical core.Define
+$$V_j=T_j^{1/2}S_b^{-1/2}.$$
+Then
+$$\begin{aligned}
+\sum_{j\in b}\lambda_jV_j^*V_j
+&=
+S_b^{-1/2}
+\left(\sum_{j\in b}\lambda_jT_j\right)
+S_b^{-1/2}\\
+&=I.
+\end{aligned}$$
+Therefore the branches
+$$K_j=\sqrt{\lambda_j}V_j$$
+form a complete decoder instrument.This is an exact identity, not an approximate completeness statement.Exact benchmark transportFor the Petz benchmark associated with the common retained marginal  $Q$ , write
+$$\Phi(T)
+=
+T^{1/2}
+\left(Q^{-1/2}PQ^{-1/2}\right)
+T^{1/2}.$$
+The same formula applies to  $S_b$ . Therefore
+$$\begin{aligned}
+V_j\Phi(S_b)V_j^*
+&=
+T_j^{1/2}S_b^{-1/2}
+\Phi(S_b)
+S_b^{-1/2}T_j^{1/2}\\
+&=
+T_j^{1/2}
+\left(Q^{-1/2}PQ^{-1/2}\right)
+T_j^{1/2}\\
+&=\Phi(T_j).
+\end{aligned}$$
+Thus
+$$\boxed{V_j\Phi(S_b)V_j^*=\Phi(T_j).}$$
+This is the decisive exactness property. It is not enough merely to show that  $V_j$  approximately preserves the reference; the exact Petz congruence is what allows the benchmark to be transported back without introducing an additional error.Source decompositionThe actual coarse-grained source, normalized relative to the coarse reference weight  $\beta_b$ , is
+$$\begin{aligned}
+\sum_{j\in b}\lambda_j\ell_j\rho_j
+&=\sum_{j\in b}\lambda_j(Y_j+F_j)\\
+&=\Phi(S_b)+F_b+W_b,
+\end{aligned}$$
+where
+$$F_b=\sum_{j\in b}\lambda_jF_j,$$
+and
+$$W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b).$$
+This identity preserves the original source weights:
+$$\beta_b\lambda_j\ell_j=\alpha_j.$$
+It is therefore the correct source decomposition for the completed decoder.6. Decoder error: all three termsSubtracting the original source from the decoded compressed source and using exact benchmark transport gives the three contributions
+$$\begin{aligned}
+q_{\mathrm{dec}}
+\leq{}&
+\sum_j\beta_j\|F_j-F_{g(j)}\|_1\\
+&+\text{conjugation error}\\
+&+\text{Jensen drift}.
+\end{aligned}$$
+Here  $F_{g(j)}$  is the actual conditional residual mean.First termSection 3 gives
+$$E_{\mathrm{res}}\leq2z\sqrt\Delta.$$
+Second termFor
+$$\|V_j-I\|\leq v_r,$$
+we have
+$$\begin{aligned}
+\|V_jFV_j^*-F\|_1
+&\leq
+\|(V_j-I)FV_j^*\|_1
++\|F(V_j^*-I)\|_1\\
+&\leq(2v_r+v_r^2)\|F\|_1.
+\end{aligned}$$
+Thus
+$$E_{\mathrm{conj}}
+\leq
+B_0(2+v_r)v_r\sqrt\Delta,$$
+using
+$$\sum_b\beta_b\|F_b\|_1
+\leq\sum_j\beta_j\|F_j\|_1
+\leq B_0\sqrt\Delta.$$
+The stated relative-order estimate
+$$v_r=\frac{\sqrt{6d}\,r}{c}$$
+is the appropriate dimension-dependent estimate, provided (193.16) is applied to the max-block operator norm perturbation and the common lower bound  $cB$ .Third termThe new heterogeneous Jensen estimate gives
+$$E_{\mathrm{Jensen}}
+\leq
+C_{\mathrm{chart}}r
+\sqrt{(1+\operatorname{TV}(\alpha,\beta))\Delta}.$$
+Since
+$$\operatorname{TV}(\alpha,\beta)\leq1,$$
+we obtain
+$$E_{\mathrm{Jensen}}
+\leq\sqrt2 C_{\mathrm{chart}}r\sqrt\Delta.$$
+Putting the terms together,
+$$\boxed{
+q_{\mathrm{dec}}
+\leq
+\left[
+2z+\sqrt2C_{\mathrm{chart}}r
++B_0(2+v_r)v_r
+\right]\sqrt\Delta.
+}$$
+This reproduces the proposed bound.There is no fourth error term from completing the decoder: completeness is exact.7. Environment dimension and independence of small weightsThe number of coarse cells is bounded by
+$$N_GN_{\mathrm{res}}.$$
+The compressed environment retains the  $n$ -dimensional classical  $K$  register and the coarse cell label. Consequently its dimension is bounded by
+$$\boxed{
+D_{\mathrm{env}}
+\leq
+n
+\left(1+\frac{4C}{r}\right)^{4n}
+\left[
+1+\left(1+\frac{4M}{z}\right)^{4n^2}
+\right].
+}$$
+This is finite and depends only on
+$$n,\ c,\ C,\ z,\ r,\ D_*.$$
+In particular, it does not depend on:The number of original reference labels. $\min_i w_i$ .Any individual minimum eigenvalue of  $T_j$ .The retained coherence parameter  $\eta$ .The retained bias parameter  $b$ .The distinction concerning spectral collapse is important.Although the physical blocks have eigenvalues that can become arbitrarily small as  $w_i\to0$  or  $b\to0$ , the normalized coordinates satisfy
+$$cI\leq G_{j,i}\leq CI.$$
+All packing and relative-order estimates operate in these normalized coordinates. The decoder uses the actual positive square roots, but its stability is controlled by the relative comparison with the common mean, not by an absolute minimum eigenvalue.This is exactly the mechanism needed to avoid spectral-floor dependence.8. Strict-score transferChoose  $z,r>0$  sufficiently small that
+$$2z+\sqrt2C_{\mathrm{chart}}r
++B_0(2+v_r)v_r
+\leq a_*.$$
+The choice is possible because the expression tends to zero as  $z,r\to0$ .Thus
+$$q_{\mathrm{dec}}\leq a_*\sqrt\Delta.$$
+The compression channel preserves both physical retained marginals and data processing gives
+$$0\leq\Delta_T\leq\Delta.$$
+Let
+$$e^2>(6+\eta_0)\Delta.$$
+For
+$$0<a_*<
+\sqrt{6+\eta_0}-\sqrt{6+\eta_0/2},$$
+exact benchmark transport and decoder contractivity imply
+$$e_T\geq e-a_*\sqrt\Delta.$$
+Hence, whenever  $\Delta_T>0$ ,
+$$\begin{aligned}
+\frac{e_T^2}{\Delta_T}
+&\geq\frac{(e-a_*\sqrt\Delta)^2}{\Delta}\\
+&>
+\left(\sqrt{6+\eta_0}-a_*\right)^2\\
+&>6+\eta_0/2.
+\end{aligned}$$
+This establishes the conditional strict-score transfer.There is one important logical boundary: the argument does not independently establish  $\Delta_T>0$ . If the compressed loss vanishes, the positive-loss score statement is not applicable. The zero-loss case must be handled by the separate exact-recovery conclusion, as the note specifies.9. Final findingsAudit itemVerdictLabel/retained-loss decompositionPassSigned residual inequalityPass, under the stated Petz identityFirst-moment constant  $B_0$ PassRegular second-moment estimatePassLarge likelihood-ratio tailPassLarge residual tailPassDimension  $d^2=4n^2$ PassResidual covering countPassRefinement factor  $2z$ PassReference-coordinate coveringPassPhysical decoder completenessPassExact benchmark transportPassThree-term decoder errorPassEnvironment dimensionPassIndependence from  $\min w_i$ PassIndependence from individual spectral minimaPassConditional strict-score transferPassTwo scope qualifications1. The retained-qubit recovery constant  $C_0$  must be valid uniformly for the actual conditional states and all physical references in the chart. It cannot be inferred merely from the product-anchor calculation.2. The zero-loss equality statement and positive compressed-loss strict-score statement are distinct cases. The latter requires  $\Delta_T>0$ .Neither qualification exposes a defect in the proposed partition or decoder construction; they identify the exact hypotheses required by the transfer.Overall conclusion: ACCEPT.The new sections close the previously missing bounded-decoder bridge for fixed quantum-core size  $n$ . The construction handles arbitrary inter-block source coherences, unequal original label distributions, noncommuting reference blocks, and arbitrarily small positive physical block weights.Most importantly, it does so by an actual completed CPTP decoder with exact reference-benchmark transport, rather than by a surrogate reference, an approximate inverse, or a spectral truncation.The result is a genuine dimension-dependent bounded-environment compression theorem on the stated product-anchor chart. It does not establish a strict-above-six seed, and it does not establish uniformity as  $n\to\infty$ . Those remain separate questions.

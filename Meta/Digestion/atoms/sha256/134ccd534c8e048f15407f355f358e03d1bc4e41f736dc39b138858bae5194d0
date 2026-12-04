@@ -1,0 +1,12 @@
+## 267. Weighted scalar perspective and the product-chart proof
+
+Write the actual block coordinates as
+
+$$
+(T_j)_i=w_iQ^{1/2}G_{ji}Q^{1/2},\qquad
+G_{ji}=\gamma_{ji}I+v_{ji}\cdot\sigma,\qquad cI\le G_{ji}\le CI.
+\tag{267.1}
+$$
+
+The scalar $\gamma_{ji}$ is distinct from the original source weight $\alpha_j$; it is allowed to vary with both indices. It satisfies $c\le\gamma_{ji}\le C$ and $|v_{ji}|\le\gamma_{ji}-c$. Thus $\xi_{ji}=v_{ji}/\gamma_{ji}$ lies in the fixed ball of radius $R_0=1-c/C<1$.
+

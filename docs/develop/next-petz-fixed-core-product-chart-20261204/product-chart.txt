@@ -1,0 +1,194 @@
+A full noncommuting fixed-core chart around a product reference
+
+Fix n>=1, probabilities w_i>0 summing to one, and 0<c<=1<=C<infinity.
+Keep the actual faithful retained pair Q=diag(1-b,b), P=Q+eta sqrt(b(1-b)) X,
+0<b<1/4, 0<eta<1, and take the product anchor B=direct sum_i w_i Q on
+the actual n-dimensional classical K basis. For every external reference
+label j, allow an arbitrary physical reference T_j preserving this basis
+with cB<=T_j<=CB and actual retained marginal Q. The individual blocks
+of T_j may be fully noncommuting on R. Keep arbitrary supported source
+conditionals, inter-block coherences, actual aggregate P, and both weight
+vectors as in (234.2).
+
+For any actual grouping into cells of relative radius r, the true
+ordinary Jensen drift obeys
+
+  sum_cell beta_cell ||W_cell||_1
+   <= C_(n,c,C) r sqrt((1+TV(alpha,beta)) Delta).
+
+The constant is independent of the label count, all individual w_i,
+positive spectral minima, b and eta. Consequently, at each fixed loss
+cap, the actual completed Petz decoder permits bounded-label compression
+with error a_* sqrt(Delta) for any a_*>0. Both marginals, true loss
+monotonicity and the conditional strict-score transfer hold on this
+chart. Only n is held fixed as a quantum-core size parameter.
+
+1. Coercivity transverse to the scalar direction
+
+Write each block in normalized relative coordinates
+
+  (T_j)_i = w_i Q^(1/2) G_(j,i) Q^(1/2),
+  G_(j,i) = alpha_(j,i) I+v_(j,i).sigma,
+  c I<=G_(j,i)<=C I.
+
+Here alpha_(j,i) is a scalar block coordinate distinct from the original
+source label probabilities. The fixed-scalar part w_i alpha_(j,i) Q
+has exact zero fit w_i alpha_(j,i) P at every shift and can be subtracted
+from an arbitrary fitted Hermitian block without changing the infimum.
+
+The single-block three-direction proof in proof.txt, before combining
+the two signed blocks, gives an absolute c0>0. With row weight
+(Q+uI)^(-1) it bounds the square root of the infimum for
+(1/2)Q^(1/2)(v.sigma)Q^(1/2) below by c0 eta x |v|, x=sqrt(b(1-b)).
+All its moment tests concern one block, so no opposite block is needed.
+The actual row weight (C w_i Q+uI)^(-1) is bounded below by
+C^(-1)(Q+uI)^(-1) since w_i<=1 and C>=1. Scaling the tangent and
+its fitted Hermitian variable by 2w_i therefore gives
+
+  e_i((T_j)_i) >= (2 c0/sqrt C) w_i eta x |v_(j,i)|.
+
+Cauchy–Schwarz over the n physical blocks yields
+
+  eta x sum_i w_i |v_(j,i)| <= sqrt(n C)/(2 c0) e_B(T_j).
+
+Thus arbitrarily small environment block weights cause no degeneration
+in this estimate at fixed n.
+
+2. The varying scalar coordinate is handled by the actual weighted mean
+
+Suppress i. Define xi_j=v_j/alpha_j. Since c<=alpha_j<=C, the chart
+gives |xi_j|<=1-c/C. Put
+M_xi=Q+Q^(1/2)(xi.sigma)Q^(1/2). Then T_j=w_i alpha_j M_(xi_j).
+For a cell with reference weights lambda_j, its actual mean has
+the same form w_i alpha_bar M_(xi_bar), where
+
+  alpha_bar=sum_j lambda_j alpha_j,
+  xi_bar=(sum_j lambda_j alpha_j xi_j)/alpha_bar.
+
+The Hessian bound in the three real Pauli coordinates of Section 3 in proof.txt extends
+to every fixed radius less than one, with constant depending only
+on that radius. Indeed the positive determinant root
+x sqrt(1-|xi|^2) has bounded first two normalized derivatives there,
+the trace of M is bounded away from zero, and the same entrywise
+O(x) product structure holds. Apply it at the actual mean xi_bar.
+The ordinary return is homogeneous of degree one in each block;
+its linear part has zero Jensen drift. Thus
+
+  ||W_i||_1 <= (K_(c,C)/2) w_i eta x
+                sum_j lambda_j alpha_j |xi_j-xi_bar|^2.
+
+The relative radius condition gives
+|alpha_j-alpha_bar|+|v_j-v_bar|<=r, using the exact operator norm
+of a scalar plus a real Pauli combination. Therefore
+
+  alpha_j |xi_j-xi_bar|
+   <= |v_j-v_bar|+|alpha_j-alpha_bar||xi_bar| <= r.
+
+Also sum_j lambda_j alpha_j |xi_j-xi_bar| <= 2 sum_j lambda_j |v_j|
+by the actual mean identity. Using alpha_j>=c in the preceding
+quadratic bound gives
+
+  ||W_i||_1 <= (K_(c,C)/c) r w_i eta x sum_j lambda_j |v_j|.
+
+Sum the physical trace norm over blocks, apply the bound from part 1,
+and then the exact heterogeneous entropy budget (235.2). This proves
+the displayed true-loss drift inequality including the varying scalar
+coordinate. No coercivity in that scalar direction was assumed.
+
+3. The signed residual partition in the actual dimension
+
+Put d=2n and C0=8+2sqrt(2), the retained-qubit ordinary recovery
+constant used in Lemma 201.2. Write ell_j=alpha_j/beta_j using the
+original source and reference label probabilities, p_j=Tr_K rho_j,
+Y_j=Phi(T_j), and F_j=ell_j rho_j-Y_j. The exact same-Q identity is
+
+  Delta=I+D(alpha||beta)+chi,
+  I=sum_j alpha_j[D(rho_j||T_j)-D(p_j||Q)],
+  chi=sum_j alpha_j D(p_j||P).
+
+The supported conditional ordinary recovery maps are CPTP. Using
+their contraction, the retained-qubit ordinary recovery bound at
+each actual p_j, and Pinsker gives
+
+  ||F_j||_1 <= |ell_j-1|
+              +ell_j ||rho_j-R_(T_j)(p_j)||_1
+              +ell_j ||p_j-P||_1.
+
+At ell_j=0 the first term is one and F_j=-Y_j. Weighted
+Cauchy–Schwarz applied to the three terms gives
+sum_j beta_j||F_j||_1<=B_0 sqrt(Delta), B_0=sqrt(C0+4).
+The constant C0 depends on retained dimension two. The covering
+dimension of the signed block F_j is d^2=(2n)^2.
+
+Here is an explicit partition for 0<Delta<=D_*. Fix z>0. On
+ell_j<=Lambda, h(ell)=ell log ell-ell+1 satisfies
+|ell-1|^2<=2Lambda h(ell) for Lambda>=1 by the minimum of h'' on
+the segment between ell and 1, including ell=0 by continuity.
+The square of the displayed residual bound, using a factor three
+for the three terms, therefore gives
+
+  sum_(ell_j<=Lambda) beta_j ||F_j||_1^2 <= 3 Lambda C0 Delta.
+
+On ell_j>Lambda>=3, use ||F_j||_1<=ell_j+1<=2(ell_j-1) and
+h(ell_j)>=(log Lambda-1)(ell_j-1). The full mass of the residual
+norm on this set is at most 2Delta/(log Lambda-1).
+On the regular ell_j set with ||F_j||_1>M sqrt(Delta), it is
+at most (3Lambda C0/M)sqrt(Delta).
+
+Choose log Lambda-1>=8sqrt(D_*)/z and M>=12Lambda C0/z.
+Both tail costs are at most (z/4)sqrt(Delta). Put a common zero
+representative on their union. The remaining F_j/sqrt(Delta)
+lie in the trace-norm ball of radius M in the real d^2-dimensional
+Hermitian space. Cover it at radius z/2 with at most
+(1+4M/z)^(d^2) representatives by a separated packing.
+The weighted error to the representatives is at most z sqrt(Delta).
+Under any refinement, using the same representative for each
+subcell and taking its actual beta-weighted residual mean proves
+
+  sum_j beta_j ||F_j-Fbar_(g(j))||_1 <= 2z sqrt(Delta).
+
+This verifies the dimension dependence of the signed partition
+from the underlying estimates, with N_res=1+(1+4M/z)^(d^2).
+It uses no lower eigenvalue or lower bound on the weights w_i.
+
+4. Physical decoder and exact transfer
+
+Cover the normalized reference coordinates G_{j,i} in max operator
+norm, in real dimension at most 4n, by cells of diameter r. For
+example a maximal r/2 separated set has at most (1+4C/r)^(4n)
+points by packing. Refine this grouping by the signed partition.
+Let S_b be the actual beta-weighted reference mean, lambda_j the
+actual conditional weights in its cell, and V_j=sqrt(T_j)S_b^(-1/2).
+Every block and its mean is faithful on the physical core because
+w_i>0 and cB<=T_j. The usual complement reset is permitted on
+any larger ambient support. The retained core is untouched by
+the grouping, so both physical retained marginals stay exactly P,Q.
+
+The supported decoder branches sqrt(lambda_j)V_j are complete
+because sum lambda_j V_j^*V_j=I. The reference formulas give
+V_j Phi(S_b)V_j^*=Phi(T_j) by cancellation of S_b^(1/2), so the
+same decoder recovers the original ordinary benchmark from the
+actual compressed ordinary benchmark. Its action on the actual
+compressed source is obtained by inserting the exact conditional
+source mean Phi(S_b)+Fbar_b+W_b. Subtracting from the original source
+in each label and using contractivity for the complete cell decoder
+gives precisely the three terms of (201.4). This argument holds at
+d=2n without any two-block restriction.
+
+For r<=c/2, the relative-order estimate (193.16) gives
+||V_j-I||<=v_r=sqrt(6d)r/c. Thus the three terms are bounded by
+
+  q_dec <= [2z + sqrt(2) C_chart r + B_0(2+v_r)v_r] sqrt(Delta).
+
+The middle contribution in this formula is the new heterogeneous
+Jensen drift from part 2. The conjugation contribution uses
+sum_b beta_b||Fbar_b||_1<=B_0 sqrt(Delta).
+Choose r,z depending only on n,c,C and a_* to make the coefficient
+at most a_*. The output environment dimension is at most
+n (1+4C/r)^(4n) N_res. The channel chain on the actual pair gives
+0<=Delta_T<=Delta. At a zero actual loss both original and compressed
+ordinary recoveries are exact by supported Petz equality. For
+positive-loss strict excess, exact reverse benchmark transport
+and contraction give the threshold conclusion of decoder-transfer.txt,
+with D_*=2/3. Neither strict-score existence nor unbounded n is asserted.
+

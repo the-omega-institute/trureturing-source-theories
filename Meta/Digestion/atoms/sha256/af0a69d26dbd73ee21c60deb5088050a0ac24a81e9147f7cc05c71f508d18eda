@@ -1,0 +1,16 @@
+**Lemma 265.1 (Both coherent directions from the complex disk).** Put $m=9/2048$ and $\kappa=m/\sqrt{1800}=3/(20480\sqrt2)$. For every population component $z$ and every constant Hermitian fit,
+
+$$
+E(H)\ge\frac{\kappa}{\sqrt2}\eta x\sqrt{s^2+t^2}.
+\tag{265.4}
+$$
+
+*Proof.* On $u=bv$, $1\le v\le2$, all fit terms and the additional $J_{00}$ term in (265.3) are complex affine functions of $v$. Set $F(v)=(ab/2)d_0(bv)/d_1(bv)$. Since $d_0\le2$ and $a+u\le5/4$, retaining only $R_{00}$ gives $E(H)^2\ge(b/5)\int_1^2|q(v)-\eta(s-it)F(v)|^2dv$ for an affine complex $q$. Allowing every affine $q$ only weakens this lower bound. Direct differentiation gives
+
+$$
+(d_0/d_1)''(u)=\frac{2(a-b)[1-bh_0+3ah_0u+3ah_0^2u^2+ah_0^2u^3]}{d_1^3}.
+\tag{265.5}
+$$
+
+On this interval $d_1\le4b$, $a\ge3/4$, $a-b\ge1/2$ and $1-bh_0\ge a$. Including the $b^2$ chain-rule factor gives $F''(v)\ge a^2(a-b)/64\ge m$. For $g(v)=(v-1)^2(2-v)^2$, $g=g'=0$ at both endpoints, $\int_1^2g=1/30$, and $\int_1^2(g'')^2=4/5$. Two integrations by parts annihilate every complex affine $q$. Cauchy–Schwarz gives $\int|q-\eta(s-it)F|^2\ge\eta^2(s^2+t^2)m^2/720$. Thus $E(H)^2\ge b\eta^2(s^2+t^2)m^2/3600\ge(\kappa^2/2)\eta^2ab(s^2+t^2)$. The opposite block has the same infimum. This proves the genuine complex-disk certificate, with no rotation symmetry assumption. $\square$
+

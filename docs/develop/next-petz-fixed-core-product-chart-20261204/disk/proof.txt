@@ -1,0 +1,337 @@
+A uniform true-loss grouping estimate on the complex off-diagonal physical disk
+
+Status: ordinary analytic proof, research-local; no formal or independent review.
+Pinned input: the-omega-institute/trureturing-source-theories dev commit
+71adfb3fad6e191ad7a24f807b6e26fe888e9323.
+Read inputs: ordinary Petz base Open Problem 8.1; Continuation III sections
+215, 217-218, 226-232, 234-239. Numbering below is local to this note.
+
+1. Precisely the new class and conclusion
+
+Use the physical retained/environment spaces R=K=C^2, in environmental block
+order, and the Pauli matrices X=[[0,1],[1,0]], Y=[[0,-i],[i,0]]. Let
+
+  0 < b < 1/4, a=1-b, x=sqrt(ab), 0 < eta < 1,
+  Q=diag(a,b), P=Q+eta*x*X, B=(Q/2) direct-sum (Q/2).
+
+For v=(s,t) in the closed Euclidean disk |v|<=1/2 define
+
+  M_v=Q+x(sX+tY), T_v=(M_v/2) direct-sum (M_{-v}/2),
+  J_h=(x(h_1 X+h_2 Y)/2) direct-sum (-x(h_1 X+h_2 Y)/2).
+
+The physical marginal of T_v is exactly Q, |J_h|_B=|h|, and
+(1/2)B <= T_v <= (3/2)B. All T_v are faithful; their density normalization
+is exact. det(P)=ab(1-eta^2)>0, and [P,Q] is nonzero. The two physical
+reference blocks do not commute when v!=0. References with different v
+need not commute either. This is a two-dimensional disk, not the single
+imaginary-Pauli line of section 239.
+
+Take ANY finite family v_j in this disk, probabilities beta_j>0, alpha_j>=0,
+and arbitrary density matrices rho_j on R tensor K, subject only to the
+ACTUAL aggregate marginal sum_j alpha_j Tr_K rho_j=P. In particular rho_j
+can be singular, have unequal retained marginals, and have coherence between
+K blocks. Put
+
+  rho=direct-sum_j alpha_j rho_j, sigma=direct-sum_j beta_j T_{v_j},
+  Delta=D(rho||sigma)-D(P||Q), L=Q^{-1/2}P Q^{-1/2}=I+eta X,
+  Phi(T)=sqrt(T)(L tensor I_K)sqrt(T).
+
+For ANY grouping of external labels only, use actual reference probabilities
+beta_b, lambda_j=beta_j/beta_b and vbar_b=sum_{j in b}lambda_j v_j.
+Then S_b=T_{vbar_b} is the actual cell reference, and
+
+  W_b=sum_{j in b}lambda_j Phi(T_{v_j})-Phi(T_{vbar_b}),
+  r=max_{b,j in b}|v_j-vbar_b|=max_{b,j in b}|T_{v_j}-S_b|_B.
+
+Set
+
+  m=9/2048, kappa=m/sqrt(1800)=3/(20480 sqrt(2)), A=80/kappa.
+
+THEOREM. Uniformly in b, eta, all sources, both weight vectors, the number
+of labels, all disk parameters and all groupings,
+
+  sum_b beta_b ||W_b||_1
+     <= A r sqrt((1+TV(alpha,beta)) Delta)
+     <= (3276800/3) r sqrt(Delta).                         (N1)
+
+Consequently the true-loss inequality (215.4), restricted to this class,
+holds with the explicit constant K=6553600/3:
+
+  sum_b beta_b ||W_b||_1
+     <= K (r/2+2r^2/3) sqrt(Delta).                       (N2)
+
+For matched weights the sqrt(2) loss in the first inequality can be omitted.
+The constants are deliberately crude. The theorem strictly enlarges section
+239's established one-dimensional line to all real AND imaginary off-diagonal
+variations and permits arbitrary heterogeneous sources and weights.
+
+There is also a direct uniform true-loss lower bound:
+
+  Delta >= kappa^2 eta^2 ab sum_j [beta_j/max(1,alpha_j/beta_j)] |v_j|^2.
+                                                               (N3)
+
+No lower bound on 1-eta^2 is imposed. Thus this is a nontrivial collapsing
+class with two independent small eigenvalue scales. Indeed
+
+  ab(1-eta^2) <= lambda_min(P) <= b(1-eta^2),
+  ab(1-|v|^2)/2 <= lambda_min(M_v/2) <= b(1-|v|^2)/2.
+
+For example b=epsilon^2 and eta=sqrt(1-epsilon^2), with epsilon tending to
+zero, give reference eigenvalues of order epsilon^2 and a retained source
+eigenvalue of order epsilon^4. Every finite-epsilon experiment is physical
+with the exact marginals P,Q above. Constants in (N1)-(N3) are unchanged.
+
+2. The exact coupled observable and its physical loss budget
+
+Use section 235's e_B, with the valid common upper-chart constant C=2,
+so C B_i=Q. Let K_u solve Q K_u+u K_u P=P. For a Hermitian block Z_i put
+
+  e_i(Z_i)^2 = inf_{H_i=H_i*} integral_0^infinity
+       ||(Q+uI)^(-1/2) [(I-uK_u)H_i-Z_i K_u]||_2^2 du,
+  e_B(Z)^2=sum_i e_i(Z_i)^2.
+
+The fitted H_i is ONE constant Hermitian matrix on the entire shift axis.
+It is neither a physical source nor an independently chosen fit at each u.
+Section 235.2 establishes the convergent finite real Gram formulation.
+
+For clarity, the exact physical budget used here can be read directly from
+(226.6), applied once to the full labelled experiment. Write ell_j=alpha_j/
+beta_j, M_j=max(1,ell_j), R_j=ell_j rho_j, and
+
+  E_{j,u}=(I-uK_u)R_j-T_{v_j}K_u,
+  H_{j,u}=L_{T_{v_j}}+u R_{R_j}.
+
+Here L_T and R_R denote left/right multiplication. The inherited exact
+supported Sylvester identity gives
+
+  Delta=sum_j beta_j integral <E_{j,u}, H_{j,u}^{-1} E_{j,u}> du.
+
+In this class T_{v_j}>0, hence H_{j,u}>0 even for singular or zero R_j.
+Since rho_j<=I and T_{v_j}<=2B,
+
+  H_{j,u} <= M_j(2 L_B+u I_matrix).
+
+Inverting this positive-definite inequality, discarding the off-diagonal K
+blocks in its weighted squared norm, and using the admissible Hermitian
+fit (R_j)_{ii}, proves
+
+  sum_j (beta_j/M_j)e_B(T_{v_j})^2 <= Delta.
+
+This preserves the actual aggregate P,Q in K_u; no individual retained
+marginal is substituted. Weighted Cauchy-Schwarz and
+sum_j beta_j M_j=1+TV(alpha,beta) then give
+
+  sum_j beta_j e_B(T_{v_j}) <= sqrt((1+TV(alpha,beta)) Delta).       (N4)
+
+Arbitrary supported individual sources, including coherence between physical
+K blocks, have therefore been included in the true-loss comparison.
+
+3. A whole-interval lower bound covering both real and imaginary directions
+
+The main new step is the following estimate, valid for EVERY h in R^2:
+
+  e_B(J_h)^2 >= kappa^2 eta^2 ab |h|^2.                           (N5)
+
+Moreover e_B(B)=0 and e_B(T_v)=e_B(J_v). The zero fit is exact: choose
+H_i=P/2 for Z_i=Q/2 and use P-uK_u P-QK_u=0. Translating the fit by P/2
+therefore proves the seminorm identity, not merely an inequality.
+
+To prove (N5), write h_0=1-eta^2, and
+
+  d_0=a(1+u)+bu(1+h_0 u)=a+u+b h_0 u^2,
+  d_1=b(1+u)+au(1+h_0 u)=b+u+a h_0 u^2.
+
+The exact retained Sylvester solution has entries
+
+  (K_u)00=(a+b h_0 u)/d_0, (K_u)01=eta*x/d_0,
+  (K_u)10=eta*x/d_1,       (K_u)11=(b+a h_0 u)/d_1.
+
+Consider the first physical block Z=(x/2)(h_1 X+h_2 Y). For any Hermitian
+fit H, put A_0=H00 (real), w=H10 (complex), and
+R=(I-uK_u)H-ZK_u. Its actual 00 entry obeys the EXACT identity
+
+  d_0 R00=(a+bu)A_0-eta*x*u*w
+               -(eta*ab/2)(h_1-i h_2)d_0/d_1.                   (N6)
+
+The last diagonal coefficient of H does not enter this identity. No
+non-Hermitian source or forbidden tangent has been inserted.
+
+Restrict to u=bv, 1<=v<=2, and define
+
+  F(v)=(ab/2)d_0(bv)/d_1(bv),
+  q(v)=a A_0+bv(b A_0-eta*x*w).
+
+Then d_0(bv)R00(bv)=q(v)-eta(h_1-i h_2)F(v), where q is an affine
+COMPLEX polynomial. Allowing all complex affine polynomials is a relaxation
+of the actual Hermitian-fit constraints, hence is legitimate for a lower bound.
+On this interval a+u<=5/4 and d_0<=2. Thus for every admissible H,
+
+  integral_0^infinity ||(Q+uI)^(-1/2)R||_2^2 du
+    >= (b/5) integral_1^2 |q(v)-eta(h_1-i h_2)F(v)|^2 dv.         (N7)
+
+The exact second derivative needed to remove ALL affine fits is
+
+  (d_0/d_1)''(u)
+    =2(a-b)[1-b h_0+3a h_0 u+3a h_0^2 u^2+a h_0^2 u^3]/d_1^3.
+
+Since d_1<=4b on this interval, a>=3/4, a-b>=1/2, and
+1-b h_0>=a, it follows that
+
+  F''(v) >= a^2(a-b)/64 >= 9/2048=m.                            (N8)
+
+This bound is uniform even as eta tends to zero or one.
+
+Let g(v)=(v-1)^2(2-v)^2 and f(v)=g''(v). Exactly,
+
+  integral_1^2 f(v)q(v)dv=0 for every complex affine q,
+  integral_1^2 g(v)dv=1/30, integral_1^2 f(v)^2dv=4/5.
+
+Two integrations by parts have no boundary terms because g=g'=0 at both
+endpoints. They give integral fF=integral g F''>=m/30. Therefore
+Cauchy-Schwarz implies
+
+  integral_1^2 |q-eta(h_1-i h_2)F|^2
+      >= eta^2 |h|^2 m^2/720.
+
+By (N7), ONE block contributes at least b eta^2 |h|^2 m^2/3600.
+The second physical block has -Z and the identical infimum. Consequently
+
+  e_B(J_h)^2 >= b eta^2 |h|^2 m^2/1800
+              >= ab eta^2 |h|^2 m^2/1800,
+
+which proves (N5). Combining it with (N4)'s squared budget proves (N3).
+
+The nonzero certificate comes from one constant fit on a positive interval
+of the WHOLE shift axis. A pointwise Hermitian fit would lose this variance
+obstruction. No diagonal spectral seminorm or full-likelihood-gap metric is
+used. The fit respects the exact zero at B, so the near-sufficiency
+cancellation is retained.
+
+4. Ordinary-return curvature on the full physical disk
+
+Put g(v)=sqrt(1-|v|^2), d=x g(v), tau=1+2d, and A_v=M_v+dI.
+The exact positive root gives
+
+  sqrt(M_v)=A_v/sqrt(tau),
+  F_v=sqrt(M_v) X sqrt(M_v)=A_v X A_v/tau,
+  Phi(T_v)= (M_v+eta F_v)/2 direct-sum (M_{-v}+eta F_{-v})/2.
+
+In particular, with v=(s,t), a useful exact check is
+
+  F_v = x s I + [x(a-b)s/tau] Z
+          + [x g(v)+2x^2(1-t^2)]X/tau + [2x^2 s t/tau]Y.
+
+This includes the real-direction diagonal terms absent on section 239's line.
+For any direction h, on |v|<=1/2,
+
+  |Dg[h]|<=|h|, |D^2g[h,h]|<=2|h|^2, 0<x<=1/2,
+  ||A_v||<=3/2, ||DA_v[h]||<=2x|h|,
+  ||D^2 A_v[h,h]||<=2x|h|^2.
+
+For zeta=1/tau, these imply zeta<=1,
+|D zeta[h]|<=2x|h| and |D^2 zeta[h,h]|<=8x|h|^2.
+For N=A_v X A_v, the corresponding operator-norm bounds are
+
+  ||N||<=9/4, ||DN[h]||<=6x|h|,
+  ||D^2N[h,h]||<= (6x+8x^2)|h|^2 <=10x|h|^2.
+
+The product rule therefore gives
+
+  ||D^2 F_v[h,h]|| <=(28x+24x^2)|h|^2 <=40x|h|^2.
+
+The full trace norm in dimension two is at most twice the operator norm.
+Adding the two actual K blocks with their factors eta/2 proves
+
+  ||D^2_v Phi(T_v)[h,h]||_1 <=80 eta*x |h|^2
+      <= A |J_h|_B e_B(J_h).                                  (N9)
+
+This is a same-direction curvature estimate for the corrected coupled
+observable on this two-dimensional physical tangent plane. It is not a
+claim of a general mixed Hessian bridge or of (215.1).
+
+5. Actual-mean Jensen cancellation and the true entropy conclusion
+
+Fix a cell. Its mean vbar lies in the disk, as do all straight paths to its
+members. Taylor's integral remainder and sum lambda_j(v_j-vbar)=0 give
+
+  ||W_b||_1 <=40 eta*x sum_j lambda_j |v_j-vbar|^2.
+
+With r_b=max_j |v_j-vbar|, triangle inequality gives
+
+  sum_j lambda_j |v_j-vbar|^2
+       <=r_b sum_j lambda_j |v_j-vbar|
+       <=2r_b sum_j lambda_j |v_j|.
+
+By (N5) and e_B(T_v)=e_B(J_v),
+
+  ||W_b||_1 <=A r_b sum_j lambda_j e_B(T_{v_j}).
+
+Average with the ORIGINAL beta_b and use (N4); this proves (N1).
+Since 1+TV<=2 and A sqrt(2)=3276800/3, (N2) follows by r/2+2r^2/3>=r/2.
+At Delta=0 the squared budget and (N5) force all v_j=0, so W_b=0 directly.
+The proof uses the actual mean throughout and does not replace it with B.
+
+All grouping operations preserve the actual retained source and reference
+marginals P,Q. The inherited completed decoder has cell branches
+sqrt(lambda_j) sqrt(T_{v_j}) S_b^{-1/2}; their adjoint products sum to I.
+Its reverse benchmark transport is exact. This note bounds the drift term
+only: it does not claim the other decoder terms have been made arbitrarily
+small for every member of this off-diagonal class.
+
+6. Nonemptiness, novelty boundaries, and the outstanding global problem
+
+There are bona fide positive-loss experiments in the class. For example,
+take matched weights 1/4, the four parameters (t,0),(0,t),(-t,0),(0,-t),
+0<t<=1/2, and common source r=(P/2) direct-sum (P/2). These have the exact
+retained marginals P,Q and actual mean B. Equation (N3) gives
+Delta>=kappa^2 eta^2 ab t^2>0. The four parameters are not contained in
+one affine line. Individual sources in the THEOREM remain arbitrary,
+not restricted to this nonemptiness example.
+
+Its TRUE loss can also be evaluated exactly, not just bounded below. The
+four opposite axis directions have the same eigenvalues, and the average
+of their block logarithms is diagonal. Therefore
+
+  Delta=D(Q || Q+t*x*Y)>0,
+  d_t=sqrt((a-b)^2+4t^2 ab), lambda_plus=(1+d_t)/2,
+  lambda_minus=(1-d_t)/2,
+  Delta=a log(a)+b log(b) -(1/2)log(lambda_plus lambda_minus)
+       -[(a-b)^2/(2d_t)]log(lambda_plus/lambda_minus).
+
+This is independent of eta, as for the single-axis example in section 238.
+Indeed the opposite directions cancel the retained coherence in the average
+reference logarithm, whereas P and Q have identical diagonal entries. For
+fixed t>0 its small-b scale is t^2 b log(1/b)+O_t(b). This example computation
+is not substituted for the arbitrary-source true loss in (N1)-(N4).
+
+For this example, the ordinary Jensen drift itself is nonzero. A direct
+average of the displayed F_v formula gives
+
+  W_i=-(eta/2) [ x(1-g_t)[1-x(1-g_t)]/(1+2x g_t) ] X,
+  ||W||_1=2 eta*x (1-g_t)[1-x(1-g_t)]/(1+2x g_t)>0,
+  g_t=sqrt(1-t^2), i=0,1.
+
+(The two physical K blocks have the same W_i.) Thus the result controls an
+actual nonlinear drift, not an identically affine subfamily.
+
+No positive-loss score n^2/Delta>6 or >6+epsilon is constructed or assumed
+nonempty. Any strict-excess transport application would still require an
+actual supplied seed and all other necessary grouping estimates. The above
+nonemptiness claim is only for Delta>0 and nonzero Jensen drift.
+
+This proves a new uniform instance of the still-open true-loss estimate
+(215.4). It does NOT refute (215.4); it neither revives the failed (215.1),
+(215.3), full-likelihood-gap metric, nor a naive mixed bridge. It does not
+cover variable diagonal entries within K blocks, arbitrary common block
+charts, arbitrary aggregate P relative to Q, unbounded K, or arbitrary
+noncommuting off-block references. In particular it proves neither
+unrestricted grouping nor the full retained rank-two C(2)=6 assertion of
+base Open Problem 8.1. There is no Lean/kernel/official acceptance claim.
+
+Verification: verify_exact.py checks the exact finite algebra, derivative,
+moment and example identities. It performs no broad numerical sweep.
+The analytic inequalities and the physical entropy identity establish the
+uniform estimate. No Git mutation, worktree, other worker, external oracle,
+or publication was used. All new research artifacts remain in this research
+directory; only the requested runner envelope/sentinel are written to the
+specified attempt directory.

@@ -1,0 +1,38 @@
+**Lemma 268.1 (Dimension-explicit residual partition).** Given $D_*>0$ and $z>0$, choose
+
+$$
+\Lambda\ge3,\qquad \log\Lambda-1\ge8\sqrt{D_*}/z,
+\qquad M\ge12\Lambda C_0/z,
+\quad N_{\rm res}=1+(1+4M/z)^{d^2}.
+\tag{268.1}
+$$
+
+For $0<\Delta\le D_*$ there is a partition into at most $N_{\rm res}$ cells with representatives $f_b$ such that $\sum_j\beta_j\|F_j-f_{g(j)}\|_1\le z\sqrt\Delta$. Every refinement then satisfies
+
+$$
+\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2z\sqrt\Delta,
+\qquad \sum_j\beta_j\|F_j\|_1\le B_0\sqrt\Delta.
+\tag{268.2}
+$$
+
+*Proof.* The exact same-$Q$ decomposition (201.7) gives $\Delta=I+c_{\rm lab}+\chi$ with all three terms nonnegative. The actual conditional ordinary maps $\mathcal R_j$ are CPTP. The retained-qubit ordinary estimate and Pinsker, in their full-trace convention, give $\delta_j^2\le C_0I_j$ and $\|p_j-P\|_1^2\le2D(p_j\Vert P)$, where $\delta_j=\|\rho_j-\mathcal R_j(p_j)\|_1$ and $p_j=\operatorname{Tr}_K\rho_j$. Insert the exact decomposition $F_j=(\ell_j-1)Y_j+\ell_j[\rho_j-\mathcal R_j(p_j)]+\ell_j[\mathcal R_j(p_j)-Y_j]$. Thus
+
+$$
+\|F_j\|_1\le|\ell_j-1|+\ell_j\delta_j+\ell_j\|p_j-P\|_1.
+\tag{268.3}
+$$
+
+Weighted Cauchy–Schwarz first gives $\sum\beta_j\|F_j\|_1\le\sqrt{2c_{\rm lab}}+\sqrt{C_0I}+\sqrt{2\chi}\le B_0\sqrt\Delta$. This constant depends on retained dimension two, not on environment size. At $\ell_j=0$, $F_j=-Y_j$ and (268.3) still holds.
+
+For $h(\ell)=\ell\log\ell-\ell+1$, $h''(\ell)=1/\ell$ implies $|\ell-1|^2\le2\Lambda h(\ell)$ on $[0,\Lambda]$, including $h(0)=1$. Square (268.3) using three terms and use $\ell_j^2\le\Lambda\ell_j$ there. Since $C_0\ge2$,
+
+$$
+\sum_{\ell_j\le\Lambda}\beta_j\|F_j\|_1^2
+\le3\Lambda[2c_{\rm lab}+C_0I+2\chi]\le3\Lambda C_0\Delta.
+\tag{268.4}
+$$
+
+For $\ell_j>\Lambda\ge3$, $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell_j)\ge(\log\Lambda-1)(\ell_j-1)$. Their total residual-norm mass is at most $2\Delta/(\log\Lambda-1)\le(z/4)\sqrt\Delta$. On the remaining labels with $\|F_j\|_1>M\sqrt\Delta$, (268.4) bounds that mass by $(3\Lambda C_0/M)\sqrt\Delta\le(z/4)\sqrt\Delta$. Give both tails the common zero representative.
+
+The remaining $F_j/\sqrt\Delta$ lie in the trace-norm ball of radius $M$ in the real $d^2$-dimensional Hermitian space. A maximal $z/2$-separated subset covers at radius $z/2$; disjoint radius-$z/4$ balls give at most $(1+4M/z)^{d^2}$ representatives. Multiplying them by $\sqrt\Delta$, the remaining weighted error is at most $(z/2)\sqrt\Delta$. This proves the representative bound. In each refined cell keep its inherited representative and insert the actual $\beta$-weighted residual mean. Convexity bounds its mean error by its average representative error, giving the factor two in (268.2). This proves the required dimension dependence explicitly. $\square$
+

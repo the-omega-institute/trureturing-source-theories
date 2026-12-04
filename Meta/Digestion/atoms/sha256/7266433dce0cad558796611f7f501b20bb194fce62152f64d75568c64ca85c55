@@ -1,0 +1,43 @@
+**Lemma 265.2 (All three directions on one physical block).** With the same row weight,
+
+$$
+\inf_{H=H^*}E(H)\ge c_0\eta x\sqrt{z^2+s^2+t^2},\qquad c_0=\kappa/128.
+\tag{265.6}
+$$
+
+*Proof.* The exact zero fit $zP/2$ for $zQ/2$ follows from (265.2). Subtract it and write the remaining fit as $G+\left(\begin{smallmatrix}0&j\\\bar j&0\end{smallmatrix}\right)$ with $G$ Hermitian. The translated tangent has diagonal $(0,-zb)$. The exact residual identities are
+
+$$
+\begin{aligned}
+d_0R_{01}&=(a+bu)G_{01}-\eta xuG_{11}+jB_{\rm top}(u),\\
+d_1R_{10}&=(b+au)G_{10}-\eta xuG_{00}+zb\eta x+\bar jB_{\rm bot}(u),\\
+B_{\rm top}(u)&=\frac{\eta^2u[bu+ad_0/d_1]}{1+u},\qquad
+B_{\rm bot}(u)=\frac{\eta^2u[au+bd_1/d_0]}{1+u}.
+\end{aligned}
+\tag{265.7}
+$$
+
+For example $K_{00}-(1+u)^{-1}=-b\eta^2u/[(1+u)d_0]$ and its exchanged counterpart give these formulas. On $[1,2]$, the polynomial $f(v)=28-18v$ has $\int f=1$, $\int vf=0$, $\int f^2=28$. The top row has $d_0\le4$, $a+u\le3$, $B_{\rm top}\le5\eta^2$, so its $f$ moment gives
+
+$$
+a|G_{01}|\le\sqrt{1344}E(H)+5\sqrt{28}\eta^2|j|.
+\tag{265.8}
+$$
+
+On the separate interval $u=bv$, $1\le v\le2$, $d_1\le4b$, $b+u\le3b$, $d_0\ge3/4$ and $B_{\rm bot}/b\le8\eta^2$. The actual bottom-row energy becomes $\int|R_{10}(bv)|^2/(1+v)dv$, with no lost $b$ factor. Taking its $f$ moment after division by $b$ yields
+
+$$
+|G_{10}+z\eta x|\le\sqrt{1344}E(H)+8\sqrt{28}\eta^2|j|.
+\tag{265.9}
+$$
+
+The same fitted $G$ occurs on both intervals. Using $G_{10}=\overline{G_{01}}$, $a\ge3/4$, $|j|=x\sqrt{s^2+t^2}/2$ and $\eta^2\le\eta$ gives
+
+$$
+|z|\eta x\le\tfrac73\sqrt{1344}E(H)
+ +\tfrac{22}3\sqrt{28}\eta x\sqrt{s^2+t^2}.
+\tag{265.10}
+$$
+
+Combine (265.4) and (265.10), then use $|h|\le|z|+\sqrt{s^2+t^2}$. The resulting coefficient of $E(H)$ is at most $64\sqrt2/\kappa<128/\kappa$, proving (265.6). The two signed physical blocks consequently have $e_{B_2}(J_h)\ge(\kappa/64)\eta x|h|$, also a valid conservative constant. The argument uses the actual Hermitian coupling, not independent fits on the two intervals. Its constants stay uniform as $b\to0$, $\eta\to0$ or $\eta\to1$ from inside the stated open intervals. $\square$
+

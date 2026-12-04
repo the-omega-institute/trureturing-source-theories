@@ -4393,3 +4393,329 @@ The supplied [proof](../next-petz-three-hypothesis-phase-20261204/proof.txt) giv
 The result concerns exactly the three rank-one physical hypotheses (258.1), the complete iid four-label law (258.2), and a fixed balanced comparison for even $N$ with $Nb\to\ell\in(0,\infty)$. Every binary subexperiment has zero deficiencies exactly, while both three-hypothesis deficiencies have order $N^{-1}$. The exact curvature coefficient in (260.6) belongs to the testing-risk gap; (262.2) is an explicit lower bound, and neither is asserted to equal the optimal deficiency coefficient. This is a repository-derived use of standard pure-state Gram geometry, discrimination duality and Stinespring dilations. No external priority, general binary-versus-ternary theorem, arbitrary three-state label-erasure theorem, general Petz $C(2)$/$C(3)$ theorem, Lean verification, frozen coverage or official formal acceptance is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 264. True-loss grouping in a fixed-core product-anchor chart
+
+This batch continues §§234–239 and the supported decoder identities (201.4)–(201.7). It first proves the complex-disk and three-coordinate coercivity needed for a larger product-anchor chart, then gives its actual bounded-label compression. It keeps the original heterogeneous source conditionals and weights. All earlier manuscript bytes and historical qualifications remain unchanged.
+
+Let $R=\mathbb C^2$, $K=\mathbb C^n$ in a fixed physical classical basis, and write $X,Y,Z$ for the Pauli matrices. Fix
+
+$$
+0<b<\tfrac14,\quad a=1-b,\quad x=\sqrt{ab},\quad
+0<\eta<1,\quad Q=\operatorname{diag}(a,b),\quad P=Q+\eta xX,
+\quad B=\bigoplus_{i=1}^n w_iQ,
+\quad w_i>0,\quad\sum_iw_i=1.
+\tag{264.1}
+$$
+
+Thus $P,Q$ have the same diagonal populations, $[P,Q]\ne0$, $\det P=ab(1-\eta^2)>0$, and $Q^{-1/2}PQ^{-1/2}=I+\eta X$. Fix $0<c\le1\le C<\infty$. Each actual reference $T_j$ preserves the physical $K$ blocks and satisfies
+
+$$
+cB\le T_j\le CB,\qquad \operatorname{Tr}_KT_j=Q.
+\tag{264.2}
+$$
+
+Use exactly the states, weights, aggregate marginal and true loss of (234.2): $\beta_j>0$, $\alpha_j\ge0$, both probability vectors, arbitrary supported source densities $\rho_j$, and $\sum_j\alpha_j\operatorname{Tr}_K\rho_j=P$. In particular the sources may be singular and have arbitrary coherence between physical $K$ blocks; their individual retained marginals need not equal $P$. Reference coherence between distinct $K$ blocks is outside this chart. Put $L=(I+\eta X)\otimes I_K$, $\Phi(T)=\sqrt T L\sqrt T$ and $Y_j=\Phi(T_j)$.
+
+For any grouping of external labels only, use the actual $\beta_b=\sum_{j\in b}\beta_j$, $\lambda_j=\beta_j/\beta_b$, $S_b=\sum_{j\in b}\lambda_jT_j$ and $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b)$. Define its actual radius by $r=\max_{b,j\in b}|T_j-S_b|_B$. The index $b$ for a cell is distinct from the scalar $b$ in (264.1).
+
+**Theorem 264.1 (True-loss drift on the common product chart).** There is a finite $C_{\rm chart}=C_{\rm chart}(n,c,C)$ such that every experiment and every grouping just specified satisfy
+
+$$
+\sum_b\beta_b\|W_b\|_1
+\le C_{\rm chart}r\sqrt{[1+\operatorname{TV}(\alpha,\beta)]\Delta}
+\le\sqrt2 C_{\rm chart}r\sqrt\Delta.
+\tag{264.3}
+$$
+
+The constant is independent of the number of original external labels, every individual $w_i$, all positive spectral minima, $b$, $\eta$ and $1-\eta^2$. It may depend on the fixed physical core size $n$ and the chart bounds $c,C$. Sections 265–267 prove the theorem; §268 establishes a dimension-explicit signed partition and §269 proves the completed-decoder consequence.
+
+## 265. Complex-disk certificate and population coercivity
+
+For the analytic input first take two physical blocks and $B_2=(Q/2)\oplus(Q/2)$. For $v=(z,s,t)$ with $|v|\le1/2$ put
+
+$$
+M_v=Q+Q^{1/2}(zZ+sX+tY)Q^{1/2},\qquad
+T_v=\tfrac12M_v\oplus\tfrac12M_{-v}.
+\tag{265.1}
+$$
+
+Here $\det M_v=ab(1-|v|^2)$ and $\operatorname{Tr}M_v=1+(a-b)z$. The individual block populations and traces really vary, but $(M_v+M_{-v})/2=Q$, so $T_v$ is a density with exactly marginal $Q$ and $B_2/2\le T_v\le3B_2/2$. The complex disk is precisely $z=0$; it includes both real and imaginary coherences. For the linear tangent $J_h=T_h-B_2$, $|J_h|_{B_2}=|h|$ by $(h\cdot\sigma)^2=|h|^2I$.
+
+Use (235.1) with the valid upper constant $2$, giving row weight $(Q+uI)^{-1}$ on each block. Write $h_0=1-\eta^2$ and
+
+$$
+d_0=a+u+bh_0u^2,\quad d_1=b+u+ah_0u^2,\qquad
+K_u=\begin{pmatrix}(a+bh_0u)/d_0&\eta x/d_0\\ \eta x/d_1&(b+ah_0u)/d_1\end{pmatrix}.
+\tag{265.2}
+$$
+
+This solves $QK_u+uK_uP=P$. For a single physical tangent $J=Q^{1/2}(zZ+sX+tY)Q^{1/2}/2$, let $E(H)^2=\int_0^\infty\|(Q+uI)^{-1/2}[(I-uK_u)H-JK_u]\|_2^2du$, with one constant Hermitian $H$ on the entire axis. Set $j=x(s-it)/2$ and $R=(I-uK_u)H-JK_u$. Its exact first residual row gives
+
+$$
+d_0R_{00}=(a+bu)H_{00}-\eta xuH_{10}-J_{00}(a+bh_0u)-j\eta x\,d_0/d_1.
+\tag{265.3}
+$$
+
+**Lemma 265.1 (Both coherent directions from the complex disk).** Put $m=9/2048$ and $\kappa=m/\sqrt{1800}=3/(20480\sqrt2)$. For every population component $z$ and every constant Hermitian fit,
+
+$$
+E(H)\ge\frac{\kappa}{\sqrt2}\eta x\sqrt{s^2+t^2}.
+\tag{265.4}
+$$
+
+*Proof.* On $u=bv$, $1\le v\le2$, all fit terms and the additional $J_{00}$ term in (265.3) are complex affine functions of $v$. Set $F(v)=(ab/2)d_0(bv)/d_1(bv)$. Since $d_0\le2$ and $a+u\le5/4$, retaining only $R_{00}$ gives $E(H)^2\ge(b/5)\int_1^2|q(v)-\eta(s-it)F(v)|^2dv$ for an affine complex $q$. Allowing every affine $q$ only weakens this lower bound. Direct differentiation gives
+
+$$
+(d_0/d_1)''(u)=\frac{2(a-b)[1-bh_0+3ah_0u+3ah_0^2u^2+ah_0^2u^3]}{d_1^3}.
+\tag{265.5}
+$$
+
+On this interval $d_1\le4b$, $a\ge3/4$, $a-b\ge1/2$ and $1-bh_0\ge a$. Including the $b^2$ chain-rule factor gives $F''(v)\ge a^2(a-b)/64\ge m$. For $g(v)=(v-1)^2(2-v)^2$, $g=g'=0$ at both endpoints, $\int_1^2g=1/30$, and $\int_1^2(g'')^2=4/5$. Two integrations by parts annihilate every complex affine $q$. Cauchy–Schwarz gives $\int|q-\eta(s-it)F|^2\ge\eta^2(s^2+t^2)m^2/720$. Thus $E(H)^2\ge b\eta^2(s^2+t^2)m^2/3600\ge(\kappa^2/2)\eta^2ab(s^2+t^2)$. The opposite block has the same infimum. This proves the genuine complex-disk certificate, with no rotation symmetry assumption. $\square$
+
+**Lemma 265.2 (All three directions on one physical block).** With the same row weight,
+
+$$
+\inf_{H=H^*}E(H)\ge c_0\eta x\sqrt{z^2+s^2+t^2},\qquad c_0=\kappa/128.
+\tag{265.6}
+$$
+
+*Proof.* The exact zero fit $zP/2$ for $zQ/2$ follows from (265.2). Subtract it and write the remaining fit as $G+\left(\begin{smallmatrix}0&j\\\bar j&0\end{smallmatrix}\right)$ with $G$ Hermitian. The translated tangent has diagonal $(0,-zb)$. The exact residual identities are
+
+$$
+\begin{aligned}
+d_0R_{01}&=(a+bu)G_{01}-\eta xuG_{11}+jB_{\rm top}(u),\\
+d_1R_{10}&=(b+au)G_{10}-\eta xuG_{00}+zb\eta x+\bar jB_{\rm bot}(u),\\
+B_{\rm top}(u)&=\frac{\eta^2u[bu+ad_0/d_1]}{1+u},\qquad
+B_{\rm bot}(u)=\frac{\eta^2u[au+bd_1/d_0]}{1+u}.
+\end{aligned}
+\tag{265.7}
+$$
+
+For example $K_{00}-(1+u)^{-1}=-b\eta^2u/[(1+u)d_0]$ and its exchanged counterpart give these formulas. On $[1,2]$, the polynomial $f(v)=28-18v$ has $\int f=1$, $\int vf=0$, $\int f^2=28$. The top row has $d_0\le4$, $a+u\le3$, $B_{\rm top}\le5\eta^2$, so its $f$ moment gives
+
+$$
+a|G_{01}|\le\sqrt{1344}E(H)+5\sqrt{28}\eta^2|j|.
+\tag{265.8}
+$$
+
+On the separate interval $u=bv$, $1\le v\le2$, $d_1\le4b$, $b+u\le3b$, $d_0\ge3/4$ and $B_{\rm bot}/b\le8\eta^2$. The actual bottom-row energy becomes $\int|R_{10}(bv)|^2/(1+v)dv$, with no lost $b$ factor. Taking its $f$ moment after division by $b$ yields
+
+$$
+|G_{10}+z\eta x|\le\sqrt{1344}E(H)+8\sqrt{28}\eta^2|j|.
+\tag{265.9}
+$$
+
+The same fitted $G$ occurs on both intervals. Using $G_{10}=\overline{G_{01}}$, $a\ge3/4$, $|j|=x\sqrt{s^2+t^2}/2$ and $\eta^2\le\eta$ gives
+
+$$
+|z|\eta x\le\tfrac73\sqrt{1344}E(H)
+ +\tfrac{22}3\sqrt{28}\eta x\sqrt{s^2+t^2}.
+\tag{265.10}
+$$
+
+Combine (265.4) and (265.10), then use $|h|\le|z|+\sqrt{s^2+t^2}$. The resulting coefficient of $E(H)$ is at most $64\sqrt2/\kappa<128/\kappa$, proving (265.6). The two signed physical blocks consequently have $e_{B_2}(J_h)\ge(\kappa/64)\eta x|h|$, also a valid conservative constant. The argument uses the actual Hermitian coupling, not independent fits on the two intervals. Its constants stay uniform as $b\to0$, $\eta\to0$ or $\eta\to1$ from inside the stated open intervals. $\square$
+
+## 266. Actual square-root curvature, including moving populations
+
+**Lemma 266.1 (Three-coordinate curvature on every interior ball).** For each fixed $0\le R_0<1$, put $M_v=Q+Q^{1/2}(v\cdot\sigma)Q^{1/2}$ and $\Psi(v)=\sqrt{M_v}(I+\eta X)\sqrt{M_v}$. There is a finite $K(R_0)$ such that
+
+$$
+\|D^2\Psi(v)[h,h]\|_1\le K(R_0)\eta x|h|^2
+\quad (|v|\le R_0).
+\tag{266.1}
+$$
+
+*Proof.* Set $g(v)=\sqrt{1-|v|^2}$, $A_v=M_v+xg(v)I$ and $\tau_v=\operatorname{Tr}M_v+2xg(v)$. Cayley–Hamilton gives $A_v^2=\tau_vM_v$, with $A_v>0$, hence $\sqrt{M_v}=A_v/\sqrt{\tau_v}$. Here $\operatorname{Tr}M_v=1+(a-b)v_Z$, so $\tau_v\ge1-R_0>0$; its population derivative is retained. For $\gamma=\sqrt{1-R_0^2}$, $|Dg[h]|\le R_0|h|/\gamma$ and $|D^2g[h,h]|\le(\gamma^{-1}+R_0^2\gamma^{-3})|h|^2$. Thus $\tau_v^{-1}$ has bounded first two normalized derivatives depending only on $R_0$.
+
+For $A_v,DA_v[h],D^2A_v[h,h]$, divided respectively by $1,|h|,|h|^2$, the $00$ entry is $O_{R_0}(1)$ and the other three entries are $O_{R_0}(x)$; use $b\le x\le1/2$. The $00,01,11$ entries of $A_vXA_v$ are respectively $A_{00}(A_{01}+A_{10})$, $A_{00}A_{11}+A_{01}^2$, $A_{11}(A_{01}+A_{10})$, with $10$ the conjugate. Each term and each first or second product-rule derivative retains an $O(x)$ factor. The same holds after division by $\tau_v$. The trace norm is bounded by the sum of absolute entries. Since $\Psi(v)=M_v+\eta A_vXA_v/\tau_v$, its affine part has zero Hessian and (266.1) follows.
+
+For a concrete check at $R_0=1/2$, normalized entry bounds for $A_{00}$ are $(2,2,2)$, for $A_{11}$ are $(3x,2x,2x)$ and for each off-diagonal entry are $(x/2,x,0)$. Entries of $A_vXA_v$ and their first two derivatives are bounded by $(7x,11x,19x)$. Bounds for $\tau_v^{-1}$ are $(2,8,72)$. Consequently $K(1/2)=2(4\cdot19)+16(4\cdot11)+72(4\cdot7)=2872$ is valid. This checks the moving-trace contribution as well as both coherent directions. $\square$
+
+On the complex disk $z=0$, the sharper elementary bounds $\|A_v\|\le3/2$, $\|DA_v[h]\|\le2x|h|$, $\|D^2A_v[h,h]\|\le2x|h|^2$ give the two-block Hessian bound $80\eta x|h|^2$. Lemma 265.1 then gives the disk drift constant $80/\kappa$. For the full ball use Lemma 265.2 and (266.1). In either case the exact zero fit at $B_2$ gives $e_{B_2}(T_v)=e_{B_2}(J_v)$; Taylor expansion at the actual $\beta$-weighted mean and $\sum\lambda_j|v_j-\bar v|^2\le2r\sum\lambda_j|v_j|$ give the true-loss drift through (235.2). The product-chart proof below handles the additional scalar coordinates rather than assuming they are coercive.
+
+## 267. Weighted scalar perspective and the product-chart proof
+
+Write the actual block coordinates as
+
+$$
+(T_j)_i=w_iQ^{1/2}G_{ji}Q^{1/2},\qquad
+G_{ji}=\gamma_{ji}I+v_{ji}\cdot\sigma,\qquad cI\le G_{ji}\le CI.
+\tag{267.1}
+$$
+
+The scalar $\gamma_{ji}$ is distinct from the original source weight $\alpha_j$; it is allowed to vary with both indices. It satisfies $c\le\gamma_{ji}\le C$ and $|v_{ji}|\le\gamma_{ji}-c$. Thus $\xi_{ji}=v_{ji}/\gamma_{ji}$ lies in the fixed ball of radius $R_0=1-c/C<1$.
+
+**Lemma 267.1 (Weight-uniform transverse budget).** For the actual coupled seminorm (235.1) with upper constant $C$,
+
+$$
+\eta x\sum_iw_i|v_{ji}|\le\frac{\sqrt{nC}}{2c_0}e_B(T_j).
+\tag{267.2}
+$$
+
+*Proof.* The scalar block $w_i\gamma_{ji}Q$ has exact constant fit $w_i\gamma_{ji}P$ at every shift. Translation by that fit removes the scalar coordinate without changing the infimum. Since $w_i\le1$ and $C\ge1$,
+
+$$
+(Cw_iQ+uI)^{-1}\ge C^{-1}(Q+uI)^{-1}.
+\tag{267.3}
+$$
+
+Scale the tangent and fitted Hermitian variable in (265.6) by $2w_i$. This gives $e_i((T_j)_i)\ge(2c_0/\sqrt C)w_i\eta x|v_{ji}|$. Sum the squared block estimates and apply Cauchy–Schwarz over the fixed $n$ blocks. In the physical entropy comparison the row weights are block diagonal: off-diagonal source blocks do not enter the retained diagonal residuals and may be discarded as in the proof of (235.2). No constraint on original source coherence has been added. $\square$
+
+*Proof of Theorem 264.1.* Suppress $i$ in a fixed cell. Homogeneity gives $\Phi((T_j)_i)=w_i\gamma_j\Psi(\xi_j)$. Its actual mean is $w_i\bar\gamma M_{\bar\xi}$, where
+
+$$
+\bar\gamma=\sum_j\lambda_j\gamma_j,\qquad
+\bar v=\sum_j\lambda_jv_j,\qquad
+\bar\xi=\bar v/\bar\gamma
+=\frac{\sum_j\lambda_j\gamma_j\xi_j}{\bar\gamma}.
+\tag{267.4}
+$$
+
+In particular $\sum_j\lambda_j\gamma_j(\xi_j-\bar\xi)=0$. Taylor expansion at this weighted mean, with Lemma 266.1 on $R_0=1-c/C$, cancels both the constant and linear terms exactly. Writing $K_{c,C}=K(1-c/C)$ gives
+
+$$
+\|(W_b)_i\|_1\le\tfrac12K_{c,C}w_i\eta x
+\sum_j\lambda_j\gamma_j|\xi_j-\bar\xi|^2.
+\tag{267.5}
+$$
+
+For a scalar plus a real Pauli combination the operator norm is $|\delta\gamma|+|\delta v|$. The actual radius therefore gives $|\gamma_j-\bar\gamma|+|v_j-\bar v|\le r$, and hence
+
+$$
+\begin{aligned}
+\gamma_j|\xi_j-\bar\xi|&\le|v_j-\bar v|+|\gamma_j-\bar\gamma||\bar\xi|\le r,\\
+\sum_j\lambda_j\gamma_j|\xi_j-\bar\xi|
+&\le\sum_j\lambda_j|v_j|+|\bar v|\le2\sum_j\lambda_j|v_j|.
+\end{aligned}
+\tag{267.6}
+$$
+
+Since $\gamma_j\ge c$, (267.5) is at most $(K_{c,C}/c)rw_i\eta x\sum_j\lambda_j|v_j|$. Sum the physical block trace norms and apply Lemma 267.1 label by label. Finally (235.2) is exactly $\sum_j\beta_je_B(T_j)\le\sqrt{(1+\operatorname{TV})\Delta}$, not an unweighted squared budget. This proves (264.3), for example with
+
+$$
+C_{\rm chart}=\frac{K_{c,C}\sqrt{nC}}{2cc_0}.
+\tag{267.7}
+$$
+
+The actual scalar-weighted mean is essential. No coercivity in the scalar direction, fixed scalar coordinate, lower bound on $w_i$, surrogate loss or substituted marginal was used. $\square$
+
+## 268. Explicit signed residual partition in dimension two times the physical core
+
+Put $d=2n$, $C_0=8+2\sqrt2$, $B_0=\sqrt{C_0+4}$ and $F_j=\ell_j\rho_j-Y_j$, where $\ell_j=\alpha_j/\beta_j$. These are arbitrary Hermitian signed matrices on the full physical core, including inter-block source coherence. Their real covering dimension is $d^2$, not $4n$.
+
+**Lemma 268.1 (Dimension-explicit residual partition).** Given $D_*>0$ and $z>0$, choose
+
+$$
+\Lambda\ge3,\qquad \log\Lambda-1\ge8\sqrt{D_*}/z,
+\qquad M\ge12\Lambda C_0/z,
+\quad N_{\rm res}=1+(1+4M/z)^{d^2}.
+\tag{268.1}
+$$
+
+For $0<\Delta\le D_*$ there is a partition into at most $N_{\rm res}$ cells with representatives $f_b$ such that $\sum_j\beta_j\|F_j-f_{g(j)}\|_1\le z\sqrt\Delta$. Every refinement then satisfies
+
+$$
+\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2z\sqrt\Delta,
+\qquad \sum_j\beta_j\|F_j\|_1\le B_0\sqrt\Delta.
+\tag{268.2}
+$$
+
+*Proof.* The exact same-$Q$ decomposition (201.7) gives $\Delta=I+c_{\rm lab}+\chi$ with all three terms nonnegative. The actual conditional ordinary maps $\mathcal R_j$ are CPTP. The retained-qubit ordinary estimate and Pinsker, in their full-trace convention, give $\delta_j^2\le C_0I_j$ and $\|p_j-P\|_1^2\le2D(p_j\Vert P)$, where $\delta_j=\|\rho_j-\mathcal R_j(p_j)\|_1$ and $p_j=\operatorname{Tr}_K\rho_j$. Insert the exact decomposition $F_j=(\ell_j-1)Y_j+\ell_j[\rho_j-\mathcal R_j(p_j)]+\ell_j[\mathcal R_j(p_j)-Y_j]$. Thus
+
+$$
+\|F_j\|_1\le|\ell_j-1|+\ell_j\delta_j+\ell_j\|p_j-P\|_1.
+\tag{268.3}
+$$
+
+Weighted Cauchy–Schwarz first gives $\sum\beta_j\|F_j\|_1\le\sqrt{2c_{\rm lab}}+\sqrt{C_0I}+\sqrt{2\chi}\le B_0\sqrt\Delta$. This constant depends on retained dimension two, not on environment size. At $\ell_j=0$, $F_j=-Y_j$ and (268.3) still holds.
+
+For $h(\ell)=\ell\log\ell-\ell+1$, $h''(\ell)=1/\ell$ implies $|\ell-1|^2\le2\Lambda h(\ell)$ on $[0,\Lambda]$, including $h(0)=1$. Square (268.3) using three terms and use $\ell_j^2\le\Lambda\ell_j$ there. Since $C_0\ge2$,
+
+$$
+\sum_{\ell_j\le\Lambda}\beta_j\|F_j\|_1^2
+\le3\Lambda[2c_{\rm lab}+C_0I+2\chi]\le3\Lambda C_0\Delta.
+\tag{268.4}
+$$
+
+For $\ell_j>\Lambda\ge3$, $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell_j)\ge(\log\Lambda-1)(\ell_j-1)$. Their total residual-norm mass is at most $2\Delta/(\log\Lambda-1)\le(z/4)\sqrt\Delta$. On the remaining labels with $\|F_j\|_1>M\sqrt\Delta$, (268.4) bounds that mass by $(3\Lambda C_0/M)\sqrt\Delta\le(z/4)\sqrt\Delta$. Give both tails the common zero representative.
+
+The remaining $F_j/\sqrt\Delta$ lie in the trace-norm ball of radius $M$ in the real $d^2$-dimensional Hermitian space. A maximal $z/2$-separated subset covers at radius $z/2$; disjoint radius-$z/4$ balls give at most $(1+4M/z)^{d^2}$ representatives. Multiplying them by $\sqrt\Delta$, the remaining weighted error is at most $(z/2)\sqrt\Delta$. This proves the representative bound. In each refined cell keep its inherited representative and insert the actual $\beta$-weighted residual mean. Convexity bounds its mean error by its average representative error, giving the factor two in (268.2). This proves the required dimension dependence explicitly. $\square$
+
+## 269. The actual completed decoder and bounded-label compression
+
+**Theorem 269.1 (Actual compression at fixed physical core size).** For fixed $n,c,C,D_*>0$ as above and every $a_*>0$, every experiment (264.1)–(264.2) with $0\le\Delta\le D_*$ has a deterministic grouping of external labels only such that
+
+$$
+\|\rho-\mathcal D_\sigma(\rho_T)\|_1\le a_*\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{269.1}
+$$
+
+Both retained marginals are exactly the original $P,Q$. Here $Y_T$ is recomputed from the actual grouped reference and $\mathcal D_\sigma$ is its actual completed ordinary reference decoder. The output environment dimension is bounded in terms of $n,c,C,D_*,a_*$ alone.
+
+*Proof.* For positive loss fix $z>0$ and $0<r\le c/2$. The normalized coordinates $(G_{j1},\ldots,G_{jn})$ lie in a max-operator-norm ball of radius $C$ in real dimension $4n$. A maximal $r/2$-separated set covers at radius $r/2$ and has at most $(1+4C/r)^{4n}$ points by packing. Assign references to its representatives and refine by Lemma 268.1. Each cell has diameter at most $r$, and its actual $\beta$-mean satisfies $|T_j-S_b|_B\le r$. The number of external cells is at most $(1+4C/r)^{4n}N_{\rm res}$, so the physical output environment dimension is at most
+
+$$
+n(1+4C/r)^{4n}N_{\rm res},\qquad d=2n.
+\tag{269.2}
+$$
+
+Every $T_j,S_b$ is faithful on the actual core because all $w_i>0$ and $cB\le T_j$. Put $V_j=\sqrt{T_j}S_b^{-1/2}$. The branches $\sqrt{\lambda_j}V_j$ satisfy the exact noncommutative identities
+
+$$
+\sum_{j\in b}\lambda_jV_j^*V_j
+=S_b^{-1/2}\Big(\sum_{j\in b}\lambda_jT_j\Big)S_b^{-1/2}=I,
+\qquad V_j\Phi(S_b)V_j^*=\Phi(T_j).
+\tag{269.3}
+$$
+
+The second identity cancels adjacent square roots and assumes no commutation. Complete by a fixed reset on any ambient complement; it vanishes on the physical inputs. This is a CPTP decoder with exact reverse ordinary-benchmark transport. The actual grouped source is $X_b=\beta_b[\Phi(S_b)+\bar F_b+W_b]$, so subtracting its decoded branches from the original source gives exactly
+
+$$
+\begin{aligned}
+q_{\rm dec}\le{}&\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1
++\sum_j\beta_j\|\bar F_{g(j)}-V_j\bar F_{g(j)}V_j^*\|_1\\
+&+\sum_b\beta_b\|W_b\|_1.
+\end{aligned}
+\tag{269.4}
+$$
+
+Here completeness makes the full cell decoder contractive on Hermitian $W_b$; individual branches need not be contractions. Thus arbitrary source coherences and unequal original weights are included at dimension $2n$.
+
+The actual radius and $S_b\ge cB$ give $(1-r/c)S_b\le T_j\le(1+r/c)S_b$. Continuation II Lemma 193.3, whose proof works on any support of dimension at most $d$, gives
+
+$$
+\|V_j-I\|\le v_r=\sqrt{6d}\,r/c\qquad(r/c\le1/2).
+\tag{269.5}
+$$
+
+Consequently $\|F-V_jFV_j^*\|_1\le(2+v_r)v_r\|F\|_1$. Since $\sum_b\beta_b\|\bar F_b\|_1\le B_0\sqrt\Delta$, (264.3), (268.2) and (269.4) yield
+
+$$
+q_{\rm dec}\le[2z+\sqrt2C_{\rm chart}r+B_0(2+v_r)v_r]\sqrt\Delta.
+\tag{269.6}
+$$
+
+For example choose $z=a_*/4$, $r=\min\{c/2,a_*/(2A_{\rm alloc})\}$, where $A_{\rm alloc}=\sqrt2C_{\rm chart}+(\sqrt{6d}/c)B_0(2+\sqrt{6d}/2)$. Then the bracket is at most $a_*$. This allocation and (268.1)–(269.2) depend only on the stated fixed parameters.
+
+The grouping leaves the physical retained core unchanged and therefore preserves both $P,Q$. Data processing along the original-to-grouped-to-retained chain gives $0\le\Delta_T\le\Delta$. At $\Delta=0$, supported Petz equality for the whole channel gives $\rho=Y$ and for the grouped channel gives $\rho_T=Y_T$. Group to one external cell and use (269.3), obtaining zero decoder error without division by $\sqrt\Delta$. This also proves the endpoint. $\square$
+
+**Corollary 269.2 (Conditional strict-above-six transfer).** Fix $\xi>0$. If an actual datum in this chart has $\Delta>0$ and $\|\rho-Y\|_1^2/\Delta>6+\xi$, it has a grouping of bounded environment dimension depending only on $n,c,C,\xi$ with positive true compressed loss and actual compressed score greater than $6+\xi/2$.
+
+*Proof.* Since $e=\|\rho-Y\|_1\le2$, $\Delta<4/(6+\xi)<2/3$. Apply Theorem 269.1 with $D_*=2/3$ and $a_*<\sqrt{6+\xi}-\sqrt{6+\xi/2}$. Exact reverse benchmark transport and contraction give $\|\rho_T-Y_T\|_1\ge e-q_{\rm dec}>\sqrt{6+\xi/2}\sqrt\Delta$. A zero compressed loss would force $\rho_T=Y_T$ by supported equality, a contradiction. Finally $0<\Delta_T\le\Delta$ proves the score assertion. This is a conditional transfer and does not construct a strict-score seed. $\square$
+
+## 270. Input attribution and exact scope of this advance
+
+The input complex-disk [proof](../next-petz-fixed-core-product-chart-20261204/disk/proof.txt) supplies the whole-interval coherent obstruction and disk curvature; its [independent audit](../next-petz-fixed-core-product-chart-20261204/disk/independent/audit.txt) approves that analytic result at its exact source pin. The later [decoder transfer](../next-petz-fixed-core-product-chart-20261204/disk/decoder-transfer.txt) supplies the complete disk compression, while its [Pro audit](../next-petz-fixed-core-product-chart-20261204/disk/oracle-decoder-audit.txt) explicitly qualifies its inability to retrieve the original contracts. The three-coordinate [proof](../next-petz-fixed-core-product-chart-20261204/ball/proof.txt) and [independent audit](../next-petz-fixed-core-product-chart-20261204/ball/independent/audit.txt) verify the genuinely added population direction, moving-trace curvature and inherited decoder with authenticated source bytes. Sections 265–266 display the needed analytic input rather than assuming rotational invariance of the old disk.
+
+The product-chart [proof](../next-petz-fixed-core-product-chart-20261204/product-chart.txt) adds the weight-uniform scalar quotient and the actual scalar-weighted perspective. Its [first Pro audit](../next-petz-fixed-core-product-chart-20261204/oracle-product-audit.txt) accepts those analytic arguments subject to the explicit three-direction and entropy inputs, and asks for a dimension-$2n$ signed partition and completed-decoder transfer. Sections 268–269 supply those arguments explicitly. The inherited entropy budget used here is the linear weighted statement in (235.2), obtained from its $\beta_j/M_j$ squared budget; no stronger unweighted squared claim is imported from the first audit's hypothetical normalization.
+
+The subsequent [product-decoder Pro audit](../next-petz-fixed-core-product-chart-20261204/oracle-product-decoder-audit.txt) accepts the explicit partition and completed transfer, with two stated qualifications. The conditional ordinary recovery constant is inherited for all actual conditional states from (201.7) and its cited retained-qubit estimate, rather than inferred from the product anchor. Corollary 269.2 proves positive compressed loss from a strictly positive compressed residual and supported Petz equality. These source-level checks close the audit dependencies; they do not claim an additional Pro review of this editorial expansion.
+
+This is repository-derived ordinary analytic mathematics, using standard Sylvester identities, positive matrix square roots, conditional entropy decomposition and finite-dimensional packing. The supplied proof authors and independent/Pro reviewers retain their respective attribution. The publishing agent uses the source repository's writing and scoped-intake skills to expand the equations and check inherited contracts; no new review panel, external-priority claim, Lean verification, frozen coverage or official formal acceptance is asserted. The exact supplied files and verifiers are preserved as source companions; the durable local delivery receipt records their hashes and actual checks.
+
+The theorem is genuinely at fixed $n$. Its reference matrices are precisely (264.1)–(264.2), with common product anchor, classical physical $K$ blocks and the specified equal-population retained pair. Uniformity in individual $w_i$, spectra and external label count does not imply uniformity as $n\to\infty$, arbitrary retained $P,Q$, reference coherence across $K$ blocks, or arbitrary chart-free noncommuting references. The chart-free drift and the separate matched-decoder obstruction are outside this increment. Existence of a strict score above six and unrestricted $C(2)=6$ remain outstanding; the conditional corollary does not settle either.
+
+## 追加锚（本行以下为增补区）

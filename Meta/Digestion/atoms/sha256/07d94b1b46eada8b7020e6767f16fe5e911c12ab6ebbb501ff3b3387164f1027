@@ -1,0 +1,54 @@
+**Lemma 267.1 (Weight-uniform transverse budget).** For the actual coupled seminorm (235.1) with upper constant $C$,
+
+$$
+\eta x\sum_iw_i|v_{ji}|\le\frac{\sqrt{nC}}{2c_0}e_B(T_j).
+\tag{267.2}
+$$
+
+*Proof.* The scalar block $w_i\gamma_{ji}Q$ has exact constant fit $w_i\gamma_{ji}P$ at every shift. Translation by that fit removes the scalar coordinate without changing the infimum. Since $w_i\le1$ and $C\ge1$,
+
+$$
+(Cw_iQ+uI)^{-1}\ge C^{-1}(Q+uI)^{-1}.
+\tag{267.3}
+$$
+
+Scale the tangent and fitted Hermitian variable in (265.6) by $2w_i$. This gives $e_i((T_j)_i)\ge(2c_0/\sqrt C)w_i\eta x|v_{ji}|$. Sum the squared block estimates and apply Cauchy–Schwarz over the fixed $n$ blocks. In the physical entropy comparison the row weights are block diagonal: off-diagonal source blocks do not enter the retained diagonal residuals and may be discarded as in the proof of (235.2). No constraint on original source coherence has been added. $\square$
+
+*Proof of Theorem 264.1.* Suppress $i$ in a fixed cell. Homogeneity gives $\Phi((T_j)_i)=w_i\gamma_j\Psi(\xi_j)$. Its actual mean is $w_i\bar\gamma M_{\bar\xi}$, where
+
+$$
+\bar\gamma=\sum_j\lambda_j\gamma_j,\qquad
+\bar v=\sum_j\lambda_jv_j,\qquad
+\bar\xi=\bar v/\bar\gamma
+=\frac{\sum_j\lambda_j\gamma_j\xi_j}{\bar\gamma}.
+\tag{267.4}
+$$
+
+In particular $\sum_j\lambda_j\gamma_j(\xi_j-\bar\xi)=0$. Taylor expansion at this weighted mean, with Lemma 266.1 on $R_0=1-c/C$, cancels both the constant and linear terms exactly. Writing $K_{c,C}=K(1-c/C)$ gives
+
+$$
+\|(W_b)_i\|_1\le\tfrac12K_{c,C}w_i\eta x
+\sum_j\lambda_j\gamma_j|\xi_j-\bar\xi|^2.
+\tag{267.5}
+$$
+
+For a scalar plus a real Pauli combination the operator norm is $|\delta\gamma|+|\delta v|$. The actual radius therefore gives $|\gamma_j-\bar\gamma|+|v_j-\bar v|\le r$, and hence
+
+$$
+\begin{aligned}
+\gamma_j|\xi_j-\bar\xi|&\le|v_j-\bar v|+|\gamma_j-\bar\gamma||\bar\xi|\le r,\\
+\sum_j\lambda_j\gamma_j|\xi_j-\bar\xi|
+&\le\sum_j\lambda_j|v_j|+|\bar v|\le2\sum_j\lambda_j|v_j|.
+\end{aligned}
+\tag{267.6}
+$$
+
+Since $\gamma_j\ge c$, (267.5) is at most $(K_{c,C}/c)rw_i\eta x\sum_j\lambda_j|v_j|$. Sum the physical block trace norms and apply Lemma 267.1 label by label. Finally (235.2) is exactly $\sum_j\beta_je_B(T_j)\le\sqrt{(1+\operatorname{TV})\Delta}$, not an unweighted squared budget. This proves (264.3), for example with
+
+$$
+C_{\rm chart}=\frac{K_{c,C}\sqrt{nC}}{2cc_0}.
+\tag{267.7}
+$$
+
+The actual scalar-weighted mean is essential. No coercivity in the scalar direction, fixed scalar coordinate, lower bound on $w_i$, surrogate loss or substituted marginal was used. $\square$
+

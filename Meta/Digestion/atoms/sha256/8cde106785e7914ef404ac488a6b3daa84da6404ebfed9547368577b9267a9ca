@@ -1,0 +1,4 @@
+**Corollary 269.2 (Conditional strict-above-six transfer).** Fix $\xi>0$. If an actual datum in this chart has $\Delta>0$ and $\|\rho-Y\|_1^2/\Delta>6+\xi$, it has a grouping of bounded environment dimension depending only on $n,c,C,\xi$ with positive true compressed loss and actual compressed score greater than $6+\xi/2$.
+
+*Proof.* Since $e=\|\rho-Y\|_1\le2$, $\Delta<4/(6+\xi)<2/3$. Apply Theorem 269.1 with $D_*=2/3$ and $a_*<\sqrt{6+\xi}-\sqrt{6+\xi/2}$. Exact reverse benchmark transport and contraction give $\|\rho_T-Y_T\|_1\ge e-q_{\rm dec}>\sqrt{6+\xi/2}\sqrt\Delta$. A zero compressed loss would force $\rho_T=Y_T$ by supported equality, a contradiction. Finally $0<\Delta_T\le\Delta$ proves the score assertion. This is a conditional transfer and does not construct a strict-score seed. $\square$
+
