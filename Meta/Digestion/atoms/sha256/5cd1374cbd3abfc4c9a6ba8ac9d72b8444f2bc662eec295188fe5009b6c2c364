@@ -1,0 +1,27 @@
+**Lemma 230.1 (Signed residual nets in fixed dimension).** In (226.1) with diagonal references, there is a constant $B_d=\sqrt{C_d^2+4}$ such that $\sum_j\beta_j\|F_j\|_1\le B_d\sqrt\Delta$. For every $D_*,\zeta>0$, $0<\Delta\le D_*$, the actual signed residuals admit a finite partition with a bounded number of cells depending only on $d,n,D_*,\zeta$, such that after any refinement
+
+$$
+\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2\zeta\sqrt\Delta.
+\tag{230.1}
+$$
+
+*Proof.* Let $\mathcal R_j$ be the actual CPTP ordinary return with reference $T_j$. Apply (229.1) to each positive-source conditional and use contractivity:
+
+$$
+\|F_j\|_1\le|\ell_j-1|+\ell_j C_d\sqrt{\delta_j}
++\ell_j\|P_j-P\|_1.
+\tag{230.2}
+$$
+
+The first-moment claim follows from (226.5), classical and quantum Pinsker and Cauchy–Schwarz. It includes $\alpha_j=0$, for which $F_j=-\Phi(T_j)$.
+
+For $\ell_j\le\Lambda$, $\Lambda\ge3$, let $h(x)=x\log x-x+1$. Integrating $h''(x)=1/x$ between $x$ and one proves $(x-1)^2\le2\Lambda h(x)$ for $0\le x\le\Lambda$; also $\ell_j^2\le\Lambda\ell_j$. Square (230.2) with the three-term inequality, use $\|P_j-P\|_1^2\le2D(P_j\Vert P)$, and sum with the actual $\beta_j$ weights. This gives
+
+$$
+\sum_{\ell_j\le\Lambda}\beta_j\|F_j\|_1^2
+\le A_d\Lambda\Delta,\qquad A_d=3(C_d^2+4).
+\tag{230.3}
+$$
+
+On $\ell_j>\Lambda$, $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell_j)\ge(\log\Lambda-1)(\ell_j-1)$. Thus this tail's first moment is at most $2\Delta/(\log\Lambda-1)$. Choose $\Lambda$ so this is a prescribed small multiple of $\sqrt\Delta$, uniformly for $\Delta\le D_*$. On the remaining labels where $\|F_j\|_1>M\sqrt\Delta$, (230.3) bounds the first moment by $A_d\Lambda\sqrt\Delta/M$. Choose $M$ large, and assign the union of these tails the zero representative. All other $F_j/\sqrt\Delta$ lie in a fixed trace-norm ball in the real Hermitian space of dimension $m^2$. A finite norm net supplies arbitrarily small weighted representative error with bounded count. Refinement preserves that error; replacing a representative by the actual $\beta$-weighted cell mean costs at most twice the error. These are signed matrices of trace $\ell_j-1$, not equal-weight states or centered surrogate conditionals. No relative reference chart was used. $\square$
+

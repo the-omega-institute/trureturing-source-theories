@@ -1,0 +1,206 @@
+Grouping with no common relative chart at positive retained populations
+
+The setting is the physically labelled experiment in proof.txt and
+higher-retained-rank.txt. Retained dimension d and core dimension n are
+fixed. Every conditional reference T_j is diagonal in the same physical
+retained and core bases, and its retained marginal is Q=diag(q_k)>0.
+The original source may have arbitrary actual coherences, rank and
+heterogeneous conditional states and probabilities. Its aggregate
+retained diagonal satisfies p_k=P_kk>=κ>0. This assumption permits
+singular P, and no positive eigenvalue bound on Q or on any T_j is
+required. There is no common relative chart.
+
+For fixed Δ<=D_* and every a_*>0, there is an actual deterministic
+grouping with bounded output count depending only on d,n,κ,D_*,a_*,
+with the actual ordinary decoder bound and exact benchmark transport
+in (4). We prove the theorem by controlling the physical signed residual
+on coordinates where the reference conditional probability is small.
+
+1. Rare-coordinate residual bounds after environment pinching
+
+For a retained qubit, use all notation of proof.txt and
+higher-retained-rank.txt, and suppose p,w>=κ. Relabel as desired in this
+section: the determinant calculation for E_01 is valid for either row.
+Let U be any set of environment positions on which sum_U A_i<=t.
+As t->0, uniformly for Δ<=D_*, the total R mass on U tends to zero.
+Indeed classical binary data processing gives
+ sum_U R_i <= (D_*/κ+log 2)/log(1/t)                       (12)
+if 0<t<1. This follows by dropping the nonnegative contribution from
+the complement's inverse reference mass and using binary entropy <=log 2.
+Zero reference mass forces zero actual source mass there.
+In what follows η and t are positive and can be taken arbitrarily small.
+The same mass bound holds for S when the corresponding B mass is small.
+
+For shorthand let ω(t)=min(1,(D_*/κ+log 2)/log(1/t)). The diagonal
+residual on U satisfies
+ sum_U |r_i-p A_i| <= sqrt(2(ω(t)+t)) sqrt(Δ).
+This is the physical Hellinger and Cauchy–Schwarz inequality applied
+to p |sqrt R-sqrt A|(sqrt R+sqrt A).
+
+We prove that the sum over U of the absolute ordinary off-diagonal
+residual |z_i-z sqrt(A_i B_i)| is o_t(1) sqrt(Δ), uniformly at the stated
+bounds. First consider the source discrepancy z_i-z sqrt(R_i S_i).
+Put m_i=R_i+S_i and partition U according to R_i/m_i<=η. Empty blocks
+are omitted. On the other part sum_U m_i<=ω(t)/η. The same quadratic
+mean and variance estimate (7) gives
+ sum_i |z_i-z sqrt(R_i S_i)|²/m_i <=36(1+v_0^(-1)) Δ,
+by the arithmetic/geometric mean comparison. Thus the contribution
+from that part has coefficient O(sqrt(ω(t)/η)).
+
+On R_i/m_i<=η we use an extra interval of shifts u=(p/w)x with
+0<x<=κ. Here u<=1, so the prefactor in proof.txt §2 is at least
+1/2. Keeping the actual entry denominator yields
+ Δ_coh >= (1/(4w)) sum_i int_0^κ
+  |z_i-z(R_i+xS_i)/(1+x)|²/(R_i+xS_i) dx.
+Since R_i+xS_i>=xm_i at these shifts, the integrated squared change
+from zR_i to z(R_i+xS_i)/(1+x), against the same denominator, is at
+most κ² |z|²(R_i-S_i)^2/(2m_i). By (3) in proof.txt, its sum is
+O(Δ). The squared triangle inequality therefore yields
+ sum_i |z_i-zR_i|² int_0^κ dx/(R_i+xS_i) <= K Δ
+with a universal K. Terms with R_i=0 have z_i=0 and may be omitted.
+On the small-ratio part R_i<=η m_i and S_i<= m_i imply pointwise
+ R_i+xS_i<=m_i(η+x),
+so the integral is at least log(1+κ/η)/m_i. This direct pointwise
+comparison does not require a lower bound on S_i. By Cauchy–Schwarz its l^1 contribution is bounded
+by a constant times sqrt(Δ/log(1+κ/η)). The added difference
+|z| |R_i-sqrt(R_i S_i)|=|z| sqrt(R_i)|sqrt R_i-sqrt S_i|
+sums there to at most sqrt(2η) |z| ||sqrt R-sqrt S||_2, hence
+O(sqrt η) sqrt(Δ). Taking η=sqrt(ω(t)) for sufficiently small t
+gives the desired vanishing coefficient for the source discrepancy.
+
+To replace the source geometric mean by the reference geometric
+mean, split U into B_i<=4A_i and B_i>4A_i. On the first set the B
+mass is at most 4t, so the S mass is at most ω(4t).
+Expanding the difference of square-root products and using the
+two classical Hellinger budgets gives the coefficient
+sqrt(ω(4t))+sqrt(t) after multiplication by |z|. This uses
+|z|²<=p,w. On the second set, (1) in proof.txt implies
+ |z|² sum B_i <= (216/v_0) Δ,
+since (sqrt B_i-sqrt A_i)^2>=B_i/4. The classical S/B Hellinger
+budget gives |z|² sum S_i<=2|z|² sum B_i+2Δ. The two products'
+absolute contributions are therefore at most a constant times
+(sqrt(ω(t))+sqrt(t)) sqrt(Δ) by Cauchy–Schwarz. The proof uses
+only upper bounds on actual masses, with singular support included.
+Swapping the retained indices proves the corresponding tail for B.
+
+2. Higher dimensions and the source coherences removed by pinching
+
+Apply §1 to the exact pair pinches of higher-retained-rank.txt.
+The conditional populations in any pair are at least κ since its
+total retained mass is at most one. Its conditional loss is at
+most D_*/(2κ), and its normalized environment laws for each
+retained coordinate are the true global conditional laws.
+Multiplying back by the pair's source mass gives the same asymptotic
+tail estimate at scale sqrt(Δ), uniformly for every retained pair.
+The diagonal estimate in (12) also applies directly to any retained
+coordinate from the full classical divergence.
+
+There are additional source entries between distinct core environment
+positions within an external label. They vanish in the return
+benchmark. Denote by rho_env the pinching on these core positions.
+The exact pinching loss D(rho||rho_env)<=Δ is available from §2 of
+higher-retained-rank.txt. For any fixed pair of distinct such physical
+positions, restrict in each external label to this two-dimensional
+plane and its orthogonal complement, retaining the label. This is a
+physical pinch. On each displayed plane the pinched rho_env is its
+actual diagonal, with the same two masses as the source (including
+the original source label probability). Data processing and
+cancellation of the identical group masses imply that for this one
+fixed pair of positions, the sum of its coherence losses across the
+original labels j is at most Δ. The orthogonal complements have
+nonnegative conditional contributions. This comparison is repeated
+separately for each pair, and constants are allowed to depend on
+the number of pairs. No joint loss budget across different pairs
+is used, and this auxiliary pinch need not preserve the retained
+marginal because it is applied to D(rho||rho_env) alone.
+
+For an unnormalized two by two positive block [[r,v],[v*,s]], its
+coherence loss is at least
+ |v|² [log r-log s]/(r-s),
+with continuous limit 1/r at r=s, and v=0 when an entry has zero
+population. To see it, diagonalize the block. Its two eigenvalues
+have sum m=r+s and difference sqrt((r-s)^2+4|v|²). The derivative
+of Tr(X log X) with respect to |v|² is
+ log((m+u)/(m-u))/u with u the eigenvalue difference. This is
+increasing in u, by the positive atanh power series. Integrating
+from zero gives the displayed bound, with continuity for singular
+X. The coefficient is at least 2/m, and when r/m<=η<1/2 it is
+at least log((1-η)/η)/m.
+
+If the first displayed position has low reference conditional
+probability on a label set U, its full physical source mass over
+those labels is at most ω(t), where t bounds the sum of the
+reference's normalized conditioned profile over the same set.
+This is (12) on the actual global environmental distribution of
+that retained coordinate and uses p_k>=κ. Split the labels according
+to r/m<=η. The two relative entropy coefficient bounds and
+Cauchy–Schwarz give, respectively, O(1/sqrt(log((1-η)/η))) sqrt(Δ)
+and O(sqrt(ω(t)/η)) sqrt(Δ) for the absolute sum of the cross-env
+entries on U. The case where the second endpoint is low follows
+by swapping positions. Thus using the finitely many physical
+position pairs and the absolute-entry trace-norm estimate, the
+aggregate signed residual part with a low coordinate on either
+side has norm o_t(1) sqrt(Δ). There is no restriction on source
+coherence across core environments inside its original label.
+
+3. Finite additive packing and actual decoder
+
+For every label j form the normalized reference populations
+ X_{j,k,i}=(T_j)_(ki,ki)/q_k, with sum_i X_{j,k,i}=1.
+For fixed small τ>0, mark each physical coordinate low when
+X_{j,k,i}<τ. Partition by this binary mask and by additive bins
+of width at most ετ on the high coordinates. This gives a uniform
+finite count. In a final cell b all labels have the same high
+projection H_b. All high ratios X_{j,k,i}/bar X_{b,k,i} lie
+in [1-ε,1+ε]. On the total set of indices with a low coordinate
+for one retained value the corresponding normalized reference
+mass is at most nτ, since the global distribution has weights
+β_j X_{j,k,i}. Section 2 applied to each fixed physical
+coordinate and pair therefore gives
+ sum_j β_j ||F_j-H_b F_j H_b||_1 <= o_τ(1) sqrt(Δ).
+All residuals here are the actual signed matrices of (201.2).
+
+The Jensen bound has a small coefficient as well. In the
+calculation of proof.txt §3, for each retained pair and core index,
+the relative-closeness calculation still applies whenever both
+coordinates are high. The sum of these contributions within the
+cell is at most 2ε times its Hellinger mismatch norm. If one
+coordinate has a low mean, retain the identity
+ d_i=sqrt(bar X_i bar Z_i)||U-V||²_(lambda)/2.
+The vectors U,V have squared mean one and are nonnegative, so
+||U-V||_(lambda)<=sqrt(2). Also the triangle and reverse
+triangle inequalities give
+ sqrt(bar X_i bar Z_i)||U-V||_(lambda)
+ <=2 min(sqrt(bar X_i),sqrt(bar Z_i))
+     [sum_j lambda_j(sqrt X_{ji}-sqrt Z_{ji})²]^(1/2).
+Thus low contributions sum to at most sqrt(2nτ) times the same
+mismatch norm. Zero mean coordinates give zero drift. The actual
+off-diagonal multiplier is P_kl. Apply (10) of
+higher-retained-rank.txt on the full physical labelled input and
+sum over its fixed set of pairs. After averaging cells, the full
+Jensen drift is at most O_d(ε+sqrt(nτ)) sqrt(Δ).
+
+Refine by the full signed residual partition of
+higher-retained-rank.txt §4 (derived from (11) without any
+relative chart). The two previous bounds persist. In (201.4)
+write Fbar=H_b Fbar H_b+Fbar_low. For the high contribution,
+the actual diagonal V_j differs from the identity by O(ε) on H_b,
+so its conjugation error is O(ε) sqrt(Δ). For the low part use
+the actual reference decoder branches:
+ sum_{j in b} λ_j ||V_j Fbar_low V_j*||_1 <= ||Fbar_low||_1.
+This is trace-norm contraction of the completed physical channel
+on its Hermitian input supported on supp(S_b). Across cells the
+low conjugation contribution is therefore at most
+2 sum_j β_j ||F_j-H_bF_jH_b||_1. V_j need not be uniformly
+bounded on these low coordinates. All exact branch identities
+are supported with S_b's actual support; positive-source support
+and averaging keep the residuals there.
+
+First choose τ small, then ε and the residual-net radius small.
+All three errors in the actual decoder estimate become at most
+a_* sqrt(Δ), with a bounded number of cells depending only on
+d,n,κ,D_*,a_*. The exact reverse benchmark identity and Δ_T<=Δ
+are as in (201.4), and Δ=0 groups exactly by physical Petz equality.
+This proves the stated chart-free diagonal-reference result.
+The uniform removal of the aggregate population lower bound κ
+remains open in this argument.

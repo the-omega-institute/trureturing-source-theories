@@ -1,0 +1,58 @@
+**Theorem 232.1 (No relative chart, fixed aggregate populations).** Fix $d,n,D_*,a_*,\kappa>0$. In (226.1) assume only common product-basis diagonality of the references and $p_k=P_{kk}\ge\kappa$. Every $0\le\Delta\le D_*$ admits a deterministic grouping of the original external label with output count bounded solely in terms of $d,n,\kappa,D_*,a_*$, satisfying (228.1) for the exact benchmarks (226.2)–(226.3). No common relative chart or common reference support is required. There is no positive eigenvalue lower bound on $P,Q,T_j$; $Q$ is faithful on the actual retained system, and $P$ may be singular.
+
+*Proof.* Suppose first $\Delta>0$. Normalize the diagonal reference coordinates by
+
+$$
+X_{j,k,i}=(T_j)_{ki,ki}/q_k,\qquad \sum_iX_{j,k,i}=1.
+\tag{232.1}
+$$
+
+For $\tau>0$, mark each of the $dn$ coordinates low when $X_{j,k,i}<\tau$. Partition labels by this binary mask and by additive bins of width at most $\varepsilon\tau$ on high coordinates. This gives a finite count bounded, for example, by $2^{dn}(1+\lceil1/(\varepsilon\tau)\rceil)^{dn}$. Within a cell the common high projection is $H_b$, and every high ratio to its actual weighted mean lies in $[1-\varepsilon,1+\varepsilon]$. The normalized global reference mass of low positions at any fixed retained value is at most $n\tau$, since the global weights are $\beta_jX_{j,k,i}$. Lemma 231.1, applied to fixed coordinates and position pairs, therefore gives
+
+$$
+L_\tau:=\sum_j\beta_j\|F_j-H_{g(j)}F_jH_{g(j)}\|_1
+\le o_\tau(1)\sqrt\Delta.
+\tag{232.2}
+$$
+
+All matrices here are the actual signed residuals of (226.2), with the original source and reference weights. The entrywise estimates give the trace-norm inequality by the finite number of entries.
+
+For the Jensen drift, apply (228.4) to each retained pair and core position. If both coordinates are high, their contribution sums to at most $2\varepsilon$ times their cell Hellinger mismatch norm. If one coordinate is low, retain the exact identity $d_i=\sqrt{\bar X_i\bar Z_i}\|U-V'\|_\lambda^2/2$. Both squared norms equal one and both vectors are nonnegative, so $\|U-V'\|_\lambda\le\sqrt2$. Triangle and reverse triangle give
+
+$$
+\sqrt{\bar X_i\bar Z_i}\|U-V'\|_\lambda
+\le2\min(\sqrt{\bar X_i},\sqrt{\bar Z_i})
+\left[\sum_j\lambda_j(\sqrt{X_{ji}}-\sqrt{Z_{ji}})^2\right]^{1/2}.
+\tag{232.3}
+$$
+
+On such positions the smaller mean is at most $\tau$, so their sum contributes at most $\sqrt{2n\tau}$ times the same mismatch norm. Zero means have zero drift. Restore the multiplier $P_{kl}$, apply the actual global labelled affinity budgets (229.5), and sum over the fixed matchings. Thus
+
+$$
+\sum_b\beta_b\|W_b\|_1
+\le O_d(\varepsilon+\sqrt{n\tau})\sqrt\Delta.
+\tag{232.4}
+$$
+
+Refine the reference cells by Lemma 230.1's full signed-residual net. Both bounds persist: masks and high-coordinate ratios persist, and their proofs apply to the refined weighted means. The first decoder error is at most $2\zeta\sqrt\Delta$.
+
+For the second error write $\bar F_b=H_b\bar F_bH_b+\bar F_{b,\mathrm{low}}$. On high coordinates the actual diagonal branch $V_j$ differs from the identity by at most $\varepsilon$, so its conjugation error sums to $O(\varepsilon)B_d\sqrt\Delta$. On the low part use the full weighted cell channel, not a bound on individual inverse branches:
+
+$$
+\sum_{j\in b}\lambda_j\|V_j\bar F_{b,\mathrm{low}}V_j^*\|_1
+\le\|\bar F_{b,\mathrm{low}}\|_1.
+\tag{232.5}
+$$
+
+The input in (232.5) is Hermitian and supported on $E_b$. To verify that support explicitly, each $F_j$ is supported on $T_j$, hence on $S_b$, and the diagonal projection $H_b$ preserves $E_b$. At a zero mean coordinate all positively weighted members vanish there. Completeness in (226.5) therefore applies with no reset contribution. The total low conjugation error is at most $2L_\tau$. Individual low-coordinate $V_j$ may be arbitrarily large.
+
+The three decoder terms are now bounded by
+
+$$
+\bigl[2\zeta+O(\varepsilon)B_d+2o_\tau(1)
++O_d(\varepsilon+\sqrt{n\tau})\bigr]\sqrt\Delta.
+\tag{232.6}
+$$
+
+First choose $\tau$ small, then $\varepsilon,\zeta$ small, making the coefficient at most $a_*$. The additive mask/bin count times the finite residual-net count bounds the output count with precisely the asserted dependencies. Apply (226.5) for exact reverse transport and loss. At zero loss use the one-cell equality argument from Theorem 228.1. $\square$
+

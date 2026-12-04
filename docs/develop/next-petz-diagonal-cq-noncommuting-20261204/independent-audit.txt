@@ -1,0 +1,276 @@
+INDEPENDENT REVIEW: APPROVE
+
+Target: ../proof.txt, SHA-256
+cf87873d7e432c3c8d3ad25ebc121ce0e118ded7e279b4b04bf22fdd7e028866
+Requested theory pin: d57fc4b30997e6c7bf2462ad564a251114cc4817.
+
+Verdict. The analytic coherence/affinity inequality, including its stated
+constant v_0/27, and the heterogeneous physical grouping theorem are
+correct under the written hypotheses. I found no necessary mathematical
+repair. Noncommuting retained P,Q, arbitrary complex phases, supported
+singular states, common-support zeros and arbitrarily small positive
+spectra are covered. Fixed finite environmental core, faithful Q and a
+common two-sided relative chart remain substantive hypotheses. The
+strict-score conclusion transports a supplied positive-loss seed; it
+does not construct one or solve the off-diagonal-reference problem.
+
+Independence and reference verification. I did not read the other oracle
+answers or reviews. I read the target, Continuation III sections 201,
+209,223 and the relevant Continuation II section 193 arguments. Without
+invoking Git, I read the local dev refs and decoded/hash-verified the
+loose commit/tree objects for the requested pin. The working manuscript
+bytes match the two exact pinned blob IDs:
+  Continuation II:  6c18bdcb79506fe530605b337074be76495fae26
+  Continuation III: 76f6398075a4496e124b2684e8da94bebf621419
+Their respective SHA-256 values are
+5742fff801669d418c3a193220c8d4eb5b7cfdb20dcae47c50fb64780152743d and
+2ca8e1bafb45dec7db7d5c665e56b44eb841406aff80789edbeb52b39f5e7030.
+There were no repository changes, Git invocations, Lean runs, network
+calls or external writes, apart from the required SSHX result artifacts.
+
+1. Exact physical Sylvester test and its normalization
+
+Environment pinching preserves the actual retained source P and fixes
+sigma, so its loss is no larger than the original loss. For its direct
+sum blocks, supported entropy identities give exactly equation (2).
+The coherence difference is a partial-trace data-processing defect,
+not a replacement entropy or a benchmark proximity.
+
+With Hilbert-Schmidt inner product Tr(X*Y), the unit test X=|0><1|
+satisfies <X,(L_diag(r_i,s_i)+u R_rho_i)X>=r_i+u s_i. Cauchy-Schwarz
+on the supported inverse (equivalently scalar variational optimization)
+gives |(E_i)_01|^2/(r_i+u s_i). The test need not be an eigenvector
+of the superoperator or have no kernel component. Its zero-denominator
+case has (E_i)_01=0 by the range condition. This retains the full
+physical Sylvester quadratic, including possible off-support matrix
+entries. There is no additional factor of two or 1/u in the integral:
+Continuation III (209.3) integrates this full quadratic against du.
+
+For an independent normalization and support check, let
+H=L_T+uR_rho and J=L_Q+uR_P, put K=J^{-1}P and embed K physically.
+In a simultaneous left-T/right-rho eigenbasis, every zero mode of H
+has zero right-rho eigenvalue, and therefore zero component of rho.
+Thus rho and E=rho-HK belong to ran H, including all singular cases.
+Expanding with the Moore-Penrose inverse gives exactly
+  <E,H^dagger E>=<rho,H^dagger rho>-<P,J^{-1}P>,
+because <K,HK>=<K,JK>=<K,P> is real. Here J is strictly positive
+since Q>0. In spectral bases of T and rho the first term is a sum
+of b^2 |<T_a|rho_b>|^2/(a+u b). Subtracting Tr(rho)/(1+u) and
+integrating against du yields D(rho||T); support excludes every
+forbidden a=0,b>0 overlap. The same formula holds for P,Q, and the
+scalar subtractions cancel in their difference. This independently
+confirms the full supported normalization of (209.3), without dropping
+any compression Schwarz contribution or off-support matrix block.
+
+Writing d_u=det(pI+uP), the exact first-row expressions are
+  (I-uK)_0*=p e_0*(pI+uP)^{-1},
+  K_01=p z/d_u,
+  (E_i)_01=p(p+uw)/d_u [z_i-z(r_i+u s_i)/(p+uw)].
+The numerator has z, not its conjugate, in the (0,1) entry; the (1,0)
+entry is not silently substituted. These identities follow by row-wise
+solution of P^d K+uKP=P and remain true for complex z and z_i.
+
+Since p>0, pI+uP is strictly positive even for rank-one P. Moreover
+  d_u=p(1+u)(p+uw)-u^2|z|^2,
+so p(p+uw)/d_u>=1/(1+u). On u=(p/w)t, 1<=t<=2 and p<=w,
+this is at least 1/3. Also r_i+u s_i=p(R_i+tS_i)
+<=2p(R_i+S_i). The substitution has du=(p/w)dt. Thus the restricted
+integral is at least
+  [1/(18w)] sum_i [1/(R_i+S_i)]
+    int_1^2 |z_i-z S_i-z(R_i-S_i)/(1+t)|^2 dt.
+Free complex scalar minimization is legitimate as a lower bound even
+though the actual z_i obey positivity and sum constraints. Its value
+is |z|^2(R_i-S_i)^2 v_0. In particular complex phases cannot evade
+the real t-dependent signal. The exact variance and constants are
+  v_0 = 1/6 - log(3/2)^2
+      = 0.0022647127735012373...,
+  v_0/18 = 0.0001258173763056243...,
+  v_0/27 = 0.0000838782508704162... .
+This proves the first inequality of (3), with the stated 18w denominator.
+The triangular discrimination dominates squared Hellinger distance
+because (sqrt R_i+sqrt S_i)^2>=R_i+S_i; w<=1 then proves the second.
+No dimension factor enters.
+
+For probability vectors, D(U||V)>=-2 log sum sqrt(UV)
+>=2(1-sum sqrt(UV))=||sqrt U-sqrt V||_2^2, including supported
+zeros. Positivity gives |z|^2<=pw<=min(p,w). With k=v_0/18<1,
+equation (2) therefore yields
+  Delta >= |z|^2 [||sqrt A-sqrt R||^2
+                  + k||sqrt R-sqrt S||^2
+                  + ||sqrt S-sqrt B||^2]
+        >= (k/3)|z|^2 ||sqrt A-sqrt B||^2
+        = (v_0/27)|z|^2(1-F).
+The three-vector squared triangle inequality explains the final 27;
+the constant is valid but is not claimed optimal.
+
+2. Ranks, zeros and supports
+
+If z=0, (1) is just Delta>=0 and no division by p or w is needed.
+Otherwise p,w>0. If r_i=0 or s_i=0, positivity forces z_i=0;
+the full-space variational argument still applies with the other
+positive diagonal entry, for u>0. An entirely empty block contributes
+zero. Rank-one rho_i and rank-one retained P introduce no singular
+inverse pI+uP. In a pure retained source the conditional diagonal
+vectors R,S coincide, consistently making (3)'s right side zero.
+Physical sigma may have zero entries, but Q=diag(a,b) is faithful as
+assumed. Supportedness forces the corresponding source rows/columns
+to vanish. The proof does not extend its statement to nonfaithful Q.
+
+For grouping, c B_anchor<=T_j<=C B_anchor with c>0 gives one common
+support E, including all exact zeros. Every mean S_b has that same
+support. A coordinate vanishing on one mean vanishes on every member
+of that cell. An index with beta_j=0=alpha_j may be discarded;
+beta_j=0<alpha_j is outside finite loss. Zero alpha_j with beta_j>0
+is allowed and contributes the signed residual F_j=-Y_j.
+
+3. Actual heterogeneous source, benchmark and Jensen drift
+
+Use the original physical pair rho=direct-sum alpha_j rho_j and
+sigma=direct-sum beta_j T_j, with the aggregate P, not the separate
+conditional retained marginals. In the diagonal reference, the two
+full environmental conditionals at (j,i) are beta_j X_ji and
+beta_j Z_ji. Consequently (1) gives exactly
+  |z|^2 sum_j beta_j ||sqrt X_j-sqrt Z_j||^2 <= (54/v_0) Delta.
+The factor 54 is 2 times 27 since squared Hellinger distance is
+2(1-affinity). The actual physical loss is used, and neither equal
+weights nor a common conditional source is imposed.
+
+Direct root multiplication for L=Q^{-1/2}PQ^{-1/2} tensor I gives
+  Phi(T_j)_i = [[p X_ji, z sqrt(X_ji Z_ji)],
+                [conj(z) sqrt(X_ji Z_ji), w Z_ji]].
+Each Phi(T_j) is a density by Tr_K T_j=Q, without commutation.
+For a beta-weighted cell mean, the diagonal entries cancel from
+W_b=sum lambda_j Phi(T_j)-Phi(S_b), while each (0,1) entry is
+-z d_i. Thus ||W_b||_1=2|z| sum_i d_i exactly, in every n.
+For a zero mean on either side, d_i=0.
+
+For nonzero means let H_i^2=sum lambda_j(sqrt X_ji-sqrt Z_ji)^2.
+The displayed U,V identity in the target is exact, since both
+weighted squared norms equal one. With relative error e<=1/2,
+|U_j-V_j|<=sqrt(1+e)-sqrt(1-e)<=2e. Further,
+ sum lambda_j |sqrt(bar Z_i)sqrt X_ji-sqrt(bar X_i)sqrt Z_ji|
+ <= sqrt(bar Z_i) sum lambda_j |sqrt X_ji-sqrt Z_ji|
+    + sqrt(bar Z_i)|sqrt(bar Z_i)-sqrt(bar X_i)|
+ <= 2 sqrt(bar Z_i) H_i.
+The last step uses scalar Cauchy-Schwarz and reverse triangle for
+the two weighted Euclidean vectors. Therefore
+  sum_i d_i <= 2e sum_i sqrt(bar Z_i) H_i
+             <= 2e sqrt(sum_i H_i^2).
+The sum bar Z_i=1 is what removes a potential sqrt(n). Cauchy-Schwarz
+across the physical beta_b weights and the 54/v_0 budget give
+  sum_b beta_b ||W_b||_1 <= 4e sqrt(54/v_0) sqrt(Delta),
+as claimed in (6). The common complex phase z has been kept throughout.
+This does not assert the generally false identity MY=Y_T.
+
+4. Complete physical decoder, explicit error coefficient and output bound
+
+For any full grouped input Z, write its b,b block Z_bb and
+Pi_T=direct-sum_b E. The supported ordinary branches and a full CPTP
+completion can be written explicitly as
+  D_sigma(Z) = direct-sum_j lambda_j V_j Z_g(j),g(j) V_j*
+               + Tr[(I-Pi_T)Z] tau,
+where tau is any fixed density on the original output space and
+V_j=sqrt(T_j)S_g(j)^{-1/2} on E, zero off E. Label coherences are
+discarded by the supported branch Kraus operators. Completeness is
+sum_{j in b}lambda_j V_j*V_j=E, and the reset supplies the remaining
+trace. This is CP and trace preserving on arbitrary inputs. On every
+source or benchmark input here the reset term vanishes.
+
+With Y=direct-sum_j beta_j Phi(T_j) and
+Y_T=direct-sum_b beta_b Phi(S_b), supported cancellation gives
+  V_j Phi(S_b)V_j*=Phi(T_j), hence D_sigma(Y_T)=Y.
+There is no commutation step: the support projections occur between
+the roots and cancel against the outer sqrt(T_j). The physical
+source block is exactly
+X_b=beta_b(Phi(S_b)+bar F_b+W_b), with F_j=ell_j rho_j-Y_j and
+ell_j=alpha_j/beta_j. Inserting bar F_b in the decoded source error
+gives the three terms in (201.4). The W_b term uses contraction of
+the entire direct-sum cell channel, not contraction of individual V_j.
+
+The signed partition and first moment in (201.5)-(201.6) apply to
+this actual source: the identity Delta=I+D(alpha||beta)+chi has
+nonnegative terms for arbitrary conditional marginals and complex
+source coherences. Its retained-qubit ordinary estimate is the
+inherited estimate with C0=8+2sqrt(2), not a rotated recovery map.
+The global residual constant is B=sqrt(12+2sqrt(2)). The likelihood
+tail cutoff and finite d^2-dimensional Hermitian net in section 193
+verify the needed partition, including its dependence on D_* and
+its stability under arbitrary refinement.
+
+In this jointly diagonal class there is a stronger branch bound than
+needed from Lemma 193.3: each occupied diagonal entry of V_j is
+sqrt(T_j(k)/S_b(k)), with ratio in [1-e,1+e]. Consequently
+  ||V_j-I_E|| <= 1-sqrt(1-e) <= e,
+independent of dimension and positive spectra. A complete quantitative
+certificate for the target grouping is therefore
+  ||rho-D_sigma M rho||_1 / sqrt(Delta)
+    <= 2 zeta + B(2+e)e + 4e sqrt(54/v_0).
+For example set K=(5/2)B+4sqrt(54/v_0),
+zeta=a_*/4, e=min(1/2,a_*/(2K)), and r=c e.
+This makes the coefficient at most a_*.
+
+In B_anchor-relative diagonal coordinates there are m<=2n occupied
+real coordinates with norm at most C. An r/2-separated net gives
+cells of diameter <=r and at most ceil((1+4C/r)^(2n)) cells.
+Means obey |T_j-S_b|_B_anchor<=r and S_b>=c B_anchor, establishing
+the exact coordinate ratios used above. Refining by the source
+signed-residual partition gives a sufficient output-label bound
+  ceil((1+4C/r)^(2n)) N_res(2n,D_*,zeta).
+One may use the explicit inherited bound
+  J=max(3, exp(1+6sqrt(D_*)/zeta)),
+  U=3J(12+2sqrt(2))/zeta,
+  N_res=1+ceil((1+6U/zeta)^(4n^2)).
+These are conservative finite bounds; they show all the stated
+parameter dependencies and no dependence on input label count,
+weights or positive spectral minima. The final environment dimension
+is n times the output-label count, as the core is physically retained.
+
+5. Loss, exact-zero endpoint and score
+
+M changes only the original external label, preserves P,Q exactly,
+and the actual channel chain gives 0<=Delta_T<=Delta. If Delta=0,
+supported Petz equality gives rho=Y; the same channel chain forces
+Delta_T=0 and M rho=Y_T. The supported decoder identity above then
+gives exact source reconstruction with one output label. One must
+use this equality argument; MY=Y_T is not asserted at positive loss.
+
+For a seed with positive loss and score >6+eta, both rho and Y are
+densities, so Delta<4/(6+eta)<2/3. With the specified smaller a_*,
+contraction and exact reverse benchmark transport give
+||M rho-Y_T||_1 >= ||rho-Y||_1-||rho-D_sigma M rho||_1
+>sqrt(6+eta/2)sqrt(Delta). If Delta_T=0, supported Petz equality
+would force M rho=Y_T, a contradiction. Thus the output score is
+well-defined and exceeds 6+eta/2. The target's abbreviated score
+paragraph is valid with this implicit positive-denominator argument.
+
+6. Finite sanity replay and work scope
+
+sanity_replay.py is an independently written bounded replay, using
+single-threaded numerical libraries and no Lean. Its output is in
+sanity_replay.json. It checks complex Sylvester entries, exact test
+denominators, supported inverse ranges, the physical integral
+normalization, moving short windows, pinching and the analytic
+bounds; it also checks arbitrary heterogeneous weights (including
+zero source weights), coherent supported source conditionals, the
+actual ordinary benchmark, Jensen drift, reverse transport, branch
+completeness, trace-preserving reset completion and the three-term
+decoder certificate. Exact support zeros, empty blocks, rank-one
+sources, pure retained P, Q eigenvalues of order 1e-10 and small
+positive source mass are included. The final replay passed all 99 analytic source cases, 6 full-integral
+checks and 72 heterogeneous grouping cases. The largest actual integral
+identity discrepancy was 2.50e-16; complex-entry and actual Jensen trace
+norm discrepancies were at most 1.87e-16 and 3.40e-16 respectively.
+The first double-precision run had an absolute variational-slack error
+-4.37e-9 in the p=1e-10 case. I replaced its ill-conditioned spectral
+inversion with an independent direct 80-digit solve, retaining the
+same inequality: its minimum exact-test slack was positive 1.05e-11,
+and its complex residual formula discrepancy was below 5.69e-87.
+The regular and exactly singular cases remain double precision with
+explicit tolerances. This was numerical inversion error, not an analytic
+counterexample. Floating-point replay corroborates conventions only;
+the uniform conclusions are established above.
+
+No worktree was created and no cache, build or downloaded artifact
+was created. The retained local files are the requested audit and
+its small reproducible replay/evidence; required result.json and
+completion.sentinel are published only in the runner attempt directory.

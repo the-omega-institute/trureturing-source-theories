@@ -1,0 +1,56 @@
+**Theorem 228.1 (Diagonal relative-chart qubit grouping).** In (226.1), let $d=2$ and $n$ be fixed. Suppose there is a diagonal density $B_\star$ with marginal $Q$ and fixed $c,C>0$ such that $cB_\star\le T_j\le CB_\star$. For any $D_*>0$, $a_*>0$ and $0\le\Delta\le D_*$ there is a deterministic grouping of the original label, with label count bounded only by $n,c,C,D_*,a_*$, for which
+
+$$
+\|\rho-\mathcal D_\sigma M\rho\|_1\le a_*\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{228.1}
+$$
+
+There is no assumption $[P,Q]=0$. Common-support zeros, arbitrary positive spectral collapse, singular sources, zero source weights and arbitrary supported heterogeneous conditionals are included.
+
+*Proof.* Write the two reference entries in core position $i$ as $aX_{ji},bZ_{ji}$. Apply (227.1) to the original reference with environment $(j,i)$, whose conditional distributions are exactly $\beta_jX_{ji},\beta_jZ_{ji}$. This gives
+
+$$
+|z|^2\sum_j\beta_j\|\sqrt X_j-\sqrt Z_j\|_2^2
+\le(54/v_0)\Delta.
+\tag{228.2}
+$$
+
+Partition the bounded diagonal $B_\star$-relative chart into diameter-$r$ cells, $r\le c/2$, using a maximal $r/2$-separated net. A volume packing bound is $(1+4C/r)^{2n}$. Refine by the actual signed-residual partition (201.6), obtaining first decoder error at most $2\zeta\sqrt\Delta$. For $e=r/c\le1/2$, all occupied coordinate ratios to their actual cell means lie in $[1-e,1+e]$. If a mean coordinate is zero, every positively weighted member is zero there.
+
+Direct root multiplication gives
+
+$$
+\Phi(T_j)_i=
+\begin{pmatrix}pX_{ji}&z\sqrt{X_{ji}Z_{ji}}\\
+\bar z\sqrt{X_{ji}Z_{ji}}&wZ_{ji}\end{pmatrix}.
+\tag{228.3}
+$$
+
+The diagonals are affine. Put $d_i=\sqrt{\bar X_i\bar Z_i}-\sum_j\lambda_j\sqrt{X_{ji}Z_{ji}}\ge0$. Thus $\|W_b\|_1=2|z|\sum_i d_i$. For nonzero means set $U_j=\sqrt{X_{ji}/\bar X_i}$, $V'_j=\sqrt{Z_{ji}/\bar Z_i}$ and $H_i^2=\sum_j\lambda_j(\sqrt{X_{ji}}-\sqrt{Z_{ji}})^2$. Both squared weighted norms of $U,V'$ are one, so
+
+$$
+d_i=\tfrac12\sqrt{\bar X_i\bar Z_i}\|U-V'\|_\lambda^2,
+\quad |U_j-V'_j|\le2e,
+\quad\sqrt{\bar X_i\bar Z_i}\|U-V'\|_{1,\lambda}
+\le2\sqrt{\bar Z_i}H_i.
+\tag{228.4}
+$$
+
+The last bound is the triangle inequality followed by the reverse triangle inequality for the two weighted square-root vectors. Cauchy–Schwarz and $\sum_i\bar Z_i=1$ imply $\sum_i d_i\le2e(\sum_iH_i^2)^{1/2}$. Average with the actual $\beta_b$ weights and use (228.2):
+
+$$
+\sum_b\beta_b\|W_b\|_1\le4e\sqrt{54/v_0}\sqrt\Delta.
+\tag{228.5}
+$$
+
+Each actual diagonal decoder branch satisfies $\|V_j-I_E\|\le1-\sqrt{1-e}\le e$ on the common support. Consequently the second decoder error in (226.5) is at most $B_0(2+e)e\sqrt\Delta$, with $B_0=\sqrt{12+2\sqrt2}$ from (201.5). The full coefficient is
+
+$$
+2\zeta+B_0(2+e)e+4e\sqrt{54/v_0}.
+\tag{228.6}
+$$
+
+Choose $e,\zeta$ small enough. Exact transport and loss monotonicity are (226.5). At $\Delta=0$, supported ordinary Petz equality gives $\rho=Y$. Group to one label; data processing gives $\Delta_T=0$ and hence $M\rho=Y_T$. Exact reverse transport then gives exact source decoding. No limiting argument or forward benchmark identity is needed. $\square$
+

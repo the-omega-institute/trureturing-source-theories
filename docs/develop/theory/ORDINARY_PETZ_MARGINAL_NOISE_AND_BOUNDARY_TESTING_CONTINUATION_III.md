@@ -2345,3 +2345,465 @@ The unconditional grouping theorem requires a fixed finite core, commuting aggre
 A direct proof or counterexample to (215.4) in its original larger class remains open here. Grouping for noncommuting retained marginals, references without common paired blocks, or references without a common relative chart remains open. Uniformity as the core environment dimension grows, unrestricted ambient count-free equivalences, collective or tensor-power assertions, strict score-above-six seed existence and the sharp constant-six problem are also unsettled. No Lean verification, frozen coverage or official formal acceptance is asserted, and no existing source-ledger status is manually changed.
 
 ## 追加锚（本行以下为增补区）
+
+## 226. Diagonal references, exact physical benchmarks and supported identities
+
+This batch continues §§217–225 at theory `d57fc4b30997e6c7bf2462ad564a251114cc4817`. Sections 227–228 prove coherence-weighted reference affinity and finite grouping for a retained qubit without requiring the aggregate retained states to commute. Sections 229–230 extend ordinary recovery and relative-chart grouping to every fixed retained dimension. Sections 231–232 remove the relative chart under positive aggregate retained populations. These extensions concern references diagonal in one common physical product basis. They do not extend the full off-diagonal paired-block reference family of §220 to noncommuting retained states. Earlier manuscript bytes remain unchanged; §233 states the updated open scope.
+
+Here $d=\dim R$, $n=\dim K$ and $m=dn$; thus $d$ denotes retained dimension, whereas the $d$ of §201 denoted the full core dimension. The physical channel traces out the environment and the original external label. Use the actual labelled experiment
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\quad
+\sigma=\bigoplus_j\beta_jT_j,\quad
+\operatorname{Tr}_KT_j=Q=\operatorname{diag}(q_k)>0,\quad
+P=\sum_j\alpha_jP_j,\quad P_j=\operatorname{Tr}_K\rho_j,
+\quad\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{226.1}
+$$
+
+All $T_j$ are diagonal in the same retained and core bases. Both weight vectors are probabilities. After removing labels with both weights zero, finite loss requires $\beta_j>0$ and $\alpha_j\ge0$. Positive-source states are supported by their actual references. At zero source weight a supported conditional can be chosen arbitrarily. No commutation of $P,Q$, equality of source weights, or common conditional source marginal is assumed.
+
+Set $L=Q^{-1/2}PQ^{-1/2}\otimes I_K$, $\Phi(T)=\sqrt T L\sqrt T$, $\ell_j=\alpha_j/\beta_j$ and $F_j=\ell_j\rho_j-\Phi(T_j)$. The actual ordinary benchmark is
+
+$$
+Y=\bigoplus_j\beta_j\Phi(T_j).
+\tag{226.2}
+$$
+
+For a deterministic grouping $g$ of the original label only, keep $R,K$ physically unchanged. Use $\beta_b=\sum_{j\in b}\beta_j$, $\lambda_j=\beta_j/\beta_b$, $S_b=\sum_{j\in b}\lambda_jT_j$, $X_b=\sum_{j\in b}\alpha_j\rho_j$, $\bar F_b=\sum_{j\in b}\lambda_jF_j$ and $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b)$. Then
+
+$$
+\rho_T=\bigoplus_bX_b,\quad\sigma_T=\bigoplus_b\beta_bS_b,
+\quad Y_T=\bigoplus_b\beta_b\Phi(S_b),\quad
+\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q).
+\tag{226.3}
+$$
+
+Every inverse below acts on its actual support. Put $E_b=\operatorname{supp}S_b$ and $V_j=\sqrt{T_j}S_b^{-1/2}$, zero off $E_b$. On arbitrary grouped inputs $Z$, a completed physical decoder is
+
+$$
+\mathcal D_\sigma(Z)=
+\bigoplus_j\lambda_jV_jZ_{g(j),g(j)}V_j^*
++\operatorname{Tr}[(I-\Pi_T)Z],\tau_0,
+\qquad \Pi_T=\bigoplus_bE_b,
+\tag{226.4}
+$$
+
+where $\tau_0$ is any fixed density on the original space. The reset makes the map CPTP and vanishes on the physical inputs used here. The algebra of (201.4) and (201.7) is dimension independent, including varying cell supports:
+
+$$
+\begin{gathered}
+\sum_{j\in b}\lambda_jV_j^*V_j=E_b,\qquad
+V_j\Phi(S_b)V_j^*=\Phi(T_j),\qquad
+X_b=\beta_b[\Phi(S_b)+\bar F_b+W_b],\\
+\mathcal D_\sigma(Y_T)=Y,\qquad 0\le\Delta_T\le\Delta,\\
+\|\rho-\mathcal D_\sigma\rho_T\|_1
+\le\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1
++\sum_j\beta_j\|\bar F_{g(j)}-V_j\bar F_{g(j)}V_j^*\|_1
++\sum_b\beta_b\|W_b\|_1,\\
+\Delta=I+c_{\rm lab}+\chi,\quad
+I=\sum_j\alpha_j\delta_j,\quad
+\delta_j=D(\rho_j\Vert T_j)-D(P_j\Vert Q),\quad
+c_{\rm lab}=D(\alpha\Vert\beta),\quad
+\chi=\sum_j\alpha_jD(P_j\Vert P).
+\end{gathered}
+\tag{226.5}
+$$
+
+All three losses in the last line are nonnegative. Products with a zero source weight are zero. For the branch identity, $\operatorname{supp}T_j\subseteq E_b$ and the intervening $E_b$ projections cancel against the outer roots of $T_j$; no commutation with $L$ is used. The branch completeness makes the whole weighted direct-sum cell map trace-norm contractive on Hermitian inputs supported on $E_b$. Individual branches need not be contractions. Inserting $\bar F_b$ proves the displayed error estimate. Data processing along the physical grouping and then partial trace proves loss monotonicity. Reverse benchmark transport is exact; $MY=Y_T$ is not asserted.
+
+The other inherited identity is Theorem 209.1 on the full physical matrix space. For any supported physical density pair $(\omega,T)$, retained pair $(P,Q)$ with $Q>0$, and $u>0$, let $QK_u+uK_uP=P$ and $E_u=\omega-TK_u-uK_u\omega$. Then
+
+$$
+D(\omega\Vert T)-D(P\Vert Q)
+=\int_0^\infty\langle E_u,(L_T+uR_\omega)^\dagger E_u\rangle_{\rm HS}\,du.
+\tag{226.6}
+$$
+
+In particular $E_u$ belongs to the range of this positive superoperator. One can check the singular boundary directly: a null test $Z$ satisfies $TZ=0$ and $Z\omega=0$. Supportedness of $\omega$ by $T$ then makes its pairing with each of $\omega,TK_u,K_u\omega$ vanish. Thus the full-space variational formula is valid even when a trial matrix has a kernel component. Both compression Schwarz terms of §209 are retained. Natural logarithms and the full trace norm are used throughout.
+
+## 227. Coherence-weighted environmental affinity for a retained qubit
+
+**Theorem 227.1 (Diagonal-reference affinity).** Let $d=2$ and let the physical reference be diagonal, with entries $a_i,b_i\ge0$ in environment position $i$. Write $a=\sum_i a_i>0$, $b=\sum_i b_i>0$, $A_i=a_i/a$, $B_i=b_i/b$ and $\mathfrak f=\sum_i\sqrt{A_iB_i}$. For any supported source with retained state $P=\left(\begin{smallmatrix}p&z\\\bar z&w\end{smallmatrix}\right)$ and actual loss $\Delta$,
+
+$$
+\Delta\ge\frac{v_0}{27}|z|^2(1-\mathfrak f),\qquad
+v_0=\int_1^2\left(\frac1{1+t}-\log(3/2)\right)^2dt
+=\frac16-\log(3/2)^2>0.
+\tag{227.1}
+$$
+
+The constant has no environment-dimension factor or positive spectral minimum. Sources, references and $P$ may be singular, subject to faithful retained $Q=\operatorname{diag}(a,b)$ and finite supported loss. Coherences between different environment positions are allowed.
+
+*Proof.* Pinch the source on the environment basis. This fixes the diagonal reference and preserves the actual $P$, so only decreases loss. The pinched blocks are $\rho_i=\left(\begin{smallmatrix}r_i&z_i\\\bar z_i&s_i\end{smallmatrix}\right)$, with sums $p,w,z$. If $z=0$, data processing proves the assertion. Otherwise $p,w>0$. Put $R_i=r_i/p$, $S_i=s_i/w$, and denote the retained-basis pinches by $\rho^d,P^d$. The physical pinching identity and classical chain rule give
+
+$$
+\Delta=\Delta_{\rm coh}+\Delta_{\rm cl},\quad
+\Delta_{\rm coh}=D(\rho\Vert\rho^d)-D(P\Vert P^d),\quad
+\Delta_{\rm cl}=pD(R\Vert A)+wD(S\Vert B).
+\tag{227.2}
+$$
+
+Both terms are nonnegative. Apply (226.6) to $(\rho,\rho^d)$ and $(P,P^d)$. The block operator is $H_i=L_{\rho_i^d}+uR_{\rho_i}$ and its residual is $E_i=\rho_i-\rho_i^dK_u-uK_u\rho_i$. The variational test $|0\rangle\langle1|$ has exact quadratic $r_i+us_i$, hence
+
+$$
+\langle E_i,H_i^\dagger E_i\rangle\ge
+\frac{|(E_i)_{01}|^2}{r_i+us_i}.
+\tag{227.3}
+$$
+
+This does not assume the inverse superoperator is diagonal. A zero denominator has zero residual entry by the range condition. Direct row-wise solution of $P^dK_u+uK_uP=P$ gives, with $D_u=\det(pI+uP)$,
+
+$$
+(I-uK_u)_{0*}=p e_0^*(pI+uP)^{-1},\quad
+(K_u)_{01}=pz/D_u,\quad
+(E_i)_{01}=\frac{p(p+uw)}{D_u}
+\left[z_i-z\frac{r_i+us_i}{p+uw}\right].
+\tag{227.4}
+$$
+
+These are identities for the actual complex entries. Exchange retained coordinates so $p\le w$. For $u=(p/w)t$, $1\le t\le2$, the determinant $D_u=p(1+u)(p+uw)-u^2|z|^2$ is strictly positive even for singular $P$, and the prefactor is at least $1/(1+u)\ge1/3$. Also $r_i+us_i=p(R_i+tS_i)\le2p(R_i+S_i)$ and $du=(p/w)dt$. With $\mu=\log(3/2)$, the exact mean/variance expansion yields the stronger unminimized estimate
+
+$$
+\Delta_{\rm coh}\ge\frac1{18w}
+\sum_{i:R_i+S_i>0}
+\frac{|z_i-z[\mu R_i+(1-\mu)S_i]|^2
++v_0|z|^2(R_i-S_i)^2}{R_i+S_i}.
+\tag{227.5}
+$$
+
+It remains valid for $z=0$ when $p,w>0$. Dropping its first term gives
+
+$$
+\Delta_{\rm coh}\ge\frac{v_0}{18w}|z|^2
+\sum_i\frac{(R_i-S_i)^2}{R_i+S_i}
+\ge\frac{v_0}{18}|z|^2\|\sqrt R-\sqrt S\|_2^2.
+\tag{227.6}
+$$
+
+For probability vectors, $D(U\Vert V)\ge-2\log\sum\sqrt{UV}\ge\|\sqrt U-\sqrt V\|_2^2$, with supported zeros included. Positivity gives $|z|^2\le pw\le p,w$. Therefore (227.2) bounds $\Delta$ below by $|z|^2$ times the sum of the two outer squared Hellinger distances and $(v_0/18)$ times the middle one along $A,R,S,B$. Since $v_0/18<1$, the three-vector squared triangle inequality and $\|\sqrt A-\sqrt B\|_2^2=2(1-\mathfrak f)$ prove (227.1). Restore the unpinched source by loss monotonicity. Empty blocks contribute zero; zero source populations force the corresponding coherences to vanish by positivity. $\square$
+
+## 228. Actual qubit grouping without commuting retained states
+
+**Theorem 228.1 (Diagonal relative-chart qubit grouping).** In (226.1), let $d=2$ and $n$ be fixed. Suppose there is a diagonal density $B_\star$ with marginal $Q$ and fixed $c,C>0$ such that $cB_\star\le T_j\le CB_\star$. For any $D_*>0$, $a_*>0$ and $0\le\Delta\le D_*$ there is a deterministic grouping of the original label, with label count bounded only by $n,c,C,D_*,a_*$, for which
+
+$$
+\|\rho-\mathcal D_\sigma M\rho\|_1\le a_*\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{228.1}
+$$
+
+There is no assumption $[P,Q]=0$. Common-support zeros, arbitrary positive spectral collapse, singular sources, zero source weights and arbitrary supported heterogeneous conditionals are included.
+
+*Proof.* Write the two reference entries in core position $i$ as $aX_{ji},bZ_{ji}$. Apply (227.1) to the original reference with environment $(j,i)$, whose conditional distributions are exactly $\beta_jX_{ji},\beta_jZ_{ji}$. This gives
+
+$$
+|z|^2\sum_j\beta_j\|\sqrt X_j-\sqrt Z_j\|_2^2
+\le(54/v_0)\Delta.
+\tag{228.2}
+$$
+
+Partition the bounded diagonal $B_\star$-relative chart into diameter-$r$ cells, $r\le c/2$, using a maximal $r/2$-separated net. A volume packing bound is $(1+4C/r)^{2n}$. Refine by the actual signed-residual partition (201.6), obtaining first decoder error at most $2\zeta\sqrt\Delta$. For $e=r/c\le1/2$, all occupied coordinate ratios to their actual cell means lie in $[1-e,1+e]$. If a mean coordinate is zero, every positively weighted member is zero there.
+
+Direct root multiplication gives
+
+$$
+\Phi(T_j)_i=
+\begin{pmatrix}pX_{ji}&z\sqrt{X_{ji}Z_{ji}}\\
+\bar z\sqrt{X_{ji}Z_{ji}}&wZ_{ji}\end{pmatrix}.
+\tag{228.3}
+$$
+
+The diagonals are affine. Put $d_i=\sqrt{\bar X_i\bar Z_i}-\sum_j\lambda_j\sqrt{X_{ji}Z_{ji}}\ge0$. Thus $\|W_b\|_1=2|z|\sum_i d_i$. For nonzero means set $U_j=\sqrt{X_{ji}/\bar X_i}$, $V'_j=\sqrt{Z_{ji}/\bar Z_i}$ and $H_i^2=\sum_j\lambda_j(\sqrt{X_{ji}}-\sqrt{Z_{ji}})^2$. Both squared weighted norms of $U,V'$ are one, so
+
+$$
+d_i=\tfrac12\sqrt{\bar X_i\bar Z_i}\|U-V'\|_\lambda^2,
+\quad |U_j-V'_j|\le2e,
+\quad\sqrt{\bar X_i\bar Z_i}\|U-V'\|_{1,\lambda}
+\le2\sqrt{\bar Z_i}H_i.
+\tag{228.4}
+$$
+
+The last bound is the triangle inequality followed by the reverse triangle inequality for the two weighted square-root vectors. Cauchy–Schwarz and $\sum_i\bar Z_i=1$ imply $\sum_i d_i\le2e(\sum_iH_i^2)^{1/2}$. Average with the actual $\beta_b$ weights and use (228.2):
+
+$$
+\sum_b\beta_b\|W_b\|_1\le4e\sqrt{54/v_0}\sqrt\Delta.
+\tag{228.5}
+$$
+
+Each actual diagonal decoder branch satisfies $\|V_j-I_E\|\le1-\sqrt{1-e}\le e$ on the common support. Consequently the second decoder error in (226.5) is at most $B_0(2+e)e\sqrt\Delta$, with $B_0=\sqrt{12+2\sqrt2}$ from (201.5). The full coefficient is
+
+$$
+2\zeta+B_0(2+e)e+4e\sqrt{54/v_0}.
+\tag{228.6}
+$$
+
+Choose $e,\zeta$ small enough. Exact transport and loss monotonicity are (226.5). At $\Delta=0$, supported ordinary Petz equality gives $\rho=Y$. Group to one label; data processing gives $\Delta_T=0$ and hence $M\rho=Y_T$. Exact reverse transport then gives exact source decoding. No limiting argument or forward benchmark identity is needed. $\square$
+
+## 229. Fixed retained dimension: exact pair reductions and ordinary recovery
+
+**Theorem 229.1 (Dimension-controlled diagonal-reference recovery).** Let $d$ be fixed, let $T$ be diagonal in a physical product basis, and let $Q=\operatorname{Tr}_KT>0$. For every supported source, with actual ordinary return $Y=\sqrt T(Q^{-1/2}PQ^{-1/2}\otimes I)\sqrt T$,
+
+$$
+\|\rho-Y\|_1\le C_d\sqrt\Delta,\qquad
+C_d=2\sqrt2+2dK_0,\qquad
+K_0=6(1+v_0^{-1/2})+1.
+\tag{229.1}
+$$
+
+This constant is independent of environment dimension, positive spectral minima and source rank. It is a bound for diagonal references, not for unrestricted $C(d)$.
+
+*Proof.* First return to the environment-pinched qubit experiment. Both $\mu R_i+(1-\mu)S_i$ and $\sqrt{R_iS_i}$ lie between $R_i,S_i$. Keeping both terms in (227.5), applying Cauchy–Schwarz with $\sum_i(R_i+S_i)=2$, gives
+
+$$
+\sum_i|z_i-z\sqrt{R_iS_i}|
+\le6(1+v_0^{-1/2})\sqrt{\Delta_{\rm coh}}.
+\tag{229.2}
+$$
+
+Also $\sum_i|\sqrt{R_iS_i}-\sqrt{A_iB_i}|\le\|\sqrt R-\sqrt A\|_2+\|\sqrt S-\sqrt B\|_2$. Multiply by $|z|$ and use $|z|^2/p+|z|^2/w\le1$ to bound this part by $\sqrt{\Delta_{\rm cl}}$. Thus
+
+$$
+\sum_i|(\rho_i-Y_i)_{01}|\le K_0\sqrt\Delta.
+\tag{229.3}
+$$
+
+If either population is zero, positivity makes the entries in question zero. No eigenvalue lower bound on the retained two-dimensional source was used.
+
+For dimension $d$, write $T_{ki,ki}=q_kA_{ki}$, where each $A_k$ is a probability vector. Environment pinching gives $\rho_{\rm env}$ with the same $P$ and
+
+$$
+\Delta= D(\rho\Vert\rho_{\rm env})+\Delta_{\rm env}.
+\tag{229.4}
+$$
+
+For a partition of retained coordinates into disjoint pairs and singletons, pinch both $\rho_{\rm env}$ and $P$ onto those subspaces. The subtracted loss is $D(\rho_{\rm env}\Vert\rho_{\rm pin})-D(P\Vert P_{\rm pin})\ge0$. References are fixed by this pinch. In the resulting direct-sum chain rules the classical group-mass divergences are identical jointly and after partial trace, and cancel. Thus the sum of source-mass-weighted conditional losses is at most $\Delta$.
+
+For a retained pair $k,l$, set $p_{kl}=p_k+p_l$, let $\delta_{kl}$ be the normalized conditional physical loss, and put $g_{kl}=p_{kl}\delta_{kl}$. Empty source groups contribute zero. The normalized source coherence is $P_{kl}/p_{kl}$ and the reference profiles are the original $A_k,A_l$. Crucially its ordinary benchmark, multiplied back by $p_{kl}$, has exactly the original entry $P_{kl}\sqrt{A_{ki}A_{li}}$. Equations (229.3) and (227.1) therefore give
+
+$$
+\begin{aligned}
+\sum_i|(\rho_{\rm env}-Y)_{ki,li}|&\le K_0\sqrt{p_{kl}g_{kl}},\\
+|P_{kl}|^2\|\sqrt A_k-\sqrt A_l\|_2^2
+&\le(54/v_0)p_{kl}g_{kl}.
+\end{aligned}
+\tag{229.5}
+$$
+
+The complete graph on $d$ retained indices decomposes into at most $d$ matchings. For even $d$, fix one vertex and rotate the remaining odd circle, pairing opposite circle indices at each rotation; for odd $d$ add a dummy vertex and remove its edges. For each matching separately, the physical pinch above gives $\sum p_{kl}\le1$ and $\sum g_{kl}\le\Delta$. Hence its first pair sum in (229.5) is at most $K_0\sqrt\Delta$, and its squared affinity budget is at most $(54/v_0)\Delta$. Different matching pinches are not charged to one joint loss decomposition.
+
+The diagonal classical conditional divergence is at most $\Delta$: pinch retained coordinates and subtract the nonnegative partial-trace coherence defect as in (227.2). Its full diagonal $\ell^1$ residual is therefore at most $\sqrt{2\Delta}$. A Hermitian matrix with only one conjugate pair of entries has trace norm twice the absolute entry. Summing (229.5) over matchings bounds the within-environment off-diagonal residual by $2dK_0\sqrt\Delta$. Finally (229.4) and Pinsker give $\|\rho-\rho_{\rm env}\|_1\le\sqrt{2\Delta}$. These three bounds prove (229.1). A zero retained reference coordinate may first be removed by true physical support. $\square$
+
+## 230. Actual signed heterogeneous packing and higher-dimensional relative grouping
+
+**Lemma 230.1 (Signed residual nets in fixed dimension).** In (226.1) with diagonal references, there is a constant $B_d=\sqrt{C_d^2+4}$ such that $\sum_j\beta_j\|F_j\|_1\le B_d\sqrt\Delta$. For every $D_*,\zeta>0$, $0<\Delta\le D_*$, the actual signed residuals admit a finite partition with a bounded number of cells depending only on $d,n,D_*,\zeta$, such that after any refinement
+
+$$
+\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2\zeta\sqrt\Delta.
+\tag{230.1}
+$$
+
+*Proof.* Let $\mathcal R_j$ be the actual CPTP ordinary return with reference $T_j$. Apply (229.1) to each positive-source conditional and use contractivity:
+
+$$
+\|F_j\|_1\le|\ell_j-1|+\ell_j C_d\sqrt{\delta_j}
++\ell_j\|P_j-P\|_1.
+\tag{230.2}
+$$
+
+The first-moment claim follows from (226.5), classical and quantum Pinsker and Cauchy–Schwarz. It includes $\alpha_j=0$, for which $F_j=-\Phi(T_j)$.
+
+For $\ell_j\le\Lambda$, $\Lambda\ge3$, let $h(x)=x\log x-x+1$. Integrating $h''(x)=1/x$ between $x$ and one proves $(x-1)^2\le2\Lambda h(x)$ for $0\le x\le\Lambda$; also $\ell_j^2\le\Lambda\ell_j$. Square (230.2) with the three-term inequality, use $\|P_j-P\|_1^2\le2D(P_j\Vert P)$, and sum with the actual $\beta_j$ weights. This gives
+
+$$
+\sum_{\ell_j\le\Lambda}\beta_j\|F_j\|_1^2
+\le A_d\Lambda\Delta,\qquad A_d=3(C_d^2+4).
+\tag{230.3}
+$$
+
+On $\ell_j>\Lambda$, $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell_j)\ge(\log\Lambda-1)(\ell_j-1)$. Thus this tail's first moment is at most $2\Delta/(\log\Lambda-1)$. Choose $\Lambda$ so this is a prescribed small multiple of $\sqrt\Delta$, uniformly for $\Delta\le D_*$. On the remaining labels where $\|F_j\|_1>M\sqrt\Delta$, (230.3) bounds the first moment by $A_d\Lambda\sqrt\Delta/M$. Choose $M$ large, and assign the union of these tails the zero representative. All other $F_j/\sqrt\Delta$ lie in a fixed trace-norm ball in the real Hermitian space of dimension $m^2$. A finite norm net supplies arbitrarily small weighted representative error with bounded count. Refinement preserves that error; replacing a representative by the actual $\beta$-weighted cell mean costs at most twice the error. These are signed matrices of trace $\ell_j-1$, not equal-weight states or centered surrogate conditionals. No relative reference chart was used. $\square$
+
+**Theorem 230.2 (Relative-chart grouping at fixed retained dimension).** Theorem 228.1 holds for every fixed $d,n$, with output label count depending only on $d,n,c,C,D_*,a_*$, when all references obey $cB_\star\le T_j\le CB_\star$ for one common diagonal density of marginal $Q$.
+
+*Proof.* Use a relative-reference net in dimension at most $dn$ and refine by Lemma 230.1. For every retained pair apply (229.5) to the full physical labelled experiment, whose profiles are $\beta_jX_{j,k,i}$ and $\beta_jX_{j,l,i}$, with $X_{j,k,i}=(T_j)_{ki,ki}/q_k$. The Jensen calculation (228.4) has the original multiplier $P_{kl}$ and gives drift at most $4e\sqrt{54/v_0}\sqrt{p_{kl}g_{kl}}$ after cell averaging. Sum over matchings to obtain
+
+$$
+\sum_b\beta_b\|W_b\|_1\le4ed\sqrt{54/v_0}\sqrt\Delta.
+\tag{230.4}
+$$
+
+The diagonal drift is zero. Actual branches have $\|V_j-I_E\|\le e=r/c\le1/2$, so the second decoder term is at most $B_d(2+e)e\sqrt\Delta$. Together with (230.1), choose $e,\zeta$ to make $2\zeta+B_d(2+e)e+4ed\sqrt{54/v_0}\le a_*$. Use (226.5) for exact benchmark transport and loss, and the equality argument in Theorem 228.1 at $\Delta=0$. $\square$
+
+## 231. Rare-coordinate residual control without a relative chart
+
+**Lemma 231.1 (Rare physical coordinates).** Fix $d,n,D_*,\kappa>0$ in (226.1), and assume the aggregate retained populations $p_k=P_{kk}\ge\kappa$. In a fixed retained coordinate, let a set of physical environmental positions have total reference conditional mass at most $t$. The actual signed residual entries incident to such a set have a trace-norm bound $o_t(1)\sqrt\Delta$, uniformly for $0\le\Delta\le D_*$, with constants depending only on the fixed parameters. For off-environment entries this statement is applied separately to each fixed physical position pair and then summed over the finite core pairs.
+
+*Proof.* Begin with the environment-pinched qubit notation of §227 and $p,w\ge\kappa$. If $A(U)\le t$, binary data processing and binary entropy at most $\log2$ give
+
+$$
+R(U)\le\omega(t):=\min\left(1,
+\frac{D_*/\kappa+\log2}{\log(1/t)}\right)\longrightarrow0,
+\qquad 0<t<1.
+\tag{231.1}
+$$
+
+A zero reference mass forces zero source mass. Hellinger and Cauchy–Schwarz give the diagonal estimate $\sum_U|r_i-pA_i|\le\sqrt{2(\omega(t)+t)}\sqrt\Delta$.
+
+For the off-diagonal residual first compare $z_i$ to $z\sqrt{R_iS_i}$. Put $m_i=R_i+S_i$ and split $U$ at $R_i/m_i\le\eta$. Empty blocks are omitted. On the other part, $\sum m_i\le\omega(t)/\eta$. From (227.5), the arithmetic/geometric mean comparison and the squared triangle inequality,
+
+$$
+\sum_i\frac{|z_i-z\sqrt{R_iS_i}|^2}{m_i}
+\le36(1+v_0^{-1})\Delta.
+\tag{231.2}
+$$
+
+Hence that part has coefficient $O(\sqrt{\omega(t)/\eta})$.
+
+On the small-ratio part use extra shifts $u=(p/w)x$, $0<x\le\kappa$. Since $w\ge\kappa$ and $p\le1$, $u\le1$, and the prefactor in (227.4) is at least $1/2$. Keeping the actual scalar denominator in (227.3) gives
+
+$$
+\Delta_{\rm coh}\ge\frac1{4w}\sum_i\int_0^\kappa
+\frac{|z_i-z(R_i+xS_i)/(1+x)|^2}{R_i+xS_i}\,dx.
+\tag{231.3}
+$$
+
+For $x\le1$, $R_i+xS_i\ge xm_i$. The integrated squared variation from $zR_i$ is consequently at most $\kappa^2|z|^2(R_i-S_i)^2/(2m_i)$. Its sum is $O(\Delta)$ by (227.6). The squared triangle inequality proves $\sum_i|z_i-zR_i|^2\int_0^\kappa dx/(R_i+xS_i)\le K_1\Delta$, with a fixed finite $K_1$. If $R_i=0$, positivity makes $z_i=0$ and this term can be omitted.
+
+Here the logarithmic constant in the final proof follows directly from two upper bounds, without estimating $S_i$ from below:
+
+$$
+R_i\le\eta m_i,\quad S_i\le m_i
+\ \Longrightarrow\ R_i+xS_i\le m_i(\eta+x)
+\ \Longrightarrow\
+\int_0^\kappa\frac{dx}{R_i+xS_i}
+\ge\frac{\log(1+\kappa/\eta)}{m_i}.
+\tag{231.4}
+$$
+
+Thus the $\ell^1$ coefficient is $O(1/\sqrt{\log(1+\kappa/\eta)})$. The additional difference $|z||R_i-\sqrt{R_iS_i}|$ has sum at most $\sqrt{2\eta}|z|\|\sqrt R-\sqrt S\|_2=O(\sqrt\eta)\sqrt\Delta$. Set $\eta=\sqrt{\omega(t)}$ for small $t$.
+
+To replace the source geometric mean by the reference one, split $U$ into $B_i\le4A_i$ and $B_i>4A_i$. On the first set $B$ mass is at most $4t$, so $S$ mass is at most $\omega(4t)$. Expand $\sqrt{R_iS_i}-\sqrt{A_iB_i}$ using $(\sqrt R-\sqrt A)\sqrt S+\sqrt A(\sqrt S-\sqrt B)$. The classical Hellinger budgets and $|z|^2\le p,w$ give coefficient at most $\sqrt{\omega(4t)}+\sqrt t$. On the second set $(\sqrt{B_i}-\sqrt{A_i})^2\ge B_i/4$, so (227.1) implies
+
+$$
+|z|^2\sum B_i\le(216/v_0)\Delta,\qquad
+|z|^2\sum S_i\le2|z|^2\sum B_i+2\Delta.
+\tag{231.5}
+$$
+
+The two products are bounded separately by Cauchy–Schwarz, giving coefficient $O(\sqrt{\omega(t)}+\sqrt t)$. This proves a vanishing coefficient for $\sum_U|z_i-z\sqrt{A_iB_i}|$. Swap retained indices for the corresponding $B$ tail.
+
+For larger $d$, use the exact normalized pair experiments of §229. Their conditional populations are $p_k/p_{kl},p_l/p_{kl}\ge\kappa$, their losses are at most $D_*/(2\kappa)$, and their profiles are the original global reference conditionals. Multiply the conditional estimates back by the actual $p_{kl}$, obtaining the scale $\sqrt{p_{kl}g_{kl}}\le\sqrt\Delta$. Apply the diagonal binary estimate directly to each retained coordinate.
+
+It remains to control coherences between distinct core environment positions inside an original label. They vanish in $Y$. Use $D(\rho\Vert\rho_{\rm env})\le\Delta$ from (229.4). Fix one pair of physical positions $a=(k,i)$ and $b=(l,h)$, with $i\ne h$. In each external label pinch onto their two-dimensional plane and its orthogonal complement. Apply this channel to the pair $(\rho,\rho_{\rm env})$, retaining the external labels. On the plane the second state is exactly $\operatorname{diag}(r_j,s_j)$, with the same source masses as the first state $Z_j=\left(\begin{smallmatrix}r_j&v_j\\\bar v_j&s_j\end{smallmatrix}\right)$; these entries already include $\alpha_j$. Direct-sum chain rules cancel the identical group masses. The complement contributes nonnegative relative entropy. Consequently, for this one fixed pair,
+
+$$
+\sum_jD(Z_j\Vert\operatorname{diag}(r_j,s_j))
+\le D(\rho\Vert\rho_{\rm env})\le\Delta.
+\tag{231.6}
+$$
+
+No joint loss budget is claimed across different position pairs. This auxiliary pinch need not preserve $P$: it is applied to $D(\rho\Vert\rho_{\rm env})$ alone.
+
+For an unnormalized positive two-by-two block $Z=\left(\begin{smallmatrix}r&v\\\bar v&s\end{smallmatrix}\right)$,
+
+$$
+D(Z\Vert\operatorname{diag}(r,s))
+\ge |v|^2\frac{\log r-\log s}{r-s}.
+\tag{231.7}
+$$
+
+Indeed its eigenvalues have sum $m=r+s$ and difference $u=\sqrt{(r-s)^2+4|v|^2}$; the derivative of $\operatorname{Tr}Z\log Z$ with respect to $|v|^2$ is $\log((m+u)/(m-u))/u$, increasing in $u$ by the positive atanh series. Integrate from zero. At $r=s$ the divided difference is $1/r$; if either population vanishes, $v=0$. The coefficient is at least $2/m$, and for $r/m\le\eta<1/2$ it is at least $\log((1-\eta)/\eta)/m$.
+
+If the first endpoint's normalized reference mass on a label set is at most $t$, (231.1) bounds its total source mass by $\omega(t)$. Split those labels at $r_j/(r_j+s_j)\le\eta$. Equations (231.6)–(231.7) and Cauchy–Schwarz give coefficients $O(1/\sqrt{\log((1-\eta)/\eta)})$ and $O(\sqrt{\omega(t)/\eta})$, respectively, since total plane source mass is at most one. Swap endpoints for the other low-coordinate case. There are at most $\binom{dn}{2}$ physical position pairs; apply (231.6) separately to each and sum their entry estimates. This finite dimension factor preserves the vanishing coefficient. This proves the claim including all source coherences removed by the environment pinch. $\square$
+
+## 232. Chart-free finite physical grouping at positive aggregate populations
+
+**Theorem 232.1 (No relative chart, fixed aggregate populations).** Fix $d,n,D_*,a_*,\kappa>0$. In (226.1) assume only common product-basis diagonality of the references and $p_k=P_{kk}\ge\kappa$. Every $0\le\Delta\le D_*$ admits a deterministic grouping of the original external label with output count bounded solely in terms of $d,n,\kappa,D_*,a_*$, satisfying (228.1) for the exact benchmarks (226.2)–(226.3). No common relative chart or common reference support is required. There is no positive eigenvalue lower bound on $P,Q,T_j$; $Q$ is faithful on the actual retained system, and $P$ may be singular.
+
+*Proof.* Suppose first $\Delta>0$. Normalize the diagonal reference coordinates by
+
+$$
+X_{j,k,i}=(T_j)_{ki,ki}/q_k,\qquad \sum_iX_{j,k,i}=1.
+\tag{232.1}
+$$
+
+For $\tau>0$, mark each of the $dn$ coordinates low when $X_{j,k,i}<\tau$. Partition labels by this binary mask and by additive bins of width at most $\varepsilon\tau$ on high coordinates. This gives a finite count bounded, for example, by $2^{dn}(1+\lceil1/(\varepsilon\tau)\rceil)^{dn}$. Within a cell the common high projection is $H_b$, and every high ratio to its actual weighted mean lies in $[1-\varepsilon,1+\varepsilon]$. The normalized global reference mass of low positions at any fixed retained value is at most $n\tau$, since the global weights are $\beta_jX_{j,k,i}$. Lemma 231.1, applied to fixed coordinates and position pairs, therefore gives
+
+$$
+L_\tau:=\sum_j\beta_j\|F_j-H_{g(j)}F_jH_{g(j)}\|_1
+\le o_\tau(1)\sqrt\Delta.
+\tag{232.2}
+$$
+
+All matrices here are the actual signed residuals of (226.2), with the original source and reference weights. The entrywise estimates give the trace-norm inequality by the finite number of entries.
+
+For the Jensen drift, apply (228.4) to each retained pair and core position. If both coordinates are high, their contribution sums to at most $2\varepsilon$ times their cell Hellinger mismatch norm. If one coordinate is low, retain the exact identity $d_i=\sqrt{\bar X_i\bar Z_i}\|U-V'\|_\lambda^2/2$. Both squared norms equal one and both vectors are nonnegative, so $\|U-V'\|_\lambda\le\sqrt2$. Triangle and reverse triangle give
+
+$$
+\sqrt{\bar X_i\bar Z_i}\|U-V'\|_\lambda
+\le2\min(\sqrt{\bar X_i},\sqrt{\bar Z_i})
+\left[\sum_j\lambda_j(\sqrt{X_{ji}}-\sqrt{Z_{ji}})^2\right]^{1/2}.
+\tag{232.3}
+$$
+
+On such positions the smaller mean is at most $\tau$, so their sum contributes at most $\sqrt{2n\tau}$ times the same mismatch norm. Zero means have zero drift. Restore the multiplier $P_{kl}$, apply the actual global labelled affinity budgets (229.5), and sum over the fixed matchings. Thus
+
+$$
+\sum_b\beta_b\|W_b\|_1
+\le O_d(\varepsilon+\sqrt{n\tau})\sqrt\Delta.
+\tag{232.4}
+$$
+
+Refine the reference cells by Lemma 230.1's full signed-residual net. Both bounds persist: masks and high-coordinate ratios persist, and their proofs apply to the refined weighted means. The first decoder error is at most $2\zeta\sqrt\Delta$.
+
+For the second error write $\bar F_b=H_b\bar F_bH_b+\bar F_{b,\mathrm{low}}$. On high coordinates the actual diagonal branch $V_j$ differs from the identity by at most $\varepsilon$, so its conjugation error sums to $O(\varepsilon)B_d\sqrt\Delta$. On the low part use the full weighted cell channel, not a bound on individual inverse branches:
+
+$$
+\sum_{j\in b}\lambda_j\|V_j\bar F_{b,\mathrm{low}}V_j^*\|_1
+\le\|\bar F_{b,\mathrm{low}}\|_1.
+\tag{232.5}
+$$
+
+The input in (232.5) is Hermitian and supported on $E_b$. To verify that support explicitly, each $F_j$ is supported on $T_j$, hence on $S_b$, and the diagonal projection $H_b$ preserves $E_b$. At a zero mean coordinate all positively weighted members vanish there. Completeness in (226.5) therefore applies with no reset contribution. The total low conjugation error is at most $2L_\tau$. Individual low-coordinate $V_j$ may be arbitrarily large.
+
+The three decoder terms are now bounded by
+
+$$
+\bigl[2\zeta+O(\varepsilon)B_d+2o_\tau(1)
++O_d(\varepsilon+\sqrt{n\tau})\bigr]\sqrt\Delta.
+\tag{232.6}
+$$
+
+First choose $\tau$ small, then $\varepsilon,\zeta$ small, making the coefficient at most $a_*$. The additive mask/bin count times the finite residual-net count bounds the output count with precisely the asserted dependencies. Apply (226.5) for exact reverse transport and loss. At zero loss use the one-cell equality argument from Theorem 228.1. $\square$
+
+**Corollary 232.2 (Strict-score transport within the stated classes).** In Theorems 228.1, 230.2 or 232.1, every supplied positive-loss instance with $\|\rho-Y\|_1^2/\Delta>6+\eta$ has a bounded-output grouping with actual recomputed score greater than $6+\eta/2$. The output dimension is $n$ times the bounded label count, with dependencies inherited from its theorem and $\eta$.
+
+*Proof.* Both benchmarks are densities, so $0<\Delta<4/(6+\eta)<2/3$. Set $D_*=2/3$ and choose $0<a_*<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Contractivity of the completed decoder and its exact reverse benchmark identity imply
+
+$$
+\|M\rho-Y_T\|_1\ge\|\rho-Y\|_1-\|\rho-\mathcal D_\sigma M\rho\|_1
+>\sqrt{6+\eta/2}\sqrt\Delta
+\ge\sqrt{6+\eta/2}\sqrt{\Delta_T}.
+\tag{232.7}
+$$
+
+If $\Delta_T=0$, supported Petz equality would give $M\rho=Y_T$, contradicting the strict lower bound. This transports a seed as a hypothesis and constructs none. $\square$
+
+## 233. Final proof bytes, independent review and the remaining boundaries
+
+The author's final [qubit proof](../next-petz-diagonal-cq-noncommuting-20261204/proof.txt), [higher-retained-rank proof](../next-petz-diagonal-cq-noncommuting-20261204/higher-retained-rank.txt) and [chart-free proof](../next-petz-diagonal-cq-noncommuting-20261204/chart-free.txt) are preserved without editing, alongside the [independent qubit audit](../next-petz-diagonal-cq-noncommuting-20261204/independent-audit.txt), [extension audit](../next-petz-diagonal-cq-noncommuting-20261204/oracle-extensions-audit.txt) and [closure note](../next-petz-diagonal-cq-noncommuting-20261204/audit-closure.txt). The [input manifest](../next-petz-diagonal-cq-noncommuting-20261204/input-manifest.json) records their exact hashes and the qubit audit's target hash. Statements in the earlier qubit proof about still-needed charts or higher dimensions describe that stage; the subsequent supplied extension proofs establish the further scopes stated here.
+
+The independent qubit audit approves the affinity and heterogeneous grouping proof, including complex phases, exact supports and the decoder. Its bounded numerical replay corroborates conventions; the analytic proof establishes uniformity. The extension audit accepts the higher-rank mechanism and the additive/low-coordinate decoder strategy but originally withholds full closure over a logarithmic constant, cross-pair aggregation and inherited dependencies. The final chart-free text and closure note address those points. The publishing session independently checked (231.4): the original stronger logarithm follows from the displayed pointwise upper bound; the audit's weaker logarithm with $1-\eta$ is valid but unnecessary. It independently checked (231.6): losses sum over labels for one fixed position pair, and the finite number of distinct pairs is charged only in the final dimension-dependent constant. The auxiliary pinch is applied to the source-versus-environment-pinch relative entropy, so preservation of its retained marginal is not required. No subsequent oracle approval of the final publication is claimed.
+
+The remaining dependencies are explicit in the source: the complete supported Sylvester identity and residual range are §209 and (226.6); the signed decoder and conditional-loss identities are (201.4)–(201.7) and (226.5); the exact source-mass rescaling for every pair is (229.5); the higher-dimensional signed nets are proved in Lemma 230.1, without importing a qubit residual constant. Every original benchmark is the supported ordinary Petz return of the aggregate original $P$ for the actual reference; $Y_T$ uses the actual grouped reference and the same physical retained pair. None is a rotated recovery benchmark or a fitted source.
+
+The classification is repository-derived ordinary mathematics, without an external priority claim. Background inputs are data processing, supported Petz equality, pinching relative entropy identities, classical chain rules, Pinsker and finite-dimensional norm packing. Production used the persistent author workspace, its independently supplied audits, and one linked source-theory publication worktree with canonical append and scoped ingest. No new parallel audit or formal verification is represented by this publication.
+
+The scope is precise. Theorem 227.1 and Theorem 229.1 have no environment-dimension dependence in their ordinary bounds. Grouping fixes the actual core dimension $n$. Theorems 228.1 and 230.2 retain a common two-sided diagonal relative chart but impose no aggregate population floor. Theorem 232.1 removes that chart, permits varying supports and zeros in individual $T_j$, and assumes aggregate $p_k\ge\kappa$; this is population control in the displayed basis, not a positive eigenvalue bound on $P$. It permits singular $P$, arbitrary conditional ranks, arbitrarily small positive eigenvalues of faithful $Q$, and exact zero reference profiles. Zero source populations force zero incident source coherences. A zero reference coordinate forces zero supported source rows and columns. At zero grouped mean every positively weighted member is zero. All inverse branches use only actual supports; the off-support reset never enters an estimate.
+
+The diagonal reference class here is narrower than §220's paired-block family, whose reference blocks may have arbitrary off-diagonal entries compatible with positivity, physical marginal and the relative chart. Theorem 223.1 already treats that broader family when aggregate $P,Q$ commute, including §224's entangled references. The new noncommuting-retained results apply to jointly diagonal references. They do not prove grouping for arbitrary off-diagonal paired-block references with noncommuting $P,Q$, or for references without the stated physical block structure.
+
+Uniform removal of $\kappa$ from chart-free grouping, grouping uniform in an unbounded core, arbitrary $\Gamma$ rank in the unrestricted problem, unrestricted ambient count-free equivalences, tensor-power or collective claims, existence of strict score-above-six seeds, and unrestricted $C(2)$ and $C(3)$ remain open. This batch neither resolves the sharp-six problem nor promotes a diagonal-reference upper bound to an unrestricted one. These are ordinary source proofs and candidate formalization inputs, with no Lean-kernel verification, frozen coverage or official formal acceptance asserted.
+
+## 追加锚（本行以下为增补区）

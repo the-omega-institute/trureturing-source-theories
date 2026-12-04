@@ -1,0 +1,171 @@
+Dimension-controlled ordinary recovery and grouping for diagonal references
+
+This continues proof.txt in the same physical product basis. The retained
+system now has any fixed dimension d. The reference is jointly diagonal.
+The actual source, retained state and support rank may be arbitrary.
+The constants have no dependence on the environment size or positive
+spectral minima in the ordinary recovery claim. The finite output count
+in the grouping claim may depend on the fixed quantum core dimension.
+
+1. A two-dimensional coherence residual estimate
+
+Use the notation of proof.txt after environment pinching, including
+rho_i=[[r_i,z_i],[conj(z_i),s_i]], actual retained off-diagonal z and
+p,w>0. The short-window argument of §2 there gives the stronger identity
+inside its lower bound, before minimizing any source coefficient:
+  Δ_coh >= (1/(18w)) sum_i [
+      |z_i-z(μ R_i+(1-μ) S_i)|² + v_0 |z|²(R_i-S_i)²
+    ]/(R_i+S_i),                                           (7)
+where μ=log(3/2), v_0 is as in proof.txt and empty blocks are omitted.
+This follows by expanding the integral over t in [1,2] into squared
+mean and variance. It is valid also when z=0, as long as p,w>0.
+If either diagonal retained population vanishes, all z_i vanish.
+
+The weighted arithmetic mean μR_i+(1-μ)S_i and the geometric mean
+sqrt(R_i S_i) lie between min(R_i,S_i) and max(R_i,S_i). Thus their
+distance is at most |R_i-S_i|. Since sum(R_i+S_i)=2, two applications
+of Cauchy–Schwarz to (7) give
+  sum_i |z_i-z sqrt(R_i S_i)|
+      <= 6(1+v_0^(-1/2)) sqrt(Δ_coh).
+For probability vectors,
+  sum_i |sqrt(R_i S_i)-sqrt(A_i B_i)|
+      <= ||sqrt R-sqrt A||_2 + ||sqrt S-sqrt B||_2.
+Multiplying by |z| and using |z|²/p+|z|²/w<=1 proves that this
+second contribution is at most sqrt(Δ_class), where Δ_class is the
+last two terms of (2) in proof.txt. Consequently for the actual
+ordinary benchmark Y,
+  sum_i |(rho_i-Y_i)_{01}| <= K sqrt(Δ),                    (8)
+with K=6(1+v_0^(-1/2))+1. This is a bound on the true complex
+coherences, with the full physical source and exact physical loss.
+If either population vanishes it holds immediately. Formula (8)
+is here stated for the environment-pinched physical source.
+
+2. Pair reductions inside a retained space of dimension d
+
+Let the full reference entries be q_k A_{ki}>=0, where k is retained,
+i is environmental, q_k>0, and each A_k is a probability vector.
+A zero q_k can be removed by true physical support. The retained
+source entries are P_{kl}, with p_k=P_{kk}. Pinch the actual source
+on the environment. The exact loss lost by this pinching is
+D(rho||rho_env) because sigma is diagonal and the retained source P
+is unchanged. In particular the removed off-environment source
+has trace norm at most sqrt(2Δ), by Pinsker.
+
+For the environment-pinched source, choose a partition of retained
+coordinates into disjoint pairs and singletons. Physically pinch on
+these retained subspaces in both the joint source and its retained
+marginal. The amount subtracted from Δ is
+  D(rho_env||rho_pin)-D(P||P_pin)>=0,
+by data processing through the actual environment trace. Both references
+are invariant under this pinch and lie on the actual supports.
+Relative entropy of the resulting direct sums decomposes into a
+classical relative entropy of group masses and the group conditional
+relative entropies. The classical terms in joint and retained spaces
+are identical and therefore cancel. The sum over groups of their
+conditional losses multiplied by their source masses is at most Δ.
+This argument applies to arbitrary partitions, including empty source
+groups (which contribute zero).
+
+For a pair k,l with p_kl=p_k+p_l>0 let δ_kl be the conditional physical
+loss of its normalized two-dimensional experiment after the pinch,
+and let g_kl=p_kl δ_kl. Its source off-diagonal is P_{kl}/p_kl and its
+reference environment conditionals are exactly A_k,A_l. Its ordinary
+benchmark off-diagonal times p_kl is exactly
+P_{kl} sqrt(A_{ki} A_{li}) as in the original d-dimensional benchmark.
+Equation (8) therefore gives
+  sum_i |(rho_env-Y)_{ki,li}| <= K sqrt(p_kl g_kl).          (9)
+Moreover the Hellinger estimate (1) in proof.txt gives
+  |P_{kl}|² ||sqrt A_k-sqrt A_l||² <= (54/v_0) p_kl g_kl.  (10)
+In the zero-source case both sides are zero, with the convention g=0.
+
+A complete graph on d vertices is the disjoint union of at most d
+matchings of edges, by the standard round-robin pairing construction:
+for even size take fixed vertex ∞ and arrange the others in a circle
+of odd order. For each center index j pair ∞ with j and pair the circle
+indices j+t,j-t for t=1..(d-2)/2. For odd size add a dummy vertex
+and remove its edges. In each matching use its own physical
+retained pinch. Then sum(p_kl)<=1 and sum(g_kl)<=Δ within each matching.
+Equations (9) and (10) and Cauchy–Schwarz give respectively an
+l^1 pair sum at most K sqrt(Δ) and a squared budget summed across
+each matching at most (54/v_0)Δ.
+
+3. True ordinary Petz for arbitrary source and diagonal reference
+
+The benchmark Y is already diagonal on the environment, with diagonal
+entries p_k A_{ki} and off-diagonal entries as above within each i.
+The full diagonals of rho and Y have relative entropy at most Δ.
+Indeed diagonal pinching of the retained coordinates after the above
+environment pinch gives classical conditional divergences as in (2),
+with the residual coherence loss nonnegative by partial-trace DPI.
+Therefore their l^1 difference is at most sqrt(2Δ). The trace norm
+of a single Hermitian matrix supported on a pair of off-diagonal
+matrix entries is twice their absolute value. Summing the within-env
+contributions using (9) over the matchings, and restoring the
+environment-off-diagonal part by Pinsker as already shown, proves
+  ||rho-Y||_1 <= (2 sqrt(2)+2d K) sqrt(Δ).                 (11)
+This gives a uniform ordinary coefficient for arbitrary sources and
+every diagonal reference in retained dimension d. It is not an
+upper bound for the unrestricted constant C(d).
+
+4. True reference-relative grouping at arbitrary fixed retained dimension
+
+In the actual labelled ensemble let each T_j be diagonal in the
+same retained and environment bases, with common faithful retained Q.
+Keep the same common diagonal chart cB_0<=T_j<=CB_0 as in proof.txt,
+with fixed core environment dimension n. The total loss Δ is bounded
+by D_*. The relative cell packing has finite dimension dn. For a
+pair k,l the Jensen calculation of proof.txt §3 applies with the
+normalized profiles X_{j,k},X_{j,l}, actual weight β_j and actual
+coherence z=P_{kl}. Apply (10) to the full physical experiment with
+both label and environment in its environment space. The normalized
+profiles of the global diagonal reference are β_j X_{j,k,i} and
+β_j X_{j,l,i}. Thus the summed squared budget in (10) controls exactly
+the labelled input used in that Jensen calculation. For each pair
+we get a weighted drift at most 4e sqrt(54/v_0) sqrt(p_kl g_kl).
+Sum over matchings. The diagonal part is affine and has zero drift,
+so the actual total benchmark Jensen drift is at most
+4ed sqrt(54/v_0) sqrt(Δ), with e=r/c as in proof.txt.
+
+For clarity the necessary residual partition in dimension d follows
+from (11) and elementary classical bounds, without a qubit-only
+assumption. Let F_j=ℓ_jρ_j-Φ(T_j), ℓ_j=α_j/β_j, P_j=Tr_Kρ_j, and
+δ_j=D(ρ_j||T_j)-D(P_j||Q) for positive source weights. For zero
+source labels the corresponding products with ℓ_j are zero.
+Equation (201.7) is algebraic and holds in this dimension. The
+ordinary return for fixed T_j is CPTP on the actual retained
+support. Hence
+  ||F_j||_1 <= |ℓ_j-1| + ℓ_j C_d sqrt(δ_j)
+                         + ℓ_j ||P_j-P||_1,
+where C_d=2sqrt(2)+2dK and (11) was applied to the actual conditional
+experiment. Classical and quantum Pinsker and (201.7) give
+sum β_j ||F_j||_1 <= K_d sqrt(Δ).
+
+For ℓ_j<=Λ, Λ>=3, use
+(ℓ_j-1)^2<=2Λ h(ℓ_j) with h(x)=x log x-x+1
+(by integrating h''=1/x between x and 1); also ℓ_j²<=Λ ℓ_j.
+The displayed residual inequality gives a bound
+sum_{ℓ_j<=Λ} β_j ||F_j||_1² <= K'_d Λ Δ using (201.7).
+For ℓ_j>Λ use ||F_j||_1<=ℓ_j+1<=2(ℓ_j-1) and
+h(ℓ_j)>=(logΛ-1)(ℓ_j-1). Its summed residual is at most
+2Δ/(logΛ-1). For positive Δ<=D_*, first make this tail as small
+a multiple of sqrt(Δ) as desired by choosing Λ. On ℓ_j<=Λ,
+the residual contribution where ||F_j||_1>M sqrt(Δ) is at most
+K'_d Λ sqrt(Δ)/M. Choose M large and give the union of the two tails
+the zero representative. The remaining F_j/sqrt(Δ) lie in a
+fixed trace-norm ball in real dimension (dn)^2. A finite norm net
+gives an arbitrarily small expected representative error.
+Refinement by the relative reference net preserves this error.
+Replacing each representative by the actual weighted mean Fbar
+costs at most twice the representative error. All cell counts
+depend only on d,n,c,C,D_* and the desired error coefficient.
+
+The physical decoder inequalities (201.4) are algebraic in all
+dimensions. Each actual branch V_j is a diagonal relative square
+root, with ||V_j-I||<=e over the cell support by the scalar ratio
+bound. The same conjugation estimate, exact reverse benchmark
+transport, data processing, and zero-loss case as in proof.txt
+therefore give (4). This proves finite-output grouping with arbitrary
+fixed retained and core dimensions in the actual jointly diagonal
+reference class. The ordinary bound (11) itself has no core
+dimension hypothesis. The relative grouping chart and fixed core
+dimension are still needed for this proof of bounded compression.

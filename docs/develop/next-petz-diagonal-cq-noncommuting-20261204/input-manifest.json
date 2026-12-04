@@ -1,0 +1,39 @@
+{
+  "baseline_commit": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "inputs": [
+    {
+      "file": "proof.txt",
+      "bytes": 9543,
+      "sha256": "cf87873d7e432c3c8d3ad25ebc121ce0e118ded7e279b4b04bf22fdd7e028866"
+    },
+    {
+      "file": "higher-retained-rank.txt",
+      "bytes": 9591,
+      "sha256": "3fa60c078e67458e232b4f272f9bc801eaa6e5aa271558322099fd1e36f54a13"
+    },
+    {
+      "file": "chart-free.txt",
+      "bytes": 11452,
+      "sha256": "7e72e670f50b98211ddeb4c60a0f59c04f4cd17358a93f99f5378f5c585f91c7"
+    },
+    {
+      "file": "independent-audit.txt",
+      "bytes": 14779,
+      "sha256": "ee295f7fc67ad3e5cc799987a3aba78eb35aa3eb6234ef0fdfbd094d2a3bd0e4"
+    },
+    {
+      "file": "oracle-extensions-audit.txt",
+      "bytes": 14657,
+      "sha256": "4cb123c984c154c2b87f01b41fdf7e97459e4183573034ac43eeae46cff84772"
+    },
+    {
+      "file": "audit-closure.txt",
+      "bytes": 1681,
+      "sha256": "30459ab29ee4d4d881cc1a282f58972ad1cf5cf3d52e0c2c7b639fab6db94289"
+    }
+  ],
+  "independently_reviewed_qubit_proof_sha256": "cf87873d7e432c3c8d3ad25ebc121ce0e118ded7e279b4b04bf22fdd7e028866",
+  "extension_audit_status": "Accept with revisions and inherited-dependency conditions; final chart-free proof and closure note supplied subsequently. No subsequent oracle approval claimed.",
+  "publication_checks": "Independent publishing-session checks of the pointwise logarithmic bound, per-fixed-pair aggregation, supported Sylvester range, exact decoder algebra, pair source-mass chain rules, and signed heterogeneous packing.",
+  "provenance": "Author proofs and independent audits preserved verbatim. Repository-derived ordinary mathematics. No external priority, Lean verification, frozen coverage or formal acceptance claim."
+}
