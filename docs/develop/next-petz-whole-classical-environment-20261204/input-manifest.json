@@ -1,0 +1,41 @@
+{
+  "files": {
+    "classical-environment-compression.txt": {
+      "sha256": "cc62c9086a7fa5a6da073da066b0201b3780b8e7fbb2c128b1c55860a1b6d829",
+      "bytes": 9217,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-environment-compression.txt"
+    },
+    "classical-environment-proof-details.txt": {
+      "sha256": "dd0a045e4dd81edabff7f5918b94e2cf028f334241efced0d4bc492f073aa796",
+      "bytes": 9633,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-environment-proof-details.txt"
+    },
+    "oracle-classical-environment-repair-audit.txt": {
+      "sha256": "76912ea7e9c3c240bed3c4ed1dd658b4b334c205905c1f436413c2311737ab6e",
+      "bytes": 14396,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/oracle-classical-environment-repair-audit.txt"
+    },
+    "independent/result.json": {
+      "sha256": "4b637244cf7b842dd5ef73fede1e3277c09f4936b637608f33affac8e63d5442",
+      "bytes": 7082,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/result.json"
+    },
+    "independent/audit.txt": {
+      "sha256": "b54221c89fd477e9c1045779f4df0fa6cb3928df6975a2a3668f18a1f34f264c",
+      "bytes": 21650,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/audit.txt"
+    },
+    "independent/audit_checks.py": {
+      "sha256": "78f64d951ffb08e9644000feb87e3002db9696acbcbcd76e6b863800b8ad5e63",
+      "bytes": 14014,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/audit_checks.py"
+    },
+    "independent/checks.json": {
+      "sha256": "1c3f521e9c9b6d53c9c02665919f1b33ddc83e5d9bded8f895c96bd737784e90",
+      "bytes": 5573,
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/checks.json"
+    }
+  },
+  "inherited_supplier": "https://github.com/the-omega-institute/trureturing-source-theories/pull/403",
+  "scope": "Whole physical classical environment on one fixed common two-sided chart; direct actual-fit entropy budget."
+}

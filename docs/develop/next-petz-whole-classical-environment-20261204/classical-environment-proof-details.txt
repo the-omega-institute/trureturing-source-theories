@@ -1,0 +1,205 @@
+Details for bounded physical compression of a classical environment
+
+The setting and pointwise coercivity calculations are in
+classical-environment-compression.txt, proof.txt, unrestricted-source.txt
+and all-retained-pairs.txt. This supplement proves the four estimates used
+to pass from the physical loss to an actual completed decoder. The proof
+can start with every S_j positive definite by replacing rho with
+(1-epsilon)rho+epsilon sigma. The reference T_j is faithful on the common
+retained rank-two support. The supported limiting argument is applied
+after all estimates and the finite grouping have been obtained.
+
+1. Physical loss equals an integrated Hilbert-Schmidt residual
+
+For faithful positive S,T, put D(S||T)=Tr S(log S-log T) without
+normalizing the matrices. On the Hilbert-Schmidt space let L_T
+mean left multiplication by T and R_S right multiplication by S.
+They are positive self-adjoint and commute. For
+M=L_T (R_S)^(-1), the scalar operator identity for minus log gives
+
+ D(S||T) = integral_0^infinity (
+    <S,(L_T+u R_S)^(-1) S>_HS - Tr S/(1+u)) du.
+
+Indeed log M=L_(log T)-R_(log S) by simultaneous spectral
+calculus. Its expectation against S^(1/2), with sign reversed,
+is exactly D(S||T). The resolvent is
+(M+u I)^(-1)= R_S^(1/2)(L_T+u R_S)^(-1)R_S^(1/2)
+and R_S^(1/2) sends S^(1/2) to S. This also fixes the measure
+du and the subtracted scalar term. Each scalar resolvent
+integral converges at zero and infinity in finite faithful
+dimension.
+
+Fix u and let A_j=L_(T_j)+u R_(S_j), A=L_Q+u R_P.
+The coefficient equation A K=P is the same Sylvester equation
+as in the pointwise proof, and A=sum_j w_j A_j.
+Let U_j=S_j-A_j K=(I-uK)S_j-T_j K. Expanding the two
+cross terms of the norm gives the exact identity
+
+ sum_j w_j <U_j,A_j^(-1) U_j>
+ = sum_j w_j <S_j,A_j^(-1) S_j> - <P,A^(-1) P>.
+
+In fact the cross terms sum to -2 Re <K,P> and the
+square of A_j K sums to <K,A K>=<K,P>. The aggregate
+trace term cancels since sum w_j Tr S_j=Tr P. Integrating
+therefore gives the equality for the true physical Delta.
+Writing s_j=Tr S_j and M_j=max(1,s_j), the operator order is
+
+ A_j <= M_j(C L_Q+u I) <= C M_j(L_Q+u I).
+
+Here S_j<=s_j I, T_j<=CQ, and C>=1 by averaging the T_j.
+Inverse order gives exactly Delta >= sum_j w_j E(S_j;T_j)^2/(C M_j).
+This proves the quadratic signed-residual budget directly with
+the actual fitted H=S_j. It also gives
+sum_j w_j E(S_j;T_j)<=sqrt(2 C Delta) because sum w_j M_j<=2.
+
+2. Square-root derivatives and the skew-chart scales
+
+For Q=diag(a,b), x=sqrt(ab), set
+M=Q^(1/2)(I+zZ+sX+tY) Q^(1/2), v=(z,s,t),
+g=sqrt(1-|v|^2), U=M+xg I, and tau=Tr U. Work on |v|<=rho<1.
+The exact two-by-two root formula is sqrt(M)=U/sqrt(tau).
+The 00 entry A of U is O(1), its 01 entry B is x(s-it),
+and its 11 entry D=b(1-z)+xg is O(x), using b<=x.
+These bounds apply to all coordinate derivatives of order
+at most two because the corresponding derivatives of g are
+bounded on the fixed closed ball. tau is at least 1-rho,
+and tau and its derivatives have uniform upper bounds.
+
+The entries of U X U are A(B+conj B), A D+B^2, their
+conjugate, and D(B+conj B). Each has at least one O(x)
+factor, even after differentiating twice by the preceding
+bounds. Thus all derivatives of order zero, one and two of
+sqrt(M) X sqrt(M)=(U X U)/tau are O(x). This yields the
+pointwise O(c_s |v|) estimate when subtracting the exact
+scalar source anchor, and the Jensen Hessian bound O(c_s)
+after multiplying by the physical likelihood coefficient c_s/x.
+For the raw chart T=alpha M, comparison with A_0 Q
+where A_0=T00/a=alpha+v_raw,z adds at most c_s |v_raw,z|,
+because sqrt(Q) X sqrt(Q)=xX.
+
+For the diagonal likelihood part, the second column of sqrt(M)
+gives the exact affine 11 term and a remainder with factor b.
+The remaining entries after removing b are the products of s or
+t with uniformly Lipschitz coefficient functions given in
+proof.txt, since all denominators tau are bounded below.
+Multiplication by the actual likelihood gap costs
+|q/b-p/a| b=|a-p|/a. This proves both the diagonal pointwise
+error bound after separating the linear off-diagonal term and
+the factorized bound needed in the Jensen estimate.
+
+For Q>=I/4, the matrix functions in the two pointwise and Jensen
+arguments are smooth on a neighborhood of
+{Q trace one and Q>=I/4} times the normalized shape ball.
+The formula above, applied both to Q and to
+Q^(1/2)(I+v.sigma)Q^(1/2), proves that all mixed derivatives
+in question are continuous and bounded on that compact set.
+The determinants are bounded below because the latter matrix
+is at least (1-rho)I/4. These bounds are independent of P and
+of its eigenvalues. In the eigenbasis of its actual likelihood,
+the function
+Psi_Q(v)=sqrt(M) Pi_1 sqrt(M)-M11 Pi_1
+vanishes along v=(z,0,0) if Q is replaced by its diagonal
+part Q_d. The straight segment Q_d to Q stays in the same
+compact set. Integrating its mixed derivatives gives
+||partial_z Psi_Q(z,0,0)||+
+||partial_z^2 Psi_Q(z,0,0)|| <= C |Q01|.
+The analogous longitudinal first-derivative argument applies
+to T Q^(-1/2) Pi_1 Q^(1/2)-sqrt(T) Pi_1 sqrt(T) in the
+pointwise comparison. That function also vanishes at zero
+shape for each Q, so its difference is bounded by
+C (|v_perp|+|Q01||z|) before multiplication by the
+actual likelihood gap. This proves the uniform derivative
+claim without using a lower bound on that gap.
+
+3. Actual weighted Jensen estimate
+
+Write the relative matrices of one cell as G_j=alpha_j I+
+v_raw,j.sigma, and let xi_j=v_raw,j/alpha_j, with
+alpha_j between c and C and |xi_j|<=rho=1-c/C. If the cell
+has actual relative operator diameter r, the difference of
+the normalized coordinates of any two members has Euclidean
+norm at most (1+rho)r/c<=2r/c. This uses the exact Pauli
+operator norm of a Hermitian scalar-plus-traceless matrix,
+which is the sum of the absolute scalar and the Euclidean
+traceless length. With normalized actual reference weights
+lambda_j, put alpha_bar=sum lambda_j alpha_j and
+mu_j=lambda_j alpha_j/alpha_bar. The actual matrix mean has
+normalized shape xi_bar=sum mu_j xi_j. Hence
+
+ Phi(T_b)-sum_j lambda_j Phi(T_j)
+ = alpha_bar (Phi(M(xi_bar))-sum_j mu_j Phi(M(xi_j))).
+
+The affine parts cancel exactly. For the skew off-diagonal
+likelihood part, Taylor's formula around xi_bar annihilates
+the linear term. Its remaining norm is bounded by
+C c_s sum mu_j |xi_j-xi_bar|^2. This is at most
+C c_s (r/c) sum mu_j |xi_j| by the cell diameter and
+the triangle inequality for xi_bar. For every factor
+xi_(j,l) G_l(xi_j) of the skew diagonal remainder, subtract
+G_l(xi_bar) after taking the weighted mean. The resulting
+bound is C (r/c) sum mu_j |xi_(j,perp)| times |a-p|.
+The identical factor subtraction in the well-conditioned
+case costs the actual likelihood gap times
+C (r/c) sum mu_j [|xi_(j,perp)|+|Q01||xi_(j,z)|].
+Multiplying by alpha_bar converts mu_j xi_j exactly to
+lambda_j v_raw,j. Each resulting pointwise scale is
+bounded by a constant times E(S_j;T_j) by the established
+coercivity for every Hermitian fit. Summing over cells with
+their full w weights and applying section 1 gives
+sum_b w_b ||W_b||_1<=C_(c,C) r sqrt(Delta), where
+W_b=sum_j lambda_j Phi(T_j)-Phi(T_b).
+
+4. Actual Petz grouping and trace bound
+
+For a cell b denote its actual means by T_b and S_b. Put
+F_j=S_j-Phi(T_j), F_b=sum lambda_j F_j and
+K_j=T_j^(1/2) T_b^(-1/2). The true ordinary branches
+on b are sqrt(lambda_j) K_j, because the reference
+blocks of the uncompressed and compressed states are
+w_j T_j and w_b T_b. Thus sum lambda_j K_j^* K_j=I.
+They also transport Phi(T_b) to the corresponding
+Phi(T_j) exactly in each normalized branch. In the
+original block j the normalized source residual of the
+completed decoder is exactly
+
+ S_j-K_j S_b K_j^*
+  = (F_j-F_b) + (F_b-K_j F_b K_j^*) - K_j W_b K_j^*.
+
+The first weighted norm is the signed within-cell error.
+The last costs at most ||W_b||_1 after averaging over j
+since the displayed branching is a trace-preserving
+completely positive map into the direct sum and the
+input W_b is Hermitian.
+
+For the middle term, set A=T_j, B=T_b. Relative order
+gives -d B<=A-B<=d B with d=r/c<=1/2. For
+D=A^(1/2)-B^(1/2) we have
+A^(1/2) D+D B^(1/2)=A-B. In mixed eigenbases of A
+and B, the entries of D B^(-1/2) equal the entries
+of A^(-1/2)(A-B)B^(-1/2) times
+sqrt(lambda_A)/(sqrt(lambda_A)+sqrt(lambda_B)).
+The multiplier has absolute value at most one, so the
+norm of K_j-I is at most the Hilbert-Schmidt norm of the
+unmultiplied matrix, at most sqrt(2)d/sqrt(1-d)<=2d.
+Indeed factor A^(-1/2)B^(1/2) on the left and use
+relative order to bound the remaining operator by d.
+Consequently the middle term is at most
+(2+2d)(2d)||F_b||_1. The sum with w_b weights
+costs at most (2+2d)(2d) sqrt(2 A_1 Delta).
+
+The signed partition, finite reference net and tail
+cutoffs in classical-environment-compression.txt now
+give arbitrary prescribed relative error a_* sqrt(Delta)
+with a uniformly bounded whole output environment dimension.
+All constants remain uniform in the faithful approximation.
+For the original singular blocks, select a fixed partition
+along a subsequence out of the finitely many partitions of
+the given original labels. The decoder is independent of the
+approximation. Continuity of the finite supported entropies
+and the trace norm gives the original inequality. The same
+argument permits Delta=0. Exact reference benchmark transport
+is already given by the branches. Both retained marginals are
+unchanged by grouping. A source with score above 6+eta already
+has Delta<=4/(6+eta) because the trace residual of two
+normalized states is at most two. Thus application of the
+signed strict-score transfer needs no additional loss cap.

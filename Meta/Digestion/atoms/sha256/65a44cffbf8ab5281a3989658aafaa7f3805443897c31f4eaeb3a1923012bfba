@@ -1,0 +1,37 @@
+**Lemma 292.1 (Residual partition under every refinement).** Given $z,D_*>0$, there is $N_{\rm res}=N_{\rm res}(c,C,z,D_*)$ such that, for $0<\Delta\le D_*$, the $F_j$ admit a partition into at most $N_{\rm res}$ cells. Every refinement of it satisfies
+
+$$
+\sum_bw_b\sum_{j\in b}\lambda_j\|F_j-\bar F_b\|_1\le2z\sqrt\Delta,\qquad
+\bar F_b=\sum_{j\in b}\lambda_jF_j.
+\tag{292.1}
+$$
+
+*Proof.* Let $f_j=\|F_j\|_1$. Since $\operatorname{Tr}\Phi(T_j)=\operatorname{Tr}LT_j\le C$, on $s_j>\Lambda\ge\max(3,2C)$ one has $s_j/2\le f_j\le3s_j/2$. The quadratic budget gives $\sum_{s_j>\Lambda}w_jf_j\le6A_1\Delta$. An independent Gibbs bound handles moderate losses: test the normalized physical variational principle with block observable $\log P-\log Q+t_jI$. Operator monotonicity of logarithm gives $\log T_j\preceq\log C I+\log Q$, and monotonicity of the trace exponential under Hermitian order yields
+
+$$
+\operatorname{Tr}\exp(\log T_j+\log P-\log Q+t_jI)\le Ce^{t_j}.
+\tag{292.2}
+$$
+
+This uses no commutation of logarithms. The retained expectation is $D(P\Vert Q)$, so taking the scalar variational supremum gives $D((w_js_j)_j\Vert(w_j)_j)\le\Delta+\log C$. For $h(s)=s\log s-s+1$ and $s\ge\Lambda$, $h(s)\ge(\log\Lambda-1)(s-1)$ and $f_j\le3(s_j-1)$. Hence the same tail is at most $3(\Delta+\log C)/(\log\Lambda-1)$.
+
+Choose
+
+$$
+\begin{aligned}
+\delta_0&=\min\{D_*,(z/(24A_1))^2\},\\
+\Lambda&=\max\{3,2C,\exp(1+12(D_*+\log C)/(z\sqrt{\delta_0}))\},\\
+M&=\max\{1,4A_1\Lambda/z\}.
+\end{aligned}
+\tag{292.3}
+$$
+
+Use the quadratic tail for $\Delta\le\delta_0$ and Gibbs for $\Delta\ge\delta_0$; the large-trace tail costs at most $z\sqrt\Delta/4$. On $s_j\le\Lambda$, the second moment is at most $A_1\Lambda\Delta$, so the portion $f_j>M\sqrt\Delta$ costs another $z\sqrt\Delta/4$. Give their union the zero representative. Cover the remaining $F_j/\sqrt\Delta$ in the real four-dimensional Hermitian trace-norm ball of radius $M$ by radius-$z/2$ balls. A packing gives at most $(1+4M/z)^4$ representatives. Thus
+
+$$
+N_{\rm res}\le1+(1+4M/z)^4
+\tag{292.4}
+$$
+
+and total error to representatives is at most $z\sqrt\Delta$. For any refined cell, replacing its inherited representative by its actual weighted mean costs at most twice its representative error, by the triangle inequality. This proves (292.1) for signed, nontraceless $F_j$, including zero source blocks.
+

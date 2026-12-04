@@ -1,0 +1,158 @@
+{
+  "exact": {
+    "status": "PASS",
+    "symbolic_Hprime_rows": 3,
+    "intercept_moments": [
+      "1",
+      "0"
+    ],
+    "intercept_moment_squared_norm": 28,
+    "exact_physical_Q": "Matrix([[169/185, 0], [0, 16/185]])",
+    "exact_physical_P": "Matrix([[5/8, -3*I/8], [3*I/8, 3/8]])",
+    "reference_block_traces": [
+      "2",
+      "2/3"
+    ],
+    "source_block_traces": [
+      "3",
+      "1/3"
+    ],
+    "noncommuting_reference_blocks": true,
+    "nonHermitian_actual_decoder_factors": true,
+    "reference_chart_c": "2/39",
+    "reference_chart_C": "50/13",
+    "exact_integrand_at_3_over_7": "47400776200298602751496463/92451027004992884436736100",
+    "exact_row_lower_bound_at_3_over_7": "1247043121481558146756527255988613/16805941975482635626585973009875650",
+    "identities": [
+      "actual weighted residual square identity",
+      "actual Petz completeness",
+      "reverse benchmark transport",
+      "actual source decoded-state three-term identity"
+    ]
+  },
+  "numeric": {
+    "status": "PASS",
+    "cases": [
+      {
+        "b": 0.43,
+        "c": 0.9400744516072888,
+        "C": 1.0766492742483662,
+        "actual_loss": 1.3734534559009628,
+        "quadrature": [
+          {
+            "nodes": 160,
+            "true_residual_integral": 1.3734534559009872,
+            "integral_error": 2.4424906541753444e-14,
+            "actual_weighted_row_budget": 0.5138256383125402
+          },
+          {
+            "nodes": 320,
+            "true_residual_integral": 1.373453455901004,
+            "integral_error": 4.1300296516055823e-14,
+            "actual_weighted_row_budget": 0.5138256383125437
+          }
+        ],
+        "decoder_error": 0.9480750901078538,
+        "three_term_certificate": 0.9750743056650096,
+        "source_decomposition_error": 5.300639798405363e-16,
+        "completeness_error": 1.9984014443942262e-15,
+        "reverse_transport_error": 3.7450719849779915e-16,
+        "max_actual_root_bound_ratio": 0.36649672045537196,
+        "compressed_loss": 0.6326541193705525,
+        "singular_aggregate_loss": 1.0086329582128042,
+        "singular_aggregate_fixed_decoder_limit": [
+          {
+            "epsilon": 0.001,
+            "loss_difference": 0.001863488395438928,
+            "fixed_decoder_scaling_error": 6.661338147750939e-16
+          },
+          {
+            "epsilon": 1e-06,
+            "loss_difference": 2.4227784645169947e-06,
+            "fixed_decoder_scaling_error": 1.1102230246251565e-16
+          },
+          {
+            "epsilon": 1e-09,
+            "loss_difference": 2.9819278157816598e-09,
+            "fixed_decoder_scaling_error": 2.220446049250313e-16
+          }
+        ],
+        "source_masses": [
+          0.62,
+          0.0,
+          0.13,
+          0.25
+        ],
+        "reference_weights": [
+          0.08,
+          0.17,
+          0.25,
+          0.5
+        ]
+      },
+      {
+        "b": 0.003,
+        "c": 0.9400744516072888,
+        "C": 1.0766492742483662,
+        "actual_loss": 1.3788807478881693,
+        "quadrature": [
+          {
+            "nodes": 160,
+            "true_residual_integral": 1.3788753789229962,
+            "integral_error": 5.368965173113693e-06,
+            "actual_weighted_row_budget": 0.515020183891104
+          },
+          {
+            "nodes": 320,
+            "true_residual_integral": 1.3788807478741087,
+            "integral_error": 1.4060530517667758e-11,
+            "actual_weighted_row_budget": 0.515020183891353
+          }
+        ],
+        "decoder_error": 0.9483401331264194,
+        "three_term_certificate": 0.9754672259743773,
+        "source_decomposition_error": 1.005244655262984e-15,
+        "completeness_error": 1.332485581534048e-15,
+        "reverse_transport_error": 3.9327680730229364e-16,
+        "max_actual_root_bound_ratio": 0.6145730504076252,
+        "compressed_loss": 0.6329647189186287,
+        "singular_aggregate_loss": 1.0028251672999406,
+        "singular_aggregate_fixed_decoder_limit": [
+          {
+            "epsilon": 0.001,
+            "loss_difference": 0.0013174405799460942,
+            "fixed_decoder_scaling_error": 3.3306690738754696e-16
+          },
+          {
+            "epsilon": 1e-06,
+            "loss_difference": 1.5583654624506948e-06,
+            "fixed_decoder_scaling_error": 2.220446049250313e-16
+          },
+          {
+            "epsilon": 1e-09,
+            "loss_difference": 1.7988721623396486e-09,
+            "fixed_decoder_scaling_error": 1.1102230246251565e-16
+          }
+        ],
+        "source_masses": [
+          0.62,
+          0.0,
+          0.13,
+          0.25
+        ],
+        "reference_weights": [
+          0.08,
+          0.17,
+          0.25,
+          0.5
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-environment-compression.txt": "cc62c9086a7fa5a6da073da066b0201b3780b8e7fbb2c128b1c55860a1b6d829",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-environment-proof-details.txt": "dd0a045e4dd81edabff7f5918b94e2cf028f334241efced0d4bc492f073aa796",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/independent-all/audit.txt": "57cef16af863216213a5b0ce976c9132204a1c2ea4d9bb2d47c905c8d7994bf8"
+  },
+  "qualification": "Exact identities corroborate the analytic audit; numerical cases do not prove uniform estimates."
+}

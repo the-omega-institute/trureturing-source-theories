@@ -1,0 +1,12 @@
+**Theorem 288.1 (Whole-classical-environment bounded output).** For every $a_*,D_*>0$ there is a finite $N=N(c,C,a_*,D_*)$ such that every datum (288.1) with $0\le\Delta\le D_*$ admits one deterministic grouping $g$ of the original labels into at most $N$ cells. Write $\rho_g=\mathcal M_g\rho$, $\sigma_g=\mathcal M_g\sigma$, $Y_g$ for the ordinary return recomputed from $\sigma_g,P,Q$, and $\Delta_g=D(\rho_g\Vert\sigma_g)-D(P\Vert Q)$. Its actual completed ordinary reference decoder satisfies
+
+$$
+\|\rho-\mathcal D_{\sigma,g}(\rho_g)\|_1\le a_*\sqrt\Delta,\qquad
+0\le\Delta_g\le\Delta,\qquad
+\mathcal D_{\sigma,g}(\sigma_g)=\sigma,\qquad
+\mathcal D_{\sigma,g}(Y_g)=Y.
+\tag{288.3}
+$$
+
+The full output environment dimension is at most $N$ (joint retained-plus-environment dimension at most $2N$), independently of $m$, all label weights and all positive spectral minima. Both retained marginals stay exactly $P,Q$. This includes zero source blocks, singular joint sources, rank-one retained $P$ and zero loss. The common two-sided chart and the absence of coherence between physical environment labels are hypotheses.
+

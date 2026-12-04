@@ -1,0 +1,27 @@
+**Lemma 289.1 (Pointwise control before minimizing).** There is $A=A(c,C)<\infty$ such that $\|H-\Phi(T)\|_1\le A E(H;T)$ for every Hermitian $H$ and every $cQ\preceq T\preceq CQ$. In particular the fit may be the actual unnormalized source $H=S_j$.
+
+*Proof.* An infinite right side is harmless. For $Q\succeq I/4$, the degree-at-most-four residual numerator argument of §275 bounds $\|R_0\|_2+\|R'_0\|_2$ by $kE$, uniformly in $P,H$. The exact identities give $R_0=H-TQ^{-1}P$ and control both $[L,G]$ and $[Q^{-1}LQL,G]$, where $G=Q^{-1/2}TQ^{-1/2}$. In an eigenbasis of $L$, with gap $\delta=|\lambda_1-\lambda_0|$ and $G=\alpha I+zZ+sX+tY$, they control $\delta(|v_\perp|+|Q_{01}||z|)$. This uses $\max\lambda_i\ge1$ from $\operatorname{Tr}QL=1$, and divides by no likelihood gap. The smooth comparison
+
+$$
+TQ^{-1}P-\Phi(T)=(\lambda_1-\lambda_0)
+\big[TQ^{-1/2}\Pi_1Q^{1/2}-\sqrt T\Pi_1\sqrt T\big]
+\tag{289.2}
+$$
+
+vanishes at $T=\alpha Q$. Its longitudinal restriction also vanishes when $Q$ is diagonal in that basis. Bounded mixed derivatives along the segment from $Q$ to its diagonal part, all at least $I/4$, therefore bound the bracket by $k(|v_\perp|+|Q_{01}||z|)$. The endpoint and commutator bounds prove the claim in this sector.
+
+For $Q=\operatorname{diag}(a,b)$, $b<1/4$, use one fixed diagonal unitary to make $P_{01}=c_s\ge0$, write $P_{00}=p$, $q=1-p$, $x=\sqrt{ab}$ and $T=\left(\begin{smallmatrix}aA_0&j\\\bar j&bB_0\end{smallmatrix}\right)$. Set $d=B_0-A_0$, $k=\det P$, $d_0=a+u+(k/a)u^2$, $d_1=b+u+(k/b)u^2$ and $B_{\rm top}=a+uq-(q+(k/b)u)d_0/d_1$. Subtract the exact scalar zero pair $(A_0Q,A_0P)$ and put $H'=H-A_0P-\left(\begin{smallmatrix}0&j\\\bar j&qd\end{smallmatrix}\right)$. Keeping the original residual gives exactly
+
+$$
+\begin{aligned}
+d_0R_{00}&=(a+uq)H'_{00}-c_suH'_{10}-c_su\bar j-jc_s d_0/d_1,\\
+d_0R_{01}&=(a+uq)H'_{01}-c_suH'_{11}+jB_{\rm top}-c_suqd,\\
+d_1R_{11}&=(b+up)H'_{11}-c_suH'_{01}+c_s^2ud-c_suj-\bar jc_s d_1/d_0.
+\end{aligned}
+\tag{289.3}
+$$
+
+Use $f(v)=28-18v$ on $[1,2]$, with $\int f=1$, $\int vf=0$ and $\int f^2=28$. The first two row moments at $u=v$ and the last at $u=bv$, divided by $b$, cost $kE$; $d_0$ and $d_1/b$ on their respective intervals are uniformly bounded. The affine slopes disappear. The inherited estimates in §§272–274 hold for this same fit before minimization: when $q\le2b$, they control $(c_s/x)|j|$ and $|(a-p)/b||j|$, with $c_s/x$ bounded by positivity; when $q\ge2b$, they control $\sqrt q|v_\perp|$, hence $|j|$, and also $c_s|v|$. Accordingly the remaining $c_s|j|$ and $jB_{\rm top}$ terms cost $kE$ in both sectors. The three moments and Hermiticity yield $\|H'\|_1\le kE$.
+
+The anchor $A_0P+\left(\begin{smallmatrix}0&j\\\bar j&qd\end{smallmatrix}\right)$ differs from $\Phi(T)$ by at most $k[c_s|v|+|a-p||v_\perp|]$, where $v$ is the raw traceless coordinate of $G$. For completeness, decompose $L=(p/a)I+(q/b-p/a)\Pi_1+(c_s/x)X$. The explicit second-column formula in §273 factors its diagonal nonlinear remainder as $b(sG_s+tG_t)$ with uniformly Lipschitz coefficients; $|q/b-p/a|b=|a-p|/a$. Its linear off-diagonal discrepancy is $(p/a-1)j$ and has the same scale. For the $X$ part, set $M=Q^{1/2}(I+\xi\cdot\sigma)Q^{1/2}$, $|\xi|\le\rho_0=1-c/C<1$. The exact root is $(M+x\sqrt{1-|\xi|^2}I)/\sqrt{\operatorname{Tr}M+2x\sqrt{1-|\xi|^2}}$. Its numerator entries and first two derivatives have scales $O(1),O(x),O(x)$. Every entry of the numerator times $X$ times the numerator has an $O(x)$ factor. Thus $\|\sqrt M X\sqrt M\|_{C^2}\le kx$ uniformly as $b\downarrow0$. Multiplying by $c_s/x$ and comparing first with $\alpha Q$ then with $A_0Q$ gives $kc_s|v|$. The published coercive scales bound the anchor discrepancy by $kE$. This proves the lemma in all sectors. The companion proof details retain the exact root and moment calculations.
+

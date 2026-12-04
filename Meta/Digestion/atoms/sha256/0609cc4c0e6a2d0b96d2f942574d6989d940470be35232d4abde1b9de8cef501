@@ -1,0 +1,10 @@
+## 289. An actual-fit estimate from the published Sylvester supplier
+
+Initially make every source block faithful; §294 removes this restriction. Solve $QK_u+uK_uP=P$ and, for one constant Hermitian fit $H$, set
+
+$$
+R_u=(I-uK_u)H-TK_u,\qquad
+E(H;T)^2=\int_0^\infty\|(Q+uI)^{-1/2}R_u\|_2^2\,du.
+\tag{289.1}
+$$
+
