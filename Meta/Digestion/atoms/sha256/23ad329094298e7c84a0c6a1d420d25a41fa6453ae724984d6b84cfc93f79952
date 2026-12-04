@@ -1,0 +1,27 @@
+### 21.2. Exact tangent volume and physically realizable directions
+
+The raw flux and scalar boundary tangents in (21.8) are
+
+$$
+b_F^0=a(\chi_N-\chi_D)=-a(2q(\omega_n)-1),\qquad
+b_S^0=n\chi_D+a\chi_N=(n-1)+(2q(\omega_n)-1).
+\tag{21.10}
+$$
+
+The flux tangent has mean zero. Define the common mean-zero cap
+space and the two volume-correct baselines by
+
+$$
+\begin{aligned}
+X_s&=\left\{h\in H^s(\Sigma;\mathbb R):
+       \operatorname{supp}h\subset K,\quad\int_\Sigma h\,dS=0\right\},\\
+\gamma_F&=0,&\gamma_S&=\frac{(n-1)|\Sigma|}{I_R},&
+b_C&=b_C^0-\gamma_C\chi_R\quad(C=F,S).
+\tag{21.11}
+\end{aligned}
+$$
+
+These definitions use the same $\chi_R$ as (21.3), rather than a
+moving volume cap. In particular the scalar mean correction of
+(20.5) is preserved.
+

@@ -1,0 +1,168 @@
+### 21.1. Fixed cutoffs, both frequencies and the actual output conventions
+
+Let $n\ge3$, $B=B_R^n\subset\mathbb R^n$, $\Sigma=\partial B$,
+and let $g$ be Euclidean. All unqualified volume and boundary measures
+are $dx=dV_g$ and the Euclidean surface measure $dS=dS_g$ on the
+physical sphere of radius $R$. Fix a real first frequency $\lambda_0$
+and this one radius with
+
+$$
+\begin{gathered}
+a=n-2,\qquad r=\frac4a,\qquad p=1+r=\frac{n+2}{a},
+\qquad \ell=\frac{2n}{a},\qquad \kappa=r\lambda_0,\\
+\lambda_1(-\Delta,B_R^n)>
+\max\left\{\lambda_0,-\frac{4\lambda_0}{n-2},0\right\}.
+\tag{21.1}
+\end{gathered}
+$$
+
+The second frequency is any fixed real number satisfying
+
+$$
+\mu\ne\lambda_0,\qquad
+\mu\notin\operatorname{spec}(-\Delta_{B_R^n,D}).
+\tag{21.2}
+$$
+
+There is no upper bound on $\mu$ in (21.2). In particular $\mu=0$
+is allowed when $\lambda_0\ne0$; when $\lambda_0=0$, distinctness
+excludes it. The radius, cap and axial cutoffs do not change with
+$\mu$, a control budget, or a finite probe menu. Neighborhood sizes
+and probes may depend on these fixed frequencies.
+
+Use exactly (20.2)–(20.4), writing $x=R\omega$:
+
+$$
+\begin{aligned}
+D&=\{R\omega:\omega_n>3/4\},&
+N&=\{R\omega:\omega_n<-3/4\},\\
+K&=\{R\omega:\omega_1\ge\sqrt3/2\},&
+\rho(\omega_1,\ldots,\omega_n)&=(\omega_1,\ldots,-\omega_n),\\
+\beta(t)&=\begin{cases}e^{-1/t},&t>0,\\0,&t\le0,\end{cases}&
+q(s)&=\frac{\beta(s+1/2)}{\beta(s+1/2)+\beta(1/2-s)},\\
+\chi_D(R\omega)&=q(\omega_n),&
+\chi_N&=1-\chi_D,\\
+\chi_R(R\omega)&=\beta(\omega_1-\sqrt3/2),&
+I_R&=\int_\Sigma\chi_R\,dS>0.
+\tag{21.3}
+\end{aligned}
+$$
+
+Thus $q$ is smooth and nondecreasing, $q(-s)=1-q(s)$, $q=0$ for
+$s\le-1/2$ and $q=1$ for $s\ge1/2$. The proof also works for any
+one fixed smooth $q$ with these properties, including the displayed
+original formula. This extension is within complementary axial
+cutoffs; it does not replace the cutoffs by arbitrary smooth
+transitions or by the disjoint-tube family of §18.
+
+Let $E_\kappa$ be the Dirichlet extension for
+$L_\kappa=-\Delta+\kappa$, and $P_\mu$ the Poisson operator for
+$-\Delta-\mu$ in the original dimension. The local Dirichlet solution
+map $\mathcal W$ near the boundary value one is defined by
+
+$$
+\Delta w=\lambda_0(w^{1+r}-w),\qquad
+w|_\Sigma=\eta,\qquad w=\mathcal W(\eta),\qquad
+\mathcal W(1)=1,\qquad D\mathcal W(1)=E_\kappa.
+\tag{21.4}
+$$
+
+Indeed $\lambda_1+\kappa>0$ by (21.1), so the zero-boundary
+linearization is invertible. For $s>(n-1)/2+3$, the Dirichlet
+implicit function theorem can be used in $H^{s+1/2}(B)$ with
+boundary space $H^s(\Sigma)$. These spaces have the needed algebra
+and embedding properties, and positive power maps are smooth near
+one. In particular the solution is positive and has a uniform
+$C^0$ quadratic Taylor remainder on bounded small $H^s$ sets.
+Smooth boundary data give smooth solutions. When $\lambda_0=0$,
+$\mathcal W(\eta)=E_0\eta$ is harmonic extension.
+
+For $g_w=w^r g=c^4g$, $c=w^{1/a}$, retain the actual densities and
+normal:
+
+$$
+dV_{g_w}=w^\ell dx,\qquad dS_{g_w}=w^{2(n-1)/a}dS,
+\qquad \nu_{g_w}=w^{-2/a}\nu.
+\tag{21.5}
+$$
+
+The scalar output is $S_{g_w}(\mu)f=\partial_{\nu_{g_w}}u$,
+paired on $N$ against fixed $dS$. The flux output is the density
+$F_{g_w}(\mu)f=(\partial_{\nu_{g_w}}u)dS_{g_w}$, equivalently
+
+$$
+\langle F_{g_w}(\mu)f,\psi\rangle
+=\int_B\left(\langle\nabla_{g_w}u,\nabla_{g_w}V\rangle_{g_w}
+                         -\mu uV\right)dV_{g_w},
+\qquad V|_\Sigma=\psi.
+\tag{21.6}
+$$
+
+The Helmholtz mass term is retained. With $v=wu$, conjugation and
+the boundary formulas are
+
+$$
+\begin{aligned}
+c^{n+2}(-\Delta_{g_w}-\mu)u
+  &=(-\Delta-\mu+Q_w)v,&
+Q_w&=(\lambda_0-\mu)(w^r-1),\\
+S_{g_w}(\mu)f
+  &=w^{-n/a}\left[\Lambda_{Q_w}(\mu)(wf)-f\partial_\nu w\right],\\
+F_{g_w}(\mu)f
+  &=\left[w\Lambda_{Q_w}(\mu)(wf)-wf\partial_\nu w\right]dS.
+\tag{21.7}
+\end{aligned}
+$$
+
+Here $\Lambda_Q(\mu)$ is the Euclidean DN map for $-\Delta-\mu+Q$.
+For input in $D$, the displayed terms containing $f\partial_\nu w$
+vanish on $N$. The following are two separate experiments, with
+scale parameter $t$ and tangent scale $\tau$:
+
+$$
+\begin{array}{c|cc|c|c}
+\text{output}&w|_D&w|_N&\text{cross multiplier}
+                              &\text{induced metric factors on }D,N\\ \hline
+F&e^{-a\tau t}&e^{a\tau t}&w|_D\,w|_N=1
+                              &(e^{-4\tau t},e^{4\tau t})\\
+S&e^{n\tau t}&e^{a\tau t}&w|_D\,(w|_N)^{-n/a}=1
+                              &(e^{4n\tau t/a},e^{4\tau t})
+\end{array}
+\tag{21.8}
+$$
+
+In $c$ notation their multipliers are respectively $(\alpha\beta)^a$
+and $\alpha^a\beta^{-n}$, with $\alpha=c|_D$, $\beta=c|_N$.
+They cancel exactly, at both frequencies and at every small $t$.
+At $\lambda_0$ the potential in (21.7) is zero, so the selected
+entire directed first-frequency block agrees exactly with the
+Euclidean one. This does not assert simultaneous cancellation of
+both output conventions in either one family.
+
+Write $m_{g_w}^C(\mu;f,\psi)$ for these actual measurements,
+$C\in\{F,S\}$, and let $U_wf$ solve $-\Delta-\mu+Q_w$ with
+unweighted trace $f$. The constant patch factors have already canceled
+in this definition of $U_w$. The exact ball Green identity gives
+
+$$
+\begin{aligned}
+\Delta m_w^C(\mu;f,\psi)
+ &:=m_{g_w}^C(\mu;f,\psi)-m_g^C(\mu;f,\psi)\\
+ &=(\lambda_0-\mu)\int_B(w^r-1)U_wf\,P_\mu\psi\,dx,\\
+T_z^\mu(f,\psi)&=\int_B zP_\mu fP_\mu\psi\,dx,\\
+\dot m^C(\mu;f,\psi)&=(\lambda_0-\mu)rT_z^\mu(f,\psi),
+\qquad z=E_\kappa\dot\eta.
+\tag{21.9}
+\end{aligned}
+$$
+
+Indeed Green's identity for the two Dirichlet solutions gives
+$\langle(\Lambda_{Q_w}-\Lambda_0)f,\psi\rangle
+=\int_BQ_wU_wfP_\mu\psi$. Formula (21.9) has the negative factor
+$-\mu r$ when $\lambda_0=0$. The physical factor
+$(\lambda_0-\mu)r$ will be kept in every quantitative conclusion.
+At $\lambda_0$, nonresonance follows from (21.1) and exact
+conjugation. At each fixed $\mu$ in (21.2), bounded small potential
+perturbation preserves the background Dirichlet inverse. Positivity
+of the original second-frequency Green kernel is not required here.
+

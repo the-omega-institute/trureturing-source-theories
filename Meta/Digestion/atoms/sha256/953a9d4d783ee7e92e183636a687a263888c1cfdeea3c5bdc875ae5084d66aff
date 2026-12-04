@@ -1,0 +1,76 @@
+**Theorem 21.8 (Finite certificates for each bounded exact-volume tangent class).**
+For every finite $M\ge0$ and each selected convention, there are
+finitely many fixed real smooth pairs $(f_i,\psi_j)$ supported in
+$D,N$ and $d_{C,M}>0$ such that
+
+$$
+\left\|\left(T_{E_\kappa(b_C+h)}^\mu(f_i,\psi_j)\right)_{(i,j)\in J}
+\right\|_2\ge d_{C,M}
+\quad (h\in X_s,\ \|h\|_s\le M).
+\tag{21.45}
+$$
+
+Every one of these tangent directions has an exact-volume
+realization by Proposition 21.1. The vector of actual derivative
+measurements has norm at least
+$|\mu-\lambda_0|r d_{C,M}$. No universal finite menu for all
+unbounded controls is asserted.
+
+*Proof.* Choose real smooth compactly supported orthonormal bases
+of $L^2(D),L^2(N)$ by Gram–Schmidt from dense smooth sequences,
+and enumerate the tensor products as $e_\alpha$. If all finite
+truncations of $A_sh=y_C$ admitted solutions of norm at most
+$M$, weak compactness of that ball in $X_s$ would give a
+subsequence converging weakly. Every fixed row passes to the
+limit; completeness then gives a full compensator, a contradiction.
+Thus a finite truncation excludes the target. Its image of the
+weakly compact ball is compact in Euclidean space, so its distance
+from the target is strictly positive. This proves (21.45).
+
+The exact constrained Gram construction of §§19.6, 20.3 also gives
+explicit formulas for that distance certificate. Let
+$T_Jh=(\langle A_sh,e_\alpha\rangle)_{\alpha\le J}$ and set
+
+$$
+G_J=T_JT_J^*,\qquad d_J=(\langle y_C,e_\alpha\rangle)_{\alpha\le J},
+\qquad
+M_J^2=d_J^{\mathsf T}G_J^\dagger d_J
+\tag{21.46}
+$$
+
+if $d_J\in\operatorname{Ran}G_J$, and $M_J=+\infty$ otherwise.
+For nested menus, $M_J\uparrow+\infty$ by the same weak-limit
+argument. When consistent, $v=G_J^\dagger d_J$ satisfies
+$d_J^{\mathsf T}v=M_J^2$ and $\|T_J^*v\|_s=M_J$. Choosing
+$M_J>M$ gives the positive row certificate
+
+$$
+\|T_Jh-d_J\|_2\ge
+\frac{M_J(M_J-M)}{\|v\|_2}>0.
+\tag{21.47}
+$$
+
+If inconsistent, take $v$ to be the nonzero projection of $d_J$
+onto $\ker G_J$; the bound is then
+$|d_J^{\mathsf T}v|/\|v\|_2>0$ for every $h$.
+All adjoints here use the constrained norm (21.43). In particular,
+the row boundary density has the exact Green representation
+
+$$
+\begin{aligned}
+\langle A_sh,e_{(i,j)}\rangle_Y
+ &=\int_BE_\kappa h\,P_\mu f_iP_\mu\psi_j\,dx\\
+ &=-\int_\Sigma h\,\partial_\nu
+       (L_{\kappa,D}^{-1}[P_\mu f_iP_\mu\psi_j])\,dS.
+\tag{21.48}
+\end{aligned}
+$$
+
+The $H^s$ Riesz map and projection onto both constraints specify
+$T_J^*$. This retains the negative outward-normal sign, the actual
+surface measure, and the volume integral. Multiplying a moment
+certificate by $(\lambda_0-\mu)r$ gives the actual scalar or
+flux derivative certificate; no normalization is absorbed into
+the data. These are exact existential formulas, without a computed
+menu size, numerical Gram matrix, or certified numerical constant.
+

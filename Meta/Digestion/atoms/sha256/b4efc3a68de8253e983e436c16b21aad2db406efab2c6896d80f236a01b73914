@@ -1,0 +1,107 @@
+**Theorem 21.9 (Actual measurements, exact volume, both signs of the scale).**
+Fix (21.1)–(21.3), a convention $C\in\{F,S\}$, and a finite
+$M\ge0$. There exist a finite menu of fixed real supported pairs,
+$\varepsilon_{C,M}>0$ and $c_{C,M}>0$ with the following property.
+For every $0<|t|<\varepsilon_{C,M}$ and every real cap-supported
+control $H_t$ with $\|H_t\|_s\le M|t|$, take the local semilinear
+factor with boundary trace
+
+$$
+\begin{aligned}
+\eta_t^F&=e^{-at}\chi_D+e^{at}\chi_N+H_t,\\
+\eta_t^S&=e^{nt}\chi_D+e^{at}\chi_N+H_t,
+\qquad w_t=\mathcal W(\eta_t^C).
+\tag{21.49}
+\end{aligned}
+$$
+
+If its actual volume satisfies $\int_Bw_t^\ell dx=|B|$, its
+first-frequency selected full cross block is exactly unchanged,
+while the vector of actual second-frequency differences satisfies
+
+$$
+\left\|\left(\Delta m_{w_t}^C(\mu;f_i,\psi_j)\right)_{(i,j)\in J}
+\right\|_2
+\ge c_{C,M}|\mu-\lambda_0|\,|t|.
+\tag{21.50}
+$$
+
+The controls need not form a differentiable or even continuous
+curve in $t$. All factors in this assertion lie on the local
+branch (21.4). For $\lambda_0=0$ the bound is
+$c_{C,M}|\mu t|$ with harmonic factors, including the original
+flux experiment.
+
+*Proof.* Taylor expansion of the trace and the uniform local
+solution map gives, in $C^0(\overline B)$,
+
+$$
+w_t=1+tE_\kappa(b_C^0+H_t/t)+O_{C,M}(t^2).
+\tag{21.51}
+$$
+
+All constants below may depend on the fixed geometry, frequencies
+and $s$. Exact physical volume, (21.12) and (21.51) imply
+
+$$
+\int_\Sigma(b_C^0+H_t/t)\,dS=O_{C,M}(|t|).
+\tag{21.52}
+$$
+
+Set
+
+$$
+\epsilon_t=I_R^{-1}\int_\Sigma(b_C^0+H_t/t)\,dS,
+\qquad k_t=H_t/t+\gamma_C\chi_R-\epsilon_t\chi_R.
+\tag{21.53}
+$$
+
+Then $k_t\in X_s$, $\epsilon_t=O_{C,M}(|t|)$, and
+$b_C^0+H_t/t=b_C+k_t+\epsilon_t\chi_R$. For sufficiently
+small $|t|$, a fixed inflated budget suffices:
+
+$$
+\|k_t\|_s\le B_{C,M}:=M+|\gamma_C|\|\chi_R\|_s+1,
+\qquad
+w_t=1+tE_\kappa(b_C+k_t)+O_{C,M}(t^2).
+\tag{21.54}
+$$
+
+In the scalar case this keeps the indispensable cap correction
+of mean $-(n-1)|\Sigma|$; it has not treated the raw scalar
+baseline as mean zero. Proposition 21.1 gives nonempty
+exact-volume families whenever the allowed relative budget
+contains the chosen corrected tangent with adequate slack.
+
+Choose the finite menu of Theorem 21.8 for $B_{C,M}$, with positive
+moment gap $d=d_{C,B_{C,M}}$. For its finitely many fixed inputs,
+write $Q_t=(\lambda_0-\mu)(w_t^r-1)$. The resolvent identity is
+
+$$
+U_{w_t}f-P_\mu f=-(-\Delta_D-\mu)^{-1}[Q_tU_{w_t}f].
+\tag{21.55}
+$$
+
+Since $\|Q_t\|_\infty=O_{C,M}(|t|)$, the inverse exists uniformly
+for small $t$ and $U_{w_t}f-P_\mu f=O_{C,M}(|t|)$ in $L^2$.
+The power expansion and (21.54) give
+$w_t^r-1=rtE_\kappa(b_C+k_t)+O_{C,M}(t^2)$ in $C^0$.
+Substitution into the exact identity (21.9) yields the uniform
+finite-vector expansion
+
+$$
+\frac{(\Delta m_{w_t}^C(\mu;f_i,\psi_j))_{(i,j)\in J}}
+                    {(\lambda_0-\mu)rt}
+=\left(T_{E_\kappa(b_C+k_t)}^\mu(f_i,\psi_j)\right)_{(i,j)\in J}
+                        +O_{C,M}(|t|).
+\tag{21.56}
+$$
+
+The tangent vector has norm at least $d$. Reducing the punctured
+interval so the remainder is at most $d/2$ proves (21.50) with
+$c_{C,M}=rd/2$. Division used only $t\ne0$ and
+$\mu\ne\lambda_0$, and the estimate holds for both signs of $t$.
+The exact endpoint multipliers in (21.8), rather than an
+approximation to them, guarantee first-frequency equality and
+identify the measurements in (21.56) with the physical outputs.
+

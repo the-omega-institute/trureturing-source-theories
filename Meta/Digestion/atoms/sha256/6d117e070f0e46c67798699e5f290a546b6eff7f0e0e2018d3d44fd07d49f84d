@@ -1,0 +1,35 @@
+**Proposition 21.5 (A fixed pair and its discrete exceptional set).**
+For fixed $\lambda_0$ and the fixed geometry, choose real smooth
+$f,\psi$ from Lemma 21.4 at $\mu_*=-1$. Then
+
+$$
+F(\zeta)=\int_BZP_\zeta fP_\zeta\psi\,dx
+\tag{21.28}
+$$
+
+is meromorphic on $\mathbb C$, with poles of order at most two
+at original Dirichlet eigenvalues, and is not identically zero.
+Consequently this one pair detects $Z$ outside a discrete set of
+real nonresonant frequencies. This is an intermediate result;
+the next theorem removes its zero set by allowing the probes to
+depend on the second frequency.
+
+*Proof.* With $R_\zeta=(-\Delta_D-\zeta)^{-1}$, equality of traces
+and the equations give
+
+$$
+P_\zeta f=P_{\mu_*}f+(\zeta-\mu_*)R_\zeta P_{\mu_*}f.
+\tag{21.29}
+$$
+
+The resolvent is $L^2$-valued meromorphic with simple finite-rank
+poles. Bounded $Z$ and the continuous complex bilinear $L^2$
+pairing give the claimed order for $F$. Its value at $-1$ is
+negative. This moment statement is valid even if $\lambda_0=-1$;
+the physical use still excludes coincidence of the two frequencies.
+Zeros away from poles are isolated, and cannot accumulate at a
+finite pole after multiplication by a power at most two of its
+local coordinate. Thus there are no finite accumulation points
+of this exceptional set. A zero for this pair alone is not full
+cross-block vanishing.
+

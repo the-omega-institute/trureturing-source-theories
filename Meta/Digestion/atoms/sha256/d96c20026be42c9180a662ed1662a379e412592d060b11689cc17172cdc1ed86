@@ -1,0 +1,30 @@
+### 21.7. Exact-volume finite probes and constrained Gram certificates
+
+Use the same physical Sobolev norm as (19.26), (20.21): with
+unit-sphere orthonormal harmonics and coefficients $h_{l\alpha}$,
+
+$$
+\|h\|_s^2=R^{n-1}\sum_{l,\alpha}
+ \left(1+\frac{l(l+n-2)}{R^2}\right)^s|h_{l\alpha}|^2.
+\tag{21.43}
+$$
+
+The Hilbert structure on $X_s$ includes both support and mean
+constraints. For either $C=F,S$ set
+
+$$
+Y=L^2(D\times N,dS\,dS),\qquad
+A_sh=K_{E_\kappa h}^\mu|_{D\times N},\qquad
+y_C=-K_{E_\kappa b_C}^\mu|_{D\times N}.
+\tag{21.44}
+$$
+
+Separated patches and (21.16) give
+$\|A_sh\|_Y\le C\|h\|_{C^0}$; the same bound follows directly
+from the separated-source integrable estimate used in Lemma 21.4.
+The operator is compact by $H^s\hookrightarrow C^0$ and the
+bounded extension map. Its cross kernel is continuous, so equality
+in $Y$ is equivalent to all smooth supported pairings. Theorems
+21.6–21.7 show $y_C\notin\operatorname{Ran}A_s$ for these actual
+volume-correct forcings.
+

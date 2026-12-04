@@ -1,0 +1,73 @@
+### 21.9. Scope, original sources and verification boundary
+
+The new flux mechanism is the rotation difference (21.19) followed
+by the explicit sign factorization (21.22)–(21.27). The exact lift
+$n\mapsto n+2j$, sphere-area ratio (21.35), and reflection
+intertwining (21.37) make the forcing detectable at every original
+nonresonant second frequency. The lifted coefficient is not
+claimed to be harmonic or $L_\kappa$-harmonic in dimension $d$.
+Only its sign ordering is transferred from the original dimension.
+The small-ball hypothesis is precisely (21.1), imposed at the first
+frequency and its linearized mass. The original second frequency
+is restricted by nonresonance and distinctness, not by positivity.
+
+These are injectivity and compensation-impossibility theorems on
+the specified linearized class. The nonlinear estimate assumes a
+fixed bound on $\|H_t\|_s/|t|$ and a local semilinear branch.
+Unbounded relative controls, other transition/support classes,
+arbitrary nonsymmetric domains, dimension two, and unrestricted
+nonlinear two-frequency uniqueness are not decided here.
+Neither a budget-independent finite probe menu nor stable analytic
+continuation is proved. The target's membership in the closure of
+the compact range in (21.44) is also not decided; finite-budget
+separation alone does not answer that question.
+
+The original literature source is Thierry Daudé, Niky Kamran and
+François Nicoleau, [arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2).
+Its equations (1.4)–(1.5) define the scalar outward unit-normal
+directed DN map. The conjugation and normalized conformal gauge
+are in (1.12)–(1.15), Definition 2.2 and (2.21); Q5(1) is in
+§5, p. 22. That question concerns one fixed nonresonant frequency
+on a smooth compact connected manifold with smooth connected
+boundary and disjoint measured patches. It does not impose a
+second frequency, exact volume, a common measured induced metric,
+or a prescribed boundary collar. Its listed conformal gauge has
+$c=1$ on the measured patches. The changing induced metrics in
+(21.8) cannot be silently identified by that gauge or by a
+diffeomorphism fixing each measured patch pointwise. The present
+restricted two-frequency obstruction is not a general positive
+answer to DKN's single-frequency question; the flux convention
+is a separately specified physical output. DKN is not credited
+with the rotation argument, dimension lift, or finite-budget
+nonlinear bound established here.
+
+The repo-derived inputs are the two actual conventions and scale
+directions of §18, Lemmas 19.1–19.2 and Theorem 19.5, the constrained
+Gram tests of §§19.5–19.7, and Lemma 20.2, Corollary 20.4 and
+§§20.3–20.4. Their local boundary coefficients and regularity
+requirements have been stated at the point of use. The new supplied
+proof is `next-calderon-flux-rotation-20261204/proof.txt`, §§1–8.
+The earlier working proofs are
+`next-calderon-full-block-infinitesimal-20261204/proof.txt`, §§3–5,
+and `next-calderon-nonzero-scale-range-20261204/proof.txt`.
+This appendix preserves that provenance and the distinct scalar
+and flux families.
+
+The supplied Pro reviews `oracle-audit.txt` and `oracle-angular.txt`
+accept, respectively, the rotation/reflected-sign argument with
+its finite-budget nonlinear consequence, and the angular lift.
+Their stated acceptance is conditional on the antecedent cap
+injectivity input, which is identified and specialized in Lemma
+21.2. The angular review's requested clarifications are explicit
+in (21.35)–(21.38): the radial measures, reflection-intertwining
+map, and frequency-dependent quantifiers. The subsequently available
+`oracle-first-frequency.txt` gives PASS for proof §§7–8, subject
+to explicit nonresonance, frequency distinctness, and returning
+to the original scalar equation after the even projection has
+forced $\tau=0$. Those qualifications are included above. The
+publication pass also checks the first-frequency semilinear
+linearization, the massive maximum principle, the exact volume
+coefficient, and the scalar even-projection argument. This is mathematical prose, not
+a claim of Lean/kernel verification, a numerical certificate,
+canonical ingestion, or external mathematical acceptance.
+

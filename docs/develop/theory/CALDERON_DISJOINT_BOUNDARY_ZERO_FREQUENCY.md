@@ -3439,3 +3439,1041 @@ new numerical experiment or external mathematical acceptance is
 claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 21. Rotation rigidity for the original axial flux family at every distinct nonresonant second frequency
+
+**Batch navigation.** This appendix resolves the fixed axial flux
+forcing left open in §20.5. The ball, polar patches, equatorial control
+cap and complementary axial cutoffs of §20 stay fixed. Rotation first
+eliminates every cap-supported compensator. A reflected half-ball
+identity then detects the axial forcing; an exact angular-mode lift
+removes the restriction that the second frequency lie below the first
+eigenvalue. The first frequency may also be nonzero, under the explicit
+gap below. The scalar companion retains its different physical patch
+scales. Both conventions have exact-volume realizations, finite
+certificates for each bounded control budget, and nonlinear lower
+bounds under bounded relative compensation.
+
+The antecedents are §§18–20: the separate physical experiments of §18,
+the continuation, boundary recovery and constrained range tests of
+§19, and the fixed geometry and scalar obstruction of §20. The baseline
+through §19 is `6c765e0b69787d4144d0c37b71a4c2d802f8f917`.
+The pinned preceding manuscript consists of 1,814 lines followed by
+the 900-line §19 append and the 727-line §20 append, hence 3,441 lines.
+Earlier statements that flux or nonzero first frequency remained open
+refer to their original batches. This appendix adds the conclusions
+below without changing those earlier bytes or extending them to
+arbitrary transition geometries.
+
+### 21.1. Fixed cutoffs, both frequencies and the actual output conventions
+
+Let $n\ge3$, $B=B_R^n\subset\mathbb R^n$, $\Sigma=\partial B$,
+and let $g$ be Euclidean. All unqualified volume and boundary measures
+are $dx=dV_g$ and the Euclidean surface measure $dS=dS_g$ on the
+physical sphere of radius $R$. Fix a real first frequency $\lambda_0$
+and this one radius with
+
+$$
+\begin{gathered}
+a=n-2,\qquad r=\frac4a,\qquad p=1+r=\frac{n+2}{a},
+\qquad \ell=\frac{2n}{a},\qquad \kappa=r\lambda_0,\\
+\lambda_1(-\Delta,B_R^n)>
+\max\left\{\lambda_0,-\frac{4\lambda_0}{n-2},0\right\}.
+\tag{21.1}
+\end{gathered}
+$$
+
+The second frequency is any fixed real number satisfying
+
+$$
+\mu\ne\lambda_0,\qquad
+\mu\notin\operatorname{spec}(-\Delta_{B_R^n,D}).
+\tag{21.2}
+$$
+
+There is no upper bound on $\mu$ in (21.2). In particular $\mu=0$
+is allowed when $\lambda_0\ne0$; when $\lambda_0=0$, distinctness
+excludes it. The radius, cap and axial cutoffs do not change with
+$\mu$, a control budget, or a finite probe menu. Neighborhood sizes
+and probes may depend on these fixed frequencies.
+
+Use exactly (20.2)–(20.4), writing $x=R\omega$:
+
+$$
+\begin{aligned}
+D&=\{R\omega:\omega_n>3/4\},&
+N&=\{R\omega:\omega_n<-3/4\},\\
+K&=\{R\omega:\omega_1\ge\sqrt3/2\},&
+\rho(\omega_1,\ldots,\omega_n)&=(\omega_1,\ldots,-\omega_n),\\
+\beta(t)&=\begin{cases}e^{-1/t},&t>0,\\0,&t\le0,\end{cases}&
+q(s)&=\frac{\beta(s+1/2)}{\beta(s+1/2)+\beta(1/2-s)},\\
+\chi_D(R\omega)&=q(\omega_n),&
+\chi_N&=1-\chi_D,\\
+\chi_R(R\omega)&=\beta(\omega_1-\sqrt3/2),&
+I_R&=\int_\Sigma\chi_R\,dS>0.
+\tag{21.3}
+\end{aligned}
+$$
+
+Thus $q$ is smooth and nondecreasing, $q(-s)=1-q(s)$, $q=0$ for
+$s\le-1/2$ and $q=1$ for $s\ge1/2$. The proof also works for any
+one fixed smooth $q$ with these properties, including the displayed
+original formula. This extension is within complementary axial
+cutoffs; it does not replace the cutoffs by arbitrary smooth
+transitions or by the disjoint-tube family of §18.
+
+Let $E_\kappa$ be the Dirichlet extension for
+$L_\kappa=-\Delta+\kappa$, and $P_\mu$ the Poisson operator for
+$-\Delta-\mu$ in the original dimension. The local Dirichlet solution
+map $\mathcal W$ near the boundary value one is defined by
+
+$$
+\Delta w=\lambda_0(w^{1+r}-w),\qquad
+w|_\Sigma=\eta,\qquad w=\mathcal W(\eta),\qquad
+\mathcal W(1)=1,\qquad D\mathcal W(1)=E_\kappa.
+\tag{21.4}
+$$
+
+Indeed $\lambda_1+\kappa>0$ by (21.1), so the zero-boundary
+linearization is invertible. For $s>(n-1)/2+3$, the Dirichlet
+implicit function theorem can be used in $H^{s+1/2}(B)$ with
+boundary space $H^s(\Sigma)$. These spaces have the needed algebra
+and embedding properties, and positive power maps are smooth near
+one. In particular the solution is positive and has a uniform
+$C^0$ quadratic Taylor remainder on bounded small $H^s$ sets.
+Smooth boundary data give smooth solutions. When $\lambda_0=0$,
+$\mathcal W(\eta)=E_0\eta$ is harmonic extension.
+
+For $g_w=w^r g=c^4g$, $c=w^{1/a}$, retain the actual densities and
+normal:
+
+$$
+dV_{g_w}=w^\ell dx,\qquad dS_{g_w}=w^{2(n-1)/a}dS,
+\qquad \nu_{g_w}=w^{-2/a}\nu.
+\tag{21.5}
+$$
+
+The scalar output is $S_{g_w}(\mu)f=\partial_{\nu_{g_w}}u$,
+paired on $N$ against fixed $dS$. The flux output is the density
+$F_{g_w}(\mu)f=(\partial_{\nu_{g_w}}u)dS_{g_w}$, equivalently
+
+$$
+\langle F_{g_w}(\mu)f,\psi\rangle
+=\int_B\left(\langle\nabla_{g_w}u,\nabla_{g_w}V\rangle_{g_w}
+                         -\mu uV\right)dV_{g_w},
+\qquad V|_\Sigma=\psi.
+\tag{21.6}
+$$
+
+The Helmholtz mass term is retained. With $v=wu$, conjugation and
+the boundary formulas are
+
+$$
+\begin{aligned}
+c^{n+2}(-\Delta_{g_w}-\mu)u
+  &=(-\Delta-\mu+Q_w)v,&
+Q_w&=(\lambda_0-\mu)(w^r-1),\\
+S_{g_w}(\mu)f
+  &=w^{-n/a}\left[\Lambda_{Q_w}(\mu)(wf)-f\partial_\nu w\right],\\
+F_{g_w}(\mu)f
+  &=\left[w\Lambda_{Q_w}(\mu)(wf)-wf\partial_\nu w\right]dS.
+\tag{21.7}
+\end{aligned}
+$$
+
+Here $\Lambda_Q(\mu)$ is the Euclidean DN map for $-\Delta-\mu+Q$.
+For input in $D$, the displayed terms containing $f\partial_\nu w$
+vanish on $N$. The following are two separate experiments, with
+scale parameter $t$ and tangent scale $\tau$:
+
+$$
+\begin{array}{c|cc|c|c}
+\text{output}&w|_D&w|_N&\text{cross multiplier}
+                              &\text{induced metric factors on }D,N\\ \hline
+F&e^{-a\tau t}&e^{a\tau t}&w|_D\,w|_N=1
+                              &(e^{-4\tau t},e^{4\tau t})\\
+S&e^{n\tau t}&e^{a\tau t}&w|_D\,(w|_N)^{-n/a}=1
+                              &(e^{4n\tau t/a},e^{4\tau t})
+\end{array}
+\tag{21.8}
+$$
+
+In $c$ notation their multipliers are respectively $(\alpha\beta)^a$
+and $\alpha^a\beta^{-n}$, with $\alpha=c|_D$, $\beta=c|_N$.
+They cancel exactly, at both frequencies and at every small $t$.
+At $\lambda_0$ the potential in (21.7) is zero, so the selected
+entire directed first-frequency block agrees exactly with the
+Euclidean one. This does not assert simultaneous cancellation of
+both output conventions in either one family.
+
+Write $m_{g_w}^C(\mu;f,\psi)$ for these actual measurements,
+$C\in\{F,S\}$, and let $U_wf$ solve $-\Delta-\mu+Q_w$ with
+unweighted trace $f$. The constant patch factors have already canceled
+in this definition of $U_w$. The exact ball Green identity gives
+
+$$
+\begin{aligned}
+\Delta m_w^C(\mu;f,\psi)
+ &:=m_{g_w}^C(\mu;f,\psi)-m_g^C(\mu;f,\psi)\\
+ &=(\lambda_0-\mu)\int_B(w^r-1)U_wf\,P_\mu\psi\,dx,\\
+T_z^\mu(f,\psi)&=\int_B zP_\mu fP_\mu\psi\,dx,\\
+\dot m^C(\mu;f,\psi)&=(\lambda_0-\mu)rT_z^\mu(f,\psi),
+\qquad z=E_\kappa\dot\eta.
+\tag{21.9}
+\end{aligned}
+$$
+
+Indeed Green's identity for the two Dirichlet solutions gives
+$\langle(\Lambda_{Q_w}-\Lambda_0)f,\psi\rangle
+=\int_BQ_wU_wfP_\mu\psi$. Formula (21.9) has the negative factor
+$-\mu r$ when $\lambda_0=0$. The physical factor
+$(\lambda_0-\mu)r$ will be kept in every quantitative conclusion.
+At $\lambda_0$, nonresonance follows from (21.1) and exact
+conjugation. At each fixed $\mu$ in (21.2), bounded small potential
+perturbation preserves the background Dirichlet inverse. Positivity
+of the original second-frequency Green kernel is not required here.
+
+### 21.2. Exact tangent volume and physically realizable directions
+
+The raw flux and scalar boundary tangents in (21.8) are
+
+$$
+b_F^0=a(\chi_N-\chi_D)=-a(2q(\omega_n)-1),\qquad
+b_S^0=n\chi_D+a\chi_N=(n-1)+(2q(\omega_n)-1).
+\tag{21.10}
+$$
+
+The flux tangent has mean zero. Define the common mean-zero cap
+space and the two volume-correct baselines by
+
+$$
+\begin{aligned}
+X_s&=\left\{h\in H^s(\Sigma;\mathbb R):
+       \operatorname{supp}h\subset K,\quad\int_\Sigma h\,dS=0\right\},\\
+\gamma_F&=0,&\gamma_S&=\frac{(n-1)|\Sigma|}{I_R},&
+b_C&=b_C^0-\gamma_C\chi_R\quad(C=F,S).
+\tag{21.11}
+\end{aligned}
+$$
+
+These definitions use the same $\chi_R$ as (21.3), rather than a
+moving volume cap. In particular the scalar mean correction of
+(20.5) is preserved.
+
+**Proposition 21.1 (Volume coefficient and exact-volume realization).**
+There is a positive constant $\vartheta_\kappa$ such that
+
+$$
+\begin{aligned}
+L_\kappa T_\kappa&=1,\quad T_\kappa|_\Sigma=0,
+&\vartheta_\kappa&=-\partial_\nu T_\kappa|_\Sigma>0,\\
+\int_BE_\kappa\eta\,dx&=\vartheta_\kappa\int_\Sigma\eta\,dS,
+&\dot{\operatorname{Vol}}(g_w)&=
+\ell\vartheta_\kappa\int_\Sigma\dot\eta\,dS.
+\tag{21.12}
+\end{aligned}
+$$
+
+When $\lambda_0=0$, $T_0=(R^2-|x|^2)/(2n)$ and
+$\vartheta_0=R/n$, so the volume derivative is exactly
+$\ell(R/n)\int_\Sigma\dot\eta=(2R/a)\int_\Sigma\dot\eta$.
+Every $E_\kappa(\tau b_C+h)$, $h\in X_s$, is attained by positive
+exact-volume factors in its selected experiment, with the exact
+patch scales of (21.8).
+
+*Proof.* Coercivity from (21.1), the maximum principle and Hopf's
+lemma give $T_\kappa>0$ inside and negative outward derivative.
+Rotational uniqueness makes $T_\kappa$ radial, so this derivative
+is constant. Green's identity with $L_\kappa E_\kappa\eta=0$
+gives (21.12), including its outward-normal sign. Differentiating
+the actual volume $\int_Bw^\ell dx$ gives its last formula.
+
+For flux choose the boundary trace
+
+$$
+\eta_F(t,u)=e^{-a\tau t}\chi_D+e^{a\tau t}\chi_N+t h+u\chi_R.
+\tag{21.13}
+$$
+
+For scalar choose instead
+
+$$
+\eta_S(t,u)=e^{n\tau t}\chi_D+e^{a\tau t}\chi_N
+                     +t(h-\tau\gamma_S\chi_R)+u\chi_R.
+\tag{21.14}
+$$
+
+For $w=\mathcal W(\eta_C(t,u))$ the derivative of volume in $t$
+at $(0,0)$ is zero, while that in $u$ is
+$\ell\vartheta_\kappa I_R>0$. The scalar implicit function theorem
+gives $u(t)=O(t^2)$ with volume exactly $|B|$. The measured traces
+are unchanged by the cap correction. Positivity, regularity and
+spectral admissibility follow from the local solution map and
+(21.1)–(21.2). Thus exact volume imposes ordinary mean zero on
+the total tangent boundary trace even when $\lambda_0\ne0$.
+
+### 21.3. The continuation input and the rotation difference
+
+For reference define the input-first moment kernel
+
+$$
+K_z^\mu(x,y)=\int_Bz(\xi)P_\mu(\xi,x)P_\mu(\xi,y)\,d\xi.
+\tag{21.15}
+$$
+
+It is symmetric in its boundary arguments. The following is the
+finite-regularity, constant-coefficient use of Theorem 19.5 and
+Lemma 20.2; it does not require second-frequency coercivity.
+
+**Lemma 21.2 (Continuation and cap injectivity).** Let
+$z=E_\kappa\eta$ with $\eta\in H^s(\Sigma)$ and $s$ as above.
+If its boundary trace is analytic on a connected open
+$A\subset\Sigma$ containing $D,N$, and $T_z^\mu$ vanishes for
+all $D,N$-supported pairs, then $\eta|_A=0$. If additionally
+$\eta$ is supported in a finite union of pairwise disjoint closed
+caps away from $\overline D\cup\overline N$, then $z=0$ and
+$\eta=0$. The same holds for smooth traces.
+
+*Proof.* The nonresonant Poisson bounds of Lemma 19.1 give
+
+$$
+|P_\mu(\xi,x)|\le C\frac{\operatorname{dist}(\xi,\Sigma)}
+                                      {|\xi-x|^n},\qquad
+\|K_z^\mu\|_{L^1(\Sigma\times\Sigma)}\le C^2\|z\|_{L^1(B)}.
+\tag{21.16}
+$$
+
+The latter follows by Tonelli from the uniform boundary integral
+bound for $P_\mu$. Thus this is the entire local bilinear kernel,
+with no additional diagonal distribution. Analytic boundary data
+and the analytic constant-coefficient equation give analytic
+extension of $z$ across $A$. The Dirichlet resolvent argument of
+§19.2 makes $K_z^\mu$ separately analytic there off the diagonal:
+for fixed $y$, apply analytic boundary regularity to
+$(-\Delta-\mu)_D^{-1}[zP_\mu(\cdot,y)]$ away from $y$ and take
+its negative outward derivative. Finite regularity at the remote
+caps causes no loss in this local argument; $z$ is bounded globally.
+
+Since $\dim A=n-1\ge2$, removing a point leaves it connected.
+Continue the zero kernel first in one boundary variable and then
+the other to obtain zero off the diagonal on $A\times A$.
+Its $L^1$ representative implies zero of the entire local form.
+For local $f_k=\chi e^{ik\phi}$, with real smooth $\chi,\phi$
+and $d\phi\ne0$ on $\operatorname{supp}\chi\Subset A$, the
+boundary layers of Lemma 19.2 give, using inward distance $t$,
+
+$$
+\begin{aligned}
+\lim_{k\to\infty}kT_z^\mu(f_k,\overline f_k)
+ &=\int_A\eta\frac{|\chi|^2}{2|d\phi|}\,dS,\\
+\lim_{k\to\infty}k^2T_z^\mu(f_k,\overline f_k)
+ &=\int_A\partial_tz\frac{|\chi|^2}{4|d\phi|^2}\,dS
+       \quad\text{if }\eta|_A=0,
+\qquad \partial_t=-\partial_\nu.
+\tag{21.17}
+\end{aligned}
+$$
+
+The leading layers are $\chi e^{\pm ik\phi}e^{-kt|d\phi|}$;
+the normal integrals are $(2k|d\phi|)^{-1}$ and
+$(4k^2|d\phi|^2)^{-1}$. Arbitrarily many local parametrix terms,
+corrected with the fixed nonresonant Dirichlet inverse, make the
+global remainder negligible at these two orders. This uses only
+local smoothness and a bounded multiplier elsewhere, exactly as
+in (20.11), (20.17). Hence the first limit recovers $\eta|_A=0$.
+For cap-supported data their connected complement provides $A$;
+the second limit gives $\partial_\nu z=0$ there. Extension by zero
+across a smaller patch and unique continuation for
+$-\Delta+\kappa$ give $z=0$. When $\kappa=0$, the explicit
+Kelvin reflection in (20.15) is another justification of extension
+across the zero-trace region. For nonzero $\kappa$, analytic
+Dirichlet regularity supplies it; the harmonic Kelvin formula is
+not used for a massive equation.
+
+**Proposition 21.3 (Rotation eliminates the entire flux control).**
+For every real $\tau$ and every real $H^s$ trace $h$ supported in
+$K$, without a mean or norm restriction,
+
+$$
+T_{E_\kappa(\tau b_F^0+h)}^\mu=0\text{ on all cross tests}
+\quad\Longrightarrow\quad h=0.
+\tag{21.18}
+$$
+
+*Proof.* Let $L$ be rotation through $\pi$ in the horizontal
+$(e_1,e_2)$-plane. It fixes the axial coordinate and $b_F^0$,
+preserves $D,N$, and maps $K$ to the disjoint opposite cap
+$K^-=-K=\{R\omega:\omega_1\le-\sqrt3/2\}$. Equivariance gives
+
+$$
+T_{z\circ L}^\mu(f,\psi)=T_z^\mu(f\circ L,\psi\circ L),
+\qquad
+z-z\circ L=E_\kappa(h-h\circ L).
+\tag{21.19}
+$$
+
+Both original and rotated full cross forms vanish, so their
+difference does. Its trace is supported in $K\cup K^-$.
+These caps are disjoint and away from the measured closures;
+their complement in $S^{n-1}$ is connected. Lemma 21.2 forces
+$h=h\circ L$. Their disjoint supports force $h=0$.
+This operation is on the moment form after the physical endpoint
+factors have canceled in (21.9); it introduces no reverse experiment.
+
+### 21.4. Ball and half-ball Green identities and the strict sign
+
+Put $Z=E_\kappa b_F^0$. It is axially symmetric and odd under
+central inversion by uniqueness. First suppose $\mu<\lambda_1(B)$.
+The following supplies a specific nonzero cross moment at every
+such $\mu$, including zero if it is a distinct second frequency.
+
+**Lemma 21.4 (Explicit reflected sign factorization).** Set
+
+$$
+x=Re_n\in D,\qquad y=R\left(\frac35e_1-\frac45e_n\right)\in N,
+\qquad m=\frac{x+y}{|x+y|}=\frac{3e_1+e_n}{\sqrt{10}}.
+\tag{21.20}
+$$
+
+Let $S$ reflect in $m^\perp$ and let $H=B\cap\{u\cdot m>0\}$.
+Then the point-source moment is finite and strictly negative:
+
+$$
+\int_BZ(u)P_\mu^B(u,x)P_\mu^B(u,y)\,du<0.
+\tag{21.21}
+$$
+
+*Proof.* Since $|x|=|y|=R$, one has
+$x\cdot m=y\cdot m=|x+y|/2>0$, $Sx=-y$ and $Sy=-x$.
+Writing $W(u)=P_\mu^B(u,x)P_\mu^B(u,y)$, equivariance yields
+$W(-Su)=W(u)$ while $Z(-u)=-Z(u)$. Changing variables by
+$-S$, averaging, and then splitting the ball by $S$ give the exact
+identity, with its factor $1/2$,
+
+$$
+\begin{aligned}
+\int_BZW
+ &=-\int_B(Z\circ S)W
+  =\frac12\int_B(Z-Z\circ S)W\\
+ &=\frac12\int_H(Z-Z\circ S)(W-W\circ S)\,du.
+\tag{21.22}
+\end{aligned}
+$$
+
+For $u,v\in H$, the Dirichlet Green functions obey the image
+identity
+
+$$
+G_{H,\mu}(u,v)=G_{B,\mu}(u,v)-G_{B,\mu}(Su,v).
+\tag{21.23}
+$$
+
+The difference has its only pole in $H$ at $u=v$, and zero
+trace on both the flat and spherical faces. Uniqueness holds since
+$\mu<\lambda_1(B)\le\lambda_1(H)$. Taking the negative outward
+normal derivative in $v$ at an open spherical-face point gives
+
+$$
+P_\mu^H(u,v)=P_\mu^B(u,v)-P_\mu^B(Su,v)>0.
+\tag{21.24}
+$$
+
+The inequality follows from the positive Green function and Hopf's
+lemma on this smooth face. The whole-ball Poisson kernels are
+positive as well. To make the product sign explicit, write
+$A=P_\mu^B(u,x)$, $A'=P_\mu^B(Su,x)$,
+$B_1=P_\mu^B(u,y)$, $B_1'=P_\mu^B(Su,y)$. Then
+
+$$
+W(u)-W(Su)=(A-A')B_1+A'(B_1-B_1')>0
+\quad (u\in H).
+\tag{21.25}
+$$
+
+For the other factor, on the spherical face,
+
+$$
+\omega_n-(S\omega)_n=2(\omega\cdot m)m_n>0,
+\qquad b_F^0(\omega)-b_F^0(S\omega)\le0.
+\tag{21.26}
+$$
+
+There is strict inequality on a nonempty open part of that face.
+Indeed choose $p\in(-1/2,1/2)$ with $q'(p)>0$. On the equator
+$m^\perp\cap S^{n-1}$ the available latitudes range from
+$-3/\sqrt{10}$ to $3/\sqrt{10}$. Choose $\omega_0$ there of
+latitude $p$ and set
+$\omega(\varepsilon)=\cos\varepsilon\,\omega_0+
+\sin\varepsilon\,m$. Its latitude and that of its reflection
+stay near $p$ and are strictly ordered for small $\varepsilon>0$.
+The trace difference is then strictly negative. On the plane face
+$Z-Z\circ S=0$, and in $H$ it solves $L_\kappa(Z-Z\circ S)=0$.
+The maximum principle applies since
+$\lambda_1(H)+\kappa>0$ by (21.1). Its strong form gives
+
+$$
+Z(u)-Z(Su)<0\quad(u\in H).
+\tag{21.27}
+$$
+
+Together (21.22), (21.25), (21.27) give the strict negative sign.
+For integrability, near $x$ the separated factor at $y$ is
+$O(\operatorname{dist}(u,\Sigma))$, so the product is bounded by
+$C\operatorname{dist}(u,\Sigma)^2/|u-x|^n$, an integrable
+function; the same holds near $y$ and reflected sources.
+The moment is continuous near the separated pair $(x,y)$.
+Nonnegative smooth boundary probes in sufficiently small
+neighborhoods of these points therefore have a negative moment.
+
+The same proof of (21.27) holds for every unit normal $m$ with
+$m_n>0$. For $0<m_n<1/2$, the equatorial latitude range
+$[-\sqrt{1-m_n^2},\sqrt{1-m_n^2}]$ contains such a $p$, so the
+preceding perturbation works. For $m_n\ge1/2$, the boundary point
+$\omega=m$ has trace difference $-2a<0$ by the fixed tails of $q$.
+This general reflection ordering of the original coefficient is
+the input used in the dimension lift below.
+
+### 21.5. Exact angular modes remove every nonresonant frequency exception
+
+**Proposition 21.5 (A fixed pair and its discrete exceptional set).**
+For fixed $\lambda_0$ and the fixed geometry, choose real smooth
+$f,\psi$ from Lemma 21.4 at $\mu_*=-1$. Then
+
+$$
+F(\zeta)=\int_BZP_\zeta fP_\zeta\psi\,dx
+\tag{21.28}
+$$
+
+is meromorphic on $\mathbb C$, with poles of order at most two
+at original Dirichlet eigenvalues, and is not identically zero.
+Consequently this one pair detects $Z$ outside a discrete set of
+real nonresonant frequencies. This is an intermediate result;
+the next theorem removes its zero set by allowing the probes to
+depend on the second frequency.
+
+*Proof.* With $R_\zeta=(-\Delta_D-\zeta)^{-1}$, equality of traces
+and the equations give
+
+$$
+P_\zeta f=P_{\mu_*}f+(\zeta-\mu_*)R_\zeta P_{\mu_*}f.
+\tag{21.29}
+$$
+
+The resolvent is $L^2$-valued meromorphic with simple finite-rank
+poles. Bounded $Z$ and the continuous complex bilinear $L^2$
+pairing give the claimed order for $F$. Its value at $-1$ is
+negative. This moment statement is valid even if $\lambda_0=-1$;
+the physical use still excludes coincidence of the two frequencies.
+Zeros away from poles are isolated, and cannot accumulate at a
+finite pole after multiplication by a power at most two of its
+local coordinate. Thus there are no finite accumulation points
+of this exceptional set. A zero for this pair alone is not full
+cross-block vanishing.
+
+**Theorem 21.6 (Every distinct nonresonant second frequency).**
+For (21.1)–(21.3) and every $\mu$ in (21.2),
+
+$$
+\left.
+\begin{gathered}
+\tau\in\mathbb R,\quad h\in H^s(\Sigma;\mathbb R),
+\quad\operatorname{supp}h\subset K,\\
+T_{E_\kappa(\tau b_F^0+h)}^\mu(f,\psi)=0
+\quad\text{for all }f\in C_c^\infty(D),\ \psi\in C_c^\infty(N)
+\end{gathered}
+\right\}
+\quad\Longrightarrow\quad \tau=0,\quad h=0.
+\tag{21.30}
+$$
+
+This includes smooth controls without any amplitude or mean
+restriction. In particular, no cap-only compensator of finite
+$H^s$ norm cancels the entire physical second-frequency derivative
+at $\tau=1$, even on the zero-volume slice.
+
+*Proof.* Proposition 21.3 already forces $h=0$. It remains to
+detect $Z$ for arbitrary nonresonant $\mu$, possibly above the
+original first eigenvalue. Choose two horizontal coordinates and
+write the original point as $(v,u_1,u_2)$, $v\in\mathbb R^{n-2}$,
+with the axial coordinate among the components of $v$. Put
+$\varrho=(u_1^2+u_2^2)^{1/2}$. Choose an integer $j\ge0$ such that
+
+$$
+d=n+2j,\qquad k=2+2j,\qquad
+\lambda_1(B_R^d)>\max\{\mu,0\}.
+\tag{21.31}
+$$
+
+Such a $j$ exists. For $v_0\in H_0^1(B_R^d)$, integration by
+parts with the vector field $X$ gives
+$d\|v_0\|_2^2\le2R\|v_0\|_2\|\nabla v_0\|_2$,
+hence $\lambda_1(B_R^d)\ge d^2/(4R^2)$.
+
+Write lifted points as $(v,Y)$ with $Y\in\mathbb R^k$. Choose
+nonnegative nonzero smooth boundary traces $F,G$, depending only
+on axial latitude, with respective supports strictly inside
+
+$$
+\frac9{10}<x_n/R<\frac{19}{20},\qquad
+-\frac{17}{20}<y_n/R<-\frac45.
+\tag{21.32}
+$$
+
+Their solutions $V_F,V_G$ of $-\Delta_d-\mu$ on $B_R^d$ are
+$O(k)$-invariant in $Y$. Let a superscript $0$ denote restriction
+to $Y=(u_1,u_2,0,\ldots,0)$. For the polynomial
+$Q_j(u_1,u_2)=(u_1+iu_2)^j$, take original-dimensional probes
+
+$$
+f=Q_j F^0,
+\qquad \psi=\overline{Q_j}\,G^0.
+\tag{21.33}
+$$
+
+They are smooth and supported in the original fixed $D,N$.
+For a radial-in-$Y$ function $V(v,\varrho)$, the exact identity is
+
+$$
+\Delta_n(Q_jV^0)
+=Q_j\left(\Delta_vV+\partial_\varrho^2V
+                     +\frac{1+2j}{\varrho}\partial_\varrho V\right)^0
+=Q_j(\Delta_dV)^0.
+\tag{21.34}
+$$
+
+Both sides extend smoothly across $\varrho=0$. Original-dimensional
+nonresonance identifies the solutions, so
+$P_\mu^{(n)}f=Q_jV_F^0$ and
+$P_\mu^{(n)}\psi=\overline{Q_j}V_G^0$ exactly.
+
+Define the lifted coefficient
+$Z_d(v,Y)=Z_n(v,|Y|,0)$, with $Z_n=Z$. Axial symmetry makes
+this a bounded continuous function depending only on axial
+coordinate and total horizontal radius. It is odd under central
+inversion. It need not solve the lifted equation. Polar integration
+in the original two transverse coordinates has radial measure
+$|S^1|\varrho^{2j+1}d\varrho$ after multiplication by
+$Q_j\overline{Q_j}$; in the lifted $k$ coordinates the measure
+is $|S^{1+2j}|\varrho^{2j+1}d\varrho$. Therefore
+
+$$
+T_Z^\mu(f,\psi)
+=\frac{|S^1|}{|S^{1+2j}|}\int_{B_R^d}Z_dV_FV_G\,dX
+=\frac{j!}{\pi^j}\int_{B_R^d}Z_dV_FV_G\,dX.
+\tag{21.35}
+$$
+
+These are unit-sphere areas; $|S^{1+2j}|=2\pi^{j+1}/j!$.
+The polynomial in (21.33) uses the physical coordinates $u_1,u_2$,
+so there is no extra power of $R$ in (21.35). The pairing is complex
+bilinear, not sesquilinear; the conjugate polynomial is part of
+the second probe and supplies the factor $\varrho^{2j}$.
+
+For each lifted boundary pair in the two supports, set
+$m=(x+y)/|x+y|$ and $S_dX=X-2(X\cdot m)m$.
+Their axial sum is greater than $R/20$, so $m_n>0$.
+As before $x\cdot m=y\cdot m>0$, $S_dx=-y$, $S_dy=-x$.
+To transfer the original reflection sign, write
+$m=\alpha e_d+m_ne_n$ in lifted space, with $\alpha\ge0$
+and $e_d$ a horizontal unit vector; if $\alpha=0$, choose any
+such $e_d$. Choose orthonormal original horizontal vectors $e,e'$
+and put $m^{(n)}=\alpha e+m_ne_n$ in the original space.
+This is possible since $n\ge3$. Decompose a lifted point as
+$X=se_d+te_n+X_\perp$ and define the original-dimensional point
+
+$$
+\iota_m(X)=se+te_n+|X_\perp|e'.
+\tag{21.36}
+$$
+
+Here $X_\perp$ includes all remaining horizontal coordinates,
+including any in the $v$ block. Let $S_n$ be reflection in
+$(m^{(n)})^\perp$, using the original axial vector $e_n$.
+Then
+
+$$
+\begin{gathered}
+|\iota_m(X)|=|X|,\qquad (\iota_m(X))_n=X_n,
+\qquad\iota_m(X)\cdot m^{(n)}=X\cdot m,\\
+\iota_m\circ S_d=S_n\circ\iota_m,
+\qquad Z_d(X)=Z_n(\iota_m(X)).
+\tag{21.37}
+\end{gathered}
+$$
+
+The reflection changes only $s,t$ and leaves $X_\perp$ unchanged.
+Consequently (21.27) in the original dimension gives
+
+$$
+Z_d(X)-Z_d(S_dX)
+=Z_n(\iota_m(X))-Z_n(S_n\iota_m(X))<0
+\quad\text{when }X\cdot m>0.
+\tag{21.38}
+$$
+
+This uses the original $L_\kappa$ maximum principle, with its
+actual mass $\kappa$. It asserts no higher-dimensional PDE for
+$Z_d$. On the other hand the two lifted Poisson kernels do solve
+the lifted second-frequency equation. By (21.31) the positive
+half-ball image identity (21.23)–(21.25) applies to them in
+dimension $d$. Oddness of $Z_d$ gives the same factor $1/2$
+identity (21.22), and (21.38) makes every lifted point-pair
+moment strictly negative. The separated supports make the
+Poisson products absolutely integrable. Integrating against
+$F(x)G(y)\ge0$ therefore gives
+
+$$
+\int_{B_R^d}Z_dV_FV_G\,dX<0,
+\qquad T_Z^\mu(f,\psi)<0.
+\tag{21.39}
+$$
+
+Real tests suffice: expansion of a nonzero complex bilinear
+pairing into the real and imaginary parts of its two arguments
+gives at least one nonzero real supported pairing. Thus the
+remaining equation $\tau T_Z^\mu=0$ forces $\tau=0$.
+The integer $j$ and the probes may depend on $\mu$. The conclusion
+covers every (21.2), not merely the complement of the zero set
+of one fixed pair. Exact original Dirichlet eigenvalues remain
+excluded.
+
+### 21.6. Scalar companion with its own patch scales
+
+**Theorem 21.7 (Scalar scale-plus-cap injectivity).** Under the same
+geometry, gap and frequency assumptions,
+
+$$
+T_{E_\kappa(\tau b_S^0+h)}^\mu=0\text{ on all cross tests},
+\quad\operatorname{supp}h\subset K
+\quad\Longrightarrow\quad \tau=0,\quad h=0
+\tag{21.40}
+$$
+
+for real smooth or stated $H^s$ controls without a norm or mean
+restriction. The selected physical scalar derivative is the one
+in (21.9), with patch scales $e^{n\tau t},e^{a\tau t}$ for $w$.
+Its exact tangent-volume subclass is
+$E_\kappa(\tau b_S+h)$, $h\in X_s$, from (21.11).
+
+*Proof.* Reflection $\rho$ exchanges $D,N$ and preserves $K$.
+Symmetry of the moment form and equivariance give
+
+$$
+T_{z\circ\rho}^\mu(f,\psi)
+=T_z^\mu(f\circ\rho,\psi\circ\rho)
+=T_z^\mu(\psi\circ\rho,f\circ\rho).
+\tag{21.41}
+$$
+
+The last ordered pair is supported in $D,N$. A null full directed
+moment form therefore gives a null form for
+$z_+=(z+z\circ\rho)/2$, whose boundary trace is
+
+$$
+z_+|_\Sigma=\tau(n-1)+\frac{h+h\circ\rho}{2},
+\qquad z_+|_{\Sigma\setminus K}=\tau(n-1).
+\tag{21.42}
+$$
+
+It extends analytically across the connected complement of $K$
+by analytic Dirichlet regularity for $L_\kappa$. The first local
+coefficient in Lemma 21.2 forces $\tau(n-1)=0$, hence $\tau=0$.
+Return now to the original full vanishing equation, rather than
+only its even projection. Its remaining cap-supported tangent
+vanishes by that lemma's second coefficient and Cauchy uniqueness.
+The projection is on
+the symmetric moment form after scalar endpoint cancellation;
+the reflected tangent itself is not being asserted to cancel
+the scalar endpoint multipliers. This is the extension of
+Theorem 20.3 and Corollary 20.4 to nonzero first frequency and
+all distinct nonresonant second frequencies.
+
+### 21.7. Exact-volume finite probes and constrained Gram certificates
+
+Use the same physical Sobolev norm as (19.26), (20.21): with
+unit-sphere orthonormal harmonics and coefficients $h_{l\alpha}$,
+
+$$
+\|h\|_s^2=R^{n-1}\sum_{l,\alpha}
+ \left(1+\frac{l(l+n-2)}{R^2}\right)^s|h_{l\alpha}|^2.
+\tag{21.43}
+$$
+
+The Hilbert structure on $X_s$ includes both support and mean
+constraints. For either $C=F,S$ set
+
+$$
+Y=L^2(D\times N,dS\,dS),\qquad
+A_sh=K_{E_\kappa h}^\mu|_{D\times N},\qquad
+y_C=-K_{E_\kappa b_C}^\mu|_{D\times N}.
+\tag{21.44}
+$$
+
+Separated patches and (21.16) give
+$\|A_sh\|_Y\le C\|h\|_{C^0}$; the same bound follows directly
+from the separated-source integrable estimate used in Lemma 21.4.
+The operator is compact by $H^s\hookrightarrow C^0$ and the
+bounded extension map. Its cross kernel is continuous, so equality
+in $Y$ is equivalent to all smooth supported pairings. Theorems
+21.6–21.7 show $y_C\notin\operatorname{Ran}A_s$ for these actual
+volume-correct forcings.
+
+**Theorem 21.8 (Finite certificates for each bounded exact-volume tangent class).**
+For every finite $M\ge0$ and each selected convention, there are
+finitely many fixed real smooth pairs $(f_i,\psi_j)$ supported in
+$D,N$ and $d_{C,M}>0$ such that
+
+$$
+\left\|\left(T_{E_\kappa(b_C+h)}^\mu(f_i,\psi_j)\right)_{(i,j)\in J}
+\right\|_2\ge d_{C,M}
+\quad (h\in X_s,\ \|h\|_s\le M).
+\tag{21.45}
+$$
+
+Every one of these tangent directions has an exact-volume
+realization by Proposition 21.1. The vector of actual derivative
+measurements has norm at least
+$|\mu-\lambda_0|r d_{C,M}$. No universal finite menu for all
+unbounded controls is asserted.
+
+*Proof.* Choose real smooth compactly supported orthonormal bases
+of $L^2(D),L^2(N)$ by Gram–Schmidt from dense smooth sequences,
+and enumerate the tensor products as $e_\alpha$. If all finite
+truncations of $A_sh=y_C$ admitted solutions of norm at most
+$M$, weak compactness of that ball in $X_s$ would give a
+subsequence converging weakly. Every fixed row passes to the
+limit; completeness then gives a full compensator, a contradiction.
+Thus a finite truncation excludes the target. Its image of the
+weakly compact ball is compact in Euclidean space, so its distance
+from the target is strictly positive. This proves (21.45).
+
+The exact constrained Gram construction of §§19.6, 20.3 also gives
+explicit formulas for that distance certificate. Let
+$T_Jh=(\langle A_sh,e_\alpha\rangle)_{\alpha\le J}$ and set
+
+$$
+G_J=T_JT_J^*,\qquad d_J=(\langle y_C,e_\alpha\rangle)_{\alpha\le J},
+\qquad
+M_J^2=d_J^{\mathsf T}G_J^\dagger d_J
+\tag{21.46}
+$$
+
+if $d_J\in\operatorname{Ran}G_J$, and $M_J=+\infty$ otherwise.
+For nested menus, $M_J\uparrow+\infty$ by the same weak-limit
+argument. When consistent, $v=G_J^\dagger d_J$ satisfies
+$d_J^{\mathsf T}v=M_J^2$ and $\|T_J^*v\|_s=M_J$. Choosing
+$M_J>M$ gives the positive row certificate
+
+$$
+\|T_Jh-d_J\|_2\ge
+\frac{M_J(M_J-M)}{\|v\|_2}>0.
+\tag{21.47}
+$$
+
+If inconsistent, take $v$ to be the nonzero projection of $d_J$
+onto $\ker G_J$; the bound is then
+$|d_J^{\mathsf T}v|/\|v\|_2>0$ for every $h$.
+All adjoints here use the constrained norm (21.43). In particular,
+the row boundary density has the exact Green representation
+
+$$
+\begin{aligned}
+\langle A_sh,e_{(i,j)}\rangle_Y
+ &=\int_BE_\kappa h\,P_\mu f_iP_\mu\psi_j\,dx\\
+ &=-\int_\Sigma h\,\partial_\nu
+       (L_{\kappa,D}^{-1}[P_\mu f_iP_\mu\psi_j])\,dS.
+\tag{21.48}
+\end{aligned}
+$$
+
+The $H^s$ Riesz map and projection onto both constraints specify
+$T_J^*$. This retains the negative outward-normal sign, the actual
+surface measure, and the volume integral. Multiplying a moment
+certificate by $(\lambda_0-\mu)r$ gives the actual scalar or
+flux derivative certificate; no normalization is absorbed into
+the data. These are exact existential formulas, without a computed
+menu size, numerical Gram matrix, or certified numerical constant.
+
+### 21.8. Nonlinear lower bound with bounded relative compensation
+
+**Theorem 21.9 (Actual measurements, exact volume, both signs of the scale).**
+Fix (21.1)–(21.3), a convention $C\in\{F,S\}$, and a finite
+$M\ge0$. There exist a finite menu of fixed real supported pairs,
+$\varepsilon_{C,M}>0$ and $c_{C,M}>0$ with the following property.
+For every $0<|t|<\varepsilon_{C,M}$ and every real cap-supported
+control $H_t$ with $\|H_t\|_s\le M|t|$, take the local semilinear
+factor with boundary trace
+
+$$
+\begin{aligned}
+\eta_t^F&=e^{-at}\chi_D+e^{at}\chi_N+H_t,\\
+\eta_t^S&=e^{nt}\chi_D+e^{at}\chi_N+H_t,
+\qquad w_t=\mathcal W(\eta_t^C).
+\tag{21.49}
+\end{aligned}
+$$
+
+If its actual volume satisfies $\int_Bw_t^\ell dx=|B|$, its
+first-frequency selected full cross block is exactly unchanged,
+while the vector of actual second-frequency differences satisfies
+
+$$
+\left\|\left(\Delta m_{w_t}^C(\mu;f_i,\psi_j)\right)_{(i,j)\in J}
+\right\|_2
+\ge c_{C,M}|\mu-\lambda_0|\,|t|.
+\tag{21.50}
+$$
+
+The controls need not form a differentiable or even continuous
+curve in $t$. All factors in this assertion lie on the local
+branch (21.4). For $\lambda_0=0$ the bound is
+$c_{C,M}|\mu t|$ with harmonic factors, including the original
+flux experiment.
+
+*Proof.* Taylor expansion of the trace and the uniform local
+solution map gives, in $C^0(\overline B)$,
+
+$$
+w_t=1+tE_\kappa(b_C^0+H_t/t)+O_{C,M}(t^2).
+\tag{21.51}
+$$
+
+All constants below may depend on the fixed geometry, frequencies
+and $s$. Exact physical volume, (21.12) and (21.51) imply
+
+$$
+\int_\Sigma(b_C^0+H_t/t)\,dS=O_{C,M}(|t|).
+\tag{21.52}
+$$
+
+Set
+
+$$
+\epsilon_t=I_R^{-1}\int_\Sigma(b_C^0+H_t/t)\,dS,
+\qquad k_t=H_t/t+\gamma_C\chi_R-\epsilon_t\chi_R.
+\tag{21.53}
+$$
+
+Then $k_t\in X_s$, $\epsilon_t=O_{C,M}(|t|)$, and
+$b_C^0+H_t/t=b_C+k_t+\epsilon_t\chi_R$. For sufficiently
+small $|t|$, a fixed inflated budget suffices:
+
+$$
+\|k_t\|_s\le B_{C,M}:=M+|\gamma_C|\|\chi_R\|_s+1,
+\qquad
+w_t=1+tE_\kappa(b_C+k_t)+O_{C,M}(t^2).
+\tag{21.54}
+$$
+
+In the scalar case this keeps the indispensable cap correction
+of mean $-(n-1)|\Sigma|$; it has not treated the raw scalar
+baseline as mean zero. Proposition 21.1 gives nonempty
+exact-volume families whenever the allowed relative budget
+contains the chosen corrected tangent with adequate slack.
+
+Choose the finite menu of Theorem 21.8 for $B_{C,M}$, with positive
+moment gap $d=d_{C,B_{C,M}}$. For its finitely many fixed inputs,
+write $Q_t=(\lambda_0-\mu)(w_t^r-1)$. The resolvent identity is
+
+$$
+U_{w_t}f-P_\mu f=-(-\Delta_D-\mu)^{-1}[Q_tU_{w_t}f].
+\tag{21.55}
+$$
+
+Since $\|Q_t\|_\infty=O_{C,M}(|t|)$, the inverse exists uniformly
+for small $t$ and $U_{w_t}f-P_\mu f=O_{C,M}(|t|)$ in $L^2$.
+The power expansion and (21.54) give
+$w_t^r-1=rtE_\kappa(b_C+k_t)+O_{C,M}(t^2)$ in $C^0$.
+Substitution into the exact identity (21.9) yields the uniform
+finite-vector expansion
+
+$$
+\frac{(\Delta m_{w_t}^C(\mu;f_i,\psi_j))_{(i,j)\in J}}
+                    {(\lambda_0-\mu)rt}
+=\left(T_{E_\kappa(b_C+k_t)}^\mu(f_i,\psi_j)\right)_{(i,j)\in J}
+                        +O_{C,M}(|t|).
+\tag{21.56}
+$$
+
+The tangent vector has norm at least $d$. Reducing the punctured
+interval so the remainder is at most $d/2$ proves (21.50) with
+$c_{C,M}=rd/2$. Division used only $t\ne0$ and
+$\mu\ne\lambda_0$, and the estimate holds for both signs of $t$.
+The exact endpoint multipliers in (21.8), rather than an
+approximation to them, guarantee first-frequency equality and
+identify the measurements in (21.56) with the physical outputs.
+
+### 21.9. Scope, original sources and verification boundary
+
+The new flux mechanism is the rotation difference (21.19) followed
+by the explicit sign factorization (21.22)–(21.27). The exact lift
+$n\mapsto n+2j$, sphere-area ratio (21.35), and reflection
+intertwining (21.37) make the forcing detectable at every original
+nonresonant second frequency. The lifted coefficient is not
+claimed to be harmonic or $L_\kappa$-harmonic in dimension $d$.
+Only its sign ordering is transferred from the original dimension.
+The small-ball hypothesis is precisely (21.1), imposed at the first
+frequency and its linearized mass. The original second frequency
+is restricted by nonresonance and distinctness, not by positivity.
+
+These are injectivity and compensation-impossibility theorems on
+the specified linearized class. The nonlinear estimate assumes a
+fixed bound on $\|H_t\|_s/|t|$ and a local semilinear branch.
+Unbounded relative controls, other transition/support classes,
+arbitrary nonsymmetric domains, dimension two, and unrestricted
+nonlinear two-frequency uniqueness are not decided here.
+Neither a budget-independent finite probe menu nor stable analytic
+continuation is proved. The target's membership in the closure of
+the compact range in (21.44) is also not decided; finite-budget
+separation alone does not answer that question.
+
+The original literature source is Thierry Daudé, Niky Kamran and
+François Nicoleau, [arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2).
+Its equations (1.4)–(1.5) define the scalar outward unit-normal
+directed DN map. The conjugation and normalized conformal gauge
+are in (1.12)–(1.15), Definition 2.2 and (2.21); Q5(1) is in
+§5, p. 22. That question concerns one fixed nonresonant frequency
+on a smooth compact connected manifold with smooth connected
+boundary and disjoint measured patches. It does not impose a
+second frequency, exact volume, a common measured induced metric,
+or a prescribed boundary collar. Its listed conformal gauge has
+$c=1$ on the measured patches. The changing induced metrics in
+(21.8) cannot be silently identified by that gauge or by a
+diffeomorphism fixing each measured patch pointwise. The present
+restricted two-frequency obstruction is not a general positive
+answer to DKN's single-frequency question; the flux convention
+is a separately specified physical output. DKN is not credited
+with the rotation argument, dimension lift, or finite-budget
+nonlinear bound established here.
+
+The repo-derived inputs are the two actual conventions and scale
+directions of §18, Lemmas 19.1–19.2 and Theorem 19.5, the constrained
+Gram tests of §§19.5–19.7, and Lemma 20.2, Corollary 20.4 and
+§§20.3–20.4. Their local boundary coefficients and regularity
+requirements have been stated at the point of use. The new supplied
+proof is `next-calderon-flux-rotation-20261204/proof.txt`, §§1–8.
+The earlier working proofs are
+`next-calderon-full-block-infinitesimal-20261204/proof.txt`, §§3–5,
+and `next-calderon-nonzero-scale-range-20261204/proof.txt`.
+This appendix preserves that provenance and the distinct scalar
+and flux families.
+
+The supplied Pro reviews `oracle-audit.txt` and `oracle-angular.txt`
+accept, respectively, the rotation/reflected-sign argument with
+its finite-budget nonlinear consequence, and the angular lift.
+Their stated acceptance is conditional on the antecedent cap
+injectivity input, which is identified and specialized in Lemma
+21.2. The angular review's requested clarifications are explicit
+in (21.35)–(21.38): the radial measures, reflection-intertwining
+map, and frequency-dependent quantifiers. The subsequently available
+`oracle-first-frequency.txt` gives PASS for proof §§7–8, subject
+to explicit nonresonance, frequency distinctness, and returning
+to the original scalar equation after the even projection has
+forced $\tau=0$. Those qualifications are included above. The
+publication pass also checks the first-frequency semilinear
+linearization, the massive maximum principle, the exact volume
+coefficient, and the scalar even-projection argument. This is mathematical prose, not
+a claim of Lean/kernel verification, a numerical certificate,
+canonical ingestion, or external mathematical acceptance.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,13 @@
+### 21.3. The continuation input and the rotation difference
+
+For reference define the input-first moment kernel
+
+$$
+K_z^\mu(x,y)=\int_Bz(\xi)P_\mu(\xi,x)P_\mu(\xi,y)\,d\xi.
+\tag{21.15}
+$$
+
+It is symmetric in its boundary arguments. The following is the
+finite-regularity, constant-coefficient use of Theorem 19.5 and
+Lemma 20.2; it does not require second-frequency coercivity.
+
