@@ -1,0 +1,72 @@
+**Theorem 305.1 (Failure of the physical Gibbs–ordinary-Petz fidelity comparison).** Let $E=\mathbb C^2$ be a classical flag, $R=\mathbb C^3$ the retained system, and use exactly the matrices (301.1), $W=e^A$ and $\epsilon=10^{-60}$. Define
+
+$$
+\sigma=\frac13\bigl[\epsilon W\oplus(I-\epsilon W)\bigr],\qquad
+P=\frac{e^B}{\operatorname{Tr}e^B},\qquad
+\rho=\frac{I_E}{2}\otimes P.
+\tag{305.1}
+$$
+
+These are real faithful physical densities, with actual retained states
+
+$$
+Q=\operatorname{Tr}_E\sigma=I_3/3,\qquad
+\operatorname{Tr}_E\rho=P>0.
+\tag{305.2}
+$$
+
+Put $b=\log(3/\operatorname{Tr}e^B)$, $B_{\rm ph}=\log(3P)=B+bI$, and lift retained factors by $I_E$. The genuine ordinary Petz map and its return on the actual $P$ are
+
+$$
+\begin{aligned}
+\mathcal R_{\sigma,\operatorname{Tr}_E}(T)
+&=\sqrt\sigma\,(I_E\otimes Q^{-1/2}TQ^{-1/2})\sqrt\sigma,\\
+Y=\mathcal R_{\sigma,\operatorname{Tr}_E}(P)
+&=\sqrt\sigma\,(I_E\otimes3P)\sqrt\sigma.
+\end{aligned}
+\tag{305.3}
+$$
+
+With the true partition function and normalized Gibbs comparator
+
+$$
+Z=\operatorname{Tr}e^{\log\sigma+I_E\otimes B_{\rm ph}},\qquad
+G=Z^{-1}e^{\log\sigma+I_E\otimes B_{\rm ph}},
+\tag{305.4}
+$$
+
+one has the strict physical inequality $F(G,Y)<\sqrt Z$.
+
+Proof. Lemma 304.1 gives positivity of both reference blocks. Their sum is $I_3/3$, proving exact normalization and marginal, while the displayed product source is faithful with marginal $P$. Since $e^{B_{\rm ph}}=3P$, (305.3) is the ordinary reference Petz formula. Cyclicity gives $\operatorname{Tr}Y=\operatorname{Tr}(Q\,3P)=1$.
+
+The direct-sum norm and trace are additive. Homogeneity, the scalar shifts in the block logarithms and $B_{\rm ph}=B+bI$ yield the exact defect identity
+
+$$
+\begin{aligned}
+&\left\|e^{(\log\sigma+I_E\otimes B_{\rm ph})/2}
+\sqrt\sigma\,(I_E\otimes e^{B_{\rm ph}/2})\right\|_1-Z\\
+&\hspace{12mm}=\frac{e^b}{3}
+\bigl[\epsilon D_B(W)+D_B(I-\epsilon W)\bigr].
+\end{aligned}
+\tag{305.5}
+$$
+
+Theorem 301.1 gives $D_B(W)<-8189$, and Lemma 304.1 proves
+
+$$
+\epsilon D_B(W)+D_B(I-\epsilon W)
+<-8189\cdot10^{-60}+10^{-74}<0.
+\tag{305.6}
+$$
+
+The factor $e^b/3$ is positive. Finally set $X=\sqrt\sigma\,(I_E\otimes e^{B_{\rm ph}/2})$. Then $XX^*=Y$, and polar decomposition and unitary invariance imply
+
+$$
+F(G,Y)=\|\sqrt G\sqrt Y\|_1
+=\|\sqrt G X\|_1
+=Z^{-1/2}\left\|e^{(\log\sigma+I_E\otimes B_{\rm ph})/2}X\right\|_1.
+\tag{305.7}
+$$
+
+Equations (305.5)–(305.6) therefore give $F(G,Y)<\sqrt Z$. This is on the actual partial-trace channel with the actual retained source and reference, rather than an unconstrained positive matrix substituted for $Y$. The physical entropy loss $D(\rho\Vert\sigma)-D(P\Vert Q)$ is finite, since all four states are faithful. $\square$
+

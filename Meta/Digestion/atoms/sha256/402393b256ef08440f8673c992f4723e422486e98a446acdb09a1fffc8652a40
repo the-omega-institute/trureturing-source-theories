@@ -1,0 +1,10 @@
+## 303. Homogeneity and complete first-order cancellation
+
+For fixed $B$ from (301.1) and any positive definite $3$ by $3$ matrix $M$, define
+
+$$
+D_B(M)=\left\|e^{(\log M+B)/2}\sqrt M e^{B/2}\right\|_1
+-\operatorname{Tr}e^{\log M+B}.
+\tag{303.1}
+$$
+

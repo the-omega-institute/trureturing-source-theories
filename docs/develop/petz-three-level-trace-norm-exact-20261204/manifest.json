@@ -1,0 +1,80 @@
+{
+  "classification": "Analytic proof and exact rational certificates; no Lean or sharp Petz score assertion.",
+  "inputs": [
+    {
+      "file": "proof.txt",
+      "bytes": 1997,
+      "sha256": "234d3a1fa18db4f1d185c37ff98b24a6780b739d7b30851a9d3b70c105b3981c"
+    },
+    {
+      "file": "replay.py",
+      "bytes": 1671,
+      "sha256": "f3982812482afb083049316e61697cf4b50b4855d2280b1362b66edfa368530c"
+    },
+    {
+      "file": "physical-scalar-qutrit.txt",
+      "bytes": 4879,
+      "sha256": "04ca32b5ea6c4e21e9bb9dcf4089306ff5fd1b4060128f9c7accf18510fabc43"
+    },
+    {
+      "file": "oracle-audit.txt",
+      "bytes": 11371,
+      "sha256": "3458be2b91779b8ebfb5ef30258db0e532c2698d6ca7e5daf81f666a240bd8cb"
+    },
+    {
+      "file": "independent-proof.txt",
+      "bytes": 8342,
+      "sha256": "bdf871341c787e6533177a77df33d9a04f2c79a9ede23d5f45a8d3f89b91277b"
+    },
+    {
+      "file": "independent-certify.py",
+      "bytes": 3086,
+      "sha256": "99d4f9cecc2d77411020afb54119fe065e506d54f26834d3dd19554249fcbc68"
+    }
+  ],
+  "registration": "https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7415692294",
+  "antecedent_revision": "f68cd97563f178c3f46e4576a6c7630f73929edd",
+  "antecedent": "Continuation I Theorem 42.1",
+  "audit_correction": "The preserved Pro audit section 3 must use reference Q inverse factors in the general Petz map, as explicitly verified in Theorem 305.1. Its final return Y is correct.",
+  "independent_confirmation": "A separate Codex CLI supplied independent-proof.txt and independent-certify.py. Physical epsilon arithmetic uses only the first witness.",
+  "publisher_replays": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "docs/develop/petz-three-level-trace-norm-exact-20261204/replay.py"
+      ],
+      "cwd": "owned linked source worktree",
+      "exit_code": 0,
+      "started_at": "2026-12-04T15:58:25.240077+00:00",
+      "completed_at": "2026-12-04T15:58:25.465162+00:00",
+      "stdout": "Exact rational witness: trace norm < 22811 < 31000 < exponential trace.\n",
+      "output_sha256": "7163d9182e4bfdd1ded3927b0778b02e05ed19315e3900fb755c20a1c4e6cfee"
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "docs/develop/petz-three-level-trace-norm-exact-20261204/independent-certify.py"
+      ],
+      "cwd": "owned linked source worktree",
+      "exit_code": 0,
+      "started_at": "2026-12-04T15:58:25.465488+00:00",
+      "completed_at": "2026-12-04T15:58:26.239643+00:00",
+      "stdout": "5A characteristic coefficients: (1, -65, -2676, 104466) discriminant: 254081881212\n5B characteristic coefficients: (1, 585, 55302, -555361) discriminant: 483113443480641\nCERTIFIED: ||exp(C/2) exp(A/2) exp(B/2)||_1 < 501/1000 < 1 < Tr exp(C).\nCERTIFIED: Tr exp(C) - the trace norm > 499/1000.\n",
+      "output_sha256": "2364ba843346ddd1c3492edb654dc15b1411c64e095e26e98edfba526dc94022"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "replay-output.txt",
+      "bytes": 72,
+      "sha256": "7163d9182e4bfdd1ded3927b0778b02e05ed19315e3900fb755c20a1c4e6cfee"
+    },
+    {
+      "file": "independent-replay-output.txt",
+      "bytes": 292,
+      "sha256": "2364ba843346ddd1c3492edb654dc15b1411c64e095e26e98edfba526dc94022"
+    }
+  ]
+}

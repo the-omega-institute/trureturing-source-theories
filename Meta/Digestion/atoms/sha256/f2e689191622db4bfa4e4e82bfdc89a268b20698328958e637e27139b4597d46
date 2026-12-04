@@ -1,0 +1,12 @@
+**Lemma 303.1 (The compensating block has no linear defect).** For $c>0$, $D_B(cM)=cD_B(M)$. Moreover $D_B(I)=0$ and $D'_B(I)[H]=0$ for every Hermitian $H$. In particular, for fixed $W=e^A$, $D_B(I-\epsilon W)=O(\epsilon^2)$ as $\epsilon\downarrow0$.
+
+Proof. The scalar logarithm shift and the two square-root scalar factors give homogeneity. Put $U_0=e^{B/2}$ and $X(M)=e^{(\log M+B)/2}\sqrt M U_0$, so $X(I)=e^B>0$. At $I$ the logarithm and square-root derivatives in direction $H$ are $H$ and $H/2$. Duhamel's formula gives
+
+$$
+X'_I[H]=\frac12\int_0^1e^{(1-t)B/2}He^{tB/2}\,dt\,U_0
++\frac12U_0HU_0.
+\tag{303.2}
+$$
+
+Cyclicity shows that the traces of these two terms are each $\operatorname{Tr}(e^BH)/2$. The trace norm is differentiable at the positive definite matrix $e^B$, with derivative $E\mapsto\operatorname{Re}\operatorname{Tr}E$, obtained by differentiating $\operatorname{Tr}\sqrt{X^*X}$. The derivative of $\operatorname{Tr}e^{\log M+B}$ is also $\operatorname{Tr}(e^BH)$. Thus all first-order terms cancel for every Hermitian direction, without a commutation assumption. Positive definite logarithms and roots are analytic, and $X$ remains invertible near $I$, so the trace norm is real analytic there. This proves the stated second-order conclusion. $\square$
+

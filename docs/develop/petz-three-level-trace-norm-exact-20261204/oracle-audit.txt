@@ -1,0 +1,235 @@
+Independent mathematical verdictThe proposed obstruction is mathematically sound, including the two-flag embedding and the first-order cancellation. I find no structural error in the passage from the noncommutative  $3\times3$  witness to faithful physical qutrit partial-trace data with  $Q=I/3$ .There are two distinct conclusions, however, which should be recorded separately:1. The matrix inequality
+\[
+\left|e^{(A+B)/2}e^{A/2}e^{B/2}\right|_1
+\geq \operatorname{Tr}e^{A+B}
+\]
+is false, already for the displayed real symmetric  $A$  and three-level diagonal  $B$ .2. The proposed Gibbs-versus-ordinary-Petz fidelity sufficient condition is false even for faithful physical states with a scalar retained marginal. This follows from the homogeneous two-flag construction, provided its small-parameter remainder estimate is accepted.Neither conclusion determines the optimal Petz score  $C(3)$ , nor does it settle the two-dimensional noncommuting problem.1. Exact rational matrix certificateSet
+$$C=A+B=
+\begin{pmatrix}
+10&2&2\\
+2&-16&-9\\
+2&-9&-1
+\end{pmatrix}.$$
+The Taylor certificate is internally consistent.For the induced infinity norm,
+$$\|C\|_\infty=27,\qquad
+\|A/2\|_\infty=\|B/2\|_\infty=8,\qquad
+\|C/2\|_\infty=27/2.$$
+For  $0\le x\le27$ , the exponential tail after degree 160 satisfies
+$$\sum_{k=161}^{\infty}\frac{x^k}{k!}
+\le \frac{2\cdot27^{161}}{161!}
+<10^{-50}.$$
+The factor-two geometric-tail estimate is valid because subsequent ratios are at most  $27/162<1/2$ .The three-factor product error estimate is also valid. Each exact exponential and Taylor polynomial has infinity norm at most  $e^{14}<3^{14}$ . Telescoping the three products therefore gives
+$$\|X-X_{160}\|_\infty
+\le 3\cdot3^{28}\cdot10^{-50}
+<10^{-30}.$$
+The Euclidean error in each column is bounded by  $\sqrt3\,10^{-30}<3\cdot10^{-30}$ .I independently checked the rational arithmetic assertions in the supplied recurrence:All three column checks passQuantityCertified boundFirst Taylor-product column $<21499$ Second Taylor-product column $<1/2$ Third Taylor-product column $<1309$ Taylor trace of  $e^C$  $>31001$ Consequently,
+$$\begin{aligned}
+\|X\|_1
+&\le \sum_{j=1}^3\|Xe_j\|_2\\
+&<21500+1+1310\\
+&=22811.
+\end{aligned}$$
+The trace estimate independently gives
+$$\operatorname{Tr}e^C>31000.$$
+In fact, the degree-160 rational Taylor trace is approximately  $31626.6626$ , leaving a substantial margin.Thus the strict inequality
+$$\boxed{
+\|e^{(A+B)/2}e^{A/2}e^{B/2}\|_1
+<22811<31000<\operatorname{Tr}e^{A+B}
+}$$
+is certified.Important interpretation: this is a rationally certified strict counterexample, not a claim that the trace norm itself is rational.2. Homogeneity and first-order cancellationDefine
+$$D_B(M)=
+\left\|e^{(\log M+B)/2}\sqrt M e^{B/2}\right\|_1
+-\operatorname{Tr}e^{\log M+B}.$$
+For every  $c>0$ ,
+$$D_B(cM)=cD_B(M).$$
+This follows directly from
+$$\log(cM)=\log M+(\log c)I$$
+and the two factors of  $\sqrt c$  in the trace-norm expression.The key perturbative claim is also correct:
+$$D_B(I)=0,\qquad
+D'_B(I)[H]=0$$
+for every Hermitian  $H$ .Here is the derivative calculation explicitly.Write
+$$U(M)=e^{(\log M+B)/2},\qquad
+S(M)=\sqrt M,\qquad
+X(M)=U(M)S(M)e^{B/2}.$$
+At  $M=I$ ,
+$$X(I)=e^B.$$
+The Fréchet derivatives are
+$$D\log_I[H]=H,\qquad
+D\sqrt{\phantom M}_I[H]=H/2.$$
+For the first product factor, Duhamel's formula gives
+$$DU_I[H]
+=\frac12\int_0^1
+e^{(1-t)B/2}H e^{tB/2}\,dt.$$
+Therefore,
+$$\begin{aligned}
+\operatorname{Tr}
+\left(DU_I[H]e^{B/2}\right)
+&=\frac12\operatorname{Tr}(He^B).
+\end{aligned}$$
+The derivative of the square-root factor contributes
+$$\operatorname{Tr}\left(e^{B/2}\frac H2e^{B/2}\right)
+=\frac12\operatorname{Tr}(He^B).$$
+Since  $e^B$  is positive definite, the trace norm is differentiable there, with
+$$D\|\cdot\|_1\big|_{e^B}[E]
+=\operatorname{Re}\operatorname{Tr}E.$$
+Thus
+$$D\|X(M)\|_1\big|_{I}[H]
+=\operatorname{Tr}(e^BH).$$
+On the other hand,
+$$D\left[\operatorname{Tr}e^{\log M+B}\right]_{I}[H]
+=\operatorname{Tr}(e^BH).$$
+The two derivatives cancel exactly.The analyticity assertion is valid as well: positive-definite logarithm and square-root maps are analytic, and  $X(I)=e^B$  is invertible. Hence the trace norm is real analytic in a neighborhood of  $I$ .It follows that
+$$\boxed{D_B(I-\epsilon W)=O(\epsilon^2).}$$
+There is no missing first-order term in this argument.3. Physical two-flag embeddingLet  $E=\mathbb C^2$  be the flag system and  $R=\mathbb C^3$  the retained qutrit.Take
+$$\sigma_\epsilon
+=\frac13\left[
+\epsilon W\oplus(I-\epsilon W)
+\right].$$
+For
+$$0<\epsilon<\|W\|^{-1},$$
+both flag blocks are strictly positive. Moreover,
+$$\operatorname{Tr}_E\sigma_\epsilon
+=\frac13\big(\epsilon W+I-\epsilon W\big)
+=\boxed{I/3}.$$
+The total trace is exactly one.The proposed source is also valid:
+$$\rho=\frac{I_E}{2}\otimes P,
+\qquad
+P=\frac{e^B}{\operatorname{Tr}e^B}.$$
+Both  $\rho$  and  $\sigma_\epsilon$  are faithful, and
+$$\operatorname{Tr}_E\rho=P.$$
+The normalization of the physical Gibbs tilt is correct. Define
+$$b=\log\frac3{\operatorname{Tr}e^B},
+\qquad
+B_{\rm ph}=B+bI.$$
+Then
+$$e^{B_{\rm ph}}=3P.$$
+For the actual partial-trace channel, the Petz recovery map is
+$$\mathcal R_{\sigma_\epsilon,P}(T)
+=
+\sqrt{\sigma_\epsilon}
+\left(I_E\otimes P^{-1/2}TP^{-1/2}\right)
+\sqrt{\sigma_\epsilon}.$$
+Putting  $T=P$  gives
+$$\mathcal R_{\sigma_\epsilon,P}(P)
+=
+\sqrt{\sigma_\epsilon}
+(I_E\otimes3P)
+\sqrt{\sigma_\epsilon}
+=Y.$$
+In particular,
+$$\operatorname{Tr}Y
+=\operatorname{Tr}\big((I/3)(3P)\big)=1.$$
+This is a genuine physical Petz return, not an arbitrary positive matrix substituted for one.4. Exact reduction of the physical defectThe block-diagonal structure and homogeneity give
+$$\boxed{
+\mathcal D_{\rm phys}(\epsilon)
+=\frac{e^b}{3}
+\left[
+\epsilon D_B(W)+D_B(I-\epsilon W)
+\right].
+}$$
+Since  $W=e^A$ ,
+$$D_B(W)
+=
+\left\|e^{(A+B)/2}e^{A/2}e^{B/2}\right\|_1
+-\operatorname{Tr}e^{A+B}.$$
+The matrix certificate proves
+$$D_B(W)<22811-31000=-8189.$$
+Consequently,
+$$\mathcal D_{\rm phys}(\epsilon)
+=
+\frac{e^b}{3}
+\left[-8189\epsilon+O(\epsilon^2)\right]
+<0$$
+for sufficiently small positive  $\epsilon$ .The factor  $e^b/3$  is strictly positive and cannot change the sign.This is the central construction: a negative nonperturbative defect is placed in one flag block, while the complementary block approaches the identity and contributes only second-order error.5. Fidelity identificationPut
+$$G=\frac{e^{\log\sigma_\epsilon+I_E\otimes B_{\rm ph}}}{Z},
+\qquad
+Z=\operatorname{Tr}e^{\log\sigma_\epsilon+I_E\otimes B_{\rm ph}}.$$
+Define
+$$X=\sqrt{\sigma_\epsilon}
+(I_E\otimes e^{B_{\rm ph}/2}).$$
+Then  $XX^*=Y$ . By polar decomposition, the root fidelity is
+$$\begin{aligned}
+F(G,Y)
+&=\|\sqrt G\sqrt Y\|_1\\
+&=\|\sqrt G X\|_1\\
+&=\frac1{\sqrt Z}
+\left\|
+e^{(\log\sigma_\epsilon+I_E\otimes B_{\rm ph})/2}
+\sqrt{\sigma_\epsilon}
+(I_E\otimes e^{B_{\rm ph}/2})
+\right\|_1.
+\end{aligned}$$
+Thus the physical defect being negative is exactly the strict inequality
+$$\boxed{F(G,Y)<\sqrt Z.}$$
+There is no extra normalization factor missing in the fidelity conversion.6. Explicit  $\epsilon=10^{-60}$ : checking the error budgetI also checked the logic of the proposed explicit choice. The constants are conservative enough; in particular, the very small eigenvalue of  $e^B$  has been accounted for in the trace-norm estimate.Set
+$$H=-\epsilon W,\qquad h=\|H\|,\qquad
+L=\log(I+H).$$
+Since  $A$  is symmetric and  $\|A\|\le16$ ,
+$$\|W\|\le e^{16}<10^8.$$
+Consequently, for  $\epsilon=10^{-60}$ ,
+$$h\le10^{-52}.$$
+For  $h\le1/2$ , the spectral estimates
+$$\|L\|\le2h,\qquad
+\|L-H\|\le h^2,$$
+and
+$$\left\|\sqrt{I+H}-I-\frac H2\right\|
+\le h^2$$
+are valid.Write
+$$U=e^{(B+L)/2},\qquad U_0=e^{B/2}.$$
+Duhamel's formula, with  $\|B/2\|=8$ , gives the claimed conservative bounds
+$$\|U-U_0\|\le10^5h,$$
+
+$$\left\|U-U_0-D\exp_{B/2}[H/2]\right\|
+\le10^5h^2.$$
+The second estimate uses both the second-order exponential remainder and the replacement of  $L$  by  $H$ . In particular, it is important not to omit the latter contribution.Expanding
+$$X=U\sqrt{I+H}\,U_0$$
+then gives
+$$\|X-e^B\|\le10^{10}h$$
+and
+$$\|X-e^B-X_{\rm lin}(H)\|
+\le10^{11}h^2,$$
+where  $X_{\rm lin}$  denotes the exact first-order term.The scalar trace expansion similarly has remainder bounded by  $10^{11}h^2$ .The key additional estimate is the variational trace-norm bound. For  $X_0=e^B>0$ ,
+$$\boxed{
+\|X_0+E\|_1
+\le
+\operatorname{Tr}X_0+
+\operatorname{Re}\operatorname{Tr}E+
+\frac{\|E\|_F^2}{2\lambda_{\min}(X_0)}.
+}$$
+To see this, use the unitary variational formula and
+$$\operatorname{Tr}X_0-\operatorname{Re}\operatorname{Tr}(U^*X_0)
+=\frac12\|(U-I)X_0^{1/2}\|_F^2
+\ge\frac{\lambda_{\min}(X_0)}2\|U-I\|_F^2.$$
+Optimizing the resulting quadratic in  $\|U-I\|_F$  proves the estimate.Here
+$$\lambda_{\min}(X_0)=e^{-16}>10^{-8},$$
+and
+$$\|E\|_F\le\sqrt3\,10^{10}h.$$
+The quadratic contribution is therefore less than
+$$1.5\cdot10^{28}h^2.$$
+Adding the two first-order-cancelled remainder contributions leaves ample room in
+$$\boxed{D_B(I+H)\le10^{30}h^2.}$$
+Finally,
+$$10^{30}h^2
+\le10^{46}\epsilon^2.$$
+At  $\epsilon=10^{-60}$ , this is at most  $10^{-74}$ , whereas the negative linear contribution is less than
+$$-8189\cdot10^{-60}.$$
+Therefore
+$$\epsilon D_B(W)+D_B(I-\epsilon W)
+<
+-8189\cdot10^{-60}+10^{-74}<0.$$
+Explicit epsilon certifiedThe stated  $\epsilon=10^{-60}$  works. I find no error in the explicit perturbative argument or in its use of the variational trace-norm estimate.7. What can legitimately be registeredI recommend registering the following conclusions, with these exact scopes.Mathematical statementVerdictThree-level matrix trace-norm inequalityRefutedRationally certified strict witnessProvedFull first derivative of  $D_B$  at identityZeroHomogeneous two-flag constructionValidFaithful physical reference and sourceValidExact retained reference marginal  $Q=I/3$ ProvedOrdinary Petz return on actual  $P$ ProvedGibbs-versus-Petz fidelity comparisonRefutedExplicit  $\epsilon=10^{-60}$ ValidSharp Petz score  $C(3)$ UnresolvedTwo-dimensional noncommuting caseUnresolvedRecommended theorem statementThe strongest clean formulation is:Theorem (Failure of the Gibbs–Petz fidelity sufficient comparison for a scalar-retained qutrit). There exist faithful density operators  $\sigma,\rho$  on  $\mathbb C^2\otimes\mathbb C^3$ , with
+$$\operatorname{Tr}_E\sigma=I_3/3,
+\qquad
+\operatorname{Tr}_E\rho=P>0,$$
+such that, for the Gibbs state
+$$G=\frac{\exp(\log\sigma+I_E\otimes\log(3P))}
+{\operatorname{Tr}\exp(\log\sigma+I_E\otimes\log(3P))}$$
+and the ordinary Petz return
+$$Y=\mathcal R_{\sigma,\operatorname{Tr}_E}(P),$$
+one has
+$$\boxed{
+F(G,Y)<
+\sqrt{\operatorname{Tr}\exp(\log\sigma+
+I_E\otimes\log(3P))}.
+}$$
+The construction admits the explicit parameter  $\epsilon=10^{-60}$ .Final assessment: Yes. This is suitable for registration as a proved obstruction to the proposed universal Gibbs-versus-ordinary-Petz fidelity sufficient condition. The result is stronger than merely finding an abstract matrix counterexample: it realizes the failure on faithful physical partial-trace data with an exactly maximally mixed retained reference.The scope restriction matters: it does not prove a bound or counterbound for the sharp  $C(3)$ , and it does not settle the two-level noncommuting case. Those should remain explicitly open rather than being inferred from this construction.

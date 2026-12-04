@@ -1,0 +1,1 @@
+Exact rational witness: trace norm < 22811 < 31000 < exponential trace.

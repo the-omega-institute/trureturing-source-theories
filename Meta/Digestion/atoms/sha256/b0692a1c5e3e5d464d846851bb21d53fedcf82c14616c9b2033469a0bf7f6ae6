@@ -1,0 +1,45 @@
+**Theorem 301.1 (An exact integer witness).** Set
+
+$$
+A=\begin{pmatrix}-6&2&2\\2&0&-9\\2&-9&-5\end{pmatrix},\qquad
+B=\operatorname{diag}(16,-16,4),\qquad
+C=A+B=\begin{pmatrix}10&2&2\\2&-16&-9\\2&-9&-1\end{pmatrix}.
+\tag{301.1}
+$$
+
+Then $B$ has three distinct spectral values and
+
+$$
+\left\|e^{C/2}e^{A/2}e^{B/2}\right\|_1
+<22811<31000<\operatorname{Tr}e^C.
+\tag{301.2}
+$$
+
+Proof. Put $E_N(H)=\sum_{k=0}^NH^k/k!$ with $N=160$. The row norm of $C$ is $27$ and those of the three half matrices are at most $14$. For any of these four matrices the exponential remainder has row norm at most
+
+$$
+\delta=\frac{2\,27^{161}}{161!}<10^{-50},
+\qquad \frac{27}{162}<\frac12.
+\tag{301.3}
+$$
+
+The geometric-tail inequality uses the displayed ratio for the terms following degree $161$. Each half-matrix exponential and its Taylor polynomial have row norm at most $e^{14}<3^{14}$. For the rational polynomial product $T=E_{160}(C/2)E_{160}(A/2)E_{160}(B/2)$, telescoping the three factors gives
+
+$$
+\|e^{C/2}e^{A/2}e^{B/2}-T\|_\infty
+\le3\cdot3^{28}\delta<10^{-30}.
+\tag{301.4}
+$$
+
+The unchanged [exact replay](../petz-three-level-trace-norm-exact-20261204/replay.py) computes the rational Taylor recurrence and proves
+
+$$
+\sum_iT_{i1}^2<21499^2,\qquad
+\sum_iT_{i2}^2<(1/2)^2,\qquad
+\sum_iT_{i3}^2<1309^2,\qquad
+\operatorname{Tr}E_{160}(C)>31001.
+\tag{301.5}
+$$
+
+Each actual column differs in Euclidean norm by less than $3\cdot10^{-30}$ from its rational approximation. Decomposition into the three one-column rank-one operators bounds the trace norm by the sum of their Euclidean norms, which is strictly less than $21500+1+1310=22811$. The trace error is at most $3\delta<1$, giving $\operatorname{Tr}e^C>31000$. Every comparison in (301.3)–(301.5) is an integer or rational comparison; floating-point singular values and a signed-trace surrogate are unnecessary. $\square$
+

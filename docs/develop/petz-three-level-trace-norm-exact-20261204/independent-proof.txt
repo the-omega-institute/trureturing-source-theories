@@ -1,0 +1,184 @@
+The genuine three-level trace-norm Gibbs comparison is false
+4 December 2026
+
+1. Exact counterexample
+
+Let
+
+       1 [  0   32  -17 ]          1 [  0  -32    17 ]
+  A =  - [ 32   18   47 ],    B =  - [-32 -129   -47 ].
+       5 [-17   47   47 ]          5 [ 17  -47  -456 ]
+
+These are real symmetric 3 by 3 matrices, and
+
+  C = A+B = diag(0,-111/5,-409/5).
+
+Put M=exp(C/2) exp(A/2) exp(B/2), using the unhalved Schatten trace norm.
+The exact certificate proves
+
+  ||M||_1 < 501/1000 < 1 < Tr exp(C).
+
+Thus the proposed inequality fails with margin greater than 499/1000.
+No floating-point eigenvalues or singular values enter this conclusion.
+
+Both summands have exactly three distinct spectral values. The
+characteristic polynomials of 5A and 5B are respectively
+
+  t^3 - 65 t^2 - 2676 t + 104466,
+  t^3 + 585 t^2 + 55302 t - 555361.
+
+Their discriminants are 254081881212 and 483113443480641, both positive.
+Thus neither polynomial has repeated roots; real symmetry supplies three
+real eigenvalues. Scaling by 1/5 keeps them distinct.
+
+2. Exact error and norm proof
+
+Write ||.||_infty for the induced maximum absolute row-sum norm and
+E_N(H)=sum_{k=0}^N H^k/k!, with N=300. Each of C/2,A/2,B/2 has row-sum
+norm at most 52. Starting after degree 300, subsequent scalar terms have
+ratio at most 52/302<1/2. Hence
+
+  ||exp(H)-E_N(H)||_infty
+    <= 2*52^301/301! < epsilon := 10^(-99).
+
+Exact rational comparisons in certify.py also establish
+
+  sum_{k=0}^300 52^k/k! + epsilon < K := 10^23.
+
+Each exponential and each polynomial therefore has row-sum norm <K.
+Form the rational matrix
+
+  P=E_N(C/2) E_N(A/2) E_N(B/2).
+
+The certificate computes P with fractions and checks the exact inequality
+
+  12 sum_{i,j} P_ij^2 < 1.
+
+Cauchy-Schwarz on the three singular values gives
+||P||_1 <= sqrt(3)||P||_F < 1/2. Telescoping the three factors gives
+
+  ||M-P||_infty < 3 K^2 epsilon.
+
+For any 3 by 3 matrix D, each row's Euclidean norm is bounded by its
+absolute sum. Consequently ||D||_F <= sqrt(3)||D||_infty and
+||D||_1 <= sqrt(3)||D||_F <= 3||D||_infty. Thus
+
+  ||M||_1 < 1/2 + 9 K^2 epsilon
+           = 1/2 + 9*10^(-53) < 501/1000.
+
+Finally C is diagonal, so
+
+  Tr exp(C)=1+exp(-111/5)+exp(-409/5)>1.
+
+This is an upper bound on the actual norm, including its full polar
+optimization. A negative signed trace alone is not the certificate.
+
+Replay: python3 -B certify.py
+The script uses only Python's standard-library fractions and integer
+arithmetic. It checks the matrices, discriminants, exponential remainders,
+polynomial Frobenius bound and final strict margin. It was run successfully.
+This is a mathematical certificate; no Lean formalization is asserted.
+
+For orientation only, a separate 80-digit computation gives
+
+  ||M||_1 ~= 0.280861124836683033127622548062479850889,
+  Tr exp(C) ~= 1.00000000022838233123615766447064849403.
+
+These decimals are not inputs to the certificate.
+
+3. Existing suppliers and literature inspected before construction
+
+The supplied reduction was read:
+../next-petz-scalar-retained-gt-20261204/fidelity-gibbs-reduction.txt
+
+Its pinned supplier is Continuation I, Theorem 42.1, revision
+f68cd97563f178c3f46e4576a6c7630f73929edd:
+https://github.com/the-omega-institute/trureturing-source-theories/blob/f68cd97563f178c3f46e4576a6c7630f73929edd/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#42-the-jensen-defect-in-ordinary-petz-recovery
+
+It supplies the stronger signed-trace comparison when at least one
+summand has at most two eigenvalues, in arbitrary finite dimension.
+Its conditional moment cancellations use a quadratic projection identity.
+Both summands above have three distinct eigenvalues, outside its hypothesis.
+
+The earlier negative signed-trace certificate was read in Section 5 of
+../petz-noncommuting-gt-research/environment-frequency/middle-spectrum-global-supplier/coherent-critical-scale-relative-budget/commuting-marginal-golden-thompson/proof.txt
+It uses a different pair. The present argument bounds the trace norm itself.
+
+Canonical local library files inspected, without Git operations:
+/Users/macstudio/omega/trureturing/D5/S3/Quantum/Analysis/TrotterProduct.lean
+/Users/macstudio/omega/trureturing/D5/S3/Quantum/Schatten/ProductLogMajorization.lean
+Their Lie-Trotter and two-factor Horn singular-value inequalities do not
+assert this proposed lower bound. Local fidelity and refined-BMV literature
+records were also searched. No formal-library novelty claim is made.
+
+A bounded current-literature search used the arXiv API and primary texts
+on 4 December 2026. Relevant checked boundaries:
+
+* Sutter, Berta, Tomamichel, Multivariate trace inequalities,
+  arXiv:1604.03023v3, Corollary 3.3, Eq. (39), Appendix A.
+  https://arxiv.org/html/1604.03023v3
+  The multivariate bound averages modular rotations. Its unrotated value
+  cannot be inferred from that average. Appendix A also distinguishes the
+  failure of unrotated trace comparisons from an averaged theorem.
+
+* Junge, Renner, Sutter, Wilde, Winter, Universal recovery maps and
+  approximate sufficiency of quantum relative entropy, arXiv:1509.07127.
+  https://arxiv.org/abs/1509.07127
+  Rotated/averaged recovery does not imply the ordinary matrix claim here.
+
+* Carlen and Lieb, Some trace inequalities for exponential and logarithmic
+  functions, arXiv:1709.05450v3, Eq. (1.6).
+  https://arxiv.org/html/1709.05450v3
+  These logarithmic comparisons have specified positive weights and
+  product orders. Replacing their weight by exp(A+B) is not justified.
+
+* Hiai, Log-majorization and matrix norm inequalities with application
+  to quantum information, arXiv:2402.16067v3, Sections 2-4.
+  https://arxiv.org/html/2402.16067v3
+  Araki-type and multivariate averaged comparisons do not supply the
+  proposed overlap bound with the prescribed factor exp((A+B)/2).
+
+* Bhattacharya, Approximate recoverability and the quantum data processing
+  inequality, arXiv:2309.02074v4, revised 12 November 2026, Sections 3,5.
+  https://arxiv.org/html/2309.02074v4
+  Its ordinary-Petz fidelity counterexample concerns actual channel data
+  and a different entropy/fidelity inequality. It is not imported as a
+  counterexample to this matrix claim or to coefficient six.
+
+* Haegele, On the lower bound of the refined Bessis-Moussa-Villani
+  conjecture: proof of the cases S_{6,3} and S_{7,3} for 3x3 matrices,
+  arXiv:2611.00129v1. https://arxiv.org/abs/2611.00129v1
+  Its averages of trace words differ from this trace norm.
+
+The exact certificate is independent of these nontrivial trace inequalities.
+No exhaustive publication-priority claim is made.
+
+4. Precise scope and remaining physical conditions
+
+The unrestricted three-level algebraic comparison is false. No additional
+spectral, rank, dimension or approximation condition is needed for this
+counterexample. The two-eigenvalue theorem remains intact. Tensoring both
+summands with an identity retains exactly three spectral values and
+multiplies both sides by the identity dimension, if multiplicities are
+desired.
+
+This is not a physical Petz counterexample. No actual joint source/reference
+pair or fixed marginal fiber has been constructed. For the scalar-reference
+partial-trace application with retained dimension d, one additionally needs
+a normalized faithful reference sigma with Tr_E sigma=I_R/d, an actual
+source rho with Tr_E rho=P, and the identified operators A=log sigma and
+B=log(d I_E tensor P), including their required tensor structure. Scalar
+shifts or normalization of Tr[exp(A/2)exp(B)exp(A/2)] do not impose those
+constraints. The Gibbs state exp(A+B)/Tr exp(A+B) need not be in that fiber.
+
+The more general commuting-output channel formulation likewise needs actual
+channel/source/reference data and its multiplier Phi^*(P Q^(-1)). A Petz
+score claim additionally requires the true entropy loss and ordinary return
+evaluated on the same source. Those physical requirements are not supplied
+here. Thus the result rules out this unrestricted algebraic supplier; it
+does not disprove a physical C(2)/C(3) bound or produce a Petz score violation.
+
+Only the current directory was written. No worker, NyxID, Lean, Git,
+worktree or remote mutation was used. Numerical exploration was removed
+after preserving the exact proof and certificate. Retained deliverables
+are proof.txt and certify.py, beside the pre-existing brief.txt.
