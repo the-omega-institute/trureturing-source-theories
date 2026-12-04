@@ -1,0 +1,40 @@
+**Corollary 20.4 (Reflection criterion and scale-plus-cap injectivity).**
+The same obstruction holds for an isometric involution of a ball
+exchanging $D,N$, an invariant closed control set $K$ with connected
+complement $A$ containing them, and a fixed mean-zero scalar trace
+$b$ with values $n,a$ on $D,N$, provided
+
+$$
+\frac{b+b\circ\rho}{2}=n-1\quad\text{on }A.
+\tag{20.16}
+$$
+
+In particular $T_{E(\tau b+h)}=0$ on all cross tests implies
+$\tau=0$ and $h=0$ for $h\in X_s$. Arbitrary odd changes of the
+transition and changes supported in $K$ preserve the criterion,
+with the mean constraint retained.
+
+*Proof.* For $\tau\ne0$, divide by $\tau$ and repeat (20.13)–(20.14).
+For $\tau=0$, $Eh$ has zero trace on $A$ and is analytic across it.
+Continuation gives zero of its whole local form. The next boundary
+coefficient in the same layer calculation is
+
+$$
+\lim_{k\to\infty}k^2T_{Eh}(f_k,\overline f_k)
+ =\int_A\partial_t(Eh)\frac{|\chi|^2}{4|d\phi|^2}\,dS=0,
+\qquad \partial_t=-\partial_\nu.
+\tag{20.17}
+$$
+
+Indeed $Eh=t\partial_t(Eh)+O(t^2)$ near the chart; the leading
+normal integral is $\int_0^\infty te^{-2kdt}dt=(4k^2d^2)^{-1}$,
+and enough parametrix terms make the remainder negligible also
+at this order. Varying $\chi$ gives zero normal derivative.
+Extension by zero across a smaller patch and harmonic unique
+continuation yield $Eh=0$, hence $h=0$. This is the finite-regularity
+cap injectivity of Theorem 19.5. The constant in (20.16) is forced
+to be $(n+a)/2=n-1$ by the traces on $D$. An analytic averaged trace
+on connected $A$ would also suffice, since it equals that constant
+on $D$. An invariant union of finitely many disjoint closed caps
+with connected complement is another permitted control set.
+

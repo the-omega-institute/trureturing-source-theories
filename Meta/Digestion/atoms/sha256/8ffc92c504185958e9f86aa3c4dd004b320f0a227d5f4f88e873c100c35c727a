@@ -1,0 +1,64 @@
+**Proposition 20.1 (Actual volume derivative and realizable tangents).**
+For every $h\in X_s$, $z=E(b+h)$ has zero differential of the actual
+conformal volume. It is the tangent of positive, exact-volume
+harmonic factors whose measured traces are exactly $e^{nt},e^{at}$
+and whose full directed scalar block agrees at frequency zero.
+
+*Proof.* With $T=(R^2-|x|^2)/(2n)$, $-\Delta T=1$,
+$T|_\Sigma=0$ and $\partial_\nu T=-R/n$. Green's identity gives
+
+$$
+\int_BE\eta\,dx=\frac Rn\int_\Sigma\eta\,dS,\qquad
+\left.\frac d{dt}\operatorname{Vol}(w_t^r g)\right|_0
+ =\ell\int_Bz\,dx=\frac{2R}{a}\int_\Sigma(b+h)\,dS=0.
+\tag{20.6}
+$$
+
+This retains the exponent of the physical volume $\int_Bw_t^\ell dx$.
+To realize the tangent set
+
+$$
+\eta(t,u)=e^{nt}\chi_D+e^{at}\chi_N
+                     +t(h-\gamma\chi_R)+u\chi_R,\quad
+w(t,u)=E\eta(t,u),\quad V(t,u)=\int_Bw(t,u)^\ell dx.
+\tag{20.7}
+$$
+
+At $(0,0)$, $w=1$, $\partial_tw=z$, $\partial_tV=0$ and
+$\partial_uV=\ell(R/n)I_R>0$. The implicit function theorem supplies
+$u(t)=O(t^2)$ with exact volume. The trace and harmonic extension
+are positive for small $t$. The construction works in $H^s$, and is
+smooth when $h$ is smooth. Its measured traces are $e^{nt},e^{at}$.
+For the conformal factor $c=w^{1/a}$ the patch constants are
+$\alpha=e^{nt/a}$, $\beta=e^t$. The actual scalar endpoint multiplier
+is $\alpha^a\beta^{-n}=1$, and harmonicity gives $q=0$ at frequency
+zero in (19.4). This proves exact equality of that entire block.
+
+Throughout this appendix the scalar output is the outward unit-normal
+derivative paired against the fixed Euclidean measure $dS$ on $N$.
+For $g_w=w^r g$, the conjugated potential at frequency $\mu$ is
+$q_w=-\mu(w^r-1)$. Let $U_wf$ solve its Dirichlet problem with trace
+$f$, rather than the weighted trace $wf$; the constant measured
+weights have already canceled. Then (19.7) specializes to
+
+$$
+\begin{aligned}
+\Delta m_w^S(\mu;f,\psi)
+ &: =m_{g_w}^S(\mu;f,\psi)-m_g^S(\mu;f,\psi)\\
+ &=-\mu\int_B(w^r-1)U_wf\,P_\mu\psi\,dx,\\
+T_z(f,\psi)&=\int_BzP_\mu fP_\mu\psi\,dx,\qquad
+\dot m^S=-\mu rT_z(f,\psi).
+\end{aligned}
+\tag{20.8}
+$$
+
+Here $f\in C_c^\infty(D)$ and $\psi\in C_c^\infty(N)$ are real.
+The mass term in (19.3) is retained in this Green identity. The
+background and all sufficiently small positive perturbations are
+nonresonant. The derivative of $U_w$ drops out because $w_0^r-1=0$.
+For a general tangent the endpoint term is
+$[z(\mathrm{input})-(n/a)z(\mathrm{output})]K_\mu$; it vanishes
+for the original traces $n,a$ used here. The auxiliary reflected
+tangents below are used only for $T_z$, and are not asserted to
+cancel physical endpoint terms themselves.
+

@@ -1,0 +1,81 @@
+**Theorem 20.6 (Diverging minima and positive finite-budget certificates).**
+On the one fixed instance (20.1)–(20.5), the least exact finite-fit
+norms satisfy $M_J\uparrow+\infty$ in the extended sense. For every
+finite budget $M\ge0$, there is a finite menu of supported probe
+pairs and $d_M>0$ such that, for every $h\in X_s$ of norm at most $M$,
+the Euclidean norm of their moment vector for $E(b+h)$ is at least
+$d_M$. Its actual scalar derivative vector has norm at least
+$|\mu|r d_M$. Exact formulas for such a certificate are as follows.
+
+*Proof.* Write $T_Jh=(\langle A_sh,e_\alpha\rangle)_{\alpha\le J}$.
+Then $G_J=T_JT_J^*$, with the same range as $T_J$, and in the
+consistent case the minimum-norm solution is
+$h_J=T_J^*G_J^\dagger d_J$ with norm $M_J$. Nested constraints
+give monotonicity. If all minima were bounded, a subsequence of
+these minimizers would converge weakly in $X_s$. Each fixed row
+would pass to that limit, giving $A_sh=y_b$ by completeness. This
+contradicts Theorem 20.3 and proves divergence, including the
+possibility of finite inconsistency.
+
+Choose $J$ with $M_J>M$. If consistent, put
+
+$$
+v=G_J^\dagger d_J,\qquad q_J=\sum_{\alpha\le J}v_\alpha e_\alpha.
+\quad
+\langle y_b,q_J\rangle=M_J^2,\quad
+\|A_s^*q_J\|_s=M_J,\quad \|q_J\|_Y=\|v\|_2.
+\tag{20.24}
+$$
+
+For every allowed $h$, Cauchy–Schwarz in $X_s$ gives
+
+$$
+\begin{aligned}
+\langle y_b-A_sh,q_J\rangle&\ge M_J(M_J-M)>0,\\
+\|T_Jh-d_J\|_2&\ge
+ d_M:=\frac{M_J(M_J-M)}{\|v\|_2}>0,\\
+\|\dot K_{\mathrm{actual}}^S\|_Y&\ge|\mu|r d_M,\qquad
+\left|\sum_{\alpha\le J}v_\alpha\dot m_\alpha^S\right|
+ \ge|\mu|rM_J(M_J-M).
+\end{aligned}
+\tag{20.25}
+$$
+
+Indeed the moment vector for $E(b+h)$ is $T_Jh-d_J$ and the
+physical derivative is $-\mu r$ times that vector. The coefficient
+$v$ is nonzero because $M_J>M\ge0$. If the finite system is
+inconsistent, instead take the nonzero projection of $d_J$ onto
+$\ker G_J$ as $v$. Then
+
+$$
+A_s^*q_J=0,\quad d_J^{\mathsf T}v=\|v\|_2^2>0,\qquad
+\|T_Jh-d_J\|_2\ge d_M:=\frac{|d_J^{\mathsf T}v|}{\|v\|_2}>0.
+\tag{20.26}
+$$
+
+This second bound holds for all $h$ without a budget. It would be
+a genuine bounded adjoint witness, but its occurrence has not been
+proved. In either case the finite vector is a menu of genuine
+supported measurements; a weighted sum of them need not be one
+input/test pair. The norm of the entire kernel in (20.25) is the
+Hilbert–Schmidt norm relative to the fixed Euclidean measures,
+not the operator norm or a Sobolev DN norm.
+
+If all finite systems are consistent, (20.24) also gives
+
+$$
+Q_J=q_J/M_J^2,\qquad \langle y_b,Q_J\rangle=1,\qquad
+\|A_s^*Q_J\|_s=1/M_J\longrightarrow0
+\tag{20.27}
+$$
+
+for sufficiently large $J$. No uniform bound on $\|Q_J\|_Y$ is
+proved. Equivalently, at least one Picard condition in (19.29)
+fails, but this argument does not decide whether there is a
+range-closure obstruction or a divergent weighted singular-value
+sum. The certificates above are existential with exact Gram
+formulas: no numerical $J$, matrix with certified error, divergence
+rate or numerical positive constant is supplied for a concrete $M$.
+The statement evaluates the actual forcing, rather than merely
+asserting that a compact inverse is unbounded on its own range.
+

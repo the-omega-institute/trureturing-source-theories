@@ -1,0 +1,21 @@
+### 20.3. Actual range separation and finite Gram measurement barriers
+
+Use the real Hilbert spaces and input-first convention
+
+$$
+Y=L^2(D\times N,dS\,dS),\qquad
+A_sh=K_{Eh}|_{D\times N},\qquad y_b=-K_{Eb}|_{D\times N},
+\qquad A_sh=y_b.
+\tag{20.18}
+$$
+
+Positive separation and the Poisson bounds give
+$\|K_{Eh}\|_Y\le C\|h\|_{C^0}$: near either endpoint the other
+Poisson kernel is $O(\operatorname{dist}(\xi,\Sigma))$, making
+the product uniformly integrable, and away from both the bounds
+are smooth. Compact embedding $H^s\hookrightarrow C^0$ makes $A_s$
+compact. Its cross kernel is continuous off the diagonal, so
+equality in $Y$ is equivalent to all the supported smooth tests.
+Theorem 20.3 proves $y_b\notin\operatorname{Ran}A_s$ for the actual
+forcing. It does not determine whether $y_b$ lies in the range closure.
+

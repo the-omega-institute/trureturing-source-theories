@@ -1,0 +1,55 @@
+**Theorem 20.3 (Fixed actual scalar nonzero-scale impossibility).**
+For the single geometry and cutoffs (20.1)–(20.5), and every stated
+$s$, no $h\in X_s$ satisfies
+
+$$
+T_{E(b+h)}(f,\psi)=0\quad
+\text{for all }f\in C_c^\infty(D),\ \psi\in C_c^\infty(N).
+\tag{20.12}
+$$
+
+This excludes the full actual scalar second-frequency derivative
+at $\tau=1$, with the exact tangent-volume constraint and without
+any compensator-norm restriction.
+
+*Proof.* Harmonic extension commutes with reflection. For arbitrary
+traces, a change of variables and product symmetry give
+
+$$
+T_{z\circ\rho}(f,\psi)
+ =T_z(f\circ\rho,\psi\circ\rho)
+ =T_z(\psi\circ\rho,f\circ\rho).
+\tag{20.13}
+$$
+
+When $f$ is supported in $D$ and $\psi$ in $N$, the last ordered
+pair is again supported in $D,N$. Thus a null $T_z$ gives a null
+$T_{z_+}$ for $z_+=(z+z\circ\rho)/2$, using no reverse scalar
+measurement. Its trace is exactly
+
+$$
+z_+|_\Sigma=c_0-\gamma\chi_R+h_+,\qquad
+h_+=(h+h\circ\rho)/2,\qquad z_+|_A=c_0=n-1>0.
+\tag{20.14}
+$$
+
+The cap is invariant, so $h_+$ is still supported there. The harmonic
+$z_+$ is bounded and extends analytically across $A$. One can check
+this directly: $v=z_+-c_0$ has zero trace on $A$, and outside the
+ball its odd Kelvin extension is
+
+$$
+v_{\mathrm{ext}}(x)=-(R/|x|)^{n-2}v(R^2x/|x|^2).
+\tag{20.15}
+$$
+
+At $|x|=R$, its radial derivative equals
+$(a/R)v+\partial_rv=\partial_rv$ and its value is zero. The joined
+functions are distributionally harmonic, hence analytic. Lemma 20.2
+now contradicts (20.14). The odd, generally nonanalytic transition
+in the original $z$ has been eliminated by exact reflection; it
+has not been analytically continued without a hypothesis. In fact
+the contradiction holds for every supported $h$, even without its
+mean constraint. Exact volume is nevertheless retained in the
+physical class and Proposition 20.1.
+

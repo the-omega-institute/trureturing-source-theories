@@ -2712,3 +2712,730 @@ new independent referee vote or external mathematical acceptance is
 claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 20. A fixed scalar nonzero-scale obstruction, finite Gram certificates and bounded-compensation nonlinear lower bounds
+
+**Batch navigation.** This appendix evaluates the nonzero scalar scale
+forcing left untested in §§19.5–19.7 on one fixed, explicit instance
+allowed there. A reflection-compatible complementary partition makes
+the actual forcing lie outside the range of every cap-supported
+compensator in the stated Sobolev class, without a norm bound. The
+finite minimum norms consequently diverge on this same instance.
+Their exact Gram formulas give a finite positive measurement barrier
+for each prescribed norm budget. A further uniform perturbation
+argument turns that barrier into an actual nonlinear lower bound
+under bounded normalized compensation, without assuming a
+differentiable curve. Flux, arbitrary smooth transitions and
+unrestricted nonlinear two-frequency uniqueness remain open here.
+The baseline through §19 is commit
+`6c765e0b69787d4144d0c37b71a4c2d802f8f917`. Its earlier statements of
+what had not yet been tested retain their historical meaning; every
+earlier manuscript byte is preserved.
+
+### 20.1. One fixed geometry, partition and volume-correct scalar family
+
+Fix $n\ge3$, $a=n-2$, $r=4/a$, $\ell=2n/a$, a real $\mu\ne0$,
+and a Euclidean ball $B=B_R$ such that
+
+$$
+\lambda_1(-\Delta,B_R)>\max\{\mu,0\}.
+\tag{20.1}
+$$
+
+The first frequency is $\lambda_0=0$. For example $n=3$, $R=1/10$,
+$\mu=1$ satisfies (20.1), since the first eigenvalue is $100\pi^2$.
+Write $\Sigma=\partial B$ and $x=R\omega$ on $\Sigma$. Fix
+
+$$
+\begin{aligned}
+D&=\{R\omega:\omega_n>3/4\},&
+N&=\{R\omega:\omega_n<-3/4\},\\
+\rho(\omega_1,\ldots,\omega_n)&=(\omega_1,\ldots,-\omega_n),&
+K&=\{R\omega:\omega_1\ge\sqrt3/2\},\qquad A=\Sigma\setminus K.
+\end{aligned}
+\tag{20.2}
+$$
+
+The measured closures are separated. The closed control cap $K$ is
+invariant under $\rho$, lies in $|\omega_n|\le1/2$, and is positively
+separated from those closures. The connected open complement $A$
+contains both. Reflection is an isometry of the ball exchanging
+$D,N$. Extend its notation to points of the ball.
+
+Set $\beta(t)=e^{-1/t}$ for $t>0$ and $\beta(t)=0$ otherwise, and put
+
+$$
+\begin{aligned}
+q(s)&=\frac{\beta(s+1/2)}{\beta(s+1/2)+\beta(1/2-s)},&
+\sigma(s)&=2q(s)-1,\\
+\chi_D(R\omega)&=q(\omega_n),&
+\chi_N&=1-\chi_D,\qquad
+\chi_R(R\omega)=\beta(\omega_1-\sqrt3/2).
+\end{aligned}
+\tag{20.3}
+$$
+
+The denominator is everywhere positive. These functions are smooth,
+$q(-s)=1-q(s)$, and $\sigma$ is odd. Each measured cutoff is one
+near its own measured closure and zero near the other. In particular,
+
+$$
+\chi_D+\chi_N=1,\quad \chi_D\circ\rho=\chi_N,\quad
+\chi_R\circ\rho=\chi_R,\quad
+\operatorname{supp}\chi_R=K,\quad I_R=\int_\Sigma\chi_R\,dS>0.
+\tag{20.4}
+$$
+
+The measured cutoffs overlap in the transition belt. This is allowed
+by (19.23), which requires cross-vanishing near the measured closures,
+and does not require disjoint supports. The belt supplies no extra
+controls. These cutoffs are fixed before choosing a budget or probes;
+they do not replace an already fixed disjoint-tube experiment of §18.
+
+Let $E=P_0$ denote harmonic extension, and define
+
+$$
+\begin{aligned}
+c_0&=n-1,& b_0&=n\chi_D+a\chi_N=c_0+\sigma(\omega_n),\\
+\gamma&=c_0|\Sigma|/I_R,& b&=b_0-\gamma\chi_R,\\
+X_s&=\{h\in H^s(\Sigma;\mathbb R):\operatorname{supp}h\subset K,
+                                      \ \int_\Sigma h\,dS=0\}.
+\end{aligned}
+\tag{20.5}
+$$
+
+Here $s$ is any fixed integer greater than $(n-1)/2+3$; its norm is
+the spherical norm (19.26). Oddness gives $\int_\Sigma b=0$ and
+$b|_D=n$, $b|_N=a$. Every cap-supported $H^s$ boundary compensator
+with integral $-c_0|\Sigma|$ is uniquely $-\gamma\chi_R+h$ with
+$h\in X_s$. Thus $z=E(b+h)$ covers all volume-correct cap controls
+in this regularity, including ones without reflection symmetry.
+
+**Proposition 20.1 (Actual volume derivative and realizable tangents).**
+For every $h\in X_s$, $z=E(b+h)$ has zero differential of the actual
+conformal volume. It is the tangent of positive, exact-volume
+harmonic factors whose measured traces are exactly $e^{nt},e^{at}$
+and whose full directed scalar block agrees at frequency zero.
+
+*Proof.* With $T=(R^2-|x|^2)/(2n)$, $-\Delta T=1$,
+$T|_\Sigma=0$ and $\partial_\nu T=-R/n$. Green's identity gives
+
+$$
+\int_BE\eta\,dx=\frac Rn\int_\Sigma\eta\,dS,\qquad
+\left.\frac d{dt}\operatorname{Vol}(w_t^r g)\right|_0
+ =\ell\int_Bz\,dx=\frac{2R}{a}\int_\Sigma(b+h)\,dS=0.
+\tag{20.6}
+$$
+
+This retains the exponent of the physical volume $\int_Bw_t^\ell dx$.
+To realize the tangent set
+
+$$
+\eta(t,u)=e^{nt}\chi_D+e^{at}\chi_N
+                     +t(h-\gamma\chi_R)+u\chi_R,\quad
+w(t,u)=E\eta(t,u),\quad V(t,u)=\int_Bw(t,u)^\ell dx.
+\tag{20.7}
+$$
+
+At $(0,0)$, $w=1$, $\partial_tw=z$, $\partial_tV=0$ and
+$\partial_uV=\ell(R/n)I_R>0$. The implicit function theorem supplies
+$u(t)=O(t^2)$ with exact volume. The trace and harmonic extension
+are positive for small $t$. The construction works in $H^s$, and is
+smooth when $h$ is smooth. Its measured traces are $e^{nt},e^{at}$.
+For the conformal factor $c=w^{1/a}$ the patch constants are
+$\alpha=e^{nt/a}$, $\beta=e^t$. The actual scalar endpoint multiplier
+is $\alpha^a\beta^{-n}=1$, and harmonicity gives $q=0$ at frequency
+zero in (19.4). This proves exact equality of that entire block.
+
+Throughout this appendix the scalar output is the outward unit-normal
+derivative paired against the fixed Euclidean measure $dS$ on $N$.
+For $g_w=w^r g$, the conjugated potential at frequency $\mu$ is
+$q_w=-\mu(w^r-1)$. Let $U_wf$ solve its Dirichlet problem with trace
+$f$, rather than the weighted trace $wf$; the constant measured
+weights have already canceled. Then (19.7) specializes to
+
+$$
+\begin{aligned}
+\Delta m_w^S(\mu;f,\psi)
+ &: =m_{g_w}^S(\mu;f,\psi)-m_g^S(\mu;f,\psi)\\
+ &=-\mu\int_B(w^r-1)U_wf\,P_\mu\psi\,dx,\\
+T_z(f,\psi)&=\int_BzP_\mu fP_\mu\psi\,dx,\qquad
+\dot m^S=-\mu rT_z(f,\psi).
+\end{aligned}
+\tag{20.8}
+$$
+
+Here $f\in C_c^\infty(D)$ and $\psi\in C_c^\infty(N)$ are real.
+The mass term in (19.3) is retained in this Green identity. The
+background and all sufficiently small positive perturbations are
+nonresonant. The derivative of $U_w$ drops out because $w_0^r-1=0$.
+For a general tangent the endpoint term is
+$[z(\mathrm{input})-(n/a)z(\mathrm{output})]K_\mu$; it vanishes
+for the original traces $n,a$ used here. The auxiliary reflected
+tangents below are used only for $T_z$, and are not asserted to
+cancel physical endpoint terms themselves.
+
+### 20.2. Local analytic recovery and the reflection obstruction
+
+**Lemma 20.2 (Boundary recovery with finite regularity away from the cap).**
+Let $z=E\eta$, where $\eta$ is continuous on $\Sigma$ and real
+analytic on a connected relatively open $A\subset\Sigma$. If $D,N$
+are nonempty open subsets of $A$ and $T_z$ vanishes on all their
+supported cross tests, then $z|_A=0$. In particular its trace on
+$A$ cannot be a nonzero constant.
+
+*Proof.* The Poisson estimates (19.8) for the nonresonant ball give
+the input-first symmetric kernel
+
+$$
+K_z(x,y)=\int_Bz(\xi)P_\mu(\xi,x)P_\mu(\xi,y)\,d\xi,\qquad
+\|K_z\|_{L^1(\Sigma\times\Sigma)}\le C^2\|z\|_{L^1(B)}.
+\tag{20.9}
+$$
+
+Tonelli proves the bound and identifies this as the entire bilinear
+kernel, with no additional distribution on the diagonal. Local
+analytic Dirichlet regularity extends $z$ analytically across $A$.
+For fixed $y$, $P_\mu(\cdot,y)$ has zero analytic local Dirichlet
+data away from $y$. The distributional zero-Dirichlet solution
+
+$$
+v=(-\Delta-\mu)_D^{-1}[zP_\mu(\cdot,y)]
+\tag{20.10}
+$$
+
+is analytic near each boundary point in $A\setminus\{y\}$. Its
+source is integrable even at $y$ by the Poisson bound. Green's
+identity gives $K_z(x,y)=-\partial_\nu v(x)$, hence separate
+analyticity off the diagonal. Only this local regularity is needed;
+the trace at $K$ may have finite $H^s$ regularity.
+
+The dimension of $A$ is $n-1\ge2$, so $A$ remains connected after
+removing any point. Cross-test vanishing first gives $K_z=0$ on
+$D\times N$. For fixed $y\in N$, continue in $x$ to
+$A\setminus\{y\}$. For each fixed $x\in A$, continue in $y$ from
+$N\setminus\{x\}$ to $A\setminus\{x\}$. Thus the kernel vanishes
+off the diagonal on $A\times A$. Its $L^1$ realization makes the
+whole local form zero there.
+
+For completeness the local boundary layer from §19.2 recovers the
+trace without a product Runge assertion. In a chart compactly
+contained in $A$ take real smooth $\chi$ and phase $\phi$ with
+$d\phi\ne0$ on its support, and set $f_k=\chi e^{ik\phi}$.
+The exact solutions with traces $f_k,\overline f_k$ have leading
+layers $e^{\pm ik\phi}e^{-kt|d\phi|}\chi$, where $t$ is inward
+distance. Correcting a local parametrix by the fixed Dirichlet
+inverse to sufficiently many orders makes its $L^2$ remainder
+$o(k^{-2})$, while the leading norm is $O(k^{-1/2})$. Its contribution
+after multiplication by $k$ is negligible. Rescaling $t=u/k$ yields
+
+$$
+\lim_{k\to\infty}kT_z(f_k,\overline f_k)
+ =\int_A\eta\frac{|\chi|^2}{2|d\phi|}\,dS.
+\tag{20.11}
+$$
+
+The Jacobian, curvature and subleading amplitudes contribute lower
+orders. The bounded multiplier away from the chart controls the
+negligible global remainder. Real bilinear tests imply the complex
+ones by linearity. These local tests are used after continuation;
+they are not claimed to be the original $D,N$-supported probes.
+The left side is zero. Varying $\chi$ gives $\eta|_A=0$.
+
+**Theorem 20.3 (Fixed actual scalar nonzero-scale impossibility).**
+For the single geometry and cutoffs (20.1)–(20.5), and every stated
+$s$, no $h\in X_s$ satisfies
+
+$$
+T_{E(b+h)}(f,\psi)=0\quad
+\text{for all }f\in C_c^\infty(D),\ \psi\in C_c^\infty(N).
+\tag{20.12}
+$$
+
+This excludes the full actual scalar second-frequency derivative
+at $\tau=1$, with the exact tangent-volume constraint and without
+any compensator-norm restriction.
+
+*Proof.* Harmonic extension commutes with reflection. For arbitrary
+traces, a change of variables and product symmetry give
+
+$$
+T_{z\circ\rho}(f,\psi)
+ =T_z(f\circ\rho,\psi\circ\rho)
+ =T_z(\psi\circ\rho,f\circ\rho).
+\tag{20.13}
+$$
+
+When $f$ is supported in $D$ and $\psi$ in $N$, the last ordered
+pair is again supported in $D,N$. Thus a null $T_z$ gives a null
+$T_{z_+}$ for $z_+=(z+z\circ\rho)/2$, using no reverse scalar
+measurement. Its trace is exactly
+
+$$
+z_+|_\Sigma=c_0-\gamma\chi_R+h_+,\qquad
+h_+=(h+h\circ\rho)/2,\qquad z_+|_A=c_0=n-1>0.
+\tag{20.14}
+$$
+
+The cap is invariant, so $h_+$ is still supported there. The harmonic
+$z_+$ is bounded and extends analytically across $A$. One can check
+this directly: $v=z_+-c_0$ has zero trace on $A$, and outside the
+ball its odd Kelvin extension is
+
+$$
+v_{\mathrm{ext}}(x)=-(R/|x|)^{n-2}v(R^2x/|x|^2).
+\tag{20.15}
+$$
+
+At $|x|=R$, its radial derivative equals
+$(a/R)v+\partial_rv=\partial_rv$ and its value is zero. The joined
+functions are distributionally harmonic, hence analytic. Lemma 20.2
+now contradicts (20.14). The odd, generally nonanalytic transition
+in the original $z$ has been eliminated by exact reflection; it
+has not been analytically continued without a hypothesis. In fact
+the contradiction holds for every supported $h$, even without its
+mean constraint. Exact volume is nevertheless retained in the
+physical class and Proposition 20.1.
+
+**Corollary 20.4 (Reflection criterion and scale-plus-cap injectivity).**
+The same obstruction holds for an isometric involution of a ball
+exchanging $D,N$, an invariant closed control set $K$ with connected
+complement $A$ containing them, and a fixed mean-zero scalar trace
+$b$ with values $n,a$ on $D,N$, provided
+
+$$
+\frac{b+b\circ\rho}{2}=n-1\quad\text{on }A.
+\tag{20.16}
+$$
+
+In particular $T_{E(\tau b+h)}=0$ on all cross tests implies
+$\tau=0$ and $h=0$ for $h\in X_s$. Arbitrary odd changes of the
+transition and changes supported in $K$ preserve the criterion,
+with the mean constraint retained.
+
+*Proof.* For $\tau\ne0$, divide by $\tau$ and repeat (20.13)–(20.14).
+For $\tau=0$, $Eh$ has zero trace on $A$ and is analytic across it.
+Continuation gives zero of its whole local form. The next boundary
+coefficient in the same layer calculation is
+
+$$
+\lim_{k\to\infty}k^2T_{Eh}(f_k,\overline f_k)
+ =\int_A\partial_t(Eh)\frac{|\chi|^2}{4|d\phi|^2}\,dS=0,
+\qquad \partial_t=-\partial_\nu.
+\tag{20.17}
+$$
+
+Indeed $Eh=t\partial_t(Eh)+O(t^2)$ near the chart; the leading
+normal integral is $\int_0^\infty te^{-2kdt}dt=(4k^2d^2)^{-1}$,
+and enough parametrix terms make the remainder negligible also
+at this order. Varying $\chi$ gives zero normal derivative.
+Extension by zero across a smaller patch and harmonic unique
+continuation yield $Eh=0$, hence $h=0$. This is the finite-regularity
+cap injectivity of Theorem 19.5. The constant in (20.16) is forced
+to be $(n+a)/2=n-1$ by the traces on $D$. An analytic averaged trace
+on connected $A$ would also suffice, since it equals that constant
+on $D$. An invariant union of finitely many disjoint closed caps
+with connected complement is another permitted control set.
+
+### 20.3. Actual range separation and finite Gram measurement barriers
+
+Use the real Hilbert spaces and input-first convention
+
+$$
+Y=L^2(D\times N,dS\,dS),\qquad
+A_sh=K_{Eh}|_{D\times N},\qquad y_b=-K_{Eb}|_{D\times N},
+\qquad A_sh=y_b.
+\tag{20.18}
+$$
+
+Positive separation and the Poisson bounds give
+$\|K_{Eh}\|_Y\le C\|h\|_{C^0}$: near either endpoint the other
+Poisson kernel is $O(\operatorname{dist}(\xi,\Sigma))$, making
+the product uniformly integrable, and away from both the bounds
+are smooth. Compact embedding $H^s\hookrightarrow C^0$ makes $A_s$
+compact. Its cross kernel is continuous off the diagonal, so
+equality in $Y$ is equivalent to all the supported smooth tests.
+Theorem 20.3 proves $y_b\notin\operatorname{Ran}A_s$ for the actual
+forcing. It does not determine whether $y_b$ lies in the range closure.
+
+**Proposition 20.5 (An algebraic separating operation).** On
+$\operatorname{Ran}A_s+\operatorname{span}\{y_b\}$ there is a
+linear functional $\mathcal L$ with
+
+$$
+\mathcal L(A_sh)=0\quad(h\in X_s),\qquad
+\mathcal L(y_b)=-(n-1).
+\tag{20.19}
+$$
+
+Its boundedness in $Y$ is not asserted.
+
+*Proof.* Define $JF(x,y)=F(\rho y,\rho x)$ and
+$P_+=(I+J)/2$. This is a unitary involution and its even projection
+on $Y$, with $JK_z=K_{z\circ\rho}$. For each
+$F=A_sh+c y_b$, continue $P_+F$ off the diagonal of $A\times A$
+and take its $L^1$ representative for local pairings. Its generating
+harmonic tangent has trace $-c c_0$ on $A$. The sequential identity
+arguments in Lemma 20.2 make the continuation unique, and (20.9)
+excludes diagonal ambiguity. Fix nonzero $\chi,\phi$ as in (20.11),
+write $C_\chi=\int_A|\chi|^2/(2|d\phi|)\,dS>0$, and define
+
+$$
+\mathcal L(F)=C_\chi^{-1}\lim_{k\to\infty}
+ k\langle\operatorname{continued}(P_+F)f_k,\overline f_k\rangle.
+\tag{20.20}
+$$
+
+The boundary-layer limit exists on this linear space and equals
+$-c c_0$. It is well defined independently of a representation,
+and proves (20.19). Without a continuity estimate, it is not a
+vector in $\ker A_s^*$ in $Y$ and says nothing by itself about
+range closure.
+
+For the finite certificates, take real orthonormal $L^2(D),L^2(N)$
+bases of smooth supported traces and enumerate their tensor products
+$e_\alpha=f_i\otimes\psi_j$ as a basis of $Y$. These exist by
+Gram–Schmidt from dense smooth sequences. Nested square blocks with
+$\psi_i=f_i\circ\rho$ are one option; finite reflection symmetry
+is not required. All adjoints use precisely the constrained norm
+
+$$
+\|h\|_s^2=R^{n-1}\sum_{l,\beta}
+ (1+l(l+n-2)/R^2)^s|h_{l\beta}|^2,
+\tag{20.21}
+$$
+
+where harmonics are orthonormal on the unit sphere. Define
+
+$$
+G_J[\alpha,\beta]=\langle A_s^*e_\alpha,A_s^*e_\beta\rangle_{X_s},
+\quad d_J[\alpha]=\langle y_b,e_\alpha\rangle_Y,\qquad
+M_J^2=d_J^{\mathsf T}G_J^\dagger d_J
+\tag{20.22}
+$$
+
+when $d_J\in\operatorname{Ran}G_J$, and $M_J=+\infty$ otherwise.
+The row specifications (19.31)–(19.35) apply without modification:
+
+$$
+\langle A_sh,e_\alpha\rangle_Y
+ =\int_BEh\,P_\mu f_iP_\mu\psi_j\,dx
+ =-\int_\Sigma h\,\partial_\nu R_0[P_\mu f_iP_\mu\psi_j],dS.
+\tag{20.23}
+$$
+
+Here $R_0=(-\Delta)_D^{-1}$. The negative outward-normal sign is
+Green's identity. The $H^s$ Riesz map followed by projection onto
+both support in $K$ and zero mean specifies the constrained adjoint.
+The spherical formulas retain the volume factor $R^n$, surface
+factor $R^{n-1}$ and check $C_{klm}(0)=R^n/(n+k+l+m)$ of (19.33).
+An unrestricted boundary $L^2$ adjoint would give a different Gram
+matrix and would not certify this norm budget.
+
+**Theorem 20.6 (Diverging minima and positive finite-budget certificates).**
+On the one fixed instance (20.1)–(20.5), the least exact finite-fit
+norms satisfy $M_J\uparrow+\infty$ in the extended sense. For every
+finite budget $M\ge0$, there is a finite menu of supported probe
+pairs and $d_M>0$ such that, for every $h\in X_s$ of norm at most $M$,
+the Euclidean norm of their moment vector for $E(b+h)$ is at least
+$d_M$. Its actual scalar derivative vector has norm at least
+$|\mu|r d_M$. Exact formulas for such a certificate are as follows.
+
+*Proof.* Write $T_Jh=(\langle A_sh,e_\alpha\rangle)_{\alpha\le J}$.
+Then $G_J=T_JT_J^*$, with the same range as $T_J$, and in the
+consistent case the minimum-norm solution is
+$h_J=T_J^*G_J^\dagger d_J$ with norm $M_J$. Nested constraints
+give monotonicity. If all minima were bounded, a subsequence of
+these minimizers would converge weakly in $X_s$. Each fixed row
+would pass to that limit, giving $A_sh=y_b$ by completeness. This
+contradicts Theorem 20.3 and proves divergence, including the
+possibility of finite inconsistency.
+
+Choose $J$ with $M_J>M$. If consistent, put
+
+$$
+v=G_J^\dagger d_J,\qquad q_J=\sum_{\alpha\le J}v_\alpha e_\alpha.
+\quad
+\langle y_b,q_J\rangle=M_J^2,\quad
+\|A_s^*q_J\|_s=M_J,\quad \|q_J\|_Y=\|v\|_2.
+\tag{20.24}
+$$
+
+For every allowed $h$, Cauchy–Schwarz in $X_s$ gives
+
+$$
+\begin{aligned}
+\langle y_b-A_sh,q_J\rangle&\ge M_J(M_J-M)>0,\\
+\|T_Jh-d_J\|_2&\ge
+ d_M:=\frac{M_J(M_J-M)}{\|v\|_2}>0,\\
+\|\dot K_{\mathrm{actual}}^S\|_Y&\ge|\mu|r d_M,\qquad
+\left|\sum_{\alpha\le J}v_\alpha\dot m_\alpha^S\right|
+ \ge|\mu|rM_J(M_J-M).
+\end{aligned}
+\tag{20.25}
+$$
+
+Indeed the moment vector for $E(b+h)$ is $T_Jh-d_J$ and the
+physical derivative is $-\mu r$ times that vector. The coefficient
+$v$ is nonzero because $M_J>M\ge0$. If the finite system is
+inconsistent, instead take the nonzero projection of $d_J$ onto
+$\ker G_J$ as $v$. Then
+
+$$
+A_s^*q_J=0,\quad d_J^{\mathsf T}v=\|v\|_2^2>0,\qquad
+\|T_Jh-d_J\|_2\ge d_M:=\frac{|d_J^{\mathsf T}v|}{\|v\|_2}>0.
+\tag{20.26}
+$$
+
+This second bound holds for all $h$ without a budget. It would be
+a genuine bounded adjoint witness, but its occurrence has not been
+proved. In either case the finite vector is a menu of genuine
+supported measurements; a weighted sum of them need not be one
+input/test pair. The norm of the entire kernel in (20.25) is the
+Hilbert–Schmidt norm relative to the fixed Euclidean measures,
+not the operator norm or a Sobolev DN norm.
+
+If all finite systems are consistent, (20.24) also gives
+
+$$
+Q_J=q_J/M_J^2,\qquad \langle y_b,Q_J\rangle=1,\qquad
+\|A_s^*Q_J\|_s=1/M_J\longrightarrow0
+\tag{20.27}
+$$
+
+for sufficiently large $J$. No uniform bound on $\|Q_J\|_Y$ is
+proved. Equivalently, at least one Picard condition in (19.29)
+fails, but this argument does not decide whether there is a
+range-closure obstruction or a divergent weighted singular-value
+sum. The certificates above are existential with exact Gram
+formulas: no numerical $J$, matrix with certified error, divergence
+rate or numerical positive constant is supplied for a concrete $M$.
+The statement evaluates the actual forcing, rather than merely
+asserting that a compact inverse is unbounded on its own range.
+
+### 20.4. Actual nonlinear lower bounds without differentiability
+
+The following additional result uses the finite certificate before
+taking a nonlinear limit. Its compensator is a full cap trace and
+is not initially constrained to have zero mean.
+
+**Theorem 20.7 (Nonlinear finite-probe barrier under bounded normalized compensation).**
+Fix all data in (20.1)–(20.5) and a finite $M\ge0$. There exist
+$t_M>0$, a finite menu $(f_\alpha,\psi_\alpha)_{\alpha\le J}$ of
+fixed smooth supported pairs, and $c_M>0$ such that the following
+holds for every real $t$ with $0<|t|<t_M$ and every real
+$v\in H^s(\Sigma)$ satisfying
+
+$$
+\operatorname{supp}v\subset K,\qquad \|v\|_s\le M|t|.
+\quad
+w=E\bigl[1+(e^{nt}-1)\chi_D+(e^{at}-1)\chi_N+v\bigr].
+\tag{20.28}
+$$
+
+The factor is positive and its second-frequency problem nonresonant.
+If $\int_Bw^\ell dx=|B|$, then
+
+$$
+\left\|\bigl(\Delta m_w^S(\mu;f_\alpha,\psi_\alpha)
+                         \bigr)_{\alpha\le J}\right\|_2
+ \ge c_M|\mu|\,|t|.
+\tag{20.29}
+$$
+
+The full scalar block at frequency zero agrees exactly. The menu
+and constants depend on $M$ and the fixed data, including $\mu$,
+and are independent of the individual $t,v$. No parameterized
+curve, differentiability or convergence of $v/t$ is assumed.
+
+*Proof.* All remainder constants below are uniform over (20.28).
+Sobolev embedding, the maximum principle for $E$ and Taylor's
+formula for the fixed exponentials give
+
+$$
+w=1+tE(b_0+v/t)+\mathcal R_t,\qquad
+\|\mathcal R_t\|_{C^0(\overline B)}\le C_Mt^2,\qquad
+\|w-1\|_{C^0}\le C_M|t|.
+\tag{20.30}
+$$
+
+Thus $w>0$ after shrinking an interval independent of $v$. Exact
+volume and Taylor expansion of $w^\ell$ imply
+$\int_BE(b_0+v/t)\,dx=O_M(|t|)$. By (20.6), define
+
+$$
+\gamma_t=I_R^{-1}\int_\Sigma(b_0+v/t)\,dS=O_M(|t|),
+\qquad k_t=v/t+\gamma\chi_R-\gamma_t\chi_R.
+\tag{20.31}
+$$
+
+Its support is in $K$, and direct integration gives
+$\int_\Sigma k_t=\int_\Sigma v/t+c_0|\Sigma|-\gamma_tI_R=0$.
+For $|\gamma_t|\le1$ it therefore belongs to $X_s$ with
+
+$$
+\|k_t\|_s\le M':=M+(|\gamma|+1)\|\chi_R\|_s,\qquad
+w=1+tE(b+k_t)+O_M(t^2)\quad\text{in }C^0.
+\tag{20.32}
+$$
+
+Indeed $b+k_t=b_0+v/t-\gamma_t\chi_R$ and the missing term
+$t\gamma_tE\chi_R$ is $O_M(t^2)$. This is where exact nonlinear
+volume supplies the required tangent mean correction. Both signs
+of $t$ are included. The fixed inflated budget $M'$ is chosen
+before the probes.
+
+Apply Theorem 20.6 with budget $M'$ to choose a finite menu and
+$d_{M'}>0$. The vector
+
+$$
+L_t=\left(\int_BE(b+k_t)P_\mu f_\alpha
+                                   P_\mu\psi_\alpha\,dx\right)_{\alpha\le J}
+\quad\text{satisfies}\quad \|L_t\|_2\ge d_{M'}.
+\tag{20.33}
+$$
+
+It remains to check that these are the leading terms of the actual
+nonlinear readings uniformly over the whole bounded batch. Let
+$R_\mu=(-\Delta-\mu)_D^{-1}$ on $L^2(B)$. For each fixed probe,
+the unweighted-trace potential solution obeys
+
+$$
+U_wf-P_\mu f=R_\mu[\mu(w^r-1)U_wf],\qquad
+\|R_\mu\,\mu(w^r-1)\|_{L^2\to L^2}
+ \le|\mu|\|R_\mu\|\|w^r-1\|_\infty=O_M(|t|).
+\tag{20.34}
+$$
+
+Take this norm below $1/2$. Neumann inversion proves nonresonance,
+$\|U_wf_\alpha\|_2\le2\|P_\mu f_\alpha\|_2$ and
+$\|U_wf_\alpha-P_\mu f_\alpha\|_2=O_{M,\alpha}(|t|)$.
+Meanwhile (20.32) and smoothness of the positive power yield
+
+$$
+w^r-1=rtE(b+k_t)+O_M(t^2)\quad\text{in }L^\infty(B).
+\tag{20.35}
+$$
+
+The measured trace values are exactly $e^{nt},e^{at}$ because
+$v$ vanishes near $D,N$. Their actual scalar endpoint multiplier
+is identically one. Insert (20.34)–(20.35) in the exact identity
+(20.8), and use Cauchy–Schwarz in $B$. There are finitely many
+probes, all fixed, so their Euclidean vector satisfies
+
+$$
+\frac{\bigl(\Delta m_w^S(\mu;f_\alpha,\psi_\alpha)\bigr)_{\alpha\le J}}
+     {-\mu r t}
+ =L_t+\varepsilon_t,\qquad
+\|\varepsilon_t\|_2\le C_{M,J}|t|.
+\tag{20.36}
+$$
+
+For example the error from replacing $U_wf$ has one factor
+$w^r-1=O_M(|t|)$ and another $L^2$ factor $O_M(|t|)$; the power
+remainder in (20.35) is also $O_M(t^2)$. This explains the uniform
+second-order error before division. Shrink $t_M$ so that
+$C_{M,J}|t|\le d_{M'}/2$. Equations (20.33)–(20.36) prove
+(20.29) with $c_M=r d_{M'}/2>0$. Harmonicity and the same exact
+endpoint cancellation give full first-frequency equality. This
+proves the theorem with no differentiation of a family.
+
+**Corollary 20.8 (Exclusion of bounded-normalized-control solution sequences).**
+There is no sequence of nonzero $t_j\to0$ and cap traces $v_j$
+in the class (20.28) with $\sup_j\|v_j/t_j\|_s<\infty$, exact
+volume and exact full scalar second-frequency equality. In
+particular no differentiable branch with nonzero scale derivative
+can satisfy both full frequencies and exact volume in this class.
+
+*Proof.* Use a finite bound $M$ for the sequence and the one fixed
+menu supplied by Theorem 20.7. For all sufficiently large $j$,
+(20.29) is strictly positive, contradicting full equality. For a
+$C^1$ branch with scale derivative nonzero, its cap trace vanishes
+at the identity and has norm $O(|t|)$, so the same argument applies
+after using the scale as a local parameter. The tangent exclusion
+also follows directly from Theorem 20.3.
+
+### 20.5. Open boundaries, attribution and verification
+
+Theorem 20.3 has no compensator-norm bound, but is an infinitesimal
+statement. The nonlinear theorem requires the prescribed bound
+$\|v\|_s\le M|t|$ and gives a neighborhood depending on that budget.
+It does not exclude nonlinear solution sequences with unbounded
+normalized control, factors outside this transition/support class,
+or unrestricted nonlinear two-frequency solutions. Compactness
+still prevents a bounded inverse on the infinite-dimensional cap
+subspace. No noise-stable analytic continuation or budget-independent
+nonlinear neighborhood has been established.
+
+The flux forcing remains open. Its separate canceling experiment
+has measured tangent values $-a,+a$ and complementary baseline
+$b_0^F=-a\chi_D+a\chi_N=-a\sigma(\omega_n)$, whose even part is
+zero. Reflection of a hypothetical null vector then gives only a
+cap-supported even null tangent. Cap injectivity forces that even
+part to vanish and leaves an odd candidate; there is no nonzero
+constant trace to contradict. Changing the scalar pairing to include
+the varying metric surface density would change the experiment.
+
+Arbitrary smooth scalar transitions also remain open. The even
+profile outside $K$ need not be constant or analytic on connected
+$A$. The disjoint-tube cutoffs of §18 generally do not satisfy
+(20.16). Changing them outside the cap changes the physical family;
+equivalence modulo $\operatorname{Ran}A_s$ requires a difference
+inside the same mean-zero cap space. Neither arbitrary controls on
+the whole unmeasured region, general nonsymmetric geometries,
+$\lambda_0\ne0$ nor $n=2$ are covered. The present harmonic volume
+identity, Kelvin reflection and punctured-boundary topology retain
+their explicit hypotheses. Finite designs of §18 vary with their
+finite menu and supply no uniform $H^s$ bound on this fixed instance,
+so they are compatible with (20.25) and (20.29).
+
+The literal DKN Q5(1) concerns the full directed scalar block at one
+nonresonant frequency on a connected boundary, without prescribed
+volume, measured induced metric, collar or second frequency. Its
+listed normalized conformal gauge sets $c=1$ on the measured sets.
+Here the measured induced metric factors are $e^{4nt/a},e^{4t}$,
+which are different from the background for $t\ne0$. A normalized
+conformal move and a diffeomorphism fixing a measured patch pointwise
+preserve that patch's induced metric. These scales therefore cannot
+be silently removed by those listed moves or their compositions.
+The new conclusions concern a restricted second-frequency
+obstruction and its bounded-compensation nonlinear consequence;
+they are not a general positive answer to single-frequency Q5(1).
+
+The literature-attested inputs are the unit-normal DN convention,
+conformal identity and normalized gauge in Daudé–Kamran–Nicoleau,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), as identified
+in §19.8. The Helmholtz mass term is retained in the lift-independent
+Green pairing. DKN does not supply the reflection obstruction,
+evaluated Gram barrier or nonlinear bound. The repo-derived inputs
+are the local continuation and boundary layers of §19.2, cap
+injectivity and the exact constrained Picard/finite Gram tests of
+§§19.5–19.7. The new reflection-compatible fixed forcing, actual
+range incompatibility and finite certificates are supplied in
+`next-calderon-nonzero-scale-range-20261204/proof.txt`. The additional
+nonlinear argument is the owner's separately supplied
+`nonlinear-bounded-compensation.txt`. No literature-priority or
+independent-referee-acceptance claim is made.
+
+The supplied independent `independent/audit.txt` gives PASS for the
+fixed scalar impossibility, the scale-plus-cap injectivity extension
+and the finite-budget Gram formulas. It explicitly distinguishes
+existential exact formulas from computed numerical certificates.
+It does not audit the subsequently supplied nonlinear follow-on.
+A single Codex publication pass separately checked that follow-on:
+the exact volume mean correction, uniform inflated budget, finite
+certificate selection, resolvent sign and uniform remainder in
+(20.30)–(20.36), both signs of $t$ and actual scalar endpoint factors.
+No material mathematical gap was found; the displayed estimates
+make its uniformity and its exact hypotheses explicit. This is a
+publication verification of the owner's argument, not an additional
+independent referee vote. The supplied main proof and independent
+audit were not rewritten. The repository's `theory-volume-template`
+and `codex-theory-ingest` skills govern the append and canonical
+readbacks. Exact input hashes and acceptance receipts are retained
+in the persistent publication directory. This is ordinary
+mathematical prose; no Lean verification, native implementation,
+new numerical experiment or external mathematical acceptance is
+claimed.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,19 @@
+## 20. A fixed scalar nonzero-scale obstruction, finite Gram certificates and bounded-compensation nonlinear lower bounds
+
+**Batch navigation.** This appendix evaluates the nonzero scalar scale
+forcing left untested in §§19.5–19.7 on one fixed, explicit instance
+allowed there. A reflection-compatible complementary partition makes
+the actual forcing lie outside the range of every cap-supported
+compensator in the stated Sobolev class, without a norm bound. The
+finite minimum norms consequently diverge on this same instance.
+Their exact Gram formulas give a finite positive measurement barrier
+for each prescribed norm budget. A further uniform perturbation
+argument turns that barrier into an actual nonlinear lower bound
+under bounded normalized compensation, without assuming a
+differentiable curve. Flux, arbitrary smooth transitions and
+unrestricted nonlinear two-frequency uniqueness remain open here.
+The baseline through §19 is commit
+`6c765e0b69787d4144d0c37b71a4c2d802f8f917`. Its earlier statements of
+what had not yet been tested retain their historical meaning; every
+earlier manuscript byte is preserved.
+
