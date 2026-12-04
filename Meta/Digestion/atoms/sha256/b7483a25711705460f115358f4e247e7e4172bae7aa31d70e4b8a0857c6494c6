@@ -1,0 +1,49 @@
+## 18. Exact finite second-frequency blocks at fixed volume
+
+**Batch navigation.** This section extends Theorem 17.2 from one
+second-frequency reading to an arbitrary finite rectangular pairing of
+constructed input and test spans. It proves the larger moment-rank
+condition left open in §17, uniformly on compact subcritical frequency
+intervals, and allows any two prescribed distinct real frequencies after
+shrinking the ball. The patches can both be connected. Proposition 18.2
+gives the resulting adaptive experiment obstruction; Proposition 18.3
+adds an unused detecting pair. No earlier statement is reclassified.
+The reference baseline is
+`d65038eee8474b3acb0fa04e6a74c0d5fc713f60`, through §17; the earlier
+batch's references to its own work retain their original meaning.
+
+Use the conventions of §15: the spatial dimension is $n\ge3$,
+$\Delta_g=\operatorname{div}_g\nabla_g$, and
+
+$$
+a=n-2,\qquad p=\frac{n+2}{a},\qquad r=\frac4a,\qquad
+d=\frac{2n}{a},\qquad \kappa=\frac{4\lambda_0}{a},\qquad
+L=-\Delta_g+\kappa.
+$$
+
+Here $d$ is the volume exponent, not the spatial dimension. For a metric
+$h$, let $S_h(\mu)f=\partial_{\nu_h}P_h(\mu)f$ be the outward
+unit-normal scalar derivative, and let $F_h(\mu)f$ be its actual flux
+density. Thus
+
+$$
+\begin{aligned}
+\langle F_h(\mu)f,\varphi\rangle
+ &=\int_M\bigl(\langle\nabla_hP_h(\mu)f,\nabla_hV\rangle_h
+                  -\mu P_h(\mu)f\,V\bigr)\,dV_h,
+ \qquad V|_\Sigma=\varphi,\\
+m_h^S(\mu;f,\psi)&=\int_N(S_h(\mu)f)\psi\,dS_g,\\
+m_h^F(\mu;f,\psi)&=\langle F_h(\mu)f,\psi\rangle.
+\end{aligned}
+\tag{18.1}
+$$
+
+The scalar comparison always uses the fixed reference density $dS_g$;
+the flux comparison incorporates $dS_h$. The mass term makes the weak
+formula independent of the lift at nonzero frequency. Write
+$\Lambda_h^{\bullet,D,N}(\mu):H_D\to H_N^\vee$ for the corresponding
+cross block, where $H_D,H_N$ are the ambient $H^{1/2}(\Sigma)$ closures
+of the smooth compactly supported traces on the two patches. The
+identities also hold on DKN's original domain of global supported
+$H^{1/2}(\Sigma)$ inputs.
+

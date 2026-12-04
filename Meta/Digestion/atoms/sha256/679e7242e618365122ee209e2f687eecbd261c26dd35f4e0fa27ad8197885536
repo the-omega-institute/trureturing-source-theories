@@ -1,0 +1,53 @@
+**Proposition 18.2 (Adaptive transcript indistinguishability).** Fix a
+design from Theorem 18.1, one convention and one
+$\mu\in I\setminus\{\lambda_0\}$. Fix two distinct branch parameters
+$t_0,t_1$ before drawing an experimental private seed. At $\lambda_0$
+allow arbitrary admissible forward cross probes. At $\mu$ allow every
+input in $\operatorname{span}_{\mathbb R}\{f_i\}$ and every test in
+$\operatorname{span}_{\mathbb R}\{\psi_j\}$. Suppose the seed law and
+adaptive policy are common under the two hypotheses, and the conditional
+response law is a common function of the query, previous transcript and
+true scalar reading. Then the complete transcript laws under the two
+metrics are identical. This includes adaptive coefficients, adaptive
+stopping and countably many queries on the usual measurable transcript
+spaces. Every binary terminal decision has equal-prior error $1/2$;
+the optimal error is exactly $1/2$.
+
+*Proof.* At the first frequency truth agrees for all allowed probes by
+full-block equality. For a second-frequency query
+$f=\sum_i a_if_i$, $\psi=\sum_j b_j\psi_j$, its reading difference is
+
+$$
+\sum_{i,j}a_ib_j\bigl[
+m_{g_{t_0}}^\bullet(\mu;f_i,\psi_j)
+-m_{g_{t_1}}^\bullet(\mu;f_i,\psi_j)\bigr]=0.
+\tag{18.30}
+$$
+
+Condition on the seed. At any shared history the common policy has the
+same query and stopping kernels, and the two metrics give the same
+true reading at every allowed query. The common response kernels
+therefore agree. Induction proves equality of all finite transcript
+prefix laws, conditionally on the seed and then after averaging it.
+Countable transcript laws are determined by these prefixes. Stopping
+and terminal decisions are common measurable functions or kernels of
+the transcript, so their laws agree too. Unbounded stopping is covered
+with a common treatment of nontermination. If $P$ is the resulting
+common decision law, then
+
+$$
+\frac12P_{t_0}(\widehat H=1)+\frac12P_{t_1}(\widehat H=0)
+=\frac12\bigl[P(\widehat H=1)+P(\widehat H=0)\bigr]
+=\frac12.
+\tag{18.31}
+$$
+
+No Gaussian assumption or independence of successive noises is needed.
+In the flux convention symmetry also permits the reverse finite-span
+queries at $\mu$ and both full directions at $\lambda_0$. The stated
+experiment does not permit new second-frequency spans, a new frequency,
+or a direct observation of the changed induced metric. Metric-dependent
+noise, calibration or cost that conveys information beyond the reading
+does not satisfy the common-kernel premise. The metrics were fixed
+before the seed, so no seed-dependent choice of hypotheses is involved.
+
