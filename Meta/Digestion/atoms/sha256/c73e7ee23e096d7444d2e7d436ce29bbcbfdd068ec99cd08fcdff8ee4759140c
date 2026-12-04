@@ -1,0 +1,43 @@
+**Lemma 78.2 (Rank-stable endpoint transport).** Let $S=23/1000$, $a=27/500$, $b=11/200$. For every actual density with $0\le s\le S$ and $q\in[a,q_0]$, there is a continuously differentiable isospectral path $u\mapsto\rho(u)$, $q\le u\le q_0$, starting at that density, with occupation $u$, fixed warm marginal and warm energy, and fixed cold marginal eigenvalues. Throughout the rectangle $0\le s\le S$, $a\le u\le b$, its actual deficit obeys
+
+$$
+2A_0-C<\frac{d}{du}\Delta(\rho(u))<C,\qquad C=\frac{4659966}{9320675}<\frac12. \tag{78.2}
+$$
+
+Proof. Use the state's own $R,\zeta$ from Lemma 77.1 and $\theta(u)=\arcsin\sqrt{(u-s)/(1-2s)}$. Since $a>S$ and $b<1-S$, this is an interior chart throughout; $\rho(u)=(I\otimes V(\theta(u)))R(I\otimes V(\theta(u)))^*$ is the required path, at every rank. The Gram coefficients are continuous in the state, so this construction and estimate also pass through rank changes in a family of inputs.
+
+For fixed $R,\zeta$, put $J=U^*J_cU$ and $H_c(X,Y)=\operatorname{Tr}(R^cXR^{1-c}Y^*)$. With $K=\left(\begin{smallmatrix}0&\zeta\\-\bar\zeta&0\end{smallmatrix}\right)$,
+
+$$
+\dot J=Z\otimes V^*[e,K]V,\qquad [e,K]=\operatorname{diag}(-\bar\zeta,\bar\zeta).
+$$
+
+Thus $\|J\|_{\rm op}=\|\dot J\|_{\rm op}=1$ and $\dot J$ is unitary. Cauchy–Schwarz for the possibly degenerate positive form $H_c$, followed by Schatten Hölder, gives
+
+$$
+|\partial_\theta T_c|\le2\sqrt{H_c(\dot J,\dot J)}\sqrt{T_c}\le2\sqrt{T_c},\qquad
+H_c(\dot J,\dot J)\le\|R^c\|_{1/c}\|\dot J R^{1-c}\dot J^*\|_{1/(1-c)}=1.
+$$
+
+On the rectangle,
+
+$$
+\theta_u=\frac1{2\sqrt{(u-s)(1-s-u)}}<3,\quad
+4(a-S)(1-S-b)=\frac{14291}{125000}>\frac19,
+$$
+
+and $b^2(1-b)<(19/50)^6$, $b(1-b)^2<(61/100)^6$. Both $u^2(1-u)$ and $u(1-u)^2$ increase here. Lemma 78.1 therefore yields
+
+$$
+|\partial_uT_{2/3}|<6\frac{19}{50},\qquad |\partial_uT_{1/3}|<6\frac{61}{100}.
+$$
+
+Differentiate the exact energy and fixed-Gibbs entropy in Lemma 77.1:
+
+$$
+F'(u)=A_0-\gamma[256\partial_uT_{2/3}+16\partial_uT_{1/3}],\quad
+C=A_0+6\gamma\left[256\frac{19}{50}+16\frac{61}{100}\right]=\frac{4659966}{9320675}.
+$$
+
+This proves (78.2). Every derivative differentiates explicit unitaries with fixed $R$ powers, so singular joint states cause no loss of differentiability.
+

@@ -1,0 +1,16 @@
+**Proposition 77.3 (Exact minimum on a prescribed physical collar).** For fixed physical $R,\zeta$ and $s<a_1\le b_1<1-s$ on the principal chart, put
+
+$$
+I_t=\left[\sqrt{\frac{a_1-s}{1-s-a_1}},\sqrt{\frac{b_1-s}{1-s-b_1}}\right],\qquad t=\tan\theta.
+$$
+
+Evaluate (77.1) at both endpoints and at every real root in $I_t$ of
+
+$$
+P(t)=-2B_1t(1+t^2)+B_2(1-t^2)(1+t^2)+4(M_{11}-M_{22})t(1-t^2)-2M_{12}(1-6t^2+t^4). \tag{77.6}
+$$
+
+Their least value is the exact collar minimum. If $P\equiv0$, either endpoint suffices. Repeated roots and degree drops are included.
+
+Proof. With $\phi=2\theta$, the angular derivative is $-B_1\sin\phi+B_2\cos\phi+(M_{11}-M_{22})\sin2\phi-2M_{12}\cos2\phi$. Substitute $\cos\phi=(1-t^2)/(1+t^2)$ and $\sin\phi=2t/(1+t^2)$: the $t$ derivative is $2P(t)/(1+t^2)^3$. Compactness and Fermat's theorem prove the prescription. The remaining optimization over physical $R,\zeta$ is not performed by this per-orbit formula.
+

@@ -1,0 +1,24 @@
+**Proposition 77.4 (Negative curvature in the physical small-$s$ collar).** On $s<q<1-s$ set $d=1-2s$, $x=(1-2q)/d$, $y=2\sqrt{(q-s)(1-s-q)}/d>0$, $k=G_{11}-G_{22}$, $f=G_{02}$ and $h=G_{12}$. Then the actual occupation curvature is
+
+$$
+F''(q)=\frac8{d^2}\left[-k+\frac{f+hx(3-2x^2)}{y^3}\right]. \tag{77.7}
+$$
+
+There is a rank-one density at $s=1/50$, $q=q_0$ with $F''(q_0)<-98761/192800<-1/2$, and faithful nearby densities retain negative curvature.
+
+Proof. Using $x^2+y^2=1$, $F(q)$ is a constant plus $A_0q-2G_{01}x-kx^2-2(f+hx)y$. Now $x'=-2/d$, $y'=2x/(dy)$, $y''=-4/(d^2y^3)$ and $(xy)''=-4x(3-2x^2)/(d^2y^3)$, proving (77.7). Take $R=vv^T/250$, $v=(1,-14,2,7)^T$, and $\zeta=1$. Then $R^2=R$, $\operatorname{Tr}R=1$, and $\operatorname{Tr}_wR=\operatorname{diag}(1/50,49/50)$. The off-diagonal vanishes since $-14+14=0$. With $\beta_0=272\gamma=612/4097$, direct original-jump expectations $\langle L_0\rangle=0$, $\langle L_1\rangle=-14/125$, $\langle L_2\rangle=3/10$ give
+
+$$
+G_{00}=G_{01}=G_{02}=0,\quad G_{11}=\beta_0\frac{196}{15625},\quad
+G_{22}=\beta_0\frac9{100},\quad G_{12}=-\beta_0\frac{21}{625},\quad k=-\beta_0\frac{4841}{62500}.
+$$
+
+Transport by $\cos^2\theta_0=617/640$, $\sin^2\theta_0=23/640$. The resulting actual density has $q_0=109/2000$ and $d=24/25$, $x=297/320>9/10$, $y=\sqrt{14191}/320<2/5$, $3-2x^2>1$. Consequently
+
+$$
+F''(q_0)<\frac{8\beta_0}{d^2}\left[\frac{4841}{62500}-\frac{21}{625}\frac{225}{16}\right]
+=-\frac{98761}{192800}<-\frac12.
+$$
+
+For $R_\varepsilon=(1-\varepsilon)R+\varepsilon[d_2\otimes\operatorname{diag}(1/50,49/50)]$, the cold marginal is unchanged and the state is full rank for every $0<\varepsilon\le1$. Continuity of the Gram entries and (77.7) at this interior point preserves negative curvature for sufficiently small $\varepsilon>0$. Thus even a faithful-state restriction does not justify universal occupation convexity. This witness does not assert $\Delta<0$.
+

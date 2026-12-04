@@ -1,0 +1,170 @@
+{
+  "status": "PASS_EXACT_ALGEBRA_AND_RATIONAL_CONTINUATIONS",
+  "scope": "New proof checks only; historical theorems are inherited, not replayed.",
+  "derivative_upper": "4659966/9320675",
+  "continuations": [
+    {
+      "delta": "1/100000000",
+      "q_lower": "5449999/100000000",
+      "asserted_strict_floor": "1/200000000",
+      "computed_lower": "4660709/932067500000000",
+      "surplus": "743/1864135000000000"
+    },
+    {
+      "delta": "1/50000000",
+      "q_lower": "2724999/50000000",
+      "asserted_strict_floor": "1/2000000000000",
+      "computed_lower": "743/932067500000000",
+      "surplus": "221573/745654000000000000"
+    },
+    {
+      "delta": "1/10000000000000",
+      "q_lower": "544999999999/10000000000000",
+      "asserted_strict_floor": "1/100000000",
+      "computed_lower": "3728273628607685561101/372827000000000000000000000000",
+      "surplus": "3628607685561101/372827000000000000000000000000"
+    }
+  ],
+  "curvature_obstruction": {
+    "R": "outer([1,-14,2,7],[1,-14,2,7])/250",
+    "s": "1/50",
+    "q": "109/2000",
+    "strict_rational_upper": "-98761/192800",
+    "diagnostic_curvature": -0.9006175662125047
+  },
+  "exact_checks": {
+    "symbolic_curvature": true,
+    "symbolic_stationary_quartic": true,
+    "arbitrary_phase_rotation": true,
+    "rank_1_2_3_4_original_matrix_cases": 12
+  },
+  "floating_point_diagnostics": {
+    "not_a_certificate": true,
+    "cases": [
+      {
+        "rank": 1,
+        "phase": "1",
+        "branch": "regular",
+        "error": 5.745404152435185e-15
+      },
+      {
+        "rank": 1,
+        "phase": "I",
+        "branch": "regular",
+        "error": 2.671474153004283e-16
+      },
+      {
+        "rank": 1,
+        "phase": "3/5 + 4*I/5",
+        "branch": "regular",
+        "error": 0.0
+      },
+      {
+        "rank": 2,
+        "phase": "1",
+        "branch": "regular",
+        "error": 2.42861286636753e-17
+      },
+      {
+        "rank": 2,
+        "phase": "I",
+        "branch": "regular",
+        "error": 1.1761425167122752e-15
+      },
+      {
+        "rank": 2,
+        "phase": "3/5 + 4*I/5",
+        "branch": "regular",
+        "error": 6.661338147750939e-16
+      },
+      {
+        "rank": 3,
+        "phase": "1",
+        "branch": "regular",
+        "error": 6.647460359943125e-15
+      },
+      {
+        "rank": 3,
+        "phase": "I",
+        "branch": "regular",
+        "error": 6.945832797811136e-15
+      },
+      {
+        "rank": 3,
+        "phase": "3/5 + 4*I/5",
+        "branch": "regular",
+        "error": 6.70991040507829e-15
+      },
+      {
+        "rank": 4,
+        "phase": "1",
+        "branch": "regular",
+        "error": 1.0380585280245214e-14
+      },
+      {
+        "rank": 4,
+        "phase": "I",
+        "branch": "regular",
+        "error": 6.428885201970047e-15
+      },
+      {
+        "rank": 4,
+        "phase": "3/5 + 4*I/5",
+        "branch": "regular",
+        "error": 4.305583667374435e-15
+      }
+    ],
+    "max_original_matrix_error": 1.0380585280245214e-14,
+    "abstract_singular_cases_checked": 3
+  },
+  "source_bindings": [
+    {
+      "repo": "/Users/macstudio/omega/trureturing",
+      "commit": "898d7c35838866b83dbbcd50b52fae0b78ba35e8",
+      "path": "Blueprint/D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicPhysicalBridge.md",
+      "bytes": 4352,
+      "sha256": "bc0cf8e8ac17fa9766f894588aa9125bee676319b719889b716fd9fc733cbdb8"
+    },
+    {
+      "repo": "/Users/macstudio/omega/trureturing",
+      "commit": "898d7c35838866b83dbbcd50b52fae0b78ba35e8",
+      "path": "Blueprint/D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicDeficit.md",
+      "bytes": 5282,
+      "sha256": "c2d297393cbc11f2cf3d68b1ca5b4fdcd9bd8ce914ea3e603947dacdbb2bc1ce"
+    },
+    {
+      "repo": "/Users/macstudio/omega/trureturing",
+      "commit": "898d7c35838866b83dbbcd50b52fae0b78ba35e8",
+      "path": "Blueprint/D5/S3/Quantum/Semigroups/WuCubicAngularCertificate.md",
+      "bytes": 14090,
+      "sha256": "0af3018c07273f93a5e387ef42c2753a65a7acc992444f2149dcae8bac9c19f2"
+    },
+    {
+      "repo": "/Users/macstudio/omega/trureturing",
+      "commit": "898d7c35838866b83dbbcd50b52fae0b78ba35e8",
+      "path": "Blueprint/D5/S3/Quantum/Semigroups/WuAlignedCubicOrbit.md",
+      "bytes": 4858,
+      "sha256": "aa7868f57a6c06a36fc1c9b2c8265377e115252ca3110a14df4f0d1be1fcca3e"
+    },
+    {
+      "repo": "/Users/macstudio/omega/trureturing-source-theories",
+      "commit": "d5927505341dd344fcdfaa698926507354e2c67b",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    {
+      "repo": "/Users/macstudio/omega/trureturing-source-theories",
+      "commit": "d5927505341dd344fcdfaa698926507354e2c67b",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md",
+      "bytes": 281300,
+      "sha256": "e779164a504342ba004c6c1fbbb21c6d109b1fed8d4fd3bd47601b5f29d971b1"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-post-0545-frontier-20261204/proof-cold-orbit-extension.txt",
+      "bytes": 17799,
+      "sha256": "5038123a4bba99ed347f0ab197b07aa12dfc8a00075b17afd5fcaba54d3b46b2"
+    }
+  ],
+  "external_source_excerpt_sha256": "15e3e9916fa48de9b2dc3f22db1afd93e38fd0d7a1e7823416f4dff777d2099b"
+}

@@ -1,0 +1,29 @@
+**Theorem 77.2 (Complete minimum of the actual orbit).** For the physical $M,B,\kappa$ of Lemma 77.1, put $\mu=\lambda_{\max}(M)$ and $h(\tau)=\tfrac14 B^T(\tau I-M)^{-2}B$ for $\tau>\mu$. If $B$ has a nonzero top-eigenspace component, or is orthogonal to that space and $\|\tfrac12(\mu I-M)^\dagger B\|>1$, there is a unique $\tau>\mu$ with $h(\tau)=1$, and
+
+$$
+\min_\theta F=\kappa-\tau-\tfrac14B^T(\tau I-M)^{-1}B,\qquad v_{\min}=-\tfrac12(\tau I-M)^{-1}B. \tag{77.4}
+$$
+
+Otherwise $B$ is orthogonal to the top eigenspace and $v_0=-\tfrac12(\mu I-M)^\dagger B$ has norm at most one. Then
+
+$$
+\min_\theta F=\kappa-\mu-\tfrac14B^T(\mu I-M)^\dagger B,\quad
+v_{\min}=v_0+z,\quad z\in\ker(\mu I-M),\quad\|z\|^2=1-\|v_0\|^2. \tag{77.5}
+$$
+
+The dagger is the Moore–Penrose inverse. This includes $B=0$, scalar $M$ and repeated eigenvalues. An attaining angle is $\theta=\tfrac12\operatorname{atan2}((v_{\min})_2,(v_{\min})_1)$ modulo $\pi$.
+
+Proof. For $Q=\tau I-M\succeq0$ and $B\in\operatorname{ran}Q$, completion of the square on the unit circle gives
+
+$$
+B^Tv-v^TMv=-\tau-\tfrac14B^TQ^\dagger B+(v+\tfrac12Q^\dagger B)^TQ(v+\tfrac12Q^\dagger B).
+$$
+
+For $\tau>\mu$, equality is attained precisely by (77.4) when $h(\tau)=1$. For nonzero $B$, $h$ strictly decreases to zero; its limit at $\mu$ is infinite if the top component is nonzero and otherwise is $\|v_0\|^2$. This proves the regular classification. In the remaining case set $\tau=\mu$; $v_0$ is perpendicular to the nontrivial kernel, which supplies exactly the remaining norm in (77.5). In an orthogonal eigenbasis with eigenvalues $\mu_1,\mu_2$ and coordinates $h_1,h_2$ of $B$, the regular secular polynomial is
+
+$$
+h_1^2(\tau-\mu_2)^2+h_2^2(\tau-\mu_1)^2=4(\tau-\mu_1)^2(\tau-\mu_2)^2.
+$$
+
+The exterior condition $\tau>\mu$ and the inverse-norm equation select its root; cleared-denominator endpoint roots are inadmissible.
+

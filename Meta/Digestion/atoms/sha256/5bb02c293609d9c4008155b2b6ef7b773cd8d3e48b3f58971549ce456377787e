@@ -1,0 +1,6 @@
+# Wu cubic signed cold spectral transfer — continuation III
+
+This volume continues [§76 of continuation II](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md#76-closed-occupation-1092000-by-same-state-physical-residual-confinement), whose 4,976 lines remain unchanged. It gives the actual cold-orbit minimum, an obstruction to occupation convexity, and three analytic continuations at root odds $(2,16)$. The exact inherited Theory revision is `d5927505341dd344fcdfaa698926507354e2c67b`. Earlier manuscript bytes, numbering, atom IDs, authorship and licenses are preserved.
+
+The machine format is `generic-v1`. Published bytes are append-only; corrections and additions follow the final append anchor. These are ordinary mathematical proofs relative to the explicit inherited inputs, with finite exact checks. Lean/kernel verification remains outstanding.
+
