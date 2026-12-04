@@ -1,0 +1,4 @@
+## 215. An open diagonal Hessian inequality and its conditional physical grouping reduction
+
+Keep fixed physical dimension $d$, constants $0<c\le C<\infty$, a reference density $B$ of marginal $Q$, and the common relative chart $cB\le T\le CB$ on $E=\operatorname{supp}B$. All reference densities in this section have marginal $Q$. Let $J=J^*$ be supported on $E$ with $\operatorname{Tr}_KJ=0$, and write $|J|_B=\|B^{-1/2}JB^{-1/2}\|$ using the supported inverse. The map $\Phi$ and the observable $S_{P,Q}$ use the same fixed retained $P,Q$ throughout a cell and its paths.
+

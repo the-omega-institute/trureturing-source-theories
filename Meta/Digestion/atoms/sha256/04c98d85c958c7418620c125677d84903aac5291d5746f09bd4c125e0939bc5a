@@ -1,0 +1,10 @@
+**Corollary 211.3 (Audited common-source quadratic budget).** In the physical block setup (201.1), assume matched probabilities $\alpha_j=\beta_j$ and a common retained source $\operatorname{Tr}_K\rho_j=P$ for every label. Use the single $S_{P,Q}$ of §210. Then
+
+$$
+\sum_j\beta_jd_S(T_j)^2\le\Delta,\qquad
+\sum_j\beta_jd_S(T_j)\le\sqrt\Delta.
+\tag{211.7}
+$$
+
+*Proof.* Under these hypotheses the true physical loss is exactly $\sum_j\beta_j[D(\rho_j\Vert T_j)-D(P\Vert Q)]$. Apply (210.6) blockwise, then Cauchy–Schwarz. All blocks use the same retained observable. Using different observables $S_{p_j,Q}$ would not prove this common-observable budget. $\square$
+

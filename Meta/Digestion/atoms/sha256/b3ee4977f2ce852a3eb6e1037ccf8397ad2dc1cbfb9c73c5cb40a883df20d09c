@@ -1,0 +1,17 @@
+## 210. Source elimination and the all-shift retained Schur complement
+
+Use real Hilbert spaces of Hermitian retained matrices with inner product $\operatorname{Re}\operatorname{Tr}(X^*Z)$. Let $\Pi_P$ be the support projection of $P$ and
+
+$$
+V_P=\{X=X^*:X=\Pi_PX\Pi_P\}.
+\tag{210.1}
+$$
+
+The target space of the following maps is the space of general complex retained matrices, regarded as a real Hilbert space:
+
+$$
+\mathcal B_uX=X-uK_uX\quad(X\in V_P),\qquad
+\mathcal C_uZ=ZK_u\quad(Z=Z^*).
+\tag{210.2}
+$$
+

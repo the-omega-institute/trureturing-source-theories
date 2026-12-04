@@ -1,0 +1,12 @@
+## 213. A physical obstruction to a finite fixed-shift Hessian bridge
+
+Define $S_4$ and $d_4$ by replacing each integral in (210.3) with the unweighted sum at $u=1,2,3,4$. Thus
+
+$$
+d_4(T)^2=\min_{X=X^*,\ X=\Pi_PX\Pi_P}
+\sum_{s=1}^4\|X-TK_s-sK_sX\|_2^2,
+\tag{213.1}
+$$
+
+with the supported tensor extension understood on the physical space.
+

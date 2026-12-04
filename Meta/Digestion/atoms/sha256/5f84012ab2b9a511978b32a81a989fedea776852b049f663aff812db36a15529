@@ -1,0 +1,47 @@
+**Proposition 212.1 (Two equal transverse eigenvalues).** Let $P=\operatorname{diag}(p,w)$ and $Q=\operatorname{diag}(a,b)$ with $p+w=a+b=1$ and all entries positive. Put $x=a/p$, $y=b/w$, and
+
+$$
+I(x,y)=\int_0^\infty\frac{du}{(1+u)(x+u)(y+u)},\qquad
+f(x)=\frac{\log x}{x-1},\quad f(1)=1.
+\tag{212.1}
+$$
+
+Then
+
+$$
+I(x,y)=\frac{f(x)-f(y)}{y-x},\qquad
+I(x,x)=-f'(x),\qquad I(1,1)=\frac12.
+\tag{212.2}
+$$
+
+On each normalized Hermitian Pauli direction $X_R/\sqrt2$, $Y_R/\sqrt2$, the eigenvalue of $S_{P,Q}$ is
+
+$$
+s(x,y)=\frac12\left[
+I(x,x)+I(y,y)-
+\frac{(x+y)^2 I(x,y)^2}{x^2I(x,x)+y^2I(y,y)}
+\right].
+\tag{212.3}
+$$
+
+Both diagonal eigenvalues are zero. Moreover $s(x,y)>0$ if $x\ne y$, while $s(x,x)=0$. For fixed $p,w>0$, as $b\downarrow0$ and $a=1-b$,
+
+$$
+s(a/p,b/w)\sim\frac{w}{2b}.
+\tag{212.4}
+$$
+
+*Proof.* Partial fractions give (212.2), with repeated-pole values obtained by continuity. In the common eigenbasis $K_u=\operatorname{diag}((x+u)^{-1},(y+u)^{-1})$. The off-diagonal residual coefficients for Hermitian $X,T$ are
+
+$$
+(E_u)_{01}=\frac{xX_{01}}{x+u}-\frac{T_{01}}{y+u},\qquad
+(E_u)_{10}=\frac{y\overline{X_{01}}}{y+u}-\frac{\overline{T_{01}}}{x+u}.
+\tag{212.5}
+$$
+
+Their integrated squared sum has source coefficient $x^2I(x,x)+y^2I(y,y)$, cross coefficient $(x+y)I(x,y)$, and reference coefficient $I(x,x)+I(y,y)$. Eliminate the complex scalar $X_{01}$ and use $|T_{01}|^2=1/2$ for a normalized Pauli direction. This gives (212.3). The residual vanishes identically for a nonzero off-diagonal coefficient only when $x=y$, proving strict positivity otherwise. Diagonal reference coefficients have zero residual by taking $X_{ii}=T_{ii}/x_i$.
+
+For the last assertion $y=b/w\downarrow0$ and $x\to1/p>0$. One has $I(y,y)\sim1/y$, $I(x,y)=O(\log(1/y))$, and $I(x,x)$ tends to a positive number. The denominator in the subtracted term in (212.3) stays bounded away from zero. Its subtraction is therefore $O(\log(1/y)^2)=o(1/y)$, yielding $s(x,y)\sim1/(2y)=w/(2b)$. $\square$
+
+This is retained spectral amplification of a rare reference coordinate relative to a fixed positive source weight. It explains a quantitative feature of the all-shift observable; it is not a substitute for its noncommuting construction.
+

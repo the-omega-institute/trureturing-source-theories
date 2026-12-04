@@ -1,0 +1,49 @@
+**Proposition 214.1 (Failure near a commuting retained pair without spectral collapse).** A constant uniform near commuting retained pairs cannot satisfy
+
+$$
+\|D^2\Phi(B)[H,J]\|_1\le C|J|_B d_{S_{P,Q}}(H)
+\tag{214.1}
+$$
+
+for arbitrary physical zero-marginal directions $H,J$, even with a fixed well-conditioned $Q$ and a fixed faithful product $B$.
+
+*Proof.* Set
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(2/3,1/3),\qquad P_e=I_2/2+(e/2)X_R,\qquad B=Q\otimes I_2/2,\\
+h=1/12,\qquad j=\sqrt2/6,\qquad
+H=hZ_R\otimes Z_K,\qquad J=jX_R\otimes Z_K.
+\end{gathered}
+\tag{214.2}
+$$
+
+Both directions have zero retained marginal; $\operatorname{Tr}_RH=0$, $|H|_B=1/2$, and $|J|_B=1$. Thus $H$ is also in the complement of the product-anchor assignment $T\mapsto Q\otimes\operatorname{Tr}_RT$. For $e\ne0$ the sufficient fiber is the product family, whereas at $e=0$ the diagonal direction $H$ belongs to the larger commuting fiber.
+
+For $e$ in a small fixed neighborhood of zero, $P_e$ and $Q$ are uniformly faithful. Formula (210.7) supplies a common integrable majorant for all Gram entries; dominated convergence and invertibility of $\mathsf A$ imply continuity of $S_{P_e,Q}$. Corollary 211.2 therefore gives
+
+$$
+d_{S_{P_e,Q}}(H)\longrightarrow0.
+\tag{214.3}
+$$
+
+The actual mixed Hessian has a nonzero limit. Write $a=2/3$, $b=1/3$, $l_0=(1/2)/a=3/4$, $l_1=(1/2)/b=3/2$. In a single environmental block, root differentiation at $D=\operatorname{diag}(a,b)$ solves $\sqrt D\,U_H+U_H\sqrt D=H$ and the analogous equation for $J$; the mixed derivative solves the equation with right side $-U_HU_J-U_JU_H$. The physical block $B=D/2$ and both environmental signs yield the off-diagonal coefficient
+
+$$
+\frac{jh(l_0-l_1)}{\sqrt{ab}(\sqrt a+\sqrt b)^2}
+=-\frac1{32(1+2\sqrt2/3)}.
+\tag{214.4}
+$$
+
+There are two identical Hermitian $2$ by $2$ off-diagonal blocks. Their full trace norms sum to
+
+$$
+\|D^2\Phi_{P_0}(B)[H,J]\|_1
+=\frac1{8(1+2\sqrt2/3)}>0.
+\tag{214.5}
+$$
+
+The ordinary benchmark is linear in $P_e$ and smooth in the reference near $B$. Its mixed Hessian is therefore continuous in $e$, so its norm stays bounded below for small nonzero $e$. Combining this with (214.3) contradicts (214.1). $\square$
+
+This failure has a different cause from §213: a direction becomes a sufficient-fiber tangent at commutation while its mixed curvature with another visible direction stays nonzero. It blocks a mechanical replacement of the displacement factor in (203.3) by $d_S$. It does not refute a diagonal Hessian estimate or the Jensen drift of actual cells.
+

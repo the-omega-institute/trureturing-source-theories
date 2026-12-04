@@ -1,0 +1,21 @@
+**Lemma 213.1 (The finite-shift distance is genuinely entropy controlled).** For retained qubits $d_4$ has the same linear kernel as $d_S$, and
+
+$$
+d_4(T)\le\sqrt{131072/3}\,\sqrt\Delta
+\tag{213.2}
+$$
+
+for every physical pair in (209.1).
+
+*Proof.* There are at most four active retained ratios. On the supported-source space multiplication of the residual by the active-pole denominator gives a polynomial of degree at most three; its highest coefficient cancels because $\Pi_PX=X$. Thus residual vanishing at four distinct shifts implies vanishing at all shifts. This proves equality of the kernels, also when fewer active poles occur.
+
+Let $G(s)=\langle E_s,\mathcal L_s^\dagger E_s\rangle$. Theorem 180.1, including both compression terms as in §209, gives $G(s)\le(4m^2 4^m/(3s))\Delta\le(16384/(3s))\Delta$ for $m\le4$. Since $\|E_s\|_2^2\le(1+s)G(s)$, and the actual source is admissible in (213.1),
+
+$$
+d_4(T)^2\le\frac{16384}{3}\sum_{s=1}^4\frac{1+s}{s}\,\Delta
+\le\frac{131072}{3}\Delta.
+\tag{213.3}
+$$
+
+This proves the stated, deliberately nonoptimal coefficient. $\square$
+

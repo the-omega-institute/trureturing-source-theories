@@ -1352,3 +1352,534 @@ The sufficient conditions in Theorems 202.1 and 204.1 differ, and the two obstru
 The ingredients inherited from earlier sections are Umegaki data processing, supported ordinary Petz equality, the retained-qubit recovery estimate already used in §193, the exact shifted defects of §180, and the finite-pole and root estimates of §§196–198. Elementary additions use Sylvester equations, ordered resolvent calculus, Schatten Hölder and finite-dimensional norm-ball packing. Petz equality is literature-attested; these particular extensions and comparison examples are repository-derived arguments. No literature-priority or external novelty claim is made, and no new native, Lean, freezing or coverage claim is made.
 
 ## 追加锚（本行以下为增补区）
+
+## 209. The full supported Sylvester identity on the physical space
+
+This batch continues §§201–208 at source revision `844c4634b5e5fe162f4703357b01c315e612a58f`. It adds an all-shift retained spectral quadratic form, its source-elimination formula and coefficient-one entropy bound, its exact zero fiber, a commuting rare-source formula, and two distinct physical Hessian obstructions. The diagonal Hessian bridge in §215 remains an open inequality; its grouping consequence is conditional. No existing manuscript bytes or atoms are revised.
+
+Let $R=\mathbb C^r$, let $K$ be finite dimensional, and use the actual channel $\mathcal N=\operatorname{Tr}_K$. Let $T,\rho$ be densities on $R\otimes K$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}T$. Set
+
+$$
+Q=\operatorname{Tr}_KT>0,\qquad P=\operatorname{Tr}_K\rho,\qquad
+\Delta=D(\rho\Vert T)-D(P\Vert Q).
+\tag{209.1}
+$$
+
+The retained source $P$, the physical source $\rho$, and the reference $T$ may be singular. Logarithms are natural, $\|\cdot\|_1$ is the full trace norm, and $\|\cdot\|_2$ is the Hilbert–Schmidt norm. A dagger denotes a Moore–Penrose inverse. Retained operators in physical products are tensored with $I_K$. Write $L_A(X)=AX$ and $R_A(X)=XA$.
+
+**Theorem 209.1 (Full supported physical identity).** For $u>0$ let $K_u$ be the unique solution of
+
+$$
+QK_u+uK_uP=P,
+\tag{209.2}
+$$
+
+and put $E_u=\rho-TK_u-uK_u\rho$ and $\mathcal L_u=L_T+uR_\rho$ on the full physical matrix space. Then
+
+$$
+\Delta=\int_0^\infty\langle E_u,\mathcal L_u^\dagger E_u\rangle_{\rm HS}\,du
+\ \ge\ \int_0^\infty\frac{\|E_u\|_2^2}{1+u}\,du.
+\tag{209.3}
+$$
+
+In particular the estimate divides by no positive eigenvalue of either physical state or retained marginal.
+
+*Proof.* Let $E$ be the support projection of $T$, and compress the physical channel to $E(R\otimes K)$, as in Theorem 180.1. Its adjoint sends a retained matrix $Z$ to $E(Z\otimes I_K)E$. The supported trial coefficient is therefore $H_u=EK_uE$. The $E,E$ block of the full $E_u$ is exactly the supported Sylvester residual of that theorem. The other three blocks are
+
+$$
+(E_u)_{E,E^\perp}=-TK_uE^\perp,\qquad
+(E_u)_{E^\perp,E}=-uE^\perp K_u\rho,\qquad
+(E_u)_{E^\perp,E^\perp}=0.
+\tag{209.4}
+$$
+
+The operator $\mathcal L_u$ preserves these four mutually orthogonal matrix blocks. On $E,E^\perp$ it is left multiplication by $T$, so the contribution of that residual block is
+
+$$
+\operatorname{Tr}(TK_uE^\perp K_u^*).
+\tag{209.5}
+$$
+
+On $E^\perp,E$ it is right multiplication by $u\rho$. The supported inverse gives contribution
+
+$$
+u\operatorname{Tr}(\rho K_u^*E^\perp K_u).
+\tag{209.6}
+$$
+
+Here the cancellation is $\rho\rho^\dagger\rho=\rho$, valid for a singular source. Expressions (209.5) and (209.6) are precisely the two compression Schwarz terms in Theorem 180.1: respectively the defects of the compressed adjoint at $K_uK_u^*$ and $K_u^*K_u$. Consequently the full-space quadratic is the sum of all three terms of its exact loss integrand. Integrating proves the equality in (209.3), with the normalization inherited from that theorem, rather than discarding either Schwarz term.
+
+Every displayed block is in the range of the corresponding block of $\mathcal L_u$. Thus $E_u\in\operatorname{ran}\mathcal L_u$. Since $T,\rho$ are densities, all positive eigenvalues of $\mathcal L_u$ are at most $\|T\|+u\|\rho\|\le1+u$. Its supported inverse therefore bounds its residual quadratic below by $\|E_u\|_2^2/(1+u)$. This proves the inequality, including both singular cases. $\square$
+
+## 210. Source elimination and the all-shift retained Schur complement
+
+Use real Hilbert spaces of Hermitian retained matrices with inner product $\operatorname{Re}\operatorname{Tr}(X^*Z)$. Let $\Pi_P$ be the support projection of $P$ and
+
+$$
+V_P=\{X=X^*:X=\Pi_PX\Pi_P\}.
+\tag{210.1}
+$$
+
+The target space of the following maps is the space of general complex retained matrices, regarded as a real Hilbert space:
+
+$$
+\mathcal B_uX=X-uK_uX\quad(X\in V_P),\qquad
+\mathcal C_uZ=ZK_u\quad(Z=Z^*).
+\tag{210.2}
+$$
+
+**Theorem 210.1 (All-shift source elimination and coefficient-one bound).** The finite Gram operators
+
+$$
+\begin{aligned}
+\mathsf A&=\int_0^\infty\mathcal B_u^*\mathcal B_u\,\frac{du}{1+u},&
+\mathsf J&=\int_0^\infty\mathcal B_u^*\mathcal C_u\,\frac{du}{1+u},\\
+\mathsf C&=\int_0^\infty\mathcal C_u^*\mathcal C_u\,\frac{du}{1+u},&
+S_{P,Q}&=\mathsf C-\mathsf J^*\mathsf A^{-1}\mathsf J
+\end{aligned}
+\tag{210.3}
+$$
+
+exist, $\mathsf A>0$ on $V_P$, and $S_{P,Q}\ge0$ on $\operatorname{Herm}(R)$. All adjoints here are real Hilbert-space adjoints. For a joint Hermitian $Z$ define
+
+$$
+d_S(Z)^2=\langle Z,(S_{P,Q}\otimes\operatorname{id}_{\operatorname{Herm}(K)})Z\rangle_{\rm HS}.
+\tag{210.4}
+$$
+
+The tensor product is between real Hermitian coefficient spaces. For every joint Hermitian $T$, irrespective of its positivity,
+
+$$
+d_S(T)^2=
+\min_{\substack{X=X^*\\X=(\Pi_P\otimes I)X(\Pi_P\otimes I)}}
+\int_0^\infty\|X-TK_u-uK_uX\|_2^2\,\frac{du}{1+u}.
+\tag{210.5}
+$$
+
+For the actual physical pair in (209.1),
+
+$$
+\boxed{d_S(T)\le\sqrt\Delta.}
+\tag{210.6}
+$$
+
+The coefficient one is valid in every finite dimension, uniformly in all positive spectra and physical support collapse. No optimality of this coefficient is asserted.
+
+*Proof.* In mixed eigenbases of $Q$ and $P$,
+
+$$
+\langle q_i|K_u|p_j\rangle=
+\begin{cases}
+\langle q_i|p_j\rangle/(u+q_i/p_j),&p_j>0,\\
+0,&p_j=0.
+\end{cases}
+\tag{210.7}
+$$
+
+In particular $K_u\Pi_P=K_u$ and $uK_u\to\Pi_P$. The maps $\mathcal C_u$ and $\mathcal B_u|_{V_P}$ are $O(u^{-1})$ at infinity and bounded near zero; the latter assertion uses $Q>0$, without a uniform lower eigenvalue assumption. Thus the integrals in (210.3) converge. Since $\mathcal B_0X=X$ on $V_P$, integration on a sufficiently small positive interval gives $\mathsf A>0$.
+
+For a retained Hermitian $Z$, expand the least-squares functional as
+
+$$
+\langle X,\mathsf AX\rangle-2\langle X,\mathsf JZ\rangle+
+\langle Z,\mathsf CZ\rangle.
+\tag{210.8}
+$$
+
+Its unique minimizer is $X_* =\mathsf A^{-1}\mathsf JZ$, with minimum $\langle Z,S_{P,Q}Z\rangle$. This also proves positivity of the Schur complement. Expand a joint Hermitian in a real Hilbert–Schmidt orthonormal Hermitian basis of $K$. Its coefficients on $R$ are Hermitian, and the supported-source constraint holds coefficient by coefficient. The squared norm separates in that basis, proving (210.5). No complex-linear extension of an adjoint on $V_P$ is assumed.
+
+The actual positive source satisfies $\rho=(\Pi_P\otimes I)\rho(\Pi_P\otimes I)$: positivity and the zero expectation of $I-\Pi_P$ in its marginal imply this support statement. It is therefore an admissible competitor in (210.5). Apply (209.3) to obtain (210.6). The minimizer used for elimination need not be positive or normalized; no claim identifies it as a decoder or substitutes it for the actual source. $\square$
+
+If $G_a$ is a real orthonormal Hermitian eigenbasis of $S_{P,Q}$ with eigenvalues $s_a\ge0$, the observable has the explicit form
+
+$$
+d_S(Z)^2=\sum_a s_a
+\left\|\operatorname{Tr}_R[(G_a\otimes I_K)Z]\right\|_2^2.
+\tag{210.9}
+$$
+
+It depends only on $P,Q$, not on an unknown physical source. Its matrix has size $r^2$; in particular it has four rows for a retained qubit. By (210.7), its entries are integrals of finite-pole rational functions, computable by scalar partial fractions, eigenvalues and logarithms, with continuous repeated-pole limits. This finite spectral computation retains the whole positive shift axis.
+
+## 211. The exact zero fiber, including singular source and reference
+
+For fixed $P,Q$ define the ordinary return
+
+$$
+\Phi(A)=\sqrt A\,(Q^{-1/2}PQ^{-1/2}\otimes I_K)\sqrt A.
+\tag{211.1}
+$$
+
+Let $\mathcal F_{P,Q}$ be the densities $A$ with marginal $Q$ for which $\operatorname{Tr}_K\Phi(A)=P$ and $D(\Phi(A)\Vert A)=D(P\Vert Q)$. This is the ordinary sufficient-reference fiber used in §§203–205. Its equality characterization is the known Petz theorem; the retained-qubit classification of §205 reuses the known sufficient-experiment structure associated with Petz and Koashi–Imoto. These inherited classifications are not claimed as new results of this batch.
+
+**Theorem 211.1 (Exact zero fiber of the spectral observable).** For any positive reference density $T$ of marginal $Q$,
+
+$$
+d_S(T)=0\quad\Longleftrightarrow\quad T\in\mathcal F_{P,Q}.
+\tag{211.2}
+$$
+
+For every joint Hermitian $Z$,
+
+$$
+\inf_{A\in\mathcal F_{P,Q}}d_S(Z-A)=d_S(Z).
+\tag{211.3}
+$$
+
+Consequently (210.6) is a weighted seminorm distance-to-fiber estimate. Neither (211.2) nor (211.3) asserts ordinary trace-norm proximity to that fiber.
+
+*Proof.* If $A\in\mathcal F_{P,Q}$, its actual source $\Phi(A)$ has zero loss. Equation (209.3) makes its full residual vanish at every positive shift, hence $d_S(A)=0$. The fiber is nonempty: $Q\otimes\tau$ belongs to it for any environmental density $\tau$. The triangle inequality for a seminorm now gives $d_S(Z-A)=d_S(Z)$ for every such $A$, proving (211.3).
+
+Conversely suppose $T\ge0$ has marginal $Q$ and $d_S(T)=0$. The unique minimizing $X$ in (210.5) has residual zero almost everywhere. Continuity on $u>0$ makes it zero everywhere. Taking $u\downarrow0$ in (209.2) and in this residual identity gives $X=T(Q^{-1}P\otimes I)$.
+
+Write, with identities on $K$ implicit,
+
+$$
+B'=Q^{-1/2}TQ^{-1/2},\qquad L=Q^{-1/2}PQ^{-1/2},\qquad
+Q^{-1/2}XQ^{-1/2}=B'L.
+\tag{211.4}
+$$
+
+Both $B'$ and $L$ are positive. The Hermiticity of $X$ makes $B'L$ Hermitian, so $B'L=LB'\ge0$. Hence $X\ge0$. Also $\operatorname{Tr}_KX=QQ^{-1}P=P$ and $\operatorname{Tr}X=1$. Commutation implies $\ker B'\subseteq\ker(B'L)$. Congruence by the same invertible retained $Q^{1/2}$ preserves this kernel inclusion, giving $\operatorname{supp}X\subseteq\operatorname{supp}T$.
+
+Thus $(X,T)$ is an actual supported positive pair with the correct marginals, even when $P$ or $T$ is singular. Its full residual is zero, so (209.3) gives zero entropy loss. The supported Petz equality theorem identifies $X=\Phi(T)$, proving $T\in\mathcal F_{P,Q}$. $\square$
+
+**Corollary 211.2 (Retained-qubit linear kernels).** For a retained qubit,
+
+$$
+\ker S_{P,Q}=
+\begin{cases}
+\operatorname{Herm}(R),&P=Q,\\
+\text{the real diagonal retained algebra in the common eigenbasis},&[P,Q]=0,\ P\ne Q,\\
+\mathbb RQ,&[P,Q]\ne0.
+\end{cases}
+\tag{211.5}
+$$
+
+*Proof.* For $P=Q$, $K_u=I/(1+u)$, and the source choice $X=Z$ makes (210.5) zero for every retained Hermitian $Z$. For the other cases the reverse inclusions follow by applying the families of Theorem 205.1, or by direct substitution in the residual.
+
+To prove these are the full linear kernels, take $Z\in\ker S_{P,Q}$ and its minimizing coefficient $X_Z\in V_P$. Introduce one environmental sign qubit and the pair
+
+$$
+T_t=Q\otimes I_2/2+tZ\otimes Z_K,\qquad
+\rho_t=P\otimes I_2/2+tX_Z\otimes Z_K.
+\tag{211.6}
+$$
+
+For sufficiently small $|t|$ both are positive densities with retained margins $Q,P$; positivity of the source is taken on $\Pi_P\otimes\mathbb C^2$. Their full residual vanishes. Theorem 211.1 and the known classification in Theorem 205.1 force $Z$ to be diagonal in the commuting unequal case, and proportional to $Q$ in the noncommuting case. This perturbation argument also covers singular $P$. It transfers the known nonlinear fiber classification to the full linear kernel, rather than asserting the classification as a new contribution. $\square$
+
+**Corollary 211.3 (Audited common-source quadratic budget).** In the physical block setup (201.1), assume matched probabilities $\alpha_j=\beta_j$ and a common retained source $\operatorname{Tr}_K\rho_j=P$ for every label. Use the single $S_{P,Q}$ of §210. Then
+
+$$
+\sum_j\beta_jd_S(T_j)^2\le\Delta,\qquad
+\sum_j\beta_jd_S(T_j)\le\sqrt\Delta.
+\tag{211.7}
+$$
+
+*Proof.* Under these hypotheses the true physical loss is exactly $\sum_j\beta_j[D(\rho_j\Vert T_j)-D(P\Vert Q)]$. Apply (210.6) blockwise, then Cauchy–Schwarz. All blocks use the same retained observable. Using different observables $S_{p_j,Q}$ would not prove this common-observable budget. $\square$
+
+## 212. A closed commuting formula and rare-source amplification
+
+**Proposition 212.1 (Two equal transverse eigenvalues).** Let $P=\operatorname{diag}(p,w)$ and $Q=\operatorname{diag}(a,b)$ with $p+w=a+b=1$ and all entries positive. Put $x=a/p$, $y=b/w$, and
+
+$$
+I(x,y)=\int_0^\infty\frac{du}{(1+u)(x+u)(y+u)},\qquad
+f(x)=\frac{\log x}{x-1},\quad f(1)=1.
+\tag{212.1}
+$$
+
+Then
+
+$$
+I(x,y)=\frac{f(x)-f(y)}{y-x},\qquad
+I(x,x)=-f'(x),\qquad I(1,1)=\frac12.
+\tag{212.2}
+$$
+
+On each normalized Hermitian Pauli direction $X_R/\sqrt2$, $Y_R/\sqrt2$, the eigenvalue of $S_{P,Q}$ is
+
+$$
+s(x,y)=\frac12\left[
+I(x,x)+I(y,y)-
+\frac{(x+y)^2 I(x,y)^2}{x^2I(x,x)+y^2I(y,y)}
+\right].
+\tag{212.3}
+$$
+
+Both diagonal eigenvalues are zero. Moreover $s(x,y)>0$ if $x\ne y$, while $s(x,x)=0$. For fixed $p,w>0$, as $b\downarrow0$ and $a=1-b$,
+
+$$
+s(a/p,b/w)\sim\frac{w}{2b}.
+\tag{212.4}
+$$
+
+*Proof.* Partial fractions give (212.2), with repeated-pole values obtained by continuity. In the common eigenbasis $K_u=\operatorname{diag}((x+u)^{-1},(y+u)^{-1})$. The off-diagonal residual coefficients for Hermitian $X,T$ are
+
+$$
+(E_u)_{01}=\frac{xX_{01}}{x+u}-\frac{T_{01}}{y+u},\qquad
+(E_u)_{10}=\frac{y\overline{X_{01}}}{y+u}-\frac{\overline{T_{01}}}{x+u}.
+\tag{212.5}
+$$
+
+Their integrated squared sum has source coefficient $x^2I(x,x)+y^2I(y,y)$, cross coefficient $(x+y)I(x,y)$, and reference coefficient $I(x,x)+I(y,y)$. Eliminate the complex scalar $X_{01}$ and use $|T_{01}|^2=1/2$ for a normalized Pauli direction. This gives (212.3). The residual vanishes identically for a nonzero off-diagonal coefficient only when $x=y$, proving strict positivity otherwise. Diagonal reference coefficients have zero residual by taking $X_{ii}=T_{ii}/x_i$.
+
+For the last assertion $y=b/w\downarrow0$ and $x\to1/p>0$. One has $I(y,y)\sim1/y$, $I(x,y)=O(\log(1/y))$, and $I(x,x)$ tends to a positive number. The denominator in the subtracted term in (212.3) stays bounded away from zero. Its subtraction is therefore $O(\log(1/y)^2)=o(1/y)$, yielding $s(x,y)\sim1/(2y)=w/(2b)$. $\square$
+
+This is retained spectral amplification of a rare reference coordinate relative to a fixed positive source weight. It explains a quantitative feature of the all-shift observable; it is not a substitute for its noncommuting construction.
+
+## 213. A physical obstruction to a finite fixed-shift Hessian bridge
+
+Define $S_4$ and $d_4$ by replacing each integral in (210.3) with the unweighted sum at $u=1,2,3,4$. Thus
+
+$$
+d_4(T)^2=\min_{X=X^*,\ X=\Pi_PX\Pi_P}
+\sum_{s=1}^4\|X-TK_s-sK_sX\|_2^2,
+\tag{213.1}
+$$
+
+with the supported tensor extension understood on the physical space.
+
+**Lemma 213.1 (The finite-shift distance is genuinely entropy controlled).** For retained qubits $d_4$ has the same linear kernel as $d_S$, and
+
+$$
+d_4(T)\le\sqrt{131072/3}\,\sqrt\Delta
+\tag{213.2}
+$$
+
+for every physical pair in (209.1).
+
+*Proof.* There are at most four active retained ratios. On the supported-source space multiplication of the residual by the active-pole denominator gives a polynomial of degree at most three; its highest coefficient cancels because $\Pi_PX=X$. Thus residual vanishing at four distinct shifts implies vanishing at all shifts. This proves equality of the kernels, also when fewer active poles occur.
+
+Let $G(s)=\langle E_s,\mathcal L_s^\dagger E_s\rangle$. Theorem 180.1, including both compression terms as in §209, gives $G(s)\le(4m^2 4^m/(3s))\Delta\le(16384/(3s))\Delta$ for $m\le4$. Since $\|E_s\|_2^2\le(1+s)G(s)$, and the actual source is admissible in (213.1),
+
+$$
+d_4(T)^2\le\frac{16384}{3}\sum_{s=1}^4\frac{1+s}{s}\,\Delta
+\le\frac{131072}{3}\Delta.
+\tag{213.3}
+$$
+
+This proves the stated, deliberately nonoptimal coefficient. $\square$
+
+**Proposition 213.2 (Failure under support collapse and vanishing actual loss).** No spectrum-independent constant can make
+
+$$
+\|W_b\|_1\le C u\sum_{j\in b}\lambda_jd_4(T_j)
+\tag{213.4}
+$$
+
+hold for all physical relative-radius-$u$ cells, with $W_b$ the actual ordinary benchmark drift of (201.3). This fails for faithful, near-commuting retained pairs and faithful physical states in a uniform relative chart, including sequences with $\Delta\downarrow0$.
+
+*Proof.* Use Pauli matrices $X_R,Z_K$ on retained and environmental qubits. Fix $p,w>0$, $p+w=1$, and for small $q>0$ put
+
+$$
+\begin{gathered}
+b=q,\quad a=1-q,\quad Q_q=\operatorname{diag}(a,b),\quad
+P_q=\operatorname{diag}(p,w)+(q^4/2)X_R,\\
+B=Q_q\otimes I_2/2,\qquad H=(\sqrt{ab}/2)X_R\otimes Z_K,\\
+T_\pm=B\pm tH,\qquad \beta_\pm=\alpha_\pm=1/2,\qquad
+\rho_\pm=P_q\otimes I_2/2,\qquad 0<t<1/2.
+\end{gathered}
+\tag{213.5}
+$$
+
+The actual channel traces out both the environment and the label. These are faithful densities with retained margins $Q_q,P_q$; $\operatorname{Tr}_KH=\operatorname{Tr}_RH=0$, $|H|_B=1$, and $(1-t)B\le T_\pm\le(1+t)B$. The cell mean is $S_b=B$, with relative radius $u=t$. Its product anchor is the actual sufficient reference $B$. The retained pair is noncommuting for small $q$, with commutator $O(q^4)$, and its physical reference minima collapse.
+
+The product $B$ lies in the zero fiber of both seminorms. The mixed-basis formula (210.7) gives $\|K_s\|\le\|K_s\|_2\le\sqrt2/s$. Choosing zero source coefficient for $H$ in (213.1) therefore yields
+
+$$
+d_4(T_\pm)=t d_4(H)
+\le t\left(2\sum_{s=1}^4s^{-2}\right)^{1/2}\|H\|_2
+=O(t\sqrt q).
+\tag{213.6}
+$$
+
+Let $P_0=\operatorname{diag}(p,w)$. In an environmental sign block the reference is $\frac12\begin{pmatrix}a&\pm t\sqrt{ab}\\\pm t\sqrt{ab}&b\end{pmatrix}$. For a positive $2$ by $2$ matrix $M$ use $\sqrt M=(M+\sqrt{\det M}I)/\sqrt{\operatorname{Tr}M+2\sqrt{\det M}}$. Multiplication by $\operatorname{diag}(p/a,w/b)$ between the two roots, and cancellation of the sign-odd terms, gives exactly
+
+$$
+\left\|\frac{\Phi_{P_0}(T_+)+\Phi_{P_0}(T_-)}2-P_0\otimes I_2/2\right\|_1
+=\frac{2t^2|a-p|}{1+2\sqrt{ab}\sqrt{1-t^2}}.
+\tag{213.7}
+$$
+
+The notation $\Phi_{P_0}$ specifies the fixed source in (211.1). For the actual $P_q$, the extra off-diagonal source contributes only off-diagonal retained entries to this drift. Pairing the drift with $Z_R\otimes I_K$ therefore retains the magnitude in (213.7). Since that observable has operator norm one,
+
+$$
+\|W_b(P_q)\|_1\ge\frac{2t^2|a-p|}{1+2\sqrt{ab}\sqrt{1-t^2}}.
+\tag{213.8}
+$$
+
+Here the truly recomputed cell return is $\Phi_{P_q}(S_b)=\Phi_{P_q}(B)=P_q\otimes I_2/2$. It has not been replaced by the grouped un-recomputed return. The left side of (213.4) is of order $t^2$, while its proposed right side is $O(t^2\sqrt q)$.
+
+To see this at vanishing actual loss, take $t=q$. Set $D=\operatorname{diag}(a,b)$ and $J_0=\sqrt{ab}X_R$. Environmental sign cancellation removes the off-diagonal $P_q$ term from the logarithmic trace. The ordered resolvent remainder for $\log(D\pm tJ_0)$ gives
+
+$$
+\frac{t^2 E_q}{1+t}\le\Delta_q\le\frac{t^2 E_q}{1-t},\qquad
+E_q=ab\int_0^\infty\left[
+\frac{p}{(a+v)^2(b+v)}+
+\frac{w}{(b+v)^2(a+v)}\right]dv.
+\tag{213.9}
+$$
+
+For completeness, use $R_v=(D+vI)^{-1}$ and $A_{\pm,v}=D\pm tJ_0+vI$. The exact expansion
+$A_{\pm,v}^{-1}=R_v\mp tR_vJ_0R_v+t^2R_vJ_0A_{\pm,v}^{-1}J_0R_v$
+has a positive quadratic remainder. Since $(1-t)(D+vI)\le A_{\pm,v}\le(1+t)(D+vI)$, its middle inverse is between $R_v/(1+t)$ and $R_v/(1-t)$. Integrating and tracing with $P_0$ proves (213.9).
+
+The $p$ contribution to $E_q$ is $O(b\log(1/b))$. In the $w$ contribution substitute $v=bz$: it becomes
+$aw\int_0^\infty[(1+z)^2(a+bz)]^{-1}dz\to w$
+by domination by $w(1+z)^{-2}$. Hence $\Delta_q\sim wq^2$. By (213.8), $\|W_b\|_1\ge(2w+o(1))q^2$, whereas (213.4) would give $O(q^{5/2})$. This refutes that bridge using the actual physical loss. $\square$
+
+The same computation at the commuting source $P_0$ gives
+
+$$
+\|D^2\Phi_{P_0}(B)[H,H]\|_1=
+\frac{4|a-p|}{1+2\sqrt{ab}}\longrightarrow4w,
+\qquad d_4(H)=O(\sqrt q).
+\tag{213.10}
+$$
+
+In contrast the all-shift metric corrects this particular deficiency: $\|H\|_2^2=ab$, so (212.3)–(212.4) give
+
+$$
+d_{S_{P_0,Q_q}}(H)^2=ab\,s(a/p,b/w)\longrightarrow w/2.
+\tag{213.11}
+$$
+
+This obstruction concerns (213.4), not physical grouping impossibility. Two singleton cells decode exactly, and a scale $u\sqrt\Delta$ is compatible with (213.8).
+
+## 214. A separate obstruction to the one-factor all-shift mixed Hessian
+
+**Proposition 214.1 (Failure near a commuting retained pair without spectral collapse).** A constant uniform near commuting retained pairs cannot satisfy
+
+$$
+\|D^2\Phi(B)[H,J]\|_1\le C|J|_B d_{S_{P,Q}}(H)
+\tag{214.1}
+$$
+
+for arbitrary physical zero-marginal directions $H,J$, even with a fixed well-conditioned $Q$ and a fixed faithful product $B$.
+
+*Proof.* Set
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(2/3,1/3),\qquad P_e=I_2/2+(e/2)X_R,\qquad B=Q\otimes I_2/2,\\
+h=1/12,\qquad j=\sqrt2/6,\qquad
+H=hZ_R\otimes Z_K,\qquad J=jX_R\otimes Z_K.
+\end{gathered}
+\tag{214.2}
+$$
+
+Both directions have zero retained marginal; $\operatorname{Tr}_RH=0$, $|H|_B=1/2$, and $|J|_B=1$. Thus $H$ is also in the complement of the product-anchor assignment $T\mapsto Q\otimes\operatorname{Tr}_RT$. For $e\ne0$ the sufficient fiber is the product family, whereas at $e=0$ the diagonal direction $H$ belongs to the larger commuting fiber.
+
+For $e$ in a small fixed neighborhood of zero, $P_e$ and $Q$ are uniformly faithful. Formula (210.7) supplies a common integrable majorant for all Gram entries; dominated convergence and invertibility of $\mathsf A$ imply continuity of $S_{P_e,Q}$. Corollary 211.2 therefore gives
+
+$$
+d_{S_{P_e,Q}}(H)\longrightarrow0.
+\tag{214.3}
+$$
+
+The actual mixed Hessian has a nonzero limit. Write $a=2/3$, $b=1/3$, $l_0=(1/2)/a=3/4$, $l_1=(1/2)/b=3/2$. In a single environmental block, root differentiation at $D=\operatorname{diag}(a,b)$ solves $\sqrt D\,U_H+U_H\sqrt D=H$ and the analogous equation for $J$; the mixed derivative solves the equation with right side $-U_HU_J-U_JU_H$. The physical block $B=D/2$ and both environmental signs yield the off-diagonal coefficient
+
+$$
+\frac{jh(l_0-l_1)}{\sqrt{ab}(\sqrt a+\sqrt b)^2}
+=-\frac1{32(1+2\sqrt2/3)}.
+\tag{214.4}
+$$
+
+There are two identical Hermitian $2$ by $2$ off-diagonal blocks. Their full trace norms sum to
+
+$$
+\|D^2\Phi_{P_0}(B)[H,J]\|_1
+=\frac1{8(1+2\sqrt2/3)}>0.
+\tag{214.5}
+$$
+
+The ordinary benchmark is linear in $P_e$ and smooth in the reference near $B$. Its mixed Hessian is therefore continuous in $e$, so its norm stays bounded below for small nonzero $e$. Combining this with (214.3) contradicts (214.1). $\square$
+
+This failure has a different cause from §213: a direction becomes a sufficient-fiber tangent at commutation while its mixed curvature with another visible direction stays nonzero. It blocks a mechanical replacement of the displacement factor in (203.3) by $d_S$. It does not refute a diagonal Hessian estimate or the Jensen drift of actual cells.
+
+## 215. An open diagonal Hessian inequality and its conditional physical grouping reduction
+
+Keep fixed physical dimension $d$, constants $0<c\le C<\infty$, a reference density $B$ of marginal $Q$, and the common relative chart $cB\le T\le CB$ on $E=\operatorname{supp}B$. All reference densities in this section have marginal $Q$. Let $J=J^*$ be supported on $E$ with $\operatorname{Tr}_KJ=0$, and write $|J|_B=\|B^{-1/2}JB^{-1/2}\|$ using the supported inverse. The map $\Phi$ and the observable $S_{P,Q}$ use the same fixed retained $P,Q$ throughout a cell and its paths.
+
+**Open inequality 215.1 (Diagonal Hessian bridge).** The proposed estimate is
+
+$$
+\boxed{
+\|D^2\Phi(T)[J,J]\|_1\le K_{d,c,C}
+\left(|J|_B d_S(J)+|J|_B^2d_S(T)\right).
+}
+\tag{215.1}
+$$
+
+It remains unproved. The desired constant is uniform in faithful $Q$, in $P$ at least in a faithful neighborhood of commuting pairs, and in all positive spectra of $B,T$. Lemma 203.1 and Theorem 210.1 do not prove it. The second term allows the base point itself to be transverse. Proposition 214.1 concerns independently chosen directions and therefore does not disprove (215.1).
+
+**Proposition 215.2 (Conditional common-source actual-drift bound).** Assume (215.1). Take precisely the matched-weight, common-retained-source data of Corollary 211.3, with all $T_j$ in the above chart. For an occupied cell use the normalized probabilities and actual mean
+
+$$
+\beta_b=\sum_{j\in b}\beta_j,\qquad
+\lambda_j=\beta_j/\beta_b,\qquad S_b=\sum_{j\in b}\lambda_jT_j,\qquad
+D_j=T_j-S_b,\qquad \max_{j\in b}|D_j|_B\le r.
+\tag{215.2}
+$$
+
+The actual recomputed ordinary benchmark is $\widehat Y_b=\Phi(S_b)$, and the normalized drift is $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b)$. Then
+
+$$
+\begin{aligned}
+\|W_b\|_1\le K_{d,c,C}\left[
+\left(\frac r2+\frac{r^2}{6}\right)\sum_{j\in b}\lambda_jd_S(D_j)
++\frac{r^2}{2}d_S(S_b)\right],
+\end{aligned}
+\tag{215.3}
+$$
+
+and
+
+$$
+\sum_b\beta_b\|W_b\|_1\le
+K_{d,c,C}\left(\frac r2+\frac{2r^2}{3}\right)\sqrt\Delta.
+\tag{215.4}
+$$
+
+These are conditional conclusions in the stated common relative chart and common-source scope.
+
+*Proof.* Every path point $S_b+tD_j$ stays in the chart. Taylor's formula with integral remainder and $\sum_j\lambda_jD_j=0$ gives the exact physical identity
+
+$$
+W_b=\sum_{j\in b}\lambda_j\int_0^1(1-t)
+D^2\Phi(S_b+tD_j)[D_j,D_j],dt.
+\tag{215.5}
+$$
+
+The first derivative cancels at the actual mean $S_b$; no anchor has replaced that mean. By the seminorm triangle inequality,
+$d_S(S_b+tD_j)\le d_S(S_b)+td_S(D_j)$.
+Apply the assumed (215.1), $|D_j|_B\le r$, and
+$\int_0^1(1-t)dt=1/2$, $\int_0^1t(1-t)dt=1/6$.
+This yields (215.3).
+
+Because $d_S$ is induced by a positive quadratic form and the cell mean is its actual probability mean,
+
+$$
+\sum_{j\in b}\lambda_jd_S(D_j)^2+d_S(S_b)^2
+=\sum_{j\in b}\lambda_jd_S(T_j)^2.
+\tag{215.6}
+$$
+
+Cauchy–Schwarz with the actual probabilities $\beta_b\lambda_j$ and $\beta_b$, followed by (211.7), bounds each of $\sum_b\beta_b\sum_j\lambda_jd_S(D_j)$ and $\sum_b\beta_bd_S(S_b)$ by $\sqrt\Delta$. Insert these in (215.3); the quadratic coefficient is $1/6+1/2=2/3$. This proves (215.4). $\square$
+
+In fixed dimension the relative chart is bounded in its relative operator coordinates. Finite relative nets give bounded cell counts and arbitrarily small $r$, with constants depending on $d,c,C,r$. Refining by the signed physical residual partition of Lemma 201.2 preserves the radius bound. Conditional on (215.1), (215.4) then controls the actual second-order benchmark drift in Lemma 201.1; Lemma 193.3 controls the conjugation term at order $r\sqrt\Delta$, and the residual partition controls its signed residual term. This is the route to physical grouping in that chart, not a completed grouping theorem.
+
+The audited deduction above assumes matched source/reference probabilities and the same retained source $P$ in every block. It neither substitutes $p_j$ for $P$ nor infers a common-observable budget from the signed residual estimate alone. It makes no unconditional heterogeneous-source grouping claim, no assertion outside a common chart, and no tensor squared-error tail assertion.
+
+## 216. Provenance, independent audit and formalization scope
+
+The input is the owner's ordinary mathematical proof `proof.txt`, dated 2026-12-04, and the independent Pro audit `oracle-audit.txt`, with receipt task `e0851912-6721-4b69-bf50-c4cbea056f2d`, observed model `gpt_6_pro` and effort `pro`. The audit returned PASS for the supported identity, spectral construction, coefficient-one estimate, exact zero fiber, commuting formula and both physical obstructions, and explicitly left the diagonal Hessian estimate open. Its upstream-normalization qualification is addressed here by reading the full three-term Theorem 180.1 and matching both compression terms in (209.5)–(209.6).
+
+The audit request snapshot and the current proof file differ: the latter adds a likelihood-normalized heterogeneous common-observable budget and its further conditional consequence after the audited common-source version. This publication retains the audited matched-weight common-$P$ grouping reduction of §215. It does not represent the later extension as Pro-audited or silently expand this batch's grouping scope. The core supported identity and spectral theorems do not require a common-source block hypothesis.
+
+The production context is the persistent proof workspace, followed by the source repository's `theory-volume-template` and `codex-theory-ingest` skills. The finite-matrix replay in `verify.py` and its `verification.json` corroborate supported and singular examples, the commuting eigenvalue, actual loss and benchmark drift, and the mixed-Hessian limit. Numerical replay supplies checks, not the proofs of the uniform assertions.
+
+Petz equality and the Petz/Koashi–Imoto sufficient-experiment classification are inherited literature results, reused through Theorem 180.1 and §205. The repository-derived additions are the retained all-shift Schur complement, its source-elimination identity and quantitative entropy control, the explicit commuting transverse weight, and the two bridge obstructions. No external priority claim is made. Neither ordinary review nor a source-ledger record asserts Lean verification, frozen coverage, or official formal acceptance.
+
+Formalization may register the proved statements in §§209–214 and the explicitly conditional Proposition 215.2. Open inequality 215.1 must remain outstanding; it is not a proved bridge or an admission criterion for publishing the completed results. This batch claims no general grouping impossibility, no strict score-above-six seed and no sharp-six theorem. Further Hessian research is independent of the completed spectral theory contribution.
+
+## 追加锚（本行以下为增补区）

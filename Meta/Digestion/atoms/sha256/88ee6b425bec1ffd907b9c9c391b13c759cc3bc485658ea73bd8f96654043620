@@ -1,0 +1,86 @@
+**Proposition 213.2 (Failure under support collapse and vanishing actual loss).** No spectrum-independent constant can make
+
+$$
+\|W_b\|_1\le C u\sum_{j\in b}\lambda_jd_4(T_j)
+\tag{213.4}
+$$
+
+hold for all physical relative-radius-$u$ cells, with $W_b$ the actual ordinary benchmark drift of (201.3). This fails for faithful, near-commuting retained pairs and faithful physical states in a uniform relative chart, including sequences with $\Delta\downarrow0$.
+
+*Proof.* Use Pauli matrices $X_R,Z_K$ on retained and environmental qubits. Fix $p,w>0$, $p+w=1$, and for small $q>0$ put
+
+$$
+\begin{gathered}
+b=q,\quad a=1-q,\quad Q_q=\operatorname{diag}(a,b),\quad
+P_q=\operatorname{diag}(p,w)+(q^4/2)X_R,\\
+B=Q_q\otimes I_2/2,\qquad H=(\sqrt{ab}/2)X_R\otimes Z_K,\\
+T_\pm=B\pm tH,\qquad \beta_\pm=\alpha_\pm=1/2,\qquad
+\rho_\pm=P_q\otimes I_2/2,\qquad 0<t<1/2.
+\end{gathered}
+\tag{213.5}
+$$
+
+The actual channel traces out both the environment and the label. These are faithful densities with retained margins $Q_q,P_q$; $\operatorname{Tr}_KH=\operatorname{Tr}_RH=0$, $|H|_B=1$, and $(1-t)B\le T_\pm\le(1+t)B$. The cell mean is $S_b=B$, with relative radius $u=t$. Its product anchor is the actual sufficient reference $B$. The retained pair is noncommuting for small $q$, with commutator $O(q^4)$, and its physical reference minima collapse.
+
+The product $B$ lies in the zero fiber of both seminorms. The mixed-basis formula (210.7) gives $\|K_s\|\le\|K_s\|_2\le\sqrt2/s$. Choosing zero source coefficient for $H$ in (213.1) therefore yields
+
+$$
+d_4(T_\pm)=t d_4(H)
+\le t\left(2\sum_{s=1}^4s^{-2}\right)^{1/2}\|H\|_2
+=O(t\sqrt q).
+\tag{213.6}
+$$
+
+Let $P_0=\operatorname{diag}(p,w)$. In an environmental sign block the reference is $\frac12\begin{pmatrix}a&\pm t\sqrt{ab}\\\pm t\sqrt{ab}&b\end{pmatrix}$. For a positive $2$ by $2$ matrix $M$ use $\sqrt M=(M+\sqrt{\det M}I)/\sqrt{\operatorname{Tr}M+2\sqrt{\det M}}$. Multiplication by $\operatorname{diag}(p/a,w/b)$ between the two roots, and cancellation of the sign-odd terms, gives exactly
+
+$$
+\left\|\frac{\Phi_{P_0}(T_+)+\Phi_{P_0}(T_-)}2-P_0\otimes I_2/2\right\|_1
+=\frac{2t^2|a-p|}{1+2\sqrt{ab}\sqrt{1-t^2}}.
+\tag{213.7}
+$$
+
+The notation $\Phi_{P_0}$ specifies the fixed source in (211.1). For the actual $P_q$, the extra off-diagonal source contributes only off-diagonal retained entries to this drift. Pairing the drift with $Z_R\otimes I_K$ therefore retains the magnitude in (213.7). Since that observable has operator norm one,
+
+$$
+\|W_b(P_q)\|_1\ge\frac{2t^2|a-p|}{1+2\sqrt{ab}\sqrt{1-t^2}}.
+\tag{213.8}
+$$
+
+Here the truly recomputed cell return is $\Phi_{P_q}(S_b)=\Phi_{P_q}(B)=P_q\otimes I_2/2$. It has not been replaced by the grouped un-recomputed return. The left side of (213.4) is of order $t^2$, while its proposed right side is $O(t^2\sqrt q)$.
+
+To see this at vanishing actual loss, take $t=q$. Set $D=\operatorname{diag}(a,b)$ and $J_0=\sqrt{ab}X_R$. Environmental sign cancellation removes the off-diagonal $P_q$ term from the logarithmic trace. The ordered resolvent remainder for $\log(D\pm tJ_0)$ gives
+
+$$
+\frac{t^2 E_q}{1+t}\le\Delta_q\le\frac{t^2 E_q}{1-t},\qquad
+E_q=ab\int_0^\infty\left[
+\frac{p}{(a+v)^2(b+v)}+
+\frac{w}{(b+v)^2(a+v)}\right]dv.
+\tag{213.9}
+$$
+
+For completeness, use $R_v=(D+vI)^{-1}$ and $A_{\pm,v}=D\pm tJ_0+vI$. The exact expansion
+$A_{\pm,v}^{-1}=R_v\mp tR_vJ_0R_v+t^2R_vJ_0A_{\pm,v}^{-1}J_0R_v$
+has a positive quadratic remainder. Since $(1-t)(D+vI)\le A_{\pm,v}\le(1+t)(D+vI)$, its middle inverse is between $R_v/(1+t)$ and $R_v/(1-t)$. Integrating and tracing with $P_0$ proves (213.9).
+
+The $p$ contribution to $E_q$ is $O(b\log(1/b))$. In the $w$ contribution substitute $v=bz$: it becomes
+$aw\int_0^\infty[(1+z)^2(a+bz)]^{-1}dz\to w$
+by domination by $w(1+z)^{-2}$. Hence $\Delta_q\sim wq^2$. By (213.8), $\|W_b\|_1\ge(2w+o(1))q^2$, whereas (213.4) would give $O(q^{5/2})$. This refutes that bridge using the actual physical loss. $\square$
+
+The same computation at the commuting source $P_0$ gives
+
+$$
+\|D^2\Phi_{P_0}(B)[H,H]\|_1=
+\frac{4|a-p|}{1+2\sqrt{ab}}\longrightarrow4w,
+\qquad d_4(H)=O(\sqrt q).
+\tag{213.10}
+$$
+
+In contrast the all-shift metric corrects this particular deficiency: $\|H\|_2^2=ab$, so (212.3)–(212.4) give
+
+$$
+d_{S_{P_0,Q_q}}(H)^2=ab\,s(a/p,b/w)\longrightarrow w/2.
+\tag{213.11}
+$$
+
+This obstruction concerns (213.4), not physical grouping impossibility. Two singleton cells decode exactly, and a scale $u\sqrt\Delta$ is compatible with (213.8).
+
