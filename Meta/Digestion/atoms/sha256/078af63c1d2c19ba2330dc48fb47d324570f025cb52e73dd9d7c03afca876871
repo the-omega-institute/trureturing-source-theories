@@ -1,0 +1,21 @@
+**Loss-small sector coherence.** Keep the same reference, but let the supported source be any CQ state in the readable label $j$, possibly coherent between types within a label. Let $P_s=\pi_s^*\pi_s$ and
+$$
+\rho^d=V\left[\sum_s(I_R\otimes P_s)V^*\rho V(I_R\otimes P_s)\right]V^*,
+\qquad c=D(\rho\Vert\rho^d)=S(\rho^d)-S(\rho).
+$$
+This environmental pinching fixes $\sigma$, preserves $P$, and makes $\rho^d$ satisfy (191.2). Both $\log\sigma$ and $\log\rho^d$ are block diagonal on their supports, so the exact pinching identity gives
+$$
+\Delta=\Delta^d+c=\Gamma^d+\delta^d+c.
+\tag{191.12}
+$$
+For $\Delta\le D_*$ apply Theorem 191.1 to $\rho^d$ with tolerance $a/2$. Its channel already pinches the types, so $M\rho=M\rho^d$ and its reference decoder is unchanged. Pinsker yields
+$$
+\|\rho-\mathcal D_\sigma(M\rho)\|_1
+\le\sqrt{2c}+\frac a2\sqrt{\delta^d}\le a\sqrt\Delta
+\quad\hbox{if}\quad c\le a^2\Delta/8.
+\tag{191.13}
+$$
+The dimension bound is $\mathsf B(a/2,D_*)$. Both benchmark identities hold for the actual $P,Q$, and
+$\Delta-\Delta_T=c+\sum_su_s(\delta_s-\delta_{s,T})\ge0$,
+with the sector quantities taken from $\rho^d$. The coherence condition is relative to the true loss, not an absolute coherence bound.
+

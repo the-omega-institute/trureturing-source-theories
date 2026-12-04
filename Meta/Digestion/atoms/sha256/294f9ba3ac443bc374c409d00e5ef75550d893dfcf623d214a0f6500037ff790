@@ -1,0 +1,4 @@
+## 191. Loss-scale localization on accessible reference-type sectors
+
+Theorem 190.1 extends to a bounded direct sum of reference types, with arbitrary CQ auxiliary references within each type. The types must be physically readable on the environment after a known environment unitary. Their conditional retained/core references may differ, with unrelated supports and no commutation assumption. This is an ordinary finite-dimensional result; no Lean verification or literature-priority claim is asserted. Logarithms are natural, trace norms are full, and inverses are support inverses.
+

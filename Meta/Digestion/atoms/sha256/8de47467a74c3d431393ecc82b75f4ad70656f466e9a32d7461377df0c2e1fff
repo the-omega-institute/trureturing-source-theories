@@ -1,0 +1,39 @@
+**Actual sectors and retained marginals.** Let $R=\mathbb C^2$ and
+$$
+E_0=\bigoplus_{s=1}^h(K_s\otimes L_s\otimes A_s),\qquad
+\dim K_s=k_s,\quad\dim L_s=\ell_s,\quad
+\kappa=\sum_s k_s\ell_s.
+\tag{191.1}
+$$
+The number of types and $\kappa$ are bounded; the label sets $J_s$ indexing bases of $A_s$ are arbitrary finite sets. Equal label names in different types may be identified as one readable label $j$. Regrouping gives $E_0=\bigoplus_j E_j$, where $E_j=\bigoplus_{s:j\in J_s}(K_s\otimes L_s)$. Allow any known label-controlled unitary $W=\bigoplus_jU_j$ on $E_0$, including $U_j$ that mix the type summands of $E_j$, and put $V=I_R\otimes W$. Consider the actual pair
+$$
+\begin{gathered}
+\rho=V\rho^0V^*,\qquad \sigma=V\sigma^0V^*,\\
+\rho^0=\bigoplus_s u_s\rho_s,\qquad
+\sigma^0=\bigoplus_s v_s(\sigma_s\otimes\tau_s),\\
+\rho_s=\sum_{j\in J_s}a_{sj}\rho_{sj}\otimes|j\rangle\langle j|,
+\qquad
+\tau_s=\sum_{j\in J_s}b_{sj}S_{sj}\otimes|j\rangle\langle j|.
+\end{gathered}
+\tag{191.2}
+$$
+Here $u,v$ are probability vectors, $v_s>0$, $a_s,b_s$ are probability vectors with $b_{sj}>0$, $\sigma_s$ is a density on $C_s=R\otimes K_s$, and $S_{sj}$ is any density on $L_s$. Each positive source block satisfies
+$\operatorname{supp}\rho_{sj}\subseteq\operatorname{supp}(\sigma_s\otimes S_{sj})$.
+The $S_{sj}$ may be noncommuting and rank changing. Zero-reference sectors or labels have zero source weight and can be removed, then included by a trace-preserving extension on their unused environmental coordinates. For $u_s=0$ choose $\rho_s=\sigma_s\otimes\tau_s$.
+
+Write
+$$
+\begin{gathered}
+r_s=\operatorname{Tr}_{L_sA_s}\rho_s,\qquad
+P=\sum_su_s\operatorname{Tr}_{K_s}r_s,\qquad
+Q=\sum_sv_s\operatorname{Tr}_{K_s}\sigma_s,\\
+B=Q^{-1/2}PQ^{-1/2},\qquad
+H_s=\sqrt{\sigma_s}(B\otimes I_{K_s})\sqrt{\sigma_s},\\
+Y=V\left[\bigoplus_sv_s(H_s\otimes\tau_s)\right]V^*,
+\quad e=\|\rho-Y\|_1,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\end{gathered}
+\tag{191.3}
+$$
+These are the actual marginals; $P,Q$ need not commute. Block functional calculus identifies $Y$ with the actual ordinary return $\sqrt\sigma(B\otimes I_{E_0})\sqrt\sigma$. It is a density because $\sum_sv_s\operatorname{Tr}H_s=\operatorname{Tr}(BQ)=1$.
+

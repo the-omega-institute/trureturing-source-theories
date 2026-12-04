@@ -1,0 +1,127 @@
+**Theorem 191.1 (Accessible reference-type localization).** For every $a,D_*>0$, if $\delta\le D_*$ there is an environment CPTP channel $T:E_0\to F$ such that $M=\operatorname{id}_R\otimes T$ preserves the retained partial trace for every matrix and, for the actual compressed pair and its completed ordinary reference decoder,
+$$
+\begin{gathered}
+q=\|\rho-\mathcal D_\sigma(M\rho)\|_1\le a\sqrt\delta\le a\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\\
+Y_T=MY,\qquad \mathcal D_\sigma(Y_T)=Y,\qquad
+\Delta_T=D(M\rho\Vert M\sigma)-D(P\Vert Q).
+\end{gathered}
+\tag{191.5}
+$$
+Let $\mathsf B_{190}(t,H;k,\ell)=k\ell N_FN_S$ denote the sufficient bound (190.4) evaluated with tolerance $t$ and budget cap $H$. One sufficient bound here is
+$$
+\dim F\le\mathsf B(a,D_*):=
+\sum_s\mathsf B_{190}(a/2,\Lambda;k_s,\ell_s),
+\qquad \Lambda=\max\{1,4\sqrt{D_*}/a\}.
+\tag{191.6}
+$$
+Thus it depends only on $a,D_*$ and the bounded sector dimensions, independently of all label counts, weights, supports and positive spectral minima. The actual output also has dimension at most $\dim E_0$.
+
+*Proof: grouping and the exact decoder.* In a positive-source type with $\delta_s\le\Lambda$, use §190 with tolerance $a/2$ and cap $\Lambda$. Its proof requires only the conditional remainder budget $\delta_s\le\Lambda$, rather than a cap on that type's full retained loss. If $\delta_s>\Lambda$, or $u_s=0$, erase its label to one cell. Write $g_s:J_s\to B_s$ for these groupings and $F=\bigoplus_s(K_s\otimes L_s\otimes B_s)$. With $\pi_s:E_0\to K_s\otimes L_s\otimes A_s$ the coordinate projection and $\iota_{sb}:K_s\otimes L_s\to F$ the cell inclusion, the environment Kraus operators are
+$$
+L_{sj}=\iota_{s,g_s(j)}(I_{K_sL_s}\otimes\langle j|)\pi_sW^*,
+\qquad \sum_{s,j}L_{sj}^*L_{sj}=I_{E_0}.
+\tag{191.7}
+$$
+This proves CPTP and retained-partial-trace preservation on all inputs. For a nonempty cell put
+$$
+\beta_{sb}=\sum_{j\in b}b_{sj},\qquad
+\bar S_{sb}=\sum_{j\in b}\frac{b_{sj}}{\beta_{sb}}S_{sj},
+\qquad X_{sb}=u_s\sum_{j\in b}a_{sj}\rho_{sj}.
+$$
+The physical outputs are
+$\rho_T=\bigoplus_{s,b}X_{sb}$ and
+$\sigma_T=\bigoplus_{s,b}v_s\beta_{sb}\sigma_s\otimes\bar S_{sb}$.
+With $p_T=\operatorname{supp}\sigma_T$, their actual completed decoder is
+$$
+\mathcal D_\sigma(Z)=
+\sqrt\sigma M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-p_T)Z]\sigma.
+\tag{191.8}
+$$
+The first term has trace $\operatorname{Tr}(p_TZ)$, proving that this completion is CPTP. On supported block inputs its untwisted $(s,j)$ block, with $b=g_s(j)$, is exactly
+$$
+\begin{gathered}
+(V^*\mathcal D_\sigma(Z)V)_{sj}
+=\frac{b_{sj}}{\beta_{sb}}(I_{C_s}\otimes A_{sj})Z_{sb}
+ (I_{C_s}\otimes A_{sj})^*,\qquad
+A_{sj}=\sqrt{S_{sj}}\,\bar S_{sb}^{-1/2},\\
+A_{sj}\bar S_{sb}A_{sj}^*=S_{sj},\qquad
+\sum_{j\in b}\frac{b_{sj}}{\beta_{sb}}A_{sj}^*A_{sj}
+=\operatorname{supp}\bar S_{sb}.
+\end{gathered}
+\tag{191.9}
+$$
+The factors $v_s$ cancel exactly. The $\sigma_s$ factors cancel to their support projections, which act identically on these supported inputs; $\operatorname{supp}S_{sj}\subseteq\operatorname{supp}\bar S_{sb}$. The reset vanishes here. Consequently the global source error is exactly $\sum_su_sq_s$, with $q_s$ the conditional recovery error. Every supported operator $Z_s^C\otimes\tau_s$ is recovered exactly, so (191.9) proves both benchmark transports in (191.5), using the same global $B$ in every type. No conditional retained likelihood is substituted for $B$.
+
+For the selected groupings, $q_s\le(a/2)\sqrt{\delta_s}$ on low-loss types by §190 and $q_s\le2$ on the others by CPTP. Hence
+$$
+q\le\frac a2\sum_su_s\sqrt{\delta_s}
+       +2\sum_{\delta_s>\Lambda}u_s
+\le\frac a2\sqrt\delta+\frac{2\delta}{\Lambda}
+\le a\sqrt\delta.
+\tag{191.10}
+$$
+Here Cauchy--Schwarz uses $\sum_su_s=1$, and $\delta\le D_*$. No positive-source type is discarded. At $\delta=0$, each positive-source type is $r_s\otimes\tau_s$; one cell per type decodes exactly, with dimension $\kappa$.
+
+Grouping leaves $r,t,P,Q$ unchanged. If $M_s$ denotes its conditional grouping, the exact physical compressed entropy is
+$$
+\delta_{s,T}=D\!\left(M_s\rho_s\,\middle\Vert\,
+ r_s\otimes\sum_b\beta_{sb}\bar S_{sb}\otimes|b\rangle\langle b|\right)
+\le\delta_s,\qquad
+\Delta_T=\Gamma+\sum_su_s\delta_{s,T}.
+\tag{191.11}
+$$
+This proves true-loss contraction and completes the proof. In particular $\Delta\le D_*$ suffices for the theorem. Without any loss cap, use (191.6) with $D_*=4/a^2$ when $\delta\le4/a^2$, and otherwise erase all labels within their types: $q\le2<a\sqrt\delta$. All benchmark identities remain exact. $\square$
+
+**Loss-small sector coherence.** Keep the same reference, but let the supported source be any CQ state in the readable label $j$, possibly coherent between types within a label. Let $P_s=\pi_s^*\pi_s$ and
+$$
+\rho^d=V\left[\sum_s(I_R\otimes P_s)V^*\rho V(I_R\otimes P_s)\right]V^*,
+\qquad c=D(\rho\Vert\rho^d)=S(\rho^d)-S(\rho).
+$$
+This environmental pinching fixes $\sigma$, preserves $P$, and makes $\rho^d$ satisfy (191.2). Both $\log\sigma$ and $\log\rho^d$ are block diagonal on their supports, so the exact pinching identity gives
+$$
+\Delta=\Delta^d+c=\Gamma^d+\delta^d+c.
+\tag{191.12}
+$$
+For $\Delta\le D_*$ apply Theorem 191.1 to $\rho^d$ with tolerance $a/2$. Its channel already pinches the types, so $M\rho=M\rho^d$ and its reference decoder is unchanged. Pinsker yields
+$$
+\|\rho-\mathcal D_\sigma(M\rho)\|_1
+\le\sqrt{2c}+\frac a2\sqrt{\delta^d}\le a\sqrt\Delta
+\quad\hbox{if}\quad c\le a^2\Delta/8.
+\tag{191.13}
+$$
+The dimension bound is $\mathsf B(a/2,D_*)$. Both benchmark identities hold for the actual $P,Q$, and
+$\Delta-\Delta_T=c+\sum_su_s(\delta_s-\delta_{s,T})\ge0$,
+with the sector quantities taken from $\rho^d$. The coherence condition is relative to the true loss, not an absolute coherence bound.
+
+**Strict-margin consequence and scope.** For either class above, fix $\eta>0$ and $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If the actual datum has $\Delta>0$ and $e^2/\Delta>6+\eta$, then $e\le2$ gives $\Delta<2/3$. Use $D_*=2/3$; in the coherent class also impose (191.13)'s coherence condition. Contractivity of the actual decoder gives $e_T\ge e-q>\sqrt{6+\eta/2}\sqrt\Delta>0$. If $\Delta_T=0$, supported Petz equality for the compressed partial trace would give $\rho_T=Y_T$, a contradiction. Therefore $0<\Delta_T\le\Delta$ and $e_T^2/\Delta_T>6+\eta/2$.
+
+The case $\ell_s=1$ with common $J_s$ includes varying sector weights at every label. Disjoint $J_s$ include finitely many reference types selected by the physical label. The product split $C_s$ versus $L_sA_s$ is still required within each type; an abstract spectral decomposition involving $R$ does not make a type environmentally accessible. For a native channel, impose the hypotheses on both actual Stinespring-lifted states, as in §190; its isometric transport and native completion then apply unchanged. General label coherence, unrestricted sector coherence, unrestricted above-six localization, existence of strict seeds and $C(2)=6$ are not settled. This is a state-dependent one-copy result, with no collective-equivalence assertion.
+
+**A faithful family with no hidden product reference.** Take $h=2$, $k_0=k_1=\ell_0=\ell_1=1$, $J_0=J_1=\{1,\ldots,n\}$, $n\ge2$, $v_0=v_1=1/2$, and
+$$
+\sigma_0=\operatorname{diag}(1-\epsilon,\epsilon),\quad
+\sigma_1=\operatorname{diag}(\epsilon,1-\epsilon),\quad
+0<\epsilon<1/4,\qquad
+b_{0j}=1/n,\quad b_{1j}=2j/[n(n+1)].
+\tag{191.14}
+$$
+The conditional sector weight $p_j=(n+1)/(n+1+2j)$ strictly decreases, so all conditional retained references $p_j\sigma_0+(1-p_j)\sigma_1$ are distinct. Their joint conditional matrices on $R\otimes\mathbb C^2$ need not commute: choose $U_1=I$ and $U_2$ Hadamard. In the retained $|0\rangle$ block the two untwisted diagonal differences are $p_1-\epsilon$ and $p_2-\epsilon$, both positive since $p_j>1/3$; conjugating the second by Hadamard makes its commutator with the first nonzero.
+
+For the untwisted reference write
+$\sigma^0=|0\rangle\langle0|\otimes S_0+|1\rangle\langle1|\otimes S_1$.
+The faithful $S_0,S_1$ commute. The generalized ratio
+$G=S_0^{-1/2}S_1S_0^{-1/2}$ has eigenvalues
+$\lambda_0=\epsilon/(1-\epsilon)$ and
+$\lambda_1=(1-\epsilon)/\epsilon$, each of multiplicity $n$, with
+$$
+S_0|_{\lambda_0}=\frac{1-\epsilon}{2n}I_n,\qquad
+S_0|_{\lambda_1}=\frac{\epsilon}{2}
+ \operatorname{diag}(b_{11},\ldots,b_{1n}).
+\tag{191.15}
+$$
+The second restriction has simple spectrum. Suppose an environment unitary and a factorization $E_0=K'\otimes B'$ gave $\sigma=\omega_{RK'}\otimes\beta_{B'}$, with $m=\dim B'$. Faithfulness makes both factors faithful. The vanishing retained off-diagonal block forces $\omega$ to have positive diagonal blocks $T_0,T_1$; thus, in these coordinates, $S_r=T_r\otimes\beta$. Their commutation forces $[T_0,T_1]=0$, so each ratio eigenspace is $\mathcal H_\lambda\otimes B'$. The scalar first restriction in (191.15), with $\mathcal H_{\lambda_0}\ne0$, forces $\beta=I_m/m$. Every eigenvalue of the second restriction must then have multiplicity at least $m$. Its simple spectrum forces $m=1$, hence $\dim K'=2n$.
+
+This argument is invariant under the allowed $W$. Thus even an arbitrary environment unitary cannot give this family a nontrivial auxiliary product factor, while its accessible sector dimension is $\kappa=2$. In particular a bounded-core product representation from §§187 or 190 cannot replace the sector hypothesis. Any positive $u_s,a_{sj}$ and faithful qubit source blocks give faithful actual pairs in (191.2); no strict-score example is asserted.
+
