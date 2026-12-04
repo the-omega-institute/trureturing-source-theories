@@ -1,0 +1,12 @@
+## 335. Paired joint blocks: sharp ancillary diamond modulus
+
+This append follows [#419](https://github.com/the-omega-institute/trureturing-source-theories/pull/419), without changing §§331–334. Work in their finite-dimensional physical domain: $\Phi=\operatorname{Tr}_E$, retained qubit $R$, actual nonscalar $Q=\Phi(\sigma)>0$, its pinching $A=\mathcal E_Q(\sigma)$, $H=\sigma-A$, and $e=\|A^{-1/2}HA^{-1/2}\|_\infty<1$ on the support. In addition, assume an orthogonal decomposition of $E\otimes R$ into one- or two-dimensional invariant blocks, each containing at most one vector from each retained spectral sector. Thus a matched block pairs $f_i\otimes|1\rangle$ with $g_i\otimes|2\rangle$; the two environmental bases may differ. Always require the actual identity $\Phi(\sigma)=\Phi(A)=Q$, including cancellation of all partial-trace off-diagonals. The ordinary recovery channels, with accessible joint output $E\otimes R$, are
+
+$$
+\mathcal R_\sigma(P)=X(I_E\otimes Q^{-1/2}PQ^{-1/2})X,\qquad
+\mathcal R_A(P)=S(I_E\otimes Q^{-1/2}PQ^{-1/2})S,
+\quad X=\sqrt\sigma,\ S=\sqrt A.
+$$
+
+They are CPTP by the actual marginal identity. All distances below are the **full** trace norm or full classical $L^1$, with maximum two; total variation is half the displayed classical distance. Channel experiments permit arbitrary finite ancillary systems and hypothesis-independent controls. Suprema range over the stated physical reference class at exact relative parameter $e$, and are not lower bounds for every pair.
+

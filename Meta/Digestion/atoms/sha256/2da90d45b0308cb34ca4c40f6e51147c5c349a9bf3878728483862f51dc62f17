@@ -1,0 +1,33 @@
+**Theorem 338.1 (Fresh-probe classical order).** Allow at most $N$ calls, a fresh probe with an arbitrary finite reference at each call, and a finite-outcome POVM measuring the entire output and that reference before the next call. Only a classical transcript and a hypothesis-independent private seed persist. Inputs and measurements may depend on their whole classical history. For every paired-block pair,
+
+$$
+\|P_1^{(N)}-P_0^{(N)}\|_1\le2\sqrt{1-(1-e^2)^N}.
+$$
+
+For exactly the $A,\sigma_t,Q$ of Theorem 337.1 with $e=t>0$ sufficiently small, the optimal distance in this model is $\Theta(\min\{1,e\sqrt N\})$, with absolute positive constants. Thus these same physical channels have coherent order $\min\{1,Ne\}$ and classical-feedback order $\min\{1,e\sqrt N\}$.
+
+Proof. Fix a seed and a common history. The next input and POVM $(M_y)$ are identical under both hypotheses. Theorem 335.1 supplies output purifications $f_0,f_1$ of overlap at least $s_e$. Lifting the POVM to their purification space and applying Cauchy–Schwarz gives
+
+$$
+\sum_y\sqrt{p_0(y\mid h)p_1(y\mid h)}
+\ge\sum_y|\langle f_0,(M_y\otimes I)f_1\rangle|
+\ge|\langle f_0,f_1\rangle|\ge s_e.
+$$
+
+Factoring the two history laws therefore makes their affinity $\mathcal A_n=\sum_h\sqrt{P_0(h)P_1(h)}$ satisfy $\mathcal A_n\ge s_e\mathcal A_{n-1}$, hence $\mathcal A_N\ge s_e^N$. Zero-probability histories contribute zero. Include the seed in the transcript and average conditional affinities over its common law (integrating for a nonatomic seed); marginalizing it only contracts $L^1$. Cauchy–Schwarz applied to $(\sqrt{P_0}-\sqrt{P_1})(\sqrt{P_0}+\sqrt{P_1})$ gives $L^1\le2\sqrt{1-\mathcal A_N^2}$. Padding with trivial measurements handles early stopping.
+
+For the matching lower use $|1\rangle$ as every probe and the fixed physical effect $E=(I-|f=1\rangle\langle f=1|\otimes Y)/2$, $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$, with complement $I-E$. In flag $f$ the output is $b_f(t)b_f(t)^*$, $b_f(t)=\sqrt{S_f(t)}|1\rangle/\sqrt{q_1}$. At zero its first entry is $u_f/\sqrt{q_1}$ and the derivative of its second is $-iw_f/[(u_f+v_f)\sqrt{q_1}]$. Thus the two first-outcome probabilities are $1/2$ and $1/2+\delta(t)$, with
+
+$$
+\delta'(0)=\frac{u_1w_1}{(u_1+v_1)q_1}=\frac13,\qquad
+\delta(t)=t/3+O(t^2)>0.
+$$
+
+For $k=\lceil N/2\rceil$ use the finite binomial statistic $T_N(p)=\Pr\{\operatorname{Bin}(N,p)\ge k\}$. Differentiating its finite sum and telescoping gives
+
+$$
+T_N'(p)=N\binom{N-1}{k-1}p^{k-1}(1-p)^{N-k},\qquad T_N'(1/2)\ge c\sqrt N.
+$$
+
+For $0\le p-1/2\le c_2/\sqrt N$, $c_2\le1/8$, the derivative ratio to its value at $1/2$ is bounded below by an absolute positive constant: the two exponents differ by at most one, and $\log(1\pm2x)=\pm2x+O(x^2)$ gives a uniform lower bound for its logarithm. Integrate over the initial interval of length $\min\{\delta,c_2/\sqrt N\}$, using positivity of the remaining derivative. The threshold-event probability difference is at least $c'\min\{1,\delta\sqrt N\}$; its complement has the opposite difference. This proves the full $L^1$ lower and the stated order without a fixed-$N$ Taylor assumption.
+

@@ -1,0 +1,28 @@
+**Theorem 335.1 (Exact paired-block supremum).** For $0<e<1$,
+
+$$
+(X-S)^2\preceq2(1-\sqrt{1-e^2})A,\qquad
+\|\mathcal R_\sigma-\mathcal R_A\|_\diamond\le2e,\qquad
+\sup_{\rm paired}\|\mathcal R_\sigma-\mathcal R_A\|_\diamond=2e.
+$$
+
+The upper bound allows every retained input entangled with an arbitrary finite ancilla. The supremum is unchanged by requiring faithful references and faithful inputs.
+
+Proof. On a positive matched block write $A=\operatorname{diag}(u^2,v^2)$, $H_{12}=w$, $k=|w|/(uv)\le e$, $s=\sqrt{1-k^2}$, $g=\sqrt{u^2+v^2+2suv}$ and $l=u+v-g$. Cayley–Hamilton gives $X=(\sigma+suvI)/g$. The Hermitian matrix
+
+$$
+gS^{-1}\bigl[(SX+XS)/2-sA-H/2\bigr]S^{-1}
+=\begin{pmatrix}(1-s)u+sl&wl/(2uv)\\\bar w l/(2uv)&(1-s)v+sl\end{pmatrix}
+$$
+
+is positive: its diagonals are nonnegative and their product is at least $(1-s)^2uv\ge l^2\ge k^2l^2/4$, since $l=2(1-s)uv/(u+v+g)\le(1-s)\sqrt{uv}$. Hence $(X-S)^2=2A+H-SX-XS\preceq2(1-s)A$. A zero $u$ or $v$ forces $w=0$ by positivity; unmatched blocks contribute zero. Taking the orthogonal sum proves the first inequality without identifying the two environmental bases.
+
+For a density $P$ on $R\otimes C$, set $K=(Q^{-1/2}\otimes I_C)P(Q^{-1/2}\otimes I_C)$ and $F=(X\otimes I_C)(I_E\otimes\sqrt K)$, $F_0=(S\otimes I_C)(I_E\otimes\sqrt K)$. The actual marginal identity gives $\|F\|_{\rm HS}=\|F_0\|_{\rm HS}=1$. Weighting the first inequality by $I_E\otimes K$ gives $\|F-F_0\|_{\rm HS}^2\le2(1-\sqrt{1-e^2})$, so $\operatorname{Re}\operatorname{Tr}(F_0^*F)\ge\sqrt{1-e^2}$. Vectorization purifies the actual left-Gram outputs. The pure-state trace formula and partial-trace contraction give distance at most $2e$. Jordan decomposition extends this to Hermitian tests; applying that bound with an extra ancillary qubit to $\left(\begin{smallmatrix}0&Z\\Z^*&0\end{smallmatrix}\right)$, of norm $2\|Z\|_1$, covers every diamond-norm test. Theorem 333.1's physical opposite-phase two-flag family has rare-input distance
+
+$$
+\frac{2e\sqrt{1-q}}{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}}\longrightarrow2e
+\quad(q\downarrow0).
+$$
+
+Its references are faithful; replacing the rare input by a vanishing mixture with $I/2$ preserves the limit by channel contraction. This proves sharpness as a supremum.
+

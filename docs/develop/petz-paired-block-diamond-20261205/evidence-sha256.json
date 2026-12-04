@@ -1,0 +1,29 @@
+{
+  "base_commit": "d5927505341dd344fcdfaa698926507354e2c67b",
+  "files": [
+    {
+      "path": "docs/develop/petz-paired-block-diamond-20261205/proof.txt",
+      "sha256": "c22159b6f7cf78d1b2bb3c6eead820689b4ba214ae1f8ff452d81fbe16e1632d"
+    },
+    {
+      "path": "docs/develop/petz-paired-block-diamond-20261205/coherent-multicopy-separation.txt",
+      "sha256": "fc0b911ce478b78a2466dd87ca6e1cc201edda979aa3e7c4eda0e3a5f782dd35"
+    },
+    {
+      "path": "docs/develop/petz-paired-block-diamond-20261205/oracle-audit.txt",
+      "sha256": "1dec938820f0701ea605628702c92660fd1d22209e05c33e3b520a1b26e43915"
+    },
+    {
+      "path": "docs/develop/petz-paired-block-diamond-20261205/independent-audit.json",
+      "sha256": "7fceb8cfcae471d6a112794999cf9cc05ab2ab0c5e2f7428175ec47854c2ea74"
+    },
+    {
+      "path": "docs/develop/petz-classical-readout-transfer-20261205/proof.txt",
+      "sha256": "9233fc695013c30156e2b10a20a49d2829fc03a26fec7691520cf97ec2ef4675"
+    },
+    {
+      "path": "docs/develop/petz-classical-readout-transfer-20261205/oracle-audit.txt",
+      "sha256": "da37eb22d1992ebf0c339e373780612cd523eb72bd1abb8934258b2ef89110c5"
+    }
+  ]
+}

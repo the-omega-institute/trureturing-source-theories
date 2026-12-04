@@ -1,0 +1,115 @@
+Coherent accumulation for two actual flagged ordinary Petz channels
+
+Compare the same channels R_sigma and R_A as in proof.txt, with shared
+actual partial-trace marginal Q. Over the paired-block class, for N
+parallel uses with ancillary inputs, the supremum of the output trace
+distance has order min(1,N e), with positive absolute constants.
+The same order holds allowing arbitrary sequential controls. Here e
+is exactly the relative off-diagonal norm. In particular e tending
+to zero and N e^2 tending to zero can still give distance tending to
+two. This occurs with fixed dimension, two faithful physical flags,
+and a fixed nonscalar Q. In the opposite-phase equal-block family
+of proof.txt, the parallel order is min(1,e sqrt(N)).
+
+1. Actual references and exact relative parameter.
+
+In the two retained Q eigenvectors and two physical flags use
+
+  A_1=diag(1,4)/15,    A_2=diag(1,9)/15,
+  S_1(t)=A_1+(2t/15) [[0,i],[-i,0]],
+  S_2(t)=A_2-(2t/15) [[0,i],[-i,0]],
+  A=A_1 direct sum A_2,    sigma_t=S_1(t) direct sum S_2(t).
+
+For |t|<1 the two reference matrices are strictly positive, their
+joint trace is one, and their true retained marginal is
+Q=diag(2,13)/15, for both references. The normalized relative
+off-diagonal norms in the two flags are |t| and 2|t|/3, so e=|t|.
+This is the actual Q pinching of sigma_t.
+
+The Kraus operator for each output flag, with the flag understood
+as an orthogonal output record, is
+L_f(t)=sqrt(S_f(t)) Q^(-1/2). These are the actual ordinary Petz
+operators. The baseline is L_f(0)=A_f^(1/2) Q^(-1/2), and both
+sets are trace preserving since the retained marginal stays Q.
+
+2. A physical code and exact baseline decoding.
+
+Write |+> and |-> for the real normalized +/- eigenvectors of
+retained Pauli X. Encode a logical qubit isometrically by
+
+ |0_L> -> |+> tensor |0_C>,   |1_L> -> |-> tensor |1_C>,
+
+where C is a retained-by-the-experiment auxiliary qubit. Each
+L_f(0) is real diagonal, so the baseline vectors L_f(0)|+> and
+L_f(0)|-> have the same positive norm p_f^(1/2), with sum_f p_f=1.
+Once the physical flag f is read, use a unitary on the retained
+qubit controlled on C=0,1. In branch 0 (respectively 1) choose
+U_(f,+) (respectively U_(f,-)) mapping the normalized corresponding
+baseline vector to the same fixed |0> with positive real phase.
+Discard the retained qubit and the flag and keep C.
+This is an explicitly available CPTP decoding independent of t.
+
+The decoded baseline channel on C is exactly the identity. The
+decoded channel for t preserves populations and multiplies its
+upper off-diagonal matrix entry by
+
+  lambda(t)=sum_f <U_(f,-) L_f(t)|->, U_(f,+) L_f(t)|+>>.
+
+The notation denotes the inner product of the two vectors, conjugate
+linear in the first argument. In particular lambda(0)=1 and
+|lambda(t)|<=1 by Cauchy--Schwarz and trace preservation.
+
+3. Nonzero first-order coherent phase.
+
+Set u_f=(A_f,11)^(1/2), v_f=(A_f,22)^(1/2),
+q_1=2/15, q_2=13/15, w_1=2/15, w_2=-2/15. The derivative of
+sqrt(S_f(t)) is the Hermitian matrix with off-diagonal
+i w_f/(u_f+v_f), by the differentiated square identity
+S_f'(0)=A_f^(1/2) X_f'(0)+X_f'(0) A_f^(1/2).
+Consequently
+
+  <L_f(0)|+>,L'_f(0)|+>> = i w_f (u_f-v_f)
+                              /[2(u_f+v_f) sqrt(q_1 q_2)],
+
+where both expressions inside the inner product are vector
+images. The same expression has opposite sign for |->. The
+decoding unitaries map both baseline vectors to sqrt(p_f)|0>,
+so differentiating the coherence factor gives
+
+  lambda'(0)=i kappa,
+  kappa=sum_f w_f (u_f-v_f)/[(u_f+v_f) sqrt(q_1 q_2)]
+       =(2/15)[-1/3-(-1/2)]/(sqrt(26)/15)=1/(3 sqrt(26)).
+
+All matrices are positive definite on a fixed neighborhood of t=0.
+Their roots and lambda are analytic there, hence
+lambda(t)=1+i kappa t+O(t^2) and log lambda(t)=i kappa t+O(t^2)
+on the local branch.
+
+In the sequential experiment start the logical memory in the equal
+superposition and use the same physical encoding and decoding each
+time. After N calls the decoded off-diagonal equals lambda(t)^N/2,
+while the baseline output is the original superposition. Their full
+trace distance is |lambda(t)^N-1|. Equivalently use a parallel
+logical GHZ state on N inputs, apply the local encoders and the actual
+physical channels with their auxiliaries, then the local decoders.
+The two surviving GHZ basis vectors have the same off-diagonal
+factor lambda(t)^N. The trace distance is attained by the binary
+Helstrom measurement on their two-dimensional span. This is an
+actual collective measurement after fixed local channel operations.
+
+Taking t down to zero and N(t)=floor(pi/(kappa t)) gives
+N e^2->0 and lambda(t)^(N(t))->-1. The measured distance therefore
+tends to two. In fact the same construction attains the stated order
+uniformly in N,e. For e=t sufficiently small and N e<=c_0 for a
+fixed small c_0>0, the phase of lambda(t)^N is between
+kappa N e/2 and 2 kappa N e, and its modulus is at least
+exp(-C N e^2). Taking the imaginary part proves the lower bound
+c N e. If N e>c_0 use only floor(c_0/e) calls, reducing the fixed
+small-e cutoff if necessary. The unused calls can be ignored. If e
+is larger than that cutoff, the one-copy symmetric family from
+proof.txt supplies a positive absolute lower bound, again with
+irrelevant extra calls allowed. The upper 2 min(1,N e) follows
+by the one-copy diamond bound and telescoping with trace-distance
+contractivity, for parallel inputs and for arbitrary sequential
+controls. Thus both orders stated above use the same physical
+parameter and the same distinction task.

@@ -1,0 +1,261 @@
+Independent mathematical referee reportMain inequalities verified Parallel and adaptive bounds verifiedVerdict: The central argument is mathematically correct under the stated physical block-decomposition and marginal hypotheses. I find no counterexample to the  $2\times2$  Loewner inequality, the ancillary diamond-norm estimate, or the parallel and sequential discrimination bounds.There is one important presentational issue concerning the Stinespring dilation: the output and environment tensor factors must be identified explicitly. With the correct tensor ordering, the claimed isometry and overlap identity are valid.The parallel result is an exact supremum. The sequential result is a valid upper bound with a matching universal order, not an established exact sequential supremum.1. The  $2\times2$  Loewner inequalityThis is the strongest algebraic component of the proof. I checked the calculation independently.Write
+$$A=\begin{pmatrix}u^2&0\\0&v^2\end{pmatrix},
+ \qquad
+ \sigma=\begin{pmatrix}u^2&w\\\bar w&v^2\end{pmatrix},$$
+where  $u,v>0$ , and put
+$$k=\frac{|w|}{uv},\quad s=\sqrt{1-k^2},$$
+
+$$g=\sqrt{u^2+v^2+2suv},\qquad l=u+v-g.$$
+Since
+$$\det\sigma=u^2v^2(1-k^2),$$
+Cayley–Hamilton gives
+$$X=\sqrt{\sigma}=\frac{\sigma+suvI}{g}.$$
+In particular,
+$$X_{11}=\frac{u^2+suv}{g},\quad
+X_{22}=\frac{v^2+suv}{g},\quad
+X_{12}=\frac wg.$$
+Direct multiplication confirms that
+$$T=gS^{-1}\left[
+\frac{SX+XS}{2}-sA-\frac H2
+\right]S^{-1}$$
+has entries
+$$T=
+\begin{pmatrix}
+(1-s)u+sl & \dfrac{wl}{2uv}\\[5pt]
+\dfrac{\bar w l}{2uv}&(1-s)v+sl
+\end{pmatrix}.$$
+The crucial estimate is
+$$l=\frac{2(1-s)uv}{u+v+g}
+\le (1-s)\sqrt{uv}.$$
+Consequently,
+$$T_{11}T_{22}
+\ge (1-s)^2uv
+\ge l^2
+\ge \frac{k^2l^2}{4}
+=|T_{12}|^2.$$
+Both diagonal entries are nonnegative. Thus
+$$T\succeq0.$$
+This proves the required block inequality.Now use the exact identity
+$$(X-S)^2=2A+H-SX-XS.$$
+The positivity just established gives
+$$(X-S)^2\preceq 2(1-s)A.$$
+Since  $k\le e$ ,
+$$1-\sqrt{1-k^2}
+\le 1-\sqrt{1-e^2}.$$
+Therefore, including unmatched one-dimensional blocks,
+$$\boxed{
+(\sqrt\sigma-\sqrt A)^2
+\preceq
+2(1-\sqrt{1-e^2})A.
+}
+\tag{1}$$
+Referee finding: No algebraic error. In particular:The complex phase of  $w$  causes no problem.No common environmental basis is needed.The estimate remains valid for unequal  $u,v$ .The support convention handles zero diagonal entries correctly.The global conclusion follows because the joint-space decomposition is orthogonal and the inequality is blockwise.2. Physical block and marginal assumptionsThere is an important distinction between two kinds of orthogonality.The retained vectors  $|1\rangle,|2\rangle$  are orthogonal, while the environmental vectors  $f_i,g_i$  need not belong to a common basis.For a matched block, the joint-space vectors are
+$$|1\rangle\otimes f_i,\qquad
+|2\rangle\otimes g_i.$$
+Different blocks are orthogonal because the environmental vectors are separately orthonormal within each retained eigenspace. The cross-inner-products between the two retained eigenspaces vanish automatically.The partial trace condition is a separate requirement:
+$$\Phi(H)=0.$$
+In particular, one must not infer that every block individually has zero partial-trace off-diagonal contribution. Contributions from different blocks can cancel.This does not affect (1): that inequality is an operator inequality on the joint space and does not require blockwise partial-trace cancellation.The required physical normalization is
+$$\Phi(\sigma)=\Phi(A)=Q.$$
+It is essential. It makes both recovery maps trace-preserving:
+$$\begin{aligned}
+\operatorname{Tr}\mathcal R_\sigma(P)
+&=\operatorname{Tr}\left[
+\sigma(I_E\otimes Q^{-1/2}PQ^{-1/2})
+\right]\\
+&=\operatorname{Tr}P.
+\end{aligned}$$
+The same calculation applies to  $A$ .Thus the proof does not accidentally replace the physical partial trace by a formal direct sum of unrelated qubit matrices.3. Ancillary diamond-norm upper boundSet
+$$c=2(1-\sqrt{1-e^2}).$$
+For an arbitrary finite ancillary system and density operator  $P$ , define
+$$K=(Q^{-1/2}\otimes I_C)P(Q^{-1/2}\otimes I_C).$$
+The two amplitudes are
+$$F=(X\otimes I_C)(I_E\otimes\sqrt K),$$
+
+$$F_0=(S\otimes I_C)(I_E\otimes\sqrt K).$$
+Their Hilbert–Schmidt norms satisfy
+$$\|F\|_2^2=\|F_0\|_2^2=1.$$
+Moreover, (1) implies
+$$\begin{aligned}
+\|F-F_0\|_2^2
+&=\operatorname{Tr}\big[K(I_E\otimes(X-S)^2)\big]\\
+&\le c\operatorname{Tr}\big[K(I_E\otimes A)\big]\\
+&=c.
+\end{aligned}$$
+Hence
+$$\operatorname{Re}\langle F_0,F\rangle
+=1-\frac12\|F-F_0\|_2^2
+\ge 1-\frac c2
+=\sqrt{1-e^2}.$$
+Vectorizing the amplitudes gives purifications of the actual joint outputs. Their pure-state trace distance is therefore bounded by
+$$2\sqrt{1-|\langle F_0,F\rangle|^2}
+\le 2e.$$
+Partial-trace contraction preserves this upper bound.Diamond-norm extension: The argument covers all finite ancillary dimensions. For Hermitian inputs, use the positive/negative Jordan decomposition. For general  $Z$ , use
+$$\widetilde Z=
+\begin{pmatrix}0&Z\\Z^*&0\end{pmatrix},
+\qquad
+\|\widetilde Z\|_1=2\|Z\|_1.$$
+The Hermitian estimate on the doubled ancillary system yields the same bound for  $Z$ .Thus
+$$\boxed{
+\|\mathcal R_\sigma-\mathcal R_A\|_\diamond\le 2e.
+}$$
+There is no missing factor of two in this argument.4. One-use lower bound and sharpnessThe opposite-phase flag construction is physically legitimate.For example, take two environmental flags and blocks proportional to
+$$\begin{pmatrix}
+q&e\sqrt{q(1-q)}\\
+e\sqrt{q(1-q)}&1-q
+\end{pmatrix},
+\qquad
+\begin{pmatrix}
+q&-e\sqrt{q(1-q)}\\
+-e\sqrt{q(1-q)}&1-q
+\end{pmatrix}.$$
+With equal weights, the off-diagonal contributions cancel under the environmental partial trace. The resulting retained marginal is
+$$Q=\operatorname{diag}(q,1-q).$$
+For  $0<q<1$  and  $0<e<1$ , both blocks are positive definite. Their normalized off-diagonal perturbations have norm  $e$ .The rare retained eigenvector gives the stated trace distance
+$$D(q)=
+\frac{2e\sqrt{1-q}}
+{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}}.$$
+In particular,
+$$\lim_{q\downarrow0}D(q)=2e.$$
+Thus
+$$\boxed{
+\sup_{\text{physical references}}
+\|\mathcal R_\sigma-\mathcal R_A\|_\diamond=2e.
+}$$
+The supremum need not be attained at a positive  $q$ , but it is approached by faithful references.The input-faithfulness argument is also correct: replace the rare eigenvector projector by
+$$P_\delta=(1-\delta)|0\rangle\langle0|
++\delta I/2.$$
+Both recovery maps are channels, so the change in their output difference tends to zero with  $\delta$ .Consequently, the supremum is unchanged when both references and inputs are required to be faithful.5. Stinespring overlap identityThis section requires careful tensor bookkeeping.The proposed map is
+$$V_Xz=
+\sum_a
+\left[X(|a\rangle\otimes Q^{-1/2}z)\right]
+\otimes|a\rangle.$$
+Its output space is
+$$(E\otimes R)\otimes E_{\rm copy}.$$
+Important clarification: Tracing out the last factor  $E_{\rm copy}$  gives the joint recovery output on  $E\otimes R$ , exactly as required by the definition
+$$\mathcal R_\sigma(P)
+=X(I_E\otimes Q^{-1/2}PQ^{-1/2})X.$$
+It does not give the retained-only output obtained by additionally tracing out the first environmental factor. The proof should explicitly retain this distinction.The isometry identity is
+$$\begin{aligned}
+\langle V_Xz,V_Xw\rangle
+&=\sum_a
+\langle a,Q^{-1/2}z|
+\sigma
+|a,Q^{-1/2}w\rangle\\
+&=\langle z,w\rangle.
+\end{aligned}$$
+Likewise for  $V_S$ .Their overlap is exactly
+$$\boxed{
+M=V_S^*V_X
+=Q^{-1/2}\Phi(SX)Q^{-1/2}.
+}$$
+This isometry construction is valid.Lower bound on the overlapFrom (1),
+$$\sigma+A-SX-XS\preceq cA.$$
+Taking partial traces and using  $\Phi(H)=0$  gives
+$$\Phi(SX+XS)\succeq(2-c)Q.$$
+Therefore
+$$\boxed{
+\operatorname{Re}M\succeq\sqrt{1-e^2}\,I.
+}$$
+This step is correct.Symmetry conditionThe proposed sufficient physical symmetry is also correct.If
+$$(U\otimes I)A(U^*\otimes I)=A$$
+and
+$$(U\otimes I)\sigma(U^*\otimes I)
+=(I\otimes J)\sigma(I\otimes J),$$
+then square-root functional calculus gives
+$$(U\otimes I)S(U^*\otimes I)=S,$$
+
+$$(U\otimes I)X(U^*\otimes I)
+=(I\otimes J)X(I\otimes J).$$
+Consequently,
+$$\Phi(SX)=J\Phi(SX)J.$$
+Since  $J$  is diagonal with two distinct eigenvalues,  $\Phi(SX)$  is diagonal. Its diagonal entries are real because they are traces of products of positive matrices:
+$$\operatorname{Tr}(S_iX_{ii})\in\mathbb R_{\ge0}.$$
+Hence
+$$\Phi([S,X])=0.$$
+Combining this with the overlap lower bound and the fact that overlaps of isometries are contractions gives
+$$\boxed{
+\sqrt{1-e^2}\,I\preceq M\preceq I.
+}
+\tag{2}$$
+No further assumption on simultaneous environmental diagonalization is necessary.6. Exact parallel distinctionWrite
+$$s_e=\sqrt{1-e^2}.$$
+For  $N$  parallel uses, the overlap of the tensor-product dilations is
+$$M^{\otimes N}.$$
+From (2),
+$$M^{\otimes N}\succeq s_e^N I.$$
+For every input, including an arbitrary entangled input with an auxiliary system, the purification overlap is at least  $s_e^N$ . Therefore
+$$\boxed{
+\|\mathcal R_\sigma^{\otimes N}
+-\mathcal R_A^{\otimes N}\|_\diamond
+\le 2\sqrt{1-(1-e^2)^N}.
+}
+\tag{3}$$
+The lower-bound calculation is consistent with this expression.For the two opposite-phase flags, the conditional pure-state overlap is
+$$c(q)=
+\frac{\sqrt q+s_e\sqrt{1-q}}
+{\sqrt{1+2s_e\sqrt{q(1-q)}}}.$$
+A direct calculation gives
+$$1-c(q)^2
+=
+\frac{e^2(1-q)}
+{1+2s_e\sqrt{q(1-q)}}.$$
+The product experiment has distance
+$$2\sqrt{1-c(q)^{2N}}.$$
+Since
+$$\lim_{q\downarrow0}c(q)=s_e,$$
+the upper bound (3) is approached.Thus the exact supremum statement is justified:
+$$\boxed{
+\sup_{\text{symmetric physical references}}
+\|\mathcal R_\sigma^{\otimes N}
+-\mathcal R_A^{\otimes N}\|_\diamond
+=
+2\sqrt{1-(1-e^2)^N}.
+}$$
+The distinction between a supremum and an attained maximum should be preserved.7. Adaptive sequential distinctionThis is the most delicate operational part.Let the two experiments be dilated coherently, retaining all environmental copies and measurement records. Every control operation, including adaptive feedback, can be represented by the same isometry in both experiments.At a channel use, the difference in the overlap update is governed by
+$$M-I$$
+acting on the queried retained register.By (2),
+$$0\preceq I-M\preceq(1-s_e)I.$$
+Therefore
+$$\|M-I\|\le1-s_e.$$
+For normalized purification vectors, the absolute change in overlap at each use is at most  $1-s_e$ . Starting from overlap one and telescoping,
+$$|\alpha_N-1|\le N(1-s_e).$$
+In particular,
+$$\operatorname{Re}\alpha_N
+\ge 1-N(1-s_e).$$
+Thus the final trace distance is bounded by
+$$\boxed{
+D_{\rm seq}(N,e)
+\le
+2\sqrt{
+1-\left[\max\{0,1-N(1-\sqrt{1-e^2})\}\right]^2
+}.
+}
+\tag{4}$$
+This argument does not assume that the queried states in the two experiments are identical. That is important: after the first use, adaptive controls can produce different purification vectors in the two branches.The operator-norm estimate handles those different vectors.Can positivity directly give a stronger sequential bound?There is a useful limitation here.Although
+$$M\succeq s_e I,$$
+one cannot generally conclude that a cross-branch matrix element satisfies
+$$\langle\psi|M|\varphi\rangle
+\ge s_e\langle\psi|\varphi\rangle$$
+when  $\psi\ne\varphi$ .Positivity controls quadratic forms, not arbitrary cross-branch matrix elements. Thus replacing the telescoping estimate by a multiplicative overlap bound  $s_e^N$  for unrestricted adaptive strategies is unjustified.The checked direct consequence of positivity is precisely
+$$\|I-M\|\le1-s_e,$$
+which produces (4).For parallel strategies, the tensor-product operator is positive and the stronger multiplicative estimate is valid. That distinction must not be erased.I do not find a general stronger adaptive bound established by the supplied argument.8. Uniform comparison of parallel and sequential ratesFinally, the claimed order comparison is correct.The parallel lower bound is
+$$2\sqrt{1-(1-e^2)^N}.$$
+There exist universal constants  $c,C>0$  such that
+$$c\min\{1,e\sqrt N\}
+\le
+2\sqrt{1-(1-e^2)^N}
+\le
+C\min\{1,e\sqrt N\}.$$
+The sequential upper bound (4) also satisfies
+$$D_{\rm seq}(N,e)
+\le C'\min\{1,e\sqrt N\}$$
+for a universal constant  $C'$ .Since parallel experiments are a special case of sequential experiments, the parallel lower bound also supplies a sequential lower bound.Therefore
+$$\boxed{
+\begin{aligned}
+\sup_{\rm parallel}D_N
+&=\Theta(\min\{1,e\sqrt N\}),\\
+\sup_{\rm adaptive}D_N
+&=\Theta(\min\{1,e\sqrt N\}),
+\end{aligned}
+}$$
+with universal constants, throughout  $0<e<1$ ,  $N\ge1$ .This establishes equality of asymptotic order, not equality of the two exact finite- $N$  optima.Final referee dispositionClaimFindingBlockwise square-root formulaCorrectExact  $2\times2$  Loewner inequalityCorrectExtension to unequal environmental basesCorrect under orthogonal block decompositionPhysical partial-trace normalizationEssential and correctly usedArbitrary ancillary diamond upperCorrectNon-Hermitian diamond-norm extensionCorrectOne-use sharp supremumCorrectFaithful-reference and faithful-input approximationCorrectStinespring isometryCorrectOverlap identityCorrectSymmetry implies Hermitian overlapCorrectExact parallel supremumCorrectAdaptive sequential upperCorrectUniversal matching sequential orderCorrectExact adaptive supremumNot establishedRecommended manuscript correction: Explicitly state that the Stinespring output is  $(E\otimes R)\otimes E_{\rm copy}$ , and that tracing out  $E_{\rm copy}$  produces the full joint recovery channel. Also distinguish the exact parallel supremum from the sequential order theorem.Overall conclusion: The proposed finite relative-change theorem survives the mathematical audit. Its sharp one-use constant  $2e$ , its ancillary extension, and its parallel and adaptive scaling conclusions are supported by the supplied proof. The sequential argument should retain its additive overlap-loss formulation; a multiplicative adaptive bound cannot be inferred merely from positivity of  $M$ .

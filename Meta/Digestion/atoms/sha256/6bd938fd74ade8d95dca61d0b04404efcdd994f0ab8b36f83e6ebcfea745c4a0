@@ -1,0 +1,49 @@
+**Theorem 337.1 (Same-pair coherent order).** There are two faithful physical flags with fixed $A$ and fixed nonscalar $Q$ for which, for every sufficiently small $e>0$, the optimal parallel and quantum-memory adaptive distances with at most $N$ calls both have order $\min\{1,Ne\}$, with absolute positive constants. Along a sequence with $Ne^2\to0$ an actual binary readout has full distance tending to two.
+
+Proof. In the retained eigenbasis put
+
+$$
+A_1=\operatorname{diag}(1,4)/15,\quad A_2=\operatorname{diag}(1,9)/15,\quad
+S_f(t)=A_f+t\begin{pmatrix}0&iw_f\\-iw_f&0\end{pmatrix},
+\quad (w_1,w_2)=(2/15,-2/15).
+$$
+
+Set $A=A_1\oplus A_2$, $\sigma_t=S_1(t)\oplus S_2(t)$ on two accessible environmental flags. For $|t|<1$ both are faithful density matrices, $\Phi(\sigma_t)=\Phi(A)=Q=\operatorname{diag}(2,13)/15$, and the two whitened perturbation norms are $|t|$ and $2|t|/3$. Thus $e=|t|$ exactly. The actual Petz Kraus operators, including their output flags, are $|f\rangle\otimes L_f(t)$ with $L_f(t)=\sqrt{S_f(t)}Q^{-1/2}$; completeness is $\sum_fL_f(t)^*L_f(t)=I$.
+
+Here is a CPTP code with no postselection. Isometrically encode a logical qubit by $|0_L\rangle\mapsto|+\rangle|0_C\rangle$, $|1_L\rangle\mapsto|-\rangle|1_C\rangle$, where $|\pm\rangle=(|1\rangle\pm|2\rangle)/\sqrt2$. Write $u_f=\sqrt{(A_f)_{11}}$, $v_f=\sqrt{(A_f)_{22}}$, $q_1=2/15$, $q_2=13/15$, $a_f=u_f/\sqrt{q_1}$, $b_f=v_f/\sqrt{q_2}$ and $r_f=\sqrt{a_f^2+b_f^2}$. After reading the physical flag, apply to the retained output, coherently controlled on $C$, the fixed unitaries
+
+$$
+U_{f,+}=\frac1{r_f}\begin{pmatrix}a_f&b_f\\-b_f&a_f\end{pmatrix},\qquad
+U_{f,-}=\frac1{r_f}\begin{pmatrix}a_f&-b_f\\b_f&a_f\end{pmatrix}.
+$$
+
+Discard that output and the flag, keeping $C$. Both baseline vectors $U_{f,\pm}L_f(0)|\pm\rangle$ equal $\sqrt{p_f}|0\rangle$, where $(p_1,p_2)=(21/52,31/52)$, so the decoded baseline is exactly the identity, including on entangled logical inputs. The decoded perturbed map preserves populations and multiplies the upper coherence by
+
+$$
+\lambda(t)=\sum_f\langle U_{f,-}L_f(t)|-\rangle,\ U_{f,+}L_f(t)|+\rangle\rangle,
+\qquad \lambda(0)=1,\quad |\lambda(t)|\le1,
+$$
+
+where the inner product is conjugate-linear in its first vector. Differentiating the square identity gives $(\sqrt{S_f})'_{12}(0)=iw_f/(u_f+v_f)$ and exactly
+
+$$
+\langle L_f(0)|+\rangle,L_f'(0)|+\rangle\rangle
+=\frac{iw_f(u_f-v_f)}{2(u_f+v_f)\sqrt{q_1q_2}},\qquad
+\lambda'(0)=i\kappa,\quad
+\kappa=\sum_f\frac{w_f(u_f-v_f)}{(u_f+v_f)\sqrt{q_1q_2}}
+=\frac{(2/15)[-1/3-(-1/2)]}{\sqrt{26}/15}
+=\frac1{3\sqrt{26}}.
+$$
+
+The minus-vector inner product has the opposite sign, so conjugating its derivative in $\lambda$ makes the two contributions add. Analyticity on a fixed neighborhood gives $\log\lambda(t)=i\kappa t+O(t^2)$ on the branch through zero. Repeatedly encode and decode a logical equal superposition using coherent memory; alternatively locally encode a parallel logical GHZ state and locally decode after all channel uses. On the surviving span of $|0^N\rangle,|1^N\rangle$ (or the memory basis sequentially), the output difference is $\frac12\left(\begin{smallmatrix}0&z\\\bar z&0\end{smallmatrix}\right)$ with $z=\lambda(t)^N-1$. Its trace norm is $|z|$. For $z\ne0$, the binary Helstrom effect on this span is
+
+$$
+E_z=\frac12\begin{pmatrix}1&z/|z|\\\bar z/|z|&1\end{pmatrix},
+$$
+
+extended by zero off the span, with complementary effect $I-E_z$. Its measured $L^1$ distance is exactly $|z|$. Taking $t\downarrow0$ and $N=\lfloor\pi/(\kappa t)\rfloor$ gives $Ne^2\to0$, $\lambda(t)^N\to-1$, and distance tending to two with unchanged $Q$ and physical dimension.
+
+For uniform order on this same pair with $e=t$ sufficiently small, analyticity gives $\kappa e/2\le\arg\lambda(e)\le2\kappa e$ and $\log|\lambda(e)|\ge-Ce^2$. If $Ne\le c_0$ for a fixed small positive $c_0$, the imaginary part of $\lambda(e)^N$ is at least $cNe$. Otherwise use $m=\lfloor c_0/e\rfloor\le N$ calls, after reducing the small-$e$ cutoff so $e\le c_0/2$; then $me\in[c_0/2,c_0]$ gives a positive constant lower bound. Ignore unused calls. Theorem 335.1 and the channel hybrid argument bound every parallel or adaptive experiment by $2\min\{1,Ne\}$. This proves the same-pair orders. Over the whole paired class the same orders hold uniformly for all $0<e<1$: above the small cutoff use the one-copy symmetric witness of §333 and ignore extra calls.
+
+These are channel-query experiments with entangled inputs or retained quantum memory. For a fixed one-call probe, its iid output states instead satisfy $\|\rho_e^{\otimes N}-\rho_0^{\otimes N}\|_1\le2\sqrt{1-(1-e^2)^N}$ by tensoring the one-call purifications, even with a collective final measurement. The GHZ experiment is not such a fixed-input iid test.
+

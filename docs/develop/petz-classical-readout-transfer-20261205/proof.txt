@@ -1,0 +1,105 @@
+Classical-feedback discrimination on the same physical Petz pair
+
+Use the actual paired-block Petz channels of the adjacent proof.txt
+in ../petz-paired-block-diamond-20261205. The model of this result uses
+one fresh probe at a time. Each probe may have an arbitrary reference
+system during that call. The output and the reference are measured
+before the next call and only a classical transcript persists.
+The choice of each input and each measurement may use the whole
+classical history and a parameter-independent private seed. The
+following bounds apply to finite outcome POVMs and policies with
+at most N calls, allowing padding by a trivial measurement.
+
+For any pair in the above paired-block class with relative norm e,
+the L1 distance of the two transcripts in this model is at most
+
+    2 sqrt(1-(1-e^2)^N).
+
+For the fixed references A and sigma_t of
+../petz-paired-block-diamond-20261205/coherent-multicopy-separation.txt
+and e=t small and positive, a particular single fixed probe and
+two-outcome POVM repeated independently gives L1 distance at least
+c min(1,e sqrt(N)) for an absolute c>0. The same exact references
+and marginal admit the order min(1,N e) with coherent parallel probes
+or retained quantum memory, as proved in that neighboring result.
+
+1. Classical affinity bound with predictable probes.
+
+Fix the seed and a common history. The input for this call is the
+same under the two laws, even though the laws of the history can
+differ. Part 2 of the adjacent proof supplies actual purifications
+f,f_0 of the physical outputs, with arbitrary reference included,
+such that |<f_0,f>|>=s_e=sqrt(1-e^2). For the common next POVM
+(M_y), acting on the accessible registers, let p_i(y) be the two
+conditional outcome probabilities. The lifted POVM acts as
+M_y tensor I on the purifications. Cauchy--Schwarz after taking
+its positive square root gives
+
+   sum_y sqrt(p_0(y)p_1(y)) >= sum_y |<f_0,(M_y tensor I)f>|
+                           >= |<f_0,f>| >= s_e.
+
+Define A_n as sum_h sqrt(p_0(h)p_1(h)) over histories of length n.
+Factoring both laws into past and conditional next probabilities
+yields A_n>=s_e A_(n-1), since histories absent under either law
+contribute zero. Thus A_N>=s_e^N. Including the seed in the
+transcript averages conditional affinities over its common law,
+and marginalizing it only contracts L1 distance. Finally factor
+|p_0-p_1|=|sqrt(p_0)-sqrt(p_1)|(sqrt(p_0)+sqrt(p_1))
+and apply Cauchy--Schwarz to get L1<=2 sqrt(1-A_N^2).
+The same argument uses integrals if the seed is nonatomic.
+
+2. Actual binary readout with a nonzero first derivative.
+
+Use the first retained basis state as the probe on each call.
+In flag f the physical output is b_f(t)b_f(t)*, with
+b_f(t)=sqrt(S_f(t))|1>/sqrt(q_1). At t=0 its top entry is
+u_f/sqrt(q_1) and the bottom entry is zero. At t=0 the derivative
+of the bottom entry is -i w_f/[(u_f+v_f) sqrt(q_1)], where
+v_f=sqrt(A_f,22).
+Equivalently these are the first columns in the square-root
+derivative computation of the adjacent proof.
+
+Let Y=[[0,-i],[i,0]] be the retained Pauli observable. The
+two-outcome POVM with first effect
+
+   E=(I-|flag 1><flag 1| tensor Y)/2
+
+is physical, with other effect I-E. It gives a fair coin at
+t=0. The derivative of Tr(Y b_1(t)b_1(t)*) is
+-2u_1 w_1/[(u_1+v_1)q_1]. Thus the first outcome probability
+under sigma_t is 1/2+delta(t), where
+
+   delta'(0)=u_1 w_1/[(u_1+v_1)q_1]=1/3.
+
+Analyticity on a fixed neighborhood of zero yields
+delta(t)=t/3+O(t^2). The trace-one identity for both physical
+channel outputs was used in the constant term of E.
+
+3. Matching statistical lower for the repeated binary experiment.
+
+For N independent Bernoulli trials at p and k=ceil(N/2), the
+derivative of the probability of at least k successes is
+
+   N binom(N-1,k-1) p^(k-1)(1-p)^(N-k).
+
+It follows by differentiating the finite binomial tail and
+telescoping adjacent terms. At p=1/2 the central coefficient
+is bounded below by c_1 sqrt(N), by the standard central
+binomial bound. For 0<=p-1/2<=c_2/sqrt(N), the ratio of the
+displayed derivative to its value at 1/2 is bounded below by a
+positive absolute constant. Indeed the difference of the two
+exponents has absolute value at most one, and expansion of
+log(1+2(p-1/2)) and log(1-2(p-1/2)) with a quadratic error
+gives a lower log bound independent of N. Take fixed c_2<=1/8.
+Integrating over the initial min(delta,c_2/sqrt(N)) length
+gives a difference in this event probability of at least
+c_3 min(1,delta sqrt(N)). This gives the claimed L1 lower,
+since the complement event has the opposite difference.
+The constants are absolute for the explicit physical witnesses.
+
+This gives an explicit bridge to the classical-transcript query
+model exemplified by the repository's Liu--Wild discrimination
+module. The finite-state comparison, physical reference, and
+Petz channel pair here are the actual ones above. The rate change
+comes from which probes and memories are allowed in the channel
+experiment.
