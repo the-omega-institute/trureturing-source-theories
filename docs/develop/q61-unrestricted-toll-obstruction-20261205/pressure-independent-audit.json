@@ -1,0 +1,155 @@
+{
+  "verdict": "approve",
+  "summary": "The same actual eight-letter, three-state, free-endpoint game produces the asserted maximizing subshift X and the pressure identity. All requested mathematical claims are correct for the displayed graph pair.",
+  "iteration_answer": true,
+  "first_flaw": null,
+  "minimal_repair": null,
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unrestricted-toll-obstruction-20261205/proof.txt",
+      "sha256": "34c39d6a813bbc0b9e098bda81fb9a8e89ff9024dd4fb0aba0777b5cb027bea0"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-unrestricted-toll-obstruction-20261205/zero-temperature-pressure.txt",
+      "sha256": "9edd6783fe63e5cf0ee866b696256a6f7284f4655f6b27a5d5e464ab35644b36"
+    }
+  ],
+  "actual_game": {
+    "theta": "sqrt(2)-1",
+    "bob_vertices": [
+      0,
+      1,
+      2
+    ],
+    "bob_tolls": [
+      [
+        0,
+        10,
+        11
+      ],
+      [
+        12,
+        0,
+        13
+      ],
+      [
+        14,
+        15,
+        0
+      ]
+    ],
+    "alice_alphabet": [
+      "I",
+      "X+",
+      "X-",
+      "Y+",
+      "Y-",
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "move_rule": "M_d(i,j)=C(i,j)+d_j, with d as in proof.txt:114-117",
+    "probe_rule": "For pi, row i is -32 and the other rows are +1.",
+    "endpoint_convention": "Both Bob endpoints are free; W is the minimum over all actual Bob walks, with initial conditional score (0,0,0)."
+  },
+  "checks": [
+    {
+      "claim": "Almost-additivity, signs, constants, and existence/continuity of g",
+      "status": "correct",
+      "references": [
+        "zero-temperature-pressure.txt:3-16",
+        "proof.txt:123-159"
+      ],
+      "details": [
+        "Any Bob walk on uv splits into walks on u and v, each costing at least its free-endpoint minimum. Therefore W(uv)>=W(u)+W(v).",
+        "Choose a minimizing walk on v beginning at i, and a minimizing conditional walk on u ending at i. Its prefix cost A_i(u) is at most W(u)+17 by the actual spread bound, giving W(uv)<=W(u)+W(v)+17. The empty-word case also satisfies these inequalities.",
+        "Move entries lie in (-1,16); rowwise column differences give spread at most 17 after every move, and probes have spread zero. Thus 17 is a valid uniform bound, without requiring it to be sharp.",
+        "For invariant mu, integration and almost-additivity imply integral(W_l)/l <= g(mu) <= (integral(W_l)+17)/l. Uniform convergence of these continuous affine cylinder integrals makes g continuous and affine.",
+        "A_0 never increases and each probe decreases it by at least 15, so W_n<=0 and g<=0. The all-idle measure has g=0."
+      ]
+    },
+    {
+      "claim": "Exact set of maximizing invariant measures",
+      "status": "correct",
+      "references": [
+        "zero-temperature-pressure.txt:18-41",
+        "proof.txt:153-159"
+      ],
+      "details": [
+        "X is the closed two-sided subshift on the five nonprobe letters excluding every finite word whose fixed-0-to-0 minimum is negative. The maximizing invariant measures are precisely the invariant probability measures with mu(X)=1.",
+        "If probes have marginal probability q>0, the pointwise bound W_n<=-15 times the number of probes gives g<=-15q<0.",
+        "For a probe-free invariant measure, a forbidden length-l word of cylinder mass p>0 has some actual 0-to-0 excursion costing -d<0. Use that excursion on matching aligned l-blocks and idle at vertex 0 on the other blocks. Stationarity, without ergodicity or independence, gives integral(W_(Nl))<=-dNp, hence g<=-dp/l<0.",
+        "For x in X, a free minimizing path on any block can be preceded by its actual previous letter with a 0-to-initial-state edge costing less than 16, and followed by its next letter with a final-state-to-0 edge costing at most 15. A block with W<-31 would yield a forbidden negative 0-to-0 path on the enlarged block. Consequently -31<=W_n(x)<=0 uniformly and g=0 on every invariant measure carried by X.",
+        "The support statement means support contained in X. It does not assert that every maximizing measure has full support equal to X; the all-idle Dirac measure is an example with smaller support."
+      ]
+    },
+    {
+      "claim": "Actual partition pressure and its variational principle",
+      "status": "correct",
+      "references": [
+        "zero-temperature-pressure.txt:43-59"
+      ],
+      "details": [
+        "For beta>=0 the splice lower bound makes Z_(n+m)>=Z_n Z_m. Since W_n<=0 and the original alphabet has eight distinct letters, log Z_n/n is bounded above by log 8; its limit exists by Fekete. The sum counts each original Alice word once.",
+        "For f_l=W_l/l, averaging length-l block decompositions over all l offsets gives a uniform comparison of W_n with sum_(i=0)^(n-1) f_l(T^i x), with asymptotic error at most 17n/l plus an endpoint constant depending only on l.",
+        "An explicit valid comparison for n>=l is S_n f_l-64(l-1) <= W_n <= S_n f_l+32(l-1)+17(n+1)/l. Here every edge payoff is at least -32 and every free word payoff is at most zero. Completing an n-cylinder changes only its last l-1 sliding terms, by a quantity bounded independently of n.",
+        "Thus additive pressure p(beta f_l) <= P(beta) <= p(beta f_l)+17 beta/l. The additive finite-alphabet variational principle and the uniform estimate for g give P(beta)=max_mu[h(mu)+beta g(mu)]. Entropy upper semicontinuity and continuity of g ensure attainment."
+      ]
+    },
+    {
+      "claim": "Zero-temperature pressure limit",
+      "status": "correct",
+      "references": [
+        "zero-temperature-pressure.txt:61-68"
+      ],
+      "details": [
+        "Write h_X=h_top(X). The variational principle on X gives P(beta)>=h_X. For a pressure optimizer mu_beta, beta g(mu_beta)=P(beta)-h(mu_beta)>=h_X-log 8, while g(mu_beta)<=0. Therefore g(mu_beta) tends to zero.",
+        "Every weak accumulation point of these optimizers is carried by X. Since P(beta)<=h(mu_beta), entropy upper semicontinuity gives limsup P(beta)<=h_X along a convergent optimizing subsequence. Together with the lower bound this proves lim_(beta->infinity) P(beta)=h_top(X)."
+      ]
+    },
+    {
+      "claim": "Explicit ground-state entropy bounds",
+      "status": "correct",
+      "references": [
+        "zero-temperature-pressure.txt:70-76",
+        "proof.txt:108-117"
+      ],
+      "details": [
+        "The full shift on I,X+,Y+ lies in X because all entries of these three actual matrices are nonnegative; hence h_top(X)>=log 3.",
+        "For X-^39 take the actual path 0->1, then 37 loops at vertex 1, then 1->0. It has 39 edges and cost 22+38(theta-1)=-54+38 sqrt(2)<0; the exact squared comparison is 2888<2916.",
+        "Every aligned length-39 block of an X word excludes X-^39, so the number of length-n language words is at most (5^39-1)^floor(n/39) times 5^(n mod 39). Consequently h_top(X)<=log(5^39-1)/39<log 5."
+      ]
+    },
+    {
+      "claim": "Full same-time grid belongs to the language of the actual ground-state subshift",
+      "status": "correct",
+      "references": [
+        "zero-temperature-pressure.txt:78-90",
+        "proof.txt:170-198"
+      ],
+      "details": [
+        "For each balanced word w_(k,a,b) in proof.txt, extend it by I on both sides. Its global cumulative d_1 and d_2 trajectories remain in [0,1), including the constant trajectories before and after the word. Therefore either coordinate increment on every contiguous interval lies in (-1,1).",
+        "A Bob switch i!=j costs C(i,j)+d_j>9. A maximal diagonal run contributes more than -1, by the interval increment bound (and contributes exactly zero in state 0). With r>=1 switches, there are at most r+1 diagonal runs, giving total cost greater than 9r-(r+1)=8r-1>0.",
+        "A 0-to-0 path with no switch stays at 0 and costs zero. Thus every finite interval of the extension has fixed-0-to-0 minimum zero and contains no forbidden word. The extension is in X.",
+        "The length-2k words therefore retain their actual scores A=(0,{a theta},{b theta}) and W=0 while occurring in X, for every 0<=a,b<=k. This establishes membership of the entire same-time grid, using the original nonuniform toll matrices."
+      ]
+    }
+  ],
+  "verification": {
+    "method": "Independent mathematical audit of the two supplied texts, supplemented by in-memory exact arithmetic in Z[sqrt(2)]. Finite enumeration corroborates the all-length arguments; it does not replace them.",
+    "exact_checks": [
+      "Reconstructed all 72 actual matrix entries and verified move ranges, spread bound 17, both connector bounds, and nonnegative I/X+/Y+ entries.",
+      "Verified W<=0 on all 4,681 words of length at most four, including the empty word, and both almost-additivity inequalities on 22,736 splice choices.",
+      "Verified the exact negative excursion cost -54+38 sqrt(2)."
+    ],
+    "source_files_unchanged": true,
+    "constraints_observed": [
+      "No Git commands or writes.",
+      "No external access or writes.",
+      "No compilation or worktrees.",
+      "No delegation.",
+      "Only the required runner result and completion sentinel, with their atomic-publication temporary files, were written."
+    ],
+    "formal_certificate": "No Lean/kernel certification was requested or performed."
+  }
+}

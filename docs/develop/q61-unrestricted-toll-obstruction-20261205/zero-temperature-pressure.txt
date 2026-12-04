@@ -1,0 +1,90 @@
+Ground-state pressure of the same nonuniform primitive graph pair
+
+Use the actual pair and free-endpoint payoff W of proof.txt. Let A be
+the eight original Alice moves. On the full two-sided shift A^Z write
+W_n(w)=W(w_0...w_(n-1)). For any concatenation u,v of actual words,
+
+  W(u)+W(v) <= W(uv) <= W(u)+W(v)+17.
+
+The first inequality splits a minimizing Bob walk at the splice.
+For the upper choose a minimizing Bob walk for v and start it from
+the endpoint of an optimal conditional walk for u. The cost of the
+conditional prefix is at most W(u)+17 by the actual spread bound.
+Consequently for any shift-invariant probability mu the average
+g(mu)=lim_n int W_n dmu/n exists and is in the interval
+[int W_l dmu/l, (int W_l dmu+17)/l] for each l. The uniform bound
+shows that g is continuous and affine in mu. It satisfies g<=0.
+
+The invariant maximizing measures are exactly those carried by the
+following explicit subshift X. Use only the five original nonprobe
+letters. Forbid precisely the finite move words v for which an actual
+Bob walk starting and ending at vertex 0 has payoff below zero.
+These forbidden words are determined in the same quadratic field by
+the fixed-endpoint min-plus recurrence.
+
+Indeed each probe decreases the conditional endpoint-0 cost by at
+least 15. All other moves leave it nonincreasing. Thus a measure with
+positive probability of a probe has g<0. For a probe-free measure,
+if a forbidden v of length l occurs with positive probability p,
+choose a Bob excursion through v of cost -d<0. Partition Nl letters
+into l-blocks at fixed starting offset zero. On blocks equal to v
+use that excursion, and on every other block stay at vertex 0 at cost
+zero. This is an allowed actual Bob path. Taking expectations gives
+int W_(Nl) dmu <= -d N p and hence g<=-dp/l<0. If a word belongs to
+X, every prefix has -31<=W<=0. For the lower bound, append its next
+letter, which is a move. An optimal free Bob path attaining the prefix
+W has cost at most 15 to return to vertex 0 on the next letter, since
+all entries in move column 0 are either zero or in [10,15].
+Prepend the previous move to enter the chosen initial vertex from
+vertex 0 at cost less than 16. If W<-31, the contiguous word including
+both adjacent letters would contain a negative 0-to-0 path.
+This yields g=0 on invariant measures supported on X.
+
+For beta>=0 use the actual partition sum Z_n(beta)=sum exp(beta W_n),
+summing once per original n-letter Alice word. The pressure
+P(beta)=lim_n log Z_n(beta)/n exists by superadditivity. For fixed beta,
+the potential W_l/l uniformly approximates the averaged W_n up to
+17/l in limiting pressure. More explicitly, split a length-n word
+into l-blocks at all l offsets and average the l estimates from the
+almost-additive bounds. Endpoint pieces and the last l sliding terms
+have total contribution bounded independently of n for fixed l, using
+the linear bound on |W_n|. For each offset, the splice error has
+absolute upper 17(n/l+2). Thus the upper and lower limits of the
+additive partition sums for sum_(i=0)^(n-1) W_l(shift^i w)/l differ
+from P(beta) by at most 17 beta/l. Cylinder completion affects only
+the final l-1 summands, and so its choice does not affect pressure.
+The standard finite-alphabet additive variational principle followed
+by l->infinity then gives
+
+  P(beta)=max_(mu invariant) [h(mu)+beta g(mu)].
+
+Entropy is upper semicontinuous on a finite-alphabet shift. With
+g<=0 continuous and max g=0, a sequence of optimizing measures as
+beta tends to infinity has each weak accumulation point in {g=0},
+since their entropies are bounded and P(beta) is bounded below by
+the entropy of every maximizing measure. Upper semicontinuity and
+the variational principle for the closed subshift X give exactly
+
+  lim_(beta->infinity) P(beta)=h_top(X).
+
+This ground-state entropy is between log 3 and log(5^39-1)/39,
+in particular strictly below log 5. The lower follows by using only
+I,X+,Y+, whose matrix entries are all nonnegative. To check the upper,
+X-^39 is a forbidden word: Bob can enter state 1, stay there and
+exit to state 0, for cost 22+38(theta-1)<0, since 38 sqrt(2)<54.
+Each consecutive aligned block of 39 letters of any X-word therefore
+has at most 5^39-1 possible choices, which proves the bound on entropy.
+
+The full same-time grid from proof.txt occurs in the language of X.
+Extend each balanced word on both sides by idle letters. Along the
+two-sided extended word both signed partial-sum trajectories stay
+in [0,1), so the change in either coordinate over any interval
+lies in (-1,1). Any Bob 0-to-0 walk with a switch pays more than
+9 per switch, since tolls are at least 10 and individual column
+shifts are greater than -1. Between switches, the diagonal runs
+can each contribute less than one in negative magnitude by the
+partial-sum observation. With r>=1 switches there are at most
+r+1 diagonal runs, so the total payoff is positive. A walk with
+no switch stays at 0 with cost zero. Hence no forbidden word occurs
+in the extension. This locates the two-index recurrent scoring
+mechanism on actual ground-state words of the same system.
