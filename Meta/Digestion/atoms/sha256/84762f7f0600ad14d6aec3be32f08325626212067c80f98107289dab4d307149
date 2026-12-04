@@ -1,0 +1,39 @@
+### 75.5. The completed targeted replacement, with every actual energy endpoint
+
+At $q_*=1099/20000$, exact transport preserves 46,611 old rectangles with strict floors above $10^{-8}$. Its minimum on this preserved subset is $10228676727475293/10^{24}$, with digest `1a376529b7ea699c689592bf7dfc8a1f536accd0ab168b7a4f8692962e4649a8`. The remaining 12,296 old parents comprise 45 `tilted_dual`, 1,746 `variable_warm` and 10,505 `joint_energy` rectangles. Their inherited finite-bin count is 119,066; it is a count inside failing rectangles, not a list of individually failed energy bins.
+
+The completed replacement uses the stronger same-state bound $\widehat Q_B$, original 16/24-term Fraction logarithms with explicit tails, outward $10^{-24}$ rational intervals and integer-directed roots. All 12,296 parents are replaced, using 14,191 accepted spatial descendants, 1,895 binary splits, maximum extra spatial depth $3$ and 16,086 tested cells. Every descendant stays within its own parent. The independent replay verifies exact vertical adjacency over every horizontal interval determined by the descendant boundaries for EVERY parent, excluding gaps and interior overlaps; exact areas are checked as well.
+
+Of the descendants, 2,164 close for every warm energy. Each of the other 12,027 has a finite closed energy cover $[2+g,4]$, followed by the inclusive unbounded tail $E\ge4u$. Here $g$ is the unchanged parent's proved $q$-independent gain, valid on each child; an absent gain is conservatively zero. The actual finite starts range from $2$ to $537509/250000$. There are 140,918 finite bins: 55,596 `bridge_signed` and 85,322 `warm_bin`. The independent checker inspects every emitted endpoint, positive width, predecessor adjacency and dyadic depth; every finite cover ends exactly at $4$. The energy threshold is $E/u\ge2+g$ for $u>0$, without an attainment claim.
+
+The signed derivative is enclosed on the full closed $q$ slab and full cap interval $[2,4]$. For 12,011 finite cells a nonnegative enclosure licenses evaluation at $q_*$. The other 16 use direct interval evaluation on the ENTIRE closed $q$ slab. The 13,917 derivative evaluations and 215,566 signed interval evaluations have zero formula-domain failures. Increasing-branch hypotheses for $\widehat Q_B$ pass on every actual call, including whole-cap derivative calls. All warm tails are explicitly checked. The smallest tail floor is $199216967814113662203/10^{24}$ at $s\in[417/1024000,209/512000]$, $v\in[3/5,4/5]$, and exceeds $10^{-8}$.
+
+The complete [slab receipt](../../wu-05495-transport-20261204/followup/slab-1099_20000.json) has status `PASS`, replacement digest `2be46622c31192a2b8b13f210fc7d8fa1f5a662d4feac37bb3d14ef0c2c95bb6`, and exact combined minimum
+
+$$
+\frac{2503006372887313}{250000000000000000000000}>10^{-8},
+\qquad\text{strict surplus }\frac{3006372887313}{250000000000000000000000}>0.
+$$
+
+The minimizing stored floor is in the closed cell $s\in[7497/5120000,3/2048]$, $v\in[871/1280,109/160]$, in the signed energy bin
+
+$$
+E/u\in\left[\frac{105023651}{51200000},\frac{2102429419}{1024000000}\right].
+$$
+
+That cell's actual complete energy-boundary list, all inclusive, is
+
+$$
+\begin{gathered}
+\frac{2043601}{1000000},\ \frac{1048280111}{512000000},\
+\frac{2098516621}{1024000000},\ \frac{105023651}{51200000},\
+\frac{2102429419}{1024000000},\ \frac{1052192909}{512000000},\
+\frac{263537327}{128000000},\ \frac{132746863}{64000000},\
+\frac{67351631}{32000000},\ \frac{6930803}{3200000},\
+\frac{18305207}{8000000},\ \frac{10130803}{4000000},\
+\frac{6043601}{2000000},\ 4.
+\end{gathered}
+$$
+
+The first four bins use the signed floor, the remaining nine the warm floor, and the separately verified tail starts at $4$. The [independent audit receipt](../../wu-05495-transport-20261204/followup/independent-05495/audit-receipt.json) preserves these endpoints, every bin floor, its method and depth. These are minima of sufficient stored floors, rather than minima over physical states.
+

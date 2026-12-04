@@ -1,0 +1,24 @@
+**Proposition 75.5 (Conditional physical narrow-box improvement).** For a physical state in the following same-state conditional box,
+
+$$
+\begin{aligned}
+s&\in[1306599999/10^{12},1306600001/10^{12}],\\
+v&\in[6554999999/10^{10},6555000001/10^{10}],\\
+E/u&\in[2044949999/10^9,2044950001/10^9],\\
+q&\in[1083/20000,11/200],
+\end{aligned}
+$$
+
+the first bound $Q_B$ of Lemma 75.3, inserted by Proposition 75.4, gives $\Delta(\rho)>1/250000000=4\cdot10^{-9}$ throughout the entire closed box. All complex phases, multiplicities and joint ranks remain allowed, conditional on the displayed state parameters.
+
+Proof. The exact [local receipt](../../wu-05495-transport-20261204/local-coupled.json), independently reproduced by the transport audit, includes the complete recovery maximum once. At $q=1083/20000$, the old signed sufficient expression is at most $-11393274668824413/(125000000000000000000000)<0$, while the new physical lower floor is at least $2392467075346349/(500000000000000000000000)>4\cdot10^{-9}$. Their strict improvement is at least $47965565750644001/(500000000000000000000000)$. The directed universal sufficient expression is negative there as well.
+
+The new signed expression's whole-$q$-interval derivative enclosure is
+
+$$
+\left[\frac{5358080199434596879503}{5\cdot10^{23}},
+\frac{11056926842173642133519}{10^{24}}\right]\subset(0,\infty).
+$$
+
+It therefore preserves the displayed strict floor over the stated closed $q$ interval. The inherited gain lower bound $22453/500000$ puts this energy bin above its proved threshold $2+g$. This is a conditional implication about actual states. It does not assert that a state attains these scalar combinations, that the old sufficient formula is a physical counterexample, or that the whole occupation slice at $1083/20000$ is covered.
+

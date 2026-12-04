@@ -1,0 +1,35 @@
+{
+  "all_complex_phases_ranks_and_multiplicities": true,
+  "all_energy_tail_included": true,
+  "arithmetic": "original 16/24-term Fraction log series and outward fixed rational intervals",
+  "budget_signed_evaluations": 1181776,
+  "closed_q": [
+    "1099/20000",
+    "11/200"
+  ],
+  "completed_old_rectangles": 12296,
+  "failed_old_rectangles": 12296,
+  "formula_sha256": "221bf3cf5a56e9db895aeef142799da87273158dbed98b5a0f3d5f1478064259",
+  "inherited_gain_on_children": true,
+  "maximum_spatial_depth": 3,
+  "methods": {
+    "finite_energy_plus_warm_tail": 12027,
+    "warm_all_energy": 2164
+  },
+  "replacement_digest": "2be46622c31192a2b8b13f210fc7d8fa1f5a662d4feac37bb3d14ef0c2c95bb6",
+  "replacement_minimum": "2503006372887313/250000000000000000000000",
+  "source_sha256": "90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05",
+  "status": "PASS",
+  "strict_delta_margin": "1/100000000",
+  "unchanged_transport_rectangles": 46611,
+  "work": {
+    "accepted_energy_bins": 140918,
+    "accepted_spatial_cells": 14191,
+    "derivative_evaluations": 13917,
+    "domain_failures": 0,
+    "old_failing_rectangles": 12296,
+    "signed_interval_evaluations": 215566,
+    "spatial_splits": 1895,
+    "tested_spatial_cells": 16086
+  }
+}

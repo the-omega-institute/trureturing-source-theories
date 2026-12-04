@@ -1,0 +1,109 @@
+{
+  "completion_ast_matches": 3,
+  "declared_sharp_substitutions_only": true,
+  "exact_git_objects_read": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "appended_bytes": 0,
+      "bytes": 304582,
+      "inherited_prefix": {
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+      },
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+      "appended_bytes": 0,
+      "bytes": 196420,
+      "inherited_prefix": {
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+      },
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+      "appended_bytes": 0,
+      "bytes": 216616,
+      "inherited_prefix": {
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+      },
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+      "appended_bytes": 54199,
+      "bytes": 233446,
+      "inherited_prefix": {
+        "bytes": 179247,
+        "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+      },
+      "sha256": "9562e99dbfad7fa004d2e50a78fe29a2df71fcbe02d152eda8e74617892ba0c7"
+    }
+  },
+  "git_mutation": false,
+  "local_inputs": {
+    "fast_log.py": {
+      "bytes": 3091,
+      "sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50"
+    },
+    "proof.txt": {
+      "bytes": 19681,
+      "sha256": "3e30e084bcb7d27eb6d3985def6fc088e85b9c04c212dfed9ec99558d7af66e4"
+    },
+    "sharp-receipt.json": {
+      "bytes": 41507,
+      "sha256": "3c188f36b793b357e1eda734d0a487a2b777e7a68f9fba1c554f264d5f74f7fb"
+    },
+    "sharp-validation.json": {
+      "bytes": 2035,
+      "sha256": "90ad6246eaec202f6350dd7df3d4e65178dd7516dfe5af4b2e954aae21f36ddf"
+    },
+    "sharp-witness.json": {
+      "bytes": 2547,
+      "sha256": "f2c35527ef0a26cf51a1e1c40bec417ed9b6ad75c241a6271c11bda6a2201b12"
+    },
+    "sharp_replay.py": {
+      "bytes": 70909,
+      "sha256": "8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45"
+    },
+    "sharpening.txt": {
+      "bytes": 4938,
+      "sha256": "e1dedc737dc4204432c989a68efa9e899a5df619efefdca57609d58ec94f357c"
+    }
+  },
+  "new_independent_review": false,
+  "original_function_ast_matches": 21,
+  "pr393": {
+    "headRefOid": "3e9a194b37b9079ce19d6a4aa5add2e8dd431069",
+    "mergeCommit": {
+      "oid": "b223ffd66948b78d89859f41b36f941ae2ca4885"
+    },
+    "mergedAt": "2026-12-04T09:49:20Z",
+    "number": 393,
+    "state": "MERGED",
+    "title": "Theory \u00a774: signed Wu occupation certificate down to 0.055",
+    "updatedAt": "2026-12-04T09:55:38Z",
+    "url": "https://github.com/the-omega-institute/trureturing-source-theories/pull/393"
+  },
+  "published_companion_matches": [
+    "sharp_replay.py",
+    "fast_log.py",
+    "proof.txt",
+    "sharpening.txt",
+    "sharp-receipt.json",
+    "sharp-validation.json",
+    "sharp-witness.json"
+  ],
+  "retained_independent_validation_matches": true,
+  "scoped_update_check": {
+    "ahead_by": 2,
+    "behind_by": 0,
+    "scoped_files": [],
+    "status": "ahead",
+    "total_commits": 2
+  },
+  "scoped_update_check_limit": "one read-only dev comparison at execution time; mathematics uses the fixed pin",
+  "signed_embedded_literal_sha256": "e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e",
+  "status": "PASS",
+  "theory_pin": "34b900aec76f4bb7ce3b52ea43657c10575ca253",
+  "working_files_equal_pin": true
+}

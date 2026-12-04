@@ -1,0 +1,43 @@
+{
+  "author_files_unchanged": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/certificate.py": {
+      "bytes": 21404,
+      "sha256": "188c946ac7292155295fa318e1e41c735bf948932d3af1eefd01918218a1da21"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/continuation.json": {
+      "bytes": 4634,
+      "sha256": "07a7264f00af5c62b55fa1d2b8dd65767d511f09912ea3d9b42ba53abb0aee62"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/local-coupled.json": {
+      "bytes": 2295,
+      "sha256": "a520e9cf639913dff8238fd49e928cdbba7152c1b0fc4655f037517a9cd928e1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/proof.txt": {
+      "bytes": 14203,
+      "sha256": "4332527f8aed1a46a452cdbfbaa3ca5be95392f0ec735916c54c19f24dd90557"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/receipt.json": {
+      "bytes": 708,
+      "sha256": "35ba2f09f43c64849714dc5e80258fc028ad3ad7f363fb4d4f4d5a4cfeefb828"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/source-check.json": {
+      "bytes": 3951,
+      "sha256": "a92c1133aac702a26185522d4022c7f9774a254b269ffd1dda2b4a971afa6f28"
+    }
+  },
+  "completion_ast_matches": 3,
+  "continuation_exact_match": true,
+  "elapsed_seconds_display_only": 2.0263871250208467,
+  "exact_embedded_cold_and_declared_sharp_override": true,
+  "fresh_checks": "Entire accepted journal hash chain, strip/tile adjacency, counts, areas and exact transport; whole signed derivative box; exact narrow-box old/new/recovery/derivative",
+  "fresh_full_old_floor_or_energy_partition_replay": false,
+  "local_exact_match": true,
+  "peak_rss_bytes_on_darwin": 59326464,
+  "provenance": "Fresh local byte/hash/AST binding to retained exact-pin and merged-393 evidence; no new Git or remote lookup",
+  "retained_original_fraction_validation_matches": true,
+  "source_ast_matches": 21,
+  "status": "PASS",
+  "strict_margin_surplus_both": "6560296473999/100000000000000000000000",
+  "subprocesses_git_network_search_build": false,
+  "theory_pin": "34b900aec76f4bb7ce3b52ea43657c10575ca253"
+}

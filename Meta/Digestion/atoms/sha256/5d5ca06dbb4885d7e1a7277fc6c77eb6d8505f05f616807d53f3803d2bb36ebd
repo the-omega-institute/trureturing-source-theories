@@ -1,0 +1,13 @@
+### 75.8. Exact source identities and inheritance without another journal
+
+The mathematical source pin is `34b900aec76f4bb7ce3b52ea43657c10575ca253`. The [companion manifest](../../wu-05495-transport-20261204/manifest.json) binds the unmodified approved author sources, exact numerical receipts and both independent reviews. Its principal identities are:
+
+| Exact companion file | SHA-256 |
+| --- | --- |
+| `proof.txt` | `4332527f8aed1a46a452cdbfbaa3ca5be95392f0ec735916c54c19f24dd90557` |
+| `certificate.py` | `188c946ac7292155295fa318e1e41c735bf948932d3af1eefd01918218a1da21` |
+| `continuation.json` | `07a7264f00af5c62b55fa1d2b8dd65767d511f09912ea3d9b42ba53abb0aee62` |
+| `independent/audit.txt` | `f7414ef050cf77783b3ae6d10b0459207614812f7d367900a7bf4d1d7fccb1c0` |
+| `followup/proof.txt` (reviewed snapshot) | `a417642cfd29235a3412670bced9c817388609c2c939b267ccd1936ae9ea383f` |
+| `followup/certificate.py` | `90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05` |
+| `followup/slab-1099_20000.json` | `920b2a98b174a1f4e4fbd5504a94bfa4fc856c9a8d8ac28c6662a4ba1a29bce2` |

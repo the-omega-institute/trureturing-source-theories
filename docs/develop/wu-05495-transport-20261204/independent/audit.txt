@@ -1,0 +1,212 @@
+APPROVE, with the inherited-input and scope qualifications below.
+Independent review, 4 December 2026; SSHX flight 6b12a2c3a7b86cff5e6eded7.
+Mathematical pin: Theory dev 34b900aec76f4bb7ce3b52ea43657c10575ca253.
+
+I found no blocking mathematical, sign, arithmetic or coverage defect in
+../proof.txt or ../certificate.py. The accepted results concern the physical
+signed two-mode cubic root-odds (2,16) problem of Wu arXiv:2610.33686v1,
+Q3.14, with Jw=e tensor I and Jc=Z tensor e. They are conditional analytic
+and exact-interval results using the explicit inherited physical theorems,
+recovery, sector and large-s bounds and the accepted #393 partition. They
+retain all complex phases and eigenframes, multiplicities and PSD ranks
+1--4. This is no Lean/kernel or official Wu-conjecture acceptance.
+
+Accepted occupation statements, including both endpoints:
+  q in [13749/250000,11/200]: Delta > 1/100000000;
+  q in [137499/2500000,11/200]: Delta > 1/10000000.
+Combining each with the accepted adjacent occupation slabs extends its
+right endpoint to 271/4000 with the same respective margin. No whole-state
+occupation theorem at q=1083/20000 is certified by this continuation.
+
+1. Source and actual inherited floor.
+
+I read the actual published Sections 74.1--74.10, the preserved #393
+independent audit, the prior proof §§2--7 and sharpening.txt. The accepted
+lower endpoint is 11/200, not the earlier .0565 baseline or .0570
+antecedent. The accepted primary minimum is
+11006560296473999/10^23. The primary and original-Fraction validator floors
+are distinct quantities; the latter's minimum is
+6879100185100217/62500000000000000000000. The continuation correctly uses
+the accepted primary stored floors, whose exact arithmetic was published,
+and inherits the completed independent original-arithmetic validation.
+It does not claim to have freshly replayed all the old numerical floors.
+
+The universal floor is precisely
+ Delta >= C(s,q)+theta E+alpha[h(s)-H_s(u)+R_rec(s,v)],
+where C=delta_16(sigma)-alpha h(s). The signed floor is Proposition 74.4:
+ gamma[B_base-O-T_c]+theta*k_a*u
+       +alpha[h(s)-H_s(u)+R_rec(s,v)].
+These are same-state physical lower bounds. The full maximum of the
+original, squared-Hellinger and Bernoulli-KL recovery corrections is used
+once; the Hellinger convention has no factor 1/2. k_b bounds residual
+parameters through exactly three finite updates and R_k, whereas
+theta*k_a*u is the total positive warm energy. Neither independent scalar
+attainment nor addition of separate energy bounds is introduced. The
+physical parity sign and weights 256/16 and 176/96 are unchanged.
+
+The fresh local source audit matched the four current theory-volume byte
+hashes to the retained exact-object record for the requested pin. The
+first three volumes match their inherited inputs in full; the fourth has
+the exact 179247-byte inherited prefix and the recorded 54199-byte append.
+The seven used prior companion files match the retained hashes and actual
+published companion bytes. I freshly checked 21 original function ASTs,
+three completion ASTs, the entire embedded cold literal, and exactly the
+declared sharper residual/beta/angle/trace substitutions, including the
+unchanged derivative body. Published independent audit/validator identities
+also match the companion manifest. All deterministic old validator fields
+match the retained author validator; this is inherited evidence, not a
+new full numerical validation. The recorded #393 state is MERGED, merge
+b223ffd66948b78d89859f41b36f941ae2ca4885.
+
+No Git or remote lookup was performed in this review, as requested. Thus
+fresh byte/AST comparisons use the retained exact-pin/merge provenance;
+I do not represent that recorded commit binding as a new Git-object read.
+
+2. Downward transport, derivative signs and complete coverage.
+
+For fixed cell parameters and q<=q0=11/200,
+ F(q0)-F(q)=integral_q^q0 F'(t)dt <= M(q0-q),
+so F(q)>=m-M(q0-q) when F(q0)>=m and F'<=M. The derivative direction in
+the proof is correct. A lower derivative bound or positive derivative is
+unnecessary for downward transport. All differentiated functions are
+sufficient scalar expressions; no physical state is differentiated.
+
+For a universal directed strip, direct differentiation gives
+ F'=gamma[-lambda+272-(256*f1'+16*f2')/(1-2a)],
+ F''=544*gamma*(y^2-x^2)*(y-x)/(1-2a)^2>0.
+Therefore the derivative at q0 is an upper bound throughout the downward
+interval. The fresh exact checks cover all 2751 strips, directed cube
+roots, x<y, the positive f1'/f2' tests, and coordinate domains. Decreasing
+q increases f1' and f2', preserving those tests. The new q lower endpoints
+both exceed 23/1000, so the original q>=s and directed-coordinate premises
+hold across all small-s cells. The maximum derivative is approximately
+.0278244203359; acceptance uses its exact per-strip rational value.
+
+Every joint-energy rectangle lies below s=10607/4096000<3/1000. The fresh
+signed derivative calculation encloses the WHOLE domain
+ s=[0,3/1000], v=[0,1], q=[27/500,57/1000], k_b=[2,4]
+by
+ [-17338097459451630086949/10^24,
+   2406679710816457146283/10^23],
+whose upper endpoint is strictly less than 1/40. The interval k_b is
+propagated through all residual updates; no monotonicity assumption at
+k_b=4 is used. All roots, gaps, reciprocals and condition-number domains
+pass on this whole box. The signed derivative contains the correct 80
+term from d(176*c_q+96*b_q)/dq, the correct negative signs on O' and T_c',
+and the zero-hull derivatives at norm caps. Local Lipschitz continuity
+handles cap crossings. Zero parameters are included only for enclosure;
+physical u=0 uses the universal branch without forming E/u.
+
+Taking max(0,D_ab(q0)) for universal/raw methods and additionally 1/40
+for joint-energy methods covers every old energy-bin expression and its
+minimum. Old bin choices may be kept fixed: all energy endpoints, warm
+gains, entropy/recovery expressions and partitions are q independent.
+The E>=4u tail also uses the universal bound. Thus transport of the
+stored minimum remains valid even when different energy bins used
+different sufficient expressions.
+
+The replay freshly checks every journal chain link, exact byte hash,
+source-bound header, primary partition digest, exact s/v adjacency,
+2751 strips, 58907 rectangles, 222341 finite energy bins, 91976 signed
+bins, method counts and areas. Energy adjacency and original bin floors
+are inherited from the accepted full partition validation, not inferred
+from area or newly regenerated here. The same two all-energy sectors
+remain applicable with q domain [1/25,17/250] and M=0; the inapplicable
+q>=8/125 sector is excluded. The q-independent E>1/3 complementary
+bound and the inherited large-s 72/512125 margin exceed 10^-7.
+The large-s theorem applies on all q<=1/5. The s=0 and u=0 branches,
+singular states and repeated spectra are preserved. There is no uncovered
+warm-energy, s, v or boundary sector in either stated occupation slab.
+
+3. Both strict global margins.
+
+The exact least transported floors are respectively
+ 1006560296473999/10^23 > 1/10^8,
+ 10006560296473999/10^23 > 1/10^7.
+For BOTH the exact surplus over the claimed strict margin is
+ 6560296473999/10^23 > 0.
+Both minima use the old joint-energy rectangle
+ s=[3441/2560000,1377/1024000], v=[211/320,169/256], M=1/40.
+Every accepted rectangle was transported, not only this minimizing one.
+The resulting minima and full transport digest exactly reproduce
+../continuation.json. These are certificate minima, not physical minima.
+The homogeneous substitution scales the corresponding margin by Tr(Y^3)
+for nonzero PSD X, as in the accepted theorem.
+
+4. Simultaneous trace/offdiagonal bound and the physical insertion.
+
+For the SAME Hermitian F orthogonal to diagonal L,
+ F_diag=f*diag(sqrt8,-1)/3, f real, z=F01=B01 complex,
+ ||F||^2=f^2+2|z|^2<=w, t^2=B0-||F||^2, t>=0.
+With tau0=(1+sqrt8)/3, delta0=(sqrt8-1)/3,
+ Tr B<=a+b*y, |B01|<=sqrt(w/2)*sqrt(1-y^2),
+ a=tau0*sqrt(B0), b=delta0*sqrt(w), y=|f|/sqrt(w) in [0,1].
+Cauchy--Schwarz gives
+ (a+b*y)^2(1-y^2)<=(a^2+b^2)(1-y^4)<=a^2+b^2.
+Hence (Tr B)|B01|<=sqrt((w/2)(tau0^2*B0+delta0^2*w))=Q_B.
+The zero-w case vanishes. This argument permits every complex z and
+does not combine separately attained optimizers. The harness additionally
+checks the relevant polynomial identity with formal integer coefficients.
+The old P_B has P_B^2-Q_B^2=tau0*delta0*sqrt(B0)*w^(3/2)>0 when B0,w>0.
+
+At the actual Section 74.5 boundary, (B^2)01=(Tr B)B01 and the PSD
+offdiagonal bounds for C*C and rho_low give |H01|<=Q_B+s/2. With H>=mI
+and Tr H>=1-s-eta>2m,
+ Tr(H^-1)<=1/m+1/(1-s-eta-m).
+Since (ZHZ-H)^2=4|H01|^2 I, the proposed new d_c is legitimate in the
+same signed graph proof. Only the positive high block is inverted.
+The coefficient multiplying d_c in O is nonnegative and strictly positive
+in the stated local box, while the floor subtracts O. Reducing d_c
+therefore raises the lower floor. d_c remains q independent. The local
+code changes only this product in zz; all signed, entropy, recovery and
+total-energy terms and the derivative body remain the same.
+
+5. Conditional narrow-box result and what its negative comparison means.
+
+The following local statement is accepted for physical states satisfying
+ALL the listed conditions simultaneously:
+ q in [1083/20000,11/200],
+ s in [1306599999/10^12,1306600001/10^12],
+ v in [6554999999/10^10,6555000001/10^10],
+ E/u in [2044949999/10^9,2044950001/10^9].
+At the lower q endpoint the whole-box exact calculations give
+ old signed sufficient expression <= -11393274668824413/(125*10^21)<0,
+ new signed physical lower floor >=2392467075346349/(500*10^21)>4*10^-9,
+ improvement >=47965565750644001/(500*10^21)>0.
+The full recovery maximum is enclosed and counted once in each expression.
+The directed universal sufficient expression is also negative there.
+The new expression's whole-q-interval derivative is enclosed by
+ [5358080199434596879503/(5*10^23),11056926842173642133519/10^24]>0,
+so the strict conditional 4*10^-9 margin extends across the listed closed
+q interval. The all-energy gain 22453/500000 places the bin above the
+proved lower energy threshold; it does not prove physical attainment.
+
+A negative upper enclosure of an explicit sufficient lower expression
+establishes failure of that expression, not a negative physical deficit.
+No state is constructed or proved to attain these scalar parameters.
+There is no physical counterexample, physical minimizer, global first
+failure threshold, maximal occupation interval or full Wu Q3.14 solution.
+The narrow box does not cover all s/v/energy values at q=.05415.
+
+6. Actual execution and retained artifacts.
+
+Final command: python3.12 -B audit_check.py > audit.stdout.json 2> audit.stderr.txt
+Actual exit 0, PASS, empty stderr. There were two lightweight audit runs;
+the final rerun followed replacement of a sample polynomial check by a
+formal multivariable identity check. The final observed elapsed time and
+RSS are in audit-receipt.json. No old-cover generator or full old-floor
+validator was run. The original 16-term outer Fraction logs and embedded
+24-term Fraction logs/integer outward roots were restored for the fresh
+transport and local computations. Both generated reports match the author's
+deterministic reports exactly. The harness blocks subprocess/network calls
+and writes outside this independent directory; it never calls the author's
+Git/gh source_check or its main entry point. Original author source and
+receipts were hashed before and after and are unchanged.
+
+Retained here: audit_check.py, audit.txt, audit-receipt.json, stdout/stderr
+and the two small freshly generated arithmetic receipts. They are review
+evidence. No worktree, journal copy, download, build cache or background job
+was created; no temporary computation process remains. Only the explicitly
+required atomic SSHX result/sentinel publication is written outside this
+research directory. No subdelegation, large search, Lean, Git or repository
+mutation was performed.

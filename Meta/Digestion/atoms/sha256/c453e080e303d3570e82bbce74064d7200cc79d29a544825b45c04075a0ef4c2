@@ -1,0 +1,36 @@
+**Proposition 75.4 (Insertion into the actual signed floor).** In Proposition 74.4, replace only the product $\tau\sqrt{w/2}$ in $d_c$ by $Q_B$, or by $\widehat Q_B$ on its checked domain. The resulting expression is a lower bound for the same physical $\Delta$ with the same recovery maximum, signs, weights and total warm energy.
+
+Proof. The actual high-density block in §74.5 satisfies
+
+$$
+\begin{aligned}
+H&=B^2+C^*C-(\rho_{\rm low})_{11}\succeq mI,\\
+1-s-\eta&\le\operatorname{Tr}H\le1-s,\qquad
+|H_{01}|\le(\operatorname{Tr}B)|B_{01}|+u/2+\ell/2
+\le Q+s/2,
+\end{aligned}
+$$
+
+where $\ell\le\eta$ and $Q$ is either certified bound. For $D_Z=ZHZ-H$, the identity $D_Z^2=4|H_{01}|^2I$ and the unchanged high-block estimates give
+
+$$
+\operatorname{Tr}(H^{-1}D_Z^2)\le
+4(Q+s/2)^2\left[\frac1m+\frac1{1-s-\eta-m}\right].
+$$
+
+Thus take $d_c=2(Q+s/2)\sqrt{1/m+1/(1-s-\eta-m)}$ in the literal signed obstruction of Proposition 74.4. Only the strictly positive high block is inverted. The physical parity $Z$, cancellation before absolute values, weights $256,16$ and $176,96$, entropy and recovery are unchanged. The new product is $q$ independent, so the literal derivative formula in §74.5 still differentiates the modified floor. The residual uses $k_b$; the positive term remains the TOTAL warm contribution $\theta k_a u$.
+
+For clarity, the common-state recovery is counted exactly once:
+
+$$
+\begin{aligned}
+R_{\rm rec}(s,v)=\max\{&s(1-s)v^2(1-v)^2,\\
+&sH_2(p_0,r_0)+(1-s)H_2(p_1,r_1),\\
+&s\,d(p_0\Vert r_0)+(1-s)d(p_1\Vert r_1)\},\\
+p_0&=1-(1-s)v,&r_0&=1-(1-s)v(2-v),\\
+p_1&=sv,&r_1&=sv(2-v).
+\end{aligned}
+$$
+
+Here $H_2(p,r)=(\sqrt p-\sqrt r)^2+(\sqrt{1-p}-\sqrt{1-r})^2$, with no factor $1/2$, and $d$ is Bernoulli relative entropy. With $h$ the binary entropy and $H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$, the universal floor is $C_{\rm cold}(s,q)+\theta E+\alpha[h(s)-H_s(u)+R_{\rm rec}(s,v)]$; the signed floor replaces its cold part by Proposition 74.4 with the above $d_c$. Boundary values use continuous extensions and the raw/universal branches.
+

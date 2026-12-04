@@ -1,0 +1,134 @@
+{
+  "all_complex_phases_ranks_and_multiplicities": true,
+  "all_signed_domains_checked_on_entire_domain": true,
+  "boundary_coverage": "s=0 and u=0 use universal/raw floors; positive-u energy covers and tails are inherited unchanged",
+  "certificates": [
+    {
+      "closed_new_slab": [
+        "13749/250000",
+        "11/200"
+      ],
+      "combined_with_published": [
+        "13749/250000",
+        "271/4000"
+      ],
+      "exact_new_sqv_volume": "23/250000000",
+      "minima_by_method": {
+        "cold_original_1": "1/50000",
+        "cold_original_2": "1/100000",
+        "joint_energy": "1006560296473999/100000000000000000000000",
+        "tilted_dual": "3035407962312734276490310130527081885732063/37240768758979296875000000000000000000000000000000",
+        "variable_warm": "37165816971644095308376762028130811011917/913786743796106933593750000000000000000000000000"
+      },
+      "minimum_transport": {
+        "derivative_upper": "1/40",
+        "inherited_floor": "11006560296473999/100000000000000000000000",
+        "lower_exact": "1006560296473999/100000000000000000000000",
+        "method": "joint_energy",
+        "s": [
+          "3441/2560000",
+          "1377/1024000"
+        ],
+        "v": [
+          "211/320",
+          "169/256"
+        ]
+      },
+      "strict_delta_margin": "1/100000000",
+      "width": "1/250000"
+    },
+    {
+      "closed_new_slab": [
+        "137499/2500000",
+        "11/200"
+      ],
+      "combined_with_published": [
+        "137499/2500000",
+        "271/4000"
+      ],
+      "exact_new_sqv_volume": "23/2500000000",
+      "minima_by_method": {
+        "cold_original_1": "1/50000",
+        "cold_original_2": "1/100000",
+        "joint_energy": "10006560296473999/100000000000000000000000",
+        "tilted_dual": "51021495294732356900393554288189972510732063/372407687589792968750000000000000000000000000000000",
+        "variable_warm": "30710492632738979548891816079760068575988867/296614121833024023437500000000000000000000000000000"
+      },
+      "minimum_transport": {
+        "derivative_upper": "1/40",
+        "inherited_floor": "11006560296473999/100000000000000000000000",
+        "lower_exact": "10006560296473999/100000000000000000000000",
+        "method": "joint_energy",
+        "s": [
+          "3441/2560000",
+          "1377/1024000"
+        ],
+        "v": [
+          "211/320",
+          "169/256"
+        ]
+      },
+      "strict_delta_margin": "1/10000000",
+      "width": "1/2500000"
+    }
+  ],
+  "coverage": {
+    "energy_partition_inherited": true,
+    "exact_s_v_adjacency": true,
+    "exact_sv_area_by_method": {
+      "cold_original_1": "1/50000",
+      "cold_original_2": "1/62500",
+      "joint_energy": "40308949/65536000000",
+      "tilted_dual": "13363/655360",
+      "variable_warm": "25671951/13107200000"
+    },
+    "finite_energy_bins": 222341,
+    "methods": {
+      "cold_original_1": 1024,
+      "cold_original_2": 1024,
+      "joint_energy": 36602,
+      "tilted_dual": 432,
+      "variable_warm": 19825
+    },
+    "s_strips": 2751,
+    "signed_cold_bins": 91976,
+    "v_rectangles": 58907
+  },
+  "independent_review": false,
+  "inherited_large_s_lower": "72/512125",
+  "inherited_numeric_floors_replayed": false,
+  "large_energy_lower_exact": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+  "maximum_joint_energy_s": "10607/4096000",
+  "method": "analytic one-sided margin transport of the existing accepted partition",
+  "new_cover_search": false,
+  "original_journal_chain": "bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9",
+  "original_journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "original_partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+  "signed_derivative_domain": {
+    "q": [
+      "27/500",
+      "57/1000"
+    ],
+    "s": [
+      "0",
+      "3/1000"
+    ],
+    "upper_energy_cap": [
+      "2",
+      "4"
+    ],
+    "v": [
+      "0",
+      "1"
+    ]
+  },
+  "signed_derivative_enclosure": [
+    "-17338097459451630086949/1000000000000000000000000",
+    "2406679710816457146283/100000000000000000000000"
+  ],
+  "signed_derivative_upper": "1/40",
+  "status": "PASS",
+  "transport_sha256": "b61fb99bfc6f335e9fd9297cbd2e7952ab60e7da3bb1a241ffb5e862a635ea8d",
+  "universal_derivative_maximum": "53612423630482981680774995158850253224983/1926811879037500000000000000000000000000000",
+  "universal_derivative_maximum_display_only": 0.027824420335867964
+}

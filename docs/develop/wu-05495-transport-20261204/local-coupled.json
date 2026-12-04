@@ -1,0 +1,62 @@
+{
+  "arbitrary_complex_phases_singular_ranks_and_multiplicities": true,
+  "energy_ratio": [
+    "2044949999/1000000000",
+    "2044950001/1000000000"
+  ],
+  "exact_recovery_maximum_enclosure": [
+    "132969888464270152793/500000000000000000000000",
+    "33242473455063878317/125000000000000000000000"
+  ],
+  "generated_formula_sha256": "b1a7c4167590f248e3f747b4d2d88780d0509c41d1e53d7042dd38fb70f0b454",
+  "inherited_all_energy_gain_lower": "22453/500000",
+  "negative_old_expressions_are_not_physical_counterexamples": true,
+  "new_bound": "|(Tr B) B01| <= sqrt((w/2)*(tau0^2*B0+(2-tau0^2)*w))",
+  "new_q_continuation": [
+    "1083/20000",
+    "11/200"
+  ],
+  "new_q_derivative": [
+    "5358080199434596879503/500000000000000000000000",
+    "11056926842173642133519/1000000000000000000000000"
+  ],
+  "new_signed_physical_lower_floor": [
+    "2392467075346349/500000000000000000000000",
+    "4799232179558191/1000000000000000000000000"
+  ],
+  "new_trace_times_offdiagonal_upper_function": [
+    "2799435983309698471573/500000000000000000000000",
+    "87482374559250201891/15625000000000000000000"
+  ],
+  "no_global_first_failure_claim": true,
+  "no_physical_state_attainment_claim": true,
+  "no_whole_occupation_cover_at_this_q": true,
+  "old_signed_sufficient_expression": [
+    "-11395061954300561/125000000000000000000000",
+    "-11393274668824413/125000000000000000000000"
+  ],
+  "old_trace_times_offdiagonal_upper_function": [
+    "5615474141536220088613/1000000000000000000000000",
+    "5615474146739430066403/1000000000000000000000000"
+  ],
+  "old_universal_directed_sufficient_expression": [
+    "-218435437086407083/15625000000000000000000",
+    "-1397985727543404491/100000000000000000000000"
+  ],
+  "q": "1083/20000",
+  "s": [
+    "1306599999/1000000000000",
+    "1306600001/1000000000000"
+  ],
+  "scope": "entire stated closed s,v box, fixed physical occupation, and conditional closed E/u bin",
+  "sole_new_formula_change": true,
+  "status": "PASS",
+  "strict_improvement_lower": "47965565750644001/500000000000000000000000",
+  "strict_physical_margin": "1/250000000",
+  "substitution_after": "zz=(ebar*(tau0**2*(1-s-u)+(2-tau0**2)*ebar)/2).sqrt()+s/2",
+  "substitution_before": "zz=tau*(ebar/2).sqrt()+s/2",
+  "v": [
+    "6554999999/10000000000",
+    "6555000001/10000000000"
+  ]
+}

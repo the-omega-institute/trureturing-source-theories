@@ -1,0 +1,15 @@
+{
+  "arithmetic": "original 16/24-term Fraction logarithms, integer outward roots, rational acceptance only",
+  "command": "python3.12 -B certificate.py",
+  "continuation": "continuation.json",
+  "elapsed_seconds_display_only": 4.920849458081648,
+  "exit_scope": "analytic transport plus exact local comparison; not a full floor replay",
+  "local_bound": "local-coupled.json",
+  "new_global_independent_review": false,
+  "no_lean_or_official_acceptance": true,
+  "peak_rss_bytes_on_darwin": 44154880,
+  "source_check": "source-check.json",
+  "source_sha256": "188c946ac7292155295fa318e1e41c735bf948932d3af1eefd01918218a1da21",
+  "status": "PASS",
+  "theory_pin": "34b900aec76f4bb7ce3b52ea43657c10575ca253"
+}

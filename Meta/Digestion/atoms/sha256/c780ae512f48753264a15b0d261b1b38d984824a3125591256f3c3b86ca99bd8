@@ -1,0 +1,15 @@
+### 75.3. Exact transport of the accepted primary floors
+
+The old journal has 2,751 strips, 58,907 rectangles, 222,341 finite energy bins and 91,976 signed cold bins. Its exact primary stored minimum is $11006560296473999/10^{23}$. Applying Lemma 75.2 to every rectangle gives
+
+$$
+\begin{aligned}
+\delta=1/250000:quad
+\min_j(m_j-M_j\delta)&=\frac{1006560296473999}{10^{23}}>10^{-8},\\
+\delta=1/2500000:quad
+\min_j(m_j-M_j\delta)&=\frac{10006560296473999}{10^{23}}>10^{-7}.
+\end{aligned}
+$$
+
+Both minima occur on $s\in[3441/2560000,1377/1024000]$, $v\in[211/320,169/256]$, with $M_j=1/40$. The smaller-margin transport alone covers $[13749/250000,11/200]$. The exact transport digest is `b61fb99bfc6f335e9fd9297cbd2e7952ab60e7da3bb1a241ffb5e862a635ea8d`; [continuation.json](../../wu-05495-transport-20261204/continuation.json) records both complete method censuses and exact minima. This reuses the accepted primary floors and their independently validated old covers, rather than claiming a fresh computation of the old floors.
+
