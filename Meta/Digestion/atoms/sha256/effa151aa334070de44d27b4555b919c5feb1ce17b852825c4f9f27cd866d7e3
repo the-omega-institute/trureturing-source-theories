@@ -1,0 +1,53 @@
+**Lemma 77.1 (Actual-state orbit and Gram quadratic).** Fix a density $R$ with $\operatorname{Tr}_wR=\operatorname{diag}(s,1-s)$, $0\le s\le1/2$, and $|\zeta|=1$. For real $\theta$, let
+
+$$
+V(\theta)=\begin{pmatrix}\cos\theta&\zeta\sin\theta\\-\bar\zeta\sin\theta&\cos\theta\end{pmatrix},\quad
+U=I\otimes V,\quad \rho(\theta)=URU^*.
+$$
+
+This preserves positivity, trace, joint spectrum, warm marginal and warm energy, and gives $q=s+(1-2s)\sin^2\theta$. Every actual state with $s<q<1-s$ is obtained on the principal chart $\theta=\arcsin\sqrt{(q-s)/(1-2s)}$, $\zeta=\sigma_{01}/|\sigma_{01}|$, $R=U^*\rho U$. On its whole real orbit the actual deficit is
+
+$$
+F(\theta)=\Delta(\rho(\theta))=\kappa+B^Tv-v^TMv,\qquad v=(\cos2\theta,\sin2\theta)^T,\quad \|v\|=1. \tag{77.1}
+$$
+
+Proof. The marginal off-diagonal is $\zeta(1-2s)\cos\theta\sin\theta$ and $|\sigma_{01}|^2=(q-s)(1-s-q)$, proving the chart without any reality assumption on joint entries. The warm jump commutes with $U$. Positive powers satisfy $\rho(\theta)^c=UR^cU^*$, including at zero eigenvalues. Direct multiplication of the original jump gives, for $x=\cos2\theta$, $y=\sin2\theta$,
+
+$$
+\begin{aligned}
+U^*J_cU&=L_0+xL_1+yL_2,\\
+L_0&=\tfrac12 Z\otimes(e-\bar\zeta^2e^*),&L_1&=\tfrac12 Z\otimes(e+\bar\zeta^2e^*),&L_2&=-\tfrac12\bar\zeta Z\otimes Z.
+\end{aligned} \tag{77.2}
+$$
+
+Define the positive sesquilinear form, linear in its first argument,
+
+$$
+H(X,Y)=\gamma\bigl[256\operatorname{Tr}(R^{2/3}XR^{1/3}Y^*)+16\operatorname{Tr}(R^{1/3}XR^{2/3}Y^*)\bigr],\quad G_{ij}=\Re H(L_i,L_j).
+$$
+
+Each diagonal term is a squared Hilbert–Schmidt norm and $H(Y,X)=\overline{H(X,Y)}$. Thus $G$ is a real symmetric PSD Gram matrix, also for singular $R$; its off-diagonal entries may be negative. The exact nonlinear cold loss is
+
+$$
+N=G_{00}+2G_{01}x+2G_{02}y+G_{11}x^2+2G_{12}xy+G_{22}y^2. \tag{77.3}
+$$
+
+Write $w=(\operatorname{Tr}_cR)_{00}$ and
+
+$$
+\begin{aligned}
+H_0&=\operatorname{Tr}R\log R+\log9+\log4097-3\log2(1-w)-12\log2,\\
+C_0&=E_2(R;J_w)+\gamma-\alpha H_0,&A_0&=4095\gamma-12\alpha\log2=\frac{54900}{372827}.
+\end{aligned}
+$$
+
+The exact entropy is $D_{\rm rel}(\rho(\theta)\Vert D)=H_0+12\log2\,q$, hence $F=C_0+A_0q-N$. Since $q=(1-(1-2s)x)/2$, (77.1) follows with
+
+$$
+M=\begin{pmatrix}G_{11}&G_{12}\\G_{12}&G_{22}\end{pmatrix},\quad
+B=\begin{pmatrix}-A_0(1-2s)/2-2G_{01}\\-2G_{02}\end{pmatrix},\quad
+\kappa=C_0+A_0/2-G_{00}.
+$$
+
+Every circle point is reached by a real $\theta$. All formulas are jointly continuous through joint-rank and multiplicity changes: only explicit unitaries are differentiated, and positive powers and $\operatorname{Tr}R\log R$ are continuous. Boundary occupations and $s=1/2$ use the original angle orbit; the interior occupation chart is not required there.
+

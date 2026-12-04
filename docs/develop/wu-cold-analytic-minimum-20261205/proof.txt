@@ -1,0 +1,502 @@
+Wu's actual signed cubic CAR deficit at root odds (2,16)
+Exact cold-orbit minimization, occupation curvature, and a stronger continuation
+5 December 2026
+
+RESULT AND VERIFICATION SCOPE
+
+There are three new results, all for the original matrices and all complex
+trace-one PSD states, including repeated spectra and joint ranks 1--4.
+
+(A) The deficit on every cold local-unitary orbit is EXACTLY a real quadratic
+    on the unit circle. Its global minimum is given below by a scalar secular
+    equation of degree at most four, including its singular exceptional case.
+    On any prescribed physical occupation interval, endpoints and an explicit
+    quartic give the exact minimum. No surrogate energy is minimized.
+
+(B) The occupation second derivative has an exact state-dependent formula.
+    Universal convexity is false even on the small-s collar used by the
+    predecessor: an explicit rational rank-one state, transported to the
+    actual occupation q=109/2000, has second derivative
+       F'' < -98761/192800 < -1/2.
+    This is failure of a prospective convexity argument, NOT a counterexample
+    to Wu's inequality. It determines why the quartic/actual-state information
+    cannot be replaced by an unproved global convexity shortcut.
+
+(C) A compression/Holder estimate using the ACTUAL occupation improves the
+    predecessor's uniform upper derivative from 389052/372827 to
+       C = 4659966/9320675 < 1/2.
+    Inheriting the all-state endpoint theorem at q0=109/2000 gives
+
+       q in [5449999/100000000, 11/200]  => Delta > 1/200000000,
+
+    and the wider positive continuation
+
+       q in [2724999/50000000, 11/200] => Delta > 1/2000000000000.
+
+    Their new widths below q0 are respectively 10^-8 and 2*10^-8.
+    The first preserves the predecessor's 5*10^-9 margin on 2.1 times its
+    added width. The second extends 4.2 times its added width, at the stated
+    smaller positive margin. The old Delta>10^-8 on [q0,11/200] is retained.
+    The stored strict surplus also retains Delta>10^-8 down to
+       q = 544999999999/10000000000000 = q0-10^-13.
+
+These are ordinary mathematical results relative to the explicitly inherited
+Theorems 76.1 and 45.2 below. No historical accepted cell is rerun. The exact
+new finite algebra was executed by check.py and passed; floating-point
+diagnostics are separately labelled in check-results.json and play no role
+in the all-state proof. There is no claim of new independent, Lean, or
+official acceptance, or of a solution to the whole Conjecture 3.14.
+
+1. ORIGINAL SOURCE, FIXED PINS, AND PHYSICAL NORMALIZATION
+
+The read-only main commit is
+  898d7c35838866b83dbbcd50b52fae0b78ba35e8.
+The read-only Theory commit is
+  d5927505341dd344fcdfaa698926507354e2c67b.
+Both were resolved locally with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. All repository source readbacks below used exact
+git-show objects at these commits, not the mutable working-tree files.
+
+The primary source was freshly read by an HTTP GET of
+  https://arxiv.org/html/2610.33686v1
+on 5 December 2026. Its returned HTML SHA256 is
+  c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+The actual text around Conjecture 3.14, Remark 3.15, (3.54), and (3.55)
+is retained in external-source-excerpt.txt. In particular the conjecture
+is the q-Araki--Woods OU contractive-time assertion for bounded A and
+1<p<=r<infinity. Remark 3.15's sufficient route quantifies over EVERY
+finite signed-spin system, every commutation sign choice,
+1<=mu_j^4<=exp(beta), every exponent s>1, and positive invertible x.
+It explicitly says that a one-qubit proof is insufficient for arbitrary signs.
+The sufficient coefficient is
+  alpha_s^*(beta)=ss' sinh(beta/(2s)) sinh(beta/(2s'))
+                   /[beta sinh(beta/2)].
+
+Here the exponent is 3, beta=3 log16=12 log2, and the two root odds are
+exactly (2,16). The letter q below denotes a physical occupation, and s
+denotes a marginal eigenvalue, not the source's deformation or exponent.
+Use ordinary trace and the warm-first basis 00,01,10,11. Define
+  e=|0><1|, Z=diag(1,-1), Jw=e tensor I, Jc=Z tensor e,
+  d_t=diag(1,t^3)/(1+t^3), D=d_2 tensor d_16,
+  gamma_t=9/[4(1+t^3)], gamma=gamma_16=9/16388,
+  alpha=alpha_3^*(12 log2)=255/(1456 log2).
+For a trace-one PSD matrix rho, with 0 log0=0, put
+  E_t(rho;J)=gamma_t [Tr rho(t^3 JJ*+J*J)
+      -t^2 Tr(rho^(2/3) J rho^(1/3) J*)
+      -t   Tr(rho^(1/3) J rho^(2/3) J*)],
+  Delta(rho)=E_2(rho;Jw)+E_16(rho;Jc)-alpha D_rel(rho||D),
+  sigma=Tr_w rho, q=sigma_00, s=lambda_min(sigma).
+In particular Jc[0,1]=1 and Jc[2,3]=-1 throughout.
+
+Pinned main's Blueprint/D5/S3/Quantum/Semigroups/ contains the existing
+WuTwoTemperatureCubicPhysicalBridge.md and WuTwoTemperatureCubicDeficit.md:
+these describe the actual Gibbs sandwich, directed cubic cell energy and
+ordinary-trace deficit, including zero spectral roots. Existing
+WuAlignedCubicOrbit.md is a more restricted aligned-fiber, equal-temperature
+affine interpolation, and WuCubicAngularCertificate.md concerns spectral
+cut/frame bounds. Neither statement supplies the unrestricted unequal-odds
+cold-local orbit minimum used here. These existing results were consulted,
+not reproved or modified. No formalization was run.
+
+The pinned Theory files, relative to
+docs/develop/theory/ContextualSpacetimeQuantum/, supply two inherited inputs:
+
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md, section 76:
+  every complex density at q in [q0,11/200], q0=109/2000, has Delta>10^-8.
+  Its exact minimum STORED sufficient floor is
+     m_star=10000059728699063/10^24.
+  Section 76 states that every admitted nonempty branch has floor at least
+  m_star. This is not an assertion of an attained physical minimum.
+
+  WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md, Theorem 45.2:
+  for 2<=r<=4, R>=16, q<=1/5 and s>=23/1000,
+     Delta>(1-theta) J_r^gain + gamma_R R^2/1000.
+  The gain is nonnegative. At (r,R)=(2,16) this gives
+     Delta>72/512125.
+
+We retain their stated inherited physical/certificate dependencies; the
+historical partition and its previous independent replay are not new checks.
+The immediate predecessor read in place is
+  ../next-wu-post-0545-frontier-20261204/proof-cold-orbit-extension.txt.
+Its new work was the actual-state cold transport and a uniform derivative
+estimate; the results below sharpen that transport, not its old partition.
+Exact bytes, hashes and expanded commits for every selected Git input and
+the immediate predecessor are saved in check-results.json.
+
+2. THE ACTUAL COLD ORBIT AND ITS COMPLETE STATE COVERAGE
+
+Fix any density R with cold marginal diag(s,1-s), 0<=s<=1/2, and any
+unit complex number zeta. For every real theta set
+  V(theta)=[[cos theta,zeta sin theta],
+            [-conj(zeta) sin theta,cos theta]],
+  U(theta)=I tensor V(theta), rho(theta)=U(theta)R U(theta)*.
+This preserves trace, positivity, all joint eigenvalues, their multiplicities,
+rank, the warm marginal and E_2. It changes the ACTUAL cold occupation to
+  q(theta)=s+(1-2s)sin^2 theta.
+The cold marginal off-diagonal is
+  zeta(1-2s)cos theta sin theta.
+
+For s<1/2, s<q<1-s, any actual density with this marginal eigenvalue and
+occupation admits the principal chart
+  theta=arcsin sqrt((q-s)/(1-2s)),
+  zeta=sigma_01/|sigma_01|, R=U* rho U.
+Indeed |sigma_01|^2=(q-s)(1-s-q), and diagonalizing this displayed marginal
+gives Tr_w R=diag(s,1-s). Thus the chart includes all complex joint entries;
+it does not assume that rho, R, or their eigenframes are real. Boundary
+occupations and s=1/2 are still covered by the original theta-orbit
+description, although the interior q coordinate is then inappropriate.
+
+For every c>0, rho(theta)^c=U R^c U*. Even at a zero eigenvalue R^c is
+continuous in R. Tr R logR is also continuous. All theta derivatives below
+differentiate explicit unitaries, never a singular matrix power. They are
+jointly continuous in R,zeta,theta through rank and multiplicity changes.
+
+3. AN EXACT THREE-BY-THREE GRAM MATRIX FROM THE SIGNED JUMP
+
+Write x=cos2theta, y=sin2theta, and define the ORIGINAL transformed jump
+  J(theta)=U* Jc U = L0+x L1+y L2,
+where
+  L0=(1/2) Z tensor (e-conj(zeta)^2 e*),
+  L1=(1/2) Z tensor (e+conj(zeta)^2 e*),
+  L2=-(1/2)conj(zeta) Z tensor Z.                    (1)
+For example direct multiplication gives
+  V*eV=[[-conj(zeta)cos theta sin theta, cos^2 theta],
+        [-conj(zeta)^2 sin^2 theta, conj(zeta)cos theta sin theta]].
+This proves (1), with the warm parity Z retained in every term.
+
+Define a sesquilinear positive form, linear in its first argument,
+  H(X,Y)=gamma[256 Tr(R^(2/3) X R^(1/3) Y*)
+                 +16 Tr(R^(1/3) X R^(2/3) Y*)],
+and the real symmetric matrix G_ij=Re H(Li,Lj), 0<=i,j<=2.
+Each summand at X=Y is a squared Hilbert--Schmidt norm. Conjugating a
+trace proves H(Y,X)=conj H(X,Y). Therefore G is positive semidefinite
+as a REAL Gram matrix, including when R is singular. Its off-diagonal
+entries need not be nonnegative. The exact nonlinear cold loss is
+  N(theta)=H(J(theta),J(theta))
+          =G00+2G01 x+2G02 y+G11 x^2+2G12 xy+G22 y^2.   (2)
+
+Let w=(Tr_c R)_00 and
+  H0=Tr R logR+log9+log4097-3 log2(1-w)-12 log2,
+  C0=E_2(R;Jw)+gamma-alpha H0,
+  A0=4095 gamma-12 alpha log2=54900/372827.
+Because entropy and w are orbit-invariant,
+  D_rel(rho(theta)||D)=H0+12 log2 q(theta).
+The EXACT deficit is consequently
+  F(theta)=Delta(rho(theta))=C0+A0 q(theta)-N(theta).     (3)
+Both physical cubic weights and the fixed Gibbs entropy are present.
+
+Put d=1-2s, v=(x,y)^T, and
+  M=[[G11,G12],[G12,G22]],
+  bvec=(-A0*d/2-2G01, -2G02)^T,
+  kappa=C0+A0/2-G00.
+Since q=(1-dx)/2, equations (2)--(3) become
+  F(theta)=kappa+bvec^T v-v^T M v,  ||v||=1.            (4)
+Every point on the circle is reached by some real theta. In particular
+(4) is an equality for actual matrices, with no independent relaxation of
+their occupations, coherences, warm energy or spectrum.
+
+4. EXPLICIT GLOBAL MINIMUM, INCLUDING THE SINGULAR EXCEPTION
+
+Here is a complete formula that applies to the M,bvec from ANY state.
+Let mu=lambda_max(M). For tau>mu define
+  h(tau)=(1/4)bvec^T(tau I-M)^(-2)bvec.
+
+Regular case: if bvec has a nonzero projection on the top eigenspace,
+or if it is orthogonal to that eigenspace and
+  ||(1/2)(mu I-M)^dagger bvec||>1,
+there is exactly one tau>mu with h(tau)=1. Then
+  min_theta F(theta)
+    = kappa-tau-(1/4)bvec^T(tau I-M)^(-1)bvec,          (5)
+  v_min=-(1/2)(tau I-M)^(-1)bvec.
+
+Singular case: if bvec is orthogonal to the top eigenspace and
+  v0=-(1/2)(mu I-M)^dagger bvec, ||v0||<=1,
+then
+  min_theta F(theta)
+    = kappa-mu-(1/4)bvec^T(mu I-M)^dagger bvec,         (6)
+  v_min=v0+z, z in ker(mu I-M), ||z||^2=1-||v0||^2.
+The dagger is the ordinary Moore--Penrose inverse of a real symmetric
+two-by-two matrix. Thus bvec=0, scalar M and repeated eigenvalues cause
+no omission or artificial inverse of a zero gap. Recover an angle by
+  theta=(1/2)atan2((v_min)_2,(v_min)_1), modulo pi.
+
+Proof. For tau>=mu put B=tau I-M. When bvec lies in ran B, completion
+of the square on ||v||=1 gives
+  bvec^T v-v^T M v
+   =-tau-(1/4)bvec^T B^dagger bvec
+     +(v+(1/2)B^dagger bvec)^T B(v+(1/2)B^dagger bvec). (7)
+The last term is nonnegative. For tau>mu it vanishes precisely at the
+regular v_min, which is a unit vector iff h(tau)=1. The function h is
+strictly decreasing when bvec!=0 and tends to zero at infinity. Its
+limit at mu is infinity if bvec has a top component, and otherwise is
+||v0||^2. These facts prove existence and uniqueness exactly in the
+regular cases stated above. In the remaining cases tau=mu is permitted
+in (7); v0 is perpendicular to the kernel, so the displayed z exists,
+is orthogonal to v0, and supplies a unit vector attaining equality.
+This proves (5)--(6) and exhausts the cases.
+
+For an explicit scalar polynomial, diagonalize M orthogonally with
+eigenvalues mu1,mu2 and coordinates h1,h2 of bvec. The regular tau is
+the unique root greater than max(mu1,mu2) of
+  h1^2(tau-mu2)^2+h2^2(tau-mu1)^2
+       =4(tau-mu1)^2(tau-mu2)^2.                     (8)
+The unsquared inverse-norm equation and tau>mu select the correct root;
+spurious endpoint roots from clearing denominators are not admitted.
+All these coefficients are explicit functions of the ORIGINAL R powers.
+
+5. EXACT MINIMUM ON A PRESCRIBED OCCUPATION COLLAR
+
+Often the full orbit crosses occupations outside the target slab. The
+following avoids that enlargement. If s<a1<=b1<1-s on the principal
+chart, t=tan theta ranges over the closed interval
+  [sqrt((a1-s)/(1-s-a1)), sqrt((b1-s)/(1-s-b1))].
+Use B1,B2 for the two coordinates of bvec in this paragraph. The exact
+stationary polynomial is
+  P(t)=-2B1 t(1+t^2)+B2(1-t^2)(1+t^2)
+       +4(M11-M22)t(1-t^2)-2M12(1-6t^2+t^4).          (9)
+Evaluate (4) at the two endpoints and every real root of P in this
+interval; their least value is the exact physical minimum. If P is
+identically zero, the function is constant and either endpoint suffices.
+Repeated roots and degree drops require no genericity assumption.
+
+To check (9), set phi=2theta. The derivative of the nonconstant part of
+(4) is
+  -B1 sin phi+B2 cos phi+(M11-M22)sin2phi-2M12 cos2phi.
+Substitute cos phi=(1-t^2)/(1+t^2), sin phi=2t/(1+t^2).
+The derivative with respect to t is exactly 2P(t)/(1+t^2)^3.
+The ordinary extreme-value and Fermat theorems now prove the recipe.
+This is an explicit minimization over the real orbit angle at fixed
+physical R,zeta; the remaining optimization over all such R is not
+silently declared solved.
+
+6. EXACT OCCUPATION CURVATURE AND A PHYSICAL NONCONVEX WITNESS
+
+For s<q<1-s on the principal chart set
+  d=1-2s, x=(1-2q)/d,
+  y=2 sqrt((q-s)(1-s-q))/d=sqrt(1-x^2)>0,
+  k=G11-G22, f=G02, h=G12.
+After using x^2+y^2=1, equation (3) has the form
+  F(q)=constant+A0 q-2G01 x-k x^2-2(f+h x)y.
+The exact curvature is
+  F''(q)=(8/d^2)[-k+(f+h x(3-2x^2))/y^3].           (10)
+Indeed x'=-2/d, y'=2x/(dy), y''=-4/(d^2 y^3), and
+(xy)''=-4x(3-2x^2)/(d^2 y^3). Substitution proves (10).
+This differentiates actual isospectral matrices; no matrix-power derivative
+at zero has been assumed. It identifies both the precise curvature data
+and the possible degeneration of q as a coordinate near y=0.
+
+For a concrete counterexample to universal convexity let
+  v=(1,-14,2,7)^T, R=v v^T/250, zeta=1.
+Then R^2=R, Tr R=1, and its cold marginal is diag(1/50,49/50):
+the cold off-diagonal is (-14+14)/250=0. With beta0=272 gamma=612/4097,
+direct original-matrix traces give
+  G00=G01=G02=0,
+  G11=beta0*(196/15625), G22=beta0*(9/100),
+  G12=-beta0*(21/625), k=-beta0*(4841/62500).          (11)
+For completeness these follow from <v/sqrt250|L0|v/sqrt250>=0,
+<L1>=-14/125 and <L2>=3/10; because R is a projection, both directed
+mixed traces are the same square of the actual jump expectation.
+
+Transport this R using
+  cos^2 theta0=617/640, sin^2 theta0=23/640.
+Then rho0=(I tensor V(theta0))R(I tensor V(theta0))* is an explicit
+actual density at s=1/50<23/1000 and q0=109/2000. At this point
+  d=24/25, x=297/320, y=sqrt14191/320.
+In particular x>9/10, 0<y<2/5, and 3-2x^2>1. Equations (10)--(11) give
+  F''(q0)=(8 beta0/d^2)[4841/62500
+                    -(21/625)x(3-2x^2)/y^3]
+     < (8 beta0/d^2)[4841/62500-(21/625)(225/16)]
+      = -98761/192800 < -1/2.                        (12)
+The exact expression is approximately -0.9006175662; this decimal is
+diagnostic only. The strict rational upper bound is the proof.
+The actual deficit of this state is not asserted negative.
+
+The phenomenon also persists at full rank: mix R with the faithful density
+d_2 tensor diag(1/50,49/50). This preserves the same cold marginal and
+is full rank for every positive mixing weight. Joint continuity of the
+G entries and (10) at this interior q implies negative curvature for all
+sufficiently small such weights. Thus restricting a convexity claim to
+faithful states would not repair it.
+
+7. OCCUPATION-SENSITIVE MIXED-TRACE LEMMA
+
+For ANY density rho with actual cold occupation q, and c in (0,1), define
+  T_c=Tr(rho^c Jc rho^(1-c) Jc*).
+Then
+  0<=T_c<=q^c(1-q)^(1-c).                            (13)
+
+Proof. Reorder coordinates with cold blocks first, so Jc=[[0,Z],[0,0]].
+Write the diagonal cold blocks of rho as A,B, with Tr A=q, Tr B=1-q.
+Compression for a positive fractional power gives
+  (rho^c)_00 <= A^c, (rho^(1-c))_11 <= B^(1-c).
+One proof of this compression inequality uses the integral
+  X^c=(sin(pi c)/pi) integral_0^infinity t^(c-1) X(X+tI)^(-1) dt.
+The inverse-compression inequality
+  P(X+tI)^(-1)P >= (PXP+tP)^(-1)
+on ran P follows from the Schur complement for t>0. Subtract t times
+this inequality from P to compare the compressed X(X+tI)^(-1) with
+(PXP)(PXP+tP)^(-1), and integrate. This also proves the statement for
+singular X since t>0 throughout.
+
+The original signed trace is therefore bounded by
+  T_c=Tr (rho^c)_00 Z(rho^(1-c))_11 Z
+     <=Tr A^c Z B^(1-c) Z
+     <=(Tr A)^c(Tr B)^(1-c).
+For the first inequality increase the two PSD factors in turn inside
+the trace. The second is Schatten Holder with exponents 1/c and
+1/(1-c), using Z*=Z and Z^2=I. Positivity is the squared-HS-norm
+identity. This proves (13) without discarding the parity sign or
+requiring an inverse or an eigenvalue lower bound.
+
+8. AN IMPROVED UNIFORM ACTUAL-OCCUPATION DERIVATIVE
+
+Use the compact rectangle
+  0<=s<=S=23/1000, a=27/500<=q<=b=11/200.
+The interior chart of section 2 is valid everywhere on this rectangle.
+Hold R,zeta fixed and set
+  T_c(theta)=Tr(R^c J(theta)R^(1-c)J(theta)*).
+Directly, with K=[[0,zeta],[-conj(zeta),0]],
+  dJ/dtheta = Z tensor V*[e,K]V,
+  [e,K]=diag(-conj(zeta),conj(zeta)).
+Thus ||J||op=||Jdot||op=1; Jdot is even unitary.
+
+Let H_c(X,Y)=Tr(R^c X R^(1-c)Y*). Cauchy--Schwarz for this PSD
+sesquilinear form, valid also when it is degenerate, gives
+  |dT_c/dtheta|=2|Re H_c(Jdot,J)|
+        <=2 sqrt(H_c(Jdot,Jdot)) sqrt(T_c)
+        <=2 sqrt(T_c).                               (14)
+The last inequality follows by Schatten Holder:
+  H_c(Jdot,Jdot)<=||R^c||_(1/c)
+                  ||Jdot R^(1-c)Jdot*||_(1/(1-c))=1.
+The equality of the latter norm uses unitarity; the operator-norm bound
+alone would also suffice. The predecessor bounded the last sqrt(T_c)
+by 1. Retaining (13) is the new analytic improvement.
+
+On our rectangle,
+  theta_q=1/[2 sqrt((q-s)(1-s-q))],
+  4(q-s)(1-s-q)>=4(a-S)(1-S-b)=14291/125000>1/9.
+Hence 0<theta_q<3. The functions q^2(1-q) and q(1-q)^2 increase on
+this small occupation range, and exact rational arithmetic gives
+  b^2(1-b) < (19/50)^6,
+  b(1-b)^2 < (61/100)^6.
+Applying (13)--(14) to the actual transported density yields
+  |partial_q T_(2/3)| < 6*(19/50),
+  |partial_q T_(1/3)| < 6*(61/100).                  (15)
+
+The exact derivative of (3), or a direct differentiation of the original
+fixed Gibbs entropy and signed energy, is
+  partial_q F=A0-gamma[256 partial_q T_(2/3)
+                          +16 partial_q T_(1/3)].    (16)
+There is no varying external coefficient in a frozen density matrix.
+Combining (15)--(16) gives
+  2A0-C < partial_q F < C,
+  C=A0+6 gamma[256*(19/50)+16*(61/100)]
+   =4659966/9320675<1/2.                            (17)
+The bound is uniform through all joint ranks and phases. It is a
+certified bound, not a claim of the best possible uniform constant.
+
+9. COMPLETE ALL-STATE CONTINUATION WITH EXACT RATIONAL MARGINS
+
+Take an arbitrary actual state rho at q<=q0 in this rectangle.
+If s<=S, represent it by its own R,zeta and transport to q0. The state
+rho(q0) has exactly the same spectrum, warm energy and marginal eigenvalue;
+it is covered by inherited Theorem 76.1. Integrating (17) on [q,q0]
+using joint continuity and the fundamental theorem of calculus gives
+  Delta(rho) > 10^-8-C(q0-q),                        (18)
+and with the stronger stored floor,
+  Delta(rho) >= m_star-C(q0-q).                     (19)
+The weaker non-strict version in (19) suffices. No inherited sufficient
+expression is extrapolated to q<q0: its theorem is applied only to the
+ACTUAL transported state at q0. All inequalities below are strict by
+their displayed rational surplus.
+
+If s>=S, inherited Theorem 45.2 instead gives Delta>72/512125 throughout
+all new intervals, since q<1/5. Thus a nearly diagonal cold marginal
+outside the chart's small-s branch creates no missing case. At s=S either
+argument applies; s=0, joint rank changes and u=0 create no division or
+omitted branch. The construction includes every warm energy and complex
+state. Inherited Theorem 76.1 covers q>=q0 as before.
+
+For delta1=10^-8,
+  q0-delta1=5449999/100000000>a,
+  10^-8-C delta1=4660709/932067500000000
+       >1/200000000,
+  surplus=743/1864135000000000>0.
+This proves the first slab stated at the start.
+
+For delta2=2*10^-8,
+  q0-delta2=2724999/50000000>a,
+  10^-8-C delta2=743/932067500000000
+       >1/2000000000000,
+  surplus=221573/745654000000000000>0.
+This proves the wider positive slab.
+
+For delta3=10^-13,
+  q0-delta3=544999999999/10000000000000>a,
+  m_star-C delta3-10^-8
+    =3628607685561101/372827000000000000000000000000>0.
+This proves the asserted same-margin extension. Each large-s floor is
+larger than m_star, so these exact comparisons apply to the complete
+state space rather than a selected finite-energy sector.
+
+For the original nonzero PSD cubic variable X, put
+  Y=D^(1/6)XD^(1/6), T=Tr Y^3, rho=Y^3/T.
+The original homogeneous signed cubic deficit is T Delta(rho), by the
+inherited physical normalization. Every positive margin above multiplies
+by this ACTUAL T. At X=0 the homogeneous deficit is zero.
+
+10. CHECKS, PRECISE REMAINING GAP, AND NEXT INFERENCE
+
+Executed locally:
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 check.py
+The persistent result is check-results.json. The exact portion checks
+the rational continuation constants, the arbitrary-phase 2-by-2 jump
+identity, symbolic curvature (10), stationary quartic (9), the physical
+rational rank-one witness and its strict curvature bound, and exact
+original 4-by-4 trace identities for rank 1,2,3,4 matrices with three
+complex phase choices per rank. These latter matrices are built with
+rational complex unitary eigenframes and integer spectral roots, allowing
+all products of fractional powers in the cubic traces to be checked as
+EXACT rational traces; no rounded diagonalization is used for them.
+Entropy differences along the orbit use the exact 12 log2 slope.
+
+Separate floating-point diagnostics compare the secular minimum with all
+stationary quartic candidates and with the original matrix at the
+reconstructed angle in these 12 cases. They also exercise the singular
+top-eigenspace and scalar-M cases. They test the implementation and are
+not a substitute for the proof of (5)--(9), nor an all-state certificate.
+The result file records their residuals and labels them non-certifying.
+The exact Git source binding checks confirm the requested full commits
+and source object hashes. Historical cells and the old certificate
+evaluator are neither imported nor executed.
+
+What still differs from the exact target?
+The target slice remains Wu's actual signed cubic (2,16) problem for ALL
+states. We have an exact angle minimum for each real physical R,zeta,
+an actual obstruction to universal q-convexity, and the stated strict
+all-state extension. We have not proved positivity on the entire remaining
+occupation gap below 2724999/50000000, nor solved the all-mode/all-exponent
+external conjecture. The certificate's m_star is a sufficient floor,
+not the actual optimal orbit margin. Equation (4) does not license
+optimizing arbitrary PSD G matrices independently of the physical R.
+
+The evidence decides the next mathematical step as follows. For a larger
+continuation, either strengthen the actual-state bound on the derivative
+in (16), or retain the SAME physical Gram entries and apply (9) on the
+desired collar. In the latter route the remaining inference is to bound
+  kappa+B1 x+B2 y-M11 x^2-2M12 xy-M22 y^2
+at its quartic critical points over the admissible R,zeta, using the
+same-state warm/residual confinement already proved in Theory section 76.
+The explicit negative-curvature state rules out assuming that this
+minimum always occurs at a q endpoint. It does not refute positivity.
+Equations (1)--(10) supply the exact matrix-dependent quantities that
+must be controlled, including interior critical points and the singular
+secular case, rather than unrelated scalar optima.
+
+All new files are in the named persistent research directory, apart from
+the runner-required result.json and completion.sentinel in its supplied
+attempt directory. No repository writes, worktree, Lean invocation,
+external mutation or further delegation occurred. There are no temporary
+worktrees, downloads or computation carriers to retire: proof.txt,
+check.py, check-results.json and the small primary-source excerpt are
+retained mathematical evidence.

@@ -1,0 +1,140 @@
+Referee report: Wu signed cubic CAR inequality at odds  $(2,16)$ Overall verdict: the new analytic argument is mathematically coherent in its central parts, and the mixed-trace compression is valid. I find no immediate defect in the three main mechanisms:the reduction of the actual cold local-unitary orbit to a quadratic on  $S^1$ ;the trust-region secular equation, including its singular case;the occupation-sensitive Schatten estimate and the resulting derivative bound.The negative-curvature witness is also a genuine obstruction to universal occupation convexity, not an obstruction to the inequality itself.There are, however, several points where a referee should distinguish an established identity from a fully justified global conclusion. In particular, the precise hypotheses behind the inherited large- $s$  theorem and endpoint certificate matter. I would not certify the entire all-state continuation solely from the numerical checks described in the submission.I separate the mathematical audit into the new algebra, the mixed-trace bridge, the continuation, and the remaining proof obligations.1. Actual state chart and cold-orbit reductionPass The state chart is exhaustive on the stated interior domain.Let the cold marginal be
+$$\sigma=\begin{pmatrix}q&c\\\bar c&1-q\end{pmatrix}$$
+with eigenvalues  $s,1-s$ , where  $s<1/2$ . Its characteristic polynomial gives
+$$|c|^2=q(1-q)-s(1-s)
+=(q-s)(1-s-q).$$
+Consequently, for  $s<q<1-s$ , the off-diagonal entry is nonzero and its phase determines  $\zeta$ . The proposed rotation reconstructs the marginal exactly:
+$$\sigma=V(\theta)
+\begin{pmatrix}s&0\\0&1-s\end{pmatrix}
+V(\theta)^*,$$
+where
+$$\sin^2\theta=\frac{q-s}{1-2s}.$$
+This is important: the chart does not assume that the joint state is real or that its eigenvectors have any special form. The joint state is transported by the same unitary, so all its spectral information is retained.The boundary cases are also handled correctly, provided one uses the orbit description rather than the singular  $q$ -coordinate. In particular: $s=0$  is allowed. $s=1/2$  has no nontrivial occupation interval.At  $q=s$  or  $q=1-s$ , the phase  $\zeta$  need not be defined.Rank changes do not invalidate the positive fractional powers.The warm jump commutes with the cold rotation:
+$$[I\otimes V,J_w]=0.$$
+Thus its entire contribution to the deficit is invariant.Signed-jump Gram identityPassThe expansion
+$$J(\theta)=L_0+xL_1+yL_2$$
+has the correct parity sign. In particular, the  $Z$  factor in the warm coordinate must not be dropped.The two coefficients  $256$  and  $16$  in  $H$  are precisely the coefficients  $16^2$  and  $16$  in the original cold cubic energy.For arbitrary complex  $X,Y$ ,
+$$H(Y,X)=\overline{H(X,Y)},\qquad H(X,X)\geq0.$$
+The latter follows from
+$$\operatorname{Tr}(R^{2/3}XR^{1/3}X^*)
+=\|R^{1/3}X^*R^{1/3}\|_2^2$$
+and the corresponding expression with the exponents interchanged.Therefore
+$$G_{ij}=\operatorname{Re}H(L_i,L_j)$$
+is a positive-semidefinite real Gram matrix. Importantly, this does not assert entrywise nonnegativity.The exact identity
+$$F(\theta)=\kappa+b^Tv-v^TMv,\qquad \|v\|=1$$
+then follows without relaxing the physical state space.I also checked the entropy coefficient. The cold Gibbs contribution is
+$$-\operatorname{Tr}(\sigma\log d_{16})
+=\log4097-12\log2+12q\log2.$$
+Combining it with the linear cold-energy contribution gives exactly
+$$A_0=4095\gamma-12\alpha\log2.$$
+This is a particularly important normalization check: changing the order of the two cold basis states would change the linear coefficient and invalidate the subsequent continuation.2. Global quadratic minimizationPass The secular formula is a complete trust-region solution.Write
+$$\mu=\lambda_{\max}(M),\qquad B_\tau=\tau I-M.$$
+For  $\tau\geq\mu$ , provided  $b\in\operatorname{ran}B_\tau$ , the identity
+$$b^Tv-v^TMv
+=-\tau-\frac14b^TB_\tau^\dagger b
++\left(v+\frac12B_\tau^\dagger b\right)^T
+ B_\tau\left(v+\frac12B_\tau^\dagger b\right)$$
+is correct on the unit circle.There are exactly two possibilities.Regular case. There is a unique  $\tau>\mu$  satisfying
+$$\frac14b^T(\tau I-M)^{-2}b=1.$$
+The corresponding minimizer is
+$$v_*=-\frac12(\tau I-M)^{-1}b.$$
+Singular case. The vector  $b$  is orthogonal to the top eigenspace and
+$$\left\|\frac12(\mu I-M)^\dagger b\right\|\leq1.$$
+One completes the minimizer with a vector in the top eigenspace of the required remaining norm.The stated regular/singular classification covers the degenerate possibilities, including  $b=0$ , repeated eigenvalues, and scalar  $M$ .The degree-four equation is also correct. In an eigenbasis of  $M$ , it is
+$$b_1^2(\tau-\mu_2)^2+
+b_2^2(\tau-\mu_1)^2
+=4(\tau-\mu_1)^2(\tau-\mu_2)^2.$$
+The condition  $\tau>\mu$ , together with the unsquared secular equation, removes the extraneous roots.One qualification: this solves the minimization for each fixed physical  $R,\zeta$ . It does not solve the remaining optimization over physical states. The submission correctly acknowledges that distinction.Restricted occupation intervalThe quartic in (9) also passes.Differentiating with respect to  $\phi=2\theta$ , then using
+$$\cos\phi=\frac{1-t^2}{1+t^2},\qquad
+\sin\phi=\frac{2t}{1+t^2},$$
+gives
+$$\frac{dF}{dt}=\frac{2P(t)}{(1+t^2)^3}.$$
+Thus the endpoint-plus-real-critical-root prescription is exact, including multiple roots and degree drops. If  $P\equiv0$ , the function is constant on the interval.This is a genuine physical interval minimization, not an unconstrained replacement of the occupation variable.3. Negative-curvature witnessPass The witness establishes actual nonconvexity.The rational vector
+$$v=(1,-14,2,7)^T$$
+has squared norm  $250$ , and hence defines a rank-one density matrix  $R=vv^T/250$ .Its cold marginal is
+$$\operatorname{diag}(1/50,49/50).$$
+The three jump expectations are
+$$\langle L_0\rangle=0,\qquad
+\langle L_1\rangle=-\frac{14}{125},\qquad
+\langle L_2\rangle=\frac3{10}.$$
+Because  $R$  is a rank-one projection, both directed mixed traces reduce to products of these expectations. This gives precisely the Gram entries in (11).The transport uses
+$$\sin^2\theta_0=\frac{23}{640},$$
+and therefore
+$$q=\frac1{50}+\frac{24}{25}\frac{23}{640}
+=\frac{109}{2000}.$$
+The curvature formula (10) follows from
+$$x'=-\frac2d,\qquad
+y'=\frac{2x}{dy},\qquad
+y''=-\frac4{d^2y^3}.$$
+The crucial sign in the mixed term is correct:
+$$(xy)''=-\frac{4x(3-2x^2)}{d^2y^3}.$$
+In particular, the negative contribution involving  $G_{12}$  is not an artefact of a sign convention.The rational comparisons
+$$x>\frac9{10},\qquad y<\frac25,\qquad
+3-2x^2>1$$
+give the claimed strict negative bound.This refutes universal convexity on the small- $s$  collar, even though it says nothing by itself about the sign of  $F$ .The faithful-state extension is also sound: mixing with a faithful product density preserves the cold marginal, and continuity at this interior occupation preserves strict negative curvature for sufficiently small positive mixing weights.4. Mixed-trace compression: the central new lemmaPass I find the compression argument valid, including for singular densities.This is the most important new estimate in the submission.Let  $P_0,P_1$  project onto the two cold-coordinate subspaces, with
+$$A=P_0\rho P_0,\qquad B=P_1\rho P_1.$$
+The signed jump, after grouping by cold coordinate, is
+$$J_c=\begin{pmatrix}0&Z\\0&0\end{pmatrix}.$$
+Thus
+$$T_c=\operatorname{Tr}
+(\rho^c)_{00}Z(\rho^{1-c})_{11}Z.$$
+4.1 Compression inequalityFor  $0<c<1$ , operator concavity gives
+$$P\rho^cP\leq(P\rho P)^c.$$
+The integral proof supplied is correct. In particular,
+$$P(\rho+tI)^{-1}P
+\geq(P\rho P+tP)^{-1}$$
+implies, after subtracting the two sides from the appropriate identity and multiplying by  $t$ ,
+$$P\rho(\rho+tI)^{-1}P
+\leq
+(P\rho P)(P\rho P+tP)^{-1}.$$
+Integration against the positive fractional-power kernel gives the desired compression inequality.There is no hidden invertibility requirement:  $t>0$  throughout the integral, so the argument also works for singular  $\rho$ .4.2 Preservation of the signed paritySince  $Z=Z^*=Z^{-1}$ , the two compressed positive factors satisfy
+$$\begin{aligned}
+T_c
+&\leq \operatorname{Tr} A^c ZB^{1-c}Z\\
+&\leq \|A^c\|_{1/c}
+       \|ZB^{1-c}Z\|_{1/(1-c)}\\
+&=(\operatorname{Tr}A)^c
+  (\operatorname{Tr}B)^{1-c}\\
+&=q^c(1-q)^{1-c}.
+\end{aligned}$$
+Both uses of monotonicity inside the trace are legitimate: the other factor is positive.This proves (13).An important distinction: the proof does not replace the signed jump by an unsigned relaxation. The parity operator is retained, and its unitary invariance is exactly what makes the Schatten estimate work.I see no gap in this lemma.5. Derivative estimate and rational constantsPassThe derivative argument also works.The key identity is
+$$\frac{dT_c}{d\theta}
+=2\operatorname{Re}H_c(\dot J,J).$$
+The form  $H_c$  is positive semidefinite, even if it is degenerate. Hence Cauchy–Schwarz applies.Moreover,  $\dot J$  is unitary, not merely a contraction. Consequently,
+$$H_c(\dot J,\dot J)
+\leq
+\|R^c\|_{1/c}
+\|R^{1-c}\|_{1/(1-c)}
+=1.$$
+Combining this with (13) gives
+$$\left|\frac{\partial T_c}{\partial q}\right|
+\leq
+\frac{q^{c/2}(1-q)^{(1-c)/2}}
+{\sqrt{(q-s)(1-s-q)}}.$$
+This is a useful compact form of the actual-state estimate.On the specified rectangle,
+$$4(q-s)(1-s-q)>
+\frac19,$$
+and therefore
+$$\theta_q<3.$$
+The two fractional-power estimates become
+$$\begin{aligned}
+|T'_{2/3}(q)|&<\frac{57}{25},\\
+|T'_{1/3}(q)|&<\frac{183}{50}.
+\end{aligned}$$
+The numerical factors in the submission are correct.The resulting bound is
+$$|F'(q)-A_0|
+<
+6\gamma\left(
+256\frac{19}{50}
++16\frac{61}{100}
+\right).$$
+Thus
+$$-C_-=\,2A_0-C<F'(q)<C,$$
+where, more conventionally, the actual lower endpoint is  $2A_0-C$ , and
+$$\boxed{C=\frac{4659966}{9320675}<\frac12.}$$
+There is no differentiation of a singular matrix power here. The differentiation is performed on the explicit unitary orbit, while the fixed  $R$  powers remain unchanged.This is precisely the right way to handle rank-deficient states.6. All-state continuation and marginsPass, conditional on inherited theoremsThe continuation argument is logically sound.For  $s\leq23/1000$ , the occupation chart connects the original state to a state at  $q_0$  having:the same joint spectrum;the same warm marginal;the same warm cubic energy;the same cold marginal eigenvalues.The inherited endpoint theorem therefore applies to the transported state.Integrating the derivative upper bound gives
+$$\boxed{
+\Delta(\rho)>
+10^{-8}-C(q_0-q).
+}$$
+This direction of integration is correct. It does not require  $F'\geq0$ .For  $s\geq23/1000$ , the inherited large- $s$  theorem supplies the separate lower bound. Thus the two branches cover the entire state space, with their common boundary included.I checked the arithmetic logic of the three margins:Extension below  $q_0$ Derivative-based floorClaimed positive margin $10^{-8}$  $>5\times10^{-9}$  $5\times10^{-9}$  $2\times10^{-8}$  $>7.9\times10^{-13}$  $5\times10^{-13}$  $10^{-13}$ , using  $m_*$  $>10^{-8}$  $10^{-8}$ The first two are consistent with the displayed rational surplus calculations. The third uses the stronger stored endpoint floor, not merely the weaker  $10^{-8}$  endpoint statement.There is one dependency distinction worth emphasizing:The new continuation is an analytic theorem conditional on Theorems 76.1 and 45.2.It is not an independent proof of either inherited theorem.The interval certificate's status must remain whatever its original acceptance and dependency record establishes.The submission correctly states this distinction.7. Remaining referee qualificationsI would request three clarifications before accepting the entire submission as a standalone referee-ready proof.(i) Display the inherited hypotheses in their exact original notation.Theorem 45.2 is invoked as a uniform statement for all states in its specified region. Its precise definitions of  $r,R,s,q$ , and its applicability to the actual two-mode signed matrices, should accompany the citation. The abbreviated paraphrase is not sufficient to establish that identification independently.(ii) Make the endpoint transport explicitly a map of the original state space.The argument already contains the ingredients, but it would benefit from one lemma stating:For every density  $\rho$  in the small- $s$  rectangle, there exists a continuous path  $\rho(u)$  of densities with fixed spectrum and warm marginal, joining  $\rho$  to a density with occupation  $q_0$ , and satisfying the derivative estimate throughout.This would consolidate the chart, phase, rank-continuity and fundamental-theorem-of-calculus arguments into one reusable statement.(iii) Separate the exact algebraic checks from the universal theorem.The rank-1 through rank-4 rational trace checks are useful implementation evidence. They do not establish the Gram identity or the continuation universally. Those conclusions must rest on the symbolic arguments, as they presently appear to do.None of these qualifications identifies a counterexample to the new estimates.8. Relation to Wu's actual open problemThe original paper is Jinsong Wu, Sharp Logarithmic Sobolev Inequalities for  $q$ -Araki-Woods Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1, dated 24 October 2026.The original Conjecture 3.14 concerns the exact hypercontractive time for  $1<p\leq r<\infty$ . Remark 3.15 gives the stronger finite signed-spin sufficient condition, explicitly requiring arbitrary commutation signs and all finite systems. Wu explicitly warns that a one-qubit inequality alone does not settle that condition. arXiv+1The present result has a more limited but mathematically meaningful scope: the actual two-mode signed cubic problem at odds  $(2,16)$ , exponent three, and the stated occupation intervals.It should not be advertised as resolving the arbitrary-spin condition or Conjecture 3.14.Final verdictCore analytic extensionMathematically soundThe orbit reduction, signed-jump Gram matrix, secular minimizer, singular case, quartic interval minimization, negative-curvature witness, mixed-trace compression and derivative estimate all pass my mathematical audit.All-state continuationConditional passThe two-branch continuation and rational margins follow from the new derivative lemma and the stated inherited theorems.Whole Wu conjectureNot establishedNo arbitrary-sign, arbitrary-system conclusion follows.The most valuable new result is (13), not the quartic. It converts the actual cold occupation into a trace-sensitive bound without losing the signed CAR parity. That is what improves the derivative constant and makes the wider continuation possible.The negative-curvature example is equally important strategically: it rules out a tempting shortcut and explains why the next extension must retain actual-state information.My recommendation is to retain this as a conditional analytic continuation result, with the exact inherited theorem references and dependencies attached. I find no mathematical reason in the supplied derivation to reject its claimed two-mode occupation slabs.The next worthwhile step is to use the physical quartic (9), together with the same-state confinement from section 76, to attack the remaining occupation gap. Optimizing over arbitrary positive-semidefinite Gram matrices would not be an acceptable substitute.

@@ -1,0 +1,33 @@
+### 77.1. Source, normalization and inherited hypotheses
+
+The source problem is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1, Conjecture 3.14 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54). Conjecture 3.14 concerns a $q$-Araki–Woods OU semigroup with bounded $A$, every $1<p\le r<\infty$, and the equivalence $\|\Phi_t\|_{p\to r}\le1$ iff $e^{-2t}\le B_p(\beta)/B_r(\beta)$. Its finite-spin sufficient route (3.54) quantifies over **every** finite signed-spin system, **every** commutation-sign choice, $1\le\mu_j^4\le e^\beta$, every exponent $1<\ell<\infty$, and every positive invertible $x\in\Gamma_{\langle1,\ldots,n\rangle}$. Equation (3.55) gives
+
+$$
+\alpha_\ell^*(\beta)=\frac{\ell\ell'\sinh(\beta/(2\ell))\sinh(\beta/(2\ell'))}{\beta\sinh(\beta/2)},\qquad \ell'=\frac\ell{\ell-1}.
+$$
+
+Wu explicitly says a one-qubit proof does not suffice for arbitrary signs. Here only the actual signed **two-mode cubic** system at root odds $(2,16)$ and $\beta=12\log2$ is considered. Our $q$ is an occupation and our $s$ a marginal eigenvalue; neither denotes Wu's deformation or exponent.
+
+Use ordinary trace and warm-first order $00,01,10,11$. Set
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,& Z&=\operatorname{diag}(1,-1),&J_w&=e\otimes I,&J_c&=Z\otimes e,\\
+d_t&=\frac{\operatorname{diag}(1,t^3)}{1+t^3},&D&=d_2\otimes d_{16},&\gamma_t&=\frac9{4(1+t^3)},&\gamma&=\gamma_{16}=\frac9{16388},\\
+\alpha&=\frac{255}{1456\log2},\qquad
+E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+\Delta(\rho)&=E_2(\rho;J_w)+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D),&
+\sigma&=\operatorname{Tr}_w\rho,&q&=\sigma_{00},&s&=\lambda_{\min}(\sigma).
+\end{aligned}
+$$
+
+Here $\rho\in M_4(\mathbb C)$ is any trace-one PSD matrix, $D_{\rm rel}=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho\log D$, and $0\log0=0$. In particular $J_c[0,1]=1$ and $J_c[2,3]=-1$.
+
+Two inherited inputs are used at the exact revision above:
+
+- [Theorem 76.1 and its stored-floor statement](https://github.com/the-omega-institute/trureturing-source-theories/blob/d5927505341dd344fcdfaa698926507354e2c67b/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md#761-original-signed-problem-and-the-strictly-positive-slice): every such complex state with $q\in[q_0,11/200]$, $q_0=109/2000$, has $\Delta>10^{-8}$. Every admitted nonempty branch has sufficient floor at least $m_*=10000059728699063/10^{24}$. This inherits the physical residual, orthogonal-crossing, recovery, signed cold and large-marginal inputs of §§45–46, 59–65, 69–74, the same-block refinement of §75.4 and the accepted historical prefix of §76.6. The stored floor is a sufficient bound, not an attained physical minimum.
+- [Theorem 45.2 and the definitions at the start of §45](https://github.com/the-omega-institute/trureturing-source-theories/blob/d5927505341dd344fcdfaa698926507354e2c67b/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain): for root odds $2\le r\le4$, $16\le R<\infty$, $0\le q\le1/5$ and every complex trace-one PSD two-mode CAR state with $s\ge23/1000$, $\Delta>(1-\vartheta)J_r^{\rm gain}+\gamma_RR^2/1000$. Its $D=d_r\otimes d_R$, jumps $e\otimes I,Z\otimes e$, $\sigma=\operatorname{Tr}_w\rho$, $q=\sigma_{00}$ and $s=\lambda_{\min}(\sigma)$ are exactly ours. Here $\vartheta=1-\alpha(R)/\alpha(r)$, $\alpha(t)=\alpha_3^*(3\log t)$ and $J_r^{\rm gain}=E_r(\rho)-E_r(P_c\rho)\ge0$, where $P_c$ pinches the second occupation bit. At $(r,R)=(2,16)$, $\vartheta=71/156$ and therefore $\Delta>72/512125$.
+
+Both inputs include all warm energies, complex eigenframes, spectral multiplicities and joint ranks $1$–$4$. Their historical certificates are inherited, not recomputed here.
+

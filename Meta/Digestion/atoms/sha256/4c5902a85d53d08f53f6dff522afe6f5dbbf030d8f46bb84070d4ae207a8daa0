@@ -1,0 +1,21 @@
+**Lemma 78.1 (Signed mixed-trace occupation bound).** For every density $\rho$ and $0<c<1$,
+
+$$
+0\le T_c:=\operatorname{Tr}(\rho^cJ_c\rho^{1-c}J_c^*)\le q^c(1-q)^{1-c}. \tag{78.1}
+$$
+
+Proof. Order cold blocks first, so $J_c=\left(\begin{smallmatrix}0&Z\\0&0\end{smallmatrix}\right)$. The diagonal blocks $A,B$ of $\rho$ have traces $q,1-q$. Compression of a positive fractional power gives $(\rho^c)_{00}\preceq A^c$ and $(\rho^{1-c})_{11}\preceq B^{1-c}$. To see this also for singular matrices, use
+
+$$
+X^c=\frac{\sin\pi c}{\pi}\int_0^\infty t^{c-1}X(X+tI)^{-1}\,dt.
+$$
+
+For $t>0$, Schur complementation gives $P(X+tI)^{-1}P\succeq(PXP+tP)^{-1}$ on $\operatorname{ran}P$. Subtracting $t$ times this inequality from $P$ and integrating gives the claimed compression direction. Increase the two PSD trace factors in turn, then apply Schatten Hölder with exponents $1/c,1/(1-c)$:
+
+$$
+T_c=\operatorname{Tr}(\rho^c)_{00}Z(\rho^{1-c})_{11}Z
+\le\operatorname{Tr}A^cZB^{1-c}Z\le(\operatorname{Tr}A)^c(\operatorname{Tr}B)^{1-c}.
+$$
+
+Nonnegativity is the squared-Hilbert–Schmidt-norm identity. The original parity $Z$ has been retained, and no eigenvalue lower bound is used.
+

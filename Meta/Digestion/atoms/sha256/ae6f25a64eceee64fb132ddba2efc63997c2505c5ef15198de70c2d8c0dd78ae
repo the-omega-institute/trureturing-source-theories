@@ -1,0 +1,33 @@
+**Theorem 78.3 (All-state analytic continuation at odds $(2,16)$).** Relative to the two exact inherited inputs in §77.1, every complex trace-one PSD two-mode state, with arbitrary warm energy and joint rank $1$–$4$, satisfies all three implications:
+
+$$
+\begin{aligned}
+q\in[5449999/100000000,11/200]&\ \Longrightarrow\ \Delta>1/200000000,\\
+q\in[2724999/50000000,11/200]&\ \Longrightarrow\ \Delta>1/2000000000000,\\
+q\in[544999999999/10000000000000,11/200]&\ \Longrightarrow\ \Delta>1/100000000.
+\end{aligned} \tag{78.3}
+$$
+
+Proof. For $q\le q_0$ and $s\le S$, Lemma 78.2 transports the actual state to $q_0$, where Theorem 76.1 applies. Integrating the **upper** derivative bound, without a monotonicity assumption, gives
+
+$$
+\Delta(\rho)>10^{-8}-C(q_0-q),\qquad
+\Delta(\rho)\ge m_*-C(q_0-q). \tag{78.4}
+$$
+
+The endpoint certificate is applied only to the transported state at $q_0$; no old sufficient expression is extrapolated. The three lower endpoints are respectively $q_0-10^{-8}$, $q_0-2\cdot10^{-8}$ and $q_0-10^{-13}$, all above $a$. The exact arithmetic is
+
+$$
+\begin{aligned}
+10^{-8}-C10^{-8}&=\frac{4660709}{932067500000000}
+=\frac1{200000000}+\frac{743}{1864135000000000},\\
+10^{-8}-2C10^{-8}&=\frac{743}{932067500000000}
+=\frac1{2000000000000}+\frac{221573}{745654000000000000},\\
+m_*-C10^{-13}-10^{-8}&=\frac{3628607685561101}{372827000000000000000000000000}>0.
+\end{aligned}
+$$
+
+For $s\ge S$, Theorem 45.2 instead supplies $\Delta>72/512125>m_*$ on all these intervals, since $q<1/5$. At $s=S$ either argument applies. For $q\ge q_0$, inherited Theorem 76.1 gives the asserted floors directly. These branches exhaust the state space, including $s=0$, singular states, repeated eigenvalues and every warm-energy sector, without forming a residual-energy quotient.
+
+For an original nonzero PSD cubic variable $X$, put $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$, and $\rho=Y^3/T$. The original homogeneous signed cubic deficit is $T\Delta(\rho)$ by the inherited physical normalization, so each margin in (78.3) is multiplied by this actual $T$. At $X=0$ the deficit is zero.
+

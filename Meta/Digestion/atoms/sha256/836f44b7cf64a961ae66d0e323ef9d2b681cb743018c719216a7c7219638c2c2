@@ -1,0 +1,14 @@
+## 79. Provenance, exact evidence and remaining scope
+
+The source classification is `literature-attested` for Wu v1's original problem, coefficient and quantifiers; `repo-derived` for the orbit identity, minimization, curvature obstruction, mixed-trace estimate and derivative-based continuations proved here. The inherited results retain their original attribution and dependencies. No literature priority claim is made for the elementary secular minimization in isolation.
+
+The mathematical author input is the supplied [proof.txt](../../wu-cold-analytic-minimum-20261205/proof.txt), dated 5 December 2026, from the Codex research process. The supplied [Pro oracle audit](../../wu-cold-analytic-minimum-20261205/oracle-audit.txt) came through route `oracle/chrono-chatgpt-pro-pool`. It passes the core algebra and gives the all-state continuation a conditional pass using the inherited theorems. Its requested clarifications are supplied explicitly in §§77.1, 78.2 and the evidence distinction below. This publication editor applied `theory-volume-template` and `codex-theory-ingest` sequentially to those existing artifacts; it commissioned no additional agent or review seat and claims no blind multi-model consensus.
+
+This repository-derived contribution is submitted under the repository's [Apache-2.0 license](../../../../LICENSE). The exact author proof, checker, result and audit below retain their bytes and attribution. Wu's article remains under its own [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/); it is cited, not relicensed here. The local extracted source text is not republished as an Apache contribution.
+
+| Exact supplied evidence | SHA-256 |
+| --- | --- |
+| `proof.txt` | `7468fc159c2532e655cb4c21a3320439e70c6e8d1d109b53cc6633a71c0da994` |
+| `oracle-audit.txt` | `9f47097aadca13ac93d0d5ceb7b7dac46e031848732674c2bd64c1f870b0fdd8` |
+| `check.py` | `7a0d08ac121189973db9757570c38527ccc88ce10c0d04cc448089123c9943e5` |
+| `check-results.json` | `171014a5cc06cafbd40951cfec48a527c8f534f894af2168e5c91322c27e8931` |
