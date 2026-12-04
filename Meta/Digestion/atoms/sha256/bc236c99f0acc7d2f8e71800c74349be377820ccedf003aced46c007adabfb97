@@ -1,0 +1,24 @@
+**Corollary 211.2 (Retained-qubit linear kernels).** For a retained qubit,
+
+$$
+\ker S_{P,Q}=
+\begin{cases}
+\operatorname{Herm}(R),&P=Q,\\
+\text{the real diagonal retained algebra in the common eigenbasis},&[P,Q]=0,\ P\ne Q,\\
+\mathbb RQ,&[P,Q]\ne0.
+\end{cases}
+\tag{211.5}
+$$
+
+*Proof.* For $P=Q$, $K_u=I/(1+u)$, and the source choice $X=Z$ makes (210.5) zero for every retained Hermitian $Z$. For the other cases the reverse inclusions follow by applying the families of Theorem 205.1, or by direct substitution in the residual.
+
+To prove these are the full linear kernels, take $Z\in\ker S_{P,Q}$ and its minimizing coefficient $X_Z\in V_P$. Introduce one environmental sign qubit and the pair
+
+$$
+T_t=Q\otimes I_2/2+tZ\otimes Z_K,\qquad
+\rho_t=P\otimes I_2/2+tX_Z\otimes Z_K.
+\tag{211.6}
+$$
+
+For sufficiently small $|t|$ both are positive densities with retained margins $Q,P$; positivity of the source is taken on $\Pi_P\otimes\mathbb C^2$. Their full residual vanishes. Theorem 211.1 and the known classification in Theorem 205.1 force $Z$ to be diagonal in the commuting unequal case, and proportional to $Q$ in the noncommuting case. This perturbation argument also covers singular $P$. It transfers the known nonlinear fiber classification to the full linear kernel, rather than asserting the classification as a new contribution. $\square$
+

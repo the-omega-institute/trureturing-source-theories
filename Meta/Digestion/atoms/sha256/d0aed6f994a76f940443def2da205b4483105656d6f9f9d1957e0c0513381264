@@ -1,0 +1,58 @@
+**Proposition 215.2 (Conditional common-source actual-drift bound).** Assume (215.1). Take precisely the matched-weight, common-retained-source data of Corollary 211.3, with all $T_j$ in the above chart. For an occupied cell use the normalized probabilities and actual mean
+
+$$
+\beta_b=\sum_{j\in b}\beta_j,\qquad
+\lambda_j=\beta_j/\beta_b,\qquad S_b=\sum_{j\in b}\lambda_jT_j,\qquad
+D_j=T_j-S_b,\qquad \max_{j\in b}|D_j|_B\le r.
+\tag{215.2}
+$$
+
+The actual recomputed ordinary benchmark is $\widehat Y_b=\Phi(S_b)$, and the normalized drift is $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b)$. Then
+
+$$
+\begin{aligned}
+\|W_b\|_1\le K_{d,c,C}\left[
+\left(\frac r2+\frac{r^2}{6}\right)\sum_{j\in b}\lambda_jd_S(D_j)
++\frac{r^2}{2}d_S(S_b)\right],
+\end{aligned}
+\tag{215.3}
+$$
+
+and
+
+$$
+\sum_b\beta_b\|W_b\|_1\le
+K_{d,c,C}\left(\frac r2+\frac{2r^2}{3}\right)\sqrt\Delta.
+\tag{215.4}
+$$
+
+These are conditional conclusions in the stated common relative chart and common-source scope.
+
+*Proof.* Every path point $S_b+tD_j$ stays in the chart. Taylor's formula with integral remainder and $\sum_j\lambda_jD_j=0$ gives the exact physical identity
+
+$$
+W_b=\sum_{j\in b}\lambda_j\int_0^1(1-t)
+D^2\Phi(S_b+tD_j)[D_j,D_j],dt.
+\tag{215.5}
+$$
+
+The first derivative cancels at the actual mean $S_b$; no anchor has replaced that mean. By the seminorm triangle inequality,
+$d_S(S_b+tD_j)\le d_S(S_b)+td_S(D_j)$.
+Apply the assumed (215.1), $|D_j|_B\le r$, and
+$\int_0^1(1-t)dt=1/2$, $\int_0^1t(1-t)dt=1/6$.
+This yields (215.3).
+
+Because $d_S$ is induced by a positive quadratic form and the cell mean is its actual probability mean,
+
+$$
+\sum_{j\in b}\lambda_jd_S(D_j)^2+d_S(S_b)^2
+=\sum_{j\in b}\lambda_jd_S(T_j)^2.
+\tag{215.6}
+$$
+
+Cauchy–Schwarz with the actual probabilities $\beta_b\lambda_j$ and $\beta_b$, followed by (211.7), bounds each of $\sum_b\beta_b\sum_j\lambda_jd_S(D_j)$ and $\sum_b\beta_bd_S(S_b)$ by $\sqrt\Delta$. Insert these in (215.3); the quadratic coefficient is $1/6+1/2=2/3$. This proves (215.4). $\square$
+
+In fixed dimension the relative chart is bounded in its relative operator coordinates. Finite relative nets give bounded cell counts and arbitrarily small $r$, with constants depending on $d,c,C,r$. Refining by the signed physical residual partition of Lemma 201.2 preserves the radius bound. Conditional on (215.1), (215.4) then controls the actual second-order benchmark drift in Lemma 201.1; Lemma 193.3 controls the conjugation term at order $r\sqrt\Delta$, and the residual partition controls its signed residual term. This is the route to physical grouping in that chart, not a completed grouping theorem.
+
+The audited deduction above assumes matched source/reference probabilities and the same retained source $P$ in every block. It neither substitutes $p_j$ for $P$ nor infers a common-observable budget from the signed residual estimate alone. It makes no unconditional heterogeneous-source grouping claim, no assertion outside a common chart, and no tensor squared-error tail assertion.
+

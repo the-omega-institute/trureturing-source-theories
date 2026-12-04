@@ -1,0 +1,12 @@
+**Open inequality 215.1 (Diagonal Hessian bridge).** The proposed estimate is
+
+$$
+\boxed{
+\|D^2\Phi(T)[J,J]\|_1\le K_{d,c,C}
+\left(|J|_B d_S(J)+|J|_B^2d_S(T)\right).
+}
+\tag{215.1}
+$$
+
+It remains unproved. The desired constant is uniform in faithful $Q$, in $P$ at least in a faithful neighborhood of commuting pairs, and in all positive spectra of $B,T$. Lemma 203.1 and Theorem 210.1 do not prove it. The second term allows the base point itself to be transverse. Proposition 214.1 concerns independently chosen directions and therefore does not disprove (215.1).
+

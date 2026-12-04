@@ -1,0 +1,72 @@
+**Theorem 210.1 (All-shift source elimination and coefficient-one bound).** The finite Gram operators
+
+$$
+\begin{aligned}
+\mathsf A&=\int_0^\infty\mathcal B_u^*\mathcal B_u\,\frac{du}{1+u},&
+\mathsf J&=\int_0^\infty\mathcal B_u^*\mathcal C_u\,\frac{du}{1+u},\\
+\mathsf C&=\int_0^\infty\mathcal C_u^*\mathcal C_u\,\frac{du}{1+u},&
+S_{P,Q}&=\mathsf C-\mathsf J^*\mathsf A^{-1}\mathsf J
+\end{aligned}
+\tag{210.3}
+$$
+
+exist, $\mathsf A>0$ on $V_P$, and $S_{P,Q}\ge0$ on $\operatorname{Herm}(R)$. All adjoints here are real Hilbert-space adjoints. For a joint Hermitian $Z$ define
+
+$$
+d_S(Z)^2=\langle Z,(S_{P,Q}\otimes\operatorname{id}_{\operatorname{Herm}(K)})Z\rangle_{\rm HS}.
+\tag{210.4}
+$$
+
+The tensor product is between real Hermitian coefficient spaces. For every joint Hermitian $T$, irrespective of its positivity,
+
+$$
+d_S(T)^2=
+\min_{\substack{X=X^*\\X=(\Pi_P\otimes I)X(\Pi_P\otimes I)}}
+\int_0^\infty\|X-TK_u-uK_uX\|_2^2\,\frac{du}{1+u}.
+\tag{210.5}
+$$
+
+For the actual physical pair in (209.1),
+
+$$
+\boxed{d_S(T)\le\sqrt\Delta.}
+\tag{210.6}
+$$
+
+The coefficient one is valid in every finite dimension, uniformly in all positive spectra and physical support collapse. No optimality of this coefficient is asserted.
+
+*Proof.* In mixed eigenbases of $Q$ and $P$,
+
+$$
+\langle q_i|K_u|p_j\rangle=
+\begin{cases}
+\langle q_i|p_j\rangle/(u+q_i/p_j),&p_j>0,\\
+0,&p_j=0.
+\end{cases}
+\tag{210.7}
+$$
+
+In particular $K_u\Pi_P=K_u$ and $uK_u\to\Pi_P$. The maps $\mathcal C_u$ and $\mathcal B_u|_{V_P}$ are $O(u^{-1})$ at infinity and bounded near zero; the latter assertion uses $Q>0$, without a uniform lower eigenvalue assumption. Thus the integrals in (210.3) converge. Since $\mathcal B_0X=X$ on $V_P$, integration on a sufficiently small positive interval gives $\mathsf A>0$.
+
+For a retained Hermitian $Z$, expand the least-squares functional as
+
+$$
+\langle X,\mathsf AX\rangle-2\langle X,\mathsf JZ\rangle+
+\langle Z,\mathsf CZ\rangle.
+\tag{210.8}
+$$
+
+Its unique minimizer is $X_* =\mathsf A^{-1}\mathsf JZ$, with minimum $\langle Z,S_{P,Q}Z\rangle$. This also proves positivity of the Schur complement. Expand a joint Hermitian in a real Hilbert–Schmidt orthonormal Hermitian basis of $K$. Its coefficients on $R$ are Hermitian, and the supported-source constraint holds coefficient by coefficient. The squared norm separates in that basis, proving (210.5). No complex-linear extension of an adjoint on $V_P$ is assumed.
+
+The actual positive source satisfies $\rho=(\Pi_P\otimes I)\rho(\Pi_P\otimes I)$: positivity and the zero expectation of $I-\Pi_P$ in its marginal imply this support statement. It is therefore an admissible competitor in (210.5). Apply (209.3) to obtain (210.6). The minimizer used for elimination need not be positive or normalized; no claim identifies it as a decoder or substitutes it for the actual source. $\square$
+
+If $G_a$ is a real orthonormal Hermitian eigenbasis of $S_{P,Q}$ with eigenvalues $s_a\ge0$, the observable has the explicit form
+
+$$
+d_S(Z)^2=\sum_a s_a
+\left\|\operatorname{Tr}_R[(G_a\otimes I_K)Z]\right\|_2^2.
+\tag{210.9}
+$$
+
+It depends only on $P,Q$, not on an unknown physical source. Its matrix has size $r^2$; in particular it has four rows for a retained qubit. By (210.7), its entries are integrals of finite-pole rational functions, computable by scalar partial fractions, eigenvalues and logarithms, with continuous repeated-pole limits. This finite spectral computation retains the whole positive shift axis.
+

@@ -1,0 +1,32 @@
+**Theorem 211.1 (Exact zero fiber of the spectral observable).** For any positive reference density $T$ of marginal $Q$,
+
+$$
+d_S(T)=0\quad\Longleftrightarrow\quad T\in\mathcal F_{P,Q}.
+\tag{211.2}
+$$
+
+For every joint Hermitian $Z$,
+
+$$
+\inf_{A\in\mathcal F_{P,Q}}d_S(Z-A)=d_S(Z).
+\tag{211.3}
+$$
+
+Consequently (210.6) is a weighted seminorm distance-to-fiber estimate. Neither (211.2) nor (211.3) asserts ordinary trace-norm proximity to that fiber.
+
+*Proof.* If $A\in\mathcal F_{P,Q}$, its actual source $\Phi(A)$ has zero loss. Equation (209.3) makes its full residual vanish at every positive shift, hence $d_S(A)=0$. The fiber is nonempty: $Q\otimes\tau$ belongs to it for any environmental density $\tau$. The triangle inequality for a seminorm now gives $d_S(Z-A)=d_S(Z)$ for every such $A$, proving (211.3).
+
+Conversely suppose $T\ge0$ has marginal $Q$ and $d_S(T)=0$. The unique minimizing $X$ in (210.5) has residual zero almost everywhere. Continuity on $u>0$ makes it zero everywhere. Taking $u\downarrow0$ in (209.2) and in this residual identity gives $X=T(Q^{-1}P\otimes I)$.
+
+Write, with identities on $K$ implicit,
+
+$$
+B'=Q^{-1/2}TQ^{-1/2},\qquad L=Q^{-1/2}PQ^{-1/2},\qquad
+Q^{-1/2}XQ^{-1/2}=B'L.
+\tag{211.4}
+$$
+
+Both $B'$ and $L$ are positive. The Hermiticity of $X$ makes $B'L$ Hermitian, so $B'L=LB'\ge0$. Hence $X\ge0$. Also $\operatorname{Tr}_KX=QQ^{-1}P=P$ and $\operatorname{Tr}X=1$. Commutation implies $\ker B'\subseteq\ker(B'L)$. Congruence by the same invertible retained $Q^{1/2}$ preserves this kernel inclusion, giving $\operatorname{supp}X\subseteq\operatorname{supp}T$.
+
+Thus $(X,T)$ is an actual supported positive pair with the correct marginals, even when $P$ or $T$ is singular. Its full residual is zero, so (209.3) gives zero entropy loss. The supported Petz equality theorem identifies $X=\Phi(T)$, proving $T\in\mathcal F_{P,Q}$. $\square$
+

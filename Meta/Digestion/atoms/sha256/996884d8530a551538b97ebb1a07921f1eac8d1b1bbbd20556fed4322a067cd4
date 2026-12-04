@@ -1,0 +1,44 @@
+**Theorem 209.1 (Full supported physical identity).** For $u>0$ let $K_u$ be the unique solution of
+
+$$
+QK_u+uK_uP=P,
+\tag{209.2}
+$$
+
+and put $E_u=\rho-TK_u-uK_u\rho$ and $\mathcal L_u=L_T+uR_\rho$ on the full physical matrix space. Then
+
+$$
+\Delta=\int_0^\infty\langle E_u,\mathcal L_u^\dagger E_u\rangle_{\rm HS}\,du
+\ \ge\ \int_0^\infty\frac{\|E_u\|_2^2}{1+u}\,du.
+\tag{209.3}
+$$
+
+In particular the estimate divides by no positive eigenvalue of either physical state or retained marginal.
+
+*Proof.* Let $E$ be the support projection of $T$, and compress the physical channel to $E(R\otimes K)$, as in Theorem 180.1. Its adjoint sends a retained matrix $Z$ to $E(Z\otimes I_K)E$. The supported trial coefficient is therefore $H_u=EK_uE$. The $E,E$ block of the full $E_u$ is exactly the supported Sylvester residual of that theorem. The other three blocks are
+
+$$
+(E_u)_{E,E^\perp}=-TK_uE^\perp,\qquad
+(E_u)_{E^\perp,E}=-uE^\perp K_u\rho,\qquad
+(E_u)_{E^\perp,E^\perp}=0.
+\tag{209.4}
+$$
+
+The operator $\mathcal L_u$ preserves these four mutually orthogonal matrix blocks. On $E,E^\perp$ it is left multiplication by $T$, so the contribution of that residual block is
+
+$$
+\operatorname{Tr}(TK_uE^\perp K_u^*).
+\tag{209.5}
+$$
+
+On $E^\perp,E$ it is right multiplication by $u\rho$. The supported inverse gives contribution
+
+$$
+u\operatorname{Tr}(\rho K_u^*E^\perp K_u).
+\tag{209.6}
+$$
+
+Here the cancellation is $\rho\rho^\dagger\rho=\rho$, valid for a singular source. Expressions (209.5) and (209.6) are precisely the two compression Schwarz terms in Theorem 180.1: respectively the defects of the compressed adjoint at $K_uK_u^*$ and $K_u^*K_u$. Consequently the full-space quadratic is the sum of all three terms of its exact loss integrand. Integrating proves the equality in (209.3), with the normalization inherited from that theorem, rather than discarding either Schwarz term.
+
+Every displayed block is in the range of the corresponding block of $\mathcal L_u$. Thus $E_u\in\operatorname{ran}\mathcal L_u$. Since $T,\rho$ are densities, all positive eigenvalues of $\mathcal L_u$ are at most $\|T\|+u\|\rho\|\le1+u$. Its supported inverse therefore bounds its residual quadratic below by $\|E_u\|_2^2/(1+u)$. This proves the inequality, including both singular cases. $\square$
+

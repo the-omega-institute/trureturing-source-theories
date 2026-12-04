@@ -1,0 +1,14 @@
+## 209. The full supported Sylvester identity on the physical space
+
+This batch continues §§201–208 at source revision `844c4634b5e5fe162f4703357b01c315e612a58f`. It adds an all-shift retained spectral quadratic form, its source-elimination formula and coefficient-one entropy bound, its exact zero fiber, a commuting rare-source formula, and two distinct physical Hessian obstructions. The diagonal Hessian bridge in §215 remains an open inequality; its grouping consequence is conditional. No existing manuscript bytes or atoms are revised.
+
+Let $R=\mathbb C^r$, let $K$ be finite dimensional, and use the actual channel $\mathcal N=\operatorname{Tr}_K$. Let $T,\rho$ be densities on $R\otimes K$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}T$. Set
+
+$$
+Q=\operatorname{Tr}_KT>0,\qquad P=\operatorname{Tr}_K\rho,\qquad
+\Delta=D(\rho\Vert T)-D(P\Vert Q).
+\tag{209.1}
+$$
+
+The retained source $P$, the physical source $\rho$, and the reference $T$ may be singular. Logarithms are natural, $\|\cdot\|_1$ is the full trace norm, and $\|\cdot\|_2$ is the Hilbert–Schmidt norm. A dagger denotes a Moore–Penrose inverse. Retained operators in physical products are tensored with $I_K$. Write $L_A(X)=AX$ and $R_A(X)=XA$.
+

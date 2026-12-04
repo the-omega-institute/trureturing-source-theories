@@ -1,0 +1,11 @@
+## 211. The exact zero fiber, including singular source and reference
+
+For fixed $P,Q$ define the ordinary return
+
+$$
+\Phi(A)=\sqrt A\,(Q^{-1/2}PQ^{-1/2}\otimes I_K)\sqrt A.
+\tag{211.1}
+$$
+
+Let $\mathcal F_{P,Q}$ be the densities $A$ with marginal $Q$ for which $\operatorname{Tr}_K\Phi(A)=P$ and $D(\Phi(A)\Vert A)=D(P\Vert Q)$. This is the ordinary sufficient-reference fiber used in §§203–205. Its equality characterization is the known Petz theorem; the retained-qubit classification of §205 reuses the known sufficient-experiment structure associated with Petz and Koashi–Imoto. These inherited classifications are not claimed as new results of this batch.
+
