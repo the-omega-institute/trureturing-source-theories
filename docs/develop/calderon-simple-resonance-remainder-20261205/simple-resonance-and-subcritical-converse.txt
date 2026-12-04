@@ -1,0 +1,116 @@
+Single-frequency recovery at simple resonances and the low-smoothness converse
+
+The model and notation come from full-residue-statistical-equivalence.txt
+and arbitrary-resonance-joint-equivalence.txt in this directory. The input
+ball is the original real, supported, mean-zero Sobolev ball on the sphere.
+Write d=n-1, G for its linear Sobolev space, X for the L2 completion,
+and Y=L2(D x N) with physical measures. Each reading uses a real unit
+product in Y, fixed absolute Gaussian noise sigma>0, and the known
+multiplier gamma. Retain the original fixed-ball admissibility
+lambda_1(B_R)>max(lambda_0,-kappa,0). Frequencies lie in an isolated
+punctured interval of Lambda where gamma is bounded and bounded away
+from zero. Use the true Laurent kernel H/t^2+B/t+R_t, with R_t bounded
+uniformly from X to Y.
+
+1. A single common frequency at every simple admissible eigenvalue
+
+Suppose the real Dirichlet eigenspace of the physical ball at Lambda has
+dimension one. Every rotation in SO(n) preserves this line and acts by
+a sign. The action is continuous and SO(n) is connected, so a real unit
+eigenfunction phi is radial. Its unit outward normal derivative psi is
+constant and nonzero. For a zero value and zero derivative at R, the
+radial ODE has the zero solution on (0,R], contrary to normalization.
+
+The strictly positive-gap auxiliary solution operator E_kappa is
+rotation-equivariant by uniqueness of its Dirichlet problem. Average the
+boundary data over SO(n). Its average is zero since the physical boundary
+mean vanishes. The interior average of E_kappa h is therefore zero on
+every interior sphere, first on smooth inputs and then in L2 by bounded
+extension. In particular, the double-pole scalar is exactly zero:
+
+    integral_B (E_kappa h) phi^2 = 0.
+
+The full simple residue B remains in the orthogonal sum
+
+    (span(psi|_D) tensor L2(N))
+      plus (span(psi|_D)^perp tensor span(psi|_N)).
+
+The general isolated-resonance injectivity proof applies to B by the
+same one-sided projection. The full-ground proof of the statistical upper
+uses only the vanishing double pole, this two-product decomposition,
+bounded gamma and R_t, and the assumed inverse-log modulus of B. All
+these statements hold at this simple eigenvalue, regardless of the
+interior nodes of phi. Concretely, apply its Tikhonov estimator to B with
+alpha=exp(-a L). Project each real adjoint weight to the orthogonal sum,
+and implement it with at most two unit-product readings at the same
+detuning t=exp(-b L), b>a/2. Scaling raw data by t/gamma gives remainder
+bias bounded by C|t| ||h||_2 and noise standard deviation C|t| sigma per
+unit product. With p_L harmonics and 2p_L<=m, the total squared bias and
+variance from these two terms is O((M^2+sigma^2) t^2 p_L/alpha).
+The logarithmic hypothesis supplies squared approximation bias
+O(M^2 L^(-2r)). Taking L maximal gives L comparable to m^(1/d) and the
+required detuning floor with a fixed K. This proves the one-frequency
+sufficiency for every r>0. At r>=d/2 the general isolated-resonance
+converse applies with joint operator (0,B), giving equivalence.
+
+There are genuinely excited simple eigenvalues in dimension three. In
+angular degree ell the regular radial solution uses the spherical Bessel
+function j_ell. At x=k pi, k>=1, j_0(x)=0 and j_1(x)=-cos(x)/x. Let
+P_0(u)=0, P_1(u)=-u and P_(ell+1)(u)=(2ell+1)u P_ell(u)-P_(ell-1)(u).
+The spherical Bessel recurrence gives j_ell(k pi)=cos(k pi)P_ell(1/(k pi)).
+For ell>=1, P_ell has integer coefficients, degree ell, and nonzero
+leading coefficient by induction. Since 1/(k pi) is transcendental,
+no ell>=1 vanishes there. The eigenvalues (k pi/R)^2 are thus simple,
+including every k>=2. On an admissible fixed ball they all satisfy the
+resonance inequalities. The general proof applies in any dimension
+where the chosen admissible eigenvalue is simple.
+
+2. Necessary size of the regular remainder below r=d/2
+
+Suppose an original raw strategy with detuning floor exp(-K m^(1/d))
+attains squared risk at most A m^(-2r/d) on the radius M ball, for all
+sufficiently large m. Let D=(H,B), or D=B when H vanishes identically.
+Use p=2 in the first case and p=1 in the second. Define
+
+    R(v)=sup_{0<|t|<t0} ||R_t v||_Y.
+
+For any sequence h_j in G of Sobolev norm one with eta_j=||h_j||_2 and
+delta_j=||D h_j||, failure of the exponent-r inverse-log modulus is
+witnessed by delta_j->0 and eta_j log(1/delta_j)^r->infinity. One may
+choose smooth interior-supported mean-zero functions by density. In
+particular eta_j->0 by compactness of G->X and injectivity of D on X.
+To prove a lower bound on R(h_j) for an arbitrary such sequence,
+approximate each h_j by a normalized smooth source in G to error
+o(min(delta_j,eta_j,eta_j^(d/(2r)))). This preserves the failure
+condition and transfers the R bound by uniform boundedness of R_t.
+Every such sequence must obey, for a fixed c>0, eventually
+
+    R(h_j/eta_j) >= c eta_j^(d/(2r)-1).
+
+To prove this, fix a>0 large enough that 32 A a^(-2r)<M^2, set
+m_j=ceil((a eta_j^(-1/r))^d), and compare 0 and M h_j. The squared
+separation M^2 eta_j^2 exceeds 32 times the risk bound at m_j. The
+nearest-alternative test and Markov's inequality thus give total
+variation at least 3/4. Pinsker gives transcript KL at least 9/8.
+The alternatives are fixed before any private seed. At any common
+history under any randomized predictable strategy, the difference of
+conditional means is bounded by
+
+    C M [ exp(p K m_j^(1/d)) delta_j + eta_j R(h_j/eta_j) ].
+
+The Gaussian chain rule and common seed give the square of this bound
+times m_j/(2 sigma^2) as an upper bound for transcript KL. Since
+log(1/delta_j)/m_j^(1/d)->infinity, the pole term multiplied by sqrt(m_j)
+tends to zero. The KL lower bound forces the claimed estimate because
+sqrt(m_j) is comparable to eta_j^(-d/(2r)). The use of KL applies to
+the full raw transcript, even when some histories choose frequencies
+away from resonance.
+
+The unit directions h_j/eta_j are weakly null by injectivity of D and
+delta_j/eta_j->0. The uniform compactness already established for the
+Laurent remainder therefore contradicts the estimate at r=d/2. Below
+d/2 the calculation identifies the power of eta_j that the physical
+regular data must carry along every failed-modulus sequence. The
+subcritical converse would follow from a single failed-modulus sequence
+on which the regular data are little-o of this power. Establishing that
+additional estimate for the physical ball remains open.

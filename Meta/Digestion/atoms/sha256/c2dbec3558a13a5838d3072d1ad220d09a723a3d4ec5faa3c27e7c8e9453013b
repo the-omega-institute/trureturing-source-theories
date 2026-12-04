@@ -1,0 +1,58 @@
+**Proposition 62.1 (Quantitative remainder threshold).** Fix $r>0$. Suppose a family of original raw strategies, allowing predictable randomized physical unit products and frequencies in the entire interval $0<|t|<t_0$, obeys the floor $|t_i|\ge e^{-K m^{1/d}}$ for one fixed finite $K$ and has squared risk at most $A m^{-2r/d}$ on the original smooth radius-$M$ ball for all sufficiently large $m$. Put $\mathcal D=(H,B)$ with its Hilbert direct-sum norm, or $\mathcal D=B$ if $H=0$, and set respectively $p=2$ or $p=1$. Define
+
+$$
+\mathcal R(v)=\sup_{0<|t|<t_0}\|R_tv\|_{\mathcal Y}.
+\tag{62.1}
+$$
+
+For every sequence $h_j\in G$ with $\|h_j\|_r=1$, $\eta_j=\|h_j\|_2$, $\delta_j=\|\mathcal Dh_j\|\to0$, and $\eta_j[\log(1/\delta_j)]^r\to\infty$, there is a fixed $c>0$, depending only on the fixed model and risk constants, such that eventually
+
+$$
+\mathcal R(h_j/\eta_j)\ge c\eta_j^{d/(2r)-1},
+\qquad\text{equivalently}\qquad
+\mathcal R(h_j)\ge c\eta_j^{d/(2r)}.
+\tag{62.2}
+$$
+
+Thus the estimate is necessary along every normalized sequence witnessing failure of the exponent-$r$ inverse-log modulus, rather than only one selected smooth sequence.
+
+*Proof.* Compactness of $J:G\to X$ and injectivity of $\mathcal D$ on $X$ imply $\eta_j\to0$: every $X$ cluster point of this bounded $G$ sequence has zero datum. Injectivity also gives $\delta_j>0$. First treat smooth interior-supported mean-zero witnesses. Fix $a>0$ large enough that $32Aa^{-2r}<M^2$, and put
+
+$$
+m_j=\left\lceil(a\eta_j^{-1/r})^d\right\rceil.
+\tag{62.3}
+$$
+
+Compare the two truths $0$ and $Mh_j$, fixed before any private seed or history. Their squared $L^2$ separation $M^2\eta_j^2$ exceeds $32$ times the risk upper bound at $m_j$. The nearest-alternative test and Markov's inequality give each error at most $1/8$, so transcript total variation is at least $3/4$. Pinsker therefore gives transcript KL at least $9/8$.
+
+At a common history and seed, the same predictable strategy chooses the same query in the two conditional densities. The true Laurent expansion, physical unit-product norm and bounded known $\gamma$ bound the conditional mean difference by
+
+$$
+CM\left[e^{pK m_j^{1/d}}\delta_j
+          +\eta_j\mathcal R(h_j/\eta_j)\right].
+\tag{62.4}
+$$
+
+This bound holds uniformly for all allowed frequencies, including histories choosing gaps away from zero. The original conditional variances are exactly $\sigma^2$. Parameter-independent seed and action kernels cancel in the Gaussian entropy chain rule; padding covers early stopping. For the full raw transcript it gives
+
+$$
+\frac98\le\operatorname{KL}(P_{Mh_j},P_0)
+\le\frac{C^2M^2m_j}{2\sigma^2}
+ \left[e^{pK m_j^{1/d}}\delta_j
+        +\eta_j\mathcal R(h_j/\eta_j)\right]^2.
+\tag{62.5}
+$$
+
+Failure of the modulus gives $\log(1/\delta_j)/m_j^{1/d}\to\infty$. Hence $\sqrt{m_j}e^{pK m_j^{1/d}}\delta_j\to0$. The fixed positive KL lower bound forces $\sqrt{m_j}\eta_j\mathcal R(h_j/\eta_j)\ge c_0>0$ eventually. Since $\sqrt{m_j}\asymp\eta_j^{-d/(2r)}$, this proves (62.2).
+
+To cover an arbitrary sequence in the defined $G$, write $s=d/(2r)$ and choose, by its defining density, normalized real smooth interior-supported mean-zero $u_j$ with
+
+$$
+\|u_j-h_j\|_r=o\!\left(\min\{\delta_j,\eta_j,\eta_j^s\}\right).
+\tag{62.6}
+$$
+
+Boundedness of $\mathcal D$ preserves $\|\mathcal Du_j\|/\delta_j\to1$, while $\|u_j\|_2/\eta_j\to1$ and the failure condition also persist. The smooth result gives $\mathcal R(u_j)\ge c\|u_j\|_2^s$. Uniform boundedness of $R_t:X\to\mathcal Y$ implies $|\mathcal R(u_j)-\mathcal R(h_j)|\le C\|u_j-h_j\|_2=o(\eta_j^s)$. Adjusting the fixed constant proves (62.2) for the original sequence. This uses exactly the defining closure of $G$, without a new boundary-density assertion.
+
+Finally $v_j=h_j/\eta_j$ is bounded in $X$, and $\|\mathcal Dv_j\|=\delta_j/\eta_j\to0$. Every weak cluster point is in the zero kernel, so $v_j\rightharpoonup0$. The uniform weak-to-strong remainder property (60.6), proved using common finite input functionals and the norm-continuous compact cross-resolvent family, gives $\mathcal R(v_j)\to0$. At $r=d/2$ this contradicts the positive constant in (62.2). When $r<d/2$, it gives no rate relative to the positive power $\eta_j^{d/(2r)-1}$. A subcritical converse would follow from a single failed-modulus sequence with $\mathcal R(v_j)=o(\eta_j^{d/(2r)-1})$; establishing that extra physical estimate remains open.
+

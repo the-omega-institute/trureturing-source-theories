@@ -2486,3 +2486,128 @@ The first term decays exponentially by the choice of $L_j$, including polynomial
 This is a repo-derived analytic argument based on the source supplement [source supplement](../calderon-arbitrary-resonance-equivalence-20261205/arbitrary-resonance-joint-equivalence.txt) (SHA256 `68c0ae7066f91490c69a40950b761173ddf38d643fc4bdf35b2e01fa07e42218`) and its [independent audit](../calderon-arbitrary-resonance-equivalence-20261205/audit.txt) (SHA256 `a578479c6d498139368bbc1efd852fac25416313bca49ae9b161e8db4385db06`), both dated 2026-12-05. The audit approves the conditional equivalence, the two-sign cancellation, $6q$ count and endpoint argument; it does not prove (60.2). The original external source remains DKN, arXiv:1701.09056v2, in the scope explained in §59. This append supplies no inverse-log upper estimate, necessity for $r<d/2$, or quantitative one-common-frequency upper at a general resonance. It does not replace the joint datum by the smaller projected residue in the converse. At the ground eigenvalue $H=0$ on $X$ and the joint datum reduces to the full simple residue; §58 independently permits its one-frequency construction. The displayed symmetric construction still uses two frequencies. All claims concern the original linearized experiment, with no Lean or nonlinear likelihood certification.
 
 ## 追加锚（本行以下为增补区）
+
+## 61. Simple resonances: one common physical frequency
+
+This two-part append starts from Theory #421, revision `b57e4827d2b5297ddfb701bb1e2061ad0460d40f`, and retains the exact model of §60. In particular $n\ge3$, $d=n-1$, $\lambda_1(B_R)>\max\{\lambda_0,-\kappa,0\}$, and $G$ is precisely the $H^r$ closure of real smooth interior-$K$ supported mean-zero controls with the original physical spectral Sobolev norm. No identification with a larger supported Sobolev space at critical trace orders is used. Its physical $L^2$ inclusion is $J:G\to X$, and $\mathcal Y=L^2(D\times N;\mathbb R,dS_xdS_y)$. Keep the entire true Laurent kernel $K_{\Lambda+t}=H/t^2+B/t+R_t$ of (60.1), the known multiplier $\gamma$, and a fixed isolated interval $0<|t|<t_0$ where $\gamma$ is bounded and bounded away from zero. Every query is a real physical unit product with independent absolute noise $N(0,\sigma^2)$, $\sigma>0$, before rescaling.
+
+**Theorem 61.1 (Simple-resonance one-frequency conditional equivalence).** Suppose the real Dirichlet eigenspace at the chosen admissible $\Lambda$ has dimension one. Then $H=0$ on $X$, and the full simple residue $B$ is injective on $X$. For every $r>0$, the conditional inverse-log estimate
+
+$$
+\|Ju\|_2\le C\|u\|_r
+\left[\log\left(e+\frac{\|u\|_r}{\|BJu\|_{\mathcal Y}}\right)\right]^{-r},\qquad u\in G,
+\tag{61.1}
+$$
+
+with zero-data right side zero, implies squared minimax risk of order $m^{-2r/d}$ on the original radius-$M$ smooth truth class, using predetermined real physical unit products at one common deterministic real frequency $\Lambda+t_m$ per sample size and at most two readings per harmonic coordinate. Some finite fixed $K_*>0$ gives $e^{-K_*m^{1/d}}\le|t_m|<t_0$. For $r\ge d/2$, (61.1), existence of such a one-frequency family, and existence of any exponentially admissible predictable randomized raw family of that risk order are equivalent. The detuning constant is existential. The estimate (61.1) itself remains an assumption.
+
+*Proof.* Every rotation in $SO(n)$ preserves the real eigenline and acts on it by a sign. The action is continuous and the group is connected, so it is trivial. A real unit eigenfunction $\phi$ is therefore radial, and $\psi=\partial_\nu\phi$ is a nonzero constant on the boundary. Indeed zero value and zero radial derivative at $R$ would force the radial ODE solution to vanish on $(0,R]$, contradicting normalization. Interior nodes are permitted.
+
+The positive-gap auxiliary Dirichlet solution operator $E_\kappa$ is rotation-equivariant by uniqueness. The rotational average of the full boundary datum is zero, since its physical boundary mean is zero. Thus the rotational average of $E_\kappa h$ is zero on each interior sphere, initially for smooth sources and then by the bounded $L^2$ extension. Since $\phi^2$ is radial,
+
+$$
+\int_{B_R}(E_\kappa h)\phi^2\,dx=0,
+\qquad Hh=(\psi|_D\otimes\psi|_N)
+              \int_{B_R}(E_\kappa h)\phi^2\,dx=0.
+\tag{61.2}
+$$
+
+Injectivity of the one-sided projection of $B$ in §§45–48,51–52 applies at this isolated resonance, independently of ground-state positivity, and implies injectivity of the full $B$. Put $f_0=\psi|_D/\|\psi\|_{L^2(D)}$ and $g_0=\psi|_N/\|\psi\|_{L^2(N)}$. Its range lies in the closed orthogonal sum
+
+$$
+\mathcal S=(\operatorname{span}\{f_0\}\otimes L^2(N))
+\mathbin{\oplus}(f_0^\perp\otimes\operatorname{span}\{g_0\}).
+\tag{61.3}
+$$
+
+The functional-calculus proof of §§56,58 for $BJ$ gives a Tikhonov map $R_\alpha:\mathcal Y\to X$ with $\|R_\alpha\|\le(2\sqrt\alpha)^{-1}$, logarithmic bias $O(M[\log(1/\alpha)]^{-r})$ under (61.1), and aggregate squared coordinate-weight norm at most $p_L/(4\alpha)$ for $p_L\asymp L^d$ harmonics through degree $L$. Project each real adjoint weight $W$ onto (61.3). The projection is $f_0\otimes v+u\otimes g_0$, with $u\perp f_0$ and $\|u\|^2+\|v\|^2\le\|W\|^2$. Normalize every nonzero factor; its known scale is applied only after taking a fresh unit-product reading. This implements the weight with at most two physical products, retaining the shared constant component once.
+
+Use the same $t$ for every product. Multiplying each raw reading by $t/\gamma(\Lambda+t)$ gives mean equal to its $B$ pairing plus a remainder bounded by $C|t|\|h\|_2$ per unit product, and noise standard deviation at most $C|t|\sigma$. Orthogonality controls the variance, and Cauchy–Schwarz controls the deterministic errors without assuming their independence. The total risk is at most
+
+$$
+C\left[M^2L^{-2r}+M^2[\log(1/\alpha)]^{-2r}
+ +(M^2+\sigma^2)t^2p_L/\alpha\right].
+\tag{61.4}
+$$
+
+Take $\alpha=e^{-aL}$, $t=e^{-bL}$, $b>a/2$, and maximal $L$ with $2p_L\le m$. Then $L\asymp m^{1/d}$, the last term is exponentially small, and some fixed $K_*$ admits this detuning. This proves sufficiency for all $r>0$, including the original smooth class; unused readings can be ignored. The existing unrestricted raw lower bound gives the matching order. For $r\ge d/2$, necessity is Corollary 60.1 with joint operator $(0,B)$. Hence allowing all adaptive physical products and frequencies does not change the equivalence.
+
+There are explicit excited simple resonances when $n=3$. In angular degree $\ell$, the regular radial solution is the spherical Bessel function $j_\ell$. At $x=k\pi$, $k\ge1$, $j_0(x)=0$ and $j_1(x)=-\cos(x)/x$. Define integer polynomials
+
+$$
+P_0(u)=0,\qquad P_1(u)=-u,\qquad
+P_{\ell+1}(u)=(2\ell+1)uP_\ell(u)-P_{\ell-1}(u).
+\tag{61.5}
+$$
+
+The Bessel recurrence gives $j_\ell(k\pi)=\cos(k\pi)P_\ell(1/(k\pi))$. For every $\ell\ge1$, induction gives degree $\ell$ and leading coefficient $-(2\ell-1)!!$. Since $1/(k\pi)$ is transcendental, none of these nonzero integer polynomials vanishes there. The radial zeros are simple by ODE uniqueness, and no nonradial angular degree shares them. Consequently every $\Lambda_k=(k\pi/R)^2$ is simple; all $k\ge2$ are excited examples. On a fixed ball already satisfying the stated auxiliary admissibility, these eigenvalues satisfy the resonance inequalities. Choosing a high eigenvalue does not replace that fixed-ball positive-gap assumption. The theorem also applies in any other admissible dimension whenever the chosen eigenvalue is simple.
+
+## 62. Necessary regular-data size on every failed-modulus sequence
+
+**Proposition 62.1 (Quantitative remainder threshold).** Fix $r>0$. Suppose a family of original raw strategies, allowing predictable randomized physical unit products and frequencies in the entire interval $0<|t|<t_0$, obeys the floor $|t_i|\ge e^{-K m^{1/d}}$ for one fixed finite $K$ and has squared risk at most $A m^{-2r/d}$ on the original smooth radius-$M$ ball for all sufficiently large $m$. Put $\mathcal D=(H,B)$ with its Hilbert direct-sum norm, or $\mathcal D=B$ if $H=0$, and set respectively $p=2$ or $p=1$. Define
+
+$$
+\mathcal R(v)=\sup_{0<|t|<t_0}\|R_tv\|_{\mathcal Y}.
+\tag{62.1}
+$$
+
+For every sequence $h_j\in G$ with $\|h_j\|_r=1$, $\eta_j=\|h_j\|_2$, $\delta_j=\|\mathcal Dh_j\|\to0$, and $\eta_j[\log(1/\delta_j)]^r\to\infty$, there is a fixed $c>0$, depending only on the fixed model and risk constants, such that eventually
+
+$$
+\mathcal R(h_j/\eta_j)\ge c\eta_j^{d/(2r)-1},
+\qquad\text{equivalently}\qquad
+\mathcal R(h_j)\ge c\eta_j^{d/(2r)}.
+\tag{62.2}
+$$
+
+Thus the estimate is necessary along every normalized sequence witnessing failure of the exponent-$r$ inverse-log modulus, rather than only one selected smooth sequence.
+
+*Proof.* Compactness of $J:G\to X$ and injectivity of $\mathcal D$ on $X$ imply $\eta_j\to0$: every $X$ cluster point of this bounded $G$ sequence has zero datum. Injectivity also gives $\delta_j>0$. First treat smooth interior-supported mean-zero witnesses. Fix $a>0$ large enough that $32Aa^{-2r}<M^2$, and put
+
+$$
+m_j=\left\lceil(a\eta_j^{-1/r})^d\right\rceil.
+\tag{62.3}
+$$
+
+Compare the two truths $0$ and $Mh_j$, fixed before any private seed or history. Their squared $L^2$ separation $M^2\eta_j^2$ exceeds $32$ times the risk upper bound at $m_j$. The nearest-alternative test and Markov's inequality give each error at most $1/8$, so transcript total variation is at least $3/4$. Pinsker therefore gives transcript KL at least $9/8$.
+
+At a common history and seed, the same predictable strategy chooses the same query in the two conditional densities. The true Laurent expansion, physical unit-product norm and bounded known $\gamma$ bound the conditional mean difference by
+
+$$
+CM\left[e^{pK m_j^{1/d}}\delta_j
+          +\eta_j\mathcal R(h_j/\eta_j)\right].
+\tag{62.4}
+$$
+
+This bound holds uniformly for all allowed frequencies, including histories choosing gaps away from zero. The original conditional variances are exactly $\sigma^2$. Parameter-independent seed and action kernels cancel in the Gaussian entropy chain rule; padding covers early stopping. For the full raw transcript it gives
+
+$$
+\frac98\le\operatorname{KL}(P_{Mh_j},P_0)
+\le\frac{C^2M^2m_j}{2\sigma^2}
+ \left[e^{pK m_j^{1/d}}\delta_j
+        +\eta_j\mathcal R(h_j/\eta_j)\right]^2.
+\tag{62.5}
+$$
+
+Failure of the modulus gives $\log(1/\delta_j)/m_j^{1/d}\to\infty$. Hence $\sqrt{m_j}e^{pK m_j^{1/d}}\delta_j\to0$. The fixed positive KL lower bound forces $\sqrt{m_j}\eta_j\mathcal R(h_j/\eta_j)\ge c_0>0$ eventually. Since $\sqrt{m_j}\asymp\eta_j^{-d/(2r)}$, this proves (62.2).
+
+To cover an arbitrary sequence in the defined $G$, write $s=d/(2r)$ and choose, by its defining density, normalized real smooth interior-supported mean-zero $u_j$ with
+
+$$
+\|u_j-h_j\|_r=o\!\left(\min\{\delta_j,\eta_j,\eta_j^s\}\right).
+\tag{62.6}
+$$
+
+Boundedness of $\mathcal D$ preserves $\|\mathcal Du_j\|/\delta_j\to1$, while $\|u_j\|_2/\eta_j\to1$ and the failure condition also persist. The smooth result gives $\mathcal R(u_j)\ge c\|u_j\|_2^s$. Uniform boundedness of $R_t:X\to\mathcal Y$ implies $|\mathcal R(u_j)-\mathcal R(h_j)|\le C\|u_j-h_j\|_2=o(\eta_j^s)$. Adjusting the fixed constant proves (62.2) for the original sequence. This uses exactly the defining closure of $G$, without a new boundary-density assertion.
+
+Finally $v_j=h_j/\eta_j$ is bounded in $X$, and $\|\mathcal Dv_j\|=\delta_j/\eta_j\to0$. Every weak cluster point is in the zero kernel, so $v_j\rightharpoonup0$. The uniform weak-to-strong remainder property (60.6), proved using common finite input functionals and the norm-continuous compact cross-resolvent family, gives $\mathcal R(v_j)\to0$. At $r=d/2$ this contradicts the positive constant in (62.2). When $r<d/2$, it gives no rate relative to the positive power $\eta_j^{d/(2r)-1}$. A subcritical converse would follow from a single failed-modulus sequence with $\mathcal R(v_j)=o(\eta_j^{d/(2r)-1})$; establishing that extra physical estimate remains open.
+
+## 63. Provenance and exact scope of the two-part append
+
+The repo-derived arguments above preserve the complete [reviewed source proof](../calderon-simple-resonance-remainder-20261205/simple-resonance-and-subcritical-converse.txt), SHA256 `2d004a22caaa300fb253920b9e6b4aafa279eb2f5c75888dd1eada661b22290c`, and [independent Codex audit](../calderon-simple-resonance-remainder-20261205/simple-resonance-independent-audit.json), SHA256 `c6a677eb42a6025bccecf44c0cf6e9f278d1fd9eb54703c41ea33529cb02a12e`, dated 2026-12-05. The audit passed both deductions and required no proof repair. Its two scope clarifications (the original fixed-ball positive gap and the punctured supremum in (62.1)) and its defining-density detail are incorporated explicitly. The audit records its earlier input hash; the linked source is the revised proof incorporating those clarifications. This is independently reviewed mathematical prose, without Lean/kernel certification or a claim of external priority. The public registration is [Requests #1235](https://github.com/the-omega-institute/trureturing-requests/issues/1235#issuecomment-7420528378).
+
+The related original tangent model comes from Daudé–Kamran–Nicoleau, *On the hidden mechanism behind non-uniqueness for the anisotropic Calderón problem with data on disjoint sets*, [arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), §5, p. 22, Q5(1), with the outward unit-normal convention and zero-extended physical inputs specified in §§1,59. Their question concerns one fixed nonresonant frequency on a smooth connected manifold with connected boundary and disjoint measured patches; it does not impose this statistical tangent experiment, exact volume, a second frequency, or a prescribed collar. These two deductions are not attributed to DKN and do not resolve unrestricted Q5(1).
+
+The unconditional inverse-log bound for the physical residue or joint residue remains open. Accordingly sharp exponential-scale sufficiency here remains conditional. The subcritical converse $r<d/2$ and a quantitative one-common-frequency theorem for multiple resonances remain open. No nonlinear finite-amplitude likelihood result, finite-precision frequency result, or uniformity over changing resonances is asserted. All preceding manuscript bytes, atom identities and historical statements are retained.
+
+## 追加锚（本行以下为增补区）
