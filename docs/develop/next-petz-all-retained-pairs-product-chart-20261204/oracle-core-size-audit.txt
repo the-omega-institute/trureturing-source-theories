@@ -1,0 +1,122 @@
+ACCEPT, subject to the stated earlier lemmasThe additional core-size-independent coefficient theorem is mathematically sound. The decisive improvement is the use of the block-dependent normalization
+$$M_{j,i}=\max\{w_i,\operatorname{Tr}S_{j,i}\},$$
+rather than a uniform estimate followed by summation over physical blocks.This gives an exact weighted Cauchy–Schwarz argument with total budget  $2$ , eliminating the previous potential  $\sqrt n$  loss.I find no intrinsic obstruction in the proposed extension to coherent sources. Here is the audit.1. Blockwise superoperator comparisonWrite
+$$H_{j,i,u}=L_{T_{j,i}}+uR_{S_{j,i}}.$$
+The physical chart gives
+$$0\le T_{j,i}\le Cw_iQ.$$
+Also, positivity gives
+$$0\le S_{j,i}\le
+(\operatorname{Tr}S_{j,i})I.$$
+Consequently,
+$$\begin{aligned}
+H_{j,i,u}
+&\le Cw_iL_Q+
+u(\operatorname{Tr}S_{j,i})I\\
+&\le M_{j,i}(CL_Q+uI).
+\end{aligned}$$
+This is an operator-order inequality on the Hilbert–Schmidt space, not merely an estimate on traces.In particular, it retains the actual blockwise  $T_{j,i}$  and  $S_{j,i}$ . No replacement by a worst-case common block density is needed.Support qualification: The range-restricted variational argument must use the compression of  $CL_Q+uI$  to the support of  $H_{j,i,u}$ . One cannot simply invert a potentially singular  $H_{j,i,u}$  as an unrestricted operator. With the stipulated range-restricted version of (235.4), the comparison is valid.Thus the resulting inequality is
+$$\boxed{
+\sum_{j,i}\beta_j
+\frac{e_\sharp(T_{j,i})^2}{M_{j,i}}
+\le\Delta.
+}$$
+This is the essential new estimate.2. Exact weighted budgetSince
+$$M_{j,i}\le w_i+\operatorname{Tr}S_{j,i},$$
+we obtain
+$$\begin{aligned}
+\sum_{j,i}\beta_jM_{j,i}
+&\le
+\sum_j\beta_j
+\left(\sum_iw_i+\sum_i\operatorname{Tr}S_{j,i}\right)\\
+&=\sum_j\beta_j(1+\operatorname{Tr}S_j).
+\end{aligned}$$
+Now use
+$$S_j=\frac{\alpha_j}{\beta_j}\rho_j,
+\qquad \operatorname{Tr}\rho_j=1.$$
+Therefore
+$$\operatorname{Tr}S_j=\frac{\alpha_j}{\beta_j},$$
+and
+$$\sum_{j,i}\beta_jM_{j,i}
+\le\sum_j(\beta_j+\alpha_j)=2.$$
+Applying Cauchy–Schwarz with precisely these weights,
+$$\begin{aligned}
+\left(\sum_{j,i}\beta_j e_\sharp(T_{j,i})\right)^2
+&\le
+\left(\sum_{j,i}\beta_jM_{j,i}\right)
+\left(\sum_{j,i}\beta_j
+\frac{e_\sharp(T_{j,i})^2}{M_{j,i}}\right)\\
+&\le 2\Delta.
+\end{aligned}$$
+Hence
+$$\boxed{
+\sum_{j,i}\beta_j e_\sharp(T_{j,i})
+\le\sqrt{2\Delta}.
+}$$
+Exact constant in the budget: 2This calculation introduces no dependence on:the number of physical blocks;the individual block weights;the number of external labels;either retained spectrum.There is no hidden  $\sqrt n$ .3. Does this control the original physical drift?This is the next important point, and I find the proposed reasoning correct.The blockwise coercivity is applied to the actual physical tangent, not to an artificially normalized source.The relevant comparison is
+$$(CQ+uI)^{-1}
+\ge C^{-1}(Q+uI)^{-1},$$
+assuming  $C\ge1$ , as can always be arranged by enlarging the upper chart constant.The physical tangent carries its  $w_i$  scale. Therefore the nonlinear absolute drift in block  $i$  is controlled by the corresponding  $e_\sharp(T_{j,i})$ , with a constant independent of  $w_i$ .The exact reference mean must be used in each cell. This is important: summing deviations from a common approximate reference could introduce an additional error that is not covered by the true-loss budget.With the stipulated single-block coercivity and the existing physical trace-norm decomposition, one obtains
+$$\begin{aligned}
+\sum_b\beta_b\|W_b\|_1
+&\le C_{c,C}r
+\sum_{j,i}\beta_j e_\sharp(T_{j,i})\\
+&\le
+\boxed{C_{c,C}r\sqrt{2\Delta}}.
+\end{aligned}$$
+Absorbing  $\sqrt2$  into the constant gives exactly the claimed estimate.This controls the actual Jensen term, rather than merely an auxiliary approximation error.4. Pinching does not replace the physical sourceThe coherent-source corollary is also valid, provided the loss is the stipulated data-processing-monotone true loss.Let  $\mathcal E_K$  denote pinching onto the physical  $K$ -blocks.The comparison is:
+$$\rho_j
+\longmapsto
+\mathcal E_K(\rho_j).$$
+Because the physical retained marginal and reference are block diagonal,
+$$P_{\mathrm{pinched}}=P_{\mathrm{original}}=P.$$
+The original label weights are unchanged. The reference cells and
+$$L=Q^{-1/2}PQ^{-1/2}$$
+are also unchanged.Data processing gives
+$$\Delta_{\mathrm{pinched}}
+\le\Delta_{\mathrm{original}}.$$
+Crucially, the Jensen drift is a function of the reference cells and this same  $L$ . Thus
+$$W_b^{\mathrm{pinched}}
+=
+W_b^{\mathrm{original}}.$$
+Applying the block-preserving result to the pinched source yields
+$$\boxed{
+\sum_b\beta_b\|W_b^{\mathrm{original}}\|_1
+\le C_{c,C}r\sqrt{\Delta_{\mathrm{original}}}.
+}$$
+There is no replacement of the physical decoder or compression by a pinched one.This distinction is essential, and the note maintains it correctly.5. Per-qubit relative conjugationThe conjugation argument also survives arbitrary inter-block coherences.For each physical block,
+$$V_{j,i}
+=
+\sqrt{T_{j,i}}S_{b,i}^{-1/2}.$$
+Because  $V_j$  is the direct sum of these operators,
+$$V_j-I=\bigoplus_i(V_{j,i}-I),$$
+and therefore
+$$\|V_j-I\|
+=\max_i\|V_{j,i}-I\|.$$
+The stipulated same-support relative-order estimate in dimension  $d=2$  gives
+$$\boxed{
+\|V_j-I\|\le\sqrt{12}\frac rc.
+}$$
+This is an operator-norm estimate. It does not require  $F$  to preserve the physical blocks.Indeed, putting  $v_r=\sqrt{12}r/c$ , we have
+$$\begin{aligned}
+F-V_jFV_j^*
+&=(I-V_j)F+V_jF(I-V_j^*),\\
+\|F-V_jFV_j^*\|_1
+&\le \bigl(\|I-V_j\|+
+\|V_j\|\|I-V_j\|\bigr)\|F\|_1\\
+&\le(2+v_r)v_r\|F\|_1.
+\end{aligned}$$
+This applies to arbitrary  $F$ , including matrices with inter-block coherences.The dimension-independent feature here is the maximum over blocks, not a sum over blockwise trace norms.One qualification remains: the same-support hypothesis in the relative-order estimate must genuinely hold on every block. For singular sources this must be handled by the stipulated faithful approximation and limiting argument, rather than assuming inverse square roots exist on unsupported subspaces.6. Final decoder estimate and dimensional bookkeepingCombining the three existing decoder contributions gives the schematic bound
+$$\boxed{
+\text{decoder error}
+\le
+B_0\sqrt{\Delta}
++C_{c,C}r\sqrt{\Delta}
++(2+v_r)v_r\,\mathcal N
++\text{signed-partition error}(z),
+}$$
+where  $\mathcal N$  denotes the corresponding original trace-norm budget.The important distinction is:QuantityCore-size dependenceBlockwise coercivity constantNoneWeighted  $e_\sharp$  budgetNoneJensen drift coefficientNoneRelative conjugation coefficientNoneThree-term decoder error coefficientNoneNumber of physical output blocksMay depend on core sizeNumber of grouping cells needed to attain  $r,z$ May depend on core sizeThe last two rows must not be conflated with the coefficient theorem.In particular, this does not establish a core-size-independent bound on the number of output labels or grouping cells. The current nets can still become increasingly expensive as the core grows.7. Remaining qualificationsI would retain three explicit qualifications in the formal statement.1. Faithful versus singular sources. The faithful-source argument establishes the dimension-free estimate directly. The singular-source extension is a fixed-finite-input-dimension limiting argument. It preserves the numerical coefficient, but does not automatically establish uniform convergence rates in the input dimension.2. Support conventions. The range-restricted variational comparison and same-support relative-order estimate must be invoked with their actual support hypotheses. Unrestricted inverse notation should not conceal singular blocks.3. Data processing. The pinching argument requires monotonicity of the actual loss under the physical pinching channel. It cannot be justified merely by monotonicity of an auxiliary quadratic surrogate.None of these qualifications invalidates the proposed theorem under the earlier stipulated inputs.VerdictACCEPT The additional core-size-independent coefficient theorem is established, conditional on the earlier all-retained-pair coercivity and decoder identity.The genuinely new mathematical contribution is the weighted blockwise estimate
+$$\sum_{j,i}\beta_jM_{j,i}\le2,
+\qquad
+\sum_{j,i}\beta_j
+\frac{e_\sharp(T_{j,i})^2}{M_{j,i}}\le\Delta.$$
+Together they remove the block-count factor without changing the physical source or its decoder.The coherent-source extension is legitimate because pinching is confined to the proof of the loss lower bound, while the original drift is invariant under that comparison. The conjugation estimate independently handles arbitrary coherences through operator norm.Recommended theorem wording:For fixed physical chart constants  $c,C$ , the true-loss drift and the three-term decoder error admit coefficients independent of the number and weights of physical  $K$ -blocks, the external source-label count, and the retained spectra. This assertion does not bound the number of grouping cells required by the existing signed-residual construction, which may remain core-size-dependent.That is the precise result supported by the argument.

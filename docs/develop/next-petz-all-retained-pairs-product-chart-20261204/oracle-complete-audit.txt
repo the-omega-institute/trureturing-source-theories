@@ -1,0 +1,190 @@
+Overall verdictThe new completion is mathematically coherent, and the three additions address the principal gaps in the earlier product-anchor argument:The  $Q\ge I/4$  derivative/commutator argument supplies the missing coercivity without requiring a lower spectral bound on  $P$ .The explicit varying-scalar perspective calculation supplies the missing transfer from single-block coercivity to the actual physical grouping.The finite-grouping limiting argument legitimately extends the result from faithful to singular retained sources.I find no substantive counterexample or fatal mathematical defect in the supplied argument. In particular, the near-scalar- $Q$  regime is handled by a genuine vanishing-coefficient argument, not by an implicit division by the eigenvalue gap or by  $\|Q-I/2\|$ .There are, however, several proof obligations worth making explicit before treating the theorem as fully closed. I distinguish these from actual errors.1. Audit of the  $Q\ge I/4$  derivative argumentCore coercivity argument checks out1.1 The residual identity is correctWrite
+$$K_0=Q^{-1}P,\qquad A=Q^{-1}T.$$
+The Sylvester equation gives
+$$QK_u+uK_uP=P.$$
+Consequently,
+$$R_u=(I-uK_u)(H-PA)+Q[K_u,A].$$
+At zero,
+$$R_0=H-PA+Q[K_0,A].$$
+Because  $H=H^*$ ,
+$$H-PA=R_0^*.$$
+Furthermore,
+$$Q[K_0,A]
+=Q^{1/2}[L,G]Q^{1/2}.$$
+The latter is anti-Hermitian. Thus
+$$R_0-R_0^*
+=2Q^{1/2}[L,G]Q^{1/2}.$$
+Since
+$$\frac14 I\le Q\le I,$$
+the conjugations have uniformly bounded condition numbers. Therefore
+$$\|[L,G]\|_{\rm HS}\le C E(H).$$
+There is no inverse of  $P$  here.1.2 The derivative identity is also correctDifferentiating the Sylvester equation gives
+$$K'_0=-Q^{-2}P^2.$$
+In the normalized coordinates,
+$$Q^{1/2}K'_0Q^{-1/2}
+=-Q^{-1}LQL.$$
+Set
+$$B'=Q^{-1}LQL.$$
+Differentiating the residual identity gives
+$$R'_0=-K_0(H-PA)+Q[K'_0,A].$$
+The first term is already controlled by  $R_0$ , since  $K_0$  is uniformly bounded on  $Q\ge I/4$ . The second term therefore gives
+$$\|[B',G]\|_{\rm HS}\le CE(H).$$
+This is an important distinction: the derivative is not merely furnishing a second copy of the original commutator. It supplies a second matrix whose eigendirections detect the scalar component missed by the first commutator.1.3 The polynomial evaluation argument is sufficientThe claimed degree-four numerator argument is legitimate.On  $u\in[0,1]$ , the two Sylvester denominators and their derivatives are uniformly bounded, and their values at zero are uniformly separated from zero. Multiplication by their product therefore converts each residual entry into a polynomial of uniformly bounded degree.Finite-dimensional norm equivalence for polynomials gives
+$$|N(0)|+|N'(0)|
+\le C\|N\|_{L^2[0,1]}.$$
+The quotient rule then controls the residual and its derivative at zero.The actual row weight satisfies
+$$(Q+uI)^{-1}\ge \frac12 I$$
+on this interval.This proves the estimates uniformly in  $H$ , including when the smallest eigenvalue of  $P$  tends to zero.One detail to retain in a formal write-up: explicitly state the degree and denominator bounds for all four entries, rather than merely saying that the denominators are bounded. The argument works because the numerator degrees are uniformly bounded, not simply because the rational functions are smooth.2. The two commutators really detect all required directionsLet the eigenbasis of  $L$  be fixed, with
+$$L=\begin{pmatrix}\lambda_0&0\\0&\lambda_1\end{pmatrix},
+\qquad
+\delta=|\lambda_1-\lambda_0|.$$
+Write
+$$G=\alpha I+zZ+sX+tY.$$
+The first commutator gives
+$$\|[L,G]\|_{\rm HS}
+\ge c\delta\sqrt{s^2+t^2}.$$
+The remaining issue is the  $z$ -direction.Since
+$$B'-L^2=Q^{-1}[L,Q]L,$$
+we have
+$$\|B'-\lambda_0^2I\|
+\le C\delta.$$
+The two off-diagonal entries of  $B'-L^2$ , in the  $L$ -eigenbasis, are indeed
+$$(B'-L^2)_{01}
+=-(\lambda_1-\lambda_0)(Q^{-1})_{00}Q_{01}\lambda_1,$$
+and
+$$(B'-L^2)_{10}
+=(\lambda_1-\lambda_0)(Q^{-1})_{11}
+\overline{Q_{01}}\lambda_0.$$
+These formulas are correct; importantly, the multiplication by  $Q^{-1}$  does not introduce additional terms in these particular off-diagonal entries.Now
+$$\operatorname{Tr}(QL)=1$$
+implies that at least one eigenvalue of  $L$  is at least one. Also  $Q\le I$ , so
+$$(Q^{-1})_{ii}\ge1.$$
+Consequently, at least one of the two entries has magnitude at least
+$$\delta |Q_{01}|.$$
+The commutator with  $zZ$  detects this entry. The contribution from  $sX+tY$  is bounded by
+$$C\delta\sqrt{s^2+t^2}.$$
+Subtracting that already-controlled contribution proves
+$$\boxed{
+\delta\bigl(
+|v_\perp|+|Q_{01}||z|
+\bigr)
+\le Ce_i(T).
+}$$
+This is the right coercivity statement.Near-scalar  $Q$ This is particularly important: the proof does not require  $Q_{01}$  to be bounded away from zero.When  $Q_{01}=0$ , the scalar-direction coefficient vanishes. This is correct, not a loss of information: in that situation the corresponding nonlinear term is exactly zero.Likewise, when  $\delta=0$ , the likelihood  $L$  is scalar. Since  $\operatorname{Tr}P=\operatorname{Tr}Q=1$ , this means  $P=Q$ , and the ordinary map is affine.Thus the degeneracies of the coercivity estimate agree with the degeneracies of the actual nonlinear map.3. Nonlinear factorization and Jensen driftNo spectral division neededThe decomposition
+$$\Psi_Q(v)-\Psi_Q(0)
+=sG_s(v)+tG_t(v)+zG_z(z)$$
+is appropriate.There are three separate facts to verify.First:  $G_s,G_t$  are uniformly Lipschitz.This follows from bounded second derivatives of the positive matrix square root on
+$$M(v)\ge \frac{1-\rho}{4}I.$$
+Second:  $G_z$  has the additional small factor  $|Q_{01}|$ .For diagonal  $Q$  in the  $L$ -eigenbasis,
+$$\Psi_Q(z,0,0)=0$$
+identically in  $z$ . Interpolating between  $Q$  and its diagonal part gives the required bound on the first and second  $z$ -derivatives:
+$$\|\partial_z\Psi_Q\|
++\|\partial_z^2\Psi_Q\|
+\le C|Q_{01}|.$$
+The interpolation preserves the lower bound  $Q\ge I/4$ .Third: the perspective mean is essential.The mean is not the ordinary arithmetic mean of the traceless coordinates. It is
+$$\bar v=\sum_j\mu_jv_j,
+\qquad
+\mu_j=\frac{\lambda_j\alpha_j}{\bar\alpha}.$$
+Subtracting  $G_a(\bar v)$  from each coefficient function gives exact cancellation of the constant-coefficient terms.The resulting estimate is
+$$\|\text{Jensen drift}\|
+\le Cr\sum_j\mu_j
+\delta\bigl(|v_{j,\perp}|+|Q_{01}||z_j|\bigr).$$
+The scalar coordinate  $\alpha_j$  is therefore handled correctly.I see no hidden dependence on  $\min\lambda_i(P)$ ,  $\min\lambda_i(Q)$ , or the distance of  $Q$  from a scalar matrix.4. Audit of the two skew- $Q$  regimesThese are complementary regimes, and their combination is valid.4.1 Bounded rare-population ratioWhen  $q\le Lb$ , positivity gives
+$$\eta^2\le \frac{pq}{ab}
+\le \frac{4L}{3}.$$
+The first row estimate controls
+$$\eta |j|\le C E(H).$$
+The second row estimate initially gives a bound involving
+$$|D||j|+\eta^2|j|.$$
+The explicit uniform transfer correctly removes the latter term using the first estimate:
+$$\eta^2|j|
+\le \sqrt{\frac{4L}{3}}\,C_0E(H).$$
+Only after combining the inequalities is minimization over  $H$  performed.This ordering matters. An argument that minimizes before eliminating the  $\eta^2|j|$  term would not automatically establish the desired uniform estimate.The supplied version gets this right.4.2 Unrestricted rare-population ratioFor  $q\ge2b$ , put
+$$s_0=\frac bq\le\frac12.$$
+The scaled second moment is the right replacement for the original fixed-scale moment.The important features are: $q+v+mv^2\ge1$ ;the perturbation from  $m=p$  is  $O(c_s^2/q)$ ;the comparison function has a uniformly nonzero non-affine component;the measure rescaling  $du=s_0\,dv$  supplies the factor  $1/\sqrt{s_0}$  in the Cauchy–Schwarz estimate.The resulting estimate
+$$e_i(J)\ge c\sqrt q\,|v_\perp|$$
+is sufficient because
+$$|a-p|=|q-b|\le q\le\sqrt q,
+\qquad x\le\sqrt q.$$
+In the complementary dichotomy sector,
+$$\frac{c_s^2}{q}\ge\varepsilon_0,$$
+the independent first-row estimate supplies the same transverse scale.The population/intercept argument then gives
+$$c_s|z|\le Ce_i(J).$$
+Combining the results yields
+$$\boxed{
+c_s|v|+|a-p||v_\perp|
+\le Ce_i(J).
+}$$
+I find this replacement valid. In particular, it does not quietly assume  $q/b$  bounded.One presentation improvement: display the positive moment
+$$\int_1^2 f(v)\frac{dv}{1+v}$$
+and its strict positivity explicitly. That makes the non-affine lower bound independently checkable without relying on the phrase “the same moment test.”5. The varying-scalar physical transferEarlier missing step suppliedThis is the most important improvement to the complete proof.The individual block is
+$$(T_j)_i=w_i\alpha_j
+Q^{1/2}(I+\xi_j\cdot\sigma)Q^{1/2}.$$
+The actual cell mean has
+$$\bar\alpha=\sum_j\lambda_j\alpha_j,
+\qquad
+\bar\xi=\sum_j\mu_j\xi_j,
+\qquad
+\mu_j=\frac{\lambda_j\alpha_j}{\bar\alpha}.$$
+The exact identities
+$$\sum_j\mu_j(\xi_j-\bar\xi)=0$$
+and
+$$\alpha_j|\xi_j-\bar\xi|
+\le |v_j-v_{\! \bar{}}|
++|\alpha_j-\bar\alpha||\bar\xi|
+\le r$$
+are the correct way to handle varying scalar components.There is no need to impose coercivity on the scalar direction.For the skew sectors, the nonlinear map separates into:an  $X$ -component with Hessian scale  $c_s$ ;a diagonal component with coefficient  $|a-p|$ , whose remaining matrix-valued coefficient is uniformly Lipschitz.For  $Q\ge I/4$ , the three coefficient functions  $G_s,G_t,G_z$  give the corresponding three-direction estimate.Thus the common physical statement is
+$$\sum_b\beta_b\|W_b\|_1
+\le Cr\sum_j\beta_j\sum_iw_iM(v_{j,i}).$$
+The block coercivity estimate, including its physical weight scaling, gives
+$$\sum_iw_iM(v_{j,i})
+\le C\sqrt n\,e_B(T_j).$$
+Combining these with the actual heterogeneous entropy budget gives
+$$\boxed{
+\sum_b\beta_b\|W_b\|_1
+\le C_{n,c,C}\,
+r\sqrt{(1+\operatorname{TV}(\alpha,\beta))\Delta}.
+}$$
+The  $\sqrt n$  dependence is legitimate because the quantum block dimension is fixed. There is no hidden dependence on  $\min_i w_i$ .The true  $e_B$  budgetThe comparison of row weights is in the correct direction:
+$$(Cw_iQ+uI)^{-1}
+\ge C^{-1}(Q+uI)^{-1}.$$
+The residual is homogeneous in the physical block weight, and the scalar component has an exact zero fit. Consequently the factor  $w_i$ , rather than  $\sqrt{w_i}$  or an inverse weight, appears in the physical coercivity estimate.Cauchy–Schwarz over the  $n$  blocks then produces the stated  $\sqrt n$  factor.I find no weight-scaling defect.The one external dependency that remains is the precise entropy-budget identity (235.2). The argument correctly identifies where it is used, but its independent validity requires the hypotheses and normalization of that identity. It cannot be established solely from the pasted Sylvester calculations.6. Signed partition and completed decoderThe signed partition is consistent with the claimed error budget.For regular likelihood ratios,
+$$\sum_{\ell_j\le\Lambda}
+\beta_j\|F_j\|_1^2
+\le3\Lambda C_0\Delta.$$
+For large likelihood ratios, the entropy tail estimate gives
+$$\sum_{\ell_j>\Lambda}\beta_j\|F_j\|_1
+\le\frac{2\Delta}{\log\Lambda-1}.$$
+For the remaining large residuals, Markov's inequality gives
+$$\sum_{\substack{\ell_j\le\Lambda\\
+\|F_j\|_1>M\sqrt\Delta}}
+\beta_j\|F_j\|_1
+\le\frac{3\Lambda C_0}{M}\sqrt\Delta.$$
+The stated choices of  $\Lambda$  and  $M$  make each tail cost at most  $z\sqrt\Delta/4$ .The finite-dimensional packing then gives the claimed representative count
+$$N_{\rm res}
+=
+1+\left(1+\frac{4M}{z}\right)^{(2n)^2}.$$
+The factor of two in the final within-cell deviation is appropriate because the representative is replaced by the actual weighted residual mean.Completed decoderThe physical decoder branches
+$$\sqrt{\lambda_j}V_j,
+\qquad
+V_j=\sqrt{T_j}S_b^{-1/2},$$
+satisfy
+$$\sum_j\lambda_jV_j^*V_j=I.$$
+The reference cancellation identity
+$$V_j\Phi(S_b)V_j^*=\Phi(T_j)$$
+is exact.This is the crucial distinction between a genuine completed decoder and an argument that merely compares conditional reference matrices.The three error contributions are correctly separated:signed residual quantization;actual Jensen drift;reference conjugation.The resulting estimate
+$$q_{\rm dec}\le
+\left[
+2z+\sqrt2 C'r
++B_0(2+v_r)v_r
+\right]\sqrt\Delta,
+\qquad
+v_r=\frac{\sqrt{6d}\,r}{c},$$
+has the correct structure.The dimension dependence is finite and explicit. The output count is independent of the original label count and the retained spectra.I would retain the exact identity for the reference benchmark prominently in the final theorem: it is what establishes the requested reverse benchmark transport.7. Singular retained sourcesFinite-grouping limit is validThe limiting argument is sound, with one condition worth stating explicitly.Choose the faithful perturbation so that it has:a faithful retained marginal;positive mass on every label needed in the finite datum;support contained in the fixed physical support.For example, mix with a suitable full-support state on that physical support.The reference matrices and their relative chart remain fixed. The source loss converges by finite-dimensional continuity of relative entropy on the supported pair.For each perturbation, the uniform theorem supplies a deterministic grouping with a uniformly bounded number of cells.Since the original label set is finite, there are only finitely many such groupings, up to relabeling. A subsequence therefore has one fixed grouping.The decoder for that grouping depends only on the fixed reference and its actual cell means. It is not an independently chosen sequence of decoders.Consequently, trace-norm continuity passes the decoder estimate to the singular source.This also preserves
+$$0\le\Delta_T\le\Delta.$$
+A zero-loss singular source is included: the bound becomes exact, rather than requiring a separate faithful-spectrum approximation estimate.8. Remaining qualificationsI would record four qualifications in the theorem statement or proof notes.IssueAssessment $Q\to I/2$ Covered by the commutator argument and vanishing scalar-direction coefficient $P$  approaching rank oneCovered by uniform estimates and supported limiting argument $w_i\to0$ No degeneration at fixed  $n$  $n\to\infty$ Not covered; constants and output counts depend on  $n$ There are also three inherited results that should be treated as explicit dependencies rather than silently absorbed into the new proof:The exact heterogeneous entropy budget (235.2).The relative-order/conjugation estimate (193.16).The retained-qubit recovery and completed-decoder identities, including their support conventions.The supplied argument explains how each is used, but does not reproduce all their proofs.Finally, the strict-score conclusion remains conditional on the existence of an actual score exceeding the specified threshold. Compression transfers such an excess; it does not establish that one exists.Final mathematical verdictRetained-qubit product-anchor theoremNo fatal defect foundThe new coercivity, perspective transfer, and singular-source extension fit together without requiring a positive spectral floor on either retained marginal.Established conditional conclusionFor fixed  $n,c,C$ , fixed loss cap  $D_*$ , and arbitrary target  $a_*>0$ , the supplied construction gives a bounded-label grouping and completed ordinary reference decoder satisfying
+$$\|\rho_{\rm out}-\rho_{\rm target}\|_1
+\le a_*\sqrt{\Delta},
+\qquad
+0\le\Delta_T\le\Delta.$$
+The output-label bound is independent of the original label count, physical block weights, and retained spectral minima.My recommendation: treat the mathematical extension as complete modulo the explicitly inherited entropy-budget and decoder lemmas. The particularly important achievement is that the near-scalar reference and nearly singular source are no longer handled by informal continuity or compactness arguments: their degeneracies are accounted for directly in the coercivity scales, and only the genuinely singular source requires a finite-grouping limit.The unrestricted-core  $C(2)$  supremum and strict-excess existence remain separate problems, exactly as the supplied scope says.

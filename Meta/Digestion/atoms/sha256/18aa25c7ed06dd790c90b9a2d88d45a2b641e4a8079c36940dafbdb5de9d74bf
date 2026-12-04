@@ -1,0 +1,40 @@
+**Lemma 275.2 (The nonlinear scales agree with the coercive scales).** On every fixed shape ball $|v|\le\rho_0<1$, the ordinary map has precisely the following sufficient nonlinear controls: for skew $Q$, $c_s|v|+|a-p||v_\perp|$; for $Q\ge I/4$ in the $L$ basis, $\delta(|v_\perp|+|Q_{01}||z|)$.
+
+*Proof.* For skew $Q$, put $M=Q^{1/2}(I+v\cdot\sigma)Q^{1/2}$, $g=\sqrt{1-|v|^2}$ and $\tau=\operatorname{Tr}(M+xgI)$. Its positive root is $(M+xgI)/\sqrt\tau$, and
+
+$$
+L=(p/a)I+\delta_d\Pi_1+(c_s/x)X,\qquad
+\delta_d=q/b-p/a,\qquad \delta_db=(a-p)/a.
+\tag{275.5}
+$$
+
+Every entry and relevant product-rule derivative of $(M+xgI)X(M+xgI)$ has a factor $O(x)$. Since $\tau\ge1-\rho_0$ and derivatives of $g,\tau^{-1}$ are uniformly bounded, the $X$ part has Hessian bounded by $C_{\rho_0}c_s$, even when $c_s/x$ is unbounded. For the diagonal part the exact complex second-column identity is
+
+$$
+\sqrt M\Pi_1\sqrt M-b(1-z)\Pi_1
+=b\begin{pmatrix}
+a(s^2+t^2)/\tau&(s-it)[x(1-z)+ag]/\tau\\
+(s+it)[x(1-z)+ag]/\tau&-a(s^2+t^2)/\tau
+\end{pmatrix}.
+\tag{275.6}
+$$
+
+After division by $b$ the right side is $sG_s(v)+tG_t(v)$, where both coefficient matrices are uniformly Lipschitz on the fixed ball. Thus its nonlinear coefficient is $|\delta_d|b\le(4/3)|a-p|$, and no population-direction coercivity is needed when $c_s=0$.
+
+For $Q\ge I/4$ use the $L$ basis and define
+
+$$
+\Psi_Q(v)=\sqrt{M(v)}\Pi_1\sqrt{M(v)}-M(v)_{11}\Pi_1,
+\quad M(v)=Q^{1/2}(I+v\cdot\sigma)Q^{1/2}.
+\tag{275.7}
+$$
+
+Outside affine terms the ordinary map is $(\lambda_1-\lambda_0)\Psi_Q(v)$. Bounded derivatives of the positive two-by-two root on $M(v)\ge(1-\rho_0)I/4$ give
+
+$$
+\Psi_Q(v)-\Psi_Q(0)=sG_s(v)+tG_t(v)+zG_z(z),
+\tag{275.8}
+$$
+
+by integrating transverse derivatives from $(z,0,0)$ to $v$, and the axis derivative from zero to $z$. The first two coefficients are uniformly Lipschitz. The last has Lipschitz constant $C_{\rho_0}|Q_{01}|$: for diagonal $Q$, $\Psi_Q(z,0,0)=0$ identically; the segment from $Q$ to its diagonal part remains at least $I/4$. Bounded mixed $Q,z$ derivatives give $\|\partial_z\Psi_Q(z,0,0)\|_1+\|\partial_z^2\Psi_Q(z,0,0)\|_1\le C_{\rho_0}|Q_{01}|$. This proves the claimed factor, including at scalar $Q$, without dividing by a gap. $\square$
+

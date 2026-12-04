@@ -1,0 +1,44 @@
+**Lemma 277.1 (Blockwise true-loss budget).** First suppose the actual sources also preserve the physical $K$ blocks and $P>0$. Put $S_j^{\rm src}=\ell_j\rho_j$, $\ell_j=\alpha_j/\beta_j$, and let $S_{j,i}^{\rm src}$ be its actual $i$-th block. Define
+
+$$
+\begin{aligned}
+M_{j,i}&=\max\{w_i,\operatorname{Tr}S_{j,i}^{\rm src}\},\\
+e_\sharp(T_{j,i})^2&=\inf_{H=H^*}\int_0^\infty
+\|(CQ+uI)^{-1/2}[(I-uK_u)H-T_{j,i}K_u]\|_2^2\,du.
+\end{aligned}
+\tag{277.1}
+$$
+
+The same actual aggregate $P,Q$ defines every $K_u$. Then
+
+$$
+\sum_{j,i}\frac{\beta_j}{M_{j,i}}e_\sharp(T_{j,i})^2\le\Delta,\qquad
+\sum_{j,i}\beta_jM_{j,i}\le2,\qquad
+\sum_{j,i}\beta_je_\sharp(T_{j,i})\le\sqrt{2\Delta}.
+\tag{277.2}
+$$
+
+*Proof.* Use exactly the supported physical residual identity (235.3), with $\mathcal E_{j,u}=S_j^{\rm src}-T_jK_u-uK_uS_j^{\rm src}$. The diagonal matrix-block subspaces are invariant under $H_{j,u}=L_{T_j}+uR_{S_j^{\rm src}}$, and the residual is in their direct sum. On block $i$,
+
+$$
+0\le H_{j,i,u}=L_{T_{j,i}}+uR_{S_{j,i}^{\rm src}}
+\le Cw_iL_Q+u(\operatorname{Tr}S_{j,i}^{\rm src})I
+\le M_{j,i}(CL_Q+uI).
+\tag{277.3}
+$$
+
+Apply the range-restricted variational comparison (235.4). In detail, for $E\in\operatorname{ran}H$, the supremum of $2\operatorname{Re}\langle E,X\rangle-\langle X,HX\rangle$ over all matrices equals $\langle E,H^\dagger E\rangle$; kernel components vanish. Comparing its quadratic term with the positive definite right side of (277.3) bounds it below by the inverse quadratic of that right side. Thus no unrestricted ordering of pseudoinverses is used. The actual constant Hermitian fit $H=S_{j,i}^{\rm src}$ is admissible. Minimize, integrate and sum the exact block costs to obtain the first inequality of (277.2).
+
+Moreover $M_{j,i}\le w_i+\operatorname{Tr}S_{j,i}^{\rm src}$, so
+
+$$
+\sum_{j,i}\beta_jM_{j,i}
+\le\sum_j\beta_j(1+\ell_j)
+=\sum_j(\beta_j+\alpha_j)=2.
+\tag{277.4}
+$$
+
+Weighted Cauchy–Schwarz with these very weights proves the final inequality. It introduces no factor $\sqrt n$. The range argument includes singular individual sources and zero source-label weights. $\square$
+
+The single-block coercivity also applies to $e_\sharp$, since $(CQ+uI)^{-1}\ge C^{-1}(Q+uI)^{-1}$. The physical tangent carries its factor $w_i$. Lemma 276.1 and (277.2) therefore give $\sum_b\beta_b\|W_b\|_1\le A(c,C)r\sqrt\Delta$ for block-preserving sources.
+

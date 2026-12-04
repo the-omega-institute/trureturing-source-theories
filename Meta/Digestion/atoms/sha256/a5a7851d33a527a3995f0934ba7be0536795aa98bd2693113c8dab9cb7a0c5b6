@@ -1,0 +1,42 @@
+**Lemma 275.1 (Uniform coercivity for Q at least I/4).** Suppose $I/4\le Q\le I$, $P>0$, and put $L=Q^{-1/2}PQ^{-1/2}$. In a fixed eigenbasis $L=\operatorname{diag}(\lambda_0,\lambda_1)$ write $T=Q^{1/2}GQ^{1/2}$, $G=\gamma I+zZ+sX+tY$, and $\delta=|\lambda_1-\lambda_0|$. For the residual objective (272.2) with tangent $T$,
+
+$$
+\delta\bigl(|v_\perp|+|Q_{01}||z|\bigr)\le C_e e(T).
+\tag{275.1}
+$$
+
+*Proof.* First, uniformly over every constant Hermitian fit,
+
+$$
+\|R_0\|_2+\|R'_0\|_2\le C E(H).
+\tag{275.2}
+$$
+
+To see this, diagonalize $Q$ temporarily and use (272.1). Both eigenvalues of $Q$ are at least $1/4$, and $k=\det P\le1/4$. On $[0,1]$, $d_i,d_i'$ are uniformly bounded, $d_i(0)\ge1/4$, and $d_0d_1$ times each of the four entries of $R_u$ is a polynomial of degree at most four. Evaluation and first-derivative evaluation at zero are bounded functionals on this finite-dimensional polynomial space with its $L^2[0,1]$ norm. For example their squared norms in the monomial Gram matrix are $25$ and $4800$. Multiplication by the bounded denominator and the quotient rule prove (275.2), since $(Q+uI)^{-1}\ge I/2$. The constants are independent of $H$ and the smallest eigenvalue of $P$.
+
+Set $A_0=Q^{-1}T$. The Sylvester equation gives the exact identities
+
+$$
+\begin{aligned}
+R_u&=(I-uK_u)(H-PA_0)+Q[K_u,A_0],\\
+R_0&=H-TQ^{-1}P,\qquad H-PA_0=R_0^*,\\
+R_0-R_0^*&=PA_0-TQ^{-1}P=Q^{1/2}[L,G]Q^{1/2},\\
+K'_0&=-Q^{-2}P^2,\qquad
+Q^{1/2}K'_0Q^{-1/2}=-Q^{-1}LQL.
+\end{aligned}
+\tag{275.3}
+$$
+
+In particular the coefficient in the third line is exactly one. Differentiating the first line gives $R'_0=-K_0R_0^*+Q[K'_0,A_0]$. All conjugations by $Q^{\pm1/2}$ and $K_0$ are uniformly bounded, so (275.2) controls both $[L,G]$ and $[B',G]$, where $B'=Q^{-1}LQL$.
+
+The first commutator controls $\delta|v_\perp|$. Since $\|L\|\le4$,
+$B'-L^2=Q^{-1}[L,Q]L$ and $\|B'-\lambda_0^2I\|\le C\delta$. Its off-diagonal entries are exactly
+
+$$
+B'_{01}=(\lambda_0-\lambda_1)(Q^{-1})_{00}Q_{01}\lambda_1,\qquad
+B'_{10}=(\lambda_1-\lambda_0)(Q^{-1})_{11}\overline{Q_{01}}\lambda_0.
+\tag{275.4}
+$$
+
+At least one $\lambda_i\ge1$ because $\operatorname{Tr}(QL)=1$, and $(Q^{-1})_{ii}\ge1$. Thus at least one entry has magnitude at least $\delta|Q_{01}|$. Its commutator with $zZ$ detects $\delta|Q_{01}||z|$; the transverse contribution is at most $C\delta|v_\perp|$, already controlled. Taking the infimum proves (275.1). If $\delta=0$, $L=I$ and the ordinary map is affine. $\square$
+

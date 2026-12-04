@@ -1,0 +1,20 @@
+**Theorem 271.1 (All actual retained pairs on the product chart).** There is a finite $A=A(c,C)$, independent of $n$, such that every actual grouping satisfies
+
+$$
+\sum_b\beta_b\|W_b\|_1\le A r\sqrt\Delta.
+\tag{271.5}
+$$
+
+For every $a_*,D_*>0$, each datum with $0\le\Delta\le D_*$ admits a deterministic grouping and its actual completed ordinary reference decoder $\mathcal D_\sigma$ with
+
+$$
+\|\rho-\mathcal D_\sigma(\rho_T)\|_1\le a_*\sqrt\Delta,\qquad
+0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{271.6}
+$$
+
+Both retained marginals are exactly the original $P,Q$; $Y_T$ is recomputed from the actual grouped reference. The output environment dimension is bounded by a function of $n,c,C,D_*,a_*$ alone. The error coefficients in (271.5) and the three-term decoder estimate are independent of $n$, individual $w_i$, both retained spectra and original external label count. The output count supplied by the finite nets still depends on $n$. No positive spectral floor on $P$ or $Q$, or separation of $Q$ from a scalar matrix, is assumed.
+
+We first prove the single-block estimates for $P>0$. Sections 276–278 then prove the actual physical transfer, its stronger block budget and the singular-source limit. Throughout, $\|\cdot\|_1$ is full trace norm, $\|\cdot\|_2$ is Hilbert–Schmidt norm, and all logarithms are natural.
+

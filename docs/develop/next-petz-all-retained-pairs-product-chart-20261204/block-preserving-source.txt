@@ -1,0 +1,92 @@
+Core-size-free true-loss drift when the physical source also preserves blocks
+
+Use the same actual rank-two retained pair P,Q, the product anchor
+B_i=w_i Q and physical chart cB<=T_j<=CB. In addition require each
+actual source conditional rho_j to preserve the physical K blocks.
+Their conditional retained marginals, all two-by-two complex matrix
+entries and both label probability vectors are otherwise arbitrary.
+
+The drift inequality for any actual relative-radius-r grouping becomes
+
+  sum_b beta_b ||W_b||_1 <= C_(c,C) r sqrt(Delta),
+
+with a constant independent of the number of physical K blocks, their
+weights, original external label count, and both retained spectra.
+The result controls the actual Jensen term. The complete grouping
+dimension in the existing signed-residual construction can still
+depend on the core size.
+
+Let S_j=ell_j rho_j with ell_j=alpha_j/beta_j and let S_{j,i}
+be its actual i-th block. Because both physical operators preserve K,
+the exact residual of (235.3) preserves K as well. Its left-right
+quadratic cost is an orthogonal sum over the actual diagonal
+blocks. In block i, the supported positive superoperator is
+
+  H_{j,i,u}=L_{T_{j,i}}+u R_{S_{j,i}}.
+
+Put M_{j,i}=max(w_i,Tr S_{j,i}). From the original upper chart and
+S_{j,i}<=Tr(S_{j,i})I it follows that
+
+  H_{j,i,u} <= M_{j,i}(C L_Q+u I).
+
+Use the same range-restricted variational argument as (235.4). Define
+e_sharp(T_{j,i}) by the actual constant Hermitian fitting problem
+in that block, with row weight (C Q+uI)^(-1). The fitted actual
+S_{j,i} is admissible. Therefore the true physical loss gives
+
+  sum_(j,i) beta_j e_sharp(T_{j,i})^2/M_{j,i} <= Delta.
+
+The sum of the new budget weights is bounded by
+
+  sum_(j,i) beta_j M_{j,i}
+  <= sum_j beta_j (sum_i w_i + sum_i Tr S_{j,i})
+  =2.
+
+Consequently sum_(j,i) beta_j e_sharp(T_{j,i})<=sqrt(2 Delta).
+This step is why no sqrt(n) is needed. It uses actual source
+block preservation; when sources have inter-block coherences
+the independently weighted superoperator inequality need not hold.
+
+The same physical drift calculation in transfer-details.txt is
+already blockwise. Its absolute nonlinear scales are bounded by
+a constant times e_sharp(T_{j,i}) via the proven single-block
+coercivity, because (C Q+uI)^(-1)>=C^(-1)(Q+uI)^(-1) and the
+physical tangent scales with w_i. Use the exact reference mean
+in each cell and sum its physical trace norm over blocks to get
+
+  sum_b beta_b ||W_b||_1 <= C_(c,C) r sum_(j,i) beta_j e_sharp(T_{j,i}).
+
+The true loss result follows from the new weighted budget. This
+applies first to faithful P. With fixed finite input dimension
+and fixed grouping the same singular-source perturbation as
+all-retained-pairs.txt preserves block structure and gives the
+same limit, without changing the constant.
+
+Corollary: the drift constant is core-size-free for arbitrary actual
+source coherences too.
+
+Apply the previous drift estimate to the source after pinching the
+physical K blocks only in the loss lower-bound argument. Its retained
+marginal P and its original label weights stay the same, the reference
+is unchanged, and data processing gives Delta_pinched<=Delta.
+The actual Jensen drift W depends only on the original reference
+cells and the same L=Q^(-1/2)P Q^(-1/2). Thus every W is identical
+under this comparison and the bound C_(c,C) r sqrt(Delta) follows
+for the original coherent physical source. In particular the actual
+compression and decoder never pinch its source. This is an application
+of data processing to an auxiliary upper estimate, not replacement
+of the true loss or benchmark.
+
+The original decoder's conjugation term can also be bounded with
+no core-size factor in its coefficient. For a cell of relative
+radius r<=c/2, its V_j is a direct sum of actual qubit operators
+sqrt(T_{j,i}) S_{b,i}^(-1/2). Apply the same-support relative
+order estimate (193.16) with d=2 on each physical block. This gives
+||V_j-I||<=sqrt(12)r/c by taking their maximum. The resulting
+trace estimate ||F-V_j F V_j^*||_1<=(2+v_r)v_r||F||_1 holds for
+arbitrary actual F, including inter-block coherence. Together
+with the original signed residual sum B_0 sqrt(Delta) and the
+new true-loss drift, the three-term decoder estimate therefore has
+an error coefficient depending only on c,C,r and the signed
+partition accuracy z. The number of grouping cells needed to
+simultaneously reach r,z by the present nets still depends on n.

@@ -1,0 +1,19 @@
+**Lemma 276.1 (Actual blockwise perspective drift).** Let $m(v)$ denote the appropriate homogeneous nonlinear control in Lemma 275.2. Then
+
+$$
+\|W_{b,i}\|_1\le C_{c,C}r\,w_i\sum_{j\in b}\lambda_jm(v_{j,i}).
+\tag{276.3}
+$$
+
+*Proof.* The ordinary map is homogeneous of degree one in each block. Its affine part cancels at the actual perspective mean. Taylor's formula for the skew $X$ part gives $Cw_ic_s\sum\lambda_j\gamma_j|\xi_j-\bar\xi|^2$. Bound one factor by $r/c$ and use (276.2) for the other. For each remaining factor $\xi_aG_a(\xi)$ in (275.6) or (275.8), subtract $G_a(\bar\xi)$ from its average. The constant-coefficient terms cancel exactly because $\sum\mu_j\xi_{j,a}=\bar\xi_a$. Its remainder is at most its Lipschitz constant times $(r/c)\sum\mu_j|\xi_{j,a}|$. The constant $\Psi_Q(0)$ also cancels, since $\sum\lambda_j\gamma_j=\bar\gamma$. Reinserting $w_i\bar\gamma$ gives (276.3), with precisely the stated vanishing coefficients. $\square$
+
+The exact scalar zero fit is $(T,H)=(w_i\gamma Q,w_i\gamma P)$. Subtract it from the constant Hermitian fitting problem. Homogeneity and the comparison of row weights in (235.1) give
+
+$$
+w_i m(v_{j,i})\le C_{c,C}e_i(T_{j,i}),\qquad
+(Cw_iQ+uI)^{-1}\ge C^{-1}(Q+uI)^{-1}.
+\tag{276.4}
+$$
+
+For skew $Q$ the normalized tangent in (272.2) carried a factor $1/2$, so its physical scaling is exactly $2w_i$; this only changes an absolute constant. Summing (276.3), applying Cauchy–Schwarz over $n$ blocks and then the exact linear budget (235.2) already proves the preliminary estimate $C_{c,C}\sqrt n\,r\sqrt{(1+\operatorname{TV}(\alpha,\beta))\Delta}$. The next section removes this block-count factor by a sharper use of the actual physical source.
+

@@ -1,0 +1,90 @@
+Uniform transfer from the row estimates to the physical grouping
+
+The per-fit inequalities in proof.txt hold before minimizing. In
+the bounded-ratio sector q<=Lb, positivity gives eta^2<=4L/3.
+From the first row moment one has eta |j|<=C0 E(H) for every
+Hermitian H. Therefore eta^2 |j|<=sqrt(4L/3) C0 E(H).
+Substitute this in the second row moment to bound |D| |j| by
+C E(H), then substitute both in the intercept comparison. No
+smallness or absorption of a coefficient involving eta is used.
+Minimize only after these three inequalities have been combined.
+
+In the large-ratio sector q>=2b the scaled moment perturbation
+acts on s0 G, with s0=b/q. Its denominator q+v+m v^2>=1,
+its first m derivative is uniformly bounded for v in [1,2],
+0<=m<=p<=1, and 0<q<=1. Thus the moment error is at most
+C(c_s^2/q). Compare it with the fixed positive lower moment
+of s0 G_0. Below half that ratio the asserted e_i lower bound
+follows, while above it the independent R00 e_i bound gives
+the same order. The intercept comparison uses only |j|,
+controlled by the resulting sqrt(q) transverse bound.
+
+Fix one actual cell and one actual physical block i. As before
+put T_{j,i}=w_i Q^(1/2)(alpha_j I+v_j.sigma)Q^(1/2),
+xi_j=v_j/alpha_j, and alpha_bar=sum lambda_j alpha_j.
+These alpha_j denote relative scalar block coordinates, while
+lambda_j are the original normalized reference weights in
+the cell. Set mu_j=lambda_j alpha_j/alpha_bar. The normalized
+shape of the actual physical mean is xi_bar=sum mu_j xi_j.
+The relative-radius bound for the actual cell and alpha_j>=c give
+
+  |xi_j-xi_bar| <= r/c,
+  sum mu_j|xi_j-xi_bar| <= 2 sum mu_j |xi_j|.
+
+For skew Q and any faithful P, let
+M(v)=c_s|v|+|a-p||v_perp|. The X part of the ordinary benchmark
+has normalized-shape Hessian at most C c_s. Taylor at xi_bar
+therefore bounds that block's contribution to the physical
+drift by C w_i r (sum lambda_j c_s|v_j|)/c. For the diagonal
+part the coefficient is |delta| b=|a-p|/a and the remaining
+function is s G_s+t G_t with Lipschitz constant bounded in the
+fixed chart ball. Exact averaging cancels its fixed coefficients
+at xi_bar, giving C w_i r (sum lambda_j |a-p||v_{j,perp}|)/c.
+There is no division by c_s or the smaller population.
+
+For Q>=I/4 use instead M(v)=delta[|v_perp|+|Q01||z|] in the L
+eigenbasis. The constant Psi_Q(0) cancels under the perspective
+averaging, and the same coefficient subtraction for each of the
+three terms gives C w_i r (sum lambda_j M(v_j))/c.
+
+In both cases the single-block proof at row weight (Q+uI)^(-1),
+rescaling by 2w_i where the tangent was normalized by a factor
+1/2, gives the actual bound
+
+  w_i M(v_{j,i}) <= C sqrt(C_chart_upper) e_i(T_{j,i}).
+
+The weight comparison follows from
+C_chart_upper w_i Q+uI <= C_chart_upper (Q+uI).
+The scalar part of T_{j,i} has a constant Hermitian exact zero
+fit, so subtracting it changes no infimum. Summing the physical
+cell and block inequalities, then using Cauchy–Schwarz over i,
+gives
+
+  sum_b beta_b ||W_b||_1
+   <= C r sum_j beta_j sum_i w_i M(v_{j,i})
+   <= C' r sqrt(n) sum_j beta_j e_B(T_j)
+   <= C' r sqrt(n) sqrt((1+TV(alpha,beta)) Delta).
+
+The last inequality is the actual entropy budget (235.2).
+Its hypotheses hold on precisely the given physical two-sided
+product-anchor chart with faithful aggregate P,Q, arbitrary
+supported sources and both given weight vectors. The singular
+retained source follows only after the finite grouping,
+as proved by the supported limiting argument in
+all-retained-pairs.txt.
+
+This is the explicit varying-scalar drift transfer. The exact
+residual partition and decoder estimate in product-chart.txt
+use the same dimension d=2n, same chart c,C, same retained
+recovery constant C0 and same true entropy chain rule for all P.
+Their only dependence on the earlier Jensen estimate is its
+constant. Substituting this coefficient gives
+
+  q_dec <= [2z + sqrt(2) C' sqrt(n) r
+                 + B_0(2+sqrt(6d)r/c)sqrt(6d)r/c] sqrt(Delta).
+
+Take z=a_*/4, r<=c/2 and r small enough to bound the remaining
+terms by a_*/2. The stated bound on label count comes from the
+same two finite nets. Exact reference benchmark recovery and
+actual loss monotonicity are the identities of the completed
+decoder and do not depend on either retained spectral floor.

@@ -1,0 +1,14 @@
+**Lemma 272.1 (Universal coherent transverse scale).** There is an absolute $c_R>0$ such that $E(H)\ge c_R(c_s/x)|j|$ for every Hermitian fit. This estimate requires no bound on $q/b$, $p^{-1}$ or $h$.
+
+*Proof.* Let $g(v)=(v-1)^2(2-v)^2$ and $f=g''$ on $[1,2]$. Then $\int g=1/30$, $\int f^2=4/5$, and $f$ annihilates every affine function. The exact derivative is
+
+$$
+\left(\frac{d_0}{d_1}\right)''(u)
+=\frac{2(a-b)[1-bh+3ahu+3ah^2u^2+ah^2u^3]}{d_1^3}.
+\tag{272.4}
+$$
+
+Since $k\le1/4$, $bh=k/a\le1/3$. On $u=bv$, $1\le v\le2$, one has $d_0\le2$, $d_1/b=1+v+kv^2\le4$, and $(d^2/dv^2)(d_0/d_1)(bv)\ge1/(96b)$. Two integrations by parts give $\int f(v)(d_0/d_1)(bv)\,dv\ge1/(2880b)$. Apply this moment to the first row of (272.3). All other terms are affine. Cauchy–Schwarz with the actual top-row weight gives $E(H)\ge c_s|j|/(2880\sqrt{5b})$. Since $x/\sqrt b=\sqrt a\ge\sqrt3/2$, a fixed positive $c_R$ works. The same fit is used throughout. $\square$
+
+The scalar pair $(J,H)=(Q,P)$ has identically zero residual. Consequently a scalar multiple of $Q$ can always be removed with its exact scalar multiple of $P$, without changing an infimum.
+

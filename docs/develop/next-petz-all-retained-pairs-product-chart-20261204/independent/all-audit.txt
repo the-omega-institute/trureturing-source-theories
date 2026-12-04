@@ -1,0 +1,369 @@
+INDEPENDENT FINAL MATHEMATICAL AUDIT
+
+Verdict: APPROVE the all-retained-pair extension on the stated fixed-n
+genuine product-anchor chart. No blocking mathematical finding.
+
+This is an ordinary analytic audit, not a Lean or official formal receipt.
+The finite computations in audit_checks.py/checks.json are corroboration;
+the uniform bounds are justified below analytically. The skew-Q sectors
+were already approved by flight 6b12b13f53b1eea3c34e29ab. I read their
+actual proofs and reran their exact verifier, but do not substitute that
+prior verdict or oracle-complete-audit.txt for the calculations here.
+
+Exact approved scope
+
+Fix n>=1, w_i>0 with sum_i w_i=1, and 0<c<=1<=C<infinity. The retained
+space is the actual rank-two support of the density Q>0. The physical
+environment core K has its fixed n-dimensional classical basis. Let
+B=direct_sum_i w_i Q. Every reference conditional T_j is a density,
+preserves those K blocks, satisfies cB<=T_j<=CB, and has Tr_K T_j=Q.
+The original finite external label set has probabilities beta_j>0 and
+alpha_j>=0. Source conditionals are arbitrary densities on the physical
+support, including singular ones and coherence between different K
+blocks. Their actual aggregate retained density P may have rank one
+or two. All loss and benchmark quantities use these actual matrices
+and probability vectors, not replacement conditionals or fitted sources.
+
+For each a_*,D_*>0 and 0<=Delta<=D_* there exists a deterministic grouping
+M of the original external labels, leaving R,K untouched, with number
+of output labels bounded only by n,c,C,a_*,D_*, such that its completed
+ordinary reference decoder D_sigma satisfies
+
+  ||rho-D_sigma(M rho)||_1 <= a_* sqrt(Delta),
+  D_sigma(Y_T)=Y,              0<=Delta_T<=Delta.
+
+Both retained marginals remain exactly P,Q. The constants and label
+bound are independent of P,Q, their positive spectral minima, the w_i,
+the original label count, and the original source/reference weights.
+The bound may depend on n. The original and recomputed benchmarks are
+ordinary Petz returns, and the exact transport direction is reverse.
+This does not assert the generally false identity M Y=Y_T.
+
+For a genuine positive-loss input of score e^2/Delta>6+xi, xi>0, this
+compression transfers a strict score >6+xi/2 by choosing sufficiently
+small a_* and D_*=2/3. Existence of such an input is not proved.
+Arbitrary non-product anchors, coherent reference K blocks, unbounded
+quantum core dimension, and the unrestricted supremum C(2) are outside
+the theorem. All retained pairs in this fixed-n chart are covered;
+all quantum experiments with a retained qubit are not thereby covered.
+
+1. Zero-shift evaluation, uniform even as P loses rank
+
+Diagonalize Q=diag(a,b), a+b=1, a,b>=1/4. A diagonal phase change can
+make P_01 real without restricting the complex Hermitian T or H. With
+D=det P in [0,1/4], the exact Sylvester solve has row denominators
+
+  d0=a+u+D u^2/a,       d1=b+u+D u^2/b.
+
+Every entry of N(u)=d0 d1 R_u is a polynomial of degree at most four
+(the exact simplification in the independent check gives degree three).
+On [0,1], d_i<=11/4, d_i'<=3, and d_i>=1/4. At zero d0d1=ab>=3/16,
+and (d0d1)'=1. Thus the numerator multiplication, denominator division
+at zero, and quotient derivative have absolute uniform bounds.
+
+For a degree-at-most-four scalar polynomial N, the L2[0,1] Hilbert
+Gram matrix gives |N(0)|<=5||N||_2 and |N'(0)|<=sqrt(4800)||N||_2.
+These inequalities tensor with the finite matrix-entry Hilbert space.
+Since (Q+uI)^(-1)>=I/2 on this interval, the raw residual L2 norm is
+at most sqrt(2) E(H). Consequently
+
+  ||R_0||_HS+||R'_0||_HS <= C E(H)
+
+for every single constant Hermitian fit H, before minimization. No
+inverse of P or lower bound on its eigenvalues occurs. Smoothness
+alone would not justify an endpoint derivative estimate from an L2
+norm; the bounded-degree rational structure supplies the needed fact.
+
+2. Exact derivative/commutator identity and both scales
+
+Put A=Q^(-1)T, L=Q^(-1/2)P Q^(-1/2), T=Q^(1/2)GQ^(1/2). The exact
+identities, with their multiplication order preserved, are
+
+  R_u=(I-uK_u)(H-PA)+Q[K_u,A],
+  R_0=H-TQ^(-1)P,             H-PA=R_0^*,
+  R_0-R_0^*=PA-TQ^(-1)P=Q^(1/2)[L,G]Q^(1/2),
+  K_0=Q^(-1)P,               K'_0=-Q^(-2)P^2,
+  R'_0=-K_0 R_0^*+Q[K'_0,A],
+  Q^(1/2)K'_0Q^(-1/2)=-Q^(-1)LQL.
+
+Conjugating the commutators is legitimate since Q>=I/4, ||P||<=1,
+and hence ||L||<=4 and ||K_0||<=4. In particular
+
+  Q[K'_0,A]=-Q^(1/2)[Q^(-1)LQL,G]Q^(1/2).
+
+The two endpoint bounds therefore control both commutators by C E(H).
+
+Fix one eigenbasis L=diag(lambda_0,lambda_1), delta=|lambda_1-lambda_0|,
+and G=alpha I+zZ+sX+tY. The first commutator controls delta|(s,t)|.
+For B'=Q^(-1)LQL,
+
+  B'=L^2+Q^(-1)[L,Q]L,      ||B'-lambda_0^2 I||<=C delta,
+  B'_01=(lambda_0-lambda_1)(Q^(-1))00 Q01 lambda_1,
+  B'_10=(lambda_1-lambda_0)(Q^(-1))11 Q10 lambda_0.
+
+The normalization Tr(QL)=1 implies max(lambda_i)>=1. Also Q<=I gives
+(Q^(-1))ii>=1. Thus one of these entries has magnitude at least
+delta|Q01|. The commutator with zZ controls delta|Q01||z|; the error
+from sX+tY is <=C delta|(s,t)|, already controlled by the first
+commutator. Combine these per-fit bounds and only then take the infimum:
+
+  delta[|v_perp|+|Q01||z|] <= C e_normalized(T).
+
+This is uniform in the eigenbasis, spectral gap, and source spectrum.
+If delta=0, L=I by normalization and Phi(T)=T is affine. If Q01=0,
+the axis contribution to the nonlinear factor below vanishes exactly.
+Neither degeneracy is divided out.
+
+Separate-review correction: oracle-complete-audit.txt displays
+R_0-R_0^*=2Q^(1/2)[L,G]Q^(1/2). The factor is 1, as above. This is
+an error in that review, not in all-retained-pairs.txt lines 45-58.
+It changes no coercivity conclusion with an unspecified absolute
+constant and is not a blocking finding against the source proof.
+
+3. Factorization of the actual nonlinear return
+
+Let |v|<=rho=1-c/C<1 and M(v)=Q^(1/2)(I+v.sigma)Q^(1/2). Then
+M(v)>=(1-rho)I/4. With Pi_1 the second L-eigenprojection,
+
+  Phi(M)=lambda_0 M+(lambda_1-lambda_0)M_11 Pi_1
+                     +(lambda_1-lambda_0)Psi_Q(v),
+  Psi_Q(v)=sqrt(M)Pi_1 sqrt(M)-M_11 Pi_1.
+
+The first two terms are genuinely affine in the relative coordinates.
+The root formula sqrt(M)=(M+sqrt(det M)I)/sqrt(Tr M+2sqrt(det M))
+shows uniform smoothness of all required mixed derivatives on this
+compact positive domain. This includes derivatives in Q itself.
+
+Integrating from (z,0,0) to (z,s,t), and from 0 to z on the axis, gives
+
+  Psi_Q(v)-Psi_Q(0)=sG_s(v)+tG_t(v)+zG_z(z).
+
+G_s,G_t have uniform Lipschitz bounds. For Q_diag=diag(Q00,Q11),
+Psi_Qdiag(z,0,0)=0 identically. The segment joining Q_diag to Q remains
+>=I/4, and ||Q-Q_diag||=|Q01|. The mixed Q/z derivative bounds give
+both ||partial_z Psi_Q|| and ||partial_z^2 Psi_Q||<=C|Q01| on the axis.
+Since G_z(z)=integral_0^1 partial_z Psi_Q(tz,0,0)dt, its Lipschitz
+constant is <=C|Q01|. This establishes the matching nonlinear scale
+without a hidden division by |Q01|, delta, or distance from scalar Q.
+
+For the skew-Q sectors, the supplied proof/supplement consume exactly
+c_s|v|+|a-p||v_perp|: the X Hessian has scale c_s and the remaining
+diagonal nonlinear factor is sG_s+tG_t with coefficient
+|delta_diagonal|b=|a-p|/a. The transfer note combines the bounded-ratio
+row inequalities per fit before minimization, and the large-ratio
+perturbation is of s0 G with error O(c_s^2/q), as needed. The cases
+b<1/4, q<=2b and q>=2b cover the entire skew sector. The new argument
+Q>=I/4 covers the complement, including equality and Q=I/2.
+
+4. Perspective averaging and the real weighted entropy budget
+
+In one actual cell/block write T_j=w Q^(1/2)(alpha_j I+v_j.sigma)Q^(1/2),
+xi_j=v_j/alpha_j, and let lambda_j be the original conditional reference
+weights. Here alpha_j is a block scalar, not a source-label probability.
+Then alpha_bar=sum lambda_j alpha_j and
+
+  mu_j=lambda_j alpha_j/alpha_bar,
+  xi_bar=sum mu_j xi_j=(sum lambda_j v_j)/alpha_bar.
+
+The actual reference mean has precisely this normalized shape. The
+relative-radius condition and the exact scalar-plus-Pauli operator norm
+give alpha_j|xi_j-xi_bar|<=r, hence |xi_j-xi_bar|<=r/c. Also
+sum mu_j|xi_j-xi_bar|<=2sum mu_j|xi_j|.
+
+For any factor xi_a G_a(xi), its Jensen difference is exactly
+
+  sum_j mu_j xi_(j,a)[G_a(xi_j)-G_a(xi_bar)].
+
+The constant Psi_Q(0) cancels under these same weights. Multiplication
+by w alpha_bar converts the estimate back to raw coordinates and yields
+C_(c,C) w r sum lambda_j M(v_j), with
+M(v)=delta[|v_perp|+|Q01||z|] in the near-scalar sector. The same
+calculation for the skew factor, and Taylor plus the preceding weighted
+first-moment bound for its X term, gives the advertised skew scale.
+It would be incorrect to replace mu_j by lambda_j in the shape average.
+
+The scalar component has exact constant Hermitian fit w alpha_j P,
+since (I-uK_u)P-QK_u=0. Removing it preserves the fitted infimum. The
+actual physical row weight obeys
+
+  (Cw_i Q+uI)^(-1)>=C^(-1)(Q+uI)^(-1).
+
+Homogeneity of the residual gives w_i M(v_(j,i))<=C' e_i(T_(j,i));
+the half-tangent convention in the skew proof is restored by 2w_i.
+The dependence is w_i, not sqrt(w_i) or an inverse weight. Summing
+over blocks costs sqrt(n) by Cauchy-Schwarz.
+
+I read the exact local pinned Continuation III, (234.1)-(235.5), rather
+than infer the budget from the separate review. Apply its full physical
+residual identity once with the aggregate P,Q and S_j=ell_j rho_j,
+ell_j=source_alpha_j/beta_j, m_j=max(1,ell_j). Because rho_j<=I,
+
+  L_Tj+uR_Sj <= m_j(CL_B+u I_mat).
+
+Variational comparison with this positive row operator, discarding only
+the orthogonal off-diagonal K residual blocks, and then minimizing over
+constant Hermitian diagonal-block fits gives
+
+  sum_j (beta_j/m_j)e_B(T_j)^2<=Delta,
+  sum_j beta_j e_B(T_j)<=sqrt((1+TV(source_alpha,beta))Delta).
+
+The admissible fitted actual diagonal source block is constant even
+when the source has K coherence. No conditional retained marginal is
+substituted for P. Sum beta_j m_j=1+TV<=2. Thus the physical drift is
+
+  sum_b beta_b||W_b||_1 <= C' r sqrt(n)
+                 sqrt((1+TV(source_alpha,beta))Delta).
+
+The cited budget is only needed at faithful aggregate P. No unsupported
+singular-P whole-axis Gram formula is required by the limit in part 6.
+
+5. Signed residual partition and completed physical decoder
+
+The exact hypotheses of the inherited same-Q signed residual argument
+hold at physical dimension d=2n. Set F_j=ell_j rho_j-Phi(T_j). These
+are signed Hermitian matrices, with trace ell_j-1; no state-net or
+matched-weight assumption is made. The exact loss chain is
+
+  Delta=I+D(source_alpha||beta)+chi,
+  I=sum source_alpha_j[D(rho_j||T_j)-D(p_j||Q)],
+  chi=sum source_alpha_j D(p_j||P).
+
+Using the inherited supported ordinary retained-qubit recovery bound
+C0=8+2sqrt(2), conditional CPTP contraction, and Pinsker gives
+sum beta_j||F_j||_1<=B0 sqrt(Delta), B0=sqrt(C0+4). For ell_j<=Lambda,
+the per-label bound squared with factor three gives
+sum beta_j||F_j||_1^2<=3Lambda C0 Delta. This weaker constant than the
+source's Minkowski bound is valid since C0>=2. The likelihood tail
+cost is <=2Delta/(log Lambda-1), and the regular large-residual tail
+cost is <=3Lambda C0 sqrt(Delta)/M. Choose
+
+  Lambda>=3, log Lambda-1>=8sqrt(D_*)/z,
+  M>=12Lambda C0/z.
+
+The two tails cost at most z sqrt(Delta)/4 each. A radius-z/2 cover of
+the radius-M ball in real Hermitian dimension d^2 has at most
+(1+4M/z)^(d^2) cells. Combining both tails into a zero representative
+gives N_res<=1+(1+4M/z)^(d^2). Replacing a representative by the
+actual beta-weighted residual mean costs a factor at most two under
+every refinement, so the signed decoder term is <=2z sqrt(Delta).
+Zero-source labels are included with h(0)=1 and F_j=-Phi(T_j).
+
+A reference-coordinate net in real dimension at most 4n gives at most
+(1+4C/r)^(4n) diameter-r cells, and residual refinement preserves their
+radius. On each actual cell let S_b=sum lambda_j T_j and
+V_j=sqrt(T_j)S_b^(-1/2). Their physical common support is full on the
+chosen R,K because c,w_i,Q are strictly positive. Direct multiplication
+proves both
+
+  sum lambda_j V_j^*V_j=I,
+  V_j Phi(S_b)V_j^*=Phi(T_j).
+
+The full weighted cell decoder is CPTP and contracts every Hermitian
+cell input; individual V_j need not be contractions. The reset on any
+ambient complement completes the channel. Inserting the exact mean
+source Phi(S_b)+Fbar_b+W_b gives the three terms of (201.4), including
+the actual Jensen drift. The second identity gives exact reverse
+benchmark transport for this same decoder and grouping.
+
+Since S_b>=cB and -rB<=T_j-S_b<=rB, the order parameter is r/c.
+The exact (193.16) yields ||V_j-I||<=sqrt(6d)r/c for r<=c/2, with
+no spectral floor. Hence, with v_r=sqrt(6d)r/c,
+
+  q_dec <=[2z+sqrt(2) C' sqrt(n)r+B0(2+v_r)v_r]sqrt(Delta).
+
+Taking z=a_*/4 and r>0 small enough proves the claim. One sufficient
+output-label bound is (1+4C/r)^(4n)N_res; the environment dimension
+is n times this bound. Data processing along the actual grouping and
+then retained trace gives 0<=Delta_T<=Delta. At Delta=0, supported
+Petz equality and exact reverse transport already give a one-cell
+zero-error grouping. Strict-score transfer uses only contraction,
+q_dec, reverse transport, and loss monotonicity, not a claimed seed.
+
+6. Singular retained P: one fixed finite grouping
+
+The specified perturbation rho_eps=(1-eps)rho+eps sigma is sufficient
+without adding any condition: sigma is faithful on the entire finite
+physical support in this chart, beta_j>0, and Q>0. Therefore each
+perturbed label has positive source mass and P_eps=(1-eps)P+eps Q>0.
+References, beta weights, chart, and physical supports stay fixed.
+
+Relative entropies to the fixed faithful sigma and Q are continuous
+at singular sources in finite dimension, using continuity of x log x.
+Use cap D_*+1 and the same target a_* for all sufficiently small eps.
+Its label bound is uniform. On this fixed finite input label set there
+are only finitely many deterministic partitions up to cell relabeling,
+even though each chosen net or L eigenbasis can vary with eps. An
+eps-down-to-zero subsequence therefore has one fixed grouping g.
+
+The actual completed D_sigma,g depends only on sigma and g, not on P.
+Moreover D_sigma,g M_g sigma=sigma, so for this fixed decoder
+
+  ||rho_eps-D_sigma,g M_g rho_eps||_1
+    =(1-eps)||rho-D_sigma,g M_g rho||_1.
+
+Thus the error bound passes directly to the singular input. Both
+ordinary benchmarks are linear in P_eps for the fixed original/grouped
+references, so their exact reverse identity also passes (or follows
+directly by the same root cancellation). Compressed loss continuity
+and its physical channel chain preserve 0<=Delta_T<=Delta. The zero
+loss singular case is included. No convergence of fitted minimizers,
+moving supports, or infinite-label compactness assertion is used.
+
+Source pins read in this audit (SHA256)
+
+all-retained-pairs.txt:
+  35df3411cb248a50713a7feb5a3952da586aafd7a68aef984c07605d4048683b
+transfer-details.txt:
+  eb22627b90163b7af63dca9690748b38042dc2e640ba31013c73709ca43d3d4d
+proof.txt:
+  3e21a0c2adc3ae850e3ceaec0d9d7f338a86683ae205ada57576794dd837d5fb
+unrestricted-source.txt:
+  ca6103016983c1ec8dbd4774e6843794811539cd927e7f89c78748ae690f4883
+oracle-complete-audit.txt (separate review, not a proof premise):
+  7a5a536f93825e4d202aba6033a5c1b0d6a066ae7eb2126a118190c54a4ff353
+../../next-petz-three-direction-physical-ball-20261204/product-chart.txt:
+  db91fd51de0d75a6d9bfb96ce316085309ebad3dd35532374ba2fccaa6106b81
+../../next-petz-three-direction-physical-ball-20261204/independent/pinned-continuation-II.txt:
+  5742fff801669d418c3a193220c8d4eb5b7cfdb20dcae47c50fb64780152743d
+../../next-petz-true-loss-cell-20261204/pinned-continuation-III.txt:
+  dfee5359d420023e82785347198f4cd40d86a4150fede359974704f91275fd27
+
+Independent computations completed successfully
+
+Both python3 -B ../verify_exact.py and the final python3 -B audit_checks.py
+exited 0. checks.json retains the full deterministic results. The exact
+symbolic checks confirm the Sylvester, adjoint, derivative, and both
+B-prime off-diagonal identities; all four cleared residual numerators
+have degree three. The endpoint Hilbert-Gram evaluation norms squared
+are exactly 25 and 4800.
+
+The near-scalar finite diagnostics include Q=I/2, references approaching
+it, complex phases, and compact-window residual fits with a zero source
+eigenvalue. The maximum actual nonlinear-factorization discrepancy was
+1.34e-15. The sampled scale/compact-fit ratio was at most 6.702; this
+is a diagnostic, not a proposed universal constant.
+
+For the actual six-dimensional, three-label physical example, the core
+weights were (0.001,0.29,0.709), source weights (0.7,0,0.3), and reference
+weights (0.2,0.35,0.45). Conditional sources are singular and have K
+coherence. Direct logarithmic loss was 2.555876244851918; the full
+residual integral with 480-node transformed quadrature was
+2.5558762448487524, an error of 3.17e-12. Refinement from 240 nodes
+reduced the observed error from 6.27e-8. Fitted physical squared and
+linear budgets were respectively 2.9569516e-5 and 0.005765642, with
+linear budget upper bound 1.958012862. Decoder completeness and reverse
+benchmark discrepancies were 7.23e-15 and 4.09e-16. Actual Jensen drift
+0.0004967765957547742 agreed with its perspective evaluation
+0.0004967765957542307. Decoder error 1.1775228002 was below its actual
+three-term certificate 1.2214093695. Compressed loss 1.5743192956 was
+between zero and the true original loss. The supported singular-source
+perturbations converged with the reference and decoder fixed.
+
+The inherited supported retained-qubit recovery constant remains an
+explicit input from the pinned source. I verified its use, the signed
+partition, (193.16), and the (234)-(235) physical budget here; no new
+formal proof or reauthentication against a remote repository is claimed.
+No source files, Git state, worktrees, external services, or other
+agents were changed or invoked. Audit evidence is retained in this
+audit directory; only the explicitly required terminal envelope and
+sentinel are published to the runner's attempt directory.

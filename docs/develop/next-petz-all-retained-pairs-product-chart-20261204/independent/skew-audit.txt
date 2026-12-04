@@ -1,0 +1,336 @@
+INDEPENDENT MATHEMATICAL AUDIT — APPROVE
+
+Verdict: approve. I find no blocking mathematical defect in the combined
+proof.txt and unrestricted-source.txt extension. It establishes the stated
+physical product-anchor drift and bounded-label decoder theorem uniformly
+for every faithful actual retained qubit source P and Q=diag(1-b,b),
+0<b<1/4, at fixed physical core size n and fixed relative chart c,C.
+In particular q/b has no upper bound, p has no positive uniform lower
+bound, det(P)/(ab) has no positive uniform lower bound, and actual source
+and reference coherences may be complex. This approval is for ordinary
+analytic mathematics and the stated inherited contracts, not formal
+verification or official acceptance.
+
+I read both candidates, their verifier, the target product-chart.txt,
+the three-direction proof and its disk companion proof and decoder
+transfer, and the actual local pinned contextual source: Continuation III
+(201.1)–(201.7), (226.6), (234.1)–(234.3), (235.1)–(235.5), and
+Continuation II Proposition 193.1 and Lemma 193.3/(193.16). I used these
+source statements themselves, rather than treating prior review verdicts
+as mathematical evidence. Local source bytes match the recorded Git blob
+identities edd0464c7dbd7e847dc78ac4d1601e0cb46bc9a2 (III) and
+6c18bdcb79506fe530605b337074be76495fae26 (II). I did not perform a new
+remote authentication or any Git mutation.
+
+Candidate SHA256:
+  proof.txt
+    3e21a0c2adc3ae850e3ceaec0d9d7f338a86683ae205ada57576794dd837d5fb
+  unrestricted-source.txt
+    ca6103016983c1ec8dbd4774e6843794811539cd927e7f89c78748ae690f4883
+  verify_exact.py
+    cd861dff829c4af62df51804496813243f1650e19977f9551dda38aca297afd5
+  target product-chart.txt
+    db91fd51de0d75a6d9bfb96ce316085309ebad3dd35532374ba2fccaa6106b81
+Context SHA256:
+  pinned-continuation-III.txt
+    dfee5359d420023e82785347198f4cd40d86a4150fede359974704f91275fd27
+  independent/pinned-continuation-II.txt
+    5742fff801669d418c3a193220c8d4eb5b7cfdb20dcae47c50fb64780152743d
+
+1. Exact algebra and the single whole-axis Hermitian fit
+
+Let a=1-b, q=1-p, x=sqrt(ab), c_s=|P01|, k=det(P), h=k/(ab).
+A single diagonal retained unitary commuting with Q makes P01=c_s>=0.
+Apply this coordinate change to every physical source and reference.
+It preserves the product anchor, both actual weight vectors, marginal
+constraints, entropies and norms, and merely rotates the two transverse
+real Pauli coordinates. It imposes no real-coherence restriction on
+references or individual sources, including source K-block coherences.
+
+The exact retained solution is
+  d0=a+u+(k/a)u^2,             d1=b+u+(k/b)u^2,
+  K00=(p+(k/a)u)/d0,          K01=c_s/d0,
+  K10=c_s/d1,                 K11=(q+(k/b)u)/d1.
+I independently expanded QK+uKP=P and the residual R=(I-uK)H-JK
+for a fully Hermitian H with independent complex off-diagonal entry.
+For j=x(s-it)/2 the three stated raw residual rows are exact. In
+particular R01 contains -c_s J00, and R10 contains -c_s J11.
+
+The scalar pair (J,H)=(Q,P) has identically zero residual. Subtracting
+zQ/2,zP/2 is therefore an exact translation of the fit space, including
+equality of infima. The new J has diagonals (0,-zb). After subtracting
+the Hermitian off-diagonal fit with entry j, direct expansion gives
+  d0 R01=(a+uq)G01-c_s uG11+j B_top,
+  d1 R10=(b+up)G10-c_s uG00+zb c_s+conj(j) B_bot,
+with exactly the two B expressions in proof.txt. The population sign
+is +zb c_s. The same constant Hermitian G is used on both intervals;
+G10=conj(G01) is essential. No shift-dependent or non-Hermitian fit
+has been substituted for the actual minimization.
+
+2. Universal coherent transverse moment
+
+The R00 test is valid for arbitrary faithful P, not just q=O(b).
+For r(u)=d0/d1 its exact derivative is
+  r''(u)=2(a-b)[1-bh+3ah u+3ah^2 u^2+ah^2 u^3]/d1^3.
+Every numerator term except the first is nonnegative, while
+  bh=k/a<=1/(4a)<=1/3.
+On u=bv, 1<=v<=2,
+  d0<=2, d1/b=1+v+k v^2<=4, a+u<=5/4.
+Thus d^2[r(bv)]/dv^2 >=1/(96b). With
+  g(v)=(v-1)^2(2-v)^2, f=g'',
+  int g=1/30, int f^2=4/5,
+the affine fit and diagonal J00 term are annihilated. The moment of
+r(bv) is at least 1/(2880b). The actual top-row weighted energy then
+implies, for every H,
+  E(H)>=c_s |j|/(2880 sqrt(5b)).
+This gives e(J)>=c_R(c_s/x)|j| with an absolute c_R>0, for example
+c_R=sqrt(3/5)/5760. It includes both s and t. No bound on h, eta=c_s/x,
+p, or q/b was used beyond positivity and k<=1/4.
+
+3. The small-ratio sector really is uniform
+
+For q<=Lb and p>=p_*, h<=4L/3 and eta<=sqrt(4L/3).
+The bottom-left row tested on u in [1,2] has uniformly controlled
+residual weight and d1. Comparing G_eta=(p+bhu)d1/d0 with the
+commuting P having the SAME p,q changes it by O_L(eta^2), uniformly.
+All intervening denominators are bounded below there. The displayed
+commuting decomposition and its derivative are exact:
+  G0''=2p^2(a-b) D/(a+pu)^3, D=(a-p)/b=q/b-1.
+The sign is the sign of D, including negative D. Since p>=p_* and
+a+pu<=3, its magnitude is at least (p_*^2/27)|D|. Two integrations
+by parts give |D||j|<=C(E(H)+eta^2|j|). The universal coherent
+moment absorbs the eta^2 term without division by eta; eta=0 is
+included.
+
+The B perturbations about p=a,h=1 are uniform as claimed. Indeed
+  h-1=D(1-q/a)-eta^2,
+so |h-1|<=C_L|D|+eta^2. On u in [1,2] the relevant denominators
+are uniformly positive; on u=bv the appropriate variables are d0 and
+d1/b. In particular the formula for B_bot/b in proof.txt is exact
+and has uniformly bounded p,h derivatives on the bounded parameter
+range. This proves both stated O_L(|D|+eta^2) bounds.
+
+The intercept polynomial 28-18v has exact moments 1,0 and squared
+norm 28. The top interval controls aG01, and the bottom interval,
+after division by b, controls G10+zc_s. The bottom weighted energy
+changes exactly as
+  int |R10(bv)|^2/(1+v) dv;
+there is no lost or inserted factor b. Hermiticity couples the two
+intercepts. Using the preceding bounds proves
+  c_s|v|+|a-p||v_perp|<=C_(L,p_*) e(J).
+This is valid even when c_s=0 or D=0. The standalone first note
+leaves large q/b open; the supplement explicitly supplies that sector.
+
+4. The large-ratio sector does not hide a lower bound on p
+
+For q>=2b let s0=b/q<=1/2 and m=p-c_s^2/q. Actual faithfulness gives
+0<m<=p; bounds on the closed interval 0<=m<=p below are only auxiliary
+uniform estimates and do not assert a singular-P theorem.
+The exact identity is
+  s0 G=(q+mv)[a+s0v+(qm/a)s0^2v^2]/(q+v+mv^2),
+where G=(q+(k/b)u)d0/d1 and u=s0v. I checked this independently.
+The first three terms of d0 R01 are affine in v, even for arbitrary z.
+
+Here is an explicit uniform Lipschitz argument, so this step does not
+rest on compactness at an unexamined collapsing endpoint. Write the
+right side as F_m=A_m R_m, where
+  A_m=a+s0v+(qm/a)s0^2v^2,
+  R_m=(q+mv)/(q+v+mv^2).
+On 1<=v<=2, 0<=m<=p, p+q=1,
+  A_m<=7/3, |partial_m A_m|<=4/3, 0<=R_m<=1,
+  partial_m R_m=[v^2(1-q)+qv]/(q+v+mv^2)^2 in [0,1].
+Thus |partial_m F_m|<=11/3<4, independently of p,q,b.
+For c_s=0, m=p and
+  F_p=[a+s0v+(qp/a)s0^2v^2]/(1+v).
+After polynomial division the coefficient of 1/(1+v) is
+  A=a-s0+(qp/a)s0^2>=1/4.
+It has the positive sign required in the supplement. Exactly,
+  int f/(1+v)=74 log(3/2)-30
+             =int 2g/(1+v)^3 >=1/405.
+Taking, for example, eps0=1/12960, the perturbation when c_s^2/q<=eps0
+has moment at most 4eps0=1/3240, whereas the commuting moment is
+at least 1/1620. Therefore |int fG|>=1/(3240s0).
+
+The actual row energy has du=s0dv, a+u<=2 and d0<=7/3. Cauchy–Schwarz
+gives E(H)>=|j|/[7560 sqrt(2s0)] with deliberately coarse constants.
+Since |j|/sqrt(s0)=sqrt(aq)|v_perp|/2, this is the required absolute
+sqrt(q)|v_perp| bound. If c_s^2/q>=eps0 instead, Section 2 gives the
+same bound with another absolute constant, because c_s>=sqrt(eps0 q).
+This dichotomy remains valid as p tends to zero, q tends to zero along
+q>=2b, s0 tends to zero, or det(P) tends to zero.
+
+For the population step d1 may be large on [1,2], but no such upper
+bound is needed: the tested row is R01. In fact
+  d0<=13/3,
+  (q+(k/b)u)/d1<=1/u,
+so |B_top|<=22/3 there. On u=bv,
+  d1/b<=4, d0>=3/4, p+(k/a)bv<=7/6,
+so |B_bot|/b<=83/9. These absolute bounds justify both intercept
+moments and give c_s|z|<=C[E(H)+|j|]. The transverse bound absorbs
+|j|, since x<=sqrt(q). Also |a-p|=q-b<=sqrt(q). Combining yields
+  c_s|v|+|a-p||v_perp|<=C e(J)
+with a numerical constant throughout this sector.
+
+For the full theorem use the first proof ONLY with L=2,p_*=1/2 on
+q<=2b; indeed p>=1-2b>1/2. The union covers every faithful P. Thus the
+final constants have no residual dependence on a free L or p_*.
+
+5. Exact nonlinear scales and the varying scalar mean
+
+For M=Q+Q^(1/2)(v.sigma)Q^(1/2), g=sqrt(1-|v|^2),
+A=M+xg I and tau=Tr A, the positive root is A/sqrt(tau). I checked
+A^2=tau M modulo x^2=ab and g^2=1-|v|^2. On the shape ball
+|v|<=rho=1-c/C<1, tau>=1-rho and all normalized first and second
+derivatives of g,tau,tau^(-1) are bounded in terms of rho.
+
+The likelihood decomposition is exactly
+  Q^(-1/2)P Q^(-1/2)=(p/a)I+delta E11+(c_s/x)X,
+  delta=q/b-p/a, delta b=(a-p)/a.
+The X numerator AXA has at least one O(x) factor in every entry and
+in each first and second product-rule derivative: A00 is O(1), while
+A01,A10,A11 and their relevant derivatives are O(x). This proves the
+Hessian scale O(c_s), even when eta=c_s/x is arbitrarily large.
+The argument does not invoke the old eta<1 hypothesis.
+
+The candidate's full complex second-column identity is exact. Writing
+kappa(v)=[x(1-z)+ag]/tau, its nonlinear remainder divided by b is
+  s[(as/tau)Z+kappa(v)X]+t[(at/tau)Z+kappa(v)Y].
+Both coefficient matrices are uniformly Lipschitz on the fixed shape
+ball. The remaining diagonal contribution is affine. Hence the
+nonlinear diagonal scale is exactly |delta|b=|a-p|/a, bounded by
+(4/3)|a-p|. It must be controlled through |v_perp|, not by assuming
+coercivity in z when c_s=0. The proof does precisely that.
+
+For each physical block write G_j=gamma_j I+v_j.sigma,
+xi_j=v_j/gamma_j. The actual mean has
+  gamma_bar=sum lambda_j gamma_j,
+  xi_bar=(sum lambda_j gamma_j xi_j)/gamma_bar.
+These are the original beta-conditional weights. They are not the
+unweighted shape mean. With relative radius r,
+  gamma_j|xi_j-xi_bar|<=r, gamma_j>=c,
+  sum lambda_j gamma_j|xi_j-xi_bar|<=2 sum lambda_j|v_j|.
+The X Hessian therefore yields Cr w_i c_s sum lambda_j|v_j|.
+For the diagonal factorization the terms with the coefficient matrices
+at xi_bar cancel because sum lambda gamma s=gamma_bar s_bar, and
+likewise for t. Its remainder is bounded by
+  Cr w_i |a-p| sum lambda_j|v_(j,perp)|.
+No scalar-direction coercivity has been assumed or used.
+
+6. Physical entropy budget, weights and support
+
+The actual e_i row weight is (Cw_iQ+uI)^(-1). Since w_i<=1,C>=1,
+  (Cw_iQ+uI)^(-1)>=(1/C)(Q+uI)^(-1).
+After subtracting the scalar zero direction the physical tangent is
+2w_i times the normalized J used above. Homogeneity and the common
+fit space give the physical estimate proportional to w_i. Sum its
+squares over the n blocks and apply Cauchy–Schwarz: the only loss
+is a factor sqrt(n), with no lower bound on any w_i.
+
+The actual source context (234.2)–(235.4) permits arbitrary faithful
+aggregate P,Q and arbitrary supported individual sources, including
+singular sources, alpha_j=0, and K-block coherences. Its comparison
+uses the actual aggregate Sylvester solution, M_j=max(1,alpha_j/beta_j),
+and the full supported residual identity. The comparison can discard
+positive off-diagonal K-block contributions without restricting the
+physical source. Therefore the budget actually available is
+  sum beta_j/M_j e_B(T_j)^2<=Delta,
+  sum beta_j e_B(T_j)<=sqrt((1+TV(alpha,beta))Delta).
+It is exactly the linear weighted budget needed here. There is no
+unjustified unweighted squared budget or substitution of conditional
+retained states for P. Combining it with Sections 3–5 establishes
+  sum_cell beta_cell ||W_cell||_1
+    <=C_(n,c,C) r sqrt((1+TV)Delta)
+for the arbitrary-faithful-P extension.
+
+Actual P remains faithful throughout the theorem. Whole-axis Gram
+convergence at infinity uses this fact, as in Proposition 235.2; the
+moment lower bounds require no uniform eigenvalue floor and no uniform
+interchange of a limit with the infinite integral. Likewise cB<=T_j
+and w_i>0 keep every reference and cell mean faithful on the actual
+physical 2n-dimensional core. No unsupported inverse is used.
+
+7. Signed partition and the actual completed decoder
+
+The inherited dimension-dependent signed partition and decoder do
+not require P and Q to have equal populations. Their relevant source
+contracts were read directly. The residuals F_j=ell_j rho_j-Phi(T_j)
+are signed Hermitian matrices in real dimension (2n)^2. The true
+same-Q decomposition Delta=I+D(alpha||beta)+chi, supported qubit
+recovery, Pinsker and contraction give B0 sqrt(Delta), B0^2=C0+4.
+The target's coarser regular second-moment constant 3Lambda C0 is
+valid because C0=8+2sqrt(2)>=2. Its two likelihood/norm tails and
+finite-dimensional packing yield the stated residual partition,
+including ell=0, and survive arbitrary refinement with the 2z error.
+
+Reference coordinates have dimension at most 4n. A finite relative
+net followed by the residual refinement keeps each cell radius at
+most r and its ACTUAL mean S. The grouping retains the physical R,K
+and preserves the two actual marginals P,Q exactly. It does not erase
+source coherences between K blocks.
+
+On the common actual support V_j=sqrt(T_j)S^(-1/2) satisfies exactly
+  sum lambda_j V_j^*V_j=I,
+  V_j Phi(S)V_j^*=Phi(T_j).
+The reset on a larger ambient complement completes a CPTP map and
+vanishes on all inputs in question. These identities hold on the
+full core, including coherent source inputs. The compressed source
+is beta_cell[Phi(S)+Fbar+W]. Inserting this in the decoder yields
+the exact three-term certificate (201.4). The whole weighted cell
+channel is contractive on Hermitian W; individual branches are not
+assumed contractive. In particular reverse benchmark transport is
+exact, and no false forward identity MY=Y_T is used.
+
+Relative order gives (1-r/c)S<=T_j<=(1+r/c)S. The source Lemma 193.3
+on dimension d=2n yields ||V_j-I||<=sqrt(6d)r/c for r<=c/2. Thus
+  q_dec <=[2z+sqrt(2)C_chart r+B0(2+v_r)v_r]sqrt(Delta).
+Choosing r,z with fixed n,c,C,D_*,a_* gives bounded label count and
+q_dec<=a_*sqrt(Delta), independently of spectral minima, original
+label count and the w_i. The physical channel chain gives precisely
+0<=Delta_T<=Delta. At Delta=0, supported ordinary Petz equality and
+exact reverse benchmark transport give zero error.
+
+For a genuine supplied score e^2/Delta>6+xi, e<=2 gives Delta<2/3.
+Choose a_*<sqrt(6+xi)-sqrt(6+xi/2). Decoder contraction and exact
+benchmark transport imply e_T>sqrt(6+xi/2)sqrt(Delta). This forces
+Delta_T>0 by equality, and Delta_T<=Delta gives the required strict
+compressed score. Strict-score seed existence is not established.
+
+8. Verification, minor clarification and exact limits of approval
+
+The supplied verify_exact.py ran to exit 0 with its PASS message.
+It verifies exact finite identities, not analytic uniformity or the
+whole physical transfer by itself. I independently ran 29 additional
+exact SymPy 1.14.0 identities: the full Sylvester solution and scalar
+zero fit; all three raw rows; translated population rows and signs;
+scaled bottom B; universal ratio derivative; signed commuting moment;
+large-ratio rescaling, cancellation, polynomial division and Lipschitz
+ratio derivative; annihilator and intercept integrals; positive-root
+identity; full complex diagonal-column remainder; X numerator;
+diagonal scale; and transverse factorization. All 29 passed. No
+numerical parameter sweep is used as proof. The explicit inequalities
+above supply the analytic uniformity and physical checks beyond the
+submitted verifier's coverage.
+
+One optional wording clarification: unrestricted-source.txt lines
+72–73 should say p+bhu is bounded USING p<=1 and det(P)<=1/4.
+It is not itself bounded by det(P). The valid explicit bound is
+p+bhu<=7/6 on u=bv,1<=v<=2. The mathematical argument only needs a
+uniform bound, so this does not obstruct approval.
+
+The approved result has fixed n, positive w_i, fixed 0<c<=1<=C,
+product anchor B_i=w_iQ, references preserving the actual K basis,
+actual retained reference Q, arbitrary supported sources and original
+weight vectors, and arbitrary faithful actual P. It covers only
+0<b<1/4. It does not assert the scalar-near-Q regime, singular
+aggregate P, disappearance of the relative lower chart c>0, reference
+coherences between distinct physical K blocks, uniformity in unbounded
+n, a strict-score seed, or unrestricted C(2). The inherited allowance
+for singular INDIVIDUAL sources is preserved and is distinct from
+singular aggregate P.
+
+No candidate or contextual source was changed. No Lean, worktree,
+Git mutation, external publication, external oracle, or subdelegation
+was used. Both Python checks ended normally. No worktree, downloaded
+package, copied source tree, or temporary research carrier was created;
+there is none to clean. Only this audit and the required terminal
+SSHX result/sentinel are published in the attempt directory.
