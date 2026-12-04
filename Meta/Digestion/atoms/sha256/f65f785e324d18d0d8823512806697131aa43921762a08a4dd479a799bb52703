@@ -1,0 +1,19 @@
+**Theorem 252.1 (One channel pair, uniform linear absolute error).** There are CPTP maps $\mathcal F_m$ from $m$ qubits to a count register and one oscillator, and $\mathcal G_m$ in the reverse direction, independent of $c$, such that for every finite $M>0$ there is $C_M<\infty$ with
+
+$$
+\begin{aligned}
+\mathsf T(\mathcal F_m(M_{c,b}^{\otimes m}),L_c(mb))&\le C_M b,\\
+\mathsf T(\mathcal G_m(L_c(mb)),M_{c,b}^{\otimes m})&\le C_M b
+\end{aligned}
+\tag{252.2}
+$$
+
+simultaneously for all $0<b\le1/4$, integers $m\ge0$ with $mb\le M$, and $|c|\le1$. The same maps work on the entire disk at fixed $m,b$ (indeed the construction below depends only on $m$). Their physical-family left-inverse identity is
+
+$$
+\mathcal G_m\mathcal F_m(M_{c,b}^{\otimes m})=M_{c,b}^{\otimes m}.
+\tag{252.3}
+$$
+
+No lower bound on $|c|$, $mb$, $1-|c|^2$, or a positive eigenvalue is imposed. In particular (252.2) holds along arbitrary varying sequences $c$, without convergence of $c$, and includes the diagonal case $c=0$ and the rank-one boundary $|c|=1$.
+

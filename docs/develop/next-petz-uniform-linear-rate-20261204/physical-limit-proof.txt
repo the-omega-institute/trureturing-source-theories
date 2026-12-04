@@ -1,0 +1,470 @@
+STRONG POISSON–COHERENT LIMIT OF THE ACTUAL COLLAPSING PETZ BINARY EXPERIMENT
+
+Verdict: propose. The strong two-sided limit is proved below, with explicit
+CPTP channels, an elementary finite-size bound, a computable Helstrom limit,
+and a strict obstruction to keeping only the classical Poisson statistic.
+No exact closed formula for optimal reverse deficiency is asserted.
+
+1. Exact objects, attribution, and statement
+
+Use precisely the physical family in Theory dev
+34b900aec76f4bb7ce3b52ea43657c10575ca253, continuation III §§237–244,
+especially the published §§242–244, and the supplied tensor-decoder.txt.
+These supply the original objects, completed decoder, true entropy-loss
+scale, unrestricted binary deficiency, and small/large-window results. The
+new work here concerns the remaining finite positive Nb window. The input
+hashes and exact repository path are recorded in provenance.json. Schur–Weyl
+duality, elementary Poisson approximation, and coherent-state expansions are
+background ingredients; no external priority or independent audit is claimed.
+
+Fix 0<eta<1 and 0<t<=1/2. For 0<b<1/4 put a=1-b, x=sqrt(ab), and
+
+  M_c = [[a, conjugate(c)x], [cx,b]],    Q=M_0, P=M_eta.
+
+The source and reference of the actual original experiment E_O(b) are
+
+  rho = direct_sum_(j=+/-1,k=0,1) (1/4) P,
+  sigma = direct_sum_(j,k) (1/4) M_(i j(-1)^k t).
+
+The grouped experiment E_G(b) has its actual retained K flag and states
+
+  rho_T = direct_sum_(k=0,1) (1/2) P,
+  sigma_T = direct_sum_(k=0,1) (1/2) Q.
+
+These are exactly the original label-erasure pair. Neither t nor eta is
+rescaled. Write T(A,B)=||A-B||_1/2. Deficiency delta(E,F) is the infimum,
+over one CPTP channel for all hypotheses, of the maximum T-error. Channels
+may be arbitrary collective channels on the full spaces. Strong Le Cam
+distance means max(delta(E,F),delta(F,E)), with this normalization.
+
+Let b decrease to zero and let integers N satisfy Nb -> ell in (0,infinity).
+Write Pois(lambda) for the diagonal Poisson density on l2(N_0), and write
+|alpha> = exp(-|alpha|^2/2) sum_(k>=0) alpha^k/sqrt(k!) |k>.
+
+THEOREM A. The actual N-copy grouped and original experiments converge in
+strong Le Cam distance, respectively, to the following binary experiments:
+
+  G_0 = Pois(ell(1-eta^2)) tensor |eta sqrt(ell)><eta sqrt(ell)|,
+  G_1 = Pois(ell)         tensor |0><0|;                         (A1)
+
+  O_0 = Pois(ell(1-eta^2)) tensor |eta sqrt(ell)><eta sqrt(ell)|,
+  O_1 = Pois(ell(1-t^2))   tensor |it sqrt(ell)><it sqrt(ell)|.   (A2)
+
+Here 0 denotes source and 1 reference. A common displacement and a phase
+rotation on the oscillator put (A2) equivalently into the canonical form
+
+  Pois(ell(1-eta^2)) tensor |sqrt(ell(eta^2+t^2))><same|,
+  Pois(ell(1-t^2))   tensor |0><0|.                              (A3)
+
+For either original or grouped experiment, each directional deficiency is
+at most B(N,b;ell), where
+
+  B(n,b;tau) = min{1,
+      2b/(1-b) + 2nb^2 + |nb-tau|
+      + sqrt(18nb^2+2|nb-tau|)}.                               (A4)
+
+In particular this tends to zero. If N=ell/b exactly, the displayed error
+is O(sqrt(b)). Both physical flags are recovered with their actual joint
+law by an explicit reverse map. The proof uses no positive lower bound on
+eigenvalues. The universal qubit result used below also covers |c|=1,
+where individual qubit states are singular.
+
+2. Exact removal and recovery of BOTH physical flags
+
+The signs are removable by a reversible statistical transformation, before
+any asymptotic approximation. This is stronger than merely observing that
+the marginal label law is independent of the hypothesis.
+
+Let R be a real determinant-one orthogonal matrix diagonalizing P, with
+its larger eigenvalue first. Its columns can be chosen as
+(1,z_eta)/sqrt(1+z_eta^2) and (-z_eta,1)/sqrt(1+z_eta^2), where
+z_eta is defined in §3. Since R^* Y R=Y, the off-diagonal entries of
+R^* M_(+it) R and R^* M_(-it) R are
+
+  z_+ = d_b - itx,       z_- = d_b + itx,
+
+for the same real d_b=(R^* Q R)_01. Their diagonals are equal. Since t,x>0,
+z_+ is nonzero. Define the physical unitary
+
+  W_b = R diag(1,z_-/z_+) R^*.
+
+The ratio has modulus one, W_b commutes with P, and
+
+  W_b P W_b^* = P,       W_b M_(-it) W_b^* = M_(+it).          (B1)
+
+Indeed in the R basis, the transformed off-diagonal entry is
+z_- conjugate(z_-/z_+)=z_+, and the diagonal entries are fixed.
+Set H_+=I and H_-=W_b. Read the actual flags j,k, set h=j(-1)^k,
+apply H_h, and discard the flags. Under the source the result is P;
+under the reference it is M_it, for every flag value. Conversely, sample
+h and k independently and uniformly, put j=h(-1)^k, and apply H_h^* to
+the qubit before returning the flags. This recovers both original density
+operators exactly. The two maps are CPTP on all inputs after dephasing
+the flag registers. Their N-fold products prove exact equivalence
+
+  E_O(b)^(tensor N)  <->  (M_eta^(tensor N), M_it^(tensor N)).  (B2)
+
+For the grouped pair, K is an independent fair flag and discarding or
+sampling it is already exact. Thus
+
+  E_G(b)^(tensor N)  <->  (M_eta^(tensor N), M_0^(tensor N)).   (B3)
+
+No sign was replaced by j alone. A reconstruction that keeps an incoming
+K string may use that string and sample only the erased j string; (B1)
+still applies. The convenient equivalences (B2)–(B3) sample both flags
+because the statistical experiment allows general channels. Their output
+has the correct correlations of flags and qubits, not just the correct
+flag marginals. In particular this is one map for both hypotheses, not a
+hypothesis-dependent preparation.
+
+3. A universal qubit Schur–Weyl limit with explicit finite error
+
+We prove a statement simultaneously for all |c|<=1. For fixed b define
+
+  d=1-|c|^2,
+  p=(1-sqrt(1-4ab d))/2, q=1-p, s=p/q,
+  u=(b-p)/(1-2p), z=c sqrt(ab)/(a-p),
+  U_c=(1+|z|^2)^(-1/2) [[1,-conjugate(z)],[z,1]].             (C1)
+
+Then M_c=U_c diag(q,p) U_c^*, its top vector is
+v_c=(1,z)/sqrt(1+|z|^2), and u=|z|^2/(1+|z|^2). The phase of z is
+the phase of c. Always 0<=p<=b, 0<=u<=b, and q>p. For c=0, u=z=0.
+At |c|=1, p=0; null-weight sectors below are simply omitted. The formulas
+extend to these cases without an inverse of p or of M_c.
+
+Schur–Weyl duality, in a fixed basis independent of c and b, gives
+
+  (C^2)^(tensor n) = direct_sum_(r=0)^floor(n/2)
+       Sym^(n-2r)(C^2) tensor C^(m_nr),
+  m_nr = binom(n,r)-binom(n,r-1),    binom(n,-1)=0.            (C2)
+
+Put L=n-2r. On this summand M_c^(tensor n) is
+(pq)^r Sym^L(M_c) tensor I_(m_nr). Here Sym^L(M) is its action on
+the symmetric subspace with the normalized Dicke basis |D_(L,k)>.
+This form follows either from the determinant-twisted irreducible GL(2)
+representation or by diagonalizing M, reading its weights, and using
+the unitary covariance in Schur–Weyl duality. Consequently the exact
+Schur probability and normalized spin state are
+
+  w_(n,c)(r)=m_nr (pq)^r Z_L,
+  Z_L=sum_(k=0)^L q^(L-k)p^k,
+  tau_(L,c)=U_c^(tensor L)
+       [sum_(k=0)^L q^(L-k)p^k/Z_L |D_(L,k)><D_(L,k)|]
+       (U_c^*)^(tensor L).                                   (C3)
+
+The multiplicity state is I_(m_nr)/m_nr, independently of c. Thus one
+channel can discard it exactly and another can reattach it exactly.
+In zero-probability summands any spin state may be chosen.
+
+There are two useful elementary estimates, uniform in L and r:
+
+  T(tau_(L,c), |v_c>^(tensor L)<v_c|^(tensor L)) <= s,          (C4)
+  TV(w_(n,c), Bin(n,p)) <= s,     E_w r <= np.                (C5)
+
+For (C4), in the rotated Dicke basis the k=0 probability is
+(1-s)/(1-s^(L+1)); its complement is
+(s-s^(L+1))/(1-s^(L+1))<=s. For s=0 it is zero.
+
+For (C5), use the joint law
+
+  Pr(r,k)=m_nr q^(n-r-k)p^(r+k),    0<=k<=n-2r.              (C6)
+
+It has the r-marginal (C3). Set D=r+k. The telescoping identity
+sum_(r=0)^min(D,n-D) m_nr=binom(n,D) shows that D has the Bin(n,p)
+law. Since Pr(k>0 | r)<=s, this is a coupling with Pr(D!=r)<=s.
+Also r<=D, proving the expectation assertion. This explicitly accounts
+for the multiplicity mass responsible for the Poisson component.
+
+Let V_L:Sym^L(C^2)->Fock be the isometry |D_(L,k)> -> |k>.
+Define F_n by a fixed Schur transform, dephasing/reading r, discarding
+the multiplicity, and applying V_L. Then
+
+  F_n(M_c^(tensor n))=direct_sum_r w_(n,c)(r) V_L tau_(L,c) V_L^*.
+
+Define G_n on all trace-class inputs as follows: dephase/read r; if
+0<=r<=floor(n/2), project onto oscillator levels 0,...,L, apply V_L^*
+there and reset the complementary weight to a fixed spin density; attach
+I_(m_nr)/m_nr and invert the Schur transform. For invalid r reset the
+entire state to a fixed n-qubit density. Project-and-reset is CPTP,
+including on input coherences; thus this defines a genuine full-space
+CPTP channel. It has the exact model recovery property
+
+  G_n F_n(M_c^(tensor n))=M_c^(tensor n) for every |c|<=1.    (C7)
+
+For tau>=0 put
+
+  L_c(tau)=Pois(tau d) tensor |c sqrt(tau)><c sqrt(tau)|.
+
+The following computable error bounds both directions:
+
+  e(n,b,c;tau)=min{1, 2s+np^2+|np-tau d|
+       +sqrt(2[nu^2+n|u-|c|^2 b|+2nup
+                         +|nb-tau| |c|^2]))}.               (C8)
+
+More precisely,
+
+  T(F_n(M_c^(tensor n)),L_c(tau)) <= e(n,b,c;tau),
+  T(G_n(L_c(tau)),M_c^(tensor n)) <= e(n,b,c;tau).           (C9)
+
+Proof of (C8)–(C9). Replacing each normalized spin state by its highest
+weight pure state costs at most s by (C4). Replacing w by Pois(tau d)
+costs at most s+np^2+|np-tau d| by (C5), binomial-to-Poisson approximation,
+and the Poisson coupling bound TV(Pois(A),Pois(B))<=|A-B|. One elementary
+proof of the first approximation couples n Bernoulli(p) variables to n
+independent Pois(p) variables: the one-coordinate TV is p(1-e^(-p))<=p^2;
+then sum the coordinates.
+
+It remains to compare the embedded spin vector to |c sqrt(tau)>. Its
+squared coefficient moduli have law Bin(L,u), while the coherent vector
+has Pois(tau |c|^2) moduli. Their coefficient phases agree. Their vector
+overlap is the classical affinity, at least one minus the TV of those
+laws. Hence their pure-state T-distance is at most
+
+  sqrt(2[Lu^2+|Lu-tau |c|^2|]).                              (C10)
+
+This includes L=0 and c=0. Average (C10) over r with the exact law w.
+Jensen's inequality, E r<=np, and L=n-2r give
+
+  E_w T <= sqrt(2[nu^2+n|u-|c|^2 b|+2nup
+                                      +|nb-tau| |c|^2]).   (C11)
+
+Combining these three errors proves the first line of (C9); it is valid
+to cap the sum by one. Contractivity and (C7) prove the second line with
+the same bound. In particular no inverse approximation or unsupported
+projection on the limiting pure states is needed. QED.
+
+To obtain the simple uniform bound, use p(1-p)=ab d to get
+
+  |p-db|=|p^2-db^2|<=b^2,
+  |u-|c|^2 b|<=3b^2/(1-2b)<=6b^2     (b<1/4).
+
+The last estimate follows on writing its numerator as
+db-p+2|c|^2 bp. In (C8) the expression in square brackets is therefore
+at most 9nb^2+|nb-tau|, and its remaining terms are at most
+2b/(1-b)+2nb^2+|nb-tau|. This proves e<=B of (A4), uniformly in c,
+including all singular endpoints |c|=1. The argument uses only a fixed
+top eigenvalue gap q-p>=1-2b>1/2, not a spectral minimum; the small
+eigenvalue p is allowed to vanish.
+
+A radial refinement gives a better dependence on the window mismatch.
+For fixed c!=0 and tau>0, the square-root term in (C8) may be replaced by
+
+  sqrt(2n) u +
+    [n|u-|c|^2 b|+2nup+|nb-tau| |c|^2]/sqrt(tau |c|^2).   (C12)
+
+For c=0 the coherent contribution is exactly zero. To prove (C12), first
+compare the spin vector to the coherent vector of amplitude
+sqrt(Lu) exp(i arg c), at cost at most sqrt(2Lu^2), and then compare the
+two radial coherent states. Their T-distance is at most the amplitude
+difference, bounded by |Lu-tau |c|^2|/sqrt(tau |c|^2). Average as in
+(C11). Together with the unchanged count/thermal terms this is
+O(sqrt(b)+|nb-tau|) when nb stays bounded, for each fixed nonzero c and
+fixed tau. It applies to the finite list {eta,0,it}. This refinement
+agrees with the radial argument in the concurrently supplied local
+quantitative-channels.txt; the exact sign unitary here avoids its random
+sign-group step. Formula (A4) remains the simpler uniform bound on the
+entire closed disk of c.
+
+Apply (C9) with n=N, tau=ell and c in {eta,0,it}, then compose with
+the exact physical maps in §2. All channel choices are independent of
+the unknown binary hypothesis. This proves Theorem A with the stated
+finite bound. Both F_n and G_n act collectively; restricting the
+optimizing class of channels is unnecessary.
+
+4. The limiting forward grouping also has an exact channel
+
+The physical forward label erasure remains exact at every finite N.
+There is also a useful explicit forward channel from (A2) to (A1).
+Set alpha_0=eta sqrt(ell), alpha_1=it sqrt(ell), and introduce a vacuum
+oscillator. There is a fixed two-mode Gaussian isometry (a passive
+unitary followed by a displacement) sending coherent amplitudes alpha
+to v alpha+d_vec, where
+
+  v=(-eta,it)/(it-eta),        ||v||=1,
+  d_vec=(eta sqrt(ell),0)-v eta sqrt(ell).
+
+Complete v to the first column of a 2 by 2 unitary. It sends the source
+coherent state to |eta sqrt(ell)> tensor |0>, and the reference to
+|0> tensor |it sqrt(ell)>, up to immaterial global phases. Measure the
+second mode in the number basis and add its outcome to the independent
+classical Poisson register. Its law is zero under the source and
+Pois(ell t^2) under the reference. The retained first mode and the new
+count are exactly (A1). Thus delta(O,G)=0 in the limiting experiment.
+This channel also explains how lost coherent information can appear as
+classical Poisson noise in the grouped reference.
+
+5. Explicit Helstrom limits and a finite-N bridge
+
+Consider either pair, with (c_0,c_1)=(eta,0) or (eta,it). Put
+
+  lambda_theta=ell(1-|c_theta|^2),
+  p_theta(r)=exp(-lambda_theta)lambda_theta^r/r!,
+  kappa=exp(-ell |c_0-c_1|^2).
+
+For prior probability pi of the reference, the exact limiting Bayes error is
+
+  P_err(pi) = (1/2)[1-sum_(r>=0)
+    sqrt(((1-pi)p_0(r)+pi p_1(r))^2
+                      -4pi(1-pi)p_0(r)p_1(r) kappa)].        (D1)
+
+For equal priors the limiting statistical trace distance is
+
+  T_lim=(1/2) sum_(r>=0)
+       sqrt((p_0(r)+p_1(r))^2-4p_0(r)p_1(r) kappa).          (D2)
+
+To prove these, in count block r compute the trace norm of
+A|alpha_0><alpha_0|-D|alpha_1><alpha_1|. Its two nonzero eigenvalues
+have opposite signs for A,D>0 and distinct vectors, and their absolute
+sum is sqrt((A+D)^2-4AD |<alpha_0|alpha_1>|^2). The same formula by
+continuity covers zero weights and identical vectors. Sum the norms of
+the count blocks and apply the Helstrom formula. This optimizes over
+all measurements, including collective ones before passage to the limit.
+
+Truncation at r<=R incurs absolute error at most
+
+  (1/2)[(1-pi) Pr(Pois(lambda_0)>R)
+                     +pi Pr(Pois(lambda_1)>R)]              (D3)
+
+in (D1), and at most (tail_0+tail_1)/2 in (D2). This follows because
+the norm of a block difference is at most the sum of its positive
+weights. Thus these are computable infinite sums with explicit tails.
+
+If e_theta=e(N,b,c_theta;ell), the true physical N-copy Bayes error
+differs from (D1) by at most (1-pi)e_0+pi e_1. The actual trace distance
+differs from (D2) by at most e_0+e_1. Both inequalities follow in each
+direction by pulling a test back through the corresponding CPTP channel.
+
+There is an often sharper finite-N bridge requiring no Fock approximation.
+Use the exact w_(N,c)(r) of (C3), L=N-2r, and
+
+  f_b=|<v_(c_0),v_(c_1)>|^2
+     = |1+conjugate(z_(c_0)) z_(c_1)|^2 /
+          [(1+|z_(c_0)|^2)(1+|z_(c_1)|^2)].
+
+Replace p_theta(r) in (D1) by w_(N,c_theta)(r) and replace kappa in
+its r-th summand by f_b^(N-2r); sum only 0<=r<=floor(N/2). Call the
+result P_pureSchur,N(pi). Then
+
+  |P_actual,N(pi)-P_pureSchur,N(pi)|
+                         <= (1-pi)s_(c_0)+pi s_(c_1).       (D4)
+
+For trace distance the analogous error is at most s_(c_0)+s_(c_1).
+Indeed (C4) gives this two-hypothesis approximation in the exact Schur
+experiment, which is itself exactly equivalent to the physical experiment.
+This is an explicit finite sum, with O(b) certified thermal error even
+when Nb has a nonzero finite limit. It retains the complete exact Schur
+weight and coherent overlap, and is useful for direct numerical checks.
+
+6. Classical Poisson alone loses strict binary information
+
+Keeping only the Poisson register gives T_Pois=(1/2)sum_r|p_0(r)-p_1(r)|.
+For both actual limits lambda_0,lambda_1>0, and kappa<1 since eta>0.
+Every r has p_0(r)p_1(r)>0, and
+
+  (p_0+p_1)^2-4p_0p_1 kappa
+     =(p_0-p_1)^2+4p_0p_1(1-kappa)>(p_0-p_1)^2.
+
+Consequently T_lim>T_Pois. Any CPTP reconstruction from that classical
+Poisson experiment to the full limiting binary experiment has maximal
+half-trace error at least (T_lim-T_Pois)/2>0, by contraction and the
+triangle inequality. Equivalently, the natural count-only statistic is
+not asymptotically sufficient for either physical experiment. The same
+strict limiting obstruction holds if the finite count is the Schur
+statistic r, since (C5) and Poisson approximation give its two-sided
+classical limit. This does not assert that no other classical binary
+description can preserve some particular decision criterion.
+
+An especially transparent case is eta=t in the original experiment:
+the two Poisson laws are identical, while
+T_lim=sqrt(1-exp(-2ell eta^2))>0. Thus even the full binary testing
+information can survive entirely in the coherent factor.
+
+7. Unrestricted reverse deficiency has a genuine limiting value
+
+Let delta_N denote exactly the unrestricted reverse deficiency in the
+pinned §241, and let delta_infty=delta(G,O) for (A1)–(A2). Composition
+of approximate channels gives
+
+  |delta_N-delta_infty| <= e_G+e_O <= 2B(N,b;ell),            (E1)
+
+where e_G=max(e_eta,e_0) and e_O=max(e_eta,e_it). To see this, compose
+G_n with a finite physical reconstruction and F_n to obtain a limiting
+one, and compose the channels in the opposite order for the converse;
+the triangle inequality and contractivity add just the input and output
+errors. Taking infima proves both inequalities, without any existence
+assumption for a minimizing channel. In particular delta_N converges.
+
+The pinned strictly positive fidelity lower bound transfers to
+delta_infty. Independently, the limiting fidelities read directly from
+(A1)–(A2) are
+
+  F(G_0,G_1)^2=exp(-2ell(1-sqrt(1-eta^2))),
+  F(O_0,O_1)^2=exp(-2ell(1-sqrt(1-eta^2)sqrt(1-t^2))).       (E2)
+
+These exactly match the product-fidelity limits in pinned (240.2).
+The purified-distance triangle inequality therefore gives
+
+  delta_infty >= (sqrt(1-F(O_0,O_1)^2)
+                        -sqrt(1-F(G_0,G_1)^2))^2/8>0.       (E3)
+
+Although no closed form for delta_infty is claimed, it is computable
+to arbitrary certified tail accuracy by finite-dimensional channel
+optimization. For each model, replace the two coherent vectors by two
+qubit unit vectors with the same Gram matrix (phases are irrelevant to
+their projectors). This is an exact isometric binary compression; an
+orthogonal-complement reset extends its reverse to a CPTP map. Retain
+counts 0,...,R and send the count tail to one common erasure flag. Its
+forward channel is exact; a reverse reset costs at most the maximum
+Poisson tail q_model(R). The finite pair has dimension 2(R+1)+1. Its
+reverse deficiency delta_R is a finite semidefinite program and
+
+  |delta_R-delta_infty| <= q_G(R)+q_O(R) -> 0.              (E4)
+
+Explicitly, take e_0=(1,0) and e_1=(sqrt(kappa),sqrt(1-kappa)) for each
+model's own kappa. Its normalized finite target state theta is
+direct_sum_(r=0)^R p_theta(r)|e_theta><e_theta|, plus the scalar erasure
+block q_theta(R)|bottom><bottom|. Let
+J=sum_(a,b) |a><b|_in tensor C(|a><b|)_out; then
+C(Z)=Tr_in[(Z^T tensor I_out)J]. The SDP minimizes e over J>=0 with
+Tr_out J=I_in. For each hypothesis write the channel error X_theta
+as H_theta^+-H_theta^- with H_theta^+,H_theta^->=0 and require
+Tr(H_theta^++H_theta^-)<=2e. These are exactly the trace-norm constraints.
+This characterization admits all finite-dimensional CPTP maps, so it
+does not impose a blockwise or measure-and-prepare restriction on the
+original collective optimization. No numerical SDP value is claimed here.
+
+8. Checks, scope, and retained artifacts
+
+replay.py / checks.json check, without running Lean or mutating Git:
+  * exact symbolic Schur normalization and coupling multiplicities for
+    N=0,...,10;
+  * the physical sign unitary, including very small b;
+  * full tensor trace norms against exact Schur block trace norms for
+    N=1,...,7, in both physical experiments;
+  * the finite pure-Schur bridge, Schur/binomial TV estimates, and
+    singular |c|=1 endpoints;
+  * finite thermal intervals through N=2048, limiting Helstrom sums,
+    their tail bounds, the equal-rate obstruction, and fidelity readback.
+
+For eta=.5, t=.4, ell=1, the limiting T-values are approximately
+  grouped: .48417526771368524 (Poisson alone: .10448711156957231),
+  original: .5814029635083271 (Poisson alone: .040656029311934926).
+The sum truncations use R=40; their analytic Poisson tail bounds are
+below 6e-51 here. These floating evaluations are corroboration; the
+tail bound does not certify floating-point rounding error. The theorem
+and inequalities are established analytically above.
+
+All conclusions concern the actual fixed two-hypothesis physical family.
+They do not compute the closed form of delta_infty, prove a uniform
+theorem for unrelated three-state constraints, settle the general
+noncommuting corrected-Hessian problem, or claim official acceptance.
+The universal qubit estimate is uniform in c, but those additional Petz
+claims do not follow from it. No pure-block O(Nb) replacement is used at
+the finite positive Nb scale: the nonvanishing mixed mass is retained
+in the Schur/Poisson register. The proof channels extend to the entire
+input spaces and handle zero-weight and minimum-rank sectors explicitly.
+
+Only this research directory and the runner attempt directory are written.
+The pinned source, proof, replay, checks, and provenance are retained as
+the requested durable delivery. No worktree, build cache, download tree,
+or regenerable test copy was created; there is no temporary cleanup debt.

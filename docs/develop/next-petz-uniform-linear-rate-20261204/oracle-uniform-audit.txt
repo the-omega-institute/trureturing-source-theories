@@ -1,0 +1,149 @@
+Approve, with a minor proof amendmentThe uniform closed-disk extension is mathematically valid. The linear  $O_M(b)$  estimate does not deteriorate at  $c=0$ , at  $|c|=1$ , or when  $mb\to0$ . In particular, the potentially problematic division by  $|c|$  in the earlier fixed-parameter proof has been successfully eliminated.I find no counterexample or missing positive lower bound on  $|c|$ ,  $m b$ , or  $1-|c|^2$  needed for the one-qubit Schur approximation.There are two presentational points worth making explicit, one of which prevents a possible misreading of the proof.1. Exact spectral formulasWrite
+$$d=1-|c|^2,\qquad
+M_c=
+\begin{pmatrix}
+1-b&\bar c\sqrt{b(1-b)}\\
+c\sqrt{b(1-b)}&b
+\end{pmatrix}.$$
+The eigenvalues are exactly
+$$\lambda_\pm=\frac{1\pm
+\sqrt{1-4b(1-b)d}}2.$$
+Consequently,
+$$q=\lambda_-,
+\qquad
+q(1-q)=b(1-b)d.$$
+Since  $0<b\le1/4$ ,
+$$0\le q\le b,\qquad
+q=\frac{b(1-b)d}{1-q}.$$
+In particular,
+$$q-bd
+=\frac{bd(q-b)}{1-q},$$
+and hence
+$$\boxed{|q-bd|\le 2b^2d.}$$
+This is stronger than a uniform  $O(b^2)$  estimate: the error retains the vanishing factor  $d$ . This matters at  $|c|=1$ .For the large-eigenvalue eigenvector, choose the first coordinate real and nonnegative. Its second-coordinate phase is  $\arg c$ , and its squared modulus is
+$$p=\frac{b-q}{1-2q}.$$
+Using the characteristic equation gives
+$$\boxed{
+p=
+\frac{b|c|^2(1-b)}
+{(1-b-q)(1-2q)}.
+}$$
+Both denominator factors are at least  $1/2$ , since  $q\le b\le1/4$ . Thus
+$$p=b|c|^2(1+O(b))$$
+with an absolute uniform implied constant, and
+$$0\le p\le b.$$
+The endpoint identities are exact: $c=0$ :  $q=b,\ p=0$ . $|c|=1$ :  $q=0,\ p=b$ .There is no singular spectral transition at either endpoint.2. Spin-count approximation is uniformThe exact likelihood-ratio argument for the spin flag remains valid at  $q=0$ .For  $q>0$ , put  $r=q/(1-q)$ . The flag likelihood ratio is bounded above by
+$$\frac1{1-r}.$$
+Its discrepancy from the binomial law is bounded after summation by
+$$O\left(q+\frac{r}{1-r}\right)=O(q).$$
+The first moment satisfies
+$$\mathbb E k\le \frac{mq}{1-r}
+\le Cmq\le Cmb.$$
+All constants here are absolute for  $b\le1/4$ .At  $q=0$ , the flag is identically  $k=0$ , so these conclusions hold directly.The binomial-to-Poisson coupling gives
+$$d_{\rm TV}\bigl(\operatorname{Bin}(m,q),
+                 \operatorname{Pois}(mq)\bigr)
+\le mq^2.$$
+Combining this with the spectral estimate,
+$$|mq-mbd|\le 2mb^2d,$$
+yields
+$$\boxed{
+d_{\rm TV}\bigl(\text{spin count},
+                 \operatorname{Pois}(mbd)\bigr)
+\le C_M b.
+}$$
+This includes  $d=0$ ,  $d=1$ , and arbitrarily small  $mb$ .3. The square-root density-ratio estimateThis is the most important part of the extension, and I checked the stated inequalities.For  $l\ge1$ , put
+$$P=\operatorname{Bin}(l,p),\qquad
+Q=\operatorname{Pois}(\lambda),\qquad
+\lambda=lp.$$
+For  $0\le j\le l$ , define
+$$A_j=\frac{(l)_j}{l^j},$$
+and put  $A_j=0$  for  $j>l$ .The exact density ratio is
+$$R_j=\frac{P_j}{Q_j}
+=A_j\exp\{l(\log(1-p)+p)\}(1-p)^{-j}.$$
+The elementary estimates
+$$1-A_j\le\frac{j(j-1)}{2l},$$
+and
+$$-\log(1-p)\le2p,\qquad
+0\le-\log(1-p)-p\le p^2$$
+give
+$$|R_j-1|
+\le e^{2pj}
+\left[
+\frac{j(j-1)}{2l}+lp^2+2pj
+\right].$$
+The  $j>l$  case is also covered: there  $R_j=0$ , and the first term on the right is at least one.For  $J\sim\operatorname{Pois}(\lambda)$ , exponential tilting gives
+$$\mathbb E[e^{4pJ}(J)_a]
+=e^{\lambda(e^{4p}-1)}
+(\lambda e^{4p})^a.$$
+Since
+$$\lambda=lp\le Mb$$
+and  $p\le b$ , these moment identities imply
+$$\mathbb E_Q[(R_J-1)^2]
+\le C_M\left[
+\frac{\lambda^2}{l^2}
++(lp^2)^2
++p^2(\lambda+\lambda^2)
+\right]
+\le C'_M p^2.$$
+The last step uses
+$$\frac{\lambda^2}{l^2}=p^2,\qquad
+(lp^2)^2=\lambda^2p^2.$$
+Therefore
+$$\begin{aligned}
+\sum_j(\sqrt{P_j}-\sqrt{Q_j})^2
+&=\mathbb E_Q[(\sqrt{R_J}-1)^2]\\
+&\le \mathbb E_Q[(R_J-1)^2]\\
+&\le C_Mp^2.
+\end{aligned}$$
+Thus
+$$\boxed{
+\|\sqrt P-\sqrt Q\|_2\le C_Mp\le C_Mb.
+}$$
+This is the crucial improvement over the earlier  $O(\sqrt b)$  coupling argument.Importantly, this proof requires neither  $p$  bounded below nor  $\lambda$  bounded below. It remains effective when the Poisson intensity collapses to zero.For  $p=0$ , both distributions are exactly concentrated at zero. For  $l=0$ , both distributions associated with the conditional excitation number are also concentrated at zero.4. Uniform comparison of coherent amplitudesThis is where the endpoint-uniform argument succeeds.The finite spin coherent amplitude is
+$$\sqrt{lp}\,e^{i\arg c},$$
+whereas the desired amplitude is
+$$\sqrt{mb}\,c.$$
+For  $c\ne0$ , rationalization gives
+$$\begin{aligned}
+&\left|\sqrt{lp}-\sqrt{mb}|c|\right|\\
+&\quad=
+\frac{|lp-mb|c|^2|}
+{\sqrt{lp}+\sqrt{mb}|c|}\\
+&\quad\le
+C|c|\frac{mb^2+kb}{\sqrt{mb}}.
+\end{aligned}$$
+There is no constant proportional to  $1/|c|$ .Averaging over the actual spin flag distribution,
+$$\mathbb E k\le Cmb,$$
+gives
+$$\begin{aligned}
+\mathbb E\left|
+\sqrt{lp}-\sqrt{mb}|c|
+\right|
+&\le
+C|c|\frac{mb^2+b\,\mathbb E k}{\sqrt{mb}}\\
+&\le C_Mb.
+\end{aligned}$$
+Here the last estimate uses  $mb\le M$ .For coherent states on the same radial line,
+$$\left\|
+|\alpha\rangle-|\beta\rangle
+\right\|^2
+=2(1-e^{-|\alpha-\beta|^2/2})
+\le|\alpha-\beta|^2.$$
+Thus the coherent-vector norm error is bounded by the amplitude difference. The corresponding half-trace error for pure-state density operators is no larger than the vector-norm error.At  $c=0$ , both target and finite coherent states are vacuum. At  $m=0$ , they are likewise vacuum. At  $|c|=1$ , the spin flag is  $k=0$ , and the amplitude comparison is exact because  $p=b$ .Important clarification: when  $l=0$  but  $m>0$ , the conditional binomial and Poisson excitation states are vacuum, but the target coherent state need not be vacuum. Its discrepancy is handled by the amplitude estimate above. The proof should state this distinction explicitly.5. Channel independence and reverse directionThe channel independence assertion is correct.The operations are:Apply the fixed Schur transform.Resolve the representation/flag register.Embed each spin excitation basis into the oscillator number basis.Retain the flag and oscillator output, or apply the corresponding inverse embedding.None of these operations requires knowledge of  $c$ .The phase  $\arg c$  occurs in the state coefficients, not in the channel definition. At  $c=0$ , no phase convention is necessary.For the reverse direction, the finite-spin embedding has a finite-dimensional image. The inverse channel must be understood as the inverse isometry on that image, with a fixed CPTP extension on its orthogonal complement. The Poisson tail outside the image is already controlled by the square-root-vector estimate. Contractivity therefore supplies the same  $O_M(b)$  reverse error.This extension detail is worth retaining in the formal proof: an isometry from the finite spin space into the oscillator space does not by itself define a reverse channel on the entire oscillator space.Consequently, the same pair of hypothesis-independent CPTP maps works simultaneously throughout the disk.6. Uniformity for varying parametersThe constants depend only on  $M$  (and on fixed conventions for the channels), not on  $c,m,b$ .In particular, the argument establishes
+$$\boxed{
+\sup_{\substack{|c|\le1\\m\in\mathbb Z_{\ge0}\\mb\le M}}
+\max_{\sigma\in\{\mathrm{forward},\mathrm{reverse}\}}
+\frac12
+\left\|
+\Phi_{\sigma,b,m}(\rho_{c,b,m})
+-\rho^{\mathrm{target}}_{c,b,m}
+\right\|_1
+\le C_Mb.
+}$$
+The same bound holds along arbitrary sequences
+$$b_n\downarrow0,\qquad
+|c_n|\le1,\qquad
+m_nb_n\le M.$$
+No convergence of  $c_n$  is needed.This includes sequences approaching either endpoint, sequences alternating between endpoints, and sequences with  $m_nb_n\to0$ .The additional exact finite-copy sign-label reduction in the physical binary experiment is logically separate from this one-qubit estimate. Its use is legitimate provided its exact unitary equivalence is retained as an independently established premise. The uniform Schur result itself does not require that reduction.7. Required amendments to the proofI recommend three small changes before treating the extension as a fully self-contained theorem.LocationAmendmentConditional vacuum casesSpecify that  $l=0$  makes the binomial and Poisson excitation states vacuum, not necessarily the final target coherent state.Reverse channelExplicitly define the CPTP extension of the inverse embedding on the oscillator orthogonal complement.Uniform theoremState  $0<b\le1/4$ ,  $mb\le M$ , and that  $C_M$  is independent of  $c,m,b$ .There is no need to amend the density-ratio inequality or its constants.Final verdict: approve the uniform closed-unit-disk extension.The substantive mathematical achievement is the  $L^2(Q)$  density-ratio control, which upgrades the coherent excitation approximation to  $O_M(b)$ , together with the relative spectral estimate
+$$p=b|c|^2(1+O(b)).$$
+Together they remove all endpoint singularities and all lower-intensity restrictions.The conclusion is stronger than pointwise continuity in  $c$ : it is a genuinely uniform channel theorem, with the same hypothesis-independent channels and constants over the entire closed disk.

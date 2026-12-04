@@ -1,0 +1,63 @@
+**Lemma 253.1 (Uniform spectral and Schur-count bounds).** Write $d=1-|c|^2$, $q=\lambda_-(M_{c,b})$, $r=q/(1-q)$ and let $p$ be the squared second coordinate of the normalized top eigenvector, whose first coordinate is positive. Then
+
+$$
+\begin{aligned}
+q&=\frac{1-\sqrt{1-4b(1-b)d}}2,&0\le q&\le b,\\
+q(1-q)&=b(1-b)d,&|q-bd|&\le2b^2d,\\
+p&=\frac{b-q}{1-2q}
+=\frac{b|c|^2(1-b)}{(1-b-q)(1-2q)},&0\le p&\le b,\\
+|p-b|c|^2|&\le Cb^2|c|^2.
+\end{aligned}
+\tag{253.1}
+$$
+
+The constant $C$ is absolute. The actual Schur count $K$ obeys
+
+$$
+\mathbb E K\le\frac{mq}{1-r}\le Cmb,\qquad
+d_{\rm TV}(\mathcal L(K),\operatorname{Pois}(mbd))\le C_Mb.
+\tag{253.2}
+$$
+
+*Proof.* The characteristic equation gives $q= b(1-b)d/(1-q)$ and $q-bd=bd(q-b)/(1-q)$. The spectral projection onto the top eigenvector gives $p=(b-q)/(1-2q)$; substituting the characteristic equation gives the second formula. Both denominator factors there are at least $1/2$. Their product differs from $1-b$ by $O(b)$, uniformly, which proves the relative error. The inequality $p\le b$ is equivalent to $q(1-2b)\ge0$. At $c=0$ the exact values are $(q,p)=(b,0)$; at $|c|=1$ they are $(0,b)$.
+
+Use one fixed Schur transform, without diagonalizing the input as an operation:
+
+$$
+(\mathbb C^2)^{\otimes m}=\bigoplus_{k=0}^{\lfloor m/2\rfloor}
+\operatorname{Sym}^{m-2k}(\mathbb C^2)\otimes\mathbb C^{D_{m,k}},\qquad
+D_{m,k}=\binom mk-\binom m{k-1}.
+\tag{253.3}
+$$
+
+For $m\ge1$, $q>0$ and $l=m-2k$, its count mass is
+
+$$
+w_m(k)=D_{m,k}(1-q)^{m-k}q^k\sum_{j=0}^{l}r^j.
+\tag{253.4}
+$$
+
+Relative to $B_k=\Pr\{\operatorname{Bin}(m,q)=k\}$ on this range, the ratio is
+
+$$
+\frac{w_m(k)}{B_k}=\left(1-\frac{k}{m-k+1}\right)\sum_{j=0}^{l}r^j,
+\qquad
+\left|\frac{w_m(k)}{B_k}-1\right|\le\frac{2k}{m}+\frac r{1-r}.
+\tag{253.5}
+$$
+
+The binomial mass beyond $m/2$ is at most $2q$ by Markov's inequality. Summing (253.5) gives $d_{\rm TV}(w_m,\operatorname{Bin}(m,q))\le Cq$. Also $w_m(k)\le B_k/(1-r)$, giving the first moment. Bernoulli-to-Poisson coupling costs at most $mq^2$, and Poisson addition bounds the change of mean by $|mq-mbd|\le2mb^2d$. As $mb\le M$, these prove (253.2). If $q=0$, the count is exactly zero; if $m=0$, all registers are vacuum. These cases satisfy the same bounds directly. $\square$
+
+The normalized spin state in sector $k$ is the rotation of $\sum_{j=0}^l r^j|j;l\rangle\langle j;l|/\sum_{j=0}^l r^j$, with a maximally mixed multiplicity factor. Its half-trace distance to the top tensor vector $v_c^{\otimes l}$ is at most $r/(1-r)\le Cb$. The vector $v_c$ has coordinates $\sqrt{1-p},e^{i\arg c}\sqrt p$; at $c=0$ the second coordinate is zero and no phase is needed.
+
+Define $V_l$ by sending the fixed symmetric excitation basis $|j;l\rangle$, $0\le j\le l$, to the oscillator number basis $|j\rangle$. The forward channel $\mathcal F_m$ resolves the Schur sector, discards the multiplicity, retains $k$ as its classical count, and applies $V_l$ to the spin. It dephases the sector register on arbitrary inputs. No operation uses $c$ or its eigenbasis.
+
+For the reverse channel, first dephase/read the count. If $0\le k\le\lfloor m/2\rfloor$, let $\Pi_l=V_lV_l^*$ and send an oscillator input $Z$ to
+
+$$
+V_l^*\Pi_l Z\Pi_l V_l+\operatorname{Tr}((I-\Pi_l)Z)\tau_l,
+\tag{253.6}
+$$
+
+where $\tau_l$ is any fixed normalized spin state. Tensor with $I_{D_{m,k}}/D_{m,k}$ and undo the Schur transform. An out-of-range count is reset to any fixed normalized $m$-qubit state. These compression-and-reset operations define a CPTP map on the full input space, including oscillator tails. On the Schur-embedded outputs of the tensor family the resets have zero mass and the multiplicity is exactly restored, proving (252.3). This is a left inverse on that family, not a claim of reversibility on arbitrary $m$-qubit states.
+

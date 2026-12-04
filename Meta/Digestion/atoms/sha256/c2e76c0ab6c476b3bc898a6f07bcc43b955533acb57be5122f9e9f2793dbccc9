@@ -1,0 +1,13 @@
+**Proposition 256.1 (Uniform intensity transfer away from zero).** For $x,y\ge\varepsilon>0$ and all $|c|\le1$,
+
+$$
+\mathsf T(L_c(x),L_c(y))
+\le |x-y|+|\sqrt x-\sqrt y|
+\le\left(1+\frac1{2\sqrt\varepsilon}\right)|x-y|.
+\tag{256.1}
+$$
+
+Consequently on each fixed compact neighborhood of $\ell>0$, the two physical comparisons in Corollary 255.2 have absolute error $C(b+|Nb-\ell|)$ in both directions. The physical reverse deficiency differs from $\delta(\ell)$ of §245 by at most this order, and every fixed-prior optimal binary testing risk has the same absolute stability bound. Parameters $\eta,t$ in this last comparison are held identical in the compared finite and intensity models.
+
+*Proof.* Poisson addition couples the count laws with error at most $(1-|c|^2)|x-y|$. The coherent amplitudes have the same phase and differ by at most $|\sqrt x-\sqrt y|$, so (254.5), the pure-state bound and the tensor-product triangle inequality give (256.1). The identity map on the common count/oscillator space works in either direction. Compose these maps with Corollary 255.2. For deficiency, compose an arbitrarily near-optimal reconstruction channel with the simulation maps on both sides; contraction and the triangle inequality give both inequalities comparing the two infima. A test composed with a simulation map changes each conditional probability by at most its half-trace error, so the prior-weighted risk has the same bound. $\square$
+

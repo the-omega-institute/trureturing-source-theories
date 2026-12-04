@@ -1,0 +1,37 @@
+Linear finite-size error for the physical binary critical window
+
+Fix 0<eta<1 and 0<t<=1/2 as in decision-transfer.txt and a finite M>0. Write x=N b. When 0<x<=M, both physical N-copy binary experiments admit hypothesis-independent CPTP maps in both directions to their corresponding Poisson–coherent binary experiments at intensity x. In half trace norm the maximum error under the two hypotheses is at most C_M b. Consequently, for any fixed ell>0 and x in a compact neighborhood of ell, one may use the limiting experiment at intensity ell with error at most C (b+|x-ell|). The reverse-deficiency and any fixed-prior optimal binary-risk errors satisfy the same bounds with enlarged constants. All label strings contribute, including those with an empty sign group.
+
+1. One spin block
+
+For a fixed c among 0, eta, it and -it, take m with m b<=M. At m=0 use the vacuum and count zero. For m>=1 let q=lambda_-(M_c), r=q/(1-q), l=m-2k in the Schur block of label k, and p be the squared modulus of the second coordinate of the top eigenvector of M_c. Then q=b(1-|c|^2)+O(b^2), p=b|c|^2+O(b^2), and the second coordinate has phase arg c when c is nonzero. The spin-count argument of quantitative-channels.txt gives O(b) total variation from Pois(m b(1-|c|^2)), and its first moment is at most m q/(1-r) <= C m b. The trace cost to replace the spin state by its top rank-one vector is at most r/(1-r)=O(b), uniformly in k.
+
+For l>=1 let P be Bin(l,p) and Q be Pois(lambda), where lambda=l p<=C_M. Take p<=1/2 and first assume p>0. For a nonnegative integer j put A_j=(l)_j/l^j on j<=l and zero otherwise. The exact density ratio on the entire Poisson support is
+  P_j/Q_j = A_j exp(l(log(1-p)+p)) (1-p)^(-j).
+The product bound 1-A_j <= j(j-1)/(2l) holds on j<=l by summing the deficits of its factors. For j>l the right side is at least one. The bounds -log(1-p)<=2p and 0<=-log(1-p)-p<=p^2 follow by integrating the logarithm derivative. Therefore
+  |P_j/Q_j-1| <= exp(2p j) [j(j-1)/(2l) + l p^2 + 2p j].
+For a Poisson J of mean lambda, exponential tilting gives
+  E[e^(4pJ) (J)_a] = exp(lambda(e^(4p)-1)) (lambda e^(4p))^a
+for a=0,1,2,3,4, by summing the Poisson series. Using J^2=(J)_2+(J)_1 and J^2(J-1)^2=(J)_4+4(J)_3+2(J)_2, the expected square of the density-ratio error is at most
+  C_M [lambda^2/l^2 + (l p^2)^2 + p^2(lambda+lambda^2)] <= C'_M p^2.
+Thus the norm distance of the excitation-number vectors with square-root binomial and Poisson coefficients and identical phases j arg c is at most C_M p. Indeed (sqrt z-1)^2<= (z-1)^2 for all z>=0. The vector with Poisson coefficients is coherent, of amplitude sqrt(l p) exp(i arg c). For l=0 or p=0 both corresponding states are exactly vacuum and the estimate holds directly.
+
+For c nonzero the difference in amplitude modulus from sqrt(m b)|c| is bounded by
+  |l p-m b |c|^2|/(sqrt(m b)|c|)
+  <= C_c (m b^2+k b)/sqrt(m b).
+The spin-count first moment gives an averaged bound O(b sqrt(m b)) <= O_M(b), including m b tending to zero. Along the same radial line the norm distance between the coherent vectors is at most this amplitude difference by their overlap formula. Half trace distance for pure states is bounded by the vector norm difference. For c=0 both states have zero amplitude. Averaging the spin estimates, then replacing the spin count law, proves half trace error O_M(b) for the joint Poisson and coherent output of the usual Schur channel. Its physical-family left inverse gives the same reverse bound.
+
+2. Exact elimination of random sign lengths in the binary comparison
+
+Condition on the entire ancillary physical label string, and let m be its number of positive signs. Apply the previous result separately with lengths m and N-m, without replacing m by N/2. The total Poisson means are x u and x v with u=1-eta^2 and v=1-t^2. Under either hypothesis the split given total count j is Bin(j,m/N), also when m=0 or m=N.
+
+The original two-mode coherent vectors have displacement pairs
+  z_0=eta (sqrt(m b), sqrt((N-m)b)),
+  z_1=it (sqrt(m b), -sqrt((N-m)b)).
+Their distance squared is x(eta^2+t^2), independently of m. The inner product phase can depend on m. A phase choice of the second pure vector makes the overlap real and positive and has no effect on its density operator. For a binary family the phase-adjusted Gram matrix now depends only on x, so the conditional coherent states can be converted exactly to one pair of qubit states and restored by an isometry chosen using only the known parameters and sampled string. The oscillator-to-qubit channel projects onto the appropriate two-vector span, applies the isometry there, and maps the orthogonal complement to a fixed qubit state.
+
+In the forward map combine counts and discard the uniform string after the conditional reduction. In the reverse map sample the actual uniform string, split the total count with that string's m/N, recover the conditional coherent modes by the Gram isometry, apply the two inverse Schur channels, and permute the systems back into their sampled order. The total count and qubit pairs after the forward conditional reductions are independent of the sampled string, under either hypothesis. The reconstructed exact conditional approximants therefore coincide with the ones estimated in Section 1. Tensor-product and classical averaging contraction give error at most 2 C_M b, without a random-size fluctuation penalty. The grouped experiment applies Section 1 with m=N and has an independently restorable label.
+
+3. Changing intensity
+
+The count laws vary at most by max(u,v,1)|x-ell| by Poisson addition. One can realize both pure binary pairs by their coherent displacements at fixed symmetric sign split, whose trace errors are bounded by a constant times |sqrt(x)-sqrt(ell)|. With ell>0 fixed this is O(|x-ell|). Reverse-deficiency stability and test-risk stability follow by composing the resulting forward and reverse channels and using half-trace contraction. This gives the announced error. The binary Gram step uses the fact that a single overlap phase can be removed. Extension to more hypotheses requires separate control of their full Gram matrices.

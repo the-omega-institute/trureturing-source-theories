@@ -1,0 +1,50 @@
+**Lemma 254.1 (Linear coherent excitation approximation).** For $l\ge1$, $0\le p\le1/4$ and $lp\le M$, the excitation vectors with square-root binomial and Poisson coefficients and the same phases $j\vartheta$ have norm difference at most $C_Mp$.
+
+*Proof.* For $p>0$ put $P_j=\Pr\{\operatorname{Bin}(l,p)=j\}$, $Q_j=\Pr\{\operatorname{Pois}(\lambda)=j\}$, $\lambda=lp$, and $A_j=(l)_j/l^j$ for $j\le l$, $A_j=0$ otherwise. On the whole Poisson support,
+
+$$
+R_j=\frac{P_j}{Q_j}=A_j e^{l(\log(1-p)+p)}(1-p)^{-j},\qquad
+|R_j-1|\le e^{2pj}\left[\frac{j(j-1)}{2l}+lp^2+2pj\right].
+\tag{254.1}
+$$
+
+Indeed $1-A_j\le j(j-1)/(2l)$ by the product deficit bound, including $j>l$, while $-\log(1-p)\le2p$ and $0\le-\log(1-p)-p\le p^2$. For $J\sim Q$,
+
+$$
+\mathbb E[e^{4pJ}(J)_a]=e^{\lambda(e^{4p}-1)}(\lambda e^{4p})^a.
+\tag{254.2}
+$$
+
+Using $J^2=(J)_2+(J)_1$ and $(J)_2^2=(J)_4+4(J)_3+2(J)_2$, squaring (254.1) and applying (254.2) gives
+
+$$
+\mathbb E_Q(R_J-1)^2
+\le C_M\left[\frac{\lambda^2}{l^2}+(lp^2)^2+p^2(\lambda+\lambda^2)\right]
+\le C'_M p^2.
+\tag{254.3}
+$$
+
+Here $\lambda=lp\le M$, with no lower bound on $\lambda$; in particular one does not need $\lambda\le Mb$. Since $(\sqrt R-1)^2\le(R-1)^2$, the squared vector difference is at most (254.3). At $p=0$ both vectors are vacuum. $\square$
+
+*Proof of Theorem 252.1.* In sector $k$, Lemma 254.1 approximates $V_lv_c^{\otimes l}$ by the coherent vector of amplitude $\sqrt{lp}e^{i\arg c}$ with error $C_Mp\le C_Mb$. At $l=0$ both of these intermediate vectors are vacuum. The final target amplitude $\sqrt{mb}c$ need not be zero at $l=0$; it still requires the following comparison.
+
+For $m>0$, $c\ne0$, (253.1) and $l=m-2k$ give
+
+$$
+\left|\sqrt{lp}-\sqrt{mb}|c|\right|
+\le\frac{|lp-mb|c|^2|}{\sqrt{mb}|c|}
+\le C|c|\frac{mb^2+kb}{\sqrt{mb}}.
+\tag{254.4}
+$$
+
+The factor is $|c|$, with no reciprocal dependence on $|c|$. Averaging over the actual count law and using (253.2) bounds this by $Cb\sqrt{mb}\le C_Mb$. At $c=0$ or $m=0$ both relevant amplitudes vanish. At $|c|=1$, $k=0$, $p=b$ and the amplitude difference is exactly zero. For coherent vectors on one radial line,
+
+$$
+\big\||z\rangle-|w\rangle\big\|^2=2(1-e^{-|z-w|^2/2})\le|z-w|^2;
+\tag{254.5}
+$$
+
+pure-state half-trace distance is bounded by this vector norm. Thus the averaged final amplitude error is $C_Mb$, also in the $l=0$ sectors and as $mb\downarrow0$.
+
+First remove the thermal part at cost $Cb$, then apply Lemma 254.1 and (254.4), replacing every conditional spin state by the same final coherent state. Finally replace the count distribution using (253.2). These operations prove the forward bound with a constant depending only on $M$. Apply the CPTP map $\mathcal G_m$ to the forward comparison and use (252.3) to prove the reverse bound by contraction. All estimates hold on the stated full interval $0<b\le1/4$. $\square$
+

@@ -3911,3 +3911,203 @@ This is a repository-derived ordinary mathematical proof, using standard Schur�
 The scope is the fixed binary physical family with $0<\eta<1$, $0<t\le1/2$, $Nb\to\ell\in(0,\infty)$. Quantitative finite-size channels and the later linear-rate draft are reserved for a separate increment; neither is an input to these claims. General Petz $C(2)$/$C(3)$, arbitrary three-state comparisons, simultaneous variation of $\eta,t$, unrestricted collective Petz statements and the other outstanding targets in §244 remain open here. No Lean-kernel verification, frozen coverage or official formal acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 252. Uniform linear Schur comparison on the closed parameter disk
+
+This increment strengthens the fixed-intensity comparison of §§245–251, published in Theory PR #397 at `71adfb3fad6e191ad7a24f807b6e26fe888e9323`. It supplies quantitative channels; the earlier statements that these rates were deferred refer to that earlier increment. All earlier manuscript bytes and claim numbering remain in place. Put $\mathsf T(A,B)=\|A-B\|_1/2$ and, for $0<b\le1/4$ and $|c|\le1$, set
+
+$$
+M_{c,b}=\begin{pmatrix}1-b&\bar c\sqrt{b(1-b)}\\c\sqrt{b(1-b)}&b\end{pmatrix},\qquad
+L_c(x)=\operatorname{Pois}(x(1-|c|^2))\otimes|\sqrt x\,c\rangle\langle\sqrt x\,c|.
+\tag{252.1}
+$$
+
+The count and oscillator factors in $L_c(x)$ are independent; coherent vectors use the convention of §246. An empty tensor power has its unique state.
+
+**Theorem 252.1 (One channel pair, uniform linear absolute error).** There are CPTP maps $\mathcal F_m$ from $m$ qubits to a count register and one oscillator, and $\mathcal G_m$ in the reverse direction, independent of $c$, such that for every finite $M>0$ there is $C_M<\infty$ with
+
+$$
+\begin{aligned}
+\mathsf T(\mathcal F_m(M_{c,b}^{\otimes m}),L_c(mb))&\le C_M b,\\
+\mathsf T(\mathcal G_m(L_c(mb)),M_{c,b}^{\otimes m})&\le C_M b
+\end{aligned}
+\tag{252.2}
+$$
+
+simultaneously for all $0<b\le1/4$, integers $m\ge0$ with $mb\le M$, and $|c|\le1$. The same maps work on the entire disk at fixed $m,b$ (indeed the construction below depends only on $m$). Their physical-family left-inverse identity is
+
+$$
+\mathcal G_m\mathcal F_m(M_{c,b}^{\otimes m})=M_{c,b}^{\otimes m}.
+\tag{252.3}
+$$
+
+No lower bound on $|c|$, $mb$, $1-|c|^2$, or a positive eigenvalue is imposed. In particular (252.2) holds along arbitrary varying sequences $c$, without convergence of $c$, and includes the diagonal case $c=0$ and the rank-one boundary $|c|=1$.
+
+## 253. Fixed Schur channels, count control and the inverse extension
+
+**Lemma 253.1 (Uniform spectral and Schur-count bounds).** Write $d=1-|c|^2$, $q=\lambda_-(M_{c,b})$, $r=q/(1-q)$ and let $p$ be the squared second coordinate of the normalized top eigenvector, whose first coordinate is positive. Then
+
+$$
+\begin{aligned}
+q&=\frac{1-\sqrt{1-4b(1-b)d}}2,&0\le q&\le b,\\
+q(1-q)&=b(1-b)d,&|q-bd|&\le2b^2d,\\
+p&=\frac{b-q}{1-2q}
+=\frac{b|c|^2(1-b)}{(1-b-q)(1-2q)},&0\le p&\le b,\\
+|p-b|c|^2|&\le Cb^2|c|^2.
+\end{aligned}
+\tag{253.1}
+$$
+
+The constant $C$ is absolute. The actual Schur count $K$ obeys
+
+$$
+\mathbb E K\le\frac{mq}{1-r}\le Cmb,\qquad
+d_{\rm TV}(\mathcal L(K),\operatorname{Pois}(mbd))\le C_Mb.
+\tag{253.2}
+$$
+
+*Proof.* The characteristic equation gives $q= b(1-b)d/(1-q)$ and $q-bd=bd(q-b)/(1-q)$. The spectral projection onto the top eigenvector gives $p=(b-q)/(1-2q)$; substituting the characteristic equation gives the second formula. Both denominator factors there are at least $1/2$. Their product differs from $1-b$ by $O(b)$, uniformly, which proves the relative error. The inequality $p\le b$ is equivalent to $q(1-2b)\ge0$. At $c=0$ the exact values are $(q,p)=(b,0)$; at $|c|=1$ they are $(0,b)$.
+
+Use one fixed Schur transform, without diagonalizing the input as an operation:
+
+$$
+(\mathbb C^2)^{\otimes m}=\bigoplus_{k=0}^{\lfloor m/2\rfloor}
+\operatorname{Sym}^{m-2k}(\mathbb C^2)\otimes\mathbb C^{D_{m,k}},\qquad
+D_{m,k}=\binom mk-\binom m{k-1}.
+\tag{253.3}
+$$
+
+For $m\ge1$, $q>0$ and $l=m-2k$, its count mass is
+
+$$
+w_m(k)=D_{m,k}(1-q)^{m-k}q^k\sum_{j=0}^{l}r^j.
+\tag{253.4}
+$$
+
+Relative to $B_k=\Pr\{\operatorname{Bin}(m,q)=k\}$ on this range, the ratio is
+
+$$
+\frac{w_m(k)}{B_k}=\left(1-\frac{k}{m-k+1}\right)\sum_{j=0}^{l}r^j,
+\qquad
+\left|\frac{w_m(k)}{B_k}-1\right|\le\frac{2k}{m}+\frac r{1-r}.
+\tag{253.5}
+$$
+
+The binomial mass beyond $m/2$ is at most $2q$ by Markov's inequality. Summing (253.5) gives $d_{\rm TV}(w_m,\operatorname{Bin}(m,q))\le Cq$. Also $w_m(k)\le B_k/(1-r)$, giving the first moment. Bernoulli-to-Poisson coupling costs at most $mq^2$, and Poisson addition bounds the change of mean by $|mq-mbd|\le2mb^2d$. As $mb\le M$, these prove (253.2). If $q=0$, the count is exactly zero; if $m=0$, all registers are vacuum. These cases satisfy the same bounds directly. $\square$
+
+The normalized spin state in sector $k$ is the rotation of $\sum_{j=0}^l r^j|j;l\rangle\langle j;l|/\sum_{j=0}^l r^j$, with a maximally mixed multiplicity factor. Its half-trace distance to the top tensor vector $v_c^{\otimes l}$ is at most $r/(1-r)\le Cb$. The vector $v_c$ has coordinates $\sqrt{1-p},e^{i\arg c}\sqrt p$; at $c=0$ the second coordinate is zero and no phase is needed.
+
+Define $V_l$ by sending the fixed symmetric excitation basis $|j;l\rangle$, $0\le j\le l$, to the oscillator number basis $|j\rangle$. The forward channel $\mathcal F_m$ resolves the Schur sector, discards the multiplicity, retains $k$ as its classical count, and applies $V_l$ to the spin. It dephases the sector register on arbitrary inputs. No operation uses $c$ or its eigenbasis.
+
+For the reverse channel, first dephase/read the count. If $0\le k\le\lfloor m/2\rfloor$, let $\Pi_l=V_lV_l^*$ and send an oscillator input $Z$ to
+
+$$
+V_l^*\Pi_l Z\Pi_l V_l+\operatorname{Tr}((I-\Pi_l)Z)\tau_l,
+\tag{253.6}
+$$
+
+where $\tau_l$ is any fixed normalized spin state. Tensor with $I_{D_{m,k}}/D_{m,k}$ and undo the Schur transform. An out-of-range count is reset to any fixed normalized $m$-qubit state. These compression-and-reset operations define a CPTP map on the full input space, including oscillator tails. On the Schur-embedded outputs of the tensor family the resets have zero mass and the multiplicity is exactly restored, proving (252.3). This is a left inverse on that family, not a claim of reversibility on arbitrary $m$-qubit states.
+
+## 254. A squared density-ratio estimate and the final amplitude
+
+**Lemma 254.1 (Linear coherent excitation approximation).** For $l\ge1$, $0\le p\le1/4$ and $lp\le M$, the excitation vectors with square-root binomial and Poisson coefficients and the same phases $j\vartheta$ have norm difference at most $C_Mp$.
+
+*Proof.* For $p>0$ put $P_j=\Pr\{\operatorname{Bin}(l,p)=j\}$, $Q_j=\Pr\{\operatorname{Pois}(\lambda)=j\}$, $\lambda=lp$, and $A_j=(l)_j/l^j$ for $j\le l$, $A_j=0$ otherwise. On the whole Poisson support,
+
+$$
+R_j=\frac{P_j}{Q_j}=A_j e^{l(\log(1-p)+p)}(1-p)^{-j},\qquad
+|R_j-1|\le e^{2pj}\left[\frac{j(j-1)}{2l}+lp^2+2pj\right].
+\tag{254.1}
+$$
+
+Indeed $1-A_j\le j(j-1)/(2l)$ by the product deficit bound, including $j>l$, while $-\log(1-p)\le2p$ and $0\le-\log(1-p)-p\le p^2$. For $J\sim Q$,
+
+$$
+\mathbb E[e^{4pJ}(J)_a]=e^{\lambda(e^{4p}-1)}(\lambda e^{4p})^a.
+\tag{254.2}
+$$
+
+Using $J^2=(J)_2+(J)_1$ and $(J)_2^2=(J)_4+4(J)_3+2(J)_2$, squaring (254.1) and applying (254.2) gives
+
+$$
+\mathbb E_Q(R_J-1)^2
+\le C_M\left[\frac{\lambda^2}{l^2}+(lp^2)^2+p^2(\lambda+\lambda^2)\right]
+\le C'_M p^2.
+\tag{254.3}
+$$
+
+Here $\lambda=lp\le M$, with no lower bound on $\lambda$; in particular one does not need $\lambda\le Mb$. Since $(\sqrt R-1)^2\le(R-1)^2$, the squared vector difference is at most (254.3). At $p=0$ both vectors are vacuum. $\square$
+
+*Proof of Theorem 252.1.* In sector $k$, Lemma 254.1 approximates $V_lv_c^{\otimes l}$ by the coherent vector of amplitude $\sqrt{lp}e^{i\arg c}$ with error $C_Mp\le C_Mb$. At $l=0$ both of these intermediate vectors are vacuum. The final target amplitude $\sqrt{mb}c$ need not be zero at $l=0$; it still requires the following comparison.
+
+For $m>0$, $c\ne0$, (253.1) and $l=m-2k$ give
+
+$$
+\left|\sqrt{lp}-\sqrt{mb}|c|\right|
+\le\frac{|lp-mb|c|^2|}{\sqrt{mb}|c|}
+\le C|c|\frac{mb^2+kb}{\sqrt{mb}}.
+\tag{254.4}
+$$
+
+The factor is $|c|$, with no reciprocal dependence on $|c|$. Averaging over the actual count law and using (253.2) bounds this by $Cb\sqrt{mb}\le C_Mb$. At $c=0$ or $m=0$ both relevant amplitudes vanish. At $|c|=1$, $k=0$, $p=b$ and the amplitude difference is exactly zero. For coherent vectors on one radial line,
+
+$$
+\big\||z\rangle-|w\rangle\big\|^2=2(1-e^{-|z-w|^2/2})\le|z-w|^2;
+\tag{254.5}
+$$
+
+pure-state half-trace distance is bounded by this vector norm. Thus the averaged final amplitude error is $C_Mb$, also in the $l=0$ sectors and as $mb\downarrow0$.
+
+First remove the thermal part at cost $Cb$, then apply Lemma 254.1 and (254.4), replacing every conditional spin state by the same final coherent state. Finally replace the count distribution using (253.2). These operations prove the forward bound with a constant depending only on $M$. Apply the CPTP map $\mathcal G_m$ to the forward comparison and use (252.3) to prove the reverse bound by contraction. All estimates hold on the stated full interval $0<b\le1/4$. $\square$
+
+## 255. Exact physical flag equivalence before approximation
+
+**Proposition 255.1 (Finite physical unitary and both flag laws).** For the original binary physical pair of §245, with $P=M_{\eta,b}$, $Q=M_{0,b}$, $0<\eta<1$ and $0<t\le1/2$, the original experiment is exactly equivalent to $(P,M_{it,b})$, and the grouped experiment to $(P,Q)$, at each finite copy number. The maps below restore the complete physical label law and its conditional qubits.
+
+*Proof.* Put $a=1-b$, $x_b=\sqrt{ab}$. The original states and the grouped states are respectively
+
+$$
+\rho=\bigoplus_{j=\pm1,k=0,1}\tfrac14P,\quad
+\sigma=\bigoplus_{j,k}\tfrac14M_{i j(-1)^k t,b};\qquad
+\rho_T=\bigoplus_{k=0,1}\tfrac12P,\quad
+\sigma_T=\bigoplus_k\tfrac12Q.
+\tag{255.1}
+$$
+
+Let $R$ be a real determinant-one orthogonal matrix diagonalizing $P$, larger eigenvalue first. Such a choice exists since $P$ is real symmetric and its spectral gap is positive. Set $d_b=(R^*QR)_{01}\in\mathbb R$ and $z_\pm=d_b\mp itx_b$. Since $R^*YR=Y$, these are the off-diagonal entries of $R^*M_{\pm it,b}R$, and their diagonals agree. With
+
+$$
+W_b=R\operatorname{diag}(1,z_-/z_+)R^*,\qquad H_+=I,\quad H_-=W_b,
+\tag{255.2}
+$$
+
+$|z_-/z_+|=1$, $W_bPW_b^*=P$, and $W_bM_{-it,b}W_b^*=M_{it,b}$. The last identity follows because the transformed off-diagonal is $z_-\overline{z_-/z_+}=z_+$. In the degenerate case that the two sign matrices coincide, use the identity instead.
+
+Read/dephase the actual flags, compute $h=j(-1)^k$, apply $H_h$ and discard them. Conversely sample $h,k$ independently and fairly, put $j=h(-1)^k$, and apply $H_h^*$ before outputting the flags and qubit. The output weights are exactly $1/4$ and its conditional states are precisely (255.1) under both hypotheses. For the grouped pair discard or independently sample its fair $k$ flag. The tensor products of these CPTP maps give the asserted exact equivalences for every $N$. They use the known family parameters, and a single map works for both hypotheses. $\square$
+
+**Corollary 255.2 (Linear physical comparison).** Let $x=Nb\le M$. Each physical $N$-copy binary experiment is within $C_Mb$ in both directional deficiencies of its Poisson–coherent pair at intensity $x$: the original pair $(L_\eta(x),L_{it}(x))$ and the grouped pair $(L_\eta(x),L_0(x))$. These pairs are exactly equivalent to the count-and-qubit models of (245.5) with $\ell=x$.
+
+*Proof.* Compose Proposition 255.1 with Theorem 252.1 and its reverse map. For each binary coherent pair, its span is isometric, after an irrelevant vector phase choice, to the qubit pair with the same overlap modulus. The original modulus is $e^{-x(\eta^2+t^2)/2}$ and the grouped modulus $e^{-x\eta^2/2}$, exactly (245.5). Compress to the span and reset its orthogonal complement to define the forward CPTP map; embed by the inverse span isometry for the reverse. Retain the independent count. This proves exact equivalence to the stated limiting models. No random sign-group size is replaced by $N/2$ and no label string is omitted. The uniform Schur estimates also apply when the specified physical parameters vary; constants require no positive eigenvalue floor. $\square$
+
+## 256. Intensity Lipschitz transfer and statistical errors
+
+**Proposition 256.1 (Uniform intensity transfer away from zero).** For $x,y\ge\varepsilon>0$ and all $|c|\le1$,
+
+$$
+\mathsf T(L_c(x),L_c(y))
+\le |x-y|+|\sqrt x-\sqrt y|
+\le\left(1+\frac1{2\sqrt\varepsilon}\right)|x-y|.
+\tag{256.1}
+$$
+
+Consequently on each fixed compact neighborhood of $\ell>0$, the two physical comparisons in Corollary 255.2 have absolute error $C(b+|Nb-\ell|)$ in both directions. The physical reverse deficiency differs from $\delta(\ell)$ of §245 by at most this order, and every fixed-prior optimal binary testing risk has the same absolute stability bound. Parameters $\eta,t$ in this last comparison are held identical in the compared finite and intensity models.
+
+*Proof.* Poisson addition couples the count laws with error at most $(1-|c|^2)|x-y|$. The coherent amplitudes have the same phase and differ by at most $|\sqrt x-\sqrt y|$, so (254.5), the pure-state bound and the tensor-product triangle inequality give (256.1). The identity map on the common count/oscillator space works in either direction. Compose these maps with Corollary 255.2. For deficiency, compose an arbitrarily near-optimal reconstruction channel with the simulation maps on both sides; contraction and the triangle inequality give both inequalities comparing the two infima. A test composed with a simulation map changes each conditional probability by at most its half-trace error, so the prior-weighted risk has the same bound. $\square$
+
+## 257. Quantitative input attribution and exact scope
+
+The source inputs are the owner's [linear-rate.txt](../next-petz-uniform-linear-rate-20261204/linear-rate.txt), [uniform-linear-rate.txt](../next-petz-uniform-linear-rate-20261204/uniform-linear-rate.txt), and the exact finite unitary in §2 of [physical-limit-proof.txt](../next-petz-uniform-linear-rate-20261204/physical-limit-proof.txt). The supplied Pro [linear audit](../next-petz-uniform-linear-rate-20261204/oracle-linear-audit.txt) approves the linear argument with exposition repairs; the separate [uniform audit](../next-petz-uniform-linear-rate-20261204/oracle-uniform-audit.txt) approves the full closed-disk extension with the intermediate-vacuum and inverse-extension amendments. Those amendments are explicit above. One incidental inequality in the uniform audit reads $lp\le Mb$; the proof here uses the correct $lp\le mb\le M$, which is sufficient for its moment bound. Exact supplied bytes and hashes are retained in the accompanying manifest; these editorial proofs have not received a further Pro verdict.
+
+This is a repository-derived quantitative follow-up to PR #397, using standard Schur–Weyl decomposition, Poisson coupling and coherent-state geometry. The result is one channel pair with absolute $O_M(b)$ errors over the full closed disk, arbitrary $mb\le M$ and all $0<b\le1/4$, together with the actual finite flag unitary and local intensity transfer. The inverse claim is restricted to the Schur-embedded tensor family, with full-space CPTP resets. It includes varying $c$ and singular endpoints. The fixed-family strict testing gap and the iterated large-intensity exponent in §§249–250 keep their original scopes. No simultaneous unbounded-intensity rate, general Petz $C(2)$/$C(3)$ theorem, external priority, Lean verification, frozen coverage or official formal acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

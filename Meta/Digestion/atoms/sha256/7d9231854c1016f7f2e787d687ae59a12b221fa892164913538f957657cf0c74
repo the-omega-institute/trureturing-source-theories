@@ -1,0 +1,23 @@
+**Proposition 255.1 (Finite physical unitary and both flag laws).** For the original binary physical pair of §245, with $P=M_{\eta,b}$, $Q=M_{0,b}$, $0<\eta<1$ and $0<t\le1/2$, the original experiment is exactly equivalent to $(P,M_{it,b})$, and the grouped experiment to $(P,Q)$, at each finite copy number. The maps below restore the complete physical label law and its conditional qubits.
+
+*Proof.* Put $a=1-b$, $x_b=\sqrt{ab}$. The original states and the grouped states are respectively
+
+$$
+\rho=\bigoplus_{j=\pm1,k=0,1}\tfrac14P,\quad
+\sigma=\bigoplus_{j,k}\tfrac14M_{i j(-1)^k t,b};\qquad
+\rho_T=\bigoplus_{k=0,1}\tfrac12P,\quad
+\sigma_T=\bigoplus_k\tfrac12Q.
+\tag{255.1}
+$$
+
+Let $R$ be a real determinant-one orthogonal matrix diagonalizing $P$, larger eigenvalue first. Such a choice exists since $P$ is real symmetric and its spectral gap is positive. Set $d_b=(R^*QR)_{01}\in\mathbb R$ and $z_\pm=d_b\mp itx_b$. Since $R^*YR=Y$, these are the off-diagonal entries of $R^*M_{\pm it,b}R$, and their diagonals agree. With
+
+$$
+W_b=R\operatorname{diag}(1,z_-/z_+)R^*,\qquad H_+=I,\quad H_-=W_b,
+\tag{255.2}
+$$
+
+$|z_-/z_+|=1$, $W_bPW_b^*=P$, and $W_bM_{-it,b}W_b^*=M_{it,b}$. The last identity follows because the transformed off-diagonal is $z_-\overline{z_-/z_+}=z_+$. In the degenerate case that the two sign matrices coincide, use the identity instead.
+
+Read/dephase the actual flags, compute $h=j(-1)^k$, apply $H_h$ and discard them. Conversely sample $h,k$ independently and fairly, put $j=h(-1)^k$, and apply $H_h^*$ before outputting the flags and qubit. The output weights are exactly $1/4$ and its conditional states are precisely (255.1) under both hypotheses. For the grouped pair discard or independently sample its fair $k$ flag. The tensor products of these CPTP maps give the asserted exact equivalences for every $N$. They use the known family parameters, and a single map works for both hypotheses. $\square$
+
