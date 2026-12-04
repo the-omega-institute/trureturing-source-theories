@@ -1,0 +1,14 @@
+**Corollary 190.2 (Strict-margin transfer).** Fix $\eta>0$ and $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Every genuine datum (190.1) with $\Delta>0$ and $e^2/\Delta>6+\eta$ admits the compression above, using $D_*=2/3$, with
+$$
+0<\Delta_T\le\Delta,\qquad
+\frac{\|\rho_T-Y_T\|_1^2}{\Delta_T}>6+\eta/2.
+\tag{190.14}
+$$
+Indeed $e\le2$ implies $\Delta<4/(6+\eta)<2/3$. Contractivity of the actual decoder and $\mathcal D_\sigma(Y_T)=Y$ give
+$e_T\ge e-q>(\sqrt{6+\eta}-a)\sqrt\Delta>\sqrt{6+\eta/2}\sqrt\Delta>0$.
+If $\Delta_T=0$, Petz's supported equality theorem forces $\rho_T=Y_T$, a contradiction. Now divide using $\Delta_T\le\Delta$. No strict datum is asserted to exist.
+
+**Source-first interpretation and scope.** For a native supported pair and channel, first take its actual Stinespring lift $V$ into $R\otimes E$. Require (190.1) for those lifted states after an environment unitary identification $E=K\otimes L\otimes A$. Isometric functional calculus and $V^*(B\otimes I_E)V=\Phi^*(B)$ identify the lifted ordinary return with $VY_{\rm native}V^*$ and preserve both relative entropies and the residual norm. If a native reverse is needed, follow (190.9) by $W\mapsto V^*WV+\operatorname{Tr}[(I-VV^*)W]\sigma_{\rm native}$; its relevant inputs are supported in $\operatorname{ran}V$. Thus the marginal and score statements concern the original physical problem.
+
+The external ingredients are relative-entropy data processing, its supported Petz equality characterization, Pinsker, finite-dimensional packing, and matrix functional calculus as used in §§187–188. The log-partition tail estimate is derived above. The product separation of $C$ from $LA$ remains essential to this proof; genuine reference correlations across that split are outside the theorem. General coherent label sources, unrestricted above-six localization, existence of strict seeds, and $C(2)=6$ remain unresolved here. This one-copy estimate asserts no collective statistical equivalence at $N\Delta$ of constant order.
+

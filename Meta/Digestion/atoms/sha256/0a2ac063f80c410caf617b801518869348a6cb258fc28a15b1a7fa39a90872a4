@@ -1,0 +1,26 @@
+## 190. Loss-scale localization with arbitrary label-correlated reference states
+
+The bounded-core localization of §187 extends to a reference with arbitrary quantum conditional states correlated with the classical environment label. The conditional references may be mutually noncommuting, have different ranks, and have positive eigenvalues tending to zero. No comparison with a common density is assumed. This is an ordinary finite-dimensional theorem; no Lean verification or literature-priority claim is asserted. Logarithms are natural, trace norms are full, and inverses are support inverses.
+
+**Physical setting and exact budget.** Let $R=\mathbb C^2$, $\dim K=k$, $\dim L=\ell$, and $C=R\otimes K$. On $R\otimes(K\otimes L\otimes A)$ take the actual pair
+$$
+\rho=\sum_{j=1}^n\alpha_j\rho_j\otimes|j\rangle\langle j|,
+\qquad \sigma=\sigma_C\otimes\tau,
+\qquad \tau=\sum_j\beta_j S_j\otimes|j\rangle\langle j|.
+\tag{190.1}
+$$
+Here $\alpha,\beta$ are probability vectors with $\beta_j>0$, the $S_j$ are arbitrary densities on $L$, and $\operatorname{supp}\rho_j\subseteq\operatorname{supp}(\sigma_C\otimes S_j)$ whenever $\alpha_j>0$. Zero-reference labels have zero source weight and may first be removed. Set
+$$
+\begin{gathered}
+r=\operatorname{Tr}_{LA}\rho,\quad P=\operatorname{Tr}_K r,\quad Q=\operatorname{Tr}_K\sigma_C,\quad Z=r\otimes\tau,\\
+Y_C=\sqrt{\sigma_C}(Q^{-1/2}PQ^{-1/2}\otimes I_K)\sqrt{\sigma_C},
+\qquad Y=Y_C\otimes\tau,\qquad e=\|\rho-Y\|_1,\\
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)
+=\Delta_C+\delta,\quad \Delta_C=D(r\Vert\sigma_C)-D(P\Vert Q)\ge0,\\
+\delta=D(\rho\Vert Z)
+=D(\alpha\Vert\beta)+\sum_j\alpha_j D(\rho_j\Vert r\otimes S_j)\ge0.
+\end{gathered}
+\tag{190.2}
+$$
+Positivity puts every positive source block on $\operatorname{supp}(r\otimes S_j)$. Tensor and direct-sum logarithms prove these finite entropy identities even for singular $r,\sigma_C,S_j$. The state $Y$ is the actual ordinary return under $\operatorname{Tr}_{KLA}$. Neither $r,\sigma_C$ nor $P,Q$ need commute.
+

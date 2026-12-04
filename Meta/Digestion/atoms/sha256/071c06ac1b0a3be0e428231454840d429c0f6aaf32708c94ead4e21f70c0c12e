@@ -1,0 +1,120 @@
+**Theorem 190.1 (Arbitrary conditional-reference localization).** For every $a,D_*>0$, each pair (190.1) with $0\le\Delta\le D_*$ has an environment CPTP channel $T:KLA\to KLB$ such that $M=\operatorname{id}_R\otimes T$ preserves the retained partial trace for every input matrix. For the actual compressed pair $\rho_T=M\rho,\sigma_T=M\sigma$, its recomputed ordinary return $Y_T$, and the completed ordinary reference Petz decoder $\mathcal D_\sigma$ of $M$,
+$$
+\begin{gathered}
+q=\|\rho-\mathcal D_\sigma(\rho_T)\|_1\le a\sqrt\delta\le a\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\\
+Y_T=MY,\qquad \mathcal D_\sigma(Y_T)=Y,
+\qquad \Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q).
+\end{gathered}
+\tag{190.3}
+$$
+The dimension of $KLB$ is bounded solely by $a,D_*,k,\ell$. In particular it is independent of $n$, all positive spectral minima, the label probabilities and the loss scale. The channel may depend on the pair. The proof only needs $\delta\le D_*$.
+
+Here is an explicit sufficient dimension bound. Put $d=2k\ell$ and choose
+$$
+\begin{gathered}
+z=a/6,\quad \varepsilon=a/18,\quad D_0=\max\{1,72\sqrt{D_*}/a\},
+\quad T_0=2\sqrt{D_0}/\varepsilon,\\
+v_0=\max\{1,16d^2/\varepsilon^2,16dT_0/\varepsilon\},\\
+\gamma=\min\{1/2,a/(18\sqrt2\,\ell),\exp(-4T_0-2v_0)\},
+\quad u=\min\{1,a/(9\sqrt2)\},\quad \xi=\gamma u^2,\\
+J=\max\{3,\exp(1+6\sqrt{D_*}/z)\},\quad U=24J/z,\\
+N_F=1+\left\lceil(1+6U/z)^{d^2}\right\rceil,
+\qquad N_S=\left\lceil(1+4/\xi)^{\ell^2}\right\rceil.
+\end{gathered}
+\tag{190.4}
+$$
+Then $\dim(KLB)\le k\ell N_F N_S$, and also $\dim(KLB)\le k\ell n$. These are sufficient bounds, with no efficiency or optimality assertion. The cutoff $\gamma$ is chosen in the proof; it is not a spectral-floor hypothesis. At $\delta=0$, one cell gives dimension $k\ell$ and exact decoding.
+
+*Proof: a uniform low-spectrum lemma.* Let $Z_0$ be any density on a space of dimension at most $d$, and work on its support. Let complementary projections $\Pi,Q_0$ commute with $Z_0$, with $Q_0Z_0Q_0\le\gamma Q_0$. For every supported density $\rho_0$ with $D=D(\rho_0\Vert Z_0)\le D_0$, the constants (190.4) give
+$$
+\|(\rho_0-Z_0)-\Pi(\rho_0-Z_0)\Pi\|_1\le\varepsilon\sqrt D.
+\tag{190.5}
+$$
+Indeed, for any Hermitian contraction $V$ set $K_0=V-\Pi V\Pi$, so $\Pi K_0\Pi=0$ and $\|K_0\|\le2$. Define
+$F(t)=\log\operatorname{Tr}\exp(\log Z_0+tK_0)$ and its normalized Gibbs state $Z_t$. Duhamel differentiation gives
+$$
+F''(t)=\sum_{i,j}L(p_i,p_j)|(K_0)_{ij}|^2
+-(\operatorname{Tr}Z_tK_0)^2,
+\qquad L(x,y)=\int_0^1x^s y^{1-s}\,ds,
+\tag{190.6}
+$$
+in the eigenbasis of $Z_t$, with eigenvalues $p_i$.
+
+For $|t|\le T_0$, min-max eigenvalue comparison gives the partition function at least $e^{-2T_0}$. Write $v=|\log\gamma|/2-2T_0\ge v_0$. An eigenvalue of $\log Z_0+tK_0$ at most $(\log\gamma)/2$ has $p_i\le e^{-v}$. Every pair with a low index contributes at most $4L(e^{-v},1)\le4/v$. For a high eigenvector $w$, its $Q_0$-projected equation gives $\|Q_0w\|\le2T_0/v$: the $Q_0$ block is bounded above by $\log\gamma+2T_0$ and the off-diagonal block has norm at most $2T_0$. Since $\Pi K_0\Pi=0$, each high-high matrix element has modulus at most $8T_0/v$; its logarithmic mean is at most one. Thus
+$$
+0\le F''(t)\le\frac{4d^2}{v}+\frac{64d^2T_0^2}{v^2}
+\le\varepsilon^2/2.
+\tag{190.7}
+$$
+For $D>0$ choose $t=2\sqrt D/\varepsilon\le T_0$. From $D(\rho_0\Vert Z_t)\ge0$ and Taylor's integral remainder,
+$\operatorname{Tr}[(\rho_0-Z_0)K_0]\le D/t+(t/2)\sup F''\le\varepsilon\sqrt D$.
+Trace-norm duality proves (190.5). At $D=0$ the states agree. This proves uniformity through collapsing spectra, including noncommuting perturbations.
+
+*Proof: finite label partitions.* Assume $\delta>0$. Put $B_j=r\otimes S_j$, $H_j=\alpha_j\rho_j-\beta_jB_j$ and $F_j=H_j/\beta_j$. Pinsker gives $\sum_j\|H_j\|_1\le\sqrt{2\delta}$. For $w_j=\alpha_j/\beta_j$ and $h(w)=w\log w-w+1$, the classical budget gives $\sum\beta_jh(w_j)\le\delta$. On $w>J$, $\|F_j\|_1\le w_j+1\le2(w_j-1)$ and
+$h(w)\ge(\log J-1)(w-1)$. This tail costs at most $z\sqrt\delta/3$ when represented by zero. On $w\le J$, the inequalities
+$$
+\|F_j\|_1\le|w_j-1|+w_j\|\rho_j-B_j\|_1,
+\qquad (w_j-1)^2\le2Jh(w_j)
+$$
+and conditional Pinsker give $\sum_{w_j\le J}\beta_j\|F_j\|_1^2\le8J\delta$. The part with $\|F_j\|_1>U\sqrt\delta$ therefore costs at most $z\sqrt\delta/3$. The remaining $F_j/\sqrt\delta$ lie in a trace-norm ball of radius $U$ in a real Hermitian space of dimension $d^2$. A maximal $z/3$-separated subset and nearest-center assignment cost at most another $z\sqrt\delta/3$ and use at most $N_F$ cells, including one combined tail cell. Consequently representatives satisfy
+$$
+\sum_j\beta_j\|F_j-F^{\rm rep}_{g(j)}\|_1\le z\sqrt\delta.
+\tag{190.8}
+$$
+Independently take a maximal $\xi/2$-separated subset of the actual $S_j$ in operator norm. Packing in the unit ball of the $\ell^2$-dimensional Hermitian space bounds its size by $N_S$. Its cells have pairwise diameter at most $\xi$. Refine the residual partition by this partition, retaining the representatives in (190.8). The resulting nonempty cells number at most $N_FN_S$.
+
+*Proof: the physical decoder and actual compressed entropy.* For the resulting grouping use $L_j=I_{KL}\otimes|g(j)\rangle\langle j|$. Their adjoint products sum to $I_{KLA}$, proving full trace preservation and preservation of every retained partial trace. Define
+$$
+\beta_b=\sum_{j\in b}\beta_j,\quad
+\bar S_b=\sum_{j\in b}\frac{\beta_j}{\beta_b}S_j,\quad
+X_b=\sum_{j\in b}\alpha_j\rho_j,\quad
+\alpha_b=\operatorname{Tr}X_b,\quad H_b=X_b-\beta_b r\otimes\bar S_b.
+$$
+The actual outputs are $\rho_T=\bigoplus_bX_b$ and $\sigma_T=\bigoplus_b\beta_b\sigma_C\otimes\bar S_b$. With $s_T=\operatorname{supp}\sigma_T$, the completed reference decoder is
+$$
+\mathcal D_\sigma(W)=\sqrt\sigma\,M^*(\sigma_T^{-1/2}W\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-s_T)W]\sigma.
+\tag{190.9}
+$$
+Its first term has trace $\operatorname{Tr}(s_TW)$; the reset is CP with the complementary trace. On supported block inputs the $j$-block is
+$$
+\frac{\beta_j}{\beta_b}(I_C\otimes A_j)W_b(I_C\otimes A_j)^*,
+\quad A_j=\sqrt{S_j}\bar S_b^{-1/2},\quad
+A_j\bar S_b A_j^*=S_j,\quad
+\sum_{j\in b}\frac{\beta_j}{\beta_b}A_j^*A_j=\operatorname{supp}\bar S_b.
+\tag{190.10}
+$$
+Indeed $\operatorname{supp}S_j\subseteq\operatorname{supp}\bar S_b$, and the $\sigma_C$ factors cancel to its support projection. The weighted map to the decoded direct sum is trace preserving on this support, even with varying ranks. No individual contraction bound for $A_j$ is asserted. Equation (190.10) also gives $\mathcal D_\sigma(MZ)=Z$ and $\mathcal D_\sigma(MY)=Y$. The unchanged retained pair gives $Y_T=MY$ by tensor roots.
+
+For $\alpha_b>0$ let $\widetilde\rho_b=X_b/\alpha_b$ and $D_b=D(\widetilde\rho_b\Vert r\otimes\bar S_b)$. The exact compressed budget is
+$$
+\delta_T=D(M\rho\Vert MZ)
+=D((\alpha_b)_b\Vert(\beta_b)_b)+\sum_{\alpha_b>0}\alpha_bD_b\le\delta,
+\qquad \Delta_T=\Delta_C+\delta_T.
+\tag{190.11}
+$$
+These are the entropies of the physical blocks, not of partition representatives.
+
+*Proof: control of low and regular components.* On $\operatorname{supp}(r\otimes\bar S_b)$ set $\Pi_b=I_C\otimes\mathbf1_{\bar S_b>\gamma}$, $G_b=\Pi_bH_b\Pi_b$, and $E_b=H_b-G_b$. Decompose
+$H_b=\alpha_b(\widetilde\rho_b-r\otimes\bar S_b)+(\alpha_b-\beta_b)r\otimes\bar S_b$.
+For $D_b\le D_0$, (190.5) and weighted Cauchy-Schwarz bound the sum of the first tails by $\varepsilon\sqrt\delta$. On $D_b>D_0$, a difference of densities and its compression have total norm at most $4$, giving $4\delta/D_0$. Finally $\operatorname{Tr}[(I-\Pi_b)(r\otimes\bar S_b)]\le\ell\gamma$ and classical Pinsker in (190.11) bound the mass tails. Thus, including zero-source cells,
+$$
+\sum_b\|E_b\|_1\le
+\left(\varepsilon+\frac{4\sqrt{D_*}}{D_0}+\sqrt2\,\ell\gamma\right)\sqrt\delta
+\le(a/6)\sqrt\delta.
+\tag{190.12}
+$$
+Within each cell $\|S_j-\bar S_b\|\le\xi$. Operator monotonicity of the square root, applied to $S_j\le\bar S_b+\xi I$ and the reverse inequality, gives $\|\sqrt{S_j}-\sqrt{\bar S_b}\|\le\sqrt\xi$. Hence
+$\|(I_C\otimes A_j-I)\Pi_b\|\le\sqrt{\xi/\gamma}=u$,
+so conjugating $G_b$ changes it by at most $(2+u)u\|G_b\|_1$.
+For $E_b$, the weighted trace-preserving identity (190.10) bounds the decoded norm by $\|E_b\|_1$; its scalar-weighted copy also has exactly that total norm. Their difference therefore costs at most $2\|E_b\|_1$.
+
+Since $Z$ transports exactly, the error $q$ is the error on the residual blocks $H_j$. Insert $(\beta_j/\beta_b)H_b$. The weighted-mean inequality applied to (190.8) costs at most $2z\sqrt\delta$. Also $\sum_b\|G_b\|_1\le\sum_j\|H_j\|_1\le\sqrt{2\delta}$. Combining gives
+$$
+q\le\left[2z+\sqrt2(2+u)u\right]\sqrt\delta+2\sum_b\|E_b\|_1
+\le a\sqrt\delta.
+\tag{190.13}
+$$
+Each of the three contributions is at most $(a/3)\sqrt\delta$ by (190.4). The cell count proves the dimension bound. If $\delta=0$, $\rho=Z$, and grouping all labels into one cell decodes exactly. Equation (190.11) proves true-loss contraction in every case. Removed zero-reference coordinates can be mapped to an existing cell to extend the forward map to the original carrier. $\square$
+
