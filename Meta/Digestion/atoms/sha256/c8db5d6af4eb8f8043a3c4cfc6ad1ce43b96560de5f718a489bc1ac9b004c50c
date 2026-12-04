@@ -1,0 +1,20 @@
+**Proposition 283.1 (Exposed scales attain the budget order).** The uncompressed root-fidelity gap obeys
+
+$$
+\frac{m}{8S_m}\le1-F(\rho_m,\sigma_m)\le\frac{m}{2S_m},\qquad
+1-F(\rho_m,\sigma_m)\ge\frac{3\Delta_m}{16}.
+\tag{283.1}
+$$
+
+For any $1\le L<m$, exposing both signs of any $L$ scales as separate orthogonal cells and grouping all remaining complete sign pairs into one hidden cell gives an environment encoder of output dimension $2L+1$ with
+
+$$
+J(C_u)|_{u=0}=\frac{L}{S_m},\qquad
+\frac{L}{8S_m}\le1-F(C_1,C_0)\le\frac{L}{2S_m}.
+\tag{283.2}
+$$
+
+For $3\le k<2m$, take $L=\lfloor(k-1)/2\rfloor\ge k/4$; for $k\ge2m$, keeping every label preserves the original experiment exactly. Thus the $k/S_m$ information and fidelity orders match up to saturation.
+
+*Proof.* Put $g(a)=(\sqrt{1+a}+\sqrt{1-a})/2$. Direct calculation gives $F(\rho_m,\sigma_m)=\sum_i(4^i/S_m)g(a_i)$. Since $g(a)^2=(1+\sqrt{1-a^2})/2\le1-a^2/4$, we have $1-g(a)\ge a^2/8$. The square-root estimate in (282.5) gives $1-g(a)\le a^2/2$. Summing gives (283.1), including the comparison with (281.3). In the grouped experiment the hidden cell's signed signal is exactly zero. Every exposed scale contributes exactly $1/S_m$ to Fisher information and between $1/(8S_m)$ and $1/(2S_m)$ to the gap. This proves (283.2) and the dimension comparison. $\square$
+

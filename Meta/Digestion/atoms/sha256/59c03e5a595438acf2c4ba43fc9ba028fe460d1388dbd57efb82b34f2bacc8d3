@@ -1,0 +1,21 @@
+**Corollary 286.1 (Exact binary deficiency and $\Theta(m)$ local dimension).** For the product-forward physical experiments in Theorem 281.1, if $k_m=o(m)$, the exact binary reverse deficiency is
+
+$$
+\delta_m\longrightarrow\Phi(\sqrt{\lambda/2})-\tfrac12.
+\tag{286.1}
+$$
+
+For any fixed $0\le\varepsilon<\Phi(\sqrt{\lambda/2})-1/2$, the condition $\limsup_m\delta_m\le\varepsilon$ implies (281.6). Dimension $2m$ suffices for error zero, so the dimension order is $\Theta(m)$. A single common reverse serving the three physical hypotheses $u=-1,0,1$ inherits the binary lower bound; (286.1) is asserted as an exact limit only for the binary pair $u=0,1$.
+
+*Proof.* The lower and midpoint upper bounds in (284.1) squeeze $\delta_m$ to $q_\lambda/2$, uniformly over the allowed encoders. More generally,
+
+$$
+4\sqrt{N_m\Delta_m k_m/m}\ge d(P_{m,1},P_{m,0})-2\delta_m.
+$$
+
+The right side has positive lower limit at least $q_\lambda-2\varepsilon$ for the stated target. Squaring and using $N_m\Delta_m\to\lambda$ proves (281.6). Retaining $E_m$ identically has dimension $2m$ and admits the identity reverse. Restriction of any three-state reverse to the pair $u=0,1$ proves its lower bound. The midpoint channel only establishes the matching binary upper bound. $\square$
+
+The single-copy residual ratio $r_m^2/\Delta_m<8/m\to0$ coexists with a positive exact reverse deficiency in the $N_m\Delta_m\to\lambda$ window. This rules out a general inference from a vanishing normalized single-copy absolute residual to faithful many-copy testing transfer at a fixed local output dimension. It does not construct a datum in the separate strict Petz-score class $\|\rho-Y\|_1^2/\Delta>6+\eta$ for fixed $\eta>0$, nor resolve that class's compression problem.
+
+The proved forward model is a tensor product of fixed environment-only channels, with the retained qubits preserved. Collective forward compression across copies, adaptive forward memory, joint environment-retained encoders, and uncounted environment-dependent side information are outside the theorem. The reverse is fully collective and unrestricted apart from being one common CPTP map. A separate recoverability criterion is queued for a later increment and is not included here.
+

@@ -1,0 +1,70 @@
+**Lemma 282.1 (Quantum output dimension budget).** Fix $m$ and any environment CPTP map $\mathcal T:E_m\to A$, $\dim A\le k$. Write $S=S_m$, $w=w_{i,e}$ and
+
+$$
+\tau_{i,e}=\mathcal T(|i,e\rangle\langle i,e|),\qquad
+\omega=\sum_{i,e}w_{i,e}\tau_{i,e},\qquad
+X=\sum_{i,e}w_{i,e}e a_i\tau_{i,e}.
+$$
+
+In the retained $Z$ basis the actual compressed experiment is
+
+$$
+C_u=(\mathcal T\otimes\operatorname{id}_R)(\rho_{m,u})
+ =\frac{\omega+uX}{2}\oplus\frac{\omega-uX}{2}.
+\tag{282.1}
+$$
+
+Let $H=\operatorname{supp}\omega$ have dimension $r\le k$. Every $\tau_{i,e}$ is supported on $H$, and
+
+$$
+-\omega/2\le X\le\omega/2,\qquad
+\omega/2\le\omega+uX\le3\omega/2\quad (|u|\le1).
+\tag{282.2}
+$$
+
+Thus the component states have common support even when the ambient outputs are singular or noncommuting. For every POVM $(B_y)$ on $H$, with $p_y=\operatorname{Tr}(B_y\omega)$ and $x_y=\operatorname{Tr}(B_yX)$,
+
+$$
+\sum_{p_y>0}\frac{x_y^2}{p_y}\le\frac{8r}{S}\le\frac{8k}{S}.
+\tag{282.3}
+$$
+
+The SLD Fisher information of $C_u$ at zero and its root-fidelity gap satisfy
+
+$$
+J(C_u)|_{u=0}\le\frac{8k}{S},\qquad
+1-F(C_1,C_0)\le\frac{4k}{S}\le8\frac{k}{m}\Delta_m.
+\tag{282.4}
+$$
+
+*Proof.* Each $\tau_{i,e}$ is a density matrix and $\tau_{i,e}\le I_H$. Positivity and strictly positive weights show that a vector in $\ker\omega$ is killed by every $\tau_{i,e}$. The score bound $a_i\le1/2$ gives (282.2), so restriction to $H$ is valid.
+
+For an effect $B\ge0$ on $H$, put $p=\operatorname{Tr}(B\omega)$, $x=\operatorname{Tr}(BX)$ and $b=\operatorname{Tr}B$. For any $t>0$, the terms with $a_i\le t$ contribute at most $tp$ to $|x|$. The remaining terms contribute at most
+
+$$
+b\sum_{a_i>t}\frac{2^i}{S}\le\frac{2b}{St}.
+$$
+
+Indeed the relevant initial geometric sum is less than $2/t$. Minimizing $tp+2b/(St)$ proves $x^2\le8pb/S$ for $p>0$; for $p=0$, (282.2) gives $x=0$. Summing over any POVM uses $\sum_y\operatorname{Tr}B_y=r$ and proves (282.3). This holds for every POVM, with no restriction on its number of outcomes.
+
+For completeness, on $H$ the SLD $L=L^*$ is the unique solution of $(\omega L+L\omega)/2=X$. If $\omega$ has eigenvalues $\lambda_a>0$, then
+
+$$
+L_{ab}=\frac{2X_{ab}}{\lambda_a+\lambda_b},\qquad
+J=\operatorname{Tr}(\omega L^2)=\operatorname{Tr}(XL)
+ =\sum_{a,b}\frac{2|X_{ab}|^2}{\lambda_a+\lambda_b}.
+$$
+
+Hilbert–Schmidt Cauchy–Schwarz gives $x_y^2\le p_y\operatorname{Tr}(B_yL\omega L)$, hence every measurement's Fisher information is at most $J$. The spectral projectors of $L$ attain equality, since $x_y=\ell_y p_y$. Therefore (282.3) bounds $J$ itself. The actual retained-block experiment (282.1) has SLD $L\oplus(-L)$ at zero and information exactly $J$, including arbitrary joint measurements on $A\otimes R$. The original physical experiment has score $e a_i z$ and information $m/S$.
+
+For either sign, the normalized measured distributions obey the exact identity
+
+$$
+1-\sum_y\sqrt{p_y(p_y\pm x_y)}
+ =\frac12\sum_y(\sqrt{p_y\pm x_y}-\sqrt{p_y})^2
+ \le\frac12\sum_{p_y>0}\frac{x_y^2}{p_y}\le\frac{4r}{S}.
+\tag{282.5}
+$$
+
+Rationalization bounds each square by $x_y^2/p_y$; zero $p_y$ forces zero $x_y$. The Fuchs–Caves formula identifies root fidelity with the infimum of measured affinities. Because (282.5) holds for every POVM, it gives $1-F(\omega\pm X,\omega)\le4r/S$. Root fidelity of equal-weight direct sums is the corresponding average, giving (282.4). No simultaneous diagonalization of the quantum outputs is used. $\square$
+

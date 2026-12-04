@@ -474,3 +474,299 @@ The inherited contracts are the full physical supported residual identity and ra
 This is repository-derived mathematics using Sylvester identities, positive matrix roots, entropy data processing and finite-dimensional packing. The implementation uses the repository writing and scoped-ingestion skills. Existing independent and Pro reviews retain their distinct authorship; the publishing agent checks exact input bytes, the displayed correction, actual inherited hypotheses and scoped ingestion. The finite exact verifier certifies its algebraic identities, while the analytic moment estimates and physical transfer are the proofs above. No numerical diagnostic is used as a proof of an infinite uniform assertion, and no new external priority or formal verification is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 281. Multiscale obstruction in the product-forward testing window
+
+This increment appends to §§271–280 at Theory revision `fafde279d14d05100d57e5a7d168f6314093e5d2` (PR #403). It does not change those statements or their bytes. Sections 281–282 specify an actual two-marginal physical family and prove the dimension budget for arbitrary quantum environment outputs; §283 matches that budget; §§284–286 give the many-copy testing limit, the exact binary reverse deficiency and the resulting local dimension requirement. Section 287 records sources and scope. All logarithms are natural, $F(A,B)=\|\sqrt A\sqrt B\|_1$ is root fidelity, $d(A,B)=\|A-B\|_1/2$, and $\Phi$ is the standard normal distribution function.
+
+**Theorem 281.1 (Physical product-forward testing obstruction).** For each integer $m\ge1$, let $E_m$ have orthonormal labels $(i,e)$, $1\le i\le m$, $e\in\{-1,1\}$, and let $R=\mathbb C^2$ with Pauli matrix $Z$. Put
+
+$$
+a_i=2^{-i},\qquad S_m=\sum_{i=1}^m4^i,\qquad w_{i,e}=\frac{4^i}{2S_m},
+$$
+
+$$
+\rho_{m,u}=\bigoplus_{i,e}w_{i,e}\frac{I_R+u e a_iZ}{2},\quad -1\le u\le1,
+\qquad \sigma_m=\rho_{m,0},\quad \rho_m=\rho_{m,1}.
+\tag{281.1}
+$$
+
+These are faithful normalized physical input states. For the channel $\mathcal N_m=\operatorname{Tr}_{E_m}$, take the Stinespring identification of the input with $E_m\otimes R$ (or its swap when the output factor is written first). Its actual complementary and retained marginals are, for every $u$,
+
+$$
+\mathcal N_m^c(\rho_{m,u})=\sigma_{E_m}=\sum_{i,e}w_{i,e}|i,e\rangle\langle i,e|,
+\qquad \mathcal N_m(\rho_{m,u})=I_R/2,
+\qquad \sigma_m=\sigma_{E_m}\otimes I_R/2.
+\tag{281.2}
+$$
+
+The ordinary reference Petz map is $\mathcal R_{\sigma_m,\mathcal N_m}(Y)=\sigma_{E_m}\otimes Y$, so its return on the common retained state is exactly $\sigma_m$. The true relative-entropy loss and the unhalved residual satisfy
+
+$$
+\begin{aligned}
+\Delta_m&=D(\rho_m\|\sigma_m)-D(\mathcal N_m\rho_m\|\mathcal N_m\sigma_m)
+ =\frac1{S_m}\sum_{i=1}^m4^ih(a_i),\\
+h(a)&=\frac{(1+a)\log(1+a)+(1-a)\log(1-a)}2,\\
+\frac{m}{2S_m}&\le\Delta_m\le\frac{2m}{3S_m},\\
+r_m:=\|\rho_m-\sigma_m\|_1&=\frac{\sum_{i=1}^m2^i}{S_m}<\frac2{\sqrt{S_m}},
+\qquad \frac{r_m^2}{\Delta_m}<\frac8m.
+\end{aligned}
+\tag{281.3}
+$$
+
+Fix $\lambda>0$ and take $m\to\infty$ with $N_m=\lfloor\lambda/\Delta_m\rfloor$. For each copy choose a fixed, hypothesis-independent environment CPTP encoder $\mathcal T_{m,j}:E_m\to A_{m,j}$, $\dim A_{m,j}\le k_m$, and preserve $R$. The encoders may differ across copies and depend on $m,N_m$. Define
+
+$$
+P_{m,\theta}=\rho_{m,\theta}^{\otimes N_m},\qquad
+Q_{m,\theta}=\left[\bigotimes_{j=1}^{N_m}(\mathcal T_{m,j}\otimes\operatorname{id}_R)\right](P_{m,\theta}),\qquad \theta\in\{0,1\},
+$$
+
+$$
+\delta_m=\inf_{\mathcal K_m\ \mathrm{CPTP}}\max_{\theta\in\{0,1\}}
+ d(\mathcal K_m(Q_{m,\theta}),P_{m,\theta}).
+\tag{281.4}
+$$
+
+Here $\mathcal K_m$ is one common, arbitrary collective reverse channel from all compressed copies to the full input copies. Every accessible environment output degree of freedom, including a stored classical outcome, is counted in $k_m$. If $k_m=o(m)$, uniformly over all such forward encoders,
+
+$$
+\begin{aligned}
+d(P_{m,1},P_{m,0})&\longrightarrow q_\lambda=2\Phi(\sqrt{\lambda/2})-1,\\
+d(Q_{m,1},Q_{m,0})&\longrightarrow0,\\
+\delta_m&\longrightarrow \frac{q_\lambda}{2}=\Phi(\sqrt{\lambda/2})-\frac12>0.
+\end{aligned}
+\tag{281.5}
+$$
+
+For any $0\le\varepsilon<q_\lambda/2$, a sequence with $\limsup_m\delta_m\le\varepsilon$ must obey
+
+$$
+\liminf_{m\to\infty}\frac{k_m}{m}\ge
+\frac{(q_\lambda-2\varepsilon)^2}{16\lambda}>0.
+\tag{281.6}
+$$
+
+Local dimension $2m$ suffices for zero deficiency. Thus the minimum local dimension required for any such fixed sufficiently small reverse-error target has order $\Theta(m)$ within this product-forward class. The proof is supplied in §§282–286.
+
+*Physical loss and decoder proof.* Summing (281.1) over $Z$ outcomes gives $\sigma_{E_m}$, while summing over $e$ cancels its signed term and gives $I_R/2$. All eigenvalues are $w_{i,e}(1+u e a_i z)/2>0$, $z\in\{-1,1\}$. The adjoint of partial trace is $Y\mapsto I_{E_m}\otimes Y$; substitution in the ordinary Petz formula gives the stated map. The output relative entropy is zero, and the input relative entropy is the displayed sum of $h$. Since $h(0)=h'(0)=0$ and $1\le h''(a)=1/(1-a^2)\le4/3$ for $0\le a\le1/2$, integration gives $a^2/2\le h(a)\le2a^2/3$. Each scale contributes $1/S_m$ to $\sum_i4^ia_i^2/S_m$, proving the loss bounds. Direct diagonal subtraction gives $r_m$. Also
+
+$$
+\frac{(\sum_i2^i)^2}{S_m}=3\frac{2^m-1}{2^m+1}<3<4,
+$$
+
+which proves the residual bounds. Compressing the environment to dimension one and then applying the actual map $Y\mapsto\sigma_{E_m}\otimes Y$ transports the reference exactly and has source error $r_m<2\sqrt{2/m}\sqrt{\Delta_m}$. This is the same physical reference return, without replacing either marginal or the entropy loss. $\square$
+
+## 282. An all-effects budget for arbitrary quantum output
+
+**Lemma 282.1 (Quantum output dimension budget).** Fix $m$ and any environment CPTP map $\mathcal T:E_m\to A$, $\dim A\le k$. Write $S=S_m$, $w=w_{i,e}$ and
+
+$$
+\tau_{i,e}=\mathcal T(|i,e\rangle\langle i,e|),\qquad
+\omega=\sum_{i,e}w_{i,e}\tau_{i,e},\qquad
+X=\sum_{i,e}w_{i,e}e a_i\tau_{i,e}.
+$$
+
+In the retained $Z$ basis the actual compressed experiment is
+
+$$
+C_u=(\mathcal T\otimes\operatorname{id}_R)(\rho_{m,u})
+ =\frac{\omega+uX}{2}\oplus\frac{\omega-uX}{2}.
+\tag{282.1}
+$$
+
+Let $H=\operatorname{supp}\omega$ have dimension $r\le k$. Every $\tau_{i,e}$ is supported on $H$, and
+
+$$
+-\omega/2\le X\le\omega/2,\qquad
+\omega/2\le\omega+uX\le3\omega/2\quad (|u|\le1).
+\tag{282.2}
+$$
+
+Thus the component states have common support even when the ambient outputs are singular or noncommuting. For every POVM $(B_y)$ on $H$, with $p_y=\operatorname{Tr}(B_y\omega)$ and $x_y=\operatorname{Tr}(B_yX)$,
+
+$$
+\sum_{p_y>0}\frac{x_y^2}{p_y}\le\frac{8r}{S}\le\frac{8k}{S}.
+\tag{282.3}
+$$
+
+The SLD Fisher information of $C_u$ at zero and its root-fidelity gap satisfy
+
+$$
+J(C_u)|_{u=0}\le\frac{8k}{S},\qquad
+1-F(C_1,C_0)\le\frac{4k}{S}\le8\frac{k}{m}\Delta_m.
+\tag{282.4}
+$$
+
+*Proof.* Each $\tau_{i,e}$ is a density matrix and $\tau_{i,e}\le I_H$. Positivity and strictly positive weights show that a vector in $\ker\omega$ is killed by every $\tau_{i,e}$. The score bound $a_i\le1/2$ gives (282.2), so restriction to $H$ is valid.
+
+For an effect $B\ge0$ on $H$, put $p=\operatorname{Tr}(B\omega)$, $x=\operatorname{Tr}(BX)$ and $b=\operatorname{Tr}B$. For any $t>0$, the terms with $a_i\le t$ contribute at most $tp$ to $|x|$. The remaining terms contribute at most
+
+$$
+b\sum_{a_i>t}\frac{2^i}{S}\le\frac{2b}{St}.
+$$
+
+Indeed the relevant initial geometric sum is less than $2/t$. Minimizing $tp+2b/(St)$ proves $x^2\le8pb/S$ for $p>0$; for $p=0$, (282.2) gives $x=0$. Summing over any POVM uses $\sum_y\operatorname{Tr}B_y=r$ and proves (282.3). This holds for every POVM, with no restriction on its number of outcomes.
+
+For completeness, on $H$ the SLD $L=L^*$ is the unique solution of $(\omega L+L\omega)/2=X$. If $\omega$ has eigenvalues $\lambda_a>0$, then
+
+$$
+L_{ab}=\frac{2X_{ab}}{\lambda_a+\lambda_b},\qquad
+J=\operatorname{Tr}(\omega L^2)=\operatorname{Tr}(XL)
+ =\sum_{a,b}\frac{2|X_{ab}|^2}{\lambda_a+\lambda_b}.
+$$
+
+Hilbert–Schmidt Cauchy–Schwarz gives $x_y^2\le p_y\operatorname{Tr}(B_yL\omega L)$, hence every measurement's Fisher information is at most $J$. The spectral projectors of $L$ attain equality, since $x_y=\ell_y p_y$. Therefore (282.3) bounds $J$ itself. The actual retained-block experiment (282.1) has SLD $L\oplus(-L)$ at zero and information exactly $J$, including arbitrary joint measurements on $A\otimes R$. The original physical experiment has score $e a_i z$ and information $m/S$.
+
+For either sign, the normalized measured distributions obey the exact identity
+
+$$
+1-\sum_y\sqrt{p_y(p_y\pm x_y)}
+ =\frac12\sum_y(\sqrt{p_y\pm x_y}-\sqrt{p_y})^2
+ \le\frac12\sum_{p_y>0}\frac{x_y^2}{p_y}\le\frac{4r}{S}.
+\tag{282.5}
+$$
+
+Rationalization bounds each square by $x_y^2/p_y$; zero $p_y$ forces zero $x_y$. The Fuchs–Caves formula identifies root fidelity with the infimum of measured affinities. Because (282.5) holds for every POVM, it gives $1-F(\omega\pm X,\omega)\le4r/S$. Root fidelity of equal-weight direct sums is the corresponding average, giving (282.4). No simultaneous diagonalization of the quantum outputs is used. $\square$
+
+**Corollary 282.2 (Weak-$L^2$ score budget).** More generally let $f$ be a bounded, real, mean-zero score on a finite probability space, $\omega=\mathbb E\tau$, $X=\mathbb E(f\tau)$ for arbitrary density outputs on a support of dimension $r$, and $\beta=\sup_{t>0}t^2\Pr(|f|>t)$. Then the SLD information of $\omega+uX$ at zero is at most $8\beta r$.
+
+*Proof.* Layer cake gives $\mathbb E[|f|\mathbf1_{|f|>t}]=t\Pr(|f|>t)+\int_t^\infty\Pr(|f|>s)\,ds\le2\beta/t$. The preceding effect proof becomes $|x|\le tp+2\beta b/t$, hence $x^2\le8\beta pb$. Sum and use the same SLD characterization. Boundedness ensures positivity for $u$ near zero; extension to the full interval $[-1,1]$ additionally requires $|f|\le1$. $\square$
+
+## 283. Matching the dimension order before tensorization
+
+**Proposition 283.1 (Exposed scales attain the budget order).** The uncompressed root-fidelity gap obeys
+
+$$
+\frac{m}{8S_m}\le1-F(\rho_m,\sigma_m)\le\frac{m}{2S_m},\qquad
+1-F(\rho_m,\sigma_m)\ge\frac{3\Delta_m}{16}.
+\tag{283.1}
+$$
+
+For any $1\le L<m$, exposing both signs of any $L$ scales as separate orthogonal cells and grouping all remaining complete sign pairs into one hidden cell gives an environment encoder of output dimension $2L+1$ with
+
+$$
+J(C_u)|_{u=0}=\frac{L}{S_m},\qquad
+\frac{L}{8S_m}\le1-F(C_1,C_0)\le\frac{L}{2S_m}.
+\tag{283.2}
+$$
+
+For $3\le k<2m$, take $L=\lfloor(k-1)/2\rfloor\ge k/4$; for $k\ge2m$, keeping every label preserves the original experiment exactly. Thus the $k/S_m$ information and fidelity orders match up to saturation.
+
+*Proof.* Put $g(a)=(\sqrt{1+a}+\sqrt{1-a})/2$. Direct calculation gives $F(\rho_m,\sigma_m)=\sum_i(4^i/S_m)g(a_i)$. Since $g(a)^2=(1+\sqrt{1-a^2})/2\le1-a^2/4$, we have $1-g(a)\ge a^2/8$. The square-root estimate in (282.5) gives $1-g(a)\le a^2/2$. Summing gives (283.1), including the comparison with (281.3). In the grouped experiment the hidden cell's signed signal is exactly zero. Every exposed scale contributes exactly $1/S_m$ to Fisher information and between $1/(8S_m)$ and $1/(2S_m)$ to the gap. This proves (283.2) and the dimension comparison. $\square$
+
+## 284. Distinct independent forward encoders and a common collective reverse
+
+**Proposition 284.1 (Finite-copy distance and reverse bounds).** For any number $N$ of independent copies and any fixed product of environment encoders with output dimensions at most $k$, define $P_\theta,Q_\theta$ as in (281.4), with $N$ in place of $N_m$. Then
+
+$$
+\begin{aligned}
+d(P_1,P_0)&\ge1-\exp(-3N\Delta_m/16),\\
+d(Q_1,Q_0)&\le4\sqrt{N\Delta_m k/m},\\
+\frac{[d(P_1,P_0)-d(Q_1,Q_0)]_+}{2}
+&\le\inf_{\mathcal K}\max_{\theta=0,1}d(\mathcal KQ_\theta,P_\theta)
+\le\frac{d(P_1,P_0)}2.
+\end{aligned}
+\tag{284.1}
+$$
+
+The infimum ranges over every common collective CPTP reverse, without a reference-preservation, product, classical-output or ordinary-Petz restriction.
+
+*Proof.* Root fidelity tensorizes. The lower Fuchs–van de Graaf inequality $d\ge1-F$ and (283.1) prove the first bound. For the possibly distinct single-copy fidelities $F_j$, its upper inequality gives
+
+$$
+d(Q_1,Q_0)^2\le1-\prod_{j=1}^N F_j^2
+ \le\sum_{j=1}^N(1-F_j^2)
+ \le2\sum_{j=1}^N(1-F_j)
+ \le16N\Delta_m k/m.
+$$
+
+This uses the actual fidelities in $[0,1]$ and remains valid when the numerical upper bound exceeds one. For any single reverse $\mathcal K$, the triangle inequality and contractivity yield
+
+$$
+d(P_1,P_0)\le d(P_1,\mathcal KQ_1)+d(Q_1,Q_0)+d(\mathcal KQ_0,P_0).
+$$
+
+Taking the maximum error and then its infimum proves the lower bound. The constant channel preparing the midpoint state $(P_0+P_1)/2$ has error exactly $d(P_1,P_0)/2$ under each hypothesis and proves the upper bound. $\square$
+
+## 285. Exact triangular-array testing limit
+
+**Theorem 285.1 (Full and compressed binary risks).** For fixed $\lambda>0$, $m\to\infty$ and $N_m=\lfloor\lambda/\Delta_m\rfloor$, the full log likelihood converges under $\sigma_m^{\otimes N_m}$ and $\rho_m^{\otimes N_m}$ to $\mathcal N(-\lambda,2\lambda)$ and $\mathcal N(\lambda,2\lambda)$, respectively. Consequently
+
+$$
+d(P_{m,1},P_{m,0})\to2\Phi(\sqrt{\lambda/2})-1,
+\qquad R_{\rm full}^*\to\Phi(-\sqrt{\lambda/2}).
+\tag{285.1}
+$$
+
+If $k_m=o(m)$, the optimal equal-prior risk of the compressed quantum binary experiment tends uniformly to $1/2$.
+
+*Proof.* Under the reference, the sufficient classical observation is $(i,s)$ with $s=e z\in\{-1,1\}$ and probabilities $4^i/(2S_m)$. Under the source its probabilities are $4^i(1+s a_i)/(2S_m)$. The one-copy log likelihood is $\ell=\log(1+s a_i)$. Write its means as $\mu_\theta$ and variances as $v_\theta$. Uniform Taylor estimates on $0\le a\le1/2$ give
+
+$$
+\begin{aligned}
+0&\le h(a)-a^2/2\le a^4/9,\\
+|\tfrac12\log(1-a^2)+a^2/2|&\le a^4/3,\\
+|\log(1+s a)-s a|&\le a^2,\qquad |\log(1+s a)|\le2a.
+\end{aligned}
+$$
+
+Since $\sum_i4^ia_i^2=m$, $\sum_i4^ia_i^3=1-2^{-m}<1$ and $\sum_i4^ia_i^4<1/3$, these imply
+
+$$
+\mu_0=-\frac{m}{2S_m}+O(S_m^{-1}),\qquad
+\mu_1=\Delta_m=\frac{m}{2S_m}+O(S_m^{-1}),\qquad
+v_\theta=\frac{m}{S_m}+O(S_m^{-1}).
+\tag{285.2}
+$$
+
+For the variance, the pointwise second-moment error is at most $3a_i^3$; subtracting $\mu_\theta^2$ adds $O(S_m^{-1})$, since $m^2/S_m$ is bounded. Also Jensen and $|x-y|^3\le4(|x|^3+|y|^3)$ give
+
+$$
+\mathbb E_\theta|\ell-\mu_\theta|^3
+ \le8\mathbb E_\theta|\ell|^3<64/S_m.
+$$
+
+Now $\Delta_m\to0$, $N_m\Delta_m\to\lambda$ and $N_m/S_m=O(1/m)$. Thus $N_m\mu_\theta\to(2\theta-1)\lambda$, $N_mv_\theta\to2\lambda$, and the Lyapunov ratio
+
+$$
+\frac{N_m\mathbb E_\theta|\ell-\mu_\theta|^3}{(N_mv_\theta)^{3/2}}\longrightarrow0.
+$$
+
+The classical Lyapunov theorem proves the two asserted normal limits. For the full experiment the exact Neyman–Pearson identity is $d(P_{m,1},P_{m,0})=\Pr_1(\log\mathrm{LR}>0)-\Pr_0(\log\mathrm{LR}>0)$. Ties contribute zero; zero is a continuity point of both limiting normals. This gives (285.1). The equal-prior quantum binary risk is $(1-d)/2$. Proposition 284.1 forces compressed $d\to0$ uniformly when $k_m/m\to0$, proving its risk limit. $\square$
+
+## 286. Matched reverse deficiency and the linear dimension requirement
+
+**Corollary 286.1 (Exact binary deficiency and $\Theta(m)$ local dimension).** For the product-forward physical experiments in Theorem 281.1, if $k_m=o(m)$, the exact binary reverse deficiency is
+
+$$
+\delta_m\longrightarrow\Phi(\sqrt{\lambda/2})-\tfrac12.
+\tag{286.1}
+$$
+
+For any fixed $0\le\varepsilon<\Phi(\sqrt{\lambda/2})-1/2$, the condition $\limsup_m\delta_m\le\varepsilon$ implies (281.6). Dimension $2m$ suffices for error zero, so the dimension order is $\Theta(m)$. A single common reverse serving the three physical hypotheses $u=-1,0,1$ inherits the binary lower bound; (286.1) is asserted as an exact limit only for the binary pair $u=0,1$.
+
+*Proof.* The lower and midpoint upper bounds in (284.1) squeeze $\delta_m$ to $q_\lambda/2$, uniformly over the allowed encoders. More generally,
+
+$$
+4\sqrt{N_m\Delta_m k_m/m}\ge d(P_{m,1},P_{m,0})-2\delta_m.
+$$
+
+The right side has positive lower limit at least $q_\lambda-2\varepsilon$ for the stated target. Squaring and using $N_m\Delta_m\to\lambda$ proves (281.6). Retaining $E_m$ identically has dimension $2m$ and admits the identity reverse. Restriction of any three-state reverse to the pair $u=0,1$ proves its lower bound. The midpoint channel only establishes the matching binary upper bound. $\square$
+
+The single-copy residual ratio $r_m^2/\Delta_m<8/m\to0$ coexists with a positive exact reverse deficiency in the $N_m\Delta_m\to\lambda$ window. This rules out a general inference from a vanishing normalized single-copy absolute residual to faithful many-copy testing transfer at a fixed local output dimension. It does not construct a datum in the separate strict Petz-score class $\|\rho-Y\|_1^2/\Delta>6+\eta$ for fixed $\eta>0$, nor resolve that class's compression problem.
+
+The proved forward model is a tensor product of fixed environment-only channels, with the retained qubits preserved. Collective forward compression across copies, adaptive forward memory, joint environment-retained encoders, and uncounted environment-dependent side information are outside the theorem. The reverse is fully collective and unrestricted apart from being one common CPTP map. A separate recoverability criterion is queued for a later increment and is not included here.
+
+## 287. Exact inputs, independent acceptance and formalization boundary
+
+The exact authored [proof](../next-petz-multiscale-collective-obstruction-20261204/proof.txt), SHA-256 `c3a87b509725a98ad6b70b7df782b1a341ad1e8b077170998926d825c30a906f`, supplies this construction and the analytic dimension and testing arguments. The independent `consensus-rnd:sshx` flight `891b62277a1efa62dac5c4fd`, attempt 1, returned terminal approval with no essential corrections or unresolved proof gaps. Its [analytic audit](../next-petz-multiscale-collective-obstruction-20261204/independent/audit.txt) supplies explicit support, SLD measurement, triangular-array and quantifier details and the additional matched exact binary reverse-deficiency limit. Its [terminal receipt](../next-petz-multiscale-collective-obstruction-20261204/independent/result.json) distinguishes the exact binary result from the three-state lower bound. The [input manifest](../next-petz-multiscale-collective-obstruction-20261204/input-manifest.json) pins the companion bytes.
+
+The independent [replay program](../next-petz-multiscale-collective-obstruction-20261204/independent/audit_check.py) uses exact rational matrix and finite-tensor algebra, certified 256-bit rational square-root intervals and 240-digit Decimal logarithms. Its preserved [output](../next-petz-multiscale-collective-obstruction-20261204/independent/check-output.json) includes an ambient-three-dimensional, rank-two-support, noncommuting quantum-output example, exact finite tensor total variations and midpoint errors, and scalar moment checks through $m=128$. These finite checks support the analytic proof; they do not establish its universal quantifiers or its limit theorem by themselves.
+
+Standard external inputs are the [Fuchs–Caves fidelity measurement formula](https://arxiv.org/abs/quant-ph/9604001), the [Fuchs–van de Graaf inequalities](https://arxiv.org/abs/quant-ph/9712042), and the classical Lyapunov central limit theorem for triangular arrays. These are literature-attested tools; no claim that the present physical dimension obstruction already appears in those sources is made. The construction, all-effects dimension budget, explicit scale matching and physical product-forward consequences are repository-derived here, without an external priority claim.
+
+The existing main-repository inputs are read at `f33e28accaff8e5603bfbe140d982c63e9a2e7eb`: [finite affinity comparison](https://github.com/the-omega-institute/trureturing/blob/f33e28accaff8e5603bfbe140d982c63e9a2e7eb/D5/S3/TotalVariation/Bhattacharyya.lean) (blob `4f1ad914390eec6877b8274e6f4b428a61351da5`) and [SLD spectral energy](https://github.com/the-omega-institute/trureturing/blob/f33e28accaff8e5603bfbe140d982c63e9a2e7eb/D5/S3/Quantum/Information/SLDSpectralEnergy.lean) (blob `575f8c85cab68e9de0f709b9c9c20da938a5dbae`). The former proves the normalized finite classical affinity comparison; the latter supplies conditional SLD spectral-energy identities. Neither formally proves the new compression theorem, the quantum fidelity variational formula or the triangular-array limit. Lemma 282.1 explicitly proves the missing SLD measurement characterization in ordinary mathematics.
+
+Authorship and workflow are separate: the supplied proof is the author's mathematical input; the independent Codex CLI reviewer produced the existing serial terminal audit and executable evidence; the publishing agent typeset the result using `theory-volume-template` and `codex-theory-ingest`, checked provenance, replay and canonical scoped ingestion, and did not commission another worker or claim a new independent consensus. The [formalization candidate in Requests #1363](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7412332217) identifies the true-loss calculation, score-split effect inequality and output-dimension dependence as initial Lean targets. Lean/kernel verification of this increment remains pending. Publication, finite replay and digestion do not constitute kernel acceptance; no Lean was run for this delivery.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,4 @@
+**Corollary 282.2 (Weak-$L^2$ score budget).** More generally let $f$ be a bounded, real, mean-zero score on a finite probability space, $\omega=\mathbb E\tau$, $X=\mathbb E(f\tau)$ for arbitrary density outputs on a support of dimension $r$, and $\beta=\sup_{t>0}t^2\Pr(|f|>t)$. Then the SLD information of $\omega+uX$ at zero is at most $8\beta r$.
+
+*Proof.* Layer cake gives $\mathbb E[|f|\mathbf1_{|f|>t}]=t\Pr(|f|>t)+\int_t^\infty\Pr(|f|>s)\,ds\le2\beta/t$. The preceding effect proof becomes $|x|\le tp+2\beta b/t$, hence $x^2\le8\beta pb$. Sum and use the same SLD characterization. Boundedness ensures positivity for $u$ near zero; extension to the full interval $[-1,1]$ additionally requires $|f|\le1$. $\square$
+

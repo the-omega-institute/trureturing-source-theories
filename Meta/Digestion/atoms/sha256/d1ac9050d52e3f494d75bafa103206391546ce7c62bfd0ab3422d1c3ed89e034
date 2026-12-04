@@ -1,0 +1,4 @@
+## 281. Multiscale obstruction in the product-forward testing window
+
+This increment appends to §§271–280 at Theory revision `fafde279d14d05100d57e5a7d168f6314093e5d2` (PR #403). It does not change those statements or their bytes. Sections 281–282 specify an actual two-marginal physical family and prove the dimension budget for arbitrary quantum environment outputs; §283 matches that budget; §§284–286 give the many-copy testing limit, the exact binary reverse deficiency and the resulting local dimension requirement. Section 287 records sources and scope. All logarithms are natural, $F(A,B)=\|\sqrt A\sqrt B\|_1$ is root fidelity, $d(A,B)=\|A-B\|_1/2$, and $\Phi$ is the standard normal distribution function.
+
