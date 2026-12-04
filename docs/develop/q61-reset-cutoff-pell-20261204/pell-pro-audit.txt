@@ -1,0 +1,266 @@
+Mathematical audit: exact Pell reductionQualified PASS — two corrections requiredThe Pell reduction is mathematically sound for the supplied physical objective, including the restriction to consecutive Pell denominators, the adjacent crossover rule, and the small- $e$  asymptotics.I find two points that need tightening:The  $d=1$  phase distance must be distinguished between ordinary absolute distance in  $[0,1)$  and circular signed distance. The stated physical formula uses the former.The exact-arithmetic and complexity claims need to distinguish the numerical size of a witness from its binary encoding, and should specify how the index is found.Neither correction invalidates the Pell optimizer theorem. The reduction is a statement about the particular physical objective supplied here; it does not establish an unrestricted solution of Meyerovitch–Young Q6.1.1. Phase arithmetic and the nearest-integer reductionWrite
+$$\alpha=\sqrt2-1,\qquad
+\theta=1-\alpha=2-\sqrt2.$$
+The physical objective is
+$$V_e=\max\left(0,\sup_{d\geq1}
+\frac{e-\frac12|\{(d-1)\alpha\}-\theta|}{d}\right).$$
+For an integer  $p$ , put
+$$\delta_d=d\sqrt2-p.$$
+Since
+$$(d-1)\alpha
+=d\sqrt2-d-\sqrt2+1
+=p-d+\delta_d-\alpha,$$
+whenever  $-1/4<\delta_d<1/4$ , we have
+$$\{(d-1)\alpha\}=1+\delta_d-\alpha$$
+and therefore
+$$\boxed{
+|\{(d-1)\alpha\}-\theta|=|\delta_d|.
+}$$
+This is the exact phase identity needed for the reduction.Conversely, a positive reward requires
+$$|\{(d-1)\alpha\}-\theta|<2e\leq\frac14.$$
+Consequently the fractional part lies in
+$$(\theta-\tfrac14,\theta+\tfrac14),$$
+which is contained in  $(0,1)$ . The phase identity then gives
+$$|\delta_d|<\frac14.$$
+Thus  $p$  is necessarily the unique nearest integer to  $d\sqrt2$ .There is no ambiguity at the endpoints: positive reward gives a strict inequality.Correction concerning  $d=1$ .For  $d=1$ , the actual expression in the objective is
+$$|\{0\}-\theta|=2-\sqrt2.$$
+The circular signed representative of the difference is instead
+$$-(2-\sqrt2)+1=\sqrt2-1.$$
+These are not the same absolute distance.The claimed value  $\sqrt2-1$  is correct only under the circular signed-distance convention. Under the supplied objective, the distance is  $2-\sqrt2$ .Either convention gives a negative reward throughout  $0<e\leq1/8$ :
+$$e-\frac{2-\sqrt2}{2}<0,$$
+and even
+$$e-\frac{\sqrt2-1}{2}<0.$$
+So  $d=1$  cannot optimize, but the convention should not be silently changed.2. Pell basis and exclusion of all non-Pell denominatorsLet
+$$\lambda=1+\sqrt2,\qquad
+p_k+q_k\sqrt2=\lambda^k,\quad k\geq1.$$
+The first values are
+$$(p_1,q_1)=(3,2),\quad
+(p_2,q_2)=(7,5),\quad
+(p_3,q_3)=(17,12).$$
+The conjugate identity gives
+$$p_k-q_k\sqrt2=(-1)^k\lambda^{-k}.$$
+In particular, the signed approximation errors alternate:
+$$E_k=(-1)^k\lambda^{-k}.$$
+The consecutive vectors form a unimodular basis:
+$$\det
+\begin{pmatrix}
+p_k&p_{k+1}\\
+q_k&q_{k+1}
+\end{pmatrix}
+=(-1)^{k+1}.$$
+Thus every integer pair  $(p,d)$  has a unique representation
+$$(p,d)=a(p_k,q_k)+b(p_{k+1},q_{k+1}),
+\qquad a,b\in\mathbb Z.$$
+Also,
+$$q_{k+1}=p_k+q_k,
+\qquad
+q_{k+2}=2q_{k+1}+q_k.$$
+Consequently
+$$2<\frac{q_{k+1}}{q_k}\leq\frac52.$$
+Now fix
+$$q_k\leq d<q_{k+1}.$$
+Since
+$$d=aq_k+bq_{k+1}>0,$$
+if  $b>0$ , then  $a<0$ . If  $b<0$ , then  $a>0$ . Therefore, whenever  $b\neq0$ , the coefficients have opposite signs.The approximation error is
+$$\begin{aligned}
+p-d\sqrt2
+ &=aE_k+bE_{k+1}\\
+ &=(-1)^k
+ \left(a\lambda^{-k}-b\lambda^{-(k+1)}\right).
+\end{aligned}$$
+Because  $E_k,E_{k+1}$  have opposite signs and  $a,b$  have opposite signs, the two contributions have the same sign. Hence
+$$\boxed{
+b\neq0
+\implies
+|p-d\sqrt2|
+=|a|\lambda^{-k}+|b|\lambda^{-(k+1)}
+>\lambda^{-k}.
+}$$
+For  $b=0$ , positivity implies  $a>0$ . Since  $d=aq_k<q_{k+1}$ , the ratio bound gives  $a=1$  or  $a=2$ . Thus
+$$|p-d\sqrt2|=a\lambda^{-k},$$
+with equality to  $\lambda^{-k}$  only when  $a=1$ , namely  $d=q_k$ .This proves the exact interval statement:
+$$\boxed{
+\begin{gathered}
+q_k\leq d<q_{k+1},\\
+|p-d\sqrt2|\geq\lambda^{-k},\\
+\text{equality iff }(p,d)=(p_k,q_k).
+\end{gathered}
+}$$
+This is the central Diophantine argument. It is stronger than merely invoking the continued-fraction best-approximation property: it supplies the strict quantitative error bound needed for comparing the actual reward-per-length objective.Consequence for optimizationPut
+$$a_k=\frac{\lambda^{-k}}2,\qquad
+r_k(e)=\frac{e-a_k}{q_k}.$$
+For any positive-reward denominator  $d$  in the  $k$ -th interval, the phase identity and the Pell bound give
+$$\frac{e-\frac12|p-d\sqrt2|}{d}
+\leq
+\frac{e-a_k}{d}
+\leq
+\frac{e-a_k}{q_k}=r_k(e).$$
+If  $e-a_k\leq0$ , that interval cannot give a positive reward. If  $e-a_k>0$ , equality throughout requires  $d=q_k$ .The remaining possibility  $d=1$  was excluded above. Since  $a_k\to0$ , some sufficiently large  $k$  has  $r_k(e)>0$  for every  $e>0$ .Therefore the supremum is attained, and the complete optimizer statement is
+$$\boxed{
+V_e=\max_{k\geq1}r_k(e)
+}$$
+where negative candidates can equivalently be discarded.More precisely, every maximizing physical denominator is a Pell denominator  $q_k$ . No non-Pell denominator can tie.3. Exact crossover sequenceDefine
+$$t_k=\frac{q_{k+1}}{q_k}.$$
+The adjacent intersection  $r_k(e)=r_{k+1}(e)$  is
+$$e_k=
+\frac{q_{k+1}a_k-q_ka_{k+1}}
+{q_{k+1}-q_k}.$$
+Using  $a_{k+1}=a_k/\lambda$ , this becomes
+$$\boxed{
+e_k=a_k
+\left(1+\frac{1-\lambda^{-1}}{t_k-1}\right).
+}$$
+All these thresholds are positive.For strict monotonicity, write
+$$c(t)=1+\frac{1-\lambda^{-1}}{t-1}.$$
+Since  $2<t_k\leq5/2$ ,
+$$1<c(t_k)
+\leq1+\frac{1-\lambda^{-1}}1
+=2-\lambda^{-1}<2.$$
+Consequently
+$$\frac{e_{k+1}}{e_k}
+=\frac1\lambda\frac{c(t_{k+1})}{c(t_k)}
+<\frac2\lambda<1.$$
+Thus
+$$\boxed{e_{k+1}<e_k,\qquad e_k\longrightarrow0.}$$
+This proves the strict decrease without needing to establish monotonicity of  $t_k$ , which in fact oscillates around its limit.The adjacent lines have slopes
+$$\frac1{q_k}>\frac1{q_{k+1}}.$$
+Therefore
+$$r_k(e)\geq r_{k+1}(e)
+\iff e\geq e_k.$$
+Combining these comparisons over all adjacent pairs proves the global upper-envelope result:
+$$\boxed{
+e_k\leq e\leq e_{k-1}
+\quad\Longrightarrow\quad
+V_e=r_k(e).
+}$$
+For the stated range  $0<e\leq1/8$ , the selected indices satisfy  $k\geq2$ . Indeed,
+$$e_1=\frac{\lambda^{-1}}2
+\left(1+\frac{2-\sqrt2}{3/2}\right)>\frac18,$$
+whereas
+$$e_2=\frac{\lambda^{-2}}2
+\left(1+\frac{2-\sqrt2}{7/5}\right)<\frac18.$$
+So the first applicable interval is  $[e_2,e_1]$ .At an interior point of an interval there is exactly one maximizing Pell denominator. At the boundary  $e=e_k$ , precisely the two consecutive denominators
+$$q_k,\quad q_{k+1}$$
+tie. Strict decrease of the crossover sequence rules out nonconsecutive ties.The thresholds are exact elements of  $\mathbb Q(\sqrt2)$ , with integer Pell coordinates and rational operations.4. Exact computation and complexityThe claimed finite algorithm is valid with a specified input representation.For an input
+$$e=u+v\sqrt2,\qquad u,v\in\mathbb Q,$$
+use exact rational arithmetic and the recurrence
+$$\begin{aligned}
+p_{k+1}&=p_k+2q_k,\\
+q_{k+1}&=p_k+q_k.
+\end{aligned}$$
+Compute  $e_k$  and stop when
+$$e_k\leq e\leq e_{k-1}.$$
+The comparisons reduce to signs of expressions
+$$A+B\sqrt2,\qquad A,B\in\mathbb Q.$$
+These can be decided exactly using integer arithmetic after clearing denominators. For opposite signs of  $A,B$ , comparison reduces to comparing  $A^2$  with  $2B^2$ , with the sign handled separately.Because
+$$q_k\asymp\lambda^k,$$
+the stopping index satisfies
+$$k=O(\log(1/e)).$$
+For a canonical rational-coefficient encoding of  $e$ , this is  $O(B)$  iterations, where  $B$  denotes input bit length in the small- $e$  regime. The intermediate integers have  $O(B)$  bits, so standard integer arithmetic gives polynomial total bit complexity.There is an important distinction:The optimizer's numerical denominator  $q_k$  is of order  $1/e$ .Its binary representation has only  $O(\log(1/e))$  bits.A literal physical walk of length  $q_k$ , if required as an expanded witness, can be exponentially long in the input bit length.Thus the exact value can be computed efficiently without explicitly expanding the physical witness.Necessary qualification: this is an exact algorithm for rational-coefficient  $\mathbb Q(\sqrt2)$  inputs. It is not an algorithm for arbitrary unrepresented real inputs. A claim of exact comparison for arbitrary real  $e$  would require an additional effective representation/oracle assumption.5. Uniform small- $e$  asymptoticsLet
+$$n=\left\lceil\log_\lambda(1/e)\right\rceil,
+\qquad
+x=e\lambda^n.$$
+Then
+$$1\leq x<\lambda,\qquad
+\lambda^{-n}=\frac e x.$$
+The exact denominator identity is
+$$q_k=\frac{\lambda^k-(-1)^k\lambda^{-k}}{2\sqrt2}.$$
+For the candidate  $k=n$ , we obtain
+$$\begin{aligned}
+\frac{r_n(e)}{e^2}
+&=
+\frac{e-\frac{e}{2x}}{e^2q_n}\\
+&=
+\frac{\sqrt2(2x-1)}{x^2}
+\frac1{1-(-1)^n e^2/x^2}.
+\end{aligned}$$
+Define
+$$F(x)=\frac{\sqrt2(2x-1)_+}{x^2}.$$
+Since  $x\geq1$ , the positive-part operation is redundant for this first candidate.For the preceding Pell denominator  $k=n-1$ , the same calculation gives
+$$\frac{r_{n-1}(e)}{e^2}
+=
+F(x/\lambda)
+\frac1{1-(-1)^{n-1}\lambda^2e^2/x^2},$$
+with  $F$  interpreted as zero when its argument is at most  $1/2$ .These are the only two candidates needed.To see this directly, if  $k\leq n-2$ , then
+$$a_k\geq\frac{\lambda^2e}{2x}>e$$
+because  $x<\lambda$  and  $\lambda>2$ . Such candidates are nonpositive.If  $k\geq n+1$ , then
+$$r_k(e)\leq\frac e{q_{n+1}}
+<\frac e{2q_n}.$$
+On the other hand,
+$$r_n(e)=\frac{e(1-1/(2x))}{q_n}
+\geq\frac e{2q_n}.$$
+So these later candidates cannot win either.Since  $x\in[1,\lambda)$ , all denominators in the two asymptotic correction factors are uniformly bounded away from zero for sufficiently small  $e$ . Expanding them yields the uniform estimate
+$$\boxed{
+\frac{V_e}{e^2}
+=
+\max\{F(x),F(x/\lambda)\}+O(e^2).
+}$$
+The error constant is independent of  $x$  and of the parity of  $n$ .This is an  $O(e^2)$  error in the normalized quantity  $V_e/e^2$ , equivalently an  $O(e^4)$  error in  $V_e$ .6. Leading switch and the full cluster intervalOn the overlap where both branches are positive, the leading switch solves
+$$F(x)=F(x/\lambda).$$
+Substitution gives
+$$2x-1=\lambda(2x-\lambda).$$
+Since  $\lambda^2-1=(\lambda-1)(\lambda+1)$ , the unique solution is
+$$\boxed{x_*=\frac{\lambda+1}{2}.}$$
+The uniqueness can also be seen from monotonicity: $F(x)$  is strictly decreasing for  $x>1$ , since
+\[
+F'(x)=\frac{2\sqrt2(1-x)}{x^3}.
+\] $F(x/\lambda)$  is strictly increasing for  $x<\lambda$  wherever it is positive.At the endpoints of the overlap, the branches cannot switch again. Thus this is the unique leading-order switch.Leading-order geometry
+$$x_* = \frac{2+\sqrt2}{2} = 1+\frac{\sqrt2}{2}$$
+Numerical location of the switch1.707107Minimum normalized limiting value1.171573
+$$F(x_*)=4-2\sqrt2.$$
+Maximum normalized limiting value1.414214
+$$\sqrt2.$$
+Define
+$$G(x)=\max\{F(x),F(x/\lambda)\}.$$
+This is continuous on  $[1,\lambda]$ , with
+$$G(1)=G(\lambda)=\sqrt2.$$
+It decreases up to  $x_*$  and increases thereafter. Its image is exactly
+$$\boxed{
+G([1,\lambda])
+=[4-2\sqrt2,\sqrt2].
+}$$
+To verify that this is the actual cluster set, not merely a range containing all limits, observe that  $\mathbb Q(\sqrt2)$  is dense in  $\mathbb R$ .For any prescribed  $x\in[1,\lambda)$ , choose  $x_j\in\mathbb Q(\sqrt2)\cap[1,\lambda)$  with  $x_j\to x$ , and let
+$$e_j=x_j\lambda^{-N_j},
+\qquad N_j\longrightarrow\infty.$$
+Then
+$$e_j\in\mathbb Q(\sqrt2),\qquad e_j\to0,$$
+and, because  $x_j\in[1,\lambda)$ ,
+$$\left\lceil\log_\lambda(1/e_j)\right\rceil=N_j.$$
+The corresponding rescaled coordinate is exactly  $x_j$ .Uniform asymptotics now imply
+$$\frac{V_{e_j}}{e_j^2}\longrightarrow G(x).$$
+The endpoint  $x=\lambda$  is obtained by approaching it from below. Therefore the full cluster set, even when  $e$  is restricted to  $\mathbb Q(\sqrt2)$ , is
+$$\boxed{
+\operatorname{Clust}_{e\downarrow0,\ e\in\mathbb Q(\sqrt2)}
+\frac{V_e}{e^2}
+=
+[4-2\sqrt2,\sqrt2].
+}$$
+This also establishes that the normalized value does not converge as  $e\downarrow0$ .7. Distinguishing the physical reduction from unrestricted Q6.1This distinction is important for interpreting the result.The primary source is Meyerovitch and Young, Rationality and computability of the covering radius for sofic shifts, arXiv:2603.21449v1, submitted March 22, 2026.Their Question 6.1 asks whether an algorithm can take arbitrary two primitive graphs  $G,H$  and a payoff
+$$P:\mathcal E_G\times\mathcal E_H
+\longrightarrow\mathbb Q(\sqrt2)$$
+and compute the exact offline game value, and whether that value necessarily belongs to  $\mathbb Q(\sqrt2)$ . arXiv+1The paper's question concerns a general class of primitive graph games. It does not assert that every such game reduces to a one-dimensional irrational-rotation optimization.The physical family supplied here has a much stronger special structure:its reward depends on one integer duration  $d$ ;the phase is determined by the fixed quadratic irrational  $\sqrt2-1$ ;the reset construction yields the exact scalar objective in the question;the reward-per-length denominator is precisely the same  $d$  appearing in the phase approximation.Those properties are what make the Pell basis argument possible.Consequently, this calculation establishes an exact solution for the specified physical reset family. It does not resolve the general algorithmic or field-membership questions in Q6.1.There is also a subtle distinction between the value and its witnesses: even when  $e\in\mathbb Q(\sqrt2)$ , the optimizer denominator  $q_k$  is an integer and the exact value is in  $\mathbb Q(\sqrt2)$ , but this special arithmetic conclusion does not automatically extend to arbitrary primitive graph games.8. Final audit verdictPell reduction verified, subject to stated correctionsClaimVerdictPositive reward forces nearest-integer approximationPASSExact phase identity for errors below  $1/4$ PASSConsecutive Pell vectors form a unimodular basisPASSOpposite signs of  $a,b$ PASSStrict error lower bound for  $b\neq0$ PASSEquality only at  $d=q_k$ PASSAll positive optimizers are Pell denominatorsPASSAdjacent crossover formulaPASSStrictly decreasing positive thresholdsPASSGlobal interval selection rulePASSOnly consecutive ties at thresholdsPASSExact  $\mathbb Q(\sqrt2)$  computationPASS, with input encoding specifiedUniform  $O(e^2)$  normalized asymptoticsPASSUnique leading switchPASSFull cluster intervalPASS $d=1$  signed-distance statementCORRECT the conventionGeneral Q6.1 resolutionNOT ESTABLISHEDThe reproducible central theoremFor the specified physical family, let
+$$e_k=
+\frac{q_{k+1}\lambda^{-k}/2-
+q_k\lambda^{-(k+1)}/2}
+{q_{k+1}-q_k}.$$
+Then for every  $0<e\leq1/8$ , there is a unique  $k\geq2$  such that
+$$e_k\leq e\leq e_{k-1},$$
+with the understanding that equality at a threshold produces two adjacent optimizers.The exact value is
+$$\boxed{
+V_e=\frac{e-\lambda^{-k}/2}{q_k}.
+}$$
+As  $e\downarrow0$ , putting
+$$x=e\lambda^{\lceil\log_\lambda(1/e)\rceil},$$
+we have
+$$\boxed{
+\frac{V_e}{e^2}
+=
+\max\left\{
+\frac{\sqrt2(2x-1)}{x^2},
+\frac{\sqrt2(2x/\lambda-1)_+}{(x/\lambda)^2}
+\right\}
++O(e^2),
+}$$
+uniformly, and the full cluster interval is
+$$\boxed{[4-2\sqrt2,\sqrt2].}$$
+My conclusion: the substantive Pell argument survives independent audit. The strongest part is the unimodular-basis error estimate, which excludes every non-Pell duration quantitatively, rather than relying on an informal assertion about good rational approximations. The crossover and cluster calculations also check out. I would accept this as an exact solution of the supplied scalar physical optimization, after correcting the  $d=1$  distance convention and making the computational input model explicit. I would not describe it as a solution of unrestricted Meyerovitch–Young Q6.1.

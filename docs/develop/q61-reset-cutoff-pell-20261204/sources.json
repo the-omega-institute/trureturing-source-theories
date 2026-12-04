@@ -1,0 +1,116 @@
+{
+  "phase": "research staging only",
+  "date": "2026-12-04",
+  "future_companion_directory": "docs/develop/q61-reset-cutoff-pell-20261204",
+  "theory": {
+    "commit": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+    "path": "docs/develop/theory/MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md",
+    "sha256": "1b0df6656bac61b6366f8b05da6f194fce39d8330ca8a048475ea99d60a06f90"
+  },
+  "requests_comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7406164565",
+  "files": {
+    "cutoff-proof.txt": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/proof.txt",
+      "sha256": "12f869833eb4777918af1c5caf069b22bdca69e522a4dcdd2b9ceb7eeb896567",
+      "adaptation": "verbatim"
+    },
+    "cutoff-audit.txt": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/independent/audit.txt",
+      "sha256": "80b2713e5b5cd21efd48fe87a856380944d12f738a1069834cb5d331eb191e6e",
+      "adaptation": "verbatim"
+    },
+    "winning-word.txt": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/winning-word.txt",
+      "sha256": "88e140e1df7b64a87927b6696aed45dfc5c09ab1c5d69ad473ec5d5bf3f9caf0",
+      "adaptation": "verbatim"
+    },
+    "pell-proof.txt": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/proof.txt",
+      "sha256": "d4984b044459645310ae978fe51d18c17fe9c7edb5341cccef0a0371b8b7e9d8",
+      "adaptation": "verbatim"
+    },
+    "pell-review.txt": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/independent/review.txt",
+      "sha256": "a5adba0ff3b42d1171fdd18489f46dda89c8e2d7279492f45214fd386ec21ebb",
+      "adaptation": "verbatim"
+    },
+    "pell-pro-request.json": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/oracle-request.json",
+      "sha256": "e74a801ff020351af337e68d96e7acd6cd1e600a335b309c1eb4a34c7547d8ad",
+      "adaptation": "verbatim"
+    },
+    "pell-pro-audit.txt": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/oracle-audit.txt",
+      "sha256": "e3e961e03ab51ee9827d63925c28f844bb833ecb747bcbc0d989c32410ee15d8",
+      "adaptation": "verbatim"
+    },
+    "pell-pro-audit.sse": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/oracle-audit.sse",
+      "sha256": "e2145e59dd74693605eaa937b1fea83bc5043034bbdff423a3bee9e5f17bd81a",
+      "adaptation": "verbatim"
+    },
+    "pell-pro-receipt.json": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/oracle-receipt.json",
+      "sha256": "f5357cf9655d32015b4bf644325c1a8a2da447baf65d8e1d484bb5f00fb7227d",
+      "adaptation": "verbatim"
+    },
+    "cutoff-replay.py": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/replay.py",
+      "origin_sha256": "229f4b5064a25220ce4675c9a38bae317c5829ac6e065f14ec7e86fc85d4b156",
+      "adaptation": "header, local provenance inputs, result filename and scope string only",
+      "sha256": "f8d9567f7a962519536a7fece62bde8f59d68193c003503af9bbfbd1486fa5a2"
+    },
+    "cutoff-independent-replay.py": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/independent/audit_replay.py",
+      "origin_sha256": "8c7e65da8702cb36ab028d8d9f4b12f7715c4ca6661bb2c065def2859d8f5daf",
+      "adaptation": "header, sibling winning-word input and result filename only",
+      "sha256": "fb92f29f5926b1bdd2d42749f045865933ded8e5089317202c1d33cde16e0f0f"
+    },
+    "pell-replay.py": {
+      "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/independent/replay.py",
+      "origin_sha256": "6a1f69fdc5abd19901e78b1d20ff28d4a42f77627fe33f9c33491623b55460bd",
+      "adaptation": "header, sibling provenance lookup with reviewed proof hashes, output names, no snapshot overwrite; all arithmetic and checks preserved",
+      "sha256": "cb659e7f63011b91a7b9916baaa018699dd40f4d9522a75eaaead7996f493d25"
+    }
+  },
+  "attribution": "Research-author physical proof and Fraction-pair replay; independent SSHX cutoff audit and integer-triple replay; successor research-author Pell proof, independent Codex review and grammar replay; supplied GPT Pro audit with stated corrections. The staging agent adapted paths and prepared Appendix 21. No new independent review or Lean verification is claimed.",
+  "corrections": [
+    "Use absolute norm |(d+m)^2-2d^2| >= 1.",
+    "Three original edge types, winning word of 2378 steps.",
+    "Actual duration-1 phase distance s=2-sqrt(2); Pell indexing starts (1,1).",
+    "Choose smallest index with e_k <= epsilon; two adjacent winners at exact ties."
+  ],
+  "required_companions": [
+    "cutoff-proof.txt",
+    "cutoff-audit.txt",
+    "cutoff-replay.py",
+    "cutoff-result.json",
+    "cutoff-independent-replay.py",
+    "cutoff-independent-result.json",
+    "winning-word.txt",
+    "pell-proof.txt",
+    "pell-review.txt",
+    "pell-replay.py",
+    "pell-result.json",
+    "pell-compressed-witnesses.json",
+    "pell-pro-request.json",
+    "pell-pro-audit.txt",
+    "pell-pro-audit.sse",
+    "pell-pro-receipt.json",
+    "sources.json"
+  ],
+  "generated_evidence": {
+    "cutoff-result.json": {
+      "sha256": "3ef9770bb8cba8e3276eb824170934ef5031521fbff6145b91743f0b3f6d81c5"
+    },
+    "cutoff-independent-result.json": {
+      "sha256": "b8efc53df495d70fd4ee1c284eadbda4aa731ab389537869e876c513fa847011"
+    },
+    "pell-result.json": {
+      "sha256": "d38960c89f2ba5afa1cf5e11fe4594a1b73f57bc86842ae9fa174c3c9a1e370a"
+    },
+    "pell-compressed-witnesses.json": {
+      "sha256": "39ea0fefc62bbe06520c838396398d1d0a5980deb8cc2688990d8d48cb9222da"
+    }
+  }
+}

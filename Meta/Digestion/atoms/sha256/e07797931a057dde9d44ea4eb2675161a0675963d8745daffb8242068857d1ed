@@ -1,0 +1,30 @@
+### 21.3. The exact 2378-step fixture
+
+At $\varepsilon=1/4096$, use exactly the three matrices (21.1). The first positive return has duration $985$ and rate $570573/806912-\sqrt2/2$. The maximizing return has duration $2378$ and
+
+$$
+V_{1/4096}=\frac{\sqrt2}{2}-\frac{6887423}{9740288}>0,\qquad
+L=-\frac{6887423}{4096}+1189\sqrt2=2378V_{1/4096}.
+\tag{21.11}
+$$
+
+Its word consists of the $2377$ literal uncut carry letters from the actual zero row followed by $Z$: $1393$ letters $A$, $984$ letters $B$, and one $Z$. It uses three original edge types and has $2378$ original steps. The raw min-plus product, with $(P\otimes Q)_{ij}=\min_k(P_{ik}+Q_{kj})$, is
+
+$$
+Q_{e_1}\otimes\cdots\otimes Q_{e_{2378}}
+=\begin{pmatrix}L&L\\H&H\end{pmatrix},\qquad
+H=\frac{6887425}{4096}-1189\sqrt2.
+\tag{21.12}
+$$
+
+The zero row maps exactly to $(L,L)$, and the Bob period graph has minimum cycle mean $\min(L,H,(L+H)/2)=L$. Thus repetition is a raw original-matrix witness. Exact field division gives $\lfloor\varepsilon/V_{1/4096}\rfloor=3419$. Checking all durations through $3419$ and bounding the tail by $\varepsilon/d$ certifies the global maximum. Equivalently it is the Pell winner $q_{10}$ in Theorem 21.2. The full word, with its terminal newline, has SHA-256 `88e140e1df7b64a87927b6696aed45dfc5c09ab1c5d69ad473ec5d5bf3f9caf0`.
+
+The actual short-return graph gives
+
+$$
+S_{256}=\frac{489473}{692224}-\frac{\sqrt2}{2}<0=c_{\rm nc}<V_{1/4096}.
+\tag{21.13}
+$$
+
+Its maximizing cycle is one duration-$169$ return. In fact $S_{984}<0$ too: every duration-$d\le984$ $Z$ gain from either seed is negative, as are all strict $A/B$ reset gains. Hence $985$ is the shortest positive-rate period; the shortest optimal-rate period is $2378$. The two lengths serve different assertions.
+

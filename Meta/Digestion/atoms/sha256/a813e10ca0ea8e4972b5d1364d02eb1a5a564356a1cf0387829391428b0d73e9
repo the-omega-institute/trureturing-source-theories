@@ -1,0 +1,11 @@
+### 21.4. Exact Pell winners, sharp coefficient and compressed original words
+
+Define $\lambda=1+\sqrt2$ and
+
+$$
+p_k+q_k\sqrt2=\lambda^k\quad(k\ge1),\qquad
+(p_1,q_1)=(1,1),\quad(p_2,q_2)=(3,2),\qquad
+a_k=\frac{\lambda^{-k}}2,\quad r_k(\varepsilon)=\frac{\varepsilon-a_k}{q_k}.
+\tag{21.14}
+$$
+

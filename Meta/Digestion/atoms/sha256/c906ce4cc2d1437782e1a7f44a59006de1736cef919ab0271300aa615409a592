@@ -1,0 +1,118 @@
+**Theorem 21.2 (Exact adjacent Pell envelope and compressed min-plus certificates).** For $0<\varepsilon\in K$, $\varepsilon\le1/8$, the exact physical value of (21.1) is
+
+$$
+V_\varepsilon=\max_{k\ge2}r_k(\varepsilon)>0.
+\tag{21.15}
+$$
+
+Every maximizing physical return duration is a Pell denominator; no other duration ties. Put
+
+$$
+e_k=\frac{q_{k+1}a_k-q_ka_{k+1}}{q_{k+1}-q_k}\quad(k\ge1).
+\tag{21.16}
+$$
+
+Then $e_k\downarrow0$ strictly, $e_1>1/8$, and $e_k\le\varepsilon\le e_{k-1}$ implies $V_\varepsilon=r_k(\varepsilon)$ for $k\ge2$. In an open interval there is one winning duration. At $\varepsilon=e_k$ precisely $q_k,q_{k+1}$ win. The smallest $k\ge2$ with $e_k\le\varepsilon$ selects the shorter winner at a tie. This computes $V_\varepsilon\in K$ and decides every closed threshold $V_\varepsilon\le\theta$, $\theta\in K$, in polynomial bit complexity for rational-coefficient encodings of the inputs. At zero bonus use $V_0=0$.
+
+For sufficiently small positive $\varepsilon$, let $m=\lceil\log_\lambda(1/\varepsilon)\rceil$ and $x=\varepsilon\lambda^m\in[1,\lambda)$. With $z_+=\max(z,0)$ and $F(y)=\sqrt2(2y-1)_+/y^2$,
+
+$$
+\left|\frac{V_\varepsilon}{\varepsilon^2}-\max\{F(x),F(x/\lambda)\}\right|
+\le\frac{4\sqrt2\,\varepsilon^2}{1-4\varepsilon^2}.
+\tag{21.17}
+$$
+
+The unique leading switch is $x_*=(\lambda+1)/2$, and the full asymptotic cluster set, including along field-valued bonuses, is
+
+$$
+\operatorname{Clust}_{\varepsilon\downarrow0,\ \varepsilon\in K}
+\frac{V_\varepsilon}{\varepsilon^2}=[4-2\sqrt2,\sqrt2].
+\tag{21.18}
+$$
+
+For each winning index $k$, an $O(k)$-node straight-line grammar of lower Christoffel words constructs an achieving original period of length $q_k$. Evaluation at its leaves uses exactly $Q_A,Q_B,Q_Z$ and raw $2\times2$ min-plus multiplication. Its zero-row output is exactly $(\varepsilon-a_k,\varepsilon-a_k)$. The grammar and its product certificate have polynomial encoded size and verification cost, even when the expanded word has exponentially many edges. Up to cyclic rotation, optimal periodic words are precisely concatenations of these winning uncut-carry-plus-$Z$ blocks. Their shortest length is the smallest winning $q_k$.
+
+*Proof: physical distance and strict exclusion.* The signed actual phase difference at duration $d$ is
+
+$$
+\delta_d=\{(d-1)\alpha\}-s
+=d\sqrt2-\bigl[d+\lfloor(d-1)\alpha\rfloor+1\bigr]\in[-s,\alpha).
+\tag{21.19}
+$$
+
+Positive reward implies $|\delta_d|<2\varepsilon\le1/4$, so the bracket is the unique nearest integer. Conversely an integer error of magnitude $<1/4$ lies in $[-s,\alpha)$ and is its unique representative. In particular, for $k\ge2$ the actual distance at $q_k$ is $\lambda^{-k}$. Duration one has actual distance $s=2-\sqrt2$, whereas its nearest-integer distance is $\alpha$; these are different, and both exceed $1/4$. It cannot win.
+
+Conjugation gives $p_k-q_k\sqrt2=(-1)^k\lambda^{-k}$ and the recurrence gives $p_kq_{k+1}-p_{k+1}q_k=(-1)^k$. For $q_k\le d<q_{k+1}$ express any integer pair as
+
+$$
+(u,d)=a(p_k,q_k)+b(p_{k+1},q_{k+1}),\qquad a,b\in\mathbb Z.
+\tag{21.20}
+$$
+
+If $b>0$, then $a<0$; if $b<0$, then $a>0$. The two Pell errors have opposite signs, so when $b\ne0$ their multiples add in absolute value, giving
+
+$$
+|u-d\sqrt2|=|a|\lambda^{-k}+|b|\lambda^{-(k+1)}>\lambda^{-k}.
+\tag{21.21}
+$$
+
+When $b=0$, positivity implies $a\ge1$, and equality with $\lambda^{-k}$ requires $a=1$. Thus every positive non-Pell return is strictly dominated by a shorter Pell return of smaller distance. The interval $k=1$ contains only $d=1$, already excluded. Errors tend to zero, so a positive Pell candidate exists. Together with Theorem 21.1 this proves (21.15), including absence of non-Pell ties.
+
+*Ordered switches and exact arithmetic.* Adjacent comparison gives $r_k\ge r_{k+1}$ exactly when $\varepsilon\ge e_k$. Since $2\le q_{k+1}/q_k\le5/2$,
+
+$$
+\frac{e_k}{a_k}=1+\frac{1-\lambda^{-1}}{q_{k+1}/q_k-1}\in(1,2),\qquad
+e_{k+1}<2a_{k+1}<a_k<e_k.
+\tag{21.22}
+$$
+
+Also $e_1>a_1>1/8$. Chaining adjacent comparisons in both directions proves the global envelope and the exact two-index tie rule; neither skipped winners nor nonadjacent ties are possible. The selected rates are positive since $e_k>a_k$.
+
+For an input $\varepsilon=(u+v\sqrt2)/w>0$ with integers $w>0$ in a rational-coefficient encoding of total length $L$, the nonzero integral norm of $u+v\sqrt2$ has absolute value at least one. Its conjugate and $w$ are at most $2^{O(L)}$ in absolute value, so $\varepsilon\ge2^{-O(L)}$. Hence scanning the decreasing $e_k$ takes $O(L)$ steps. The recurrence $(p_{k+1},q_{k+1})=(p_k+2q_k,p_k+q_k)$ keeps all integers at $O(L)$ bits. Field operations on rational coefficient pairs and signs of $A+B\sqrt2$ are exact integer operations; opposite-sign comparisons reduce to $A^2$ versus $2B^2$ after clearing denominators. The final threshold comparison adds the encoding length of $\theta$. This proves polynomial bit complexity. It makes no claim for arbitrary unrepresented real inputs or for polynomial expanded witness length.
+
+*Compressed physical words.* Put $b_k=p_k-q_k$. The Pell norm implies $\gcd(b_k,q_k)=1$. For $1\le j<q_k$,
+
+$$
+\left|j\alpha-\frac{jb_k}{q_k}\right|=\frac{j\lambda^{-k}}{q_k}<\frac1{q_k},\qquad
+q_k\lambda^{-k}=\frac{1-(-1)^k\lambda^{-2k}}{2\sqrt2}<1.
+\tag{21.23}
+$$
+
+The nonintegral rational grid is at distance at least $1/q_k$ from an integer. Thus these two floors agree. Code an increment zero by $A$ and an increment one by $B$ in the lower rational mechanical word of slope $b_k/q_k$. For $k\ge2$ the full rational word ends in $B$; delete that final letter and append $Z$. The result is exactly the $q_k-1$ uncut letters from zero followed by the original reset. Deleting the last letter is essential for both signs of the Pell error.
+
+Here is a concatenation construction with no expanded word. For $a/b<c/d$, $b,d>0$, and $bc-ad=1$, put $z=(a+c)/(b+d)$. For $0\le n\le b$ and $0\le j\le d$,
+
+$$
+nz-na/b=\frac{n}{b(b+d)},\qquad
+(b+j)z-(a+jc/d)=\frac{d-j}{d(b+d)}.
+\tag{21.24}
+$$
+
+These nonnegative shifts are smaller than the corresponding rational grid spacing. The floors coincide, so the lower word of the mediant is the lower word of the smaller parent followed by that of the larger parent. The initial fractions $(b_1,q_1)=(0,1)$ and $(b_2,q_2)=(1,2)$ have words $A$ and $AB$. For each $k\ge3$, take the mediant of indices $k-2,k-1$, then its mediant with $k-1$, always sorting parents by exact rational slope. Both determinants are one; the result is $2(b_{k-1},q_{k-1})+(b_{k-2},q_{k-2})=(b_k,q_k)$. Two concatenation nodes per index suffice. Following and rebuilding the rightmost path deletes the final $B$ with $O(k)$ further nodes, and one final concatenation appends $Z$.
+
+At an original leaf use the actual matrix (21.1); at a concatenation use raw min-plus product. Topological evaluation computes the full original product. Its entries are minima of sums of $q_k$ original entries, with coefficient bit length polynomial in $L+k$. Applying the product to the zero row gives $(\varepsilon-a_k,\varepsilon-a_k)$ by the physical floor identity. This supplies the achieving certificate; the ordered switches supply its optimality upper bound.
+
+Any positive-rate period contains $Z$. Rotate just past a $Z$; the phase is zero and the rate is a duration-weighted average of its completed block rates. A nonpositive block falls strictly below the positive optimum. A positive block with an $A/B$ clip has a strict reward improvement and a shorter return by Theorem 21.1, so its rate is strictly below the optimum too. Every optimal block must therefore be an uncut prefix followed by $Z$ of a winning Pell duration. Conversely concatenations of winning blocks give exactly their common rate. Initial finite connectors and cyclic rotation affect only bounded initial discrepancies, by min-plus nonexpansiveness. This proves the period characterization.
+
+*Uniform coefficient and the entire cluster interval.* Conjugation also gives
+
+$$
+q_k=\frac{\lambda^k-(-1)^k\lambda^{-k}}{2\sqrt2},\qquad
+\frac{r_k(\varepsilon)}{\varepsilon^2}
+=\frac{F(y)}{1-(-1)^k\lambda^{-2k}},\quad y=\varepsilon\lambda^k,
+\tag{21.25}
+$$
+
+where the latter equality is for positive scores; for other scores take the positive part on the left. Positivity implies $\lambda^{-2k}<4\varepsilon^2$, and $0\le F(y)\le\sqrt2$. The absolute correction from $F(y)$ is therefore at most $4\sqrt2\varepsilon^2/(1-4\varepsilon^2)$, uniformly in the index and parity.
+
+For sufficiently small $\varepsilon$, both $m,m-1\ge2$. If $k\le m-2$, then $y\le x/\lambda^2<1/\lambda<1/2$, giving a nonpositive score. If $k\ge m+1$, then
+
+$$
+r_k\le\varepsilon/q_{m+1}<\varepsilon/(2q_m)\le r_m.
+\tag{21.26}
+$$
+
+Thus only $m,m-1$ can win. The corresponding leading multiplicative-grid maximum is also $\max(F(x),F(x/\lambda))$: $F$ increases up to one and decreases afterward. Taking maxima preserves the uniform error bound, proving (21.17), which is an $O(\varepsilon^2)$ error in the normalized value and an $O(\varepsilon^4)$ error in the value itself.
+
+On $x\in[1,\lambda]$, $F(x)$ decreases and $F(x/\lambda)$ increases where positive. Their unique crossing solves $2x-1=\lambda(2x-\lambda)$, giving $x_*=(\lambda+1)/2$ and common value $4-2\sqrt2$. Their maximum is continuous, has value $\sqrt2$ at both endpoints, and has image exactly $[4-2\sqrt2,\sqrt2]$. The uniform error excludes any other cluster limit. For every point in this image choose a corresponding real $x$, choose $x_j\in K\cap[1,\lambda)$ approaching it, and set $\varepsilon_j=x_j\lambda^{-m_j}$ with integers $m_j\to\infty$. These are field-valued bonuses with the required normalized phases; continuity and the vanishing uniform error give the prescribed limit. This proves all of (21.18), not just its endpoints. $\square$
+

@@ -1,0 +1,74 @@
+**Theorem 21.1 (Exact physical renewal formula and geometry-only cutoff obstruction).** For (21.1)–(21.3), set
+
+$$
+t_n=\{n\alpha\},\qquad h_n=\varepsilon-|t_n-s|/2,\qquad
+R_\varepsilon=\max\left(0,\sup_{n\ge0}\frac{h_n}{n+1}\right).
+\tag{21.4}
+$$
+
+Every original finite word satisfies $G_w(0)\le |w|R_\varepsilon$ and $W(w)\le |w|R_\varepsilon$. If $M_n=\max_{|w|=n}W(w)$, then
+
+$$
+M_n=nV_\varepsilon+O(1),\qquad
+V_\varepsilon=R_\varepsilon,\qquad c_{\rm nc}=0.
+\tag{21.5}
+$$
+
+Here $c_{\rm nc}$ is the actual free-phase uncut asymptotic rate, including all literal contacts. At $\varepsilon=0$, $V_0=0$. For every $0<\varepsilon\le1/8$ in $K$, the maximum is positive, belongs to $K$, and is attained by an original return word followed periodically. Its shortest optimal period and every positive-rate period obey
+
+$$
+\frac{\varepsilon^2}{8}\le V_\varepsilon<8\varepsilon^2,\qquad
+\text{every positive-rate period has length }>\frac1{8\varepsilon},\qquad
+\text{some optimal period has length }\le\frac8\varepsilon.
+\tag{21.6}
+$$
+
+For each integer $D\ge1$, taking $\varepsilon_D=1/(16D)$ makes every retained first-reset edge strictly negative, and
+
+$$
+S_D<0=c_{\rm nc}<V_{\varepsilon_D},\qquad
+V_{\varepsilon_D}>\max(c_{\rm nc},S_D)=0.
+\tag{21.7}
+$$
+
+The same strict separation holds for $0<\varepsilon\le1/(16D)$. Only the common additive bonus in $Q_Z$ varies. The graphs, physical phase maps, closed guards, reset outputs, field, start/terminal conventions and true uncut rate remain fixed. Consequently no cutoff determined by these data alone, or uniform in a neighborhood of zero bonus, makes the proposed short-return/uncut reduction exact. This does not rule out cutoffs using the full payoff input.
+
+*Proof.* An uncut $A/B$ tail from $0$ has phase $t_n$ and center gain zero. From $1$ its first uncut letter is $B$, whereas from $0$ it is $A$; both reach $\alpha$. No positive-length such tail hits $s$, since $t_n=s$ would force $(n+1)\alpha$ to be an integer. Every reachable phase is an endpoint followed by such a tail, so the actual zero-start trajectory never uses the ideal contact of $Z$. The uncut path from zero has payoff $-t_n/2\in[-1/2,0]$ at every horizon. On arbitrary virtual uncut paths all $A/B$ gains are zero; if $Z$ at $s$ is counted as uncut it can occur at most once, because it outputs zero. Total uncut center gain is at most $\varepsilon$, uniformly in the starting phase and length. Arbitrarily long uncut paths exist, proving the true $c_{\rm nc}=0$ under either contact convention.
+
+The $n$ uncut letters from zero followed by the original $Z$ return the actual row to $(h_n,h_n)$. Repetition has exact rate $h_n/(n+1)$, with bounded corrections at intermediate horizons.
+
+For the upper bound split any original word at its occurrences of $Z$. Each completed block starts at phase zero, has an arbitrary $A/B$ prefix and ends with $Z$. All prefix gains are nonpositive. Nonpositive completed blocks are bounded by any nonnegative rate. For a positive block containing a strict $A/B$ clip, inspect its last such clip. If it is $B$, delete the prefix through that clip: its output is zero and its removed gain is negative. If it is $A$, its output is one. An immediate $Z$ would give gain $\varepsilon-\alpha/2<0$, so the next letter must be $B$; it is uncut and reaches $\alpha$. Replace the entire prefix through this $B$ by the single original $A$ from zero to $\alpha$. Again the reward increases, the duration decreases and the subsequent final $Z$ input is unchanged. The suffix after the last clip is uncut. Thus every positive completed block is dominated in both reward and duration by an actual return in (21.4). These replacements are physical original words, not free resets of Bob's scores. The final $A/B$ suffix has nonpositive gain. Summing proves the all-word bounds, including the terminal correction in (21.2).
+
+Density supplies $|t_n-s|<2\varepsilon$ for every positive bonus. Since $h_n\le\varepsilon$, one positive return rate $r_*$ bounds every omitted duration $d>\lfloor\varepsilon/r_*\rfloor$ strictly below $r_*$. The positive maximum is therefore attained by a finite return. Its repetition and proper prefixes give $M_n\ge nR_\varepsilon-O(1)$ at every horizon. At zero bonus use the uncut path instead. This proves (21.5) and field membership. More explicitly, for any $\theta\in K$ the genuinely closed decision is false if $\theta<0$, is equivalent to $\varepsilon=0$ if $\theta=0$, and for $\theta>0$ is exactly
+
+$$
+V_\varepsilon\le\theta\quad\Longleftrightarrow\quad
+\varepsilon-|t_{d-1}-s|/2\le\theta d
+\quad\text{for every }1\le d\le\lfloor\varepsilon/\theta\rfloor.
+\tag{21.8}
+$$
+
+The omitted tail has $\varepsilon/d<\theta$; equality is retained in the finite test.
+
+For the strict cutoff claim, put $m=\lfloor(d-1)\alpha\rfloor+1$, so $1\le m\le d$ and
+
+$$
+t_{d-1}-s=d\sqrt2-(d+m),\qquad
+\left|N_{K/\mathbb Q}\bigl(d\sqrt2-(d+m)\bigr)\right|
+=|(d+m)^2-2d^2|\ge1.
+\tag{21.9}
+$$
+
+The absolute conjugate is $d\sqrt2+d+m<4d$, hence $|t_{d-1}-s|>1/(4d)$. From seed one the same formula applies for $d\ge2$; for $d=1$ its distance is $\alpha>1/4$. Therefore each retained $Z$ edge of duration $d\le D$ has
+
+$$
+\text{gain}<\varepsilon-\frac1{8d}\le\varepsilon-\frac1{8D}.
+\tag{21.10}
+$$
+
+All strict $A/B$ resets also have negative gains. Each seed and duration has precisely one strict $A/B$ reset and one $Z$ reset, giving $4D$ arcs. There are self-loops, so the finite maximum cycle rate is strictly negative at $0<\varepsilon\le1/(16D)$. Positivity of the true value proves (21.7), even allowing arbitrarily many short returns in a cycle.
+
+A positive return must have $d>1/(8\varepsilon)$. Any positive-rate original period contains $Z$, since all $A/B$ gains are nonpositive. Rotate past a $Z$: its phase is now zero, and some completed block has positive gain. Domination gives a positive return of no greater length. Thus the same length lower bound holds for every positive period. Min-plus nonexpansiveness transfers its limiting rate between any finite rows, including the row left by an arbitrary finite original prefix.
+
+For an effective lower bound use positive norm-one Pell pairs $(u,q)$ starting at $(3,2)$ with successor $(3u+4q,2u+3q)$. Choose the first $q\ge1/\varepsilon$; then $q\le6/\varepsilon$ and $0<\eta=u-q\sqrt2=1/(u+q\sqrt2)<1/(2q)\le\varepsilon/2$. The actual phase is $t_{q-1}=s-\eta$, so the return gain exceeds $3\varepsilon/4$ and its rate exceeds $\varepsilon^2/8$. Every positive return has rate at most $\varepsilon/d<8\varepsilon^2$. An optimal return satisfies $d\le\varepsilon/V_\varepsilon\le8/\varepsilon$. This proves (21.6). In particular, for dyadic $\varepsilon=2^{-j}$, $j\ge3$, every expanded positive-rate period has more than $2^{j-3}$ original edges, although the bonus uses $O(j)$ bits. $\square$
+

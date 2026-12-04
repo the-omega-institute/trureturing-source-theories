@@ -1,0 +1,6 @@
+## 21. Shrinking-target reset bonuses: a strict cutoff obstruction and the exact Pell envelope
+
+This append continues the offline physical model of §§18–20 at Theory commit `d57fc4b30997e6c7bf2462ad564a251114cc4817`, without changing any preceding statement. It changes the original payoff matrices: the family below has one Alice vertex, two Bob states and three original Alice edge types. Theorem 21.1 rules out a reset-duration cutoff chosen from geometry and the true uncut rate alone. Theorem 21.2 computes the full-payoff-dependent exact value, adjacent ties and compressed achieving words for the same family. The three-track period-cap approximation in §20 is a different problem.
+
+The source question is Meyerovitch–Young, [arXiv:2603.21449v1, Equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). The theory/formalization request is [requests #1255, comment 7406164565](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7406164565). Neither theorem addresses arbitrary primitive graph pairs in original Q6.1. The separately proposed alternating-rotation family is outside this append and awaits its own review.
+

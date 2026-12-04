@@ -2507,3 +2507,302 @@ The underlying physical matrices, row potential, original-start argument and att
 This is an eventual exact finite-period approximation formula in one explicit field-valued family. It preserves the broader open scope of Q6.1 for arbitrary primitive pairs and unrestricted field membership. It also preserves the §19 distinction between a nonsofic critical carry language and finiteness of normalized weighted rows; no new conclusion about the endpoint-order shift in Q6.2 follows. Ordinary proof and the supplied Pro audit are the mathematical evidence here; no Lean/kernel verification or new literature priority claim is made.
 
 ## 追加锚（本行以下为增补区）
+## 21. Shrinking-target reset bonuses: a strict cutoff obstruction and the exact Pell envelope
+
+This append continues the offline physical model of §§18–20 at Theory commit `d57fc4b30997e6c7bf2462ad564a251114cc4817`, without changing any preceding statement. It changes the original payoff matrices: the family below has one Alice vertex, two Bob states and three original Alice edge types. Theorem 21.1 rules out a reset-duration cutoff chosen from geometry and the true uncut rate alone. Theorem 21.2 computes the full-payoff-dependent exact value, adjacent ties and compressed achieving words for the same family. The three-track period-cap approximation in §20 is a different problem.
+
+The source question is Meyerovitch–Young, [arXiv:2603.21449v1, Equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). The theory/formalization request is [requests #1255, comment 7406164565](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7406164565). Neither theorem addresses arbitrary primitive graph pairs in original Q6.1. The separately proposed alternating-rotation family is outside this append and awaits its own review.
+
+### 21.1. Original matrices, closed contacts and the short-return graph
+
+Put $K=\mathbb Q(\sqrt2)$, $\alpha=\sqrt2-1$, $s=1-\alpha=2-\sqrt2$, and $\varepsilon\in K\cap[0,1/8]$. Alice has one vertex and three distinct original loops $A,B,Z$. Bob has vertices $0,1$ and all four transitions, including loops. The original payoff matrices, with Bob source indexing rows, are
+
+$$
+Q_A=\begin{pmatrix}\alpha/2&-\alpha/2\\\alpha/2+s&-\alpha/2\end{pmatrix},\qquad
+Q_B=\begin{pmatrix}-s/2&-s/2\\1-s/2&s/2\end{pmatrix},\qquad
+Q_Z=\begin{pmatrix}\varepsilon-s/2&\varepsilon-s/2\\\varepsilon+s/2&\varepsilon+s/2\end{pmatrix}.
+\tag{21.1}
+$$
+
+Both graphs are primitive and every entry is finite. Alice supplies the entire word before Bob minimizes over entire walks, with both Bob endpoints free. Alice's only vertex is her prescribed start and free terminal. For a word $w=e_1\cdots e_n$, the actual initial row and update are
+
+$$
+a^{(0)}=(0,0),\qquad
+a^{(j+1)}_v=\min_{u\in\{0,1\}}\bigl(a^{(j)}_u+Q_{e_{j+1}}(u,v)\bigr),\qquad
+W(w)=\min_v a^{(n)}_v.
+\tag{21.2}
+$$
+
+Thus the two row entries retain the minima over all Bob walks ending at each state. No online choice of a Bob mode is substituted. Write $a=(g+x/2,g-x/2)$. Direct column minimization gives, on the entire invariant interval $X=[0,1]$,
+
+$$
+\begin{aligned}
+A:&\quad p=\min(x,s),& x'&=p+\alpha,&\Delta g&=-|x-p|/2,\\
+B:&\quad p=\max(x,s),& x'&=p-s,&\Delta g&=-|x-p|/2,\\
+Z:&\quad p=s,&x'&=0,&\Delta g&=\varepsilon-|x-s|/2.
+\end{aligned}
+\tag{21.3}
+$$
+
+The actual start is $x=0$ and $W(w)=G_w(0)-x_{\rm final}/2$, where $G_w(0)$ is total center gain. The uncut guards of $A,B$ are the closed intervals $[0,s]$, $[s,1]$. At $s$ their actual outputs are respectively $1$ and $0$, with zero loss. Their strict clipping sides reset to $1$ and $0$ with the displayed negative losses. Every such action remains legal. The constant map $Z$ has a singleton zero-distance contact at $s$; it is classified as a constant reset. If its singleton contact is instead called uncut, the true uncut rate below is unchanged. The physical endpoints $0$ and $1$ are distinct throughout.
+
+For $D\ge1$, define the truncated first-reset multigraph on both endpoint labels $0,1$. From either seed retain every original word of individual duration $d\le D$ consisting of $d-1$ uncut $A/B$ steps and a final strict $A/B$ clip or the original constant $Z$. Its weight is its actual center gain, its duration is the number of original edges, and its target is the actual output endpoint. Let $S_D$ be the maximum total weight divided by total duration over all cycles, with value $-\infty$ if there is no cycle. Cycles may concatenate arbitrarily many retained returns. This is a bound on each first-reset duration, not on total period length or reset count. Both endpoint seeds and every original connector choice are included.
+
+### 21.2. All-word physical domination and strict separation
+
+**Theorem 21.1 (Exact physical renewal formula and geometry-only cutoff obstruction).** For (21.1)–(21.3), set
+
+$$
+t_n=\{n\alpha\},\qquad h_n=\varepsilon-|t_n-s|/2,\qquad
+R_\varepsilon=\max\left(0,\sup_{n\ge0}\frac{h_n}{n+1}\right).
+\tag{21.4}
+$$
+
+Every original finite word satisfies $G_w(0)\le |w|R_\varepsilon$ and $W(w)\le |w|R_\varepsilon$. If $M_n=\max_{|w|=n}W(w)$, then
+
+$$
+M_n=nV_\varepsilon+O(1),\qquad
+V_\varepsilon=R_\varepsilon,\qquad c_{\rm nc}=0.
+\tag{21.5}
+$$
+
+Here $c_{\rm nc}$ is the actual free-phase uncut asymptotic rate, including all literal contacts. At $\varepsilon=0$, $V_0=0$. For every $0<\varepsilon\le1/8$ in $K$, the maximum is positive, belongs to $K$, and is attained by an original return word followed periodically. Its shortest optimal period and every positive-rate period obey
+
+$$
+\frac{\varepsilon^2}{8}\le V_\varepsilon<8\varepsilon^2,\qquad
+\text{every positive-rate period has length }>\frac1{8\varepsilon},\qquad
+\text{some optimal period has length }\le\frac8\varepsilon.
+\tag{21.6}
+$$
+
+For each integer $D\ge1$, taking $\varepsilon_D=1/(16D)$ makes every retained first-reset edge strictly negative, and
+
+$$
+S_D<0=c_{\rm nc}<V_{\varepsilon_D},\qquad
+V_{\varepsilon_D}>\max(c_{\rm nc},S_D)=0.
+\tag{21.7}
+$$
+
+The same strict separation holds for $0<\varepsilon\le1/(16D)$. Only the common additive bonus in $Q_Z$ varies. The graphs, physical phase maps, closed guards, reset outputs, field, start/terminal conventions and true uncut rate remain fixed. Consequently no cutoff determined by these data alone, or uniform in a neighborhood of zero bonus, makes the proposed short-return/uncut reduction exact. This does not rule out cutoffs using the full payoff input.
+
+*Proof.* An uncut $A/B$ tail from $0$ has phase $t_n$ and center gain zero. From $1$ its first uncut letter is $B$, whereas from $0$ it is $A$; both reach $\alpha$. No positive-length such tail hits $s$, since $t_n=s$ would force $(n+1)\alpha$ to be an integer. Every reachable phase is an endpoint followed by such a tail, so the actual zero-start trajectory never uses the ideal contact of $Z$. The uncut path from zero has payoff $-t_n/2\in[-1/2,0]$ at every horizon. On arbitrary virtual uncut paths all $A/B$ gains are zero; if $Z$ at $s$ is counted as uncut it can occur at most once, because it outputs zero. Total uncut center gain is at most $\varepsilon$, uniformly in the starting phase and length. Arbitrarily long uncut paths exist, proving the true $c_{\rm nc}=0$ under either contact convention.
+
+The $n$ uncut letters from zero followed by the original $Z$ return the actual row to $(h_n,h_n)$. Repetition has exact rate $h_n/(n+1)$, with bounded corrections at intermediate horizons.
+
+For the upper bound split any original word at its occurrences of $Z$. Each completed block starts at phase zero, has an arbitrary $A/B$ prefix and ends with $Z$. All prefix gains are nonpositive. Nonpositive completed blocks are bounded by any nonnegative rate. For a positive block containing a strict $A/B$ clip, inspect its last such clip. If it is $B$, delete the prefix through that clip: its output is zero and its removed gain is negative. If it is $A$, its output is one. An immediate $Z$ would give gain $\varepsilon-\alpha/2<0$, so the next letter must be $B$; it is uncut and reaches $\alpha$. Replace the entire prefix through this $B$ by the single original $A$ from zero to $\alpha$. Again the reward increases, the duration decreases and the subsequent final $Z$ input is unchanged. The suffix after the last clip is uncut. Thus every positive completed block is dominated in both reward and duration by an actual return in (21.4). These replacements are physical original words, not free resets of Bob's scores. The final $A/B$ suffix has nonpositive gain. Summing proves the all-word bounds, including the terminal correction in (21.2).
+
+Density supplies $|t_n-s|<2\varepsilon$ for every positive bonus. Since $h_n\le\varepsilon$, one positive return rate $r_*$ bounds every omitted duration $d>\lfloor\varepsilon/r_*\rfloor$ strictly below $r_*$. The positive maximum is therefore attained by a finite return. Its repetition and proper prefixes give $M_n\ge nR_\varepsilon-O(1)$ at every horizon. At zero bonus use the uncut path instead. This proves (21.5) and field membership. More explicitly, for any $\theta\in K$ the genuinely closed decision is false if $\theta<0$, is equivalent to $\varepsilon=0$ if $\theta=0$, and for $\theta>0$ is exactly
+
+$$
+V_\varepsilon\le\theta\quad\Longleftrightarrow\quad
+\varepsilon-|t_{d-1}-s|/2\le\theta d
+\quad\text{for every }1\le d\le\lfloor\varepsilon/\theta\rfloor.
+\tag{21.8}
+$$
+
+The omitted tail has $\varepsilon/d<\theta$; equality is retained in the finite test.
+
+For the strict cutoff claim, put $m=\lfloor(d-1)\alpha\rfloor+1$, so $1\le m\le d$ and
+
+$$
+t_{d-1}-s=d\sqrt2-(d+m),\qquad
+\left|N_{K/\mathbb Q}\bigl(d\sqrt2-(d+m)\bigr)\right|
+=|(d+m)^2-2d^2|\ge1.
+\tag{21.9}
+$$
+
+The absolute conjugate is $d\sqrt2+d+m<4d$, hence $|t_{d-1}-s|>1/(4d)$. From seed one the same formula applies for $d\ge2$; for $d=1$ its distance is $\alpha>1/4$. Therefore each retained $Z$ edge of duration $d\le D$ has
+
+$$
+\text{gain}<\varepsilon-\frac1{8d}\le\varepsilon-\frac1{8D}.
+\tag{21.10}
+$$
+
+All strict $A/B$ resets also have negative gains. Each seed and duration has precisely one strict $A/B$ reset and one $Z$ reset, giving $4D$ arcs. There are self-loops, so the finite maximum cycle rate is strictly negative at $0<\varepsilon\le1/(16D)$. Positivity of the true value proves (21.7), even allowing arbitrarily many short returns in a cycle.
+
+A positive return must have $d>1/(8\varepsilon)$. Any positive-rate original period contains $Z$, since all $A/B$ gains are nonpositive. Rotate past a $Z$: its phase is now zero, and some completed block has positive gain. Domination gives a positive return of no greater length. Thus the same length lower bound holds for every positive period. Min-plus nonexpansiveness transfers its limiting rate between any finite rows, including the row left by an arbitrary finite original prefix.
+
+For an effective lower bound use positive norm-one Pell pairs $(u,q)$ starting at $(3,2)$ with successor $(3u+4q,2u+3q)$. Choose the first $q\ge1/\varepsilon$; then $q\le6/\varepsilon$ and $0<\eta=u-q\sqrt2=1/(u+q\sqrt2)<1/(2q)\le\varepsilon/2$. The actual phase is $t_{q-1}=s-\eta$, so the return gain exceeds $3\varepsilon/4$ and its rate exceeds $\varepsilon^2/8$. Every positive return has rate at most $\varepsilon/d<8\varepsilon^2$. An optimal return satisfies $d\le\varepsilon/V_\varepsilon\le8/\varepsilon$. This proves (21.6). In particular, for dyadic $\varepsilon=2^{-j}$, $j\ge3$, every expanded positive-rate period has more than $2^{j-3}$ original edges, although the bonus uses $O(j)$ bits. $\square$
+
+### 21.3. The exact 2378-step fixture
+
+At $\varepsilon=1/4096$, use exactly the three matrices (21.1). The first positive return has duration $985$ and rate $570573/806912-\sqrt2/2$. The maximizing return has duration $2378$ and
+
+$$
+V_{1/4096}=\frac{\sqrt2}{2}-\frac{6887423}{9740288}>0,\qquad
+L=-\frac{6887423}{4096}+1189\sqrt2=2378V_{1/4096}.
+\tag{21.11}
+$$
+
+Its word consists of the $2377$ literal uncut carry letters from the actual zero row followed by $Z$: $1393$ letters $A$, $984$ letters $B$, and one $Z$. It uses three original edge types and has $2378$ original steps. The raw min-plus product, with $(P\otimes Q)_{ij}=\min_k(P_{ik}+Q_{kj})$, is
+
+$$
+Q_{e_1}\otimes\cdots\otimes Q_{e_{2378}}
+=\begin{pmatrix}L&L\\H&H\end{pmatrix},\qquad
+H=\frac{6887425}{4096}-1189\sqrt2.
+\tag{21.12}
+$$
+
+The zero row maps exactly to $(L,L)$, and the Bob period graph has minimum cycle mean $\min(L,H,(L+H)/2)=L$. Thus repetition is a raw original-matrix witness. Exact field division gives $\lfloor\varepsilon/V_{1/4096}\rfloor=3419$. Checking all durations through $3419$ and bounding the tail by $\varepsilon/d$ certifies the global maximum. Equivalently it is the Pell winner $q_{10}$ in Theorem 21.2. The full word, with its terminal newline, has SHA-256 `88e140e1df7b64a87927b6696aed45dfc5c09ab1c5d69ad473ec5d5bf3f9caf0`.
+
+The actual short-return graph gives
+
+$$
+S_{256}=\frac{489473}{692224}-\frac{\sqrt2}{2}<0=c_{\rm nc}<V_{1/4096}.
+\tag{21.13}
+$$
+
+Its maximizing cycle is one duration-$169$ return. In fact $S_{984}<0$ too: every duration-$d\le984$ $Z$ gain from either seed is negative, as are all strict $A/B$ reset gains. Hence $985$ is the shortest positive-rate period; the shortest optimal-rate period is $2378$. The two lengths serve different assertions.
+
+### 21.4. Exact Pell winners, sharp coefficient and compressed original words
+
+Define $\lambda=1+\sqrt2$ and
+
+$$
+p_k+q_k\sqrt2=\lambda^k\quad(k\ge1),\qquad
+(p_1,q_1)=(1,1),\quad(p_2,q_2)=(3,2),\qquad
+a_k=\frac{\lambda^{-k}}2,\quad r_k(\varepsilon)=\frac{\varepsilon-a_k}{q_k}.
+\tag{21.14}
+$$
+
+**Theorem 21.2 (Exact adjacent Pell envelope and compressed min-plus certificates).** For $0<\varepsilon\in K$, $\varepsilon\le1/8$, the exact physical value of (21.1) is
+
+$$
+V_\varepsilon=\max_{k\ge2}r_k(\varepsilon)>0.
+\tag{21.15}
+$$
+
+Every maximizing physical return duration is a Pell denominator; no other duration ties. Put
+
+$$
+e_k=\frac{q_{k+1}a_k-q_ka_{k+1}}{q_{k+1}-q_k}\quad(k\ge1).
+\tag{21.16}
+$$
+
+Then $e_k\downarrow0$ strictly, $e_1>1/8$, and $e_k\le\varepsilon\le e_{k-1}$ implies $V_\varepsilon=r_k(\varepsilon)$ for $k\ge2$. In an open interval there is one winning duration. At $\varepsilon=e_k$ precisely $q_k,q_{k+1}$ win. The smallest $k\ge2$ with $e_k\le\varepsilon$ selects the shorter winner at a tie. This computes $V_\varepsilon\in K$ and decides every closed threshold $V_\varepsilon\le\theta$, $\theta\in K$, in polynomial bit complexity for rational-coefficient encodings of the inputs. At zero bonus use $V_0=0$.
+
+For sufficiently small positive $\varepsilon$, let $m=\lceil\log_\lambda(1/\varepsilon)\rceil$ and $x=\varepsilon\lambda^m\in[1,\lambda)$. With $z_+=\max(z,0)$ and $F(y)=\sqrt2(2y-1)_+/y^2$,
+
+$$
+\left|\frac{V_\varepsilon}{\varepsilon^2}-\max\{F(x),F(x/\lambda)\}\right|
+\le\frac{4\sqrt2\,\varepsilon^2}{1-4\varepsilon^2}.
+\tag{21.17}
+$$
+
+The unique leading switch is $x_*=(\lambda+1)/2$, and the full asymptotic cluster set, including along field-valued bonuses, is
+
+$$
+\operatorname{Clust}_{\varepsilon\downarrow0,\ \varepsilon\in K}
+\frac{V_\varepsilon}{\varepsilon^2}=[4-2\sqrt2,\sqrt2].
+\tag{21.18}
+$$
+
+For each winning index $k$, an $O(k)$-node straight-line grammar of lower Christoffel words constructs an achieving original period of length $q_k$. Evaluation at its leaves uses exactly $Q_A,Q_B,Q_Z$ and raw $2\times2$ min-plus multiplication. Its zero-row output is exactly $(\varepsilon-a_k,\varepsilon-a_k)$. The grammar and its product certificate have polynomial encoded size and verification cost, even when the expanded word has exponentially many edges. Up to cyclic rotation, optimal periodic words are precisely concatenations of these winning uncut-carry-plus-$Z$ blocks. Their shortest length is the smallest winning $q_k$.
+
+*Proof: physical distance and strict exclusion.* The signed actual phase difference at duration $d$ is
+
+$$
+\delta_d=\{(d-1)\alpha\}-s
+=d\sqrt2-\bigl[d+\lfloor(d-1)\alpha\rfloor+1\bigr]\in[-s,\alpha).
+\tag{21.19}
+$$
+
+Positive reward implies $|\delta_d|<2\varepsilon\le1/4$, so the bracket is the unique nearest integer. Conversely an integer error of magnitude $<1/4$ lies in $[-s,\alpha)$ and is its unique representative. In particular, for $k\ge2$ the actual distance at $q_k$ is $\lambda^{-k}$. Duration one has actual distance $s=2-\sqrt2$, whereas its nearest-integer distance is $\alpha$; these are different, and both exceed $1/4$. It cannot win.
+
+Conjugation gives $p_k-q_k\sqrt2=(-1)^k\lambda^{-k}$ and the recurrence gives $p_kq_{k+1}-p_{k+1}q_k=(-1)^k$. For $q_k\le d<q_{k+1}$ express any integer pair as
+
+$$
+(u,d)=a(p_k,q_k)+b(p_{k+1},q_{k+1}),\qquad a,b\in\mathbb Z.
+\tag{21.20}
+$$
+
+If $b>0$, then $a<0$; if $b<0$, then $a>0$. The two Pell errors have opposite signs, so when $b\ne0$ their multiples add in absolute value, giving
+
+$$
+|u-d\sqrt2|=|a|\lambda^{-k}+|b|\lambda^{-(k+1)}>\lambda^{-k}.
+\tag{21.21}
+$$
+
+When $b=0$, positivity implies $a\ge1$, and equality with $\lambda^{-k}$ requires $a=1$. Thus every positive non-Pell return is strictly dominated by a shorter Pell return of smaller distance. The interval $k=1$ contains only $d=1$, already excluded. Errors tend to zero, so a positive Pell candidate exists. Together with Theorem 21.1 this proves (21.15), including absence of non-Pell ties.
+
+*Ordered switches and exact arithmetic.* Adjacent comparison gives $r_k\ge r_{k+1}$ exactly when $\varepsilon\ge e_k$. Since $2\le q_{k+1}/q_k\le5/2$,
+
+$$
+\frac{e_k}{a_k}=1+\frac{1-\lambda^{-1}}{q_{k+1}/q_k-1}\in(1,2),\qquad
+e_{k+1}<2a_{k+1}<a_k<e_k.
+\tag{21.22}
+$$
+
+Also $e_1>a_1>1/8$. Chaining adjacent comparisons in both directions proves the global envelope and the exact two-index tie rule; neither skipped winners nor nonadjacent ties are possible. The selected rates are positive since $e_k>a_k$.
+
+For an input $\varepsilon=(u+v\sqrt2)/w>0$ with integers $w>0$ in a rational-coefficient encoding of total length $L$, the nonzero integral norm of $u+v\sqrt2$ has absolute value at least one. Its conjugate and $w$ are at most $2^{O(L)}$ in absolute value, so $\varepsilon\ge2^{-O(L)}$. Hence scanning the decreasing $e_k$ takes $O(L)$ steps. The recurrence $(p_{k+1},q_{k+1})=(p_k+2q_k,p_k+q_k)$ keeps all integers at $O(L)$ bits. Field operations on rational coefficient pairs and signs of $A+B\sqrt2$ are exact integer operations; opposite-sign comparisons reduce to $A^2$ versus $2B^2$ after clearing denominators. The final threshold comparison adds the encoding length of $\theta$. This proves polynomial bit complexity. It makes no claim for arbitrary unrepresented real inputs or for polynomial expanded witness length.
+
+*Compressed physical words.* Put $b_k=p_k-q_k$. The Pell norm implies $\gcd(b_k,q_k)=1$. For $1\le j<q_k$,
+
+$$
+\left|j\alpha-\frac{jb_k}{q_k}\right|=\frac{j\lambda^{-k}}{q_k}<\frac1{q_k},\qquad
+q_k\lambda^{-k}=\frac{1-(-1)^k\lambda^{-2k}}{2\sqrt2}<1.
+\tag{21.23}
+$$
+
+The nonintegral rational grid is at distance at least $1/q_k$ from an integer. Thus these two floors agree. Code an increment zero by $A$ and an increment one by $B$ in the lower rational mechanical word of slope $b_k/q_k$. For $k\ge2$ the full rational word ends in $B$; delete that final letter and append $Z$. The result is exactly the $q_k-1$ uncut letters from zero followed by the original reset. Deleting the last letter is essential for both signs of the Pell error.
+
+Here is a concatenation construction with no expanded word. For $a/b<c/d$, $b,d>0$, and $bc-ad=1$, put $z=(a+c)/(b+d)$. For $0\le n\le b$ and $0\le j\le d$,
+
+$$
+nz-na/b=\frac{n}{b(b+d)},\qquad
+(b+j)z-(a+jc/d)=\frac{d-j}{d(b+d)}.
+\tag{21.24}
+$$
+
+These nonnegative shifts are smaller than the corresponding rational grid spacing. The floors coincide, so the lower word of the mediant is the lower word of the smaller parent followed by that of the larger parent. The initial fractions $(b_1,q_1)=(0,1)$ and $(b_2,q_2)=(1,2)$ have words $A$ and $AB$. For each $k\ge3$, take the mediant of indices $k-2,k-1$, then its mediant with $k-1$, always sorting parents by exact rational slope. Both determinants are one; the result is $2(b_{k-1},q_{k-1})+(b_{k-2},q_{k-2})=(b_k,q_k)$. Two concatenation nodes per index suffice. Following and rebuilding the rightmost path deletes the final $B$ with $O(k)$ further nodes, and one final concatenation appends $Z$.
+
+At an original leaf use the actual matrix (21.1); at a concatenation use raw min-plus product. Topological evaluation computes the full original product. Its entries are minima of sums of $q_k$ original entries, with coefficient bit length polynomial in $L+k$. Applying the product to the zero row gives $(\varepsilon-a_k,\varepsilon-a_k)$ by the physical floor identity. This supplies the achieving certificate; the ordered switches supply its optimality upper bound.
+
+Any positive-rate period contains $Z$. Rotate just past a $Z$; the phase is zero and the rate is a duration-weighted average of its completed block rates. A nonpositive block falls strictly below the positive optimum. A positive block with an $A/B$ clip has a strict reward improvement and a shorter return by Theorem 21.1, so its rate is strictly below the optimum too. Every optimal block must therefore be an uncut prefix followed by $Z$ of a winning Pell duration. Conversely concatenations of winning blocks give exactly their common rate. Initial finite connectors and cyclic rotation affect only bounded initial discrepancies, by min-plus nonexpansiveness. This proves the period characterization.
+
+*Uniform coefficient and the entire cluster interval.* Conjugation also gives
+
+$$
+q_k=\frac{\lambda^k-(-1)^k\lambda^{-k}}{2\sqrt2},\qquad
+\frac{r_k(\varepsilon)}{\varepsilon^2}
+=\frac{F(y)}{1-(-1)^k\lambda^{-2k}},\quad y=\varepsilon\lambda^k,
+\tag{21.25}
+$$
+
+where the latter equality is for positive scores; for other scores take the positive part on the left. Positivity implies $\lambda^{-2k}<4\varepsilon^2$, and $0\le F(y)\le\sqrt2$. The absolute correction from $F(y)$ is therefore at most $4\sqrt2\varepsilon^2/(1-4\varepsilon^2)$, uniformly in the index and parity.
+
+For sufficiently small $\varepsilon$, both $m,m-1\ge2$. If $k\le m-2$, then $y\le x/\lambda^2<1/\lambda<1/2$, giving a nonpositive score. If $k\ge m+1$, then
+
+$$
+r_k\le\varepsilon/q_{m+1}<\varepsilon/(2q_m)\le r_m.
+\tag{21.26}
+$$
+
+Thus only $m,m-1$ can win. The corresponding leading multiplicative-grid maximum is also $\max(F(x),F(x/\lambda))$: $F$ increases up to one and decreases afterward. Taking maxima preserves the uniform error bound, proving (21.17), which is an $O(\varepsilon^2)$ error in the normalized value and an $O(\varepsilon^4)$ error in the value itself.
+
+On $x\in[1,\lambda]$, $F(x)$ decreases and $F(x/\lambda)$ increases where positive. Their unique crossing solves $2x-1=\lambda(2x-\lambda)$, giving $x_*=(\lambda+1)/2$ and common value $4-2\sqrt2$. Their maximum is continuous, has value $\sqrt2$ at both endpoints, and has image exactly $[4-2\sqrt2,\sqrt2]$. The uniform error excludes any other cluster limit. For every point in this image choose a corresponding real $x$, choose $x_j\in K\cap[1,\lambda)$ approaching it, and set $\varepsilon_j=x_j\lambda^{-m_j}$ with integers $m_j\to\infty$. These are field-valued bonuses with the required normalized phases; continuity and the vanishing uniform error give the prescribed limit. This proves all of (21.18), not just its endpoints. $\square$
+
+### 21.5. Reuse, provenance, exact evidence and reader commands
+
+These are repo-derived results for the displayed physical family, originating in the supplied [cutoff proof](../q61-reset-cutoff-pell-20261204/cutoff-proof.txt) and [successor Pell proof](../q61-reset-cutoff-pell-20261204/pell-proof.txt). The main-repository silver arithmetic is already present at the source-reported main pin `e98ef1065f407bb25fc87727b64bb9e78bc6a886`: [`silverPell_error_formula`, `silverPell_determinant`, `silver_best_approximation`](https://github.com/the-omega-institute/trureturing/blob/e98ef1065f407bb25fc87727b64bb9e78bc6a886/D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.lean). The existing [`Q61PellClockRate.optimalGain_eq_pell_plateau`](https://github.com/the-omega-institute/trureturing/blob/e98ef1065f407bb25fc87727b64bb9e78bc6a886/D5/S3/Combinatorics/Graph/Walks/Q61Clock/Q61PellClockRate.lean) concerns the three-state clock's running minimum of distances and one. It is not the two-Bob-state rate $(\varepsilon-\text{physical distance}/2)/d$. Reuse those arithmetic results and existing physical row/reset-profile ingredients in eventual formalization. The new claims here are the all-word physical transfer, strict geometry-only obstruction, rate envelope, exact tie analysis, analytic cluster interval and original-matrix grammar certificates, rather than a new discovery of Pell arithmetic.
+
+The [independent cutoff audit](../q61-reset-cutoff-pell-20261204/cutoff-audit.txt) approves the physical domination, strict obstruction and fixture. It independently reconstructs the full matrix (21.12) and the exact short-return cycle rates. Its absolute-norm correction is incorporated in (21.9). The archived source proof is preserved verbatim; its old norm sign and ambiguous phrase about the number of edges are corrected in this append. Its reviewed proof hash is `12f869833eb4777918af1c5caf069b22bdca69e522a4dcdd2b9ceb7eeb896567`.
+
+The [independent Pell review](../q61-reset-cutoff-pell-20261204/pell-review.txt) approves the final successor proof, hash `d4984b044459645310ae978fe51d18c17fe9c7edb5341cccef0a0371b8b7e9d8`, including the corrected duration-one distance, full cluster argument and original-edge grammar. The supplied [GPT Pro audit](../q61-reset-cutoff-pell-20261204/pell-pro-audit.txt) is a qualified pass of an earlier formulation, requiring correction of the physical $d=1$ convention and specification of the binary input/witness model. Its examples also shift the Pell indexing; (21.14) fixes the indexing explicitly. The final statements use the independent review's corrected convention and the smallest-index tie selector, not uniqueness of an index in overlapping closed intervals. The [request](../q61-reset-cutoff-pell-20261204/pell-pro-request.json), [raw response](../q61-reset-cutoff-pell-20261204/pell-pro-audit.sse) and [receipt](../q61-reset-cutoff-pell-20261204/pell-pro-receipt.json) are preserved; the receipt records observed model `gpt_6_pro`, effort `pro`. That Pro request did not include the later Christoffel grammar, whose review evidence is the independent Pell audit and raw-product replay.
+
+The portable companions preserve the authors' arithmetic and checks while adapting provenance inputs and output filenames to sibling reader artifacts. They need only Python's standard library. From the source-theories repository root, run:
+
+```sh
+python3 -B docs/develop/q61-reset-cutoff-pell-20261204/cutoff-replay.py
+python3 -B docs/develop/q61-reset-cutoff-pell-20261204/cutoff-independent-replay.py
+python3 -B docs/develop/q61-reset-cutoff-pell-20261204/pell-replay.py
+```
+
+The [author cutoff replay](../q61-reset-cutoff-pell-20261204/cutoff-replay.py) and its [result](../q61-reset-cutoff-pell-20261204/cutoff-result.json) check original row/contact formulas, all 55,980 Bob responses for 1,089 short Alice words, clipping-removal replacements, 1,364 negative short-reset arcs, closed thresholds and the raw 2378-step witness. The [independent cutoff replay](../q61-reset-cutoff-pell-20261204/cutoff-independent-replay.py) and its [result](../q61-reset-cutoff-pell-20261204/cutoff-independent-result.json) use direct integer-square-root phases and normalized integer triples, check 13,120 original-word bounds, and compare 46,399 simple-cycle rates in the bounded reset graphs. The [full winning word](../q61-reset-cutoff-pell-20261204/winning-word.txt) is preserved.
+
+The [Pell replay](../q61-reset-cutoff-pell-20261204/pell-replay.py), [result](../q61-reset-cutoff-pell-20261204/pell-result.json) and [compressed witnesses](../q61-reset-cutoff-pell-20261204/pell-compressed-witnesses.json) check the final conventions, exact ties and closed thresholds; nine expanded original periods through length 2378; and eleven huge raw original min-plus products, both parities through $k=513$, exact adjacent ties, and the winner for $\varepsilon=2^{-512}$. The largest duration has 651 bits and its reachable grammar has 1537 nodes. The same replay checks 68 exact coefficient identities and uniform error bounds. Its finite tests corroborate the ordinary all-index and full-cluster proofs above. [Source hashes and adaptation details](../q61-reset-cutoff-pell-20261204/sources.json) preserve the pinned antecedent and the separate authorship/review evidence. No Lean/kernel verification or frozen declaration of this append is asserted.
+
+Section 5 already provides an algorithm for the narrow single-Alice-vertex class containing this example. The strict-separation methods elsewhere in the volume may use full-payoff-dependent bounds and are unaffected. This append proves neither a general geometry-independent reduction nor a solution of the exact-value or field-membership questions for arbitrary original Q6.1. It makes no literature-priority claim. The alternating-rotation successor remains outside both theorems pending separate review.
+
+## 追加锚（本行以下为增补区）

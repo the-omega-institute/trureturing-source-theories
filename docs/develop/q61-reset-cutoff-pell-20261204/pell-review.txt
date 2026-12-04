@@ -1,0 +1,203 @@
+Independent review: exact Pell envelope in the physical reset family
+Verdict: APPROVE. No blocking mathematical defect found.
+Reviewer: independent Codex CLI worker, 2026-12-04.
+
+Reviewed proof: reviewed-proof.txt, SHA-256
+d4984b044459645310ae978fe51d18c17fe9c7edb5341cccef0a0371b8b7e9d8.
+
+Source and scope
+
+I checked the read-only Theory checkout at
+/Users/macstudio/omega/trureturing-source-theories. Its HEAD is exactly
+d57fc4b30997e6c7bf2462ad564a251114cc4817. The weighted synchronized
+quadratic strips manuscript hashes to
+1b0df6656bac61b6366f8b05da6f194fce39d8330ca8a048475ea99d60a06f90.
+I read the offline definitions and the relevant statements/physical
+arguments in sections 18--20, the predecessor physical reduction and
+its independent audit, and the known local arXiv v1 source at Eq. (6)
+and Q6.1. The source paths and hashes are in replay-result.json.
+The original definition is max over entire Alice walks, then min over
+entire Bob walks; the proof preserves that order. This is a result for
+one explicit family, not a solution of unrestricted Q6.1. I did not
+recheck the external abstract-page history or make any priority claim.
+
+1. The physical return and Pell reduction are correct
+
+The three original matrices give, from row (g+x/2,g-x/2),
+ A: x'=min(x,s)+alpha, dg=-(x-s)_+/2;
+ B: x'=max(x,s)-s,     dg=-(s-x)_+/2;
+ Z: x'=0,             dg=epsilon-|x-s|/2.
+The true initial row is (0,0); both Bob endpoints remain free. The
+contact outputs at s are A->1 and B->0, with Z->0 and gain epsilon.
+All actions, including unfavorable clipping sides, remain legal.
+
+The predecessor's all-word argument applies in the entire parameter
+range here: a positive Z-ending block containing a strict A/B clip
+can be strictly improved in reward and shortened. After the last B
+clip delete the prefix through that clip; after the last A clip the
+following B is uncut, and replace that prefix through B by A from 0.
+An immediate Z after an A clip is negative because
+epsilon-alpha/2<0. The remaining suffix is uncut and reaches the same
+Z input. Nonpositive blocks and final A/B suffixes cannot exceed a
+positive candidate rate. Thus every finite original word is bounded
+by the return supremum, including its free terminal score correction.
+
+For duration d the actual signed distance is
+ delta_d=d*sqrt(2)-[d+floor((d-1)*alpha)+1] in [-s,alpha).
+If the gain is positive, |delta_d|<2epsilon<=1/4, so the bracket is
+the nearest integer. Conversely a nearest-integer error of magnitude
+<1/4 is in this interval and gives the actual representative. The
+exception at duration 1 is essential: its physical distance is s,
+NOT alpha, though its nearest-integer distance is alpha. Both exceed
+1/4. The reviewed proof states the physical exception correctly.
+
+For q_k<=d<q_(k+1), write (m,d)=a(p_k,q_k)+b(p_(k+1),q_(k+1)).
+Unimodularity makes a,b integers. If b>0 then a<0, and if b<0 then
+a>0. Since the two Pell errors have opposite signs, their multiples
+then have the same sign, with magnitude
+ |a|*lambda^(-k)+|b|*lambda^(-k-1)>lambda^(-k).
+For b=0, a>=1 and equality forces a=1. Hence every positive non-Pell
+return is strictly dominated by a shorter Pell return with no larger
+distance. This includes multiples of a Pell denominator. For k>=2
+the Pell errors themselves are <1/4 and are physically realized.
+Errors tend to zero, so the optimal rate is positive and is attained.
+
+2. Switch ordering, closed thresholds and complexity are correct
+
+The adjacent equality is exactly
+ e_k=(q_(k+1)*a_k-q_k*a_(k+1))/(q_(k+1)-q_k),
+and r_k>=r_(k+1) exactly when epsilon>=e_k. The denominator ratios
+are in [2,5/2]; therefore a_k<e_k<2a_k and
+ e_(k+1)<2a_(k+1)<a_k<e_k.
+These strict inequalities exclude skipped winners and nonadjacent
+ties. Chaining adjacent comparisons in both directions proves the
+global envelope. At e_k precisely k and k+1 win, positively. The
+smallest k>=2 with e_k<=epsilon selects the shorter winner at a tie.
+The upper boundary e_1>1/8 excludes the fictive duration-1 score.
+
+Compute V by that scan and compare V<=theta in the ordered field:
+this decides the closed equality case, not merely a strict threshold.
+The replay also checks theta below, equal to and above V against the
+independent physical finite-duration criterion. Epsilon=0 extends
+correctly to V=0 and all nonpositive threshold cases.
+
+For encoded epsilon=(u+v*sqrt(2))/w>0, w>0, the nonzero integral norm
+gives |u+v*sqrt(2)|>=1/|u-v*sqrt(2)|. Thus epsilon>=2^(-O(L)) in a
+rational-coefficient encoding of length L. Since e_k decays
+geometrically, O(L) scan steps suffice; all Pell and field coefficients
+have polynomial bit length. Threshold input bits add their usual
+comparison cost. This does not promise a polynomial expanded period.
+
+3. The straight-line program really encodes original edges
+
+For 1<=j<q_k the irrational/rational slope error is <1/q_k, while
+the nonintegral rational grid is at least 1/q_k from an integer.
+Therefore floor(j*alpha)=floor(j*(p_k-q_k)/q_k). The full rational
+word ends in B; deleting that B and appending Z gives the actual
+uncut prefix from zero followed by the actual reset, for either
+parity of k. Using the full rational word without deleting its last
+letter would fail for one sign; the proof does delete it.
+
+The stated determinant-one mediant concatenation is valid. On the
+two portions of the word its shifts from the parent grids are
+ n/[b(b+d)] and (d-j)/[d(b+d)]. They are nonnegative and <1/b or
+<1/d, respectively, so the floors agree, including the join and
+last endpoint. Sorting parents by their actual rational slopes is
+necessary because the Pell slopes alternate. The implementation
+sorts with integer cross products and checks determinant one at
+both new concatenations. The two mediants give the required vector
+2*(b_(k-1),q_(k-1))+(b_(k-2),q_(k-2)).
+
+Only the rightmost path is rebuilt when deleting B. Thus each target
+period uses O(k) grammar nodes, and every leaf is one original A/B/Z
+edge. Bottom-up raw 2x2 min-plus multiplication evaluates the entire
+original product, with no surrogate reward or phase formula used
+inside a product. Its zero-row output is exactly
+ (epsilon-lambda^(-k)/2, epsilon-lambda^(-k)/2).
+Column equality also verifies the physical reset. Repetition gives
+the same gain exactly at every period boundary.
+
+For the optimal-period characterization, any positive optimal period
+contains Z. After rotation past Z its limiting rate is a weighted
+average of its zero-phase block rates. Each block must itself have
+optimal rate: a nonpositive block, or a positive clipped block that
+admits the strict replacement, makes that average strictly smaller.
+The remaining uncut durations must be winning Pell denominators.
+Conversely their concatenations attain V. The shortest is the smaller
+winning q_k, including an exact tie. Rotation does not change the
+limiting rate: Z synchronizes the phase after its first occurrence,
+and the finite initial score discrepancy has no effect on that rate.
+
+4. The full cluster interval is correct
+
+Conjugation gives, for y=epsilon*lambda^k and positive rate,
+ r_k/epsilon^2=F(y)/(1-(-1)^k*lambda^(-2k)),
+ F(y)=sqrt(2)*(2y-1)_+/y^2.
+Since lambda^(-2k)<4epsilon^2 whenever the score is positive and
+0<=F<=sqrt(2), the uniform absolute error is bounded by
+ 4*sqrt(2)*epsilon^2/(1-4epsilon^2).
+For nonpositive scores apply the positive part on both sides.
+Taking the supremum preserves this bound. For sufficiently small
+epsilon, the two relevant indices m,m-1 are available (>=2).
+
+On the multiplicative grid the only candidates are x and x/lambda:
+F increases up to 1 and decreases afterward. On [1,lambda] their
+unique crossing is (lambda+1)/2 and their common value is
+4-2sqrt(2); their maximum reaches sqrt(2) at both endpoints.
+The continuous envelope has image exactly
+ [4-2sqrt(2), sqrt(2)].
+For every epsilon approaching zero its leading value is in this
+interval, and the uniform error vanishes, excluding other limits.
+For every point in the interval choose a corresponding real x;
+approximate x by x_j in Q(sqrt(2)) intersected with [1,lambda), and
+take epsilon_j=x_j*lambda^(-m_j), m_j->infinity. Continuity and the
+uniform bound give that exact limit with all epsilon_j in the field.
+This supplies every interior point as well as both endpoints. A
+finite numerical sample alone would not establish this conclusion.
+
+Exact replay evidence
+
+Run here: python3 -B replay.py. The successful run took 1.767 seconds
+in one lightweight process. It imports only the standard library,
+uses no floating-point decisions, and writes only beside itself.
+
+* 13 small rational/irrational/tie parameter cases; 2,240 finite valid
+  duration comparisons. Each scan finds an actual positive return
+  independently, then uses floor(epsilon/witness) as a rigorous cap;
+  the omitted tail is strictly smaller. No huge-duration brute scan.
+* 58 actual nearest-integer/basis checks, including 32 strict
+  non-Pell dominations; 78 closed-threshold comparisons against the
+  independent finite physical criterion.
+* 518 exact adjacent-order checks; eight exact switch ties with both
+  sides checked, through k=512. No rounded tie test is used.
+* 43 independent small mediant floor checks; 1,022 determinant-one
+  grammar concatenations, with slopes sorted exactly.
+* Nine expanded original periods k=2..10, lengths 2..2378 and 4,058
+  total original edges: rational words, independent irrational floor
+  coding, raw matrix products, raw score rows and physical gains agree.
+* All 240 original Alice words of lengths 1..4 at two bonuses checked
+  against all 6,216 corresponding Bob walks and the value upper bound;
+  30 literal physical formula/contact checks.
+* Eleven huge compressed raw original products: both parities at
+  k=64/65, 128/129, 256/257, 512/513; both winners at exact e_128;
+  and epsilon=2^(-512), whose winning index is 403. The largest length
+  q_513 has 651 bits; its reachable grammar has 1,537 nodes. All
+  zero-row gains, reset columns, two-period gains and closed optimal
+  thresholds are exact field equalities. These products use the
+  original matrices at every leaf and never expand a huge word.
+* 68 exact quadratic coefficient identities and uniform error checks,
+  at 17 fundamental-interval phases and m=16,64,256,512; 119 additional
+  leading-grid comparisons. The crossing and both cluster endpoints
+  are exact algebraic equalities.
+
+replay-result.json preserves exact coefficient pairs, full short and
+huge product matrices, scan caps, winning indices, bounds, counts and
+source hashes. compressed-witnesses.json preserves the topological
+grammar and original-edge roots. reviewed-proof.txt preserves the
+audited bytes. These are finite corroboration; the all-index and full
+cluster conclusions rest on the ordinary arguments above.
+
+No Git mutation, Lean, external call, worktree, publication, delegation
+or write outside the assigned directory/runner attempt was used.
+No worktree or temporary tree was created. Only the requested source,
+review, exact evidence and compressed witness artifacts are retained.
