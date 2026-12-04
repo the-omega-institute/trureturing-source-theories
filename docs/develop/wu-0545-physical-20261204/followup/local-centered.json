@@ -1,0 +1,46 @@
+{
+  "all_energy_tail_and_both_q_endpoints": true,
+  "budget_energy_trials": 4096,
+  "centered_evaluations": 333,
+  "centered_source_sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc",
+  "closed_q": [
+    "109/2000",
+    "11/200"
+  ],
+  "elapsed_seconds_display_only": 2.312269959016703,
+  "exact_sv_area": "3/819200000",
+  "index_in_q0545_failures": 6214,
+  "maximum_spatial_depth": 3,
+  "method": "same signed bridge formula and full recovery; centered interval enclosure in s,v",
+  "minimum_lower": "10457375922610063/1000000000000000000000000",
+  "no_all_state_q0545_claim": true,
+  "no_method_failure_or_physical_counterexample": true,
+  "old_journal_id": [
+    989,
+    7
+  ],
+  "refined_tile_source_sha256": "1074b936dcf5d6c6183c6f5b3f58ca7f60bc69c3d1e7d6c5b764d8af6d037002",
+  "replacement_digest": "af724b1032cf9cb78e254f5b0712ba24312200c499cf5e1206e713c90e93d749",
+  "s": [
+    "1563/1280000",
+    "3129/2560000"
+  ],
+  "scope": "conditional full old rectangle; all physical energies; entire closed q slab",
+  "source_sha256": "1040a36bf7937a94be08d650c25a57c89669285dad664cc89cd6327327d36a89",
+  "status": "PASS",
+  "strict_delta_margin": "1/100000000",
+  "v": [
+    "51/80",
+    "41/64"
+  ],
+  "work": {
+    "accepted_energy_bins": 93,
+    "accepted_spatial_cells": 4,
+    "derivative_evaluations": 7,
+    "domain_failures": 0,
+    "old_failing_rectangles": 1,
+    "signed_interval_evaluations": 333,
+    "spatial_splits": 3,
+    "tested_spatial_cells": 7
+  }
+}

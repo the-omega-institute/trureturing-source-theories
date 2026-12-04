@@ -1,0 +1,168 @@
+{
+  "accepted_cells_numerically_replayed": false,
+  "artifacts": {
+    "audit_physical_coverage.py": {
+      "bytes": 14767,
+      "sha256": "122ff60abc6755b9ab33d82828b7bbce04fa98252462fccd223644a066790e5a"
+    },
+    "continuation-state.json": {
+      "bytes": 1013,
+      "sha256": "1d10e3c728ef5a8915bdf1664a43cb0225aaa0682b07c9ba5070b76513446750"
+    },
+    "physical0545.py": {
+      "bytes": 6805,
+      "sha256": "e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce"
+    },
+    "proof-physical-integration.txt": {
+      "bytes": 13113,
+      "sha256": "06eae9bc0f764584b31252d625fbab63ed8cfc98a38dba66a1a3586f6de3678c"
+    },
+    "resume-0545-active.json": {
+      "bytes": 2767,
+      "sha256": "bc1939c4bf9fbebe7eeb4ccb5e090c1a45adca1bf7bb254a9ced20233ed5ccaa"
+    },
+    "resume-0545-parents.jsonl": {
+      "bytes": 127725100,
+      "sha256": "86cba4c442700bb536dcb19f8a4f761c2a83f43f37b69af4a14d4c47f8cb6d91"
+    },
+    "resume-0545-physical-upgrade.json": {
+      "bytes": 6971,
+      "sha256": "72065cbd99e92dc9fa39f549118da6bcedecce4b549b73b8cd5c4061d3b4f5a5"
+    },
+    "resume_0545_physical.py": {
+      "bytes": 10736,
+      "sha256": "07adf9642a097435dc4222d7daf9c1d70d7d3ef06640c466390d3a526e2d0b3b"
+    }
+  },
+  "both_q_endpoints_and_warm_tail": true,
+  "closed_q": [
+    "109/2000",
+    "11/200"
+  ],
+  "completed_failure_prefix": 27355,
+  "confined_signed_energy_bins": 11796,
+  "empty_energy_bins": 2,
+  "exact_failed_parent_sv_area": "5151663/8192000000",
+  "exact_minimum_stored_floor": "10000059728699063/1000000000000000000000000",
+  "exact_new_qsv_volume": "2907719670059/13743895347200000000",
+  "exact_new_sv_area": "2907719670059/6871947673600000",
+  "exact_preserved_transport_sv_area": "183264337/8192000000",
+  "exact_previous_failure_coverage_sv_area": "7069042377257/34359738368000000",
+  "exact_total_small_s_sv_area": "23/1000",
+  "final_leaf_chain": "6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50",
+  "final_parent_chain": "bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79",
+  "first_new_cell": {
+    "certificate_sha256": "fcf5b9ba5df7463b59584b079190d9981beb15e422df12737ce5893e9f0b4300",
+    "energy": {
+      "energy_partition": null,
+      "physical_all_energy_gain": {
+        "gain": "23144409/500000000",
+        "inherited": "45071/1000000",
+        "physical_improvement": true,
+        "records": [
+          {
+            "accepted": "46253951/1000000000",
+            "cap": "409298031/200000000",
+            "certificate_sha256": "5309a9231e53c1f9a6a4074365142b2863e5965783e022460cfbb62f58ac9128",
+            "excluded": false,
+            "prior_gain": "9098031/200000000",
+            "rho": "573537735328125790161/1000000000000000000000000"
+          },
+          {
+            "accepted": "23139409/500000000",
+            "cap": "2046353951/1000000000",
+            "certificate_sha256": "a3ff0891c6920efa76529524c4b2899ba041a12147e7318be349b5393513dd4d",
+            "excluded": false,
+            "prior_gain": "46253951/1000000000",
+            "rho": "313522354610251875729/1000000000000000000000000"
+          },
+          {
+            "accepted": "23144409/500000000",
+            "cap": "1023144409/500000000",
+            "certificate_sha256": "279059357db7c17e6f7d6bbedb7ffdf9f4c9783082dc10ed43efcc53497f354a",
+            "excluded": true,
+            "prior_gain": "23139409/500000000",
+            "rho": "131109646660692053929/1000000000000000000000000"
+          }
+        ],
+        "s": [
+          "6413601/5242880000",
+          "1603401/1310720000"
+        ],
+        "v": [
+          "832977/1310720",
+          "416489/655360"
+        ]
+      }
+    },
+    "floor": "145957871638488171/500000000000000000000000",
+    "method": "refreshed_warm_all_energy",
+    "s": [
+      "6413601/5242880000",
+      "1603401/1310720000"
+    ],
+    "v": [
+      "832977/1310720",
+      "416489/655360"
+    ]
+  },
+  "metadata_partition_reconstruction": true,
+  "new_accepted_cells": 23541,
+  "new_accepted_minimum": "10042708217646283/1000000000000000000000000",
+  "new_broad_independent_replay": false,
+  "new_coverage_independently_reviewed": false,
+  "newly_completed_parents": 21122,
+  "old_accepted_leaf_chain_retained": true,
+  "old_partial_parent_leaves_preserved": 1527,
+  "old_prefix_bytes_and_chains_unchanged": true,
+  "original_journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "physical_signs_complex_phases_all_ranks": true,
+  "physical_stats": {
+    "accepted_confined_signed_bins": 11796,
+    "accepted_empty_bins": 2,
+    "accepted_leaves_with_physical_gain": 19086,
+    "confinement_gain_calls": 22518,
+    "energy_confinement_trials": 94874,
+    "gain_improvements": 21050,
+    "inapplicable_energy_domains": 9814
+  },
+  "previous_failure_prefix": 6233,
+  "source_approval": {
+    "accepted_cells_replayed": false,
+    "approved_sources": {
+      "certify_physical_exclusion.py": {
+        "bytes": 9987,
+        "sha256": "be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214"
+      },
+      "independent/audit.txt": {
+        "bytes": 10922,
+        "sha256": "b2beb625d5042a113fde7101c37cbe88380424e56db36da07f45dbfa544fe02e"
+      },
+      "independent/independent-exact.json": {
+        "bytes": 7401,
+        "sha256": "c914e71726a1e8703271143b80224836424d410283226861417f87da8c7ecfee"
+      },
+      "independent/replay-check.json": {
+        "bytes": 16712,
+        "sha256": "568cf149e9a2b7aa81cd071125325aed4583d89d52cc75f91034a7c9b789c61d"
+      },
+      "independent/result.json": {
+        "bytes": 9599,
+        "sha256": "71044a2ba77f7c23af560c0a1599192401f6f41c7765fcd41071482476676831"
+      },
+      "physical-exclusion.json": {
+        "bytes": 9427,
+        "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+      },
+      "proof.txt": {
+        "bytes": 8467,
+        "sha256": "d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b"
+      }
+    },
+    "audit_verdict": "approve",
+    "author_status": "PASS_PHYSICAL_BOX_INFEASIBLE"
+  },
+  "status": "PASS_ALL_STATE_SLAB",
+  "strict_delta_margin": "1/100000000",
+  "whole_target_slab_complete": true
+}

@@ -1,0 +1,38 @@
+{
+  "accepted_prefix_and_local_replayed": false,
+  "all_own_processes_ended": true,
+  "artifacts": {
+    "certify_obstacle_0545.py": {
+      "bytes": 12196,
+      "sha256": "ac28c6b84dc666d9a2540c68db9212ec11079d5fafe308bf541fd676c0238ced"
+    },
+    "continuation-state.json": {
+      "bytes": 924,
+      "sha256": "420eeba229c8afe207ff17e0485919e6566ff70d4b6bee9eb07e21b0d7164129"
+    },
+    "obstacle-0545.json": {
+      "bytes": 9261,
+      "sha256": "bb5fb21fc34698cda50c92c12dd2daffe1498da60d86bda8064fb25035077b9a"
+    },
+    "proof-0545.txt": {
+      "bytes": 13166,
+      "sha256": "4504ce4fdaf6d0a27b5aaabe55c2cd6aa8d7663eef1d3fa6d960b529a4b3bb03"
+    },
+    "resume-0545-active.json": {
+      "bytes": 4158,
+      "sha256": "727433497ea0a329f1b53e739cf401122e42a74c13f0915e867069d26d5c3c15"
+    },
+    "resume-0545-parents.jsonl": {
+      "bytes": 22662,
+      "sha256": "82b1d94bc0c400e1e991471accaad200706e42caa4bc5505fd713894cbdd91a1"
+    }
+  },
+  "command": "python3.12 -B certify_obstacle_0545.py",
+  "completed_failure_prefix": 6233,
+  "exact_obstacle": "obstacle-0545.json",
+  "new_completed_parents": 18,
+  "one_cpu_runner": true,
+  "proof": "proof-0545.txt",
+  "status": "PASS_RELAXED_BOUND_OBSTACLE",
+  "target_slab_completed": false
+}

@@ -1,0 +1,86 @@
+{
+  "active": null,
+  "algorithm_manifest": {
+    "centered.py": {
+      "bytes": 4756,
+      "sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc"
+    },
+    "physical0545.py": {
+      "bytes": 6805,
+      "sha256": "e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce"
+    },
+    "resume_0545.py": {
+      "bytes": 16774,
+      "sha256": "4ebe21e814fe4b29a6d70b292726678b228411a13dfbfd164c271e1753f4c181"
+    },
+    "resume_0545_physical.py": {
+      "bytes": 10736,
+      "sha256": "07adf9642a097435dc4222d7daf9c1d70d7d3ef06640c466390d3a526e2d0b3b"
+    },
+    "resume_0545_sharp.py": {
+      "bytes": 2911,
+      "sha256": "abb207db47a34ee38afa02836d0d472ffed5c585547789e5b307efbefc57099d"
+    },
+    "warm0545.py": {
+      "bytes": 2449,
+      "sha256": "7b7c1e11eb3862e1979c7b4ea55ccbaa2995dbd530ea27550f637cd0268252eb"
+    }
+  },
+  "centered_sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc",
+  "engine": {
+    "centered_calls": 191018,
+    "current_physical_parent": 27354,
+    "leaf_chain": "6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50",
+    "max_depth": 24,
+    "methods": {
+      "finite_energy_plus_warm_tail": 20629,
+      "refreshed_warm_all_energy": 1006,
+      "warm_all_energy": 3453
+    },
+    "minimum": "10000059728699063/1000000000000000000000000",
+    "new_accepted_cells": [
+      {
+        "certificate_sha256": "7f870abc1fd3341b159381088a8884c0e50dcb013e6aadb5a0152adabc9fe5b1",
+        "energy": null,
+        "floor": "12281031531637414547/500000000000000000000000",
+        "method": "warm_all_energy",
+        "s": [
+          "403/128000",
+          "827/256000"
+        ],
+        "v": [
+          "49/50",
+          "1"
+        ]
+      }
+    ],
+    "physical_stats": {
+      "accepted_confined_signed_bins": 11796,
+      "accepted_empty_bins": 2,
+      "accepted_leaves_with_physical_gain": 19086,
+      "confinement_gain_calls": 22518,
+      "energy_confinement_trials": 94874,
+      "gain_improvements": 21050,
+      "inapplicable_energy_domains": 9814
+    },
+    "work": {
+      "accepted_energy_bins": 38695,
+      "accepted_spatial_cells": 25088,
+      "derivative_evaluations": 24547,
+      "domain_failures": 9814,
+      "old_failing_rectangles": 21140,
+      "signed_interval_evaluations": 203583,
+      "spatial_splits": 3948,
+      "tested_spatial_cells": 29036
+    }
+  },
+  "generated_tile_sha256": "f568cc83d9a67f7c15a0bf55065b28342f0a3bad5a0fc7a83a0d3d9da9bd844c",
+  "next_failure_index": 27355,
+  "parent_chain": "bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79",
+  "q": [
+    "109/2000",
+    "11/200"
+  ],
+  "source_sha256": "4ebe21e814fe4b29a6d70b292726678b228411a13dfbfd164c271e1753f4c181",
+  "status": "IN_PROGRESS"
+}

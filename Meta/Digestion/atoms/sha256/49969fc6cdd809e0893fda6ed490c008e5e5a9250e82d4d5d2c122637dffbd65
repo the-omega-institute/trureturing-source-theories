@@ -1,0 +1,15 @@
+**Lemma 76.2 (Closed upper-root confinement).** Suppose $d\ge d_0>0$, $\kappa\ge K>0$, $a\ge A>0$, $0\le b\le B$ hold simultaneously on a closed cell under its actual cap $E\le cu$. Put $e=c-2\ge0$, $H=d_0+KB^2$ and $m=KA^2d_0/H$. If $e<m$, this capped physical domain is empty. Otherwise every actual candidate has
+
+$$
+x\le\begin{cases}
+\sqrt{(e-KA^2)/d_0},&B=0,\\
+[KAB+\sqrt{He-Kd_0A^2}]/H,&B>0,\ m\le e<d_0A^2/B^2,\\
+\sqrt{e/d_0},&B>0,\ e\ge d_0A^2/B^2.
+\end{cases}
+$$
+
+Proof. Since $x\ge0$, $a-bx\ge A-Bx$, and hence
+$G(x)\ge L(x):=d_0x^2+K(A-Bx)_+^2$. Its minimum over $x\ge0$ is $m$, attained at $KAB/H$ (at zero when $B=0$). If $B>0$, on $x\le A/B$ complete the square in $Hx^2-2KABx+KA^2\le e$; on $x\ge A/B$ use $d_0x^2\le e$. The transition value is $j=d_0A^2/B^2$, and both upper-root expressions equal $A/B$ at $e=j$. Equality $e=m$ retains the minimizer. If $B=0$, subtract $KA^2$ before dividing by $d_0$. Thus only a strict comparison $e<m$ excludes a cell. The positive-part zero region, minimizer and junction are all included. An upper bound on $b$ is essential to this lower envelope.
+
+The implementation evaluates radicals outward by integer arithmetic, then rounds the upper root upward to a multiple of $10^{-12}$. Its square $\bar\rho$ is therefore a necessary bound $r/u\le\bar\rho$ on the whole closed cell. The symbol $\bar\rho$ is a scalar residual ratio, not a density matrix or an attainment assertion.
+

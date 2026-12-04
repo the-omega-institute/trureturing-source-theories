@@ -1,0 +1,158 @@
+{
+  "immutable_inputs": {
+    "centered.py": {
+      "bytes": 4756,
+      "sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc"
+    },
+    "certificate.py": {
+      "bytes": 13305,
+      "sha256": "90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05"
+    },
+    "extend.py": {
+      "bytes": 5209,
+      "sha256": "617997df67ede25dd538b753e1708e16ce26040b3cdf4ed807e7816794b72f45"
+    },
+    "local-centered.json": {
+      "bytes": 1498,
+      "sha256": "b02ff47b775ac54a06b696d4c3207b103f8d9a31e7b5d905ad22e6f5f6d8a9e0"
+    },
+    "local_centered.py": {
+      "bytes": 3432,
+      "sha256": "1040a36bf7937a94be08d650c25a57c89669285dad664cc89cd6327327d36a89"
+    },
+    "prefix-0545.json": {
+      "bytes": 1253,
+      "sha256": "a86265e35ab56d8aae1d626005221b57908a240fa97d5c3b21e995b4796441a9"
+    },
+    "replay-progress.json": {
+      "bytes": 2001,
+      "sha256": "d92e89b9db01586942a4cbd159b1a7ded78ec9fc03d5ac5b339ea3316f791a77"
+    }
+  },
+  "inherited_completed_without_replay": 6215,
+  "local": {
+    "all_energy_tail_and_both_q_endpoints": true,
+    "budget_energy_trials": 4096,
+    "centered_evaluations": 333,
+    "centered_source_sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc",
+    "closed_q": [
+      "109/2000",
+      "11/200"
+    ],
+    "elapsed_seconds_display_only": 2.312269959016703,
+    "exact_sv_area": "3/819200000",
+    "index_in_q0545_failures": 6214,
+    "maximum_spatial_depth": 3,
+    "method": "same signed bridge formula and full recovery; centered interval enclosure in s,v",
+    "minimum_lower": "10457375922610063/1000000000000000000000000",
+    "no_all_state_q0545_claim": true,
+    "no_method_failure_or_physical_counterexample": true,
+    "old_journal_id": [
+      989,
+      7
+    ],
+    "refined_tile_source_sha256": "1074b936dcf5d6c6183c6f5b3f58ca7f60bc69c3d1e7d6c5b764d8af6d037002",
+    "replacement_digest": "af724b1032cf9cb78e254f5b0712ba24312200c499cf5e1206e713c90e93d749",
+    "s": [
+      "1563/1280000",
+      "3129/2560000"
+    ],
+    "scope": "conditional full old rectangle; all physical energies; entire closed q slab",
+    "source_sha256": "1040a36bf7937a94be08d650c25a57c89669285dad664cc89cd6327327d36a89",
+    "status": "PASS",
+    "strict_delta_margin": "1/100000000",
+    "v": [
+      "51/80",
+      "41/64"
+    ],
+    "work": {
+      "accepted_energy_bins": 93,
+      "accepted_spatial_cells": 4,
+      "derivative_evaluations": 7,
+      "domain_failures": 0,
+      "old_failing_rectangles": 1,
+      "signed_interval_evaluations": 333,
+      "spatial_splits": 3,
+      "tested_spatial_cells": 7
+    }
+  },
+  "minimum_inherited_replacements": "312574534405051/31250000000000000000000",
+  "original_journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "original_partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+  "prefix": {
+    "all_complex_phases_ranks_and_multiplicities": true,
+    "all_energy_tail_included": true,
+    "arithmetic": "original 16/24-term Fraction log series and outward fixed rational intervals",
+    "budget_signed_evaluations": 2429632,
+    "closed_q": [
+      "109/2000",
+      "11/200"
+    ],
+    "completed_old_rectangles": 6214,
+    "driver_sha256": "617997df67ede25dd538b753e1708e16ce26040b3cdf4ed807e7816794b72f45",
+    "failed_old_rectangles": 27355,
+    "formula_sha256": "221bf3cf5a56e9db895aeef142799da87273158dbed98b5a0f3d5f1478064259",
+    "inherited_gain_on_children": true,
+    "maximum_spatial_depth": 17,
+    "methods": {
+      "finite_energy_plus_warm_tail": 13298,
+      "refreshed_warm_all_energy": 562,
+      "warm_all_energy": 2816
+    },
+    "prefix_and_suffix_only": true,
+    "prefix_checkpoint": {
+      "bytes": 1253,
+      "sha256": "a86265e35ab56d8aae1d626005221b57908a240fa97d5c3b21e995b4796441a9"
+    },
+    "prefix_count": 6138,
+    "refined_tile_source_sha256": "0842387659d0cda53f96e5542e4e4048f2ab9d9a5e76d4967e183a5e42721c95",
+    "refinements": [
+      "energy depth 12 -> 20",
+      "refresh proved all-energy gain on failing children"
+    ],
+    "replacement_digest": {
+      "prefix": "41788a289a53ff0b4d0104d3ca4daf57a424229cd6d9b2426773fd1dabe3b254",
+      "suffix": "c7fea0d2c3b02fc39909173268de46004cb562da2a3cab5b643da5a467bd9814"
+    },
+    "replacement_minimum": "312574534405051/31250000000000000000000",
+    "source_sha256": "90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05",
+    "status": "IN_PROGRESS",
+    "strict_delta_margin": "1/100000000",
+    "suffix_count": 76,
+    "unchanged_transport_rectangles": 31552,
+    "work": {
+      "accepted_energy_bins": 162888,
+      "accepted_spatial_cells": 16676,
+      "derivative_evaluations": 23747,
+      "domain_failures": 0,
+      "old_failing_rectangles": 27355,
+      "signed_interval_evaluations": 462293,
+      "spatial_splits": 10462,
+      "tested_spatial_cells": 27138
+    },
+    "work_scope": "successful saved prefix plus resumed suffix; discarded ceiling exploration excluded"
+  },
+  "preserved_old_rectangles": 31552,
+  "prior_state": {
+    "closed_global_slab": "slab-1099_20000.json",
+    "completed_failure_prefix_count": 6214,
+    "covered_failure_prefix_with_local": 6215,
+    "journal_read_in_place": true,
+    "next_failure_index": 6215,
+    "next_parent_failure_index": 6214,
+    "next_parent_local_certificate": "local-centered.json",
+    "no_running_computation": true,
+    "prefix_checkpoint": "replay-progress.json",
+    "q": "109/2000",
+    "remaining_failed_old_rectangles": 21140,
+    "scientific_next_step": "Use centered.lower on actual remaining failing parents; preserve completed prefix and local replacement; do not infer method failure from prior enclosure ceilings.",
+    "status": "PARTIAL_RESEARCH_ONLY"
+  },
+  "q": [
+    "109/2000",
+    "11/200"
+  ],
+  "schema": 1,
+  "start_failure_index": 6215,
+  "total_failed": 27355
+}

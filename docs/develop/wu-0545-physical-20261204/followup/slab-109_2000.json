@@ -1,0 +1,144 @@
+{
+  "actual_failing_cell_budget": 1937016,
+  "all_complex_phases_ranks_and_multiplicities": true,
+  "all_energy_tail_included": true,
+  "approved_local_ingredient": {
+    "accepted_cells_replayed": false,
+    "approved_sources": {
+      "certify_physical_exclusion.py": {
+        "bytes": 9987,
+        "sha256": "be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214"
+      },
+      "independent/audit.txt": {
+        "bytes": 10922,
+        "sha256": "b2beb625d5042a113fde7101c37cbe88380424e56db36da07f45dbfa544fe02e"
+      },
+      "independent/independent-exact.json": {
+        "bytes": 7401,
+        "sha256": "c914e71726a1e8703271143b80224836424d410283226861417f87da8c7ecfee"
+      },
+      "independent/replay-check.json": {
+        "bytes": 16712,
+        "sha256": "568cf149e9a2b7aa81cd071125325aed4583d89d52cc75f91034a7c9b789c61d"
+      },
+      "independent/result.json": {
+        "bytes": 9599,
+        "sha256": "71044a2ba77f7c23af560c0a1599192401f6f41c7765fcd41071482476676831"
+      },
+      "physical-exclusion.json": {
+        "bytes": 9427,
+        "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+      },
+      "proof.txt": {
+        "bytes": 8467,
+        "sha256": "d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b"
+      }
+    },
+    "audit_verdict": "approve",
+    "author_status": "PASS_PHYSICAL_BOX_INFEASIBLE"
+  },
+  "arithmetic": "original rational logarithm series, directed roots and certified centered intervals",
+  "base_checkpoint": {
+    "bytes": 5891,
+    "sha256": "c2e1b95818c8367934defa6dd609fd2b9c09fb92171bc3857d66db3f9f9d0d2a"
+  },
+  "both_q_endpoints_included": true,
+  "centered_calls_new_segment": 191018,
+  "closed_q": [
+    "109/2000",
+    "11/200"
+  ],
+  "completed_old_rectangles": 27355,
+  "elapsed_this_invocation_seconds_display_only": 928.8667025420582,
+  "exact_minimum_stored_floor": "10000059728699063/1000000000000000000000000",
+  "failed_old_rectangles": 27355,
+  "generated_tile_sha256": "f568cc83d9a67f7c15a0bf55065b28342f0a3bad5a0fc7a83a0d3d9da9bd844c",
+  "inherited_completed_without_replay": 6215,
+  "inherited_large_energy_floor": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+  "inherited_large_s_floor": "72/512125",
+  "maximum_new_spatial_depth": 24,
+  "minimum_preserved_transport": "2052774448108246725432228616664443745829/148089640059020105468750000000000000000000000000",
+  "new_replacement_minimum": "10000059728699063/1000000000000000000000000",
+  "new_segment_work": {
+    "accepted_energy_bins": 38695,
+    "accepted_spatial_cells": 25088,
+    "derivative_evaluations": 24547,
+    "domain_failures": 9814,
+    "old_failing_rectangles": 21140,
+    "signed_interval_evaluations": 203583,
+    "spatial_splits": 3948,
+    "tested_spatial_cells": 29036
+  },
+  "newly_completed_parents": 21140,
+  "no_new_independent_review_or_official_acceptance": true,
+  "original_journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "parent_journal": {
+    "bytes": 127725100,
+    "sha256": "86cba4c442700bb536dcb19f8a4f761c2a83f43f37b69af4a14d4c47f8cb6d91"
+  },
+  "physical_confinement_manifest": {
+    "centered.py": {
+      "bytes": 4756,
+      "sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc"
+    },
+    "physical0545.py": {
+      "bytes": 6805,
+      "sha256": "e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce"
+    },
+    "resume_0545.py": {
+      "bytes": 16774,
+      "sha256": "4ebe21e814fe4b29a6d70b292726678b228411a13dfbfd164c271e1753f4c181"
+    },
+    "resume_0545_physical.py": {
+      "bytes": 10736,
+      "sha256": "07adf9642a097435dc4222d7daf9c1d70d7d3ef06640c466390d3a526e2d0b3b"
+    },
+    "resume_0545_sharp.py": {
+      "bytes": 2911,
+      "sha256": "abb207db47a34ee38afa02836d0d472ffed5c585547789e5b307efbefc57099d"
+    },
+    "warm0545.py": {
+      "bytes": 2449,
+      "sha256": "7b7c1e11eb3862e1979c7b4ea55ccbaa2995dbd530ea27550f637cd0268252eb"
+    }
+  },
+  "physical_confinement_upgrade": {
+    "bytes": 6971,
+    "sha256": "72065cbd99e92dc9fa39f549118da6bcedecce4b549b73b8cd5c4061d3b4f5a5"
+  },
+  "physical_signs_unchanged": true,
+  "physical_stats": {
+    "accepted_confined_signed_bins": 11796,
+    "accepted_empty_bins": 2,
+    "accepted_leaves_with_physical_gain": 19086,
+    "confinement_gain_calls": 22518,
+    "energy_confinement_trials": 94874,
+    "gain_improvements": 21050,
+    "inapplicable_energy_domains": 9814
+  },
+  "preserved_transport_digest": "c64a26703aeead405f264ef934d5377a3219b0d2ca6cc35e856f670d2fa88ad0",
+  "replacement_digests": {
+    "inherited_prefix": {
+      "prefix": "41788a289a53ff0b4d0104d3ca4daf57a424229cd6d9b2426773fd1dabe3b254",
+      "suffix": "c7fea0d2c3b02fc39909173268de46004cb562da2a3cab5b643da5a467bd9814"
+    },
+    "integrated_local": "af724b1032cf9cb78e254f5b0712ba24312200c499cf5e1206e713c90e93d749",
+    "new_leaf_chain": "6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50",
+    "new_parent_chain": "bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79"
+  },
+  "replacement_minimum": "10000059728699063/1000000000000000000000000",
+  "source_sha256": "4ebe21e814fe4b29a6d70b292726678b228411a13dfbfd164c271e1753f4c181",
+  "status": "PASS",
+  "strict_delta_margin": "1/100000000",
+  "unchanged_transport_rectangles": 31552,
+  "work": {
+    "accepted_energy_bins": 201676,
+    "accepted_spatial_cells": 41768,
+    "derivative_evaluations": 48301,
+    "domain_failures": 9814,
+    "old_failing_rectangles": 27355,
+    "signed_interval_evaluations": 666209,
+    "spatial_splits": 14413,
+    "tested_spatial_cells": 56181
+  }
+}

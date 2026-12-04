@@ -1,0 +1,38 @@
+{
+  "accepted_prefix_numerically_replayed": false,
+  "closed_q": [
+    "109/2000",
+    "11/200"
+  ],
+  "complete": true,
+  "final_leaf_chain": "6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50",
+  "final_parent_chain": "bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79",
+  "global_excess_above_target": "59728699063/1000000000000000000000000",
+  "global_minimum_stored_floor": "10000059728699063/1000000000000000000000000",
+  "inherited_replacement_minimum": "10000059728699063/1000000000000000000000000",
+  "max_new_depth": 24,
+  "minimum_preserved_transport": "2052774448108246725432228616664443745829/148089640059020105468750000000000000000000000000",
+  "new_completed_parents": 21122,
+  "new_leaves": 23541,
+  "new_methods": {
+    "finite_energy_plus_warm_tail": 19779,
+    "refreshed_warm_all_energy": 331,
+    "warm_all_energy": 3431
+  },
+  "new_minimum": "10042708217646283/1000000000000000000000000",
+  "new_qsv_volume": "2907719670059/13743895347200000000",
+  "new_stats": {
+    "bridge_signed": 21793,
+    "confined_physical_signed": 11796,
+    "energy_bins": 33591,
+    "physical_exclusion": 2
+  },
+  "new_sv_area": "2907719670059/6871947673600000",
+  "old_rectangles": 58907,
+  "preserved_rectangles": 31552,
+  "previous_completed_parents": 6233,
+  "previous_partial_leaves": 1527,
+  "replacement_parents": 27355,
+  "status": "PASS",
+  "streaming": true
+}

@@ -1,0 +1,28 @@
+### 76.6. Exact coverage, accepted-prefix boundary and independent replay
+
+The inherited primary partition has 58,907 old rectangles. Exact analytic transport of their stored accepted floors to $q=109/2000$ preserves 31,552 rectangles, with exact minimum
+
+$$
+\frac{2052774448108246725432228616664443745829}
+{148089640059020105468750000000000000000000000000}>10^{-8}.
+$$
+
+The other 27,355 old parents have now all been replaced. At the saved physical-upgrade boundary, parents 0–6232 were already complete, and active parent 6233 already contained 1,527 accepted leaves with exactly 12 pending nodes. Those earlier numeric claims remain inherited and were not replayed. The old parent-journal bytes are an exact prefix of the final journal. The physical continuation completed 21,122 full parents from that boundary and accepted 23,541 NEW spatial leaves, with maximum new depth 24. The exact new area and occupation volume are
+
+$$
+A_{\rm new}=\frac{2907719670059}{6871947673600000},\qquad
+V_{\rm new}=\frac{2907719670059}{13743895347200000000}.
+$$
+
+Together with preserved rectangles and previous replacements, the final small-$s$ area is exactly $23/1000$. The 23,541 new leaves consist of 19,779 finite-energy-plus-tail leaves, 3,431 all-energy warm leaves, and 331 refreshed all-energy warm leaves. Their 33,591 finite bins comprise 21,793 unconfined signed bins, 11,796 confined signed bins and two physically excluded bins. The exact new-leaf stored minimum is $10042708217646283/10^{24}$; the smaller global floor in §76.1 is inherited. The primary record reports 9,814 inapplicable attempted energy branches; these certified nothing and the completed partition supplies other valid proofs.
+
+The independent audit at flight `75dc9011975d065548e7cb0b`, attempt 1, gives verdict `approve`, status `PASS_INDEPENDENT_SLAB_AUDIT_AND_NEW_ACCEPTED_REPLAY`. It streamed the original and continued journals, verified their exact hashes and chains, and reconstructed the dyadic pending-tree complement and every new accepted leaf, with exact area and closed energy adjacency. It checked same-state hypotheses, signed CAR/Gibbs algebra, boundary/large-energy/large-$s$ routing and all finite residual updates.
+
+Crucially, it directly re-evaluated ALL 23,541 new accepted leaves with the reviewed exact author evaluator, without invoking the main worker, a search or any accepted-prefix evaluator. This replay checked 33,589 positive bins, 11,796 confined bins, both exclusions, 12,444 centered-bin fallbacks and 20,110 physical-gain records; its new-leaf binding digest is `1ab8052c1d5221d0c27828262cf3280b691a77b0308993be6535a4723968c7be`. The direct full new-leaf replay is independent audit execution of the reviewed evaluator; it is not a separately implemented full-slab arithmetic backend.
+
+The separately implemented backend imports no author modules. It uses Fraction endpoint arithmetic rounded outward at $10^{-40}$, 60-term rational atanh logarithms with a remainder, and integer-power-verified square/cube roots. Its scope is representative WHOLE-CELL proofs: both physical exclusions, the first and last confined candidates and the confined candidate with smallest stored floor, an improved unconditional gain, both closed $q$ endpoints, and minimizer/junction/zero-positive-part root cases. It verifies 1,730 radical endpoints. It is not a full second-backend slab replay. The exact [audit result](../../wu-0545-physical-20261204/independent/result.json) and companion replay reports retain this distinction.
+
+The stale string `IN_PROGRESS` in the preserved terminal checkpoint is not rewritten: `active=null`, `next_failure_index=27355`, matching terminal chains, slab `PASS` and `PASS_ALL_STATE_SLAB` establish completion. Likewise the primary proof/receipt's historical no-new-independent-replay statements predate the final review and remain untouched. This section attributes the later review to its actual artifacts.
+
+Proof of Theorem 76.1. Transport bounds the preserved old rectangles. The inherited completed prefix and active-parent prefix bound their exact accepted regions. Lemmas 76.2–76.3 validate the finite new physical confinement and gains, and §76.4 inserts them into the same signed lower bound or excludes the actual energy domain. The exact tree and energy covers exhaust the remaining region, with no open endpoint. Every nonempty branch has a sufficient floor at least the global stored minimum strictly exceeding $10^{-8}$. The remaining boundary, high-energy and large-$s$ branches in §76.4 cover every other physical state. Homogeneous normalization gives the stated original-variable conclusion.
+

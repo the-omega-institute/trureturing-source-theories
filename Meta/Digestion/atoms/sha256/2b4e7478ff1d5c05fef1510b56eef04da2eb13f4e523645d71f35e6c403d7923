@@ -1,0 +1,32 @@
+### 76.2. The one-state residual and the warm crossing constraint
+
+Choose a cold marginal eigenbasis with the rare coordinate first and write
+
+$$
+\begin{aligned}
+S=\sqrt\rho&=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},&
+s&=\lambda_{\min}(\sigma),&u&=\|C\|_{\rm HS}^2=s(1-s)v,\\
+\eta&=s-u,&B_0&=1-s-u,&L&=\operatorname{diag}(1,\sqrt8)/3,\\
+X&=A-\operatorname{Tr}(LA)L,&F&=B-\operatorname{Tr}(LB)L,&
+r&=\|X\|_{\rm HS}^2+\|F\|_{\rm HS}^2.
+\end{aligned}
+$$
+
+The block decomposition is notation in the cold eigenbasis; the physical jumps remain the original operators under the corresponding change of coordinates. In particular the parity in $J_c$ is never dropped. For $u>0$ set $x=\sqrt{r/u}$. Lemma 72.2 gives $E\ge2u+dr$, where $d=1-4u/B_0>0$ on the small-$s$ domain. In the branch $E\le cu$, retain the same state's spectral bounds $\beta$, angle bound $\epsilon$, trace-square bound $\chi$, and crossing coefficient $\kappa$. Their checked domains include $cu\le1/3$, $\beta>\sqrt\eta$, $0\le\epsilon<1/2$, $0\le\chi<1$ and $\kappa>0$.
+
+The inherited orthogonal-crossing proof of §§72–73 is one inequality
+
+$$
+E\ge p+\kappa\|\mathcal O_P D_w\|_{\rm HS}^2,
+\qquad D_w=\sqrt8\,SJ_w-J_wS,
+$$
+
+for the same $S$, $p$ and high-pair projection $P$. Combining it with its residual and crossing bounds gives
+
+$$
+\frac Eu-2\ge G(x):=dx^2+\kappa(a-bx)_+^2,\qquad
+a=3\sqrt{(1-4\epsilon^2)(1-\chi)},\quad b=6\epsilon.
+$$
+
+This does not add independently optimized lower energy bounds. The projection argument allows multiplicities and zero low eigenvalues; only positive high-block inverses are used later. This physical inequality, with the same-state quantifiers above, is the inherited input to the following exact scalar lemma.
+

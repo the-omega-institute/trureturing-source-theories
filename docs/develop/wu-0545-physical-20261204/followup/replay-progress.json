@@ -1,0 +1,53 @@
+{
+  "all_complex_phases_ranks_and_multiplicities": true,
+  "all_energy_tail_included": true,
+  "arithmetic": "original 16/24-term Fraction log series and outward fixed rational intervals",
+  "budget_signed_evaluations": 2429632,
+  "closed_q": [
+    "109/2000",
+    "11/200"
+  ],
+  "completed_old_rectangles": 6214,
+  "driver_sha256": "617997df67ede25dd538b753e1708e16ce26040b3cdf4ed807e7816794b72f45",
+  "failed_old_rectangles": 27355,
+  "formula_sha256": "221bf3cf5a56e9db895aeef142799da87273158dbed98b5a0f3d5f1478064259",
+  "inherited_gain_on_children": true,
+  "maximum_spatial_depth": 17,
+  "methods": {
+    "finite_energy_plus_warm_tail": 13298,
+    "refreshed_warm_all_energy": 562,
+    "warm_all_energy": 2816
+  },
+  "prefix_and_suffix_only": true,
+  "prefix_checkpoint": {
+    "bytes": 1253,
+    "sha256": "a86265e35ab56d8aae1d626005221b57908a240fa97d5c3b21e995b4796441a9"
+  },
+  "prefix_count": 6138,
+  "refined_tile_source_sha256": "0842387659d0cda53f96e5542e4e4048f2ab9d9a5e76d4967e183a5e42721c95",
+  "refinements": [
+    "energy depth 12 -> 20",
+    "refresh proved all-energy gain on failing children"
+  ],
+  "replacement_digest": {
+    "prefix": "41788a289a53ff0b4d0104d3ca4daf57a424229cd6d9b2426773fd1dabe3b254",
+    "suffix": "c7fea0d2c3b02fc39909173268de46004cb562da2a3cab5b643da5a467bd9814"
+  },
+  "replacement_minimum": "312574534405051/31250000000000000000000",
+  "source_sha256": "90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05",
+  "status": "IN_PROGRESS",
+  "strict_delta_margin": "1/100000000",
+  "suffix_count": 76,
+  "unchanged_transport_rectangles": 31552,
+  "work": {
+    "accepted_energy_bins": 162888,
+    "accepted_spatial_cells": 16676,
+    "derivative_evaluations": 23747,
+    "domain_failures": 0,
+    "old_failing_rectangles": 27355,
+    "signed_interval_evaluations": 462293,
+    "spatial_splits": 10462,
+    "tested_spatial_cells": 27138
+  },
+  "work_scope": "successful saved prefix plus resumed suffix; discarded ceiling exploration excluded"
+}
