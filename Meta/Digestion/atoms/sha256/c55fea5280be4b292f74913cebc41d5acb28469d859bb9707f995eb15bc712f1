@@ -1,0 +1,78 @@
+**Theorem 21.1 (Exact finite-logarithm germ).** For any fixed compact real source patch in $A$ and real physical unit tangents, there exist common $s_0,C>0$ such that, with the actual geodesic $y_s$ of Theorem 11.1,
+
+$$
+K_{\mu,z}(x,y_s)=s^{3-n}\sum_{j=0}^3G_j(s)(\log s)^j,
+\qquad G_j\text{ holomorphic on }|s|<s_0,\quad
+\sup_{|s|<s_0}\sum_j|G_j(s)|\le Cm.
+\tag{21.1}
+$$
+
+A fixed reference length inside the logarithm only changes the coefficients by a fixed triangular transformation. The leading values are
+
+$$
+\begin{aligned}
+n\ge4:&\quad G_0(0)=c_n\alpha(x),\quad G_1(0)=G_2(0)=G_3(0)=0,\\
+n=3:&\quad G_1(0)=-\alpha(x)/(8\pi),\quad G_2(0)=G_3(0)=0.
+\end{aligned}
+\tag{21.2}
+$$
+
+In dimension three $G_0(0)$ is generally a free finite part; it is neither set to zero nor needed.
+
+*Proof.* On a fixed boundary collar separated from $K$, analytic Dirichlet regularity and $\|z\|_{L^2(B)}\le Cm$ give $z=dZ(d,t)$ with a common holomorphic radius and bound $Cm$. Use actual geodesic coordinates $q=(d,t)$ and their analytic volume Jacobian. Outside a small fixed local half-ball, both sources stay separated; the physical off-source analytic kernel bounds and global $L^2$ bound on $z$ make that integral holomorphic and bounded by $Cm$ on a fixed $s$ disk.
+
+First consider the inner region $|q|<M_{\rm split}s$ for real $s>0$, with a fixed $M_{\rm split}$ chosen below. Put $q=sQ$. The exact physical chord differences are integral averages of the derivatives of the analytic boundary coordinate map. Their squared forms on $T$ and $T-e_1$ differ relatively from the Euclidean form by $O(s)$ on this fixed $Q$ compact. Consequently
+
+$$
+\rho_x=s|Q|H_x(s,Q),\qquad \rho_y=s|Q-e_1|H_y(s,Q),
+$$
+
+where $H_x,H_y$ have uniformly bounded holomorphic roots and logarithms and equal one at $s=0$. The relative bounds persist arbitrarily close to each source. Ratios $d/\rho_x,d/\rho_y$ remain in the common $v$ neighborhood of Lemma 20.1, apart from measure-zero endpoint definitions. Substitution of (20.1), including all three normal factors from $zP_\mu P_\mu$, gives $s^{3-n}$ times a polynomial of degree at most two in $\log s$, with holomorphic coefficient integrals. Near either endpoint a common majorant is
+
+$$
+Cm\,Q_d^3|Q|^{-n}(1+|\log|Q||)^2
+$$
+
+or its translate. Its radial integral is bounded by $Cm\int_0^\epsilon u^2(1+|\log u|)^2\,du$. Dominated holomorphic integration therefore applies on a common fixed disk.
+
+For the outer region write $q=a\Omega$, $\tau=s/a$, with $\Omega$ in the entire closed real hemisphere. At $a=0$ the second normalized squared distance is $1-2\tau\Omega_1+\tau^2$. All its roots have modulus one, including at tangential endpoints. A smaller common $\tau$ disk supplies bounded holomorphic roots and logarithms. At $\tau=0$ both ratios $d/\rho$ equal $\Omega_d\in[0,1]$; shrink this disk and then the $a$ disk so the ratios stay in the single-factor domain for every $\Omega$. Thus the actual radial integrand, including the Jacobian, is exactly
+
+$$
+a^{2-n}\sum_{k=0}^2(\log a)^k A_k(a,\tau,\Omega),
+$$
+
+where the $A_k$ are jointly holomorphic on one polydisk, bounded by $Cm$ uniformly in all real angles. Angular dependence need only be measurable. Choose closed Cauchy radii $R_1,T_1$ inside it, then $a_0<R_1$, then $M_{\rm split}>\max\{2,1/T_1\}$. Finally choose $s_0$ small enough for the inner construction and
+
+$$
+M_{\rm split}s_0/R_1<1/2,\qquad
+s_0/(a_0T_1)<1/2,\qquad M_{\rm split}s_0<a_0.
+$$
+
+These choices are fixed and noncircular. For $\nu=3-n\le0$, Taylor terms have Cauchy bound $CmR_1^{-i}T_1^{-j}$ and require
+
+$$
+s^j\int_{M_{\rm split}s}^{a_0}a^{p-1}(\log a)^k\,da,
+\qquad p=\nu+i-j\in\mathbb Z.
+$$
+
+For $p\ne0$ the primitive is
+
+$$
+a^p\sum_{b=0}^k\frac{(-1)^{k-b}k!}{b!p^{k-b+1}}(\log a)^b;
+$$
+
+its coefficients are uniformly bounded since $|p|\ge1$ and $k\le2$. For $p=0$ the primitive is $(\log a)^{k+1}/(k+1)$, giving at most three logarithms. The upper-end absolute series is bounded by a fixed multiple of
+
+$$
+Cm\,a_0^\nu(a_0/R_1)^i(|s|/(a_0T_1))^j.
+$$
+
+It is holomorphic, and division by $s^\nu$ multiplies it by the analytic nonnegative power $s^{n-3}$. At the lower endpoint, after extracting $s^\nu$ and each explicit logarithmic power, the majorant is
+
+$$
+Cm\,M_{\rm split}^{\nu}
+ (M_{\rm split}|s|/R_1)^i(1/(M_{\rm split}T_1))^j.
+$$
+
+This also covers every resonance $p=0$, where $j=\nu+i$ and $M_{\rm split}^p=1$. Both sums converge normally, uniformly in the hemisphere. Its finite measure permits angular integration with the same disk and bounds. These are coefficient bounds after extracting logarithms, not a false uniform bound on the full moving-endpoint primitive. Combining all pieces proves the exact identity (21.1). The local real asymptotic in pinned Theorem 11.1 identifies (21.2) by comparing the polynomial in $\log s$ as $s\downarrow0$; terms divisible by $s$ vanish even after multiplication by its fixed log powers.
+

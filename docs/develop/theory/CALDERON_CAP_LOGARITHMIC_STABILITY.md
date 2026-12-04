@@ -810,3 +810,312 @@ The exact approved author proof and the terminal SSHX audit/result are retained 
 This increment proves no matching global logarithmic or Gaussian statistical upper at nonzero measurement frequency. At fixed $s$, (11.4) only gives an extraction inequality with an additive $Cm/L(s)$ in dimension three or $Cm\eta_n(s)$ in higher dimensions. That bias persists as measured noise tends to zero. Sending $s\to0$ changes the off-diagonal continuation radii and constants. Nor does $K_{\mu,z}-K_{0,z}=O(m)$ on a fixed interval transfer small nonzero-frequency data to small harmonic data. For the fixed-loop strategy a bounded normally convergent complex Helmholtz product germ on a fixed disk, or another uniform coefficient-observability estimate, is additional input. Neither that full physical germ nor its matching global rates is part of this append; their separate independent review is outside this delivery. A real asymptotic or formal analytic symbol expansion supplies no substitute. The physical lower and Gaussian minimax obstructions 22.5–22.6 still apply to the singleton frequency set $J=\{\mu\}$. There is no claim of mathematical impossibility for the matching upper, uniform parameter control, dimension two, or unrestricted nonlinear finite-amplitude identification.
 
 ## 追加锚（本行以下为增补区）
+
+## 18. Fixed nonzero frequency: global cap stability
+
+This append proves the global upper and matching minimax exponents at the original fixed nonzero measurement frequency. The physical model and signed local coefficient are supplied by [§§11–15 at revision `48087d1`](https://github.com/the-omega-institute/trureturing-source-theories/blob/48087d1ca9afb4375be44669ed1428b468c06d9d/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#11-nonzero-measurement-frequency-the-signed-physical-diagonal). The Cauchy crossing and all-degree recovery are reused from [§§6–7 and Lemma 9.3 of that revision](https://github.com/the-omega-institute/trureturing-source-theories/blob/48087d1ca9afb4375be44669ed1428b468c06d9d/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#6-a-fixed-cauchy-crossing-and-interior-propagation). The original norm, experiment and singleton lower bounds are [§22 at revision `e313dc0`](https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#22-quantitative-logarithmic-obstruction-and-adaptive-gaussian-risk-for-cap-controls). These immutable suppliers fix the meaning of all earlier equation and theorem references below.
+
+Retain exactly (11.1)–(11.3): $n\ge3$, the physical ball, caps $D,N,K$, measure $dS$, real $\lambda_0$, $r_{\rm phys}=4/(n-2)$, $\kappa=r_{\rm phys}\lambda_0$, and $\lambda_1(B)>\max\{\lambda_0,-\kappa,0\}$. Fix real $\mu\ne0,\lambda_0$ outside the Dirichlet spectrum, including nonresonant frequencies above $\lambda_1$. Write
+
+$$
+z=E_\kappa h,\quad m=\|h\|_2,\quad
+T_\mu h=\gamma K_{\mu,z}|_{D\times N},\quad
+\gamma=\frac{4(\lambda_0-\mu)}{n-2}\ne0,\quad
+Y=L^2(D\times N,dS_xdS_y).
+\tag{18.1}
+$$
+
+The truth is real $h\in C_c^\infty(K^\circ)$ with $\int_\Sigma h\,dS=0$. For a fixed Sobolev order $r>0$, use the original physical norm
+
+$$
+\|h\|_r^2=R^{n-1}\sum_{\ell,\beta}
+ [1+\ell(\ell+n-2)/R^2]^r|h_{\ell,\beta}|^2.
+\tag{18.2}
+$$
+
+Here $r$ is the regularity order, and $M>0$ below is the norm budget; neither changes the physical geometry.
+
+**Theorem 18.1 (Conditional stability at the original fixed frequency).** There are a fixed $U\Subset D$, $C>0$ and $\theta>0$ such that
+
+$$
+\|\partial_{\rm in}z\|_{L^\infty(U)}
+ \le C m^{1-\theta}\|T_\mu h\|_Y^\theta,
+\qquad
+\|\Pi_{\le k}h\|_2\le Ce^{C'k}m^{1-\theta}\|T_\mu h\|_Y^\theta
+\quad(k\ge1).
+\tag{18.3}
+$$
+
+The exponent can be decreased to make both inequalities hold. Consequently, for every fixed $r>0$, $\|h\|_r\le M$ and $0<\delta=\|T_\mu h\|_Y\le M$,
+
+$$
+\|h\|_2\le C_r M[\log(eM/\delta)]^{-r}.
+\tag{18.4}
+$$
+
+Zero data imply $h=0$. The estimates extend to the supported mean-zero $L^2$ closure with the stated Sobolev constraint; differences use their actual budget, at most $2M$. Constants depend on the fixed physical parameters and spectral distance, and on $r$ where indicated. Sections 19–22 prove the new germ and quantitative trace step; §23 applies the pinned downstream lemmas and proves attainment. No extra analyticity, angular cutoff or collar assumption is imposed on $h$.
+
+## 19. Exact radial transmutation of the physical factors
+
+**Lemma 19.1 (Volterra identity with all spectral modes retained).** Put $c=n/2$ and
+
+$$
+W_\ell(a)=\sum_{j\ge0}\frac{(-\mu a^2/4)^j}{j!(\ell+c)_j},\qquad
+k_a(u)=e^{-cu}\sum_{j\ge1}
+ \frac{(-\mu a^2/4)^j(1-e^{-u})^{j-1}}{j!(j-1)!}.
+$$
+
+There is an entire coefficient $B_a(u)$ in $(a^2,u)$ with a fixed real-$u$ exponential bound such that, for a sufficiently large fixed $\ell_0$,
+
+$$
+\begin{aligned}
+P_\mu(a\omega,x)={}&P_0(a\omega,x)
+ +\sum_{\ell\le\ell_0}(a/R)^\ell
+  \left[\frac{W_\ell(a)}{W_\ell(R)}-1\right]\Pi_\ell(\omega,x)\\
+&+(R^2-a^2)\int_0^\infty B_a(u)
+ P_{0,>\ell_0}(e^{-u}a\omega,x)\,du.
+\end{aligned}
+\tag{19.1}
+$$
+
+Projection kernels use physical $dS$, and $P_{0,>\ell_0}$ removes exactly the displayed low degrees from the harmonic kernel.
+
+*Proof.* Nonresonance makes every $W_\ell(R)$ nonzero. With $\mathcal L_\ell f=\int_0^\infty e^{-\ell u}f(u)\,du$, the beta integral gives
+
+$$
+\int_0^\infty e^{-(\ell+c)u}(1-e^{-u})^{j-1}\,du
+ =\frac{(j-1)!}{(\ell+c)_j},\qquad W_\ell(a)=1+\mathcal L_\ell k_a.
+$$
+
+On real $u\ge0$ and a fixed complex $a$ compact, $|k_a(u)|\le C_0e^{-cu}$. Set $D=\sum_{p\ge1}(-1)^p k_R^{*p}$, with convolution along straight complex segments. The simplex bound $C_T^p|u|^{p-1}/(p-1)!$ on each complex disk proves normal convergence and entirety. On the real ray it gives $|D(u)|\le C_0e^{(C_0-c)u}$. For all sufficiently high $\ell$, absolute Laplace convergence and a scalar geometric series give $1+\mathcal L_\ell D=1/W_\ell(R)$.
+
+The entire convolution identity $k_R+D+k_R*D=0$ implies
+
+$$
+k_a+D+k_a*D=(k_a-k_R)+(k_a-k_R)*D=(R^2-a^2)B_a.
+$$
+
+The difference quotient is entire in $a^2$ and bounded by $Ce^{-cu}$ on the real ray. Convolution therefore gives a fixed exponential bound for $B_a$, uniformly on that complex compact. Choose $\ell_0+1$ strictly larger than its growth exponent and large enough for the Laplace identities. Modewise inversion now gives (19.1). Absolute summation with polynomial spherical multiplicities justifies its integral at every interior point. The removed low modes give an integrable common tail majorant. This proves the identity without positivity of the Helmholtz kernel or a smallness condition on $\mu$.
+
+## 20. A branch-safe single-factor germ including the angular faces
+
+**Lemma 20.1 (Uniform physical blow-up).** Let $d=R-a$, $l=2R^2(1-\omega\cdot x/R)$, $\rho^2=d^2+l$, and $v=d/\rho$. On a common fixed complex $\rho$ disk and a fixed complex neighborhood of the whole real interval $0\le v\le1$,
+
+$$
+P_\mu(a\omega,x)
+ =d\left[\rho^{-n}A_0(\rho,v)
+          +\rho^{2-n}A_1(\rho,v)+B_1(\rho,v)\log\rho\right],
+\tag{20.1}
+$$
+
+initially as an exact identity for physical real points. All amplitudes are holomorphic and uniformly bounded. The right side specifies the continuation on the logarithmic cover.
+
+*Proof.* The harmonic denominator is $\rho^2[1-\rho v(1-v^2)/R]$, proving its asserted term. In (19.1), the finite corrections vanish at $a=R$. Split the integral at a small fixed $u_0>0$. For $u\ge u_0$ the contracted source stays in a smaller interior ball. Zonal polynomial bounds on a small complex angular neighborhood, with the strict low-mode growth margin, give a common integrable majorant. This part, the harmonic low-mode subtraction and the finite correction are holomorphic in $(d,l)$, with a factor $d$.
+
+For the short integral put $w=R-e^{-u}(R-d)$ and $x_1=w-l/(2R)$. The exact denominator is
+
+$$
+w^2+(1-w/R)l=x_1^2+a_1^2,\qquad a_1^2=l-l^2/(4R^2).
+$$
+
+After extracting $d(2R-d)$, the integral is $\int_{x_{\rm lo}}^{x_{\rm hi}}C(d,l,x_1)(x_1^2+a_1^2)^{-n/2}\,dx_1$, where $x_{\rm lo}=d-l/(2R)$. The amplitude includes the harmonic numerator $w(2R-w)$ and the exact Jacobian $du=dw/(R-w)$. It is uniformly holomorphic and contains the factor $w=x_1+l/(2R)$, so its constant Taylor coefficient in $x_1$ is divisible by $l$. Replace the upper endpoint by a fixed small $x_*>0$ at a bounded holomorphic error; the intervening segment stays away from the denominator zero set. Choose a Taylor radius $T>2x_*$ for $C$.
+
+For positive real $\rho$ split at $2\rho$. On the inner segment put $x_1=\rho X$. At $\rho=0$, $X$ runs from $v$ to $2$ and $X^2+1-v^2\ge1$ for every $v\in[0,1]$. Compactness gives one zero-free complex neighborhood of this entire segment family and a common holomorphic power branch. The numerator after scaling is divisible by $\rho$. The integral is thus $\rho^{2-n}$ times a bounded holomorphic amplitude, including at $v=0$ and $v=1$.
+
+For the outer segment use $C=\sum_{m\ge0}c_m(d,l)x_1^m$, $|c_m|\le CT^{-m}$, and
+
+$$
+(x_1^2+a_1^2)^{-n/2}
+ =\sum_{j\ge0}b_j a_1^{2j}x_1^{-n-2j},\qquad
+|b_j|\le C(1+j)^{n/2-1}.
+$$
+
+For $p=m-n-2j+1\ne0$ integrate to $x_1^p/p$; for $p=0$ use $\log x_1$. Shrink the complex domains so $|a_1^2/\rho^2|/4\le q<1$ and $|a_1^2|/x_*^2<q$. Upper-end sums converge by $x_*/T<1$ and the latter ratio. At the lower endpoint, after extracting $\rho^{2-n}$, terms have factors
+
+$$
+c_m(\rho v,\rho^2(1-v^2))\rho^{m-1}2^{m-n+1}
+ [a_1^2/(4\rho^2)]^j/p.
+$$
+
+For $m\ge1$ these sum normally by $2|\rho|/T<1$ and $q<1$. For $m=0$, $c_0=O(\rho^2)$ removes the apparent negative power. Resonances $m=n+2j-1$ give an ordinary normally convergent analytic coefficient times $\log\rho$. The constants are uniform also in the amplitude parameters. Restoring $d(2R-d)$ gives (20.1); regular $d$ terms are absorbed in $A_1$ using the nonnegative power $\rho^{n-2}$. No division by an angular sine or by $v$ occurs.
+
+## 21. The convergent product germ on one fixed disk
+
+**Theorem 21.1 (Exact finite-logarithm germ).** For any fixed compact real source patch in $A$ and real physical unit tangents, there exist common $s_0,C>0$ such that, with the actual geodesic $y_s$ of Theorem 11.1,
+
+$$
+K_{\mu,z}(x,y_s)=s^{3-n}\sum_{j=0}^3G_j(s)(\log s)^j,
+\qquad G_j\text{ holomorphic on }|s|<s_0,\quad
+\sup_{|s|<s_0}\sum_j|G_j(s)|\le Cm.
+\tag{21.1}
+$$
+
+A fixed reference length inside the logarithm only changes the coefficients by a fixed triangular transformation. The leading values are
+
+$$
+\begin{aligned}
+n\ge4:&\quad G_0(0)=c_n\alpha(x),\quad G_1(0)=G_2(0)=G_3(0)=0,\\
+n=3:&\quad G_1(0)=-\alpha(x)/(8\pi),\quad G_2(0)=G_3(0)=0.
+\end{aligned}
+\tag{21.2}
+$$
+
+In dimension three $G_0(0)$ is generally a free finite part; it is neither set to zero nor needed.
+
+*Proof.* On a fixed boundary collar separated from $K$, analytic Dirichlet regularity and $\|z\|_{L^2(B)}\le Cm$ give $z=dZ(d,t)$ with a common holomorphic radius and bound $Cm$. Use actual geodesic coordinates $q=(d,t)$ and their analytic volume Jacobian. Outside a small fixed local half-ball, both sources stay separated; the physical off-source analytic kernel bounds and global $L^2$ bound on $z$ make that integral holomorphic and bounded by $Cm$ on a fixed $s$ disk.
+
+First consider the inner region $|q|<M_{\rm split}s$ for real $s>0$, with a fixed $M_{\rm split}$ chosen below. Put $q=sQ$. The exact physical chord differences are integral averages of the derivatives of the analytic boundary coordinate map. Their squared forms on $T$ and $T-e_1$ differ relatively from the Euclidean form by $O(s)$ on this fixed $Q$ compact. Consequently
+
+$$
+\rho_x=s|Q|H_x(s,Q),\qquad \rho_y=s|Q-e_1|H_y(s,Q),
+$$
+
+where $H_x,H_y$ have uniformly bounded holomorphic roots and logarithms and equal one at $s=0$. The relative bounds persist arbitrarily close to each source. Ratios $d/\rho_x,d/\rho_y$ remain in the common $v$ neighborhood of Lemma 20.1, apart from measure-zero endpoint definitions. Substitution of (20.1), including all three normal factors from $zP_\mu P_\mu$, gives $s^{3-n}$ times a polynomial of degree at most two in $\log s$, with holomorphic coefficient integrals. Near either endpoint a common majorant is
+
+$$
+Cm\,Q_d^3|Q|^{-n}(1+|\log|Q||)^2
+$$
+
+or its translate. Its radial integral is bounded by $Cm\int_0^\epsilon u^2(1+|\log u|)^2\,du$. Dominated holomorphic integration therefore applies on a common fixed disk.
+
+For the outer region write $q=a\Omega$, $\tau=s/a$, with $\Omega$ in the entire closed real hemisphere. At $a=0$ the second normalized squared distance is $1-2\tau\Omega_1+\tau^2$. All its roots have modulus one, including at tangential endpoints. A smaller common $\tau$ disk supplies bounded holomorphic roots and logarithms. At $\tau=0$ both ratios $d/\rho$ equal $\Omega_d\in[0,1]$; shrink this disk and then the $a$ disk so the ratios stay in the single-factor domain for every $\Omega$. Thus the actual radial integrand, including the Jacobian, is exactly
+
+$$
+a^{2-n}\sum_{k=0}^2(\log a)^k A_k(a,\tau,\Omega),
+$$
+
+where the $A_k$ are jointly holomorphic on one polydisk, bounded by $Cm$ uniformly in all real angles. Angular dependence need only be measurable. Choose closed Cauchy radii $R_1,T_1$ inside it, then $a_0<R_1$, then $M_{\rm split}>\max\{2,1/T_1\}$. Finally choose $s_0$ small enough for the inner construction and
+
+$$
+M_{\rm split}s_0/R_1<1/2,\qquad
+s_0/(a_0T_1)<1/2,\qquad M_{\rm split}s_0<a_0.
+$$
+
+These choices are fixed and noncircular. For $\nu=3-n\le0$, Taylor terms have Cauchy bound $CmR_1^{-i}T_1^{-j}$ and require
+
+$$
+s^j\int_{M_{\rm split}s}^{a_0}a^{p-1}(\log a)^k\,da,
+\qquad p=\nu+i-j\in\mathbb Z.
+$$
+
+For $p\ne0$ the primitive is
+
+$$
+a^p\sum_{b=0}^k\frac{(-1)^{k-b}k!}{b!p^{k-b+1}}(\log a)^b;
+$$
+
+its coefficients are uniformly bounded since $|p|\ge1$ and $k\le2$. For $p=0$ the primitive is $(\log a)^{k+1}/(k+1)$, giving at most three logarithms. The upper-end absolute series is bounded by a fixed multiple of
+
+$$
+Cm\,a_0^\nu(a_0/R_1)^i(|s|/(a_0T_1))^j.
+$$
+
+It is holomorphic, and division by $s^\nu$ multiplies it by the analytic nonnegative power $s^{n-3}$. At the lower endpoint, after extracting $s^\nu$ and each explicit logarithmic power, the majorant is
+
+$$
+Cm\,M_{\rm split}^{\nu}
+ (M_{\rm split}|s|/R_1)^i(1/(M_{\rm split}T_1))^j.
+$$
+
+This also covers every resonance $p=0$, where $j=\nu+i$ and $M_{\rm split}^p=1$. Both sums converge normally, uniformly in the hemisphere. Its finite measure permits angular integration with the same disk and bounds. These are coefficient bounds after extracting logarithms, not a false uniform bound on the full moving-endpoint primitive. Combining all pieces proves the exact identity (21.1). The local real asymptotic in pinned Theorem 11.1 identifies (21.2) by comparing the polynomial in $\log s$ as $s\downarrow0$; terms divisible by $s$ vanish even after multiplication by its fixed log powers.
+
+## 22. From the measured caps through exactly three turns
+
+**Proposition 22.1 (Actual conditional trace extraction).** For some fixed $U\Subset D$ and $\theta>0$, the first inequality of (18.3) holds, driven by the actual physical $Y$ norm. It also holds with $Y'=L^2(D'\times N')$ for sufficiently small fixed interior observation rectangles, after choosing $U\Subset D'$ and new fixed constants.
+
+*Proof.* The pinned real-source argument in §15 uses $v_x=R_\mu[zP_\mu(\cdot,x)]$ and $K(x,y)=-\partial_{\nu,y}v_x(y)$. Its source near $x$ is bounded by $Cm\,d(X)^2/|X-x|^n$, which is integrable. The bound $|G_\mu|\le C_\mu G_0$ gives $\|v_x\|_{L^1}\le Cm$. On separated collars the source has analytic factorial bounds. The original Lemma 22.1 applied to $-\Delta-\mu$ yields common observation holomorphy polydisks and bound $Cm$ on each compact separated pair family. This uses local ellipticity, not positivity at $\mu$. Symmetry supplies first real derivative bounds in both variables; no complex source is needed.
+
+Put $\delta=\|T_\mu h\|_Y$. On smaller rectangles a peak of height $b$ in $|\gamma K|$ persists on a coordinate ball of radius $cb/m$. The product real dimension is $2(n-1)$, so
+
+$$
+\delta^2\ge c b^{2n}/m^{2n-2},\qquad
+\sup|K|\le Cm^{1-1/n}\delta^{1/n}.
+\tag{22.1}
+$$
+
+Choose real $x_0$ in the smaller $D$ rectangle and a local unit tangent field. Take a small fixed $b_0>0$ inside the common germ disk. A compact path in $A\setminus\{x_0\}$ joins the smaller $N$ rectangle to $y_{3b_0/2}(x_0)$. Such a path exists since the spherical cap complement has dimension at least two. Shrink $U$ around $x_0$ so all paths and analytic collars stay separated from $\overline U$ and $K$. A finite cover of this path and the terminal strip $y_s(x)$, $x\in U$, $s\in I=[b_0,2b_0]$, has common radii and a uniform maximum chain length.
+
+For completeness, the initial real-to-complex power estimate follows by interpolation. For a holomorphic $f$ bounded by $B$ on a radius-$R$ disk and by $\epsilon$ on $[-a,a]$, $a<R/20$, interpolation at $k+1$ equally spaced nodes bounds the polynomial on $|s|\le a$ by $\epsilon(2e)^k$. The Cauchy remainder is bounded by $CB[2a/(R/2-a)]^{k+1}$. Choosing $k$ a small fixed multiple of $\log(B/\epsilon)$ gives $CB^{1-\eta}\epsilon^\eta$ for fixed $\eta>0$; bounded ratios use the trivial estimate. Successive coordinate applications thicken a real rectangle. Three-circles with radii $a,2a,4a$ propagates a small-disk bound with exponent $1/2$ per step. Fixed chart changes only add finitely many steps. Applying this to the preceding path and (22.1) gives
+
+$$
+\sup_{x\in U,\ s\in I}|K(x,y_s(x))|
+ \le Cm^{1-\theta_0}\delta^{\theta_0},\qquad \theta_0>0.
+\tag{22.2}
+$$
+
+Hereafter fix $\sigma=3b_0/2$, with $4b_0<s_0$, and the initial real logarithm on $I$. Let $F(s)=s^{n-3}K(x,y_s)=\sum_{j=0}^3G_j(s)(\log s)^j$. Interpolation gives power smallness on a fixed disk about $\sigma$. Cover the circle $|s|=\sigma$ on its logarithmic cover by 128 equally spaced centers per turn. Use holomorphy radius $\sigma/4$, small radius $\sigma/16$, and middle radius $\sigma/8$; adjacent centers are less than $\sigma/16$ apart. The germ bounds every lifted disk by $Cm$ through three turns, since both the modulus and the lifted argument of $\log s$ stay bounded. Repeated three-circles therefore makes each returned branch power-small on one common smaller base disk, with one fixed positive exponent uniform in real $x,h$.
+
+There are exactly four values, from the initial branch and three positive turns:
+
+$$
+F_\ell(s)=\sum_{j=0}^3G_j(s)(L(s)+2\pi i\ell)^j,
+\qquad \ell=0,1,2,3.
+\tag{22.3}
+$$
+
+Their Vandermonde determinant is $12(2\pi i)^6\ne0$. Its inverse is uniformly bounded on the base disk because the local initial logarithm $L$ is bounded there. Each $G_j$ is thus power-small there. Each is also single-valued and bounded by $Cm$ on $|s|<s_0$. Concentric radii $\sigma/16,5\sigma/4,3\sigma/2$ about $\sigma$ lie in that disk after $4b_0<s_0$; the middle contains zero. Three-circles propagates coefficient smallness to zero with another fixed exponent $\log(6/5)/\log24$. Equation (21.2) recovers $\alpha$ from $G_0(0)$ for $n\ge4$ and $G_1(0)$ for $n=3$, retaining the signed physical scalar $\gamma$ in the constants. The free $G_0(0)$ in $n=3$ plays no role.
+
+All paths, radii and exponents were fixed before $h$ or $\delta$. For $Y'$ repeat the construction with its own measured rectangles; this proves its stability directly. Smallness for the larger $Y$ norm is never used to infer the stronger smaller-rectangle estimate. Zero input and zero data follow by continuity or the identity principle.
+
+## 23. Conditional modulus, closed estimator, and matching minimax rates
+
+*Completion of Theorem 18.1.* Apply the pinned §6 crossing and Lemma 9.3 to this actual normal trace. Their equation is $-\Delta+\kappa$, independent of $\mu$. The zero extension has surface source $+(\partial_\nu z)\delta_\Sigma$; a sufficiently small locally coercive crossing ball works for either sign of $\kappa$. The fixed three-ball chains and the all-degree extension multipliers $c(a/R)^\ell\le q_\ell(a)\le C(a/R)^\ell$ therefore apply with precisely the same hypotheses. They give the second inequality of (18.3). No new Cauchy lemma is assumed. Combining it with the original exact tail
+
+$$
+\|\Pi_{>k}h\|_2\le
+ [1+(k+1)(k+n-1)/R^2]^{-r/2}\|h\|_r
+$$
+
+and taking $k\ge1$ a small fixed multiple of $\log(eM/\delta)$ proves (18.4), using $m\le M$. For $\delta=0$ let $k\to\infty$. Smooth interior approximations and subtraction of the mean times one fixed unit-integral cap bump give density in the supported mean-zero $L^2$ space. The actual separated row-kernel bound of pinned Lemma 22.2 makes $T_\mu$ bounded there, so the trace and interior estimates extend. This uses $L^2$ density only, without asserting false critical-exponent $H^r$ density.
+
+**Corollary 23.1 (Adversarial minimax attainment and its singleton lower).** On the smooth truth class $\|h\|_r\le M$, the optimal full-kernel adversarial $L^2$ error at tolerance $\delta$ has order
+
+$$
+M[\log(CM/\delta)]^{-r}\quad\text{as }\delta/M\longrightarrow0.
+\tag{23.1}
+$$
+
+The optimal worst-case randomized expected squared loss has the squared order.
+
+*Proof.* The closed real supported mean-zero $H^r$ radius-$M$ ball is convex and compact in physical $L^2$, by Rellich compactness and weak lower semicontinuity. Its continuous squared residual has a minimizer. Injectivity makes the residual strictly convex there, so the minimizer is unique. Compactness and uniqueness make the minimizer continuous as a function of the $Y$ report, hence Borel measurable. Against a smooth truth and noise at most $\delta$, its difference has budget at most $2M$ and data norm at most $2\delta$; (18.4) gives the upper and its squared-loss version.
+
+For the lower, use the pinned Lemma 22.3 and Theorem 22.5 at the expressly allowed singleton $J=\{\mu\}$, with exactly $T_\mu=\gamma A_\mu$, the same physical norm and smooth mean-zero cap truth. Scaling their hard sequence by $M$ gives (23.1); the published midpoint and randomized squared-loss bounds keep their original quantifiers. No sub-first-eigenvalue hypothesis or post-seed choice is introduced.
+
+**Theorem 23.2 (Fixed-frequency Gaussian minimax squared risk).** Fix $r,M,\sigma>0$. For $N$ real individually unit-$L^2$ product readings, with independent $N(0,\sigma^2)$ errors and all frequencies exactly $\mu$, the minimax squared physical $L^2$ risk over the same smooth truth class satisfies
+
+$$
+c_{r,M,\sigma}(\log N)^{-2r}
+ \le \inf_{\text{strategies},\widehat h}\sup_h
+  \mathbb E_h\|\widehat h-h\|_2^2
+ \le C_{r,M,\sigma}(\log N)^{-2r}
+\tag{23.2}
+$$
+
+for sufficiently large $N$. The upper uses predetermined probes. The lower includes every predictable adaptive strategy and a parameter-independent private seed in the original likelihood (22.14).
+
+*Proof.* Use fixed $D'\Subset D,N'\Subset N$ for which Proposition 22.1 directly proves stability in $Y'$. The same separate factorial estimates on slightly larger rectangles give exponential polynomial approximation of the entire data, including all high harmonics of $h$. With $d=n-1$, total-degree-$k$ coordinate polynomial spaces have product dimension
+
+$$
+p_k=\binom{k+d}{d}^{\!2}=O(k^{2n-2}),\qquad
+\|(I-P_D P_N)T_\mu h\|_{Y'}\le CM e^{-ck}.
+$$
+
+Take real orthonormal bases using actual surface measures and extend them by zero to $D,N$. These are permitted individually unit-$L^2$ probes in (22.14); that bounded separated-kernel model does not require their sharp extensions to be $H^{1/2}$ traces. Allocate $q=\lfloor N/p_k\rfloor$ independent readings to each product probe and ignore leftovers. When $N\ge p_k$ the reconstructed data report has mean squared error
+
+$$
+V\le CM^2e^{-2ck}+p_k\sigma^2/q
+ \le CM^2e^{-2ck}+2\sigma^2p_k^2/N.
+\tag{23.3}
+$$
+
+In particular the replication variance is $p_k^2/N$. Choose $k=\lceil A\log N\rceil$ with fixed sufficiently large $A$ after feasibility holds. Then $V=O_{M,\sigma}(N^{-1}(\log N)^{4n-4})$. Use the same unique closed-ball residual estimator with the $Y'$ report. On data-error event $\|\widehat g-T_\mu h\|_{Y'}\le t=M N^{-1/4}$, its fitted difference has data norm at most $2t$ and budget $2M$, so its squared loss is at most $CM^2(\log N)^{-2r}$. Off that event, loss is at most $4M^2$ and Markov bounds its contribution by $4M^2V/t^2$, negligible compared with the asserted logarithmic rate. Before the fixed feasibility and threshold range, the zero estimator has risk at most $M^2$.
+
+The lower is the pinned Theorem 22.6 with $J=\{\mu\}$ and Lemma 22.3 scaled to $0,Mz_k$. Its conditional entropy bound is $NC^2M^2e^{-2ck}/(2\sigma^2)$ for the original likelihood, including the unchanged parameter-independent seed. The published two-point argument with $k$ of order $\log(C_1M\sqrt N/\sigma)$ proves (23.2). Those smooth alternatives are fixed before probes, histories and private seed. This checks the scaling and model match while reusing the published lower proof.
+
+## 24. Provenance and the precise closed boundary
+
+The byte-preserved [five principal proof inputs](../calderon-nonzero-global-20261204/input-manifest.json), [independent terminal audit](../calderon-nonzero-global-20261204/independent/audit.txt) and [result envelope](../calderon-nonzero-global-20261204/independent/result.json) document the approved scope. The independent verdict is **APPROVE** for the complete fixed physical linearized theorem. The author's single-factor proof supplied additional endpoint and branch exposition. Its earlier Pro branch audit accepted the local construction but left quantitative extraction conditional; the subsequent explicit extraction in §22 and the terminal independent audit close that step. Pro is not represented as giving unconditional global approval. The earlier Pro condition $G_0(0)=0$ in dimension three is not imported.
+
+The contribution is repo-derived mathematical prose. It supplies the true fixed-frequency Volterra identity, common-radius finite-log germ, actual conditional trace and matching upper rates; it reuses the pinned physical model, signed leading coefficients, Cauchy and all-mode lemmas, and singleton lower bounds. No Lean or kernel verification or literature-priority certification is claimed. Every parameter, Sobolev budget and noise scale is fixed as quantified. Uniform approach to spectral resonance or $\gamma=0$, unknown-budget adaptation, dimension two, and finite-amplitude nonlinear stability or likelihoods are outside these theorems. The exact-volume realizations remain direction-dependent tangents and are not a uniform nonlinear statistical experiment.
+
+## 追加锚（本行以下为增补区）

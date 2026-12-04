@@ -1,0 +1,13 @@
+**Corollary 23.1 (Adversarial minimax attainment and its singleton lower).** On the smooth truth class $\|h\|_r\le M$, the optimal full-kernel adversarial $L^2$ error at tolerance $\delta$ has order
+
+$$
+M[\log(CM/\delta)]^{-r}\quad\text{as }\delta/M\longrightarrow0.
+\tag{23.1}
+$$
+
+The optimal worst-case randomized expected squared loss has the squared order.
+
+*Proof.* The closed real supported mean-zero $H^r$ radius-$M$ ball is convex and compact in physical $L^2$, by Rellich compactness and weak lower semicontinuity. Its continuous squared residual has a minimizer. Injectivity makes the residual strictly convex there, so the minimizer is unique. Compactness and uniqueness make the minimizer continuous as a function of the $Y$ report, hence Borel measurable. Against a smooth truth and noise at most $\delta$, its difference has budget at most $2M$ and data norm at most $2\delta$; (18.4) gives the upper and its squared-loss version.
+
+For the lower, use the pinned Lemma 22.3 and Theorem 22.5 at the expressly allowed singleton $J=\{\mu\}$, with exactly $T_\mu=\gamma A_\mu$, the same physical norm and smooth mean-zero cap truth. Scaling their hard sequence by $M$ gives (23.1); the published midpoint and randomized squared-loss bounds keep their original quantifiers. No sub-first-eigenvalue hypothesis or post-seed choice is introduced.
+

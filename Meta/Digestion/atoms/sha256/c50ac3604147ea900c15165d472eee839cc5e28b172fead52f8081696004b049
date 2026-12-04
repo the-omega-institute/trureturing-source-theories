@@ -1,0 +1,40 @@
+**Lemma 20.1 (Uniform physical blow-up).** Let $d=R-a$, $l=2R^2(1-\omega\cdot x/R)$, $\rho^2=d^2+l$, and $v=d/\rho$. On a common fixed complex $\rho$ disk and a fixed complex neighborhood of the whole real interval $0\le v\le1$,
+
+$$
+P_\mu(a\omega,x)
+ =d\left[\rho^{-n}A_0(\rho,v)
+          +\rho^{2-n}A_1(\rho,v)+B_1(\rho,v)\log\rho\right],
+\tag{20.1}
+$$
+
+initially as an exact identity for physical real points. All amplitudes are holomorphic and uniformly bounded. The right side specifies the continuation on the logarithmic cover.
+
+*Proof.* The harmonic denominator is $\rho^2[1-\rho v(1-v^2)/R]$, proving its asserted term. In (19.1), the finite corrections vanish at $a=R$. Split the integral at a small fixed $u_0>0$. For $u\ge u_0$ the contracted source stays in a smaller interior ball. Zonal polynomial bounds on a small complex angular neighborhood, with the strict low-mode growth margin, give a common integrable majorant. This part, the harmonic low-mode subtraction and the finite correction are holomorphic in $(d,l)$, with a factor $d$.
+
+For the short integral put $w=R-e^{-u}(R-d)$ and $x_1=w-l/(2R)$. The exact denominator is
+
+$$
+w^2+(1-w/R)l=x_1^2+a_1^2,\qquad a_1^2=l-l^2/(4R^2).
+$$
+
+After extracting $d(2R-d)$, the integral is $\int_{x_{\rm lo}}^{x_{\rm hi}}C(d,l,x_1)(x_1^2+a_1^2)^{-n/2}\,dx_1$, where $x_{\rm lo}=d-l/(2R)$. The amplitude includes the harmonic numerator $w(2R-w)$ and the exact Jacobian $du=dw/(R-w)$. It is uniformly holomorphic and contains the factor $w=x_1+l/(2R)$, so its constant Taylor coefficient in $x_1$ is divisible by $l$. Replace the upper endpoint by a fixed small $x_*>0$ at a bounded holomorphic error; the intervening segment stays away from the denominator zero set. Choose a Taylor radius $T>2x_*$ for $C$.
+
+For positive real $\rho$ split at $2\rho$. On the inner segment put $x_1=\rho X$. At $\rho=0$, $X$ runs from $v$ to $2$ and $X^2+1-v^2\ge1$ for every $v\in[0,1]$. Compactness gives one zero-free complex neighborhood of this entire segment family and a common holomorphic power branch. The numerator after scaling is divisible by $\rho$. The integral is thus $\rho^{2-n}$ times a bounded holomorphic amplitude, including at $v=0$ and $v=1$.
+
+For the outer segment use $C=\sum_{m\ge0}c_m(d,l)x_1^m$, $|c_m|\le CT^{-m}$, and
+
+$$
+(x_1^2+a_1^2)^{-n/2}
+ =\sum_{j\ge0}b_j a_1^{2j}x_1^{-n-2j},\qquad
+|b_j|\le C(1+j)^{n/2-1}.
+$$
+
+For $p=m-n-2j+1\ne0$ integrate to $x_1^p/p$; for $p=0$ use $\log x_1$. Shrink the complex domains so $|a_1^2/\rho^2|/4\le q<1$ and $|a_1^2|/x_*^2<q$. Upper-end sums converge by $x_*/T<1$ and the latter ratio. At the lower endpoint, after extracting $\rho^{2-n}$, terms have factors
+
+$$
+c_m(\rho v,\rho^2(1-v^2))\rho^{m-1}2^{m-n+1}
+ [a_1^2/(4\rho^2)]^j/p.
+$$
+
+For $m\ge1$ these sum normally by $2|\rho|/T<1$ and $q<1$. For $m=0$, $c_0=O(\rho^2)$ removes the apparent negative power. Resonances $m=n+2j-1$ give an ordinary normally convergent analytic coefficient times $\log\rho$. The constants are uniform also in the amplitude parameters. Restoring $d(2R-d)$ gives (20.1); regular $d$ terms are absorbed in $A_1$ using the nonnegative power $\rho^{n-2}$. No division by an angular sine or by $v$ occurs.
+

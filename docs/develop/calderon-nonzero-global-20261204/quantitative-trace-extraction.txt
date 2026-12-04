@@ -1,0 +1,179 @@
+Quantitative extraction from the actual fixed-frequency logarithmic germ
+
+This proves the missing fixed-chain estimate in the Calderón cap proof.
+Use the original real kernel K of proof.txt and the exact complex germ
+of full-germ-route.txt or complex-germ/complex-germ-proof.txt. Fix the
+physical parameters as in those texts, and let m=||h||_2. The
+off-diagonal analytic regularity needed here is exactly the one proved
+in proof.txt, section 6: for real x kept in a compact admissible
+family, the function of the observation y has uniformly bounded
+holomorphic extensions in fixed complex coordinate neighborhoods of
+any compact y family disjoint from x and the control cap. The bound
+is C m. This uses the real-source Green solution and does not require
+a holomorphic extension of x. Symmetry supplies separate real first
+derivative bounds in both variables on smaller compact off-diagonal
+families. The expression on physical data is gamma K, with gamma
+fixed nonzero. Below use delta=||gamma K||_(L2(D' x N')) for any
+sufficiently small fixed interior observation rectangles D',N'.
+If the data use fixed cutoffs, choose these rectangles where their
+known factors are bounded away from zero and absorb them in constants.
+
+1. Two elementary analytic propagation estimates.
+
+If f is holomorphic on |z-c|<R and bounded by M there, and
+|f|<=epsilon on the real interval [c-a,c+a], with a<R/20, then
+
+  sup_(|z-c|<=a) |f(z)| <= C M^(1-theta) epsilon^theta,
+
+for a fixed theta>0 depending only on a/R. Here and below epsilon
+may be replaced by min(epsilon,M), and the case epsilon=0 follows
+by the identity principle. To prove this, interpolate with the
+k+1 equally spaced nodes c-a+2a j/k, j=0,...,k. On |z-c|<=a the
+sum of absolute Lagrange basis functions is at most
+k^k 2^k/k! <= (2e)^k. This follows by bounding each numerator by
+(2a)^k and writing the exact denominator as
+(2a/k)^k j!(k-j)!. On the circle |w-c|=R/2 the exact Cauchy
+remainder has norm at most
+C M [2a/(R/2-a)]^(k+1), using the product of all distances from
+w to the interpolation nodes and from z to those nodes.
+The ratio is strictly less than one. Balance the two bounds by
+taking k equal to the integer part of a sufficiently small fixed
+positive multiple of log(M/epsilon), and use the trivial bound
+for bounded log(M/epsilon). This proves the estimate with fixed
+constants.
+
+The same real-rectangle-to-complex estimate in finitely many complex
+coordinates follows by applying this one-variable statement successively,
+holding the already propagated coordinates within their smaller disks
+and the remaining coordinates real in their short intervals. Each
+application uses the same uniform polydisk bound M. The new exponent
+is the product of the fixed positive exponents.
+
+For holomorphic f on a complex Euclidean ball of radius 4a, with
+global bound M and an inner radius-a bound epsilon about its center,
+the radius-2a bound is <=sqrt(M epsilon). This is the ordinary
+three-circle theorem on each complex line through the center, with
+radii a,2a,4a. For a strict open outer domain use a slightly smaller
+outer circle and reduce the fixed exponent if needed. Thus along
+a finite chain of radius-4a balls with centers separated by at
+most a, an inner bound propagates to the next radius-a ball with
+a fixed power. An overlap entirely inside a coordinate chart
+supports the same step. At a change of chart its analytic
+transition maps a sufficiently small complex ball into the
+previous smallness ball, so one more three-circle step applies.
+The same argument applies on any specified analytic continuation
+cover if the successive branches agree on the overlaps.
+
+2. From the two real caps to a fixed positive separation interval.
+
+Write d_b=n-1 for the boundary dimension. On smaller compact
+rectangles D_0 x N_0 inside D' x N', the real first derivative
+bound C m holds in each of the 2d_b coordinates, and |gamma K|
+is also at most C m. If an absolute value A is attained at a
+point in D_0 x N_0, the real Lipschitz bound keeps the absolute
+value at least A/2 on a product-coordinate ball of radius
+c A/m inside D' x N', with c fixed small enough that this
+holds for the whole a priori amplitude range. The physical
+measure there is at least a constant times (A/m)^(2d_b).
+Consequently
+  A <= C m^(d_b/(d_b+1)) delta^(1/(d_b+1)).
+The zero input case is immediate. Work on the original real
+geometry, not on independently chosen artificial observations.
+
+Choose a real source point x0 in the interior of D_0 and a real
+unit tangent there. Pick a small positive reference separation
+s_c strictly inside the proven common germ radius. Its nearby
+geodesic point y(s_c) is in A and is distinct from x0. Since A
+minus x0 is path connected, choose a compact path in A minus x0
+from an interior point of N_0 to y(s_c). It can be covered by
+finitely many fixed boundary coordinates with compact closures
+avoiding the control cap and x0. Such a path exists on the actual
+sphere since the complement of the closed cap is a ball in
+stereographic coordinates and its dimension is at least two.
+Shrink the real source patch U around x0 so that the whole
+path and all these collars remain disjoint from closure U
+and preserve uniform positive separation. Extend the chosen
+tangent to a smooth real unit tangent field on U by local coordinates.
+Choose a fixed interval I=[s_c-a,s_c+a], with a small enough
+that each actual y_s(x,e(x)), x in U and s in I, lies in the
+last smaller real observation neighborhood around y(s_c).
+This is possible by continuity and does not depend on delta or h.
+
+For each real x in U, the first estimate gives smallness on the
+same real N_0 rectangle, while section 6 of proof.txt gives
+holomorphic coordinate neighborhoods and a uniform C m bound
+along the selected y path. Apply the rectangle-to-polydisk
+estimate and then the finite chain. At each possible chart
+change the radii and transition neighborhoods are fixed once
+for the compact path. This gives, with a single theta_0>0,
+
+  sup_(x in U, s in I) |K(x,y_s(x,e(x)))|
+     <= C m^(1-theta_0) delta^theta_0.
+
+Only real x is involved. Dividing gamma and rearranging powers
+changes fixed constants. The claim holds uniformly in x and h
+because the separation, domains, bounds and finite chain are
+common. It suffices to use this one tangent field to recover the
+actual scalar normal trace on U.
+
+3. Quantitative extraction of the physical coefficient.
+
+For each real x in U write the exact germ, after multiplying
+by the single-valued factor s^(n-3), as
+
+  V(s)=sum_(j=0)^3 G_j(s)(log s)^j
+
+with all G_j holomorphic bounded by C m on the fixed germ disk.
+For n=3 this factor is one. A reference length in log may be
+absorbed into the G_j by a fixed triangular change. In the
+other version of the germ one similarly absorbs each factor
+s^(n-3) into its log coefficients. Choose the base interval
+I strictly inside a small positive-axis disk avoiding zero.
+If necessary shrink a to obtain the first interpolation
+estimate with this disk. Use the principal real log on I.
+The fixed disk bound for this branch is C m, and section 2
+makes it power small on I. The first propagation estimate
+therefore gives a fixed small complex base disk with power
+smallness.
+
+For ell=0,1,2,3 continue the same analytic branch along ell
+positive circles of radius s_c in the punctured disk, all in
+its logarithmic cover. Fix a sufficiently small thickening of
+this circle so it stays in the germ disk and is uniformly
+separated from zero. Each of the finitely many lifted turns
+can be covered by a fixed number of overlapping small disks.
+The global germ bound yields C m on these disks because both
+|log |s|| and the lifted argument up to three turns are
+bounded there. Starting with the base disk smallness, apply
+the second propagation estimate at every step. At the base
+disk again, on the ell-th sheet, the bound is
+C m^(1-theta_1) delta^theta_1 with a fixed theta_1>0
+chosen as the minimum of the finitely many path exponents.
+The analytic functions on the disks of the lift agree on
+overlaps by the exact germ expression. The construction never
+requires a noisy-data continuation map as an estimator.
+
+On a common smaller base disk the four values satisfy
+
+  V_ell(s)=sum_(j=0)^3 G_j(s)(log s+2 pi i ell)^j.
+
+This is a Vandermonde linear system with determinant
+prod_(ell<k) 2 pi i(k-ell), independent of s and nonzero.
+All entries and inverse entries are bounded on the base disk.
+Thus every G_j is power small there with the same type of
+bound. They are single-valued on their whole fixed disk and
+bounded by C m, so a fixed chain of disks to zero propagates
+the power smallness to G_j(0). Comparing with the independently
+proved positive-real leading coefficient gives, for a fixed
+theta>0,
+
+  sup_(x in U) |partial_in z(x)|
+      <= C m^(1-theta) delta^theta.
+
+For n>=4 use G_0(0)=c_n partial_in z(x). For n=3 use
+G_1(0)=-partial_in z(x)/(8 pi). Those are exactly the physical
+signed coefficients, with division by the fixed nonzero gamma.
+This proves the quantitative step. The constants and exponent
+depend only on the fixed geometry, admissible frequencies,
+holomorphic bounds, source patch and finite paths. All are
+independent of h and the noise level.

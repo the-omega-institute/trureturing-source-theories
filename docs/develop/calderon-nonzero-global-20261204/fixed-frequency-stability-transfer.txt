@@ -1,0 +1,89 @@
+Downstream stability and statistical rates from the nonzero-frequency complex germ
+
+This deduction assumes the exact germ and power estimate of
+full-germ-route.txt have passed mathematical verification. It retains the
+same fixed physical cap linearized experiment as proof.txt, including the
+fixed nonzero physical multiplier gamma. All norms on the boundary and
+on the measured patches use physical surface measure. Write r>0 for
+the Sobolev order, M for a fixed cap radius, delta for data error, and
+N for the number of Gaussian observations.
+
+Once the signed normal trace on a fixed smaller patch is bounded by
+C m^(1-theta) delta^theta, use the published Cauchy-to-interior argument
+with the original z=(-Delta+kappa) extension, where the coefficient
+kappa is independent of the observation frequency mu. The volume
+equation via zero extension contains the normal trace as a surface
+source, and the coercive local crossing ball can be chosen for both
+signs of kappa as in the existing zero-frequency proof. Finite
+three-ball chains give the same power, with possibly altered theta,
+for the L2 norm of z on a fixed interior ball. The radial multiplier
+bound in the original unknown degrees gives, for every k>=1,
+  ||Pi_<=k h||_2 <= C exp(C' k) m^(1-theta) delta^theta.
+Here m=||h||_2 and no finite angular hypothesis on h is imposed.
+The Sobolev upper bound gives
+  ||Pi_>k h||_2 <= C k^(-r) ||h||_H^r.
+For h in the radius M class and 0<delta<=M, take k comparable to
+a small fixed multiple of log(e M/delta) and at least one. The
+same true linear physical operator has the conditional bound
+  ||h||_2 <= C_r M [log(e M/delta)]^(-r).
+The limit delta=0 follows by injectivity or by taking k to infinity.
+For pairs of cap inputs use their actual difference and radius 2M.
+A minimum-residual fit over the closed real H^r cap class attains
+the adversarial upper because that class is compact in the
+physical L2 topology and the forward map is continuous. If data
+have L2 noise at most delta, the fit's true data error is at most
+2 delta. The identical fixed singleton menu J={mu} is permitted
+in the previously published lower bounds 22.5 and 22.6, so this
+recovers the matching deterministic and Gaussian rates at the
+fixed frequency once the new germ has been validated.
+
+For the Gaussian upper restrict to fixed coordinate rectangles
+D' and N' within the disjoint physical observation caps, on which
+the same analytic propagation and normal recovery work.
+Let F be the true physical kernel restricted to this product.
+The separated-source holomorphic bounds are uniform on slightly
+larger coordinate rectangles. The same analytic approximation
+proof as at zero frequency gives, for the orthogonal product
+polynomial projection P_k of degree k in each factor,
+
+ sup_{g in the fixed Sobolev radius M class} ||(I-P_k)F(g)||_2
+     <= C M exp(-c k).
+
+The bound is in physical product L2, and includes the supported
+mean-zero closure by continuity. The product space dimension D_k
+is O(k^(2n-2)). The products of real orthonormal physical L2 bases
+are legitimate probes after each factor is extended by zero.
+
+Use floor(N/D_k) independent readings per product at the fixed mu.
+The averaged projection data equal Y_k=P_k F(h)+xi_k. The total
+coefficient variance E||xi_k||_2^2 is at most C sigma^2 D_k^2/N for
+large N. Recover hhat by minimizing the projected data residual
+over the compact admissible cap class. For a simple measurable
+version, fix a countable dense sequence in this compact L2
+class and take the first member with residual within N^(-1) of
+the infimum. This index exists by continuity and is measurable,
+as the countable infimum and all residuals are measurable.
+
+Since the physical truth is admissible,
+  ||P_k(F(hhat)-F(h))||_2 <= 2 ||xi_k||_2 + N^(-1).
+The approximation tails for BOTH hhat and h therefore give the full
+physical restricted-data estimate
+  ||F(hhat)-F(h)||_2
+     <= 2 ||xi_k||_2 + N^(-1) + 2 C M exp(-c k).
+This is the norm required by the conditional stability theorem.
+For k a fixed sufficiently large multiple of log N, its expected
+square is O(N^(-1) polylog N). On the event of full data error
+<=N^(-1/4), the conditional stability bound gives squared loss
+O_{M,r}((log N)^(-2r)). Its complement has probability
+O(N^(-1/2) polylog N) by Markov; its squared loss is at most 4 M^2.
+Thus fixed-class Gaussian squared minimax upper is of order
+(log N)^(-2r) at the original measurement frequency and fixed
+noise level. The actual estimator uses the indicated radius-M
+class. The published lower permits arbitrary predictable strategies
+and a private seed at that same singleton frequency, and its
+smooth hard directions are in the original cap class.
+
+Neither calculation concerns a finite-amplitude nonlinear
+inverse theorem or a uniform approach to resonance. The
+distinction is set by the original linearized observation
+definition, not by a later simplification.

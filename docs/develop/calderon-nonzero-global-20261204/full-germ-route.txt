@@ -1,0 +1,217 @@
+A convergent log-power germ for the fixed-frequency physical cap kernel
+
+Proposed full proof based on radial-transmutation.txt. Keep the exact
+ball, true physical cap, fixed nonresonant real mu, fixed admissible
+lambda_0 and real source x on a compact patch of A. The unknown z is the
+original zero-boundary-on-A extension of the cap h, with m=||h||_L2.
+On a fixed boundary collar it is analytic with uniform holomorphic
+bounds C m by the same analytic Dirichlet estimate and real L2 bound
+used by the published zero-frequency upper. These fixed-radius bounds
+are used below also for quotients by the boundary defining coordinate.
+
+1. Uniform convergent germ for a single Poisson factor on the blow-up.
+
+Write r=R-d. For omega near a boundary source x/R put
+  l=2 R^2(1-omega dot x/R),    rho^2=d^2+l,    v=d/rho.
+For the real blow-up v lies in [0,1]. Treat rho and v as independent
+complex variables near rho=0 and the compact real interval respectively.
+Then d=rho v and l=rho^2(1-v^2). Sup norms below are uniform there.
+For the harmonic Poisson kernel the denominator is
+d^2+(1-d/R)l=rho^2(1-rho v(1-v^2)/R).
+Thus P_0=d rho^(-n) A_0(rho,v) with A_0 holomorphic bounded.
+
+In the radial-transmutation formula split u at a fixed small u0.
+The tail, finite angular modes, and harmonic tail subtraction
+are holomorphic in d and l near zero with the vanishing factor d.
+For the tail use e^(-u0)r<R, mode subtraction to offset the real-u
+growth, and the zonal projection formula to make holomorphy in
+omega dot x/R explicit. For each tail angular polynomial choose a
+fixed complex neighborhood small enough that its growth is strictly
+below the radial gain. At infinity the removed low degrees thus
+give an integrable common majorant. The finite corrections vanish
+at r=R. This fixes all regular terms.
+
+For 0<=u<=u0 put r'=e^(-u)r and w=R-r'. The actual squared distance
+in the harmonic kernel becomes
+ w^2+(1-w/R)l=(w-l/(2R))^2 + l-l^2/(4R^2).
+Let x1=w-l/(2R), a^2=l-l^2/(4R^2).
+The exact singular integral, after pulling out R^2-r^2, is of the form
+  int_(xlo)^(xhi) C(d,l,x1)/(x1^2+a^2)^(n/2) dx1,
+  xlo=d-l/(2R),
+  xhi=R-e^(-u0)(R-d)-l/(2R),
+where C is analytic and has the factor w=x1+l/(2R). Indeed it
+includes (R^2-r'^2)/(R-w) and the analytic Volterra coefficient
+evaluated at log[(R-d)/(R-w)]. The denominator R-w stays away
+from zero on the small interval, and the log has a fixed branch.
+Replace xhi by a small fixed real x*>0, at an analytic error bounded
+on a fixed neighborhood. We can choose x* so C has a uniformly
+convergent x1 power series on twice that disk.
+
+On real rho>0 split the integral at 2rho. On the inner interval
+put x1=rho X. The scaled squared denominator is
+  X^2+(1-v^2)(1-rho^2(1-v^2)/(4R^2)).
+At rho=0 and for real v in [0,1], the integration segment X in
+[v,2] has denominator at least one. Thus on a fixed complex
+neighborhood use a straight segment from xlo/rho to 2 and a
+single holomorphic branch. The inner integral equals
+rho^(2-n) times a bounded holomorphic function of rho,v, since
+C at rho X is divisible by rho.
+
+For the outer interval [2rho,x*], expand
+ C=sum_(m>=0) c_m(d,l) x1^m,
+ (x1^2+a^2)^(-n/2)=x1^(-n) sum_(j>=0) b_j a^(2j) x1^(-2j).
+Here c_0 is divisible by l, |c_m| is bounded geometrically, and
+the b_j grow at most polynomially. Both series converge uniformly
+for each real positive rho small. Integrating gives upper and
+lower powers at nonzero integer m-n-2j+1, and log(x*/(2rho))
+when that integer is zero. Upper powers converge normally for
+|rho| sufficiently small since a^2/x*^2 is small and x* is
+inside the Taylor radius. Lower powers are proportional to
+rho^(m-n+1) 2^(m-n-2j+1)(a^2/rho^2)^j. The factor
+2^(-2j) makes the j sums converge normally when v is in a fixed
+complex neighborhood of [0,1]; the m sum uses 2rho/Taylor radius.
+Using c_0=O(rho^2), every lower contribution is rho^(2-n)
+times a holomorphic series. The log coefficients have
+m=n+2j-1 and hence form a normally convergent holomorphic series.
+The same bounds justify extracting the varying upper endpoint error.
+
+With the exterior factor d(2R-d), this proves the exact uniformly
+bounded holomorphic representation
+  P_mu = d [ rho^(-n) A_0(rho,v)
+              +rho^(2-n) A_1(rho,v)+B_1(rho,v) log rho ].
+Any regular d-term can be absorbed into A_1, since rho^(n-2) is
+holomorphic. This holds on the physical real blow-up and has a
+fixed complex radius in rho and uniform v-neighborhood. It includes
+the vanishing d factor termwise. It makes no positivity assumption
+on mu or the actual Poisson kernel.
+
+2. Product kernel germ on the actual boundary diagonal.
+
+Use real-analytic geodesic coordinates t on the sphere centered at
+x, and inward distance d. Choose physical units so y_s has t=s e_1.
+The analytic local volume Jacobian is uniformly bounded in a fixed
+polydisk. The multiplier z=d Z(d,t) with Z holomorphic bounded by
+C m on a fixed smaller collar. Use a fixed positive radial cutoff
+radius r0 for the local integral in q=(d,t), d>=0. The remainder
+over its complement is holomorphic in the complex separation s
+on a fixed disk. This follows from analytic off-source Poisson
+kernels and the global real L2 bound on z, including when the
+other boundary input is at x. All estimates are uniform in x
+and physical unit tangent direction.
+
+For each singular factor convert the angle chord rho_x or rho_y
+to this coordinate. For x, near q=0, rho_x^2 = d^2+|t|^2 times
+a bounded analytic radial correction in polar coordinates because
+the sphere metric at the reference point is Euclidean. For y,
+write the chord as a difference of two analytic coordinate maps
+and use the integral of their derivatives along the straight
+coordinate segment. At scale q=s Q it follows that
+  rho_x = s |Q| H_x(s,Q),
+  rho_y = s |Q-e_1| H_y(s,Q),
+where H_x,H_y are holomorphic in s with uniform sup bounds and
+uniform positive real value one at s=0. Here e_1 is tangent with
+zero normal coordinate and Q real. Precisely, the squared chord
+between t=s T and se_1 is s^2 times a quadratic form on T-e_1
+whose norm differs from the identity by O(s) uniformly for T
+bounded. Adding d^2 gives the displayed factor. The same statement
+holds for x with e_1 replaced by zero. There are uniformly
+bounded holomorphic roots and logarithms of the H functions.
+At the zero sets use almost-everywhere definitions in the integral.
+The ratios d/rho_x,d/rho_y have uniformly small complex deviations
+from their real values in [0,1] at s=0.
+
+For real s>0 split at |q|=2s. On the inner region, put q=s Q.
+Use the single-factor representation of part 1, with
+log rho_x=log s+log|Q|+log H_x and similarly for y.
+The finite product expands into at most two powers of log s and
+integer powers of s with smallest power 3-n. Indeed each harmonic
+factor contributes d rho^(-n) of degree 1-n, z degree one, and
+volume degree n. Each A_1 replacement raises the degree by two,
+and each B_1 replacement has degree one before its log.
+After factoring s^(3-n), all coefficient functions are holomorphic
+by dominated integration. The potential singularities in Q
+are at 0 and e_1, which are a unit apart, and the three explicit
+normal factors give a bound C m d_Q^3 divided by at most one
+local |Q|^n or |Q-e_1|^n near either point, times finitely
+many powers of their logs. These are integrable. The bounds are
+uniform in the fixed complex disk.
+
+On the outer region 2s<=r=|q|<=r0 write q=r Omega and tau=s/r.
+For real Omega on the closed hemisphere and complex |tau|<a
+for any fixed a<1, the scaled squared Euclidean distances at
+r=0 are 1 and 1-2tau Omega_1+tau^2. The roots of the second
+have modulus one. On the closed |tau|<=a, choose the root branch
+equal one at tau=0, with a logarithm, then for r small use
+the same factorizations of the exact physical chords by perturbation.
+To apply the analytic Poisson amplitude from part 1 we need also
+control v=d/rho for complex tau. Its analytic neighborhood above
+was only asserted near real [0,1]. Choose a fixed smaller
+tau disk |tau|<a0 so all these ratios stay in that neighborhood,
+uniformly in Omega. Increase the inner split from 2s to M s
+for a fixed M with 1/M<a0/2 (the inner dominated proof applies on
+the larger fixed compact region). The outer Poisson factors and
+multiplier are now normally convergent double series in (r,tau),
+with uniform C m bounds on a fixed polydisk after extraction of
+their known r powers and at most two powers of log r. Use the
+actual holomorphic branches and write log rho_x=log r+log H_x
+and likewise for y. Choosing r0 and 1/M strictly inside the
+polydisk makes all Cauchy estimates summable.
+
+The outer integrals are series with radial factors
+ r^(2-n) r^i (s/r)^j (log r)^k, i,j>=0 and k<=2.
+Between M s and r0, integrate exactly. For exponent -1 this
+increases log degree by one; for other integer exponents,
+the primitives are r^(3-n+i-j) polynomials in log r with
+denominator powers of the nonzero integer 3-n+i-j. Their
+absolute values are at most uniform constants per k. The
+upper contributions are ordinary normally convergent series
+in s near zero using r0 within radius, and the lower give
+s^(3-n) times normally convergent power/log series because
+M^(-j) offsets the Cauchy estimate in tau and M s offsets the
+estimate in r. The resonance terms contain the same integer
+powers as the lower evaluation and K<=3 logarithm powers.
+No radius is noise dependent.
+
+Combining the pieces gives the exact real identity on 0<s<s0
+  K_(mu,z)(x,y_s)=s^(3-n) sum_(j=0)^3 G_j(s) (log s)^j,
+where all G_j are holomorphic on a common fixed disk and bounded
+by C m, uniformly in real x, tangent and h. This is a genuine
+finite-degree logarithmic germ and fixes all lower terms. Its
+analytic continuation along a fixed loop is obtained by replacing
+log s with log s+2pi i. For n>=4 the positive-real asymptotic in
+proof.txt implies G_j(0)=0 for j>=1 and G_0(0)=c_n alpha(x).
+For n=3 the asymptotic implies G_j(0)=0 for j>=2 and
+G_1(0)=-alpha(x)/(8 pi). Terms divisible by s vanish after
+multiplying any fixed log power, so these conclusions follow by
+comparing the polynomial in log s at s down to zero. Values of
+the leading coefficient keep the original signed normal trace.
+
+3. Physical restricted observations and the same downstream modulus.
+
+The actual off-diagonal analytic propagation, already obtained in
+proof.txt, gives power smallness on a fixed positive real interval
+in s for all real x in a fixed smaller cap A, from D x N. As in
+the published zero-frequency argument, use fixed-radius complex
+propagation along four successive loops about zero. The germ
+estimates just proved uniformly bound all lifted branches on
+fixed compact loops, proportional to m. On a small fixed overlap
+disk compare the four branches, and invert the fixed-degree
+Vandermonde system in (log s+2pi i l), l=0,1,2,3. Its determinant
+is a nonzero constant and inverse is uniformly bounded there.
+This gives power smallness in the measured Hilbert norm for all
+G_j. Continue each G_j to zero using a fixed chain of disks and
+recover alpha(x) at a fixed positive power of the measured norm.
+Only the physical scalar factor gamma=r_phys(lambda_0-mu) must
+be divided out, and it is fixed nonzero.
+
+The succeeding Cauchy patch and harmonic-mode radial estimate
+use z=(-Delta+kappa) extension, not the pair's Poisson measurement
+frequency. They therefore apply with exactly their published
+hypotheses and yield the matching conditional logarithmic
+modulus at the given nonzero frequency, subject to independent
+validation of the germ above. The finite Gaussian observation
+attainment uses only fixed off-diagonal analytic bounds and this
+same modulus. The lower bound is the published allowed-frequency
+single menu on the identical true model. This final downstream
+application should recheck its precise statistical and perturbation
+parameters and avoid any claim on uniform approach to resonance.
