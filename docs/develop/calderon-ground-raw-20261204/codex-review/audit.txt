@@ -1,0 +1,190 @@
+Independent mathematical audit
+Flight: 6b12d408091369210949dd05; attempt 1; stage review
+Verdict: APPROVE
+
+Answer to the iteration question
+Yes. The two supplied texts establish the polynomial squared minimax risk for each fixed original admissible instance in every dimension n >= 3 and every admissible nonzero lambda_0, in the stipulated linearized experiment allowing arbitrarily small nonzero frequency gaps. The n=6 order-reflection argument is valid, including its factor, sign, analytic continuation, and negative-kappa case. I found no substantive mathematical obstruction.
+
+The exact quantifier is pointwise in the known instance. With d=n-1, fixed n, physical radius R, original caps, lambda_0 != 0 satisfying
+  lambda_1(B_R^n) > max{lambda_0, -4 lambda_0/(n-2), 0},
+and fixed r,M,sigma > 0, there are positive constants and m_0 such that
+  c M^2 m^(-2r/d) <= inf_(predictable designs, estimators)
+      sup_(h in the original smooth mean-zero cap H^r ball of radius M)
+      E_h ||h_hat-h||_(L^2(dS))^2
+    <= C M^2 m^(-2r/d)                         (m >= m_0).
+The deterministic upper uses at most m original normalized real product readings at one allowed frequency mu_m. The lower includes all predictable frequency/probe choices and parameter-independent private randomization. The control and prior are chosen independently of the seed.
+
+This is the raw, absolute-noise, mathematical linearized experiment in the task. It is not a rate claim for a fixed compact frequency menu separated from the spectrum, a prescribed minimum gap, filtered/noise-rescaled observations, nonlinear finite amplitudes, or a parameter-uniform family as n, R, lambda_0 or its gap vary.
+
+Inputs and source boundary
+P = proof.txt, 41 lines, SHA256
+65cce02741bae9e9034b617275a6c6a73ba0f25b099518807e2d7106ed3643bc.
+Q = dimensions.txt, 31 lines, SHA256
+74e4198797f53eee4c3c9c6a246c4d6b68376dddf1ec8c8fbec787f1a4802db8.
+Both are in the task's ground-raw directory.
+
+To check the original experiment and the otherwise implicit phrase "original gap", I consulted mathematical statements in the current shared published Theory:
+S = /Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md,
+SHA256 755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4;
+especially lines 3468-3634, 4491-4517 and 4786-4804.
+T = /Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md,
+SHA256 308b7d4a64ac3083748b2a24ff47900b44226fd054b490baeb1785840b1ad8ef;
+especially lines 13-74, 344-355 and 414-431.
+Exact numbered mathematical excerpts are saved in source-excerpts.txt in this attempt directory. An older pinned copy of the published disjoint-boundary Theory was also consulted during source identification; no conclusion depends on its superseded coverage.
+
+I checked the special-function identities against the official DLMF:
+14.12.1, https://dlmf.nist.gov/14.12.E1.tex;
+10.2.3, https://dlmf.nist.gov/10.2.E3.tex;
+10.5.2, https://dlmf.nist.gov/10.5.E2.tex.
+Their retrieved text is in public-identities.txt. An additional, unused 10.4.E2.tex request returned 404; the required general-order reflection comes directly from 10.2.3.
+
+The carrier was declared repo-prior-exposed. This is an independent derivation from the supplied proofs, the original mathematical source definitions, and the displayed standard identities, not a claim that the carrier has no prior exposure. No other review or oracle file was opened and no review links in the published Theory were followed. No other worker was used.
+
+1. Original experiment and normalization
+
+S (21.1) gives both lambda_0 < Lambda_R and -kappa < Lambda_R, where kappa=4 lambda_0/(n-2). Thus E_kappa exists coercively for either allowed sign. The actual original caps are D={omega_n>3/4}, O=N={omega_n<-3/4}, K={omega_1>=sqrt(3)/2} on the physical sphere; they are separated and are not changed in this proof. Their boundary complement is connected for n>=3. The smooth truth class is the original compactly interior-supported, real, mean-zero class with its physical Sobolev norm [T:13-74,414-431].
+
+S (21.5)-(21.9) retains the physical unit normal, actual flux density in its separate convention, and the Helmholtz mass term. On the zero patch-scale cap tangent the traces on D and O are one, so either specified convention has the actual derivative
+  A_mu h = gamma(mu) K_mu[h],
+  gamma(mu) = (4/(n-2))(lambda_0-mu),
+  K_mu[h](x,y) = int_B (E_kappa h)(X) P_mu(X,x) P_mu(X,y) dX.
+In particular gamma(Lambda_R) is strictly negative and nonzero, not an unspecified removable normalization. Its sign is harmless because it is retained in the estimator. The fixed-frequency source's Gaussian reading has real factors of individual L2(dS) norm at most one and independent variance sigma^2 [S:4786-4804; T:344-355]. Arbitrary finite reconstruction weights are applied to these recorded readings; they are not enlarged physical probes.
+
+Here is an explicit check of the radius reduction in P:3. Put X=R xi and bar_mu=R^2 mu, bar_kappa=R^2 kappa. The boundary map
+  bar_f(omega)=R^((n-1)/2) f(R omega)
+is an L2 isometry, and the same map is used for h and g. The physical Poisson kernel obeys
+  P_mu^R(R xi,R omega)=R^(1-n) P_bar_mu^1(xi,omega).
+Consequently the unmultiplied scalar integral with all three boundary functions h,f,g equals R^((3-n)/2) times the unit-ball integral for their unitary transforms. Including gamma(mu)=R^(-2) gamma_bar(bar_mu), the physical mean equals R^(-(n+1)/2) times the unit-ball physical mean. This is a fixed known factor. Multiplying the reported reading by R^((n+1)/2), if using these coordinates, changes its variance by the fixed factor R^(n+1), not by any frequency-dependent normalization. The physical L2 loss is unchanged by the isometry. The physical Sobolev weights 1+l(l+n-2)/R^2 are equivalent, for fixed R, to the unit-ball weights. No rate exponent or normalized probe restriction is lost. The unit-volume ground state and its derivative scale as phi_R(R xi)=R^(-n/2) phi_1(xi) and psi_R(R omega)=R^(-n/2-1) psi_1(omega). Together with t_R=R^(-2) t_1, their Poisson residue has exactly the kernel scaling R^(1-n) stated above.
+
+The old compact-J restriction in S:4513-4517 and its logarithmic lower bound do not cover a menu accumulating at Lambda_R. The new punctured-neighborhood query rule is stated explicitly in P:3 and in the task. The response function, cap, norm, truth class, and absolute Gaussian noise remain the original ones. Near enough to Lambda_R, distinctness from lambda_0 follows from the strict original gap.
+
+2. Residue, boundedness and multiplier
+
+I use unit-ball notation below. If the Dirichlet ground state phi is real, positive and L2(B)-unit, and psi=partial_nu phi is its constant negative boundary derivative, then
+  (-Delta_D-mu)^(-1) = -phi tensor phi / t + R_reg(mu),
+  P_mu(X,y) = phi(X) psi(y)/t + Q_mu(X,y),
+  t=mu-Lambda.
+The sign follows from P_mu=-partial_nu_y G_mu and Lambda-mu=-t. There is no missing normal-derivative sign in P:7-9.
+
+The angular average of z=E_kappa h solves the same coercive radial problem with boundary average zero, hence is identically zero. Since phi^2 is radial,
+  int_B z phi^2 = 0.
+The double-pole term therefore vanishes exactly for every control in the mean-zero space, not just for specially selected alternatives. Expanding the two Poisson factors leaves the simple residue
+  B h(x,y)=psi(a_h(x)+a_h(y)),
+  a_h(y)=int_B z phi Q_Lambda(X,y)dX.
+
+The operator-norm limit in P:10 is justified on the entire supported mean-zero L2 space. For the mixed term, E_kappa maps boundary L2 boundedly into volume L2. Multiplication by phi, application of R_reg(mu), and its boundary normal trace are bounded uniformly and analytic after the ground pole is removed. For the regular product, separation gives uniformly near an observation source x:
+  |z(X)| <= C dist(X,Sigma)||h||_2,
+  |Q_mu(X,x)| <= C dist(X,Sigma)/|X-x|^n + C dist(X,Sigma),
+while the factor with remote observation source y is O(dist(X,Sigma)). The resulting local integrand is bounded by C||h||_2 dist(X,Sigma)^3/|X-x|^n, integrable in all n (its radial integral is bounded by a constant times int r^2 dr). Away from the sources the ordinary volume L2 bound suffices. Pole-subtracted resolvent bounds give the same bounds in a small complex parameter disk. Thus the regular term is uniformly bounded as an operator to L2(D x O), and the mixed term is analytic. It follows that
+  t gamma(mu) K_mu -> gamma(Lambda) B
+in operator norm. This also justifies using the limit for a finite collection with large but finite coefficients.
+
+For real orthonormal spherical harmonics Y_lj, no area or degree factor is omitted:
+  E_kappa Y_lj = rho^l U_(l+nu)(-kappa,rho)/
+                          U_(l+nu)(-kappa,1) Y_lj,
+  nu=(n-2)/2.
+The degree-l part of Q_Lambda has the identical radial expression with parameter Lambda for l>=1. Orthogonality in the angular integral gives the multiplier in P:15-19 and Q:5 with radial power
+  rho^(2l+n-1)=rho^(2s+1), s=l+nu.
+The actual radial value of the L2-unit ground state is phi(rho); it is not an extra unit-normalized degree-zero harmonic. On mean-zero inputs a_h has zero degree-zero component. For large Re s the two U factors are uniformly 1+O(1/Re s); finitely many physical denominators are nonzero by the original subcritical gap and angular eigenvalue ordering. This verifies the bounded rotation-equivariant L2 extension and the bounded holomorphic far-right half-plane for A(s).
+
+Off K, local analytic Dirichlet regularity also proves the required real analyticity of a_h. One can apply it to the pole-subtracted Dirichlet resolvent with source z phi, which is analytic near this zero-trace portion of the boundary. This does not require analytic h on K. If B h=0 on D x O, then a_h is a constant on each patch with opposite constants. Analytic continuation on the connected complement forces the constants to agree; they are therefore zero and a_h is supported in K [P:12].
+
+3. Complex zonal tests and half-plane sampling
+
+Q:8 is the correct normalized zonal formula, not a Legendre formula used in the wrong dimension. Its exact constant is
+  C_n = 2^nu Gamma(nu+1/2)/(sqrt(pi) Gamma(nu)).
+Substituting Ferrers degree s-1/2 and order 1/2-nu into DLMF 14.12.1, then multiplying by (sin theta)^(1/2-nu) and the normalization at theta=0, yields exactly Q:8. It solves
+  f''+(n-2)cot(theta) f'+(s^2-nu^2)f=0.
+At s=l+nu it is C_l^nu(cos theta)/C_l^nu(1). It is even entire in s. There is no missing s-dependent Gamma factor.
+
+For theta<=theta_*<pi, its kernel has bounded total mass: near zero the integral scales like theta^(2nu-1), canceled by (sin theta)^(1-2nu); elsewhere compactness suffices. The exponent nu-1 is greater than -1. Thus for cap-supported L2 functions,
+  |H_e(s)|+|G_e(s)| <= C exp(theta_* |Im s|),
+uniformly in Re s. The original cap is contained in a cap of such radius for every e in an open neighborhood of its original center, without moving any experimental patch. At the physical samples, the addition formula gives
+  H_e(l+nu)=(|Sigma|/dim Harm_l)(Pi_l h)(e),
+and the same formula for G_e. Hence G_e=A H_e at all l>=1, with precisely the same nonzero addition-formula scalar on both sides.
+
+P:25 is a valid sampling proof. After shifting far enough right, F is holomorphic on a neighborhood of the closed right half-plane, bounded by C exp(theta_* |Im z|), and zero at all nonnegative integers. On Re z>1/2, F/sin(pi z) is bounded holomorphic: the zeros are removable and the small disks around integers have a uniform bound by the maximum principle. Its boundary modulus at Re z=1/2 decays at least exp(-(pi-theta_*)|Im z|). A nonzero bounded holomorphic function on this half-plane must have finite weighted negative boundary logarithm, by Jensen and Fatou after conformal transfer to the disk. The asserted two-sided exponential decay makes that integral infinite. The quotient and F vanish. The argument uses theta_*<pi, supplied by the original proper cap; it does not silently impose a hemisphere or a pi/2 type bound.
+
+Meromorphic continuation gives G_e=A H_e on Re s>-1. Evenness then yields
+  (A(s)-A(-s)) H_e(s)=0
+on the common strip. If A is non-even, H_e is identically zero, regardless of its already forced zero at the degree-zero sample. The addition formula for an open set of real axes and analyticity of each finite-degree harmonic projection imply every projection of h is zero. The complex functions are proof devices only; all actual measurements remain real products.
+
+4. Non-evenness outside dimension six
+
+The imaginary-axis argument Q:11-16 is correct. At s=iu, |(s+1)_j|>=|s|^j controls the U series and each of the four required x derivatives. The normalized product at x=0 equals exactly one and its first derivative is O(1/|s|). Smooth radial phi and the e^(-2x) factor bound all relevant derivatives in L1 uniformly. Boundary terms at infinity vanish.
+
+Writing c=-phi'(1)>0, the ground equation gives phi''(1)=(n-1)c, so
+  F_s(0)=0, F_s'(0)=c,
+  F_s''(0)=(n-6)c+O(1/|s|).
+In the last equality, the second derivative of phi(e^(-x)) contributes (n-2)c and differentiation of e^(-2x) contributes -4c. Four integrations by parts at imaginary s are legitimate and give
+  A(s)=c/(2s)^2+(n-6)c/(2s)^3+O(|s|^(-4)).
+Consequently A(iu)-A(-iu) has a nonzero cubic leading term whenever n!=6. This works for either original sign of kappa and does not need a low-order pole inside the reflection strip.
+
+5. Exceptional dimension six
+
+All continuation and cancellation steps Q:18-29 survive detailed checking.
+
+For E_s, the reciprocal-Gamma series is locally normally convergent and entire in s and rho^2. In
+  W(s)=int_0^1 rho^(2s+1) phi(rho)
+                         E_s(-kappa,rho) E_s(Lambda,rho) d rho,
+subtract w_0(s)+w_1(s)rho^2. The remaining integral is holomorphic for Re s>-3. At s=-1, w_0 vanishes to order at least two. At s=-2, every contribution to w_1 contains two reciprocal-Gamma zeros, so w_1 vanishes to order at least two. The possible poles w_0/(2s+2) and w_1/(2s+4) are removable. At -2 both rational terms have value zero and the continued W(-2) equals the ordinary convergent integral. This is not an illicit direct substitution in a divergent original Mellin integral.
+
+Reindexing the series gives exactly
+  E_-2(v,rho)=(v^2 rho^4/16) E_2(v,rho).
+Therefore
+  W(-2)=kappa^2 Lambda^2 W(2)/256,
+  D_-kappa(-2)=kappa^2 D_-kappa(2)/16.
+The original gap implies -kappa<Lambda, even when kappa<0. Thus E_2(-kappa,rho) is positive up to the boundary, D_-kappa(2)>0, and W(2)>0 because E_2(Lambda,rho) and phi(rho) are positive in the interior. The condition kappa!=0 is exactly what makes D_-kappa(-2) nonzero. For H=W/D_-kappa,
+  H(2)!=0, H(-2)=(Lambda^2/16) H(2).
+
+Suppose A were even. The quotient extension makes that identity meromorphic on |Re s|<3. Cross multiplication gives
+  H(s) D_Lambda(-s)=H(-s) D_Lambda(s).
+Both ground denominators vanish at +/-2, so differentiation at 2 gives
+  -D_Lambda'(-2)=(Lambda^2/16) D_Lambda'(2).
+No H' term survives. This calculation does not assume simplicity of a zero with respect to order.
+
+With k=sqrt(Lambda)=j_(2,1), D_Lambda(s)=(2/k)^s J_s(k). DLMF 10.2.3 yields
+  J_-s(k)=cos(pi s) J_s(k)-sin(pi s) Y_s(k).
+Differentiation with respect to s at 2, using J_2(k)=0, gives
+  -D_Lambda'(-2)
+    =(Lambda^2/16) D_Lambda'(2)-pi(k/2)^2 Y_2(k).
+The minus sign and every power of k agree with Q:28. By DLMF 10.5.2, J_2(k)=0 implies Y_2(k)!=0. This contradicts evenness. The exception n=6 is genuinely resolved for every original admissible nonzero lambda_0, including negative values. Mere nonresonance without the original coercive gap would not justify the positivity step, but that is not the original parameter class.
+
+6. Upper bound with normalized real products
+
+Injectivity of B implies density of its adjoint range in the real Hilbert space X. Products of real L2 functions separate the observation L2 space. Restricting a real unit spherical harmonic to X means using its orthogonal projection onto X, which represents exactly the desired coefficient for every h in X.
+
+The two-product compression in P:31 is exact at the residue level. For F with marginals f,g and common integral q, choose fixed real f_0,g_0 of integral one. Then
+  F'=f tensor g_0+f_0 tensor (g-q g_0)
+has the same two marginals as F, so B^*F'=B^*F. Normalize each nonzero factor using its actual physical L2(dS) norm, retaining the finite norm products as reconstruction coefficients. There are at most two readings per coefficient. A known cutoff, if present, can be divided out on a smaller fixed nonzero interior patch before this normalization. The original source's product experiment needs no such extra cutoff. None of these operations inserts complex probes or increases the physical norm bound.
+
+There are p_L=binom(L+n-1,n-1)+binom(L+n-2,n-1)=O(L^(n-1)) harmonics up to degree L. Approximate each projected coefficient functional to epsilon=L^(-r)/sqrt(p_L). The total squared approximation bias is at most M^2 L^(-2r). For the finite resulting collection of at most 2p_L normalized products, operator-norm convergence and finiteness of their reconstruction weights allow one common nonzero t to make the remaining total squared mean error at most C M^2 L^(-2r).
+
+An actual noisy return is multiplied afterwards by t/gamma(Lambda). Thus each normalized reading still has original variance sigma^2, while its reconstruction contribution has variance
+  sigma^2 t^2 |b|^2/|gamma(Lambda)|^2.
+The finite sum of these variances can be made at most C M^2 L^(-2r) by the same common sufficiently small t. This is the legitimate use of raw physical gain; the observation noise has not been redefined as frequency-dependent. Existence is enough for the minimax theorem and no lower bound on the necessary gap is asserted.
+
+Choose L comparable to m^(1/(n-1)) with 2p_L<=m. The original physical Sobolev tail contributes at most C M^2 L^(-2r). The estimator and frequency are deterministic and depend only on the model, budgets and m. If a supported mean-zero output is desired, L2 projection of the output onto X cannot increase loss. The proof works on the larger closed supported Sobolev ball, hence in particular on the original smooth truth class. These steps establish the stated upper exponent without a hidden increase in the query count.
+
+7. Lower bound for all predictable queries and gains
+
+In one fixed chart cube inside the original K, take N comparable to m with N>2m disjoint smooth mean-zero bumps at width m^(-1/(n-1)). Differentiating a compactly supported bump and dividing by the physical area density gives exactly zero physical mean. L2-normalize the bumps. Integer derivative bounds and the Sobolev interpolation inequality give, on their fixed real span V_m,
+  ||v||_H^r <= C m^(r/(n-1)) ||v||_2.
+Thus the uniform L2-sphere prior of radius
+  R_m=c M m^(-r/(n-1))
+lies entirely in the original smooth cap class and is independent of the seed. No alternative is selected after observing a randomized design. The original exact-volume construction supplies such smooth directions as physical tangents, without claiming a uniform nonlinear amplitude.
+
+Every permissible nonresonant raw reading restricted to V_m is one real linear functional plus independent Gaussian noise, even at unbounded gain. An oracle returning the exact functional can simulate the noisy transcript by generating the Gaussian errors independently. Therefore it suffices to lower-bound this more informative oracle, allowing any linear functional on V_m.
+
+Condition on the whole parameter-independent private seed, including any simulation noises. Given past exact readings, the next direction is known. The uniform spherical prior, conditioned on these affine linear constraints, is uniform on the residual sphere about the known projection. A new independent direction in residual dimension q removes in conditional expectation residual energy divided by q. Redundant directions add no information; padding by independent directions only helps. After m directions, expected posterior squared radius is
+  R_m^2 (N-m)/N >= R_m^2/2.
+The posterior mean minimizes squared L2 loss, so the Bayes risk, and hence minimax risk, has the required lower order. This argument permits arbitrary measurable predictable policies and unbounded finite gains, and does not incorrectly import the old compact-J entropy bound.
+
+Disposition and clarifications
+
+APPROVE the all-dimensional candidate for the original smooth pre-seed cap class and exact original admissibility condition, under the explicitly unrestricted punctured-neighborhood raw-frequency rule. The first resonance closes with the matching upper and adaptive lower.
+
+For a publication statement, spell out the original gap and gamma(mu)=4(lambda_0-mu)/(n-2), rather than leaving them implicit in "original"; identify the enlarged frequency rule explicitly and keep the pointwise-instance quantifiers. These are nonblocking exposition clarifications, not additional hypotheses beyond the original source. The three-dimensional scope disclaimer in P:41 is superseded specifically by Q's verified extension.
+
+Private delivery and cleanup
+Only worker-owned private evidence in this attempt directory was written. No Lean operation, Git mutation, worktree, repository modification, external write, or other worker was used. No worktree or downloaded/extracted test tree was created. The private audit, exact source excerpts, DLMF evidence, result envelope and completion sentinel are retained as the requested deliverables. There are no reusable temporary materials requiring cleanup.

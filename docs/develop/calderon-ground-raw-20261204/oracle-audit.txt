@@ -1,0 +1,195 @@
+Independent audit verdictCore theorem survives the audit Several hypotheses need explicit formalizationI do not find a mathematical counterexample to the proposed  $M^2m^{-r}$  minimax rate. More importantly, the three potentially vulnerable parts of the argument—the meromorphic angular interpolation, the two-product realization, and the adaptive noiseless lower bound—have viable proofs under the stated unrestricted experiment.The key point is that the result uses two genuinely different mechanisms:Near the first Dirichlet resonance, the physical raw experiment converges, after rescaling, to an injective observation operator. Arbitrarily small nonzero detuning makes its fixed absolute noise arbitrarily small.Regardless of how large the raw measurement gain becomes, each query still supplies only one real linear functional. An adaptive noiseless oracle therefore gives a dimension-based lower bound.I would accept the theorem as a conditional mathematical result, provided the physical pole expansion and separated-row regularity are established as stated. I would not yet describe the entire proof as unconditional until those operator-theoretic premises are explicitly verified.Here is the detailed audit.1. The physical simple-pole channelWrite
+$$\Sigma=S^2,\qquad
+X=\{h\in L^2(\Sigma):\operatorname{supp}h\subset K,\
+\int_\Sigma h=0\}.$$
+The proposed residue operator is
+$$B(h)(x,y)=\psi\big(a_h(x)+a_h(y)\big).$$
+There is an important distinction between the double-pole and simple-pole contributions.Double-pole cancellationThe rotational average of  $z=E_\kappa h$  is radial and solves
+$$(-\Delta+\kappa)\overline z=0$$
+with boundary value
+$$\overline h=\frac1{|\Sigma|}\int_\Sigma h=0.$$
+Since  $\kappa>0$ , uniqueness for the Dirichlet problem gives
+$$\overline z=0.$$
+Consequently,
+$$\int_B z(X)\phi(X)\,dX=0,$$
+because  $\phi$  is radial.This eliminates the ground-state double residue.This step is correct. It uses the full rotational average, not merely an average over one axis.Analytic continuation on the observation boundaryIf  $B(h)=0$  on  $D\times O$ , then
+$$a_h(x)+a_h(y)=0.$$
+Initially this holds almost everywhere. Analyticity of  $a_h$  upgrades it to pointwise equality on the open patches.Fixing  $y\in O$  shows that  $a_h$  is constant on  $D$ . Fixing  $x\in D$  shows that it is constant on  $O$ .Write these constants as  $c$  and  $-c$ .Since
+$$\Sigma\setminus K$$
+is connected for a proper closed spherical cap, analytic continuation implies that  $a_h$  is constant throughout that complement. The constants on  $D$  and  $O$  must therefore agree:
+$$c=-c.$$
+Thus
+$$\boxed{a_h=0\quad\text{on }\Sigma\setminus K.}$$
+This is correct.An important qualification: connectedness is essential. This argument would not automatically work for a general closed control set whose complement has multiple connected components.2. The radial multiplier and meromorphic interpolationThis is the most interesting part of the proof. I checked the radial powers, the half-integer indexing, the exceptional degrees, and the continuation argument.2.1 Radial multiplierFor spherical harmonics of degree  $l$ , put
+$$s=l+\frac12.$$
+The regular radial solution for parameter  $v$  is proportional to
+$$r^l U_s(v,r),$$
+where
+$$U_s(v,r)=
+\sum_{j=0}^\infty
+\frac{(-vr^2/4)^j}{j!(s+1)_j}.$$
+The boundary-normalized solution is
+$$R_l^{(v)}(r)
+=
+r^l\frac{U_s(v,r)}{U_s(v,1)}.$$
+Therefore the angular multiplier is
+$$A(s)=
+\frac{
+\displaystyle\int_0^1
+r^{2s+1}\phi(r)
+U_s(-\kappa,r)U_s(\Lambda,r)\,dr
+}{
+U_s(-\kappa,1)U_s(\Lambda,1)
+}.$$
+The exponent is correct:
+$$r^l r^l r^2=r^{2l+2}=r^{2s+1}.$$
+In particular, I find no missing factor of  $l$ ,  $2l+1$ , or a spherical-harmonic normalization constant.The reason is that the Poisson operator is normalized by its boundary trace. In the spherical-harmonic expansion, its radial coefficients are the boundary-normalized radial solutions, rather than their normal derivatives.This distinction matters: replacing the Poisson kernel by a differently normalized Green-kernel expansion could introduce an erroneous degree-dependent factor.2.2 Meromorphic continuationFor  $s$  in compact subsets of  $\operatorname{Re}s>-1$ , the series defining  $U_s$  converges locally normally.The radial integral also converges locally normally because
+$$r^{2\operatorname{Re}s+1}$$
+is integrable near zero for  $\operatorname{Re}s>-1$ .Thus  $A(s)$  is meromorphic in that half-plane.For sufficiently large  $S$ ,
+$$|U_s(v,r)-1|\leq \frac{C_v}{S+1},
+\qquad \operatorname{Re}s\geq S,$$
+uniformly in  $0\leq r\leq1$ .The denominator is consequently bounded away from zero there, and  $A$  is bounded and holomorphic in that right half-plane.The exceptional values are particularly useful:
+$$U_{1/2}(\Lambda,r)
+=\frac{\sin(\pi r)}{\pi r},$$
+
+$$U_{-1/2}(\Lambda,r)=\cos(\pi r),$$
+
+$$U_{-1/2}(-\kappa,r)=\cosh(\sqrt\kappa\,r).$$
+At  $s=1/2$ ,
+$$U_{1/2}(\Lambda,1)=0,$$
+whereas the numerator is strictly positive. Hence
+$$\boxed{A(s)\text{ has a genuine pole at }s=1/2.}$$
+At  $s=-1/2$ ,
+$$U_{-1/2}(\Lambda,1)=-1,
+\qquad
+U_{-1/2}(-\kappa,1)=\cosh\sqrt\kappa,$$
+so  $A$  is regular there.This exceptional-pole calculation is correct and is the crucial obstruction to an even compactly supported angular function.2.3 Half-plane uniquenessI specifically checked whether the proposed sampling argument actually excludes nonzero functions.Let  $s_*=l_*+1/2$  be sufficiently far to the right, and define
+$$F(z)=G_e(s_*+z)-A(s_*+z)H_e(s_*+z).$$
+The known spherical-harmonic identities imply
+$$F(j)=0,\qquad j=0,1,2,\ldots.$$
+The Mehler–Dirichlet formula gives
+$$P_{s-1/2}(\cos\theta)
+=
+\frac{\sqrt2}{\pi}
+\int_0^\theta
+\frac{\cos(su)}{\sqrt{\cos u-\cos\theta}}\,du.$$
+For support contained in  $\theta\leq\theta_*<\pi$ ,
+$$|H_e(s)|+|G_e(s)|
+\leq C e^{\theta_*|\operatorname{Im}s|}.$$
+The bound is valid because
+$$\int_0^\theta
+\frac{du}{\sqrt{\cos u-\cos\theta}}$$
+is uniformly bounded for  $0\leq\theta\leq\theta_*<\pi$ .Since  $A$  is bounded on the chosen half-plane,
+$$|F(z)|\leq C e^{\theta_*|\operatorname{Im}z|}.$$
+Now consider
+$$Q(z)=\frac{F(z)}{\sin\pi z}.$$
+All integer singularities in the half-plane are removable. On  $\operatorname{Re}z\geq1/2$ ,  $Q$  is bounded and holomorphic.On the boundary line,
+$$|Q(1/2+iy)|
+\leq C e^{-(\pi-\theta_*)|y|}.$$
+Since  $\theta_*<\pi$ , this implies
+$$\int_{\mathbb R}
+\frac{-\log|Q(1/2+iy)|}{1+y^2}\,dy
+=\infty$$
+if  $Q$  is nonzero.But a nonzero bounded holomorphic function on a half-plane has an integrable negative boundary logarithm with this weight.Contradiction.Therefore
+$$\boxed{F\equiv0.}$$
+This is a valid half-plane uniqueness argument. It is stronger than merely invoking a vaguely specified Carlson theorem: the exponential type, zero progression and bounded quotient are all accounted for.One small presentational correction: state the logarithmic-integrability theorem for a nonzero  $H^\infty$  function on the open half-plane, with its nontangential boundary values. Here the function actually extends across the boundary line, so the application is particularly clean.2.4 Evenness and the exceptional poleThe Mehler representation also gives
+$$H_e(-s)=H_e(s),
+\qquad
+G_e(-s)=G_e(s).$$
+The sampling identity and meromorphic continuation give
+$$G_e(s)=A(s)H_e(s).$$
+Comparing this with the identity at  $-s$ ,
+$$\big(A(s)-A(-s)\big)H_e(s)=0.$$
+The difference is not identically zero:  $A(s)$  has a genuine pole at  $1/2$ , whereas  $A(-s)$  is regular there.Hence
+$$\boxed{H_e\equiv0.}$$
+This also handles the case  $H_e(1/2)=0$ . There is no need to divide by  $H_e(1/2)$ .Finally, the integer-degree Legendre coefficients identify the spherical-harmonic projections of  $h$ . Their vanishing for an open set of axes implies that the corresponding spherical harmonics vanish identically.Completeness gives  $h=0$ .Verdict on injectivity: the meromorphic interpolation argument is mathematically sound. I find no missing uniqueness hypothesis in the proposed half-plane step.3. Exact same-frequency, two-product realizationThis is another place where a seemingly minor issue could invalidate the upper bound. It does not, under the stated unrestricted probe class.Suppose a finite sum of product kernels is
+$$F(x,y)=\sum_{j=1}^N f_j(x)g_j(y).$$
+Define
+$$f(x)=\int_O F(x,y)\,dy,
+\qquad
+g(y)=\int_D F(x,y)\,dx,$$
+and
+$$q=\int_D f=\int_O g.$$
+Choose real  $f_0,g_0$  with
+$$\int_D f_0=1,\qquad \int_O g_0=1.$$
+Set
+$$\widetilde F(x,y)
+=
+f(x)g_0(y)
++
+f_0(x)\big(g(y)-qg_0(y)\big).$$
+Its first marginal is
+$$\int_O\widetilde F(x,y)\,dy=f(x),$$
+and its second marginal is
+$$\int_D\widetilde F(x,y)\,dx=g(y).$$
+Since the residue depends only on the sum of the two marginals,
+$$\boxed{
+\langle F,B(h)\rangle
+=
+\langle\widetilde F,B(h)\rangle
+}$$
+for every  $h\in X$ .This is exact, not an approximation.Consequently, every finite linear combination of product-probe adjoints is equivalent to at most two product-probe adjoints.NormalizationIf the physical probe factors must have unit  $L^2$  norm, write, for example,
+$$f=\|f\|_2\frac f{\|f\|_2}.$$
+The known scalar  $\|f\|_2$  is absorbed into the estimator coefficient. The same applies to the second factor.Thus normalization does not destroy the two-product identity.There are three qualifications worth recording:Arbitrary real factor functions must be admissible, or approximable in the probe topology.Arbitrary finite estimator coefficients must be allowed.Any observation cutoff must be bounded away from zero on the selected subpatches.If the physical experiment restricts factors to positive functions, a fixed finite-dimensional dictionary, or a bounded coefficient budget, the assertion needs to be revisited. None of those restrictions is present in the stated problem.DensityThe real product tests span a dense subspace of  $L^2(D\times O)$ .If an element  $h\in X$  is orthogonal to every adjoint product functional, then
+$$B(h)=0.$$
+Injectivity therefore gives
+$$\overline{\operatorname{span}}\{B^*(f\otimes g)\}=X.$$
+This is the correct Hilbert-space duality argument.Verdict: the two-product reduction is valid. It is not necessary to use an increasing number of physical product probes for each harmonic coordinate.4. The upper minimax boundLet
+$$p=(L+1)^2$$
+be the dimension of spherical harmonics of degree at most  $L$ .The Sobolev approximation error satisfies
+$$\|h-\Pi_{\leq L}h\|_2^2
+\leq C M^2 L^{-2r}.$$
+For each harmonic coordinate, approximate its orthogonal projection onto  $X$  by an adjoint element with error
+$$\varepsilon_L\asymp \frac{L^{-r}}{\sqrt p}.$$
+Summing the squared coordinate errors gives
+$$pM^2\varepsilon_L^2
+\lesssim M^2L^{-2r}.$$
+The exact two-product identity then yields at most
+$$2p$$
+physical probes.For a fixed finite set of probes and their finite estimator coefficients, the operator convergence
+$$t\gamma(\Lambda+t)K_{\Lambda+t}
+\longrightarrow
+\gamma(\Lambda)B$$
+allows the signal approximation error to be made arbitrarily small.Meanwhile, after multiplication by  $t/\gamma(\Lambda)$ , each fixed-variance Gaussian noise contribution has variance proportional to  $t^2$ .Because the number of probes and all coefficients are finite, one can choose a common nonzero  $t=t_m$  small enough to control both errors.This establishes
+$$\mathcal R_m
+\lesssim M^2L^{-2r}
+\lesssim M^2m^{-r}.$$
+I find no circular dependence here. The probes and their coefficients can first be chosen, after which the common frequency is chosen.Important correction to the theorem's interpretation: this proves existence of a sufficiently small detuning for each  $m$ . It does not establish a quantitative estimate for the smallest permissible detuning.That distinction should be retained in the final theorem.5. Adaptive noiseless lower boundThis part is especially robust.Let  $V$  be spanned by  $d>2m$  mutually disjoint smooth bumps in a fixed interior patch of  $K$ , each having zero boundary mean.With grid spacing
+$$\delta\asymp m^{-1/2},$$
+the standard scaled-bump estimate gives
+$$\|v\|_{H^r(\Sigma)}
+\leq C_r m^{r/2}\|v\|_2,
+\qquad v\in V.$$
+This holds for arbitrary fixed  $r>0$ , including fractional orders, using the corresponding localization/scaling estimate.Take a uniform prior on the sphere
+$$\|v\|_2=R_m,
+\qquad
+R_m=c_r M m^{-r/2}.$$
+Choosing  $c_r$  sufficiently small puts the entire sphere inside the Sobolev ball.Conditional spherical geometrySuppose the oracle has already revealed  $j$  independent linear measurements.Conditioned on the transcript, the unknown residual is uniform on a sphere in a subspace of dimension
+$$d-j.$$
+This remains true for adaptive queries: conditioned on the previous transcript, the next query direction is fixed.For a uniform sphere of squared radius  $R^2$  in dimension  $q$ , the expected squared component along any unit direction is
+$$\frac{R^2}{q}.$$
+Thus one additional independent measurement removes exactly that expected amount of residual squared norm.After  $m$  measurements, the expected residual squared norm is
+$$R_m^2\frac{d-m}{d}.$$
+Since  $d>2m$ ,
+$$\mathbb E\|\text{residual}\|_2^2
+\geq \frac12R_m^2.$$
+The posterior mean minimizes squared-error risk, so the Bayes risk is at least this quantity.Does unbounded measurement gain invalidate the argument?No.An arbitrary nonresonant raw frequency produces a real linear functional on  $V$ , possibly with an enormous norm.But multiplying a linear functional by any nonzero scalar does not increase its rank.Even granting the algorithm the exact noiseless value of each queried functional, it obtains at most one new independent coordinate per query.More formally, the noiseless oracle can simulate the original noisy adaptive experiment:Receive the next query selected by the noisy algorithm.Return the exact value of its linear functional.Generate an independent Gaussian noise sample.Feed the sum to the algorithm.Repeat.The simulated transcript has exactly the original distribution.Thus the noiseless oracle is at least as informative as the raw experiment, and its lower bound applies.We obtain
+$$\boxed{
+\mathcal R_m\geq c_r M^2m^{-r}.
+}$$
+This lower bound is independent of:The detuning size.The frequency variation.The measurement gain.The query adaptivity.The algorithm's private randomization.The particular Gaussian noise level.One minor formal improvement: state the posterior-sphere calculation as a conditional Bayes-risk lemma, allowing redundant and zero queries explicitly. There is no need to assume that an arbitrary strategy actually chooses independent directions.6. Corrections and remaining proof obligationsI would make the following changes before treating this as a fully closed theorem.ItemAudit resultRequired correctionDouble-pole cancellationValidExplicitly use full rotational averagingBoundary analytic continuationValidState connectedness of  $\Sigma\setminus K$ Radial multiplierValidSpecify boundary-trace normalizationMeromorphic continuationValidState local normal convergenceHalf-plane uniquenessValidState the  $H^\infty$  logarithmic-integrability lemmaExceptional poleValidExplicitly record the nonzero numeratorTwo-product realizationValidSpecify unrestricted real  $L^2$  factors and post-measurement scalingCommon-frequency upper boundValidKeep the frequency choice dependent on  $m$  and the finite probe coefficientsAdaptive lower boundValidState the conditional spherical Bayes lemmaFractional Sobolev bump estimateValid with standard localizationSupply its uniform constant for the chosen bump familyThere is also one distinction worth emphasizing: the injectivity argument proves injectivity of the residue operator  $B$ , not injectivity of every fixed-frequency raw operator. The upper bound needs only convergence to  $B$  after rescaling, so the stronger assertion is unnecessary.7. Final minimax conclusionUnder the stated physical operator hypotheses, the two bounds match: $\mathcal R_m\asymp M^2m^{-r}$ Unrestricted raw three-dimensional ground-resonance experiment
+$$cM^2m^{-r}
+\leq
+\inf_{\mathcal A_m}
+\sup_{\|h\|_{H^r}\leq M}
+\mathbb E\|\widehat h-h\|_2^2
+\leq CM^2m^{-r}.$$
+Constants may depend on the fixed physical geometry, control cap, Sobolev convention,  $r$ , and noise convention, but not on  $m$ .The exponent has a direct geometric explanation:
+$$\underbrace{p\asymp L^2}_{\text{two-dimensional boundary}}
+,\qquad
+\underbrace{\text{Sobolev tail}^2\asymp L^{-2r}}_{\text{smoothness }r},$$
+so
+$$p\asymp m
+\quad\Longrightarrow\quad
+\text{squared risk}\asymp m^{-r}.$$
+The upper bound exploits the ability to approach resonance arbitrarily closely. The lower bound shows that no amount of resonance amplification can defeat the one-scalar-per-query dimensional obstruction.My final assessment: I would retain the sharp minimax theorem. I find no fatal error in the proposed meromorphic interpolation, the exact two-product realization, or the seed-independent adaptive lower bound. The principal remaining verification burden is the actual physical operator expansion: specifically, proving the separated-cap bounded-operator Laurent expansion and the claimed uniform regular remainder for the precise Poisson/resolvent kernel and measurement cutoffs. Those are important physical-analytic premises, not consequences of the abstract interpolation argument.The result should be stated narrowly: it is a sharp theorem for the unrestricted linearized raw experiment, not yet a theorem for nonlinear finite-amplitude boundary control or a quantitatively constrained near-resonant experiment.

@@ -1,0 +1,15 @@
+**Lemma 40.1 (Two actual normalized readings per approximate coordinate).** The span of the real functionals $h\mapsto\langle Bh,f\otimes g\rangle$ is dense in $X$ after Riesz representation. Every element of that span can be represented at the residue level by a linear combination of at most two real normalized product tests, with finite known reconstruction coefficients.
+
+*Proof.* Products of real $L^2$ factors span a dense subspace of the real product $L^2$ space. If $h\in X$ annihilates all their adjoint functionals, $Bh=0$, so Theorem 39.2 gives $h=0$. Orthogonal complementation proves density.
+
+For a finite sum of product kernels $F$, write its two marginals as $f(x)=\int_OF(x,y)dS_y$, $g(y)=\int_DF(x,y)dS_x$, and $q=\int_Df=\int_Og$. Fix real $f_0,g_0$ on the patches with integral one. Then
+
+$$
+\widetilde F(x,y)=f(x)g_0(y)+f_0(x)[g(y)-qg_0(y)]
+\tag{40.1}
+$$
+
+has exactly the same two marginals as $F$. Since $Bh=\psi(a_h(x)+a_h(y))$, $\langle Bh,F\rangle=\langle Bh,\widetilde F\rangle$ for all $h\in X$. Each nonzero product in (40.1) can be written $b(f_1\otimes g_1)$ with each factor of physical $L^2$ norm one and finite known $b$; omit zero terms. These scalars are applied to recorded readings, so physical factors are never enlarged beyond their allowed norm.
+
+If known observation cutoffs are included in a chosen presentation, first choose fixed nonempty interior subpatches on which each is bounded away from zero. Apply the same compression to the uncut residue there, divide each requested factor by its cutoff, and then normalize in the original physical measure. Keep the resulting finite norm products in $b$. Theorem 39.2 holds on these subpatches. Thus this convention neither discards a control direction nor changes the scalar query count. In (34.3) itself no extra cutoff is required; a positive smooth control parametrization on the cap interior also represents all the smooth compactly supported truths used here.
+

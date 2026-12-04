@@ -1,0 +1,51 @@
+**Lemma 39.1 (Non-evenness in dimension six).** For $n=6$ the same non-evenness conclusion holds for every original admissible nonzero $\kappa$.
+
+*Proof.* Now $\nu=2$, $\Lambda=j_{2,1}^2$. Remove the artificial order poles by setting
+
+$$
+\begin{gathered}
+E_s(v,\rho)=\sum_{j=0}^\infty\frac{(-v\rho^2/4)^j}{j!\Gamma(s+j+1)},\qquad
+D_v(s)=E_s(v,1),\\
+W(s)=\int_0^1\rho^{2s+1}\phi(\rho)E_s(-\kappa,\rho)E_s(\Lambda,\rho)\,d\rho,
+\qquad H(s)=W(s)/D_{-\kappa}(s),\qquad A(s)=H(s)/D_\Lambda(s).
+\tag{39.1}
+\end{gathered}
+$$
+
+For $\operatorname{Re}s>-1$ this equals (36.1), since $E_s=U_s/\Gamma(s+1)$. The series is entire in $s,\rho^2$ by local normal convergence. Near $\rho=0$ write its numerator integrand without the Mellin power as
+$\phi(\rho)E_s(-\kappa,\rho)E_s(\Lambda,\rho)=w_0(s)+w_1(s)\rho^2+O(\rho^4)$.
+Subtract the first two terms in the integral and add $w_0(s)/(2s+2)+w_1(s)/(2s+4)$. The remainder integral is holomorphic on $\operatorname{Re}s>-3$. At $s=-1$, $w_0$ has a zero of order at least two from the two factors $1/\Gamma(s+1)$. At $s=-2$, every term of $w_1$ contains two reciprocal-Gamma zeros (from indices zero and one), so it too vanishes to order at least two. Hence both apparent Mellin poles are removable and $W$ is holomorphic on that larger half-plane. At $s=-2$ both added rational terms have value zero, as do the subtracted coefficients, so $W(-2)$ equals the ordinary convergent integral of the full integrand evaluated at $-2$.
+
+Reindexing the entire series gives
+
+$$
+E_{-2}(v,\rho)=\frac{v^2\rho^4}{16}E_2(v,\rho),\quad
+W(-2)=\frac{\kappa^2\Lambda^2}{256}W(2),\quad
+D_{-\kappa}(-2)=\frac{\kappa^2}{16}D_{-\kappa}(2).
+\tag{39.2}
+$$
+
+The original coercive gap $-\kappa<\Lambda$ makes $E_2(-\kappa,\rho)>0$ up to the boundary: for $-\kappa>0$ its first Bessel zero occurs beyond this radius, and for $-\kappa<0$ positivity follows from its positive series. Also $E_2(\Lambda,\rho)>0$ in the interior. Since $\phi>0$, $W(2)>0$ and $D_{-\kappa}(2)>0$. Nonzero $\kappa$ makes $D_{-\kappa}(-2)\ne0$. Consequently $H$ is holomorphic near $\pm2$ with
+
+$$
+H(2)\ne0,\qquad H(-2)=\frac{\Lambda^2}{16}H(2).
+\tag{39.3}
+$$
+
+If $A$ were even on the initial common strip, its meromorphic extension would be even on $|\operatorname{Re}s|<3$. Cross multiplication gives $H(s)D_\Lambda(-s)=H(-s)D_\Lambda(s)$. Both $D_\Lambda(2)$ and $D_\Lambda(-2)$ vanish. Differentiating at $2$ and using (39.3) therefore requires
+
+$$
+-D_\Lambda'(-2)=\frac{\Lambda^2}{16}D_\Lambda'(2),
+\tag{39.4}
+$$
+
+where primes denote differentiation in the order $s$. No simplicity in the order variable has been assumed. Put $k=\sqrt\Lambda=j_{2,1}$. The series for $J_s$ gives $D_\Lambda(s)=(2/k)^sJ_s(k)$, and DLMF [10.2.3](https://dlmf.nist.gov/10.2.E3) gives $J_{-s}(k)=\cos(\pi s)J_s(k)-\sin(\pi s)Y_s(k)$. Differentiation at $s=2$, using $J_2(k)=0$, yields instead
+
+$$
+-D_\Lambda'(-2)=\frac{\Lambda^2}{16}D_\Lambda'(2)
+                  -\pi(k/2)^2Y_2(k).
+\tag{39.5}
+$$
+
+The last term is nonzero: DLMF [10.5.2](https://dlmf.nist.gov/10.5.E2) gives the Bessel Wronskian $J_3(k)Y_2(k)-J_2(k)Y_3(k)=2/(\pi k)\ne0$. This contradicts (39.4). The proof covers negative $\kappa$ under exactly the original gap, and uses $\kappa\ne0$ at the precise division in (39.2).
+

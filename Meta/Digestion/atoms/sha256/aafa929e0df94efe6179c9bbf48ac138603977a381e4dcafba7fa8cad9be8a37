@@ -1,0 +1,42 @@
+**Lemma 37.1 (Support forces even spectral interpolation).** Suppose $h\in X$ and $a_h$ are supported in the original proper cap. For every axis $e$ in a fixed open neighborhood of the cap center, define $H_e,G_e$ by integrating $h,a_h$ respectively against the normalized complex zonal function $Z_s(\arccos(e\cdot\omega))$ with actual sphere measure. Then these transforms are even entire of exponential type at most $\theta_*<\pi$, and
+
+$$
+G_e(s)=A(s)H_e(s)\quad(\operatorname{Re}s>-1)
+\tag{37.1}
+$$
+
+as a meromorphic identity. In particular, if $A(s)-A(-s)$ is not the zero meromorphic function on $-1<\operatorname{Re}s<1$, then $h=0$.
+
+*Proof.* The original cap lies in a cap of radius $\theta_*<\pi$ about every $e$ in a small open neighborhood of its center. This auxiliary variation moves no experimental patch. For $\nu=(n-2)/2>0$, set
+
+$$
+Z_s(\theta)=\frac{2^\nu\Gamma(\nu+1/2)}{\sqrt\pi\Gamma(\nu)}
+(\sin\theta)^{1-2\nu}\int_0^\theta
+ (\cos u-\cos\theta)^{\nu-1}\cos(su)\,du.
+\tag{37.2}
+$$
+
+This is DLMF [14.12.1](https://dlmf.nist.gov/14.12.E1), with Ferrers degree $s-1/2$ and order $1/2-\nu$, multiplied by the appropriate power of $\sin\theta$ and normalized at zero. Directly, $Z_s(0)=1$ and it solves
+$Z_s''+(n-2)\cot\theta\,Z_s'+(s^2-\nu^2)Z_s=0$.
+Thus at $s=\ell+\nu$ it is $C_\ell^\nu(\cos\theta)/C_\ell^\nu(1)$. On $0\le\theta\le\theta_*$, $\cos u-\cos\theta$ is comparable to $\theta^2-u^2$; the kernel exponent $\nu-1>-1$ is integrable. The integral mass scales as $\theta^{2\nu-1}$ near zero, canceled by the displayed prefactor, and is uniformly bounded on this fixed interval. It follows that
+
+$$
+|H_e(s)|+|G_e(s)|\le C_e e^{\theta_*|\operatorname{Im}s|},\qquad
+H_e(-s)=H_e(s),\quad G_e(-s)=G_e(s).
+\tag{37.3}
+$$
+
+Normal convergence proves entire dependence. The addition formula gives at every real harmonic sample
+$H_e(\ell+\nu)=|S^{n-1}|(\Pi_\ell h)(e)/\dim\mathcal Y_\ell$, and the same nonzero factor for $G_e$. Lemma 36.1 therefore gives $G_e(\ell+\nu)=A(\ell+\nu)H_e(\ell+\nu)$ for $\ell\ge1$.
+
+Here are the sampling details. Choose $s_* =\ell_*+\nu$ far enough right that $A$ is bounded holomorphic on a neighborhood of $s_*+\{\operatorname{Re}z\ge0\}$. Then $F(z)=G_e(s_*+z)-A(s_*+z)H_e(s_*+z)$ is holomorphic there, vanishes at every nonnegative integer, and is bounded by $Ce^{\theta_*|\operatorname{Im}z|}$. The quotient $q(z)=F(z)/\sin\pi z$ has removable singularities at all integers in $\operatorname{Re}z>1/2$. It is bounded there: outside uniform small disks about the integers this follows from the sine bound, and on the disks from the maximum principle. On its boundary line,
+
+$$
+|q(1/2+iy)|\le Ce^{-(\pi-\theta_*)|y|}.
+\tag{37.4}
+$$
+
+A nonzero bounded holomorphic function on a half-plane has finite integral of the negative part of its boundary logarithm with harmonic-measure weight comparable to $(1+y^2)^{-1}$. To see this, conformally send a nonzero interior point to the center of the disk, divide the function by an upper bound, apply Jensen's inequality to its negative logarithm on circles, and use Fatou's lemma for the boundary values. Here the function extends across the boundary line, so its boundary values cause no ambiguity. Equation (37.4) would make that integral infinite, since $\pi-\theta_*>0$. Thus $q=0$, and $F=0$. Meromorphic continuation proves (37.1).
+
+On the common strip, evenness now gives $(A(s)-A(-s))H_e(s)=0$. If the meromorphic difference is nonzero, $H_e$ vanishes on an open set and hence identically. This argument does not divide by its degree-zero value, which is already zero. For each $\ell$, the addition formula then makes the analytic harmonic $\Pi_\ell h$ vanish on the open set of axes, hence everywhere on the connected sphere. Harmonic completeness gives $h=0$. The complex zonal functions are only proof devices; no complex physical probe has been introduced.
+

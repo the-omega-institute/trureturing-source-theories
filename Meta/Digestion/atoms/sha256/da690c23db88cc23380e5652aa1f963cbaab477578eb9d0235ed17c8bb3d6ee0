@@ -1,0 +1,4 @@
+**Theorem 39.2 (Injectivity of the physical ground simple residue).** For every instance (34.1), $B:X\to L^2(D\times O)$ in (35.1) is injective, as is its restriction to any fixed nonempty open observation subpatches.
+
+*Proof.* Lemma 36.1 makes both $h$ and $a_h$ supported in $K$ when $Bh=0$. Lemma 38.1 or Lemma 39.1 supplies non-evenness, and Lemma 37.1 gives $h=0$. The physical radius is restored by (34.5). This proves injectivity of the limiting residue; injectivity of every raw fixed-frequency operator is not needed for the next argument.
+

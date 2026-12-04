@@ -1,0 +1,32 @@
+**Lemma 38.1 (Odd boundary coefficient).** If $n\ne6$, then $A$ is not even on the common strip in Lemma 37.1, for either original admissible sign of $\kappa$.
+
+*Proof.* Put $x=-\log\rho$. For imaginary $s=iu$ of large modulus define
+
+$$
+F_s(x)=e^{-2x}\phi(e^{-x})
+\frac{U_s(-\kappa,e^{-x})U_s(\Lambda,e^{-x})}
+     {U_s(-\kappa,1)U_s(\Lambda,1)},\qquad
+A(s)=\int_0^\infty e^{-2sx}F_s(x)\,dx.
+\tag{38.1}
+$$
+
+The inequality $|(s+1)_j|\ge|s|^j$ bounds the series and each fixed $x$ derivative. Uniformly on $x\ge0$, $U_s(v,e^{-x})=1+O(|s|^{-1})$ and its positive derivatives through order four are $O(|s|^{-1})$. The boundary denominators are nonzero for these $s$. The function $F_s$ and its first four derivatives are uniformly integrable and tend to zero at infinity, using the factor $e^{-2x}$ and the smooth radial ground state. The normalized $U$ product equals one at $x=0$ and its first derivative is $O(|s|^{-1})$.
+
+The radial equation and $\phi(1)=0$, $\phi'(1)=-c$ give $\phi''(1)=(n-1)c$. Thus
+
+$$
+F_s(0)=0,\qquad F_s'(0)=c,\qquad
+F_s''(0)=(n-6)c+O(|s|^{-1}).
+\tag{38.2}
+$$
+
+Indeed the second derivative of $\phi(e^{-x})$ at zero is $(n-2)c$, and $e^{-2x}$ contributes $-4c$. Four integrations by parts, justified by the uniform integrable derivatives, give
+
+$$
+A(s)=\frac{c}{(2s)^2}+\frac{(n-6)c}{(2s)^3}+O(|s|^{-4}),
+\qquad s=\pm iu,\quad |u|\longrightarrow\infty.
+\tag{38.3}
+$$
+
+The bounded third boundary derivative and the fourth-derivative integral are both included in the last remainder. The leading even term cancels in $A(iu)-A(-iu)$; its cubic term is nonzero for $n\ne6$. These points lie in the common meromorphic strip, proving the claim without any assumption on low-order eigenvalue poles.
+

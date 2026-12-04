@@ -1,0 +1,23 @@
+**Theorem 34.1 (Sharp raw ground-resonance minimax risk).** For every fixed instance (34.1) and fixed $r,M,\sigma>0$, there are $c,C,m_0>0$ such that for $m\ge m_0$,
+
+$$
+cM^2m^{-2r/(n-1)}\ \le\
+\inf_{\mathcal A_m,\widehat h}\ \sup_{h\in\mathcal H_r(M)}
+   \mathbb E_h\|\widehat h-h\|_{L^2(dS)}^2
+\ \le\ CM^2m^{-2r/(n-1)}.
+\tag{34.4}
+$$
+
+The infimum allows every predictable strategy in (34.3), including private randomization. The upper uses a deterministic design, one common permissible frequency $\mu_m$ for all its readings, and at most two normalized real product probes per recovered harmonic coefficient. All constants and $\mu_m$ may depend on the known fixed instance and budgets. There is no assertion uniform in varying dimension, spectral gap, geometry or $M/\sigma$. Sections 35–42 prove the theorem. No raw query at $\mu=\Lambda_R$ is defined.
+
+The radius reduction used only in the injectivity proof is harmless but has definite physical factors. Under $Z=R\zeta$, set $\bar\mu=R^2\mu$, $\bar\kappa=R^2\kappa$, $\bar\lambda_0=R^2\lambda_0$ and $\bar h(\omega)=R^{d/2}h(R\omega)$, with the same unitary boundary transform for $f,g$. Then
+
+$$
+P^R_\mu(R\zeta,R\omega)=R^{1-n}P^1_{\bar\mu}(\zeta,\omega),\qquad
+\langle T^R_\mu h,f\otimes g\rangle
+ =R^{-(n+1)/2}\langle T^1_{\bar\mu}\bar h,\bar f\otimes\bar g\rangle.
+\tag{34.5}
+$$
+
+The loss is unchanged by the unitary map and the Sobolev norms are equivalent for fixed $R$. If readings are expressed in unit-ball coordinates, their variance changes only by the fixed radius factor $R^{n+1}$. In the statistical proof below all queries and noise remain physical as in (34.3).
+

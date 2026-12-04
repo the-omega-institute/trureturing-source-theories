@@ -1,0 +1,31 @@
+Ground-resonance polynomial risk in every dimension n>=3
+
+The proof of the three-dimensional theorem in proof.txt extends to the actual ball in all dimensions n>=3 for all original admissible nonzero lambda_0, with squared risk of order M^2 m^(-2r/(n-1)). The only new work is injectivity of the physical simple residue. The statistical realization counts O(L^(n-1)) spherical harmonics and the noiseless lower uses disjoint real mean-zero bumps with width comparable to m^(-1/(n-1)).
+
+Let nu=(n-2)/2, Lambda=j_(nu,1)^2 on the unit ball, and kappa=4 lambda_0/(n-2). Let phi be the radial positive first Dirichlet eigenfunction with c=-phi'(1)>0. The ground normal derivative is a nonzero constant and the double residue vanishes by the same rotation argument. The radial multiplier A(s) in proof.txt has exactly the same formula for s=l+nu, since 2l+n-1=2s+1. All large right-half-plane estimates and the bounded L2 multiplier argument apply with these indices. The meromorphic formula using U_s is valid at least on Re s>-1 and is invariant under complex conjugation.
+
+For every proper angular support theta<=theta_*<pi, the normalized zonal test is now the even entire function
+ Z_s(theta)=c_n (sin theta)^(1-2nu) int_0^theta (cos u-cos theta)^(nu-1) cos(su) d u.
+Here c_n is independent of s and chosen from Z_s(0)=1. This is the Mehler–Dirichlet formula DLMF 14.12.1 at Ferrers degree s-1/2 and order 1/2-nu, multiplied by (sin theta)^(1/2-nu). It solves the angular equation f''+(n-2)cot(theta) f'+(s^2-nu^2)f=0, so at s=l+nu it is the normalized Gegenbauer zonal harmonic. For theta<=theta_* the integral kernel is bounded in mass after multiplication by (sin theta)^(1-2nu) because cos u-cos theta is comparable to theta^2-u^2 and the integral scales as theta^(2nu-1). The exponent nu-1 is >-1. Thus the transforms supported in a proper cap still have type theta_*<pi. Apply exactly the half-plane sampling proof in proof.txt after shifting by a sufficiently large s_*=l_*+nu. If B(h)=0, analyticity on the connected complement implies a_h vanishes there. For the resulting supported transforms G_e=A H_e, evenness would force H_e=0 whenever A is not even on the common meromorphic strip. It remains to check this for all admissible parameters.
+
+For n differing from 6, use the imaginary axis, which eliminates any need to follow low-order eigenvalue poles. Write x=-log rho, D=2s and
+ F_s(x)=e^(-2x) phi(e^(-x)) U_s(-kappa,e^(-x)) U_s(Lambda,e^(-x))
+                              /[U_s(-kappa,1)U_s(Lambda,1)].
+Then A(s)=int_0^infty exp(-D x) F_s(x) dx. For |Im s| large on the imaginary axis, |(s+1)_j|>=|s|^j. The series and each fixed x derivative converge uniformly, U_s(v,e^(-x))=1+O(|s|^(-1)), its derivatives of positive fixed order are O(|s|^(-1)), and the boundary denominators are invertible. F_s and its first four derivatives are uniformly integrable because phi is smooth radial to rho=0 and the factor e^(-2x) controls the tail. All derivative boundary terms at infinity vanish. The product of the two normalized U's equals 1 at x=0 and its first derivative is O(|s|^(-1)). The radial ground-state equation at rho=1 gives phi''(1)=(n-1)c. Therefore F_s(0)=0, F_s'(0)=c, and F_s''(0)=(n-6)c+O(|s|^(-1)): indeed the second derivative of phi(e^(-x)) at zero is phi''(1)+phi'(1)=(n-2)c, and e^(-2x) contributes -4c. Four integrations by parts yield
+ A(s)=c/(2s)^2+(n-6)c/(2s)^3+O(|s|^(-4)).
+At s=iu and s=-iu the leading even term cancels from the difference and the next term is nonzero for large u. This proves A is non-even in the common strip.
+
+For n=6, nu=2 and an exact order reflection at the ground eigenvalue avoids a possible vanishing higher boundary coefficient. Define
+ E_s(v,rho)=sum_(j>=0) (-v rho^2/4)^j/[j! Gamma(s+j+1)].
+For Re s>-1 use E in place of U in the quotient A(s). The function E is entire in s and rho^2 by termwise convergence on compact sets. The numerator W(s)=int_0^1 rho^(2s+1) phi(rho) E_s(-kappa,rho) E_s(Lambda,rho) d rho continues holomorphically at least to Re s>-3. Indeed write phi(rho) E_s(-kappa,rho) E_s(Lambda,rho)=w_0(s)+w_1(s)rho^2+O(rho^4) locally uniformly in s. Subtract these two terms under the integral, then add w_0(s)/(2s+2)+w_1(s)/(2s+4). The constant coefficient at s=-1 vanishes to order >=2 from the two factors 1/Gamma(s+1). The coefficient of rho^2 at s=-2 vanishes to order >=2 because Gamma(s+1)^(-1) and Gamma(s+2)^(-1) both vanish there and each term contains two coefficients from E. Thus these apparent poles are removable. At s=-2 both subtracted values vanish, both rational terms have value zero, and W(-2) is the ordinary convergent integral evaluating the full product at s=-2.
+
+The series gives E_(-2)(v,rho)=(v^2 rho^4/16) E_2(v,rho). Write D_v(s)=E_s(v,1) and H(s)=W(s)/D_(-kappa)(s). The original gap and nonzero kappa imply D_(-kappa)(2) and D_(-kappa)(-2) are nonzero. Also W(2)>0, since each radial first-mode solution before boundary normalization has positive sign on the interior. Thus H(2) is nonzero and H(-2)=(Lambda^2/16)H(2). Both D_Lambda(2) and D_Lambda(-2) are zero. If A(s)=A(-s) on the common meromorphic strip, the identity continues to neighborhoods of s=2 by the just-proved quotient extension. Cross multiplication and differentiation at 2 would give
+ -D_Lambda'(-2)=(Lambda^2/16) D_Lambda'(2).
+Let k=sqrt(Lambda) and primes on D refer to differentiation in s. The standard Bessel order relation is
+ J_(-s)(k)=cos(pi s)J_s(k)-sin(pi s)Y_s(k),
+ D_Lambda(s)=(2/k)^s J_s(k).
+Differentiate at s=2 using J_2(k)=0. It gives
+ -D_Lambda'(-2)=(Lambda^2/16) D_Lambda'(2) - pi(k/2)^2 Y_2(k).
+The last term is nonzero by the Bessel Wronskian at a positive zero of J_2. The required identity is impossible. This proves non-evenness for n=6 including any admissible negative kappa.
+
+The same zonal projection uniqueness in proof.txt therefore proves injectivity with the original control and observation caps in every dimension. The coefficients of the simple-pole channel are well defined in L2, no post-seed control choices enter, and the can-select-arbitrarily-small-gap model has the claimed polynomial statistical rate. This settles the first isolated resonance with unrestricted raw gain in that model. Quantified minimum gap for the polynomial upper and higher eigenspaces are further targets.
