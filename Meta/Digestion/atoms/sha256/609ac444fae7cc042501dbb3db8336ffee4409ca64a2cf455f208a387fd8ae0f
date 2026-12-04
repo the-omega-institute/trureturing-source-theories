@@ -1,0 +1,4 @@
+## 190. Loss-scale localization with arbitrary label-correlated reference states
+
+The bounded-core localization of §187 extends to a reference with arbitrary quantum conditional states correlated with the classical environment label. The conditional references may be mutually noncommuting, have different ranks, and have positive eigenvalues tending to zero. No comparison with a common density is assumed. This is an ordinary finite-dimensional theorem; no Lean verification or literature-priority claim is asserted. Logarithms are natural, trace norms are full, and inverses are support inverses.
+
