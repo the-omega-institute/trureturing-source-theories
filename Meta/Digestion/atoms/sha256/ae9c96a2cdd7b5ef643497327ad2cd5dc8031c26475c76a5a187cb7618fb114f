@@ -10,7 +10,7 @@ $$
 $$
 It uses the signed spectral lower bound of Theorem 65.1, the complementary $E\ge4u$ branch of Theorem 65.2, and the exact $E/u$ bins between $2$ and $4$. The respective accepted cold boxes have 56, 392 and 380 cells.
 
-In the full cover, a closed tile entirely inside a certified cold sector uses its all-energy bound. Other tiles use the scalar floor from §62 and the finite warm correction $\theta s(1-s)v/50$ throughout the union of the closed regions of Theorems 64.1 and 67.1. The split endpoints include the boundaries of all four spectrum and coherence conditions. Every tile is checked by exact rational inequalities, including when the gain is zero on complementary tiles. The argument for $s=0$, $s\ge23/1000$ and $E>1/3$ is the one in Theorem 66.1 and has the same margin. The complete calculation covers 1,294 closed spectrum cells and 23,955 coherence tiles.
+In the full cover, a closed tile entirely inside a certified cold sector uses its all-energy bound. Other tiles use the scalar floor from §62 and a finite warm correction proportional to $\theta s(1-s)v$. Its coefficient is $49/2304$ on the closed region of Theorem 64.1, by its final estimate, and $1/50$ on the additional region of Theorem 67.1. The split endpoints include the boundaries of all four spectrum and coherence conditions. Every tile is checked by exact rational inequalities, including when the gain is zero on complementary tiles. The argument for $s=0$, $s\ge23/1000$ and $E>1/3$ is the one in Theorem 66.1 and has the same margin. The complete calculation covers 1,294 closed spectrum cells and 23,955 coherence tiles.
 
 ### 67.1. Exact rational replay
 
