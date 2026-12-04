@@ -1,0 +1,324 @@
+INDEPENDENT REVIEW — STRICT INTERMEDIATE TWO-SIDED PHYSICAL O(2) MPS FLOOR
+4 December 2026. Verdict: APPROVE, within the precise scope below.
+
+The analytic extension in ../proof.txt is valid. In particular, the
+projected-image angle needed for its trace-product improvement follows
+from the actual endpoint-preserving tensor construction, not just from
+the previously recorded norm of an overlap through a projection. The
+four virtual projections then give the original, coherent spectral floor
+bound. The explicit positive improvement is relative to the already
+optimized section-36 threshold s_*, using the same p and kappa.
+
+This approves an ordinary analytic partial result, its exact finite-supply
+estimates, and its stated physical risk consequence. It does not certify
+that a residual band exists for any particular numerical h, prove that
+every such band closes, identify an exact floor/minimax exponent in the
+remaining range, establish literature priority, or constitute Lean or
+official acceptance.
+
+1. Inputs and source identity
+
+Reviewed ../proof.txt, SHA-256
+ddb3630d3f9e12329c9228dfb2edb58c57a5933b50b8f20d5c80d06ccba563ae,
+and the exact ../verify.py, SHA-256
+03830e2eb3a5943ce165420bdaef59d7badf5d242df7abec59d61a5279feff2c.
+
+Read canonical sections 13, 15, 17, 19, 35, 36, and the relevant physical
+POVM/integration statements in sections 14, 16 and 20, of
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/
+STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md
+at exact commit b223ffd66948b78d89859f41b36f941ae2ca4885. Read-only git
+show used GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. Its bytes equal
+the actual source file, with SHA-256
+3de16b14b37a8bcf5d15268e5b7bc70723694d1cc9e40c95969dc16acd4454a7.
+No network or Git mutation was used. The sibling section-36 append and
+the continuum-tilt proof were also consulted for provenance and scope.
+
+The model is exactly the stationary three-state column-transition model
+M(W,delta)=P+rQ+r(uv^t+delta vu^t), r=1/75, delta=0,h, with fixed
+0<h<=1, both full physical O(2) classes, and one shared frame within
+each hypothesis. The two Borel probability priors are independent and
+can be atomic, singular or supply-dependent. At h=1 the alternative
+orientation labels are pushed forward to the single physical circle.
+The supply consists of B genuinely independent stationary blocks, of
+positive integer lengths summing to T. No h=h_T limit is approved.
+
+2. Actual endpoint blocks and projected principal angles
+
+Here is an explicit reconstruction of the geometry used in proof (3).
+For a true block ell=7n+r, let c_0=j,c_1,...,c_n be its window cut
+vertices and i its final endpoint. In its fixed-cut physical component,
+the original vector equals a tensor product of normalized seven-edge
+bridges and the normalized remainder, multiplied by
+
+  sqrt[(1/3) product_{t=0}^{n-1}(M^7)_{c_{t+1},c_t}
+                   (M^r)_{i,c_n}].
+
+For r=0 use the identity transition and a unit remainder. Squared
+coefficients are the actual Markov cut law. There is exactly one factor
+1/3 per true block, and no stationary restart at internal cuts. Distinct
+cut tuples are orthogonal physical word spaces. Local bridge projections
+preserve the two endpoints, so that outcome patterns are also orthogonal
+inside every original true endpoint tuple.
+
+For the intersection scheme, if I=S_0 intersection S_h, the informative
+image of S_delta is exactly S_delta intersection I-perp. The product of
+its two class projectors has norm at most the canonical k(h). The other
+image lies in I and costs at most one.
+
+For the plane scheme, in each separate witness plane with orthogonal
+vectors u,v and squared norms S,V, its projected class vectors are scalar
+multiples of C_delta u/S+(1-C_delta)v/V. Their normal is
+(1-C_delta)u-C_delta v. Thus the entire projected class, including both
+orientations and all frames, lies on the indicated fixed line. Its
+principal cosine is the one in sections 19/35/36. Disjoint planes must
+be kept as separate outcomes, as the author does; their complement costs
+at most one. Choose the scheme that supplies kappa=min(k,k_plane).
+
+For each cut tuple and outcome pattern, enlarge the class image to the
+tensor product of its local class images and the full remainder space.
+If the pattern has k informative positions, the product of these two
+tensor-product projectors has norm at most kappa^k. Taking orthogonal
+direct sums over the selected cuts and patterns preserves the largest
+such norm. Consequently, for R selecting only X>=vN, there are actual
+orthogonal projectors L_0,L_h <= R with
+
+  R ran(A) subset ran(L_0), R ran(C) subset ran(L_h),
+  ||L_0 L_h|| <= kappa^(vN).
+
+The shared-frame constraint only restricts the span inside this enlarged
+space. Passing to any prior integral preserves containment. This proves
+the stronger projected-space assertion, including normalized projected
+vectors. The weaker inequality ||P_A R P_C||<=kappa^(vN) alone would
+not have justified an angle factor on projected trace products.
+
+3. All three spectral inequalities retain the original eigenvalues
+
+For an orthogonal R satisfying the preceding projected-space hypothesis
+with overlap epsilon, set a_R=Tr(AR), c_R=Tr(CR), and
+
+  F_R(q)=sum_{z,i,j} lambda_i mu_j q^2
+           |<a_i,R b_j>|^2/(lambda_i+mu_j+q)^2.
+
+All lambda_i,mu_j are the original positive eigenvalues with their
+original endpoint masses. The same q is used in every block.
+
+First, <a_i,Rb_j>=<Ra_i,Rb_j>, and the projected angle gives
+|<Ra_i,Rb_j>|^2<=epsilon^2 ||Ra_i||^2 ||Rb_j||^2. Dropping the floor
+factor proves F_R<=epsilon^2 a_R c_R: the sum of endpoint-wise trace
+products is at most the global trace product.
+
+Second, ||P_A R P_C||<=epsilon. Its rank is at most
+r_*=min(rank A,rank C), including the direct sum over original endpoint
+blocks. Using lambda mu/(lambda+mu+q)^2<=1/4 gives
+F_R<=epsilon^2 q^2 r_*/4.
+
+Third, R P_C R is a positive contraction supported in ran(L_h), hence
+R P_C R<=L_h. For each Ra_i in ran(L_0),
+
+  sum_j |<Ra_i,Rb_j>|^2
+    <= ||L_h Ra_i||^2 <= epsilon^2 ||Ra_i||^2.
+
+Combine this with q mu/(lambda+mu+q)^2<=1/4 and then interchange A,C.
+It gives F_R<=epsilon^2 q min(a_R,c_R)/4. Thus proof (4) is correct in
+all three terms, including kernels, repeated eigenvalues, complex
+operators and noncommuting R,A,C. No compressed eigenvalue is used.
+
+4. Physical tails, coherent triangle and finite-supply overhead
+
+The inherited p is exactly 2099675017496/48944091796875, not the older
+section-35 value. Lemma 36.1 bounds every column sum of the fixed-frame
+marked transfer H_xi by 1-p+p xi. Actual remainder transfers are
+stochastic and every true block has one uniform initial distribution.
+Thus E_M xi^X <= (1-p+p xi)^N with N=sum floor(ell_b/7), before either
+prior average. Chernoff at xi=t(1-p)/(p(1-t)) proves the strict event
+Pr_M(X<tN)<=exp[-7N d(t)]. No independence after prior averaging is
+assumed.
+
+The author's four bins are disjoint and exhaustive at integer X with
+their literal strict upper inequalities. Their first three traces are
+bounded by exp[-7N d(alpha)], exp[-7N d(beta)], exp[-7N d(chi)]. Their
+angle factors are 1, kappa^(alpha N), kappa^(beta N), kappa^(chi N).
+The original global mixture ranks are bounded by
+D_T=9^B binom(T+8,8), since a legal coordinate depends on the frame
+through nine aggregate directed-edge counts. This is a coherent span
+argument and introduces no count measurement.
+
+Apply the Euclidean triangle to the four arrays with the SAME weights
+sqrt(lambda_i mu_j)q/(lambda_i+mu_j+q). It gives exactly proof (6):
+
+  sqrt F_S(q) <= e^[-7N d(alpha)]
+      + kappa^(alpha N)e^[-7N d(beta)]
+      + kappa^(beta N)e^[-7N d(chi)]
+      + (q sqrt(D_T)/2)kappa^(chi N).
+
+No pinching channel is applied to either mixture. The original spectral
+denominators stay fixed across the four arrays. The sibling physical
+two-projection measurement obstruction therefore does not apply.
+
+For q=e^(-sT), write eta=T-7N, 0<=eta<=6B, g(t)=A_kappa t and
+A_kappa=-2 log(kappa)/7. The four squared terms have rates
+2d(alpha), g(alpha)+2d(beta), g(beta)+2d(chi), 2s+g(chi), with boundary
+corrections respectively eta times the same expressions after removing
+2s from the last. The displayed H in the proof dominates all four
+correction coefficients, and H<=A_kappa+2d(0). Thus (sum y_l)^2<=4 sum
+y_l^2 proves (8) with its literal 12+D_T and exp(eta H).
+
+These are exact bounds for EVERY finite supply and all q>0 in (6), and
+all s>=0 in (8). At N=0 the first three bins are empty and R_3 is the
+identity on the legal space, so there is no small-supply exception.
+log(12+D_T)<=log 13+B log 9+8 log(T+8) supplies the claimed uniform
+O_h(B+log(T+1)) overhead. It is sublinear for B=o(T), including B=1;
+it cannot be discarded for a positive-density supply.
+
+5. Strict improvement of the already optimized s_*
+
+For s_*>0, canonical Theorem 36.2 gives 0<s_*<E and, with
+beta=(E-s_*)/A_kappa, gives 0<beta<p,
+
+  2d(beta)=E+s_*, g(beta)=E-s_*.
+
+Since d(beta)>s_*>0 and d is strictly decreasing to zero, there is a
+unique tau in (beta,p) with d(tau)=s_*. The proposed choices
+
+  alpha=beta/2, chi=(beta+tau)/2,
+  G=g(chi)-g(beta)>0, delta_h=min(s_*/2,G/2)>0
+
+indeed obey 0<alpha<beta<chi<p. At s=s_* the excesses of the first
+three rates over E+s_* are exactly
+
+  gamma_0=2[d(alpha)-d(beta)]>0,
+  gamma_1=g(alpha)>0,
+  gamma_2=2[d(chi)-s_*]>0.
+
+Decreasing s increases those excesses. For the fourth, on the full
+closed interval s_* - delta_h <= s <= s_*, its excess is
+s-s_*+G >= G/2. Therefore gamma_h=min(gamma_0,gamma_1,gamma_2,G/2)>0
+works uniformly on that interval, and proof (14) holds literally:
+
+  F_S(e^(-sT)) <= (12+D_T) exp(6BH)
+                         exp[-(E+s+gamma_h)T].
+
+This uses the same E,p,kappa as the optimized section-36 result. It is
+not merely an improvement over a chosen unoptimized cut in section 19
+or 35. For every fixed h with s_*>0 the upper threshold is strictly
+lowered. If c_h<s_* then
+max(c_h,s_*-delta_h)<s<s_* is a nonempty newly covered open interval,
+regardless of the unknown numerical sizes of these constants. No
+claim that c_h<s_* occurs for a particular h has been established here.
+If s_*=0 the canonical result already covers every positive s.
+
+The same bound holds for W_S(q)=sum_{lambda_i+mu_j<=q}w_ij with an
+extra factor four, including equality at the cutoff.
+
+6. Square-root POVM integral and strict comparison of risk guarantees
+
+Let m=min(gamma_0,gamma_1,gamma_2). From the same triangle bound,
+globally for q>0 one may take F(q)<=L+H_1 q^2 with literal coefficients
+
+  L=4e^[-14N d(alpha)]
+    +4kappa^(2alpha N)e^[-14N d(beta)]
+    +4kappa^(2beta N)e^[-14N d(chi)],
+  H_1=D_T kappa^(2chi N).
+
+Their rates are at least E+s_*+m and g(chi)=E-s_*+G, with the stated
+uniform overhead. On [q_*,1], q_*=exp(-s_*T), section 15 gives the
+arbitrary-prior bound F<=Uq+R with rates E and E+c_h. This use is
+legitimate for B=o(T), hence eventually B<=beta_h T. Combining the two
+bounds gives F<=Uq+L+min(R,H_1q^2). The first two integrals against
+dq/q^2 cost U s_* T and at most L/q_*, of rates at least E. The exact
+positive-axis integral of the minimum is 2sqrt(R H_1).
+
+Below q_*, on [exp(-ET),q_*], the section-36 floor bound is uniform in
+its exponent parameter and integrates to rate E with a factor at most
+ET. Below exp(-ET) the original rank bound D_T q^2/4 integrates to
+D_T exp(-ET)/4. Above 1 the physical transfer bound
+F<=Tr(AC)<=4^(-B)exp(-ET) suffices. These pieces prove proof (16):
+
+  K_S=integral_0^infinity F_S(q)dq/q^2
+     <= exp[-T min{E,(2E+c_h-s_*+G)/2}
+                         +O_h(B+log(T+1))].
+
+This strictly improves the prior section-36 guaranteed exponent
+min{E,(2E+c_h-s_*)/2} whenever it was below E. This is a guarantee, not
+an asserted exact value when below E. The grouped square-root effects
+(A+C)^(-1/2)A(A+C)^(-1/2) and its complement on the original supplied
+edges are unchanged. Canonical Proposition 14.1 gives Bayes error
+<=4K for any two priors. For the two physical Haar priors its Loewner
+comparison gives worst conditional error <=C_h(T+1)K. If
+c_h-s_*+G>=0, this guarantee reaches the pair benchmark; that condition
+has not been proved for all h. There is no extra premeasurement.
+
+7. Exact verifier audit and independent replay
+
+The exact verify.py was executed unchanged with runpy, keeping its
+original __file__ and therefore its original input paths. Only its final
+Path.write_text request for the author's verification.json was
+intercepted and redirected to independent/exact-fixture-replay.json.
+All six pre-existing author top-level files were hashed before and
+after, and all hashes were unchanged. No author output was overwritten.
+
+The replay passed every assertion. Its computed fields and every source
+hash value agree with the author's verification.json. The only JSON
+difference is that the proof/checker hash-map keys now reflect their
+relocated research paths rather than the original author runner paths.
+
+The section-36 p calculation is exact rational arithmetic. Both plane
+cosine identities are checked at h=1. The 5-dimensional example has
+positive rank-two states and a projection noncommuting with both. Its
+projected images have exact squared principal cosine 9/25. The
+Sylvester solver correctly implements A Y+Y C+qY=Q on the ORIGINAL
+states, and q^2 Tr(A Y C Y^t) is exactly the floor with original spectra,
+including zero modes. The coherent triangle assertion is the correct
+upper triangle inequality; it does not evaluate a pinched experiment.
+
+Supplemental exact checks verified the image containments, the identity
+L_0 L_h L_0=(9/25)L_0, noncommutativity of A with C, and each of the
+three inequalities separately. A two-endpoint-block example used null
+masses (1/5,4/5), alternative masses (2/3,1/3), and one common q=1/7;
+all three bounds also passed without separately normalizing the blocks.
+Its rational outputs and the immutable-input hashes are retained in
+replay-record.json.
+
+These fixtures are finite corroboration. They are not numerical evidence
+for all h, all T, continuum priors, or a strictly positive interval.
+Those claims rest on the analytic arguments in paragraphs 2–6 above.
+No physical path-space enumeration was newly run in this review; the
+local bridge identities and witness construction were checked against
+the pinned canonical derivation. No numerical value for E, kappa, s_*,
+c_h, delta_h or gamma_h is claimed by the replay.
+
+8. Precise approved scope, remaining band and retention
+
+Approved: proof (3), all three parts of (4), coherent (6), exact finite
+supply (8)/(14), the explicit strict interval (11)–(15), its cumulative
+floor consequence, and risk (16), for the physical model and priors
+specified above. Asymptotic rates with negligible boundary cost require
+B=o(T). Constants may depend on fixed h and the canonical local scheme;
+they are uniform in both priors, the finite supply and s in the stated
+new interval. No compressed-state or normalized-sector denominator,
+angular grid, inverse-Gram estimate, iid substitution, physical count
+measurement, or new stationary restart has been introduced.
+
+Combining this result with section 15 through s=c_h and canonical
+section 36 above s_* gives the target E+s for all s>=s_*-delta_h as
+well as 0<=s<=c_h. The only possibly unresolved floor interval after
+these approved estimates is
+
+                     c_h < s < s_*-delta_h,
+
+when nonempty. Both endpoints are covered. If s_*-delta_h<=c_h, these
+particular estimates cover all s>=0. If s_*=0, canonical coverage
+already does so. No assertion that either favorable comparison holds
+for every physical h is made. A matching exact Haar floor exponent,
+full unconditional pair-exponent minimax theorem, or an actual physical
+obstruction on the remaining same-supply band remains unproved here.
+
+Only durable audit evidence was written in this independent directory
+and the explicitly designated runner attempt directory. No agent was
+spawned, no concurrent/background research job was started, and no
+network, external service write, repository mutation, Lean process,
+worktree or disposable research tree was used. Audit and exact replay
+artifacts are intentionally retained. There are no disposable materials
+or worktrees to clean up; result/sentinel temporary files are consumed
+by their required atomic renames.

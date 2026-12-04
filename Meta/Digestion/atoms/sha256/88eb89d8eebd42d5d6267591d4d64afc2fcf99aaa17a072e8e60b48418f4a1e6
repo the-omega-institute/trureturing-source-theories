@@ -1,0 +1,40 @@
+**Theorem 39.2 (Two tilted rates and the sufficient full-band criterion).** Put
+
+$$
+\begin{aligned}
+ Z_1&=1-p+p\kappa,\qquad v_1=\frac{p\kappa}{Z_1},\qquad
+ C_1=-\frac27\log Z_1,\\
+ Z_2&=1-p+p\kappa^2,\qquad v_2=\frac{p\kappa^2}{Z_2},\qquad
+ C_2=-\frac17\log Z_2.
+\end{aligned}
+$$
+
+For $0\le s\le d(0)$ define $v_s\in[0,p]$ by $d(v_s)=s$, including $v_0=p$ and $v_{d(0)}=0$. Then
+
+$$
+ \mathcal L(s)=
+ \begin{cases}
+ C_1,&0\le s\le d(v_1),\\
+ g(v_s)+2s,&d(v_1)\le s\le d(0),\\
+ 2s,&s\ge d(0).
+ \end{cases}
+ \qquad
+ \inf_{s\ge0}\{\mathcal L(s)-s\}=C_2.
+\tag{39.3}
+$$
+
+Consequently $C_2\ge E$ is the exact all-$s$ test for this envelope to certify $\mathcal L(s)\ge E+s$, and is a sufficient condition for the desired physical floor bound for every $s\ge0$ on $B=o(T)$ supplies. No comparison between the actual physical $C_2(h)$ and $E_{\rm pair}(h)$ for all $h$ is established here.
+
+*Proof.* For $0\le s<d(0)$, the minimum over $v\ge v_s$ is attained at $v_s$, and the values from either branch agree there. Thus $\mathcal L(s)=\min_{0\le v\le v_s}(g(v)+2d(v))$. The exact entropy completions on $[0,p]$ are
+
+$$
+\begin{aligned}
+ g(v)+2d(v)&=\frac27\{D_{\rm Ber}(v\|v_1)-\log Z_1\},\\
+ g(v)+d(v)&=\frac17\{D_{\rm Ber}(v\|v_2)-\log Z_2\}.
+\end{aligned}
+$$
+
+The first unique minimizer is $v_1$; restricting to $[0,v_s]$ gives the first two pieces. For $s\ge d(0)$ the maximum is $2s$ everywhere, so $v=0$ gives the third. The joins agree. Also $0<v_2<v_1<p$. On the first piece $\mathcal L(s)-s$ decreases to $g(v_1)+d(v_1)$; on the middle piece it is $g(v_s)+d(v_s)$ with $v_s$ ranging over $[0,v_1]$, which contains $v_2$; on the last it is $s\ge d(0)>C_2$. The second completion therefore proves the infimum, attained at $s=d(v_2)$. The clipped region $v\ge p$ does not lower these minima because $g$ is increasing. $\square$
+
+For every fixed $0<\alpha<\beta<\chi<p$, the four-bin decay rate $J(s)$ in §37 satisfies $\mathcal L(s)\ge J(s)$. On the successive bins, increasing $g$, decreasing clipped $d$, and the retained branch of the maximum give the lower bounds $2d(\alpha)$, $g(\alpha)+2d(\beta)$, $g(\beta)+2d(\chi)$ and $2s+g(\chi)$. Thus all four-bin exponent guarantees, including §38, can be retained. A nondegenerate bin containing a minimizer in its interior incurs strict loss in its left-end $g$ estimate; no uniform strictness at boundary minimizers is asserted. This comparison concerns decay exponents. The $(N+1)^2$ prefactor need not give a smaller numerical bound than the four-bin formula at every finite $T$.
+

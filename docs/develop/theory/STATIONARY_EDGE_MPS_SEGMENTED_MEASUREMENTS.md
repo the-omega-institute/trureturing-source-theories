@@ -2486,3 +2486,366 @@ The grouped square-root measurement on the original supplied edges achieves this
 To integrate, put $q_*=e^{-s_*T}$. On $[e^{-ET},q_*]$ Theorem 36.2 gives $F_{\mathcal S}(q)\le e^{-ET+O_h(B+\log(T+1))}q$. Below $e^{-ET}$ use $D_Tq^2/4$, and above $1$ use the unweighted transfer estimate. These integrals against $dq/q^2$ cost at most $e^{-ET+O_h(B+\log(T+1))}$. If $s_*>0$, use $t=u(s_*)$ on $[q_*,1]$. The squared-tail term is at most $L_-$ of rate $2d(t)=E+s_*$ and the high term is $Hq^2$ with $H$ of rate $g(t)=E-s_*$. Equation (15.1) on the same interval bounds $F_{\mathcal S}(q)$ by $Uq+R$, with $U$ of rate $E$ and $R$ of rate $E+c_h$. Thus $F_{\mathcal S}(q)\le Uq+L_-+\min(R,Hq^2)$. The integrals of the first two terms cost at most $e^{-ET+O_h(B+\log(T+1))}$. The last integral is bounded by $2\sqrt{RH}$, its integral over $(0,\infty)$. This proves (36.2) using (16.1). For $s_*=0$ the interval $[q_*,1]$ has zero length and the other intervals already give rate $E$. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 37. Projected class angles in the original coherent Gram floor
+
+This extension starts after §36 at source commit `b223ffd66948b78d89859f41b36f941ae2ca4885`. Retain the physical model, both complete $O(2)$ frame classes, and all normalization conventions of §§1, 15 and 35. Fix $0<h\le1$, independently of $T$. Under each hypothesis one frame is shared across the entire supply; the two frame probability priors are independent and may be atomic, singular or supply-dependent. At $h=1$ the alternative orientation labels are pushed forward to their single physical circle. The supply consists of $B$ genuinely independent stationary blocks of positive integer lengths $\ell_b$, with $T=\sum_b\ell_b$. Internal cuts do not restart the stationary preparation.
+
+Write the original trace-one physical mixtures as $A,C$, reserving $B$ for the number of true blocks. In each original endpoint tuple $z=((i_b,j_b))_{b=1}^B$, use their positive physical eigenpairs $(\lambda_i,a_i)$ and $(\mu_j,b_j)$, with their actual sector masses. Set
+
+$$
+\begin{aligned}
+ E&=E_{\rm pair}(h)=-2\log\max_{M\in\mathcal M_0,\,M'\in\mathcal M_h}
+              \rho\bigl((\sqrt{M_{ij}M'_{ij}})_{ij}\bigr)>0,\\
+ x_{zij}&=\lambda_i+\mu_j,\qquad
+ w_{zij}=\lambda_i\mu_j|\langle a_i,b_j\rangle|^2,\\
+ F_{\mathcal S}(q)&=\sum_{z,i,j}w_{zij}\frac{q^2}{(x_{zij}+q)^2},\qquad
+ W_{\mathcal S}(q)=\sum_{x_{zij}\le q}w_{zij},\qquad
+ K_{\mathcal S}=\sum_{z,i,j}\frac{w_{zij}}{x_{zij}}.
+\end{aligned}
+$$
+
+There is one common $q>0$ for the whole experiment. Keep exactly the improved probability and the chosen local projection scheme of §36:
+
+$$
+\begin{aligned}
+ p&=\frac{2099675017496}{48944091796875},\qquad
+ \kappa=\min\{k(h),k_{\rm plane}(h)\}\in(0,1),\\
+ a_\kappa&=-\frac{2\log\kappa}{7},\qquad
+ d(t)=\frac{D_{\rm Ber}(t\|p)}7,\qquad g(t)=a_\kappa t
+                  \quad(0\le t\le p),\\
+ N&=\sum_b\lfloor\ell_b/7\rfloor,\qquad
+ \eta=T-7N\in[0,6B],\qquad D_T=9^B\binom{T+8}{8}.
+\end{aligned}
+\tag{37.1}
+$$
+
+Either local scheme may instead be used alone with its own overlap constant. All comparisons to $s_*$ below use the same $p,\kappa$ as Theorem 36.2.
+
+**Lemma 37.1 (Physical cut-sector projected spans).** Let $R$ select any collection of the internal cut tuples and orthogonal local outcome patterns, all having at least $vN$ informative positions, with $v\ge0$. There are orthogonal class projections $L_0,L_h\le R$ such that both support containments and the projected-space angle hold:
+
+$$
+ R\operatorname{ran}A\subseteq\operatorname{ran}L_0,\qquad
+ R\operatorname{ran}C\subseteq\operatorname{ran}L_h,\qquad
+ \|L_0L_h\|\le\kappa^{vN}.
+\tag{37.2}
+$$
+
+*Proof.* In a true block $\ell=7n+r$, let $c_0=j,c_1,\ldots,c_n$ be the seven-edge cut vertices and $i$ the final endpoint. In its fixed-cut coordinate space the original physical vector is the tensor product of the normalized seven-edge bridges and the normalized remainder, multiplied by
+
+$$
+ \left[\frac13\prod_{t=0}^{n-1}(M^7)_{c_{t+1},c_t}
+                         (M^r)_{i,c_n}\right]^{1/2}.
+\tag{37.3}
+$$
+
+For $r=0$, use the identity transition and a unit remainder; incompatible cut tuples have zero coefficient. Thus the squared coefficients are the actual Markov cut law, with exactly one factor $1/3$ per true block. Distinct cut tuples are orthogonal physical word spaces. Local projections preserve their bridge endpoints, so their outcome patterns are orthogonal within every original endpoint tuple as well.
+
+In a seven-edge bridge space let $S_0,S_h$ be the full local class spans, including both orientations. For the intersection scheme, $I=S_0\cap S_h$ is a subspace of both classes, so projection onto $I^\perp$ has image $S_\delta\cap I^\perp$ for closure $\delta$. The two informative image projectors have product norm at most the canonical $k(h)$; the common image in $I$ costs at most one.
+
+For the plane scheme, retain each orthogonal witness plane as a separate outcome, and its joint orthogonal complement as the noninformative outcome. In a plane with orthogonal witnesses $u,v$ of squared norms $S,V$, the identities in §§19, 35 and 36 give the projected bridge as a scalar multiple of
+
+$$
+ \frac{C_\delta}{S}u+\frac{1-C_\delta}{V}v,\qquad
+ C_\delta=\frac13+\frac{(1/75)^2(1+\delta)^2}{6(77/75)^2}.
+$$
+
+The entire projected class therefore lies on the fixed line orthogonal to $(1-C_\delta)u-C_\delta v$. For the two norm pairs $(11/5,20/3)$ and $(3,12)$, the two class lines have cosine at most $k_{\rm plane}(h)$. This is a statement about every projected class vector. The noninformative image can be enlarged to its full outcome range. Combining distinct planes into one informative outcome would not justify the asserted class angle.
+
+For each fixed cut tuple and outcome pattern, enlarge the projected class span to the tensor product of these local class images and the full remainder spaces. At $k$ informative positions, the product of the two tensor-product projectors has norm at most $\kappa^k$. Take orthogonal direct sums over the selected cuts and patterns. The norm is at most the largest block norm, hence at most $\kappa^{vN}$. Each fixed-frame physical vector, projected onto that coordinate, belongs to the indicated enlarged tensor product. Taking its linear span and then the support of either prior integral proves the respective containment in (37.2). The shared-frame constraint only restricts that span further. The coefficients (37.3) and the original endpoint masses stay in $A,C$. This proves the claim for both hypotheses separately and for all the stated priors. $\square$
+
+**Lemma 37.2 (Angle-weighted original-spectrum bound).** More generally, let $A,C\ge0$ preserve their original orthogonal endpoint blocks, and let $R$ be an orthogonal projection preserving those blocks. Retain two distinct hypotheses: there are orthogonal $L_0,L_h\le R$ containing $R\operatorname{ran}A$ and $R\operatorname{ran}C$, respectively; and the normalized projected spaces satisfy $\|L_0L_h\|\le\epsilon$. Put $a_R=\operatorname{Tr}(AR)$, $c_R=\operatorname{Tr}(CR)$ and $r_*=\min(\operatorname{rank}A,\operatorname{rank}C)$. Then
+
+$$
+\begin{aligned}
+ F_R(q)&=\sum_{z,i,j}\frac{\lambda_i\mu_jq^2}
+                   {(\lambda_i+\mu_j+q)^2}|\langle a_i,Rb_j\rangle|^2,\\
+ F_R(q)&\le\epsilon^2\min\left\{\frac{q^2r_*}{4},\,
+                  \frac{q\min(a_R,c_R)}4,\,a_Rc_R\right\}.
+\end{aligned}
+\tag{37.4}
+$$
+
+The denominators use the original positive eigenvalues. The weaker estimate $\|P_A R P_C\|\le\epsilon$, where $P_A,P_C$ are the original support projections, does not alone imply the trace-product conclusion in (37.4).
+
+*Proof.* Since $R^2=R$, the two retained hypotheses give
+
+$$
+ |\langle a_i,Rb_j\rangle|^2
+ =|\langle Ra_i,Rb_j\rangle|^2
+ \le\epsilon^2\|Ra_i\|^2\|Rb_j\|^2.
+$$
+
+Dropping the floor multiplier and summing yields $F_R\le\epsilon^2a_Rc_R$: the sum of the endpoint-wise trace products is bounded by the product of the global traces. Also $\|P_A R P_C\|\le\epsilon$, so its squared Hilbert–Schmidt norm is at most $\epsilon^2r_*$. The scalar inequality $\lambda\mu/(\lambda+\mu+q)^2\le1/4$ proves the rank term. Finally $RP_CR$ is a positive contraction supported on $\operatorname{ran}L_h$, hence $RP_CR\le L_h$. Consequently
+
+$$
+ \sum_j|\langle Ra_i,Rb_j\rangle|^2
+ \le\|L_hRa_i\|^2\le\epsilon^2\|Ra_i\|^2.
+$$
+
+Use $q\mu/(\lambda+\mu+q)^2\le1/4$ and then interchange $A,C$ to obtain the middle term. These arguments allow kernels, repeated eigenvalues, complex operators, and noncommuting $A,C,R$. $\square$
+
+**Theorem 37.3 (Four coherent virtual projections; exact finite supply).** For $0<\alpha<\beta<\chi<p$, let the four orthogonal virtual projections select the literal integer events
+
+$$
+ X<\alpha N,\qquad \alpha N\le X<\beta N,\qquad
+ \beta N\le X<\chi N,\qquad \chi N\le X.
+$$
+
+For every finite supply and $q>0$,
+
+$$
+ \sqrt{F_{\mathcal S}(q)}\le e^{-7Nd(\alpha)}
+ +\kappa^{\alpha N}e^{-7Nd(\beta)}
+ +\kappa^{\beta N}e^{-7Nd(\chi)}
+ +\frac{q\sqrt{D_T}}2\kappa^{\chi N}.
+\tag{37.5}
+$$
+
+Put
+
+$$
+\begin{aligned}
+ H&=\max\{2d(\alpha),\,g(\alpha)+2d(\beta),\,
+                 g(\beta)+2d(\chi),\,g(\chi)\}
+       \le a_\kappa+2d(0),\\
+ J(s)&=\min\{2d(\alpha),\,g(\alpha)+2d(\beta),\,
+                 g(\beta)+2d(\chi),\,2s+g(\chi)\}.
+\end{aligned}
+$$
+
+Then, for every $s\ge0$,
+
+$$
+ F_{\mathcal S}(e^{-sT})\le(12+D_T)e^{\eta H}e^{-TJ(s)}.
+\tag{37.6}
+$$
+
+*Proof.* Lemma 36.1 bounds each column sum of the actual fixed-frame marked transfer by $1-p+p\xi$, $0<\xi<1$. Remainders are stochastic, and each true initial distribution has total mass one. Therefore $\mathbb E_M\xi^X\le(1-p+p\xi)^N$ before either prior average. Chernoff at $\xi=t(1-p)/(p(1-t))$ gives $\Pr_M(X<tN)\le e^{-7Nd(t)}$ for $0<t<p$. Apply this separately under each hypothesis: the two traces of the first, second and third bins are bounded by $e^{-7Nd(\alpha)}$, $e^{-7Nd(\beta)}$ and $e^{-7Nd(\chi)}$, respectively. No independence after averaging a shared frame is assumed.
+
+The class-angle factors for the four bins are $1,\kappa^{\alpha N},\kappa^{\beta N},\kappa^{\chi N}$ by Lemma 37.1. In a fixed true endpoint tuple, all legal path amplitudes depend on the shared frame through the nine aggregate directed-edge counts, whose total is exactly $T$. Their number is at most $\binom{T+8}{8}$. There are $9^B$ true endpoint tuples, so the original global rank is at most $D_T$. This is a coherent span bound.
+
+Use the trace-product part of (37.4) on the first three bins and its rank part on the fourth. The identity split of each original overlap, followed by the Euclidean triangle inequality with the same weights $\sqrt{\lambda_i\mu_j}q/(\lambda_i+\mu_j+q)$ on every array, proves (37.5). At $N=0$ the first three bins are empty and the last is the identity on legal words, so the displayed upper bounds still apply. No state is pinched or replaced by its compressed spectrum. Squaring with $(\sum_{l=0}^3y_l)^2\le4\sum_{l=0}^3y_l^2$ and using $7N=T-\eta$ proves (37.6): the first three coefficients contribute $12$ and the last contributes $D_T$. This gives the literal finite-supply overhead, including positive-density supplies. In particular
+
+$$
+ \log(12+D_T)\le\log13+B\log9+8\log(T+8),\qquad 0\le\eta\le6B.
+$$
+
+The overhead is $O_h(B+\log(T+1))$, hence sublinear for $B=o(T)$ and for the contiguous experiment $B=1$. $\square$
+
+## 38. A strict extension below the already optimized threshold
+
+**Theorem 38.1 (Explicit interval below the section-36 optimum).** Let $s_*$ be exactly the optimized threshold in Theorem 36.2, with (37.1). If $s_*>0$, put
+
+$$
+ \beta=\frac{E-s_*}{a_\kappa},\qquad
+ d(\tau)=s_*\quad(\beta<\tau<p),\qquad
+ \alpha=\frac\beta2,\qquad \chi=\frac{\beta+\tau}2.
+$$
+
+These choices are well-defined. Define the positive constants
+
+$$
+\begin{aligned}
+ G&=g(\chi)-g(\beta),\qquad
+ \delta_h=\min\{s_*/2,G/2\},\\
+ \gamma_0&=2[d(\alpha)-d(\beta)],\qquad
+ \gamma_1=g(\alpha),\qquad \gamma_2=2[d(\chi)-s_*],\\
+ \gamma_h&=\min\{\gamma_0,\gamma_1,\gamma_2,G/2\}>0.
+\end{aligned}
+\tag{38.1}
+$$
+
+For every finite supply and every $s\in[s_*-\delta_h,s_*]$, with $H$ as in Theorem 37.3,
+
+$$
+ F_{\mathcal S}(e^{-sT})\le(12+D_T)e^{\eta H}
+                  e^{-(E+s+\gamma_h)T}
+ \le(12+D_T)e^{6BH}e^{-(E+s+\gamma_h)T}.
+\tag{38.2}
+$$
+
+The same bound holds for $W_{\mathcal S}(e^{-sT})$ with an additional factor four. For $B=o(T)$ this strictly lowers the upper-end threshold. If the residual band $c_h<s_*$ is nonempty, the newly covered open interval
+
+$$
+ \max\{c_h,s_*-\delta_h\}<s<s_*
+\tag{38.3}
+$$
+
+is nonempty. No numerical comparison $c_h<s_*$ for a particular physical $h$ is required or asserted.
+
+*Proof.* Theorem 36.2 gives $0<s_*<E$, $0<\beta<p$, $2d(\beta)=E+s_*$ and $g(\beta)=E-s_*$. Hence $d(\beta)>s_*>0$. Strict decrease of $d$ to zero on $[0,p]$ gives the unique $\tau$, and all constants in (38.1) are positive. At $s=s_*$ the excesses of the first three rates in $J(s)$ over $E+s$ equal $\gamma_0,\gamma_1,\gamma_2$; decreasing $s$ increases these excesses. For the fourth rate,
+
+$$
+ 2s+g(\chi)-(E+s)=s-s_*+G\ge G-\delta_h\ge G/2.
+$$
+
+Equation (37.6) proves (38.2). Since $q^2/(x+q)^2\ge1/4$ whenever $x\le q$, including equality, $W_{\mathcal S}(q)\le4F_{\mathcal S}(q)$. Both entries in the maximum in (38.3) are strictly below $s_*$ when $c_h<s_*$. If $s_*=0$, §36 already covers every $s\ge0$ and no new positive-width interval is needed. $\square$
+
+**Corollary 38.2 (The actual grouped square-root POVM).** For $s_*>0$, arbitrary independent priors and $B=o(T)$,
+
+$$
+ K_{\mathcal S}\le\exp\left[-T\min\left\{E,
+             \frac{2E+c_h-s_*+G}{2}\right\}
+                         +O_h(B+\log(T+1))\right].
+\tag{38.4}
+$$
+
+This strictly improves the guarantee in (36.2) whenever that guarantee is below $E$. The physical null effect remains
+
+$$
+ D=(A+C)^{-1/2}A(A+C)^{-1/2}
+$$
+
+on the joint support, with its complement deciding the alternative, completed by real binary effects on the orthogonal complement. It acts on the original supplied edges. For arbitrary priors its equal-weight Bayes error is at most $4K_{\mathcal S}$. For the two physical Haar priors, the same effects have maximum of the two worst conditional errors at most $C_h(T+1)K_{\mathcal S}$. These are the existing conclusions of Proposition 14.1; no preliminary measurement of a virtual projection is made.
+
+*Proof.* Squaring (37.5) gives, for all $q>0$, $F(q)\le L+H_1q^2$ with the literal coefficients
+
+$$
+\begin{aligned}
+ L&=4e^{-14Nd(\alpha)}+4\kappa^{2\alpha N}e^{-14Nd(\beta)}
+                         +4\kappa^{2\beta N}e^{-14Nd(\chi)},\\
+ H_1&=D_T\kappa^{2\chi N}.
+\end{aligned}
+$$
+
+The rates of $L,H_1$ are at least $E+s_*+\min(\gamma_0,\gamma_1,\gamma_2)$ and $g(\chi)=E-s_*+G$, with the established overhead. On $[q_*,1]$, $q_*=e^{-s_*T}$, (15.1) for arbitrary priors gives $F\le Uq+R_{\rm rem}$ with rates $E,E+c_h$. This applies eventually for $B=o(T)$. Combining the bounds yields
+
+$$
+ F\le Uq+L+\min\{R_{\rm rem},H_1q^2\}.
+$$
+
+Against $dq/q^2$, the first two integrals cost at most $Us_*T$ and $L/q_*$, of rate at least $E$. The exact positive-axis integral of the minimum is $2\sqrt{R_{\rm rem}H_1}$. On $[e^{-ET},q_*]$ use the uniform section-36 floor bound; below $e^{-ET}$ use $D_Tq^2/4$; above $1$ use $\operatorname{Tr}(AC)\le4^{-B}e^{-ET}$. These remaining integrals have rate at least $E$. The full identity $K_{\mathcal S}=\int_0^\infty F(q)\,dq/q^2$ from Proposition 14.1 proves (38.4). When $s_*=0$, that section-36 argument already gives rate $E$. $\square$
+
+Combining Theorem 38.1 with §15 and §36 leaves at most $c_h<s<s_*-\delta_h$ unresolved when nonempty; both endpoints are covered. If $s_*-\delta_h\le c_h$, these estimates cover the whole target band. The sufficient risk condition $c_h-s_*+G\ge0$ reaches the pair benchmark for the physical Haar test, using the existing fixed-pair converse on sparse supplies. Neither favorable comparison is established here for every physical $h$. An exact Haar floor rate in the newly covered interval, a full unconditional minimax equality, and a physical obstruction in the remaining same-supply band are not consequences of these estimates.
+
+## 39. The count-resolved coherent envelope
+
+Keep every hypothesis and original-spectrum convention of §37, including its projected class-space lemma. In this section only, extend $g(v)=a_\kappa v$ to $0\le v\le1$ and set $d(v)=0$ for $p\le v\le1$, keeping $d(v)=D_{\rm Ber}(v\|p)/7$ on $[0,p]$.
+
+**Theorem 39.1 (All actual informative-count strata).** Define
+
+$$
+\begin{aligned}
+ \mathcal L(s)&=\min_{0\le v\le1}
+                    \{g(v)+\max(2s,2d(v))\},\qquad s\ge0,\\
+ M_T&=\max\{1,D_T/4\},\qquad H_c=a_\kappa+2d(0).
+\end{aligned}
+$$
+
+For every finite supply, all $s\ge0$ and all the independent priors of §37,
+
+$$
+ F_{\mathcal S}(e^{-sT})\le(N+1)^2M_Te^{\eta H_c}e^{-T\mathcal L(s)}.
+\tag{39.1}
+$$
+
+The overhead is $O_h(B+\log(T+1))$, uniformly in $s$. The same bound times four holds for $W_{\mathcal S}$.
+
+*Proof.* For $N>0$, let $R_j$ select exactly $j$ informative outcomes, $j=0,\ldots,N$. For each hypothesis separately,
+
+$$
+ \operatorname{Tr}(AR_j),\ \operatorname{Tr}(CR_j)
+ \le\tau_j:=e^{-7Nd(j/N)}.
+$$
+
+Indeed, for integer $0\le j\le pN$ and $0<\xi<1$, the inclusive event $X\le j$ satisfies $\xi^X\ge\xi^j$, giving $\Pr_M(X\le j)\le\xi^{-j}(1-p+p\xi)^N$. For $0<j/N<p$ optimize at $\xi=(j/N)(1-p)/(p(1-j/N))$. At $j=0$ take $\xi\downarrow0$ to get $(1-p)^N$; at $j/N=p$ take $\xi\uparrow1$. For $j/N>p$, use the trace bound one. Thus there is no $j+1$ shift or rounding correction, and the bound persists under either prior integral.
+
+Lemmas 37.1 and 37.2 give, with the original eigenvalues in every denominator,
+
+$$
+ F_{R_j}(q)\le\kappa^{2j}
+               \min\{q^2D_T/4,\tau_j^2\},\qquad
+ \sqrt{F_{\mathcal S}(q)}\le\sum_{j=0}^N\sqrt{F_{R_j}(q)}.
+\tag{39.2}
+$$
+
+For $v=j/N$, the two terms inside the first upper bound, at $q=e^{-sT}$, are exactly
+
+$$
+ \frac{D_T}{4}e^{-T(g(v)+2s)+\eta g(v)},\qquad
+ e^{-T(g(v)+2d(v))+\eta(g(v)+2d(v))}.
+$$
+
+Their positive boundary coefficients are at most $H_c$. Taking their minimum bounds each squared summand by $M_Te^{\eta H_c}e^{-T[g(v)+\max(2s,2d(v))]}$. Minimize over the full continuous interval, which can only weaken the discrete bound, and apply the triangle inequality to obtain (39.1). For $N=0$, do not form $j/N$: use $F(q)\le D_Tq^2/4$, $\eta=T$, $H_c\ge a_\kappa$ and $\mathcal L(s)\le2s+a_\kappa$ by testing $v=1$. These imply the same formula. Finally $N+1\le T+1$, $\eta\le6B$ and $\log D_T=B\log9+O(\log(T+1))$ prove the overhead claim. $\square$
+
+**Theorem 39.2 (Two tilted rates and the sufficient full-band criterion).** Put
+
+$$
+\begin{aligned}
+ Z_1&=1-p+p\kappa,\qquad v_1=\frac{p\kappa}{Z_1},\qquad
+ C_1=-\frac27\log Z_1,\\
+ Z_2&=1-p+p\kappa^2,\qquad v_2=\frac{p\kappa^2}{Z_2},\qquad
+ C_2=-\frac17\log Z_2.
+\end{aligned}
+$$
+
+For $0\le s\le d(0)$ define $v_s\in[0,p]$ by $d(v_s)=s$, including $v_0=p$ and $v_{d(0)}=0$. Then
+
+$$
+ \mathcal L(s)=
+ \begin{cases}
+ C_1,&0\le s\le d(v_1),\\
+ g(v_s)+2s,&d(v_1)\le s\le d(0),\\
+ 2s,&s\ge d(0).
+ \end{cases}
+ \qquad
+ \inf_{s\ge0}\{\mathcal L(s)-s\}=C_2.
+\tag{39.3}
+$$
+
+Consequently $C_2\ge E$ is the exact all-$s$ test for this envelope to certify $\mathcal L(s)\ge E+s$, and is a sufficient condition for the desired physical floor bound for every $s\ge0$ on $B=o(T)$ supplies. No comparison between the actual physical $C_2(h)$ and $E_{\rm pair}(h)$ for all $h$ is established here.
+
+*Proof.* For $0\le s<d(0)$, the minimum over $v\ge v_s$ is attained at $v_s$, and the values from either branch agree there. Thus $\mathcal L(s)=\min_{0\le v\le v_s}(g(v)+2d(v))$. The exact entropy completions on $[0,p]$ are
+
+$$
+\begin{aligned}
+ g(v)+2d(v)&=\frac27\{D_{\rm Ber}(v\|v_1)-\log Z_1\},\\
+ g(v)+d(v)&=\frac17\{D_{\rm Ber}(v\|v_2)-\log Z_2\}.
+\end{aligned}
+$$
+
+The first unique minimizer is $v_1$; restricting to $[0,v_s]$ gives the first two pieces. For $s\ge d(0)$ the maximum is $2s$ everywhere, so $v=0$ gives the third. The joins agree. Also $0<v_2<v_1<p$. On the first piece $\mathcal L(s)-s$ decreases to $g(v_1)+d(v_1)$; on the middle piece it is $g(v_s)+d(v_s)$ with $v_s$ ranging over $[0,v_1]$, which contains $v_2$; on the last it is $s\ge d(0)>C_2$. The second completion therefore proves the infimum, attained at $s=d(v_2)$. The clipped region $v\ge p$ does not lower these minima because $g$ is increasing. $\square$
+
+For every fixed $0<\alpha<\beta<\chi<p$, the four-bin decay rate $J(s)$ in §37 satisfies $\mathcal L(s)\ge J(s)$. On the successive bins, increasing $g$, decreasing clipped $d$, and the retained branch of the maximum give the lower bounds $2d(\alpha)$, $g(\alpha)+2d(\beta)$, $g(\beta)+2d(\chi)$ and $2s+g(\chi)$. Thus all four-bin exponent guarantees, including §38, can be retained. A nondegenerate bin containing a minimizer in its interior incurs strict loss in its left-end $g$ estimate; no uniform strictness at boundary minimizers is asserted. This comparison concerns decay exponents. The $(N+1)^2$ prefactor need not give a smaller numerical bound than the four-bin formula at every finite $T$.
+
+**Corollary 39.3 (Exact full-energy integration and the same physical test).** For every finite supply,
+
+$$
+ K_{\mathcal S}\le(N+1)^2\sqrt{D_T}
+        e^{\eta(a_\kappa+d(0))}e^{-TC_2}.
+\tag{39.4}
+$$
+
+For $B=o(T)$ this gives rate at least $C_2$ for the equal-weight Bayes error of the same grouped square-root POVM, and for its worst conditional error under the two physical Haar priors, with the factors stated in Corollary 38.2. One may retain (38.4) whenever it gives a better guarantee. This standalone energy estimate is not asserted to improve every bound that combines four bins with other endpoint estimates.
+
+*Proof.* Use the full original-energy identity from Proposition 14.1 (also (35.1)), $K=\int_0^\infty F(q)\,dq/q^2$. Literal (16.1) is its truncated version. For $\tau>0$ the exact integral, split at $q=2\tau/\sqrt{D_T}$, is
+
+$$
+ \int_0^\infty\min\{q^2D_T/4,\tau^2\}\frac{dq}{q^2}
+       =\sqrt{D_T}\,\tau.
+$$
+
+Apply Minkowski to the finite identity split of the original weighted arrays in the Hilbert space with measure $dq/q^2$. Equation (39.2) gives, for $N>0$,
+
+$$
+ \sqrt K\le D_T^{1/4}\sum_{j=0}^N\kappa^j\tau_j^{1/2}.
+$$
+
+The square of each summand including $D_T^{1/4}$ equals $\sqrt{D_T}e^{-(T-\eta)(g(v)+d(v))}$, with $v=j/N$. On $[0,1]$, $g+d\ge C_2$ and $g+d\le a_\kappa+d(0)$. A uniform summand bound and then squaring the finite sum proves (39.4). At $N=0$, there is one count, $R_0=I$, $\tau_0=1$, and $F(q)\le\min\{D_Tq^2/4,1\}$, giving $K\le\sqrt{D_T}$. This implies (39.4) because $\eta=T$ and $a_\kappa+d(0)\ge C_2$. The Proposition 14.1 comparison applies to this original $K$ and the full original $A,C$. $\square$
+
+If $C_2<E$, the envelope fails the $E+s$ target at $s=d(v_2)$. This is a limitation of this certificate, not a physical lower bound: other established floor bounds may cover that scale. The criterion does not prove all-$h$ closure, a physical obstruction, or minimax equality for arbitrary singular priors. Sublinear overhead still requires $B=o(T)$; its explicit finite-supply cost cannot be dropped for positive-density segmentation.
+
+## 40. Sources, independent review and verification scope
+
+The model, endpoint transfer, coherent rank bound, witness planes, marked moment transfer, exact $p,\kappa,E$ and optimized $s_*$ are reused from §§1, 13–20 and 35–36, at commit `b223ffd66948b78d89859f41b36f941ae2ca4885`, including the section-36 contribution associated with PR #349. The new derivation is the projected-space trace-product factor in (37.4), its coherent application (37.5), and the explicit strict comparison to the already optimized $s_*$ in §38. The exact plane probability and the earlier unweighted two-tail product are not claimed as new here.
+
+The [author proof](../mps-projected-angle-strict-tilt-20261204/proof.txt), [independent Codex audit](../mps-projected-angle-strict-tilt-20261204/audit.txt), [Pro audit](../mps-projected-angle-strict-tilt-20261204/oracle-audit.txt), and [exact finite checker](../mps-projected-angle-strict-tilt-20261204/check.py) are retained with [source pins](../mps-projected-angle-strict-tilt-20261204/source-pins.json) and [check results](../mps-projected-angle-strict-tilt-20261204/check-results.json). The independent Codex audit approves the physical cut-sector span construction, all three spectral bounds, finite-supply overhead, strict interval and original grouped-POVM consequence after directly reading the pinned source. The Pro audit checks the operator algebra and exponents, but did not have access to the local canonical source: it leaves projected endpoint-space realization, rank-sector multiplicities and the physical Proposition 14.1 application conditional. The direct source checks in the independent Codex audit address those premises; this does not turn the Pro audit itself into a source-access audit.
+
+The [count-resolved derivation](../mps-projected-angle-strict-tilt-20261204/count-resolved-envelope.txt) has a [separate independent symbolic approval](../mps-projected-angle-strict-tilt-20261204/count-audit.txt), expressly conditional on the already audited projected-image lemma. That review checks the inclusive integer Chernoff bound, original rank and denominator, all-count envelope, both tilted minimizers, finite overhead, and full-energy integral. It does not separately re-audit the physical local geometry. Section 39 incorporates its clarifications about the full-energy citation, exponent-only comparison to four bins, the closed piecewise endpoints and the $N=0$ energy case. The new all-count derivation has its own scope; its approval is not attributed to the earlier Pro audit.
+
+The exact-rational verifier checks the section-36 probability, both witness-plane cosine identities at $h=1$, and an original-spectrum Sylvester fixture with noncommuting states and projection. The portable checker replays that exact arithmetic/operator segment, verifies the projected support containments and each of the three spectral bounds, and retains unequal-endpoint-mass, inclusive-count, tilted-ratio and exact-integral fixtures. Finite fixtures corroborate the calculation; the all-$T$ geometry, positive interval and entropy-envelope identities are proved analytically above. No numerical fixture identifies $E,\kappa,s_*,c_h$ for the physical continuum or proves their required comparisons. The original proof's contemporaneous statement that it had no independent review predates the retained audits.
+
+This is an analytic partial result for fixed contrast, with explicit finite-supply bounds and negligible boundary overhead only for $B=o(T)$. It uses no angular grid, inverse-Gram estimate, iid replacement, physical count measurement, separate endpoint normalization, or compressed-state denominator. It supplies no exhaustive literature priority claim. There is no claimed Lean verification, frozen declaration or official mathematical acceptance. Publication and repository checks are separate from these mathematical assertions.
+
+## 追加锚（本行以下为增补区）

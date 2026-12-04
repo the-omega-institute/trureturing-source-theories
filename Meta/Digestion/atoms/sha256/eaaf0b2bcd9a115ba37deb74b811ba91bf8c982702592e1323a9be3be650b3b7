@@ -1,0 +1,46 @@
+**Theorem 39.1 (All actual informative-count strata).** Define
+
+$$
+\begin{aligned}
+ \mathcal L(s)&=\min_{0\le v\le1}
+                    \{g(v)+\max(2s,2d(v))\},\qquad s\ge0,\\
+ M_T&=\max\{1,D_T/4\},\qquad H_c=a_\kappa+2d(0).
+\end{aligned}
+$$
+
+For every finite supply, all $s\ge0$ and all the independent priors of §37,
+
+$$
+ F_{\mathcal S}(e^{-sT})\le(N+1)^2M_Te^{\eta H_c}e^{-T\mathcal L(s)}.
+\tag{39.1}
+$$
+
+The overhead is $O_h(B+\log(T+1))$, uniformly in $s$. The same bound times four holds for $W_{\mathcal S}$.
+
+*Proof.* For $N>0$, let $R_j$ select exactly $j$ informative outcomes, $j=0,\ldots,N$. For each hypothesis separately,
+
+$$
+ \operatorname{Tr}(AR_j),\ \operatorname{Tr}(CR_j)
+ \le\tau_j:=e^{-7Nd(j/N)}.
+$$
+
+Indeed, for integer $0\le j\le pN$ and $0<\xi<1$, the inclusive event $X\le j$ satisfies $\xi^X\ge\xi^j$, giving $\Pr_M(X\le j)\le\xi^{-j}(1-p+p\xi)^N$. For $0<j/N<p$ optimize at $\xi=(j/N)(1-p)/(p(1-j/N))$. At $j=0$ take $\xi\downarrow0$ to get $(1-p)^N$; at $j/N=p$ take $\xi\uparrow1$. For $j/N>p$, use the trace bound one. Thus there is no $j+1$ shift or rounding correction, and the bound persists under either prior integral.
+
+Lemmas 37.1 and 37.2 give, with the original eigenvalues in every denominator,
+
+$$
+ F_{R_j}(q)\le\kappa^{2j}
+               \min\{q^2D_T/4,\tau_j^2\},\qquad
+ \sqrt{F_{\mathcal S}(q)}\le\sum_{j=0}^N\sqrt{F_{R_j}(q)}.
+\tag{39.2}
+$$
+
+For $v=j/N$, the two terms inside the first upper bound, at $q=e^{-sT}$, are exactly
+
+$$
+ \frac{D_T}{4}e^{-T(g(v)+2s)+\eta g(v)},\qquad
+ e^{-T(g(v)+2d(v))+\eta(g(v)+2d(v))}.
+$$
+
+Their positive boundary coefficients are at most $H_c$. Taking their minimum bounds each squared summand by $M_Te^{\eta H_c}e^{-T[g(v)+\max(2s,2d(v))]}$. Minimize over the full continuous interval, which can only weaken the discrete bound, and apply the triangle inequality to obtain (39.1). For $N=0$, do not form $j/N$: use $F(q)\le D_Tq^2/4$, $\eta=T$, $H_c\ge a_\kappa$ and $\mathcal L(s)\le2s+a_\kappa$ by testing $v=1$. These imply the same formula. Finally $N+1\le T+1$, $\eta\le6B$ and $\log D_T=B\log9+O(\log(T+1))$ prove the overhead claim. $\square$
+

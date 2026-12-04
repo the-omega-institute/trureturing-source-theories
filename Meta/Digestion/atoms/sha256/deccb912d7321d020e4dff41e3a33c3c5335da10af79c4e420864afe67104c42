@@ -1,0 +1,35 @@
+## 37. Projected class angles in the original coherent Gram floor
+
+This extension starts after §36 at source commit `b223ffd66948b78d89859f41b36f941ae2ca4885`. Retain the physical model, both complete $O(2)$ frame classes, and all normalization conventions of §§1, 15 and 35. Fix $0<h\le1$, independently of $T$. Under each hypothesis one frame is shared across the entire supply; the two frame probability priors are independent and may be atomic, singular or supply-dependent. At $h=1$ the alternative orientation labels are pushed forward to their single physical circle. The supply consists of $B$ genuinely independent stationary blocks of positive integer lengths $\ell_b$, with $T=\sum_b\ell_b$. Internal cuts do not restart the stationary preparation.
+
+Write the original trace-one physical mixtures as $A,C$, reserving $B$ for the number of true blocks. In each original endpoint tuple $z=((i_b,j_b))_{b=1}^B$, use their positive physical eigenpairs $(\lambda_i,a_i)$ and $(\mu_j,b_j)$, with their actual sector masses. Set
+
+$$
+\begin{aligned}
+ E&=E_{\rm pair}(h)=-2\log\max_{M\in\mathcal M_0,\,M'\in\mathcal M_h}
+              \rho\bigl((\sqrt{M_{ij}M'_{ij}})_{ij}\bigr)>0,\\
+ x_{zij}&=\lambda_i+\mu_j,\qquad
+ w_{zij}=\lambda_i\mu_j|\langle a_i,b_j\rangle|^2,\\
+ F_{\mathcal S}(q)&=\sum_{z,i,j}w_{zij}\frac{q^2}{(x_{zij}+q)^2},\qquad
+ W_{\mathcal S}(q)=\sum_{x_{zij}\le q}w_{zij},\qquad
+ K_{\mathcal S}=\sum_{z,i,j}\frac{w_{zij}}{x_{zij}}.
+\end{aligned}
+$$
+
+There is one common $q>0$ for the whole experiment. Keep exactly the improved probability and the chosen local projection scheme of §36:
+
+$$
+\begin{aligned}
+ p&=\frac{2099675017496}{48944091796875},\qquad
+ \kappa=\min\{k(h),k_{\rm plane}(h)\}\in(0,1),\\
+ a_\kappa&=-\frac{2\log\kappa}{7},\qquad
+ d(t)=\frac{D_{\rm Ber}(t\|p)}7,\qquad g(t)=a_\kappa t
+                  \quad(0\le t\le p),\\
+ N&=\sum_b\lfloor\ell_b/7\rfloor,\qquad
+ \eta=T-7N\in[0,6B],\qquad D_T=9^B\binom{T+8}{8}.
+\end{aligned}
+\tag{37.1}
+$$
+
+Either local scheme may instead be used alone with its own overlap constant. All comparisons to $s_*$ below use the same $p,\kappa$ as Theorem 36.2.
+

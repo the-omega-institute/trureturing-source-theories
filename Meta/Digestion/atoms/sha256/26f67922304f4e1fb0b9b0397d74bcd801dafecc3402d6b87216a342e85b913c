@@ -1,0 +1,48 @@
+**Theorem 37.3 (Four coherent virtual projections; exact finite supply).** For $0<\alpha<\beta<\chi<p$, let the four orthogonal virtual projections select the literal integer events
+
+$$
+ X<\alpha N,\qquad \alpha N\le X<\beta N,\qquad
+ \beta N\le X<\chi N,\qquad \chi N\le X.
+$$
+
+For every finite supply and $q>0$,
+
+$$
+ \sqrt{F_{\mathcal S}(q)}\le e^{-7Nd(\alpha)}
+ +\kappa^{\alpha N}e^{-7Nd(\beta)}
+ +\kappa^{\beta N}e^{-7Nd(\chi)}
+ +\frac{q\sqrt{D_T}}2\kappa^{\chi N}.
+\tag{37.5}
+$$
+
+Put
+
+$$
+\begin{aligned}
+ H&=\max\{2d(\alpha),\,g(\alpha)+2d(\beta),\,
+                 g(\beta)+2d(\chi),\,g(\chi)\}
+       \le a_\kappa+2d(0),\\
+ J(s)&=\min\{2d(\alpha),\,g(\alpha)+2d(\beta),\,
+                 g(\beta)+2d(\chi),\,2s+g(\chi)\}.
+\end{aligned}
+$$
+
+Then, for every $s\ge0$,
+
+$$
+ F_{\mathcal S}(e^{-sT})\le(12+D_T)e^{\eta H}e^{-TJ(s)}.
+\tag{37.6}
+$$
+
+*Proof.* Lemma 36.1 bounds each column sum of the actual fixed-frame marked transfer by $1-p+p\xi$, $0<\xi<1$. Remainders are stochastic, and each true initial distribution has total mass one. Therefore $\mathbb E_M\xi^X\le(1-p+p\xi)^N$ before either prior average. Chernoff at $\xi=t(1-p)/(p(1-t))$ gives $\Pr_M(X<tN)\le e^{-7Nd(t)}$ for $0<t<p$. Apply this separately under each hypothesis: the two traces of the first, second and third bins are bounded by $e^{-7Nd(\alpha)}$, $e^{-7Nd(\beta)}$ and $e^{-7Nd(\chi)}$, respectively. No independence after averaging a shared frame is assumed.
+
+The class-angle factors for the four bins are $1,\kappa^{\alpha N},\kappa^{\beta N},\kappa^{\chi N}$ by Lemma 37.1. In a fixed true endpoint tuple, all legal path amplitudes depend on the shared frame through the nine aggregate directed-edge counts, whose total is exactly $T$. Their number is at most $\binom{T+8}{8}$. There are $9^B$ true endpoint tuples, so the original global rank is at most $D_T$. This is a coherent span bound.
+
+Use the trace-product part of (37.4) on the first three bins and its rank part on the fourth. The identity split of each original overlap, followed by the Euclidean triangle inequality with the same weights $\sqrt{\lambda_i\mu_j}q/(\lambda_i+\mu_j+q)$ on every array, proves (37.5). At $N=0$ the first three bins are empty and the last is the identity on legal words, so the displayed upper bounds still apply. No state is pinched or replaced by its compressed spectrum. Squaring with $(\sum_{l=0}^3y_l)^2\le4\sum_{l=0}^3y_l^2$ and using $7N=T-\eta$ proves (37.6): the first three coefficients contribute $12$ and the last contributes $D_T$. This gives the literal finite-supply overhead, including positive-density supplies. In particular
+
+$$
+ \log(12+D_T)\le\log13+B\log9+8\log(T+8),\qquad 0\le\eta\le6B.
+$$
+
+The overhead is $O_h(B+\log(T+1))$, hence sublinear for $B=o(T)$ and for the contiguous experiment $B=1$. $\square$
+

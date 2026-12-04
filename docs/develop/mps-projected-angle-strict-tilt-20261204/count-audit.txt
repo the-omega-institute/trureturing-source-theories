@@ -1,0 +1,70 @@
+Independent symbolic review of count-resolved-envelope.txt
+Verdict: APPROVE, conditional on the separately audited projected-image angle lemma in proof.txt, as requested. No substantive mathematical defect found. Two nonblocking wording/citation clarifications appear below.
+
+SOURCE AND METHOD
+The canonical manuscript was read from local Git objects at the exact requested commit b223ffd66948b78d89859f41b36f941ae2ca4885, using GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. The checkout HEAD observed during discovery was 0450ab516be09ed1c855b0df29a3a95c0c9f596b; the pinned blob, rather than an assumption about that checkout, controls this review. Relevant pinned inputs are sections 1, 13-14, 16, 19-20, 35-36. The pinned manuscript SHA-256 is 3de16b14b37a8bcf5d15268e5b7bc70723694d1cc9e40c95969dc16acd4454a7, matching the retained author verification record.
+The reviewed extension SHA-256 is 33637ee51e1b042e891bb4240b0a8f159e76043761bf31e03e99d4edf4da1eba. The supplied lemma/proof SHA-256 is ddb3630d3f9e12329c9228dfb2edb58c57a5933b50b8f20d5c80d06ccba563ae. Both files were rehashed and unchanged before publication. This review independently derives the extension symbolically; it neither reruns author verification code nor claims Lean or numerical verification. The local projected-image geometry is an expressly supplied audited premise, not a new independent audit in this review.
+
+1. INCLUSIVE INTEGER CHERNOFF: PASS
+For the original fixed-frame physical experiment the marked nonnegative transfer gives E_M[xi^X] <= (1-p+p xi)^N, 0<xi<1. Stochastic remainders and one stationary initial distribution per true block preserve this bound, and independent true blocks multiply their moments at fixed M. Mixing a shared frame afterward preserves the same inequality; independence of windows under the averaged mixture is unnecessary.
+For integer 0<=j<=pN, the literal event X<=j satisfies xi^X >= xi^j. Consequently P_M(X<=j) <= xi^(-j)(1-p+p xi)^N. If 0<j/N<p, the optimizer is xi=(j/N)(1-p)/(p(1-j/N)), giving exp[-N D_Ber(j/N||p)]. At j=0 take xi down to zero and obtain (1-p)^N exactly as the Chernoff certificate. At j/N=p take xi up to one and obtain 1. For j/N>p use 1, exactly matching the clipped d(v)=0. There is no missing j+1 or integer-rounding correction. In particular P_M(X=j) is bounded by this inclusive tail. Both original mixture traces against R_j therefore satisfy Tr(A R_j),Tr(C R_j) <= tau_j=exp[-7N d(j/N)].
+
+2. ORIGINAL RANK, DENOMINATOR AND COHERENCE: PASS
+The projections R_j preserve the true endpoint sectors and sum to the identity on the original legal support. The supplied stronger projected-image lemma applies to a collection of patterns with exactly j informative positions, with angle epsilon= kappa^j. Its rank and two-trace estimates give
+ F_Rj(q) <= kappa^(2j) min{q^2 D_T/4,tau_j^2}.
+The factor 1/4 is justified by lambda mu/(lambda+mu+q)^2 <=1/4. The two-trace estimate uses the projected-image angle and the original positive sector masses, not a claim about normalized endpoint experiments. Summing the sector trace products is bounded by the product of the two global traces.
+The rank bound is for the original physical mixtures: within each true endpoint tuple, a path amplitude is 3^(-B/2) times the monomial in the nine transition square roots indexed by its nine aggregate directed-edge counts. There are at most binom(T+8,8) nonnegative count vectors. The single shared frame across all supplied blocks is essential here. Summing over at most 9^B true endpoint tuples gives D_T; internal cut tuples do not create another rank factor.
+For each q the original weighted array has coordinates
+ Z_R(q)_(z,i,k)=sqrt(lambda_i mu_k) q/(lambda_i+mu_k+q) <a_i,R b_k>.
+This is linear in R, with the same original eigenvalues for every j. Thus Z_I=sum_j Z_Rj and sqrt(F(q)) <= sum_j sqrt(F_Rj(q)) is the usual Hilbert space triangle inequality. No state, spectrum, sector mass, or denominator is replaced by that of a compression, and there is no receiver premeasurement.
+
+3. FINITE-SUPPLY EXPONENT AND N=0: PASS
+Write phi_s(v)=g(v)+max(2s,2d(v)), M_T=max(1,D_T/4), H=a+2d(0), and 7N=T-eta. For v=j/N the two terms before their minimum are exactly
+ (D_T/4) exp[-T(g(v)+2s)+eta g(v)]
+ and exp[-T(g(v)+2d(v))+eta(g(v)+2d(v))].
+Both eta coefficients are nonnegative and at most H. Taking their minimum gives F_Rj <= M_T exp(H eta) exp[-T phi_s(v)]. Replacing the discrete minimum by min over the whole interval [0,1] only weakens the estimate. The triangle inequality followed by the uniform term bound yields precisely (E1), with (N+1)^2, not merely an unspecified polynomial.
+When N=0 there is one actual count, X=0, and R_0=I. No expression j/N should be evaluated. Independently F(q)<=D_T q^2/4. Testing v=1 gives L(s)<=2s+a and H>=a, so
+ M_T exp(H T-T L(s)) >= (D_T/4) exp(-2sT),
+which proves the displayed (E1) also in this case. The remainder eta=sum_b(ell_b mod 7) lies in [0,6B]. Also N+1<=T+1 and log D_T=B log 9+O(log(T+1)). Thus the claimed O_h(B+log(T+1)) overhead is valid, uniform in s and the priors. It is o(T) for fixed h and B=o(T); the finite inequalities themselves require no sparsity assumption.
+
+4. L(s), FIRST TILT AND ALL ENDPOINTS: PASS
+For 0<=s<d(0), d is strictly decreasing on [0,p], so d(v_s)=s defines v_s in (0,p]. On [v_s,1], phi_s(v)=g(v)+2s has minimum at v_s. On [0,v_s], phi_s(v)=g(v)+2d(v). Its value at the join agrees, proving L(s)=min_[0,v_s](g+2d).
+Put Z_1=1-p+p kappa and v_1=p kappa/Z_1. The exact entropy completion is
+ g(v)+2d(v)=(2/7)[D_Ber(v||v_1)-log Z_1], 0<=v<=p.
+The unique unrestricted minimizer is v_1 and the minimum is C_1=-(2/7)log Z_1. Restriction to [0,v_s] gives C_1 when s<=d(v_1), and g(v_s)+2s when d(v_1)<=s<=d(0). For s>=d(0), max(2s,2d)=2s everywhere and v=0 gives L(s)=2s. At the common endpoint interpret v_d(0)=0 by continuous extension. The two piecewise joins agree exactly. The clipped region v>=p cannot lower any of these minima because g is increasing there.
+
+5. SECOND TILT AND PRECISE FULL-BAND SCOPE: PASS
+Put Z_2=1-p+p kappa^2 and v_2=p kappa^2/Z_2. Then 0<v_2<v_1<p and
+ g(v)+d(v)=(1/7)[D_Ber(v||v_2)-log Z_2], 0<=v<=p.
+Hence its unique minimum is C_2=-(1/7)log Z_2. On the first segment L-s=C_1-s decreases to g(v_1)+d(v_1). On the middle segment it equals g(v_s)+d(v_s), with v_s covering [0,v_1], which contains v_2. On the last segment L-s=s>=d(0)>C_2. Thus
+ inf_(s>=0)(L(s)-s)=C_2,
+attained at s_2=d(v_2). Consequently C_2>=E is exactly the all-s test for this particular envelope to certify L(s)>=E+s. It is sufficient for the physical floor exponent with its stated finite-supply overhead, and gives W(q)<=4F(q) for the original inclusive floor as well.
+If C_2<E, this envelope fails its target at s_2; indeed s_2<C_2<E, so this is an intermediate-band scale. Such failure is failure of this certificate, not a physical lower bound or a proof of an obstruction. Other physical estimates, including the already established endpoint intervals, may cover it. No comparison C_2 versus the actual E_pair(h) for all h has been established here, no all-h closure follows, and no minimax equality for arbitrary singular priors is asserted. The hypotheses fix h and preserve the physical sparse supply; one cannot infer the same asymptotic exponent for positive-density segmentation by dropping its overhead.
+
+6. FOUR-INTERVAL COMPARISON: PASS AT THE EXPONENT LEVEL
+For fixed 0<alpha<beta<chi<p, the four-bin rate in proof.txt is
+ R_4(s)=min{2d(alpha),g(alpha)+2d(beta),g(beta)+2d(chi),2s+g(chi)}.
+For v in the successive bins [0,alpha),[alpha,beta),[beta,chi),[chi,1], phi_s(v) is at least the respective displayed bin rate: g is increasing, d is nonincreasing, and max(2s,2d) dominates whichever branch was retained. Therefore L(s)>=R_4(s). One may also retain max(2s,2d(right endpoint)) in each finite bin to get an intermediate, stronger coarsened rate, still no larger than L(s).
+If a nondegenerate bin contains the minimizing v in its interior, its left g endpoint strictly underestimates g(v) because a>0. Its coarse bin value is strictly below L(s), hence so is the minimum of the bin values. This verifies the claimed strict-loss qualification. There is no uniform strict-improvement assertion at a boundary minimizer or in a limit of vanishing bin widths. The rate comparison does not imply that the (N+1)^2-prefactor bound is numerically smaller at every finite T than the four-bin bound with its constant number of terms. Nor does it imply that the standalone integrated rate C_2 beats a four-bin estimate combined with other endpoint estimates. Retaining any better existing estimate is valid.
+
+7. EXACT FLOOR INTEGRAL, MINKOWSKI AND PHYSICAL POVM: PASS
+For x=lambda+mu>0,
+ integral_0^infinity [q^2/(x+q)^2] dq/q^2=1/x.
+Thus the same original weighted array satisfies ||Z_I||_(L2(dq/q^2;ell2))^2=K. Applying Minkowski in this Hilbert space, and integrating the established per-count upper bound, is valid without any interchange of an uncontrolled asymptotic limit.
+For tau>0, split at q_*=2 tau/sqrt(D_T). The part below q_* is (D_T/4)q_*=sqrt(D_T)tau/2, and the part above is tau^2/q_*=sqrt(D_T)tau/2. Therefore
+ integral min{q^2 D_T/4,tau^2} dq/q^2=sqrt(D_T)tau
+exactly, with no factor-of-two loss. It follows that
+ sqrt(K)<=D_T^(1/4) sum_(j=0)^N kappa^j tau_j^(1/2).
+Each squared summand equals sqrt(D_T) exp[-(T-eta)(g(v)+d(v))]. Since g+d>=C_2 globally (also on v>=p) and g+d<=a+d(0), each is at most
+ sqrt(D_T) exp[eta(a+d(0))] exp(-T C_2).
+Squaring the bound on the finite sum gives exactly the claimed K inequality for N>0.
+The N=0 case is not included in that paragraph's j/N notation, but is harmless and can be stated explicitly: R_0=I, tau_0=1, F(q)<=min{D_T q^2/4,1}, so K<=sqrt(D_T). In fact the displayed exponential K bound extends unchanged to N=0 because eta=T and a+d(0)>=C_2. This supplies a complete finite-supply endpoint without invoking an undefined ratio.
+Canonical Proposition 14.1 transfers this original K to equal-weight Bayes error <=4K of the grouped square-root POVM built from the full original A,C. Under the physical Haar priors, the same effects have worst conditional error <=C_h(T+1)K. The two priors must be the physical Haar priors (or satisfy the existing domination hypothesis) for the latter comparison; it is not a conclusion for arbitrary singular priors. No measured count receiver is introduced.
+
+NONBLOCKING CLARIFICATIONS
+A. At extension line 43, cite canonical Proposition 14.1 or (35.1) for the full energy. Literal (16.1) is the truncated identity K^{>=q_0}=integral_(q_0)^infinity F dq/q^2, not the definition of full K. Taking q_0 down to zero also recovers full K, so this is a citation clarification and does not change the proof.
+B. At extension line 32, describe recovery/dominance of the four-bin bound explicitly as recovery/dominance of its decay exponent. A literal finite-prefactor recovery is not obtained just by substituting endpoint rate values in the all-count sum. The requested rate comparison and the stated sufficient criterion remain correct.
+For endpoint clarity one may also define v_d(0)=0 in the closed piecewise display and record the N=0 energy estimate above. Neither requires changing the mathematical claims.
+
+EXECUTION AND RETENTION
+No Git mutation, fetch, Lean process, external call, remote publication, extra agent, worktree, or background job was used. Original mathematical input files were read-only. New worker-owned files are only this review.txt and the required result.json and completion.sentinel in the assigned runner attempt. Atomic publication uses temporary names followed by os.replace, and leaves no disposable temporary artifacts. No worktree was created, so none requires cleanup. These review artifacts are intentionally retained as the requested delivery.

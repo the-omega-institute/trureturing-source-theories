@@ -1,0 +1,37 @@
+**Corollary 38.2 (The actual grouped square-root POVM).** For $s_*>0$, arbitrary independent priors and $B=o(T)$,
+
+$$
+ K_{\mathcal S}\le\exp\left[-T\min\left\{E,
+             \frac{2E+c_h-s_*+G}{2}\right\}
+                         +O_h(B+\log(T+1))\right].
+\tag{38.4}
+$$
+
+This strictly improves the guarantee in (36.2) whenever that guarantee is below $E$. The physical null effect remains
+
+$$
+ D=(A+C)^{-1/2}A(A+C)^{-1/2}
+$$
+
+on the joint support, with its complement deciding the alternative, completed by real binary effects on the orthogonal complement. It acts on the original supplied edges. For arbitrary priors its equal-weight Bayes error is at most $4K_{\mathcal S}$. For the two physical Haar priors, the same effects have maximum of the two worst conditional errors at most $C_h(T+1)K_{\mathcal S}$. These are the existing conclusions of Proposition 14.1; no preliminary measurement of a virtual projection is made.
+
+*Proof.* Squaring (37.5) gives, for all $q>0$, $F(q)\le L+H_1q^2$ with the literal coefficients
+
+$$
+\begin{aligned}
+ L&=4e^{-14Nd(\alpha)}+4\kappa^{2\alpha N}e^{-14Nd(\beta)}
+                         +4\kappa^{2\beta N}e^{-14Nd(\chi)},\\
+ H_1&=D_T\kappa^{2\chi N}.
+\end{aligned}
+$$
+
+The rates of $L,H_1$ are at least $E+s_*+\min(\gamma_0,\gamma_1,\gamma_2)$ and $g(\chi)=E-s_*+G$, with the established overhead. On $[q_*,1]$, $q_*=e^{-s_*T}$, (15.1) for arbitrary priors gives $F\le Uq+R_{\rm rem}$ with rates $E,E+c_h$. This applies eventually for $B=o(T)$. Combining the bounds yields
+
+$$
+ F\le Uq+L+\min\{R_{\rm rem},H_1q^2\}.
+$$
+
+Against $dq/q^2$, the first two integrals cost at most $Us_*T$ and $L/q_*$, of rate at least $E$. The exact positive-axis integral of the minimum is $2\sqrt{R_{\rm rem}H_1}$. On $[e^{-ET},q_*]$ use the uniform section-36 floor bound; below $e^{-ET}$ use $D_Tq^2/4$; above $1$ use $\operatorname{Tr}(AC)\le4^{-B}e^{-ET}$. These remaining integrals have rate at least $E$. The full identity $K_{\mathcal S}=\int_0^\infty F(q)\,dq/q^2$ from Proposition 14.1 proves (38.4). When $s_*=0$, that section-36 argument already gives rate $E$. $\square$
+
+Combining Theorem 38.1 with §15 and §36 leaves at most $c_h<s<s_*-\delta_h$ unresolved when nonempty; both endpoints are covered. If $s_*-\delta_h\le c_h$, these estimates cover the whole target band. The sufficient risk condition $c_h-s_*+G\ge0$ reaches the pair benchmark for the physical Haar test, using the existing fixed-pair converse on sparse supplies. Neither favorable comparison is established here for every physical $h$. An exact Haar floor rate in the newly covered interval, a full unconditional minimax equality, and a physical obstruction in the remaining same-supply band are not consequences of these estimates.
+

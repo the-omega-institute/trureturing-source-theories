@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "arithmetic": "exact fractions; no floating point",
+  "source_revision": "b223ffd66948b78d89859f41b36f941ae2ca4885",
+  "pinned_bytes_equal_actual_source": true,
+  "checks": [
+    "exact section-36 p",
+    "both physical plane-angle identities at h=1",
+    "angle-weighted trace product with noncommuting A,C,Q",
+    "original-spectra regularized floor via exact Sylvester solve",
+    "coherent triangle bound without pinching"
+  ],
+  "plane_cosine_squared": [
+    "223466843901612/223466851793111",
+    "976590125195364/976590160348405"
+  ],
+  "operator_example": {
+    "q": "1/7",
+    "floor_Q": "6159411336359991556/5709779102761860323521",
+    "upper_bound": "9/2450",
+    "all_three_operators_noncommuting_as_required": true
+  },
+  "scope": "Finite corroboration only; all-T and strict-interval proofs are analytic in proof.txt.",
+  "sha256": {
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md": "3de16b14b37a8bcf5d15268e5b7bc70723694d1cc9e40c95969dc16acd4454a7",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-small-exponent-20261204/theory-stronger-p-append.txt": "7a7d66f6f91c472cd5148193dc642ab163bb37022666f0422388a5e843f99ce3",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-continuum-tilt-20261203/proof.txt": "c3107a0b6345598d6d79a80540f722f2ebdffccbc4590c899f3133d77ca1f3f1",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-continuum-tilt-20261203/sources/msw-section4-excerpts.tex": "3e20318dff7d3d74273d827f0988b5c9e2b673849430c81dcc4cef61427b0e44",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-continuum-tilt-20261203/sources/fang-hayashi-assumptions.tex": "93c92ced2f6d37bd64f833795ae31e5a326828592cb41ff1633d7df2f49dd9b1",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/proof.txt": "ddb3630d3f9e12329c9228dfb2edb58c57a5933b50b8f20d5c80d06ccba563ae",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/verify.py": "03830e2eb3a5943ce165420bdaef59d7badf5d242df7abec59d61a5279feff2c"
+  }
+}

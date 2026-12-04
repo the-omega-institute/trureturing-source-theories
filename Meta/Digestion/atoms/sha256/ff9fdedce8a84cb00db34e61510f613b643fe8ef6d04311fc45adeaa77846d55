@@ -1,0 +1,27 @@
+**Corollary 39.3 (Exact full-energy integration and the same physical test).** For every finite supply,
+
+$$
+ K_{\mathcal S}\le(N+1)^2\sqrt{D_T}
+        e^{\eta(a_\kappa+d(0))}e^{-TC_2}.
+\tag{39.4}
+$$
+
+For $B=o(T)$ this gives rate at least $C_2$ for the equal-weight Bayes error of the same grouped square-root POVM, and for its worst conditional error under the two physical Haar priors, with the factors stated in Corollary 38.2. One may retain (38.4) whenever it gives a better guarantee. This standalone energy estimate is not asserted to improve every bound that combines four bins with other endpoint estimates.
+
+*Proof.* Use the full original-energy identity from Proposition 14.1 (also (35.1)), $K=\int_0^\infty F(q)\,dq/q^2$. Literal (16.1) is its truncated version. For $\tau>0$ the exact integral, split at $q=2\tau/\sqrt{D_T}$, is
+
+$$
+ \int_0^\infty\min\{q^2D_T/4,\tau^2\}\frac{dq}{q^2}
+       =\sqrt{D_T}\,\tau.
+$$
+
+Apply Minkowski to the finite identity split of the original weighted arrays in the Hilbert space with measure $dq/q^2$. Equation (39.2) gives, for $N>0$,
+
+$$
+ \sqrt K\le D_T^{1/4}\sum_{j=0}^N\kappa^j\tau_j^{1/2}.
+$$
+
+The square of each summand including $D_T^{1/4}$ equals $\sqrt{D_T}e^{-(T-\eta)(g(v)+d(v))}$, with $v=j/N$. On $[0,1]$, $g+d\ge C_2$ and $g+d\le a_\kappa+d(0)$. A uniform summand bound and then squaring the finite sum proves (39.4). At $N=0$, there is one count, $R_0=I$, $\tau_0=1$, and $F(q)\le\min\{D_Tq^2/4,1\}$, giving $K\le\sqrt{D_T}$. This implies (39.4) because $\eta=T$ and $a_\kappa+d(0)\ge C_2$. The Proposition 14.1 comparison applies to this original $K$ and the full original $A,C$. $\square$
+
+If $C_2<E$, the envelope fails the $E+s$ target at $s=d(v_2)$. This is a limitation of this certificate, not a physical lower bound: other established floor bounds may cover that scale. The criterion does not prove all-$h$ closure, a physical obstruction, or minimax equality for arbitrary singular priors. Sublinear overhead still requires $B=o(T)$; its explicit finite-supply cost cannot be dropped for positive-density segmentation.
+

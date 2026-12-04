@@ -1,0 +1,31 @@
+**Lemma 37.2 (Angle-weighted original-spectrum bound).** More generally, let $A,C\ge0$ preserve their original orthogonal endpoint blocks, and let $R$ be an orthogonal projection preserving those blocks. Retain two distinct hypotheses: there are orthogonal $L_0,L_h\le R$ containing $R\operatorname{ran}A$ and $R\operatorname{ran}C$, respectively; and the normalized projected spaces satisfy $\|L_0L_h\|\le\epsilon$. Put $a_R=\operatorname{Tr}(AR)$, $c_R=\operatorname{Tr}(CR)$ and $r_*=\min(\operatorname{rank}A,\operatorname{rank}C)$. Then
+
+$$
+\begin{aligned}
+ F_R(q)&=\sum_{z,i,j}\frac{\lambda_i\mu_jq^2}
+                   {(\lambda_i+\mu_j+q)^2}|\langle a_i,Rb_j\rangle|^2,\\
+ F_R(q)&\le\epsilon^2\min\left\{\frac{q^2r_*}{4},\,
+                  \frac{q\min(a_R,c_R)}4,\,a_Rc_R\right\}.
+\end{aligned}
+\tag{37.4}
+$$
+
+The denominators use the original positive eigenvalues. The weaker estimate $\|P_A R P_C\|\le\epsilon$, where $P_A,P_C$ are the original support projections, does not alone imply the trace-product conclusion in (37.4).
+
+*Proof.* Since $R^2=R$, the two retained hypotheses give
+
+$$
+ |\langle a_i,Rb_j\rangle|^2
+ =|\langle Ra_i,Rb_j\rangle|^2
+ \le\epsilon^2\|Ra_i\|^2\|Rb_j\|^2.
+$$
+
+Dropping the floor multiplier and summing yields $F_R\le\epsilon^2a_Rc_R$: the sum of the endpoint-wise trace products is bounded by the product of the global traces. Also $\|P_A R P_C\|\le\epsilon$, so its squared Hilbert–Schmidt norm is at most $\epsilon^2r_*$. The scalar inequality $\lambda\mu/(\lambda+\mu+q)^2\le1/4$ proves the rank term. Finally $RP_CR$ is a positive contraction supported on $\operatorname{ran}L_h$, hence $RP_CR\le L_h$. Consequently
+
+$$
+ \sum_j|\langle Ra_i,Rb_j\rangle|^2
+ \le\|L_hRa_i\|^2\le\epsilon^2\|Ra_i\|^2.
+$$
+
+Use $q\mu/(\lambda+\mu+q)^2\le1/4$ and then interchange $A,C$ to obtain the middle term. These arguments allow kernels, repeated eigenvalues, complex operators, and noncommuting $A,C,R$. $\square$
+
