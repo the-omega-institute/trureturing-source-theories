@@ -1,0 +1,28 @@
+### 73.4. Sealed computation and actual independent acceptance
+
+The author-sealed fresh run exited $0$ with `PASS`, accepting 2,465 of 4,923 tested $s$ cells and 36,273 of 50,361 tested $v$ tiles. It checked 72,197 finite energy bins, including 32,310 signed cold bins, with no discarded partial $v$ covers. Method counts are: tilted dual 441; variable warm 13,700; joint energy 20,212; inherited cold sector 1: 1,024; inherited cold sector 2: 896. The exact $sv$ area is $23/1000$ and $sqv$ volume is $23/1000000$.
+
+The stored rigorous minimum is
+
+$$
+\frac{110039113650011679}{1000000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+The least stored used signed cold $q$-derivative lower enclosure is $893988886053552927137/250000000000000000000000>0$. These are sufficient floors, without a claim of physical attainment or identification of an optimizer.
+
+The independent reviewer actually ran `python3.12 -B validate-partition.py` on the accepted partition, exited $0$ and obtained `PASS`. This freshly reevaluated every admitted rectangle and its energy cover using the original outer 16-term and embedded 24-term Fraction logarithms. It did not trust saved floors or resume a prior acceptance. Its fresh minimum is
+
+$$
+\frac{110039113650010823}{1000000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+The slightly different minima come from distinct rigorous logarithm enclosures. Every non-observational validator field agrees with the author validation. The independent [audit](../../wu-0580-continuation-20261204/independent/audit.txt), [replay receipt](../../wu-0580-continuation-20261204/independent/replay-receipt.json) and [checks receipt](../../wu-0580-continuation-20261204/independent/checks-receipt.json) record mathematical approval, source comparisons, closed-cover checks and the separate diagonal witness.
+
+| Sealed object | SHA-256 |
+| --- | --- |
+| Exact accepted journal bytes, 9,444,831 bytes | `502440d40ff5970654ca2bdd0b9989b1bdb105d42f23c0aaa08fade60509089d` |
+| Stored new-arithmetic partition digest | `c8b14b8066f93f704c3631da3562af9f0b31b38ddbb588e0862daed4790a02f1` |
+| Fresh original-arithmetic partition digest | `81e8d6d3059d79b117fc603371cc50abb4c6da4e18329c55f5389af6d44c8669` |
+| Terminal journal chain | `616b628de3558a2b6b82c0c2494b1dc90acda615df71cea36b7d95c45fcc8fed` |

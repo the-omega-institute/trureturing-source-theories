@@ -1,0 +1,47 @@
+**Proposition 73.3 (Completion retaining the actual diagonal norm).** Under the checked domains of §73.2, let $V=\|(I-\mathcal O_Q)D_w\|^2$. Then
+
+$$
+V\ge\frac92 r,\qquad
+\frac{E-2u}{u}\ge\frac{\kappa A_{\rm cross}^2d}{d+18\kappa\epsilon^2}\quad(u>0).
+$$
+
+Capping a certified gain by $k-2$ again gives an all-energy inequality. It needs no separate positive direct-crossing assumption.
+
+Proof. For Hermitian $H=\left(\begin{smallmatrix}h&z_0\\\overline z_0&j\end{smallmatrix}\right)$ orthogonal to $L$, $h=-\sqrt8 j$ and
+
+$$
+\|\mathcal D(H)\|^2-\frac92\|H\|^2=\frac{81}{2}j^2\ge0.
+$$
+
+Apply this to $X,F$. The same-state trace bound gives $|c|^2\le2ru/B_0\le4Vu/(9B_0)$. Retaining $V$ in the single directed energy inequality yields
+
+$$
+\begin{aligned}
+E&\ge\frac29(V+\|\mathcal O_QD_w\|^2)+\kappa\|\mathcal O_PD_w\|^2
+\ge2u+\frac{2d}{9}V+\kappa\|\mathcal O_PD_w\|^2,\\
+\frac{\|\mathcal O_PD_w\|}{\sqrt u}&\ge(A_{\rm cross}-2\epsilon\sqrt{V/u})_+.
+\end{aligned}
+$$
+
+Use weighted Cauchy–Schwarz with $y=\sqrt{V/u}$ and coefficient $2d/9$. This proves the denominator $d+18\kappa\epsilon^2$ in place of $d+36\kappa\epsilon^2$, including a vanishing positive part. For positive $\kappa,A_{\rm cross},d,\epsilon$, the improvement is
+
+$$
+\frac{18\kappa^2A_{\rm cross}^2d\epsilon^2}
+{(d+18\kappa\epsilon^2)(d+36\kappa\epsilon^2)}>0.
+$$
+
+The independent reviewer separately executed the exact [diagonal supplement](../../wu-0580-continuation-20261204/diagonal-supplement.py), after the partition worker exited, matching the [author witness receipt](../../wu-0580-continuation-20261204/diagonal-receipt.json). On the entire closed rectangle
+
+$$
+s\in\left[\frac{14999}{10000000},\frac{15001}{10000000}\right],\qquad
+v\in\left[\frac{8999}{10000},\frac{9001}{10000}\right],
+$$
+
+at comparison cap $k=21/10$, the old rounded gain is $69269/1000000$ and the improved gain is $34707/500000$. Hence every state in that rectangle satisfies
+
+$$
+E\ge\frac{1034707}{500000}u
+$$
+
+at every warm energy, with the same complex all-rank scope. The unrounded pointwise improvement has the positive lower enclosure $72407470284632982261/500000000000000000000000$. This witness is separate from occupation-cover admission and asserts no further occupation interval.
+

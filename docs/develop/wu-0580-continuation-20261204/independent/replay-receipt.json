@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "fresh original-Fraction-log evaluation of EVERY admitted rectangle and its energy cover",
+  "review_role": "same author session, no independent reviewer claimed",
+  "closed_q_interval": [
+    "57/1000",
+    "29/500"
+  ],
+  "revalidated_s_strips": 2465,
+  "revalidated_v_tiles": 36273,
+  "energy_cells": 72197,
+  "minimum_lower_exact": "110039113650010823/1000000000000000000000000",
+  "strict_full_fiber_margin": "1/10000000",
+  "methods": {
+    "tilted_dual": 441,
+    "variable_warm": 13700,
+    "joint_energy": 20212,
+    "cold_original_1": 1024,
+    "cold_original_2": 896
+  },
+  "exact_sv_area_by_method": {
+    "tilted_dual": "337199/16384000",
+    "variable_warm": "245533/131072000",
+    "joint_energy": "8351551/16384000000",
+    "cold_original_1": "1/50000",
+    "cold_original_2": "1/62500"
+  },
+  "exact_total_sqv_volume": "23/1000000",
+  "journal_sha256": "502440d40ff5970654ca2bdd0b9989b1bdb105d42f23c0aaa08fade60509089d",
+  "journal_chain": "616b628de3558a2b6b82c0c2494b1dc90acda615df71cea36b7d95c45fcc8fed",
+  "new_arithmetic_partition_sha256": "c8b14b8066f93f704c3631da3562af9f0b31b38ddbb588e0862daed4790a02f1",
+  "original_arithmetic_partition_sha256": "81e8d6d3059d79b117fc603371cc50abb4c6da4e18329c55f5389af6d44c8669",
+  "acceptance_arithmetic": "original 16/24-term Fraction logarithms and original integer root intervals; fast logs disabled",
+  "large_energy_lower_exact": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+  "inherited_large_s_lower_exact": "72/512125",
+  "cpu_seconds_hard_limit": 900,
+  "single_process": true,
+  "elapsed_seconds_display_only": 147.8385082919849,
+  "maximum_resident_set_size_platform_units": 52936704,
+  "validator_sha256": "966926b8c05d04955b6d0ef6a1a36f5102a8444bd97948e19e980dc617d85c0f",
+  "replay_sha256": "a512c04800d8f1c31c25c4a209a6d9852520bbce529973b43437bcfc2e6f35a8"
+}

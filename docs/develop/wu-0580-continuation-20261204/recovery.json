@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "theory_objects_read": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+      "bytes": 196420,
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+      "bytes": 216616,
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+      "bytes": 179247,
+      "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+    }
+  },
+  "antecedent_artifacts": {
+    "below-0550-replay.py": {
+      "bytes": 65587,
+      "sha256": "56c38eec1868061b91e5a413cc515deebb79746b507d498bdd6997ec236fe280"
+    },
+    "below-0550-progress.txt": {
+      "bytes": 598,
+      "sha256": "9ba1db0a34487d0a3f35a6a0e5d5455b4a15b4ead6e803287705b48d7e904236"
+    },
+    "replay.py": {
+      "bytes": 58786,
+      "sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3"
+    },
+    "receipt.json": {
+      "bytes": 23157,
+      "sha256": "7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9"
+    },
+    "coupling-replay.py": {
+      "bytes": 11039,
+      "sha256": "8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89"
+    },
+    "coupling-receipt.json": {
+      "bytes": 19090,
+      "sha256": "488023218d804e4e126ba56447a0868da187f55e9caacbdba8c8a97619a30cf6"
+    },
+    "proof.txt": {
+      "bytes": 21934,
+      "sha256": "6426b101ae4b78f3e07444b9b921c9a7ea43e5a782e24183507f3392cd1e24f7"
+    },
+    "independent/audit.txt": {
+      "bytes": 19648,
+      "sha256": "6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366"
+    }
+  },
+  "old_attempt": {
+    "q": [
+      "11/200",
+      "3/50"
+    ],
+    "cpu_limit_seconds": 480,
+    "exit": 152,
+    "sealed": false,
+    "last_emitted_s_count": 1200,
+    "last_emitted_s_endpoint": "26703/20480000",
+    "last_emitted_v_tiles": 28314,
+    "reuse": "source and proven coupling; old unrecorded strips are recomputed, not trusted as sealed evidence"
+  }
+}

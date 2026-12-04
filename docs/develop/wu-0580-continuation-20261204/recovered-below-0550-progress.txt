@@ -1,0 +1,12 @@
+accepted s 100 endpoint 409/1024000 v tiles 961
+accepted s 200 endpoint 509/1024000 v tiles 2111
+accepted s 300 endpoint 1571/2560000 v tiles 3320
+accepted s 400 endpoint 1871/2560000 v tiles 4763
+accepted s 500 endpoint 213/256000 v tiles 6489
+accepted s 600 endpoint 233/256000 v tiles 8391
+accepted s 700 endpoint 253/256000 v tiles 10455
+accepted s 800 endpoint 273/256000 v tiles 12809
+accepted s 900 endpoint 293/256000 v tiles 15499
+accepted s 1000 endpoint 3159/2560000 v tiles 18833
+accepted s 1100 endpoint 3303/2560000 v tiles 23414
+accepted s 1200 endpoint 26703/20480000 v tiles 28314
