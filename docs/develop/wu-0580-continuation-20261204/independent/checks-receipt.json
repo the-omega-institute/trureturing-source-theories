@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "role": "independent review; no new search",
+  "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "audit_check_source_sha256": "836a355a302cd9315ecc91c8740409779adf55c4b35afe303d0db5a870e15d23",
+  "sealed_artifacts": {
+    "proof.txt": {
+      "bytes": 16736,
+      "sha256": "4b8c011f7a1e05a4e36d57aafe640f0c6d562f3ef37181848a257388caf66a3a"
+    },
+    "recovery.json": {
+      "bytes": 2570,
+      "sha256": "e833701aeb599ad3447f9365d431e16714468642adac71890ad29a8475a3d616"
+    },
+    "recovered-below-0550-replay.py": {
+      "bytes": 65587,
+      "sha256": "56c38eec1868061b91e5a413cc515deebb79746b507d498bdd6997ec236fe280"
+    },
+    "recovered-below-0550-progress.txt": {
+      "bytes": 598,
+      "sha256": "9ba1db0a34487d0a3f35a6a0e5d5455b4a15b4ead6e803287705b48d7e904236"
+    },
+    "replay.py": {
+      "bytes": 68441,
+      "sha256": "a512c04800d8f1c31c25c4a209a6d9852520bbce529973b43437bcfc2e6f35a8"
+    },
+    "fast_log.py": {
+      "bytes": 3091,
+      "sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50"
+    },
+    "receipt.json": {
+      "bytes": 37286,
+      "sha256": "4efdef3b6b7fadd27035ffc03c57b2e17d4a1fab4dc3e0e0d604d06a92e94a13"
+    },
+    "partition.jsonl": {
+      "bytes": 9444831,
+      "sha256": "502440d40ff5970654ca2bdd0b9989b1bdb105d42f23c0aaa08fade60509089d"
+    },
+    "diagonal-supplement.py": {
+      "bytes": 3442,
+      "sha256": "554ca5be3a057fd12eb043f45fbd66d178e8b5548d197f88592e166611a3e21c"
+    },
+    "diagonal-receipt.json": {
+      "bytes": 14878,
+      "sha256": "6e9d95ac7052eb3267004422e93dbff8c3c1633727e1f02e11df59bc105c32b9"
+    },
+    "validate-partition.py": {
+      "bytes": 6489,
+      "sha256": "966926b8c05d04955b6d0ef6a1a36f5102a8444bd97948e19e980dc617d85c0f"
+    },
+    "validation.json": {
+      "bytes": 2036,
+      "sha256": "1ae2cd5cd59c47883203cfe8e3083ce242f3fc0021e21b7a33162531c15bddaf"
+    }
+  },
+  "theory_file_hashes": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+      "bytes": 196420,
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+      "bytes": 216616,
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+      "bytes": 179247,
+      "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+    }
+  },
+  "theory_binding": "actual file bytes match recovery.json hashes recorded at the specified pin; no Git invoked",
+  "published_function_ast_matches": [
+    "sqrt_up",
+    "hellinger_tile",
+    "log_series",
+    "logs",
+    "cube_up",
+    "entropy_lower",
+    "entropy_upper",
+    "alpha_lower_times",
+    "alpha_upper_times",
+    "cold_cell",
+    "dual_correction_lower",
+    "kl_tile",
+    "recovery_correction_lower",
+    "algebra_audit",
+    "variable_warm_gain",
+    "coupled_thermal_residual",
+    "cap_derivative",
+    "cold_formula",
+    "entropy_warm_lower",
+    "energy_cover",
+    "sector",
+    "joint_thermal_bounds",
+    "joint_warm_gain",
+    "joint_coupling_audit"
+  ],
+  "literal_embedded_cold_source_equals_published_section_72_8": true,
+  "embedded_cold_source_sha256": "e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e",
+  "fresh_original_arithmetic_receipt_matches_author_nonobservational_fields": true,
+  "journal_partition_digest": "c8b14b8066f93f704c3631da3562af9f0b31b38ddbb588e0862daed4790a02f1",
+  "journal_chain": "616b628de3558a2b6b82c0c2494b1dc90acda615df71cea36b7d95c45fcc8fed",
+  "accepted_s_strips": 2465,
+  "accepted_v_tiles": 36273,
+  "finite_energy_bins": 72197,
+  "signed_cold_energy_bins": 32310,
+  "original_arithmetic_minimum": "110039113650010823/1000000000000000000000000",
+  "new_arithmetic_stored_minimum": "110039113650011679/1000000000000000000000000",
+  "minimum_signed_cold_q_derivative": "893988886053552927137/250000000000000000000000",
+  "exact_sqv_volume": "23/1000000",
+  "literal_CAR_and_Gibbs_check": {
+    "warm_small_energy_cap": "21/5000",
+    "rare_block_norm_square_upper": "519/5000000",
+    "spectral_gap_lower": "7691/30000",
+    "crossing_off_norm_coefficient_lower": "223/125",
+    "proved_energy_gain_coefficient": "49/2304",
+    "used_energy_gain_coefficient": "1/50",
+    "signed_CAR_and_Gibbs_ratios": "PASS",
+    "directed_scalar_ratio_identity": "PASS"
+  },
+  "diagonal_witness": {
+    "status": "PASS",
+    "s": [
+      "14999/10000000",
+      "15001/10000000"
+    ],
+    "v": [
+      "8999/10000",
+      "9001/10000"
+    ],
+    "cap": "21/10",
+    "all_complex_psd_ranks": true,
+    "all_warm_energies": true,
+    "actual_diagonal_norm": "V=||(I-O_Q)D_w||^2 >= (9/2)r",
+    "same_energy_coercivity": "E >= 2u+(2/9)d*V+kappa||O_P D_w||^2",
+    "crossing": "||O_P D_w||/sqrt(u) >= (A_cross-2epsilon*sqrt(V/u))_+",
+    "new_completion": "kappa*A_cross^2*d/(d+18*kappa*epsilon^2)",
+    "old_completion": "kappa*A_cross^2*d/(d+36*kappa*epsilon^2)",
+    "old_completion_enclosure": [
+      "34634623522500869352151/500000000000000000000000",
+      "17317884320777564378869/250000000000000000000000"
+    ],
+    "new_completion_enclosure": [
+      "271148936553160499521/3906250000000000000000",
+      "69416357429232812163703/1000000000000000000000000"
+    ],
+    "strict_pointwise_improvement_enclosure": [
+      "72407470284632982261/500000000000000000000000",
+      "5795436820995825263/40000000000000000000000"
+    ],
+    "old_rounded_gain": "69269/1000000",
+    "new_rounded_gain": "34707/500000",
+    "proved_energy_coefficient": "1034707/500000",
+    "no_direct_crossing_positivity_required": true,
+    "physical_statement": "E >= proved_energy_coefficient*u at every warm energy on this whole closed rectangle",
+    "no_occupation_cover_claim": true
+  },
+  "supplied_artifacts_unchanged": true,
+  "single_cpu_process_at_a_time": true,
+  "cpu_seconds_hard_limit": 60
+}

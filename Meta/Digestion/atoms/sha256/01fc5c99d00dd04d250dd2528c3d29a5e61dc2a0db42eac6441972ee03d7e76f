@@ -1,0 +1,29 @@
+**Lemma 73.2 (Completed-square warm estimate).** Under these checked domains and $u>0$, the same directed physical energy satisfies
+
+$$
+\frac{E-2u}{u}\ge d x^2+\kappa(A_{\rm cross}-6\epsilon x)_+^2
+\ge\frac{\kappa A_{\rm cross}^2d}{d+36\kappa\epsilon^2},
+\qquad x=\sqrt{r/u}.
+$$
+
+Thus any nonnegative certified $g_k\le\min\{k-2,\kappa A_{\rm cross}^2d/(d+36\kappa\epsilon^2)\}$ proves $E\ge(2+g_k)u$ at every warm energy.
+
+Proof. The Hermitian warm map $\mathcal D(H)=\sqrt8 He-eH$ obeys $\mathcal D(L)=0$ and $\|\mathcal D(H)\|^2\le9\|H\|^2$. The exact complex off-block identity is
+
+$$
+\|\mathcal O_QD_w\|^2
+=9u+9(|C_{00}|^2+|C_{11}|^2)-18|c|^2
+\ge9(u-|c|^2).
+$$
+
+Consequently $\|(I-\mathcal O_Q)D_w\|^2\le9r$, and the orthogonal-crossing lemma gives $\|\mathcal O_PD_w\|/\sqrt u\ge(A_{\rm cross}-6\epsilon\sqrt{r/u})_+$. The inherited directed cubic ratio, in both crossing directions, gives the single inequality
+
+$$
+E\ge\frac29\|D_w\|^2+\kappa\|\mathcal O_PD_w\|^2
+\ge p+\kappa\|\mathcal O_PD_w\|^2.
+$$
+
+Combining its terms with $p\ge2u+d r$ proves the first assertion. For $A,b,x\ge0$, $A\le(A-bx)_++bx$; weighted Cauchy–Schwarz gives $d x^2+\kappa(A-bx)_+^2\ge\kappa A^2d/(d+\kappa b^2)$, including the region where the positive part vanishes. Take $b=6\epsilon$. These are terms of one physical energy inequality. For $E>ku$, the cap $g_k\le k-2$ supplies the all-energy conclusion.
+
+The occupation executable retains exactly the three completed-square functions of §72.12. It maximizes the gains over $k=41/20,21/10,11/5$, the direct gain and the inherited variable gain; it never adds gains. New gains are rounded down to multiples of $10^{-6}$. Its implementation additionally requires a positive direct crossing enclosure before admitting a cap; failure contributes no new gain. On the whole closed witness rectangle of §73.5, the recovered rounded gain improves from $55047/10^6$ to $69269/10^6$. The mathematical change from the §72 occupation run is the use of this recovered completion in a finished certificate.
+

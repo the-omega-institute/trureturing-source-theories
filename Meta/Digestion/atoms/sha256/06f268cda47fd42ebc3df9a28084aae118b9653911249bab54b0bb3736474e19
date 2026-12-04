@@ -1,0 +1,33 @@
+### 73.6. Reproduction without a stored duplicate partition
+
+The named reproducibility companion is `docs/develop/wu-0580-continuation-20261204/` relative to the publisher's repository root. It retains the exact original proof, seal, sources and receipts. Executables are [replay.py](../../wu-0580-continuation-20261204/replay.py), [fast_log.py](../../wu-0580-continuation-20261204/fast_log.py), [validate-partition.py](../../wu-0580-continuation-20261204/validate-partition.py) and [diagonal-supplement.py](../../wu-0580-continuation-20261204/diagonal-supplement.py). Original Fraction-log restoration reads [recovered-below-0550-replay.py](../../wu-0580-continuation-20261204/recovered-below-0550-replay.py); [recovery.json](../../wu-0580-continuation-20261204/recovery.json) supplies recorded provenance. The frozen [author replay receipt](../../wu-0580-continuation-20261204/receipt.json) and [author validation](../../wu-0580-continuation-20261204/validation.json) remain comparison inputs.
+
+Run from the future publisher's repository root, using CPython 3.12 on a Unix platform supporting `resource.RLIMIT_CPU`:
+
+```sh
+python3.12 -B docs/develop/wu-0580-continuation-20261204/reproduce.py /path/to/new-wu-73-replay
+```
+
+The output directory must not exist. This packaging runner checks the frozen inputs, stages only the required runtime files there and executes, serially:
+
+```sh
+python3.12 -B replay.py --progress
+python3.12 -B validate-partition.py
+python3.12 -B diagonal-supplement.py
+```
+
+It captures stdout as fresh receipts, requires actual exit $0$ and `PASS`, compares all mathematical and source fields with the frozen receipts, and requires the regenerated journal's exact byte count, SHA-256 and chain to match §73.4. The original-Fraction validator then freshly reevaluates every accepted rectangle. The runner compares the supplemental witness with the independent checks receipt as well. This runner is publication packaging, without a claim of a new independent audit. It was prepared without a new research execution.
+
+The independently validated partition is provided by exact regeneration from the preserved sources: only a journal matching the independently recorded byte digest is identified with that partition. The original independently checked journal remains in the persistent research workspace. A generated duplicate is omitted from the publication companion. A resume run alone is insufficient for fresh validation; the fresh route above uses no `--resume`. The sealed author run also exercised resume, recovering all 2,465 strips with unchanged journal bytes.
+
+The faster log arithmetic is fully supplied. For $1\le x\le2$, $z=(x-1)/(x+1)\le1/3$,
+
+$$
+\log x=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}+R,\qquad
+0\le R\le\frac{2z^{65}}{65(1-z^2)}\le\frac9{260\,3^{65}}.
+$$
+
+At scale $10^{30}$, directed integer products bound each nonnegative odd power and term. Binary range reduction adds $k\log2$, reversing endpoints when $k<0$; $x=1$ is exact. This uniform proof establishes containment for every rational caller. The 46 reference diagnostics supplement it. Original baseline constants and root intervals remain unchanged, and the fresh acceptance validator restores the original 16/24-term Fraction logarithms rather than relying on the replacement.
+
+CPython version and platform, elapsed time and peak RSS are observational replay fields; AST seals require the supported Python minor version. Working-directory-relative filenames are executable inputs. Absolute historical paths inside `SOURCE_AUDIT`, antecedent records and `recovery.json` are provenance strings for the numeric replay. The preserved [independent audit checker](../../wu-0580-continuation-20261204/independent/audit-check.py) additionally reads the original theory checkout and its exact pre-append bytes; it is an archival audit source, not the portable numeric entry point. Appending §73 changes that volume's hash, so a later provenance audit must supply the fixed pre-append snapshot rather than edit old receipts or equate an appended file with its predecessor.
+

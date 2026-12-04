@@ -1,0 +1,309 @@
+{
+  "status": "PASS",
+  "s": [
+    "14999/10000000",
+    "15001/10000000"
+  ],
+  "v": [
+    "8999/10000",
+    "9001/10000"
+  ],
+  "cap": "21/10",
+  "all_complex_psd_ranks": true,
+  "all_warm_energies": true,
+  "actual_diagonal_norm": "V=||(I-O_Q)D_w||^2 >= (9/2)r",
+  "same_energy_coercivity": "E >= 2u+(2/9)d*V+kappa||O_P D_w||^2",
+  "crossing": "||O_P D_w||/sqrt(u) >= (A_cross-2epsilon*sqrt(V/u))_+",
+  "new_completion": "kappa*A_cross^2*d/(d+18*kappa*epsilon^2)",
+  "old_completion": "kappa*A_cross^2*d/(d+36*kappa*epsilon^2)",
+  "old_completion_enclosure": [
+    "34634623522500869352151/500000000000000000000000",
+    "17317884320777564378869/250000000000000000000000"
+  ],
+  "new_completion_enclosure": [
+    "271148936553160499521/3906250000000000000000",
+    "69416357429232812163703/1000000000000000000000000"
+  ],
+  "strict_pointwise_improvement_enclosure": [
+    "72407470284632982261/500000000000000000000000",
+    "5795436820995825263/40000000000000000000000"
+  ],
+  "old_rounded_gain": "69269/1000000",
+  "new_rounded_gain": "34707/500000",
+  "proved_energy_coefficient": "1034707/500000",
+  "no_direct_crossing_positivity_required": true,
+  "physical_statement": "E >= proved_energy_coefficient*u at every warm energy on this whole closed rectangle",
+  "no_occupation_cover_claim": true,
+  "provenance_audit": {
+    "status": "PASS",
+    "unchanged_inherited_functions": {
+      "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+      "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+      "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+      "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+      "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+      "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+      "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+      "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+      "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+      "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+      "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+      "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+      "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+      "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52"
+    },
+    "verbatim_cold_prefix_ast_sha256": "20ca9c3beb3322c15e5c169c418e28f1a45359c4e4cc009472869f172750de2d",
+    "additional_unchanged_functions": {
+      "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+      "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+      "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+      "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+      "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557"
+    },
+    "immediate_predecessor_unchanged_functions": {
+      "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+      "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+      "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+      "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+      "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+      "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+      "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+      "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+      "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+      "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+      "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+      "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+      "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+      "floor24": "db652a45483e49929177218ecf5937416c5738ed765fd6ade2e55304ee3bc583",
+      "ceil24": "d121eacf58b026479b6c8463e5252d7bb1a4fe9481aac3637b17c55e2ab22ea1",
+      "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52",
+      "warm_point_enclosures": "72d37a4dd2c5950233c82b387dd2588b0ed64005ed13538a56b37056cfee98c6",
+      "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+      "coupled_thermal_residual": "b143545137f326f5388eca80795c6a7aad424caec19d08a92b5cca3070cff638",
+      "residual_warm_gain": "390b002805272d6f3371c85dc2bf813ba5c1efbe1a8333923339d035558f80bd",
+      "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+      "cold_formula": "a9c7cd564626e82f2a8bc960f549580e74658d51947cc694ca725d97d23476f5",
+      "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+      "sector": "4da353b6c9bcecc02541bbd702f309e6cd7c312be9cced5b44100f0db15ee5db",
+      "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+      "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557",
+      "analytic_audit": "8d1dae85afbb5bfd20d2035d18b9935b08dadc0020da43be60f1ac70d795e540",
+      "direct_recovery_interval": "bbcb093349522004a92562c145a428a773273a9f6a142b62f9f512c7a7d211c1",
+      "coupling_audit": "8e02af1dd2cd0f83e7d168ca94a7314701e55ce0be18c7146cb0788aa8c8339f",
+      "relative_gain_expression": "b49a4e9413c0768a7ebef10e1e02593cf9fad8edc8db0adbdc77f8ed3314f71c",
+      "new_gain_audit": "6be3154afe37faadfc8590404e12c3ddab730dbd002b7642c290d5ed53c26529"
+    },
+    "new_functions": {
+      "joint_thermal_bounds": "5f08695fae1fac86621e40235d3787c6f9907ddcf0458dbb2a190a6299855ec2",
+      "joint_warm_gain": "407907702f0ebc562f754a87da24454bbcbe38e29a0b6f593a06ea1f120d6c29",
+      "joint_coupling_audit": "968720c78211143f829dd94edf575e85b7e0088d2be655cc2a5e5b2b8f201b3c"
+    },
+    "runtime_log_replacement": "fast_log.fixed_logs, see fast_log_audit",
+    "modified_cover": "same acceptance inequalities with local resumable closed-strip journal"
+  },
+  "recovered_completion_audit": {
+    "status": "PASS",
+    "new_identity": "(a+t)c=-Tr((A-aL+B-tL)(C-cL))",
+    "trace_bound": "|c|^2 <= 2*r*u/(1-s-u+r)",
+    "residual_coercivity": "E >= p >= 2u+[1-4u/(1-s-u)]r",
+    "diagonal_norm_bound": "||Diag_Q D_w||^2 <= 9r",
+    "offdiagonal_norm_bound": "||Off_Q D_w||^2 >= 9(u-|c|^2)",
+    "square_completion_polynomial_identity": "PASS",
+    "positive_part_proof": "weighted Cauchy-Schwarz, a <= (a-bx)_+ + bx",
+    "global_small_s_denominator_lower": "431/500",
+    "s": [
+      "14999/10000000",
+      "15001/10000000"
+    ],
+    "v": [
+      "8999/10000",
+      "9001/10000"
+    ],
+    "comparison_cap": "21/10",
+    "old_rounded_all_energy_gain": "55047/1000000",
+    "new_rounded_all_energy_gain": "69269/1000000",
+    "simple_proved_energy_coefficient": "2069/1000",
+    "new_minus_old_gain_lower_greater_than": "13/1000",
+    "old_diagonal_norm_square_over_u": [
+      "226401142130423140951209/125000000000000000000000",
+      "1814090697664249560301597/1000000000000000000000000"
+    ],
+    "new_diagonal_norm_square_over_u": [
+      "180914057555869704733389/200000000000000000000000",
+      "113151985415298622613549/125000000000000000000000"
+    ],
+    "joint_residual_ratio": [
+      "20101561950652189414821/200000000000000000000000",
+      "50289771295688276717133/500000000000000000000000"
+    ],
+    "trace_ratio_square": [
+      "271749236078958915039/1000000000000000000000000",
+      "54369330981056172127/200000000000000000000000"
+    ],
+    "finite_cap_records": [
+      {
+        "cap": "41/20",
+        "gain": "1/20",
+        "joint_residual_ratio": [
+          "12563476219157618384263/250000000000000000000000",
+          "50289771295688276717133/1000000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "12563476219157618384263/250000000000000000000000",
+          "50289771295688276717133/1000000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "135883852925456266773/1000000000000000000000000",
+          "27186512470375265379/200000000000000000000000"
+        ],
+        "beta": [
+          "324614266344246787564437/1000000000000000000000000",
+          "81153964018513195166659/250000000000000000000000"
+        ],
+        "epsilon": [
+          "117554898019595803295741/1000000000000000000000000",
+          "58790648032163402413431/500000000000000000000000"
+        ],
+        "z": [
+          "475300225585019976354081/1000000000000000000000000",
+          "1485836945469424938297/3125000000000000000000"
+        ],
+        "crossing_norm": [
+          "551492325730221971167189/200000000000000000000000",
+          "551518389493860747416613/200000000000000000000000"
+        ],
+        "gap": [
+          "33027619254916295995143/1000000000000000000000000",
+          "6605523850983259199029/200000000000000000000000"
+        ],
+        "direct_gain": [
+          "62782157130852246377459/1000000000000000000000000",
+          "7847769641356530797183/125000000000000000000000"
+        ],
+        "completion_gain": [
+          "69904058503221164940699/1000000000000000000000000",
+          "6990629865090189741957/100000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      },
+      {
+        "cap": "21/10",
+        "gain": "69269/1000000",
+        "joint_residual_ratio": [
+          "20101561950652189414821/200000000000000000000000",
+          "50289771295688276717133/500000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "20101561950652189414821/200000000000000000000000",
+          "50289771295688276717133/500000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "271749236078958915039/1000000000000000000000000",
+          "54369330981056172127/200000000000000000000000"
+        ],
+        "beta": [
+          "64238571751299133113859/200000000000000000000000",
+          "80298765591587709557383/250000000000000000000000"
+        ],
+        "epsilon": [
+          "118856833547746041906459/1000000000000000000000000",
+          "118883821677287217138461/1000000000000000000000000"
+        ],
+        "z": [
+          "238490809537843996599593/500000000000000000000000",
+          "477150121201517682121133/1000000000000000000000000"
+        ],
+        "crossing_norm": [
+          "671837802170645755019463/250000000000000000000000",
+          "1343761499180985158013793/500000000000000000000000"
+        ],
+        "gap": [
+          "32776839120398030845489/1000000000000000000000000",
+          "32776839120398030845491/1000000000000000000000000"
+        ],
+        "direct_gain": [
+          "59177407316889766409597/1000000000000000000000000",
+          "59177407316889766409601/1000000000000000000000000"
+        ],
+        "completion_gain": [
+          "69269247045001738704303/1000000000000000000000000",
+          "34635768641555128757737/500000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      },
+      {
+        "cap": "11/5",
+        "gain": "68353/1000000",
+        "joint_residual_ratio": [
+          "201015619506521894148951/1000000000000000000000000",
+          "50289771295688276717133/250000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "201015619506521894148951/1000000000000000000000000",
+          "50289771295688276717133/250000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "543424608130882417709/1000000000000000000000000",
+          "543619445672100764679/1000000000000000000000000"
+        ],
+        "beta": [
+          "158173814818870315031607/500000000000000000000000",
+          "158175351889143370461931/500000000000000000000000"
+        ],
+        "epsilon": [
+          "120750693149328847504719/1000000000000000000000000",
+          "30194637940777439429101/250000000000000000000000"
+        ],
+        "z": [
+          "479404009456672658221207/1000000000000000000000000",
+          "479573824027970703656849/1000000000000000000000000"
+        ],
+        "crossing_norm": [
+          "2585347825087336680583463/1000000000000000000000000",
+          "2585580565510665869324797/1000000000000000000000000"
+        ],
+        "gap": [
+          "32417446894347041629211/1000000000000000000000000",
+          "32417446894347041629213/1000000000000000000000000"
+        ],
+        "direct_gain": [
+          "2708487160677774906309/50000000000000000000000",
+          "6771217901694437265773/125000000000000000000000"
+        ],
+        "completion_gain": [
+          "34176649476633168159219/500000000000000000000000",
+          "34177832345038920364783/500000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      }
+    ],
+    "all_complex_psd_ranks": true,
+    "all_warm_energies": true,
+    "interpretation": "whole-rectangle sufficient bounds for the same physical energy and residual; no state attainment asserted"
+  },
+  "fast_log_audit": {
+    "status": "PASS",
+    "method": "32-term integer directed arctanh, scale 10^30",
+    "universal_reduced_tail": "9/(260*3^65)",
+    "independent_fraction_reference_terms": 48,
+    "reference_containment_cases": 46,
+    "maximum_tested_width": "583/200000000000000000000000000000",
+    "source_sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50",
+    "decisions": "integer/rational only; tests supplement the analytic remainder proof"
+  },
+  "replay_sha256": "a512c04800d8f1c31c25c4a209a6d9852520bbce529973b43437bcfc2e6f35a8",
+  "supplement_sha256": "554ca5be3a057fd12eb043f45fbd66d178e8b5548d197f88592e166611a3e21c",
+  "elapsed_seconds_display_only": 0.02721470792312175,
+  "cpu_seconds_hard_limit": 30,
+  "single_process": true,
+  "verification": "analytic physical proof and integer/rational whole-rectangle witness; no independent review or Lean claim"
+}

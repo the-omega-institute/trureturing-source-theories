@@ -1,0 +1,18 @@
+**Theorem 73.1 (New and combined closed occupation intervals).** Relative to the inherited physical decomposition, sharp qubit, recovery, signed cold and large-marginal inputs specified in §72 and the preceding volumes, every complex trace-one PSD $\rho$ satisfies
+
+$$
+\frac{57}{1000}\le q\le\frac{29}{500}
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac1{10000000}.
+$$
+
+Both endpoints are included. The quantifiers include every warm occupation and warm energy, complex phase and eigenframe, spectral multiplicity and PSD rank $1,2,3,4$. Together with Theorem 72.1 and its antecedents, the same strict inequality holds on the closed union
+
+$$
+q\in\left[\frac{57}{1000},\frac{271}{4000}\right].
+$$
+
+For nonzero PSD $X$, the inherited substitution $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$, $\rho=Y^3/T$ identifies the homogeneous cubic deficit with $T\Delta(\rho)$, giving strict margin $T/10000000$ on this union. The Gibbs equality occupation $1/4097$ lies outside it.
+
+Proof. The common-state warm estimate in §73.2 feeds the inherited signed cold/recovery floor. The closed rational cover, endpoint branches and complementary energy and marginal bounds in §§73.3–73.4 cover every state in the stated scope. The complete author proof is preserved as [proof.txt](../../wu-0580-continuation-20261204/proof.txt); the runnable arithmetic and the independent acceptance evidence are linked in §73.6.
+

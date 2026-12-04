@@ -1,0 +1,19 @@
+### 73.3. Signed cold floor and complete physical coverage
+
+Retain §72.4's physical decomposition and its universal sufficient floor
+
+$$
+\Delta\ge C(s,q)+\theta E+\alpha\{h(s)-H_s(u)+R_{\rm rec}(s,v)\},\qquad
+H_s(u)=s h(u/s)+(1-s)h(u/(1-s)),
+$$
+
+with supported entropy endpoints. Recovery uses the maximum of the original, full squared-Hellinger and Bernoulli-KL bounds for this same state; the Hellinger convention has no factor $1/2$. The exact signed cold formula retains the directed weights $256,16$ and the physical $Z$ sign. In an energy-ratio bin $[k_a,k_b]$, its three-update residual for $k_b$ enters only the spectral/residual bounds; the positive warm term is still the total $\theta k_a u$, counted once.
+
+Before evaluating at $q=57/1000$, the executable checks the derivative of the same sufficient expression on the entire closed $q$ slab. At capped-norm crossings it includes the convex hull with zero. Local Lipschitz continuity then proves the required monotonicity; no physical state is differentiated. Domain or derivative failures trigger another valid bound or subdivision.
+
+Every positive-$u$ tile covers adjacent closed energy bins from $2+g$ to $4$, and the unbounded $E\ge4u$ tail. Each strip checks adjacent $v$ intervals from $0$ to $1$, and the strips check adjacent $s$ intervals from $0$ to $23/1000$. Area, volume and binary-forest identities supplement these explicit adjacency checks.
+
+Only the inherited Theorem 65.2 sectors $s\in[1/1250,3/2500]$, $v\in[19/20,1]$ and $s\in[3/2500,1/500]$, $v\in[49/50,1]$ are consumed, with strict margins $1/50000$ and $1/100000$, respectively. Their common $q$ interval $[1/25,17/250]$ contains the new slab. The extra sector requiring $q\ge8/125$ is excluded.
+
+For $s\le23/1000$, $E>1/3$, the bound $\Delta>\theta/3-\alpha h(s)$ exceeds the admitted floor. For $s\ge23/1000$, the inherited 4,071-cell Theorem 45.2 gives $\Delta>72/512125$. These sectors and the large-$s$ computation were inherited, without a new execution here. At $s=0$, positivity forces $u=K=0$ and the first raw strip includes the endpoint. At $u=0$, the universal floor applies without division by $u$. A cold eigenbasis is a coordinate choice and preserves the signed physical jump. These branches cover all ranks and warm energies claimed in Theorem 73.1.
+

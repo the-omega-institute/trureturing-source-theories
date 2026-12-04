@@ -3720,3 +3720,288 @@ The author seal and all embedded artifact bytes were checked against the supplie
 The completed below-.055 exploration source and progress are retained in the persistent research workspace for continuation of the same problem. They are excluded from the theorem and arithmetic admission record. No main-repository or Lean writes are part of this source publication.
 
 ## 追加锚（本行以下为增补区）
+## 73. Completed-square transfer below .0580 for the physical signed cubic problem
+
+This appendix extends the closed occupation interval of §72 from $[29/500,271/4000]$ to $[57/1000,271/4000]$, at the same strict deficit margin. The new slab is $[57/1000,29/500]$. It uses the completed-square estimate independently checked in §§72.11–72.14 in a completed occupation certificate. The stronger actual-diagonal-norm estimate in §73.5 is a separate physical supplement. Existing sections and their historical verification statements retain their original meaning.
+
+### 73.1. Complex all-rank physical statement
+
+Use ordinary trace and the warm-first basis $00,01,10,11$. As in §72.1, set
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_w=e\otimes I,\qquad J_c=Z\otimes e,
+$$
+
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad
+D=d_2\otimes d_{16},\qquad \gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\frac{255}{1456\log2},\qquad\theta=\frac{71}{156}.
+$$
+
+For a complex trace-one PSD $\rho\in M_4(\mathbb C)$, put
+
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+E&=E_2(\rho;J_w),\\
+\Delta(\rho)&=E+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D),\\
+\sigma&=\operatorname{Tr}_w\rho,\qquad q=\sigma_{00}.
+\end{aligned}
+$$
+
+The parameter $q$ here is physical cold-empty occupation, distinct from Wu's deformation parameter. The physical cold jump retains the literal entries $J_c[0,1]=1$, $J_c[2,3]=-1$.
+
+**Theorem 73.1 (New and combined closed occupation intervals).** Relative to the inherited physical decomposition, sharp qubit, recovery, signed cold and large-marginal inputs specified in §72 and the preceding volumes, every complex trace-one PSD $\rho$ satisfies
+
+$$
+\frac{57}{1000}\le q\le\frac{29}{500}
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac1{10000000}.
+$$
+
+Both endpoints are included. The quantifiers include every warm occupation and warm energy, complex phase and eigenframe, spectral multiplicity and PSD rank $1,2,3,4$. Together with Theorem 72.1 and its antecedents, the same strict inequality holds on the closed union
+
+$$
+q\in\left[\frac{57}{1000},\frac{271}{4000}\right].
+$$
+
+For nonzero PSD $X$, the inherited substitution $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$, $\rho=Y^3/T$ identifies the homogeneous cubic deficit with $T\Delta(\rho)$, giving strict margin $T/10000000$ on this union. The Gibbs equality occupation $1/4097$ lies outside it.
+
+Proof. The common-state warm estimate in §73.2 feeds the inherited signed cold/recovery floor. The closed rational cover, endpoint branches and complementary energy and marginal bounds in §§73.3–73.4 cover every state in the stated scope. The complete author proof is preserved as [proof.txt](../../wu-0580-continuation-20261204/proof.txt); the runnable arithmetic and the independent acceptance evidence are linked in §73.6.
+
+### 73.2. Common-state completion used by the occupation replay
+
+In a rare-first cold marginal eigenbasis write
+
+$$
+S=\sqrt\rho=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\quad
+s=\lambda_{\min}(\sigma),\quad u=\|C\|_{\rm HS}^2,\quad
+\eta=s-u,\quad B_0=1-s-u.
+$$
+
+Positivity gives $u\le s(1-s)$; for $s>0$ put $v=u/[s(1-s)]\in[0,1]$. All unmarked norms below are Hilbert–Schmidt norms. With $L=\operatorname{diag}(1,\sqrt8)/3$, define
+
+$$
+\begin{aligned}
+a&=\operatorname{Tr}(LA),&t&=\operatorname{Tr}(LB),&c&=\operatorname{Tr}(LC),\\
+X&=A-aL,&F&=B-tL,&C_0&=C-cL,&r&=\|X\|^2+\|F\|^2.
+\end{aligned}
+$$
+
+Lemma 72.2 gives, for this same state,
+
+$$
+p=r+2u-2|c|^2,\qquad (a+t)c=-\operatorname{Tr}((X+F)C_0),\qquad
+|c|^2\le\frac{2ru}{B_0+r},\qquad E\ge p\ge2u+d r,
+\quad d=1-\frac{4u}{B_0}.
+$$
+
+Indeed complex bilinear trace Cauchy–Schwarz gives $[(a+t)^2+2r]|c|^2\le2ru$, and its denominator is at least $B_0+r$. On $s\le23/1000$, $B_0-4u\ge1-6s\ge431/500>0$. No eigenvalue of $\rho$ is inverted.
+
+In the branch $E\le ku$, put $R_k=(k-2)u/d$. Retain the three finite updates of §72.3:
+
+$$
+\begin{aligned}
+w_0&=ku,&T_0&=\sqrt{B_0-w_0},&\delta_0&=\sqrt\eta+\sqrt{w_0}+1-T_0,\\
+w_{j+1}&=\min\{w_j,(k-2+2\delta_j^2)u\},\\
+T_{j+1}&=\sqrt{B_0-w_{j+1}},\\
+\delta_{j+1}&=\min\{\delta_j,(\sqrt\eta+\sqrt{w_{j+1}})/T_{j+1}\},\quad j=0,1,2.
+\end{aligned}
+$$
+
+Set $w=\min(w_3,R_k)$, $\beta=\sqrt{B_0-w}/3-\sqrt w$,
+
+$$
+\chi=\min\left\{\delta_3^2,\frac{2R_k}{B_0+R_k}\right\},\qquad
+\epsilon=\min\left\{\frac{\sqrt u}{\beta-\sqrt\eta},\frac{\sqrt s}{\beta}\right\}.
+$$
+
+Every admitted use checks $ku\le1/3$, $\beta>\sqrt\eta$, $\epsilon<1/2$ and all root and reciprocal domains on the whole rectangle. These are finite inductive estimates, with no assumed limiting fixed point. The inherited min–max/Sylvester argument gives $\|P-Q\|_{\rm op}\le\epsilon$, where $Q$ projects on the dominant cold coordinate and $P$ on the high spectral pair of $S$. Repeated high eigenvalues and zero low eigenvalues are permitted.
+
+Put $D_w=\sqrt8 S J_w-J_wS$ and $\mathcal O_WH=WH(I-W)+(I-W)HW$. Define
+
+$$
+\begin{aligned}
+A_{\rm cross}&=\sqrt{1-4\epsilon^2}\sqrt{9(1-\chi)},\\
+z&=\sqrt2(\sqrt\eta/\beta)^{1/3}<1,\\
+f(z)&=\frac{(1-z)^2(1+4z+z^2)}{9(1+z+z^2)^2},\qquad\kappa=f(z)/4.
+\end{aligned}
+$$
+
+**Lemma 73.2 (Completed-square warm estimate).** Under these checked domains and $u>0$, the same directed physical energy satisfies
+
+$$
+\frac{E-2u}{u}\ge d x^2+\kappa(A_{\rm cross}-6\epsilon x)_+^2
+\ge\frac{\kappa A_{\rm cross}^2d}{d+36\kappa\epsilon^2},
+\qquad x=\sqrt{r/u}.
+$$
+
+Thus any nonnegative certified $g_k\le\min\{k-2,\kappa A_{\rm cross}^2d/(d+36\kappa\epsilon^2)\}$ proves $E\ge(2+g_k)u$ at every warm energy.
+
+Proof. The Hermitian warm map $\mathcal D(H)=\sqrt8 He-eH$ obeys $\mathcal D(L)=0$ and $\|\mathcal D(H)\|^2\le9\|H\|^2$. The exact complex off-block identity is
+
+$$
+\|\mathcal O_QD_w\|^2
+=9u+9(|C_{00}|^2+|C_{11}|^2)-18|c|^2
+\ge9(u-|c|^2).
+$$
+
+Consequently $\|(I-\mathcal O_Q)D_w\|^2\le9r$, and the orthogonal-crossing lemma gives $\|\mathcal O_PD_w\|/\sqrt u\ge(A_{\rm cross}-6\epsilon\sqrt{r/u})_+$. The inherited directed cubic ratio, in both crossing directions, gives the single inequality
+
+$$
+E\ge\frac29\|D_w\|^2+\kappa\|\mathcal O_PD_w\|^2
+\ge p+\kappa\|\mathcal O_PD_w\|^2.
+$$
+
+Combining its terms with $p\ge2u+d r$ proves the first assertion. For $A,b,x\ge0$, $A\le(A-bx)_++bx$; weighted Cauchy–Schwarz gives $d x^2+\kappa(A-bx)_+^2\ge\kappa A^2d/(d+\kappa b^2)$, including the region where the positive part vanishes. Take $b=6\epsilon$. These are terms of one physical energy inequality. For $E>ku$, the cap $g_k\le k-2$ supplies the all-energy conclusion.
+
+The occupation executable retains exactly the three completed-square functions of §72.12. It maximizes the gains over $k=41/20,21/10,11/5$, the direct gain and the inherited variable gain; it never adds gains. New gains are rounded down to multiples of $10^{-6}$. Its implementation additionally requires a positive direct crossing enclosure before admitting a cap; failure contributes no new gain. On the whole closed witness rectangle of §73.5, the recovered rounded gain improves from $55047/10^6$ to $69269/10^6$. The mathematical change from the §72 occupation run is the use of this recovered completion in a finished certificate.
+
+### 73.3. Signed cold floor and complete physical coverage
+
+Retain §72.4's physical decomposition and its universal sufficient floor
+
+$$
+\Delta\ge C(s,q)+\theta E+\alpha\{h(s)-H_s(u)+R_{\rm rec}(s,v)\},\qquad
+H_s(u)=s h(u/s)+(1-s)h(u/(1-s)),
+$$
+
+with supported entropy endpoints. Recovery uses the maximum of the original, full squared-Hellinger and Bernoulli-KL bounds for this same state; the Hellinger convention has no factor $1/2$. The exact signed cold formula retains the directed weights $256,16$ and the physical $Z$ sign. In an energy-ratio bin $[k_a,k_b]$, its three-update residual for $k_b$ enters only the spectral/residual bounds; the positive warm term is still the total $\theta k_a u$, counted once.
+
+Before evaluating at $q=57/1000$, the executable checks the derivative of the same sufficient expression on the entire closed $q$ slab. At capped-norm crossings it includes the convex hull with zero. Local Lipschitz continuity then proves the required monotonicity; no physical state is differentiated. Domain or derivative failures trigger another valid bound or subdivision.
+
+Every positive-$u$ tile covers adjacent closed energy bins from $2+g$ to $4$, and the unbounded $E\ge4u$ tail. Each strip checks adjacent $v$ intervals from $0$ to $1$, and the strips check adjacent $s$ intervals from $0$ to $23/1000$. Area, volume and binary-forest identities supplement these explicit adjacency checks.
+
+Only the inherited Theorem 65.2 sectors $s\in[1/1250,3/2500]$, $v\in[19/20,1]$ and $s\in[3/2500,1/500]$, $v\in[49/50,1]$ are consumed, with strict margins $1/50000$ and $1/100000$, respectively. Their common $q$ interval $[1/25,17/250]$ contains the new slab. The extra sector requiring $q\ge8/125$ is excluded.
+
+For $s\le23/1000$, $E>1/3$, the bound $\Delta>\theta/3-\alpha h(s)$ exceeds the admitted floor. For $s\ge23/1000$, the inherited 4,071-cell Theorem 45.2 gives $\Delta>72/512125$. These sectors and the large-$s$ computation were inherited, without a new execution here. At $s=0$, positivity forces $u=K=0$ and the first raw strip includes the endpoint. At $u=0$, the universal floor applies without division by $u$. A cold eigenbasis is a coordinate choice and preserves the signed physical jump. These branches cover all ranks and warm energies claimed in Theorem 73.1.
+
+### 73.4. Sealed computation and actual independent acceptance
+
+The author-sealed fresh run exited $0$ with `PASS`, accepting 2,465 of 4,923 tested $s$ cells and 36,273 of 50,361 tested $v$ tiles. It checked 72,197 finite energy bins, including 32,310 signed cold bins, with no discarded partial $v$ covers. Method counts are: tilted dual 441; variable warm 13,700; joint energy 20,212; inherited cold sector 1: 1,024; inherited cold sector 2: 896. The exact $sv$ area is $23/1000$ and $sqv$ volume is $23/1000000$.
+
+The stored rigorous minimum is
+
+$$
+\frac{110039113650011679}{1000000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+The least stored used signed cold $q$-derivative lower enclosure is $893988886053552927137/250000000000000000000000>0$. These are sufficient floors, without a claim of physical attainment or identification of an optimizer.
+
+The independent reviewer actually ran `python3.12 -B validate-partition.py` on the accepted partition, exited $0$ and obtained `PASS`. This freshly reevaluated every admitted rectangle and its energy cover using the original outer 16-term and embedded 24-term Fraction logarithms. It did not trust saved floors or resume a prior acceptance. Its fresh minimum is
+
+$$
+\frac{110039113650010823}{1000000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+The slightly different minima come from distinct rigorous logarithm enclosures. Every non-observational validator field agrees with the author validation. The independent [audit](../../wu-0580-continuation-20261204/independent/audit.txt), [replay receipt](../../wu-0580-continuation-20261204/independent/replay-receipt.json) and [checks receipt](../../wu-0580-continuation-20261204/independent/checks-receipt.json) record mathematical approval, source comparisons, closed-cover checks and the separate diagonal witness.
+
+| Sealed object | SHA-256 |
+| --- | --- |
+| Exact accepted journal bytes, 9,444,831 bytes | `502440d40ff5970654ca2bdd0b9989b1bdb105d42f23c0aaa08fade60509089d` |
+| Stored new-arithmetic partition digest | `c8b14b8066f93f704c3631da3562af9f0b31b38ddbb588e0862daed4790a02f1` |
+| Fresh original-arithmetic partition digest | `81e8d6d3059d79b117fc603371cc50abb4c6da4e18329c55f5389af6d44c8669` |
+| Terminal journal chain | `616b628de3558a2b6b82c0c2494b1dc90acda615df71cea36b7d95c45fcc8fed` |
+
+The byte digest, row/partition digests and chain are different objects. The [author seal](../../wu-0580-continuation-20261204/seal.json) records all twelve original artifact byte counts and hashes, exact endpoints, strict margin and execution boundaries. Its SHA-256 is `67858f9c39d1193b8876ee7fa05df3f14eeb3f98ca13085f592322fa38f5f391`. Author-stage statements of no independent review remain unchanged in preserved artifacts; the subsequent independent audit supplies that review.
+
+### 73.5. Separate actual-diagonal-norm supplement
+
+**Proposition 73.3 (Completion retaining the actual diagonal norm).** Under the checked domains of §73.2, let $V=\|(I-\mathcal O_Q)D_w\|^2$. Then
+
+$$
+V\ge\frac92 r,\qquad
+\frac{E-2u}{u}\ge\frac{\kappa A_{\rm cross}^2d}{d+18\kappa\epsilon^2}\quad(u>0).
+$$
+
+Capping a certified gain by $k-2$ again gives an all-energy inequality. It needs no separate positive direct-crossing assumption.
+
+Proof. For Hermitian $H=\left(\begin{smallmatrix}h&z_0\\\overline z_0&j\end{smallmatrix}\right)$ orthogonal to $L$, $h=-\sqrt8 j$ and
+
+$$
+\|\mathcal D(H)\|^2-\frac92\|H\|^2=\frac{81}{2}j^2\ge0.
+$$
+
+Apply this to $X,F$. The same-state trace bound gives $|c|^2\le2ru/B_0\le4Vu/(9B_0)$. Retaining $V$ in the single directed energy inequality yields
+
+$$
+\begin{aligned}
+E&\ge\frac29(V+\|\mathcal O_QD_w\|^2)+\kappa\|\mathcal O_PD_w\|^2
+\ge2u+\frac{2d}{9}V+\kappa\|\mathcal O_PD_w\|^2,\\
+\frac{\|\mathcal O_PD_w\|}{\sqrt u}&\ge(A_{\rm cross}-2\epsilon\sqrt{V/u})_+.
+\end{aligned}
+$$
+
+Use weighted Cauchy–Schwarz with $y=\sqrt{V/u}$ and coefficient $2d/9$. This proves the denominator $d+18\kappa\epsilon^2$ in place of $d+36\kappa\epsilon^2$, including a vanishing positive part. For positive $\kappa,A_{\rm cross},d,\epsilon$, the improvement is
+
+$$
+\frac{18\kappa^2A_{\rm cross}^2d\epsilon^2}
+{(d+18\kappa\epsilon^2)(d+36\kappa\epsilon^2)}>0.
+$$
+
+The independent reviewer separately executed the exact [diagonal supplement](../../wu-0580-continuation-20261204/diagonal-supplement.py), after the partition worker exited, matching the [author witness receipt](../../wu-0580-continuation-20261204/diagonal-receipt.json). On the entire closed rectangle
+
+$$
+s\in\left[\frac{14999}{10000000},\frac{15001}{10000000}\right],\qquad
+v\in\left[\frac{8999}{10000},\frac{9001}{10000}\right],
+$$
+
+at comparison cap $k=21/10$, the old rounded gain is $69269/1000000$ and the improved gain is $34707/500000$. Hence every state in that rectangle satisfies
+
+$$
+E\ge\frac{1034707}{500000}u
+$$
+
+at every warm energy, with the same complex all-rank scope. The unrounded pointwise improvement has the positive lower enclosure $72407470284632982261/500000000000000000000000$. This witness is separate from occupation-cover admission and asserts no further occupation interval.
+
+### 73.6. Reproduction without a stored duplicate partition
+
+The named reproducibility companion is `docs/develop/wu-0580-continuation-20261204/` relative to the publisher's repository root. It retains the exact original proof, seal, sources and receipts. Executables are [replay.py](../../wu-0580-continuation-20261204/replay.py), [fast_log.py](../../wu-0580-continuation-20261204/fast_log.py), [validate-partition.py](../../wu-0580-continuation-20261204/validate-partition.py) and [diagonal-supplement.py](../../wu-0580-continuation-20261204/diagonal-supplement.py). Original Fraction-log restoration reads [recovered-below-0550-replay.py](../../wu-0580-continuation-20261204/recovered-below-0550-replay.py); [recovery.json](../../wu-0580-continuation-20261204/recovery.json) supplies recorded provenance. The frozen [author replay receipt](../../wu-0580-continuation-20261204/receipt.json) and [author validation](../../wu-0580-continuation-20261204/validation.json) remain comparison inputs.
+
+Run from the future publisher's repository root, using CPython 3.12 on a Unix platform supporting `resource.RLIMIT_CPU`:
+
+```sh
+python3.12 -B docs/develop/wu-0580-continuation-20261204/reproduce.py /path/to/new-wu-73-replay
+```
+
+The output directory must not exist. This packaging runner checks the frozen inputs, stages only the required runtime files there and executes, serially:
+
+```sh
+python3.12 -B replay.py --progress
+python3.12 -B validate-partition.py
+python3.12 -B diagonal-supplement.py
+```
+
+It captures stdout as fresh receipts, requires actual exit $0$ and `PASS`, compares all mathematical and source fields with the frozen receipts, and requires the regenerated journal's exact byte count, SHA-256 and chain to match §73.4. The original-Fraction validator then freshly reevaluates every accepted rectangle. The runner compares the supplemental witness with the independent checks receipt as well. This runner is publication packaging, without a claim of a new independent audit. It was prepared without a new research execution.
+
+The independently validated partition is provided by exact regeneration from the preserved sources: only a journal matching the independently recorded byte digest is identified with that partition. The original independently checked journal remains in the persistent research workspace. A generated duplicate is omitted from the publication companion. A resume run alone is insufficient for fresh validation; the fresh route above uses no `--resume`. The sealed author run also exercised resume, recovering all 2,465 strips with unchanged journal bytes.
+
+The faster log arithmetic is fully supplied. For $1\le x\le2$, $z=(x-1)/(x+1)\le1/3$,
+
+$$
+\log x=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}+R,\qquad
+0\le R\le\frac{2z^{65}}{65(1-z^2)}\le\frac9{260\,3^{65}}.
+$$
+
+At scale $10^{30}$, directed integer products bound each nonnegative odd power and term. Binary range reduction adds $k\log2$, reversing endpoints when $k<0$; $x=1$ is exact. This uniform proof establishes containment for every rational caller. The 46 reference diagnostics supplement it. Original baseline constants and root intervals remain unchanged, and the fresh acceptance validator restores the original 16/24-term Fraction logarithms rather than relying on the replacement.
+
+CPython version and platform, elapsed time and peak RSS are observational replay fields; AST seals require the supported Python minor version. Working-directory-relative filenames are executable inputs. Absolute historical paths inside `SOURCE_AUDIT`, antecedent records and `recovery.json` are provenance strings for the numeric replay. The preserved [independent audit checker](../../wu-0580-continuation-20261204/independent/audit-check.py) additionally reads the original theory checkout and its exact pre-append bytes; it is an archival audit source, not the portable numeric entry point. Appending §73 changes that volume's hash, so a later provenance audit must supply the fixed pre-append snapshot rather than edit old receipts or equate an appended file with its predecessor.
+
+### 73.7. Attribution, inherited scope and receipt provenance
+
+The source problem is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), cubic exponent $3$, cap $12\log2$, Gibbs odds $8,4096$. Recovery retains the attribution in §72.5: Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2; Sutter–Berta–Tomamichel, arXiv:1604.03023v3, Corollary 4.2. The new arguments are repository-derived; no literature novelty claim is made.
+
+The inherited manuscript snapshot is `d57fc4b30997e6c7bf2462ad564a251114cc4817` in `the-omega-institute/trureturing-source-theories`, especially [§72](#72-combined-thermal-residual-coercivity-on-the-physical-signed-car-slab), [§§70–71](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md), the [signed-transfer volume](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md), and [Theorem 45.2 and the occupation-transfer inputs](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md). The original §72 volume has 179,247 bytes and SHA-256 `c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b`. The publication preparation read the four exact Git objects at that SHA and matched all four byte counts and hashes in `recovery.json`. The independent reviewer had checked the supplied theory bytes against those recorded hashes and explicitly had not reauthenticated the commit mapping using Git; these are distinct verification boundaries.
+
+The author SSHX flight was `6b12740453122cfc95228b13`; the assigned independent review flight was `6b12777b18831937fe40f86b`, verdict `APPROVE`. Its replay receipt SHA-256 is `8f927452570f1c6bd1ab14103ae84c8774c5b9e4cb0ab7d3e9ca6ee5a60a6563`; its checks receipt SHA-256 is `70d9469ab3739474b3f19008c7889d0ccf97f23564b7c2207578e6d6fdbc654a`. The validator's literal `review_role` string describes its author-session origin; the audit and separate checks receipt document the actual independent execution. This is an author/reviewer/editor handoff, without a claim of independent model-family consensus.
+
+The old $[11/200,3/50]$ attempt exhausted 480 CPU seconds with no JSON `PASS`. Its exact source and [progress](../../wu-0580-continuation-20261204/recovered-below-0550-progress.txt) are preserved for provenance; none of its unrecorded strips is admitted as new coverage. All admitted strips were freshly computed and independently reevaluated. Neither the timeout nor its partial progress settles any additional occupation interval.
+
+This is an analytic and exact-arithmetic physical two-mode result relative to the stated inherited inputs. It asserts neither arbitrary finite signed-spin coverage nor Wu's full hypercontractivity conjecture, and makes no Lean/kernel or official acceptance claim. The completed-square occupation cover and the separate diagonal-norm supplement establish exactly the intervals and inequalities stated above.
+
+## 追加锚（本行以下为增补区）

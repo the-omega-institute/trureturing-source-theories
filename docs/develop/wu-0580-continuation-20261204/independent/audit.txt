@@ -1,0 +1,241 @@
+Independent SSHX review, 4 December 2026
+Flight 6b12777b18831937fe40f86b; stage review
+Verdict: APPROVE. Mathematical scope/coupling: PASS relative to the
+explicit inherited physical inputs. Exact closed-slab certificate: PASS.
+New actual-diagonal-norm supplement: PASS. No discrepancy found.
+
+Approved statement
+
+For the physical signed two-mode jumps Jw=e tensor I and Jc=Z tensor e,
+root odds (2,16), ordinary trace, and alpha=255/(1456 log 2), every
+complex trace-one PSD density with 57/1000 <= q <= 29/500 has
+Delta(rho)>1/10000000. This includes both closed endpoints, all warm
+occupations and energies, complex eigenframes and phases, spectral
+multiplicities, and ranks 1 through 4. Combining with the explicitly
+inherited adjacent slabs gives [57/1000,271/4000]. For a nonzero PSD
+observable the stated homogeneous substitution gives margin T/10^7.
+This is an analytic/exact-arithmetic result, without Lean or official
+acceptance. Sufficient floors and gain witnesses do not assert a
+physical optimizer, common equality attainment, or negative state.
+
+Inputs and provenance
+
+All 12 artifacts listed in ../seal.json passed independent byte-count
+and SHA-256 comparisons, including the proof, executable, fast logs,
+receipt, actual 9,444,831-byte partition, original validator, supplement,
+and recovered source/progress. The seal names theory pin
+d57fc4b30997e6c7bf2462ad564a251114cc4817. All four actual theory files
+in /Users/macstudio/omega/trureturing-source-theories match the digests
+recorded at that pin in recovery.json. No Git was invoked to resolve
+or independently reauthenticate the commit-to-file mapping; the review
+uses these hash-matching supplied theory bytes and the recorded pin.
+The complete hashes are preserved in checks-receipt.json.
+
+Read the physical proofs in the occupation-transfer volume, especially
+45.2, 46, 59.2; the signed-transfer volume, especially 65 and 69.1--69.5;
+the continuation, especially 70.3--70.4; and continuation II, especially
+72.2--72.4 and 72.11--72.12. Compared 21 retained function ASTs directly
+with the actual published Section 72.8 code and the three completed-
+square functions with Section 72.12. The embedded COLD_SOURCE equals
+the published source literally, SHA-256
+e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e.
+The replay's additional declared provenance checks also pass. Historical
+SOURCE_AUDIT pins are distinguished from this review's theory hashes.
+The old [.0550,.0600] attempt's partial progress is not accepted as
+coverage: all admitted strips are present in the new source-bound journal
+and were freshly evaluated here. Its timeout has no mathematical import.
+
+Independent mathematical check of the shared-state coupling
+
+In a rare-first cold eigenbasis S=sqrt(rho)=[[A,C],[C*,B]], with
+u=||C||^2, eta=s-u and B0=1-s-u. L=diag(1,sqrt8)/3 has norm one.
+Set a=Tr(LA), t=Tr(LB), c=Tr(LC), X=A-aL, F=B-tL, C0=C-cL,
+and r=||X||^2+||F||^2. Orthogonal projection gives
+ p=r+2u-2|c|^2, ||C0||^2=u-|c|^2, t^2=B0-||F||^2.
+The off-diagonal entry of Tr_w(S^2) is Tr(AC+CB)=0. Expanding using
+Tr(LX)=Tr(LF)=Tr(LC0)=0 gives
+ (a+t)c=-Tr((X+F)C0).
+This is a complex bilinear trace identity. The estimate
+|Tr(MN)|<=||M||_HS||N||_HS needs no real-matrix assumption. Consequently
+ [(a+t)^2+2r]|c|^2<=2ru.
+Since A,B,L are PSD, a,t>=0; its denominator is at least
+t^2+2r=B0-||F||^2+2r>=B0+r. Hence
+ |c|^2<=2ru/(B0+r), p>=2u+[1-4u/B0]r.
+B0-4u=1-s-5u>=1-6s>=431/500 on the whole small-s region.
+The inherited directed energy estimate gives E>=p. These are bounds
+on identical r,c,u,E, and remain valid at r=0 and singular rho.
+
+For E<=ku, r<=R=(k-2)u/d, d=1-4u/B0. Each of the three inherited
+finite updates is justified inductively by p<=E and the trace identity;
+no limiting fixed point is assumed. Taking min(w3,R) bounds the same
+actual ||F||^2. Positivity of B's spectral floor and the high/low gap
+are checked on each entire tile. Min--max and the Sylvester equation
+give high S eigenvalues >=beta, low ones <=sqrt(eta), and the two angle
+bounds whose minimum is eps. Only the separating positive gap is
+inverted. Zero low eigenvalues and repeated high eigenvalues are allowed.
+
+For any Hermitian H=[[h,z],[conj(z),j]], direct multiplication gives
+ ||sqrt8 H e-eH||^2=(sqrt8 h-j)^2+9|z|^2 <=9||H||^2.
+D(L)=0. For arbitrary complex C the exact sum of off-block norms is
+ ||OQ Dw||^2=9u+9(|C00|^2+|C11|^2)-18|c|^2
+             >=9(u-|c|^2).
+OQ and OP are orthogonal projections on the complex matrix Hilbert
+space, even though Dw is not Hermitian. Their reflection formula gives
+||OP-OQ||<=2eps; orthogonality yields the crossing coefficient
+sqrt(1-4eps^2) and diagonal loss 2eps. Thus the proof's Acr and
+(Acr-6eps*sqrt(r/u))_+ are valid for the same state.
+
+Independently checked the directed cubic ratio: with
+Xc=2 lambda_i^(1/3), Yc=lambda_j^(1/3), the energy cell is
+|Jij|^2(Xc-Yc)^2(Xc+Yc)/4 and its Dw cell is
+|Jij|^2(Xc^(3/2)-Yc^(3/2))^2. The ratio before 1/4 is 8/9+f(zcell).
+The polynomial identity and f'(z)=2z(z-1)(z+1)/(z^2+z+1)^3 verify
+the stated f. Both crossing directions have zcell <=
+sqrt2*(sqrt(eta)/beta)^(1/3)<1. Equal/zero spectral cells use their
+continuous or zero values. This proves one energy inequality
+ E >= (2/9)||Dw||^2+kappa||OP Dw||^2
+   >= p+kappa||OP Dw||^2, kappa=f(z)/4.
+Combining its terms with the shared r gives
+ (E-2u)/u >= d*x^2+kappa*(Acr-6eps*x)_+^2.
+For x>=0, A<=(A-bx)_++bx and weighted Cauchy--Schwarz give the
+completion kappa*A^2*d/(d+kappa*b^2), including the zero-positive-part
+region. The exact polynomial audit agrees. This does not add unrelated
+lower bounds for E. Capping gain by k-2 and splitting E<=ku/E>ku proves
+every-energy validity. Maxima over caps are legitimate; gains are not
+added. Downward rounding retains validity.
+
+Signed cold formula, entropy, and endpoints
+
+The cold jump remains Jc[0,1]=1, Jc[2,3]=-1. Changing the cold basis
+conjugates e in the actual jump and preserves Z on the warm factor.
+The pinned cold graph proof retains that Z through its phase-sensitive
+constant/linear cancellation before absolute values; the unequal
+directed weights 256 and 16, and high-high weights 176 and 96, remain
+in the executable. The residual w3 is used solely in beta,tau,d.
+The positive term theta*ka*u still uses total energy and counts it once.
+
+The decomposition uses the actual cold marginal, actual warm
+conditionals and signed remainder. Warm pinching contracts the cold
+energy by convexity/covariance; it does not preserve the full energy.
+The corrected pinned argument gives the required nonnegative remainder.
+The original, full squared-Hellinger (no factor 1/2), and KL recovery
+bounds concern the same physical state; taking their maximum is valid.
+Attribution to Wu and the specified recovery theorems is retained.
+
+Checked the derivative algebra of the explicit cold sufficient floor,
+including convex hull with zero at capped-norm crossings. Its local
+Lipschitz property makes the positive a.e. derivative certificate prove
+monotonicity throughout the closed q interval. No state is differentiated.
+The universal cold floor separately checks its directed-root derivative.
+Entropy tangents give an affine-v/concave-s function, allowing the four
+corners. Hellinger/KL terms use uniform rectangle bounds rather than
+unjustified corner minima. The fixed gain is removed before the total
+energy-bin contribution is inserted.
+
+Only the two inherited sectors of Theorem 65.2 are admitted; their
+q interval [1/25,17/250] contains this whole slab. The q>=8/125 extra
+sector is excluded in both code and actual partition. The 4,071-cell
+large-s Theorem 45.2 applies since root odds are (2,16), q<=1/5 and
+s>=23/1000. Its 72/512125 floor is retained. For small s and E>1/3,
+theta/3-alpha*h(s) has the explicitly verified larger floor. These
+sector certificates and the large-s computation were not rerun here.
+
+The first s strip, including s=0, uses only the raw tilted-dual floor.
+Positivity forces u=K=0 at s=0. At u=0 the nondecreasing universal warm
+floor applies directly without an energy-ratio division. Positive powers
+and continuous entropy at zero, together with the separated high block,
+retain all ranks, complex phases and spectral multiplicities. No real,
+diagonal, rank-two, edge-support, or warm-energy restriction is introduced.
+
+Exact independent terminal validation
+
+One exact bounded partition validation, run in the parent directory:
+ python3.12 -B validate-partition.py
+stdout was captured here, without altering any supplied artifact.
+Exit 0; PASS. Original 16-term outer and 24-term embedded Fraction
+logarithms were restored before acceptance; no fast-log acceptance value
+was used. The validator freshly evaluates every admitted rectangle and
+its closed energy cover. It does not resume trusted journal floors or
+start a new occupation/parameter search. Finite energy subdivisions are
+the bounded certificate replay requested in the task.
+
+Revalidated 2465 s strips, 36273 v rectangles, 72197 finite energy bins,
+including 32310 signed cold bins. Method counts:
+ tilted_dual 441; variable_warm 13700; joint_energy 20212;
+ cold_original_1 1024; cold_original_2 896.
+Exact s and v adjacency, energy adjacency and E>=4u tails pass.
+The independently reconstructed stored partition also agrees in digest,
+chain, method areas, minima, depth bounds and forest count 4923=2*2465-7.
+Exact sv area 23/1000; exact sqv volume 23/1000000.
+
+Fresh original-arithmetic minimum:
+ 110039113650010823/1000000000000000000000000
+ >11/100000000>1/10000000.
+Stored new-arithmetic minimum:
+ 110039113650011679/1000000000000000000000000.
+The differing rigorous logarithm enclosures explain this tiny difference.
+Least stored used signed-cold q-derivative lower enclosure:
+ 893988886053552927137/250000000000000000000000 >0.
+Actual journal SHA-256:
+ 502440d40ff5970654ca2bdd0b9989b1bdb105d42f23c0aaa08fade60509089d.
+Stored new-arithmetic partition digest:
+ c8b14b8066f93f704c3631da3562af9f0b31b38ddbb588e0862daed4790a02f1.
+Fresh original-arithmetic partition digest:
+ 81e8d6d3059d79b117fc603371cc50abb4c6da4e18329c55f5389af6d44c8669.
+Every non-observational field of the fresh validator output matches
+../validation.json. Its printed review_role is the validator's literal
+author-session label; this actual execution was performed by this
+independent reviewer. The separate checks receipt records that role.
+Observed wall time 147.8385082919849 seconds, peak RSS 52936704 Darwin
+bytes; CPU hard limit 900 seconds. Observations are not proof decisions.
+
+Fast logarithms were also checked analytically: nonnegative directed
+products enclose each odd arctanh power at scale 10^30. The 32-term
+remainder is bounded above by 9/(260*3^65), and exact binary reduction
+adds k*log2 with endpoint reversal for negative k. The uniform argument
+validates every rational caller, independently of the 46 diagnostics.
+The independent Fraction-log partition replay additionally avoids reliance
+on that replacement for this slab's numerical acceptance.
+
+New diagonal supplement: complete proof and exact witness
+
+The proof supplied in ../proof.txt is sufficient given the same inherited
+directed spectral input, and the key matrix estimate can be verified
+explicitly. If H is Hermitian and Tr(LH)=0, h=-sqrt8*j, so
+ ||D(H)||^2-(9/2)||H||^2=(81/2)j^2>=0.
+Applying this to X,F proves V=||(I-OQ)Dw||^2>=(9/2)r.
+Using r<=(2/9)V in the same trace estimate gives
+ |c|^2<=2ru/B0<=(4/9)V*u/B0.
+Retain the exact diagonal term in the single directed energy inequality:
+ E>=(2/9)(V+||OQ Dw||^2)+kappa||OP Dw||^2
+  >=2u+(2d/9)V+kappa||OP Dw||^2.
+The crossing estimate is (Acr-2eps*sqrt(V/u))_+ after normalization.
+Weighted Cauchy--Schwarz with coefficient 2d/9 now proves
+ (E-2u)/u >= kappa*Acr^2*d/(d+18*kappa*eps^2).
+This improves the old denominator d+36*kappa*eps^2. It remains valid
+when a coarse direct crossing floor is nonpositive; the positive-part
+argument does not require that extra assumption.
+
+After the partition worker exited, the bounded, single-process exact
+supplement witness was independently executed and matched every author
+witness field. On the entire CLOSED rectangle
+ s=[14999/10000000,15001/10000000], v=[8999/10000,9001/10000],
+at cap 21/10, the old rounded gain is 69269/1000000 and the improved
+rounded gain is 34707/500000. Therefore E>=(1034707/500000)u there at
+every warm energy. The positive unrounded pointwise improvement has
+lower enclosure 72407470284632982261/500000000000000000000000.
+This supplement is independent of the occupation-cover admission and
+does not establish any further occupation interval.
+
+Delivery and cleanup
+
+Essential fresh receipts: replay-receipt.json and checks-receipt.json.
+audit-check.py preserves the independent source, seal, partition-summary
+and supplemental witness checks. Numerical workers ran serially, using
+only standard-library integer/Fraction arithmetic; no subprocess, network,
+Git, Lean, external service, or theory write was used. No new search or
+full-cover rerun was performed. No worktree was created. All supplied
+artifacts were rehashed unchanged after the checks. Workers have exited.
+Temporary captures were parsed, finalized or removed. Only this audit,
+the essential receipts and reproducible checking source are retained
+here, with worker-owned publication copies in the SSHX attempt directory.
