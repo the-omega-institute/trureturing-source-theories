@@ -1,0 +1,179 @@
+VerdictNo remaining mathematical defect identified in the repaired supplementsThe four gaps identified by the previous Pro review are substantially closed:The physical relative-entropy loss is now represented by an exact integrated Hilbert–Schmidt residual identity.The square-root nonlinear estimates have a uniform root-Hessian argument, including the collapsing-reference and small-eigenvalue regimes.The Jensen estimate uses the actual varying scalar coordinates and actual normalized reference weights, rather than an unweighted surrogate.The decoder estimate is an identity for the actual completed Petz branches, with a separate quantitative bound for conjugation.I do not find a new logical contradiction in these six files. In particular, I find no need for a lower spectral bound on the retained source  $P$ , and the singular-source limiting argument is structurally sound.There is, however, an important distinction between validating these repairs and certifying every dependency of the full theorem: several foundational estimates are imported from product-chart.txt, all-retained-pairs.txt's cited earlier results, and the entropy budget (235.2). Those dependencies must retain their stated hypotheses.I would classify the repaired argument as mathematically coherent and conditionally valid, subject to those inherited lemmas, rather than claim an unconditional independent certification of every referenced result.1. Actual entropy/residual identity: passesThis is the most important repair.For faithful  $S,T$ , the integral representation is correct:
+$$D(S\Vert T)
+=
+\int_0^\infty
+\left[
+\langle S,(L_T+uR_S)^{-1}S\rangle
+-\frac{\operatorname{Tr}S}{1+u}
+\right]du.$$
+The noncommutative point is handled correctly. In particular,
+$$M=L_TR_S^{-1}$$
+is positive self-adjoint on Hilbert–Schmidt space because left and right multiplication commute, and
+$$(M+uI)^{-1}
+=
+R_S^{1/2}(L_T+uR_S)^{-1}R_S^{1/2}.$$
+The vector  $S^{1/2}$  is sent to  $S$ , giving the stated quadratic form.More importantly, the residual identity is exact.With
+$$A_j=L_{T_j}+uR_{S_j},
+\qquad
+A=L_Q+uR_P=\sum_jw_jA_j,$$
+and  $AK=P$ , define
+$$U_j=S_j-A_jK.$$
+Expanding gives
+$$\begin{aligned}
+\sum_jw_j\langle U_j,A_j^{-1}U_j\rangle
+&=
+\sum_jw_j\langle S_j,A_j^{-1}S_j\rangle\\
+&\quad-2\operatorname{Re}\langle K,P\rangle
++\langle K,AK\rangle\\
+&=
+\sum_jw_j\langle S_j,A_j^{-1}S_j\rangle
+-\langle P,A^{-1}P\rangle.
+\end{aligned}$$
+The last equality uses  $AK=P$ .The aggregate subtraction is also correct because
+$$\sum_jw_j\operatorname{Tr}S_j=\operatorname{Tr}P.$$
+Thus integration gives the actual physical entropy loss, not merely a surrogate residual objective.The operator comparison is valid:
+$$A_j
+\le C M_j(L_Q+uI),
+\qquad M_j=\max(1,s_j).$$
+Indeed,
+$$T_j\le CQ,\qquad S_j\le s_jI,$$
+and  $C\ge1$ . Inverting gives the required residual lower bound.Consequently,
+$$\boxed{
+\sum_jw_j\frac{\|F_j\|_1^2}{M_j}
+\le A_1\Delta
+}$$
+follows from the pointwise coercivity estimate.The subsequent weighted Cauchy–Schwarz step is also correct:
+$$\sum_jw_j\|F_j\|_1
+\le
+\sqrt{
+\left(\sum_jw_jM_j\right)
+\left(\sum_jw_j\frac{\|F_j\|_1^2}{M_j}\right)
+}
+\le \sqrt{2A_1\Delta}.$$
+Assessment: This closes the previous objection about whether the quadratic budget genuinely controls the physical entropy loss.2. Uniform root-Hessian estimates: passesThe two-dimensional root formula is being used appropriately:
+$$\sqrt M=
+\frac{M+\sqrt{\det M}\,I}
+{\sqrt{\operatorname{Tr}M+2\sqrt{\det M}}}.$$
+For the skew-reference chart,
+$$M=Q^{1/2}(I+zZ+sX+tY)Q^{1/2},$$
+with  $Q=\operatorname{diag}(a,b)$ ,  $x=\sqrt{ab}$ , and
+$$g=\sqrt{1-z^2-s^2-t^2},$$
+the numerator entries have the claimed scales:
+$$U_{00}=O(1),\qquad U_{01}=O(x),\qquad U_{11}=O(x).$$
+The denominator stays uniformly bounded away from zero on the fixed shape ball.The resulting estimate
+$$\left\|\sqrt M X\sqrt M\right\|_{C^2}
+=O(x)$$
+is justified by the explicit two-by-two products. Multiplication by the likelihood coefficient  $c_s/x$  therefore produces an  $O(c_s)$  Hessian.This is exactly the scale needed for the skew component of the Jensen argument.For  $Q\ge I/4$ , the compactness argument is also sound. The relevant domain is compact and
+$$M(v)\ge (1-\rho)I/4.$$
+Thus the positive-root formula and the mixed derivatives are uniformly bounded, independently of the eigenvalues of  $P$ .The particularly important longitudinal estimate is
+$$\|\partial_z\Psi_Q(z,0,0)\|
++
+\|\partial_z^2\Psi_Q(z,0,0)\|
+\le C|Q_{01}|.$$
+Its justification is valid: the corresponding function vanishes identically when  $Q$  is replaced by its diagonal part, and the interpolation remains in the uniformly positive compact domain.This avoids an otherwise dangerous division by the reference off-diagonal coordinate.Assessment: The repaired argument genuinely addresses uniformity, rather than silently assuming a positive spectral floor.3. The unrestricted-source extension: passes algebraicallyI checked the potentially delicate transition between the two population regimes.For  $q\ge2b$ , the scaled variable
+$$s_0=\frac bq$$
+is appropriate. The non-affine moment is taken against a polynomial annihilating affine functions.At  $c_s=0$ , the relevant expression reduces to
+$$s_0G_0(v)
+=
+\frac{a+s_0v+(qp/a)s_0^2v^2}{1+v}.$$
+Its non-affine coefficient is
+$$a-s_0+\frac{qp}{a}s_0^2
+\ge \frac14.$$
+The lower bound follows from  $a>3/4$  and  $s_0\le1/2$ .The perturbation from  $c_s=0$  is controlled by  $c_s^2/q$ . The dichotomy is legitimate:When  $c_s^2/q$  is small, the scaled non-affine moment persists.When it is not small, the independent  $R_{00}$  estimate controls the transverse component.This produces
+$$e_i(J)\ge c\sqrt q\,\sqrt{s^2+t^2}.$$
+The separate intercept estimate then supplies the longitudinal scale.The two regimes overlap at  $q=2b$ , so there is no uncovered intermediate population regime.The resulting coercive estimate
+$$\boxed{
+c_s|v|+|a-p||v_\perp|
+\le C e_i(J)
+}$$
+is the correct estimate to feed into the nonlinear likelihood decomposition.One important feature is preserved: the diagonal nonlinear contribution is controlled by  $|a-p||v_\perp|$ , not by an unjustified lower bound on  $c_s$ .That is essential when the off-diagonal source coordinate tends to zero.4. Actual perspective averaging: passesThis was another genuine issue in the previous review, and the repair is mathematically appropriate.For
+$$G_j=\alpha_jI+v_j\cdot\sigma,
+\qquad
+\xi_j=\frac{v_j}{\alpha_j},$$
+the actual mean is not the ordinary average of the  $\xi_j$ .The proof correctly uses
+$$\alpha_{\rm bar}=\sum_j\lambda_j\alpha_j,
+\qquad
+\mu_j=\frac{\lambda_j\alpha_j}{\alpha_{\rm bar}},$$
+so that
+$$\bar\xi=\sum_j\mu_j\xi_j.$$
+The perspective identity is exact:
+$$\Phi(T_b)-\sum_j\lambda_j\Phi(T_j)
+=
+\alpha_{\rm bar}
+\left[
+\Phi(M(\bar\xi))
+-\sum_j\mu_j\Phi(M(\xi_j))
+\right].$$
+This is not merely a convenient reweighting. It is the actual matrix mean.For the skew component, Taylor expansion around  $\bar\xi$  eliminates the linear term. For the diagonal component, subtracting the coefficient evaluated at  $\bar\xi$  eliminates the common factor exactly.The conversion
+$$\alpha_{\rm bar}\mu_j\xi_j
+=\lambda_jv_j$$
+then recovers the physical weights.This establishes why no factor depending on the number of original labels appears.The final aggregation through the actual entropy budget is valid provided (235.2) holds with precisely the physical weights and row residuals used here.Assessment: The varying-scalar issue is repaired. This is not an unweighted Jensen estimate disguised as a physical one.5. Completed decoder: passesThe decoder is correctly constructed from the actual reference blocks.For a cell  $b$ , let
+$$T_b=\sum_j\lambda_jT_j,
+\qquad
+K_j=T_j^{1/2}T_b^{-1/2}.$$
+Then
+$$\sum_j\lambda_jK_j^*K_j=I.$$
+Thus the ordinary branches
+$$\sqrt{\lambda_j}\,K_j$$
+form a trace-preserving decoder.Moreover, with
+$$\Phi(T)=\sqrt T\,L\,\sqrt T,$$
+one has the exact benchmark transport identity
+$$K_j\Phi(T_b)K_j^*=\Phi(T_j).$$
+The residual decomposition is consequently correct:
+$$\boxed{
+S_j-K_jS_bK_j^*
+=
+(F_j-F_b)
++(F_b-K_jF_bK_j^*)
+-K_jW_bK_j^*
+}$$
+where
+$$W_b=\sum_j\lambda_j\Phi(T_j)-\Phi(T_b).$$
+Each term has a separate estimate.The conjugation estimateThe square-root comparison is also valid.From
+$$-dT_b\le T_j-T_b\le dT_b,$$
+the Sylvester equation gives the claimed Hilbert–Schmidt estimate
+$$\|K_j-I\|_{\mathrm{HS}}
+\le
+\frac{\sqrt2d}{\sqrt{1-d}}
+\le 2d$$
+for  $d\le1/2$ .The mixed-eigenbasis multiplier is bounded by one entrywise, which is sufficient for the Hilbert–Schmidt norm. The subsequent use of the relative order to bound the remaining operator factor is legitimate.Therefore
+$$\|F_b-K_jF_bK_j^*\|_1
+\le
+(2+2d)(2d)\|F_b\|_1$$
+is a valid, albeit nonoptimal, estimate.The final term is controlled by trace-norm contractivity of the completed branching channel on Hermitian inputs.There is no missing decoder branch or normalization factor in this decomposition.6. Tail truncation and singular limitsI also checked these because they are easy places for a proof of this kind to lose uniformity.The large-trace tailThe estimate
+$$\operatorname{Tr}\Phi(T_j)\le C$$
+follows from  $T_j\le CQ$  and
+$$\operatorname{Tr}(Q^{-1/2}PQ^{-1/2}Q)=1.$$
+Consequently, for  $s_j>\Lambda\ge2C$ ,
+$$\frac{s_j}{2}
+\le \|F_j\|_1
+\le \frac{3s_j}{2}.$$
+The small-loss tail bound follows from the quadratic residual budget.For the moderate-loss range, the Gibbs variational argument is valid. In particular, the potentially delicate trace-exponential comparison is legitimate:
+$$\log T_j\le \log C\,I+\log Q$$
+implies, by monotonicity of the eigenvalues and hence of the trace exponential,
+$$\begin{aligned}
+&\operatorname{Tr}
+e^{\log T_j+\log P-\log Q+f_jI}\\
+&\qquad\le
+C e^{f_j}
+\operatorname{Tr}
+e^{\log Q+\log P-\log Q}\\
+&\qquad=
+C e^{f_j}\operatorname{Tr}P
+=
+Ce^{f_j}.
+\end{aligned}$$
+The cancellation in the exponent is an addition of matrices, not a product or a commutation assumption.Thus
+$$D(p\Vert w)\le \Delta+\log C$$
+is correctly obtained.The subsequent choice of  $\Lambda$  depending on the fixed loss cap is sufficient.Singular retained sourcesThe approximation
+$$\rho_\epsilon=(1-\epsilon)\rho+\epsilon\sigma$$
+preserves the original physical block structure and makes every source block faithful on the retained support.For a fixed finite original label set, there are finitely many deterministic groupings. Extracting a subsequence with one recurring grouping is therefore legitimate.The reference decoder is then fixed, and its output depends linearly on the source. Finite-dimensional supported entropy continuity and trace-norm continuity permit passage to the original singular source.This also handles zero loss: the residual budget forces the fitted residuals to vanish, while the Jensen and benchmark identities give exact transport.I find no defect in this limiting procedure.7. What remains unverified versus what is genuinely missingThere are three categories that should not be conflated.ItemAssessmentFour objections from the prior Pro reviewRepairedNew algebraic contradictions in the six supplementsNone identifiedNumerical optimization of constantsNot necessary for the qualitative theoremExact constants for a particular target errorCould be optimized separatelyFull independent verification of imported lemmasStill required for unconditional certificationThe inherited dependencies that matter are:1. Pointwise coercivity. The skew-reference three-direction estimates and the zero-shift residual estimates must hold for every Hermitian fit  $H$ , with the exact row weights subsequently used in the entropy comparison.2. Heterogeneous entropy budget (235.2). Its source and reference weights must match the physical  $w_i$ , the actual block residuals, and the stated  $TV$  correction. The present supplement uses this budget rather than independently reproving it.3. Signed partition. The claimed finite-dimensional partition must control the weighted residual-to-cell-mean distance, including the large-trace tail, without introducing dependence on the original number of labels.4. Strict-score conversion. The stated numerical relation between score and  $\Delta$  must be the actual relation for the retained physical experiment. The compression proof itself does not establish that calibration.These are proof dependencies, not newly discovered counterexamples.8. Numerical optimization versus logical validityThe constants are deliberately nonoptimal:The root-Hessian bounds use compactness.The moment tests use convenient polynomial witnesses.The reference net uses a crude dimension-four covering estimate.The conjugation bound uses a Hilbert–Schmidt estimate in dimension two.The signed partition uses a coarse trace-norm net.None of these choices obstructs the theorem.For any prescribed  $a_*>0$ , the proof chooses  $z$  first and then  $r$  sufficiently small. The output dimension is finite and depends only on the fixed chart parameters, core size, loss cap, and requested accuracy.There is no need to solve a sharp numerical optimization problem to establish this existence statement.The separate unrestricted  $C(2)$  supremum and strict-excess existence questions also should not be confused with the present bounded-chart theorem.Final mathematical dispositionMy disposition is:Conditionally approveThe repaired supplements close the four specific proof gaps. I find no remaining mathematical error in their entropy identity, uniform root estimates, perspective averaging, or completed decoder decomposition.The strongest defensible conclusion is:For the stated finite physical classical-environment model, under the common two-sided product-anchor chart and the inherited pointwise coercivity and heterogeneous entropy-budget lemmas, every fixed loss cap and requested error admit a deterministic bounded-size grouping whose actual completed ordinary reference decoder satisfies
+$$\boxed{
+\|\rho-D_\sigma(\rho_T)\|_1
+\le a_*\sqrt{\Delta},
+\qquad
+0\le\Delta_T\le\Delta,
+\qquad
+D_\sigma(Y_T)=Y.
+}$$
+The bound is independent of the original environment-label count and of positive spectral minima of the retained source.I would not reject this proof for lack of numerical optimization. I would retain the qualification that the imported lemmas and score calibration must be checked against their original statements before marking the entire theorem independently verified.

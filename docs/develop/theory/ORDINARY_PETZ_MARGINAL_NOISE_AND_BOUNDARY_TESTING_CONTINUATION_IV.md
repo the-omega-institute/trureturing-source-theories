@@ -770,3 +770,254 @@ The existing main-repository inputs are read at `f33e28accaff8e5603bfbe140d982c6
 Authorship and workflow are separate: the supplied proof is the author's mathematical input; the independent Codex CLI reviewer produced the existing serial terminal audit and executable evidence; the publishing agent typeset the result using `theory-volume-template` and `codex-theory-ingest`, checked provenance, replay and canonical scoped ingestion, and did not commission another worker or claim a new independent consensus. The [formalization candidate in Requests #1363](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7412332217) identifies the true-loss calculation, score-split effect inequality and output-dimension dependence as initial Lean targets. Lean/kernel verification of this increment remains pending. Publication, finite replay and digestion do not constitute kernel acceptance; no Lean was run for this delivery.
 
 ## 追加锚（本行以下为增补区）
+
+## 288. Bounded output for the whole physical classical environment
+
+This append uses the row and commutator supplier [#403](https://github.com/the-omega-institute/trureturing-source-theories/pull/403), §§272–275 of this volume, before its minimization over Hermitian fits. Here the entire physical classical environment is grouped: there is no fixed uncompressed classical core whose dimension enters the output bound. Earlier statements retain their original hypotheses and bytes.
+
+Fix $0<c\le1\le C<\infty$. On the actual retained space $R=\mathbb C^2$, let $Q>0$ and let the two physical states preserve the same finite environment basis:
+
+$$
+\rho=\bigoplus_{j=1}^m w_jS_j,\quad \sigma=\bigoplus_{j=1}^m w_jT_j,\quad
+w_j>0,\quad\sum_jw_j=1,\quad S_j\ge0,\quad
+\sum_jw_jS_j=P,\quad\sum_jw_jT_j=Q,\quad cQ\preceq T_j\preceq CQ.
+\tag{288.1}
+$$
+
+Both $P,Q$ have trace one. Individual $S_j,T_j$ need not have trace one, and their qubit matrices may be noncommuting. The $w_j$ are outer representation weights; the actual reference label masses are $w_j\operatorname{Tr}T_j$. Put
+
+$$
+L=Q^{-1/2}PQ^{-1/2},\quad \Phi(T)=\sqrt T L\sqrt T,\quad
+Y=\bigoplus_jw_j\Phi(T_j),\quad
+\Delta=\sum_jw_jD(S_j\Vert T_j)-D(P\Vert Q).
+\tag{288.2}
+$$
+
+Here $D(S\Vert T)=\operatorname{Tr}S(\log S-\log T)$ uses supported entropy without separately normalizing the blocks. Thus $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ is the actual physical loss and $Y$ is the ordinary Petz return for the retained trace.
+
+**Theorem 288.1 (Whole-classical-environment bounded output).** For every $a_*,D_*>0$ there is a finite $N=N(c,C,a_*,D_*)$ such that every datum (288.1) with $0\le\Delta\le D_*$ admits one deterministic grouping $g$ of the original labels into at most $N$ cells. Write $\rho_g=\mathcal M_g\rho$, $\sigma_g=\mathcal M_g\sigma$, $Y_g$ for the ordinary return recomputed from $\sigma_g,P,Q$, and $\Delta_g=D(\rho_g\Vert\sigma_g)-D(P\Vert Q)$. Its actual completed ordinary reference decoder satisfies
+
+$$
+\|\rho-\mathcal D_{\sigma,g}(\rho_g)\|_1\le a_*\sqrt\Delta,\qquad
+0\le\Delta_g\le\Delta,\qquad
+\mathcal D_{\sigma,g}(\sigma_g)=\sigma,\qquad
+\mathcal D_{\sigma,g}(Y_g)=Y.
+\tag{288.3}
+$$
+
+The full output environment dimension is at most $N$ (joint retained-plus-environment dimension at most $2N$), independently of $m$, all label weights and all positive spectral minima. Both retained marginals stay exactly $P,Q$. This includes zero source blocks, singular joint sources, rank-one retained $P$ and zero loss. The common two-sided chart and the absence of coherence between physical environment labels are hypotheses.
+
+## 289. An actual-fit estimate from the published Sylvester supplier
+
+Initially make every source block faithful; §294 removes this restriction. Solve $QK_u+uK_uP=P$ and, for one constant Hermitian fit $H$, set
+
+$$
+R_u=(I-uK_u)H-TK_u,\qquad
+E(H;T)^2=\int_0^\infty\|(Q+uI)^{-1/2}R_u\|_2^2\,du.
+\tag{289.1}
+$$
+
+**Lemma 289.1 (Pointwise control before minimizing).** There is $A=A(c,C)<\infty$ such that $\|H-\Phi(T)\|_1\le A E(H;T)$ for every Hermitian $H$ and every $cQ\preceq T\preceq CQ$. In particular the fit may be the actual unnormalized source $H=S_j$.
+
+*Proof.* An infinite right side is harmless. For $Q\succeq I/4$, the degree-at-most-four residual numerator argument of §275 bounds $\|R_0\|_2+\|R'_0\|_2$ by $kE$, uniformly in $P,H$. The exact identities give $R_0=H-TQ^{-1}P$ and control both $[L,G]$ and $[Q^{-1}LQL,G]$, where $G=Q^{-1/2}TQ^{-1/2}$. In an eigenbasis of $L$, with gap $\delta=|\lambda_1-\lambda_0|$ and $G=\alpha I+zZ+sX+tY$, they control $\delta(|v_\perp|+|Q_{01}||z|)$. This uses $\max\lambda_i\ge1$ from $\operatorname{Tr}QL=1$, and divides by no likelihood gap. The smooth comparison
+
+$$
+TQ^{-1}P-\Phi(T)=(\lambda_1-\lambda_0)
+\big[TQ^{-1/2}\Pi_1Q^{1/2}-\sqrt T\Pi_1\sqrt T\big]
+\tag{289.2}
+$$
+
+vanishes at $T=\alpha Q$. Its longitudinal restriction also vanishes when $Q$ is diagonal in that basis. Bounded mixed derivatives along the segment from $Q$ to its diagonal part, all at least $I/4$, therefore bound the bracket by $k(|v_\perp|+|Q_{01}||z|)$. The endpoint and commutator bounds prove the claim in this sector.
+
+For $Q=\operatorname{diag}(a,b)$, $b<1/4$, use one fixed diagonal unitary to make $P_{01}=c_s\ge0$, write $P_{00}=p$, $q=1-p$, $x=\sqrt{ab}$ and $T=\left(\begin{smallmatrix}aA_0&j\\\bar j&bB_0\end{smallmatrix}\right)$. Set $d=B_0-A_0$, $k=\det P$, $d_0=a+u+(k/a)u^2$, $d_1=b+u+(k/b)u^2$ and $B_{\rm top}=a+uq-(q+(k/b)u)d_0/d_1$. Subtract the exact scalar zero pair $(A_0Q,A_0P)$ and put $H'=H-A_0P-\left(\begin{smallmatrix}0&j\\\bar j&qd\end{smallmatrix}\right)$. Keeping the original residual gives exactly
+
+$$
+\begin{aligned}
+d_0R_{00}&=(a+uq)H'_{00}-c_suH'_{10}-c_su\bar j-jc_s d_0/d_1,\\
+d_0R_{01}&=(a+uq)H'_{01}-c_suH'_{11}+jB_{\rm top}-c_suqd,\\
+d_1R_{11}&=(b+up)H'_{11}-c_suH'_{01}+c_s^2ud-c_suj-\bar jc_s d_1/d_0.
+\end{aligned}
+\tag{289.3}
+$$
+
+Use $f(v)=28-18v$ on $[1,2]$, with $\int f=1$, $\int vf=0$ and $\int f^2=28$. The first two row moments at $u=v$ and the last at $u=bv$, divided by $b$, cost $kE$; $d_0$ and $d_1/b$ on their respective intervals are uniformly bounded. The affine slopes disappear. The inherited estimates in §§272–274 hold for this same fit before minimization: when $q\le2b$, they control $(c_s/x)|j|$ and $|(a-p)/b||j|$, with $c_s/x$ bounded by positivity; when $q\ge2b$, they control $\sqrt q|v_\perp|$, hence $|j|$, and also $c_s|v|$. Accordingly the remaining $c_s|j|$ and $jB_{\rm top}$ terms cost $kE$ in both sectors. The three moments and Hermiticity yield $\|H'\|_1\le kE$.
+
+The anchor $A_0P+\left(\begin{smallmatrix}0&j\\\bar j&qd\end{smallmatrix}\right)$ differs from $\Phi(T)$ by at most $k[c_s|v|+|a-p||v_\perp|]$, where $v$ is the raw traceless coordinate of $G$. For completeness, decompose $L=(p/a)I+(q/b-p/a)\Pi_1+(c_s/x)X$. The explicit second-column formula in §273 factors its diagonal nonlinear remainder as $b(sG_s+tG_t)$ with uniformly Lipschitz coefficients; $|q/b-p/a|b=|a-p|/a$. Its linear off-diagonal discrepancy is $(p/a-1)j$ and has the same scale. For the $X$ part, set $M=Q^{1/2}(I+\xi\cdot\sigma)Q^{1/2}$, $|\xi|\le\rho_0=1-c/C<1$. The exact root is $(M+x\sqrt{1-|\xi|^2}I)/\sqrt{\operatorname{Tr}M+2x\sqrt{1-|\xi|^2}}$. Its numerator entries and first two derivatives have scales $O(1),O(x),O(x)$. Every entry of the numerator times $X$ times the numerator has an $O(x)$ factor. Thus $\|\sqrt M X\sqrt M\|_{C^2}\le kx$ uniformly as $b\downarrow0$. Multiplying by $c_s/x$ and comparing first with $\alpha Q$ then with $A_0Q$ gives $kc_s|v|$. The published coercive scales bound the anchor discrepancy by $kE$. This proves the lemma in all sectors. The companion proof details retain the exact root and moment calculations.
+
+## 290. The physical loss supplies the direct quadratic budget
+
+**Lemma 290.1 (Same-weight entropy budget).** Put $F_j=S_j-\Phi(T_j)$, $s_j=\operatorname{Tr}S_j$, $M_j=\max(1,s_j)$, $A_1=CA^2$ and $B_0=\sqrt{2A_1}$. Then
+
+$$
+\sum_jw_j\frac{E(S_j;T_j)^2}{M_j}\le C\Delta,\qquad
+\sum_jw_j\frac{\|F_j\|_1^2}{M_j}\le A_1\Delta,\qquad
+\sum_jw_j\|F_j\|_1\le B_0\sqrt\Delta.
+\tag{290.1}
+$$
+
+*Proof.* On Hilbert–Schmidt matrices let $A_j(u)=L_{T_j}+uR_{S_j}$ and $A(u)=L_Q+uR_P=\sum_jw_jA_j(u)$, where $R_S$ means right multiplication. The commuting positive left and right multiplications give the unnormalized resolvent identity
+
+$$
+D(S\Vert T)=\int_0^\infty
+\left[\langle S,(L_T+uR_S)^{-1}S\rangle-\frac{\operatorname{Tr}S}{1+u}\right]du.
+\tag{290.2}
+$$
+
+Indeed apply the scalar representation of $-\log$ to $L_TR_S^{-1}$ against $S^{1/2}$. For $AK_u=P$ put $U_j=S_j-A_jK_u=(I-uK_u)S_j-T_jK_u$. Expansion of squares gives
+
+$$
+\sum_jw_j\langle U_j,A_j^{-1}U_j\rangle
+=\sum_jw_j\langle S_j,A_j^{-1}S_j\rangle-\langle P,A^{-1}P\rangle.
+\tag{290.3}
+$$
+
+The cross terms sum to $-2\operatorname{Re}\langle K_u,P\rangle$ and the square term to $\langle K_u,AK_u\rangle$. Trace subtractions in (290.2) cancel because $\sum_jw_js_j=1$. Integration of (290.3) is therefore exactly $\Delta$. Since $S_j\preceq s_jI$ and $T_j\preceq CQ$,
+
+$$
+A_j(u)\preceq M_j(CL_Q+uI)\preceq CM_j(L_Q+uI).
+\tag{290.4}
+$$
+
+Inverse order applied to the actual $U_j$, followed by Lemma 289.1, proves the first two bounds. Weighted Cauchy–Schwarz and $\sum_jw_jM_j\le2$ give the third and also $\sum_jw_jE(S_j;T_j)\le\sqrt{2C\Delta}$. These are direct budgets for the physical weights in (288.1); no heterogeneous total-variation estimate is used.
+
+## 291. Actual perspective means and uniformly small reference drift
+
+**Lemma 291.1 (Physical Jensen drift).** If each grouped cell has diameter at most $r$ in relative reference operator norm, then, with $\lambda_j=w_j/w_b$, $w_b=\sum_{j\in b}w_j$, $T_b=\sum_{j\in b}\lambda_jT_j$ and $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(T_b)$,
+
+$$
+\sum_bw_b\|W_b\|_1\le Jr\sqrt\Delta,\qquad J=J(c,C)<\infty.
+\tag{291.1}
+$$
+
+*Proof.* Write $G_j=Q^{-1/2}T_jQ^{-1/2}=\alpha_jI+v_j\cdot\sigma$ and $\xi_j=v_j/\alpha_j$. Then $c\le\alpha_j\le C$, $|\xi_j|\le\rho_0=1-c/C$. The actual mean has $\bar\alpha=\sum\lambda_j\alpha_j$, $\mu_j=\lambda_j\alpha_j/\bar\alpha$ and $\bar\xi=\sum\mu_j\xi_j$. Homogeneity gives the exact perspective identity
+
+$$
+\Phi(T_b)-\sum_j\lambda_j\Phi(T_j)
+=\bar\alpha\left[\Phi(M(\bar\xi))-\sum_j\mu_j\Phi(M(\xi_j))\right].
+\tag{291.2}
+$$
+
+The cell diameter gives $|\xi_j-\bar\xi|\le2r/c$ and $\sum\mu_j|\xi_j-\bar\xi|\le2\sum\mu_j|\xi_j|$. In the skew sector, the root calculation in §289 bounds the $X$ Hessian by $kc_s$. Taylor expansion at $\bar\xi$ cancels the linear term and costs $k c_s(r/c)\sum\mu_j|\xi_j|$. Each diagonal nonlinear term is $|a-p|\xi_\ell G_\ell(\xi)$ with uniformly Lipschitz $G_\ell$ and transverse $\ell$. Subtracting $G_\ell(\bar\xi)$ in the actual weighted difference costs $k|a-p|(r/c)\sum\mu_j|\xi_{j,\perp}|$.
+
+For $Q\succeq I/4$, use the $L$ eigenbasis and the smooth function $\Psi_Q(\xi)=\sqrt{M(\xi)}\Pi_1\sqrt{M(\xi)}-M(\xi)_{11}\Pi_1$. Its decomposition is $\Psi_Q(\xi)-\Psi_Q(0)=sG_s(\xi)+tG_t(\xi)+zG_z(z)$. Compact positive matrix calculus bounds the first two coefficient Lipschitz constants uniformly. Interpolation to diagonal $Q$ gives the last constant $k|Q_{01}|$, because both longitudinal derivatives vanish identically at diagonal $Q$. Thus the cost is the inherited scale $k\delta(r/c)\sum\mu_j(|\xi_{j,\perp}|+|Q_{01}||\xi_{j,z}|)$. A zero gap gives an affine map directly.
+
+Finally $\bar\alpha\mu_j\xi_j=\lambda_jv_j$ converts every term back to the actual raw coordinates. The per-fit coercivity in §§272–275 applies with $H=S_j$, so multiplying by $w_b$, summing and using $\sum_jw_jE(S_j;T_j)\le\sqrt{2C\Delta}$ proves (291.1). No original label count enters this step.
+
+## 292. A signed partition of bounded size, including large traces
+
+**Lemma 292.1 (Residual partition under every refinement).** Given $z,D_*>0$, there is $N_{\rm res}=N_{\rm res}(c,C,z,D_*)$ such that, for $0<\Delta\le D_*$, the $F_j$ admit a partition into at most $N_{\rm res}$ cells. Every refinement of it satisfies
+
+$$
+\sum_bw_b\sum_{j\in b}\lambda_j\|F_j-\bar F_b\|_1\le2z\sqrt\Delta,\qquad
+\bar F_b=\sum_{j\in b}\lambda_jF_j.
+\tag{292.1}
+$$
+
+*Proof.* Let $f_j=\|F_j\|_1$. Since $\operatorname{Tr}\Phi(T_j)=\operatorname{Tr}LT_j\le C$, on $s_j>\Lambda\ge\max(3,2C)$ one has $s_j/2\le f_j\le3s_j/2$. The quadratic budget gives $\sum_{s_j>\Lambda}w_jf_j\le6A_1\Delta$. An independent Gibbs bound handles moderate losses: test the normalized physical variational principle with block observable $\log P-\log Q+t_jI$. Operator monotonicity of logarithm gives $\log T_j\preceq\log C I+\log Q$, and monotonicity of the trace exponential under Hermitian order yields
+
+$$
+\operatorname{Tr}\exp(\log T_j+\log P-\log Q+t_jI)\le Ce^{t_j}.
+\tag{292.2}
+$$
+
+This uses no commutation of logarithms. The retained expectation is $D(P\Vert Q)$, so taking the scalar variational supremum gives $D((w_js_j)_j\Vert(w_j)_j)\le\Delta+\log C$. For $h(s)=s\log s-s+1$ and $s\ge\Lambda$, $h(s)\ge(\log\Lambda-1)(s-1)$ and $f_j\le3(s_j-1)$. Hence the same tail is at most $3(\Delta+\log C)/(\log\Lambda-1)$.
+
+Choose
+
+$$
+\begin{aligned}
+\delta_0&=\min\{D_*,(z/(24A_1))^2\},\\
+\Lambda&=\max\{3,2C,\exp(1+12(D_*+\log C)/(z\sqrt{\delta_0}))\},\\
+M&=\max\{1,4A_1\Lambda/z\}.
+\end{aligned}
+\tag{292.3}
+$$
+
+Use the quadratic tail for $\Delta\le\delta_0$ and Gibbs for $\Delta\ge\delta_0$; the large-trace tail costs at most $z\sqrt\Delta/4$. On $s_j\le\Lambda$, the second moment is at most $A_1\Lambda\Delta$, so the portion $f_j>M\sqrt\Delta$ costs another $z\sqrt\Delta/4$. Give their union the zero representative. Cover the remaining $F_j/\sqrt\Delta$ in the real four-dimensional Hermitian trace-norm ball of radius $M$ by radius-$z/2$ balls. A packing gives at most $(1+4M/z)^4$ representatives. Thus
+
+$$
+N_{\rm res}\le1+(1+4M/z)^4
+\tag{292.4}
+$$
+
+and total error to representatives is at most $z\sqrt\Delta$. For any refined cell, replacing its inherited representative by its actual weighted mean costs at most twice its representative error, by the triangle inequality. This proves (292.1) for signed, nontraceless $F_j$, including zero source blocks.
+
+## 293. The actual completed decoder and the full output count
+
+**Lemma 293.1 (Physical three-term certificate).** Intersect the residual partition with a relative-reference partition of diameter $r\le c/2$. The actual completed ordinary decoder then has error
+
+$$
+q_{\rm dec}\le[2z+Jr+B_0(2+2r/c)(2r/c)]\sqrt\Delta.
+\tag{293.1}
+$$
+
+*Proof.* The grouped physical reference block is $w_bT_b$. Consequently its ordinary branch into label $j$ is exactly $\sqrt{\lambda_j}K_j$ with $K_j=\sqrt{T_j}T_b^{-1/2}$. Direct cancellation gives
+
+$$
+\sum_{j\in b}\lambda_jK_j^*K_j=I,\qquad
+K_jT_bK_j^*=T_j,\qquad K_j\Phi(T_b)K_j^*=\Phi(T_j).
+\tag{293.2}
+$$
+
+A fixed-state reset on an ambient support complement completes this to a CPTP map and acts as zero on the actual states. The last two identities give exact reference and benchmark transport, with the original physical weights. For $S_b=\sum\lambda_jS_j=\Phi(T_b)+\bar F_b+W_b$, the exact source decomposition is
+
+$$
+S_j-K_jS_bK_j^*=(F_j-\bar F_b)+(\bar F_b-K_j\bar F_bK_j^*)-K_jW_bK_j^*.
+\tag{293.3}
+$$
+
+The first term costs (292.1). The full trace-preserving branching contracts the trace norm of Hermitian $W_b$, so the last costs (291.1); individual $K_j$ need not be contractions.
+
+For the middle term put $A=T_j$, $B=T_b$, $d=r/c\le1/2$. Relative order gives $-dB\preceq A-B\preceq dB$. For $D=\sqrt A-\sqrt B$, the exact Sylvester equation is $\sqrt A D+D\sqrt B=A-B$. In mixed eigenbases of $A,B$, entries of $DB^{-1/2}$ equal those of $Z=A^{-1/2}(A-B)B^{-1/2}$ times $\sqrt{a_i}/(\sqrt{a_i}+\sqrt{b_k})$. These multipliers are at most one in absolute value. Factoring $Z=A^{-1/2}B^{1/2}[B^{-1/2}(A-B)B^{-1/2}]$ therefore gives
+
+$$
+\|K_j-I\|\le\|DB^{-1/2}\|_2\le\|Z\|_2
+\le\frac{\sqrt2d}{\sqrt{1-d}}\le2d.
+\tag{293.4}
+$$
+
+Thus $\|F-K_jFK_j^*\|_1\le(2+2d)(2d)\|F\|_1$. Since $\sum_bw_b\|\bar F_b\|_1\le B_0\sqrt\Delta$, (293.1) follows without any spectral floor or commutation assumption.
+
+Take $z=a_*/4$ and $r=\min\{c/2,a_*/[2(J+6B_0/c)]\}$. The last two coefficients in (293.1) total at most $a_*/2$. The relative $G_j$ lie in a four-dimensional operator-norm ball of radius $C$, covered by at most $(1+4C/r)^4$ diameter-$r$ cells. Intersecting the partitions preserves reference diameter and the refinement estimate. Consequently a sufficient whole-environment bound is
+
+$$
+N\le\left\lceil(1+4C/r)^4\right\rceil
+\left[1+\left\lceil(1+4M/z)^4\right\rceil\right],
+\tag{293.5}
+$$
+
+with (292.3); use cap $D_*+1$ there for the uniform singular-source limit. This proves the claimed dependence only on $c,C,a_*,D_*$.
+
+## 294. Supported singular sources and conditional strict transfer
+
+**Proposition 294.1 (Supported completion and strict-score transfer).** Theorem 288.1 holds for arbitrary supported source ranks. If an actual datum on the fixed chart has $0<\Delta$ and $\|\rho-Y\|_1^2/\Delta>6+\eta$, $\eta>0$, there is a bounded grouping with positive $\Delta_g$ and actual score $\|\rho_g-Y_g\|_1^2/\Delta_g>6+\eta/2$.
+
+*Proof.* Set $\rho_\epsilon=(1-\epsilon)\rho+\epsilon\sigma$. Its physical source blocks and marginal are faithful, with the same $w_j,T_j,Q,c,C$. Finite supported entropy continuity gives $\Delta_\epsilon\to\Delta$; use the cap $D_*+1$. For the fixed finite original label set there are only finitely many deterministic partitions after relabeling. Along a sequence $\epsilon\downarrow0$ one grouping recurs. Its decoder depends only on the fixed reference and grouping and fixes $\sigma$, so
+
+$$
+\|\rho_\epsilon-\mathcal D_{\sigma,g}\mathcal M_g\rho_\epsilon\|_1
+=(1-\epsilon)\|\rho-\mathcal D_{\sigma,g}\mathcal M_g\rho\|_1.
+\tag{294.1}
+$$
+
+Passing to the limit gives the error bound. The benchmark is linear in $P$, and (293.2) already gives its exact reverse identity. Grouping preserves $P,Q$, while data processing from the full state to the grouped state and then to $R$ gives $0\le\Delta_g\le\Delta$. At zero loss, supported Petz equality gives $\rho=Y$ and $\rho_g=Y_g$, so even the one-cell grouping decodes exactly. This also covers rank-one retained $P$ and zero physical source blocks.
+
+Both $\rho,Y$ are normalized because $\sum_jw_j\operatorname{Tr}\Phi(T_j)=\operatorname{Tr}LQ=1$. Thus a strict score above $6+\eta$ implies $\Delta<4/(6+\eta)<2/3$. Choose $a_*<\sqrt{6+\eta}-\sqrt{6+\eta/2}$ and use cap $2/3$. Exact benchmark transport, contraction and (288.3) give
+
+$$
+\|\rho_g-Y_g\|_1\ge\|\rho-Y\|_1-q_{\rm dec}
+>\sqrt{6+\eta/2}\sqrt\Delta>0.
+\tag{294.2}
+$$
+
+If $\Delta_g=0$, supported Petz equality would force $\rho_g=Y_g$, a contradiction. Dividing by the positive $\Delta_g\le\Delta$ proves the strict transfer. This implication assumes a genuine excess datum and does not assert its existence.
+
+## 295. Sources, review and the exact boundary of this append
+
+This is repo-derived analytic mathematics supplied by the requesting research line. The original [compression proof](../next-petz-whole-classical-environment-20261204/classical-environment-compression.txt) and [proof details](../next-petz-whole-classical-environment-20261204/classical-environment-proof-details.txt) are preserved verbatim as source companions. The exact inherited row, endpoint and commutator proofs are §§272–275 from [#403](https://github.com/the-omega-institute/trureturing-source-theories/pull/403), together with its [skew proof](../next-petz-all-retained-pairs-product-chart-20261204/proof.txt), [large-population proof](../next-petz-all-retained-pairs-product-chart-20261204/unrestricted-source.txt), [all-retained-pair proof](../next-petz-all-retained-pairs-product-chart-20261204/all-retained-pairs.txt) and [perspective transfer note](../next-petz-all-retained-pairs-product-chart-20261204/transfer-details.txt). Their row estimates are reused before minimization; the heterogeneous-TV assembly in the old transfer note is replaced here by the direct actual-fit budget (290.1), not assumed as a dependency.
+
+The independent terminal SSHX [approval](../next-petz-whole-classical-environment-20261204/independent/result.json) and [audit](../next-petz-whole-classical-environment-20261204/independent/audit.txt), attempt `9c6081cab100e1ad5c0927cf/attempt-1`, check the precise supplier reuse, direct entropy identity, unnormalized physical weights, perspective drift, signed tails, actual noncommuting decoder and strict-score calibration. Its preserved [executable checks](../next-petz-whole-classical-environment-20261204/independent/audit_checks.py) and [results](../next-petz-whole-classical-environment-20261204/independent/checks.json) verify three symbolic residual rows and a rational example with noncommuting reference blocks, singular sources and non-Hermitian decoder factors. Numerical quadratures corroborate the identity and do not prove its uniform bounds. The supplementary [Pro repair review](../next-petz-whole-classical-environment-20261204/oracle-classical-environment-repair-audit.txt) accepted the four repairs conditionally on inherited lemmas; the independent audit explicitly checks those remaining contracts using the direct budget. Authored inputs, attribution and review qualifications remain intact; their exact hashes are in the companion input manifest.
+
+The publication agent typeset this append and used the canonical writing and ingestion skills; it did not run a new mathematical delegation or claim Lean validation, frozen coverage or official formal acceptance. The theorem has one fixed common two-sided reference chart and classical physical labels; it supplies no quantitative conclusion outside that chart or for coherence between those labels. The chart-free equal-$P$ draft and the dyadic downstream result are outside this increment. Existence of strict excess and the unrestricted ordinary Petz constant remain open.
+
+## 追加锚（本行以下为增补区）

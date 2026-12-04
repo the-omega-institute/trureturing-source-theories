@@ -1,0 +1,85 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "terminal": "SSHX",
+    "summary": "The whole classical-environment bounded-dimension theorem is correct on the stated common two-sided product-anchor chart. No blocking defect or unproved unconditional implication remains in the precise reuse reviewed here.",
+    "iteration_answer": "No. The per-fit estimates apply to actual H=S_j, and the actual integrated loss supplies the same-weight budgets directly.",
+    "blocking_findings": [],
+    "correction_required": false,
+    "scope": {
+      "chart": "Fixed 0<c<=1<=C, finite original classical labels, common actual qubit retained support, cQ<=T_j<=CQ, and sum w_j T_j=Q.",
+      "source": "Arbitrary positive semidefinite unnormalized blocks with sum w_j S_j=P, including zero blocks and singular retained P; both joint states preserve the same physical environment basis.",
+      "conclusion": "A deterministic grouping bounds the whole output environment dimension in c,C,a_*,D_* alone; its actual completed ordinary Petz decoder has error <=a_*sqrt(Delta), exact reverse benchmark transport, and 0<=Delta_T<=Delta.",
+      "exclusions": [
+        "Coherence between original environment labels",
+        "Unbounded quantum-core generalizations",
+        "Uniformity without fixed chart constants",
+        "Existence of a strict-score-above-six seed",
+        "The unrestricted C(2) assertion"
+      ]
+    },
+    "verified_claims": [
+      {
+        "claim": "Per-fit coercivity and new pointwise estimate at H=S_j",
+        "status": "proved",
+        "details": "All moment estimates hold before minimization; exact new H-prime rows and smooth pointwise comparison cover both Q sectors and both population sectors."
+      },
+      {
+        "claim": "Actual physical entropy lower bound with the same weights",
+        "status": "proved",
+        "details": "Delta equals the integrated weighted A_j inverse residual norm. Inverse order gives sum w_j E(S_j;T_j)^2/M_j <= C Delta, M_j=max(1,Tr S_j). No separate heterogeneous-TV budget is needed."
+      },
+      {
+        "claim": "Uniform root estimates and actual perspective Jensen drift",
+        "status": "proved",
+        "details": "Explicit qubit root scaling handles collapsing Q; compact mixed derivatives handle Q>=I/4; actual perspective weights convert exactly back to w_j."
+      },
+      {
+        "claim": "Explicit signed tail and every refined cell mean",
+        "status": "proved",
+        "details": "Small-loss quadratic tail plus independent Gibbs tail, finite four-dimensional trace-norm net, and a factor-two mean replacement give <=2z sqrt(Delta) under every refinement."
+      },
+      {
+        "claim": "Actual physical decoder and conjugation",
+        "status": "proved",
+        "details": "True branches are sqrt(w_j/w_b)sqrt(T_j)T_b^(-1/2). Mixed eigenbasis Hilbert-Schmidt contraction gives ||sqrt(T_j)T_b^(-1/2)-I||<=2r/c for r<=c/2 without a spectral floor."
+      },
+      {
+        "claim": "Singular sources, retained rank one, and zero loss",
+        "status": "proved",
+        "details": "Use the fixed-reference faithful mixture, a recurring grouping on the finite original label set, exact fixed-decoder error scaling, entropy continuity, and supported Petz equality."
+      },
+      {
+        "claim": "Strict score calibration and transfer",
+        "status": "proved_conditionally_on_seed",
+        "details": "A genuine score >6+eta has Delta<4/(6+eta)<2/3; choose a_*<sqrt(6+eta)-sqrt(6+eta/2), then reverse transport and contraction yield positive compressed loss and score >6+eta/2."
+      }
+    ],
+    "parameters": {
+      "definitions": "A_1=C A(c,C)^2; B_0=sqrt(2A_1); J=J(c,C) is the proved drift constant.",
+      "cutoffs": "z=a_*/4; delta_0=min(D_*,(z/(24A_1))^2); Lambda=max(3,2C,exp(1+12(D_*+log C)/(z sqrt(delta_0)))); M=max(1,4A_1 Lambda/z).",
+      "reference_diameter": "r=min(c/2,a_*/(2(J+6B_0/c))).",
+      "output_environment_bound": "(1+4C/r)^4 * [1+(1+4M/z)^4]. Use D_*+1 in the cutoffs for a uniform singular-source approximation."
+    },
+    "validation": {
+      "command": "python3 -B audit_checks.py > checks.stdout.log 2>&1",
+      "exit_code": 0,
+      "exact": "Symbolic checks of three H-prime rows and intercept moments; rational noncommuting physical example with unnormalized references, singular sources, non-Hermitian actual decoder factors, exact weighted entropy integrand identity, row lower bound, completeness, benchmark transport and decoded-source decomposition.",
+      "numerical": "Two four-label physical examples, including a zero-source label and unequal label masses; direct-loss versus 320-node residual-integral errors <=1.41e-11; actual row budgets below actual losses; actual decoding errors below three-term certificates; rank-one aggregate fixed-decoder limit checked.",
+      "limitation": "Numerical diagnostics corroborate the analytic proofs; sampling is not a uniform estimate.",
+      "source_sha256": {
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-environment-compression.txt": "cc62c9086a7fa5a6da073da066b0201b3780b8e7fbb2c128b1c55860a1b6d829",
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-environment-proof-details.txt": "dd0a045e4dd81edabff7f5918b94e2cf028f334241efced0d4bc492f073aa796",
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/independent-all/audit.txt": "57cef16af863216213a5b0ce976c9132204a1c2ea4d9bb2d47c905c8d7994bf8"
+      }
+    },
+    "artifacts": {
+      "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/audit.txt",
+      "executable": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/audit_checks.py",
+      "checks": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/checks.json",
+      "check_log": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/checks.stdout.log"
+    },
+    "write_and_cleanup_status": "All worker writes are confined to this attempt directory. No Git operations, external services or writes, Lean, subagents or worktrees. Checkers exited; requested evidence remains and no disposable download/build material remains."
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/audit.txt"
+}

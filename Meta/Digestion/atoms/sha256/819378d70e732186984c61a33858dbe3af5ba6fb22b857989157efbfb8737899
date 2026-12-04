@@ -1,0 +1,24 @@
+## 288. Bounded output for the whole physical classical environment
+
+This append uses the row and commutator supplier [#403](https://github.com/the-omega-institute/trureturing-source-theories/pull/403), §§272–275 of this volume, before its minimization over Hermitian fits. Here the entire physical classical environment is grouped: there is no fixed uncompressed classical core whose dimension enters the output bound. Earlier statements retain their original hypotheses and bytes.
+
+Fix $0<c\le1\le C<\infty$. On the actual retained space $R=\mathbb C^2$, let $Q>0$ and let the two physical states preserve the same finite environment basis:
+
+$$
+\rho=\bigoplus_{j=1}^m w_jS_j,\quad \sigma=\bigoplus_{j=1}^m w_jT_j,\quad
+w_j>0,\quad\sum_jw_j=1,\quad S_j\ge0,\quad
+\sum_jw_jS_j=P,\quad\sum_jw_jT_j=Q,\quad cQ\preceq T_j\preceq CQ.
+\tag{288.1}
+$$
+
+Both $P,Q$ have trace one. Individual $S_j,T_j$ need not have trace one, and their qubit matrices may be noncommuting. The $w_j$ are outer representation weights; the actual reference label masses are $w_j\operatorname{Tr}T_j$. Put
+
+$$
+L=Q^{-1/2}PQ^{-1/2},\quad \Phi(T)=\sqrt T L\sqrt T,\quad
+Y=\bigoplus_jw_j\Phi(T_j),\quad
+\Delta=\sum_jw_jD(S_j\Vert T_j)-D(P\Vert Q).
+\tag{288.2}
+$$
+
+Here $D(S\Vert T)=\operatorname{Tr}S(\log S-\log T)$ uses supported entropy without separately normalizing the blocks. Thus $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ is the actual physical loss and $Y$ is the ordinary Petz return for the retained trace.
+

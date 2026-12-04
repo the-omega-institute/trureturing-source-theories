@@ -1,0 +1,21 @@
+**Lemma 291.1 (Physical Jensen drift).** If each grouped cell has diameter at most $r$ in relative reference operator norm, then, with $\lambda_j=w_j/w_b$, $w_b=\sum_{j\in b}w_j$, $T_b=\sum_{j\in b}\lambda_jT_j$ and $W_b=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(T_b)$,
+
+$$
+\sum_bw_b\|W_b\|_1\le Jr\sqrt\Delta,\qquad J=J(c,C)<\infty.
+\tag{291.1}
+$$
+
+*Proof.* Write $G_j=Q^{-1/2}T_jQ^{-1/2}=\alpha_jI+v_j\cdot\sigma$ and $\xi_j=v_j/\alpha_j$. Then $c\le\alpha_j\le C$, $|\xi_j|\le\rho_0=1-c/C$. The actual mean has $\bar\alpha=\sum\lambda_j\alpha_j$, $\mu_j=\lambda_j\alpha_j/\bar\alpha$ and $\bar\xi=\sum\mu_j\xi_j$. Homogeneity gives the exact perspective identity
+
+$$
+\Phi(T_b)-\sum_j\lambda_j\Phi(T_j)
+=\bar\alpha\left[\Phi(M(\bar\xi))-\sum_j\mu_j\Phi(M(\xi_j))\right].
+\tag{291.2}
+$$
+
+The cell diameter gives $|\xi_j-\bar\xi|\le2r/c$ and $\sum\mu_j|\xi_j-\bar\xi|\le2\sum\mu_j|\xi_j|$. In the skew sector, the root calculation in §289 bounds the $X$ Hessian by $kc_s$. Taylor expansion at $\bar\xi$ cancels the linear term and costs $k c_s(r/c)\sum\mu_j|\xi_j|$. Each diagonal nonlinear term is $|a-p|\xi_\ell G_\ell(\xi)$ with uniformly Lipschitz $G_\ell$ and transverse $\ell$. Subtracting $G_\ell(\bar\xi)$ in the actual weighted difference costs $k|a-p|(r/c)\sum\mu_j|\xi_{j,\perp}|$.
+
+For $Q\succeq I/4$, use the $L$ eigenbasis and the smooth function $\Psi_Q(\xi)=\sqrt{M(\xi)}\Pi_1\sqrt{M(\xi)}-M(\xi)_{11}\Pi_1$. Its decomposition is $\Psi_Q(\xi)-\Psi_Q(0)=sG_s(\xi)+tG_t(\xi)+zG_z(z)$. Compact positive matrix calculus bounds the first two coefficient Lipschitz constants uniformly. Interpolation to diagonal $Q$ gives the last constant $k|Q_{01}|$, because both longitudinal derivatives vanish identically at diagonal $Q$. Thus the cost is the inherited scale $k\delta(r/c)\sum\mu_j(|\xi_{j,\perp}|+|Q_{01}||\xi_{j,z}|)$. A zero gap gives an affine map directly.
+
+Finally $\bar\alpha\mu_j\xi_j=\lambda_jv_j$ converts every term back to the actual raw coordinates. The per-fit coercivity in §§272–275 applies with $H=S_j$, so multiplying by $w_b$, summing and using $\sum_jw_jE(S_j;T_j)\le\sqrt{2C\Delta}$ proves (291.1). No original label count enters this step.
+

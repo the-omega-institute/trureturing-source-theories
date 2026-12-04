@@ -1,0 +1,22 @@
+**Proposition 294.1 (Supported completion and strict-score transfer).** Theorem 288.1 holds for arbitrary supported source ranks. If an actual datum on the fixed chart has $0<\Delta$ and $\|\rho-Y\|_1^2/\Delta>6+\eta$, $\eta>0$, there is a bounded grouping with positive $\Delta_g$ and actual score $\|\rho_g-Y_g\|_1^2/\Delta_g>6+\eta/2$.
+
+*Proof.* Set $\rho_\epsilon=(1-\epsilon)\rho+\epsilon\sigma$. Its physical source blocks and marginal are faithful, with the same $w_j,T_j,Q,c,C$. Finite supported entropy continuity gives $\Delta_\epsilon\to\Delta$; use the cap $D_*+1$. For the fixed finite original label set there are only finitely many deterministic partitions after relabeling. Along a sequence $\epsilon\downarrow0$ one grouping recurs. Its decoder depends only on the fixed reference and grouping and fixes $\sigma$, so
+
+$$
+\|\rho_\epsilon-\mathcal D_{\sigma,g}\mathcal M_g\rho_\epsilon\|_1
+=(1-\epsilon)\|\rho-\mathcal D_{\sigma,g}\mathcal M_g\rho\|_1.
+\tag{294.1}
+$$
+
+Passing to the limit gives the error bound. The benchmark is linear in $P$, and (293.2) already gives its exact reverse identity. Grouping preserves $P,Q$, while data processing from the full state to the grouped state and then to $R$ gives $0\le\Delta_g\le\Delta$. At zero loss, supported Petz equality gives $\rho=Y$ and $\rho_g=Y_g$, so even the one-cell grouping decodes exactly. This also covers rank-one retained $P$ and zero physical source blocks.
+
+Both $\rho,Y$ are normalized because $\sum_jw_j\operatorname{Tr}\Phi(T_j)=\operatorname{Tr}LQ=1$. Thus a strict score above $6+\eta$ implies $\Delta<4/(6+\eta)<2/3$. Choose $a_*<\sqrt{6+\eta}-\sqrt{6+\eta/2}$ and use cap $2/3$. Exact benchmark transport, contraction and (288.3) give
+
+$$
+\|\rho_g-Y_g\|_1\ge\|\rho-Y\|_1-q_{\rm dec}
+>\sqrt{6+\eta/2}\sqrt\Delta>0.
+\tag{294.2}
+$$
+
+If $\Delta_g=0$, supported Petz equality would force $\rho_g=Y_g$, a contradiction. Dividing by the positive $\Delta_g\le\Delta$ proves the strict transfer. This implication assumes a genuine excess datum and does not assert its existence.
+

@@ -1,0 +1,44 @@
+**Lemma 293.1 (Physical three-term certificate).** Intersect the residual partition with a relative-reference partition of diameter $r\le c/2$. The actual completed ordinary decoder then has error
+
+$$
+q_{\rm dec}\le[2z+Jr+B_0(2+2r/c)(2r/c)]\sqrt\Delta.
+\tag{293.1}
+$$
+
+*Proof.* The grouped physical reference block is $w_bT_b$. Consequently its ordinary branch into label $j$ is exactly $\sqrt{\lambda_j}K_j$ with $K_j=\sqrt{T_j}T_b^{-1/2}$. Direct cancellation gives
+
+$$
+\sum_{j\in b}\lambda_jK_j^*K_j=I,\qquad
+K_jT_bK_j^*=T_j,\qquad K_j\Phi(T_b)K_j^*=\Phi(T_j).
+\tag{293.2}
+$$
+
+A fixed-state reset on an ambient support complement completes this to a CPTP map and acts as zero on the actual states. The last two identities give exact reference and benchmark transport, with the original physical weights. For $S_b=\sum\lambda_jS_j=\Phi(T_b)+\bar F_b+W_b$, the exact source decomposition is
+
+$$
+S_j-K_jS_bK_j^*=(F_j-\bar F_b)+(\bar F_b-K_j\bar F_bK_j^*)-K_jW_bK_j^*.
+\tag{293.3}
+$$
+
+The first term costs (292.1). The full trace-preserving branching contracts the trace norm of Hermitian $W_b$, so the last costs (291.1); individual $K_j$ need not be contractions.
+
+For the middle term put $A=T_j$, $B=T_b$, $d=r/c\le1/2$. Relative order gives $-dB\preceq A-B\preceq dB$. For $D=\sqrt A-\sqrt B$, the exact Sylvester equation is $\sqrt A D+D\sqrt B=A-B$. In mixed eigenbases of $A,B$, entries of $DB^{-1/2}$ equal those of $Z=A^{-1/2}(A-B)B^{-1/2}$ times $\sqrt{a_i}/(\sqrt{a_i}+\sqrt{b_k})$. These multipliers are at most one in absolute value. Factoring $Z=A^{-1/2}B^{1/2}[B^{-1/2}(A-B)B^{-1/2}]$ therefore gives
+
+$$
+\|K_j-I\|\le\|DB^{-1/2}\|_2\le\|Z\|_2
+\le\frac{\sqrt2d}{\sqrt{1-d}}\le2d.
+\tag{293.4}
+$$
+
+Thus $\|F-K_jFK_j^*\|_1\le(2+2d)(2d)\|F\|_1$. Since $\sum_bw_b\|\bar F_b\|_1\le B_0\sqrt\Delta$, (293.1) follows without any spectral floor or commutation assumption.
+
+Take $z=a_*/4$ and $r=\min\{c/2,a_*/[2(J+6B_0/c)]\}$. The last two coefficients in (293.1) total at most $a_*/2$. The relative $G_j$ lie in a four-dimensional operator-norm ball of radius $C$, covered by at most $(1+4C/r)^4$ diameter-$r$ cells. Intersecting the partitions preserves reference diameter and the refinement estimate. Consequently a sufficient whole-environment bound is
+
+$$
+N\le\left\lceil(1+4C/r)^4\right\rceil
+\left[1+\left\lceil(1+4M/z)^4\right\rceil\right],
+\tag{293.5}
+$$
+
+with (292.3); use cap $D_*+1$ there for the uniform singular-source limit. This proves the claimed dependence only on $c,C,a_*,D_*$.
+

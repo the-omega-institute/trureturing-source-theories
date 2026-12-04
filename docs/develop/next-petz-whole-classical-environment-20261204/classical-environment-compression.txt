@@ -1,0 +1,201 @@
+Bounded physical compression of the entire classical environment
+
+Let P,Q be the actual retained qubit states, with Q faithful on its
+rank-two support. Let the actual source and reference both preserve
+one physical environment basis, with an arbitrary finite number of
+labels. On these original labels write
+
+  rho=direct sum_j w_j S_j,   sigma=direct sum_j w_j T_j,
+  sum_j w_j=1, w_j>0, S_j>=0,
+  sum_j w_j S_j=P, sum_j w_j T_j=Q,
+  c Q<=T_j<=C Q.
+
+The positive operators S_j,T_j may be unnormalized and their retained
+blocks may be genuinely noncommuting. This is a common physical
+product-anchor chart for the reference, with the whole classical
+environment eligible for compression. For any fixed a_*,D_*>0, every
+actual datum with 0<=Delta<=D_* admits a deterministic grouping of
+these original labels whose output count depends only on c,C,a_*,D_*.
+The actual completed ordinary reference decoder satisfies
+
+  ||rho-D_sigma(rho_T)||_1 <= a_* sqrt(Delta),
+  0<=Delta_T<=Delta,      D_sigma(Y_T)=Y.
+
+This includes arbitrary singular source ranks and is independent of
+the original environment size and all positive spectral minima.
+It gives conditional strict-score transfer in this class. The
+joint source may not have coherence between the classical labels.
+
+1. Pointwise actual residual estimate
+
+Initially assume P>0. For a single physical block write
+R_u=(I-uK_u)H-TK_u, H=H*, and
+
+  E(H;T)^2=int_0^infty ||(Q+uI)^(-1/2)R_u||_2^2 du.
+
+The previously proved coercivity bounds hold for every H before
+minimizing. We show
+
+  ||H-Phi(T)||_1 <= A_(c,C) E(H;T),                 (1)
+
+with Phi(T)=sqrt(T) L sqrt(T). The reference T is in the same
+two-sided product chart. If E(H;T) is infinite the bound is immediate.
+
+For Q>=I/4, the zero-shift evaluation in all-retained-pairs.txt
+controls ||H-TQ^(-1)P||_1 by E(H;T). With L diagonal in its actual
+eigenbasis, put T=Q^(1/2)(alpha I+v.sigma)Q^(1/2).
+The difference TQ^(-1)P-Phi(T) has scale delta=|lambda_1-lambda_0|
+times the smooth function
+
+  T Q^(-1/2) Pi_1 Q^(1/2)-sqrt(T) Pi_1 sqrt(T).
+
+It vanishes identically along v=0 for every Q. It also vanishes
+for v_perp=0 when Q is diagonal in the L basis. The same mixed
+derivative decomposition used in all-retained-pairs.txt, now
+for this displayed smooth function, bounds its norm by
+C delta (|v_perp|+|Q01||z|). Indeed differentiate along v_perp
+and along z separately, and use the bounded mixed Q,z derivative
+for the z direction after setting Q01 to zero. All paths retain
+the fixed chart or uniformly positive compact shape bounds.
+The two exact residual commutator estimates control these scales
+by E(H;T). This proves (1) in the well-conditioned reference sector.
+
+For Q=diag(a,b), b<1/4, make c_s=P01 real and nonnegative by a
+fixed diagonal retained unitary. Let p=P00,q=1-p,x=sqrt(ab) and
+write T=[[a A,j],[conj(j),b B]]. Set d=B-A. Subtract the exact
+scalar zero pair (A Q,A P) from (T,H), and then put
+
+  H'=H-A P-[[0,j],[conj(j),q d]].
+
+Use the two moments at u in [1,2] and at u=bv, 1<=v<=2, with
+f(v)=28-18v, as in proof.txt and unrestricted-source.txt.
+The residual rows, retaining the original R, are exactly
+
+  d0 R00=(a+u q) H'00-c_s u H'10
+                 -c_s u conj(j)-j c_s d0/d1,
+  d0 R01=(a+u q) H'01-c_s u H'11
+                 +j B_top-c_s u q d,
+  d1 R11=(b+u p) H'11-c_s u H'01
+                 +c_s^2 u d-c_s u j-conj(j)c_s d1/d0.
+
+Here d0,d1 and B_top are the earlier exact Sylvester quantities.
+The affine slopes vanish under the f moment. For the first two
+rows on [1,2] the residual L2 term multiplied by d0 is bounded
+by an absolute constant times E(H;T). On u=bv the same holds for
+the last row after dividing by b and using d1/b<=4.
+In the first and last rows the remaining reference terms cost at most
+a constant times c_s|j|. In the second row |j B_top| is controlled
+by the same coercivity, using the already proved bound
+C(|(a-p)/b|+eta^2)|j| when q<=2b and the uniform C|j| bound
+when q>=2b. The transverse coercivity in those two sectors gives
+these bounds by E(H;T). Thus all entries of H' are bounded by
+C E(H;T), using H' Hermitian and a>=3/4.
+
+It remains to compare the affine anchor
+A P+[[0,j],[conj(j),q d]] to Phi(T). The diagonal likelihood
+part contributes the affine diagonal (pA,qB), its linear
+off-diagonal part (p/a)j, and a nonlinear remainder of size
+at most C |a-p| |v_perp|, by the actual second-column formula
+of proof.txt. The linear off-diagonal difference
+|(p/a-1)j| has the same bound. The off-diagonal likelihood
+part differs from A c_s X by at most C c_s |v|.
+To see this use the normalized full Pauli shape expansion:
+the first shape derivative of sqrt(M) X sqrt(M) is O(x) on
+the fixed chart ball. Compare first to the actual scalar
+alpha Q and then to A Q, noting |A-alpha| is the size of
+the raw longitudinal coordinate. Since the off-diagonal
+likelihood coefficient is c_s/x, the total cost is C c_s |v|.
+All these scales are bounded by E(H;T) by the proven
+coercivity. The triangle inequality now yields (1).
+
+2. Actual entropy and signed residual weights
+
+Let F_j=S_j-Phi(T_j), s_j=Tr S_j, and M_j=max(1,s_j).
+In the exact relative entropy loss (235.3), use the actual
+block comparison L_{T_j}+u R_{S_j} <= M_j(C L_Q+uI).
+It gives a true lower bound with the actual fitted S_j and
+row weight (CQ+uI)^(-1). This is at least
+C^(-1)(Q+uI)^(-1). By (1) there is a chart-dependent A_1
+such that
+
+  sum_j w_j ||F_j||_1^2/M_j <= A_1 Delta,
+  sum_j w_j ||F_j||_1 <= sqrt(2 A_1 Delta).
+
+The second inequality follows from sum w_j M_j<=2. The
+whole-axis budget for the fitted reference seminorm follows
+with the same weighted argument. The per-block true Jensen
+proof from transfer-details.txt consequently controls actual
+drift by C r sqrt(Delta) with no environment-size factor.
+
+For a trace cutoff Lambda>=max(3,2C), the regular signed
+second moment is at most A_1 Lambda Delta. On s_j>Lambda,
+the actual ordinary return has trace at most C since T_j<=C Q.
+Thus ||F_j||_1 lies between s_j/2 and 3s_j/2. The total
+weighted tail norm is at most 6 A_1 Delta. This is enough
+at small Delta after choosing a fixed small loss threshold.
+
+For losses above that threshold use an independent physical
+Gibbs bound. The scalar source weight distribution is
+p_j=w_j s_j. The Umegaki variational principle tested by
+log P-log Q plus an arbitrary real scalar f_j in each label
+gives
+
+  Delta >= sum_j p_j f_j
+              - log sum_j w_j Tr exp(log T_j+log P-log Q+f_j I)
+         >= sum_j p_j f_j - log sum_j w_j exp(f_j) - log C.
+
+The second line follows from log T_j<=log C+log Q and
+the trace-exponential monotonicity under Hermitian order.
+Taking the classical variational supremum gives
+D(p||w)<=Delta+log C. Thus the norm tail on s_j>Lambda
+is at most 3(Delta+log C)/(log Lambda-1), by
+h(s)>= (log Lambda-1)(s-1), s>=Lambda.
+
+Given any z>0 first choose delta_0>0 small enough that
+6 A_1 sqrt(delta_0)<=z/4. For Delta<=delta_0 the small-loss
+tail costs at most z sqrt(Delta)/4. For delta_0<=Delta<=D_*,
+choose Lambda depending only on c,C,z,D_* and delta_0 to
+get the same bound from the Gibbs tail. On the remaining
+regular labels with ||F_j||_1>M sqrt(Delta), the weighted
+tail is at most A_1 Lambda sqrt(Delta)/M. Choose M to
+make this another z sqrt(Delta)/4. A trace-norm net of
+the four-real-dimensional remaining F_j/sqrt(Delta) ball,
+with radius z/2, then gives a signed partition with count
+1+(1+4M/z)^4. Every refinement has weighted residual-to-
+cell-mean distance at most 2z sqrt(Delta), exactly as in
+product-chart.txt.
+
+3. Physical grouping and completion
+
+Cover Q-relative reference matrices at actual cell diameter
+r by at most (1+4C/r)^4 cells; refine with the signed partition.
+In a grouped cell normalize by w_b=sum w_j and take its
+actual weighted operator mean. The reference Kraus branches
+are sqrt(w_j/w_b) sqrt(T_j) T_b^(-1/2). Their supported
+completeness and exact benchmark transport hold even though
+the individual T_j need not be densities: the physical block
+weights of sigma are w_j T_j, and these are exactly the
+factors in the unnormalized Petz formula. This also verifies
+that the reference decoder is the actual one for the
+chosen physical environment map.
+
+The three terms in (201.4) hold with those same cell weights,
+by direct subtraction and completed cell contraction.
+The signed term is at most 2z sqrt(Delta), the drift at most
+C r sqrt(Delta), and the conjugation at most
+sqrt(2 A_1)(2+v_r)v_r sqrt(Delta), v_r=sqrt(12)r/c for
+r<=c/2. The latter applies the same-support two-dimensional
+root estimate to the actual matrices. Choose z,r depending
+only on the requested error and chart constants. The
+finite net count now bounds the full output environment
+dimension, independently of the original number of labels.
+The retained Q,P are unchanged by this physical grouping.
+True loss monotonicity and benchmark transport follow
+exactly as before, with zero loss by supported equality.
+
+For singular P, the finite fixed-grouping limit with
+rho_epsilon=(1-epsilon)rho+epsilon sigma preserves the
+actual environment block structure. Apply the same uniform
+size bound and pass to one recurring grouping, as in
+all-retained-pairs.txt. The same exact strict-score transfer
+holds for positive true loss on this class.
