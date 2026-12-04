@@ -1,0 +1,18 @@
+**Theorem 245.1 (Strong physical critical-window limit).** For each fixed $\ell>0$, the grouped and original $N$-copy experiments in (245.2) converge in both deficiencies to
+
+$$
+\mathcal E_g(\ell)=B(u,1,e^{-\ell\eta^2/2};\ell),\qquad
+\mathcal E_o(\ell)=B(u,v,e^{-\ell(\eta^2+t^2)/2};\ell),
+\tag{245.5}
+$$
+
+respectively. In particular, for the actual collective reverse deficiency $\delta_N$ of (241.1),
+
+$$
+\delta_N\longrightarrow\delta(\ell)
+:=d(\mathcal E_g(\ell)\to\mathcal E_o(\ell)).
+\tag{245.6}
+$$
+
+The channels are independent of the unknown binary hypothesis. They may depend on the fixed known model parameters and on $b,N,\ell$. This is unconditional convergence of the full physical states; atypical label strings are included. The proof is given in §§246–247. Section 248 specifies finite SDPs and explicit Poisson-tail errors for $\delta(\ell)$; §249 proves an exact forward comparison and strict reverse obstruction at every finite positive intensity; §250 determines the large-intensity exponent. No finite-$b$ convergence rate is asserted in this append.
+

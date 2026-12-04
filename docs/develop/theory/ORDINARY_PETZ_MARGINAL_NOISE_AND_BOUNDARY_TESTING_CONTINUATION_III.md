@@ -3494,3 +3494,420 @@ The source classification is repository-derived, with no external priority claim
 The corrected budget is proved for faithful aggregate $P,Q$, arbitrary supported heterogeneous sources and weights, common classical $K$ blocks and the stated relative chart, including singular individual blocks and source conditionals. The general same-direction Hessian and Jensen inequalities for (235.1) remain open: §239 establishes them only along the entire explicit line (237.1). The gap no-go concerns exactly (236.1), and gives no impossibility theorem for physical grouping. Neither that no-go nor the loss computation refutes the standalone true-loss statement (215.4). Full noncommuting grouping for arbitrary off-diagonal reference blocks, references outside the common chart, uniformity in an unbounded core, unrestricted ambient count-free equivalences, strict score-above-six seed existence, the sharp-six question and unrestricted $C(2)$ and $C(3)$ remain open. The existing diagonal-reference results of §§226–232 retain their own scope. The new binary tensor results settle only the explicitly stated physical family and leave unrestricted collective and three-state questions outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 245. The physical Petz critical window and its strong binary limit
+
+This append continues the actual binary experiment of (238.6) and §§240–243. The earlier proofs, especially the physical matrices, fidelity conventions and unrestricted collective deficiency (241.1), are the primary reference. Fix $0<\eta<1$ and $0<t\le1/2$, let $b\downarrow0$, and suppose $Nb\to\ell\in(0,\infty)$. Write $a=1-b$ and
+
+$$
+M_c=\begin{pmatrix}a&\bar c\sqrt{ab}\\c\sqrt{ab}&b\end{pmatrix},\qquad
+u=1-\eta^2,\qquad v=1-t^2.
+\tag{245.1}
+$$
+
+Here $v$ denotes the squared quantity called $v$ in §240; all formulas in this append use (245.1). For the source and reference respectively, the physical states are exactly
+
+$$
+\begin{aligned}
+\rho_b&=\bigoplus_{j=\pm1,\ k=0,1}\tfrac14M_\eta,&
+\sigma_b&=\bigoplus_{j=\pm1,\ k=0,1}\tfrac14M_{i h_{jk}t},&h_{jk}&=j(-1)^k,\\
+\rho_{g,b}&=\bigoplus_{k=0,1}\tfrac12M_\eta,&
+\sigma_{g,b}&=\bigoplus_{k=0,1}\tfrac12M_0.
+\end{aligned}
+\tag{245.2}
+$$
+
+Indeed $M_\eta=P$, $M_0=Q$, and $M_{iht}=Q+ht\sqrt{ab}Y$ with the Pauli convention of §237. The signs at $(j,k)=(+1,0),(+1,1),(-1,0),(-1,1)$ are $+,-,-,+$. These are actual weights and registers; no conditional state has been substituted for the full experiment. Erasing $j$ is an exact forward channel, retaining $K$. Since the grouped quantum state is independent of $K$, discarding and independently restoring its uniform law are exact statistical equivalences for this pair.
+
+For binary experiments $\mathcal E=(E_0,E_1)$ and $\mathcal F=(F_0,F_1)$, use the directional deficiency
+
+$$
+d(\mathcal E\to\mathcal F)
+=\inf_{\Phi\ {\rm CPTP}}\max_{i=0,1}\mathsf T(\Phi(E_i),F_i),\qquad
+\mathsf T(A,B)=\tfrac12\|A-B\|_1.
+\tag{245.3}
+$$
+
+The same channel must work for both hypotheses. Strong equivalence along a sequence means that both directional deficiencies tend to zero. Classical registers below are dephased; all channels extend to the full operator spaces by preliminary dephasing and fixed-state resets when needed.
+
+Define $B(q_0,q_1,r;\ell)$ on $\ell^2(\mathbb N_0)\otimes\mathbb C^2$ by
+
+$$
+B_i=\sum_{n\ge0}\pi_{\ell q_i}(n)|n\rangle\langle n|\otimes|e_i\rangle\langle e_i|,
+\quad \pi_\lambda(n)=e^{-\lambda}\lambda^n/n!,\quad
+e_0=\binom10,\quad e_1=\binom r{\sqrt{1-r^2}}.
+\tag{245.4}
+$$
+
+**Theorem 245.1 (Strong physical critical-window limit).** For each fixed $\ell>0$, the grouped and original $N$-copy experiments in (245.2) converge in both deficiencies to
+
+$$
+\mathcal E_g(\ell)=B(u,1,e^{-\ell\eta^2/2};\ell),\qquad
+\mathcal E_o(\ell)=B(u,v,e^{-\ell(\eta^2+t^2)/2};\ell),
+\tag{245.5}
+$$
+
+respectively. In particular, for the actual collective reverse deficiency $\delta_N$ of (241.1),
+
+$$
+\delta_N\longrightarrow\delta(\ell)
+:=d(\mathcal E_g(\ell)\to\mathcal E_o(\ell)).
+\tag{245.6}
+$$
+
+The channels are independent of the unknown binary hypothesis. They may depend on the fixed known model parameters and on $b,N,\ell$. This is unconditional convergence of the full physical states; atypical label strings are included. The proof is given in §§246–247. Section 248 specifies finite SDPs and explicit Poisson-tail errors for $\delta(\ell)$; §249 proves an exact forward comparison and strict reverse obstruction at every finite positive intensity; §250 determines the large-intensity exponent. No finite-$b$ convergence rate is asserted in this append.
+
+## 246. A directional qubit contraction with a physical-family inverse
+
+Let $\mathcal H_{\rm osc}=\ell^2(\mathbb N_0)$ and let
+
+$$
+|z\rangle=e^{-|z|^2/2}\sum_{s\ge0}\frac{z^s}{\sqrt{s!}}|s\rangle
+\tag{246.1}
+$$
+
+denote its normalized coherent vector.
+
+**Lemma 246.1 (Poisson count and coherent spin limit).** Fix a finite set of parameters $c$ with $|c|<1$. There are channels $\mathcal F_m$ from $m$ qubits to a classical count and one oscillator, and $\mathcal G_m$ in the reverse direction, independent of $c$, such that, whenever $mb\to\alpha\in(0,\infty)$,
+
+$$
+\mathsf T\left(\mathcal F_m(M_c^{\otimes m}),
+\operatorname{Pois}(\alpha(1-|c|^2))\otimes
+|\sqrt\alpha c\rangle\langle\sqrt\alpha c|\right)\longrightarrow0.
+\tag{246.2}
+$$
+
+The reverse approximation holds with $\mathcal G_m$. At each finite $m$,
+
+$$
+\mathcal G_m\mathcal F_m(M_c^{\otimes m})=M_c^{\otimes m}.
+\tag{246.3}
+$$
+
+This left-inverse assertion concerns this physical tensor-power family. It makes no assertion of a left inverse on arbitrary states with information in Schur multiplicities or coherences between Schur blocks.
+
+*Proof.* Choose once and for all the Schur–Weyl unitary
+
+$$
+(\mathbb C^2)^{\otimes m}
+\simeq\bigoplus_{q=0}^{\lfloor m/2\rfloor}
+V_{m-2q}\otimes\mathbb C^{d(m,q)},\qquad
+V_L=\operatorname{Sym}^L\mathbb C^2,\quad
+d(m,q)=\binom mq-\binom m{q-1},
+\tag{246.4}
+$$
+
+where $\binom m{-1}=0$. The two-row representation of a $2$ by $2$ matrix $A$ on the $q$ summand is $(\det A)^q\operatorname{Sym}^{m-2q}(A)$, tensored with the multiplicity identity. This follows from the spin-$1/2$ product rule, with each two-box column carrying the determinant character; equivalently it is the two-row Schur–Weyl formula. In particular the unitary and its excitation-number bases do not depend on $c$. Every $M_c^{\otimes m}$ is block diagonal here and its normalized multiplicity state is $I/d(m,q)$.
+
+Let $\lambda_+\ge\lambda_-$ be the eigenvalues of $M_c$. The determinant and elementary spectral formulas give
+
+$$
+\begin{aligned}
+\det M_c&=b(1-b)(1-|c|^2),\\
+\lambda_-&=b(1-|c|^2)+O(b^2),\qquad
+\lambda_+=1-b(1-|c|^2)+O(b^2),\\
+|v_+\rangle&=(\cos\theta,e^{i\phi}\sin\theta)^T,\qquad
+e^{i\phi}\sin\theta=c\sqrt b+O(b^{3/2}).
+\end{aligned}
+\tag{246.5}
+$$
+
+The first coordinate of $v_+$ is nonnegative; for $c=0$ take $\theta=0$. Thus the limiting phase is $c$, as determined by the lower-left matrix entry, rather than $\bar c$.
+
+Put $L=m-2q$ and $r_b=\lambda_-/\lambda_+$. The exact probability of Schur block $q$ is
+
+$$
+p_{m,c}(q)=d(m,q)\lambda_+^{m-q}\lambda_-^q
+\sum_{s=0}^Lr_b^s.
+\tag{246.6}
+$$
+
+For each fixed $q$, $d(m,q)/m^q\to1/q!$, and (246.5) gives convergence of (246.6) to $\pi_{\alpha(1-|c|^2)}(q)$. Extend $p_{m,c}$ by zero outside its range. The limiting probabilities sum to one, so this pointwise convergence is in total variation: choose a finite set carrying all but $\varepsilon$ of the limit mass, use convergence there, and bound both complementary masses. This argument also gives the needed count tightness.
+
+In block $q$, diagonalizing the spin factor gives weights proportional to $1,r_b,\ldots,r_b^L$. Its half-trace distance from the rotated top spin vector $v_+^{\otimes L}$ is
+
+$$
+\frac{r_b(1-r_b^L)}{1-r_b^{L+1}}\le\frac{r_b}{1-r_b}=O(b),
+\tag{246.7}
+$$
+
+uniformly in $q$. Embed $V_L$ isometrically into $\mathcal H_{\rm osc}$ by its fixed excitation-number basis. For each fixed $q,s$, the embedded top vector has coefficient
+
+$$
+\sqrt{\binom Ls}(\cos\theta)^{L-s}
+(e^{i\phi}\sin\theta)^s
+\longrightarrow
+e^{-\alpha|c|^2/2}\frac{(\sqrt\alpha c)^s}{\sqrt{s!}}.
+\tag{246.8}
+$$
+
+Coordinatewise convergence of these unit vectors to the unit vector (246.1) implies norm convergence. Indeed a finite coordinate projection captures arbitrarily much of the limiting norm; convergence on that projection and unit total norms control the complements. Pure-state trace distance then tends to zero. Combining this with count total variation, count tightness and (246.7) proves (246.2) for the channel that performs the Schur transform, reads $q$, discards the maximally mixed multiplicity, and embeds the spin factor. All estimates apply simultaneously to the fixed finite list of $c$.
+
+For completeness define the inverse on every input. Read $q$. If $q\le\lfloor m/2\rfloor$, put $L=m-2q$, let $W_L:V_L\to\mathcal H_{\rm osc}$ be the number-basis embedding and let $\Pi_L=W_LW_L^*$. For an oscillator input $Z$, use the channel
+
+$$
+Z\longmapsto W_L^*\Pi_LZ\Pi_LW_L
++\operatorname{Tr}[(I-\Pi_L)Z]\tau_L,
+\tag{246.9}
+$$
+
+with any fixed spin density $\tau_L$. Adjoin $I/d(m,q)$, place this state in its Schur summand, and apply the inverse Schur unitary. An out-of-range $q$ is sent to a fixed $m$-qubit density. This defines $\mathcal G_m$ as a CPTP channel. On the family under discussion, $\mathcal F_m$ loses neither inter-block coherence (there is none) nor multiplicity information (the multiplicity was already maximally mixed); the number-basis output lies inside $\Pi_L$. This proves exactly (246.3), with its stated restriction. Contractivity applied to (246.2) and (246.3) proves the reverse approximation. $\square$
+
+## 247. Physical signs, the conditional inverse, and deficiency convergence
+
+**Proposition 247.1 (Restoration of all original physical registers).** The channels of Lemma 246.1 yield the two strong limits (245.5), including the full original $(j,k)$ strings. In the original model their limiting two-mode coherent amplitudes are
+
+$$
+z_0=\sqrt{\ell/2}(\eta,\eta),\qquad
+z_1=\sqrt{\ell/2}(it,-it).
+\tag{247.1}
+$$
+
+The associated independent count pairs have respective means $(\ell u/2,\ell u/2)$ and $(\ell v/2,\ell v/2)$.
+
+*Proof.* First discard the ancillary grouped $K$ string. Lemma 246.1 with $m=N$ and $c=\eta,0$ gives one count, of respective means $\ell u,\ell$, and a coherent pair of amplitudes $\sqrt\ell\eta,0$. Its inverse restores the qubits and independently samples the actual uniform $K$ string.
+
+For the original experiment, read the entire physical string $L=((j_1,k_1),\ldots,(j_N,k_N))$, each of probability $4^{-N}$ under both hypotheses. Permute qubits, keeping their original positions as classical information, into the groups with $h_r=j_r(-1)^{k_r}=+1$ and $-1$. Their sizes are $m_+$ and $m_-=N-m_+$. Conditional on $L$, the two group parameters are $(\eta,\eta)$ under the source and $(it,-it)$ under the reference. Apply $\mathcal F_{m_+}\otimes\mathcal F_{m_-}$.
+
+The variable $m_+$ is $\operatorname{Bin}(N,1/2)$. Chebyshev bounds the probability of $|m_+/N-1/2|>N^{-1/4}$ by $1/(4\sqrt N)$. On its complement both $m_\pm b\to\ell/2$ uniformly. Lemma 246.1 is uniform over these lengths: otherwise a sequence of violating lengths would still satisfy $m_\pm b\to\ell/2$ and contradict that lemma. The argument holds for the finite list $\eta,it,-it$ and for its reverse channels. Thus, after discarding $L$, the output approaches in trace distance the product of the two counts and coherent states in the proposition. The atypical strings contribute at most their vanishing probability; they are not postselected away. At length zero use a fixed vacuum channel and an empty tensor product.
+
+Sum the two count registers. For each hypothesis they have equal means, so conditional on their total $q$ their split is $\operatorname{Bin}(q,1/2)$, independent of the hypothesis. Summing and restoring this fair-binomial split are exact inverses on the two limiting count laws. For the coherent pair, the formula
+
+$$
+\langle z_0|z_1\rangle
+=\exp[-\|z_0\|^2/2-\|z_1\|^2/2+\langle z_0,z_1\rangle]
+\tag{247.2}
+$$
+
+gives overlap modulus $e^{-\ell(\eta^2+t^2)/2}$. The grouped one-mode overlap is $e^{-\ell\eta^2/2}$. After choosing irrelevant vector phases, each coherent pair has exactly the Gram matrix of the corresponding qubit pair in (245.4). The linear map between their spans is an isometry because it preserves every Gram quadratic form. A channel from the full oscillator space to the qubit is defined by compressing to this span and resetting its orthogonal complement, as in (242.5); the inverse is the isometric embedding of the qubit pair. These maps are exact on the indicated pure pairs. This proves the parameters in (245.5).
+
+In particular, the original reverse channel from the limiting count-and-qubit model is the following single conditional CPTP construction, in this order:
+
+1. Sample $L$ with its full hypothesis-independent uniform law $4^{-N}$; compute $m_\pm$ and the permutation of its actual positions.
+2. Use the fixed Gram isometry to reconstruct the two oscillator modes with the pair (247.1) from the limiting qubit. This restores a two-mode state, rather than treating one qubit as two oscillator registers.
+3. Read the total Poisson count $q$, sample $q_+\sim\operatorname{Bin}(q,1/2)$, and set $q_-=q-q_+$. This restores exactly the limiting split, independently of $L$.
+4. Apply $\mathcal G_{m_+}$ to count $q_+$ and the plus mode, and $\mathcal G_{m_-}$ to count $q_-$ and the minus mode. Each channel uses its own length-specific spin cutoff, multiplicity and inverse Schur transform, including the out-of-range reset of §246.
+5. Undo the permutation and output every sampled $(j_r,k_r)$ in its original position, together with the reconstructed qubits.
+
+On typical strings the conditional error tends to zero uniformly; the remaining strings have vanishing total mass. In particular the small mismatch of $m_\pm b$ from $\ell/2$ is handled by the uniform reverse limit, without modifying the fair-binomial limiting split. This gives unconditional reverse approximation and accounts for both physical labels within each sign class. $\square$
+
+*Proof of Theorem 245.1.* Lemma 246.1 and Proposition 247.1 supply the channels in both directions. To see (245.6) with the correct direction, let $a_g,a_o\to0$ bound the two directional simulation errors for the respective finite and limiting experiments. A limiting recovery from $\mathcal E_g$ to $\mathcal E_o$, composed before and after with these simulation channels, gives $\delta_N\le\delta(\ell)+a_g+a_o$ after taking its infimum. Conversely, any finite physical recovery, with the opposite simulation channels, gives $\delta(\ell)\le\delta_N+a_g+a_o$. Each bound uses trace-distance contraction and the triangle inequality, and an arbitrarily near-optimal channel suffices if an infimum is not attained. Thus $|\delta_N-\delta(\ell)|\le a_g+a_o\to0$. $\square$
+
+## 248. Normalized count truncation and an exact finite SDP
+
+For a Poisson mean $\lambda>0$ and integer $K\ge0$, put
+
+$$
+T_K(\lambda)=\sum_{n>K}e^{-\lambda}\frac{\lambda^n}{n!}
+=1-e^{-\lambda}\sum_{n=0}^K\frac{\lambda^n}{n!}.
+\tag{248.1}
+$$
+
+If $K+2>\lambda$, its positive series gives the explicit upper bound
+
+$$
+T_K(\lambda)\le
+\frac{e^{-\lambda}\lambda^{K+1}}{(K+1)!}
+\frac1{1-\lambda/(K+2)}.
+\tag{248.2}
+$$
+
+Indeed each ratio after the first term is at most $\lambda/(K+2)$. This bound can certify a tail without subtracting nearly equal numbers in (248.1).
+
+**Theorem 248.1 (Finite quantum SDPs with three explicit Poisson tails).** For $A=g,o$, write $R_{A,i}$ for the two states of (245.5), $e_{A,i}$ for their specified qubit vectors, and
+
+$$
+(\lambda_{g,0},\lambda_{g,1})=(\ell u,\ell),\qquad
+(\lambda_{o,0},\lambda_{o,1})=(\ell u,\ell v).
+$$
+
+On $\mathcal H_K=\mathbb C^{K+2}\otimes\mathbb C^2$, with count labels $0,\ldots,K,\star$, define the normalized states
+
+$$
+R_{A,i}^{K}
+=\sum_{n=0}^K\pi_{\lambda_{A,i}}(n)|n\rangle\langle n|
+\otimes|e_{A,i}\rangle\langle e_{A,i}|
++T_K(\lambda_{A,i})|\star\rangle\langle\star|\otimes|0\rangle\langle0|.
+\tag{248.3}
+$$
+
+Let $\delta_K(\ell)$ be the reverse deficiency from $(R_{g,0}^K,R_{g,1}^K)$ to $(R_{o,0}^K,R_{o,1}^K)$. It is the finite SDP below, and
+
+$$
+\begin{aligned}
+|\delta_K(\ell)-\delta(\ell)|&\le\varepsilon_g(K)+\varepsilon_o(K),\\
+\varepsilon_g(K)&=\max\{T_K(\ell u),T_K(\ell)\},\\
+\varepsilon_o(K)&=\max\{T_K(\ell u),T_K(\ell v)\}.
+\end{aligned}
+\tag{248.4}
+$$
+
+Only the three displayed Poisson laws occur, and the bound tends to zero as $K\to\infty$.
+
+*Proof.* The truncation channel keeps the head count and its qubit, and sends the entire tail to $|\star,0\rangle\langle\star,0|$. It maps $R_{A,i}$ exactly to (248.3), whose trace is one. Conversely keep the head and replace the extra flag by, for example, $|K+1,0\rangle\langle K+1,0|$ in the infinite output. Its half-trace error is at most the discarded mass $T_K(\lambda_{A,i})$. Thus each truncation is bidirectionally $\varepsilon_A(K)$-equivalent to its original experiment. The same composition argument as in §247 proves (248.4). The tail flag and its probability are retained; (248.3) is neither an unnormalized head restriction nor a postselected state.
+
+Specify the Choi convention as output before input. In fixed orthonormal bases, let
+
+$$
+J=\sum_{a,b}\Phi(|a\rangle\langle b|)\otimes|a\rangle\langle b|
+\in\mathcal L(\mathcal H_{\rm out}\otimes\mathcal H_{\rm in}),\qquad
+\Phi_J(Z)=\operatorname{Tr}_{\rm in}[(I_{\rm out}\otimes Z^{\mathsf T})J].
+\tag{248.5}
+$$
+
+Both spaces are $\mathcal H_K$, including the extra tail flag. Set $\rho_i=R_{g,i}^K$ and $\sigma_i=R_{o,i}^K$. The SDP minimizes $e\ge0$ over $J,U_0,V_0,U_1,V_1$ subject to
+
+$$
+\begin{aligned}
+J&\succeq0,&\operatorname{Tr}_{\rm out}J&=I_{\rm in},\\
+U_i,V_i&\succeq0,&
+\operatorname{Tr}_{\rm in}[(I_{\rm out}\otimes\rho_i^{\mathsf T})J]-\sigma_i&=U_i-V_i,\\
+&&\operatorname{Tr}(U_i+V_i)&\le2e\quad(i=0,1).
+\end{aligned}
+\tag{248.6}
+$$
+
+Choi positivity and its partial-trace equation are exactly the CPTP constraints. For any Hermitian $X$, the infimum of $\operatorname{Tr}(U+V)$ over $U,V\succeq0$ with $X=U-V$ is $\|X\|_1$, attained by its positive and negative parts. Thus (248.6) is exactly the maximal half-trace reconstruction problem. It allows all quantum channels between the truncated spaces and is not a classical decision restriction. Equations (248.1)–(248.4) give a certified absolute truncation error for this finite-dimensional optimization. $\square$
+
+## 249. The exact forward channel and a strict finite-intensity Helstrom gap
+
+Let $e_g(\ell)$ and $e_o(\ell)$ denote the equal-prior optimal binary testing errors of the limiting grouped and original experiments.
+
+**Proposition 249.1 (Exact limiting forward channel).** At every $\ell>0$, $d(\mathcal E_o(\ell)\to\mathcal E_g(\ell))=0$.
+
+*Proof.* First isometrically restore the original two-mode coherent pair of §247. The unitary change from the sign modes to their symmetric and antisymmetric combinations sends (247.1) to the amplitudes
+
+$$
+(\sqrt\ell\eta,0)\quad\hbox{and}\quad(0,i\sqrt\ell t).
+\tag{249.1}
+$$
+
+For example, the oscillator unitary induced by the two-dimensional matrix with rows $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$ implements this on coherent states. Measure photon number $s$ on the antisymmetric mode. Under the source it is zero surely; under the reference it is $\operatorname{Pois}(\ell t^2)$, independent of the original count and of the remaining mode. Add $s$ to the original count and discard the separate counts and the measured mode. The source count remains $\operatorname{Pois}(\ell u)$; the reference count becomes $\operatorname{Pois}(\ell v+\ell t^2)=\operatorname{Pois}(\ell)$. The remaining coherent pair has amplitudes $\sqrt\ell\eta,0$. Compress this pair by its Gram isometry to the grouped qubit pair. The output states are exactly $\mathcal E_g(\ell)$. $\square$
+
+**Theorem 249.2 (Strict finite reverse obstruction).** For every finite $\ell>0$,
+
+$$
+0<e_g(\ell)-e_o(\ell)\le\delta(\ell)\le2e_g(\ell).
+\tag{249.2}
+$$
+
+In particular the positive limit in (245.6) is witnessed by a strict testing gap, independently of the purified-distance bound (241.2).
+
+*Proof.* For masses $p,q>0$ and squared pure overlap $w$, diagonalizing the weighted rank-one difference gives the equal-prior error contribution
+
+$$
+E(p,q,w)=\frac{p+q-\sqrt{(p+q)^2-4pqw}}4
+=\frac{pqw}{p+q+\sqrt{(p+q)^2-4pqw}}.
+\tag{249.3}
+$$
+
+Apply this at each original Poisson count $n$, where $p_n=\pi_{\ell u}(n)>0$, $q_n=\pi_{\ell v}(n)>0$. Set $x=e^{-\ell\eta^2}$ and $z=e^{-\ell t^2}$, both strictly between zero and one. Before photon counting the error contribution of this entire count block is $E(p_n,q_n,xz)$. Keep both counts after the photon measurement in Proposition 249.1, before their addition, and call this intermediate experiment $\mathcal E_{\rm pc}$. Every positive photon count occurs only under the reference and has zero error. At zero photons the masses are $p_n,q_nz$ and the remaining squared coherent overlap is $x$, so this block's total error is $E(p_n,q_nz,x)$.
+
+These last two expressions have the same strictly positive numerator $p_nq_nxz$. The zero-photon denominator is strictly smaller:
+
+$$
+\begin{aligned}
+p_n+q_nz+\sqrt{(p_n+q_nz)^2-4p_nq_nxz}
+<p_n+q_n+\sqrt{(p_n+q_n)^2-4p_nq_nxz}.
+\end{aligned}
+\tag{249.4}
+$$
+
+Both radicands are nonnegative; the first equals $(p_n-q_nz)^2+4p_nq_nz(1-x)$. Since $z<1$, both the linear term and the radicand strictly decrease. Consequently $E(p_n,q_nz,x)>E(p_n,q_n,xz)$ for every $n$. The sums are finite error probabilities, and the $n=0$ difference alone is an explicit positive lower bound on $e_{\rm pc}-e_o$. Adding the two counts is further processing, so $e_g\ge e_{\rm pc}>e_o$. This compares an entire original count block to its zero-photon contribution after counting; positive-photon contributions are zero. It does not identify the intermediate experiment with the final grouped experiment.
+
+If a proposed reverse channel has maximal half-trace error $e$, apply an optimal original test to its outputs. Its equal-prior risk on grouped inputs is at most $e_o+e$, so $e_g\le e_o+e$. Taking the infimum proves the lower bound in (249.2). Conversely perform the grouped equal-prior optimal test and prepare the corresponding original hypothesis. Under hypothesis $i$ the reconstruction error is at most that test's conditional error $\alpha_i$. Therefore its maximum error is at most $\alpha_0+\alpha_1=2e_g$. This proves the upper bound without asserting equality of deficiency to a single testing-risk gap. $\square$
+
+## 250. The large-intensity exponent of the critical-window limit
+
+For positive rates $q_0,q_1$, define
+
+$$
+C_{\rm Pois}(q_0,q_1)
+=\max_{0\le s\le1}\{s q_0+(1-s)q_1-q_0^s q_1^{1-s}\}.
+\tag{250.1}
+$$
+
+**Lemma 250.1 (Poisson overlap and coherent testing exponent).** The overlap of the two Poisson laws obeys
+
+$$
+\lim_{\ell\to\infty}-\frac1\ell\log
+\sum_{n\ge0}\min\{\pi_{\ell q_0}(n),\pi_{\ell q_1}(n)\}
+=C_{\rm Pois}(q_0,q_1).
+\tag{250.2}
+$$
+
+For the binary Poisson-times-pure-state experiment with squared coherent overlap $w=e^{-\ell A}$, $A\ge0$, its equal-prior error has exponent $A+C_{\rm Pois}(q_0,q_1)$.
+
+*Proof.* For $0\le s\le1$, $\min(p,q)\le p^s q^{1-s}$, and the Poisson series gives exactly
+
+$$
+\sum_n\pi_{\ell q_0}(n)^s\pi_{\ell q_1}(n)^{1-s}
+=\exp[-\ell\{s q_0+(1-s)q_1-q_0^s q_1^{1-s}\}].
+\tag{250.3}
+$$
+
+This bounds the overlap above by $e^{-\ell C_{\rm Pois}}$. If $q_0\ne q_1$, put $\xi=(q_1-q_0)/\log(q_1/q_0)$, strictly between them, and choose $n$ to be an integer nearest $\ell\xi$. Stirling's formula gives each of the two probabilities as
+
+$$
+\pi_{\ell q_i}(n)=\exp[-\ell I(\xi\mid q_i)+o(\ell)],\qquad
+I(\xi\mid q_i)=q_i-\xi+\xi\log(\xi/q_i).
+\tag{250.4}
+$$
+
+Their rate functions agree at $\xi$. The maximizing $s$ in (250.1) is interior and satisfies $q_0^s q_1^{1-s}=\xi$, by differentiating its concave objective. Substitution shows $I(\xi\mid q_i)=C_{\rm Pois}(q_0,q_1)$. This single term gives the matching lower exponent. When the rates coincide the overlap is one and the formula is immediate.
+
+From (249.3), the denominator lies between $p+q$ and $2(p+q)$, and $pq/(p+q)$ lies between $\min(p,q)/2$ and $\min(p,q)$. Thus
+
+$$
+\frac w4\sum_n\min(p_n,q_n)\le
+\sum_nE(p_n,q_n,w)\le w\sum_n\min(p_n,q_n).
+\tag{250.5}
+$$
+
+Zero masses are included by continuity. With $w=e^{-\ell A}$, (250.2) proves the testing exponent. $\square$
+
+**Theorem 250.2 (Exact reverse-deficiency exponent).** With the fixed physical parameters of §245,
+
+$$
+\lim_{\ell\to\infty}-\frac1\ell\log\delta(\ell)
+=\eta^2+C_{\rm Pois}(1-\eta^2,1).
+\tag{250.6}
+$$
+
+*Proof.* Lemma 250.1 gives the respective testing exponents
+
+$$
+R_g=\eta^2+C_{\rm Pois}(u,1),\qquad
+R_o=\eta^2+t^2+C_{\rm Pois}(u,v).
+\tag{250.7}
+$$
+
+They satisfy $R_o-R_g\ge ut^2>0$. Indeed, for each fixed $s\in[0,1]$ set $f_s(y)=su+(1-s)y-u^s y^{1-s}$. On $v\le y\le1$,
+
+$$
+f_s'(y)=(1-s)[1-(u/y)^s]\le1-u.
+\tag{250.8}
+$$
+
+To check the inequality, $(u/y)^s\ge u^s\ge u$; if the bracket is negative the claimed upper bound still holds. Integrate before maximizing: $f_s(1)\le f_s(v)+(1-u)(1-v)$ for every $s$, hence
+
+$$
+C_{\rm Pois}(u,1)-C_{\rm Pois}(u,v)\le(1-u)t^2.
+\tag{250.9}
+$$
+
+This argument includes endpoint maximizers without differentiating a maximum. Equations (250.7)–(250.9) imply $e_o/e_g\to0$. The two-sided bounds (249.2) now give $e_g(1-o(1))\le\delta(\ell)\le2e_g$, yielding (250.6). The intensity limit here is taken after the fixed-$\ell$ physical limit (245.6); it asserts no joint uniform approximation as $\ell$ grows with $b^{-1}$. $\square$
+
+## 251. Inputs, audit repairs, provenance and remaining scope
+
+The primary canonical proof reference is §§238 and 240–244 of this continuation at Theory dev `34b900aec76f4bb7ce3b52ea43657c10575ca253`, with manuscript SHA-256 `e6583cf08a51d91772bfec6c3b8a99a119e038fd9a0dfe373b7ca6d0f7144df6`, 214,376 bytes and 3,496 lines. The supplied [pinned sections](../next-petz-poisson-coherent-limit-20261204/pinned-sections-240-244.txt) match that exact canonical segment. The previously published [tensor proof](../next-petz-noncommuting-paired-20261204/tensor-decoder.txt), SHA-256 `5989d2d4764daa073a784b1dd2dc591ee34e0835606b7b98b6225c26a01c1fd9`, gives the same original and grouped states. In particular (238.6), (241.4) and their Pauli convention verify $c=i j(-1)^k t$, all four original weights $1/4$, and both grouped weights $1/2$. The source manuscript and all earlier atoms are preserved; the statement after Theorem 243.1 that the exact fixed-intensity limit was not computed refers to that earlier batch. The present increment supplies (245.6) and its SDP characterization, without claiming a closed elementary formula for $\delta(\ell)$.
+
+The owner's mathematical input is [decision-transfer.txt](../next-petz-poisson-coherent-limit-20261204/decision-transfer.txt). The supplied Pro [audit](../next-petz-poisson-coherent-limit-20261204/oracle-audit.txt) accepts the mathematical limit conditionally on the stated physical matrices and register premises, with precision repairs. It explicitly reports that it did not independently inspect §§242–244 or the previous tensor proof. Physical identification here rests on the canonical readback and the explicit comparison (245.2), not on an invented stronger audit verdict. The compact [input manifest](../next-petz-poisson-coherent-limit-20261204/input-manifest.json) records exact input hashes and the supplied audit transport identifier.
+
+The repairs are implemented in the proofs: (246.3) is a left inverse only on the physical tensor family; §247 gives the five-step label/Gram/count-split/length-specific inverse/order restoration; (248.3) retains normalized head-plus-tail states, with the output-before-input Choi convention (248.5); §249 compares each entire original count block to its zero-photon block in the intermediate experiment before merging counts. The audit's correct limiting parameters and exponent are retained. The final editorial expansion has not been resubmitted for a new Pro verdict. No additional independent review seats or independence between model families is asserted.
+
+This is a repository-derived ordinary mathematical proof, using standard Schur–Weyl theory, the spin-to-coherent-state contraction, Poisson convergence, pure-state Gram geometry, photon counting, Choi parametrization, Helstrom discrimination and elementary Poisson large deviations. The model-specific contribution is their application with physical label restoration and channels in both directions, together with the finite quantum SDP, strict reverse gap and exponent. It is not presented as a new general LAN theorem or an external priority claim. Production uses the repository's theory writing and scoped-ingest skills, in a single linked Theory worktree, without main-trureturing edits or Lean execution.
+
+The scope is the fixed binary physical family with $0<\eta<1$, $0<t\le1/2$, $Nb\to\ell\in(0,\infty)$. Quantitative finite-size channels and the later linear-rate draft are reserved for a separate increment; neither is an input to these claims. General Petz $C(2)$/$C(3)$, arbitrary three-state comparisons, simultaneous variation of $\eta,t$, unrestricted collective Petz statements and the other outstanding targets in §244 remain open here. No Lean-kernel verification, frozen coverage or official formal acceptance is claimed.
+
+## 追加锚（本行以下为增补区）

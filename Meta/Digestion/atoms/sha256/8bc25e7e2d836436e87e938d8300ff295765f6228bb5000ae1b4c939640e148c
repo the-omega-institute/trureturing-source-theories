@@ -1,0 +1,33 @@
+**Theorem 249.2 (Strict finite reverse obstruction).** For every finite $\ell>0$,
+
+$$
+0<e_g(\ell)-e_o(\ell)\le\delta(\ell)\le2e_g(\ell).
+\tag{249.2}
+$$
+
+In particular the positive limit in (245.6) is witnessed by a strict testing gap, independently of the purified-distance bound (241.2).
+
+*Proof.* For masses $p,q>0$ and squared pure overlap $w$, diagonalizing the weighted rank-one difference gives the equal-prior error contribution
+
+$$
+E(p,q,w)=\frac{p+q-\sqrt{(p+q)^2-4pqw}}4
+=\frac{pqw}{p+q+\sqrt{(p+q)^2-4pqw}}.
+\tag{249.3}
+$$
+
+Apply this at each original Poisson count $n$, where $p_n=\pi_{\ell u}(n)>0$, $q_n=\pi_{\ell v}(n)>0$. Set $x=e^{-\ell\eta^2}$ and $z=e^{-\ell t^2}$, both strictly between zero and one. Before photon counting the error contribution of this entire count block is $E(p_n,q_n,xz)$. Keep both counts after the photon measurement in Proposition 249.1, before their addition, and call this intermediate experiment $\mathcal E_{\rm pc}$. Every positive photon count occurs only under the reference and has zero error. At zero photons the masses are $p_n,q_nz$ and the remaining squared coherent overlap is $x$, so this block's total error is $E(p_n,q_nz,x)$.
+
+These last two expressions have the same strictly positive numerator $p_nq_nxz$. The zero-photon denominator is strictly smaller:
+
+$$
+\begin{aligned}
+p_n+q_nz+\sqrt{(p_n+q_nz)^2-4p_nq_nxz}
+<p_n+q_n+\sqrt{(p_n+q_n)^2-4p_nq_nxz}.
+\end{aligned}
+\tag{249.4}
+$$
+
+Both radicands are nonnegative; the first equals $(p_n-q_nz)^2+4p_nq_nz(1-x)$. Since $z<1$, both the linear term and the radicand strictly decrease. Consequently $E(p_n,q_nz,x)>E(p_n,q_n,xz)$ for every $n$. The sums are finite error probabilities, and the $n=0$ difference alone is an explicit positive lower bound on $e_{\rm pc}-e_o$. Adding the two counts is further processing, so $e_g\ge e_{\rm pc}>e_o$. This compares an entire original count block to its zero-photon contribution after counting; positive-photon contributions are zero. It does not identify the intermediate experiment with the final grouped experiment.
+
+If a proposed reverse channel has maximal half-trace error $e$, apply an optimal original test to its outputs. Its equal-prior risk on grouped inputs is at most $e_o+e$, so $e_g\le e_o+e$. Taking the infimum proves the lower bound in (249.2). Conversely perform the grouped equal-prior optimal test and prepare the corresponding original hypothesis. Under hypothesis $i$ the reconstruction error is at most that test's conditional error $\alpha_i$. Therefore its maximum error is at most $\alpha_0+\alpha_1=2e_g$. This proves the upper bound without asserting equality of deficiency to a single testing-risk gap. $\square$
+

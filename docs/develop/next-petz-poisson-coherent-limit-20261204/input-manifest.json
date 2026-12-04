@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "classification": "repo-derived ordinary mathematical proof; no formal acceptance or external-priority claim",
+  "canonical_baseline": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "commit": "34b900aec76f4bb7ce3b52ea43657c10575ca253",
+    "source_path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md",
+    "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-iii",
+    "sha256": "e6583cf08a51d91772bfec6c3b8a99a119e038fd9a0dfe373b7ca6d0f7144df6",
+    "bytes": 214376,
+    "lines": 3496,
+    "new_sections": [
+      245,
+      251
+    ]
+  },
+  "exact_companions": {
+    "decision-transfer.txt": {
+      "sha256": "993b67b80d41486dfd5c3592ba93f5ee5a207e850a07690a80a3f0991cbeddd2",
+      "bytes": 12756
+    },
+    "oracle-audit.txt": {
+      "sha256": "fc09d50e2a3bcaf11ddcd7937f9b7f34c81d8a5715220e78cf22806aa53857fb",
+      "bytes": 20931
+    },
+    "pinned-sections-240-244.txt": {
+      "sha256": "9f2f3f580efc9f8534f3e3bb386477307e7b4bcbd32e88358de79ee47e560897",
+      "bytes": 19252
+    }
+  },
+  "previous_tensor_proof": {
+    "path": "docs/develop/next-petz-noncommuting-paired-20261204/tensor-decoder.txt",
+    "sha256": "5989d2d4764daa073a784b1dd2dc591ee34e0835606b7b98b6225c26a01c1fd9"
+  },
+  "supplied_audit": {
+    "stream_id": "chatcmpl_b78862b1-09d6-4734-bee9-2cdd9247ccb4",
+    "transport_model": "oracle/chrono-chatgpt-pro-pool",
+    "created_unix": 1796381900,
+    "verdict": "mathematical theorem accepted conditionally on stated physical matrices and registers, with precision repairs",
+    "physical_canonical_sources_independently_read_by_auditor": false,
+    "final_editorial_append_resubmitted": false
+  },
+  "physical_identification": {
+    "pinned_full_manuscript_matches_baseline": true,
+    "pinned_sections_match_baseline": true,
+    "primary_reference": "canonical §§238 and 240–244, equations (238.6) and (241.4)",
+    "four_original_weights": "1/4",
+    "signs_in_order_jplus_k0_jplus_k1_jminus_k0_jminus_k1": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "grouped_weights": "1/2"
+  },
+  "implemented_audit_repairs": [
+    "left inverse restricted to physical tensor family",
+    "sample full labels, Gram isometry to two modes, restore fair-binomial Poisson split, length-specific inverse Schur, restore order",
+    "normalized count-head-plus-tail states and explicit output-before-input Choi convention",
+    "strict comparison of whole original count block to zero-photon contribution before final count merge"
+  ],
+  "scope_exclusions": [
+    "quantitative-channels.txt",
+    "linear-rate.txt",
+    "general Petz C(2)/C(3)",
+    "new general LAN theorem",
+    "Lean acceptance"
+  ]
+}

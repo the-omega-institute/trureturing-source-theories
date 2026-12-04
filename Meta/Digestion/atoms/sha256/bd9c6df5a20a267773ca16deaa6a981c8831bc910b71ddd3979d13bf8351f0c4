@@ -1,0 +1,11 @@
+## 246. A directional qubit contraction with a physical-family inverse
+
+Let $\mathcal H_{\rm osc}=\ell^2(\mathbb N_0)$ and let
+
+$$
+|z\rangle=e^{-|z|^2/2}\sum_{s\ge0}\frac{z^s}{\sqrt{s!}}|s\rangle
+\tag{246.1}
+$$
+
+denote its normalized coherent vector.
+

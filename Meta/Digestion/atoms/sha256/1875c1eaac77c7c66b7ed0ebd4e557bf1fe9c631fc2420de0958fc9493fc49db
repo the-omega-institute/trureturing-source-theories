@@ -1,0 +1,38 @@
+**Proposition 247.1 (Restoration of all original physical registers).** The channels of Lemma 246.1 yield the two strong limits (245.5), including the full original $(j,k)$ strings. In the original model their limiting two-mode coherent amplitudes are
+
+$$
+z_0=\sqrt{\ell/2}(\eta,\eta),\qquad
+z_1=\sqrt{\ell/2}(it,-it).
+\tag{247.1}
+$$
+
+The associated independent count pairs have respective means $(\ell u/2,\ell u/2)$ and $(\ell v/2,\ell v/2)$.
+
+*Proof.* First discard the ancillary grouped $K$ string. Lemma 246.1 with $m=N$ and $c=\eta,0$ gives one count, of respective means $\ell u,\ell$, and a coherent pair of amplitudes $\sqrt\ell\eta,0$. Its inverse restores the qubits and independently samples the actual uniform $K$ string.
+
+For the original experiment, read the entire physical string $L=((j_1,k_1),\ldots,(j_N,k_N))$, each of probability $4^{-N}$ under both hypotheses. Permute qubits, keeping their original positions as classical information, into the groups with $h_r=j_r(-1)^{k_r}=+1$ and $-1$. Their sizes are $m_+$ and $m_-=N-m_+$. Conditional on $L$, the two group parameters are $(\eta,\eta)$ under the source and $(it,-it)$ under the reference. Apply $\mathcal F_{m_+}\otimes\mathcal F_{m_-}$.
+
+The variable $m_+$ is $\operatorname{Bin}(N,1/2)$. Chebyshev bounds the probability of $|m_+/N-1/2|>N^{-1/4}$ by $1/(4\sqrt N)$. On its complement both $m_\pm b\to\ell/2$ uniformly. Lemma 246.1 is uniform over these lengths: otherwise a sequence of violating lengths would still satisfy $m_\pm b\to\ell/2$ and contradict that lemma. The argument holds for the finite list $\eta,it,-it$ and for its reverse channels. Thus, after discarding $L$, the output approaches in trace distance the product of the two counts and coherent states in the proposition. The atypical strings contribute at most their vanishing probability; they are not postselected away. At length zero use a fixed vacuum channel and an empty tensor product.
+
+Sum the two count registers. For each hypothesis they have equal means, so conditional on their total $q$ their split is $\operatorname{Bin}(q,1/2)$, independent of the hypothesis. Summing and restoring this fair-binomial split are exact inverses on the two limiting count laws. For the coherent pair, the formula
+
+$$
+\langle z_0|z_1\rangle
+=\exp[-\|z_0\|^2/2-\|z_1\|^2/2+\langle z_0,z_1\rangle]
+\tag{247.2}
+$$
+
+gives overlap modulus $e^{-\ell(\eta^2+t^2)/2}$. The grouped one-mode overlap is $e^{-\ell\eta^2/2}$. After choosing irrelevant vector phases, each coherent pair has exactly the Gram matrix of the corresponding qubit pair in (245.4). The linear map between their spans is an isometry because it preserves every Gram quadratic form. A channel from the full oscillator space to the qubit is defined by compressing to this span and resetting its orthogonal complement, as in (242.5); the inverse is the isometric embedding of the qubit pair. These maps are exact on the indicated pure pairs. This proves the parameters in (245.5).
+
+In particular, the original reverse channel from the limiting count-and-qubit model is the following single conditional CPTP construction, in this order:
+
+1. Sample $L$ with its full hypothesis-independent uniform law $4^{-N}$; compute $m_\pm$ and the permutation of its actual positions.
+2. Use the fixed Gram isometry to reconstruct the two oscillator modes with the pair (247.1) from the limiting qubit. This restores a two-mode state, rather than treating one qubit as two oscillator registers.
+3. Read the total Poisson count $q$, sample $q_+\sim\operatorname{Bin}(q,1/2)$, and set $q_-=q-q_+$. This restores exactly the limiting split, independently of $L$.
+4. Apply $\mathcal G_{m_+}$ to count $q_+$ and the plus mode, and $\mathcal G_{m_-}$ to count $q_-$ and the minus mode. Each channel uses its own length-specific spin cutoff, multiplicity and inverse Schur transform, including the out-of-range reset of §246.
+5. Undo the permutation and output every sampled $(j_r,k_r)$ in its original position, together with the reconstructed qubits.
+
+On typical strings the conditional error tends to zero uniformly; the remaining strings have vanishing total mass. In particular the small mismatch of $m_\pm b$ from $\ell/2$ is handled by the uniform reverse limit, without modifying the fair-binomial limiting split. This gives unconditional reverse approximation and accounts for both physical labels within each sign class. $\square$
+
+*Proof of Theorem 245.1.* Lemma 246.1 and Proposition 247.1 supply the channels in both directions. To see (245.6) with the correct direction, let $a_g,a_o\to0$ bound the two directional simulation errors for the respective finite and limiting experiments. A limiting recovery from $\mathcal E_g$ to $\mathcal E_o$, composed before and after with these simulation channels, gives $\delta_N\le\delta(\ell)+a_g+a_o$ after taking its infimum. Conversely, any finite physical recovery, with the opposite simulation channels, gives $\delta(\ell)\le\delta_N+a_g+a_o$. Each bound uses trace-distance contraction and the triangle inequality, and an arbitrarily near-optimal channel suffices if an infimum is not attained. Thus $|\delta_N-\delta(\ell)|\le a_g+a_o\to0$. $\square$
+
