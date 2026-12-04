@@ -1,0 +1,4 @@
+## 340. All retained-rank-two references: the finite relative overlap
+
+This append follows [#424](https://github.com/the-omega-institute/trureturing-source-theories/pull/424) at `504ed5b187a04221d9ad4a72d540b99f8f715458`. It closes the arbitrary-joint-matrix finite-$e$ gap recorded in §§334 and 339 and removes the paired-block restriction from the return and query bounds specified below. Existing statements and their historical scope remain unchanged.
+

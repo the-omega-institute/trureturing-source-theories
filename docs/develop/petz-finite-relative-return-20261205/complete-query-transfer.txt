@@ -1,0 +1,47 @@
+Operational consequences of the full rank-two partial-trace inequality
+
+Use the valid strict relative hypothesis 0<=e<1 of proof.txt. In its
+notation set s=sqrt(1-e^2). Equation (5) gives
+
+  Phi((X-X_0)^2) <= 2(1-s)Q.
+
+Tensor this order inequality with the identity of any auxiliary system.
+For a density P on the retained and auxiliary systems use
+K=(Q^(-1/2) tensor I)P(Q^(-1/2) tensor I). The physical weighted
+amplitudes F,F_0 both have Hilbert--Schmidt norm one because both
+actual references have retained marginal Q. Taking the trace of the
+order inequality after weighting by K gives
+||F-F_0||_HS^2<=2(1-s), and therefore Re Tr(F_0*F)>=s.
+Vectorization and the pure-state trace-distance formula give upper
+2e, uniformly over all auxiliary inputs. Jordan decomposition and
+the doubled-auxiliary Hermitian block test extend this to the
+complete trace norm. The actual rare-input two-flag family in
+proof.txt attains the supremum. A fixed-reference equality is not
+required for this sharp result.
+
+The canonical dilation of the physical recovery channel has output
+(E tensor R) tensor E_copy, where E tensor R is returned to the
+experiment and only E_copy is traced out. Its overlap is
+M=Q^(-1/2) Phi(X_0 X) Q^(-1/2). The proved partial-trace bound
+gives Re M>= sI. When M is Hermitian, it obeys sI<=M<=I and
+the exact parallel and order-sharp adaptive results of the paired
+query proof hold with arbitrary finite environments. The lower
+family already lies in this Hermitian-overlap subclass. For the
+full class the coherent query upper follows by the hybrid argument,
+and the fixed-Q asymmetric GHZ witness provides the same matching
+order as before. The classical-feedback upper uses its separate
+outcome-affinity recursion and requires only the one-use overlap.
+The binary measurement on the same asymmetric pair gives its
+matching lower. The same one-use overlap also bounds tensor powers
+of any fixed-input outputs, regardless of the Hermitian-overlap
+condition.
+
+At the optional exact e=1 endpoint, use orthogonal environmental
+flags to mix a faithful reference with relative norm e'<1 and a
+singular reference of relative norm 1 with the same Q. The actual
+source can be supported in the faithful flags and have rare
+marginal P. The returns can still have singular-flag terms because
+both recovery channels act on P. The two flag groups are orthogonal,
+so the total trace norm is the sum of the weighted trace norms.
+In particular it is at least 1-eta times the faithful-group distance.
+Letting q->0, e'->1 and eta->0 gives the endpoint supremum 2.

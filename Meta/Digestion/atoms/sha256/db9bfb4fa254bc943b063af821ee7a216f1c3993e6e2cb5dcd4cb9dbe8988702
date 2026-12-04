@@ -1,0 +1,8 @@
+## 342. Full-class query transfer with the same physical overlap condition
+
+Use §336's actual canonical dilations, whose output is $(E\otimes R)\otimes E_{\rm copy}$ and which trace out only $E_{\rm copy}$. Their overlap now satisfies, without pairing,
+
+$$
+M=Q^{-1/2}\Phi(X_0X)Q^{-1/2},\qquad \|M\|\le1,\qquad \operatorname{Re}M\succeq sI.
+$$
+

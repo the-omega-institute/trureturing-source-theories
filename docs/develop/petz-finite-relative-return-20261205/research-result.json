@@ -1,0 +1,26 @@
+{
+  "verdict": "propose",
+  "status": "proved_analytically",
+  "precise_result": "For each 0 <= e < 1, the global supremum of the full trace norm ||Y-Y_0||_1 over the original physical rank-two ordinary Petz-return comparisons is exactly 2e, uniformly over arbitrary finite environments and arbitrary P,Q. The same supremum holds with faithful references, faithful sources and strictly noncommuting P,Q for 0 < e < 1. At the admissible singular endpoint e=1 the supremum is 2.",
+  "proof_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-finite-relative-return-20261205/proof.txt",
+  "runner_proof_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/petz-rank2-finite-relative-proof-20261205/attempt-1/proof.txt",
+  "proof_sha256": "2ecf3d3dbda0f2a21cf4994ecf5423421b672602d5cfab8913d740aad4bb7ee2",
+  "key_inference": "Writing sqrt(sigma)=[[u,B],[B*,v]], sqrt(A)=diag(a,d), s=sqrt(1-e^2), the strengthened Schur slacks u-sa >= B v^-1 B* and v-sd >= B* u^-1 B imply alpha beta >= ||B||_HS^4, where alpha=Tr a(u-sa), beta=Tr d(v-sd). Together with ||[(sqrt(sigma)-sqrt(A))^2]_12||_1 <= 2||B||_HS^2 this proves Phi((sqrt(sigma)-sqrt(A))^2) <= 2(1-s)Q. The actual common marginal then gives the overlap operator >= sI and the universal return bound 2e.",
+  "sharpness": "The pinned Theory 333.1 physical two-flag rare-weight family attains 2e in the q->0 limit. Replacing its actual source marginal by P_t=(1-t)|0><0|+t|+><+| and taking t=q preserves the limit while making the actual source faithful and P_t,Q strictly noncommuting.",
+  "pins": {
+    "main": "898d7c35838866b83dbbcd50b52fae0b78ba35e8",
+    "theories": "d5927505341dd344fcdfaa698926507354e2c67b",
+    "reused_theory_sections": "327-334; attainment from 333.1"
+  },
+  "verification": {
+    "analytic": "Complete support-aware proof, with two algebraic derivations of the Schur-slack inequality.",
+    "supplementary_execution": "verify.py passed on 180 physical references, including unequal singular block supports, 720 complex pure marginals, and the exact attaining-family formula.",
+    "output_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/petz-rank2-finite-relative-proof-20261205/attempt-1/verification.txt",
+    "lean_or_kernel_verification": false,
+    "external_independent_review": false
+  },
+  "remaining_target_gap": "None for the finite-e return-comparison supremum. Equality is a global supremum over admissible data; no fixed-P,Q maximizer is asserted. The separate unrestricted recovery score C(2) remains undetermined.",
+  "next_inference": "The new overlap and exact 2e bound can replace the earlier arbitrary-P modulus. Any further inference about C(2) must still bound the actual pinched-reference source error and retain the noncommuting coherence term of Theory 329.1.",
+  "scope_compliance": "Read-only fixed-SHA repository access; no Lean, Git mutations, external service writes or delegation. Only the named research directory and explicitly required runner artifacts were written.",
+  "cleanup": "No worktree created. Exploratory scripts and snapshots removed; durable proof and supplementary verification retained."
+}

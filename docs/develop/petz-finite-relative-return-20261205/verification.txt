@@ -1,0 +1,10 @@
+PASS: 180 physical references, including unequal singular block supports.
+PASS: 720 arbitrary complex pure marginals and ordinary Petz comparisons.
+PASS: both Schur slacks, their independent block-inverse identity, product inequality,
+      off-diagonal nuclear bound, partial-trace order, overlap and return bound.
+Smallest random normalized overlap gap: 0.0002785642960255741
+Largest random return norm divided by 2e: 0.9444319070183316
+PASS: exact physical attainment formula, e= 0.2 ratios= [np.float64(0.9102021108127775), np.float64(0.9902946865469453), np.float64(0.9990211427329171)]
+PASS: exact physical attainment formula, e= 0.7 ratios= [np.float64(0.9310288310733851), np.float64(0.9928848738716836), np.float64(0.9992861219606225)]
+PASS: exact physical attainment formula, e= 0.99 ratios= [np.float64(0.9813090885521575), np.float64(0.9985424437721717), np.float64(0.9998584626240848)]
+All numerical checks are supplementary; no sampling claim substitutes for the analytic proof.

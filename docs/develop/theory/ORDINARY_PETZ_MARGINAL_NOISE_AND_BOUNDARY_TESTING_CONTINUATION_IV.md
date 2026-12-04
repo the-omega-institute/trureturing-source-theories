@@ -2756,3 +2756,187 @@ The finite classical policy/transcript/private-seed model is exemplified by [Liu
 These are repository-derived ordinary mathematical proofs, with preserved authorship and independent review, not a historical-priority or Lean/kernel acceptance claim. No Lean was run. The exact $2e$ theorem requires paired joint blocks; the exact parallel formula additionally requires Hermitian overlap. Arbitrary joint-matrix finite-$e$ moduli beyond that pairing and the global ordinary-Petz entropy-loss constants, including unrestricted $C(2)$, remain open. The coherent phase theorem asserts no entropy-loss constant.
 
 ## 追加锚（本行以下为增补区）
+
+## 340. All retained-rank-two references: the finite relative overlap
+
+This append follows [#424](https://github.com/the-omega-institute/trureturing-source-theories/pull/424) at `504ed5b187a04221d9ad4a72d540b99f8f715458`. It closes the arbitrary-joint-matrix finite-$e$ gap recorded in §§334 and 339 and removes the paired-block restriction from the return and query bounds specified below. Existing statements and their historical scope remain unchanged.
+
+**Theorem 340.1 (Physical partial-trace overlap without pairing).** Let $\Phi=\operatorname{Tr}_E$ on an arbitrary finite $E\otimes R$, with $R=\operatorname{supp}Q$ and $Q=\Phi(\sigma)$ of rank two. Let $A=\mathcal E_Q(\sigma)$ be the actual lifted spectral pinching and $e=\|A^{-1/2}(\sigma-A)A^{-1/2}\|_\infty<1$, with inverses on the support. Put $X=\sqrt\sigma$, $X_0=\sqrt A$, $D=X-X_0$, $s=\sqrt{1-e^2}$ and $b=1-s$. Then
+
+$$
+\Phi(D^2)\preceq2bQ,\qquad
+\Phi\bigl((X_0X+XX_0)/2\bigr)\succeq sQ.
+$$
+
+Ambient singularity, unequal environmental block supports and nonproduct joint support are allowed. No pairing or commutation of a source marginal with $Q$ is assumed. If $Q$ is scalar, its spectral pinching is the identity, so $A=\sigma$ and $e=0$; no artificial basis split is introduced.
+
+Proof. For nonscalar $Q$ use its actual spectral sectors and write
+
+$$
+\sigma=\begin{pmatrix}A_1&W\\W^*&A_2\end{pmatrix},\quad
+A=\operatorname{diag}(A_1,A_2),\quad q_i=\operatorname{Tr}A_i,\quad
+X=\begin{pmatrix}u&B\\B^*&v\end{pmatrix},\quad X_0=\operatorname{diag}(a,d).
+$$
+
+Here $a=\sqrt{A_1}$, $d=\sqrt{A_2}$. Positivity puts $W:S_2\to S_1$, where $S_i=\operatorname{supp}A_i\subseteq E$. The relative bound gives $WA_2^{-1}W^*\preceq e^2A_1$ and its reversal, and $(1-e)A\preceq\sigma\preceq(1+e)A$. Thus $\operatorname{supp}\sigma=\operatorname{supp}A=S_1\oplus S_2$; all block inverses below are strictly positive there. The block $B:S_2\to S_1$ is rectangular when the supports have different dimensions. Since $a^2=u^2+BB^*$ and $d^2=v^2+B^*B$, square-root monotonicity gives $a\succeq u>0$, $d\succeq v>0$.
+
+Schur complementation and square-root compression give
+
+$$
+(\sigma^{-1})_{11}=(A_1-WA_2^{-1}W^*)^{-1}\preceq s^{-2}a^{-2},\qquad
+(X^{-1})_{11}\preceq\sqrt{(\sigma^{-1})_{11}}\preceq s^{-1}a^{-1}.
+$$
+
+But $(X^{-1})_{11}=(u-Bv^{-1}B^*)^{-1}$. Inversion and the reversed-index argument prove the exact two Schur slacks
+
+$$
+u-sa\succeq Bv^{-1}B^*,\qquad v-sd\succeq B^*u^{-1}B.
+$$
+
+Equivalently, putting $T_1=u-Bv^{-1}B^*>0$ and $C_1=A_1-WA_2^{-1}W^*$ gives $s^2a^2\preceq C_1=T_1(I+Bv^{-2}B^*)^{-1}T_1\preceq T_1^2$, so square-root monotonicity again gives $T_1\succeq sa$. No ambient pseudoinverse comparison or squaring of a noncommuting order inequality is used.
+
+Set $\alpha=\operatorname{Tr}a(u-sa)$, $\beta=\operatorname{Tr}d(v-sd)$ and $z=\operatorname{Tr}B^*B$. Pairing the two Schur slacks with $a,d$ and using $a\succeq u$, $d\succeq v$ under positive trace pairings gives the two diagonal trace bounds
+
+$$
+\begin{aligned}
+\alpha&\ge\operatorname{Tr}uBv^{-1}B^*=\|u^{1/2}Bv^{-1/2}\|_{\rm HS}^2,\\
+\beta&\ge\operatorname{Tr}vB^*u^{-1}B=\|u^{-1/2}Bv^{1/2}\|_{\rm HS}^2.
+\end{aligned}
+$$
+
+The Hilbert–Schmidt inner product of these two maps $S_2\to S_1$ is $\operatorname{Tr}v^{-1/2}B^*Bv^{1/2}=z$. Hence $\alpha\beta\ge z^2$. These are trace bounds, not order assertions about noncommuting products.
+
+For $L_1=a-u\succeq0$ and $L_2=d-v\succeq0$,
+
+$$
+z=\operatorname{Tr}L_1^2+2\operatorname{Tr}uL_1
+=\operatorname{Tr}L_2^2+2\operatorname{Tr}vL_2,\qquad
+\|(D^2)_{12}\|_1=\|L_1B+BL_2\|_1\le2z\le2\sqrt{\alpha\beta}.
+$$
+
+The exact diagonal traces are
+
+$$
+\operatorname{Tr}(D^2)_{11}=2(q_1-\operatorname{Tr}au)=2bq_1-2\alpha,\qquad
+\operatorname{Tr}(D^2)_{22}=2(q_2-\operatorname{Tr}dv)=2bq_2-2\beta.
+$$
+
+For the actual embeddings $U_i:S_i\hookrightarrow E$, the physical off-diagonal entry is $c=\operatorname{Tr}_E[U_1(D^2)_{12}U_2^*]$, with $|c|\le\|(D^2)_{12}\|_1$. Therefore
+
+$$
+2bQ-\Phi(D^2)=\begin{pmatrix}2\alpha&-c\\-\bar c&2\beta\end{pmatrix}\succeq0.
+$$
+
+Both its diagonals and determinant are nonnegative. Finally the genuine complete marginal matrices satisfy $\Phi(\sigma)=\Phi(A)=Q$, including $\operatorname{Tr}_E W=0$. Thus $\Phi(D^2)=2Q-\Phi(X_0X+XX_0)$ proves the second inequality. An off-diagonal trace of $X_0X$ was not assumed to vanish. The proved order is after the physical partial trace; no general joint order $D^2\preceq2bA$ is asserted.
+
+## 341. Sharp unrestricted return and complete diamond moduli
+
+**Theorem 341.1 (Exact global supremum).** In Theorem 340.1's full physical class, the supported ordinary Petz channels
+
+$$
+\mathcal R_\sigma(P)=X(I_E\otimes Q^{-1/2}PQ^{-1/2})X,\qquad
+\mathcal R_A(P)=X_0(I_E\otimes Q^{-1/2}PQ^{-1/2})X_0
+$$
+
+obey $\|\mathcal R_\sigma-\mathcal R_A\|_\diamond\le2e$. At every fixed $0<e<1$,
+
+$$
+\sup_{\rm physical}\|\mathcal R_\sigma-\mathcal R_A\|_\diamond
+=\sup_{\rm physical,\,P}\|\mathcal R_\sigma(P)-\mathcal R_A(P)\|_1=2e.
+$$
+
+The return supremum is unchanged if references and actual sources are faithful and $[P,Q]\ne0$. These are global suprema, not equality for each fixed reference pair or each fixed $P,Q$. All norms are full trace norms, with maximum two. A specified source retains its actual $P=\Phi(\rho)$ and, for finite-loss claims, $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$.
+
+Proof. For every finite ancilla $C$ and density $P$ on $R\otimes C$, put $K=(Q^{-1/2}\otimes I_C)P(Q^{-1/2}\otimes I_C)$ and
+
+$$
+F=(X\otimes I_C)(I_E\otimes\sqrt K),\qquad
+F_0=(X_0\otimes I_C)(I_E\otimes\sqrt K).
+$$
+
+The actual common marginal gives $\|F\|_{\rm HS}^2=\|F_0\|_{\rm HS}^2=\operatorname{Tr}K(Q\otimes I_C)=1$. Tensoring Theorem 340.1 with $I_C$ and pairing with $K\succeq0$ yields
+
+$$
+\|F-F_0\|_{\rm HS}^2=\operatorname{Tr}K(\Phi(D^2)\otimes I_C)\le2b,\qquad
+\operatorname{Re}\operatorname{Tr}F_0^*F\ge s.
+$$
+
+Vectorization gives unit purifications of the actual extended-channel outputs $FF^*,F_0F_0^*$. The pure-state trace formula and partial-trace contraction bound their distance by $2\sqrt{1-|\operatorname{Tr}F_0^*F|^2}\le2e$. This covers entangled and singular inputs without factoring $\sqrt K$ or requiring $I_E\otimes K$ to preserve the joint support. Jordan decomposition covers all Hermitian tests; the extra-ancilla test $\left(\begin{smallmatrix}0&Z\\Z^*&0\end{smallmatrix}\right)$ has norm $2\|Z\|_1$, before and after the off-diagonal channel application, and covers arbitrary tests. This proves the full diamond upper.
+
+For sharpness reuse §333's physical flags: for $0<q<1/4$, let $S_\pm=\left(\begin{smallmatrix}q&\pm e\sqrt{q(1-q)}\\\pm e\sqrt{q(1-q)}&1-q\end{smallmatrix}\right)$, $\sigma=(S_+\oplus S_-)/2$ and $A=(\operatorname{diag}(q,1-q)\oplus\operatorname{diag}(q,1-q))/2$. The references are faithful, have actual $Q=\operatorname{diag}(q,1-q)$, the stated spectral pinching, and exact relative norm $e$. For $\rho=(P\oplus P)/2$, $P=|0\rangle\langle0|$, one has $\mathcal R_A(P)=\rho$, and Cayley–Hamilton's $\sqrt S=(S+\sqrt{\det S}I)/\sqrt{1+2\sqrt{\det S}}$ gives
+
+$$
+\|\mathcal R_\sigma(P)-\mathcal R_A(P)\|_1
+=\frac{2e\sqrt{1-q}}{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}}\longrightarrow2e.
+$$
+
+Let $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$, $P_t=(1-t)|0\rangle\langle0|+t|+\rangle\langle+|$ and $\rho_t=(P_t\oplus P_t)/2$. For $0<t<1$ these sources and marginals are faithful, $\Phi(\rho_t)=P_t$ and $[P_t,Q]\ne0$. Channel contraction changes the return difference by at most $4t$. Taking $t=q\downarrow0$ proves faithful noncommuting sharpness and the diamond supremum. At $e=0$ the channels coincide.
+
+The supported-channel convention matters: $R=\operatorname{supp}Q$. On a larger retained space, unrelated trace-preserving completions outside that support are not covered. The canonical reference-reset completions are covered: cross blocks are killed, supported input mass $p$ contributes at most $2ep$, and complementary mass $1-p$ contributes at most $e(1-p)$, since $-eA\preceq\sigma-A\preceq eA$ implies $\|\sigma-A\|_1\le e$. This argument also holds with an ancilla.
+
+At the optional exact endpoint $e=1$, the trivial upper is two and its supremum is two. Mix orthogonal environmental flag groups with weights $1-\eta,\eta$: a faithful $e'<1$ family above and its singular $e=1$ version, with the same $q,Q$. Their pinching is the corresponding direct sum and their relative norm is exactly one. A source wholly in the faithful group with actual rare marginal $P$ is supported in the total reference. Both returns can nevertheless populate both groups. Writing $\Delta_j$ for the normalized group's return difference, orthogonality gives exactly
+
+$$
+\|(1-\eta)\Delta_{e'}\oplus\eta\Delta_1\|_1
+=(1-\eta)\|\Delta_{e'}\|_1+\eta\|\Delta_1\|_1
+\ge(1-\eta)\|\Delta_{e'}\|_1.
+$$
+
+Let $q\downarrow0$, $e'\uparrow1$, $\eta\downarrow0$. This proves the endpoint without a common-support inverse argument or a claim that the singular-group return vanishes. Faithful references cannot have exact $e=1$ in this two-sector class.
+
+## 342. Full-class query transfer with the same physical overlap condition
+
+Use §336's actual canonical dilations, whose output is $(E\otimes R)\otimes E_{\rm copy}$ and which trace out only $E_{\rm copy}$. Their overlap now satisfies, without pairing,
+
+$$
+M=Q^{-1/2}\Phi(X_0X)Q^{-1/2},\qquad \|M\|\le1,\qquad \operatorname{Re}M\succeq sI.
+$$
+
+**Corollary 342.1 (Unrestricted coherent and classical orders).** For all reference pairs in Theorem 340.1 and integers $N\ge1$, every coherent parallel or adaptive $N$-call experiment with arbitrary finite quantum memory and common controls has distance at most $2\min\{1,Ne\}$. The supremum over the full physical class has order $\min\{1,Ne\}$ uniformly for $0<e<1$.
+
+For fresh probes with arbitrary one-call references, immediate finite-outcome measurement of the entire output and reference, and only a classical transcript and hypothesis-independent private seed retained, every common classical-feedback policy with at most $N$ calls obeys
+
+$$
+\|P_1^{(N)}-P_0^{(N)}\|_1\le2\sqrt{1-(1-e^2)^N}.
+$$
+
+The full-class classical-feedback supremum has order $\min\{1,e\sqrt N\}$. For the same fixed-$Q$ asymmetric physical pair of §§337–338, the coherent and classical orders remain respectively $\min\{1,Ne\}$ and $\min\{1,e\sqrt N\}$ for small $e$. These lower bounds are class or explicit-witness statements, not bounds for every pair.
+
+Proof. The complete one-call bound telescopes over channel slots and common CPTP controls to give the coherent upper. At each common classical history and seed, the complete one-call purifications give conditional outcome affinity at least $s$. Factoring the conditional probabilities yields transcript affinity $\mathcal A_N\ge s^N$, including zero-mass histories; averaging over a common seed and discarding it preserves the bound. Classical Cauchy–Schwarz gives $L^1\le2\sqrt{1-\mathcal A_N^2}$. This is precisely §338's proof with Theorem 341.1 replacing its paired prerequisite. Persistent quantum memory or entanglement across probes is outside this classical model.
+
+The lower witnesses need no change: §337's two flag matrices $A_f=\operatorname{diag}(1,4)/15,\operatorname{diag}(1,9)/15$ with upper perturbations $2it/15,-2it/15$ have actual $Q=\operatorname{diag}(2,13)/15$ and $e=|t|$. The physical encoder/decoder gives $\lambda(t)=1+it/(3\sqrt{26})+O(t^2)$; encoded parallel GHZ or sequential coherent memory attains $|\lambda(t)^N-1|$. Truncating calls as in §337 gives the coherent matching order, and $N=\lfloor3\pi\sqrt{26}/t\rfloor$ has $Ne^2\to0$ while distance tends to two. The actual binary measurement in §338 gives probabilities $1/2$ and $1/2+t/3+O(t^2)$; its binomial threshold proves the classical matching order. For the class suprema above a fixed small-$e$ cutoff, the symmetric one-call witnesses give constant lower bounds. All these witnesses belong to the full physical class.
+
+**Corollary 342.2 (Symmetric exact parallel supremum and adaptive order).** Impose the same extra physical condition as §336,
+
+$$
+\Phi([X_0,X])=0\quad\Longleftrightarrow\quad M=M^*.
+$$
+
+Then, over all such retained-rank-two references with arbitrary finite environments,
+
+$$
+\sup_{\rm Hermitian\ overlap}\|\mathcal R_\sigma^{\otimes N}-\mathcal R_A^{\otimes N}\|_\diamond
+=2\sqrt{1-(1-e^2)^N}.
+$$
+
+Every adaptive experiment in this subclass has distance at most
+
+$$
+2\sqrt{1-\bigl[\max\{0,1-N(1-s)\}\bigr]^2},
+$$
+
+and its class supremum has order $\min\{1,e\sqrt N\}$. The adaptive formula is an upper, not an exact optimum.
+
+Proof. Theorem 340.1 and Hermiticity give $sI\preceq M\preceq I$. Thus $M^{\otimes N}\succeq s^NI$ proves the parallel upper. The same physical rare-weight flags satisfy this condition and, by §336's exact orthogonal-flag sum, give $2\sqrt{1-c(q)^{2N}}$ with $c(q)\to s$, proving the supremum. In the purified adaptive argument each overlap change is a matrix element of $M-I$, bounded by $\|M-I\|\le1-s$. The final overlap is at least $\max\{0,1-N(1-s)\}$, proving the upper and the stated order together with the parallel lower. The sufficient environmental-unitary symmetry of §336 remains sufficient without a paired decomposition. The weaker condition $\operatorname{Re}M\succeq sI$ alone does not justify this adaptive estimate; the asymmetric witness rules out dropping Hermiticity.
+
+For any fixed one-call input, including a finite retained reference, the two output states have root fidelity at least $s$. Their iid $N$-copy distance is therefore at most $2\sqrt{1-(1-e^2)^N}$ even with a collective measurement, without the Hermitian-overlap hypothesis. This fixed-input iid assertion is distinct from entangled channel inputs or persistent coherent memory.
+
+## 343. Supplied proof, independent reviews and entropy-loss boundary
+
+The original authoring artifact is the [SSHX research proof](../petz-finite-relative-return-20261205/proof.txt), with the author's [result/provenance receipt](../petz-finite-relative-return-20261205/research-result.json) and supplementary [verification script](../petz-finite-relative-return-20261205/verify.py) and [output](../petz-finite-relative-return-20261205/verification.txt). Its fixed source pins are main `898d7c35838866b83dbbcd50b52fae0b78ba35e8` and Theory `d5927505341dd344fcdfaa698926507354e2c67b`, §§327–334; sharpness is credited to §333.1. The [operational transfer and endpoint clarification](../petz-finite-relative-return-20261205/complete-query-transfer.txt) records the ancillary extension and the orthogonal-flag trace sum. The publishing agent typeset these supplied arguments using the native writing and scoped-ingestion skills, retaining #424's query witnesses and provenance rather than claiming their authorship.
+
+The pre-existing [independent Codex audit](../petz-finite-relative-return-20261205/independent-audit.json) approves the exact proof hash, unequal supports, complete diamond corollary and all stated query transfers. The separate [GPT Pro referee response](../petz-finite-relative-return-20261205/oracle-audit.txt), requested through `oracle/chrono-chatgpt-pro-pool`, accepts the strict theorem and ancillary extension. Its qualification of the optional endpoint is retained verbatim in that artifact; §341 explicitly supplies the stronger orthogonal-flag sum, not an assumption that source support suppresses singular-group returns. Its warning that stronger query bounds require their extra hypotheses is respected by §342's Hermitian condition. No additional reviewer was commissioned. The [byte manifest](../petz-finite-relative-return-20261205/evidence-sha256.json) pins all supplied evidence. [Requests #1363 registration](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7422132583) records this target.
+
+These are repository-derived ordinary mathematical results, not a historical-priority, Lean/kernel, frozen-ledger or official entropy-score acceptance claim. No Lean was run. The actual entropy-loss scores $C(2)$ and $C(3)$ remain open: the sharp comparison is between $\mathcal R_\sigma(P)$ and $\mathcal R_A(P)$, not the source-recovery error divided by $\Delta=D(\rho\|\sigma)-D(P\|Q)$. Any entropy-loss transfer must keep the actual $\rho,P,Q$ and §329.1's noncommuting coherence term; no commuting entropy identity is extended here.
+
+## 追加锚（本行以下为增补区）
