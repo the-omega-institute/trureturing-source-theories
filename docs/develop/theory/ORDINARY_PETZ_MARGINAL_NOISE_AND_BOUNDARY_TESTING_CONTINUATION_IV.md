@@ -3203,3 +3203,155 @@ The supplied [source and label proof](../petz-high-score-collective-obstruction-
 These are repository-derived ordinary mathematical results, using the established physical two-flag sharp-six core and multiscale likelihood mechanism. The supplied authoring and separate Codex/Pro reviews precede this publishing pass; the publishing Codex agent typeset and ingested them with `theory-volume-template` and `codex-theory-ingest`, and checked the stated scope and byte correspondence. No additional agent or reviewer was commissioned. The Pro and Codex reviews retain their actual distinct scopes; no claim of historical novelty, Lean/kernel verification, freezing or official entropy-score acceptance is made. The unconditional score tends to $6/(1+b)$ and reaches every fixed threshold below six. Genuine strict-excess seeds, the exact values of $C(2),C(3)$, and general strict-excess recomputed-benchmark control remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 350. Sharp source tangents and an optimized boundary obstruction
+
+This append follows [#427](https://github.com/the-omega-institute/trureturing-source-theories/pull/427) at `024b84724b7517ec9d3b326d59304662c918406b`, preserves §§344–349, and tests possible strict-excess cores for Corollary 349.1. Throughout, logarithms are natural, the trace norm is unhalved, the channel is the actual partial trace over classical flags, and the score is
+
+$$
+\mathsf S=\frac{\|\rho-\mathcal R_\sigma(P)\|_1^2}{\Delta},\qquad
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+\Delta=D(\rho\|\sigma)-D(P\|Q)>0.
+$$
+
+For positive effects $M_i=\left(\begin{smallmatrix}b_i&c_i\\\overline c_i&d_i\end{smallmatrix}\right)$ summing to $I$, put $f_i=d_i-|c_i|^2/b_i>0$, $Q_\tau=\operatorname{diag}(1-\tau,\tau)$, $B_i=Q_\tau^{1/2}M_iQ_\tau^{1/2}$, and $\sigma=\bigoplus_iB_i$. Actual source blocks $X_i>0$ sum to $P$; set $\rho=\bigoplus_iX_i$. The ordinary return blocks are $K_iPK_i^*$, where $K_i=B_i^{1/2}Q_\tau^{-1/2}$. As $\tau\downarrow0$,
+
+$$
+K_i\longrightarrow K_i^0=
+\begin{pmatrix}\sqrt{b_i}&c_i/\sqrt{b_i}\\0&\sqrt{f_i}\end{pmatrix},\qquad
+\Delta_0=\sum_i\operatorname{Tr}X_i\log X_i-\operatorname{Tr}P\log P
+-\sum_i[(X_i)_{00}\log b_i+(X_i)_{11}\log f_i].
+$$
+
+These are limits of the actual faithful-state quantities. The divergent $\log Q_\tau$ terms cancel by $\sum_iX_i=P$ exactly. On compact positive effect sets, the root error is $O(\sqrt\tau)$ and the logarithm error is $O(\sqrt\tau|\log\tau|)$, by the two-dimensional eigenvalue and square-root formulas.
+
+**Theorem 350.1 (Sharp arbitrary-source tangent at a fixed faithful coherent target).** Fix $P=\left(\begin{smallmatrix}p&h\\h&q\end{smallmatrix}\right)$ with $p+q=1$, $0<h<\sqrt{pq}$; a diagonal unitary covers every nonzero complex target coherence. For arbitrary finitely many weights $a_i>0$, $\sum_i a_i=1$, consider
+
+$$
+M_i(t)=a_iI+t\begin{pmatrix}u_i&w_i\\\overline w_i&v_i\end{pmatrix},\qquad
+X_i(t)=a_iP+tD_i,
+\quad \sum_i u_i=\sum_i v_i=\sum_i w_i=0,\quad\sum_iD_i=0.
+$$
+
+The $D_i$ are arbitrary Hermitian source tangents and $w_i$ arbitrary complex coherences. Among directions with nonzero quadratic loss, the sharp score coefficient, in the order $\tau\downarrow0$ followed by $t\to0$ with $P$ fixed, is
+
+$$
+C_{\rm loc}(P)=2+4q+4h^2/q=6-4\det(P)/P_{11}<6.
+$$
+
+Proof. Write $\mathcal K_P(T)=\int_0^1P^sTP^{1-s}\,ds$, $\mathcal T_P=\mathcal K_P^{-1}$, $A_i=\operatorname{diag}(u_i,v_i)$ and $W_i=\left(\begin{smallmatrix}0&w_i\\0&0\end{smallmatrix}\right)$. Direct expansion of the actual collapsed loss and return gives
+
+$$
+\Delta_0(t)=\frac{t^2}{2}\sum_i\mathcal Q_i/a_i+O(t^3),\quad
+\mathcal Q_i=\operatorname{Tr}D_i\mathcal T_P(D_i)-2\operatorname{Tr}D_iA_i
++\operatorname{Tr}PA_i^2+2q|w_i|^2,\qquad
+E_i=D_i-(A_iP+PA_i)/2-W_iP-PW_i^*.
+$$
+
+For one flag complete the square using $Z=D-\mathcal K_P(A)$ and $A=\alpha I+dF$, $F=|0\rangle\langle0|$. With $\nu=\operatorname{Tr}PF-\operatorname{Tr}F\mathcal K_P(F)>0$, the exact dual quadratic optimization is
+
+$$
+\sup\frac{(\operatorname{Tr}HE)^2}{\mathcal Q}
+=\operatorname{Tr}H\mathcal K_P(H)
++\frac{[\operatorname{Tr}H(\mathcal K_P(F)-(FP+PF)/2)]^2}{\nu}
++\frac2q|(PH)_{10}|^2.
+$$
+
+Diagonalizing $P$, put $r=\sqrt{4h^2+(p-q)^2}$ and $\theta=r/\operatorname{atanh}r\le1$. For $H=n_xX+n_yY+n_zZ$, the dual expression becomes
+
+$$
+n_x^2+n_z^2+\frac2q(qn_x+hn_z)^2+(\theta+2q)n_y^2.
+$$
+
+Its largest eigenvalue is $1+2(q^2+h^2)/q=C_{\rm loc}/2$; the identity contraction gives the smaller value $1+2h^2/q$. These exhaust the extreme Hermitian contractions. Trace-norm duality and weighted Cauchy–Schwarz therefore give $(\sum_i\|E_i\|_1)^2\le(C_{\rm loc}/2)\sum_i\mathcal Q_i/a_i$.
+
+For sharpness use two weights $1/2$ and opposite tangents $(u,v,w,D)$, where $d_P=pq-h^2$, $R^2=q^2+h^2$, $S=1+2R^2/q$, and
+
+$$
+u=q(p-q)-2h^2,\quad v=0,\quad w=-hR^2/q,\quad
+D=d_P\begin{pmatrix}p-q&h\\h&0\end{pmatrix}.
+$$
+
+Then $\mathcal Q=h^2R^2S$, $E=\left(\begin{smallmatrix}h^2S&hqS/2\\hqS/2&0\end{smallmatrix}\right)$ and $\|E\|_1=hRS$, giving $2\|E\|_1^2/\mathcal Q=C_{\rm loc}$. All blocks are positive for sufficiently small $|t|$, with exact marginals. A zero quadratic loss forces zero first-order error; no higher-order ratio follows by dividing by zero. The assertion is nonuniform as $h\to0$ or $P$ degenerates.
+
+**Theorem 350.2 (Exact optimization of the two-parameter boundary family).** Let $a=1/2$, $0<e\le1/8$, $0<k<1$, $g,v\in\mathbb R$, $q=1-p$, $h=k\sqrt{pq}$ and $P_p=\left(\begin{smallmatrix}p&h\\h&q\end{smallmatrix}\right)$. For $j=\pm1$ put
+
+$$
+b_j=a-je,\quad t_j=a+jk\sqrt p\,v,\quad
+M_j=\begin{pmatrix}b_j&-jk\sqrt p\,g\\-jk\sqrt p\,g&a\end{pmatrix},\qquad
+X_j=\begin{pmatrix}p[k^2t_j+(1-k^2)b_j]&ht_j\\ht_j&qt_j\end{pmatrix}.
+$$
+
+For sufficiently small $p>0$ these are actual positive effects and sources: $\sum_jM_j=I$, $\sum_jX_j=P_p$, $\det P_p=(1-k^2)pq$, $\det M_j=ab_j-k^2pg^2$ and $\det X_j=(1-k^2)pqb_jt_j$. With the faithful reference above, define $R_e(g,v)=\lim_{p\downarrow0}\lim_{\tau\downarrow0}\mathsf S$. Then
+
+$$
+\sup_{g,v\in\mathbb R}R_e(g,v)=C_{\rm sym}(e)
+=2(1+s)+\frac{2(1-s)}{-\log s}<6,\qquad s=\sqrt{1-4e^2},
+$$
+
+$$
+C_{\rm sym}(e)=6-6e^2-\tfrac{20}{3}e^4+O(e^6).
+$$
+
+Proof. Set $D_e=-\log(1-4e^2)/2$, $V_e=\sum_jb_j^{-1}$, $A_j=a-\sqrt{ab_j}$, $B'_j=j\sqrt{a/b_j}$ and $d_j=A_j+gB'_j$. Expanding the actual source and target eigenvalues in $\Delta_0$ cancels all $p\log p$ terms and gives $\Delta_0=k^2p(D_e+V_eg^2+2v^2)+o(p)$. Each error block divided by $k\sqrt p$ tends to $\left(\begin{smallmatrix}0&d_j\\d_j&jv\end{smallmatrix}\right)$. Consequently
+
+$$
+R_e(g,v)=\frac{[\sqrt{v^2+4d_+^2}+\sqrt{v^2+4d_-^2}]^2}{D_e+V_eg^2+2v^2}.
+$$
+
+The corrected support identity uses the common term $v(z_++z_-)$:
+
+$$
+\sup_{g,v}R_e(g,v)=\sup_{x_j^2+z_j^2\le1}
+\left\{\frac{4(x\cdot A)^2}{D_e}+\frac{4(x\cdot B')^2}{V_e}
++\frac{(z_++z_-)^2}{2}\right\}.
+$$
+
+Indeed each square root is the support of $(2d_j,v)$, followed by scalar Cauchy–Schwarz in $(1,g,v)$. For $M=4AA^T/D_e+4B'(B')^T/V_e$, one has $M_{+-}<0$ and $M_{++},M_{--}\ge1$. The latter follows from $M_{++}\ge1+2e$, $M_{--}\ge1-2e+3/8$; use $D_e\le(32/15)e^2$ and $(\sqrt{a+e}+\sqrt a)^2\le5/2$. Since $(z_++z_-)^2/2\le2-x_+^2-x_-^2$, the support objective is at most $M_{++}+M_{--}-2M_{+-}$, attained by $x=(1,-1)$, $z=(0,0)$.
+
+Write $\beta=\sqrt a(\sqrt{a+e}-\sqrt{a-e})$ and $W=\sqrt a(b_+^{-1/2}+b_-^{-1/2})$. The maximum is $4(\beta^2/D_e+W^2/V_e)$, attained at $v_*=0$, $g_*=WD_e/(\beta V_e)=e-e^3+O(e^5)$. Now $\beta^2=(1-s)/2$, $W^2/V_e=(1+s)/2$ and $D_e=-\log s>1-s$, proving the exact value, strict bound and series. The optimization is over both parameters of this specified family, not over all physical qubit sources.
+
+**Proposition 350.3 (Faithful simultaneous path and signed next correction).** In Theorem 350.2 set $p=e^8$, $\tau=e^{40}$, $k=1/\sqrt2$, $g=e$, $v=0$. For every sufficiently small finite $e>0$, $\rho,\sigma,P,Q$ are faithful, $\Delta>0$, their marginals are exact, and their actual score satisfies
+
+$$
+\mathsf S=6-6e^2+o(e^2)<6.
+$$
+
+More generally, for every fixed $0<k<1$ and finite $K$, on the same scales this family obeys uniformly over $|g(e)|+|v(e)|\le Ke$,
+
+$$
+\mathsf S\le C_{\rm sym}(e)+o_K(e^2)=6-6e^2+o_K(e^2)<6.
+$$
+
+Proof. On the explicit path $X_j=\left(\begin{smallmatrix}p(a-je/2)&ah\\ah&aq\end{smallmatrix}\right)$, so $\det X_j=pqb_j/4>0$ and $\det M_j=ab_j-pe^2/2>0$. Let
+
+$$
+J(e)=D_e+\frac{4e^2}{1-4e^2},\qquad
+T(e)=\sqrt a\left[\frac{a+2e}{\sqrt{a+e}}-\frac{a-2e}{\sqrt{a-e}}\right].
+$$
+
+The positive eigenvalues vanishing with $p$ are uniformly comparable to $p$; their entropy expansions give $\Delta_0=(p/2)J(e)+O(p^2|\log p|)$. The opposite-sign off-diagonal errors and $O(p)$ diagonal errors give $N_0=\sqrt{2p}\,T(e)+O(p)$. Hence
+
+$$
+\frac{N_0^2}{\Delta_0}=\frac{4T(e)^2}{J(e)}
++O\left(\frac{\sqrt p}{e}+\frac p{e^2}+\frac{p|\log p|}{e^2}\right),\qquad
+\frac{4T(e)^2}{J(e)}=6-6e^2-8e^4+O(e^6).
+$$
+
+The compact-effect collapse errors satisfy $|\Delta_\tau-\Delta_0|=O(\sqrt\tau|\log\tau|)$ and $|N_\tau-N_0|=O(\sqrt\tau)$. At the chosen scales the score error is $O(e^3)+O(e^6|\log e|)+O(e^{10}|\log e|)=o(e^2)$, and the loss is positive. The displayed $e^4$ term belongs to the scalar collapsed expression; the physical-path conclusion claimed here is only through $o(e^2)$.
+
+For controlled $g,v$, uniformly in each fixed $K$, the entropy remainder is $O_K(p^{3/2}e+p^2|\log p|)$ and the norm remainder is $O_K(p)$. Since $D_e+V_eg^2+2v^2\ge2e^2$, these give
+
+$$
+\mathsf S=R_e(g,v)+O_K\left(\frac{\sqrt p}{e}
++\frac{p|\log p|}{e^2}+\frac{\sqrt\tau|\log\tau|}{pe^2}\right)
+=R_e(g,v)+o_K(e^2).
+$$
+
+Apply Theorem 350.2. This does not control unbounded $g/e,v/e$, other joint degeneration rates, or vanishing flag weights.
+
+The [complete supplied proof](../petz-strict-excess-hierarchy-20261205/proof.txt) contains the eigenvalue expansions and exact tangent identities. Its [GPT Pro audit](../petz-strict-excess-hierarchy-20261205/oracle-audit.txt) approves the conclusions after one correction: the support identity must use $v(z_++z_-)$; the supplied proof and this append contain that correction, with the same attained optimizer. The [symbolic check](../petz-strict-excess-hierarchy-20261205/check.py) and [output](../petz-strict-excess-hierarchy-20261205/check-output.txt) check determinants, marginal identities, the tangent optimizer and scalar series. Their floating-point replays are exploratory, not outward-rounded certificates. The [byte manifest](../petz-strict-excess-hierarchy-20261205/evidence-sha256.json) pins the inputs. [Requests #1363 registration](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7424104405) records this increment.
+
+These repository-derived ordinary results extend the supplied matched-state sharp-six and physical-fiber predecessors; those results and the pure-target theorem are not claimed as new. The supplied proof and Pro review preceded this publishing pass; the publishing Codex agent typeset and ingested the append using `theory-volume-template` and `codex-theory-ingest`, without commissioning another agent or reviewer. No Lean/kernel verification, freezing or official score acceptance is asserted. No strict score above six or universal coefficient-six bound is proved. The original problem still concerns arbitrary finite physical environments/channels, actual source and reference marginals, ordinary Petz recovery and positive Umegaki loss. Nonclassical environments, other nonlinear families, general strict-excess seeds for §349, and the exact unrestricted coefficients remain open.
+
+## 追加锚（本行以下为增补区）

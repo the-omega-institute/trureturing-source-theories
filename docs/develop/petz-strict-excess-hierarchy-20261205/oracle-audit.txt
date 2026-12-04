@@ -1,0 +1,232 @@
+Referee verdictMain mathematical conclusions survive One exact identity needs correctionI find one genuine algebraic error in the presentation, at equation (3.4): the sign of the common source-weight support variable is wrong. Importantly, this error does not change the optimized boundary maximum or the subsequent strict inequality, because the corrected expression satisfies the same upper bound and attains equality at the stated optimizer.After independently checking the tangent quadratic optimization, the boundary optimization, the entropy and trace-norm asymptotics, and the simultaneous faithful-state construction, I find no further fatal mathematical gap.My verdict is therefore:(A): approve, including sharpness against arbitrary flag-source tangents.(B): approve after correcting (3.4); the global optimization over  $g,v\in\mathbb R$  is valid.(C): approve, subject to the stated asymptotic scope.(C'): approve, with its fixed- $K$ , specified-rate restrictions.Global physical coefficient-six inequality: unresolved.Here is the detailed audit.1. Earliest error: the support variable in (3.4)The identity used for each square root is
+$$\sqrt{v^2+4d_j^2}
+=
+\sup_{x_j^2+z_j^2\leq1}
+(2x_jd_j+vz_j).$$
+Applying it to both flags gives
+$$\begin{aligned}
+&\sqrt{v^2+4d_+^2}+
+\sqrt{v^2+4d_-^2}\\
+&=\sup_{\substack{x_j^2+z_j^2\leq1\\j=\pm}}
+\left[
+2x_+d_++2x_-d_-
++v(z_++z_-)
+\right].
+\end{aligned}$$
+The same  $v$  occurs in both square roots. Consequently, the correct optimized expression is
+$$\boxed{
+\sup_{g,v}R_e(g,v)
+=
+\sup_{x_j^2+z_j^2\leq1}
+\left\{
+\frac{4(x\cdot A)^2}{D_e}
++\frac{4(x\cdot B')^2}{V_e}
++\frac{(z_++z_-)^2}{2}
+\right\}.
+}
+\tag{R}$$
+The submitted expression has  $z_+-z_-$  instead.This is an actual identity error, not merely a notation issue.However, it is harmless for the claimed maximum. Indeed,
+$$\frac{(z_++z_-)^2}{2}
+\leq z_+^2+z_-^2
+\leq 2-x_+^2-x_-^2.$$
+The same estimate holds for the difference expression.Thus, with
+$$M=\frac{4AA^T}{D_e}+
+\frac{4B'(B')^T}{V_e},$$
+the corrected support formula gives
+$$\begin{aligned}
+\text{objective}
+&\leq 2+x^T(M-I)x\\
+&\leq
+M_{++}+M_{--}+2|M_{+-}|\\
+&=M_{++}+M_{--}-2M_{+-},
+\end{aligned}$$
+where the last equality uses  $M_{+-}<0$ .The proposed equality point
+$$x_+=1,\qquad x_-=-1,\qquad z_+=z_-=0$$
+is still admissible and attains the upper bound.Therefore the sign error in (3.4) does not invalidate (3.5) or (3.6).It should nevertheless be corrected before publication.2. Audit of the arbitrary-source tangent optimizationThis is the most important part of (A). I checked the optimization independently rather than relying on the proposed final coefficient.Write
+$$P=\begin{pmatrix}p&h\\h&q\end{pmatrix},
+\qquad
+pq-h^2>0,$$
+and let  $K_P$  be the logarithmic-mean operator.The quadratic form is
+$$Q(D,A,w)=
+\operatorname{Tr}DT_P(D)
+-2\operatorname{Tr}DA
++\operatorname{Tr}PA^2
++2q|w|^2.$$
+Completing the square with
+$$Z=D-K_P(A)$$
+indeed gives
+$$Q=
+\operatorname{Tr}ZT_P(Z)
++\operatorname{Tr}PA^2
+-\operatorname{Tr}AK_P(A)
++2q|w|^2.$$
+This is the correct completion. In particular, the logarithmic-mean operator is not being replaced by a scalar approximation.The scalar part of  $A$  contributes zero to the last two nontrivial diagonal terms. Thus it suffices to take
+$$A=\alpha I+dF,\qquad F=|0\rangle\langle0|.$$
+The remaining diagonal quadratic coefficient is
+$$\nu=\operatorname{Tr}PF-\operatorname{Tr}FK_P(F).$$
+The claimed expression
+$$\nu=\frac{(1-\theta)n_x^2}{4}$$
+is correct, where
+$$\theta=\frac{r}{\operatorname{atanh}r},
+\quad
+r=\sqrt{4h^2+(p-q)^2},
+\quad
+n_x=\frac{2h}{r}.$$
+In particular,  $\nu>0$  for the noncommuting target under consideration.The reference-coherence optimization is also correct. For
+$$W=\begin{pmatrix}0&w\\0&0\end{pmatrix},$$
+the linear functional is
+$$\operatorname{Tr}H(WP+PW^*)
+=2\operatorname{Re}((PH)_{10}w).$$
+Optimizing against  $2q|w|^2$  gives
+$$\frac{2}{q}|(PH)_{10}|^2.$$
+There is no missing factor of two here.Independent check of the resulting operator normFor traceless Hermitian
+$$H=n_xX+n_yY+n_zZ,$$
+the first two optimized contributions reduce to
+$$n_x^2+n_z^2+\theta n_y^2.$$
+The complex-coherence contribution is
+$$\frac{2}{q}
+\left((qn_x+hn_z)^2+q^2n_y^2\right).$$
+Hence the complete expression is
+$$n_x^2+n_z^2+
+\frac{2}{q}(qn_x+hn_z)^2
++(\theta+2q)n_y^2.$$
+The largest eigenvalue of the  $xz$  block is
+$$1+\frac{2(q^2+h^2)}q.$$
+The  $y$ -eigenvalue is  $\theta+2q$ , which cannot exceed it because  $\theta\leq1$ .The identity test  $H=I$  gives a smaller value, so the trace-norm dual optimization is correctly exhausted by the traceless Hermitian unitaries.Consequently,
+$$\boxed{
+C_{\rm loc}(P)
+=2+4q+\frac{4h^2}{q}
+=6-\frac{4(pq-h^2)}q.
+}$$
+This establishes the strict inequality at every fixed faithful noncommuting target.Sharpness and source constraintsI also checked the proposed two-flag realization.With opposite tangents on two flags, the exact marginal constraint is
+$$D_++D_-=0,
+\qquad
+A_++A_-=0.$$
+The proposed choice satisfies these conditions. The quadratic and norm calculations give
+$$Q=h^2R^2S,
+\qquad
+\|E\|_1=hRS,$$
+where
+$$R^2=q^2+h^2,\qquad
+S=1+\frac{2R^2}{q}.$$
+Thus
+$$\frac{2\|E\|_1^2}{Q}=2S=C_{\rm loc}(P).$$
+This is genuine equality, not merely an approximation to the optimal tangent direction.The positive base effects and source blocks remain positive for sufficiently small tangent amplitude. The exact source marginal is maintained throughout.Conclusion on (A): the optimization covers arbitrary Hermitian source tangents and complex reference coherences. I find no omitted tangent direction or incorrect inverse logarithmic-mean factor.3. Audit of the full boundary maximizationThe boundary family has
+$$b_\pm=a\mp e,$$
+and
+$$A_\pm=a-\sqrt{ab_\pm},
+\qquad
+B'_\pm=\pm\sqrt{\frac a{b_\pm}}.$$
+The signs are important:
+$$A_+>0,\quad A_-<0,\qquad
+B'_+>0,\quad B'_-<0.$$
+Therefore
+$$M_{+-}
+=
+\frac{4A_+A_-}{D_e}
++\frac{4B'_+B'_-}{V_e}<0.$$
+The diagonal estimates in the argument are valid:
+$$M_{++}\geq1+2e,$$
+and
+$$M_{--}\geq1-2e+\frac38>1.$$
+For the second estimate, the relevant bounds are
+$$D_e\leq\frac{32}{15}e^2$$
+and
+$$(\sqrt{a+e}+\sqrt a)^2
+\leq4(a+e)\leq\frac52.$$
+They imply
+$$\frac{4A_-^2}{D_e}\geq\frac38.$$
+Thus the strict positivity needed in the global support bound is justified.Equality parametersAt the maximizing support point,
+$$x=(1,-1),\qquad z=(0,0),$$
+the parameter optimization reduces to
+$$\sup_g
+\frac{4(\beta+gW)^2}{D_e+V_eg^2}.$$
+Cauchy--Schwarz gives the exact maximum
+$$4\left(\frac{\beta^2}{D_e}
++\frac{W^2}{V_e}\right),$$
+attained at
+$$v_*=0,\qquad
+g_*=\frac{WD_e}{\beta V_e}.$$
+The sign of  $g_*$  is positive. This agrees with the actual signs of  $A$  and  $B'$ .The elementary identities
+$$\beta^2=\frac{1-s}{2},
+\qquad
+\frac{W^2}{V_e}=\frac{1+s}{2},
+\qquad
+D_e=-\log s$$
+then give
+$$\boxed{
+C_{\rm sym}(e)=
+2(1+s)+\frac{2(1-s)}{-\log s}.
+}$$
+Finally,
+$$-\log s>1-s$$
+for  $0<s<1$ , so
+$$C_{\rm sym}(e)<6.$$
+The expansion is also correct:
+$$\boxed{
+C_{\rm sym}(e)
+=6-6e^2-\frac{20}{3}e^4+O(e^6).
+}$$
+This is a genuinely global optimization over all real  $g,v$ , not just a stationary-point calculation.One qualification is essential: it is global over the two parameters of (3.1), not over all physical source blocks or all possible reference effects.4. Actual physical loss and faithful-state constraintsThis part is particularly important because a formal limiting functional would not suffice.The construction preserves
+$$\sum_j M_j=I,\qquad
+\sum_j X_j=P_p$$
+exactly.The determinants are
+$$\det P_p=(1-k^2)pq,$$
+
+$$\det M_j=ab_j-k^2pg^2,$$
+and
+$$\det X_j=(1-k^2)pqb_jt_j.$$
+For every fixed  $e>0$ , and sufficiently small positive  $p$ , all these quantities are strictly positive.For the explicit path,
+$$p=e^8,\qquad
+\tau=e^{40},\qquad
+k=\frac1{\sqrt2},\qquad
+g=e,\qquad v=0,$$
+this verifies faithfulness at every sufficiently small finite  $e>0$ .In particular, the construction does not rely on substituting a pure target or a rank-one reference into the finite-dimensional Petz formula.Entropy expansionI independently checked the scalar coefficient.For the explicit path,
+$$J(e)=
+-\frac12\log(1-4e^2)
++\frac{4e^2}{1-4e^2}.$$
+Its expansion is
+$$J(e)=6e^2+20e^4+\frac{224}{3}e^6+O(e^8).$$
+The collapsed-reference loss is
+$$\Delta_0=\frac p2J(e)+O(p^2|\log p|).$$
+The cancellation of the  $p\log p$  terms is justified by the actual eigenvalue expansions: both the source and target small eigenvalues are positive constant multiples of  $p$ .The denominator is therefore strictly positive for sufficiently small  $e$ .Trace-norm expansionThe off-diagonal block errors have opposite signs, and their absolute values sum to the proposed  $T(e)$ .I obtain
+$$T(e)=3e+\frac72e^3+\frac{77}{8}e^5+O(e^7).$$
+Thus
+$$\frac{4T(e)^2}{J(e)}
+=
+6-6e^2-8e^4+O(e^6).$$
+This independently confirms the claimed coefficient  $-6$  in (C).The diagonal errors are  $O(p)$ . Their effect on the trace norm is bounded by  $O(p)$  using the trace-norm triangle inequality. This is sufficient at the selected scales.5. Audit of the collapse-rate estimatesThe order of limits is handled correctly.The effects remain in a fixed compact subset of positive matrices. Therefore the uniform estimates
+$$\|\log B_j-\log Q_\tau-
+\operatorname{diag}(\log b_j,\log f_j)\|
+=O(\sqrt\tau|\log\tau|)$$
+and
+$$\|K_j-K_j^0\|=O(\sqrt\tau)$$
+are applicable.For  $p=e^8,\tau=e^{40}$ ,
+$$\sqrt\tau=e^{20}.$$
+The leading loss has size
+$$\Delta_0\asymp pe^2=e^{10},$$
+and the leading trace norm has size
+$$N_0\asymp\sqrt p\,e=e^5.$$
+Consequently, the reference-collapse errors are sufficiently small relative to both quantities.The source-expansion errors are also sufficiently small:
+$$\frac{\sqrt p}{e}=e^3,
+\qquad
+\frac{p|\log p|}{e^2}
+=O(e^6|\log e|).$$
+Both are  $o(e^2)$ .This verifies the essential point: the negative  $e^2$  correction is not overwhelmed by exchanging the collapse and target-boundary limits.Uniform controlled perturbationsFor fixed  $K$ , with
+$$|g(e)|+|v(e)|\leq Ke,$$
+the small eigenvalues remain bounded above and below by positive constant multiples of  $p$ , uniformly in the permitted parameters.The entropy remainder
+$$O_K(p^{3/2}e+p^2|\log p|)$$
+is sufficient. After division by the leading loss, it contributes  $o_K(e^2)$  to the score.The norm remainder  $O_K(p)$  likewise contributes only  $O_K(e^3)$  at the score level.The collapse error is smaller still.Thus the asserted uniform estimate
+$$\operatorname{score}_\tau
+=R_e(g(e),v(e))+o_K(e^2)$$
+is consistent with the actual scales.Combining this with the global two-parameter maximum proves
+$$\boxed{
+\operatorname{score}_\tau
+\leq6-6e^2+o_K(e^2)<6.
+}$$
+The fixed- $K$  qualification cannot be dropped: this proof does not control  $g/e$  or  $v/e$  when those quantities become unbounded.6. What the result does and does not establishThere is an important distinction between the local coefficient and the boundary correction.For the boundary scaling
+$$h=k\sqrt{pq},\qquad p\longrightarrow0,$$
+the fixed-target tangent coefficient becomes
+$$C_{\rm loc}(P)
+=6-4(1-k^2)p.$$
+This approaches six as the target approaches purity.It does not by itself prove the negative correction  $-6e^2$ , because here  $p=e^8$ , much smaller than  $e^2$ .That correction comes from the separate, finite boundary-family optimization and its controlled simultaneous-limit analysis.This distinction is mathematically sound and should be preserved in any subsequent presentation.The global coefficient-six problem has substantially larger quantifiers:arbitrary finite-dimensional environments;arbitrary physical partial-trace channels;arbitrary faithful input and reference states;the actual source marginal;ordinary Petz recovery;positive Umegaki relative-entropy loss.Nothing in (A)–(C') proves or disproves that universal inequality.Final referee assessmentClaimVerdictReason(1.2)–(1.4), physical collapseApproveCorrect square-root and entropy limits(2.2)–(2.6), tangent optimizationApproveCorrect quadratic completion and dual optimization(2.7), sharp coefficientApproveCorrect largest eigenvalue(2.8), equality realizationApproveExact feasible two-flag tangents(3.4)Correct required $z_++z_-$ , not  $z_+-z_-$ (3.5)–(3.6)ApproveStill sharp with corrected support identity(4.2)–(4.4)ApproveActual loss and norm controlled at stated rates(4.5)–(4.7)ApproveUniform for each fixed finite  $K$ Universal physical  $C(2)$ OpenNot established by this familyNo fatal obstruction foundMy recommendation: retain the mathematical result, correct equation (3.4), and explicitly state that the global support optimization is over the two parameters  $g,v$  in the specified physical family. Do not describe it as a global theorem for ordinary Petz recovery.The strongest new mathematical contribution is the combination of (i) sharp arbitrary-source tangent optimization at fixed faithful targets and (ii) a globally optimized, explicitly faithful boundary family whose actual finite-parameter score has a rigorously negative next correction. Those are substantive obstructions to the proposed strict-excess hierarchy, without settling global  $C(2)$ .

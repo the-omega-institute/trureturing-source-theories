@@ -1,0 +1,548 @@
+Ordinary Petz at retained rank two: sharp source-tangent and optimized
+boundary obstructions to the strict-excess hierarchy
+2026-12-05. Ordinary finite-dimensional proof; no builds or formalization.
+
+RESULT AND ORIGINAL SCOPE
+
+The unrestricted physical coefficient-six inequality is NOT proved here,
+and no physical score above six is claimed. Two rigorous obstructions to
+the proposed hierarchy are proved instead:
+
+(A) In the collapsed-reference flag model, at EVERY fixed faithful,
+noncommuting qubit target P, the sharp second-variation coefficient,
+allowing arbitrary Hermitian source tangents within the exact marginal
+fiber and complex reference coherences, is
+
+               C_loc(P) = 6 - 4 det(P)/P_11 < 6.             (A)
+
+The number of classical flags and their positive base weights are
+arbitrary. The order for this local assertion is tau -> 0 and then the
+perturbation amplitude -> 0, with P fixed. Equality in this tangent
+optimization has an explicit two-flag realization.
+
+(B) An enlarged, exactly physical two-flag boundary family permits a
+faithful target P to tend to a pure state, an arbitrary recovery coupling
+g, and an independent source-weight perturbation v inside the exact
+marginal fiber. For symmetric diagonal reference perturbations of size e,
+0 < e <= 1/8, its FULL optimized boundary coefficient is exactly
+
+  C_sym(e) = 2(1+s) + 2(1-s)/(-log s),
+  s = sqrt(1-4e^2),
+  C_sym(e) < 6,
+  C_sym(e) = 6 - 6e^2 - (20/3)e^4 + O(e^6).               (B)
+
+Thus optimization of these two source/recovery parameters cannot reverse
+the negative next correction in this boundary model. This statement is
+not just a test at one numerical choice of g or v.
+
+(C) A completely explicit simultaneous path uses
+
+  p=e^8, tau=e^40, k=1/sqrt(2), g=e, v=0.
+
+Both rho and sigma, and both retained states P and Q, are faithful at
+EVERY sufficiently small finite e>0. Their ACTUAL ordinary Petz score is
+
+  ||rho - R_sigma(P)||_1^2 / Delta
+                   = 6 - 6e^2 + o(e^2),  Delta>0.         (C)
+
+More generally, on these same joint scales and with fixed 0<k<1,
+EVERY family (3.1) with |g(e)|+|v(e)|<=K e obeys, uniformly for each
+fixed finite K,
+
+  score <= C_sym(e)+o_K(e^2)=6-6e^2+o_K(e^2)<6.          (C')
+
+Thus the negative correction survives all such bounded source/coupling
+choices in this exact model. These are asymptotic theorems with strict
+signs for sufficiently small e, not floating-point certificates for
+specified finite e.
+
+All statements use natural logarithms and the unhalved trace norm. The
+channel is the actual partial trace over a finite classical flag space.
+In every construction below P=Tr_E rho and Q=Tr_E sigma exactly. Q has
+rank two at every finite parameter. These obstructions leave general
+non-classical environments, other nonlinear families, and critical
+relative rates of degeneration unclassified.
+
+BASELINES AND ATTRIBUTION
+
+The requested read-only baseline identifiers are
+  main   2db7e6adc298dd5d0575c9b64b2df3756672ae3f
+  Theory 83359950ec20b4fba56397e56bafc283906e3a7b.
+No Git command or repository operation was performed. These identifiers
+record the requested comparison baseline, not an independently queried
+checkout identity. This argument uses the supplied local predecessors
+and is self-contained in finite-dimensional ordinary mathematics.
+
+The principal predecessor actually read is
+  ../petz-matched-gibbs-sharp-six-hierarchical-proof.txt.
+It establishes the matched-state tangent coefficient
+3+sqrt(1+8r) for a fixed pure retained direction (1-r,r), after tau -> 0,
+and then obtains faithful examples by continuity. It reaches six but
+provides neither a strict excess nor a joint-limit next correction.
+
+Also read:
+  ../next-petz-direct-gibbs-trace-20261205/proof.txt,
+  ../petz-retained-qubit-decisive-20261121/retained_qubit_proof.txt,
+  ../petz-pure-retained-sharp-six-next-proof.txt,
+  ../petz-global-marginal-gibbs-modular-hessian-proof.txt.
+The direct-Gibbs predecessor's exact physical-fiber dual and its warning
+against treating an unmatched Gibbs comparator as the source are fully
+respected. Its dual characterization is not being claimed as new. The
+pure-target sharp-six theorem is also pre-existing; the proofs below do
+not use it to assert an upper bound for faithful targets.
+
+The new comparison is explicit: (A) optimizes arbitrary flag-diagonal
+source tangents at fixed faithful P; (B) optimizes a finite boundary
+family rather than only its second variation; (C) supplies simultaneous
+rates and a signed next correction with exact rho, P and Delta.
+
+1. THE PHYSICAL COLLAPSED-REFERENCE MODEL
+
+Write retained coordinates as 0,1. Let Q_tau=diag(1-tau,tau), and let
+positive two-by-two flag effects M_i=[[b_i,c_i],[conj(c_i),d_i]] sum to I.
+Set
+
+  B_i(tau)=sqrt(Q_tau) M_i sqrt(Q_tau),
+  sigma_tau=direct-sum_i B_i(tau),
+  f_i=d_i-|c_i|^2/b_i > 0.
+
+For ANY positive flag source blocks X_i summing to a density matrix P,
+rho=direct-sum_i X_i is physical with that exact marginal. Its genuine
+ordinary Petz blocks and loss are
+
+  Y_i(tau)=K_i(tau) P K_i(tau)^*,
+  K_i(tau)=sqrt(B_i(tau)) Q_tau^(-1/2),
+  Delta_tau=sum_i Tr X_i(log X_i-log B_i(tau))
+                            -Tr P(log P-log Q_tau).       (1.1)
+
+These formulas concern the actual rho, not a comparator.
+For fixed positive effects, the two-by-two eigenvalue and square-root
+formulas give
+
+  log B_i(tau)-log Q_tau -> diag(log b_i,log f_i),
+  K_i(tau) -> K_i^0=[[sqrt(b_i),c_i/sqrt(b_i)],
+                    [0,sqrt(f_i)]].                       (1.2)
+
+Indeed the eigenvalues are b_i+O(tau) and tau f_i+O(tau^2),
+and the high projection differs from |0><0| by O(sqrt(tau)).
+The multiplying logarithmic gap grows only as |log tau|. Alternatively
+the root identity sqrt(B)=(B+sqrt(det B)I)/sqrt(Tr B+2sqrt(det B))
+gives the second formula directly. Uniformly on any compact subset of
+positive effects with b_i and f_i bounded away from zero, the errors in
+(1.2) are bounded respectively by
+
+             O(sqrt(tau)|log tau|), O(sqrt(tau)).          (1.3)
+
+The eigenvalue errors and projection estimates just given are uniform
+there; the root formula also has a uniformly positive denominator.
+
+As a result the exact limiting loss is
+
+  Delta_0=sum_i Tr X_i log X_i -Tr P log P
+            -sum_i [(X_i)_00 log b_i+(X_i)_11 log f_i].   (1.4)
+
+The divergent log Q terms canceled using sum X_i=P EXACTLY. The limiting
+norm is that of direct-sum_i (X_i-K_i^0 P (K_i^0)^*). Formula (1.4) is
+only a limit of the physical losses at tau>0, not a new problem with a
+rank-one Q.
+
+2. SHARP TANGENT WITH ARBITRARY SOURCES IN THE FLAG FIBER
+
+Fix P=[[p,h],[h,q]], p+q=1, p,q>0, 0<h<sqrt(pq). A diagonal unitary
+makes any nonzero qubit coherence real and positive, without restricting
+the allowed complex reference perturbations. Let a_i>0 sum to one, and
+put, with real u_i,v_i and complex w_i,
+
+  M_i(t)=a_i I+t[[u_i,w_i],[conj(w_i),v_i]],
+  X_i(t)=a_i P+t D_i,
+  sum_i u_i=sum_i v_i=sum_i w_i=0, sum_i D_i=0.           (2.1)
+
+The D_i are arbitrary Hermitian matrices. All states/effects are positive
+for sufficiently small |t|; (2.1) preserves the actual marginals for all
+t. Define the positive logarithmic-mean map
+
+  K_P(T)=integral_0^1 P^s T P^(1-s) ds,
+  T_P=K_P^(-1)=D log_P,
+  A_i=diag(u_i,v_i), W_i=[[0,w_i],[0,0]].
+
+Taylor expansion of (1.4), using the Hessian of Tr X log X, gives
+
+  Delta_0(t)=(t^2/2) sum_i Q_i/a_i+O(t^3),
+  Q_i=Tr D_i T_P(D_i)-2Tr D_i A_i+Tr P A_i^2+2q|w_i|^2.
+                                                               (2.2)
+The first derivative of the physical state error is
+
+  E_i=D_i-(A_i P+P A_i)/2-W_i P-P W_i^*.                 (2.3)
+
+For completeness, log b=log a+tu/a-t^2 u^2/(2a^2)+O(t^3),
+log f=log a+tv/a-t^2(v^2/2+|w|^2)/a^2+O(t^3).
+Substitute these in (1.4) to obtain (2.2). Differentiating (1.2) gives
+sqrt(a) (K_i^0)'=A_i/2+W_i, proving (2.3). The linear loss term vanishes
+because sum D_i=0 and sum A_i=0.
+
+We now prove the sharp single-flag estimate
+
+             ||E||_1^2 <= (C_loc(P)/2) Q.                (2.4)
+
+Complete the quadratic square with Z=D-K_P(A):
+
+  Q=Tr Z T_P(Z)+[Tr P A^2-Tr A K_P(A)]+2q|w|^2.        (2.5)
+
+Only the diagonal difference in A matters: its scalar part contributes
+zero to the middle term and to K_P(A)-(AP+PA)/2. Write A=alpha I+d F,
+F=|0><0|. Its middle term is nu d^2, where
+
+  nu=Tr P F-Tr F K_P(F)>0.
+
+For a Hermitian test H, completing squares in Z,d,Re w,Im w proves
+
+ sup_(D,A,w) (Tr H E)^2/Q
+   =Tr H K_P(H)
+     +[Tr H(K_P(F)-(FP+PF)/2)]^2/nu
+     +(2/q)|(PH)_10|^2.                                (2.6)
+
+Zero quadratic directions contribute zero to the linear functional, so
+this is also valid as an inequality when Q=0. For example the last term
+follows from Tr H(WP+PW*)=2 Re((PH)_10 w).
+
+Here is a direct evaluation of the first two terms. Let
+
+  z=p-q, b=(2h,0,z), r=|b|<1,
+  theta=r/atanh(r), theta(0)=1.
+
+The normalized vector b/r is n_b; let n_perp be its orthogonal unit
+vector in the xz plane. For a traceless H=n_x X+n_y Y+n_z Z,
+
+  Tr H K_P(H)=theta |n|^2+(1-theta)(n dot n_b)^2,
+  nu=(1-theta)(n_b)_x^2/4,
+  Tr H(K_P(F)-(FP+PF)/2)
+        =-(1-theta)[n_z-(n dot n_b)(n_b)_z]/2.
+
+These identities follow by diagonalizing P: K_P multiplies diagonal
+entries by its eigenvalues and transverse entries by their logarithmic
+mean. The second term in (2.6) is therefore
+(1-theta)(n dot n_perp)^2, so their sum is
+
+                   n_x^2+n_z^2+theta n_y^2.
+
+Also (PH)_10=q n_x+h n_z+i q n_y. Hence (2.6), for traceless H, is
+
+ n_x^2+n_z^2+(2/q)(q n_x+h n_z)^2+(theta+2q)n_y^2.        (2.7)
+
+The maximum for |n|=1 is
+
+        1+2(q^2+h^2)/q=C_loc(P)/2,
+
+because the xz matrix is I+(2/q)(q,h)(q,h)^T and theta<=1.
+For H=I, (2.6) equals 1+2h^2/q, which is smaller. The extreme
+Hermitian contractions in dimension two are exactly +/-I and the
+traceless Hermitian unitaries n dot Pauli. Trace-norm duality and
+(2.6)--(2.7) prove (2.4). Finally
+
+  2+4q+4h^2/q=6-4(pq-h^2)/q<6.
+
+Combining (2.4) with weighted Cauchy--Schwarz gives
+
+  (sum_i ||E_i||_1)^2
+      <=sum_i ||E_i||_1^2/a_i
+      <=(C_loc(P)/2) sum_i Q_i/a_i.
+
+Thus, when the quadratic loss is nonzero, (2.2) proves (A) as an upper
+bound on the limiting physical score. If the quadratic loss vanishes,
+(2.4) says that the first-order trace error vanishes too; NO assertion
+about its higher-order ratio is inferred by division by zero.
+
+Sharpness has exact feasible tangents. Put d_P=pq-h^2, R^2=q^2+h^2,
+
+  u=q(p-q)-2h^2, v=0, w=-h R^2/q,
+  D=d_P [[p-q,h],[h,0]].                                (2.8)
+
+Use two flags a_+=a_-=1/2 and opposite (u,v,w,D). Let
+S=1+2R^2/q. Direct multiplication gives
+
+  Q=h^2 R^2 S,
+  E=[[h^2 S, h q S/2],[h q S/2,0]],
+  ||E||_1=h R S.
+
+Consequently the score tangent is 2||E||_1^2/Q=2S=C_loc(P).
+The effects and source blocks are strictly positive for sufficiently
+small t, and all marginal identities in (2.1) are exact. This proves
+sharpness, including the allowed source-fiber optimization.
+
+Nonzero h is essential to this exact formula, and is stated as such.
+It is a nonuniform limit as h->0. No conclusion about uniformly bounded
+higher jets, vanishing flag weights, or targets P(t) is extracted from
+the fixed-P Taylor expansion.
+
+3. EXACT OPTIMIZATION OF AN ENLARGED TARGET-BOUNDARY FAMILY
+
+Let a=1/2, 0<e<=1/8, 0<k<1, and g,v arbitrary real numbers. For a small
+positive target parameter p put q=1-p, h=k sqrt(pq), and
+
+  P_p=[[p,h],[h,q]], det P_p=(1-k^2)pq>0.
+
+For signs j=+1,-1 define
+
+  b_j=a-j e,
+  c_j=-j k sqrt(p) g,
+  M_j(p)=[[b_j,c_j],[c_j,a]],
+  t_j=a+j k sqrt(p) v,
+  X_j(p)=[[p(k^2 t_j+(1-k^2)b_j), h t_j],
+          [h t_j,                       q t_j]].         (3.1)
+
+These are explicit actual reference effects and source blocks.
+For sufficiently small p, M_j>0 and t_j>0. In particular
+
+  det M_j=a b_j-k^2 p g^2>0,
+  det X_j=(1-k^2)pq b_j t_j>0.
+
+Their sums are I and P_p exactly. Define B_j(tau), sigma_tau, rho_p
+by section 1 and X_j in (3.1). Then sigma_tau and rho_p are faithful,
+Tr_E sigma_tau=Q_tau and Tr_E rho_p=P_p. Parameter v varies the source
+weights without changing this true marginal. Parameter g varies the
+reference coherence; it is not prescribed by the leading eigenvector.
+
+Write
+
+  D_e=-log(1-4e^2)/2,
+  V_e=1/(a-e)+1/(a+e),
+  A_j=a-sqrt(a b_j),
+  B_j'=j sqrt(a/b_j),
+  d_j=A_j+g B_j'.
+
+We use B_j' for a scalar coefficient, not the reference block B_j(tau).
+The exact limiting physical score of (3.1) is
+
+ R_e(g,v) := lim_(p->0) lim_(tau->0)
+       ||rho_p-R_(sigma_tau)(P_p)||_1^2/Delta_tau
+
+ = [sqrt(v^2+4d_+^2)+sqrt(v^2+4d_-^2)]^2
+                        /(D_e+V_e g^2+2v^2).            (3.2)
+
+Here all finite losses are the actual losses (1.1), and the denominator
+in (3.2) is positive. We justify the limit without an entropy shortcut.
+In (1.4) the reference Schur complement is
+f_j=a-k^2 p g^2/b_j. The small eigenvalue of X_j is
+p(1-k^2)b_j+O(p^2), and its large eigenvalue is
+[1-p(1-k^2)]t_j+O(p^2). The corresponding eigenvalues of P_p are
+p(1-k^2)+O(p^2) and 1-p(1-k^2)+O(p^2).
+Substitute these expansions into (1.4). All p log p terms cancel.
+The order-p contribution of sum_j t_j log(t_j/a) is 2k^2 p v^2.
+The remaining order-p contribution is
+k^2 p [sum_j a log(a/b_j)+sum_j g^2/b_j]. Hence
+
+  Delta_0=k^2 p(D_e+V_e g^2+2v^2)+o(p).                 (3.3)
+
+This computation also explains the low-population choice in (3.1): if
+its leading small populations are replaced by arbitrary nonnegative
+r_j summing to 1-k^2, their extra entropy term is
+sum r_j log[r_j/((1-k^2)b_j)]>=0. It cannot improve (3.2) when the
+leading source coherences and weights are held fixed as in (3.1).
+
+On the trace side, each block error divided by k sqrt(p) tends to
+[[0,d_j],[d_j,j v]]. Its trace norm is sqrt(v^2+4d_j^2), because its
+determinant is -d_j^2. This and (3.3) prove (3.2).
+
+We next optimize (3.2) EXACTLY over ALL g,v in R. The support formula
+for each square root gives, by scalar Cauchy--Schwarz,
+
+ sup_(g,v) R_e(g,v)
+ =sup_(x_j^2+z_j^2<=1)
+   { (2x dot A)^2/D_e+(2x dot B')^2/V_e+(z_++z_-)^2/2 }.
+                                                               (3.4)
+Indeed for fixed x,z one optimizes
+(2x dot A+2g x dot B'+v(z_++z_-))^2/(D_e+V_e g^2+2v^2).
+Its supremum is exactly the displayed expression. Allowing a sign
+change of x,z justifies squaring the support expression.
+
+Put M=4AA^T/D_e+4B'(B')^T/V_e. Its off-diagonal entry is negative:
+A_+>0>A_- and B_+'>0>B_-'. Moreover
+
+  M_++ >= 4(B_+')^2/V_e=1+2e>=1,
+  M_-- >= 1-2e+4A_-^2/D_e>=1.
+
+For the second inequality, when e<=1/8,
+D_e<=2e^2/(1-4e^2)<=(32/15)e^2, and
+(sqrt(a+e)+sqrt(a))^2<=4(a+e)<=5/2. Since
+|A_-|=e sqrt(a)/(sqrt(a+e)+sqrt(a)), this gives
+4A_-^2/D_e>=3/8 and M_-->=1+1/8.
+
+For any x,z in (3.4),
+(z_++z_-)^2/2<=z_+^2+z_-^2<=2-x_+^2-x_-^2. Therefore its objective is
+at most
+
+  2+(M_++-1)x_+^2+(M_---1)x_-^2+2|M_+-||x_+ x_-|
+  <=M_+++M_---2M_+-.                                   (3.5)
+
+Equality is attained at x_+=1,x_-=-1,z_+=z_-=0. If
+
+  beta=sqrt(a)(sqrt(a+e)-sqrt(a-e)),
+  W=sqrt(a)(1/sqrt(a-e)+1/sqrt(a+e)),
+
+then the maximizing parameters are v=0 and
+
+                         g_*=W D_e/(beta V_e)>0.
+
+Thus (3.4)--(3.5) give
+
+  sup_(g,v) R_e(g,v)=4[beta^2/D_e+W^2/V_e].              (3.6)
+
+Set s=sqrt(1-4e^2). Elementary algebra yields
+beta^2=(1-s)/2, W^2/V_e=(1+s)/2, D_e=-log s. This proves the exact
+formula in (B). Since -log s>1-s for 0<s<1, the formula is strictly
+less than 2(1+s)+2<6. Expanding the scalar elementary functions gives
+6-6e^2-(20/3)e^4+O(e^6). Also g_*=e-e^3+O(e^5).
+
+This is a new boundary obstruction with full optimization in g,v in
+(3.1). It is NOT an optimization over every qubit source or every
+reference family. In particular, (3.3) is a limit at fixed e,g,v,k;
+no uniform claim for unbounded g or v depending on p is implied.
+
+4. EXPLICIT SIMULTANEOUS FAITHFUL PATH AND ITS SIGNED CORRECTION
+
+Choose 0<e<1/8 and set
+
+  p=e^8, q=1-p, h=sqrt(pq/2), tau=e^40,
+  P=[[p,h],[h,q]], Q=diag(1-tau,tau),
+  M_j=[[a-j e,-j e sqrt(p/2)],[-j e sqrt(p/2),a]],
+  X_j=[[p(a-j e/2),a h],[a h,a q]], a=1/2,
+  B_j=sqrt(Q) M_j sqrt(Q),
+  sigma=B_+ direct-sum B_-, rho=X_+ direct-sum X_-.       (4.1)
+
+These are the exact states to use; they are (3.1) with k=1/sqrt(2),
+g=e,v=0. The exact determinants are
+
+  det P=pq/2,
+  det M_j=a(a-j e)-p e^2/2,
+  det X_j=pq(a-j e)/4,
+  det B_j=tau(1-tau)det M_j.
+
+They are strictly positive, and sums M_j=I and X_j=P are exact. In
+particular no optimizer residual or unspecified marginal correction is
+being called zero. The loss and return are precisely (1.1).
+
+To compute the correction define the positive scalar functions
+
+  J(e)=-log(1-4e^2)/2+4e^2/(1-4e^2),
+  T(e)=sqrt(a)[(a+2e)/sqrt(a+e)-(a-2e)/sqrt(a-e)].
+
+Uniformly for 0<e<1/8 and small p, with tau collapsed,
+
+  Delta_0=(p/2)J(e)+O(p^2 |log p|),
+  N_0:=||rho-R_0(P)||_1=sqrt(2p) T(e)+O(p).             (4.2)
+
+For the entropy assertion, repeat the eigenvalue computation proving
+(3.3) with t_j=a constant: all eigenvalues which vanish with p are
+bounded between constant positive multiples of p, uniformly in e.
+Taylor remainders in their x log x are O(p^2|log p|). The leading
+coefficient is (1/2)[D_e+e^2 V_e]=(1/2)J(e).
+For the norm assertion the off-diagonal block error is
+
+ sqrt(p/2)[a-sqrt(a)(a-2j e)/sqrt(a-j e)]+O(p^(3/2)).
+
+For j=+ this leading bracket is positive; for j=- it is negative.
+The diagonal errors are O(p). Their contribution to the trace norm
+is O(p) by its triangle inequality. Summing the off-diagonal absolute
+values gives exactly sqrt(2p)T(e), proving (4.2).
+
+Because T(e) is comparable to e and J(e) is comparable to e^2, (4.2)
+implies
+
+  N_0^2/Delta_0=4T(e)^2/J(e)
+    +O(sqrt(p)/e+p/e^2+p|log p|/e^2).                   (4.3)
+
+The uniform reference estimates (1.3) apply, since all the effects in
+(4.1) lie in one fixed compact positive set. They give
+
+  |Delta_tau-Delta_0|<=C sqrt(tau)|log tau|,
+  |N_tau-N_0|<=C sqrt(tau).                              (4.4)
+
+For p=e^8 and tau=e^40 the error in (4.3) is O(e^3)+O(e^6|log e|),
+and the entropy relative error from (4.4) is O(e^10|log e|). The trace
+error from (4.4) is smaller as well. Thus all errors are o(e^2) in the
+score. In particular Delta_tau=(p/2)J(e)(1+o(1))>0 for sufficiently
+small e. Finally the exact scalar series are
+
+  T(e)=3e+(7/2)e^3+(77/8)e^5+O(e^7),
+  J(e)=6e^2+20e^4+(224/3)e^6+O(e^8),
+  4T(e)^2/J(e)=6-6e^2-8e^4+O(e^6).
+
+Substitute in (4.3)--(4.4) to prove (C). For example the little-o
+statement implies that for all sufficiently small e>0 this physical
+score is at most 6-3e^2<6. No explicit finite threshold is certified by
+that sentence. The next-order sign follows from the analytic estimates,
+not from the numerical checks.
+
+4b. Uniformity for controlled perturbations on the same joint scales
+
+The conclusion is not confined to g=e,v=0. Fix k in (0,1), a finite
+K, p=e^8, tau=e^40, and allow arbitrary real functions g(e),v(e) with
+|g(e)|+|v(e)|<=K e in (3.1). The states remain positive for all
+sufficiently small e, uniformly for these choices.
+
+The derivation of (3.3), keeping its remainders rather than taking a
+limit, gives uniformly
+
+ Delta_0=k^2 p[D_e+V_e g^2+2v^2]
+                    +O_K(p^(3/2)e+p^2|log p|).          (4.5)
+
+To see this, the eigenvalue errors are O_K(p^2) with low eigenvalues
+bounded between positive constant multiples of p. The coefficient of p
+in the entropy calculation changes by O_K(|t_j-a|)=O_K(sqrt(p)e)
+when evaluated at t_j rather than a. Finally
+sum t_j log(t_j/a)=2k^2 p v^2+O_K(p^2 v^4).
+These statements prove the displayed error without division by a
+vanishing entropy coefficient.
+
+Likewise direct evaluation of the root in (1.2) gives
+
+ N_0=k sqrt(p)[sqrt(v^2+4d_+^2)+sqrt(v^2+4d_-^2)]+O_K(p).
+                                                               (4.6)
+The leading bracket is O_K(e), and
+D_e+V_e g^2+2v^2>=D_e>=2e^2. Thus (4.5)--(4.6) and (1.3) imply
+
+ score_tau=R_e(g(e),v(e))
+     +O_K(sqrt(p)/e+p|log p|/e^2
+                         +sqrt(tau)|log tau|/(p e^2))
+           =R_e(g(e),v(e))+o_K(e^2).                    (4.7)
+
+The smaller squared-norm and trace-error terms are absorbed here. For
+example p/e^2=e^6 and sqrt(tau)/(sqrt(p)e)=e^15. The leading terms on
+the right are respectively e^3, O(e^6|log e|), and
+O(e^10|log e|). The positivity of the actual loss also follows uniformly.
+The exact optimization (B) applied for each e proves (C'). The explicit
+algebraic path (4.1) attains the same negative coefficient -6 at order
+e^2, so this joint obstruction has the sharp first correction in this
+controlled class. Other joint rates and unbounded scaled parameters
+remain outside the assertion.
+
+5. AUDIT, LIMITATIONS, AND DELIVERY
+
+check.py checks the exact determinant identities and optimal tangent
+identities symbolically, and checks the scalar series using rational
+symbolic arithmetic. check-output.txt also includes high-precision
+numerical replays of (4.1), clearly labeled exploratory. They are not
+outward-rounded finite-parameter certificates and are not used in any
+proof. No strict numerical score above six is asserted.
+
+The coefficient-six problem retains its original quantifiers: arbitrary
+finite physical channels/environments, actual marginals, ordinary Petz,
+and positive Umegaki loss. A universal bound for those quantifiers is
+still open in this work. What has been excluded rigorously is (i) a
+second-variation excess at a fixed faithful coherent target in the
+collapsed-reference classical-flag model, and (ii) an excess in the
+optimized two-parameter boundary model (3.1) for 0<e<=1/8. The explicit
+joint path (4.1) verifies a negative first correction with faithful P;
+(4.7) makes this correction an upper obstruction uniformly for all
+|g|+|v|<=K e on the specified joint scales.
+None of these claims licenses replacing an actual source by an
+unmatched Gibbs state, swapping nonuniform limits, or discarding an
+entropy remainder.
+
+All persistent work is in this research directory. No Git commands,
+external API calls, builds, new trees, or delegation were used. Only the
+required runner result envelope and sentinel are written outside it,
+at the explicitly supplied attempt path. Regenerable exploratory scripts
+were removed after their relevant exact computations were incorporated
+in check.py. No worktree or downloaded package was created, and there is
+no outstanding background job.

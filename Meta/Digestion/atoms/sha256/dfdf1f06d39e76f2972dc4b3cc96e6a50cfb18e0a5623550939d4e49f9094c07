@@ -1,0 +1,21 @@
+## 350. Sharp source tangents and an optimized boundary obstruction
+
+This append follows [#427](https://github.com/the-omega-institute/trureturing-source-theories/pull/427) at `024b84724b7517ec9d3b326d59304662c918406b`, preserves §§344–349, and tests possible strict-excess cores for Corollary 349.1. Throughout, logarithms are natural, the trace norm is unhalved, the channel is the actual partial trace over classical flags, and the score is
+
+$$
+\mathsf S=\frac{\|\rho-\mathcal R_\sigma(P)\|_1^2}{\Delta},\qquad
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+\Delta=D(\rho\|\sigma)-D(P\|Q)>0.
+$$
+
+For positive effects $M_i=\left(\begin{smallmatrix}b_i&c_i\\\overline c_i&d_i\end{smallmatrix}\right)$ summing to $I$, put $f_i=d_i-|c_i|^2/b_i>0$, $Q_\tau=\operatorname{diag}(1-\tau,\tau)$, $B_i=Q_\tau^{1/2}M_iQ_\tau^{1/2}$, and $\sigma=\bigoplus_iB_i$. Actual source blocks $X_i>0$ sum to $P$; set $\rho=\bigoplus_iX_i$. The ordinary return blocks are $K_iPK_i^*$, where $K_i=B_i^{1/2}Q_\tau^{-1/2}$. As $\tau\downarrow0$,
+
+$$
+K_i\longrightarrow K_i^0=
+\begin{pmatrix}\sqrt{b_i}&c_i/\sqrt{b_i}\\0&\sqrt{f_i}\end{pmatrix},\qquad
+\Delta_0=\sum_i\operatorname{Tr}X_i\log X_i-\operatorname{Tr}P\log P
+-\sum_i[(X_i)_{00}\log b_i+(X_i)_{11}\log f_i].
+$$
+
+These are limits of the actual faithful-state quantities. The divergent $\log Q_\tau$ terms cancel by $\sum_iX_i=P$ exactly. On compact positive effect sets, the root error is $O(\sqrt\tau)$ and the logarithm error is $O(\sqrt\tau|\log\tau|)$, by the two-dimensional eigenvalue and square-root formulas.
+
