@@ -1,0 +1,21 @@
+**Theorem 76.1 (Closed signed cubic occupation slice).** Relative to the physical residual, orthogonal-crossing, recovery, signed cold and large-marginal inputs of §§45–46, 59–65, 69–74, the same-block refinement of §75.4, and the accepted historical prefix identified in §76.6, every complex trace-one PSD matrix $\rho\in M_4(\mathbb C)$ obeys
+
+$$
+q\in\left[\frac{109}{2000},\frac{11}{200}\right]
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac1{10^8}.
+$$
+
+The quantifiers include every warm occupation, every physical warm energy, arbitrary complex phases and eigenframes, repeated spectra, singular states and joint ranks $1,2,3,4$. No real-matrix, product-state, fixed-rank or eigenvalue-separation restriction is imposed on the theorem. Local gap conditions below select sufficient proof branches; a state outside one such branch is covered by another branch of the complete partition.
+
+For the original nonzero PSD cubic variable $X$, set $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. The inherited homogeneous normalization identifies its deficit with $T\Delta(\rho)$. Consequently the strict homogeneous margin is $T/10^8$ whenever this normalized state's $q$ lies in the displayed slice. There is no trace-independent positive margin for unnormalized $X$. The Gibbs equality occupation $1/4097$ lies outside the slice.
+
+The exact global minimum of the stored sufficient floors is
+
+$$
+m_{\rm stored}=\frac{10000059728699063}{10^{24}},\qquad
+m_{\rm stored}-10^{-8}=\frac{59728699063}{10^{24}}>0.
+$$
+
+These are bounds from sufficient certificates, not an optimization or attainment statement about $\Delta$ over physical states. Every admitted nonempty branch has lower floor at least $m_{\rm stored}$; physically excluded bins have no assigned floor. This is the exact meaning of the strict margin. The old and new results can also be joined across their shared closed endpoints, but this delivery asserts no additional parameter generalization and no solution of the full Q3.14 problem.
+

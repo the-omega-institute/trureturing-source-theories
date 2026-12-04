@@ -1,0 +1,56 @@
+Independent audit of Wu Q3.14 local physical-box exclusion
+Verdict: APPROVE. No mathematical or execution defect found in the stated local claim.
+
+I read the actual proof.txt, certify_physical_exclusion.py and physical-exclusion.json, the inherited relaxed0545.py and proof-0545.txt, the original warm proof and sharpening.txt, the actual Sections 74.2--74.4, the portable source checker, and the arithmetic/finite-update implementations. This audit concerns the selected closed box only. It does not certify the complete failed parent 6253, the occupation slab, the physical deficit sign, or Wu's full conjecture. The finite signed (2,16) setting is retained.
+
+The exact box is q in [109/2000,109/2000+10^-10], s in [6267/5120000-10^-12,6267/5120000+10^-12], v in [635640679779/10^12-10^-10,635640679779/10^12+10^-10], and k=E/u in [2045483626673/10^12,2045483626873/10^12]. All endpoints are included. Here u=s(1-s)v>0. No q inequality is used to force the contradiction; this is legitimate because the warm necessary condition alone excludes these s,v,k coordinates.
+
+The physical normalization and signs are correct: ordinary trace, warm-first 00,01,10,11 basis, Jw=e tensor I, Jc=Z tensor e (entries +1 and -1), gamma_2=1/4. The imported exact CAR audit passed. A cold eigenbasis change leaves Jw unchanged; it need not leave the matrix entries of Jc unchanged in that new basis. No substitution of an unsigned cold jump is made or needed. Alpha and the cold contribution are not used in this warm-energy nonexistence proof.
+
+The marginal identity is valid over complex matrices. With S=sqrt(rho), A,B PSD, L=diag(1,sqrt8)/3, a_L=Tr(LA)>=0, t=Tr(LB)>=0, c=Tr(LC), X=A-a_L L, F=B-tL, C0=C-cL, r=||X||^2+||F||^2, marginal diagonality gives (a_L+t)c=-Tr((X+F)C0). Complex bilinear trace Cauchy--Schwarz gives [(a_L+t)^2+2r]|c|^2<=2ru. Since t^2=B0-||F||^2, its denominator is >=B0+r. Thus |c|^2<=2ru/(B0+r). From p=r+2u-2|c|^2 one obtains p>=2u+(1-4u/B0)r. The latter deliberately replaces B0+r by the smaller B0 in a subtracted term, so the inequality direction is correct. B0>0 and d=1-4u/B0>0 throughout this box.
+
+The warm crossing inequality really is a same-state inequality. The directed cubic spectral identity proves E>=(2/9)||Dw||^2+kappa||O_P Dw||^2>=p+kappa||O_P Dw||^2. This is stronger than separately knowing two energy lower bounds, and its two terms may legitimately be retained together. For any complex matrix H, O_P and O_Q are orthogonal Hilbert--Schmidt projections. Their distance <=2 epsilon implies ||O_P H||>=sqrt(1-4 epsilon^2)||O_Q H||-2 epsilon||(I-O_Q)H||. The actual bounds ||(I-O_Q)Dw||^2<=9r and ||O_Q Dw||^2>=9(u-|c|^2) then give exactly
+  k-2 >= G(x)=d x^2+kappa(a-bx)_+^2,
+  x=sqrt(r/u), a=3 sqrt((1-4 epsilon^2)(1-chi)), b=6 epsilon.
+The positive part is essential and is retained correctly.
+
+The spectral parameters used here are justified by the actual inherited lemmas, even though the old warm executable used more conservative ones. Section 74.3 bounds the entire complex Hermitian block B, using F orthogonal to L, by beta=[sqrt(B0-w)-sqrt8 sqrt(w)]/3. Section 74.4 gives epsilon=min{sqrt(2u/[Dg(Dg+g)]),sqrt(s)/beta}, where g=beta-sqrt(eta)>0 and Dg=sqrt(g^2+4u). These are simultaneous bounds for the same B and spectral projection. The low/high spectral bounds are on S: low <=sqrt(eta), high >=beta. The directed scalar ratio consequently uses z=sqrt2*(sqrt(eta)/beta)^(1/3), with the factor sqrt2 and exponent 1/3 as written. Both crossing directions are bounded by z; f(z) decreases on [0,1]. Thus kappa=f(z)/4 with denominator 36 is correct. I independently checked the scalar-ratio numerator polynomial and f' polynomial exactly. There is no real-entry, eigenvector-phase, simple-spectrum or positive-low-rank assumption. Only positive scalar gaps are inverted.
+
+Stage 1 uses the actual cap-dependent three finite thermal updates, w=min(w3,Rk) and chi=min(delta3^2,2Rk/(B0+Rk)), Rk=(k-2)u/d, at the candidate's own k. An interval energy cap encloses these pointwise functions; it does not assume separate physical attainment of their extrema. The old completed gain reproduces the saved interval exactly. That gain alone is below k-2 and does not prove feasibility.
+
+At x0=1/100 the exact saved bounds are
+  a-b*x0 > 0,
+  (d+kappa*b^2)*x0-kappa*a*b >= 827872107490247479823/(5*10^23) > 0,
+  G(x0)-(k-2) >= 264466175822303871/10^23 > 26/10^7.
+For each fixed choice of the candidate's parameters the derivative on [x0,a/b] is 2[(d+kappa*b^2)x-kappa*a*b]>0. For x>=a/b it is 2dx>0. The junction is continuous. This differentiates a scalar comparison function, not any physical state or interval endpoint. Hence every x>=x0, including x=x0, contradicts the warm inequality. The strict necessary conclusion r/u<1/10000 is correct on the whole closed input box.
+
+Stage 2 correctly uses that proved residual bound once. Put rbar=u/10000. Then ||F||^2<=r<rbar, and r -> 2r/(B0+r) is increasing since its derivative is 2B0/(B0+r)^2>0. Consequently w_new=rbar and chi_new=2rbar/(B0+rbar) simultaneously bound this candidate. The same inherited beta and angle lemmas apply. I checked all radicals, positive gaps, d>0, 0<=chi<1, epsilon<1/2 and z<1, using both the replay and a separate rational implementation. The saved beta lower bound exceeds .3327368149361182 and epsilon upper bound is below .088410543724. There is no circular dependence on an unproved improved energy floor.
+
+Weighted Cauchy--Schwarz applied to a<=(a-bx)_++bx gives G(x)>=kappa*a^2*d/(d+kappa*b^2) for every x>=0, including x>=a/b. Minimizing on the larger domain x>=0 after proving x<x0 only weakens the conclusion and is valid. The resulting saved improved-gain interval is
+  [23151305261993119728641/(5*10^23),4630261081295904958341/10^23].
+Its lower endpoint exceeds .0463. Subtracting the upper closed k endpoint yields a certified gap at least
+  409491825493119728641/(5*10^23) > 409/500000 > 0.
+Thus no candidate exists. The conditional lower bound k>2.0463 is not asserted outside the original candidate cap. No claim about the sign of Delta follows or is made.
+
+Exact replay was run under CPython 3.12, assertions enabled, -B, OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1. The source file was imported in place and its unmodified main() executed. The sole in-memory substitution replaces atomic_json with a wrapper that requires the original requested destination and redirects it to
+  /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replayed-physical-exclusion.json
+using the author's original atomic writer. The code was not copied, its ROOT was not changed, its assertions and source audit were not bypassed, and no original certificate path was written. A Python audit hook enforced all replay writes inside the independent directory and forbade subprocess and network operations. No partition file was opened. Actual exit was 0; all 22 non-observational top-level fields matched, recursively including every nested field. Only observed_wall_seconds and maximum_resident_set_size_bytes were excluded. Replayed stdout exactly matched the private JSON. Original proof/source hashes also matched the certificate's own_sources.
+
+I additionally wrote and ran independent_exact.py, importing none of the author's modules. It computes exact Fraction intervals, rounding only square/cube roots at 10^-40 and checking every radical endpoint with integer powers. Actual final exit was 0: 72 radical endpoints verified and all 20 independently recomputed comparison intervals lay inside their corresponding saved 10^-24 intervals. In particular both positive stage-1 tests and the final gap >409/500000 passed independently. This is a second arithmetic derivation of the local argument, not merely a second invocation of the original interval class. During preparation an assertion comparing a polynomial coefficient list omitted trailing zero padding; I corrected that representation check and the final polynomial identities and arithmetic passed. This did not involve any change to the reviewed proof, certificate or checker.
+
+The replay rechecked all obstacle-listed source hashes, inherited executable/proof identities, six published file equalities, portable source/AST validation, retained independent validation fields, and the #401 retained delivery receipt. These establish consistency with retained local publication inputs. This audit does not claim fresh network/commit authentication, reexecution of an accepted partition, a Lean/kernel proof, or official acceptance.
+
+A reusable confinement test, without evaluating any additional box, is as follows. Given whole-box bounds d>=d0>0, kappa>=K>0, a>=A>0, b<=B>0 and k-2<=e, define H=d0+K B^2. For x>=0,
+  G(x)>=L(x)=d0*x^2+K*(A-Bx)_+^2.
+All four coefficient directions are correct; in particular an UPPER bound on b produces a LOWER bound on the positive part. If A-B*x0>0, H*x0-K*A*B>=0 and L(x0)>e, then x<x0. This is a sufficient whole-box test with strict endpoint exclusion.
+
+Equivalently set m=K*A^2*d0/H and j=d0*A^2/B^2. If e<m the box is already excluded. If m<=e<j, any candidate has
+  x <= [K*A*B+sqrt(H*e-K*d0*A^2)]/H.
+If e>=j, any candidate has x<=sqrt(e/d0). The two formulas agree at e=j, and e=m permits the unique minimizer; these endpoint directions are closed. The formula for B=0 reduces to x<=sqrt((e-K*A^2)/d0), when its radicand is nonnegative. To force strict confinement one can check that the relevant upper root is strictly smaller than x0. Applied only to the present box, conservative rational coefficients from the separate calculation give x_upper<.008660 and r/u<.000075, stronger than the needed .0001. This is a necessary bound, not matrix attainment, and no adjacent box or broad partition was certified.
+
+All eight original parent files retained their original SHA-256, byte count, mtime_ns and inode before/after replay and on final verification. The three requested original hashes are:
+  proof.txt: d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b
+  certify_physical_exclusion.py: be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214
+  physical-exclusion.json: 44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1
+
+Private evidence is retained in independent/: replay_private.py, replayed-physical-exclusion.json, replay.stdout.log, replay.stderr.log, replay-check.json, independent_exact.py and independent-exact.json. These are the reproducible independent audit and exact evidence, not disposable build material. No worktree, Git command/change, Lean, extra agent, broad partition, network access or external application write was used. The only writes outside independent/ are this own audit and the explicitly requested terminal envelope/sentinel in the runner attempt directory. There are no running own jobs, leftover .tmp files, downloads, caches or disposable carriers to clean up.

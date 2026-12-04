@@ -1,0 +1,27 @@
+{
+  "accepted_prefix_never_replayed": true,
+  "closed_q": [
+    "109/2000",
+    "11/200"
+  ],
+  "completed_original_prefix": 6214,
+  "covered_failure_prefix_with_local": 27355,
+  "durable_active_checkpoint": "resume-0545-active.json",
+  "immutable_base_checkpoint": "resume-0545-base.json",
+  "integrated_local_replacement": 6214,
+  "new_parent_journal": "resume-0545-parents.jsonl",
+  "next_failure_index": 27355,
+  "no_running_computation": true,
+  "parent_chain": "bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79",
+  "previous_relaxed_obstacle_physically_excluded": true,
+  "proof": "proof-physical-integration.txt",
+  "q": "109/2000",
+  "receipt": "physical-coverage-receipt.json",
+  "remaining_failed_old_rectangles": 0,
+  "result": "slab-109_2000.json",
+  "scientific_next_step": "Target slab complete; no pending computation or publication action.",
+  "status": "PASS",
+  "strict_delta_margin": "1/100000000",
+  "total_failed_old_rectangles": 27355,
+  "whole_target_slab_complete": true
+}

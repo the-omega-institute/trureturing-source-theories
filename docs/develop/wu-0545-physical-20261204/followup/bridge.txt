@@ -1,0 +1,7 @@
+A second same-state signed cold bound
+
+Keep the author's notation B=tL+F and d=||F||_HS^2. Put a_d=tau_0 sqrt(B_0-d), b_d=delta_0 sqrt(d). For d>0 and y=|f|/sqrt(d), the earlier two-dimensional Cauchy–Schwarz argument applies with the actual t, giving
+  |(Tr B)B_01|^2 <= d/2 [tau_0^2 B_0-(tau_0^2-delta_0^2)d].
+This is valid at d=0 by zero off-diagonal entry. Its exact maximum over 0<=d<=min(w,B_0) is at the smaller of min(w,B_0) and tau_0^2 B_0/[2(tau_0^2-delta_0^2)]. On the small residual boxes where w is below that stationary point, the bound is therefore
+  w/2 [tau_0^2 B_0-(tau_0^2-delta_0^2)w].
+It improves the earlier Q_B^2 by tau_0^2 w^2/2 on this domain, with no new phase or rank hypothesis. It uses the exact same-state identity t^2=B_0-d.

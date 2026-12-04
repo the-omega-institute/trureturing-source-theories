@@ -1,0 +1,25 @@
+### 76.5. Preserved failed-box evidence and its physical resolution
+
+The original [failed-relaxation proof](../../wu-0545-physical-20261204/followup/proof-0545.txt), [exact obstacle](../../wu-0545-physical-20261204/followup/obstacle-0545.json) and source are preserved byte for byte. The earlier theorem in §75 and its accepted evidence are also unchanged. The historical statement that the target was unfinished describes that stage; the new result follows from an additional physical constraint and completed coverage.
+
+For specificity, the failed closed scalar box has
+
+$$
+\begin{aligned}
+s_0&=6267/5120000,&s&\in[s_0-10^{-12},s_0+10^{-12}],\\
+v_0&=635640679779/10^{12},&v&\in[v_0-10^{-10},v_0+10^{-10}],\\
+k_0&=2045483626773/10^{12},&E/u&\in[k_0-10^{-10},k_0+10^{-10}],\\
+&&q&\in[109/2000,109/2000+10^{-10}].
+\end{aligned}
+$$
+
+It lies in failure parent 6253, old strip 991 tile 6. The old sufficient lower functions have certified upper enclosures
+
+$$
+U\le-\frac{184691588294939}{7812500000000000000000},\quad
+S\le-\frac{11857841923901201}{500000000000000000000000},\quad
+T_{\rm tilted}\le-\frac{65814391497056434801}{250000000000000000000000},
+$$
+
+all below $-2\cdot10^{-8}$ throughout that box. These are upper bounds on sufficient LOWER expressions, not upper bounds on the physical deficit. They prove failure of those scalar sufficient expressions and of refinement alone for them. They never established a physical counterexample or matrix attainment. The approved same-state physical proof excludes density-matrix realizability of that box; finite reuse of its residual constraint also resolves the formerly unfinished neighboring cover. The old negative scalar evidence and the new positive physical theorem are therefore compatible. The approved local exclusion's original proof, checker and independent exact audit are included separately in the companion, without rerunning its search or accepted partition.
+

@@ -1,0 +1,241 @@
+{
+  "accepted_partition_replayed": false,
+  "arithmetic": "original 10^-24 outward integer intervals; directed integer square/cube roots; exact rational comparisons",
+  "computation_processes": 1,
+  "exact_closed_box": {
+    "energy": [
+      "158951822575424697731/100000000000000000000000",
+      "1589518229010180591341/1000000000000000000000000"
+    ],
+    "energy_ratio": [
+      "2045483626673/1000000000000",
+      "2045483626873/1000000000000"
+    ],
+    "failed_parent_index": 6253,
+    "old_journal_id": [
+      991,
+      6
+    ],
+    "q": [
+      "109/2000",
+      "545000001/10000000000"
+    ],
+    "s": [
+      "2448046873/2000000000000",
+      "2448046877/2000000000000"
+    ],
+    "u": [
+      "777086751038733366943/1000000000000000000000000",
+      "777086752554519767327/1000000000000000000000000"
+    ],
+    "v": [
+      "635640679679/1000000000000",
+      "635640679879/1000000000000"
+    ]
+  },
+  "external_writes": false,
+  "full_occupation_slab_completed": false,
+  "immutable_inputs": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/obstacle-0545.json": {
+      "bytes": 9261,
+      "sha256": "bb5fb21fc34698cda50c92c12dd2daffe1498da60d86bda8064fb25035077b9a"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/proof-0545.txt": {
+      "bytes": 13166,
+      "sha256": "4504ce4fdaf6d0a27b5aaabe55c2cd6aa8d7663eef1d3fa6d960b529a4b3bb03"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/relaxed0545.py": {
+      "bytes": 3669,
+      "sha256": "dc1ad363a1fd3c0fe598c7e49313d4f5ef370b5777cf694a43ad8f8113a2c4b6"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/proof.txt": {
+      "bytes": 14203,
+      "sha256": "4332527f8aed1a46a452cdbfbaa3ca5be95392f0ec735916c54c19f24dd90557"
+    },
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-05495-transport-20261204/followup/proof.txt": {
+      "bytes": 10957,
+      "sha256": "a417642cfd29235a3412670bced9c817388609c2c939b267ccd1936ae9ea383f"
+    },
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-05495-transport-20261204/proof.txt": {
+      "bytes": 14203,
+      "sha256": "4332527f8aed1a46a452cdbfbaa3ca5be95392f0ec735916c54c19f24dd90557"
+    },
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/verify-source.py": {
+      "bytes": 5853,
+      "sha256": "3761467c2739580b6e5f2a6ac30d0117ee0c8bca34c1263d184aeb3db335b4ad"
+    }
+  },
+  "interval_sweeps": 0,
+  "lean_or_official_acceptance": false,
+  "maximum_resident_set_size_bytes": 41910272,
+  "new_independent_review": false,
+  "numeric_optimizers": 0,
+  "observed_wall_seconds": 0.09247137501370162,
+  "own_sources": {
+    "certify_physical_exclusion.py": {
+      "bytes": 9987,
+      "sha256": "be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214"
+    },
+    "proof.txt": {
+      "bytes": 8467,
+      "sha256": "d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b"
+    }
+  },
+  "physical_counterexample_claimed": false,
+  "physical_deficit_sign_claimed": false,
+  "physical_jumps": {
+    "basis": "warm-first 00,01,10,11",
+    "cold": "Z tensor e",
+    "gamma_t": "9/[4(1+t^3)]",
+    "warm": "e tensor I"
+  },
+  "physical_scope": {
+    "arbitrary_complex_coherence": true,
+    "cold_sign_unchanged": true,
+    "exclusion_uses_warm_energy_only": true,
+    "joint_ranks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "q_not_needed_in_the_contradiction": true,
+    "singular_and_repeated_spectra": true
+  },
+  "source_audit": {
+    "accepted_numeric_certificates_replayed": false,
+    "accepted_partition_opened": false,
+    "exact_published_file_equalities": [
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp_replay.py",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/proof.txt",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharpening.txt",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-validation.json",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/certificate.py",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/certificate.py"
+    ],
+    "original_portable_source_check": {
+      "completion_ast_matches": 3,
+      "declared_runtime_substitution_only": true,
+      "embedded_cold_source_sha256": "e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e",
+      "live_checkout_read": false,
+      "original_function_ast_matches": 21,
+      "pinned_volumes": 4,
+      "retained_deterministic_validation_fields_match": 23,
+      "role": "portable publication source check; no new independent review",
+      "status": "PASS",
+      "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817"
+    },
+    "original_scalar_and_signed_CAR_audit": {
+      "crossing_off_norm_coefficient_lower": "223/125",
+      "directed_scalar_ratio_identity": "PASS",
+      "proved_energy_gain_coefficient": "49/2304",
+      "rare_block_norm_square_upper": "519/5000000",
+      "signed_CAR_and_Gibbs_ratios": "PASS",
+      "spectral_gap_lower": "7691/30000",
+      "used_energy_gain_coefficient": "1/50",
+      "warm_small_energy_cap": "21/5000"
+    },
+    "publication_401": {
+      "evidence": "retained local delivery receipt, no fresh network read",
+      "merge_commit": "c6e7c987a0dc97f45a90a378347ca41ac8e43e67",
+      "pr": "https://github.com/the-omega-institute/trureturing-source-theories/pull/401"
+    }
+  },
+  "stage1": {
+    "analytic_tail_monotonicity": true,
+    "coefficients": {
+      "a": [
+        "1475491345601613414680447/500000000000000000000000",
+        "59019653826309393497781/20000000000000000000000"
+      ],
+      "b": [
+        "269760258045736148372469/500000000000000000000000",
+        "269760258350898905320881/500000000000000000000000"
+      ],
+      "d": [
+        "498442710186374489061671/500000000000000000000000",
+        "996885420378835253228693/1000000000000000000000000"
+      ],
+      "kappa": [
+        "5230986932601210086717/1000000000000000000000000",
+        "41847895536378197051/8000000000000000000000"
+      ]
+    },
+    "gain_at_cut_minus_box_excess_cap": [
+      "264466175822303871/100000000000000000000000",
+      "1322473682253246277/500000000000000000000000"
+    ],
+    "half_derivative_at_cut": [
+      "827872107490247479823/500000000000000000000000",
+      "1655744239880626789749/1000000000000000000000000"
+    ],
+    "necessary_same_state_residual_ratio": "r/u < 1/10000",
+    "old_completed_gain": [
+      "45483525674178089147623/1000000000000000000000000",
+      "9096705152121789227399/200000000000000000000000"
+    ],
+    "positive_part_at_cut": [
+      "736396871509052212813619/250000000000000000000000",
+      "2945587486154554951921601/1000000000000000000000000"
+    ],
+    "warm_gain_at_cut": [
+      "4548627153475822303871/100000000000000000000000",
+      "22743135810182253246277/500000000000000000000000"
+    ],
+    "warm_inequality": "E/u-2 >= d*x^2+kappa*(a-b*x)_+^2, x=sqrt(r/u)",
+    "x_cut": "1/100"
+  },
+  "stage2": {
+    "conditional_energy_ratio_lower": [
+      "1023151305261993119728641/500000000000000000000000",
+      "204630261081295904958341/100000000000000000000000"
+    ],
+    "conditional_gain_minus_box_excess_cap": [
+      "409491825493119728641/500000000000000000000000",
+      "81898413995904958341/100000000000000000000000"
+    ],
+    "conditional_lower_not_asserted_unconditionally": true,
+    "residual_upper": [
+      "9713584387984167/125000000000000000000000",
+      "77708675255451977/1000000000000000000000000"
+    ],
+    "simple_exact_contradiction_gap_lower": "409/500000",
+    "simultaneous_parameters": {
+      "a_squared": [
+        "8718607369567991540449227/1000000000000000000000000",
+        "4359303685138922897203/500000000000000000000"
+      ],
+      "beta": [
+        "332736814936118264204417/1000000000000000000000000",
+        "33273681493696116964793/100000000000000000000000"
+      ],
+      "chi": [
+        "77864484466240243/500000000000000000000000",
+        "31145793847358849/200000000000000000000000"
+      ],
+      "completed_gain": [
+        "23151305261993119728641/500000000000000000000000",
+        "4630261081295904958341/100000000000000000000000"
+      ],
+      "d": [
+        "498442710186374489061671/500000000000000000000000",
+        "996885420378835253228693/1000000000000000000000000"
+      ],
+      "epsilon": [
+        "88410543611765884104611/1000000000000000000000000",
+        "8841054372328031594691/100000000000000000000000"
+      ],
+      "kappa": [
+        "2659376888625699987529/500000000000000000000000",
+        "2659376904939286498029/500000000000000000000000"
+      ],
+      "z": [
+        "8817437823112924339317/15625000000000000000000",
+        "3526975133872252309607/6250000000000000000000"
+      ]
+    }
+  },
+  "statement": "No trace-one complex PSD 4x4 density realizes the saved closed q,s,v,E/u box.",
+  "status": "PASS_PHYSICAL_BOX_INFEASIBLE",
+  "whole_failed_parent_completed": false
+}

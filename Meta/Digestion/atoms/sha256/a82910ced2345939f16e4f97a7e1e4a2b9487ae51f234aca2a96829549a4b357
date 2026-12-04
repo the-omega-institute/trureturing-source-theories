@@ -1,0 +1,22 @@
+### 76.7. Reproducible source, local journals and exact identities
+
+The [companion manifest](../../wu-0545-physical-20261204/manifest.json) binds the exact unmodified author sources, failed-box evidence, primary completion, approved local physical ingredient and terminal independent review. The compact publication checker uses these snapshots and existing #393/#401 source companions. Its default source/representative checks require no journal, network or live-checkout pin substitution. The optional full journal mode reads both exact journals IN PLACE, verifies structural coverage and directly replays only the new 23,541 leaves. It does not recompute the accepted historical prefix, run the author's search, or regenerate a large journal.
+
+The complete continued primary journal remains local, immutable scientific evidence:
+
+```text
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-parents.jsonl
+bytes: 127725100
+sha256: 86cba4c442700bb536dcb19f8a4f761c2a83f43f37b69af4a14d4c47f8cb6d91
+parent chain: bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79
+leaf chain: 6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50
+```
+
+The inherited 16,150,425-byte journal stays at the path and regeneration route in §75.8, SHA-256 `80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55`. Neither journal is copied into Git. An external full replay requires access to these exact accepted inputs; a hash alone cannot reconstruct or replace their data. The portable source and representative arithmetic checks are executable from the published small inputs alone. Checkpoint and immutable source hashes preserve the exact continuation boundary if the original persistent research layout is used.
+
+| Preserved input | SHA-256 |
+| --- | --- |
+| `followup/proof-physical-integration.txt` | `06eae9bc0f764584b31252d625fbab63ed8cfc98a38dba66a1a3586f6de3678c` |
+| `followup/slab-109_2000.json` | `76a802c3be58045f1ddc4e593cc9bbca53a63cde1649a75c1d274ef1bbc61228` |
+| `followup/physical0545.py` | `e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce` |
+| `followup/proof-0545.txt` | `4504ce4fdaf6d0a27b5aaabe55c2cd6aa8d7663eef1d3fa6d960b529a4b3bb03` |

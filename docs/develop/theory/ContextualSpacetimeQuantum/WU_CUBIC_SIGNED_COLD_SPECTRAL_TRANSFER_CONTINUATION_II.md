@@ -4728,3 +4728,249 @@ Attribution of the physical problem and recovery remains §74.10, including Jung
 
 ## 追加锚（本行以下为增补区）
 
+
+## 76. Closed occupation 109/2000 by same-state physical residual confinement
+
+### 76.1. Original signed problem and the strictly positive slice
+
+This section continues §75, published in [Theory PR #401](https://github.com/the-omega-institute/trureturing-source-theories/pull/401). The new result includes both endpoints of $[109/2000,11/200]$. Its overlap with the preceding closed slice is exactly $[1099/20000,11/200]$; the newly reached occupations are $[109/2000,1099/20000)$. The following theorem retains the original physical state space and uses the explicitly inherited physical lemmas and accepted historical numerical prefix. The new confinement argument and completed new-cell audit are distinguished below.
+
+Use ordinary trace, the warm-first basis $00,01,10,11$, and
+
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_w=e\otimes I,\qquad J_c=Z\otimes e.
+$$
+
+Thus $J_c[0,1]=1$, $J_c[2,3]=-1$. For root odds $t$, put
+
+$$
+\begin{aligned}
+d_t&=\frac{\operatorname{diag}(1,t^3)}{1+t^3},&
+D&=d_2\otimes d_{16},&\gamma_t&=\frac9{4(1+t^3)},\\
+\alpha&=\frac{255}{1456\log2},&\theta&=\frac{71}{156},\\
+E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+E&=E_2(\rho;J_w),&
+\Delta(\rho)&=E+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+Here $D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho(\log\rho-\log D)$ with continuous extension at zero eigenvalues. Let $\sigma=\operatorname{Tr}_w\rho$ and $q=\sigma_{00}$. This $q$ is the physical cold-empty occupation, not the deformation parameter in Wu's paper. The exponent is $r=3$ and the root odds are exactly $(2,16)$.
+
+**Theorem 76.1 (Closed signed cubic occupation slice).** Relative to the physical residual, orthogonal-crossing, recovery, signed cold and large-marginal inputs of §§45–46, 59–65, 69–74, the same-block refinement of §75.4, and the accepted historical prefix identified in §76.6, every complex trace-one PSD matrix $\rho\in M_4(\mathbb C)$ obeys
+
+$$
+q\in\left[\frac{109}{2000},\frac{11}{200}\right]
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac1{10^8}.
+$$
+
+The quantifiers include every warm occupation, every physical warm energy, arbitrary complex phases and eigenframes, repeated spectra, singular states and joint ranks $1,2,3,4$. No real-matrix, product-state, fixed-rank or eigenvalue-separation restriction is imposed on the theorem. Local gap conditions below select sufficient proof branches; a state outside one such branch is covered by another branch of the complete partition.
+
+For the original nonzero PSD cubic variable $X$, set $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. The inherited homogeneous normalization identifies its deficit with $T\Delta(\rho)$. Consequently the strict homogeneous margin is $T/10^8$ whenever this normalized state's $q$ lies in the displayed slice. There is no trace-independent positive margin for unnormalized $X$. The Gibbs equality occupation $1/4097$ lies outside the slice.
+
+The exact global minimum of the stored sufficient floors is
+
+$$
+m_{\rm stored}=\frac{10000059728699063}{10^{24}},\qquad
+m_{\rm stored}-10^{-8}=\frac{59728699063}{10^{24}}>0.
+$$
+
+These are bounds from sufficient certificates, not an optimization or attainment statement about $\Delta$ over physical states. Every admitted nonempty branch has lower floor at least $m_{\rm stored}$; physically excluded bins have no assigned floor. This is the exact meaning of the strict margin. The old and new results can also be joined across their shared closed endpoints, but this delivery asserts no additional parameter generalization and no solution of the full Q3.14 problem.
+
+### 76.2. The one-state residual and the warm crossing constraint
+
+Choose a cold marginal eigenbasis with the rare coordinate first and write
+
+$$
+\begin{aligned}
+S=\sqrt\rho&=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},&
+s&=\lambda_{\min}(\sigma),&u&=\|C\|_{\rm HS}^2=s(1-s)v,\\
+\eta&=s-u,&B_0&=1-s-u,&L&=\operatorname{diag}(1,\sqrt8)/3,\\
+X&=A-\operatorname{Tr}(LA)L,&F&=B-\operatorname{Tr}(LB)L,&
+r&=\|X\|_{\rm HS}^2+\|F\|_{\rm HS}^2.
+\end{aligned}
+$$
+
+The block decomposition is notation in the cold eigenbasis; the physical jumps remain the original operators under the corresponding change of coordinates. In particular the parity in $J_c$ is never dropped. For $u>0$ set $x=\sqrt{r/u}$. Lemma 72.2 gives $E\ge2u+dr$, where $d=1-4u/B_0>0$ on the small-$s$ domain. In the branch $E\le cu$, retain the same state's spectral bounds $\beta$, angle bound $\epsilon$, trace-square bound $\chi$, and crossing coefficient $\kappa$. Their checked domains include $cu\le1/3$, $\beta>\sqrt\eta$, $0\le\epsilon<1/2$, $0\le\chi<1$ and $\kappa>0$.
+
+The inherited orthogonal-crossing proof of §§72–73 is one inequality
+
+$$
+E\ge p+\kappa\|\mathcal O_P D_w\|_{\rm HS}^2,
+\qquad D_w=\sqrt8\,SJ_w-J_wS,
+$$
+
+for the same $S$, $p$ and high-pair projection $P$. Combining it with its residual and crossing bounds gives
+
+$$
+\frac Eu-2\ge G(x):=dx^2+\kappa(a-bx)_+^2,\qquad
+a=3\sqrt{(1-4\epsilon^2)(1-\chi)},\quad b=6\epsilon.
+$$
+
+This does not add independently optimized lower energy bounds. The projection argument allows multiplicities and zero low eigenvalues; only positive high-block inverses are used later. This physical inequality, with the same-state quantifiers above, is the inherited input to the following exact scalar lemma.
+
+**Lemma 76.2 (Closed upper-root confinement).** Suppose $d\ge d_0>0$, $\kappa\ge K>0$, $a\ge A>0$, $0\le b\le B$ hold simultaneously on a closed cell under its actual cap $E\le cu$. Put $e=c-2\ge0$, $H=d_0+KB^2$ and $m=KA^2d_0/H$. If $e<m$, this capped physical domain is empty. Otherwise every actual candidate has
+
+$$
+x\le\begin{cases}
+\sqrt{(e-KA^2)/d_0},&B=0,\\
+[KAB+\sqrt{He-Kd_0A^2}]/H,&B>0,\ m\le e<d_0A^2/B^2,\\
+\sqrt{e/d_0},&B>0,\ e\ge d_0A^2/B^2.
+\end{cases}
+$$
+
+Proof. Since $x\ge0$, $a-bx\ge A-Bx$, and hence
+$G(x)\ge L(x):=d_0x^2+K(A-Bx)_+^2$. Its minimum over $x\ge0$ is $m$, attained at $KAB/H$ (at zero when $B=0$). If $B>0$, on $x\le A/B$ complete the square in $Hx^2-2KABx+KA^2\le e$; on $x\ge A/B$ use $d_0x^2\le e$. The transition value is $j=d_0A^2/B^2$, and both upper-root expressions equal $A/B$ at $e=j$. Equality $e=m$ retains the minimizer. If $B=0$, subtract $KA^2$ before dividing by $d_0$. Thus only a strict comparison $e<m$ excludes a cell. The positive-part zero region, minimizer and junction are all included. An upper bound on $b$ is essential to this lower envelope.
+
+The implementation evaluates radicals outward by integer arithmetic, then rounds the upper root upward to a multiple of $10^{-12}$. Its square $\bar\rho$ is therefore a necessary bound $r/u\le\bar\rho$ on the whole closed cell. The symbol $\bar\rho$ is a scalar residual ratio, not a density matrix or an attainment assertion.
+
+### 76.3. Finite refinement without a fixed-point assumption
+
+**Lemma 76.3 (Same-state finite reuse).** If the preceding cap argument proves $r\le\bar r=\bar\rho u$, then the following are simultaneous admissible replacements in the same crossing inequality whenever all displayed domains hold:
+
+$$
+\begin{aligned}
+w&=\bar r,&\chi&=\frac{2\bar r}{B_0+\bar r},&
+\beta&=\frac{\sqrt{B_0-\bar r}-\sqrt8\sqrt{\bar r}}3,\\
+g&=\beta-\sqrt\eta>0,&D_g&=\sqrt{g^2+4u},\\
+\epsilon&=\min\left\{\sqrt{\frac{2u}{D_g(D_g+g)}},\frac{\sqrt s}{\beta}\right\}<\frac12,\\
+z&=\sqrt2\,(\sqrt\eta/\beta)^{1/3}<1,&
+\kappa&=\frac{(1-z)^2(1+4z+z^2)}{36(1+z+z^2)^2}.
+\end{aligned}
+$$
+
+Proof. The same actual block satisfies $\|F\|^2\le r\le\bar r$. Apply the inherited sharp thermal spectral and graph-angle estimates to that upper bound. The trace-square estimate from Lemma 72.2 increases with $r$, so $|\operatorname{Tr}(LC)|^2/u\le2\bar r/(B_0+\bar r)$. These facts concern the same $S$; applying the inherited crossing coefficient with these parameters proves the claim. Every denominator, radical, positive gap and strict domain is verified on the entire cell. If a domain fails, this lemma certifies nothing on that cell.
+
+For these parameters, minimization in $x\ge0$ gives the completed warm gain
+
+$$
+G_{\min}=\frac{\kappa a^2d}{d+\kappa b^2}.
+$$
+
+This is the minimum of the whole positive-part expression, including its zero region, by the same calculation as Lemma 76.2. If a directed lower bound on this gain exceeds $c-2$, the capped domain is empty. Otherwise apply Lemma 76.2 again and retain the smaller of every previously proved residual upper bound. The actual program makes at most three such updates. Induction on these finitely many proved bounds establishes validity; no limiting fixed point or assumed improved floor is involved.
+
+For an unconditional energy gain, split into $E\le cu$ and $E>cu$. A checked conditional lower gain $g_c$ gives $E/u\ge2+\min(c-2,g_c)$ at every energy. A proved-empty capped range gives $E>cu$ and the conservative gain $c-2$. `warm0545.py` retains the earlier finite caps and sharp spectral input; `physical0545.py` then tries precisely three further caps with increments $1/1000$, $1/10000$, $1/100000$ above the successively proved floor. Accepted gains round downward to multiples of $10^{-9}$. All these caps and gains are $q$ independent. Inapplicable attempted bounds are discarded and another valid branch or subdivision is required.
+
+### 76.4. Insertion into the signed cold bound and the full energy cover
+
+In a possible closed energy bin $E/u\in[k_a,k_b]$, apply confinement with its actual upper cap $k_b$. Intersect the inherited combined residual upper bound $R_{k_b}$ with $\bar\rho u$. Intersect the dominant thermal residual $w$ with that new upper bound; use $t_{\min}=\sqrt{B_0-w}$ and intersect the trace-square estimate with $2R/(B_0+R)$. Every intersection bounds the same actual state and is $q$ independent on that cell.
+
+Use the unchanged signed cold formula of Proposition 74.4 with the same-block product $\widehat Q_B$ in Proposition 75.4. Its literal signs, cold weights $256,16$ and $176,96$, finite thermal induction and positive high-block inverse remain unchanged. Only its thermal-bound provider is strengthened. The positive energy term stays the TOTAL contribution $\theta k_a u$. The common-state recovery term from §75.4 is included exactly once:
+
+$$
+\begin{aligned}
+R_{\rm rec}(s,v)=\max\{&s(1-s)v^2(1-v)^2,\\
+&sH_2(p_0,r_0)+(1-s)H_2(p_1,r_1),\\
+&s\,d(p_0\Vert r_0)+(1-s)d(p_1\Vert r_1)\},\\
+p_0&=1-(1-s)v,&r_0&=1-(1-s)v(2-v),\\
+p_1&=sv,&r_1&=sv(2-v).
+\end{aligned}
+$$
+
+Here $H_2$ is the unhalved squared Hellinger distance used in §75.4, $d$ is Bernoulli relative entropy, and endpoints use the inherited continuous extensions. For example the universal floor is
+$C_{\rm cold}(s,q)+\theta E+\alpha[h(s)-H_s(u)+R_{\rm rec}(s,v)]$, with $H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$. The signed alternative replaces only that cold estimate by the stated signed high-block argument.
+
+The literal derivative of each applicable signed sufficient expression is enclosed over the ENTIRE closed $q$ interval $[109/2000,11/200]$. A nonnegative lower derivative permits lower-endpoint evaluation; otherwise direct interval evaluation uses the full interval. The residual ratio used in that derivative is the already certified constant for the entire cell and energy cap. Derivatives concern explicit sufficient expressions, not physical states or rounded program output. Earlier centered $s,v$ evaluation is retained for applicable unconfined signed bins, with derivative hulls at min/max crossings.
+
+Each finite energy cover begins exactly at its proved $2+g$, has exact adjacent closed bins, and reaches a rational cut at most $4$ where the universal warm floor already exceeds $10^{-8}$. The inclusive unbounded tail starts there and includes all $E\ge4u$. A strictly excluded bin is recorded as `physical_exclusion`, with `floor=null`; it does not supply a fictitious deficit margin and is omitted from the minimum. All other accepted bins have a directed floor strictly above $10^{-8}$. An attempted branch with a failed domain accepts neither a floor nor an exclusion.
+
+For $u=0$, use the raw/universal branches without forming $E/u$; $s=0$ and all zero-$v$ boundaries retain their full covers. On $s\le23/1000$, $E>1/3$, the inherited $q$-independent floor $\theta/3-\alpha h(23/1000)>10^{-7}$ applies. On $s\ge23/1000$, Theorem 45.2 gives $72/512125>10^{-7}$ on this $q$ range. The two applicable inherited all-energy sectors retain their original domains; the sector requiring $q\ge8/125$ is not used. These branches exhaust all states outside the finite small-$s$ partition.
+
+### 76.5. Preserved failed-box evidence and its physical resolution
+
+The original [failed-relaxation proof](../../wu-0545-physical-20261204/followup/proof-0545.txt), [exact obstacle](../../wu-0545-physical-20261204/followup/obstacle-0545.json) and source are preserved byte for byte. The earlier theorem in §75 and its accepted evidence are also unchanged. The historical statement that the target was unfinished describes that stage; the new result follows from an additional physical constraint and completed coverage.
+
+For specificity, the failed closed scalar box has
+
+$$
+\begin{aligned}
+s_0&=6267/5120000,&s&\in[s_0-10^{-12},s_0+10^{-12}],\\
+v_0&=635640679779/10^{12},&v&\in[v_0-10^{-10},v_0+10^{-10}],\\
+k_0&=2045483626773/10^{12},&E/u&\in[k_0-10^{-10},k_0+10^{-10}],\\
+&&q&\in[109/2000,109/2000+10^{-10}].
+\end{aligned}
+$$
+
+It lies in failure parent 6253, old strip 991 tile 6. The old sufficient lower functions have certified upper enclosures
+
+$$
+U\le-\frac{184691588294939}{7812500000000000000000},\quad
+S\le-\frac{11857841923901201}{500000000000000000000000},\quad
+T_{\rm tilted}\le-\frac{65814391497056434801}{250000000000000000000000},
+$$
+
+all below $-2\cdot10^{-8}$ throughout that box. These are upper bounds on sufficient LOWER expressions, not upper bounds on the physical deficit. They prove failure of those scalar sufficient expressions and of refinement alone for them. They never established a physical counterexample or matrix attainment. The approved same-state physical proof excludes density-matrix realizability of that box; finite reuse of its residual constraint also resolves the formerly unfinished neighboring cover. The old negative scalar evidence and the new positive physical theorem are therefore compatible. The approved local exclusion's original proof, checker and independent exact audit are included separately in the companion, without rerunning its search or accepted partition.
+
+### 76.6. Exact coverage, accepted-prefix boundary and independent replay
+
+The inherited primary partition has 58,907 old rectangles. Exact analytic transport of their stored accepted floors to $q=109/2000$ preserves 31,552 rectangles, with exact minimum
+
+$$
+\frac{2052774448108246725432228616664443745829}
+{148089640059020105468750000000000000000000000000}>10^{-8}.
+$$
+
+The other 27,355 old parents have now all been replaced. At the saved physical-upgrade boundary, parents 0–6232 were already complete, and active parent 6233 already contained 1,527 accepted leaves with exactly 12 pending nodes. Those earlier numeric claims remain inherited and were not replayed. The old parent-journal bytes are an exact prefix of the final journal. The physical continuation completed 21,122 full parents from that boundary and accepted 23,541 NEW spatial leaves, with maximum new depth 24. The exact new area and occupation volume are
+
+$$
+A_{\rm new}=\frac{2907719670059}{6871947673600000},\qquad
+V_{\rm new}=\frac{2907719670059}{13743895347200000000}.
+$$
+
+Together with preserved rectangles and previous replacements, the final small-$s$ area is exactly $23/1000$. The 23,541 new leaves consist of 19,779 finite-energy-plus-tail leaves, 3,431 all-energy warm leaves, and 331 refreshed all-energy warm leaves. Their 33,591 finite bins comprise 21,793 unconfined signed bins, 11,796 confined signed bins and two physically excluded bins. The exact new-leaf stored minimum is $10042708217646283/10^{24}$; the smaller global floor in §76.1 is inherited. The primary record reports 9,814 inapplicable attempted energy branches; these certified nothing and the completed partition supplies other valid proofs.
+
+The independent audit at flight `75dc9011975d065548e7cb0b`, attempt 1, gives verdict `approve`, status `PASS_INDEPENDENT_SLAB_AUDIT_AND_NEW_ACCEPTED_REPLAY`. It streamed the original and continued journals, verified their exact hashes and chains, and reconstructed the dyadic pending-tree complement and every new accepted leaf, with exact area and closed energy adjacency. It checked same-state hypotheses, signed CAR/Gibbs algebra, boundary/large-energy/large-$s$ routing and all finite residual updates.
+
+Crucially, it directly re-evaluated ALL 23,541 new accepted leaves with the reviewed exact author evaluator, without invoking the main worker, a search or any accepted-prefix evaluator. This replay checked 33,589 positive bins, 11,796 confined bins, both exclusions, 12,444 centered-bin fallbacks and 20,110 physical-gain records; its new-leaf binding digest is `1ab8052c1d5221d0c27828262cf3280b691a77b0308993be6535a4723968c7be`. The direct full new-leaf replay is independent audit execution of the reviewed evaluator; it is not a separately implemented full-slab arithmetic backend.
+
+The separately implemented backend imports no author modules. It uses Fraction endpoint arithmetic rounded outward at $10^{-40}$, 60-term rational atanh logarithms with a remainder, and integer-power-verified square/cube roots. Its scope is representative WHOLE-CELL proofs: both physical exclusions, the first and last confined candidates and the confined candidate with smallest stored floor, an improved unconditional gain, both closed $q$ endpoints, and minimizer/junction/zero-positive-part root cases. It verifies 1,730 radical endpoints. It is not a full second-backend slab replay. The exact [audit result](../../wu-0545-physical-20261204/independent/result.json) and companion replay reports retain this distinction.
+
+The stale string `IN_PROGRESS` in the preserved terminal checkpoint is not rewritten: `active=null`, `next_failure_index=27355`, matching terminal chains, slab `PASS` and `PASS_ALL_STATE_SLAB` establish completion. Likewise the primary proof/receipt's historical no-new-independent-replay statements predate the final review and remain untouched. This section attributes the later review to its actual artifacts.
+
+Proof of Theorem 76.1. Transport bounds the preserved old rectangles. The inherited completed prefix and active-parent prefix bound their exact accepted regions. Lemmas 76.2–76.3 validate the finite new physical confinement and gains, and §76.4 inserts them into the same signed lower bound or excludes the actual energy domain. The exact tree and energy covers exhaust the remaining region, with no open endpoint. Every nonempty branch has a sufficient floor at least the global stored minimum strictly exceeding $10^{-8}$. The remaining boundary, high-energy and large-$s$ branches in §76.4 cover every other physical state. Homogeneous normalization gives the stated original-variable conclusion.
+
+### 76.7. Reproducible source, local journals and exact identities
+
+The [companion manifest](../../wu-0545-physical-20261204/manifest.json) binds the exact unmodified author sources, failed-box evidence, primary completion, approved local physical ingredient and terminal independent review. The compact publication checker uses these snapshots and existing #393/#401 source companions. Its default source/representative checks require no journal, network or live-checkout pin substitution. The optional full journal mode reads both exact journals IN PLACE, verifies structural coverage and directly replays only the new 23,541 leaves. It does not recompute the accepted historical prefix, run the author's search, or regenerate a large journal.
+
+The complete continued primary journal remains local, immutable scientific evidence:
+
+```text
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-parents.jsonl
+bytes: 127725100
+sha256: 86cba4c442700bb536dcb19f8a4f761c2a83f43f37b69af4a14d4c47f8cb6d91
+parent chain: bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79
+leaf chain: 6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50
+```
+
+The inherited 16,150,425-byte journal stays at the path and regeneration route in §75.8, SHA-256 `80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55`. Neither journal is copied into Git. An external full replay requires access to these exact accepted inputs; a hash alone cannot reconstruct or replace their data. The portable source and representative arithmetic checks are executable from the published small inputs alone. Checkpoint and immutable source hashes preserve the exact continuation boundary if the original persistent research layout is used.
+
+| Preserved input | SHA-256 |
+| --- | --- |
+| `followup/proof-physical-integration.txt` | `06eae9bc0f764584b31252d625fbab63ed8cfc98a38dba66a1a3586f6de3678c` |
+| `followup/slab-109_2000.json` | `76a802c3be58045f1ddc4e593cc9bbca53a63cde1649a75c1d274ef1bbc61228` |
+| `followup/physical0545.py` | `e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce` |
+| `followup/proof-0545.txt` | `4504ce4fdaf6d0a27b5aaabe55c2cd6aa8d7663eef1d3fa6d960b529a4b3bb03` |
+
+Use CPython 3.12 with assertions enabled, from the companion directory:
+
+```sh
+python3.12 -B check.py
+python3.12 -B check.py --journal /absolute/path/resume-0545-parents.jsonl --old-journal /absolute/path/sharp-partition-0550.jsonl
+```
+
+The first command checks source identities, inherited portable AST binding and representative second-backend proofs against their preserved results. The second additionally checks journal identities and complete geometry, then runs the reviewed direct new-leaf evaluator; it does not run the old numerical cover. The publication adapter only supplies paths, pure function/module bindings and report destinations; immutable original checkers remain available alongside it. No generated build products or duplicate journal are part of the companion.
+
+### 76.8. Attribution, formalization target and limits
+
+The original problem is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, arXiv:2610.33686v1, Conjecture 3.14 and its finite signed-spin sufficient formulation. The $q$ in this section is the occupation coordinate defined in §76.1. Recovery attribution remains §§74.10 and 75.8, including Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, and Sutter–Berta–Tomamichel, arXiv:1604.03023v3.
+
+The residual confinement, same-state cold insertion and exact continuation are repository-derived research by the author Codex process. The approved local physical proof and final independent audit are separately identified in the manifest; publication packaging creates no additional independent perspective or formal proof. The exact prior source pin is `34b900aec76f4bb7ce3b52ea43657c10575ca253`, and #401 supplies the immediately preceding slice and same-block refinement. All previous manuscript bytes, theorem statements, failed-box evidence and atom IDs are preserved.
+
+The formalization target for [Requests #1256, current comment](https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7412968684) is the closed upper-root lemma, its finite same-state reuse, literal signed-bound insertion and complete rational coverage implication with the explicit inherited hypotheses. Analytic/exact-interval acceptance here is not Lean/kernel verification, frozen ledger membership, an official Wu submission or an assertion about occupations outside the displayed slice. Unformalized claims remain in Theory's outstanding ledger.
+
+## 追加锚（本行以下为增补区）
+

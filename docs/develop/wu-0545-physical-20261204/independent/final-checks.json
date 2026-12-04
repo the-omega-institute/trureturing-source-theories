@@ -1,0 +1,68 @@
+{
+  "all_own_processes_ended": true,
+  "author_final_coverage_matches_independent_stream": true,
+  "bound_identities_rechecked": 44,
+  "commands": [
+    {
+      "command": "python3.12 -B audit_stream.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 -B exact_challenges.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 -B audit_source_domains.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3.12 -B published verify-source.py",
+      "exit_code": 0
+    }
+  ],
+  "disposable_bytecode_and_progress_removed": true,
+  "original_inputs": {
+    "audit_physical_coverage.py": {
+      "bytes": 14767,
+      "sha256": "122ff60abc6755b9ab33d82828b7bbce04fa98252462fccd223644a066790e5a"
+    },
+    "physical-coverage-audit.json": {
+      "bytes": 6193,
+      "sha256": "f3f9e0a9fed177caa399eb7226ac26c54b19d2479b5e098e04e56ed7ea8d1bed"
+    },
+    "physical0545.py": {
+      "bytes": 6805,
+      "sha256": "e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce"
+    },
+    "proof-0545.txt": {
+      "bytes": 13166,
+      "sha256": "4504ce4fdaf6d0a27b5aaabe55c2cd6aa8d7663eef1d3fa6d960b529a4b3bb03"
+    },
+    "proof-physical-integration.txt": {
+      "bytes": 13113,
+      "sha256": "06eae9bc0f764584b31252d625fbab63ed8cfc98a38dba66a1a3586f6de3678c"
+    },
+    "resume-0545-active.json": {
+      "bytes": 2767,
+      "sha256": "bc1939c4bf9fbebe7eeb4ccb5e090c1a45adca1bf7bb254a9ced20233ed5ccaa"
+    },
+    "resume-0545-parents.jsonl": {
+      "bytes": 127725100,
+      "sha256": "86cba4c442700bb536dcb19f8a4f761c2a83f43f37b69af4a14d4c47f8cb6d91"
+    },
+    "resume-0545-physical-upgrade.json": {
+      "bytes": 6971,
+      "sha256": "72065cbd99e92dc9fa39f549118da6bcedecce4b549b73b8cd5c4061d3b4f5a5"
+    },
+    "resume_0545_physical.py": {
+      "bytes": 10736,
+      "sha256": "07adf9642a097435dc4222d7daf9c1d70d7d3ef06640c466390d3a526e2d0b3b"
+    },
+    "slab-109_2000.json": {
+      "bytes": 5782,
+      "sha256": "76a802c3be58045f1ddc4e593cc9bbca53a63cde1649a75c1d274ef1bbc61228"
+    }
+  },
+  "status": "PASS",
+  "temporary_files_remaining": 0
+}

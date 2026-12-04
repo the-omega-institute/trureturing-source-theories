@@ -1,0 +1,210 @@
+{
+  "audit_hook_forbids_subprocesses_and_network": true,
+  "audit_hook_forbids_writes_outside_independent": true,
+  "deterministic_top_level_fields_matched": 22,
+  "exit_code": 0,
+  "mathematical_fields_identical": true,
+  "observation_fields_excluded": [
+    "maximum_resident_set_size_bytes",
+    "observed_wall_seconds"
+  ],
+  "original_durable_files_after": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/brief.txt": {
+      "bytes": 1128,
+      "inode": 3657900750,
+      "mtime_ns": 1796387245355374817,
+      "sha256": "9323d411562830390037e05899d63a9dfe78eeb072083383687c0efeb855f089"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/certify_physical_exclusion.py": {
+      "bytes": 9987,
+      "inode": 3657906038,
+      "mtime_ns": 1796387539906829677,
+      "sha256": "be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.exit.json": {
+      "bytes": 402,
+      "inode": 3657906203,
+      "mtime_ns": 1796387653048903463,
+      "sha256": "cf52799f5175156b164bd98a9e7d229ae7a33e7a6d4d778b03a4184f6e83a7eb"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stderr.log": {
+      "bytes": 0,
+      "inode": 3657906201,
+      "mtime_ns": 1796387652890581019,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stdout.log": {
+      "bytes": 9427,
+      "inode": 3657906200,
+      "mtime_ns": 1796387653048729212,
+      "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/flight.json": {
+      "bytes": 60,
+      "inode": 3657900752,
+      "mtime_ns": 1796387245369324157,
+      "sha256": "a5de5c5f4cdb952779b25a83c7d17aeb5e885450e0ebcb869e5f46c82d920ccd"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/physical-exclusion.json": {
+      "bytes": 9427,
+      "inode": 3657907404,
+      "mtime_ns": 1796387653048238958,
+      "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/proof.txt": {
+      "bytes": 8467,
+      "inode": 3657906039,
+      "mtime_ns": 1796387598969940094,
+      "sha256": "d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b"
+    }
+  },
+  "original_durable_files_before": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/brief.txt": {
+      "bytes": 1128,
+      "inode": 3657900750,
+      "mtime_ns": 1796387245355374817,
+      "sha256": "9323d411562830390037e05899d63a9dfe78eeb072083383687c0efeb855f089"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/certify_physical_exclusion.py": {
+      "bytes": 9987,
+      "inode": 3657906038,
+      "mtime_ns": 1796387539906829677,
+      "sha256": "be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.exit.json": {
+      "bytes": 402,
+      "inode": 3657906203,
+      "mtime_ns": 1796387653048903463,
+      "sha256": "cf52799f5175156b164bd98a9e7d229ae7a33e7a6d4d778b03a4184f6e83a7eb"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stderr.log": {
+      "bytes": 0,
+      "inode": 3657906201,
+      "mtime_ns": 1796387652890581019,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stdout.log": {
+      "bytes": 9427,
+      "inode": 3657906200,
+      "mtime_ns": 1796387653048729212,
+      "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/flight.json": {
+      "bytes": 60,
+      "inode": 3657900752,
+      "mtime_ns": 1796387245369324157,
+      "sha256": "a5de5c5f4cdb952779b25a83c7d17aeb5e885450e0ebcb869e5f46c82d920ccd"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/physical-exclusion.json": {
+      "bytes": 9427,
+      "inode": 3657907404,
+      "mtime_ns": 1796387653048238958,
+      "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/proof.txt": {
+      "bytes": 8467,
+      "inode": 3657906039,
+      "mtime_ns": 1796387598969940094,
+      "sha256": "d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b"
+    }
+  },
+  "original_durable_files_unchanged_bytes_mtime_inode": true,
+  "original_main_executed_without_source_changes": true,
+  "own_wall_seconds": 0.15906233293935657,
+  "partition_file_opened": false,
+  "private_output": {
+    "bytes": 9427,
+    "inode": 3657910089,
+    "mtime_ns": 1796387839924288132,
+    "sha256": "553b40ff82a82dd511e3a4bcbe045bb95880aadb59dd1b8120f0244f2748724a"
+  },
+  "reads": [
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/__pycache__/certify_physical_exclusion.cpython-312.pyc",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/brief.txt",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/certify_physical_exclusion.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.exit.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stderr.log",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stdout.log",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/flight.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replayed-physical-exclusion.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/physical-exclusion.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/proof.txt",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/__pycache__/certificate.cpython-312.pyc",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/certificate.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/__pycache__/certificate.cpython-312.pyc",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/__pycache__/relaxed0545.cpython-312.pyc",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/centered.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/certificate.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/certify_obstacle_0545.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/obstacle-0545.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/proof-0545.txt",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/relaxed0545.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-active.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-base.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-parents.jsonl",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-upgrade.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume_0545.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume_0545_sharp.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/warm0545.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/proof.txt",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/publication/delivery-receipt.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/source-check.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/__pycache__/fast_log.cpython-312.pyc",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/__pycache__/sharp_replay.cpython-312.pyc",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/fast_log.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/proof.txt",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-receipt.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-validation.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-witness.json",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp_replay.py",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharpening.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-05495-transport-20261204/certificate.py",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-05495-transport-20261204/followup/certificate.py",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-05495-transport-20261204/followup/proof.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-05495-transport-20261204/proof.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/__pycache__/verify-source.cpython-312.pyc",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/independent/validator.stdout.json",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/pinned-inputs/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/pinned-inputs/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/proof.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/recovery.json",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/replay.py",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/sharp-validation.json",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/sharp_replay.py",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/sharpening.txt",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/source-readback.json",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/wu-0550-sharp-20261204/verify-source.py",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/_compression.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/_weakrefset.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/argparse.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/ast.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/bz2.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/decimal.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/fractions.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/gettext.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/locale.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/lzma.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/numbers.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/selectors.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/shutil.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/signal.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/subprocess.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/__pycache__/threading.cpython-312.pyc",
+    "/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/collections/__pycache__/abc.cpython-312.pyc"
+  ],
+  "sole_in_memory_substitution": "atomic_json redirects the sole requested output to private path",
+  "status": "PASS",
+  "writer_calls": [
+    {
+      "actual": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replayed-physical-exclusion.json",
+      "requested": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/physical-exclusion.json"
+    }
+  ],
+  "writes_during_replay": [
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replay.stderr.log",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replay.stdout.log",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replayed-physical-exclusion.json.tmp"
+  ]
+}

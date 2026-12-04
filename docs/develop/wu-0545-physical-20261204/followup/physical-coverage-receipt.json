@@ -1,0 +1,53 @@
+{
+  "accepted_numeric_cells_replayed": false,
+  "artifacts": {
+    "audit_physical_coverage.py": {
+      "bytes": 14767,
+      "sha256": "122ff60abc6755b9ab33d82828b7bbce04fa98252462fccd223644a066790e5a"
+    },
+    "continuation-state.json": {
+      "bytes": 1013,
+      "sha256": "1d10e3c728ef5a8915bdf1664a43cb0225aaa0682b07c9ba5070b76513446750"
+    },
+    "physical-coverage-audit.json": {
+      "bytes": 6193,
+      "sha256": "f3f9e0a9fed177caa399eb7226ac26c54b19d2479b5e098e04e56ed7ea8d1bed"
+    },
+    "physical0545.py": {
+      "bytes": 6805,
+      "sha256": "e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce"
+    },
+    "proof-physical-integration.txt": {
+      "bytes": 13113,
+      "sha256": "06eae9bc0f764584b31252d625fbab63ed8cfc98a38dba66a1a3586f6de3678c"
+    },
+    "resume_0545_physical.py": {
+      "bytes": 10736,
+      "sha256": "07adf9642a097435dc4222d7daf9c1d70d7d3ef06640c466390d3a526e2d0b3b"
+    },
+    "slab-109_2000.json": {
+      "bytes": 5782,
+      "sha256": "76a802c3be58045f1ddc4e593cc9bbca53a63cde1649a75c1d274ef1bbc61228"
+    }
+  },
+  "audit_command": "python3.12 -B audit_physical_coverage.py",
+  "closed_q": [
+    "109/2000",
+    "11/200"
+  ],
+  "command": "python3.12 -B resume_0545_physical.py --stop-after 27355",
+  "completed_failure_prefix": 27355,
+  "exact_minimum_stored_floor": "10000059728699063/1000000000000000000000000",
+  "exact_new_sv_area": "2907719670059/6871947673600000",
+  "final_document_and_state_seal": "Only proof text and completion-state description updated after the successful structural audit; all numeric certificates, source and journal hashes rechecked unchanged.",
+  "inherited_transport_rectangles": 31552,
+  "new_accepted_cells": 23541,
+  "new_independent_full_replay": false,
+  "newly_completed_parents": 21122,
+  "no_own_background_computation": true,
+  "one_cpu_runner": true,
+  "primary_runner_terminal_exit": 0,
+  "status": "PASS_ALL_STATE_SLAB",
+  "strict_delta_margin": "1/100000000",
+  "whole_target_slab_complete": true
+}

@@ -1,0 +1,187 @@
+Independent terminal SSHX review: APPROVE
+
+Scope: the complete closed occupation slice q in [109/2000,11/200] for
+the actual signed two-mode cubic (root odds 2,16; exponent 3) problem.
+Relative to the preserved accepted prefix and inherited physical theorem
+inputs, every physical state in this slice has Delta > 1/100000000.
+No blocking mathematical defect or missing new accepted-cell replay remains.
+
+I read the actual slab, proof-physical-integration.txt, proof-0545.txt,
+physical0545.py, resume_0545_physical.py and audit_physical_coverage.py;
+also the underlying certificate, warm/relaxed/centered and durable-runner
+sources, the parent proof, approved sibling physical proof/checker and its
+independent evidence, and the actual Sections 74.2--74.5. No author main(),
+search, original worker, accepted-prefix numerical replay or extra worker
+was launched.
+
+1. Exact binding and inherited boundary.
+
+bindings.json checks 44 retained source/evidence identities, including the
+parent seal, the original sharp executable and its arithmetic/proofs, the
+base immutable inputs, physical upgrade manifest, approved local sources,
+and the already completed independent local replay/arithmetic evidence.
+The old active checkpoint is reconstructed byte-for-byte from the upgrade
+and matches the retained old receipt. The old 22,662-byte parent journal
+remains an exact prefix of the continued journal, SHA256
+82b1d94bc0c400e1e991471accaad200706e42caa4bc5505fd713894cbdd91a1.
+The 6,233 completed parents and 1,527 accepted leaves in active parent
+6233 are inherited unchanged. Their numerical floors were not rerun.
+
+The actual source-theory prefixes match the retained pin
+34b900aec76f4bb7ce3b52ea43657c10575ca253. Exact executable/proof equalities
+with the published 74/401 companions were checked separately. The portable
+source checker exited 0: 21 original function AST matches, 3 completion
+matches, declared signed substitutions only, and agreement of retained
+independent validation fields. This is local exact binding, not fresh Git
+or network authentication. No Git or network operation was performed.
+
+2. Separate streaming partition replay.
+
+audit_stream.py implements its own journal/hash/geometry traversal and
+rational cube-root derivative transport. It does not call the author's
+census or structural auditor. It independently checked all 2,751 old
+s-strips and 58,907 rectangles: exact s/v adjacency, closed endpoints,
+old byte hash and chain, method/area census and original partition digest.
+Exactly 31,552 pass transport and 27,355 require replacements. The old
+journal SHA256 is
+80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55.
+
+Every continued parent ID and endpoint agrees with that independently
+reconstructed failure ordering. Every new accepted leaf is consumed from
+the precise rational bisection stack, starting with the 12 saved pending
+nodes for parent 6233. The stack becomes empty for every parent. Exact
+areas, leaf certificates, parent/leaf chains, counts, checkpoint transitions
+and final null active tree all agree. Closed children share boundaries;
+their interiors partition exactly without gaps or extra coverage.
+
+There are 21,122 newly completed parents after the saved physical upgrade,
+23,541 newly accepted leaves, and exact newly covered s/v area
+2907719670059/6871947673600000. The q*s*v volume is
+2907719670059/13743895347200000000. All 27,355 replacement parents are now
+complete. The final parent chain is
+bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79;
+the final leaf chain is
+6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50.
+
+3. All new accepted arithmetic directly replayed.
+
+The independent driver directly evaluates the reviewed exact mathematical
+functions on the saved accepted leaves, without running the worker or
+repeating any rejected search nodes. This completed with exit 0 in about
+338.4 seconds. All 23,541 new leaf floors passed. It reproduced 20,110
+physical all-energy gain records, 11,798 complete confinement proofs,
+11,796 confined signed bins, both excluded energy bins, and 33,589 positive
+finite-energy bins. It checked 12,444 centered bounds where needed by the
+saved bridge floors. Saved gain histories, complete physical proof records,
+q-derivative enclosures and candidate floors reproduced exactly; all
+accepted rounded floors remain valid and strictly exceed 10^-8.
+
+Energy bins have exact adjacency from the proved 2+gain to the rational
+warm cut. The unbounded warm tail begins at that same cut and includes
+E>=4u. Empty bins have floor=null and are justified by physical
+contradiction; no positive Delta floor is fictitiously assigned to them.
+All nonempty bins and the tail have valid strict floors. The global
+minimum of the stored physical certificate, including inherited work, is
+10000059728699063/1000000000000000000000000
+ = 10^-8 + 59728699063/10^24 > 10^-8.
+The new-leaf minimum alone is 10042708217646283/10^24. These are certified
+lower floors, not a claim to have minimized the physical deficit.
+
+4. Separate arithmetic challenges.
+
+exact_challenges.py imports no author or inherited mathematical modules.
+It implements Fraction endpoint intervals, directed 10^-40 rounding,
+integer-power-verified square/cube roots, and 60-term rational atanh logs
+with a proved remainder. It independently checks both empty-bin proofs,
+the first and last confined signed bins and the smallest stored confined
+signed candidate (parent 9986), and an improved all-energy gain example.
+It verifies whole-cell coefficient directions and all three finite
+residual/spectral updates. Signed whole-q derivative intervals, lower
+floors and direct values at both closed q endpoints pass. Both physical
+exclusions pass independently. Recorded beta, epsilon and completed-gain
+intervals enclose the separate finer arithmetic results.
+
+Additional exact root tests cover e<m, e=m, m<e<j, e=j, e>j, and B=0,
+including the zero root at e=K*A^2. The actual positive_root function also
+passes eight corresponding endpoint tests in source-domain-check.json.
+This second backend is representative, not a second implementation's
+recomputation of every new leaf. The full new-leaf replay above uses the
+reviewed author evaluator under an independent driver. No full second-
+backend slab replay or fresh numerical replay of the accepted prefix is
+claimed or required for this source/proof audit.
+
+5. Same-state mathematical reasoning and signed q dependence.
+
+The reusable lower envelope is legitimate: d>=d0>0, kappa>=K>0,
+a>=A>0 and b<=B give
+ d*x^2+kappa*(a-b*x)_+^2 >= d0*x^2+K*(A-B*x)_+^2.
+In particular b needs its upper bound. Its minimum is K*A^2*d0/H,
+H=d0+K*B^2. The two upper-root formulas on either side of
+j=d0*A^2/B^2 meet at j; equality at the minimum is retained. B=0 is
+handled separately. Every reported upper root is rounded upward, whereas
+accepted all-energy gains are rounded downward. All recorded root branch
+inequalities were checked rationally, independently of the interval code.
+
+The resulting r/u bound applies to the same actual rho under its actual
+warm cap. It may therefore bound both ||F||^2 and |Tr(LC)|^2/u in the next
+spectral step, and the actual joint/cold residual in the signed floor.
+The argument repeatedly applies ONE energy inequality
+ E >= p+kappa*||Off_P Dw||^2,
+not a sum of independent lower optimizations. Three finite updates use
+already proved residual bounds; there is no assumed fixed point or
+physical attainment of relaxed scalar extrema. A conditional gain at cap
+c becomes unconditional by the exact split E<=c*u versus E>c*u.
+
+The signed cold expression is still the actual physical signed expression,
+with weights 256/16 and 176/96, original cancellations, TOTAL theta*k_a*u,
+and the complete same-state recovery maximum included exactly once.
+The improved bridge product bounds the same actual Hermitian B, using
+t^2=B0-||F||^2; its required increasing-branch inequality is checked.
+The confined residual ratio is q independent. The literal derivative is
+therefore valid on the entire closed requested q interval before endpoint
+evaluation. There are 19,542 ordinary endpoint-routed leaf partitions,
+237 ordinary full-q-interval partitions, and 11,796 confined endpoint-routed
+bins. Full direct replay verifies their actual derivative routing.
+The inherited large-box derivative was also freshly enclosed and its
+upper endpoint is below 1/40.
+
+Ordinary trace, warm-first basis, Jw=e tensor I, Jc=Z tensor e with its
+negative entry, gamma_t=9/[4(1+t^3)], alpha=255/(1456 log 2), theta=71/156,
+and the meaning q=(Tr_w rho)00 are retained. The exact signed CAR/Gibbs
+algebra passed. Complex phases/eigenframes, repeated spectra, singular low
+spectra and joint ranks 1--4 are covered by the same physical lemmas.
+Only a strictly positive high-block/scalar gap is inverted; no rho inverse
+or low-eigenvalue positivity assumption is introduced.
+
+6. Domain exhaustion, terminal status and preservation.
+
+All cap/radical/reciprocal/gap premises pass on every used new whole cell
+in the direct replay. An inapplicable physical branch never accepts a
+cell. The q-independent inherited all-energy sectors have domains that
+contain both q endpoints. The initial s=0 branches pass transport.
+Of 66 v=0 boundary parents requiring replacement, 20 belong to the accepted
+inherited prefix; all 46 new ones use universal/warm all-energy leaves
+with no energy division and no physical-gain record. Thus u=0 never needs
+E/u. For E>1/3 at s<=23/1000 the inherited positive q-independent energy
+floor passes; for s>=23/1000 the inherited 72/512125 floor applies because
+this entire q interval is below 1/5. Together with the finite bins and
+warm tails these branches exhaust the physical state domain.
+
+The final author physical-coverage-audit.json reports PASS_ALL_STATE_SLAB
+and agrees with the separate replay's counts, areas, minima and chains.
+The saved active checkpoint's status string remains IN_PROGRESS, but its
+active=null and next_failure_index=27355, the terminal slab, chains and
+coverage audit establish completion. This stale bookkeeping string is
+nonblocking and was left untouched as requested.
+
+All original bound source/evidence bytes were rechecked after validation.
+No original certificate/checkpoint, sibling research input or shared
+checkout was written. The original main worker and accepted prefix were
+not rerun. No Lean, Git, dependent build, network, extra agent or worker
+was used. The independent driver enforced a filesystem write guard and
+forbade subprocess/network calls. Only this independent directory and its
+specified attempt subdirectory contain writes. Disposable own bytecode,
+progress output and temporary files were removed. No own job remains.
+Audit sources, small exact evidence and terminal artifacts are retained.
+There is no new kernel verification, official acceptance, broader
+occupation theorem, physical minimizer or claim about Wu's full conjecture.

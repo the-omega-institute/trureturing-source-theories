@@ -1,0 +1,25 @@
+{
+  "author_evaluator_direct_replay": true,
+  "counts": {
+    "centered_bins": 12444,
+    "confined_bins": 11796,
+    "excluded_bins": 2,
+    "leaves": 23541,
+    "physical_gains": 20110,
+    "physical_proofs": 11798,
+    "positive_bins": 33589
+  },
+  "elapsed_seconds": 338.4146345841,
+  "large_energy_floor": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+  "large_s_floor": "72/512125",
+  "leaf_binding_digest": "1ab8052c1d5221d0c27828262cf3280b691a77b0308993be6535a4723968c7be",
+  "main_worker_or_search_executed": false,
+  "minimum": "10042708217646283/1000000000000000000000000",
+  "original_signed_derivative": [
+    "-17338097459451630086949/1000000000000000000000000",
+    "2406679710816457146283/100000000000000000000000"
+  ],
+  "scope": "all new accepted leaves after saved physical upgrade; no old accepted prefix replay",
+  "separate_arithmetic_backend": false,
+  "status": "PASS"
+}

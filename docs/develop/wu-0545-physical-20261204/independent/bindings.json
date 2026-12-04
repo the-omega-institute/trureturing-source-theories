@@ -1,0 +1,188 @@
+{
+  "checked": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/brief.txt": {
+      "bytes": 1128,
+      "sha256": "9323d411562830390037e05899d63a9dfe78eeb072083383687c0efeb855f089"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/certify_physical_exclusion.py": {
+      "bytes": 9987,
+      "sha256": "be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.exit.json": {
+      "bytes": 402,
+      "sha256": "cf52799f5175156b164bd98a9e7d229ae7a33e7a6d4d778b03a4184f6e83a7eb"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stdout.log": {
+      "bytes": 9427,
+      "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/flight.json": {
+      "bytes": 60,
+      "sha256": "a5de5c5f4cdb952779b25a83c7d17aeb5e885450e0ebcb869e5f46c82d920ccd"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/audit.txt": {
+      "bytes": 10922,
+      "sha256": "b2beb625d5042a113fde7101c37cbe88380424e56db36da07f45dbfa544fe02e"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/independent-exact.json": {
+      "bytes": 7401,
+      "sha256": "c914e71726a1e8703271143b80224836424d410283226861417f87da8c7ecfee"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replay-check.json": {
+      "bytes": 16712,
+      "sha256": "568cf149e9a2b7aa81cd071125325aed4583d89d52cc75f91034a7c9b789c61d"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/result.json": {
+      "bytes": 9599,
+      "sha256": "71044a2ba77f7c23af560c0a1599192401f6f41c7765fcd41071482476676831"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/physical-exclusion.json": {
+      "bytes": 9427,
+      "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/proof.txt": {
+      "bytes": 8467,
+      "sha256": "d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/certificate.py": {
+      "bytes": 21404,
+      "sha256": "188c946ac7292155295fa318e1e41c735bf948932d3af1eefd01918218a1da21"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/continuation.json": {
+      "bytes": 4634,
+      "sha256": "07a7264f00af5c62b55fa1d2b8dd65767d511f09912ea3d9b42ba53abb0aee62"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/centered.py": {
+      "bytes": 4756,
+      "sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/certificate.py": {
+      "bytes": 13305,
+      "sha256": "90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/certify_obstacle_0545.py": {
+      "bytes": 12196,
+      "sha256": "ac28c6b84dc666d9a2540c68db9212ec11079d5fafe308bf541fd676c0238ced"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/extend.py": {
+      "bytes": 5209,
+      "sha256": "617997df67ede25dd538b753e1708e16ce26040b3cdf4ed807e7816794b72f45"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/local-centered.json": {
+      "bytes": 1498,
+      "sha256": "b02ff47b775ac54a06b696d4c3207b103f8d9a31e7b5d905ad22e6f5f6d8a9e0"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/local_centered.py": {
+      "bytes": 3432,
+      "sha256": "1040a36bf7937a94be08d650c25a57c89669285dad664cc89cd6327327d36a89"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/obstacle-0545.json": {
+      "bytes": 9261,
+      "sha256": "bb5fb21fc34698cda50c92c12dd2daffe1498da60d86bda8064fb25035077b9a"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/physical0545.py": {
+      "bytes": 6805,
+      "sha256": "e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/prefix-0545.json": {
+      "bytes": 1253,
+      "sha256": "a86265e35ab56d8aae1d626005221b57908a240fa97d5c3b21e995b4796441a9"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/proof-0545.txt": {
+      "bytes": 13166,
+      "sha256": "4504ce4fdaf6d0a27b5aaabe55c2cd6aa8d7663eef1d3fa6d960b529a4b3bb03"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/replay-progress.json": {
+      "bytes": 2001,
+      "sha256": "d92e89b9db01586942a4cbd159b1a7ded78ec9fc03d5ac5b339ea3316f791a77"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume_0545.py": {
+      "bytes": 16774,
+      "sha256": "4ebe21e814fe4b29a6d70b292726678b228411a13dfbfd164c271e1753f4c181"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume_0545_physical.py": {
+      "bytes": 10736,
+      "sha256": "07adf9642a097435dc4222d7daf9c1d70d7d3ef06640c466390d3a526e2d0b3b"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume_0545_sharp.py": {
+      "bytes": 2911,
+      "sha256": "abb207db47a34ee38afa02836d0d472ffed5c585547789e5b307efbefc57099d"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/warm0545.py": {
+      "bytes": 2449,
+      "sha256": "7b7c1e11eb3862e1979c7b4ea55ccbaa2995dbd530ea27550f637cd0268252eb"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/local-coupled.json": {
+      "bytes": 2295,
+      "sha256": "a520e9cf639913dff8238fd49e928cdbba7152c1b0fc4655f037517a9cd928e1"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/proof.txt": {
+      "bytes": 14203,
+      "sha256": "4332527f8aed1a46a452cdbfbaa3ca5be95392f0ec735916c54c19f24dd90557"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/receipt.json": {
+      "bytes": 708,
+      "sha256": "35ba2f09f43c64849714dc5e80258fc028ad3ad7f363fb4d4f4d5a4cfeefb828"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/source-check.json": {
+      "bytes": 3951,
+      "sha256": "a92c1133aac702a26185522d4022c7f9774a254b269ffd1dda2b4a971afa6f28"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/fast_log.py": {
+      "bytes": 3091,
+      "sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/proof.txt": {
+      "bytes": 19681,
+      "sha256": "3e30e084bcb7d27eb6d3985def6fc088e85b9c04c212dfed9ec99558d7af66e4"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-receipt.json": {
+      "bytes": 41507,
+      "sha256": "3c188f36b793b357e1eda734d0a487a2b777e7a68f9fba1c554f264d5f74f7fb"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-validation.json": {
+      "bytes": 2035,
+      "sha256": "90ad6246eaec202f6350dd7df3d4e65178dd7516dfe5af4b2e954aae21f36ddf"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-witness.json": {
+      "bytes": 2547,
+      "sha256": "f2c35527ef0a26cf51a1e1c40bec417ed9b6ad75c241a6271c11bda6a2201b12"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp_replay.py": {
+      "bytes": 70909,
+      "sha256": "8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45"
+    },
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharpening.txt": {
+      "bytes": 4938,
+      "sha256": "e1dedc737dc4204432c989a68efa9e899a5df619efefdca57609d58ec94f357c"
+    },
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "bound_prefix_bytes": 304582,
+      "bound_prefix_sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+      "current_bytes": 304582
+    },
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+      "bound_prefix_bytes": 196420,
+      "bound_prefix_sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+      "current_bytes": 196420
+    },
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+      "bound_prefix_bytes": 216616,
+      "bound_prefix_sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+      "current_bytes": 216616
+    },
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+      "bound_prefix_bytes": 233446,
+      "bound_prefix_sha256": "9562e99dbfad7fa004d2e50a78fe29a2df71fcbe02d152eda8e74617892ba0c7",
+      "current_bytes": 257324
+    }
+  },
+  "network_or_git_authentication": false,
+  "old_active_exact_bytes": true,
+  "old_parent_journal_exact_prefix": true,
+  "status": "PASS"
+}

@@ -1,0 +1,257 @@
+{
+  "conclusion": {
+    "answer_to_iteration_question": "Yes, relative to the preserved accepted prefix and explicitly inherited physical inputs, every state in the new closed occupation slice is covered by a valid physical proof branch.",
+    "blocking_findings": [],
+    "checkpoint_preserved": {
+      "active": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-active.json",
+      "identities": {
+        "audit_physical_coverage.py": {
+          "bytes": 14767,
+          "sha256": "122ff60abc6755b9ab33d82828b7bbce04fa98252462fccd223644a066790e5a"
+        },
+        "physical-coverage-audit.json": {
+          "bytes": 6193,
+          "sha256": "f3f9e0a9fed177caa399eb7226ac26c54b19d2479b5e098e04e56ed7ea8d1bed"
+        },
+        "physical0545.py": {
+          "bytes": 6805,
+          "sha256": "e457c3f075d2ca5620386339cf0947ab9b5d5c86aff8ad6802250e92644e0bce"
+        },
+        "proof-0545.txt": {
+          "bytes": 13166,
+          "sha256": "4504ce4fdaf6d0a27b5aaabe55c2cd6aa8d7663eef1d3fa6d960b529a4b3bb03"
+        },
+        "proof-physical-integration.txt": {
+          "bytes": 13113,
+          "sha256": "06eae9bc0f764584b31252d625fbab63ed8cfc98a38dba66a1a3586f6de3678c"
+        },
+        "resume-0545-active.json": {
+          "bytes": 2767,
+          "sha256": "bc1939c4bf9fbebe7eeb4ccb5e090c1a45adca1bf7bb254a9ced20233ed5ccaa"
+        },
+        "resume-0545-parents.jsonl": {
+          "bytes": 127725100,
+          "sha256": "86cba4c442700bb536dcb19f8a4f761c2a83f43f37b69af4a14d4c47f8cb6d91"
+        },
+        "resume-0545-physical-upgrade.json": {
+          "bytes": 6971,
+          "sha256": "72065cbd99e92dc9fa39f549118da6bcedecce4b549b73b8cd5c4061d3b4f5a5"
+        },
+        "resume_0545_physical.py": {
+          "bytes": 10736,
+          "sha256": "07adf9642a097435dc4222d7daf9c1d70d7d3ef06640c466390d3a526e2d0b3b"
+        },
+        "slab-109_2000.json": {
+          "bytes": 5782,
+          "sha256": "76a802c3be58045f1ddc4e593cc9bbca53a63cde1649a75c1d274ef1bbc61228"
+        }
+      },
+      "journal": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/resume-0545-parents.jsonl",
+      "next_failure_index": 27355,
+      "pending_nodes": 0
+    },
+    "evidence": {
+      "arithmetic-replay.json": {
+        "bytes": 1061,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/arithmetic-replay.json",
+        "sha256": "113aee155e9bf4356f3ebce16aba419eb68672ea537f6c18749dde297167a1d4"
+      },
+      "audit-stream.stdout.log": {
+        "bytes": 4959,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/audit-stream.stdout.log",
+        "sha256": "91dbcaddfa124222b9bc2ddf1653ae5752ca1892585e5528a4b45b3ae7ecaf82"
+      },
+      "audit_source_domains.py": {
+        "bytes": 3914,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/audit_source_domains.py",
+        "sha256": "98821c249b14f25c4538921524c80bd01506b0e374360d0fc4babfe99b54395c"
+      },
+      "audit_stream.py": {
+        "bytes": 23064,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/audit_stream.py",
+        "sha256": "5045c4c7d9aaaa3ba6bb485528fea960d0f6dd10633c7c8ec85bb170e0c85a4f"
+      },
+      "bindings.json": {
+        "bytes": 11243,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/bindings.json",
+        "sha256": "6152350f0e1e131480addce8f7020dac081304427f988e10bf6150b309af87d8"
+      },
+      "chosen-physical-samples.json": {
+        "bytes": 68785,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/chosen-physical-samples.json",
+        "sha256": "915a87dd73e5d9d764011ab3c124aa2fb7775bcd4cbaac0707a7115b7aaa1b4b"
+      },
+      "exact-challenges.json": {
+        "bytes": 17972,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/exact-challenges.json",
+        "sha256": "43e8882702b9b6e92c187b13f98a74f2ade9ca26df4d454db489e64e9b4ae6a1"
+      },
+      "exact_challenges.py": {
+        "bytes": 12111,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/exact_challenges.py",
+        "sha256": "2f0c35658305521b74b492a3bd6569ecce1c1613bf88551bd974744edc2bb4c1"
+      },
+      "final-checks.json": {
+        "bytes": 2100,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/final-checks.json",
+        "sha256": "f92d383262f17e30797fcd21adac926fb487fad98f622c5f2154f5f3c122a390"
+      },
+      "old-partition.json": {
+        "bytes": 522,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/old-partition.json",
+        "sha256": "3488e0038e851dc9262bb6d814bcce00977ef77553bba067e9bec1aaccdc3c05"
+      },
+      "partition-replay.json": {
+        "bytes": 1400,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/partition-replay.json",
+        "sha256": "121f025d6ba7c8495d17374d441bdd24ab494c589a08f2b7f85c8b3906b6aab8"
+      },
+      "portable-source.stdout.json": {
+        "bytes": 484,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/portable-source.stdout.json",
+        "sha256": "67ed6acc943419651576eeba29784b2b07c26a8e7edd816f2be08ae97c99f78d"
+      },
+      "routing-counts.json": {
+        "bytes": 184,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/routing-counts.json",
+        "sha256": "08f3fadc43e59af31efe99f6aad09de583a6ae84a7aed16bc29a96ae0ebaf175"
+      },
+      "source-domain-check.json": {
+        "bytes": 2782,
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/source-domain-check.json",
+        "sha256": "d967a87df6483b94f870ea5cb2a60bd659a9b9fbed61e18028a2487757ee0e5f"
+      }
+    },
+    "independent_second_backend": {
+      "author_modules_imported": false,
+      "full_second_backend_slab_replay": false,
+      "radical_endpoints_verified": 1730,
+      "scope": "representative whole-cell proofs: both exclusions, first/last/smallest confined signed candidates, improved unconditional gain, closed q endpoints and root junction cases",
+      "status": "PASS"
+    },
+    "limits": [
+      "Accepted historical prefix and physical theorem inputs are inherited, as requested.",
+      "All new accepted arithmetic was directly replayed with the reviewed evaluator; the separately implemented finer arithmetic covers representative cases, not the whole slab.",
+      "No fresh network/Git authentication, kernel verification, official acceptance or claim about the full Wu conjecture."
+    ],
+    "new_accepted_arithmetic": {
+      "author_evaluator_direct_replay": true,
+      "counts": {
+        "centered_bins": 12444,
+        "confined_bins": 11796,
+        "excluded_bins": 2,
+        "leaves": 23541,
+        "physical_gains": 20110,
+        "physical_proofs": 11798,
+        "positive_bins": 33589
+      },
+      "elapsed_seconds": 338.4146345841,
+      "large_energy_floor": "9670111263242165365441011055109339941385927337040893055007828612973622818898931153223349385340156636833/77999954655794602930843151235620560102873068398502700782871662594826209224997848746773513139605553152000",
+      "large_s_floor": "72/512125",
+      "leaf_binding_digest": "1ab8052c1d5221d0c27828262cf3280b691a77b0308993be6535a4723968c7be",
+      "main_worker_or_search_executed": false,
+      "minimum": "10042708217646283/1000000000000000000000000",
+      "original_signed_derivative": [
+        "-17338097459451630086949/1000000000000000000000000",
+        "2406679710816457146283/100000000000000000000000"
+      ],
+      "scope": "all new accepted leaves after saved physical upgrade; no old accepted prefix replay",
+      "separate_arithmetic_backend": false,
+      "status": "PASS"
+    },
+    "nonblocking_notes": [
+      {
+        "detail": "The preserved active checkpoint says IN_PROGRESS, while active=null, next_failure_index=27355, matched terminal chains, PASS slab and PASS_ALL_STATE_SLAB establish completion. It was not modified.",
+        "item": "stale_checkpoint_status_string"
+      }
+    ],
+    "partition": {
+      "accepted_prefix_numerically_replayed": false,
+      "closed_q": [
+        "109/2000",
+        "11/200"
+      ],
+      "complete": true,
+      "final_leaf_chain": "6292de975886aa067a6bc81d1a1e06749830c768d0593a046a271729a68d9c50",
+      "final_parent_chain": "bb892c527e908713bedca3b97134aebfb07cac02f2dbe59abdff41d487b26d79",
+      "global_excess_above_target": "59728699063/1000000000000000000000000",
+      "global_minimum_stored_floor": "10000059728699063/1000000000000000000000000",
+      "inherited_replacement_minimum": "10000059728699063/1000000000000000000000000",
+      "max_new_depth": 24,
+      "minimum_preserved_transport": "2052774448108246725432228616664443745829/148089640059020105468750000000000000000000000000",
+      "new_completed_parents": 21122,
+      "new_leaves": 23541,
+      "new_methods": {
+        "finite_energy_plus_warm_tail": 19779,
+        "refreshed_warm_all_energy": 331,
+        "warm_all_energy": 3431
+      },
+      "new_minimum": "10042708217646283/1000000000000000000000000",
+      "new_qsv_volume": "2907719670059/13743895347200000000",
+      "new_stats": {
+        "bridge_signed": 21793,
+        "confined_physical_signed": 11796,
+        "energy_bins": 33591,
+        "physical_exclusion": 2
+      },
+      "new_sv_area": "2907719670059/6871947673600000",
+      "old_rectangles": 58907,
+      "preserved_rectangles": 31552,
+      "previous_completed_parents": 6233,
+      "previous_partial_leaves": 1527,
+      "replacement_parents": 27355,
+      "status": "PASS",
+      "streaming": true
+    },
+    "preservation": {
+      "accepted_prefix_numerically_replayed": false,
+      "approved_sibling_local_certificate_rerun": false,
+      "disposable_material_cleaned": true,
+      "main_worker_or_search_rerun": false,
+      "no_lean_git_network_dependent_build_or_further_workers": true,
+      "original_certificate_or_checkpoint_written": false,
+      "own_jobs_remaining": 0,
+      "write_scope": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent"
+    },
+    "scope": {
+      "closed_q": [
+        "109/2000",
+        "11/200"
+      ],
+      "complex_phases_and_eigenframes": true,
+      "exponent": 3,
+      "joint_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ordinary_trace": true,
+      "physical_jumps": {
+        "cold": "Z tensor e",
+        "warm": "e tensor I"
+      },
+      "q_is_cold_empty_occupation": true,
+      "root_odds": [
+        2,
+        16
+      ],
+      "singular_and_repeated_spectra": true,
+      "strict_delta_margin": "1/100000000"
+    },
+    "source_and_domain_checks": {
+      "bound_identities_rechecked": 44,
+      "closed_energy_adjacency_and_unbounded_tail": "PASS",
+      "finite_residual_updates": "PASS",
+      "published_portable_source_check": "PASS",
+      "q_derivative_routing": "PASS",
+      "s_zero_u_zero_large_s_and_large_energy_routing": "PASS",
+      "same_state_quantifiers": "PASS",
+      "signed_CAR_and_Gibbs_algebra": "PASS",
+      "status": "PASS"
+    },
+    "status": "PASS_INDEPENDENT_SLAB_AUDIT_AND_NEW_ACCEPTED_REPLAY",
+    "verdict": "approve"
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0550-analytic-20261204/followup/final-independent/consensus-rnd/sshx/75dc9011975d065548e7cb0b/attempt-1/audit.txt"
+}

@@ -1,0 +1,206 @@
+{
+  "conclusion": {
+    "artifacts": {
+      "/Users/macstudio/.sshx/6b12b37f14df1ae3d45395e3/attempt-1/audit.txt": {
+        "bytes": 10922,
+        "sha256": "b2beb625d5042a113fde7101c37cbe88380424e56db36da07f45dbfa544fe02e"
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/independent-exact.json": {
+        "bytes": 7401,
+        "sha256": "c914e71726a1e8703271143b80224836424d410283226861417f87da8c7ecfee"
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/independent_exact.py": {
+        "bytes": 7567,
+        "sha256": "02cc1777b4b57530d7676e578e9f788b11f920e4d50992699434692482dd9880"
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replay-check.json": {
+        "bytes": 16712,
+        "sha256": "568cf149e9a2b7aa81cd071125325aed4583d89d52cc75f91034a7c9b789c61d"
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replay.stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replay.stdout.log": {
+        "bytes": 9427,
+        "sha256": "553b40ff82a82dd511e3a4bcbe045bb95880aadb59dd1b8120f0244f2748724a"
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replay_private.py": {
+        "bytes": 4552,
+        "sha256": "5cfa71b10d96684596c716efca20a55d0c96d53a9f3a92924b3f280c025066da"
+      },
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replayed-physical-exclusion.json": {
+        "bytes": 9427,
+        "sha256": "553b40ff82a82dd511e3a4bcbe045bb95880aadb59dd1b8120f0244f2748724a"
+      }
+    },
+    "checked": {
+      "actual_inherited_S_spectral_bounds": true,
+      "all_inequality_directions": true,
+      "both_directed_cubic_ratios": true,
+      "closed_endpoints": true,
+      "complex_Hilbert_Schmidt_projection": true,
+      "no_independent_energy_bounds_added": true,
+      "physical_jump_normalization_and_signs": true,
+      "positive_part_zero_region": true,
+      "rank_and_spectral_degeneracy_scope": true,
+      "residual_confinement": true,
+      "same_state_warm_crossing": true,
+      "second_parameter_update": true
+    },
+    "cleanup": {
+      "preserved": "Private reproducible audit sources and exact evidence; all original durable evidence untouched",
+      "running_own_jobs": 0,
+      "temporary_files_remaining": 0,
+      "worktrees_created": 0
+    },
+    "exact_closed_box": {
+      "energy": [
+        "158951822575424697731/100000000000000000000000",
+        "1589518229010180591341/1000000000000000000000000"
+      ],
+      "energy_ratio": [
+        "2045483626673/1000000000000",
+        "2045483626873/1000000000000"
+      ],
+      "failed_parent_index": 6253,
+      "old_journal_id": [
+        991,
+        6
+      ],
+      "q": [
+        "109/2000",
+        "545000001/10000000000"
+      ],
+      "s": [
+        "2448046873/2000000000000",
+        "2448046877/2000000000000"
+      ],
+      "u": [
+        "777086751038733366943/1000000000000000000000000",
+        "777086752554519767327/1000000000000000000000000"
+      ],
+      "v": [
+        "635640679679/1000000000000",
+        "635640679879/1000000000000"
+      ]
+    },
+    "exact_evidence": {
+      "contradiction_gap_lower": "409491825493119728641/500000000000000000000000",
+      "improved_gain_lower": "23151305261993119728641/500000000000000000000000",
+      "necessary_residual_ratio": "r/u < 1/10000",
+      "simple_gap_strict_lower": "409/500000",
+      "stage1_cut_gap_lower": "264466175822303871/100000000000000000000000",
+      "stage1_half_derivative_lower": "827872107490247479823/500000000000000000000000"
+    },
+    "findings": [],
+    "flight_id": "6b12b37f14df1ae3d45395e3",
+    "limits": {
+      "fresh_network_commit_authentication": false,
+      "official_or_Lean_acceptance": false,
+      "physical_deficit_sign_claimed": false,
+      "retained_local_publication_consistency_checked": true,
+      "whole_failed_parent_certified": false,
+      "whole_occupation_slab_certified": false
+    },
+    "original_evidence": {
+      "all_eight_parent_files_unchanged_bytes_mtime_inode": true,
+      "files": {
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/brief.txt": {
+          "bytes": 1128,
+          "inode": 3657900750,
+          "mtime_ns": 1796387245355374817,
+          "sha256": "9323d411562830390037e05899d63a9dfe78eeb072083383687c0efeb855f089"
+        },
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/certify_physical_exclusion.py": {
+          "bytes": 9987,
+          "inode": 3657906038,
+          "mtime_ns": 1796387539906829677,
+          "sha256": "be53a36b383474d7282c6e1f28d6d98d7df1df26879b1e8361684808c24bb214"
+        },
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.exit.json": {
+          "bytes": 402,
+          "inode": 3657906203,
+          "mtime_ns": 1796387653048903463,
+          "sha256": "cf52799f5175156b164bd98a9e7d229ae7a33e7a6d4d778b03a4184f6e83a7eb"
+        },
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stderr.log": {
+          "bytes": 0,
+          "inode": 3657906201,
+          "mtime_ns": 1796387652890581019,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/checker.stdout.log": {
+          "bytes": 9427,
+          "inode": 3657906200,
+          "mtime_ns": 1796387653048729212,
+          "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+        },
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/flight.json": {
+          "bytes": 60,
+          "inode": 3657900752,
+          "mtime_ns": 1796387245369324157,
+          "sha256": "a5de5c5f4cdb952779b25a83c7d17aeb5e885450e0ebcb869e5f46c82d920ccd"
+        },
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/physical-exclusion.json": {
+          "bytes": 9427,
+          "inode": 3657907404,
+          "mtime_ns": 1796387653048238958,
+          "sha256": "44a60806b3b5077f8f21fb93722b91665eb334b1204635a4cf10ddfadae682d1"
+        },
+        "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/proof.txt": {
+          "bytes": 8467,
+          "inode": 3657906039,
+          "mtime_ns": 1796387598969940094,
+          "sha256": "d10fec9ceab0ae51a5c7d2e7a6f1ce8369f15f7a48db43510dd13fc14c5fb50b"
+        }
+      },
+      "final_identity_matches_before": true
+    },
+    "own_audit": "/Users/macstudio/.sshx/6b12b37f14df1ae3d45395e3/attempt-1/audit.txt",
+    "replay": {
+      "all_replay_writes_confined_to_independent_directory": true,
+      "deterministic_top_level_fields_matched": 22,
+      "excluded_observations": [
+        "maximum_resident_set_size_bytes",
+        "observed_wall_seconds"
+      ],
+      "exit_code": 0,
+      "partition_file_opened": false,
+      "private_output": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0545-physical-realizability-20261204/independent/replayed-physical-exclusion.json",
+      "recursive_mathematical_match": true,
+      "sole_in_memory_override": "atomic_json destination redirected to private output",
+      "source_file_imported_in_place": true,
+      "subprocess_and_network_forbidden": true,
+      "unmodified_original_main": true
+    },
+    "restrictions": {
+      "Git_commands_or_changes": false,
+      "Lean_used": false,
+      "external_writes_except_requested_runner_artifacts": false,
+      "network_used": false,
+      "new_broad_partition": false,
+      "other_agents_used": false,
+      "worktree_created": false
+    },
+    "reusable_confinement": {
+      "evaluated_adjacent_boxes": false,
+      "full_piecewise_root_test_in_own_audit": true,
+      "lower_envelope": "L(x)=d0*x^2+K*(A-B*x)_+^2, using d0<=d, K<=kappa, A<=a, B>=b",
+      "present_box_stronger_bound": "r/u < 3/40000",
+      "sufficient_test": "A-B*x0>0, (d0+K*B^2)*x0-K*A*B>=0, L(x0)>sup(k-2) imply r/u<x0^2"
+    },
+    "separate_arithmetic": {
+      "arithmetic": "Exact Fraction endpoints, directed 10^-40 roots, every root checked by integer powers; no floats",
+      "exit_code": 0,
+      "imports_author_modules": false,
+      "tighter_intervals_inside_saved_bounds": 20,
+      "verified_radical_endpoints": 72
+    },
+    "stage": "review",
+    "statement": "The stated selected closed q,s,v,E/u box contains no coordinates of an actual complex trace-one PSD 4x4 state, under the audited inherited physical lemmas.",
+    "status": "PASS_INDEPENDENT_AUDIT_AND_EXACT_REPLAY",
+    "verdict": "approve"
+  },
+  "log_ref": "/Users/macstudio/.sshx/6b12b37f14df1ae3d45395e3/attempt-1/audit.txt"
+}

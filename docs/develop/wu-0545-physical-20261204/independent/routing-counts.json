@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "ordinary_full_q_interval": 237,
+    "ordinary_q_endpoint": 19542,
+    "physical_q_endpoint": 11796,
+    "root_positive_part_root": 35394
+  },
+  "status": "PASS"
+}

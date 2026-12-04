@@ -1,0 +1,31 @@
+{
+  "accepted_leaf_chain": "a6a7ecfd114167762c0f3a9c36e1fa9ee5dd698259011d8d8af3fd05f04f3bb8",
+  "accepted_parent_chain": "ddb6f8972215e66aaaba858062603e85b22db2e25cd993d926c0300574be97bf",
+  "accepted_work_replayed": false,
+  "manifest": {
+    "centered.py": {
+      "bytes": 4756,
+      "sha256": "30a65eb7ef4ee36191cd93fc57d92d098a3a779be5f90471bda459415207bedc"
+    },
+    "resume_0545.py": {
+      "bytes": 16774,
+      "sha256": "4ebe21e814fe4b29a6d70b292726678b228411a13dfbfd164c271e1753f4c181"
+    },
+    "resume_0545_sharp.py": {
+      "bytes": 2911,
+      "sha256": "abb207db47a34ee38afa02836d0d472ffed5c585547789e5b307efbefc57099d"
+    },
+    "warm0545.py": {
+      "bytes": 2449,
+      "sha256": "7b7c1e11eb3862e1979c7b4ea55ccbaa2995dbd530ea27550f637cd0268252eb"
+    }
+  },
+  "new_generated_tile_sha256": "d06b01f90a0404f9ec52fd464cb5197c770d0a181eb603edf9262a4610dd427d",
+  "old_generated_tile_sha256": "45a82f805586eef50fb1cbb401a8db77eb182ebc553143983b0976303ca4b936",
+  "parent_index": 6233,
+  "physical_change": "same proved warm coercivity with S1/S3 and six finite caps; no fixed point",
+  "previous_active": {
+    "bytes": 3067,
+    "sha256": "41f74cf861836dc26108fe1d530efe83a762e2e8fd8ef611ad9fbb2d1f9de122"
+  }
+}
