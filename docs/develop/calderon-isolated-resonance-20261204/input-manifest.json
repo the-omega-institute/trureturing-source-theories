@@ -1,0 +1,43 @@
+{
+  "classification": "repo-derived mathematical prose; no Lean/kernel certification",
+  "source_revision": "d6f9ea0b4a474c4a977aac2ed6147b643321a6ec",
+  "original_model_revision": "e313dc09898a130aa37d3db74f011945fbdade93",
+  "sections": "25-33",
+  "inputs": {
+    "proof.txt": {
+      "original_relative_path": "../proof.txt",
+      "bytes": 9351,
+      "sha256": "42e8fbbcc9f92ce0e55ce14600e83533c0bda0ff7525bab57ffa55873de1f364"
+    },
+    "uniform-analytic-rows-and-lower.txt": {
+      "original_relative_path": "../uniform-analytic-rows-and-lower.txt",
+      "bytes": 7443,
+      "sha256": "ee510326aa49f8821a6fdf152b0859b350058a3147c0d5c1caf546d0899607e4"
+    },
+    "double-pole-hard-directions.txt": {
+      "original_relative_path": "../double-pole-hard-directions.txt",
+      "bytes": 3290,
+      "sha256": "1566b6e39de092ca3891831fafc2d8b57501238b9ba00eb6745ef4cdc5aed3c5"
+    },
+    "upper-review/audit.txt": {
+      "original_relative_path": "../independent/consensus-rnd/sshx/f0cb85c4a484e9d9acb1b08b/attempt-1/audit.txt",
+      "bytes": 18009,
+      "sha256": "60e662a06ac4769a979f89f2f608253247666f759560174acaed6a8970442727"
+    },
+    "upper-review/result.json": {
+      "original_relative_path": "../independent/consensus-rnd/sshx/f0cb85c4a484e9d9acb1b08b/attempt-1/result.json",
+      "bytes": 15148,
+      "sha256": "48de68508e6f317dfa4af71d7a731fc784d3ee84b0e4c5578cbc177a32689a57"
+    },
+    "lower-review/audit.txt": {
+      "original_relative_path": "../lower-review/consensus-rnd/sshx/d1f1f386fd6af3e9f7c93154/attempt-1/audit.txt",
+      "bytes": 13555,
+      "sha256": "e03046b5c3e66cc4957c11d01c26121ddd9935ed926930fc8fc31554e1c69647"
+    },
+    "lower-review/result.json": {
+      "original_relative_path": "../lower-review/consensus-rnd/sshx/d1f1f386fd6af3e9f7c93154/attempt-1/result.json",
+      "bytes": 5656,
+      "sha256": "ae528cc4c050b5e7ecbd25f26e8d31276cebacaf410252c22cde0200f875fdb1"
+    }
+  }
+}

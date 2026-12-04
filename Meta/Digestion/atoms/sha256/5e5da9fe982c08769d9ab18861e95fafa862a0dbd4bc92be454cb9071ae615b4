@@ -1,0 +1,33 @@
+**Proposition 27.1 (Unknown-independent physical filters).** There are fixed bounded real projections $Q_D,Q_N$ on the original measured variables, and fixed recovery and observation rectangles $U\Subset D$, $N_0\Subset N$, such that
+
+$$
+\Psi_\mu=(Q_D\otimes Q_N)K_{\mu,z}
+        =(Q_D\otimes Q_N)K_\mu^{\rm reg},\qquad
+F_\mu h=\gamma(\mu)\Psi_\mu|_{U\times N_0}
+\tag{27.1}
+$$
+
+extend through $\mu=\Lambda$. Every pole-containing term is killed exactly, and for uniform $C,\theta>0$,
+
+$$
+\|\alpha\|_{L^\infty(U)}
+ \le C\|h\|_2^{1-\theta}\|F_\mu h\|_{L^2(U\times N_0)}^\theta.
+\tag{27.2}
+$$
+
+*Proof.* Choose $D_1\Subset D$ disjoint from $U$, and $N_1\Subset N$. The $\psi_a$ restricted to either patch are linearly independent: a combination of the eigenfunctions with both zero Dirichlet and zero Neumann data on an open patch vanishes by boundary uniqueness. Invert the physical Gram matrices to obtain fixed real duals $d_a,n_a$, supported in those patches, with $\int d_a\psi_b=\int n_a\psi_b=\delta_{ab}$. Define
+
+$$
+Q_D f=f-\sum_a\psi_a\int_D d_af\,dS,\qquad
+Q_N g=g-\sum_a\psi_a\int_N n_ag\,dS.
+\tag{27.3}
+$$
+
+They annihilate every $\psi_a$ and need not be orthogonal. Expansion of (25.3) in the two physical factors gives a double-pole term with a $\psi$ in each measured variable and two cross terms each with a $\psi$ in one variable. Equation (27.1) follows for every actual $h$, without estimating or subtracting any unknown-dependent coefficient.
+
+Expanding the right side of (27.1) adds to $K_\mu^{\rm reg}$ only terms of the form $-\psi_a(x)A_a(y)$, $-\psi_b(y)B_b(x)$ and $\psi_a(x)\psi_b(y)C_{ab}$, where $A_a$ integrates the regular kernel over $D_1$, $B_b$ over $N_1$, and $C_{ab}$ over $D_1\times N_1$, against the duals. Near $U\times U$ these terms are jointly holomorphic and bounded by $C\|h\|_2$, by separation and the fixed finite $L^1$ norms of the duals. In the geodesic germ they contribute an ordinary holomorphic $H(s)$. For $n\ge4$, $s^{n-3}H(s)$ has zero value at zero; for $n=3$ it changes only the free finite part. The signed leading trace coefficients in (26.5) survive.
+
+Choose $D_1$ to be a sufficiently small coordinate ball and fix a path from $N_0$ to a positive-separation point near a chosen $x_0\in U$, avoiding $K,D_1,x_0$. Such a path exists since $n-1\ge2$; one may fix the path first and place $D_1$ in a remaining part of $D$. Shrink $U$ so a common finite chain of analytic tubes stays separated for every real source in $U$. The path need not avoid $N_1$: integration there has already been performed and its moving-variable dependence is only through $\psi_b(y)$. All local diagonal loops remain separated from both integration patches.
+
+Use the measured norm on $U\times N_0$ directly. The uniform real derivative bounds give the initial $L^2$-to-sup power $1/n$ in product dimension $2(n-1)$, as in (22.1). The fixed interpolation and observation chain, then the base branch plus exactly three turns of §22, give four power-small values with Vandermonde determinant $12(2\pi i)^6$. Its bounded inverse and fixed propagation of the single-valued coefficients to zero recover (27.2). Division by $\gamma(\mu)$ costs a fixed constant because it stays bounded away from zero on the disk. No path, radius, exponent or dual depends on the data.
+

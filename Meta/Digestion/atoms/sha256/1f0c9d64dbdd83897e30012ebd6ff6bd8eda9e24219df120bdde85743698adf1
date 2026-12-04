@@ -1,0 +1,46 @@
+**Theorem 31.1 (Quantitative lower for arbitrary predictable raw strategies).** Let $J_N$ be any known nonempty subset of the fixed real isolated punctured interval, with $|\mu-\Lambda|\ge\omega_N>0$ for every $\mu\in J_N$. In the original raw experiment (25.2), allow all normalized real cap probes and all predictable choices of frequencies in $J_N$. There are fixed $C_1,c,c_r>0$ such that
+
+$$
+k_N=\max\!\left\{1,\left\lceil c^{-1}\log\!\left(
+ \frac{C_1M\omega_N^{-1}\sqrt N}{\sigma}\right)\right\rceil\right\},
+\qquad
+\inf_{\text{strategies},\widehat h}\sup_{h\in\mathcal H_r(M)}
+ \mathbb E_h\|\widehat h-h\|_2^2\ge c_rM^2k_N^{-2r}.
+\tag{31.1}
+$$
+
+The amplification factor inside the logarithm has exponent one. The constants are independent of $J_N,\omega_N,N,M,\sigma$ with $r$ fixed and the physical parameters fixed as above.
+
+*Proof.* The exact double-pole coefficient is
+
+$$
+K_{{\rm res},{\rm res}}[h](x,y)
+ =\sum_{a,b}\psi_a(x)\psi_b(y)L_{ab}(h).
+\tag{31.2}
+$$
+
+For the sequence (29.1) this vanishes identically. Its actual unscaled raw data are exactly
+
+$$
+\begin{aligned}
+K_\mu[h_k]&=t^{-1}\bigl(K_{{\rm res},{\rm reg},\mu}[h_k]
+                   +K_{{\rm reg},{\rm res},\mu}[h_k]\bigr)
+                   +K_{{\rm reg},{\rm reg},\mu}[h_k],\\
+\|T_\mu h_k\|_Y&\le C|t|^{-1}e^{-ck},\qquad 0<|t|\le t_0.
+\end{aligned}
+\tag{31.3}
+$$
+
+The regular term is absorbed by a fixed constant depending on $t_0$. The physical multiplier is retained. Without the finite constraints the scaled-product row argument would give $|t|^{-2}$; (31.2) eliminates that entire channel exactly, including multiple eigenspaces.
+
+Choose $0,Mh_{k_N}$ before the strategy seed or any history. At each common transcript argument, a predictable strategy selects the same frequency and probes in the two conditional densities. Equation (31.3) bounds their conditional mean difference by $CM\omega_N^{-1}e^{-ck_N}$. Including the seed with its identical parameter-independent law, the exact Gaussian entropy chain gives
+
+$$
+D_{\rm KL}(P_{Mh_{k_N}}\|P_0)
+ \le\frac{NC^2M^2\omega_N^{-2}e^{-2ck_N}}{2\sigma^2}
+ \le\frac18
+\tag{31.4}
+$$
+
+for sufficiently large fixed $C_1$, also when the maximum in (31.1) selects one. Pinsker and the original nearest-alternative testing argument give (31.1) using $\|Mh_{k_N}\|_2=b_rMk_N^{-r}$. Equality of the random history laws is not assumed. The alternatives depend on the known experiment sizes and gap, and are common to every admissible strategy; no post-seed nullspace is selected. The scaled kernels are proof devices and do not rescale the actual Gaussian noise.
+

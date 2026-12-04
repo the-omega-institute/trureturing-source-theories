@@ -1,0 +1,24 @@
+**Lemma 29.1 (Common analytic rows and constrained smooth alternatives).** For every fixed $r>0$ there is one real sequence $h_k\in C_c^\infty(K^\circ)$, chosen before all probes, frequencies, histories and private seeds, such that
+
+$$
+\int_\Sigma h_k\,dS=0,\qquad \|h_k\|_r\le1,\qquad
+\|h_k\|_2=b_r k^{-r},\qquad
+L_{ab}(h_k)=0\quad(1\le a\le b\le q),
+\tag{29.1}
+$$
+
+where $L_{ab}(h)=\int_B(E_\kappa h)\phi_a\phi_b\,dx$. Uniformly through $\Lambda$, the regular-product and the two residue–regular cross kernels applied to $h_k$ have $Y$ norm at most $Ce^{-ck}$. The full filtered kernel $\widetilde F_\mu h=\gamma(\mu)(Q_D\otimes Q_N)K_\mu^{\rm reg}[h]$ on $D\times N$ has the same bound.
+
+*Proof.* Work on a fixed sufficiently small closed coordinate cube inside $K^\circ$, separated from the whole original measured caps. For the product of two regular factors, (26.1) gives a uniform $L^1(B)$ bound: near either measured source the other factor vanishes linearly. On the control collar both factors have common analytic bounds and zero off-source Dirichlet data, with the analytic inhomogeneity in (25.4) retained. A cross product replaces one factor by a smooth zero-Dirichlet eigenfunction and improves the source integrability. The original Lemma 22.2 applies to each family using the fixed inverse $L_{\kappa,D}^{-1}$, its positive Green/torsion bound, and the inhomogeneous analytic estimate of original Lemma 22.1. Their physical control rows are $-\partial_\nu L_{\kappa,D}^{-1}$ of these products. They have common factorial bounds and degree-less-than-$k$ Taylor remainders $Ce^{-ck}$ on one smaller cube, uniformly for all real frequencies and $(x,y)\in\overline D\times\overline N$. The same statement holds for the scaled product $(tP_\mu)^2$, although the cross-product estimate will be sharper.
+
+Use the original disjoint real bump span $\mathcal B_k$ on that cube, with dimension $(Lk)^{n-1}$. Impose the physical coordinate moments $\int h\theta^\alpha\,dS=0$, $|\alpha|<k$, and all $q(q+1)/2$ exact functionals $L_{ab}$. Choose the fixed grid factor $L$ sufficiently large that
+
+$$
+(Lk)^{n-1}>\binom{k+n-2}{n-1}+q(q+1)/2\qquad(k\ge1).
+\tag{29.2}
+$$
+
+The common kernel contains a nonzero real vector. Normalize it to physical $L^2$ norm one. The constant moment gives exact boundary mean zero, including chart density. The original integer Sobolev estimate holds for every coefficient vector in the bump span, so restriction to this subspace preserves it. Interpolation gives the same $C_rk^r$ bound for every real $r>0$. Rescaling by $(C_rk^r)^{-1}$ proves (29.1), with a fixed changed $b_r>0$ if necessary. Pairing the common moment constraints with each row's Taylor polynomial leaves only its exponential remainder. Bounded filtering and bounded $\gamma$ preserve that estimate.
+
+Choose these representatives once from the common kernels, using only the known geometry, eigenspace and index. This constructs a common sequence inside the original hard spaces; it does not assert that an arbitrary previously chosen representative already satisfied $L_{ab}=0$. Smoothness, support and exact mean zero preserve the original Proposition 22.4 exact-volume tangent realization, whose amplitude remains direction-dependent.
+

@@ -1,0 +1,188 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "terminal": true,
+    "summary": "The actual original physical cap measurements support uniform conditional logarithmic upper reconstruction and a uniform finite-probe Gaussian squared-risk upper on a sufficiently small punctured interval about one fixed known isolated Dirichlet eigenvalue. No blocking mathematical gap was found. This does not establish a matching uniform raw-data lower or the unrestricted experiment at resonance.",
+    "iteration_answer": "Yes, for every known real nonresonant mu in the stated fixed punctured interval, with bounded factorwise annihilation implemented by original cap-supported normalized probes.",
+    "audited_manuscript": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/proof.txt",
+      "sha256": "42e8fbbcc9f92ce0e55ce14600e83533c0bda0ff7525bab57ffa55873de1f364",
+      "bytes": 9351,
+      "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+    },
+    "approved_scope": {
+      "geometry": "The same physical ball B_R^n, n>=3, original D,N,K,A and physical surface measure; no enlargement of measured caps.",
+      "parameters": "Fixed lambda_0 and kappa=4 lambda_0/(n-2) satisfying lambda_1>max(lambda_0,-kappa,0); both signs of lambda_0 and lambda_0=0 are allowed. Fix one known isolated eigenvalue Lambda with its full eigenspace.",
+      "frequency": "All known real mu with 0<|mu-Lambda|<epsilon; one closed complex disk is chosen once to exclude all other eigenvalues, zero and lambda_0.",
+      "unknown": "Original real smooth interior-K-supported mean-zero h, z=E_kappa h; estimates extend to the same supported mean-zero L2 closure and closed physical H^s radius-M class.",
+      "physical_operator": "T_mu h=gamma(mu) integral_B z P_mu(.,x)P_mu(.,y), gamma(mu)=4(lambda_0-mu)/(n-2), on original D x N.",
+      "uniformity": "Constants and positive trace exponent are independent of h, its higher regularity or bandwidth, noise and |mu-Lambda|. They may depend on Lambda, its eigenspace, the fixed disk, geometry, lambda_0 and Sobolev order; risk constants also depend on fixed M and sigma. The frequency is known.",
+      "trace_estimate": "sup_U |partial_in z| <= C ||h||_2^(1-theta) ||F_mu h||_2^theta, theta>0 uniform, with F_mu=gamma(mu)(Q_D tensor Q_N)K_mu restricted to fixed smaller recovery/observation rectangles.",
+      "conditional_upper": "||h||_2 <= C_s M[log(e M/delta_f)]^(-s) for 0<delta_f=||F_mu h||_2<=M, s>0. Zero data imply h=0; differences use their true radius 2M. Bounded filtering also gives a uniform upper from original full-kernel adversarial L2 errors.",
+      "gaussian_upper": "For fixed s,M,sigma>0, original real cap-supported probes with each physical L2 norm <=1 attain sup_mu sup_h E||hhat_mu-h||_2^2 <= C_(s,M,sigma)(log N)^(-2s) for large N, with a common finite-budget convention.",
+      "resonance_value": "The filtered operator and its germ have a continuous analytic extension to mu=Lambda. This is not a definition of the unrestricted original resonant Dirichlet experiment."
+    },
+    "checks": [
+      {
+        "topic": "Exact resolvent residue and Poisson sign",
+        "status": "pass",
+        "location": "proof.txt:26-46",
+        "detail": "For t=mu-Lambda, R_mu=-Pi/t+S_mu and P_mu=P_res/t+P_mu^reg with P_res=sum phi_a psi_a, outward psi_a=partial_nu phi_a. Green identity t<u,phi_a>=int f psi_a agrees. Also P_mu^reg=P_0+mu S_mu P_0+P_res/Lambda, retaining the boundary identity."
+      },
+      {
+        "topic": "Uniform reduced real resolvent and observation analyticity",
+        "status": "pass",
+        "location": "proof.txt:39-61,110-133",
+        "detail": "A reduced finite-time heat identity gives |S_mu|<=C G_0 uniformly on the fixed complex disk. Hence the original two-order Poisson estimate is uniform for P_mu^reg. For real x, v_x=S_mu[zP_mu^reg(.,x)] solves (A-mu)v_x=(I-Pi)[zP_mu^reg(.,x)], and K_mu^reg=-partial_nu v_x. Uniform L1 and analytic inhomogeneous-source bounds yield the required common observation polydisks."
+      },
+      {
+        "topic": "Complete finite pole annihilation and original dual probes",
+        "status": "pass",
+        "location": "proof.txt:65-102",
+        "detail": "Boundary uniqueness makes the Gram matrices positive on every nonempty D_1,N_1. Q_D psi_a=Q_N psi_a=0. Every t^-2 term has both spectral boundary factors; each t^-1 mixed term has one. Thus all pole-containing terms vanish exactly, including their analytic frequency dependence, without any h-dependent coefficient subtraction."
+      },
+      {
+        "topic": "Path, patch separation and unchanged signed coefficient",
+        "status": "pass",
+        "location": "proof.txt:106-145",
+        "detail": "Choose a small coordinate-ball D_1 disjoint from U and a fixed path avoiding D_1,x,K, then shrink the real source family. N_1 need not be avoided by the y path since its integration is already complete. The finite-rank additions are jointly holomorphic near the recovery diagonal by separated one-variable integrals, so they cannot alter c_n alpha for n>=4 or -alpha/(8pi) as the log s coefficient in n=3."
+      },
+      {
+        "topic": "Uniform real and complex radial/Volterra domains",
+        "status": "pass",
+        "location": "proof.txt:44-60,135-140",
+        "detail": "Compact complex-frequency bounds give one M, one strict high-degree cutoff, one tail angular domain and common normally convergent series. All resonant degrees occur in the finite low-mode set. Stripping their simple spectral poles leaves analytic zero-boundary corrections to the harmonic factors. The existing branch-safe beta and angular neighborhoods, endpoint series, two-scale majorants and lifted germ therefore remain uniform."
+      },
+      {
+        "topic": "Exact quantitative extraction and unchanged elliptic transfer",
+        "status": "pass",
+        "location": "proof.txt:135-145; quantitative-trace-extraction.txt; fixed-frequency-stability-transfer.txt",
+        "detail": "The real L2-to-sup exponent is 1/n, followed by fixed interpolation/observation chains. Four branches, comprising base plus three turns, have Vandermonde determinant 12(2*pi*i)^6. Coefficient propagation to zero preserves a uniform positive trace exponent. Cauchy crossing and radial low-mode recovery use only the unchanged equation for z, and gamma stays uniformly nonzero."
+      },
+      {
+        "topic": "Physical Gaussian transpose and normalization",
+        "status": "pass",
+        "location": "proof.txt:147-163",
+        "detail": "Q_D^* f=f-sum d_a int psi_a f and Q_N^* g=g-sum n_a int psi_a g remain real and supported in the original caps. Scaling by fixed B_D,B_N gives individually admissible probes and rescaling each reading yields the filtered coefficient with variance (B_D B_N)^2 sigma^2. Pole cancellation is in every mean before noise is added."
+      },
+      {
+        "topic": "Exact projected measurable estimator and both tails",
+        "status": "pass",
+        "location": "proof.txt:149-163; current fixed-frequency-stability-transfer.txt:40-84",
+        "detail": "Uniform separate analyticity gives bias C M exp(-c k), p_k=O(k^(2n-2)) coefficients and total variance C sigma^2 p_k^2/N. The countable-dense projected N^-1 approximate fit is measurable and its full filtered-data error is <=2||xi_k||+N^-1+2CM exp(-c k). Retaining both approximation tails gives the uniform fixed-radius Gaussian upper by the stated Markov split."
+      },
+      {
+        "topic": "Raw-data lower and resonance boundary",
+        "status": "pass",
+        "location": "proof.txt:20-22,162-169",
+        "detail": "Matching original lower rates hold separately at each fixed nonresonant singleton mu. The cited compact nonresonant-menu lower does not yield constants uniform as a punctured interval accumulates at Lambda. A filtered-data lower would not imply a raw-data lower. The manuscript correctly leaves that uniform raw-data lower unproved and defines only the filtered limit at resonance."
+      }
+    ],
+    "blocking_findings": [],
+    "nonblocking_clarifications": [
+      {
+        "location": "proof.txt:26-37",
+        "detail": "Keep outward psi_a and inward alpha distinct. With t=mu-Lambda the resolvent residue is -Pi and the Poisson residue is +P_res; the displayed formulas have the correct signs."
+      },
+      {
+        "location": "proof.txt:52-58",
+        "detail": "Zero boundary trace refers to the finite regular correction to the harmonic Poisson kernel. The full regular Poisson kernel retains the boundary identity."
+      },
+      {
+        "location": "proof.txt:8-22,144-145",
+        "detail": "Uniformity is on one fixed disk for one known eigenspace, with known mu. The value at resonance belongs to the filtered extension, not the unrestricted original Dirichlet experiment."
+      },
+      {
+        "location": "proof.txt:160-162",
+        "detail": "Use the current projected measurable fit from fixed-frequency-stability-transfer.txt and retain both analytic approximation tails, as explicitly verified in audit.txt."
+      }
+    ],
+    "limitations": [
+      "No matching uniform lower bound is established for the original raw-data deterministic or Gaussian experiment along arbitrarily close approaches to Lambda.",
+      "No unrestricted original Dirichlet measurement is asserted at mu=Lambda.",
+      "No uniformity across eigenvalues, moving geometries, vanishing gamma, unknown frequency, varying SNR, or unknown Sobolev budget is asserted.",
+      "This is the original linearized experiment; exact-volume tangent realizations do not supply a uniform finite-amplitude nonlinear theorem.",
+      "This is an independent mathematical prose audit using the declared standard analytic elliptic and fixed-frequency inputs, not Lean or kernel certification."
+    ],
+    "sources": [
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/proof.txt",
+        "sha256": "42e8fbbcc9f92ce0e55ce14600e83533c0bda0ff7525bab57ffa55873de1f364",
+        "bytes": 9351,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/proof.txt",
+        "sha256": "708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17",
+        "bytes": 26197,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/complex-germ/complex-germ-proof.txt",
+        "sha256": "f522fb2abb9b0e63459c7db5f3b20e462cbf34dfdf8bd3808532d7e76d1470f6",
+        "bytes": 26700,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/full-germ-route.txt",
+        "sha256": "52447b57be10131e23be39f98cd05c6ca03cf2ebda2fe2c19e10a59bba168e6a",
+        "bytes": 11861,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/quantitative-trace-extraction.txt",
+        "sha256": "7341daf612fa096c16fb2c397677c69148e754209e265986e15b996a9065747d",
+        "bytes": 9197,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/uniform-two-scale-integration.txt",
+        "sha256": "4353a3320dcb90b1a76edc4316ad7cda53c26436e8335d14191e217ed214c55c",
+        "bytes": 3157,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/radial-transmutation.txt",
+        "sha256": "8777d1ca3ff966665ac6c66bcb06e0942bedf64c194cc9a2dbed67ab6d6e1851",
+        "bytes": 4923,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/fixed-frequency-stability-transfer.txt",
+        "sha256": "1a6b409d2786df81cbf801db7ebb00d73b5f8149a286228fbde9f1f1b99cc4a7",
+        "bytes": 4905,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md",
+        "sha256": "755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4",
+        "bytes": 263852,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+        "sha256": "372a1a099ccc3afa0fd9f6cf65ca6f1248f3fd0019f1dd014d0446d199a13345",
+        "bytes": 67246,
+        "verification": "Read relevant mathematical statements and arguments; digest rechecked before terminal publication."
+      }
+    ],
+    "audit": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/independent/consensus-rnd/sshx/f0cb85c4a484e9d9acb1b08b/attempt-1/audit.txt",
+      "sha256": "60e662a06ac4769a979f89f2f608253247666f759560174acaed6a8970442727",
+      "bytes": 18009
+    },
+    "constraints_and_cleanup": {
+      "no_lean": true,
+      "no_git_commands_or_mutation": true,
+      "no_external_writes": true,
+      "no_worktree": true,
+      "no_additional_agents": true,
+      "only_assigned_attempt_writes": true,
+      "runner_logs_unmodified": true,
+      "cleanup": "No worktree, download, disposable test tree or background job was created. Retained audit.txt, result.json and completion.sentinel are requested review evidence; atomic temporary files are renamed away."
+    },
+    "completed_at_utc": "2026-12-04T14:41:50.482509+00:00"
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/independent/consensus-rnd/sshx/f0cb85c4a484e9d9acb1b08b/attempt-1/audit.txt"
+}

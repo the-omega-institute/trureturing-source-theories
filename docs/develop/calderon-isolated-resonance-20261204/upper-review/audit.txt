@@ -1,0 +1,343 @@
+SSHX TERMINAL REVIEW: APPROVE
+
+Audited manuscript: resonance-filter/proof.txt, 169 lines, SHA-256
+42e8fbbcc9f92ce0e55ce14600e83533c0bda0ff7525bab57ffa55873de1f364.
+
+The original measurements support the claimed uniform conditional upper
+reconstruction on one sufficiently small punctured interval about a fixed
+known isolated Dirichlet eigenvalue. The finite-rank filters are bounded,
+independent of the unknown and of distance to the eigenvalue, and can be
+implemented by the original real, individually L2-normalized product
+probes. No blocking mathematical gap was found in this scope. The value
+at the eigenvalue is a continuous extension of the filtered operator;
+the original resonant Dirichlet experiment itself is not defined there.
+
+1. Scope and original observation quantifiers
+
+I read the fixed-frequency proof, both supplied complex-germ arguments,
+the radial representation, quantitative-trace-extraction.txt, the
+two-scale integration lemma, and the CURRENT estimator transfer. I also
+checked the actual local Theory definitions (21.1)-(21.9), (22.1),
+Theorems 22.5-22.6 and the physical Gaussian attainment argument. Earlier
+review conclusions were treated as context, not as mathematical evidence
+replacing these checks.
+
+The ball, D,N,K,A, physical dS, kappa=4 lambda_0/(n-2), supported real
+mean-zero boundary unknown h, and z=E_kappa h remain the original ones.
+The gap is lambda_1>max(lambda_0,-kappa,0). The observation is the actual
+scalar or flux linearized kernel T_mu h=gamma(mu) K_mu,z on D x N,
+gamma(mu)=4(lambda_0-mu)/(n-2). Both signs of lambda_0, including zero,
+are covered under this gap. No positivity of the measurement resolvent
+is needed, including for eigenvalues above lambda_1.
+
+Choose epsilon>0 once so the CLOSED complex disk |mu-Lambda|<=epsilon
+contains no other Dirichlet eigenvalue and avoids zero and lambda_0.
+The statements are for every known real mu with
+0<|mu-Lambda|<epsilon, with common constants. Such a choice exists since
+Lambda>=lambda_1>lambda_0 and Lambda>0. Constants may depend on this
+disk, Lambda and its full multiplicity, the fixed geometry, lambda_0,
+and the Sobolev order; they do not depend on h, its higher derivatives,
+noise level, or |mu-Lambda|. This is one fixed eigenvalue, not uniformity
+over all eigenvalues. No finite-amplitude nonlinear assertion follows.
+
+The original Gaussian experiment explicitly permits real L2(dS) probes
+supported in D,N with each norm <=1, independent N(0,sigma^2) errors,
+and a reading mean equal to the bilinear pairing with T_mu h. Smooth
+Dirichlet trace constraints are not imposed on this linearized probe
+class. Thus the zero-extended Gram duals and polynomial probes used here
+meet the actual observation definition. The unknown is never filtered.
+The cutoffs in (21.3) satisfy chi_D=1 on D and chi_N=1 on N, so no
+unweighting is needed for (22.1). If data are presented with additional
+known factors, all probe supports and recovery rectangles must be kept
+inside their fixed nonzero interiors, as the manuscript specifies.
+
+2. Exact spectral residue, including its sign
+
+Let A=-Delta_D, Pi the orthogonal projection onto the ENTIRE eigenspace
+U_Lambda, and t=mu-Lambda. Then
+
+  (A-mu)^(-1) = -Pi/t + S_mu,
+  S_mu=(A-mu)^(-1)(I-Pi).
+
+S_mu extends holomorphically through Lambda. With outward
+psi_a=partial_nu phi_a and P_mu(X,y)=-partial_(nu,y)G_mu(X,y), this gives
+
+  P_mu(X,y) = (sum_a phi_a(X) psi_a(y))/t + P_mu^reg(X,y),
+  P_mu^reg=-partial_(nu,y)S_mu.
+
+Thus the RESOLVENT residue is -Pi, whereas the POISSON residue with the
+stated t convention is +sum phi_a psi_a. The sign in lines 30-37 is
+correct: Green's identity gives t<u_mu,phi_a>=int f psi_a. The recovered
+trace alpha is inward, alpha=-partial_nu z; it is distinct from the
+outward psi convention. No unknown coefficient is inferred from data
+to define this residue.
+
+An additional useful exact identity checks both the sign and boundary
+trace of the regular part. Since Pi P_0=-P_res/Lambda,
+
+  P_mu^reg=P_0+mu S_mu P_0+P_res/Lambda.                 (A)
+
+The last two terms have zero physical boundary trace. In particular the
+regular Poisson kernel retains the boundary identity, not zero boundary
+trace as a whole. At Lambda it solves an inhomogeneous equation; that
+does not invalidate its boundary-source germ or the filtered limit.
+
+3. Uniform real bounds and complex Poisson/Volterra domains
+
+Here is a direct closure of the uniform off-diagonal bounds implicit in
+lines 39-61. For any fixed T>0 the reduced heat identity is
+
+  S_mu=int_0^T exp[-s(A-mu)](I-Pi) ds
+                  +S_mu exp[-T(A-mu)](I-Pi).
+
+On the closed complex frequency disk, the finite-time heat term is
+bounded by a constant times G_0, plus a bounded smooth finite-rank kernel
+of size C d(X)d(Y). The last term has a uniformly smooth closed-ball
+kernel, zero in either boundary variable, from its exponentially damped
+nonresonant spectral coefficients. Therefore |S_mu(X,Y)|<=C G_0(X,Y)
+uniformly; the ball bound G_0>=c d(X)d(Y) absorbs the smooth terms.
+Using (A), the original Green-Poisson convolution estimate and
+P_res=O(d(X)) gives uniformly
+
+  |P_mu^reg-P_0|(X,x)<=C d(X)|X-x|^(2-n),
+  |P_mu^reg|(X,x)<=C d(X)|X-x|^(-n).
+
+This proves the original real two-order comparison with constants
+independent of t. The original dimension-dependent integrated errors
+(bounded in n=3,4, logarithmic in n=5, s^(5-n) in n>=6) consequently
+apply to K_mu^reg, with the same signed leading coefficients.
+
+For completeness the real-source analytic observation estimate also
+survives regularization. Put g_x=z P_mu^reg(.,x) and v_x=S_mu g_x.
+The above bounds give ||g_x||_1+||v_x||_1<=C||h||_2 on fixed real source
+families. Locally away from x and K,
+
+  (A-mu)v_x=(I-Pi)g_x, v_x|Sigma=0,
+  K_mu^reg(x,y)=-partial_(nu,y)v_x(y).
+
+The projected source Pi g_x is a finite analytic eigenfunction sum with
+coefficients O(||h||_2). Also (A-mu)P_mu^reg=P_res. Hence all local
+inhomogeneous sources have common analytic factorial bounds. The same
+local analytic Dirichlet estimate used in the original proof supplies
+fixed observation polydisks and C||h||_2 bounds, uniformly for mu in the
+disk. Symmetry gives the real first derivative bounds in both variables.
+This avoids importing a nonuniform estimate for the unregularized
+resolvent.
+
+The sharper complex diagonal germ follows from the supplied exact radial
+construction. On the compact frequency disk, take one common M bounding
+K_r(u), its r^2 divided differences, and the resulting exponential real-u
+growth. Take one angular cutoff ell_0 with a STRICT growth margin. The
+same Laplace/entire-convolution formula then holds for every high degree,
+with no denominator zeros there. The u>=u_0 tail has one common complex
+angular neighborhood: its angular-polynomial growth is dominated by the
+strict radial contraction and the high-degree subtraction. This is a
+single domain, not an intersection of degree-dependent neighborhoods.
+
+All remaining degrees are finite. At a resonant degree the radial
+Dirichlet Sturm-Liouville zero is simple in mu, so subtracting the above
+actual residue leaves a function holomorphic in mu and r; the finite
+correction to the harmonic multiplier vanishes at r=R. Its analytic
+division by the boundary defining function is bounded on smaller fixed
+domains. Nonresonant low degrees are bounded by compactness. Thus only
+the regular analytic coefficient C in the single-factor blow-up germ
+changes; the harmonic coefficient a_n is unchanged.
+
+The endpoint construction in complex-germ-proof.txt uses a fixed
+zero-free beta-neighborhood of [-delta,1], including both angular faces.
+Its branches and denominator geometry do not depend on mu. Its
+coefficient Cauchy bounds now have uniform frequency bounds. The same
+fixed inner/outer split, compact angular domains, strict two-scale
+majorants, and final disk therefore yield the exact three-log-power
+product germ for K_mu^reg, uniformly in the disk. Complex continuation
+is supplied by its normally convergent coefficients and logarithmic
+cover, not by an unjustified fixed real-volume contour as s circles zero.
+
+4. Gram duals, transpose, and complete factorwise pole annihilation
+
+If a linear combination of the psi_a vanishes on ANY nonempty open
+boundary patch, the corresponding eigenfunction has both zero Dirichlet
+and zero Neumann data there. Boundary uniqueness gives zero throughout
+the ball and all coefficients vanish. The physical L2 Gram matrices on
+D_1 and N_1 are therefore strictly positive. Inverting them produces
+fixed real duals d_a,n_a supported on those very patches, with
+int d_a psi_b=int n_a psi_b=delta_ab. L2 extension by zero is permitted.
+
+The manuscript's Q_D is a KERNEL-COORDINATE operator. Its actual input
+transpose is
+
+  Q_D^* f=f-sum_a d_a int_D psi_a f,
+  Q_N^* g=g-sum_a n_a int_N psi_a g.
+
+It has support in the original cap and int psi_b Q_D^* f=0 for all b,
+and similarly on N. The dual moment identities also imply Q_D psi_b=0
+and Q_N psi_b=0 and show that these operators are projections. All their
+norms are fixed; they need not be orthogonal or contractions.
+
+The complete expansion is
+
+  K_mu=t^(-2) int z P_res,x P_res,y
+       +t^(-1) int z(P_res,x P_mu^reg,y+P_mu^reg,x P_res,y)
+       +K_mu^reg.
+
+In the first term there is a psi factor in EACH measured variable; in
+each mixed term there is one in the corresponding variable. Consequently
+(Q_D tensor Q_N) kills every pole-containing term, including each mixed
+term with its full analytic mu dependence. It follows EXACTLY that
+
+  Psi_mu=(Q_D tensor Q_N)K_mu
+        =(Q_D tensor Q_N)K_mu^reg.                      (B)
+
+Equivalently, for every permitted pair f,g the Poisson solutions with
+boundary traces Q_D^* f,Q_N^* g have zero spectral residues individually.
+This checks annihilation at the mean of each physical reading; it is not
+a post hoc subtraction of separately noisy divergent coefficients.
+
+5. Separated subtractions, real paths, and the unchanged signed germ
+
+Expanding the right side of (B), write
+
+  Psi_mu(x,y)=K_mu^reg(x,y)-sum_a psi_a(x)A_a(y)
+             -sum_b psi_b(y)B_b(x)
+             +sum_(a,b) psi_a(x)psi_b(y)C_ab,
+  A_a(y)=int_(D_1) d_a(u)K_mu^reg(u,y)dS_u,
+  B_b(x)=int_(N_1) n_b(v)K_mu^reg(x,v)dS_v,
+  C_ab=int_(D_1 x N_1) d_a(u)n_b(v)K_mu^reg(u,v)dS_udS_v.
+
+Take D_1 a sufficiently small coordinate ball in D and U a disjoint
+compactly contained source/recovery patch. Near (x_0,x_0) in U x U, the
+A_a and B_b terms have fixed positive separation from their integration
+patches. Their uniform holomorphy follows from the just established
+off-diagonal estimates and fixed L1 norms of the duals. The C_ab are
+uniform O(||h||_2) scalars since D_1,N_1 are separated. Each added term
+is a product of analytic functions in its separate variables, hence is
+jointly holomorphic near that diagonal point. No joint holomorphy of
+the original singular diagonal is asserted.
+
+For the observation-variable continuation, only D_1 must be additionally
+avoided: B_b(x) is fixed when y moves and all its y dependence is through
+psi_b(y). In dimension n-1>=2 the open sphere minus K remains connected
+after removing a small closed interior ball D_1 and the point x_0. One
+can choose a compact smooth path from an interior N rectangle to a
+fixed positive-separation point near x_0, then shrink U to obtain a
+common positive separation for all real x in the smaller U. Equally,
+choose this path first and D_1 in a remaining small part of D. Compact
+path tubes avoid D_1, the moving source family and K uniformly. They
+need not avoid N_1. The local germ disk can be shrunk once so its lifted
+loops also remain inside the diagonal collar separated from D_1,N_1.
+All choices are independent of mu,t,h and noise.
+
+The finite-rank additions contribute an ordinary holomorphic H(s) to
+the physical geodesic germ. For n>=4, multiplying by s^(n-3) makes its
+value at zero vanish; for n=3 it changes only the ordinary finite part,
+not the logarithmic coefficient. Therefore the signed coefficients are
+still c_n alpha for n>=4 and -alpha/(8pi) for the log s coefficient in
+n=3. No absolute value, unknown scale factor or inward/outward sign is
+lost. After physical multiplication they are multiplied by gamma(mu).
+
+6. Exact quantitative extraction and conditional upper
+
+Let F_mu h=gamma(mu)Psi_mu restricted to fixed smaller U x N_0, and
+delta_f=||F_mu h||_2, m=||h||_2. The derivative and analytic bounds above
+are uniform. The real product L2-to-sup estimate has exponent 1/n, as
+the initial product dimension is 2(n-1). Applying the supplied fixed
+real-to-complex interpolation and finite observation chain gives power
+smallness on a fixed positive-separation interval. The bounded exact
+log germ permits the same three turns plus base branch on its
+logarithmic cover. Four values invert a Vandermonde matrix with
+determinant 12(2pi i)^6. Its inverse is uniformly bounded on the fixed
+base disk. Fixed regular-coefficient propagation to zero thus gives
+
+  sup_(x in U) |alpha(x)|<=C m^(1-theta)delta_f^theta
+
+with a common theta>0. Division by gamma is harmless since its absolute
+value has a fixed positive lower bound on this disk. The Cauchy crossing
+and radial low-mode recovery use ONLY the original equation for z and
+the original gap, independent of mu. They give the asserted conditional
+logarithmic modulus for each Sobolev radius M and order s>0:
+
+  ||h||_2<=C_s M[log(e M/delta_f)]^(-s), 0<delta_f<=M,
+
+with changes of fixed constants at larger error. Zero data give h=0;
+differences use the true radius 2M. The same L2-supported mean-zero
+closure argument as in the fixed-frequency result is valid. The bounded
+filter also gives delta_f<=C||T_mu h||_Y with a common C, so a full raw
+kernel with adversarial L2 error can be filtered boundedly to attain a
+uniform original-data deterministic upper. One does not infer stability
+on smaller rectangles from a larger-norm inequality: the chain above
+establishes it for these actual smaller rectangles.
+
+7. Physical Gaussian normalization and exact estimator transfer
+
+Take real orthonormal physical polynomial bases f_i,g_j on the two
+smaller rectangles. Extend each by zero to its original cap. Set
+B_D=max(1,||Q_D^*||), B_N=max(1,||Q_N^*||), with additional fixed
+reciprocal-factor bounds only if such factors are actually in the data.
+The actual queries are
+
+  (Q_D^* f_i)/B_D, (Q_N^* g_j)/B_N.
+
+Each is real, has norm <=1, is supported in its original measured cap,
+and annihilates all resonant moments. Their reading mean, multiplied
+by B_D B_N, is precisely <F_mu h,f_i tensor g_j>. The rescaled error has
+variance (B_D B_N)^2 sigma^2, uniformly in mu. No noisy pole coefficient
+is estimated or subtracted, and cancellation occurs in each mean before
+adding the specified noise. Repeated actual readings stay independent.
+
+Uniform separate analyticity on the separated product rectangles gives
+the exponential approximation tail C M exp(-c k) on the entire radius-M
+class. For p_k=O(k^(2n-2)) product coefficients and
+q=floor(N/p_k) repetitions, the summed averaged coefficient variance is
+<=C sigma^2 p_k^2/N, not C sigma^2 p_k/N.
+
+Use the CURRENT projected countable-dense-class measurable approximate
+residual fit, within N^(-1) of the infimum, in the compact closed real
+supported mean-zero radius-M H^s class. Its full filtered-data error is
+
+  ||F_mu(hhat)-F_mu(h)||_2
+       <=2||xi_k||_2+N^(-1)+2 C M exp(-c k).
+
+Both approximation tails are essential and are retained. At
+k=ceil(A log N) the expected squared error on the right is
+O(N^(-1) polylog N) uniformly in mu. The conditional modulus on the
+event that this error is <=M N^(-1/4), Markov on its complement, and
+the deterministic loss bound 4M^2 give the uniform squared-risk upper
+C_(s,M,sigma)(log N)^(-2s) for fixed s,M,sigma. Below a common finite
+feasibility threshold the zero estimator suffices. The estimator may
+use the known mu and forward operator; the filters, bases and
+normalization constants can all be chosen once for the whole interval.
+This preserves the original finite-reading observation model.
+
+8. Lower bounds and the value at resonance
+
+At each individual nonresonant mu, Theorems 22.5-22.6 apply at the
+singleton J={mu} and retain their matching original raw-data lower
+rates, including predictable adaptation and a pre-seed hard alternative.
+Those theorems assume a compact J disjoint from the spectrum. Their
+constants are not shown uniform on a punctured interval whose closure
+contains Lambda. The divergent, unfiltered pole terms may contain
+additional information. A lower bound for a filtered experiment would
+not imply a lower bound for this richer raw experiment. Accordingly the
+new uniform assertion is an UPPER bound; a uniform matching raw-data
+lower for arbitrary approach to resonance is NOT proved or imported.
+This distinction is correctly maintained in lines 20-22 and 162-163.
+
+Formula (B), S_Lambda and the analytic germ define the filtered operator
+at t=0. They do not define the original unrestricted Dirichlet problem
+or its complete raw measurement at resonance. The upper assertion for
+the physical experiment is on the stated punctured interval only.
+
+Nonblocking clarifications for any subsequent exposition: keep the
+opposite resolvent/Poisson residue signs explicit; interpret zero
+boundary trace as a property of the regular correction to P_0; state
+that mu is known and the disk is fixed for one Lambda; use the current
+projected measurable fit with both tails. The manuscript is consistent
+with each of these readings. No author edits were made by this review.
+
+Verification and cleanup: mathematical prose audit using the declared
+standard elliptic, analytic regularity, uniqueness, compactness and
+fixed-frequency transfer inputs. No Lean, Git command or mutation,
+external write, worktree, additional agent, download, or background
+job was used. Only this assigned attempt directory receives review
+artifacts. No disposable test material or worktree needs cleanup;
+audit.txt, result.json and completion.sentinel are retained evidence.

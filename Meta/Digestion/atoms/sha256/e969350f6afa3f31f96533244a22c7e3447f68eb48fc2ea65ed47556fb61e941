@@ -1,0 +1,11 @@
+**Proposition 32.1 (Ground double pole vanishes for every actual mean-zero control).** If $\Lambda=\lambda_1(B)$, then $\int_B(E_\kappa h)\phi_1^2\,dx=0$ for every actual smooth boundary control with $\int_\Sigma h\,dS=0$. Thus the raw double pole vanishes on the entire physical mean-zero class, without the additional hard-space constraints.
+
+*Proof.* Let $\mathcal R$ be Haar averaging over $SO(n)$ in the ball and on its boundary. Rotation invariance of $L_\kappa$, the ball and boundary restriction gives $L_\kappa(\mathcal Rz)=0$ and boundary trace $\mathcal Rh=0$, since the sphere is one rotation orbit. The strict gap $\lambda_1+\kappa>0$ gives Dirichlet uniqueness, hence $\mathcal Rz=0$ throughout the ball. In particular the angular mean of $z$ vanishes separately on every concentric sphere. Simplicity and rotational invariance make the positive ground eigenfunction radial, so
+
+$$
+\int_B z\phi_1^2\,dx=\int_B(\mathcal Rz)\phi_1^2\,dx=0.
+\tag{32.1}
+$$
+
+This uses the actual boundary mean and its homogeneous PDE extension; a global volume mean alone would not establish (32.1). Averaging is an auxiliary identity and is not required to preserve the support cap. At higher eigenvalues Lemma 29.1 kills the finite channel only on the chosen hard sequence.
+

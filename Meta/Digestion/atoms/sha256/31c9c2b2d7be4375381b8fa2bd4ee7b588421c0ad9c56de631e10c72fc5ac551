@@ -1,0 +1,31 @@
+**Theorem 28.1 (Upper through the isolated eigenvalue in the filtered model).** For every fixed $r>0$, all $h\in\mathcal H_r(M)$, and $0<\delta_f=\|F_\mu h\|_2\le M$,
+
+$$
+\|h\|_2\le C_r M[\log(eM/\delta_f)]^{-r}.
+\tag{28.1}
+$$
+
+The constants are uniform on the fixed real frequency interval including the filtered value at $\Lambda$. Zero filtered data imply $h=0$. The supported mean-zero $L^2$ closure and the closed physical $H^r$ class obey the same estimate, with actual difference budget at most $2M$. Bounded filtering gives a uniform deterministic upper for the original raw full-kernel data at every nonresonant frequency in the interval. At fixed $r,M,\sigma>0$, original finite physical probes attain the uniform squared-risk upper $C_{r,M,\sigma}(\log N)^{-2r}$ for $N$ readings at any one such known nonresonant frequency.
+
+*Proof.* The pinned Cauchy crossing, fixed three-ball chains and all-degree radial estimate in §§6–7, Lemma 9.3 and §23 use only $L_\kappa z=0$. They are independent of the observation frequency. Applied to (27.2), they give $\|\Pi_{\le k}h\|_2\le Ce^{C'k}\|h\|_2^{1-\theta}\delta_f^\theta$. Combine with the exact spectral tail in §23 and choose $k$ a sufficiently small positive multiple of $\log(eM/\delta_f)$, using $k\ge1$ and the trivial bound for bounded ratios. The same supported mean-zero $L^2$ density argument applies; the regular row bounds below give continuity. For a noisy full raw kernel, restriction after $Q_D\otimes Q_N$ multiplies its error by at most a fixed constant, so residual fitting gives the original-data upper with (28.1).
+
+The Gaussian implementation preserves the original absolute noise model. The real transposes are
+
+$$
+Q_D^*f=f-\sum_a d_a\int_D\psi_af\,dS,\qquad
+Q_N^*g=g-\sum_a n_a\int_N\psi_ag\,dS.
+\tag{28.2}
+$$
+
+They stay supported in the original caps. Let $B_D=\max(1,\|Q_D^*\|)$ and $B_N=\max(1,\|Q_N^*\|)$. Extend the real orthonormal physical polynomial bases on $U,N_0$ by zero. Query $(Q_D^*f_i)/B_D$ and $(Q_N^*g_j)/B_N$, each with norm at most one. Multiplying the reading by $B_DB_N$ gives exactly the corresponding coefficient of $F_\mu h$, with variance $(B_DB_N)^2\sigma^2$. Cancellation occurs in each physical mean before noise is added; no divergent noisy term is measured separately.
+
+Uniform separate analyticity gives a product-polynomial projection $\mathcal P_k$ with dimension $p_k=O(k^{2n-2})$ and tail $\|(I-\mathcal P_k)F_\mu h\|_2\le CM e^{-ck}$. With $\lfloor N/p_k\rfloor$ repeats per coefficient, the averaged noise satisfies $\mathbb E\|\xi_k\|_2^2\le C\sigma^2p_k^2/N$ when feasible. Use the projected measurable fit: in a countable dense sequence of the compact closed supported mean-zero radius-$M$ class, take the first residual within $N^{-1}$ of the countable infimum. Continuity supplies existence and the countable construction supplies measurability. Both approximation tails are retained:
+
+$$
+\|F_\mu(\widehat h-h)\|_2
+ \le 2\|\xi_k\|_2+N^{-1}+2CM e^{-ck}.
+\tag{28.3}
+$$
+
+For $k=\lceil C_0\log N\rceil$ with fixed sufficiently large $C_0$, its expected square is $O(N^{-1}\operatorname{polylog}N)$ uniformly in $\mu$. Apply (28.1) at difference budget $2M$ on the event that (28.3) is at most $MN^{-1/4}$; on the complement use Markov and loss at most $4M^2$. This proves the asserted squared-risk upper. A zero estimate handles the common finite infeasibility range. The regular filtered model has the same proof at $\Lambda$; that extension does not define an unrestricted resonant raw Dirichlet experiment.
+

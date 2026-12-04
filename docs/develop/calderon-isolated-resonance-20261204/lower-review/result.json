@@ -1,0 +1,84 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "terminal": "SSHX",
+    "stage": "review",
+    "summary": "Both supplements are correct within their stated physical linearized scope. Finite exact double-pole annihilation preserves a common pre-seed hard sequence in the original smooth moment spaces and improves the raw gap factor to omega_N^(-1) at every selected isolated eigenspace. The SO(n) averaging and Dirichlet uniqueness argument resolves the prior ground-state objection.",
+    "checks": [
+      {
+        "item": "uniform L1 regular resolvent including the regular value at resonance",
+        "status": "pass",
+        "evidence": "U 12-27; scalar geometric resolvent identity; p>n/4 heat estimate"
+      },
+      {
+        "item": "uniform analytic observation rows with projection correction",
+        "status": "pass",
+        "evidence": "U 29-54; (A-mu)P_reg=P_res and (A-mu)v=f-Pi f; inhomogeneous analytic Dirichlet estimate"
+      },
+      {
+        "item": "uniform analytic physical control rows for regular, scaled and cross kernels",
+        "status": "pass",
+        "evidence": "U 58-68, 84-95; D 35-41; canonical Lemmas 22.1-22.2"
+      },
+      {
+        "item": "exact finite double-pole annihilation in the smooth moment hard space",
+        "status": "pass",
+        "evidence": "D 9-42; at most m(m+1)/2 additional real constraints; canonical Lemma 22.3 Sobolev estimate survives subspace restriction"
+      },
+      {
+        "item": "ground-state radial cancellation from mean-zero boundary data",
+        "status": "pass",
+        "evidence": "U 113-131; A_rot h=0 and L_kappa Dirichlet uniqueness imply A_rot E_kappa h=0 shellwise"
+      },
+      {
+        "item": "arbitrary predictable raw probes, adaptive frequencies, and fixed pre-seed alternatives",
+        "status": "pass",
+        "evidence": "D 44-57; canonical Theorem 22.6 conditional entropy chain with the original absolute Gaussian noise"
+      },
+      {
+        "item": "deterministic and randomized modulus lower",
+        "status": "pass",
+        "evidence": "D 52-53; canonical Theorem 22.5 common-midpoint argument"
+      },
+      {
+        "item": "filtered lower scope and same physical upper/lower experiment",
+        "status": "pass",
+        "evidence": "U 56-80, 104-111, 133-137; approved P finite physical transposed probes and fixed noise constants"
+      }
+    ],
+    "raw_lower": {
+      "allowed_frequencies": "A nonempty subset of the fixed isolated punctured interval, with |mu-Lambda| >= omega_N > 0.",
+      "data_bound": "||gamma(mu) K_mu[h_k]||_L2(D x N) <= C |mu-Lambda|^(-1) exp(-c k)",
+      "moment_index": "k=max(1,ceil(c^(-1) log(C1 M omega_N^(-1) sqrt(N)/sigma)))",
+      "squared_minimax_risk": ">= c_r M^2 k^(-2r)",
+      "adaptive_entropy": "D_KL <= N C0^2 M^2 omega_N^(-2) exp(-2c k)/(2 sigma^2) <= 1/8 with sufficiently large C1",
+      "polynomial_gap_comparison": "For fixed M,sigma and omega_N>=N^(-A) with fixed A, the lower matches the uniform upper in order (log N)^(-2r)."
+    },
+    "pre_seed_answer": "Yes: choose each h_k once inside the original smooth bump moment space intersected with all exact L_ab kernels. This gives one common sequence for every allowed frequency and predictable probe, fixed before private seeds and histories. This construction does not assert that every arbitrary previously selected moment representative already annihilated L_ab.",
+    "ground_state_objection": "Resolved. The physical assumption is boundary mean zero. Rotation averaging commutes with the PDE and trace; the positive Dirichlet gap forces the entire averaged extension to vanish, so its radial weighted pairing with phi_1^2 is zero.",
+    "scope": [
+      "Filtered lower bounds apply to filtered-information experiments; they are not unrestricted raw lower bounds.",
+      "The improved raw bound applies at every fixed isolated finite eigenspace on the constructed hard sequence, including multiplicities.",
+      "At the first eigenvalue exact double-pole cancellation holds for all admissible mean-zero boundary inputs.",
+      "Raw upper and lower use the same caps, real product probes, physical measures, boundary Sobolev class, multiplier and absolute Gaussian noise.",
+      "No gap-free uniform raw rate is established for unrestricted arbitrarily close approach to resonance.",
+      "No nonlinear finite-amplitude statistical theorem or raw physical measurement exactly at resonance is asserted."
+    ],
+    "blocking_findings": [],
+    "source_sha256": {
+      "../proof.txt": "42e8fbbcc9f92ce0e55ce14600e83533c0bda0ff7525bab57ffa55873de1f364",
+      "../uniform-analytic-rows-and-lower.txt": "ee510326aa49f8821a6fdf152b0859b350058a3147c0d5c1caf546d0899607e4",
+      "../double-pole-hard-directions.txt": "1566b6e39de092ca3891831fafc2d8b57501238b9ba00eb6745ef4cdc5aed3c5",
+      "../oracle-resonance-audit.txt": "f9369cb469aad95a68d57e80bc1e03726ac9daeb505d80801acb355a9448a713",
+      "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md": "755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4"
+    },
+    "canonical_results_read": [
+      "Lemma 22.2",
+      "Lemma 22.3",
+      "Theorem 22.5",
+      "Theorem 22.6"
+    ],
+    "cleanup": "No worktree created. No proof source changed. Only worker-owned audit and runner-contract result/completion artifacts retained in the attempt directory."
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/lower-review/consensus-rnd/sshx/d1f1f386fd6af3e9f7c93154/attempt-1/audit.txt"
+}

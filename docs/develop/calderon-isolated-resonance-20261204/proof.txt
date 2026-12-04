@@ -1,0 +1,169 @@
+Uniform conditional upper stability through one isolated Dirichlet resonance
+
+Scope: the same true physical linearized ball and disjoint measured caps
+as ../proof.txt and the fixed-frequency conditional theorem. Fix n>=3,
+R and lambda_0 admissible there, and one Dirichlet eigenvalue Lambda
+of the actual ball. Let U_Lambda be its finite-dimensional real
+Dirichlet eigenspace and choose a real L2-orthonormal basis phi_a.
+For real mu in a fixed small punctured interval about Lambda no other
+resonance lies in the interval. The physical multiplier
+gamma(mu)=4(lambda_0-mu)/(n-2) has a uniform lower absolute bound there
+because lambda_0<lambda_1<=Lambda.
+
+There are bounded finite-rank corrections to the identity in each
+measured variable, determined by this one known eigenspace and the
+original caps, which kill all pole-containing terms exactly. The
+filtered actual linearized data obey the same conditional logarithmic
+upper, with constants uniform as mu tends to Lambda. The filtered
+kernel has a well-defined value at Lambda and its leading singularity
+still identifies the actual signed inward trace of z. This assertion
+concerns the upper deterministic and Gaussian rates. The matching
+fixed-frequency lower remains valid individually. A raw-data lower
+uniform in arbitrarily close approach to Lambda is left open.
+
+1. The actual finite-rank pole and regular Poisson kernel.
+
+Use inward normal conventions consistently and write
+psi_a=partial_nu phi_a (outward) on Sigma. For real boundary f and
+Poisson solution u_mu, Green's identity gives
+
+ (mu-Lambda) <u_mu,phi_a>_L2(B) = int_Sigma f psi_a dS.
+
+Indeed (Delta u)phi-u Delta phi integrates to
+-u partial_nu phi on the boundary, which also equals
+(Lambda-mu)<u,phi>. Hence with t=mu-Lambda the kernel is exactly
+
+ P_mu(X,x) = t^(-1) P_res(X,x)+P_mu^reg(X,x),           (1)
+ P_res(X,x) = sum_a phi_a(X) psi_a(x).
+
+The regular term is analytic in mu across t=0 on compact subsets
+away from the physical boundary diagonal. One proof is to use the
+finite-dimensional spectral decomposition of the Dirichlet resolvent
+in the exact harmonic Poisson plus resolvent identity from ../proof.txt.
+It gives the same pole residue by the displayed coefficient identity.
+It also follows directly from the radial multiplier formula:
+all resonant degrees are within some finite angular cutoff, and their
+ratios W_ell(r)/W_ell(R) have their simple resolvent pole stripped in (1).
+The large-degree Laplace/Volterra formula in ../radial-transmutation.txt
+has uniform constants for mu in a compact complex disk about Lambda.
+In that formula choose the single M and ell cutoff from sup |mu|,
+so all the high degrees have no zero denominator and use exactly
+the same normally convergent series. Each finite low-degree
+regular part is analytic in mu, r and boundary angular variables
+and vanishes at r=R after the harmonic identity boundary term is
+removed. The pole eigenfunctions have zero boundary trace, so
+removing them leaves the same exact boundary identity in the regular
+Poisson kernel. Thus the local single-factor complex germ in
+../complex-germ/complex-germ-proof.txt applies to P_mu^reg with
+uniform bounds in this complex mu neighborhood. Its leading harmonic
+factor is unchanged. Use only compact fixed neighborhoods after
+shrinking the isolated frequency disk, not positivity of the
+resolvent.
+
+2. An exact filter using disjoint original physical patches.
+
+Choose two open observation subpatches D_1, U compactly inside D with
+disjoint closures, and a nonempty observation subpatch N_1 compactly
+inside N. U is the recovery patch. On D_1 and N_1 the restrictions of
+the functions psi_a are linearly independent: a linear combination
+of the phi_a has zero Dirichlet data and zero Neumann data on an open
+boundary set only if it vanishes by analytic unique continuation or
+by extension across that open boundary. Thus their physical L2 Gram
+matrices on D_1 and N_1 are invertible. Fix dual functions d_a supported
+in D_1 and n_a supported in N_1 with
+int d_a psi_b = int n_a psi_b = delta_ab.
+For instance use the inverse Gram matrices, with the restrictions
+extended by zero. These are real physical L2 functions.
+
+For measured functions f on D and g on N define
+
+ (Q_D f)(x) = f(x)-sum_a psi_a(x) int_D d_a f,
+ (Q_N g)(y) = g(y)-sum_a psi_a(y) int_N n_a g.
+
+These bounded real operators annihilate every restriction of psi.
+Their transposes send any physical normalized probe to an L2
+function with norm bounded by a fixed constant on the same cap.
+No operation needs values outside the original measured data.
+If one represents the given data using known cutoff factors, choose
+the fixed D_1,U,N_1 and an observation rectangle in N inside their
+nonzero interiors. Multiplication by their reciprocals there is
+bounded and converts to the displayed K. Equivalently incorporate
+the same factors in the known psi restrictions and dual tests.
+The cutoffs are therefore accounted for in both filtered norms
+and the transposed physical Gaussian probes.
+For K_mu the actual bilinear moment kernel, set
+Psi_mu=(Q_D tensor Q_N) K_mu. Expanding the two physical factors
+in (1) shows all t^(-2) and t^(-1) terms are killed exactly:
+every such term has a psi_a factor in at least one input variable.
+Therefore
+  Psi_mu=(Q_D tensor Q_N) K_mu^reg,
+  K_mu^reg(x,y)=int_B z P_mu^reg(.,x) P_mu^reg(.,y).
+This identity holds for the actual z and all physical h,
+with NO knowledge of any coefficient depending on h.
+
+3. The filter preserves the local signed germ after continuation.
+
+Extend the finite-rank subtraction formulas for the regular kernel
+in both real source coordinates away from their integration patches.
+For x,y near one chosen x0 in U, the added terms are linear combinations
+of psi factors and kernels integrated over D_1 or N_1. They are
+uniformly jointly holomorphic in x,y on a fixed smaller complex
+coordinate neighborhood near (x0,x0). For a single integral this
+uses the fixed positive separation between U and the integration patch
+and the actual original uniform off-diagonal analytic Poisson bounds.
+Double integrals are scalar coefficients bounded by the same disjoint
+geometry. The integration weights are only L2 but fixed and have
+finite L1, which suffices for dominated holomorphy. These added
+holomorphic terms change only the regular finite part. They have
+no Laurent or log terms, so the true signed leading normal trace
+coefficient of the filtered kernel equals that of K_mu^reg.
+
+The continuation path for real x in a smaller U and variable y can
+be chosen to avoid closure D_1 as well as x and the control cap.
+The observation map is initially tested on U times a small interior
+part of N. To continue the subtractions involving integration over
+N_1, note their variable y dependence is entirely through the
+analytic functions psi_a(y), since the integration over N_1 has
+already been performed. Terms involving integration over D_1
+require y separated from D_1, which holds on the chosen path.
+Choose D_1 sufficiently small inside D so its removal together
+with x does not disconnect the open sphere minus K; this follows
+in stereographic coordinates or by choosing a single compact path
+first and then D_1 outside it. All analytic tubes are fixed away
+from these compact sets and their bounds are uniform C||h||_2.
+
+Now use the exact uniform germ and the fixed-chain extraction
+of ../quantitative-trace-extraction.txt on that path and around
+its bounded lifted loops. The filtered kernel itself is measured
+as a linear function of the actual original data. The real
+normal trace is bounded by a fixed positive power of its physical
+L2 cap norm, uniformly near t=0, times ||h||_2 to the complementary
+power. The Cauchy-to-interior and low radial mode arguments
+of ../fixed-frequency-stability-transfer.txt then give the same
+conditional log modulus with uniform constants. Multiplying
+by gamma(mu) changes only uniformly bounded factors. The limit
+t=0 is the regular filtered measurement defined by the exact formula.
+
+4. Finite Gaussian readings in the original experiment.
+
+Choose the fixed product polynomial projections of the known
+filtered kernel on smaller U and N rectangles, as in the
+fixed-frequency Gaussian proof. The required product probes can
+be implemented by applying Q_D^*,Q_N^* to each factor, whose norms
+are uniformly bounded by the fixed Gram matrices. Scale by a
+fixed constant so each actual queried factor is unit-norm at most
+one on the original cap, then rescale the reading by the known
+constant. This changes only a fixed noise multiplier. Pole
+cancellation is exact at the level of every such mean, without
+ever measuring a divergent term independently. Analytic polynomial
+approximation is uniform because the filtered kernel has uniform
+bounds on these separated rectangles. The same measurable projected
+fit and its two approximation tails give the uniform logarithmic
+squared-risk upper for all nonresonant mu in this isolated punctured
+interval. No lower bound uniform in distance to resonance is proved.
+
+The exact inputs not derived in this note are the fixed-frequency
+complex germ construction and its standard elliptic transfer. The
+spectral removal preserves their hypotheses, with a uniform high-degree
+transmutation and finite low-mode analytic remainder as specified
+above. Independent review is pending for this new resonance scope.

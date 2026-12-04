@@ -1,0 +1,26 @@
+## 25. One isolated eigenvalue in the original physical experiment
+
+This append extends the fixed-frequency result of [§§18–24 at revision `d6f9ea0`](https://github.com/the-omega-institute/trureturing-source-theories/blob/d6f9ea0b4a474c4a977aac2ed6147b643321a6ec/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#18-fixed-nonzero-frequency-global-cap-stability). It reuses the physical definitions and lower-bound constructions in [§§21–22 at revision `e313dc0`](https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#22-quantitative-logarithmic-obstruction-and-adaptive-gaussian-risk-for-cap-controls). References to the original Lemmas 22.1–22.3 and Theorems 22.5–22.6 below mean that pinned preceding volume; references to §§18–24 mean this volume at `d6f9ea0`. The frequency-uniform upper concerns a filtered operator; the original raw lower requires the explicitly quantified frequency gap.
+
+Keep $n\ge3$, $B=B_R^n$, $\Sigma=\partial B$, physical $dx,dS$, $\kappa=4\lambda_0/(n-2)$, and $\lambda_1(B)>\max\{\lambda_0,-\kappa,0\}$. The actual caps remain exactly
+
+$$
+D=\{R\omega:\omega_n>3/4\},\qquad
+N=\{R\omega:\omega_n<-3/4\},\qquad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\qquad A=\Sigma\setminus K.
+\tag{25.1}
+$$
+
+The original fixed cutoffs satisfy $\chi_D=1$ on $D$ and $\chi_N=1$ on $N$; no extra boundary weighting is introduced. The unknown is the real boundary control $h\in\mathcal H_r(M)=\{h\in C_c^\infty(K^\circ;\mathbb R):\int_\Sigma h\,dS=0,\ \|h\|_r\le M\}$, with the physical norm (18.2), and $z=E_\kappa h$. The operator and noise remain
+
+$$
+T_\mu h=\gamma(\mu)K_{\mu,z},\quad
+K_{\mu,z}(x,y)=\int_B zP_\mu(\cdot,x)P_\mu(\cdot,y)\,dx,\quad
+\gamma(\mu)=\frac{4(\lambda_0-\mu)}{n-2},\quad Y=L^2(D\times N,dS_xdS_y).
+\tag{25.2}
+$$
+
+These are the actual scalar derivative and, in its separately specified experiment, flux derivative at zero patch scale. Each Gaussian reading has mean $\langle T_{\mu_i}h,f_i\otimes g_i\rangle_Y$, real probes supported in the original $D,N$ with each physical $L^2$ norm at most one, and independent absolute $N(0,\sigma^2)$ noise. Frequencies and probes may be predictable functions of the preceding observations and a parameter-independent private seed.
+
+Fix one known Dirichlet eigenvalue $\Lambda$ and its entire real eigenspace $U_\Lambda$, of dimension $q$. Choose a closed complex disk $|\mu-\Lambda|\le t_0$ containing no other eigenvalue and avoiding $0,\lambda_0$. Shrink $t_0$ below as necessary, once only. Constants may depend on this disk, eigenspace, original geometry, $\lambda_0$ and indicated Sobolev order, but are independent of $|\mu-\Lambda|$, the unknown, bandwidth, observations and private seed. Risk constants may also depend on fixed $M,\sigma$. The real measurement frequency is known. There is no uniformity across different eigenvalues.
+

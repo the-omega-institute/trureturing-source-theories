@@ -1,0 +1,20 @@
+**Lemma 25.1 (Exact physical pole and its signs).** Write $\mathsf A=-\Delta_D$, $\Pi$ for the physical $L^2(B)$ projection onto $U_\Lambda$, $t=\mu-\Lambda$, and $S_\mu=(\mathsf A-\mu)^{-1}(I-\Pi)$. For an orthonormal real basis $\phi_a$, set $\psi_a=\partial_\nu\phi_a$ with outward normal. Then
+
+$$
+(\mathsf A-\mu)^{-1}=-\Pi/t+S_\mu,\qquad
+P_\mu=P_{\rm res}/t+P_\mu^{\rm reg},\qquad
+P_{\rm res}(X,x)=\sum_{a=1}^q\phi_a(X)\psi_a(x).
+\tag{25.3}
+$$
+
+The reduced terms are holomorphic across $t=0$. In particular,
+
+$$
+P_\mu^{\rm reg}=-\partial_{\nu,x}S_\mu
+ =P_0+\mu S_\mu P_0+P_{\rm res}/\Lambda,\qquad
+(\mathsf A-\mu)P_\mu^{\rm reg}=P_{\rm res}\quad\text{in }B.
+\tag{25.4}
+$$
+
+*Proof.* The spectral resolvent identity gives its negative residue. Green's identity for boundary data $f$ gives $t\langle u_\mu,\phi_a\rangle=\int_\Sigma f\psi_a\,dS$, hence the positive Poisson residue. Since $\Pi P_0=-P_{\rm res}/\Lambda$, substitution into $P_\mu=P_0+\mu(\mathsf A-\mu)^{-1}P_0$ gives (25.4). Its last two terms have zero boundary trace; the full regular kernel retains the Poisson boundary identity and has zero trace only away from its source. The inward recovered trace $\alpha=\partial_{\rm in}z=-\partial_\nu z$ is distinct from the outward convention for $\psi_a$.
+
