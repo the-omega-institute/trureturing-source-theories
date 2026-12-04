@@ -1,0 +1,379 @@
+CHART-FREE EQUAL-RETAINED AUDIT — TERMINAL SSHX
+
+Verdict: APPROVE on exactly the stated finite classical-environment,
+equal-retained-qubit scope. The signed-partition and actual-conjugation
+obligations left open by the Pro review both close. There is no remaining
+mathematical gap in this theorem or in the sharp near-pure constant four.
+The original unrestricted physical-Petz question remains outside this scope.
+
+This receipt is an independent mathematical proof audit with exact algebra
+and executable finite/high-precision diagnostics. It is not a Lean receipt
+or an official formal-verification certificate. All logarithms are natural;
+every trace norm below is unhalved.
+
+1. Quantifiers, normalization, and actual loss
+
+There are finitely many original physical classical labels. Delete only
+reference-zero blocks: finite D(rho||sigma) forces their source blocks to be
+zero too. With w_j=Tr sigma_j>0, normalize T_j=sigma_j/w_j, so Tr T_j=1,
+sum w_j=1, and write rho_j=w_j S_j=w_j s_j U_j. Here s_j>=0,
+p_j=w_j s_j, and sum p_j=1. When s_j=0 choose U_j=T_j for bookkeeping;
+p_j D(U_j||T_j) is then zero. For s_j>0, finite entropy gives
+supp U_j subset supp T_j. No lower bound on positive w_j is imposed.
+
+The hypothesis is the equality of the ORIGINAL retained marginals,
+P=sum p_j U_j=Q=sum w_j T_j, of rank one or two. Consequently the true
+retained-trace loss is
+
+  Delta=D(rho||sigma)-D(P||Q)=D(rho||sigma)
+       =D(p||w)+sum p_j D(U_j||T_j).
+
+The ordinary retained-trace Petz benchmark is Y=sigma. Indeed its block is
+w_j sqrt(T_j)Q^(-1/2)P Q^(-1/2)sqrt(T_j)=w_j T_j, with supported inverses.
+This justifies Phi(T)=T, including singular Q and arbitrary individual
+reference supports. It does NOT require equality of p and w or equality
+of the individual U_j and T_j.
+
+2. Weighted quadratic budget without a chart
+
+Put M_j=max(1,s_j), F_j=s_j U_j-T_j, and h(s)=s log s-s+1, h(0)=1.
+For s>=1, integrating h''(t)=1/t on [1,s] gives
+h(s)>= (s-1)^2/(2s). For 0<s<=1, integrating on [s,1] gives
+h(s)>=(1-s)^2/2. The endpoint s=0 also satisfies the resulting inequality:
+
+  (s-1)^2/max(1,s)<=2h(s).
+
+Using s^2/max(1,s)<=s and quantum Pinsker,
+
+  ||F_j||_1^2/M_j
+    <=2(s_j-1)^2/M_j+2s_j^2||U_j-T_j||_1^2/M_j
+    <=4h(s_j)+4s_j D(U_j||T_j).
+
+Thus sum w_j ||F_j||_1^2/M_j<=4Delta, while the scalar statistic s_j-1
+has the stronger budget sum w_j |s_j-1|^2/M_j<=2D(p||w)<=2Delta.
+Also sum w_j M_j<=2, hence sum w_j||F_j||_1<=sqrt(8Delta).
+These are the actual physical weights, without normalization by a selected
+subset's mass. The proof does not invoke chart-dependent coercivity.
+
+3. Rechecked signed partition, tails, subsets, and every refinement
+
+Here is an explicit specialization of compression.txt lines 130-166 and
+the approved inherited audit, section 5. It applies to X_j=F_j in the real
+four-dimensional Hermitian space, or X_j=s_j-1 in R. Write x_j=||X_j||
+(absolute value in R). The same loose quadratic constant A_1=4 works for
+both. The proof below needs only this budget, D(p||w)<=Delta, and Tr T_j=1;
+it therefore inherits no lower reference chart assumption.
+
+For s_j>Lambda>=3, s_j/2<=x_j<=3s_j/2. For F this follows from
+s_j-1<=||s_j U_j-T_j||_1<=s_j+1; it also holds for |s_j-1|. The inherited
+small-loss bound sum_(s>Lambda) w_j x_j<=6A_1 Delta is valid (even the
+stronger 2A_1 Delta follows here). Independently,
+
+  sum w_j h(s_j)=D(p||w)<=Delta,
+  h(s)>=(log Lambda-1)(s-1),
+  x_j<=3(s_j-1) for s_j>Lambda,
+
+so the same tail is at most 3Delta/(log Lambda-1). Thus the Gibbs-tail
+step is automatic in this equal-retained normalization; no faithful
+log P or log Q argument is needed at singular supports.
+
+For 0<Delta<=Dbar, Dbar>0, and desired representative error eta>0, take
+
+  delta_0=min(Dbar,(eta/96)^2),
+  Lambda=max(3,exp(1+12Dbar/(eta sqrt(delta_0)))),
+  M=max(1,16Lambda/eta).
+
+For Delta<=delta_0 the quadratic trace tail is <=eta sqrt(Delta)/4.
+For Delta>=delta_0 the entropy trace tail is <=eta sqrt(Delta)/4.
+Among s_j<=Lambda, the tail x_j>M sqrt(Delta) costs
+at most (4Lambda/M)sqrt(Delta)<=eta sqrt(Delta)/4.
+
+Assign zero as the common representative to the union of these tails.
+Cover the remaining X_j/sqrt(Delta) ball of radius M by radius-eta/2
+balls in its actual norm. In real dimension m this uses at most
+(1+4M/eta)^m centers, by the usual disjoint-ball volume packing.
+The weighted representative error is <=eta sqrt(Delta), and the number
+of signed cells is at most
+
+  N_m(eta,Dbar)=1+(1+4M/eta)^m,  m=1 or 4.
+
+Crucially, retain each parent's representative Z. For ANY subset of
+labels and ANY further subdivision of its signed cells, with actual
+weighted mean Xbar_b=(sum_(j in b)w_j X_j)/w_b,
+
+  sum_(j in b) w_j||X_j-Xbar_b||
+   <=sum_(j in b)w_j||X_j-Z||+w_b||Xbar_b-Z||
+   <=2sum_(j in b)w_j||X_j-Z||.
+
+Summing proves <=2eta sqrt(Delta) on every such refinement/restriction.
+Weights are never renormalized across the selected subset. This proves
+all of Pro's missing partition quantifiers, including signed/nontraceless
+F, zero source blocks, tiny weights, and the later reference-net refinement.
+
+4. Sharp conditional near-pure constant, including every branch
+
+Diagonalize an individual reference T=diag(1-q,q), 0<q<1/2. Write
+U=[[1-r,z],[conj z,r]], c=|z|^2<=r(1-r), L=log(1/q), R=exp(-sqrt(L)).
+Then ||U-T||_1^2=4[(r-q)^2+c] exactly. The smaller eigenvalue u_- of U
+gives the exact entropy identity
+
+  D(U||T)=D_cl(r||q)+h_bin(r)-h_bin(u_-).
+
+If r>=R, dephasing and h_bin(r)<=r(log(1/r)+1) give
+D>=r(L-sqrt(L)-1). Positivity gives norm squared<=4(r+q^2). Hence
+
+  L||U-T||_1^2/D <=4(1+q^2/R)L/(L-sqrt(L)-1)=4+o(1).
+
+This branch includes r=1, r=1/2, the boundary r=R, pure U and z=0.
+There is no need to use the small-eigenvalue formula in this branch.
+
+For r<R, take q small enough that q<R<1/2. If r=0 then z=0 and only
+the classical term remains. For r>0, rationalization and positivity give
+
+  r-u_-=2c/[sqrt((1-2r)^2+4c)+1-2r]>=c,
+  h_bin(r)-h_bin(u_-)>=c log((1-r)/r).
+
+The latter is valid even if u_-=0, by integrating the positive decreasing
+entropy derivative on [u_-,r]. Classical curvature on [0,R] gives
+D_cl>=(r-q)^2/(2R). Let theta=2RL<1 and allocate theta D_cl to
+L(r-q)^2. The remaining classical entropy is nonnegative.
+
+If r<=q, the coherence coefficient is at least L+log(1-R).
+If q<r<R, set A=L+log r>0. For A<=1 the coherence coefficient alone is
+at least L-1+log(1-R). For A>1,
+
+  D_cl>=r(A-1),  c<=r,
+  (1-theta)D_cl+[h_bin(r)-h_bin(u_-)]
+    >=c[L-1+log(1-R)-theta(A-1)]
+    >=c[L-1+log(1-R)-2RL^2].
+
+This uses disjoint portions of D_cl, with no double counting. Put
+beta(L)=L-1+log(1-R)-2RL^2=L-1-o(1). In every low-r branch,
+D>=beta(L)[(r-q)^2+c], so L norm squared/D<=4L/beta(L)=4+o(1).
+The cases r=q, A=1, r approaching R from below, z=0, and saturated
+positivity are all covered. U=T has zero on both sides.
+
+The estimates are uniform over U. Taking U=diag(0,1) gives D=L and
+norm squared=4(1-q)^2, proving exactly
+
+  lim_(q downarrow 0) L sup_(U!=T) ||U-T||_1^2/D(U||T)=4.
+
+At q=0, finite entropy forces U=T on the reference line. This is a
+support argument, not a limiting claim about an unsupported U.
+
+A useful explicit version is ||U-T||_1^2<=5D(U||T)/L for L>=100.
+Indeed the high-r coefficient above is <5 since
+L-sqrt(L)-1>=.89L and q^2/R<=exp(-190)<.01. For low r, 2RL^2 is
+decreasing for L>=100 and is <1 there; R<1/20000 and
+log(1-R)>-1/19999. Therefore beta(L)>.97L and 4L/beta(L)<5.
+These numerical relaxations are proved bounds, not fitted diagnostics.
+
+5. Actual supported physical decoder and the near cells
+
+For a deterministic group b, w_b=sum_(j in b)w_j, lambda_j=w_j/w_b,
+T_b=sum lambda_j T_j, S_b=sum lambda_j S_j. Positivity with lambda_j>0
+implies ker T_b=intersection ker T_j. Thus supp T_j subset supp T_b,
+and finite source support implies supp S_b subset supp T_b.
+
+The ordinary physical Petz branch is precisely
+
+  sqrt(w_j T_j)(w_b T_b)^(-1/2)=sqrt(lambda_j)K_j,
+  K_j=sqrt(T_j)T_b^(-1/2).
+
+It obeys sum lambda_j K_j^*K_j=Pi_b and K_j T_b K_j^*=T_j,
+where Pi_b projects onto supp T_b. A fixed-state reset on the complement
+completes the channel to CPTP and vanishes on all present inputs. All
+formulae retain the actual lambda_j. The completion therefore fixes
+sigma exactly, as well as the actual benchmark Y=sigma.
+
+Select near labels by lambda_min(T_j)<=delta, with log(1/delta)>=100.
+For q_j>0, unitary invariance and the explicit local modulus imply
+
+  ||U_j-T_j||_1^2<=kappa D(U_j||T_j),
+  kappa=5/log(1/delta).
+
+For q_j=0 the difference is zero at every positive source mass; at
+s_j=0 set G_j=s_j(U_j-T_j)=0 directly. Weighted Cauchy-Schwarz gives
+
+  sum_near w_j||G_j||_1
+   <=sqrt[(sum_near p_j)(sum_near p_j||U_j-T_j||_1^2)]
+   <=sqrt(kappa Delta).
+
+Use only the scalar signed partition on this subset. In a near cell set
+s_b=sum lambda_j s_j, E_j=(s_j-s_b)T_j+G_j, and
+H_b=sum lambda_j E_j=S_b-s_b T_b. Directly,
+
+  S_j-K_j S_b K_j^*=E_j-K_j H_b K_j^*.
+
+The full branching map contracts trace norm on Hermitian supported H_b:
+sum lambda_j||K_j H_b K_j^*||_1<=||H_b||_1.
+Individual K_j need not contract. Therefore the summed near-cell error is
+
+  <=2sum_near w_j[|s_j-s_b|+||G_j||_1]
+  <=[4eta_s+2sqrt(kappa)]sqrt(Delta).
+
+The near references can have entirely different supported lines and
+noncommuting eigenbases; their mean may have rank one or rank two.
+No support-alignment assumption was introduced.
+
+6. Actual regular-cell mean conjugation, not a surrogate transport
+
+For regular references T_j>delta I, use a finite absolute operator net
+with cell diameter r. Intersect it with the F signed partition. Convexity
+gives ||T_j-T_b||<=r and T_b>=delta I, hence
+
+  -dT_b<=T_j-T_b<=dT_b,  d=r/delta<=1/2.
+
+The supplement's exact Sylvester proof applies to THESE actual factors.
+Set A=T_j, B=T_b, D=sqrt(A)-sqrt(B). Then
+sqrt(A)D+D sqrt(B)=A-B. In mixed A,B eigenbases, the entries of
+D B^(-1/2) equal those of Z=A^(-1/2)(A-B)B^(-1/2) multiplied by
+sqrt(a_i)/(sqrt(a_i)+sqrt(b_k)), of absolute value <=1. Writing
+Z=A^(-1/2)B^(1/2)[B^(-1/2)(A-B)B^(-1/2)] yields
+
+  ||K_j-I||<=||D B^(-1/2)||_HS
+    <=sqrt(2)d/sqrt(1-d)<=2d.
+
+This controls the true, generally non-Hermitian sqrt(A)B^(-1/2), and
+does not assume commuting matrices. For every Hermitian Fbar_b,
+
+  ||Fbar_b-K_j Fbar_b K_j^*||_1
+    <=(2+2d)(2d)||Fbar_b||_1.
+
+Here Fbar_b=sum lambda_j F_j, S_b=T_b+Fbar_b, and the exact error is
+
+  S_j-K_j S_b K_j^*
+    =(F_j-Fbar_b)+(Fbar_b-K_j Fbar_b K_j^*).
+
+The Jensen term vanishes because Phi(T)=T is affine. The cell mean
+Fbar_b has NOT been set to zero; global sum w_j F_j=0 would not justify
+that. After summing the actual w_j and w_b weights, the regular error is
+
+  <=[2eta_F+sqrt(8)(2+2d)(2d)]sqrt(Delta),
+
+using sum_regular w_b||Fbar_b||_1<=sum_j w_j||F_j||_1<=sqrt(8Delta).
+This closes Pro's second inherited obligation with the exact constants.
+
+7. Explicit error choices and a uniform whole-environment count
+
+For a=a_*>0 and 0<Delta<=Dbar=D_*, one sufficient choice is
+
+  eta_s=a/16,  eta_F=a/8,
+  L0=max(100,320/a^2),  delta=exp(-L0),
+  d=min(1/2,a/(24sqrt(8))),  r=delta d.
+
+Then 4eta_s=a/4, 2sqrt(kappa)<=a/4, 2eta_F=a/4. Also
+(2+2d)(2d)<=6d, so the conjugation contribution is <=a/4.
+The total ACTUAL unhalved trace error is <=a sqrt(Delta).
+
+The density matrices lie in the real four-dimensional operator-norm
+unit ball. A radius-r/2 net gives at most N_ref=(1+4/r)^4 diameter-r
+cells. With N_m as in section 3 the total output label count is bounded by
+
+  N_out<=N_1(eta_s,D_*)+N_4(eta_F,D_*) (1+4/r)^4.
+
+Empty cells are omitted; integer ceilings can be applied to these bounds.
+Only a_*,D_* occur in the constants. There is no dependence on Q, any
+conditional reference spectrum, source rank, actual weight minimum,
+eigenbasis, or original finite label count. The choices are deliberately
+loose and potentially enormous, but finite. The theorem asserts existence
+and parameter dependence, not an efficient or optimal count.
+
+8. Endpoints, true loss, and exact remaining scope
+
+Grouping sums original physical blocks, so it leaves BOTH original
+retained marginals P,Q unchanged. Entropy data processing gives
+0<=Delta_T=D(rho_T||sigma_T)<=D(rho||sigma)=Delta. Finite support is
+preserved under grouping by section 5. The ordinary decoder returns
+sigma exactly; Y_T=sigma_T and D_sigma(Y_T)=Y=sigma as well.
+
+If Delta=0, then rho=sigma, and one cell gives exact source and reference
+recovery. This also covers D_*=0 without dividing by sqrt(Delta) or
+using the positive-loss cutoffs. If common Q has rank one, positivity
+of Q=sum w_j T_j forces every T_j=Q, and P=sum p_j U_j=Q forces U_j=Q
+whenever p_j>0. The problem is then exactly the scalar signed partition.
+There is no needed regular-cell inverse or faithful approximation.
+
+These arguments exhaust retained ranks one and two, conditional reference
+ranks one and two, removed reference-zero labels, source ranks zero/one/two,
+different conditional support lines, vanishing positive floors and label
+weights, s_j=0 or 1 or arbitrarily large, Delta=0 or tending to zero,
+and all small-q population/coherence branches. Since the original label
+set is finite, all weighted sums and means used are genuine finite ones.
+No subsequence or interchange of an infinite sum and limit is needed.
+
+Exact gap: NONE for the theorem just proved. For the user's ORIGINAL
+unrestricted goal, the missing step is extension beyond P=Q (and beyond
+a common physical classical environment basis). With unequal P,Q,
+D(p||w)+sum p_j D(U_j||T_j)=D(rho||sigma)=Delta+D(P||Q), so Delta
+alone no longer supplies the budgets in sections 2-5. Also
+Phi(T)=sqrt(T)Q^(-1/2)P Q^(-1/2)sqrt(T) is generally nonlinear in T;
+the zero Jensen term is lost. The cited chart-free-shape-obstruction.txt
+already obstructs a particular normalized-shape drift criterion for
+unequal populations; it is NOT a disproof of all possible compressions.
+This audit does not repair or reject that broader problem.
+
+No claim is made for source coherence across classical labels, a general
+coherent environment, retained dimension above two, or many-copy control
+from one-copy absolute trace error. Nor is a score-above-six seed or a
+sharp unrestricted C(2) certified. In this equal-retained class itself,
+||rho-sigma||_1^2/Delta<=2 by Pinsker, so it cannot supply such a seed.
+
+9. Replay evidence and artifact ownership
+
+Run: python3 -B audit_checks.py > checks.stdout.log 2>&1, in this attempt
+directory. The final run exited 0; every checker reported PASS.
+checks.json contains complete outputs and versions.
+The proof above establishes uniformity; these diagnostics corroborate it.
+
+The replay includes exact symbolic support-completeness, reference return,
+and source decomposition in a rational four-label equal-retained example
+with source ranks (0,0,1,1), reference ranks (1,1,2,2), a nonzero cell
+residual mean, a singular cell mean and actual non-Hermitian Petz factors.
+It also exhausts all 203 partitions of each of nine six-label physical
+examples (1,827 partitions), with tiny weights, heterogeneous floors,
+singular sources, zero-source labels and noncommuting references.
+The largest supported-completeness error is 9.80e-12; reference-branch
+and actual source-decomposition errors are <=5.73e-12. All actual losses
+and decoder error certificates pass. These are floating diagnostics;
+the exact symbolic identities above have zero residual.
+
+There are 570 high-precision local entropy cases, covering all five
+population branches at L=4,16,25,100,400,1600, zero and saturated
+coherence, U=T and pure opposite states. The valid explicit 5/L bound is
+tested only in its proved L>=100 regime. Thirty actual-factor tests cover
+reference eigenvalues 10^-1 through 10^-140 and d=.5,.01,10^-8.
+The signed-mean check exhausts 124 nonempty restrictions/refinements of
+a signed parent partition. Trace-tail tests include likelihoods up to
+10^100. Near-cell contraction is also checked for differently oriented
+rank-one references whose mean is full rank.
+
+Additional high-precision physical near-grouping examples at L=100,400,1600
+resolve the POSITIVE reference floors with 143,273,794 decimal digits and
+exercise nonzero scalar and conditional errors simultaneously. Exact
+rank-one aggregate cases, all 203 zero-loss six-label partitions, and
+classical small-loss examples down to source perturbation 10^-60 cover
+the remaining endpoints. The finite double-precision tests explicitly
+report their support threshold; arbitrarily small floors are treated by
+the proof and the separate high-precision tests, never by a hidden cutoff.
+
+All writes are worker-owned artifacts inside this attempt directory.
+Shared sources were only read, and their SHA256 values are in checks.json.
+No Git operation, external mutation, Lean command, worktree, download,
+package installation, or further worker was used. No build/download
+temporary material was created. The audit and rerunnable evidence are
+retained here as the requested delivery.
+
+Source SHA256 pinned at intake:
+chart-free-equal-retained.txt
+052563874730b51fd0d66ca2f93984789136c41800fe202678a09757138ff4a3
+classical-environment-compression.txt
+cc62c9086a7fa5a6da073da066b0201b3780b8e7fbb2c128b1c55860a1b6d829
+classical-environment-proof-details.txt
+dd0a045e4dd81edabff7f5918b94e2cf028f334241efced0d4bc492f073aa796
+classical-review/.../9c6081cab100e1ad5c0927cf/attempt-1/audit.txt
+b54221c89fd477e9c1045779f4df0fa6cb3928df6975a2a3668f18a1f34f264c
+oracle-chart-free-audit.txt
+6f5bd8d7ea16b2d5154a129bf845d73e418d165ef063241912fdc53e9936e7c2
+chart-free-shape-obstruction.txt
+4d6e944c5895df7182a4f747adaa89986a458d2aa6f7c6f7b745f6160bc4c400

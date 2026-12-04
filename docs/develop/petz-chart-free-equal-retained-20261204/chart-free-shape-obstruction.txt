@@ -1,0 +1,83 @@
+A physical obstruction to extending normalized-shape drift control
+
+The lower chart remains substantive for arbitrary retained P,Q.
+Even if all normalized shape coordinates in a cell are close, the
+ordinary benchmark drift need not be O(r) sqrt(Delta), or even
+O(sqrt(r)) sqrt(Delta), when P has unrelated populations. This is
+an obstruction to the grouping criterion alone, not a statement
+about the best possible compression.
+
+Fix t=1/2. Let lambda down to zero and b=lambda^4. Take actual retained
+Q=diag(a,b) with a=1-b, and actual retained P=I_2/2. There are two
+physical K blocks and two equally weighted external labels. Set
+
+  B_+=[[1,t sqrt(lambda)],[t sqrt(lambda),lambda]],
+  B_-=[[1,-t sqrt(lambda)],[-t sqrt(lambda),lambda]],
+  T_(j,0)=b B_j,     T_(j,1)=Q-b B_j.
+
+These are faithful reference blocks for all sufficiently small lambda,
+by their explicit positive diagonals and determinants. Each actual
+T_j=diag_K(T_(j,0),T_(j,1)) has trace one and retained marginal Q.
+Use the same real physical source rho_j=0 direct sum P on both labels.
+It is supported and has retained marginal P. Put the two actual labels
+in one grouping cell.
+
+1. Exact loss and the normalized-shape distances
+
+Since P=I/2 and the T_(j,1) have identical determinants, the true
+ordinary loss is the following exact quantity:
+
+  Delta = (1/2) log[det Q / det(T_(+,1))],
+  det(T_(+,1)) = b(1-lambda)(1-2b)-t^2 b^2 lambda.
+
+In particular Delta=lambda/2+O(lambda^2+b), positive for small lambda.
+This is the genuine entropy loss of the displayed state pair.
+
+For each reference block use the normalized relative matrix
+Q^(-1/2) T_(j,i) Q^(-1/2), then divide its traceless Pauli coordinates
+by its scalar coordinate to form a normalized shape. In block zero
+the unnormalized relative diagonals are b/a and lambda and its
+off-diagonal entries are opposite signs of t sqrt(b lambda/a).
+The scalar coordinate is (b/a+lambda)/2. Block one's relative matrix
+is its complement in I, with scalar bounded below by 1/2 for
+sufficiently small lambda.
+
+For each block the two shapes agree on z, t and determinant root,
+and differ only in the real off-diagonal coordinate s. The four
+coordinates (sqrt(1+z),s,t,sqrt(1-|v|^2)) therefore have diameter
+r=O(sqrt(b/lambda)) across this actual cell. The ordinary three
+coordinates have the same order of diameter.
+
+2. An actual nonzero drift on the rare physical block
+
+In block zero, put A=sqrt(B_+). The sign transformation relating
+B_- to B_+ also relates their roots, so the physical ordinary
+outputs average to a diagonal matrix. Its top-left entry minus
+the corresponding entry of the ordinary output for the actual
+mean reference equals
+
+  (1/2-b/(2a)) |A01|^2.
+
+Indeed the likelihood is diag(1/(2a),1/(2b)), the physical
+reference is b B_j, the same row has A00^2+|A01|^2=1, and
+the actual mean reference is b diag(1,lambda) in that block.
+Its ordinary output has top-left entry b/(2a).
+
+The positive square-root formula gives
+
+  |A01|^2 = t^2 lambda /
+             [1+lambda+2 sqrt((1-t^2)lambda)]
+          = t^2 lambda(1+o(1)).
+
+The trace in that block is affine in its reference, so the drift
+there is traceless. Hence its actual full trace norm is
+t^2 lambda(1+o(1)). The full physical drift is at least that
+block's norm, since the blocks form a direct sum.
+
+With b=lambda^4 one has r=O(lambda^(3/2)) and Delta=Theta(lambda).
+It follows that ||W||_1/(r sqrt(Delta)) and
+||W||_1/(sqrt(r) sqrt(Delta)) both diverge. This remains a
+genuine positive-loss physical example with both actual
+marginals fixed in each experiment. The source/reference
+weights match and the spectral supports are straightforward.
+The unequal retained populations are essential to this example.

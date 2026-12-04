@@ -1,0 +1,4 @@
+## 296. Chart-free compression at equal original retained states
+
+This append removes the common reference chart for a specific class: the original retained qubit marginals are equal, and the actual source and reference preserve one physical classical environment basis. It reuses the signed partition and actual decoder of [§§292–293, #405](https://github.com/the-omega-institute/trureturing-source-theories/blob/8ca5b9c4597f572e9af25f129f6478008100bfdf/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#292-a-signed-partition-of-bounded-size-including-large-traces), with the new entropy budgets and near-pure sector proved below. Numbering and all preceding bytes remain unchanged. All logarithms are natural and trace norms are unhalved.
+

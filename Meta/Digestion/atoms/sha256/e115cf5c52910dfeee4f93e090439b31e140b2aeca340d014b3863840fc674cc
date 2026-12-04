@@ -1,0 +1,43 @@
+**Lemma 297.1 (Uniform near-pure modulus, sharp constant four).** For $T_q=\operatorname{diag}(1-q,q)$, $0<q<1/2$, uniformly over all qubit densities $U$, including noncommuting $U$,
+
+$$
+\|U-T_q\|_1^2\le\frac{4+o(1)}{\log(1/q)}D(U\Vert T_q),\qquad
+\lim_{q\downarrow0}\log(1/q)\sup_{U\ne T_q}
+\frac{\|U-T_q\|_1^2}{D(U\Vert T_q)}=4.
+\tag{297.1}
+$$
+
+The explicit upper bound $5D(U\Vert T_q)/\log(1/q)$ holds when $\log(1/q)\ge100$. At $q=0$, finite relative entropy forces $U=T_0$.
+
+*Proof.* Write $U=\left(\begin{smallmatrix}1-r&z\\\bar z&r\end{smallmatrix}\right)$, $c=|z|^2\le r(1-r)$, $L=\log(1/q)$ and $R=e^{-\sqrt L}$. The exact squared norm is $4[(r-q)^2+c]$. If $r\ge R$, dephasing and $h(r)\le r(\log(1/r)+1)$, with $h$ binary entropy, give
+
+$$
+D(U\Vert T_q)\ge r(L-\sqrt L-1),\qquad
+\|U-T_q\|_1^2\le4(r+q^2).
+\tag{297.2}
+$$
+
+The ratio in (297.1) is therefore at most $4(1+q^2/R)L/(L-\sqrt L-1)=4+o(1)$ in this sector, including pure opposite states and $r=R$.
+
+For $r<R$, take $q<R<1/2$. Let $u_-=(1-\sqrt{(1-2r)^2+4c})/2$. The exact dephasing identity and rationalization yield
+
+$$
+\begin{aligned}
+D(U\Vert T_q)&=D_{\rm cl}(r\Vert q)+h(r)-h(u_-),\\
+r-u_-&=\frac{2c}{\sqrt{(1-2r)^2+4c}+1-2r}\ge c,\\
+h(r)-h(u_-)&\ge c\log\frac{1-r}{r},\qquad
+D_{\rm cl}(r\Vert q)\ge\frac{(r-q)^2}{2R}.
+\end{aligned}
+\tag{297.3}
+$$
+
+The coherence statements are used for $r>0$; for $r=0$, $c=0$ and only the classical bound is needed. Allocate the fraction $\theta=2RL<1$ of $D_{\rm cl}$ to $L(r-q)^2$. If $r\le q$, coherence alone supplies coefficient $L+\log(1-R)$ for $c$. If $q<r<R$, put $A=L+\log r>0$. The lower bound $D_{\rm cl}\ge r(A-1)$ follows by bounding $h(r)$. For $A\le1$, coherence supplies $L-1+\log(1-R)$. For $A>1$, the remaining classical entropy and coherence supply at least
+
+$$
+(1-\theta)D_{\rm cl}+h(r)-h(u_-)
+\ge c[L-1+\log(1-R)-2RL^2].
+\tag{297.4}
+$$
+
+Indeed $c\le r$ and $A\le L$; the allocated portions of classical entropy are disjoint. Put $\beta(L)=L-1+\log(1-R)-2RL^2=L-1-o(1)$. Thus $D\ge\beta(L)[(r-q)^2+c]$ uniformly throughout the low-$r$ sector. For $L\ge100$, the high-sector coefficient is below $5$ since $L-\sqrt L-1\ge.89L$ and $q^2/R<.01$. Also $2RL^2<1$ decreases thereafter, $R<1/20000$, and $\beta(L)>.97L$, proving the explicit bound. Finally $U=\operatorname{diag}(0,1)$ has $D=L$ and norm squared $4(1-q)^2$, proving sharpness. Finite support proves the exact $q=0$ endpoint. $\square$
+

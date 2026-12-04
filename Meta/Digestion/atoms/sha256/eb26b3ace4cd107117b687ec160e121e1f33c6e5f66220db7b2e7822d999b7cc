@@ -1,0 +1,67 @@
+**Proposition 299.1 (Physical two-sector certificate and whole output count).** Theorem 296.1 holds with the choices and count below.
+
+*Proof.* For a genuine group $b$, put $w_b=\sum_{j\in b}w_j$, $\lambda_j=w_j/w_b$, $T_b=\sum\lambda_jT_j$, $S_b=\sum\lambda_jS_j$ and $K_j=\sqrt{T_j}T_b^{-1/2}$ on the actual support. Positivity gives $\operatorname{supp}T_j\subseteq\operatorname{supp}T_b$ and $\operatorname{supp}S_b\subseteq\operatorname{supp}T_b$. The physical branches from §293 are precisely $\sqrt{\lambda_j}K_j$, and
+
+$$
+\sum_{j\in b}\lambda_jK_j^*K_j=\Pi_b,\qquad
+K_jT_bK_j^*=T_j.
+\tag{299.1}
+$$
+
+A fixed-state reset on the support complement completes them to a CPTP decoder and vanishes on the present inputs. This proves exact reference and benchmark return even for different rank-one conditional supports.
+
+Separate near labels $q_j=\lambda_{\min}(T_j)\le\delta$ from regular labels. With $L_0=\log(1/\delta)\ge100$, Lemma 297.1 and weighted Cauchy–Schwarz give, for $G_j=s_j(U_j-T_j)$,
+
+$$
+\sum_{\rm near}w_j\|G_j\|_1
+\le\sqrt{(5/L_0)\Delta}.
+\tag{299.2}
+$$
+
+At $q_j=0$, finite entropy makes the positive-mass difference zero; $s_j=0$ gives $G_j=0$ directly. Apply only the scalar signed partition to near labels. For $s_b=\sum\lambda_js_j$, set $E_j=(s_j-s_b)T_j+G_j$ and $H_b=\sum\lambda_jE_j=S_b-s_bT_b$. Exactly
+
+$$
+S_j-K_jS_bK_j^*=E_j-K_jH_bK_j^*,\qquad
+\sum_{j\in b}\lambda_j\|K_jH_bK_j^*\|_1\le\|H_b\|_1.
+\tag{299.3}
+$$
+
+The second inequality is contraction of the full supported branching map on Hermitian inputs. It does not require individual branches to contract. Thus the total near error is at most $[4\eta_s+2\sqrt{5/L_0}]\sqrt\Delta$.
+
+For regular labels $T_j>\delta I$, intersect the signed $F$ partition with an absolute operator-net partition of reference diameter $r$. Then $T_b\ge\delta I$ and $-dT_b\preceq T_j-T_b\preceq dT_b$ for $d=r/\delta\le1/2$. The actual Sylvester-factor estimate (293.4), with these actual $T_j,T_b$, gives
+
+$$
+\|K_j-I\|\le2d,\qquad
+\|\bar F_b-K_j\bar F_bK_j^*\|_1
+\le(2+2d)(2d)\|\bar F_b\|_1.
+\tag{299.4}
+$$
+
+Keep the generally nonzero actual mean $\bar F_b=\sum\lambda_jF_j$. Since $\Phi(T)=T$ is affine, the Jensen term in (293.3) is zero and its remaining identity is exactly
+
+$$
+S_j-K_jS_bK_j^*=(F_j-\bar F_b)+(\bar F_b-K_j\bar F_bK_j^*).
+\tag{299.5}
+$$
+
+Lemma 298.1 and $\sum_{\rm regular}w_b\|\bar F_b\|_1\le\sqrt{8\Delta}$ bound the regular error by $[2\eta_F+\sqrt8(2+2d)(2d)]\sqrt\Delta$. No zero-cell-mean or aligned-support assumption enters.
+
+For $a=a_*>0$ choose
+
+$$
+\eta_s=a/16,\quad\eta_F=a/8,\quad
+L_0=\max\{100,320/a^2\},\quad\delta=e^{-L_0},\quad
+d=\min\{1/2,a/(24\sqrt8)\},\quad r=\delta d.
+\tag{299.6}
+$$
+
+Each of the four contributions $4\eta_s$, $2\sqrt{5/L_0}$, $2\eta_F$ and $\sqrt8(2+2d)(2d)$ is at most $a/4$. The total actual unhalved source error is therefore at most $a\sqrt\Delta$. A diameter-$r$ reference net in the real four-dimensional operator-norm unit ball has at most $\lceil(1+4/r)^4\rceil$ cells, so a sufficient whole output count is
+
+$$
+N\le N_1(\eta_s,D_*)+
+N_4(\eta_F,D_*)\left\lceil(1+4/r)^4\right\rceil.
+\tag{299.7}
+$$
+
+Grouping preserves both original marginals. Data processing gives $0\le\Delta_g\le\Delta$. If $\Delta=0$, then $\rho=\sigma$ and one cell decodes both exactly; this handles $D_*=0$ without the positive-loss parameters. If common $Q$ has rank one, positivity forces every $T_j=Q$ and every positive-source $U_j=Q$; the scalar partition alone applies. These arguments establish all support and endpoint cases in Theorem 296.1. $\square$
+

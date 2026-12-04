@@ -1,0 +1,32 @@
+**Lemma 298.1 (Actual-weight budgets and every restricted refinement).** Put $S_j=s_jU_j$, $F_j=S_j-T_j$, and $M_j=\max(1,s_j)$. Then
+
+$$
+\begin{aligned}
+\Delta&=D(p\Vert w)+\sum_jp_jD(U_j\Vert T_j),\\
+\sum_jw_j\frac{\|F_j\|_1^2}{M_j}&\le4\Delta,\qquad
+\sum_jw_j\frac{|s_j-1|^2}{M_j}\le2D(p\Vert w),\qquad
+\sum_jw_j\|F_j\|_1\le\sqrt{8\Delta}.
+\end{aligned}
+\tag{298.1}
+$$
+
+For either $X_j=F_j$ in real dimension $m=4$ or $X_j=s_j-1$ in dimension $m=1$, and every $\eta>0$, a partition of size at most $N_m(\eta,D_*)$ has total error to representatives at most $\eta\sqrt\Delta$. Every restriction to any subset of labels and every further refinement has error to its actual weighted cell means at most $2\eta\sqrt\Delta$, using the original weights.
+
+*Proof.* For $h_0(s)=s\log s-s+1$, integration of $h_0''(s)=1/s$ gives $(s-1)^2/\max(1,s)\le2h_0(s)$, including $s=0$. Decompose $F_j=(s_j-1)T_j+s_j(U_j-T_j)$, use the squared triangle inequality and natural-log Pinsker $\|U-T\|_1^2\le2D(U\Vert T)$, and sum. Cauchy–Schwarz uses $\sum w_jM_j\le2$.
+
+The signed-tail construction is §292 with quadratic constant $4$, now using the stronger exact scalar budget $D(p\Vert w)\le\Delta$. For completeness, for $D_*>0$ choose
+
+$$
+\begin{aligned}
+\delta_0&=\min\{D_*,(\eta/96)^2\},\\
+\Lambda&=\max\{3,\exp(1+12D_*/(\eta\sqrt{\delta_0}))\},\\
+M&=\max\{1,16\Lambda/\eta\},\qquad
+N_m(\eta,D_*)=1+\left\lceil(1+4M/\eta)^m\right\rceil.
+\end{aligned}
+\tag{298.2}
+$$
+
+Writing $x_j=\|X_j\|$, on $s_j>\Lambda$ one has $s_j/2\le x_j\le3s_j/2$. The quadratic budget gives tail at most $24\Delta$; independently $h_0(s)\ge(\log\Lambda-1)(s-1)$ gives tail at most $3\Delta/(\log\Lambda-1)$. Use the former below $\delta_0$ and the latter above it: the trace tail costs at most $\eta\sqrt\Delta/4$. On $s_j\le\Lambda$, the tail $x_j>M\sqrt\Delta$ costs at most $(4\Lambda/M)\sqrt\Delta\le\eta\sqrt\Delta/4$. Assign zero to their union and cover the remaining $X_j/\sqrt\Delta$ ball by radius-$\eta/2$ balls. Volume packing gives (298.2) and total representative error at most $\eta\sqrt\Delta$.
+
+For each restricted refined cell $b$, retain its parent's representative $Z$ and use the actual mean $\bar X_b=\sum_{j\in b}w_jX_j/w_b$. Then $\sum_{j\in b}w_j\|X_j-\bar X_b\|\le2\sum_{j\in b}w_j\|X_j-Z\|$. Summing proves the stated quantifiers without renormalizing the selected subset's weights. $\square$
+
