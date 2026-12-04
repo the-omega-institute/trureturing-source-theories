@@ -1,0 +1,84 @@
+**命题 7.4 (Normalized Gram and ordered recovery eigenvalues).** For this same physical experiment, use the outcome-mass matrix $D_{\rm out}=\operatorname{diag}(1/2,1/2)$ and the Grams $G_N,H_N$ of Theorem 1.1. Define
+
+$$
+A_N=D_{\rm out}^{-1/2}G_ND_{\rm out}^{-1/2},\qquad
+B_N=D_{\rm out}^{-1/2}H_ND_{\rm out}^{-1/2}.
+$$
+
+Their stationary eigenvalue is one. On the centered direction $(1,-1)^T$, their eigenvalues are respectively
+
+$$
+\alpha_N=s^N,\qquad
+\beta_N=s^N\sum_{k=0}^N2^{-N}\binom Nk
+f\!\left(\frac{(N-2k)g}{2}\right),\qquad
+f(u)=\frac{u}{\sinh u},\quad f(0)=1.
+$$
+
+The actual composed measured recovery is
+
+$$
+T_N=H_ND_{\rm out}^{-1}G_ND_{\rm out}^{-1}=B_NA_N,
+$$
+
+with eigenvalues $1$ and $\alpha_N\beta_N$. For every odd $N$, $0<\beta_N<\alpha_N<1$. Furthermore
+
+$$
+\begin{aligned}
+C_B(p)
+&=\sqrt{\frac{2}{\pi}}
+\sum_{\substack{m\in\mathbb Z\\m\ {\rm odd}}}f(mg/2)
+=2\sqrt{\frac{2}{\pi}}
+\sum_{\substack{m>0\\m\ {\rm odd}}}f(mg/2)\in(0,\infty),\\
+\beta_N&\sim C_B(p)\frac{s^N}{\sqrt N},\qquad
+\alpha_N\beta_N\sim C_B(p)\frac{s^{2N}}{\sqrt N}.
+\end{aligned}
+$$
+
+*Proof.* In the finite Hilbert--Schmidt standard form, with the unchanged tail vector implicit, put
+
+$$
+v_N=\Delta_\psi^{1/4}U_N\xi
+=D_N^{1/4}U_ND_N^{1/4}.
+$$
+
+Each matrix-unit component $E_{a,\bar a}$ has squared norm $\sqrt{w_aw_{\bar a}}=c_N$ and modular frequency $(N-2k)g$ when $a$ has $k$ ones. Also $\langle\xi,v_N\rangle=0$. Thus $\|v_N\|^2=2^Nc_N=s^N=\alpha_N$. The posterior embedding vectors are $x_\pm=(\xi\pm v_N)/2$. Since $f(L/2)\xi=\xi$, the exact Grams are
+
+$$
+G_N=\frac14\begin{pmatrix}
+1+\alpha_N&1-\alpha_N\\
+1-\alpha_N&1+\alpha_N
+\end{pmatrix},\qquad
+H_N=\frac14\begin{pmatrix}
+1+\beta_N&1-\beta_N\\
+1-\beta_N&1+\beta_N
+\end{pmatrix},
+$$
+
+where $\beta_N=\langle v_N,f(L/2)v_N\rangle$. Counting all oriented complementary matrix units yields
+
+$$
+\beta_N=c_N\sum_{k=0}^N\binom Nk
+f\!\left(\frac{(N-2k)g}{2}\right).
+$$
+
+This proves the displayed formula and eigenvalues because $A_N=2G_N$ and $B_N=2H_N$. The actual order of composition is the one in Theorem 1.1: $T_N=H_ND_{\rm out}^{-1}G_ND_{\rm out}^{-1}=B_NA_N$. In this binary symmetric example the two normalized factors share both eigenvectors, so the centered eigenvalue is their product. Every frequency occurring at odd $N$ is nonzero, and $0<f(u)<1$ for $u\ne0$. Hence $0<\beta_N<\alpha_N<1$.
+
+For $m\ge1$,
+
+$$
+f(mg/2)
+=\frac{mg\,e^{-mg/2}}{1-e^{-mg}}
+\le\frac{g}{1-e^{-g}}m e^{-mg/2}.
+$$
+
+The multiplier is even and its signed-odd sum is summable. Using the same $r_N(m)$ and uniform bound as in Proposition 7.3, dominated convergence gives
+
+$$
+\frac{\beta_N}{s^N/\sqrt N}
+=\sum_{\substack{m\in\mathbb Z\\m\ {\rm odd}}}
+r_N(m)f(mg/2)
+\longrightarrow C_B(p).
+$$
+
+Here both signs of $m$ are counted, because the Gram counts oriented matrix units. This accounts for the factor two in the positive-odd expression for $C_B$, in contrast to the unordered-pair expression for $C_{\rm loss}$. Multiplying by $\alpha_N=s^N$ proves the composed asymptotic. $\square$
+

@@ -1,0 +1,65 @@
+**命题 7.3 (Exact leading coefficient of the Araki loss).** Set $t=p/q=e^g$ and, for positive odd $m$, define
+
+$$
+a_m=\bigl(t^{m/2}+t^{-m/2}\bigr)
+h\!\left(\frac{1}{1+t^m}\right),\qquad
+C_{\rm loss}(p)
+=\sqrt{\frac{2}{\pi}}\sum_{\substack{m>0\\m\ {\rm odd}}}a_m.
+$$
+
+This series is finite and strictly positive. As $N$ tends to infinity through odd integers,
+
+$$
+D_{\rm in}(N)\sim\bar\delta_N
+\sim C_{\rm loss}(p)\frac{s^N}{\sqrt N}.
+$$
+
+*Proof.* In each unordered complementary pair, choose its unique member with $k<N/2$ ones. Writing $m=N-2k>0$, the two weights are $c_Nt^{m/2}$ and $c_Nt^{-m/2}$, and there are $\binom{N}{(N-m)/2}$ such pairs. Proposition 7.2 therefore gives the exact finite sum
+
+$$
+D_{\rm in}(N)
+=c_N\sum_{\substack{1\le m\le N\\m\ {\rm odd}}}
+\binom{N}{(N-m)/2}a_m.
+$$
+
+For $u_m=(1+t^m)^{-1}$, the identity $(t^{m/2}+t^{-m/2})u_m=t^{-m/2}$ and the entropy bound used above imply
+
+$$
+0<a_m
+\le t^{-m/2}\bigl[1+\log(1+t^m)\bigr]
+\le t^{-m/2}(1+\log2+mg).
+$$
+
+Thus the positive-odd series is summable. Define
+
+$$
+r_N(m)=\sqrt N\,2^{-N}\binom{N}{(N-m)/2}
+$$
+
+for odd $m$ with $|m|\le N$, and zero otherwise. At each fixed odd $m$, Stirling's formula gives $r_N(m)\to\sqrt{2/\pi}$. Moreover $r_N(m)\le\sqrt2$ uniformly. To see the latter, the maximum for $N=2n+1$ is at $m=\pm1$, and the elementary central binomial bound $\binom{2n}{n}/4^n\le1/\sqrt{n+1}$ gives
+
+$$
+r_N(1)
+=\sqrt{2n+1}\,\frac{2n+1}{2(n+1)}
+\frac{\binom{2n}{n}}{4^n}
+\le\sqrt2.
+$$
+
+Since $2^Nc_N=s^N$, dominated convergence in the positive-odd sum proves
+
+$$
+\frac{D_{\rm in}(N)}{s^N/\sqrt N}
+=\sum_{\substack{m>0\\m\ {\rm odd}}}r_N(m)a_m
+\longrightarrow C_{\rm loss}(p).
+$$
+
+For $z=s^N$, the measured entropy has the exact convergent expansion
+
+$$
+d_{\rm out}(N)
+=\sum_{j\ge1}\frac{z^{2j}}{2j(2j-1)}
+=\frac{z^2}{2}+O(z^4).
+$$
+
+Consequently $d_{\rm out}(N)/(s^N/\sqrt N)=O(\sqrt N\,s^N)\to0$. Subtraction proves that the same coefficient governs the total weighted loss. The coefficient uses positive odd $m$ only, because the pairs are unordered. $\square$
+
