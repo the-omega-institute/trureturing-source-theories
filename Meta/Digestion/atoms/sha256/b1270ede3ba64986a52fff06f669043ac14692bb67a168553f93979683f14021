@@ -1,0 +1,6 @@
+**定理 1.2 (Exact sufficiency).** For this faithful experiment, the following are equivalent: $P_i$ all lie in the centralizer, $G=H=D$, one of $K$, $HD^{-1}$ or $T$ is idempotent, and a normal preparation channel recovers each $\omega_j$ from its measured law. These conditions also characterize vanishing total Araki information loss.
+
+*Proof.* The matrices $K,HD^{-1},T$ are invertible, so an idempotent is the identity. If $T=I$, the normalized product $BA$ preserves all norms. Since $A$ and $B$ are positive contractions, this forces both to be the identity. Theorem 1.1 gives the centralizer condition. Under this condition $\omega_i$ is supported on $P_i$ and $K=I$, giving an exact decoder.
+
+Conversely, let a decoder prepare normal states $\tau_k$ and suppose it recovers the entire family. Their measured probabilities form a stochastic matrix $C$. Measuring the recovered states gives $CK=K$, so $C=I$. Thus each $\tau_k$ is supported on $P_k$. The common mixture of the recovered states is $\phi=\sum_k\pi_k\tau_k$ because $K\pi=\pi$. In particular $\phi(P_k x)=\phi(xP_k)$ for every $x\in M$, which is the centralizer condition. The equivalence with zero total Araki loss follows from §3 below, or from data processing in both directions for an exact decoder.
+

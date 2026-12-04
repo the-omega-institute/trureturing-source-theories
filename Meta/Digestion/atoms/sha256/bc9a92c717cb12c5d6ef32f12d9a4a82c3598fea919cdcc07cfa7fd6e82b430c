@@ -1,0 +1,4 @@
+# Projective recovery and Araki curvature on von Neumann algebras
+
+This volume extends the projective experiments in [§63 of the cubic occupation study](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md). It includes the recovery kernel, its Araki entropy Hessian, an exact sufficiency criterion, and a type III example with continuous modular spectrum. Codex CLI developed and independently reviewed the analytic arguments and the rational qutrit estimates. Lean formalization is tracked in [requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256).
+

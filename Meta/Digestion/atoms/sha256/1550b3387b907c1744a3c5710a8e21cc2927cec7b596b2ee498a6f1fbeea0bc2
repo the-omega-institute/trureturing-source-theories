@@ -1,0 +1,14 @@
+## 1. Projective experiments in standard form
+
+Let $M$ be a $\sigma$-finite von Neumann algebra and $\phi$ a faithful normal state. Write $\xi$ for its unit vector in standard form, $J$ for modular conjugation, $\Delta$ for the modular operator, and $\sigma_t$ for the modular action. Use the inner product linear in the second variable. Let $(P_i)_{i=1}^m$ be a finite projective measurement with nonzero outcomes. Put $N=\operatorname{span}\{P_i\}$, $\pi_i=\phi(P_i)$, $D=\operatorname{diag}(\pi)$, and
+$$
+\psi_i(x)=\langle \xi,x JP_iJ\xi\rangle,\qquad
+\omega_i=\psi_i/\pi_i,\qquad x_i=\Delta^{1/4}P_i\xi .
+$$
+Let $M_P$ denote measurement in the $P_i$ basis, with column output probabilities. Define
+$$
+G_{ij}=\langle x_i,x_j\rangle,\qquad
+H_{ij}=\langle x_i,f((\log\Delta)/2)x_j\rangle,\qquad
+f(t)=t/\sinh t,\quad f(0)=1.
+$$
+
