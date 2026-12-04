@@ -1,0 +1,96 @@
+### 59.4. Rational continuum bounds
+
+Set $s_c=23/1000$. It suffices for the low-energy small-$s$ branch to certify the whole rectangle
+$$
+0\le s\le s_c,\qquad q_0\le q\le q_1,\qquad 0\le v\le1.
+$$
+Since $s_c<q_0<q_1<1/2$, every $(s,q)$ in this rectangle satisfies $s\le q\le1-s$.
+
+For a positive rational $V$, write $V=2^jW$ with $1\le W<2$. At $z=(W-1)/(W+1)$ use
+$$
+\ell_0(W)=2\sum_{i=0}^{15}\frac{z^{2i+1}}{2i+1},\qquad
+U_0(W)=\ell_0(W)+\frac{2z^{33}}{33(1-z^2)}.
+$$
+The positive arctanh series and geometric tail give $\ell_0(W)\le\log W\le U_0(W)$. Enclose $\log2$ by the same formula at $2$, restore $j\log2$, and reverse its endpoints when $j<0$. Denote the resulting bounds by $\ell,U$. Define
+$$
+\alpha_- =\frac{255/1456}{U(2)},\qquad \alpha_+ =\frac{255/1456}{\ell(2)},\qquad
+c_-=1-\frac{\alpha_+}{\gamma}U(4097/4096).
+$$
+
+On a closed $s$-cell $[a,b]$, let $X,Y$ be the least multiples of $10^{-12}$ with $X^3\ge b$ and $Y^3\ge1-a$. Integer bisection checks both inequalities and minimality. Put
+$$
+\begin{gathered}
+A=Y^2-X^2,\quad B=Y-X,\quad z_a(q)=\frac{q-a}{1-2a},\\
+f_1(z)=(X^2+Az)(Y-Bz),\qquad f_2(z)=(X+Bz)(Y^2-Az).
+\end{gathered}
+$$
+At fixed $\xi\in[0,1]$ both mixed-trace products increase with $x,y$, since every factor is a convex combination of nonnegative powers. Also $\partial_s\xi=(2q-1)/(1-2s)^2<0$. The replay checks $0\le X<Y\le1$ and
+$$
+f_1'(z_a(q_1))>0,\qquad f_2'(z_a(q_1))>0.
+$$
+These derivatives decrease linearly, so $M_i\le f_i(z_a(q))$ throughout the cell and occupation interval. The bracket obtained by these substitutions has second $q$-derivative $544AB/(1-2a)^2\ge0$. Its left derivative is checked to be positive:
+$$
+-\lambda+272-\frac{256f_1'(z_a(q_0))+16f_2'(z_a(q_0))}{1-2a}>0.
+$$
+Thus the cold part is uniformly bounded below by
+$$
+C_{a,b}=\gamma\left[c_--\lambda q_0
+ +256(q_0-f_1(z_a(q_0)))+16(q_0-f_2(z_a(q_0)))\right].              \tag{59.12}
+$$
+
+For a preliminary entropy bound, put
+$$
+c_0=\frac{3406756099}{125000000000},\qquad t=\frac{26}{25},\qquad
+ d(s)=c_0t+(1-c_0t)s,\qquad e(s)=1-(1-1/t)s,
+$$
+$$
+f(s)=-s\log d(s)-(1-s)\log e(s).
+$$
+The integer comparison
+$$
+3406756099^{765}\,2^{3976}>125000000000^{765}
+$$
+proves $c_0>e^{-k}$. Apply $h(p)\le\log(1+z)-p\log z$ to the two entropies using $z=c_0t(1-s)/s$ and $w=s/[t(1-s)]$. Their product is $c_0$. Cancelling $h(s)$ before interval evaluation gives
+$$
+F_0(s,v)\ge\alpha f(s)+(2\theta+\alpha\log c_0)u\ge\alpha f(s).      \tag{59.13}
+$$
+The continuous value is $f(0)=0$. Both summands of $f$ increase on $[0,s_c]$. For the first, $d(s_c)<1/16$ and $\log2>1/2$ give derivative greater than $4\log2-1>1$. For the second, writing $\eta=1-1/t>0$ and using $\log(1-\eta s)\ge-\eta s/(1-\eta s)$ gives derivative at least $\eta(1-2s)/(1-\eta s)>0$. Consequently $C_{a,b}+\alpha_- f_-(a)$ is a valid cell lower bound, where $f_-$ replaces both logarithms by $U$. This applies at $a=0$ by continuity.
+
+When the preliminary bound does not suffice and $a>0$, partition the entire coherence interval at
+$$
+0,\quad \frac{47}{50},\quad \frac{19}{20},\quad \frac{191}{200},\quad
+\frac{24}{25},\quad \frac{193}{200},\quad \frac{97}{100},\quad 1.      \tag{59.14}
+$$
+For a tile $[a,b]\times[l,r]$, put $m=(a+b)/2$, $v_0=\min(r,\max(l,24/25))$, and
+$$
+p_1=(1-m)v_0,\quad p_2=mv_0,\quad z=\frac{p_1}{1-p_1},\quad w=\frac{p_2}{1-p_2},\quad
+A_0=2\theta+\alpha\log(zw).
+$$
+All anchors are strictly between zero and one. The entropy tangents give the global bound
+$$
+F_0(s,v)\ge Q_{z,w}(s,v):=
+\alpha\left[h(s)-s\log(1+z)-(1-s)\log(1+w)\right]+A_0s(1-s)v,       \tag{59.15}
+$$
+with equality at $(m,v_0)$. The exact replay checks $A_0\ge-4$, $\alpha_->1/4$ and $s_c(1-s_c)<1/32$. Hence
+$$
+\partial_s^2 Q_{z,w}=-\frac\alpha{s(1-s)}-2vA_0<0.
+$$
+For fixed $s$, $Q_{z,w}$ is affine in $v$. Concavity in $s$ and affinity in $v$ therefore place its tile minimum at one of the four corners. This supplies a continuum bound, rather than an assumption that sampled corners suffice.
+
+At a rational corner, let $u=s(1-s)v$ and compute
+$$
+\begin{aligned}
+h_-(s)&=-sU(s)-(1-s)U(1-s),\\
+B_-&=h_-(s)-sU(1+z)-(1-s)U(1+w)+u\ell(zw),\\
+Q_-&=2\theta u+
+\begin{cases}\alpha_-B_-,&B_-\ge0,\\\alpha_+B_-,&B_-<0.\end{cases}
+\end{aligned}
+$$
+Use $h_-(0)=h_-(1)=0$. The sign choice ensures a lower bound after multiplication by the uncertain positive coefficient $\alpha$. The same sign rule certifies $A_0\ge-4$.
+
+Since $g(v)=v^2(1-v)^2$ increases up to $1/2$ and then decreases, its tile minimum is $\min(g(l),g(r))$. Since $s(1-s)$ increases here, the recovery contribution on the whole tile is at least
+$$
+\alpha_-a(1-a)\min(g(l),g(r)).                                   \tag{59.16}
+$$
+Add this to the minimum of the four $Q_-$ values and to $C_{a,b}$. Taking the minimum of these bounds over all seven coherence tiles gives a lower bound for every $v\in[0,1]$. Its maximum with the preliminary bound (59.13) remains valid. Every estimate concerns the same state; separate minimizers need not be jointly attainable.
+

@@ -1,0 +1,4 @@
+## 59. A recovery-controlled complete occupation window at unequal odds $(2,16)$
+
+This section proves a complete cold-occupation window below the endpoint of §58. The additional estimate is the finite recovery penalty of Theorem 52.1, retained in the warm coherence/entropy tradeoff. It uses the literal signed CAR energies and the exact binary entropies. No limiting warm-energy coefficient is used as a finite estimate.
+

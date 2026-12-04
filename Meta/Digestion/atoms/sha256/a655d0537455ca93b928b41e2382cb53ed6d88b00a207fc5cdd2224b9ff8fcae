@@ -1,0 +1,46 @@
+### 59.2. Signed decomposition and the finite recovery penalty
+
+Write
+$$
+E=E_2(\rho;J_r),\qquad \gamma=\frac9{4\cdot4097},\qquad
+\alpha(2)=\frac9{28\log2},\qquad
+\theta=1-\frac\alpha{\alpha(2)}=\frac{71}{156}.
+$$
+Let $\mathcal P_\sigma$ pinch in a cold eigenbasis, let $K=S(\mathcal P_\sigma\rho)-S(\rho)$, and let $u$ be the squared Hilbert--Schmidt norm of one cold off-diagonal block of $\sqrt\rho$ in that basis. Theorem 46.1 gives
+$$
+\Delta=\delta_{16}(\sigma)+G_{16}+\theta E
+ +(1-\theta)(J_\sigma+R_\sigma)-\alpha K,                            \tag{59.4}
+$$
+where
+$$
+\begin{aligned}
+\delta_{16}(\sigma)&=E_{16}(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_{16}),\\
+G_{16}&=E_{16}(\rho;Z\otimes e)-E_{16}(\sigma;e),\\
+J_\sigma&=E_2(\rho;e\otimes I)-E_2(\mathcal P_\sigma\rho;e\otimes I),\\
+R_\sigma&=\sum_i s_i\left[E_2(\tau_i;e)-\alpha(2)D_{\rm rel}(\tau_i\Vert d_2)\right].
+\end{aligned}
+$$
+Here $s_i$ are the actual cold eigenvalues and $\tau_i$ the normalized warm conditionals; zero-mass terms contribute zero. All three remainders are nonnegative. In particular, warm occupation pinching preserves the signed cold energy. Its resulting warm blocks have jumps $e,-e$, with identical one-qubit energies; convexity and homogeneity give $G_{16}\ge0$. This keeps the actual $Z\otimes e$ joint jump. Cold eigenbasis pinching preserves $e\otimes I$, giving $J_\sigma\ge0$, and the one-qubit inequality gives $R_\sigma\ge0$. The same one-qubit inequality gives $\delta_{16}\ge0$. Also $K\le h(s)$, where $h(p)=-p\log p-(1-p)\log(1-p)$.
+
+For $0<s<1/2$, put $b_s=1-s$ and $v=u/(s b_s)$. Theorem 52.1 states
+$$
+0\le v\le1,\qquad
+H_s(u)-K\ge\frac{s b_s v^2}{4}\|\omega_0-\omega_1\|_1^2
+\ge s b_s v^2(1-v)^2,\qquad
+H_s(u)=s h(u/s)+b_s h(u/b_s).                                      \tag{59.5}
+$$
+The normalized purifying conditional states are $\omega_i=\sqrt\rho P_i\sqrt\rho/s_i$, with their common basis transpose suppressed. Transposition preserves every entropy and norm used here. For completeness, the recovery factor follows as follows. The identity
+$$
+s b_s-u=\|\rho^{1/4}(P_0-sI)\rho^{1/4}\|_2^2
+$$
+gives $v\le1$. The two-measurement probability table has entries $s-u,u,u,b_s-u$. The Holevo-information loss under the second measurement is exactly $H_s(u)-K$.
+
+The universal rotated Petz recovery theorem, with reference $\rho=s\omega_0+b_s\omega_1$, gives a common recovery map whose prepared states are $\mathcal U(\omega_i)$. Here $\mathcal U$ averages unitary conjugations by imaginary powers of $\rho$ on its support; it fixes $\rho$ and contracts trace norm. Writing $A=\omega_0-\omega_1$, the recovered conditional errors are $b_s[A-(1-v)\mathcal U(A)]$ and $-s[A-(1-v)\mathcal U(A)]$. Their common factor has norm at least $v\|A\|_1$. The fidelity recovery bound and the Fuchs--van de Graaf inequality bound each relative-entropy loss below by one quarter of the squared trace-norm error. Weighting by $s,b_s$ gives $s b_s v^2\|A\|_1^2/4$. The measured conditional laws differ in trace norm by $2(1-v)$, yielding (59.5). Both conditionals are supported on $\rho$, so no faithful joint state is required. [Junge--Renner--Sutter--Wilde--Winter v3, Theorem 2.1 and Remark 2.2](https://arxiv.org/abs/1509.07127v3)
+
+For $E\le1/3$, Theorem 46.1 additionally gives $E\ge2u$. Therefore
+$$
+\theta E-\alpha K\ge2\theta s b_s v-\alpha H_s(s b_s v)
+ +\alpha s b_s v^2(1-v)^2.                                       \tag{59.6}
+$$
+This is a finite estimate on the same actual state, with the same marginal eigenbasis. The asymptotic coefficient $9/4$ of Theorems 50.1 and 52.2 is not substituted for the coefficient $2$ in (59.6).
+

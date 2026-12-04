@@ -1,0 +1,11 @@
+**Strict obstruction to the former envelope.** At
+$$
+q=\frac{1373}{20000},\qquad s=\frac{123}{100000},\qquad v=\frac{24}{25},
+$$
+the outward rational evaluations below give
+$$
+C(s,q)+F_0(s,v)<-\frac1{5000000},\qquad
+C(s,q)+F_+(s,v)>\frac1{4000000}.                                 \tag{59.11}
+$$
+In particular $C(s,q)+\min_vF_0(s,v)<0$: even the exactly maximized former entropy--energy relaxation fails. The upper enclosure in the first inequality is approximately $-2.0267984943\times10^{-7}$; the lower enclosure in the second is approximately $2.5502586096\times10^{-7}$. These witness comparisons concern a scalar relaxation and exhibit no negative physical density. The second inequality alone is not the uniform proof; (59.10) is certified for all $v$ below.
+
