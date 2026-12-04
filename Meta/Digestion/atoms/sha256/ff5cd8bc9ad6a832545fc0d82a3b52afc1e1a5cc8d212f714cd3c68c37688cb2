@@ -1,0 +1,4 @@
+**Corollary 199.2 (The affine family satisfies the uniform tail condition).** For the class (195.1), take $d=4$, $\gamma=1/4$. The condition (199.1) holds with $w(M)=0$ for $M\ge100/3$. Thus the family exhibiting the bounded-cell exact-commutant obstruction also has the true-experiment tensorized grouping of Theorem 199.1, uniformly as $q\downarrow0$.
+
+*Proof.* The same integral domination as in §195, now with $H_j=\epsilon t_jH$ and without the factor $(I+\epsilon t_jF_u)^{-1}$, gives $\mathcal E(H_j)\le4\epsilon^2$. Formula (195.4) gives $\Delta\ge(9/2500)\epsilon^2$. Therefore $\mathcal E(H_j)/\Delta\le10000/9=(100/3)^2$. At or above that threshold the strict tail set in (199.1) is empty. Below it one may take $w(M)=1+\gamma$ by (198.5), giving a common nonnegative function tending to zero. $\square$
+

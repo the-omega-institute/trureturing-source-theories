@@ -1,0 +1,89 @@
+**Lemma 196.1 (Finite-pole integral inequality).** For each integer $d\ge1$ there is a finite constant $C_d$, depending only on $d$, with the following property. If $a>0$, $b_1,\ldots,b_l>0$, $l\le d$, and $z_j$ are arbitrary vectors in a Hilbert space, set $F(u)=\sum_jz_j/(b_j+u)$. Then
+
+$$
+\left\|\sum_j\frac{z_j}{\sqrt{b_j}(\sqrt a+\sqrt{b_j})}\right\|^2
+\le C_d^2\int_0^\infty\frac{\|F(u)\|^2}{a+u}\,du.
+\tag{196.1}
+$$
+
+There is no lower bound on $a,b_j$ and no separation condition on the poles; repeated poles are allowed. The empty case $l=0$ has $F=0$ and is immediate.
+
+*Proof.* Scalar partial fractions, or the substitution $u=v^2$, give
+
+$$
+\int_0^\infty\frac{u^{-1/2}}{(a+u)(b+u)}du
+=\frac\pi{\sqrt a\sqrt b(\sqrt a+\sqrt b)}.
+$$
+
+The equality at $a=b$ follows by continuity. Thus the vector whose norm occurs in (196.1) is
+
+$$
+\frac{\sqrt a}{\pi}\int_0^\infty
+F(u)\frac{u^{-1/2}}{a+u}\,du.
+\tag{196.2}
+$$
+
+On $u\ge a$, Cauchy–Schwarz bounds its norm by
+
+$$
+\frac{\sqrt a}{\pi}
+\left(\int_a^\infty\frac{\|F(u)\|^2}{a+u}du\right)^{1/2}
+\left(\int_a^\infty\frac{du}{u(a+u)}\right)^{1/2}
+=\frac{\sqrt{\log2}}\pi
+\left(\int_a^\infty\frac{\|F(u)\|^2}{a+u}du\right)^{1/2}.
+\tag{196.3}
+$$
+
+For $0<u\le a$, put $t=\log u$ and $\phi(t)=\sqrt uF(u)$. The low part of (196.2) is bounded by $(\pi\sqrt a)^{-1}\int_{-\infty}^{\log a}\|\phi(t)\|dt$, while
+
+$$
+\int_0^a\frac{\|F(u)\|^2}{a+u}du
+=\int_{-\infty}^{\log a}\frac{\|\phi(t)\|^2}{a+e^t}dt
+\ge\frac1{2a}\int_{-\infty}^{\log a}\|\phi(t)\|^2dt.
+\tag{196.4}
+$$
+
+It remains to prove a uniform $L^1/L^2$ bound for $\phi$. Write $D(u)=\prod_{j=1}^l(u+b_j)$ and $F(u)=p(u)/D(u)$ with a vector polynomial $p$ of degree at most $l-1$. Split $(0,a]$ at the distinct $b_j$ it contains. There are at most $d+1$ intervals. In each interval exactly $k$ factors have $b_j\le u$. If $c$ is the product of the remaining $b_j$ (empty product one),
+
+$$
+cu^k\le D(u)\le2^dcu^k.
+$$
+
+Consequently $\phi(t)=\theta(t)\psi(t)$, with $2^{-d}\le\theta(t)\le1$ and $\psi(t)=u^{1/2-k}p(u)/c$. Its exponents belong to the finite set of nonzero half-integers $m+1/2-k$ with $0\le m\le l-1$, $0\le k\le l\le d$. This gap from zero is essential.
+
+Here is the complete uniform Gram estimate for those exponential sums. On an interval of length $L\le1$, Cauchy–Schwarz gives $\|\psi\|_{L^1}\le\|\psi\|_{L^2}$. For $L\ge1$, translate the interval to $[0,L]$ and use the basis
+
+$$
+f_\lambda(t)=e^{\lambda t}\quad(\lambda<0),\qquad
+f_\lambda(t)=e^{\lambda(t-L)}\quad(\lambda>0).
+$$
+
+Absorb the translation and endpoint factors into the Hilbert coefficients $v_\lambda$. Each basis function has $L^1$ norm at most $1/|\lambda|$. For a fixed exponent set its scalar Gram matrix $G(L)=(\int_0^L f_\lambda f_\mu\,dt)_{\lambda,\mu}$ is positive definite for every $L>0$ by linear independence of the distinct exponentials. As $L\to\infty$, the negative/negative block tends to their Gram matrix on $[0,\infty)$; reflection $t\mapsto L-t$ gives the analogous positive/positive limit. Both limiting blocks are positive definite by the same independence.
+
+The cross terms tend to zero directly. For exponents $-\alpha<0<\beta$ their integral is
+
+$$
+e^{-\beta L}\int_0^L e^{(\beta-\alpha)t}dt,
+$$
+
+which is $(e^{-\alpha L}-e^{-\beta L})/(\beta-\alpha)$ for $\alpha\ne\beta$ and $Le^{-\alpha L}$ otherwise. Hence the limiting Gram matrix is positive definite and block diagonal. Continuity on each compact interval $1\le L\le L_0$, together with that limit, proves $\inf_{L\ge1}\lambda_{\min}G(L)>0$. Only finitely many exponent sets occur, so their infimum $g_d$ is positive. The scalar Gram inequality tensors with the Hilbert-space identity:
+
+$$
+\|\psi\|_{L^2}^2\ge g_d\sum_\lambda\|v_\lambda\|^2,
+\qquad
+\|\psi\|_{L^1}\le
+\sum_\lambda\frac{\|v_\lambda\|}{|\lambda|}
+\le B_d\|\psi\|_{L^2}
+$$
+
+for some finite $B_d$. The possible interval extending to $t=-\infty$ has $k=0$ and only positive exponents. Exhaust it by finite intervals and pass to the limit in the norm integrals, so the same bound holds there.
+
+Multiplication by $\theta\in[2^{-d},1]$ increases the $L^1/L^2$ ratio by at most $2^d$. Summing the at most $d+1$ intervals and using Cauchy–Schwarz gives
+
+$$
+\|\phi\|_{L^1(-\infty,\log a]}
+\le2^dB_d\sqrt{d+1}\,\|\phi\|_{L^2(-\infty,\log a]}.
+$$
+
+Together with (196.4), this bounds the low part of (196.2) by a dimension-only constant times the square root of the low energy. Combine with (196.3), enlarging $C_d$ if necessary. This proves (196.1) for all Hilbert coefficients and all allowed poles. $\square$
+

@@ -1,0 +1,50 @@
+**Lemma 197.1 (Weighted ordinary-root/logarithmic Jensen estimate).** Let $T,S$ be positive definite on a common support $E$, with $\dim E\le d$, and let $r$ be any density supported there, including singular $r$. With $H=T-S$ and $R_B(u)=(B+uI_E)^{-1}$ on $E$, define
+
+$$
+\begin{aligned}
+J_r(T,S)
+&=D(r\Vert T)-D(r\Vert S)
++\operatorname{Tr}\big(r\,D\log(S)[H]\big)\\
+&=\int_0^\infty
+\|R_T(u)^{1/2}H R_S(u)\sqrt r\|_2^2du.
+\end{aligned}
+\tag{197.1}
+$$
+
+The possibly unnormalized reference convention here is $D(r\Vert B)=\operatorname{Tr}r(\log r-\log B)$. Then
+
+$$
+\|(\sqrt T\,S^{-1/2}-I_E)\sqrt r\|_2^2
+\le C_d^2J_r(T,S).
+\tag{197.2}
+$$
+
+*Proof.* The second resolvent identity gives the exact ordered formula
+
+$$
+R_T-R_S+R_SHR_S=R_SHR_THR_S.
+$$
+
+Integrate its trace pairing with $r$ in the logarithm integral. The derivative term is $D\log(S)[H]=\int_0^\infty R_SHR_Sdu$. The right side traces to the squared Hilbert–Schmidt norm in (197.1), proving that identity and nonnegativity without assuming that $r$ commutes with the references.
+
+Set $Z=\sqrt T-\sqrt S$. The Sylvester equation
+
+$$
+\sqrt T\,Z+Z\sqrt S=H
+$$
+
+holds exactly. Use row eigenvectors of $T$, with eigenvalues $a_i$, and column eigenvectors of $S$, with eigenvalues $b_j$. The mixed matrix element of $ZS^{-1/2}$ is
+
+$$
+\frac{H_{ij}}{\sqrt{b_j}(\sqrt{a_i}+\sqrt{b_j})}.
+$$
+
+For a fixed row $i$, after multiplying on the right by $\sqrt r$, take $z_j$ to be $H_{ij}$ times row $j$ of $\sqrt r$ in the $S$ basis. Its contribution to the integral in (197.1) is exactly
+
+$$
+\int_0^\infty\frac1{a_i+u}
+\left\|\sum_j\frac{z_j}{b_j+u}\right\|^2du.
+$$
+
+Apply Lemma 196.1 row by row and sum over $i$. The left side is $\|ZS^{-1/2}\sqrt r\|_2^2$, which is (197.2). Singular references with the same support are handled by taking $E$ as the ambient space; no inverse of $r$ is used. $\square$
+

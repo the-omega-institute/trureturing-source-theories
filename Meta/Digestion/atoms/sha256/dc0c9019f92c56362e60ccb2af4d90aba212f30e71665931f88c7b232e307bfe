@@ -1,0 +1,181 @@
+**Theorem 199.1 (Uniform true-experiment comparison under an energy-tail condition).** Consider a class satisfying Theorem 198.1 with common bounds $d,\gamma$. In addition assume a common nonnegative function $w(M)\to0$ as $M\to\infty$ such that, whenever $\Delta>0$,
+
+$$
+\sum_{j:\mathcal E(H_j)>M^2\Delta}\beta_j\mathcal E(H_j)
+\le w(M)\Delta.
+\tag{199.1}
+$$
+
+For every $b>0$, a deterministic grouping with cell count depending only on $d,\gamma,b,w$ simultaneously satisfies
+
+$$
+2\big(1-F(\rho,\mathcal D_\sigma(M\rho))\big)\le b^2\Delta,
+\qquad
+2\big(1-F(MY,Y_T)\big)\le b^2\Delta.
+\tag{199.2}
+$$
+
+The forward map is exact on $\rho,\sigma$, and the reverse decoder is exact on $M\sigma,Y_T$. For every integer $N\ge1$, the same maps, applied independently in each copy, compare the actual experiments
+
+$$
+(\rho^{\otimes N},\sigma^{\otimes N},Y^{\otimes N})
+\quad\hbox{and}\quad
+((M\rho)^{\otimes N},(M\sigma)^{\otimes N},Y_T^{\otimes N})
+\tag{199.3}
+$$
+
+with forward and reverse maximal trace distance at most $b\sqrt{N\Delta}$. The single-copy grouping is independent of $N$. For each prescribed finite window $N\Delta\le L_0$, the bound is at most $b\sqrt{L_0}$, so it can be made arbitrarily small uniformly on that window.
+
+*Proof.* Use the partition of §198 with threshold $M$ and regular radii $\xi,\zeta$. All calculations remain on $E$. Besides $V_j=\sqrt{T_j}S_b^{-1/2}$, put $V_b=\sqrt{S_b}A^{-1/2}$, $J_j=J_r(T_j,S_b)$ and $L_b=J_r(S_b,A)$. Resolvent comparison and energy Jensen give, for every union $B$ of whole cells,
+
+$$
+\sum_{b\in B}w_bL_b
+\le\frac1{1-\gamma}\sum_{j\in B}\beta_j\mathcal E(H_j).
+\tag{199.4}
+$$
+
+In particular this is at most $(1+\gamma)\Delta/(1-\gamma)$ over all cells. Over the tail cell it is at most $w(M)\Delta/(1-\gamma)$.
+
+The exact variance identity in the Hilbert seminorm gives
+
+$$
+\sum_{j\in b}\beta_j\mathcal E(H_j-H_b)
+=\sum_{j\in b}\beta_j\mathcal E(H_j)-w_b\mathcal E(H_b).
+$$
+
+On the tail, $\|G_j-G_b\|\le2\gamma$. Apply (198.7) and weighted $L^2$ Minkowski, using also $w_b\mathcal E(H_b)\le\sum_{j\in b}\beta_j\mathcal E(H_j)$. With $a_0$ as in (198.8) and
+
+$$
+h_0=\frac{1+2\gamma/(1-\gamma)}{\sqrt{1-\gamma}},
+\qquad J=\sum_j\beta_jJ_j,
+$$
+
+we obtain
+
+$$
+J\le\big(a_0^2+h_0^2w(M)\big)\Delta.
+\tag{199.5}
+$$
+
+For arbitrary amplitudes $B,C$ of trace-one states, $\|B\|_2=\|C\|_2=1$ and the trace-norm characterization of root fidelity implies
+
+$$
+F(BB^*,CC^*)\ge\operatorname{Re}\operatorname{Tr}(B^*C),\qquad
+2(1-F(BB^*,CC^*))\le\|B-C\|_2^2.
+\tag{199.6}
+$$
+
+For the source take amplitudes $\bigoplus_j\sqrt{\beta_j}\sqrt r$ and $\bigoplus_j\sqrt{\beta_j}V_j\sqrt r$. Both have squared norm one by (198.10), although individual decoded blocks need not have trace $\beta_j$. Lemma 197.1 gives
+
+$$
+2(1-F(\rho,\mathcal D_\sigma(M\rho)))\le C_d^2J.
+\tag{199.7}
+$$
+
+We next treat the true benchmark, including its normalization. Supported equality in (198.2) gives $r=\sqrt A L\sqrt A$ for the $L$ in §198. Hence (198.13) becomes
+
+$$
+(Y_T)_b=w_bV_brV_b^*,\qquad
+Y_j=\beta_jV_jV_brV_b^*V_j^*.
+\tag{199.8}
+$$
+
+These formulas hold even if $L$ does not preserve $E$, because all reference roots have support $E$. Define the actual CPTP label lift $\mathcal S$ by Kraus operators $\sqrt{\beta_j/w_b}I_{RK}\otimes|j\rangle\langle b|$ for $j\in b$. Their adjoint products sum to the identity. It spreads cell $b$ with fractions $\beta_j/w_b$ and satisfies $M\mathcal S(Y_T)=Y_T$. The lifted benchmark $\widehat Y=\mathcal S(Y_T)$ has blocks $\beta_jV_brV_b^*$, so amplitudes of $\widehat Y,Y$ are respectively
+
+$$
+B_Y=\bigoplus_j\sqrt{\beta_j}V_b\sqrt r,\qquad
+C_Y=\bigoplus_j\sqrt{\beta_j}V_jV_b\sqrt r.
+$$
+
+Both squared norms are one by (198.13), or directly by trace preservation and common retained $Q$. Set
+
+$$
+D_Y=\sum_j\beta_j\|(V_j-I_E)V_b\sqrt r\|_2^2.
+$$
+
+Formula (199.6) and fidelity monotonicity under the actual $M$ give the correctly directed comparison
+
+$$
+2(1-F(Y,\widehat Y))\le D_Y,\qquad
+F(MY,Y_T)=F(MY,M\widehat Y)\ge F(Y,\widehat Y),
+$$
+
+and thus $2(1-F(MY,Y_T))\le D_Y$. This uses $Y_T$ recomputed from $M\sigma$; it does not replace it by $MY$.
+
+For regular labels, (198.6) and $S_b\ge(1-\gamma)A$ imply
+
+$$
+(1-e)S_b\le T_j\le(1+e)S_b,\qquad
+e=\frac{2\zeta}{1-\gamma}.
+$$
+
+Choose $\zeta\le(1-\gamma)/4$, so $e\le1/2$. Lemma 193.3 gives
+
+$$
+\|V_j-I_E\|\le K_0\zeta,\qquad
+K_0=\frac{2\sqrt{6d}}{1-\gamma}.
+\tag{199.9}
+$$
+
+On the tail, relative order alone gives
+
+$$
+\|V_j-I_E\|\le U_0,\qquad
+U_0=1+\sqrt{\frac{1+\gamma}{1-\gamma}},
+\tag{199.10}
+$$
+
+because $V_j^*V_j=S_b^{-1/2}T_jS_b^{-1/2}\le[(1+\gamma)/(1-\gamma)]I_E$. The pointwise identity
+
+$$
+(V_j-I_E)V_b\sqrt r
+=(V_j-I_E)\sqrt r+(V_j-I_E)(V_b-I_E)\sqrt r
+$$
+
+and Lemma 197.1 applied also to $(S_b,A)$ yield, by weighted $L^2$ Minkowski and (199.4),
+
+$$
+\begin{aligned}
+\sqrt{D_Y}
+&\le C_d\sqrt J
++C_d\sqrt{(K_0\zeta)^2\sum_{\rm reg}w_bL_b
++U_0^2\sum_{\rm tail}w_bL_b}\\
+&\le C_d\left[
+\sqrt{a_0^2+h_0^2w(M)}
++\sqrt{(K_0\zeta)^2\frac{1+\gamma}{1-\gamma}
++U_0^2\frac{w(M)}{1-\gamma}}\right]\sqrt\Delta.
+\end{aligned}
+\tag{199.11}
+$$
+
+This controls the benchmark on its actual density, without an inverse of $r$ or an inference from continuity on a residual.
+
+Here is a simultaneous uniform parameter choice. First choose $M$ so large that
+
+$$
+C_dh_0\sqrt{w(M)}\le b/4,\qquad
+C_dU_0\sqrt{w(M)/(1-\gamma)}\le b/4.
+$$
+
+Then choose positive $\xi,\zeta$, still with $\zeta\le(1-\gamma)/4$, so small that
+
+$$
+C_da_0\le b/4,\qquad
+C_dK_0\zeta\sqrt{(1+\gamma)/(1-\gamma)}\le b/4.
+$$
+
+Using $\sqrt{x^2+y^2}\le x+y$, the two radicals multiplied by $C_d$ in (199.11) are each at most $b/2$. Thus $D_Y\le b^2\Delta$ and $C_d^2J\le b^2\Delta/4$. Equations (199.7) and (199.11) prove (199.2) with the same partition; its count is (198.12), with $M_0=M$. Dependence is only on the stated common data.
+
+The case $\Delta=0$ is exact by the equality argument in §198: $Y=\rho$, $Y_T=M\rho$, and reverse benchmark transport gives exact source decoding. For $\Delta>0$, in the forward experiment $\rho,\sigma$ are sent exactly to their grouped versions and only $MY$ requires (199.2). In reverse, $M\sigma,Y_T$ are sent exactly to $\sigma,Y$, and only the source requires (199.2). This is one pair of channels for all three hypotheses.
+
+For either inexact comparison, with single-copy root fidelity $f$, multiplicativity and Fuchs–van de Graaf give
+
+$$
+\frac12\|X^{\otimes N}-Z^{\otimes N}\|_1
+\le\sqrt{1-f^{2N}}
+\le\sqrt{2N(1-f)}\le b\sqrt{N\Delta}.
+\tag{199.12}
+$$
+
+The middle inequality follows from $1-f^{2N}\le2N(1-f)$ for $0\le f\le1$. Exact cases remain exact under tensor powers. Supported inverses and reference roots factor under products, so the benchmark recomputed for the actual product compressed channel is precisely $Y_T^{\otimes N}$, and relative-entropy additivity gives product loss $N\Delta$. This uses the bounded-core theorem only on one copy; it makes no dimension-independent invocation on a core of dimension $d^N$. The number of output label strings may grow as the single-copy cell count to power $N$. Formula (199.12) proves (199.3) and the stated finite-window conclusion. $\square$
+

@@ -1,0 +1,6 @@
+# Ordinary Petz recovery under marginal-preserving noise and boundary testing, continuation III
+
+This volume continues [Continuation II, through its §194 navigation](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md#194-continuation-iii-collapse-stable-grouping-and-the-true-product-benchmark). Its mathematical baseline is §§192–193, read at Theory `dev` commit `48ffab4addfefa3f160ee6b6b9448a857b72efcd`. The [original volume](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md) and [Continuation I](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md) retain their existing attributions. Continuation II has 4,672 lines at that pin; this linked volume continues the numbering without changing any predecessor bytes.
+
+The source format is `generic-v1`. These are ordinary mathematical proofs, not Lean-kernel verification or frozen declarations. Once published, the text and claim numbers are stable; subsequent corrections and additions belong after the final append anchor. Formal coverage is determined by the main repository's verified declarations.
+
