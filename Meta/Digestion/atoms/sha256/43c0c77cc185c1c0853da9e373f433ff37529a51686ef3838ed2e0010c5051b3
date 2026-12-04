@@ -1,0 +1,20 @@
+**Proposition 203.2 (Convexity and exact affinity of the sufficient fiber).** Fix $P,Q$. Suppose finitely many reference densities $A_j$ of marginal $Q$ are exact sufficient references, meaning
+
+$$
+r_j^A=\Phi(A_j),\qquad
+\operatorname{Tr}_Kr_j^A=P,\qquad
+D(r_j^A\Vert A_j)=D(P\Vert Q).
+\tag{203.4}
+$$
+
+For any probabilities $\lambda_j$, the mean $A_b=\sum_j\lambda_jA_j$ is also sufficient and
+
+$$
+\Phi(A_b)=\sum_j\lambda_j\Phi(A_j).
+\tag{203.5}
+$$
+
+This includes singular references and does not require a common commuting tilt.
+
+*Proof.* The direct-sum pair $\bigoplus_j\lambda_jr_j^A$, $\bigoplus_j\lambda_jA_j$ has entropy $D(P\Vert Q)$. Erasing $j$ gives $D(\sum_j\lambda_jr_j^A\Vert A_b)\le D(P\Vert Q)$, while partial trace gives the reverse inequality. Supported ordinary Petz equality therefore identifies $\sum_j\lambda_jr_j^A$ with $\Phi(A_b)$ and proves sufficiency. This proves affinity on the sufficient fiber; $\Phi$ is not asserted affine on the full order chart. $\square$
+

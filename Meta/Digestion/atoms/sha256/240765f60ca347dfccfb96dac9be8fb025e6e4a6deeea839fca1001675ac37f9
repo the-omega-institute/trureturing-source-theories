@@ -1,0 +1,52 @@
+**Proposition 207.1 (Collective obstruction inside a shrinking relative neighborhood).** The common-source hypotheses of Theorem 198.1, even with relative radius tending to zero, do not imply the energy-tail hypothesis of Theorem 199.1 or bounded-output two-way collective simulation on the true $N\Delta$ scale.
+
+*Proof.* Use the exact multispectral experiment (188.1)–(188.3), with $m\ge2$, $a_i=m^{-2i}$, $b=a_m^2/(2m)$ and faithful retained density $P$. Keep its original laws $\alpha^{\rm old},\beta^{\rm old}$. Recode the old sign as a classical qubit $K$, keep $i$ as the external label, split the old zero label by an independent fair sign under both hypotheses, and swap source and reference. There are physical CPTP maps in both directions exact on both states: the forward map relabels the nonzero basis labels and tosses that coin at zero; the reverse measures and relabels, merging the two zero signs. Off-diagonal inputs can be dephased, so these are channels on the full matrix spaces.
+
+Let $w_i=b/a_i^2$ for $i>0$ and $w_0=\beta^{\rm old}_0$. The new source and reference have exactly the same external weights $\alpha_i=\beta_i=w_i$, and
+
+$$
+\rho_i=r=A=P\otimes I_2/2,\qquad
+T_i=P\otimes\operatorname{diag}((1+a_i)/2,(1-a_i)/2)\ (i>0),
+\qquad T_0=A.
+\tag{207.1}
+$$
+
+Their retained pair is $P=Q$, their core dimension is $d=4$, and $A$ is exactly sufficient. Moreover $(1-\gamma_m)A\le T_i\le(1+\gamma_m)A$ with $\gamma_m=a_1=m^{-2}\le1/4$. The true directed loss is now the swapped divergence
+
+$$
+\Delta_m=D(\beta^{\rm old}\Vert\alpha^{\rm old})
+=-\frac12\sum_{i=1}^mw_i\log(1-a_i^2)
+=\frac{mb}2(1+O(m^{-4}))\sim\frac{a_m^2}4.
+\tag{207.2}
+$$
+
+It has ratio tending to one to the original directed loss (188.4). Thus $N_m\Delta_m\to\ell\in(0,\infty)$ is the same asymptotic window as in Theorem 188.1. The reversible recoding preserves native trace contrast and testing risk, and swapping hypotheses preserves equal-prior risk. Every encoder of the new environment $K\otimes\mathbb C^{m+1}$ into dimension $h_m=o(m)$, applied separately and identically to each copy, composes with the forward recoding to give an old encoder of that same output dimension. Theorem 188.1 therefore gives compressed collective risk tending uniformly to $1/2$, native risk tending to $\Phi_{\rm N}(-\sqrt{\ell/2})$, and reverse half-trace deficiency tending to
+
+$$
+\frac12-\Phi_{\rm N}(-\sqrt{\ell/2})>0,
+\tag{207.3}
+$$
+
+where $\Phi_{\rm N}$ denotes the standard normal distribution function. The reverse infimum allows arbitrary collective CPTP decoders. Forward deficiency is zero. A direct collective encoder acting on all $N_m$ inputs is outside this assertion, exactly as in §188.
+
+It remains to check the actual energy-tail condition. For $H_i=T_i-A$, the commuting matrices in (202.4) give
+
+$$
+\mathcal E(H_i)=a_i^2/2\quad(i>0),\qquad
+\mathcal E(H_0)=0,\qquad
+\sum_iw_i\mathcal E(H_i)=mb/2.
+\tag{207.4}
+$$
+
+Indeed, at a diagonal entry of $A$ with eigenvalue $s$, $H_i$ has entry $\pm s a_i$ and the state weight $r$ is $s$; the integral is $s a_i^2/2$, since $\int_0^\infty s^2(s+v)^{-3}\,dv=1/2$. Sum the weights $s$ to one. Each nonzero external level consequently contributes $b/2$ to the weighted energy.
+
+For each fixed $M$, eventually every $i\le m-1$ lies in $\{i:\mathcal E(H_i)>M^2\Delta_m\}$, because $a_i/a_m\ge m^2$ and (207.2) holds. Therefore
+
+$$
+\frac{\sum_{\mathcal E(H_i)>M^2\Delta_m}w_i\mathcal E(H_i)}{\Delta_m}
+\longrightarrow1.
+\tag{207.5}
+$$
+
+The lower bound uses $(m-1)b/2$ and the upper bound uses the full energy $mb/2$. No common function $w(M)\to0$ can satisfy (199.1) for this class. This is a concrete decision obstruction under the common-source relative-neighborhood hypotheses, stronger than the total-energy counterexample of Proposition 199.3, and consistent with the one-copy grouping conclusion of Theorem 198.1. $\square$
+

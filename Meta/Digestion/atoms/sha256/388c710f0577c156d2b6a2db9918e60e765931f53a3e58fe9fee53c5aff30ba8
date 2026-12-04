@@ -1,0 +1,40 @@
+**Lemma 201.2 (Residual budgets and small label sets).** Put $C_0=8+2\sqrt2$ and $B_0=\sqrt{C_0+4}$. For any subset $U$ of reference-label mass $w=\sum_U\beta_j$ and any $\Lambda\ge3$,
+
+$$
+\sum_j\beta_j\|F_j\|_1\le B_0\sqrt\Delta,\qquad
+\sum_{j\in U}\beta_j\|F_j\|_1
+\le B_0\sqrt{w\Lambda}\sqrt\Delta+
+\frac{2\Delta}{\log\Lambda-1}.
+\tag{201.5}
+$$
+
+For $0<\Delta\le D_*$, Proposition 193.1 supplies a partition with representatives $f_b$ and at most $N_{\rm res}(d,D_*,z)$ cells, the explicit bound (193.4), such that $\sum_j\beta_j\|F_j-f_{g(j)}\|_1\le z\sqrt\Delta$. Every refinement inherits this bound and therefore satisfies
+
+$$
+\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2z\sqrt\Delta.
+\tag{201.6}
+$$
+
+*Proof.* With $p_j=\operatorname{Tr}_K\rho_j$, the exact same-$Q$ identity is
+
+$$
+\Delta=I+c_{\rm lab}+\chi,\quad
+I=\sum_j\alpha_j[D(\rho_j\Vert T_j)-D(p_j\Vert Q)],\quad
+c_{\rm lab}=D(\alpha\Vert\beta),\quad
+\chi=\sum_j\alpha_jD(p_j\Vert P),
+\tag{201.7}
+$$
+
+with all three terms nonnegative. The conditional return $\mathcal R_j(x)=\sqrt{T_j}(Q^{-1/2}xQ^{-1/2}\otimes I)\sqrt{T_j}$ is CPTP. The retained-qubit ordinary recovery estimate reused in §193, Pinsker and contractivity give
+
+$$
+\|F_j\|_1\le|\ell_j-1|+
+\ell_j\|\rho_j-\mathcal R_j(p_j)\|_1+
+\ell_j\|p_j-P\|_1,
+\qquad
+\sum_j\beta_j\|F_j\|_1
+\le\sqrt{2c_{\rm lab}}+\sqrt{C_0I}+\sqrt{2\chi}.
+$$
+
+Cauchy–Schwarz proves the first bound in (201.5). On $\ell_j\le\Lambda$, (193.6) bounds the residual second moment by $\Lambda B_0^2\Delta$. On $\ell_j>\Lambda$, use $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell_j)\ge(\log\Lambda-1)(\ell_j-1)$ for $h(t)=t\log t-t+1$, with $\sum_j\beta_jh(\ell_j)=c_{\rm lab}$. This proves the second bound. Insert and then average the inherited representative in each refined cell to prove (201.6). Zero-source labels have $F_j=-Y_j$ and are included by $h(0)=1$. $\square$
+

@@ -1,0 +1,32 @@
+**Proposition 202.2 (An automatic heterogeneous comparison condition).** Under (202.1), suppose, for a fixed $\kappa>0$,
+
+$$
+\ell_j\rho_j\ge\kappa r,\qquad
+\operatorname{Tr}\rho_jD\log(A)[H_j]\le0
+\quad\text{for every }j.
+\tag{202.11}
+$$
+
+Then (202.2) holds with $C_{\rm cmp}=(1+\gamma)/[\kappa(1-\gamma)]$.
+
+*Proof.* The ordered remainder identity gives
+
+$$
+D(\rho_j\Vert T_j)=D(\rho_j\Vert A)
+-\operatorname{Tr}\rho_jD\log(A)[H_j]+\mathcal J_{\rho_j}(T_j,A),
+\qquad
+\mathcal J_{\rho_j}(T_j,A)\ge
+\frac{\mathcal E_{\rho_j,A}(H_j)}{1+\gamma}.
+$$
+
+The energy is a positive linear functional of its state weight. Hence $\alpha_j\mathcal E_{\rho_j,A}(H_j)\ge\kappa\beta_j\mathcal E_{r,A}(H_j)$. Joint convexity followed by partial trace gives $\sum_j\alpha_jD(\rho_j\Vert A)\ge D(P\Vert Q)$; add $D(\alpha\Vert\beta)\ge0$. Thus
+
+$$
+\Delta\ge\frac{\kappa}{1+\gamma}\sum_j\beta_j\mathcal E_{r,A}(H_j),\qquad
+J\le\frac1{1-\gamma}\sum_j\beta_j\mathcal E_{r,A}(H_j).
+$$
+
+These imply the claim. The overlap condition itself entails $\ell_j\ge\kappa$, so this automatic subclass excludes zero source weights, although Theorem 202.1 does not. $\square$
+
+For a concrete mechanism, take $A=Q\otimes\tau$, $r=P\otimes\tau$, a faithful $\tau$, and a unitary involution $U$ on $K$ commuting with $\tau$. Require each $\rho_j$ invariant under $I_R\otimes U$ and each $H_j$ odd under that conjugation. Partial-trace invariance gives $\operatorname{Tr}_KH_j=0$, and equivariance of $D\log(A)$ makes the linear term in (202.11) zero. Heterogeneous invariant conditionals and unequal label weights satisfying the stated overlap are allowed, including singular $P$ and collapsing positive eigenvalues of $Q$.
+

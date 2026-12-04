@@ -1,0 +1,40 @@
+**Proposition 206.1 (A discontinuity at a commuting retained pair).** The moving-anchor displacement hypothesis (204.1) does not follow from true small loss, even in a fixed finite relative chart with faithful physical states.
+
+*Proof.* Take
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(2/3,1/3),\quad P_0=I_2/2,\quad
+\tau_0=\operatorname{diag}(3/4,1/4),\quad
+\tau_1=\operatorname{diag}(1/4,3/4),\\
+T=\bigoplus_iQ_i\tau_i,\qquad
+r_0=\bigoplus_i(P_0)_i\tau_i,\qquad
+r_\epsilon=r_0+(\epsilon/4)X\otimes I_2,\quad
+P_\epsilon=P_0+(\epsilon/2)X.
+\end{gathered}
+\tag{206.1}
+$$
+
+For sufficiently small $|\epsilon|$, $r_\epsilon$ remains faithful and has marginal $P_\epsilon$. The actual loss
+
+$$
+\Delta_\epsilon=D(r_\epsilon\Vert T)-D(P_\epsilon\Vert Q)
+$$
+
+is analytic near zero, nonnegative by data processing, and zero at zero. Hence $\Delta_\epsilon=O(\epsilon^2)$. For $\epsilon\ne0$, $[P_\epsilon,Q]\ne0$. If the loss were zero, supported equality would make $T$ sufficient for this retained pair, contrary to its nonproduct form and Theorem 205.1. Thus $\Delta_\epsilon>0$.
+
+Every exact sufficient anchor at $(P_\epsilon,Q)$ has form $Q\otimes\tau$, and for every environment density $\tau$,
+
+$$
+\begin{aligned}
+\|T-Q\otimes\tau\|_1
+&=\sum_iQ_i\|\tau_i-\tau\|_1\\
+&\ge\min_iQ_i\,\|\tau_0-\tau_1\|_1=1/3.
+\end{aligned}
+\tag{206.2}
+$$
+
+For any trace-one chart density $B$ supporting the difference, Schatten Hölder gives $\|Z\|_1\le|Z|_B$ for Hermitian $Z$. Therefore no such anchor can approach $T$ in relative norm at rate $O(\sqrt{\Delta_\epsilon})$. A chart with uniform constants is available already at $B=Q\otimes I_2/2$, since $B/2\le T\le3B/2$; the trace-norm obstruction holds even for all anchors outside this chart. Repeat the same source/reference pair across any number of equal-weight labels to obtain the same failure of the weighted displacement condition. The physical retained map remains partial trace. $\square$
+
+This is a comparison-hypothesis obstruction, not a failure of physical grouping: identical repeated blocks can be grouped exactly. It shows that the exact sufficient set changes discontinuously when retained commutation is broken. The counterexample varies $P_\epsilon$ toward a commuting pair: it does not exclude estimates with uncontrolled dependence on a fixed noncommuting $P,Q$, or estimates away from that locus. It motivates measuring transverse reference directions together with the retained family, without proving a uniquely necessary scaling. Neither comparison assumption in §§202 and 204 has been deduced from small loss alone.
+

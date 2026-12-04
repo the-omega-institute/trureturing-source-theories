@@ -1,0 +1,40 @@
+**Lemma 203.1 (Spectrum-independent relative Hessian).** With $L$ fixed by $P,Q$ as in (201.2),
+
+$$
+\begin{aligned}
+\|F(T)\|&\le\sqrt C,\\
+\|DF(T)[H]\|&\le\frac{\sqrt{dC}}c|H|_B,\\
+\|D^2F(T)[H,J]\|&\le
+\frac{2d^{3/2}\sqrt C}{c^2}|H|_B|J|_B,\\
+\|D^2\Phi(T)[H,J]\|_1&\le K|H|_B|J|_B,
+\qquad K=(4d^{3/2}+2d)C/c^2.
+\end{aligned}
+\tag{203.2}
+$$
+
+Consequently, for any $X,Z$ in the chart,
+
+$$
+\|(D\Phi(X)-D\Phi(Z))[H]\|_1
+\le K|X-Z|_B|H|_B.
+\tag{203.3}
+$$
+
+These bounds hold for singular $P$ and collapsing positive spectra of $B,T$.
+
+*Proof.* Let $U_H=D\sqrt T[H]$. Differentiating the root square gives $\sqrt T U_H+U_H\sqrt T=H$, with $U_H$ Hermitian. In a $T$ eigenbasis,
+
+$$
+(U_HT^{-1/2})_{ij}=
+\frac{\sqrt{t_i}}{\sqrt{t_i}+\sqrt{t_j}}
+(T^{-1/2}HT^{-1/2})_{ij}.
+$$
+
+The entrywise contraction is in Hilbert–Schmidt norm, not an asserted operator-norm Schur contraction. Thus $\|U_HT^{-1/2}\|\le\sqrt d|H|_T\le\sqrt d|H|_B/c$. The mixed root derivative $V_{HJ}$ solves
+
+$$
+\sqrt T V_{HJ}+V_{HJ}\sqrt T=-(U_HU_J+U_JU_H).
+$$
+
+Hermiticity gives $T^{-1/2}U_HU_JT^{-1/2}=(U_HT^{-1/2})^*(U_JT^{-1/2})$, so the relative norm of the right side is at most $2d|H|_T|J|_T$. Apply the same Sylvester bound and multiply on the right by $\sqrt T B^{-1/2}$ to obtain the first three estimates. Supported cancellation gives $\Phi(T)=F(T)r_BF(T)^*$ with $\operatorname{Tr}r_B=1$. The four product-rule terms and Schatten Hölder give the last estimate. Integrate along the convex segment from $X$ to $Z$ to prove (203.3). All differentiation takes place in the positive cone on $E$; no unweighted boundary Hessian bound is claimed. $\square$
+

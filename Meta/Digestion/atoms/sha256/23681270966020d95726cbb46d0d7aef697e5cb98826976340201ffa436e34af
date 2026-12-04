@@ -1,0 +1,115 @@
+**Theorem 202.1 (Heterogeneous grouping under a comparison loss).** In (201.1), suppose a density $A$ on $R\otimes K$ has marginal $Q$, and
+
+$$
+r=\Phi(A),\qquad \operatorname{Tr}_Kr=P,\qquad
+D(r\Vert A)=D(P\Vert Q),\qquad
+(1-\gamma)A\le T_j\le(1+\gamma)A,
+\quad 0\le\gamma<1.
+\tag{202.1}
+$$
+
+All positive-source blocks are supported on $E=\operatorname{supp}A$. Assume a finite $C_{\rm cmp}\ge0$ with
+
+$$
+J:=\sum_j\beta_jD(r\Vert T_j)-D(P\Vert Q)
+\le C_{\rm cmp}\Delta.
+\tag{202.2}
+$$
+
+For fixed $D_*>0$ and every $a>0$, all such pairs with $\Delta\le D_*$ admit a deterministic physical grouping into a number of cells depending only on $d,\gamma,C_{\rm cmp},D_*,a$ such that
+
+$$
+q_{\rm dec}\le a\sqrt\Delta,\qquad
+0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{202.3}
+$$
+
+The source conditionals and weight vectors can differ arbitrarily subject to these hypotheses; the theorem allows zero source weights and singular $P$. No positive spectral minimum enters the cell bound.
+
+*Proof.* Every summand $D(r\Vert T_j)-D(P\Vert Q)$ is nonnegative. Put $H_j=T_j-A$, $G_j=A^{-1/2}H_jA^{-1/2}$ and
+
+$$
+\mathcal E(H)=\int_0^\infty
+\|(A+vI)^{-1/2}H(A+vI)^{-1}\sqrt r\|_2^2\,dv.
+\tag{202.4}
+$$
+
+Sufficiency at $A$ implies $\operatorname{Tr}r\,D\log(A)[H]=0$ for every supported same-marginal direction $H$: the differentiable function $D(r\Vert A+tH)$ has a minimum at zero on a two-sided interval. Thus the ordered logarithmic remainder of §197 gives $\sum_j\beta_j\mathcal E(H_j)\le(1+\gamma)J$.
+
+First take $J>0$. Use the reference partition from §198: separate the tail $U=\{j:\mathcal E(H_j)>M^2J\}$, cover regular $H_j/\sqrt J$ in the energy seminorm at radius $\xi$, and cover regular $G_j$ at operator radius $\zeta$. The energy quotient has real dimension at most $d^2$, also for singular $r$. The reference partition has at most
+
+$$
+N_{\rm ref}=1+
+\left\lceil(1+2M/\xi)^{d^2}\right\rceil
+\left\lceil(1+2\gamma/\zeta)^{d^2}\right\rceil
+\tag{202.5}
+$$
+
+cells. Its tail mass is $w\le h/M^2$, where $h=1+\gamma$. Under every refinement $U$ remains a union of entire cells, and regular deviations from cell means are bounded by $2\xi\sqrt J$ in energy seminorm and $2\zeta$ in relative operator norm. Refine by Lemma 201.2, preserving these properties.
+
+Here are explicit estimates that justify using this construction for the actual benchmark. Write
+
+$$
+\begin{gathered}
+m_0=1-\gamma,\quad R_0=\sqrt{h/m_0},\quad U_0=1+R_0,\quad
+0<\zeta\le m_0/4,\\
+a_0=\frac{2\xi+2\zeta\sqrt h/m_0}{\sqrt{m_0}},\qquad
+K_0=2\sqrt{6d}/m_0.
+\end{gathered}
+\tag{202.6}
+$$
+
+Here $C_d$ is the finite dimension-only constant of Lemmas 196.1 and 197.1.
+
+Let $\mathcal J_r(T,S)=\operatorname{Tr}r[\log S+D\log(S)[T-S]-\log T]$ be the nonnegative weighted logarithmic remainder of §197. Set $J_j=\mathcal J_r(T_j,S_b)$, $L_b=\mathcal J_r(S_b,A)$. The regular energy calculation (198.7)–(198.8) and cancellation of the linear terms give, for every refinement,
+
+$$
+\sum_{j\notin U}\beta_jJ_j\le a_0^2J,\qquad
+\sum_j\beta_jJ_j+\sum_b\beta_bL_b=J.
+\tag{202.7}
+$$
+
+Indeed the first sum in the identity equals $\sum_j\beta_jD(r\Vert T_j)-\sum_b\beta_bD(r\Vert S_b)$, and $L_b=D(r\Vert S_b)-D(P\Vert Q)$. All terms are nonnegative. The ordinary relative-root estimate of §193 gives $\|V_j-I_E\|\le K_0\zeta$ on regular cells. Everywhere $\|V_j\|\le R_0$ and $\|V_j-I_E\|\le U_0$.
+
+Put $V_b=\sqrt{S_b}A^{-1/2}$. Supported cancellation yields
+
+$$
+\widehat Y_b=V_brV_b^*,\qquad
+Y_j=V_jV_brV_b^*V_j^*.
+$$
+
+Both amplitudes $V_b\sqrt r$ and $V_jV_b\sqrt r$ have Hilbert–Schmidt norm one individually, by the common-$Q$ trace identity. Applying (197.2) at $(T_j,S_b)$ and $(S_b,A)$ gives
+
+$$
+t_j:=\|(V_j-I_E)V_b\sqrt r\|_2
+\le C_d\sqrt{J_j}+C_d\|V_j-I_E\|\sqrt{L_b}.
+\tag{202.8}
+$$
+
+For regular labels, Cauchy–Schwarz and (202.7) bound the weighted sum by $C_d(a_0+K_0\zeta)\sqrt J$. On the tail, whole-cell Cauchy–Schwarz bounds it by $C_d(1+U_0)\sqrt{wJ}$. Since $\|Y_j-\widehat Y_b\|_1\le2t_j$, triangle inequality proves
+
+$$
+\sum_b\beta_b\|W_b\|_1\le D_{\rm ref}\sqrt J,\qquad
+D_{\rm ref}=2C_d\left[a_0+K_0\zeta+
+\frac{(1+U_0)\sqrt h}{M}\right].
+\tag{202.9}
+$$
+
+This is a weighted $L^1$ sum of Hilbert–Schmidt amplitude differences. It supplies no weighted squared-error estimate or tensorization without the extra hypothesis of §199.
+
+Apply Lemma 201.1. Regular conjugations cost at most $U_0K_0\zeta B_0\sqrt\Delta$. On a tail cell the two copies of $\bar F_b$ cost at most $2\beta_b\|\bar F_b\|_1$ by cell contraction, so Lemma 201.2 gives the full certificate
+
+$$
+\frac{q_{\rm dec}}{\sqrt\Delta}
+\le 2z+U_0K_0\zeta B_0+
+\frac{2B_0\sqrt{h\Lambda}}{M}+
+\frac{4\sqrt{D_*}}{\log\Lambda-1}+
+\sqrt{C_{\rm cmp}}D_{\rm ref}.
+\tag{202.10}
+$$
+
+Choose $\Lambda$ large first, then $M$ large, then $z,\xi,\zeta$ small to make this at most $a$. The finite count is $N_{\rm res}N_{\rm ref}$ with the stated dependence. The cap $D_*$ controls the rare-likelihood term; small reference mass alone would not control that term at the required scale.
+
+If $J=0<\Delta$, equality in every auxiliary conditional gives $Y_j=r$. Convexity in the reference and data processing also give $\widehat Y_b=r$ for every grouping, hence $W_b=0$. Use just an operator net for $G_j$ and the residual partition; (202.10) reduces to $2z+U_0K_0\zeta B_0$. This includes $C_{\rm cmp}=0$. If $\Delta=0$, equality along the whole physical channel chain gives exact reconstruction under every grouping. The loss and benchmark statements follow from Lemma 201.1 in all cases. $\square$
+
