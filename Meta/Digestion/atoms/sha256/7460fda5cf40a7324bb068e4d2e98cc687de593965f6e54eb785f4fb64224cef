@@ -1,0 +1,15 @@
+**Theorem 75.1 (Completed all-state occupation continuation).** Relative to those explicit inherited inputs, every such physical state satisfies the following implications, including both endpoints of every interval:
+
+$$
+\begin{aligned}
+q\in\left[\frac{1099}{20000},\frac{271}{4000}\right]
+&\Longrightarrow\Delta(\rho)>\frac1{10^8},\\
+q\in\left[\frac{137499}{2500000},\frac{271}{4000}\right]
+&\Longrightarrow\Delta(\rho)>\frac1{10^7}.
+\end{aligned}
+$$
+
+The newly certified slabs end at $q_0=11/200$: $[1099/20000,11/200]$ for the first assertion and $[137499/2500000,11/200]$ for the second. The accepted adjacent intervals in §§73–74 extend their upper endpoint to $271/4000$. The endpoints $1099/20000=0.05495$, $137499/2500000=0.0549996$, $11/200=0.055$ and $271/4000=0.06775$ are exact. The first slab is completed by §§75.5–75.6; the stronger margin follows from §75.3. These are sufficient deficit bounds, without a physical-minimizer or maximality assertion.
+
+For nonzero PSD $X$, put $Y=D^{1/6}XD^{1/6}$ and $\rho=Y^3/\operatorname{Tr}Y^3$. The inherited homogeneous substitution multiplies each displayed margin by $\operatorname{Tr}Y^3$, with the corresponding occupation defined by that normalized $\rho$.
+

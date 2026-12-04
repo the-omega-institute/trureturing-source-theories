@@ -1,0 +1,205 @@
+Failing-cell continuation of Wu Q3.14, signed (2,16), r=3
+4 December 2026
+
+1. Inputs and exact scope.
+
+The physical definitions, inherited qubit/recovery/spectral theorems,
+ordinary trace, warm-first basis, signed jumps Jw=e tensor I and
+Jc=Z tensor e, and constants are exactly those in ../proof.txt, sections
+1--2. In particular alpha=255/(1456 log 2), theta=71/156, and the
+occupation q=(Tr_w rho)00 is not the deformation parameter. The
+accepted old partition is the original #393 journal, read in place:
+  ../../next-wu-below-0570-20261204/sharp-partition-0550.jsonl.
+Its byte SHA256 is
+  80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55,
+its final chain is
+  bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9,
+and its original partition SHA256 is
+  5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c.
+The fixed inherited theory pin is
+  34b900aec76f4bb7ce3b52ea43657c10575ca253.
+The existing source-check.json binds those inputs to merged PR #393;
+this continuation makes no external request or publication.
+
+No real-entry, phase, eigenframe, rank or spectral-simplicity assumption
+is added. All claims concern arbitrary complex trace-one PSD states,
+including joint ranks 1--4 and spectral multiplicities. A sufficient
+scalar floor is not a physical state and its failure is not a physical
+counterexample.
+
+2. First census: old analytic transport only.
+
+On each accepted s/v rectangle retain the exact old floor m. For an
+old s strip [a,b] use the same exact D_ab from ../certificate.py.
+The derivative upper bound is max(0,D_ab) on the variable universal
+branches, max(0,D_ab,1/40) on joint_energy rectangles, and zero on the
+two inherited q-independent all-energy sectors. The one-sided bound
+on every closed slab [q,11/200] is m-M(11/200-q). The signed domain
+used to justify 1/40 already includes all three requested q values.
+
+There are 58,907 old rectangles and 2,751 s strips. The exact counts
+of transported floors <=0 are:
+  q=.05495: 12,228 (45 tilted, 1,726 variable-warm, 10,457 joint);
+  q=.0549:  16,712 (108 tilted, 2,874 variable-warm, 13,730 joint);
+  q=.0545:  27,345 (207 tilted, 7,161 variable-warm, 19,977 joint).
+To retain the previous strict 10^-8 margin, count floors <=10^-8:
+  q=.05495: 12,296 (45 tilted, 1,746 variable-warm, 10,505 joint);
+  q=.0549:  16,742 (108 tilted, 2,884 variable-warm, 13,750 joint);
+  q=.0545:  27,355 (207 tilted, 7,167 variable-warm, 19,981 joint).
+The corresponding inherited finite-energy counts inside the latter
+failures are 119,066, 146,373 and 185,720. These are bin counts inside
+failing rectangles, not counts of individually failed energy bins:
+the old journal stores their count and digest rather than each bin.
+
+census() verifies the complete old byte hash and chain, exact s/v
+adjacency, methods, areas and partition digest. It never replays any
+passing old numeric floor. The exact data are in transport-counts.json.
+
+3. Stronger SAME-STATE bound on the signed high-block term.
+
+Use the inherited notation B=tL+F, L=diag(1,sqrt8)/3, Tr LF=0,
+B0=Tr B^2=1-s-u, d=||F||_HS^2, t^2=B0-d, t>=0. Put
+  tau0=(1+sqrt8)/3, delta0=(sqrt8-1)/3.
+Then delta0^2=2-tau0^2. The Hermitian diagonal part of F is
+f diag(sqrt8,-1)/3 with f real, while z=F01 may be arbitrary complex.
+Consequently d=f^2+2|z|^2 and Tr B=tau0 sqrt(B0-d)+delta0 f.
+For d>0 put y=|f|/sqrt(d). With a=tau0 sqrt(B0-d),
+b=delta0 sqrt(d), both nonnegative,
+  |(Tr B)B01|^2 <= d/2 (a+b y)^2(1-y^2)
+                  <= d/2 (a^2+b^2)(1+y^2)(1-y^2)
+                  <= d/2 [tau0^2 B0-(tau0^2-delta0^2)d].
+The middle step is two-dimensional real Cauchy--Schwarz; it bounds
+the same actual B throughout. At d=0 both off-diagonal sides vanish.
+
+Let c=tau0^2-delta0^2=2 tau0^2-2>0. The polynomial
+  P(d)=d(tau0^2 B0-c d)/2
+has derivative (tau0^2 B0-2c d)/2. Whenever the certified thermal
+upper function w obeys 0<=w<=B0 and 2c w<=tau0^2 B0, P is increasing
+on [0,w], and therefore
+  |(Tr B)B01| <= sqrt(w(tau0^2 B0-c w)/2).                 (B)
+The code checks these whole-box conditions with outward intervals at
+every use, including each derivative calculation. It never assumes
+an upper energy cap is monotone in a parameter derivative. The new
+product square improves the parent Q_B^2 by tau0^2 w^2/2 exactly.
+
+Use w=min(w3,R_k) from the SAME three finite thermal updates and
+joint residual as the accepted sharp formula. The signed theorem
+uses |H01|<=(Tr B)|B01|+s/2. Replace only
+  zz=tau*sqrt(w/2)+s/2
+by the right side of (B) plus s/2, and retain
+  d_c=2 zz sqrt(1/m+1/(1-s-eta-m)).
+All other physical signs, cancellation, weights 256/16 and 176/96,
+spectral/graph bounds, entropy, and total theta*k_a*u term stay literal.
+The code makes this single checked string substitution in the exact
+inherited function. The new product is q independent, so its literal
+q derivative remains applicable.
+
+4. Failing-cell-only exact recomputation.
+
+At a requested lower q, every old rectangle whose transported floor
+exceeds 10^-8 is preserved. Only the complementary listed failures
+enter Replay. No full-cover search or copied partition is created.
+
+On a failing rectangle, the endpoint universal cold floor is recomputed
+by the inherited cold_cell, whose positive q derivative is checked.
+The inherited entropy/recovery floor is used, with the complete
+same-state recovery maximum included exactly once. An old all-energy
+gain g on the parent is valid also on every child; it is not replaced
+by an assumed physical energy. The energy domain is E/u>=2+g for u>0.
+
+If the universal/tilted or warm floor proves the entire energy range,
+that closes the cell. Otherwise, certify E>=4u by its unbounded warm
+tail and subdivide the finite closed interval [2+g,4]. Every signed bin
+uses E<=k_b u only for its thermal residual, and theta*k_a*u for its
+TOTAL warm energy. First enclose the signed derivative over the whole
+closed q slab and k_b in [2,4], propagating the cap interval through
+the actual finite updates. When this derivative is nonnegative,
+evaluate at the lower q; otherwise evaluate on the full closed q
+interval directly. Every root, denominator, positive gap and cap
+crossing is checked in the inherited rational interval arithmetic.
+
+If a spatial cell does not close at the chosen energy resolution,
+bisect only that cell in s or v and repeat. Children split their parent
+exactly; all endpoints are retained. The accepted energy bins are
+sorted and checked for exact adjacency from 2+g to 4. The tail includes
+4. The code verifies that accepted descendant areas sum exactly to
+each failed old parent area, in addition to the explicit split tree.
+Budget is derived from the actual failing parents and their stored
+energy counts: 8 times their finite bins plus 128 times the failures
+whose original method had no finite bins. This is a work bound, not
+evidence for or against the mathematical inequality.
+
+The first .0545 replay hit its original energy-depth ceiling 12 in
+old rectangle strip 987, tile 6, after completing the first 6,138
+failing parents. At the refined residual
+  s=[3197847/2621440000,63957/52428800],
+  v=[26007/40960,416113/655360],
+an exact depth-20 energy replay closed with 14 bins even at the old
+gain 9029/200000. The freshly proved local gain is 45391/1000000;
+that gain closes the same box by the warm branch alone. Thus this
+was a specific resolution failure, not a negative sufficient formula
+or a mathematical obstruction. The original failed execution and
+its traceback are retained in replay-0545.log.
+
+extend.py resumes only after that completed prefix, preserved as the
+small aggregate checkpoint prefix-0545.json. It changes energy depth
+12 to 20 and refreshes the proved joint all-energy gain only on cells
+that need further work, taking the maximum with the inherited gain.
+These are the same physical inequalities on smaller domains. It
+does not recalculate the accepted prefix or any passing old box.
+The final replacement evidence separately binds the accepted prefix
+and resumed suffix digests. The original certificate.py is retained
+unchanged. Optional `python3.12 -B extend.py --fresh-prefix` reproduces
+the prefix exactly and compares its digest, minimum, methods, split
+depth and all deterministic work counters before running the suffix.
+This optional reproduction is not required or performed for the
+reported resumed computation.
+
+All acceptance decisions use integers/Fractions, 10^-24 outward
+intervals, integer directed roots, and the original 16/24-term rational
+logarithm series. Floating numbers are used only for elapsed time.
+The old accepted floors are inherited, not freshly independently
+validated by this continuation.
+
+5. Physical completion outside the finite energy cover.
+
+The initial s=0 strip passes analytic transport. For u=0 use the
+universal/raw branches; a finite-energy-only certificate cannot be
+accepted with l=0 because its warm-tail test then equals its all-energy
+warm test. Thus no physical state ever requires division by zero E/u.
+For s<=23/1000 and E>1/3 the inherited q-independent bound
+theta/3-alpha*h(23/1000)>10^-7 applies. For s>=23/1000 Theorem 45.2
+on q<=1/5 gives 72/512125>10^-7. Both inherited all-energy sectors
+remain on their exact original domains, containing every q used here.
+These branches plus the explicit warm tails exhaust the physical
+energy domain, including singular states and boundary occupations.
+
+The original substitution rho=Y^3/Tr(Y^3),
+Y=D^(1/6) X D^(1/6), transfers any certified Delta margin to Tr(Y^3)
+times that margin for every nonzero PSD X.
+
+6. Execution results are recorded by closed q slab in slab-*.json.
+
+Completed first slab: q in [1099/20000,11/200]=[.05495,.055],
+Delta>10^-8, both endpoints included. Width 1/20000 is 25/2 times
+the previous continuation's width 1/250000. Preserve 46,611 old
+rectangles and replace only its 12,296 transport failures. The latter
+close with 14,191 spatial leaves and 140,918 finite energy bins,
+maximum additional spatial depth 3, no formula-domain failures,
+and 215,566 signed interval evaluations. Exact replacement minimum:
+  2503006372887313/250000000000000000000000 > 10^-8.
+The successful run exited 0 in about 139.5 seconds; no floating
+quantity participated in acceptance.
+
+Only an artifact with status PASS and all failed old parents completed
+constitutes a new all-state closed slab. replay-progress.json is an
+intermediate checkpoint and is not a completed slab certificate.
+The receipt includes exact new minima, deterministic digest of every
+replacement subdivision and bin floor, the unchanged old rectangle
+count, actual work, and hashes of the source and substituted formula.
+The deterministic source plus the original journal reproduces the
+subdivisions without storing a second copy of the old partition.
+
+No Lean, worktree, Git mutation, external writes, additional workers,
+download or temporary partition copy is used. No new independent
+review, kernel check or official acceptance is claimed.

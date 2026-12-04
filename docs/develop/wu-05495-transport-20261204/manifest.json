@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scope": "Completed Wu physical signed cubic (2,16) occupation transport and independently approved .05495 failing-cell replacement only",
+  "theory_pin": "34b900aec76f4bb7ce3b52ea43657c10575ca253",
+  "files": {
+    "certificate.py": {
+      "bytes": 21404,
+      "sha256": "188c946ac7292155295fa318e1e41c735bf948932d3af1eefd01918218a1da21"
+    },
+    "continuation.json": {
+      "bytes": 4634,
+      "sha256": "07a7264f00af5c62b55fa1d2b8dd65767d511f09912ea3d9b42ba53abb0aee62"
+    },
+    "followup/bridge.txt": {
+      "bytes": 758,
+      "sha256": "6c625c57120405c44d78636cc2d37d6aac3fc292bfce7e4312ef381f10483d4b"
+    },
+    "followup/certificate.py": {
+      "bytes": 13305,
+      "sha256": "90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05"
+    },
+    "followup/independent-05495/audit-receipt.json": {
+      "bytes": 60973,
+      "sha256": "4c233bd1b19b48f05d3defb23f82d1461c553b2b6956df66b6ae15e5297de1df"
+    },
+    "followup/independent-05495/audit.txt": {
+      "bytes": 14694,
+      "sha256": "f7993e96d9367279cebea7007ee51debbf53ce84ab2617453410589a694ca20f"
+    },
+    "followup/independent-05495/audit_check.py": {
+      "bytes": 21872,
+      "sha256": "69bbca39c712da230b6a58213abf1250b7dff797097edc62067ff9a52c6d6420"
+    },
+    "followup/independent-05495/exact_reference.py": {
+      "bytes": 6926,
+      "sha256": "67608847f0fb08be157c9dda5c1a93e5f0ff54a7ff0d5a360ad31eddc12a87de"
+    },
+    "followup/proof.txt": {
+      "bytes": 10957,
+      "sha256": "a417642cfd29235a3412670bced9c817388609c2c939b267ccd1936ae9ea383f"
+    },
+    "followup/slab-1099_20000.json": {
+      "bytes": 1247,
+      "sha256": "920b2a98b174a1f4e4fbd5504a94bfa4fc856c9a8d8ac28c6662a4ba1a29bce2"
+    },
+    "followup/verify.py": {
+      "bytes": 6411,
+      "sha256": "713af9d9150cc236c95e50b9bf8699c8dfdefa4a3c00b48e68eccd0c37e81c68"
+    },
+    "independent/audit-receipt.json": {
+      "bytes": 2377,
+      "sha256": "37bc361e4cd4ec4c9a4748b4230636397baf64729af597cd4a93e9a40158a015"
+    },
+    "independent/audit.txt": {
+      "bytes": 11996,
+      "sha256": "f7414ef050cf77783b3ae6d10b0459207614812f7d367900a7bf4d1d7fccb1c0"
+    },
+    "independent/audit_check.py": {
+      "bytes": 9706,
+      "sha256": "afea02294d8a0b1dbfc2b5149b953bf3471925ce9e9d8edc674f2221797038c4"
+    },
+    "local-coupled.json": {
+      "bytes": 2295,
+      "sha256": "a520e9cf639913dff8238fd49e928cdbba7152c1b0fc4655f037517a9cd928e1"
+    },
+    "proof.txt": {
+      "bytes": 14203,
+      "sha256": "4332527f8aed1a46a452cdbfbaa3ca5be95392f0ec735916c54c19f24dd90557"
+    },
+    "receipt.json": {
+      "bytes": 708,
+      "sha256": "35ba2f09f43c64849714dc5e80258fc028ad3ad7f363fb4d4f4d5a4cfeefb828"
+    },
+    "seal.json": {
+      "bytes": 1942,
+      "sha256": "d1fac94d21027ba012e38662534a4b207ec58aec5bd62bfdeb55e7904e651d3e"
+    },
+    "source-check.json": {
+      "bytes": 3951,
+      "sha256": "a92c1133aac702a26185522d4022c7f9774a254b269ffd1dda2b4a971afa6f28"
+    }
+  },
+  "inherited_393": {
+    "url": "https://github.com/the-omega-institute/trureturing-source-theories/pull/393",
+    "merge_commit": "b223ffd66948b78d89859f41b36f941ae2ca4885",
+    "manifest_path": "docs/develop/wu-0550-sharp-20261204/manifest.json",
+    "journal_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-partition-0550.jsonl",
+    "journal_bytes": 16150425,
+    "journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+    "journal_chain": "bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9",
+    "partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+    "journal_copied": false
+  },
+  "reviewed_snapshot_recovery": {
+    "followup/proof.txt": {
+      "origin": "Exact complete-file diff in retained author followup/codex.log; digest matched independent audit-receipt before staging",
+      "bytes": 10957,
+      "sha256": "a417642cfd29235a3412670bced9c817388609c2c939b267ccd1936ae9ea383f"
+    },
+    "followup/verify.py": {
+      "origin": "Exact complete-file diff in retained author followup/codex.log; digest matched independent audit-receipt before staging",
+      "bytes": 6411,
+      "sha256": "713af9d9150cc236c95e50b9bf8699c8dfdefa4a3c00b48e68eccd0c37e81c68"
+    }
+  },
+  "excluded": [
+    "live post-review followup/proof.txt and verify.py",
+    "unfinished .0545 claims, drivers and checkpoints",
+    "old interval partitions and journals",
+    "disposable execution logs and bytecode"
+  ],
+  "runtime_note": "Original exact scripts retain historical layout and fixed-pin assumptions; see manuscript 75.8. Numeric journal is inherited by exact path/hash, never bundled."
+}

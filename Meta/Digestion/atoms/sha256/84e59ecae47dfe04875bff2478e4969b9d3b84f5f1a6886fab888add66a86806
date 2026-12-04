@@ -1,0 +1,4 @@
+## 75. Analytic occupation transport and a same-state signed continuation to 0.05495
+
+This append continues the independently approved [Theory #393](https://github.com/the-omega-institute/trureturing-source-theories/pull/393), §§74.1–74.10. It gives the analytic transport rule, two simultaneous trace/off-diagonal bounds for the actual dominant block, the completed replacement certificate, and a separately scoped narrow conditional box. The problem is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Q3.14 and equations (3.54)–(3.55). The statements below use the signed two-mode cubic family with fixed root odds $(2,16)$, Gibbs odds $(8,4096)$ and original cap $12\log2$. The variable $q$ below is a cold occupation.
+

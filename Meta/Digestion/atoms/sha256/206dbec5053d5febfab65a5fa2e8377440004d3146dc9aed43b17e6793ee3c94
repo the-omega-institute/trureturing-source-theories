@@ -1,0 +1,28 @@
+### 75.1. Physical definitions, inherited inputs and closed endpoints
+
+Use ordinary trace and warm-first basis $00,01,10,11$. Write
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,& Z&=\operatorname{diag}(1,-1),&
+J_w&=e\otimes I,&J_c&=Z\otimes e,\\
+d_t&=\frac{\operatorname{diag}(1,t^3)}{1+t^3},&D&=d_2\otimes d_{16},&
+\gamma_t&=\frac9{4(1+t^3)},&\alpha&=\frac{255}{1456\log2},\quad\theta=\frac{71}{156},\\
+\mathcal E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+E&=\mathcal E_2(\rho;J_w),&
+\Delta(\rho)&=E+\mathcal E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+Here $D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho(\log\rho-\log D)$, with the usual continuous convention at zero eigenvalues. For every complex trace-one PSD joint state put $\sigma=\operatorname{Tr}_w\rho$, $q=\sigma_{00}$ and $s=\lambda_{\min}(\sigma)$. In the rare-first cold eigenbasis write
+
+$$
+S=\sqrt\rho=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\quad
+u=\|C\|_{\rm HS}^2=s(1-s)v,\quad 0\le v\le1,\quad
+\eta=s-u,\quad B_0=1-s-u.
+$$
+
+The inherited hypotheses are exactly the physical decomposition, sharp qubit bound, recovery bounds, signed cold floor, two applicable all-energy sectors and large-$s$ bound identified in §§74.2, 74.5–74.6 and 74.10, especially Theorem 45.2 and §§46, 59.2, 65, 69–74. The accepted primary floors and full old energy covers are numerical inputs from #393, whose independent original-arithmetic validation is inherited. The new results retain arbitrary complex phases and eigenframes, spectral multiplicities and every joint rank $1,2,3,4$.
+

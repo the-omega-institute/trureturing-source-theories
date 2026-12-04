@@ -4434,3 +4434,297 @@ This is an analytic and exact-interval two-mode theorem conditional on the expli
 
 ## 追加锚（本行以下为增补区）
 
+## 75. Analytic occupation transport and a same-state signed continuation to 0.05495
+
+This append continues the independently approved [Theory #393](https://github.com/the-omega-institute/trureturing-source-theories/pull/393), §§74.1–74.10. It gives the analytic transport rule, two simultaneous trace/off-diagonal bounds for the actual dominant block, the completed replacement certificate, and a separately scoped narrow conditional box. The problem is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Q3.14 and equations (3.54)–(3.55). The statements below use the signed two-mode cubic family with fixed root odds $(2,16)$, Gibbs odds $(8,4096)$ and original cap $12\log2$. The variable $q$ below is a cold occupation.
+
+### 75.1. Physical definitions, inherited inputs and closed endpoints
+
+Use ordinary trace and warm-first basis $00,01,10,11$. Write
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,& Z&=\operatorname{diag}(1,-1),&
+J_w&=e\otimes I,&J_c&=Z\otimes e,\\
+d_t&=\frac{\operatorname{diag}(1,t^3)}{1+t^3},&D&=d_2\otimes d_{16},&
+\gamma_t&=\frac9{4(1+t^3)},&\alpha&=\frac{255}{1456\log2},\quad\theta=\frac{71}{156},\\
+\mathcal E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+E&=\mathcal E_2(\rho;J_w),&
+\Delta(\rho)&=E+\mathcal E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+Here $D_{\rm rel}(\rho\Vert D)=\operatorname{Tr}\rho(\log\rho-\log D)$, with the usual continuous convention at zero eigenvalues. For every complex trace-one PSD joint state put $\sigma=\operatorname{Tr}_w\rho$, $q=\sigma_{00}$ and $s=\lambda_{\min}(\sigma)$. In the rare-first cold eigenbasis write
+
+$$
+S=\sqrt\rho=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\quad
+u=\|C\|_{\rm HS}^2=s(1-s)v,\quad 0\le v\le1,\quad
+\eta=s-u,\quad B_0=1-s-u.
+$$
+
+The inherited hypotheses are exactly the physical decomposition, sharp qubit bound, recovery bounds, signed cold floor, two applicable all-energy sectors and large-$s$ bound identified in §§74.2, 74.5–74.6 and 74.10, especially Theorem 45.2 and §§46, 59.2, 65, 69–74. The accepted primary floors and full old energy covers are numerical inputs from #393, whose independent original-arithmetic validation is inherited. The new results retain arbitrary complex phases and eigenframes, spectral multiplicities and every joint rank $1,2,3,4$.
+
+**Theorem 75.1 (Completed all-state occupation continuation).** Relative to those explicit inherited inputs, every such physical state satisfies the following implications, including both endpoints of every interval:
+
+$$
+\begin{aligned}
+q\in\left[\frac{1099}{20000},\frac{271}{4000}\right]
+&\Longrightarrow\Delta(\rho)>\frac1{10^8},\\
+q\in\left[\frac{137499}{2500000},\frac{271}{4000}\right]
+&\Longrightarrow\Delta(\rho)>\frac1{10^7}.
+\end{aligned}
+$$
+
+The newly certified slabs end at $q_0=11/200$: $[1099/20000,11/200]$ for the first assertion and $[137499/2500000,11/200]$ for the second. The accepted adjacent intervals in §§73–74 extend their upper endpoint to $271/4000$. The endpoints $1099/20000=0.05495$, $137499/2500000=0.0549996$, $11/200=0.055$ and $271/4000=0.06775$ are exact. The first slab is completed by §§75.5–75.6; the stronger margin follows from §75.3. These are sufficient deficit bounds, without a physical-minimizer or maximality assertion.
+
+For nonzero PSD $X$, put $Y=D^{1/6}XD^{1/6}$ and $\rho=Y^3/\operatorname{Tr}Y^3$. The inherited homogeneous substitution multiplies each displayed margin by $\operatorname{Tr}Y^3$, with the corresponding occupation defined by that normalized $\rho$.
+
+### 75.2. An upper derivative bound transports a lower floor downward
+
+**Lemma 75.2 (One-sided analytic transport).** Fix a closed parameter cell $j$. Suppose $F_j(x,q_0)\ge m_j$ throughout it, and $F_j(x,\cdot)$ is locally Lipschitz on $[q_0-\delta,q_0]$ with almost-everywhere derivative at most $M_j\ge0$, uniformly in the cell. Then
+
+$$
+F_j(x,q)\ge m_j-M_j(q_0-q)\ge m_j-M_j\delta
+\qquad(q_0-\delta\le q\le q_0).
+$$
+
+Proof. Absolute continuity on the compact interval gives
+$F_j(x,q_0)-F_j(x,q)=\int_q^{q_0}\partial_qF_j(x,t)\,dt\le M_j(q_0-q)$.
+This differentiates the sufficient scalar expression with its other parameters fixed. It requires an upper derivative bound and does not differentiate a physical state. For a minimum over several energy-bin floors, use an upper derivative bound valid for every corresponding expression. All old bin endpoints and unbounded warm tails are $q$ independent and remain in force.
+
+For an inherited strip $s\in[a,b]$, let $x=\operatorname{cube\_up}(b)$ and $y=\operatorname{cube\_up}(1-a)$ be the same directed rational cube-root bounds used by `cold_cell`. Set $A_0=y^2-x^2$, $B_1=y-x$, $z=(q-a)/(1-2a)$ and
+
+$$
+\begin{aligned}
+f_1(z)&=(x^2+A_0z)(y-B_1z),&
+f_2(z)&=(x+B_1z)(y^2-A_0z),\\
+F_{ab}(q)&=\gamma[c_0-\lambda q+256(q-f_1(z))+16(q-f_2(z))],&
+\gamma&=\frac9{4\cdot4097},\quad\lambda=\frac{1056}{273}.
+\end{aligned}
+$$
+
+Here $c_0$ is the unchanged directed constant in `cold_cell`. Direct differentiation gives
+
+$$
+\begin{aligned}
+D_{ab}(q)&=\gamma\left[-\lambda+272-
+\frac{256f_1'(z)+16f_2'(z)}{1-2a}\right],\\
+D_{ab}'(q)&=\frac{544\gamma A_0B_1}{(1-2a)^2}>0.
+\end{aligned}
+$$
+
+Every one of the 2,751 old strips passes $x<y$ and $f_1'(z(q_0)),f_2'(z(q_0))>0$. The latter derivatives increase as $q$ decreases. The coordinate/root premises remain valid because $q\ge1099/20000>23/1000\ge a$. Thus $D_{ab}(q_0)$ is an exact upper derivative bound; its largest strip value is approximately $0.0278244$, used only as a display value.
+
+The old signed formula has the whole-domain derivative enclosure
+
+$$
+\partial_qF_{\rm signed}\in
+\left[-\frac{17338097459451630086949}{10^{24}},
+\frac{2406679710816457146283}{10^{23}}\right]
+\subset(-\infty,1/40)
+$$
+
+on $s\in[0,3/1000]$, $v\in[0,1]$, $q\in[27/500,57/1000]$ and upper energy cap $k_b\in[2,4]$. The entire cap interval is propagated through the three finite thermal updates; evaluating only at cap $4$ is not the argument. Every old signed tile has $s\le10607/4096000<3/1000$. All root, gap, reciprocal and coordinate domains are checked on the entire box. At a cap crossing the derivative enclosure takes the convex hull with zero, so local Lipschitz continuity suffices.
+
+Use $M_j=\max\{0,D_{ab}(q_0)\}$ on the variable universal branches and $M_j=\max\{0,D_{ab}(q_0),1/40\}$ on `joint_energy` tiles. The two applicable inherited all-energy sectors have $M_j=0$ and retain their original domain $q\in[1/25,17/250]$. The third sector requiring $q\ge8/125$ is not used.
+
+### 75.3. Exact transport of the accepted primary floors
+
+The old journal has 2,751 strips, 58,907 rectangles, 222,341 finite energy bins and 91,976 signed cold bins. Its exact primary stored minimum is $11006560296473999/10^{23}$. Applying Lemma 75.2 to every rectangle gives
+
+$$
+\begin{aligned}
+\delta=1/250000:quad
+\min_j(m_j-M_j\delta)&=\frac{1006560296473999}{10^{23}}>10^{-8},\\
+\delta=1/2500000:quad
+\min_j(m_j-M_j\delta)&=\frac{10006560296473999}{10^{23}}>10^{-7}.
+\end{aligned}
+$$
+
+Both minima occur on $s\in[3441/2560000,1377/1024000]$, $v\in[211/320,169/256]$, with $M_j=1/40$. The smaller-margin transport alone covers $[13749/250000,11/200]$. The exact transport digest is `b61fb99bfc6f335e9fd9297cbd2e7952ab60e7da3bb1a241ffb5e862a635ea8d`; [continuation.json](../../wu-05495-transport-20261204/continuation.json) records both complete method censuses and exact minima. This reuses the accepted primary floors and their independently validated old covers, rather than claiming a fresh computation of the old floors.
+
+### 75.4. Trace and off-diagonal entry of the actual same block
+
+Write $L=\operatorname{diag}(1,\sqrt8)/3$, $B=tL+F\succeq0$, $t\ge0$, $\operatorname{Tr}(LF)=0$ and $d=\|F\|_{\rm HS}^2$. The inherited thermal induction gives $d\le w=\min\{w_3,R_{k_b}\}$, with exactly three finite updates and
+$R_k=(k-2)u/[1-4u/B_0]$ on its checked domain. Since $\|L\|_{\rm HS}=1$, one has $t^2=B_0-d$. Put
+
+$$
+\tau_0=\frac{1+\sqrt8}{3},\qquad
+\delta_0=\frac{\sqrt8-1}{3},\qquad
+T=\tau_0^2,\qquad c=T-\delta_0^2=2T-2>0.
+$$
+
+**Lemma 75.3 (Same-state trace/off-diagonal bounds).** For this actual block and any certified $w\ge d$,
+
+$$
+|(\operatorname{Tr}B)B_{01}|\le
+Q_B:=\sqrt{\frac w2(TB_0+\delta_0^2w)}.
+$$
+
+If additionally $0\le w\le B_0$ and $2cw\le TB_0$, then the stronger bound is
+
+$$
+|(\operatorname{Tr}B)B_{01}|\le
+\widehat Q_B:=\sqrt{\frac w2(TB_0-cw)}.
+$$
+
+Proof. Orthogonality to the diagonal $L$ writes the diagonal part of $F$ as $f\operatorname{diag}(\sqrt8,-1)/3$ with $f\in\mathbb R$, while $z=F_{01}=B_{01}\in\mathbb C$ is arbitrary. Thus $d=f^2+2|z|^2$ and $\operatorname{Tr}B=\tau_0\sqrt{B_0-d}+\delta_0f$. If $w>0$, set $y=|f|/\sqrt w\in[0,1]$ and bound this product by
+$\sqrt{w/2}(\tau_0\sqrt{B_0}+\delta_0\sqrt w\,y)\sqrt{1-y^2}$.
+For nonnegative $a,b$ and $0\le y\le1$, Cauchy–Schwarz gives
+
+$$
+(a+by)^2(1-y^2)\le(a^2+b^2)(1+y^2)(1-y^2)\le a^2+b^2.
+$$
+
+This proves the first bound; $w=0$ has zero off-diagonal entry. For the stronger bound use $y=|f|/\sqrt d$, $a=\tau_0\sqrt{B_0-d}$ and $b=\delta_0\sqrt d$ when $d>0$. The same inequality yields
+
+$$
+|(\operatorname{Tr}B)B_{01}|^2\le P(d):=\frac d2(TB_0-cd).
+$$
+
+It also holds at $d=0$. On the stated increasing branch,
+$P(w)-P(d)=(w-d)[TB_0-c(w+d)]/2\ge0$.
+This proves the second bound. Without the increasing-branch condition the general bound uses $P(d_*)$, where $d_*=\min\{w,B_0,TB_0/(2c)\}$. The completed replay uses only boxes with the increasing-branch conditions verified throughout.
+
+The first squared bound improves the previous separate product
+$[\tau_0\sqrt{B_0}+\delta_0\sqrt w]\sqrt{w/2}$ by $\tau_0\delta_0\sqrt{B_0}w^{3/2}$. The second improves $Q_B^2$ by exactly $Tw^2/2$. These are comparisons of upper functions for the same block; no independent optimizing states or simultaneous attainability assumptions are used.
+
+**Proposition 75.4 (Insertion into the actual signed floor).** In Proposition 74.4, replace only the product $\tau\sqrt{w/2}$ in $d_c$ by $Q_B$, or by $\widehat Q_B$ on its checked domain. The resulting expression is a lower bound for the same physical $\Delta$ with the same recovery maximum, signs, weights and total warm energy.
+
+Proof. The actual high-density block in §74.5 satisfies
+
+$$
+\begin{aligned}
+H&=B^2+C^*C-(\rho_{\rm low})_{11}\succeq mI,\\
+1-s-\eta&\le\operatorname{Tr}H\le1-s,\qquad
+|H_{01}|\le(\operatorname{Tr}B)|B_{01}|+u/2+\ell/2
+\le Q+s/2,
+\end{aligned}
+$$
+
+where $\ell\le\eta$ and $Q$ is either certified bound. For $D_Z=ZHZ-H$, the identity $D_Z^2=4|H_{01}|^2I$ and the unchanged high-block estimates give
+
+$$
+\operatorname{Tr}(H^{-1}D_Z^2)\le
+4(Q+s/2)^2\left[\frac1m+\frac1{1-s-\eta-m}\right].
+$$
+
+Thus take $d_c=2(Q+s/2)\sqrt{1/m+1/(1-s-\eta-m)}$ in the literal signed obstruction of Proposition 74.4. Only the strictly positive high block is inverted. The physical parity $Z$, cancellation before absolute values, weights $256,16$ and $176,96$, entropy and recovery are unchanged. The new product is $q$ independent, so the literal derivative formula in §74.5 still differentiates the modified floor. The residual uses $k_b$; the positive term remains the TOTAL warm contribution $\theta k_a u$.
+
+For clarity, the common-state recovery is counted exactly once:
+
+$$
+\begin{aligned}
+R_{\rm rec}(s,v)=\max\{&s(1-s)v^2(1-v)^2,\\
+&sH_2(p_0,r_0)+(1-s)H_2(p_1,r_1),\\
+&s\,d(p_0\Vert r_0)+(1-s)d(p_1\Vert r_1)\},\\
+p_0&=1-(1-s)v,&r_0&=1-(1-s)v(2-v),\\
+p_1&=sv,&r_1&=sv(2-v).
+\end{aligned}
+$$
+
+Here $H_2(p,r)=(\sqrt p-\sqrt r)^2+(\sqrt{1-p}-\sqrt{1-r})^2$, with no factor $1/2$, and $d$ is Bernoulli relative entropy. With $h$ the binary entropy and $H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$, the universal floor is $C_{\rm cold}(s,q)+\theta E+\alpha[h(s)-H_s(u)+R_{\rm rec}(s,v)]$; the signed floor replaces its cold part by Proposition 74.4 with the above $d_c$. Boundary values use continuous extensions and the raw/universal branches.
+
+### 75.5. The completed targeted replacement, with every actual energy endpoint
+
+At $q_*=1099/20000$, exact transport preserves 46,611 old rectangles with strict floors above $10^{-8}$. Its minimum on this preserved subset is $10228676727475293/10^{24}$, with digest `1a376529b7ea699c689592bf7dfc8a1f536accd0ab168b7a4f8692962e4649a8`. The remaining 12,296 old parents comprise 45 `tilted_dual`, 1,746 `variable_warm` and 10,505 `joint_energy` rectangles. Their inherited finite-bin count is 119,066; it is a count inside failing rectangles, not a list of individually failed energy bins.
+
+The completed replacement uses the stronger same-state bound $\widehat Q_B$, original 16/24-term Fraction logarithms with explicit tails, outward $10^{-24}$ rational intervals and integer-directed roots. All 12,296 parents are replaced, using 14,191 accepted spatial descendants, 1,895 binary splits, maximum extra spatial depth $3$ and 16,086 tested cells. Every descendant stays within its own parent. The independent replay verifies exact vertical adjacency over every horizontal interval determined by the descendant boundaries for EVERY parent, excluding gaps and interior overlaps; exact areas are checked as well.
+
+Of the descendants, 2,164 close for every warm energy. Each of the other 12,027 has a finite closed energy cover $[2+g,4]$, followed by the inclusive unbounded tail $E\ge4u$. Here $g$ is the unchanged parent's proved $q$-independent gain, valid on each child; an absent gain is conservatively zero. The actual finite starts range from $2$ to $537509/250000$. There are 140,918 finite bins: 55,596 `bridge_signed` and 85,322 `warm_bin`. The independent checker inspects every emitted endpoint, positive width, predecessor adjacency and dyadic depth; every finite cover ends exactly at $4$. The energy threshold is $E/u\ge2+g$ for $u>0$, without an attainment claim.
+
+The signed derivative is enclosed on the full closed $q$ slab and full cap interval $[2,4]$. For 12,011 finite cells a nonnegative enclosure licenses evaluation at $q_*$. The other 16 use direct interval evaluation on the ENTIRE closed $q$ slab. The 13,917 derivative evaluations and 215,566 signed interval evaluations have zero formula-domain failures. Increasing-branch hypotheses for $\widehat Q_B$ pass on every actual call, including whole-cap derivative calls. All warm tails are explicitly checked. The smallest tail floor is $199216967814113662203/10^{24}$ at $s\in[417/1024000,209/512000]$, $v\in[3/5,4/5]$, and exceeds $10^{-8}$.
+
+The complete [slab receipt](../../wu-05495-transport-20261204/followup/slab-1099_20000.json) has status `PASS`, replacement digest `2be46622c31192a2b8b13f210fc7d8fa1f5a662d4feac37bb3d14ef0c2c95bb6`, and exact combined minimum
+
+$$
+\frac{2503006372887313}{250000000000000000000000}>10^{-8},
+\qquad\text{strict surplus }\frac{3006372887313}{250000000000000000000000}>0.
+$$
+
+The minimizing stored floor is in the closed cell $s\in[7497/5120000,3/2048]$, $v\in[871/1280,109/160]$, in the signed energy bin
+
+$$
+E/u\in\left[\frac{105023651}{51200000},\frac{2102429419}{1024000000}\right].
+$$
+
+That cell's actual complete energy-boundary list, all inclusive, is
+
+$$
+\begin{gathered}
+\frac{2043601}{1000000},\ \frac{1048280111}{512000000},\
+\frac{2098516621}{1024000000},\ \frac{105023651}{51200000},\
+\frac{2102429419}{1024000000},\ \frac{1052192909}{512000000},\
+\frac{263537327}{128000000},\ \frac{132746863}{64000000},\
+\frac{67351631}{32000000},\ \frac{6930803}{3200000},\
+\frac{18305207}{8000000},\ \frac{10130803}{4000000},\
+\frac{6043601}{2000000},\ 4.
+\end{gathered}
+$$
+
+The first four bins use the signed floor, the remaining nine the warm floor, and the separately verified tail starts at $4$. The [independent audit receipt](../../wu-05495-transport-20261204/followup/independent-05495/audit-receipt.json) preserves these endpoints, every bin floor, its method and depth. These are minima of sufficient stored floors, rather than minima over physical states.
+
+### 75.6. Completion over all physical states and independent review
+
+The original $s=0$ strip passes transport. At $u=0$ use the raw/universal branches, so $E/u$ is never formed. No finite-only tile with lower $v=0$ can be accepted after its all-energy test fails: its zero lower $u$ makes the warm-tail test identical. The independent replay checks positive lower $s,v$ for every admitted finite tile. For $s\le23/1000$ and $E>1/3$, the inherited $q$-independent floor $\theta/3-\alpha h(23/1000)>10^{-7}$ applies. For $s\ge23/1000$, Theorem 45.2 applies on $q\le1/5$ and supplies $72/512125>10^{-7}$. The two applicable all-energy sectors retain their exact original domains. Together with the old preserved covers and every new finite cover and tail, these branches exhaust all physical states on the claimed slabs, including singular states and boundary occupations. This proves Theorem 75.1.
+
+The [transport audit](../../wu-05495-transport-20261204/independent/audit.txt), SSHX flight `6b12a2c3a7b86cff5e6eded7`, verdict `APPROVE`, independently reproduces the complete transport and narrow-box calculation, source/AST binding, journal chain, adjacency, counts and areas. It does not regenerate the old accepted numerical floors. The separately [approved targeted replay](../../wu-05495-transport-20261204/followup/independent-05495/audit.txt), flight `6b12a586cf93df8307b79b58`, performs one complete failing-parent replay for $q_*$, matching every field of the slab receipt. It uses the audited author's deterministic tile arithmetic with independent coverage/endpoints instrumentation. A separate 40-decimal rational implementation, 64-term rigorous logs and automatic derivatives checks 72 signed-bin spots and six further derivative spots. This is the review's actual independence boundary, rather than a separately implemented full numerical validator.
+
+### 75.7. A distinct conditional narrow box at 0.05415
+
+**Proposition 75.5 (Conditional physical narrow-box improvement).** For a physical state in the following same-state conditional box,
+
+$$
+\begin{aligned}
+s&\in[1306599999/10^{12},1306600001/10^{12}],\\
+v&\in[6554999999/10^{10},6555000001/10^{10}],\\
+E/u&\in[2044949999/10^9,2044950001/10^9],\\
+q&\in[1083/20000,11/200],
+\end{aligned}
+$$
+
+the first bound $Q_B$ of Lemma 75.3, inserted by Proposition 75.4, gives $\Delta(\rho)>1/250000000=4\cdot10^{-9}$ throughout the entire closed box. All complex phases, multiplicities and joint ranks remain allowed, conditional on the displayed state parameters.
+
+Proof. The exact [local receipt](../../wu-05495-transport-20261204/local-coupled.json), independently reproduced by the transport audit, includes the complete recovery maximum once. At $q=1083/20000$, the old signed sufficient expression is at most $-11393274668824413/(125000000000000000000000)<0$, while the new physical lower floor is at least $2392467075346349/(500000000000000000000000)>4\cdot10^{-9}$. Their strict improvement is at least $47965565750644001/(500000000000000000000000)$. The directed universal sufficient expression is negative there as well.
+
+The new signed expression's whole-$q$-interval derivative enclosure is
+
+$$
+\left[\frac{5358080199434596879503}{5\cdot10^{23}},
+\frac{11056926842173642133519}{10^{24}}\right]\subset(0,\infty).
+$$
+
+It therefore preserves the displayed strict floor over the stated closed $q$ interval. The inherited gain lower bound $22453/500000$ puts this energy bin above its proved threshold $2+g$. This is a conditional implication about actual states. It does not assert that a state attains these scalar combinations, that the old sufficient formula is a physical counterexample, or that the whole occupation slice at $1083/20000$ is covered.
+
+### 75.8. Exact source identities and inheritance without another journal
+
+The mathematical source pin is `34b900aec76f4bb7ce3b52ea43657c10575ca253`. The [companion manifest](../../wu-05495-transport-20261204/manifest.json) binds the unmodified approved author sources, exact numerical receipts and both independent reviews. Its principal identities are:
+
+| Exact companion file | SHA-256 |
+| --- | --- |
+| `proof.txt` | `4332527f8aed1a46a452cdbfbaa3ca5be95392f0ec735916c54c19f24dd90557` |
+| `certificate.py` | `188c946ac7292155295fa318e1e41c735bf948932d3af1eefd01918218a1da21` |
+| `continuation.json` | `07a7264f00af5c62b55fa1d2b8dd65767d511f09912ea3d9b42ba53abb0aee62` |
+| `independent/audit.txt` | `f7414ef050cf77783b3ae6d10b0459207614812f7d367900a7bf4d1d7fccb1c0` |
+| `followup/proof.txt` (reviewed snapshot) | `a417642cfd29235a3412670bced9c817388609c2c939b267ccd1936ae9ea383f` |
+| `followup/certificate.py` | `90a0ffbc0c43311bfe61fef17cb7a3244e0ffba96cbcc9b03373343b1a4e2d05` |
+| `followup/slab-1099_20000.json` | `920b2a98b174a1f4e4fbd5504a94bfa4fc856c9a8d8ac28c6662a4ba1a29bce2` |
+
+The author's live follow-up proof was extended after its review. The published reviewed snapshot above was recovered byte for byte from the retained execution transcript, then checked against the independent receipt's exact 10,957-byte identity. Historical execution and exploration paragraphs in that unchanged source are archival scope records; this append asserts only the completed results stated here. Newer proof/verification revisions, deeper exploration programs, partial checkpoints and unfinished claims are excluded from this publication. Original historical no-review statements in sealed author files predate the reviews and remain unchanged.
+
+The inherited journal is read in place at the exact persistent path
+
+```text
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/sharp-partition-0550.jsonl
+```
+
+It has 16,150,425 bytes, SHA-256 `80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55`, final chain `bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9` and primary partition digest `5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c`. Its accepted provenance and exact regeneration route are §74.8 and [the #393 manifest](../../wu-0550-sharp-20261204/manifest.json). The new companion contains no copy of this journal, an old interval partition, disposable runner logs or a toolchain.
+
+The exact original scripts retain their historical path assumptions. In the original persistent layout, CPython 3.12 with assertions enabled runs the transport/local checker as `python3.12 -B certificate.py`, and the targeted numeric certificate from its `followup/` directory as `python3.12 -B certificate.py 1099/20000`. The independent audit harnesses and receipts are retained separately. Historical `source_check()` uses the fixed theory pin, so running that original entry point against an appended live checkout is not a new-pin provenance check. Public regeneration first follows §74.8 to obtain the one exact matching journal; a journal with any different identity is not the inherited accepted input.
+
+Attribution of the physical problem and recovery remains §74.10, including Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, and Sutter–Berta–Tomamichel, arXiv:1604.03023v3. The transport, same-block inequalities and exact replacement are repository-derived mathematics developed by the author Codex research process and reviewed by the two identified independent processes. Publication preparation binds their exact bytes and reviews; it adds no new independent-review claim. These are analytic and exact-interval results conditional on the explicit inherited inputs, without a Lean/kernel, official Wu-conjecture acceptance or full Q3.14 solution claim. Formalization tracking remains [requests #1256, existing comment](https://github.com/the-omega-institute/trureturing-requests/issues/1256#issuecomment-7410224204).
+
+## 追加锚（本行以下为增补区）
+

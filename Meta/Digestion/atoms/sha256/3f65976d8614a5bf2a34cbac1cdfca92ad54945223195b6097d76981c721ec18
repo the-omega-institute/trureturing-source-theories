@@ -1,0 +1,35 @@
+**Lemma 75.3 (Same-state trace/off-diagonal bounds).** For this actual block and any certified $w\ge d$,
+
+$$
+|(\operatorname{Tr}B)B_{01}|\le
+Q_B:=\sqrt{\frac w2(TB_0+\delta_0^2w)}.
+$$
+
+If additionally $0\le w\le B_0$ and $2cw\le TB_0$, then the stronger bound is
+
+$$
+|(\operatorname{Tr}B)B_{01}|\le
+\widehat Q_B:=\sqrt{\frac w2(TB_0-cw)}.
+$$
+
+Proof. Orthogonality to the diagonal $L$ writes the diagonal part of $F$ as $f\operatorname{diag}(\sqrt8,-1)/3$ with $f\in\mathbb R$, while $z=F_{01}=B_{01}\in\mathbb C$ is arbitrary. Thus $d=f^2+2|z|^2$ and $\operatorname{Tr}B=\tau_0\sqrt{B_0-d}+\delta_0f$. If $w>0$, set $y=|f|/\sqrt w\in[0,1]$ and bound this product by
+$\sqrt{w/2}(\tau_0\sqrt{B_0}+\delta_0\sqrt w\,y)\sqrt{1-y^2}$.
+For nonnegative $a,b$ and $0\le y\le1$, Cauchy–Schwarz gives
+
+$$
+(a+by)^2(1-y^2)\le(a^2+b^2)(1+y^2)(1-y^2)\le a^2+b^2.
+$$
+
+This proves the first bound; $w=0$ has zero off-diagonal entry. For the stronger bound use $y=|f|/\sqrt d$, $a=\tau_0\sqrt{B_0-d}$ and $b=\delta_0\sqrt d$ when $d>0$. The same inequality yields
+
+$$
+|(\operatorname{Tr}B)B_{01}|^2\le P(d):=\frac d2(TB_0-cd).
+$$
+
+It also holds at $d=0$. On the stated increasing branch,
+$P(w)-P(d)=(w-d)[TB_0-c(w+d)]/2\ge0$.
+This proves the second bound. Without the increasing-branch condition the general bound uses $P(d_*)$, where $d_*=\min\{w,B_0,TB_0/(2c)\}$. The completed replay uses only boxes with the increasing-branch conditions verified throughout.
+
+The first squared bound improves the previous separate product
+$[\tau_0\sqrt{B_0}+\delta_0\sqrt w]\sqrt{w/2}$ by $\tau_0\delta_0\sqrt{B_0}w^{3/2}$. The second improves $Q_B^2$ by exactly $Tw^2/2$. These are comparisons of upper functions for the same block; no independent optimizing states or simultaneous attainability assumptions are used.
+

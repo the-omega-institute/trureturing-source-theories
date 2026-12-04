@@ -1,0 +1,275 @@
+Analytic continuation of published Theory #393 and a coupled signed cold bound
+4 December 2026.  Fixed Theory dev: 34b900aec76f4bb7ce3b52ea43657c10575ca253.
+
+1. Results and exact scope.
+
+In the physical signed cubic (root odds 2,16) family of Wu,
+arXiv:2610.33686v1, Q3.14, the following NEW CLOSED occupation slabs hold:
+
+  q in [13749/250000,11/200] = [.054996,.055]: Delta(rho)>10^-8;
+  q in [137499/2500000,11/200] = [.0549996,.055]: Delta(rho)>10^-7.
+
+Both endpoints are included. With the published adjacent slabs these
+give [13749/250000,271/4000] at margin 10^-8, and
+[137499/2500000,271/4000] at margin 10^-7. These small continuations use
+analytic transport of the existing accepted partition, not a new search.
+
+A separate, stronger coupled block inequality proves Delta>4*10^-9 on
+a small SAME-STATE conditional (s,v,E/u) box at q=1083/20000=.05415,
+and throughout its q interval [.05415,.055]. The old explicit signed
+sufficient expression is strictly negative at its lower q endpoint.
+This is a local physical lower certificate, not an all-state occupation
+cover at .05415, a physical minimizer, a counterexample, or a claim of
+the first global failure of the old sufficient relaxation.
+
+Every statement retains arbitrary complex phases and eigenframes,
+all warm occupations and energies within the stated scope, spectral
+multiplicities, and joint ranks 1--4. The physical cold parity sign is
+unchanged. The results are conditional on the explicit inherited
+physical theorems and accepted §74 partition described below. This
+attempt supplies a mathematical proof and exact checks; it has no new
+independent review, Lean/kernel check, or official acceptance.
+
+2. Physical definitions and inherited proof inputs.
+
+Use ordinary trace and warm-first basis 00,01,10,11. Set
+ e=|0><1|, Z=diag(1,-1), Jw=e tensor I, Jc=Z tensor e,
+ dt=diag(1,t^3)/(1+t^3), D=d2 tensor d16,
+ gamma_t=9/[4(1+t^3)], alpha=255/(1456 log 2), theta=71/156.
+For complex trace-one PSD rho define
+ E_t(rho;J)=gamma_t[Tr rho(t^3 JJ*+J*J)
+    -t^2 Tr(rho^(2/3)J rho^(1/3)J*)
+    -t Tr(rho^(1/3)J rho^(2/3)J*)],
+ E=E_2(rho;Jw), Delta=E+E_16(rho;Jc)-alpha D_rel(rho||D).
+Here q=(Tr_w rho)00 is an occupation, not the deformation parameter.
+
+The precise starting point is ../next-wu-below-0570-20261204/proof.txt
+§§2--7, its sharpening.txt, and published Theory §74. These retain
+the physical decomposition, qubit input and recovery results cited
+there (especially §§45.2,46,59.2,65,69--74). Write sigma=Tr_w rho,
+s=lambda_min(sigma), S=sqrt(rho). In the rare-first cold eigenbasis,
+ S=[[A,C],[C*,B]], u=||C||_HS^2=s(1-s)v, eta=s-u,
+ B0=1-s-u, 0<=v<=1.
+With L=diag(1,sqrt8)/3, B=tL+F, Tr LF=0, Tr B^2=B0,
+the inherited finite thermal induction and combined residual give
+||F||^2<=w=min(w3,R_k), R_k=(k-2)u/[1-4u/B0] in E<=ku.
+The three finite updates are exactly those of the starting proof;
+neither a limiting fixed point nor a new energy inequality is used.
+
+Use the SAME state's recovery maximum
+ R_rec=max{s(1-s)v^2(1-v)^2,
+   s H2(p0,r0)+(1-s)H2(p1,r1),
+   s d(p0||r0)+(1-s)d(p1||r1)},
+ p0=1-(1-s)v, r0=1-(1-s)v(2-v), p1=sv, r1=sv(2-v),
+ H2(p,r)=(sqrt(p)-sqrt(r))^2+(sqrt(1-p)-sqrt(1-r))^2.
+There is no factor 1/2. The universal floor is
+ Delta>=Ccold(s,q)+theta E+alpha[h(s)-H_s(u)+R_rec],
+ H_s(u)=s h(u/s)+(1-s)h(u/(1-s)).
+The signed graph floor is exactly Proposition 74.4, with weights
+256,16 and high-high weights 176,96. Energy-bin upper endpoint k_b
+bounds its residual parameters; theta*k_a*u is TOTAL warm energy.
+These bounds concern one actual state; separate scalar parameters
+are not assumed physically attained together.
+
+3. A one-sided analytic transport lemma.
+
+Let F_j(x,q) be a sufficient physical lower expression used on an
+accepted rectangle/energy bin j, with all other parameters x fixed.
+Suppose F_j(x,q0)>=m_j for every x in that closed cell, and F_j is
+locally Lipschitz in q with a.e. derivative <=M_j throughout
+[q0-delta,q0]. Then the fundamental theorem for absolutely continuous
+functions gives
+  F_j(x,q)>=m_j-M_j*(q0-q)>=m_j-M_j*delta,       (T)
+for M_j>=0. A LOWER derivative bound or positive derivative is not
+needed for this downward transport. This is a derivative of a scalar
+sufficient expression, never a derivative of a physical state.
+
+Every old bin and the unbounded warm tail remain valid: their warm
+gain, entropy/recovery terms, bin endpoints and partitions do not
+depend on q. If several lower expressions were used on different
+energy bins, apply (T) to each with the maximum of their derivative
+upper bounds. The stored minimum of their floors transports by the
+same maximum. No missing bin must be found by a new subdivision.
+
+4. Derivative bounds, checked on closed domains.
+
+For an old s strip [a,b], put x=cube_up(b), y=cube_up(1-a),
+A0=y^2-x^2>0, B1=y-x>0, z=(q-a)/(1-2a), and
+ f1(z)=(x^2+A0*z)(y-B1*z),
+ f2(z)=(x+B1*z)(y^2-A0*z).
+The published directed universal cold lower expression is
+ F_ab(q)=gamma[c0-lambda*q+256(q-f1(z))+16(q-f2(z))],
+ gamma=9/(4*4097), lambda=1056/273,
+with the same directed c0 used in cold_cell. Its derivative is
+ D_ab(q)=gamma[-lambda+272-(256*f1'(z)+16*f2'(z))/(1-2a)],
+and D_ab'(q)=544*gamma*A0*B1/(1-2a)^2>0.
+Thus D_ab(q)<=D_ab(q0), q0=11/200. All 2,751 strips freshly check
+f1'(z(q0)),f2'(z(q0))>0 and x<y. At smaller q the two derivatives
+only increase. Also q>=.054996>23/1000>=a, so every directed-root
+and coordinate-domain premise of this same physical cold bound
+continues to hold. Its largest strip derivative is about .0278244;
+the actual rational D_ab(q0), not a decimal, is used per strip.
+
+For the signed expression, every old joint_energy tile has
+ s<=10607/4096000<3/1000. Its finite upper energy caps lie in [2,4].
+The literal signed derivative from sharp_cold_formula, with precisely
+the same three finite thermal updates and joint residual, was freshly
+enclosed on the single WHOLE domain
+ s in [0,3/1000], v in [0,1], q in [27/500,57/1000], k_b in [2,4].
+The k_b interval is propagated through the thermal induction itself;
+it is not assumed that taking k_b=4 encloses every derivative.
+The exact interval is
+ [-17338097459451630086949/10^24,
+    2406679710816457146283/10^23] subset (-infinity,1/40).
+All gap, square-root, reciprocal, condition-number and coordinate
+domains pass on this WHOLE box. The min(1,.) crossings use the
+published convex hull with derivative zero, so local Lipschitz
+continuity suffices across crossings. The large box includes zero
+parameters only for enclosing the formulas; physical u=0 uses the
+universal branch and never forms E/u.
+
+Set M_j=max(0,D_ab(q0)) for raw/variable-warm methods, and
+M_j=max(0,D_ab(q0),1/40) for joint_energy methods. The two inherited
+all-energy sectors use M_j=0, because their q domain [1/25,17/250]
+already contains both new closed slabs. No inapplicable third sector
+is admitted.
+
+5. Reusing the accepted partition and quantitative conclusion.
+
+certificate.py reads the existing journal in place, checks its full
+hash chain and byte hash, exact s/v adjacency, method counts, areas,
+source header and original partition digest. It does not copy it,
+run a cover search, or claim a fresh replay of all its numeric floors.
+The reused accepted counts are 2,751 strips, 58,907 rectangles,
+222,341 finite energy bins including 91,976 signed cold bins.
+The exact old primary minimum is
+ 11006560296473999/10^23.
+Its validity is inherited from the published exact primary certificate
+and original-arithmetic independent validation; the actual source and
+retained independent validation are freshly bound below. No fresh
+independent validation of this new transport calculation is claimed.
+
+Fresh exact rational subtraction (T) on EVERY accepted rectangle gives:
+ delta=1/250000: min_j(m_j-M_j*delta)=1006560296473999/10^23>10^-8;
+ delta=1/2500000: min_j(m_j-M_j*delta)=10006560296473999/10^23>10^-7.
+Both minima occur in the old joint-energy rectangle
+ s=[3441/2560000,1377/1024000], v=[211/320,169/256], M=1/40.
+This is the minimum of the transported certificate, not a minimum of
+the physical deficit. continuation.json records exact method minima
+and a digest of every transported rational floor.
+
+The old full closed energy partitions and E>=4u tails are retained
+without changing a single energy endpoint. Their warm gain is q
+independent. For E>1/3,s<=23/1000 the inherited q-independent bound
+theta/3-alpha*h(23/1000) exceeds 10^-7. For s>=23/1000, Theorem 45.2
+applies on all q<=1/5 and supplies 72/512125>10^-7. The s=0 and u=0
+branches retain their raw/universal bounds. This exhausts all states,
+including singular and repeated spectra, on the two new q slabs.
+The old homogeneous substitution rho=Y^3/Tr(Y^3),
+Y=D^(1/6) X D^(1/6), transfers the margins to Tr(Y^3) times each
+stated Delta margin for nonzero PSD X.
+
+6. New coupling of trace and off-diagonal entry of B.
+
+There is a useful stronger physical input beyond this transport.
+Put tau0=(1+sqrt8)/3 and delta0=(sqrt8-1)/3, so
+delta0^2=2-tau0^2. Since F is Hermitian and orthogonal to the diagonal
+L, its diagonal part is f L_perp with f real and
+L_perp=diag(sqrt8,-1)/3. Write z=F01=B01, allowing any complex z.
+Then ||F||^2=f^2+2|z|^2<=w, t^2=B0-||F||^2, t>=0, and
+ Tr B=tau0*t+delta0*f<=tau0*sqrt(B0)+delta0*|f|.
+For w>0 set y=|f|/sqrt(w) in [0,1], a=tau0*sqrt(B0),
+b=delta0*sqrt(w). Hence
+ (Tr B)|B01|<=sqrt(w/2)*(a+b*y)*sqrt(1-y^2).
+By two-dimensional real Cauchy--Schwarz,
+ (a+b*y)^2(1-y^2)<= (a^2+b^2)(1+y^2)(1-y^2)<=a^2+b^2.
+Therefore
+ (Tr B)|B01|<=Q_B:=sqrt((w/2)[tau0^2*B0+delta0^2*w]).       (C)
+For w=0 both sides vanish. This proof uses the SAME B, not separate
+optimizers of trace and off-diagonal norm. All phases and ranks remain.
+
+The previous product bound was
+ P_B=[tau0*sqrt(B0)+delta0*sqrt(w)]*sqrt(w/2).
+Its square exceeds Q_B^2 by tau0*delta0*sqrt(B0)*w^(3/2), strictly
+positive for B0,w>0. Thus (C) is a strictly stronger upper function.
+
+To insert it at the actual signed-theorem boundary, recall §74.5:
+ H=B^2+C*C-(rho_low)11, H>=m I,
+ 1-s-eta<=Tr H<=1-s,
+ |H01|<=(Tr B)|B01|+u/2+ell/2<=Q_B+s/2, ell<=eta.
+For D_Z=ZHZ-H, D_Z^2=4|H01|^2 I, so the same proof gives
+ Tr(H^-1 D_Z^2)<=4(Q_B+s/2)^2[1/m+1/(1-s-eta-m)].
+Only the strictly positive high block H is inverted. Replace
+ d_c=2[P_B+s/2]sqrt(1/m+1/(1-s-eta-m))
+by the same expression with Q_B. All other parameters, the physical
+sign, signed cancellation before absolute values, 256/16 and 176/96
+weights, entropy/recovery, and TOTAL theta*k_a*u term stay literal.
+The new d_c is q independent, so the same derivative body applies.
+The new lower floor is larger pointwise wherever the multiplier
+2*a_q*(176*c_q+96*b_q)*sqrt(s) is positive.
+
+7. Exact conditional local certificate well below the new whole cover.
+
+This box is centered on the inherited sharp-witness frontier, not a
+certified physical minimizer. Take
+ q=1083/20000,
+ s=[1306599999/10^12,1306600001/10^12],
+ v=[6554999999/10^10,6555000001/10^10],
+ E/u in [2044949999/10^9,2044950001/10^9].
+The original 16/24-term Fraction logs and integer directed roots give
+the following WHOLE-BOX enclosures, with the SAME full exact recovery
+maximum included once:
+ old signed expression <= -11393274668824413/(125000000000000000000000)<0;
+ new physical lower floor >=2392467075346349/(500000000000000000000000)
+                         >1/250000000=4*10^-9.
+The strict floor improvement is at least
+ 47965565750644001/(500000000000000000000000)>0.
+The directed universal sufficient expression is also negative there.
+These are failures of those explicit lower expressions. An upper
+bound on a sufficient lower expression is not an upper bound on
+Delta, and supplies no negative physical state.
+
+The new expression's whole q-interval derivative on [.05415,.055] is
+ [5358080199434596879503/(5*10^23),
+  11056926842173642133519/10^24], strictly positive.
+Thus the same conditional physical lower margin holds on that entire
+closed q interval, with the same s/v box and energy bin. It is not a
+full occupation theorem there. The inherited all-energy gain lower
+bound is 22453/500000, so the bin starts above 2 plus that proved
+gain; this observation is not a claim that a physical state attains
+the bin or any combination of scalar parameters. local-coupled.json
+contains the full exact recovery and old/new expression enclosures.
+
+8. Source/update checks, execution and retained material.
+
+source-check.json records actual read-only Git object reads of the
+four theory volumes at the requested fixed pin and equality with the
+working bytes. The first three old physical inputs are unchanged.
+The fourth preserves the exact old 179,247-byte input prefix and has
+54,199 appended bytes, including the published §§73--74. The seven
+used companion files match their actual pinned Git objects exactly.
+The check compares 21 original function ASTs, three completion ASTs,
+the full embedded cold literal and precisely the declared sharp
+substitutions, including the unaltered derivative. The retained
+independent validator matches all deterministic author-validator
+fields. This confirms inherited validation, not new review.
+
+The scoped read-only GitHub check confirms #393 MERGED. At execution
+time remote dev was two commits beyond the requested pin with no
+files in the checked Wu volume/0550/0580 scope changed. The fixed
+mathematical pin remains 34b900aec76f4bb7ce3b52ea43657c10575ca253.
+
+Actual command: python3.12 -B certificate.py. Exit 0, PASS, about
+4.9 seconds and 44 MB peak RSS. receipt.json records observed values.
+Acceptance uses rationals and outward integer roots/logarithm series,
+with original Fraction logs restored. No floating acceptance decision
+is used. This is one CPU process, no broad compute sweep, no cover
+generation and no extra source/journal/donor copy. There is no Git
+mutation, publication, Lean, worktree, or additional worker.
+
+Own files retained here: this proof, certificate.py and four small
+JSON receipts. No disposable worktree or computation process remains;
+no download, extraction, cache or journal copy was created. Initial
+df reported about 40 GiB free; this work used only small source and
+receipt files. Runner result.json and completion.sentinel are the
+explicitly requested out-of-directory worker publications.
