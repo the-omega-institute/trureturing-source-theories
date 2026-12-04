@@ -1,0 +1,75 @@
+TERMINAL SSHX MATHEMATICAL AUDIT
+Verdict: APPROVE, for the stated uniform local theorem and qualitative physical-cap injectivity.
+
+The answer to the iteration question is YES. For every fixed admissible real nonzero nonresonant mu, including mu above the first Dirichlet eigenvalue, the proof recovers the actual signed inward normal trace. I found no concrete mathematical error in Theorem 1, the diagnostic logarithmic coefficient, or the stated limitation on the global result. Approval does not assert a matching global logarithmic or statistical upper at nonzero measurement frequency.
+
+REVIEWED BYTES
+Target: ../proof.txt
+Reviewed SHA256: 708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17
+Exact reviewed bytes retained as audited-proof.txt beside this audit.
+The target was revised during review: its original radial-cutoff diagnostic was replaced by the depth-cutoff semigroup argument in the reviewed snapshot. I checked the new exact argument as well as the original angular coefficient. The target and snapshot hashes agreed immediately before publication of this result. The proof itself was not edited by this reviewer.
+
+1. THE ACTUAL POISSON KERNEL AND NONCOERCIVE RESOLVENT
+The radial recurrence in (3.1) is -v/[4j(l+j+n/2-1)], so the displayed 0F1 factor solves the actual equation (-Delta-v)u=0. Nonresonance excludes every zero denominator. The factor R^(1-n) is exactly the conversion from unit-sphere orthonormal harmonics to physical dS. Neither a harmonic radial power nor a positive Helmholtz Poisson kernel has been substituted.
+
+For A=-Delta_D and any fixed T>0, the spectral identity
+(A-mu)^(-1) = integral_0^T exp[-t(A-mu)]dt + (A-mu)^(-1)exp[-T(A-mu)]
+is valid also on negative eigenvalues of A-mu. The finite-time kernel is e^(t mu) times the positive heat kernel. Its time integral is bounded by e^(T max(mu,0)) G_0. The second term has a smooth kernel on the closed ball squared; exponential eigenvalue decay controls all derivatives. Its zero Dirichlet value in both variables makes it O(d(X)d(Y)). The ball lower bound G_0 >= c d(X)d(Y) therefore proves |G_mu| <= C_mu G_0. Finite negative spectral modes enlarge a fixed constant and do not invalidate the argument. No infinite-time heat representation of the noncoercive inverse is used.
+
+The sign in Q_mu = mu R_mu P_0 is correct: (-Delta-mu)P_0 f=-mu P_0 f. The convolution bound in (3.5) also checks. For b=|X-x|, the source ball, X-ball, and intermediate scale each contribute O(d(X)b^(2-n)); the far contribution is bounded by d(X) integral_b^(2R) rho^(1-n)drho. This has no logarithmic endpoint in any n>=3. The auxiliary Green bound G_0(X,Y)<=C d(X)|X-Y|^(1-n) follows by using the singular bound when |X-Y|<=d(X), and the two-boundary-factor bound otherwise. Thus (3.7) is an actual two-order spatial difference estimate, with constants permitted to deteriorate near resonance.
+
+2. UNIFORM L2 CONTROL AND LOCAL BALL GEOMETRY
+The transposition identity integral_B zf=-integral_Sigma h partial_nu v, for L_kappa v=f and zero Dirichlet data, has the correct sign and proves ||z||_2<=C||h||_2 using H2 regularity and the normal trace. Local homogeneous Dirichlet regularity on collars separated from K then controls C2 and analytic factorial norms by the same physical L2 boundary norm. Factoring the zero trace gives |z|<=C m d and z=alpha(x)t+O(m t|q|). This does not require a global supremum norm of h or a bandlimit.
+
+The assumptions imply lambda_1+kappa>0. Poincare coercivity, the maximum principle and Hopf lemma remain valid for the permitted negative kappa. The torsion function is radial and has a positive constant negative outward derivative. Consequently mean-zero h has zero first volume variation, while the fixed chi_R direction has nonzero volume derivative. The IFT argument supplies an exact-volume realization with direction-dependent amplitude interval, exactly as stated.
+
+After translating the source to zero and the center to R e_n, the numerator of the exact physical ball Poisson kernel is R^2-|X-R e_n|^2=2 sqrt(R^2-|u|^2)t-t^2. The denominator in (5.1) is therefore correct for physical surface measure. The vertical graph chart has volume Jacobian one. Its denominator comparisons remain uniform even arbitrarily close to the second source: |g(u)-g(u_y)| <= C(|u|+|u_y|)|u-u_y|. Their relative error is O(|q|+|q-w|), not an absolute error that becomes uncontrolled at a source.
+
+3. DIMENSIONAL REMAINDERS
+For the frequency correction, the two mixed integrals have endpoint size sigma^(5-n). Far annuli have radial exponent 4-n. They yield O(m) for n=3,4; O(m(1+log(1/sigma))) for n=5; and O(m sigma^(5-n)) for n>=6. The squared difference is absorbed using the bounded diameter. Outside the chosen collar both sources are separated, and global L2 control of z suffices. The only logarithmic borderline in this estimate is n=5.
+
+The separate curvature/jet error adds one radial power to the harmonic leading integrand and has far exponent 3-n. Its orders are O(m), O(m log(1/sigma)), and O(m sigma^(4-n)) for n=3, n=4, and n>=5, respectively. Thus the normalized errors in Theorem 1 are as claimed. The mass correction is lower order: O(ms), O(ms^2 log(1/s)), and O(ms^2) after normalization for n=4, n=5, and n>=6. The bounded n=3 frequency correction cannot change the leading logarithmic coefficient.
+
+4. EXACT SIGNED COEFFICIENT IN EVERY DIMENSION
+An independent all-dimensions check uses the harmonic half-space Poisson Fourier multiplier exp(-t|xi|). With z=alpha t, the tangential moment symbol is
+alpha integral_0^infinity t exp(-2t|xi|)dt = alpha/(4|xi|^2).
+For tangential dimension d=n-1>2, inverse transformation gives the Laplace fundamental solution divided by four. Its coefficient is
+1/[4(d-2)|S^(d-1)|] = Gamma((n-3)/2)/(16 pi^((n-1)/2)).
+This verifies the Gamma coefficient for every integer n>3, without relying on finitely many symbolic examples. For d=2 the fundamental solution is -(1/(2pi))log(s), hence the coefficient of log(1/s) is alpha/(8pi). The direct hemisphere calculation in the proof independently has int_(S^2_+) omega_3^3=pi/2 and a_3=1/(2pi), giving the same value. Both calculations retain the sign of alpha=partial_in z=-partial_nu z.
+
+The physical geodesic gives |w|=R sin(s/R)=s(1+O(s^2)); there is no extra R factor in the leading physical coefficient. The nonlinear conjugation potential is Q_w=(lambda_0-mu)(w^r-1), so its first variation is gamma z with gamma=r(lambda_0-mu). On the physical caps w=1 throughout the zero-patch-scale family. Endpoint scalar and flux factors consequently cancel, and the actual derivative has coefficients gamma alpha/(8pi) and gamma c_n alpha. Distinctness of mu and lambda_0 is essential and is explicitly assumed. In particular lambda_0=0 gives gamma=-r mu, which is nonzero under the theorem's assumptions.
+
+5. QUALITATIVE CONTINUATION USES ONLY THE ORIGINAL D x N
+For real source x in A, zP_mu(.,x) is locally bounded in absolute value by C m d(X)^2/|X-x|^n, whose source radial integral is integral r dr. Away from x, L2 control of z suffices. The Green comparison gives an L1 transposition solution v_x with norm O(m). On separated observation collars the source has uniform analytic factorial bounds. Local analytic homogeneous-Dirichlet estimates supply the claimed observation germs; Green's identity has the sign K(x,y)=-partial_(nu,y)v_x(y). Truncation near x changes no separated local source, and local homogeneous estimates justify passing to the normal trace.
+
+The complement of the fixed cap K is connected, and remains connected after deleting one point because its dimension is n-1>=2. For each x in D, analytic continuation in y extends zero from N to A minus x. For a fixed y, continuation in x from the nonempty open D minus y gives all off-diagonal A x A. Only real source parameters and symmetry are needed. Taking the proved off-diagonal diagonal limit gives alpha=0, and zero Dirichlet plus normal data gives z=0 by local zero extension and unique continuation. This uses no reverse physical experiment, overlapping measured patch, or global supported Runge assertion. The oscillatory local tests in (6.2) occur after continuation; they are not substituted for the original observations.
+
+6. DIAGNOSTIC LOG TERM AND A STRONGER INDEPENDENT CHECK
+The reflected three-dimensional Yukawa fundamental solution gives precisely P_t^a(u)=t(1+a rho)e^(-a rho)/(2pi rho^3). The general Bessel formula also differentiates to the displayed constant. For the reviewed diagnostic z=alpha t chi(t), the semigroup identity gives
+D(s)=alpha/pi integral_0^infinity t^2 chi(t)[(1+a rho)e^(-a rho)-1]/rho^3 dt,
+rho=sqrt(s^2+4t^2), mu=-a^2.
+Its first mass term is alpha mu/(2pi) integral t^2 chi(t)/rho dt. The displayed antiderivative differentiates exactly to t^2/rho. On [0,b] it gives b^2/4+(s^2/16)log(s)+O(s^2). Contributions from t>=b are analytic in s^2. After subtracting the quadratic mass term, the divided bracket is analytic in rho; its second s derivative is bounded by C(1+1/rho), and multiplication by t^2 and rho>=2t gives a common integrable bound. Its evenness yields an O(s^2) remainder. Therefore
+D(s)=D(0)+alpha mu s^2 log(s)/(32pi)+O(s^2)
+with exactly the stated sign and coefficient. D(0) means the convergent difference integral or its limit, not subtraction of the two divergent coincident moments.
+
+There is also an exact flat complex-germ check. Without the depth cutoff, the massive moment has Fourier symbol alpha/[4(|xi|^2+a^2)], hence kernel alpha K_0(as)/(8pi) in two tangential dimensions. Removing t>=b changes it by a function holomorphic in s^2 on a fixed disk. The depth-cutoff harmonic moment is -alpha log(s)/(8pi) plus such a holomorphic function, as follows directly by integrating t^2/(s^2+4t^2)^(3/2). Consequently the diagnostic difference actually has the convergent germ
+D(s)=A(s^2)-alpha [I_0(as)-1]log(s)/(8pi),
+with A holomorphic near zero. Its logarithmic coefficient begins -alpha a^2 s^2/(32pi)=alpha mu s^2/(32pi). Thus the diagnostic explicitly separates failure of ordinary holomorphy from existence of a convergent logarithmic germ. It cannot refute a normally convergent logarithmic germ for the physical ball, and the audited proof makes no such claim. Nor is this flat multiplier a physical E_kappa h; it is correctly confined to a diagnostic.
+
+7. THE FIRST MISSING GLOBAL STEP IS IDENTIFIED CORRECTLY
+At a fixed separation, off-diagonal continuation can provide only a fixed-separation smallness estimate for K_mu. The local extraction inequalities still have errors m/L(s) in n=3 or m eta_n(s) in higher dimensions. Those errors remain when measured noise tends to zero with s fixed. Sending s to zero requires controlling continuation as the separated collar and its holomorphic radius shrink. Section 6 supplies no uniform positive exponent in that limit. Also K_mu-K_0=O(m) on a fixed interval does not transfer small data to K_0.
+
+For the zero-frequency monodromy strategy, the first missing ingredient is a normally convergent Helmholtz finite-log-power germ on a fixed disk with coefficient bounds C m, or another uniform coefficient-observability estimate. A formal analytic pseudodifferential expansion or the real leading coefficient alone is not that ingredient. The proof neither establishes nor disproves the nonzero-frequency matching logarithmic upper. The original lower and Gaussian minimax obstructions continue to apply for J={mu}; their physical operator is the same gamma-weighted derivative.
+
+8. SOURCE VERIFICATION AND ACTUAL EXTERNAL-SOURCE PITFALL
+Both stated local Theory hashes matched. I additionally used authenticated gh API GETs against immutable GitHub revisions, with all returned bytes hashed in memory:
+- CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md at e313dc09898a130aa37d3db74f011945fbdade93: SHA256 755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4.
+- CALDERON_CAP_LOGARITHMIC_STABILITY.md at 8431f951e46987fcb8ff7ab8841b6bb5e5bf441a: SHA256 4ff4efc7c9ef90e1b59fc531df8db98df2b34fc1c388a6d6cb4a39e5980456b3.
+I inspected Theory 19.1, 19.2, 19.5, (21.1)-(21.9), volume antecedent 21.1, physical norm (21.43), and the relevant analytic and lower-bound statements 22.1-22.6. In particular (21.2) has no restriction mu<lambda_1, (22.1) has the same physical multiplier and unknown, and the lower bounds explicitly permit singleton J.
+
+The locally retained original DKN v2 TeX was checked for the unit outer-normal definition, directed supported-input experiment, conformal conjugation, and Q5(1). There is a concrete defect in that external TeX's bare-gradient weak DN display at nonzero frequency: the -lambda integral uv term is missing. The correct massive Green identity has that term. This is not an error of the submitted proof: it uses the correct massive Theory identity, which is why its gamma factor has the required sign and frequency dependence. The original DKN material does not establish the new quantitative cap theorem. I did not independently audit the full 2606.29233v2 paper, and the reviewed theorem uses no result from it; its mention supplies no missing global estimate.
+
+9. VERIFICATION AND RETAINED ARTIFACTS
+The estimates, signs, topology and universal dimensional constants were checked analytically. In-memory SymPy checks independently reproduced the radial expansion, the hemisphere moments pi/2 and pi/12, their combination -pi/4, the 1/(32pi) mass coefficient, the exact mass and harmonic antiderivative identities, and sample dimensional constants. Those finite checks supplement the universal derivations above; they are not promoted to proofs of uniform estimates.
+
+No Lean, Git mutation, external write, additional worker, worktree, download or temporary test tree was used. All reviewer-created files are within the assigned research attempt directory. The retained artifacts are this audit, the exact reviewed proof snapshot, result.json and completion.sentinel; they are review and verification evidence. No task-created worktree or disposable test material requires cleanup.

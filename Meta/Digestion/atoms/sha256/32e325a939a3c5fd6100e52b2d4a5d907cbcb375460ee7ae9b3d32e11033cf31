@@ -1,0 +1,54 @@
+## 14. Physical normalization and completion of the diagonal proof
+
+Translate $x$ to zero and the center to $Re_n$. In the local vertical graph chart write
+
+$$
+g(u)=R-\sqrt{R^2-|u|^2},\quad X=(u,g(u)+t),\quad
+q=(u,t),\quad y=(u_y,g(u_y)),\quad w=(u_y,0).
+$$
+
+The volume Jacobian is one and $d(X)\asymp t$. The exact physical ball Poisson formula is
+
+$$
+P_0(X,y)=\frac{2\sqrt{R^2-|u|^2}\,t-t^2}{|S^{n-1}|R|X-y|^n}.
+\tag{14.1}
+$$
+
+With $a_n=\Gamma(n/2)/\pi^{n/2}$, $r_x=|q|$, $r_y=|q-w|$, it gives
+
+$$
+P_0(X,x)=a_nt r_x^{-n}[1+O(r_x)],\quad
+P_0(X,y)=a_nt r_y^{-n}[1+O(r_x+r_y)],\quad
+z(X)=\alpha(x)t+O(mt r_x).
+\tag{14.2}
+$$
+
+Indeed $|g(u)-g(u_y)|\le C(|u|+|u_y|)|u-u_y|$ gives relative denominator errors uniformly even close to either source. Factoring $t$ from the zero local boundary value of $z$ proves its expansion. Thus the leading integral on a fixed half-ball is
+
+$$
+\alpha(x)a_n^2\int_{H\cap\{|q|<r_0\}}\frac{t^3}{|q|^n|q-w|^n}\,dq.
+\tag{14.3}
+$$
+
+The error has one additional factor $|q|+|q-w|$. Endpoint balls and far annuli, now with far radial exponent $3-n$, give $O(m)$ for $n=3$, $O(m[1+L(|w|)])$ for $n=4$, and $O(m|w|^{4-n})$ for $n\ge5$. The complement of the fixed chart contributes $O(m)$ by (12.1).
+
+For $n=3$, split at $|q|=2|w|$. The rescaled inner integral is bounded; the outer integrand is $a_3^2r^{-1}\omega_3^3[1+O(|w|/r)]$. Since $a_3=1/(2\pi)$ and $\int_{S^2_+}\omega_3^3d\omega=\pi/2$, (14.3) equals $\alpha(x)\log(r_0/|w|)/(8\pi)+O(m)$.
+
+For $n>3$, the full half-space integral is convergent at both sources and infinity. Dilation and tangential rotation give
+
+$$
+a_n^2\int_H\frac{t^3}{|q|^n|q-w|^n}\,dq=c_n|w|^{3-n}.
+\tag{14.4}
+$$
+
+For completeness, combine $A^{-n/2}B^{-n/2}$ by the Gamma parameter integral with prefactor $\Gamma(n)/\Gamma(n/2)^2$ and weight $[u(1-u)]^{n/2-1}$. Completing the horizontal square leaves $|V|^2+u(1-u)$ and unchanged $V_n$. Hemisphere integration and the radial Beta integral yield
+
+$$
+\int_H V_n^3(|V|^2+b^2)^{-n}dV
+=\frac{\pi^{(n-1)/2}\Gamma((n-3)/2)}{2\Gamma(n)}b^{3-n}.
+$$
+
+The remaining weight is $[u(1-u)]^{1/2}$, whose integral is $\pi/8$. Multiplication by the prefactor and $a_n^2$ gives exactly $c_n$ in (11.4), in particular $c_4=1/(16\pi)$ and $c_5=1/(16\pi^2)$. The omitted tail outside $r_0$ is bounded. Independently, the tangential Fourier symbol of the flat leading moment is $\alpha\int_0^\infty te^{-2t|\xi|}dt=\alpha/(4|\xi|^2)$, confirming the same signed constants in every dimension.
+
+For the physical geodesic, $|w|=R\sin(s/R)=s[1+O(s^2)]$ and $|x-y_s|=2R\sin(s/(2R))$. No additional radius factor enters. Combining the preceding curvature/jet remainder with (13.1) proves Theorem 11.1. After multiplication by $s^{n-3}$, the frequency remainder is $O(ms)$ for $n=4$, $O(ms^2L(s))$ for $n=5$, and $O(ms^2)$ for $n\ge6$; these are below the stated curvature/jet orders. The $n=3$ mass correction stays $O(m)$.
+

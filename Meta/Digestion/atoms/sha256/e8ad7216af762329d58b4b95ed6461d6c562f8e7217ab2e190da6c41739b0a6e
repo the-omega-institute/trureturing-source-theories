@@ -1,0 +1,35 @@
+**Proposition 16.1 (A lower-order logarithmic diagnostic).** In the flat three-dimensional half-space, fix $\mu=-a^2<0$ and the diagnostic multiplier $z(u,t)=\alpha t\chi(t)$, where $\chi=1$ on $[0,b]$ and $\chi=0$ on $[2b,\infty)$. This multiplier is not asserted to be a physical $E_\kappa h$. The difference $D(s)$ between the massive and harmonic product moments at $(0,se_1)$ satisfies
+
+$$
+D(s)=D(0)+\frac{\alpha\mu}{32\pi}s^2\log s+O(s^2).
+\tag{16.1}
+$$
+
+Here $D(0)$ denotes the convergent difference integral or its limit, rather than subtraction of two divergent coincident moments.
+
+*Proof.* Reflection of $e^{-a\rho}/(4\pi\rho)$ and the boundary normal derivative give the exact flat kernel
+
+$$
+P^H_{-a^2}((u,t),v)=\frac{t(1+a\rho)e^{-a\rho}}{2\pi\rho^3},\qquad
+\rho=\sqrt{|u-v|^2+t^2}.
+\tag{16.2}
+$$
+
+Its ratio to the harmonic kernel is $1-a^2\rho^2/2+a^3\rho^3/3-a^4\rho^4/8+\cdots$. More generally the exact factor is expressed by $P^H_{-a^2}=2(2\pi)^{-n/2}a^{n/2}t\rho^{-n/2}K_{n/2}(a\rho)$, where this $K$ is the modified Bessel function. The horizontal semigroup multiplier is $e^{-t\sqrt{|\xi|^2+a^2}}$. Convolution at equal depths gives, now with $\rho=\sqrt{s^2+4t^2}$,
+
+$$
+D(s)=\frac\alpha\pi\int_0^\infty
+\frac{t^2\chi(t)[(1+a\rho)e^{-a\rho}-1]}{\rho^3}\,dt.
+\tag{16.3}
+$$
+
+The first mass term is $\alpha\mu/(2\pi)$ times $\int_0^\infty t^2\chi(t)/\sqrt{s^2+4t^2}\,dt$. On $[0,b]$ an antiderivative is
+
+$$
+\frac{t\sqrt{s^2+4t^2}}8-\frac{s^2}{16}\operatorname{arsinh}(2t/s).
+$$
+
+Its integral is $b^2/4+(s^2/16)\log s+O(s^2)$; the contribution from $t\ge b$ is analytic in $s^2$. After subtracting that mass term, the bracket divided by $\rho^3$ is analytic in $\rho$ at zero. Its second $s$ derivative has at worst a factor $C(1+1/\rho)$; multiplication by $t^2$, with $\rho\ge2t$, gives an integrable common bound. This remainder is even in $s$ and differs from its value at zero by $O(s^2)$. Equation (16.1) follows, including its sign. The independent angular check has moments $\int\omega_3^3=\pi/2$ and $\int\omega_3^3\omega_1^2=\pi/12$, so the degree-two coefficient $9\omega_1^2-2$ has weighted integral $-\pi/4$, confirming $1/(32\pi)$.
+
+This bounded correction is not an ordinary holomorphic error. It is compatible with a convergent logarithmic germ and does not refute one. The flat computation diagnoses the omitted mass term; it does not change the ball, the cap-control class, or the theorem's measured geometry. Under a Möbius flattening with $|DF|=\Omega$, the actual Helmholtz equation becomes $[-\Delta-\mu\Omega^2]v=0$, so the harmonic Kelvin denominator series cannot simply be copied.
+

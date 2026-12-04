@@ -1,0 +1,95 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "The actual signed local normal-trace theorem and original D x N qualitative injectivity pass for each fixed admissible nonzero nonresonant frequency, including supercritical mu. No concrete error was found in the reviewed proof. A matching nonzero-frequency global upper remains unproved, as the proof states.",
+    "iteration_answer": {
+      "answer": "yes",
+      "normal_convention": "alpha = partial_in z = -partial_nu z",
+      "n_3": "lim K_mu(x,y_s)/log(s_*/s) = alpha(x)/(8*pi)",
+      "n_ge_4": "lim s^(n-3) K_mu(x,y_s) = Gamma((n-3)/2)*alpha(x)/(16*pi^((n-1)/2))",
+      "physical_multiplier": "gamma = 4*(lambda_0-mu)/(n-2), nonzero by distinctness; multiply both coefficients by gamma"
+    },
+    "reviewed_artifact": {
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/proof.txt",
+      "snapshot": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/independent/consensus-rnd/sshx/0f9d03dd4a4e1ba3ee26bf5c/attempt-1/audited-proof.txt",
+      "sha256": "708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17",
+      "revision_note": "Source changed during audit to the depth-cutoff semigroup diagnostic; the exact final reviewed snapshot was checked, and source/snapshot hashes agreed before publishing."
+    },
+    "findings": [],
+    "checks": [
+      {
+        "topic": "Actual Poisson kernel, supercritical resolvent and two-order difference",
+        "status": "pass",
+        "detail": "Finite-time heat decomposition plus a smooth double-Dirichlet remainder proves |G_mu|<=C_mu G_0 without positivity; Q_mu=mu R_mu P_0 is bounded by C d(X)|X-x|^(2-n). No n>=3 endpoint logarithm occurs in this convolution."
+      },
+      {
+        "topic": "Uniform ball estimates and every dimensional remainder",
+        "status": "pass",
+        "detail": "Physical L2 transposition, local zero-trace estimates and exact graph-chart ball Poisson formula give Phi_n=1 (n=3,4), 1+log(1/s) (n=5), s^(5-n) (n>=6). The distinct curvature remainder gives the stated eta_n."
+      },
+      {
+        "topic": "Exact signed diagonal coefficient",
+        "status": "pass",
+        "detail": "Independent tangential Fourier symbol alpha/(4|xi|^2) yields the displayed constants in every n>=3; physical geodesic and dS introduce no extra R factor."
+      },
+      {
+        "topic": "Physical multiplier and exact-volume tangent",
+        "status": "pass",
+        "detail": "Theory (21.9)/(22.1) gives gamma=r(lambda_0-mu), including gamma=-r mu when lambda_0=0. Radial torsion and the volume IFT preserve the original class and fixed caps."
+      },
+      {
+        "topic": "Physical D x N continuation",
+        "status": "pass",
+        "detail": "Real-source L1 transposition and analytic boundary estimates give separate analytic continuation on the connected off-diagonal cap complement, then zero normal trace and unique continuation. Overlapping probes are used only after continuation."
+      },
+      {
+        "topic": "Flat lower-order log term",
+        "status": "pass",
+        "detail": "The reviewed semigroup integral and antiderivative give D(s)=D(0)+alpha*mu*s^2*log(s)/(32*pi)+O(s^2). An independent exact flat germ has log coefficient -alpha*(I_0(a*s)-1)/(8*pi), confirming the coefficient and compatibility with a convergent logarithmic germ."
+      },
+      {
+        "topic": "First missing global step",
+        "status": "correctly scoped",
+        "detail": "A bounded normally convergent Helmholtz germ on a fixed disk, or another uniform coefficient-observability estimate, is missing from the zero-frequency strategy. Fixed-separation analytic continuation plus real asymptotics leaves an O(m) bias and does not give the global matching logarithmic or statistical upper."
+      }
+    ],
+    "sources": [
+      {
+        "resource": "Pinned predecessor Theory",
+        "revision": "e313dc09898a130aa37d3db74f011945fbdade93",
+        "sha256": "755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4",
+        "verification": "Local bytes and immutable GitHub contents GET agree."
+      },
+      {
+        "resource": "Pinned logarithmic upper Theory",
+        "revision": "8431f951e46987fcb8ff7ab8841b6bb5e5bf441a",
+        "sha256": "4ff4efc7c9ef90e1b59fc531df8db98df2b34fc1c388a6d6cb4a39e5980456b3",
+        "verification": "Local bytes and immutable GitHub contents GET agree."
+      },
+      {
+        "resource": "DKN arXiv:1701.09056v2",
+        "verification": "Locally retained original TeX checked for unit-normal operator, directed geometry, conformal conjugation and Q5(1). Its bare-gradient weak identity omits the mass term; the audited proof correctly uses the massive identity."
+      },
+      {
+        "resource": "arXiv:2606.29233v2",
+        "verification": "Full paper not independently audited; no theorem from it is needed or imported into the reviewed result."
+      }
+    ],
+    "limitations": [
+      "Approval is for a mathematical prose local theorem and qualitative injectivity, with the standard local analytic elliptic regularity and unique continuation inputs.",
+      "No matching global logarithmic upper, statistical upper, uniform parameter limit, or unrestricted nonlinear finite-amplitude theorem is established.",
+      "The diagnostic flat multiplier is not asserted to belong to the physical cap-control class."
+    ],
+    "constraints_and_cleanup": {
+      "no_lean": true,
+      "no_git_mutations": true,
+      "no_external_writes": true,
+      "no_additional_workers": true,
+      "all_created_files_inside_assigned_research_directory": true,
+      "worktrees_downloads_or_disposable_test_trees_created": false,
+      "retained": "Audit, reviewed proof snapshot, result envelope and completion sentinel are the review evidence."
+    },
+    "completed_at_utc": "2026-12-04T14:08:27.442232+00:00"
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/independent/consensus-rnd/sshx/0f9d03dd4a4e1ba3ee26bf5c/attempt-1/audit.txt"
+}
