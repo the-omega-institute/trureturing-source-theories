@@ -1,0 +1,77 @@
+**Theorem 281.1 (Physical product-forward testing obstruction).** For each integer $m\ge1$, let $E_m$ have orthonormal labels $(i,e)$, $1\le i\le m$, $e\in\{-1,1\}$, and let $R=\mathbb C^2$ with Pauli matrix $Z$. Put
+
+$$
+a_i=2^{-i},\qquad S_m=\sum_{i=1}^m4^i,\qquad w_{i,e}=\frac{4^i}{2S_m},
+$$
+
+$$
+\rho_{m,u}=\bigoplus_{i,e}w_{i,e}\frac{I_R+u e a_iZ}{2},\quad -1\le u\le1,
+\qquad \sigma_m=\rho_{m,0},\quad \rho_m=\rho_{m,1}.
+\tag{281.1}
+$$
+
+These are faithful normalized physical input states. For the channel $\mathcal N_m=\operatorname{Tr}_{E_m}$, take the Stinespring identification of the input with $E_m\otimes R$ (or its swap when the output factor is written first). Its actual complementary and retained marginals are, for every $u$,
+
+$$
+\mathcal N_m^c(\rho_{m,u})=\sigma_{E_m}=\sum_{i,e}w_{i,e}|i,e\rangle\langle i,e|,
+\qquad \mathcal N_m(\rho_{m,u})=I_R/2,
+\qquad \sigma_m=\sigma_{E_m}\otimes I_R/2.
+\tag{281.2}
+$$
+
+The ordinary reference Petz map is $\mathcal R_{\sigma_m,\mathcal N_m}(Y)=\sigma_{E_m}\otimes Y$, so its return on the common retained state is exactly $\sigma_m$. The true relative-entropy loss and the unhalved residual satisfy
+
+$$
+\begin{aligned}
+\Delta_m&=D(\rho_m\|\sigma_m)-D(\mathcal N_m\rho_m\|\mathcal N_m\sigma_m)
+ =\frac1{S_m}\sum_{i=1}^m4^ih(a_i),\\
+h(a)&=\frac{(1+a)\log(1+a)+(1-a)\log(1-a)}2,\\
+\frac{m}{2S_m}&\le\Delta_m\le\frac{2m}{3S_m},\\
+r_m:=\|\rho_m-\sigma_m\|_1&=\frac{\sum_{i=1}^m2^i}{S_m}<\frac2{\sqrt{S_m}},
+\qquad \frac{r_m^2}{\Delta_m}<\frac8m.
+\end{aligned}
+\tag{281.3}
+$$
+
+Fix $\lambda>0$ and take $m\to\infty$ with $N_m=\lfloor\lambda/\Delta_m\rfloor$. For each copy choose a fixed, hypothesis-independent environment CPTP encoder $\mathcal T_{m,j}:E_m\to A_{m,j}$, $\dim A_{m,j}\le k_m$, and preserve $R$. The encoders may differ across copies and depend on $m,N_m$. Define
+
+$$
+P_{m,\theta}=\rho_{m,\theta}^{\otimes N_m},\qquad
+Q_{m,\theta}=\left[\bigotimes_{j=1}^{N_m}(\mathcal T_{m,j}\otimes\operatorname{id}_R)\right](P_{m,\theta}),\qquad \theta\in\{0,1\},
+$$
+
+$$
+\delta_m=\inf_{\mathcal K_m\ \mathrm{CPTP}}\max_{\theta\in\{0,1\}}
+ d(\mathcal K_m(Q_{m,\theta}),P_{m,\theta}).
+\tag{281.4}
+$$
+
+Here $\mathcal K_m$ is one common, arbitrary collective reverse channel from all compressed copies to the full input copies. Every accessible environment output degree of freedom, including a stored classical outcome, is counted in $k_m$. If $k_m=o(m)$, uniformly over all such forward encoders,
+
+$$
+\begin{aligned}
+d(P_{m,1},P_{m,0})&\longrightarrow q_\lambda=2\Phi(\sqrt{\lambda/2})-1,\\
+d(Q_{m,1},Q_{m,0})&\longrightarrow0,\\
+\delta_m&\longrightarrow \frac{q_\lambda}{2}=\Phi(\sqrt{\lambda/2})-\frac12>0.
+\end{aligned}
+\tag{281.5}
+$$
+
+For any $0\le\varepsilon<q_\lambda/2$, a sequence with $\limsup_m\delta_m\le\varepsilon$ must obey
+
+$$
+\liminf_{m\to\infty}\frac{k_m}{m}\ge
+\frac{(q_\lambda-2\varepsilon)^2}{16\lambda}>0.
+\tag{281.6}
+$$
+
+Local dimension $2m$ suffices for zero deficiency. Thus the minimum local dimension required for any such fixed sufficiently small reverse-error target has order $\Theta(m)$ within this product-forward class. The proof is supplied in §§282–286.
+
+*Physical loss and decoder proof.* Summing (281.1) over $Z$ outcomes gives $\sigma_{E_m}$, while summing over $e$ cancels its signed term and gives $I_R/2$. All eigenvalues are $w_{i,e}(1+u e a_i z)/2>0$, $z\in\{-1,1\}$. The adjoint of partial trace is $Y\mapsto I_{E_m}\otimes Y$; substitution in the ordinary Petz formula gives the stated map. The output relative entropy is zero, and the input relative entropy is the displayed sum of $h$. Since $h(0)=h'(0)=0$ and $1\le h''(a)=1/(1-a^2)\le4/3$ for $0\le a\le1/2$, integration gives $a^2/2\le h(a)\le2a^2/3$. Each scale contributes $1/S_m$ to $\sum_i4^ia_i^2/S_m$, proving the loss bounds. Direct diagonal subtraction gives $r_m$. Also
+
+$$
+\frac{(\sum_i2^i)^2}{S_m}=3\frac{2^m-1}{2^m+1}<3<4,
+$$
+
+which proves the residual bounds. Compressing the environment to dimension one and then applying the actual map $Y\mapsto\sigma_{E_m}\otimes Y$ transports the reference exactly and has source error $r_m<2\sqrt{2/m}\sqrt{\Delta_m}$. This is the same physical reference return, without replacing either marginal or the entropy loss. $\square$
+

@@ -1,0 +1,32 @@
+**Proposition 284.1 (Finite-copy distance and reverse bounds).** For any number $N$ of independent copies and any fixed product of environment encoders with output dimensions at most $k$, define $P_\theta,Q_\theta$ as in (281.4), with $N$ in place of $N_m$. Then
+
+$$
+\begin{aligned}
+d(P_1,P_0)&\ge1-\exp(-3N\Delta_m/16),\\
+d(Q_1,Q_0)&\le4\sqrt{N\Delta_m k/m},\\
+\frac{[d(P_1,P_0)-d(Q_1,Q_0)]_+}{2}
+&\le\inf_{\mathcal K}\max_{\theta=0,1}d(\mathcal KQ_\theta,P_\theta)
+\le\frac{d(P_1,P_0)}2.
+\end{aligned}
+\tag{284.1}
+$$
+
+The infimum ranges over every common collective CPTP reverse, without a reference-preservation, product, classical-output or ordinary-Petz restriction.
+
+*Proof.* Root fidelity tensorizes. The lower Fuchs–van de Graaf inequality $d\ge1-F$ and (283.1) prove the first bound. For the possibly distinct single-copy fidelities $F_j$, its upper inequality gives
+
+$$
+d(Q_1,Q_0)^2\le1-\prod_{j=1}^N F_j^2
+ \le\sum_{j=1}^N(1-F_j^2)
+ \le2\sum_{j=1}^N(1-F_j)
+ \le16N\Delta_m k/m.
+$$
+
+This uses the actual fidelities in $[0,1]$ and remains valid when the numerical upper bound exceeds one. For any single reverse $\mathcal K$, the triangle inequality and contractivity yield
+
+$$
+d(P_1,P_0)\le d(P_1,\mathcal KQ_1)+d(Q_1,Q_0)+d(\mathcal KQ_0,P_0).
+$$
+
+Taking the maximum error and then its infimum proves the lower bound. The constant channel preparing the midpoint state $(P_0+P_1)/2$ has error exactly $d(P_1,P_0)/2$ under each hypothesis and proves the upper bound. $\square$
+

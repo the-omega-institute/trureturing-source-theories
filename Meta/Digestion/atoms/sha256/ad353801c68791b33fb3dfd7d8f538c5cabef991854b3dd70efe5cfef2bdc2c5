@@ -1,0 +1,44 @@
+**Theorem 285.1 (Full and compressed binary risks).** For fixed $\lambda>0$, $m\to\infty$ and $N_m=\lfloor\lambda/\Delta_m\rfloor$, the full log likelihood converges under $\sigma_m^{\otimes N_m}$ and $\rho_m^{\otimes N_m}$ to $\mathcal N(-\lambda,2\lambda)$ and $\mathcal N(\lambda,2\lambda)$, respectively. Consequently
+
+$$
+d(P_{m,1},P_{m,0})\to2\Phi(\sqrt{\lambda/2})-1,
+\qquad R_{\rm full}^*\to\Phi(-\sqrt{\lambda/2}).
+\tag{285.1}
+$$
+
+If $k_m=o(m)$, the optimal equal-prior risk of the compressed quantum binary experiment tends uniformly to $1/2$.
+
+*Proof.* Under the reference, the sufficient classical observation is $(i,s)$ with $s=e z\in\{-1,1\}$ and probabilities $4^i/(2S_m)$. Under the source its probabilities are $4^i(1+s a_i)/(2S_m)$. The one-copy log likelihood is $\ell=\log(1+s a_i)$. Write its means as $\mu_\theta$ and variances as $v_\theta$. Uniform Taylor estimates on $0\le a\le1/2$ give
+
+$$
+\begin{aligned}
+0&\le h(a)-a^2/2\le a^4/9,\\
+|\tfrac12\log(1-a^2)+a^2/2|&\le a^4/3,\\
+|\log(1+s a)-s a|&\le a^2,\qquad |\log(1+s a)|\le2a.
+\end{aligned}
+$$
+
+Since $\sum_i4^ia_i^2=m$, $\sum_i4^ia_i^3=1-2^{-m}<1$ and $\sum_i4^ia_i^4<1/3$, these imply
+
+$$
+\mu_0=-\frac{m}{2S_m}+O(S_m^{-1}),\qquad
+\mu_1=\Delta_m=\frac{m}{2S_m}+O(S_m^{-1}),\qquad
+v_\theta=\frac{m}{S_m}+O(S_m^{-1}).
+\tag{285.2}
+$$
+
+For the variance, the pointwise second-moment error is at most $3a_i^3$; subtracting $\mu_\theta^2$ adds $O(S_m^{-1})$, since $m^2/S_m$ is bounded. Also Jensen and $|x-y|^3\le4(|x|^3+|y|^3)$ give
+
+$$
+\mathbb E_\theta|\ell-\mu_\theta|^3
+ \le8\mathbb E_\theta|\ell|^3<64/S_m.
+$$
+
+Now $\Delta_m\to0$, $N_m\Delta_m\to\lambda$ and $N_m/S_m=O(1/m)$. Thus $N_m\mu_\theta\to(2\theta-1)\lambda$, $N_mv_\theta\to2\lambda$, and the Lyapunov ratio
+
+$$
+\frac{N_m\mathbb E_\theta|\ell-\mu_\theta|^3}{(N_mv_\theta)^{3/2}}\longrightarrow0.
+$$
+
+The classical Lyapunov theorem proves the two asserted normal limits. For the full experiment the exact Neyman–Pearson identity is $d(P_{m,1},P_{m,0})=\Pr_1(\log\mathrm{LR}>0)-\Pr_0(\log\mathrm{LR}>0)$. Ties contribute zero; zero is a continuity point of both limiting normals. This gives (285.1). The equal-prior quantum binary risk is $(1-d)/2$. Proposition 284.1 forces compressed $d\to0$ uniformly when $k_m/m\to0$, proving its risk limit. $\square$
+

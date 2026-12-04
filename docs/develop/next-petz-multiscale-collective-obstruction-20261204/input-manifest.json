@@ -1,0 +1,33 @@
+{
+  "authored_proof_sha256": "c3a87b509725a98ad6b70b7df782b1a341ad1e8b077170998926d825c30a906f",
+  "independent_flight": "891b62277a1efa62dac5c4fd",
+  "independent_attempt": 1,
+  "verdict": "approve",
+  "Lean": "pending; not run",
+  "files": {
+    "proof.txt": {
+      "bytes": 6075,
+      "sha256": "c3a87b509725a98ad6b70b7df782b1a341ad1e8b077170998926d825c30a906f"
+    },
+    "independent/audit.txt": {
+      "bytes": 16627,
+      "sha256": "3f1c34b95aeef143102119df4b0e3d64995a22446d9beab9a78eea4dd86ca352"
+    },
+    "independent/result.json": {
+      "bytes": 9820,
+      "sha256": "ce20ccbae1c16620158442a3f364bef4a029409c90083f5e71d1d5dfec085312"
+    },
+    "independent/audit_check.py": {
+      "bytes": 11429,
+      "sha256": "857cbcf6a8a76d5f1cb7c1343991cd47ee0e4af77b7693531a679281847d837e"
+    },
+    "independent/check-output.json": {
+      "bytes": 44308,
+      "sha256": "a982e946d06b7c66e0de622ecc32bb66c18f0795af11c87a44649bba8f4c3826"
+    },
+    "independent/proof.audited.txt": {
+      "bytes": 6075,
+      "sha256": "c3a87b509725a98ad6b70b7df782b1a341ad1e8b077170998926d825c30a906f"
+    }
+  }
+}

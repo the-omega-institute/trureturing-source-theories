@@ -1,0 +1,120 @@
+A physical two-marginal obstruction to tensorizing fixed-dimensional
+environment compression
+
+Use natural logarithms and root fidelity F. Write d_tr=rho-sigma trace
+norm divided by 2. Fix m>=1. Put a_i=2^(-i), S=sum_(i=1)^m 4^i, and
+w_(i,e)=4^i/(2S) for e in {-1,+1}. Use an environment E with 2m
+basis labels and a retained qubit R. Set
+
+ sigma = direct sum_(i,e) w_(i,e) I_R/2,
+ rho   = direct sum_(i,e) w_(i,e) (I_R+e a_i Z)/2.
+
+Both states are faithful and have identical R and E marginals. Partial
+trace of E, with identity Stinespring isometry on E tensor R, is the
+physical channel. The reference is the exact product anchor. Its
+ordinary Petz return on the common retained marginal is sigma.
+
+Let h(a)=((1+a)log(1+a)+(1-a)log(1-a))/2. The true loss Delta equals
+D(rho||sigma)=sum_i 4^i h(a_i)/S and
+
+ m/(2S) <= Delta <= 2m/(3S).
+
+Indeed h''(a)=1/(1-a^2) and 0<=a<=1/2. The unhalved trace residual
+is sum_i 2^i/S < 2/sqrt(S). The compression to dimension one, with
+the actual ordinary decoder, therefore costs at most
+2 sqrt(2/m) sqrt(Delta), and transports the reference exactly.
+
+Now apply any environment-only CPTP map T into dimension k. Write
+tau_ie=T(|i,e><i,e|), omega=sum w_ie tau_ie, X=sum w_ie e a_i tau_ie.
+The two compressed states, in the retained basis, are respectively
+diag(omega+X,omega-X)/2 and diag(omega,omega)/2. All matrices can
+be restricted to the common support of omega, and +/- X<=omega/2.
+
+For one POVM effect B set p=Tr B omega, x=Tr B X, b=Tr B. For all
+t>0 the terms with a_i<=t give at most t p. Since tau_ie<=I, the
+other terms give at most b sum_(a_i>t) 2^i/S <=2b/(St). Hence
+
+ |x|^2 <= 8 p b/S,
+
+by minimizing over t, with zero p giving zero x. For any POVM,
+sum x^2/p<=8k/S. This also bounds the SLD Fisher information of
+omega+uX at u=0 by its measurement characterization. The full
+two-register experiment rho_u=direct sum_(i,e) w_ie
+(I+u e a_i Z)/2 has Fisher information m/S at zero. The compressed
+experiment has the same Fisher information as omega+uX at zero:
+the two disjoint retained outcomes have opposite tangents and
+equal weights. Thus the k/S bound applies to the actual physical
+experiment and not only a chosen measurement.
+
+For p_y=Tr B_y omega and x_y=Tr B_y X, the exact identity
+
+ 1-sum_y sqrt(p_y(p_y +/- x_y))
+ = (1/2) sum_y (sqrt(p_y +/- x_y)-sqrt(p_y))^2
+
+is at most (1/2) sum_y x_y^2/p_y. The Fuchs-Caves variational
+formula and the retained block decomposition give
+1-F(T rho,T sigma)<=4k/S<=8(k/m) Delta. This includes arbitrary
+quantum outputs of the encoder even though the original pair commutes.
+The same effect proof more generally uses the weak L2 tail budget
+beta=sup_{t>0} t^2 Pr_w(|f|>t) of a bounded mean-zero scalar score f:
+the upper tail's first moment is at most 2 beta/t by layer cake, so
+the Fisher bound is 8 beta k.
+
+Before compression the exact fidelity is the weighted mean of
+f(a_i)=(sqrt(1+a_i)+sqrt(1-a_i))/2. Since f(a)^2<=1-a^2/4,
+1-F(rho,sigma)>=m/(8S)>=3Delta/16. Expose L full sign pairs and
+group all remaining labels into one cell, for 1<=L<m, at dimension
+2L+1. The hidden cell has zero signed signal. The resulting Fisher
+information is exactly L/S, and its root-fidelity gap is between
+L/(8S) and L/(2S), by the same square-root bounds. Keeping all
+labels at dimension 2m attains the original experiment exactly.
+This gives the matching order in k for the Fisher and fidelity
+budgets for k>=3, up to saturation.
+
+For N independent copies F tensorizes. Put N_m=floor(lambda/Delta)
+for any fixed lambda>0. Fuchs-van de Graaf gives
+
+ d_tr(rho^N,sigma^N) >= 1-exp(-3 N Delta/16),
+ d_tr((T rho)^N,(T sigma)^N) <= 4 sqrt(N Delta k/m).
+
+The second inequality persists for distinct fixed encoders per
+copy of dimensions at most k, by fidelity multiplication. If K
+is any collective decoder for the two compressed hypotheses, the
+maximum half-trace-distance reconstruction error is at least half
+the positive part of the difference between these two displayed
+bounds, by the triangle inequality and contractivity. For k=o(m)
+the reversed deficiency stays positive for every lambda>0.
+For a sufficiently small fixed target reversed deficiency at this
+lambda, the required local output dimension is Theta(m). No
+restriction to reference-preserving or product decoders is used.
+
+The original binary testing limit can be sharpened exactly. Under
+sigma a single observation has log likelihood log(1+e a_i z),
+where z is the retained outcome in {-1,+1} and e,z are conditionally
+independent fair signs. Under rho the conditional sign-product
+probabilities are (1 +/- a_i)/2. Taylor expansion with the uniform
+a_i<=1/2 remainder gives, using sum_i 4^i a_i^2=m and
+sum_i 4^i a_i^3<1, mean -m/(2S)+O(1/S) under sigma and
++m/(2S)+O(1/S) under rho, variance m/S+O(1/S) under either, and
+third absolute central moment O(1/S). Also Delta=m/(2S)+O(1/S).
+For N_m copies the total Lyapunov numerator tends to zero, and
+the limiting means and variances are respectively +/-lambda and
+2lambda. The likelihood threshold zero thus gives exact limiting
+full total variation 2 Phi(sqrt(lambda/2))-1. At k=o(m) the optimal
+compressed equal-prior risk tends to 1/2, while the full optimal
+risk tends to Phi(-sqrt(lambda/2)). The same deficiency lower
+bound applies to a common reverse channel for the three states
+with u=-1,0,1 by restricting to the pair 0,1.
+
+The ratio ||rho-sigma||_1^2/Delta is at most 8/m. This proves a
+scope boundary for a general multivariate transfer from single-copy
+absolute residual to the N Delta window. The strictly above-six
+class and collective forward compression are separate open targets.
+
+Library reuse: D5.S3.TotalVariation.Bhattacharyya contains the finite
+affinity comparison and D5.S3.Quantum.Information.SLDSpectralEnergy
+contains the SLD spectral energy. Standard external inputs are the
+Fuchs-Caves fidelity measurement formula (quant-ph/9604001), the
+Fuchs-van de Graaf inequalities (quant-ph/9712042), and the classical
+Lyapunov theorem. The new bound is the dimension budget for arbitrary
+quantum environment encoders with the same true-loss physical pair.

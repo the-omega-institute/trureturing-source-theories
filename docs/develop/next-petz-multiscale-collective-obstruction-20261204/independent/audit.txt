@@ -1,0 +1,319 @@
+INDEPENDENT TERMINAL SSHX REVIEW
+Verdict: APPROVE, for the physical scope and asymptotic quantifiers below.
+No invalid quantitative inequality or incorrect testing limit was found.
+No essential correction to proof.txt is required. The details below fill in
+the compressed proof's support, measurement, SLD, and triangular-array steps.
+The exact binary reverse deficiency can additionally be identified.
+
+Audited target
+  ../proof.txt, 120 lines, SHA-256
+  c3a87b509725a98ad6b70b7df782b1a341ad1e8b077170998926d825c30a906f
+  Line numbers below refer to this snapshot, preserved as proof.audited.txt.
+  Shared repository reads used ONLY commit
+  f33e28accaff8e5603bfbe140d982c63e9a2e7eb.
+  No Lean, Git mutation, external write, or further worker was used.
+
+1. Physical states, true loss, and the actual decoder (lines 4-25, 109)
+
+Let q_i=4^i/S and sigma_E=diag(w_ie). The displayed states have eigenvalues
+w_ie/2 and w_ie(1+e a_i z)/2. They are normalized and strictly positive since
+0<a_i<=1/2. Summing over z gives sigma_E for both E marginals; summing over
+e cancels every signal term and gives I_R/2 for both R marginals. Thus
+sigma=sigma_E tensor I_R/2 is exactly the product of the common marginals.
+
+For Nphys=Tr_E the Stinespring identification is the identity with environment
+E and retained system R (or the harmless swap if the retained factor is
+listed first). Its ordinary Petz map is explicitly
+  R_sigma,Nphys(Y)=sigma_E tensor Y.
+This follows from Nphys^*(Y)=I_E tensor Y and Nphys(sigma)=I_R/2 in the
+Petz formula. In particular the Petz return of either retained marginal is
+sigma. The relative-entropy loss is D(rho||sigma), because the output
+relative entropy is zero. It is exactly sum_i q_i h(a_i).
+
+With h(0)=h'(0)=0 and 1<=h''(a)<=4/3, integration gives
+  a^2/2<=h(a)<=2a^2/3,
+hence m/(2S)<=Delta<=2m/(3S). The trace norm, without a factor 1/2, is
+  r_m=||rho-sigma||_1=sum_i 2^i/S.
+Writing A=sum_i 2^i=2(2^m-1) and S=4(4^m-1)/3 gives
+  A^2/S=3(2^m-1)/(2^m+1)<3<4.
+Thus r_m<2/sqrt(S)<=2 sqrt(2/m) sqrt(Delta), and r_m^2/Delta<8/m.
+Dimension-one environment compression followed by the displayed Petz map
+has precisely this residual and transports the reference exactly. All
+constants in lines 20, 23-25, and 109 are valid (and conservative).
+
+2. Arbitrary quantum encoder and common nonfaithful support (lines 27-47)
+
+Only the values tau_ie=T(|i,e><i,e|) enter: the physical inputs contain no
+E off-diagonal terms. Conversely every collection of output density
+matrices tau_ie can be realized by a measure-and-prepare CPTP encoder.
+Therefore treating arbitrary, possibly noncommuting tau_ie loses no
+generality for this pair. Each tau_ie is PSD, trace one, and <=I.
+
+Put omega=sum w_ie tau_ie and X=sum w_ie e a_i tau_ie. Then Tr omega=1,
+Tr X=0, and
+  -omega/2<=X<=omega/2,
+  omega/2<=omega+uX<=3 omega/2,  for -1<=u<=1.
+Consequently omega, omega+X, omega-X, and every omega+uX in this interval
+have exactly the same support H. If r=dim H<=k, omega is positive definite
+on H. All tau_ie are supported there: v in ker omega has zero expectation
+against every tau_ie since all weights are positive, and PSD then gives
+tau_ie v=0. Restricting to H is legitimate, including for arbitrary ambient
+nonfaithfulness. No full-rank assumption on the k-dimensional output is
+being silently made. Any ambient POVM can be restricted to H.
+
+For B>=0 on H set p=Tr B omega, x=Tr B X, b=Tr B. The low-score contribution
+is <=tp. If a_i>t then the relevant initial segment has sum_i 2^i<2/t, so
+the high-score contribution is <=2b/(St). Hence
+  |x|<=tp+2b/(St) for every t>0,
+  x^2<=8pb/S.
+For p=0, the order bound on X gives x=0 directly. For a POVM sum B_y=I_H,
+  sum_{p_y>0} x_y^2/p_y<=8r/S<=8k/S.
+The inequality holds for EVERY POVM, with any number of outcomes. Replacing
+r by k is safe, and no simultaneous diagonalization was used.
+
+3. SLD information, including joint access to retained R (lines 40-47)
+
+On H define the unique Hermitian L solving
+  (omega L+L omega)/2=X.
+In an omega eigenbasis, L_ab=2X_ab/(lambda_a+lambda_b), so
+  J=Tr omega L^2=Tr XL=sum_ab 2|X_ab|^2/(lambda_a+lambda_b).
+For any effect, Hilbert-Schmidt Cauchy-Schwarz gives
+  x_y^2<=(Tr B_y omega)(Tr B_y L omega L).
+Summing proves every measurement's classical FI is <=J. The spectral
+projectors of L attain equality, because x_y=l_y p_y. Therefore J is the
+supremum over POVMs, and the universal effect bound proves J<=8r/S.
+This supplies the measurement characterization without an additional
+unproved identification of SLD with a different Fisher metric.
+
+The actual compressed experiment is
+  C_u=(omega+uX)/2 direct-sum (omega-uX)/2.
+At zero its SLD is L direct-sum (-L), so its information is exactly J,
+not 2J and not J/2. This covers arbitrary joint measurements of the output
+environment and R, not merely an environment measurement picked in advance.
+For the original commuting experiment the score at zero is e a_i z and
+its SLD/classical information is sum_i q_i a_i^2=m/S. These normalizations
+are correct. Information also cannot exceed m/S by data processing.
+
+4. Fidelity direction and the weak-L2 statement (lines 49-61)
+
+For every POVM, both p_y and p_y +/- x_y are normalized distributions.
+Zero p_y forces zero x_y. On the remaining outcomes,
+  1-Affinity(p,p+/-x)
+    =1/2 sum (sqrt(p_y+/-x_y)-sqrt(p_y))^2
+    <=1/2 sum x_y^2/p_y<=4r/S.
+Here rationalizing the difference of square roots gives the inequality:
+the denominator (sqrt(p_y+/-x_y)+sqrt(p_y))^2 is at least p_y.
+
+Fuchs-Caves says ROOT fidelity is the infimum/minimum of the classical
+affinity over POVMs. A chosen POVM only gives F<=Affinity and by itself
+could NOT upper-bound 1-F. The proof has the correct direction because
+it bounds 1-Affinity for EVERY POVM. Thus
+  F(omega+/-X,omega)>=1-4r/S.
+Root fidelity of equal-weight direct sums is the corresponding average,
+giving exactly
+  1-F(C_1,C_0)<=4r/S<=4k/S<=8(k/m)Delta.
+Noncommutativity of the encoder outputs causes no gap in this inference.
+
+For a general bounded mean-zero score f, U=|f| and
+beta=sup_t t^2 Pr(U>t), the exact layer-cake identity is
+  E[U 1_{U>t}]=t Pr(U>t)+integral_t^infinity Pr(U>s) ds<=2beta/t.
+It yields |x|<=tp+2beta b/t, x^2<=8beta pb, and J<=8beta r.
+The asserted general Fisher bound is valid. For a physical family all the
+way to u=+/-1 one additionally needs |f|<=1; the general Fisher claim is
+only at zero and needs no such global extension.
+
+5. Matching dimension construction (lines 63-72)
+
+The original root fidelity is sum_i q_i f(a_i). Since
+  f(a)^2=(1+sqrt(1-a^2))/2<=1-a^2/4,
+  1-f(a)>=(1-f(a)^2)/2>=a^2/8,
+the lower gap m/(8S)>=3Delta/16 is correct. The same elementary
+square-root estimate from section 4 gives 1-f(a)<=a^2/2.
+
+Expose BOTH signs for any L scales as separate orthogonal cells. Send all
+remaining complete sign pairs to a single orthogonal hidden cell. That
+cell has exactly zero X, not just a small residual. Its contribution to
+information and fidelity gap is zero; each exposed scale contributes 1/S
+to information. The exact totals are
+  output dimension 2L+1, J=L/S,
+  gap=sum_{i exposed} q_i(1-f(a_i)) in [L/(8S),L/(2S)].
+For 3<=k<2m take L=floor((k-1)/2); then L>=k/4. For k>=2m retain E
+identically and recover exactly. Thus the k/S information and fidelity
+orders do match up to saturation, as stated, with k>=3 avoiding the
+dimension-one zero-signal degeneracy. No missing physical decoder is
+needed for the information/fidelity matching claim.
+
+6. Tensor products and arbitrary collective reverse (lines 74-89)
+
+Let P_0=sigma^{tensor N}, P_1=rho^{tensor N}, and
+  C_j=(T_j tensor id_R),
+  Q_theta=(tensor_j C_j)(P_theta),
+where each environment output has dimension at most k. The T_j may be
+different and may depend on m,N and the known experiment. They are fixed
+channels independent of the unknown hypothesis and form a tensor product.
+Let d denote half trace distance. Tensorization and Fuchs-van de Graaf give
+  d(P_1,P_0)>=1-exp(-3NDelta/16),
+  d(Q_1,Q_0)^2<=1-product_j F(C_j rho,C_j sigma)^2
+                <=2 sum_j(1-F(C_j rho,C_j sigma))
+                <=16NDelta k/m.
+These estimates remain valid when the displayed numerical upper bound
+exceeds one. There is no problematic use of a negative lower fidelity.
+
+For every SINGLE CPTP K acting jointly on all compressed copies, let
+epsilon_K=max_{theta=0,1} d(K Q_theta,P_theta). The triangle inequality
+and contractivity give
+  2epsilon_K>=d(P_1,P_0)-d(Q_1,Q_0).
+Taking positive parts and infima over all K proves the claimed lower
+bound. K need not be a product, reference-preserving, classical, or a
+Petz map. It must be the same K under both hypotheses, as is required by
+the meaning of reverse deficiency.
+
+7. Exact local testing limit and reverse deficiency (lines 91-107)
+
+This is the triangular limit m->infinity with fixed lambda>0 and
+N_m=floor(lambda/Delta_m), not the N->infinity limit of one fixed m.
+The sufficient classical observation is (i,s=e z), with q_i/2 under sigma
+and q_i(1+s a_i)/2 under rho. Set ell=log(1+s a_i).
+The exact means are
+  mu_0=sum_i q_i log(1-a_i^2)/2,
+  mu_1=Delta_m.
+Uniform expansions are justified on a_i<=1/2. More explicitly,
+  0<=h(a)-a^2/2<=a^4/9,
+  |log(1-a^2)/2+a^2/2|<=a^4/3.
+Since sum_i 4^i a_i^4=sum_i 4^{-i}<1/3, this gives
+  mu_0=-m/(2S)+O(1/S),
+  mu_1=Delta_m=m/(2S)+O(1/S).
+Also |log(1+s a)-s a|<=a^2 and |log(1+s a)|<=2a, so the pointwise
+second-moment error is <=3a^3. Using sum_i 4^i a_i^3=1-2^{-m}<1,
+  Var_theta(ell)=m/S+O(1/S), theta=0,1.
+The subtraction of mu_theta^2 is O(1/S) (indeed negligible asymptotically).
+For a fully explicit uniform third-central-moment estimate, Jensen and
+|x-y|^3<=4(|x|^3+|y|^3) give
+  E_theta|ell-mu_theta|^3<=8 E_theta|ell|^3<64/S.
+
+Now Delta_m->0, N_m Delta_m->lambda, N_m/S=O(1/m), and consequently
+  N_m mu_0->-lambda, N_m mu_1->lambda,
+  N_m Var_theta(ell)->2lambda,
+  N_m E_theta|ell-mu_theta|^3->0.
+The last numerator divided by (N_m Var_theta)^{3/2} also tends to zero,
+since its denominator tends to (2lambda)^{3/2}>0. This proves Lyapunov's
+condition, including the denominator implicit in the text. Thus the
+full log likelihood converges under the two hypotheses to
+  Normal(-lambda,2lambda), Normal(+lambda,2lambda).
+
+The exact Neyman-Pearson TV identity is
+  d(P_1,P_0)=Pr_1(log LR>0)-Pr_0(log LR>0).
+Ties contribute zero, and zero is a continuity point of the limiting
+normals. Therefore
+  q_lambda=lim d(P_1,P_0)=2Phi(sqrt(lambda/2))-1,
+  lim full equal-prior error=Phi(-sqrt(lambda/2)).
+For k_m=o(m), the compressed distance tends uniformly to zero and its
+optimal equal-prior error tends to 1/2. These are exactly the claimed
+limits. A further consistency check is
+  F(rho,sigma)^{N_m}->exp(-lambda/4),
+obtained from 1-f(a)=a^2/8+O(a^4); the proof's fidelity lower testing
+bound is deliberately weaker than the exact TV limit.
+
+The binary reverse deficiency can be sharpened to an EXACT limit. Define
+  delta_m=inf_K max_{theta=0,1} d(K Q_theta,P_theta).
+The lower bound already proved and the constant-output channel preparing
+M_m=(P_0+P_1)/2 show
+  [d(P_1,P_0)-d(Q_1,Q_0)]_+/2<=delta_m<=d(P_1,P_0)/2.
+Hence, uniformly over the admitted forward encoders with k_m=o(m),
+  lim delta_m=q_lambda/2=Phi(sqrt(lambda/2))-1/2>0.
+This uses an arbitrary collective reverse and needs no reference constraint.
+It is stronger than the proof's lower bound, not a correction to it.
+
+For an asymptotic target epsilon<q_lambda/2, a sequence achieving reverse
+error at most epsilon must satisfy the quantitative lower dimension bound
+  liminf k_m/m >= (q_lambda-2epsilon)^2/(16lambda)>0.
+Dimension 2m gives zero reverse error, proving the stated Theta(m) order.
+Restriction to the pair u=0,1 also proves the claimed lower bound for a
+single reverse channel serving u=-1,0,1. The EXACT binary deficiency limit
+above is not asserted to be the exact three-state deficiency.
+
+8. Precise physical scope and non-blocking clarifications
+
+This proves a lower bound for finite-dimensional faithful commuting ER
+states with BOTH marginals fixed, the actual partial-trace loss and its
+ordinary Petz return, arbitrary quantum environment-only encoders, product
+forward channels over copies, and unrestricted common collective reverse
+channels. The retained qubit is preserved. The lower-bound dimension k
+counts all accessible environment output degrees of freedom, including
+any stored classical outcome. Output support rank r<=k suffices.
+
+It does not establish a lower bound for collective forward compression,
+adaptive forward encoders with memory, encoders given joint access to ER,
+or a free uncounted side channel carrying E-dependent information. It also
+does not settle the separate strictly-above-six class mentioned by the
+author, or establish that additional original-problem hypotheses hold
+without specifying them. The scalar u family is embedded in actual
+two-marginal physical states; this alone is not a proof of a higher-rank
+multivariate obstruction under extra geometric assumptions. These are
+scope boundaries, consistent with the author's explicit caveat.
+
+For a polished theorem statement, explicitly write m->infinity, root
+fidelity, T tensor id_R, total accessible output dimension, and the
+definition of reverse deficiency above. The manuscript already uses the
+correct interpretation; these are clarity improvements, not blockers.
+
+9. Pinned library reuse and executable evidence
+
+Read at the stipulated SHA:
+  D5/S3/TotalVariation/Bhattacharyya.lean
+  Git blob 4f1ad914390eec6877b8274e6f4b428a61351da5
+The definition bhattacharyya is sum_i sqrt(p_i q_i) for finite REAL mass
+functions. total_variation_sq_le_one_sub_bhattacharyya_sq assumes both
+functions nonnegative and normalized and proves TV^2<=1-affinity^2.
+This is the advertised finite classical comparison, not a quantum
+fidelity variational theorem.
+
+  D5/S3/Quantum/Information/SLDSpectralEnergy.lean
+  Git blob 575f8c85cab68e9de0f709b9c9c20da938a5dbae
+diagonal_energy proves the spectral sum assuming a Hermitian solution
+of the SLD equation; spectral_energy identifies (L rho L).trace.re with
+spectralQFI for PSD rho, Hermitian L, and L rho+rho L=2B.
+It does not by itself supply the POVM characterization. Section 3 above
+derives that missing intermediate identification. The author's library
+reuse description is accurate and does not claim the new theorem has
+already been formalized. No Lean was invoked in this review. Fuchs-Caves,
+quantum Fuchs-van de Graaf, and classical Lyapunov remain standard external
+inputs, as explicitly declared in proof.txt.
+
+Replay:
+  /opt/homebrew/bin/python3.12 -B audit_check.py
+Run from this attempt directory. It writes only stdout. check-output.json
+preserves the actual successful result from Python 3.12.13.
+
+The matrix example has ambient k=3, common support r=2, m=3, S=84:
+  omega=[[589/1050,-16/525],[-16/525,461/1050]] direct-sum 0,
+  X=[[-23/700,-23/350],[-23/350,23/700]] direct-sum 0,
+  [omega,X]_01=-184/18375 !=0,
+  J_SLD=529/24500.
+It uses six exact rational pure-state tau_ie. Positivity, trace, the
+support order bounds, rational SLD equation, exact SLD energy, effect
+bounds for several POVMs, and measured FI<=SLD FI are checked by Fraction
+arithmetic. Nested square-root rational intervals with 256 bits certify
+the physical fidelity gap, approximately 0.0027176828052016327, and the
+4r/S upper bound. An explicit chosen projective POVM has affinity strictly
+larger than quantum fidelity, demonstrating why the universal quantifier
+in section 4 is necessary. The one-outcome POVM has affinity one and FI
+zero while the quantum gap and information are both strictly positive.
+
+Exact rational likelihood-ratio convolution additionally checks finite
+tensor TV, the likelihood-threshold identity, the fidelity upper testing
+bound, and midpoint reverse error=TV/2 at (m,N)=(1,7),(2,19),(3,6).
+The resulting TVs are approximately 0.52984619140625, 0.5237491732587599,
+and 0.18576188066243582, respectively. Decimal(240) logarithm checks at
+m=1,2,3,4,8,16,32,64,128 verify the finite scalar bounds and display the
+moment convergence for lambda=1. At m=128 the total means are about
+-1.0010399517 and 1, variances 2.0048222127 and 1.9985276960, and
+Lyapunov ratios 0.00733215 and 0.00573519. Decimal checks are high-precision
+finite checks, not exact transcendental certificates or a substitute for
+the uniform analytic limit proof in section 7.
+
+Terminal disposition
+  APPROVE within the stated scope. Essential corrections: none.
+  Exact binary reverse deficiency and explicit proof details supplied.
+  All worker evidence is preserved in this attempt directory. No worktree
+  or external temporary material was created. No background job remains.
