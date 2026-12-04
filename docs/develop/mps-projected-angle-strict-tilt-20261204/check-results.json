@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "arithmetic": "exact rational arithmetic; no floating point",
+  "source_revision": "b223ffd66948b78d89859f41b36f941ae2ca4885",
+  "scope": "Finite corroboration only; uniform physical results have analytic proofs.",
+  "original_fixture": {
+    "executed_segment_sha256": "a868731322177c828a28f073f4f93c9faba4eb35e209cf61253dd4e71a75e1f3",
+    "all_original_assertions_passed": true,
+    "agrees_with_original_verification": true,
+    "plane_cosine_squared": [
+      "223466843901612/223466851793111",
+      "976590125195364/976590160348405"
+    ],
+    "floor_Q": "6159411336359991556/5709779102761860323521",
+    "upper_bound": "9/2450"
+  },
+  "supplemental": {
+    "projected_support_containments": true,
+    "projected_angle_squared": "9/25",
+    "A_C_noncommuting": true,
+    "all_three_bounds_separately": {
+      "rank": "9/2450",
+      "one_trace": "9/1250",
+      "two_trace": "189/1250"
+    },
+    "unequal_endpoint_masses": {
+      "null": [
+        "1/5",
+        "4/5"
+      ],
+      "alternative": [
+        "2/3",
+        "1/3"
+      ],
+      "common_q": "1/7",
+      "floor": "9768023630613631712416852837300796694/6715727344506526385449506707372132894645",
+      "bounds": {
+        "rank": "9/1225",
+        "one_trace": "9/1250",
+        "two_trace": "189/1250"
+      }
+    },
+    "weaker_original_support_overlap_does_not_imply_projected_angle": true
+  },
+  "count_fixtures": {
+    "separate_audit_approval_retained": true,
+    "inclusive_integer_bernoulli_tail_cases": 8,
+    "tilted_entropy_ratio_identities": [
+      {
+        "power": 1,
+        "partition": "240521108949383/244720458984375",
+        "minimizer": "6299025052488/240521108949383"
+      },
+      {
+        "power": 2,
+        "partition": "1190007494641939/1223602294921875",
+        "minimizer": "18897075157464/1190007494641939"
+      }
+    ],
+    "exact_positive_axis_integral_cases": 12,
+    "scope": "Abstract finite fixtures; no numerical identification of physical E or kappa."
+  },
+  "canonical_read_only": {
+    "pinned_sha256": "3de16b14b37a8bcf5d15268e5b7bc70723694d1cc9e40c95969dc16acd4454a7",
+    "pinned_bytes": 248968,
+    "current_source_sha256": "3de16b14b37a8bcf5d15268e5b7bc70723694d1cc9e40c95969dc16acd4454a7",
+    "current_equals_pin": true
+  },
+  "append_preservation": {
+    "append_sha256": "e32e33c1fd461bcbe59364568a4bf9dc4b3cd907402cc179155458972ffef5d6",
+    "append_bytes": 26105,
+    "original_prefix_bytes_preserved": 248968,
+    "combined_sha256": "6418941def6ddfd5e8e59be260ac418127cc2195cd38ee6beea17caa2ff59567",
+    "combined_lines": 2851,
+    "old_anchor_and_new_anchor_present": true,
+    "method": "Exact byte-prefix preservation; no native atomizer or ledger execution."
+  },
+  "archived_inputs_unchanged": true,
+  "checker_sha256": "c3f73ec50cfc77558b1a2bd3027e5419c45412416732b08c40fb550238237739"
+}

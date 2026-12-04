@@ -1,0 +1,40 @@
+{
+  "source_revision": "b223ffd66948b78d89859f41b36f941ae2ca4885",
+  "canonical_path": "docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+  "canonical_sha256": "3de16b14b37a8bcf5d15268e5b7bc70723694d1cc9e40c95969dc16acd4454a7",
+  "files": {
+    "proof.txt": "ddb3630d3f9e12329c9228dfb2edb58c57a5933b50b8f20d5c80d06ccba563ae",
+    "audit.txt": "288f8586595b713ec456135119e525b1411e1f3dd90fd2ba3bdba21c566a7009",
+    "oracle-audit.txt": "0f2e173376f6ee7bfef00860d12cb490b8e9c02c1c6e5bff4eb2a1d396b49945",
+    "verify-original.py": "03830e2eb3a5943ce165420bdaef59d7badf5d242df7abec59d61a5279feff2c",
+    "verification-original.json": "56f03f392a2e8058ee7d8b7041d7583e7a37e7097fa2e3ec9266e8d5158da8d7",
+    "independent-replay.json": "34132aeda682ccd8e52af41ed314afa59c68b21a686edaf8da7c4a6e4e0d66c0",
+    "independent-replay-record.json": "278ca154ab6de0d177bcf61f63f4e0661475f7ea43184850bf0292011bf4005c",
+    "count-resolved-envelope.txt": "33637ee51e1b042e891bb4240b0a8f159e76043761bf31e03e99d4edf4da1eba",
+    "count-audit.txt": "b43f946b593cf7a8fa98be87f6a27ba0ee18a90eeaa22bbacbb564e411d686ed"
+  },
+  "original_locations": {
+    "proof.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/proof.txt",
+    "audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/independent/audit.txt",
+    "oracle-audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/oracle-audit.txt",
+    "verify-original.py": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/verify.py",
+    "verification-original.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/verification.json",
+    "independent-replay.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/independent/exact-fixture-replay.json",
+    "independent-replay-record.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/independent/replay-record.json",
+    "count-resolved-envelope.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/count-resolved-envelope.txt",
+    "count-audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/independent-count/audit.txt"
+  },
+  "original_author_runner_paths_are_provenance_only": true,
+  "review_scope": {
+    "codex": "Approves physical geometry, original-spectrum bounds, exact finite supply, strict extension, and actual grouped POVM after direct pinned-source checks.",
+    "pro": "Checks algebra and exponents; physical source premises remained conditional because local files were inaccessible to that audit.",
+    "count": "Independent symbolic APPROVE conditional on the separately audited projected-image lemma; full-energy citation, exponent comparison, closed endpoints and N=0 clarifications incorporated in the append."
+  },
+  "reproduce": {
+    "portable_finite_checks": "python3 check.py",
+    "staged_pin_and_prefix_check": "python3 companion/check.py --source-repo /Users/macstudio/omega/trureturing-source-theories --append theory-append.txt",
+    "dependencies": "Python 3 standard library only; local Git object required only for --source-repo",
+    "output": "check-results.json beside check.py by default; --output may choose another path",
+    "original_verifier": "verify-original.py is preserved byte-for-byte as evidence; check.py executes its exact arithmetic/operator segment and supplements it without running its machine-specific I/O."
+  }
+}

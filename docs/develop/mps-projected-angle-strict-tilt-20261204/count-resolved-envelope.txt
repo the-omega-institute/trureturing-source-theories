@@ -1,0 +1,47 @@
+The exact count envelope for the physical two-sided MPS Gram floor
+
+This strengthens the four-bin bound in proof.txt, assuming its projected-class principal-angle lemma. Use the same actual continuous mixtures, original endpoint sectors, common q and seven-edge projection, and the same p and 0<kappa<1 from canonical §36. Put N=sum_b floor(ell_b/7), eta=T−7N in [0,6B], and D_T=9^B binom(T+8,8). Write
+  a=−2 log(kappa)/7,
+  g(v)=a v for v∈[0,1],
+  d(v)=D_Ber(v||p)/7 for v∈[0,p], and d(v)=0 for v∈[p,1].
+Let F(q) be the original regularized squared overlap array energy.
+
+1. Actual count and denominator
+
+For N>0 use the orthogonal virtual projections R_j on exactly j informative outcomes, j=0,...,N. This is an identity partition of the original graph endpoint sectors. The proof.txt projected-class lemma gives class angle <=kappa^j and for v=j/N,
+  F_{R_j}(q) <= kappa^(2j) min{q² D_T/4, exp(−14N d(v))}.
+The second term follows by applying the marked-transfer Chernoff inequality to P(X<=j) for j<=pN. Its inclusion of equality is valid directly: on X<=j and 0<xi<1, xi^X>=xi^j, so P(X<=j)<=xi^(−j) E xi^X. The optimizing tilt or its limit at j=0 gives the stated closed-bin bound. For j>=pN use the trivial trace upper 1. This derives the tail separately for each physical mixture with original block normalization. The weighted array denominators always use the original eigenvalues lambda_i+mu_j+q. There is no measurement or substitution of the compressed state.
+
+The Hilbert–Schmidt triangle inequality after the coherent identity split gives sqrt(F(q))<=sum_j sqrt(F_{R_j}(q)). For q=exp(−sT), define
+  L(s)= min_(0<=v<=1) [g(v)+max(2s,2d(v))].
+Since kappa^(2j)=exp[−(T−eta)g(v)], each bound is at most max(1,D_T/4) exp(H eta) exp(−T L(s)) with H=a+2d(0). Indeed the two upper bounds have exponents g+2s and g+2d with exact positive eta losses at most H eta. Thus
+  F(exp(−sT)) <= (N+1)^2 max(1,D_T/4) exp(H eta) exp(−T L(s)).     (E1)
+When N=0 the original rank bound F<=q²D_T/4 suffices in (E1), because eta=T and L(s)<=2s+a by testing v=1. For B=o(T) the prefactor costs O(B+log(T+1)). This controls the full actual count spectrum for any real s>=0 and arbitrary two continuous priors.
+
+2. Exact analytic evaluation of the bound
+
+For s>=d(0), d(v)<=s for every v, so L(s)=2s by v=0. For 0<=s<d(0), let v_s∈(0,p] be the unique solution d(v_s)=s. At v>=v_s the minimum is g(v_s)+2s since g is increasing. At v<=v_s the expression is g(v)+2d(v), with the same value at the joining point. Thus
+  L(s) = min_(0<=v<=v_s) [g(v)+2d(v)].
+The unique unconstrained minimizer on [0,p] is
+  v_1=p kappa/(1−p+p kappa),
+  C_1=−(2/7) log(1−p+p kappa),
+as follows by setting the derivative of g+2d to zero or by completing the binary relative entropy to its tilted Bernoulli law. Therefore
+  L(s)=C_1                 if 0<=s<=d(v_1),
+  L(s)=g(v_s)+2s           if d(v_1)<=s<=d(0),
+  L(s)=2s                  if s>=d(0).
+In particular (E1) gives the desired E_pair(h)+s wherever L(s)>=E_pair(h)+s. It uses severity of all marked count strata. The finite four-bin bound is recovered by replacing g with its left-end lower bound and d with its right-end lower bound on each corresponding bin. The exact minimum is at least the lower bound from any such fixed finite partition, and for a fixed nondegenerate bin covering the interior minimizer the loss in at least one factor is strict.
+
+To see the sufficient all-s criterion, minimize L(s)−s for s>=0. On [0,d(v_1)] it decreases. On [d(v_1),d(0)] its values are g(v_s)+d(v_s), with v_s ranging over [0,v_1]. The minimum is the second tilted rate
+  v_2=p kappa²/(1−p+p kappa²),
+  C_2=−(1/7) log(1−p+p kappa²).
+This follows by completing the binary entropy for the full tilt. For s>=d(0), L(s)−s=s and no value is smaller. Thus C_2>=E_pair(h) implies the full desired floor for every s>=0 on the physical supply with B=o(T). When C_2<E_pair(h), the exact location of the rate certified by this bound is given by the formula above. No claim here compares the numerical physical E_pair(h) to C_2 for all h.
+
+3. Direct energy integration with the actual collective measurement
+
+For each count j set tau_j=exp[−7N d(j/N)]. The exact integral
+  integral_0^infinity min{q² D_T/4, tau_j²} dq/q² = sqrt(D_T) tau_j
+follows by splitting at q=2 tau_j/sqrt(D_T). The Hilbert space of weighted arrays with the measure dq/q² satisfies Minkowski's inequality on the finite coherent sum. Using the definition of full energy K in canonical (16.1) yields
+  sqrt(K)<= sum_j kappa^j D_T^(1/4) tau_j^(1/2).
+Each squared term is at most sqrt(D_T) exp[eta(a+d(0))] exp(−T C_2) by the same tilted minimization. Thus
+  K <= (N+1)^2 sqrt(D_T) exp[eta(a+d(0))] exp(−T C_2)
+when N>0. This uses the exact original-energy integral and therefore feeds the same grouped square-root POVM and Haar comparison under their existing hypotheses. Where the earlier four-bin/endpoint comparison gives a better exponent one can retain that stronger bound. No assertion is made that this sufficient certificate settles the full physical intermediate band for every h.

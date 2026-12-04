@@ -1,0 +1,99 @@
+Preliminary verdict: the central operator lemma is plausible; the strict-extension argument has a specific point that needs verificationThe strongest part of the proposed result is the coherent, angle-weighted estimate (4). Its trace-product term, rank term, and middle term are mathematically compatible with noncommuting positive operators. In particular, the middle-term argument does not require  $A,C,R$  to commute: the relevant identity is
+$$\sum_j|\langle Ra_i,Rb_j\rangle|^2
+=\langle Ra_i,RP_CR\,Ra_i\rangle
+\leq \|L_hRa_i\|^2.$$
+This is the right way to exploit the projected image-space angle, rather than applying two previously separate overlap estimates.However, there is an important distinction between proving (4) abstractly and establishing its hypotheses for the actual physical MPS experiment. The latter requires the precise orthogonal-coordinate construction and its compatibility with the original endpoint-sector decomposition. I would not accept the full strict-extension theorem solely from the supplied derivation without checking that construction against the pinned source.1. Audit of the angle-weighted spectral lemma (4)Algebraically correctLet
+$$X=RAR,\qquad Y=RCR.$$
+The assumptions imply
+$$\operatorname{ran}X\subseteq L_0,\qquad
+\operatorname{ran}Y\subseteq L_h,
+\qquad \|L_0L_h\|\leq\epsilon.$$
+For positive operators supported on these subspaces,
+$$\begin{aligned}
+\operatorname{Tr}(XY)
+&=\operatorname{Tr}(XL_0L_hY)\\
+&\leq \epsilon^2\operatorname{Tr}(X)
+                    \operatorname{Tr}(Y).
+\end{aligned}$$
+This establishes the new trace-product estimate without requiring commutativity.The three bounds in (4) also check out:BoundArgumentVerdict $q^2r_*/4$ Hilbert–Schmidt norm of  $P_ARP_C$ Correct $q\min(a_R,c_R)/4$  $RP_CR\leq L_h$ , followed by the angle boundCorrect $a_Rc_R$ Positive trace-product estimateCorrectIn particular, the middle bound follows from
+$$RP_CR\leq L_h$$
+because  $R\operatorname{ran}(C)\subseteq L_h$ , and  $RP_CR$  is a positive contraction.For each eigenvector  $a_i$ ,
+$$\begin{aligned}
+\sum_j|\langle Ra_i,Rb_j\rangle|^2
+&=\langle Ra_i,RP_CR\,Ra_i\rangle\\
+&\leq \|L_hRa_i\|^2\\
+&\leq\epsilon^2\|Ra_i\|^2.
+\end{aligned}$$
+The last inequality uses  $Ra_i\in L_0$ .This argument is valid with kernels, repeated eigenvalues, and complex Hilbert spaces. It does not introduce a compressed-state denominator.Important: This is a genuine improvement over separately applying the old trace and angle bounds. The common  $\epsilon^2$  survives in the low-trace regime.2. The principal-angle construction (3)Critical geometric verificationThe proposed construction has the right abstract structure.For the intersection scheme, writing
+$$I=S_0\cap S_h,$$
+we have the orthogonal decompositions
+$$S_\delta=I\oplus(S_\delta\cap I^\perp).$$
+Thus the informative spaces have angle controlled by  $k(h)$ , while the common intersection contributes no more than one.For the plane scheme, retaining each witness plane as a separate orthogonal outcome is essential. Replacing the separate outcomes with their combined span could destroy the claimed angle estimate.There are three conditions that must hold in the actual source construction:The witness-plane decomposition must be a common orthogonal decomposition for both hypotheses.The closure-dependent line estimates must hold for the entire projected class images, not just the selected witness vectors.The cut-coordinate decomposition must remain orthogonal after taking the closed spans of the continuous-prior fixed-frame vectors.The third condition is particularly important. It is not enough that individual path vectors have the claimed tensor-product structure. The orthogonal decomposition must survive the span operation and prior integration.If these conditions hold, the direct-sum argument is sound: the norm of the product of two block-diagonal projections is the supremum of the corresponding block norms.The shared-frame restriction does not hurt containment. Enlarging the fixed-frame spans to the full tensor-product class spaces is legitimate.However, I cannot independently certify these three geometric conditions against the pinned Theory sections from the material supplied here. The referenced /Users/macstudio/... files and sibling proof files are not attached or accessible through the supplied source material. I will not represent them as having been inspected.Exact verification needed: establish the orthogonal direct-sum identities for both class spaces, with the same cut and outcome coordinate labels, before taking continuous-prior closures. This is the critical premise of the new theorem.3. Original mixture denominators and endpoint massesCorrect, conditional on (3)The proof correctly keeps the original eigenvalues:
+$$x_{ij}=\lambda_i+\mu_j.$$
+It does not replace these by eigenvalues of  $RAR$  or  $RCR$ .Likewise,
+$$a_R=\operatorname{Tr}(AR),\qquad
+c_R=\operatorname{Tr}(CR)$$
+are the actual original mixture masses in the projected outcome.The tail bounds must apply separately to the two original trace-one mixtures. If they do, then
+$$\sum_z a_{R,z}c_{R,z}
+\leq
+\left(\sum_z a_{R,z}\right)
+\left(\sum_z c_{R,z}\right).$$
+This is the correct inequality for summing over endpoint sectors. No normalization by individual sector masses is needed.The argument also correctly retains the original endpoint masses in the final spectral overlap array.I find no denominator or missing-sector-mass error in (4)–(6).4. Four-projection coherenceCorrectThe four ranges are disjoint and exhaustive, including the  $N=0$  convention.The lower-tail bounds have the appropriate directions:
+$$\begin{array}{c|c}
+\text{Projection}&\text{Available tail bound}\\ \hline
+R_0&\Pr(X<\alpha N)\\
+R_1&\Pr(X<\beta N)\\
+R_2&\Pr(X<\chi N)\\
+R_3&\text{Rank bound}
+\end{array}$$
+The informative counts give, respectively,
+$$1,\quad \kappa^{\alpha N},\quad
+\kappa^{\beta N},\quad \kappa^{\chi N}.$$
+The use of the weighted Hilbert-space triangle inequality is important:
+$$\sqrt{F_S(q)}
+\leq \sum_{\ell=0}^3\sqrt{F_{R_\ell}(q)}.$$
+This bounds the original coherent overlap array. It does not discard off-diagonal terms by replacing the experiment with a pinched mixture.The resulting (6) follows, provided (3) holds for each of the four virtual projections.Original rank and trace issueThe stated rank overhead
+$$D_T=9^B\binom{T+8}{8}$$
+is a valid upper bound if the endpoint-sector decomposition has at most  $9^B$  sector labels and the frame dependence within each sector is determined by nine aggregate directed-edge counts.The reason is that the number of nonnegative nine-component count vectors with total at most  $T$  is
+$$\binom{T+8}{8}.$$
+This is a span bound, not a measurement or a claim that the continuous frame prior is discrete.I would nevertheless require the source to establish explicitly that the endpoint-sector multiplicity is indeed at most  $9^B$ . It cannot be inferred merely from the number of edge types.5. Exponents and the strict intervalAll displayed exponent comparisons check outThe conversion
+$$7N=T-\eta,\qquad 0\leq\eta\leq6B$$
+is handled correctly.Squaring (6) gives the four rates
+$$\begin{aligned}
+R_0&=2d(\alpha),\\
+R_1&=g(\alpha)+2d(\beta),\\
+R_2&=g(\beta)+2d(\chi),\\
+R_3(s)&=2s+g(\chi).
+\end{aligned}$$
+The factor  $12+D_T$  is also correct: three terms receive a factor of four, and the rank term contributes  $D_T$ .Now use the optimized boundary:
+$$2d(\beta)=E+s_*,
+\qquad g(\beta)=E-s_*.$$
+Since  $d$  is strictly decreasing on  $(0,p)$ , the unique
+$$\tau\in(\beta,p),\qquad d(\tau)=s_*$$
+exists.The choices
+$$\alpha=\frac{\beta}{2},\qquad
+\chi=\frac{\beta+\tau}{2}$$
+give all four positive margins.In particular,
+$$R_2-(E+s_*)=2[d(\chi)-s_*]>0,$$
+and
+$$R_3(s)-(E+s)
+=s-s_*+G.$$
+For
+$$s\in[s_*-\delta_h,s_*],$$
+the latter is at least  $G/2$ .Thus (12)–(14) are consistent. There is no hidden loss of exponent from the four-term square, the finite  $B$  correction, or the strict endpoint inequalities.Also,
+$$\log D_T=O(B+\log(T+1)),$$
+so the asserted overhead is subexponential whenever  $B=o(T)$ .The strict improvement is real at the level of this conditional bound.6. The cumulative floorThe convention  $x_{ij}\leq q$  is handled correctly.Indeed, whenever  $x_{ij}\leq q$ ,
+$$\frac{q^2}{(x_{ij}+q)^2}\geq\frac14.$$
+Therefore
+$$W_S(q)\leq4F_S(q).$$
+There is no endpoint-equality problem, and the same exponential rate transfers to the cumulative floor.7. The grouped square-root POVM consequenceThe integration identity used in section 6 is exact:
+$$\int_0^\infty
+\frac{\min\{R,H_1q^2\}}{q^2}\,dq
+=2\sqrt{RH_1}.$$
+Consequently, if the stated estimates for  $L,R,H_1,U$  are established, the exponent
+$$\min\left\{
+E,\frac{2E+c_h-s_*+G}{2}
+\right\}$$
+is the correct result of the integration.The claimed improvement when the old guarantee is below  $E$  follows because  $G>0$ .There are two qualifications:The application below  $e^{-s_*T}$  depends on the precise section-36 bound and its integration convention.The physical binary POVM and the Haar Loewner comparison require the exact hypotheses of Proposition 14.1. They cannot be certified just from the abstract spectral inequality.I therefore regard (16) as a correct conditional consequence, not as independently verified physical-measurement acceptance.8. Final verdictConditional mathematical acceptanceComponentAssessmentAngle-weighted spectral lemma (4)AcceptOriginal mixture denominatorsAcceptFour-projection coherent transfer (6)Accept, conditional on (3)Rank and finite- $B$  overheadAccept, conditional on endpoint-sector countStrict extension (9)–(15)Accept, conditional on geometric and source hypothesesCumulative floorAcceptGrouped physical POVM consequence (16)ConditionalI have not found an algebraic counterexample or an exponent error in the new derivation. The genuinely new mechanism is the angle-weighted trace-product estimate combined with the four virtual projections. It is not merely a rephrasing of the optimized two-tail argument.The principal unresolved acceptance issue is the physical realization of (3), followed by the exact rank-sector and Proposition 14.1 source checks. Those are foundational hypotheses, not cosmetic documentation.Scope that must remain explicitEven if all those checks pass, the result establishes only a strict interval
+$$\boxed{\max\{c_h,s_*-\delta_h\}<s<s_*}$$
+when  $c_h<s_*$ .It does not establish:Closure of the entire residual interval.Equality of the continuum minimax exponent with  $E_{\rm pair}(h)$ .A physical obstruction to further coherent improvement.A measurement-independent converse for the larger interval.My recommendation: retain this as a promising new strict-extension theorem, but mark it conditional pending independent geometric verification of the projected endpoint spaces. Do not yet label the actual physical MPS result fully audited or accepted.The most valuable next audit is a line-by-line verification of the common orthogonal coordinate decomposition proving (3), including the original endpoint-sector multiplicities. That single check decides whether the new operator lemma genuinely transfers to the claimed physical experiment.

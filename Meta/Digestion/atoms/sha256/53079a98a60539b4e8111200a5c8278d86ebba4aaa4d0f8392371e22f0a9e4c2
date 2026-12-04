@@ -1,0 +1,32 @@
+**Lemma 37.1 (Physical cut-sector projected spans).** Let $R$ select any collection of the internal cut tuples and orthogonal local outcome patterns, all having at least $vN$ informative positions, with $v\ge0$. There are orthogonal class projections $L_0,L_h\le R$ such that both support containments and the projected-space angle hold:
+
+$$
+ R\operatorname{ran}A\subseteq\operatorname{ran}L_0,\qquad
+ R\operatorname{ran}C\subseteq\operatorname{ran}L_h,\qquad
+ \|L_0L_h\|\le\kappa^{vN}.
+\tag{37.2}
+$$
+
+*Proof.* In a true block $\ell=7n+r$, let $c_0=j,c_1,\ldots,c_n$ be the seven-edge cut vertices and $i$ the final endpoint. In its fixed-cut coordinate space the original physical vector is the tensor product of the normalized seven-edge bridges and the normalized remainder, multiplied by
+
+$$
+ \left[\frac13\prod_{t=0}^{n-1}(M^7)_{c_{t+1},c_t}
+                         (M^r)_{i,c_n}\right]^{1/2}.
+\tag{37.3}
+$$
+
+For $r=0$, use the identity transition and a unit remainder; incompatible cut tuples have zero coefficient. Thus the squared coefficients are the actual Markov cut law, with exactly one factor $1/3$ per true block. Distinct cut tuples are orthogonal physical word spaces. Local projections preserve their bridge endpoints, so their outcome patterns are orthogonal within every original endpoint tuple as well.
+
+In a seven-edge bridge space let $S_0,S_h$ be the full local class spans, including both orientations. For the intersection scheme, $I=S_0\cap S_h$ is a subspace of both classes, so projection onto $I^\perp$ has image $S_\delta\cap I^\perp$ for closure $\delta$. The two informative image projectors have product norm at most the canonical $k(h)$; the common image in $I$ costs at most one.
+
+For the plane scheme, retain each orthogonal witness plane as a separate outcome, and its joint orthogonal complement as the noninformative outcome. In a plane with orthogonal witnesses $u,v$ of squared norms $S,V$, the identities in §§19, 35 and 36 give the projected bridge as a scalar multiple of
+
+$$
+ \frac{C_\delta}{S}u+\frac{1-C_\delta}{V}v,\qquad
+ C_\delta=\frac13+\frac{(1/75)^2(1+\delta)^2}{6(77/75)^2}.
+$$
+
+The entire projected class therefore lies on the fixed line orthogonal to $(1-C_\delta)u-C_\delta v$. For the two norm pairs $(11/5,20/3)$ and $(3,12)$, the two class lines have cosine at most $k_{\rm plane}(h)$. This is a statement about every projected class vector. The noninformative image can be enlarged to its full outcome range. Combining distinct planes into one informative outcome would not justify the asserted class angle.
+
+For each fixed cut tuple and outcome pattern, enlarge the projected class span to the tensor product of these local class images and the full remainder spaces. At $k$ informative positions, the product of the two tensor-product projectors has norm at most $\kappa^k$. Take orthogonal direct sums over the selected cuts and patterns. The norm is at most the largest block norm, hence at most $\kappa^{vN}$. Each fixed-frame physical vector, projected onto that coordinate, belongs to the indicated enlarged tensor product. Taking its linear span and then the support of either prior integral proves the respective containment in (37.2). The shared-frame constraint only restricts that span further. The coefficients (37.3) and the original endpoint masses stay in $A,C$. This proves the claim for both hypotheses separately and for all the stated priors. $\square$
+

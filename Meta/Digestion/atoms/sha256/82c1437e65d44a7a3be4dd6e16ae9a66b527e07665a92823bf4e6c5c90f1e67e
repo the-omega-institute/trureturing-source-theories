@@ -1,0 +1,47 @@
+**Theorem 38.1 (Explicit interval below the section-36 optimum).** Let $s_*$ be exactly the optimized threshold in Theorem 36.2, with (37.1). If $s_*>0$, put
+
+$$
+ \beta=\frac{E-s_*}{a_\kappa},\qquad
+ d(\tau)=s_*\quad(\beta<\tau<p),\qquad
+ \alpha=\frac\beta2,\qquad \chi=\frac{\beta+\tau}2.
+$$
+
+These choices are well-defined. Define the positive constants
+
+$$
+\begin{aligned}
+ G&=g(\chi)-g(\beta),\qquad
+ \delta_h=\min\{s_*/2,G/2\},\\
+ \gamma_0&=2[d(\alpha)-d(\beta)],\qquad
+ \gamma_1=g(\alpha),\qquad \gamma_2=2[d(\chi)-s_*],\\
+ \gamma_h&=\min\{\gamma_0,\gamma_1,\gamma_2,G/2\}>0.
+\end{aligned}
+\tag{38.1}
+$$
+
+For every finite supply and every $s\in[s_*-\delta_h,s_*]$, with $H$ as in Theorem 37.3,
+
+$$
+ F_{\mathcal S}(e^{-sT})\le(12+D_T)e^{\eta H}
+                  e^{-(E+s+\gamma_h)T}
+ \le(12+D_T)e^{6BH}e^{-(E+s+\gamma_h)T}.
+\tag{38.2}
+$$
+
+The same bound holds for $W_{\mathcal S}(e^{-sT})$ with an additional factor four. For $B=o(T)$ this strictly lowers the upper-end threshold. If the residual band $c_h<s_*$ is nonempty, the newly covered open interval
+
+$$
+ \max\{c_h,s_*-\delta_h\}<s<s_*
+\tag{38.3}
+$$
+
+is nonempty. No numerical comparison $c_h<s_*$ for a particular physical $h$ is required or asserted.
+
+*Proof.* Theorem 36.2 gives $0<s_*<E$, $0<\beta<p$, $2d(\beta)=E+s_*$ and $g(\beta)=E-s_*$. Hence $d(\beta)>s_*>0$. Strict decrease of $d$ to zero on $[0,p]$ gives the unique $\tau$, and all constants in (38.1) are positive. At $s=s_*$ the excesses of the first three rates in $J(s)$ over $E+s$ equal $\gamma_0,\gamma_1,\gamma_2$; decreasing $s$ increases these excesses. For the fourth rate,
+
+$$
+ 2s+g(\chi)-(E+s)=s-s_*+G\ge G-\delta_h\ge G/2.
+$$
+
+Equation (37.6) proves (38.2). Since $q^2/(x+q)^2\ge1/4$ whenever $x\le q$, including equality, $W_{\mathcal S}(q)\le4F_{\mathcal S}(q)$. Both entries in the maximum in (38.3) are strictly below $s_*$ when $c_h<s_*$. If $s_*=0$, §36 already covers every $s\ge0$ and no new positive-width interval is needed. $\square$
+

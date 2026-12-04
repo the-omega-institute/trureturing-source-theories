@@ -1,0 +1,4 @@
+## 39. The count-resolved coherent envelope
+
+Keep every hypothesis and original-spectrum convention of §37, including its projected class-space lemma. In this section only, extend $g(v)=a_\kappa v$ to $0\le v\le1$ and set $d(v)=0$ for $p\le v\le1$, keeping $d(v)=D_{\rm Ber}(v\|p)/7$ on $[0,p]$.
+
