@@ -1,0 +1,61 @@
+**Lemma 22.3 (One hard sequence for all frequencies and probes).**
+For every $s>0$ there are real $z_k\in\mathcal H_s$, $k\ge1$, and
+constants $b_s,C,c>0$ such that
+
+$$
+\|z_k\|_{L^2(\Sigma)}=b_sk^{-s},\qquad
+\sup_{\mu\in J}\bigl(\|A_\mu z_k\|_Y+
+                         \|\mathcal A_\mu z_k\|_Y\bigr)
+ \le Ce^{-ck}.
+\tag{22.7}
+$$
+
+They can be chosen before any measurement strategy or private seed.
+
+*Proof.* In $Q$ place $Lk$ disjoint bump supports per coordinate
+direction, with fixed sufficiently large integer $L$. Each bump is a
+translate and dilation of a fixed interior smooth bump to diameter
+$O(k^{-1})$, normalized in the actual surface measure. The real span
+$B_k$ has dimension $(Lk)^d>\binom{k+d-1}{d}$, the number of coordinate
+monomials of total degree less than $k$. Therefore its moment map
+has a nontrivial kernel. Choose $h_k$ in that kernel with $L^2$ norm
+one, so
+
+$$
+\int_\Sigma h_k(\theta)\theta^\alpha\,dS=0\quad(|\alpha|<k).
+\tag{22.8}
+$$
+
+These linear functionals include the chart density. The constant
+monomial gives exact mean zero, without an approximate correction.
+For every integer $q\ge0$, disjoint supports and derivative scaling
+show, uniformly over all coefficients,
+
+$$
+\Big\|\sum_j a_j\phi_{j,k}\Big\|_{H^q(\Sigma)}^2
+ \le C_q k^{2q}\sum_j|a_j|^2,
+\qquad \Big\|\sum_j a_j\phi_{j,k}\Big\|_2^2=\sum_j|a_j|^2.
+\tag{22.9}
+$$
+
+The surface density and all its needed derivatives are uniformly
+bounded on the fixed chart; the physical norm (21.43) is equivalent
+to these local integer norms. Given a real $s>0$, take an integer
+$q>s$ and interpolate with $L^2$ (or use the spectral norm directly):
+
+$$
+\|h_k\|_s\le\|h_k\|_0^{1-s/q}\|h_k\|_q^{s/q}
+ \le C_s k^s,\qquad z_k=(C_sk^s)^{-1}h_k.
+\tag{22.10}
+$$
+
+Choose $C_s\ge1$ once. Then $b_s=C_s^{-1}$ and the first claim follows.
+Pair (22.8) with the Taylor polynomial in (22.5). Cauchy–Schwarz on
+$Q$ bounds $\|h_k\|_1$, so the remaining integral is $O(e^{-ck})$
+uniformly in $x,y,\mu$. Integrating over $D\times N$ proves the
+$Y$ bound; the physical factor $r|\lambda_0-\mu|$ is bounded on $J$.
+The moment conditions, not any data-selected nullspace, choose the
+sequence, so it works simultaneously for all frequencies and probes.
+This proves fractional scaling without incorrectly adding nonlocal
+fractional seminorms over disjoint supports.
+

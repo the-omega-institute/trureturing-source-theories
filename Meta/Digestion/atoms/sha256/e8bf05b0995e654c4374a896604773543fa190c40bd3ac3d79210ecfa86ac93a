@@ -1,0 +1,30 @@
+### 22.5. Provenance and scope of the lower bounds
+
+The supplied source is
+`next-calderon-flux-rotation-20261204/conditional-stability-lower.txt`;
+its supplied review `oracle-stability.txt` passes the logarithmic
+mechanism and adaptive Gaussian transfer. That review asks for an
+explicit analytic boundary lemma and independently checked tangent
+realization: Lemmas 22.1–22.2 and Proposition 22.4 supply these.
+The exact-volume antecedents are §§20–21, especially Proposition
+21.1 and (21.4)–(21.14); no new realization theorem is attributed
+to the moment construction. Analytic elliptic boundary regularity,
+Sobolev interpolation, the Gaussian entropy chain rule, Pinsker's
+inequality and two-point testing are standard inputs. The supplied
+argument combines them for this cap-control experiment; no priority
+claim or attribution of this result to DKN is made.
+
+The data in Theorem 22.5 are full linearized kernels in the stated
+$L^2$ norm, not an unnormalized DN norm. Theorem 22.6 uses unit-norm
+probes and a fixed compact nonresonant frequency set; frequencies
+approaching poles or unbounded frequencies are outside its uniform
+constants. Every hard direction is exactly-volume realizable as a
+tangent, but this supplies no uniform finite-amplitude replacement
+of the linearized likelihood. The nonlinear bounded-relative-control
+barriers of Theorems 20.7 and 21.9 remain separate results. This
+appendix proves neither unrestricted nonlinear identification nor a
+nonlinear logarithmic minimax lower bound, and supplies no matching
+upper estimate. It is a complete mathematical prose lower-bound
+argument with the indicated standard analytic inputs, not a claim
+of Lean verification or external mathematical acceptance.
+

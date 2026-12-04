@@ -1,0 +1,87 @@
+**Lemma 22.2 (Uniform analytic row kernels on a compact frequency set).**
+Choose a sufficiently small closed coordinate cube $Q\Subset K^\circ$
+and a fixed larger boundary neighborhood separated from
+$\overline D\cup\overline N$. For every $\mu\in J$ and
+$(x,y)\in\overline D\times\overline N$, let
+
+$$
+\begin{aligned}
+f_{\mu,x,y}&=P_\mu(\cdot,x)P_\mu(\cdot,y),\\
+V_{\mu,x,y}&=L_{\kappa,D}^{-1}f_{\mu,x,y},&
+F_{\mu,x,y}&=-\partial_\nu V_{\mu,x,y}|_\Sigma.
+\tag{22.4}
+\end{aligned}
+$$
+
+There are $M,A,c,C>0$, independent of $\mu,x,y,k$, such that
+
+$$
+\begin{aligned}
+A_\mu h(x,y)&=\int_\Sigma hF_{\mu,x,y}\,dS,\\
+\sup_{\mu,x,y}\|\partial_\theta^\alpha F_{\mu,x,y}\|_{L^\infty(Q)}
+ &\le M A^{|\alpha|}|\alpha|!,\\
+\sup_{\mu,x,y}\|F_{\mu,x,y}-T_{\mu,x,y,k}\|_{L^\infty(Q)}
+ &\le Ce^{-ck},\qquad \deg T_{\mu,x,y,k}<k.
+\tag{22.5}
+\end{aligned}
+$$
+
+The kernel formula first applies to controls supported in this
+neighborhood, which is all that is needed below. The analogous
+bounded row formula on the whole separated cap defines a bounded
+extension $A_\mu:X_s\to Y$ for every $s>0$.
+
+*Proof.* The separated-source Poisson estimate, uniformly for $\mu\in J$,
+is $|P_\mu(X,x)|\le C_J\delta_B(X)|X-x|^{-n}$, with a harmless
+bounded smooth remainder absorbed in this estimate. Near $x$, the
+$y$ factor is $O(\delta_B(X))$, so the product is bounded by
+$C\delta_B(X)^2|X-x|^{-n}$, which is integrable uniformly in $x,y$.
+Near $y$ interchange the factors; away from both there is a uniform
+bound. Consequently $\sup_{\mu,x,y}\|f_{\mu,x,y}\|_{L^1(B)}<\infty$.
+
+For clarity, compactness and nonresonance are both used in the
+uniform Poisson estimate. If
+$\gamma_J=\operatorname{dist}(J,\operatorname{spec}(-\Delta_D))>0$,
+the spectral theorem gives
+$\sup_{\mu\in J}\|(-\Delta_D-\mu)^{-1}\|_{2\to2}\le\gamma_J^{-1}$.
+A boundary Green parametrix at the source, uniform for bounded $\mu$,
+leaves a smooth remainder controlled by this inverse. Local boundary
+estimates on fixed neighborhoods give the displayed Poisson bound
+and uniform off-source bounds. Equivalently one may use a reference
+parameter and the resolvent identity after removing the common
+source singularity. Merely applying an $L^2$ inverse bound directly
+to an unregularized boundary point source would not suffice.
+
+The positive Dirichlet Green function $G_\kappa$ and its symmetry give
+
+$$
+\begin{aligned}
+\|V_{\mu,x,y}\|_{L^1(B)}
+&\le\int_B T_\kappa(Y)|f_{\mu,x,y}(Y)|\,dY\le C,\\
+T_\kappa(Y)&=\int_B G_\kappa(X,Y)\,dX,\qquad
+\|T_\kappa\|_\infty<\infty.
+\tag{22.6}
+\end{aligned}
+$$
+
+This positivity is for $L_\kappa$, not for $-\Delta-\mu$ above its
+first eigenvalue. On the fixed cap collar, each Poisson factor has
+zero boundary trace, no source singularity and uniform off-source
+bounds. Analytic homogeneous Dirichlet regularity gives common
+factorial bounds there; the product satisfies (22.2) after enlarging
+its constants. Apply Lemma 22.1 to $V$ using (22.6) to obtain the
+second line of (22.5). Green's identity gives the first line,
+including the minus sign. One can first regularize the separated
+point sources and pass to the limit using the integrable bounds;
+all traces at the control cap are smooth. Covering the compact cap
+by finitely many such charts gives a uniform bounded row kernel on
+all of $K$, hence $\|A_\mu h\|_Y\le C\|h\|_{L^2(\Sigma)}$. This
+justifies the extension in (22.1) for every $s>0$.
+
+For the final line, expand at the center $\theta_0$ of $Q$. For the
+Taylor terms of degree $j$, the multinomial identity bounds their
+sum by $M(A\sum_i|\theta_i-\theta_{0,i}|)^j$. Choose $Q$ so that
+this parenthesis is at most a fixed $q_0<1$. Summing the tail gives
+$Mq_0^k/(1-q_0)$, proving (22.5). All collars and this cube are
+chosen once for the entire compact $J$.
+

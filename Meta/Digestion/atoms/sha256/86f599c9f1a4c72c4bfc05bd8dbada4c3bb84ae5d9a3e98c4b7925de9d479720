@@ -1,0 +1,28 @@
+### 22.1. Linearized experiment and the quantitative analytic input
+
+Put $d=n-1$, $L_\kappa=-\Delta+\kappa$, $\kappa=r\lambda_0$,
+$r=4/(n-2)$, and retain the positive gap $\lambda_1(B)+\kappa>0$
+from (21.1). Let $s>0$, with no embedding restriction on $s$, and set
+
+$$
+\begin{aligned}
+X_s&=\{h\in H^s(\Sigma;\mathbb R):\operatorname{supp}h\subset K,
+                                      \ \int_\Sigma h\,dS=0\},\\
+\mathcal H_s&=\{h\in X_s\cap C_c^\infty(K^\circ):\|h\|_s\le1\},\\
+Y&=L^2(D\times N,dS_xdS_y),\\
+A_\mu h(x,y)&=\int_B E_\kappa h(X)P_\mu(X,x)P_\mu(X,y)\,dX,\\
+\mathcal A_\mu h&=r(\lambda_0-\mu)A_\mu h.
+\tag{22.1}
+\end{aligned}
+$$
+
+Here $\|\cdot\|_s$ is the physical Sobolev norm (21.43); at $s=0$
+it is exactly $L^2(\Sigma,dS)$. For smooth $h$, (21.9) identifies
+$\mathcal A_\mu h$ with the actual scalar or flux derivative in
+its selected experiment. The unknown here is the boundary control
+$h$, not its interior extension $E_\kappa h$. Take a nonempty compact
+set $J\subset\mathbb R\setminus\operatorname{spec}(-\Delta_{B,D})$.
+A single allowed second frequency is the special case $J=\{\mu\}$.
+The estimates remain valid if $\lambda_0\in J$, where the physical
+multiplier vanishes; no lower bound on that multiplier is used.
+

@@ -1,0 +1,42 @@
+**Theorem 22.5 (No faster uniform modulus; deterministic and randomized risk).**
+Fix any $\mu\in J$. For all sufficiently small $\delta>0$, there is
+$z\in\mathcal H_s$ with
+
+$$
+\|\mathcal A_\mu z\|_Y\le\delta,\qquad
+\|z\|_2\ge c_s[\log(C/\delta)]^{-s}.
+\tag{22.12}
+$$
+
+The same assertion holds for $A_\mu$, and uniformly for the collection
+of kernels with data norm $\sup_{\mu\in J}\|\cdot\|_Y$.
+Consequently, a nondecreasing uniform $L^2$ modulus on the unit
+$H^s$ ball cannot be $o((\log(1/\delta))^{-s})$; in particular no
+positive-power Hölder modulus holds. For adversarial error of $Y$
+norm at most $\delta$, every reconstruction has worst-case $L^2$
+error at least $c_s[\log(C/\delta)]^{-s}$. Allowing randomization,
+its worst-case expected squared error is at least
+$c_s[\log(C/\delta)]^{-2s}$.
+
+*Proof.* Choose
+$k=\max\{1,\lceil c^{-1}\log(C/\delta)\rceil\}$ in (22.7), increasing
+$C$ if needed. Then both $0,z_k$ are admissible and (22.12) follows
+from $\|z_k\|_2=b_sk^{-s}$. This works for every sufficiently small
+$\delta$, not only a subsequence. The data modulus must majorize
+their separation at tolerance $\delta$ (if the actual distance is
+zero, uniqueness already fails). Since $\delta^\alpha$ is smaller
+than every inverse logarithmic power near zero, a Hölder bound is
+impossible. The single observation $y=\mathcal A_\mu z_k/2$ has
+allowed error for both alternatives. For deterministic outputs the
+triangle inequality gives half the signal separation as a worst-case
+error. For a randomized output $Z$ at this same observation,
+
+$$
+\mathbb E\|Z\|_2^2+\mathbb E\|Z-z_k\|_2^2
+ =2\mathbb E\|Z-z_k/2\|_2^2+\tfrac12\|z_k\|_2^2.
+\tag{22.13}
+$$
+
+The larger risk is at least $\|z_k\|_2^2/4$. All alternatives are
+smooth and enjoy Proposition 22.4's exact tangent realization.
+

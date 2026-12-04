@@ -1,0 +1,28 @@
+**Proposition 22.4 (Separately verified exact-volume antecedent).**
+Every $z_k$ in Lemma 22.3 is the boundary tangent of a positive smooth
+exact-volume conformal family with unchanged entire first-frequency
+block, in either selected convention, at zero patch scale.
+
+*Proof.* This is Proposition 21.1 with $\tau=0$, checked as follows.
+Use the same fixed cap bump $\chi_R$ and semilinear solution map:
+$\eta(t,u)=1+tz_k+u\chi_R$, $w=\mathcal W(\eta)$. The radial torsion
+solution satisfies
+$\vartheta_\kappa=-\partial_\nu T_\kappa>0$, and Green's identity gives
+$\int_B E_\kappa\eta=\vartheta_\kappa\int_\Sigma\eta$.
+Thus for $\Phi(t,u)=\int_B\mathcal W(\eta(t,u))^\ell dx$,
+
+$$
+\Phi(0,0)=|B|,\quad \partial_t\Phi(0,0)=0,\quad
+\partial_u\Phi(0,0)=\ell\vartheta_\kappa I_R>0.
+\tag{22.11}
+$$
+
+The implicit function theorem gives $u_k(t)=O_k(t^2)$ and exact volume.
+The boundary values on $D,N$ are both one. Positivity and the branch
+identity (21.7) then make the entire first-frequency block unchanged;
+$\dot w(0)=E_\kappa z_k$. Smoothness permits this argument in a fixed
+high Sobolev space even when the unit budget is only $H^s$, $s>0$.
+The admissible amplitude interval and quadratic constant may depend
+on $k$; no uniform finite-amplitude remainder is asserted. This
+verifies the antecedent left uninspected in the supplied Pro audit.
+

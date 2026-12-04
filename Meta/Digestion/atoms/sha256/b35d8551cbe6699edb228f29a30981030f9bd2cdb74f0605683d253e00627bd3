@@ -1,0 +1,47 @@
+**Lemma 22.1 (Quantitative local analytic Dirichlet estimate).**
+Fix nested boundary collars $U_1\Subset U_0$ in an analytic chart of
+the sphere, where compact containment is relative to $\overline B$,
+and shrink once more when taking boundary traces. Suppose
+$L_\kappa v=f$ on $U_0\cap B$, $v=0$ on $U_0\cap\Sigma$, and $v$
+is a locally smooth Dirichlet solution with finite $L^1$ norm.
+If, in the fixed analytic collar coordinates,
+
+$$
+\|\partial^\beta f\|_{L^\infty(U_0\cap B)}
+ \le H B_0^{|\beta|}|\beta|!\quad\text{for every }\beta,
+\tag{22.2}
+$$
+
+then on the smaller boundary chart, with coordinates $\theta$,
+
+$$
+\|\partial_\theta^\alpha(\partial_\nu v)\|_{L^\infty(U_1\cap\Sigma)}
+ \le C_0 A_0^{|\alpha|}|\alpha|!
+       (\|v\|_{L^1(U_0\cap B)}+H).
+\tag{22.3}
+$$
+
+The constants depend on the fixed collars, analytic chart and
+operator and on $B_0$, and are independent of $v,f,H,\alpha$.
+The $L^1$ term can instead be a norm on a fixed larger collar.
+
+*Proof.* This is the local quantitative analytic boundary regularity
+estimate for an elliptic operator with analytic coefficients, analytic
+right-hand side and homogeneous analytic Dirichlet data. Its usual
+version has $\|v\|_{L^2}$ on an intermediate collar in (22.3).
+Here is the reduction needed for this application. For an integer
+$q>n/2$, $L^1$ bounds a fixed negative Sobolev norm $H^{-q}$ by
+duality with $H^q\hookrightarrow L^\infty$. Local interior and
+homogeneous Dirichlet elliptic estimates on a finite sequence of
+nested collars raise this to an $L^2$ bound on the intermediate
+collar, controlled by $\|v\|_{L^1}+H$; only finitely many source
+norms are used. There are no artificial-edge conditions because the
+estimates are local and the collars are shrunk. Apply analytic
+Dirichlet regularity there: its factorial estimates for all derivatives
+of $v$ control one additional derivative for the normal trace.
+The resulting factor $(|\alpha|+1)!$ is absorbed by enlarging $A_0$.
+The analytic coefficients of the normal and of chart changes satisfy
+factorial bounds as well, giving (22.3). Thus the global $L^1$ estimate
+below supplies a local solution norm; analyticity comes from the
+analytic Dirichlet estimate, not from integrability alone.
+
