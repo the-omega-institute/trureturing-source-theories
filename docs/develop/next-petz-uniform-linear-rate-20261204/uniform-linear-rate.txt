@@ -1,0 +1,18 @@
+Uniformity up to the pure and diagonal directions
+
+The one-qubit Schur channel estimate in linear-rate.txt in fact holds uniformly over the entire fixed closed unit disk of c. For every M<infinity there is C_M with maximum half-trace error at most C_M b, simultaneously for 0<b<=1/4, all |c|<=1 and all integer m>=0 with m b<=M. The constant is independent of c,m,b. The target is independently distributed Pois(m b(1-|c|^2)) and a coherent state of amplitude sqrt(m b)c. The same hypothesis-independent Schur maps work for the whole disk at every fixed m,b. In particular they yield a linear bound for any finite subexperiment chosen from that disk, including varying parameter sequences, and both exact physical binary flag maps may be composed with them.
+
+Here are the details needed at the endpoints. Write d=1-|c|^2 and q=lambda_-. The relations q(1-q)=b(1-b)d and 0<=q<=b give, uniformly for b<=1/4,
+  q=b (1-b)d/(1-q),
+  |q-bd| <= 2 b^2 d.
+When q=0, the spin count is exactly zero and there is no thermal part. Otherwise the original binomial comparison uses the same first-moment bound E k<=C m b, and the same trace-norm errors O_M(b) for the count and O(b) for the thermal block.
+
+Let p be the squared small coordinate of the large eigenvector, namely p=(b-q)/(1-2q). Subtracting q(1-q) from b(1-b) gives the exact expression
+  p=b |c|^2 (1-b)/[(1-b-q)(1-2q)].
+The two denominator factors stay at least 1/2. Thus p=b|c|^2 (1+O(b)) uniformly, with exact zero at c=0. In addition p<=b by 0<=q<=b and b<=1/2. The square-root density-ratio estimate from linear-rate.txt uses only lp<=M, so is uniform as well. For c nonzero and m nonzero,
+  |sqrt(l p)-sqrt(m b)|c|| <= C |c| (m b^2+ k b)/sqrt(m b).
+The arithmetic follows by rationalizing, using the target modulus in the denominator and the relative estimate for p in the numerator. Here |c| multiplies the bound. At c=0 or m=0 the relevant state is vacuum or the empty tensor, respectively. Averaging over k gives O_M(b) as before. These bounds also prove the rate when the qubit input rank drops at |c|=1.
+
+At l=0 only the intermediate binomial and Poisson excitation vectors are vacuum. The final target with amplitude sqrt(m b)c still uses the displayed amplitude comparison. In the backward channel, read the count k, project onto the embedded oscillator subspace of levels 0 through l and apply the inverse isometry. Send its complement to a fixed spin state. Restore the maximally mixed multiplicity and undo the Schur transform. Send any count outside the physical Schur range to a fixed physical state. This CPTP channel is an exact left inverse on the tensor-power family.
+
+For the physical original binary experiment one can use the exact finite-copy flag removal in proof.txt §2: for each sign, one unitary on the qubit fixes M_eta and maps M_(+/- it) to M_it. This exact equivalence precedes the Schur approximation and covers varying eta,t whenever the physical binary objects are specified. In the degenerate case of two identical sign matrices use the identity. The grouped flag is exactly independent. Changing intensity x to ell within compact neighborhoods away from zero has uniform cost O(|x-ell|) over |c|<=1 by Poisson addition and coherent same-direction norm bounds. The model-specific strict Helstrom gap and fixed-parameter large-intensity exponent retain the scopes of decision-transfer.txt.

@@ -1,0 +1,12 @@
+## 252. Uniform linear Schur comparison on the closed parameter disk
+
+This increment strengthens the fixed-intensity comparison of §§245–251, published in Theory PR #397 at `71adfb3fad6e191ad7a24f807b6e26fe888e9323`. It supplies quantitative channels; the earlier statements that these rates were deferred refer to that earlier increment. All earlier manuscript bytes and claim numbering remain in place. Put $\mathsf T(A,B)=\|A-B\|_1/2$ and, for $0<b\le1/4$ and $|c|\le1$, set
+
+$$
+M_{c,b}=\begin{pmatrix}1-b&\bar c\sqrt{b(1-b)}\\c\sqrt{b(1-b)}&b\end{pmatrix},\qquad
+L_c(x)=\operatorname{Pois}(x(1-|c|^2))\otimes|\sqrt x\,c\rangle\langle\sqrt x\,c|.
+\tag{252.1}
+$$
+
+The count and oscillator factors in $L_c(x)$ are independent; coherent vectors use the convention of §246. An empty tensor power has its unique state.
+

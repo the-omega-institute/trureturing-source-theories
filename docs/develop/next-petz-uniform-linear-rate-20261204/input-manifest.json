@@ -1,0 +1,38 @@
+{
+  "baseline_commit": "ac1ab4149a6cb3b26a07c055a02fa8f3b8e94905",
+  "baseline_source_sha256": "dfee5359d420023e82785347198f4cd40d86a4150fede359974704f91275fd27",
+  "inputs": [
+    {
+      "file": "linear-rate.txt",
+      "source": "next-petz-poisson-coherent-limit-20261204/linear-rate.txt",
+      "bytes": 6130,
+      "sha256": "eb11920d14c6d14c40fd18f5ecea2f78e316f6a33ddfba72dc98e16aae09b1fe"
+    },
+    {
+      "file": "uniform-linear-rate.txt",
+      "source": "next-petz-poisson-coherent-limit-20261204/uniform-linear-rate.txt",
+      "bytes": 3378,
+      "sha256": "d089da2ff09634e5d137de789f4e354b23b806fc042bdcd5e7f0e62d218d1bde"
+    },
+    {
+      "file": "oracle-linear-audit.txt",
+      "source": "next-petz-poisson-coherent-limit-20261204/oracle-linear-audit.txt",
+      "bytes": 14834,
+      "sha256": "625772864bad4d92f4915175a7c10d8bc9cb789b77a6980e50b13edc74bc94fa"
+    },
+    {
+      "file": "oracle-uniform-audit.txt",
+      "source": "next-petz-poisson-coherent-limit-20261204/oracle-uniform-audit.txt",
+      "bytes": 9201,
+      "sha256": "fefbdbcc378e766467f9089229ebfca7ceb2040355ed8e30c1d39cbaaa24f689"
+    },
+    {
+      "file": "physical-limit-proof.txt",
+      "source": "next-petz-poisson-coherent-limit-20261204/proof.txt",
+      "bytes": 22189,
+      "sha256": "6ee5a2628eb95ceb2803681418f4e3ae4734db0c88687e83d0e3d914d320a326"
+    }
+  ],
+  "provenance": "Owner-supplied research proofs and supplied Pro audits; Codex CLI editorial source expansion. Audit scopes are distinguished in the manuscript. Existing manuscript authorship, license, source metadata and bytes are preserved.",
+  "append_sha256": "eb814622cea22c1ed14a80269f6b961d414ed8690ce6b495eecaa18065483869"
+}

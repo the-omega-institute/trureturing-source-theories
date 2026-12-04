@@ -1,0 +1,176 @@
+APPROVE — mathematical scopeThe linear  $O_M(b)$  finite-size claim is correct for the stated physical binary family. I find no mathematical obstruction in the density-ratio argument, including its small- $l$  regime, nor in the conditional reconstruction, binary Gram-map construction, or restoration of the physical labels.The important distinction is that the new argument genuinely improves the earlier  $O(\sqrt b+|Nb-\ell|)$  estimate. It does so by using a squared density-ratio estimate rather than a first-order total-variation estimate for the binomial–Poisson approximation.I would approve the stated theorem, subject to a few precision improvements in the exposition below.1. Spin decomposition and the Poisson flagWrite
+$$q=\lambda_-,\qquad r=\frac q{1-q}.$$
+The exact block probability is
+$$p_m(k)=d(m,k)\lambda_+^{m-k}\lambda_-^k
+       \sum_{j=0}^{m-2k}r^j.$$
+Its ratio to the binomial probability is indeed
+$$\frac{p_m(k)}{\Pr\{\operatorname{Bin}(m,q)=k\}}
+=
+\left(1-\frac{k}{m-k+1}\right)
+\sum_{j=0}^{m-2k}r^j.$$
+For  $k\le m/2$ ,
+$$\left| \frac{p_m(k)}
+{\Pr\{\operatorname{Bin}(m,q)=k\}}-1\right|
+\le \frac{2k}{m}+\frac r{1-r}.$$
+The binomial mass outside the allowed spin range is at most  $2q$ , by Markov's inequality. Consequently,
+$$d_{\rm TV}\bigl(p_m,\operatorname{Bin}(m,q)\bigr)
+=O(q)=O(b).$$
+Moreover,
+$$\mathbb E_{p_m}k
+\le \frac{mq}{1-r}
+=O(mb).$$
+These estimates remain uniform for  $mb\le M$ . They do not require  $m\to\infty$ .The subsequent Poisson coupling gives
+$$d_{\rm TV}\bigl(\operatorname{Bin}(m,q),
+                  \operatorname{Pois}(mb(1-|c|^2))\bigr)
+=O_M(b).$$
+Indeed, the Bernoulli-to-Poisson coupling costs at most  $mq^2$ , and the difference between  $mq$  and  $mb(1-|c|^2)$  is  $O(mb^2)$ .Thus the classical flag estimate is sound, including  $m=0$ .2. The density-ratio estimateThis is the most important new part of the argument. I checked the exact formula and its use on the entire Poisson support.Set
+$$P_j=\Pr\{\operatorname{Bin}(l,p)=j\},
+\qquad
+Q_j=\Pr\{\operatorname{Pois}(lp)=j\},$$
+and  $\lambda=lp$ .For  $j\le l$ , with
+$$A_j=\frac{(l)_j}{l^j},$$
+the exact ratio is
+$$\frac{P_j}{Q_j}
+=A_j\exp\{l(\log(1-p)+p)\}(1-p)^{-j}.$$
+For  $j>l$ ,  $A_j=0$ , so the same expression correctly gives zero.The product estimate
+$$1-A_j\le \frac{j(j-1)}{2l}$$
+is valid on both parts of the support: for  $j\le l$ , it follows by summing the factor deficits; for  $j>l$ , the right side is already at least one.For  $0<p\le1/2$ ,
+$$-\log(1-p)\le2p,
+\qquad
+0\le-\log(1-p)-p\le p^2.$$
+These give the stated bound
+$$\left|\frac{P_j}{Q_j}-1\right|
+\le e^{2pj}
+\left[
+\frac{j(j-1)}{2l}+lp^2+2pj
+\right].$$
+I find no missing factor or sign here.Squared expectationThe exponential-tilting identity is
+$$\mathbb E[e^{4pJ}(J)_a]
+=
+e^{\lambda(e^{4p}-1)}
+(\lambda e^{4p})^a.$$
+The two polynomial identities used in the proof are correct:
+$$J^2=(J)_2+(J)_1,$$
+
+$$J^2(J-1)^2=(J)_4+4(J)_3+2(J)_2.$$
+Since  $\lambda\le C_M$ , all exponential-tilting factors are bounded by constants depending only on  $M$ .The three squared contributions are bounded by
+$$\begin{aligned}
+\frac1{l^2}\mathbb E[e^{4pJ}(J)_2^2]
+   &\le C_M\frac{\lambda^2}{l^2},\\
+(l p^2)^2&=\lambda^2p^2,\\
+p^2\mathbb E[e^{4pJ}J^2]
+   &\le C_Mp^2(\lambda+\lambda^2).
+\end{aligned}$$
+Since  $\lambda=lp$ ,
+$$\frac{\lambda^2}{l^2}=p^2.$$
+Therefore
+$$\boxed{
+\mathbb E_Q\left[
+\left(\frac{P_J}{Q_J}-1\right)^2
+\right]\le C_Mp^2.
+}$$
+This establishes the required chi-square-type estimate, not merely an  $O(p)$  estimate.Finally,
+$$(\sqrt z-1)^2\le(z-1)^2,\qquad z\ge0,$$
+so the square-root probability-vector distance satisfies
+$$\left\|\sqrt P-\sqrt Q\right\|_2
+\le C_Mp.$$
+This is exactly the improvement needed for the linear finite-size bound.Density-ratio step verified3. Excitation angle and the regime  $mb\downarrow0$ The amplitude comparison is also correct, but deserves particularly careful interpretation.For  $c\ne0$ , the top spin vector has excitation probabilities
+$$\operatorname{Bin}(l,p),
+\qquad p=b|c|^2+O(b^2).$$
+Its coherent approximation has amplitude
+$$\sqrt{lp}\,e^{i\arg c}.$$
+The target amplitude is
+$$\sqrt{mb}\,c.$$
+Their squared moduli differ by
+$$|lp-mb|c|^2|
+\le C_c(mb^2+kb).$$
+Using the identity for the difference of square roots,
+$$\left|\sqrt{lp}-\sqrt{mb}|c|\right|
+\le
+C_c\frac{mb^2+kb}{\sqrt{mb}}.$$
+This expression looks potentially dangerous when  $mb$  is small. However, averaging against the actual spin-flag distribution resolves the issue:
+$$\begin{aligned}
+\mathbb E\left[
+\frac{mb^2+kb}{\sqrt{mb}}
+\right]
+&=
+b\sqrt{mb}
++\frac b{\sqrt{mb}}\mathbb E k\\
+&\le C_Mb\sqrt{mb}\\
+&\le C_Mb.
+\end{aligned}$$
+This is valid uniformly for every  $m\ge1$  with  $mb\le M$ .In particular, the proof does not secretly assume that  $mb$  is bounded away from zero.For  $c=0$ , both excitation amplitudes vanish.The coherent-state overlap along a common radial line is positive and gives
+$$\big\||z\rangle-|w\rangle\big\|^2
+=2(1-e^{-|z-w|^2/2})
+\le |z-w|^2.$$
+Thus the amplitude estimate directly controls the vector norm, and hence the half-trace distance of the corresponding pure states.The thermal spin-block correction is independently bounded by
+$$\frac r{1-r}=O(b).$$
+Combining these estimates with the flag comparison proves
+$$\boxed{
+\max_{\text{hypotheses}}
+\mathsf T(\mathcal C_{m,b}(\omega),
+          \operatorname{Pois}(mb(1-|c|^2))
+          \otimes|\sqrt{mb}\,c\rangle
+             \langle\sqrt{mb}\,c|)
+\le C_Mb.
+}$$
+Here the notation for the coherent state includes its complex amplitude, and the channel is independent of the unknown hypothesis.Small- $l$  precisionThere is one wording point worth correcting.When  $l=0$ , the binomial excitation state and the  $\operatorname{Pois}(lp)$  coherent state are both vacuum. But the target coherent state of amplitude  $\sqrt{mb}\,c$  need not be vacuum.The amplitude discrepancy is still covered by the displayed bound, and the spin-flag expectation controls it because the  $l=0$  event has  $k=m/2$ .Thus this is not a counterexample or a gap. The text should distinguish the local binomial–Poisson comparison from the subsequent comparison with the  $m$ -dependent target amplitude.4. CPTP maps and exact inverseThe channel construction survives the quantitative strengthening.The forward map consists of:The fixed Schur decomposition.Discarding the maximally mixed multiplicity system.Embedding the spin excitation basis into oscillator number states.Retaining the spin-block index as the Poisson-like classical flag.All these operations are independent of  $c$ .The inverse map:Conditions on the Poisson flag.Projects onto the first  $l+1$  oscillator number states.Applies the inverse embedding.Re-prepares the maximally mixed multiplicity state.Applies the inverse Schur transform.For flags beyond the physical spin range, it outputs a fixed physical state.The inverse is an exact left inverse on the image of the forward channel. Consequently, if the forward approximation error is  $\epsilon$ , contractivity gives the same error bound in the reverse direction:
+$$\mathsf T(\mathcal R(\omega),\omega_{\rm phys})
+\le
+\mathsf T(\omega,\mathcal C(\omega_{\rm phys}))
+\le\epsilon.$$
+This is an important point: no parameter-dependent inverse of the physical density matrix is being assumed.The argument works simultaneously for the finite collection
+$$c\in\{0,\eta,it,-it\}.$$
+5. Physical register and hypothesis-independent conditional Gram mapsI checked this against the supplied canonical §§240–244.The correspondence is exact:Physical experimentParameterOriginal source $c=\eta$ Original reference, block  $(j,k)$  $c=ih t,\ h=j(-1)^k$ Grouped source $c=\eta$ Grouped reference $c=0$ The physical probabilities of all four  $(j,k)$  blocks remain  $1/4$ .In particular, the reference parameter is  $iht$ , not  $ijt$ . The  $K$ -label sign cannot be dropped.Random sign-group lengthsConditioning on the complete physical label string and writing  $m$  for the number of positive  $h$ 's gives two spin channels of lengths
+$$m,\qquad N-m.$$
+The linear estimate applies separately to both, without requiring concentration around  $N/2$ .The two count means are
+$$mbu,\qquad (N-m)bu$$
+under the source and
+$$mbv,\qquad (N-m)bv$$
+under the reference, where
+$$u=1-\eta^2,\qquad v=1-t^2.$$
+Consequently, conditional on the total count  $J$ , the split is exactly
+$$\operatorname{Bin}(J,m/N)$$
+under either hypothesis.This is an exact property of independent Poisson variables, including  $m=0$  and  $m=N$ .The split can therefore be discarded forward and independently reconstructed from the sampled physical string in the reverse direction.There is no hidden  $O(\sqrt b)$  cost from random group sizes.Binary phase issueThis is another place where the binary restriction matters.The conditional coherent displacements are
+$$z_0=\eta(\sqrt{mb},\sqrt{(N-m)b}),$$
+
+$$z_1=it(\sqrt{mb},-\sqrt{(N-m)b}).$$
+Their squared distance is
+$$\|z_0-z_1\|^2
+=Nb(\eta^2+t^2),$$
+independent of the sampled string.Their inner product is
+$$\langle z_0,z_1\rangle
+= i\eta t b(2m-N)$$
+(up to the convention for which argument of the inner product is linear).Thus its phase can vary with  $m$ , but its modulus cannot.For two pure states, their density operators are completely characterized up to isometry by their Gram matrix modulo independent vector phases. The phase of one overlap can always be removed by rephasing one vector.Therefore the conditional Gram isometry can be chosen using the sampled string and the known physical parameters, but not the unknown hypothesis.This is legitimate for a binary experiment.It would not automatically extend to three or more hypotheses: multiple overlap phases can carry gauge-invariant information around Gram cycles.Physical signs and binary phase verifiedExact restoration of the labelsThe canonical construction in §242 is particularly useful here.The grouped input retains the  $K$ -string. The reconstruction samples the erased  $j$ -string independently, retaining the actual  $K$ -string and forming
+$$h_r=j_r(-1)^{k_r}.$$
+It then applies the conditional reconstruction and outputs the original flags.The new construction uses precisely the same principle.The output law of the physical labels is exactly uniform, and the conditional quantum errors are bounded uniformly. There is no replacement of the physical register by a fictitious sign register.This agrees with the physical premise of §§240–244.6. Changing the intensityLet  $x=Nb$ .For the Poisson components,
+$$d_{\rm TV}(\operatorname{Pois}(xu),
+                  \operatorname{Pois}(\ell u))
+\le u|x-\ell|,$$
+and likewise for  $v$ .For the coherent components, using a fixed symmetric sign split, the displacement changes by
+$$O_{\eta,t}(|\sqrt x-\sqrt\ell|).$$
+For fixed  $\ell>0$ , and  $x$  in a compact neighborhood of  $\ell$ ,
+$$|\sqrt x-\sqrt\ell|
+\le C_\ell|x-\ell|.$$
+The pure-state trace-distance bound then gives
+$$\epsilon_{\rm intensity}\le C|x-\ell|.$$
+Combining with the linear finite-size estimate gives
+$$\boxed{
+\epsilon_{\rm physical\leftrightarrow B(\ell)}
+\le C\bigl(b+|Nb-\ell|\bigr).
+}$$
+The same estimate transfers to reverse deficiency by channel composition and the triangle inequality.It also transfers to fixed-prior binary testing risk: the difference in outcome probabilities of any fixed effect is bounded by the trace-distance error, and one can transport optimal tests in both directions.There is no need to assume that an optimal test is unique.7. What the new result does and does not proveThe following conclusions are supported.ClaimAuditUniform spin-flag approximation  $O_M(b)$ ValidBinomial–Poisson density-ratio estimateValidCoherent excitation approximation  $O_M(b)$ ValidUniformity as  $mb\to0$ ValidEmpty sign groupsCoveredHypothesis-independent spin channelsValidConditional binary Gram isometriesValidRestoration of original  $(j,k)$  labelsExactBidirectional physical approximationValidReverse-deficiency stabilityValidFixed-prior risk stabilityValidExtension to three or more hypothesesNot establishedThere are three scope qualifications.First:  $C_M$  depends on the fixed physical parameters  $\eta,t$ , as well as  $M$ . No uniformity as  $\eta\to0$ ,  $\eta\to1$ , or  $t\to0$  is proved.Second: The finite-size approximation is to the Poisson–coherent experiment at intensity  $x=Nb$ , not directly to the experiment at a different fixed intensity. The latter requires the separate  $O(|x-\ell|)$  argument.Third: The result is about the specified physical binary family. It does not establish a general tensor-product approximation theorem for arbitrary noncommuting quantum experiments.8. Consequences for the main theoremThe new linear estimate strengthens the finite-window convergence in the main theorem.For every fixed  $\ell>0$ ,
+$$Nb\longrightarrow\ell
+\quad\Longrightarrow\quad
+\delta_N\longrightarrow\delta(\ell),$$
+with the stronger explicit control
+$$|\delta_N-\delta(\ell)|
+\le C(b+|Nb-\ell|).$$
+The same holds for the fixed-prior optimal binary risks.The finite SDP approximation remains valid with the stated Poisson-tail allowance. The large-intensity exponent argument is logically separate from this improvement and is not weakened by it.In particular, the established exponent
+$$\boxed{
+\lim_{\ell\to\infty}
+-\frac1\ell\log\delta(\ell)
+=
+\eta^2+C_{\rm Pois}(1-\eta^2,1)
+}$$
+is consistent with the stronger finite-size estimate.The linear estimate does not claim that the exact limiting deficiency has a closed-form expression, nor that the finite- $N$  deficiency equals a testing-risk difference.Final verdictAPPROVE The linear  $O_M(b)$  theorem is mathematically supported.I found no substantive gap requiring a change to the theorem or its conclusions. The squared density-ratio estimate is the decisive improvement, and the averaging of the excitation-angle discrepancy correctly handles arbitrarily small  $mb$ .I recommend only these editorial adjustments before treating the result as sealed:Clarify that the  $l=0$  vacuum assertion concerns the binomial–Poisson excitation comparison, not the final target coherent amplitude.State explicitly that constants may depend on  $\eta,t,M$ .Make explicit that the conditional Gram isometries are binary and may depend on the sampled physical label string, but never on the hypothesis.Retain  $h=j(-1)^k$  everywhere when describing restoration of the original physical labels.Scope approved: the actual binary Poisson–coherent Petz experiments, both directions of simulation, all physical label strings including empty sign groups, and the claimed linear finite-size reverse-deficiency and fixed-prior risk bounds.This is a mathematical audit of the supplied derivation, not a claim of Lean compilation, repository verification, or independent execution of the physical experiments.
