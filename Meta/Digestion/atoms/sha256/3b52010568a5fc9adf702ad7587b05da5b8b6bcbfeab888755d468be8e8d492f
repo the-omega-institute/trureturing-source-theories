@@ -1,0 +1,18 @@
+**定理 66.3 (Exactly two real projective registers).** There is no exact observer assigning arbitrary finite control $q(w)$ and one real register $t(w)$ to every prefix, with two fixed uniformly semialgebraic residual formulas
+
+$$
+R_i(q,n,t)=W(wp_i)-W(w),\qquad n=|w|,\quad i=1,2. \tag{66.4}
+$$
+
+The exact clock is free; the encoding, jumps and update rules may be arbitrary. Uniformity means one finite formula over real constants, including its finite branches and guards, rather than increasing formula complexity with $n$. Two real projective registers and an additive score accumulator suffice on all words.
+
+*Proof.* First, if $S$ has $m$ distinct real elements, a nonzero polynomial $P(X,Y)$ of total degree $D$ has at most $Dm$ zeros on $S^2$. Write its degree in $Y$ as $d$. Its nonzero leading coefficient in $X$ has degree at most $D-d$, so at most $D-d$ exceptional $X$-values can allow a whole column of $m$ zeros. At each other $X$ there are at most $d$ zeros. If $D-d<m$ this gives at most $(D-d)m+(m-(D-d))d\le Dm$; otherwise $m^2\le Dm$ is enough.
+
+Next a fixed finite uniformly semialgebraic family of maps from subsets of $\mathbb R$ to $\mathbb R^2$, parametrized by a real clock $n$, has its fixed-$n$ image contained in a nonzero polynomial zero set of uniformly bounded degree. Indeed quantifier elimination gives one Boolean formula for the union of the images, using finitely many polynomials in $(n,X,Y)$. At each fixed $n$, cell decomposition bounds the image dimension by one, so its interior is empty. Specialize the formula and discard identically zero polynomials, replacing their sign conditions by their truth values. Away from the zeros of the remaining polynomials every sign, and hence membership, is locally constant. No such point can belong to the image. Their product is therefore a nonzero polynomial vanishing on the image, with degree bounded by the sum of the original degree bounds. If no factors remain, the image is empty and polynomial $1$ suffices. This argument includes exceptional clock values, unbounded domains, strict or weak guards, and arbitrary real coefficients.
+
+Apply this fact to the joint pair $(R_1+32,R_2+32)$ and the finite union over $q$. Let $D$ be its uniform degree bound. At $n=2k$, (66.3) puts $S_k^2$, $S_k=\{x_0,\ldots,x_k\}$, into its image. Thus $(k+1)^2\le D(k+1)$, impossible for $k+1>D$.
+
+For an ordinary scorer with output $s+o_q(t)$ and update $(q,t,s)\mapsto(q',T_{q,e}(t),s+r_{q,e}(t))$, the additive scalar cancels in the probe residual, leaving $r_{q,p_i}(t)+o_{q'}(T_{q,p_i}(t))-o_q(t)$. Finite semialgebraic updates and readouts therefore satisfy (66.4). The theorem even allows arbitrary updates whenever those residuals remain uniformly semialgebraic. It also applies to two-state Bob word scorers with finitely many control tracks and finite semialgebraic letter translations, including a finite choice of bounded-length target words. It requires the same original word and legal continuations. Optimizing over alternative lifts is a different operation. If the joint readouts at time $2k$ use $L$ affine pieces in total, their images lie in $L$ lines or points, each meeting $S_k^2$ in at most $k+1$ points; hence $L\ge k+1$ even without uniformity in time.
+
+For the upper bound put $z_i=A_i-A_0$ for $i=1,2$, $s=A_0$, and $u=(0,z_1,z_2)$. Compute $h_j=\min_i(u_i+M_e(i,j))$, update $s'=s+h_0$, $z_i'=h_i-h_0$, and output $s+\min(0,z_1,z_2)$. These finite piecewise-affine maps realize (66.1) on every word. Exactly two real projective registers are therefore optimal in the stated scoring model. $\square$
+

@@ -1,0 +1,385 @@
+Two observable nondiscrete indices without a common toll:
+a sharp obstruction to finite semialgebraic one-register scorers
+5 December 2026 -- ordinary mathematical proof, not a Lean certificate
+
+RESULT AND EXACT SCOPE
+
+There is an explicit primitive graph pair over K=Q(sqrt(2)) with eight
+Alice loops and complete three-state Bob for which:
+
+ (a) the original offline optimum V_n is 0 for every n>=0;
+ (b) at time 2k there are (k+1)^2 physical prefixes with the SAME
+     accumulated free-endpoint payoff 0; two fixed legal one-edge
+     continuations read the two independent coordinates separately;
+ (c) no exact scorer with finite control, one real register, an additive
+     score accumulator, and uniformly finite semialgebraic residual
+     readouts preserves the payoff of every original word. This remains
+     impossible with the exact time supplied to those readouts, and
+     WITHOUT ANY restriction on register jumps, update arithmetic,
+     encoding continuity, or resets. Two real registers suffice;
+ (d) the move matrices cannot be changed into common switching-toll
+     matrices by row/column offsets and row/column permutations. The
+     obstruction survives six independently variable off-diagonal fees;
+ (e) a single optimal infinite word has full square recurrent projective
+     closure and infinitely many strict full projective resets.
+
+The obstruction is to wordwise continuation-preserving scorers. It is
+NOT an obstruction to a reduction preserving only V or only V_n: here
+the constant value 0 is itself a finite answer at every horizon. It
+does not settle either universal question in original Q6.1.
+
+1. ORIGINAL SOURCE, ORDER AND PINNED COMPARISON
+
+Meyerovitch--Young, Rationality and computability of the covering radius
+for sofic shifts, arXiv:2603.21449v1, Section 2.2 permits finite directed
+multigraphs and loops. The display preceding equation (6) is
+
+ V_n(G,H,P) = max_{p in W_n(H)} min_{q in W_n(G)} sum_j P(q_j,p_j).
+
+Thus H is Alice's graph and G Bob's graph. Alice chooses the ENTIRE
+legal walk first; Bob knows it and minimizes over ENTIRE legal walks.
+Both Bob endpoints are free. The original Alice endpoints are free;
+our Alice graph has one vertex, so prescribed-start and free-start
+versions coincide and its terminal vertex is automatically free.
+The prose preceding the display repeats H for Bob; we use the ordered
+display, not that apparent typographical error. Question 6.1 asks
+separately for a terminating exact-value algorithm and whether V is
+in Q(sqrt(2)), for ARBITRARY primitive graph pairs and arbitrary
+K-valued payoff tables. Theorem C in Section 4 has integer-valued
+payoffs. Its rational scaling extension does not cover the present
+irrational fees. Q6.1 does not require a periodic optimizer or a
+wordwise finite-state representation.
+
+Primary version and HTML were directly re-read over HTTPS on this run:
+ https://arxiv.org/abs/2603.21449v1
+ https://arxiv.org/html/2603.21449v1#S4.E6
+ https://arxiv.org/html/2603.21449v1#S6.Thmlemma1
+The abs page lists only v1 (22 March 2026). Response hashes and excerpts
+are in source-check.json. This is a verification of those primary
+statements, not a claim to have excluded every subsequent research paper.
+
+Fixed repository authorities:
+ main:   2db7e6adc298dd5d0575c9b64b2df3756672ae3f
+ Theory: 83359950ec20b4fba56397e56bafc283906e3a7b.
+The main checkout initially pointed to the requested pin, then moved
+under another owner. The exact pinned MeyerovitchYoungQ61Complete.lean
+was therefore fetched read-only from its SHA URL; its finite_horizon_reduction
+is consistent with the ordered free-endpoint convention above. No Git
+command, repository write, build, new tree or delegation was used.
+
+Relevant predecessors read before the construction:
+ [A] q61-projective-chamber-rank/result.txt, Section 6: a two-phase,
+     three-state grid, probes, strict resets, and a lower bound against
+     one bounded-shift INTEGER index. The grid mechanism is reused and
+     credited here; it is not claimed as new.
+ [B] q61-nondiscrete-two-coordinate-next/proof.txt, Sections 1--5:
+     polyhedral projection onto a two-state core, including a coupled
+     toll family with two observable indices and exact core maxima.
+     Its value projection is entirely consistent with our obstruction.
+ [C] At the pinned Theory, MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_
+     QUADRATIC_STRIPS.md, Sections 6--8 and 10: finite admissible
+     weighted rows, complete products plus a reward lattice, and
+     negative reduced switches as sufficient exact-value certificates.
+     The dense-row research/audit also supplies finite affine upper
+     certificates despite infinitely many normalized rows. Thus
+     infinitude alone is expressly NOT the new conclusion.
+
+New relative to these predecessors: the grid lower bound below uses
+uniform semialgebraic observation complexity, rather than bounded
+integer-index motion, a finite union of affine score charts, or
+continuity of the encoder. It even allows a free exact clock. It is
+realized after removing uniform switching fees, with an explicit
+gauge-invariant certificate of that removal. The finite all-horizon
+answer and two-register realization show precisely what is separated.
+Input paths, hashes and section anchors are in source-check.json.
+
+2. ONE EXPLICIT ORIGINAL GRAPH PAIR
+
+Let theta=sqrt(2)-1. Bob G has vertices 0,1,2 and exactly one edge i->j
+for each ordered pair, including loops. Alice H has one vertex and
+eight DISTINCT labelled loops I,X+,X-,Y+,Y-,p0,p1,p2. Both graphs have
+positive adjacency matrices, hence are primitive with connecting
+length one. Every matrix entry below is the payoff of the ACTUAL
+Bob edge against the labelled Alice edge; nothing is a forbidden
+transition or an online response.
+
+Put
+
+                 [ 0  10  11 ]
+             C = [12   0  13 ].
+                 [14  15   0 ]
+
+For each of the five move labels use
+
+ M_d(i,j)=C(i,j)+d_j,
+ d(I) =(0,0,0),
+ d(X+)=(0,theta,0),    d(X-)=(0,theta-1,0),
+ d(Y+)=(0,0,theta),    d(Y-)=(0,0,theta-1).
+
+For probe pi set every entry of row i equal to -32 and every entry
+of each other row equal to +1. These are eight finite 3x3 matrices
+over Z[sqrt(2)], specifying all 72 original payoffs.
+
+Given a word w, start with A=(0,0,0) and update, chronologically,
+
+        F_e(A)_j=min_i(A_i+M_e(i,j)),       W(w)=min_j A_j(w).       (1)
+
+Splitting actual Bob walks at the last edge proves (1) by induction.
+In particular every Bob vertex sequence of length |w|+1 is included.
+We never interchange Alice's maximum with Bob's minimum.
+
+3. GLOBAL COMPACT BOUND, STRICT RESETS, AND ALL HORIZONS
+
+On a move, all matrix entries lie strictly between -1 and 16.
+For any finite input A and columns j,l, using a row attaining the
+minimum in one column bounds the difference of the two output
+minima by the largest corresponding rowwise entry difference.
+Thus the output spread max F_e(A)-min F_e(A) is at most 17.
+A probe has identical columns and output spread zero. It follows
+that every physical score, including zero, has spread at most 17.
+
+For a probe pi and any such input, the difference between an
+undesignated candidate and its designated candidate is
+
+      (A_j+1)-(A_i-32)=A_j-A_i+33 >=16>0  (j!=i).
+
+Consequently its literal output is the constant vector
+
+                   F_pi(A)=(A_i-32)*1.                            (2)
+
+This is a strict UNIQUE-predecessor full projective reset at EVERY
+reachable score, not just on the grid to be constructed.
+
+Every move satisfies F_e(A)_0<=A_0, using its diagonal 00 candidate
+of cost zero. Every probe on the invariant spread domain satisfies
+F_pi(A)_0=A_i-32<=A_0-15. Therefore A_0 never increases along a
+physical word, and W(w)<=A_0(w)<=0. But I fixes the zero vector.
+Hence, with the literal original endpoints and all Bob walks,
+
+                    V_n=0  (all n>=0),      V=0.                  (3)
+
+There is even a finite piecewise-affine upper certificate on the
+compact projective domain span(A)<=17. Set
+
+ H(A)=A_0-min_j A_j,       g_e(A)=min F_e(A)-min A.
+
+Then H(A)-H(F_e(A))-g_e(A)=A_0-F_e(A)_0>=0. The actual word I^n
+gives the matching lower bound at EVERY horizon. This is why a
+failure of wordwise finite representation is not a value obstruction.
+
+4. SAME-TIME, SAME-PAYOFF INDEPENDENT INDICES AND LEGAL PROBES
+
+Write x_a={a theta}, a>=0. From a score (m,m+x,m+y) with x,y in
+[0,1), one may rotate x by choosing X+ if x+theta<1 and X- otherwise;
+one may independently rotate y using Y+ or Y- by the analogous rule.
+Use I when holding both. The diagonal candidates give exactly the
+proposed score in [m,m+1) in every column. Every off-diagonal
+candidate is greater than m+9. Thus the diagonal candidates win
+STRICTLY, and these are the true conditional minima in (1).
+If equality at a wrap were considered, X- gives representative zero;
+no nonzero rotation iterate actually has x+theta=1. All ties in
+arbitrary words remain governed by the literal minimum in (1).
+
+For every k>=0 and 0<=a,b<=k, use a balanced x rotations followed
+by k-a copies of I, then b balanced y rotations and k-b copies of I.
+The resulting word w_{k,a,b} has EXACTLY length 2k and
+
+           A(w_{k,a,b})=(0,x_a,x_b),        W(w_{k,a,b})=0.         (4)
+
+The coefficient of sqrt(2) in x_a=a theta-floor(a theta) is a.
+The two coefficients in (4) vary independently over {0,...,k}^2,
+so all (k+1)^2 states are distinct. The union of their projective
+scores is dense in [0,1]^2, by density of an irrational rotation.
+This is a two-index NONDISCRETE set of actual scores at one Alice
+vertex, not just a full-dimensional virtual domain.
+
+Append the single original edge p1 or p2. Formula (2) yields
+
+ W(w p1)-W(w)+32=x_a,       W(w p2)-W(w)+32=x_b.                  (5)
+
+The probe payoffs are genuine free-terminal minima. The common
+score 0 in (4) prevents an extra accumulator from silently storing
+an independent observable coordinate while still being the score.
+
+5. A UNIFORM ALGEBRAIC GRID LEMMA
+
+For a finite set S of m distinct real numbers and a nonzero
+polynomial P(X,Y) of total degree D,
+
+                |{(x,y) in S^2:P(x,y)=0}| <= D*m.                (6)
+
+Proof. Let d be the degree in Y and a(X) the nonzero leading
+coefficient, of degree at most D-d. At at most D-d elements of S
+it vanishes; allow all m zeros in those columns. At the remaining
+elements there are at most d zeros in Y. If D-d<m the total is
+at most (D-d)m+(m-(D-d))d<=Dm. If D-d>=m the trivial m^2<=Dm
+already proves (6). This also includes constant polynomials.
+
+We need a standard finite-complexity consequence of real
+semialgebraic cell decomposition and quantifier elimination:
+
+ Lemma. For a fixed finite uniformly semialgebraic family
+ f_{q,n}:D_{q,n} subset R -> R^2, where q ranges over a finite
+ set and n is a real parameter, there is a finite integer D such
+ that for EVERY fixed n the union of these images lies in the
+ zero set of some nonzero polynomial P_n(X,Y) of degree at most D.
+ The coefficients and P_n itself may depend on n.
+
+Proof. Projection (quantifier elimination) gives one finite Boolean
+formula for the union of images, with finitely many polynomials in
+(n,X,Y) of bounded degree. For fixed n the image has dimension at
+most one: a semialgebraic subset of the line is a finite union of
+points and intervals, and its graph and images have dimension at
+most one by cell decomposition. Thus its planar interior is empty.
+Specialize the Boolean formula to n. Discard identically zero
+polynomials, replacing their sign conditions by their truth values.
+At any point where none of the remaining polynomials vanishes,
+all signs are locally constant, so membership is locally constant.
+Such a point cannot belong to this empty-interior image. The product
+of all remaining nonzero polynomials therefore vanishes on the
+image. It is nonzero and has uniformly bounded degree (the sum
+of their fixed degree bounds). If there are no remaining factors,
+the empty-interior image is empty and the constant polynomial 1
+suffices. This proves the lemma. No effectiveness or rationality
+of coefficients is needed for this lower bound.
+
+6. THE ONE-REAL-REGISTER OBSTRUCTION, EVEN WITH A FREE CLOCK
+
+Here is the precise observation model ruled out. For every original
+prefix w an observer may choose a finite control q(w) and one real
+register t(w) by ANY rule. There need not be a continuous decoder,
+a bounded index, or even a specified register update algorithm.
+Allow the exact length n=|w| as an additional free clock. Require
+only that its two predicted continuation increments be given by
+fixed finite uniformly semialgebraic formulas
+
+         R_i(q,n,t)=W(w pi)-W(w),    i=1,2.                       (7)
+
+The formulas may use arbitrary real constants, finite branches,
+unbounded domains, rational/algebraic functions and strict or weak
+guards. "Uniform" means a fixed finite formula, rather than one
+of growing complexity supplied separately at every n.
+
+Theorem. No observer of this kind is exact on all physical prefixes
+of the game in Section 2.
+
+Proof. For fixed n, take the union over q and allowable t of
+(R_1(q,n,t)+32,R_2(q,n,t)+32). The preceding lemma supplies a
+nonzero P_n of a uniformly bounded degree D vanishing on this
+image. At n=2k, (4)--(5) put ALL of S_k^2 into the image, where
+S_k={x_0,...,x_k} has k+1 distinct elements. Formula (6) gives
+(k+1)^2<=D(k+1). Choosing k+1>D is a contradiction. QED.
+
+This also rules out finite-state exact word scorers with one real
+projective register and a separate additive scalar. In the usual
+form their output is s+o_q(t), and an edge performs
+
+ (q,t,s) -> (q', T_{q,e}(t), s+r_{q,e}(t)).
+
+If control selection, T, r and o are finite semialgebraic maps
+(optionally depending on n), the residual of a probe is
+r_{q,pi}(t)+o_{q'}(T_{q,pi}(t))-o_q(t), a map of form (7).
+The scalar cancels regardless of the value it had accumulated.
+Even allowing arbitrary updates would not rescue semialgebraic
+residual readouts (7).
+
+In particular this excludes any wordwise two-state Bob scorer
+with finitely many control tracks and finite semialgebraic letter
+translation. Two-state min-plus updates and terminal minima are
+piecewise affine in the one score difference, and their residuals
+have form (7). A finite choice of bounded-length target words also
+has this property by finite composition. This conclusion requires
+preservation of the original word and its two legal continuations;
+it does not apply to optimizing over different lifts as in [B].
+
+There is a useful quantitative special case. At time 2k, if all
+control tracks together use L affine pieces for the JOINT pair of
+probe readouts, their image lies in at most L lines or points.
+Each line contains at most k+1 points of S_k^2, so L>=k+1. Thus
+even an arbitrary time-dependent affine observation scheme requires
+at least floor(n/2)+1 joint pieces along these even horizons.
+
+The register lower bound is sharp. Take two real registers
+z_i=A_i-A_0, i=1,2, and accumulator s=A_0. Formula (1) updates
+these by finite piecewise-affine maps, with output
+s+min(0,z_1,z_2). This is an exact observer on EVERY physical word.
+Hence the minimal number of real projective registers in this
+finite semialgebraic scoring model is exactly TWO.
+
+7. REMOVING UNIFORM TOLLS, WITH A LITERAL INVARIANT
+
+For distinct rows i,k and columns j,l define the mixed difference
+Delta=M(i,j)+M(k,l)-M(i,l)-M(k,j). Row or column offsets cancel.
+Independent row and column permutations just permute this finite
+collection up to signs. For a common-toll matrix
+
+                    f_i+c*1_{i!=j},
+
+every nonzero absolute mixed difference is c or 2c. This remains
+true after arbitrary row/column offsets and independent row/column
+permutations. For each move M_d above, column offsets d cancel,
+and its three principal 2x2 mixed differences are
+
+                       -22, -25, -28.                            (8)
+
+Three distinct positive absolute values cannot belong to the set
+{c,2c}. Thus even ONE such move has no common-toll presentation
+under these operations. This rules out that concrete structural
+equivalence, not arbitrary game reductions or nonlinear changes.
+
+The two nondiscrete translations also defeat a discrete global
+fee gauge: differences of the 11 and 00 Bob-loop costs in X+
+and X- are theta and theta-1. Alice-edge offsets cancel in these
+differences and product-vertex coboundaries vanish on loops.
+If both belonged to delta*Z for any delta>0, subtraction would
+give 1 in delta*Z, forcing delta rational and then theta rational.
+
+More broadly replace the six off-diagonal entries of C independently
+by ANY field values in [10,15], retaining diagonal zero. Every proof
+in Sections 2--6 still holds: the universal spread bound 17,
+strict probes, strict diagonal grid, all-horizon optimum, and the
+one-register obstruction use only those inequalities. Common-toll
+failure holds whenever the mixed-difference multiset has more
+than two distinct positive absolute values, including an open
+neighborhood of the displayed explicit C. This is a parameter
+extension genuinely removing equality of the six switching fees.
+
+8. ONE OPTIMAL WORD WITH RECURRENT FULL SQUARE AND REAL RESETS
+
+Enumerate all pairs (a_j,b_j) in N^2, once each. At stage j append
+p0, a_j balanced X rotations, b_j balanced Y rotations, and at
+least j copies of I. The probe starts the stage at a constant
+score vector by (2), so the stage visits projective score
+(x_{a_j},x_{b_j}). All intermediate scores remain in [0,1)^2.
+Every nonempty open subrectangle contains infinitely many such
+visited grid pairs, by irrational rotation density. The recurrent
+projective closure of this single word is therefore [0,1]^2.
+Each p0 is a strict full reset, even after the entire previous word.
+During stage j its actual free payoff is exactly -32j. There
+have been at least (j-1)j/2 earlier idle edges, so j/n->0 along
+the whole infinite word. Consequently W(prefix_n)/n->0=V.
+Both independent indices and infinitely many rank-zero resets
+therefore occur on an actual optimal path in this nonuniform-fee
+pair. No inference from reset recurrence to finite scoring
+dimension is valid without further hypotheses.
+
+9. VERIFICATION AND REMAINING BOUNDARY
+
+replay.py implements the eight original matrices with exact ordered
+quadratic arithmetic. It compares (1) with independent enumeration
+of EVERY free-endpoint Bob state sequence for all Alice words of
+length at most three, checks same-time grids and their literal
+probes, rowwise global bounds, finite potential samples and (8).
+verification.json records the counts and hashes. These finite checks
+corroborate the proof; density, all-length inequalities and the
+semialgebraic lower bound are proved above, not inferred from a scan.
+
+The explicit pair disproves a universal continuation-faithful
+finite semialgebraic one-register reduction even with a free clock.
+It permits an exact two-register scorer and a finite value answer.
+No conclusion about arbitrary nonsemialgebraic encodings, growing
+formula complexity, optimally chosen lifts, or general Q6.1 exact
+values/field membership follows. No new Q6.2 assertion is made.
+There was no independent reviewer, delegation or Lean/kernel run
+in this attempt. Only this owned research directory and the
+explicitly required runner-owned result/sentinel were written.

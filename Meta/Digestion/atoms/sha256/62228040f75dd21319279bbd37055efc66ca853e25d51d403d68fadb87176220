@@ -1,0 +1,22 @@
+**定义 66.1 (The complete physical game).** Put $\theta=\sqrt2-1$. Alice has eight distinct loops $I,X^+,X^-,Y^+,Y^-,p_0,p_1,p_2$. Bob has vertices $0,1,2$ and exactly one edge for every ordered pair, including loops. Both adjacency matrices are positive, hence primitive. Define
+
+$$
+C=\begin{pmatrix}0&10&11\\12&0&13\\14&15&0\end{pmatrix},\qquad
+M_d(i,j)=C(i,j)+d_j,
+$$
+
+where the shifts for $I,X^+,X^-,Y^+,Y^-$ are respectively
+
+$$
+(0,0,0),\quad(0,\theta,0),\quad(0,\theta-1,0),\quad
+(0,0,\theta),\quad(0,0,\theta-1).
+$$
+
+For $p_i$, every entry of row $i$ is $-32$ and every entry of the other two rows is $1$. These formulas specify all $72$ actual finite payoffs in $\mathbb Z[\sqrt2]$; no transition is forbidden. With $A(\varepsilon)=(0,0,0)$, use the literal recurrence
+
+$$
+F_e(A)_j=\min_i(A_i+M_e(i,j)),\qquad A(we)=F_e(A(w)),\qquad W(w)=\min_jA_j(w). \tag{66.1}
+$$
+
+Splitting Bob's walks at their last edge proves this identity by induction, including all $3^{|w|+1}$ vertex sequences. No online response or interchange of the two optimizations is involved.
+

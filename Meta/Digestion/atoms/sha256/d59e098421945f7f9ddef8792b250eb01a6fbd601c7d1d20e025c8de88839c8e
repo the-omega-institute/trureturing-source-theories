@@ -1,0 +1,14 @@
+**定理 66.4 (One fixed closed threshold).** The language $\mathcal L=\{w:W(w)\ge-32\}$ has at least $(k+1)^2$ pairwise distinct right residuals at time $2k$. For $k\ge1$ any two grid prefixes are separated by a common literal suffix of length at most $96k+1$, with strict inequalities on opposite sides of $-32$. Consequently no fixed finite control decides $\mathcal L$ on all words, even with the exact clock and arbitrary time-dependent transitions and decisions. Equality at the threshold is attained and accepted.
+
+*Proof.* Choose a differing coordinate of two grid scores, with values $x<x'$ in $[0,1)$. Choose $j\ge1$ such that
+
+$$
+1-x'<\{j\theta\}<1-x,\qquad t=\{j\theta\}-1\in(-1,0).
+$$
+
+Take the $j$ balanced rotations of that coordinate from zero, and change only their first plus letter to a minus letter. Every nonempty partial sum is the original balanced sum less one, hence lies in $[-1,0)$. For either physical prefix the proposed coordinate scores throughout the same word lie in $(-1,1)$, with coordinate zero fixed at zero and the other coordinate in $[0,1)$. Every diagonal candidate is less than $1$, whereas every off-diagonal candidate is greater than $8$. Thus the literal word really follows those diagonal minima for both prefixes. Append the probe of the chosen coordinate. Its two actual free-endpoint payoffs are $-32+x+t$ and $-32+x'+t$, strictly below and above $-32$. The other coordinate does not affect this probe.
+
+For the quantitative choice of $j$, any two distinct grid values have gap $|d\sqrt2-N|$ for integers $1\le|d|\le k$ and $N$. The gap is less than one and the conjugate factor has magnitude at most $2\sqrt2 k+1<4k$. Their product is a nonzero integer, so the gap exceeds $1/(4k)$. Take the first continued-fraction convergent $p/q$ of $\theta=[0;2,2,\ldots]$ with $q\ge32k$. The denominator recurrence $q_{r+1}=2q_r+q_{r-1}$ gives $q<96k$. The residues $jp/q$ for $0\le j<q$ form the uniform circle grid. Since $|\theta-p/q|<1/q^2$, each corresponding $\{j\theta\}$ is within circular distance $1/q$ of that grid point. Some residue is consequently at distance at most $3/(2q)$ from the midpoint of $(1-x',1-x)$. This is strictly less than half the interval length. The midpoint's distance from either circle boundary is also at least half that length, so the circular estimate gives an interior point of the ordinary interval. It has $j\ne0$. The $j$ translations and probe have length $j+1\le96k+1$.
+
+All pairs among the $(k+1)^2$ prefixes are separated. Equal finite-control states at the same time would give the same answer after every common suffix, even with arbitrary clock dependence, a contradiction for large $k$. This also proves nonregularity. Directly probing a zero chosen coordinate gives payoff exactly $-32$, which the closed threshold accepts. The value computation in (66.2) is unaffected. $\square$
+
