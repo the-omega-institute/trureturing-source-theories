@@ -1,0 +1,79 @@
+### 20.1. One fixed geometry, partition and volume-correct scalar family
+
+Fix $n\ge3$, $a=n-2$, $r=4/a$, $\ell=2n/a$, a real $\mu\ne0$,
+and a Euclidean ball $B=B_R$ such that
+
+$$
+\lambda_1(-\Delta,B_R)>\max\{\mu,0\}.
+\tag{20.1}
+$$
+
+The first frequency is $\lambda_0=0$. For example $n=3$, $R=1/10$,
+$\mu=1$ satisfies (20.1), since the first eigenvalue is $100\pi^2$.
+Write $\Sigma=\partial B$ and $x=R\omega$ on $\Sigma$. Fix
+
+$$
+\begin{aligned}
+D&=\{R\omega:\omega_n>3/4\},&
+N&=\{R\omega:\omega_n<-3/4\},\\
+\rho(\omega_1,\ldots,\omega_n)&=(\omega_1,\ldots,-\omega_n),&
+K&=\{R\omega:\omega_1\ge\sqrt3/2\},\qquad A=\Sigma\setminus K.
+\end{aligned}
+\tag{20.2}
+$$
+
+The measured closures are separated. The closed control cap $K$ is
+invariant under $\rho$, lies in $|\omega_n|\le1/2$, and is positively
+separated from those closures. The connected open complement $A$
+contains both. Reflection is an isometry of the ball exchanging
+$D,N$. Extend its notation to points of the ball.
+
+Set $\beta(t)=e^{-1/t}$ for $t>0$ and $\beta(t)=0$ otherwise, and put
+
+$$
+\begin{aligned}
+q(s)&=\frac{\beta(s+1/2)}{\beta(s+1/2)+\beta(1/2-s)},&
+\sigma(s)&=2q(s)-1,\\
+\chi_D(R\omega)&=q(\omega_n),&
+\chi_N&=1-\chi_D,\qquad
+\chi_R(R\omega)=\beta(\omega_1-\sqrt3/2).
+\end{aligned}
+\tag{20.3}
+$$
+
+The denominator is everywhere positive. These functions are smooth,
+$q(-s)=1-q(s)$, and $\sigma$ is odd. Each measured cutoff is one
+near its own measured closure and zero near the other. In particular,
+
+$$
+\chi_D+\chi_N=1,\quad \chi_D\circ\rho=\chi_N,\quad
+\chi_R\circ\rho=\chi_R,\quad
+\operatorname{supp}\chi_R=K,\quad I_R=\int_\Sigma\chi_R\,dS>0.
+\tag{20.4}
+$$
+
+The measured cutoffs overlap in the transition belt. This is allowed
+by (19.23), which requires cross-vanishing near the measured closures,
+and does not require disjoint supports. The belt supplies no extra
+controls. These cutoffs are fixed before choosing a budget or probes;
+they do not replace an already fixed disjoint-tube experiment of §18.
+
+Let $E=P_0$ denote harmonic extension, and define
+
+$$
+\begin{aligned}
+c_0&=n-1,& b_0&=n\chi_D+a\chi_N=c_0+\sigma(\omega_n),\\
+\gamma&=c_0|\Sigma|/I_R,& b&=b_0-\gamma\chi_R,\\
+X_s&=\{h\in H^s(\Sigma;\mathbb R):\operatorname{supp}h\subset K,
+                                      \ \int_\Sigma h\,dS=0\}.
+\end{aligned}
+\tag{20.5}
+$$
+
+Here $s$ is any fixed integer greater than $(n-1)/2+3$; its norm is
+the spherical norm (19.26). Oddness gives $\int_\Sigma b=0$ and
+$b|_D=n$, $b|_N=a$. Every cap-supported $H^s$ boundary compensator
+with integral $-c_0|\Sigma|$ is uniquely $-\gamma\chi_R+h$ with
+$h\in X_s$. Thus $z=E(b+h)$ covers all volume-correct cap controls
+in this regularity, including ones without reflection symmetry.
+

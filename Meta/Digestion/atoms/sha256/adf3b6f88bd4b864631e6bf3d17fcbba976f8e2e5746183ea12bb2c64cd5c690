@@ -1,0 +1,74 @@
+**Proposition 20.5 (An algebraic separating operation).** On
+$\operatorname{Ran}A_s+\operatorname{span}\{y_b\}$ there is a
+linear functional $\mathcal L$ with
+
+$$
+\mathcal L(A_sh)=0\quad(h\in X_s),\qquad
+\mathcal L(y_b)=-(n-1).
+\tag{20.19}
+$$
+
+Its boundedness in $Y$ is not asserted.
+
+*Proof.* Define $JF(x,y)=F(\rho y,\rho x)$ and
+$P_+=(I+J)/2$. This is a unitary involution and its even projection
+on $Y$, with $JK_z=K_{z\circ\rho}$. For each
+$F=A_sh+c y_b$, continue $P_+F$ off the diagonal of $A\times A$
+and take its $L^1$ representative for local pairings. Its generating
+harmonic tangent has trace $-c c_0$ on $A$. The sequential identity
+arguments in Lemma 20.2 make the continuation unique, and (20.9)
+excludes diagonal ambiguity. Fix nonzero $\chi,\phi$ as in (20.11),
+write $C_\chi=\int_A|\chi|^2/(2|d\phi|)\,dS>0$, and define
+
+$$
+\mathcal L(F)=C_\chi^{-1}\lim_{k\to\infty}
+ k\langle\operatorname{continued}(P_+F)f_k,\overline f_k\rangle.
+\tag{20.20}
+$$
+
+The boundary-layer limit exists on this linear space and equals
+$-c c_0$. It is well defined independently of a representation,
+and proves (20.19). Without a continuity estimate, it is not a
+vector in $\ker A_s^*$ in $Y$ and says nothing by itself about
+range closure.
+
+For the finite certificates, take real orthonormal $L^2(D),L^2(N)$
+bases of smooth supported traces and enumerate their tensor products
+$e_\alpha=f_i\otimes\psi_j$ as a basis of $Y$. These exist by
+Gram–Schmidt from dense smooth sequences. Nested square blocks with
+$\psi_i=f_i\circ\rho$ are one option; finite reflection symmetry
+is not required. All adjoints use precisely the constrained norm
+
+$$
+\|h\|_s^2=R^{n-1}\sum_{l,\beta}
+ (1+l(l+n-2)/R^2)^s|h_{l\beta}|^2,
+\tag{20.21}
+$$
+
+where harmonics are orthonormal on the unit sphere. Define
+
+$$
+G_J[\alpha,\beta]=\langle A_s^*e_\alpha,A_s^*e_\beta\rangle_{X_s},
+\quad d_J[\alpha]=\langle y_b,e_\alpha\rangle_Y,\qquad
+M_J^2=d_J^{\mathsf T}G_J^\dagger d_J
+\tag{20.22}
+$$
+
+when $d_J\in\operatorname{Ran}G_J$, and $M_J=+\infty$ otherwise.
+The row specifications (19.31)–(19.35) apply without modification:
+
+$$
+\langle A_sh,e_\alpha\rangle_Y
+ =\int_BEh\,P_\mu f_iP_\mu\psi_j\,dx
+ =-\int_\Sigma h\,\partial_\nu R_0[P_\mu f_iP_\mu\psi_j],dS.
+\tag{20.23}
+$$
+
+Here $R_0=(-\Delta)_D^{-1}$. The negative outward-normal sign is
+Green's identity. The $H^s$ Riesz map followed by projection onto
+both support in $K$ and zero mean specifies the constrained adjoint.
+The spherical formulas retain the volume factor $R^n$, surface
+factor $R^{n-1}$ and check $C_{klm}(0)=R^n/(n+k+l+m)$ of (19.33).
+An unrestricted boundary $L^2$ adjoint would give a different Gram
+matrix and would not certify this norm budget.
+

@@ -1,0 +1,121 @@
+**Theorem 20.7 (Nonlinear finite-probe barrier under bounded normalized compensation).**
+Fix all data in (20.1)–(20.5) and a finite $M\ge0$. There exist
+$t_M>0$, a finite menu $(f_\alpha,\psi_\alpha)_{\alpha\le J}$ of
+fixed smooth supported pairs, and $c_M>0$ such that the following
+holds for every real $t$ with $0<|t|<t_M$ and every real
+$v\in H^s(\Sigma)$ satisfying
+
+$$
+\operatorname{supp}v\subset K,\qquad \|v\|_s\le M|t|.
+\quad
+w=E\bigl[1+(e^{nt}-1)\chi_D+(e^{at}-1)\chi_N+v\bigr].
+\tag{20.28}
+$$
+
+The factor is positive and its second-frequency problem nonresonant.
+If $\int_Bw^\ell dx=|B|$, then
+
+$$
+\left\|\bigl(\Delta m_w^S(\mu;f_\alpha,\psi_\alpha)
+                         \bigr)_{\alpha\le J}\right\|_2
+ \ge c_M|\mu|\,|t|.
+\tag{20.29}
+$$
+
+The full scalar block at frequency zero agrees exactly. The menu
+and constants depend on $M$ and the fixed data, including $\mu$,
+and are independent of the individual $t,v$. No parameterized
+curve, differentiability or convergence of $v/t$ is assumed.
+
+*Proof.* All remainder constants below are uniform over (20.28).
+Sobolev embedding, the maximum principle for $E$ and Taylor's
+formula for the fixed exponentials give
+
+$$
+w=1+tE(b_0+v/t)+\mathcal R_t,\qquad
+\|\mathcal R_t\|_{C^0(\overline B)}\le C_Mt^2,\qquad
+\|w-1\|_{C^0}\le C_M|t|.
+\tag{20.30}
+$$
+
+Thus $w>0$ after shrinking an interval independent of $v$. Exact
+volume and Taylor expansion of $w^\ell$ imply
+$\int_BE(b_0+v/t)\,dx=O_M(|t|)$. By (20.6), define
+
+$$
+\gamma_t=I_R^{-1}\int_\Sigma(b_0+v/t)\,dS=O_M(|t|),
+\qquad k_t=v/t+\gamma\chi_R-\gamma_t\chi_R.
+\tag{20.31}
+$$
+
+Its support is in $K$, and direct integration gives
+$\int_\Sigma k_t=\int_\Sigma v/t+c_0|\Sigma|-\gamma_tI_R=0$.
+For $|\gamma_t|\le1$ it therefore belongs to $X_s$ with
+
+$$
+\|k_t\|_s\le M':=M+(|\gamma|+1)\|\chi_R\|_s,\qquad
+w=1+tE(b+k_t)+O_M(t^2)\quad\text{in }C^0.
+\tag{20.32}
+$$
+
+Indeed $b+k_t=b_0+v/t-\gamma_t\chi_R$ and the missing term
+$t\gamma_tE\chi_R$ is $O_M(t^2)$. This is where exact nonlinear
+volume supplies the required tangent mean correction. Both signs
+of $t$ are included. The fixed inflated budget $M'$ is chosen
+before the probes.
+
+Apply Theorem 20.6 with budget $M'$ to choose a finite menu and
+$d_{M'}>0$. The vector
+
+$$
+L_t=\left(\int_BE(b+k_t)P_\mu f_\alpha
+                                   P_\mu\psi_\alpha\,dx\right)_{\alpha\le J}
+\quad\text{satisfies}\quad \|L_t\|_2\ge d_{M'}.
+\tag{20.33}
+$$
+
+It remains to check that these are the leading terms of the actual
+nonlinear readings uniformly over the whole bounded batch. Let
+$R_\mu=(-\Delta-\mu)_D^{-1}$ on $L^2(B)$. For each fixed probe,
+the unweighted-trace potential solution obeys
+
+$$
+U_wf-P_\mu f=R_\mu[\mu(w^r-1)U_wf],\qquad
+\|R_\mu\,\mu(w^r-1)\|_{L^2\to L^2}
+ \le|\mu|\|R_\mu\|\|w^r-1\|_\infty=O_M(|t|).
+\tag{20.34}
+$$
+
+Take this norm below $1/2$. Neumann inversion proves nonresonance,
+$\|U_wf_\alpha\|_2\le2\|P_\mu f_\alpha\|_2$ and
+$\|U_wf_\alpha-P_\mu f_\alpha\|_2=O_{M,\alpha}(|t|)$.
+Meanwhile (20.32) and smoothness of the positive power yield
+
+$$
+w^r-1=rtE(b+k_t)+O_M(t^2)\quad\text{in }L^\infty(B).
+\tag{20.35}
+$$
+
+The measured trace values are exactly $e^{nt},e^{at}$ because
+$v$ vanishes near $D,N$. Their actual scalar endpoint multiplier
+is identically one. Insert (20.34)–(20.35) in the exact identity
+(20.8), and use Cauchy–Schwarz in $B$. There are finitely many
+probes, all fixed, so their Euclidean vector satisfies
+
+$$
+\frac{\bigl(\Delta m_w^S(\mu;f_\alpha,\psi_\alpha)\bigr)_{\alpha\le J}}
+     {-\mu r t}
+ =L_t+\varepsilon_t,\qquad
+\|\varepsilon_t\|_2\le C_{M,J}|t|.
+\tag{20.36}
+$$
+
+For example the error from replacing $U_wf$ has one factor
+$w^r-1=O_M(|t|)$ and another $L^2$ factor $O_M(|t|)$; the power
+remainder in (20.35) is also $O_M(t^2)$. This explains the uniform
+second-order error before division. Shrink $t_M$ so that
+$C_{M,J}|t|\le d_{M'}/2$. Equations (20.33)–(20.36) prove
+(20.29) with $c_M=r d_{M'}/2>0$. Harmonicity and the same exact
+endpoint cancellation give full first-frequency equality. This
+proves the theorem with no differentiation of a family.
+

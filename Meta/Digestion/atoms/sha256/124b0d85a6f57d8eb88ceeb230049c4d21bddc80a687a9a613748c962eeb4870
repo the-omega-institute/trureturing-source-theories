@@ -1,0 +1,65 @@
+**Lemma 20.2 (Boundary recovery with finite regularity away from the cap).**
+Let $z=E\eta$, where $\eta$ is continuous on $\Sigma$ and real
+analytic on a connected relatively open $A\subset\Sigma$. If $D,N$
+are nonempty open subsets of $A$ and $T_z$ vanishes on all their
+supported cross tests, then $z|_A=0$. In particular its trace on
+$A$ cannot be a nonzero constant.
+
+*Proof.* The Poisson estimates (19.8) for the nonresonant ball give
+the input-first symmetric kernel
+
+$$
+K_z(x,y)=\int_Bz(\xi)P_\mu(\xi,x)P_\mu(\xi,y)\,d\xi,\qquad
+\|K_z\|_{L^1(\Sigma\times\Sigma)}\le C^2\|z\|_{L^1(B)}.
+\tag{20.9}
+$$
+
+Tonelli proves the bound and identifies this as the entire bilinear
+kernel, with no additional distribution on the diagonal. Local
+analytic Dirichlet regularity extends $z$ analytically across $A$.
+For fixed $y$, $P_\mu(\cdot,y)$ has zero analytic local Dirichlet
+data away from $y$. The distributional zero-Dirichlet solution
+
+$$
+v=(-\Delta-\mu)_D^{-1}[zP_\mu(\cdot,y)]
+\tag{20.10}
+$$
+
+is analytic near each boundary point in $A\setminus\{y\}$. Its
+source is integrable even at $y$ by the Poisson bound. Green's
+identity gives $K_z(x,y)=-\partial_\nu v(x)$, hence separate
+analyticity off the diagonal. Only this local regularity is needed;
+the trace at $K$ may have finite $H^s$ regularity.
+
+The dimension of $A$ is $n-1\ge2$, so $A$ remains connected after
+removing any point. Cross-test vanishing first gives $K_z=0$ on
+$D\times N$. For fixed $y\in N$, continue in $x$ to
+$A\setminus\{y\}$. For each fixed $x\in A$, continue in $y$ from
+$N\setminus\{x\}$ to $A\setminus\{x\}$. Thus the kernel vanishes
+off the diagonal on $A\times A$. Its $L^1$ realization makes the
+whole local form zero there.
+
+For completeness the local boundary layer from §19.2 recovers the
+trace without a product Runge assertion. In a chart compactly
+contained in $A$ take real smooth $\chi$ and phase $\phi$ with
+$d\phi\ne0$ on its support, and set $f_k=\chi e^{ik\phi}$.
+The exact solutions with traces $f_k,\overline f_k$ have leading
+layers $e^{\pm ik\phi}e^{-kt|d\phi|}\chi$, where $t$ is inward
+distance. Correcting a local parametrix by the fixed Dirichlet
+inverse to sufficiently many orders makes its $L^2$ remainder
+$o(k^{-2})$, while the leading norm is $O(k^{-1/2})$. Its contribution
+after multiplication by $k$ is negligible. Rescaling $t=u/k$ yields
+
+$$
+\lim_{k\to\infty}kT_z(f_k,\overline f_k)
+ =\int_A\eta\frac{|\chi|^2}{2|d\phi|}\,dS.
+\tag{20.11}
+$$
+
+The Jacobian, curvature and subleading amplitudes contribute lower
+orders. The bounded multiplier away from the chart controls the
+negligible global remainder. Real bilinear tests imply the complex
+ones by linearity. These local tests are used after continuation;
+they are not claimed to be the original $D,N$-supported probes.
+The left side is zero. Varying $\chi$ gives $\eta|_A=0$.
+

@@ -1,0 +1,83 @@
+### 20.5. Open boundaries, attribution and verification
+
+Theorem 20.3 has no compensator-norm bound, but is an infinitesimal
+statement. The nonlinear theorem requires the prescribed bound
+$\|v\|_s\le M|t|$ and gives a neighborhood depending on that budget.
+It does not exclude nonlinear solution sequences with unbounded
+normalized control, factors outside this transition/support class,
+or unrestricted nonlinear two-frequency solutions. Compactness
+still prevents a bounded inverse on the infinite-dimensional cap
+subspace. No noise-stable analytic continuation or budget-independent
+nonlinear neighborhood has been established.
+
+The flux forcing remains open. Its separate canceling experiment
+has measured tangent values $-a,+a$ and complementary baseline
+$b_0^F=-a\chi_D+a\chi_N=-a\sigma(\omega_n)$, whose even part is
+zero. Reflection of a hypothetical null vector then gives only a
+cap-supported even null tangent. Cap injectivity forces that even
+part to vanish and leaves an odd candidate; there is no nonzero
+constant trace to contradict. Changing the scalar pairing to include
+the varying metric surface density would change the experiment.
+
+Arbitrary smooth scalar transitions also remain open. The even
+profile outside $K$ need not be constant or analytic on connected
+$A$. The disjoint-tube cutoffs of §18 generally do not satisfy
+(20.16). Changing them outside the cap changes the physical family;
+equivalence modulo $\operatorname{Ran}A_s$ requires a difference
+inside the same mean-zero cap space. Neither arbitrary controls on
+the whole unmeasured region, general nonsymmetric geometries,
+$\lambda_0\ne0$ nor $n=2$ are covered. The present harmonic volume
+identity, Kelvin reflection and punctured-boundary topology retain
+their explicit hypotheses. Finite designs of §18 vary with their
+finite menu and supply no uniform $H^s$ bound on this fixed instance,
+so they are compatible with (20.25) and (20.29).
+
+The literal DKN Q5(1) concerns the full directed scalar block at one
+nonresonant frequency on a connected boundary, without prescribed
+volume, measured induced metric, collar or second frequency. Its
+listed normalized conformal gauge sets $c=1$ on the measured sets.
+Here the measured induced metric factors are $e^{4nt/a},e^{4t}$,
+which are different from the background for $t\ne0$. A normalized
+conformal move and a diffeomorphism fixing a measured patch pointwise
+preserve that patch's induced metric. These scales therefore cannot
+be silently removed by those listed moves or their compositions.
+The new conclusions concern a restricted second-frequency
+obstruction and its bounded-compensation nonlinear consequence;
+they are not a general positive answer to single-frequency Q5(1).
+
+The literature-attested inputs are the unit-normal DN convention,
+conformal identity and normalized gauge in Daudé–Kamran–Nicoleau,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), as identified
+in §19.8. The Helmholtz mass term is retained in the lift-independent
+Green pairing. DKN does not supply the reflection obstruction,
+evaluated Gram barrier or nonlinear bound. The repo-derived inputs
+are the local continuation and boundary layers of §19.2, cap
+injectivity and the exact constrained Picard/finite Gram tests of
+§§19.5–19.7. The new reflection-compatible fixed forcing, actual
+range incompatibility and finite certificates are supplied in
+`next-calderon-nonzero-scale-range-20261204/proof.txt`. The additional
+nonlinear argument is the owner's separately supplied
+`nonlinear-bounded-compensation.txt`. No literature-priority or
+independent-referee-acceptance claim is made.
+
+The supplied independent `independent/audit.txt` gives PASS for the
+fixed scalar impossibility, the scale-plus-cap injectivity extension
+and the finite-budget Gram formulas. It explicitly distinguishes
+existential exact formulas from computed numerical certificates.
+It does not audit the subsequently supplied nonlinear follow-on.
+A single Codex publication pass separately checked that follow-on:
+the exact volume mean correction, uniform inflated budget, finite
+certificate selection, resolvent sign and uniform remainder in
+(20.30)–(20.36), both signs of $t$ and actual scalar endpoint factors.
+No material mathematical gap was found; the displayed estimates
+make its uniformity and its exact hypotheses explicit. This is a
+publication verification of the owner's argument, not an additional
+independent referee vote. The supplied main proof and independent
+audit were not rewritten. The repository's `theory-volume-template`
+and `codex-theory-ingest` skills govern the append and canonical
+readbacks. Exact input hashes and acceptance receipts are retained
+in the persistent publication directory. This is ordinary
+mathematical prose; no Lean verification, native implementation,
+new numerical experiment or external mathematical acceptance is
+claimed.
+

@@ -1,0 +1,6 @@
+### 20.4. Actual nonlinear lower bounds without differentiability
+
+The following additional result uses the finite certificate before
+taking a nonlinear limit. Its compensator is a full cap trace and
+is not initially constrained to have zero mean.
+

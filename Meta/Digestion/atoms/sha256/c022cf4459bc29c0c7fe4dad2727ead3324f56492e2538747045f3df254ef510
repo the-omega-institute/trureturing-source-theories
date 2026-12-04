@@ -1,0 +1,15 @@
+**Corollary 20.8 (Exclusion of bounded-normalized-control solution sequences).**
+There is no sequence of nonzero $t_j\to0$ and cap traces $v_j$
+in the class (20.28) with $\sup_j\|v_j/t_j\|_s<\infty$, exact
+volume and exact full scalar second-frequency equality. In
+particular no differentiable branch with nonzero scale derivative
+can satisfy both full frequencies and exact volume in this class.
+
+*Proof.* Use a finite bound $M$ for the sequence and the one fixed
+menu supplied by Theorem 20.7. For all sufficiently large $j$,
+(20.29) is strictly positive, contradicting full equality. For a
+$C^1$ branch with scale derivative nonzero, its cap trace vanishes
+at the identity and has norm $O(|t|)$, so the same argument applies
+after using the scale as a local parameter. The tangent exclusion
+also follows directly from Theorem 20.3.
+
