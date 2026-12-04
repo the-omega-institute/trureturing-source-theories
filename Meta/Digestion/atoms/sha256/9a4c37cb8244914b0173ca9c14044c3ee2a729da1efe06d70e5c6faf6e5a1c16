@@ -1,0 +1,13 @@
+**定理 67.2 (Exact maximizing support and bounded ground-state scores).** Let $X\subset\{I,X^+,X^-,Y^+,Y^-\}^{\mathbb Z}$ forbid precisely those finite move words $v$ for which an actual Bob walk from vertex $0$ back to vertex $0$ has negative payoff. These words are determined by the fixed-endpoint min-plus recurrence over $\mathbb Q(\sqrt2)$. Then
+
+$$
+\{\mu\in\mathcal M_T:g(\mu)=0\}=\{\mu\in\mathcal M_T:\mu(X)=1\},\qquad
+-31\le W_n(x)\le0\quad(x\in X,\ n\ge1). \tag{67.3}
+$$
+
+Here support is contained in $X$; equality of the support with $X$ is not required.
+
+*Proof.* Every move leaves $A_0$ nonincreasing and every probe decreases it by at least $15$, by Proposition 66.2. Hence $W_n\le-15N_{\rm probe}$ and a measure assigning probe letters probability $q>0$ has $g\le-15q<0$. For a probe-free measure, let a forbidden word $v$ of length $\ell$ have cylinder probability $p>0$ and a $0$-to-$0$ excursion of cost $-d<0$. Partition $N\ell$ letters into aligned $\ell$-blocks. Use that excursion on every block equal to $v$, and stay at vertex $0$ at zero cost on every other block. This is a legal Bob walk, so stationarity gives $\int W_{N\ell}\,d\mu\le-dNp$ and $g\le-dp/\ell<0$. No independence or ergodicity is needed. The countable union of probe and forbidden-word cylinders is the complement of $X$, proving that $g=0$ forces $\mu(X)=1$.
+
+Conversely, take any block in a two-sided $x\in X$ and a free minimizing Bob path on it. Prepend the actual preceding move to enter its chosen initial vertex from $0$, at cost less than $16$. Append the actual following move to return from its final vertex to $0$, at cost at most $15$: move column $0$ has entries $0,12,14$. If the block score were below $-31$, the enlarged contiguous word would admit a negative $0$-to-$0$ path, contrary to $x\in X$. This proves the uniform bound and hence $g=0$ for every invariant measure carried by $X$. $\square$
+

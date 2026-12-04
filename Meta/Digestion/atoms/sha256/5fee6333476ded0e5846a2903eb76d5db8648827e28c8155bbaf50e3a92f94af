@@ -1,0 +1,15 @@
+**引理 67.1 (Literal splicing and invariant asymptotic score).** For all actual finite words $u,v$, including the empty word,
+
+$$
+W(u)+W(v)\le W(uv)\le W(u)+W(v)+17. \tag{67.1}
+$$
+
+The continuous affine functional $g:\mathcal M_T\to\mathbb R$ is well defined by
+
+$$
+g(\mu)=\lim_{n\to\infty}\frac1n\int W_n\,d\mu,\qquad
+\frac1\ell\int W_\ell\,d\mu\le g(\mu)\le\frac1\ell\left(\int W_\ell\,d\mu+17\right),\qquad \max g=0. \tag{67.2}
+$$
+
+*Proof.* Every Bob walk on $uv$ splits into walks costing at least $W(u)$ and $W(v)$, proving the lower inequality. For the upper, choose a minimizing walk on $v$ starting at $i$, and a conditional minimizing walk on $u$ ending at $i$. Its prefix cost $A_i(u)$ is at most $W(u)+17$ by the actual spread bound; concatenate these two walks. After integration, stationarity gives the same superadditive and bounded-defect inequalities for $a_n=\int W_n\,d\mu$. Fekete's lemma and iteration in blocks of length $\ell$ give (67.2). Thus the continuous affine functions $\mu\mapsto\int W_\ell\,d\mu/\ell$ converge uniformly to $g$, proving continuity and affinity. We have $g\le0$, with equality for the all-idle Dirac measure. $\square$
+

@@ -1435,3 +1435,83 @@ The original [proof](../q61-unrestricted-toll-obstruction-20261205/proof.txt), [
 The scoring lower bound retains uniform semialgebraic residuals; the finite-control threshold lower bound permits arbitrary time dependence. Neither addresses unrestricted nonsemialgebraic real readouts, growing formula complexity, optimally chosen lifts, or value-only reductions. No Q6.2 assertion follows. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7424175667).
 
 ## 追加锚（本行以下为增补区）
+
+## 67. Zero-temperature pressure of the same nonuniform game
+
+Use exactly the primitive graphs, eight original Alice letters $\mathcal A=\{I,X^+,X^-,Y^+,Y^-,p_0,p_1,p_2\}$ and free-endpoint score $W$ of Definition 66.1 and [Theory #429](https://github.com/the-omega-institute/trureturing-source-theories/pull/429), accepted at `868675873e75cc7e4c9c247ac78460d8823ec364`. Proposition 66.2 supplies the uniform spread $17$, $W(w)\le0$, and $V_n=0$ at every horizon. Let $T$ be the shift on $\mathcal A^{\mathbb Z}$, $W_n(x)=W(x_0\cdots x_{n-1})$, and $\mathcal M_T$ its invariant probability measures. All logarithms are natural.
+
+**引理 67.1 (Literal splicing and invariant asymptotic score).** For all actual finite words $u,v$, including the empty word,
+
+$$
+W(u)+W(v)\le W(uv)\le W(u)+W(v)+17. \tag{67.1}
+$$
+
+The continuous affine functional $g:\mathcal M_T\to\mathbb R$ is well defined by
+
+$$
+g(\mu)=\lim_{n\to\infty}\frac1n\int W_n\,d\mu,\qquad
+\frac1\ell\int W_\ell\,d\mu\le g(\mu)\le\frac1\ell\left(\int W_\ell\,d\mu+17\right),\qquad \max g=0. \tag{67.2}
+$$
+
+*Proof.* Every Bob walk on $uv$ splits into walks costing at least $W(u)$ and $W(v)$, proving the lower inequality. For the upper, choose a minimizing walk on $v$ starting at $i$, and a conditional minimizing walk on $u$ ending at $i$. Its prefix cost $A_i(u)$ is at most $W(u)+17$ by the actual spread bound; concatenate these two walks. After integration, stationarity gives the same superadditive and bounded-defect inequalities for $a_n=\int W_n\,d\mu$. Fekete's lemma and iteration in blocks of length $\ell$ give (67.2). Thus the continuous affine functions $\mu\mapsto\int W_\ell\,d\mu/\ell$ converge uniformly to $g$, proving continuity and affinity. We have $g\le0$, with equality for the all-idle Dirac measure. $\square$
+
+**定理 67.2 (Exact maximizing support and bounded ground-state scores).** Let $X\subset\{I,X^+,X^-,Y^+,Y^-\}^{\mathbb Z}$ forbid precisely those finite move words $v$ for which an actual Bob walk from vertex $0$ back to vertex $0$ has negative payoff. These words are determined by the fixed-endpoint min-plus recurrence over $\mathbb Q(\sqrt2)$. Then
+
+$$
+\{\mu\in\mathcal M_T:g(\mu)=0\}=\{\mu\in\mathcal M_T:\mu(X)=1\},\qquad
+-31\le W_n(x)\le0\quad(x\in X,\ n\ge1). \tag{67.3}
+$$
+
+Here support is contained in $X$; equality of the support with $X$ is not required.
+
+*Proof.* Every move leaves $A_0$ nonincreasing and every probe decreases it by at least $15$, by Proposition 66.2. Hence $W_n\le-15N_{\rm probe}$ and a measure assigning probe letters probability $q>0$ has $g\le-15q<0$. For a probe-free measure, let a forbidden word $v$ of length $\ell$ have cylinder probability $p>0$ and a $0$-to-$0$ excursion of cost $-d<0$. Partition $N\ell$ letters into aligned $\ell$-blocks. Use that excursion on every block equal to $v$, and stay at vertex $0$ at zero cost on every other block. This is a legal Bob walk, so stationarity gives $\int W_{N\ell}\,d\mu\le-dNp$ and $g\le-dp/\ell<0$. No independence or ergodicity is needed. The countable union of probe and forbidden-word cylinders is the complement of $X$, proving that $g=0$ forces $\mu(X)=1$.
+
+Conversely, take any block in a two-sided $x\in X$ and a free minimizing Bob path on it. Prepend the actual preceding move to enter its chosen initial vertex from $0$, at cost less than $16$. Append the actual following move to return from its final vertex to $0$, at cost at most $15$: move column $0$ has entries $0,12,14$. If the block score were below $-31$, the enlarged contiguous word would admit a negative $0$-to-$0$ path, contrary to $x\in X$. This proves the uniform bound and hence $g=0$ for every invariant measure carried by $X$. $\square$
+
+**定理 67.3 (Actual partition pressure and its zero-temperature limit).** Counting each original Alice word exactly once, put, for $\beta\ge0$,
+
+$$
+Z_n(\beta)=\sum_{w\in\mathcal A^n}e^{\beta W(w)},\qquad
+P(\beta)=\lim_{n\to\infty}\frac{\log Z_n(\beta)}n.
+$$
+
+The limit exists and satisfies
+
+$$
+P(\beta)=\max_{\mu\in\mathcal M_T}\bigl(h_\mu(T)+\beta g(\mu)\bigr),\qquad
+\lim_{\beta\to\infty}P(\beta)=h_{\rm top}(X). \tag{67.4}
+$$
+
+*Proof.* The lower splice inequality gives $Z_{n+m}\ge Z_nZ_m$, and $Z_n\le8^n$ because $W\le0$. Fekete's lemma proves existence. For completeness, the passage to ordinary additive pressure uses $f_\ell=W_\ell/\ell$ and $S_nf_\ell=\sum_{i=0}^{n-1}f_\ell\circ T^i$. Every edge payoff is at least $-32$, so $-32m\le W_m\le0$. Split an $n$-letter word, $n\ge\ell$, into complete $\ell$-blocks at each of the $\ell$ starting offsets, with the two endpoint pieces left over. Their combined length is at most $2(\ell-1)$. Average (67.1) over these decompositions. Each complete sliding $\ell$-block appears once; the final $\ell-1$ terms of $S_nf_\ell$ contribute between $-32(\ell-1)$ and $0$. There are $n-\ell+1$ complete blocks in total over all offsets, and at most one more splice than blocks per offset. Consequently, uniformly in the cylinder completion,
+
+$$
+S_nf_\ell-64(\ell-1)\le W_n\le
+S_nf_\ell+32(\ell-1)+17\frac{n+1}{\ell}. \tag{67.5}
+$$
+
+Changing the completion of an $n$-cylinder affects only its last $\ell-1$ sliding terms, by a bound independent of $n$. Thus the standard additive pressure $p(\beta f_\ell)$ satisfies $p(\beta f_\ell)\le P(\beta)\le p(\beta f_\ell)+17\beta/\ell$. The finite-alphabet additive variational principle, together with (67.2), now gives the first identity in (67.4) on letting $\ell\to\infty$. Entropy is upper semicontinuous on a finite-alphabet shift, so the maximum is attained.
+
+Write $h_X=h_{\rm top}(X)$. The subshift variational principle and Theorem 67.2 give $P(\beta)\ge h_X$. For an optimizer $\mu_\beta$, the entropy bound $h_{\mu_\beta}\le\log8$ gives $h_X-\log8\le\beta g(\mu_\beta)\le0$. Every weak accumulation point as $\beta\to\infty$ therefore has $g=0$ and is carried by $X$. Since $P(\beta)\le h_{\mu_\beta}$, upper semicontinuity along a subsequence realizing the upper limit gives $\limsup P(\beta)\le h_X$. This proves the second identity. $\square$
+
+**命题 67.4 (Explicit entropy gap and the full same-time grid in $X$).** One has
+
+$$
+\log3\le h_{\rm top}(X)\le\frac{\log(5^{39}-1)}{39}<\log5. \tag{67.6}
+$$
+
+Every balanced word $w_{k,a,b}$ of Proposition 66.2, for every $0\le a,b\le k$, occurs in the language of $X$, retaining its actual length $2k$, score $(0,\{a\theta\},\{b\theta\})$ and $W=0$.
+
+*Proof.* All entries of $I,X^+,Y^+$ are nonnegative, so their full three-letter shift lies in $X$. For the upper bound, the actual word $(X^-)^{39}$ admits the path $0\to1$, then $37$ loops at $1$, then $1\to0$. Its $39$-edge cost is
+
+$$
+22+38(\theta-1)=-54+38\sqrt2<0,
+\qquad (38\sqrt2)^2=2888<2916=54^2.
+$$
+
+Thus $(X^-)^{39}$ is forbidden. Each aligned $39$-letter block has at most $5^{39}-1$ choices, giving $|\mathcal L_n(X)|\le(5^{39}-1)^{\lfloor n/39\rfloor}5^{n\bmod39}$ and (67.6).
+
+Extend $w_{k,a,b}$ on both sides by $I$. Both cumulative signed coordinate-shift trajectories stay in $[0,1)$, including the constant portions outside the word. Their increments on every contiguous interval lie in $(-1,1)$. In any actual Bob $0$-to-$0$ walk with $r\ge1$ switches, each switch costs more than $9$, since its toll is at least $10$ and its column shift exceeds $-1$. Each maximal diagonal run costs more than $-1$ by the interval bound (and costs zero in state $0$). There are at most $r+1$ such runs, so the total cost exceeds $9r-(r+1)=8r-1>0$. A walk with no switch stays at $0$ and costs zero. Every finite interval of this extension therefore has fixed-$0$-to-$0$ minimum zero. The extension belongs to $X$, proving the entire same-time grid inclusion in the original game. $\square$
+
+The [supplied pressure proof](../q61-unrestricted-toll-obstruction-20261205/zero-temperature-pressure.txt) and [approved independent audit](../q61-unrestricted-toll-obstruction-20261205/pressure-independent-audit.json) are preserved as received. The audit's recorded pressure-text hash precedes the reviewed deletion of the orphan word “Its”; that deletion changes no mathematics. This repo-derived continuation uses the same physical game as §66 and standard finite-alphabet additive pressure and entropy variational principles. It does not settle either universal Q6.1 assertion. The mathematical audit and this author/ingest publication are distinct; this publication used no additional agents or Lean/kernel run. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7424426821).
+
+## 追加锚（本行以下为增补区）

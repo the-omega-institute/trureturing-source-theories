@@ -1,0 +1,25 @@
+**定理 67.3 (Actual partition pressure and its zero-temperature limit).** Counting each original Alice word exactly once, put, for $\beta\ge0$,
+
+$$
+Z_n(\beta)=\sum_{w\in\mathcal A^n}e^{\beta W(w)},\qquad
+P(\beta)=\lim_{n\to\infty}\frac{\log Z_n(\beta)}n.
+$$
+
+The limit exists and satisfies
+
+$$
+P(\beta)=\max_{\mu\in\mathcal M_T}\bigl(h_\mu(T)+\beta g(\mu)\bigr),\qquad
+\lim_{\beta\to\infty}P(\beta)=h_{\rm top}(X). \tag{67.4}
+$$
+
+*Proof.* The lower splice inequality gives $Z_{n+m}\ge Z_nZ_m$, and $Z_n\le8^n$ because $W\le0$. Fekete's lemma proves existence. For completeness, the passage to ordinary additive pressure uses $f_\ell=W_\ell/\ell$ and $S_nf_\ell=\sum_{i=0}^{n-1}f_\ell\circ T^i$. Every edge payoff is at least $-32$, so $-32m\le W_m\le0$. Split an $n$-letter word, $n\ge\ell$, into complete $\ell$-blocks at each of the $\ell$ starting offsets, with the two endpoint pieces left over. Their combined length is at most $2(\ell-1)$. Average (67.1) over these decompositions. Each complete sliding $\ell$-block appears once; the final $\ell-1$ terms of $S_nf_\ell$ contribute between $-32(\ell-1)$ and $0$. There are $n-\ell+1$ complete blocks in total over all offsets, and at most one more splice than blocks per offset. Consequently, uniformly in the cylinder completion,
+
+$$
+S_nf_\ell-64(\ell-1)\le W_n\le
+S_nf_\ell+32(\ell-1)+17\frac{n+1}{\ell}. \tag{67.5}
+$$
+
+Changing the completion of an $n$-cylinder affects only its last $\ell-1$ sliding terms, by a bound independent of $n$. Thus the standard additive pressure $p(\beta f_\ell)$ satisfies $p(\beta f_\ell)\le P(\beta)\le p(\beta f_\ell)+17\beta/\ell$. The finite-alphabet additive variational principle, together with (67.2), now gives the first identity in (67.4) on letting $\ell\to\infty$. Entropy is upper semicontinuous on a finite-alphabet shift, so the maximum is attained.
+
+Write $h_X=h_{\rm top}(X)$. The subshift variational principle and Theorem 67.2 give $P(\beta)\ge h_X$. For an optimizer $\mu_\beta$, the entropy bound $h_{\mu_\beta}\le\log8$ gives $h_X-\log8\le\beta g(\mu_\beta)\le0$. Every weak accumulation point as $\beta\to\infty$ therefore has $g=0$ and is carried by $X$. Since $P(\beta)\le h_{\mu_\beta}$, upper semicontinuity along a subsequence realizing the upper limit gives $\limsup P(\beta)\le h_X$. This proves the second identity. $\square$
+

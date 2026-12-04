@@ -1,0 +1,4 @@
+## 67. Zero-temperature pressure of the same nonuniform game
+
+Use exactly the primitive graphs, eight original Alice letters $\mathcal A=\{I,X^+,X^-,Y^+,Y^-,p_0,p_1,p_2\}$ and free-endpoint score $W$ of Definition 66.1 and [Theory #429](https://github.com/the-omega-institute/trureturing-source-theories/pull/429), accepted at `868675873e75cc7e4c9c247ac78460d8823ec364`. Proposition 66.2 supplies the uniform spread $17$, $W(w)\le0$, and $V_n=0$ at every horizon. Let $T$ be the shift on $\mathcal A^{\mathbb Z}$, $W_n(x)=W(x_0\cdots x_{n-1})$, and $\mathcal M_T$ its invariant probability measures. All logarithms are natural.
+

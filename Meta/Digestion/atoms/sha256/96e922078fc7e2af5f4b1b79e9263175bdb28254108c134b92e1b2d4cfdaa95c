@@ -1,0 +1,21 @@
+**命题 67.4 (Explicit entropy gap and the full same-time grid in $X$).** One has
+
+$$
+\log3\le h_{\rm top}(X)\le\frac{\log(5^{39}-1)}{39}<\log5. \tag{67.6}
+$$
+
+Every balanced word $w_{k,a,b}$ of Proposition 66.2, for every $0\le a,b\le k$, occurs in the language of $X$, retaining its actual length $2k$, score $(0,\{a\theta\},\{b\theta\})$ and $W=0$.
+
+*Proof.* All entries of $I,X^+,Y^+$ are nonnegative, so their full three-letter shift lies in $X$. For the upper bound, the actual word $(X^-)^{39}$ admits the path $0\to1$, then $37$ loops at $1$, then $1\to0$. Its $39$-edge cost is
+
+$$
+22+38(\theta-1)=-54+38\sqrt2<0,
+\qquad (38\sqrt2)^2=2888<2916=54^2.
+$$
+
+Thus $(X^-)^{39}$ is forbidden. Each aligned $39$-letter block has at most $5^{39}-1$ choices, giving $|\mathcal L_n(X)|\le(5^{39}-1)^{\lfloor n/39\rfloor}5^{n\bmod39}$ and (67.6).
+
+Extend $w_{k,a,b}$ on both sides by $I$. Both cumulative signed coordinate-shift trajectories stay in $[0,1)$, including the constant portions outside the word. Their increments on every contiguous interval lie in $(-1,1)$. In any actual Bob $0$-to-$0$ walk with $r\ge1$ switches, each switch costs more than $9$, since its toll is at least $10$ and its column shift exceeds $-1$. Each maximal diagonal run costs more than $-1$ by the interval bound (and costs zero in state $0$). There are at most $r+1$ such runs, so the total cost exceeds $9r-(r+1)=8r-1>0$. A walk with no switch stays at $0$ and costs zero. Every finite interval of this extension therefore has fixed-$0$-to-$0$ minimum zero. The extension belongs to $X$, proving the entire same-time grid inclusion in the original game. $\square$
+
+The [supplied pressure proof](../q61-unrestricted-toll-obstruction-20261205/zero-temperature-pressure.txt) and [approved independent audit](../q61-unrestricted-toll-obstruction-20261205/pressure-independent-audit.json) are preserved as received. The audit's recorded pressure-text hash precedes the reviewed deletion of the orphan word “Its”; that deletion changes no mathematics. This repo-derived continuation uses the same physical game as §66 and standard finite-alphabet additive pressure and entropy variational principles. It does not settle either universal Q6.1 assertion. The mathematical audit and this author/ingest publication are distinct; this publication used no additional agents or Lean/kernel run. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7424426821).
+
