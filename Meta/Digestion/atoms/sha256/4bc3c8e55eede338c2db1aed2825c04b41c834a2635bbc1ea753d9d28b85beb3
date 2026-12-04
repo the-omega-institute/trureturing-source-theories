@@ -1,0 +1,74 @@
+**Corollary 60.1 (Arbitrary-isolated joint iff).** For each $r\ge d/2$, the conditional estimate
+
+$$
+\|Ju\|_2\le C\|u\|_r
+\left[\log\left(e+\frac{\|u\|_r}{\|\mathcal DJu\|_{\mathcal Y\oplus\mathcal Y}}\right)\right]^{-r},\qquad u\in G,
+\tag{60.2}
+$$
+
+with zero-data right side zero, is equivalent to existence of a raw strategy family attaining squared minimax order $m^{-2r/d}$ on the original smooth radius-$M$ class with a fixed finite $K_*>0$ and every queried gap satisfying $e^{-K_*m^{1/d}}\le|t_i|<t_0$. Necessity allows arbitrary measurable predictable randomized physical products and frequencies, selected using the entire past and a parameter-independent private seed. Sufficiency uses predetermined real physical unit products, at most two common opposite frequencies $\Lambda\pm t_m$ per sample size, and at most $6q$ raw readings per fitted harmonic coefficient. Sufficiency holds for every $r>0$. The detuning constant is existential, not every prescribed $K_*$. Estimate (60.2) itself is not proved here.
+
+*Proof: physical sufficiency.* The Hilbert-space proof of (56.1)–(56.4) applies to $\mathcal DJ$ with the same $G,J$. Under (60.2), at $\alpha=e^{-aL}$ its inverse weights $w_j=(u_j,v_j)$ for harmonics through degree $L$ have aggregate squared norm at most $p_L/(4\alpha)$, bias $O(ML^{-r})$, and $p_L\asymp L^d$. No ground positivity or ground coefficient asymptotic is used in that functional-calculus argument.
+
+Let $U_D=\operatorname{span}\{\psi_a|_D\}$ and $U_N=\operatorname{span}\{\psi_a|_N\}$. Each has dimension $q$: a dependent combination would have zero Dirichlet and Neumann data on an open cap and vanish by boundary Cauchy uniqueness. The ranges in (60.1) lie respectively in
+
+$$
+\mathcal S_H=U_D\otimes U_N,\qquad
+\mathcal S_B=(U_D\otimes L^2(N))\mathbin{\oplus}(U_D^\perp\otimes U_N).
+\tag{60.3}
+$$
+
+Project $u_j,v_j$ onto these closed spaces; relevant pairings are unchanged and norms cannot increase. Expanding in a real orthonormal basis of $U_D$ expresses the first weight as at most $q$ products. For the second, expand its first orthogonal summand in $U_D$ and its second in $U_N$, obtaining at most $2q$ products. Parseval makes the sum of squared product scales exactly the squared projected norm, separately for each component. Normalize every nonzero factor and retain its known real scale in postprocessing. All factors have the original physical support and $dS$ norm one; the original cutoffs equal one there.
+
+For every product occurrence $p$ take fresh independent raw readings $Z_+,Z_-$ at the same two frequencies, with $\gamma_\pm=\gamma(\Lambda\pm t)$. The exact mean identities are
+
+$$
+\begin{aligned}
+\mathbb E\frac{t^2}{2}(Z_+/\gamma_++Z_-/\gamma_-)
+ &=\langle Hh,p\rangle+\frac{t^2}{2}\langle(R_t+R_{-t})h,p\rangle,\\
+\mathbb E\frac{t}{2}(Z_+/\gamma_+-Z_-/\gamma_-)
+ &=\langle Bh,p\rangle+\frac{t}{2}\langle(R_t-R_{-t})h,p\rangle.
+\end{aligned}
+\tag{60.4}
+$$
+
+Their variances are exactly $\sigma^2t^4(\gamma_+^{-2}+\gamma_-^{-2})/4$ and $\sigma^2t^2(\gamma_+^{-2}+\gamma_-^{-2})/4$. The two raw variances are equal; their rescaled variances need not be. The simple poles cancel in the sum and the double poles cancel in the difference. Cauchy–Schwarz bounds deterministic product errors without any independence assumption. With fresh noise for each occurrence, the summed squared bias and variance are at most $C_qt^2(M^2+\sigma^2)p_L/\alpha$ for $|t|\le1$. Thus the total risk is bounded by
+
+$$
+C\left[M^2L^{-2r}+t^2(M^2+\sigma^2)p_Le^{aL}\right].
+\tag{60.5}
+$$
+
+There are at most $2(q+2q)p_L=6qp_L$ readings. Choose maximal $L$ with $6qp_L\le m$ and $t=e^{-bL}$, $b>a/2$, for sufficiently large $m$ that both frequencies are in the fixed disk. Then $L\asymp m^{1/d}$, (60.5) gives the upper, and some fixed $K_*$ gives the required floor. Ignore unused readings; the finite initial range uses the zero estimator. The unrestricted adaptive lower of §§49,51 supplies the matching order even under this frequency restriction.
+
+*Proof: the analytic endpoint input.* The actual remainder has the stronger property
+
+$$
+v_j\rightharpoonup0\text{ in }X,\quad\sup_j\|v_j\|_2<\infty
+\quad\Longrightarrow\quad\sup_{|t|\le t_0}\|R_tv_j\|_{\mathcal Y}\longrightarrow0.
+\tag{60.6}
+$$
+
+To prove it, let $C(t)$ denote the finite sum of cross kernels using $a_a(\Lambda+t)$. Then $B=C(0)$ and $R_t=K^{\rm reg}_{\Lambda+t}+[C(t)-C(0)]/t$, extended at zero. Multiplication $h\mapsto(E_\kappa h)\phi_a$ is bounded $X\to L^2(B_R)$. The cross divided-difference factor is exactly $-\partial_\nu S_{\Lambda+t}S_\Lambda[(E_\kappa h)\phi_a]$. Its pre-trace operator is norm-continuous into $H^2(B_R)$ on the closed isolated interval. The normal trace into $H^{1/2}(\Sigma)$ followed by the compact inclusion into $L^2(\Sigma)$ is compact. A finite operator-norm cover of the interval proves uniform weak-to-strong decay; tensoring with finitely many fixed $\psi_a$ preserves it. No positivity of the excited reduced resolvent is needed.
+
+For the regular product use the separated-control-collar argument of Lemma 57.1 on a finite cover of all of $K$, with the finite analytic projection source now summed over the entire eigenspace. The exact regular Poisson estimates remain uniform over both full caps and the closed disk. Near either boundary pole the other factor vanishes to first order, so the product has the integrable majorant $C\operatorname{dist}(X,\Sigma)^2|X-x|^{-n}$ (and its $y$ counterpart). The positive-gap incoming inverse $(-\Delta+\kappa)_D^{-1}$, uniform global $L^1$ bounds, truncation and local analytic Dirichlet trace estimates therefore give common input polydisks and uniform factorial bounds, exactly as in §57. Fix a partition $\chi_a$ and charts $\theta_a$ on this finite cover. Taylor degree $k$ then approximates the operator with error $Ce^{-ck}$, uniformly in $t$, using only the common finite input functionals $h\mapsto\int_Kh\chi_a\theta_a^\beta\,dS$, $|\beta|\le k$, with uniformly bounded $\mathcal Y$ coefficient functions. For weakly null $v_j$, these finitely many pairings tend to zero. First fix large $k$, then let $j$ grow. This proves (60.6); mere collective compactness would not. The constant double coefficient contributes no additional remainder. Radial nodes and eigenfunction signs do not alter any of these estimates.
+
+*Proof: necessity for the original adaptive experiment.* Failure of (60.2), homogeneity and the defining smooth density of $G$ give smooth admissible directions with $\|h_j\|_r=1$, $\eta_j=\|h_j\|_2$, $\delta_j=\|\mathcal Dh_j\|>0$, $\delta_j\to0$, and $\eta_j[\log(1/\delta_j)]^r\to\infty$, as in §58. Fix the constants $K_*$ and upper-risk coefficient of a hypothetical successful family. Choose integers $m_j$ so that $L_j=m_j^{1/d}\sim\log(1/\delta_j)/[2(2K_*+1)]$. For any fixed $H_*>0$ set $g_j=H_*L_j^{-r}h_j/\eta_j$. Eventually $g_j\in\mathcal H_r(M)$, $\|g_j\|_2=H_*L_j^{-r}$ and $\|\mathcal Dg_j\|\le M\delta_j$. The alternatives $0,g_j$ are fixed before seed and histories.
+
+At each common history and seed the same predictable strategy selects the same physical query in the two conditional densities. The floor bounds its combined pole mean by $CM(e^{2K_*L_j}+e^{K_*L_j})\delta_j$. Put $v_j=h_j/\eta_j$. These have unit norm and $\|\mathcal Dv_j\|=\delta_j/\eta_j\to0$. Injectivity forces every weak subsequential limit to vanish, hence $v_j\rightharpoonup0$. By (60.6), $\epsilon_j=\sup_t\|R_tv_j\|\to0$. Thus the exact conditional Gaussian entropy formula and chain rule give
+
+$$
+\begin{aligned}
+\operatorname{KL}(P_{g_j},P_0)
+&=\frac1{2\sigma^2}\mathbb E_{g_j}\sum_{i\le m_j}
+ |\langle T_{\Lambda+t_i}g_j,f_i\otimes g_i^{\rm probe}\rangle|^2\\
+&\le C_\sigma\left[m_jM^2e^{4K_*L_j}\delta_j^2
+H_*^2L_j^{d-2r}\epsilon_j^2\right]\longrightarrow0.
+\end{aligned}
+\tag{60.7}
+$$
+
+The first term decays exponentially by the choice of $L_j$, including polynomial $m_j$; the second tends to zero also at $r=d/2$. The known bounded $\gamma$ changes only constants. The raw conditional variance is always exactly $\sigma^2$; parameter-independent seed and action kernels cancel. Padding covers stopping before $m_j$, and no equality of history laws or independence of probes from earlier outcomes is assumed. Le Cam/Pinsker gives maximum squared risk at least $H_*^2L_j^{-2r}/16$ eventually. Choose fixed $H_*$ large enough to contradict the proposed upper constant; $\|g_j\|_r\to0$ still ensures eventual admissibility. This proves necessity and the corollary.
+
+This is a repo-derived analytic argument based on the source supplement [source supplement](../calderon-arbitrary-resonance-equivalence-20261205/arbitrary-resonance-joint-equivalence.txt) (SHA256 `68c0ae7066f91490c69a40950b761173ddf38d643fc4bdf35b2e01fa07e42218`) and its [independent audit](../calderon-arbitrary-resonance-equivalence-20261205/audit.txt) (SHA256 `a578479c6d498139368bbc1efd852fac25416313bca49ae9b161e8db4385db06`), both dated 2026-12-05. The audit approves the conditional equivalence, the two-sign cancellation, $6q$ count and endpoint argument; it does not prove (60.2). The original external source remains DKN, arXiv:1701.09056v2, in the scope explained in §59. This append supplies no inverse-log upper estimate, necessity for $r<d/2$, or quantitative one-common-frequency upper at a general resonance. It does not replace the joint datum by the smaller projected residue in the converse. At the ground eigenvalue $H=0$ on $X$ and the joint datum reduces to the full simple residue; §58 independently permits its one-frequency construction. The displayed symmetric construction still uses two frequencies. All claims concern the original linearized experiment, with no Lean or nonlinear likelihood certification.
+

@@ -1,0 +1,19 @@
+## 60. Joint-residue equivalence at every fixed isolated resonance
+
+This corollary extends the ground full-residue equivalence of §§55–59 at predecessor revision `a4d1cc4fb290db7aa3800929a87f901927fcc1b2` (Theory #420), not its ground-specific Bessel formula. The original physical and zero-first-parameter results are pinned to [Theory #414](https://github.com/the-omega-institute/trureturing-source-theories/pull/414), manuscript revision `38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02`, SHA256 `028542d0c4b3f5a12a06b5b89d4f97f31832c09ab5e78ac9078308aa8a5591b9`. Earlier scope statements retain their historical meaning.
+
+Keep the physical ball, $n\ge3$, $d=n-1$, original disjoint caps, cutoffs, measures, smooth truth class $\mathcal H_r(M)$ and exact completion $G$, inclusion $J:G\to X$, of §§44,51,55. In particular $\kappa=4\lambda_0/(n-2)$ and $\lambda_1(B_R)>\max\{\lambda_0,-\kappa,0\}$; all admissible first parameters, including zero, are retained. Fix any isolated physical Dirichlet eigenvalue $\Lambda$ with its entire real volume-orthonormal eigenspace $\phi_1,\ldots,\phi_q$ (all angular multiplicities and radial indices). Choose a fixed sufficiently small closed isolated disk avoiding $0,\lambda_0$. Constants may depend on this fixed instance, $r,M,\sigma>0$. No uniformity over changing resonances is claimed. Write $\mathcal Y=L^2(D\times N;\mathbb R,dS_xdS_y)$, $z=E_\kappa h$, and $\psi_a=\partial_\nu\phi_a$ with the physical outward unit normal. The true unmultiplied Laurent coefficients are
+
+$$
+\begin{aligned}
+K_{\Lambda+t}h&=t^{-2}Hh+t^{-1}Bh+R_th,\\
+Hh&=\sum_{a,b=1}^q\psi_a|_D\otimes\psi_b|_N\int_{B_R}z\phi_a\phi_b\,dx,\\
+Bh&=\sum_{a=1}^q(\psi_a|_D\otimes a_a|_N+a_a|_D\otimes\psi_a|_N),
+\qquad a_a=-\partial_\nu S_\Lambda[z\phi_a],\\
+\mathcal Dh&=(Hh,Bh)\in\mathcal Y\oplus\mathcal Y.
+\end{aligned}
+\tag{60.1}
+$$
+
+Here $S_\mu=(-\Delta_D-\mu)^{-1}(I-\Pi_\Lambda)$ is the analytic reduced resolvent. Both coefficients, including the double pole, are retained with their original signs and volume integrals. The measured operator remains $T_\mu=\gamma(\mu)K_\mu$, $\gamma(\mu)=4(\lambda_0-\mu)/(n-2)$, known and bounded away from zero on this interval. Every raw reading is the original real physical product pairing plus independent $N(0,\sigma^2)$ noise, before rescaling. The scalar and separately specified zero-patch-scale flux conventions are as in §44. Lemma 45.1 and §§26–29 give (60.1) with $\sup_{|t|\le t_0}\|R_t\|_{X\to\mathcal Y}<\infty$ on the whole original caps. The compact subcaps used for the injective projected channel are only a proof device: projection of $B$ there gives the injective $B_1$ of §§45–48,51–52. Hence $\mathcal D$ is bounded and injective on $X$, also at $\lambda_0=0$.
+

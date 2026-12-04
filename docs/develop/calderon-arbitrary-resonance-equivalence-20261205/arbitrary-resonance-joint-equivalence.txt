@@ -1,0 +1,110 @@
+Exponential detuning at a fixed multiple or excited Dirichlet resonance
+
+Use the original physical linearized ball, disjoint measured caps and
+control support, actual unit product probes and fixed absolute noise
+of the pinned Theory §§25–32 and 44–54. Let d=n-1, and let Lambda be
+any fixed isolated physical Dirichlet eigenvalue with a full real
+L2-orthonormal eigenspace basis phi_1,...,phi_q. Use the same X and G
+as in proof.txt, including real supported mean zero. Let Yb=L2(D x N)
+with physical measures, H the true double-pole coefficient and B the
+true simple-pole coefficient. For the unmultiplied kernel,
+ K_(Lambda+t)=t^(-2) H + t^(-1) B+R_t,
+uniformly in X->Yb on its fixed sufficiently small isolated punctured
+interval. The measured T_mu is gamma(mu)K_mu and gamma is known,
+bounded and bounded away from zero. Here H is the sum of double
+products psi_a tensor psi_b with the actual volume coefficients
+int (E_kappa h) phi_a phi_b. B is the cross term of (45.1).
+This statement includes the original admissible zero first parameter.
+
+Let Djoint h=(Hh,Bh) into the real direct sum Yb direct sum Yb.
+For each r>=d/2, inverse-logarithmic conditional stability of Djoint
+on the exact G with exponent r is equivalent to attainment of the
+raw squared minimax order m^(-2r/d) with admissible |t|>=exp(-K m^(1/d))
+for some fixed K, even for arbitrary predictable randomized physical
+query designs. The sufficient direction holds for any r>0, and uses
+predetermined real product probes and at most two common frequencies
+for each sample size. Both are chosen from the original fixed
+punctured neighborhood; no queried datum at t=0 is needed. This
+does not prove the logarithmic bound itself.
+
+1. Actual reconstruction from bounded joint weights
+
+The joint map is bounded. It is injective since projection of the B
+component into the physical one-sided residue gives the pinned
+injective map (45.1)--(48.6), including its approved zero case.
+The deterministic Hilbert-space argument of proof.txt §§4–5
+applies to Djoint with its same G, J and physical Yb direct sum.
+From the assumed modulus one gets bias O(M L^-r) with alpha=exp(-aL)
+and adjoint coordinate weights with total squared Hilbert norms at most
+p_L/(4alpha) for p_L harmonics through degree L.
+
+Set U_D=span{psi_a|_D}, U_N=span{psi_a|_N}, q=dim U_D=dim U_N.
+The equality of dimensions follows from the same Dirichlet-Cauchy
+unique continuation as the pin. H ranges in U_D tensor U_N and B
+ranges in
+ (U_D tensor L2(N)) orthogonal plus (U_D-perp tensor U_N).
+These are closed real subspaces. Project each dual data weight onto
+the indicated exact subspace without increasing norm or changing its
+designed pairing. An H weight is a sum of at most q products, by
+expanding its first factor in a real orthonormal basis of U_D.
+A B weight is a sum of at most 2q products, using first the basis of
+U_D in the first orthogonal summand and then the basis of U_N in the
+second. The sum of squared product weights equals the squared Hilbert
+norm in each case by the orthogonal decompositions. Normalize all
+nonzero physical products and carry their known real scales into
+postprocessing. All probes are legitimate and deterministic.
+
+For every product weight used for H, obtain two independent raw
+readings at mu=Lambda+t and Lambda-t, divide each by its own gamma,
+and multiply their sum by t^2/2. The resulting mean is exactly the
+H pairing plus O(t^2 ||h||_2) and variance O(t^4 sigma^2). For each
+product weight used for B, use t/2 times the difference of the two
+similarly rescaled raw readings. Its mean is exactly the B pairing
+plus O(|t| ||h||_2), with variance O(t^2 sigma^2). This uses all
+actual poles. The signs, independent equal absolute raw noises
+and known multiplier are retained. For fixed q and small |t|,
+the aggregate squared bias and variance are bounded by
+ C_q t^2 (M^2+sigma^2) p_L/alpha
+by the finite-dimensional product sums and Cauchy--Schwarz. The
+number of readings is at most 6q p_L. Take L maximal with
+6q p_L<=m and t=exp(-bL) for fixed b>a/2. The estimates of the
+ground argument prove the same sharp polynomial upper and show
+|t|>=exp(-K m^(1/d)) with fixed K large enough. Alongside the
+already-pinned unrestricted lower, this is the claimed sufficient
+direction for actual designs at both frequencies.
+
+2. Necessity for all predictable original raw strategies
+
+If the conditional modulus fails, repeat the exact alternatives
+from full-residue-statistical-equivalence.txt using
+delta_j=||Djoint h_j||_{Yb direct sum Yb} with ||h_j||_r=1.
+Set L_j=m_j^(1/d) comparable to
+log(1/delta_j)/(2(2K+1)). Choose
+g_j=H_0 L_j^-r h_j/||h_j||_2 of Sobolev norm <=M for arbitrary fixed
+H_0>0 and all large j. All hypotheses about true support, mean,
+pre-seed alternatives and exact normalization carry over. With
+the frequency floor the combined pole means on any conditional
+history are O(M exp(2K L_j) delta_j), exponentially small.
+The actual R_t has the uniformly weak-to-strong property of the
+ground proof on every fixed isolated disk: each regular-product
+row has the same uniform analytic input bound on the finite cover,
+and the finitely many divided-difference cross terms have the
+same norm-continuous reduced resolvent and compact normal trace.
+The double-pole coefficient is independent of t and contributes
+no extra remainder. Thus the regular term on g_j is uniformly
+O(H_0 L_j^-r), and uniformly little-o of it if r=d/2 because
+h_j/||h_j||_2 tends weakly to zero by injectivity of the joint map.
+The conditional Gaussian transcript KL tends to zero, including
+the critical exponent. Le Cam on 0 and g_j gives a contradiction to
+the claimed raw upper for sufficiently large fixed H_0, as before.
+The truth may be chosen smooth with support in K interior by the
+same defining density of G. This proves the converse.
+
+The polynomial estimator requires at most two common detunings
+of opposite sign. Quantitative sufficiency for arbitrary isolated
+resonances using exactly one common frequency and the necessity for
+r<d/2 remain separate. At the first eigenvalue H vanishes and the
+two-frequency construction reduces to the one-frequency result
+of full-residue-statistical-equivalence.txt. In particular the
+joint conditional estimate at higher resonance cannot be replaced
+by one for the smaller projected residue in the necessity argument.
