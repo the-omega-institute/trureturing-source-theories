@@ -1,0 +1,239 @@
+**Proposition 18.3 (An unused pair detecting the full second block).**
+For any of the finite dimensions and prescribed distinct frequencies
+in Theorem 18.1, one may choose the design and branches so that all of
+(18.4) still holds, but one additional nonnegative nonzero pair
+$f_{\rm w}\in C_c^\infty(D)$, $\psi_{\rm w}\in C_c^\infty(N)$,
+outside the two fitted spans, distinguishes every two sufficiently
+small distinct branch parameters at the selected second frequency.
+The same $Q+1$ independently fitted controls suffice. This variant
+adds one unmeasured profile with a prescribed coefficient $Kt$; it is
+not an extra fitted variable.
+
+*Proof.* Before freezing $\epsilon$ and the design, add one more
+distant site $y_{\rm w}$, extend the parallel measured tubes to include
+its input and test caps, and choose fixed-profile probes
+$f_{\rm w},\psi_{\rm w}$ there. Their supports are disjoint from all
+old probe supports, so neither belongs to the respective old span.
+Place a nonnegative nonzero central unmeasured bump $\chi_{\rm w}$
+at that site. Add $Kt\chi_{\rm w}$ to each separate trace prescription
+(18.6), with a fixed positive $K$ to be selected. Retain only the old
+$Q$ local fitted variables and the remote fitted variable.
+The old control Jacobian still satisfies (18.29): changing the
+measured cutoffs and the prescribed $t$ tangent does not change its
+control derivatives at the origin.
+
+Write $Z_{\rm w}=E\chi_{\rm w}$ and
+$W_{\rm w}(\mu)=P_g(\mu)f_{\rm w}\,P_g(\mu)\psi_{\rm w}$.
+Before fitting, the tangent is
+
+$$
+z_0=E(b_D\chi_D+a\chi_N+K\chi_{\rm w}),
+\qquad b_D=n\text{ for }S,\quad b_D=-a\text{ for }F.
+\tag{18.32}
+$$
+
+Since $0\le\chi_D,\chi_N\le1$, the uniform Poisson bound gives
+$\|z_0\|_\infty\le C(1+K)$ and
+$|\int_Mz_0|\le C(1+K)$. No cap-sized mass estimate for an entire
+connected ribbon is required. The local witness box and (18.15) give
+
+$$
+\int_Mz_0W_{\rm w}(\mu)
+\ge(Kc_{\rm w}-C_0)\epsilon^n,\qquad c_{\rm w}>0,
+\tag{18.33}
+$$
+
+uniformly on $I$. Choose $K$ first so $Kc_{\rm w}-C_0>0$.
+Apply the IFT to the old constraints and volume as before. The
+normalized $t$ forcing in their first $Q$ rows is bounded by
+$C(1+K)$ using (18.20), (18.21); the normalized volume forcing has
+the same bound using the preceding bounded integral. Equation
+(18.29) therefore gives
+
+$$
+|s'_\alpha(0)|+|s'_R(0)|\le C_{m,k}(1+K).
+\tag{18.34}
+$$
+
+For this single-site witness the sharper matched-pair estimates used
+above give
+
+$$
+\int_MZ_\alpha W_{\rm w}=O(\epsilon^{2n-1})
+\quad\text{for every old local site }\alpha,\qquad
+\int_MZ_RW_{\rm w}=O(\epsilon^n\omega_n(\epsilon)).
+\tag{18.35}
+$$
+
+Thus the fitted tangent
+$z=z_0+\sum_\alpha s'_\alpha(0)Z_\alpha+s'_R(0)Z_R$ satisfies
+
+$$
+\int_MzW_{\rm w}(\mu)
+\ge\epsilon^n\left[
+Kc_{\rm w}-C_0-C_{m,k}(1+K)
+              (\epsilon^{n-1}+\omega_n(\epsilon))\right]>0
+\tag{18.36}
+$$
+
+after choosing $\epsilon$ sufficiently small following $K$. All old
+constraints are imposed exactly, and the first-frequency constants
+and gauge separation remain unchanged. Notice that (18.34) alone
+suffices: an improved small remote coefficient, available for a
+cap-only interpolation, is unnecessary for the connected tubes.
+
+Differentiate the actual reading identity (18.12) at the fixed
+$\delta=\mu-\lambda_0\ne0$. It yields
+
+$$
+\left.\partial_t m_{g_t}^\bullet
+                  (\mu;f_{\rm w},\psi_{\rm w})\right|_{t=0}
+=-\delta r\int_MzW_{\rm w}(\mu)\ne0.
+\tag{18.37}
+$$
+
+By continuity its sign persists on a smaller interval. Integration
+of the derivative then gives, for any $s,t$ in that interval,
+
+$$
+\begin{aligned}
+\bigl|m_{g_t}^\bullet(\mu;f_{\rm w},\psi_{\rm w})
+      -m_{g_s}^\bullet(\mu;f_{\rm w},\psi_{\rm w})\bigr|
+ &\ge c|\mu-\lambda_0|\epsilon^n|t-s|,\\
+\|\Lambda_{g_t}^{\bullet,D,N}(\mu)
+       -\Lambda_{g_s}^{\bullet,D,N}(\mu)\|
+ &\ge
+\frac{c|\mu-\lambda_0|\epsilon^n|t-s|}
+ {\|f_{\rm w}\|_{H_D}\|\psi_{\rm w}\|_{H_N}}.
+\end{aligned}
+\tag{18.38}
+$$
+
+The physical probes and their norms are fixed before varying $s,t$.
+This is an explicit inequality of the full second-frequency blocks
+coexisting with equality of the fitted finite block. It is consistent
+with Proposition 18.2 because the witness is outside its allowed
+spans. The construction and proof apply separately to $S$ and $F$.
+
+**Quantifier and inverse-problem boundary.** The choice order is
+$n,\lambda_0,I$; then a sufficiently small ball independent of $m,k$;
+then finite $m,k$, the fixed site spacing, profiles and a sufficiently
+small positive $\epsilon$; then a fitted branch for the selected
+$\mu$. In the optional variant $K$ is chosen before $\epsilon$.
+The separation, trace norms, conditioning and deformation interval
+may depend on this design. There is no limiting nontrivial metric
+asserted as $m,k\to\infty$, nor is a fixed branch fitted simultaneously
+to every $\mu$. The number $mk+1$ of controls is sufficient, with
+no minimality claim.
+
+For arbitrary preassigned patches and probes, an additional rank
+condition remains necessary for this IFT argument. More precisely,
+on an unmeasured open set $U$, with $R_L$ the zero-Dirichlet inverse
+of $L$, the rows of the free boundary tangent map, after dividing the
+volume and moment rows by $d$ and $r$, are represented by
+
+$$
+k_0=-\partial_{\nu_g}R_L1,\qquad
+k_{ij}=-\partial_{\nu_g}R_L
+        \bigl[(P_g(\mu)f_i)(P_g(\mu)\psi_j)\bigr].
+\tag{18.39}
+$$
+
+Indeed (18.16) with a general source gives the pairings
+$\int_U h k_0$ and $\int_U h k_{ij}$ for a boundary tangent $h$.
+The tangent map is onto $\mathbb R^{Q+1}$ exactly when these kernels
+are linearly independent on $U$: a nonzero annihilator is precisely
+a linear relation among them, and conversely any proper finite
+dimensional range has an annihilator. Independence permits selection
+of $Q+1$ smooth boundary controls with invertible moment matrix.
+Positivity alone does not prove independence. A dependence obstructs
+a prescribed $t$ tangent only if its forcing has nonzero pairing with
+that annihilator; dependence alone does not exclude a nonlinear branch.
+The constructed sites avoid the dependence quantitatively by (18.29).
+
+Full second-frequency equality for a fixed constructed metric would
+instead require
+
+$$
+\int_M(\rho-1)U_w(\mu)f\,P_g(\mu)\psi\,dV_g=0
+\quad\text{for every }f\in C_c^\infty(D),\quad
+\psi\in C_c^\infty(N).
+\tag{18.40}
+$$
+
+The finite-rank argument does not establish this infinite collection
+or the product-completeness assertion discussed in (17.8). Increasing
+the finite dimensions does not exchange those quantifiers. Proposition
+18.3 can explicitly violate (18.40) while retaining the whole fitted
+rectangle. Thus no general two-frequency full-block uniqueness theorem
+or full two-frequency counterexample is obtained here.
+
+The conventions also retain their actual separate scopes. In the
+scalar construction the reverse first-frequency block has multiplier
+$e^{-4(n-1)t/a}$, so it differs from its nonzero background block at
+$t\ne0$; nonzeroness follows from Hopf's lemma for a positive input on
+the reverse patch. In the flux construction both first-frequency
+directions agree. Requiring both forward scalar and forward flux
+equality for the same patch-constant factor would require
+$\alpha^a\beta^{-n}=1$ and $(\alpha\beta)^a=1$, hence
+$\alpha=\beta=1$. The two nontrivial constructions are therefore not
+one simultaneous scalar-and-flux example. Exact volume and a nontrivial
+$w$ also force $w-1$ to change sign; this is compatible with $w>0$ and
+with positive probe solutions, and explains why signed fitted
+coefficients are allowed.
+
+**Sources and literature status.** The literature-attested input is
+Daudé–Kamran–Nicoleau,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), especially
+(1.4)–(1.5), (1.12)–(1.15), Definition 2.2/(2.21) and Q5(1) on PDF
+page 22: its scalar DN convention, conformal identity and normalized
+gauge. The original TeX explicitly has
+$\overline{\Gamma_D\cup\Gamma_N}\ne\partial M$ in that gauge. It
+requires connectedness of $M$ and its boundary for Q5(1), without
+prescribing the measured induced metric or a boundary collar. The
+present connected measured patches satisfy stronger geometric
+conditions. The energy-only weak display following original (1.2)
+omits the mass term; (18.1), as in §15, gives the lift-independent
+Helmholtz form and agrees with the stated scalar normal derivative.
+
+The repo-derived antecedents are §§6–8 and §§15–17, particularly the
+exact second-frequency identity and one-pair Theorem 17.2. The new
+repo-derived claims are the rectangular weighted moment estimates,
+their compact-frequency rank and remote Schur complement, the exact
+finite-block and adaptive consequences, and the optional detecting
+witness proved here. Their combination is not attributed to DKN.
+No comprehensive priority search or literature-novelty claim is made.
+The similarly named Native entry at
+`b953214247dbe2591826c75fa7c3ba6341b8a82d`,
+`Library/QuadraticForms/calderon2026rectangular.md`, concerns arithmetic
+congruences and is not used as a PDE source.
+
+**Provenance and verification boundary.** This draft uses the
+`theory-volume-template` writing skill and its append template. The
+supplied `proof.txt` contains the diagonal-menu derivation;
+`owner-full-finite-block.txt` supplies the rectangular design and
+adaptive argument; `independent/audit.txt` verifies them and supplies
+the uniform rectangular extension and connected-patch witness. These
+are supplied author/reviewer roles, not additional blind reviews
+performed during drafting; model diversity is not asserted. A single
+Codex drafting pass combined them serially and rechecked the boundary
+identities, spectral inequality, moment exponents, Schur complement,
+frequency quantifiers and witness correction against the local sources.
+No new referee vote or external acceptance is claimed.
+
+The original TeX snapshot was checked against SHA-256
+`4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d`;
+the Theory snapshot at the stated baseline against
+`38f247563fe512233da12cb4603534123833a05dc453ec101b0e83d0ca7591ef`.
+The readily available local Theory text through §17 matched that
+snapshot byte for byte when read. All six source hashes recorded in
+the supplied provenance were matched, and the supplied author texts
+matched the hashes recorded by the audit. This verifies the source
+versions used here, not a new network retrieval or the state of a
+later owner delivery. The argument is ordinary mathematical prose
+using the stated smooth elliptic estimates, Green identities and
+implicit function theorems. It is not Lean verification, a formal
+acceptance receipt, or a Gaussian-model claim from §§12–14. Only this
+append draft is written here; publication and any repository checks
+belong to the owner's later delivery.
+

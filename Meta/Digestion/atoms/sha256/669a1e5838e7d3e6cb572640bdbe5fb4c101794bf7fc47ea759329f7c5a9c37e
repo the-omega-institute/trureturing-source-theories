@@ -1,0 +1,26 @@
+**Sources and literature status.** The literature-attested input is
+Daudé–Kamran–Nicoleau,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), especially
+(1.4)–(1.5), (1.12)–(1.15), Definition 2.2/(2.21) and Q5(1) on PDF
+page 22: its scalar DN convention, conformal identity and normalized
+gauge. The original TeX explicitly has
+$\overline{\Gamma_D\cup\Gamma_N}\ne\partial M$ in that gauge. It
+requires connectedness of $M$ and its boundary for Q5(1), without
+prescribing the measured induced metric or a boundary collar. The
+present connected measured patches satisfy stronger geometric
+conditions. The energy-only weak display following original (1.2)
+omits the mass term; (18.1), as in §15, gives the lift-independent
+Helmholtz form and agrees with the stated scalar normal derivative.
+
+The repo-derived antecedents are §§6–8 and §§15–17, particularly the
+exact second-frequency identity and one-pair Theorem 17.2. The new
+repo-derived claims are the rectangular weighted moment estimates,
+their compact-frequency rank and remote Schur complement, the exact
+finite-block and adaptive consequences, and the optional detecting
+witness proved here. Their combination is not attributed to DKN.
+No comprehensive priority search or literature-novelty claim is made.
+The similarly named Native entry at
+`b953214247dbe2591826c75fa7c3ba6341b8a82d`,
+`Library/QuadraticForms/calderon2026rectangular.md`, concerns arithmetic
+congruences and is not used as a PDE source.
+

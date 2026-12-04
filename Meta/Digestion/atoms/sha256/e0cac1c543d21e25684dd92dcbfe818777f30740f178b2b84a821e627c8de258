@@ -1,0 +1,67 @@
+**Quantifier and inverse-problem boundary.** The choice order is
+$n,\lambda_0,I$; then a sufficiently small ball independent of $m,k$;
+then finite $m,k$, the fixed site spacing, profiles and a sufficiently
+small positive $\epsilon$; then a fitted branch for the selected
+$\mu$. In the optional variant $K$ is chosen before $\epsilon$.
+The separation, trace norms, conditioning and deformation interval
+may depend on this design. There is no limiting nontrivial metric
+asserted as $m,k\to\infty$, nor is a fixed branch fitted simultaneously
+to every $\mu$. The number $mk+1$ of controls is sufficient, with
+no minimality claim.
+
+For arbitrary preassigned patches and probes, an additional rank
+condition remains necessary for this IFT argument. More precisely,
+on an unmeasured open set $U$, with $R_L$ the zero-Dirichlet inverse
+of $L$, the rows of the free boundary tangent map, after dividing the
+volume and moment rows by $d$ and $r$, are represented by
+
+$$
+k_0=-\partial_{\nu_g}R_L1,\qquad
+k_{ij}=-\partial_{\nu_g}R_L
+        \bigl[(P_g(\mu)f_i)(P_g(\mu)\psi_j)\bigr].
+\tag{18.39}
+$$
+
+Indeed (18.16) with a general source gives the pairings
+$\int_U h k_0$ and $\int_U h k_{ij}$ for a boundary tangent $h$.
+The tangent map is onto $\mathbb R^{Q+1}$ exactly when these kernels
+are linearly independent on $U$: a nonzero annihilator is precisely
+a linear relation among them, and conversely any proper finite
+dimensional range has an annihilator. Independence permits selection
+of $Q+1$ smooth boundary controls with invertible moment matrix.
+Positivity alone does not prove independence. A dependence obstructs
+a prescribed $t$ tangent only if its forcing has nonzero pairing with
+that annihilator; dependence alone does not exclude a nonlinear branch.
+The constructed sites avoid the dependence quantitatively by (18.29).
+
+Full second-frequency equality for a fixed constructed metric would
+instead require
+
+$$
+\int_M(\rho-1)U_w(\mu)f\,P_g(\mu)\psi\,dV_g=0
+\quad\text{for every }f\in C_c^\infty(D),\quad
+\psi\in C_c^\infty(N).
+\tag{18.40}
+$$
+
+The finite-rank argument does not establish this infinite collection
+or the product-completeness assertion discussed in (17.8). Increasing
+the finite dimensions does not exchange those quantifiers. Proposition
+18.3 can explicitly violate (18.40) while retaining the whole fitted
+rectangle. Thus no general two-frequency full-block uniqueness theorem
+or full two-frequency counterexample is obtained here.
+
+The conventions also retain their actual separate scopes. In the
+scalar construction the reverse first-frequency block has multiplier
+$e^{-4(n-1)t/a}$, so it differs from its nonzero background block at
+$t\ne0$; nonzeroness follows from Hopf's lemma for a positive input on
+the reverse patch. In the flux construction both first-frequency
+directions agree. Requiring both forward scalar and forward flux
+equality for the same patch-constant factor would require
+$\alpha^a\beta^{-n}=1$ and $(\alpha\beta)^a=1$, hence
+$\alpha=\beta=1$. The two nontrivial constructions are therefore not
+one simultaneous scalar-and-flux example. Exact volume and a nontrivial
+$w$ also force $w-1$ to change sign; this is compatible with $w>0$ and
+with positive probe solutions, and explains why signed fitted
+coefficients are allowed.
+

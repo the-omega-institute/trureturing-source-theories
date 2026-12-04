@@ -1,0 +1,117 @@
+**Proposition 18.3 (An unused pair detecting the full second block).**
+For any of the finite dimensions and prescribed distinct frequencies
+in Theorem 18.1, one may choose the design and branches so that all of
+(18.4) still holds, but one additional nonnegative nonzero pair
+$f_{\rm w}\in C_c^\infty(D)$, $\psi_{\rm w}\in C_c^\infty(N)$,
+outside the two fitted spans, distinguishes every two sufficiently
+small distinct branch parameters at the selected second frequency.
+The same $Q+1$ independently fitted controls suffice. This variant
+adds one unmeasured profile with a prescribed coefficient $Kt$; it is
+not an extra fitted variable.
+
+*Proof.* Before freezing $\epsilon$ and the design, add one more
+distant site $y_{\rm w}$, extend the parallel measured tubes to include
+its input and test caps, and choose fixed-profile probes
+$f_{\rm w},\psi_{\rm w}$ there. Their supports are disjoint from all
+old probe supports, so neither belongs to the respective old span.
+Place a nonnegative nonzero central unmeasured bump $\chi_{\rm w}$
+at that site. Add $Kt\chi_{\rm w}$ to each separate trace prescription
+(18.6), with a fixed positive $K$ to be selected. Retain only the old
+$Q$ local fitted variables and the remote fitted variable.
+The old control Jacobian still satisfies (18.29): changing the
+measured cutoffs and the prescribed $t$ tangent does not change its
+control derivatives at the origin.
+
+Write $Z_{\rm w}=E\chi_{\rm w}$ and
+$W_{\rm w}(\mu)=P_g(\mu)f_{\rm w}\,P_g(\mu)\psi_{\rm w}$.
+Before fitting, the tangent is
+
+$$
+z_0=E(b_D\chi_D+a\chi_N+K\chi_{\rm w}),
+\qquad b_D=n\text{ for }S,\quad b_D=-a\text{ for }F.
+\tag{18.32}
+$$
+
+Since $0\le\chi_D,\chi_N\le1$, the uniform Poisson bound gives
+$\|z_0\|_\infty\le C(1+K)$ and
+$|\int_Mz_0|\le C(1+K)$. No cap-sized mass estimate for an entire
+connected ribbon is required. The local witness box and (18.15) give
+
+$$
+\int_Mz_0W_{\rm w}(\mu)
+\ge(Kc_{\rm w}-C_0)\epsilon^n,\qquad c_{\rm w}>0,
+\tag{18.33}
+$$
+
+uniformly on $I$. Choose $K$ first so $Kc_{\rm w}-C_0>0$.
+Apply the IFT to the old constraints and volume as before. The
+normalized $t$ forcing in their first $Q$ rows is bounded by
+$C(1+K)$ using (18.20), (18.21); the normalized volume forcing has
+the same bound using the preceding bounded integral. Equation
+(18.29) therefore gives
+
+$$
+|s'_\alpha(0)|+|s'_R(0)|\le C_{m,k}(1+K).
+\tag{18.34}
+$$
+
+For this single-site witness the sharper matched-pair estimates used
+above give
+
+$$
+\int_MZ_\alpha W_{\rm w}=O(\epsilon^{2n-1})
+\quad\text{for every old local site }\alpha,\qquad
+\int_MZ_RW_{\rm w}=O(\epsilon^n\omega_n(\epsilon)).
+\tag{18.35}
+$$
+
+Thus the fitted tangent
+$z=z_0+\sum_\alpha s'_\alpha(0)Z_\alpha+s'_R(0)Z_R$ satisfies
+
+$$
+\int_MzW_{\rm w}(\mu)
+\ge\epsilon^n\left[
+Kc_{\rm w}-C_0-C_{m,k}(1+K)
+              (\epsilon^{n-1}+\omega_n(\epsilon))\right]>0
+\tag{18.36}
+$$
+
+after choosing $\epsilon$ sufficiently small following $K$. All old
+constraints are imposed exactly, and the first-frequency constants
+and gauge separation remain unchanged. Notice that (18.34) alone
+suffices: an improved small remote coefficient, available for a
+cap-only interpolation, is unnecessary for the connected tubes.
+
+Differentiate the actual reading identity (18.12) at the fixed
+$\delta=\mu-\lambda_0\ne0$. It yields
+
+$$
+\left.\partial_t m_{g_t}^\bullet
+                  (\mu;f_{\rm w},\psi_{\rm w})\right|_{t=0}
+=-\delta r\int_MzW_{\rm w}(\mu)\ne0.
+\tag{18.37}
+$$
+
+By continuity its sign persists on a smaller interval. Integration
+of the derivative then gives, for any $s,t$ in that interval,
+
+$$
+\begin{aligned}
+\bigl|m_{g_t}^\bullet(\mu;f_{\rm w},\psi_{\rm w})
+      -m_{g_s}^\bullet(\mu;f_{\rm w},\psi_{\rm w})\bigr|
+ &\ge c|\mu-\lambda_0|\epsilon^n|t-s|,\\
+\|\Lambda_{g_t}^{\bullet,D,N}(\mu)
+       -\Lambda_{g_s}^{\bullet,D,N}(\mu)\|
+ &\ge
+\frac{c|\mu-\lambda_0|\epsilon^n|t-s|}
+ {\|f_{\rm w}\|_{H_D}\|\psi_{\rm w}\|_{H_N}}.
+\end{aligned}
+\tag{18.38}
+$$
+
+The physical probes and their norms are fixed before varying $s,t$.
+This is an explicit inequality of the full second-frequency blocks
+coexisting with equality of the fitted finite block. It is consistent
+with Proposition 18.2 because the witness is outside its allowed
+spans. The construction and proof apply separately to $S$ and $F$.
+

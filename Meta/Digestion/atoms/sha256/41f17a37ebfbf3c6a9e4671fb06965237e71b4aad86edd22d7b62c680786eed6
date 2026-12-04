@@ -1,0 +1,29 @@
+**Provenance and verification boundary.** This draft uses the
+`theory-volume-template` writing skill and its append template. The
+supplied `proof.txt` contains the diagonal-menu derivation;
+`owner-full-finite-block.txt` supplies the rectangular design and
+adaptive argument; `independent/audit.txt` verifies them and supplies
+the uniform rectangular extension and connected-patch witness. These
+are supplied author/reviewer roles, not additional blind reviews
+performed during drafting; model diversity is not asserted. A single
+Codex drafting pass combined them serially and rechecked the boundary
+identities, spectral inequality, moment exponents, Schur complement,
+frequency quantifiers and witness correction against the local sources.
+No new referee vote or external acceptance is claimed.
+
+The original TeX snapshot was checked against SHA-256
+`4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d`;
+the Theory snapshot at the stated baseline against
+`38f247563fe512233da12cb4603534123833a05dc453ec101b0e83d0ca7591ef`.
+The readily available local Theory text through §17 matched that
+snapshot byte for byte when read. All six source hashes recorded in
+the supplied provenance were matched, and the supplied author texts
+matched the hashes recorded by the audit. This verifies the source
+versions used here, not a new network retrieval or the state of a
+later owner delivery. The argument is ordinary mathematical prose
+using the stated smooth elliptic estimates, Green identities and
+implicit function theorems. It is not Lean verification, a formal
+acceptance receipt, or a Gaussian-model claim from §§12–14. Only this
+append draft is written here; publication and any repository checks
+belong to the owner's later delivery.
+
