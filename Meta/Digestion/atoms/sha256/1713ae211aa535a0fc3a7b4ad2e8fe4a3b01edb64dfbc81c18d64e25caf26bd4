@@ -1,0 +1,4 @@
+## 323. Transfer of the reviewed tracial-binary bounds
+
+The established tracial antecedent is *Finite ordinary Petz recovery for a tracial binary output*, from the study `petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp`. Its original proof, exact rational certificate and prior independent review are reproduced in [the accompanying antecedent package](../petz-reference-centralizer-20261205/tracial-proof.txt). The package's [verify.py](../petz-reference-centralizer-20261205/verify.py) runs with `python3 -I -B docs/develop/petz-reference-centralizer-20261205/verify.py`. The scalar replay supports the analytic proof; it does not replace its operator and support arguments.
+

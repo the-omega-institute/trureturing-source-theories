@@ -1,0 +1,16 @@
+Exact scalar-reference reduction on the actual source space
+
+Write V(X)=I_E tensor X, let d be the rank of the retained marginal Q, and work on E tensor supp(Q). Suppose [sigma,V(Q)]=0. Define
+ sigma_flat = V(Q^(-1/2)) sigma V(Q^(-1/2))/d.
+It is a genuine reference of trace one with retained marginal I/d. For every physical rho with finite loss, keep rho, the actual marginal P=Tr_E rho and the same partial trace channel. Then exactly
+ Y_(sigma_flat)(P)=Y_sigma(P),
+ Delta(rho,sigma_flat)=Delta(rho,sigma).
+The first identity follows from sqrt(sigma_flat)=sqrt(sigma)V(Q^(-1/2))/sqrt(d) and the scalar marginal formula. On the common reference support the logarithm is log sigma_flat=log sigma -V(log Q) -(log d)I. Thus D(rho||sigma_flat)=D(rho||sigma)+Tr P log Q+log d and D(P||I/d)=D(P||Q)+Tr P log Q+log d. Subtraction proves the second identity, with no assumption that P commutes with Q. The normalized Gibbs comparator and its Z are also the same for both references, because the respective lifted log likelihood shifts exactly cancel the log reference change. This transfers every scalar-retained true-score result to this class, including dependence on the actual source support, and transfers the entire exact fixed-P variational score problem.
+
+There is a converse for faithful references and the same source and channel. Suppose a normalized faithful reference tau with retained marginal I/d has exactly the same entropy loss as sigma for every physical source rho. Since all finite-dimensional input states range over the same feasible set, the equality rewrites as
+ Tr rho [log tau-log sigma+V(log Q)+(log d)I]=0
+for every rho. Thus tau=exp(log sigma-V(log Q))/d. The claimed trace one forces
+ Tr exp(log sigma-V(log Q))=d=Tr sigma V(Q^(-1)).
+The sharp equality condition in Golden–Thompson forces [log sigma,V(log Q)]=0 and hence [sigma,V(Q)]=0. Conversely the displayed flattening formula gives exactly that tau and preserves every loss and return. This establishes necessity for an exact scalar-marginal reduction that leaves each source and the partial trace unchanged.
+
+The support extension in proof.txt justifies the same two-eigenvalue consequence for singular reference and source data where supported. The converse here uses faithful sigma and every source, so no unsupported logarithm is taken.

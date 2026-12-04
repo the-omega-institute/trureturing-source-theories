@@ -1,0 +1,11 @@
+## 321. The same-source scalar-reference equivalence
+
+This increment uses natural logarithms and the full, unhalved trace norm. All spaces are finite dimensional. The channel throughout §§321–326 is the unchanged physical partial trace $\Phi=\operatorname{Tr}_E$, with adjoint $V(X)=I_E\otimes X$. Let $\sigma$ be a joint density, let $Q=\Phi(\sigma)$ be its actual marginal, and restrict the retained space to $R=\operatorname{supp}Q$, of dimension $d$. The working joint space is $\mathcal H=E\otimes R$. A source means every density $\rho$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and $P=\Phi(\rho)$ always denotes its actual marginal. In particular, finite loss means the ordinary finite-relative-entropy domain, never a subtraction of infinities. Put
+
+$$
+\Delta_\sigma(\rho)=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+Y_\sigma(P)=\sqrt\sigma\,V(Q^{-1/2}P Q^{-1/2})\sqrt\sigma.
+$$
+
+These conventions allow singular $\sigma,\rho,P$. Positivity places $\sigma$ in the retained corner, and relative support places every allowed $\rho$ there too. Removing the unused corner changes neither the source, channel action, entropy nor trace norm. The reference-centralizer hypothesis below concerns the joint reference, not commutation of $P,Q$.
+

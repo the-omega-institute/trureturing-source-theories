@@ -1,0 +1,54 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "scope": "Ordinary Petz recovery for every finite CPTP channel with reference output tracial on its exact rank-two support, for every source state supported on the input reference. Constants use natural logarithms and the full trace norm.",
+    "checks": [
+      {
+        "subject": "Physical finite counterexample",
+        "location": "proof.txt:70–106 and verify.py:28–52",
+        "finding": "The two-outcome projective measurement is CPTP on C^4 and both inputs are faithful. Q=diag(1/2,1/2) and P=diag(1/200,199/200). The supplied bounds on the positive true entropy loss and squared dual trace-norm score imply a ratio above 53/25. An independent exact rational calculation using both eigenvalues of the first residual block gives 21226709192/10000000000 < ||τ−R||₁²/Δ < 21226709193/10000000000."
+      },
+      {
+        "subject": "Low-loss witness and sharpness",
+        "location": "proof.txt:108–137 and verify.py:54–58",
+        "finding": "At b=−1 the small-t entropy coefficient is C=6−3 log 3 and the recovery off-diagonal coefficient is k=√3−1. The two remaining source entries give ℓ²/v in the loss with v=1/3. Maximizing the limiting quotient over ℓ≥0 gives 4/3+4(4−2√3)/(6−3 log 3), approximately 2.126034599207633. This is a lower bound on the uniform small-loss constant and is approached by faithful examples as b decreases to −1 after taking small t. The sharp coefficient 2 applies to the tangent at τ=σ and to the class with [σ,B]=0 as specified. The optimal finite and small-loss constants for arbitrary inputs in the tracial rank-two class remain undetermined by the proof."
+      },
+      {
+        "subject": "Singular support and physical source positivity",
+        "location": "proof.txt:21–40, 141–150, 231–239, 263–266, and 277–289",
+        "finding": "Corner restriction is valid by positive domination and output dephasing fixes the supported ordinary Petz adjoint argument. The isometry compresses the projections to the original effects and carries the recovered state to VRV*. The common faithful mixture on the dilation keeps Q=I₂/2 exactly and lets joint convexity and lower semicontinuity control the finite input entropy. Thus singular sources, references and source outputs are covered. Source positivity and trace one are used in the positive spectral ratios and the source moment Tr τ Z²≤1. The reference moment is Tr σ Z²≤1. Adding any missing weight at x=0 makes the Jensen step in (264) valid for contractions."
+      },
+      {
+        "subject": "Finite entropy comparison",
+        "location": "proof.txt:153–180",
+        "finding": "The displaced entropy is evaluated exactly by the divided difference of g(a)=a log(a)/(a−1). The scalar resolvent integral follows by subtracting the representations g(a)=∫ a/((1+t)(a+t)) dt. Separate Hilbert–Schmidt orthogonality and matching squared norms of S_i and T_i give the K- and J-term cancellation. The stated square-root identity for L−G proves both PSD order and entrywise nonnegativity. This verifies the finite comparison directly on the displaced pair."
+      },
+      {
+        "subject": "Uniform and low-loss upper bounds",
+        "location": "proof.txt:182–273 and verify.py:59–75",
+        "finding": "The dual Gram witness and sign split prove (5). The physical moments give U²≤(9/10)Δ. Along with w²≤2Δ this yields ||τ−R||₁≤2√((9/10)Δ)+2Δ and a uniform limsup of the squared-norm ratio at most 18/5. In the smaller-bias branch, G and the rational cutoff yield 97/20. In the larger-bias branch, the sign split and concavity of 1/r give Δ≥w²/2+U²/M, which yields e²/Δ≤4+4/(1+r(√h))≤97/20. The regularization extends both bounds without a bound on input dimension, input condition number, or any relative eigenvalue."
+      }
+    ],
+    "certificate": {
+      "command": "python3 -I -B verify.py",
+      "outcome": "Passed. Independent exact Fraction calculations also verified the full norm ratio, the limiting witness interval, interval signs and both finite cutoff branches.",
+      "reviewed_sha256": {
+        "proof.txt": "2c8c762c5e66eab89a403061a83024fe63175fb9ec07d6269647ea2918453746",
+        "verify.py": "e3628b0bc7862d56f09d327d0551ea95d77545a51ae53541675345f08a0d3251"
+      }
+    },
+    "issues": [
+      {
+        "severity": "minor",
+        "location": "proof.txt:250 and proof.txt:269",
+        "finding": "The strict comparison on line 250 and the quotient on line 269 require Δ>0. For Δ=0, (4) gives w=0 and (238) gives e=0, so the theorem's weak inequality holds."
+      },
+      {
+        "severity": "minor",
+        "location": "proof.txt:78–79",
+        "finding": "At b=−1 the stated source rank three requires |ℓt|<v. At the physical positivity endpoint |ℓt|=v the rank is two. The small-loss witness lies strictly inside |ℓt|<v for all sufficiently small t."
+      }
+    ]
+  },
+  "log_ref": "/Users/macstudio/.sshx/6b04a5e5a571bcc4bccfd399/attempt-1/worker.stdout.log"
+}

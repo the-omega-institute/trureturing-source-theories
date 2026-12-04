@@ -1,0 +1,296 @@
+Finite ordinary Petz recovery for a tracial binary output
+
+Use the full trace norm and natural logarithms. For a finite CPTP map
+Φ, a density σ with Q=Φσ=I₂/2 on its support, and an arbitrary density
+τ supported on σ, put P=Φτ, Δ=D(τ||σ)−D(P||Q), and R=R_(σ,Φ)(P).
+Then
+    ||τ−R||₁² ≤ (97/20) Δ
+and
+    ||τ−R||₁ ≤ 2 sqrt((9/10)Δ) + 2Δ.
+Both bounds are uniform in the ranks and spectra of the input states.
+There is a faithful four-dimensional projective example with
+||τ−R||₁²/Δ > 2.12. If C_small is the limit as ε↓0 of the supremum
+of this ratio over 0<Δ≤ε, then
+    4/3 + 4(4−2√3)/(6−3 log 3) ≤ C_small ≤ 18/5.
+The left endpoint is approximately 2.1260345992. The exact universal
+constants remain open. The ratio is sharply bounded by 2 if the
+reference commutes with the measured effects.
+
+1. Exact reduction and Gibbs tests
+
+Diagonalize P and dephase the output on its exact two-dimensional
+support. The two entropy terms are unchanged. The Petz formula
+only evaluates the adjoint at Q⁻¹/² P Q⁻¹/²=2P, fixed by dephasing.
+Thus the same R and loss come from the physical effects F_±,
+with F_++F_−=I on the σ support. Write B=F_+−F_− and
+b=Tr τ B, so Tr σ B=0, h_±=1±b, P=diag(h_+,h_−)/2, and
+    R=σ+b √σ B √σ,
+    Δ=D(τ||σ)−h(b),
+    h(b)=[(1+b)log(1+b)+(1−b)log(1−b)]/2.
+The initial restriction to the input and output corners is valid
+because every positive input on the σ support is dominated by
+a scalar multiple of σ and hence has output in the Q support.
+
+The isometry Vx=(√F_+ x, √F_− x) implements the two-outcome POVM
+by the two canonical orthogonal projections on the doubled space.
+It preserves the exact ranks, relative entropy and trace norm.
+With the projected measurement on the dilation, the ordinary
+Petz state is VRV* by sqrt(VσV*)=V√σV* and compression of the
+two projections. This reduces the upper bounds to projective
+readout, with singular states covered in Section 6.
+
+For a Hermitian contraction Y and any s, λ real, the Gibbs
+variational principle on the reference support gives
+    s Tr Y(τ−R)−Δ
+    ≤ log Tr exp(log σ+sY+λB) − λb + h(b) − s Tr YR.
+Indeed the right side minus the left side is the relative entropy
+from τ to the normalized displayed Gibbs state. For |b|<1 the
+choice λ=atanh b exactly cancels λb−h(b)=log cosh λ. At fixed b in the interior of the spectral interval of B,
+the lower envelope in λ is exact after taking the
+supremum over sources of bias b. The finite faithful Gibbs state
+depends continuously on λ and its expected B ranges between the
+extreme eigenvalues of B as λ tends to ±infinity. This follows
+from convexity of log partition and its extreme slopes, which
+follow by bounding log σ+sY above and below by scalar matrices.
+The optimizer at a spectral endpoint uses the Gibbs state of the
+compression of log σ+sY to the endpoint eigenspace.
+
+If [σ,B]=0 on the reference support and |b|<1, then
+    log R−log σ=log(I+bB) ≥ (atanh b)B−log cosh(atanh b) I.
+This is a scalar logarithm secant on [−1,1], and an equality for
+a projective readout. Its expectation is at least h(b), so
+Δ≥D(τ||R). Quantum Pinsker gives coefficient 2. Mixing τ with σ
+covers endpoints since R depends affinely on τ. Erasing the
+input to I₂/2 and perturbing an equally weighted classical bit
+attains 2 in the limit. For any B, b=0 gives exactly the same
+Pinsker reduction with R=σ.
+
+2. Exact finite counterexample and a small-loss family
+
+Use the basis of C⁴, F_+=diag(1,0,0,0), F_−=I−F_+. This is a
+projective measure-and-prepare CPTP channel with output C².
+Let a=1/2 and c=1/6, and use
+    σ_t = [[a,t],[t,c]] ⊕ c I₂,
+    τ_t = diag(u,v,v+ℓt,v−ℓt),
+    u=(1+b)a, v=(1−b)c.
+These are normalized and have exactly the stated output bias b.
+The reference is faithful for t²<ac and the source is faithful
+if b lies strictly between −1 and 1 and |ℓt|<v. At b=−1 the
+source has rank three. The outcome ranks on the input are 1 and 3.
+
+Let d=sqrt((a−c)²+4t²), x_±=(a+c±d)/2,
+m=(log x_+ + log x_−)/2, and j=(a−c)(log x_+−log x_−)/(2d).
+The two diagonal entries of log σ_t in the first block are m+j
+and m−j. On subtracting the exact output entropy one obtains
+    Δ_t = u(log a−m−j)+v(log c−m+j)
+          +(v+ℓt)log(1+ℓt/v)+(v−ℓt)log(1−ℓt/v).              (1)
+Let k_t=(R_t)₁₂. The two-by-two square-root formula gives
+    k_t = t [1+b−2b(c+sqrt(ac−t²))/(a+c+2sqrt(ac−t²))].         (2)
+The last two diagonal entries of R_t are v. The Hermitian unitary
+Y=−[[0,1],[1,0]] ⊕ diag(1,−1) gives Tr Y(τ_t−R_t)=2(k_t+ℓt).
+The first residual block is traceless with diagonal entries
+±2b t²/(a+c+2sqrt(ac−t²)). Thus for ℓt≥0 the exact full norm is
+twice the sum of ℓt and the Euclidean norm of k_t and that
+diagonal entry.
+
+For exact finite data take b=−99/100, t=1/100, and ℓ=6/5.
+In particular rank σ=rank τ=4 and rank P=rank Q=2.
+Equations (1) and (2) satisfy the rational enclosures
+    7054438/10¹⁰ < Δ_t < 7054439/10¹⁰,
+    14971581/10¹⁰ < [Tr Y(τ_t−R_t)]² < 14971582/10¹⁰.
+They imply ||τ_t−R_t||₁²/Δ_t > 106/50. For reproducibility,
+verify.py establishes the enclosures using integer square-root
+brackets of width 10⁻¹² and the first 40 terms of the log series
+2 sum_(j≥0) z^(2j+1)/(2j+1), z=(y−1)/(y+1) for log y.
+The absolute tail from index N is at most
+2 |z|^(2N+1)/[(2N+1)(1−z²)]. No matrix floating point is used.
+
+The signed bias enters prior to taking the small loss limit.
+For fixed b and ℓ, expansion of (1) and (2) gives
+    Δ_t = [C(b)+ℓ²/v]t²+O(t⁴),
+    C(b) = (u−v)log(a/c)/(a−c)² − 2b/(a−c),
+    k_t/t → k(b)=1+b(√a−√c)/(√a+√c).
+For the logarithm expansion, the eigenvalue shifts from a,c are
+±t²/(a−c)+O(t⁴) and the opposite eigenspace weights on the
+respective diagonals are t²/(a−c)²+O(t⁴). The flag terms have
+second-order coefficient ℓ²/v. The residual has first block
+off-diagonal −k_t and diagonal O(t²). Its remaining two entries
+are ±ℓt. Thus for ℓ≥0 its trace norm divided by positive t tends to
+2(k(b)+ℓ). At b=−1, C=6−3 log 3, k=√3−1, v=1/3.
+The deterministic-source Gibbs calculation offers the same
+curvature test. On the F_− face the joint Gibbs partition
+at field sY is exp(m−j)+2c cosh s. The output relative entropy
+is log 2, so the optimal value of s Tr Y(τ−R)−Δ is
+log[2(exp(m−j)+2c cosh s)]−s Tr YR. Since Tr YR=−2k_t,
+its leading terms for s=O(t) are −Ct²+v s²+2skt.
+This explicitly keeps the curvature cost Ct² of the tilted
+reference and the signed bias in the return.
+
+Optimizing the coefficient in the state family over ℓ gives
+    max_(ℓ≥0) 4(k+ℓ)²/(C+ℓ²/v) = 4(k²/C+v),
+with ℓ=v C/k by Cauchy–Schwarz. The limit is a lower bound
+for C_small. It also holds as a lower bound on the supremum over
+faithful sources and outputs by taking fixed b>−1 in the small-t
+limit and then b↓−1. At t=0 the biased reference and source are
+exactly recovered. This variation changes the reference and starts
+at a source of nonzero bias, so there is no conflict with the
+sharp tangent coefficient at τ=σ (b=0).
+
+3. The physical entropy Gram
+
+For the rest of the proof let the projective readout have
+projections F_i, i=0,1, and suppose σ and τ are faithful on the
+projection space. Order h_i=2p_i with h_0≤h_1. In particular
+h_0+h_1=2. Define
+    S_i=√τ F_i, T_i=√h_i F_i √σ, S=√τ, T=T_0+T_1, W=S−T.
+Then S*S=τ, T*T=R, and each family separately is HS-orthogonal
+with squared norms p_i. For eigenvalues μ of τ and ν of σ, use
+matrix entries with row in the τ eigenbasis and column in the σ
+eigenbasis. Put a_i=h_i ν/μ, z_i=(S_i)_row,col and
+δ_i=(1−√a_i)z_i. Then W_row,col=∑ δ_i.
+
+Define the binary real Gram matrix with entries
+    L(a,c)=(1+√a)(1+√c) ∫₀^∞ t dt /[(1+t)(a+t)(c+t)].
+We have the exact identity
+    Δ = ∑_(row,col) δ* L δ.                                   (3)
+Here is the short calculation from the commuting-marginal Gram
+in petz-commuting-retained-weighted-sharp-upper.txt at the research root.
+The integral equals the divided difference of g(a)=a log(a)/(a−1)
+times (1+√a)(1+√c). For a=e^x, c=e^y, multiplying by
+(1−e^(x/2))(1−e^(y/2)) gives
+    −(x+y)/2 + e^((x+y)/2) K(x−y) − J(x−y),
+    K(z)=(z/2)/sinh(z/2), J(z)=(z/2)coth(z/2).
+Limits give the continuous values when arguments coincide.
+Now x_i−x_j=log(h_i/h_j) is independent of the spectral entry.
+Summing against conj(z_i) z_j, the K and J terms cancel using
+orthogonality and equal corresponding squared norms of S_i,T_i.
+In the first term the common log(ν/μ) gives D(τ||σ). The
+remaining log h_i terms give −∑ p_i log h_i by orthogonality.
+
+Write G_ij=K(log(h_i/h_j)). The same explicit algebra, using
+K(z/2)=cosh(z/4)K(z), 2J(z/2)−J(z)=K(z), gives
+    L(a_i,a_j)−G_ij =
+        2 L(√a_i,√a_j)/[(1+a_i^(1/4))(1+a_j^(1/4))].
+Thus L≥G in PSD order and L−G has nonnegative entries.
+The diagonal is L(a,a)=1+r(√a), where
+    r(u)=∫₀¹ 2s ds/(1−s+us)=2(u−1−log u)/(u−1)².
+Here r(1)=1, r is decreasing and Jensen gives r(u)≥3/(1+2u).
+The eigenvectors of G are the sum and difference directions,
+so (3) implies, with w=||W||₂,
+    w²≤2Δ/(1+K(log(h_1/h_0)))≤2Δ.                              (4)
+
+4. A tracial-output scalar dual estimate
+
+Set x=sqrt(ν/μ), u_i=√a_i. Then u_0²+u_1²=2x². At each spectral
+entry we prove
+    |δ_0+δ_1|² ≤ (12/25+21x²/50) δ* L δ.                      (5)
+For a first bound rotate by a common phase and take real parts
+to make the sum real and nonnegative. The sum stays fixed and
+energy only decreases since L is real symmetric PSD. If the
+parts have opposite signs, G bounds their sum squared since
+G_ii=1 and G_01≤1. If both are nonnegative, drop the cross term
+of L and use Cauchy–Schwarz with the two diagonal entries.
+By the Jensen bound for r, concavity of (1+2u)/(4+2u), and
+u_0+u_1≤2x, the resulting multiplier is at most
+    ∑_i 1/(1+r(u_i)) ≤ (1+2x)/(2+x).
+These arguments give the multiplier max(1,(1+2x)/(2+x)).
+For x≥q=117/100 the larger term is (1+2x)/(2+x). Its value at
+q is below 12/25+21q²/50 by rational arithmetic. Its derivative
+3/(2+x)² is at most 1/3 for x≥q, while the derivative of the
+proposed quadratic is at least 21/25 there.
+
+For x≤q use the integral Hilbert space with measure t dt/(1+t).
+Its Gram vectors are f_a(t)=(1+√a)/(t+a). A dual witness for
+the sum functional can be built from
+    φ_k(t)=(1+k)/(π√t(t+k²)),
+    <f_a,φ_k>=1/(√a+k), k>0.
+The inner product formula follows from partial fractions and
+the integral of 1/(t+d²) against dt/√t, which is π/d for d>0.
+Differentiate in k near 1 under the integral. With s=u_0+u_1
+and p=u_0u_1, the function
+    ψ=(s+2)φ_1+(u_0+1)(u_1+1) (∂_k φ_k)|_(k=1)
+has inner product one with both Gram vectors, because
+(s+2)/(u_i+1)−(u_0+1)(u_1+1)/(u_i+1)²=1.
+Cauchy–Schwarz bounds the multiplier by ||ψ||². Expanding
+its two terms gives
+    π²||ψ||² = (5+3s+p)²/2
+           − 8(5+3s+p)(1+s+p)/3 +4(1+s+p)²
+         = 11p²/6+ps/3−3p+s²/2+5s/3+19/6.
+Use s²=2x²+2p and s≤3x/2+p/(2x) from the tangent line to
+sqrt at 4x². The resulting upper bound is convex quadratic in
+p for 0≤p≤x². Its endpoint values are
+    F_0=x²+(5/2)x+19/6,
+    F_1=(11/6)x⁴+(2/3)x³−x²+(10/3)x+19/6.
+The bound also holds at x=0 by limits. Both endpoints are at
+most (49/5)(12/25+21x²/50) for 0≤x≤q. For F_1 replace
+x⁴ by q²x² and x³ by qx². The resulting two differences are
+quadratics with positive leading coefficients and negative
+discriminants. The accompanying rational certificate checks
+these signs and π²>49/5. This proves (5).
+
+For any Hermitian contraction Z, put y=(SZ)_row,col. The
+physical moments are ∑ |y|²=Tr τ Z²≤1 and
+∑ x²|y|²=Tr σ Z²≤1, because the entry weighted by x is
+the corresponding entry of Z√σ. This yields
+    U=|<SZ,W>_HS| ≤ sqrt((9/10)Δ)                              (6)
+by (3), (5) and weighted Cauchy–Schwarz. Take a Hermitian
+unitary Z norming τ−R. The Gram difference gives
+    e=||τ−R||₁ = Re <SZ+TZ,W>_HS ≤ U+w,  and  e≤2w.
+It also gives e=2 Re <SZ,W>_HS −Tr Z W*W≤2U+w².
+Combining with (4) and (6) proves the claimed small-loss estimate.
+
+5. Uniform finite bound
+
+For |b|≤993/1000, let θ=atanh |b|. The off-diagonal of G is
+θ/sinh θ, a decreasing function on θ≥0. At the stated cutoff
+it is greater than 8/25. For instance log(1993/7)>28/5,
+and sqrt(1−(993/1000)²)>59/500, so
+θ/sinh θ=θ sqrt(1−b²)/|b|>(14/5)(59/500)/(993/1000).
+By (4), (6) and e≤U+w this gives
+    e²≤ (sqrt(9/10)+sqrt(50/33))² Δ < (97/20) Δ.
+The last step also follows from the upper rational roots
+19/20 and 31/25 respectively.
+
+For |b|≥993/1000 we record the binary likelihood estimate,
+retaining the small likelihood h=h_0. In the sign argument
+of Section 4 use only the sharper diagonal 1+r(u_0) and the
+other diagonal ≥1. In both sign cases this yields
+    δ* L δ ≥ [1/2+1/(2+4/r(u_0))] |δ_0+δ_1|².
+The function 1/r(u) is increasing and concave for u≥0, using
+its zero limit at 0. Indeed it is the infimum of
+∫(1−s+us)|g(s)|² dν(s) under ∫g dν=1, with dν=2s ds.
+Weighted Cauchy–Schwarz proves that identity for u>0.
+Since u_0=√h x, the physical moments and Jensen give
+    ∑ (2+4/r(u_0)) |y|² ≤ M=2+4/r(√h).
+Use weighted Cauchy–Schwarz on the second term of the scalar
+estimate to deduce Δ≥w²/2+U²/M. As M≥2, the two inequalities
+e≤2w and e≤U+w give Δ≥(e²/4)(1/2+1/M), by writing
+w²/2+U²/M=(1/2−1/M) w²+(w²+U²)/M.
+Thus e²/Δ≤4+4/(1+r(√h)). Here √h≤sqrt(7/1000)<21/250,
+and r(21/250)>63/17 by log(250/21)>99/40. These scalar
+log bounds follow from the same exact series as the finite
+certificate, with 1000 and 80 terms respectively. They give
+the stated 97/20 upper bound.
+
+6. Supports and sources
+
+For either upper estimate after projective dilation, choose
+a faithful common approximation state σ_* which is constant on
+each of the two projection ranges with trace 1/2 on each.
+Both ranges are nonzero. Mix σ and τ separately with weight ε
+of σ_*. For the mixed pair the actual Q remains I₂/2 and the
+same finite calculations apply with positive eigenvalues.
+The input relative entropies converge by joint convexity for
+the upper limit and lower semicontinuity for the lower limit.
+The output entropies converge directly and the ordinary Petz
+state converges by continuity of the square root and the fixed
+inverse of Q. Isometric compression returns the original result.
+In particular the upper bounds allow arbitrary supported τ
+without a bound on any relative eigenvalue.
+
+Sources in the persistent workspace
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/
+  petz-rank-two-interior-stationarity-20261122/petz-tracial-output-arbitrary-input.proof.txt
+  petz-commuting-retained-weighted-sharp-upper.txt
+The first file proves the sharp tracial-output tangent estimate.
+The Gram calculation and the likelihood bound reuse the second file.

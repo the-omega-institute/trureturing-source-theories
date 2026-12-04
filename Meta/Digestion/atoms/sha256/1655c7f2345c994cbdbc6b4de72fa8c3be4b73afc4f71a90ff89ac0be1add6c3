@@ -1,0 +1,10 @@
+**Theorem 323.2 (Same-source rank-two centralizer transfer).** For every finite environment, every joint reference $\sigma$ with actual retained rank $\operatorname{rank}Q=2$ and $[\sigma,V(Q)]=0$, and every supported physical source $\rho$, set $e=\|\rho-Y_\sigma(P)\|_1$ and $\Delta=\Delta_\sigma(\rho)$. Then
+
+$$
+e^2\le\frac{97}{20}\Delta,\qquad e\le2\sqrt{\frac9{10}\Delta}+2\Delta.
+$$
+
+The bounds allow singular references, sources and actual source marginals; arbitrary noncommutation of $P,Q$; arbitrary finite input rank; and arbitrarily small positive eigenvalues of $Q$. No spectral restriction on $T$ is needed.
+
+Proof. Theorem 321.1 gives a physical density $\sigma_{\mathrm{flat}}$ with actual marginal $I_2/2$, the same joint support, and exactly the same return and loss for the original source and unchanged CPTP partial trace. Apply Lemma 323.1 to those very data and substitute the two exact identities. There is no filtering of the source and no replacement of its marginal.
+

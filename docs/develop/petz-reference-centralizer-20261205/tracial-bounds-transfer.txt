@@ -1,0 +1,10 @@
+Previously certified tracial-binary bounds transfer unchanged
+
+The antecedent petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/proof.txt, with exact replay verify.py and independent-review.json, proves for arbitrary physical finite CPTP with tracial output on its exact rank-two support
+ ||rho-Y||_1^2 <= (97/20) Delta,
+ ||rho-Y||_1 <= 2 sqrt((9/10) Delta)+2 Delta.
+The prior independent verdict approves both with arbitrary supported source and no spectral floors. Its exact rational replay was rerun successfully in this study. These constants are reused, with no priority claim.
+
+For any actual finite partial trace with retained rank two and [sigma,I_E tensor Q]=0, the reference change in exact-reference-change.txt keeps the same source, the same actual P and the same ordinary return, and transfers Delta exactly to the tracial-reference case. Apply the antecedent there. Thus both displayed stronger bounds hold for arbitrary physical sources in the reference-centralizer class, including actual [P,Q]!=0 and arbitrarily small retained eigenvalues. In particular the uniform low-loss limsup of the score over this whole class is at most 18/5. The global upper 97/20 is strictly below six, so any sequence in the unrestricted rank-two problem with score tending to six or higher must eventually leave this exact reference-centralizer class. This is a geometric restriction on the joint reference, not a restriction on the commutation of the two retained states.
+
+The two-level conditional amplitude and faithful tridiagonal higher-dimensional extensions in proof.txt use separate matrix antecedents in Continuation I §§42 and 44. The faithful two-level rank-two comparison itself already appears in noncommuting-multiplier-ordinary-petz.proof.txt §1 and is credited to that work. The exact loss-preserving reference change, converse and transfer above give the stronger comparison scope here.

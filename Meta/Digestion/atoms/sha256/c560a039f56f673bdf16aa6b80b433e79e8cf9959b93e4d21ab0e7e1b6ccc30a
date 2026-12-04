@@ -1,0 +1,31 @@
+**Corollary 324.1 (Conditional-amplitude two-value bound).** Under the physical conventions of §321 and $[\sigma,V(Q)]=0$, suppose either the actual $P$ or $T=V(Q^{-1/2})\sigma V(Q^{-1/2})$ has at most two distinct spectral values on its entire working space, counting zero if present. Then every such source satisfies
+
+$$
+\|\rho-Y_\sigma(P)\|_1^2\le6\Delta_\sigma(\rho).
+$$
+
+This holds in any finite retained dimension. It concerns values on $R$ for $P$, and on $E\otimes R$ for $T$; two positive values plus an additional zero is not the stated hypothesis.
+
+Proof. First let $\sigma,P$ be faithful. The conditional cancellation gives, with $A=\log T$, $B=V(\log P)$,
+
+$$
+Y=e^{A/2}e^B e^{A/2},\qquad F=e^{A+B},\qquad Z=\operatorname{Tr}F\le\operatorname{Tr}T V(P)=1.
+$$
+
+For $G=F/Z$, adjointness gives exactly $\Delta=D(\rho\Vert G)-\log Z$. The two-Hermitian-matrix proof inside Continuation I, Theorem 42.1, yields
+
+$$
+\|e^{(A+B)/2}e^{A/2}e^{B/2}\|_1\ge\operatorname{Tr}e^{A+B}=Z
+$$
+
+whenever either $A$ or $B$ has at most two eigenvalues. This reuses that theorem's matrix argument, not its physical statement with commuting-output hypotheses removed. Explicitly its projection interpolation has two vanishing conditional moments and a concave-secant remainder; exchanging $A,B$ and conjugating the trace treats the other alternative. The product times its adjoint is $Y$, so its trace norm is root fidelity $F_{\rm root}(F,Y)$. Hence $F_{\rm root}(G,Y)\ge\sqrt Z$. Put $a=D(\rho\Vert G)$ and $b=-\log Z$. Pinsker, Fuchs–van de Graaf and the triangle inequality give the stronger intermediate estimate
+
+$$
+\|\rho-Y\|_1\le\sqrt{2a}+2\sqrt{1-Z}\le\sqrt{2a}+2\sqrt b,\qquad
+(\sqrt{2a}+2\sqrt b)^2\le6(a+b)=6\Delta.
+$$
+
+For singular data keep $Q$ exact and first use $\sigma_\eta=(1-\eta)\sigma+\eta(I_E/d_E\otimes Q)$, $\eta>0$. This is faithful on $\mathcal H$, still centralizes $V(Q)$, and has $T_\eta=(1-\eta)T+\eta I_{\mathcal H}/d_E$, preserving the $T$ alternative. At fixed $\eta$ replace the source temporarily by $\rho_\delta=(1-\delta)\rho+\delta I_{\mathcal H}/(d_Ed)$. Its actual $P_\delta=(1-\delta)P+\delta I_R/d$ preserves the $P$ alternative. Under the $T$ alternative no spectral condition on $P_\delta$ is required. First let $\delta\downarrow0$: entropy is continuous against the fixed faithful references and the return is affine in $P_\delta$. Then let $\eta\downarrow0$. The reference mixture commutes with $\sigma$; in their common eigenbasis the source has zero weights on $\ker\sigma$, so the input relative entropy converges. $Q$ stays fixed and square-root continuity gives convergence of the return. The final source is the original $\rho$. The approximating reference generally has larger support; only the final reference has its original support.
+
+Retained rank at most two ensures the $P$ alternative, but in exact rank two Theorem 323.2 supplies the stronger bound. For a concrete noncommuting pair take $\sigma=\operatorname{diag}(4,1,2,3)/10$ on two qubits in environment-first order. Then $Q=\operatorname{diag}(3/5,2/5)$, while $\rho=I_E/2\otimes P$ with $P=\left(\begin{smallmatrix}1/2&1/4\\1/4&1/2\end{smallmatrix}\right)$ has $[P,Q]\ne0$. This faithful physical example belongs to the centralizer class even though $T$ has four distinct values.
+

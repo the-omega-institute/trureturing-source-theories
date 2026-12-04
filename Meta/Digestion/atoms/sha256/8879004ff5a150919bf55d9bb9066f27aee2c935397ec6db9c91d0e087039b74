@@ -1,0 +1,10 @@
+**Corollary 323.3 (Uniform low-loss upper and reference geometry).** Over the whole class in Theorem 323.2,
+
+$$
+\limsup_{\epsilon\downarrow0}\ \sup_{0<\Delta\le\epsilon}\frac{e^2}{\Delta}\le\frac{18}{5}.
+$$
+
+In particular any physical rank-two sequence with defined scores tending to six or a larger value is eventually outside this exact reference-centralizer class.
+
+Proof. The second bound gives $e^2/\Delta\le(2\sqrt{9/10}+2\sqrt\Delta)^2$, uniformly in all dimensions and spectra. Take the indicated supremum and limit. The first bound is $97/20<6$, proving the sequence assertion. This gives no quantitative commutator lower bound and does not exclude noncentralizer references approaching the class. The restrictions concern the joint reference, not merely the pair $P,Q$.
+

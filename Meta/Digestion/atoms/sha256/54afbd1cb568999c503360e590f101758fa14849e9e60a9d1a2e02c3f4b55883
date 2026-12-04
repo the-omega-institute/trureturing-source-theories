@@ -1,0 +1,37 @@
+**Theorem 321.1 (Exact physical loss and return equivalence).** Suppose $[\sigma,V(Q)]=0$. Define
+
+$$
+T=V(Q^{-1/2})\sigma V(Q^{-1/2}),\qquad \sigma_{\mathrm{flat}}=T/d.
+$$
+
+Then $\sigma_{\mathrm{flat}}$ is a density with actual retained marginal $I_R/d$, and has exactly the same joint support as $\sigma$. For every source in the domain above, keeping that very $\rho$, its actual $P$, and the same partial trace, one has
+
+$$
+Y_{\sigma_{\mathrm{flat}}}(P)=Y_\sigma(P),\qquad
+\Delta_{\sigma_{\mathrm{flat}}}(\rho)=\Delta_\sigma(\rho).
+$$
+
+Consequently the entire fixed-$P$ feasible source set, its errors and losses, and its score function $\|\rho-Y\|_1^2/\Delta$ wherever $\Delta>0$ are identical. Zero loss is preserved as well. There is no commutation assumption on $P,Q$ and no lower spectral floor.
+
+Proof. The invertible multiplier $V(Q^{-1/2})$ commutes with $\sigma$. Thus $T=\sigma V(Q^{-1})$, $\operatorname{Tr}_E T=I_R$, and $T$ has the same support $S$ as $\sigma$. In particular $\operatorname{Tr}T=d$ and
+
+$$
+\sqrt{\sigma_{\mathrm{flat}}}=d^{-1/2}\sqrt\sigma V(Q^{-1/2}),\qquad
+\log(\sigma_{\mathrm{flat}}|_S)=\log(\sigma|_S)-V(\log Q)|_S-(\log d)I_S.
+$$
+
+Here $S$ reduces $V(\log Q)$; all reference logarithms in this formula are on $S$. The scalar marginal gives
+
+$$
+\begin{aligned}
+Y_{\sigma_{\mathrm{flat}}}(P)
+ &=d\sqrt{\sigma_{\mathrm{flat}}}V(P)\sqrt{\sigma_{\mathrm{flat}}}
+ =\sqrt\sigma V(Q^{-1/2}P Q^{-1/2})\sqrt\sigma,\\
+D(\rho\Vert\sigma_{\mathrm{flat}})
+ &=D(\rho\Vert\sigma)+\operatorname{Tr}P\log Q+\log d,\\
+D(P\Vert I_R/d)&=D(P\Vert Q)+\operatorname{Tr}P\log Q+\log d.
+\end{aligned}
+$$
+
+Subtract the last two identities. No factor of $P$ was commuted past $Q$. Both returns have trace one by the exact actual marginal normalization. Equal joint supports give equal feasible sets, including for singular sources, proving all assertions.
+
