@@ -1,0 +1,2 @@
+Exact certificate: Z > 1/125 and the projection gap > 4993/5000.
+Squared projection gap > 1-Z, so the proposed trace distance bound fails.

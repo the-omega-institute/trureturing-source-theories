@@ -1,0 +1,37 @@
+**Theorem 309.1 (Faithful four-flag realization).** On $E=\mathbb C^4$ and retained $\mathbb C^3$, let $U_{\epsilon,\eta}=\operatorname{diag}(1,\epsilon,\eta)$ for $\epsilon,\eta\in\{-1,1\}$. For the matrices of Theorem 307.1 set
+
+$$
+\sigma=\frac1{4\operatorname{Tr}M}\bigoplus_{\epsilon,\eta}U_{\epsilon,\eta}MU_{\epsilon,\eta}^*,\qquad
+Q=\frac{\operatorname{diag}M}{\operatorname{Tr}M},\qquad
+P=\frac{(\operatorname{diag}M)e^B}{r},\qquad
+\rho=\frac{I_E}4\otimes P.
+$$
+
+These are faithful physical data with $Q=\operatorname{Tr}_E\sigma$, $P=\operatorname{Tr}_E\rho$ and $[P,Q]=0$. For
+
+$$
+L=I_E\otimes(\log P-\log Q),\quad
+\Omega=e^{\log\sigma+L},\quad Z=\operatorname{Tr}\Omega,\quad G=\Omega/Z,\quad
+Y=\sqrt\sigma(I_E\otimes Q^{-1/2}PQ^{-1/2})\sqrt\sigma,
+$$
+
+one has $Z=z/r$ and
+
+$$
+\|G-Y\|_1=\|F/z-R/r\|_1>2\sqrt{1-Z}.
+$$
+
+Proof. The sign average of $M$ is $\operatorname{diag}M$, and $r=\operatorname{Tr}(Me^B)=\operatorname{Tr}((\operatorname{diag}M)e^B)$; these give all normalization and marginal assertions. The retained logarithmic shift is $B+\log(\operatorname{Tr}M/r)I$. Since every sign matrix commutes with $B$, the four blocks of $\Omega,G,Y$ are respectively
+
+$$
+\frac{U_{\epsilon,\eta}FU_{\epsilon,\eta}^*}{4r},\qquad
+\frac{U_{\epsilon,\eta}FU_{\epsilon,\eta}^*}{4z},\qquad
+\frac{U_{\epsilon,\eta}RU_{\epsilon,\eta}^*}{4r}.
+$$
+
+Here commutation of $P,Q$ gives $Q^{-1/2}PQ^{-1/2}=\exp(\log P-\log Q)$, so $Y$ is exactly the ordinary Petz return and has trace one. Unitary invariance and additivity of the full trace norm over the four blocks prove the identity. The physical total dimension is twelve. $\square$
+
+The same sign-average construction realizes any finite real symmetric $A$ and diagonal $B$, using a finite sign family. Continuation I Theorem 42.1 proves the direct comparison when the retained logarithmic shift has at most two spectral values; in particular it covers every faithful commuting retained qubit. Thus three is the smallest commuting retained dimension permitting this direct coefficient-two failure. This is not a minimality assertion for noncommuting retained data or a determination of a sharp entropy-loss recovery constant.
+
+The new witness has $Z<1/100$, so the weaker log estimate holds trivially here: $\|G-Y\|_1\le2<2\sqrt{-\log Z}$. For any faithful source realizing the displayed $P$, the exact Gibbs identity gives true loss $\Delta=D(\rho\Vert G)-\log Z\ge-\log Z>\log100$. The counterexample is therefore not a small-true-loss violation or a failure of the direct log estimate.
+

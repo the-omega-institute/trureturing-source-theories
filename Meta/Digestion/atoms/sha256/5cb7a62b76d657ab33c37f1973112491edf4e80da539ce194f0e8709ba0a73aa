@@ -1,0 +1,45 @@
+**Theorem 312.1 (True-loss realization on the unchanged physical comparators).** Write $G_{\epsilon,1},G_{\epsilon,2}$ for the two blocks in Theorem 311.1, and set
+
+$$
+H_\epsilon=P-G_{\epsilon,1}-G_{\epsilon,2},\qquad
+\rho_\epsilon=G_{\epsilon,1}\oplus(G_{\epsilon,2}+H_\epsilon)
+=G_{\epsilon,1}\oplus(P-G_{\epsilon,1}).
+$$
+
+For all sufficiently small positive $\epsilon$ this is a faithful density with exact retained marginal $P$. Its true loss satisfies
+
+$$
+\Delta_\epsilon=D(\rho_\epsilon\Vert\sigma_\epsilon)-D(P\Vert Q)
+=\epsilon g+O(\epsilon^2)>0,\qquad
+\frac{1-F(G_\epsilon,Y_\epsilon)^2}{\Delta_\epsilon}
+\longrightarrow1-\frac{2d_W}{r_W-z_W}>1.
+$$
+
+Moreover, with the same $S_0$ as above,
+
+$$
+\|\rho_\epsilon-Y_\epsilon\|_1=\epsilon c+O(\epsilon^2),\quad
+c=\frac{\|F_W-R_W\|_1+\|S_0-F_W\|_1}{t_0}>0,\quad
+\frac{\|\rho_\epsilon-Y_\epsilon\|_1^2}{\Delta_\epsilon}\longrightarrow0.
+$$
+
+Proof. The exact trace identity $\operatorname{Tr}H_\epsilon=0$ follows from $\operatorname{Tr}G_\epsilon=1$. The first block is positive definite, tends to zero and is $O(\epsilon)$; the second tends to the fixed faithful $P$. Hence both source blocks are faithful for sufficiently small positive parameter, their sum is exactly $P$, and $H_\epsilon=O(\epsilon)$. No positivity claim at every parameter of the larger reference-positivity interval is required.
+
+Only the second block contributes to $D(\rho_\epsilon\Vert G_\epsilon)$: the first agrees exactly. For $f(X,H)=\operatorname{Tr}(X+H)[\log(X+H)-\log X]$, one has $f(X,0)=0$ and derivative $\operatorname{Tr}H$ in the $H$ direction. More explicitly, if $X+sH\ge mI$ for $0\le s\le1$, the resolvent representation of the logarithmic derivative gives
+
+$$
+\frac{d^2}{ds^2}f(X,sH)
+=\operatorname{Tr}H\,D\log_{X+sH}[H]\le\|H\|_F^2/m.
+$$
+
+Here the endpoints $G_{\epsilon,2}$ and $P-G_{\epsilon,1}$ tend to $P$, so the common $m>0$ exists. Taylor's theorem and zero trace give $D(\rho_\epsilon\Vert G_\epsilon)=O(\epsilon^2)$, with no differentiation through the collapsing first block. Partial-trace adjointness and the exact source marginal give
+
+$$
+\Delta_\epsilon=D(\rho_\epsilon\Vert G_\epsilon)-\log Z_\epsilon
+=\epsilon g+O(\epsilon^2).
+$$
+
+Combining with Theorem 311.1 proves the fidelity ratio. Finally the first source-minus-return block is $\epsilon(F_W-R_W)/t_0+O(\epsilon^2)$, and the second is $\epsilon(S_0-F_W)/t_0+O(\epsilon^2)$. Direct-sum additivity gives the stated norm expansion. Its coefficient is positive by the nonzero first block trace. Squaring and dividing by the true-loss expansion proves the zero limit. $\square$
+
+Thus the sufficient condition $F(G,Y)^2\ge1-\Delta$ fails at arbitrarily small positive true loss, on actual faithful sources with the fixed marginal $P$. This fidelity concerns $G,Y$, not $\rho,Y$. The actual recovery score in this family tends to zero. The limiting reference is rank deficient, so this family does not contradict the finite-logarithm commuting-base tangent theorem.
+

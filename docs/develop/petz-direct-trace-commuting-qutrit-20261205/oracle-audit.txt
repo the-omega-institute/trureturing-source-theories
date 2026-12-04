@@ -1,0 +1,121 @@
+VerdictThe proposed counterexample has a sound underlying mathematical strategy, and the projection-to-trace-norm argument is correct. The faithful physical embedding also works algebraically, including the normalization of the retained marginals.However, the supplied Taylor-error certificate has a genuine gap in its stated product-error bound. In particular, the factor  $3^{81}$  does not follow from the supplied operator-norm estimates. This is a defect in the proof certificate, not yet a disproof of the proposed counterexample.There are also two important distinctions to preserve:The sharp coefficient  $C(3)$  for the direct trace-distance estimate is not the same question as the weaker sufficient inequality involving  $2\sqrt{-\log Z}$ .Failure of the direct estimate does not establish failure of the weaker estimate.I will separate the exact algebraic conclusions from the numerical certification issue.1. Exact projection argumentLet
+$$X=F/z,\qquad Y=R/r.$$
+Both are positive definite density matrices. For any orthogonal projection  $H$ , the Jordan decomposition of the traceless Hermitian matrix  $X-Y$  gives
+$$\|X-Y\|_1\geq 2\operatorname{Tr}(H(X-Y))$$
+whenever the right-hand projection difference is positive.The proposed estimates imply
+$$\operatorname{Tr}(H(X-Y))
+>
+\frac{9993}{10000}-\frac7{10000}
+=\frac{4993}{5000}.$$
+Moreover,
+$$\left(\frac{4993}{5000}\right)^2
+> \frac{124}{125}.$$
+Since  $z/r>1/125$ ,
+$$1-\frac zr<\frac{124}{125}.$$
+Consequently,
+$$\boxed{
+\|F/z-R/r\|_1>
+2\sqrt{1-z/r}.
+}$$
+This part is correct. In particular, there is no missing factor of two arising from the trace-norm convention: the argument uses the full Schatten-1 norm, not the half-normalized trace distance.2. Taylor certificate: a real error, with a simple repairThe individual Taylor remainder estimate is valid.For  $d=520$ ,  $s=101$ , the tail is bounded by
+$$\sum_{k=521}^{\infty}\frac{s^k}{k!}
+\leq 2\frac{101^{521}}{521!}<10^{-130}.$$
+Indeed, successive ratios are bounded by  $101/522<1/2$ .The input row norms are also correct:
+$$\begin{aligned}
+\|A+B\|_\infty&=1003/10=100.3,\\
+\|A/2\|_\infty&=403/20=20.15,\\
+\|B\|_\infty&=60.
+\end{aligned}$$
+Here  $\|\cdot\|_\infty$  denotes the induced maximum-row-sum norm.The problem is the next estimate.The product of the exponential norm bounds is controlled by
+$$\exp(20.15+60+20.15)=e^{100.3}.$$
+But the supplied proof substitutes  $3^{81}$ . This is invalid:
+$$e^{100.3}>3^{81}.$$
+Thus the stated bound
+$$3\cdot3^{81}\cdot10^{-130}$$
+for the error in the product defining  $R$  has not been established.The repair is to replace  $3^{81}$  by  $3^{101}$ .Indeed, using  $e<3$ ,
+$$e^{100.3}<3^{100.3}<3^{101}.$$
+The telescoping product estimate then becomes
+$$\boxed{
+\|R-\widetilde R\|_\infty
+<
+3\cdot3^{101}\cdot10^{-130}.
+}$$
+The resulting trace and quadratic-form error bounds are still comfortably below  $10^{-80}$ :
+$$9\cdot3^{101}\cdot10^{-130}<10^{-80}.$$
+This is important: the correction does not require changing the matrix entries, Taylor degree, projection, or rational thresholds.Independent exact-arithmetic replayI independently reconstructed the rational Taylor calculation and checked the inequalities using the corrected product-error bound.All corrected rational checks passCertificate conditionResult $z_{\rm lower}>0$ Pass $r_{\rm lower}>z_{\rm upper}$ Pass $z_{\rm lower}>r_{\rm upper}/125$ Pass $H$ -expectation for  $F$ Pass $H$ -expectation for  $R$ PassSquared projection thresholdPassCorrected product error below  $10^{-80}$ PassThe replay uses rational arithmetic, including rational factorial and matrix operations. It does not need floating-point eigenvalues or numerical spectral decompositions.Therefore, the Taylor certificate is repairable, and the underlying counterexample survives the correction.3. Faithful diagonal-sign averaging embeddingThis construction is algebraically sound.Take the four diagonal sign matrices
+$$U_{\epsilon,\eta}
+=\operatorname{diag}(1,\epsilon,\eta),
+\qquad \epsilon,\eta\in\{-1,1\}.$$
+They form the character group of  $\mathbb F_2^2$ . Their averaging map is
+$$\frac14\sum_{\epsilon,\eta}
+U_{\epsilon,\eta}MU_{\epsilon,\eta}^*
+=\operatorname{diag}(M).$$
+Every  $U_{\epsilon,\eta}$  commutes with  $B$ .Define
+$$\sigma=\frac1{4\operatorname{Tr}M}
+\bigoplus_{\epsilon,\eta}
+U_{\epsilon,\eta}MU_{\epsilon,\eta}^*.$$
+Then: $\sigma$  is a faithful density matrix;its retained reference marginal is
+\[
+Q=\frac{\operatorname{diag}(M)}{\operatorname{Tr}M};
+\] $P=\operatorname{diag}(M)e^B/r$  is a faithful density matrix; $P,Q$  commute.The normalization of  $P$  follows from
+$$r=\operatorname{Tr}(\sqrt M e^B\sqrt M)
+=\operatorname{Tr}(Me^B)
+=\operatorname{Tr}(\operatorname{diag}(M)e^B).$$
+The lifted logarithmic shift is correctly calculated:
+$$B_{\rm ph}
+=\log P-\log Q
+=B+\log\left(\frac{\operatorname{Tr}M}{r}\right)I.$$
+Now use
+$$\log\sigma_{\epsilon,\eta}
+=U_{\epsilon,\eta}AU_{\epsilon,\eta}^*
+-\log(4\operatorname{Tr}M)I.$$
+Since  $U_{\epsilon,\eta}$  commutes with  $B$ , the physical Gibbs operator has blocks
+$$\Omega_{\epsilon,\eta}
+=\frac1{4r}U_{\epsilon,\eta}FU_{\epsilon,\eta}^*.$$
+Thus
+$$Z=\operatorname{Tr}\Omega=\frac zr,$$
+and the normalized Gibbs state has blocks
+$$G_{\epsilon,\eta}
+=\frac1{4z}U_{\epsilon,\eta}FU_{\epsilon,\eta}^*.$$
+For the Petz recovery map associated with the partial trace, the recovery formula is
+$$Y=\sigma^{1/2}
+\left(I_{\rm flag}\otimes
+Q^{-1/2}PQ^{-1/2}\right)
+\sigma^{1/2}.$$
+Because  $P,Q$  commute,
+$$Q^{-1/2}PQ^{-1/2}=e^{B_{\rm ph}}.$$
+Its four blocks are consequently
+$$Y_{\epsilon,\eta}
+=\frac1{4r}U_{\epsilon,\eta}RU_{\epsilon,\eta}^*.$$
+Unitary invariance and additivity of the trace norm on direct sums give
+$$\boxed{
+\|G-Y\|_1
+=\|F/z-R/r\|_1.
+}$$
+This is the full trace norm on the eight-dimensional physical space. There is no extra factor of four or normalization discrepancy.The construction therefore genuinely converts the matrix counterexample into one with faithful physical states and commuting retained marginals.4. Sharp coefficient  $C(3)$  versus the logarithmic estimateThese must remain separate theorems.Suppose the sharp direct inequality is formulated as
+$$\|G-Y\|_1\leq C(3)\sqrt{1-Z}.$$
+The counterexample gives a strict lower bound on the optimal coefficient:
+$$C(3)>
+\frac{2(4993/5000)}{\sqrt{124/125}}
+>2.0052.$$
+Thus it establishes more than merely the failure of coefficient  $2$ .It does not determine the sharp value of  $C(3)$ . In particular, it does not establish that  $C(3)=6$ , or that any particular larger coefficient is optimal.Now consider the weaker estimate
+$$\boxed{
+\|G-Y\|_1\leq 2\sqrt{-\log Z}.
+}$$
+For  $0<Z\leq1$ ,
+$$1-Z\leq-\log Z.$$
+Therefore, the direct coefficient-two estimate would imply the logarithmic estimate, but the converse does not follow.The present counterexample disproves the stronger estimate, not the weaker one.An algebraic route for the weaker estimateThere is an immediate sufficient argument in the regime
+$$Z\leq e^{-1}.$$
+Both  $G$  and  $Y$  are density matrices, so
+$$\|G-Y\|_1\leq 2.$$
+But
+$$2\sqrt{-\log Z}\geq2.$$
+Hence the logarithmic estimate holds automatically in this entire regime.This is relevant to the proposed example: its  $Z=z/r$  is approximately  $0.008$ , so the logarithmic upper bound exceeds the maximum possible distance  $2$ . It cannot be used to challenge that weaker estimate.For the remaining regime  $e^{-1}<Z\leq1$ , this trivial argument no longer suffices. A potentially useful route would be to establish a relative-entropy estimate of the form
+$$D(G\|Y)\leq-\log Z.$$
+Quantum Pinsker would then give
+$$\|G-Y\|_1
+\leq\sqrt{2D(G\|Y)}
+\leq\sqrt{-2\log Z},$$
+which is even stronger than the requested logarithmic bound.However, the relative-entropy inequality is an additional theorem that must be proved for this particular Gibbs/Petz construction. It does not follow merely from Golden–Thompson, and I do not regard this route as established here.5. Dimension and minimalityThe qutrit construction has three distinct diagonal values in  $B$ :
+$$-\frac{58}{5},\quad 0,\quad -60.$$
+Consequently, it genuinely uses three retained spectral levels.If Theorem 42.1 of Continuation I applies under the stated hypotheses and proves the positive direct estimate whenever  $B$  has at most two values, it excludes a commuting retained qubit counterexample.Together, these results establish minimality of the retained dimension for this particular direct-estimate failure:One retained level: no counterexample.Two retained levels: excluded by the supplied two-value theorem.Three retained levels: the present construction violates the coefficient-two estimate.This minimality conclusion is conditional on the exact scope of Theorem 42.1; it is not a claim about arbitrary noncommuting physical marginals.Final audit dispositionDirect Golden–Thompson deficit estimateCounterexample survivesOriginal Taylor product boundIncorrectCorrected rational certificatePassesFaithful physical embeddingCorrectSharp coefficient  $C(3)$ Not determinedWeaker logarithmic estimateNot resolvedMy conclusion: This is a viable strict qutrit counterexample to the direct coefficient-two Gibbs-versus-Petz trace-distance estimate, including faithful commuting retained marginals. The sole identified defect in the supplied numerical proof is the erroneous  $3^{81}$  product factor; replacing it with  $3^{101}$  preserves every required rational inequality.The logarithmic estimate is a separate problem. The example is deliberately in a regime where that estimate is vacuous, and the relative-entropy approach is a promising but unproved route for the nontrivial regime.I would accept the corrected direct counterexample as mathematically established, but would not mark either the sharp  $C(3)$  determination or the weaker logarithmic theorem as solved.

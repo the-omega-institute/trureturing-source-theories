@@ -1,0 +1,16 @@
+{
+  "base": "a690de884365b3d5e0bf8869dae47440701746f6",
+  "source": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+  "attribution": "Supplied research proofs, independent GPT Pro direct-witness replay and independent Codex analytic audits; publishing agent authored numbered exposition and reran corrected rational certificate.",
+  "files": {
+    "commuting-base-tangent.txt": "acf4075e51fa883f78ccaf8e511175f2882b2b134162362616a244cf7ba364a5",
+    "oracle-audit.txt": "3246c489099f214a49fab9f4e075bc9b965401dacd3c2f2a734c1c7add92c0c9",
+    "proof.txt": "aed0cd093090ea9383fa3471ed4e25ef8186c933acd54d0363351a059ba7a8cc",
+    "replay-output.txt": "f40b28790a0a6fe517761a4c32811de2b01deeaaa1b4b15a939764e55687ddee",
+    "replay.py": "47b86cc5a81b1afba64265d0ab217abf91b04a7b3aea5dca7a5b006896f2385a",
+    "small-deficit-separation.txt": "6fc542b973d5ff00ff8b2be443a3ebc464a865073c8b4c997cc8d7e7ab3dba21",
+    "tangent-audit.txt": "5a7a2b36732f4ba0e4b4cdb2c2ccfb1a49836e96b1a5dddca7bb4f996e1e4e5a",
+    "true-loss-audit.txt": "7ca83ff4b6049171502a7b54bf9fde95ac11c20a3712f139410523b6f97bdfc7",
+    "true-loss-source.txt": "df888513aaa601451fd5fb148c56649af94602ec424082372627a4c9003aa77c"
+  }
+}

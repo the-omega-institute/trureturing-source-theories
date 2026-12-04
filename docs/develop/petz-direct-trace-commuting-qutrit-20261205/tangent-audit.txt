@@ -1,0 +1,134 @@
+Independent audit — 2026-12-05
+
+Verdict: PASS for the mathematical claims in commuting-base-tangent.txt and small-deficit-separation.txt, with the precise local/uniform and partition-deficit/entropy-loss distinctions below. Neither argument proves the unrestricted direct logarithmic trace bound, determines a sharp Petz constant, or establishes a new physical score exceeding six. “New” below means an additional consequence relative to the source sections read, not an assertion of external publication priority.
+
+Sources actually read locally
+
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md, lines 304–347: §42, including the statement and full proof of Theorem 42.1.
+
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md, lines 1220–1501: §§301–306, the material identified in the request as Theory #413. This text itself cites the f68cd97563f178c3f46e4576a6c7630f73929edd antecedent. I verified the actual local mathematical text; I did not use Git or independently authenticate a historical commit identity.
+
+I also read and reran the unchanged first-witness rational certificate at docs/develop/petz-three-level-trace-norm-exact-20261204/replay.py. It exited 0 and printed: “Exact rational witness: trace norm < 22811 < 31000 < exponential trace.” The certificate uses exact rational arithmetic. No external call, Lean invocation, other agent, worktree, or source modification was used.
+
+1. Exact scope of the two-eigenvalue input
+
+Theorem 42.1 is stated for actual commuting-output channel data, but its proof contains the needed independent matrix comparison. It takes arbitrary finite-dimensional Hermitian H, an arbitrary orthogonal projection Pi, and T=H+j Pi, j>0. The moment/secant proof is not restricted to real matrices, simple spectra, commuting H and Pi, fixed eigenvectors, or a two-dimensional ambient space. At s=1/2 it proves
+
+  || exp((A+B)/2) exp(A/2) exp(B/2) ||_1 >= Tr exp(A+B)
+
+when B=b0 I+j Pi. A scalar B gives equality. Any Hermitian B with exactly two spectral values has this form by taking b0 to be its smaller eigenvalue; arbitrary multiplicities are permitted. The source also treats the case of two spectral values in A by exchanging summands and conjugating/cycling the trace.
+
+Thus arbitrary Hermitian 2-by-2 A(t),B(t) are covered pointwise, including eigenvalue crossings. No smooth choice of eigenvectors or spectral projections along the curve is needed.
+
+For arbitrary unnormalized matrices let r=Tr(exp(A)exp(B))>0 and z=Tr exp(A+B). Replacing A by A-log(r) I rescales both positive comparators by 1/r. The matrix comparison and Fuchs–van de Graaf then give exactly
+
+  || exp(A+B)/z - exp(A/2)exp(B)exp(A/2)/r ||_1
+       <= 2 sqrt(1-z/r).
+
+This use of scalar renormalization is valid at the matrix-comparison step of the theorem's proof. It is not an assertion that an arbitrary pair, after that shift alone, is literally a normalized reference state and channel multiplier in the theorem's physical statement. If one wants both reference trace normalization and normalized Petz trace, use A'=A-log(Tr exp A) I and B'=B+log((Tr exp A)/r) I. Their sum and sandwiched exponential again scale by 1/r, and the spectral count of B is unchanged. No physical realization is necessary for the isolated matrix input.
+
+2. Commuting-base tangent argument
+
+Set h(A,B)=Tr(exp(A)exp(B))-Tr exp(A+B). Golden–Thompson gives h>=0 on the whole real vector space of Hermitian pairs. At a commuting base h=0, hence dh=0 in every direction. Consequently the t^2 coefficient D along a C^3 curve is one half of the Hessian evaluated on its velocity pair; accelerations contribute no term. This justifies using isolated linear pair velocities to compute D even for general curved paths.
+
+Choose any simultaneous diagonalization of the base. Every diagonal unitary fixes it, whether or not either spectrum has repetitions. The derivative of R-F is equivariant. Full diagonal-unitary characters force each off-diagonal output entry to depend only on the corresponding entries of the two velocity matrices. Its diagonal output vanishes: diagonal velocities give zero derivative since R=F on the diagonal locus, and off-diagonal characters cannot produce diagonal output. Thus V_ii=0, and all simultaneous A and B velocities are retained in V_ij.
+
+For completeness, define the real pair subspace E_ij to contain both Hermitian velocities supported on positions ij and ji, including real and imaginary parts in both A and B. A sign matrix diag(s_1,...,s_n) acts on this entire subspace by the character s_i s_j, and fixes the diagonal subspace. For two different unordered pairs e and f, choose a vertex in their symmetric difference and change just its sign. The two characters then differ. Invariance of the Hessian forces its bilinear pairing on E_e x E_f to equal its negative, hence to vanish. The same argument kills diagonal/pair terms. The diagonal/diagonal restriction is zero because h vanishes identically on diagonal pairs.
+
+The phrase “all mixed terms” must mean mixed terms BETWEEN DISTINCT unordered-pair components, or between a diagonal and a pair component. Terms between the A and B velocities WITHIN ONE pair are not killed; they are kept in that pair's full 2-by-2 Hessian. Real/imaginary structure inside the same pair is likewise not discarded. This is exactly the decomposition used by the submitted argument, and is sufficient.
+
+No nondegeneracy is used: repeated spectra increase the stabilizer and do not remove the available diagonal signs. Restricting both velocities to E_ij gives a genuine isolated 2-by-2 path plus constant scalar blocks, so D=sum D_ij with D_ij>=0. Each block's derivative difference has trace zero and full trace norm 2|V_ij|. Its trace normalization at zero is u_i+u_j. Squaring the pointwise two-level estimate and taking t^2 coefficients gives
+
+  |V_ij|^2 <= (u_i+u_j) D_ij.
+
+This remains valid when D_ij=0; it then forces V_ij=0. It includes arbitrary simultaneous complex Hermitian velocities.
+
+For a Hermitian contraction K, weighted Cauchy–Schwarz gives
+
+  |Tr(KV)| <= 2 sqrt(sum D_ij)
+                  sqrt(sum_(i<j) (u_i+u_j)|K_ij|^2).
+
+The latter weighted sum is sum_i u_i sum_(j!=i)|K_ij|^2 <= sum_i u_i=r0, since K^2<=I. Trace-norm duality therefore yields ||V||_1^2<=4Dr0. Both the factor two from unordered pairs and the full, unhalved trace-norm convention are correct.
+
+Finally r-z=t^2 D+O(|t|^3), the first derivatives of r and z coincide, and
+
+  F/z-R/r = -t V/r0+O(t^2),
+  1-Z = t^2 D/r0+O(|t|^3).
+
+The trace norm need not itself be differentiable at zero: its Lipschitz property suffices to square this expansion with an O(|t|^3) error. This proves the claimed inequality. If D>0, the exact ratio statement is
+
+  limsup_(t->0) ||F/z-R/r||_1^2 / [4(1-Z)] <= 1.
+
+If D=0, V=0 and the quadratic coefficient inequality still holds, but division by the deficit is not justified. In particular the displayed cubic-error inequality does not prove a ratio bound for flat-deficit curves.
+
+3. Actual commuting P,Q transfer
+
+For the actual partial trace, P=Tr_E rho and Q=Tr_E sigma. Under [P,Q]=0, exp(log P-log Q)=Q^(-1/2)P Q^(-1/2). Therefore with A=log sigma and lifted B=log P-log Q,
+
+  R=sqrt(sigma)(I_E tensor Q^(-1/2)P Q^(-1/2))sqrt(sigma)=Y,
+  r=Tr Q exp(log P-log Q)=Tr P=1.
+
+This is the genuine ordinary Petz return, using the reference Q in the inverse factors. It works for arbitrary faithful commuting P,Q, not merely scalar Q. Partial-trace adjointness gives Tr rho B=D(P||Q), and hence exactly
+
+  Delta=D(rho||G)-log Z,   G=F/Z.
+
+There is no Jensen compression term here. Commutation is required along the curve to make this identification for every t; only [A(0),B(0)]=0 is required for the tangent comparison.
+
+The coefficient-six transfer is valid even when the quadratic loss coefficient vanishes. One rigorous way to avoid taking square roots of an O(|t|^3) error is to use x=||rho-G||_1, y=||G-Y||_1 and
+
+  (x+y)^2 <= 3x^2+(3/2)y^2,
+  x^2<=2a,  y^2<=4b+C|t|^3,
+  a=D(rho||G),  b=-log Z>=1-Z.
+
+This directly yields ||rho-Y||_1^2<=6Delta+O(|t|^3). At a true zero-loss base with a positive quadratic coefficient of Delta it gives the corresponding limsup with denominator 6Delta at most one. It is not a proof of a global coefficient-six estimate.
+
+4. Vanishing log-partition deficit in the exact physical flags
+
+The first witness of §301 is A=[[-6,2,2],[2,0,-9],[2,-9,-5]] and B=diag(16,-16,4). Its exact certificate gives d_W=a_B(W)-z_W<-8189. Also [A,B]!=0, so strict Golden–Thompson gives r_W-z_W>0. These are different comparisons; the exact witness certifies the former, and the equality criterion in Golden–Thompson supplies the latter.
+
+For every 0<epsilon<1/||W||, the proposed sigma_epsilon has trace one and is faithful, and its actual retained reference is Q=I/3. With rho=(I_E/2) tensor P and P=exp B/t0, the actual retained input is P, independently of epsilon. The physical shift is B_ph=B+log(3/t0)I, precisely as in §305. The two unnormalized Gibbs blocks are
+
+  epsilon F_B(W)/t0,   F_B(I-epsilon W)/t0,
+
+and the two ordinary Petz blocks are
+
+  epsilon R_B(W)/t0,   R_B(I-epsilon W)/t0.
+
+Thus Tr Y=1 exactly, and the submitted formulas for Z_epsilon and U_epsilon are the actual partition trace and unnormalized fidelity numerator. The polar-decomposition identity of (305.7) gives F_root(G_epsilon,Y_epsilon)=U_epsilon/sqrt(Z_epsilon). It does not require G_epsilon to have retained marginal P.
+
+At M=I in direction -W, the derivative of Tr F_B(M) is -Tr(exp B W)=-r_W. The derivative of a_B(M) is also -r_W: the product at I is exp B>0 and the derivative of its trace norm is the real trace of the derivative, as proved in §303. Homogeneity makes the first-flag terms exactly linear in epsilon. The compensating block is analytic near I. Consequently the submitted expansions are correct:
+
+  Z_epsilon=1-epsilon g+O(epsilon^2),
+  U_epsilon=Z_epsilon+epsilon d_W/t0+O(epsilon^2),
+  F_root^2=Z_epsilon+2epsilon d_W/t0+O(epsilon^2),
+  g=(r_W-z_W)/t0>0.
+
+Since Z-(1+log Z)=O((1-Z)^2), the negative linear correction dominates, proving F_root^2<1+log Z throughout a sufficiently small positive interval. The exact limiting ratio is
+
+  (1-F_root^2)/(-log Z) -> 1-2d_W/(r_W-z_W)>1.
+
+This is a valid strengthening of the earlier single-parameter failure F_root^2<Z: it disproves the relaxed sufficient fidelity condition F_root^2>=1+log Z even with -log Z arbitrarily small. No explicit uniform epsilon threshold is supplied or needed for that existential/asymptotic claim.
+
+5. First-order direct trace norm on those same flags
+
+Write E_B(W)=Dexp_B[W] and S_B(W)=(W exp B+exp B W)/2. On the compensating flag,
+
+  F_B(I-epsilon W)=exp B-epsilon E_B(W)+O(epsilon^2),
+  R_B(I-epsilon W)=exp B-epsilon S_B(W)+O(epsilon^2),
+  1/Z_epsilon=1+epsilon g+O(epsilon^2).
+
+The normalized Gibbs-minus-Petz difference is therefore epsilon/t0 times F_B(W)-R_B(W) on the first flag, and epsilon/t0 times S_B(W)-E_B(W)+g exp B on the second, each up to O(epsilon^2). Direct-sum additivity and norm Lipschitz continuity prove exactly the displayed trace-norm expansion in small-deficit-separation.txt. There is no lost normalization term: +g exp B is necessary and is present. As an additional check, the leading block traces are z_W-r_W and g t0=r_W-z_W, so their total trace is zero.
+
+The first leading matrix has nonzero trace z_W-r_W<0, hence nonzero trace norm. The summed leading coefficient is strictly positive. Since -log Z_epsilon=epsilon g+O(epsilon^2), the direct ratio to 2 sqrt(-log Z_epsilon) is O(sqrt(epsilon)) and tends to zero. Thus the same example that defeats the fidelity supplier satisfies the direct logarithmic trace bound for all sufficiently small positive epsilon. It is not a direct logarithmic trace counterexample.
+
+6. Exact scope and novelty boundary
+
+The tangent statement is new relative to the cited two-eigenvalue theorem: it removes the spectral-count restriction at the QUADRATIC tangent level at any finite commuting Hermitian base, with a coefficient independent of dimension and all fixed spectral values. It covers simultaneous velocities, arbitrary complex entries, and repeated spectra without cutoffs. It does not assert sharpness of four or six. Its remainder and neighborhood depend on the chosen finite-dimensional curve; no dimension-uniform, velocity-uniform, or degeneration-uniform remainder follows. Repeated finite Hermitian spectra cause no mathematical singularity here, but moving physical density eigenvalues to zero can make logarithms and their derivatives unbounded. Flat curves and finite excursions remain outside the ratio conclusion.
+
+The obstruction fixes B (including its three distinct values), t0, P, and Q, and varies the physical reference. It therefore works even with that retained likelihood spectrum fixed; it is not evidence about every three-level spectrum. The reference spectrum is not fixed and approaches a rank-deficient boundary at epsilon=0. The endpoint is not a faithful commuting-base curve of finite A=log sigma, so there is no contradiction with the tangent result.
+
+Crucially, “vanishing deficit” here means -log Z_epsilon, not the actual entropy loss Delta_epsilon of the stipulated physical source. For rho=(I_E/2) tensor P the first flag has source mass 1/2 independent of epsilon, whereas its reference block scales by epsilon. Directly expanding log sigma shows Delta_epsilon=(1/2)log(1/epsilon)+O(1), which diverges. The file carefully calls this the log partition deficit; any interpretation as vanishing true entropy loss would be false.
+
+The fidelity obstruction and direct trace asymptotic are additional valid conclusions from §§301–306. Neither settles the unrestricted direct bound ||G-Y||_1<=2 sqrt(-log Z), the global physical coefficient-six question, the sharp C(3), or arbitrary noncommuting P,Q. No external novelty or formal/kernel acceptance is certified by this audit.
+
+Only audit.txt was written by this audit. No worktree or temporary artifact was created, so none requires cleanup.

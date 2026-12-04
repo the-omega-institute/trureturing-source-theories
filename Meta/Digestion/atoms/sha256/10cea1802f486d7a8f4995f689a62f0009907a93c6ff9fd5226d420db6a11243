@@ -1,0 +1,20 @@
+## 308. Conservative rational Taylor certificate
+
+For $T_{520}(V)=\sum_{k=0}^{520}V^k/k!$, the induced maximum-row-sum norm bounds of $A+B,A/2,B$ are respectively $1003/10,403/20,60$. Each is at most $101$, so
+
+$$
+\|e^V-T_{520}(V)\|_\infty
+\le 2\frac{101^{521}}{521!}<10^{-130},
+$$
+
+since the successive tail ratios are at most $101/522<1/2$. The polynomials as well as the exact exponentials have norm at most $e^{\|V\|_\infty}$. For the three factors defining $R$, the sum of the input norms is $1003/10\le101$. Telescoping the product, and conservatively bounding the other two factors in each term by $3^{101}$ using $e<3$, gives
+
+$$
+\left\|R-T_{520}(A/2)T_{520}(B)T_{520}(A/2)\right\|_\infty
+<3\cdot3^{101}\cdot10^{-130}.
+$$
+
+For any real three-by-three error matrix, the trace error is at most three times its row norm. For a real unit vector $w$, the entrywise bound also gives $|w^TEw|\le\|E\|_\infty(\sum_i|w_i|)^2\le3\|E\|_\infty$. Therefore $\delta=10^{-80}$ bounds every trace and projection-expectation error used here, since $9\cdot3^{101}10^{-130}<10^{-80}$.
+
+The [rational replay](../petz-direct-trace-commuting-qutrit-20261205/replay.py) forms these polynomials exactly. With lower and upper endpoints $z_\pm=\operatorname{Tr}T_{520}(A+B)\pm\delta$ and the analogous $r_\pm$ for the product polynomial, it verifies $z_->0$, $r_->z_+$, $z_->r_+/125$, $z_+<r_-/100$, and the two projection inequalities using the unfavorable endpoints. All comparisons are rational cross-multiplications. This exposition and the portable certificate use the conservative exponent $101$. Omitting the perturbed factor in each telescoping term permits a sharper bound; no sharper bound is needed here.
+

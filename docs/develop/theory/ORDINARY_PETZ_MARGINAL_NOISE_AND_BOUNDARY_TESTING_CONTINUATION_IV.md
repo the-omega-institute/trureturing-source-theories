@@ -1499,3 +1499,266 @@ The independent Codex CLI supplied the separate [diagonal-sum proof](../petz-thr
 The conclusion refutes the unrestricted matrix supplier and the proposed universal physical Gibbs-versus-ordinary-Petz fidelity sufficient comparison at retained dimension three. It preserves Continuation I Theorem 42.1 under its stated two-eigenvalue hypotheses. The Gibbs comparator need not have retained marginal $P$; the actual source is the separate state $\rho$ in (305.1). This determines neither the sharp ordinary Petz constant $C(3)$ nor a physical score above six: no such score was evaluated here. The unrestricted retained-qubit score problem remains outstanding. A failure of this sufficient comparison alone does not settle an entropy-versus-recovery inequality by another proof.
 
 ## 追加锚（本行以下为增补区）
+
+## 307. A direct trace obstruction with commuting retained qutrits
+
+This increment distinguishes the full trace norm comparison with $2\sqrt{1-Z}$ from the weaker comparison with $2\sqrt{-\log Z}$. All physical returns below use the actual reference marginal in the inverse factors of the ordinary Petz map. The dimension-free result in §310 is local at a commuting logarithmic base; the boundary family in §§311–312 has no faithful endpoint at its limiting parameter.
+
+**Theorem 307.1 (Strict direct trace obstruction).** Set
+
+$$
+A=\frac1{10}\begin{pmatrix}-113&57&142\\57&-123&-83\\142&-83&-178\end{pmatrix},\qquad
+B=\operatorname{diag}(-58/5,0,-60),\qquad v=(-379,-925,21)^T,
+$$
+
+and define $M=e^A$, $F=e^{A+B}$, $R=e^{A/2}e^Be^{A/2}$, $z=\operatorname{Tr}F$, $r=\operatorname{Tr}R$ and $H=vv^*/\|v\|^2$. Then
+
+$$
+\frac1{125}<\frac zr<\frac1{100},\qquad
+\frac{\operatorname{Tr}(HF)}z>\frac{9993}{10000},\qquad
+\frac{\operatorname{Tr}(HR)}r<\frac7{10000},
+$$
+
+and consequently
+
+$$
+\left\|F/z-R/r\right\|_1>2\sqrt{1-z/r}.
+$$
+
+Proof. The exact rational certification of the displayed inequalities is given in §308. For the traceless Hermitian difference of the two density matrices, its positive and negative parts have equal trace. Thus its full trace norm is at least twice its expectation on any projection, and here that expectation exceeds $4993/5000$. Finally
+
+$$
+(4993/5000)^2>124/125>1-z/r.
+$$
+
+No numerical eigenvector or floating spectral computation is used. $\square$
+
+## 308. Conservative rational Taylor certificate
+
+For $T_{520}(V)=\sum_{k=0}^{520}V^k/k!$, the induced maximum-row-sum norm bounds of $A+B,A/2,B$ are respectively $1003/10,403/20,60$. Each is at most $101$, so
+
+$$
+\|e^V-T_{520}(V)\|_\infty
+\le 2\frac{101^{521}}{521!}<10^{-130},
+$$
+
+since the successive tail ratios are at most $101/522<1/2$. The polynomials as well as the exact exponentials have norm at most $e^{\|V\|_\infty}$. For the three factors defining $R$, the sum of the input norms is $1003/10\le101$. Telescoping the product, and conservatively bounding the other two factors in each term by $3^{101}$ using $e<3$, gives
+
+$$
+\left\|R-T_{520}(A/2)T_{520}(B)T_{520}(A/2)\right\|_\infty
+<3\cdot3^{101}\cdot10^{-130}.
+$$
+
+For any real three-by-three error matrix, the trace error is at most three times its row norm. For a real unit vector $w$, the entrywise bound also gives $|w^TEw|\le\|E\|_\infty(\sum_i|w_i|)^2\le3\|E\|_\infty$. Therefore $\delta=10^{-80}$ bounds every trace and projection-expectation error used here, since $9\cdot3^{101}10^{-130}<10^{-80}$.
+
+The [rational replay](../petz-direct-trace-commuting-qutrit-20261205/replay.py) forms these polynomials exactly. With lower and upper endpoints $z_\pm=\operatorname{Tr}T_{520}(A+B)\pm\delta$ and the analogous $r_\pm$ for the product polynomial, it verifies $z_->0$, $r_->z_+$, $z_->r_+/125$, $z_+<r_-/100$, and the two projection inequalities using the unfavorable endpoints. All comparisons are rational cross-multiplications. This exposition and the portable certificate use the conservative exponent $101$. Omitting the perturbed factor in each telescoping term permits a sharper bound; no sharper bound is needed here.
+
+## 309. Exact physical realization and minimal commuting retained dimension
+
+**Theorem 309.1 (Faithful four-flag realization).** On $E=\mathbb C^4$ and retained $\mathbb C^3$, let $U_{\epsilon,\eta}=\operatorname{diag}(1,\epsilon,\eta)$ for $\epsilon,\eta\in\{-1,1\}$. For the matrices of Theorem 307.1 set
+
+$$
+\sigma=\frac1{4\operatorname{Tr}M}\bigoplus_{\epsilon,\eta}U_{\epsilon,\eta}MU_{\epsilon,\eta}^*,\qquad
+Q=\frac{\operatorname{diag}M}{\operatorname{Tr}M},\qquad
+P=\frac{(\operatorname{diag}M)e^B}{r},\qquad
+\rho=\frac{I_E}4\otimes P.
+$$
+
+These are faithful physical data with $Q=\operatorname{Tr}_E\sigma$, $P=\operatorname{Tr}_E\rho$ and $[P,Q]=0$. For
+
+$$
+L=I_E\otimes(\log P-\log Q),\quad
+\Omega=e^{\log\sigma+L},\quad Z=\operatorname{Tr}\Omega,\quad G=\Omega/Z,\quad
+Y=\sqrt\sigma(I_E\otimes Q^{-1/2}PQ^{-1/2})\sqrt\sigma,
+$$
+
+one has $Z=z/r$ and
+
+$$
+\|G-Y\|_1=\|F/z-R/r\|_1>2\sqrt{1-Z}.
+$$
+
+Proof. The sign average of $M$ is $\operatorname{diag}M$, and $r=\operatorname{Tr}(Me^B)=\operatorname{Tr}((\operatorname{diag}M)e^B)$; these give all normalization and marginal assertions. The retained logarithmic shift is $B+\log(\operatorname{Tr}M/r)I$. Since every sign matrix commutes with $B$, the four blocks of $\Omega,G,Y$ are respectively
+
+$$
+\frac{U_{\epsilon,\eta}FU_{\epsilon,\eta}^*}{4r},\qquad
+\frac{U_{\epsilon,\eta}FU_{\epsilon,\eta}^*}{4z},\qquad
+\frac{U_{\epsilon,\eta}RU_{\epsilon,\eta}^*}{4r}.
+$$
+
+Here commutation of $P,Q$ gives $Q^{-1/2}PQ^{-1/2}=\exp(\log P-\log Q)$, so $Y$ is exactly the ordinary Petz return and has trace one. Unitary invariance and additivity of the full trace norm over the four blocks prove the identity. The physical total dimension is twelve. $\square$
+
+The same sign-average construction realizes any finite real symmetric $A$ and diagonal $B$, using a finite sign family. Continuation I Theorem 42.1 proves the direct comparison when the retained logarithmic shift has at most two spectral values; in particular it covers every faithful commuting retained qubit. Thus three is the smallest commuting retained dimension permitting this direct coefficient-two failure. This is not a minimality assertion for noncommuting retained data or a determination of a sharp entropy-loss recovery constant.
+
+The new witness has $Z<1/100$, so the weaker log estimate holds trivially here: $\|G-Y\|_1\le2<2\sqrt{-\log Z}$. For any faithful source realizing the displayed $P$, the exact Gibbs identity gives true loss $\Delta=D(\rho\Vert G)-\log Z\ge-\log Z>\log100$. The counterexample is therefore not a small-true-loss violation or a failure of the direct log estimate.
+
+## 310. Quadratic tangent comparison in every finite dimension
+
+**Theorem 310.1 (Arbitrary simultaneous Hermitian velocities).** Let $A(t),B(t)$ be $C^3$ curves of finite complex Hermitian matrices of any size, for real $t$ near zero, with $[A(0),B(0)]=0$. Write $F=e^{A+B}$, $R=e^{A/2}e^Be^{A/2}$, $z=\operatorname{Tr}F$, $r=\operatorname{Tr}R$, $Z=z/r$. Then
+
+$$
+\|F/z-R/r\|_1^2\le4(1-Z)+O(|t|^3).
+$$
+
+The coefficient four is independent of the dimension and fixed spectra. The remainder and neighborhood may depend on the whole fixed curve. If $1-Z$ has positive quadratic coefficient, the limsup of the left side divided by $4(1-Z)$ is at most one. The quadratic inequality also holds when that coefficient vanishes.
+
+Proof. Simultaneously diagonalize the base pair and put $u_i=\exp(A_{ii}(0)+B_{ii}(0))$, $r_0=\sum_i u_i$. Write
+
+$$
+R-F=tV+O(t^2),\qquad r-z=t^2D+O(|t|^3).
+$$
+
+Golden–Thompson makes $h(A,B)=r-z$ nonnegative on the real space of Hermitian pairs with value zero at the base, so its full derivative vanishes there. Hence the second coefficient depends only on the velocity, not on the acceleration. The derivative $V$ has zero diagonal and each off-diagonal entry depends only on that pair's velocity entries: diagonal-unitary equivariance preserves each off-diagonal character, and the derivative on diagonal velocities vanishes because diagonal pairs agree exactly.
+
+Decompose the velocity into its diagonal part and one Hermitian component for each unordered pair $\{i,j\}$. Diagonal sign conjugations fix the base and show that the Hessian has zero mixed term between distinct pair components, or between a diagonal component and a pair component: a sign choice flips exactly one of the two components. The purely diagonal Hessian is zero. Consequently $D=\sum_{i<j}D_{ij}$, where $D_{ij}\ge0$ is the isolated two-by-two deficit coefficient. This argument permits simultaneous velocities in both matrices, complex phases and repeated spectra.
+
+For each two-by-two path, $B(t)$ has at most two spectral values. The matrix comparison in the proof of Continuation I Theorem 42.1 gives
+
+$$
+\|F/z-R/r\|_1\le2\sqrt{1-z/r}
+$$
+
+on this isolated block. Its unnormalized version follows by replacing $A$ with $A-\log r\,I$ in that matrix comparison. Equivalently one can normalize both reference and return with $A'=A-\log\operatorname{Tr}e^A\,I$ and $B'=B+\log(\operatorname{Tr}e^A/r)I$; the spectral count is unchanged. This uses the theorem's matrix proof, not an assertion that the scalar shift alone provides physical data. The block's first normalized difference has full trace norm $2|tV_{ij}|/(u_i+u_j)+O(t^2)$. Comparing quadratic coefficients yields
+
+$$
+|V_{ij}|^2\le(u_i+u_j)D_{ij},
+$$
+
+including zero coefficients. For every Hermitian contraction $K$, weighted Cauchy–Schwarz now gives
+
+$$
+|\operatorname{Tr}KV|
+\le2\sqrt{D}\left(\sum_{i<j}(u_i+u_j)|K_{ij}|^2\right)^{1/2}
+\le2\sqrt{Dr_0},
+$$
+
+because the sum in parentheses equals $\sum_i u_i\sum_{j\ne i}|K_{ij}|^2\le r_0$, by $K^2\le I$. Duality proves $\|V\|_1^2\le4Dr_0$. Since $z(0)=r(0)=r_0$ and their first derivatives agree,
+
+$$
+F/z-R/r=-tV/r_0+O(t^2),\qquad1-Z=t^2D/r_0+O(|t|^3).
+$$
+
+Squaring the trace-norm expansion proves the result. $\square$
+
+**Corollary 310.2 (Physical local coefficient six).** Let $\sigma(t),\rho(t)$ be smooth faithful partial-trace data in fixed finite dimension, with $Q(t)=\operatorname{Tr}_E\sigma(t)$, $P(t)=\operatorname{Tr}_E\rho(t)$ and $[P(t),Q(t)]=0$ along the curve. Set $A=\log\sigma$, $B=I_E\otimes(\log P-\log Q)$ and assume $[A(0),B(0)]=0$. For the genuine ordinary Petz return $Y$ and true loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$,
+
+$$
+\|\rho-Y\|_1^2\le6\Delta+O(|t|^3).
+$$
+
+Proof. Commutation gives $R=Y$, $r=1$ and the exact identity $\Delta=a+b$, with $a=D(\rho\Vert G)$ and $b=-\log Z\ge1-Z$. Let $x=\|\rho-G\|_1$ and $y=\|G-Y\|_1$. Pinsker gives $x^2\le2a$, and Theorem 310.1 gives $y^2\le4b+C|t|^3$. Thus triangle inequality and $(x+y)^2\le3x^2+(3/2)y^2$ prove the assertion without taking a square root of a signed remainder. $\square$
+
+This includes scalar $Q$. At a true zero-loss base with positive quadratic loss coefficient, it implies the corresponding limsup with denominator $6\Delta$ is at most one. It supplies neither a uniform remainder at spectral degeneration nor an all-order ratio statement on flat loss curves, and does not prove the global coefficient-six inequality.
+
+## 311. Log fidelity failure at vanishing partition deficit on the same two flags
+
+Use exactly the first witness of §301, now denoted $A_0=\left(\begin{smallmatrix}-6&2&2\\2&0&-9\\2&-9&-5\end{smallmatrix}\right)$, $B_0=\operatorname{diag}(16,-16,4)$, $W=e^{A_0}$ and $T=e^{B_0}$. These are different from the direct-trace matrices of §307. For positive $M$ define
+
+$$
+F_0(M)=e^{\log M+B_0},\quad R_0(M)=\sqrt M\,T\sqrt M,\quad
+a_0(M)=\|e^{(\log M+B_0)/2}\sqrt M\,e^{B_0/2}\|_1.
+$$
+
+Put $t_0=\operatorname{Tr}T$, $F_W=F_0(W)$, $R_W=R_0(W)$, $z_W=\operatorname{Tr}F_W$, $r_W=\operatorname{Tr}R_W$, $d_W=a_0(W)-z_W<0$ and $g=(r_W-z_W)/t_0>0$. Section 301's exact certificate gives $d_W<-8189$; strict Golden–Thompson gives $r_W>z_W$ since $[A_0,B_0]\ne0$.
+
+**Theorem 311.1 (Failure of the relaxed fidelity supplier).** For $0<\epsilon<\|W\|^{-1}$, set
+
+$$
+M_\epsilon=I-\epsilon W,\quad
+\sigma_\epsilon=(\epsilon W\oplus M_\epsilon)/3,\quad Q=I/3,\quad P=T/t_0.
+$$
+
+These are the same physical reference and retained states as §305, with varying parameter. Using the actual logarithmic shift $B_0+\log(3/t_0)I$, their Gibbs and ordinary Petz comparators are exactly
+
+$$
+Z_\epsilon=\frac{\epsilon z_W+\operatorname{Tr}F_0(M_\epsilon)}{t_0},\quad
+G_\epsilon=\frac{\epsilon F_W\oplus F_0(M_\epsilon)}{t_0 Z_\epsilon},\quad
+Y_\epsilon=\frac{\epsilon R_W\oplus R_0(M_\epsilon)}{t_0}.
+$$
+
+They obey, for all sufficiently small positive $\epsilon$,
+
+$$
+F(G_\epsilon,Y_\epsilon)^2<1+\log Z_\epsilon,\qquad
+\frac{1-F(G_\epsilon,Y_\epsilon)^2}{-\log Z_\epsilon}
+\longrightarrow1-\frac{2d_W}{r_W-z_W}>1.
+$$
+
+Here $F$ denotes root fidelity as in §305. On precisely these same comparators the direct log trace ratio tends to zero.
+
+Proof. Put $U_\epsilon=[\epsilon a_0(W)+a_0(M_\epsilon)]/t_0$. The polar identity (305.7) gives root fidelity $U_\epsilon/\sqrt{Z_\epsilon}$. At $M=I$ both functions $\operatorname{Tr}F_0(M)$ and $a_0(M)$ have directional derivative $-r_W$ in direction $-W$, by §303's first variation. The compensating block is analytic; the first block is exactly homogeneous. Therefore
+
+$$
+Z_\epsilon=1-\epsilon g+O(\epsilon^2),\quad
+U_\epsilon=Z_\epsilon+\epsilon d_W/t_0+O(\epsilon^2),\quad
+F(G_\epsilon,Y_\epsilon)^2=Z_\epsilon+2\epsilon d_W/t_0+O(\epsilon^2).
+$$
+
+Since $1+\log Z_\epsilon=Z_\epsilon+O(\epsilon^2)$, both fidelity assertions follow. For the trace comparison put $E_0=D\exp_{B_0}[W]$ and $S_0=(WT+TW)/2$. Differentiating the second blocks and the normalization gives
+
+$$
+\|G_\epsilon-Y_\epsilon\|_1
+=\frac{\epsilon}{t_0}\left(\|F_W-R_W\|_1+
+\|S_0-E_0+gT\|_1\right)+O(\epsilon^2).
+$$
+
+This uses direct-sum additivity and norm Lipschitz continuity, not differentiability of the norm at zero. The coefficient is positive because $\operatorname{Tr}(F_W-R_W)=z_W-r_W<0$. As $-\log Z_\epsilon=\epsilon g+O(\epsilon^2)$, the ratio to $2\sqrt{-\log Z_\epsilon}$ tends to zero. $\square$
+
+For the uniform-flag product source $I_E/2\otimes P$ of §305 the true loss instead diverges as $\tfrac12\log(1/\epsilon)+O(1)$. The next section changes only the realizing source to obtain vanishing true loss, preserving $P,Q,\sigma_\epsilon,Z_\epsilon,G_\epsilon,Y_\epsilon$ exactly.
+
+## 312. Exact marginal realization at vanishing true entropy loss
+
+**Theorem 312.1 (True-loss realization on the unchanged physical comparators).** Write $G_{\epsilon,1},G_{\epsilon,2}$ for the two blocks in Theorem 311.1, and set
+
+$$
+H_\epsilon=P-G_{\epsilon,1}-G_{\epsilon,2},\qquad
+\rho_\epsilon=G_{\epsilon,1}\oplus(G_{\epsilon,2}+H_\epsilon)
+=G_{\epsilon,1}\oplus(P-G_{\epsilon,1}).
+$$
+
+For all sufficiently small positive $\epsilon$ this is a faithful density with exact retained marginal $P$. Its true loss satisfies
+
+$$
+\Delta_\epsilon=D(\rho_\epsilon\Vert\sigma_\epsilon)-D(P\Vert Q)
+=\epsilon g+O(\epsilon^2)>0,\qquad
+\frac{1-F(G_\epsilon,Y_\epsilon)^2}{\Delta_\epsilon}
+\longrightarrow1-\frac{2d_W}{r_W-z_W}>1.
+$$
+
+Moreover, with the same $S_0$ as above,
+
+$$
+\|\rho_\epsilon-Y_\epsilon\|_1=\epsilon c+O(\epsilon^2),\quad
+c=\frac{\|F_W-R_W\|_1+\|S_0-F_W\|_1}{t_0}>0,\quad
+\frac{\|\rho_\epsilon-Y_\epsilon\|_1^2}{\Delta_\epsilon}\longrightarrow0.
+$$
+
+Proof. The exact trace identity $\operatorname{Tr}H_\epsilon=0$ follows from $\operatorname{Tr}G_\epsilon=1$. The first block is positive definite, tends to zero and is $O(\epsilon)$; the second tends to the fixed faithful $P$. Hence both source blocks are faithful for sufficiently small positive parameter, their sum is exactly $P$, and $H_\epsilon=O(\epsilon)$. No positivity claim at every parameter of the larger reference-positivity interval is required.
+
+Only the second block contributes to $D(\rho_\epsilon\Vert G_\epsilon)$: the first agrees exactly. For $f(X,H)=\operatorname{Tr}(X+H)[\log(X+H)-\log X]$, one has $f(X,0)=0$ and derivative $\operatorname{Tr}H$ in the $H$ direction. More explicitly, if $X+sH\ge mI$ for $0\le s\le1$, the resolvent representation of the logarithmic derivative gives
+
+$$
+\frac{d^2}{ds^2}f(X,sH)
+=\operatorname{Tr}H\,D\log_{X+sH}[H]\le\|H\|_F^2/m.
+$$
+
+Here the endpoints $G_{\epsilon,2}$ and $P-G_{\epsilon,1}$ tend to $P$, so the common $m>0$ exists. Taylor's theorem and zero trace give $D(\rho_\epsilon\Vert G_\epsilon)=O(\epsilon^2)$, with no differentiation through the collapsing first block. Partial-trace adjointness and the exact source marginal give
+
+$$
+\Delta_\epsilon=D(\rho_\epsilon\Vert G_\epsilon)-\log Z_\epsilon
+=\epsilon g+O(\epsilon^2).
+$$
+
+Combining with Theorem 311.1 proves the fidelity ratio. Finally the first source-minus-return block is $\epsilon(F_W-R_W)/t_0+O(\epsilon^2)$, and the second is $\epsilon(S_0-F_W)/t_0+O(\epsilon^2)$. Direct-sum additivity gives the stated norm expansion. Its coefficient is positive by the nonzero first block trace. Squaring and dividing by the true-loss expansion proves the zero limit. $\square$
+
+Thus the sufficient condition $F(G,Y)^2\ge1-\Delta$ fails at arbitrarily small positive true loss, on actual faithful sources with the fixed marginal $P$. This fidelity concerns $G,Y$, not $\rho,Y$. The actual recovery score in this family tends to zero. The limiting reference is rank deficient, so this family does not contradict the finite-logarithm commuting-base tangent theorem.
+
+## 313. Provenance and remaining global questions
+
+The research line supplied the [direct proof](../petz-direct-trace-commuting-qutrit-20261205/proof.txt), corrected rational replay, [tangent proof](../petz-direct-trace-commuting-qutrit-20261205/commuting-base-tangent.txt), [small-deficit separation](../petz-direct-trace-commuting-qutrit-20261205/small-deficit-separation.txt) and [true-loss construction](../petz-direct-trace-commuting-qutrit-20261205/true-loss-source.txt). The [independent Codex tangent/separation audit](../petz-direct-trace-commuting-qutrit-20261205/tangent-audit.txt) and separately approving [true-loss audit](../petz-direct-trace-commuting-qutrit-20261205/true-loss-audit.txt) verify the stated physical quantifiers and local limitations. The [GPT Pro direct-witness audit](../petz-direct-trace-commuting-qutrit-20261205/oracle-audit.txt) independently replayed the conservative rational certificate. Its discussion rejecting an earlier sharper telescoping estimate is not needed for this proof, and its reference to an eight-dimensional physical space is a prose error: the four-flag retained-qutrit realization has dimension twelve as explicitly proved in §309. The supplied audit is preserved verbatim rather than silently corrected. The two-level input is Continuation I §42.1, cited at revision `f68cd97563f178c3f46e4576a6c7630f73929edd` in the supplied proof; the small-deficit family uses exactly §§301–305 above.
+
+The publishing agent ran the corrected rational replay; its [output](../petz-direct-trace-commuting-qutrit-20261205/replay-output.txt) and [content manifest](../petz-direct-trace-commuting-qutrit-20261205/manifest.json) accompany the source. These are analytic proofs and exact rational certificates with separately attributed reviews, not Lean/kernel verification, frozen coverage, official formal acceptance or an external publication-priority claim.
+
+The direct global estimate $\|G-Y\|_1\le2\sqrt{-\log Z}$ remains open. So do the global physical coefficient-six question, sharp ordinary Petz constants, and the previously outstanding unrestricted retained-qubit and noncommuting-marginal questions. No unrelated outstanding item is retired by this append. No new proposition from the separate pending dual/entropy study is included. The direct trace counterexample, the quadratic local bound and the failure of a sufficient fidelity route are distinct conclusions.
+
+## 追加锚（本行以下为增补区）

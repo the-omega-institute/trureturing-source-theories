@@ -1,0 +1,45 @@
+**Theorem 311.1 (Failure of the relaxed fidelity supplier).** For $0<\epsilon<\|W\|^{-1}$, set
+
+$$
+M_\epsilon=I-\epsilon W,\quad
+\sigma_\epsilon=(\epsilon W\oplus M_\epsilon)/3,\quad Q=I/3,\quad P=T/t_0.
+$$
+
+These are the same physical reference and retained states as §305, with varying parameter. Using the actual logarithmic shift $B_0+\log(3/t_0)I$, their Gibbs and ordinary Petz comparators are exactly
+
+$$
+Z_\epsilon=\frac{\epsilon z_W+\operatorname{Tr}F_0(M_\epsilon)}{t_0},\quad
+G_\epsilon=\frac{\epsilon F_W\oplus F_0(M_\epsilon)}{t_0 Z_\epsilon},\quad
+Y_\epsilon=\frac{\epsilon R_W\oplus R_0(M_\epsilon)}{t_0}.
+$$
+
+They obey, for all sufficiently small positive $\epsilon$,
+
+$$
+F(G_\epsilon,Y_\epsilon)^2<1+\log Z_\epsilon,\qquad
+\frac{1-F(G_\epsilon,Y_\epsilon)^2}{-\log Z_\epsilon}
+\longrightarrow1-\frac{2d_W}{r_W-z_W}>1.
+$$
+
+Here $F$ denotes root fidelity as in §305. On precisely these same comparators the direct log trace ratio tends to zero.
+
+Proof. Put $U_\epsilon=[\epsilon a_0(W)+a_0(M_\epsilon)]/t_0$. The polar identity (305.7) gives root fidelity $U_\epsilon/\sqrt{Z_\epsilon}$. At $M=I$ both functions $\operatorname{Tr}F_0(M)$ and $a_0(M)$ have directional derivative $-r_W$ in direction $-W$, by §303's first variation. The compensating block is analytic; the first block is exactly homogeneous. Therefore
+
+$$
+Z_\epsilon=1-\epsilon g+O(\epsilon^2),\quad
+U_\epsilon=Z_\epsilon+\epsilon d_W/t_0+O(\epsilon^2),\quad
+F(G_\epsilon,Y_\epsilon)^2=Z_\epsilon+2\epsilon d_W/t_0+O(\epsilon^2).
+$$
+
+Since $1+\log Z_\epsilon=Z_\epsilon+O(\epsilon^2)$, both fidelity assertions follow. For the trace comparison put $E_0=D\exp_{B_0}[W]$ and $S_0=(WT+TW)/2$. Differentiating the second blocks and the normalization gives
+
+$$
+\|G_\epsilon-Y_\epsilon\|_1
+=\frac{\epsilon}{t_0}\left(\|F_W-R_W\|_1+
+\|S_0-E_0+gT\|_1\right)+O(\epsilon^2).
+$$
+
+This uses direct-sum additivity and norm Lipschitz continuity, not differentiability of the norm at zero. The coefficient is positive because $\operatorname{Tr}(F_W-R_W)=z_W-r_W<0$. As $-\log Z_\epsilon=\epsilon g+O(\epsilon^2)$, the ratio to $2\sqrt{-\log Z_\epsilon}$ tends to zero. $\square$
+
+For the uniform-flag product source $I_E/2\otimes P$ of §305 the true loss instead diverges as $\tfrac12\log(1/\epsilon)+O(1)$. The next section changes only the realizing source to obtain vanishing true loss, preserving $P,Q,\sigma_\epsilon,Z_\epsilon,G_\epsilon,Y_\epsilon$ exactly.
+
