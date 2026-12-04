@@ -1,0 +1,30 @@
+**Lemma 259.1 (The physical Gram matrices).** Set
+
+$$
+z=1-b+be^{2\pi i/3},\quad \alpha=\arg z,\quad g=|z|^N,\quad
+m_s=\#\{\nu:h_\nu=+1\},\quad \theta_s=(2m_s-N)\alpha.
+\tag{259.1}
+$$
+
+With inner products linear in the second argument, the Gram matrix of $(\phi_{0,s},\phi_{1,s},\phi_{2,s})$ is $G_g(\theta_s)$, with diagonal entries one, cyclic entries $(a,a+1\bmod3)$ equal to $ge^{i\theta_s}$, and predecessor entries their conjugates. The balanced Gram matrix is $G_g(0)>0$. The eigenvalues of $G_g(\theta)$ are
+
+$$
+1+2g\cos(\theta+2\pi k/3),\qquad k=0,1,2,
+\tag{259.2}
+$$
+
+in a fixed Fourier basis, up to an irrelevant ordering. On the actual label law,
+
+$$
+\mathbb E\theta_s=0,\quad
+\mathbb E\theta_s^2=N\alpha^2,\quad
+\mathbb E\theta_s^4=(3N^2-2N)\alpha^4.
+\tag{259.3}
+$$
+
+If $Nb\to\ell>0$, then $g\to g_*=e^{-3\ell/2}\in(0,1)$ and $N^2\alpha^2\to3\ell^2/4$.
+
+*Proof.* A positive-sign single-copy cyclic overlap is $z$; a negative-sign overlap is $\bar z$. The closing pair $2\to0$ has the same overlap since $e^{2\pi i(0-2)/3}=e^{2\pi i/3}$. Their products give (259.1). Diagonalization of the circulant gives (259.2); at zero its eigenvalues are $1+2g,1-g,1-g>0$. The signs under (258.2) are independent and fair, giving their second and fourth moments in (259.3). Finally $\log|z|/b\to-3/2$ and $\alpha/b\to\sqrt3/2$ by differentiating the logarithm at $b=0$. $\square$
+
+*Proof of the binary assertion in Theorem 258.1.* For a specified pair $a\ne a'$, every conditional pair has overlap modulus $g$, equal to that of the balanced pair. Multiply one vector by a scalar phase so that its pair Gram agrees with the balanced Gram. The map between their spans preserving these two vectors is an isometry. Read $s$, apply the conditional span isometry, and discard the label to simulate the balanced pair exactly. Conversely sample the complete string with probability $4^{-N}$ and apply the inverse span isometry. Extend each map by compression to its input span and a fixed-state reset on the orthogonal complement. These are single CPTP maps for the chosen pair and restore all physical labels and their conditional qubits. The maps may depend on the chosen pair; no one common exact map for all three hypotheses follows. $\square$
+

@@ -1,0 +1,43 @@
+{
+  "baseline_commit": "fc102997bf431c85f35182753d876071b62c3f76",
+  "baseline_source_sha256": "02a048901bb839b90c53c00cc2d7e819181a2ea5c6aca1b1ed163407ee8d1c24",
+  "inputs": [
+    {
+      "file": "proof.txt",
+      "source": "next-petz-three-hypothesis-phase-20261204/proof.txt",
+      "bytes": 10178,
+      "sha256": "246d782fe4ab6f58dc8138e647c0d6026221a057066ac6f08bbb3a8a4c0e6ec8"
+    },
+    {
+      "file": "reverse-lower.txt",
+      "source": "next-petz-three-hypothesis-phase-20261204/reverse-lower.txt",
+      "bytes": 3536,
+      "sha256": "2b2291326dd10643e4f4ba2f0a36ce9447baebdd7ea608075377cf0da7886c46"
+    },
+    {
+      "file": "oracle-audit.txt",
+      "source": "next-petz-three-hypothesis-phase-20261204/oracle-audit.txt",
+      "bytes": 20001,
+      "sha256": "4e81eb1fde1d862aa678b74bfbc9f09c61884b2df9871f61dbbf22adc323ef57"
+    },
+    {
+      "file": "oracle-reverse-audit.txt",
+      "source": "next-petz-three-hypothesis-phase-20261204/oracle-reverse-audit.txt",
+      "bytes": 7666,
+      "sha256": "121d00e6649eff0312adfa9c3ec6b8fb7b8d6d046f3b8bd3e747968acb4a5438"
+    }
+  ],
+  "provenance": "Owner-supplied research proofs and supplied Pro audits; Codex CLI editorial source expansion. Audit scopes are distinguished in the manuscript. Existing manuscript authorship, license, source metadata and bytes are preserved.",
+  "append_sha256": "485b723ea507a65745929f5d51daaf8a46f38a796f6ea130051f749411fa98ef",
+  "local_replay_inputs": [
+    {
+      "file": "replay.py",
+      "sha256": "98808fbdbd8fce2cffb7eba3309eaf685afeed325d0b943eb0016bf716199238"
+    },
+    {
+      "file": "replay.out",
+      "sha256": "5a1cbf30e0e7539ff5af088a69c7d1ff1273d9e3ac8c82a608940de619ab2fa8"
+    }
+  ],
+  "replay_reproduced_exactly": true
+}

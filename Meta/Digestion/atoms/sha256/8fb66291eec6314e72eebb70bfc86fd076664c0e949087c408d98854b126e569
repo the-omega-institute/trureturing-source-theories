@@ -1,0 +1,32 @@
+**Proposition 260.1 (Exact equal-prior optimal success).** Put $S(\theta)=\sqrt{G_g(\theta)}$ on actual conditional Gram matrices and
+
+$$
+Z_g(\theta)=\sum_{k=0}^2\sqrt{1+2g\cos(\theta+2\pi k/3)},\qquad
+P_g(\theta)=Z_g(\theta)^2/9.
+\tag{260.1}
+$$
+
+The optimal equal-prior success probabilities are
+
+$$
+P_{\rm succ}(R_N)=\mathbb E_sP_g(\theta_s),\qquad
+P_{\rm succ}(B_N)=P_g(0).
+\tag{260.2}
+$$
+
+*Proof.* For a conditional physical column map $X_s e_a=\phi_{a,s}$, take its polar partial isometry $U_s=X_sG_g(\theta_s)^{\dagger/2}$, where $\dagger$ denotes the supported inverse. Then $X_s=U_sS(\theta_s)$ and $U_s^*U_s$ is the support projection of $S$. An actual POVM on the physical span is
+
+$$
+E_{a,s}=U_s|e_a\rangle\langle e_a|U_s^*.
+\tag{260.3}
+$$
+
+Its sum is the projection onto the physical span; assign the orthogonal complement to any fixed outcome to make a POVM on the whole space. It gives success $d^2$, with $d=Z_g(\theta_s)/3$, because all diagonal entries of the square root of a circulant are $d$. For optimality work in the supported coordinate realization. The operator $Y=dS/3$ is dual feasible for the equal-prior discrimination problem:
+
+$$
+Y\succeq\tfrac13S|e_a\rangle\langle e_a|S.
+\tag{260.4}
+$$
+
+On the support, conjugation by $S^{-1/2}$ reduces this to $dI\succeq|S^{1/2}e_a\rangle\langle S^{1/2}e_a|$, since the latter vector has squared norm $d$. On the kernel both sides vanish. Its dual trace is $d\operatorname{Tr}(S)/3=d^2$. This proves optimality, including rank drops in conditional tails. Measure the orthogonal physical label first and use (260.3) in each branch. As the weights $p_s$ are the same under every hypothesis, independent branch optima give the first formula; the balanced formula is the same calculation at zero. $\square$
+

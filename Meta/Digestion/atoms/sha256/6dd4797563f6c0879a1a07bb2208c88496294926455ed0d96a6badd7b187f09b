@@ -1,0 +1,80 @@
+**Theorem 262.1 (Cyclic defect, including variable output probabilities).** For any CPTP map from $B_N$ to $R_N$ with maximal half-trace error $e$,
+
+$$
+\mathbb E_s|1-e^{3i\theta_s}|^2
+\le\left(8+\frac{216}{g}+\frac{288}{g^2}\right)e.
+\tag{262.1}
+$$
+
+No preservation of the target flag probabilities is assumed. In particular
+
+$$
+\liminf N\delta(B_N,R_N)
+\ge\frac{27\ell^2}{4(8+216e^{3\ell/2}+288e^{3\ell})}>0.
+\tag{262.2}
+$$
+
+*Proof.* Dephase the output labels, which fixes every target and cannot enlarge error. Choose one Stinespring isometry for this channel, common to all three pure balanced inputs, and write its unnormalized label branches as
+
+$$
+v_{a,s}=\phi_{a,s}\otimes u_{a,s}+r_{a,s},\qquad
+(\langle\phi_{a,s}|\otimes I)r_{a,s}=0.
+\tag{262.3}
+$$
+
+Set $X_{a,s}=\operatorname{Tr}_E|v_{a,s}\rangle\langle v_{a,s}|$ and $\epsilon_{a,s}=\|X_{a,s}-p_s|\phi_{a,s}\rangle\langle\phi_{a,s}|\|_1$. Orthogonal output flags give $\sum_s\epsilon_{a,s}\le2e$. Testing the difference with the complementary projector and with the target projector, and compressing its off-diagonal column, respectively give
+
+$$
+\|r_{a,s}\|^2\le\epsilon_{a,s},\quad
+|\|u_{a,s}\|^2-p_s|\le\epsilon_{a,s},\quad
+\|(I\otimes\langle u_{a,s}|)r_{a,s}\|\le\epsilon_{a,s}.
+\tag{262.4}
+$$
+
+The last norm is exactly the trace norm of $(I-|\phi\rangle\langle\phi|)X_{a,s}|\phi\rangle\langle\phi|$. Normalization gives $\sum_s\|u_{a,s}\|^2\le1$.
+
+For each cyclic edge $i\to j=i+1\bmod3$ put
+
+$$
+D_{ij}=\tfrac12\sum_s\|u_{i,s}-e^{i\theta_s}u_{j,s}\|^2.
+\tag{262.5}
+$$
+
+The leading contribution to the real part of the Stinespring overlap is
+
+$$
+\frac g2\sum_s(\|u_{i,s}\|^2+\|u_{j,s}\|^2
+-\|u_{i,s}-e^{i\theta_s}u_{j,s}\|^2)\le g(1-D_{ij}).
+\tag{262.6}
+$$
+
+The full real overlap is exactly $\langle\beta_i,\beta_j\rangle=g$, because the common isometry preserves it. In the mixed term $\langle\phi_i\otimes u_i,r_j\rangle$, replace $u_i$ by $e^{i\theta_s}u_j$ plus its difference. Equation (262.4) bounds it by $\epsilon_{j,s}+\|u_i-e^{i\theta_s}u_j\|\|r_j\|$. In the other mixed term replace $u_j$ by $e^{-i\theta_s}u_i$ plus its difference and use the corresponding $i$ bound. On summing, the two direct terms cost at most $4e$, the two Cauchy–Schwarz terms at most $4\sqrt{eD_{ij}}$, and the residual-residual sum at most $2e$. Thus
+
+$$
+gD_{ij}\le6e+4\sqrt{eD_{ij}},\qquad
+D_{ij}\le\left(\frac{12}{g}+\frac{16}{g^2}\right)e,
+\tag{262.7}
+$$
+
+where the second inequality uses $4\sqrt{eD}\le(g/2)D+(8/g)e$.
+
+In each branch telescope the differences in (262.5) with successive multipliers $1,e^{i\theta_s},e^{2i\theta_s}$. Their sum is $(1-e^{3i\theta_s})u_{0,s}$. Squaring and using Cauchy–Schwarz gives
+
+$$
+\sum_s|1-e^{3i\theta_s}|^2\|u_{0,s}\|^2
+\le6(D_{01}+D_{12}+D_{20}).
+\tag{262.8}
+$$
+
+Replacing $\|u_{0,s}\|^2$ by $p_s$ costs at most $8e$, by (262.4) and $|1-e^{3i\theta_s}|^2\le4$. Substitute (262.7) to obtain (262.1). This explicitly accounts for hypothesis-dependent output probabilities and arbitrary mixed outputs of an unrestricted collective channel.
+
+Independence of the actual physical signs gives
+
+$$
+\mathbb E e^{3i\theta_s}=(\cos3\alpha)^N,\qquad
+N\mathbb E|1-e^{3i\theta_s}|^2=2N(1-(\cos3\alpha)^N)\longrightarrow\frac{27\ell^2}{4}.
+\tag{262.9}
+$$
+
+Here $N\alpha^2\to0$ and $N^2\alpha^2\to3\ell^2/4$; expanding the cosine and its $N$th power proves the limit. Taking the infimum in (262.1) and using $g\to g_*$ proves (262.2). Combine this bound with Proposition 261.1 and Theorem 260.2 to finish (258.4). $\square$
+

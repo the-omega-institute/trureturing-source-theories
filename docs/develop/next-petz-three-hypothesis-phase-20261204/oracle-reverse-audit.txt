@@ -1,0 +1,163 @@
+Approved — quantitative reverse lower bound is correctThe new theorem is valid as stated. I find no gap in the label-dephased Stinespring argument, the off-diagonal marginal estimates, the mixed-term accounting, the cyclic telescoping, or the final asymptotic coefficient.In particular, the argument genuinely quantifies over all collective CPTP channels, including channels whose output-label probabilities depend on the hypothesis. It does not assume preservation of the target label distribution.Here is the detailed verification.1. Label-dephased Stinespring branchesFix an arbitrary CPTP channel  $\Phi:B_N\to R_N$ , and let
+$$e=\max_{a=0,1,2}\frac12
+\left\|\Phi(\rho_a^{B_N})-\rho_a^{R_N}\right\|_1.$$
+Dephasing the output physical labels is legitimate because the target states are already block diagonal in those labels. Contractivity gives an error no greater than  $e$ .Choose one Stinespring isometry for the resulting channel, common to all three hypotheses. For each input hypothesis  $a$ , write its output purification in orthogonal label branches:
+$$v_{a,s}\in\mathcal H_{\rm sys}\otimes\mathcal H_E.$$
+The target branch is
+$$\sqrt{p_s}\,\phi_{a,s},$$
+where  $p_s$  is the original iid physical-label probability, independent of  $a$ .Decompose
+$$v_{a,s}=\phi_{a,s}\otimes u_{a,s}+r_{a,s},$$
+with
+$$(\langle\phi_{a,s}|\otimes I)r_{a,s}=0.$$
+Define
+$$X_{a,s}=\operatorname{Tr}_E|v_{a,s}\rangle
+\langle v_{a,s}|,
+\qquad
+e_{a,s}=
+\left\|X_{a,s}-p_s|\phi_{a,s}\rangle
+\langle\phi_{a,s}|\right\|_1.$$
+Orthogonality of the output labels and the maximum-error assumption give
+$$\boxed{\sum_s e_{a,s}\le 2e.}$$
+This is correct even when the channel produces hypothesis-dependent label distributions.2. Verification of the three branch estimatesSuppress  $a,s$ , and put  $P=|\phi\rangle\langle\phi|$ .The claimed estimates are
+$$\|r\|^2\le e_{a,s},
+\tag{1}$$
+
+$$\left|\|u\|^2-p_s\right|\le e_{a,s},
+\tag{2}$$
+and
+$$\left\|(I\otimes\langle u|)r\right\|
+\le e_{a,s}.
+\tag{3}$$
+All three follow directly from trace-norm contractivity under compression.For (1), test the marginal difference against  $I-P$ :
+$$\operatorname{Tr}((I-P)X)=\|r\|^2.$$
+For (2), test against  $P$ :
+$$\operatorname{Tr}(PX)=\|u\|^2.$$
+For (3), the off-diagonal block is
+$$(I-P)XP
+=
+\left|(I\otimes\langle u|)r\right\rangle
+\langle\phi|.$$
+Its trace norm is precisely the claimed vector norm. Since left and right multiplication by projections are trace-norm contractions,
+$$\|(I-P)XP\|_1\le e_{a,s}.$$
+Thus there is no missing square root or additional factor in these estimates.Normalization also gives
+$$\boxed{\sum_s\|u_{a,s}\|^2\le1.}$$
+This follows because  $\|u_{a,s}\|^2\le\|v_{a,s}\|^2$ .3. Cyclic-edge defect estimateFor each directed cyclic edge  $i\to j=i+1\pmod 3$ , define
+$$D_{ij}=
+\frac12\sum_s
+\|u_{i,s}-e^{i\theta_s}u_{j,s}\|^2.$$
+The phase convention is consistent with the stipulated inner product linear in the second argument:
+$$\langle\phi_{i,s},\phi_{j,s}\rangle
+=ge^{i\theta_s}.$$
+Consequently,
+$$\operatorname{Re}
+\langle\phi_{i,s}\otimes u_{i,s},
+\phi_{j,s}\otimes u_{j,s}\rangle
+=
+\frac g2
+\left(
+\|u_{i,s}\|^2+\|u_{j,s}\|^2
+-\|u_{i,s}-e^{i\theta_s}u_{j,s}\|^2
+\right).$$
+After summation and normalization,
+$$\text{leading real contribution}\le g(1-D_{ij}).$$
+The actual Stinespring overlap is exactly the input overlap  $g$ , because the isometry preserves inner products.For the mixed terms, the replacement
+$$u_i=e^{i\theta_s}u_j+
+(u_i-e^{i\theta_s}u_j)$$
+and estimate (3) give the bound
+$$e_{j,s}
++
+\|u_i-e^{i\theta_s}u_j\|\|r_j\|.$$
+The conjugate mixed term gives the corresponding estimate with  $i,j$  reversed.Summing over branches:The two off-diagonal contributions cost at most  $4e$ .The two Cauchy–Schwarz contributions cost at most  $4\sqrt{eD_{ij}}$ .The residual-residual contribution costs at most  $2e$ .For the last assertion, specifically,
+$$\sum_s|\langle r_{i,s},r_{j,s}\rangle|
+\le
+\sqrt{
+\sum_s\|r_{i,s}\|^2
+\sum_s\|r_{j,s}\|^2
+}
+\le2e.$$
+Therefore
+$$\boxed{
+gD_{ij}\le6e+4\sqrt{eD_{ij}}.
+}$$
+Applying
+$$4\sqrt{eD}
+\le\frac g2D+\frac8g e$$
+gives
+$$\boxed{
+D_{ij}\le
+\left(\frac{12}{g}+\frac{16}{g^2}\right)e.
+}
+\tag{4}$$
+The constants are correct. In particular, the two mixed terms must both be counted; the stated coefficient  $6e$  already does so.4. Cyclic phase telescopingFor each branch, consider
+$$\begin{aligned}
+& (u_{0,s}-e^{i\theta_s}u_{1,s})\\
+&+e^{i\theta_s}(u_{1,s}-e^{i\theta_s}u_{2,s})\\
+&+e^{2i\theta_s}(u_{2,s}-e^{i\theta_s}u_{0,s}).
+\end{aligned}$$
+This telescopes exactly to
+$$(1-e^{3i\theta_s})u_{0,s}.$$
+Cauchy–Schwarz gives
+$$|1-e^{3i\theta_s}|^2\|u_{0,s}\|^2
+\le
+3\sum_{\rm cyc}
+\|u_{i,s}-e^{i\theta_s}u_{i+1,s}\|^2.$$
+Summing,
+$$\sum_s |1-e^{3i\theta_s}|^2\|u_{0,s}\|^2
+\le6(D_{01}+D_{12}+D_{20}).$$
+Now replace the weight  $\|u_{0,s}\|^2$  by  $p_s$ .Since
+$$|1-e^{3i\theta_s}|^2\le4$$
+and
+$$\sum_s\left|\|u_{0,s}\|^2-p_s\right|
+\le2e,$$
+the replacement costs at most  $8e$ .Hence
+$$\sum_s p_s|1-e^{3i\theta_s}|^2
+\le
+6(D_{01}+D_{12}+D_{20})+8e.$$
+Substitution of (4) yields exactly
+$$\boxed{
+\mathbb E_s|1-e^{3i\theta_s}|^2
+\le
+\left(8+\frac{216}{g}+\frac{288}{g^2}\right)e.
+}$$
+Constants verifiedThere is no hidden assumption that the channel restores the target label probabilities. The replacement estimate explicitly handles their possible discrepancy.5. Exact asymptotic coefficientThe random phase is
+$$\theta_s=\alpha\sum_{\nu=1}^N\varepsilon_\nu,$$
+where the  $\varepsilon_\nu$  are independent uniform signs. Thus
+$$\mathbb E e^{3i\theta_s}
+=(\cos 3\alpha)^N.$$
+It follows that
+$$\mathbb E|1-e^{3i\theta_s}|^2
+=
+2\left(1-(\cos3\alpha)^N\right).$$
+Since
+$$N^2\alpha^2\longrightarrow\frac{3\ell^2}{4},$$
+and  $N\alpha^2\to0$ ,
+$$\begin{aligned}
+N\mathbb E|1-e^{3i\theta_s}|^2
+&=
+2N\left(1-(\cos3\alpha)^N\right)\\
+&\longrightarrow
+9\lim N^2\alpha^2\\
+&=\boxed{\frac{27\ell^2}{4}}.
+\end{aligned}$$
+This coefficient is correct.Writing
+$$g_* =e^{-3\ell/2},
+\qquad
+C_* =8+\frac{216}{g_*}+\frac{288}{g_*^2},$$
+the new theorem gives the explicit asymptotic lower bound
+$$\boxed{
+\liminf_{\substack{N\to\infty\\N\ {\rm even}}}
+N\,\delta(B_N,R_N)
+\ge
+\frac{27\ell^2}
+{4\left(8+216e^{3\ell/2}+288e^{3\ell}\right)}
+>0.
+}$$
+This is a genuine quantitative obstruction, not merely the exact non-simulability argument from part E.6. Scope and final assessmentThe proof correctly handles all of the following:RequirementAssessmentPhysical label dephasingCorrectOne common Stinespring isometryCorrectHypothesis-dependent branch probabilitiesFully allowedOff-diagonal marginal controlCorrectLeakage estimatesCorrectMixed-term constantsCorrectPreservation of input Gram overlapsCorrectThree-edge cyclic telescopingCorrectReplacement of branch weights by  $p_s$ CorrectArbitrary collective CPTP channelsProvenLeading coefficient  $27\ell^2/4$ CorrectCombining this with the supplied reverse-channel upper bound from part D gives
+$$\boxed{
+\delta(B_N,R_N)=\Theta_\ell(N^{-1}).
+}$$
+The forward direction already has the matching order from the equal-prior success gap:
+$$\boxed{
+\delta(R_N,B_N)=\Theta_\ell(N^{-1}).
+}$$
+Both conclusions concern the actual three physical hypotheses, while every two-hypothesis subexperiment remains exactly equivalent in both directions.Precise approval: I approve the new quantitative cyclic phase obstruction theorem, including its displayed constant and its all-channel quantification. It can be incorporated as a standalone strengthening of part E, with the explicit lower-bound corollary above. No correction to the supplied inequalities or constants is necessary.The approval concerns the mathematical derivation supplied here, not an independent Lean or repository execution.

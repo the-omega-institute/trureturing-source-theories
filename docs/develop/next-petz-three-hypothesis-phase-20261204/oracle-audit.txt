@@ -1,0 +1,348 @@
+Independent audit verdictMain asymptotic theorem survives Two channel constructions need clarificationThe central mathematical mechanism is correct: the three-hypothesis experiment detects a cyclic Gram phase invisible to every binary subexperiment, and its equal-prior discrimination advantage gives a sharp order- $1/N$  lower bound in the  $R_N\to B_N$  direction.I find no error in the cyclic phase calculation, the equal-prior discrimination SDP, or the strictly negative curvature calculation. The leading risk-gap coefficient is also correct.There are, however, two points in the channel arguments that should be repaired explicitly:In the forward construction, the conditional coordinate isometries do not map the conditional states exactly to the balanced states. What works is a fixed balanced-span isometry, followed by averaging and cancellation of the first-order phase term.In the reverse construction, two triples with different Gram matrices cannot be identified by an exact isometry. The claimed approximation follows from a polar-decomposition argument, which should be included.With these repairs, both  $O(1/N)$  upper bounds follow.The exact three-state obstruction also proves strict positivity of the reverse deficiency for each sufficiently large finite  $N$ , but does not establish an  $\Omega(1/N)$  lower bound there.I give the details below.1. Exact cyclic Gram geometryWrite
+$$\omega=e^{2\pi i/3},\qquad
+z=1-b+b\omega.$$
+For a positive sign  $h=1$ ,
+$$\langle\psi_{a,h},\psi_{a+1,h}\rangle=z.$$
+For a negative sign,
+$$\langle\psi_{a,-1},\psi_{a+1,-1}\rangle=\bar z.$$
+The important point is that this also holds for the closing edge  $2\to0$ , since
+$$\omega^{0-2}=\omega^{-2}=\omega.$$
+Thus all three cyclic successor overlaps have the same orientation.For a string  $s$  with  $m_s$  positive signs,
+$$\prod_{i=1}^N
+\langle\psi_{a,h_i},\psi_{a+1,h_i}\rangle
+=z^{m_s}\bar z^{N-m_s}.$$
+Consequently,
+$$g=|z|^N,\qquad
+\theta_s=(2m_s-N)\alpha,\qquad
+\alpha=\arg z,$$
+and the cyclic Gram entries are exactly
+$$G_{a,a+1}=g e^{i\theta_s},
+\qquad
+G_{a+1,a}=g e^{-i\theta_s}.$$
+This verifies the potentially delicate closing-edge convention.The eigenvalues are
+$$\lambda_k(\theta)
+=1+2g\cos(\theta+2\pi k/3),
+\quad k=0,1,2,$$
+up to a harmless permutation of the Fourier indices.For the balanced experiment,
+$$\theta=0,\qquad
+\operatorname{spec}G_g(0)
+=\{1+2g,1-g,1-g\}.$$
+Since  $0<g<1$ , the balanced Gram matrix is strictly positive definite.Verdict: Part A's cyclic Gram formula is correct.Binary equivalenceFor any selected pair  $a,a'$ , the conditional overlap modulus is always  $g$ , independently of  $s$ .Two pure-state pairs are equivalent under CPTP transformations precisely when their overlap moduli agree, with arbitrary individual vector phases being physically irrelevant. Here this gives the exact conditional equivalence.There is one useful distinction: $R_N\to B_N$ : read the classical string, apply a pair-dependent unitary to the conditional pair, and discard the string. $B_N\to R_N$ : an environment must absorb the conditional relative phase while retaining the classical output string.For the latter, if the conditional overlap is  $g e^{i\theta_s}$ , choose environment vectors whose relative phase cancels  $e^{i\theta_s}$ . Their overlap has modulus one, so the original pairwise Gram matrix is preserved.This produces an isometric dilation of the pair experiment. Tracing out the environment gives the required channel.The construction is pair-dependent, which is essential. It does not provide one channel simultaneously implementing all three pairwise equivalences.Thus statement 1 is valid, including for arbitrary binary priors.2. Scaling and phase momentsLet  $b=b_N$  satisfy
+$$N b_N\longrightarrow\ell\in(0,\infty),$$
+with  $N$  even.Expanding at zero,
+$$z=1-\frac{3b}{2}
++i\frac{\sqrt3b}{2}.$$
+Therefore
+$$\frac{\alpha}{b}\longrightarrow\frac{\sqrt3}{2},
+\qquad
+g_N=|z|^N\longrightarrow
+g_* = e^{-3\ell/2}.$$
+The random variable
+$$X_N=2m_s-N$$
+is a sum of  $N$  independent Rademacher variables. Hence
+$$\mathbb E X_N=0,
+\quad
+\mathbb E X_N^2=N,
+\quad
+\mathbb E X_N^4=3N^2-2N.$$
+It follows that
+$$\mathbb E\theta_s^2=N\alpha^2,$$
+
+$$\mathbb E\theta_s^4
+=(3N^2-2N)\alpha^4.$$
+In particular,
+$$N^2\alpha^2\longrightarrow\frac{3\ell^2}{4},
+\qquad
+\mathbb E\theta_s^4=O_\ell(N^{-2}).$$
+One useful clarification: although the maximum possible  $|\theta_s|$  need not tend to zero, the fourth-moment tail estimate is sufficient for the subsequent arguments. A uniform small-angle assertion should not be interpreted as holding for every string.3. Equal-prior three-state discrimination SDPThis is one of the strongest parts of the proposed proof.Let
+$$S(\theta)=\sqrt{G_g(\theta)},\qquad
+v_a=S(\theta)e_a.$$
+The cyclic symmetry implies that
+$$S_{00}=S_{11}=S_{22}=d(\theta),$$
+where
+$$d(\theta)=\frac13\operatorname{Tr}S(\theta).$$
+Consider the coordinate measurement
+$$M_a=|e_a\rangle\langle e_a|.$$
+Its equal-prior success probability is
+$$\frac13\sum_a
+|\langle e_a,S(\theta)e_a\rangle|^2
+=d(\theta)^2.$$
+To prove optimality, the dual candidate is
+$$Y=\frac{d(\theta)}3S(\theta).$$
+The primal-dual constraint is
+$$Y\geq\frac13|v_a\rangle\langle v_a|,$$
+equivalently
+$$d(\theta)S(\theta)
+\geq S(\theta)|e_a\rangle\langle e_a|S(\theta).$$
+On the support of  $S$ , conjugating by  $S^{-1/2}$  reduces this to
+$$d(\theta)I
+\geq
+|S^{1/2}e_a\rangle\langle S^{1/2}e_a|.$$
+But
+$$\|S^{1/2}e_a\|^2
+=\langle e_a,Se_a\rangle=d(\theta).$$
+The rank-one operator on the right therefore has largest eigenvalue exactly  $d(\theta)$ . The inequality holds.For singular  $S$ , the same argument applies on its support, with the kernel handled separately.Finally,
+$$\operatorname{Tr}Y
+=\frac{d(\theta)}3\operatorname{Tr}S(\theta)
+=d(\theta)^2.$$
+Primal and dual values agree.Therefore the exact success probability is
+$$\boxed{
+P_g(\theta)=
+\frac19\left(
+\sum_{k=0}^2
+\sqrt{1+2g\cos(\theta+2\pi k/3)}
+\right)^2.
+}$$
+This proves the formula even at rank-deficient conditional triples.Physical label flagsThe physical strings are orthogonal classical output flags with the same probabilities under all three hypotheses.The optimal measurement can first read the flag and then perform the optimal conditional measurement. Conversely, any measurement on the flagged system decomposes into conditional measurements.Thus
+$$P_{\mathrm{succ}}(R_N)
+=\mathbb E_s P_{g_N}(\theta_s),$$
+whereas
+$$P_{\mathrm{succ}}(B_N)=P_{g_N}(0).$$
+There is no hidden assumption that pairwise discrimination determines the three-state risk.Verdict: Part B is correct.4. Strictly negative curvatureSet
+$$A=1+2g,\qquad B=1-g,$$
+and
+$$Z_g(\theta)=\operatorname{Tr}\sqrt{G_g(\theta)}.$$
+At zero,
+$$Z_g'(0)=0.$$
+Differentiating the three square-root eigenvalue contributions gives
+$$\boxed{
+Z_g''(0)
+=-\frac{g}{\sqrt A}
++\frac{g}{\sqrt B}
+-\frac{3g^2}{2B^{3/2}}.
+}$$
+The strict sign follows from
+$$\frac1{\sqrt B}-\frac1{\sqrt A}
+=\frac12\int_B^A x^{-3/2}\,dx.$$
+Since  $x^{-3/2}<B^{-3/2}$  for  $x>B$ ,
+$$\frac1{\sqrt B}-\frac1{\sqrt A}
+<
+\frac{A-B}{2B^{3/2}}
+=\frac{3g}{2B^{3/2}}.$$
+Hence
+$$Z_g''(0)<0.$$
+Since
+$$P_g(\theta)=\frac{Z_g(\theta)^2}{9},$$
+we obtain
+$$\boxed{
+P_g''(0)=\frac29 Z_g(0)Z_g''(0)<0.
+}$$
+This is strict for every  $0<g<1$ .Taylor remainder and tailsFor  $g$  in a compact neighborhood of  $g_*$ , choose  $r>0$  small enough that all eigenvalues remain uniformly positive on  $[-r,r]$ .Then the first three derivatives of  $P_g$  are uniformly bounded there.On the tail,
+$$\Pr(|\theta_s|>r)
+\leq \frac{\mathbb E\theta_s^4}{r^4}
+=O_\ell(N^{-2}),$$
+and
+$$\mathbb E[
+\theta_s^2\mathbf1_{\{|\theta_s|>r\}}]
+\leq \frac{\mathbb E\theta_s^4}{r^2}
+=O_\ell(N^{-2}).$$
+On the small-angle event, Taylor expansion gives
+$$P_g(\theta)
+=P_g(0)+P_g'(0)\theta
++\frac12P_g''(0)\theta^2
++O_\ell(|\theta|^3).$$
+The linear term vanishes after averaging by the symmetry
+ $\theta_s\overset d=-\theta_s$ . Moreover,
+$$\mathbb E|\theta_s|^3
+\leq(\mathbb E\theta_s^4)^{3/4}
+=O_\ell(N^{-3/2}).$$
+Therefore
+$$P_g(0)-\mathbb E P_g(\theta_s)
+=
+-\frac12P_g''(0)N\alpha^2
++O_\ell(N^{-3/2}).$$
+In particular,
+$$\boxed{
+\lim_{N\to\infty}
+N\big[
+P_{\mathrm{succ}}(B_N)
+-P_{\mathrm{succ}}(R_N)
+\big]
+=
+-\frac{3\ell^2}{8}P_{g_*}''(0)>0.
+}$$
+The coefficient in the supplied proof is correct.Consequence for the deficiencyLet
+$$\delta(R_N,B_N)
+=
+\inf_{\Lambda:R_N\to B_N}
+\max_a\frac12
+\|\Lambda(\rho_a^{R_N})-\rho_a^{B_N}\|_1.$$
+If a channel has maximum error  $e$ , applying the optimal balanced measurement to its outputs changes the equal-prior success probability by at most  $e$ .Consequently,
+$$\delta(R_N,B_N)
+\geq
+P_{\mathrm{succ}}(B_N)-P_{\mathrm{succ}}(R_N).$$
+Thus
+$$\boxed{
+\liminf_{N\to\infty}
+N\delta(R_N,B_N)
+\geq
+-\frac{3\ell^2}{8}P_{g_*}''(0)>0.
+}$$
+This is a genuine three-hypothesis lower bound, not a binary reduction.5. Forward channel: the necessary correctionThis is the first substantive presentation gap.For each string  $s$ , the input triple has Gram matrix  $G_g(\theta_s)$ . The balanced triple has Gram matrix  $G_g(0)$ .Unless  $\theta_s$  is a multiple of  $2\pi$ , there cannot be an isometry mapping all three conditional input vectors exactly to the balanced vectors: isometries preserve Gram matrices.The proposed proof should not claim that the conditional projectors map exactly to the balanced states.There is a simple repair.Let  $V_s$  be an isometry identifying the conditional physical span with the coordinate representation:
+$$V_s\phi_{a,s}=S(\theta_s)e_a.$$
+Let  $W$  be the single fixed isometry from the coordinate space to the balanced physical span satisfying
+$$W S(0)e_a=\beta_a,$$
+where  $\beta_a$  denotes the balanced physical vector under hypothesis  $a$ .This is well-defined because  $S(0)$  is invertible.The output conditional vectors are now
+$$W S(\theta_s)e_a.$$
+They are not exactly  $\beta_a$ , but they are close.The output under hypothesis  $a$ , after discarding the input label, is
+$$\sigma_a
+=
+W\left(
+\mathbb E_s[
+S(\theta_s)|e_a\rangle\langle e_a|S(\theta_s)]
+\right)W^*.$$
+The target is
+$$|\beta_a\rangle\langle\beta_a|
+=
+W S(0)|e_a\rangle\langle e_a|S(0)W^*.$$
+For  $|\theta|\leq r$ , define
+$$F_a(\theta)
+=S(\theta)|e_a\rangle\langle e_a|S(\theta).$$
+The eigenbasis of  $G_g(\theta)$  is fixed, so  $S(\theta)$ , and hence  $F_a(\theta)$ , are smooth with uniformly bounded second derivatives on this region.Thus
+$$F_a(\theta)
+=F_a(0)+\theta F_a'(0)+O_\ell(\theta^2).$$
+The distribution of  $\theta_s$ , including the small-angle truncation, is symmetric. Therefore the linear contribution averages to zero.The tail contributes  $O_\ell(N^{-2})$ , and
+$$\mathbb E\theta_s^2=O_\ell(N^{-1}).$$
+It follows that
+$$\|\sigma_a-|\beta_a\rangle\langle\beta_a|\|_1
+=O_\ell(N^{-1})$$
+uniformly in  $a$ .This proves
+$$\boxed{\delta(R_N,B_N)=O_\ell(N^{-1})}$$
+with a valid physical CPTP channel.Important distinction: The first-order cancellation occurs after discarding the string. It does not hold uniformly for each individual conditional output.6. Reverse channel: polar decomposition repairs the isometry issueThe proposed coherent construction is
+$$\chi_a
+=
+\sum_s\sqrt{p_s}\,
+|s\rangle_F|s\rangle_E|\phi_{a,s}\rangle.$$
+Its Gram matrix is
+$$\overline G
+=
+\sum_s p_s G_g(\theta_s).$$
+By symmetry,
+$$\overline G=G_{\bar g}(0),
+\qquad
+\bar g=g\,\mathbb E\cos\theta_s.$$
+In particular,
+$$\|\overline G-G_g(0)\|
+\leq Cg\,\mathbb E\theta_s^2
+=O_\ell(N^{-1}).$$
+Both Gram matrices are uniformly positive definite because
+$$G_g(0)\longrightarrow G_{g_*}(0)>0.$$
+Now consider the two triples as linear maps from the coefficient space  $\mathbb C^3$ :
+$$V_0e_a=\beta_a,
+\qquad
+Ve_a=\chi_a.$$
+They are invertible onto their respective three-dimensional spans.The linear map
+$$L=VV_0^{-1}$$
+sends  $\beta_a$  exactly to  $\chi_a$ , but is not generally an isometry.Its Gram distortion satisfies
+$$L^*L-I
+=
+V_0^{-*}(\overline G-G_g(0))V_0^{-1}
+=O_\ell(N^{-1}).$$
+Take the polar decomposition
+$$L=U|L|.$$
+Since  $L^*L=I+O_\ell(N^{-1})$ ,
+$$|L|-I=O_\ell(N^{-1}),$$
+and therefore
+$$\|U-L\|=O_\ell(N^{-1}).$$
+Because  $U$  is an isometry on the balanced span,
+$$\boxed{
+\|U\beta_a-\chi_a\|
+=O_\ell(N^{-1})
+}$$
+for all three hypotheses.Complete  $U$  to a channel on the full input space, using any fixed output on the orthogonal complement.Finally discard  $E$ . Since
+$$\operatorname{Tr}_E|\chi_a\rangle\langle\chi_a|
+=
+\sum_s p_s
+|s\rangle\langle s|_F
+\otimes
+|\phi_{a,s}\rangle\langle\phi_{a,s}|,$$
+the desired physical label distribution and conditional qubit states are obtained exactly from the ideal purification.Trace-norm contraction under partial trace gives the claimed bound:
+$$\boxed{\delta(B_N,R_N)=O_\ell(N^{-1}).}$$
+This is a sound construction once the polar-decomposition step is made explicit.It is worth emphasizing that the construction approximates the joint flagged output. It does not require approximating each conditioned input independently.7. Exact mixed-state flag Stinespring obstructionThis argument is also essentially correct, and it addresses precisely the issue that pairwise tests cannot see.Suppose there were an exact channel
+$$\Lambda:B_N\longrightarrow R_N.$$
+Since each conditional output is rank one and each flag has hypothesis-independent probability  $p_s>0$ , a Stinespring purification can be chosen in the form
+$$\Psi_a
+=
+\sum_s\sqrt{p_s}\,
+|s\rangle_F
+|\phi_{a,s}\rangle
+|u_{a,s}\rangle_E.$$
+Here the environment vectors are normalized. The orthogonality of the output flags and the block-diagonal nature of the exact output ensure that the relevant environment components for distinct flags are orthogonal.Since the dilation is isometric,
+$$\langle\Psi_a,\Psi_{a'}\rangle
+=
+\langle\beta_a,\beta_{a'}\rangle.$$
+For a cyclic successor pair, this becomes
+$$g
+=
+g\sum_s p_s
+e^{i\theta_s}
+\langle u_{a,s},u_{a+1,s}\rangle,$$
+using the convention in which the balanced cyclic overlap is positive real.Taking absolute values,
+$$1
+\leq
+\sum_s p_s
+|\langle u_{a,s},u_{a+1,s}\rangle|
+\leq1.$$
+Both inequalities must be equalities.Because every  $p_s>0$ , for every  $s$ ,
+$$|\langle u_{a,s},u_{a+1,s}\rangle|=1.$$
+Equality in the triangle inequality additionally forces
+$$e^{i\theta_s}
+\langle u_{a,s},u_{a+1,s}\rangle=1.$$
+Thus the three environment vectors are pairwise parallel at each  $s$ .Multiplying the three cyclic relations gives
+$$e^{3i\theta_s}=1.$$
+The environment phases cancel because
+$$\langle u_0,u_1\rangle
+\langle u_1,u_2\rangle
+\langle u_2,u_0\rangle=1$$
+when all three unit vectors are parallel.This is the crucial three-state obstruction.For even  $N$ , choose a string with
+$$m_s=N/2+1.$$
+Then
+$$\theta_s=2\alpha.$$
+For all sufficiently large  $N$ , under  $Nb_N\to\ell>0$ ,
+$$0<6\alpha<2\pi.$$
+Therefore
+$$e^{3i\theta_s}=e^{6i\alpha}\ne1.$$
+Contradiction.Hence
+$$\boxed{
+B_N\not\longrightarrow R_N
+\quad\text{by any exact CPTP simulation}
+}$$
+for all sufficiently large even  $N$ .What the obstruction actually establishesThe obstruction is a cyclic phase, not a pairwise overlap-modulus discrepancy.The pairwise overlaps retain their modulus  $g$ , and each binary subexperiment admits exact simulation. But the product of the three cyclic overlap phases is an invariant that cannot be removed by common environment phases.This is exactly the distinction required for the claimed phenomenon.One technical qualification: the purification argument should explicitly use the orthogonal output-flag decomposition and factorization of each rank-one conditional block. Without those facts, the displayed Stinespring form would be an unjustified assumption. In the stated physical family, they hold.8. Does the reverse direction have an  $\Omega(1/N)$  lower bound?Not established by the supplied argumentThis is the remaining quantitative question.Let
+$$\delta(B_N,R_N)
+=
+\inf_{\Lambda:B_N\to R_N}
+\max_a\frac12
+\|\Lambda(\rho_a^{B_N})-\rho_a^{R_N}\|_1.$$
+The exact obstruction proves
+$$\delta(B_N,R_N)>0$$
+for each sufficiently large finite  $N$ .Indeed, in finite dimensions the set of CPTP channels is compact, and the maximum trace-distance error is continuous. If the infimum were zero, it would be attained by an exact channel, contradicting the obstruction.However, this compactness argument has no quantitative modulus.Why the discrimination-risk gap does not helpThe risk gap has the sign
+$$P_{\mathrm{succ}}(R_N)
+<
+P_{\mathrm{succ}}(B_N).$$
+A channel from  $B_N$  to  $R_N$  is allowed to reduce distinguishability. Therefore this monotone supplies no positive lower bound for  $\delta(B_N,R_N)$ .The pairwise experiments likewise cannot supply one, since they are exactly equivalent.What would be neededA quantitative version of the cyclic Stinespring equality argument.One possible route is to establish a stability inequality of the following type.Suppose a channel has maximum error  $\varepsilon$ . Construct suitable purifications of its three outputs and relate their cyclic environment overlap products to the input Gram invariant. Prove that
+$$\mathcal D(\text{output triple},\text{target triple})
+\geq
+c\,\mathbb E_s[\theta_s^2]$$
+for a suitable nonnegative cyclic defect  $\mathcal D$ , with the left side bounded above by  $C\varepsilon$ .Since
+$$\mathbb E\theta_s^2
+=N\alpha^2
+\sim \frac{3\ell^2}{4N},$$
+such a stability theorem would yield
+$$\delta(B_N,R_N)\geq \frac{c_\ell}{N}.$$
+But this is not automatic. In particular, one must handle:Mixed outputs after the environment is discarded.Freedom to choose different purifications for the three hypotheses.Possible nonparallel environment vectors.The averaging over exponentially many classical flags.Stability of the equality case of the cyclic phase constraint.A bound on each pair separately will not suffice.My conclusion: A reverse  $\Omega(1/N)$  lower bound is plausible, but the supplied proof does not establish it. It requires a genuinely quantitative three-state invariant or a different three-hypothesis decision functional.9. Final theorem status and exact quantifiersLet  $N$  range over even positive integers, and let
+$$b_N\in(0,1/2),\qquad Nb_N\to\ell\in(0,\infty).$$
+Let  $R_N$  be the iid uniform physical-label experiment and  $B_N$  the fixed balanced-sign experiment, under the three hypotheses  $a=0,1,2$ .The conclusions supported by the audit are:ClaimVerdictExact conditional cyclic Gram formulaCorrectExact equivalence of every binary subexperiment, both directionsCorrectExact equal-prior three-state SDP valueCorrectStrictly negative phase curvatureCorrectExplicit limiting risk-gap coefficientCorrect $\delta(R_N,B_N)\ge c_\ell/N$ Correct $\delta(R_N,B_N)\le C_\ell/N$ Correct after forward-channel clarification $\delta(B_N,R_N)\le C_\ell/N$ Correct after polar-decomposition clarificationNo exact  $B_N\to R_N$  simulationCorrect $\delta(B_N,R_N)>0$  for sufficiently large finite  $N$ Follows by compactness $\delta(B_N,R_N)\ge c_\ell/N$ Not establishedIn particular, after repairing the two channel arguments, the principal quantitative theorem is
+$$\boxed{
+\frac{c_\ell}{N}
+\leq
+\delta(R_N,B_N)
+\leq
+\frac{C_\ell}{N},
+\qquad
+\delta(B_N,R_N)
+\leq
+\frac{C_\ell}{N},
+}$$
+for all sufficiently large even  $N$ .The leading coefficient of the first directional deficiency is not determined by these estimates. The exact risk gap gives the explicit lower-bound coefficient
+$$-\frac{3\ell^2}{8}P_{g_*}''(0),$$
+not necessarily the actual asymptotic coefficient of  $\delta(R_N,B_N)$ .Overall assessmentThe strongest contribution is not merely that three hypotheses distinguish the experiments. It is the combination of three facts:All binary subexperiments are exactly equivalent.The cyclic three-state invariant detects a nonremovable phase.The resulting equal-prior discrimination advantage is explicitly of order  $1/N$ .This is a substantive and mathematically coherent separation between binary and ternary statistical comparison.I would accept the main  $1/N$  theorem after the two channel-construction corrections, while keeping the reverse-direction lower-bound question explicitly open.
