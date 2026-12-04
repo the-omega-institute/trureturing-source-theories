@@ -1,0 +1,13 @@
+**True loss before and after label erasure.** For arbitrary $q_j$, first trace out $K$ while retaining the original label, then erase that label. Direct-sum logarithms give
+
+$$
+\begin{aligned}
+\Delta&=I+E,\\
+I&=\sum_j\alpha_j\bigl[D(\rho_j\Vert\sigma_j)-D(p_j\Vert q_j)\bigr]\ge0,\\
+E&=D(\alpha\Vert\beta)+\sum_j\alpha_jD(p_j\Vert q_j)-D(P\Vert Q)\ge0.
+\end{aligned}
+\tag{193.1}
+$$
+
+Both are actual data-processing defects, also for supported singular states. In particular $D(\alpha\Vert\beta)\le\Delta$ does not follow when the $q_j$ differ. For $K=\mathbb C$, take $\rho_j=\sigma_j=|j\rangle\langle j|$ on a retained qubit, $\alpha=(3/4,1/4)$ and $\beta=(1/2,1/2)$. Then $Q=I_2/2$, $\Delta=0$, $D(\alpha\Vert\beta)>0$, and the physical return weights are $\gamma=\alpha$. Replacing the two projectors by $\operatorname{diag}(1-\nu,\nu)$ and $\operatorname{diag}(\nu,1-\nu)$ gives faithful pairs with the same positive classical divergence and $\Delta\to0$. Thus faithfulness does not supply the missing likelihood budget. This does not conflict with the separate sufficient hypothesis of Theorem 192.2.
+

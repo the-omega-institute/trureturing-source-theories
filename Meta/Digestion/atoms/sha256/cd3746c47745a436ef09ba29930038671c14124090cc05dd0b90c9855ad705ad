@@ -1,0 +1,53 @@
+**引理 192.1 (Optimized common-commutant tilt).** Let $\mathcal A=\{X\in\mathcal B(V):[X,\sigma_j]=0\text{ for all }j\}$ and let $E_{\mathcal A}$ be its trace-preserving conditional expectation. Set
+
+$$
+r_0=E_{\mathcal A}(r),\qquad s_0=E_{\mathcal A}(s),\qquad
+B=s_0^{-1/2}r_0s_0^{-1/2},\qquad Z=\operatorname{supp}B.
+\tag{192.7}
+$$
+
+Then the block matrices $\Theta_j=B^{1/2}S_jB^{1/2}=BS_j$ form a density $\theta=\bigoplus_j\Theta_j$ supporting $\rho$, and
+
+$$
+\delta_{\mathcal A}:=D(\rho\Vert\theta)
+=D(\rho\Vert\sigma)-D(r_0\Vert s_0)
+=\Delta+D(P\Vert Q)-D(r_0\Vert s_0)\ge0.
+\tag{192.8}
+$$
+
+For every grouping, the completed decoders for $\theta$ and $\sigma$ agree on the actual grouped source. Moreover $D(r_0\Vert s_0)$ is the largest entropy subtraction available from a normalized positive common-commutant tilt of this form.
+
+*Proof.* The state $s$ commutes with $\mathcal A$. The bimodule property of the conditional expectation implies that $s_0$ is central in $\mathcal A$. In finite dimension, supportedness gives $r\le c s$ for some finite $c$, hence $r_0\le c s_0$. Thus $B\in\mathcal A$ is positive, commutes with $s_0$ and every $S_j$, and $Z=\operatorname{supp}r_0$. Since $I-Z\in\mathcal A$,
+
+$$
+\operatorname{Tr}[r(I-Z)]=\operatorname{Tr}[r_0(I-Z)]=0.
+$$
+
+Positivity puts $r$, and every positive-source conditional block, on $Z$. Also $\operatorname{Tr}(sB)=\operatorname{Tr}(s_0B)=\operatorname{Tr}r_0=1$, proving normalization of $\theta$. Each $S_j$ reduces $Z$, and $B$ is invertible on $Z$, so the source is supported on $\Theta_j$. Taking logarithms on these supports gives
+
+$$
+D(\rho\Vert\theta)=D(\rho\Vert\sigma)-\operatorname{Tr}(r\log B)
+=D(\rho\Vert\sigma)-\operatorname{Tr}(r_0\log B).
+$$
+
+Here $\log B$ is extended by zero off $Z$ and belongs to $\mathcal A$. Centrality of $s_0$ gives $\operatorname{Tr}(r_0\log B)=D(r_0\Vert s_0)$, proving (192.8).
+
+For a cell, $\Theta_b=\sum_{j\in b}\Theta_j=BS_b$. Commutation and supported functional calculus give the exact Kraus identity
+
+$$
+\sqrt{\Theta_j}\,\Theta_b^{-1/2}
+=\sqrt{S_j}\,S_b^{-1/2}Z.
+\tag{192.9}
+$$
+
+The actual source block $X_b$ lies in $Z\cap s_b=\operatorname{supp}(BS_b)$. Hence both reset terms vanish on $\rho_T$, and (192.9) gives $\mathcal D_\theta(\rho_T)=\mathcal D_\sigma(\rho_T)$. More generally they agree on every block-diagonal operator with $b$ block supported in $Z\cap s_b$. No agreement on arbitrary input states, or on their respective recomputed benchmarks, is needed.
+
+Finally let $G\in\mathcal A$ be positive, $\operatorname{Tr}(sG)=1$, with support containing that of $r$. Zero eigenvalues elsewhere are allowed. Then $s_0G$ is a density, it supports $r_0$, and
+
+$$
+D(r_0\Vert s_0G)=D(r_0\Vert s_0)-\operatorname{Tr}(r\log G)\ge0.
+\tag{192.10}
+$$
+
+Indeed $\operatorname{Tr}(sG)=\operatorname{Tr}(s_0G)$ and the logarithms commute with $s_0$; source-supported logarithms suffice. Equality is attained by $G=B$, since $s_0B=r_0$. The same construction applies to any unital matrix *-subalgebra of the common commutant; the full commutant allows every such tilt and attains the largest subtraction. This proves the stated optimum within common-commutant core tilts. $\square$
+

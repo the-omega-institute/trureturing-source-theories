@@ -1,0 +1,11 @@
+**推论 192.3 (Retained-loss ratio and conditional strict-margin transfer).** The simpler hypothesis $D(P\Vert Q)\le C\Delta$ suffices, since $D(r_0\Vert s_0)\ge0$. It is also obtained by choosing only the scalar subalgebra, whose optimized tilt is $B=I$. The full commutant gives the strongest subtraction within the tilt class of Lemma 192.1.
+
+Fix $\eta>0$ and $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If an actual pair satisfying the budget hypothesis has $e^2>(6+\eta)\Delta>0$, then $e\le2$ implies $\Delta<2/3$. Apply Theorem 192.2 with $D_*=2/3$. Contractivity and reverse transitivity give $e_T:=\|\rho_T-Y_T\|_1\ge e-q>\sqrt{6+\eta/2}\sqrt\Delta>0$. Supported Petz equality for the compressed partial trace rules out $\Delta_T=0$. Hence
+
+$$
+0<\Delta_T\le\Delta,\qquad e_T^2/\Delta_T>6+\eta/2.
+\tag{192.15}
+$$
+
+This is a conditional implication. In particular, at fixed $a,D_*,k$, any sequence requiring unbounded grouping dimension cannot stay within a fixed finite upper bound on $[D(P\Vert Q)-D(r_0\Vert s_0)]/\Delta$ at positive loss. The theorem does not assert that this ratio bound is necessary for an individual successful grouping, or that any strict-margin seed exists.
+

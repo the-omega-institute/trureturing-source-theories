@@ -1,0 +1,89 @@
+**命题 193.1 (Finite partition of same-Q physical residuals).** Assume $q_j=Q$ for every reference label, with $Q>0$ on its actual rank-two retained support. Define the CPTP conditional return maps
+
+$$
+\mathcal R_j(x)=\sqrt{\sigma_j}(Q^{-1/2}xQ^{-1/2}\otimes I_K)\sqrt{\sigma_j},
+\quad F_j=\frac{\alpha_j\rho_j-\beta_j\mathcal R_j(P)}{\beta_j}.
+\tag{193.2}
+$$
+
+They are trace preserving because $\operatorname{Tr}_K\sigma_j=Q$; in particular each $\mathcal R_j(P)$ is a density. Fix $D_*,z>0$. For $0<\Delta\le D_*$ there are a partition and Hermitian representatives $f_b$ such that
+
+$$
+\sum_j\beta_j\|F_j-f_{g(j)}\|_1\le z\sqrt\Delta.
+\tag{193.3}
+$$
+
+One sufficient bound on its number of cells is
+
+$$
+\begin{gathered}
+C_0=8+2\sqrt2,\quad d=2k,\quad
+J=\max\{3,\exp(1+6\sqrt{D_*}/z)\},\quad U=3J(C_0+4)/z,\\
+N=1+\left\lceil(1+6U/z)^{d^2}\right\rceil.
+\end{gathered}
+\tag{193.4}
+$$
+
+This is independent of all spectral minima, probabilities, label counts and positive loss scales. Refinement preserves (193.3) with inherited representatives.
+
+*Proof.* Put $\ell_j=\alpha_j/\beta_j$, $\delta_j=D(\rho_j\Vert\sigma_j)-D(p_j\Vert Q)$, $c=D(\alpha\Vert\beta)$ and $\chi=\sum_j\alpha_jD(p_j\Vert P)$. Subtracting the retained logarithm gives the exact three-budget identity
+
+$$
+\Delta=\sum_j\alpha_j\delta_j+c+\chi.
+\tag{193.5}
+$$
+
+All terms are nonnegative. The supported retained-qubit estimate with constant $C_0$, conditional Pinsker, and the elementary convexity bound for $h(\ell)=\ell\log\ell-\ell+1$ give
+
+$$
+\|\rho_j-\mathcal R_j(p_j)\|_1^2\le C_0\delta_j,
+\quad \sum_j\alpha_j\|p_j-P\|_1^2\le2\chi,
+\quad (\ell-1)^2\le2Jh(\ell)\quad(0\le\ell\le J),
+\quad \sum_j\beta_jh(\ell_j)=c.
+$$
+
+The first inequality is the existing supported ordinary rank-at-most-two estimate, not a rotated recovery bound. For the third, $h''(\ell)=1/\ell\ge1/J$ on $(0,J]$, with $h(1)=h'(1)=0$; the endpoint follows by continuity. Contractivity of $\mathcal R_j$ gives
+
+$$
+\|F_j\|_1\le|\ell_j-1|
++\ell_j\|\rho_j-\mathcal R_j(p_j)\|_1
++\ell_j\|p_j-P\|_1.
+$$
+
+On $\ell_j\le J$, Minkowski in scalar $L^2(\beta)$ and $\ell_j^2\le J\ell_j$ bound its second-moment square root by $\sqrt{2Jc}+\sqrt{JC_0\sum_j\alpha_j\delta_j}+\sqrt{2J\chi}$. Cauchy–Schwarz in the three budgets proves
+
+$$
+\sum_{\ell_j\le J}\beta_j\|F_j\|_1^2\le J(C_0+4)\Delta.
+\tag{193.6}
+$$
+
+For $\ell>J$, $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell)\ge(\log J-1)(\ell-1)$. Replacing this tail by zero costs at most $2\Delta/(\log J-1)\le z\sqrt\Delta/3$. Among $\ell_j\le J$, the part with $\|F_j\|_1>U\sqrt\Delta$ costs at most $J(C_0+4)\sqrt\Delta/U=z\sqrt\Delta/3$ by (193.6). The remaining $F_j/\sqrt\Delta$ lie in the radius-$U$ trace-norm ball in the real $d^2$-dimensional Hermitian space. A maximal $z/3$-separated set covers it with at most $(1+6U/z)^{d^2}$ centers: the disjoint radius-$z/6$ balls about its centers lie in the radius-$(U+z/6)$ ball, so volume comparison proves the bound. Nearest-center assignment costs at most $z\sqrt\Delta/3$. Combining the two tails into one zero-representative cell proves the result.
+
+At $\Delta=0$, (193.5) gives $\alpha=\beta$, $p_j=P$ and $\rho_j=\mathcal R_j(p_j)$ on every positive-source label, so $F_j=0$. Any physical grouping then decodes exactly, either directly from (192.5) or from $\Delta_T=0$ and supported equality. Zero-source terms in the budgets vanish; singular joint states and singular $P$ require no limiting argument. $\square$
+
+**The exact additional decoder test.** For a cell write $\lambda_j=\beta_j/\beta_b$, $\bar\sigma_b=\sum_{j\in b}\lambda_j\sigma_j$, $A_j=\sqrt{\sigma_j}\bar\sigma_b^{-1/2}$, $H_j=\beta_jF_j$ and $H_b=\sum_{j\in b}H_j$. Set $B_b=(MY)_b-Y_{T,b}$. Then $\rho_{T,b}-Y_{T,b}=H_b+B_b$, and (192.5) gives the exact source error
+
+$$
+q=\sum_j\|H_j-\lambda_jA_j(H_b+B_b)A_j^*\|_1.
+\tag{193.7}
+$$
+
+The partition (193.3) gives $\sum_j\|H_j-\lambda_jH_b\|_1\le2z\sqrt\Delta$: insert the representative in each cell and then its $\beta$-weighted mean. It does not control the conjugations or remove $B_b$.
+
+For precision, choose $\Pi_b\le\operatorname{supp}\bar\sigma_b$, set $G_b=\Pi_bH_b\Pi_b$ and $E_b=H_b-G_b$, and suppose $\|(A_j-I)\Pi_b\|\le u$ on each cell. Hölder gives $\|A_jG_bA_j^*-G_b\|_1\le(2+u)u\|G_b\|_1$. The weighted identity $\sum_{j\in b}\lambda_jA_j^*A_j=\operatorname{supp}\bar\sigma_b$ gives
+
+$$
+\sum_{j\in b}\lambda_j\|A_jE_bA_j^*\|_1\le\|E_b\|_1.
+$$
+
+Indeed the map to the decoded direct sum is CPTP on this support; individual $A_j$ need not be contractions. Its scalar-weighted copies cost another $\|E_b\|_1$. The actual qubit bound gives $\sum_b\|G_b\|_1\le e\le\sqrt{C_0\Delta}$. Hence
+
+$$
+q\le[2z+(2+u)u\sqrt{C_0}]\sqrt\Delta
++2\sum_b\|E_b\|_1+\|\mathcal D_\sigma(B)\|_1,
+\qquad \|\mathcal D_\sigma(B)\|_1\le\sum_b\|B_b\|_1.
+\tag{193.8}
+$$
+
+Thus residual compactness is one ingredient; a bounded refinement must also control decoded reference action and benchmark drift. Theorem 192.2 supplies a different sufficient route under its stated entropy budget.
+

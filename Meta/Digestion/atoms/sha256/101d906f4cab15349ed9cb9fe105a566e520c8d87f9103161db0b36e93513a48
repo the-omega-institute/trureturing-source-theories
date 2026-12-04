@@ -1,0 +1,44 @@
+**定理 192.2 (Finite grouping from the commutant entropy budget).** Fix $a,D_*>0$ and $C\ge0$. Every pair (192.1) satisfying
+
+$$
+0\le\Delta\le D_*,\qquad D(P\Vert Q)-D(r_0\Vert s_0)\le C\Delta
+\tag{192.11}
+$$
+
+admits a deterministic environmental grouping with
+
+$$
+q:=\|\rho-\mathcal D_\sigma(\rho_T)\|_1\le a\sqrt\Delta,
+\quad 0\le\Delta_T\le\Delta,\quad \mathcal D_\sigma(Y_T)=Y.
+\tag{192.12}
+$$
+
+Its environment dimension depends only on $a,D_*,C,k$, independently of all label counts, weights, supports and positive spectral minima. The difference on the left of (192.11) may be negative. No common retained reference or product decomposition of the conditional $\sigma_j$ is assumed.
+
+*Proof.* By Lemma 192.1, $0\le\delta_{\mathcal A}\le(1+C)\Delta$. Normalize each nonzero $\Theta_j$ as a conditional density, using $\widetilde\beta_j=\operatorname{Tr}\Theta_j$ as its label weight. Introduce an auxiliary retained qubit $R'$ in the same state $\omega=I_2/2$ in both hypotheses, and apply Theorem 190.1 to
+
+$$
+\widetilde\rho=\omega\otimes\rho,\qquad
+\widetilde\sigma=\omega\otimes\theta,
+\qquad K'=\mathbb C,\quad L'=V.
+\tag{192.13}
+$$
+
+The common retained/core factor in that theorem is $\omega$; its conditional remainder is exactly $D(\rho\Vert\theta)=\delta_{\mathcal A}$, since $Z$ in (190.2) becomes $\omega\otimes\theta$. Use tolerance $t=a/\sqrt{1+C}$ and cap $H=(1+C)D_*$. Its grouping leaves $V$ untouched and changes only the label. Consequently its physical Kraus operators factor as $I_R\otimes(I_K\otimes|g(j)\rangle\langle j|)$ for the genuine retained $R$. The auxiliary roots cancel from its ordinary decoder, and tensoring with $\omega$ preserves trace norms. Therefore it gives
+
+$$
+\|\rho-\mathcal D_\theta(\rho_T)\|_1
+\le t\sqrt{\delta_{\mathcal A}}\le a\sqrt\Delta.
+$$
+
+Labels with $\Theta_j=0$ have zero source weight and $ZS_j=0$; assign them to any existing cell. They do not change the tilted compressed reference, or the original compressed reference restricted to $Z$. Lemma 192.1 transfers the error bound to the actual $\mathcal D_\sigma$ on the actual $\rho_T$. Although $B$ may act on $R$, no tilt is implemented as a physical operation: it only selects the label partition. Equations (192.4)–(192.6) prove all remaining physical and entropy claims with the original reference.
+
+For an explicit sufficient bound, let $N_FN_S$ be (190.4) evaluated at tolerance $t$, cap $H$, $d=4k$, and $\ell=2k$. The physical environment dimension is at most
+
+$$
+k\min\{n,N_FN_S\}.
+\tag{192.14}
+$$
+
+Here $4k$ is the theorem's dimension of $R'\otimes L'$; the actual retained $R$ is removed from the environment dimension. At $\Delta=0$, (192.8) and (192.11) give $\delta_{\mathcal A}=0$ and $\rho=\theta$; one cell decodes exactly by (192.9). This includes singular joint matrices and singular $P$. $\square$
+

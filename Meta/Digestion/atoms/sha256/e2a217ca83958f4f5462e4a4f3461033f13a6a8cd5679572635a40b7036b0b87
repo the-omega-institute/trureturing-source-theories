@@ -1,0 +1,27 @@
+**Physical pair and normalization.** Let $R=\mathbb C^2$, $\dim K=k\ge1$, $V=R\otimes K$, and let $A$ be a finite classical environment register. The actual states are
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\qquad
+\sigma=\bigoplus_j\beta_j\sigma_j,
+\qquad \operatorname{supp}\rho_j\subseteq\operatorname{supp}\sigma_j
+\quad(\alpha_j>0),
+\tag{192.1}
+$$
+
+where the conditional matrices are densities on $V$, and $\alpha,\beta$ are probability vectors. Remove zero-reference labels, which have zero source weight; henceforth $\beta_j>0$. Zero-source conditional states may be chosen on the corresponding reference supports. Write
+
+$$
+\begin{gathered}
+r=\sum_j\alpha_j\rho_j,\quad s=\sum_j\beta_j\sigma_j,
+\quad p_j=\operatorname{Tr}_K\rho_j,\quad q_j=\operatorname{Tr}_K\sigma_j,\\
+P=\operatorname{Tr}_K r,\quad Q=\operatorname{Tr}_K s,
+\quad L=Q^{-1/2}PQ^{-1/2},\\
+W_j=\sqrt{\sigma_j}(L\otimes I_K)\sqrt{\sigma_j},
+\quad Y=\bigoplus_j\beta_jW_j,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad e=\|\rho-Y\|_1.
+\end{gathered}
+\tag{192.2}
+$$
+
+These use the actual retained pair. In general $W_j$ is not a density: its trace is $t_j=\operatorname{Tr}(q_jL)$, and its physical return weight is $\gamma_j=\beta_jt_j$, with $\sum_j\gamma_j=1$. When $t_j>0$ the normalized return is $W_j/t_j$; when $t_j=0$, positivity gives $W_j=0$. Thus the physical residual is always $\alpha_j\rho_j-\beta_jW_j$. No lower bound on an eigenvalue of $Q$ or a joint reference is imposed. Restrict $R$ to $\operatorname{supp}Q$ when taking inverses; $P$ may be singular. The rank-two case is unrestricted within that support. At rank one the whole pair lies on one retained line, $Y=\sigma$, and Pinsker gives $e^2\le2\Delta$.
+

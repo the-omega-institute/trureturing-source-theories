@@ -1,0 +1,69 @@
+## 192. Finite grouping under the optimized common-commutant entropy budget
+
+This batch continues §191 at source-theories dev pin `d65038eee8474b3acb0fa04e6a74c0d5fc713f60`. It adds a sufficient hypothesis for arbitrary label-dependent core references, followed in §193 by a same-retained-reference residual partition and explicit limitations of absolute-reference grouping criteria. The arguments are ordinary finite-dimensional mathematics. Existing sections, numbering and source bytes are unchanged. Logarithms are natural, trace norms are full, and inverse powers act on their supports.
+
+**Physical pair and normalization.** Let $R=\mathbb C^2$, $\dim K=k\ge1$, $V=R\otimes K$, and let $A$ be a finite classical environment register. The actual states are
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\qquad
+\sigma=\bigoplus_j\beta_j\sigma_j,
+\qquad \operatorname{supp}\rho_j\subseteq\operatorname{supp}\sigma_j
+\quad(\alpha_j>0),
+\tag{192.1}
+$$
+
+where the conditional matrices are densities on $V$, and $\alpha,\beta$ are probability vectors. Remove zero-reference labels, which have zero source weight; henceforth $\beta_j>0$. Zero-source conditional states may be chosen on the corresponding reference supports. Write
+
+$$
+\begin{gathered}
+r=\sum_j\alpha_j\rho_j,\quad s=\sum_j\beta_j\sigma_j,
+\quad p_j=\operatorname{Tr}_K\rho_j,\quad q_j=\operatorname{Tr}_K\sigma_j,\\
+P=\operatorname{Tr}_K r,\quad Q=\operatorname{Tr}_K s,
+\quad L=Q^{-1/2}PQ^{-1/2},\\
+W_j=\sqrt{\sigma_j}(L\otimes I_K)\sqrt{\sigma_j},
+\quad Y=\bigoplus_j\beta_jW_j,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad e=\|\rho-Y\|_1.
+\end{gathered}
+\tag{192.2}
+$$
+
+These use the actual retained pair. In general $W_j$ is not a density: its trace is $t_j=\operatorname{Tr}(q_jL)$, and its physical return weight is $\gamma_j=\beta_jt_j$, with $\sum_j\gamma_j=1$. When $t_j>0$ the normalized return is $W_j/t_j$; when $t_j=0$, positivity gives $W_j=0$. Thus the physical residual is always $\alpha_j\rho_j-\beta_jW_j$. No lower bound on an eigenvalue of $Q$ or a joint reference is imposed. Restrict $R$ to $\operatorname{supp}Q$ when taking inverses; $P$ may be singular. The rank-two case is unrestricted within that support. At rank one the whole pair lies on one retained line, $Y=\sigma$, and Pinsker gives $e^2\le2\Delta$.
+
+**Physical grouping, completed decoder and reverse transitivity.** For a deterministic grouping $g:j\mapsto b$, the environment Kraus operators are $I_K\otimes|g(j)\rangle\langle j|$. Their adjoint products sum to $I_{KA}$. Therefore $M=\operatorname{id}_R\otimes T$ is CPTP and preserves the retained partial trace of every matrix, including matrices not diagonal in the label. Put
+
+$$
+S_j=\beta_j\sigma_j,\quad S_b=\sum_{j\in b}S_j,
+\quad X_b=\sum_{j\in b}\alpha_j\rho_j,
+\quad s_b=\operatorname{supp}S_b.
+\tag{192.3}
+$$
+
+The actual compressed pair is $\rho_T=\bigoplus_bX_b$, $\sigma_T=\bigoplus_bS_b$. With $s_T=\operatorname{supp}\sigma_T$, its completed ordinary reference decoder is
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-s_T)Z]\sigma.
+\tag{192.4}
+$$
+
+The first term is CP and has trace $\operatorname{Tr}(s_TZ)$; the reset is CP with the complementary trace. Thus this is a physical CPTP map even with singular references. On supported block-diagonal inputs its $j$ block is $U_jZ_bU_j^*$, where $U_j=\sqrt{S_j}S_b^{-1/2}$ and $\sum_{j\in b}U_j^*U_j=s_b$. Supportedness gives $\operatorname{supp}X_b\subseteq s_b$. The recomputed ordinary return is $Y_{T,b}=\sqrt{S_b}(L\otimes I_K)\sqrt{S_b}$. Since $\operatorname{supp}S_j\subseteq s_b$, cancellation gives
+
+$$
+U_jY_{T,b}U_j^*=\sqrt{S_j}(L\otimes I_K)\sqrt{S_j},
+\qquad \mathcal D_\sigma(Y_T)=Y.
+\tag{192.5}
+$$
+
+This is ordinary Petz transitivity on the actual reference supports. It needs no common $q_j$, no commutation with $L$, and no assertion that $MY=Y_T$.
+
+The entropy also remains the physical entropy. For $\alpha_b=\operatorname{Tr}X_b$, $\beta_b=\operatorname{Tr}S_b$, $\widehat\rho_b=X_b/\alpha_b$ on positive-source cells, and $\bar\sigma_b=S_b/\beta_b$, direct-sum logarithms and two data-processing inequalities give
+
+$$
+\Delta_T=D((\alpha_b)_b\Vert(\beta_b)_b)
++\sum_{b:\alpha_b>0}\alpha_bD(\widehat\rho_b\Vert\bar\sigma_b)-D(P\Vert Q),
+\qquad 0\le\Delta_T\le\Delta.
+\tag{192.6}
+$$
+
+No representative used to choose cells replaces these states.
+
