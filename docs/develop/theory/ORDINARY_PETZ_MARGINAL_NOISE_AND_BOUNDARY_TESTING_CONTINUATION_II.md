@@ -4265,3 +4265,408 @@ The second restriction has simple spectrum. Suppose an environment unitary and a
 This argument is invariant under the allowed $W$. Thus even an arbitrary environment unitary cannot give this family a nontrivial auxiliary product factor, while its accessible sector dimension is $\kappa=2$. In particular a bounded-core product representation from §§187 or 190 cannot replace the sector hypothesis. Any positive $u_s,a_{sj}$ and faithful qubit source blocks give faithful actual pairs in (191.2); no strict-score example is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 192. Finite grouping under the optimized common-commutant entropy budget
+
+This batch continues §191 at source-theories dev pin `d65038eee8474b3acb0fa04e6a74c0d5fc713f60`. It adds a sufficient hypothesis for arbitrary label-dependent core references, followed in §193 by a same-retained-reference residual partition and explicit limitations of absolute-reference grouping criteria. The arguments are ordinary finite-dimensional mathematics. Existing sections, numbering and source bytes are unchanged. Logarithms are natural, trace norms are full, and inverse powers act on their supports.
+
+**Physical pair and normalization.** Let $R=\mathbb C^2$, $\dim K=k\ge1$, $V=R\otimes K$, and let $A$ be a finite classical environment register. The actual states are
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\qquad
+\sigma=\bigoplus_j\beta_j\sigma_j,
+\qquad \operatorname{supp}\rho_j\subseteq\operatorname{supp}\sigma_j
+\quad(\alpha_j>0),
+\tag{192.1}
+$$
+
+where the conditional matrices are densities on $V$, and $\alpha,\beta$ are probability vectors. Remove zero-reference labels, which have zero source weight; henceforth $\beta_j>0$. Zero-source conditional states may be chosen on the corresponding reference supports. Write
+
+$$
+\begin{gathered}
+r=\sum_j\alpha_j\rho_j,\quad s=\sum_j\beta_j\sigma_j,
+\quad p_j=\operatorname{Tr}_K\rho_j,\quad q_j=\operatorname{Tr}_K\sigma_j,\\
+P=\operatorname{Tr}_K r,\quad Q=\operatorname{Tr}_K s,
+\quad L=Q^{-1/2}PQ^{-1/2},\\
+W_j=\sqrt{\sigma_j}(L\otimes I_K)\sqrt{\sigma_j},
+\quad Y=\bigoplus_j\beta_jW_j,\quad
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad e=\|\rho-Y\|_1.
+\end{gathered}
+\tag{192.2}
+$$
+
+These use the actual retained pair. In general $W_j$ is not a density: its trace is $t_j=\operatorname{Tr}(q_jL)$, and its physical return weight is $\gamma_j=\beta_jt_j$, with $\sum_j\gamma_j=1$. When $t_j>0$ the normalized return is $W_j/t_j$; when $t_j=0$, positivity gives $W_j=0$. Thus the physical residual is always $\alpha_j\rho_j-\beta_jW_j$. No lower bound on an eigenvalue of $Q$ or a joint reference is imposed. Restrict $R$ to $\operatorname{supp}Q$ when taking inverses; $P$ may be singular. The rank-two case is unrestricted within that support. At rank one the whole pair lies on one retained line, $Y=\sigma$, and Pinsker gives $e^2\le2\Delta$.
+
+**Physical grouping, completed decoder and reverse transitivity.** For a deterministic grouping $g:j\mapsto b$, the environment Kraus operators are $I_K\otimes|g(j)\rangle\langle j|$. Their adjoint products sum to $I_{KA}$. Therefore $M=\operatorname{id}_R\otimes T$ is CPTP and preserves the retained partial trace of every matrix, including matrices not diagonal in the label. Put
+
+$$
+S_j=\beta_j\sigma_j,\quad S_b=\sum_{j\in b}S_j,
+\quad X_b=\sum_{j\in b}\alpha_j\rho_j,
+\quad s_b=\operatorname{supp}S_b.
+\tag{192.3}
+$$
+
+The actual compressed pair is $\rho_T=\bigoplus_bX_b$, $\sigma_T=\bigoplus_bS_b$. With $s_T=\operatorname{supp}\sigma_T$, its completed ordinary reference decoder is
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-s_T)Z]\sigma.
+\tag{192.4}
+$$
+
+The first term is CP and has trace $\operatorname{Tr}(s_TZ)$; the reset is CP with the complementary trace. Thus this is a physical CPTP map even with singular references. On supported block-diagonal inputs its $j$ block is $U_jZ_bU_j^*$, where $U_j=\sqrt{S_j}S_b^{-1/2}$ and $\sum_{j\in b}U_j^*U_j=s_b$. Supportedness gives $\operatorname{supp}X_b\subseteq s_b$. The recomputed ordinary return is $Y_{T,b}=\sqrt{S_b}(L\otimes I_K)\sqrt{S_b}$. Since $\operatorname{supp}S_j\subseteq s_b$, cancellation gives
+
+$$
+U_jY_{T,b}U_j^*=\sqrt{S_j}(L\otimes I_K)\sqrt{S_j},
+\qquad \mathcal D_\sigma(Y_T)=Y.
+\tag{192.5}
+$$
+
+This is ordinary Petz transitivity on the actual reference supports. It needs no common $q_j$, no commutation with $L$, and no assertion that $MY=Y_T$.
+
+The entropy also remains the physical entropy. For $\alpha_b=\operatorname{Tr}X_b$, $\beta_b=\operatorname{Tr}S_b$, $\widehat\rho_b=X_b/\alpha_b$ on positive-source cells, and $\bar\sigma_b=S_b/\beta_b$, direct-sum logarithms and two data-processing inequalities give
+
+$$
+\Delta_T=D((\alpha_b)_b\Vert(\beta_b)_b)
++\sum_{b:\alpha_b>0}\alpha_bD(\widehat\rho_b\Vert\bar\sigma_b)-D(P\Vert Q),
+\qquad 0\le\Delta_T\le\Delta.
+\tag{192.6}
+$$
+
+No representative used to choose cells replaces these states.
+
+**引理 192.1 (Optimized common-commutant tilt).** Let $\mathcal A=\{X\in\mathcal B(V):[X,\sigma_j]=0\text{ for all }j\}$ and let $E_{\mathcal A}$ be its trace-preserving conditional expectation. Set
+
+$$
+r_0=E_{\mathcal A}(r),\qquad s_0=E_{\mathcal A}(s),\qquad
+B=s_0^{-1/2}r_0s_0^{-1/2},\qquad Z=\operatorname{supp}B.
+\tag{192.7}
+$$
+
+Then the block matrices $\Theta_j=B^{1/2}S_jB^{1/2}=BS_j$ form a density $\theta=\bigoplus_j\Theta_j$ supporting $\rho$, and
+
+$$
+\delta_{\mathcal A}:=D(\rho\Vert\theta)
+=D(\rho\Vert\sigma)-D(r_0\Vert s_0)
+=\Delta+D(P\Vert Q)-D(r_0\Vert s_0)\ge0.
+\tag{192.8}
+$$
+
+For every grouping, the completed decoders for $\theta$ and $\sigma$ agree on the actual grouped source. Moreover $D(r_0\Vert s_0)$ is the largest entropy subtraction available from a normalized positive common-commutant tilt of this form.
+
+*Proof.* The state $s$ commutes with $\mathcal A$. The bimodule property of the conditional expectation implies that $s_0$ is central in $\mathcal A$. In finite dimension, supportedness gives $r\le c s$ for some finite $c$, hence $r_0\le c s_0$. Thus $B\in\mathcal A$ is positive, commutes with $s_0$ and every $S_j$, and $Z=\operatorname{supp}r_0$. Since $I-Z\in\mathcal A$,
+
+$$
+\operatorname{Tr}[r(I-Z)]=\operatorname{Tr}[r_0(I-Z)]=0.
+$$
+
+Positivity puts $r$, and every positive-source conditional block, on $Z$. Also $\operatorname{Tr}(sB)=\operatorname{Tr}(s_0B)=\operatorname{Tr}r_0=1$, proving normalization of $\theta$. Each $S_j$ reduces $Z$, and $B$ is invertible on $Z$, so the source is supported on $\Theta_j$. Taking logarithms on these supports gives
+
+$$
+D(\rho\Vert\theta)=D(\rho\Vert\sigma)-\operatorname{Tr}(r\log B)
+=D(\rho\Vert\sigma)-\operatorname{Tr}(r_0\log B).
+$$
+
+Here $\log B$ is extended by zero off $Z$ and belongs to $\mathcal A$. Centrality of $s_0$ gives $\operatorname{Tr}(r_0\log B)=D(r_0\Vert s_0)$, proving (192.8).
+
+For a cell, $\Theta_b=\sum_{j\in b}\Theta_j=BS_b$. Commutation and supported functional calculus give the exact Kraus identity
+
+$$
+\sqrt{\Theta_j}\,\Theta_b^{-1/2}
+=\sqrt{S_j}\,S_b^{-1/2}Z.
+\tag{192.9}
+$$
+
+The actual source block $X_b$ lies in $Z\cap s_b=\operatorname{supp}(BS_b)$. Hence both reset terms vanish on $\rho_T$, and (192.9) gives $\mathcal D_\theta(\rho_T)=\mathcal D_\sigma(\rho_T)$. More generally they agree on every block-diagonal operator with $b$ block supported in $Z\cap s_b$. No agreement on arbitrary input states, or on their respective recomputed benchmarks, is needed.
+
+Finally let $G\in\mathcal A$ be positive, $\operatorname{Tr}(sG)=1$, with support containing that of $r$. Zero eigenvalues elsewhere are allowed. Then $s_0G$ is a density, it supports $r_0$, and
+
+$$
+D(r_0\Vert s_0G)=D(r_0\Vert s_0)-\operatorname{Tr}(r\log G)\ge0.
+\tag{192.10}
+$$
+
+Indeed $\operatorname{Tr}(sG)=\operatorname{Tr}(s_0G)$ and the logarithms commute with $s_0$; source-supported logarithms suffice. Equality is attained by $G=B$, since $s_0B=r_0$. The same construction applies to any unital matrix *-subalgebra of the common commutant; the full commutant allows every such tilt and attains the largest subtraction. This proves the stated optimum within common-commutant core tilts. $\square$
+
+**定理 192.2 (Finite grouping from the commutant entropy budget).** Fix $a,D_*>0$ and $C\ge0$. Every pair (192.1) satisfying
+
+$$
+0\le\Delta\le D_*,\qquad D(P\Vert Q)-D(r_0\Vert s_0)\le C\Delta
+\tag{192.11}
+$$
+
+admits a deterministic environmental grouping with
+
+$$
+q:=\|\rho-\mathcal D_\sigma(\rho_T)\|_1\le a\sqrt\Delta,
+\quad 0\le\Delta_T\le\Delta,\quad \mathcal D_\sigma(Y_T)=Y.
+\tag{192.12}
+$$
+
+Its environment dimension depends only on $a,D_*,C,k$, independently of all label counts, weights, supports and positive spectral minima. The difference on the left of (192.11) may be negative. No common retained reference or product decomposition of the conditional $\sigma_j$ is assumed.
+
+*Proof.* By Lemma 192.1, $0\le\delta_{\mathcal A}\le(1+C)\Delta$. Normalize each nonzero $\Theta_j$ as a conditional density, using $\widetilde\beta_j=\operatorname{Tr}\Theta_j$ as its label weight. Introduce an auxiliary retained qubit $R'$ in the same state $\omega=I_2/2$ in both hypotheses, and apply Theorem 190.1 to
+
+$$
+\widetilde\rho=\omega\otimes\rho,\qquad
+\widetilde\sigma=\omega\otimes\theta,
+\qquad K'=\mathbb C,\quad L'=V.
+\tag{192.13}
+$$
+
+The common retained/core factor in that theorem is $\omega$; its conditional remainder is exactly $D(\rho\Vert\theta)=\delta_{\mathcal A}$, since $Z$ in (190.2) becomes $\omega\otimes\theta$. Use tolerance $t=a/\sqrt{1+C}$ and cap $H=(1+C)D_*$. Its grouping leaves $V$ untouched and changes only the label. Consequently its physical Kraus operators factor as $I_R\otimes(I_K\otimes|g(j)\rangle\langle j|)$ for the genuine retained $R$. The auxiliary roots cancel from its ordinary decoder, and tensoring with $\omega$ preserves trace norms. Therefore it gives
+
+$$
+\|\rho-\mathcal D_\theta(\rho_T)\|_1
+\le t\sqrt{\delta_{\mathcal A}}\le a\sqrt\Delta.
+$$
+
+Labels with $\Theta_j=0$ have zero source weight and $ZS_j=0$; assign them to any existing cell. They do not change the tilted compressed reference, or the original compressed reference restricted to $Z$. Lemma 192.1 transfers the error bound to the actual $\mathcal D_\sigma$ on the actual $\rho_T$. Although $B$ may act on $R$, no tilt is implemented as a physical operation: it only selects the label partition. Equations (192.4)–(192.6) prove all remaining physical and entropy claims with the original reference.
+
+For an explicit sufficient bound, let $N_FN_S$ be (190.4) evaluated at tolerance $t$, cap $H$, $d=4k$, and $\ell=2k$. The physical environment dimension is at most
+
+$$
+k\min\{n,N_FN_S\}.
+\tag{192.14}
+$$
+
+Here $4k$ is the theorem's dimension of $R'\otimes L'$; the actual retained $R$ is removed from the environment dimension. At $\Delta=0$, (192.8) and (192.11) give $\delta_{\mathcal A}=0$ and $\rho=\theta$; one cell decodes exactly by (192.9). This includes singular joint matrices and singular $P$. $\square$
+
+**推论 192.3 (Retained-loss ratio and conditional strict-margin transfer).** The simpler hypothesis $D(P\Vert Q)\le C\Delta$ suffices, since $D(r_0\Vert s_0)\ge0$. It is also obtained by choosing only the scalar subalgebra, whose optimized tilt is $B=I$. The full commutant gives the strongest subtraction within the tilt class of Lemma 192.1.
+
+Fix $\eta>0$ and $0<a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. If an actual pair satisfying the budget hypothesis has $e^2>(6+\eta)\Delta>0$, then $e\le2$ implies $\Delta<2/3$. Apply Theorem 192.2 with $D_*=2/3$. Contractivity and reverse transitivity give $e_T:=\|\rho_T-Y_T\|_1\ge e-q>\sqrt{6+\eta/2}\sqrt\Delta>0$. Supported Petz equality for the compressed partial trace rules out $\Delta_T=0$. Hence
+
+$$
+0<\Delta_T\le\Delta,\qquad e_T^2/\Delta_T>6+\eta/2.
+\tag{192.15}
+$$
+
+This is a conditional implication. In particular, at fixed $a,D_*,k$, any sequence requiring unbounded grouping dimension cannot stay within a fixed finite upper bound on $[D(P\Vert Q)-D(r_0\Vert s_0)]/\Delta$ at positive loss. The theorem does not assert that this ratio bound is necessary for an individual successful grouping, or that any strict-margin seed exists.
+
+## 193. Same-Q residual compactness and exact obstructions to absolute-reference grouping
+
+The finite partition below applies to actual residuals at the loss scale. Its output alone is not a decoder estimate. Throughout, the pair and ordinary decoder are those of §192; additional hypotheses are stated where used.
+
+**True loss before and after label erasure.** For arbitrary $q_j$, first trace out $K$ while retaining the original label, then erase that label. Direct-sum logarithms give
+
+$$
+\begin{aligned}
+\Delta&=I+E,\\
+I&=\sum_j\alpha_j\bigl[D(\rho_j\Vert\sigma_j)-D(p_j\Vert q_j)\bigr]\ge0,\\
+E&=D(\alpha\Vert\beta)+\sum_j\alpha_jD(p_j\Vert q_j)-D(P\Vert Q)\ge0.
+\end{aligned}
+\tag{193.1}
+$$
+
+Both are actual data-processing defects, also for supported singular states. In particular $D(\alpha\Vert\beta)\le\Delta$ does not follow when the $q_j$ differ. For $K=\mathbb C$, take $\rho_j=\sigma_j=|j\rangle\langle j|$ on a retained qubit, $\alpha=(3/4,1/4)$ and $\beta=(1/2,1/2)$. Then $Q=I_2/2$, $\Delta=0$, $D(\alpha\Vert\beta)>0$, and the physical return weights are $\gamma=\alpha$. Replacing the two projectors by $\operatorname{diag}(1-\nu,\nu)$ and $\operatorname{diag}(\nu,1-\nu)$ gives faithful pairs with the same positive classical divergence and $\Delta\to0$. Thus faithfulness does not supply the missing likelihood budget. This does not conflict with the separate sufficient hypothesis of Theorem 192.2.
+
+**命题 193.1 (Finite partition of same-Q physical residuals).** Assume $q_j=Q$ for every reference label, with $Q>0$ on its actual rank-two retained support. Define the CPTP conditional return maps
+
+$$
+\mathcal R_j(x)=\sqrt{\sigma_j}(Q^{-1/2}xQ^{-1/2}\otimes I_K)\sqrt{\sigma_j},
+\quad F_j=\frac{\alpha_j\rho_j-\beta_j\mathcal R_j(P)}{\beta_j}.
+\tag{193.2}
+$$
+
+They are trace preserving because $\operatorname{Tr}_K\sigma_j=Q$; in particular each $\mathcal R_j(P)$ is a density. Fix $D_*,z>0$. For $0<\Delta\le D_*$ there are a partition and Hermitian representatives $f_b$ such that
+
+$$
+\sum_j\beta_j\|F_j-f_{g(j)}\|_1\le z\sqrt\Delta.
+\tag{193.3}
+$$
+
+One sufficient bound on its number of cells is
+
+$$
+\begin{gathered}
+C_0=8+2\sqrt2,\quad d=2k,\quad
+J=\max\{3,\exp(1+6\sqrt{D_*}/z)\},\quad U=3J(C_0+4)/z,\\
+N=1+\left\lceil(1+6U/z)^{d^2}\right\rceil.
+\end{gathered}
+\tag{193.4}
+$$
+
+This is independent of all spectral minima, probabilities, label counts and positive loss scales. Refinement preserves (193.3) with inherited representatives.
+
+*Proof.* Put $\ell_j=\alpha_j/\beta_j$, $\delta_j=D(\rho_j\Vert\sigma_j)-D(p_j\Vert Q)$, $c=D(\alpha\Vert\beta)$ and $\chi=\sum_j\alpha_jD(p_j\Vert P)$. Subtracting the retained logarithm gives the exact three-budget identity
+
+$$
+\Delta=\sum_j\alpha_j\delta_j+c+\chi.
+\tag{193.5}
+$$
+
+All terms are nonnegative. The supported retained-qubit estimate with constant $C_0$, conditional Pinsker, and the elementary convexity bound for $h(\ell)=\ell\log\ell-\ell+1$ give
+
+$$
+\|\rho_j-\mathcal R_j(p_j)\|_1^2\le C_0\delta_j,
+\quad \sum_j\alpha_j\|p_j-P\|_1^2\le2\chi,
+\quad (\ell-1)^2\le2Jh(\ell)\quad(0\le\ell\le J),
+\quad \sum_j\beta_jh(\ell_j)=c.
+$$
+
+The first inequality is the existing supported ordinary rank-at-most-two estimate, not a rotated recovery bound. For the third, $h''(\ell)=1/\ell\ge1/J$ on $(0,J]$, with $h(1)=h'(1)=0$; the endpoint follows by continuity. Contractivity of $\mathcal R_j$ gives
+
+$$
+\|F_j\|_1\le|\ell_j-1|
++\ell_j\|\rho_j-\mathcal R_j(p_j)\|_1
++\ell_j\|p_j-P\|_1.
+$$
+
+On $\ell_j\le J$, Minkowski in scalar $L^2(\beta)$ and $\ell_j^2\le J\ell_j$ bound its second-moment square root by $\sqrt{2Jc}+\sqrt{JC_0\sum_j\alpha_j\delta_j}+\sqrt{2J\chi}$. Cauchy–Schwarz in the three budgets proves
+
+$$
+\sum_{\ell_j\le J}\beta_j\|F_j\|_1^2\le J(C_0+4)\Delta.
+\tag{193.6}
+$$
+
+For $\ell>J$, $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell)\ge(\log J-1)(\ell-1)$. Replacing this tail by zero costs at most $2\Delta/(\log J-1)\le z\sqrt\Delta/3$. Among $\ell_j\le J$, the part with $\|F_j\|_1>U\sqrt\Delta$ costs at most $J(C_0+4)\sqrt\Delta/U=z\sqrt\Delta/3$ by (193.6). The remaining $F_j/\sqrt\Delta$ lie in the radius-$U$ trace-norm ball in the real $d^2$-dimensional Hermitian space. A maximal $z/3$-separated set covers it with at most $(1+6U/z)^{d^2}$ centers: the disjoint radius-$z/6$ balls about its centers lie in the radius-$(U+z/6)$ ball, so volume comparison proves the bound. Nearest-center assignment costs at most $z\sqrt\Delta/3$. Combining the two tails into one zero-representative cell proves the result.
+
+At $\Delta=0$, (193.5) gives $\alpha=\beta$, $p_j=P$ and $\rho_j=\mathcal R_j(p_j)$ on every positive-source label, so $F_j=0$. Any physical grouping then decodes exactly, either directly from (192.5) or from $\Delta_T=0$ and supported equality. Zero-source terms in the budgets vanish; singular joint states and singular $P$ require no limiting argument. $\square$
+
+**The exact additional decoder test.** For a cell write $\lambda_j=\beta_j/\beta_b$, $\bar\sigma_b=\sum_{j\in b}\lambda_j\sigma_j$, $A_j=\sqrt{\sigma_j}\bar\sigma_b^{-1/2}$, $H_j=\beta_jF_j$ and $H_b=\sum_{j\in b}H_j$. Set $B_b=(MY)_b-Y_{T,b}$. Then $\rho_{T,b}-Y_{T,b}=H_b+B_b$, and (192.5) gives the exact source error
+
+$$
+q=\sum_j\|H_j-\lambda_jA_j(H_b+B_b)A_j^*\|_1.
+\tag{193.7}
+$$
+
+The partition (193.3) gives $\sum_j\|H_j-\lambda_jH_b\|_1\le2z\sqrt\Delta$: insert the representative in each cell and then its $\beta$-weighted mean. It does not control the conjugations or remove $B_b$.
+
+For precision, choose $\Pi_b\le\operatorname{supp}\bar\sigma_b$, set $G_b=\Pi_bH_b\Pi_b$ and $E_b=H_b-G_b$, and suppose $\|(A_j-I)\Pi_b\|\le u$ on each cell. Hölder gives $\|A_jG_bA_j^*-G_b\|_1\le(2+u)u\|G_b\|_1$. The weighted identity $\sum_{j\in b}\lambda_jA_j^*A_j=\operatorname{supp}\bar\sigma_b$ gives
+
+$$
+\sum_{j\in b}\lambda_j\|A_jE_bA_j^*\|_1\le\|E_b\|_1.
+$$
+
+Indeed the map to the decoded direct sum is CPTP on this support; individual $A_j$ need not be contractions. Its scalar-weighted copies cost another $\|E_b\|_1$. The actual qubit bound gives $\sum_b\|G_b\|_1\le e\le\sqrt{C_0\Delta}$. Hence
+
+$$
+q\le[2z+(2+u)u\sqrt{C_0}]\sqrt\Delta
++2\sum_b\|E_b\|_1+\|\mathcal D_\sigma(B)\|_1,
+\qquad \|\mathcal D_\sigma(B)\|_1\le\sum_b\|B_b\|_1.
+\tag{193.8}
+$$
+
+Thus residual compactness is one ingredient; a bounded refinement must also control decoded reference action and benchmark drift. Theorem 192.2 supplies a different sufficient route under its stated entropy budget.
+
+**命题 193.2 (Exact absolute-reference obstruction and its scope).** Fix $0<c<1/2$, $0<s<1$, $w=1-s$, and let $K=\mathbb C^2$, $\alpha=\beta=(1/2,1/2)$. Put $X=\operatorname{diag}(1,-1)$ on $K$, $\tau_0=I_2/2$, $\tau_\pm=\tau_0\pm cX$. For $0<\epsilon<1/2-c$ and $0<\nu<1$, take
+
+$$
+\begin{aligned}
+\sigma_\pm&=(1-\nu)|0\rangle\langle0|\otimes\tau_0
++\nu|1\rangle\langle1|\otimes\tau_\pm,\\
+\rho_\pm&=s|0\rangle\langle0|\otimes\tau_0
++w|1\rangle\langle1|\otimes(\tau_\pm+\epsilon X).
+\end{aligned}
+\tag{193.9}
+$$
+
+All matrices are faithful, $q_\pm=Q_\nu=\operatorname{diag}(1-\nu,\nu)$ has actual rank two, and $p_\pm=P_s=\operatorname{diag}(s,w)$. Direct diagonal root multiplication gives
+
+$$
+W_\pm=s|0\rangle\langle0|\otimes\tau_0+w|1\rangle\langle1|\otimes\tau_\pm,
+\quad F_+=F_-=w\epsilon|1\rangle\langle1|\otimes X,
+\quad \|\sigma_+-\sigma_-\|_1=4c\nu.
+\tag{193.10}
+$$
+
+Group both labels. The actual mean reference is $Q_\nu\otimes\tau_0$, the grouped source is $s|0\rangle\langle0|\otimes\tau_0+w|1\rangle\langle1|\otimes(\tau_0+\epsilon X)$, and $Y_T=MY=P_s\otimes\tau_0$. Thus $B=0$ and the residual partition has zero error with one cell. On the rare retained block the actual decoder's conditional output is
+
+$$
+\sqrt{\tau_\pm}\tau_0^{-1/2}(\tau_0+\epsilon X)\tau_0^{-1/2}\sqrt{\tau_\pm}
+=\tau_\pm+2\epsilon\tau_\pm X.
+$$
+
+Its difference from $\tau_\pm+\epsilon X$ is $\pm2c\epsilon I_2$. Including both physical label weights and the rare source weight proves the exact formula $q=4cw\epsilon$. The actual loss is
+
+$$
+\Delta=\frac w2\left[D(\tau_++\epsilon X\Vert\tau_+)
++D(\tau_-+\epsilon X\Vert\tau_-)\right],
+\qquad \frac{\Delta}{\epsilon^2}\longrightarrow\frac{w}{2(1/4-c^2)}.
+\tag{193.11}
+$$
+
+For the limit, write $h_p(t)=D(\operatorname{diag}(p+t,1-p-t)\Vert\operatorname{diag}(p,1-p))$. Then $h_p(0)=h_p'(0)=0$ and $h_p''(t)=1/[(p+t)(1-p-t)]$, so Taylor's integral formula proves (193.11) for $p=1/2\pm c$. In particular
+
+$$
+\frac q{\sqrt\Delta}\longrightarrow4c\sqrt{2w(1/4-c^2)}.
+\tag{193.12}
+$$
+
+At $c=s=1/4$, $\Delta/\epsilon^2\to2$, $q/\sqrt\Delta\to3/(4\sqrt2)$, and $q^2/\Delta\to9/32$. Taking $\nu=\epsilon^4$ makes the reference difference $o(\Delta)$, while the one-cell decoder error is not $o(\sqrt\Delta)$.
+
+There is also a density-level map obstruction. Replace both conditional references by their mean, obtaining $\widetilde\sigma$ and its decoder for the same grouping. Then
+
+$$
+\|\sigma-\widetilde\sigma\|_1=2c\nu,\qquad
+\|\mathcal D_\sigma(Y_T)-\mathcal D_{\widetilde\sigma}(Y_T)\|_1=2cw.
+\tag{193.13}
+$$
+
+For the actual compressed trace-zero residual $H_b=w\epsilon|1\rangle\langle1|\otimes X$, the decoder difference is exactly $4cw\epsilon=2c\|H_b\|_1$. These identities follow from the same diagonal decoder formula. They exhibit failure of uniform absolute-reference decoder continuity on densities, and failure of arbitrarily small loss-scale coefficients on these actual residuals.
+
+The scope is exactly the criterion that merges these two labels on the strength of absolute reference closeness and residual agreement. A partition may keep them separate; that uses environment dimension four and decodes exactly. No impossibility of an adaptive bounded grouping follows. The relative-order discrepancy on the rare block is $2c$, independent of $\nu$. All source and return matrices here commute, $\Delta=D(\rho\Vert Y)$, and Pinsker bounds the score by two. More precisely $e=2w\epsilon$ and $e^2/\Delta\to8w(1/4-c^2)=9/8$ at $c=s=1/4$. These are the exact witness limits. $\square$
+
+**A full-core spectral cutoff cannot replace the separated cutoff in §190.** This already fails with one label. Take $\sigma=Q_\nu\otimes\tau_0$ and $\rho=P_s\otimes(\tau_0+\epsilon X)$. Then $Y=P_s\otimes\tau_0$, $H=P_s\otimes\epsilon X$, and $\Delta=h_{1/2}(\epsilon)=2\epsilon^2+O(\epsilon^4)$, independently of $\nu$. For $\nu/2<\gamma<(1-\nu)/2$, the projection $\Pi=\mathbf1_{\sigma>\gamma}$ equals $|0\rangle\langle0|\otimes I_K$, so
+
+$$
+\|H-\Pi H\Pi\|_1=2w\epsilon,\qquad
+\frac{\|H-\Pi H\Pi\|_1}{\sqrt\Delta}\longrightarrow\sqrt2\,w.
+\tag{193.14}
+$$
+
+At $s=1/4$ the squared limit is $9/8$. One can choose $\nu$ below any proposed small cutoff. This disproves an arbitrarily small loss-scale coefficient from cutting the full reference spectrum. Section 190 cuts its separated auxiliary factor and budgets an actual relative-entropy remainder; it does not assert the false full-core statement. With one label the identity grouping is exact, so (193.14) is not a compression obstruction.
+
+**Same Q still permits nonzero benchmark drift.** Let $Z_R,X_R,Z_K$ be Pauli matrices, $0<a,b<1$, and take equal source/reference label weights with
+
+$$
+\sigma_\pm=(I_4\pm aZ_R\otimes Z_K)/4,\qquad
+\rho_+=\rho_-=(I_4+bX_R\otimes I_K)/4.
+$$
+
+Here $q_j=Q=I_2/2$, $P=(I_2+bX_R)/2$, and $v=\sqrt{1-a^2}$. For the one-cell grouping, multiplication of the diagonal roots gives
+
+$$
+MY=(I_4+bvX_R\otimes I_K)/4,\quad
+Y_T=(I_4+bX_R\otimes I_K)/4,\quad
+\|MY-Y_T\|_1=b(1-v)>0.
+\tag{193.15}
+$$
+
+Reverse transport (192.5) still holds. The logarithm $\log\sigma_\pm$ has scalar part $-\log4+\tfrac12\log(1-a^2)$ and a multiple of $Z_R\otimes Z_K$, whose source expectation vanishes. Also $D(\rho_j\Vert I_4/4)=D(P\Vert I_2/2)$. Hence $\Delta=-\tfrac12\log(1-a^2)$. Anticommutation gives $e^2=a^2+b^2(1-v)^2$. At $a=3/5,b=1/4$, the drift is $1/20$ and $e^2=29/80$. The score is below six, since $\Delta>a^2/2$ and $e^2<3a^2$. This faithful fixture verifies why the $B_b$ term in (193.7) must be retained.
+
+**引理 193.3 (Optional linear same-support relative-order estimate).** On a support of dimension $m\le d$, suppose $(1-\varepsilon)S\le T\le(1+\varepsilon)S$, $0<\varepsilon<1$, with $S$ positive definite there. Then
+
+$$
+\|\sqrt T\,S^{-1/2}-I\|\le v_d(\varepsilon),\qquad
+v_d(\varepsilon)=\frac{\sqrt d\,\varepsilon\sqrt{1+\varepsilon}}{1-\varepsilon}.
+\tag{193.16}
+$$
+
+*Proof.* Interpolate $S_t=S+t(T-S)$ and set $C_t=S_t^{-1/2}(T-S)S_t^{-1/2}$. The order assumptions imply $\|C_t\|\le\varepsilon/(1-t\varepsilon)$. The derivative $U_t=(d/dt)\sqrt{S_t}$ solves $\sqrt{S_t}U_t+U_t\sqrt{S_t}=T-S$. In an eigenbasis of $S_t$, with eigenvalues $\lambda_i>0$,
+
+$$
+(U_tS_t^{-1/2})_{ij}
+=\frac{\sqrt{\lambda_i}}{\sqrt{\lambda_i}+\sqrt{\lambda_j}}(C_t)_{ij}.
+$$
+
+Thus $\|U_tS_t^{-1/2}\|\le\|U_tS_t^{-1/2}\|_F\le\|C_t\|_F\le\sqrt d\,\varepsilon/(1-t\varepsilon)$. Also $\|\sqrt{S_t}S^{-1/2}\|\le\sqrt{1+t\varepsilon}$. Integrating $U_tS^{-1/2}=(U_tS_t^{-1/2})(\sqrt{S_t}S^{-1/2})$ proves (193.16). All operations stay on the common support; no positive spectral floor is used. $\square$
+
+For a reference cell satisfying $(1-\varepsilon)\bar\sigma_b\le\sigma_j\le(1+\varepsilon)\bar\sigma_b$, the supports coincide and $\|A_j\|\le\sqrt{1+\varepsilon}$. Therefore, for every supported Hermitian $X$,
+
+$$
+\sum_{j\in b}\lambda_j\|A_jXA_j^*-X\|_1
+\le g_d(\varepsilon)\|X\|_1,\qquad
+g_d(\varepsilon)=(1+\sqrt{1+\varepsilon})v_d(\varepsilon)=O_d(\varepsilon).
+\tag{193.17}
+$$
+
+Insert $A_j-I$ in the two conjugation factors and use Hölder to prove this bound. In (193.8) it removes the spectral tails and replaces $(2+u)u$ by $g_{2k}(\varepsilon)$, while retaining $\|\mathcal D_\sigma(B)\|_1$. It supplies no finite uniform relative-order cover of arbitrary references: even $\operatorname{diag}(t,1-t)$ as $t\downarrow0$ escapes any finite cover by fixed multiplicative neighborhoods of densities. A center with a kernel cannot cover a faithful state under two-sided relative order, while finitely many faithful centers have a positive minimum eigenvalue. Nor does (193.16) control the change of a decoder on a benchmark density merely by controlling its action on a small residual. These are separate requirements.
+
+**Sources, proof scope and handoff.** The positive theorem uses the latest owner argument in `owner-marginal-loss-comparability.txt`, including the optimized common-commutant tilt and equality of the two decoders on the actual grouped source. The same-Q partition and fixtures derive from `proof.txt`; the present text gives their proofs and exact scope rather than reproducing its working log. The inspected input SHA-256 values are respectively `4280bc6ab8d7a3ec2625615eaf14450c342d4e7acb1c3b711f7517fa096c1a62` and `45ebb0c430a350cbc40609776dc6436b8cf6bcabddc89b18312aeb93963aca28`. Theorem 190.1 is reused at the dev pin above; Continuation II there has 4,267 lines and ends in §191 and the append anchor. The retained-qubit constant in Proposition 193.1 is the existing supported ordinary estimate used in §168, also identified by the working proof at native pin `cc79bb363f1a6fb35ea597aa419415430412049b`; no new compilation is asserted. Other ingredients are Umegaki data processing, supported ordinary Petz equality, Pinsker, finite-dimensional conditional expectations, normed-space packing and the displayed matrix calculus. This is a repository-derived continuation with no literature-priority claim.
+
+The supplied exact rational replay was run with `python3 -B ../exact_test.py` and passed its fixtures and rational entropy-limit bounds, including (193.12)–(193.15), singular conditional supports and a pure retained source. That finite replay is not a proof of the uniform theorems. The proofs of those theorems are given above with the stated reuse of Theorem 190.1 and the retained-qubit estimate. The independent audit `petz-same-q-relative-order-01a1da1d`, attempt 1, returned APPROVE for the same-Q partition, fixtures, retained-loss-ratio theorem and linear estimate, with their stated scopes. A separate focused review of Lemma 192.1 returned PASS, including singular tilts, zero tilted labels, actual-source decoder equality and the optimum within common-commutant tilts. These are ordinary-mathematical reviews; no new Lean verification is asserted.
+
+The commutant-budget condition is sufficient, while the unrestricted bounded-core CQ grouping problem outside that condition remains outstanding. General coherent labels, unrestricted quantum environments, and the sharp ordinary finite-displacement assertion $C(2)=6$ remain outside this delivery. No score-above-six example or collective statistical-equivalence result is supplied. This appendix publishes the reviewed ordinary-mathematical results; the working inputs and pre-existing source bytes are preserved.
+
+## 追加锚（本行以下为增补区）

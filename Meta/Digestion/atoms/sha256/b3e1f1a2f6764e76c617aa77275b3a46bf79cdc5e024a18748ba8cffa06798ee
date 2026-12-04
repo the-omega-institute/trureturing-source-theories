@@ -1,0 +1,86 @@
+**命题 193.2 (Exact absolute-reference obstruction and its scope).** Fix $0<c<1/2$, $0<s<1$, $w=1-s$, and let $K=\mathbb C^2$, $\alpha=\beta=(1/2,1/2)$. Put $X=\operatorname{diag}(1,-1)$ on $K$, $\tau_0=I_2/2$, $\tau_\pm=\tau_0\pm cX$. For $0<\epsilon<1/2-c$ and $0<\nu<1$, take
+
+$$
+\begin{aligned}
+\sigma_\pm&=(1-\nu)|0\rangle\langle0|\otimes\tau_0
++\nu|1\rangle\langle1|\otimes\tau_\pm,\\
+\rho_\pm&=s|0\rangle\langle0|\otimes\tau_0
++w|1\rangle\langle1|\otimes(\tau_\pm+\epsilon X).
+\end{aligned}
+\tag{193.9}
+$$
+
+All matrices are faithful, $q_\pm=Q_\nu=\operatorname{diag}(1-\nu,\nu)$ has actual rank two, and $p_\pm=P_s=\operatorname{diag}(s,w)$. Direct diagonal root multiplication gives
+
+$$
+W_\pm=s|0\rangle\langle0|\otimes\tau_0+w|1\rangle\langle1|\otimes\tau_\pm,
+\quad F_+=F_-=w\epsilon|1\rangle\langle1|\otimes X,
+\quad \|\sigma_+-\sigma_-\|_1=4c\nu.
+\tag{193.10}
+$$
+
+Group both labels. The actual mean reference is $Q_\nu\otimes\tau_0$, the grouped source is $s|0\rangle\langle0|\otimes\tau_0+w|1\rangle\langle1|\otimes(\tau_0+\epsilon X)$, and $Y_T=MY=P_s\otimes\tau_0$. Thus $B=0$ and the residual partition has zero error with one cell. On the rare retained block the actual decoder's conditional output is
+
+$$
+\sqrt{\tau_\pm}\tau_0^{-1/2}(\tau_0+\epsilon X)\tau_0^{-1/2}\sqrt{\tau_\pm}
+=\tau_\pm+2\epsilon\tau_\pm X.
+$$
+
+Its difference from $\tau_\pm+\epsilon X$ is $\pm2c\epsilon I_2$. Including both physical label weights and the rare source weight proves the exact formula $q=4cw\epsilon$. The actual loss is
+
+$$
+\Delta=\frac w2\left[D(\tau_++\epsilon X\Vert\tau_+)
++D(\tau_-+\epsilon X\Vert\tau_-)\right],
+\qquad \frac{\Delta}{\epsilon^2}\longrightarrow\frac{w}{2(1/4-c^2)}.
+\tag{193.11}
+$$
+
+For the limit, write $h_p(t)=D(\operatorname{diag}(p+t,1-p-t)\Vert\operatorname{diag}(p,1-p))$. Then $h_p(0)=h_p'(0)=0$ and $h_p''(t)=1/[(p+t)(1-p-t)]$, so Taylor's integral formula proves (193.11) for $p=1/2\pm c$. In particular
+
+$$
+\frac q{\sqrt\Delta}\longrightarrow4c\sqrt{2w(1/4-c^2)}.
+\tag{193.12}
+$$
+
+At $c=s=1/4$, $\Delta/\epsilon^2\to2$, $q/\sqrt\Delta\to3/(4\sqrt2)$, and $q^2/\Delta\to9/32$. Taking $\nu=\epsilon^4$ makes the reference difference $o(\Delta)$, while the one-cell decoder error is not $o(\sqrt\Delta)$.
+
+There is also a density-level map obstruction. Replace both conditional references by their mean, obtaining $\widetilde\sigma$ and its decoder for the same grouping. Then
+
+$$
+\|\sigma-\widetilde\sigma\|_1=2c\nu,\qquad
+\|\mathcal D_\sigma(Y_T)-\mathcal D_{\widetilde\sigma}(Y_T)\|_1=2cw.
+\tag{193.13}
+$$
+
+For the actual compressed trace-zero residual $H_b=w\epsilon|1\rangle\langle1|\otimes X$, the decoder difference is exactly $4cw\epsilon=2c\|H_b\|_1$. These identities follow from the same diagonal decoder formula. They exhibit failure of uniform absolute-reference decoder continuity on densities, and failure of arbitrarily small loss-scale coefficients on these actual residuals.
+
+The scope is exactly the criterion that merges these two labels on the strength of absolute reference closeness and residual agreement. A partition may keep them separate; that uses environment dimension four and decodes exactly. No impossibility of an adaptive bounded grouping follows. The relative-order discrepancy on the rare block is $2c$, independent of $\nu$. All source and return matrices here commute, $\Delta=D(\rho\Vert Y)$, and Pinsker bounds the score by two. More precisely $e=2w\epsilon$ and $e^2/\Delta\to8w(1/4-c^2)=9/8$ at $c=s=1/4$. These are the exact witness limits. $\square$
+
+**A full-core spectral cutoff cannot replace the separated cutoff in §190.** This already fails with one label. Take $\sigma=Q_\nu\otimes\tau_0$ and $\rho=P_s\otimes(\tau_0+\epsilon X)$. Then $Y=P_s\otimes\tau_0$, $H=P_s\otimes\epsilon X$, and $\Delta=h_{1/2}(\epsilon)=2\epsilon^2+O(\epsilon^4)$, independently of $\nu$. For $\nu/2<\gamma<(1-\nu)/2$, the projection $\Pi=\mathbf1_{\sigma>\gamma}$ equals $|0\rangle\langle0|\otimes I_K$, so
+
+$$
+\|H-\Pi H\Pi\|_1=2w\epsilon,\qquad
+\frac{\|H-\Pi H\Pi\|_1}{\sqrt\Delta}\longrightarrow\sqrt2\,w.
+\tag{193.14}
+$$
+
+At $s=1/4$ the squared limit is $9/8$. One can choose $\nu$ below any proposed small cutoff. This disproves an arbitrarily small loss-scale coefficient from cutting the full reference spectrum. Section 190 cuts its separated auxiliary factor and budgets an actual relative-entropy remainder; it does not assert the false full-core statement. With one label the identity grouping is exact, so (193.14) is not a compression obstruction.
+
+**Same Q still permits nonzero benchmark drift.** Let $Z_R,X_R,Z_K$ be Pauli matrices, $0<a,b<1$, and take equal source/reference label weights with
+
+$$
+\sigma_\pm=(I_4\pm aZ_R\otimes Z_K)/4,\qquad
+\rho_+=\rho_-=(I_4+bX_R\otimes I_K)/4.
+$$
+
+Here $q_j=Q=I_2/2$, $P=(I_2+bX_R)/2$, and $v=\sqrt{1-a^2}$. For the one-cell grouping, multiplication of the diagonal roots gives
+
+$$
+MY=(I_4+bvX_R\otimes I_K)/4,\quad
+Y_T=(I_4+bX_R\otimes I_K)/4,\quad
+\|MY-Y_T\|_1=b(1-v)>0.
+\tag{193.15}
+$$
+
+Reverse transport (192.5) still holds. The logarithm $\log\sigma_\pm$ has scalar part $-\log4+\tfrac12\log(1-a^2)$ and a multiple of $Z_R\otimes Z_K$, whose source expectation vanishes. Also $D(\rho_j\Vert I_4/4)=D(P\Vert I_2/2)$. Hence $\Delta=-\tfrac12\log(1-a^2)$. Anticommutation gives $e^2=a^2+b^2(1-v)^2$. At $a=3/5,b=1/4$, the drift is $1/20$ and $e^2=29/80$. The score is below six, since $\Delta>a^2/2$ and $e^2<3a^2$. This faithful fixture verifies why the $B_b$ term in (193.7) must be retained.
+

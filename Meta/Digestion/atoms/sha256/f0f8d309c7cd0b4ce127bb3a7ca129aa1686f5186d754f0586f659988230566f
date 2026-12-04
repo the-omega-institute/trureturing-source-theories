@@ -1,0 +1,38 @@
+**Physical grouping, completed decoder and reverse transitivity.** For a deterministic grouping $g:j\mapsto b$, the environment Kraus operators are $I_K\otimes|g(j)\rangle\langle j|$. Their adjoint products sum to $I_{KA}$. Therefore $M=\operatorname{id}_R\otimes T$ is CPTP and preserves the retained partial trace of every matrix, including matrices not diagonal in the label. Put
+
+$$
+S_j=\beta_j\sigma_j,\quad S_b=\sum_{j\in b}S_j,
+\quad X_b=\sum_{j\in b}\alpha_j\rho_j,
+\quad s_b=\operatorname{supp}S_b.
+\tag{192.3}
+$$
+
+The actual compressed pair is $\rho_T=\bigoplus_bX_b$, $\sigma_T=\bigoplus_bS_b$. With $s_T=\operatorname{supp}\sigma_T$, its completed ordinary reference decoder is
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-s_T)Z]\sigma.
+\tag{192.4}
+$$
+
+The first term is CP and has trace $\operatorname{Tr}(s_TZ)$; the reset is CP with the complementary trace. Thus this is a physical CPTP map even with singular references. On supported block-diagonal inputs its $j$ block is $U_jZ_bU_j^*$, where $U_j=\sqrt{S_j}S_b^{-1/2}$ and $\sum_{j\in b}U_j^*U_j=s_b$. Supportedness gives $\operatorname{supp}X_b\subseteq s_b$. The recomputed ordinary return is $Y_{T,b}=\sqrt{S_b}(L\otimes I_K)\sqrt{S_b}$. Since $\operatorname{supp}S_j\subseteq s_b$, cancellation gives
+
+$$
+U_jY_{T,b}U_j^*=\sqrt{S_j}(L\otimes I_K)\sqrt{S_j},
+\qquad \mathcal D_\sigma(Y_T)=Y.
+\tag{192.5}
+$$
+
+This is ordinary Petz transitivity on the actual reference supports. It needs no common $q_j$, no commutation with $L$, and no assertion that $MY=Y_T$.
+
+The entropy also remains the physical entropy. For $\alpha_b=\operatorname{Tr}X_b$, $\beta_b=\operatorname{Tr}S_b$, $\widehat\rho_b=X_b/\alpha_b$ on positive-source cells, and $\bar\sigma_b=S_b/\beta_b$, direct-sum logarithms and two data-processing inequalities give
+
+$$
+\Delta_T=D((\alpha_b)_b\Vert(\beta_b)_b)
++\sum_{b:\alpha_b>0}\alpha_bD(\widehat\rho_b\Vert\bar\sigma_b)-D(P\Vert Q),
+\qquad 0\le\Delta_T\le\Delta.
+\tag{192.6}
+$$
+
+No representative used to choose cells replaces these states.
+

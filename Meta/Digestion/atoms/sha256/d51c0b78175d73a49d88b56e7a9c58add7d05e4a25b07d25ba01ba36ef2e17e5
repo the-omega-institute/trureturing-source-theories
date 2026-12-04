@@ -1,0 +1,28 @@
+**引理 193.3 (Optional linear same-support relative-order estimate).** On a support of dimension $m\le d$, suppose $(1-\varepsilon)S\le T\le(1+\varepsilon)S$, $0<\varepsilon<1$, with $S$ positive definite there. Then
+
+$$
+\|\sqrt T\,S^{-1/2}-I\|\le v_d(\varepsilon),\qquad
+v_d(\varepsilon)=\frac{\sqrt d\,\varepsilon\sqrt{1+\varepsilon}}{1-\varepsilon}.
+\tag{193.16}
+$$
+
+*Proof.* Interpolate $S_t=S+t(T-S)$ and set $C_t=S_t^{-1/2}(T-S)S_t^{-1/2}$. The order assumptions imply $\|C_t\|\le\varepsilon/(1-t\varepsilon)$. The derivative $U_t=(d/dt)\sqrt{S_t}$ solves $\sqrt{S_t}U_t+U_t\sqrt{S_t}=T-S$. In an eigenbasis of $S_t$, with eigenvalues $\lambda_i>0$,
+
+$$
+(U_tS_t^{-1/2})_{ij}
+=\frac{\sqrt{\lambda_i}}{\sqrt{\lambda_i}+\sqrt{\lambda_j}}(C_t)_{ij}.
+$$
+
+Thus $\|U_tS_t^{-1/2}\|\le\|U_tS_t^{-1/2}\|_F\le\|C_t\|_F\le\sqrt d\,\varepsilon/(1-t\varepsilon)$. Also $\|\sqrt{S_t}S^{-1/2}\|\le\sqrt{1+t\varepsilon}$. Integrating $U_tS^{-1/2}=(U_tS_t^{-1/2})(\sqrt{S_t}S^{-1/2})$ proves (193.16). All operations stay on the common support; no positive spectral floor is used. $\square$
+
+For a reference cell satisfying $(1-\varepsilon)\bar\sigma_b\le\sigma_j\le(1+\varepsilon)\bar\sigma_b$, the supports coincide and $\|A_j\|\le\sqrt{1+\varepsilon}$. Therefore, for every supported Hermitian $X$,
+
+$$
+\sum_{j\in b}\lambda_j\|A_jXA_j^*-X\|_1
+\le g_d(\varepsilon)\|X\|_1,\qquad
+g_d(\varepsilon)=(1+\sqrt{1+\varepsilon})v_d(\varepsilon)=O_d(\varepsilon).
+\tag{193.17}
+$$
+
+Insert $A_j-I$ in the two conjugation factors and use Hölder to prove this bound. In (193.8) it removes the spectral tails and replaces $(2+u)u$ by $g_{2k}(\varepsilon)$, while retaining $\|\mathcal D_\sigma(B)\|_1$. It supplies no finite uniform relative-order cover of arbitrary references: even $\operatorname{diag}(t,1-t)$ as $t\downarrow0$ escapes any finite cover by fixed multiplicative neighborhoods of densities. A center with a kernel cannot cover a faithful state under two-sided relative order, while finitely many faithful centers have a positive minimum eigenvalue. Nor does (193.16) control the change of a decoder on a benchmark density merely by controlling its action on a small residual. These are separate requirements.
+

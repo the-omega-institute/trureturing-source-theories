@@ -1,0 +1,26 @@
+**The exact additional decoder test.** For a cell write $\lambda_j=\beta_j/\beta_b$, $\bar\sigma_b=\sum_{j\in b}\lambda_j\sigma_j$, $A_j=\sqrt{\sigma_j}\bar\sigma_b^{-1/2}$, $H_j=\beta_jF_j$ and $H_b=\sum_{j\in b}H_j$. Set $B_b=(MY)_b-Y_{T,b}$. Then $\rho_{T,b}-Y_{T,b}=H_b+B_b$, and (192.5) gives the exact source error
+
+$$
+q=\sum_j\|H_j-\lambda_jA_j(H_b+B_b)A_j^*\|_1.
+\tag{193.7}
+$$
+
+The partition (193.3) gives $\sum_j\|H_j-\lambda_jH_b\|_1\le2z\sqrt\Delta$: insert the representative in each cell and then its $\beta$-weighted mean. It does not control the conjugations or remove $B_b$.
+
+For precision, choose $\Pi_b\le\operatorname{supp}\bar\sigma_b$, set $G_b=\Pi_bH_b\Pi_b$ and $E_b=H_b-G_b$, and suppose $\|(A_j-I)\Pi_b\|\le u$ on each cell. Hölder gives $\|A_jG_bA_j^*-G_b\|_1\le(2+u)u\|G_b\|_1$. The weighted identity $\sum_{j\in b}\lambda_jA_j^*A_j=\operatorname{supp}\bar\sigma_b$ gives
+
+$$
+\sum_{j\in b}\lambda_j\|A_jE_bA_j^*\|_1\le\|E_b\|_1.
+$$
+
+Indeed the map to the decoded direct sum is CPTP on this support; individual $A_j$ need not be contractions. Its scalar-weighted copies cost another $\|E_b\|_1$. The actual qubit bound gives $\sum_b\|G_b\|_1\le e\le\sqrt{C_0\Delta}$. Hence
+
+$$
+q\le[2z+(2+u)u\sqrt{C_0}]\sqrt\Delta
++2\sum_b\|E_b\|_1+\|\mathcal D_\sigma(B)\|_1,
+\qquad \|\mathcal D_\sigma(B)\|_1\le\sum_b\|B_b\|_1.
+\tag{193.8}
+$$
+
+Thus residual compactness is one ingredient; a bounded refinement must also control decoded reference action and benchmark drift. Theorem 192.2 supplies a different sufficient route under its stated entropy budget.
+

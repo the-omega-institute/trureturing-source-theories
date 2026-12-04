@@ -1,0 +1,10 @@
+**A full-core spectral cutoff cannot replace the separated cutoff in §190.** This already fails with one label. Take $\sigma=Q_\nu\otimes\tau_0$ and $\rho=P_s\otimes(\tau_0+\epsilon X)$. Then $Y=P_s\otimes\tau_0$, $H=P_s\otimes\epsilon X$, and $\Delta=h_{1/2}(\epsilon)=2\epsilon^2+O(\epsilon^4)$, independently of $\nu$. For $\nu/2<\gamma<(1-\nu)/2$, the projection $\Pi=\mathbf1_{\sigma>\gamma}$ equals $|0\rangle\langle0|\otimes I_K$, so
+
+$$
+\|H-\Pi H\Pi\|_1=2w\epsilon,\qquad
+\frac{\|H-\Pi H\Pi\|_1}{\sqrt\Delta}\longrightarrow\sqrt2\,w.
+\tag{193.14}
+$$
+
+At $s=1/4$ the squared limit is $9/8$. One can choose $\nu$ below any proposed small cutoff. This disproves an arbitrarily small loss-scale coefficient from cutting the full reference spectrum. Section 190 cuts its separated auxiliary factor and budgets an actual relative-entropy remainder; it does not assert the false full-core statement. With one label the identity grouping is exact, so (193.14) is not a compression obstruction.
+
