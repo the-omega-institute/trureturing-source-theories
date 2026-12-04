@@ -1,0 +1,179 @@
+{
+  "verdict": "approve",
+  "stage": "review",
+  "iteration_answer": "Yes. The theorem for arbitrary independent environment-only per-copy core/label mixing and the genuinely recomputed Petz benchmark follows on tau_m=m^(-2), epsilon_m=2^(-m)/m.",
+  "summary": "No mathematical error found in the true loss or quantitative constants. The newest uniform logarithm remainder justifies the explicit schedule, and the dimension requirement is sharply Theta(log(1/Delta_m)) along this family at the stated fixed collective error thresholds.",
+  "sources": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-recomputed-benchmark-20261205/proof.txt",
+      "sha256": "b8c1821df71d75bde2aee02006728e89ccbab997c835742f21b687afb62862b9"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-collective-obstruction-20261205/proof.txt",
+      "sha256": "7219d1e31647083d62aba870b743d452b8dc6129a177ad15bbb88ee0e6309192"
+    }
+  ],
+  "findings": [],
+  "verified_checks": [
+    {
+      "topic": "True Umegaki loss and uniform log remainder",
+      "references": [
+        "recomputed proof.txt:15-49",
+        "inherited proof.txt:31-45"
+      ],
+      "result": "pass",
+      "detail": "The exact averaged resolvent increment yields epsilon^2 D_tau <= G <= epsilon^2 D_tau/(1-(1+sqrt(5))^2 epsilon^2). Tr D_tau=6, and Tr(P D_tau)=3+4x sqrt(xy) integral (x+t)^(-2)(y+t)^(-1)dt ->3; hence Delta_C/epsilon^2 ->3 on every joint positive path."
+    },
+    {
+      "topic": "Actual recomputation after arbitrary physical mixing",
+      "references": [
+        "recomputed proof.txt:53-70",
+        "recomputed proof.txt:168-180"
+      ],
+      "result": "pass",
+      "detail": "The encoded reference is exactly A+epsilon H with A=Q tensor omega and H=(Q^(1/2) C Q^(1/2)) tensor J, -2omega<=J<=2omega. Its retained reference is Q. Y_T=sqrt(sigma_T)(Q^(-1/2)P_mu Q^(-1/2) tensor I)sqrt(sigma_T) is the actual recomputed return. Equality with the forwarded return is neither used nor generally true."
+    },
+    {
+      "topic": "Relative root resolvent",
+      "references": [
+        "recomputed proof.txt:72-88"
+      ],
+      "result": "pass",
+      "detail": "The exact remainder satisfies 0<=R_e<=(1+sqrt(5))^2 sqrt(A), and ||R_e V||_HS <= (1+sqrt(5))^2/sqrt(2tau(1-tau)). This is uniform in environment dimension and its smallest nonzero eigenvalue."
+    },
+    {
+      "topic": "Derivative constant",
+      "references": [
+        "recomputed proof.txt:90-119"
+      ],
+      "result": "pass",
+      "detail": "The Sylvester formula and symmetric scalar inequality give ||LV||_HS^2<=9/2+2z^2. The scalar difference factors as (1/4-w)(2w+5)>=0. Thus the recomputed-core fidelity deficit is <=(9/4+o(1))epsilon^2 uniformly."
+    },
+    {
+      "topic": "Sharp original witness",
+      "references": [
+        "recomputed proof.txt:123-143"
+      ],
+      "result": "pass",
+      "detail": "The return-column derivatives +/-v_tau yield full trace norm squared coefficient 8||v_tau||^2->18 and root-fidelity deficit coefficient ||v_tau||^2->9/4."
+    },
+    {
+      "topic": "Explicit schedule and faithfulness",
+      "references": [
+        "recomputed proof.txt:145-166"
+      ],
+      "result": "pass",
+      "detail": "epsilon_m/sqrt(tau_m)=2^(-m). The explicit additional choice mu_m=epsilon_m^4 is valid: the true loss is affine in P_mu with error <=6mu epsilon^2/(1-(1+sqrt(5))^2 epsilon^2); CPTP source and recomputed-return Bures shifts are each <=sqrt(mu)=o(epsilon)."
+    },
+    {
+      "topic": "Exact dyadic loss budget",
+      "references": [
+        "inherited proof.txt:79-118",
+        "recomputed proof.txt:145-154"
+      ],
+      "result": "pass",
+      "detail": "At t=1/m, delta_max>=1/(2m S_m)>3*4^(-m)/(8m), which eventually exceeds b Delta_C~3b*4^(-m)/m^2. Strict monotonicity gives a unique exact budget delta_m=b Delta_C; t_m^2~8b/m^3."
+    },
+    {
+      "topic": "Label dimension mechanism",
+      "references": [
+        "inherited proof.txt:122-146",
+        "inherited proof.txt:167-173"
+      ],
+      "result": "pass",
+      "detail": "The tail/POVM argument gives 1-F<=4 beta_* d_out with d_out<=2k. Tensoring different per-copy encoders gives a label Bures contribution <=sqrt((64/3)N_m V_m k_m/m). All factors are correct."
+    },
+    {
+      "topic": "Collective reverse error and logarithmic order",
+      "references": [
+        "inherited proof.txt:147-176",
+        "recomputed proof.txt:182-191"
+      ],
+      "result": "pass",
+      "detail": "The uniform recomputed-core bound replaces forward-image monotonicity. The same c0, c1, gap g, g^2/8 reverse half-trace bound and quantitative dimension coefficient follow. Delta_m~3(1+b)4^(-m)/m^2 makes m asymptotic to log(1/Delta_m)/log(4)."
+    }
+  ],
+  "parameters": {
+    "near_six": "For any 0<a<6, choose fixed 0<b<a/(6-a). The actual score tends to 6/(1+b)>6-a.",
+    "schedule": {
+      "tau_m": "m^(-2)",
+      "epsilon_m": "2^(-m)/m",
+      "valid_explicit_smoothing": "mu_m=epsilon_m^4",
+      "label_t_m": "Unique t_m in (0,1/m] solving D(alpha_m||beta_m)=b Delta_C; t_m^2~8b/m^3."
+    },
+    "true_loss": "Delta_m=(1+b)Delta_C~3(1+b)4^(-m)/m^2>0",
+    "copies": "N_m=floor(lambda/Delta_m), lambda>0",
+    "c0": "exp(-3 lambda/[4(1+b)])",
+    "c1": "exp(-b lambda/[4(1+b)])",
+    "gap": "g=sqrt(2-2c0*c1)-sqrt(2-2c0)>0",
+    "reverse_error": "For maximum per-copy environment dimension k_m=o(m), liminf eta_m>=g^2/8, where eta_m is the maximum half-trace reconstruction error over the two full N_m-copy hypotheses.",
+    "dimension_lower_bound": "If limsup eta_m<=eta0<g^2/8, then liminf k_m/m >=3(1+b)(g-2sqrt(2eta0))^2/(128b lambda).",
+    "log_dimension_lower_bound": "liminf k_m/log(1/Delta_m) >=3(1+b)(g-2sqrt(2eta0))^2/(128b lambda log(4)).",
+    "matching_upper_bound": "Keeping the original environment gives k_m=4m and zero reverse error; hence Theta(log(1/Delta_m)) at the stated fixed error thresholds."
+  },
+  "scope": {
+    "included": [
+      "faithful physical pairs with retained dimension two",
+      "arbitrary CPTP environment-only mixing of the core flags and all extra labels within each copy",
+      "arbitrary finite quantum output dimension and no uniform output spectral gap",
+      "different independent per-copy encoders",
+      "actual benchmark recomputed from each compressed reference and the unchanged retained source marginal",
+      "any common collective CPTP reverse decoder with all retained registers"
+    ],
+    "not_claimed": [
+      "scores strictly above six",
+      "arbitrary strict-excess seed promotion to recomputed benchmarks",
+      "collective encoders across copies or encoders acting on the retained qubit",
+      "the uniform root conclusion on paths without epsilon/sqrt(tau)->0",
+      "a universal logarithmic bound for all physical families or at error thresholds outside the stated range"
+    ]
+  },
+  "convention_notes": [
+    "The one-copy label-erasure error E_beta|f| is the full trace norm; its half-trace value is E_beta|f|/2. This does not alter the asymptotics or any stated reverse-deficiency constant.",
+    "The quantitative claim about a limiting reverse error at most eta0 is valid under convergence or limsup eta_m<=eta0; a small liminf alone would constrain only a subsequence."
+  ],
+  "supplemental_verification": {
+    "method": "190-decimal-digit direct matrix logarithms and principal square roots; no builds. Numerical checks supplement the analytic proof.",
+    "core_schedule_samples": [
+      {
+        "m": 8,
+        "loss_over_epsilon_squared": "4.643764327771011",
+        "fidelity_deficit_over_epsilon_squared": "1.939367265319396",
+        "trace_norm_squared_over_epsilon_squared": "15.51492560642082"
+      },
+      {
+        "m": 32,
+        "loss_over_epsilon_squared": "3.743248695518253",
+        "fidelity_deficit_over_epsilon_squared": "2.160886122206604",
+        "trace_norm_squared_over_epsilon_squared": "17.28708897765283"
+      },
+      {
+        "m": 128,
+        "loss_over_epsilon_squared": "3.272043402208727",
+        "fidelity_deficit_over_epsilon_squared": "2.226863674169081",
+        "trace_norm_squared_over_epsilon_squared": "17.81490939335265"
+      }
+    ],
+    "actual_mixing_example": {
+      "m": 8,
+      "b": "0.1",
+      "environment_output_dimension": 2,
+      "encoder": "Measure classical flag/label input and prepare real pure qubit states at theta=0.31*si+0.17*j+0.11*sign+0.07*si*sign*j, si=0,1.",
+      "omega_J_commutator_HS": "0.09232397274291138507878",
+      "recomputed_return_trace": "1.0",
+      "full_trace_difference_between_recomputed_and_forwarded": "0.0000776733507416883947638",
+      "baseline_recomputed_fidelity_deficit": "9.614626021686565985953e-8",
+      "proved_finite_parameter_upper_bound": "5.556270710844375041888e-7",
+      "actual_baseline_fidelity_deficit": "2.727084337097389739532e-9",
+      "label_upper_bound": "5.90475250359325148097e-7",
+      "all_checks_passed": true
+    }
+  },
+  "compliance": {
+    "sources_modified": false,
+    "builds_run": false,
+    "git_writes": false,
+    "delegation": false,
+    "artifacts_only_in_attempt_directory": true
+  }
+}

@@ -1,0 +1,42 @@
+**Proposition 348.1 (Dimension estimate and common-decoder bound).** The estimates of Theorem 344.1 hold for the actual compressed source and recomputed benchmark, with different encoders on different copies allowed.
+
+Proof. For one encoder let $\theta_\ell=M(\rho_C\otimes|\ell\rangle\langle\ell|)$, where $\ell$ ranges over signed labels. These are densities on dimension $d_{\rm out}\le2k_m$. Write $\Omega=\sum_\ell\beta_\ell\theta_\ell$, $X=\sum_\ell\beta_\ell f_\ell\theta_\ell$, so $M\rho_m=\Omega+X$. For an effect $B$, set $p=\operatorname{Tr}B\Omega$, $x=\operatorname{Tr}BX$. Since $\theta_\ell\preceq I$, the layer-cake tail estimate $\mathbb E_\beta[|f|\mathbf1_{|f|>u}]\le2\beta_*/u$ gives
+
+$$
+|x|\le up+\frac{2\beta_*}{u}\operatorname{Tr}B,\qquad
+\frac{x^2}{p}\le8\beta_*\operatorname{Tr}B.
+$$
+
+If $p=0$, positivity and all $\beta_\ell>0$ force $\operatorname{Tr}B\theta_\ell=0$ for every $\ell$, hence $x=0$; its quotient is defined as zero. Sum over any POVM. The measured squared square-root difference is at most $\sum x_y^2/p_y\le8\beta_*d_{\rm out}$. The variational characterization of quantum root fidelity therefore proves $1-F(\Omega+X,\Omega)\le4\beta_*d_{\rm out}$.
+
+Multiplicativity for the distinct encoders and $1-\prod_rF_r\le\sum_r(1-F_r)$ give
+
+$$
+d_B\left(\widehat\rho_m,\bigotimes_r\Omega_{m,r}\right)
+\le\sqrt{\frac{64}{3}\frac{N_mV_m k_m}{m}}.
+$$
+
+Lemma 347.1 is uniform in $r$, so $N_m\epsilon_m^2\to\lambda/[3(1+b)]$ yields
+
+$$
+\liminf_m F\left(\bigotimes_r\Omega_{m,r},\widehat Z_m\right)\ge c_0.
+$$
+
+The uncompressed root fidelity is $F_C^{N_m}F(\alpha_m,\beta_m)^{N_m}\to c_0c_1$. Thus the Bures triangle gives, uniformly over the encoders,
+
+$$
+d_B(\widehat\rho_m,\widehat Z_m)
+\le\sqrt{2-2c_0}+o(1)+\sqrt{\frac{64}{3}\frac{N_mV_m k_m}{m}},\qquad
+d_B(\rho_m^{\otimes N_m},Y_m^{\otimes N_m})\to\sqrt{2-2c_0c_1}.
+$$
+
+For the same reverse decoder on both hypotheses, contractivity and $d_B^2\le2d_{\rm tr}$ imply
+
+$$
+g-o(1)\le2\sqrt{2\eta_m}+\sqrt{\frac{64}{3}\frac{N_mV_m k_m}{m}}.
+$$
+
+This proves $\liminf\eta_m\ge g^2/8$ for $k_m=o(m)$. Under $\limsup\eta_m\le\eta_0<g^2/8$, rearrange and use $N_mV_m\to2b\lambda/(1+b)$ to obtain the explicit dimension lower in Theorem 344.1. A liminf error assumption alone would not give that dimension conclusion.
+
+Finally $\Delta_m\sim3(1+b)4^{-m}/m^2$ implies $\log(1/\Delta_m)=m\log4+2\log m+O(1)$. The positive linear lower in $m$ and the identity encoder of dimension $4m$ give exactly the claimed $\Theta(\log(1/\Delta_m))$ order for every sufficiently small fixed target reverse error. Uniformity means any prescribed dimension-cap sequence, including every $k_m=o(m)$, not a bound uniform over all finite dimensions without a cap.
+

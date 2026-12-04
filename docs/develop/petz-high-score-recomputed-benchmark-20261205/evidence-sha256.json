@@ -1,0 +1,35 @@
+{
+  "base_commit": "83359950ec20b4fba56397e56bafc283906e3a7b",
+  "files": {
+    "docs/develop/petz-high-score-recomputed-benchmark-20261205/proof.txt": {
+      "sha256": "b8c1821df71d75bde2aee02006728e89ccbab997c835742f21b687afb62862b9",
+      "bytes": 9722,
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-recomputed-benchmark-20261205/proof.txt"
+    },
+    "docs/develop/petz-high-score-recomputed-benchmark-20261205/oracle-audit.txt": {
+      "sha256": "204dd4b3ba8bf0f086c1f2e33c41d687657612d99fd6f89345c7cb5b872917e2",
+      "bytes": 17440,
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-recomputed-benchmark-20261205/oracle-audit.txt"
+    },
+    "docs/develop/petz-high-score-collective-obstruction-20261205/proof.txt": {
+      "sha256": "7219d1e31647083d62aba870b743d452b8dc6129a177ad15bbb88ee0e6309192",
+      "bytes": 10112,
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-collective-obstruction-20261205/proof.txt"
+    },
+    "docs/develop/petz-high-score-collective-obstruction-20261205/oracle-audit.txt": {
+      "sha256": "ade5a7f8d3ed9dfdcd61d5e6f9f73e1af8d62dad11aba40f5dfd459041886099",
+      "bytes": 20834,
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-collective-obstruction-20261205/oracle-audit.txt"
+    },
+    "docs/develop/petz-high-score-collective-obstruction-20261205/independent-audit.json": {
+      "sha256": "1ac6e36ba9603d54eb8308aa4a255a0350ad252a4783a9d4427f68151f7c455d",
+      "bytes": 16240,
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-collective-obstruction-20261205/independent-audit.json"
+    },
+    "docs/develop/petz-high-score-recomputed-benchmark-20261205/independent-audit.json": {
+      "sha256": "ca1840b6820ddb5c6a0ad0ed1cbd62ea395022ff9cb021468cc5426ab11663d4",
+      "bytes": 9214,
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-recomputed-benchmark-20261205/independent-audit.json"
+    }
+  }
+}

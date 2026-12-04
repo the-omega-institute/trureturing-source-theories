@@ -1,0 +1,43 @@
+**Lemma 345.1 (Uniform true-loss and witness asymptotics).** On $\tau_m=m^{-2}$, $\epsilon_m=2^{-m}/m$, the actual pure-source core satisfies
+
+$$
+\Delta_C\sim3\epsilon_m^2,\qquad
+\|\rho_C-Y_C\|_1^2\sim18\epsilon_m^2,\qquad
+1-F(\rho_C,Y_C)\sim\tfrac94\epsilon_m^2.
+$$
+
+These hold after a faithful smoothing $P\mapsto P_{\mu_m}=(1-\mu_m)P+\mu_m I/2$ with $\mu_m>0$ chosen as below.
+
+Proof. Let $x=(1-\tau)/2$, $y=\tau/2$, $A_0=\operatorname{diag}(x,y)$ and $H_0=\left(\begin{smallmatrix}2x&2\sqrt{xy}\\2\sqrt{xy}&0\end{smallmatrix}\right)$. Cancellation of source entropies and the two flag signs gives the exact original loss
+
+$$
+\Delta_C=-\tfrac12\sum_{s=\pm1}\langle p,[\log(A_0+s\epsilon H_0)-\log A_0]p\rangle.
+$$
+
+Write $R_t=(A_0+tI)^{-1}$ and $L_\tau=\int_0^\infty\langle p,R_tH_0R_tH_0R_tp\rangle\,dt$. Since $H_0=A_0^{1/2}(2C)A_0^{1/2}$, $K_t=R_t^{1/2}H_0R_t^{1/2}$ has norm at most $2\|C\|$. The averaged inverse increment, in normalized coordinates, is exactly $\epsilon^2K_t^2(I-\epsilon^2K_t^2)^{-1}$. Integrating its positive order bounds in the logarithm resolvent proves, uniformly in $\tau$,
+
+$$
+\epsilon^2 L_\tau\le\Delta_C\le
+\frac{\epsilon^2L_\tau}{1-4\epsilon^2\|C\|^2}.
+$$
+
+For $r_x=(x+t)^{-1}$, $r_y=(y+t)^{-1}$, the $00,11,01$ entries of $R_tH_0R_tH_0R_t$ are respectively
+
+$$
+4x^2r_x^3+4xy r_x^2r_y,\qquad
+4xy r_xr_y^2,\qquad4x\sqrt{xy}r_x^2r_y.
+$$
+
+The first diagonal term contributes exactly one to $L_\tau$. The second diagonal contributes $2xy\int r_xr_y^2dt\to2$, by $t=yu$ and domination by $2(1+u)^{-2}$. The remaining terms vanish since $\int r_x^2r_y dt=O(1+|\log y|)$. Thus $L_\tau\to3$, and the displayed uniform remainder proves the true-loss asymptotic on the stated schedule without exchanging an uncontrolled Taylor remainder with spectral collapse.
+
+For the return columns, put $z=\sqrt{\tau/(1-\tau)}$. The Sylvester derivative of the square root gives
+
+$$
+y_s=\frac p{\sqrt2}+s\epsilon v_\tau+O(\epsilon^2/\sqrt\tau),\qquad
+v_\tau=\left(\tfrac12+\frac1{1+z},\frac z{1+z}\right).
+$$
+
+The uniform remainder follows from §347's root estimate applied to the original flags. Here $\epsilon_m/\sqrt{\tau_m}=2^{-m}\to0$. The differentiated block has trace norm $\sqrt2\|v_\tau\|$, because the eigenvalues of $pv_\tau^*+v_\tau p^*$ are $\langle p,v_\tau\rangle\pm\|v_\tau\|$. Summing the two blocks gives squared coefficient $8\|v_\tau\|^2\to18$. For small parameters the real overlaps are positive, and both concatenated amplitudes are unit vectors. Hence $1-F_C=\frac12\sum_s\|y_s-p/\sqrt2\|^2\sim\epsilon_m^2\|v_{\tau_m}\|^2\sim9\epsilon_m^2/4$.
+
+At each finite core choose $\mu_m>0$ so that $\mu_m\le\epsilon_m^2/m$ and continuity of the actual entropy difference gives $|\Delta_C(P_{\mu_m})-\Delta_C(P)|\le\epsilon_m^2/m$. The source and its retained marginal are then faithful. The source and ordinary return each change by at most $2\mu_m$ in full trace norm, by CPTP contraction, also for every recomputed encoded return: its reference is fixed and the Petz map is CPTP on the retained input. Their Bures shifts are $O(\sqrt{\mu_m})=o(\epsilon_m)$ uniformly in the encoder. All three asymptotics survive. The actual retained reference $Q_{\tau_m}$ remains faithful at every finite $m$ while its smaller eigenvalue vanishes.
+

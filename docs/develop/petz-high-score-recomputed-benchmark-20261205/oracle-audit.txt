@@ -1,0 +1,373 @@
+Independent referee reportMain theorem certified Scope qualificationVerdict: The proposed extension is mathematically sound in its central argument. In particular, the difficult step—controlling the genuinely recomputed Petz benchmark after an arbitrary environment-only encoder that mixes the original flag core with the added classical labels—is supplied by a valid dimension-independent relative-root perturbation estimate.I do not find a counterexample in the reversed order of limits, the coefficient  $3$ , the Sylvester derivative estimate, the symmetrized scalar inequality, or the faithful smoothing argument.The resulting theorem is stronger than the previous forward-image theorem in precisely the intended respect:The encoder need not preserve the original flag decomposition.It may mix the original two-dimensional core with all classical labels.The Petz benchmark is recomputed after encoding, rather than obtained by forwarding the original benchmark.Encoders may differ independently between copies.A collective decoder may act jointly on all retained and encoded environment registers.There are, however, several technical details that should be made explicit in a publication-quality proof. I distinguish those from actual obstructions below.1. The reversed order of limits is correctThis is an important point, because the spectral collapse of the reference is potentially misleading.Write
+$$A_0=\begin{pmatrix}x&0\\0&y\end{pmatrix},
+\qquad
+H_0=\begin{pmatrix}
+2x&2\sqrt{xy}\\
+2\sqrt{xy}&0
+\end{pmatrix},$$
+where
+$$x=\frac{1-\tau}{2},\qquad y=\frac{\tau}{2}.$$
+At each fixed  $\tau>0$ ,  $A_0$  is strictly positive. The logarithm therefore has an ordinary convergent local expansion.The symmetric average eliminates odd powers:
+$$-\frac12\sum_{\pm}
+\langle p,\bigl(\log(A_0\pm\epsilon H_0)
+-\log A_0\bigr)p\rangle
+=
+\epsilon^2 L_\tau+O_\tau(\epsilon^4).$$
+The second-order operator is
+$$\mathcal L_\tau
+=
+\int_0^\infty
+(A_0+tI)^{-1}H_0
+(A_0+tI)^{-1}H_0
+(A_0+tI)^{-1}\,dt.$$
+Put
+$$r_x=(x+t)^{-1},\qquad r_y=(y+t)^{-1}.$$
+The three entries are indeed
+$$\begin{aligned}
+(\mathcal L_\tau)_{00}
+&=\int_0^\infty
+(4x^2r_x^3+4xy r_x^2r_y)\,dt,\\
+(\mathcal L_\tau)_{11}
+&=\int_0^\infty4xy r_xr_y^2\,dt,\\
+(\mathcal L_\tau)_{01}
+&=\int_0^\infty4x\sqrt{xy}r_x^2r_y\,dt.
+\end{aligned}$$
+Since  $p=(1,1)/\sqrt2$ , the expectation is
+$$L_\tau
+=\frac12\left[
+(\mathcal L_\tau)_{00}
++(\mathcal L_\tau)_{11}
++2(\mathcal L_\tau)_{01}
+\right].$$
+The limiting contributions are:
+$$\frac12\cdot4x^2\int_0^\infty r_x^3dt=1,$$
+exactly, and
+$$2xy\int_0^\infty r_xr_y^2dt\longrightarrow2.$$
+For the latter, the substitution  $t=yu$  gives
+$$2xy\int_0^\infty
+\frac{dt}{(x+t)(y+t)^2}
+=
+2x\int_0^\infty
+\frac{du}{(x+yu)(1+u)^2}
+\longrightarrow2.$$
+The cross contribution vanishes:
+$$2x\sqrt{xy}\int_0^\infty r_x^2r_y\,dt
+=O(\sqrt y\,|\log y|)\longrightarrow0.$$
+Consequently,
+$$\boxed{\lim_{\tau\downarrow0}L_\tau=3.}$$
+This establishes the precise coefficient claimed.The order of limits is essential and has been respected:
+$$\boxed{
+\lim_{\tau\downarrow0}
+\left(\lim_{\epsilon\downarrow0}
+\frac{\Delta_C(\tau,\epsilon)}{\epsilon^2}\right)=3.
+}$$
+There is no assertion here that the logarithmic expansion has a uniform fourth-order remainder as  $\tau\downarrow0$ . Such an assertion would require additional work and is unnecessary.The diagonal construction can choose  $\epsilon_m$  sufficiently small at each already-fixed  $\tau_m$ .This is a valid way to avoid the collapsing-eigenvalue problem.2. The arbitrary encoder really does give the stated recomputed benchmarkThis is the main new mathematical contribution, and the structural reduction is correct.Let  $T_+$  and  $T_-$  be the averaged encoded environment states corresponding to the two flags. Define
+$$\omega=\frac{T_++T_-}{2},
+\qquad J=T_+-T_-.$$
+Positivity gives
+$$-2\omega\le J\le2\omega.$$
+After restricting to the support of  $\omega$ , the compressed reference is exactly
+$$\sigma_T=A+\epsilon H,$$
+with
+$$A=Q\otimes\omega,\qquad
+H=(Q^{1/2}CQ^{1/2})\otimes J,$$
+where
+$$C=\begin{pmatrix}1&1\\1&0\end{pmatrix}.$$
+This representation does not assume that the encoder preserves either flag or label.In particular, it includes encoders that mix the original core and the added labels.The unperturbed source is
+$$P\otimes\omega.$$
+For pure  $P=pp^*$ , the Petz return constructed from the compressed reference itself is
+$$Y_T
+=
+\sigma_T^{1/2}
+\bigl(Q^{-1/2}PQ^{-1/2}\otimes I\bigr)
+\sigma_T^{1/2}.$$
+This is precisely the left Gram
+$$Y_T=F_\epsilon F_\epsilon^*,
+\qquad
+F_\epsilon=(A+\epsilon H)^{1/2}V,$$
+where
+$$V=|Q^{-1/2}p\rangle\otimes I.$$
+Similarly,
+$$P\otimes\omega=F_0F_0^*,
+\qquad F_0=A^{1/2}V.$$
+Both amplitudes have unit Hilbert--Schmidt norm:
+$$\|F_\epsilon\|_2^2
+=\|F_0\|_2^2=1.$$
+This follows from the actual common retained marginal  $Q$ , not from an assumed normalization of the encoded environment.By Uhlmann's variational characterization,
+$$F(F_\epsilon F_\epsilon^*,F_0F_0^*)
+\ge |\operatorname{Tr}F_\epsilon^*F_0|.$$
+Since
+$$\operatorname{Re}\operatorname{Tr}F_\epsilon^*F_0
+=
+1-\frac12\|F_\epsilon-F_0\|_2^2,$$
+we obtain
+$$\boxed{
+1-F(Y_T,P\otimes\omega)
+\le\frac12\|F_\epsilon-F_0\|_2^2.
+}$$
+This is the correct comparison for the recomputed benchmark.It is not a forward-image comparison in disguise.3. Uniform square-root remainder: valid, including spectral collapseI checked the operator inequality carefully because it is the part most likely to conceal an encoder-dependent condition number.Set
+$$K=A^{-1/2}HA^{-1/2}.$$
+The encoded-state domination implies
+$$\|K\|\le 2\|C\|.$$
+This bound is absolute. It does not depend on:the smallest eigenvalue of  $\omega$ ;the environment output dimension;the encoder;the label count.For  $|\epsilon|\|K\|\le1/2$ , the square-root resolvent identity gives
+$$X_\epsilon-X_0
+=\epsilon L-\epsilon^2R_\epsilon,$$
+where
+$$L=\frac1\pi\int_0^\infty
+t^{1/2}(A+tI)^{-1}H(A+tI)^{-1}\,dt$$
+and
+$$R_\epsilon=\frac1\pi\int_0^\infty
+t^{1/2}(A+tI)^{-1}
+H(A+\epsilon H+tI)^{-1}
+H(A+tI)^{-1}\,dt.$$
+Because
+$$A+\epsilon H\ge\frac12 A,$$
+we have
+$$H(A+\epsilon H+tI)^{-1}H
+\le 2HA^{-1}H
+\le2\|K\|^2 A.$$
+It follows that
+$$0\le R_\epsilon
+\le
+\frac{2\|K\|^2}{\pi}
+\int_0^\infty
+t^{1/2}(A+tI)^{-1}A(A+tI)^{-1}\,dt.$$
+The integral evaluates to  $\sqrt A/2$ . Thus
+$$\boxed{
+0\le R_\epsilon\le\|K\|^2\sqrt A.
+}$$
+Loewner-order eigenvalue monotonicity then yields
+$$\|R_\epsilon\|_2^2
+\le\|K\|^4\operatorname{Tr}A
+=\|K\|^4.$$
+Therefore
+$$\|R_\epsilon V\|_2
+\le\|K\|^2\|V\|
+=O(\tau^{-1/2}).$$
+This is a valid uniform estimate.The important consequence is that the remainder in the amplitude is
+$$O(\epsilon^2\tau^{-1/2}).$$
+Relative to the first-order amplitude, its size is
+$$O(\epsilon/\sqrt\tau).$$
+Hence the diagonal condition
+$$\boxed{\epsilon_m/\sqrt{\tau_m}\longrightarrow0}$$
+is sufficient.There is no hidden requirement that the encoded environment have a positive uniform spectral gap.4. Sylvester derivative and the coefficient  $9/2$ The derivative satisfies
+$$X_0L+LX_0=H.$$
+Diagonalize  $\omega$ , writing its eigenvalues as  $x_j^2$ , and put
+$$z=\sqrt{\frac{q_1}{q_0}}.$$
+Write
+$$J_{jk}=x_jx_kK'_{jk},
+\qquad \|K'\|\le2.$$
+Solving the Sylvester equation entrywise gives the asserted formula:
+$$\begin{aligned}
+\|LV\|_2^2
+=\frac12\sum_{j,k}|J_{jk}|^2
+\bigg[
+&\left(
+\frac1{x_j+x_k}
++\frac1{x_j+zx_k}
+\right)^2\\
+&+\frac{z^2}{(zx_j+x_k)^2}
+\bigg].
+\end{aligned}$$
+I independently checked both estimates used to bound it.4.1 First termLet
+$$u=\frac{x_j}{x_j+x_k},
+\qquad
+v=\frac{x_k}{x_j+x_k}.$$
+Then  $u+v=1$ , and
+$$\frac1{x_j+x_k}+\frac1{x_j+zx_k}
+\le\frac{1+u}{x_j}.$$
+After multiplication by  $x_j^2x_k^2$ , the symmetrized expression is controlled by
+$$v^2(1+u)^2+u^2(1+v)^2.$$
+The identity
+$$v^2(1+u)^2+u^2(1+v)^2
+=1+2u^2v^2$$
+is correct.Writing  $w=uv$ , the required inequality becomes
+$$1+2w^2\le\frac94(1-2w),
+\qquad 0\le w\le\frac14.$$
+Indeed,
+$$\frac94(1-2w)-(1+2w^2)
+=\frac54-\frac92w-2w^2.$$
+This is decreasing throughout the interval and equals zero at  $w=1/4$ .Thus the inequality holds, sharply.The resulting symmetrized coefficient is  $9/8$ .Using
+$$\sum_k|K'_{jk}|^2\le4$$
+gives the first contribution
+$$\frac92.$$
+4.2 Second termSince
+$$zx_j+x_k\ge x_k,$$
+we have
+$$\frac{z^2x_j^2x_k^2}
+{(zx_j+x_k)^2}
+\le z^2x_j^2.$$
+The row bound on  $K'$  gives
+$$2z^2.$$
+Consequently,
+$$\boxed{
+\|LV\|_2^2\le\frac92+2z^2.
+}$$
+This is the stated derivative estimate, with no omitted multiplicity factor.Combining it with the remainder gives
+$$\|F_\epsilon-F_0\|_2^2
+\le
+\epsilon^2\left(\frac92+2z^2+o(1)\right)$$
+along the prescribed diagonal sequence.Therefore
+$$\boxed{
+1-F(Y_T,P\otimes\omega)
+\le
+\left(\frac94+o(1)\right)\epsilon^2.
+}$$
+The coefficient  $9/4$  is exactly the one required.5. The original witness and the comparison coefficientThe unencoded core has
+$$\omega=I_2/2,\qquad J=\operatorname{diag}(1,-1).$$
+The differentiated return columns are indeed
+$$v_\tau=
+\left(
+\frac12+\frac1{1+z},
+\frac z{1+z}
+\right).$$
+At fixed  $\tau$ , the original root fidelity satisfies
+$$1-F_C
+=
+\epsilon^2\|v_\tau\|^2+o_\tau(\epsilon^2).$$
+Thus
+$$\lim_{\tau\downarrow0}
+\lim_{\epsilon\downarrow0}
+\frac{1-F_C}{\epsilon^2}
+=\frac94.$$
+For the trace norm, the two differentiated blocks have opposite signs. The eigenvalues of
+$$pv_\tau^*+v_\tau p^*$$
+are
+$$\langle p,v_\tau\rangle\pm\|v_\tau\|.$$
+Because  $v_\tau$  is real, their absolute values sum to  $2\|v_\tau\|$ . Accounting for the two blocks and their  $1/\sqrt2$  normalization gives
+$$\frac{\|\rho_C-Y_C\|_1^2}{\epsilon^2}
+\longrightarrow
+8\|v_\tau\|^2.$$
+Finally,
+$$8\cdot\frac94=18.$$
+Together with the logarithmic coefficient,
+$$\boxed{
+\Delta_C\sim3\epsilon^2,\quad
+1-F_C\sim\frac94\epsilon^2,\quad
+\|\rho_C-Y_C\|_1^2\sim18\epsilon^2.
+}$$
+In particular,
+$$\frac{\|\rho_C-Y_C\|_1^2}{\Delta_C}\longrightarrow6,
+\qquad
+\frac{1-F_C}{\Delta_C}\longrightarrow\frac34.$$
+All three coefficients are mutually consistent.6. Faithful smoothing: valid, but distinguish two continuity argumentsThe smoothing step is legitimate.Take
+$$P_\mu=(1-\mu)P+\mu I/2.$$
+At every finite  $\epsilon,\tau>0$ , the relative entropy is continuous in the source. The reference and its retained marginal remain faithful. Consequently, one can choose  $\mu$  so small that
+$$|\Delta_C(P_\mu)-\Delta_C(P)|
+=o(\epsilon^2).$$
+The stronger requirement
+$$\mu=o(\epsilon^2)$$
+can simultaneously be imposed.There are two separate effects.True source smoothing. CPTP contraction gives
+$$\|\mathcal M(P_\mu\otimes\alpha)
+-\mathcal M(P\otimes\alpha)\|_1
+\le\|P_\mu-P\|_1.$$
+Recomputed Petz benchmark smoothing. For fixed compressed reference, the Petz recovery map is CPTP and linear in its retained input. Thus
+$$\|\mathcal R_{\sigma_T,Q}(P_\mu)
+-\mathcal R_{\sigma_T,Q}(P)\|_1
+\le\|P_\mu-P\|_1.$$
+These estimates are uniform over the encoder.Using
+$$d_B(\rho,\sigma)^2=2(1-F(\rho,\sigma))
+\le2d_{\rm tr}(\rho,\sigma),$$
+both Bures shifts are  $O(\sqrt\mu)=o(\epsilon)$ .Since
+$$N_m\asymp\epsilon_m^{-2},
+\qquad
+N_m\mu_m\longrightarrow0,$$
+the tensor-product smoothing errors vanish.Thus smoothing does not destroy the positive many-copy separation.One useful improvement to the exposition: explicitly state that the Petz map is extended as a CPTP map on the retained input space. This makes the uniform contraction assertion transparent.7. Classical labels and the arbitrary-encoder dimension estimateThe previous proof's classical-label mechanism survives the extension.For each encoder, let
+$$\omega=\sum_j\beta_j\tau_j,
+\qquad
+X=\sum_j\beta_jf_j\tau_j.$$
+The crucial facts are
+$$\tau_j\ge0,\qquad \operatorname{Tr}\tau_j=1,
+\qquad \tau_j\le I.$$
+For any output effect  $B$ , putting
+$$p=\operatorname{Tr}(B\omega),\qquad
+x=\operatorname{Tr}(BX),$$
+the tail estimate gives
+$$|x|\le up+\frac{2\beta_*}{u}\operatorname{Tr}B.$$
+Optimizing,
+$$\frac{x^2}{p}\le8\beta_*\operatorname{Tr}B.$$
+Summing over a POVM yields
+$$\sum_y\frac{x_y^2}{p_y}
+\le8\beta_*d_{\rm out}.$$
+This argument does not depend on the internal decomposition of  $\tau_j$ . In particular, it does not require the encoder to act separately on the core and labels.Since  $d_{\rm out}\le2k_m$ ,
+$$1-F(\omega+X,\omega)
+\le8\beta_*k_m.$$
+Using
+$$\beta_*\le\frac{4t_m^2}{3S_m},
+\qquad
+V_m=\frac{t_m^2m}{S_m},$$
+we get
+$$1-F(\omega+X,\omega)
+\le\frac{32}{3}\frac{V_m k_m}{m}.$$
+For different encoders on different copies, the fidelities multiply, and
+$$1-\prod_i F_i\le\sum_i(1-F_i).$$
+Hence the total label contribution obeys
+$$\boxed{
+d_B^{(N_m)}
+\le
+\sqrt{\frac{64}{3}
+\frac{N_mV_m k_m}{m}}.
+}$$
+This verifies the numerical factor in the proposed dimension lower bound.The construction also correctly arranges
+$$\delta_m=b\Delta_C,
+\qquad
+\Delta_m=(1+b)\Delta_C,$$
+because
+$$\delta_m=(1+o(1))V_m/2$$
+and the continuous strictly increasing function  $\delta_m(t_m)$  reaches the required value before  $t_m=1/m$ , under the specified smallness condition on the core loss.8. The many-copy gap and reverse deficiencyThe recomputed compressed benchmark is close to the unperturbed-label source with one-copy root fidelity at least
+$$1-\left(\frac94+o(1)\right)\epsilon_m^2.$$
+Since
+$$N_m\epsilon_m^2
+\longrightarrow\frac{\lambda}{3(1+b)},$$
+the product fidelity is bounded below asymptotically by
+$$c_0=
+\exp\left(-\frac{3\lambda}{4(1+b)}\right).$$
+The original label pair has
+$$1-F(\alpha_m,\beta_m)
+\sim\frac{V_m}{8}.$$
+As
+$$N_mV_m\longrightarrow\frac{2b\lambda}{1+b},$$
+its product fidelity tends to
+$$c_1=
+\exp\left(-\frac{b\lambda}{4(1+b)}\right).$$
+Therefore the actual uncompressed separation tends to
+$$D_{\rm original}
+=\sqrt{2-2c_0c_1},$$
+whereas the recomputed compressed separation has upper limit
+$$D_{\rm compressed}
+\le\sqrt{2-2c_0}.$$
+The gap
+$$\boxed{
+g=\sqrt{2-2c_0c_1}-\sqrt{2-2c_0}>0
+}$$
+is strictly positive for every  $b,\lambda>0$ .If a common reverse decoder has maximum half-trace error  $\eta_m$ , contractivity and the Fuchs--van de Graaf inequalities give
+$$g-o(1)\le2\sqrt{2\eta_m}.$$
+Thus
+$$\boxed{
+\liminf_m\eta_m\ge\frac{g^2}{8}.
+}$$
+This applies to arbitrary collective decoders.For a per-copy output dimension  $k_m$ , the quantitative inequality is
+$$\boxed{
+\liminf_m\frac{k_m}{m}
+\ge
+\frac{3(1+b)}
+{128b\lambda}
+\left(g-2\sqrt{2\eta_0}\right)^2
+}$$
+whenever the limiting reverse error is at most
+$$\eta_0<g^2/8.$$
+The constants agree with the preceding dimension estimate.9. Precise scope and qualificationsThe following distinctions should be retained in the theorem statement.ClaimReferee assessmentNear-six score for faithful actual Petz pairsEstablishedPositive true loss tending to zeroEstablishedArbitrary core-and-label environment mixingEstablishedGenuine recomputation after each encoderEstablishedDifferent encoders on different copiesEstablishedArbitrary collective reverse decoderEstablishedUniformity without environment spectral gapEstablishedFixed bounded dimension obstructionEstablishedLinear dimension lower boundEstablishedArbitrary strict-excess seed promotionNot establishedTwo qualifications are particularly important.First: the theorem is near six, not above six.The constructed family establishes every fixed threshold
+$$6-a,\qquad a>0.$$
+It does not establish a score strictly exceeding six. The conditional strict-excess argument in the second document remains a forward-image result unless a new recomputed-benchmark supplier is proved for the relevant seed.Second: the uniform estimate is a local perturbative statement.The condition
+$$\epsilon_m/\sqrt{\tau_m}\to0$$
+is doing real work. It is not legitimate to delete it and claim the same result for arbitrary simultaneous approaches to the singular boundary.This does not weaken the existence theorem, since the construction controls its sequence.10. Recommended final theorem formulationI would state the integrated result as follows.Theorem (near-six Petz obstruction under arbitrary recomputed environment compression).For every  $a\in(0,6)$  and  $\lambda>0$ , there exists a sequence of finite-dimensional faithful pairs  $(\rho_m,\sigma_m)$ , with retained dimension two, such that their actual ordinary Petz returns  $Y_m$  satisfy
+$$\Delta_m
+=D(\rho_m\Vert\sigma_m)
+-D(\rho_{m,R}\Vert\sigma_{m,R})
+\longrightarrow0,$$
+
+$$\liminf_m
+\frac{\|\rho_m-Y_m\|_1^2}{\Delta_m}>6-a,
+\qquad
+N_m\Delta_m\longrightarrow\lambda.$$
+For every sequence of independent environment-only per-copy CPTP encoders, including encoders mixing the original core and classical labels, with maximum output dimension  $k_m=o(m)$ , let the compressed ordinary Petz benchmark be recomputed from the compressed reference and the actual retained marginal.Then the reverse deficiency of the resulting  $N_m$ -copy experiment is bounded away from zero, uniformly over all common collective decoders.Moreover, at every target reverse error strictly below  $g^2/8$ , the maximum per-copy output dimension has the explicit linear lower bound derived above.Final assessment: I would accept the new core-mixing extension as a valid mathematical argument, subject to writing out the amplitude/Sylvester calculation and the smoothing contraction explicitly in the formal proof. The decisive improvement is real: the previous forward-image limitation is overcome for this particular near-six physical seed by a uniform square-root perturbation estimate for the actual recomputed Petz benchmark.It is not a general theorem for arbitrary strict-excess seeds, nor does it establish a score above six. Those remain separate research questions.

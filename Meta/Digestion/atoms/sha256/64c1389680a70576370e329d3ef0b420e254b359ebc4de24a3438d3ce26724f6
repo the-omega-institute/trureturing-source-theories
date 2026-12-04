@@ -1,0 +1,11 @@
+## 345. The original two-flag core on an explicit schedule
+
+Put $p=(1,1)/\sqrt2$, $P=pp^*$, $Q_\tau=\operatorname{diag}(1-\tau,\tau)$ and $C=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. For flag signs $s=\pm1$, take
+
+$$
+B_s=Q_\tau^{1/2}(I/2+s\epsilon C)Q_\tau^{1/2},\qquad
+\sigma_C=\bigoplus_{s=\pm1}B_s,\qquad \rho_C=\bigoplus_{s=\pm1}P/2.
+$$
+
+For small $\epsilon>0$ and $0<\tau<1/2$, the reference is faithful, $\sum_sB_s=Q_\tau$, and the actual return blocks are $y_sy_s^*$ with $y_s=B_s^{1/2}Q_\tau^{-1/2}p$.
+

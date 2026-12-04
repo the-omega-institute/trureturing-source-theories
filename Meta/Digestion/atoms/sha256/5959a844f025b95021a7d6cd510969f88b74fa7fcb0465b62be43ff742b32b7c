@@ -1,0 +1,35 @@
+**Proposition 346.1 (Exact positive loss with negligible trace residual).** For every fixed $b>0$ and all sufficiently large $m$, there is $0<t_m\le1/m$ with $D(\alpha_m\|\beta_m)=b\Delta_{C,m}$ exactly. The faithful physical pairs
+
+$$
+\rho_m=\rho_{C,m}\otimes\alpha_m,\qquad
+\sigma_m=\sigma_{C,m}\otimes\beta_m
+$$
+
+have $P_m=P_{\mu_m}$, $Q_m=Q_{\tau_m}$, $Y_m=Y_{C,m}\otimes\beta_m$ and $\Delta_m=(1+b)\Delta_{C,m}$. They have the one-copy properties of Theorem 344.1.
+
+Proof. The signed mean is zero. Direct geometric sums give
+
+$$
+V_m=\mathbb E_\beta f^2=\frac{mt_m^2}{S_m},\qquad
+\beta_*:=\sup_{u>0}u^2\Pr_\beta(|f|>u)\le\frac{4t_m^2}{3S_m},\qquad
+\frac{(\mathbb E_\beta|f|)^2}{V_m}
+=\frac3m\frac{2^m-1}{2^m+1}.
+$$
+
+With $h(v)=((1+v)\log(1+v)+(1-v)\log(1-v))/2$, one has $h''(v)=1/(1-v^2)$. Thus $\delta_m(t)=\sum_j4^jh(t2^{-j})/S_m$ is continuous, strictly increasing for $t>0$, starts at zero and satisfies $\delta_m(1/m)\ge1/(2mS_m)>3\,4^{-m}/(8m)$. By §345, this exceeds $b\Delta_{C,m}\sim3b4^{-m}/m^2$ eventually. The exact choice follows. Uniform Taylor estimates on $|f|\le1/(2m)$ yield
+
+$$
+\delta_m\sim V_m/2,\qquad
+1-F(\alpha_m,\beta_m)\sim V_m/8,\qquad
+N_mV_m\longrightarrow\frac{2b\lambda}{1+b}.
+$$
+
+Tensor additivity of the actual relative entropies proves the exact loss identity; the ordinary block formula proves the exact benchmark factorization. Erasing labels leaves $(\rho_C,\sigma_C)$ and the recomputed return $Y_C$. Its completed ordinary reference decoder is $D_m(W)=W\otimes\beta_m$. Consequently $D_m(Y_C)=Y_m$ exactly, while
+
+$$
+\|D_m(\rho_C)-\rho_m\|_1=\mathbb E_\beta|f|
+=o(\sqrt{\Delta_m}).
+$$
+
+The half-trace error is half this expression. Also $|\|\rho_m-Y_m\|_1-\|\rho_C-Y_C\|_1|\le\mathbb E_\beta|f|$. The original score therefore tends to $6/(1+b)$ and the erased score to six; strict improvement follows eventually. The full environment consists of two core flags times $2m$ labels, hence has dimension $4m$.
+

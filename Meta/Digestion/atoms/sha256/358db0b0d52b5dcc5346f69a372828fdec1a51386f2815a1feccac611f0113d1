@@ -1,0 +1,44 @@
+**Theorem 344.1 (Near-six recomputed-benchmark obstruction).** Fix $0<a<6$ and $\lambda>0$, and choose fixed $b>0$ with $6/(1+b)>6-a$. There are faithful pairs $(\rho_m,\sigma_m)$ with retained dimension two and environment dimension $4m$, and $N_m=\lfloor\lambda/\Delta_m\rfloor$, such that
+
+$$
+0<\Delta_m\longrightarrow0,\qquad N_m\Delta_m\longrightarrow\lambda,\qquad
+\frac{\|\rho_m-Y_m\|_1^2}{\Delta_m}\longrightarrow\frac6{1+b}>6-a.
+$$
+
+Erasing the added labels retains a two-dimensional environment, reduces the actual loss from $(1+b)\Delta_{C,m}$ to $\Delta_{C,m}$, and increases the one-copy score eventually, its limit becoming six. The completed ordinary reference decoder restores the benchmark exactly and reconstructs the source with full trace error $o(\sqrt{\Delta_m})$.
+
+For each copy $1\le r\le N_m$, allow an arbitrary CPTP environment encoder $T_{m,r}:\mathcal B(E_m)\to\mathcal B(K_{m,r})$, with $\dim K_{m,r}\le k_m$, and put $M_{m,r}=\operatorname{id}_R\otimes T_{m,r}$. These maps act independently across copies and may differ and mix the original core flags with all labels. Define the genuine recomputed benchmarks
+
+$$
+\sigma_{m,r}'=M_{m,r}\sigma_m,\qquad
+Z_{m,r}=\mathcal R_{\sigma_{m,r}',Q_m}(P_m),\qquad
+\widehat\rho_m=\bigotimes_{r=1}^{N_m}M_{m,r}\rho_m,\qquad
+\widehat Z_m=\bigotimes_{r=1}^{N_m}Z_{m,r}.
+$$
+
+Every common CPTP reverse decoder $\mathcal D_m$, receiving **all** retained registers and encoded output registers, has error
+
+$$
+\eta_m=\max\left\{
+ d_{\rm tr}(\mathcal D_m\widehat\rho_m,\rho_m^{\otimes N_m}),\qquad
+ d_{\rm tr}(\mathcal D_m\widehat Z_m,Y_m^{\otimes N_m})\right\}.
+$$
+
+Set
+
+$$
+c_0=e^{-3\lambda/[4(1+b)]},\qquad c_1=e^{-b\lambda/[4(1+b)]},\qquad
+g=\sqrt{2-2c_0c_1}-\sqrt{2-2c_0}>0.
+$$
+
+If $k_m=o(m)$, then $\liminf_m\eta_m\ge g^2/8$, uniformly over these encoders and common collective decoders. More generally, $\limsup_m\eta_m\le\eta_0<g^2/8$ requires
+
+$$
+\liminf_m\frac{k_m}{m}\ge
+\frac{3(1+b)}{128b\lambda}\bigl(g-2\sqrt{2\eta_0}\bigr)^2>0.
+$$
+
+On the explicit core schedule $\tau_m=m^{-2}$, $\epsilon_m=2^{-m}/m$, with the faithful smoothing below, $\Delta_m\sim3(1+b)4^{-m}/m^2$. Consequently, for every fixed target $\eta_0<g^2/8$, the necessary and sufficient order of the maximum per-copy environment dimension is $\Theta(\log(1/\Delta_m))$. Sufficiency retains the original $4m$ dimensions and has zero reverse error. This is a sharp order statement, not an optimal constant or an exact deficiency formula.
+
+Proof. The physical construction is in §§345–346, the uniform estimate for recomputation in §347, and the collective bounds in §348.
+

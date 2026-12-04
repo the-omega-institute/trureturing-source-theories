@@ -1,0 +1,177 @@
+{
+  "verdict": "approve",
+  "summary": "The stated near-six, true-entropy-loss construction and its product-forward/common-collective-reverse obstruction are valid. No substantive flaw found. Approval is confined to the physical forward experiment, the stated recomputed-benchmark cases, and the conditional nature of strict excess.",
+  "first_exact_flaw": null,
+  "minimal_faithful_repair": {
+    "required": false,
+    "statement": "No mathematical repair is needed for the stated scope. Make the following quantifiers explicit when typesetting.",
+    "clarifications": [
+      "At proof.txt:171, write limsup_m epsilon_m <= epsilon_0 (or assume convergence to a value <= epsilon_0). A liminf error condition alone does not imply the displayed liminf dimension bound.",
+      "Uniformity means every fixed dimension cap K, or any prescribed cap sequence k_m=o(m), uniformly over all admissible encoders within that cap and all common collective decoders. It does not mean a finite-m bound uniform over all finite k with no cap.",
+      "For differing per-copy encoders, the optional recomputed-versus-forward extension needs sum_{j=1}^{N_m} d_B(Y_recomputed,m,j,Y_forward,m,j)^2=o(1). The sufficient per-copy condition is max_j d_B=o(sqrt(Delta_m)); pointwise little-o for each fixed j would not suffice.",
+      "The numeric constants use retained dimension two. In the conditional transfer, keep that hypothesis; a different fixed retained dimension changes d_out and the dimension-bound constant.",
+      "The label-erasure source error E_beta|f| at line 114 is the full trace norm. Its half-trace error is E_beta|f|/2; both have the asserted little-o rate."
+    ]
+  },
+  "checks": [
+    {
+      "claim": "Actual two-flag core and root-fidelity coefficient",
+      "locations": [
+        "proof.txt:31-63",
+        "../petz-retained-qubit-decisive-20261121/retained_qubit_proof.txt:119-142"
+      ],
+      "status": "verified",
+      "reasoning": [
+        "For sign s=+1,-1, b_s=1/2+s epsilon and f_s=1/2-epsilon^2/b_s are positive for small epsilon. The two reference blocks are positive, sum to Q_tau, and have total trace one.",
+        "The exact 2x2 square-root identity gives B_s^(1/2) Q_tau^(-1/2) -> [[sqrt(b_s),s epsilon/sqrt(b_s)],[0,sqrt(f_s)]]. Thus a=p/sqrt(2)=(1/2,1/2) and y_s=a+s epsilon(3/2,0)+O(epsilon^2).",
+        "The actual ordered-limit entropy loss is L(epsilon)=-(1/4)log(1-12 epsilon^2+16 epsilon^4)=3 epsilon^2+O(epsilon^4), from the high and low eigenvalues of the original reference blocks. This is a limit of actual losses; tau=0 is never used as a physical datum.",
+        "The two flag trace-error derivatives each have trace norm 3/sqrt(2), so the squared full residual is 18 epsilon^2+O(epsilon^3).",
+        "For small epsilon the overlaps a^*y_s are positive. Also sum_s ||y_s||^2=sum_s ||a||^2=1, by the exact trace-preserving identity sum_s Q_tau^(-1/2)B_s Q_tau^(-1/2)=I and its limit. Hence F_C=sum_s a^*y_s and 1-F_C=(1/2)sum_s ||y_s-a||^2=(9/4)epsilon^2+O(epsilon^3). The ratio to the true loss tends to 3/4."
+      ]
+    },
+    {
+      "claim": "Faithfulness and simultaneous diagonal selection",
+      "locations": [
+        "proof.txt:64-75",
+        "proof.txt:100-103"
+      ],
+      "status": "verified",
+      "reasoning": [
+        "At each m first choose epsilon_m>0 small enough that epsilon_m<1/m and L(epsilon_m)<1/(4 b S_m m). At that fixed epsilon choose tau_m>0 sufficiently small to approximate loss and fidelity deficit with errors at most epsilon_m^2/m and trace distance with error at most epsilon_m/m, reducing these tolerances further to preserve positive loss and the required absolute loss cap.",
+        "Then replace P by P_nu=(1-nu)P+nu I/2 with nu_m>0 chosen after tau_m. For these fixed positive reference parameters, Umegaki loss, actual ordinary return, trace norm and root fidelity are continuous in the source. Choose nu_m so the same scaled errors hold, the loss remains positive, and Delta_C<1/(2 b S_m m).",
+        "The source is exactly P_nu tensor I_flag/2, so it and both retained marginals have the asserted faithfulness/rank. No uniform continuity across collapsing reference spectra is assumed. Arbitrarily fast loss decrease and all three scaled asymptotics can be imposed simultaneously."
+      ]
+    },
+    {
+      "claim": "Physical labels, actual loss, benchmark and single-copy erasure",
+      "locations": [
+        "proof.txt:79-118"
+      ],
+      "status": "verified",
+      "reasoning": [
+        "The signed weights are positive, E_beta f=0, V=t^2 m/S, and beta_star<=4t^2/(3S). Also (E_beta|f|)^2/V=(3/m)(2^m-1)/(2^m+1), so the label trace residual is o(sqrt(Delta_C)).",
+        "The function delta(t)=sum_j (4^j/S) h(t 2^(-j)) is continuous and strictly increasing for positive t, with delta(0)=0 and delta(1/m)>=1/(2 S m). Therefore there is a positive t_m<=1/m with delta_m=b Delta_C exactly.",
+        "Uniform small-score Taylor expansions give delta_m/V_m ->1/2 and (1-F(alpha_m,beta_m))/V_m ->1/8. All labels remain faithful.",
+        "With rho=rho_C tensor alpha and sigma=sigma_C tensor beta, the actual retained marginals are unchanged, the ordinary return is exactly Y_C tensor beta, and the actual entropy loss is Delta=(1+b)Delta_C.",
+        "The full residual differs from the core residual by at most E_beta|f|. Consequently the original score tends to 6/(1+b)>6-a, while erasing labels leaves actual loss Delta_C and score tending to 6. The score is therefore strictly increased eventually.",
+        "Label erasure leaves the two-dimensional core flag environment. Its completed ordinary reference decoder appends beta, returns the benchmark exactly, and has full source error E_beta|f|=o(sqrt(Delta)). The full uncompressed environment has dimension 2*(2m)=4m."
+      ]
+    },
+    {
+      "claim": "Dimension estimate under arbitrary core-label mixing",
+      "locations": [
+        "proof.txt:122-146",
+        "fixed Theory Continuation IV, Corollary 282.2"
+      ],
+      "status": "verified",
+      "reasoning": [
+        "For every environment-only CPTP map with output dimension k, tau_j=(id_R tensor T)(rho_C tensor |j><j|) is a normalized density on dimension at most 2k. Thus tau_j<=I even when the encoder mixes the core flag and labels and the output is noncommutative.",
+        "For p=Tr(B omega), x=Tr(B X), layer cake and tau_j<=I give |x|<=u p+2 beta_star Tr(B)/u. Optimizing gives x^2<=8 beta_star p Tr(B). Zero p forces x=0 since omega is a positive-weight mixture of every tau_j.",
+        "Summing over any POVM gives sum x_y^2/p_y<=8 beta_star d_out. The normalized measured square-root difference is at most that sum; therefore 1-F_measured<=4 beta_star d_out for every POVM. Taking the Fuchs-Caves fidelity infimum gives the same quantum bound, including singular output supports.",
+        "Tensor multiplication gives d_B(encoded source, encoded unperturbed-label source)^2<=8 N beta_star d_out<=(64/3)N V k/m. This is uniform in every encoder within the dimension cap and also holds for different fixed maps on different copies."
+      ]
+    },
+    {
+      "claim": "Common collective reverse bound and quantitative linear dimension",
+      "locations": [
+        "proof.txt:147-176"
+      ],
+      "status": "verified",
+      "reasoning": [
+        "N Delta -> lambda, N Delta_C -> lambda/(1+b), and N V ->2b lambda/(1+b). Hence F_C^N -> c_0=exp(-3 lambda/[4(1+b)]) and F(alpha,beta)^N -> c_1=exp(-b lambda/[4(1+b)]).",
+        "The full Bures separation tends to sqrt(2-2c_0 c_1). Fidelity monotonicity bounds the encoded unperturbed-core/benchmark separation by sqrt(2-2F_C^N), and the preceding label estimate adds at most sqrt((64/3)N V k/m). Thus the lost Bures separation tends to g=sqrt(2-2c_0 c_1)-sqrt(2-2c_0)>0 for k=o(m).",
+        "For one common reverse decoder K and maximal half-trace error epsilon, the Bures triangle and contractivity give d_B(full pair)<=d_B(encoded pair)+2sqrt(2epsilon), since 1-F<=d_tr. This uses the same K for both hypotheses and permits arbitrary collective action and full access to all retained registers.",
+        "It follows that liminf epsilon_m>=g^2/8 for every k_m=o(m), uniformly in the allowed encoders and decoders. Applying the same finite inequality with limsup epsilon_m<=epsilon_0<g^2/8 gives the stated linear dimension constant. Identity encoding of the full 4m-dimensional environment gives the matching upper dimension order. Only the order, not a sharp threshold constant or an exact deficiency limit, is established here."
+      ]
+    },
+    {
+      "claim": "Recomputed benchmark and conditional strict-excess transfer",
+      "locations": [
+        "proof.txt:177-196"
+      ],
+      "status": "verified_with_stated_hypotheses",
+      "reasoning": [
+        "For a label-only channel L, encoded sigma=sigma_C tensor L(beta), so the recomputed ordinary return is exactly Y_C tensor L(beta), the physical forward image of Y. This includes singular encoded label references.",
+        "For arbitrary core-label mixing, equality between the recomputed return and the forward image is not established and is explicitly excluded by the proof. Bures agreement o(sqrt(Delta)) suffices for a repeated encoder; for distinct maps use the uniform/summed-square condition stated above.",
+        "For a fixed retained-qubit core sequence with Delta_C ->0, positive score lower bound and bounded (1-F_C)/Delta_C, take a subsequence with that ratio tending to finite c and losses as small as the label construction requires. Replace 3/4 by c in c_0; c_1 and the dimension mechanism are unchanged.",
+        "Uniform strict scores above 6+eta would survive dilution by sufficiently small fixed b to any fixed threshold strictly between 6 and 6+eta. This is conditional on such genuine small-loss cores with the fidelity-ratio control; no such above-six cores are constructed by this proof."
+      ]
+    }
+  ],
+  "quantitative_consequences": {
+    "root_fidelity_convention": "F(A,B)=||sqrt(A)sqrt(B)||_1; d_B(A,B)=sqrt(2-2F(A,B)); reverse error uses half trace norm.",
+    "finite_uniform_reverse_bound": "epsilon_m >= (1/8)*[sqrt(2-2(F_C,m F_label,m)^N_m)-sqrt(2-2F_C,m^N_m)-sqrt((64/3)N_m V_m k_m/m)]_+^2.",
+    "sublinear_dimension": "For k_m=o(m), liminf epsilon_m>=g^2/8>0.",
+    "linear_dimension": "For 0<=epsilon_0<g^2/8 and limsup epsilon_m<=epsilon_0, liminf k_m/m >=3(1+b)(g-2sqrt(2epsilon_0))^2/(128 b lambda)>0.",
+    "upper_dimension": "The identity environment encoder has output dimension 4m and zero reverse error, giving Theta(m) dimension order at the stated target precisions."
+  },
+  "unsupported_endpoints_and_quantifiers": [
+    "The unconditional result is every fixed neighborhood below six. It gives no guaranteed score equal to six or strictly above six, and no universal C(2)=6 statement.",
+    "There is no obstruction constant uniform as a decreases to zero or b decreases to zero: c_1 tends to one and g tends to zero. For this family, allowing b_m to vanish also makes the product label-erasure recovery error vanish in the fixed N Delta window.",
+    "The dimension lower bound requires a target strictly below g^2/8. At equality the displayed constant is zero and proves no positive linear requirement.",
+    "Arbitrary core-mixing encoders with a newly recomputed Petz benchmark require additional agreement control; the forward-image argument alone does not settle them.",
+    "The forward maps form a fixed tensor product of independent, hypothesis-independent environment-only channels. Collective forward encoding, adaptive forward memory, channels acting on retained registers and uncounted environment-dependent side information are not covered. The reverse decoder is fully collective.",
+    "The lower bound is not an exact asymptotic value of the new experiment reverse deficiency, nor a universal obstruction for every high-score Petz datum.",
+    "A mere finite strict-score witness is not automatically the conditional small-loss fixed-size core sequence with bounded fidelity-deficit/loss ratio required in part 4."
+  ],
+  "iteration_question_answer": "The principal unresolved experiment is recomputation of the ordinary Petz benchmark after arbitrary core-label mixing. The score-six/strict-excess endpoint is also unsupported unconditionally. Keep product forward encoders, one common collective reverse, limsup error targets and uniform tensor-level benchmark agreement explicit.",
+  "fixed_theory_check": {
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "commit": "83359950ec20b4fba56397e56bafc283906e3a7b",
+    "read_method": "Read-only local git show, with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0; no fetch or Git mutation.",
+    "sections_read": "ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md, sections 281-287 and 343; exact other Petz volumes were searched for relevant predecessor scope.",
+    "finding": "Sections 281-287 contain the physical multiscale all-effects/weak-L2 mechanism and explicitly restrict forward tensorization. Section 343 distinguishes ordinary-return comparison from the actual entropy-score problem. The present proof respects those boundaries, independently derives the new core root-fidelity coefficient, and uses actual Umegaki losses throughout. The explicit sharpness subsection of the predecessor suffices; its unrelated universal upper-bound proof is not needed for this approval."
+  },
+  "evidence": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-high-score-collective-obstruction-20261205/proof.txt",
+      "sha256": "7219d1e31647083d62aba870b743d452b8dc6129a177ad15bbb88ee0e6309192"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-pure-retained-sharp-six-next-proof.txt",
+      "sha256": "970ec3a2b0d162bd6882377cb0388f2b6411224d64a7bb9c82963dd668993a32"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-retained-qubit-decisive-20261121/retained_qubit_proof.txt",
+      "sha256": "461aa662607227ec4b7b9310f28ba5acf1d4cf67538e91f049995264e2b41f02"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-multiscale-collective-obstruction-20261204/proof.txt",
+      "sha256": "c3a87b509725a98ad6b70b7df782b1a341ad1e8b077170998926d825c30a906f"
+    }
+  ],
+  "supplementary_verification": {
+    "method": "Read-only inline Python with mpmath at 150 decimal digits; no script or output file created. These finite checks supplement the analytic derivation and do not replace its universal proof.",
+    "finite_faithful_core_choice": "tau=epsilon^12; source mixing weight nu=epsilon^12.",
+    "finite_core_results": [
+      {
+        "epsilon": "0.01",
+        "Delta_C/epsilon^2": "3.001400960969767202345083",
+        "full_residual^2/Delta_C": "5.997103303311398898315027",
+        "(1-F_C)/Delta_C": "0.7499103468028138607862686"
+      },
+      {
+        "epsilon": "0.001",
+        "Delta_C/epsilon^2": "3.00001400009600107957988",
+        "full_residual^2/Delta_C": "5.999971041580415876809694",
+        "(1-F_C)/Delta_C": "0.7499991041596908377115884"
+      },
+      {
+        "epsilon": "0.0001",
+        "Delta_C/epsilon^2": "3.00000014000000960000119",
+        "full_residual^2/Delta_C": "5.999999710416658041694302",
+        "(1-F_C)/Delta_C": "0.7499999910416659690970601"
+      }
+    ],
+    "label_checks": "Exact dyadic sums and high-precision entropy/fidelity evaluations for m=2,8,32 confirmed the trace-moment identity, weak-moment bound and the coefficients delta/V ->1/2 and (1-F_label)/V ->1/8."
+  },
+  "constraints_compliance": {
+    "source_files_modified": false,
+    "lean_run": false,
+    "worktrees_created": false,
+    "git_or_external_writes": false,
+    "additional_delegation": false,
+    "worker_writes": "Only result.json.tmp -> result.json and completion.sentinel.tmp -> completion.sentinel in the required attempt directory. No other report, cache, temporary source or worktree created.",
+    "cleanup": "No owned worktree or auxiliary temporary products exist. Both atomic-publication temporary filenames are removed by rename; reviewed sources remain unchanged."
+  }
+}
