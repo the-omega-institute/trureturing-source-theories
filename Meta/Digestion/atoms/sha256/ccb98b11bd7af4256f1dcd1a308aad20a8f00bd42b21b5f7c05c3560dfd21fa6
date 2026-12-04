@@ -1,0 +1,12 @@
+**推论 61.2 (Matching logarithmic entropy loss).** On the physical family of Theorem 61.1, as $w\downarrow0$ and $s/w^2\to0$,
+$$
+\frac{H_s(u)-K}{sw\log(1/w)}\longrightarrow1 .
+$$
+The same limit holds for the lower bound of Theorem 60.1 divided by this scale.
+
+*Proof.* In Theorem 60.1 the first Bernoulli row has $p_0\sim w$ and $s+bw^2\sim w^2$. Its complementary log term is $O(w)$, and so its relative entropy is $(1+o(1))w\log(1/w)$. The second row has relative entropy $O(sw^2)$ by $d(p\Vert q)\le (p-q)^2/[q(1-q)]$, obtained from $\log x\le x-1$. This proves the lower limit. In the eigenbasis $(\psi,10)$ the quantum information of the original conditional experiment is
+$$
+\chi=h(sa)-s h(a)=sa\log(1/s)+O(sa^2),
+$$
+using $h(x)=x\log(1/x)+x+O(x^2)$. The classical information after $M$ is $s\,d(p_0\Vert s)+b\,d(t\Vert s)=s p_0\log(p_0/s)+O(sw)$, by the complementary-log estimate and the same relative entropy upper bound. Subtract, using $0\le p_0-a=(1-a)t\le s$. The term of size at most $s^2\log(1/s)$ is $o(sw\log(1/w))$ because $s\le w^2$ eventually and $x\log(1/x)$ increases for $x<1/e$. The remaining term is $s p_0\log(1/p_0)\sim sw\log(1/w)$, which gives the upper limit.
+

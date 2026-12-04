@@ -3733,3 +3733,482 @@ $$
 The applicable warm-occupation, cold-spectrum, energy, purity and matched-basis exclusions still constrain hypothetical failures inside this interval. At $q=1/4097$ the Gibbs state $D$ has $\Delta(D)=0$, so a universal strict-positive theorem across that state would be false. The scalar witness (59.11) supplies no physical counterexample. The unrestricted unequal-odds two-mode inequality and Wu's full Conjecture 3.14 remain unresolved. The result here is an analytic proof with an exact rational scalar replay; no new Lean verification is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 60. Measured relative entropy of the cold recovery experiment
+
+**定理 60.1 (Binary relative-entropy loss under a projective measurement).** Let $\rho$ be any finite-dimensional density matrix, $P_0$ an orthogonal projection, $P_1=I-P_0$, $s=\operatorname{Tr}(\rho P_0)\in(0,1)$, and $b=1-s$. Set $S=\sqrt{\rho}$, $\omega_0=SP_0S/s$, $\omega_1=SP_1S/b$ and $M(X)=(\operatorname{Tr}(P_i X))_{i=0,1}$. With $w=1-\operatorname{Tr}(SP_0SP_1)/(sb)$, the weighted relative entropy lost by measuring the two conditionals is bounded by
+$$
+\begin{aligned}
+&\sum_{i=0}^1 s_i\,[D(\omega_i\Vert\rho)-D(M\omega_i\Vert M\rho)]\\
+&\qquad\ge s\,d(s+bw\Vert s+bw^2)+b\,d(s-sw\Vert s-sw^2),
+\end{aligned}
+$$
+where $(s_0,s_1)=(s,b)$ and $d$ is the relative entropy of Bernoulli laws with the displayed probabilities. Each Bernoulli term also bounds the squared Hellinger distance of the same rows with convention $H^2(p,q)=(\sqrt p-\sqrt q)^2+(\sqrt{1-p}-\sqrt{1-q})^2$. For the cold eigenspace measurement in §46 the left-hand side is exactly $H_s(u)-K$. The bound therefore adds a finite, dimension-independent term to the entropy-energy estimate for the physical signed CAR jump.
+
+*Proof.* Both conditionals are supported on $Q=\operatorname{supp}\rho$ and $M(\rho)$ is faithful. Write $A=P_0-sI$ and $D_0=\omega_0-\omega_1=SAS/(sb)$. Since $\operatorname{Tr}\rho P_0=s$, expanding the square gives $\operatorname{Tr}(SASA)/(sb)=w$. In particular $w\ge0$ because this trace is the squared Hilbert–Schmidt norm of $\rho^{1/4}A\rho^{1/4}$. Also $\operatorname{Tr}(SP_0SP_1)=\|P_0SP_1\|_2^2\ge0$, so $w\le1$. The outcome-zero probabilities of the two conditionals are $p_0=s+bw$ and $p_1=s-sw$.
+
+Use Sutter–Berta–Tomamichel Corollary 4.2 and equations (60)–(61) with reference $\rho$ and channel $M$. The relative entropy loss is at least the measured relative entropy from each $\omega_i$ to $\mathcal R M(\omega_i)$, where $\mathcal R$ is the same averaged rotated Petz map for both inputs. On outcome $j$ it prepares $\mathcal U(\omega_j)$ for $\mathcal U(X)=\int\beta_0(t)\rho^{it/2}X\rho^{-it/2}\,dt$. Powers are taken on $Q$. The phases from the classical output cancel because the output probability matrices are diagonal. This calculation includes rank-deficient $\rho$ by restricting to $Q$ and using $QP_iQ$ as the measurement effects there. [Sutter–Berta–Tomamichel v3, Corollary 4.2](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2)
+
+Set $m=\operatorname{Tr}(P_0\mathcal U(D_0))$. Since $D_0$ has trace zero, this is $\operatorname{Tr}(A\mathcal U(D_0))$. For a single rotation the trace on the support eigenbasis of $\rho$ is
+$$
+\frac{1}{sb}\sum_{j,k}\sqrt{\lambda_j\lambda_k}\,
+ |A_{jk}|^2 e^{\,it(\log\lambda_j-\log\lambda_k)/2}.
+$$
+Its absolute value is at most the unrotated sum $w$. The average gives $|m|\le w$. Because $\mathcal U(\rho)=\rho$ and the two conditionals differ by $D_0$, the recovered measured rows have probabilities $q_0=s+bwm$ and $q_1=s-swm$. Hence
+$$
+q_0\le s+bw^2\le p_0,\qquad p_1\le s-sw^2\le q_1.
+$$
+For fixed $p$, the derivative of $d(p\Vert q)$ in the interior equals $(q-p)/(q(1-q))$. The two inequalities give the claimed bounds on the measured relative entropies by choosing $M$ in their optimization. For the endpoints, $w=0$ and $w=1$ give zero on the right and ordinary data processing proves the bound. Finally $d(p\Vert q)\ge -2\log(\sqrt{pq}+\sqrt{(1-p)(1-q)})\ge H^2(p,q)$ by Jensen's inequality and $-\log x\ge1-x$. The identification of the weighted loss with $H_s(u)-K$ uses the purification calculation in Theorem 46.1. [Wu v1 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+## 61. Rare conditional discrimination and the reverse experiment
+
+**定理 61.1 (Exact reverse deficiency on a signed CAR state family).** For each $0<s,w<1$, take warm-first occupation order and put
+$$
+b=1-s,\qquad t=s(1-w),\qquad
+\ell=\frac{sw}{b+sw},\qquad
+a=\ell/s,\qquad
+|\psi\rangle=\sqrt t\,|00\rangle+\sqrt{1-t}\,|11\rangle.
+$$
+Let $\rho=(1-\ell)|\psi\rangle\langle\psi|+\ell |10\rangle\langle 10|$, and take $P_0=I\otimes|0\rangle\langle0|$. This is a trace-one PSD CAR state and its cold marginal is $\operatorname{diag}(s,1-s)$. It uses the physical occupation basis and belongs to the same normalized density domain as §59. Let $\omega_0,\omega_1$ be the two purification conditionals of §52. In the support basis $(\psi,10)$ they have probabilities $a$ and $0$ of the second vector. Their cold-measurement distributions have probabilities $p_0=s+bw$ and $p_1=t$ of outcome zero. The minimax reverse deficiency, in half trace norm, from these two cold-measurement distributions to the two conditional states equals
+$$
+\inf_{\mathcal D}\max_{i=0,1}\tfrac12\|\mathcal D(M\omega_i)-\omega_i\|_1
+=\frac{a t}{p_0+t}.
+$$
+If $w\to0$, $s/w\to0$ and $Nw\to\tau<\infty$, the equal-prior error for distinguishing the two original conditionals and for distinguishing their cold measurement laws each tend to $e^{-\tau}/2$ on $N$ copies. The equal-prior error for the two canonically Petz-recovered conditionals tends to $1/2$. The unrestricted reverse deficiency on $N$ copies tends to zero. These statements use the same measurement and reference for both labels.
+
+*Proof.* Since $1-t=b+sw$ and $(1-\ell)t+\ell=s$, the cold marginal has the stated diagonal. The off-diagonal entry vanishes under the warm trace. The compression of $P_0$ to the support is $\operatorname{diag}(t,1)$ because $\langle 10|P_0|\psi\rangle=0$. Thus $S P_i S/s_i$ has the stated diagonal laws and commutes with $\rho$. In particular $M\omega_0$ has zero-outcome probability $t+(1-t)a=t+w=p_0$. The variable $w$ equals the difference between the two measured rows, as in §52. All modular rotations act trivially on the conditionals.
+
+Measurement onto the support flag $|10\rangle$ contracts trace distance to the two targets. Conversely, preparing the orthogonal states $\psi$ and $10$ realizes any decoded flag law with equality in this distance. Therefore a decoder reduces to two flag emission probabilities $x,y\in[0,1]$ from the rare and common outcomes. With error at most $e$, its flag probability under label 1 is $c_1=tx+(1-t)y\le e$. Under label 0 it is $c_0=p_0x+(1-p_0)y\le(p_0/t)c_1$, since $t<p_0$. The target probability $a$ requires $a-e\le c_0$, giving $e\ge at/(p_0+t)$. Prepare the flag with probability $x=a/(p_0+t)$ on a rare outcome and zero otherwise. The parameters are legal since $p_0\ge a$ by $p_0=t+(1-t)a$. The two errors then equal $at/(p_0+t)$.
+
+The original conditional pair can be measured in the support basis. Its half trace distance on $N$ copies is exactly $1-(1-a)^N$, as the label-1 flag count is always zero and the diagonal laws commute. Here $a/w\to1$, so the distance tends to $1-e^{-\tau}$. On the measured experiment, $p_0/w\to1$, $Np_1\to0$. Its half trace distance differs from $1-(1-p_0)^N$ by at most $Np_1$ by the triangle inequality and coupling to the point mass with no rare outcomes. The same limit follows. The support-basis flag probabilities after canonical Petz are $a p_i$, since that decoder prepares $\omega_j$ from measuring $j$. Both $N a p_i\to0$. Their distance tends to zero by the same coupling with the no-flag point mass. Equal-prior risk is half of one minus the respective distances. Finally, using the minimizing one-copy decoder independently bounds each reconstructed $N$-copy error by $N at/(p_0+t)\le Nt\to0$.
+
+The same physical family attains $m=w$ in the measured recovery calculation because its conditional states commute with the reference. For the rare row, as $w\to0$ with $s/w\to0$, $p_0/w\to1$ and $(s+bw^2)/w\to0$. Its squared Bernoulli Hellinger distance divided by $w$ tends to one. The contribution from the common coordinate is $O(w^2)$, by rationalizing the difference of square roots. Thus the rare conditional term alone has scale $sw$ along actual densities. The equality concerns the contraction of the measured row under universal recovery. The full quantum relative-entropy loss is bounded below by it.
+
+**推论 61.2 (Matching logarithmic entropy loss).** On the physical family of Theorem 61.1, as $w\downarrow0$ and $s/w^2\to0$,
+$$
+\frac{H_s(u)-K}{sw\log(1/w)}\longrightarrow1 .
+$$
+The same limit holds for the lower bound of Theorem 60.1 divided by this scale.
+
+*Proof.* In Theorem 60.1 the first Bernoulli row has $p_0\sim w$ and $s+bw^2\sim w^2$. Its complementary log term is $O(w)$, and so its relative entropy is $(1+o(1))w\log(1/w)$. The second row has relative entropy $O(sw^2)$ by $d(p\Vert q)\le (p-q)^2/[q(1-q)]$, obtained from $\log x\le x-1$. This proves the lower limit. In the eigenbasis $(\psi,10)$ the quantum information of the original conditional experiment is
+$$
+\chi=h(sa)-s h(a)=sa\log(1/s)+O(sa^2),
+$$
+using $h(x)=x\log(1/x)+x+O(x^2)$. The classical information after $M$ is $s\,d(p_0\Vert s)+b\,d(t\Vert s)=s p_0\log(p_0/s)+O(sw)$, by the complementary-log estimate and the same relative entropy upper bound. Subtract, using $0\le p_0-a=(1-a)t\le s$. The term of size at most $s^2\log(1/s)$ is $o(sw\log(1/w))$ because $s\le w^2$ eventually and $x\log(1/x)$ increases for $x<1/e$. The remaining term is $s p_0\log(1/p_0)\sim sw\log(1/w)$, which gives the upper limit.
+
+## 62. A lower occupation window from measured relative entropy
+
+**定理 62.1 (Full complex PSD occupation fibers at root odds $(2,16)$).** In the physical normalization of §59, every complex trace-one PSD density $\rho$ with
+$$
+683/10000\le q\le1373/20000
+$$
+has signed cubic deficit $\Delta(\rho)>10^{-7}$. This includes all feasible marginal spectra, all warm energies, all complex eigenframes and ranks 1 through 4. For every nonzero PSD observable $X$, put $Y=D^{1/6}XD^{1/6}$ and $T=\operatorname{Tr}Y^3$. If $Y^3/T$ is in the stated occupation range, the homogeneous deficit of Wu (3.54) at the coefficient (3.55) exceeds $T/10^7$. Conversely, every $\rho$ in the theorem is realized by $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. [Wu v1 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+*Proof.* Take $s=\lambda_{\min}(\operatorname{Tr}_{\rm warm}\rho)$, $E=E_2(\rho)$, $v=u/[s(1-s)]$ for $s>0$, and retain the physical jumps $e\otimes I$ and $Z\otimes e$ of §59. For $s\ge23/1000$ Theorem 45.2 gives $\Delta>\gamma\,256/1000$ with $\gamma=9/(4\cdot4097)$. For $s<23/1000$ and $E>1/3$, use the signed decomposition in §59.2, $\delta_{16}\ge0$ and $K\le h(s)$ as in §59.6. Its floor $\theta/3-\alpha h(23/1000)$ exceeds $10^{-7}$. The remaining regime has $E\le1/3$. Write $B_{\mathrm{KL}}(s,v)$ for the weighted binary relative entropy on the right of Theorem 60.1 with $w=1-v$ and $B_{\mathrm H}(s,v)$ for the weighted squared Hellinger distance. Then
+$$
+\Delta \ge C(s,q)+F_0(s,v)+\alpha
+ \max\{s(1-s)v^2(1-v)^2,B_{\mathrm H}(s,v),B_{\mathrm{KL}}(s,v)\},
+$$
+where $C,F_0$ are the exact cold and warm scalar terms of §59.3 and $E\ge2u$ by Theorem 46.1. At $s=0$ the marginal support is one-dimensional, $u=K=0$, and the bound reduces to $C(0,q)$. The cold contribution has the same two directed mixed traces as in §59.3. The trace reductions apply on PSD matrices by continuity of positive powers.
+
+The rational replay below uses the §59.4 bound for $C$ on each closed $s$-interval $[a,b]$. It verifies positivity of the two mixed-trace derivatives at the right occupation endpoint and of the cold bracket derivative at the left. These signs justify evaluating the cold floor at $q=683/10000$ throughout the interval. For $F_0$ the replay first tests the tilted entropy dual of §59.4. If that floor is insufficient, each $v$-tile $[l,r]$ uses the two entropy tangents of §59.4. The resulting function is affine in $v$ and concave in $s$ because the checked linear entropy coefficient is at least $-4$. Its four corners give the warm floor on the tile. The additional recovery terms are bounded on the entire tile.
+
+In detail, put $p_0=1-(1-s)v$, $q_0=1-(1-s)v(2-v)$, $p_1=sv$ and $q_1=sv(2-v)$ for the probabilities in Theorem 60.1. For the KL term set
+$$
+p_{0,-}=1-(1-a)r,\quad q_{0,+}=1-(1-b)l(2-l),\qquad
+p_{1,+}=br,\quad q_{1,-}=al(2-l).
+$$
+For $0<q_{0,+}<p_{0,-}<1$, $d(p_{0,-}\Vert q_{0,+})$ bounds the first row below. For $0<p_{1,+}<q_{1,-}<1$, $d(p_{1,+}\Vert q_{1,-})$ bounds the second row below. Indeed the $p$-derivative has sign $p-q$, while the $q$-derivative has sign $q-p$. The comparison points preserve the ordering along each coordinate. Use zero when either strict ordering fails. Multiply the first and second row floors by $a$ and $1-b$ respectively. The log bounds in the replay enclose $d$ from below with rational endpoints.
+
+For the Hellinger term use $(\sqrt x-\sqrt y)^2=(x-y)^2/(x+y+2\sqrt{xy})$. The contributions of outcome zero from row 0 and outcome one from row 1 have numerators, with row probabilities included, of $s(1-s)^2g(v)$ and $s^2(1-s)g(v)$ where $g(v)=v^2(1-v)^2$. The denominators are bounded above at $(b,l)$ and $(a,l)$ respectively because both summand probabilities are monotone in each coordinate in the indicated directions. The other two contributions sum to
+$$
+\frac{2s(1-s)v(1-v)^2}{(1+\sqrt{2-v})^2}.
+$$
+The polynomials $g(v)$ and $v(1-v)^2$ attain their interval minima at an endpoint. The square roots in all denominators are rounded upward. In particular the recovery lower bound applies between tile endpoints as well as at them. Keeping the maximum with the bound from §52.1 preserves validity.
+
+The replay checks that the accepted closed $s$-cells cover $[0,23/1000]$, and in each cell needing a coherence subdivision the accepted closed $v$-tiles cover $[0,1]$. Every accepted bound exceeds $11/10^8$. At the rational test point $q=683/10000$, $s=603/500000$, $v=979/1000$, the exact scalar relaxation using the better of the §52.1 penalty and the Hellinger penalty is below $-10^{-6}$. The relative entropy term raises its certified floor above $5\cdot 10^{-6}$. This test distinguishes the two scalar inequalities. The physical conclusion follows separately from the complete interval certificate and the large-$s$ and large-$E$ bounds.
+
+### 62.1. Exact rational replay
+
+All admissions use fractions. Floating point occurs only when displaying bounds after acceptance. Standard Python 3.12 suffices.
+
+The replay accepted 493 spectrum cells and 6348 coherence cells in the spectra that required coherence subdivision.
+
+```python
+"""Exact continuum certificate for the signed Wu cubic CAR deficit.
+
+Python >=3.12; standard library only. No network, subprocess, or file writes.
+All admission comparisons are rational. Floats occur only in JSON displays.
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+from math import isqrt
+import json
+import sys
+
+assert sys.version_info >= (3, 12)
+Q0, Q1 = Q(683, 10000), Q(1373, 20000)
+SC = Q(23, 1000)
+TARGET = Q(1, 10_000_000)
+FLOOR = Q(11, 100_000_000)
+THETA, GAMMA = Q(71, 156), Q(9, 4*4097)
+LAMBDA = Q(1056, 273)
+CEXP = Q(27254048792, 10**12)
+TILT = Q(26, 25)
+SCALE = 10**12
+V_CUTS = [Q(0), Q(94,100), Q(97,100), Q(975,1000),
+          Q(98,100), Q(985,1000), Q(99,100), Q(993,1000), Q(995,1000), Q(997,1000), Q(1)]
+
+
+def sqrt_up(v):
+    """Least multiple of 10^-12 whose square is >= v."""
+    assert v >= 0
+    n = isqrt(v.numerator*SCALE*SCALE//v.denominator)
+    if n*n*v.denominator < v.numerator*SCALE*SCALE:
+        n += 1
+    ans = Q(n,SCALE)
+    assert ans*ans >= v
+    assert n == 0 or Q(n-1,SCALE)**2 < v
+    return ans
+
+
+def hellinger_tile(a,b,l,r):
+    """Lower bound for weighted measured-recovery Hellinger on a closed tile.
+
+    Uses (p-q)^2/(p+q+2 sqrt(pq)), with factored homogeneous
+    complementary terms. All denominators are bounded ABOVE.
+    """
+    g = min(l*l*(1-l)**2, r*r*(1-r)**2)
+    # Row 0, outcome 0: both probabilities increase in s, decrease in v.
+    p, q = 1-(1-b)*l, 1-(1-b)*l*(2-l)
+    d0 = p+q+2*sqrt_up(p*q)
+    # Row 1, outcome 1: both probabilities decrease in s and v.
+    p, q = 1-a*l, 1-a*l*(2-l)
+    d1 = p+q+2*sqrt_up(p*q)
+    # The two other terms combine exactly as
+    # 2 s(1-s) v(1-v)^2 / (1+sqrt(2-v))^2.
+    h = min(l*(1-l)**2, r*(1-r)**2)
+    d2 = (1+sqrt_up(2-l))**2
+    return (a*(1-a)**2*g/d0 + a*a*(1-a)*g/d1
+            +2*a*(1-a)*h/d2)
+
+
+def log_series(v):
+    assert 1 <= v <= 2
+    z = (v-1)/(v+1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2*power/(2*j+1)
+        power *= z2
+    return lo, lo+2*power/(33*(1-z2))
+
+
+L2, U2 = log_series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = log_series(v)
+    if k >= 0:
+        return lo+k*L2, hi+k*U2
+    return lo+k*U2, hi+k*L2
+
+
+AL, AU = Q(255,1456)/U2, Q(255,1456)/L2
+CL = 1-AU/GAMMA*logs(Q(4097,4096))[1]
+
+
+@lru_cache(maxsize=512)
+def cube_up(v):
+    assert 0 <= v <= 1
+    lo, hi = 0, SCALE
+    while lo < hi:
+        m = (lo+hi)//2
+        if m**3*v.denominator >= v.numerator*SCALE**3:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo,SCALE)
+    assert ans**3 >= v
+    assert lo == 0 or Q(lo-1,SCALE)**3 < v
+    return ans
+
+
+@lru_cache(maxsize=512)
+def entropy_lower(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[1]-(1-s)*logs(1-s)[1]
+
+
+def entropy_upper(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[0]-(1-s)*logs(1-s)[0]
+
+
+def alpha_lower_times(value):
+    return (AL if value >= 0 else AU)*value
+
+
+def alpha_upper_times(value):
+    return (AU if value >= 0 else AL)*value
+
+
+def scalar_obstruction():
+    """Exact scalar witness, not a claimed realizing physical density."""
+    s,v=Q(603,500000),Q(979,1000)
+    u=s*(1-s)*v
+    xi=(Q0-s)/(1-2*s)
+    xu,yu=cube_up(s),cube_up(1-s)
+    xl,yl=max(Q(0),xu-Q(1,SCALE)),max(Q(0),yu-Q(1,SCALE))
+    assert xl**3 <= s <= xu**3 and yl**3 <= 1-s <= yu**3
+    def mix(x,y):
+        return ((x*x+(y*y-x*x)*xi)*(y-(y-x)*xi),
+                (x+(y-x)*xi)*(y*y-(y*y-x*x)*xi))
+    m1l,m2l=mix(xl,yl)
+    m1u,m2u=mix(xu,yu)
+    cu=1-AL/GAMMA*logs(Q(4097,4096))[0]
+    cold_lo=GAMMA*(CL-LAMBDA*Q0+256*(Q0-m1u)+16*(Q0-m2u))
+    cold_hi=GAMMA*(cu-LAMBDA*Q0+256*(Q0-m1l)+16*(Q0-m2l))
+    ilo=entropy_lower(s)-s*entropy_upper(u/s)-(1-s)*entropy_upper(u/(1-s))
+    ihi=entropy_upper(s)-s*entropy_lower(u/s)-(1-s)*entropy_lower(u/(1-s))
+    bare_lo=cold_lo+2*THETA*u+alpha_lower_times(ilo)
+    bare_hi=cold_hi+2*THETA*u+alpha_upper_times(ihi)
+    old=s*(1-s)*v*v*(1-v)*(1-v)
+    old_lo,old_hi=bare_lo+AL*old,bare_hi+AU*old
+    new_lo=bare_lo+AL*max(old,hellinger_tile(s,s,v,v),kl_tile(s,s,v,v))
+    assert bare_lo <= bare_hi
+    def h_upper(p,q):
+        def term(x,y):
+            root_floor = max(Q(0),sqrt_up(x*y)-Q(1,SCALE))
+            return (x-y)**2/(x+y+2*root_floor)
+        return term(p,q)+term(1-p,1-q)
+    w=1-v
+    hh=s*h_upper(s+(1-s)*w,s+(1-s)*w*w)+(1-s)*h_upper(s-s*w,s-s*w*w)
+    without_kl_hi=bare_hi+AU*max(old,hh)
+    assert old_lo <= old_hi < -Q(1,1_000_000)
+    assert without_kl_hi < -Q(1,1_000_000)
+    assert new_lo > Q(5,1_000_000)
+    return s,v,old_lo,old_hi,new_lo,without_kl_hi
+
+
+def cold_cell(a,b):
+    """Signed cold nonentropy part, uniformly on [a,b] x [Q0,Q1]."""
+    x,y = cube_up(b),cube_up(1-a)
+    assert 0 <= x < y <= 1
+    A,B = y*y-x*x,y-x
+    def f1(v): return (x*x+A*v)*(y-B*v)
+    def f2(v): return (x+B*v)*(y*y-A*v)
+    def d1(v): return A*y-B*x*x-2*A*B*v
+    def d2(v): return B*y*y-A*x-2*A*B*v
+    v0,v1 = (Q0-a)/(1-2*a),(Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 < 1
+    assert d1(v1)>0 and d2(v1)>0
+    derivative = -LAMBDA+272-(256*d1(v0)+16*d2(v0))/(1-2*a)
+    assert derivative > 0
+    bound = GAMMA*(CL-LAMBDA*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    return bound,derivative
+
+
+def dual_correction_lower(a):
+    """Increasing, analytically cancelled tilted entropy-dual correction."""
+    d = CEXP*TILT+(1-CEXP*TILT)*a
+    e = 1-(1-1/TILT)*a
+    f = -a*logs(d)[1]-(1-a)*logs(e)[1]
+    assert f >= 0
+    return AL*f
+
+
+def kl_tile(a,b,l,r):
+    # Joint monotonicity of d(p||q) along each ordered coordinate.
+    p0, q0 = 1-(1-a)*r, 1-(1-b)*l*(2-l)
+    p1, q1 = b*r, a*l*(2-l)
+    def lower(p,q):
+        return p*logs(p/q)[0]+(1-p)*logs((1-p)/(1-q))[0]
+    row0 = lower(p0,q0) if 0<q0<p0<1 else Q(0)
+    row1 = lower(p1,q1) if 0<p1<q1<1 else Q(0)
+    return a*max(Q(0),row0)+(1-b)*max(Q(0),row1)
+
+
+def recovery_correction_lower(a,b,l,r):
+    """Uniform lower bound for the full entropy/warm cost on a v-cell.
+
+    Two entropy tangents give a function affine in v and concave in s.
+    Its four corners suffice. The extra recovery term is bounded below
+    on the whole cell, not merely evaluated at its corners.
+    """
+    assert 0 < a < b <= SC and 0 <= l < r <= 1
+    m = (a+b)/2
+    anchor = min(r,max(l,Q(994,1000)))
+    assert 0 < anchor < 1
+    p1,p2 = (1-m)*anchor,m*anchor
+    z,w = p1/(1-p1),p2/(1-p2)
+    lz = logs(z*w)[0]
+    L1,L2v = logs(1+z)[1],logs(1+w)[1]
+    # A = 2 theta + alpha log(z*w) >= -4. Then the tangent
+    # function has second s-derivative <= -alpha/[s(1-s)]+8 < 0.
+    assert 2*THETA+alpha_lower_times(lz) >= -4
+    assert AL > Q(1,4) and SC*(1-SC) < Q(1,32)
+    corners=[]
+    for s in (a,b):
+        for v in (l,r):
+            u=s*(1-s)*v
+            expr=entropy_lower(s)-s*L1-(1-s)*L2v+u*lz
+            corners.append(2*THETA*u+alpha_lower_times(expr))
+    g=min(l*l*(1-l)*(1-l),r*r*(1-r)*(1-r))
+    recovery=AL*max(a*(1-a)*g,hellinger_tile(a,b,l,r),kl_tile(a,b,l,r))
+    return min(corners)+recovery,recovery
+
+
+def coherence_cover(a,b,cold):
+    """Certify all v, bisecting only unresolved closed coherence tiles."""
+    todo=[(l,r,0) for l,r in zip(V_CUTS,V_CUTS[1:])]
+    # Visit the difficult region first, to reject overly wide s cells promptly.
+    todo.sort(key=lambda x: -abs((x[0]+x[1])/2-Q(994,1000)))
+    accepted=[]
+    tested=0
+    while todo:
+        l,r,depth=todo.pop()
+        tested+=1
+        correction,_=recovery_correction_lower(a,b,l,r)
+        value=cold+correction
+        if value>FLOOR:
+            accepted.append((l,r,value,depth))
+        elif depth<4:
+            m=(l+r)/2
+            todo.extend([(m,r,depth+1),(l,m,depth+1)])
+        else:
+            return None,tested
+    accepted.sort()
+    end=Q(0)
+    for l,r,_,_ in accepted:
+        assert l==end
+        end=r
+    assert end==1 and sum((r-l for l,r,_,_ in accepted),Q(0))==1
+    return (min(x[2] for x in accepted),len(accepted),
+            max(x[3] for x in accepted)),tested
+
+
+def main():
+    assert CEXP.numerator**765 * 2**3976 > CEXP.denominator**765
+    assert 2*THETA/Q(255,1456) == Q(3976,765)
+    assert 4095-12*Q(255,1456)/GAMMA == 272-LAMBDA
+    assert 0<CEXP*TILT<1 and 1<TILT
+    assert CEXP*TILT+(1-CEXP*TILT)*SC < Q(1,16)
+    assert L2>Q(1,2)
+    assert FLOOR>TARGET
+    assert Q0< Q1 and SC<Q0
+    stack=[(Q(0),SC,0)]
+    endpoint,total=Q(0),Q(0)
+    leaves,tested,recovery_leaves,v_cells,maxdepth=0,0,0,0,0
+    v_tested,v_maxdepth=0,0
+    minimum=None
+    min_derivative=None
+    minimum_raw=None
+    recovery_s_left,recovery_s_right=None,None
+    while stack:
+        a,b,depth=stack.pop()
+        tested+=1
+        cold,derivative=cold_cell(a,b)
+        raw=cold+dual_correction_lower(a)
+        mode='tilted_dual'
+        bound=raw
+        count=0
+        if bound<=FLOOR and a>0 and depth>=14:
+            cover,nt=coherence_cover(a,b,cold)
+            v_tested+=nt
+            if cover is not None:
+                value,count,vd=cover
+                bound=max(raw,value)
+                v_maxdepth=max(v_maxdepth,vd)
+                mode='relative_entropy_and_hellinger'
+        if bound<=FLOOR:
+            assert depth<32,(str(a),str(b),str(bound))
+            m=(a+b)/2
+            stack.append((m,b,depth+1))
+            stack.append((a,m,depth+1))
+            continue
+        assert a==endpoint
+        endpoint=b
+        total+=b-a
+        leaves+=1
+        maxdepth=max(maxdepth,depth)
+        min_derivative=derivative if min_derivative is None else min(min_derivative,derivative)
+        if mode=='relative_entropy_and_hellinger':
+            recovery_leaves+=1
+            v_cells+=count
+            recovery_s_left=a if recovery_s_left is None else min(recovery_s_left,a)
+            recovery_s_right=b if recovery_s_right is None else max(recovery_s_right,b)
+            minimum_raw=raw if minimum_raw is None else min(minimum_raw,raw)
+        if minimum is None or bound<minimum[0]:
+            minimum=(bound,a,b,depth,mode)
+    assert endpoint==SC and total==SC
+    assert tested==2*leaves-1
+    assert recovery_leaves>0 and minimum_raw<0
+    large_e=THETA/3-AU*SC*(1+logs(1/SC)[1])
+    large_s=GAMMA*Q(256,1000)
+    assert large_e>FLOOR and large_s>FLOOR
+    ws,wv,wlo,whi,wplus,without_kl_hi=scalar_obstruction()
+    bound,a,b,depth,mode=minimum
+    assert bound>FLOOR>TARGET
+    print(json.dumps({
+        'status':'PASS',
+        'native_read_pin':'c3419a1299466dec01f288d46496bb6b50bdb16b',
+        'theory_read_pin':'58f6a7962b4e84691eb77a1a29e66e8ff68d09a9',
+        'root_odds':[2,16],
+        'closed_q_interval':[str(Q0),str(Q1)],
+        'small_s_interval':['0',str(SC)],
+        'strict_physical_margin':str(TARGET),
+        'all_cell_bounds_exceed':str(FLOOR),
+        'accepted_s_cells':leaves,'tested_s_cells':tested,
+        'max_s_bisection_depth':maxdepth,
+        'recovery_required_s_cells':recovery_leaves,
+        'accepted_recovery_v_cells':v_cells,
+        'tested_recovery_v_cells':v_tested,
+        'max_v_bisection_depth':v_maxdepth,
+        'v_partition':[str(v) for v in V_CUTS],
+        'recovery_s_hull':[str(recovery_s_left),str(recovery_s_right)],
+        'minimum_bound_exact':str(bound),
+        'minimum_bound_decimal_display_only':float(bound),
+        'minimum_s_cell':[str(a),str(b)],
+        'minimum_cell_depth':depth,'minimum_cell_method':mode,
+        'lowest_accepted_raw_dual_bound_exact':str(minimum_raw),
+        'lowest_accepted_raw_dual_bound_display_only':float(minimum_raw),
+        'minimum_cold_bracket_derivative_exact':str(min_derivative),
+        'minimum_cold_bracket_derivative_display_only':float(min_derivative),
+        'large_energy_lower_bound_exact':str(large_e),
+        'inherited_large_s_lower_bound_exact':str(large_s),
+        's_partition_total_width_exact':str(total),
+        'exponential_upper_bound':str(CEXP),'dual_tilt':str(TILT),
+        'scalar_obstruction_s':str(ws),'scalar_obstruction_v':str(wv),
+        'scalar_obstruction_bare_lower_exact':str(wlo),
+        'scalar_obstruction_bare_upper_exact':str(whi),
+        'scalar_obstruction_bare_upper_display_only':float(whi),
+        'scalar_obstruction_without_kl_upper_exact':str(without_kl_hi),
+        'scalar_obstruction_without_kl_upper_display_only':float(without_kl_hi),
+        'scalar_obstruction_recovery_corrected_lower_exact':str(wplus),
+        'scalar_obstruction_recovery_corrected_lower_display_only':float(wplus),
+        'remaining_complete_fiber_gap':['1/10240',str(Q0)],
+        'implementation':'one process; three bounded caches of 512; depth-first stack',
+        'verification_kind':'analytic proof with exact rational scalar replay; no Lean',
+    },indent=2))
+
+
+if __name__=='__main__':
+    main()
+```
+
+### 62.2. Combined coverage
+
+At cubic root odds $(2,16)$ the complete-fiber interval remaining after combining §62.1 with §59.7 is $1/10240<q<683/10000$. The broader exponent, temperature and multimode quantifiers of Wu’s conjecture remain open.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,30 @@
+**定理 62.1 (Full complex PSD occupation fibers at root odds $(2,16)$).** In the physical normalization of §59, every complex trace-one PSD density $\rho$ with
+$$
+683/10000\le q\le1373/20000
+$$
+has signed cubic deficit $\Delta(\rho)>10^{-7}$. This includes all feasible marginal spectra, all warm energies, all complex eigenframes and ranks 1 through 4. For every nonzero PSD observable $X$, put $Y=D^{1/6}XD^{1/6}$ and $T=\operatorname{Tr}Y^3$. If $Y^3/T$ is in the stated occupation range, the homogeneous deficit of Wu (3.54) at the coefficient (3.55) exceeds $T/10^7$. Conversely, every $\rho$ in the theorem is realized by $X=D^{-1/6}\rho^{1/3}D^{-1/6}$. [Wu v1 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+*Proof.* Take $s=\lambda_{\min}(\operatorname{Tr}_{\rm warm}\rho)$, $E=E_2(\rho)$, $v=u/[s(1-s)]$ for $s>0$, and retain the physical jumps $e\otimes I$ and $Z\otimes e$ of §59. For $s\ge23/1000$ Theorem 45.2 gives $\Delta>\gamma\,256/1000$ with $\gamma=9/(4\cdot4097)$. For $s<23/1000$ and $E>1/3$, use the signed decomposition in §59.2, $\delta_{16}\ge0$ and $K\le h(s)$ as in §59.6. Its floor $\theta/3-\alpha h(23/1000)$ exceeds $10^{-7}$. The remaining regime has $E\le1/3$. Write $B_{\mathrm{KL}}(s,v)$ for the weighted binary relative entropy on the right of Theorem 60.1 with $w=1-v$ and $B_{\mathrm H}(s,v)$ for the weighted squared Hellinger distance. Then
+$$
+\Delta \ge C(s,q)+F_0(s,v)+\alpha
+ \max\{s(1-s)v^2(1-v)^2,B_{\mathrm H}(s,v),B_{\mathrm{KL}}(s,v)\},
+$$
+where $C,F_0$ are the exact cold and warm scalar terms of §59.3 and $E\ge2u$ by Theorem 46.1. At $s=0$ the marginal support is one-dimensional, $u=K=0$, and the bound reduces to $C(0,q)$. The cold contribution has the same two directed mixed traces as in §59.3. The trace reductions apply on PSD matrices by continuity of positive powers.
+
+The rational replay below uses the §59.4 bound for $C$ on each closed $s$-interval $[a,b]$. It verifies positivity of the two mixed-trace derivatives at the right occupation endpoint and of the cold bracket derivative at the left. These signs justify evaluating the cold floor at $q=683/10000$ throughout the interval. For $F_0$ the replay first tests the tilted entropy dual of §59.4. If that floor is insufficient, each $v$-tile $[l,r]$ uses the two entropy tangents of §59.4. The resulting function is affine in $v$ and concave in $s$ because the checked linear entropy coefficient is at least $-4$. Its four corners give the warm floor on the tile. The additional recovery terms are bounded on the entire tile.
+
+In detail, put $p_0=1-(1-s)v$, $q_0=1-(1-s)v(2-v)$, $p_1=sv$ and $q_1=sv(2-v)$ for the probabilities in Theorem 60.1. For the KL term set
+$$
+p_{0,-}=1-(1-a)r,\quad q_{0,+}=1-(1-b)l(2-l),\qquad
+p_{1,+}=br,\quad q_{1,-}=al(2-l).
+$$
+For $0<q_{0,+}<p_{0,-}<1$, $d(p_{0,-}\Vert q_{0,+})$ bounds the first row below. For $0<p_{1,+}<q_{1,-}<1$, $d(p_{1,+}\Vert q_{1,-})$ bounds the second row below. Indeed the $p$-derivative has sign $p-q$, while the $q$-derivative has sign $q-p$. The comparison points preserve the ordering along each coordinate. Use zero when either strict ordering fails. Multiply the first and second row floors by $a$ and $1-b$ respectively. The log bounds in the replay enclose $d$ from below with rational endpoints.
+
+For the Hellinger term use $(\sqrt x-\sqrt y)^2=(x-y)^2/(x+y+2\sqrt{xy})$. The contributions of outcome zero from row 0 and outcome one from row 1 have numerators, with row probabilities included, of $s(1-s)^2g(v)$ and $s^2(1-s)g(v)$ where $g(v)=v^2(1-v)^2$. The denominators are bounded above at $(b,l)$ and $(a,l)$ respectively because both summand probabilities are monotone in each coordinate in the indicated directions. The other two contributions sum to
+$$
+\frac{2s(1-s)v(1-v)^2}{(1+\sqrt{2-v})^2}.
+$$
+The polynomials $g(v)$ and $v(1-v)^2$ attain their interval minima at an endpoint. The square roots in all denominators are rounded upward. In particular the recovery lower bound applies between tile endpoints as well as at them. Keeping the maximum with the bound from §52.1 preserves validity.
+
+The replay checks that the accepted closed $s$-cells cover $[0,23/1000]$, and in each cell needing a coherence subdivision the accepted closed $v$-tiles cover $[0,1]$. Every accepted bound exceeds $11/10^8$. At the rational test point $q=683/10000$, $s=603/500000$, $v=979/1000$, the exact scalar relaxation using the better of the §52.1 penalty and the Hellinger penalty is below $-10^{-6}$. The relative entropy term raises its certified floor above $5\cdot 10^{-6}$. This test distinguishes the two scalar inequalities. The physical conclusion follows separately from the complete interval certificate and the large-$s$ and large-$E$ bounds.
+

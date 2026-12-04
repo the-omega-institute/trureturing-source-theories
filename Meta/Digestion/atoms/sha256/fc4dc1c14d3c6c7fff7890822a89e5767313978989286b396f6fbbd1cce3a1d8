@@ -1,0 +1,22 @@
+**定理 61.1 (Exact reverse deficiency on a signed CAR state family).** For each $0<s,w<1$, take warm-first occupation order and put
+$$
+b=1-s,\qquad t=s(1-w),\qquad
+\ell=\frac{sw}{b+sw},\qquad
+a=\ell/s,\qquad
+|\psi\rangle=\sqrt t\,|00\rangle+\sqrt{1-t}\,|11\rangle.
+$$
+Let $\rho=(1-\ell)|\psi\rangle\langle\psi|+\ell |10\rangle\langle 10|$, and take $P_0=I\otimes|0\rangle\langle0|$. This is a trace-one PSD CAR state and its cold marginal is $\operatorname{diag}(s,1-s)$. It uses the physical occupation basis and belongs to the same normalized density domain as §59. Let $\omega_0,\omega_1$ be the two purification conditionals of §52. In the support basis $(\psi,10)$ they have probabilities $a$ and $0$ of the second vector. Their cold-measurement distributions have probabilities $p_0=s+bw$ and $p_1=t$ of outcome zero. The minimax reverse deficiency, in half trace norm, from these two cold-measurement distributions to the two conditional states equals
+$$
+\inf_{\mathcal D}\max_{i=0,1}\tfrac12\|\mathcal D(M\omega_i)-\omega_i\|_1
+=\frac{a t}{p_0+t}.
+$$
+If $w\to0$, $s/w\to0$ and $Nw\to\tau<\infty$, the equal-prior error for distinguishing the two original conditionals and for distinguishing their cold measurement laws each tend to $e^{-\tau}/2$ on $N$ copies. The equal-prior error for the two canonically Petz-recovered conditionals tends to $1/2$. The unrestricted reverse deficiency on $N$ copies tends to zero. These statements use the same measurement and reference for both labels.
+
+*Proof.* Since $1-t=b+sw$ and $(1-\ell)t+\ell=s$, the cold marginal has the stated diagonal. The off-diagonal entry vanishes under the warm trace. The compression of $P_0$ to the support is $\operatorname{diag}(t,1)$ because $\langle 10|P_0|\psi\rangle=0$. Thus $S P_i S/s_i$ has the stated diagonal laws and commutes with $\rho$. In particular $M\omega_0$ has zero-outcome probability $t+(1-t)a=t+w=p_0$. The variable $w$ equals the difference between the two measured rows, as in §52. All modular rotations act trivially on the conditionals.
+
+Measurement onto the support flag $|10\rangle$ contracts trace distance to the two targets. Conversely, preparing the orthogonal states $\psi$ and $10$ realizes any decoded flag law with equality in this distance. Therefore a decoder reduces to two flag emission probabilities $x,y\in[0,1]$ from the rare and common outcomes. With error at most $e$, its flag probability under label 1 is $c_1=tx+(1-t)y\le e$. Under label 0 it is $c_0=p_0x+(1-p_0)y\le(p_0/t)c_1$, since $t<p_0$. The target probability $a$ requires $a-e\le c_0$, giving $e\ge at/(p_0+t)$. Prepare the flag with probability $x=a/(p_0+t)$ on a rare outcome and zero otherwise. The parameters are legal since $p_0\ge a$ by $p_0=t+(1-t)a$. The two errors then equal $at/(p_0+t)$.
+
+The original conditional pair can be measured in the support basis. Its half trace distance on $N$ copies is exactly $1-(1-a)^N$, as the label-1 flag count is always zero and the diagonal laws commute. Here $a/w\to1$, so the distance tends to $1-e^{-\tau}$. On the measured experiment, $p_0/w\to1$, $Np_1\to0$. Its half trace distance differs from $1-(1-p_0)^N$ by at most $Np_1$ by the triangle inequality and coupling to the point mass with no rare outcomes. The same limit follows. The support-basis flag probabilities after canonical Petz are $a p_i$, since that decoder prepares $\omega_j$ from measuring $j$. Both $N a p_i\to0$. Their distance tends to zero by the same coupling with the no-flag point mass. Equal-prior risk is half of one minus the respective distances. Finally, using the minimizing one-copy decoder independently bounds each reconstructed $N$-copy error by $N at/(p_0+t)\le Nt\to0$.
+
+The same physical family attains $m=w$ in the measured recovery calculation because its conditional states commute with the reference. For the rare row, as $w\to0$ with $s/w\to0$, $p_0/w\to1$ and $(s+bw^2)/w\to0$. Its squared Bernoulli Hellinger distance divided by $w$ tends to one. The contribution from the common coordinate is $O(w^2)$, by rationalizing the difference of square roots. Thus the rare conditional term alone has scale $sw$ along actual densities. The equality concerns the contraction of the measured row under universal recovery. The full quantum relative-entropy loss is bounded below by it.
+
