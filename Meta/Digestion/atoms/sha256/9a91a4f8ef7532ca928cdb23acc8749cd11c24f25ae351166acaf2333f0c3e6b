@@ -1,0 +1,33 @@
+**Corollary 334.1 (Commuting-marginal physical near-six requirement).** In §331 assume $[P,Q]=0$ and set $\theta=-\log(1-e)$. For finite actual loss,
+
+$$
+\|\rho-Y\|_1\le\sqrt{2a}+2e,\qquad
+a=\Delta+\min\{\log(1+e),\theta^2+\theta\sqrt{\theta^2+2\Delta}\},
+$$
+
+and also
+
+$$
+\|\rho-Y\|_1\le2e+\theta+\sqrt{\theta^2+2\Delta}.
+$$
+
+For every sequence in this commuting-marginal relative class with $0<\Delta_n\to0$ and $\limsup e_n/\sqrt{\Delta_n}\le x<\infty$,
+
+$$
+\limsup\frac{\|\rho_n-Y_n\|_1^2}{\Delta_n}\le[3x+\sqrt{x^2+2}]^2.
+$$
+
+In particular, if the actual scores have lower limit at least six (including scores converging to six), then
+
+$$
+\liminf\frac{e_n}{\sqrt{\Delta_n}}\ge\frac{3\sqrt6-\sqrt{22}}8.
+$$
+
+This is a necessary condition, without a claim of threshold attainment. It does not follow from a score limsup alone on a different subsequence.
+
+Proof. Since $[P,Q]=0$, $A$ commutes with $V(Q^{-1}P)$. Positivity and the actual source marginal put $\rho$ in $E\otimes\operatorname{supp}P$. On the supported source corner, the logarithm of $Y_0$ is $\log A+V(\log P-\log Q)$, with $\log P$ only on its support. Expanding the relative entropy gives $D(\rho\Vert Y_0)=\Delta_0$. Quantum Pinsker and Theorem 332.2 yield $\|\rho-Y\|_1\le\sqrt{2\Delta_0}+2e$. Theorem 329.1 of #418, with $C_P=0$, supplies $\Delta_0\le a$ and the unsquared bound $\Delta_0-\Delta\le\theta\sqrt{2\Delta_0}$. Solving the latter gives $\sqrt{2\Delta_0}\le\theta+\sqrt{\theta^2+2\Delta}$, proving both finite expressions. If the relative ratio is bounded, $e\to0$ and $\theta/e\to1$. Divide by $\sqrt\Delta$ and pass to the limsup. The increasing function $3x+\sqrt{x^2+2}$ equals $\sqrt6$ at the stated radical. A subsequence with a finite relative-ratio limit strictly below that radical would have score upper limit strictly below six, contradicting the assumed score lower limit. Dimensions, supports and spectra can change throughout.
+
+The mathematical source is [the submitted sharp-relative proof](../petz-sharp-relative-return-20261205/proof.txt), SHA-256 `fb7c6e1c9401873d92d11f175719bed59ac7b099f7844b306a8f6f8b733ab880`. The [independent audit](../petz-sharp-relative-return-20261205/independent-audit.txt) explicitly audited that exact hash, including the stronger exact finite-$e$ commuting modulus, singular-support conventions, actual entropy loss, faithful approximation and the subsequence qualification in Corollary 334.1. Its supplementary numerical sanity checks are not proof inputs; all claims above are proved analytically. The [earlier oracle audit](../petz-sharp-relative-return-20261205/oracle-audit.txt) reviewed an earlier draft: it confirms the arbitrary-$P$ sharp leading theorem, compression sharpness, physical attainment and actual score four, and the earlier commuting low-loss argument dependent on Theorem 329.1. It did not see or audit Theorem 332.2's stronger exact finite-$e$ modulus; its weaker finite expression is not the new exact theorem. Its informal singular-$K$ wording is not used: $K=Q^{-1/2}PQ^{-1/2}$ and its square root act on $R$ with their own kernel, not an assumed identification of $\operatorname{supp}K$ and $\operatorname{supp}P$.
+
+These are repository-derived ordinary mathematical proofs and reviews, not Lean verification or a historical-priority certificate. Schur complements, operator concavity, polar decomposition, Schatten Cauchy–Schwarz, Pinsker and Fuchs–van de Graaf are the standard ingredients; the actual-loss transfer is explicitly inherited from #418. No numerical assertion is used in the proof. The sharpness claims concern the root compression, the uniform leading return comparison and the commuting finite-$e$ supremum. The same family's actual score tends to four, which does not determine the full unrestricted rank-two constant $C(2)$. The full noncentralizer $C(2)$ problem remains open here; neither an unrestricted exact finite-$e$ modulus nor attainability of score six is established.
+

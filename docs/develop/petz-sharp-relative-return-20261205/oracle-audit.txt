@@ -1,0 +1,361 @@
+Audit verdictMain theorem survives One qualification neededThe central sharp leading-order result is mathematically sound:
+$$\boxed{
+\|Y-Y_0\|_1
+\le
+2\sqrt{2b(e)\bigl(1+\min\{1,\sqrt{2b(e)}\}\bigr)}
+}$$
+under the stated physical hypotheses, with
+$$b(e)=1-\sqrt{1-e^2}.$$
+In particular,
+$$\boxed{
+\limsup_{e\downarrow0}
+\sup_{\text{admissible physical data}}
+\frac{\|Y-Y_0\|_1}{e}\le 2,
+}$$
+and the two-flag construction establishes the matching lower bound. Thus the optimal uniform leading constant is indeed 2, including when faithful physical inputs are required.I find no counterexample to the principal operator inequalities. The Schur-complement argument, the jointly weighted amplitude estimate, and the exact rank-two compression are mutually compatible.There is, however, an important distinction between:the sharp comparison of the two ordinary Petz returns;the commuting-output low-loss consequence;a statement about the full rank-two constant  $C(2)$ .The first is established by the supplied argument. The second follows subject to the stated true-loss inequality. The third is not established, and should not be inferred from this proof.I give the detailed checks below.1. Schur complement, including singular blocksWrite
+$$\sigma=
+\begin{pmatrix}
+ A_1&W\\
+ W^*&A_2
+\end{pmatrix},
+\qquad
+A=A_1\oplus A_2.$$
+The relative norm hypothesis means
+$$\left\|A^{-1/2}HA^{-1/2}\right\|<1.$$
+Because the diagonal blocks of  $H=\sigma-A$  vanish, its normalized form is
+$$A^{-1/2}HA^{-1/2}
+=
+\begin{pmatrix}0&C\\C^*&0\end{pmatrix},$$
+where
+$$C=A_1^{-1/2}WA_2^{-1/2}.$$
+Consequently,
+$$\|C\|\le e,$$
+and hence
+$$WA_2^{-1}W^*\le e^2 A_1.$$
+The reversed inequality follows identically.This argument is valid on the actual block supports. In particular, it does not require either  $A_i$  to be invertible on its ambient environment space.For  $t>0$ , take the Schur complement of the second diagonal block:
+$$S_t=A_1+tI-W(A_2+tI)^{-1}W^*.$$
+Since
+$$(A_2+tI)^{-1}\le A_2^{-1},$$
+we obtain
+$$S_t\ge (1-e^2)A_1+tI.$$
+Both sides are strictly positive on the first block support. Order reversal therefore gives
+$$\boxed{
+[(\sigma+tI)^{-1}]_{11}
+\le [(1-e^2)A_1+tI]^{-1}.
+}$$
+There is no reversal-of-order error here.The integral representation
+$$\sqrt M
+=
+\frac1\pi\int_0^\infty
+t^{-1/2}\bigl(I-t(M+tI)^{-1}\bigr)\,dt$$
+then yields
+$$\sqrt{1-e^2}\sqrt{A_1}
+\le [\sqrt{\sigma}]_{11}.$$
+The upper inequality
+$$[\sqrt{\sigma}]_{11}\le\sqrt{A_1}$$
+follows from operator concavity of the square root applied to the two-block pinching.Thus the claimed two-sided estimate is correct:
+$$\boxed{
+\sqrt{1-e^2}\sqrt{A_i}
+\le [\sqrt{\sigma}]_{ii}
+\le\sqrt{A_i}.
+}$$
+Singular-support qualification. The clean formulation should explicitly say that all operators are extended by zero to the orthogonal complements of their actual supports, while resolvents are taken on the support of  $A$ . This avoids accidentally treating a singular block as invertible on its ambient space.Sharpness of the compression factorThe proposed rare-block construction is an appropriate sharpness test.For fixed  $e$ , its determinant satisfies
+$$\sqrt{\det S_+}
+=\sqrt{q(1-q)(1-e^2)}.$$
+Using the two-dimensional square-root formula,
+$$\sqrt{S_+}
+=
+\frac{S_++\sqrt{\det S_+}\,I}
+{\sqrt{1+2\sqrt{\det S_+}}},$$
+gives
+$$\lim_{q\downarrow0}
+\frac{[\sqrt{S_+}]_{11}}{\sqrt q}
+=\sqrt{1-e^2}.$$
+So the lower scalar factor cannot be increased uniformly.This is an exact sharpness statement for the compression inequality, not merely an asymptotic estimate in  $e$ .2. Jointly weighted amplitude estimateThis is the most important part of the proof because it preserves the noncommuting physical input  $P$ .Set
+$$X=\sqrt{\sigma},\qquad X_0=\sqrt A,\qquad D=X-X_0.$$
+In block form write
+$$D=
+\begin{pmatrix}
+-L_1&B\\
+B^*&-L_2
+\end{pmatrix}.$$
+The compression result implies
+$$0\le L_i\le b(e)\sqrt{A_i}.$$
+By eigenvalue monotonicity,
+$$\|L_i\|_2
+\le b(e)\sqrt{q_i},
+\qquad q_i=\operatorname{Tr}A_i.$$
+Here and below,  $\|\cdot\|_2$  denotes the Hilbert--Schmidt norm.The diagonal blocks of  $D^2$  are
+$$(D^2)_{ii}=L_i^2+BB^*$$
+with the appropriate block placement of  $B$ .Also,
+$$\operatorname{Tr}(D^2)_{ii}
+=
+\operatorname{Tr}\sigma_{ii}
++\operatorname{Tr}A_i
+-2\operatorname{Tr}(\sqrt{\sigma})_{ii}\sqrt{A_i}.$$
+Since both first terms equal  $q_i$ ,
+$$\operatorname{Tr}(D^2)_{ii}
+=
+2\operatorname{Tr}(\sqrt{A_i}L_i)
+\le 2b(e)q_i.$$
+Therefore
+$$\boxed{
+\|B\|_2^2\le 2b(e)\min(q_1,q_2).
+}$$
+This step is correct. It is important that the two diagonal trace estimates are both used.Now define
+$$T=Q^{-1/2}\Phi(D^2)Q^{-1/2}.$$
+It is positive, and
+$$T_{ii}\le2b(e).$$
+For the off-diagonal term, use
+$$(D^2)_{12}=-L_1B-BL_2.$$
+Partial trace and Hilbert--Schmidt Cauchy--Schwarz give
+$$\begin{aligned}
+|T_{12}|
+&\le
+\frac{\|L_1\|_2\|B\|_2+
+\|B\|_2\|L_2\|_2}
+{\sqrt{q_1q_2}}\\
+&\le
+b(e)\sqrt{2b(e)}
+\frac{\sqrt{\min(q_1,q_2)}
+(\sqrt{q_1}+\sqrt{q_2})}
+{\sqrt{q_1q_2}}\\
+&\le 2b(e)\sqrt{2b(e)}.
+\end{aligned}$$
+The last inequality is uniform in the ratio  $q_1/q_2$ . In particular, it does not deteriorate when one eigenvalue of  $Q$  tends to zero.For a positive  $2\times2$  matrix, the maximum row-sum estimate gives
+$$\|T\|
+\le2b(e)(1+\sqrt{2b(e)}).$$
+Positivity also gives
+$$\|T\|\le\operatorname{Tr}T\le4b(e).$$
+Combining,
+$$\boxed{
+\|T\|
+\le
+2b(e)\bigl(1+\min\{1,\sqrt{2b(e)}\}\bigr).
+}$$
+There is no missing factor of two in this compression.3. The physical amplitude identityThis part is particularly strong: it avoids replacing the noncommuting  $P,Q$  by a scalar or diagonal approximation.Put
+$$K=Q^{-1/2}PQ^{-1/2},
+\qquad
+V(M)=I_E\otimes M.$$
+Define
+$$F=XV(\sqrt K),\qquad
+F_0=X_0V(\sqrt K).$$
+Because
+$$\Phi(\sigma)=\Phi(A)=Q,$$
+the two amplitudes satisfy
+$$\|F\|_2^2=\|F_0\|_2^2
+=\operatorname{Tr}(KQ)=\operatorname{Tr}P=1.$$
+Furthermore,
+$$\begin{aligned}
+\|F-F_0\|_2^2
+&=\operatorname{Tr}\bigl(V(\sqrt K)D^2V(\sqrt K)\bigr)\\
+&=\operatorname{Tr}(PT).
+\end{aligned}$$
+The partial-trace bimodule identity is being used correctly here.The left Gram matrices are precisely
+$$FF^*=Y,\qquad F_0F_0^*=Y_0.$$
+Factoring their difference,
+$$FF^*-F_0F_0^*
+=(F-F_0)F^*+F_0(F-F_0)^*,$$
+gives
+$$\begin{aligned}
+\|Y-Y_0\|_1
+&\le(\|F\|_2+\|F_0\|_2)\|F-F_0\|_2\\
+&=2\sqrt{\operatorname{Tr}(PT)}\\
+&\le2\sqrt{\|T\|}.
+\end{aligned}$$
+This proves the asserted inequality.One technical clarification: if  $P$  is singular,  $K$  and its square root are taken on the support of  $P$ , with zero extension elsewhere. No additional faithfulness assumption on  $P$  is necessary.Uniform leading constantSince
+$$b(e)=\frac{e^2}{2}+O(e^4),$$
+we have
+$$2\sqrt{2b(e)(1+\sqrt{2b(e)})}
+=2e+O(e^2).$$
+The alternative  $4b(e)$  branch in the minimum is irrelevant sufficiently close to zero.Thus the leading upper constant is exactly the claimed candidate  $2$ .4. Sharpness of the leading constant: exact physical familyThe two-flag example is a genuine physical realization, not an abstract block-matrix counterexample.The matrices satisfy
+$$\det S_\pm=q(1-q)(1-e^2)>0,$$
+so both are faithful for the stated parameter range.Moreover,
+$$\frac{S_++S_-}{2}
+=\begin{pmatrix}q&0\\0&1-q\end{pmatrix}.$$
+Thus the actual partial-trace marginal is exactly the prescribed nonscalar  $Q$ , and the pinching is exactly  $A$ .The normalized relative perturbation is
+$$A^{-1/2}(S_\pm-A)A^{-1/2}
+=
+\begin{pmatrix}
+0&\pm e\\
+\pm e&0
+\end{pmatrix}.$$
+Its operator norm is exactly  $e$ .Exact return calculationFor  $P=|0\rangle\langle0|$ , the pinched return is
+$$Y_0=P.$$
+The unpinched return in each flag is a pure state with vector
+$$v_+=\frac{\sqrt{S_+}|0\rangle}{\sqrt q},$$
+or its sign-conjugate counterpart.Since  $\|v_+\|=1$ , the pure-state trace-distance identity applies:
+$$\bigl\||v_+\rangle\langle v_+|-P\bigr\|_1
+=2\sqrt{1-|\langle0,v_+\rangle|^2}.$$
+The square-root formula gives
+$$\boxed{
+\frac{\|Y-Y_0\|_1}{e}
+=
+\frac{2\sqrt{1-q}}
+{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}}.
+}$$
+This is an exact identity, not an asymptotic expansion.In particular, along every joint path
+$$q\downarrow0,\qquad e\downarrow0,$$
+we obtain
+$$\frac{\|Y-Y_0\|_1}{e}\longrightarrow2.$$
+Therefore the upper leading constant cannot be improved.The construction also verifies that the sharpness is compatible with an actual partial trace, actual faithful references, and an actual source having the prescribed marginal.5. True entropy loss of the attaining familyThis is another important point: the source marginal is not freely assigned.The source is
+$$\rho=\frac12(P\oplus P),$$
+and its retained marginal is  $P$ .The relative entropy loss under the partial trace is
+$$\Delta
+=
+D(\rho\|\sigma)-D(P\|Q).$$
+The flag multiplicities cancel correctly, giving
+$$\boxed{
+\Delta=\log q-\langle0|\log S_+|0\rangle.
+}$$
+In particular, the factor  $1/2$  in the two flag blocks does not leave an additional  $\log2$  term.Let  $\lambda_+,\lambda_-$  be the eigenvalues of  $S_+$ , with  $\lambda_+>\lambda_-$ . Then
+$$\lambda_+\lambda_-=q(1-q)(1-e^2),$$
+and
+$$\lambda_++\lambda_-=1.$$
+The exact expression
+$$\lambda_+
+=\frac{1+\sqrt{(1-2q)^2+4e^2q(1-q)}}2$$
+shows, uniformly in the specified parameter region, that
+$$\lambda_+-(1-q)=q-\lambda_-=O(e^2q).$$
+The large-eigenvalue spectral weight of  $|0\rangle$  is
+$$p_+
+=
+\frac{q-\lambda_-}{\lambda_+-\lambda_-}
+=O(e^2q).$$
+Consequently,
+$$\begin{aligned}
+\langle0|\log S_+|0\rangle
+&=p_+\log\lambda_+
+ +(1-p_+)\log\lambda_-\\
+&=\log\lambda_-+O(e^2q(1+|\log q|)).
+\end{aligned}$$
+Using the determinant identity,
+$$\log q-\log\lambda_-
+=
+-\log(1-q)-\log(1-e^2)+\log\lambda_+.$$
+The first and third terms cancel to  $O(e^2q)$ . Hence
+$$\boxed{
+\Delta
+=
+-\log(1-e^2)
++O(e^2q(1+|\log q|)).
+}$$
+The error estimate is uniform in the stated range.It follows that
+$$\boxed{
+\frac{\Delta}{e^2}\longrightarrow1
+}$$
+on every joint path  $e,q\downarrow0$ .Combining this with the exact return formula,
+$$\frac{\|Y-Y_0\|_1^2}{\Delta}
+\longrightarrow4.$$
+Thus the attaining family has both properties claimed:
+$$\boxed{
+\text{ordinary-return score}\longrightarrow4,
+\qquad
+\frac{e}{\sqrt{\Delta}}\longrightarrow1.
+}$$
+Faithful-source qualificationThe replacement
+$$P_t=(1-t)P+tI/2$$
+is legitimate.For the resulting physical source
+$$\rho_t=\frac12(P_t\oplus P_t),$$
+the two returns depend linearly on  $P_t$ . Therefore
+$$\|Y_t-Y_{0,t}\|_1
+=
+\|Y-Y_0\|_1+O(t).$$
+The entropy-loss expression is also particularly simple. The source entropy terms cancel between the joint and marginal relative entropies:
+$$\boxed{
+\Delta_t
+=
+\operatorname{Tr}
+P_t\bigl(\log Q-\log S_+\bigr).
+}$$
+This is indeed affine in  $P_t$ .Furthermore, the relative comparison
+$$(1-e)A\le S_+\le(1+e)A$$
+implies
+$$\|\log A-\log S_+\|
+\le-\log(1-e).$$
+Thus
+$$|\Delta_t-\Delta|=O(te).$$
+Taking
+$$q=e^4,\qquad t=e^4$$
+makes both perturbations negligible relative to the leading  $e$  return difference and  $e^2$  entropy loss.This establishes sharpness even for faithful source states and faithful reference states. There is no hidden incompatibility between the source marginal and the physical recovery map.6. Commuting-output low-loss consequenceThe commuting case has a stronger estimate than the unrestricted return comparison.If
+$$[P,Q]=0,$$
+then  $P$  is diagonal in the two rank-one spectral blocks of  $Q$ . Therefore
+$$\operatorname{Tr}(PT)
+\le 2b(e)\operatorname{Tr}P=2b(e).$$
+The amplitude argument improves to
+$$\boxed{
+\|Y-Y_0\|_1\le2\sqrt{2b(e)}.
+}$$
+This is a valid improvement for commuting  $P,Q$ , not for arbitrary noncommuting  $P,Q$ .The subsequent entropy argument uses the additional true-loss inequality from the supplied Theorem 329.1. With  $C_P=0$ , it gives
+$$a=\Delta+
+\min\left\{
+\log(1+e),
+\theta^2+\theta\sqrt{\theta^2+2\Delta}
+\right\},$$
+where
+$$\theta=-\log(1-e).$$
+Pinsker and the triangle inequality then yield
+$$\|\rho-Y\|_1
+\le\sqrt{2a}+2\sqrt{2b(e)}.$$
+Using the second term in the minimum,
+$$\begin{aligned}
+2a
+&\le
+2\Delta+2\theta^2
++2\theta\sqrt{\theta^2+2\Delta}\\
+&=
+\bigl(\theta+\sqrt{\theta^2+2\Delta}\bigr)^2.
+\end{aligned}$$
+Consequently,
+$$\boxed{
+\|\rho-Y\|_1
+\le
+\theta+\sqrt{\theta^2+2\Delta}
++2\sqrt{2b(e)}.
+}$$
+This confirms the proposed low-loss estimate.For  $\Delta\downarrow0$ , suppose
+$$\limsup\frac e{\sqrt\Delta}\le x.$$
+Since
+$$\frac{\theta}{e}\longrightarrow1,
+\qquad
+\frac{2\sqrt{2b(e)}}e\longrightarrow2,$$
+we obtain
+$$\boxed{
+\limsup
+\frac{\|\rho-Y\|_1^2}{\Delta}
+\le
+\bigl(3x+\sqrt{x^2+2}\bigr)^2.
+}$$
+The algebra here is correct. In particular, there is no missing  $x^2$  contribution from the estimate for  $a$ .Exact numerical threshold for score sixTo make the upper bound reach six, solve
+$$3x+\sqrt{x^2+2}=\sqrt6.$$
+The relevant nonnegative solution is
+$$\boxed{
+x_*=\frac{3\sqrt6-\sqrt{22}}8
+=0.332256683565763\ldots
+}$$
+Therefore, if a sequence of commuting-marginal physical examples has score tending to six, the necessary condition is
+$$\boxed{
+\liminf\frac e{\sqrt\Delta}\ge x_*.
+}$$
+The subsequence argument is essential: if the liminf were smaller, there would be a subsequence bounded away below  $x_*$ , contradicting the low-loss upper bound on that subsequence.This is a necessary threshold, not a sufficient construction achieving six.7. What this proof does not establish: full  $C(2)$ This distinction should be explicit in any theorem statement or repository review.There are three different quantities:ClaimStatusSharp leading constant for  $\|Y-Y_0\|_1/e$ Proved: exactly 2Actual ordinary-return score  $\|Y-Y_0\|_1^2/\Delta$  in the attaining familyProved: tends to 4Commuting-marginal low-loss score upper boundFollows from the supplied Theorem 329.1Full optimal rank-two constant  $C(2)$ Not determined by this proofThe last distinction matters for two reasons.First, the comparison estimate controls the difference between two recovery outputs:
+$$Y-Y_0.$$
+It does not directly control every possible discrepancy between the original source  $\rho$  and the unpinched recovered output  $Y$ .Second, the commuting argument uses the additional loss estimate and the condition  $[P,Q]=0$ . It cannot be transferred to arbitrary noncommuting  $P,Q$  merely because the retained dimension is two.In particular, the attaining family giving score four does not prove that the full rank-two optimal constant is four.Nor does the necessary threshold for score six establish that six is attainable.These are separate extremal questions.8. Final list of corrections and qualificationsI would make the following editorial changes before accepting the proof as a complete standalone result.1. Specify support conventions in the Schur complement. State that  $A_i^{-1}$  acts on  $\operatorname{supp}A_i$ , and resolvents are taken on  $\operatorname{supp}A$ . The proof itself survives singular blocks.2. State the source normalization. The amplitude normalization uses  $\operatorname{Tr}P=1$ . If subnormalized inputs are intended, the bound must be rescaled or reformulated.3. State the commuting condition explicitly. The improved  $2\sqrt{2b(e)}$  estimate requires  $P$  to commute with  $Q$ .4. Keep Theorem 329.1 as an explicit dependency. The low-loss threshold follows from its stated true-loss estimate; it is not derived solely from the return-comparison theorem.5. Do not promote the score-four construction to a full  $C(2)$  optimality claim. It establishes a lower-bound example for the relevant score, not the complete extremal problem.ConclusionAccept the sharp return theoremThe central proof passes my independent mathematical audit.The particularly important results are:
+$$\boxed{
+\sqrt{1-e^2}\sqrt{A_i}
+\le[\sqrt{\sigma}]_{ii}
+\le\sqrt{A_i}
+}$$
+and
+$$\boxed{
+\|Y-Y_0\|_1
+\le
+2\sqrt{2b(e)(1+\min\{1,\sqrt{2b(e)}\})}.
+}$$
+The two-flag construction supplies an exact physical matching example, including its true entropy loss, and the faithful perturbation preserves the limiting constants.The resulting optimal leading coefficient is
+$$\boxed{C_{\mathrm{return},2}^{\mathrm{leading}}=2.}$$
+The commuting low-loss threshold is also algebraically correct:
+$$\boxed{
+x_*=\frac{3\sqrt6-\sqrt{22}}8
+\approx0.3322566836.
+}$$
+My recommendation: accept this as a sharp rank-two physical relative stability theorem for the ordinary Petz return against its pinched-reference counterpart. Retain the full  $C(2)$  question as unresolved by this argument.

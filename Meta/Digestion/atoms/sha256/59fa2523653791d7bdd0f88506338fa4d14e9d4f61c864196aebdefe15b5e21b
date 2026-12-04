@@ -1,0 +1,23 @@
+## 331. Sharp relative rank-two ordinary-return comparison
+
+This append follows [PR #418](https://github.com/the-omega-institute/trureturing-source-theories/pull/418), pinned at `38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02`, and strengthens the return comparison of §328. Earlier bytes and claims remain unchanged. Use exactly the finite-dimensional physical domain of §327: normalized states, the actual partial trace $\Phi=\operatorname{Tr}_E$, actual nonscalar rank-two $Q=\Phi(\sigma)$, retained space $R=\operatorname{supp}Q$, $V(M)=I_E\otimes M$, and its two rank-one retained spectral sectors. Put $A=\mathcal E_Q(\sigma)=A_1\oplus A_2$, $H=\sigma-A$, and
+
+$$
+e=\|A^{-1/2}HA^{-1/2}\|_\infty<1,\qquad b=1-\sqrt{1-e^2}.
+$$
+
+All joint inverses act on the actual block supports $S_i=\operatorname{supp}A_i$. Positivity puts $W=H_{12}$ between $S_2$ and $S_1$, so the relative condition gives $(1-e)A\le\sigma\le(1+e)A$ and the exact common support $S=\operatorname{supp}\sigma=\operatorname{supp}A$. This support need not be a product. Extend roots by zero on its complement. For any normalized retained $P$, including singular and noncommuting $P$, put $K=Q^{-1/2}PQ^{-1/2}$ and
+
+$$
+Y=\sqrt\sigma V(K)\sqrt\sigma,\qquad Y_0=\sqrt A V(K)\sqrt A.
+$$
+
+These are two ordinary Petz returns at the same actual marginal whenever a physical source is specified. Norms throughout are the original full trace norm, without a factor of one half. For entropy statements retain the original normalized source $\rho$ supported in $S$, its actual $P=\Phi(\rho)$, and the actual finite nonnegative losses
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+\Delta_0=D(\rho\Vert A)-D(P\Vert Q),
+$$
+
+with natural logarithms on the indicated supports. The return comparison itself is valid for every retained density $P$; its sharpness below is realized by actual sources.
+

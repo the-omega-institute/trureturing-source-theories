@@ -1,0 +1,176 @@
+Sharp leading relative stability of the ordinary Petz return at retained rank two
+
+Use the physical setup of Theory #418, §§327–330, pinned at
+38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02. Let Phi be the actual partial
+trace over a finite environment and Q=Phi(sigma) its actual nonscalar
+rank-two reference marginal. Restrict the retained space to support Q,
+and put A=E_Q(sigma)=A_1 direct sum A_2 using the two rank-one spectral
+projections Q. Write H=sigma-A and set
+
+  e=||A^(-1/2) H A^(-1/2)|| < 1,     b(e)=1-sqrt(1-e^2).
+
+All joint inverses are on the actual blocks' supports. Let Y and Y_0 be
+the actual ordinary Petz returns of a common actual P, computed using
+sigma and A, respectively. Then
+
+  ||Y-Y_0||_1 <= 2 sqrt( 2 b(e) [1+min(1,sqrt(2 b(e)))] ).
+
+The optimal leading constant in the full trace norm at e down to zero
+is exactly 2, uniformly over every finite actual reference and retained
+P, even if only faithful physical states are admitted. When P commutes
+with Q, the exact uniform finite-e supremum is 2e for every 0<e<1. This concerns
+the actual comparison of two ordinary returns at a common physical P.
+The same attaining family has actual ordinary Petz score tending to 4
+and e/sqrt(Delta) tending to 1.
+
+1. An exact sharp operator compression inequality
+
+Let W=H_12 in the Q-spectral block order. By the relative bound on the
+common support, W A_2^(-1) W* <= e^2 A_1 and the reversed inequality
+holds with indices swapped. For t>0 the Schur complement on the joint
+support gives
+
+  [(sigma+t I)^(-1)]_11
+    = [A_1+t I - W (A_2+t I)^(-1) W*]^(-1)
+    <= [(1-e^2) A_1+t I]^(-1).
+
+The right comparison follows by order reversal of positive inverses,
+using (A_2+t I)^(-1)<=A_2^(-1). The two positive operators under the
+inverse share the same first block support. The t-integral formula
+for the square root uses I-t(sigma+t I)^(-1) in the integrand with
+weight t^(-1/2)/pi. Apply the displayed bound there and integrate:
+
+  sqrt(1-e^2) sqrt(A_i) <= [sqrt(sigma)]_ii <= sqrt(A_i).
+
+The upper bound is operator concavity of sqrt under the two-block
+pinching. Zero extension across support complements preserves these
+relations. The lower scalar factor is sharp for every fixed 0<e<1,
+as is seen in the rare block of the example in part 3 as q tends to
+zero. Indeed its square root formula shows [sqrt(S_+)]_11/sqrt(q)
+tends to sqrt(1-e^2), and the two physical flags give equal ratios.
+
+2. Jointly weighted amplitude estimate
+
+Define X=sqrt(sigma), X_0=sqrt(A), D=X-X_0, and
+T=Q^(-1/2) Phi(D^2) Q^(-1/2). In the Q-basis let q_i=Tr A_i.
+Write D_ii=-L_i and D_12=B. Part 1 gives 0<=L_i<=b(e) sqrt(A_i),
+hence ||L_i||_HS<=b(e) sqrt(q_i). The latter follows by individual
+eigenvalue monotonicity for the two ordered positive operators.
+Since X_0 is block diagonal, Tr X^2_ii=Tr (X_0^2)_ii=q_i, where
+the subscript means compression of the whole square. Therefore
+
+  Tr(D^2)_ii=2 Tr(sqrt(A_i) L_i)<=2 b(e) q_i.
+
+It follows that T is positive with T_ii<=2b(e) and
+||B||_HS<=sqrt(2 b(e) min_i q_i), using both diagonal block traces
+of D^2. The off-diagonal scalar trace uses just the two same physical
+blocks, since (D^2)_12= -L_1 B-B L_2. By Hilbert--Schmidt Cauchy,
+
+  |T_12| <= b(e) sqrt(2 b(e) min(q_1,q_2))
+                (sqrt(q_1)+sqrt(q_2))/sqrt(q_1 q_2)
+           <= 2 b(e) sqrt(2 b(e)).
+
+The row bound for a 2 by 2 self-adjoint matrix and the trace bound for
+a positive matrix now give
+  ||T|| <= min(4b(e), 2b(e)(1+sqrt(2b(e)))).
+
+Put K=Q^(-1/2)P Q^(-1/2) and V(M)=I_E tensor M. The two amplitudes
+F=X V(sqrt K), F_0=X_0 V(sqrt K) both have unit Hilbert--Schmidt norm,
+since both physical references have marginal Q. By cyclicity and the
+partial trace bimodule identity,
+  ||F-F_0||_HS^2=Tr(P T).
+Here the exact physical amplitude factor keeps fully noncommuting P,Q
+and no factorization of sqrt K is needed. The two left Grams are
+Y and Y_0. Their difference has trace norm at most 2||F-F_0||_HS by
+factoring the difference and applying Schatten Cauchy--Schwarz.
+The bound follows. Since 2b(e)/e^2=2/(1+sqrt(1-e^2)) tends to one,
+the uniform leading constant is at most 2.
+
+If P commutes with Q, the physical amplitude overlap is
+  Re Tr(F_0*F)=sum_i (P_i/q_i) Tr(sqrt(A_i) X_ii)
+             >=sqrt(1-e^2).
+This follows from part 1 and the exact reference marginal. Root
+fidelity of the two Gram states equals ||F_0*F||_1, as follows
+from polar decompositions, and is at least this overlap. The
+Fuchs--van de Graaf inequality therefore gives the exact finite
+commuting-marginal upper ||Y-Y_0||_1<=2e. At fixed e its supremum
+equals 2e by the rare block limit q->0 below. The supremum also
+holds with only faithful source states, by mixing P a vanishing
+amount with I/2 as q decreases.
+Further, when
+[P,Q]=0, loss for A is exactly D(rho||Y_0) on the supported source
+corner, since A commutes with V(Q^-1 P). For a singular P, positivity
+places rho in E tensor support P, so this calculation uses just that
+support. Combining Pinsker and the true-loss bound in Theorem 329.1
+with C_P=0 gives, at any finite loss Delta,
+
+  ||rho-Y||_1 <= sqrt(2 a) + 2e,
+  a=Delta+min{log(1+e), theta^2+theta sqrt(theta^2+2 Delta)},
+  theta=-log(1-e).
+
+Consequently for Delta tending to zero positively with limsup
+e/sqrt(Delta)<=x, the commuting-marginal actual score has limsup at
+most [3x+sqrt(x^2+2)]^2. This follows by solving
+sqrt(2Delta_0)<=theta+sqrt(theta^2+2Delta) from the same loss inequality
+and using the return bound. In particular scores approaching six
+require the lower limit of e/sqrt(Delta) to be at least
+(3sqrt(6)-sqrt(22))/8, by applying the bound to a subsequence. This
+comparison is valid with arbitrary simultaneous support and spectrum
+changes in the original relative class.
+
+3. Actual two-flag attaining family and its true loss
+
+Take a two-dimensional classical flag and a retained qubit. For
+0<q<1/4, 0<e<1, let
+
+  S_+=[[q,e sqrt(q(1-q))],[e sqrt(q(1-q)),1-q]],
+  S_-=diag(1,-1) S_+ diag(1,-1),
+  sigma=(S_+ direct sum S_-)/2,
+  A=(diag(q,1-q) direct sum diag(q,1-q))/2.
+
+Both references are faithful, their true retained marginal is
+Q=diag(q,1-q), and the normalized relative off-diagonal norm is exactly
+e. Let P=|0><0| and rho=(P direct sum P)/2. The two flag signs give
+the same two-dimensional norm calculation. In a flag, after
+normalizing its common weight 1/2 away, the recovered state is
+the pure state of column sqrt(S_+) |0>/sqrt(q), whereas the pinched
+ordinary return is P. The column is a unit vector since S_+ has
+first entry q. For a positive 2 by 2 matrix S of trace one,
+  sqrt(S)=(S+sqrt(det S) I)/sqrt(1+2sqrt(det S)),
+as follows by Cayley--Hamilton. The two-pure-state trace formula gives
+
+  ||Y-Y_0||_1/e =
+    2 sqrt(1-q)/sqrt(1+2sqrt(q(1-q)(1-e^2))).
+
+Its joint limit as e and q tend to zero is exactly 2. On this actual
+source Y_0=rho. The true loss for the unpinched reference is
+
+  Delta=log q-<0| log(S_+) |0>.
+
+Let lambda_+>lambda_->0 be the exact eigenvalues of S_+. Uniformly for
+e<=1/2 and q<=1/4,
+  lambda_+-(1-q)=q-lambda_-=O(e^2 q),
+  lambda_- = q(1-q)(1-e^2)/lambda_+ .
+The first estimate follows by rationalizing the exact spectral gap
+sqrt((1-2q)^2+4e^2 q(1-q)), whose denominator after rationalization is
+bounded away from zero. The projection of the rare vector onto the
+large eigenspace has squared norm
+p_+=(q-lambda_-)/(lambda_+-lambda_-)=O(e^2 q).
+Consequently
+  Delta=-log(1-e^2)+O(e^2 q(1+|log q|)).
+For the logarithmic factor used here lambda_- is between fixed positive
+multiples of q, and lambda_+ is between fixed positive constants.
+Thus Delta/e^2 tends to one on every joint path e,q down to zero.
+This proves the stated actual score and the e/sqrt(Delta) limit.
+
+All these limiting claims persist for faithful inputs. Replace P by
+P_t=(1-t)P+t I/2 and use the corresponding true product flag source.
+Take, for instance, q=e^4 and t=e^4. The two recovery maps and the
+sources are affine in t, so the trace norm differences change by
+O(t). On this product-flag source, the two entropy differences cancel
+the source entropy exactly. The resulting Delta is affine in P_t,
+with diagonal coefficient given by the entries of
+log(diag(q,1-q))-log S_+. Log monotonicity under the relative bound
+gives norm at most -log(1-e), so the change in Delta is O(t e).
+With these choices all limits above follow. There is no freedom to
+assign the source an inconsistent marginal.

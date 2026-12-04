@@ -1,0 +1,78 @@
+**Theorem 333.1 (Two-flag family and score four).** Let the environment be a two-dimensional classical flag. For $0<q<1/4$, $0<e<1$, put
+
+$$
+S_+=\begin{pmatrix}q&e\sqrt{q(1-q)}\\e\sqrt{q(1-q)}&1-q\end{pmatrix},\qquad
+S_-=\operatorname{diag}(1,-1)S_+\operatorname{diag}(1,-1),
+$$
+
+$$
+\sigma=\tfrac12(S_+\oplus S_-),\quad
+A=\tfrac12(\operatorname{diag}(q,1-q)\oplus\operatorname{diag}(q,1-q)),\quad
+P=|0\rangle\langle0|,\quad \rho=\tfrac12(P\oplus P).
+$$
+
+These are actual physical data with faithful references, actual nonscalar rank-two $Q=\operatorname{diag}(q,1-q)$, relative norm exactly $e$, and $Y_0=\rho$. Exactly,
+
+$$
+\frac{\|Y-Y_0\|_1}{e}
+=\frac{2\sqrt{1-q}}{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}},\qquad
+\Delta=\log q-\langle0|\log S_+|0\rangle.
+$$
+
+At fixed $e$, the return distance tends to $2e$ as $q\downarrow0$. On every joint path $e,q\downarrow0$,
+
+$$
+\frac{\Delta}{e^2}\longrightarrow1,\qquad
+\frac{\|\rho-Y\|_1^2}{\Delta}\longrightarrow4,\qquad
+\frac e{\sqrt\Delta}\longrightarrow1.
+$$
+
+The leading return constant and these actual-score limits also occur with faithful sources.
+
+Proof. The flag average is exactly $Q$ and $\det S_\pm=q(1-q)(1-e^2)>0$. Whitening each flag's off-diagonal perturbation gives entries $\pm e$, hence relative norm exactly $e$. In either flag the normalized return is the pure state of $v_+=\sqrt{S_+}|0\rangle/\sqrt q$, with sign conjugation in the other flag; $\|v_+\|=1$. For a positive two-by-two trace-one matrix, Cayley–Hamilton gives
+
+$$
+\sqrt S=\frac{S+\sqrt{\det S}\,I}{\sqrt{1+2\sqrt{\det S}}}.
+$$
+
+The pure-state full trace norm formula and summation of the two flag weights give the exact displayed distance. With $d=\sqrt{q(1-q)(1-e^2)}$, the rare compression ratio is
+
+$$
+\frac{(\sqrt{S_+})_{00}}{\sqrt q}
+=\frac{\sqrt q+\sqrt{(1-q)(1-e^2)}}{\sqrt{1+2d}}
+\longrightarrow\sqrt{1-e^2}
+$$
+
+at each fixed $e$, proving also Lemma 331.1's sharpness. The common flag weights cancel from the actual entropy difference and give the displayed $\Delta$, rather than a surrogate recovered-state entropy.
+
+Let $\lambda_+>\lambda_->0$ be the eigenvalues of $S_+$. Uniformly for $e\le1/2$, $q\le1/4$, rationalizing the spectral gap $\sqrt{(1-2q)^2+4e^2q(1-q)}$ gives
+
+$$
+\lambda_+-(1-q)=q-\lambda_-=O(e^2q),\quad
+\lambda_- =\frac{q(1-q)(1-e^2)}{\lambda_+},\quad
+p_+=\frac{q-\lambda_-}{\lambda_+-\lambda_-}=O(e^2q).
+$$
+
+Here $p_+$ is the spectral weight of $|0\rangle$ in the large eigenspace, and the gap is at least $1/2$. The exact identities
+
+$$
+\log q-\log\lambda_-=-\log(1-e^2)+\log\frac{\lambda_+}{1-q},\qquad
+(\log S_+)_{00}=\log\lambda_-+p_+\log\frac{\lambda_+}{\lambda_-}
+$$
+
+give
+
+$$
+\Delta=-\log(1-e^2)+O(e^2q(1+|\log q|)).
+$$
+
+Indeed $\lambda_-$ lies between fixed positive multiples of $q$ and $\lambda_+$ between fixed positive constants on this parameter range. Thus the error divided by $e^2$ vanishes on every joint path, proving the actual-loss and score limits.
+
+For faithful sources replace $P$ by $P_t=(1-t)P+tI/2$ and retain the actual source $\rho_t=\tfrac12(P_t\oplus P_t)$. Both returns and sources are affine in $t$, so the distances change by $O(t)$, uniformly in $q$. Cancellation of the source entropy gives exactly
+
+$$
+\Delta_t=\operatorname{Tr}P_t\,[\log Q-\log S_+].
+$$
+
+Relative order and log monotonicity give $\|\log Q-\log S_+\|_\infty\le-\log(1-e)$, so the loss changes by $O(te)$ as $e\downarrow0$. Taking $q=t=e^4$ preserves all joint limits with faithful sources and references. At each fixed $e$, take any $t(q)>0$ tending to zero for the same supremum $2e$. Every source has its specified actual marginal.
+

@@ -1,0 +1,11 @@
+{
+  "input_sha256": {
+    "proof.txt": "fb7c6e1c9401873d92d11f175719bed59ac7b099f7844b306a8f6f8b733ab880",
+    "independent-audit.txt": "3b197d4f8e566e0be88c1f405eed05a7a97b5ab5029792f0fdaae5867e31541f",
+    "oracle-audit.txt": "e200c766b171c0f8c834b89217d63e274d0d22f78f0704da1a7aabcf7f609c06"
+  },
+  "audit_scope": {
+    "independent-audit.txt": "Exact current proof hash, including finite-e commuting modulus.",
+    "oracle-audit.txt": "Earlier draft: general leading theorem and attainment; not the stronger finite-e commuting modulus."
+  }
+}
