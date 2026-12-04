@@ -1,0 +1,49 @@
+**Theorem 350.1 (Sharp arbitrary-source tangent at a fixed faithful coherent target).** Fix $P=\left(\begin{smallmatrix}p&h\\h&q\end{smallmatrix}\right)$ with $p+q=1$, $0<h<\sqrt{pq}$; a diagonal unitary covers every nonzero complex target coherence. For arbitrary finitely many weights $a_i>0$, $\sum_i a_i=1$, consider
+
+$$
+M_i(t)=a_iI+t\begin{pmatrix}u_i&w_i\\\overline w_i&v_i\end{pmatrix},\qquad
+X_i(t)=a_iP+tD_i,
+\quad \sum_i u_i=\sum_i v_i=\sum_i w_i=0,\quad\sum_iD_i=0.
+$$
+
+The $D_i$ are arbitrary Hermitian source tangents and $w_i$ arbitrary complex coherences. Among directions with nonzero quadratic loss, the sharp score coefficient, in the order $\tau\downarrow0$ followed by $t\to0$ with $P$ fixed, is
+
+$$
+C_{\rm loc}(P)=2+4q+4h^2/q=6-4\det(P)/P_{11}<6.
+$$
+
+Proof. Write $\mathcal K_P(T)=\int_0^1P^sTP^{1-s}\,ds$, $\mathcal T_P=\mathcal K_P^{-1}$, $A_i=\operatorname{diag}(u_i,v_i)$ and $W_i=\left(\begin{smallmatrix}0&w_i\\0&0\end{smallmatrix}\right)$. Direct expansion of the actual collapsed loss and return gives
+
+$$
+\Delta_0(t)=\frac{t^2}{2}\sum_i\mathcal Q_i/a_i+O(t^3),\quad
+\mathcal Q_i=\operatorname{Tr}D_i\mathcal T_P(D_i)-2\operatorname{Tr}D_iA_i
++\operatorname{Tr}PA_i^2+2q|w_i|^2,\qquad
+E_i=D_i-(A_iP+PA_i)/2-W_iP-PW_i^*.
+$$
+
+For one flag complete the square using $Z=D-\mathcal K_P(A)$ and $A=\alpha I+dF$, $F=|0\rangle\langle0|$. With $\nu=\operatorname{Tr}PF-\operatorname{Tr}F\mathcal K_P(F)>0$, the exact dual quadratic optimization is
+
+$$
+\sup\frac{(\operatorname{Tr}HE)^2}{\mathcal Q}
+=\operatorname{Tr}H\mathcal K_P(H)
++\frac{[\operatorname{Tr}H(\mathcal K_P(F)-(FP+PF)/2)]^2}{\nu}
++\frac2q|(PH)_{10}|^2.
+$$
+
+Diagonalizing $P$, put $r=\sqrt{4h^2+(p-q)^2}$ and $\theta=r/\operatorname{atanh}r\le1$. For $H=n_xX+n_yY+n_zZ$, the dual expression becomes
+
+$$
+n_x^2+n_z^2+\frac2q(qn_x+hn_z)^2+(\theta+2q)n_y^2.
+$$
+
+Its largest eigenvalue is $1+2(q^2+h^2)/q=C_{\rm loc}/2$; the identity contraction gives the smaller value $1+2h^2/q$. These exhaust the extreme Hermitian contractions. Trace-norm duality and weighted Cauchy–Schwarz therefore give $(\sum_i\|E_i\|_1)^2\le(C_{\rm loc}/2)\sum_i\mathcal Q_i/a_i$.
+
+For sharpness use two weights $1/2$ and opposite tangents $(u,v,w,D)$, where $d_P=pq-h^2$, $R^2=q^2+h^2$, $S=1+2R^2/q$, and
+
+$$
+u=q(p-q)-2h^2,\quad v=0,\quad w=-hR^2/q,\quad
+D=d_P\begin{pmatrix}p-q&h\\h&0\end{pmatrix}.
+$$
+
+Then $\mathcal Q=h^2R^2S$, $E=\left(\begin{smallmatrix}h^2S&hqS/2\\hqS/2&0\end{smallmatrix}\right)$ and $\|E\|_1=hRS$, giving $2\|E\|_1^2/\mathcal Q=C_{\rm loc}$. All blocks are positive for sufficiently small $|t|$, with exact marginals. A zero quadratic loss forces zero first-order error; no higher-order ratio follows by dividing by zero. The assertion is nonuniform as $h\to0$ or $P$ degenerates.
+

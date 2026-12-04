@@ -1,0 +1,18 @@
+{
+  "proof.txt": {
+    "sha256": "a880e52862fb52755cf0102bd3fc53d4c96c1338d74b9be5eaa732be094b58f4",
+    "bytes": 22261
+  },
+  "oracle-audit.txt": {
+    "sha256": "92a88ab98cb2315ea0d647e04f20756e545eaf4918acd4613ec4872a7587ae2d",
+    "bytes": 13101
+  },
+  "check.py": {
+    "sha256": "8457f36b23418cea0cc506026c4eccbee26f93dc5c2fa2048752710d9b401c00",
+    "bytes": 3655
+  },
+  "check-output.txt": {
+    "sha256": "249859b72601ff274bc178eba34dee3be66940331f0e6912336cbdab8f252226",
+    "bytes": 1383
+  }
+}

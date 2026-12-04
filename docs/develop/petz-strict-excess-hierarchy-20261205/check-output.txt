@@ -1,0 +1,12 @@
+EXACT SYMBOLIC CHECKS {'exact_source_determinant': True, 'commuting_optimal_field': True, 'optimal_source_identity': True, 'optimal_trace_error': True, 'optimal_loss_quadratic': True, 'boundary_source_det_1': True, 'boundary_effect_det_1': True, 'boundary_source_det_-1': True, 'boundary_effect_det_-1': True, 'exact_marginal': True, 'exact_reference_marginal': True}
+T series: 3*e + 7*e**3/2 + 77*e**5/8 + 495*e**7/16 + O(e**9)
+J series: 6*e**2 + 20*e**4 + 224*e**6/3 + 288*e**8 + O(e**10)
+4T^2/J series: 6 - 6*e**2 - 8*e**4 - 18*e**6 + O(e**8)
+optimized boundary series: 6 - 6*e**2 - 20*e**4/3 - 14*e**6 + O(e**8)
+boundary radical identities at e=9/82: exact pass
+EXPLORATORY MPMATH; NOT OUTWARD-ROUNDED CERTIFICATES
+0.1 loss 3.103883170698195e-10 score 5.9391814820016688457 (6-score)/e^2 6.081851799833115 min_source_eig 2.0e-9
+0.05 loss 2.954331645951062e-13 score 5.9849497167744555461 (6-score)/e^2 6.020113290217782 min_source_eig 8.7890625e-12
+0.02 loss 3.076102126145239e-17 score 5.9975987188467138366 (6-score)/e^2 6.003202883215408 min_source_eig 6.144e-15
+0.01 loss 3.001000373477389e-20 score 5.9993999199819949806 (6-score)/e^2 6.000800180050194 min_source_eig 2.45e-17
+smallest-parameter replay at 160 digits: 3.0010003734773894254654387622642708e-20 5.9993999199819949806491692272073325 6.0008001800501935083077279266748885 2.4499999999999998774999999999999879e-17
