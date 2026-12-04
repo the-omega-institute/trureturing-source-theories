@@ -1,0 +1,212 @@
+VERDICT: PASS, as a conditional equivalence for each fixed isolated resonance.
+The two-sign construction, the 6q reading bound, and the converse for
+r >= d/2 are valid. This does not establish the assumed logarithmic
+stability. Necessity below d/2 and a quantitative one-frequency upper
+at a general resonance are not established here.
+
+Sources independently checked
+
+I read arbitrary-resonance-joint-equivalence.txt, the supplied
+full-residue-statistical-equivalence.txt, the relevant Hilbert-space
+argument in proof.txt, and Theory sections 25-29, 31-32, 44-49 and
+51-52. The local Theory file at
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md
+has SHA256
+028542d0c4b3f5a12a06b5b89d4f97f31832c09ab5e78ac9078308aa8a5591b9,
+matching the stated pin at 38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02.
+The older sources/pinned-calderon.txt in the preceding research folder
+has a different hash; it was not substituted for this pin.
+
+1. Physical Laurent coefficients and both signs
+
+Theory (25.3) has resolvent residue -Pi/t but Poisson residue
++sum_a phi_a psi_a/t, with outward psi_a. Consequently the true
+unmultiplied kernel has exactly
+
+  K_(Lambda+t) = H/t^2 + B/t + R_t,
+  Hh = sum_(a,b) psi_a tensor psi_b int_B (E_kappa h)phi_a phi_b,
+  Bh = sum_a [psi_a tensor a_a + a_a tensor psi_a],
+  a_a = -partial_nu S_Lambda[(E_kappa h)phi_a].
+
+These are the signs and coefficients of (45.1); the double coefficient
+is neither removed nor presumed zero. Equivalently, with C(t) the sum
+of the two cross kernels formed using S_(Lambda+t),
+
+  B=C(0),  R_t=K_reg(t)+(C(t)-C(0))/t.
+
+The reduced resolvent is analytic across zero, so this is a genuine
+bounded remainder on a sufficiently small closed interval. Both
+Lambda+t and Lambda-t are legitimate real nonresonant frequencies in
+the same isolated disk. The disk also avoids lambda_0, so the actual
+known gamma at each frequency is bounded and bounded away from zero.
+There is no positivity requirement on the reduced resolvent. Theory
+26 and 29 give uniform estimates on the full separated caps, not only
+on interior subpatches; hence using Yb=L2(D x N) here is justified.
+
+2. Exact estimator identities with the original noise
+
+For a real physical unit product p, take independent raw readings
+Z_+,Z_- at Lambda+t,Lambda-t and put gamma_+=gamma(Lambda+t),
+gamma_-=gamma(Lambda-t). The exact identities are
+
+  E[t^2(Z_+/gamma_+ + Z_-/gamma_-)/2]
+    = <Hh,p> + (t^2/2)<(R_t+R_-t)h,p>,
+
+  E[t(Z_+/gamma_+ - Z_-/gamma_-)/2]
+    = <Bh,p> + (t/2)<(R_t-R_-t)h,p>.
+
+Thus the opposite simple poles cancel in the sum, and the equal double
+poles cancel in the difference. In particular no t^-2 contamination
+is left in the B estimate. Their variances are exactly
+
+  sigma^2 t^4 (gamma_+^-2+gamma_-^-2)/4,
+  sigma^2 t^2 (gamma_+^-2+gamma_-^-2)/4,
+
+respectively. The two rescaled variances need not be equal: each raw
+reading, before rescaling, has the same variance sigma^2. The target
+correctly uses the frequency's own gamma. The uniform remainder bound
+gives errors O(t^2||h||_2) and O(|t|||h||_2). Analyticity can improve
+the latter bound, but no improvement is required. These are exact
+identities with bounded bias, not exactly unbiased finite-t estimates.
+Fresh readings for every product occurrence suffice; no reuse or
+unjustified noise independence is needed.
+
+3. Joint inverse weights and at most 6q readings per coordinate
+
+Boundary Cauchy uniqueness proves independence of the q boundary
+traces on each open measured cap. H lies in U_D tensor U_N. B lies in
+the closed orthogonal sum
+
+  S_B=(U_D tensor L2(N)) direct-sum (U_D-perp tensor U_N).
+
+Indeed the second cross term can be split by its first-factor U_D
+projection; its overlap belongs to the first summand. Projection of
+an H or B dual weight onto these spaces preserves its relevant pairing
+and cannot increase its norm. Expanding in orthonormal bases gives
+at most q products for an H weight and 2q for a B weight. Parseval
+gives exactly the sum of squared product scales equal to the squared
+projected weight norm in each component. Products in these expansions
+have one fixed unit factor; normalize the other nonzero factor and
+retain its known real scale. All resulting factors are admissible
+real probes with physical dS norm one and original cap support.
+
+Two readings for each product give 2q+4q=6q readings per fitted
+harmonic coordinate. This is a worst-case count; zero terms are omitted.
+For joint coordinate weight w_j=(u_j,v_j), Cauchy-Schwarz gives squared
+remainder bias at most
+
+  C_q M^2 [t^4||u_j||^2+t^2||v_j||^2].
+
+Independent noises give variance at most
+  C sigma^2 [t^4||u_j||^2+t^2||v_j||^2].
+For |t|<=1 these sum to the claimed
+C_q t^2(M^2+sigma^2)p_L/alpha, since the joint Hilbert weights have
+total squared norm at most p_L/(4alpha). No assumption that systematic
+product errors are independent is made.
+
+Projection of B to the pinned one-sided channel, on interior subcaps
+if desired, establishes joint injectivity on X. Theory 51-52 includes
+the zero first parameter. The normal-operator argument for C in
+proof.txt therefore applies to the bounded joint map D=(H,B) and
+the same inclusion J:G->X. Assumed logarithmic stability yields bias
+O(M L^-r) at alpha=exp(-aL). With t=exp(-bL), b>a/2, the remaining
+error is exponentially small times p_L. Maximal 6q p_L<=m gives
+L comparable to m^(1/d) and t>=exp(-K m^(1/d)) for a fixed sufficiently
+large K. All large sample sizes are covered; a zero estimator handles
+the finite initial range. This proves the upper for every r>0.
+The matching unrestricted raw lower is available from Theory 49 and
+is valid also for this more restricted frequency family.
+
+4. Endpoint: uniform weak-to-strong remainder property
+
+The endpoint needs more than a uniform norm bound, and the target's
+extension of the full-residue argument supplies the needed property.
+For each eigenfunction phi_a the multiplication map
+h -> (E_kappa h)phi_a is bounded X->L2(B). The reduced resolvent and
+its divided differences are norm-continuous into H2(B), up to t=0.
+The physical normal trace into H^(1/2)(Sigma), followed by its compact
+inclusion into L2(Sigma), makes each cross divided-difference operator
+compact. A finite operator-norm cover of the closed real t interval
+then gives uniform convergence to zero on every bounded weakly null
+sequence. Tensoring with finitely many fixed psi_a preserves this.
+Eigenfunction sign changes and radial nodes do not affect these facts.
+
+For K_reg(t), the analytic input rows of Theory 26, 29 and 45 hold on
+a finite separated collar cover of the whole compact K. Take a fixed
+partition and local Taylor polynomials. For every degree k they give
+finite-rank approximants with common finite input-functional span,
+uniformly bounded coefficients and operator-norm error Ce^-ck.
+For a bounded weakly null sequence, all finitely many input pairings
+vanish; first let the sequence index tend to infinity at fixed k,
+then let k tend to infinity. This proves
+
+  sup_(|t|<=t0) ||R_t v_j||_Yb -> 0 whenever v_j weakly ->0 in X.
+
+This is a uniform weak-to-strong statement. Collective compactness
+alone would not imply it for an arbitrary family; here the common
+input spans and the norm-continuity argument are the essential extra
+justifications. The constant double-pole coefficient adds no remainder.
+
+5. Necessity with the actual t^-2 amplification and adaptive KL
+
+Failure of the asserted modulus produces, by homogeneity and the
+defining density of G, smooth admissible-direction h_j with
+
+  ||h_j||_r=1, eta_j=||h_j||_2,
+  delta_j=||D h_j||>0, delta_j->0,
+  eta_j [log(1/delta_j)]^r -> infinity.
+
+Fix K from the hypothetical raw upper. Choose integers m_j with
+L_j=m_j^(1/d) asymptotic to log(1/delta_j)/[2(2K+1)]. Then
+eta_j L_j^r->infinity. For any fixed H_0, the alternatives
+
+  0,  g_j=H_0 L_j^-r h_j/eta_j
+
+are smooth, supported and mean zero, lie in the radius-M class on
+the tail, and have separation ||g_j||_2=H_0 L_j^-r. Their joint
+coefficient norm is at most M delta_j. They are selected before the
+private seed and histories. For every allowed unit product and every
+common history, the combined pole contribution to the raw mean is
+bounded by
+
+  C M (|t|^-2+|t|^-1)delta_j
+    <= C M exp(2K L_j)delta_j.
+
+This is the necessary double-pole exponent, not the ground t^-1 bound.
+Here log(1/delta_j) is asymptotic to (4K+2)L_j, so this term decays
+exponentially even after multiplying its square by m_j=L_j^d.
+
+The remainder is O(H_0 L_j^-r). For r>d/2 its squared contribution
+times m_j tends to zero. At r=d/2 put v_j=h_j/eta_j. These have unit
+L2 norm and ||D v_j||=delta_j/eta_j->0. Any weak subsequential limit
+is in ker D and is therefore zero; hence v_j is weakly null. The
+property in part 4 improves the remainder to o(H_0 L_j^-r), uniformly
+over both signs and all permitted frequencies. Its KL contribution
+then also tends to zero at the endpoint.
+
+At a fixed common history and seed, the same predictable strategy
+chooses the same query in the two conditional Gaussian densities.
+The raw conditional variances remain exactly sigma^2. Including the
+identically distributed parameter-independent seed, the entropy chain
+therefore bounds transcript KL by m_j/(2sigma^2) times the squared
+uniform raw-mean bound. It tends to zero. Neither equality of the two
+history laws nor probe independence from past outcomes is assumed.
+Le Cam/Pinsker gives, for example, a lower bound
+(H_0^2/16)L_j^-2r eventually. Taking fixed H_0 larger than the fixed
+upper-risk constant gives the contradiction; admissibility of g_j
+still follows eventually because eta_j L_j^r diverges.
+
+Scope clarification (nonblocking)
+
+The final sentence about the ground case should be read as recovery
+of the ground theorem, rather than literal identity of the displayed
+algorithms. H=0 there; the symmetric two-frequency B estimator still
+uses two frequencies as written. One can instead use tZ_t/gamma at
+one frequency, with the same requisite error bounds, obtaining the
+one-frequency result of the reference. Likewise the joint modulus
+cannot be replaced by the smaller projected-residue modulus in the
+necessity argument. The target correctly preserves that distinction.
+
+No substantive gap or sign/noise/count error was found. Only audit.txt
+was created; no workers, Git mutations, Lean runs, external writes,
+worktrees or additional temporary artifacts were used.
