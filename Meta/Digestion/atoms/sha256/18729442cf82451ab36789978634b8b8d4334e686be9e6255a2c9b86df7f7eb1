@@ -1,0 +1,11 @@
+**Proposition 249.1 (Exact limiting forward channel).** At every $\ell>0$, $d(\mathcal E_o(\ell)\to\mathcal E_g(\ell))=0$.
+
+*Proof.* First isometrically restore the original two-mode coherent pair of §247. The unitary change from the sign modes to their symmetric and antisymmetric combinations sends (247.1) to the amplitudes
+
+$$
+(\sqrt\ell\eta,0)\quad\hbox{and}\quad(0,i\sqrt\ell t).
+\tag{249.1}
+$$
+
+For example, the oscillator unitary induced by the two-dimensional matrix with rows $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$ implements this on coherent states. Measure photon number $s$ on the antisymmetric mode. Under the source it is zero surely; under the reference it is $\operatorname{Pois}(\ell t^2)$, independent of the original count and of the remaining mode. Add $s$ to the original count and discard the separate counts and the measured mode. The source count remains $\operatorname{Pois}(\ell u)$; the reference count becomes $\operatorname{Pois}(\ell v+\ell t^2)=\operatorname{Pois}(\ell)$. The remaining coherent pair has amplitudes $\sqrt\ell\eta,0$. Compress this pair by its Gram isometry to the grouped qubit pair. The output states are exactly $\mathcal E_g(\ell)$. $\square$
+

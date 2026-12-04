@@ -1,0 +1,39 @@
+**Lemma 250.1 (Poisson overlap and coherent testing exponent).** The overlap of the two Poisson laws obeys
+
+$$
+\lim_{\ell\to\infty}-\frac1\ell\log
+\sum_{n\ge0}\min\{\pi_{\ell q_0}(n),\pi_{\ell q_1}(n)\}
+=C_{\rm Pois}(q_0,q_1).
+\tag{250.2}
+$$
+
+For the binary Poisson-times-pure-state experiment with squared coherent overlap $w=e^{-\ell A}$, $A\ge0$, its equal-prior error has exponent $A+C_{\rm Pois}(q_0,q_1)$.
+
+*Proof.* For $0\le s\le1$, $\min(p,q)\le p^s q^{1-s}$, and the Poisson series gives exactly
+
+$$
+\sum_n\pi_{\ell q_0}(n)^s\pi_{\ell q_1}(n)^{1-s}
+=\exp[-\ell\{s q_0+(1-s)q_1-q_0^s q_1^{1-s}\}].
+\tag{250.3}
+$$
+
+This bounds the overlap above by $e^{-\ell C_{\rm Pois}}$. If $q_0\ne q_1$, put $\xi=(q_1-q_0)/\log(q_1/q_0)$, strictly between them, and choose $n$ to be an integer nearest $\ell\xi$. Stirling's formula gives each of the two probabilities as
+
+$$
+\pi_{\ell q_i}(n)=\exp[-\ell I(\xi\mid q_i)+o(\ell)],\qquad
+I(\xi\mid q_i)=q_i-\xi+\xi\log(\xi/q_i).
+\tag{250.4}
+$$
+
+Their rate functions agree at $\xi$. The maximizing $s$ in (250.1) is interior and satisfies $q_0^s q_1^{1-s}=\xi$, by differentiating its concave objective. Substitution shows $I(\xi\mid q_i)=C_{\rm Pois}(q_0,q_1)$. This single term gives the matching lower exponent. When the rates coincide the overlap is one and the formula is immediate.
+
+From (249.3), the denominator lies between $p+q$ and $2(p+q)$, and $pq/(p+q)$ lies between $\min(p,q)/2$ and $\min(p,q)$. Thus
+
+$$
+\frac w4\sum_n\min(p_n,q_n)\le
+\sum_nE(p_n,q_n,w)\le w\sum_n\min(p_n,q_n).
+\tag{250.5}
+$$
+
+Zero masses are included by continuity. With $w=e^{-\ell A}$, (250.2) proves the testing exponent. $\square$
+

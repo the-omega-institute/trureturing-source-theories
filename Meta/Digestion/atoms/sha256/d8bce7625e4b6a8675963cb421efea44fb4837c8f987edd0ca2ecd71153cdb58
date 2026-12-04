@@ -1,0 +1,21 @@
+## 248. Normalized count truncation and an exact finite SDP
+
+For a Poisson mean $\lambda>0$ and integer $K\ge0$, put
+
+$$
+T_K(\lambda)=\sum_{n>K}e^{-\lambda}\frac{\lambda^n}{n!}
+=1-e^{-\lambda}\sum_{n=0}^K\frac{\lambda^n}{n!}.
+\tag{248.1}
+$$
+
+If $K+2>\lambda$, its positive series gives the explicit upper bound
+
+$$
+T_K(\lambda)\le
+\frac{e^{-\lambda}\lambda^{K+1}}{(K+1)!}
+\frac1{1-\lambda/(K+2)}.
+\tag{248.2}
+$$
+
+Indeed each ratio after the first term is at most $\lambda/(K+2)$. This bound can certify a tail without subtracting nearly equal numbers in (248.1).
+

@@ -1,0 +1,44 @@
+## 245. The physical Petz critical window and its strong binary limit
+
+This append continues the actual binary experiment of (238.6) and §§240–243. The earlier proofs, especially the physical matrices, fidelity conventions and unrestricted collective deficiency (241.1), are the primary reference. Fix $0<\eta<1$ and $0<t\le1/2$, let $b\downarrow0$, and suppose $Nb\to\ell\in(0,\infty)$. Write $a=1-b$ and
+
+$$
+M_c=\begin{pmatrix}a&\bar c\sqrt{ab}\\c\sqrt{ab}&b\end{pmatrix},\qquad
+u=1-\eta^2,\qquad v=1-t^2.
+\tag{245.1}
+$$
+
+Here $v$ denotes the squared quantity called $v$ in §240; all formulas in this append use (245.1). For the source and reference respectively, the physical states are exactly
+
+$$
+\begin{aligned}
+\rho_b&=\bigoplus_{j=\pm1,\ k=0,1}\tfrac14M_\eta,&
+\sigma_b&=\bigoplus_{j=\pm1,\ k=0,1}\tfrac14M_{i h_{jk}t},&h_{jk}&=j(-1)^k,\\
+\rho_{g,b}&=\bigoplus_{k=0,1}\tfrac12M_\eta,&
+\sigma_{g,b}&=\bigoplus_{k=0,1}\tfrac12M_0.
+\end{aligned}
+\tag{245.2}
+$$
+
+Indeed $M_\eta=P$, $M_0=Q$, and $M_{iht}=Q+ht\sqrt{ab}Y$ with the Pauli convention of §237. The signs at $(j,k)=(+1,0),(+1,1),(-1,0),(-1,1)$ are $+,-,-,+$. These are actual weights and registers; no conditional state has been substituted for the full experiment. Erasing $j$ is an exact forward channel, retaining $K$. Since the grouped quantum state is independent of $K$, discarding and independently restoring its uniform law are exact statistical equivalences for this pair.
+
+For binary experiments $\mathcal E=(E_0,E_1)$ and $\mathcal F=(F_0,F_1)$, use the directional deficiency
+
+$$
+d(\mathcal E\to\mathcal F)
+=\inf_{\Phi\ {\rm CPTP}}\max_{i=0,1}\mathsf T(\Phi(E_i),F_i),\qquad
+\mathsf T(A,B)=\tfrac12\|A-B\|_1.
+\tag{245.3}
+$$
+
+The same channel must work for both hypotheses. Strong equivalence along a sequence means that both directional deficiencies tend to zero. Classical registers below are dephased; all channels extend to the full operator spaces by preliminary dephasing and fixed-state resets when needed.
+
+Define $B(q_0,q_1,r;\ell)$ on $\ell^2(\mathbb N_0)\otimes\mathbb C^2$ by
+
+$$
+B_i=\sum_{n\ge0}\pi_{\ell q_i}(n)|n\rangle\langle n|\otimes|e_i\rangle\langle e_i|,
+\quad \pi_\lambda(n)=e^{-\lambda}\lambda^n/n!,\quad
+e_0=\binom10,\quad e_1=\binom r{\sqrt{1-r^2}}.
+\tag{245.4}
+$$
+

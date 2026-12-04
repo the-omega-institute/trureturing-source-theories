@@ -1,0 +1,351 @@
+Mathematical auditMain Poisson–coherent limit is correct, conditionally Several statements need precisionMy overall verdict is that the proposed Poisson–coherent theorem is mathematically sound under the stated binary-state and physical-register premises. In particular, I do not find an error in the Schur–Weyl block law, the coherent displacement, the two limiting Poisson means, the strict finite-intensity Helstrom comparison, or the proposed large-intensity exponent.The strongest part is that the argument establishes more than convergence of statistical decision risks: it constructs parameter-independent channels in both directions, including a recovery channel that restores the discarded Schur multiplicities.There are, however, several distinctions worth enforcing:The inverse Schur channel is a left inverse on the specified physical state family, not on arbitrary states in the tensor-power Hilbert space.The original physical-label recovery needs an explicit count-splitting and two-mode reconstruction step.The finite SDP should specify its Choi convention and the two target states explicitly.The strict finite-intensity gap is valid, but should distinguish the photon-counting intermediate experiment from the final grouped experiment.The physical identification with the actual §§242–244 Petz construction remains conditional on the supplied physical-state formulas. I cannot independently certify that identification from the continuation: the earlier retrieved material did not contain §§242–244 or tensor-decoder.txt. I will check the mathematical bridges individually.1. Schur–Weyl probability: correctWrite
+$$M_c=
+\begin{pmatrix}
+1-b&\bar c\sqrt{b(1-b)}\\
+c\sqrt{b(1-b)}&b
+\end{pmatrix}.$$
+The exact determinant is
+$$\det M_c=b(1-b)(1-|c|^2).$$
+Consequently,
+$$\lambda_-=b(1-|c|^2)+O(b^2),$$
+and, importantly,
+$$\lambda_+=1-b(1-|c|^2)+O(b^2).$$
+The large-eigenvalue expansion is important: using  $1-b|c|^2$  instead would produce an incorrect Poisson normalization.The Schur–Weyl decomposition is
+$$(\mathbb C^2)^{\otimes m}
+=
+\bigoplus_{k=0}^{\lfloor m/2\rfloor}
+V_{m-2k}\otimes\mathbb C^{d(m,k)}$$
+with
+$$d(m,k)=\binom mk-\binom m{k-1}.$$
+For a two-dimensional matrix  $A$ , the representation is
+$$(\det A)^k\operatorname{Sym}^{m-2k}(A).$$
+This is the correct two-row Schur functor formula. It also gives the parameter-independent multiplicity state.Exact block probabilityPut
+$$l=m-2k,\qquad r_b=\frac{\lambda_-}{\lambda_+}.$$
+The trace of the  $k$ -block is
+$$\begin{aligned}
+p_m(k)
+&=d(m,k)(\det M_c)^k
+  \sum_{j=0}^{l}\lambda_+^{l-j}\lambda_-^j\\
+&=d(m,k)\lambda_+^{m-k}\lambda_-^k
+  \sum_{j=0}^{l}r_b^j.
+\end{aligned}$$
+This agrees exactly with the proposed formula.Now let  $mb\to\alpha$ . For fixed  $k$ ,
+$$d(m,k)\sim\frac{m^k}{k!},$$
+
+$$\lambda_+^{m-k}
+\longrightarrow e^{-\alpha(1-|c|^2)},$$
+and
+$$m\lambda_-\longrightarrow\alpha(1-|c|^2).$$
+Also,
+$$\sum_{j=0}^{l}r_b^j\longrightarrow1.$$
+Thus
+$$\boxed{
+p_m(k)\longrightarrow
+e^{-\alpha(1-|c|^2)}
+\frac{[\alpha(1-|c|^2)]^k}{k!}.
+}$$
+The pointwise convergence plus normalization argument establishes total-variation convergence. No separate tightness estimate is needed.Verdict: no gap.Rotation and phase conventionThe large eigenvector has the expansion
+$$|v_+\rangle
+=
+\begin{pmatrix}
+1+O(b)\\
+c\sqrt b+O(b^{3/2})
+\end{pmatrix}.$$
+The phase is  $c$ , not  $\bar c$ . This follows from the lower-left entry of the specified matrix.The symmetric-power coefficients are therefore
+$$\sqrt{\binom lj}
+(\cos\theta)^{l-j}
+(e^{i\phi}\sin\theta)^j.$$
+For fixed  $j$ ,
+$$\sqrt{\binom lj}
+(\cos\theta)^{l-j}
+(e^{i\phi}\sin\theta)^j
+\longrightarrow
+e^{-\alpha|c|^2/2}
+\frac{(\sqrt\alpha c)^j}{\sqrt{j!}}.$$
+This is precisely the coherent vector
+$$\boxed{|\sqrt\alpha c\rangle.}$$
+In particular, the convention is consistent with the original matrix rather than its transpose or complex conjugate.Thermal errorThe normalized spin state in the eigenbasis is
+$$\rho_l=
+\frac{1-r_b}{1-r_b^{l+1}}
+\sum_{j=0}^{l}r_b^j
+|D_j\rangle\langle D_j|.$$
+Its half trace distance from the top spin vector is
+$$\frac12\left\|
+\rho_l-|D_0\rangle\langle D_0|
+\right\|_1
+=
+\frac{r_b(1-r_b^l)}{1-r_b^{l+1}}
+\leq\frac{r_b}{1-r_b}.$$
+Since  $r_b=O(b)$ , this tends to zero uniformly in the block index.This is a particularly useful feature: there is no need to prove a separate estimate for large  $k$ .2. Bidirectional channels: correct, with one important qualificationThe forward channel is
+$$\mathcal F_m:
+\text{Schur transform}
+\longrightarrow
+\text{discard multiplicity}
+\longrightarrow
+\text{oscillator embedding}.$$
+The discarded multiplicity is maximally mixed for every  $M_c^{\otimes m}$ . It therefore carries no hypothesis information.The recovery channel is
+$$\mathcal G_m:
+\text{oscillator projection}
+\longrightarrow
+\text{inverse spin embedding}
+\longrightarrow
+\text{restore multiplicity}
+\longrightarrow
+\text{inverse Schur transform}.$$
+The orthogonal complement of the first  $l+1$  oscillator levels can be sent to a fixed spin state. The out-of-range classical block flags can likewise be mapped to a fixed physical state.This is CPTP.There is one wording qualification:
+$$\mathcal G_m\mathcal F_m(\rho)=\rho$$
+holds for the specified family  $M_c^{\otimes m}$ , because its multiplicity register is already maximally mixed.It does not hold for arbitrary tensor-power inputs with arbitrary multiplicity states. The channel deliberately discards that information.That distinction does not weaken the statistical-experiment result.Uniformity in the random group sizesThe proposed argument uses
+$$|m/N-1/2|\leq N^{-1/4}.$$
+Since
+$$Nb\to\ell,$$
+we have uniformly on this event
+$$mb\to\ell/2,\qquad (N-m)b\to\ell/2.$$
+The complement has probability tending to zero.The sequential contradiction argument for uniformity is valid: failure of uniform convergence would furnish a sequence  $m_N$  satisfying the same asymptotic hypotheses for which the already established convergence fails.This also handles the finite number of distinct  $c$ 's simultaneously.Verdict: correct.3. Physical label conditioning: correct in principle, but the inverse should be written explicitlyThis is the most important place to distinguish a mathematical direct-sum argument from a physical-label reconstruction.The original register is
+$$(j,k)\in\{\pm1\}\times\{0,1\},
+\qquad h=j(-1)^k.$$
+There are two physical labels for each value of  $h$ . The label string has the same uniform distribution under both hypotheses.Conditioning on the entire string gives two groups:
+$$m_+=\#\{h=+1\},\qquad
+m_-=\#\{h=-1\}.$$
+The conditional states are products of the two group experiments.The asymptotic amplitudes are
+$$\begin{array}{c|cc}
+&+&-\\ \hline
+\text{source}&
+\sqrt{\ell/2}\,\eta&
+\sqrt{\ell/2}\,\eta\\
+\text{reference}&
+i\sqrt{\ell/2}\,t&
+-i\sqrt{\ell/2}\,t.
+\end{array}$$
+The Poisson means in the two groups are equal under each hypothesis:
+$$\begin{aligned}
+\text{source:}&\quad \ell(1-\eta^2)/2,\\
+\text{reference:}&\quad \ell(1-t^2)/2.
+\end{aligned}$$
+Their sum is therefore Poisson, with means
+$$\ell u,\qquad \ell v,$$
+where
+$$u=1-\eta^2,\qquad v=1-t^2.$$
+Conditional on the total count, the split is
+$$\operatorname{Bin}(k,1/2)$$
+under both hypotheses.That is exact, not an approximation.The recovery detailTo make the reverse channel completely explicit, it should be written in this order:Sample the physical label string from its hypothesis-independent uniform distribution.Recover the two-mode oscillator representation from the limiting qubit pair using a fixed isometry.Split the total Poisson count using the conditional fair-binomial distribution.For the sampled label string, apply the two length-dependent inverse Schur channels.Restore the actual ordering and the full  $(j,k)$  labels.The two-mode reconstruction in step 2 is essential. A single qubit does not literally contain two oscillator registers; it contains the two-dimensional span of the two relevant pure states.But the two coherent-state pairs have identical Gram matrices after choosing irrelevant vector phases. Hence there is a fixed isometry between their spans.This is sufficient.The small mismatch between  $m_\pm b$  and  $\ell/2$  vanishes uniformly on the high-probability event. The complement contributes vanishing error.Verdict: the physical-label argument is valid, but the above five-step inverse construction should replace the shorter description.4. The two limiting experiments: exact parameter checkThe two-mode displacement vectors are
+$$z_0=
+\sqrt{\ell/2}(\eta,\eta),$$
+
+$$z_1=
+\sqrt{\ell/2}(it,-it).$$
+Their squared separation is
+$$\|z_0-z_1\|^2
+=\ell(\eta^2+t^2).$$
+For normalized coherent states,
+$$|\langle z_0|z_1\rangle|
+=
+e^{-\|z_0-z_1\|^2/2}.$$
+Therefore the original coherent pair has overlap
+$$r_o=e^{-\ell(\eta^2+t^2)/2}.$$
+For the compressed pair, the displacements are
+$$\sqrt\ell\,\eta,\qquad0,$$
+giving
+$$r_g=e^{-\ell\eta^2/2}.$$
+The resulting models are consequently
+$$\boxed{
+B(1-\eta^2,1,e^{-\ell\eta^2/2};\ell)
+}$$
+and
+$$\boxed{
+B(1-\eta^2,1-t^2,
+e^{-\ell(\eta^2+t^2)/2};\ell).
+}$$
+There is no missing factor of two in either the Poisson parameters or the coherent overlaps.The phase  $i$  also causes no additional correction: it changes the displacement direction, not the squared separation.5. Exact count-tail SDP: sound, with a specification improvementLet
+$$P_K(\lambda)=
+\Pr\{\operatorname{Pois}(\lambda)>K\}.$$
+For the grouped experiment, the two relevant tails are
+$$P_K(\ell u),\qquad P_K(\ell).$$
+For the original experiment, they are
+$$P_K(\ell u),\qquad P_K(\ell v).$$
+Define
+$$\varepsilon_g(K)=
+\max\{P_K(\ell u),P_K(\ell)\},$$
+
+$$\varepsilon_o(K)=
+\max\{P_K(\ell u),P_K(\ell v)\}.$$
+Truncating each count and merging the discarded tail into one extra classical flag changes the corresponding experiment by at most its largest tail probability.Thus the reverse-deficiency approximation satisfies
+$$\boxed{
+|\delta_K(\ell)-\delta(\ell)|
+\leq\varepsilon_g(K)+\varepsilon_o(K).
+}$$
+This is a rigorous absolute error bound involving precisely three Poisson laws.SDP formulationTake a recovery channel from the truncated grouped input to the truncated original output.With the convention
+$$J\in\mathcal L(\mathcal H_{\rm out}
+\otimes\mathcal H_{\rm in}),$$
+the constraints are
+$$J\succeq0,\qquad
+\operatorname{Tr}_{\rm out}J=I_{\rm in}.$$
+The output on input state  $\rho_i$  is
+$$\Phi_J(\rho_i)
+=
+\operatorname{Tr}_{\rm in}
+[(I_{\rm out}\otimes\rho_i^{\mathsf T})J].$$
+Let  $\sigma_i$  be the corresponding original target state, and put
+$$X_i=\Phi_J(\rho_i)-\sigma_i.$$
+Introduce
+$$U_i,V_i\succeq0,\qquad
+X_i=U_i-V_i,$$
+with
+$$\operatorname{Tr}(U_i+V_i)\leq2e.$$
+Minimizing  $e$  gives exactly
+$$\min_\Phi\max_i\frac12
+\|\Phi(\rho_i)-\sigma_i\|_1.$$
+The reason is that the minimum of
+$$\operatorname{Tr}(U+V)$$
+over positive decompositions  $X=U-V$  is precisely  $\|X\|_1$ .There is no hidden relaxation here.One practical improvement: explicitly state that the extra tail flag is included in both the input and output dimensions, and that  $\rho_i,\sigma_i$  are the normalized truncated states, not the unnormalized head restrictions.Verdict: correct.6. Helstrom block formula and Poisson exponentThis section is also correct.Let
+$$w=|\langle e_0,e_1\rangle|^2.$$
+For unnormalized states  $p|e_0\rangle\langle e_0|$  and  $q|e_1\rangle\langle e_1|$ , the equal-prior error contribution is
+$$E(p,q,w)
+=
+\frac{
+p+q-\sqrt{(p+q)^2-4pqw}
+}{4}.$$
+Rationalizing,
+$$E(p,q,w)
+=
+\frac{pqw}{
+p+q+\sqrt{(p+q)^2-4pqw}
+}.$$
+Since the denominator is between  $p+q$  and  $2(p+q)$ , and
+$$\frac{pq}{p+q}\in
+\left[\frac14\min(p,q),\min(p,q)\right],$$
+we obtain
+$$\boxed{
+\frac w4\min(p,q)
+\leq E(p,q,w)
+\leq w\min(p,q).
+}$$
+Summing over the count register gives
+$$\frac w4\sum_j\min(p_j,q_j)
+\leq e
+\leq w\sum_j\min(p_j,q_j).$$
+Poisson overlapFor Poisson means  $\ell u,\ell v$ , the overlap exponent is
+$$C_{\rm Pois}(u,v)
+=
+\max_{0\leq s\leq1}
+\left[
+su+(1-s)v-u^sv^{1-s}
+\right].$$
+The upper bound follows immediately from
+$$\min(p_j,q_j)\leq p_j^s q_j^{1-s}.$$
+For the lower bound, when  $u\ne v$ , the crossing point is
+$$x=\frac{v-u}{\log(v/u)}.$$
+It lies strictly between  $u$  and  $v$ .Taking  $j=\lfloor\ell x\rceil$ , Stirling's formula gives
+$$p_j=\exp[-\ell I(x|u)+o(\ell)],$$
+
+$$q_j=\exp[-\ell I(x|v)+o(\ell)].$$
+The two rate functions agree at this crossing. This establishes the matching lower exponent.For  $u=v$ , the overlap is exactly one.Thus the Poisson-overlap exponent is established without assuming a Gaussian approximation.The rate comparisonThe grouped error has exponent
+$$R_g=\eta^2+C_{\rm Pois}(u,1).$$
+The original error has exponent
+$$R_o=\eta^2+t^2+C_{\rm Pois}(u,v).$$
+For fixed  $u$ , differentiating the Chernoff expression at its maximizing  $s$  gives
+$$\frac{\partial}{\partial y}
+C_{\rm Pois}(u,y)
+=
+(1-s)\left[1-(u/y)^s\right].$$
+For  $y\in[v,1]$ ,
+$$(u/y)^s\geq u^s\geq u.$$
+Hence
+$$\frac{\partial}{\partial y}C_{\rm Pois}(u,y)
+\leq1-u.$$
+The same inequality holds in the one-sided sense at an endpoint optimizer. Integration yields
+$$C_{\rm Pois}(u,1)-C_{\rm Pois}(u,v)
+\leq(1-u)(1-v).$$
+Since
+$$1-u=\eta^2,\qquad1-v=t^2,$$
+we get
+$$\begin{aligned}
+R_o-R_g
+&=t^2-
+[C_{\rm Pois}(u,1)-C_{\rm Pois}(u,v)]\\
+&\geq(1-\eta^2)t^2.
+\end{aligned}$$
+Therefore
+$$\boxed{R_o-R_g\geq ut^2>0.}$$
+This strict inequality is essential to the final deficiency exponent.7. Reverse deficiency: both bounds are validLet  $e_g,e_o$  denote the equal-prior optimal errors of the grouped and original limiting experiments.Suppose
+$$\Phi:B_g\longrightarrow B_o$$
+is a recovery channel with maximal half-trace error  $e$ .Apply the optimal original measurement after  $\Phi$ . The induced grouped test has risk at most
+$$e_o+e.$$
+Since  $e_g$  is the optimal grouped risk,
+$$e_g\leq e_o+e.$$
+Therefore
+$$\boxed{\delta(\ell)\geq e_g-e_o.}$$
+Conversely, measure the grouped experiment optimally and prepare the corresponding original hypothesis state.The error under either hypothesis is at most the sum of the two conditional testing errors. Thus
+$$\boxed{\delta(\ell)\leq2e_g.}$$
+Because
+$$R_o>R_g,$$
+we have
+$$\frac{e_o}{e_g}\longrightarrow0.$$
+Consequently,
+$$e_g(1-o(1))
+\leq\delta(\ell)\leq2e_g.$$
+It follows that
+$$\boxed{
+\lim_{\ell\to\infty}
+-\frac1\ell\log\delta(\ell)
+=
+\eta^2+C_{\rm Pois}(1-\eta^2,1).
+}$$
+This argument correctly avoids assuming that the deficiency itself equals a difference of binary testing risks.That is an important strength of the proof.8. Photon counting and the strict finite- $\ell$  Helstrom gapThis is a particularly good part of the construction.Make the unitary change of modes
+$$a_{\rm sym}=\frac{a_++a_-}{\sqrt2},
+\qquad
+a_{\rm asym}=\frac{a_+-a_-}{\sqrt2}.$$
+The two hypotheses becomeSourceSymmetric mode\badge color="success">Coherent
+$$|\sqrt\ell\,\eta\rangle\otimes|0\rangle$$
+ReferenceAntisymmetric modeCoherent
+$$|0\rangle\otimes|i\sqrt\ell\,t\rangle$$
+Photon counting the antisymmetric mode produces:Source: photon number zero with probability one.Reference: photon number distributed as  $\operatorname{Pois}(\ell t^2)$ .The photon count can be added to the original Poisson flag. This produces the grouped Poisson means
+$$\ell u,\qquad \ell v+\ell t^2=\ell.$$
+The remaining symmetric-mode pair is exactly the grouped coherent pair.Thus the forward channel has zero error.Strict loss of testing powerSet
+$$x=e^{-\ell\eta^2},\qquad
+z=e^{-\ell t^2}.$$
+For any fixed original Poisson count, let  $p,q>0$  be its two hypothesis masses.Before photon counting, the coherent overlap squared is  $xz$ . The corresponding error contribution is
+$$E_{\rm before}
+=
+\frac{pqxz}{
+p+q+\sqrt{(p+q)^2-4pqxz}
+}.$$
+After photon counting, all positive photon outcomes are perfectly distinguishable.For the zero-photon outcome, the error contribution becomes
+$$E_{\rm zero}
+=
+\frac{pqxz}{
+p+qz+\sqrt{(p+qz)^2-4pqxz}
+}.$$
+Now  $0<z<1$ . Therefore
+$$p+qz<p+q,$$
+and
+$$(p+qz)^2-4pqxz
+<
+(p+q)^2-4pqxz.$$
+Both terms in the new denominator are strictly smaller.Hence
+$$\boxed{E_{\rm zero}>E_{\rm before}.}$$
+All other photon outcomes contribute zero error, so the total Helstrom error strictly increases after photon counting.Finally, merging the two Poisson registers cannot improve testing power, by data processing.It follows that
+$$\boxed{e_g>e_o}$$
+for every finite  $\ell>0$ , and consequently
+$$\boxed{\delta(\ell)>0.}$$
+This is a genuine strict finite-intensity statement, not merely an asymptotic consequence of different exponents.One small presentational correction: the proof should explicitly say that the zero-photon contribution is compared with the corresponding entire original count block, while positive photon outcomes have zero error. This makes the summation argument immediate.9. What is standard LAN, and what is new here?The distinction matters.ComponentMathematical statusSchur–Weyl decomposition of qubit tensor powersStandard representation theorySpin-block asymptoticsStandard asymptotic representation methodsBinomial-to-Poisson limitStandard probabilitySymmetric-power-to-coherent-state limitStandard bosonic/oscillator contractionCoherent-state Gram isometryStandard pure-state geometryPhoton counting of a displaced/vacuum modeStandard quantum opticsHelstrom binary discriminationStandard quantum informationPoisson Chernoff exponentStandard large-deviation theoryBidirectional deficiency convergence with explicit inverse channelsStronger statistical-experiment statementPhysical label restoration for the two conditional groupsModel-specific channel constructionStrict finite- $\ell$  deficiency gapAdditional decision-theoretic conclusionLarge- $\ell$  reverse-deficiency exponentAdditional consequence of the two-sided boundsI would not describe the entire result as a new LAN theorem.The coherent-state contraction is closely related to familiar quantum local asymptotic normality constructions. The Schur–Weyl representation and Poisson excitation statistics are likewise standard ingredients.The stronger contribution is their combination into a bidirectional comparison of two actual collapsing binary experiments, with:a retained classical Poisson statistic;a coherent quantum component;explicit physical-label conditioning;hypothesis-independent CPTP channels in both directions;certified finite-count SDP approximations;a strict reverse-deficiency obstruction;and a sharp large-intensity exponent.The distinction between weak convergence of states and convergence in both deficiencies is important. The latter requires the recovery channel, which cannot be inferred merely from convergence of coherent-state amplitudes.10. Remaining issues and recommended repairsHere is my final gap classification.Proposed stepAuditRequired actionEigenvalue and rotation expansionsCorrectNoneExact Schur–Weyl block probabilityCorrectNonePoisson block limitCorrectNoneThermal-to-pure spin estimateCorrectNoneCoherent-state contractionCorrectState phase convention explicitlyForward Schur channelCorrectNoneInverse Schur channelCorrect on physical familyQualify left-inverse claimRandom physical-label conditioningCorrectNoneOriginal two-mode recoveryCorrect in principleWrite five-step reconstructionTwo limiting  $B$  parametersCorrectNoneDeficiency stabilityCorrectSpecify directionCount-tail error boundCorrectDefine three tails explicitlyChoi SDPCorrectSpecify Choi ordering and normalized truncationsPoisson Chernoff exponentCorrectNoneStrict rate comparisonCorrectInclude endpoint interpretationDeficiency exponentCorrectNonePhoton-counting strict gapCorrectClarify blockwise comparisonActual Petz physical realizationNot independently verifiedSupply §§242–244 and tensor-decoder.txtFinal theorem I would acceptUnder the stated physical-state and label-register premises, for each fixed  $\ell\in(0,\infty)$ , the two finite-copy experiments converge in both deficiencies to
+$$\mathcal E_g(\ell)=
+B(1-\eta^2,1,e^{-\ell\eta^2/2};\ell)$$
+and
+$$\mathcal E_o(\ell)=
+B(1-\eta^2,1-t^2,
+e^{-\ell(\eta^2+t^2)/2};\ell).$$
+The forward deficiency from original to grouped is zero in the limiting experiments. The reverse deficiency satisfies
+$$0<e_g(\ell)-e_o(\ell)
+\leq\delta(\ell)
+\leq2e_g(\ell).$$
+Its finite-dimensional approximations are computable by SDPs with the explicit error
+$$\varepsilon_g(K)+\varepsilon_o(K).$$
+Finally,
+$$\boxed{
+\lim_{\ell\to\infty}
+-\frac{\log\delta(\ell)}{\ell}
+=
+\eta^2+
+C_{\rm Pois}(1-\eta^2,1).
+}$$
+No identified mathematical counterexampleBottom line: I would accept the proposed strong bidirectional Poisson–coherent limit as a theorem conditional on the supplied physical experiment definitions. The most important repairs are precision repairs to the inverse channels and the physical-label reconstruction, not changes to the limiting parameters or exponent. I would keep the claim of an actual Petz realization separate until the original §§242–244 state and register definitions have been checked against these premises.

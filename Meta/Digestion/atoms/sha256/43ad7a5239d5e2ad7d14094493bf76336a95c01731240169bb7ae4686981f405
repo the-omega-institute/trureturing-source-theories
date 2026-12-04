@@ -1,0 +1,8 @@
+In particular, the original reverse channel from the limiting count-and-qubit model is the following single conditional CPTP construction, in this order:
+
+1. Sample $L$ with its full hypothesis-independent uniform law $4^{-N}$; compute $m_\pm$ and the permutation of its actual positions.
+2. Use the fixed Gram isometry to reconstruct the two oscillator modes with the pair (247.1) from the limiting qubit. This restores a two-mode state, rather than treating one qubit as two oscillator registers.
+3. Read the total Poisson count $q$, sample $q_+\sim\operatorname{Bin}(q,1/2)$, and set $q_-=q-q_+$. This restores exactly the limiting split, independently of $L$.
+4. Apply $\mathcal G_{m_+}$ to count $q_+$ and the plus mode, and $\mathcal G_{m_-}$ to count $q_-$ and the minus mode. Each channel uses its own length-specific spin cutoff, multiplicity and inverse Schur transform, including the out-of-range reset of §246.
+5. Undo the permutation and output every sampled $(j_r,k_r)$ in its original position, together with the reconstructed qubits.
+

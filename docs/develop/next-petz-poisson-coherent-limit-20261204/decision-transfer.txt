@@ -1,0 +1,63 @@
+Poisson–coherent binary limits and the reverse deficiency at the critical Petz scale
+
+Use exactly the two binary physical experiments in the Theory Petz continuation, §§242–244, with 0<eta<1 and 0<t<=1/2 fixed. Put b down to zero and N b -> ell in (0,infinity). Their parameters are M_c = [[1-b, conjugate(c)sqrt(b(1-b))], [c sqrt(b(1-b)), b]]. For the compressed pair the two parameters are c=eta and c=0. In the original pair there is an independent physical register (j,k), uniform over {±1} x {0,1}, with h=j(-1)^k. Conditional on that register, the source has c=eta and the reference has c=i h t. These are the states in tensor-decoder.txt. Deficiency below uses one half of trace norm and the maximum of the two errors, minimized over CPTP maps.
+
+Theorem. Let B(u,v,r;ell) be the exact binary experiment on a classical nonnegative-integer register and a qubit with states
+ R_0 = Pois(ell u) tensor |e_0><e_0|,
+ R_1 = Pois(ell v) tensor |e_1><e_1|,
+ where |<e_0,e_1>|=r and the e_i are unit vectors. Under the physical scaling, the two original finite-copy experiments converge in both deficiencies to
+ compressed B(1-eta², 1, exp(-ell eta²/2);ell),
+ original B(1-eta², 1-t², exp(-ell(eta²+t²)/2);ell).
+Consequently the physical reverse deficiency converges to the reverse deficiency of these explicitly given experiments, called delta(ell) below. It is the limit of finite-dimensional SDPs with absolute error controlled by the tails of three explicit Poisson laws. Additionally,
+ lim_(ell -> infinity) -(1/ell) log delta(ell)
+   = eta² + C_Pois(1-eta²,1),
+ C_Pois(u,v)=max_(0<=s<=1) [s u+(1-s)v-u^s v^(1-s)].
+This is the large-intensity exponent of the critical-window limit. The first convergence is for each fixed ell, with the actual finite-copy source-reference family and no postselection.
+
+1. A directional qubit limit using the spin decomposition
+
+Fix c with |c|<1, and suppose m=m(b) and m b -> alpha in (0,infinity). Let lambda_+,lambda_- be the large and small eigenvalues of M_c, and take its unit large eigenvector as (cos theta, e^(i phi) sin theta) with the first entry nonnegative. Elementary eigenvalue and eigenvector formulas give
+ lambda_-=b(1-|c|²)+O(b²), and e^(i phi) sin theta=c sqrt(b)+O(b^(3/2)).
+For c=0 take theta=0. Retain the exact Schur–Weyl decomposition of the m-fold two-dimensional tensor power,
+  direct sum over 0<=k<=floor(m/2) of V_(m-2k) tensor C^d(m,k),
+where V_l=Sym^l C² and d(m,k)=binom(m,k)-binom(m,k-1). In the representation indexed by k an invertible 2-by-2 matrix A acts as (det A)^k Sym^(m-2k)(A), tensored with identity in the multiplicity. This is the two-row case of the Schur–Weyl formula. It follows equally by iterating the spin-1/2 product rule and recording the determinant character. The decomposition and basis choice are independent of c. Multiplicity states for M_c^tensor m are maximally mixed independent of parameters, and may be discarded and exactly re-prepared conditioned on k.
+
+Write l=m−2k, r_b=lambda_-/lambda_+. The block probability is
+ p_m(k)=d(m,k) lambda_+^(m-k) lambda_-^k (1+r_b+...+r_b^l).
+In that block the normalized state is the Sym^l rotation of a diagonal state with weights proportional to r_b^j on the number basis j=0,...,l. For fixed k, d(m,k)/m^k -> 1/k!, and hence p_m(k) -> exp(-alpha(1-|c|²)) [alpha(1-|c|²)]^k/k!. Extend the probabilities by zero to all k>=0. They converge in total variation, since each is a probability and the pointwise limiting law has mass one. For instance choose a finite set carrying all but epsilon of the limiting mass, then bound the two tails using the finite convergence. The block state, after rotation, differs in half trace norm from the symmetric product of the top eigenvector by at most r_b/(1-r_b) uniformly in k.
+
+Embed V_l via its fixed excitation-number basis into the oscillator with basis |j>, j>=0. For the leading spin vector, the coefficient at fixed j is
+  sqrt(binom(l,j)) (cos theta)^(l-j) (e^(i phi) sin theta)^j
+  -> exp(-alpha |c|²/2) (sqrt(alpha)c)^j/sqrt(j!).
+For each fixed k this converges in norm, using unit norm, coordinatewise convergence, and the limiting vector's unit norm. The limit is the coherent state of amplitude sqrt(alpha)c. The probabilities of any fixed finite set of k converge, the remaining masses are uniformly small, and the block thermal error tends to zero. The combined CPTP channel (Schur, discard maximally mixed multiplicity, embed the spin number basis) therefore approximates in trace norm the product of the Poisson law and this pure coherent state. All convergence is simultaneous for a finite list of c.
+
+For the inverse channel at fixed m, condition on k and project the oscillator onto its first l+1 number states. Apply the inverse isometry there and send the orthogonal complement to a fixed spin state, restoring maximally mixed multiplicity and applying the inverse Schur transform. A flag beyond floor(m/2) is mapped to a fixed state in the original m-fold physical space. This is CPTP and is an exact left inverse on every output of the preceding channel. It therefore approximates the m-fold state from the limiting experiment by contractivity. There is no assumption that the chosen c is available to the channels.
+
+2. The original physical sign register and the two limiting pairs
+
+For the grouped experiment, its uniform k registers are ancillary and can be independently restored. Apply the preceding result with m=N and alpha=ell. In the original experiment keep the split into h=+1 and h=-1, with random counts m and N-m. Given the entire label string, permutation of the copies gives the tensor product of two groups, with amplitudes c_+ and c_- respectively. The law of the string is identical under both hypotheses. On events with |m/N-1/2|<=N^(-1/4), we have m b and (N-m)b tending to ell/2 uniformly, and the complement has probability tending to zero by Chebyshev. The convergence of Section 1 is uniform on this event for each of the finitely many c: failure of uniformity would supply a sequence of sample sizes obeying the same required limit but contradict the established convergence. Therefore the same conditional channels give bidirectional convergence to independent Poisson and coherent factors, with alpha=ell/2 for each group. In the reverse channel sample the original uniform label string, apply the length-specific recovery channel to each group, and restore the actual order and labels. The independent extra bits within each sign value are restored by this sampling and impose no loss.
+
+The two Poisson means on each hypothesis are equal across the two sign groups because |c_+|=|c_-|. Their sum is Poisson with the summed mean, and conditional on the sum their split is a fair binomial under both hypotheses. These classical operations are exact inverses on the two experiments. Each pure two-mode coherent pair spans at most a two-dimensional complex subspace and may be reversibly isometrically mapped to a qubit pair with the same overlap modulus (phases of vectors may be adjusted). The modulus is exp(-||z_0-z_1||²/2) since the coherent coefficients give <z_0,z_1>=exp(-||z_0||²/2-||z_1||²/2+<z_0,z_1>). The grouped amplitudes are sqrt(ell) eta and 0. The original amplitudes are sqrt(ell/2)(eta,eta) and sqrt(ell/2)(it,-it). These yield exactly the two B experiments in the theorem.
+
+The reverse deficiency of two experiments is stable under replacement of either experiment by a bidirectionally epsilon-equivalent one: compose its channels with a candidate recovery and apply trace-norm contraction and the triangle inequality, then use the other-direction channels for the reverse inequality. This proves convergence of the physical reverse deficiency to delta(ell).
+
+3. Finite computability with certified count-tail errors
+
+In each B experiment keep only counts k<=K, sending every larger flag to one extra fixed classical flag and a fixed pure qubit. This is a CPTP truncation and its recovery can map that extra flag to a fixed output, with maximal half-trace error at most the largest Poisson tail under the two hypotheses. The sum of the two largest tails for the two experiments bounds the absolute error in computing delta(ell) from the truncated reverse deficiency. The latter is a finite SDP. Let J be the Choi operator of the trial recovery, impose J>=0 and partial trace over output equal to the input identity. For i=0,1, express the trace norm of the output error using two PSD matrices U_i,V_i with U_i−V_i equal to the linear output-error matrix and Tr(U_i+V_i)<=2e. Minimize e with these constraints. This SDP and the explicit Poisson tails characterize the exact limit; no assertion that it reduces to a classical decision problem is used.
+
+4. Large-intensity exponent of the critical-window limit
+
+Write w=|<e_0,e_1>|². For classical masses p_j and q_j, the equal-prior Helstrom error on the block is
+  [p_j+q_j-sqrt((p_j+q_j)²-4 p_j q_j w)]/4
+  = p_j q_j w/[p_j+q_j+sqrt((p_j+q_j)²-4 p_j q_j w)].
+This follows by computing the two eigenvalues of the weighted difference of two rank-one matrices. With 0<w<=1, the sum of these block errors lies between (w/4) sum_j min(p_j,q_j) and w sum_j min(p_j,q_j), including a zero-mass block by continuity. For Poisson probabilities with means ell u, ell v, the overlap sum has rate C_Pois(u,v). The Chernoff upper bound follows from min(p,q)<=p^s q^(1-s) and the exact sum of the tilted monomials. For u!=v use the unique positive crossing x=(v-u)/log(v/u) strictly between the two rates, and the single term at j=round(ell x). Stirling's formula gives exp[-ell I(x|u)+o(ell)] and exp[-ell I(x|v)+o(ell)] with I(x|u)=u-x+x log(x/u). They are equal. The minimizer of the elementary tilted moment uses x=u^s v^(1-s); substituting this x into either rate gives the claimed C_Pois. For u=v the overlap sum is 1.
+
+Let e_g,e_o be the two equal-prior optimal error probabilities for the limiting grouped and original pairs. Put u=1−eta² and v=1−t². The respective rates are eta²+C_Pois(u,1) and eta²+t²+C_Pois(u,v). For each s in [0,1] and y in [v,1], differentiating the expression for C_Pois in the second argument before the maximum gives
+  (1-s)(1-(u/y)^s) <= 1-u.
+Indeed u/y>=u and (u/y)^s>=u. Integration then yields C_Pois(u,1)−C_Pois(u,v)<= (1-u)t², so the original rate exceeds the grouped rate by at least u t²>0.
+
+For any trial collective reconstruction of maximal error e, using the original optimal binary measurement after the map gives e_g<=e_o+e. Thus delta(ell)>=e_g-e_o. Conversely measure the grouped experiment by its equal-prior optimal test and prepare the chosen original hypothesis. The maximum of its two preparation errors is at most the sum of its two hypothesis-testing errors, i.e. 2 e_g. As e_o/e_g tends to zero by the strict gap in rates, these two bounds give the asserted large-ell exponent. They also recover a nontrivial strong limit without inferring equality of the exact reverse deficiency to a single testing-risk gap.
+
+The Poisson–coherent models also exhibit the actual forward comparison explicitly. Under the change from the two sign modes to their symmetric and antisymmetric linear combinations, the original pair has displacements (sqrt(ell) eta,0) and (0,i sqrt(ell)t). This change is realized by a unitary on oscillator Fock space, or directly by the Gram isometry of the two pure pairs. On the antisymmetric mode, measure photon number and add it to the original Poisson flag. It gives zero for the source and an independent Pois(ell t²) for the reference. After discarding the measured mode, the remaining symmetric mode and summed count are exactly the grouped limiting experiment. The forward channel has zero error.
+
+At each fixed ell>0 the comparison strictly loses equal-prior testing power. Before summing the two count registers, set x=exp(-ell eta²) and z=exp(-ell t²), and let p,q>0 be the two masses at any fixed original count, such as count zero. In that block the original error has numerator pqxz and denominator p+q+sqrt((p+q)^2-4pqxz) as in Section 4. After measuring photon number on the antisymmetric mode, all positive photon counts occur exclusively under the reference and can be classified without error. The zero-count block has the same numerator pqxz and the strictly smaller denominator p+qz+sqrt((p+qz)^2-4pqxz). The square-root radicands are nonnegative because x<=1. Thus the photon-counting step alone strictly raises the summed error. Forgetting the two separate counts can only increase it further. In particular, delta(ell)>=e_g-e_o>0 for every ell>0, now with an explicit strictly positive Helstrom gap. This gives a binary decision-theoretic witness in the limiting experiment independently of the purified-distance certificate.

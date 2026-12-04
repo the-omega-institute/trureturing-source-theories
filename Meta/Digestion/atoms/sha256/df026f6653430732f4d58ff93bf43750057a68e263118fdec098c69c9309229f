@@ -1,0 +1,55 @@
+**Theorem 248.1 (Finite quantum SDPs with three explicit Poisson tails).** For $A=g,o$, write $R_{A,i}$ for the two states of (245.5), $e_{A,i}$ for their specified qubit vectors, and
+
+$$
+(\lambda_{g,0},\lambda_{g,1})=(\ell u,\ell),\qquad
+(\lambda_{o,0},\lambda_{o,1})=(\ell u,\ell v).
+$$
+
+On $\mathcal H_K=\mathbb C^{K+2}\otimes\mathbb C^2$, with count labels $0,\ldots,K,\star$, define the normalized states
+
+$$
+R_{A,i}^{K}
+=\sum_{n=0}^K\pi_{\lambda_{A,i}}(n)|n\rangle\langle n|
+\otimes|e_{A,i}\rangle\langle e_{A,i}|
++T_K(\lambda_{A,i})|\star\rangle\langle\star|\otimes|0\rangle\langle0|.
+\tag{248.3}
+$$
+
+Let $\delta_K(\ell)$ be the reverse deficiency from $(R_{g,0}^K,R_{g,1}^K)$ to $(R_{o,0}^K,R_{o,1}^K)$. It is the finite SDP below, and
+
+$$
+\begin{aligned}
+|\delta_K(\ell)-\delta(\ell)|&\le\varepsilon_g(K)+\varepsilon_o(K),\\
+\varepsilon_g(K)&=\max\{T_K(\ell u),T_K(\ell)\},\\
+\varepsilon_o(K)&=\max\{T_K(\ell u),T_K(\ell v)\}.
+\end{aligned}
+\tag{248.4}
+$$
+
+Only the three displayed Poisson laws occur, and the bound tends to zero as $K\to\infty$.
+
+*Proof.* The truncation channel keeps the head count and its qubit, and sends the entire tail to $|\star,0\rangle\langle\star,0|$. It maps $R_{A,i}$ exactly to (248.3), whose trace is one. Conversely keep the head and replace the extra flag by, for example, $|K+1,0\rangle\langle K+1,0|$ in the infinite output. Its half-trace error is at most the discarded mass $T_K(\lambda_{A,i})$. Thus each truncation is bidirectionally $\varepsilon_A(K)$-equivalent to its original experiment. The same composition argument as in §247 proves (248.4). The tail flag and its probability are retained; (248.3) is neither an unnormalized head restriction nor a postselected state.
+
+Specify the Choi convention as output before input. In fixed orthonormal bases, let
+
+$$
+J=\sum_{a,b}\Phi(|a\rangle\langle b|)\otimes|a\rangle\langle b|
+\in\mathcal L(\mathcal H_{\rm out}\otimes\mathcal H_{\rm in}),\qquad
+\Phi_J(Z)=\operatorname{Tr}_{\rm in}[(I_{\rm out}\otimes Z^{\mathsf T})J].
+\tag{248.5}
+$$
+
+Both spaces are $\mathcal H_K$, including the extra tail flag. Set $\rho_i=R_{g,i}^K$ and $\sigma_i=R_{o,i}^K$. The SDP minimizes $e\ge0$ over $J,U_0,V_0,U_1,V_1$ subject to
+
+$$
+\begin{aligned}
+J&\succeq0,&\operatorname{Tr}_{\rm out}J&=I_{\rm in},\\
+U_i,V_i&\succeq0,&
+\operatorname{Tr}_{\rm in}[(I_{\rm out}\otimes\rho_i^{\mathsf T})J]-\sigma_i&=U_i-V_i,\\
+&&\operatorname{Tr}(U_i+V_i)&\le2e\quad(i=0,1).
+\end{aligned}
+\tag{248.6}
+$$
+
+Choi positivity and its partial-trace equation are exactly the CPTP constraints. For any Hermitian $X$, the infimum of $\operatorname{Tr}(U+V)$ over $U,V\succeq0$ with $X=U-V$ is $\|X\|_1$, attained by its positive and negative parts. Thus (248.6) is exactly the maximal half-trace reconstruction problem. It allows all quantum channels between the truncated spaces and is not a classical decision restriction. Equations (248.1)–(248.4) give a certified absolute truncation error for this finite-dimensional optimization. $\square$
+

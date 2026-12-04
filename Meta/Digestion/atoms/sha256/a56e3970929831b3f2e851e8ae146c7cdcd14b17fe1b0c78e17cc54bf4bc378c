@@ -1,0 +1,10 @@
+## 250. The large-intensity exponent of the critical-window limit
+
+For positive rates $q_0,q_1$, define
+
+$$
+C_{\rm Pois}(q_0,q_1)
+=\max_{0\le s\le1}\{s q_0+(1-s)q_1-q_0^s q_1^{1-s}\}.
+\tag{250.1}
+$$
+

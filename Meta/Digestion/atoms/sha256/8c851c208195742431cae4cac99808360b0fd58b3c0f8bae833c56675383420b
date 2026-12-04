@@ -1,0 +1,32 @@
+**Theorem 250.2 (Exact reverse-deficiency exponent).** With the fixed physical parameters of §245,
+
+$$
+\lim_{\ell\to\infty}-\frac1\ell\log\delta(\ell)
+=\eta^2+C_{\rm Pois}(1-\eta^2,1).
+\tag{250.6}
+$$
+
+*Proof.* Lemma 250.1 gives the respective testing exponents
+
+$$
+R_g=\eta^2+C_{\rm Pois}(u,1),\qquad
+R_o=\eta^2+t^2+C_{\rm Pois}(u,v).
+\tag{250.7}
+$$
+
+They satisfy $R_o-R_g\ge ut^2>0$. Indeed, for each fixed $s\in[0,1]$ set $f_s(y)=su+(1-s)y-u^s y^{1-s}$. On $v\le y\le1$,
+
+$$
+f_s'(y)=(1-s)[1-(u/y)^s]\le1-u.
+\tag{250.8}
+$$
+
+To check the inequality, $(u/y)^s\ge u^s\ge u$; if the bracket is negative the claimed upper bound still holds. Integrate before maximizing: $f_s(1)\le f_s(v)+(1-u)(1-v)$ for every $s$, hence
+
+$$
+C_{\rm Pois}(u,1)-C_{\rm Pois}(u,v)\le(1-u)t^2.
+\tag{250.9}
+$$
+
+This argument includes endpoint maximizers without differentiating a maximum. Equations (250.7)–(250.9) imply $e_o/e_g\to0$. The two-sided bounds (249.2) now give $e_g(1-o(1))\le\delta(\ell)\le2e_g$, yielding (250.6). The intensity limit here is taken after the fixed-$\ell$ physical limit (245.6); it asserts no joint uniform approximation as $\ell$ grows with $b^{-1}$. $\square$
+

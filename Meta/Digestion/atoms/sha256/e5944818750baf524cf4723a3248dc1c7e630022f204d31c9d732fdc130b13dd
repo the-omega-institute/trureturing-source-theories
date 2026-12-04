@@ -1,0 +1,85 @@
+**Lemma 246.1 (Poisson count and coherent spin limit).** Fix a finite set of parameters $c$ with $|c|<1$. There are channels $\mathcal F_m$ from $m$ qubits to a classical count and one oscillator, and $\mathcal G_m$ in the reverse direction, independent of $c$, such that, whenever $mb\to\alpha\in(0,\infty)$,
+
+$$
+\mathsf T\left(\mathcal F_m(M_c^{\otimes m}),
+\operatorname{Pois}(\alpha(1-|c|^2))\otimes
+|\sqrt\alpha c\rangle\langle\sqrt\alpha c|\right)\longrightarrow0.
+\tag{246.2}
+$$
+
+The reverse approximation holds with $\mathcal G_m$. At each finite $m$,
+
+$$
+\mathcal G_m\mathcal F_m(M_c^{\otimes m})=M_c^{\otimes m}.
+\tag{246.3}
+$$
+
+This left-inverse assertion concerns this physical tensor-power family. It makes no assertion of a left inverse on arbitrary states with information in Schur multiplicities or coherences between Schur blocks.
+
+*Proof.* Choose once and for all the Schur–Weyl unitary
+
+$$
+(\mathbb C^2)^{\otimes m}
+\simeq\bigoplus_{q=0}^{\lfloor m/2\rfloor}
+V_{m-2q}\otimes\mathbb C^{d(m,q)},\qquad
+V_L=\operatorname{Sym}^L\mathbb C^2,\quad
+d(m,q)=\binom mq-\binom m{q-1},
+\tag{246.4}
+$$
+
+where $\binom m{-1}=0$. The two-row representation of a $2$ by $2$ matrix $A$ on the $q$ summand is $(\det A)^q\operatorname{Sym}^{m-2q}(A)$, tensored with the multiplicity identity. This follows from the spin-$1/2$ product rule, with each two-box column carrying the determinant character; equivalently it is the two-row Schur–Weyl formula. In particular the unitary and its excitation-number bases do not depend on $c$. Every $M_c^{\otimes m}$ is block diagonal here and its normalized multiplicity state is $I/d(m,q)$.
+
+Let $\lambda_+\ge\lambda_-$ be the eigenvalues of $M_c$. The determinant and elementary spectral formulas give
+
+$$
+\begin{aligned}
+\det M_c&=b(1-b)(1-|c|^2),\\
+\lambda_-&=b(1-|c|^2)+O(b^2),\qquad
+\lambda_+=1-b(1-|c|^2)+O(b^2),\\
+|v_+\rangle&=(\cos\theta,e^{i\phi}\sin\theta)^T,\qquad
+e^{i\phi}\sin\theta=c\sqrt b+O(b^{3/2}).
+\end{aligned}
+\tag{246.5}
+$$
+
+The first coordinate of $v_+$ is nonnegative; for $c=0$ take $\theta=0$. Thus the limiting phase is $c$, as determined by the lower-left matrix entry, rather than $\bar c$.
+
+Put $L=m-2q$ and $r_b=\lambda_-/\lambda_+$. The exact probability of Schur block $q$ is
+
+$$
+p_{m,c}(q)=d(m,q)\lambda_+^{m-q}\lambda_-^q
+\sum_{s=0}^Lr_b^s.
+\tag{246.6}
+$$
+
+For each fixed $q$, $d(m,q)/m^q\to1/q!$, and (246.5) gives convergence of (246.6) to $\pi_{\alpha(1-|c|^2)}(q)$. Extend $p_{m,c}$ by zero outside its range. The limiting probabilities sum to one, so this pointwise convergence is in total variation: choose a finite set carrying all but $\varepsilon$ of the limit mass, use convergence there, and bound both complementary masses. This argument also gives the needed count tightness.
+
+In block $q$, diagonalizing the spin factor gives weights proportional to $1,r_b,\ldots,r_b^L$. Its half-trace distance from the rotated top spin vector $v_+^{\otimes L}$ is
+
+$$
+\frac{r_b(1-r_b^L)}{1-r_b^{L+1}}\le\frac{r_b}{1-r_b}=O(b),
+\tag{246.7}
+$$
+
+uniformly in $q$. Embed $V_L$ isometrically into $\mathcal H_{\rm osc}$ by its fixed excitation-number basis. For each fixed $q,s$, the embedded top vector has coefficient
+
+$$
+\sqrt{\binom Ls}(\cos\theta)^{L-s}
+(e^{i\phi}\sin\theta)^s
+\longrightarrow
+e^{-\alpha|c|^2/2}\frac{(\sqrt\alpha c)^s}{\sqrt{s!}}.
+\tag{246.8}
+$$
+
+Coordinatewise convergence of these unit vectors to the unit vector (246.1) implies norm convergence. Indeed a finite coordinate projection captures arbitrarily much of the limiting norm; convergence on that projection and unit total norms control the complements. Pure-state trace distance then tends to zero. Combining this with count total variation, count tightness and (246.7) proves (246.2) for the channel that performs the Schur transform, reads $q$, discards the maximally mixed multiplicity, and embeds the spin factor. All estimates apply simultaneously to the fixed finite list of $c$.
+
+For completeness define the inverse on every input. Read $q$. If $q\le\lfloor m/2\rfloor$, put $L=m-2q$, let $W_L:V_L\to\mathcal H_{\rm osc}$ be the number-basis embedding and let $\Pi_L=W_LW_L^*$. For an oscillator input $Z$, use the channel
+
+$$
+Z\longmapsto W_L^*\Pi_LZ\Pi_LW_L
++\operatorname{Tr}[(I-\Pi_L)Z]\tau_L,
+\tag{246.9}
+$$
+
+with any fixed spin density $\tau_L$. Adjoin $I/d(m,q)$, place this state in its Schur summand, and apply the inverse Schur unitary. An out-of-range $q$ is sent to a fixed $m$-qubit density. This defines $\mathcal G_m$ as a CPTP channel. On the family under discussion, $\mathcal F_m$ loses neither inter-block coherence (there is none) nor multiplicity information (the multiplicity was already maximally mixed); the number-basis output lies inside $\Pi_L$. This proves exactly (246.3), with its stated restriction. Contractivity applied to (246.2) and (246.3) proves the reverse approximation. $\square$
+
