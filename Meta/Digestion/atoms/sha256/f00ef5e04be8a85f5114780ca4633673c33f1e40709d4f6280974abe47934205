@@ -1,0 +1,45 @@
+### 74.8. Exact pinned source and one reproducibly generated journal
+
+The publication base is `051181fdbb078dca052e43e30b52ef0756f086ae`, containing published §73. The proof-input pin remains `d57fc4b30997e6c7bf2462ad564a251114cc4817` in `the-omega-institute/trureturing-source-theories`. The four source volumes at that proof pin have these exact identities:
+
+| Pinned volume in `docs/develop/theory/ContextualSpacetimeQuantum/` | Bytes | SHA-256 |
+| --- | --- | --- |
+| `WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md` | 304,582 | `63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md` | 196,420 | `8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md` | 216,616 | `452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md` | 179,247 | `c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b` |
+
+At the publication base the last file instead has 201,056 bytes and SHA-256 `6590a7b5486b1e0b806cac284b4e9ec8483052ae3affdd476c9326fa964dc7cb`: its 21,809-byte §73 append does not belong to the proof-input snapshot. The independent reviewer localized the unmodified `source-check-sharp.py` failure to this append, recovered the exact pinned prefix and checked all four pinned byte sequences. That reviewer did not perform a Git commit lookup. Publication preparation separately read the exact local Git objects at both specified commits and matched the preserved snapshots; [source-readback.json](../../wu-0550-sharp-20261204/source-readback.json) records this distinct boundary. Neither pin is silently replaced by the other.
+
+The companion `docs/develop/wu-0550-sharp-20261204/` retains the unmodified mathematical sources, author proof/seal, sharp receipts, independent audit/receipts and four exact `pinned-inputs/*.txt` snapshots. Its [manifest](../../wu-0550-sharp-20261204/manifest.json) gives the selected file identities and explicitly identifies omitted regenerable journals and historical checkpoints. The preserved original source/audit scripts retain their original path assumptions. The portable [verify-source.py](../../wu-0550-sharp-20261204/verify-source.py) uses the bundled pinned snapshots: it compares 21 §72.8 function ASTs, three §72.12 completion ASTs and the entire literal `COLD_SOURCE`, then verifies exactly the declared residual, beta, angle, trace and explanatory-text substitutions in `sharp_cold_formula`, including the unchanged full derivative body. It reads no live appended theory file.
+
+Run from the future publisher's repository root, with CPython 3.12, assertions enabled and Unix `resource.RLIMIT_CPU` support:
+
+```sh
+python3.12 -B docs/develop/wu-0550-sharp-20261204/verify-source.py
+python3.12 -B docs/develop/wu-0550-sharp-20261204/reproduce.py /path/to/new-wu-74-replay
+```
+
+The output directory must not exist. The packaging runner verifies the manifest and sealed inputs, stages the required runtime files there and executes these numeric commands serially in that directory:
+
+```sh
+python3.12 -B sharp_replay.py --progress --cpu-limit 900
+python3.12 -B validate-sharp.py
+python3.12 -B sharp-witness.py
+```
+
+It captures actual exits and fresh JSON receipts; all commands must exit $0$ with `PASS`. The first command must use no resume, reproduce every non-observational replay field and generate exactly one journal of the byte count, SHA-256, primary digest and chain in §74.7. The validator must freshly reevaluate the entire regenerated partition and match all 23 deterministic fields of the retained independent receipt. The tiny expression witness must match its frozen receipt exactly. Python patch version, platform, elapsed time and RSS are observational; arithmetic, source, endpoints, counts, minima and digests are not excluded from comparison. Assertions and CPU-budget exhaustion cannot produce a successful wrapper receipt.
+
+This complete packaging runner was actually executed in research staging and exited $0$ with `PASS`. Its fresh no-resume generator reproduced the exact journal and every non-observational replay field. Its original-Fraction validator matched all 23 deterministic independent-validation fields, including the minimum and original-arithmetic digest; the optional witness matched exactly. The [packaging repeat receipt](../../wu-0550-sharp-20261204/publication-repeat/receipt.json), fresh numeric receipts and the exact input manifest used by that run are retained under `publication-repeat/`. This is a reproducibility check, without a new independent-review claim. The generated runtime copies and journal were removed after these small receipts were preserved.
+
+Following §73.6, no generated 16 MB journal is included in the publication companion. Only an exact regeneration matching the independently validated byte identity is identified with that partition. The original author and independent journals remain in persistent research storage. Reproduction creates one matching journal for its numeric validation; its output directory is a disposable generated artifact. Resume remains an optional recovery mechanism, not a fresh validation: the author's actual `--resume --cpu-limit 900` test restored all 2,751 strips without changing any journal byte, as recorded in [resume-check.json](../../wu-0550-sharp-20261204/resume-check.json).
+
+Integer/rational outward arithmetic makes every mathematical decision. Square and cube roots are enclosed by integer-power comparisons. The supplied fast log implementation uses the directed 32-term arctanh series at scale $10^{30}$: for $1\le x\le2$ and $z=(x-1)/(x+1)\le1/3$,
+
+$$
+\log x=2\sum_{j=0}^{31}\frac{z^{2j+1}}{2j+1}+R,\qquad
+0\le R\le\frac{2z^{65}}{65(1-z^2)}\le\frac9{260\,3^{65}}.
+$$
+
+Directed nonnegative integer products enclose every term. Binary range reduction adds $k\log2$, reversing error endpoints when $k<0$; $x=1$ is exact. The 46 reference comparisons supplement this uniform containment argument. Fresh acceptance restores the original outer 16-term and embedded 24-term Fraction logs, with their explicit tails and original integer roots. Working-directory-relative files are runtime inputs; absolute paths inside historical provenance records are preserved history, not numeric replay dependencies.
+

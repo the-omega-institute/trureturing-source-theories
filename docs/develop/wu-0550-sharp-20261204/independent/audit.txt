@@ -1,0 +1,170 @@
+APPROVE: completed physical Wu closed occupation slab [11/200,57/1000].
+Independent review, 4 December 2026; runner flight 6b128279f5c9b50b3d1db4f5.
+
+The new orthogonality, graph-angle derivation, physical substitution and
+entire closed partition pass this audit. The conclusion is the stated
+analytic/exact-interval theorem conditional on its explicit inherited
+physical, recovery, sector and large-s inputs. It establishes Delta(rho)
+>1/10000000 for every complex trace-one PSD physical two-mode density in
+this occupation slab, including both endpoints and ranks 1--4. It does
+not certify the full Wu conjecture, physical attainment or a minimizer.
+
+1. Source preservation and provenance.
+Sixteen supplied files were copied byte for byte into this independent
+directory, including all six requested artifacts, validate-sharp.py and
+fast_log.py. source-manifest.json records their original paths, sizes and
+SHA-256 hashes. Every original and preserved copy was checked again after
+the validator terminated; all were unchanged. No author file was edited.
+
+The unmodified stored source-check-sharp.py exited 1 because the live
+canonical continuation-II volume has a 21,809-byte append. This failure
+was localized, not ignored: its first 179,247 bytes exactly reproduce
+the declared c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b
+hash. The other three volumes match in full. All four exact pinned byte
+sequences were preserved under pinned-inputs/*.txt, with evidence in
+pinned-source-manifest.json. No Git lookup was performed; commit binding
+remains the supplied validated pin d57fc4b30997e6c7bf2462ad564a251114cc4817.
+The appended text is not used as proof of the new slab.
+
+independent-checks.py independently confirms 21 function ASTs from fixed
+Section 72.8, three from Section 72.12, the literal entire COLD_SOURCE,
+and all 15 recorded immediate-antecedent artifacts. All baseline
+mathematical function ASTs remain present; provenance_audit changes only
+its reporting fields. The actual runtime override is sharp_cold_formula.
+Its AST differs from the published cold formula exactly by the declared
+residual, beta, angle, trace and explanatory-text substitutions, including
+the unchanged full derivative body. Historical source pins are retained
+as history, not presented as fresh commit reads.
+
+2. Orthogonality and the same-state residual.
+For Hermitian F orthogonal to L, the HS projection of xx* away from L
+has squared norm 1-<x,Lx>^2. Since <x,Lx>>=1/3, its norm is at most
+sqrt(8)/3. Together with t^2=B0-||F||^2 this proves
+B >= [sqrt(B0-w)-sqrt(8w)]I/3 for the same actual complex block B.
+Projecting I away from L gives ||I-(Tr L)L||^2=2-(Tr L)^2 and proves
+Tr B <= tau0 sqrt(B0)+sqrt(2-tau0^2)sqrt(w). Neither step assumes
+diagonality of B or real entries of F.
+
+The combined-residual identity (a+t)c=-Tr((X+F)(C-cL)) and complex HS
+Cauchy--Schwarz yield |c|^2<=2ru/(B0+r). Consequently E>=p>=2u+d*r,
+where d=1-4u/B0>0 and B0-4u>=1-6s>=431/500. Thus R=(k-2)u/d
+and the finite three-update bound both bound the same ||F||^2; their
+minimum is legitimate. The warm off-block maps are orthogonal complex
+HS projections. Their crossing estimate, ||Diag_Q D_w||^2<=9r and
+||Off_Q D_w||^2>=9(u-|c|^2), enter one energy inequality. Weighted
+Cauchy--Schwarz proves the completed square even where the positive
+part vanishes. Cap splitting and maxima of certified gains avoid adding
+separate energy bounds or spending the same warm energy twice.
+
+3. Riccati principal-angle proof.
+For S_z with off-block zC, min--max gives low eigenvalues <=a0 and high
+eigenvalues >=beta uniformly for z in [0,1]. The gap is positive. A high
+vector [x;0] would contradict these Rayleigh bounds, so projection onto
+the dominant coordinate is invertible. The high subspace is therefore
+the continuous graph [T_z;I], starting at T_0=0, and satisfies
+AT-TB-T C^* T+C=0 (with C replaced by zC along the homotopy).
+For a maximal singular pair Ty=t x, T^*x=t y, taking real parts gives
+t(<y,By>-<x,Ax>)=(1-t^2)Re<x,Cy>. At t=1 this contradicts the positive
+gap. Continuity therefore keeps t<1 and yields
+g*t<=sqrt(u)(1-t^2). The graph-projection formula t/sqrt(1+t^2) then
+gives sqrt(2u/[Dg(Dg+g)]). At u=0 it is zero. This checks the Riccati
+sign, maximal-singular-pair step, continuity argument and cancellation-
+free substitution. Repeated eigenvalues within either pair and arbitrary
+complex phases do not affect the argument.
+
+4. Actual signed cold substitution and q monotonicity.
+I read the fixed-source signed graph proof in Section 65 and its
+residual substitution in Section 70.4. It requires simultaneous bounds
+B>=beta I, Tr B<=tau, |B01|<=sqrt(w/2), and ||P-Q||<=epsilon.
+The new estimates supply precisely these bounds on the same state.
+In particular |H01|<=tau sqrt(w/2)+s/2 leads to the stated d; H>=mI,
+m=beta^2-eta, justifies only the positive high-block inverse. The code
+checks all needed gaps, radicals, reciprocal domains, kappa>=1 and
+1-s-eta>2m throughout each used rectangle and energy bin.
+
+Jc=diag(1,-1) tensor e is retained. The inherited proof uses Tr(HL)
+before absolute values, retains the two directions with weights 256,16,
+and the high-high weights 176,96. The substituted executable preserves
+that entire signed algebra. Its residual uses kb only in the bounding
+parameters; its positive contribution is still TOTAL theta*ka*u.
+The unchanged recovery maximum is counted once. No independently
+attained scalar optimizer is substituted for a physical state.
+
+All substituted parameters are q independent. Direct differentiation
+confirms dbase, dover and dcross in sharp_cold_formula, including the
+80*dx term and the directed capped norms. cap_derivative includes zero
+at cap crossings; local Lipschitz continuity and a positive a.e.
+whole-slab derivative justify lower-endpoint evaluation. No state is
+differentiated. The full original-log validator actually exercises this
+signed override, not merely the preserved older cold_formula.
+
+5. Entire new closed partition and the one exact validation.
+Command, run ONCE here in ONE validator process with assertions enabled:
+python3.12 -B validate-sharp.py > validator.stdout.json 2> validator.stderr.txt
+Actual exit 0, status PASS; elapsed display 369.8450348749757 seconds.
+No second full replay, Lean process or external service was used.
+The stored source and validator bytes were executed without alteration.
+The validator restores the literal original outer 16-term Fraction logs
+and recreates the original 24-term cold arithmetic namespace. Fresh
+acceptance uses their explicit tails and integer root intervals, with
+fast logs disabled. The historical same-author role string in its JSON
+was preserved literally; this execution and audit are independent.
+
+It freshly re-evaluated ALL 2,751 strips, 58,907 rectangles and 222,341
+finite energy bins. All 23 deterministic top-level validation fields
+match sharp-validation.json exactly; only elapsed time and RSS differ.
+Fresh minimum: 6879100185100217/62500000000000000000000
+>11/100000000>1/10000000. Fresh original-arithmetic partition SHA-256:
+a5022d4e818b87d74b350103a25835775630452b669d69f74ccdc4fcd1c45a1b.
+
+In addition, independent-checks.py checks every journal row, exact
+s/v adjacency and binary-root depths, all primary counts, method areas,
+minima, gain range, chain links and digest. It reproduces 91,976 signed
+cold bins, maximum s/v/energy depths 14/11/11, sv area 23/1000 and sqv
+volume 23/500000. Every energy cover checks adjacency from 2+g to 4
+and proves its unbounded E>=4u tail. Areas supplement adjacency.
+Primary minimum: 11006560296473999/100000000000000000000000.
+Primary minimum used signed-q derivative:
+587503595474872734993/250000000000000000000000>0.
+The complete original-log re-evaluation independently requires positive
+whole-slab derivatives for every cold bin that it actually admits.
+
+Methods: tilted_dual 432; variable_warm 19,825; joint_energy 36,602;
+cold_original_1 1,024; cold_original_2 1,024. Only the two inherited
+all-energy sectors whose q ranges contain the entire slab are used;
+the q>=8/125 sector is excluded. These inherited sector theorems and
+the 4,071-cell large-s theorem were not newly replayed here.
+
+Primary source SHA-256:
+8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45
+Exact journal SHA-256:
+80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55
+Primary partition SHA-256:
+5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c
+Terminal chain:
+bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9
+
+6. All ranks, boundaries and scope.
+The raw first strip includes s=0 without division, where positivity
+forces u=K=0. At u=0 the universal floor applies directly; other
+branches require positive u and certified spectral gaps. Positive
+powers, interlacing and the high-block inverse permit singular rho,
+zero low eigenvalues and repeated high eigenvalues. A cold eigenbasis
+is a coordinate change of the physical signed jump. Warm occupations,
+energies, phases and eigenframes remain unrestricted. The fresh
+large-energy complementary bound and inherited 72/512125 large-s
+margin exceed the required floor. The homogeneous substitution retains
+the strict scaled margin T/10000000 for nonzero PSD input X.
+
+The separately reviewed .0565 baseline, incomplete unsharpened .0550
+frontier, and comparison witness are not used as substitutes for this
+new full cover. The witness was inspected, not separately replayed.
+No blocking mathematical or coverage defect was found. The live-source
+append is fully resolved by exact recovery of the pinned source bytes;
+the original provenance-check failure remains preserved as evidence.
+
+All worker jobs have terminated. No worktree or disposable build cache
+was created. No Git mutation, network service, publication or write
+outside this independent directory and the assigned runner attempt
+was performed. Exact source snapshots, partition and validator stdout,
+stderr and audit receipts remain intentionally as requested evidence.

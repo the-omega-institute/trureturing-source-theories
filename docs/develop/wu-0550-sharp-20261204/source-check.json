@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "theory_byte_hashes": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+      "bytes": 196420,
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+      "bytes": 216616,
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+      "bytes": 179247,
+      "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+    }
+  },
+  "pin_binding": "hash-matching canonical bytes and supplied validated pin; no Git invocation",
+  "published_function_ast_matches": [
+    "sqrt_up",
+    "hellinger_tile",
+    "log_series",
+    "logs",
+    "cube_up",
+    "entropy_lower",
+    "entropy_upper",
+    "alpha_lower_times",
+    "alpha_upper_times",
+    "cold_cell",
+    "dual_correction_lower",
+    "kl_tile",
+    "recovery_correction_lower",
+    "algebra_audit",
+    "variable_warm_gain",
+    "coupled_thermal_residual",
+    "cap_derivative",
+    "cold_formula",
+    "entropy_warm_lower",
+    "energy_cover",
+    "sector",
+    "joint_thermal_bounds",
+    "joint_warm_gain",
+    "joint_coupling_audit"
+  ],
+  "embedded_cold_source_sha256": "e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e",
+  "embedded_cold_literal_match": true,
+  "verified_antecedent_artifacts": 15,
+  "mathematical_formulas_unchanged": true,
+  "review_role": "same author session, local provenance audit only",
+  "replay_sha256": "c002b80f7ac4a88ad94b1de906ff36216e3e7eb38b4eb33c4b985b141ed50ffe",
+  "audit_sha256": "f3ac663f8488e4be566f61c0816dc4ab358020580e93813bcf8f18332dd4d64e"
+}

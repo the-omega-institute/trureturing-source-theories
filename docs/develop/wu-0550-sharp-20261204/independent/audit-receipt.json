@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "validator_command": "python3.12 -B validate-sharp.py > validator.stdout.json 2> validator.stderr.txt",
+  "validator_exit_code": 0,
+  "validator_invocations": 1,
+  "single_validator_process": true,
+  "all_deterministic_fields_equal": true,
+  "compared_deterministic_fields": 23,
+  "observational_differences": {
+    "elapsed_seconds_display_only": {
+      "stored": 376.55242716590874,
+      "fresh": 369.8450348749757
+    },
+    "maximum_resident_set_size_platform_units": {
+      "stored": 60407808,
+      "fresh": 60899328
+    }
+  },
+  "parent_and_preserved_bytes_unchanged": true,
+  "preserved_files": 16,
+  "validator_receipt_sha256": "780b57fee3c92bc95bcf536ce754c4fb37b25cbbf3bda38b08433d022f41c61a",
+  "independent_checks_sha256": "ff224e6b0c7b6bdab100a2cde7758735a58be47cbbc209ea5a6ded356a59f09f"
+}

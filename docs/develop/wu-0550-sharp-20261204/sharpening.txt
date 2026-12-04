@@ -1,0 +1,94 @@
+Orthogonality-aware cold spectral parameters and a graph-angle bound
+4 December 2026. Analytic continuation of the SAME physical signed problem.
+
+This file proves candidate sharper inputs to the inherited signed cold
+graph theorem. It does not claim a new occupation slab by itself. Any
+use in a closed-slab certificate must have its own exact full cover.
+
+1. Sharper dominant-block spectral floor and trace upper bound.
+
+Let L=diag(1,sqrt8)/3, ||L||_HS=1. Write the Hermitian positive dominant
+block B=tL+F, Tr(LF)=0, t>=0, ||F||_HS^2<=w, Tr B^2=B0. Thus
+t^2=B0-||F||^2 and t>=sqrt(B0-w) on a checked positive domain.
+
+For a unit vector x put ell=<x,Lx> in [1/3,sqrt8/3]. Since F is
+orthogonal to L,
+ |<x,Fx>|=|<xx*-ell L,F>_HS|
+          <=sqrt(1-ell^2)||F||_HS<=sqrt8/3*sqrt(w).
+Therefore the ENTIRE complex Hermitian block satisfies
+ B >= beta_new I, beta_new=[sqrt(B0-w)-sqrt8*sqrt(w)]/3.    (S1)
+This improves sqrt(B0-w)/3-sqrt(w). It uses no diagonal assumption.
+
+Put tau0=Tr L=(1+sqrt8)/3 and delta=sqrt(2-tau0^2).
+Since <I-tau0 L,F>=Tr F and ||I-tau0 L||_HS=delta,
+ Tr B=tau0 t+Tr F<=tau0 sqrt(B0)+delta sqrt(w).             (S2)
+This improves the inherited upper bound tau0+delta sqrt(w), since
+B0<=1. These are certified upper/lower bounds on the SAME actual B.
+For w, take min of the inherited three-update bound and the proved
+joint residual bound R=(k-2)u/[1-4u/B0], at E<=ku. That min bounds
+the actual ||F||^2, and is independent of q.
+
+2. A sharper spectral angle, including complex phases and all ranks.
+
+Let S=[[A,C],[C*,B]] be Hermitian, A<=a0 I and B>=beta I with
+g=beta-a0>0. Let P be its high two-dimensional spectral subspace and
+Q the dominant-coordinate subspace. In this application a0=sqrt(eta),
+||C||op<=||C||HS=sqrt(u). Min--max puts the low pair <=a0 and the
+high pair >=beta, also for the homotopy replacing C by zC, 0<=z<=1.
+
+The projection of ran P to ran Q is injective: a nonzero [x;0] in the
+high spectral subspace would have Rayleigh quotient both >=beta and
+<=a0. The equal dimensions make it invertible. Hence ran P is the
+graph [T;I], with T continuous in z and T=0 at z=0. Invariance gives
+ A T-T B-T C* T+C=0.
+For a maximal singular pair Ty=t x, T*x=t y, ||x||=||y||=1, taking
+the real part of the x,y matrix entry gives
+ t(<y,By>-<x,Ax>)=(1-t^2) Re<x,Cy>.
+Continuity prevents t from reaching 1, because the left side would
+be at least g>0 while the right side would vanish. Thus 0<=t<1 and
+ g t<=||C||op(1-t^2)<=sqrt(u)(1-t^2).
+The graph-projection formula then gives
+ ||P-Q||op=t/sqrt(1+t^2)
+ <=sqrt((1-g/sqrt(g^2+4u))/2)
+ =sqrt(2u/[Dg(Dg+g)]), Dg=sqrt(g^2+4u).                 (S3)
+The last expression avoids cancellation and has positive denominators.
+At u=0 the subspaces coincide and the angle is zero. At u>0 this is
+strictly smaller than the inherited sqrt(u)/g. It can be intersected
+with the independently inherited sqrt(s)/beta bound.
+
+No inverse low eigenvalue, simplicity, real entries, chosen phase,
+positive rank or diagonal eigenframe is required. The high/low gap
+is the only inverted spectral quantity. Degeneracies inside either
+spectral pair and zero low eigenvalues are allowed.
+
+3. Substitution into the SAME physical signed cold estimate.
+
+The inherited signed graph proof accepts certified upper bounds on
+||F||^2, Tr B, and ||P-Q||op, and a lower bound on B. Use (S1)--(S3)
+and (S2) in its parameters beta,epsilon,tau, respectively. Retain its
+literal signed jump, 256/16 directed weights, 176/96 high-high weights,
+entropy, recovery, and theta*ka*u TOTAL energy term without alteration.
+
+The parameter functions remain q independent. The inherited symbolic
+q-derivative algebra therefore applies to this same new sufficient
+expression, including capped-norm crossings. A positive enclosure of
+that derivative over the whole q slab is still required before using
+its lower-q value. Every root, denominator and positive gap must be
+checked on every rectangle and energy bin. These sharper parameters
+are neither an equality assertion nor separately optimized physical
+quantities; they simultaneously bound the same actual state.
+
+The substitution boundary was checked against the actual fixed-source
+Section 70.4 proof, not just its executable. That proof uses precisely
+B>=beta I, Tr B<=tau, and |B01|=|F01|<=sqrt(w/2). In the dominant
+density block H=B^2+C*C-(rho_low)11, it obtains
+ |H01|<=(Tr B)|B01|+u/2+eta/2<=tau sqrt(w/2)+s/2.
+Together with low spectral mass <=eta and the angle bound, these give
+the unchanged signed graph error formulas with
+m=beta^2-eta, kappa=(1-s-m)/m and
+d=2[tau sqrt(w/2)+s/2]sqrt(1/m+1/(1-s-eta-m)).
+Thus (S1)--(S3) enter exactly where simultaneous certified bounds on
+the actual B and spectral projection were required. No assumption
+E<=w is made; w bounds ||F||^2 only. The positive energy contribution
+remains theta*ka*u. The exact source audit checks the literal full
+signed formula and derivative against the declared substitutions.

@@ -1,0 +1,39 @@
+### 74.6. Complete closed coverage, recovery and exceptional boundaries
+
+Retain the exact physical decomposition of §72.4,
+
+$$
+\Delta=\delta_{16}(\sigma)+G+\theta E+(1-\theta)(J_\sigma+R_\sigma)-\alpha K,
+$$
+
+where $\delta_{16},G,J_\sigma,R_\sigma\ge0$, $K\le h(s)$ and $K\le H_s(u)-R_{\rm rec}(s,v)$. Warm pinching contracts cold energy by convexity and covariance; it need not preserve the entire energy. The inherited decomposition keeps the nonnegative signed remainder. The same-state recovery maximum is explicitly
+
+$$
+\begin{aligned}
+p_0&=1-(1-s)v,&r_0&=1-(1-s)v(2-v),&p_1&=sv,&r_1&=sv(2-v),\\
+R_{\rm old}&=s(1-s)v^2(1-v)^2,\\
+R_H&=sH_2(p_0,r_0)+(1-s)H_2(p_1,r_1),\\
+R_{\rm KL}&=s\,d(p_0\Vert r_0)+(1-s)d(p_1\Vert r_1),\\
+R_{\rm rec}&=\max\{R_{\rm old},R_H,R_{\rm KL}\}.
+\end{aligned}
+$$
+
+Here $h$ is binary entropy, $d$ is Bernoulli relative entropy with supported endpoints, and $H_2(p,r)=(\sqrt p-\sqrt r)^2+(\sqrt{1-p}-\sqrt{1-r})^2$. This full squared-Hellinger convention has no factor $1/2$.
+
+In addition to Proposition 74.4, use the universal sufficient floor
+
+$$
+\Delta\ge C(s,q)+\theta E+\alpha\{h(s)-H_s(u)+R_{\rm rec}(s,v)\},\qquad
+C(s,q)=\delta_{16}(\sigma)-\alpha h(s).
+$$
+
+The source function `cold_cell` gives the exact directed uniform lower enclosure for $C$. The cover first tries the tilted entropy-dual floor, then the universal warm/recovery floor with $E\ge(2+g_*)u$. If needed it covers every closed energy-ratio bin from $2+g_*$ to $4$ using the universal floor or Proposition 74.4. The unbounded $E\ge4u$ tail uses the universal floor. The old fixed gain is removed from the entropy primitive before inserting a total energy endpoint. Entropy tangents are affine in $v$ and concave in $s$, so their four corners suffice; recovery corrections have whole-rectangle lower bounds. Every $v$ tile must pass its entire energy cover and tail.
+
+The accepted strips have exact $s$ adjacency from $0$ to $23/1000$, and every strip has exact $v$ adjacency from $0$ to $1$. Within an energy cover the endpoints are checked consecutively from $2+g_*$ to $4$. Binary-tree depths, method areas and $sqv$ volume are additional checks; volume alone is not used as a proof of coverage. All admitted floors exceed $11/100000000>1/10000000$.
+
+Only the following inherited Theorem 65.2 all-energy sectors are used, both on $q\in[1/25,17/250]$, which contains the entire new slab:
+
+| Closed $s$ sector | Closed $v$ sector | Inherited strict deficit margin |
+| --- | --- | --- |
+| $[1/1250,3/2500]$ | $[19/20,1]$ | $1/50000$ |
+| $[3/2500,1/500]$ | $[49/50,1]$ | $1/100000$ |

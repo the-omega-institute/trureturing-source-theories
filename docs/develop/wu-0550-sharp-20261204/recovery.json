@@ -1,0 +1,170 @@
+{
+  "status": "PASS",
+  "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+  "repository": "/Users/macstudio/omega/trureturing-source-theories",
+  "theory_objects_read": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "bytes": 304582,
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+      "bytes": 196420,
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+      "bytes": 216616,
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+      "bytes": 179247,
+      "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+    }
+  },
+  "antecedent_artifacts": {
+    "below-0550-replay.py": {
+      "bytes": 65587,
+      "sha256": "56c38eec1868061b91e5a413cc515deebb79746b507d498bdd6997ec236fe280"
+    },
+    "below-0550-progress.txt": {
+      "bytes": 598,
+      "sha256": "9ba1db0a34487d0a3f35a6a0e5d5455b4a15b4ead6e803287705b48d7e904236"
+    },
+    "replay.py": {
+      "bytes": 58786,
+      "sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3"
+    },
+    "receipt.json": {
+      "bytes": 23157,
+      "sha256": "7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9"
+    },
+    "coupling-replay.py": {
+      "bytes": 11039,
+      "sha256": "8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89"
+    },
+    "coupling-receipt.json": {
+      "bytes": 19090,
+      "sha256": "488023218d804e4e126ba56447a0868da187f55e9caacbdba8c8a97619a30cf6"
+    },
+    "proof.txt": {
+      "bytes": 21934,
+      "sha256": "6426b101ae4b78f3e07444b9b921c9a7ea43e5a782e24183507f3392cd1e24f7"
+    },
+    "independent/audit.txt": {
+      "bytes": 19648,
+      "sha256": "6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366"
+    }
+  },
+  "old_attempt": {
+    "q": [
+      "11/200",
+      "3/50"
+    ],
+    "cpu_limit_seconds": 480,
+    "exit": 152,
+    "sealed": false,
+    "last_emitted_s_count": 1200,
+    "last_emitted_s_endpoint": "26703/20480000",
+    "last_emitted_v_tiles": 28314,
+    "reuse": "source and proven coupling; old unrecorded strips are recomputed, not trusted as sealed evidence"
+  },
+  "validated_immediate_antecedent": {
+    "directory": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0580-continuation-20261204",
+    "artifacts": {
+      "proof.txt": {
+        "bytes": 16736,
+        "sha256": "4b8c011f7a1e05a4e36d57aafe640f0c6d562f3ef37181848a257388caf66a3a"
+      },
+      "recovery.json": {
+        "bytes": 2570,
+        "sha256": "e833701aeb599ad3447f9365d431e16714468642adac71890ad29a8475a3d616"
+      },
+      "recovered-below-0550-replay.py": {
+        "bytes": 65587,
+        "sha256": "56c38eec1868061b91e5a413cc515deebb79746b507d498bdd6997ec236fe280"
+      },
+      "recovered-below-0550-progress.txt": {
+        "bytes": 598,
+        "sha256": "9ba1db0a34487d0a3f35a6a0e5d5455b4a15b4ead6e803287705b48d7e904236"
+      },
+      "replay.py": {
+        "bytes": 68441,
+        "sha256": "a512c04800d8f1c31c25c4a209a6d9852520bbce529973b43437bcfc2e6f35a8"
+      },
+      "fast_log.py": {
+        "bytes": 3091,
+        "sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50"
+      },
+      "receipt.json": {
+        "bytes": 37286,
+        "sha256": "4efdef3b6b7fadd27035ffc03c57b2e17d4a1fab4dc3e0e0d604d06a92e94a13"
+      },
+      "partition.jsonl": {
+        "bytes": 9444831,
+        "sha256": "502440d40ff5970654ca2bdd0b9989b1bdb105d42f23c0aaa08fade60509089d"
+      },
+      "diagonal-supplement.py": {
+        "bytes": 3442,
+        "sha256": "554ca5be3a057fd12eb043f45fbd66d178e8b5548d197f88592e166611a3e21c"
+      },
+      "diagonal-receipt.json": {
+        "bytes": 14878,
+        "sha256": "6e9d95ac7052eb3267004422e93dbff8c3c1633727e1f02e11df59bc105c32b9"
+      },
+      "validate-partition.py": {
+        "bytes": 6489,
+        "sha256": "966926b8c05d04955b6d0ef6a1a36f5102a8444bd97948e19e980dc617d85c0f"
+      },
+      "validation.json": {
+        "bytes": 2036,
+        "sha256": "1ae2cd5cd59c47883203cfe8e3083ce242f3fc0021e21b7a33162531c15bddaf"
+      },
+      "independent/audit.txt": {
+        "bytes": 13312,
+        "sha256": "c8a661be31d75b4114b15c308177c466bc21554885ca18ee4417b90546bdf340"
+      },
+      "independent/checks-receipt.json": {
+        "bytes": 6290,
+        "sha256": "70d9469ab3739474b3f19008c7889d0ccf97f23564b7c2207578e6d6fdbc654a"
+      },
+      "independent/replay-receipt.json": {
+        "bytes": 2035,
+        "sha256": "8f927452570f1c6bd1ab14103ae84c8774c5b9e4cb0ab7d3e9ca6ee5a60a6563"
+      }
+    },
+    "sealed_q": [
+      "57/1000",
+      "29/500"
+    ],
+    "independent_verdict": "APPROVE",
+    "old_unjournaled_progress_admitted": false
+  },
+  "current_attempt": {
+    "target_q": [
+      "113/2000",
+      "57/1000"
+    ],
+    "math_changes_at_start": false,
+    "journal_fresh": true,
+    "one_cpu_process": true,
+    "canonical_read_only": true,
+    "actual_canonical_file_hash_checks": {
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+        "bytes": 179247,
+        "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+      }
+    },
+    "pin_binding": "hash-matching supplied canonical bytes and independently recorded fixed pin; no Git command invoked"
+  }
+}

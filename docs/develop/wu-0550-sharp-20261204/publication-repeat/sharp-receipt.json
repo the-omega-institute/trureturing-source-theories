@@ -1,0 +1,997 @@
+{
+  "status": "PASS",
+  "closed_q_interval": [
+    "11/200",
+    "57/1000"
+  ],
+  "accepted_s_cells": 2751,
+  "tested_s_cells": 5495,
+  "accepted_v_tiles": 58907,
+  "tested_v_tiles": 97571,
+  "discarded_partial_v_covers": 128,
+  "max_s_depth": 14,
+  "max_v_depth": 11,
+  "accepted_tiles_by_method": {
+    "tilted_dual": 432,
+    "variable_warm": 19825,
+    "joint_energy": 36602,
+    "cold_original_1": 1024,
+    "cold_original_2": 1024
+  },
+  "exact_sv_area_by_method": {
+    "tilted_dual": "13363/655360",
+    "variable_warm": "25671951/13107200000",
+    "joint_energy": "40308949/65536000000",
+    "cold_original_1": "1/50000",
+    "cold_original_2": "1/62500"
+  },
+  "exact_total_sv_area": "23/1000",
+  "exact_total_sqv_volume": "23/500000",
+  "minimum_lower_exact": "11006560296473999/100000000000000000000000",
+  "minimum_s_v_cell": [
+    "3441/2560000",
+    "1377/1024000",
+    "211/320",
+    "169/256"
+  ],
+  "minimum_detail": {
+    "method": "joint_energy",
+    "gain": "4441/100000",
+    "energy_cells": 12,
+    "max_energy_depth": 11,
+    "cold_energy_cells": 1,
+    "q_derivative_lower": "215118940405966619151/20000000000000000000000",
+    "energy_partition_sha256": "a531caea8901ba9b7970d624815e9d3bbfe8ce82d2d5476c022b40cc62130ba2"
+  },
+  "minimum_by_method": {
+    "tilted_dual": {
+      "lower_exact": "143170714758523499/1000000000000000000000000",
+      "s_v_cell": [
+        "9/32000",
+        "19/64000",
+        "0",
+        "4/5"
+      ]
+    },
+    "variable_warm": {
+      "lower_exact": "27587872347893117/250000000000000000000000",
+      "s_v_cell": [
+        "177/128000",
+        "7083/5120000",
+        "1703/2560",
+        "213/320"
+      ]
+    },
+    "joint_energy": {
+      "lower_exact": "11006560296473999/100000000000000000000000",
+      "s_v_cell": [
+        "3441/2560000",
+        "1377/1024000",
+        "211/320",
+        "169/256"
+      ]
+    },
+    "cold_original_1": {
+      "lower_exact": "1/50000",
+      "s_v_cell": [
+        "1/1250",
+        "41/51200",
+        "19/20",
+        "49/50"
+      ]
+    },
+    "cold_original_2": {
+      "lower_exact": "1/100000",
+      "s_v_cell": [
+        "3/2500",
+        "123/102400",
+        "49/50",
+        "1"
+      ]
+    }
+  },
+  "gain_range": [
+    "0",
+    "3043/20000"
+  ],
+  "energy_cells": 222341,
+  "cold_energy_cells": 91976,
+  "max_energy_depth": 11,
+  "minimum_cold_q_derivative_exact": "587503595474872734993/250000000000000000000000",
+  "partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+  "journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "journal_chain": "bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9",
+  "journal_path": "sharp-partition-0550.jsonl",
+  "resumed_s_strips": 0,
+  "code_and_arithmetic_sha256": "79b998ccc395415a00cf9f5d725b350bc36c34cf02c4bcc4b93226a1296af913",
+  "fast_log_audit": {
+    "status": "PASS",
+    "method": "32-term integer directed arctanh, scale 10^30",
+    "universal_reduced_tail": "9/(260*3^65)",
+    "independent_fraction_reference_terms": 48,
+    "reference_containment_cases": 46,
+    "maximum_tested_width": "583/200000000000000000000000000000",
+    "source_sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50",
+    "decisions": "integer/rational only; tests supplement the analytic remainder proof"
+  },
+  "recovery": {
+    "status": "PASS",
+    "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+    "repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "theory_objects_read": {
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+      },
+      "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+        "bytes": 179247,
+        "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+      }
+    },
+    "antecedent_artifacts": {
+      "below-0550-replay.py": {
+        "bytes": 65587,
+        "sha256": "56c38eec1868061b91e5a413cc515deebb79746b507d498bdd6997ec236fe280"
+      },
+      "below-0550-progress.txt": {
+        "bytes": 598,
+        "sha256": "9ba1db0a34487d0a3f35a6a0e5d5455b4a15b4ead6e803287705b48d7e904236"
+      },
+      "replay.py": {
+        "bytes": 58786,
+        "sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3"
+      },
+      "receipt.json": {
+        "bytes": 23157,
+        "sha256": "7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9"
+      },
+      "coupling-replay.py": {
+        "bytes": 11039,
+        "sha256": "8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89"
+      },
+      "coupling-receipt.json": {
+        "bytes": 19090,
+        "sha256": "488023218d804e4e126ba56447a0868da187f55e9caacbdba8c8a97619a30cf6"
+      },
+      "proof.txt": {
+        "bytes": 21934,
+        "sha256": "6426b101ae4b78f3e07444b9b921c9a7ea43e5a782e24183507f3392cd1e24f7"
+      },
+      "independent/audit.txt": {
+        "bytes": 19648,
+        "sha256": "6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366"
+      }
+    },
+    "old_attempt": {
+      "q": [
+        "11/200",
+        "3/50"
+      ],
+      "cpu_limit_seconds": 480,
+      "exit": 152,
+      "sealed": false,
+      "last_emitted_s_count": 1200,
+      "last_emitted_s_endpoint": "26703/20480000",
+      "last_emitted_v_tiles": 28314,
+      "reuse": "source and proven coupling; old unrecorded strips are recomputed, not trusted as sealed evidence"
+    },
+    "validated_immediate_antecedent": {
+      "directory": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-0580-continuation-20261204",
+      "artifacts": {
+        "proof.txt": {
+          "bytes": 16736,
+          "sha256": "4b8c011f7a1e05a4e36d57aafe640f0c6d562f3ef37181848a257388caf66a3a"
+        },
+        "recovery.json": {
+          "bytes": 2570,
+          "sha256": "e833701aeb599ad3447f9365d431e16714468642adac71890ad29a8475a3d616"
+        },
+        "recovered-below-0550-replay.py": {
+          "bytes": 65587,
+          "sha256": "56c38eec1868061b91e5a413cc515deebb79746b507d498bdd6997ec236fe280"
+        },
+        "recovered-below-0550-progress.txt": {
+          "bytes": 598,
+          "sha256": "9ba1db0a34487d0a3f35a6a0e5d5455b4a15b4ead6e803287705b48d7e904236"
+        },
+        "replay.py": {
+          "bytes": 68441,
+          "sha256": "a512c04800d8f1c31c25c4a209a6d9852520bbce529973b43437bcfc2e6f35a8"
+        },
+        "fast_log.py": {
+          "bytes": 3091,
+          "sha256": "aeffbfe60c853536bd6f50ab64cc7d98285471a3b0ffa1bd34ef5cc726f30d50"
+        },
+        "receipt.json": {
+          "bytes": 37286,
+          "sha256": "4efdef3b6b7fadd27035ffc03c57b2e17d4a1fab4dc3e0e0d604d06a92e94a13"
+        },
+        "partition.jsonl": {
+          "bytes": 9444831,
+          "sha256": "502440d40ff5970654ca2bdd0b9989b1bdb105d42f23c0aaa08fade60509089d"
+        },
+        "diagonal-supplement.py": {
+          "bytes": 3442,
+          "sha256": "554ca5be3a057fd12eb043f45fbd66d178e8b5548d197f88592e166611a3e21c"
+        },
+        "diagonal-receipt.json": {
+          "bytes": 14878,
+          "sha256": "6e9d95ac7052eb3267004422e93dbff8c3c1633727e1f02e11df59bc105c32b9"
+        },
+        "validate-partition.py": {
+          "bytes": 6489,
+          "sha256": "966926b8c05d04955b6d0ef6a1a36f5102a8444bd97948e19e980dc617d85c0f"
+        },
+        "validation.json": {
+          "bytes": 2036,
+          "sha256": "1ae2cd5cd59c47883203cfe8e3083ce242f3fc0021e21b7a33162531c15bddaf"
+        },
+        "independent/audit.txt": {
+          "bytes": 13312,
+          "sha256": "c8a661be31d75b4114b15c308177c466bc21554885ca18ee4417b90546bdf340"
+        },
+        "independent/checks-receipt.json": {
+          "bytes": 6290,
+          "sha256": "70d9469ab3739474b3f19008c7889d0ccf97f23564b7c2207578e6d6fdbc654a"
+        },
+        "independent/replay-receipt.json": {
+          "bytes": 2035,
+          "sha256": "8f927452570f1c6bd1ab14103ae84c8774c5b9e4cb0ab7d3e9ca6ee5a60a6563"
+        }
+      },
+      "sealed_q": [
+        "57/1000",
+        "29/500"
+      ],
+      "independent_verdict": "APPROVE",
+      "old_unjournaled_progress_admitted": false
+    },
+    "current_attempt": {
+      "target_q": [
+        "113/2000",
+        "57/1000"
+      ],
+      "math_changes_at_start": false,
+      "journal_fresh": true,
+      "one_cpu_process": true,
+      "canonical_read_only": true,
+      "actual_canonical_file_hash_checks": {
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+          "bytes": 304582,
+          "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+        },
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md": {
+          "bytes": 196420,
+          "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5"
+        },
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md": {
+          "bytes": 216616,
+          "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d"
+        },
+        "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md": {
+          "bytes": 179247,
+          "sha256": "c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b"
+        }
+      },
+      "pin_binding": "hash-matching supplied canonical bytes and independently recorded fixed pin; no Git command invoked"
+    }
+  },
+  "strict_full_fiber_margin": "1/10000000",
+  "verification": "analytic physical signed proof plus exact rational interval replay; no Lean or official acceptance claim",
+  "root_odds": [
+    2,
+    16
+  ],
+  "physical_jumps": [
+    "|0><1| tensor I",
+    "diag(1,-1) tensor |0><1|"
+  ],
+  "scope": "all complex trace-one PSD two-mode densities; all warm occupations and energies, joint multiplicities, phases and ranks 1-4",
+  "predecessor_closed_q_interval": [
+    "57/1000",
+    "271/4000"
+  ],
+  "predecessor_strict_margin": "1/10000000",
+  "combined_closed_q_interval": [
+    "11/200",
+    "271/4000"
+  ],
+  "lower_endpoint_extension": "1/500",
+  "provenance_audit": {
+    "status": "PASS",
+    "unchanged_inherited_functions": {
+      "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+      "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+      "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+      "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+      "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+      "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+      "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+      "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+      "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+      "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+      "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+      "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+      "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+      "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52"
+    },
+    "verbatim_cold_prefix_ast_sha256": "20ca9c3beb3322c15e5c169c418e28f1a45359c4e4cc009472869f172750de2d",
+    "additional_unchanged_functions": {
+      "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+      "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+      "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+      "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+      "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557"
+    },
+    "immediate_predecessor_unchanged_functions": {
+      "sqrt_up": "ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d",
+      "hellinger_tile": "211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313",
+      "log_series": "4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959",
+      "logs": "4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96",
+      "cube_up": "9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682",
+      "entropy_lower": "aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2",
+      "entropy_upper": "ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04",
+      "alpha_lower_times": "3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4",
+      "alpha_upper_times": "e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab",
+      "cold_cell": "94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148",
+      "dual_correction_lower": "69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec",
+      "kl_tile": "f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996",
+      "recovery_correction_lower": "634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4",
+      "floor24": "db652a45483e49929177218ecf5937416c5738ed765fd6ade2e55304ee3bc583",
+      "ceil24": "d121eacf58b026479b6c8463e5252d7bb1a4fe9481aac3637b17c55e2ab22ea1",
+      "algebra_audit": "9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52",
+      "warm_point_enclosures": "72d37a4dd2c5950233c82b387dd2588b0ed64005ed13538a56b37056cfee98c6",
+      "variable_warm_gain": "22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e",
+      "coupled_thermal_residual": "b143545137f326f5388eca80795c6a7aad424caec19d08a92b5cca3070cff638",
+      "residual_warm_gain": "390b002805272d6f3371c85dc2bf813ba5c1efbe1a8333923339d035558f80bd",
+      "cap_derivative": "9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe",
+      "cold_formula": "a9c7cd564626e82f2a8bc960f549580e74658d51947cc694ca725d97d23476f5",
+      "predecessor_cold_formula": "346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6",
+      "sector": "4da353b6c9bcecc02541bbd702f309e6cd7c312be9cced5b44100f0db15ee5db",
+      "entropy_warm_lower": "f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da",
+      "energy_cover": "6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557",
+      "analytic_audit": "8d1dae85afbb5bfd20d2035d18b9935b08dadc0020da43be60f1ac70d795e540",
+      "direct_recovery_interval": "bbcb093349522004a92562c145a428a773273a9f6a142b62f9f512c7a7d211c1",
+      "coupling_audit": "8e02af1dd2cd0f83e7d168ca94a7314701e55ce0be18c7146cb0788aa8c8339f",
+      "relative_gain_expression": "b49a4e9413c0768a7ebef10e1e02593cf9fad8edc8db0adbdc77f8ed3314f71c",
+      "new_gain_audit": "6be3154afe37faadfc8590404e12c3ddab730dbd002b7642c290d5ed53c26529"
+    },
+    "new_functions": {
+      "joint_thermal_bounds": "5f08695fae1fac86621e40235d3787c6f9907ddcf0458dbb2a190a6299855ec2",
+      "joint_warm_gain": "407907702f0ebc562f754a87da24454bbcbe38e29a0b6f593a06ea1f120d6c29",
+      "joint_coupling_audit": "968720c78211143f829dd94edf575e85b7e0088d2be655cc2a5e5b2b8f201b3c"
+    },
+    "runtime_log_replacement": "fast_log.fixed_logs, see fast_log_audit",
+    "runtime_cold_replacement": "sharp_cold_formula; orthogonal thermal floor, trace and graph angle; sharpening.txt",
+    "modified_cover": "same closed energy/occupation cover with analytically sharpened signed cold parameters"
+  },
+  "source_read_audit": {
+    "versioned_read_checks": [
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+        "bytes": 304582,
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+        "working_file_equal_to_pin": true
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+        "bytes": 196420,
+        "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+        "working_file_equal_to_pin": true
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md",
+        "bytes": 216616,
+        "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+        "working_file_equal_to_pin": true
+      }
+    ],
+    "inherited_source_read_audit": {
+      "versioned_read_checks": [
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+          "bytes": 304582,
+          "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+          "working_file_equal_to_pin": true
+        },
+        {
+          "repository": "/Users/macstudio/omega/trureturing-source-theories",
+          "pin": "6c765e0b69787d4144d0c37b71a4c2d802f8f917",
+          "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+          "bytes": 196420,
+          "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+          "working_file_equal_to_pin": true
+        }
+      ],
+      "predecessor_artifacts": {
+        "../next-wu-explicit-cold-warm-deficit-20261204/proof.txt": "a72a7b448fbb98f1561790345a467e2ba3e9573279014604266cbf11c3a2d341",
+        "../next-wu-explicit-cold-warm-deficit-20261204/replay.py": "c3a577dd35fb5b4d825036b86a927ca5761cd7af284fb38c8bc32aad9600322e",
+        "../next-wu-explicit-cold-warm-deficit-20261204/receipt.json": "d8381d931e4784328e83b31800fab71881c7ceac7298d48a66d08bba3f5f32db"
+      },
+      "inherited_source_read_audit": {
+        "versioned_read_checks": [
+          {
+            "repository": "/Users/macstudio/omega/trureturing-source-theories",
+            "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+            "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+            "bytes": 304582,
+            "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+            "working_file_equal_to_pin": true
+          },
+          {
+            "repository": "/Users/macstudio/omega/trureturing-source-theories",
+            "pin": "48ffab4addfefa3f160ee6b6b9448a857b72efcd",
+            "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+            "bytes": 130406,
+            "sha256": "cecc4f68ee933eca57a6402a8b881800ca19395c278f99fe287170beb05beccb",
+            "working_file_equal_to_pin": true
+          },
+          {
+            "repository": "/Users/macstudio/omega/trureturing",
+            "pin": "215ec50cd34bbfafe3a88b03651ff473afb5e2ad",
+            "path": "D5/S3/Quantum/Semigroups/TwistedTwoModeOUComparison.lean",
+            "bytes": 6232,
+            "sha256": "c4666606e3304a2a1009214ef36ee7ae5efddeae417b92a5e75f954ab7a9422b",
+            "working_file_equal_to_pin": true
+          }
+        ],
+        "artifact_sha256": {
+          "../next-wu-cold-warm-lower-fibers-20261204/proof.txt": "64bff000199398577ba05d0c587b367fd2f6f673417923d100e5a365502de12f",
+          "../next-wu-cold-warm-lower-fibers-20261204/replay.py": "7c0302f7993127fdbbbc1a40b480a71516bc52129fef705a3ee145a900499e9c",
+          "../next-wu-cold-warm-lower-fibers-20261204/receipt.json": "569e0571ab83de2d5fdf6e4a442993b340cc953ce3e0841e00e00ad66a7b6da4",
+          "../next-wu-cold-warm-combined-fibers-20261204/proof.txt": "6ae7d67f2dbf4526df6824e8683c5bd467af4f82dc01a0ba9cbfa9c42f5ce9d8",
+          "../next-wu-cold-warm-combined-fibers-20261204/replay.py": "36acc97ce4b86c97627f23894b96411e5ff7720d8f87da5c8c8c72a57bf44356",
+          "../next-wu-cold-warm-combined-fibers-20261204/receipt.json": "2c685c19c6823771d91375069711b923d9bddeb44e1f917267802d5156aade93",
+          "../next-wu-conditional-power-ancilla-obstruction-20261203/audit/wu-v1-Arakiv2_copy.tex": "c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c"
+        },
+        "paper": {
+          "author": "Jinsong Wu",
+          "title": "Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups",
+          "version": "arXiv:2610.33686v1",
+          "url": "https://arxiv.org/html/2610.33686v1#S3.E54",
+          "checked_tex_labels": [
+            "qubit:entropy",
+            "qubit:energy",
+            "qubit:main-theorem",
+            "spin:relations",
+            "spin:state",
+            "spin:Sblocks",
+            "spin:factor",
+            "con:hyper",
+            "same:spin-lsi",
+            "same:alpha"
+          ],
+          "scope": "Cubic exponent s=3, cap beta=12 log 2, two CAR signs -1, root odds 2 and 16; not the deformation q in the paper title. The finite signed-spin LSI is a sufficient condition for Conjecture 3.14, not the full conjecture."
+        }
+      }
+    }
+  },
+  "inherited_all_energy_sectors": [
+    {
+      "name": "cold_original_1",
+      "s": [
+        "1/1250",
+        "3/2500"
+      ],
+      "v": [
+        "19/20",
+        "1"
+      ],
+      "q": [
+        "1/25",
+        "17/250"
+      ],
+      "strict_margin": "1/50000"
+    },
+    {
+      "name": "cold_original_2",
+      "s": [
+        "3/2500",
+        "1/500"
+      ],
+      "v": [
+        "49/50",
+        "1"
+      ],
+      "q": [
+        "1/25",
+        "17/250"
+      ],
+      "strict_margin": "1/100000"
+    }
+  ],
+  "inherited_sector_certificates_newly_replayed": false,
+  "excluded_sector": "cold_extra_B: q>=8/125 does not contain the new whole q slab",
+  "inherited_variable_gain_audit": {
+    "status": "PASS",
+    "directed_spectral_gap_derivative_identity": "PASS",
+    "entropy_dual_hypotheses": "PASS",
+    "uniform_warm_gain": {
+      "s": [
+        "7/5000",
+        "3/2000"
+      ],
+      "v": [
+        "22/25",
+        "47/50"
+      ],
+      "exact_gain": "15463/500000",
+      "simple_proved_energy_coefficient": "203/100",
+      "all_warm_energies": true
+    },
+    "same_point_improvement": {
+      "q": "657/10000",
+      "s": "143/100000",
+      "v": "91/100",
+      "old_warm_enclosure": [
+        "-34060454203876659/100000000000000000000000",
+        "-532194492632501/1562500000000000000000"
+      ],
+      "old_16_bin_cold_floor_enclosure": [
+        "-77929415606711911/200000000000000000000000",
+        "-389647078033559547/1000000000000000000000000"
+      ],
+      "new_gain": "36651/1000000",
+      "new_warm_enclosure": [
+        "2133521482291098341/100000000000000000000000",
+        "266690186120811867/12500000000000000000000"
+      ],
+      "new_strict_floor": "1/50000",
+      "interpretation": "sufficient estimates at the same coordinates, not physical attainment or a negative state"
+    }
+  },
+  "inherited_residual_coupling_audit": {
+    "status": "PASS",
+    "finite_residual_updates": 3,
+    "projection_identity": "p=||A_perp||^2+||F||^2+2u-2|Tr(LC)|^2",
+    "trace_identity": "t Tr(LC)=-Tr((A+F)C)",
+    "witness": {
+      "s": [
+        "14999/10000000",
+        "15001/10000000"
+      ],
+      "v": [
+        "8999/10000",
+        "9001/10000"
+      ],
+      "q": "629/10000",
+      "energy_ratio": [
+        "51/25",
+        "41/20"
+      ],
+      "old_joint_enclosure": [
+        "-18522066477783976633/1000000000000000000000000",
+        "-12867557232336621027/1000000000000000000000000"
+      ],
+      "new_joint_enclosure": [
+        "615945358938259987847/1000000000000000000000000",
+        "310684868896546554827/500000000000000000000000"
+      ],
+      "identical_complete_recovery_enclosure": [
+        "25783311546471016753/500000000000000000000000",
+        "27004790924246810913/500000000000000000000000"
+      ],
+      "refined_residual_ratio_enclosure": [
+        "6354204807240266791693/125000000000000000000000",
+        "50871024992296505016503/1000000000000000000000000"
+      ],
+      "refined_cold_q_derivative_enclosure": [
+        "1262088565167086854993/100000000000000000000000",
+        "13159185535013383310117/1000000000000000000000000"
+      ],
+      "old_upper_less_than": "-1/100000",
+      "new_lower_greater_than": "3/5000",
+      "residual_ratio_upper_less_than": "51/1000",
+      "q_derivative_lower_greater_than": "1/80",
+      "interpretation": "uniform sufficient bin-floor comparisons; no physical attainment or negative state asserted"
+    },
+    "residual_usage": "only cold beta,tau,d; positive theta*ka*u remains total energy",
+    "variable_warm_gain": "unchanged predecessor",
+    "recovery": "unchanged max of old,Hellinger,KL"
+  },
+  "inherited_relative_gain_audit": {
+    "status": "PASS",
+    "s": [
+      "14999/10000000",
+      "15001/10000000"
+    ],
+    "v": [
+      "8999/10000",
+      "9001/10000"
+    ],
+    "comparison_cap": "21/10",
+    "original_gain_expression": [
+      "33741645666708366627293/1000000000000000000000000",
+      "33796852421023306941687/1000000000000000000000000"
+    ],
+    "residual_gain_expression": [
+      "21053781215514991509489/500000000000000000000000",
+      "21084243367192582232599/500000000000000000000000"
+    ],
+    "orthogonal_gain_expression": [
+      "13758129824569119043793/250000000000000000000000",
+      "2755982625090657473659/50000000000000000000000"
+    ],
+    "original_gain_upper_less_than": "17/500",
+    "residual_gain_lower_greater_than": "21/500",
+    "orthogonal_gain_lower_greater_than": "11/200",
+    "orthogonal_minus_original_lower_greater_than": "21/1000",
+    "rounded_all_energy_gain": "55047/1000000",
+    "proved_simple_energy_floor": "E >= (411/200) u",
+    "finite_cap_records": [
+      {
+        "cap": "41/20",
+        "gain": "1/20",
+        "residual_ratio": [
+          "6354204807240266791693/125000000000000000000000",
+          "50871024992296505016503/1000000000000000000000000"
+        ],
+        "trace_ratio": [
+          "10316011039782444061201/500000000000000000000000",
+          "20646601713196470467883/1000000000000000000000000"
+        ],
+        "beta": [
+          "81141673788079789343673/250000000000000000000000",
+          "324568383685274726849353/1000000000000000000000000"
+        ],
+        "epsilon": [
+          "58786385279756722804881/500000000000000000000000",
+          "29399802666333951939541/250000000000000000000000"
+        ],
+        "z": [
+          "475323397422083893382889/1000000000000000000000000",
+          "475491050920444646829579/1000000000000000000000000"
+        ],
+        "crossing_norm_lower": [
+          "330024071946915474643973/125000000000000000000000",
+          "330024071946915474643973/125000000000000000000000"
+        ],
+        "total_crossing_enclosure": [
+          "571090030545975124440623/250000000000000000000000",
+          "2284522539836743405212127/1000000000000000000000000"
+        ],
+        "orthogonal_crossing_enclosure": [
+          "330024071946915474643973/125000000000000000000000",
+          "2640552207699835936447321/1000000000000000000000000"
+        ],
+        "gap": [
+          "16512074608376729657901/500000000000000000000000",
+          "8256037304188364828951/250000000000000000000000"
+        ]
+      },
+      {
+        "cap": "21/10",
+        "gain": "55047/1000000",
+        "residual_ratio": [
+          "101119662593514241228259/1000000000000000000000000",
+          "101193096308545647310557/1000000000000000000000000"
+        ],
+        "trace_ratio": [
+          "4807065038995169573567/200000000000000000000000",
+          "12025249152748577008117/500000000000000000000000"
+        ],
+        "beta": [
+          "160578631569722635847523/500000000000000000000000",
+          "64231909271736593749103/200000000000000000000000"
+        ],
+        "epsilon": [
+          "59435251012001262420871/500000000000000000000000",
+          "59448762289671223931937/500000000000000000000000"
+        ],
+        "z": [
+          "476999201051797516714133/1000000000000000000000000",
+          "47716774893667475957937/100000000000000000000000"
+        ],
+        "crossing_norm_lower": [
+          "1295989116593352156894929/500000000000000000000000",
+          "1295989116593352156894929/500000000000000000000000"
+        ],
+        "total_crossing_enclosure": [
+          "1133630985051051876617143/500000000000000000000000",
+          "113371514973975493579219/50000000000000000000000"
+        ],
+        "orthogonal_crossing_enclosure": [
+          "1295989116593352156894929/500000000000000000000000",
+          "648086808749598596731939/250000000000000000000000"
+        ],
+        "gap": [
+          "3277421710083475899733/100000000000000000000000",
+          "8193554275208689749333/250000000000000000000000"
+        ]
+      },
+      {
+        "cap": "11/5",
+        "gain": "5107/100000",
+        "residual_ratio": [
+          "100796805280562612832991/500000000000000000000000",
+          "201738948924422050666821/1000000000000000000000000"
+        ],
+        "trace_ratio": [
+          "28854490072719024661897/1000000000000000000000000",
+          "28870515067659332884729/1000000000000000000000000"
+        ],
+        "beta": [
+          "79080946146155085180563/250000000000000000000000",
+          "158163461502050838861493/500000000000000000000000"
+        ],
+        "epsilon": [
+          "120760138909922504896791/1000000000000000000000000",
+          "15098503217857537268731/125000000000000000000000"
+        ],
+        "z": [
+          "119854005668656968239439/250000000000000000000000",
+          "239792937051481977905577/500000000000000000000000"
+        ],
+        "crossing_norm_lower": [
+          "627593441128582339845347/250000000000000000000000",
+          "627593441128582339845347/250000000000000000000000"
+        ],
+        "total_crossing_enclosure": [
+          "447479427239401255129291/200000000000000000000000",
+          "89503016055329809601499/40000000000000000000000"
+        ],
+        "orthogonal_crossing_enclosure": [
+          "627593441128582339845347/250000000000000000000000",
+          "251076855025421114401277/100000000000000000000000"
+        ],
+        "gap": [
+          "32415665715911650998369/1000000000000000000000000",
+          "32415665715911650998371/1000000000000000000000000"
+        ]
+      }
+    ],
+    "new_inequality": "||Off_P D|| >= sqrt(1-4 eps^2)||Off_Q D|| - 2 eps||Diag_Q D||",
+    "diagonal_residual_bound": "||Diag_Q D_w||^2 <= 8 eta + 9 w3",
+    "interpretation": "uniform sufficient gain expressions; no state attainability or negative physical state asserted"
+  },
+  "antecedent_artifact_audit": {
+    "directory": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-full-slab-below-629-20261204",
+    "proof.txt": "07d804e2f6c75e189e4f479d406e0917b6638ebfd82960854c446cc19fc80261",
+    "replay.py": "e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685",
+    "receipt.json": "71081b9e83ddb8c5349e4b25ebe1decab264694045e4b71dbb5e7518f10daf3f",
+    "independent/audit.txt": "316c7416c624ad95363ab6aecfb71ce902a458ca163f84a641cee12fd4082472",
+    "independent/replay-receipt.json": "fad7ffb623edee8e945e630840e1d870a154c7b5305d83595493e8a2fc84dc4a",
+    "actual_pre_run_hash_checks": "PASS",
+    "fresh_inherited_replay": "inherited-replay.json",
+    "fresh_replay_nonobservational_fields_equal": true,
+    "scope": "immediate antecedent audited PASS as recorded in theory Section 71.9; no independent audit claimed for current extension"
+  },
+  "new_combined_residual_audit": {
+    "status": "PASS",
+    "new_identity": "(a+t)c=-Tr((A-aL+B-tL)(C-cL))",
+    "trace_bound": "|c|^2 <= 2*r*u/(1-s-u+r)",
+    "residual_coercivity": "E >= p >= 2u+[1-4u/(1-s-u)]r",
+    "diagonal_norm_bound": "||Diag_Q D_w||^2 <= 9r",
+    "offdiagonal_norm_bound": "||Off_Q D_w||^2 >= 9(u-|c|^2)",
+    "square_completion_polynomial_identity": "PASS",
+    "positive_part_proof": "weighted Cauchy-Schwarz, a <= (a-bx)_+ + bx",
+    "global_small_s_denominator_lower": "431/500",
+    "s": [
+      "14999/10000000",
+      "15001/10000000"
+    ],
+    "v": [
+      "8999/10000",
+      "9001/10000"
+    ],
+    "comparison_cap": "21/10",
+    "old_rounded_all_energy_gain": "55047/1000000",
+    "new_rounded_all_energy_gain": "69269/1000000",
+    "simple_proved_energy_coefficient": "2069/1000",
+    "new_minus_old_gain_lower_greater_than": "13/1000",
+    "old_diagonal_norm_square_over_u": [
+      "226401142130423140951209/125000000000000000000000",
+      "1814090697664249560301597/1000000000000000000000000"
+    ],
+    "new_diagonal_norm_square_over_u": [
+      "180914057555869704733389/200000000000000000000000",
+      "113151985415298622613549/125000000000000000000000"
+    ],
+    "joint_residual_ratio": [
+      "20101561950652189414821/200000000000000000000000",
+      "50289771295688276717133/500000000000000000000000"
+    ],
+    "trace_ratio_square": [
+      "271749236078958915039/1000000000000000000000000",
+      "54369330981056172127/200000000000000000000000"
+    ],
+    "finite_cap_records": [
+      {
+        "cap": "41/20",
+        "gain": "1/20",
+        "joint_residual_ratio": [
+          "12563476219157618384263/250000000000000000000000",
+          "50289771295688276717133/1000000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "12563476219157618384263/250000000000000000000000",
+          "50289771295688276717133/1000000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "135883852925456266773/1000000000000000000000000",
+          "27186512470375265379/200000000000000000000000"
+        ],
+        "beta": [
+          "324614266344246787564437/1000000000000000000000000",
+          "81153964018513195166659/250000000000000000000000"
+        ],
+        "epsilon": [
+          "117554898019595803295741/1000000000000000000000000",
+          "58790648032163402413431/500000000000000000000000"
+        ],
+        "z": [
+          "475300225585019976354081/1000000000000000000000000",
+          "1485836945469424938297/3125000000000000000000"
+        ],
+        "crossing_norm": [
+          "551492325730221971167189/200000000000000000000000",
+          "551518389493860747416613/200000000000000000000000"
+        ],
+        "gap": [
+          "33027619254916295995143/1000000000000000000000000",
+          "6605523850983259199029/200000000000000000000000"
+        ],
+        "direct_gain": [
+          "62782157130852246377459/1000000000000000000000000",
+          "7847769641356530797183/125000000000000000000000"
+        ],
+        "completion_gain": [
+          "69904058503221164940699/1000000000000000000000000",
+          "6990629865090189741957/100000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      },
+      {
+        "cap": "21/10",
+        "gain": "69269/1000000",
+        "joint_residual_ratio": [
+          "20101561950652189414821/200000000000000000000000",
+          "50289771295688276717133/500000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "20101561950652189414821/200000000000000000000000",
+          "50289771295688276717133/500000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "271749236078958915039/1000000000000000000000000",
+          "54369330981056172127/200000000000000000000000"
+        ],
+        "beta": [
+          "64238571751299133113859/200000000000000000000000",
+          "80298765591587709557383/250000000000000000000000"
+        ],
+        "epsilon": [
+          "118856833547746041906459/1000000000000000000000000",
+          "118883821677287217138461/1000000000000000000000000"
+        ],
+        "z": [
+          "238490809537843996599593/500000000000000000000000",
+          "477150121201517682121133/1000000000000000000000000"
+        ],
+        "crossing_norm": [
+          "671837802170645755019463/250000000000000000000000",
+          "1343761499180985158013793/500000000000000000000000"
+        ],
+        "gap": [
+          "32776839120398030845489/1000000000000000000000000",
+          "32776839120398030845491/1000000000000000000000000"
+        ],
+        "direct_gain": [
+          "59177407316889766409597/1000000000000000000000000",
+          "59177407316889766409601/1000000000000000000000000"
+        ],
+        "completion_gain": [
+          "69269247045001738704303/1000000000000000000000000",
+          "34635768641555128757737/500000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      },
+      {
+        "cap": "11/5",
+        "gain": "68353/1000000",
+        "joint_residual_ratio": [
+          "201015619506521894148951/1000000000000000000000000",
+          "50289771295688276717133/250000000000000000000000"
+        ],
+        "cold_residual_ratio": [
+          "201015619506521894148951/1000000000000000000000000",
+          "50289771295688276717133/250000000000000000000000"
+        ],
+        "trace_ratio_square": [
+          "543424608130882417709/1000000000000000000000000",
+          "543619445672100764679/1000000000000000000000000"
+        ],
+        "beta": [
+          "158173814818870315031607/500000000000000000000000",
+          "158175351889143370461931/500000000000000000000000"
+        ],
+        "epsilon": [
+          "120750693149328847504719/1000000000000000000000000",
+          "30194637940777439429101/250000000000000000000000"
+        ],
+        "z": [
+          "479404009456672658221207/1000000000000000000000000",
+          "479573824027970703656849/1000000000000000000000000"
+        ],
+        "crossing_norm": [
+          "2585347825087336680583463/1000000000000000000000000",
+          "2585580565510665869324797/1000000000000000000000000"
+        ],
+        "gap": [
+          "32417446894347041629211/1000000000000000000000000",
+          "32417446894347041629213/1000000000000000000000000"
+        ],
+        "direct_gain": [
+          "2708487160677774906309/50000000000000000000000",
+          "6771217901694437265773/125000000000000000000000"
+        ],
+        "completion_gain": [
+          "34176649476633168159219/500000000000000000000000",
+          "34177832345038920364783/500000000000000000000000"
+        ],
+        "residual_coercivity": [
+          "994591736422855991051457/1000000000000000000000000",
+          "994593663786470050981829/1000000000000000000000000"
+        ]
+      }
+    ],
+    "all_complex_psd_ranks": true,
+    "all_warm_energies": true,
+    "interpretation": "whole-rectangle sufficient bounds for the same physical energy and residual; no state attainment asserted"
+  },
+  "new_gain_caps": [
+    "41/20",
+    "21/10",
+    "11/5"
+  ],
+  "computational_budget": {
+    "cpu_seconds_hard_limit": 900,
+    "max_tested_s_cells": 12000,
+    "max_tested_v_tiles": 250000,
+    "max_s_depth": 26,
+    "max_v_depth": 11,
+    "max_energy_depth": 11
+  },
+  "all_tile_floors_exceed": "11/100000000",
+  "large_energy_lower_exact": "66428041781816834698844716490870040097077429594019280478853/535814336133888881821456932864000000000000000000000000000000",
+  "inherited_large_s_lower_exact": "72/512125",
+  "literal_CAR_audit": {
+    "warm_small_energy_cap": "21/5000",
+    "rare_block_norm_square_upper": "519/5000000",
+    "spectral_gap_lower": "7691/30000",
+    "crossing_off_norm_coefficient_lower": "223/125",
+    "proved_energy_gain_coefficient": "49/2304",
+    "used_energy_gain_coefficient": "maximum of inherited and new combined-residual direct and square-completion gains",
+    "signed_CAR_and_Gibbs_ratios": "PASS",
+    "directed_scalar_ratio_identity": "PASS"
+  },
+  "elapsed_seconds_display_only": 585.9007188749965,
+  "python_version": "3.12.13",
+  "maximum_resident_set_size_platform_units": 74727424,
+  "resource_platform": "darwin",
+  "arithmetic": "integer and rational outward intervals, roots and logarithm series; no floating mathematical decisions",
+  "implementation": "standard library; one CPU process; writes local resumable partition only; no network or subprocesses",
+  "replay_sha256": "8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45"
+}

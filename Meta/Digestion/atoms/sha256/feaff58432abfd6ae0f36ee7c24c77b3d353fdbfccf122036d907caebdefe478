@@ -1,0 +1,52 @@
+**Proposition 74.4 (Signed floor with simultaneous sharpened parameters).** Under these checked hypotheses, the same physical state obeys
+
+$$
+\Delta\ge\gamma[B_{\rm base}-O-T_c]+\theta k_a u
++\alpha\{h(s)-H_s(u)+R_{\rm rec}(s,v)\},\qquad
+H_s(u)=s h(u/s)+(1-s)h(u/(1-s)).
+$$
+
+Proof. Theorems 65.1 and §70.4 use $w$ solely as an upper bound for $\|F\|^2$, a lower bound $B\succeq\beta I$, an upper bound $\operatorname{Tr}B\le\tau$ and an angle bound $\|P-Q\|\le\epsilon$. The preceding lemmas provide all four for the same actual state. In particular $|B_{01}|=|F_{01}|\le\sqrt{w/2}$ follows from Hermiticity and diagonal $L$.
+
+To check the substitution boundary, write the high space as $[T;I]$, with isometry $V=[T;I]N$, $N=(I+T^*T)^{-1/2}$. If $\ell=\operatorname{Tr}((I-P)\rho)\le\eta$, its high density has dominant block $H=NV^*\rho VN$, rare block $THT^*$ and rare trace $p_H\le s$. Then
+
+$$
+H=B^2+C^*C-(\rho_{\rm low})_{11}\succeq mI,\quad
+1-s-\eta\le\operatorname{Tr}H\le1-s,\quad
+|H_{01}|\le(\operatorname{Tr}B)|B_{01}|+u/2+\ell/2
+\le\tau\sqrt{w/2}+s/2.
+$$
+
+Thus its condition number is at most $\kappa_c$, and, with $D_Z=ZHZ-H$,
+$\operatorname{Tr}(H^{-1}D_Z^2)\le d_c^2$. This inverse concerns only the strictly positive high block. The vanished cold-marginal off-diagonal entry gives $|\operatorname{Tr}(HT)|\le\ell/2$, while Hilbert–Schmidt Cauchy–Schwarz bounds $|\operatorname{Tr}(D_ZT)|$ and its adjoint version by $d_c\sqrt{p_H}$.
+
+The signed cold jump in this basis has blocks $e'_{ij}Z$, with $e'_{11}=-e'_{00}$. Its high compression retains
+
+$$
+M=-e'_{00}Z+e'_{01}T^*Z+e'_{10}ZT+e'_{00}T^*ZT.
+$$
+
+The inherited proof uses $\operatorname{Tr}(HT)$ before absolute values, then the $D_Z$ bound. Its two weighted high-high norms carry coefficients $176,96$, giving $272a_q^2+O$. Separate directed high/low and low/low terms carry $256,16$ and give $T_c$. The marginal mixed traces give $272a_q^2+M_c$, where, for $x=s^{1/3}$ and $y=(1-s)^{1/3}$,
+
+$$
+M_c=(256x^2y+16xy^2)b_q^2+(256xy^2+16x^2y)c_q^2.
+$$
+
+The linear field is the same on state and marginal since $Z^2=I$. Hence $G=E_{16}(\rho;J_c)-E_{16}(\sigma;e)\ge\gamma(M_c-O-T_c)$, exactly as in the fixed signed theorem. The physical decomposition and the recovery bound for that same state now give the displayed deficit floor. Here $k_b$ is used only in bounding parameters, while $\theta k_a u$ is the total positive warm-energy contribution. Recovery is counted once. No physical optimizer, independent attainment assumption, removal of $Z$, or replacement of total energy by residual energy is involved.
+
+For completeness, the monotonicity test differentiates this sufficient scalar expression in $q$ with $s,v,k_b$ fixed. Write $\xi'=1/(1-2s)$ and $a_q'=\xi'(1-2\xi)/(2a_q)$. Then
+
+$$
+\begin{aligned}
+f_1'&=-\xi'+\xi'\sqrt{\kappa_c}+a_q'g_{\rm ph},\quad
+f_2'=-\xi'\sqrt{\kappa_c}+\xi'+a_q'g_{\rm ph},\\
+O'&=272a_q'\eta+2d_c\sqrt s[a_q'(176c_q+96b_q)+80a_q\xi']\\
+&\quad+s[352f_1f_1'+192f_2f_2'+(1088\sqrt{\kappa_c}-544)a_qa_q'],\\
+T_c'&=2(256\eta^{2/3}+16\eta^{1/3})B_dB_d'
+ +2(256\eta^{1/3}+16\eta^{2/3})C_dC_d'+544\eta L_dL_d',\\
+B_{\rm base}'&=-\lambda+544(\xi-s)/(1-2s).
+\end{aligned}
+$$
+
+The uncapped derivatives in $B_d',C_d',L_d'$ are respectively $-\xi'+2a_q'\epsilon+\xi'\epsilon^2$, $\xi'+2a_q'\epsilon-\xi'\epsilon^2$ and $a_q'(1+\epsilon^2)$. Above a cap the derivative is zero; across it the interval takes the convex hull with zero. Local Lipschitz continuity and a strictly positive enclosure of $\gamma(B_{\rm base}'-O'-T_c')$ on the entire closed $q$ slab justify evaluation at $q=11/200$. A failed derivative or domain test never licenses this endpoint reduction. The universal cold floor has its own checked directed-root derivative. No physical state is differentiated.
+

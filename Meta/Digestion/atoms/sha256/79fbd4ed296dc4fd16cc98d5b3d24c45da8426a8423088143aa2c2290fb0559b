@@ -1,0 +1,30 @@
+### 74.5. Exact substitution into the physical signed cold estimate
+
+For an energy-ratio bin $E/u\in[k_a,k_b]$, use $k=k_b$ in §74.2 and $w=\min\{w_3,R_{k_b}\}$. Use precisely the $\beta,\tau,\epsilon$ just proved. Define, with $\gamma=9/(4\cdot4097)$,
+
+$$
+\begin{aligned}
+g_{\rm ph}&=\epsilon/\sqrt{1-\epsilon^2},&m&=\beta^2-\eta,&\kappa_c&=(1-s-m)/m,\\
+d_c&=2[\tau\sqrt{w/2}+s/2]\sqrt{1/m+1/(1-s-\eta-m)},\\
+\xi&=(q-s)/(1-2s),&a_q&=\sqrt{\xi(1-\xi)},&b_q&=1-\xi,&c_q&=\xi.
+\end{aligned}
+$$
+
+Each admitted rectangle and energy bin checks every root and reciprocal domain, $\beta>\sqrt\eta$, $\epsilon<1$, $m>0$, $\kappa_c\ge1$, $1-s-\eta>2m$ and $0<\xi<1/2$. These parameters depend only on $s,v,k_b$ until $\xi$ is introduced. Set
+
+$$
+\begin{aligned}
+f_1&=b_q+c_q\sqrt{\kappa_c}+a_qg_{\rm ph},&
+f_2&=b_q\sqrt{\kappa_c}+c_q+a_qg_{\rm ph},\\
+O&=272a_q\eta+2a_q(176c_q+96b_q)d_c\sqrt s\\
+&\quad+s[176f_1^2+96f_2^2+544a_q^2\sqrt{\kappa_c}-272a_q^2],\\
+B_d&=\min\{1,b_q+2a_q\epsilon+c_q\epsilon^2\},\\
+C_d&=\min\{1,c_q+2a_q\epsilon+b_q\epsilon^2\},\\
+L_d&=\min\{1,a_q(1+\epsilon^2)+\epsilon\},\\
+T_c&=(256\eta^{2/3}+16\eta^{1/3})B_d^2
+ +(256\eta^{1/3}+16\eta^{2/3})C_d^2+272\eta L_d^2,\\
+B_{\rm base}&=c_0-\lambda q+272[s(1-2q)/(1-2s)+\xi^2],\\
+c_0&=1-(\alpha/\gamma)\log(4097/4096),\qquad \lambda=1056/273.
+\end{aligned}
+$$
+

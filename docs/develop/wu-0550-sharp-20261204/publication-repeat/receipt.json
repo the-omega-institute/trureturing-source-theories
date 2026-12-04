@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "role": "publication packaging repeat; no new independent-review claim",
+  "commands_exited_zero": [
+    "verify-source.py",
+    "sharp_replay.py --progress --cpu-limit 900",
+    "validate-sharp.py",
+    "sharp-witness.py"
+  ],
+  "source_check": {
+    "status": "PASS",
+    "role": "portable publication source check; no new independent review",
+    "theory_pin": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+    "pinned_volumes": 4,
+    "original_function_ast_matches": 21,
+    "completion_ast_matches": 3,
+    "declared_runtime_substitution_only": true,
+    "embedded_cold_source_sha256": "e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e",
+    "retained_deterministic_validation_fields_match": 23,
+    "live_checkout_read": false
+  },
+  "output": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-below-0570-20261204/publication/replay-check",
+  "journal": {
+    "bytes": 16150425,
+    "sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55"
+  },
+  "journal_copies_generated": 1,
+  "fresh_cover_used_resume": false,
+  "journal_chain": "bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9",
+  "new_arithmetic_partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+  "original_arithmetic_partition_sha256": "a5022d4e818b87d74b350103a25835775630452b669d69f74ccdc4fcd1c45a1b",
+  "minimum_lower_exact": "6879100185100217/62500000000000000000000",
+  "strict_full_fiber_margin": "1/10000000",
+  "independent_validation_receipt": {
+    "bytes": 2034,
+    "sha256": "780b57fee3c92bc95bcf536ce754c4fb37b25cbbf3bda38b08433d022f41c61a"
+  },
+  "all_non_observational_replay_fields_match": true,
+  "all_non_observational_validation_fields_match": true,
+  "optional_witness_exact_match": true,
+  "manifest_at_start": {
+    "bytes": 5545,
+    "sha256": "d9888f606bd909d11d2c849e72ba10f6c4ec4aa9b546341bc3f7b34294066f3d"
+  }
+}

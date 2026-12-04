@@ -1,0 +1,25 @@
+**Lemma 74.2 (Simultaneous complex dominant-block bounds).** Suppose $B=tL+F\succeq0$, $t\ge0$, $F=F^*$, $\operatorname{Tr}(LF)=0$, $\operatorname{Tr}B^2=B_0$ and $\|F\|_{\rm HS}^2\le w\le B_0$. Define $\tau_0=\operatorname{Tr}L=(1+\sqrt8)/3$. Then
+
+$$
+B\succeq\beta I,\qquad \beta=\frac{\sqrt{B_0-w}-\sqrt8\sqrt w}{3},\qquad
+\operatorname{Tr}B\le\tau=\tau_0\sqrt{B_0}+\sqrt{2-\tau_0^2}\sqrt w.
+$$
+
+Proof. For a unit complex vector $x$, let $\ell=\langle x,Lx\rangle\in[1/3,\sqrt8/3]$. Orthogonality to $L$, whose Hilbert–Schmidt norm is one, gives
+
+$$
+|\langle x,Fx\rangle|
+=|\langle xx^*-\ell L,F\rangle_{\rm HS}|
+\le\sqrt{1-\ell^2}\,\|F\|_{\rm HS}
+\le\frac{\sqrt8}{3}\sqrt w.
+$$
+
+Also $t^2=B_0-\|F\|^2\ge B_0-w$ and $\langle x,tLx\rangle\ge t/3$. Taking every $x$ proves the matrix lower bound. For the trace, projection of the identity away from $L$ gives
+
+$$
+\operatorname{Tr}F=\langle I-\tau_0L,F\rangle_{\rm HS},\qquad
+\|I-\tau_0L\|_{\rm HS}^2=2-\tau_0^2.
+$$
+
+Since $t\le\sqrt{B_0}$, Cauchy–Schwarz proves the trace bound. Both estimates hold simultaneously for the actual $B$, with arbitrary complex off-diagonal entries. They strengthen respectively $\sqrt{B_0-w}/3-\sqrt w$ and $\tau_0+\sqrt{2-\tau_0^2}\sqrt w$ on this physical domain $B_0\le1$; they do not assert that different scalar extrema can be jointly attained.
+

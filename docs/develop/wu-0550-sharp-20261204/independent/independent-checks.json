@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "static provenance and complete exact journal structure; no second mathematical replay",
+  "pinned_volumes": 4,
+  "original_function_ast_matches": 21,
+  "supplement_function_ast_matches": 3,
+  "embedded_cold_source_sha256": "e5d7aad8a6fcb81ff68c1dd7db087569980fb22cdc398af73673ec0c6ac3fc1e",
+  "declared_runtime_substitution_only": true,
+  "all_baseline_mathematical_functions_preserved": true,
+  "provenance_reporting_changes_only": true,
+  "antecedent_artifacts": 15,
+  "strips": 2751,
+  "rectangles": 58907,
+  "energy_cells": 222341,
+  "signed_cold_cells": 91976,
+  "closed_q": [
+    "11/200",
+    "57/1000"
+  ],
+  "closed_s": [
+    "0",
+    "23/1000"
+  ],
+  "closed_v": [
+    "0",
+    "1"
+  ],
+  "binary_s_and_v_forest_depths_checked": true,
+  "exact_area_and_volume_checked": true,
+  "all_primary_receipt_partition_fields_match": true,
+  "partition_sha256": "5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c",
+  "journal_sha256": "80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55",
+  "journal_chain": "bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9",
+  "minimum_lower_exact": "11006560296473999/100000000000000000000000",
+  "minimum_signed_q_derivative_exact": "587503595474872734993/250000000000000000000000",
+  "script_sha256": "dc3485fbc098d765370414a4a1643eb607bd50e06d9376df17667b0d97d66c6e"
+}

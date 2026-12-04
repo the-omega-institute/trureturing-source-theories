@@ -1,0 +1,10 @@
+### 74.8. Exact pinned source and one reproducibly generated journal
+
+The publication base is `051181fdbb078dca052e43e30b52ef0756f086ae`, containing published §73. The proof-input pin remains `d57fc4b30997e6c7bf2462ad564a251114cc4817` in `the-omega-institute/trureturing-source-theories`. The four source volumes at that proof pin have these exact identities:
+
+| Pinned volume in `docs/develop/theory/ContextualSpacetimeQuantum/` | Bytes | SHA-256 |
+| --- | --- | --- |
+| `WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md` | 304,582 | `63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md` | 196,420 | `8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md` | 216,616 | `452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d` |
+| `WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md` | 179,247 | `c547aa71678ec5aac48ffffa369ac1d73ed1fcaf32120f02cb6c76fef352cf6b` |

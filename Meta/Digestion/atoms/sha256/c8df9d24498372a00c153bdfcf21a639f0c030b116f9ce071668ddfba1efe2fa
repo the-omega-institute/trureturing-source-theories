@@ -1,0 +1,17 @@
+### 74.9. Optional witness distinguishes expression improvement from coverage
+
+The small [witness](../../wu-0550-sharp-20261204/sharp-witness.py) compares the old and new sufficient expressions on the entire closed rectangle
+
+$$
+s\in[130659/10^8,130661/10^8],\qquad
+v\in[65549/10^5,65551/10^5],\qquad E/u\in[20449/10000,409/200],
+$$
+
+at comparison occupation $q=11/200$. It certifies a larger beta lower-bound function, smaller angle upper-bound function and smaller trace upper-bound function, with new sufficient cold floor exceeding the old expression's whole-box upper enclosure by at least
+
+$$
+\frac{1605205244026744613}{250000000000000000000000}>0.
+$$
+
+It also certifies a positive derivative of the new expression on the entire $q$ slab. Both compared raw floors are negative on this box; expression improvement alone is not a deficit-margin certificate. The full recovery and energy cover in §§74.6–74.7 supplies the occupation theorem. The independent reviewer inspected this witness without a separate execution; its frozen author receipt is preserved, and the packaging runner executes it as a small exact comparison. It asserts neither physical attainment nor an additional occupation interval.
+

@@ -1,0 +1,47 @@
+### 74.7. Sealed full partition and independent original-arithmetic acceptance
+
+The fresh author sharp run exited $0$ with `PASS` on the entire closed $[11/200,57/1000]$. It accepted 2,751 $s$ strips, 58,907 $v$ rectangles and 222,341 finite energy bins, including 91,976 signed cold/recovery bins. Maximum accepted $s,v,$ and energy depths were $14,11,11$. The exact $sv$ area is $23/1000$; multiplying by the $q$ width $1/500$ gives $sqv$ volume $23/500000$.
+
+| Accepted method | Rectangle count | Exact $sv$ area |
+| --- | --- | --- |
+| `tilted_dual` | 432 | $13363/655360$ |
+| `variable_warm` | 19,825 | $25671951/13107200000$ |
+| `joint_energy` | 36,602 | $40308949/65536000000$ |
+| `cold_original_1` | 1,024 | $1/50000$ |
+| `cold_original_2` | 1,024 | $1/62500$ |
+
+The least primary stored floor and least used signed whole-slab $q$-derivative enclosure are respectively
+
+$$
+\frac{11006560296473999}{100000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000},\qquad
+\frac{587503595474872734993}{250000000000000000000000}>0.
+$$
+
+The independent reviewer then actually executed, once in one validator process with assertions enabled,
+
+```sh
+python3.12 -B validate-sharp.py > validator.stdout.json 2> validator.stderr.txt
+```
+
+It exited $0$ with `PASS`, freshly reevaluating all 2,751 strips, 58,907 rectangles and 222,341 finite energy bins using the original outer 16-term and embedded 24-term Fraction logarithms and original integer root intervals. Fast logs were disabled for acceptance. The actual runtime `sharp_cold_formula`, including its full-slab derivative tests, was exercised. Fresh minimum:
+
+$$
+\frac{6879100185100217}{62500000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+All 23 deterministic top-level validator fields match the author's original-arithmetic validation. Only elapsed time and RSS differ. The [independent validation receipt](../../wu-0550-sharp-20261204/independent/validator.stdout.json) retains its literal historical `review_role` string, which describes the program's author-session origin. The [audit](../../wu-0550-sharp-20261204/independent/audit.txt) and [audit receipt](../../wu-0550-sharp-20261204/independent/audit-receipt.json) document the actual independent execution. The separate [structural/source checks](../../wu-0550-sharp-20261204/independent/independent-checks.json) verify every journal row, chain, adjacency, binary-root depth, count, area and primary digest. Neither this independent review nor the publication packaging claims a second model-family consensus.
+
+| Sealed object | SHA-256 |
+| --- | --- |
+| Exact journal, 16,150,425 bytes | `80482df2005bd0371b682dc7a5f0c0958bf5a90a44a16eb2d07064c2e9bfaa55` |
+| Primary partition digest | `5a903248717065c47c5640666e3738065b2a025d82829c72973fa03183f6327c` |
+| Fresh original-arithmetic partition digest | `a5022d4e818b87d74b350103a25835775630452b669d69f74ccdc4fcd1c45a1b` |
+| Terminal journal chain | `bb5537551982f66a6f9dae510efd2285492e022b2578b43cb9fc27c0708836b9` |
+| Primary executable `sharp_replay.py` | `8c901bf68bdfeb27bdb4a5c8dd3a22aa1c4ad56873c9d2d88d9a475d7656cb45` |
+| Original-arithmetic validator | `860c314a1fa77fdf3276b16c946f55506130446f1ecd6689f4a4045a2de13571` |
+| Independent validator stdout | `780b57fee3c92bc95bcf536ce754c4fb37b25cbbf3bda38b08433d022f41c61a` |
+
+The byte digest, primary partition digest, original-arithmetic digest and chain identify different objects. None is a physical minimum or an optimizer claim. The earlier independently approved $[113/2000,57/1000]$ baseline is contained in this stronger slab and needs no separate occupation publication. Incomplete unsharpened runs supply no coverage to this theorem.
+
