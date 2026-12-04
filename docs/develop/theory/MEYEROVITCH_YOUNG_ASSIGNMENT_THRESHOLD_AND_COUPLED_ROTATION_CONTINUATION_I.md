@@ -1335,3 +1335,103 @@ The common phase rotation and finite height description persist. The mortality t
 
 The algorithm treats the original free-endpoint payoff and its physical time variable. The general problem with unrestricted primitive graphs and payoff alphabets remains open. [Meyerovitch–Young Q6.1, v1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) · [Muchnik–Pritykin–Semenov](https://arxiv.org/abs/0903.5316v1) · [Boshernitzan](https://doi.org/10.1017/S0143385700004521)
 ## 追加锚（本行以下为增补区）
+
+## 66. Two observable registers without a common switching toll
+
+This append concerns exact wordwise scoring and a fixed word threshold in the original offline game. In [Meyerovitch–Young v1, §4, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), Alice chooses a whole walk in $H$ before Bob minimizes over whole walks in $G$, with both Bob endpoints free:
+
+$$
+W(w)=\min_{q\in\mathcal W_{|w|}(G)}\sum_jP(q_j,w_j),\qquad
+V_n=\max_{w\in\mathcal W_n(H)}W(w),\qquad V=\lim_{n\to\infty}V_n/n.
+$$
+
+We follow this ordered display; the preceding prose repeats $H$ for Bob. Multigraphs and loops are allowed by v1 §2.2. Theorem C assumes integer payoffs; rational scaling does not cover these irrational fees. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) asks about an exact-value algorithm and field membership for arbitrary primitive graph pairs over $K=\mathbb Q(\sqrt2)$. The construction below establishes neither universal assertion. In fact its value is zero at every horizon. Alice has one vertex, so prescribed and free initial vertices coincide.
+
+**定义 66.1 (The complete physical game).** Put $\theta=\sqrt2-1$. Alice has eight distinct loops $I,X^+,X^-,Y^+,Y^-,p_0,p_1,p_2$. Bob has vertices $0,1,2$ and exactly one edge for every ordered pair, including loops. Both adjacency matrices are positive, hence primitive. Define
+
+$$
+C=\begin{pmatrix}0&10&11\\12&0&13\\14&15&0\end{pmatrix},\qquad
+M_d(i,j)=C(i,j)+d_j,
+$$
+
+where the shifts for $I,X^+,X^-,Y^+,Y^-$ are respectively
+
+$$
+(0,0,0),\quad(0,\theta,0),\quad(0,\theta-1,0),\quad
+(0,0,\theta),\quad(0,0,\theta-1).
+$$
+
+For $p_i$, every entry of row $i$ is $-32$ and every entry of the other two rows is $1$. These formulas specify all $72$ actual finite payoffs in $\mathbb Z[\sqrt2]$; no transition is forbidden. With $A(\varepsilon)=(0,0,0)$, use the literal recurrence
+
+$$
+F_e(A)_j=\min_i(A_i+M_e(i,j)),\qquad A(we)=F_e(A(w)),\qquad W(w)=\min_jA_j(w). \tag{66.1}
+$$
+
+Splitting Bob's walks at their last edge proves this identity by induction, including all $3^{|w|+1}$ vertex sequences. No online response or interchange of the two optimizations is involved.
+
+**命题 66.2 (Global bound, exact values and a same-time grid).** Every reachable score has spread at most $17$, and
+
+$$
+F_{p_i}(A)=(A_i-32)\mathbf1,\qquad V_n=0\ (n\ge0),\qquad V=0. \tag{66.2}
+$$
+
+For every $k\ge0$ and $0\le a,b\le k$, an actual word $w_{k,a,b}$ of length exactly $2k$ satisfies
+
+$$
+A(w_{k,a,b})=(0,x_a,x_b),\quad x_a=\{a\theta\},\quad W(w_{k,a,b})=0,
+\qquad W(w_{k,a,b}p_i)+32=x_{a_i},\quad(a_1,a_2)=(a,b). \tag{66.3}
+$$
+
+*Proof.* The move entries lie between $-1$ and $16$. Comparing two column minima via a minimizing row bounds their difference by the largest rowwise column difference, hence by $17$ independently of the input. Probes have identical columns. At every physical score an undesignated probe candidate exceeds its designated one by $A_j-A_i+33\ge16$. Thus every probe is a strict unique-predecessor full projective reset, giving (66.2)'s first identity. A move has its $00$ diagonal candidate of cost zero, so $F_e(A)_0\le A_0$; a probe has $F_{p_i}(A)_0\le A_0-15$. Hence $W(w)\le A_0(w)\le0$. The word $I^n$ fixes zero and attains zero, proving the value statements including $n=0$. Equivalently, on spread at most $17$, the finite piecewise-affine potential $H(A)=A_0-\min A$ obeys
+
+$$
+H(A)-H(F_e(A))-[\min F_e(A)-\min A]=A_0-F_e(A)_0\ge0.
+$$
+
+From $(m,m+x,m+y)$ with $x,y\in[0,1)$, choose $X^+$ when $x+\theta<1$, otherwise $X^-$, to rotate $x$; use the analogous $Y$ rule for $y$. The proposed diagonal scores lie in $[m,m+1)$ while every off-diagonal candidate is greater than $m+9$, so these are the true minima. The minus branch includes a wrap to zero; a nonzero irrational iterate cannot hit the ambiguous wrap equality. Take $a$ balanced $X$ rotations, $k-a$ copies of $I$, then $b$ balanced $Y$ rotations and $k-b$ copies of $I$. This proves (66.3). The coefficient of $\sqrt2$ in $x_a$ is $a$, so its $(k+1)^2$ scores are distinct. The probe identity proves the two readouts, each with a free terminal endpoint. Irrational rotation density makes the union of the projective grids dense in $[0,1]^2$. $\square$
+
+**定理 66.3 (Exactly two real projective registers).** There is no exact observer assigning arbitrary finite control $q(w)$ and one real register $t(w)$ to every prefix, with two fixed uniformly semialgebraic residual formulas
+
+$$
+R_i(q,n,t)=W(wp_i)-W(w),\qquad n=|w|,\quad i=1,2. \tag{66.4}
+$$
+
+The exact clock is free; the encoding, jumps and update rules may be arbitrary. Uniformity means one finite formula over real constants, including its finite branches and guards, rather than increasing formula complexity with $n$. Two real projective registers and an additive score accumulator suffice on all words.
+
+*Proof.* First, if $S$ has $m$ distinct real elements, a nonzero polynomial $P(X,Y)$ of total degree $D$ has at most $Dm$ zeros on $S^2$. Write its degree in $Y$ as $d$. Its nonzero leading coefficient in $X$ has degree at most $D-d$, so at most $D-d$ exceptional $X$-values can allow a whole column of $m$ zeros. At each other $X$ there are at most $d$ zeros. If $D-d<m$ this gives at most $(D-d)m+(m-(D-d))d\le Dm$; otherwise $m^2\le Dm$ is enough.
+
+Next a fixed finite uniformly semialgebraic family of maps from subsets of $\mathbb R$ to $\mathbb R^2$, parametrized by a real clock $n$, has its fixed-$n$ image contained in a nonzero polynomial zero set of uniformly bounded degree. Indeed quantifier elimination gives one Boolean formula for the union of the images, using finitely many polynomials in $(n,X,Y)$. At each fixed $n$, cell decomposition bounds the image dimension by one, so its interior is empty. Specialize the formula and discard identically zero polynomials, replacing their sign conditions by their truth values. Away from the zeros of the remaining polynomials every sign, and hence membership, is locally constant. No such point can belong to the image. Their product is therefore a nonzero polynomial vanishing on the image, with degree bounded by the sum of the original degree bounds. If no factors remain, the image is empty and polynomial $1$ suffices. This argument includes exceptional clock values, unbounded domains, strict or weak guards, and arbitrary real coefficients.
+
+Apply this fact to the joint pair $(R_1+32,R_2+32)$ and the finite union over $q$. Let $D$ be its uniform degree bound. At $n=2k$, (66.3) puts $S_k^2$, $S_k=\{x_0,\ldots,x_k\}$, into its image. Thus $(k+1)^2\le D(k+1)$, impossible for $k+1>D$.
+
+For an ordinary scorer with output $s+o_q(t)$ and update $(q,t,s)\mapsto(q',T_{q,e}(t),s+r_{q,e}(t))$, the additive scalar cancels in the probe residual, leaving $r_{q,p_i}(t)+o_{q'}(T_{q,p_i}(t))-o_q(t)$. Finite semialgebraic updates and readouts therefore satisfy (66.4). The theorem even allows arbitrary updates whenever those residuals remain uniformly semialgebraic. It also applies to two-state Bob word scorers with finitely many control tracks and finite semialgebraic letter translations, including a finite choice of bounded-length target words. It requires the same original word and legal continuations. Optimizing over alternative lifts is a different operation. If the joint readouts at time $2k$ use $L$ affine pieces in total, their images lie in $L$ lines or points, each meeting $S_k^2$ in at most $k+1$ points; hence $L\ge k+1$ even without uniformity in time.
+
+For the upper bound put $z_i=A_i-A_0$ for $i=1,2$, $s=A_0$, and $u=(0,z_1,z_2)$. Compute $h_j=\min_i(u_i+M_e(i,j))$, update $s'=s+h_0$, $z_i'=h_i-h_0$, and output $s+\min(0,z_1,z_2)$. These finite piecewise-affine maps realize (66.1) on every word. Exactly two real projective registers are therefore optimal in the stated scoring model. $\square$
+
+**定理 66.4 (One fixed closed threshold).** The language $\mathcal L=\{w:W(w)\ge-32\}$ has at least $(k+1)^2$ pairwise distinct right residuals at time $2k$. For $k\ge1$ any two grid prefixes are separated by a common literal suffix of length at most $96k+1$, with strict inequalities on opposite sides of $-32$. Consequently no fixed finite control decides $\mathcal L$ on all words, even with the exact clock and arbitrary time-dependent transitions and decisions. Equality at the threshold is attained and accepted.
+
+*Proof.* Choose a differing coordinate of two grid scores, with values $x<x'$ in $[0,1)$. Choose $j\ge1$ such that
+
+$$
+1-x'<\{j\theta\}<1-x,\qquad t=\{j\theta\}-1\in(-1,0).
+$$
+
+Take the $j$ balanced rotations of that coordinate from zero, and change only their first plus letter to a minus letter. Every nonempty partial sum is the original balanced sum less one, hence lies in $[-1,0)$. For either physical prefix the proposed coordinate scores throughout the same word lie in $(-1,1)$, with coordinate zero fixed at zero and the other coordinate in $[0,1)$. Every diagonal candidate is less than $1$, whereas every off-diagonal candidate is greater than $8$. Thus the literal word really follows those diagonal minima for both prefixes. Append the probe of the chosen coordinate. Its two actual free-endpoint payoffs are $-32+x+t$ and $-32+x'+t$, strictly below and above $-32$. The other coordinate does not affect this probe.
+
+For the quantitative choice of $j$, any two distinct grid values have gap $|d\sqrt2-N|$ for integers $1\le|d|\le k$ and $N$. The gap is less than one and the conjugate factor has magnitude at most $2\sqrt2 k+1<4k$. Their product is a nonzero integer, so the gap exceeds $1/(4k)$. Take the first continued-fraction convergent $p/q$ of $\theta=[0;2,2,\ldots]$ with $q\ge32k$. The denominator recurrence $q_{r+1}=2q_r+q_{r-1}$ gives $q<96k$. The residues $jp/q$ for $0\le j<q$ form the uniform circle grid. Since $|\theta-p/q|<1/q^2$, each corresponding $\{j\theta\}$ is within circular distance $1/q$ of that grid point. Some residue is consequently at distance at most $3/(2q)$ from the midpoint of $(1-x',1-x)$. This is strictly less than half the interval length. The midpoint's distance from either circle boundary is also at least half that length, so the circular estimate gives an interior point of the ordinary interval. It has $j\ne0$. The $j$ translations and probe have length $j+1\le96k+1$.
+
+All pairs among the $(k+1)^2$ prefixes are separated. Equal finite-control states at the same time would give the same answer after every common suffix, even with arbitrary clock dependence, a contradiction for large $k$. This also proves nonregularity. Directly probing a zero chosen coordinate gives payoff exactly $-32$, which the closed threshold accepts. The value computation in (66.2) is unaffected. $\square$
+
+**命题 66.5 (Nonuniform fees and an optimal recurrent square).** The displayed moves cannot be transformed into common-toll matrices $f_i+c\mathbf1_{i\ne j}$ by row or column offsets and independent row or column permutations. All conclusions of 66.2–66.4 persist when the six off-diagonal fees vary independently over $K\cap[10,15]$. There is a single optimal infinite word with recurrent projective closure $[0,1]^2$ and infinitely many strict full resets.
+
+*Proof.* Mixed differences $M(i,j)+M(k,l)-M(i,l)-M(k,j)$ cancel offsets, and permutations preserve their absolute-value multiset. A common-toll matrix has nonzero absolute mixed differences only $|c|$ or $2|c|$. Every displayed move has three principal differences $-22,-25,-28$, excluding such a presentation. The same obstruction holds whenever the multiset has more than two positive values, including a neighborhood of this example. Independent fees throughout $[10,15]$ preserve the spread bound, strict probes, diagonal trajectories and value certificate used above, though some choices may themselves have common tolls. Also, the $11$ minus $00$ loop costs in $X^+$ and $X^-$ are $\theta$ and $\theta-1$. Alice-edge offsets cancel these differences and product-vertex coboundaries vanish on loops. They cannot both belong to $\delta\mathbb Z$ for any $\delta>0$: their difference forces $1\in\delta\mathbb Z$, then $\delta$ rational and $\theta$ rational. These are concrete gauge obstructions, not exclusions of arbitrary game reductions.
+
+Enumerate every pair $(a_j,b_j)\in\mathbb N^2$ once, with stages indexed by $j\ge1$. Stage $j$ consists of $p_0$, then $a_j$ balanced $X$ rotations, $b_j$ balanced $Y$ rotations and at least $j$ copies of $I$. Each stage visits $(x_{a_j},x_{b_j})$, and all intermediate projective scores stay in $[0,1)^2$. Every open subrectangle contains infinitely many of these visited pairs by irrational density; the recurrent closure is the full square. Each $p_0$ is a strict full reset. During stage $j$ the actual payoff is $-32j$, while at least $(j-1)j/2$ earlier idle edges have elapsed. Thus $j/n\to0$ along the whole word, and $W(w_{[1,n]})/n\to0=V$. $\square$
+
+The two-index grid mechanism is credited to `q61-projective-chamber-rank/result.txt`, §6, which ruled out bounded-shift integer indices. The two-state projection in `q61-nondiscrete-two-coordinate-next/proof.txt`, §§1–5, optimizes over lifts and is consistent with this wordwise obstruction. The [weighted-row certificates, §§6–8 and 10](MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md) give sufficient finite value certificates; infinitely many normalized scores alone do not invalidate them. The present extension is the uniform semialgebraic observation bound with arbitrary encoding and a free clock, the nonuniform-fee realization, and the fixed closed-threshold residual and suffix bounds. These are repo-derived statements, with no assertion of exhaustive later-literature search or independent novelty.
+
+The original [proof](../q61-unrestricted-toll-obstruction-20261205/proof.txt), [closed-threshold proof](../q61-unrestricted-toll-obstruction-20261205/closed-threshold-transfer.txt), [approved independent audit](../q61-unrestricted-toll-obstruction-20261205/independent-audit.json), [primary-source and predecessor checks](../q61-unrestricted-toll-obstruction-20261205/source-check.json), [original replay](../q61-unrestricted-toll-obstruction-20261205/replay.py), [threshold replay](../q61-unrestricted-toll-obstruction-20261205/threshold-replay.py) and [original verification](../q61-unrestricted-toll-obstruction-20261205/verification.json) are preserved byte for byte. The original replay checks $585$ Alice words against $43{,}275$ independently enumerated Bob walks through length three, $409$ grid states and $818$ probe readouts; the threshold replay checks exactly $1{,}540$ separations for $1\le k\le20$. These are finite exact-arithmetic corroborations of the proofs above. The approved audit was supplied after the author attempt, whose proof file records that it had no independent reviewer at that time. This publication used no additional agents and no Lean/kernel run. The source check pins the original comparison at main revision `2db7e6adc298dd5d0575c9b64b2df3756672ae3f` and Theory revision `83359950ec20b4fba56397e56bafc283906e3a7b`; v1 was reread with the recorded response hash unchanged.
+
+The scoring lower bound retains uniform semialgebraic residuals; the finite-control threshold lower bound permits arbitrary time dependence. Neither addresses unrestricted nonsemialgebraic real readouts, growing formula complexity, optimally chosen lifts, or value-only reductions. No Q6.2 assertion follows. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7424175667).
+
+## 追加锚（本行以下为增补区）

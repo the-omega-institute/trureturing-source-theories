@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact rational pairs in Q(sqrt(2))",
+  "counts": {
+    "alice_words": 585,
+    "independent_bob_walks": 43275,
+    "same_time_grid_states": 409,
+    "probe_readouts": 818,
+    "matrix_rowwise_bounds": 216,
+    "potential_samples": 256,
+    "strict_reset_samples": 96,
+    "nonuniform_fee_variants": 64
+  },
+  "exhaustive_horizons": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "exhaustive_horizon_maxima": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "grid_half_horizons": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "principal_mixed_differences": [
+    -22,
+    -25,
+    -28
+  ],
+  "reset_separated_stages": 36,
+  "proof_sha256": "34c39d6a813bbc0b9e098bda81fb9a8e89ff9024dd4fb0aba0777b5cb027bea0",
+  "replay_sha256": "2bfdf49df7c47260ba11495bc45fd45f3fdf6c35fb7ead20c056b5f91b3be5c7",
+  "scope": "Finite exact corroboration. All-length and dimension claims are proved in proof.txt.",
+  "lean_kernel": "not run; builds forbidden",
+  "independent_agent_review": "not run; further delegation forbidden"
+}

@@ -1,0 +1,64 @@
+A fixed closed word threshold has quadratic residual complexity
+
+Keep the original eight Alice loops, primitive Bob graph and actual
+offline payoff W(w) of proof.txt. Define the language of words w with
+W(w)>=-32. The threshold -32 is one fixed field element. At every
+even time 2k the language has at least (k+1)^2 pairwise distinct
+right residuals, witnessed by the actual prefixes w_(k,a,b) of (4).
+A finite control with the exact time given for free cannot decide
+this language on all original words, even if its transition rules
+can depend arbitrarily on that time.
+
+To prove this, take two distinct same-time grid scores of (4).
+Choose a differing coordinate, and write x<x' for their values in
+[0,1). The unchanged other coordinate is also in [0,1) for each word.
+Density of the forward irrational rotation gives an integer j>=1
+with x < 1-{j theta} < x'. Let t={j theta}-1 in (-1,0).
+
+Use the j balanced rotations of that chosen coordinate from zero.
+The first rotation uses the plus label, since 0<theta<1. Change only
+that first label to the minus label. Every nonempty partial sum of
+the chosen translation is now the original balanced sum less one,
+so it lies in [-1,0). The final translation is exactly t. For each
+of the two physical prefixes, the full candidate diagonal trajectory
+therefore keeps both varying score vectors in (-1,1) in every
+coordinate, with their coordinate-zero score equal to zero. At each
+letter the proposed diagonal candidate is less than 1. Every
+off-diagonal candidate is greater than 8, since the incoming score
+is greater than -1, every toll is at least 10, and each column
+shift is greater than -1. Thus the same literal translation word
+is legal for both prefixes and follows the true conditional minima.
+
+Append the fixed probe for the chosen coordinate. The actual
+free-endpoint scores of the two extended words are -32+x+t and
+-32+x'+t. They lie strictly on opposite sides of the closed threshold,
+so the two right residuals differ. The other coordinate is absent
+from this readout by the established physical probe identity.
+All pairs of the (k+1)^2 same-time prefixes are separated this way.
+In any finite-state, time-dependent observer, two equal states at
+time 2k must make the same decision under every common future word.
+Its finite state set consequently cannot suffice. Equivalently the
+language is nonregular, with the stated same-time lower bound.
+
+Every distinguishing suffix can have length at most 96k+1 for
+k>=1. For two distinct x_a,x_b in the grid, their difference
+in absolute value has the form |d sqrt(2)-n| for 1<=|d|<=k
+and n an integer. It is less than one, so
+|d sqrt(2)+n|<=2 sqrt(2) k+1<4k. Multiplying the two factors
+gives a nonzero integer in absolute value, and hence the gap
+is greater than 1/(4k).
+
+The continued fraction of theta is [0;2,2,...]. Take the first
+convergent p/q with q>=32k. Consecutive denominators satisfy
+q_next=2q+q_previous, so q<96k. The q residues j p/q, 0<=j<q,
+give the uniform grid modulo one. Each {j theta} lies at circular
+distance less than 1/q from its matching grid point by
+|theta-p/q|<1/q^2. Therefore some {j theta} lies at distance at
+most 3/(2q) from the midpoint of (1-x',1-x). This is strictly
+less than half the interval length, so it is a valid interior
+point. In particular j is nonzero. The translation and probe
+give the length bound for the actual suffix.
+
+A direct probe on a grid prefix whose chosen coordinate is zero
+has actual score exactly -32 and is accepted. The maximum value
+V_n remains zero at every horizon.

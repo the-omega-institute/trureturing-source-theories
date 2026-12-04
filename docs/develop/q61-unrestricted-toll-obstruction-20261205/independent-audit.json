@@ -1,0 +1,49 @@
+{
+  "verdict": "approve",
+  "stage": "review",
+  "iteration_answer": "Yes. The same physical primitive graph pair realizes both stated wordwise obstructions, with V_n=0 for every horizon and V=0.",
+  "checks": {
+    "original_quantifiers": "Verified against primary arXiv v1: whole H-word maximum followed by whole G-walk minimum, free endpoints, arbitrary primitive pairs and Q(sqrt(2))-valued payoffs.",
+    "primitive_nonuniform_realization": "Correct: eight parallel Alice loops, complete three-state Bob, all 72 finite field-valued payoffs. Mixed differences 22,25,28 rule out the specified common-toll gauge.",
+    "semialgebraic_uniformity": "Correct: fixed uniformly semialgebraic residual formulas yield a uniform polynomial degree bound after every clock specialization, including exceptional parameters. The grid contradicts one real register; two suffice.",
+    "closed_threshold": "Correct: W(w)>=-32 has at least (k+1)^2 distinct right residuals at length 2k. The literal common suffix separates every pair and includes exact acceptance at -32.",
+    "time_dependent_finite_control": "Correct: a fixed finite state set fails even with arbitrary time-dependent transitions and decisions, because equal states at equal times cannot distinguish the common suffixes.",
+    "pell_length_bound": "Correct: the gap exceeds 1/(4k), the first convergent denominator q>=32k satisfies q<96k, and the midpoint argument yields the claimed suffix bound 96k+1.",
+    "value_and_scope": "V_n=V=0 is proved for the original pair. These wordwise obstructions do not settle either universal Q6.1 question or obstruct value-only reductions."
+  },
+  "required_repairs": [],
+  "verification": {
+    "original_replay": "PASS; unchanged source, only its result writes redirected into the runner directory; entire output matches recorded verification.json.",
+    "original_counts": {
+      "alice_words": 585,
+      "independent_bob_walks": 43275,
+      "grid_states": 409,
+      "probe_readouts": 818
+    },
+    "independent_threshold_checks": {
+      "status": "PASS",
+      "coordinate_pairs": 720,
+      "physical_suffix_runs": 2880,
+      "closed_boundary_examples": 14,
+      "pell_denominator_checks": 7,
+      "sampled_k": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    "newly_added_author_threshold_replay": "PASS; 1540 separations for k=1 through 20; inspected and executed without modification.",
+    "primary_source_hash_matches": true,
+    "all_six_original_artifacts_unchanged": true,
+    "certification": "Ordinary mathematical audit plus finite exact arithmetic; no Lean/kernel run."
+  },
+  "scope_limits": [
+    "Arbitrary time dependence is allowed for the finite-control threshold model. The one-real-register scoring theorem retains its uniform semialgebraic residual hypothesis.",
+    "No claim covers arbitrary nonsemialgebraic readouts, freely growing readout complexity, or independent novelty and later-literature completeness."
+  ],
+  "cleanup": "No worktrees, research copies, or pycache created. All worker writes are confined to the authorized runner directory; review evidence is retained there. Dispatcher owns disposition."
+}

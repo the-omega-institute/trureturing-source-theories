@@ -1,0 +1,21 @@
+**命题 66.2 (Global bound, exact values and a same-time grid).** Every reachable score has spread at most $17$, and
+
+$$
+F_{p_i}(A)=(A_i-32)\mathbf1,\qquad V_n=0\ (n\ge0),\qquad V=0. \tag{66.2}
+$$
+
+For every $k\ge0$ and $0\le a,b\le k$, an actual word $w_{k,a,b}$ of length exactly $2k$ satisfies
+
+$$
+A(w_{k,a,b})=(0,x_a,x_b),\quad x_a=\{a\theta\},\quad W(w_{k,a,b})=0,
+\qquad W(w_{k,a,b}p_i)+32=x_{a_i},\quad(a_1,a_2)=(a,b). \tag{66.3}
+$$
+
+*Proof.* The move entries lie between $-1$ and $16$. Comparing two column minima via a minimizing row bounds their difference by the largest rowwise column difference, hence by $17$ independently of the input. Probes have identical columns. At every physical score an undesignated probe candidate exceeds its designated one by $A_j-A_i+33\ge16$. Thus every probe is a strict unique-predecessor full projective reset, giving (66.2)'s first identity. A move has its $00$ diagonal candidate of cost zero, so $F_e(A)_0\le A_0$; a probe has $F_{p_i}(A)_0\le A_0-15$. Hence $W(w)\le A_0(w)\le0$. The word $I^n$ fixes zero and attains zero, proving the value statements including $n=0$. Equivalently, on spread at most $17$, the finite piecewise-affine potential $H(A)=A_0-\min A$ obeys
+
+$$
+H(A)-H(F_e(A))-[\min F_e(A)-\min A]=A_0-F_e(A)_0\ge0.
+$$
+
+From $(m,m+x,m+y)$ with $x,y\in[0,1)$, choose $X^+$ when $x+\theta<1$, otherwise $X^-$, to rotate $x$; use the analogous $Y$ rule for $y$. The proposed diagonal scores lie in $[m,m+1)$ while every off-diagonal candidate is greater than $m+9$, so these are the true minima. The minus branch includes a wrap to zero; a nonzero irrational iterate cannot hit the ambiguous wrap equality. Take $a$ balanced $X$ rotations, $k-a$ copies of $I$, then $b$ balanced $Y$ rotations and $k-b$ copies of $I$. This proves (66.3). The coefficient of $\sqrt2$ in $x_a$ is $a$, so its $(k+1)^2$ scores are distinct. The probe identity proves the two readouts, each with a free terminal endpoint. Irrational rotation density makes the union of the projective grids dense in $[0,1]^2$. $\square$
+

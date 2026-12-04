@@ -1,0 +1,11 @@
+## 66. Two observable registers without a common switching toll
+
+This append concerns exact wordwise scoring and a fixed word threshold in the original offline game. In [Meyerovitch–Young v1, §4, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6), Alice chooses a whole walk in $H$ before Bob minimizes over whole walks in $G$, with both Bob endpoints free:
+
+$$
+W(w)=\min_{q\in\mathcal W_{|w|}(G)}\sum_jP(q_j,w_j),\qquad
+V_n=\max_{w\in\mathcal W_n(H)}W(w),\qquad V=\lim_{n\to\infty}V_n/n.
+$$
+
+We follow this ordered display; the preceding prose repeats $H$ for Bob. Multigraphs and loops are allowed by v1 §2.2. Theorem C assumes integer payoffs; rational scaling does not cover these irrational fees. [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) asks about an exact-value algorithm and field membership for arbitrary primitive graph pairs over $K=\mathbb Q(\sqrt2)$. The construction below establishes neither universal assertion. In fact its value is zero at every horizon. Alice has one vertex, so prescribed and free initial vertices coincide.
+
