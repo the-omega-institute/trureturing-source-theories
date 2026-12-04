@@ -1,0 +1,95 @@
+**命题 7.2 (Actual posteriors, Helstrom law, and exact Araki loss).** Both effects have reference mass $1/2$. Their actual unrotated Petz posteriors $\omega_N^\pm$ have first-$N$-site densities
+
+$$
+\rho_N^\pm
+=2D_N^{1/2}P_N^\pm D_N^{1/2}
+=D_N\pm c_NU_N,
+$$
+
+and the same reference state on the infinite tail. Their full predual distance and optimal equal-prior error are
+
+$$
+\|\omega_N^+-\omega_N^-\|_*=2s^N,\qquad
+R_N^{\rm opt}=\frac{1-s^N}{2}.
+$$
+
+The original PVM is Helstrom optimal and has measured columns
+
+$$
+K_N=\frac12
+\begin{pmatrix}
+1+s^N&1-s^N\\
+1-s^N&1+s^N
+\end{pmatrix}.
+$$
+
+For an unordered complementary pair $\mathcal P=\{a,\bar a\}$, set $b_{\mathcal P}=w_a+w_{\bar a}$. With either choice of representative $a$ in each pair, the relative entropy of either posterior to the reference is exactly
+
+$$
+D_{\rm in}(N)
+:=D_{\rm Araki}(\omega_N^\pm\Vert\psi)
+=\sum_{\mathcal P}
+b_{\mathcal P}\,
+h\!\left(\frac{w_a}{b_{\mathcal P}}\right).
+$$
+
+With $\pi=(1/2,1/2)^T$, both measured relative entropies equal
+
+$$
+d_{\rm out}(N)
+:=D(K_Ne_\pm\Vert\pi)
+=\log2-h\!\left(\frac{1-s^N}{2}\right).
+$$
+
+The total weighted Araki loss is therefore
+
+$$
+\bar\delta_N
+:=\frac12\sum_{\varepsilon\in\{+,-\}}
+\left[D_{\rm Araki}(\omega_N^\varepsilon\Vert\psi)
+-D(K_Ne_\varepsilon\Vert\pi)\right]
+=D_{\rm in}(N)-d_{\rm out}(N),
+$$
+
+and it satisfies
+
+$$
+0<\bar\delta_N\le h(s^N/2)=O_p(Ns^N).
+$$
+
+*Proof.* The diagonal of $U_N$ is zero, so the masses are $1/2$. The posterior formula is Theorem 1.1's standard-form pairing evaluated in the finite tensor block. Since $w_aw_{\bar a}=(pq)^N=c_N^2$, the density on each complementary pair is
+
+$$
+\begin{pmatrix}w_a&\pm c_N\\\pm c_N&w_{\bar a}\end{pmatrix}.
+$$
+
+This block is positive of rank one, with eigenvalues $w_a+w_{\bar a}$ and zero. The block traces sum to one. Only the individual blocks are asserted to have rank one; the full posterior generally has more than one nonzero eigenvalue.
+
+Both hypotheses are obtained by adjoining the same tail state to these finite densities. Adjoining this state and restricting to the first $N$ sites are channels whose composition on the finite system is the identity. Data processing in both directions identifies the full Araki relative entropy with the finite matrix relative entropy. Contractivity in both directions similarly identifies the full predual norm with the finite trace norm. In particular,
+
+$$
+\rho_N^+-\rho_N^-=2c_NU_N,\qquad
+\|\rho_N^+-\rho_N^-\|_1=2c_N2^N=2s^N.
+$$
+
+The positive and negative spectral projections of this difference are precisely $P_N^+$ and $P_N^-$. Helstrom's formula gives the stated error, and direct pairing with $P_N^\pm$ gives $K_N$. Every test on the full factor has advantage at most $s^N/2$ over random guessing. A centralizer-valued POVM has identical laws on the two posteriors: for a self-adjoint centralizer effect $C$, the pairing of Theorem 1.1 gives
+
+$$
+(\omega_N^+-\omega_N^-)(C)
+=2\langle U_N\xi,\Delta_\psi^{1/2}C\xi\rangle=0.
+$$
+
+Indeed $C\xi$ is fixed by $\Delta_\psi$ and is orthogonal to $U_N\xi$ by Proposition 7.1. Its equal-prior error is thus $1/2$.
+
+In a complementary block, writing $w=w_a$, $v=w_{\bar a}$ and $a=w+v$, the contribution to $\operatorname{Tr}(\rho_N^\pm\log\rho_N^\pm)$ is $a\log a$, whereas the contribution to $\operatorname{Tr}(\rho_N^\pm\log D_N)$ is $w\log w+v\log v$. Their difference is $a h(w/a)$, proving the exact input formula in the displayed orientation. The output reference is uniform, so $K_N$ gives the exact output formula. Both input entropies, and both output entropies, agree between the signs. Their weighted loss has no additional factor of two.
+
+For the bound, put
+
+$$
+e_N=\sum_{\{a,\bar a\}}\min(w_a,w_{\bar a}),\qquad
+\theta_{\{a,\bar a\}}
+=\frac{\min(w_a,w_{\bar a})}{w_a+w_{\bar a}}.
+$$
+
+The block masses sum to one. Concavity and symmetry of $h$ give $D_{\rm in}(N)\le h(e_N)$. There are $2^{N-1}$ unordered pairs, and each minimum is at most $\sqrt{w_aw_{\bar a}}=c_N$. Hence $e_N\le s^N/2\le1/2$, so monotonicity of $h$ on $[0,1/2]$ gives $D_{\rm in}(N)\le h(s^N/2)$. Subtracting the nonnegative output entropy proves the upper bound. The entropy is finite, also directly from $\rho_N^\pm\preceq2D_N$. By Theorem 1.2, zero total loss would put both projectors in the centralizer, contradicting Proposition 7.1. Thus the loss is strictly positive for each odd $N$. Finally, $h(u)\le u(1-\log u)$ gives $h(s^N/2)=O_p(Ns^N)$. $\square$
+

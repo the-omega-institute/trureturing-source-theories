@@ -1,0 +1,22 @@
+**本批导航。** The source baseline for this append to `PETZ_PROJECTIVE_RECOVERY_ARAKI_CURVATURE.md` is merged Theory commit `d65038eee8474b3acb0fa04e6a74c0d5fc713f60`. This section extends the separation in Proposition 6.1 to a single fixed Powers factor with its canonical product reference and a fixed positive modular gap. The posterior pairing and normalized recovery matrices are those of Theorem 1.1; exact sufficiency is as in Theorems 1.2 and 5.2. No existing statement is revised. The reference below is the product state $\psi$ in Proposition 4.2; all modular statements in this section concern that product reference.
+
+Fix $p>q>0$ with $p+q=1$, and put
+
+$$
+D_{\rm site}=\operatorname{diag}(p,q),\qquad
+\lambda=q/p,\qquad g=\log(p/q)>0,\qquad
+s=2\sqrt{pq}<1.
+$$
+
+Let $(M,\psi)=(R_\lambda,\psi)$ be the GNS Powers factor of the infinite tensor product with one-site density $D_{\rm site}$ and its faithful normal product state. Write $\xi=\xi_\psi$, $L=\log\Delta_\psi$, and $M_\psi$ for the full centralizer. Throughout this section $N$ is a positive odd integer, and $p,q,M,\psi,g$ remain fixed as $N$ varies. On the first $N$ sites set
+
+$$
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+U_N=X^{\otimes N},\qquad
+P_N^\pm=\frac{I\pm U_N}{2},\qquad
+D_N=D_{\rm site}^{\otimes N},\qquad
+c_N=(pq)^{N/2}.
+$$
+
+These operators are tensored with the identity on the remaining sites. For a bit string $a\in\{0,1\}^N$ with $k$ ones, write $\bar a$ for its bitwise complement and $w_a=p^{N-k}q^k$ for its weight under $D_N$. All logarithms are natural, and $h(u)=-u\log u-(1-u)\log(1-u)$, with its continuous endpoint values. Use the reference norm $\|Y\|_{2,\psi}=\|Y\xi\|$. Let $\mathcal E_\psi$ be the set of effects occurring in any exactly sufficient finite POVM for this reference, in the sense of Theorem 5.2.
+

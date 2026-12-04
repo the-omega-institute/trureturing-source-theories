@@ -1,0 +1,43 @@
+**命题 7.1 (Fixed full modular gap and full-centralizer distance).** The full modular generator satisfies
+
+$$
+\operatorname{spec}(L)=g\mathbb Z,\qquad
+\|L\eta\|\ge g\|\eta\|
+\quad\text{for }\eta\in\operatorname{Dom}(L)\cap(\ker L)^\perp.
+$$
+
+For every odd $N$, the vector $U_N\xi$ has no zero-frequency component. For either sign and every $C\in M_\psi$,
+
+$$
+\|(P_N^\pm-C)\xi\|^2
+=\frac14+\|(I/2-C)\xi\|^2.
+$$
+
+Consequently
+
+$$
+\inf_{C\in M_\psi}\|P_N^\pm-C\|_{2,\psi}
+=\inf_{E\in\mathcal E_\psi}\|P_N^\pm-E\|_{2,\psi}
+=\frac12.
+$$
+
+*Proof.* For a finite tensor matrix unit $E_{ab}$ with product weights $w_a,w_b$, the product modular action is
+
+$$
+\sigma_u^\psi(E_{ab})
+=\exp\bigl(iu(\log w_a-\log w_b)\bigr)E_{ab}.
+$$
+
+Every such frequency lies in $g\mathbb Z$. Finite tensor words applied to $\xi$ are dense, and $\Delta_\psi^{iu}Y\xi=\sigma_u^\psi(Y)\xi$. Thus $\exp(i(2\pi/g)L)=I$ on a dense set and hence everywhere. Spectral calculus gives $\operatorname{spec}(L)\subset g\mathbb Z$. Tensor products of off-diagonal matrix units realize each integer multiple of $g$, including $\pm g$, so equality holds and the gap on the complement of the fixed space is exactly $g$.
+
+For a bit string $a$ with $k$ ones, let $\bar a$ be its bitwise complement. Its weight is $w_a=p^{N-k}q^k$, and
+
+$$
+U_N=\sum_a E_{a,\bar a},\qquad
+\log(w_a/w_{\bar a})=(N-2k)g.
+$$
+
+Since $N$ is odd, none of these frequencies is zero. Hence $U_N\xi\perp\ker L$. Every $C\in M_\psi$ gives a fixed vector $C\xi$, even when $C$ involves correlations between the first $N$ sites and the infinite tail. Since $\|U_N\xi\|^2=\psi(I)=1$, the asserted identity follows by orthogonality of $\pm U_N\xi/2$ and $(I/2-C)\xi$. Its minimum is attained at $C=I/2$. Theorem 5.2 puts every effect in $\mathcal E_\psi$ in $M_\psi$, and $I/2$ itself occurs in the exactly sufficient binary POVM $(I/2,I/2)$. This proves both infima.
+
+Oddness is essential for this exact orthogonality. For even $N$, the zero-frequency component of $U_N\xi$ has squared norm $\binom{N}{N/2}(pq)^{N/2}>0$. For odd $N$, the support still contains $\pm g$; the argument does not require the smallest support frequency to tend to infinity. $\square$
+

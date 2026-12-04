@@ -167,3 +167,330 @@ For a self-adjoint centralizer effect $C$, the difference of posterior expectati
 Finally the centered eigenvalues of $A,B,BA$ on this family are $s_n$, $s_n f(g_n/2)$ and $s_n^2 f(g_n/2)$, respectively. The centered direction comes from $X_n$ and the two frequencies have the same value under the even multiplier $f$. As $g_n\to0$ the measured Gram and Araki curvature thus approach their exactly sufficient values while the effect and decision separations above persist. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 7. Fixed modular gap and high-frequency separation from exact sufficiency
+
+**本批导航。** The source baseline for this append to `PETZ_PROJECTIVE_RECOVERY_ARAKI_CURVATURE.md` is merged Theory commit `d65038eee8474b3acb0fa04e6a74c0d5fc713f60`. This section extends the separation in Proposition 6.1 to a single fixed Powers factor with its canonical product reference and a fixed positive modular gap. The posterior pairing and normalized recovery matrices are those of Theorem 1.1; exact sufficiency is as in Theorems 1.2 and 5.2. No existing statement is revised. The reference below is the product state $\psi$ in Proposition 4.2; all modular statements in this section concern that product reference.
+
+Fix $p>q>0$ with $p+q=1$, and put
+
+$$
+D_{\rm site}=\operatorname{diag}(p,q),\qquad
+\lambda=q/p,\qquad g=\log(p/q)>0,\qquad
+s=2\sqrt{pq}<1.
+$$
+
+Let $(M,\psi)=(R_\lambda,\psi)$ be the GNS Powers factor of the infinite tensor product with one-site density $D_{\rm site}$ and its faithful normal product state. Write $\xi=\xi_\psi$, $L=\log\Delta_\psi$, and $M_\psi$ for the full centralizer. Throughout this section $N$ is a positive odd integer, and $p,q,M,\psi,g$ remain fixed as $N$ varies. On the first $N$ sites set
+
+$$
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+U_N=X^{\otimes N},\qquad
+P_N^\pm=\frac{I\pm U_N}{2},\qquad
+D_N=D_{\rm site}^{\otimes N},\qquad
+c_N=(pq)^{N/2}.
+$$
+
+These operators are tensored with the identity on the remaining sites. For a bit string $a\in\{0,1\}^N$ with $k$ ones, write $\bar a$ for its bitwise complement and $w_a=p^{N-k}q^k$ for its weight under $D_N$. All logarithms are natural, and $h(u)=-u\log u-(1-u)\log(1-u)$, with its continuous endpoint values. Use the reference norm $\|Y\|_{2,\psi}=\|Y\xi\|$. Let $\mathcal E_\psi$ be the set of effects occurring in any exactly sufficient finite POVM for this reference, in the sense of Theorem 5.2.
+
+**命题 7.1 (Fixed full modular gap and full-centralizer distance).** The full modular generator satisfies
+
+$$
+\operatorname{spec}(L)=g\mathbb Z,\qquad
+\|L\eta\|\ge g\|\eta\|
+\quad\text{for }\eta\in\operatorname{Dom}(L)\cap(\ker L)^\perp.
+$$
+
+For every odd $N$, the vector $U_N\xi$ has no zero-frequency component. For either sign and every $C\in M_\psi$,
+
+$$
+\|(P_N^\pm-C)\xi\|^2
+=\frac14+\|(I/2-C)\xi\|^2.
+$$
+
+Consequently
+
+$$
+\inf_{C\in M_\psi}\|P_N^\pm-C\|_{2,\psi}
+=\inf_{E\in\mathcal E_\psi}\|P_N^\pm-E\|_{2,\psi}
+=\frac12.
+$$
+
+*Proof.* For a finite tensor matrix unit $E_{ab}$ with product weights $w_a,w_b$, the product modular action is
+
+$$
+\sigma_u^\psi(E_{ab})
+=\exp\bigl(iu(\log w_a-\log w_b)\bigr)E_{ab}.
+$$
+
+Every such frequency lies in $g\mathbb Z$. Finite tensor words applied to $\xi$ are dense, and $\Delta_\psi^{iu}Y\xi=\sigma_u^\psi(Y)\xi$. Thus $\exp(i(2\pi/g)L)=I$ on a dense set and hence everywhere. Spectral calculus gives $\operatorname{spec}(L)\subset g\mathbb Z$. Tensor products of off-diagonal matrix units realize each integer multiple of $g$, including $\pm g$, so equality holds and the gap on the complement of the fixed space is exactly $g$.
+
+For a bit string $a$ with $k$ ones, let $\bar a$ be its bitwise complement. Its weight is $w_a=p^{N-k}q^k$, and
+
+$$
+U_N=\sum_a E_{a,\bar a},\qquad
+\log(w_a/w_{\bar a})=(N-2k)g.
+$$
+
+Since $N$ is odd, none of these frequencies is zero. Hence $U_N\xi\perp\ker L$. Every $C\in M_\psi$ gives a fixed vector $C\xi$, even when $C$ involves correlations between the first $N$ sites and the infinite tail. Since $\|U_N\xi\|^2=\psi(I)=1$, the asserted identity follows by orthogonality of $\pm U_N\xi/2$ and $(I/2-C)\xi$. Its minimum is attained at $C=I/2$. Theorem 5.2 puts every effect in $\mathcal E_\psi$ in $M_\psi$, and $I/2$ itself occurs in the exactly sufficient binary POVM $(I/2,I/2)$. This proves both infima.
+
+Oddness is essential for this exact orthogonality. For even $N$, the zero-frequency component of $U_N\xi$ has squared norm $\binom{N}{N/2}(pq)^{N/2}>0$. For odd $N$, the support still contains $\pm g$; the argument does not require the smallest support frequency to tend to infinity. $\square$
+
+**命题 7.2 (Actual posteriors, Helstrom law, and exact Araki loss).** Both effects have reference mass $1/2$. Their actual unrotated Petz posteriors $\omega_N^\pm$ have first-$N$-site densities
+
+$$
+\rho_N^\pm
+=2D_N^{1/2}P_N^\pm D_N^{1/2}
+=D_N\pm c_NU_N,
+$$
+
+and the same reference state on the infinite tail. Their full predual distance and optimal equal-prior error are
+
+$$
+\|\omega_N^+-\omega_N^-\|_*=2s^N,\qquad
+R_N^{\rm opt}=\frac{1-s^N}{2}.
+$$
+
+The original PVM is Helstrom optimal and has measured columns
+
+$$
+K_N=\frac12
+\begin{pmatrix}
+1+s^N&1-s^N\\
+1-s^N&1+s^N
+\end{pmatrix}.
+$$
+
+For an unordered complementary pair $\mathcal P=\{a,\bar a\}$, set $b_{\mathcal P}=w_a+w_{\bar a}$. With either choice of representative $a$ in each pair, the relative entropy of either posterior to the reference is exactly
+
+$$
+D_{\rm in}(N)
+:=D_{\rm Araki}(\omega_N^\pm\Vert\psi)
+=\sum_{\mathcal P}
+b_{\mathcal P}\,
+h\!\left(\frac{w_a}{b_{\mathcal P}}\right).
+$$
+
+With $\pi=(1/2,1/2)^T$, both measured relative entropies equal
+
+$$
+d_{\rm out}(N)
+:=D(K_Ne_\pm\Vert\pi)
+=\log2-h\!\left(\frac{1-s^N}{2}\right).
+$$
+
+The total weighted Araki loss is therefore
+
+$$
+\bar\delta_N
+:=\frac12\sum_{\varepsilon\in\{+,-\}}
+\left[D_{\rm Araki}(\omega_N^\varepsilon\Vert\psi)
+-D(K_Ne_\varepsilon\Vert\pi)\right]
+=D_{\rm in}(N)-d_{\rm out}(N),
+$$
+
+and it satisfies
+
+$$
+0<\bar\delta_N\le h(s^N/2)=O_p(Ns^N).
+$$
+
+*Proof.* The diagonal of $U_N$ is zero, so the masses are $1/2$. The posterior formula is Theorem 1.1's standard-form pairing evaluated in the finite tensor block. Since $w_aw_{\bar a}=(pq)^N=c_N^2$, the density on each complementary pair is
+
+$$
+\begin{pmatrix}w_a&\pm c_N\\\pm c_N&w_{\bar a}\end{pmatrix}.
+$$
+
+This block is positive of rank one, with eigenvalues $w_a+w_{\bar a}$ and zero. The block traces sum to one. Only the individual blocks are asserted to have rank one; the full posterior generally has more than one nonzero eigenvalue.
+
+Both hypotheses are obtained by adjoining the same tail state to these finite densities. Adjoining this state and restricting to the first $N$ sites are channels whose composition on the finite system is the identity. Data processing in both directions identifies the full Araki relative entropy with the finite matrix relative entropy. Contractivity in both directions similarly identifies the full predual norm with the finite trace norm. In particular,
+
+$$
+\rho_N^+-\rho_N^-=2c_NU_N,\qquad
+\|\rho_N^+-\rho_N^-\|_1=2c_N2^N=2s^N.
+$$
+
+The positive and negative spectral projections of this difference are precisely $P_N^+$ and $P_N^-$. Helstrom's formula gives the stated error, and direct pairing with $P_N^\pm$ gives $K_N$. Every test on the full factor has advantage at most $s^N/2$ over random guessing. A centralizer-valued POVM has identical laws on the two posteriors: for a self-adjoint centralizer effect $C$, the pairing of Theorem 1.1 gives
+
+$$
+(\omega_N^+-\omega_N^-)(C)
+=2\langle U_N\xi,\Delta_\psi^{1/2}C\xi\rangle=0.
+$$
+
+Indeed $C\xi$ is fixed by $\Delta_\psi$ and is orthogonal to $U_N\xi$ by Proposition 7.1. Its equal-prior error is thus $1/2$.
+
+In a complementary block, writing $w=w_a$, $v=w_{\bar a}$ and $a=w+v$, the contribution to $\operatorname{Tr}(\rho_N^\pm\log\rho_N^\pm)$ is $a\log a$, whereas the contribution to $\operatorname{Tr}(\rho_N^\pm\log D_N)$ is $w\log w+v\log v$. Their difference is $a h(w/a)$, proving the exact input formula in the displayed orientation. The output reference is uniform, so $K_N$ gives the exact output formula. Both input entropies, and both output entropies, agree between the signs. Their weighted loss has no additional factor of two.
+
+For the bound, put
+
+$$
+e_N=\sum_{\{a,\bar a\}}\min(w_a,w_{\bar a}),\qquad
+\theta_{\{a,\bar a\}}
+=\frac{\min(w_a,w_{\bar a})}{w_a+w_{\bar a}}.
+$$
+
+The block masses sum to one. Concavity and symmetry of $h$ give $D_{\rm in}(N)\le h(e_N)$. There are $2^{N-1}$ unordered pairs, and each minimum is at most $\sqrt{w_aw_{\bar a}}=c_N$. Hence $e_N\le s^N/2\le1/2$, so monotonicity of $h$ on $[0,1/2]$ gives $D_{\rm in}(N)\le h(s^N/2)$. Subtracting the nonnegative output entropy proves the upper bound. The entropy is finite, also directly from $\rho_N^\pm\preceq2D_N$. By Theorem 1.2, zero total loss would put both projectors in the centralizer, contradicting Proposition 7.1. Thus the loss is strictly positive for each odd $N$. Finally, $h(u)\le u(1-\log u)$ gives $h(s^N/2)=O_p(Ns^N)$. $\square$
+
+**命题 7.3 (Exact leading coefficient of the Araki loss).** Set $t=p/q=e^g$ and, for positive odd $m$, define
+
+$$
+a_m=\bigl(t^{m/2}+t^{-m/2}\bigr)
+h\!\left(\frac{1}{1+t^m}\right),\qquad
+C_{\rm loss}(p)
+=\sqrt{\frac{2}{\pi}}\sum_{\substack{m>0\\m\ {\rm odd}}}a_m.
+$$
+
+This series is finite and strictly positive. As $N$ tends to infinity through odd integers,
+
+$$
+D_{\rm in}(N)\sim\bar\delta_N
+\sim C_{\rm loss}(p)\frac{s^N}{\sqrt N}.
+$$
+
+*Proof.* In each unordered complementary pair, choose its unique member with $k<N/2$ ones. Writing $m=N-2k>0$, the two weights are $c_Nt^{m/2}$ and $c_Nt^{-m/2}$, and there are $\binom{N}{(N-m)/2}$ such pairs. Proposition 7.2 therefore gives the exact finite sum
+
+$$
+D_{\rm in}(N)
+=c_N\sum_{\substack{1\le m\le N\\m\ {\rm odd}}}
+\binom{N}{(N-m)/2}a_m.
+$$
+
+For $u_m=(1+t^m)^{-1}$, the identity $(t^{m/2}+t^{-m/2})u_m=t^{-m/2}$ and the entropy bound used above imply
+
+$$
+0<a_m
+\le t^{-m/2}\bigl[1+\log(1+t^m)\bigr]
+\le t^{-m/2}(1+\log2+mg).
+$$
+
+Thus the positive-odd series is summable. Define
+
+$$
+r_N(m)=\sqrt N\,2^{-N}\binom{N}{(N-m)/2}
+$$
+
+for odd $m$ with $|m|\le N$, and zero otherwise. At each fixed odd $m$, Stirling's formula gives $r_N(m)\to\sqrt{2/\pi}$. Moreover $r_N(m)\le\sqrt2$ uniformly. To see the latter, the maximum for $N=2n+1$ is at $m=\pm1$, and the elementary central binomial bound $\binom{2n}{n}/4^n\le1/\sqrt{n+1}$ gives
+
+$$
+r_N(1)
+=\sqrt{2n+1}\,\frac{2n+1}{2(n+1)}
+\frac{\binom{2n}{n}}{4^n}
+\le\sqrt2.
+$$
+
+Since $2^Nc_N=s^N$, dominated convergence in the positive-odd sum proves
+
+$$
+\frac{D_{\rm in}(N)}{s^N/\sqrt N}
+=\sum_{\substack{m>0\\m\ {\rm odd}}}r_N(m)a_m
+\longrightarrow C_{\rm loss}(p).
+$$
+
+For $z=s^N$, the measured entropy has the exact convergent expansion
+
+$$
+d_{\rm out}(N)
+=\sum_{j\ge1}\frac{z^{2j}}{2j(2j-1)}
+=\frac{z^2}{2}+O(z^4).
+$$
+
+Consequently $d_{\rm out}(N)/(s^N/\sqrt N)=O(\sqrt N\,s^N)\to0$. Subtraction proves that the same coefficient governs the total weighted loss. The coefficient uses positive odd $m$ only, because the pairs are unordered. $\square$
+
+**命题 7.4 (Normalized Gram and ordered recovery eigenvalues).** For this same physical experiment, use the outcome-mass matrix $D_{\rm out}=\operatorname{diag}(1/2,1/2)$ and the Grams $G_N,H_N$ of Theorem 1.1. Define
+
+$$
+A_N=D_{\rm out}^{-1/2}G_ND_{\rm out}^{-1/2},\qquad
+B_N=D_{\rm out}^{-1/2}H_ND_{\rm out}^{-1/2}.
+$$
+
+Their stationary eigenvalue is one. On the centered direction $(1,-1)^T$, their eigenvalues are respectively
+
+$$
+\alpha_N=s^N,\qquad
+\beta_N=s^N\sum_{k=0}^N2^{-N}\binom Nk
+f\!\left(\frac{(N-2k)g}{2}\right),\qquad
+f(u)=\frac{u}{\sinh u},\quad f(0)=1.
+$$
+
+The actual composed measured recovery is
+
+$$
+T_N=H_ND_{\rm out}^{-1}G_ND_{\rm out}^{-1}=B_NA_N,
+$$
+
+with eigenvalues $1$ and $\alpha_N\beta_N$. For every odd $N$, $0<\beta_N<\alpha_N<1$. Furthermore
+
+$$
+\begin{aligned}
+C_B(p)
+&=\sqrt{\frac{2}{\pi}}
+\sum_{\substack{m\in\mathbb Z\\m\ {\rm odd}}}f(mg/2)
+=2\sqrt{\frac{2}{\pi}}
+\sum_{\substack{m>0\\m\ {\rm odd}}}f(mg/2)\in(0,\infty),\\
+\beta_N&\sim C_B(p)\frac{s^N}{\sqrt N},\qquad
+\alpha_N\beta_N\sim C_B(p)\frac{s^{2N}}{\sqrt N}.
+\end{aligned}
+$$
+
+*Proof.* In the finite Hilbert--Schmidt standard form, with the unchanged tail vector implicit, put
+
+$$
+v_N=\Delta_\psi^{1/4}U_N\xi
+=D_N^{1/4}U_ND_N^{1/4}.
+$$
+
+Each matrix-unit component $E_{a,\bar a}$ has squared norm $\sqrt{w_aw_{\bar a}}=c_N$ and modular frequency $(N-2k)g$ when $a$ has $k$ ones. Also $\langle\xi,v_N\rangle=0$. Thus $\|v_N\|^2=2^Nc_N=s^N=\alpha_N$. The posterior embedding vectors are $x_\pm=(\xi\pm v_N)/2$. Since $f(L/2)\xi=\xi$, the exact Grams are
+
+$$
+G_N=\frac14\begin{pmatrix}
+1+\alpha_N&1-\alpha_N\\
+1-\alpha_N&1+\alpha_N
+\end{pmatrix},\qquad
+H_N=\frac14\begin{pmatrix}
+1+\beta_N&1-\beta_N\\
+1-\beta_N&1+\beta_N
+\end{pmatrix},
+$$
+
+where $\beta_N=\langle v_N,f(L/2)v_N\rangle$. Counting all oriented complementary matrix units yields
+
+$$
+\beta_N=c_N\sum_{k=0}^N\binom Nk
+f\!\left(\frac{(N-2k)g}{2}\right).
+$$
+
+This proves the displayed formula and eigenvalues because $A_N=2G_N$ and $B_N=2H_N$. The actual order of composition is the one in Theorem 1.1: $T_N=H_ND_{\rm out}^{-1}G_ND_{\rm out}^{-1}=B_NA_N$. In this binary symmetric example the two normalized factors share both eigenvectors, so the centered eigenvalue is their product. Every frequency occurring at odd $N$ is nonzero, and $0<f(u)<1$ for $u\ne0$. Hence $0<\beta_N<\alpha_N<1$.
+
+For $m\ge1$,
+
+$$
+f(mg/2)
+=\frac{mg\,e^{-mg/2}}{1-e^{-mg}}
+\le\frac{g}{1-e^{-g}}m e^{-mg/2}.
+$$
+
+The multiplier is even and its signed-odd sum is summable. Using the same $r_N(m)$ and uniform bound as in Proposition 7.3, dominated convergence gives
+
+$$
+\frac{\beta_N}{s^N/\sqrt N}
+=\sum_{\substack{m\in\mathbb Z\\m\ {\rm odd}}}
+r_N(m)f(mg/2)
+\longrightarrow C_B(p).
+$$
+
+Here both signs of $m$ are counted, because the Gram counts oriented matrix units. This accounts for the factor two in the positive-odd expression for $C_B$, in contrast to the unordered-pair expression for $C_{\rm loss}$. Multiplying by $\alpha_N=s^N$ proves the composed asymptotic. $\square$
+
+**推论 7.5 (A positive modular gap does not give effect-level stability).** Even for the single fixed pair $(R_\lambda,\psi)$ above, there is no function $r(\varepsilon)\to0$ as $\varepsilon\downarrow0$ that bounds the distance of every effect of a finite projective experiment to $\mathcal E_\psi$ by $r(\bar\delta)$ using its positive total weighted Araki loss $\bar\delta$. The same assertion holds with distance to the full centralizer in place of $\mathcal E_\psi$.
+
+*Proof.* Propositions 7.2--7.3 give $\bar\delta_N>0$ and $\bar\delta_N\to0$, while Proposition 7.1 gives distance exactly $1/2$ for both effects at every odd $N$. The factor, reference and modular gap $g$ are fixed, so allowing $r$ to depend on this fixed pair or on $g$ does not remove the contradiction. $\square$
+
+The distinction from Proposition 6.1 is operationally explicit. There the selected nonzero modular frequency tends to zero and the posterior discrimination error tends to zero. Here the full modular gap is fixed, the symmetric embedding and the multiplier $f(L/2)$ suppress the large-frequency contributions, and the posterior advantage is $s^N/2\to0$. The original PVM is already Helstrom optimal for every $N$. Thus the example establishes structural separation of the effects while its posterior experiment becomes indistinguishable; it does not assert a persistent positive decision advantage in this fixed-gap sequence. Both asymptotic coefficients above concern fixed $p>1/2$; no uniformity as $p\downarrow1/2$ is asserted.
+
+### Sources, provenance, and verification for §7
+
+**文献表态。** Propositions 7.1--7.4 and Corollary 7.5 are `repo-derived`: they are proved here from the product Powers reference in §4, the posterior and recovery identities of Theorem 1.1, the zero-loss criterion of Theorem 1.2, and the arbitrary-POVM classification of Theorem 5.2. The orthogonality method extends Proposition 6.1. The source baseline is `docs/develop/theory/ContextualSpacetimeQuantum/PETZ_PROJECTIVE_RECOVERY_ARAKI_CURVATURE.md` at merged Theory commit `d65038eee8474b3acb0fa04e6a74c0d5fc713f60`. No new literature priority claim is made for this construction.
+
+**产地。** The mathematical input is the supplied `proof-high-frequency.txt`, SHA-256 `740f1b8544e14d7607c616e2b2f34dbdd0f2e75a8ee9ff4f763cc6acea3eb53f`. Its independent review is `high-frequency-review/audit.txt`, dated 2026-12-04, with verdict PASS and no correction required. This Codex drafting step used the `theory-volume-template` writing and append instructions to organize that proof as §7, read the pinned baseline locally, and matched the proof hash to the audited input. The supplied independent review was already complete before this drafting step. The evidence consists of one supplied independent PASS; no additional review seats or independence between model families is asserted.
+
+**核验边界。** The supplied audit reports ten exact rational posterior/block checks, twelve dense-matrix experiments checking entropy, Helstrom laws, finite-centralizer controls and normalized $A/B/BA$ eigenvalues, independent quadrature of the modular multiplier, and high-precision checks of both asymptotic constants with summable-tail bounds. Those computations are attributed to that audit and were not rerun for this draft. The full-factor centralizer statement and the asymptotic limits follow from the proofs above, rather than from finite sampling. This section supplies ordinary mathematical proofs; no Lean-kernel verification is claimed.
+
+## 追加锚（本行以下为增补区）
