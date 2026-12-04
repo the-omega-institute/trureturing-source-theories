@@ -1021,3 +1021,198 @@ The independent terminal SSHX [approval](../next-petz-whole-classical-environmen
 The publication agent typeset this append and used the canonical writing and ingestion skills; it did not run a new mathematical delegation or claim Lean validation, frozen coverage or official formal acceptance. The theorem has one fixed common two-sided reference chart and classical physical labels; it supplies no quantitative conclusion outside that chart or for coherence between those labels. The chart-free equal-$P$ draft and the dyadic downstream result are outside this increment. Existence of strict excess and the unrestricted ordinary Petz constant remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 296. Chart-free compression at equal original retained states
+
+This append removes the common reference chart for a specific class: the original retained qubit marginals are equal, and the actual source and reference preserve one physical classical environment basis. It reuses the signed partition and actual decoder of [§§292–293, #405](https://github.com/the-omega-institute/trureturing-source-theories/blob/8ca5b9c4597f572e9af25f129f6478008100bfdf/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md#292-a-signed-partition-of-bounded-size-including-large-traces), with the new entropy budgets and near-pure sector proved below. Numbering and all preceding bytes remain unchanged. All logarithms are natural and trace norms are unhalved.
+
+**Theorem 296.1 (Equal-retained classical environments without a chart).** Let $R=\mathbb C^2$ and let a finite physical classical environment have arbitrary original labels $j$. Suppose $\rho,\sigma$ are density matrices preserving those labels, their original retained marginals satisfy $P=\operatorname{Tr}_K\rho=\operatorname{Tr}_K\sigma=Q$, and
+
+$$
+0\le\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(\rho\Vert\sigma)\le D_*<\infty.
+\tag{296.1}
+$$
+
+For every $a_*>0$ there is a deterministic grouping $g$ of the original labels, with at most $N(a_*,D_*)<\infty$ output labels, whose ordinary completed reference Petz decoder $\mathcal D_{\sigma,g}$ obeys
+
+$$
+\begin{aligned}
+\|\rho-\mathcal D_{\sigma,g}(\rho_g)\|_1&\le a_*\sqrt\Delta,\\
+\mathcal D_{\sigma,g}(\sigma_g)&=\sigma,\qquad
+\mathcal D_{\sigma,g}(Y_g)=Y=\sigma,\\
+\operatorname{Tr}_{K_g}\rho_g&=P=Q=\operatorname{Tr}_{K_g}\sigma_g,\qquad
+0\le\Delta_g\le\Delta.
+\end{aligned}
+\tag{296.2}
+$$
+
+Here $Y,Y_g$ are the actual ordinary retained-trace Petz benchmarks; $\Delta_g=D(\rho_g\Vert\sigma_g)-D(P\Vert Q)$. The count has no dependence on the original finite label count, positive label weights, either retained spectrum, conditional spectral floors or eigenbases. Reference conditionals may have arbitrary rank-one or rank-two supports, including different supported lines; source blocks may have ranks zero, one or two subject only to finite relative entropy. Neither simultaneous diagonalization of the retained blocks nor a product reference chart is assumed. The common retained state itself may have rank one.
+
+Delete reference-zero labels, whose source blocks are also zero by finite entropy. Write
+
+$$
+\sigma=\bigoplus_jw_jT_j,\qquad
+\rho=\bigoplus_jw_js_jU_j,\qquad
+w_j>0,\quad p_j=w_js_j,\quad\sum_jw_j=\sum_jp_j=1,
+\tag{296.3}
+$$
+
+where $T_j,U_j$ are qubit densities, $s_j\ge0$, and $\operatorname{supp}U_j\subseteq\operatorname{supp}T_j$ at positive source mass. Set $U_j=T_j$ when $s_j=0$. Equal retained states do not require $p=w$ or equality of the individual conditionals. Supported inverses in the actual benchmark give $Y=\sigma$ and $\Phi(T_j)=T_j$.
+
+## 297. The sharp conditional qubit modulus at a pure boundary
+
+**Lemma 297.1 (Uniform near-pure modulus, sharp constant four).** For $T_q=\operatorname{diag}(1-q,q)$, $0<q<1/2$, uniformly over all qubit densities $U$, including noncommuting $U$,
+
+$$
+\|U-T_q\|_1^2\le\frac{4+o(1)}{\log(1/q)}D(U\Vert T_q),\qquad
+\lim_{q\downarrow0}\log(1/q)\sup_{U\ne T_q}
+\frac{\|U-T_q\|_1^2}{D(U\Vert T_q)}=4.
+\tag{297.1}
+$$
+
+The explicit upper bound $5D(U\Vert T_q)/\log(1/q)$ holds when $\log(1/q)\ge100$. At $q=0$, finite relative entropy forces $U=T_0$.
+
+*Proof.* Write $U=\left(\begin{smallmatrix}1-r&z\\\bar z&r\end{smallmatrix}\right)$, $c=|z|^2\le r(1-r)$, $L=\log(1/q)$ and $R=e^{-\sqrt L}$. The exact squared norm is $4[(r-q)^2+c]$. If $r\ge R$, dephasing and $h(r)\le r(\log(1/r)+1)$, with $h$ binary entropy, give
+
+$$
+D(U\Vert T_q)\ge r(L-\sqrt L-1),\qquad
+\|U-T_q\|_1^2\le4(r+q^2).
+\tag{297.2}
+$$
+
+The ratio in (297.1) is therefore at most $4(1+q^2/R)L/(L-\sqrt L-1)=4+o(1)$ in this sector, including pure opposite states and $r=R$.
+
+For $r<R$, take $q<R<1/2$. Let $u_-=(1-\sqrt{(1-2r)^2+4c})/2$. The exact dephasing identity and rationalization yield
+
+$$
+\begin{aligned}
+D(U\Vert T_q)&=D_{\rm cl}(r\Vert q)+h(r)-h(u_-),\\
+r-u_-&=\frac{2c}{\sqrt{(1-2r)^2+4c}+1-2r}\ge c,\\
+h(r)-h(u_-)&\ge c\log\frac{1-r}{r},\qquad
+D_{\rm cl}(r\Vert q)\ge\frac{(r-q)^2}{2R}.
+\end{aligned}
+\tag{297.3}
+$$
+
+The coherence statements are used for $r>0$; for $r=0$, $c=0$ and only the classical bound is needed. Allocate the fraction $\theta=2RL<1$ of $D_{\rm cl}$ to $L(r-q)^2$. If $r\le q$, coherence alone supplies coefficient $L+\log(1-R)$ for $c$. If $q<r<R$, put $A=L+\log r>0$. The lower bound $D_{\rm cl}\ge r(A-1)$ follows by bounding $h(r)$. For $A\le1$, coherence supplies $L-1+\log(1-R)$. For $A>1$, the remaining classical entropy and coherence supply at least
+
+$$
+(1-\theta)D_{\rm cl}+h(r)-h(u_-)
+\ge c[L-1+\log(1-R)-2RL^2].
+\tag{297.4}
+$$
+
+Indeed $c\le r$ and $A\le L$; the allocated portions of classical entropy are disjoint. Put $\beta(L)=L-1+\log(1-R)-2RL^2=L-1-o(1)$. Thus $D\ge\beta(L)[(r-q)^2+c]$ uniformly throughout the low-$r$ sector. For $L\ge100$, the high-sector coefficient is below $5$ since $L-\sqrt L-1\ge.89L$ and $q^2/R<.01$. Also $2RL^2<1$ decreases thereafter, $R<1/20000$, and $\beta(L)>.97L$, proving the explicit bound. Finally $U=\operatorname{diag}(0,1)$ has $D=L$ and norm squared $4(1-q)^2$, proving sharpness. Finite support proves the exact $q=0$ endpoint. $\square$
+
+## 298. Physical entropy budgets and signed partitions without a chart
+
+**Lemma 298.1 (Actual-weight budgets and every restricted refinement).** Put $S_j=s_jU_j$, $F_j=S_j-T_j$, and $M_j=\max(1,s_j)$. Then
+
+$$
+\begin{aligned}
+\Delta&=D(p\Vert w)+\sum_jp_jD(U_j\Vert T_j),\\
+\sum_jw_j\frac{\|F_j\|_1^2}{M_j}&\le4\Delta,\qquad
+\sum_jw_j\frac{|s_j-1|^2}{M_j}\le2D(p\Vert w),\qquad
+\sum_jw_j\|F_j\|_1\le\sqrt{8\Delta}.
+\end{aligned}
+\tag{298.1}
+$$
+
+For either $X_j=F_j$ in real dimension $m=4$ or $X_j=s_j-1$ in dimension $m=1$, and every $\eta>0$, a partition of size at most $N_m(\eta,D_*)$ has total error to representatives at most $\eta\sqrt\Delta$. Every restriction to any subset of labels and every further refinement has error to its actual weighted cell means at most $2\eta\sqrt\Delta$, using the original weights.
+
+*Proof.* For $h_0(s)=s\log s-s+1$, integration of $h_0''(s)=1/s$ gives $(s-1)^2/\max(1,s)\le2h_0(s)$, including $s=0$. Decompose $F_j=(s_j-1)T_j+s_j(U_j-T_j)$, use the squared triangle inequality and natural-log Pinsker $\|U-T\|_1^2\le2D(U\Vert T)$, and sum. Cauchy–Schwarz uses $\sum w_jM_j\le2$.
+
+The signed-tail construction is §292 with quadratic constant $4$, now using the stronger exact scalar budget $D(p\Vert w)\le\Delta$. For completeness, for $D_*>0$ choose
+
+$$
+\begin{aligned}
+\delta_0&=\min\{D_*,(\eta/96)^2\},\\
+\Lambda&=\max\{3,\exp(1+12D_*/(\eta\sqrt{\delta_0}))\},\\
+M&=\max\{1,16\Lambda/\eta\},\qquad
+N_m(\eta,D_*)=1+\left\lceil(1+4M/\eta)^m\right\rceil.
+\end{aligned}
+\tag{298.2}
+$$
+
+Writing $x_j=\|X_j\|$, on $s_j>\Lambda$ one has $s_j/2\le x_j\le3s_j/2$. The quadratic budget gives tail at most $24\Delta$; independently $h_0(s)\ge(\log\Lambda-1)(s-1)$ gives tail at most $3\Delta/(\log\Lambda-1)$. Use the former below $\delta_0$ and the latter above it: the trace tail costs at most $\eta\sqrt\Delta/4$. On $s_j\le\Lambda$, the tail $x_j>M\sqrt\Delta$ costs at most $(4\Lambda/M)\sqrt\Delta\le\eta\sqrt\Delta/4$. Assign zero to their union and cover the remaining $X_j/\sqrt\Delta$ ball by radius-$\eta/2$ balls. Volume packing gives (298.2) and total representative error at most $\eta\sqrt\Delta$.
+
+For each restricted refined cell $b$, retain its parent's representative $Z$ and use the actual mean $\bar X_b=\sum_{j\in b}w_jX_j/w_b$. Then $\sum_{j\in b}w_j\|X_j-\bar X_b\|\le2\sum_{j\in b}w_j\|X_j-Z\|$. Summing proves the stated quantifiers without renormalizing the selected subset's weights. $\square$
+
+## 299. Two sectors with the actual supported reference decoder
+
+**Proposition 299.1 (Physical two-sector certificate and whole output count).** Theorem 296.1 holds with the choices and count below.
+
+*Proof.* For a genuine group $b$, put $w_b=\sum_{j\in b}w_j$, $\lambda_j=w_j/w_b$, $T_b=\sum\lambda_jT_j$, $S_b=\sum\lambda_jS_j$ and $K_j=\sqrt{T_j}T_b^{-1/2}$ on the actual support. Positivity gives $\operatorname{supp}T_j\subseteq\operatorname{supp}T_b$ and $\operatorname{supp}S_b\subseteq\operatorname{supp}T_b$. The physical branches from §293 are precisely $\sqrt{\lambda_j}K_j$, and
+
+$$
+\sum_{j\in b}\lambda_jK_j^*K_j=\Pi_b,\qquad
+K_jT_bK_j^*=T_j.
+\tag{299.1}
+$$
+
+A fixed-state reset on the support complement completes them to a CPTP decoder and vanishes on the present inputs. This proves exact reference and benchmark return even for different rank-one conditional supports.
+
+Separate near labels $q_j=\lambda_{\min}(T_j)\le\delta$ from regular labels. With $L_0=\log(1/\delta)\ge100$, Lemma 297.1 and weighted Cauchy–Schwarz give, for $G_j=s_j(U_j-T_j)$,
+
+$$
+\sum_{\rm near}w_j\|G_j\|_1
+\le\sqrt{(5/L_0)\Delta}.
+\tag{299.2}
+$$
+
+At $q_j=0$, finite entropy makes the positive-mass difference zero; $s_j=0$ gives $G_j=0$ directly. Apply only the scalar signed partition to near labels. For $s_b=\sum\lambda_js_j$, set $E_j=(s_j-s_b)T_j+G_j$ and $H_b=\sum\lambda_jE_j=S_b-s_bT_b$. Exactly
+
+$$
+S_j-K_jS_bK_j^*=E_j-K_jH_bK_j^*,\qquad
+\sum_{j\in b}\lambda_j\|K_jH_bK_j^*\|_1\le\|H_b\|_1.
+\tag{299.3}
+$$
+
+The second inequality is contraction of the full supported branching map on Hermitian inputs. It does not require individual branches to contract. Thus the total near error is at most $[4\eta_s+2\sqrt{5/L_0}]\sqrt\Delta$.
+
+For regular labels $T_j>\delta I$, intersect the signed $F$ partition with an absolute operator-net partition of reference diameter $r$. Then $T_b\ge\delta I$ and $-dT_b\preceq T_j-T_b\preceq dT_b$ for $d=r/\delta\le1/2$. The actual Sylvester-factor estimate (293.4), with these actual $T_j,T_b$, gives
+
+$$
+\|K_j-I\|\le2d,\qquad
+\|\bar F_b-K_j\bar F_bK_j^*\|_1
+\le(2+2d)(2d)\|\bar F_b\|_1.
+\tag{299.4}
+$$
+
+Keep the generally nonzero actual mean $\bar F_b=\sum\lambda_jF_j$. Since $\Phi(T)=T$ is affine, the Jensen term in (293.3) is zero and its remaining identity is exactly
+
+$$
+S_j-K_jS_bK_j^*=(F_j-\bar F_b)+(\bar F_b-K_j\bar F_bK_j^*).
+\tag{299.5}
+$$
+
+Lemma 298.1 and $\sum_{\rm regular}w_b\|\bar F_b\|_1\le\sqrt{8\Delta}$ bound the regular error by $[2\eta_F+\sqrt8(2+2d)(2d)]\sqrt\Delta$. No zero-cell-mean or aligned-support assumption enters.
+
+For $a=a_*>0$ choose
+
+$$
+\eta_s=a/16,\quad\eta_F=a/8,\quad
+L_0=\max\{100,320/a^2\},\quad\delta=e^{-L_0},\quad
+d=\min\{1/2,a/(24\sqrt8)\},\quad r=\delta d.
+\tag{299.6}
+$$
+
+Each of the four contributions $4\eta_s$, $2\sqrt{5/L_0}$, $2\eta_F$ and $\sqrt8(2+2d)(2d)$ is at most $a/4$. The total actual unhalved source error is therefore at most $a\sqrt\Delta$. A diameter-$r$ reference net in the real four-dimensional operator-norm unit ball has at most $\lceil(1+4/r)^4\rceil$ cells, so a sufficient whole output count is
+
+$$
+N\le N_1(\eta_s,D_*)+
+N_4(\eta_F,D_*)\left\lceil(1+4/r)^4\right\rceil.
+\tag{299.7}
+$$
+
+Grouping preserves both original marginals. Data processing gives $0\le\Delta_g\le\Delta$. If $\Delta=0$, then $\rho=\sigma$ and one cell decodes both exactly; this handles $D_*=0$ without the positive-loss parameters. If common $Q$ has rank one, positivity forces every $T_j=Q$ and every positive-source $U_j=Q$; the scalar partition alone applies. These arguments establish all support and endpoint cases in Theorem 296.1. $\square$
+
+## 300. Provenance, independent evidence and the equal-retained boundary
+
+This is repo-derived analytic mathematics supplied by the requesting research line, with the original [source](../petz-chart-free-equal-retained-20261204/chart-free-equal-retained.txt) preserved verbatim. The complete independent terminal SSHX [proof](../petz-chart-free-equal-retained-20261204/independent/audit.txt) and [approval](../petz-chart-free-equal-retained-20261204/independent/result.json), attempt `8efe6cd301373ecbd85d4a37/attempt-1`, verify the theorem, sharp constant, arbitrary physical supports, signed restriction/refinement quantifiers and actual regular-cell conjugation. The exact [checker source](../petz-chart-free-equal-retained-20261204/independent/audit_checks.py), [original results](../petz-chart-free-equal-retained-20261204/independent/checks.json) and [check output](../petz-chart-free-equal-retained-20261204/independent/checks.stdout.log) are preserved. The [portable replay](../petz-chart-free-equal-retained-20261204/check.py) invokes those unchanged mathematical functions and verifies the pinned inputs. Its exact symbolic identities and finite/high-precision diagnostics corroborate the proof, rather than replacing its uniform estimates.
+
+The independent [Pro audit](../petz-chart-free-equal-retained-20261204/oracle-chart-free-audit.txt) directly verifies the sharp local modulus and near-support argument, while explicitly leaving the inherited signed partition and regular-cell estimates conditional. The complete SSHX proof closes those two obligations using the published [#405](https://github.com/the-omega-institute/trureturing-source-theories/pull/405) inputs, without extending their chart-dependent entropy budget outside its hypotheses. Authorship and the differing review scopes are preserved. The companion manifest pins all source and inherited bytes. The publication agent typeset this append and replayed the supplied checks; no new mathematical agent, Lean verification, frozen coverage or official formal acceptance is asserted.
+
+The equality $P=Q$ is essential to this proof's quantifier: it supplies $\Delta=D(\rho\Vert\sigma)$ and the affine benchmark $\Phi(T)=T$. For unequal retained states the available joint-entropy budget is $\Delta+D(P\Vert Q)$ and the Jensen drift generally returns. The genuinely scalar but unequal-retained problem remains out of scope, as do coherent environments, retained dimension above two and many-copy recovery claims. The preserved [shape-obstruction note](../petz-chart-free-equal-retained-20261204/chart-free-shape-obstruction.txt) concerns a particular unequal-population drift criterion; it is not a disproof of that broader compression problem. This equal-retained class also supplies no score-above-six seed: Pinsker bounds $\|\rho-\sigma\|_1^2/\Delta\le2$ at positive loss.
+
+## 追加锚（本行以下为增补区）

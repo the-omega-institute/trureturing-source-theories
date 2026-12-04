@@ -1,0 +1,84 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "receipt_kind": "terminal_sshx",
+    "summary": "The chart-free equal-retained compression theorem and sharp near-pure qubit constant four are verified; both inherited proof obligations close with actual physical weights, supported Petz branches and actual cell means.",
+    "verified_scope": {
+      "retained_system": "qubit, including common rank-one retained state",
+      "retained_marginals": "original P=Q",
+      "environment": "arbitrary finite common physical classical basis",
+      "reference_blocks": "arbitrary conditional rank-one or rank-two supports and eigenbases; no common spectral floor or product chart",
+      "source_blocks": "arbitrary supported positive blocks, including ranks zero, one and two",
+      "loss": "0 <= Delta=D(rho||sigma) <= D_* < infinity",
+      "conclusion": "For every a_*>0 a deterministic grouping has unhalved actual completed ordinary-Petz source error <=a_*sqrt(Delta), exact reference/benchmark return, unchanged retained marginals, true 0<=Delta_T<=Delta, and whole output count depending only on a_*,D_*."
+    },
+    "near_pure_modulus": {
+      "asymptotic": "lim_(q downarrow 0) log(1/q) sup_(U!=T) ||U-T||_1^2/D(U||T)=4",
+      "sharp_constant": 4,
+      "explicit_bound": "||U-T||_1^2 <=5 D(U||T)/log(1/q) for log(1/q)>=100",
+      "endpoint_q_zero": "finite entropy forces U=T",
+      "noncommuting_conditionals": true
+    },
+    "inherited_steps": {
+      "signed_partition": "Verified by explicit quadratic/Gibbs tails, finite signed nets, and the factor-two representative-to-actual-mean inequality for all subsets and refinements.",
+      "actual_regular_conjugation": "Verified for K_j=sqrt(T_j)T_b^(-1/2), with actual lambda_j, nonzero Fbar_b retained, ||K_j-I||<=2d and conjugation <=(2+2d)(2d)||Fbar_b||_1.",
+      "near_supported_branches": "Supported completeness and exact branch transport hold for different rank-one supports; full branching contracts Hermitian residual trace norm."
+    },
+    "explicit_parameters": {
+      "a": "a_*",
+      "eta_s": "a/16",
+      "eta_F": "a/8",
+      "delta": "exp(-max(100,320/a^2))",
+      "d": "min(1/2,a/(24sqrt(8)))",
+      "r": "delta*d",
+      "partition_definition": "For m=1 or 4 and eta>0, delta_0=min(D_*,(eta/96)^2), Lambda=max(3,exp(1+12D_*/(eta*sqrt(delta_0)))), M=max(1,16Lambda/eta), N_m=1+(1+4M/eta)^m.",
+      "output_count": "N_1(eta_s,D_*)+N_4(eta_F,D_*)*(1+4/r)^4; use one cell when Delta=0.",
+      "error_coefficient": "4eta_s+2sqrt(5/log(1/delta))+2eta_F+sqrt(8)*(2+2d)*(2d) <=a"
+    },
+    "gap_within_stated_scope": null,
+    "remaining_original_unrestricted_gap": {
+      "unequal_retained_marginals": "The entropy budget then equals Delta+D(P||Q), not Delta; Phi(T) is generally nonlinear and its Jensen drift no longer vanishes. No chart-free replacement for those steps is supplied here.",
+      "coherent_environments": "Compression beyond a common physical classical basis is not proved.",
+      "other_nonclaims": [
+        "No retained dimension above two",
+        "No many-copy recoverability consequence from one-copy trace error",
+        "No score-above-six seed or sharp unrestricted C(2) certificate"
+      ],
+      "status": "outside the approved theorem; neither solved nor disproved by this audit"
+    },
+    "verification": {
+      "command": "python3 -B audit_checks.py > checks.stdout.log 2>&1",
+      "exit_code": 0,
+      "status": "PASS",
+      "formal_verification": false,
+      "local_entropy_cases": 570,
+      "physical_partition_cases": 1827,
+      "zero_loss_partition_cases": 203,
+      "signed_subset_refinement_cases": 124,
+      "actual_root_conjugation_cases": 30,
+      "high_precision_near_groupings": 3,
+      "maximum_precision_decimal_digits": 794,
+      "exact_supported_symbolic_identities": "PASS",
+      "zero_small_loss_and_rank_one_endpoints": "PASS",
+      "shared_source_hashes_unchanged": true
+    },
+    "artifacts": {
+      "audit.txt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/chart-free-review/consensus-rnd/sshx/8efe6cd301373ecbd85d4a37/attempt-1/audit.txt",
+      "audit_checks.py": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/chart-free-review/consensus-rnd/sshx/8efe6cd301373ecbd85d4a37/attempt-1/audit_checks.py",
+      "checks.json": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/chart-free-review/consensus-rnd/sshx/8efe6cd301373ecbd85d4a37/attempt-1/checks.json",
+      "checks.stdout.log": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/chart-free-review/consensus-rnd/sshx/8efe6cd301373ecbd85d4a37/attempt-1/checks.stdout.log"
+    },
+    "constraints_observed": {
+      "writes": "this attempt directory only",
+      "shared_sources": "read-only",
+      "git": false,
+      "external_mutation": false,
+      "lean": false,
+      "worktree": false,
+      "further_workers": false
+    },
+    "cleanup": "No worktree, build, download or disposable staging was created; checker exited. Requested audit and replay evidence retained in this attempt directory."
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/chart-free-review/consensus-rnd/sshx/8efe6cd301373ecbd85d4a37/attempt-1/audit.txt"
+}

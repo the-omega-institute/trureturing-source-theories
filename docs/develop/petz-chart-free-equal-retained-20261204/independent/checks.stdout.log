@@ -1,0 +1,9 @@
+local_entropy PASS
+exact_algebra PASS
+regular_root_conjugation PASS
+physical_partitions PASS
+signed_partition PASS
+near_cells PASS
+high_precision_near_grouping PASS
+zero_and_small_loss PASS
+{"status": "PASS", "artifact": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/chart-free-review/consensus-rnd/sshx/8efe6cd301373ecbd85d4a37/attempt-1/checks.json"}

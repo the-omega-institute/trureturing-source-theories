@@ -1,0 +1,66 @@
+{
+  "kind": "analytic-source-and-independent-evidence",
+  "independent_attempt": "8efe6cd301373ecbd85d4a37/attempt-1",
+  "published_input_commit": "8ca5b9c4597f572e9af25f129f6478008100bfdf",
+  "published_input_pr": 405,
+  "files": {
+    "chart-free-equal-retained.txt": {
+      "bytes": 5545,
+      "sha256": "052563874730b51fd0d66ca2f93984789136c41800fe202678a09757138ff4a3"
+    },
+    "oracle-chart-free-audit.txt": {
+      "bytes": 8651,
+      "sha256": "6f5bd8d7ea16b2d5154a129bf845d73e418d165ef063241912fdc53e9936e7c2"
+    },
+    "chart-free-shape-obstruction.txt": {
+      "bytes": 3695,
+      "sha256": "4d6e944c5895df7182a4f747adaa89986a458d2aa6f7c6f7b745f6160bc4c400"
+    },
+    "independent/audit.txt": {
+      "bytes": 17544,
+      "sha256": "6fcb84851d55af7378f578df6b92106ff27251e3ed8b82ec54f4e086f8c11fc2"
+    },
+    "independent/result.json": {
+      "bytes": 5542,
+      "sha256": "505a6198cc5a44972c8bf7106ceab5708256a7cd6f0a84a6cbccdd3c1465db5e"
+    },
+    "independent/checks.stdout.log": {
+      "bytes": 425,
+      "sha256": "c11c00f6c2d4e5751812b5a2125340e34de6c5f80edb98732ae3ca93258f4f13"
+    },
+    "independent/checks.json": {
+      "bytes": 13785,
+      "sha256": "8cc15544bf303addbacec567e70c81e3f49e9fa2a48bde86a315e9a5a2f9cba9"
+    },
+    "independent/audit_checks.py": {
+      "bytes": 25591,
+      "sha256": "9df7bd704bd02fa755025ad789d87646610e00d1ca69d96d27400f5a2226e9bf"
+    },
+    "check.py": {
+      "bytes": 2683,
+      "sha256": "6f73ae98d3088f9f4ac65733d54322f99ce077dd4cacdbde2246fb22cc12a082"
+    }
+  },
+  "source_map": {
+    "chart-free-equal-retained.txt": "chart-free-equal-retained.txt",
+    "classical-environment-compression.txt": "../next-petz-whole-classical-environment-20261204/classical-environment-compression.txt",
+    "classical-environment-proof-details.txt": "../next-petz-whole-classical-environment-20261204/classical-environment-proof-details.txt",
+    "classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/audit.txt": "../next-petz-whole-classical-environment-20261204/independent/audit.txt",
+    "oracle-chart-free-audit.txt": "oracle-chart-free-audit.txt",
+    "chart-free-shape-obstruction.txt": "chart-free-shape-obstruction.txt"
+  },
+  "source_sha256": {
+    "chart-free-equal-retained.txt": "052563874730b51fd0d66ca2f93984789136c41800fe202678a09757138ff4a3",
+    "classical-environment-compression.txt": "cc62c9086a7fa5a6da073da066b0201b3780b8e7fbb2c128b1c55860a1b6d829",
+    "classical-environment-proof-details.txt": "dd0a045e4dd81edabff7f5918b94e2cf028f334241efced0d4bc492f073aa796",
+    "classical-review/consensus-rnd/sshx/9c6081cab100e1ad5c0927cf/attempt-1/audit.txt": "b54221c89fd477e9c1045779f4df0fa6cb3928df6975a2a3668f18a1f34f264c",
+    "oracle-chart-free-audit.txt": "6f5bd8d7ea16b2d5154a129bf845d73e418d165ef063241912fdc53e9936e7c2",
+    "chart-free-shape-obstruction.txt": "4d6e944c5895df7182a4f747adaa89986a458d2aa6f7c6f7b745f6160bc4c400"
+  },
+  "review_scope": {
+    "sshx": "complete theorem and sharp modulus; both inherited obligations closed",
+    "Pro": "local modulus and support verified; inherited signed partition and regular-cell estimates conditional"
+  },
+  "replay": "check.py imports original audit_checks.py without changing its mathematical functions; original main is separately replayed in temporary original relative source layout",
+  "formal_verification": false
+}

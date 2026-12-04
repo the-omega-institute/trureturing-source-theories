@@ -1,0 +1,33 @@
+**Theorem 296.1 (Equal-retained classical environments without a chart).** Let $R=\mathbb C^2$ and let a finite physical classical environment have arbitrary original labels $j$. Suppose $\rho,\sigma$ are density matrices preserving those labels, their original retained marginals satisfy $P=\operatorname{Tr}_K\rho=\operatorname{Tr}_K\sigma=Q$, and
+
+$$
+0\le\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(\rho\Vert\sigma)\le D_*<\infty.
+\tag{296.1}
+$$
+
+For every $a_*>0$ there is a deterministic grouping $g$ of the original labels, with at most $N(a_*,D_*)<\infty$ output labels, whose ordinary completed reference Petz decoder $\mathcal D_{\sigma,g}$ obeys
+
+$$
+\begin{aligned}
+\|\rho-\mathcal D_{\sigma,g}(\rho_g)\|_1&\le a_*\sqrt\Delta,\\
+\mathcal D_{\sigma,g}(\sigma_g)&=\sigma,\qquad
+\mathcal D_{\sigma,g}(Y_g)=Y=\sigma,\\
+\operatorname{Tr}_{K_g}\rho_g&=P=Q=\operatorname{Tr}_{K_g}\sigma_g,\qquad
+0\le\Delta_g\le\Delta.
+\end{aligned}
+\tag{296.2}
+$$
+
+Here $Y,Y_g$ are the actual ordinary retained-trace Petz benchmarks; $\Delta_g=D(\rho_g\Vert\sigma_g)-D(P\Vert Q)$. The count has no dependence on the original finite label count, positive label weights, either retained spectrum, conditional spectral floors or eigenbases. Reference conditionals may have arbitrary rank-one or rank-two supports, including different supported lines; source blocks may have ranks zero, one or two subject only to finite relative entropy. Neither simultaneous diagonalization of the retained blocks nor a product reference chart is assumed. The common retained state itself may have rank one.
+
+Delete reference-zero labels, whose source blocks are also zero by finite entropy. Write
+
+$$
+\sigma=\bigoplus_jw_jT_j,\qquad
+\rho=\bigoplus_jw_js_jU_j,\qquad
+w_j>0,\quad p_j=w_js_j,\quad\sum_jw_j=\sum_jp_j=1,
+\tag{296.3}
+$$
+
+where $T_j,U_j$ are qubit densities, $s_j\ge0$, and $\operatorname{supp}U_j\subseteq\operatorname{supp}T_j$ at positive source mass. Set $U_j=T_j$ when $s_j=0$. Equal retained states do not require $p=w$ or equality of the individual conditionals. Supported inverses in the actual benchmark give $Y=\sigma$ and $\Phi(T_j)=T_j$.
+

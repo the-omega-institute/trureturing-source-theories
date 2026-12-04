@@ -1,0 +1,119 @@
+Classical environment compression for equal retained qubit marginals without a chart
+
+Suppose rho and sigma preserve a common physical environment basis
+and have the same retained qubit state P=Q. Assume D(rho||sigma)=
+Delta<=D_* is finite. For every a_*>0 a deterministic grouping of
+the original environment attains source unhalved trace error
+a_* sqrt(Delta) with its ordinary completed reference decoder and
+dimension depending only on a_*,D_*. This includes reference
+blocks of rank one, arbitrarily heterogeneous spectral floors and
+noncommuting retained blocks. Both retained marginals are preserved,
+the true loss contracts, and the decoder returns the reference
+exactly. The common original retained state is the essential
+hypothesis of this argument.
+
+Write sigma=direct sum w_j T_j with T_j densities and w_j>0
+after removing unsupported labels, and rho=direct sum w_j s_j U_j
+with U_j density whenever s_j>0. Finite loss guarantees support.
+Set p_j=w_j s_j. Since the retained pair is equal, exact block
+additivity gives
+
+ Delta = D(p||w)+sum_j p_j D(U_j||T_j).
+
+Also Phi(T_j)=T_j. For a scalar x>=0 put h(x)=x log x-x+1.
+One has (x-1)^2/max(1,x)<=2h(x) by integration of h''=1/x
+between x and 1. The unnormalized residual F_j=s_j U_j-T_j
+satisfies
+
+ sum_j w_j ||F_j||_1^2/max(1,s_j) <= 4 Delta,
+
+using F_j=(s_j-1)T_j+s_j(U_j-T_j), (a+b)^2<=2(a^2+b^2),
+the scalar inequality above and quantum Pinsker
+||U_j-T_j||_1^2<=2D(U_j||T_j). The exact trace norms
+use the natural-log Pinsker convention. In particular the
+same weighted quadratic bound holds for s_j-1.
+The signed partition argument with the quadratic and Gibbs
+tails in classical-environment-compression.txt applies to
+both F_j and s_j-1, as D(p||w)<=Delta. With arbitrary z>0 it
+gives bounded auxiliary partitions of each statistic whose
+every refinement has total weighted within-cell deviation
+from the actual cell mean at most z sqrt(Delta), after choosing
+the parameter there sufficiently small. This remains true
+if only a subset of labels is included in the cells.
+
+A sharp near-pure conditional qubit bound
+
+Let T=diag(1-q,q), 0<q<1/2, and U=[[1-r,z],[conj z,r]],
+so |z|^2<=r(1-r). Write L=log(1/q), R=exp(-sqrt(L)).
+Then, uniformly over all U, as q tends to zero,
+
+ ||U-T||_1^2 <= (4+o(1)) D(U||T)/L.
+
+The constant four is sharp, by taking U=diag(0,1).
+For r>=R, D(U||T)>=r L-h_bin(r)
+>=r(L-sqrt(L)-1), using dephasing to bound the
+von Neumann entropy by h_bin(r)<=r(log(1/r)+1).
+The exact norm squared is 4[(r-q)^2+|z|^2]
+<=4[r(1-2q)+q^2] <=4[r+q^2], proving the desired
+uniform order and constant in that sector.
+
+Now r<R. The exact dephasing identity is
+D(U||T)=D(Ber(r)||Ber(q)) + h_bin(r)-h_bin(r_-), with
+r_-=(1-sqrt((1-2r)^2+4|z|^2))/2. For r=0 the
+coherence vanishes. Otherwise r-r_- >= |z|^2, by
+the rationalized difference and positivity of U.
+Hence h_bin(r)-h_bin(r_-) >= |z|^2 log((1-r)/r).
+Let D_cl=D(Ber(r)||Ber(q)). Since r,q<=R, curvature
+gives D_cl>=(r-q)^2/(2R). Use at most 2R L of D_cl
+to pay L(r-q)^2. For r<=q the coherence term alone
+pays (L+log(1-R))|z|^2. For q<r<R put
+A=L+log r in (0,L]. The exact scalar lower bound
+D_cl>=r(A-1) follows from h_bin(r)<=r(log(1/r)+1).
+If A<=1 use the coherence term alone to pay
+(L-1+log(1-R))|z|^2. If A>1, multiply this scalar
+lower bound by 1-2RL and use r>=|z|^2. The remaining
+D_cl plus the coherence term contributes at least
+(L-1+log(1-R)-2RL^2)|z|^2. This coefficient is
+L-1-o(1) and the diagonal term was already paid.
+This proves the uniform constant. At q=0 finite
+entropy entails U=T, which handles the exact endpoint.
+
+Bounded dimension without the chart
+
+Separate labels with least eigenvalue of T_j <=delta from
+the regular ones. For the first set use only the auxiliary
+scalar partition of s_j-1. Write G_j=s_j(U_j-T_j). The
+previous bound gives sum_near w_j ||G_j||_1 <=
+epsilon(delta) sqrt(Delta) by Cauchy-Schwarz,
+with epsilon(delta) tending to zero. The sum includes all
+near labels and uses sum_j w_j s_j=1. In a near cell,
+let s_b be the actual weighted mean of s_j. The encoded
+source has block S_b=s_b T_b+sum lambda_j [
+(s_j-s_b)T_j+G_j]. Its ordinary reference branches
+sqrt(lambda_j) T_j^(1/2) T_b^(-1/2) use the supported inverse.
+T_b supports every cell member, so they map s_b T_b to
+s_b T_j in the normalized branch. The weighted error
+from the remaining Hermitian matrices is bounded by
+trace contraction on the full branches and the triangle
+inequality. It is at most twice the weighted sum of
+|s_j-s_b|+||G_j||_1. Choose delta small and then the
+signed partition accuracy small to meet the desired budget.
+
+For the regular labels group by the signed partition of F_j
+and by a finite absolute operator net for the T_j, of cell
+diameter r. Now T_b>=delta I. The same middle-term
+conjugation estimate as in classical-environment-proof-details.txt
+applies with relative d=r/delta. The ordinary benchmark
+T is affine, so the Jensen term is zero. Thus the total
+error is bounded by the signed within-cell error plus
+(2+2d)2d sum_j w_j ||F_j||_1. Cauchy-Schwarz and the
+quadratic budget bound the sum by sqrt(8 Delta). Choose
+r small in terms of delta and a_*. This proves the theorem,
+including zero loss by equality of the states. Rank one Q
+is already included by embedding the retained supported
+line into the qubit and using the near cells only.
+
+The near-pure estimate is a conditional relative-entropy
+improvement and does not assume U and T commute. The
+same family from the testing obstruction shows why the
+absolute trace conclusion alone does not control many copies.
