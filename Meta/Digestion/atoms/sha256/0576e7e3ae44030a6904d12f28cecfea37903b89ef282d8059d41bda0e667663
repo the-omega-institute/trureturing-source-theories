@@ -1,0 +1,61 @@
+### Theorem 20.1. Two-degree norm-resolvent and trace-norm heat limits
+
+Fix one graph of §1 with zero grounds. Scale every hidden edge's $c_e$ and $\rho_e$ by $\epsilon\in(0,1]$ and keep all base parameters fixed. The base graph consists of the external edges and attachments and all original vertices and is connected; every hidden-hidden edge is removed, including edges common to the twins. Let $h=N(A)$. Normalize both scalar and one-form hidden-edge fields by $u_e\mapsto\sqrt\epsilon\,u_e$ into their spaces at $\epsilon=1$, leaving base and vertex coordinates fixed. On these fixed Hilbert spaces,
+
+$$
+\begin{aligned}
+L_{0,\epsilon}&\longrightarrow L_{0,\mathrm{base}}\oplus\bigoplus_{e=1}^h D_e,\\
+L_{1,\epsilon}&\longrightarrow L_{1,\mathrm{base}}\oplus\bigoplus_{e=1}^h N_e,
+\end{aligned} \tag{20.1}
+$$
+
+in norm resolvent, with resolvent error $O_s(\sqrt\epsilon)$ at each fixed $s>0$. Here $D_e=-\nu^{-1}\partial_x^2$ has scalar Dirichlet domain and $N_e=-\nu^{-1}\partial_x^2$ has one-form Neumann domain. For each degree and each $t>0$, the normalized heat semigroups converge in trace norm. The limiting one-form kernel has dimension $\beta_1(\mathrm{base})+h=\beta_1(A)$.
+
+Proof. The normalized scalar trace constraints are $u_e(v)=\sqrt\epsilon\,u_v$ on hidden edges. In (18.1), $R_D(s)$ is constant under normalization,
+
+$$
+P_s^\epsilon=(P_s^{\mathrm{base}},\sqrt\epsilon\,P_s^{\mathrm{hidden}}),
+\qquad M_\epsilon(s)=M_{\mathrm{base}}(s)+\epsilon K_s.
+$$
+
+The base current matrix is positive definite. Its inverse changes by $O_s(\epsilon)$, so the operator formula gives the first norm-resolvent limit with error $O_s(\sqrt\epsilon)$. The trace difference is $O_s(\epsilon)$ by the determinant formula, including its $s$ derivative. The vertex response converges to $M_{\mathrm{base}}(s)^{-1}$.
+
+For the degree-one limit, define $d_0$ on the base trace domain direct sum the hidden $H^1_0(0,1)$ domains. Let $Vx$ have zero base and vertex coordinates and be the linear interpolation of $x$'s vertex coordinates along every hidden edge. This is bounded on $H_0$, $V^2=0$, and $W=\partial_xV:H_0\to H_1$ is bounded. The map $T_\epsilon=I+\sqrt\epsilon V$ bijects $\mathcal D(d_0)$ onto $\mathcal D(d_\epsilon)$, with inverse $I-\sqrt\epsilon V$, and
+
+$$
+D_\epsilon:=d_\epsilon T_\epsilon=d_0+\sqrt\epsilon W.
+$$
+
+On $X=\mathcal D(d_0)$ with norm squared $s\|x\|^2+\|d_0x\|^2$, the coercive form
+
+$$
+a_\epsilon(x,y)=s\langle T_\epsilon x,T_\epsilon y\rangle+
+\langle D_\epsilon x,D_\epsilon y\rangle
+$$
+
+differs from $a_0$ by $O_s(\sqrt\epsilon)$ in form norm and stays uniformly coercive for small $\epsilon$. For $g\in H_1$, solve $a_\epsilon(x_\epsilon,y)=\langle g,D_\epsilon y\rangle$ for all $y\in X$. Subtracting the equations and testing with $x_\epsilon-x_0$ gives
+
+$$
+\|x_\epsilon-x_0\|_X+\|D_\epsilon x_\epsilon-d_0x_0\|
+\le C_s\sqrt\epsilon\,\|g\|.
+$$
+
+Put $u_\epsilon=T_\epsilon x_\epsilon$. The variational equation implies $g-d_\epsilon u_\epsilon\in\mathcal D(d_\epsilon^*)$ with $d_\epsilon^*(g-d_\epsilon u_\epsilon)=su_\epsilon$. Thus
+
+$$
+(s+L_{1,\epsilon})^{-1}g=(g-D_\epsilon x_\epsilon)/s,
+$$
+
+which proves the second norm-resolvent limit. On a hidden edge, $D:H^1_0\subset L^2(\rho_e\,dx)\to L^2(c_e\,dx)$ has adjoint $D^*\zeta=-(c_e/\rho_e)\zeta'$ on $H^1$. Consequently $D^*D$ is Dirichlet and $DD^*$ is Neumann: its domain requires $\zeta'(0)=\zeta'(1)=0$. Each Neumann edge has one constant zero mode and positive levels $\lambda_j$. The connected base and the unchanged vertex set give the asserted kernel count at the limit and at every $\epsilon>0$.
+
+It remains to justify trace-norm convergence. The scalar resolvent is the fixed Dirichlet resolvent plus a positive correction of rank at most $|V|$. Listing only positive Dirichlet-resolvent eigenvalues, with the finite vertex zero space excluded, min-max bounds the scalar resolvent's $(j+|V|)$th decreasing eigenvalue by $C_s/j^2$, uniformly in $\epsilon$. Compact norm-resolvent convergence gives convergence of each eigenvalue; this uniform bound dominates the heat sums at every $t>0$. The resulting heat tail is bounded by the summable sequence $e^{ts}e^{-tj^2/C_s}$. Scalar heat traces therefore converge. The positive spectral pairing and the equal limiting kernel counts give degree-one heat trace convergence. Norm-resolvent convergence also gives operator-norm heat convergence by continuous functional calculus, using the continuous value zero at the zero end of the compact resolvent spectrum.
+
+For positive trace-class heat operators $T_\epsilon\to T$ in norm with convergent traces, choose a finite-rank spectral projection $P$ of $T$ with small complementary trace and put $Q=I-P$. Norm convergence controls the $P$ block, while total trace convergence makes $\operatorname{Tr}(QT_\epsilon Q)$ uniformly small. Schatten Cauchy–Schwarz gives
+
+$$
+\|PT_\epsilon Q\|_1\le
+\bigl(\operatorname{Tr}(PT_\epsilon P)\operatorname{Tr}(QT_\epsilon Q)\bigr)^{1/2}.
+$$
+
+The four block estimates prove $\|T_\epsilon-T\|_1\to0$ in both degrees. The normalized limits retain the full Hodge supertrace. Removing the hidden edges before forming the limiting operator instead discards their Dirichlet and Neumann summands. In particular for the reflection twins, (18.2) persists for every $\epsilon>0$ even as their hidden heat capacities vanish together.
+

@@ -1,0 +1,10 @@
+## 18. The exact global spectrum missing from the port data
+
+This append keeps the calibration and the actual reflection pair of §§1–4 at [the prior source revision](https://github.com/the-omega-institute/trureturing-source-theories/blob/22a421d4bdf03b9f0c782827cd828ed485f65d7e/docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md). All edges have unit length and positive physical parameters when present. Write $L_A$ for the scalar heat operator, $N(A)$ for the number of hidden edges, and
+
+$$
+\lambda_j=\pi^2j^2/\nu,\qquad
+r_\nu(s)=\sum_{j\ge1}(s+\lambda_j)^{-1},\qquad
+\Theta_\nu(t)=\sum_{j\ge1}e^{-t\lambda_j}.
+$$
+

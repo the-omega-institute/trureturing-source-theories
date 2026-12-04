@@ -937,3 +937,201 @@ At each table row and $k=6,7,8,11$, the audit used $\gamma=1/(10000z)$, $V=5/2$ 
 The retained proof and independent audit have SHA-256 digests `234c7fffd82732ae41ae55c53f3903291bc13e4fcf08cae87a6d604c58789228` and `20fdae3c456d94832cd2559c8643f70439c422c1a770b36b6a8a0e3415389dd0`, respectively. The merged prior manuscript at `747324791172976f0477cd4aef8626ff6b895821` has SHA-256 `88ec2249bcf093bcf665b0c2f2bf5aea9844471ca395d89dc13d37f2d01c0873`. The earlier proof inputs retain the attribution and digests in §§8 and 12.
 
 ## 追加锚（本行以下为增补区）
+
+## 18. The exact global spectrum missing from the port data
+
+This append keeps the calibration and the actual reflection pair of §§1–4 at [the prior source revision](https://github.com/the-omega-institute/trureturing-source-theories/blob/22a421d4bdf03b9f0c782827cd828ed485f65d7e/docs/develop/theory/METRIC_HIDDEN_BETTI_SENSOR_AND_FREQUENCY_COUNTS.md). All edges have unit length and positive physical parameters when present. Write $L_A$ for the scalar heat operator, $N(A)$ for the number of hidden edges, and
+
+$$
+\lambda_j=\pi^2j^2/\nu,\qquad
+r_\nu(s)=\sum_{j\ge1}(s+\lambda_j)^{-1},\qquad
+\Theta_\nu(t)=\sum_{j\ge1}e^{-t\lambda_j}.
+$$
+
+### Lemma 18.1. Physical resolvent trace with dynamic vertex masses
+
+For every graph of §1 and $s>0$, let $R_D(s)$ be the direct sum of its edge Dirichlet resolvents, extended by zero on the vertex summand. Let $P_s$ send Euclidean vertex values to their edge solutions of $c_eu_e''=s\rho_eu_e$ and to the same vertex values in the physical heat Hilbert space $H_0$. Then, with the current matrix of Lemma 2.1,
+
+$$
+\begin{aligned}
+(s+L_A)^{-1}&=R_D(s)+P_sM_A(s)^{-1}P_s^*,\\
+M_A'(s)&=P_s^*P_s,\\
+\operatorname{Tr}(s+L_A)^{-1}
+&=\operatorname{Tr}R_D(s)+\frac{d}{ds}\log\det M_A(s).
+\end{aligned} \tag{18.1}
+$$
+
+The adjoints here use the physical inner product, including all vertex masses. The resolvent is trace class.
+
+Proof. Put $q_s=q+s\langle\cdot,\cdot\rangle_{H_0}$. Integration by parts gives $q_s(P_sx,P_sy)=\langle x,M_A(s)y\rangle$ and $q_s(P_sx,v)=0$ for every zero-vertex-trace form vector $v$. Every form vector decomposes uniquely as such a vector plus a harmonic extension. Solving the two variational equations gives the first identity. The derivative of $P_sx$ has zero vertex trace, so differentiating the form identity eliminates both extension derivatives and gives the second identity. In particular differentiating $sm_v$ includes exactly the vertex part of $P_s^*P_s$. The edge Dirichlet resolvents have summable $O(j^{-2})$ eigenvalues; the correction has finite rank. Finite-rank trace cyclicity and differentiation of the positive determinant give the last identity. These arguments take place at $s>0$, without excluding coincident edge Dirichlet levels.
+
+### Theorem 18.2. All-spectral multiplicity discrepancy of the reflection twins
+
+For the actual pair $A_+,A_-$ of Lemma 4.1, including any common calibration allowed there, the scalar multiplicity functions satisfy, at every real $\lambda$,
+
+$$
+\begin{aligned}
+m_+(\lambda)-m_-(\lambda)
+ &=3\sum_{j\ge1}\mathbf 1_{\{\lambda=\lambda_j\}},\\
+\operatorname{Tr}(s+L_+)^{-1}-\operatorname{Tr}(s+L_-)^{-1}
+ &=3r_\nu(s),\\
+\operatorname{Tr}e^{-tL_+}-\operatorname{Tr}e^{-tL_-}
+ &=3\Theta_\nu(t)\quad(t>0).
+\end{aligned} \tag{18.2}
+$$
+
+Thus the three-edge discrepancy is exactly three Dirichlet spectral towers, even at collisions with common-edge or vertex-coupled levels.
+
+Proof. The orthogonal reflection in Lemma 4.1, extended by the identity off the omitted triple, conjugates the full current matrices for every $s>0$. Their determinant derivatives in (18.1) agree. All fixed-edge Dirichlet traces cancel. Every present hidden edge has $\rho_e/c_e=\nu$, independently of its positive weight, and $N(A_+)-N(A_-)=3$. This proves the resolvent identity.
+
+Each physical heat trace is finite at positive time, since $e^{-t\lambda}\le C_{s,t}/(s+\lambda)$ for $\lambda\ge0$. Its Laplace transform is its resolvent trace by Tonelli; convergence is locally uniform at positive time. Uniqueness of the Laplace transform therefore gives the heat identity, using absolute integrability after multiplication by $e^{-st}$. To obtain multiplicities, subtract the asserted Dirichlet measure from the difference of the discrete physical spectral measures. If a coefficient were nonzero, its support would have a least point $\lambda_0$. Multiply the zero heat transform by $e^{t\lambda_0}$ and let $t\to\infty$. Summability at one fixed positive time dominates the higher terms and leaves the nonzero coefficient, a contradiction. This argument includes every pole collision.
+
+## 19. Hodge pairing and one global heat observation
+
+### Theorem 19.1. Physical Hodge index and the pair's exact Gaussian risk
+
+Assume all grounds vanish. Orient the edges and let $d:\mathcal D(q)\subset H_0\to H_1$ be the edge derivative, where $H_1=\bigoplus_e L^2((0,1),c_e\,dx)$. Its closed domain is the original continuous-temperature form domain, including the dynamic vertex coordinates. Put $L_0=d^*d=L_A$ and $L_1=dd^*$. Then
+
+$$
+\dim\ker L_0=1,\quad \dim\ker L_1=\beta_1,\quad
+\operatorname{Tr}e^{-tL_0}-\operatorname{Tr}e^{-tL_1}=1-\beta_1.
+$$
+
+All positive spectral multiplicities pair. For the reflection twins,
+
+$$
+\operatorname{Tr}e^{-tL_{1,+}}-\operatorname{Tr}e^{-tL_{1,-}}
+=3+3\Theta_\nu(t).
+$$
+
+For one observation of the scalar global heat trace of these two known candidates at any fixed $t>0$, with Gaussian noise of variance $\sigma^2>0$ and equal priors, the optimal error is
+
+$$
+\Phi\!\left(-\frac{3\Theta_\nu(t)}{2\sigma}\right).
+$$
+
+Proof. Density and closedness follow from the domain argument in Lemma 2.1 and $\|du\|_{H_1}^2=q(u)$. For an oriented edge let $n_{ev}=-1$ at its initial endpoint and $+1$ at its terminal endpoint, and set $b_v(\zeta)=\sum_{e\ni v}n_{ev}c_e\zeta_e(v)$. Integration by parts gives $\mathcal D(d^*)=\bigoplus_e H^1(0,1)$, with edge component $-(c_e/\rho_e)\zeta_e'$ and vertex component $b_v(\zeta)/m_v$. Thus $\mathcal D(dd^*)$ consists of edgewise $H^2$ fields satisfying $-(c_e/\rho_e)\zeta_e'(v)=b_v(\zeta)/m_v$ at every incidence, and its edge action is $-(c_e/\rho_e)\zeta_e''$. Incidence balance is required in $\ker d^*$, rather than in all of $\mathcal D(d^*)$. Physical connectedness gives $\ker d$ equal to the constants. Interior tests show that a vector in $\ker d^*$ is constant on each edge; independent variation of vertex values gives the oriented incidence condition $\operatorname{div}(c_e\zeta_e)=0$. Conversely these conditions annihilate the derivative pairing. Their dimension is $E-V+1$; vertex masses affect the inner product but introduce no extra incidence constraints. Polar decomposition pairs the positive spectra of $d^*d$ and $dd^*$, with multiplicities. This proves the supertrace and, by (18.2), the relative one-form trace. The scalar trace separation is $3\Theta_\nu(t)>0$. The midpoint likelihood threshold for two Gaussian means gives the displayed risk. With deterministic absolute error bound $\eta$, uniform distinction is possible exactly when $\eta<3\Theta_\nu(t)/2$; at equality the midpoint is compatible with either candidate. For the same scalar observation and common nonzero grounds the Gaussian conclusion still follows from Theorem 18.2.
+
+## 20. Normalized collapse retains Dirichlet and Neumann edges
+
+### Theorem 20.1. Two-degree norm-resolvent and trace-norm heat limits
+
+Fix one graph of §1 with zero grounds. Scale every hidden edge's $c_e$ and $\rho_e$ by $\epsilon\in(0,1]$ and keep all base parameters fixed. The base graph consists of the external edges and attachments and all original vertices and is connected; every hidden-hidden edge is removed, including edges common to the twins. Let $h=N(A)$. Normalize both scalar and one-form hidden-edge fields by $u_e\mapsto\sqrt\epsilon\,u_e$ into their spaces at $\epsilon=1$, leaving base and vertex coordinates fixed. On these fixed Hilbert spaces,
+
+$$
+\begin{aligned}
+L_{0,\epsilon}&\longrightarrow L_{0,\mathrm{base}}\oplus\bigoplus_{e=1}^h D_e,\\
+L_{1,\epsilon}&\longrightarrow L_{1,\mathrm{base}}\oplus\bigoplus_{e=1}^h N_e,
+\end{aligned} \tag{20.1}
+$$
+
+in norm resolvent, with resolvent error $O_s(\sqrt\epsilon)$ at each fixed $s>0$. Here $D_e=-\nu^{-1}\partial_x^2$ has scalar Dirichlet domain and $N_e=-\nu^{-1}\partial_x^2$ has one-form Neumann domain. For each degree and each $t>0$, the normalized heat semigroups converge in trace norm. The limiting one-form kernel has dimension $\beta_1(\mathrm{base})+h=\beta_1(A)$.
+
+Proof. The normalized scalar trace constraints are $u_e(v)=\sqrt\epsilon\,u_v$ on hidden edges. In (18.1), $R_D(s)$ is constant under normalization,
+
+$$
+P_s^\epsilon=(P_s^{\mathrm{base}},\sqrt\epsilon\,P_s^{\mathrm{hidden}}),
+\qquad M_\epsilon(s)=M_{\mathrm{base}}(s)+\epsilon K_s.
+$$
+
+The base current matrix is positive definite. Its inverse changes by $O_s(\epsilon)$, so the operator formula gives the first norm-resolvent limit with error $O_s(\sqrt\epsilon)$. The trace difference is $O_s(\epsilon)$ by the determinant formula, including its $s$ derivative. The vertex response converges to $M_{\mathrm{base}}(s)^{-1}$.
+
+For the degree-one limit, define $d_0$ on the base trace domain direct sum the hidden $H^1_0(0,1)$ domains. Let $Vx$ have zero base and vertex coordinates and be the linear interpolation of $x$'s vertex coordinates along every hidden edge. This is bounded on $H_0$, $V^2=0$, and $W=\partial_xV:H_0\to H_1$ is bounded. The map $T_\epsilon=I+\sqrt\epsilon V$ bijects $\mathcal D(d_0)$ onto $\mathcal D(d_\epsilon)$, with inverse $I-\sqrt\epsilon V$, and
+
+$$
+D_\epsilon:=d_\epsilon T_\epsilon=d_0+\sqrt\epsilon W.
+$$
+
+On $X=\mathcal D(d_0)$ with norm squared $s\|x\|^2+\|d_0x\|^2$, the coercive form
+
+$$
+a_\epsilon(x,y)=s\langle T_\epsilon x,T_\epsilon y\rangle+
+\langle D_\epsilon x,D_\epsilon y\rangle
+$$
+
+differs from $a_0$ by $O_s(\sqrt\epsilon)$ in form norm and stays uniformly coercive for small $\epsilon$. For $g\in H_1$, solve $a_\epsilon(x_\epsilon,y)=\langle g,D_\epsilon y\rangle$ for all $y\in X$. Subtracting the equations and testing with $x_\epsilon-x_0$ gives
+
+$$
+\|x_\epsilon-x_0\|_X+\|D_\epsilon x_\epsilon-d_0x_0\|
+\le C_s\sqrt\epsilon\,\|g\|.
+$$
+
+Put $u_\epsilon=T_\epsilon x_\epsilon$. The variational equation implies $g-d_\epsilon u_\epsilon\in\mathcal D(d_\epsilon^*)$ with $d_\epsilon^*(g-d_\epsilon u_\epsilon)=su_\epsilon$. Thus
+
+$$
+(s+L_{1,\epsilon})^{-1}g=(g-D_\epsilon x_\epsilon)/s,
+$$
+
+which proves the second norm-resolvent limit. On a hidden edge, $D:H^1_0\subset L^2(\rho_e\,dx)\to L^2(c_e\,dx)$ has adjoint $D^*\zeta=-(c_e/\rho_e)\zeta'$ on $H^1$. Consequently $D^*D$ is Dirichlet and $DD^*$ is Neumann: its domain requires $\zeta'(0)=\zeta'(1)=0$. Each Neumann edge has one constant zero mode and positive levels $\lambda_j$. The connected base and the unchanged vertex set give the asserted kernel count at the limit and at every $\epsilon>0$.
+
+It remains to justify trace-norm convergence. The scalar resolvent is the fixed Dirichlet resolvent plus a positive correction of rank at most $|V|$. Listing only positive Dirichlet-resolvent eigenvalues, with the finite vertex zero space excluded, min-max bounds the scalar resolvent's $(j+|V|)$th decreasing eigenvalue by $C_s/j^2$, uniformly in $\epsilon$. Compact norm-resolvent convergence gives convergence of each eigenvalue; this uniform bound dominates the heat sums at every $t>0$. The resulting heat tail is bounded by the summable sequence $e^{ts}e^{-tj^2/C_s}$. Scalar heat traces therefore converge. The positive spectral pairing and the equal limiting kernel counts give degree-one heat trace convergence. Norm-resolvent convergence also gives operator-norm heat convergence by continuous functional calculus, using the continuous value zero at the zero end of the compact resolvent spectrum.
+
+For positive trace-class heat operators $T_\epsilon\to T$ in norm with convergent traces, choose a finite-rank spectral projection $P$ of $T$ with small complementary trace and put $Q=I-P$. Norm convergence controls the $P$ block, while total trace convergence makes $\operatorname{Tr}(QT_\epsilon Q)$ uniformly small. Schatten Cauchy–Schwarz gives
+
+$$
+\|PT_\epsilon Q\|_1\le
+\bigl(\operatorname{Tr}(PT_\epsilon P)\operatorname{Tr}(QT_\epsilon Q)\bigr)^{1/2}.
+$$
+
+The four block estimates prove $\|T_\epsilon-T\|_1\to0$ in both degrees. The normalized limits retain the full Hodge supertrace. Removing the hidden edges before forming the limiting operator instead discards their Dirichlet and Neumann summands. In particular for the reflection twins, (18.2) persists for every $\epsilon>0$ even as their hidden heat capacities vanish together.
+
+## 21. One calibrated global resolvent trace recovers the edge count
+
+### Theorem 21.1. Uniform one-query recovery and complete scalar spectral characterization
+
+Keep the fixed known calibration of §1, now allowing its nonnegative grounds, and let $A$ range over the entire admissible regular class. Define $n=k-1$, $h=\mathbf1/\sqrt k$, and $P_A(z)=\det(zI-A|_{h^\perp})$. A single scalar observation $\operatorname{Tr}(s+L_A)^{-1}$ at a sufficiently large frequency chosen solely from the calibration determines $N(A)$ and hence $\beta_1$. The rounding rule below tolerates absolute observation error strictly less than $r_\nu(s)/4$ uniformly over the class. With a fixed set of $k-3$ hidden sensors as in Lemma 4.1, exactly one additional global resolvent query is necessary and sufficient for uniform Betti recovery.
+
+Two graphs in this same calibrated class have identical full scalar spectra, with multiplicities, if and only if their hidden weighted adjacency spectra and hidden edge counts agree. In zero grounds these data also determine the full degree-one Hodge spectrum.
+
+Proof. The reducing decomposition in Lemma 2.1 gives, with the known restriction $M_{\rm vis}(s)=M_A(s)|_{V_0}$,
+
+$$
+\det M_A(s)=\det M_{\rm vis}(s)\,b(s)^nP_A(z(s)).
+$$
+
+Let $R_{\rm fix}(s)$ be the sum of the Dirichlet resolvent traces of the fixed edges. Formula (18.1) yields
+
+$$
+\operatorname{Tr}(s+L_A)^{-1}
+=R_{\rm fix}(s)+N(A)r_\nu(s)
+ +(\log\det M_{\rm vis}(s))'+n b'(s)/b(s)
+ +z'(s)\frac{P_A'(z(s))}{P_A(z(s))}. \tag{21.1}
+$$
+
+The roots $\xi_1,\ldots,\xi_n$ of $P_A$ satisfy $|\xi_j|\le d$ and $\sum_j\xi_j=-d$: the full adjacency has zero trace and $Ah=dh$. The bound $\|A\|\le d$ follows from its absolute row sums and holds even when the hidden graph is disconnected; no simplicity of the eigenvalue $d$ is assumed. Write $z=z(s)>d$ and define the known functions
+
+$$
+\begin{aligned}
+K(s)&=R_{\rm fix}(s)+(\log\det M_{\rm vis}(s))'
+ +n b'(s)/b(s)+z'(s)(n/z-d/z^2),\\
+B(s)&=\frac{nd^2z'(s)}{z(s)^2(z(s)-d)}.
+\end{aligned}
+$$
+
+Expanding $(z-\xi)^{-1}=z^{-1}+\xi z^{-2}+\xi^2/[z^2(z-\xi)]$ and using $z'(s)>0$ gives the uniform estimate
+
+$$
+\left|\operatorname{Tr}(s+L_A)^{-1}-K(s)-N(A)r_\nu(s)\right|\le B(s). \tag{21.2}
+$$
+
+In fact $B(s)=o(r_\nu(s))$. To check the required quantitative scale, put $\tau=\sqrt{\nu s}$. The calibrated formulas give $a(s)\ge ms$, $b(s)=\tau\operatorname{csch}\tau$, hence $z(s)\ge c\sqrt{s}\,e^{\sqrt{\nu s}}$ for large $s$. Every attachment contributes a fixed multiple of $\sqrt{s}\coth(c'\sqrt{s})$, so $a'(s)=m+O(s^{-1/2})$, while $|b'(s)/b(s)|=O(s^{-1/2})$. Thus $z'/z=O(s^{-1/2})$ and $B(s)=O(s^{-1/2}z^{-2})$. Retaining the first $\lfloor\sqrt{s}\rfloor$ terms of the positive sum gives $r_\nu(s)\ge c''s^{-1/2}$ for large $s$. Choose one calibrated $s$ with $B(s)<r_\nu(s)/4$. For an observed trace $Y$ with $|Y-\operatorname{Tr}(s+L_A)^{-1}|<r_\nu(s)/4$, return
+
+$$
+\widehat N=\operatorname{round}\!\left(\frac{Y-K(s)}{r_\nu(s)}\right).
+$$
+
+Its distance from the integer $N(A)$ is strictly less than $1/2$, so recovery is exact. All fixed edge and vertex counts are known. The all-frequency twins at the stated coordinate budget have different $N$; without an additional observable they cannot be distinguished. This supplies the one-query lower bound in that budget, while the rounding rule supplies the upper bound over the whole class.
+
+For the spectral characterization, equality of scalar heat spectra gives equality of resolvent traces and therefore equal $N$ by rounding. Equation (21.1) then identifies $P_A'/P_A$ on the open tail of values $z(s)$, since $z'(s)>0$. Equal logarithmic derivatives imply a constant polynomial ratio there; polynomial identity and monicity force equality of $P_A$. Conversely equal $N$ and $P_A$ give equal resolvent traces by (21.1); the Laplace and least-support argument of Theorem 18.2 gives equal scalar spectral multiplicities. Finally the full adjacency characteristic polynomial is $(z-d)P_A(z)$, including repeated $d$ eigenvalues. In zero grounds the physical graph is connected, its Hodge zero multiplicity is determined by $N$, and every positive degree-one multiplicity pairs with the scalar spectrum by Theorem 19.1.
+
+## 22. Sources, scope and verification for §§18–21
+
+The physical family, vertex flux matrix and actual reflection twins are those of §§1–4, first published in [Theory #176](https://github.com/the-omega-institute/trureturing-source-theories/pull/176). The edge Dirichlet and vertex-matrix viewpoint is standard in metric graph spectral analysis; see Olaf Post, *Spectral analysis of metric graphs and related spaces*, [arXiv:0712.1507v2](https://arxiv.org/abs/0712.1507v2). The physical trace identity above is derived directly to retain dynamic vertex masses. The exact tower for this fixture, the two-degree normalized collapse, and the one-query calibrated recovery and spectral characterization are the ordinary mathematical contributions of this append. They concern the fixed known regular calibration of §1. Recovery with unknown edge ratios or vertex parameters and universal inverse questions outside this family remain outside these conclusions.
+
+The source proofs are *Exact spectral location of the cycles hidden from metric-graph heat sensors* (`proof.txt`, SHA-256 `587c05abe5da84299ebfcddf00037383928070df17fefffbf37d28521503f35b`), *Degree-one norm-resolvent limit on the same fixed edge spaces* (`hodge-collapse.txt`, `0a507d56b09dd687bbc74d87946b63d3476f6a56d1dc7cf6908e1fca4d2c751a`), and *Recovery of hidden edge count from one actual total resolvent trace* (`global-trace-recovery.txt`, `cc3f7f4b381fd7fa1c475e3cbcac7bfde2106d277a429aced07cbaa40b2e7131`). The retained GPT Pro review (`oracle-audit.txt`, `11053e435e747ccc18a81b20274c8da38ed61d760a18afb1eb690d62867651e9`) approved the spectral, Hodge and scalar-collapse proof and requested explicit constant one-form modes in the collapse limit. Theorem 20.1 includes them and supplies the degree-one operator and trace-norm arguments. That review did not independently execute the repository fixture and did not review the later uniform one-query supplement.
+
+The independent Codex audit (`audit/result.json`, SHA-256 `4366815ddc1b4a61ffae4de65c2a0c602fa8f09e48bbfbe84afca84bcc0b7b17`) also approved the original spectral, Hodge and scalar-collapse proof after checking the pinned fixture. Its domain, positive-eigenvalue enumeration and strict deterministic-radius clarifications are made explicit above. Its scope did not include the later supplements.
+
+The exact source replay (`replay.py`, SHA-256 `1b26d87dfc12c202f2ad77358c466eca6852799b6c9791792189acb2ab37b9a0`) was executed again for this append. It uses $k=6,7,8,11$, $d=\nu=1$, one port with identical unit attachments, zero grounds and vertex masses $1/\log2$. At each $s=(j\log2)^2$, $j=1,2,3$, it assembles $M/\log2$ and the rational coefficient matrices of $M'$ and verifies the orthogonal reflection, both physical current matrices and derivatives, equality of the full measured inverses, equality of $\operatorname{Tr}(M^{-1}M')$, regularity, and the three-edge difference. The edge counts are $(15,12),(18,15),(16,13),(25,22)$ respectively. Using the rational bounds $69/100<\log2<70/100$ from its positive power series, the replay additionally certifies $B(s)<r_\nu(s)/4$ at $s=9\log^2 2$ for all four sizes (indeed for $k\le11$ in this calibration), with $r_1(s)=(\sqrt{s}\coth\sqrt{s}-1)/(2s)$, obtained by the Dirichlet sine expansion. These twelve exact calibrated instances and the rounding inequality check the fixture and determinant cancellation; the proofs above establish all-frequency multiplicities, collapse limits and uniform recovery. The results and review provenance are linked in [Requests #1179](https://github.com/the-omega-institute/trureturing-requests/issues/1179#issuecomment-7427444682). This is an ordinary proof contribution, without a Lean formalization or a claim to resolve an external universal open conjecture.
+
+## 追加锚（本行以下为增补区）

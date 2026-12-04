@@ -1,0 +1,21 @@
+### Theorem 18.2. All-spectral multiplicity discrepancy of the reflection twins
+
+For the actual pair $A_+,A_-$ of Lemma 4.1, including any common calibration allowed there, the scalar multiplicity functions satisfy, at every real $\lambda$,
+
+$$
+\begin{aligned}
+m_+(\lambda)-m_-(\lambda)
+ &=3\sum_{j\ge1}\mathbf 1_{\{\lambda=\lambda_j\}},\\
+\operatorname{Tr}(s+L_+)^{-1}-\operatorname{Tr}(s+L_-)^{-1}
+ &=3r_\nu(s),\\
+\operatorname{Tr}e^{-tL_+}-\operatorname{Tr}e^{-tL_-}
+ &=3\Theta_\nu(t)\quad(t>0).
+\end{aligned} \tag{18.2}
+$$
+
+Thus the three-edge discrepancy is exactly three Dirichlet spectral towers, even at collisions with common-edge or vertex-coupled levels.
+
+Proof. The orthogonal reflection in Lemma 4.1, extended by the identity off the omitted triple, conjugates the full current matrices for every $s>0$. Their determinant derivatives in (18.1) agree. All fixed-edge Dirichlet traces cancel. Every present hidden edge has $\rho_e/c_e=\nu$, independently of its positive weight, and $N(A_+)-N(A_-)=3$. This proves the resolvent identity.
+
+Each physical heat trace is finite at positive time, since $e^{-t\lambda}\le C_{s,t}/(s+\lambda)$ for $\lambda\ge0$. Its Laplace transform is its resolvent trace by Tonelli; convergence is locally uniform at positive time. Uniqueness of the Laplace transform therefore gives the heat identity, using absolute integrability after multiplication by $e^{-st}$. To obtain multiplicities, subtract the asserted Dirichlet measure from the difference of the discrete physical spectral measures. If a coefficient were nonzero, its support would have a least point $\lambda_0$. Multiply the zero heat transform by $e^{t\lambda_0}$ and let $t\to\infty$. Summability at one fixed positive time dominates the higher terms and leaves the nonzero coefficient, a contradiction. This argument includes every pole collision.
+
