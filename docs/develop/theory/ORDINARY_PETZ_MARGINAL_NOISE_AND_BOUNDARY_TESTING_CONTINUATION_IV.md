@@ -2357,3 +2357,224 @@ Proof. Here $\theta=O(\varepsilon)$, and the quadratic correction in Theorem 329
 The new proofs are repository-derived relative-reference estimates, with no historical novelty, sharpness or formal-verification claim. The [relative-domain argument](../petz-relative-stability-20261205/relative-centralizer-stability.txt), [linear-root argument](../petz-relative-stability-20261205/quadratic-root-stability.txt) and [coherence argument](../petz-relative-stability-20261205/coherence-sensitive-loss.txt) are preserved with their respective [support audit](../petz-relative-stability-20261205/stability-audit.txt), [quadratic audit](../petz-relative-stability-20261205/quadratic-audit.txt) and [coherence audit](../petz-relative-stability-20261205/coherence-audit.txt), plus an exact-byte hash manifest. The earlier square-root modulus is superseded for these conclusions by the linear estimate; no extra weaker estimate is needed. The scalar supplier remains pinned in PR #417 and §323, including its original attribution and independently certified singular extension. These are mathematical reviews, not Lean acceptance. The present bounds are local to the strict relative neighborhood; they do not settle the remaining unrestricted $C(2)$, which stays open.
 
 ## 追加锚（本行以下为增补区）
+
+## 331. Sharp relative rank-two ordinary-return comparison
+
+This append follows [PR #418](https://github.com/the-omega-institute/trureturing-source-theories/pull/418), pinned at `38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02`, and strengthens the return comparison of §328. Earlier bytes and claims remain unchanged. Use exactly the finite-dimensional physical domain of §327: normalized states, the actual partial trace $\Phi=\operatorname{Tr}_E$, actual nonscalar rank-two $Q=\Phi(\sigma)$, retained space $R=\operatorname{supp}Q$, $V(M)=I_E\otimes M$, and its two rank-one retained spectral sectors. Put $A=\mathcal E_Q(\sigma)=A_1\oplus A_2$, $H=\sigma-A$, and
+
+$$
+e=\|A^{-1/2}HA^{-1/2}\|_\infty<1,\qquad b=1-\sqrt{1-e^2}.
+$$
+
+All joint inverses act on the actual block supports $S_i=\operatorname{supp}A_i$. Positivity puts $W=H_{12}$ between $S_2$ and $S_1$, so the relative condition gives $(1-e)A\le\sigma\le(1+e)A$ and the exact common support $S=\operatorname{supp}\sigma=\operatorname{supp}A$. This support need not be a product. Extend roots by zero on its complement. For any normalized retained $P$, including singular and noncommuting $P$, put $K=Q^{-1/2}PQ^{-1/2}$ and
+
+$$
+Y=\sqrt\sigma V(K)\sqrt\sigma,\qquad Y_0=\sqrt A V(K)\sqrt A.
+$$
+
+These are two ordinary Petz returns at the same actual marginal whenever a physical source is specified. Norms throughout are the original full trace norm, without a factor of one half. For entropy statements retain the original normalized source $\rho$ supported in $S$, its actual $P=\Phi(\rho)$, and the actual finite nonnegative losses
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+\Delta_0=D(\rho\Vert A)-D(P\Vert Q),
+$$
+
+with natural logarithms on the indicated supports. The return comparison itself is valid for every retained density $P$; its sharpness below is realized by actual sources.
+
+**Lemma 331.1 (Sharp Schur-complement root compression).** In this domain,
+
+$$
+\sqrt{1-e^2}\sqrt{A_i}\le[\sqrt\sigma]_{ii}\le\sqrt{A_i},\qquad i=1,2.
+$$
+
+For every fixed $0<e<1$, the lower scalar factor is optimal uniformly over the physical references.
+
+Proof. The whitened off-diagonal block has norm $e$, hence $WA_2^{-1}W^*\le e^2A_1$, and likewise with the indices reversed. On $S_1\oplus S_2$, for $t>0$, the Schur complement gives
+
+$$
+[(\sigma+tI)^{-1}]_{11}
+=[A_1+tI-W(A_2+tI)^{-1}W^*]^{-1}
+\le[(1-e^2)A_1+tI]^{-1}.
+$$
+
+Here $(A_2+tI)^{-1}\le A_2^{-1}$ on $S_2$ and positive inversion reverses order. Use the spectral integral
+
+$$
+\sqrt Z=\frac1\pi\int_0^\infty t^{-1/2}[I-t(Z+tI)^{-1}]\,dt
+$$
+
+on $S$ to obtain the lower root bound. Operator concavity under pinching gives the upper bound. These are finite-dimensional convergent spectral integrals; resolvents are on $S$, not inequalities between ambient pseudoinverses after adding identities on kernels. Zero extension gives the stated singular-support result. The fixed-$e$ sharpness is verified by the actual two-flag family of Theorem 333.1.
+
+## 332. Uniform leading constant and exact commuting modulus
+
+**Theorem 332.1 (Arbitrary-marginal sharp leading constant).** For every $P$ in §331,
+
+$$
+\|Y-Y_0\|_1\le 2\sqrt{2b\,[1+\min\{1,\sqrt{2b}\}]}.
+$$
+
+Uniformly over environment dimension, positive spectra, supports and retained $P$, the optimal leading constant as $e\downarrow0$ is exactly $2$. It remains $2$ if only faithful physical references and sources are admitted. This leading statement does not assert an exact finite-$e$ noncommuting modulus.
+
+Proof. Set $X=\sqrt\sigma$, $X_0=\sqrt A$, $D=X-X_0$, and write $D_{ii}=-L_i$, $D_{12}=B$. Lemma 331.1 gives $0\le L_i\le b\sqrt{A_i}$. Eigenvalue monotonicity gives $\|L_i\|_{\rm HS}\le b\sqrt{q_i}$, where $q_i=\operatorname{Tr}A_i$. This uses a trace inequality, not squaring a Loewner inequality. The actual block compressions of $X^2$ equal $A_i$, so
+
+$$
+\operatorname{Tr}(D^2)_{ii}=2\operatorname{Tr}(\sqrt{A_i}L_i)\le2bq_i,\qquad
+\|B\|_{\rm HS}\le\sqrt{2b\min(q_1,q_2)}.
+$$
+
+Define $T=Q^{-1/2}\Phi(D^2)Q^{-1/2}$. Then $T\ge0$ and $T_{ii}\le2b$. Extend block operators to the same physical environment by zero. Since $(D^2)_{12}=-L_1B-BL_2$, Hilbert–Schmidt Cauchy gives
+
+$$
+|T_{12}|\le
+\frac{b\sqrt{2b\min(q_1,q_2)}(\sqrt{q_1}+\sqrt{q_2})}{\sqrt{q_1q_2}}
+\le2b\sqrt{2b}.
+$$
+
+The scalar factor in the middle is controlled by $1+\sqrt{\min(q_1,q_2)/\max(q_1,q_2)}\le2$. The row bound and the positive trace bound therefore give
+
+$$
+\|T\|_\infty\le\min\{2b(1+\sqrt{2b}),4b\}.
+$$
+
+The amplitudes $F=XV(\sqrt K)$ and $F_0=X_0V(\sqrt K)$ have unit Hilbert–Schmidt norm because both actual reference marginals equal $Q$. Cyclicity and the partial-trace bimodule identity yield
+
+$$
+\|F-F_0\|_{\rm HS}^2=\operatorname{Tr}(K\Phi(D^2))=\operatorname{Tr}(PT).
+$$
+
+Their left Gram states are $Y,Y_0$. Factor their difference as $(F-F_0)F^*+F_0(F-F_0)^*$ and apply Schatten Cauchy–Schwarz to obtain $\|Y-Y_0\|_1\le2\|F-F_0\|_{\rm HS}$. No commutation of $P,Q$ or factorization of $\sqrt K$ is used. Since $2b/e^2=2/(1+\sqrt{1-e^2})\to1$, the uniform leading constant is at most $2$. Theorem 333.1 supplies matching physical faithful examples.
+
+**Theorem 332.2 (Exact finite relative modulus for commuting marginals).** For every $0<e<1$, among the physical data of §331 with $[P,Q]=0$ and relative norm exactly $e$,
+
+$$
+\sup\|Y-Y_0\|_1=2e.
+$$
+
+The supremum is unchanged if both source and reference must be faithful. No finite-spectrum maximizer is asserted.
+
+Proof. Write the diagonal entries of $P$ as $p_i$. Lemma 331.1 gives the amplitude overlap
+
+$$
+\operatorname{Re}\operatorname{Tr}(F_0^*F)
+=\sum_i\frac{p_i}{q_i}\operatorname{Tr}(\sqrt{A_i}X_{ii})
+\ge\sqrt{1-e^2}\sum_i p_i=\sqrt{1-e^2}.
+$$
+
+The trace comparison pairs positive operators and does not assert a product order. Polar decompositions, including singular amplitudes, give $F_{\rm root}(Y,Y_0)=\|F_0^*F\|_1$, which is at least this overlap. Fuchs–van de Graaf in the full trace norm yields $\|Y-Y_0\|_1\le2\sqrt{1-F_{\rm root}(Y,Y_0)^2}\le2e$. The fixed-$e$ rare-block limit in Theorem 333.1 proves equality of the supremum, including faithful sources.
+
+## 333. Physical attainment and the actual entropy loss
+
+**Theorem 333.1 (Two-flag family and score four).** Let the environment be a two-dimensional classical flag. For $0<q<1/4$, $0<e<1$, put
+
+$$
+S_+=\begin{pmatrix}q&e\sqrt{q(1-q)}\\e\sqrt{q(1-q)}&1-q\end{pmatrix},\qquad
+S_-=\operatorname{diag}(1,-1)S_+\operatorname{diag}(1,-1),
+$$
+
+$$
+\sigma=\tfrac12(S_+\oplus S_-),\quad
+A=\tfrac12(\operatorname{diag}(q,1-q)\oplus\operatorname{diag}(q,1-q)),\quad
+P=|0\rangle\langle0|,\quad \rho=\tfrac12(P\oplus P).
+$$
+
+These are actual physical data with faithful references, actual nonscalar rank-two $Q=\operatorname{diag}(q,1-q)$, relative norm exactly $e$, and $Y_0=\rho$. Exactly,
+
+$$
+\frac{\|Y-Y_0\|_1}{e}
+=\frac{2\sqrt{1-q}}{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}},\qquad
+\Delta=\log q-\langle0|\log S_+|0\rangle.
+$$
+
+At fixed $e$, the return distance tends to $2e$ as $q\downarrow0$. On every joint path $e,q\downarrow0$,
+
+$$
+\frac{\Delta}{e^2}\longrightarrow1,\qquad
+\frac{\|\rho-Y\|_1^2}{\Delta}\longrightarrow4,\qquad
+\frac e{\sqrt\Delta}\longrightarrow1.
+$$
+
+The leading return constant and these actual-score limits also occur with faithful sources.
+
+Proof. The flag average is exactly $Q$ and $\det S_\pm=q(1-q)(1-e^2)>0$. Whitening each flag's off-diagonal perturbation gives entries $\pm e$, hence relative norm exactly $e$. In either flag the normalized return is the pure state of $v_+=\sqrt{S_+}|0\rangle/\sqrt q$, with sign conjugation in the other flag; $\|v_+\|=1$. For a positive two-by-two trace-one matrix, Cayley–Hamilton gives
+
+$$
+\sqrt S=\frac{S+\sqrt{\det S}\,I}{\sqrt{1+2\sqrt{\det S}}}.
+$$
+
+The pure-state full trace norm formula and summation of the two flag weights give the exact displayed distance. With $d=\sqrt{q(1-q)(1-e^2)}$, the rare compression ratio is
+
+$$
+\frac{(\sqrt{S_+})_{00}}{\sqrt q}
+=\frac{\sqrt q+\sqrt{(1-q)(1-e^2)}}{\sqrt{1+2d}}
+\longrightarrow\sqrt{1-e^2}
+$$
+
+at each fixed $e$, proving also Lemma 331.1's sharpness. The common flag weights cancel from the actual entropy difference and give the displayed $\Delta$, rather than a surrogate recovered-state entropy.
+
+Let $\lambda_+>\lambda_->0$ be the eigenvalues of $S_+$. Uniformly for $e\le1/2$, $q\le1/4$, rationalizing the spectral gap $\sqrt{(1-2q)^2+4e^2q(1-q)}$ gives
+
+$$
+\lambda_+-(1-q)=q-\lambda_-=O(e^2q),\quad
+\lambda_- =\frac{q(1-q)(1-e^2)}{\lambda_+},\quad
+p_+=\frac{q-\lambda_-}{\lambda_+-\lambda_-}=O(e^2q).
+$$
+
+Here $p_+$ is the spectral weight of $|0\rangle$ in the large eigenspace, and the gap is at least $1/2$. The exact identities
+
+$$
+\log q-\log\lambda_-=-\log(1-e^2)+\log\frac{\lambda_+}{1-q},\qquad
+(\log S_+)_{00}=\log\lambda_-+p_+\log\frac{\lambda_+}{\lambda_-}
+$$
+
+give
+
+$$
+\Delta=-\log(1-e^2)+O(e^2q(1+|\log q|)).
+$$
+
+Indeed $\lambda_-$ lies between fixed positive multiples of $q$ and $\lambda_+$ between fixed positive constants on this parameter range. Thus the error divided by $e^2$ vanishes on every joint path, proving the actual-loss and score limits.
+
+For faithful sources replace $P$ by $P_t=(1-t)P+tI/2$ and retain the actual source $\rho_t=\tfrac12(P_t\oplus P_t)$. Both returns and sources are affine in $t$, so the distances change by $O(t)$, uniformly in $q$. Cancellation of the source entropy gives exactly
+
+$$
+\Delta_t=\operatorname{Tr}P_t\,[\log Q-\log S_+].
+$$
+
+Relative order and log monotonicity give $\|\log Q-\log S_+\|_\infty\le-\log(1-e)$, so the loss changes by $O(te)$ as $e\downarrow0$. Taking $q=t=e^4$ preserves all joint limits with faithful sources and references. At each fixed $e$, take any $t(q)>0$ tending to zero for the same supremum $2e$. Every source has its specified actual marginal.
+
+## 334. Actual low-loss exclusion and attribution boundaries
+
+**Corollary 334.1 (Commuting-marginal physical near-six requirement).** In §331 assume $[P,Q]=0$ and set $\theta=-\log(1-e)$. For finite actual loss,
+
+$$
+\|\rho-Y\|_1\le\sqrt{2a}+2e,\qquad
+a=\Delta+\min\{\log(1+e),\theta^2+\theta\sqrt{\theta^2+2\Delta}\},
+$$
+
+and also
+
+$$
+\|\rho-Y\|_1\le2e+\theta+\sqrt{\theta^2+2\Delta}.
+$$
+
+For every sequence in this commuting-marginal relative class with $0<\Delta_n\to0$ and $\limsup e_n/\sqrt{\Delta_n}\le x<\infty$,
+
+$$
+\limsup\frac{\|\rho_n-Y_n\|_1^2}{\Delta_n}\le[3x+\sqrt{x^2+2}]^2.
+$$
+
+In particular, if the actual scores have lower limit at least six (including scores converging to six), then
+
+$$
+\liminf\frac{e_n}{\sqrt{\Delta_n}}\ge\frac{3\sqrt6-\sqrt{22}}8.
+$$
+
+This is a necessary condition, without a claim of threshold attainment. It does not follow from a score limsup alone on a different subsequence.
+
+Proof. Since $[P,Q]=0$, $A$ commutes with $V(Q^{-1}P)$. Positivity and the actual source marginal put $\rho$ in $E\otimes\operatorname{supp}P$. On the supported source corner, the logarithm of $Y_0$ is $\log A+V(\log P-\log Q)$, with $\log P$ only on its support. Expanding the relative entropy gives $D(\rho\Vert Y_0)=\Delta_0$. Quantum Pinsker and Theorem 332.2 yield $\|\rho-Y\|_1\le\sqrt{2\Delta_0}+2e$. Theorem 329.1 of #418, with $C_P=0$, supplies $\Delta_0\le a$ and the unsquared bound $\Delta_0-\Delta\le\theta\sqrt{2\Delta_0}$. Solving the latter gives $\sqrt{2\Delta_0}\le\theta+\sqrt{\theta^2+2\Delta}$, proving both finite expressions. If the relative ratio is bounded, $e\to0$ and $\theta/e\to1$. Divide by $\sqrt\Delta$ and pass to the limsup. The increasing function $3x+\sqrt{x^2+2}$ equals $\sqrt6$ at the stated radical. A subsequence with a finite relative-ratio limit strictly below that radical would have score upper limit strictly below six, contradicting the assumed score lower limit. Dimensions, supports and spectra can change throughout.
+
+The mathematical source is [the submitted sharp-relative proof](../petz-sharp-relative-return-20261205/proof.txt), SHA-256 `fb7c6e1c9401873d92d11f175719bed59ac7b099f7844b306a8f6f8b733ab880`. The [independent audit](../petz-sharp-relative-return-20261205/independent-audit.txt) explicitly audited that exact hash, including the stronger exact finite-$e$ commuting modulus, singular-support conventions, actual entropy loss, faithful approximation and the subsequence qualification in Corollary 334.1. Its supplementary numerical sanity checks are not proof inputs; all claims above are proved analytically. The [earlier oracle audit](../petz-sharp-relative-return-20261205/oracle-audit.txt) reviewed an earlier draft: it confirms the arbitrary-$P$ sharp leading theorem, compression sharpness, physical attainment and actual score four, and the earlier commuting low-loss argument dependent on Theorem 329.1. It did not see or audit Theorem 332.2's stronger exact finite-$e$ modulus; its weaker finite expression is not the new exact theorem. Its informal singular-$K$ wording is not used: $K=Q^{-1/2}PQ^{-1/2}$ and its square root act on $R$ with their own kernel, not an assumed identification of $\operatorname{supp}K$ and $\operatorname{supp}P$.
+
+These are repository-derived ordinary mathematical proofs and reviews, not Lean verification or a historical-priority certificate. Schur complements, operator concavity, polar decomposition, Schatten Cauchy–Schwarz, Pinsker and Fuchs–van de Graaf are the standard ingredients; the actual-loss transfer is explicitly inherited from #418. No numerical assertion is used in the proof. The sharpness claims concern the root compression, the uniform leading return comparison and the commuting finite-$e$ supremum. The same family's actual score tends to four, which does not determine the full unrestricted rank-two constant $C(2)$. The full noncentralizer $C(2)$ problem remains open here; neither an unrestricted exact finite-$e$ modulus nor attainability of score six is established.
+
+## 追加锚（本行以下为增补区）

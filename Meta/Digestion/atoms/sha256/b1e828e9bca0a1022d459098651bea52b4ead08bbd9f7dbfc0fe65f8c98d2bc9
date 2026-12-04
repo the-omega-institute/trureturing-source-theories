@@ -1,0 +1,37 @@
+**Theorem 332.1 (Arbitrary-marginal sharp leading constant).** For every $P$ in §331,
+
+$$
+\|Y-Y_0\|_1\le 2\sqrt{2b\,[1+\min\{1,\sqrt{2b}\}]}.
+$$
+
+Uniformly over environment dimension, positive spectra, supports and retained $P$, the optimal leading constant as $e\downarrow0$ is exactly $2$. It remains $2$ if only faithful physical references and sources are admitted. This leading statement does not assert an exact finite-$e$ noncommuting modulus.
+
+Proof. Set $X=\sqrt\sigma$, $X_0=\sqrt A$, $D=X-X_0$, and write $D_{ii}=-L_i$, $D_{12}=B$. Lemma 331.1 gives $0\le L_i\le b\sqrt{A_i}$. Eigenvalue monotonicity gives $\|L_i\|_{\rm HS}\le b\sqrt{q_i}$, where $q_i=\operatorname{Tr}A_i$. This uses a trace inequality, not squaring a Loewner inequality. The actual block compressions of $X^2$ equal $A_i$, so
+
+$$
+\operatorname{Tr}(D^2)_{ii}=2\operatorname{Tr}(\sqrt{A_i}L_i)\le2bq_i,\qquad
+\|B\|_{\rm HS}\le\sqrt{2b\min(q_1,q_2)}.
+$$
+
+Define $T=Q^{-1/2}\Phi(D^2)Q^{-1/2}$. Then $T\ge0$ and $T_{ii}\le2b$. Extend block operators to the same physical environment by zero. Since $(D^2)_{12}=-L_1B-BL_2$, Hilbert–Schmidt Cauchy gives
+
+$$
+|T_{12}|\le
+\frac{b\sqrt{2b\min(q_1,q_2)}(\sqrt{q_1}+\sqrt{q_2})}{\sqrt{q_1q_2}}
+\le2b\sqrt{2b}.
+$$
+
+The scalar factor in the middle is controlled by $1+\sqrt{\min(q_1,q_2)/\max(q_1,q_2)}\le2$. The row bound and the positive trace bound therefore give
+
+$$
+\|T\|_\infty\le\min\{2b(1+\sqrt{2b}),4b\}.
+$$
+
+The amplitudes $F=XV(\sqrt K)$ and $F_0=X_0V(\sqrt K)$ have unit Hilbert–Schmidt norm because both actual reference marginals equal $Q$. Cyclicity and the partial-trace bimodule identity yield
+
+$$
+\|F-F_0\|_{\rm HS}^2=\operatorname{Tr}(K\Phi(D^2))=\operatorname{Tr}(PT).
+$$
+
+Their left Gram states are $Y,Y_0$. Factor their difference as $(F-F_0)F^*+F_0(F-F_0)^*$ and apply Schatten Cauchy–Schwarz to obtain $\|Y-Y_0\|_1\le2\|F-F_0\|_{\rm HS}$. No commutation of $P,Q$ or factorization of $\sqrt K$ is used. Since $2b/e^2=2/(1+\sqrt{1-e^2})\to1$, the uniform leading constant is at most $2$. Theorem 333.1 supplies matching physical faithful examples.
+

@@ -1,0 +1,18 @@
+**Theorem 332.2 (Exact finite relative modulus for commuting marginals).** For every $0<e<1$, among the physical data of §331 with $[P,Q]=0$ and relative norm exactly $e$,
+
+$$
+\sup\|Y-Y_0\|_1=2e.
+$$
+
+The supremum is unchanged if both source and reference must be faithful. No finite-spectrum maximizer is asserted.
+
+Proof. Write the diagonal entries of $P$ as $p_i$. Lemma 331.1 gives the amplitude overlap
+
+$$
+\operatorname{Re}\operatorname{Tr}(F_0^*F)
+=\sum_i\frac{p_i}{q_i}\operatorname{Tr}(\sqrt{A_i}X_{ii})
+\ge\sqrt{1-e^2}\sum_i p_i=\sqrt{1-e^2}.
+$$
+
+The trace comparison pairs positive operators and does not assert a product order. Polar decompositions, including singular amplitudes, give $F_{\rm root}(Y,Y_0)=\|F_0^*F\|_1$, which is at least this overlap. Fuchs–van de Graaf in the full trace norm yields $\|Y-Y_0\|_1\le2\sqrt{1-F_{\rm root}(Y,Y_0)^2}\le2e$. The fixed-$e$ rare-block limit in Theorem 333.1 proves equality of the supremum, including faithful sources.
+

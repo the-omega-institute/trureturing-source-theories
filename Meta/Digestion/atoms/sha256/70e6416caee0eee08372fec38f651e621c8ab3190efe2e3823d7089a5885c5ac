@@ -1,0 +1,24 @@
+**Lemma 331.1 (Sharp Schur-complement root compression).** In this domain,
+
+$$
+\sqrt{1-e^2}\sqrt{A_i}\le[\sqrt\sigma]_{ii}\le\sqrt{A_i},\qquad i=1,2.
+$$
+
+For every fixed $0<e<1$, the lower scalar factor is optimal uniformly over the physical references.
+
+Proof. The whitened off-diagonal block has norm $e$, hence $WA_2^{-1}W^*\le e^2A_1$, and likewise with the indices reversed. On $S_1\oplus S_2$, for $t>0$, the Schur complement gives
+
+$$
+[(\sigma+tI)^{-1}]_{11}
+=[A_1+tI-W(A_2+tI)^{-1}W^*]^{-1}
+\le[(1-e^2)A_1+tI]^{-1}.
+$$
+
+Here $(A_2+tI)^{-1}\le A_2^{-1}$ on $S_2$ and positive inversion reverses order. Use the spectral integral
+
+$$
+\sqrt Z=\frac1\pi\int_0^\infty t^{-1/2}[I-t(Z+tI)^{-1}]\,dt
+$$
+
+on $S$ to obtain the lower root bound. Operator concavity under pinching gives the upper bound. These are finite-dimensional convergent spectral integrals; resolvents are on $S$, not inequalities between ambient pseudoinverses after adding identities on kernels. Zero extension gives the stated singular-support result. The fixed-$e$ sharpness is verified by the actual two-flag family of Theorem 333.1.
+

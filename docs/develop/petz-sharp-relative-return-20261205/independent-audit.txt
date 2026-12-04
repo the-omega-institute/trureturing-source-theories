@@ -1,0 +1,145 @@
+INDEPENDENT MATHEMATICAL AUDIT — PASS
+
+Audited file: ../proof.txt
+SHA-256: fb7c6e1c9401873d92d11f175719bed59ac7b099f7844b306a8f6f8b733ab880
+Date: 2026-12-05
+
+I verified all the requested claims. No substantive mathematical correction is required. The exact finite-e assertion is a supremum of the comparison of the two ordinary Petz returns, with [P,Q]=0. The unrestricted assertion is sharpness of the leading constant 2 as e tends to zero, not an exact finite-e modulus in the noncommuting case. The actual score limit is 4 for the displayed family. These statements do not determine unrestricted C(2), and the numerical threshold is a necessary condition, not an attainability claim.
+
+Pinned source checked directly, read-only:
+the-omega-institute/trureturing-source-theories,
+commit 38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02,
+docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md,
+blob 987fe8aaa105b19b73e76e5ef4096c806c9511c0, sections 327–330.
+In particular, section 327 supplies the supported source domain, and Theorem 329.1 supplies precisely the coherence-sensitive inequality used here.
+
+1. Singular supports and the sharp compression factor
+
+Let S_i=supp A_i, considered as subspaces of the same physical environment in the two retained spectral sectors. Positivity of sigma implies W=P_{S_1} W P_{S_2}: a kernel vector of a positive diagonal compression is a kernel vector of the whole positive matrix. Consequently sigma and H vanish on ker A. On S=S_1 direct sum S_2, A is positive definite, and the whitened perturbation is
+
+  C=[[0,K],[K*,0]],  K=A_1^(-1/2) W A_2^(-1/2).
+
+Thus ||C||=||K||=e, (1-e)A<=sigma<=(1+e)A, and supp sigma=S exactly. This proves that the stated relative norm is sufficient and that no unmeasured coupling to a support complement was discarded.
+
+On S_2, (A_2+tI)^(-1)<=A_2^(-1), and
+W A_2^(-1) W*<=e^2 A_1. The Schur complement is therefore at least (1-e^2)A_1+tI. Inversion reverses the order, with the direction printed in the proof. For a positive matrix Z,
+
+  sqrt Z=(1/pi) integral_0^infinity t^(-1/2)
+          [I-t(Z+tI)^(-1)] dt.
+
+Compressing this formula proves the lower bound with factor sqrt(1-e^2); operator Jensen proves the upper bound. All integrals are finite-dimensional spectral integrals. The inverse comparison is on S_i, not an inequality between ambient Moore–Penrose inverses after adding tI on their kernels. The proof explicitly restricts to these supports and extends the resulting roots by zero, so its use is valid.
+
+Writing d=sqrt(q(1-q)(1-e^2)), the rare-block ratio is exactly
+
+  (sqrt(S_+))_00/sqrt(q)=(sqrt(q)+sqrt((1-q)(1-e^2)))/sqrt(1+2d).
+
+At each fixed e in (0,1), it tends to sqrt(1-e^2) as q tends to zero. The factors 1/sqrt(2) in the physical flagged reference cancel in this ratio. Hence the first-block factor is sharp even within the real, faithful, actual two-flag physical references.
+
+2. General return estimate, including noncommuting P,Q
+
+The ordered positive defect satisfies 0<=L_i<=b sqrt(A_i). Eigenvalue monotonicity gives Tr L_i^2<=b^2 Tr A_i; this is a trace inequality and does not incorrectly square a Loewner inequality.
+
+The compression of X^2 is A_i itself, not merely a matrix with the same trace. Expanding D^2 consequently gives
+
+  Tr(D^2)_ii=2 Tr(sqrt(A_i)L_i)<=2b q_i.
+
+Since (D^2)_11=L_1^2+BB* and (D^2)_22=L_2^2+B*B, the bound on ||B||_HS follows from both block traces. All block operators can be extended by zero to the common physical environment. This justifies the actual partial trace of
+(D^2)_12=-L_1 B-B L_2 and both Hilbert–Schmidt Cauchy estimates, even if S_1 and S_2 differ. The elementary scalar factor is
+
+  sqrt(min(q_1,q_2)) (sqrt(q_1)+sqrt(q_2))/sqrt(q_1 q_2)
+  =1+sqrt(min(q_1,q_2)/max(q_1,q_2))<=2.
+
+Thus T>=0, T_ii<=2b, and |T_12|<=2b sqrt(2b). The maximum absolute row sum and positivity respectively imply
+
+  ||T||<=2b(1+sqrt(2b)),  ||T||<=Tr T<=4b.
+
+The amplitude identities are exact:
+
+  ||F||_HS^2=||F_0||_HS^2=Tr(QK)=Tr P=1,
+  ||F-F_0||_HS^2=Tr(K Phi(D^2))=Tr(PT).
+
+No commutation or factorization of sqrt K is used. FF*=Y and F_0 F_0*=Y_0, and the stated Schatten factorization gives the factor 2. This proves exactly
+
+  ||Y-Y_0||_1<=2 sqrt(2b[1+min(1,sqrt(2b))]).
+
+Since b=e^2/2+O(e^4), its right side is 2e(1+O(e)), uniformly in dimension, support, and all positive spectra. The flagged commuting family is a subclass of the general domain and supplies the matching lower leading constant. Therefore the optimal general uniform leading constant is exactly 2, including when references and sources are required faithful.
+
+3. Exact commuting-output modulus 2e
+
+For diagonal P in the nonscalar Q basis, the overlap is indeed
+
+  Re Tr(F_0*F)=sum_i (P_i/q_i) Tr(sqrt(A_i)X_ii)
+              >=sqrt(1-e^2) sum_i P_i=sqrt(1-e^2).
+
+The trace order step pairs the positive sqrt(A_i) with the positive compression difference; no product order is asserted. The root fidelity of the two left Gram states is ||F_0*F||_1, also for singular amplitudes, by polar decomposition. It is at least the absolute overlap. Fuchs–van de Graaf in the full trace norm therefore gives 2sqrt(1-F_root^2)<=2e.
+
+For the physical two-flag family, Tr_E sigma=(S_++S_-)/2=diag(q,1-q) exactly. Both S signs are positive definite for 0<q<1/4 and 0<e<1, their traces are one, and the whitened off-diagonal norm is exactly e. The actual Petz return in each flag has common weight 1/2 and normalized vector sqrt(S_+) |0>/sqrt(q), with the sign conjugated in the other flag. The pinched return is exactly the source rho. The full trace norm sums the two flag weights, so no factor of two is lost or gained.
+
+The normalized vector's second coordinate is e sqrt(1-q)/sqrt(1+2d). Hence the pure-state distance is exactly the displayed formula
+
+  ||Y-Y_0||_1/e=2sqrt(1-q)/sqrt(1+2d).
+
+At fixed e it tends to 2 as q tends to zero. This proves the exact supremum 2e for every e in (0,1), without asserting a finite-q maximizer. Mixing P with I/2 by any t(q)>0 tending to zero changes both returns by trace norm at most O(t), uniformly in q, since these are trace-preserving positive recovery maps on the retained support. Thus the same fixed-e supremum is obtained using faithful sources. The references were already faithful.
+
+4. True loss, actual score, and faithful approximation
+
+The source is rho=I_flag/2 tensor P and has actual marginal P. The flag contributions -log 2 cancel in D(rho||sigma), giving
+
+  Delta=D(rho||sigma)-D(P||Q)=log q-(log S_+)_00.
+
+This is the actual entropy loss, with natural logarithms. In particular it is not the relative entropy to the recovered state, which need not be finite for this singular source.
+
+Put delta=q-lambda_-=lambda_+-(1-q). Rationalization of the spectral gap gives delta=O(e^2 q), uniformly for e<=1/2 and q<=1/4; the gap is at least 1/2. Thus p_+=delta/(lambda_+-lambda_-)=O(e^2 q). The exact identity
+
+  log q-log lambda_-=-log(1-e^2)+log(lambda_+/(1-q))
+
+has second term O(e^2 q). Also
+
+  (log S_+)_00=log lambda_-+p_+ log(lambda_+/lambda_-),
+
+where the last logarithm is O(1+|log q|), uniformly on the specified domain. This proves the claimed error O(e^2 q(1+|log q|)), including joint paths with very small e relative to q. Therefore Delta/e^2 tends to 1 on every joint path e,q to zero. Since rho=Y_0, the actual score ||rho-Y||_1^2/Delta tends to 4 and e/sqrt Delta tends to 1.
+
+For rho_t=I_flag/2 tensor P_t, the pinched ordinary return is still exactly rho_t. Direct expansion of the two relative entropies cancels Tr(P_t log P_t), and their difference is exactly affine in P_t, with coefficient log diag(q,1-q)-log S_+. Relative order gives
+
+  log(1-e) I<=log S_+-log diag(q,1-q)<=log(1+e) I,
+
+so its norm is at most theta=-log(1-e)=O(e). The change in loss is O(te), while the change in trace distance is O(t). For q=t=e^4 these are o(e^2) and o(e), respectively. All source and reference states in that approximation are faithful and physically consistent. Consequently both actual score and relative-loss ratio have the claimed limits.
+
+5. Finite-loss corollary and threshold
+
+The domain is exactly the inherited section-327 finite-loss domain: rho is supported in S=supp sigma=supp A and P is its actual marginal. The return-comparison bound itself does not require this source-support assumption; the finite entropy-loss conclusions do. Without finite D(rho||sigma), the loss argument would not be defined. The proof's reference to the physical setup and supported source corner supplies this restriction.
+
+When [P,Q]=0, V(Q^(-1)P) is scalar on each retained block and commutes with A. Positivity and the actual marginal imply rho is supported in E tensor supp P. On S intersect (E tensor supp P), Y_0=A V(Q^(-1)P) is strictly positive and
+
+  log Y_0=log A+V(log P-log Q).
+
+Here log P is taken only on supp P. This gives D(rho||Y_0)=Delta_0 exactly, without applying a logarithm to zero or replacing the physical source. Quantum Pinsker yields ||rho-Y_0||_1<=sqrt(2Delta_0). Theorem 329.1 has C_P=0, and triangle inequality with the sharp return modulus proves exactly the stated finite-loss bound sqrt(2a)+2e. It is valid also at zero loss; the score statements require positive loss.
+
+For the asymptotic statement it is useful to retain the unsquared inequality from Theorem 329.1:
+
+  Delta_0-Delta<=theta sqrt(2Delta_0),
+  sqrt(2Delta_0)<=theta+sqrt(theta^2+2Delta).
+
+Consequently the stronger directly usable finite expression is
+
+  ||rho-Y||_1<=2e+theta+sqrt(theta^2+2Delta).
+
+If limsup e/sqrt Delta<=x<infinity and Delta tends positively to zero, then e tends to zero and theta/sqrt Delta has limsup at most x. Dividing the last expression by sqrt Delta proves the claimed score bound [3x+sqrt(x^2+2)]^2. All estimates are uniform in changing dimension, joint support, and spectra.
+
+The increasing function 3x+sqrt(x^2+2) equals sqrt 6 at
+
+  x_*=(3sqrt(6)-sqrt(22))/8
+     =0.3322566835657630925032778... .
+
+For any sequence whose scores have lower limit at least 6, a subsequence with a finite relative-ratio limit below x_* would violate this bound. Thus liminf e/sqrt Delta>=x_*. In particular this applies to scores converging to six. It does not claim the same conclusion from merely limsup score>=6 along a different subsequence, and does not claim this threshold is sharp for the actual score.
+
+6. Supplementary numerical sanity check and scope
+
+An in-memory 70-digit calculation using the exact two-by-two spectral formulas, q=t=e^4, gave:
+
+  e       return-distance/e   singular Delta/e^2   faithful actual score
+  0.1     1.980294354210258    1.004211302018930    3.904928559054846
+  0.01    1.999800029994251    1.000049829125771    3.999000873255532
+  0.001   1.999998000003000    1.000000499973702    3.999990000124190
+
+These checks support, but do not replace, the analytic verification above. No Lean verification is claimed. No workers, external writes, Git mutations, or worktrees were used. The only deliverable created is this audit.txt; no temporary calculation files or worktrees require cleanup.
