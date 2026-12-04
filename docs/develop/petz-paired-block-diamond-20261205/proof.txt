@@ -1,0 +1,136 @@
+Sharp finite relative change of a two-block Petz channel, with ancillary systems
+
+Use the physical model and square-root normalization of Theory #419.
+Let Phi=Tr_E be the actual partial trace, Q=Phi(sigma)>0 a nonscalar
+qubit density, and let A be the pinching of sigma in the Q basis.
+Put H=sigma-A and e=||A^(-1/2) H A^(-1/2)||<1, taking the inverse on
+the support. Use the actual recovery channels
+
+  R_sigma(P)=sqrt(sigma)(I_E tensor Q^(-1/2) P Q^(-1/2))sqrt(sigma),
+  R_A(P)=sqrt(A)(I_E tensor Q^(-1/2) P Q^(-1/2))sqrt(A).
+
+Suppose sigma admits an orthogonal decomposition into one- or
+two-dimensional blocks with at most one basis vector from each of the
+two retained eigenspaces in a block. Concretely, the environmental
+bases in the two eigenspaces can differ. Each block pairs one vector
+|1> tensor f_i with one vector |2> tensor g_i, or consists of one
+unmatched vector. This includes classical physical flags over arbitrary
+qubit matrices whose total marginal Q is diagonal. The physical
+partial-trace equality Phi(sigma)=Phi(A)=Q is required throughout.
+
+The diamond norm of R_sigma-R_A is at most 2e. For each fixed
+0<e<1 the supremum over this class of physical references is 2e.
+The upper permits every retained input including coherent inputs
+entangled with an arbitrary finite auxiliary system. The same
+attaining family can use faithful references and faithful inputs.
+
+1. A pointwise square-root inequality for each matched block.
+
+On a matched block, write A=diag(u^2,v^2) and let w be its complex
+off-diagonal entry of H. If u or v is zero then positivity gives w=0,
+and this block contributes no difference. For u,v>0 put
+
+  k=|w|/(uv) <= e,   s=sqrt(1-k^2),
+  g=sqrt(u^2+v^2+2suv),   l=u+v-g.
+
+Write S=sqrt(A), X=sqrt(sigma). The two-by-two formula
+X=(sigma+suv I)/g follows from Cayley--Hamilton. The normalized
+matrix g S^(-1)[(SX+XS)/2-sA-H/2]S^(-1) has diagonal entries
+(1-s)u+s l and (1-s)v+s l, with upper off-diagonal w l/(2uv).
+Both diagonals are nonnegative. Also
+
+  l=2(1-s)uv/(u+v+g) <= (1-s)sqrt(uv).
+
+Their product is therefore at least (1-s)^2 uv >= l^2, which
+dominates the squared off-diagonal modulus k^2 l^2/4. The matrix
+is positive semidefinite. The equality
+(X-S)^2=2A+H-SX-XS gives, blockwise and hence globally,
+
+  (sqrt(sigma)-sqrt(A))^2 <= 2(1-sqrt(1-e^2)) A.          (1)
+
+No simultaneous basis in the environment is needed for (1). Only
+the two-dimensional orthogonal block decomposition on the joint
+space is used.
+
+2. Trace distance and the ancillary upper.
+
+With any finite ancillary space C and density P on R tensor C, put
+K=(Q^(-1/2) tensor I_C)P(Q^(-1/2) tensor I_C). The two left-Gram
+amplitudes are F=(X tensor I_C)(I_E tensor sqrt(K)) and its analogue
+F_0 with S. The two norms are one in Hilbert--Schmidt norm since
+Phi(sigma)=Phi(A)=Q. In (1), take the trace after weighting by
+I_E tensor K. This gives ||F-F_0||_HS^2 <=2(1-sqrt(1-e^2)), so
+Re Tr(F_0*F)>=sqrt(1-e^2). Vectorizing F,F_0 gives two normalized
+purifications of the actual return densities. The pure-state trace
+distance formula and partial-trace contraction bound the distance
+between the actual returns by 2e. This certifies the diamond norm:
+on a Hermitian test use its scaled Jordan parts to reduce to density
+tests, and for any non-Hermitian Z apply this Hermitian bound to the
+extra-ancilla block [[0,Z],[Z*,0]], whose trace norm is 2||Z||_1.
+
+For the lower use the two opposite phase flag states of #419,
+with common retained diagonal q,1-q, relative off-diagonal e,
+and P the rare retained eigenvector. The actual output distance is
+
+  2e sqrt(1-q)/sqrt(1+2sqrt(q(1-q)(1-e^2))).
+
+It tends to 2e as q decreases to zero, with faithful references
+throughout. Replacing P by a vanishing mixture with the retained
+maximally mixed input preserves the limit by the trace-norm
+contraction of both channels on differences of densities.
+
+3. Parallel and sequential statistical experiments in the symmetric class.
+
+Use the canonical Stinespring isometries V_X and V_S obtained by
+vectorizing the environmental column of X or S. Precisely, for a
+retained input vector z, set
+
+  V_X z = sum_a [X(|a> tensor Q^(-1/2)z)] tensor |a>
+
+with an orthonormal environmental basis |a>. Then tracing out the
+last factor gives R_sigma, and V_S is defined by the same formula
+with S. These are isometries by the retained marginal identity.
+Their overlap M=V_S*V_X=Q^(-1/2)Phi(SX)Q^(-1/2) satisfies
+Re M>=sqrt(1-e^2) I by (1) and Phi(H)=0.
+
+For the following multi-use statements assume Phi([S,X])=0, so
+M is Hermitian and s_e I<=M<=I, where s_e=sqrt(1-e^2). A
+sufficient physical condition is an environmental unitary U
+such that (U tensor I)A(U* tensor I)=A and
+(U tensor I)sigma(U* tensor I)=(I tensor J)sigma(I tensor J),
+where J is the difference of the two retained projections.
+Indeed environmental conjugation leaves Phi invariant, while
+retained conjugation conjugates Phi(SX) by J. Thus Phi(SX) is
+diagonal and its two entries Tr(S_i X_ii) are real. The two
+opposite-phase flag family has this symmetry, with U swapping flags.
+
+For N parallel uses, the common dilation overlap is M^(tensor N),
+which is at least s_e^N I. The pure-state trace formula gives
+
+  ||R_sigma^(tensor N)-R_A^(tensor N)||_diamond
+       <=2 sqrt(1-(1-e^2)^N).
+
+Its supremum over the stated symmetric class is equal to the right
+side, for every fixed N and e. On the actual rare product input to
+the two-flag family, both outputs have the same flag weights, and
+in each flag their normalized conditional states are pure with
+overlap modulus c(q)=<0|sqrt(S_+)|0>/sqrt(q). It is the same for
+both flags and tends to s_e as q tends to zero. The product experiment
+has trace distance exactly 2 sqrt(1-c(q)^(2N)).
+
+With arbitrary sequential controls and memory from the same input,
+retain the environment at each use in the analysis, and dilate
+every control to a common isometry, including outcome records.
+The full purifications start with overlap one. At each use its
+change is an inner product with M-I applied on the queried register,
+so it has absolute value at most 1-s_e, independently of the
+controls and their memory dimensions. The actual accessible states
+at the end have trace distance at most
+
+  2 sqrt(1-[max(0,1-N(1-s_e))]^2).
+
+The parallel lower and this sequential upper match the order
+min(1,e sqrt(N)) with universal positive constants throughout
+0<e<1 and integers N>=1. These statements concern the physical
+comparison of the two recovery channels. They apply to collective
+measurement and sequential discrimination with feedback.

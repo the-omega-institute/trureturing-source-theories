@@ -1,0 +1,126 @@
+Referee verdictMain separation verified Two qualificationsThe proposed coherent-versus-classical-feedback separation is mathematically sound for the explicit two-flag physical pair, subject to the stated inherited purification-overlap lemma. I find no faulty first-order sign, decoder error, hidden cross-query quantum resource in the specified classical model, or failure of the uniform binomial lower-bound argument.The principal quantitative coefficients are correct.There are two qualifications: the distance convention must be made explicit, and the opposite-phase equal-block assertion requires its separate construction from proof.txt, which is not included in the supplied material.1. Physical realization and relative parameterThe construction passes the basic physical checks.For each flag,
+$$\det S_1(t)=\frac{4(1-t^2)}{225},
+\qquad
+\det S_2(t)=\frac{9-4t^2}{225}.$$
+Both blocks are positive definite for  $|t|<1$ . Moreover,
+$$\operatorname{Tr}(S_1+S_2)=1,
+\qquad
+\operatorname{Tr}_{E}\sigma_t
+=Q=\operatorname{diag}(2/15,13/15).$$
+The pinching is exactly  $A$ , not an independently chosen approximation.The two relative block norms are
+$$\left\|A_1^{-1/2}(S_1-A_1)A_1^{-1/2}\right\|=|t|,$$
+
+$$\left\|A_2^{-1/2}(S_2-A_2)A_2^{-1/2}\right\|
+=\frac{2|t|}{3}.$$
+Thus the actual relative parameter is exactly
+$$\boxed{e=|t|.}$$
+Also,
+$$\sum_f L_f(t)^\dagger L_f(t)
+=Q^{-1/2}\left(\sum_f S_f(t)\right)Q^{-1/2}=I.$$
+These are genuine trace-preserving ordinary Petz channels with the same physical marginal.2. Coherent decoder and phase coefficientThe baseline squared norms are
+$$p_1=\frac{21}{52},\qquad
+p_2=\frac{31}{52}.$$
+They are identical for the two logical basis states within each flag, and sum to one.The controlled decoder is legitimate: it uses only the physical flag and the retained auxiliary register  $C$ . It does not depend on  $t$ . The baseline decoded channel is exactly the identity.The coherence factor is correctly oriented:
+$$\lambda(t)=
+\sum_f
+\left\langle
+U_{f,-}L_f(t)|-\rangle,\,
+U_{f,+}L_f(t)|+\rangle
+\right\rangle.$$
+In particular, conjugate linearity in the first argument is important here.Writing  $c_f=w_f/(2(u_f+v_f)\sqrt{q_1q_2})$ , the two relevant derivatives are
+$$\langle L_f(0)|+\rangle,L_f'(0)|+\rangle
+=ic_f(u_f-v_f)\sqrt{q_1q_2},$$
+with the corresponding minus-state expression having the opposite sign. Equivalently, retaining the unsimplified coefficient from the question, the two contributions to  $\lambda'(0)$  add rather than cancel.Consequently,
+$$\lambda'(0)=i\kappa,$$
+where
+$$\begin{aligned}
+\kappa
+&=\frac{2}{15}
+\frac{-1/3+1/2}{\sqrt{26}/15}\\
+&=\boxed{\frac{1}{3\sqrt{26}}}.
+\end{aligned}$$
+Exact coefficient checkedThere is no sign error in the claimed positive phase.Analyticity gives
+$$\lambda(t)=1+i\kappa t+O(t^2),
+\qquad
+\log\lambda(t)=i\kappa t+O(t^2).$$
+The distinction between the first-order phase and the second-order modulus loss is correctly maintained.3. Coherent accumulationFor the sequential construction, the decoded logical coherence is multiplied by  $\lambda(t)^N$ . The parallel GHZ construction implements the same product without retaining quantum memory between calls.The relevant binary output difference has off-diagonal entries
+$$\frac{\lambda(t)^N-1}{2},
+\qquad
+\frac{\overline{\lambda(t)}^N-1}{2}.$$
+Its trace norm is
+$$\boxed{\left|1-\lambda(t)^N\right|.}$$
+Therefore, for sufficiently small  $Ne$ ,
+$$\left|1-\lambda(t)^N\right|\ge cNe.$$
+The upper bound follows from the single-use diamond estimate and telescoping:
+$$\|\mathcal R_\sigma^{\otimes N}
+-\mathcal R_A^{\otimes N}\|_\diamond
+\le 2Ne.$$
+The same argument applies to arbitrary adaptive quantum strategies, by inserting the channels one at a time and using contractivity.Thus, in trace-norm convention,
+$$\boxed{\Theta(\min\{1,Ne\}).}$$
+The proposed choice
+$$N(t)=\left\lfloor\frac{\pi}{\kappa t}\right\rfloor$$
+indeed gives
+$$Ne^2\longrightarrow0,\qquad
+\lambda(t)^N\longrightarrow-1.$$
+Hence the trace norm tends to two.Terminology correction: if the manuscript uses trace distance in the conventional sense  $\frac12\|\rho-\sigma\|_1$ , the displayed distance must be divided by two. The claimed limiting value two uses trace norm, not conventional trace distance.4. Classical-feedback upper boundThe affinity argument is valid.For a common history and fixed private seed, the policy selects the same next input and measurement under both hypotheses. The conditional physical outputs may differ, but the inherited purification lemma supplies purifications with overlap at least
+$$s_e=\sqrt{1-e^2}.$$
+For the common POVM,
+$$\begin{aligned}
+\sum_y\sqrt{p_0(y)p_1(y)}
+&\ge \sum_y
+|\langle f_0,(M_y\otimes I)f\rangle|\\
+&\ge |\langle f_0,f\rangle|\\
+&\ge s_e.
+\end{aligned}$$
+The second inequality follows from the triangle inequality and POVM completeness.Multiplying conditional affinities along the common-history tree gives
+$$\mathcal A(P_0^{(N)},P_1^{(N)})
+\ge (1-e^2)^{N/2}.$$
+Finally,
+$$\|P_0^{(N)}-P_1^{(N)}\|_1
+\le 2\sqrt{1-\mathcal A^2}.$$
+Therefore,
+$$\boxed{
+\|P_0^{(N)}-P_1^{(N)}\|_1
+\le 2\sqrt{1-(1-e^2)^N}.
+}$$
+This is an adaptive bound, not merely a bound for predetermined probes.Importantly, the classical model really does exclude cross-query quantum memory: the reference and output are measured before the next call, and only the classical transcript survives. A fresh reference can be arbitrarily large and entangled with its current probe without invalidating the proof.A quantum memory retained across calls would invalidate the common-history classical argument, but that is precisely the resource distinguishing the two experiments.5. Binary lower bound and uniformityThe explicit readout also checks out.For the first retained basis-state probe,
+$$b_1(t)=\frac{\sqrt{S_1(t)}|1\rangle}{\sqrt{q_1}}.$$
+Differentiating the square-root identity gives
+$$\frac{d}{dt}
+\operatorname{Tr}(Yb_1(t)b_1(t)^\dagger)\bigg|_{t=0}
+=
+-\frac{2u_1w_1}{(u_1+v_1)q_1}.$$
+The proposed effect is positive:
+$$0\le E=\frac{I-|1\rangle\langle1|\otimes Y}{2}\le I.$$
+The other flag contributes the necessary constant term. Consequently,
+$$p(t)=\frac12+\delta(t),
+\qquad
+\boxed{\delta'(0)=\frac13.}$$
+The sign is positive for the stated first outcome.For the statistical lower bound, put  $k=\lceil N/2\rceil$  and consider
+$$T(p)=\Pr_p\{X\ge k\},
+\qquad X\sim\operatorname{Bin}(N,p).$$
+The exact derivative is
+$$T'(p)=N\binom{N-1}{k-1}
+p^{k-1}(1-p)^{N-k}.$$
+At  $p=1/2$ ,
+$$T'(1/2)\ge c\sqrt N.$$
+For  $0\le p-1/2\le c_2/\sqrt N$ , the logarithm of the derivative ratio is bounded below by
+$$-C\bigl(\sqrt N(p-1/2)+N(p-1/2)^2\bigr).$$
+This is uniformly bounded below by an absolute constant. Integrating proves
+$$T(1/2+\delta)-T(1/2)
+\ge c_3\min\{1,\delta\sqrt N\}.$$
+Since the two complementary events have opposite probability differences, the resulting L1 separation is at least
+$$\boxed{c\min\{1,e\sqrt N\}}$$
+for the explicit small-positive- $e$  family.There is no hidden assumption of a fixed- $N$  Taylor approximation: the derivative estimate is uniform on the required shrinking interval.6. Remaining qualificationsTwo points should be addressed before treating the entire manuscript as fully established.1. Opposite-phase equal-block family. The asserted parallel rate
+\[
+\Theta(\min{1,e\sqrt N})
+\]
+is not derived by the supplied phase construction. It requires the separate equal-block calculation. Its validity cannot be independently certified without the corresponding definitions and expansion from proof.txt.2. Scope of the supremum. The coherent lower bound is established explicitly for the displayed fixed references in the small- $e$  regime. Extending a uniform supremum-over-the-entire-paired-block-class statement to larger  $e$  requires checking the referenced symmetric witness and confirming that it satisfies the same class restrictions. The small-signal result itself does not need that extension.Final mathematical assessmentClaimVerdictActual physical partial-trace marginalVerifiedExact relative parameter  $e=t$ VerifiedOrdinary Petz Kraus normalizationVerifiedFixed baseline decoderVerifiedCoherent phase signVerifiedExact coefficient  $1/(3\sqrt{26})$ VerifiedCoherent  $\Theta(Ne)$  small-signal accumulationVerifiedArbitrary adaptive coherent upper boundVerifiedClassical adaptive affinity upper boundVerified, conditional on inherited purification lemmaBinary readout coefficient  $1/3$ VerifiedUniform binomial lower boundVerifiedClassical  $\Theta(e\sqrt N)$  lower boundVerifiedOpposite-phase parallel familyNot independently checkedConclusion: The central separation is a genuine mathematical separation between coherent quantum accumulation and classical-feedback discrimination for the same physical two-flag ordinary Petz pair:
+$$\boxed{
+\begin{aligned}
+\text{Coherent:}\quad&
+\Theta(\min\{1,Ne\}),\\
+\text{Classical feedback:}\quad&
+\Theta(\min\{1,e\sqrt N\}).
+\end{aligned}}$$
+The second line is established for the specified classical experiment by the matching upper and explicit lower bounds. The first line is established for the displayed small-signal physical family.The strongest feature is that the coherent advantage survives with fixed physical dimension, fixed nonscalar marginal, and  $Ne^2\to0$ . It is not an artifact of changing the marginal or using an unphysical channel perturbation.

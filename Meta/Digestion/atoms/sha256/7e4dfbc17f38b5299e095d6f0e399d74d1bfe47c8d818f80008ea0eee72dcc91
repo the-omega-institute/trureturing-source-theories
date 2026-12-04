@@ -1,0 +1,17 @@
+## 336. Exact symmetric parallel supremum and adaptive order
+
+Put $s_e=\sqrt{1-e^2}$. For an orthonormal basis $(|a\rangle)$ of $E$ define
+
+$$
+V_Xz=\sum_a X(|a\rangle\otimes Q^{-1/2}z)\otimes|a\rangle,
+\qquad V_Sz=\sum_a S(|a\rangle\otimes Q^{-1/2}z)\otimes|a\rangle.
+$$
+
+Their output is $(E\otimes R)\otimes E_{\rm copy}$. Tracing out **only the final copy** gives the actual joint recovery output on $E\otimes R$. Both maps are isometries, and
+
+$$
+M=V_S^*V_X=Q^{-1/2}\Phi(SX)Q^{-1/2},\qquad \operatorname{Re}M\succeq s_e I.
+$$
+
+The last inequality follows by partially tracing Theorem 335.1 and using $\Phi(H)=0$. Call the subclass with $\Phi([S,X])=0$ symmetric; there $s_eI\preceq M\preceq I$, since an overlap of isometries is a contraction. One sufficient physical symmetry is an environmental unitary $U$ preserving $A$ and carrying $\sigma$ to $(I_E\otimes J)\sigma(I_E\otimes J)$, with $J=|1\rangle\langle1|-|2\rangle\langle2|$. Partial-trace invariance then makes $\Phi(SX)$ diagonal, with real entries $\operatorname{Tr}(S_iX_{ii})$. Swapping the two flags in Theorem 333.1 supplies this symmetry.
+

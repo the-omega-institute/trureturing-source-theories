@@ -2578,3 +2578,181 @@ The mathematical source is [the submitted sharp-relative proof](../petz-sharp-re
 These are repository-derived ordinary mathematical proofs and reviews, not Lean verification or a historical-priority certificate. Schur complements, operator concavity, polar decomposition, Schatten Cauchy–Schwarz, Pinsker and Fuchs–van de Graaf are the standard ingredients; the actual-loss transfer is explicitly inherited from #418. No numerical assertion is used in the proof. The sharpness claims concern the root compression, the uniform leading return comparison and the commuting finite-$e$ supremum. The same family's actual score tends to four, which does not determine the full unrestricted rank-two constant $C(2)$. The full noncentralizer $C(2)$ problem remains open here; neither an unrestricted exact finite-$e$ modulus nor attainability of score six is established.
 
 ## 追加锚（本行以下为增补区）
+
+## 335. Paired joint blocks: sharp ancillary diamond modulus
+
+This append follows [#419](https://github.com/the-omega-institute/trureturing-source-theories/pull/419), without changing §§331–334. Work in their finite-dimensional physical domain: $\Phi=\operatorname{Tr}_E$, retained qubit $R$, actual nonscalar $Q=\Phi(\sigma)>0$, its pinching $A=\mathcal E_Q(\sigma)$, $H=\sigma-A$, and $e=\|A^{-1/2}HA^{-1/2}\|_\infty<1$ on the support. In addition, assume an orthogonal decomposition of $E\otimes R$ into one- or two-dimensional invariant blocks, each containing at most one vector from each retained spectral sector. Thus a matched block pairs $f_i\otimes|1\rangle$ with $g_i\otimes|2\rangle$; the two environmental bases may differ. Always require the actual identity $\Phi(\sigma)=\Phi(A)=Q$, including cancellation of all partial-trace off-diagonals. The ordinary recovery channels, with accessible joint output $E\otimes R$, are
+
+$$
+\mathcal R_\sigma(P)=X(I_E\otimes Q^{-1/2}PQ^{-1/2})X,\qquad
+\mathcal R_A(P)=S(I_E\otimes Q^{-1/2}PQ^{-1/2})S,
+\quad X=\sqrt\sigma,\ S=\sqrt A.
+$$
+
+They are CPTP by the actual marginal identity. All distances below are the **full** trace norm or full classical $L^1$, with maximum two; total variation is half the displayed classical distance. Channel experiments permit arbitrary finite ancillary systems and hypothesis-independent controls. Suprema range over the stated physical reference class at exact relative parameter $e$, and are not lower bounds for every pair.
+
+**Theorem 335.1 (Exact paired-block supremum).** For $0<e<1$,
+
+$$
+(X-S)^2\preceq2(1-\sqrt{1-e^2})A,\qquad
+\|\mathcal R_\sigma-\mathcal R_A\|_\diamond\le2e,\qquad
+\sup_{\rm paired}\|\mathcal R_\sigma-\mathcal R_A\|_\diamond=2e.
+$$
+
+The upper bound allows every retained input entangled with an arbitrary finite ancilla. The supremum is unchanged by requiring faithful references and faithful inputs.
+
+Proof. On a positive matched block write $A=\operatorname{diag}(u^2,v^2)$, $H_{12}=w$, $k=|w|/(uv)\le e$, $s=\sqrt{1-k^2}$, $g=\sqrt{u^2+v^2+2suv}$ and $l=u+v-g$. Cayley–Hamilton gives $X=(\sigma+suvI)/g$. The Hermitian matrix
+
+$$
+gS^{-1}\bigl[(SX+XS)/2-sA-H/2\bigr]S^{-1}
+=\begin{pmatrix}(1-s)u+sl&wl/(2uv)\\\bar w l/(2uv)&(1-s)v+sl\end{pmatrix}
+$$
+
+is positive: its diagonals are nonnegative and their product is at least $(1-s)^2uv\ge l^2\ge k^2l^2/4$, since $l=2(1-s)uv/(u+v+g)\le(1-s)\sqrt{uv}$. Hence $(X-S)^2=2A+H-SX-XS\preceq2(1-s)A$. A zero $u$ or $v$ forces $w=0$ by positivity; unmatched blocks contribute zero. Taking the orthogonal sum proves the first inequality without identifying the two environmental bases.
+
+For a density $P$ on $R\otimes C$, set $K=(Q^{-1/2}\otimes I_C)P(Q^{-1/2}\otimes I_C)$ and $F=(X\otimes I_C)(I_E\otimes\sqrt K)$, $F_0=(S\otimes I_C)(I_E\otimes\sqrt K)$. The actual marginal identity gives $\|F\|_{\rm HS}=\|F_0\|_{\rm HS}=1$. Weighting the first inequality by $I_E\otimes K$ gives $\|F-F_0\|_{\rm HS}^2\le2(1-\sqrt{1-e^2})$, so $\operatorname{Re}\operatorname{Tr}(F_0^*F)\ge\sqrt{1-e^2}$. Vectorization purifies the actual left-Gram outputs. The pure-state trace formula and partial-trace contraction give distance at most $2e$. Jordan decomposition extends this to Hermitian tests; applying that bound with an extra ancillary qubit to $\left(\begin{smallmatrix}0&Z\\Z^*&0\end{smallmatrix}\right)$, of norm $2\|Z\|_1$, covers every diamond-norm test. Theorem 333.1's physical opposite-phase two-flag family has rare-input distance
+
+$$
+\frac{2e\sqrt{1-q}}{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}}\longrightarrow2e
+\quad(q\downarrow0).
+$$
+
+Its references are faithful; replacing the rare input by a vanishing mixture with $I/2$ preserves the limit by channel contraction. This proves sharpness as a supremum.
+
+## 336. Exact symmetric parallel supremum and adaptive order
+
+Put $s_e=\sqrt{1-e^2}$. For an orthonormal basis $(|a\rangle)$ of $E$ define
+
+$$
+V_Xz=\sum_a X(|a\rangle\otimes Q^{-1/2}z)\otimes|a\rangle,
+\qquad V_Sz=\sum_a S(|a\rangle\otimes Q^{-1/2}z)\otimes|a\rangle.
+$$
+
+Their output is $(E\otimes R)\otimes E_{\rm copy}$. Tracing out **only the final copy** gives the actual joint recovery output on $E\otimes R$. Both maps are isometries, and
+
+$$
+M=V_S^*V_X=Q^{-1/2}\Phi(SX)Q^{-1/2},\qquad \operatorname{Re}M\succeq s_e I.
+$$
+
+The last inequality follows by partially tracing Theorem 335.1 and using $\Phi(H)=0$. Call the subclass with $\Phi([S,X])=0$ symmetric; there $s_eI\preceq M\preceq I$, since an overlap of isometries is a contraction. One sufficient physical symmetry is an environmental unitary $U$ preserving $A$ and carrying $\sigma$ to $(I_E\otimes J)\sigma(I_E\otimes J)$, with $J=|1\rangle\langle1|-|2\rangle\langle2|$. Partial-trace invariance then makes $\Phi(SX)$ diagonal, with real entries $\operatorname{Tr}(S_iX_{ii})$. Swapping the two flags in Theorem 333.1 supplies this symmetry.
+
+**Theorem 336.1 (Symmetric query bounds).** For integers $N\ge1$,
+
+$$
+\sup_{\rm symmetric}\|\mathcal R_\sigma^{\otimes N}-\mathcal R_A^{\otimes N}\|_\diamond
+=2\sqrt{1-(1-e^2)^N}.
+$$
+
+Every adaptive $N$-call experiment with arbitrary quantum memory in this subclass has final distance at most
+
+$$
+2\sqrt{1-\bigl[\max\{0,1-N(1-s_e)\}\bigr]^2}.
+$$
+
+Thus the parallel and adaptive suprema both have order $\min\{1,e\sqrt N\}$, with absolute positive constants uniformly in $N\ge1$, $0<e<1$. The adaptive statement is an order theorem, not an exact finite-$N$ optimum.
+
+Proof. The parallel dilation overlap is $M^{\otimes N}\succeq s_e^NI$, also with arbitrary entangled inputs and ancillas. Purification gives the displayed upper. For Theorem 333.1's rare product input, each flag string has the same probability under both hypotheses and pure conditional outputs of overlap $c(q)^N$, where
+
+$$
+c(q)=\frac{\sqrt q+s_e\sqrt{1-q}}{\sqrt{1+2s_e\sqrt{q(1-q)}}}\longrightarrow s_e.
+$$
+
+Summing orthogonal flag blocks gives exactly $2\sqrt{1-c(q)^{2N}}$, proving the supremum. In the adaptive comparison purify the initial state and each common control, including outcome records, and retain all inaccessible dilation copies for analysis. Each use changes the cross-hypothesis purification overlap by a matrix element of $M-I$ between normalized vectors, of modulus at most $1-s_e$. Starting from overlap one gives modulus at least $\max\{0,1-N(1-s_e)\}$ and proves the adaptive upper. Finally $e^2/2\le1-s_e\le e^2$, and the parallel lower is at least $2\sqrt{1-\exp(-Ne^2)}$. These give both order bounds. Positivity of $M$ does not justify a multiplicative overlap bound between different adaptive branch vectors.
+
+## 337. Fixed-marginal physical flags with coherent accumulation
+
+**Theorem 337.1 (Same-pair coherent order).** There are two faithful physical flags with fixed $A$ and fixed nonscalar $Q$ for which, for every sufficiently small $e>0$, the optimal parallel and quantum-memory adaptive distances with at most $N$ calls both have order $\min\{1,Ne\}$, with absolute positive constants. Along a sequence with $Ne^2\to0$ an actual binary readout has full distance tending to two.
+
+Proof. In the retained eigenbasis put
+
+$$
+A_1=\operatorname{diag}(1,4)/15,\quad A_2=\operatorname{diag}(1,9)/15,\quad
+S_f(t)=A_f+t\begin{pmatrix}0&iw_f\\-iw_f&0\end{pmatrix},
+\quad (w_1,w_2)=(2/15,-2/15).
+$$
+
+Set $A=A_1\oplus A_2$, $\sigma_t=S_1(t)\oplus S_2(t)$ on two accessible environmental flags. For $|t|<1$ both are faithful density matrices, $\Phi(\sigma_t)=\Phi(A)=Q=\operatorname{diag}(2,13)/15$, and the two whitened perturbation norms are $|t|$ and $2|t|/3$. Thus $e=|t|$ exactly. The actual Petz Kraus operators, including their output flags, are $|f\rangle\otimes L_f(t)$ with $L_f(t)=\sqrt{S_f(t)}Q^{-1/2}$; completeness is $\sum_fL_f(t)^*L_f(t)=I$.
+
+Here is a CPTP code with no postselection. Isometrically encode a logical qubit by $|0_L\rangle\mapsto|+\rangle|0_C\rangle$, $|1_L\rangle\mapsto|-\rangle|1_C\rangle$, where $|\pm\rangle=(|1\rangle\pm|2\rangle)/\sqrt2$. Write $u_f=\sqrt{(A_f)_{11}}$, $v_f=\sqrt{(A_f)_{22}}$, $q_1=2/15$, $q_2=13/15$, $a_f=u_f/\sqrt{q_1}$, $b_f=v_f/\sqrt{q_2}$ and $r_f=\sqrt{a_f^2+b_f^2}$. After reading the physical flag, apply to the retained output, coherently controlled on $C$, the fixed unitaries
+
+$$
+U_{f,+}=\frac1{r_f}\begin{pmatrix}a_f&b_f\\-b_f&a_f\end{pmatrix},\qquad
+U_{f,-}=\frac1{r_f}\begin{pmatrix}a_f&-b_f\\b_f&a_f\end{pmatrix}.
+$$
+
+Discard that output and the flag, keeping $C$. Both baseline vectors $U_{f,\pm}L_f(0)|\pm\rangle$ equal $\sqrt{p_f}|0\rangle$, where $(p_1,p_2)=(21/52,31/52)$, so the decoded baseline is exactly the identity, including on entangled logical inputs. The decoded perturbed map preserves populations and multiplies the upper coherence by
+
+$$
+\lambda(t)=\sum_f\langle U_{f,-}L_f(t)|-\rangle,\ U_{f,+}L_f(t)|+\rangle\rangle,
+\qquad \lambda(0)=1,\quad |\lambda(t)|\le1,
+$$
+
+where the inner product is conjugate-linear in its first vector. Differentiating the square identity gives $(\sqrt{S_f})'_{12}(0)=iw_f/(u_f+v_f)$ and exactly
+
+$$
+\langle L_f(0)|+\rangle,L_f'(0)|+\rangle\rangle
+=\frac{iw_f(u_f-v_f)}{2(u_f+v_f)\sqrt{q_1q_2}},\qquad
+\lambda'(0)=i\kappa,\quad
+\kappa=\sum_f\frac{w_f(u_f-v_f)}{(u_f+v_f)\sqrt{q_1q_2}}
+=\frac{(2/15)[-1/3-(-1/2)]}{\sqrt{26}/15}
+=\frac1{3\sqrt{26}}.
+$$
+
+The minus-vector inner product has the opposite sign, so conjugating its derivative in $\lambda$ makes the two contributions add. Analyticity on a fixed neighborhood gives $\log\lambda(t)=i\kappa t+O(t^2)$ on the branch through zero. Repeatedly encode and decode a logical equal superposition using coherent memory; alternatively locally encode a parallel logical GHZ state and locally decode after all channel uses. On the surviving span of $|0^N\rangle,|1^N\rangle$ (or the memory basis sequentially), the output difference is $\frac12\left(\begin{smallmatrix}0&z\\\bar z&0\end{smallmatrix}\right)$ with $z=\lambda(t)^N-1$. Its trace norm is $|z|$. For $z\ne0$, the binary Helstrom effect on this span is
+
+$$
+E_z=\frac12\begin{pmatrix}1&z/|z|\\\bar z/|z|&1\end{pmatrix},
+$$
+
+extended by zero off the span, with complementary effect $I-E_z$. Its measured $L^1$ distance is exactly $|z|$. Taking $t\downarrow0$ and $N=\lfloor\pi/(\kappa t)\rfloor$ gives $Ne^2\to0$, $\lambda(t)^N\to-1$, and distance tending to two with unchanged $Q$ and physical dimension.
+
+For uniform order on this same pair with $e=t$ sufficiently small, analyticity gives $\kappa e/2\le\arg\lambda(e)\le2\kappa e$ and $\log|\lambda(e)|\ge-Ce^2$. If $Ne\le c_0$ for a fixed small positive $c_0$, the imaginary part of $\lambda(e)^N$ is at least $cNe$. Otherwise use $m=\lfloor c_0/e\rfloor\le N$ calls, after reducing the small-$e$ cutoff so $e\le c_0/2$; then $me\in[c_0/2,c_0]$ gives a positive constant lower bound. Ignore unused calls. Theorem 335.1 and the channel hybrid argument bound every parallel or adaptive experiment by $2\min\{1,Ne\}$. This proves the same-pair orders. Over the whole paired class the same orders hold uniformly for all $0<e<1$: above the small cutoff use the one-copy symmetric witness of §333 and ignore extra calls.
+
+These are channel-query experiments with entangled inputs or retained quantum memory. For a fixed one-call probe, its iid output states instead satisfy $\|\rho_e^{\otimes N}-\rho_0^{\otimes N}\|_1\le2\sqrt{1-(1-e^2)^N}$ by tensoring the one-call purifications, even with a collective final measurement. The GHZ experiment is not such a fixed-input iid test.
+
+## 338. Classical feedback on exactly the same pair
+
+**Theorem 338.1 (Fresh-probe classical order).** Allow at most $N$ calls, a fresh probe with an arbitrary finite reference at each call, and a finite-outcome POVM measuring the entire output and that reference before the next call. Only a classical transcript and a hypothesis-independent private seed persist. Inputs and measurements may depend on their whole classical history. For every paired-block pair,
+
+$$
+\|P_1^{(N)}-P_0^{(N)}\|_1\le2\sqrt{1-(1-e^2)^N}.
+$$
+
+For exactly the $A,\sigma_t,Q$ of Theorem 337.1 with $e=t>0$ sufficiently small, the optimal distance in this model is $\Theta(\min\{1,e\sqrt N\})$, with absolute positive constants. Thus these same physical channels have coherent order $\min\{1,Ne\}$ and classical-feedback order $\min\{1,e\sqrt N\}$.
+
+Proof. Fix a seed and a common history. The next input and POVM $(M_y)$ are identical under both hypotheses. Theorem 335.1 supplies output purifications $f_0,f_1$ of overlap at least $s_e$. Lifting the POVM to their purification space and applying Cauchy–Schwarz gives
+
+$$
+\sum_y\sqrt{p_0(y\mid h)p_1(y\mid h)}
+\ge\sum_y|\langle f_0,(M_y\otimes I)f_1\rangle|
+\ge|\langle f_0,f_1\rangle|\ge s_e.
+$$
+
+Factoring the two history laws therefore makes their affinity $\mathcal A_n=\sum_h\sqrt{P_0(h)P_1(h)}$ satisfy $\mathcal A_n\ge s_e\mathcal A_{n-1}$, hence $\mathcal A_N\ge s_e^N$. Zero-probability histories contribute zero. Include the seed in the transcript and average conditional affinities over its common law (integrating for a nonatomic seed); marginalizing it only contracts $L^1$. Cauchy–Schwarz applied to $(\sqrt{P_0}-\sqrt{P_1})(\sqrt{P_0}+\sqrt{P_1})$ gives $L^1\le2\sqrt{1-\mathcal A_N^2}$. Padding with trivial measurements handles early stopping.
+
+For the matching lower use $|1\rangle$ as every probe and the fixed physical effect $E=(I-|f=1\rangle\langle f=1|\otimes Y)/2$, $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$, with complement $I-E$. In flag $f$ the output is $b_f(t)b_f(t)^*$, $b_f(t)=\sqrt{S_f(t)}|1\rangle/\sqrt{q_1}$. At zero its first entry is $u_f/\sqrt{q_1}$ and the derivative of its second is $-iw_f/[(u_f+v_f)\sqrt{q_1}]$. Thus the two first-outcome probabilities are $1/2$ and $1/2+\delta(t)$, with
+
+$$
+\delta'(0)=\frac{u_1w_1}{(u_1+v_1)q_1}=\frac13,\qquad
+\delta(t)=t/3+O(t^2)>0.
+$$
+
+For $k=\lceil N/2\rceil$ use the finite binomial statistic $T_N(p)=\Pr\{\operatorname{Bin}(N,p)\ge k\}$. Differentiating its finite sum and telescoping gives
+
+$$
+T_N'(p)=N\binom{N-1}{k-1}p^{k-1}(1-p)^{N-k},\qquad T_N'(1/2)\ge c\sqrt N.
+$$
+
+For $0\le p-1/2\le c_2/\sqrt N$, $c_2\le1/8$, the derivative ratio to its value at $1/2$ is bounded below by an absolute positive constant: the two exponents differ by at most one, and $\log(1\pm2x)=\pm2x+O(x^2)$ gives a uniform lower bound for its logarithm. Integrate over the initial interval of length $\min\{\delta,c_2/\sqrt N\}$, using positivity of the remaining derivative. The threshold-event probability difference is at least $c'\min\{1,\delta\sqrt N\}$; its complement has the opposite difference. This proves the full $L^1$ lower and the stated order without a fixed-$N$ Taylor assumption.
+
+## 339. Proof sources, existing audits and open boundary
+
+The author's exact inputs are the [paired-block proof](../petz-paired-block-diamond-20261205/proof.txt), [coherent construction](../petz-paired-block-diamond-20261205/coherent-multicopy-separation.txt), and [classical-feedback proof](../petz-classical-readout-transfer-20261205/proof.txt). Their byte hashes, together with those of the existing audits, are in the [evidence manifest](../petz-paired-block-diamond-20261205/evidence-sha256.json). The [first independent Pro audit](../petz-paired-block-diamond-20261205/oracle-audit.txt) verifies the block inequality, ancillary bound and symmetric results and requests the tensor-factor clarification made in §336. The [separate Pro audit](../petz-classical-readout-transfer-20261205/oracle-audit.txt) verifies the fixed-pair decoder, positive phase coefficient and classical comparison, conditional on the first proof's overlap lemma; its unaudited equal-block prerequisite is supplied by §333 and the first audit. Its displayed intermediate phase inner-product coefficient has a typographical error: §337 retains the author's exact differentiated identity and the correct audited final coefficient $+1/(3\sqrt{26})$.
+
+The existing [independent SSHX Codex audit](../petz-paired-block-diamond-20261205/independent-audit.json), available before staging, approves the exact first two proof hashes and independently checks the tensor factors, decoder, phase sign, Helstrom readout, supremum quantifiers and channel-query versus iid distinction. Its numerical diagnostics are supplementary, not proof inputs. The publishing agent typeset the supplied proofs using the repository writing and scoped-ingestion skills; no additional reviewer or tool construction was commissioned.
+
+The finite classical policy/transcript/private-seed model is exemplified by [LiuWildProductProbes.lean](https://github.com/the-omega-institute/trureturing/blob/898d7c35838866b83dbbcd50b52fae0b78ba35e8/D5/S3/Quantum/ProcessReconstruction/LiuWildProductProbes.lean), using `Policy`, `Transcript`, `law` and `seededLaw`. Its `liu_wild_product_input_call_lower_bound` concerns a different channel pair and product-probe restrictions; the present bridge uses that classical query architecture with the actual Petz kernels proved above. It does not claim that this module formally proves the new Petz statements. [Requests #1363](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7421822306) records the corresponding formalization target.
+
+These are repository-derived ordinary mathematical proofs, with preserved authorship and independent review, not a historical-priority or Lean/kernel acceptance claim. No Lean was run. The exact $2e$ theorem requires paired joint blocks; the exact parallel formula additionally requires Hermitian overlap. Arbitrary joint-matrix finite-$e$ moduli beyond that pairing and the global ordinary-Petz entropy-loss constants, including unrestricted $C(2)$, remain open. The coherent phase theorem asserts no entropy-loss constant.
+
+## 追加锚（本行以下为增补区）

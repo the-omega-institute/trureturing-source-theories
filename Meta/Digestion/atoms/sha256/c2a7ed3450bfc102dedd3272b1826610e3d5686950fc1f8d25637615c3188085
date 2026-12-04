@@ -1,0 +1,23 @@
+**Theorem 336.1 (Symmetric query bounds).** For integers $N\ge1$,
+
+$$
+\sup_{\rm symmetric}\|\mathcal R_\sigma^{\otimes N}-\mathcal R_A^{\otimes N}\|_\diamond
+=2\sqrt{1-(1-e^2)^N}.
+$$
+
+Every adaptive $N$-call experiment with arbitrary quantum memory in this subclass has final distance at most
+
+$$
+2\sqrt{1-\bigl[\max\{0,1-N(1-s_e)\}\bigr]^2}.
+$$
+
+Thus the parallel and adaptive suprema both have order $\min\{1,e\sqrt N\}$, with absolute positive constants uniformly in $N\ge1$, $0<e<1$. The adaptive statement is an order theorem, not an exact finite-$N$ optimum.
+
+Proof. The parallel dilation overlap is $M^{\otimes N}\succeq s_e^NI$, also with arbitrary entangled inputs and ancillas. Purification gives the displayed upper. For Theorem 333.1's rare product input, each flag string has the same probability under both hypotheses and pure conditional outputs of overlap $c(q)^N$, where
+
+$$
+c(q)=\frac{\sqrt q+s_e\sqrt{1-q}}{\sqrt{1+2s_e\sqrt{q(1-q)}}}\longrightarrow s_e.
+$$
+
+Summing orthogonal flag blocks gives exactly $2\sqrt{1-c(q)^{2N}}$, proving the supremum. In the adaptive comparison purify the initial state and each common control, including outcome records, and retain all inaccessible dilation copies for analysis. Each use changes the cross-hypothesis purification overlap by a matrix element of $M-I$ between normalized vectors, of modulus at most $1-s_e$. Starting from overlap one gives modulus at least $\max\{0,1-N(1-s_e)\}$ and proves the adaptive upper. Finally $e^2/2\le1-s_e\le e^2$, and the parallel lower is at least $2\sqrt{1-\exp(-Ne^2)}$. These give both order bounds. Positivity of $M$ does not justify a multiplicative overlap bound between different adaptive branch vectors.
+
