@@ -1,0 +1,8 @@
+For integrity, the exact source artifacts used for this appendix have these SHA-256 digests:
+
+- Author proof, 20,247 bytes: `07d804e2f6c75e189e4f479d406e0917b6638ebfd82960854c446cc19fc80261`.
+- Complete replay, 55,008 bytes: `e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685`.
+- Original receipt, 21,546 bytes: `71081b9e83ddb8c5349e4b25ebe1decab264694045e4b71dbb5e7518f10daf3f`.
+- Independent audit, 17,279 bytes: `316c7416c624ad95363ab6aecfb71ce902a458ca163f84a641cee12fd4082472`.
+- Independent replay receipt, 21,545 bytes: `fad7ffb623edee8e945e630840e1d870a154c7b5305d83595493e8a2fc84dc4a`.
+

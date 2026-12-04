@@ -1,0 +1,29 @@
+### 71.1. Physical normalization and full-fiber statement
+
+Use warm-first order $00,01,10,11$, ordinary matrix trace, and natural logarithms. Set
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,& Z&=\operatorname{diag}(1,-1),&
+J_w&=e\otimes I,& J_c&=Z\otimes e,\\
+d_t&=\frac{\operatorname{diag}(1,t^3)}{1+t^3},&D&=d_2\otimes d_{16},&
+\gamma_t&=\frac9{4(1+t^3)},&\gamma&=\gamma_{16},\\
+\alpha&=\frac{255}{1456\log2},&\theta&=\frac{71}{156}.
+\end{aligned}
+$$
+
+For every complex trace-one positive semidefinite $4\times4$ matrix $\rho$, define
+
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\bigl[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\bigr],\\
+E&=E_2(\rho;J_w),\qquad \sigma=\operatorname{Tr}_w\rho,\qquad q=\sigma_{00},\\
+D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}\rho(\log\rho-\log D),\\
+\Delta(\rho)&=E+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+The zero-eigenvalue entropy terms use their continuous values. In particular, the physical jump has $J_c[0,1]=1$, $J_c[2,3]=-1$; its relative sign remains present in the cold estimate. The occupation $q$ is distinct from Wu's deformation parameter.
+

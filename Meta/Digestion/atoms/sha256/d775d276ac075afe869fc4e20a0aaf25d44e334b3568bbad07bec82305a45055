@@ -1,0 +1,20 @@
+### 71.4. Signed cold/recovery combination and exhaustive coverage
+
+Proof of Theorem 71.1. Keep the physical decomposition and recovery inputs of §§69.2 and 70.2. With binary entropy $h$, let $H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$. The recovery correction is $R=\max(R_{\rm old},R_H,R_{\rm KL})$ for the same state; squared Hellinger distance has no factor $1/2$. The explicit marginal identity in the source proof below yields
+
+$$
+\Delta\ge C(s,q)+\theta E+\alpha[h(s)-H_s(u)+R(s,v)].
+$$
+
+Theorem 65.1's signed cold graph floor remains valid with $w_3$ as the upper bound for $\|F\|^2$ in its $\beta,\tau,d$ expressions. In each closed bin $E/u\in[k_a,k_b]$, the residual uses $K_0=k_b$ while the positive energy term is $\theta k_a u$. This bounds the total energy contribution once. It retains the relative signed jump, distinct directed weights $256,16$, low mass at most $\eta$, and inversion only of the checked positive high block. The full formula and its exact capped derivative are in `cold_formula` below and §70.4.
+
+For $0\le s\le23/1000$, the forest first tries the inherited entropy-dual floor. Otherwise it covers the complete $v$ interval $[0,1]$ and every energy bin from $2+g$ to $4$, followed by the unbounded tail $E\ge4u$. The inherited fixed $1/50$ gain is removed before using the new energy endpoint. Every used cold bin has a strictly positive derivative enclosure throughout $q\in[3/50,629/10000]$, so evaluation at $q=3/50$ is valid. Capped crossings include both derivative branches; local Lipschitz continuity justifies the a.e. derivative argument. Domain or derivative failure requires another valid bound or subdivision.
+
+The only inherited all-energy sectors are $(s,v)\in[1/1250,3/2500]\times[19/20,1]$ with margin $1/50000$, and $[3/2500,1/500]\times[49/50,1]$ with margin $1/100000$. Both hold on $q\in[1/25,17/250]$, containing this whole slab. Sector B, requiring $q\ge8/125$, is excluded. The old sector certificates and the large-$s$ certificate are inherited rather than rerun.
+
+Exact adjacency checks cover each energy interval, then $v\in[0,1]$, then $s\in[0,23/1000]$; the forest also checks its binary node count. Method areas sum to $23/1000$ and the $sqv$ volume is $667/10000000$. These area identities supplement the adjacency and whole-tile inequalities. All admitted floors strictly exceed $11/100000000>1/10000000$.
+
+For $E>1/3$, $s\le23/1000$, the inherited nonnegative remainders and $K\le h(s)$ give $\Delta>\theta/3-\alpha h(s)$, whose exact lower bracket exceeds $11/100000000$. For $s\ge23/1000$, Theorem 45.2's inherited 4,071-cell result applies at root odds $2,16$ and $q\le1/5$, giving $\Delta>72/512125$. At $s=0$, positivity forces $u=K=0$ and the first raw strip covers the endpoint without division. At $s>0,u=0$, the warm floor is nondecreasing in $E$; no energy-ratio division is needed. These cases complete the proof for all stated ranks and energies.
+
+On the whole rectangle $s\in[14999/10000000,15001/10000000]$, $v\in[8999/10000,9001/10000]$, comparison cap $21/10$ gives original scalar gain $<17/500$, residual-only gain $>21/500$, orthogonal-crossing gain $>11/200$, and orthogonal minus original $>21/1000$. The implemented rounded gain is $55047/1000000$, so $E\ge(411/200)u$ uniformly there. These compare sufficient expressions for the same physical state; they make no attainment or negative-state claim.
+

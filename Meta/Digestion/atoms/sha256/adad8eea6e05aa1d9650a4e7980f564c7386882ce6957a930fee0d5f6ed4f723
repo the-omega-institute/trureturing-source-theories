@@ -1,0 +1,10 @@
+### 71.5. Attribution, inheritance, and verification boundary
+
+The original source remains Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1, equations (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). Recovery inputs retain their attribution to entropy data processing; Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2; Sutter–Berta–Tomamichel, arXiv:1604.03023v3, Corollary 4.2. The new residual-assisted and orthogonal-crossing gain is a continuation of the repository argument, without a claim that it is a theorem of those external papers or a literature novelty claim.
+
+The source proof reads the dimension-free occupation and signed cold volumes at `6c765e0b69787d4144d0c37b71a4c2d802f8f917`; their SHA-256 digests are respectively `63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6` and `8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5`. The inherited sharp one-qubit inequality, physical entropy/coherence bounds, recovery results, old sectors, Theorem 45.2, and Wu normalization remain explicit dependencies.
+
+For nonzero PSD $X$, put $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$, $\rho=Y^3/T$. At cubic exponent $3$, cap $\beta=12\log2$, and Gibbs odds $8,4096$, the inherited normalization identifies the original homogeneous deficit with $T\Delta(\rho)$. The new slab therefore gives margin $T/10000000$. It does not establish arbitrary finite signed-spin LSI or the entire hypercontractivity conjecture. Gibbs equality at $q=1/4097$ is outside the slab.
+
+The mathematical delivery is an analytic matrix proof with an exact rational continuum certificate, conditional on the inherited inputs. The author and the subsequent independent reviewer each obtained exact replay `PASS`; neither is Lean/kernel verification or official acceptance. This preparation reformats and packages the supplied work; it introduces no additional independent proof reviewer or fresh full-cover execution.
+

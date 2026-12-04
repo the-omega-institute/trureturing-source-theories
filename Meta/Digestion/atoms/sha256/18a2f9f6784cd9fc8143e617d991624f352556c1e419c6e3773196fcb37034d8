@@ -1,0 +1,4 @@
+## 71. Residual and orthogonal-crossing warm gains on the lower signed-CAR slab
+
+This batch appends to §70 of [the signed cold spectral transfer continuation](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md#70-a-residual-coupling-below-the-signed-car-occupation-cutoff), initially committed on `theory/wu-full-slab-629-20261204` at `7d04c9b22e62feff5e2561f8e8ecf3112412a92f`. It extends the lower occupation endpoint from $629/10000$ to $3/50$. Existing sections and their claims retain their bytes and numbering. Sections 71.1–71.5 give the mathematical argument and its dependencies; §§71.6–71.8 preserve the complete author proof, executable source, and original receipt; §71.9 records the later independent review.
+

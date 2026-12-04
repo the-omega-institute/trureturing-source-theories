@@ -1,0 +1,12 @@
+**Theorem 71.1 (lower complete signed-CAR occupation slab).** Relative to the inherited physical inequalities and certificates specified below, every such $\rho$ satisfies
+
+$$
+\frac3{50}\le q\le\frac{629}{10000}
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac1{10000000}.
+$$
+
+The quantifiers include arbitrary warm occupation and energy, all complex phases and joint eigenframes, repeated eigenvalues, and PSD ranks $1$–$4$. Together with §70 and its predecessors, the same strict margin holds on $[3/50,271/4000]$.
+
+The proof is given in §§71.2–71.4, with its complete source and arithmetic certificate in §§71.6–71.8.
+
