@@ -1,0 +1,307 @@
+Exact finite relative modulus for ordinary rank-two Petz returns
+
+Result. In the strict relative class 0 <= e < 1, the exact supremum is
+
+                     sup ||Y - Y_0||_1 = 2 e.
+
+The supremum is over the original physical references, arbitrary finite
+environments, and actual source marginals P, without a commutation
+assumption on P and Q. It is unchanged if both reference and source must
+be faithful and P,Q must be strictly noncommuting (for 0 < e < 1).
+This is the global supremum at fixed e; for each fixed P,Q the universal
+upper is asserted, not equality of that fixed-pair supremum.
+The norm is the full trace norm. This proves the finite-e extension that
+was explicitly left open in pinned Theory section 334. It does not
+identify the unrestricted ordinary-Petz recovery score C(2).
+
+Sources and fixed inputs. Read-only main repository:
+  /Users/macstudio/omega/trureturing
+  898d7c35838866b83dbbcd50b52fae0b78ba35e8
+Read-only Theory repository:
+  /Users/macstudio/omega/trureturing-source-theories
+  d5927505341dd344fcdfaa698926507354e2c67b
+Relevant manuscript at that Theory SHA:
+  docs/develop/theory/
+  ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md
+  sections 327-334, especially Lemma 331.1 and Theorems 332.1-333.1.
+The preceding research proof was also read at
+  ../petz-sharp-relative-return-modulus-20261205/proof.txt.
+The fixed main SHA was searched for relative pinching and Petz-return
+results; the relevant existing sharp mathematical estimates are in the
+pinned Theory and preceding proof. The attainment family below is
+reused from their Theorem 333.1, with its original physical objects.
+The new inference is the two-sided Schur-slack argument in parts 2-3.
+All verification here is ordinary mathematics, not Lean/kernel or
+external independent acceptance. No repository mutation is required.
+
+1. Exact physical domain
+
+Let Phi=Tr_E be the actual partial trace of a joint density sigma, and
+let Q=Phi(sigma) have rank two. Restrict the retained space to supp Q.
+When Q is nonscalar, use its actual two spectral sectors, and write
+
+  sigma = [ A_1   W  ],       A = E_Q(sigma) = diag(A_1,A_2),
+          [ W*   A_2 ]
+  q_i = Tr A_i,               Q = diag(q_1,q_2).
+
+In particular, the trace of W in the common physical environment is
+zero, and Phi(A)=Phi(sigma)=Q exactly. Set
+
+  e = ||A^(-1/2)(sigma-A)A^(-1/2)|| < 1,
+  s = sqrt(1-e^2),            b = 1-s.
+
+Positivity puts W between S_2=supp A_2 and S_1=supp A_1. The relative
+norm gives W A_2^(-1) W* <= e^2 A_1 and the reversed version. Moreover
+(1-e)A <= sigma <= (1+e)A, so sigma and A have the same joint support
+S=S_1 direct sum S_2. This need not be a product space.
+
+All block computations below take place on S, where the matrices being
+inverted are strictly positive. They are extended by zero in the
+physical environment for partial traces. Put
+
+  X = sqrt(sigma) = [ u   B ],    X_0 = sqrt(A) = diag(a,d),
+                    [ B*  v ]
+  a=sqrt(A_1), d=sqrt(A_2),
+  L_1=a-u, L_2=d-v, D=X-X_0,
+  z=Tr B*B = Tr BB*.
+
+Here u>0 on S_1, v>0 on S_2, and
+  a^2=u^2+BB*,    d^2=v^2+B*B.
+Consequently u<=a and v<=d by monotonicity of the square root, so
+L_1,L_2 are positive. These statements cover unequal and nonidentical
+block supports; B is a map S_2 -> S_1.
+
+For an arbitrary retained density P put
+  K=Q^(-1/2) P Q^(-1/2),      V(M)=I_E tensor M,
+  Y=X V(K) X,                Y_0=X_0 V(K) X_0.
+These are the actual ordinary Petz returns at the same P. If a source
+rho is given, P remains its true marginal Phi(rho). The upper bound
+holds for every retained density, hence for all marginals realizable
+by a source on S. No replacement source or reference is used.
+
+2. The stronger Schur slack
+
+The crucial strengthening of the existing diagonal compression bound is
+
+  u - s a >= B v^(-1) B*,
+  v - s d >= B* u^(-1) B.                         (1)
+
+To prove it, Schur complementation of sigma gives
+
+  (sigma^(-1))_11
+    = (A_1-W A_2^(-1)W*)^(-1) <= s^(-2) A_1^(-1).
+
+The operator-concavity compression inequality for the square root,
+followed by its order monotonicity, yields
+
+  (X^(-1))_11
+    = [(sigma^(-1))^(1/2)]_11
+    <= [(sigma^(-1))_11]^(1/2)
+    <= s^(-1) a^(-1).
+
+On the other hand, the block inverse formula for X says
+  (X^(-1))_11=(u-B v^(-1)B*)^(-1).
+Inverting the preceding order inequality proves the first line of (1).
+The second follows with the indices reversed. Every inverse and
+compression in this argument is on S_1 direct sum S_2; no ambient
+pseudoinverse comparison is asserted.
+
+There is also a direct check without the square-root compression step.
+Let T_1=u-Bv^(-1)B*>0 and
+C_1=A_1-W A_2^(-1)W* >= s^2 A_1. Since sigma=X^2, block inversion gives
+
+  C_1 = T_1 (I+B v^(-2)B*)^(-1) T_1 <= T_1^2.
+
+Thus T_1^2 >= s^2 a^2, and square-root monotonicity gives T_1>=s a,
+which is exactly the first inequality of (1).
+
+Define the scalar, nonnegative diagonal overlap slacks
+
+  alpha = Tr a(u-s a),        beta = Tr d(v-s d).
+
+Pair (1) with a,d under the trace, and use a>=u,d>=v. This gives
+
+  alpha >= Tr u B v^(-1) B* = ||u^(1/2) B v^(-1/2)||_HS^2,
+  beta  >= Tr v B* u^(-1) B = ||u^(-1/2) B v^(1/2)||_HS^2.
+
+These are trace inequalities between positive operators, not products
+claimed positive in Loewner order. Hilbert--Schmidt Cauchy--Schwarz
+applied to the two displayed rectangular operators gives
+
+  alpha beta >= |Tr [v^(-1/2)B*u^(1/2)]
+                         [u^(-1/2)Bv^(1/2)]|^2
+             = (Tr B*B)^2 = z^2.                 (2)
+
+The cancellation of u powers and cyclicity on S_2 justify the equality.
+This product estimate is the control absent from the earlier proof,
+which bounded each diagonal slack separately.
+
+3. The overlap operator, with the genuine common marginal
+
+The identities a=u+L_1 and d=v+L_2 imply
+
+  z = Tr(a^2-u^2) = Tr L_1^2 + 2 Tr u L_1 >= Tr L_1^2,
+  z = Tr(d^2-v^2) = Tr L_2^2 + 2 Tr v L_2 >= Tr L_2^2.
+
+Thus, by Schatten Cauchy--Schwarz and the triangle inequality,
+
+  (D^2)_12 = -L_1B-BL_2,
+  ||(D^2)_12||_1
+     <= (||L_1||_HS+||L_2||_HS)||B||_HS
+     <= 2z <= 2 sqrt(alpha beta).                 (3)
+
+The diagonal traces are exactly
+
+  Tr(D^2)_11 = 2(q_1-Tr au) = 2b q_1 - 2 alpha,
+  Tr(D^2)_22 = 2(q_2-Tr dv) = 2b q_2 - 2 beta.    (4)
+
+The actual partial trace has off-diagonal entry Tr_E(D^2)_12. Even if
+S_1 and S_2 differ inside E, zero extension identifies this as the trace
+of the embedded rectangular map, and its absolute value is at most
+its trace norm. Equations (2)-(4) therefore show that the scalar
+2 by 2 Hermitian matrix
+
+  2b Q - Phi(D^2)
+    = [ 2 alpha             -Tr_E(D^2)_12 ]
+      [ -conj(Tr_E(D^2)_12)   2 beta      ]
+
+is positive: its diagonal entries are nonnegative and its determinant
+is nonnegative. We have proved
+
+                   Phi(D^2) <= 2b Q.             (5)
+
+This is a partial-trace inequality. No joint operator inequality
+D^2<=2bA is needed or asserted.
+
+Now use both genuine common marginals, rather than assuming an
+unjustified off-diagonal trace cancellation:
+
+  Phi(sigma)=Phi(A)=Q,
+  Phi(D^2)=2Q-Phi(X_0X+XX_0).
+
+Consequently (5) proves the desired operator overlap bound
+
+  Phi((X_0X+XX_0)/2) >= s Q,
+  Q^(-1/2) Phi((X_0X+XX_0)/2) Q^(-1/2) >= s I.   (6)
+
+In particular, the actual condition Tr_E W=0 has been used exactly
+through the equality of the two full marginal matrices. Replacing it
+by an invented marginal would invalidate this final identification.
+
+4. Arbitrary P,Q and the exact universal upper
+
+Use the same physical amplitudes as in the preceding proof:
+
+  F=X V(sqrt K),              F_0=X_0 V(sqrt K).
+
+Their left Gram matrices are Y,Y_0. The true common marginal gives
+
+  ||F||_HS^2=||F_0||_HS^2=Tr KQ=Tr P=1.
+
+Equation (6), paired with positive K under the trace, now gives
+
+  Re Tr(F_0* F)
+    = Tr K Phi((X_0X+XX_0)/2) >= s Tr KQ = s.      (7)
+
+No commutation of P,Q, and no factorization of sqrt K into separate
+P,Q roots, is used. Singular P is harmless.
+
+For completeness, vectorize F and F_0 into unit vectors in the joint
+space tensored with a copy of the amplitude's column space. Their
+partial traces are FF*=Y and F_0F_0*=Y_0, and their inner product is
+Tr(F_0*F). The pure-state full trace-norm formula and trace-norm
+contractivity under partial trace give
+
+  ||Y-Y_0||_1 <= 2 sqrt(1-|Tr(F_0*F)|^2)
+              <= 2 sqrt(1-s^2) = 2e.             (8)
+
+Equivalently, root fidelity is at least s and Fuchs--van de Graaf
+proves (8). The vectorization proof also directly handles all singular
+amplitudes and makes no incorrect support identification for K.
+For e=0, sigma=A and the result is immediate.
+
+5. The same actual physical attaining family
+
+Reuse the pinned Theory 333.1 two-flag family. Fix 0<e<1 and 0<q<1/4.
+Let E be a two-dimensional classical flag and let the retained system
+be a qubit. On each flag put
+
+  S_+ = [ q                 e sqrt(q(1-q)) ],
+        [ e sqrt(q(1-q))     1-q          ]
+  S_- = diag(1,-1) S_+ diag(1,-1),
+  sigma = (S_+ direct sum S_-)/2,
+  A = (diag(q,1-q) direct sum diag(q,1-q))/2.
+
+Both joint references are faithful; their actual retained marginal is
+Q=diag(q,1-q), and A is exactly the Q-spectral pinching of sigma. The
+whitened off-diagonal norm is exactly e. Take the actual source
+
+  rho=(P direct sum P)/2,     P=|0><0|.
+
+Its marginal is exactly P and it is supported in the faithful sigma.
+Here Y_0=rho. Each normalized output flag of Y is the pure state of
+sqrt(S_+)|0>/sqrt q, up to the sign conjugation. For a positive 2 by 2
+trace-one matrix, Cayley--Hamilton gives
+
+  sqrt(S)=(S+sqrt(det S)I)/sqrt(1+2sqrt(det S)).
+
+Since det S_+=q(1-q)(1-e^2), the pure-state trace formula yields exactly
+
+  ||Y-Y_0||_1
+    = 2e sqrt(1-q) / sqrt(1+2 sqrt(q(1-q)(1-e^2))).
+
+At fixed e this tends to 2e as q decreases to zero. Together with (8)
+this proves the exact supremum. No finite-spectrum maximizer is claimed.
+
+Even strictly noncommuting, faithful actual sources attain the same
+supremum. Let |+>=(|0>+|1>)/sqrt 2 and set, for 0<t<1,
+
+  P_t=(1-t)|0><0|+t|+><+|,
+  rho_t=(P_t direct sum P_t)/2.
+
+P_t and rho_t are faithful, Phi(rho_t)=P_t, and [P_t,Q]!=0 for q!=1/2.
+Keep sigma,A unchanged. Both ordinary recovery maps are affine in the
+actual marginal; hence changing P to P_t changes their difference in
+trace norm by at most 4t. Choose, for example, t=q and let q decrease
+to zero. The exact relative norm remains e and the comparison tends
+to 2e. Thus neither a noncommutation requirement nor source faithfulness
+changes the supremum in the strict relative class.
+
+6. Boundary and next mathematical inference
+
+The requested finite-e gap is closed: the arbitrary-P upper in pinned
+Theorem 332.1 strengthens to the exact 2e modulus. The genuine marginal
+and the arbitrary environment are preserved throughout; (1)-(3) give
+the missing Schur-slack-to-overlap bridge. The previous two-flag lower
+family already supplies sharpness, including strictly noncommuting
+faithful sources after the explicit perturbation above.
+
+The strict relative hypothesis is e<1, as in the supplied proof. If one
+also defines the return comparison at the endpoint e=1, the universal
+upper is the trivial 2 and its supremum is 2 as well: add a positive
+weight eta of two sign-related singular e=1 flags to the displayed
+faithful e'<1 family, with the same q and the same diagonal pinching.
+The total reference has relative norm exactly 1 and still has marginal
+Q. Put the source entirely in the faithful flags, with actual marginal
+P=|0><0|. The total return comparison is at least 1-eta times the
+faithful-family value. Let q->0, e'->1, eta->0. These are supported
+physical sources. Faithful references are, of course, not in the
+exact-e=1 class. Positivity rules out e>1 for this two-block setup.
+
+This comparison alone still differs from determining the full recovery
+score C(2): it compares Y with Y_0, not rho with Y divided by true loss.
+In particular, for noncommuting P,Q one must still control the pinched
+reference source error and the coherence-sensitive loss term without
+changing rho or its actual P. No commuting entropy identity has been
+extended to noncommuting P,Q here. The concrete next inference for
+that separate problem is to combine (8) with the actual pinched-reference
+source estimate and Theorem 329.1, retaining its nonzero coherence term.
+
+Supplementary execution check. verify.py ran successfully in this owned
+research directory. It checked both Schur-slack derivations, (2)-(7),
+and the actual ordinary returns for 180 physical references and 720
+complex pure retained marginals. Half the reference trials allowed
+unequal singular block supports. It also checked the exact two-flag
+attainment formula at e=0.2,0.7,0.99 and q=10^(-2),10^(-4),10^(-6).
+The output is verification.txt. These checks are supplementary finite
+samples; none is used to replace an analytic inference above.

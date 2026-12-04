@@ -1,0 +1,53 @@
+**Theorem 341.1 (Exact global supremum).** In Theorem 340.1's full physical class, the supported ordinary Petz channels
+
+$$
+\mathcal R_\sigma(P)=X(I_E\otimes Q^{-1/2}PQ^{-1/2})X,\qquad
+\mathcal R_A(P)=X_0(I_E\otimes Q^{-1/2}PQ^{-1/2})X_0
+$$
+
+obey $\|\mathcal R_\sigma-\mathcal R_A\|_\diamond\le2e$. At every fixed $0<e<1$,
+
+$$
+\sup_{\rm physical}\|\mathcal R_\sigma-\mathcal R_A\|_\diamond
+=\sup_{\rm physical,\,P}\|\mathcal R_\sigma(P)-\mathcal R_A(P)\|_1=2e.
+$$
+
+The return supremum is unchanged if references and actual sources are faithful and $[P,Q]\ne0$. These are global suprema, not equality for each fixed reference pair or each fixed $P,Q$. All norms are full trace norms, with maximum two. A specified source retains its actual $P=\Phi(\rho)$ and, for finite-loss claims, $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$.
+
+Proof. For every finite ancilla $C$ and density $P$ on $R\otimes C$, put $K=(Q^{-1/2}\otimes I_C)P(Q^{-1/2}\otimes I_C)$ and
+
+$$
+F=(X\otimes I_C)(I_E\otimes\sqrt K),\qquad
+F_0=(X_0\otimes I_C)(I_E\otimes\sqrt K).
+$$
+
+The actual common marginal gives $\|F\|_{\rm HS}^2=\|F_0\|_{\rm HS}^2=\operatorname{Tr}K(Q\otimes I_C)=1$. Tensoring Theorem 340.1 with $I_C$ and pairing with $K\succeq0$ yields
+
+$$
+\|F-F_0\|_{\rm HS}^2=\operatorname{Tr}K(\Phi(D^2)\otimes I_C)\le2b,\qquad
+\operatorname{Re}\operatorname{Tr}F_0^*F\ge s.
+$$
+
+Vectorization gives unit purifications of the actual extended-channel outputs $FF^*,F_0F_0^*$. The pure-state trace formula and partial-trace contraction bound their distance by $2\sqrt{1-|\operatorname{Tr}F_0^*F|^2}\le2e$. This covers entangled and singular inputs without factoring $\sqrt K$ or requiring $I_E\otimes K$ to preserve the joint support. Jordan decomposition covers all Hermitian tests; the extra-ancilla test $\left(\begin{smallmatrix}0&Z\\Z^*&0\end{smallmatrix}\right)$ has norm $2\|Z\|_1$, before and after the off-diagonal channel application, and covers arbitrary tests. This proves the full diamond upper.
+
+For sharpness reuse §333's physical flags: for $0<q<1/4$, let $S_\pm=\left(\begin{smallmatrix}q&\pm e\sqrt{q(1-q)}\\\pm e\sqrt{q(1-q)}&1-q\end{smallmatrix}\right)$, $\sigma=(S_+\oplus S_-)/2$ and $A=(\operatorname{diag}(q,1-q)\oplus\operatorname{diag}(q,1-q))/2$. The references are faithful, have actual $Q=\operatorname{diag}(q,1-q)$, the stated spectral pinching, and exact relative norm $e$. For $\rho=(P\oplus P)/2$, $P=|0\rangle\langle0|$, one has $\mathcal R_A(P)=\rho$, and Cayley–Hamilton's $\sqrt S=(S+\sqrt{\det S}I)/\sqrt{1+2\sqrt{\det S}}$ gives
+
+$$
+\|\mathcal R_\sigma(P)-\mathcal R_A(P)\|_1
+=\frac{2e\sqrt{1-q}}{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}}\longrightarrow2e.
+$$
+
+Let $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$, $P_t=(1-t)|0\rangle\langle0|+t|+\rangle\langle+|$ and $\rho_t=(P_t\oplus P_t)/2$. For $0<t<1$ these sources and marginals are faithful, $\Phi(\rho_t)=P_t$ and $[P_t,Q]\ne0$. Channel contraction changes the return difference by at most $4t$. Taking $t=q\downarrow0$ proves faithful noncommuting sharpness and the diamond supremum. At $e=0$ the channels coincide.
+
+The supported-channel convention matters: $R=\operatorname{supp}Q$. On a larger retained space, unrelated trace-preserving completions outside that support are not covered. The canonical reference-reset completions are covered: cross blocks are killed, supported input mass $p$ contributes at most $2ep$, and complementary mass $1-p$ contributes at most $e(1-p)$, since $-eA\preceq\sigma-A\preceq eA$ implies $\|\sigma-A\|_1\le e$. This argument also holds with an ancilla.
+
+At the optional exact endpoint $e=1$, the trivial upper is two and its supremum is two. Mix orthogonal environmental flag groups with weights $1-\eta,\eta$: a faithful $e'<1$ family above and its singular $e=1$ version, with the same $q,Q$. Their pinching is the corresponding direct sum and their relative norm is exactly one. A source wholly in the faithful group with actual rare marginal $P$ is supported in the total reference. Both returns can nevertheless populate both groups. Writing $\Delta_j$ for the normalized group's return difference, orthogonality gives exactly
+
+$$
+\|(1-\eta)\Delta_{e'}\oplus\eta\Delta_1\|_1
+=(1-\eta)\|\Delta_{e'}\|_1+\eta\|\Delta_1\|_1
+\ge(1-\eta)\|\Delta_{e'}\|_1.
+$$
+
+Let $q\downarrow0$, $e'\uparrow1$, $\eta\downarrow0$. This proves the endpoint without a common-support inverse argument or a claim that the singular-group return vanishes. Faithful references cannot have exact $e=1$ in this two-sector class.
+

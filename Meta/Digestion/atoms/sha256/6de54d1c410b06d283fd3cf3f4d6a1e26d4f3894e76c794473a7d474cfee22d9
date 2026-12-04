@@ -1,0 +1,25 @@
+**Corollary 342.2 (Symmetric exact parallel supremum and adaptive order).** Impose the same extra physical condition as §336,
+
+$$
+\Phi([X_0,X])=0\quad\Longleftrightarrow\quad M=M^*.
+$$
+
+Then, over all such retained-rank-two references with arbitrary finite environments,
+
+$$
+\sup_{\rm Hermitian\ overlap}\|\mathcal R_\sigma^{\otimes N}-\mathcal R_A^{\otimes N}\|_\diamond
+=2\sqrt{1-(1-e^2)^N}.
+$$
+
+Every adaptive experiment in this subclass has distance at most
+
+$$
+2\sqrt{1-\bigl[\max\{0,1-N(1-s)\}\bigr]^2},
+$$
+
+and its class supremum has order $\min\{1,e\sqrt N\}$. The adaptive formula is an upper, not an exact optimum.
+
+Proof. Theorem 340.1 and Hermiticity give $sI\preceq M\preceq I$. Thus $M^{\otimes N}\succeq s^NI$ proves the parallel upper. The same physical rare-weight flags satisfy this condition and, by §336's exact orthogonal-flag sum, give $2\sqrt{1-c(q)^{2N}}$ with $c(q)\to s$, proving the supremum. In the purified adaptive argument each overlap change is a matrix element of $M-I$, bounded by $\|M-I\|\le1-s$. The final overlap is at least $\max\{0,1-N(1-s)\}$, proving the upper and the stated order together with the parallel lower. The sufficient environmental-unitary symmetry of §336 remains sufficient without a paired decomposition. The weaker condition $\operatorname{Re}M\succeq sI$ alone does not justify this adaptive estimate; the asymmetric witness rules out dropping Hermiticity.
+
+For any fixed one-call input, including a finite retained reference, the two output states have root fidelity at least $s$. Their iid $N$-copy distance is therefore at most $2\sqrt{1-(1-e^2)^N}$ even with a collective measurement, without the Hermitian-overlap hypothesis. This fixed-input iid assertion is distinct from entangled channel inputs or persistent coherent memory.
+

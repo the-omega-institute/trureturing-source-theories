@@ -1,0 +1,226 @@
+{
+  "verdict": "approve",
+  "answer": "The unrestricted finite-dimensional physical rank-two proof is sound for 0<=e<1, including singular ambient references, unequal block supports, arbitrary environments and noncommuting actual P,Q. The proved partial-trace inequality Phi(D^2)<=2(1-sqrt(1-e^2))Q is sufficient for the sharp complete one-use diamond upper 2e with every finite retained reference system. It promotes the adjacent coherent-query and classical-feedback results to this full physical class. The square-root-in-N coherent upper retains its Hermitian-overlap hypothesis. None of these comparisons determines the actual entropy-loss constant C(2).",
+  "reviewed_inputs": [
+    {
+      "name": "finite_relative_proof",
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-finite-relative-return-20261205/proof.txt",
+      "sha256": "2ecf3d3dbda0f2a21cf4994ecf5423421b672602d5cfab8913d740aad4bb7ee2"
+    },
+    {
+      "name": "paired_block_proof",
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-paired-block-diamond-20261205/proof.txt",
+      "sha256": "c22159b6f7cf78d1b2bb3c6eead820689b4ba214ae1f8ff452d81fbe16e1632d"
+    },
+    {
+      "name": "coherent_query_proof",
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-paired-block-diamond-20261205/coherent-multicopy-separation.txt",
+      "sha256": "fc0b911ce478b78a2466dd87ca6e1cc201edda979aa3e7c4eda0e3a5f782dd35"
+    },
+    {
+      "name": "classical_query_proof",
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-classical-readout-transfer-20261205/proof.txt",
+      "sha256": "9233fc695013c30156e2b10a20a49d2829fc03a26fec7691520cf97ec2ef4675"
+    }
+  ],
+  "pinned_sources": {
+    "access": "Exact locally available Git objects were read with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0; no fetch, checkout or repository mutation was performed.",
+    "main": {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "sha": "898d7c35838866b83dbbcd50b52fae0b78ba35e8",
+      "relevant_read_paths": [
+        "Blueprint/D5/S3/Quantum/Recovery/ReferencePetzChannel.md",
+        "Blueprint/D5/S3/Quantum/Recovery/PetzRetainedQubitPairing.md",
+        "Blueprint/D5/S3/Quantum/Recovery/NoncommutingQubit/PetzFeedbackAffinity.md",
+        "Blueprint/D5/S3/Quantum/ProcessReconstruction/LiuWildProductProbes.md"
+      ],
+      "use": "Checked supported versus full-space Petz-channel conventions, actual-loss versus return-comparison scope, and the classical-transcript query model. Existing formalization labels in the source are not a formal verification of this new proof."
+    },
+    "theory": {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "sha": "d5927505341dd344fcdfaa698926507354e2c67b",
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+      "sections_read": "321-323 and 327-334",
+      "use": "Checked the exact physical domain, Schur root compression, earlier finite-e scope, physical sharpness, supported centralizer transfer and the noncommuting coherence term in Theorem 329.1."
+    },
+    "additional_read": "The adjacent petz-sharp-relative-return-modulus-20261205/proof.txt was read. Prior reviewers verdicts and numerical claims were not used as mathematical premises."
+  },
+  "precise_scope": {
+    "domain": "Phi=Tr_E on an arbitrary finite E tensor R, with R=supp Q and rank Q=2. For nonscalar Q, A is exactly its lifted spectral pinching of the actual sigma and e=||A^(-1/2)(sigma-A)A^(-1/2)||<1. All inverses in the block proof act on the actual block supports.",
+    "support_loss": "There is no loss of support from A to sigma when e<1: (1-e)A<=sigma<=(1+e)A forces supp sigma=supp A=S1 direct_sum S2. Ambient singularity, different dimensions of S1,S2, and a nonproduct joint support are allowed. At e=1 this common-support argument is unavailable and is not used.",
+    "scalar_Q": "For scalar rank-two Q its actual spectral pinching is the identity, so A=sigma and e=0. One must not introduce an arbitrary basis split into the definition of E_Q.",
+    "input_quantifiers": "The channel and return upper bounds hold for every density on R, and for every density on R tensor C for any finite C. A specified physical source still has its original actual P=Phi(rho) and must be supported in sigma for finite-loss statements. No replacement source is introduced.",
+    "sharpness_quantifiers": "Equalities are suprema over admissible physical references at fixed e; they are not equality assertions for each fixed reference pair or each fixed P,Q. The sharp family varies q toward zero."
+  },
+  "analytic_audit": [
+    {
+      "topic": "Support restriction and inverse-square-root compression",
+      "status": "verified",
+      "argument": [
+        "Positivity makes W a map S2->S1. The strict relative bound implies W A2^(-1) W*<=e^2 A1 and the reversed inequality, all on S1 direct_sum S2. There sigma and X=sqrt(sigma) are positive definite, and their diagonal compressions u,v are positive definite.",
+        "The Schur complement gives (sigma^(-1))11=(A1-W A2^(-1)W*)^(-1)<=s^(-2) A1^(-1), where s=sqrt(1-e^2). Jensen for the operator-concave square root under the unital compression to S1 gives (X^(-1))11<=sqrt((sigma^(-1))11)<=s^(-1)a^(-1). The inequality direction is correct.",
+        "The X block inverse identifies the left side as (u-Bv^(-1)B*)^(-1). Reversing order under inversion proves u-Bv^(-1)B*>=s a. Exchanging indices proves v-B*u^(-1)B>=s d. No assertion about ambient Moore-Penrose inverses is needed.",
+        "The alternative derivation is independently valid: with T=u-Bv^(-1)B* and C=A1-W A2^(-1)W*, one has C=T(I+Bv^(-2)B*)^(-1)T<=T^2. Since C>=s^2 a^2, square-root monotonicity gives T>=s a. This does not square a noncommuting Loewner inequality."
+      ]
+    },
+    {
+      "topic": "Paired trace slacks",
+      "status": "verified",
+      "argument": [
+        "The identities a^2=u^2+BB* and d^2=v^2+B*B give a>=u and d>=v. Define alpha=Tr a(u-sa), beta=Tr d(v-sd), z=Tr B*B. Pairing the Schur slacks with a,d and then using a>=u,d>=v under positive trace pairings yields alpha>=||u^(1/2)Bv^(-1/2)||_HS^2 and beta>=||u^(-1/2)Bv^(1/2)||_HS^2.",
+        "The Hilbert-Schmidt inner product of those two rectangular maps is Tr v^(-1/2)B*Bv^(1/2)=z. Both maps have the same domain S2 and codomain S1. Cauchy-Schwarz therefore proves alpha beta>=z^2 without identifying S1 and S2 or assuming any commuting factors."
+      ]
+    },
+    {
+      "topic": "Rectangular off-diagonal control and physical partial trace",
+      "status": "verified",
+      "argument": [
+        "For L1=a-u and L2=d-v, z=Tr L1^2+2Tr uL1=Tr L2^2+2Tr vL2, and each last term is nonnegative by positive trace pairing. Hence ||L_i||_HS<=sqrt(z). With D=X-X0, (D^2)12=-L1B-BL2, so Schatten Holder gives ||(D^2)12||_1<=2z<=2sqrt(alpha beta).",
+        "If Ui:Si->E are the actual environmental embeddings, the physical scalar entry is Tr_E[U1 (D^2)12 U2*], not a trace of an abstract nonsquare matrix. Its absolute value is at most ||U1 (D^2)12 U2*||_1=||(D^2)12||_1. This explicitly handles unequal, nonidentical and nonorthogonal environmental block supports.",
+        "The diagonal traces are 2bq1-2alpha and 2bq2-2beta, with b=1-s. Thus 2bQ-Phi(D^2) has nonnegative diagonal entries 2alpha,2beta and determinant at least 4alpha beta-|Phi(D^2)12|^2>=0. This proves the full 2x2 Loewner inequality, rather than only diagonal or trace estimates."
+      ]
+    },
+    {
+      "topic": "Actual marginal overlap and noncommuting P,Q",
+      "status": "verified",
+      "argument": [
+        "Both complete actual marginal matrices equal Q: Phi(X^2)=Phi(X0^2)=Q. Expanding D^2 therefore converts the partial-trace estimate exactly into Phi((X0X+XX0)/2)>=sQ. The condition Tr_E W=0 is used through this full matrix equality; no false off-diagonal cancellation of X0X is assumed.",
+        "For K=Q^(-1/2)P Q^(-1/2), F=XV(sqrt K) and F0=X0V(sqrt K) each have Hilbert-Schmidt norm one and left Gram states Y,Y0. Positive trace pairing gives Re Tr F0*F=Tr K Phi((X0X+XX0)/2)>=s.",
+        "Vectorizing these full physical amplitudes gives unit purifications. Pure-state trace distance and partial-trace contraction imply ||Y-Y0||_1<=2sqrt(1-|Tr F0*F|^2)<=2e. V(K) need not preserve S, and no factorization of sqrt K or equality supp K=supp P is used."
+      ]
+    },
+    {
+      "topic": "Sharpness, faithfulness and endpoint",
+      "status": "verified",
+      "argument": [
+        "The original opposite-sign two-flag family has actual Q=diag(q,1-q), exact relative norm e, faithful references, actual source rho=(P direct_sum P)/2 with P=|0><0|, and Y0=rho. Its exact distance is 2e sqrt(1-q)/sqrt(1+2sqrt(q(1-q)(1-e^2))), tending to 2e at each fixed 0<e<1.",
+        "P_t=(1-t)|0><0|+t|+><+| has determinant t(1-t)/2>0 for 0<t<1, and it fails to commute with Q when q differs from 1/2. The actual product-flag source is faithful and keeps this actual marginal. Trace-norm contractivity of each recovery channel bounds the change in their output difference by 4t. Taking t=q proves the same supremum with faithful noncommuting source marginals.",
+        "At e=1 the upper 2 is the trivial state/channel bound. The proposed direct-sum mixture of a weight 1-eta faithful e-prime<1 family with weight eta singular e=1 flags has relative norm exactly one and the same Q. A source entirely in the faithful flags remains supported. Orthogonality of the output flags gives the stated lower (1-eta) times the faithful-family distance, approaching 2. Faithful sigma is impossible at exact e=1. No extension of the strict-support inverse argument is being claimed."
+      ]
+    }
+  ],
+  "complete_channel_corollary": {
+    "statement": "For every reference in this full physical rank-two class, ||R_sigma-R_A||_diamond<=2e. For each fixed 0<e<1 the supremum over that class is exactly 2e, already with faithful references. No paired-block decomposition is required.",
+    "direct_amplitude_proof": [
+      "For any finite C and density P_RC put K=(Q^(-1/2) tensor I_C)P_RC(Q^(-1/2) tensor I_C), F=(X tensor I_C)(I_E tensor sqrt K), and F0=(X0 tensor I_C)(I_E tensor sqrt K). Their left Gram matrices are the actual extended-channel outputs and their squared Hilbert-Schmidt norms are Tr K(Q tensor I_C)=1.",
+      "The partial-trace inequality tensors with I_C. Consequently ||F-F0||_HS^2=Tr K(Phi(D^2) tensor I_C)<=2b. Normalization gives Re Tr F0*F=1-||F-F0||_HS^2/2>=s, hence the extended output distance is at most 2e.",
+      "This covers all density inputs and all ancillary dimensions. Jordan decomposition extends it to Hermitian tests. For any non-Hermitian Z, applying the Hermitian bound to the extra-ancilla matrix [[0,Z],[Z*,0]] bounds its output norm by 2e times its input norm; both off-diagonal embeddings multiply the corresponding trace norms by two. Thus the induced completely bounded trace norm is at most 2e."
+    ],
+    "canonical_dilation_form": "Set V_X z=sum_a X(|a> tensor Q^(-1/2)z) tensor |a>, and similarly V_0 for X0. Their Gram normalizations are the identity by Phi(sigma)=Phi(A)=Q. M=V_0*V_X=Q^(-1/2)Phi(X0X)Q^(-1/2) is a contraction with Re M>=sI. This gives the same ancillary overlap for every purified common input.",
+    "joint_order_not_needed": "The proof does not promote the paired-block joint inequality D^2<=2bA to arbitrary joint matrices. The established partial-trace inequality already suffices because every input weight has the physical form I_E tensor K, including its ancillary extension.",
+    "ambient_complement_convention": "The theorem above is on R=supp Q, where both maps are CPTP. If a larger retained space is kept, the bare inverse-square-root core alone is not trace preserving. The canonical reference-reset completions from the pinned main source also obey the 2e bound: the complement difference is Tr_R[(Pi_perp tensor I)P](tensor)(sigma-A), whose norm is at most e times the complementary input mass, since ||sigma-A||_1<=e. The supported block contributes at most 2e times its mass, and cross blocks are killed. Arbitrary unrelated completions outside supp Q are not covered."
+  },
+  "operational_promotions": [
+    {
+      "model": "General coherent parallel queries and arbitrary sequential controls with quantum memory",
+      "full_class_result": "For all reference pairs, N uses have full output trace distance at most 2 min(1,Ne), including arbitrary entangled parallel inputs, retained references, controls and coherent memory. The supremum over the full physical class has order min(1,Ne) with positive absolute constants.",
+      "proof": "The upper follows from the complete one-use bound by the channel hybrid/telescoping argument and trace-norm contraction. The lower remains valid because the adjacent faithful asymmetric two-flag witnesses are members of the full class. This is a class-supremum lower, not a lower bound for every pair."
+    },
+    {
+      "model": "The same explicit asymmetric physical pair",
+      "full_class_result": "Keep A_f=diag(1,4)/15 and diag(1,9)/15, opposite upper off-diagonal perturbations 2it/15 and -2it/15, fixed Q=diag(2,13)/15, and e=|t|. The adjacent encoder/decoder realizes coherence lambda(t)=1+i t/(3sqrt(26))+O(t^2), with identity as the baseline logical channel. Sequential coherent memory or parallel encoded GHZ inputs attain |lambda(t)^N-1|.",
+      "consequence": "For N=floor(3 pi sqrt(26)/t), t decreases to zero, N e^2 tends to zero, and the measured full distance tends to two. Truncating to a suitable number of calls gives a uniform lower of order min(1,Ne) for small e. The construction uses physical output flags, common controls and no postselection."
+    },
+    {
+      "model": "Hermitian canonical overlap subclass",
+      "extra_hypothesis": "Phi([X0,X])=0, equivalently the canonical M is Hermitian. The sufficient environmental-unitary symmetry in the adjacent proof remains sufficient without any pairing assumption.",
+      "parallel_result": "Since sI<=M<=I, M tensor-power N>=s^N I. Thus ||R_sigma tensor-power N-R_A tensor-power N||_diamond<=2sqrt(1-(1-e^2)^N). This is the exact supremum over the full physical subclass satisfying that extra hypothesis, attained as a supremum by the same opposite-sign rare-weight flags.",
+      "sequential_result": "The unchanged common-dilation argument gives output distance at most 2sqrt(1-[max(0,1-N(1-s))]^2), and the class supremum has order min(1,e sqrt(N)). Each change of purification overlap is a matrix element of M-I and is bounded by ||M-I||<=1-s.",
+      "scope_limit": "Re M>=sI alone does not imply M is Hermitian or ||M-I||<=1-s. The square-root-in-N coherent conclusion cannot be promoted to all pairs by dropping this hypothesis. The asymmetric two-flag example is an explicit counterexample."
+    },
+    {
+      "model": "Fresh probes, arbitrary one-call reference, immediate measurement, only classical transcript retained",
+      "full_class_result": "For every full-class reference pair and every common classical-feedback policy with at most N calls, the transcript L1 distance is at most 2sqrt(1-(1-e^2)^N). The class supremum has order min(1,e sqrt(N)). No Hermitian-overlap condition is required.",
+      "proof": "At each common history and seed the policy chooses the same fresh input and measurement under both hypotheses. The complete one-use purification overlap gives conditional outcome affinity at least s. Factoring conditional probabilities gives transcript affinity A_N>=s^N, including histories of zero mass. The classical Cauchy-Schwarz bound L1<=2sqrt(1-A_N^2) proves the result. Common private seeds average conditional affinities; discarding seeds contracts L1.",
+      "matching_lower_on_same_asymmetric_pair": "The actual retained eigenvector probe and physical binary effect (I-|flag1><flag1| tensor PauliY)/2 give probabilities 1/2 and 1/2+t/3+O(t^2). Repeated independent probes and a central-binomial threshold give c min(1,e sqrt(N)) for small e. Thus the same fixed-dimension, fixed-Q pair has the coherent/classical order separation. A symmetric one-use family above a fixed e cutoff extends the class-supremum order uniformly over 0<e<1.",
+      "quantifier_limit": "This model measures/discards the quantum output and every reference before the next call. Persisting quantum memory or entanglement across fresh probes is outside the classical-transcript model. The displayed upper is verified; no claim that it is the exact classical-feedback supremum at every N,e is needed."
+    },
+    {
+      "model": "Fixed-input iid state testing with collective measurement",
+      "full_class_result": "For any fixed one-use input, including its retained reference, the two output states have root fidelity at least s. Their iid N-copy outputs therefore have distance at most 2sqrt(1-(1-e^2)^N), even with a collective measurement.",
+      "scope_limit": "The coherent linear-in-N witness uses entangled channel inputs or persistent quantum memory; it is not a violation of this iid-output bound. The conclusions concern standard channel-query discrimination with coherent resources, not an automatically identified alternative coherent-success functional."
+    }
+  ],
+  "actual_entropy_loss_boundary": {
+    "not_solved": "The new sharp comparison bounds ||R_sigma(P)-R_A(P)||_1. It does not directly bound ||rho-R_sigma(P)||_1^2/Delta, where Delta=D(rho||sigma)-D(P||Q) is the true loss. The unrestricted sharp C(2), or attainability of score six, is not determined.",
+    "valid_general_transfer": "For an actual supported source define Delta0=D(rho||A)-D(P||Q), P_d as retained Q-pinching of P, C_P=D(P||P_d), theta=-log(1-e), and a=Delta+min{log(1+e),theta^2+theta sqrt(theta^2+2(Delta+C_P))}. The pinned Theorems 323.2 and 329.1 combined with the new result give ||rho-Y||_1<=min{2,sqrt((97/20)a)+2e,2sqrt((9/10)a)+2a+2e}. These are certified transfer bounds, not sharp constants.",
+    "commuting_specialization": "When [P,Q]=0, D(rho||Y0)=Delta0 on the supported source corner and Pinsker gives ||rho-Y||_1<=sqrt(2a)+2e with C_P=0. For noncommuting P,Q that entropy identity and its commuting near-six threshold cannot simply be reused.",
+    "explicit_entropy_identity_obstruction": "Take the asymmetric witness baseline A with flag matrices diag(1,4)/15 and diag(1,9)/15, and rho=|flag1><flag1| tensor |+><+|. Its actual P=|+><+| fails to commute with Q=diag(2,13)/15, and Delta0=log(sqrt(26)/2) is finite. The flag1 range of Y0 is the line spanned by (1/sqrt(2),2/sqrt(13)), not by |+>. Thus rho is not supported in Y0 and D(rho||Y0)=infinity. This illustrates why the noncommuting entropy identity is unavailable even at e=0.",
+    "attaining_family_true_score": "For the original opposite-sign source with Y0=rho, the actual loss is log q-<0|log S_+|0>, not a return-distance surrogate. At fixed e, q->0 gives Delta->-log(1-e^2). Only in the joint small-e, small-q limit does Delta/e^2->1 and the actual score tend to four, as in pinned Theorem 333.1. The noncommuting faithful perturbation in proof.txt establishes return sharpness and makes no unsupported entropy-score claim."
+  },
+  "errors_found": [],
+  "repairs_required": [],
+  "nonblocking_clarifications": [
+    "State the new complete diamond corollary explicitly using the positive partial-trace estimate; a joint Loewner inequality is unnecessary.",
+    "When promoting query theorems, keep class-supremum quantifiers and retain the additional Hermitian-overlap condition only where it is actually used.",
+    "Keep the supported-channel/full-space-completion convention, scalar-Q case, strict e<1 argument, and separate endpoint argument explicit."
+  ],
+  "independent_verification": {
+    "method": "Independent analytic rederivation of each block step, the ancillary extension and the query transfers; additional in-memory Python/NumPy diagnostics only.",
+    "support_and_ancilla_scan": {
+      "physical_references": 72,
+      "environment_dimensions": [
+        2,
+        3,
+        5
+      ],
+      "relative_parameters": [
+        0.02,
+        0.3,
+        0.8,
+        0.99
+      ],
+      "features": "Independent environmental embeddings, unequal singular block supports, rare marginal weights, noncommuting retained inputs, pure entangled and full-rank mixed ancillary inputs.",
+      "ancillary_input_tests": 288,
+      "ancillary_dimensions": [
+        2,
+        3
+      ],
+      "largest_marginal_residual": 5.578674280564119E-16,
+      "largest_direct_schur_identity_residual": 1.2490779991450092E-15,
+      "largest_amplitude_normalization_residual": 5.953015858040089E-13,
+      "observed_order_or_return_bound_violation": 0,
+      "status": "passed"
+    },
+    "same_pair_witness_check": {
+      "lambda_derivative_central_difference": "0.06537204504783946 i",
+      "lambda_derivative_exact": "i/(3 sqrt(26))",
+      "binary_probability_derivative_central_difference": 0.3333333333271904,
+      "binary_probability_derivative_exact": "1/3",
+      "coherent_sequence": [
+        {
+          "e": 0.001,
+          "N": 48057,
+          "N_e_squared": 0.048057,
+          "decoded_full_distance": 1.9975384146052604
+        },
+        {
+          "e": 0.0001,
+          "N": 480571,
+          "N_e_squared": 0.00480571,
+          "decoded_full_distance": 1.9997535676991598
+        },
+        {
+          "e": 0.00001,
+          "N": 4805712,
+          "N_e_squared": 0.0004805712,
+          "decoded_full_distance": 1.999975353162145
+        }
+      ],
+      "status": "passed"
+    },
+    "diagnostic_correction": "The first ancillary numerical script stopped on its own normalization assertion because its tensor-index arrangement was wrong. Replacing that arrangement by the explicit r,i,c,s,j,d tensor contraction repaired the diagnostic. All figures above come from the corrected complete run. No analytic inference relies on numerical sampling.",
+    "lean_or_kernel_check_performed": false,
+    "external_reviewer_or_service_used": false
+  },
+  "execution_scope": {
+    "delegation_used": false,
+    "lean_used": false,
+    "git_writes": false,
+    "external_writes": false,
+    "new_worktrees": false,
+    "source_edits": false,
+    "artifact_publication": "Only the required result.json and completion.sentinel are worker-published, each through its .tmp name followed by atomic rename. log_ref points to the runner-owned stdout log without modifying it.",
+    "cleanup": "No worktree, script file, Markdown report, downloaded package or temporary numerical data was created. The two publication temporary files are consumed by rename; original evidence is unchanged."
+  }
+}

@@ -1,0 +1,14 @@
+**Corollary 342.1 (Unrestricted coherent and classical orders).** For all reference pairs in Theorem 340.1 and integers $N\ge1$, every coherent parallel or adaptive $N$-call experiment with arbitrary finite quantum memory and common controls has distance at most $2\min\{1,Ne\}$. The supremum over the full physical class has order $\min\{1,Ne\}$ uniformly for $0<e<1$.
+
+For fresh probes with arbitrary one-call references, immediate finite-outcome measurement of the entire output and reference, and only a classical transcript and hypothesis-independent private seed retained, every common classical-feedback policy with at most $N$ calls obeys
+
+$$
+\|P_1^{(N)}-P_0^{(N)}\|_1\le2\sqrt{1-(1-e^2)^N}.
+$$
+
+The full-class classical-feedback supremum has order $\min\{1,e\sqrt N\}$. For the same fixed-$Q$ asymmetric physical pair of §§337–338, the coherent and classical orders remain respectively $\min\{1,Ne\}$ and $\min\{1,e\sqrt N\}$ for small $e$. These lower bounds are class or explicit-witness statements, not bounds for every pair.
+
+Proof. The complete one-call bound telescopes over channel slots and common CPTP controls to give the coherent upper. At each common classical history and seed, the complete one-call purifications give conditional outcome affinity at least $s$. Factoring the conditional probabilities yields transcript affinity $\mathcal A_N\ge s^N$, including zero-mass histories; averaging over a common seed and discarding it preserves the bound. Classical Cauchy–Schwarz gives $L^1\le2\sqrt{1-\mathcal A_N^2}$. This is precisely §338's proof with Theorem 341.1 replacing its paired prerequisite. Persistent quantum memory or entanglement across probes is outside this classical model.
+
+The lower witnesses need no change: §337's two flag matrices $A_f=\operatorname{diag}(1,4)/15,\operatorname{diag}(1,9)/15$ with upper perturbations $2it/15,-2it/15$ have actual $Q=\operatorname{diag}(2,13)/15$ and $e=|t|$. The physical encoder/decoder gives $\lambda(t)=1+it/(3\sqrt{26})+O(t^2)$; encoded parallel GHZ or sequential coherent memory attains $|\lambda(t)^N-1|$. Truncating calls as in §337 gives the coherent matching order, and $N=\lfloor3\pi\sqrt{26}/t\rfloor$ has $Ne^2\to0$ while distance tends to two. The actual binary measurement in §338 gives probabilities $1/2$ and $1/2+t/3+O(t^2)$; its binomial threshold proves the classical matching order. For the class suprema above a fixed small-$e$ cutoff, the symmetric one-call witnesses give constant lower bounds. All these witnesses belong to the full physical class.
+

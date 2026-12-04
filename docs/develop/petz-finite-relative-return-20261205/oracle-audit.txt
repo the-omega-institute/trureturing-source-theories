@@ -1,0 +1,225 @@
+Main theorem verified Arbitrary-ancilla extension validReferee verdict: the proposed  $2e$  theorem is mathematically correct under the stated finite-dimensional physical hypotheses. I find no gap in the central Schur-slack argument, the trace geometric-mean estimate, the treatment of unequal block supports, or the fidelity passage.There is also a stronger consequence than the stated arbitrary- $P$  result:
+$$\boxed{\|\mathcal R_\sigma-\mathcal R_A\|_\diamond=2e}$$
+at the level of the global supremum over admissible physical references. For each fixed reference, the upper bound is  $2e$ ; equality need not hold for that fixed reference.This gives the requested arbitrary-ancilla, one-call extension. The resulting multi-call extension follows by the usual hybrid argument, subject to an important distinction concerning bounds that exploit additional paired-block structure.I have one qualification concerning the optional  $e=1$  endpoint construction, discussed below. It does not affect the strict theorem.1. Schur slack: both derivations are validWrite
+$$X=\sqrt{\sigma}=
+\begin{pmatrix}u&B\\B^*&v\end{pmatrix},
+\qquad
+T_1=u-Bv^{-1}B^*.$$
+All these expressions are on the joint support  $S_1\oplus S_2$ .The relative norm condition gives
+$$W A_2^{-1}W^*\le e^2 A_1,$$
+and hence the Schur complement of  $\sigma$  satisfies
+$$C_1=A_1-WA_2^{-1}W^*
+\ge (1-e^2)A_1=s^2a^2.$$
+The claimed identity
+$$C_1=T_1(I+Bv^{-2}B^*)^{-1}T_1$$
+is correct.One way to check it is to use
+$$(X^{-1})_{11}=T_1^{-1}$$
+and the block inverse formula to obtain
+$$(X^{-2})_{11}
+=T_1^{-1}(I+Bv^{-2}B^*)T_1^{-1}.$$
+Taking the inverse gives exactly the asserted identity.Since
+$$(I+Bv^{-2}B^*)^{-1}\le I,$$
+we obtain
+$$C_1\le T_1^2.$$
+Consequently,
+$$T_1^2\ge s^2a^2
+\quad\Longrightarrow\quad
+T_1\ge sa.$$
+The final implication is legitimate: both operators are positive, and the positive square-root function is operator monotone.Thus
+$$\boxed{u-sa\ge Bv^{-1}B^*.}$$
+The reversed inequality follows identically.The alternative inverse-compression proof is valid too. In particular, the operator-concavity compression inequality has the correct direction:
+$$P\sqrt H P\le \sqrt{PHP}$$
+for positive  $H$ , with the compression interpreted on the compressed space. Taking  $H=\sigma^{-1}$  gives the stated estimate.There is no hidden ambient pseudoinverse assumption: the support restriction is sufficient.2. The trace geometric-mean estimate is correctDefine
+$$\alpha=\operatorname{Tr}a(u-sa),\qquad
+\beta=\operatorname{Tr}d(v-sd).$$
+Because  $a\ge u$ ,  $d\ge v$ , and the right sides of the Schur inequalities are positive,
+$$\begin{aligned}
+\alpha
+&\ge \operatorname{Tr}uBv^{-1}B^*,\\
+\beta
+&\ge \operatorname{Tr}vB^*u^{-1}B.
+\end{aligned}$$
+These are trace inequalities, not Loewner comparisons between potentially noncommuting products. The argument correctly uses positivity under the trace pairing.Now set
+$$C=v^{-1/2}B^*u^{1/2},
+\qquad
+G=u^{-1/2}Bv^{1/2}.$$
+Their Hilbert–Schmidt norms satisfy
+$$\|C\|_2^2
+=\operatorname{Tr}uBv^{-1}B^*,$$
+
+$$\|G\|_2^2
+=\operatorname{Tr}vB^*u^{-1}B.$$
+Moreover, their rectangular dimensions are complementary, and
+$$\begin{aligned}
+\operatorname{Tr}(CG)
+&=\operatorname{Tr}
+\left(v^{-1/2}B^*u^{1/2}
+u^{-1/2}Bv^{1/2}\right)\\
+&=\operatorname{Tr}B^*B\\
+&=z.
+\end{aligned}$$
+Therefore Hilbert–Schmidt Cauchy–Schwarz proves
+$$\boxed{\alpha\beta\ge z^2.}$$
+This is the essential new ingredient. It couples the two diagonal losses rather than attempting to estimate them separately.I find no missing commutation assumption in this step.3. The overlap estimate and partial trace are validSince  $L_1=a-u\ge0$  and  $L_2=d-v\ge0$ ,
+$$z=\operatorname{Tr}L_1^2+2\operatorname{Tr}uL_1
+\ge \|L_1\|_2^2,$$
+and similarly
+$$z\ge\|L_2\|_2^2.$$
+The off-diagonal block calculation is correct:
+$$(D^2)_{12}=-L_1B-BL_2.$$
+Thus
+$$\begin{aligned}
+\|(D^2)_{12}\|_1
+&\le \|L_1B\|_1+\|BL_2\|_1\\
+&\le (\|L_1\|_2+\|L_2\|_2)\|B\|_2\\
+&\le 2z\\
+&\le 2\sqrt{\alpha\beta}.
+\end{aligned}$$
+The last inequality is precisely where the geometric-mean estimate is used.The diagonal trace identities also check:
+$$\operatorname{Tr}(D^2)_{11}
+=2(q_1-\operatorname{Tr}au),$$
+
+$$\operatorname{Tr}(D^2)_{22}
+=2(q_2-\operatorname{Tr}dv).$$
+Consequently, after taking the actual environment partial trace, the matrix
+$$2bQ-\Phi(D^2)
+=
+\begin{pmatrix}
+2\alpha&-\operatorname{Tr}_E(D^2)_{12}\\
+-\overline{\operatorname{Tr}_E(D^2)_{12}}&2\beta
+\end{pmatrix}$$
+is positive semidefinite.Indeed,
+$$|\operatorname{Tr}_E(D^2)_{12}|
+\le \|(D^2)_{12}\|_1
+\le 2\sqrt{\alpha\beta}.$$
+Its determinant is therefore nonnegative, and its diagonal entries are nonnegative.This establishes
+$$\boxed{\Phi(D^2)\le 2bQ.}$$
+Unequal supportsI specifically checked the potentially delicate point concerning  $S_1\ne S_2$ .The rectangular block  $B:S_2\to S_1$  can be extended by zero to the common physical environment. The partial-trace off-diagonal entry is the ordinary trace of that extended rectangular block. The dual trace-norm inequality
+$$|\operatorname{Tr}_E T|\le\|T\|_1$$
+continues to hold.No identification  $S_1=S_2$  is needed.Likewise, the Schur complements and inverses are all taken on their respective support spaces. The proof does not silently invert an operator on a larger singular ambient space.The genuine marginal is essential and correctly usedThe identity
+$$D^2=\sigma+A-X_0X-XX_0$$
+gives
+$$\Phi(D^2)
+=2Q-\Phi(X_0X+XX_0).$$
+This uses both actual marginal identities
+$$\Phi(\sigma)=\Phi(A)=Q.$$
+It follows that
+$$\boxed{
+\Phi\left(\frac{X_0X+XX_0}{2}\right)
+\ge sQ.
+}
+\tag{6}$$
+This is the correct route from a partial-trace inequality to the overlap inequality.In particular, the proof does not make the unjustified substitution
+$$\Phi((D^2)_{12})=0.$$
+The off-diagonal term is controlled quantitatively instead.4. Passage to fidelity: valid, including singular  $P$ Put
+$$K=Q^{-1/2}PQ^{-1/2},$$
+and define
+$$F=XV(\sqrt K),\qquad
+F_0=X_0V(\sqrt K).$$
+Then
+$$FF^*=Y,\qquad F_0F_0^*=Y_0.$$
+The common marginal gives
+$$\|F\|_2^2=\|F_0\|_2^2=1.$$
+Moreover,
+$$\begin{aligned}
+\operatorname{Re}\operatorname{Tr}(F_0^*F)
+&=\operatorname{Tr}
+K\,\Phi\left(\frac{X_0X+XX_0}{2}\right)\\
+&\ge s\operatorname{Tr}(KQ)\\
+&=s.
+\end{aligned}$$
+Thus  $F,F_0$ , after vectorization, are unit-vector purifications of  $Y,Y_0$  with overlap at least  $s$ .Contractivity of trace distance under partial trace yields
+$$\begin{aligned}
+\|Y-Y_0\|_1
+&\le 2\sqrt{1-
+|\operatorname{Tr}(F_0^*F)|^2}\\
+&\le 2\sqrt{1-s^2}\\
+&=2e.
+\end{aligned}$$
+Equivalently, root fidelity is at least  $s$ , and the Fuchs–van de Graaf inequality gives the same conclusion.There is no issue with singular  $P$ :  $K$  and  $\sqrt K$  need only be positive semidefinite. No inverse of  $P$  is introduced.Verdict on Sections 2–4: the proof of the universal upper bound is complete.5. The stronger consequence: exact one-call diamond supremumThis is an important inference that the proposed result should state explicitly.Define the two ordinary Petz channels on the retained support:
+$$\mathcal R_\sigma(P)
+=\sqrt{\sigma}
+\left(I_E\otimes Q^{-1/2}PQ^{-1/2}\right)
+\sqrt{\sigma},$$
+
+$$\mathcal R_A(P)
+=\sqrt A
+\left(I_E\otimes Q^{-1/2}PQ^{-1/2}\right)
+\sqrt A.$$
+They are trace-preserving because
+$$\Phi(\sigma)=\Phi(A)=Q.$$
+Their difference is Hermiticity-preserving.Arbitrary ancillary systemLet  $R$  be any finite-dimensional ancilla and let  $P_{SR}$  be an arbitrary density operator, including an entangled one.Set
+$$K_{SR}
+=(Q^{-1/2}\otimes I_R)
+P_{SR}
+(Q^{-1/2}\otimes I_R).$$
+The crucial point is that (6) tensors with the identity:
+$$\Phi\left(\frac{X_0X+XX_0}{2}\right)
+\otimes I_R
+\ge sQ\otimes I_R.$$
+Pairing this inequality with the positive operator  $K_{SR}$  gives
+$$\operatorname{Re}\operatorname{Tr}
+(F_{0,R}^*F_R)\ge s.$$
+Exactly the same vectorization and partial-trace argument therefore gives
+$$\boxed{
+\left\|
+(\mathcal R_\sigma\otimes\operatorname{id}_R)(P_{SR})
+-
+(\mathcal R_A\otimes\operatorname{id}_R)(P_{SR})
+\right\|_1
+\le 2e.
+}
+\tag{9}$$
+This is not merely an extension to product inputs. It covers arbitrary entangled inputs and arbitrary finite ancillas.Taking the supremum gives
+$$\|\mathcal R_\sigma-\mathcal R_A\|_\diamond
+\le 2e.$$
+Sharpness of the diamond boundThe supplied two-flag witnesses already give, without any ancilla,
+$$\sup_{\sigma,P}
+\|\mathcal R_\sigma(P)-\mathcal R_A(P)\|_1
+=2e.$$
+Since the diamond norm dominates the unassisted induced trace norm,
+$$\sup_{\sigma}
+\|\mathcal R_\sigma-\mathcal R_A\|_\diamond
+\ge 2e.$$
+Combining both directions:
+$$\boxed{
+\sup_{\sigma}
+\|\mathcal R_\sigma-\mathcal R_A\|_\diamond
+=2e.
+}$$
+Thus the global sharp constant is unchanged by allowing arbitrary finite ancillary systems.The strictly noncommuting, faithful perturbation also remains valid: it already supplies an unassisted sequence approaching  $2e$ , so it supplies a lower bound for the diamond supremum as well.Exact global diamond modulus6. Consequences for feedback and multiple queriesThe diamond-norm conclusion is substantially more useful than a paired-block estimate.Suppose a protocol uses the two alternative channels  $n$  times, with arbitrary intermediate operations, quantum memory, measurements, and classical feedback.Write the two resulting adaptive protocols as compositions of their respective channel slots and common intervening CPTP maps.A telescoping expansion replaces one channel slot at a time. At each replacement, all preceding operations merely produce an arbitrary state on the input and its retained memory; all subsequent operations are trace-norm contractive.Equation (9) bounds every replacement by  $2e$ . Therefore
+$$\boxed{
+\|\text{output}_\sigma-\text{output}_A\|_1
+\le \min\{2,2ne\}.
+}$$
+This applies to:Classical adaptive feedback.Coherent parallel queries with arbitrary entangled query inputs.General coherent adaptive queries with finite quantum memory.Symmetrized protocols, provided their query slots use the same channel pair or pairs satisfying the same uniform diamond bound.For equal-prior binary discrimination, the corresponding success-probability advantage over random guessing is at most
+$$\min\left\{\frac12,ne\right\}.$$
+Important qualification about paired-block argumentsThe diamond bound removes any need to restrict the ancillary environment to the paired blocks used in an earlier proof.However, it does not automatically preserve a stronger constant obtained through cancellations or a special symmetry of paired blocks.The distinction is:Universal channel-stability bounds: extend immediately to arbitrary finite environments through (9).Sharper paired-block estimates: extend only if their additional cancellation or symmetry hypotheses are independently established for arbitrary environments.In particular, one should not claim that every numerical bound in an earlier paired-block argument survives unchanged. The correct general replacement is the diamond-norm hybrid bound.For symmetric coherent query protocols, symmetry itself is not a problem: the diamond bound already includes symmetric inputs as a special case. What cannot be imported automatically is an extra improvement that depended on the paired decomposition.7. Sharpness witness and noncommuting perturbationThe two-flag construction is consistent with the physical domain.For each flag, the normalized output is the pure state
+$$|\psi_\pm\rangle
+=\frac{\sqrt{S_\pm}|0\rangle}{\sqrt q}.$$
+The comparison output is  $|0\rangle\langle0|$ . The square-root formula for a positive  $2\times2$  trace-one matrix gives
+$$\sqrt S=
+\frac{S+\sqrt{\det S}\,I}
+{\sqrt{1+2\sqrt{\det S}}}.$$
+Consequently,
+$$\|Y-Y_0\|_1
+=
+\frac{2e\sqrt{1-q}}
+{\sqrt{1+2\sqrt{q(1-q)(1-e^2)}}}.$$
+As  $q\downarrow0$ , this converges to  $2e$ .The physical marginal, pinching, and relative norm are all the actual ones. No replacement reference is involved.The noncommuting perturbation also works. In fact, the claimed estimate  $4t$  is conservative: the difference of two CPTP maps on the perturbation of the input is bounded by twice its trace norm, and
+$$\|P_t-|0\rangle\langle0|\|_1=\sqrt2\,t.$$
+Thus the output change is at most  $2\sqrt2\,t<4t$ .Taking  $t=q\downarrow0$  proves the same supremum under strict noncommutation and faithfulness.8. One qualification: the optional endpoint constructionEndpoint argument needs clarificationThe strict theorem assumes  $e<1$ , and I find no problem there.The optional paragraph claiming an  $e=1$  construction deserves a correction.Adding singular flags with total weight  $\eta$  does not, by itself, imply that their contribution to
+$$Y-Y_0$$
+vanishes merely because the source  $\rho$  is supported in the faithful flags.The Petz return depends on the reference  $\sigma$  and on the marginal  $P$ . It is not generally supported only on the flags supporting the original source.For block-diagonal flags, one obtains
+$$\Delta=(1-\eta)\Delta_{\mathrm{faithful}}
++\eta\Delta_{\mathrm{singular}}.$$
+The triangle inequality only gives
+$$\|\Delta\|_1
+\ge
+(1-\eta)\|\Delta_{\mathrm{faithful}}\|_1
+-\eta\|\Delta_{\mathrm{singular}}\|_1.$$
+Since the latter norm is at most  $2$ , this still tends to the desired supremum when  $\eta\to0$ . Thus the endpoint claim can be repaired without requiring the singular contribution to vanish.More explicitly,
+$$\|\Delta\|_1
+\ge
+(1-\eta)\|\Delta_{\mathrm{faithful}}\|_1-2\eta.$$
+Taking  $q\to0$ ,  $e'\to1$ , and  $\eta\to0$  proves the endpoint supremum  $2$ , provided the proposed singular-flag mixture preserves the stated marginal and relative norm. Those mixture properties should be written explicitly.This is a repair to the supplementary endpoint argument, not an objection to the strict theorem.9. Final referee dispositionClaimVerdictTwo-sided Schur slack (1)CorrectDirect Schur-complement derivationCorrectTrace geometric mean (2)CorrectRectangular-block Schatten estimate (3)CorrectUnequal physical supportsCorrectActual partial-trace positivity (5)CorrectGenuine marginal identification (6)CorrectArbitrary noncommuting  $P,Q$ CorrectFidelity and singular amplitudesCorrectTwo-flag sharpnessCorrectFaithful, noncommuting sharpnessCorrectArbitrary-ancilla one-call diamond boundFollows; exact global supremumClassical feedback and coherent adaptive extensionFollows by hybrid argumentOptional  $e=1$  constructionNeeds the stated mixture clarificationMy recommended mathematical disposition: accept the strict finite-relative theorem, and strengthen its statement to include the exact global one-call diamond supremum.The most significant consequence is that the new Schur-slack argument does more than close the fixed-input finite- $e$  gap. It supplies a completely bounded stability estimate. This removes the paired-block restriction for all upper bounds that use only per-call channel stability.The distinction from the unrestricted ordinary-Petz recovery score  $C(2)$  remains exactly as the proposal says: this theorem compares the two recovery channels, not the recovered source against the original source normalized by its actual loss. It does not settle that separate problem.

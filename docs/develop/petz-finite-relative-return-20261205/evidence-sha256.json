@@ -1,0 +1,15 @@
+{
+  "files_sha256": {
+    "proof.txt": "2ecf3d3dbda0f2a21cf4994ecf5423421b672602d5cfab8913d740aad4bb7ee2",
+    "complete-query-transfer.txt": "a9f17fce9c7f20b19d43226767db65d5c10acc1a7809dd6510f3f7f80204b43e",
+    "independent-audit.json": "13b3180a9ffea07b6c232727ffecc10be412265ba77784645b89b78317e884e3",
+    "oracle-audit.txt": "828f308c8107d8c89a250173c7b89dbb9528c7c8ab8c32e84b2ccbb5a0b0c66d",
+    "research-result.json": "d15263a0572b1925223b8e235b3f19e68b831ec520829010b1307ebaebe7746d",
+    "verify.py": "d59fea7de32aacbc57ec10c5b5affd307731eb6ab940f4fc467c83213e81635c",
+    "verification.txt": "7c9d0b8c46d3ba79566d8e2ccc4904220e98f6e5588d6438cefe06445c43fda0"
+  },
+  "author_proof_sha256": "2ecf3d3dbda0f2a21cf4994ecf5423421b672602d5cfab8913d740aad4bb7ee2",
+  "prior_accepted_petz_merge": "504ed5b187a04221d9ad4a72d540b99f8f715458",
+  "publication_base": "50b9891752562886dcd94e15f1459a7304145c09",
+  "scope": "Supplied original research proof, complete-query transfer, original Codex and GPT Pro reviews, and author verification/provenance; no regenerated review."
+}
