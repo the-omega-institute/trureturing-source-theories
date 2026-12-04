@@ -1,0 +1,4 @@
+## 61. Simple resonances: one common physical frequency
+
+This two-part append starts from Theory #421, revision `b57e4827d2b5297ddfb701bb1e2061ad0460d40f`, and retains the exact model of §60. In particular $n\ge3$, $d=n-1$, $\lambda_1(B_R)>\max\{\lambda_0,-\kappa,0\}$, and $G$ is precisely the $H^r$ closure of real smooth interior-$K$ supported mean-zero controls with the original physical spectral Sobolev norm. No identification with a larger supported Sobolev space at critical trace orders is used. Its physical $L^2$ inclusion is $J:G\to X$, and $\mathcal Y=L^2(D\times N;\mathbb R,dS_xdS_y)$. Keep the entire true Laurent kernel $K_{\Lambda+t}=H/t^2+B/t+R_t$ of (60.1), the known multiplier $\gamma$, and a fixed isolated interval $0<|t|<t_0$ where $\gamma$ is bounded and bounded away from zero. Every query is a real physical unit product with independent absolute noise $N(0,\sigma^2)$, $\sigma>0$, before rescaling.
+

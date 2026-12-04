@@ -1,0 +1,51 @@
+**Theorem 61.1 (Simple-resonance one-frequency conditional equivalence).** Suppose the real Dirichlet eigenspace at the chosen admissible $\Lambda$ has dimension one. Then $H=0$ on $X$, and the full simple residue $B$ is injective on $X$. For every $r>0$, the conditional inverse-log estimate
+
+$$
+\|Ju\|_2\le C\|u\|_r
+\left[\log\left(e+\frac{\|u\|_r}{\|BJu\|_{\mathcal Y}}\right)\right]^{-r},\qquad u\in G,
+\tag{61.1}
+$$
+
+with zero-data right side zero, implies squared minimax risk of order $m^{-2r/d}$ on the original radius-$M$ smooth truth class, using predetermined real physical unit products at one common deterministic real frequency $\Lambda+t_m$ per sample size and at most two readings per harmonic coordinate. Some finite fixed $K_*>0$ gives $e^{-K_*m^{1/d}}\le|t_m|<t_0$. For $r\ge d/2$, (61.1), existence of such a one-frequency family, and existence of any exponentially admissible predictable randomized raw family of that risk order are equivalent. The detuning constant is existential. The estimate (61.1) itself remains an assumption.
+
+*Proof.* Every rotation in $SO(n)$ preserves the real eigenline and acts on it by a sign. The action is continuous and the group is connected, so it is trivial. A real unit eigenfunction $\phi$ is therefore radial, and $\psi=\partial_\nu\phi$ is a nonzero constant on the boundary. Indeed zero value and zero radial derivative at $R$ would force the radial ODE solution to vanish on $(0,R]$, contradicting normalization. Interior nodes are permitted.
+
+The positive-gap auxiliary Dirichlet solution operator $E_\kappa$ is rotation-equivariant by uniqueness. The rotational average of the full boundary datum is zero, since its physical boundary mean is zero. Thus the rotational average of $E_\kappa h$ is zero on each interior sphere, initially for smooth sources and then by the bounded $L^2$ extension. Since $\phi^2$ is radial,
+
+$$
+\int_{B_R}(E_\kappa h)\phi^2\,dx=0,
+\qquad Hh=(\psi|_D\otimes\psi|_N)
+              \int_{B_R}(E_\kappa h)\phi^2\,dx=0.
+\tag{61.2}
+$$
+
+Injectivity of the one-sided projection of $B$ in §§45–48,51–52 applies at this isolated resonance, independently of ground-state positivity, and implies injectivity of the full $B$. Put $f_0=\psi|_D/\|\psi\|_{L^2(D)}$ and $g_0=\psi|_N/\|\psi\|_{L^2(N)}$. Its range lies in the closed orthogonal sum
+
+$$
+\mathcal S=(\operatorname{span}\{f_0\}\otimes L^2(N))
+\mathbin{\oplus}(f_0^\perp\otimes\operatorname{span}\{g_0\}).
+\tag{61.3}
+$$
+
+The functional-calculus proof of §§56,58 for $BJ$ gives a Tikhonov map $R_\alpha:\mathcal Y\to X$ with $\|R_\alpha\|\le(2\sqrt\alpha)^{-1}$, logarithmic bias $O(M[\log(1/\alpha)]^{-r})$ under (61.1), and aggregate squared coordinate-weight norm at most $p_L/(4\alpha)$ for $p_L\asymp L^d$ harmonics through degree $L$. Project each real adjoint weight $W$ onto (61.3). The projection is $f_0\otimes v+u\otimes g_0$, with $u\perp f_0$ and $\|u\|^2+\|v\|^2\le\|W\|^2$. Normalize every nonzero factor; its known scale is applied only after taking a fresh unit-product reading. This implements the weight with at most two physical products, retaining the shared constant component once.
+
+Use the same $t$ for every product. Multiplying each raw reading by $t/\gamma(\Lambda+t)$ gives mean equal to its $B$ pairing plus a remainder bounded by $C|t|\|h\|_2$ per unit product, and noise standard deviation at most $C|t|\sigma$. Orthogonality controls the variance, and Cauchy–Schwarz controls the deterministic errors without assuming their independence. The total risk is at most
+
+$$
+C\left[M^2L^{-2r}+M^2[\log(1/\alpha)]^{-2r}
+ +(M^2+\sigma^2)t^2p_L/\alpha\right].
+\tag{61.4}
+$$
+
+Take $\alpha=e^{-aL}$, $t=e^{-bL}$, $b>a/2$, and maximal $L$ with $2p_L\le m$. Then $L\asymp m^{1/d}$, the last term is exponentially small, and some fixed $K_*$ admits this detuning. This proves sufficiency for all $r>0$, including the original smooth class; unused readings can be ignored. The existing unrestricted raw lower bound gives the matching order. For $r\ge d/2$, necessity is Corollary 60.1 with joint operator $(0,B)$. Hence allowing all adaptive physical products and frequencies does not change the equivalence.
+
+There are explicit excited simple resonances when $n=3$. In angular degree $\ell$, the regular radial solution is the spherical Bessel function $j_\ell$. At $x=k\pi$, $k\ge1$, $j_0(x)=0$ and $j_1(x)=-\cos(x)/x$. Define integer polynomials
+
+$$
+P_0(u)=0,\qquad P_1(u)=-u,\qquad
+P_{\ell+1}(u)=(2\ell+1)uP_\ell(u)-P_{\ell-1}(u).
+\tag{61.5}
+$$
+
+The Bessel recurrence gives $j_\ell(k\pi)=\cos(k\pi)P_\ell(1/(k\pi))$. For every $\ell\ge1$, induction gives degree $\ell$ and leading coefficient $-(2\ell-1)!!$. Since $1/(k\pi)$ is transcendental, none of these nonzero integer polynomials vanishes there. The radial zeros are simple by ODE uniqueness, and no nonradial angular degree shares them. Consequently every $\Lambda_k=(k\pi/R)^2$ is simple; all $k\ge2$ are excited examples. On a fixed ball already satisfying the stated auxiliary admissibility, these eigenvalues satisfy the resonance inequalities. Choosing a high eigenvalue does not replace that fixed-ball positive-gap assumption. The theorem also applies in any other admissible dimension whenever the chosen eigenvalue is simple.
+

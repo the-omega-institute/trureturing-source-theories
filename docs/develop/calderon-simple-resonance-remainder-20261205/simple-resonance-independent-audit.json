@@ -1,0 +1,70 @@
+{
+  "verdict": "approve",
+  "decision": "PASS",
+  "answer": "No blocking mathematical step or missing hypothesis was found under the inherited fixed physical-model assumptions. The simple-resonance result is conditional on the stated inverse-log modulus; the subcritical result is a necessary remainder-size bound, not an unconditional subcritical equivalence.",
+  "source_verification": {
+    "commit": "a4d1cc4fb290db7aa3800929a87f901927fcc1b2",
+    "local_theory_path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+    "receipt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-quantitative-detuning-20261205/publication/delivery-receipt.json",
+    "pinned_bytes": 221061,
+    "sha256": "9713de6ae0ee5d16e583cd9889157a8f1e6750a75606d41701a0e8c46d1a1dd9",
+    "note": "The initially matching checkout acquired a later append during this audit; its first 221061 bytes still match the immutable-commit receipt exactly. Sections 44-49 were read directly, with sections 25-26,29,34,51-52 checked for physical norms, remainder estimates and the zero-parameter extension.",
+    "input_sha256": {
+      "simple-resonance-and-subcritical-converse.txt": "5d8d590cad4776366b71082aa9c7ca497fa23119907860e736af4542843cd39a",
+      "full-residue-statistical-equivalence.txt": "6fa02158dbb85328c3e0a4752aeaa89e702af8348aa2f39f7911339fbb4f1fe5",
+      "arbitrary-resonance-joint-equivalence.txt": "68c0ae7066f91490c69a40950b761173ddf38d643fc4bdf35b2e01fa07e42218",
+      "proof.txt": "dd831defaa9a357c934de1b16898db40abc616f5ee767f15bcd6c89977f09528"
+    }
+  },
+  "checks": [
+    {
+      "claim": "Rotation and exact double-pole cancellation, lines 15-29",
+      "status": "pass",
+      "reason": "The orthogonal action of connected SO(n) on a real one-dimensional eigenspace is trivial, so phi is radial. Boundary ODE uniqueness gives constant nonzero outward unit-normal derivative psi. Uniqueness of the auxiliary Dirichlet problem makes E_kappa equivariant on the full boundary space; its rotational average is zero for physical mean-zero h. Pairing with radial phi^2 gives integral_B (E_kappa h) phi^2 dx=0 exactly, including after bounded L2 extension. Interior nodes do not affect this argument."
+    },
+    {
+      "claim": "Injectivity scope, lines 36-40",
+      "status": "pass",
+      "reason": "Pinned sections 44-49 genuinely prove injectivity of B1=(P_D tensor Q_N)B at every fixed isolated eigenvalue, with all radial indices and angular multiplicities. In particular section 48 explicitly treats every radial zero, and section 51 with 52 includes lambda_0=0. Restriction to the fixed subpatches followed by this projection is bounded, so injectivity of B1 implies injectivity of the full B on X. No ground-state positivity is required here."
+    },
+    {
+      "claim": "One common physical frequency, lines 31-52",
+      "status": "pass",
+      "reason": "The two displayed range summands are orthogonal and closed. Projection of an adjoint weight yields f0 tensor v plus u tensor g0, with u perpendicular to f0 and squared product scales summing to the squared weight norm. At most two independently queried real unit products therefore implement each coordinate. Tikhonov gives total squared weight at most p_L/(4 alpha) and logarithmic bias O(M^2 L^(-2r)). After t/gamma rescaling, the remaining squared bias and variance are at most C(M^2+sigma^2)t^2 p_L/alpha. With alpha=exp(-aL), t=exp(-bL), b>a/2, and maximal 2p_L<=m, exponential decay absorbs the polynomial factors and L is comparable to m^(1/d). A fixed K enforces the required floor. This is valid for every r>0 under the assumed modulus; the inherited joint converse with (0,B) gives equivalence for r>=d/2."
+    },
+    {
+      "claim": "Excited simple spectrum in n=3, lines 54-65",
+      "status": "pass",
+      "reason": "The stated spherical-Bessel recurrence is exact. For ell>=1, P_ell is an integer polynomial of degree ell with leading coefficient -(2ell-1)!!, hence is nonzero. Transcendence of 1/(k pi) excludes every nonradial angular degree at k pi. The radial Dirichlet eigenvalues (k pi/R)^2 are simple, and k>=2 are excited examples."
+    },
+    {
+      "claim": "Spaces, density and norms, lines 6-7 and 76-83",
+      "status": "pass",
+      "reason": "Use precisely G from proof.txt: the H^r closure of smooth interior-K supported real mean-zero controls, with the physical spectral Sobolev norm, not an asserted identification with every supported H^r function at critical trace orders. X carries physical L2. For the joint map, delta uses the Hilbert direct-sum norm sqrt(||Hh||_Y^2+||Bh||_Y^2); when H=0 it uses ||Bh||_Y. Compact inclusion and injectivity give eta_j->0. The statement for every G sequence also follows from defining density: writing s=d/(2r), approximate each normalized h_j by a normalized smooth u_j with G-error o(min{delta_j,eta_j,eta_j^s}). This preserves the failing-sequence conditions and transfers the equivalent bound R(h_j)>=c eta_j^s using uniform boundedness of R_t."
+    },
+    {
+      "claim": "Gaussian raw-transcript lower bound, lines 85-102",
+      "status": "pass",
+      "reason": "For m_j=ceil((a eta_j^(-1/r))^d) and 32 A a^(-2r)<M^2, nearest-alternative testing has each error below 1/8. Thus TV>=3/4 and KL>=9/8 by Pinsker. At a common history and seed, actions agree as functions of that history, and the conditional Gaussian means differ by at most C M[exp(pK m_j^(1/d))delta_j+eta_j R(h_j/eta_j)], with identical variance sigma^2. The Gaussian chain rule bounds the full transcript KL by m_j/(2sigma^2) times this squared bound. The failing-modulus condition gives log(1/delta_j)/m_j^(1/d)->infinity, so the pole contribution times sqrt(m_j) vanishes. Consequently R(h_j/eta_j)>=c eta_j^(d/(2r)-1). This is uniform over predictable randomized strategies, including histories whose frequencies stay away from resonance, and uses alternatives fixed before the seed."
+    },
+    {
+      "claim": "Endpoint and subcritical scope, lines 104-111",
+      "status": "pass",
+      "reason": "Since delta_j/eta_j->0, every weak cluster point of h_j/eta_j lies in ker D, hence these unit directions are weakly null. The inherited remainder proof establishes uniform weak-to-strong convergence, not merely collective compactness: regular-product approximants have a common finite input-functional span, and divided-difference cross terms form a norm-continuous compact-operator family on the closed isolated interval. Thus R(h_j/eta_j)->0. This contradicts the positive constant lower bound at r=d/2, but supplies no rate relative to eta_j^(d/(2r)-1) when r<d/2. The text correctly leaves that additional estimate open."
+    }
+  ],
+  "required_repairs": [],
+  "scope_clarifications": [
+    "Retain the original model admissibility lambda_1(B_R)>max{lambda_0,-kappa,0}. Choosing a large excited eigenvalue is not a substitute for this auxiliary positive-gap assumption; for a model already satisfying it, the exhibited radial eigenvalues satisfy the resonance inequalities.",
+    "In R(v), take the supremum over 0<|t|<t0, or include the analytic extension R_0 already defined in the inherited remainder proof. These conventions give the same supremum."
+  ],
+  "limits": "No unconditional inverse-log estimate, unconditional exponential sufficient scale, subcritical converse, nonlinear likelihood result, or uniformity across resonances has been proved by these arguments.",
+  "execution": {
+    "further_delegation": false,
+    "Lean_run": false,
+    "Git_writes": false,
+    "new_trees": false,
+    "external_writes": false,
+    "artifacts": "Only result.json and completion.sentinel, published through their temporary names in the required attempt directory. No independent temporary workspace or report was created."
+  }
+}
