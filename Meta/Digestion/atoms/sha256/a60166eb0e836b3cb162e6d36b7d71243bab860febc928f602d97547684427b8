@@ -1,0 +1,6 @@
+# Signed cold spectral transfer for Wu's cubic inequality, continuation
+
+This linked volume continues [the signed cold spectral transfer volume, §§65–69](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md#69-an-explicit-joint-coldwarm-deficit-below-the-former-occupation-cutoff). The predecessor has 4,091 lines; the present proof and its complete replay are 1,627 lines before the audit and receipt, so §70 is published here to keep each theory volume within the 5,000-line capacity. The continuation starts at §70 and does not change any predecessor byte.
+
+The source is Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). All logarithms are natural. The result is an analytic physical proof with an exact rational continuum replay; it is not Lean-kernel verification or an official acceptance claim. The exact signed CAR jumps, all-ranks/all-energy quantifiers, source attribution, machine contract, and independent audit are retained below.
+

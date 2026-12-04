@@ -1,0 +1,50 @@
+### 70.5. Exhaustive exact cover and all endpoints
+
+The algorithm retains the predecessor's closed s,v partitions, entropy
+tangents, recovery rectangles, and energy subdivision. All mathematical
+admission decisions use integers and rationals. For s in [0,23/1000],
+it first tries the entropy-dual floor global in v. Otherwise it splits
+s and covers v in [0,1], preserving gain and inherited-sector boundaries.
+The entropy-tangent floor is affine in v and concave in s; all four
+corner bounds therefore apply throughout a rectangle. Recovery has
+separate whole-rectangle Hellinger/KL/old lower bounds.
+
+On each tile not consumed by an applicable all-energy sector, the
+original variable gain gives E>=(2+g)u when E<=1/3. Adaptive closed bins
+cover [2+g,4]. A whole bin passes by (3) at its lower energy endpoint,
+or by (11), whose residual uses its upper energy endpoint kb. The
+unbounded tail E>=4u passes by (3). A v tile is accepted only when
+every bin and the entire tail pass. A full s strip is accepted only
+when every v tile passes. Failed tentative partial covers are discarded.
+The original primitive's fixed 1/50 gain is subtracted before the full
+energy cost is added, avoiding any double counting.
+
+Every accepted energy partition checks exact adjacency from 2+g to 4;
+every v partition checks adjacency from 0 to 1 and total width 1;
+the s forest checks adjacency from 0 to 23/1000 and its exact binary
+node count. Method areas sum to 23/1000. Their product with the entire
+q width 7/5000 is 161/5000000. These volume checks supplement, rather
+than replace, interval bounds and adjacency checks. Every accepted
+floor strictly exceeds 11/100000000>1/10000000.
+
+If E>1/3 and s<=23/1000, the physical decomposition and K<=h(s) give
+
+  Delta>theta/3-alpha h(s)
+    >=theta/3-AU*(23/1000)[1+U(1000/23)]>11/100000000.      (12)
+
+AU is the exact upper bracket of alpha, U an exact upper log bound.
+For s>=23/1000 the inherited Theorem 45.2 applies: 2<=r<=4, R>=16,
+and q<=1/5. Its established 4071-cell result gives
+
+  Delta>gamma*256/1000=72/512125>11/100000000.              (13)
+
+At s=0, positivity forces support in warm tensor supp(sigma), hence
+u=K=0 and Delta>=C(0,q). The raw-dual first strip includes this endpoint
+without dividing by s. At s>0,u=0 use (3) directly, nondecreasing in E;
+no division by u is needed. The refined cold branch is used on positive
+v tiles with certified domains. Singular joint states require no negative
+spectral power, and repeated high eigenvalues are allowed in the graph
+and Sylvester arguments. Equations (2),(12),(13), applicable inherited
+sectors, and the exhaustive replay therefore prove (1) for all ranks,
+energies, occupations, and complex phases.
+

@@ -1,0 +1,50 @@
+### 70.8. Final exact execution and cleanup
+
+The final standalone replay exited 0 with status PASS under Python 3.12.13.
+It certifies the single WHOLE closed q slab [629/10000,643/10000].
+Accepted s strips: 1893; tested: 3779.
+Accepted v tiles: 21780; tested: 26523.
+Discarded tentative partial covers: 0.
+Maximum s/v depths: 14/4.
+Accepted finite energy bins: 20629; refined cold bins: 10615.
+Maximum energy bisection depth: 11.
+
+Accepted v tiles by method:
+  tilted_dual: 549
+  variable_warm: 8930
+  joint_energy: 10381
+  cold_original_1: 1024
+  cold_original_2: 896
+
+The exact per-method sv areas in receipt.json sum to 23/1000;
+the full sqv volume is 161/5000000.
+
+The least accepted EXACT TILE FLOOR, rather than the physical minimum, is
+
+  11038925794959623/100000000000000000000000
+
+on s,v cell ['9263/4096000', '37073/16384000', '0', '4/5'],
+using {'method': 'tilted_dual'}. It strictly exceeds
+11/100000000>1/10000000.
+
+The least lower enclosure of a used refined cold q derivative is
+
+  1533080831485586124253/250000000000000000000000>0.
+
+The partition SHA-256 is
+  3988ba38ecceb64a8fc53361d285fe079f4af1fe9028c514a4002b55117a3ec1
+The standalone replay SHA-256 is
+  a1c4c2c2833ac445293a0b7093e1f645462e6212b9d706225c5a7aa241bc5830
+
+The exploratory successful run and final run have exactly identical
+partition hash, coverage counts, method areas, least floor, and derivative
+floor. The final run additionally certifies the residual witness and
+additional unchanged-function AST hashes. The independent mathematical
+review passed; the full replay was not duplicated by that reviewer.
+
+Owned trial receipts and progress files have been removed after the
+final PASS and matching source-hash check. No worktree, package download,
+build tree, or external artifact was created. The final proof.txt,
+replay.py, and receipt.json remain in this directory as the persistent
+deliverable. No Lean, Git write, or external mutation occurred.
+

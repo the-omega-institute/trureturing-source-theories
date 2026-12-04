@@ -1,0 +1,41 @@
+### 70.6. Source normalization, replay, and limits
+
+The original source is Jinsong Wu, Sharp Logarithmic Sobolev Inequalities
+for q-Araki-Woods Ornstein-Uhlenbeck Semigroups, arXiv:2610.33686v1,
+(3.54)--(3.55). Original-source normalization and attribution are inherited
+from the supplied proof and the pinned Section 69.6. At cubic exponent,
+cap beta=12 log 2, actual Gibbs odds 8 and 4096, the coefficient is
+alpha=255/(1456 log 2). For nonzero PSD X, put Y=D^(1/6) X D^(1/6),
+T=Tr Y^3>0, rho=Y^3/T. Then the original homogeneous deficit is exactly
+
+  (9/8)Tr[Y^2 D^(1/6)L(X)D^(1/6)]-alpha H_D(Y)=T Delta(rho).
+
+Thus (1) also gives deficit >T/10000000 on the stated powered-density
+occupations. This fixed two-mode result proves neither arbitrary finite
+signed-spin LSI nor the full hypercontractivity conjecture. The already
+known Gibbs equality is unaffected and is not a new contribution here.
+
+Run:
+
+  python3.12 -B replay.py > receipt.json
+
+The standalone replay uses the standard library, one process and bounded
+caches. It reads only its own source, with no network, subprocess calls,
+or file writes. The shell redirects its exact result into receipt.json.
+Outward cold intervals have denominator 10^24. Square/cube roots use
+integer comparisons; log bounds use a 24-term positive arctanh series
+with explicit geometric tail and range reduction. Warm/recovery
+primitives use exact Fractions, integer-checked 10^-12 root brackets,
+and 16-term log bounds with tails. Products by alpha choose brackets
+according to sign. Elapsed time and memory are observational fields only.
+
+The input hashes and AST checks document inherited provenance. The
+new recurrence is finite, every min is interval enclosed, and the
+q derivative covers the full slab. This is an analytic physical proof
+with an exact rational continuum replay, conditional on the explicitly
+inherited physical theorems; it is not a Lean or official acceptance claim.
+
+No Lean, Git writes, new worktree, build cache, or external mutation was
+performed. All new artifacts belong to this directory only. Final exact
+execution, witness, and cleanup results are recorded below.
+

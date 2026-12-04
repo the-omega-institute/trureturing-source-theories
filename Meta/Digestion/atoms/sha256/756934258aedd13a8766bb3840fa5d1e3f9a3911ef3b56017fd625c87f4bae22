@@ -1,0 +1,32 @@
+### 70.7. A uniform exact improvement witness
+
+The replay additionally verifies a closed-rectangle comparison at
+
+  s in [14999/10000000,15001/10000000],
+  v in [8999/10000,9001/10000], q=629/10000,
+  E/u in [51/25,41/20].
+
+Both sufficient bin-floor expressions use the SAME full recovery
+maximum, enclosed directly with outward square roots and logarithms.
+Their two-sided enclosures prove
+
+  old joint floor <= -12867557232336621027/10^24 < -1/100000,
+  new joint floor >= 606899721489589604817/10^24 > 3/5000.
+
+The entire rectangle also satisfies the residual upper bound
+
+  w3/u <= 50871024992296505016503/10^24 < 51/1000.
+
+Thus a total energy cap 41u/20 gives a dominant thermal residual below
+51u/1000 there. This is the quantitative coupling used by (11), not an
+assumption about separate simultaneous minimizers. The exact q derivative
+of the refined cold floor throughout [.0629,.0643] exceeds 1/80 on this
+rectangle. The comparison concerns sufficient scalar bin-floor functions;
+it asserts neither physical attainment of the bin nor a negative state.
+
+A separate read-only mathematical reviewer checked the projection identity,
+finite induction, physical substitution in beta,tau,d, unchanged total
+energy cost, q derivative, and all-rank/complex-phase scope. That reviewer
+independently reproduced the exact witness. The full cover is owned and
+executed by this process only, without duplicate monitoring or execution.
+
