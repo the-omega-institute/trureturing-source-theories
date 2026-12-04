@@ -1,0 +1,51 @@
+**Theorem 18.1 (An exact closed-threshold test from a covering equal-mean exchange).** Under these hypotheses, $V\ge\mu$ from every prescribed Alice start. A finite effectively constructible linear system over $K$ satisfies
+$$
+\text{system feasible}\quad\Longleftrightarrow\quad
+V\le\mu\quad\Longleftrightarrow\quad V=\mu.
+\tag{18.4}
+$$
+It uses all original one-step physical edges, including their clipping and constant regimes. If it is infeasible, $V>\mu$, and a terminating enumeration returns a legal nonempty closed Alice word $u$ with the exact repeatable lower bound
+$$
+r=\frac{W(u)}{|u|}\in K,\qquad r>\mu.
+\tag{18.5}
+$$
+This conclusion does not compute $V$ in the strict branch or assert its membership in $K$. No assignment-additivity promise, global uncut cap at $\mu$, or drift condition outside a proper critical subexchange is assumed.
+
+**Proof: physical comparison and a bounded Bellman potential.** Set $R_0=\max(|a|,|a+L|)$. Choose $M\in K_{\ge0}$ bounding the absolute values of every original Bob payoff. Primitivity effectively supplies a common positive length $d$ and a legal Alice connector of that length between every ordered pair of vertices. All these are finite data.
+
+For a legal original word $w$ and virtual centered input row $(x/2,-x/2)$, let $G_w(x)$ denote its total center gain and $x_w$ its final physical difference. Min-plus composition is nonexpansive in the sup norm. Its free-endpoint payoff from that virtual row is $G_w(x)-|x_w|/2$, while the input row is at sup distance $|x|/2$ from $(0,0)$. Invariance of $X$ therefore gives
+$$
+|W(w)-G_w(x)|\le R_0\qquad(x\in X).
+\tag{18.6}
+$$
+An exchange component has a regular orbit with average selected gain $\mu$. Its prefixes are legal original Alice words. Comparing them by (18.6) and prepending a bounded Alice connector proves $V\ge\mu$ for each prescribed start. This uses a bounded comparison of initial rows, not exact reachability of the virtual phase from zero.
+
+Free-endpoint Bob minima are superadditive under legal Alice concatenation: every Bob response restricts on each block to one of the responses included in that block's free-endpoint minimum. Close a word $w:i\to j$ of length $n$ by the chosen length-$d$ connector $j\to i$. Repetition, followed if necessary by a connector from the prescribed initial Alice vertex, yields
+$$
+V\ge\frac{G_w(x)-R_0-dM}{n+d}.
+\tag{18.7}
+$$
+If $V=\mu$, every such virtual path consequently satisfies
+$$
+G_w(x)-n\mu\le W_0,
+\qquad W_0:=R_0+d(M+|\mu|)\in K.
+\tag{18.8}
+$$
+Define, using all legal finite continuations at vertex $i$ and including the empty path,
+$$
+h_i(x)=\sup_{w:i\to *}\bigl(G_w(x)-|w|\mu\bigr).
+\tag{18.9}
+$$
+Then $0\le h_i\le W_0$. Each coordinate of the terminal score row is a minimum of affine functions of $x$ with slopes $\pm1/2$. Its center gain is therefore $1/2$-Lipschitz, uniformly over words. The bounded supremum (18.9) is also $1/2$-Lipschitz. Splitting continuations according to their first edge gives the exact Bellman identity
+$$
+h_i(x)=\max\left(0,\max_{e:i\to j}
+\{g_e(x)-\mu+h_j(f_e(x))\}\right).
+\tag{18.10}
+$$
+In particular, every original edge, including every reset side, obeys
+$$
+h_i(x)\ge g_e(x)-\mu+h_j(f_e(x)).
+\tag{18.11}
+$$
+There is no online selection of a single Bob state in any of these formulas.
+

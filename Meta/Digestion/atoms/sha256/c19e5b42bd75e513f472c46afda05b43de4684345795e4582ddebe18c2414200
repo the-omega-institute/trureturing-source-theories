@@ -1,0 +1,24 @@
+## 18. Covering equal-mean exchanges: a finite physical closed-threshold test
+
+Retain the original offline physical model of §§16–17. Put $K=\mathbb Q(\sqrt2)$. Alice has a finite nonempty primitive directed multigraph, and Bob has the complete two-state graph, including loops. Every original Alice edge $e:i\to j$ has a finite matrix $Q_e\in K^{2\times2}$. Alice supplies the whole word before Bob minimizes; both Bob endpoints and the terminal Alice vertex are free. Alice's initial vertex may be prescribed. The actual initial Bob score row is $(0,0)$, and the exact update and terminal payoff are
+$$
+a'_v=\min_{u\in\{0,1\}}(a_u+Q_e(u,v)),\qquad
+W(w)=\min_v a_v^{\mathrm{final}}.
+\tag{18.1}
+$$
+Writing $a=(g+x/2,g-x/2)$ gives the original physical update $x'=f_e(x)$, $g'=g+g_e(x)$. Assume that $X=[a,a+L]$ contains zero, is invariant under every original edge, and has $a,L\in K$, $L>0$. On each nonconstant uncut branch, $f_e$ is a translation by $L(\alpha+z)$, where $z\in\mathbb Z$ and one common $\alpha\in K\cap(0,1)\setminus\mathbb Q$ is supplied; $g_e$ is constant on that branch. All original formula and guard data are exact. Constant branches and strict clipping sides retain their actual outputs and gains. Closed uncut contacts remain uncut where that is the original branch. The two physical endpoints $a$ and $a+L$ are distinct.
+
+On the finite native regular-phase partition, or a finite $K$-endpoint refinement of it, with $t=(x-a)/L\pmod1$, supply a permutation $\pi(t)$ of all Alice tracks and a genuine original uncut edge at each selected position. This defines a covering exchange
+$$
+T(t,i)=(Rt,\pi(t)i),\qquad R(t)=\{t+\alpha\},
+\tag{18.2}
+$$
+on the entire regular physical state space. The selection need not maximize an assignment. Compute its finite component charts by the rank-two construction of §§12, 16–17, retaining the lifted sheet itinerary when checking connections. Let $w$ be the selected edge gain and let $D$ range over these regular minimal components. The additional hypothesis is that all their normalized length means coincide:
+$$
+\frac{1}{|D|}\int_D w\,d\ell=\mu\in K\qquad\text{for every }D.
+\tag{18.3}
+$$
+This is a finite exact check. All chart endpoints, lengths and selected gains lie in $K$, so the means do also. The exchanges have rational rank at most two and no periodic component, since they project to an irrational rotation. Their minimal components have the unique ergodicity used in §§12, 16–17; recurrence on a specified sheet is not inferred just from base recurrence.
+
+When the selection is the maximum-assignment selection of §17.1, a sufficient way to check (18.3) is to check that every label mean in every component of the simultaneous permutation lift has the same common value $\mu$. For each label $b$, the map $(t,g)\mapsto(t,g(b))$ is an exchange factor. Normalized length on a simultaneous component pushes forward to the invariant probability on a physical component, which is its normalized length by unique ergodicity. The images over all labels and simultaneous components cover all physical tracks. Alternatively, compute (18.3) directly on the smaller physical exchange. Equality only within one proper label SCC does not supply (18.3).
+

@@ -1,0 +1,48 @@
+**Example 18.2 (An equal-mean three-track SCC with a strict uncut branch).** Let $X=[0,1]$, $\alpha=\sqrt2-1$, $s=1-\alpha$, and $r\in K\cap[-1,1]$. Alice has vertices $0,1,2$. For each ordered pair $i,j$, install two distinct original edges, with data
+$$
+(k,[l,u])=(\alpha,[0,s])\quad\text{or}\quad
+(\alpha-1,[s,1]),\qquad
+M(r)=\begin{pmatrix}r&0&-3\\-3&-3&0\\0&-3&-3\end{pmatrix}.
+\tag{18.14}
+$$
+For $\tau=M(r)_{ij}$, the original Bob matrix is
+$$
+Q(k,\tau,l,u)=
+\begin{pmatrix}
+\tau+k/2&\tau-k/2-l\\
+\tau+k/2+u&\tau-k/2
+\end{pmatrix}.
+\tag{18.15}
+$$
+There are eighteen physical edges. Alice is complete and primitive; every Bob matrix entry is finite and belongs to $K$. Direct minimization of its two columns gives, on the entire physical interval,
+$$
+p=\operatorname{clamp}_{[l,u]}x,\qquad
+f_e(x)=p+k,\qquad g_e(x)=\tau-|x-p|/2.
+\tag{18.16}
+$$
+For $x<l$, $l\le x\le u$, and $x>u$, respectively, the center gains are $\tau-(l-x)/2$, $\tau$, and $\tau-(x-u)/2$, and the outputs are $l+k$, $x+k$, and $u+k$. Thus all original edges preserve $X$. At $x=s$ the two closed uncut choices have distinct actual outputs $1$ and $0$; both are retained.
+
+The unique maximum assignment on either regular carry chart is the three-cycle $\pi=(0\to1\to2\to0)$, with total weight zero. The largest competing assignment is $r-3<0$. Selected gains are identically zero. The physical exchange is ergodic: its third power is the irrational rotation by $3\alpha$ on each sheet, and the exchange cyclically permutes the sheets. Its mean is $\mu=0$. The simultaneous permutation lift has two components of three sheets each, every label mean in either is zero, and every deviation graph is a single three-label SCC because $M(r)$ is fully supported. All preferred-path gain discrepancies vanish for every horizon, independently of $r$.
+
+Nevertheless the exact original physical value is
+$$
+V(r)=\max(0,r).
+\tag{18.17}
+$$
+Indeed every actual gain in (18.16) is at most $\max(0,r)$, giving the physical upper bound. For $r\le0$, follow the selected three-cycle, choosing the eligible carry edge at each actual phase from the zero row. Then $G_n=0$, $x_n=\{n\alpha\}$, and $W_n=-\{n\alpha\}/2$, which gives $V\ge0$ from every Alice start. For $r\ge0$, use the eligible $0\to0$ carry edges. From vertex zero they give $G_n=nr$ and $W_n=nr-\{n\alpha\}/2$. From either other vertex prepend a single original connector to zero and then make the carry choices from its actual output phase. This gives $V\ge r$, proving (18.17).
+
+For $r>0$, $\pi^3$ is the identity. Keep the three-step preferred paths from tracks one and two, but use three uncut $0\to0$ steps from track zero. These supply the three distinct diagonal product positions, hence
+$$
+d(M(r)^3)\ge3r>0=3d(M(r)).
+\tag{18.18}
+$$
+Every regular three-step rotation itinerary realizes these positions on a nonempty open physical phase domain. Thus this is an actual uncut assignment obstruction, and the true uncut rate is $r>\mu$. Equal SCC means, even with identically zero preferred discrepancies, do not decide equality of the physical value at the selected mean.
+
+At threshold zero, the new system is feasible exactly when $r\le0$: $h=0$ is then a full physical certificate. If $r>0$, selected-edge tightness makes $h$ invariant under the ergodic exchange. Continuity forces one common constant on all three physical tracks, and (18.11) on an open $0\to0$ uncut branch would require $0\ge r$, a contradiction. This gives an exact analytic elimination, with no numerical LP assumption.
+
+The family lies outside §11's common self-loop baseline: the two carry displacements with the same self-loop reward force each displacement-coboundary slope to vanish, whereas the three self-loop rewards are $r,-3,-3$. It also supplies no global uncut cap at the selected mean when $r>0$. This does not assert exclusion from every §17.2 certificate at a different, already known true uncut rate.
+
+For every $r\in[-1,1]$, no eventually periodic Alice word attains (18.17). For a nonempty legal closed period $u$, its continuous physical period map sends $[0,1]$ into itself and therefore has a fixed point. If its fixed-point orbit had no strictly clipped step, its real displacement would be $|u|\alpha+z$, $z\in\mathbb Z$, which is nonzero. Thus some step is strictly clipped. That step has gain strictly less than $\max(0,r)$ by (18.16); every other step has gain at most that number. The total fixed-period gain divided by $|u|$ is strictly below (18.17). Repeating from its centered fixed-point row gives exactly this limiting rate, and sup-norm nonexpansiveness transfers the rate to any finite initial row, including the actual zero row and any row left by a finite prefix. Every eventually periodic Alice path has a legal closed tail period. The aperiodic carry paths used above do attain the asymptotic value.
+
+The theorem extends the all-critical affine-rigidity mechanism in §12 to a covering equal-mean exchange on arbitrarily many Alice tracks, without first supplying the additivity or uncut-cap certificates of §§16–17. Its interval-exchange input is the component construction and rank-two unique ergodicity already cited there from Boshernitzan, *Rank Two Interval Exchange Transformations*, Theorems 1.1 and 2.16–2.17. The native `Q61CriticalPotential` supplies related physical word-gain, half-Lipschitz and Bellman ingredients; no Lean verification of Theorem 18.1 is asserted. Finite exact replay corroborates the original matrices, free-endpoint minima and example conventions; the all-length conclusions use the proofs above. For general inputs in the present class with $V>\mu$, exact value, field membership, a finite reset-duration cutoff and periodic attainment remain undetermined by this theorem. The example explicitly rules out a general strict-branch periodic-attainment conclusion. Inputs without the supplied covering equal-mean exchange and unrestricted Meyerovitch–Young Question 6.1 remain outside its scope.
+

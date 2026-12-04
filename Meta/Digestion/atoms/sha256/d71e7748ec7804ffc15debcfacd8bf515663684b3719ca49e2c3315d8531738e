@@ -1,0 +1,11 @@
+**Componentwise affine rigidity.** On selected regular exchange charts, let
+$$
+s(z)=\mu+h(z)-w(z)-h(Tz)\ge0.
+$$
+Length preservation and (18.3) imply $\int_Ds\,d\ell=0$ for every component. On each open selected chart $s$ is continuous, so it vanishes there. Refine by component and selected-edge cuts. On the resulting charts the selected gain is constant and the selected map is a translation. Outside a null set, differentiation of $h-h\circ T=w-\mu$ therefore gives $h'=h'\circ T$. Finite piecewise translations preserve null sets. The bounded measurable derivative is invariant, and ergodicity of each $D$ makes it a constant $\sigma_D$ almost everywhere on that component. Since every $h_i$ is Lipschitz and hence absolutely continuous, on each physical component chart $I$ of track $i$,
+$$
+h_i(x)=\sigma_Dx+b_{i,I},\qquad |\sigma_D|\le\tfrac12.
+\tag{18.12}
+$$
+The intercepts are separate chart unknowns; different components may have different slopes. All components are critical under (18.3), and the selection covers the whole regular physical space. Thus no uncovered open region needs an additional drift or return-time argument.
+
