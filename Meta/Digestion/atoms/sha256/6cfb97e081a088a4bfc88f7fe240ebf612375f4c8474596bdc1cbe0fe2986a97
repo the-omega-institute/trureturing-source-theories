@@ -1,0 +1,16 @@
+**定理 69.1 (The exact $uI$ test and a 320-letter bridge).** A finite five-move word $u$ occurs in $X$ if and only if no contiguous factor of $uI$ admits a negative actual $0$-to-$0$ Bob walk. Put $b=(X^+Y^+)^{160}$. Every two-sided concatenation of words passing this test, separated by copies of $b$, belongs to $X$. Each bridge may be followed by any number of idle letters.
+
+*Proof.* Necessity holds inside an occurrence of $u$ in $X$: replace the appended $I$, when used, by the actual next letter. The last transition arrives at $0$, whose column shift is zero, so its cost is unchanged.
+
+For a tested word $u$, any Bob path on a nonempty factor of $u$ with arbitrary endpoints costs at least $-30$. Change its first originating vertex to $0$, increasing the cost by at most $15$, and append the next letter of $uI$ with an edge into $0$ costing at most $15$. This produces a tested $0$-to-$0$ path of nonnegative cost and proves the bound.
+
+The toll matrix $C$ satisfies the directed triangle inequality: a nontrivial edge costs at most $15$, whereas two nontrivial edges cost at least $20$; cases with a loop or equal endpoints are immediate. All bridge and idle shifts are nonnegative. A path through a full $b$ that stays in states $1,2$ pays at least $60$. If it has at least six switches, tolls suffice. Otherwise, with $r\le5$ switches, the at most $r+1$ diagonal runs have total length $320-r$; alternation gives diagonal shift sum at least
+
+$$
+\frac{319-2r}{2}\theta>60,
+$$
+
+using $\theta>2/5$. Optional idle padding adds no negative cost.
+
+Split any actual $0$-to-$0$ walk at its visits to $0$. A first-return excursion meeting $k\ge2$ tested words crosses $k-1$ full bridges without visiting $0$, so its cost is at least $60(k-1)-30k\ge0$. One meeting no tested word is nonnegative. If it meets exactly one tested word, compress its initial bridge portion to an edge from $0$ on the first used letter of that word, preserving the destination. The triangle inequality and nonnegative deleted shifts show that cost does not increase. Similarly, if it exits the word, compress its terminal bridge portion to the return edge into $0$ on the appended $I$. Endpoints already within the word need no change. The resulting path is a factor of $uI$, so is nonnegative; therefore the original excursion is too. This proves the concatenation statement. Repeating $ub$ periodically proves sufficiency of the test. $\square$
+

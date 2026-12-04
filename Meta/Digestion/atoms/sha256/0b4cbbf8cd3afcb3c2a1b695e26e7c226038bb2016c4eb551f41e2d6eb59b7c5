@@ -1,0 +1,10 @@
+**命题 70.1 (Finite language brackets).** Let $B_n=|\mathcal L_n(X)|$. For every $n\ge1$,
+
+$$
+\frac{\log B_n}{n+320}\le h_{\rm top}(X)\le\frac{\log B_n}{n}, \tag{70.1}
+$$
+
+and the bracket width is at most $320\log5/(n+320)$. The exact language decision of Proposition 69.2 makes these finite bounds computable.
+
+*Proof.* Interleaving $b$ injects arbitrary $m$-tuples of legal length-$n$ words into legal words of length $m(n+320)$. Taking the entropy limit gives the lower bound; subadditivity of $\log B_n$ gives the upper bound. Their difference is $320\log B_n/[n(n+320)]$, and $B_n\le5^n$. By Theorem 67.3 these bracket $\lim_{\beta\to\infty}P(\beta)=P_X(0)=h_{\rm top}(X)$, the original game's zero-temperature limit; they do not estimate its finite-temperature pressure. $\square$
+

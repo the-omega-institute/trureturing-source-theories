@@ -1,0 +1,4 @@
+**命题 69.2 (Linear ordered-arithmetic decision).** Membership of a length-$n$ word in $\mathcal L(X)$ is decidable in $O(n)$ ordered arithmetic operations in $\mathbb Q(\sqrt2)$, or $O(n\log^2(n+2))$ bit operations with schoolbook integer arithmetic.
+
+*Proof.* Initialize the row $(0,+\infty,+\infty)$ and read $uI$. At every letter perform the actual three-state min-plus update. Reject if the new coordinate $0$ is negative; otherwise reset that coordinate to $0$, retaining the other two updated coordinates. Inductively the row minimizes path costs from a start at $0$ at any earlier boundary; resetting admits the next start. Thus rejection tests exactly every negative $0$-to-$0$ factor, and Theorem 69.1 applies. There are constantly many operations per letter. Every finite score has the form $a+b\sqrt2$ with integers $|a|,|b|=O(n)$; signs are decided by integer signs and squares with $O(\log(n+2))$ bits. $\square$
+

@@ -1,0 +1,159 @@
+Exact frequency set and irrational faces of the Q6.1 maximizing subshift
+
+Use the actual primitive three-state Bob and one-vertex Alice of
+Theory #429 and the maximizing subshift X of Theory #430, both at
+Theory baseline 4953e1905756c45929eab84cc9ea258e64430093. In particular
+X consists of the two-sided five-letter move sequences with no finite
+factor admitting a negative-cost Bob walk from 0 back to 0. The move
+matrix is C(i,j)+d_j with C off-diagonal entries
+C01=10, C02=11, C10=12, C12=13, C20=14, C21=15 and Cii=0.
+Let theta=sqrt(2)-1. The relevant coordinates of the shifts are
+d_1(X+)=d_2(Y+)=theta and d_1(X-)=d_2(Y-)=theta-1.
+Every other coordinate shift is zero. The labels I and X± and Y±
+are the five actual moves. This identifies the same X, without
+replacing any payoff, player order, or endpoint convention.
+
+The frequency vectors of all invariant probabilities on X are exactly
+the probability vectors (i,x_+,x_-,y_+,y_-) satisfying
+
+    x_- <= theta (x_+ + x_-),
+    y_- <= theta (y_+ + y_-).
+
+Every rational point of this set with denominator n is realized by
+a physical maximizing word repeated after n letters. This includes
+the possibility that its least period divides n. In particular, among
+maximizing points fixed by the n-th shift, the maximum frequency of
+X- is floor(n theta)/n. The same holds for Y-. The faces of either
+coordinate inequality at equality admit a bounded measurable
+coboundary for the corresponding increment. X is nonsofic. It also
+contains a nonempty closed invariant face subshift with no periodic
+points. These conclusions concern the actual maximizing measures and
+words for the original offline game of #429–430.
+
+1. Literal Bob excursions give both necessary constraints.
+
+Take a finite block v of a word in X, occupying positions 0 through
+ell-1 after shifting the word. Bob starts at 0, switches to state 1
+on the first letter, stays there through ell-1, and returns to 0 on
+the next actual letter. Every state-1 arrival during v pays the
+actual shift d_1. The terminal arrival at 0 pays no shift. Its tolls
+are exactly 10+12=22. This legal 0-to-0 walk has nonnegative cost by
+the definition of X. Thus S_1(v)=sum d_1(v_j)>=-22 on every finite
+block. Using state 2 instead gives S_2(v)>=-25, with tolls 11+14.
+Integrate either inequality over a shift-invariant probability and
+let ell grow. This gives nonnegative average shifts and precisely
+the two displayed constraints. Every matrix and excursion used here
+has finite entries in the original ordered quadratic field.
+
+2. All rational feasible counts are attained on periodic words.
+
+Take nonnegative integer counts for the five moves summing to n.
+Write A_x for the total X count and B_x for the X- count, and
+similarly A_y,B_y. If A_x>0, use the lower mechanical word of
+slope r_x=B_x/A_x for the X subsequence. Namely, its j-th sign is
+minus when floor((j+1)r_x)-floor(j r_x)=1, and plus otherwise.
+This word repeats after A_x steps and contains exactly B_x minuses
+there. A consecutive segment of L X letters contains at most
+L r_x+1 minus letters, with strict inequality. As r_x<=theta,
+the sum of its physical X shifts is greater than -1.
+Use the identical construction for Y, and skip a coordinate if
+its total count is zero. Place the two sign words and the idle
+letters in three consecutive blocks to make one length-n period.
+Any contiguous interval of the two-sided repetition selects
+consecutive letters of each coordinate subsequence. Its two actual
+coordinate sums are therefore each greater than -1, including
+intervals crossing period boundaries.
+
+Consider any physical Bob walk from 0 to 0 over any finite word
+of this repetition. Each of its r switches costs more than 9
+after including its destination shift, since C(i,j)>=10 for
+i!=j and every destination shift exceeds -1. Each of the at most
+r+1 diagonal runs has actual shift cost greater than -1 on
+states 1 and 2 by the segment property. Runs at 0 cost zero.
+When r>0 the whole cost exceeds 9r-(r+1)>0. With r=0 it is zero.
+Therefore the repetition belongs to X. Its invariant orbit law
+realizes the specified rational frequency vector. For a point fixed
+by shift^n, the total X- count is at most floor(n theta) by part 1,
+and it is attained by taking only X letters with that minus count.
+
+The best periodic approximation to the maximal X- frequency among
+points of period at most N therefore has gap
+
+    theta - max_(1<=n<=N) floor(n theta)/n = Theta(N^(-2)).
+
+For the lower, m=floor(n theta) gives the positive error
+sqrt(2)-(m+n)/n = [2n^2-(m+n)^2]/[n^2(sqrt(2)+(m+n)/n)].
+The integer in brackets in the numerator is at least one and the
+last factor in the denominator is smaller than 2 sqrt(2).
+For the upper, theta=[0;2,2,...] has alternating continued-fraction
+convergents, starting with 0/1 from below. Consecutive denominators
+increase by a factor less than three. The largest denominator q<=N
+among the convergents from below is therefore greater than N/9.
+At that denominator the lower convergent is within 1/q^2 and its
+numerator equals floor(q theta). Part 2 attains this lower convergent
+on a physical maximizing periodic point. This bound concerns the
+best frequency under a period cap and the formula above also gives
+the exact frequency optimum separately at each horizon.
+
+The feasible real set is the convex hull of the five points given
+by I alone, X+ alone, Y+ alone, and the two pure-coordinate
+upper-frequency vectors (x_+,x_-)=(1-theta,theta) and
+(y_+,y_-)=(1-theta,theta). Indeed, distribute total mass according
+to I, X, Y, and use the respective interval for its conditional
+minus fraction. Approximate each upper vertex from below by using
+the rational slopes floor(n theta)/n. The corresponding periodic
+orbit laws have invariant weak limits on X by compactness, realizing
+the vertices exactly. Mixing these measures realizes every feasible
+point. This also proves equality at the irrational boundary.
+
+3. Irrational frequency prevents a finite labeled presentation.
+
+Suppose X had a finite labeled directed graph presentation. Every
+finite segment of a path decomposes by removing directed cycles into
+cycles and a remaining path of length bounded by the vertex count.
+With edge weight one for label X- and zero otherwise, the maximal
+average of the removed cycles is the maximum directed cycle mean,
+which is rational and achieved by a finite cycle. Every cycle
+defines a two-sided periodic path and hence a point in X. Conversely
+each word segment of X lifts to a graph path, so its X- count is
+bounded by this maximal cycle mean times the length plus the
+vertex count. Integrating and passing to the limit shows that the
+largest invariant X- frequency on a sofic X is exactly this
+rational mean. Parts 1–2 give largest frequency theta, irrational.
+Therefore this X has no finite labeled presentation.
+
+There is a sharper statement about the exposed face for d_1.
+Let T be the left shift and define
+
+    h_1(w) = inf_(ell>=0) sum_(j=0)^(ell-1) d_1(w_j).
+
+This bounded Borel function lies in [-22,0] by part 1 and satisfies
+h_1(w)=min(0,d_1(w_0)+h_1(Tw)). If an invariant measure has
+mean d_1 equal to zero, integrate the nonnegative slack
+d_1(w_0)+h_1(Tw)-h_1(w). Its integral is zero, so it vanishes
+almost everywhere. Intersect the resulting set of full measure
+over all integer shifts. Telescoping then gives
+S_1(v)=h_1(start)-h_1(end) on every block of almost every word.
+In particular all such sums lie in [-22,22]. Analogously the
+d_2 equality gives a bounded Borel coboundary with sums in [-25,25].
+The block-sum constraints are closed, so they also hold on the
+support of every invariant law at equality. Conversely, the
+corresponding two-sided bounded sums imply zero mean by integration.
+
+Let X_* consist of points of X using only X± and satisfying
+|S_1(v)|<=22 on every block. It is a closed invariant subshift.
+It is nonempty since the invariant law realizing the irrational
+X-only vertex is supported there. Every block of length n in
+X_* has X- count differing from n theta by at most 22. Hence
+every point has X- frequency theta. No point is periodic because
+the frequency of a periodic word is rational. This locates an
+aperiodic face inside the same maximizing subshift even though
+the original game has the all-idle optimal periodic word.
+
+Source attribution
+
+The original version is Meyerovitch–Young, arXiv:2603.21449v1,
+Question 6.1. The graph and the maximizing support are the existing
+project constructions in #429 and #430. The frequency and
+presentation arguments concern this explicit derived graph pair.
+They apply to the actual min-plus excursions of that pair.

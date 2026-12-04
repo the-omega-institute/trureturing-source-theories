@@ -1515,3 +1515,154 @@ Extend $w_{k,a,b}$ on both sides by $I$. Both cumulative signed coordinate-shift
 The [supplied pressure proof](../q61-unrestricted-toll-obstruction-20261205/zero-temperature-pressure.txt) and [approved independent audit](../q61-unrestricted-toll-obstruction-20261205/pressure-independent-audit.json) are preserved as received. The audit's recorded pressure-text hash precedes the reviewed deletion of the orphan word “Its”; that deletion changes no mathematics. This repo-derived continuation uses the same physical game as §66 and standard finite-alphabet additive pressure and entropy variational principles. It does not settle either universal Q6.1 assertion. The mathematical audit and this author/ingest publication are distinct; this publication used no additional agents or Lean/kernel run. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7424426821).
 
 ## 追加锚（本行以下为增补区）
+
+## 68. Exact ground-state frequencies and an exposed aperiodic face
+
+This continuation uses exactly the original eight-letter game of [#429](https://github.com/the-omega-institute/trureturing-source-theories/pull/429) and the maximizing subshift $X$ of [#430](https://github.com/the-omega-institute/trureturing-source-theories/pull/430), at baseline `4953e1905756c45929eab84cc9ea258e64430093`. Thus $\theta=\sqrt2-1$, the five move matrices are $M_a(i,j)=C(i,j)+d_j(a)$, and
+
+$$
+C=\begin{pmatrix}0&10&11\\12&0&13\\14&15&0\end{pmatrix},\qquad
+d_1(X^+)=d_2(Y^+)=\theta,\quad d_1(X^-)=d_2(Y^-)=\theta-1,
+$$
+
+with all other move shifts zero. The three probes and both free Bob endpoints remain those of §66. By Theorem 67.2, $X$ consists of the two-sided five-move words with no negative actual $0$-to-$0$ Bob excursion. Write $T$ for the left shift, $\mathcal M_T(X)$ for its invariant probabilities, and $S_i(v)=\sum_jd_i(v_j)$ for a finite block. These results refine the same game's maximizing support and zero-temperature pressure, without changing any earlier manuscript bytes or claims.
+
+**定理 68.1 (Exact frequency polytope and exact periodic realization).** The one-letter frequency vectors of $\mathcal M_T(X)$ are precisely
+
+$$
+\mathcal P=\left\{(i,x_+,x_-,y_+,y_-)\in[0,1]^5:
+i+x_++x_-+y_++y_-=1,\quad
+x_-\le\theta(x_++x_-),\quad y_-\le\theta(y_++y_-)\right\}. \tag{68.1}
+$$
+
+Every rational vector in $\mathcal P$ with denominator $n\ge1$ is realized by a point of $X$ fixed by $T^n$; its least period may divide $n$. In particular, the maximum $X^-$ frequency among these points is $\lfloor n\theta\rfloor/n$, and the same formula holds for $Y^-$.
+
+*Proof.* On any nonempty block $v$ in $X$, enter state $1$ on its first letter, stay there through the block, and return to $0$ on the next actual letter. Its exact cost is $22+S_1(v)$. The state-$2$ excursion costs $25+S_2(v)$. Hence
+
+$$
+S_1(v)\ge-22,\qquad S_2(v)\ge-25. \tag{68.2}
+$$
+
+Integrating length-$\ell$ blocks and dividing by $\ell\to\infty$ gives $\int d_1\,d\mu,\int d_2\,d\mu\ge0$, which are (68.1).
+
+For feasible integer counts summing to $n$, put $A_x=x_+n+x_-n$, $B_x=x_-n$ and similarly $A_y,B_y$. When $A_x>0$, use the periodic lower mechanical sign sequence of slope $r_x=B_x/A_x\le\theta$: its $j$th sign is minus exactly when $\lfloor(j+1)r_x\rfloor-\lfloor jr_x\rfloor=1$. Every $L$ consecutive signs contain strictly fewer than $Lr_x+1$ minuses, so their physical shift sum exceeds $-1$. Do the same for $Y$, omitting an empty coordinate, and concatenate the $A_x$ signs, $A_y$ signs and idle letters into one $n$-letter period. Every interval of its two-sided repetition selects consecutive signs in each coordinate subsequence, including across period boundaries. Thus both coordinate sums on every interval exceed $-1$.
+
+For any actual $0$-to-$0$ Bob walk in this repetition, each of its $r$ switches costs more than $9$, including the destination shift. Its at most $r+1$ diagonal runs each cost more than $-1$ (state-$0$ runs cost zero). If $r>0$, the total exceeds $9r-(r+1)>0$; if $r=0$, it is zero. The repetition therefore lies in $X$ and realizes the counts. For a $T^n$-fixed point, (68.1) bounds its $X^-$ count by $\lfloor n\theta\rfloor$; the all-$X$ construction attains it.
+
+Finally, $\mathcal P$ is the convex hull of the idle vertex, the $X^+$ and $Y^+$ vertices, and the two pure-coordinate vertices with plus/minus masses $(1-\theta,\theta)$. This follows by conditioning on the total idle, $X$ and $Y$ masses. Approximate either irrational vertex from below by the constructed slopes $\lfloor n\theta\rfloor/n$. Compactness gives invariant weak limits on the closed $X$ with exactly those frequencies. Convex mixtures realize every point of $\mathcal P$. $\square$
+
+**命题 68.2 (Quadratic Pell error under a period cap).** For every integer $N\ge1$,
+
+$$
+\frac1{2\sqrt2\,N^2}
+<\theta-\max_{1\le n\le N}\frac{\lfloor n\theta\rfloor}{n}
+<\frac{81}{N^2}. \tag{68.3}
+$$
+
+*Proof.* For $m=\lfloor n\theta\rfloor$, rationalizing gives
+
+$$
+\theta-\frac mn=
+\frac{2n^2-(m+n)^2}{n^2(\sqrt2+(m+n)/n)}
+>\frac1{2\sqrt2\,n^2},
+$$
+
+since the numerator is a positive integer. The continued fraction $\theta=[0;2,2,\ldots]$ has alternating convergents; those $p/q$ from below satisfy $2q^2-(p+q)^2=1$ and $0<\theta-p/q<1/q^2$. Consecutive convergent denominators grow by a factor less than $3$, so consecutive denominators from below grow by a factor less than $9$. The largest such $q\le N$ has $q>N/9$, and $p=\lfloor q\theta\rfloor$. Theorem 68.1 realizes that frequency periodically. This is a quadratic estimate for the best period at most $N$, not an estimate at every individual horizon. $\square$
+
+**定理 68.3 (Nonsoficity, bounded coboundaries and the exposed aperiodic face).** The actual maximizing subshift $X$ is nonsofic. On the equality face $\int d_i\,d\mu=0$, the increment $d_i$ is a bounded Borel coboundary almost everywhere for each such $\mu$. Every block in its support satisfies $|S_1|\le22$ for $i=1$, respectively $|S_2|\le25$ for $i=2$. Moreover,
+
+$$
+X_*:=\{x\in X:x_j\in\{X^+,X^-\}\ (j\in\mathbb Z),\quad
+|S_1(v)|\le22\text{ for every block }v\text{ of }x\}
+$$
+
+is nonempty, closed, invariant and has no periodic point. Its invariant laws are exactly the exposed face of $\mathcal M_T(X)$ maximizing $\mu[X^-]$.
+
+*Proof.* In a finite labeled graph presentation, give an edge weight $1$ for label $X^-$ and $0$ otherwise. The maximum directed cycle mean $c$ is rational and its repeating cycle gives an allowed periodic point. Removing cycles from any lifted length-$n$ path leaves a path of bounded length, so its weight is at most $cn+O(1)$. Integrating shows that the maximum invariant $X^-$ frequency would be $c$. Theorem 68.1 makes this maximum the irrational $\theta$, excluding a finite presentation.
+
+Set $K_1=22$, $K_2=25$ and
+
+$$
+h_i(x)=\inf_{\ell\ge0}\sum_{j=0}^{\ell-1}d_i(x_j)\in[-K_i,0].
+$$
+
+By (68.2), these are bounded Borel functions, with $h_i=\min(0,d_i+h_i\circ T)$. Thus the slack $d_i+h_i\circ T-h_i$ is nonnegative. Under an invariant law with $\int d_i=0$, its integral vanishes; hence $d_i=h_i-h_i\circ T$ almost everywhere. Intersecting over all integer shifts and telescoping bounds every block sum by $K_i$ in absolute value. These finite-block constraints are closed, so they hold on the measure's support. Conversely, uniform two-sided block bounds imply zero mean after integration and division by block length.
+
+The pure-$X$ irrational vertex of Theorem 68.1 supplies a measure supported on $X_*$, proving nonemptiness. Its definition makes it closed and invariant. For each length-$n$ block in $X_*$, the $X^-$ count differs from $n\theta$ by at most $22$, so every point has frequency $\theta$ and cannot be periodic. The $d_1$-equality face can also contain idle and $Y$ letters. In contrast, equality in $\mu[X^-]\le\theta\mu[X^+,X^-]\le\theta$ forces pure-$X$ support and $\int d_1=0$, hence support in $X_*$. Conversely every invariant law on $X_*$ has $X^-$ frequency $\theta$. The coboundary identity is asserted almost everywhere for each equality law, not as continuity or a pointwise identity at every exceptional support point. $\square$
+
+## 69. Exact language decision and a fixed physical bridge
+
+**定理 69.1 (The exact $uI$ test and a 320-letter bridge).** A finite five-move word $u$ occurs in $X$ if and only if no contiguous factor of $uI$ admits a negative actual $0$-to-$0$ Bob walk. Put $b=(X^+Y^+)^{160}$. Every two-sided concatenation of words passing this test, separated by copies of $b$, belongs to $X$. Each bridge may be followed by any number of idle letters.
+
+*Proof.* Necessity holds inside an occurrence of $u$ in $X$: replace the appended $I$, when used, by the actual next letter. The last transition arrives at $0$, whose column shift is zero, so its cost is unchanged.
+
+For a tested word $u$, any Bob path on a nonempty factor of $u$ with arbitrary endpoints costs at least $-30$. Change its first originating vertex to $0$, increasing the cost by at most $15$, and append the next letter of $uI$ with an edge into $0$ costing at most $15$. This produces a tested $0$-to-$0$ path of nonnegative cost and proves the bound.
+
+The toll matrix $C$ satisfies the directed triangle inequality: a nontrivial edge costs at most $15$, whereas two nontrivial edges cost at least $20$; cases with a loop or equal endpoints are immediate. All bridge and idle shifts are nonnegative. A path through a full $b$ that stays in states $1,2$ pays at least $60$. If it has at least six switches, tolls suffice. Otherwise, with $r\le5$ switches, the at most $r+1$ diagonal runs have total length $320-r$; alternation gives diagonal shift sum at least
+
+$$
+\frac{319-2r}{2}\theta>60,
+$$
+
+using $\theta>2/5$. Optional idle padding adds no negative cost.
+
+Split any actual $0$-to-$0$ walk at its visits to $0$. A first-return excursion meeting $k\ge2$ tested words crosses $k-1$ full bridges without visiting $0$, so its cost is at least $60(k-1)-30k\ge0$. One meeting no tested word is nonnegative. If it meets exactly one tested word, compress its initial bridge portion to an edge from $0$ on the first used letter of that word, preserving the destination. The triangle inequality and nonnegative deleted shifts show that cost does not increase. Similarly, if it exits the word, compress its terminal bridge portion to the return edge into $0$ on the appended $I$. Endpoints already within the word need no change. The resulting path is a factor of $uI$, so is nonnegative; therefore the original excursion is too. This proves the concatenation statement. Repeating $ub$ periodically proves sufficiency of the test. $\square$
+
+**命题 69.2 (Linear ordered-arithmetic decision).** Membership of a length-$n$ word in $\mathcal L(X)$ is decidable in $O(n)$ ordered arithmetic operations in $\mathbb Q(\sqrt2)$, or $O(n\log^2(n+2))$ bit operations with schoolbook integer arithmetic.
+
+*Proof.* Initialize the row $(0,+\infty,+\infty)$ and read $uI$. At every letter perform the actual three-state min-plus update. Reject if the new coordinate $0$ is negative; otherwise reset that coordinate to $0$, retaining the other two updated coordinates. Inductively the row minimizes path costs from a start at $0$ at any earlier boundary; resetting admits the next start. Thus rejection tests exactly every negative $0$-to-$0$ factor, and Theorem 69.1 applies. There are constantly many operations per letter. Every finite score has the form $a+b\sqrt2$ with integers $|a|,|b|=O(n)$; signs are decided by integer signs and squares with $O(\log(n+2))$ bits. $\square$
+
+**推论 69.3 (Periodic gluing and density of periodic orbit laws).** Any finite ordered list of legal words can be repeated periodically with an independently prescribed gap of any length at least $320$ after each word, including the last. Fill a gap by $b$ and idles. Periodic orbit probabilities are weakly dense in $\mathcal M_T(X)$.
+
+*Proof.* Theorem 69.1 gives the stated literal gluing. For $\mu\in\mathcal M_T(X)$ and cylinders of lengths at most $r$, approximate its distribution on legal length-$n$ blocks by rational weights. Concatenate a finite list in those proportions, with $b$ after each block, and take its periodic orbit law. The expected interior cylinder counts under the original block distribution agree with $\mu$ by stationarity. The fraction of positions in bridges or within $r-1$ of block ends is at most $(320+r-1)/(n+320)$ for $n\ge r$. Rational approximation and then $n\to\infty$ prove the density. $\square$
+
+## 70. Effective entropy brackets and the first excluded word
+
+**命题 70.1 (Finite language brackets).** Let $B_n=|\mathcal L_n(X)|$. For every $n\ge1$,
+
+$$
+\frac{\log B_n}{n+320}\le h_{\rm top}(X)\le\frac{\log B_n}{n}, \tag{70.1}
+$$
+
+and the bracket width is at most $320\log5/(n+320)$. The exact language decision of Proposition 69.2 makes these finite bounds computable.
+
+*Proof.* Interleaving $b$ injects arbitrary $m$-tuples of legal length-$n$ words into legal words of length $m(n+320)$. Taking the entropy limit gives the lower bound; subadditivity of $\log B_n$ gives the upper bound. Their difference is $320\log B_n/[n(n+320)]$, and $B_n\le5^n$. By Theorem 67.3 these bracket $\lim_{\beta\to\infty}P(\beta)=P_X(0)=h_{\rm top}(X)$, the original game's zero-temperature limit; they do not estimate its finite-temperature pressure. $\square$
+
+**定理 70.2 (First excluded word and improved Shannon bound).** For $1\le n<38$, $B_n=5^n$, while $B_{38}=5^{38}-1$, with $(X^-)^{38}$ the unique excluded word of length $38$. Using natural logarithms, put
+
+$$
+H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta),\qquad
+Z=1+2e^{H(\theta)},\qquad p=\frac{e^{H(\theta)}\theta}{Z}.
+$$
+
+Then the same zero-temperature pressure satisfies the strict refinement
+
+$$
+\log3\le h_{\rm top}(X)
+\le\log Z+\frac1{38}\log(1-p^{38})
+<\log Z<\log5. \tag{70.2}
+$$
+
+*Proof.* A first-return excursion of length at most $39$ has at most $38$ nonzero-state arrivals, each with shift at least $\theta-1$. Three or more switches cost at least $30$ in tolls and cannot be negative. With two switches via state $2$, the toll is $25$, also sufficient. Via state $1$, the toll is $22$: at most $37$ negative arrivals give positive cost because $22+37(\theta-1)=37\sqrt2-52>0$, whereas $38$ negative arrivals give $22+38(\theta-1)=38\sqrt2-54<0$. With $38$ arrivals, even one nonnegative shift restores positivity. Thus the only negative first-return path of length at most $39$ uses $38$ consecutive $X^-$ arrivals followed by its return to $0$. The exact $uI$ test proves the asserted first excluded word; its return can use any actual next move. The supplied exact replay corroborates $B_{37}=5^{37}$ and $B_{38}=5^{38}-1$.
+
+Define a positive reference letter law by
+
+$$
+\pi(I)=Z^{-1},\quad
+\pi(X^+)=\pi(Y^+)=\frac{e^{H(\theta)}(1-\theta)}Z,\quad
+\pi(X^-)=\pi(Y^-)=p.
+$$
+
+For $c=\log((1-\theta)/\theta)>0$, direct substitution gives $-\log\pi(a)=\log Z-c(d_1(a)+d_2(a))$. Hence for the length-$38$ block law $\nu$ of any $\mu\in\mathcal M_T(X)$, its cross entropy relative to $\pi^{38}$ is at most $38\log Z$ by (68.1). Since $\nu$ avoids $(X^-)^{38}$, conditioning the reference law on its complement gives
+
+$$
+D(\nu\Vert\pi^{38})
+=D\bigl(\nu\Vert\pi^{38}(\,\cdot\mid (X^-)^{38}\text{ absent})\bigr)-\log(1-p^{38})
+\ge-\log(1-p^{38}).
+$$
+
+Subtracting relative entropy from cross entropy and using $h_\mu(T)\le H(\nu)/38$ proves the upper bound in (70.2) by the subshift variational principle. The strict inequalities follow from $p>0$ and $H(\theta)<\log2$. The lower bound is the full $\{I,X^+,Y^+\}$ shift of Proposition 67.4. $\square$
+
+The [frequency proof](../q61-ground-rotation-polytope-20261205/proof.txt), [ground-language and gluing proof](../q61-ground-rotation-polytope-20261205/ground-language-gluing.txt), [exact replay results](../q61-ground-rotation-polytope-20261205/exact-replay.txt), and [approved independent Codex audit](../q61-ground-rotation-polytope-20261205/independent-audit.json) are preserved as supplied. The [Pro referee report](../q61-ground-rotation-polytope-20261205/oracle-audit.txt) accepts both proof cores with the endpoint, bridge-padding, pressure and face distinctions stated above; it did not independently check the underlying #429–430 artifacts or the later first-excluded-word addition. The latter has the direct proof in Theorem 70.2 and the supplied exact corroboration. Periodic realization here means membership in $X$ and asymptotic payoff $g=0$, not finite-block equality with the free-endpoint optimum $V_n=0$. These are repo-derived results for the explicit graph pair of §§66–67, using standard mechanical-word, continued-fraction, finite-graph cycle-mean and entropy arguments. The original question is [Meyerovitch–Young, arXiv:2603.21449v1, Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Nonsoficity here concerns this maximizing $X$, with no identification with the paired non-improvable shift of Q6.2 and no resolution of either universal Q6.1 assertion. This is an ordinary proof publication, with no Lean/kernel or main-repository changes and no additional agents. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7425422248).
+
+## 追加锚（本行以下为增补区）

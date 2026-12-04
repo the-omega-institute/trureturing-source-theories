@@ -1,0 +1,220 @@
+Independent referee reportProvisional verdict: the two proofs are mathematically compatible, and their central constructions appear sound. In particular, the fixed 320-letter bridge has the right scale to overcome the  $-30$  endpoint loss, the mechanical-word construction gives the claimed rational frequency realizations, and the irrational extremal frequency is a valid obstruction to soficity.There are, however, several places where the arguments need more precise statements. The most important distinction is between:the finite-word language characterization;the gluing theorem for arbitrary finite and infinite concatenations;the entropy and periodic-measure consequences;the exact invariant-frequency polytope and its exposed faces.I would not reject the main results on the basis of the arguments presented. I would require a few corrections before accepting the proofs as fully written.1. The 320-letter bridge and exact language testValid, with clarified conventionsWrite the cost of a transition on letter  $a$  as
+$$W_a(i,j)=C(i,j)+d_j(a).$$
+This makes the endpoint convention explicit: the shift belongs to the destination state, not the source state.1.1 NecessitySuppose  $u$  occurs in  $w\in X$ . Every factor contained in  $u$  is legal, by definition of  $X$ .Consider a negative  $0$ -to- $0$  walk on a factor of  $uI$  that uses the appended  $I$ . Replace its final letter by the actual next letter of  $w$ .The final transition has cost
+$$W_a(i,0)=C(i,0)+d_0(a)=C(i,0),$$
+independent of  $a$ . Thus its cost is unchanged, contradicting legality of  $w$ .This also handles the factor consisting solely of the appended idle: its loop cost is zero.Consequently the necessity direction is correct.1.2 The  $-30$  arbitrary-endpoint estimateLet a Bob path on a nonempty factor of  $u$  have vertices
+$$v_0,v_1,\ldots,v_L.$$
+Replace  $v_0$  by  $0$ , preserving  $v_1,\ldots,v_L$ . Only the first toll changes. Since
+$$0\le C(i,j)\le15,$$
+the increase is at most 15.Now append the next letter and transition from  $v_L$  to 0. Its cost is at most 15.The resulting path is a physical  $0$ -to- $0$  walk on a factor of  $uI$ . Therefore its cost is nonnegative, and
+$$\boxed{\operatorname{cost}(\text{original path})\ge-30.}$$
+This argument correctly handles arbitrary initial and terminal states. In particular, it does not assume that the original path starts or ends in either of the nonzero states.1.3 Verification of the bridge constantsThe matrix is
+$$C=
+\begin{pmatrix}
+0&10&11\\
+12&0&13\\
+14&15&0
+\end{pmatrix}.$$
+Its directed triangle inequalities hold. The six nontrivial checks are
+$$\begin{array}{lll}
+11\le10+13,&10\le11+15,\\
+12\le13+14,&13\le12+11,\\
+14\le15+12,&15\le14+10.
+\end{array}$$
+The cases involving repeated vertices are immediate.Also, every two consecutive off-diagonal edges cost at least 20.Now consider  $b=(X^+Y^+)^{160}$ .If a path remains in states 1 and 2, let  $r$  be its number of switches.If  $r\ge6$ , its switch tolls alone contribute at least 60.If  $r\le5$ , there are at most  $r+1$  nonempty diagonal runs. Their total length is  $320-r$ .On a diagonal run of length  $L$ , the corresponding positive letter occurs at least  $(L-1)/2$  times. Summing gives at least
+$$\frac{320-r-(r+1)}2
+=\frac{319-2r}{2}$$
+positive diagonal shifts.Hence the shift contribution is at least
+$$\frac{319-2r}{2}\theta
+\ge\frac{309}{2}\theta
+>61.8>60.$$
+Thus
+$$\boxed{\operatorname{cost}(b\text{-traversal in states }1,2)\ge60.}$$
+The argument also works for  $bI^t$ , since the extra idle shifts are nonnegative.One small editorial improvement: say that the number of diagonal runs is at most  $r+1$ , and sum only over nonempty runs. This avoids any ambiguity about consecutive switches.1.4 Arbitrary concatenationsThe first-return decomposition is the right way to prove the gluing result.For an excursion meeting  $k\ge2$  tested words, each intersection contributes at least  $-30$ , and each intervening full bridge contributes at least 60. The remaining partial bridge portions have nonnegative cost. Thus
+$$\operatorname{cost}\ge60(k-1)-30k
+=30(k-2)\ge0.$$
+For  $k=1$ , there is a particularly useful way to state the endpoint replacement argument.Suppose the excursion first meets  $u$  at a transition with destination  $j$ . Replace the entire preceding bridge path by the direct transition  $0\to j$  on that first letter. The directed triangle inequality and nonnegative bridge shifts show that this cannot increase cost.Likewise, if the excursion continues beyond  $u$ , replace the terminal bridge path by the transition into 0 on the appended idle of  $uI$ . Again the triangle inequality and nonnegative bridge shifts show that this cannot increase cost.The resulting path is a  $0$ -to- $0$  path on a contiguous factor of  $uI$ , so it has nonnegative cost.This proves the one-intersection case, including when either endpoint of the original excursion lies inside  $u$ .ConclusionThe gluing theorem follows: every two-sided concatenation of tested words with full copies of  $b$  between them belongs to  $X$ .In particular,
+$$u\text{ occurs in }X
+\quad\Longleftrightarrow\quad
+uI\text{ has no negative }0\text{-to-}0\text{ factor}.$$
+The periodic repetition of  $ub$  supplies the sufficiency direction.No crossing-of-word or endpoint-cost error is apparent in these arguments.2. Language algorithm and bit complexityValidThe algorithm can be stated especially cleanly.For a current letter  $a$ , update the row by
+$$z'_j=\min_{i\in\{0,1,2\}}
+       \bigl(z_i+C(i,j)+d_j(a)\bigr).$$
+Then:Reject if  $z'_0<0$ .Otherwise set  $z_0=0$ ,  $z_1=z'_1$ ,  $z_2=z'_2$ .Initialize with
+$$z=(0,+\infty,+\infty).$$
+The invariant is that  $z_j$  is the minimum cost of a path ending at  $j$ , starting at 0 at some position after the most recent reset, with all earlier completed  $0$ -to- $0$  paths nonnegative.Why is resetting correct? A path that reaches 0 with nonnegative cost can be replaced, for purposes of finding a cheaper continuation, by starting afresh at that 0. A negative return would already have caused rejection.Induction therefore establishes that every forbidden factor is detected, including factors beginning at arbitrary positions.There are only constantly many additions and comparisons per letter. This gives  $O(n)$  ordered arithmetic operations.For the bit bound, write every finite score as
+$$a+b\sqrt2,\qquad a,b\in\mathbb Z.$$
+Both coefficients have magnitude  $O(n)$ , since all edge and shift coefficients are fixed.Exact sign comparisons reduce to integer sign checks and comparisons of squares, with operands of  $O(\log(n+2))$  bits. Schoolbook multiplication therefore gives
+$$\boxed{O(n\log^2(n+2))}$$
+bit operations.The complexity claim is valid, provided the input word is represented by its five move symbols and the field representation is fixed once and for all.3. Periodic specification and weak densityValid, with one terminology clarificationThe actual specification statement proved is:For any finite collection of legal words  $u_1,\ldots,u_m$ , and any integers  $t_i\ge0$ , the periodic sequence
+$$\cdots u_1bI^{t_1}u_2bI^{t_2}
+\cdots u_mbI^{t_m}u_1\cdots$$
+belongs to  $X$ .In particular, every gap can have any length at least 320, with the prescribed first 320 symbols equal to  $b$ .This is stronger than merely asserting the existence of some connecting word of length at most a fixed constant. It gives a fixed initial bridge and arbitrary idle padding.Periodic measuresThe block-distribution proof is sound.For an invariant probability measure  $\mu$ , let
+$$p_n(u)=\mu([u]),\qquad |u|=n.$$
+These are supported on legal words. Approximate the finite distribution  $p_n$  by rational weights, concatenate the corresponding legal blocks, and insert the bridge after each block.For a cylinder of length at most  $r$ , all positions except the final  $r-1$  positions of each block and the 320 bridge positions contribute the desired block statistic.The exceptional fraction is bounded by
+$$\frac{320+r-1}{n+320}.$$
+By stationarity, the expected internal block statistic converges to the desired cylinder probability as  $n\to\infty$ . Rational approximation then produces periodic orbit measures converging to  $\mu$  on any prescribed finite collection of cylinders.Hence
+$$\boxed{\overline{\{\text{periodic orbit measures on }X\}}
+=\mathcal M_T(X).}$$
+This does not assert that every invariant measure is itself periodic or that every point of  $X$  is periodic.4. Entropy estimatesValidLet  $B_n$  be the number of length- $n$  words in the language of  $X$ .The language is factorial, so
+$$B_{n+m}\le B_nB_m.$$
+Consequently,
+$$h_{\rm top}(X)=\inf_{n\ge1}\frac{\log B_n}{n}.$$
+For the lower bound, concatenate arbitrary legal  $n$ -blocks, inserting  $b$  after each. Fixed-length parsing makes this construction injective:
+$$B_{m(n+320)}\ge B_n^m.$$
+Taking  $m\to\infty$  gives
+$$\frac{\log B_n}{n+320}\le h_{\rm top}(X).$$
+Together,
+$$\boxed{
+\frac{\log B_n}{n+320}
+\le h_{\rm top}(X)
+\le\frac{\log B_n}{n}.
+}$$
+The width is
+$$\frac{320\log B_n}{n(n+320)}
+\le\frac{320\log5}{n+320}.$$
+This is correct.The wording should distinguish topological entropy from a general zero-temperature pressure: the displayed calculation estimates  $P_X(0)=h_{\rm top}(X)$ , the pressure of the zero potential. It does not by itself give estimates for a nonzero potential or a finite-temperature pressure.5. Exact invariant-frequency setValidThis is the strongest part of the second proof. The two inequalities are genuinely necessary for every invariant measure, and the mechanical-word construction establishes their joint sufficiency.5.1 Necessary inequalitiesFor a block  $v$  of length  $\ell$ , Bob can:enter state 1 on its first letter;remain in state 1 throughout;return to state 0 on the actual next letter.The toll contribution is exactly
+$$C(0,1)+C(1,0)=10+12=22.$$
+The shift contribution is
+$$S_1(v)=\sum_{j=0}^{\ell-1}d_1(v_j).$$
+Since the corresponding  $0$ -to- $0$  walk cannot have negative cost,
+$$S_1(v)\ge-22.$$
+Likewise, entering state 2 gives
+$$S_2(v)\ge-25,$$
+because  $C(0,2)+C(2,0)=11+14=25$ .For an invariant measure  $\mu$ , integration gives
+$$\ell\int d_i\,d\mu\ge-O(1).$$
+Dividing by  $\ell$  and letting  $\ell\to\infty$  yields
+$$\int d_1\,d\mu\ge0,\qquad
+\int d_2\,d\mu\ge0.$$
+In terms of letter frequencies,
+$$\boxed{
+x_-\le\theta(x_++x_-),\qquad
+y_-\le\theta(y_++y_-).
+}$$
+The use of the actual next letter is essential here. Replacing it by an artificial terminal letter is unnecessary: the terminal destination is 0, whose shift is always zero.5.2 Joint sufficiency: mechanical wordsFor the  $X$ -subsequence, let
+$$A_x=x_++x_-,\qquad B_x=x_-,
+\qquad r_x=\frac{B_x}{A_x}\le\theta.$$
+When  $A_x>0$ , use the mechanical sequence
+$$\epsilon_j=
+\lfloor(j+1)r_x\rfloor-\lfloor jr_x\rfloor.$$
+A value of 1 represents  $X^-$ ; a value of 0 represents  $X^+$ .For any consecutive segment of length  $L$ ,
+$$\sum_{j=a}^{a+L-1}\epsilon_j
+=\lfloor(a+L)r_x\rfloor-\lfloor ar_x\rfloor
+<Lr_x+1.$$
+Its total physical shift is therefore
+$$L\theta-\sum\epsilon_j
+>
+L(\theta-r_x)-1
+\ge-1.$$
+The sequence is periodic with period  $A_x$  when  $r_x$  is rational, and it contains exactly  $B_x$  minus symbols per period.Apply the same construction independently to the  $Y$ -subsequence.Now concatenate the  $X$ -block,  $Y$ -block, and idle block in the desired counts, and repeat periodically.Every interval of the resulting sequence selects consecutive symbols of each mechanical subsequence. Thus each of its  $X$ - and  $Y$ -coordinate shift sums is greater than  $-1$ .For a Bob path with  $r>0$  switches:each switch, including its destination shift, costs more than 9;there are at most  $r+1$  diagonal runs in states 1 and 2;each such run contributes more than  $-1$ .Therefore
+$$\operatorname{cost}>9r-(r+1)
+=8r-1>0.$$
+If  $r=0$ , a  $0$ -to- $0$  path stays in state 0 and costs zero.This proves legality of the entire periodic repetition, including intervals crossing its period boundary.The proof also correctly handles zero counts: if  $A_x=0$  or  $A_y=0$ , the corresponding mechanical sequence is simply omitted.Consequently, every rational feasible frequency vector is realized by a physical periodic maximizing word.5.3 The complete frequency polytopeThe feasible set is precisely the convex hull of these five vertices:
+$$\begin{aligned}
+&I=(1,0,0,0,0),\\
+&X^+=(0,1,0,0,0),\\
+&X^\theta=(0,1-\theta,\theta,0,0),\\
+&Y^+=(0,0,0,1,0),\\
+&Y^\theta=(0,0,0,1-\theta,\theta).
+\end{aligned}$$
+The construction gives periodic approximations to both irrational vertices. Compactness of the space of invariant probability measures gives invariant weak limits supported on  $X$ . Their one-letter frequencies are the desired vertices.Convex combinations then give every feasible real vector.This last compactness argument is important: periodic points alone cannot realize the irrational vertices, but their invariant orbit measures can converge to measures realizing them.Thus the frequency set is exactly the claimed polytope, not merely a necessary outer approximation.6. Periodic frequency optimum and continued fractionsValidFor a point fixed by  $T^n$ , the number of  $X^-$  symbols in an  $n$ -block is an integer  $m$ . The necessary inequality gives
+$$m\le n\theta.$$
+Hence
+$$\operatorname{freq}(X^-)\le\frac{\lfloor n\theta\rfloor}{n}.$$
+Taking only  $X^\pm$  symbols and using the mechanical construction attains equality.Therefore the exact formula is
+$$\boxed{
+\max_{T^nw=w}\operatorname{freq}_{X^-}(w)
+=\frac{\lfloor n\theta\rfloor}{n}.
+}$$
+The same argument applies to  $Y^-$ .6.1 Lower bound for the period-cap gapSet  $m=\lfloor n\theta\rfloor$ . Then
+$$\begin{aligned}
+\theta-\frac mn
+&=\sqrt2-\frac{m+n}{n}\\
+&=\frac{2n^2-(m+n)^2}
+{n^2\left(\sqrt2+(m+n)/n\right)}.
+\end{aligned}$$
+The numerator is a positive integer: it is positive because
+$$\frac{m+n}{n}<\sqrt2,$$
+and integral because  $m,n$  are integers.The second factor in the denominator is strictly smaller than  $2\sqrt2$ . Thus
+$$\theta-\frac mn>\frac1{2\sqrt2\,n^2}.$$
+For every  $n\le N$ , this yields
+$$\theta-\frac{\lfloor n\theta\rfloor}{n}
+>\frac1{2\sqrt2\,N^2}.$$
+6.2 Upper boundThe continued fraction is
+$$\theta=[0;2,2,2,\ldots].$$
+Its convergents begin
+$$\frac01,\quad\frac12,\quad\frac25,\quad
+\frac5{12},\quad\frac{12}{29},\ldots$$
+The convergents from below have denominators
+$$1,5,29,\ldots.$$
+Consecutive ordinary convergent denominators have ratio less than 3. Two steps therefore give a ratio less than 9. Hence the largest lower-convergent denominator  $q\le N$  satisfies
+$$q>N/9.$$
+For a lower convergent  $p/q$ ,
+$$0<\theta-\frac pq<\frac1{q^2}.$$
+Moreover, this error bound implies
+$$p=\lfloor q\theta\rfloor.$$
+The mechanical construction realizes this convergent frequency periodically. Therefore
+$$\theta-\max_{1\le n\le N}
+\frac{\lfloor n\theta\rfloor}{n}
+<\frac{81}{N^2}.$$
+Combining both bounds:
+$$\boxed{
+\theta-\max_{1\le n\le N}
+\frac{\lfloor n\theta\rfloor}{n}
+=\Theta(N^{-2}).
+}$$
+Both constants and the use of lower, rather than arbitrary, convergents are correct.7. NonsoficityValidSuppose  $X$  had a finite labeled graph presentation  $G$ .Assign weight 1 to edges labeled  $X^-$ , and weight 0 to all other edges.Let
+$$\rho=\max_{\gamma\text{ directed cycle}}
+\frac{\#\{X^-\text{ edges in }\gamma\}}{|\gamma|}.$$
+This is rational because the graph is finite and every cycle has an integer numerator and denominator.Every directed cycle produces a periodic point of  $X$ , so
+$$\rho\le\theta.$$
+Conversely, any length- $n$  path can be decomposed into directed cycles and a residual simple path of length bounded by the number of vertices. Consequently, its  $X^-$  count is at most
+$$\rho n+O(|V(G)|).$$
+Every word of  $X$  lifts to a graph path. Applying this estimate to arbitrarily long blocks and using an invariant measure attaining frequency  $\theta$  gives
+$$\theta\le\rho.$$
+Therefore
+$$\rho=\theta,$$
+contradicting irrationality.This proof does not assume a right-resolving presentation, a deterministic presentation, or uniqueness of path lifts. It works for arbitrary finite labeled graph presentations.Hence
+$$\boxed{X\text{ is nonsofic}.}$$
+This is a particularly clean obstruction: the maximum of a locally constant integer-valued edge statistic on a finite graph shift is rational.8. Bounded coboundaries and the aperiodic exposed faceValid, with a terminology clarificationFor  $w\in X$ , define
+$$h_1(w)=\inf_{\ell\ge0}S_1(w_{[0,\ell-1]}).$$
+The previously proved block inequality gives
+$$-22\le h_1(w)\le0.$$
+Splitting off the first symbol yields
+$$h_1(w)=\min\{0,d_1(w_0)+h_1(Tw)\}.$$
+In particular,
+$$d_1(w_0)+h_1(Tw)-h_1(w)\ge0.$$
+If  $\mu$  is invariant and
+$$\int d_1\,d\mu=0,$$
+then invariance gives
+$$\begin{aligned}
+&\int\bigl(d_1+h_1\circ T-h_1\bigr)\,d\mu\\
+&\qquad=\int d_1\,d\mu=0.
+\end{aligned}$$
+The integrand is nonnegative, so it vanishes almost everywhere. Intersecting its full-measure equality set over all integer shifts gives
+$$S_1(w_{[a,b]})=h_1(w)-h_1(T^{b-a+1}w)$$
+for every finite block of almost every  $w$ .Consequently,
+$$|S_1(v)|\le22$$
+on every block of almost every such point.The same argument works for state 2, with the bound 25.There is no problem with the fact that  $h_i$  is only Borel measurable rather than continuous: bounded measurability is sufficient for integration, and the all-block conclusion follows by a countable intersection.The closed aperiodic subshiftDefine
+$$X_*=
+\left\{
+w\in X:
+w_j\in\{X^+,X^-\}\ \forall j,\quad
+|S_1(v)|\le22\ \forall\text{ finite blocks }v
+\right\}.$$
+This is closed and shift-invariant.The invariant measure at the irrational pure- $X$  vertex is supported on it, so it is nonempty.For every  $w\in X_*$  and every block of length  $n$ ,
+$$|n\theta-\#X^-(v)|\le22.$$
+It follows that every point has  $X^-$  frequency exactly  $\theta$ .A periodic point would have rational symbol frequency, which is impossible. Thus
+$$\boxed{X_*\ne\varnothing,\qquad X_*\text{ has no periodic points}.}$$
+One terminology refinement: it is best to call  $X_*$  a closed invariant aperiodic subshift inside the exposed face. Its invariant-measure simplex is a face of  $\mathcal M_T(X)$ , since being supported on  $X_*$  is preserved under the components of any convex decomposition. This makes the intended face terminology precise without suggesting that  $X_*$  exhausts the entire  $d_1$ -equality face, which also allows idle and  $Y$ -symbols.9. Remaining qualifications and exact repairsThere are four points I would address before publication.PointReferee assessmentRequired treatmentActual game-to-subshift identificationExternal dependencyCite the #429–430 theorem identifying this return-language subshift with the maximizing strategiesPeriodic specificationCorrectState the precise  $bI^t$  connecting-word conventionAperiodic face terminologyCorrect constructionDefine the associated face in the invariant-measure simplexZero-temperature pressureCorrect at zero potentialWrite  $P_X(0)=h_{\rm top}(X)$ The first point deserves special attention.The original Meyerovitch–Young paper defines the offline game by Alice choosing a whole walk and Bob minimizing the payoff over walks of the same length, with both Bob endpoints unrestricted. Its Question 6.1 asks for exact computability and membership of the limiting value in  $\mathbb Q(\sqrt2)$ . arXiv+1Your return-language condition instead uses walks starting and ending at a distinguished Bob state 0.These formulations must be connected by the normalization or potential argument established in Theory #429–430. The two supplied proofs consistently use the distinguished-state return convention, and I have not found an internal inconsistency in that convention. But the return-language equivalence alone should not be cited as a substitute for the separate theorem identifying the maximizing subshift of the original free-endpoint game.In particular, preserve the distinction between:a legal word in the return-language subshift;a maximizing Alice word for the original offline game;an arbitrary free-endpoint Bob response.The first two can be identified using the established game-theoretic result; the third is not itself a  $0$ -to- $0$  excursion.Suggested replacement statementsFor the gluing theorem, I recommend:For every  $t\ge0$ , the word  $bI^t$  connects any two words in the return-language. Arbitrary finite or bi-infinite concatenations with these connecting words are legal. The connecting word has a fixed initial segment  $b$  of length 320.For the exposed face, I recommend:There exists a nonempty closed invariant subshift  $X_*\subseteq X$ , consisting entirely of  $X^\pm$ -sequences, such that every invariant measure supported on  $X_*$  maximizes the  $X^-$ -frequency. Its invariant-measure simplex is a face of  $\mathcal M_T(X)$ , and it contains no periodic orbit measures.This states the result without suggesting that the entire exposed face is supported on  $X_*$ .10. Final verdictProof 1: language and gluingApproveExact  $uI$  language test: valid.Arbitrary-endpoint loss: exactly 30.Bridge length and positivity: valid.All crossing cases: valid.Linear arithmetic algorithm: valid.Bit complexity: valid.Periodic specification: valid.Weak density of periodic measures: valid.Entropy bounds: valid.Proof 2: frequencies and nonsoficityApproveNecessary coordinate inequalities: valid.Joint mechanical-word realization: valid.Exact rational frequency realizations: valid.Period- $n$  optimum: valid.Continued-fraction rate: valid.Complete frequency polytope: valid.Bounded measurable coboundaries: valid.Irrational exposed frequency: valid.Nonsoficity: valid.Nonempty aperiodic subsystem: valid.The central mathematical result survives the audit. The two proofs fit together particularly well: the first supplies a strong finite-word gluing mechanism, while the second identifies an irrational extremal frequency that survives despite periodic specification and weak density of periodic orbit measures.There is no contradiction between these properties. Periodic specification does not imply soficity. In this example, periodic measures can approximate every invariant measure even though the maximum frequency of one symbol is irrational and no finite labeled graph can present the entire subshift.The most significant contribution is the combination
+$$\boxed{
+\begin{gathered}
+\text{fixed-length periodic specification},\\
+\overline{\mathcal M_{\rm periodic}(X)}
+=\mathcal M_T(X),\\
+h_{\rm top}(X)\text{ has explicit finite bounds},\\
+X\text{ is nonsofic},\\
+\text{an exposed face contains no periodic points}.
+\end{gathered}
+}$$
+I would accept both mathematical proofs with the terminology and source-linkage clarifications above. I would not describe this as an independently verified Lean result or claim that I checked the underlying Theory #429–430 artifacts. The verdict is a paper-level audit of the supplied mathematics and stated graph data.

@@ -1,0 +1,18 @@
+**命题 68.2 (Quadratic Pell error under a period cap).** For every integer $N\ge1$,
+
+$$
+\frac1{2\sqrt2\,N^2}
+<\theta-\max_{1\le n\le N}\frac{\lfloor n\theta\rfloor}{n}
+<\frac{81}{N^2}. \tag{68.3}
+$$
+
+*Proof.* For $m=\lfloor n\theta\rfloor$, rationalizing gives
+
+$$
+\theta-\frac mn=
+\frac{2n^2-(m+n)^2}{n^2(\sqrt2+(m+n)/n)}
+>\frac1{2\sqrt2\,n^2},
+$$
+
+since the numerator is a positive integer. The continued fraction $\theta=[0;2,2,\ldots]$ has alternating convergents; those $p/q$ from below satisfy $2q^2-(p+q)^2=1$ and $0<\theta-p/q<1/q^2$. Consecutive convergent denominators grow by a factor less than $3$, so consecutive denominators from below grow by a factor less than $9$. The largest such $q\le N$ has $q>N/9$, and $p=\lfloor q\theta\rfloor$. Theorem 68.1 realizes that frequency periodically. This is a quadratic estimate for the best period at most $N$, not an estimate at every individual horizon. $\square$
+

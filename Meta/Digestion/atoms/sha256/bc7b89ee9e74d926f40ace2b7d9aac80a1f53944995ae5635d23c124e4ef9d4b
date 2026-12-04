@@ -1,0 +1,37 @@
+**定理 70.2 (First excluded word and improved Shannon bound).** For $1\le n<38$, $B_n=5^n$, while $B_{38}=5^{38}-1$, with $(X^-)^{38}$ the unique excluded word of length $38$. Using natural logarithms, put
+
+$$
+H(\theta)=-\theta\log\theta-(1-\theta)\log(1-\theta),\qquad
+Z=1+2e^{H(\theta)},\qquad p=\frac{e^{H(\theta)}\theta}{Z}.
+$$
+
+Then the same zero-temperature pressure satisfies the strict refinement
+
+$$
+\log3\le h_{\rm top}(X)
+\le\log Z+\frac1{38}\log(1-p^{38})
+<\log Z<\log5. \tag{70.2}
+$$
+
+*Proof.* A first-return excursion of length at most $39$ has at most $38$ nonzero-state arrivals, each with shift at least $\theta-1$. Three or more switches cost at least $30$ in tolls and cannot be negative. With two switches via state $2$, the toll is $25$, also sufficient. Via state $1$, the toll is $22$: at most $37$ negative arrivals give positive cost because $22+37(\theta-1)=37\sqrt2-52>0$, whereas $38$ negative arrivals give $22+38(\theta-1)=38\sqrt2-54<0$. With $38$ arrivals, even one nonnegative shift restores positivity. Thus the only negative first-return path of length at most $39$ uses $38$ consecutive $X^-$ arrivals followed by its return to $0$. The exact $uI$ test proves the asserted first excluded word; its return can use any actual next move. The supplied exact replay corroborates $B_{37}=5^{37}$ and $B_{38}=5^{38}-1$.
+
+Define a positive reference letter law by
+
+$$
+\pi(I)=Z^{-1},\quad
+\pi(X^+)=\pi(Y^+)=\frac{e^{H(\theta)}(1-\theta)}Z,\quad
+\pi(X^-)=\pi(Y^-)=p.
+$$
+
+For $c=\log((1-\theta)/\theta)>0$, direct substitution gives $-\log\pi(a)=\log Z-c(d_1(a)+d_2(a))$. Hence for the length-$38$ block law $\nu$ of any $\mu\in\mathcal M_T(X)$, its cross entropy relative to $\pi^{38}$ is at most $38\log Z$ by (68.1). Since $\nu$ avoids $(X^-)^{38}$, conditioning the reference law on its complement gives
+
+$$
+D(\nu\Vert\pi^{38})
+=D\bigl(\nu\Vert\pi^{38}(\,\cdot\mid (X^-)^{38}\text{ absent})\bigr)-\log(1-p^{38})
+\ge-\log(1-p^{38}).
+$$
+
+Subtracting relative entropy from cross entropy and using $h_\mu(T)\le H(\nu)/38$ proves the upper bound in (70.2) by the subshift variational principle. The strict inequalities follow from $p>0$ and $H(\theta)<\log2$. The lower bound is the full $\{I,X^+,Y^+\}$ shift of Proposition 67.4. $\square$
+
+The [frequency proof](../q61-ground-rotation-polytope-20261205/proof.txt), [ground-language and gluing proof](../q61-ground-rotation-polytope-20261205/ground-language-gluing.txt), [exact replay results](../q61-ground-rotation-polytope-20261205/exact-replay.txt), and [approved independent Codex audit](../q61-ground-rotation-polytope-20261205/independent-audit.json) are preserved as supplied. The [Pro referee report](../q61-ground-rotation-polytope-20261205/oracle-audit.txt) accepts both proof cores with the endpoint, bridge-padding, pressure and face distinctions stated above; it did not independently check the underlying #429–430 artifacts or the later first-excluded-word addition. The latter has the direct proof in Theorem 70.2 and the supplied exact corroboration. Periodic realization here means membership in $X$ and asymptotic payoff $g=0$, not finite-block equality with the free-endpoint optimum $V_n=0$. These are repo-derived results for the explicit graph pair of §§66–67, using standard mechanical-word, continued-fraction, finite-graph cycle-mean and entropy arguments. The original question is [Meyerovitch–Young, arXiv:2603.21449v1, Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Nonsoficity here concerns this maximizing $X$, with no identification with the paired non-improvable shift of Q6.2 and no resolution of either universal Q6.1 assertion. This is an ordinary proof publication, with no Lean/kernel or main-repository changes and no additional agents. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7425422248).
+

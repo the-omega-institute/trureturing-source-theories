@@ -1,0 +1,169 @@
+Exact ground-state language and a fixed-length gluing word
+
+Use the same five moves, matrix C, and actual maximizing subshift X
+of Theory #430. For a finite move word u, the following test is exact.
+
+  u occurs in X iff no contiguous factor of u I admits a negative
+  Bob walk starting and ending at 0.
+
+Let b=(X+ Y+)^160, an original 320-letter Alice word. Any two-sided
+concatenation of words passing the test, separated by copies of b,
+belongs to X. Each copy of b may be followed by arbitrarily many
+additional idle letters. Consequently the language membership test
+uses O(n) ordered arithmetic operations for length n, X has periodic
+specification with this fixed connecting word, and periodic orbit
+measures are weakly dense among its invariant probability measures.
+This complements the irrational maximal frequency and nonsoficity
+of the same X in proof.txt.
+
+1. Necessity and bounded cost inside a tested word
+
+If u occurs in X, use a right neighbor of the occurrence in a
+two-sided point of X. Every factor within u has nonnegative 0-to-0
+score. For a factor ending at the extra idle, use the actual next
+letter instead. The last transition arrives at 0, and its cost
+is independent of the move letter, so this substitution preserves
+every 0-to-0 path cost. This proves necessity.
+
+For a word that passes the test, the cost of any Bob path on any
+nonempty factor of u with arbitrary endpoints is at least -30.
+Change the first transition's originating vertex to 0, keeping its
+destination and all remaining vertices. The cost increases by at
+most 15 since the destination shift is unchanged and every entry
+of C lies in [0,15]. Append the next letter of u I and take the
+edge into 0 at cost at most 15, using the actual next letter if
+there is one and the appended I otherwise. This creates a physical
+0-to-0 walk in a factor of u I. Its cost is nonnegative by the
+test. Therefore the original cost was at least -30.
+
+2. The connecting word
+
+The matrix C satisfies the directed triangle inequality. An edge
+between distinct vertices costs at most 15, while any two
+consecutive nontrivial edges cost at least 20. Triangles with a
+loop or equal endpoints also satisfy the inequality.
+
+All shifts on b, and on any appended I, are nonnegative. A Bob
+walk through the 320 letters of b that stays in states 1 and 2
+throughout pays at least 60. If there are at least six switches,
+the tolls alone cost at least 60. Otherwise there are r<=5 switches
+and at most r+1 diagonal runs whose lengths sum to 320-r. Each run
+of length L contains at least (L-1)/2 occurrences of the plus letter
+for its state, since the two plus letters alternate. Thus the sum
+of diagonal shifts is at least (319-2r) theta/2 > 60, using
+theta>2/5. Nonnegative optional idle padding does not reduce this
+lower bound.
+
+3. All real Bob excursions in the concatenation
+
+Split any 0-to-0 walk at its visits to 0. It suffices to consider
+a first-return excursion, meaning no interior visit to 0. If it
+intersects no tested word, every cost is nonnegative. If it
+intersects k>=2 of the tested words, it crosses k-1 full copies of
+b with all vertices of those copies in states 1 and 2. This gives
+cost at least 60(k-1)-30k>=0, using the factor bound in part 1
+on each of the k intersections. Other bridge portions are
+nonnegative.
+
+If the excursion intersects exactly one tested word u, replace
+its initial portion in the left bridge, if any, by starting at
+0 on the first letter in u that it uses. Preserve the destination
+of that letter. The original costs on the deleted bridge segment
+are at least the sum of its C tolls, so the directed triangle
+inequality implies that the replacement does not increase cost.
+If the excursion continues beyond u, replace its final bridge
+portion by the final transition into 0 on the extra I of u I.
+The same triangle inequality and nonnegative shifts show that
+this does not increase cost. If either endpoint was inside u,
+no corresponding change is needed. The resulting 0-to-0 path
+uses a factor of u I and has nonnegative cost. Thus every original
+first-return excursion in the two-sided concatenation has
+nonnegative cost, proving it belongs to X. In particular the
+periodic repetition of u b proves sufficiency of the language test.
+Extra idles after a bridge work by the same reasoning.
+
+4. Algorithm, periodic measures, and entropy
+
+Initialize a three-component score row at (0,+infinity,+infinity).
+Read u I chronologically. Each min-plus update computes the best
+conditional cost at each endpoint from a starting vertex 0 at
+any earlier position. If the updated score at 0 is negative,
+reject. Otherwise reset that coordinate to 0, so that paths starting
+at the next position are allowed. The other coordinates remain the
+updated values. Induction verifies that exactly the forbidden
+0-to-0 factors are tested. This is O(n) ordered arithmetic operations.
+One can store each finite cost as two integers for the basis
+1,sqrt(2), each of absolute value O(n). Comparisons use signs and
+exact integer squares on O(log(n+2))-bit operands. With schoolbook
+integer arithmetic this gives O(n log^2(n+2)) bit operations.
+
+The connecting statement gives periodic specification in the
+following explicit form. Any finite list of words from the language
+can be concatenated in order with an arbitrary gap length of at
+least 320 after each, including the last, and repeated periodically
+with each gap filled by b and idle letters. To approximate an
+invariant measure on cylinders of length up to r, take length-n
+legal blocks with the frequencies assigned by that measure.
+Approximate this finite probability distribution by rational
+weights. Concatenate a list of blocks in these proportions,
+inserting b after each, and take the periodic orbit probability.
+For each cylinder of length at most r, the contribution from
+positions inside blocks away from their last r-1 symbols is the
+weighted block statistic. Its value under the original length-n
+distribution approaches the invariant cylinder probability by
+stationarity. The fraction of all other positions is at most
+(320+r-1)/(320+n), which tends to zero. Rational approximation
+can be arbitrarily fine for each fixed n. This proves weak density.
+
+Let B_n be the number of legal length-n words, as computed in
+principle by the finite test. For each n>=1,
+
+   log(B_n)/(n+320) <= h_top(X) <= log(B_n)/n.
+
+The lower bound injects arbitrary m-tuples of legal length-n
+words into legal words of length m(n+320) by interleaving b.
+The upper bound follows by subadditivity of log B_n. Hence these
+explicit finite estimates bracket the zero-temperature pressure
+of Theory #430 to width at most 320 log(5)/(n+320).
+
+5. First excluded word and a frequency-based pressure bound
+
+For a first-return excursion of length at most 39, there are at
+most 38 arrivals at nonzero states. A shift on any such arrival
+is at least theta-1. Three or more switches would cost at least
+30 in tolls, leaving a positive total cost. Two switches via
+state 2 cost 25 in tolls and also leave a positive total cost.
+Two switches via state 1 cost 22 in tolls. Its cost is positive
+with at most 37 negative arrivals since 22+37(theta-1)>0,
+and it is negative with 38 arrivals all on X- since
+22+38(theta-1)<0. If any one of the 38 state-1 shifts is
+nonnegative, the excursion cost is positive. The zero-switch
+walk at 0 has zero cost.
+
+It follows from the exact language test that B_n=5^n for n<38,
+and B_38=5^38-1 with X-^38 the unique excluded length-38 word.
+In particular X-^38 followed by any next move has a negative
+0-to-0 path, and is excluded in every two-sided extension.
+
+The frequency inequalities of proof.txt give a different
+entropy bound. Write h(theta) for binary Shannon entropy,
+Z=1+2 exp(h(theta)), and define the iid letter law pi by
+
+  pi(I)=1/Z,
+  pi(X+)=pi(Y+)=exp(h(theta))(1-theta)/Z,
+  pi(X-)=pi(Y-)=exp(h(theta)) theta/Z.
+
+For each letter a, -log pi(a)=log Z-c(d_1(a)+d_2(a)), where
+c=log((1-theta)/theta)>0. The cross entropy of a length-38
+stationary law on X relative to pi^38 is thus at most 38 log Z
+by the necessary frequency inequalities. Its relative entropy
+to pi^38 is at least -log(1-pi(X-)^38), by conditioning the
+reference law on the complement of the excluded word. Hence
+every invariant law on X has entropy rate at most its length-38
+block entropy divided by 38, and
+
+  h_top(X) <= log Z + log(1-pi(X-)^38)/38 < log Z < log 5.
+
+This bound uses both actual mean constraints and an actual
+forbidden block. The lower bound log 3 from Theory #430 applies
+to the same zero-temperature pressure.

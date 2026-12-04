@@ -1,0 +1,232 @@
+{
+  "verdict": "approve",
+  "summary": "All stated frequency, periodic-realization, one-sided approximation, nonsoficity, and saturation-face claims follow on the actual maximizing subshift of the same eight-letter primitive graph pair. The predecessor zero-temperature identification and pressure transfer are valid. No mathematical repair is required.",
+  "iteration_answer": true,
+  "first_flaw": null,
+  "required_repairs": [],
+  "reference_frame": {
+    "theory_baseline": "4953e1905756c45929eab84cc9ea258e64430093",
+    "predecessors": [
+      {
+        "number": 429,
+        "section": 66,
+        "merge_commit": "868675873e75cc7e4c9c247ac78460d8823ec364"
+      },
+      {
+        "number": 430,
+        "section": 67,
+        "merge_commit": "4953e1905756c45929eab84cc9ea258e64430093"
+      }
+    ],
+    "baseline_verification": "Read the local manuscript and companion files. Their hashes match the preserved accepted-publication receipt for #430, and the manuscript prefix through #429 matches its accepted receipt. The local dev reference also named the requested baseline. No Git command or remote request was used.",
+    "inputs": [
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-ground-rotation-polytope-20261205/proof.txt",
+        "sha256": "2b33a7650991d3c45cea60e78cdcb8afa08c5436e0c3fca9b1fe27bfbb8b2046"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+        "sha256": "a879d20b244b48ea681104b79300b68bd8270de990d6f65803f18cce41b6efad"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/q61-unrestricted-toll-obstruction-20261205/proof.txt",
+        "sha256": "34c39d6a813bbc0b9e098bda81fb9a8e89ff9024dd4fb0aba0777b5cb027bea0"
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/q61-unrestricted-toll-obstruction-20261205/zero-temperature-pressure.txt",
+        "sha256": "78ed6dbbcb801740d2788442af364ba59d94dd40ce7ae4d7ef04df32abccd183"
+      }
+    ],
+    "primary_source": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-perturbed-exact-anchor-20261203/original-arxiv-v1.html",
+      "sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+      "sections": "Saved Meyerovitch–Young arXiv:2603.21449v1, ordered offline game in section 4 and Questions 6.1–6.2."
+    }
+  },
+  "actual_game": {
+    "theta": "sqrt(2)-1",
+    "bob_tolls": [
+      [
+        0,
+        10,
+        11
+      ],
+      [
+        12,
+        0,
+        13
+      ],
+      [
+        14,
+        15,
+        0
+      ]
+    ],
+    "alice_alphabet": [
+      "I",
+      "X+",
+      "X-",
+      "Y+",
+      "Y-",
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "move_rule": "M_d(i,j)=C(i,j)+d_j, with d(X+)=(0,theta,0), d(X-)=(0,theta-1,0), analogous Y shifts, and d(I)=0.",
+    "probe_rule": "For p_i the designated row i is -32 and the other rows are +1.",
+    "endpoint_and_order": "Alice chooses the full word; Bob minimizes over all actual walks, with both endpoints free and initial conditional scores (0,0,0).",
+    "maximizing_subshift": "The five nonprobe letters, forbidding exactly every finite word admitting a negative actual 0-to-0 Bob excursion. This is the X of Theorem 67.2; the full eight-letter graph pair has not been replaced."
+  },
+  "checks": [
+    {
+      "claim": "Predecessor scoring, maximizing support, and zero-temperature transfer",
+      "status": "correct",
+      "references": [
+        "Theory section 66, Definition 66.1 and Proposition 66.2",
+        "Theory section 67, Lemma 67.1 and Theorems 67.2–67.3"
+      ],
+      "details": [
+        "The literal min-plus recurrence includes every Bob walk. Move rowwise column differences give spread at most 17, probes reset to (A_i-32) times the constant vector, moves leave A_0 nonincreasing, and probes decrease it by at least 15. Thus W<=0 and I^n realizes V_n=0.",
+        "Splitting a Bob walk gives W(u)+W(v)<=W(uv). Concatenating an optimal walk on v starting at i with a conditional optimal prefix ending at i gives the upper defect 17. For invariant measures the resulting bounds a_l/l<=g<=(a_l+17)/l prove existence, continuity and affinity of g.",
+        "Positive probe mass q forces g<=-15q. A forbidden length-l word of positive cylinder mass p supplies an actual negative excursion of cost -d; using it on matching aligned l-blocks gives g<=-dp/l. No independence is required.",
+        "On X, a free minimizing path on a block can be connected from 0 using its actual preceding letter at cost less than 16, and back to 0 using its following letter at cost at most 15. Hence W_n>=-31, proving that precisely the invariant measures carried by X have g=0.",
+        "For f_l=W_l/l, averaging all l block offsets yields S_n f_l-64(l-1)<=W_n<=S_n f_l+32(l-1)+17(n+1)/l. This justifies the additive variational-principle transfer, P(beta)=max(h+beta g). Entropy upper semicontinuity and continuity of g then give lim P(beta)=h_top(X). The original eight Alice letters are each counted once."
+      ]
+    },
+    {
+      "claim": "Necessary frequency inequalities from literal excursions",
+      "status": "correct",
+      "references": [
+        "proof.txt:35–46"
+      ],
+      "details": [
+        "For a block v of length l>=1, enter state 1 on its first letter, take l-1 loops, and return on the next actual letter. The exact l+1-edge cost is 10+12+S_1(v)=22+S_1(v); the return column shift is zero. The two-sided extension supplies that extra letter.",
+        "The state-2 cost is 11+14+S_2(v)=25+S_2(v). Thus S_1(v)>=-22 and S_2(v)>=-25 for every finite block in X.",
+        "Stationarity gives l integral(d_i)>=-K_i. Dividing by l and taking l to infinity gives integral(d_1)=theta(x_++x_-)-x_->=0 and its Y analogue."
+      ]
+    },
+    {
+      "claim": "Every feasible rational count vector has an actual maximizing periodic realization",
+      "status": "correct",
+      "references": [
+        "proof.txt:50–77"
+      ],
+      "details": [
+        "For coordinate counts A>0 and B, the lower mechanical sequence with slope r=B/A has period A and B minus signs. For every integer starting index j, a length-L segment has floor((j+L)r)-floor(jr)<Lr+1 minuses. Therefore its coordinate shift sum is L theta minus that count, strictly greater than -1 when r<=theta.",
+        "Grouping the X sequence, the Y sequence and the idle letters into one n-letter period preserves the consecutive-subsequence property on every interval, including crossings of period boundaries. Empty coordinates and slope zero cause no exception.",
+        "For an arbitrary actual 0-to-0 Bob path, every switch costs more than 9 including its destination shift. Its at most r+1 intervening diagonal runs each cost more than -1, with state-0 runs costing zero. With r>=1 the total exceeds 8r-1>0; with r=0 it is zero. Thus every factor is allowed in X.",
+        "The uniform law on this periodic orbit realizes the prescribed counts. Its least period may divide n, exactly as the statement allows."
+      ]
+    },
+    {
+      "claim": "Exact minus-frequency optimum at each shift horizon",
+      "status": "correct",
+      "references": [
+        "proof.txt:24–26",
+        "proof.txt:75–77"
+      ],
+      "details": [
+        "A T^n-fixed point has integer X-minus count B and total X count A<=n. Its invariant orbit law gives B<=theta A<=theta n, hence B<=floor(n theta).",
+        "The all-X mechanical construction with A=n and B=floor(n theta) attains this bound. The optimum is exactly floor(n theta)/n, and the identical argument applies to Y-minus."
+      ]
+    },
+    {
+      "claim": "One-sided Pell approximation under a period cap",
+      "status": "correct",
+      "references": [
+        "proof.txt:79–96"
+      ],
+      "details": [
+        "For m=floor(n theta), the exact positive error is [2n^2-(m+n)^2]/[n^2(sqrt(2)+(m+n)/n)]. Its numerator is a positive integer and the last denominator factor is less than 2sqrt(2), giving an error greater than 1/(2sqrt(2)n^2).",
+        "Use only convergents of theta=[0;2,2,...] from below. Consecutive denominators grow by less than 3, so consecutive below-convergent denominators grow by less than 9. The largest such q<=N satisfies q>N/9, and its error is less than 1/q^2. Its numerator equals floor(q theta).",
+        "Consequently the best-period-cap gap lies between 1/(2sqrt(2)N^2) and 81/N^2. The lower convergents satisfy 2q^2-(p+q)^2=1, making the Pell side explicit. The argument correctly does not claim O(n^-2) error at every individual n."
+      ]
+    },
+    {
+      "claim": "Full real frequency set and irrational boundary",
+      "status": "correct",
+      "references": [
+        "proof.txt:98–107"
+      ],
+      "details": [
+        "The feasible probability set is the convex hull of the idle, X-plus and Y-plus vertices and the two pure-coordinate boundary vertices (1-theta,theta). This follows by splitting total mass into idle, X and Y, then resolving each conditional minus fraction in [0,theta].",
+        "Approximating each upper vertex from below by the periodic laws already constructed and using weak compactness of invariant probabilities on the closed subshift X realizes both irrational vertices. Cylinder marginals pass continuously to the limit. Convex mixtures realize every feasible real point."
+      ]
+    },
+    {
+      "claim": "Nonsoficity of the actual maximizing subshift X",
+      "status": "correct",
+      "references": [
+        "proof.txt:111–123"
+      ],
+      "details": [
+        "In any finite labeled graph presentation, weighting each X-minus edge by 1 and every other edge by 0 gives a rational maximum directed cycle mean c. Repetition of a maximizing cycle defines an allowed periodic point with that frequency.",
+        "Removing cycles from any lifted word path leaves at most the vertex count in residual length, so every length-n X-minus count is at most cn plus a uniform constant. Integrating shows that the maximum invariant frequency equals c.",
+        "The exact frequency set instead has maximum theta, irrational. Hence X cannot have a finite labeled presentation."
+      ]
+    },
+    {
+      "claim": "Saturation-face bounded measurable coboundary and support bounds",
+      "status": "correct",
+      "references": [
+        "proof.txt:125–141"
+      ],
+      "details": [
+        "The forward-prefix infimum h_1 is Borel and takes values in [-22,0]. Splitting off the first summand gives h_1=min(0,d_1+h_1 composed with T), so d_1+h_1 composed with T-h_1 is nonnegative.",
+        "For any invariant law with integral(d_1)=0, this bounded slack has integral zero and thus vanishes almost everywhere. A countable intersection over integer shifts gives d_1=h_1-h_1 composed with T and the telescoping identity simultaneously on all blocks of almost every word.",
+        "The range of h_1 bounds these sums in [-22,22]. Each finite block constraint is closed, so the same bounds hold on the support of every saturation law. Uniform two-sided block bounds conversely force zero integral by dividing integrated length-n sums by n.",
+        "The Y coordinate uses h_2 in [-25,0] and block sums in [-25,25]. The proof establishes a common Borel transfer function almost everywhere for every invariant law on each equality face; it does not assert continuity or the prefix-infimum identity at every exceptional support point."
+      ]
+    },
+    {
+      "claim": "Nonempty closed invariant aperiodic face subshift",
+      "status": "correct",
+      "references": [
+        "proof.txt:143–151"
+      ],
+      "details": [
+        "X_* is closed and shift invariant because it restricts the alphabet to X-plus/X-minus and imposes closed finite-block inequalities. The law at the pure-X irrational vertex is supported on X_* by the preceding support bounds, proving nonemptiness.",
+        "On each length-n block of X_*, S_1=n theta minus its X-minus count. Its absolute bound 22 gives convergence to frequency theta uniformly in the block starting position. Every periodic point has rational letter frequency, so X_* has none.",
+        "More precisely, the invariant laws carried by X_* are exactly the exposed face of invariant laws on X maximizing X-minus frequency. Equality at the maximum theta forces total X mass one and integral(d_1)=0. Conversely, every law on X_* has X-minus frequency theta."
+      ]
+    }
+  ],
+  "verification": {
+    "method": "Independent all-length mathematical audit, with supplementary in-memory exact integer arithmetic in Z[sqrt(2)]. Prior approval artifacts were read for provenance, not used in place of proof verification.",
+    "finite_checks": {
+      "feasible_rational_count_vectors_with_denominator_1_through_14": 2517,
+      "period_product_simple_cycle_checks": 20136,
+      "mechanical_segment_checks": 4980,
+      "lower_Pell_convergents_checked": [
+        "0/1",
+        "2/5",
+        "12/29",
+        "70/169",
+        "408/985",
+        "2378/5741",
+        "13860/33461"
+      ],
+      "result": "all passed",
+      "meaning": "For each constructed period, its exact three-state min-plus product has no negative simple cycle. The phase-expanded periodic graph therefore has no negative cycle; any negative 0-to-0 factor excursion could be closed by zero-cost state-0 steps and would contradict this. These finite checks corroborate the all-length argument."
+    },
+    "source_hashes_rechecked_before_publication": true,
+    "formal_certificate": "No Lean, kernel check, compiler, or other build was run."
+  },
+  "scope_limits": [
+    "Periodic maximizing means membership in X and asymptotic payoff zero; it does not mean that every finite block has free-endpoint payoff V_n=0. The fixed-0 excursion condition and the free-endpoint payoff are related by the predecessor connector bound, not equated.",
+    "The original eight-letter game and both free Bob endpoints are retained. Probe letters disappear from invariant maximizing laws by a proved strict cost penalty.",
+    "The measurable coboundary identity for the displayed prefix-infimum function is almost everywhere for each saturation measure. Support block bounds hold pointwise as stated.",
+    "The nonsoficity result concerns this maximizing X. No identification with the paper's paired non-improvable shift Y-dagger of Question 6.2 is supplied or inferred, and no universal Q6.1 value algorithm or field-membership result is claimed.",
+    "This is a mathematical review of ordinary proofs, not a new formal-verification or publication receipt."
+  ],
+  "constraints_observed": {
+    "source_files_unchanged": true,
+    "git_commands": 0,
+    "network_or_external_service_calls": 0,
+    "lean_or_build_runs": 0,
+    "worktrees_created": 0,
+    "delegation": 0,
+    "writes": "Only result.json and completion.sentinel in the required attempt directory, each published through its .tmp file and atomic rename. No additional report or temporary research file was created.",
+    "cleanup": "No worktree or reproducible scratch artifact was created; atomic-publication .tmp files are consumed by rename."
+  }
+}
