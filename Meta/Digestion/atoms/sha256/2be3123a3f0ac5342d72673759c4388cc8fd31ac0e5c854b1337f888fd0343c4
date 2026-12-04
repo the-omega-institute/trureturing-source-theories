@@ -1,0 +1,27 @@
+**Lemma 12.1 (Physical realization and uniform local control).** Every direction (11.2) has the original exact-volume realization as a tangent, and
+
+$$
+\|z\|_{L^2(B)}\le C_\kappa m,\qquad
+|z(X)|\le Cm\,d(X),\quad \|z\|_{C^2(\text{collar})}\le Cm,
+\tag{12.1}
+$$
+
+on fixed collars separated from $K$, with analytic factorial bounds there as well. Here $d(X)=\operatorname{dist}(X,\Sigma)$.
+
+*Proof.* Let $H_\kappa$ solve $(-\Delta+\kappa)H_\kappa=1$ with zero trace. The gap $\lambda_1+\kappa>0$ gives the maximum principle and Hopf lemma, also for negative $\kappa$. Radial symmetry makes $\vartheta=-\partial_\nu H_\kappa$ a positive constant. Green's identity gives $\int_BE_\kappa h=\vartheta\int_\Sigma h=0$. Solve the original equation $\Delta w=\lambda_0(w^{1+r}-w)$ with trace $1+th+u\chi_R$. Its invertible Dirichlet linearization is $-\Delta+\kappa$. For volume $\int_Bw^\ell$, $\ell=2n/(n-2)$, the derivatives in $t,u$ are $0$ and $\ell\vartheta\int_\Sigma\chi_R>0$. The two implicit function theorems give $u(t)=O_h(t^2)$ and exact volume. Positive $w$ and metric nonresonance persist for a sufficiently small direction-dependent interval. Measured traces stay one, the full first-frequency block stays unchanged because $Q_w(\lambda_0)=0$, and $\dot Q_w(\mu)=r(\lambda_0-\mu)z$. The scalar endpoint and flux factors consequently yield (11.3).
+
+For $(-\Delta+\kappa)v=f$ with zero Dirichlet data, the $H^2$ estimate and normal trace bound, together with $\int_Bzf=-\int_\Sigma h\partial_\nu v$, prove the first bound in (12.1) by duality. Local zero-Dirichlet elliptic estimates give the remaining bounds and analytic factorial estimates. No global supremum bound on $h$ is imposed. This proves the lemma.
+
+The actual interior spectral factors are explicit. With real unit-sphere orthonormal harmonics $Y_{l\beta}$,
+
+$$
+\begin{aligned}
+F_l(v,\rho)&=\sum_{j\ge0}\frac{(-v\rho^2/4)^j}{j!(l+n/2)_j},\qquad
+q_l^v(\rho)=(\rho/R)^l\frac{F_l(v,\rho)}{F_l(v,R)},\\
+P_v(\rho\omega,R\eta)&=R^{1-n}\sum_{l,\beta}q_l^v(\rho)Y_{l\beta}(\omega)Y_{l\beta}(\eta),\quad \rho<R.
+\end{aligned}
+\tag{12.2}
+$$
+
+The radial recurrence is $-v/[4j(l+j+n/2-1)]$. Nonresonance excludes every zero denominator at $v=\mu$; $z$ uses $v=-\kappa$. The factor $R^{1-n}$ converts to physical $dS$. No harmonic radial substitution or positivity assertion is made.
+

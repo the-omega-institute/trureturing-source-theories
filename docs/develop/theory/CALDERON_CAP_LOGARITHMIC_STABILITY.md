@@ -548,3 +548,265 @@ The scope is spectral and linearized, with measurement frequency zero and fixed 
 Canonical ingest, source registration, Git delivery, and PR work were not executed in this staging pass. The existing post-publication assembly remains pending **Q6.1 §22**; this manuscript does not mark that dependency complete. There are no new Lean claims or coverage records.
 
 ## 追加锚（本行以下为增补区）
+
+## 11. Nonzero measurement frequency: the signed physical diagonal
+
+This append extends the local normal-trace calculation to each fixed admissible genuinely nonzero measurement frequency. It leaves §§1–10, their atom IDs, and their zero-measurement-frequency global conclusions unchanged. The exact independently reviewed manuscript is [the companion proof](../calderon-nonzero-local-20261204/proof.txt); the [terminal SSHX audit](../calderon-nonzero-local-20261204/independent/audit.txt) and its [result envelope](../calderon-nonzero-local-20261204/independent/result.json) approve that manuscript's SHA-256 `708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17`. Numbered references (21.x), (22.x), and 19.5 retain the preceding volume and immutable revision identified at this volume's beginning. The companion's internal equation numbers refer to its own text.
+
+Keep the physical ball $B=B_R^n$, $Σ=\partial B$, physical Euclidean $dS$, and the actual fixed caps
+
+$$
+D=\{R\omega:\omega_n>3/4\},\quad N=\{R\omega:\omega_n<-3/4\},\quad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\quad A=\Sigma\setminus K.
+$$
+
+Retain the cutoffs of (21.3). Fix $n\ge3$, real $\lambda_0$, and $R$ satisfying exactly
+
+$$
+r=\frac4{n-2},\quad \kappa=r\lambda_0,\quad
+\lambda_1(-\Delta,B)>\max\{\lambda_0,-\kappa,0\}.
+\tag{11.1}
+$$
+
+Fix real $\mu\ne0$, $\mu\ne\lambda_0$, outside the Dirichlet spectrum of $-\Delta$ on this same ball. There is no restriction $\mu<\lambda_1$, and the radius is not shrunk to create one. The first frequency may have either sign or be zero. The unknown remains precisely
+
+$$
+h\in C_c^\infty(K^\circ;\mathbb R),\quad \int_\Sigma h\,dS=0,
+\quad m=\|h\|_{L^2(\Sigma,dS)},\quad
+(-\Delta+\kappa)z=0,\quad z|_\Sigma=h.
+\tag{11.2}
+$$
+
+Write $P_\mu$ for the actual Poisson kernel of $-\Delta-\mu$ relative to $dS$. The original physical linearization, separately for the scalar unit-normal and flux-density conventions at zero patch scale, is
+
+$$
+K_{\mu,z}(x,y)=\int_B z(X)P_\mu(X,x)P_\mu(X,y)\,dX,
+\qquad T_\mu h=\gamma K_{\mu,z}|_{D\times N},\qquad
+\gamma=r(\lambda_0-\mu)\ne0.
+\tag{11.3}
+$$
+
+This is (21.9)/(22.1), including the massive Green identity. In particular $\lambda_0=0$ gives $\gamma=-r\mu$. The interior multiplier is $z=E_\kappa h$, not a freely chosen potential.
+
+**Theorem 11.1 (Uniform signed physical normal-trace asymptotic).** Choose a fixed smaller patch $U\Subset A$ and a sufficiently small fixed $s_*>0$. For $x\in\overline U$, any physical unit tangent $e$ at $x$, and $0<s<s_*/\mathrm e$, put
+
+$$
+y_s=\cos(s/R)x+R\sin(s/R)e,\quad L(s)=\log(s_*/s),\quad
+\alpha(x)=\partial_{\rm in}z(x)=-\partial_\nu z(x).
+$$
+
+Choose $s_*$ so that all these geodesics stay in a fixed larger patch compactly inside $A$. Uniformly over the entire class (11.2),
+
+$$
+\begin{aligned}
+n=3:&\quad \left|K_{\mu,z}(x,y_s)-\frac{\alpha(x)}{8\pi}L(s)\right|\le Cm,\\
+n\ge4:&\quad \left|s^{n-3}K_{\mu,z}(x,y_s)-c_n\alpha(x)\right|\le Cm\eta_n(s),\\
+c_n=&\ \frac{\Gamma((n-3)/2)}{16\pi^{(n-1)/2}},\qquad
+\eta_4(s)=\frac{s}{s_*}L(s),\quad \eta_n(s)=\frac{s}{s_*}\ (n\ge5).
+\end{aligned}
+\tag{11.4}
+$$
+
+These recover the signed real trace: the physical coefficients are $\gamma\alpha/(8\pi)$ and $\gamma c_n\alpha$. Constants may depend on the fixed parameters and patches, and deteriorate near resonance; they are independent of $h$, higher Sobolev norms, angular bandwidth, $x,e,s$. This is a local linearized theorem, with no uniform parameter limit or finite-amplitude estimate. Sections 12–14 prove it with the exact Helmholtz factors, including supercritical nonresonant $\mu$.
+
+## 12. Exact-volume tangents and the two-order Poisson remainder
+
+**Lemma 12.1 (Physical realization and uniform local control).** Every direction (11.2) has the original exact-volume realization as a tangent, and
+
+$$
+\|z\|_{L^2(B)}\le C_\kappa m,\qquad
+|z(X)|\le Cm\,d(X),\quad \|z\|_{C^2(\text{collar})}\le Cm,
+\tag{12.1}
+$$
+
+on fixed collars separated from $K$, with analytic factorial bounds there as well. Here $d(X)=\operatorname{dist}(X,\Sigma)$.
+
+*Proof.* Let $H_\kappa$ solve $(-\Delta+\kappa)H_\kappa=1$ with zero trace. The gap $\lambda_1+\kappa>0$ gives the maximum principle and Hopf lemma, also for negative $\kappa$. Radial symmetry makes $\vartheta=-\partial_\nu H_\kappa$ a positive constant. Green's identity gives $\int_BE_\kappa h=\vartheta\int_\Sigma h=0$. Solve the original equation $\Delta w=\lambda_0(w^{1+r}-w)$ with trace $1+th+u\chi_R$. Its invertible Dirichlet linearization is $-\Delta+\kappa$. For volume $\int_Bw^\ell$, $\ell=2n/(n-2)$, the derivatives in $t,u$ are $0$ and $\ell\vartheta\int_\Sigma\chi_R>0$. The two implicit function theorems give $u(t)=O_h(t^2)$ and exact volume. Positive $w$ and metric nonresonance persist for a sufficiently small direction-dependent interval. Measured traces stay one, the full first-frequency block stays unchanged because $Q_w(\lambda_0)=0$, and $\dot Q_w(\mu)=r(\lambda_0-\mu)z$. The scalar endpoint and flux factors consequently yield (11.3).
+
+For $(-\Delta+\kappa)v=f$ with zero Dirichlet data, the $H^2$ estimate and normal trace bound, together with $\int_Bzf=-\int_\Sigma h\partial_\nu v$, prove the first bound in (12.1) by duality. Local zero-Dirichlet elliptic estimates give the remaining bounds and analytic factorial estimates. No global supremum bound on $h$ is imposed. This proves the lemma.
+
+The actual interior spectral factors are explicit. With real unit-sphere orthonormal harmonics $Y_{l\beta}$,
+
+$$
+\begin{aligned}
+F_l(v,\rho)&=\sum_{j\ge0}\frac{(-v\rho^2/4)^j}{j!(l+n/2)_j},\qquad
+q_l^v(\rho)=(\rho/R)^l\frac{F_l(v,\rho)}{F_l(v,R)},\\
+P_v(\rho\omega,R\eta)&=R^{1-n}\sum_{l,\beta}q_l^v(\rho)Y_{l\beta}(\omega)Y_{l\beta}(\eta),\quad \rho<R.
+\end{aligned}
+\tag{12.2}
+$$
+
+The radial recurrence is $-v/[4j(l+j+n/2-1)]$. Nonresonance excludes every zero denominator at $v=\mu$; $z$ uses $v=-\kappa$. The factor $R^{1-n}$ converts to physical $dS$. No harmonic radial substitution or positivity assertion is made.
+
+**Proposition 12.2 (Actual two-order difference at every fixed nonresonant frequency).** If $R_\mu=(-\Delta_D-\mu)^{-1}$ and $G_\mu$ is its Green kernel, then
+
+$$
+\begin{gathered}
+|G_\mu(X,Y)|\le C_GG_0(X,Y),\qquad
+Q_\mu(X,x):=P_\mu(X,x)-P_0(X,x)
+=\mu\int_B G_\mu(X,Y)P_0(Y,x)\,dY,\\
+|Q_\mu(X,x)|\le C_Qd(X)|X-x|^{2-n},\quad C_Q=|\mu|C_GC_{\rm conv},\\
+|P_\mu(X,x)|\le[C_0+(2R)^2C_Q]d(X)|X-x|^{-n}.
+\end{gathered}
+\tag{12.3}
+$$
+
+*Proof.* For any fixed $T>0$ the exact spectral identity is
+
+$$
+R_\mu=\int_0^T e^{-t(-\Delta_D-\mu)}\,dt+R_\mu e^{-T(-\Delta_D-\mu)}.
+\tag{12.4}
+$$
+
+The absolute finite-time kernel is at most $e^{T\max(\mu,0)}G_0$. The second kernel $S_{\mu,T}$ is smooth on the closed ball squared and vanishes in either boundary variable, by its coefficients $e^{-T(\lambda_j-\mu)}/(\lambda_j-\mu)$. Hence $|S_{\mu,T}|\le M_{\mu,T}d(X)d(Y)$. The ball bound $G_0\ge c_{R,n}d(X)d(Y)$ gives $C_G=e^{T\max(\mu,0)}+M_{\mu,T}/c_{R,n}$. This uses no infinite-time heat integral for a noncoercive inverse.
+
+The resolvent identity gives $Q_\mu=\mu R_\mu P_0$, with the displayed positive sign. To estimate its convolution use
+
+$$
+\begin{aligned}
+P_0(Y,x)&\le Cd(Y)|Y-x|^{-n},\\
+G_0(X,Y)&\le C\min\{|X-Y|^{2-n},d(X)d(Y)|X-Y|^{-n}\},\\
+G_0(X,Y)&\le Cd(X)|X-Y|^{1-n}.
+\end{aligned}
+$$
+
+The last inequality follows from the preceding bounds and $d(Y)\le d(X)+|X-Y|$. Put $b=|X-x|$. The source ball $|Y-x|<b/2$ contributes at most $Cd(X)b^{-n}\int_0^{b/2}\rho\,d\rho$. In $|Y-X|<b/2$, use $d(Y)\le3b/2$, $P_0\le Cb^{1-n}$, and the last Green bound, giving the same $Cd(X)b^{2-n}$. The remaining scale-$b$ region has that bound. On $|Y-x|=\rho\ge2b$ the radial integral is bounded by $Cd(X)\int_{2b}^{2R}\rho^{1-n}d\rho\le Cd(X)b^{2-n}$; this region is empty if its lower endpoint exceeds the upper. Thus
+
+$$
+\int_BG_0(X,Y)P_0(Y,x)\,dY\le C_{\rm conv}d(X)|X-x|^{2-n}
+\tag{12.5}
+$$
+
+with no endpoint logarithm in any $n\ge3$. Approximation from smooth boundary data justifies the kernel identity using this integrable bound. Combining it with the Green comparison proves (12.3).
+
+## 13. The exact dimensional integrated remainder
+
+**Proposition 13.1 (Two-order product correction).** For nearby $x,y$ in a fixed patch compactly inside $A$, with $\sigma=|x-y|$ small and $L(\sigma)=\log(s_*/\sigma)$,
+
+$$
+\left|K_{\mu,z}(x,y)-K_{0,z}(x,y)\right|\le Cm\Phi_n(\sigma),\qquad
+\Phi_n(\sigma)=\begin{cases}
+1,&n=3,4,\\
+1+L(\sigma),&n=5,\\
+\sigma^{5-n},&n\ge6.
+\end{cases}
+\tag{13.1}
+$$
+
+*Proof.* Expand the product difference as $Q_{\mu,x}P_{0,y}+P_{0,x}Q_{\mu,y}+Q_{\mu,x}Q_{\mu,y}$. On the fixed collar, (12.1) and (12.3) reduce it to $Cm$ times
+
+$$
+J=\int_{\rm collar}\frac{d(X)^3}{|X-x|^{n-2}|X-y|^n}\,dX
+\tag{13.2}
+$$
+
+and its transpose. The squared difference is absorbed using the bounded diameter. On $|X-x|<\sigma/2$, $J\le C\sigma^{-n}\int_0^{\sigma/2}\rho^4d\rho\le C\sigma^{5-n}$. On $|X-y|<\sigma/2$, it is at most $C\sigma^{2-n}\int_0^{\sigma/2}\rho^2d\rho$ with the same order. The remaining scale-$\sigma$ region has that order. Far annuli give $C\int_\sigma^{r_0}\rho^{4-n}d\rho$. Outside the collar both sources are separated and Cauchy–Schwarz with $\|z\|_2\le Cm$ gives $O(m)$. These estimates yield (13.1). The only logarithmic borderline here is $n=5$; the $n=3$ frequency correction is bounded and cannot change the leading logarithmic coefficient.
+
+## 14. Physical normalization and completion of the diagonal proof
+
+Translate $x$ to zero and the center to $Re_n$. In the local vertical graph chart write
+
+$$
+g(u)=R-\sqrt{R^2-|u|^2},\quad X=(u,g(u)+t),\quad
+q=(u,t),\quad y=(u_y,g(u_y)),\quad w=(u_y,0).
+$$
+
+The volume Jacobian is one and $d(X)\asymp t$. The exact physical ball Poisson formula is
+
+$$
+P_0(X,y)=\frac{2\sqrt{R^2-|u|^2}\,t-t^2}{|S^{n-1}|R|X-y|^n}.
+\tag{14.1}
+$$
+
+With $a_n=\Gamma(n/2)/\pi^{n/2}$, $r_x=|q|$, $r_y=|q-w|$, it gives
+
+$$
+P_0(X,x)=a_nt r_x^{-n}[1+O(r_x)],\quad
+P_0(X,y)=a_nt r_y^{-n}[1+O(r_x+r_y)],\quad
+z(X)=\alpha(x)t+O(mt r_x).
+\tag{14.2}
+$$
+
+Indeed $|g(u)-g(u_y)|\le C(|u|+|u_y|)|u-u_y|$ gives relative denominator errors uniformly even close to either source. Factoring $t$ from the zero local boundary value of $z$ proves its expansion. Thus the leading integral on a fixed half-ball is
+
+$$
+\alpha(x)a_n^2\int_{H\cap\{|q|<r_0\}}\frac{t^3}{|q|^n|q-w|^n}\,dq.
+\tag{14.3}
+$$
+
+The error has one additional factor $|q|+|q-w|$. Endpoint balls and far annuli, now with far radial exponent $3-n$, give $O(m)$ for $n=3$, $O(m[1+L(|w|)])$ for $n=4$, and $O(m|w|^{4-n})$ for $n\ge5$. The complement of the fixed chart contributes $O(m)$ by (12.1).
+
+For $n=3$, split at $|q|=2|w|$. The rescaled inner integral is bounded; the outer integrand is $a_3^2r^{-1}\omega_3^3[1+O(|w|/r)]$. Since $a_3=1/(2\pi)$ and $\int_{S^2_+}\omega_3^3d\omega=\pi/2$, (14.3) equals $\alpha(x)\log(r_0/|w|)/(8\pi)+O(m)$.
+
+For $n>3$, the full half-space integral is convergent at both sources and infinity. Dilation and tangential rotation give
+
+$$
+a_n^2\int_H\frac{t^3}{|q|^n|q-w|^n}\,dq=c_n|w|^{3-n}.
+\tag{14.4}
+$$
+
+For completeness, combine $A^{-n/2}B^{-n/2}$ by the Gamma parameter integral with prefactor $\Gamma(n)/\Gamma(n/2)^2$ and weight $[u(1-u)]^{n/2-1}$. Completing the horizontal square leaves $|V|^2+u(1-u)$ and unchanged $V_n$. Hemisphere integration and the radial Beta integral yield
+
+$$
+\int_H V_n^3(|V|^2+b^2)^{-n}dV
+=\frac{\pi^{(n-1)/2}\Gamma((n-3)/2)}{2\Gamma(n)}b^{3-n}.
+$$
+
+The remaining weight is $[u(1-u)]^{1/2}$, whose integral is $\pi/8$. Multiplication by the prefactor and $a_n^2$ gives exactly $c_n$ in (11.4), in particular $c_4=1/(16\pi)$ and $c_5=1/(16\pi^2)$. The omitted tail outside $r_0$ is bounded. Independently, the tangential Fourier symbol of the flat leading moment is $\alpha\int_0^\infty te^{-2t|\xi|}dt=\alpha/(4|\xi|^2)$, confirming the same signed constants in every dimension.
+
+For the physical geodesic, $|w|=R\sin(s/R)=s[1+O(s^2)]$ and $|x-y_s|=2R\sin(s/(2R))$. No additional radius factor enters. Combining the preceding curvature/jet remainder with (13.1) proves Theorem 11.1. After multiplication by $s^{n-3}$, the frequency remainder is $O(ms)$ for $n=4$, $O(ms^2L(s))$ for $n=5$, and $O(ms^2)$ for $n\ge6$; these are below the stated curvature/jet orders. The $n=3$ mass correction stays $O(m)$.
+
+## 15. Consequence for the original disjoint measured caps
+
+**Corollary 15.1 (Qualitative injectivity, with the original physical data).** For (11.1)–(11.3), $T_\mu h=0$ on the original $D\times N$ implies $h=0$. This reproves the already published qualitative result 19.5; novelty is not claimed for injectivity.
+
+*Proof.* For fixed real $x\in A$, the source $zP_\mu(\cdot,x)$ is uniformly $L^1$ on compact source families: near $x$ it is bounded by $Cm d(X)^2/|X-x|^n$, with radial integral of order $\int r\,dr$; away from $x$ use $\|z\|_2$. The Green comparison gives an $L^1$ transposition solution $v_x=R_\mu[zP_\mu(\cdot,x)]$. On observation collars separated from $x,K$, both factors have analytic zero-Dirichlet boundary estimates, so the source and then $v_x$ have uniform factorial bounds there. Green's identity gives $K_{\mu,z}(x,y)=-\partial_{\nu,y}v_x(y)$. Truncation near $x$, $L^1$ convergence, and local homogeneous boundary estimates justify passage to the normal trace. Thus the real kernel has bounded holomorphic observation germs on each fixed compact off-diagonal family. The source remains real; symmetry supplies the exchanged-variable statement.
+
+Both $A$ and $A\setminus\{x\}$ are connected because their dimension is $n-1\ge2$. First fix $x\in D$ and continue in $y$ from $N$ to $A\setminus\{x\}$. Then fix any $y\in A$ and continue in $x$ from the nonempty open $D\setminus\{y\}$. This gives zero on all off-diagonal $A\times A$. Theorem 11.1 recovers $\alpha=0$. Together with $z|_A=0$, local zero extension and unique continuation for $-\Delta+\kappa$ imply $z=0$, hence $h=0$. No overlapping observed experiment, reverse physical measurement, or full-boundary data were substituted.
+
+## 16. The informative flat mass logarithm
+
+**Proposition 16.1 (A lower-order logarithmic diagnostic).** In the flat three-dimensional half-space, fix $\mu=-a^2<0$ and the diagnostic multiplier $z(u,t)=\alpha t\chi(t)$, where $\chi=1$ on $[0,b]$ and $\chi=0$ on $[2b,\infty)$. This multiplier is not asserted to be a physical $E_\kappa h$. The difference $D(s)$ between the massive and harmonic product moments at $(0,se_1)$ satisfies
+
+$$
+D(s)=D(0)+\frac{\alpha\mu}{32\pi}s^2\log s+O(s^2).
+\tag{16.1}
+$$
+
+Here $D(0)$ denotes the convergent difference integral or its limit, rather than subtraction of two divergent coincident moments.
+
+*Proof.* Reflection of $e^{-a\rho}/(4\pi\rho)$ and the boundary normal derivative give the exact flat kernel
+
+$$
+P^H_{-a^2}((u,t),v)=\frac{t(1+a\rho)e^{-a\rho}}{2\pi\rho^3},\qquad
+\rho=\sqrt{|u-v|^2+t^2}.
+\tag{16.2}
+$$
+
+Its ratio to the harmonic kernel is $1-a^2\rho^2/2+a^3\rho^3/3-a^4\rho^4/8+\cdots$. More generally the exact factor is expressed by $P^H_{-a^2}=2(2\pi)^{-n/2}a^{n/2}t\rho^{-n/2}K_{n/2}(a\rho)$, where this $K$ is the modified Bessel function. The horizontal semigroup multiplier is $e^{-t\sqrt{|\xi|^2+a^2}}$. Convolution at equal depths gives, now with $\rho=\sqrt{s^2+4t^2}$,
+
+$$
+D(s)=\frac\alpha\pi\int_0^\infty
+\frac{t^2\chi(t)[(1+a\rho)e^{-a\rho}-1]}{\rho^3}\,dt.
+\tag{16.3}
+$$
+
+The first mass term is $\alpha\mu/(2\pi)$ times $\int_0^\infty t^2\chi(t)/\sqrt{s^2+4t^2}\,dt$. On $[0,b]$ an antiderivative is
+
+$$
+\frac{t\sqrt{s^2+4t^2}}8-\frac{s^2}{16}\operatorname{arsinh}(2t/s).
+$$
+
+Its integral is $b^2/4+(s^2/16)\log s+O(s^2)$; the contribution from $t\ge b$ is analytic in $s^2$. After subtracting that mass term, the bracket divided by $\rho^3$ is analytic in $\rho$ at zero. Its second $s$ derivative has at worst a factor $C(1+1/\rho)$; multiplication by $t^2$, with $\rho\ge2t$, gives an integrable common bound. This remainder is even in $s$ and differs from its value at zero by $O(s^2)$. Equation (16.1) follows, including its sign. The independent angular check has moments $\int\omega_3^3=\pi/2$ and $\int\omega_3^3\omega_1^2=\pi/12$, so the degree-two coefficient $9\omega_1^2-2$ has weighted integral $-\pi/4$, confirming $1/(32\pi)$.
+
+This bounded correction is not an ordinary holomorphic error. It is compatible with a convergent logarithmic germ and does not refute one. The flat computation diagnoses the omitted mass term; it does not change the ball, the cap-control class, or the theorem's measured geometry. Under a Möbius flattening with $|DF|=\Omega$, the actual Helmholtz equation becomes $[-\Delta-\mu\Omega^2]v=0$, so the harmonic Kelvin denominator series cannot simply be copied.
+
+## 17. Scope, provenance, and terminal review
+
+The new content is `repo-derived`: the exact physical model, norm, volume constraint and multiplier come from (21.1)–(21.9), (21.43), (22.1), and the boundary jets and qualitative injectivity from 19.1–19.5. The signed all-dimensional constant agrees with §9.2; the substantive increment is its uniform pointwise recovery for the true nonzero-frequency factors, together with the full two-order dimensional remainder. DKN [arXiv:1701.09056v2](https://arxiv.org/abs/1701.09056) supplies the original unit-normal convention, directed geometry, conformal conjugation and Q5(1), not this quantitative cap theorem. The massive weak identity retains the $-\mu\int uv$ term omitted from the external v2 bare-gradient display. No theorem from arXiv:2606.29233v2 is imported.
+
+The exact approved author proof and the terminal SSHX audit/result are retained as byte-identical companions, with their hashes and original relative origins in the [input manifest](../calderon-nonzero-local-20261204/input-manifest.json). The author proof records a completed focused Codex CLI audit and in-memory symbolic checks; the terminal SSHX audit separately checks the exact final proof, signs, topology, every dimensional estimate, source pins and the flat logarithmic coefficient. Its verdict is **APPROVE for the uniform local theorem and qualitative physical-cap injectivity**. Those checks supplement the analytic proof; they do not constitute Lean or kernel verification. This publication pass used the Theory writing and ingest skills and convened no additional review or worker.
+
+This increment proves no matching global logarithmic or Gaussian statistical upper at nonzero measurement frequency. At fixed $s$, (11.4) only gives an extraction inequality with an additive $Cm/L(s)$ in dimension three or $Cm\eta_n(s)$ in higher dimensions. That bias persists as measured noise tends to zero. Sending $s\to0$ changes the off-diagonal continuation radii and constants. Nor does $K_{\mu,z}-K_{0,z}=O(m)$ on a fixed interval transfer small nonzero-frequency data to small harmonic data. For the fixed-loop strategy a bounded normally convergent complex Helmholtz product germ on a fixed disk, or another uniform coefficient-observability estimate, is additional input. Neither that full physical germ nor its matching global rates is part of this append; their separate independent review is outside this delivery. A real asymptotic or formal analytic symbol expansion supplies no substitute. The physical lower and Gaussian minimax obstructions 22.5–22.6 still apply to the singleton frequency set $J=\{\mu\}$. There is no claim of mathematical impossibility for the matching upper, uniform parameter control, dimension two, or unrestricted nonlinear finite-amplitude identification.
+
+## 追加锚（本行以下为增补区）

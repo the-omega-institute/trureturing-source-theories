@@ -1,0 +1,21 @@
+**Theorem 11.1 (Uniform signed physical normal-trace asymptotic).** Choose a fixed smaller patch $U\Subset A$ and a sufficiently small fixed $s_*>0$. For $x\in\overline U$, any physical unit tangent $e$ at $x$, and $0<s<s_*/\mathrm e$, put
+
+$$
+y_s=\cos(s/R)x+R\sin(s/R)e,\quad L(s)=\log(s_*/s),\quad
+\alpha(x)=\partial_{\rm in}z(x)=-\partial_\nu z(x).
+$$
+
+Choose $s_*$ so that all these geodesics stay in a fixed larger patch compactly inside $A$. Uniformly over the entire class (11.2),
+
+$$
+\begin{aligned}
+n=3:&\quad \left|K_{\mu,z}(x,y_s)-\frac{\alpha(x)}{8\pi}L(s)\right|\le Cm,\\
+n\ge4:&\quad \left|s^{n-3}K_{\mu,z}(x,y_s)-c_n\alpha(x)\right|\le Cm\eta_n(s),\\
+c_n=&\ \frac{\Gamma((n-3)/2)}{16\pi^{(n-1)/2}},\qquad
+\eta_4(s)=\frac{s}{s_*}L(s),\quad \eta_n(s)=\frac{s}{s_*}\ (n\ge5).
+\end{aligned}
+\tag{11.4}
+$$
+
+These recover the signed real trace: the physical coefficients are $\gamma\alpha/(8\pi)$ and $\gamma c_n\alpha$. Constants may depend on the fixed parameters and patches, and deteriorate near resonance; they are independent of $h$, higher Sobolev norms, angular bandwidth, $x,e,s$. This is a local linearized theorem, with no uniform parameter limit or finite-amplitude estimate. Sections 12–14 prove it with the exact Helmholtz factors, including supercritical nonresonant $\mu$.
+

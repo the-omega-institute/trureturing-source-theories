@@ -1,0 +1,41 @@
+**Proposition 12.2 (Actual two-order difference at every fixed nonresonant frequency).** If $R_\mu=(-\Delta_D-\mu)^{-1}$ and $G_\mu$ is its Green kernel, then
+
+$$
+\begin{gathered}
+|G_\mu(X,Y)|\le C_GG_0(X,Y),\qquad
+Q_\mu(X,x):=P_\mu(X,x)-P_0(X,x)
+=\mu\int_B G_\mu(X,Y)P_0(Y,x)\,dY,\\
+|Q_\mu(X,x)|\le C_Qd(X)|X-x|^{2-n},\quad C_Q=|\mu|C_GC_{\rm conv},\\
+|P_\mu(X,x)|\le[C_0+(2R)^2C_Q]d(X)|X-x|^{-n}.
+\end{gathered}
+\tag{12.3}
+$$
+
+*Proof.* For any fixed $T>0$ the exact spectral identity is
+
+$$
+R_\mu=\int_0^T e^{-t(-\Delta_D-\mu)}\,dt+R_\mu e^{-T(-\Delta_D-\mu)}.
+\tag{12.4}
+$$
+
+The absolute finite-time kernel is at most $e^{T\max(\mu,0)}G_0$. The second kernel $S_{\mu,T}$ is smooth on the closed ball squared and vanishes in either boundary variable, by its coefficients $e^{-T(\lambda_j-\mu)}/(\lambda_j-\mu)$. Hence $|S_{\mu,T}|\le M_{\mu,T}d(X)d(Y)$. The ball bound $G_0\ge c_{R,n}d(X)d(Y)$ gives $C_G=e^{T\max(\mu,0)}+M_{\mu,T}/c_{R,n}$. This uses no infinite-time heat integral for a noncoercive inverse.
+
+The resolvent identity gives $Q_\mu=\mu R_\mu P_0$, with the displayed positive sign. To estimate its convolution use
+
+$$
+\begin{aligned}
+P_0(Y,x)&\le Cd(Y)|Y-x|^{-n},\\
+G_0(X,Y)&\le C\min\{|X-Y|^{2-n},d(X)d(Y)|X-Y|^{-n}\},\\
+G_0(X,Y)&\le Cd(X)|X-Y|^{1-n}.
+\end{aligned}
+$$
+
+The last inequality follows from the preceding bounds and $d(Y)\le d(X)+|X-Y|$. Put $b=|X-x|$. The source ball $|Y-x|<b/2$ contributes at most $Cd(X)b^{-n}\int_0^{b/2}\rho\,d\rho$. In $|Y-X|<b/2$, use $d(Y)\le3b/2$, $P_0\le Cb^{1-n}$, and the last Green bound, giving the same $Cd(X)b^{2-n}$. The remaining scale-$b$ region has that bound. On $|Y-x|=\rho\ge2b$ the radial integral is bounded by $Cd(X)\int_{2b}^{2R}\rho^{1-n}d\rho\le Cd(X)b^{2-n}$; this region is empty if its lower endpoint exceeds the upper. Thus
+
+$$
+\int_BG_0(X,Y)P_0(Y,x)\,dY\le C_{\rm conv}d(X)|X-x|^{2-n}
+\tag{12.5}
+$$
+
+with no endpoint logarithm in any $n\ge3$. Approximation from smooth boundary data justifies the kernel identity using this integrable bound. Combining it with the Green comparison proves (12.3).
+

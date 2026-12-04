@@ -1,0 +1,28 @@
+{
+  "description": "Exact independently approved local physical nonzero-frequency Calderon cap theorem; no full physical complex germ or matching global upper is included.",
+  "classification": "repo-derived mathematical prose; not Lean verified",
+  "reviewed_proof_sha256": "708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17",
+  "review_verdict": "approve",
+  "review_scope": "Uniform local signed trace theorem and original physical-cap qualitative injectivity.",
+  "author_text_preserved": true,
+  "prior_volume_revision": "8431f951e46987fcb8ff7ab8841b6bb5e5bf441a",
+  "prior_volume_sha256": "4ff4efc7c9ef90e1b59fc531df8db98df2b34fc1c388a6d6cb4a39e5980456b3",
+  "append_sections": "11-17",
+  "inputs": {
+    "proof.txt": {
+      "original_relative_path": "../proof.txt",
+      "bytes": 26197,
+      "sha256": "708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17"
+    },
+    "independent/audit.txt": {
+      "original_relative_path": "../independent/consensus-rnd/sshx/0f9d03dd4a4e1ba3ee26bf5c/attempt-1/audit.txt",
+      "bytes": 14036,
+      "sha256": "8ca354d4e673a4e12f80bb73c59bc1b7de45f848a844e0701dd6296106ece341"
+    },
+    "independent/result.json": {
+      "original_relative_path": "../independent/consensus-rnd/sshx/0f9d03dd4a4e1ba3ee26bf5c/attempt-1/result.json",
+      "bytes": 6185,
+      "sha256": "0eaca26e9d9b3d3a7952c0f266f2c83f27fba8ffc3fde7a1ce915aab75a9bea6"
+    }
+  }
+}

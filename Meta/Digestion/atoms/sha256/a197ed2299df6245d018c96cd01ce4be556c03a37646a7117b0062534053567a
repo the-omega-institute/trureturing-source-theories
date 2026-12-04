@@ -1,0 +1,39 @@
+## 11. Nonzero measurement frequency: the signed physical diagonal
+
+This append extends the local normal-trace calculation to each fixed admissible genuinely nonzero measurement frequency. It leaves §§1–10, their atom IDs, and their zero-measurement-frequency global conclusions unchanged. The exact independently reviewed manuscript is [the companion proof](../calderon-nonzero-local-20261204/proof.txt); the [terminal SSHX audit](../calderon-nonzero-local-20261204/independent/audit.txt) and its [result envelope](../calderon-nonzero-local-20261204/independent/result.json) approve that manuscript's SHA-256 `708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17`. Numbered references (21.x), (22.x), and 19.5 retain the preceding volume and immutable revision identified at this volume's beginning. The companion's internal equation numbers refer to its own text.
+
+Keep the physical ball $B=B_R^n$, $Σ=\partial B$, physical Euclidean $dS$, and the actual fixed caps
+
+$$
+D=\{R\omega:\omega_n>3/4\},\quad N=\{R\omega:\omega_n<-3/4\},\quad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\quad A=\Sigma\setminus K.
+$$
+
+Retain the cutoffs of (21.3). Fix $n\ge3$, real $\lambda_0$, and $R$ satisfying exactly
+
+$$
+r=\frac4{n-2},\quad \kappa=r\lambda_0,\quad
+\lambda_1(-\Delta,B)>\max\{\lambda_0,-\kappa,0\}.
+\tag{11.1}
+$$
+
+Fix real $\mu\ne0$, $\mu\ne\lambda_0$, outside the Dirichlet spectrum of $-\Delta$ on this same ball. There is no restriction $\mu<\lambda_1$, and the radius is not shrunk to create one. The first frequency may have either sign or be zero. The unknown remains precisely
+
+$$
+h\in C_c^\infty(K^\circ;\mathbb R),\quad \int_\Sigma h\,dS=0,
+\quad m=\|h\|_{L^2(\Sigma,dS)},\quad
+(-\Delta+\kappa)z=0,\quad z|_\Sigma=h.
+\tag{11.2}
+$$
+
+Write $P_\mu$ for the actual Poisson kernel of $-\Delta-\mu$ relative to $dS$. The original physical linearization, separately for the scalar unit-normal and flux-density conventions at zero patch scale, is
+
+$$
+K_{\mu,z}(x,y)=\int_B z(X)P_\mu(X,x)P_\mu(X,y)\,dX,
+\qquad T_\mu h=\gamma K_{\mu,z}|_{D\times N},\qquad
+\gamma=r(\lambda_0-\mu)\ne0.
+\tag{11.3}
+$$
+
+This is (21.9)/(22.1), including the massive Green identity. In particular $\lambda_0=0$ gives $\gamma=-r\mu$. The interior multiplier is $z=E_\kappa h$, not a freely chosen potential.
+

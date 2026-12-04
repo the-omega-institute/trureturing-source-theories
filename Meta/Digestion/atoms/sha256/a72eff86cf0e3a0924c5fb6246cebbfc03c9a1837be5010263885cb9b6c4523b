@@ -1,0 +1,21 @@
+**Proposition 13.1 (Two-order product correction).** For nearby $x,y$ in a fixed patch compactly inside $A$, with $\sigma=|x-y|$ small and $L(\sigma)=\log(s_*/\sigma)$,
+
+$$
+\left|K_{\mu,z}(x,y)-K_{0,z}(x,y)\right|\le Cm\Phi_n(\sigma),\qquad
+\Phi_n(\sigma)=\begin{cases}
+1,&n=3,4,\\
+1+L(\sigma),&n=5,\\
+\sigma^{5-n},&n\ge6.
+\end{cases}
+\tag{13.1}
+$$
+
+*Proof.* Expand the product difference as $Q_{\mu,x}P_{0,y}+P_{0,x}Q_{\mu,y}+Q_{\mu,x}Q_{\mu,y}$. On the fixed collar, (12.1) and (12.3) reduce it to $Cm$ times
+
+$$
+J=\int_{\rm collar}\frac{d(X)^3}{|X-x|^{n-2}|X-y|^n}\,dX
+\tag{13.2}
+$$
+
+and its transpose. The squared difference is absorbed using the bounded diameter. On $|X-x|<\sigma/2$, $J\le C\sigma^{-n}\int_0^{\sigma/2}\rho^4d\rho\le C\sigma^{5-n}$. On $|X-y|<\sigma/2$, it is at most $C\sigma^{2-n}\int_0^{\sigma/2}\rho^2d\rho$ with the same order. The remaining scale-$\sigma$ region has that order. Far annuli give $C\int_\sigma^{r_0}\rho^{4-n}d\rho$. Outside the collar both sources are separated and Cauchy–Schwarz with $\|z\|_2\le Cm$ gives $O(m)$. These estimates yield (13.1). The only logarithmic borderline here is $n=5$; the $n=3$ frequency correction is bounded and cannot change the leading logarithmic coefficient.
+
