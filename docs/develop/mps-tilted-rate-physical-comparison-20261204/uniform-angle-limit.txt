@@ -1,0 +1,15 @@
+The same worst-case angle cannot be repaired by the exact count law alone
+
+The physical bounds in proof.txt and endpoint-h1.txt give 0<d(h):=1-kappa(h)^2<=D_* h^2 for all 0<h<=1, with D_*=18/390625. In particular
+  a_kappa=-log(1-d(h))/7 <= D_* h^2/[7(1-D_*)]
+           < (2/49375) h^2 <= E_pair(h).
+The strict rational comparison follows already from D_*<47/10^6.
+
+In one stationary block of length T, let N=floor(T/7), and let J be any count of informative seven-edge steps under their actual endpoint-dependent law, so 0<=J<=N almost surely. The only retained contraction factor per informative step in the uniform-angle argument is kappa^2, and the factor on other steps is one. Consequently each path has kappa^(2J)>=kappa^(2N). Thus any such count-weight sum, under any normalized law, has exponential rate at most a_kappa per original edge. This holds for the exact Markov marked transfer as well as for the binomial bound. In particular the unweighted-to-marked rate at the zero-floor end obtained from this squared count-angle weight cannot reach E_pair even with a hypothetical informative probability one. The argument permits rates using better local overlap factors, coherent information within marked steps, and the independent Fourier-analytic small-floor estimate.
+
+One can also locate the failure of the specific canonical envelope at a legitimate positive floor exponent. With p as in Section 39, v_2=p(1-d)/(1-pd) and s_2=D_Ber(v_2||p)/7. Since d>0 and 0<p<1, s_2>0. The bound log x<=x-1 gives
+  D_Ber(v_2||p) <= (v_2-p)^2/[p(1-p)]
+                 = p(1-p)d^2/(1-pd)^2.
+Using p(1-p)<=1/4 and D_*<47/10^6, this implies
+  s_2 <= D_*^2 h^4/[28(1-D_*)^2] < (2/49375) h^2 <= E_pair(h).
+The count-envelope shortfall occurs at some s inside the original target interval. Whether other estimates already cover that point is a separate comparison involving c_h.

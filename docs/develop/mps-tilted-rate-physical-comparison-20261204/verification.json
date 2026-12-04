@@ -1,0 +1,297 @@
+{
+  "status": "pass",
+  "method": "stdlib exact rational arithmetic; exhaustive 729 legal endpoint words; no floating point",
+  "checked_h_set": "0<h<1 (uniform symbolic inequalities; no angular sampling)",
+  "analytic_arguments_not_replaced_by_fixtures": [
+    "distinct-zero monodromy isolates directed parity",
+    "parity projection preserves actual full class spans",
+    "orientation-averaged vectors belong to the full spans",
+    "intersection removal and line distance bound the actual projector norm",
+    "canonical transfer deficit gives the full pair-rate lower bound"
+  ],
+  "input_pins": {
+    "theory_commit": "34b900aec76f4bb7ce3b52ea43657c10575ca253",
+    "theory_file": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS.md",
+    "theory_sha256": "6418941def6ddfd5e8e59be260ac418127cc2195cd38ee6beea17caa2ff59567",
+    "read_sections": [
+      1,
+      15,
+      17,
+      19,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "count_file": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-mps-intermediate-strict-tilt-20261204/count-resolved-envelope.txt",
+    "count_sha256": "33637ee51e1b042e891bb4240b0a8f159e76043761bf31e03e99d4edf4da1eba"
+  },
+  "constants": {
+    "p": "2099675017496/48944091796875",
+    "m_squared": "144990349/1113750000",
+    "D": "154/932080815",
+    "Dplane": "25/562448656",
+    "C2_upper_coefficient": "4199350034992/4147258968010555614431",
+    "E_pair_lower_coefficient": "2/49375",
+    "upper_rate_ratio": "103671453988865000/4147258968010555614431"
+  },
+  "parity_word_count": 21,
+  "norm_difference_coefficients_after_r4_h2": [
+    "35/54",
+    "0/1",
+    "7/216"
+  ],
+  "word_table": [
+    {
+      "extra_matrix_entry_pair": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "multiplicity": 5
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "multiplicity": 3
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "multiplicity": 3
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "multiplicity": 3
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "multiplicity": 3
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "multiplicity": 1
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "multiplicity": 1
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "multiplicity": 1
+    },
+    {
+      "extra_matrix_entry_pair": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "multiplicity": 1
+    }
+  ],
+  "checks": {
+    "requested_source_sections_present": true,
+    "canonical_probability_pin": true,
+    "covariance_((0, 0), (0, 0))": true,
+    "covariance_((0, 0), (0, 1))": true,
+    "covariance_((0, 0), (0, 2))": true,
+    "covariance_((0, 0), (1, 0))": true,
+    "covariance_((0, 0), (1, 1))": true,
+    "covariance_((0, 0), (1, 2))": true,
+    "covariance_((0, 0), (2, 0))": true,
+    "covariance_((0, 0), (2, 1))": true,
+    "covariance_((0, 0), (2, 2))": true,
+    "covariance_((0, 1), (0, 0))": true,
+    "covariance_((0, 1), (0, 1))": true,
+    "covariance_((0, 1), (0, 2))": true,
+    "covariance_((0, 1), (1, 0))": true,
+    "covariance_((0, 1), (1, 1))": true,
+    "covariance_((0, 1), (1, 2))": true,
+    "covariance_((0, 1), (2, 0))": true,
+    "covariance_((0, 1), (2, 1))": true,
+    "covariance_((0, 1), (2, 2))": true,
+    "covariance_((0, 2), (0, 0))": true,
+    "covariance_((0, 2), (0, 1))": true,
+    "covariance_((0, 2), (0, 2))": true,
+    "covariance_((0, 2), (1, 0))": true,
+    "covariance_((0, 2), (1, 1))": true,
+    "covariance_((0, 2), (1, 2))": true,
+    "covariance_((0, 2), (2, 0))": true,
+    "covariance_((0, 2), (2, 1))": true,
+    "covariance_((0, 2), (2, 2))": true,
+    "covariance_((1, 0), (0, 0))": true,
+    "covariance_((1, 0), (0, 1))": true,
+    "covariance_((1, 0), (0, 2))": true,
+    "covariance_((1, 0), (1, 0))": true,
+    "covariance_((1, 0), (1, 1))": true,
+    "covariance_((1, 0), (1, 2))": true,
+    "covariance_((1, 0), (2, 0))": true,
+    "covariance_((1, 0), (2, 1))": true,
+    "covariance_((1, 0), (2, 2))": true,
+    "covariance_((1, 1), (0, 0))": true,
+    "covariance_((1, 1), (0, 1))": true,
+    "covariance_((1, 1), (0, 2))": true,
+    "covariance_((1, 1), (1, 0))": true,
+    "covariance_((1, 1), (1, 1))": true,
+    "covariance_((1, 1), (1, 2))": true,
+    "covariance_((1, 1), (2, 0))": true,
+    "covariance_((1, 1), (2, 1))": true,
+    "covariance_((1, 1), (2, 2))": true,
+    "covariance_((1, 2), (0, 0))": true,
+    "covariance_((1, 2), (0, 1))": true,
+    "covariance_((1, 2), (0, 2))": true,
+    "covariance_((1, 2), (1, 0))": true,
+    "covariance_((1, 2), (1, 1))": true,
+    "covariance_((1, 2), (1, 2))": true,
+    "covariance_((1, 2), (2, 0))": true,
+    "covariance_((1, 2), (2, 1))": true,
+    "covariance_((1, 2), (2, 2))": true,
+    "covariance_((2, 0), (0, 0))": true,
+    "covariance_((2, 0), (0, 1))": true,
+    "covariance_((2, 0), (0, 2))": true,
+    "covariance_((2, 0), (1, 0))": true,
+    "covariance_((2, 0), (1, 1))": true,
+    "covariance_((2, 0), (1, 2))": true,
+    "covariance_((2, 0), (2, 0))": true,
+    "covariance_((2, 0), (2, 1))": true,
+    "covariance_((2, 0), (2, 2))": true,
+    "covariance_((2, 1), (0, 0))": true,
+    "covariance_((2, 1), (0, 1))": true,
+    "covariance_((2, 1), (0, 2))": true,
+    "covariance_((2, 1), (1, 0))": true,
+    "covariance_((2, 1), (1, 1))": true,
+    "covariance_((2, 1), (1, 2))": true,
+    "covariance_((2, 1), (2, 0))": true,
+    "covariance_((2, 1), (2, 1))": true,
+    "covariance_((2, 1), (2, 2))": true,
+    "covariance_((2, 2), (0, 0))": true,
+    "covariance_((2, 2), (0, 1))": true,
+    "covariance_((2, 2), (0, 2))": true,
+    "covariance_((2, 2), (1, 0))": true,
+    "covariance_((2, 2), (1, 1))": true,
+    "covariance_((2, 2), (1, 2))": true,
+    "covariance_((2, 2), (2, 0))": true,
+    "covariance_((2, 2), (2, 1))": true,
+    "covariance_((2, 2), (2, 2))": true,
+    "uniform_constant_above_amplitude": true,
+    "uniform_diagonal_offdiagonal_gap": true,
+    "two_extra_edges_(0, 0, 0, 0, 0, 1, 2, 0)": true,
+    "two_extra_edges_(0, 0, 0, 0, 1, 2, 0, 0)": true,
+    "two_extra_edges_(0, 0, 0, 1, 1, 1, 2, 0)": true,
+    "two_extra_edges_(0, 0, 0, 1, 2, 0, 0, 0)": true,
+    "two_extra_edges_(0, 0, 0, 1, 2, 2, 2, 0)": true,
+    "two_extra_edges_(0, 0, 1, 1, 1, 2, 0, 0)": true,
+    "two_extra_edges_(0, 0, 1, 2, 0, 0, 0, 0)": true,
+    "two_extra_edges_(0, 0, 1, 2, 2, 2, 0, 0)": true,
+    "two_extra_edges_(0, 1, 0, 1, 0, 1, 2, 0)": true,
+    "two_extra_edges_(0, 1, 0, 1, 2, 0, 1, 0)": true,
+    "two_extra_edges_(0, 1, 1, 1, 1, 1, 2, 0)": true,
+    "two_extra_edges_(0, 1, 1, 1, 2, 0, 0, 0)": true,
+    "two_extra_edges_(0, 1, 1, 1, 2, 2, 2, 0)": true,
+    "two_extra_edges_(0, 1, 2, 0, 0, 0, 0, 0)": true,
+    "two_extra_edges_(0, 1, 2, 0, 1, 0, 1, 0)": true,
+    "two_extra_edges_(0, 1, 2, 0, 2, 0, 2, 0)": true,
+    "two_extra_edges_(0, 1, 2, 1, 2, 1, 2, 0)": true,
+    "two_extra_edges_(0, 1, 2, 2, 2, 0, 0, 0)": true,
+    "two_extra_edges_(0, 1, 2, 2, 2, 2, 2, 0)": true,
+    "two_extra_edges_(0, 2, 0, 1, 2, 0, 2, 0)": true,
+    "two_extra_edges_(0, 2, 0, 2, 0, 1, 2, 0)": true,
+    "complete_21_word_table": true,
+    "three_categories_seven_each": true,
+    "u_norm_squared": true,
+    "v_norm_squared": true,
+    "u_v_orthogonal": true,
+    "witness_u_polynomial_identity": true,
+    "witness_sum_polynomial_identity": true,
+    "exact_norm_difference_polynomial": true,
+    "uniform_norm_difference_constant": true,
+    "C0_exact": true,
+    "A_increasing_for_all_closures": true,
+    "A0_exact": true,
+    "residual_norm_squared_lower": true,
+    "physical_k_bound_constant": true,
+    "plane_bound_constant": true,
+    "plane_bound_dominated": true,
+    "log_upper_bound_domain": true,
+    "physical_pair_lower_constant": true,
+    "count_rate_upper_constant": true,
+    "exact_ratio": true,
+    "strict_rate_ratio_below_one_over_40000": true
+  },
+  "proof_sha256": "9cb1e646204dfb46c81bdc4153e5c33294f23f011bc38b6b40aea25501302322",
+  "checker_sha256": "c1672b9cbb4d3c741571f9a51071613b4e221aa93f3331d6bbd4a07a25c07429",
+  "independent_review": false
+}

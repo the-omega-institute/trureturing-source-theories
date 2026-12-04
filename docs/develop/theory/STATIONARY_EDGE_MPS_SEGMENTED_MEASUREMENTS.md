@@ -2849,3 +2849,285 @@ The exact-rational verifier checks the section-36 probability, both witness-plan
 This is an analytic partial result for fixed contrast, with explicit finite-supply bounds and negligible boundary overhead only for $B=o(T)$. It uses no angular grid, inverse-Gram estimate, iid replacement, physical count measurement, separate endpoint normalization, or compressed-state denominator. It supplies no exhaustive literature priority claim. There is no claimed Lean verification, frozen declaration or official mathematical acceptance. Publication and repository checks are separate from these mathematical assertions.
 
 ## 追加锚（本行以下为增补区）
+
+## 41. Physical comparison of the count tilt and the pair rate
+
+This append follows §§37–40 at Theory dev `34b900aec76f4bb7ce3b52ea43657c10575ca253`. It resolves the physical comparison left open in Theorem 39.2, using exactly its full-class $p,\kappa,C_2$ and $E=E_{\rm pair}(h)$. Fix $0<h\le1$ independently of $T$. Both hypotheses retain their complete $O(2)$ frame classes; a single frame is shared across all genuinely independent stationary blocks under each hypothesis, and the two frame priors are independent arbitrary Borel probability measures, including atomic, singular, supply-dependent and continuous Haar priors. At $h=1$ the alternative orientation labels are pushed forward to their single physical circle. The original trace-one mixtures, endpoint masses, common $q$, positive eigenvalues and floor denominator of §37 are unchanged.
+
+Write $P=\mathbf1\mathbf1^T/3$, $Q=I-P$, $r=1/75$, $L=1+2r=77/75$, $a=24/25$ and $b=79/75$. The physical matrices and their one-orientation parametrization are
+
+$$
+\begin{aligned}
+ M(W,\delta)&=P+rQ+r(uv^T+\delta vu^T),\\
+ M_\delta^\epsilon(t)&=H+\beta_\delta S(t)+\epsilon\gamma_\delta J,\\
+ H&=P+rQ,\qquad \beta_\delta=\frac{r(1+\delta)}2,\qquad
+ \gamma_\delta=\frac{r(1-\delta)}2,\qquad \epsilon\in\{+1,-1\}.
+\end{aligned}
+$$
+
+Here $S(t)$ is symmetric traceless on $\mathbf1^\perp$, with eigenvalues $+1,-1$, and $J$ is a fixed orthogonal skew plane operator. Both have squared Frobenius norm two. The three diagonal entries of $S$ are $(2/3)\cos(t+\phi_k)$ with phases separated by $2\pi/3$; for distinct $i,j$ and remaining vertex $k$, $S_{ij}=S_{kk}$. Diagonal entries of $J$ vanish and its off-diagonal entries are $\pm1/\sqrt3$.
+
+**Lemma 41.1 (Directed parity preserves the actual interior spans).** For $0\le\delta<1$, in any fixed true seven-edge endpoint sector and on either full orientation circle, the orthogonal coordinate projection onto each specified vector of nine directed-edge count parities preserves the physical class span. It also preserves the sum of both orientation spans.
+
+*Proof.* The nine physical entry functions have the form
+
+$$
+ f_e(t)=c+q_\delta\cos(t+\phi_k),\qquad q_\delta=\frac{r(1+\delta)}3,
+ \qquad c\in\left\{\frac L3,\frac{1-r}3+\frac{\gamma_\delta}{\sqrt3},
+                              \frac{1-r}3-\frac{\gamma_\delta}{\sqrt3}\right\}.
+$$
+
+There is one of each constant at each phase. The constants at a phase are distinct because $\gamma_\delta>0$ and $r>\gamma_\delta/\sqrt3$. Each constant exceeds $q_\delta$: even the smallest exceeds $(1-r)/3-r/2>2r/3\ge q_\delta$. With $z=e^{it}$, the two simple nonzero roots of $f_e$ are
+
+$$
+ e^{-i\phi_k}\left[-\frac c{q_\delta}
+             \mathbin\pm\sqrt{\left(\frac c{q_\delta}\right)^2-1}\right].
+$$
+
+Different phases give different rotated negative rays. At one phase, distinct constants give disjoint roots, with one root inside and one outside the unit circle. All eighteen roots are therefore distinct. The common poles at zero and infinity do not prevent loops around these individual roots.
+
+For a legal physical coordinate with edge counts $n_e$, write $n_e=\eta_e+2m_e$. Up to its common stationary scalar, that coordinate is
+
+$$
+ \prod_e f_e^{n_e/2}=\left(\prod_e\sqrt{f_e}^{\,\eta_e}\right)
+                                    \prod_e f_e^{m_e}.
+$$
+
+A constant linear relation among these coordinates is analytic near the real circle. Continuation around a unique root of $f_e$ flips just its square root. Sign-character averaging over these continuations isolates each parity subrelation, which must vanish separately. Thus every parity projection preserves the annihilator of the class span, and by self-adjointness preserves the span itself. This argument applies separately on both orientation circles and hence to their sum; real spans follow by taking real parts. Normalized and unnormalized bridges have the same span because their scalar normalizations are everywhere nonzero. $\square$
+
+**Lemma 41.2 (Nearby actual span vectors after intersection removal).** In the true endpoint $(0,0)$ sector, let $\mathcal S_\delta$ be the full physical seven-edge span, including both orientation circles. For every $0<h<1$, there are $y_0\in\mathcal S_0\cap I^\perp$ and $y_h\in\mathcal S_h\cap I^\perp$, where $I=\mathcal S_0\cap\mathcal S_h$, satisfying
+
+$$
+ \|y_\delta\|^2\ge m_*^2=\frac{144990349}{1113750000},\qquad
+ \|y_h-y_0\|^2\le\frac{49}{72}r^4h^2.
+\tag{41.1}
+$$
+
+*Proof.* Select the directed parity with odd counts on $0\to1\to2\to0$ and even counts on every other edge. By Lemma 41.1, project the physical vector to that parity and multiply by $\sqrt3/\sqrt{B_\epsilon(t)}$, where $B_\epsilon(t)>0$ is the product of its three backbone entries. This is a scalar operation on a span vector only. Balance and length seven force $n=\eta+2m$ with $\sum m_e=2$, and $m$ consists of either two loops or an opposite directed pair. Every remaining coordinate is $M_eM_f$, allowing $e=f$.
+
+Average over the full angle circle and equally over both orientations to obtain $x_\delta\in\mathcal S_\delta$. These bounded averages belong to a finite-dimensional span. If $T_{ef}=\mathbb E_t S_eS_f$, then
+
+$$
+ (x_\delta)_{\rm word}=H_eH_f+\beta_\delta^2T_{ef}
+                                      +\gamma_\delta^2J_eJ_f.
+\tag{41.2}
+$$
+
+Both orientations cancel the terms linear in the skew sign. This establishes existence of vectors in a full class span; it does not replace either statistical prior. Here $T_{ef}=2/9$ for equal phases and $-1/9$ for different phases, and $J_eJ_f$ is zero if either edge is a loop. The complete rooted word enumeration is
+
+| Extra transition pair | Word count | $T_{ef}$ | $J_eJ_f$ |
+| --- | ---: | ---: | ---: |
+| $(0\to0),(0\to0)$ | 5 | $2/9$ | 0 |
+| $(1\to1),(1\to1)$ | 1 | $2/9$ | 0 |
+| $(2\to2),(2\to2)$ | 1 | $2/9$ | 0 |
+| $(0\to0),(1\to1)$ | 3 | $-1/9$ | 0 |
+| $(0\to0),(2\to2)$ | 3 | $-1/9$ | 0 |
+| $(1\to1),(2\to2)$ | 1 | $-1/9$ | 0 |
+| $(0\to1),(1\to0)$ | 3 | $2/9$ | $-1/3$ |
+| $(0\to2),(2\to0)$ | 3 | $2/9$ | $-1/3$ |
+| $(1\to2),(2\to1)$ | 1 | $2/9$ | $-1/3$ |
+
+Loop multiplicities count their placements at the visits to each vertex. An opposite pair touching the root has three rooted Euler words; the other pair has one. These exhaust the balanced two-edge possibilities, giving seven words in each of the three covariance/skew categories. Equation (41.2) gives exactly
+
+$$
+\begin{aligned}
+ \|x_h-x_0\|^2
+ &=7r^4h^2\left[\frac{(2+h)^2}{324}
+              +\frac{(2+h)^2}{1296}+\frac{(10-h)^2}{1296}\right]\\
+ &=r^4h^2\left(\frac{35}{54}+\frac{7h^2}{216}\right)
+ \le\frac{49}{72}r^4h^2.
+\end{aligned}
+\tag{41.3}
+$$
+
+Use the original directed-cycle witness plane $P_w=\operatorname{span}(u,v)$ of §§19, 35 and 36, with orthogonal witnesses of squared norms $S=11/5$, $V=20/3$. Its normal $(1-C_\delta)u-C_\delta v$, where
+
+$$
+ C_\delta=\frac13+\frac{r^2(1+\delta)^2}{6L^2},
+$$
+
+annihilates the full physical class span. The normals at zero and $h$ are independent, so their plane is orthogonal to $I$. From the loop profiles in (41.2),
+
+$$
+\begin{aligned}
+ \langle u,x_\delta\rangle&=L^2C_\delta,\qquad
+ \langle u+v,x_\delta\rangle=L^2,\\
+ \|\operatorname{Proj}_{P_w}x_\delta\|^2&=L^4A(C_\delta),\qquad
+ A(C)=\frac{C^2}{11/5}+\frac{(1-C)^2}{20/3}.
+\end{aligned}
+$$
+
+The minimum of $A$ is at $33/133<C_0=3953/11858$, and
+
+$$
+ A(C_\delta)\ge A(C_0)=\frac{103564535}{883847888},\qquad
+ L^4A(C_0)=m_*^2>\frac18.
+$$
+
+Set $y_\delta=(I_{\rm op}-\operatorname{Proj}_I)x_\delta$. Subtracting a vector in the common intersection leaves $y_\delta$ in its respective class span. The witness plane is orthogonal to $I$, so the norm lower bound survives, while orthogonal contraction and (41.3) bound the difference. $\square$
+
+**Theorem 41.3 (Strict physical comparison on the open contrast interval).** With the exact canonical constants of §39, for every fixed $0<h<1$,
+
+$$
+\begin{aligned}
+ \kappa(h)^2&\ge1-\frac{154}{932080815}h^2,\\
+ E_{\rm pair}(h)&\ge\frac{2}{49375}h^2,\\
+ 0<C_2(h)&\le\frac{4199350034992}{4147258968010555614431}h^2
+                   <\frac{E_{\rm pair}(h)}{40000}.
+\end{aligned}
+\tag{41.4}
+$$
+
+*Proof.* The distance of $y_h$ to the line through $y_0$ is at most $\|y_h-y_0\|$. If $c$ is their absolute line cosine, Lemma 41.2 yields
+
+$$
+ 1-c^2\le\frac{\|y_h-y_0\|^2}{\|y_h\|^2}
+       \le Dh^2,\qquad D=\frac{49r^4}{72m_*^2}=\frac{154}{932080815}.
+$$
+
+These are actual intersection-removed class vectors, so the canonical maximum $k(h)$, including its lower cutoff $1/2$, is at least this cosine. The witness plane was used only to keep their norms positive; no full-space angle is inferred from arbitrary projected images.
+
+The other local scheme must also be bounded because $\kappa=\min(k,k_{\rm plane})$. In its $(S,V)=(3,12)$ plane the exact source formula gives
+
+$$
+ 1-k_{\rm plane}^2\le
+ \frac{SV(C_h-C_0)^2}{n(C_0)n(C_h)},\qquad
+ n(C)=S(1-C)^2+VC^2\ge\frac{SV}{S+V}.
+$$
+
+Since $C_h-C_0=r^2h(2+h)/(6L^2)\le r^2h/(2L^2)$,
+
+$$
+ 1-k_{\rm plane}^2\le\frac{25r^4}{16L^4}h^2
+                  =\frac{25}{562448656}h^2<Dh^2.
+$$
+
+Thus $1-\kappa^2=\max(1-k^2,1-k_{\rm plane}^2)\le Dh^2$.
+
+For arbitrary null and alternative angles, the symmetric and skew parts are Frobenius orthogonal. The least squared matrix distance is $r^2h^2$ for equal orientations and $r^2(h^2-2h+2)\ge r^2h^2$ for opposite orientations on $0<h\le1$. Indeed the least symmetric contribution is $2(\beta_h-\beta_0)^2$, to which one adds $2(\gamma_h-\gamma_0)^2$ or $2(\gamma_h+\gamma_0)^2$. Source (15.5), $1-\rho(G(M,N))\ge a\|M-N\|_F^2/(8b)$, applied to the maximizing pair and $-\log(1-x)\ge x$, gives
+
+$$
+ E_{\rm pair}(h)\ge\frac{ar^2}{4b}h^2=\frac{2}{49375}h^2.
+\tag{41.5}
+$$
+
+Finally $0<pD<1$ and $-\log(1-x)\le x/(1-x)$ give
+
+$$
+ C_2\le-\frac17\log(1-pDh^2)
+       \le\frac{pD}{7(1-pD)}h^2
+       =\frac{4199350034992}{4147258968010555614431}h^2.
+$$
+
+The ratio of this coefficient to $2/49375$ is $103671453988865000/4147258968010555614431<1/40000$, since
+$4146858159554600000000<4147258968010555614431$.
+Strict positivity follows from $p>0$ and $0<\kappa<1$ at $h>0$. $\square$
+
+## 42. The separate symmetric physical endpoint
+
+**Theorem 42.1 (Endpoint without directed-span continuity).** At $h=1$, with the alternative orientation labels identified in their single physical image,
+
+$$
+ 1-\kappa(1)^2\le1458r^4=\frac{18}{390625},\qquad
+ 0<C_2(1)\le\frac{599907147856}{2124305340444886883}
+                         <\frac{E_{\rm pair}(1)}{100}.
+\tag{42.1}
+$$
+
+*Proof.* In the true $(0,0)$ seven-edge sector, project onto even counts of each loop and odd counts of each of the three undirected edges. Call this coarse coordinate projection $\Pi$. At $\delta=0$ it is a sum of invariant directed-parity projections. At $\delta=1$ the six effective entry functions are the three loops and the three undirected edges. At each of the three phases there is one diagonal and one off-diagonal constant, differing by $r$, both exceeding the cosine amplitude. Their twelve simple branch points are distinct by the rotated-ray argument of Lemma 41.1. The six independent monodromies prove that $\Pi$ preserves the alternative span. Directed parity at $h=1$ is not assumed.
+
+Balance makes the signed circulation of a closed word the same integer on each side of the triangle. Odd undirected counts force odd circulation, and length seven forces it to be $+1$ or $-1$, since absolute circulation at least three would need nine edges. Subtract the directed triangle with this sign. The remainder is exactly two units, each a doubled loop or an opposite directed pair.
+
+For each $\delta\in\{0,1\}$ write $B_{\delta,\sigma}(\epsilon,t)$ for the three-entry product of the directed backbone with circulation sign $\sigma$. Transposition reverses $\epsilon$ and exchanges the two products. The positive scalar
+
+$$
+ A_\delta(t)=\frac{\sqrt{B_{\delta,+}(\epsilon,t)}
+                        +\sqrt{B_{\delta,-}(\epsilon,t)}}2
+$$
+
+is independent of $\epsilon$. Project the physical vector with $\Pi$, multiply by $\sqrt3/A_\delta(t)$ and average over both orientations and the full angle circle, obtaining $x_\delta$ in the actual full class span. For either backbone sign the orientation average of its square root divided by $A_\delta$ is exactly one. The residual factors are independent of $\epsilon$, so both signs cancel their backbone inside this same coarse projection. The scalars are bounded and nonzero; duplicate labels at $\delta=1$ merely average the same physical vector.
+
+For a loop the residual factor is $g_\delta=H_e+\beta_\delta S_e(t)$. For an opposite pair it is $\sqrt{g_\delta^2-\gamma_\delta^2J_e^2}$. These factors are at most $b/3=79/225$, and $g_\delta\ge a/3=8/25$. At the null, rationalization bounds the opposite-pair factor's deficit from $g_0$ by $r^2/(12g_0)\le25r^2/96$. Replacing two such factors by their symmetric counterparts costs at most $2(79/225)(25/96)r^2$. The difference of the angle-averaged pure symmetric products at one and zero is $(3r^2/4)\mathbb E S_eS_f$, of absolute value at most $r^2/6$. Hence each coordinate difference obeys
+
+$$
+ |(x_1-x_0)_{\rm word}|\le
+ \left(\frac16+2\frac{79}{225}\frac{25}{96}\right)r^2
+ =\frac{151}{432}r^2<\frac{r^2}{2}.
+$$
+
+There are at most $3^6=729$ legal words, so $\|x_1-x_0\|^2\le729r^4/4$. The source cycle witness plane lies inside $\Pi$. Its two normals at zero and one are independent and orthogonal to the respective full spans, so the plane is orthogonal to their full intersection. On its extra-loop profiles the backbone cancellation is exact and the identities of Lemma 41.2 still hold. Thus the intersection-removed vectors have squared norms at least $m_*^2>1/8$. The same line-distance argument yields $1-k(1)^2\le1458r^4$. The separate plane coefficient $25/562448656$ is smaller than $1458r^4$, proving the claimed bound for $\kappa$ as well.
+
+Put $D_1=1458r^4$. Equation (41.5) remains valid at one. Therefore
+
+$$
+ C_2(1)\le\frac{pD_1}{7(1-pD_1)}
+ =\frac{599907147856}{2124305340444886883}<\frac{2}{49375\cdot100}
+ \le\frac{E_{\rm pair}(1)}{100}.
+$$
+
+For an elementary rational check, $p<43/1000$ and $D_1<47/10^6$ imply that the middle expression is less than $2021/[7(10^9-2021)]<2/(49375\cdot100)$. $\square$
+
+## 43. Exact count weighting with one global worst angle
+
+**Proposition 43.1 (Normalized exact count laws cannot repair this scalar weight).** For every fixed $0<h\le1$, set $\Delta(h)=1-\kappa(h)^2$ and $D_*=18/390625$. Then
+
+$$
+ 0<\Delta(h)\le D_*h^2,\qquad
+ a_\kappa\le\frac{D_*h^2}{7(1-D_*)}
+           <\frac{2}{49375}h^2\le E_{\rm pair}(h).
+\tag{43.1}
+$$
+
+In one stationary block of length $T$, let $N=\lfloor T/7\rfloor$ and let $J$ be any informative-step count with $0\le J\le N$, under any normalized probability law. In particular this may be the actual endpoint-dependent marked-path law, or its normalized integral under either physical prior. If the only retained overlap factor per informative step is the single full-class $\kappa^2$, then its scalar count-weight average $Q_T=\mathbb E[\kappa^{2J}]$ satisfies
+
+$$
+ \kappa^{2N}\le Q_T\le1,\qquad
+ 0\le-\frac1T\log Q_T\le-\frac{2N}{T}\log\kappa
+                                      \le a_\kappa<E_{\rm pair}(h).
+\tag{43.2}
+$$
+
+*Proof.* The interior constant in (41.4) is smaller than $D_*$, while (42.1) gives exactly $D_*$ at the endpoint. Apply $-\log(1-x)\le x/(1-x)$ and use $\Delta\le D_*h^2$, $h\le1$. The strict rational comparison is $D_*/[7(1-D_*)]=18/2734249<2/49375$. Pointwise, $0<\kappa<1$ and $J\le N$ imply $\kappa^{2J}\ge\kappa^{2N}$. Averaging under a normalized law proves (43.2), without independence of steps or a binomial approximation. $\square$
+
+Thus the exponential rate of this squared count-angle weight is too small even if every step is informative. Using the exact Markov count law while retaining that same single worst angle cannot reach $E_{\rm pair}$ at the zero-floor end of this scalar argument. This statement concerns $Q_T$, not a lower bound on the physical $F$, $K$ or statistical risk. It permits improvements using more precise local overlap factors or coherent information in marked steps; it also leaves the separate Fourier-analytic small-floor bound intact. No unnormalized endpoint mass is inserted into $Q_T$, and no physical state or prior has been replaced.
+
+**Proposition 43.2 (The specific canonical failure lies in the target interval).** With exactly the §39 envelope, define
+
+$$
+ v_2=\frac{p(1-\Delta)}{1-p\Delta},\qquad
+ s_2=\frac17D_{\rm Ber}(v_2\|p).
+$$
+
+For every fixed $0<h\le1$,
+
+$$
+ 0<s_2\le\frac{D_*^2h^4}{28(1-D_*)^2}
+          <\frac{2}{49375}h^2\le E_{\rm pair}(h),\qquad
+ \mathcal L(s_2)-s_2=C_2(h)<E_{\rm pair}(h).
+\tag{43.3}
+$$
+
+*Proof.* Since $0<\Delta<1$ and $0<p<1$, $0<v_2<p$, so strict positivity of Bernoulli relative entropy gives $s_2>0$. Applying $\log x\le x-1$ to its two terms yields
+
+$$
+ D_{\rm Ber}(v_2\|p)\le\frac{(v_2-p)^2}{p(1-p)}
+              =\frac{p(1-p)\Delta^2}{(1-p\Delta)^2}.
+$$
+
+Use $p(1-p)\le1/4$, $\Delta\le D_*h^2$, $1-p\Delta\ge1-D_*$ and $h^4\le h^2$. The strict rational comparison is $D_*^2/[28(1-D_*)^2]=81/1068016799143<2/49375$. The entropy completion in Theorem 39.2 gives the equality in (43.3), and Theorems 41.3 and 42.1 give the final strict inequality. $\square$
+
+This is the particular canonical binomial-envelope minimizer, not a minimizer asserted for the exact marked law. In the open interval its shortfall exceeds $(39999/40000)E_{\rm pair}$, and at the symmetric endpoint it exceeds $(99/100)E_{\rm pair}$. Its location in $(0,E_{\rm pair})$ does not locate it in the residual band left by the separate estimates of §15; no comparison to $c_h$ has been proved here. The full-class constants need not be optimal for restricted prior supports. No lower bound on the original physical floor or error, attained minimax rate, minimax equality, or impossibility of a more informative marked-transfer method follows. Existing endpoint bounds remain available. All prior-uniform floor estimates inherited from §§37–39 keep their stated finite-supply overhead, which is negligible only for $B=o(T)$; the present geometry comparison does not remove that overhead.
+
+## 44. Sources and exact review scope for the physical comparison
+
+The physical model, original spectra and endpoint weights, witness identities, canonical $p,\kappa$ and Perron deficit are reused from §§1, 15, 17, 19 and 35–40 at Theory dev `34b900aec76f4bb7ce3b52ea43657c10575ca253`. The new analytic contribution is the parity-invariant actual-span construction, its quantitative angle lower bound and strict physical comparison, with a separate undirected-parity proof at $h=1$. The comparison and normalized count-law consequence are author derivations; no exhaustive literature search or priority claim is supplied.
+
+The [open-interval author proof](../mps-tilted-rate-physical-comparison-20261204/proof.txt), [separate symmetric endpoint](../mps-tilted-rate-physical-comparison-20261204/endpoint-h1.txt), and [independent Codex audit](../mps-tilted-rate-physical-comparison-20261204/independent/audit.txt) are retained. That audit directly read the pinned canonical source and approves the exact constants on $0<h<1$ and at $h=1$, both monodromy arguments, the two-backbone cancellation, actual intersection removal, the separate local plane scheme and pair-rate lower bound. It did not review the later short addendum. The author proof's contemporaneous statement that it had no independent review predates this audit.
+
+The [author exact verifier](../mps-tilted-rate-physical-comparison-20261204/verify.py) was actually replayed and passed 127 checks; the [independent exact checker](../mps-tilted-rate-physical-comparison-20261204/independent/independent_check.py), importing no author code, was actually replayed and passed 30 grouped checks. Their [author results](../mps-tilted-rate-physical-comparison-20261204/verification.json) and [independent results](../mps-tilted-rate-physical-comparison-20261204/independent/independent-results.json) retain input hashes and rational constants. They exhaust the 729 rooted seven-edge words, find the 21-word interior sector and 168-word coarse endpoint sector, reconstruct all 36 witness planes across nine endpoint sectors, and check the norm identities, canonical probability and strict rational rate comparisons. Enumeration corroborates these calculations; it does not replace the continuum monodromy, span, averaging or projector proofs.
+
+The [uniform-angle addendum](../mps-tilted-rate-physical-comparison-20261204/uniform-angle-limit.txt) has a separate [delivery-owner analytic audit](../mps-tilted-rate-physical-comparison-20261204/addendum-audit.txt), checking the normalized exact-count-law inequality, KL bound and strict location $s_2\in(0,E)$. Its [separate exact checker](../mps-tilted-rate-physical-comparison-20261204/check-addendum.py) was run successfully with eleven rational checks, retaining [results and input hashes](../mps-tilted-rate-physical-comparison-20261204/addendum-check-results.json). This additional review is by the delivery owner, not an additional independent agent or an extension attributed to the earlier reviewer. The original independent audit's absence of a general marked-transfer obstruction is consistent with the narrower obstruction in Proposition 43.1, which fixes the one global scalar angle.
+
+This source publication claims analytic partial results and the limited certificate obstruction above. It claims no Lean/kernel verification, frozen declaration, official mathematical acceptance or attained statistical rate. Repository acceptance checks are distinct from mathematical verification. Statistical priors are never replaced by the auxiliary angle averages used only to produce span vectors.
+
+## 追加锚（本行以下为增补区）

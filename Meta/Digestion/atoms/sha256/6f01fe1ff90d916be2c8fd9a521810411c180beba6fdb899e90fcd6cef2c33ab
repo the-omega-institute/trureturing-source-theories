@@ -1,0 +1,31 @@
+**Lemma 41.2 (Nearby actual span vectors after intersection removal).** In the true endpoint $(0,0)$ sector, let $\mathcal S_\delta$ be the full physical seven-edge span, including both orientation circles. For every $0<h<1$, there are $y_0\in\mathcal S_0\cap I^\perp$ and $y_h\in\mathcal S_h\cap I^\perp$, where $I=\mathcal S_0\cap\mathcal S_h$, satisfying
+
+$$
+ \|y_\delta\|^2\ge m_*^2=\frac{144990349}{1113750000},\qquad
+ \|y_h-y_0\|^2\le\frac{49}{72}r^4h^2.
+\tag{41.1}
+$$
+
+*Proof.* Select the directed parity with odd counts on $0\to1\to2\to0$ and even counts on every other edge. By Lemma 41.1, project the physical vector to that parity and multiply by $\sqrt3/\sqrt{B_\epsilon(t)}$, where $B_\epsilon(t)>0$ is the product of its three backbone entries. This is a scalar operation on a span vector only. Balance and length seven force $n=\eta+2m$ with $\sum m_e=2$, and $m$ consists of either two loops or an opposite directed pair. Every remaining coordinate is $M_eM_f$, allowing $e=f$.
+
+Average over the full angle circle and equally over both orientations to obtain $x_\delta\in\mathcal S_\delta$. These bounded averages belong to a finite-dimensional span. If $T_{ef}=\mathbb E_t S_eS_f$, then
+
+$$
+ (x_\delta)_{\rm word}=H_eH_f+\beta_\delta^2T_{ef}
+                                      +\gamma_\delta^2J_eJ_f.
+\tag{41.2}
+$$
+
+Both orientations cancel the terms linear in the skew sign. This establishes existence of vectors in a full class span; it does not replace either statistical prior. Here $T_{ef}=2/9$ for equal phases and $-1/9$ for different phases, and $J_eJ_f$ is zero if either edge is a loop. The complete rooted word enumeration is
+
+| Extra transition pair | Word count | $T_{ef}$ | $J_eJ_f$ |
+| --- | ---: | ---: | ---: |
+| $(0\to0),(0\to0)$ | 5 | $2/9$ | 0 |
+| $(1\to1),(1\to1)$ | 1 | $2/9$ | 0 |
+| $(2\to2),(2\to2)$ | 1 | $2/9$ | 0 |
+| $(0\to0),(1\to1)$ | 3 | $-1/9$ | 0 |
+| $(0\to0),(2\to2)$ | 3 | $-1/9$ | 0 |
+| $(1\to1),(2\to2)$ | 1 | $-1/9$ | 0 |
+| $(0\to1),(1\to0)$ | 3 | $2/9$ | $-1/3$ |
+| $(0\to2),(2\to0)$ | 3 | $2/9$ | $-1/3$ |
+| $(1\to2),(2\to1)$ | 1 | $2/9$ | $-1/3$ |

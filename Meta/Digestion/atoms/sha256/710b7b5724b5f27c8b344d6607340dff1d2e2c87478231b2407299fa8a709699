@@ -1,0 +1,27 @@
+**Proposition 43.2 (The specific canonical failure lies in the target interval).** With exactly the §39 envelope, define
+
+$$
+ v_2=\frac{p(1-\Delta)}{1-p\Delta},\qquad
+ s_2=\frac17D_{\rm Ber}(v_2\|p).
+$$
+
+For every fixed $0<h\le1$,
+
+$$
+ 0<s_2\le\frac{D_*^2h^4}{28(1-D_*)^2}
+          <\frac{2}{49375}h^2\le E_{\rm pair}(h),\qquad
+ \mathcal L(s_2)-s_2=C_2(h)<E_{\rm pair}(h).
+\tag{43.3}
+$$
+
+*Proof.* Since $0<\Delta<1$ and $0<p<1$, $0<v_2<p$, so strict positivity of Bernoulli relative entropy gives $s_2>0$. Applying $\log x\le x-1$ to its two terms yields
+
+$$
+ D_{\rm Ber}(v_2\|p)\le\frac{(v_2-p)^2}{p(1-p)}
+              =\frac{p(1-p)\Delta^2}{(1-p\Delta)^2}.
+$$
+
+Use $p(1-p)\le1/4$, $\Delta\le D_*h^2$, $1-p\Delta\ge1-D_*$ and $h^4\le h^2$. The strict rational comparison is $D_*^2/[28(1-D_*)^2]=81/1068016799143<2/49375$. The entropy completion in Theorem 39.2 gives the equality in (43.3), and Theorems 41.3 and 42.1 give the final strict inequality. $\square$
+
+This is the particular canonical binomial-envelope minimizer, not a minimizer asserted for the exact marked law. In the open interval its shortfall exceeds $(39999/40000)E_{\rm pair}$, and at the symmetric endpoint it exceeds $(99/100)E_{\rm pair}$. Its location in $(0,E_{\rm pair})$ does not locate it in the residual band left by the separate estimates of §15; no comparison to $c_h$ has been proved here. The full-class constants need not be optimal for restricted prior supports. No lower bound on the original physical floor or error, attained minimax rate, minimax equality, or impossibility of a more informative marked-transfer method follows. Existing endpoint bounds remain available. All prior-uniform floor estimates inherited from §§37–39 keep their stated finite-supply overhead, which is negligible only for $B=o(T)$; the present geometry comparison does not remove that overhead.
+
