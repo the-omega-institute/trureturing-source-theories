@@ -1,0 +1,379 @@
+### 62.1. Exact rational replay
+
+All admissions use fractions. Floating point occurs only when displaying bounds after acceptance. Standard Python 3.12 suffices.
+
+The replay accepted 493 spectrum cells and 6348 coherence cells in the spectra that required coherence subdivision.
+
+```python
+"""Exact continuum certificate for the signed Wu cubic CAR deficit.
+
+Python >=3.12; standard library only. No network, subprocess, or file writes.
+All admission comparisons are rational. Floats occur only in JSON displays.
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+from math import isqrt
+import json
+import sys
+
+assert sys.version_info >= (3, 12)
+Q0, Q1 = Q(683, 10000), Q(1373, 20000)
+SC = Q(23, 1000)
+TARGET = Q(1, 10_000_000)
+FLOOR = Q(11, 100_000_000)
+THETA, GAMMA = Q(71, 156), Q(9, 4*4097)
+LAMBDA = Q(1056, 273)
+CEXP = Q(27254048792, 10**12)
+TILT = Q(26, 25)
+SCALE = 10**12
+V_CUTS = [Q(0), Q(94,100), Q(97,100), Q(975,1000),
+          Q(98,100), Q(985,1000), Q(99,100), Q(993,1000), Q(995,1000), Q(997,1000), Q(1)]
+
+
+def sqrt_up(v):
+    """Least multiple of 10^-12 whose square is >= v."""
+    assert v >= 0
+    n = isqrt(v.numerator*SCALE*SCALE//v.denominator)
+    if n*n*v.denominator < v.numerator*SCALE*SCALE:
+        n += 1
+    ans = Q(n,SCALE)
+    assert ans*ans >= v
+    assert n == 0 or Q(n-1,SCALE)**2 < v
+    return ans
+
+
+def hellinger_tile(a,b,l,r):
+    """Lower bound for weighted measured-recovery Hellinger on a closed tile.
+
+    Uses (p-q)^2/(p+q+2 sqrt(pq)), with factored homogeneous
+    complementary terms. All denominators are bounded ABOVE.
+    """
+    g = min(l*l*(1-l)**2, r*r*(1-r)**2)
+    # Row 0, outcome 0: both probabilities increase in s, decrease in v.
+    p, q = 1-(1-b)*l, 1-(1-b)*l*(2-l)
+    d0 = p+q+2*sqrt_up(p*q)
+    # Row 1, outcome 1: both probabilities decrease in s and v.
+    p, q = 1-a*l, 1-a*l*(2-l)
+    d1 = p+q+2*sqrt_up(p*q)
+    # The two other terms combine exactly as
+    # 2 s(1-s) v(1-v)^2 / (1+sqrt(2-v))^2.
+    h = min(l*(1-l)**2, r*(1-r)**2)
+    d2 = (1+sqrt_up(2-l))**2
+    return (a*(1-a)**2*g/d0 + a*a*(1-a)*g/d1
+            +2*a*(1-a)*h/d2)
+
+
+def log_series(v):
+    assert 1 <= v <= 2
+    z = (v-1)/(v+1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2*power/(2*j+1)
+        power *= z2
+    return lo, lo+2*power/(33*(1-z2))
+
+
+L2, U2 = log_series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = log_series(v)
+    if k >= 0:
+        return lo+k*L2, hi+k*U2
+    return lo+k*U2, hi+k*L2
+
+
+AL, AU = Q(255,1456)/U2, Q(255,1456)/L2
+CL = 1-AU/GAMMA*logs(Q(4097,4096))[1]
+
+
+@lru_cache(maxsize=512)
+def cube_up(v):
+    assert 0 <= v <= 1
+    lo, hi = 0, SCALE
+    while lo < hi:
+        m = (lo+hi)//2
+        if m**3*v.denominator >= v.numerator*SCALE**3:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo,SCALE)
+    assert ans**3 >= v
+    assert lo == 0 or Q(lo-1,SCALE)**3 < v
+    return ans
+
+
+@lru_cache(maxsize=512)
+def entropy_lower(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[1]-(1-s)*logs(1-s)[1]
+
+
+def entropy_upper(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[0]-(1-s)*logs(1-s)[0]
+
+
+def alpha_lower_times(value):
+    return (AL if value >= 0 else AU)*value
+
+
+def alpha_upper_times(value):
+    return (AU if value >= 0 else AL)*value
+
+
+def scalar_obstruction():
+    """Exact scalar witness, not a claimed realizing physical density."""
+    s,v=Q(603,500000),Q(979,1000)
+    u=s*(1-s)*v
+    xi=(Q0-s)/(1-2*s)
+    xu,yu=cube_up(s),cube_up(1-s)
+    xl,yl=max(Q(0),xu-Q(1,SCALE)),max(Q(0),yu-Q(1,SCALE))
+    assert xl**3 <= s <= xu**3 and yl**3 <= 1-s <= yu**3
+    def mix(x,y):
+        return ((x*x+(y*y-x*x)*xi)*(y-(y-x)*xi),
+                (x+(y-x)*xi)*(y*y-(y*y-x*x)*xi))
+    m1l,m2l=mix(xl,yl)
+    m1u,m2u=mix(xu,yu)
+    cu=1-AL/GAMMA*logs(Q(4097,4096))[0]
+    cold_lo=GAMMA*(CL-LAMBDA*Q0+256*(Q0-m1u)+16*(Q0-m2u))
+    cold_hi=GAMMA*(cu-LAMBDA*Q0+256*(Q0-m1l)+16*(Q0-m2l))
+    ilo=entropy_lower(s)-s*entropy_upper(u/s)-(1-s)*entropy_upper(u/(1-s))
+    ihi=entropy_upper(s)-s*entropy_lower(u/s)-(1-s)*entropy_lower(u/(1-s))
+    bare_lo=cold_lo+2*THETA*u+alpha_lower_times(ilo)
+    bare_hi=cold_hi+2*THETA*u+alpha_upper_times(ihi)
+    old=s*(1-s)*v*v*(1-v)*(1-v)
+    old_lo,old_hi=bare_lo+AL*old,bare_hi+AU*old
+    new_lo=bare_lo+AL*max(old,hellinger_tile(s,s,v,v),kl_tile(s,s,v,v))
+    assert bare_lo <= bare_hi
+    def h_upper(p,q):
+        def term(x,y):
+            root_floor = max(Q(0),sqrt_up(x*y)-Q(1,SCALE))
+            return (x-y)**2/(x+y+2*root_floor)
+        return term(p,q)+term(1-p,1-q)
+    w=1-v
+    hh=s*h_upper(s+(1-s)*w,s+(1-s)*w*w)+(1-s)*h_upper(s-s*w,s-s*w*w)
+    without_kl_hi=bare_hi+AU*max(old,hh)
+    assert old_lo <= old_hi < -Q(1,1_000_000)
+    assert without_kl_hi < -Q(1,1_000_000)
+    assert new_lo > Q(5,1_000_000)
+    return s,v,old_lo,old_hi,new_lo,without_kl_hi
+
+
+def cold_cell(a,b):
+    """Signed cold nonentropy part, uniformly on [a,b] x [Q0,Q1]."""
+    x,y = cube_up(b),cube_up(1-a)
+    assert 0 <= x < y <= 1
+    A,B = y*y-x*x,y-x
+    def f1(v): return (x*x+A*v)*(y-B*v)
+    def f2(v): return (x+B*v)*(y*y-A*v)
+    def d1(v): return A*y-B*x*x-2*A*B*v
+    def d2(v): return B*y*y-A*x-2*A*B*v
+    v0,v1 = (Q0-a)/(1-2*a),(Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 < 1
+    assert d1(v1)>0 and d2(v1)>0
+    derivative = -LAMBDA+272-(256*d1(v0)+16*d2(v0))/(1-2*a)
+    assert derivative > 0
+    bound = GAMMA*(CL-LAMBDA*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    return bound,derivative
+
+
+def dual_correction_lower(a):
+    """Increasing, analytically cancelled tilted entropy-dual correction."""
+    d = CEXP*TILT+(1-CEXP*TILT)*a
+    e = 1-(1-1/TILT)*a
+    f = -a*logs(d)[1]-(1-a)*logs(e)[1]
+    assert f >= 0
+    return AL*f
+
+
+def kl_tile(a,b,l,r):
+    # Joint monotonicity of d(p||q) along each ordered coordinate.
+    p0, q0 = 1-(1-a)*r, 1-(1-b)*l*(2-l)
+    p1, q1 = b*r, a*l*(2-l)
+    def lower(p,q):
+        return p*logs(p/q)[0]+(1-p)*logs((1-p)/(1-q))[0]
+    row0 = lower(p0,q0) if 0<q0<p0<1 else Q(0)
+    row1 = lower(p1,q1) if 0<p1<q1<1 else Q(0)
+    return a*max(Q(0),row0)+(1-b)*max(Q(0),row1)
+
+
+def recovery_correction_lower(a,b,l,r):
+    """Uniform lower bound for the full entropy/warm cost on a v-cell.
+
+    Two entropy tangents give a function affine in v and concave in s.
+    Its four corners suffice. The extra recovery term is bounded below
+    on the whole cell, not merely evaluated at its corners.
+    """
+    assert 0 < a < b <= SC and 0 <= l < r <= 1
+    m = (a+b)/2
+    anchor = min(r,max(l,Q(994,1000)))
+    assert 0 < anchor < 1
+    p1,p2 = (1-m)*anchor,m*anchor
+    z,w = p1/(1-p1),p2/(1-p2)
+    lz = logs(z*w)[0]
+    L1,L2v = logs(1+z)[1],logs(1+w)[1]
+    # A = 2 theta + alpha log(z*w) >= -4. Then the tangent
+    # function has second s-derivative <= -alpha/[s(1-s)]+8 < 0.
+    assert 2*THETA+alpha_lower_times(lz) >= -4
+    assert AL > Q(1,4) and SC*(1-SC) < Q(1,32)
+    corners=[]
+    for s in (a,b):
+        for v in (l,r):
+            u=s*(1-s)*v
+            expr=entropy_lower(s)-s*L1-(1-s)*L2v+u*lz
+            corners.append(2*THETA*u+alpha_lower_times(expr))
+    g=min(l*l*(1-l)*(1-l),r*r*(1-r)*(1-r))
+    recovery=AL*max(a*(1-a)*g,hellinger_tile(a,b,l,r),kl_tile(a,b,l,r))
+    return min(corners)+recovery,recovery
+
+
+def coherence_cover(a,b,cold):
+    """Certify all v, bisecting only unresolved closed coherence tiles."""
+    todo=[(l,r,0) for l,r in zip(V_CUTS,V_CUTS[1:])]
+    # Visit the difficult region first, to reject overly wide s cells promptly.
+    todo.sort(key=lambda x: -abs((x[0]+x[1])/2-Q(994,1000)))
+    accepted=[]
+    tested=0
+    while todo:
+        l,r,depth=todo.pop()
+        tested+=1
+        correction,_=recovery_correction_lower(a,b,l,r)
+        value=cold+correction
+        if value>FLOOR:
+            accepted.append((l,r,value,depth))
+        elif depth<4:
+            m=(l+r)/2
+            todo.extend([(m,r,depth+1),(l,m,depth+1)])
+        else:
+            return None,tested
+    accepted.sort()
+    end=Q(0)
+    for l,r,_,_ in accepted:
+        assert l==end
+        end=r
+    assert end==1 and sum((r-l for l,r,_,_ in accepted),Q(0))==1
+    return (min(x[2] for x in accepted),len(accepted),
+            max(x[3] for x in accepted)),tested
+
+
+def main():
+    assert CEXP.numerator**765 * 2**3976 > CEXP.denominator**765
+    assert 2*THETA/Q(255,1456) == Q(3976,765)
+    assert 4095-12*Q(255,1456)/GAMMA == 272-LAMBDA
+    assert 0<CEXP*TILT<1 and 1<TILT
+    assert CEXP*TILT+(1-CEXP*TILT)*SC < Q(1,16)
+    assert L2>Q(1,2)
+    assert FLOOR>TARGET
+    assert Q0< Q1 and SC<Q0
+    stack=[(Q(0),SC,0)]
+    endpoint,total=Q(0),Q(0)
+    leaves,tested,recovery_leaves,v_cells,maxdepth=0,0,0,0,0
+    v_tested,v_maxdepth=0,0
+    minimum=None
+    min_derivative=None
+    minimum_raw=None
+    recovery_s_left,recovery_s_right=None,None
+    while stack:
+        a,b,depth=stack.pop()
+        tested+=1
+        cold,derivative=cold_cell(a,b)
+        raw=cold+dual_correction_lower(a)
+        mode='tilted_dual'
+        bound=raw
+        count=0
+        if bound<=FLOOR and a>0 and depth>=14:
+            cover,nt=coherence_cover(a,b,cold)
+            v_tested+=nt
+            if cover is not None:
+                value,count,vd=cover
+                bound=max(raw,value)
+                v_maxdepth=max(v_maxdepth,vd)
+                mode='relative_entropy_and_hellinger'
+        if bound<=FLOOR:
+            assert depth<32,(str(a),str(b),str(bound))
+            m=(a+b)/2
+            stack.append((m,b,depth+1))
+            stack.append((a,m,depth+1))
+            continue
+        assert a==endpoint
+        endpoint=b
+        total+=b-a
+        leaves+=1
+        maxdepth=max(maxdepth,depth)
+        min_derivative=derivative if min_derivative is None else min(min_derivative,derivative)
+        if mode=='relative_entropy_and_hellinger':
+            recovery_leaves+=1
+            v_cells+=count
+            recovery_s_left=a if recovery_s_left is None else min(recovery_s_left,a)
+            recovery_s_right=b if recovery_s_right is None else max(recovery_s_right,b)
+            minimum_raw=raw if minimum_raw is None else min(minimum_raw,raw)
+        if minimum is None or bound<minimum[0]:
+            minimum=(bound,a,b,depth,mode)
+    assert endpoint==SC and total==SC
+    assert tested==2*leaves-1
+    assert recovery_leaves>0 and minimum_raw<0
+    large_e=THETA/3-AU*SC*(1+logs(1/SC)[1])
+    large_s=GAMMA*Q(256,1000)
+    assert large_e>FLOOR and large_s>FLOOR
+    ws,wv,wlo,whi,wplus,without_kl_hi=scalar_obstruction()
+    bound,a,b,depth,mode=minimum
+    assert bound>FLOOR>TARGET
+    print(json.dumps({
+        'status':'PASS',
+        'native_read_pin':'c3419a1299466dec01f288d46496bb6b50bdb16b',
+        'theory_read_pin':'58f6a7962b4e84691eb77a1a29e66e8ff68d09a9',
+        'root_odds':[2,16],
+        'closed_q_interval':[str(Q0),str(Q1)],
+        'small_s_interval':['0',str(SC)],
+        'strict_physical_margin':str(TARGET),
+        'all_cell_bounds_exceed':str(FLOOR),
+        'accepted_s_cells':leaves,'tested_s_cells':tested,
+        'max_s_bisection_depth':maxdepth,
+        'recovery_required_s_cells':recovery_leaves,
+        'accepted_recovery_v_cells':v_cells,
+        'tested_recovery_v_cells':v_tested,
+        'max_v_bisection_depth':v_maxdepth,
+        'v_partition':[str(v) for v in V_CUTS],
+        'recovery_s_hull':[str(recovery_s_left),str(recovery_s_right)],
+        'minimum_bound_exact':str(bound),
+        'minimum_bound_decimal_display_only':float(bound),
+        'minimum_s_cell':[str(a),str(b)],
+        'minimum_cell_depth':depth,'minimum_cell_method':mode,
+        'lowest_accepted_raw_dual_bound_exact':str(minimum_raw),
+        'lowest_accepted_raw_dual_bound_display_only':float(minimum_raw),
+        'minimum_cold_bracket_derivative_exact':str(min_derivative),
+        'minimum_cold_bracket_derivative_display_only':float(min_derivative),
+        'large_energy_lower_bound_exact':str(large_e),
+        'inherited_large_s_lower_bound_exact':str(large_s),
+        's_partition_total_width_exact':str(total),
+        'exponential_upper_bound':str(CEXP),'dual_tilt':str(TILT),
+        'scalar_obstruction_s':str(ws),'scalar_obstruction_v':str(wv),
+        'scalar_obstruction_bare_lower_exact':str(wlo),
+        'scalar_obstruction_bare_upper_exact':str(whi),
+        'scalar_obstruction_bare_upper_display_only':float(whi),
+        'scalar_obstruction_without_kl_upper_exact':str(without_kl_hi),
+        'scalar_obstruction_without_kl_upper_display_only':float(without_kl_hi),
+        'scalar_obstruction_recovery_corrected_lower_exact':str(wplus),
+        'scalar_obstruction_recovery_corrected_lower_display_only':float(wplus),
+        'remaining_complete_fiber_gap':['1/10240',str(Q0)],
+        'implementation':'one process; three bounded caches of 512; depth-first stack',
+        'verification_kind':'analytic proof with exact rational scalar replay; no Lean',
+    },indent=2))
+
+
+if __name__=='__main__':
+    main()
+```
+

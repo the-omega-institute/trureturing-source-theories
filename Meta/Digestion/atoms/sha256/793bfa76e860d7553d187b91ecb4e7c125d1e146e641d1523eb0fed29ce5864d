@@ -1,0 +1,24 @@
+**定理 60.1 (Binary relative-entropy loss under a projective measurement).** Let $\rho$ be any finite-dimensional density matrix, $P_0$ an orthogonal projection, $P_1=I-P_0$, $s=\operatorname{Tr}(\rho P_0)\in(0,1)$, and $b=1-s$. Set $S=\sqrt{\rho}$, $\omega_0=SP_0S/s$, $\omega_1=SP_1S/b$ and $M(X)=(\operatorname{Tr}(P_i X))_{i=0,1}$. With $w=1-\operatorname{Tr}(SP_0SP_1)/(sb)$, the weighted relative entropy lost by measuring the two conditionals is bounded by
+$$
+\begin{aligned}
+&\sum_{i=0}^1 s_i\,[D(\omega_i\Vert\rho)-D(M\omega_i\Vert M\rho)]\\
+&\qquad\ge s\,d(s+bw\Vert s+bw^2)+b\,d(s-sw\Vert s-sw^2),
+\end{aligned}
+$$
+where $(s_0,s_1)=(s,b)$ and $d$ is the relative entropy of Bernoulli laws with the displayed probabilities. Each Bernoulli term also bounds the squared Hellinger distance of the same rows with convention $H^2(p,q)=(\sqrt p-\sqrt q)^2+(\sqrt{1-p}-\sqrt{1-q})^2$. For the cold eigenspace measurement in §46 the left-hand side is exactly $H_s(u)-K$. The bound therefore adds a finite, dimension-independent term to the entropy-energy estimate for the physical signed CAR jump.
+
+*Proof.* Both conditionals are supported on $Q=\operatorname{supp}\rho$ and $M(\rho)$ is faithful. Write $A=P_0-sI$ and $D_0=\omega_0-\omega_1=SAS/(sb)$. Since $\operatorname{Tr}\rho P_0=s$, expanding the square gives $\operatorname{Tr}(SASA)/(sb)=w$. In particular $w\ge0$ because this trace is the squared Hilbert–Schmidt norm of $\rho^{1/4}A\rho^{1/4}$. Also $\operatorname{Tr}(SP_0SP_1)=\|P_0SP_1\|_2^2\ge0$, so $w\le1$. The outcome-zero probabilities of the two conditionals are $p_0=s+bw$ and $p_1=s-sw$.
+
+Use Sutter–Berta–Tomamichel Corollary 4.2 and equations (60)–(61) with reference $\rho$ and channel $M$. The relative entropy loss is at least the measured relative entropy from each $\omega_i$ to $\mathcal R M(\omega_i)$, where $\mathcal R$ is the same averaged rotated Petz map for both inputs. On outcome $j$ it prepares $\mathcal U(\omega_j)$ for $\mathcal U(X)=\int\beta_0(t)\rho^{it/2}X\rho^{-it/2}\,dt$. Powers are taken on $Q$. The phases from the classical output cancel because the output probability matrices are diagonal. This calculation includes rank-deficient $\rho$ by restricting to $Q$ and using $QP_iQ$ as the measurement effects there. [Sutter–Berta–Tomamichel v3, Corollary 4.2](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2)
+
+Set $m=\operatorname{Tr}(P_0\mathcal U(D_0))$. Since $D_0$ has trace zero, this is $\operatorname{Tr}(A\mathcal U(D_0))$. For a single rotation the trace on the support eigenbasis of $\rho$ is
+$$
+\frac{1}{sb}\sum_{j,k}\sqrt{\lambda_j\lambda_k}\,
+ |A_{jk}|^2 e^{\,it(\log\lambda_j-\log\lambda_k)/2}.
+$$
+Its absolute value is at most the unrotated sum $w$. The average gives $|m|\le w$. Because $\mathcal U(\rho)=\rho$ and the two conditionals differ by $D_0$, the recovered measured rows have probabilities $q_0=s+bwm$ and $q_1=s-swm$. Hence
+$$
+q_0\le s+bw^2\le p_0,\qquad p_1\le s-sw^2\le q_1.
+$$
+For fixed $p$, the derivative of $d(p\Vert q)$ in the interior equals $(q-p)/(q(1-q))$. The two inequalities give the claimed bounds on the measured relative entropies by choosing $M$ in their optimization. For the endpoints, $w=0$ and $w=1$ give zero on the right and ordinary data processing proves the bound. Finally $d(p\Vert q)\ge -2\log(\sqrt{pq}+\sqrt{(1-p)(1-q)})\ge H^2(p,q)$ by Jensen's inequality and $-\log x\ge1-x$. The identification of the weighted loss with $H_s(u)-K$ uses the purification calculation in Theorem 46.1. [Wu v1 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
