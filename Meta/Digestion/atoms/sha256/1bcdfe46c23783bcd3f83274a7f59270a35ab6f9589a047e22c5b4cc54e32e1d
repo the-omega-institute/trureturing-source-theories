@@ -1,0 +1,9 @@
+**定理 69.1 (Lower complete occupation fibers).** Every complex trace-one PSD two-mode density satisfies
+
+$$
+\frac{643}{10000}\le q\le\frac{329}{5000}
+\quad\Longrightarrow\quad \Delta(\rho)>\frac1{10000000}.
+$$
+
+There is no condition on warm occupation or energy, joint eigenvectors, complex phases, eigenvalue multiplicities, or PSD ranks $1,2,3,4$. Combining the closed interval with §§66–68 gives the same strict margin on $[643/10000,271/4000]$. The lower endpoint has decreased by $3/2000$ from the preceding $329/5000$ cutoff. The proof is supplied in §§69.2–69.5, with the standalone exact certificate in §69.7.
+

@@ -1,0 +1,72 @@
+**引理 69.2 (Variable warm spectral gain).** Let $u>0$, $\eta=s-u$, $k_0=21/10$, and define
+
+$$
+\begin{aligned}
+e_0&=k_0u,& A_0&=\sqrt\eta,&t_0&=\sqrt{1-s-u-e_0},\\
+\beta&=t_0/3-\sqrt{e_0},&
+\epsilon&=\min\{\sqrt u/(\beta-A_0),\sqrt s/\beta\},\\
+\delta&=A_0+\sqrt{e_0}+1-t_0,&
+\omega&=\sqrt{9-18\delta^2}-2\epsilon\sqrt{189/20},\\
+z&=\sqrt2\,(A_0/\beta)^{1/3},&
+f(z)&=\frac{(1-z)^2(1+4z+z^2)}{9(1+z+z^2)^2}.
+\end{aligned}
+$$
+
+If $e_0\le1/3$, $\beta>A_0$, $\epsilon<1$, $9-18\delta^2>0$, $\omega>0$, and $z<1$, then at every warm energy
+
+$$
+E\ge\left[2+\min\left\{\frac1{10},\frac14 f(z)\omega^2\right\}\right]u. \tag{69.2}
+$$
+
+*Proof.* If $E>k_0u$, the assertion follows immediately. Otherwise $E\le e_0\le1/3$. In the cold eigenbasis, $\operatorname{Tr}A^2=\eta$, $\|C\|_{\rm HS}^2=u$, and $\operatorname{Tr}B^2=1-s-u$. Write $B=tL+F$ with $L=\sqrt{d_2}=\operatorname{diag}(1,\sqrt8)/3$ and $\operatorname{Tr}(LF)=0$. Thermal projection and §69.2 give $\|F\|_{\rm HS}^2\le E\le e_0$, $0\le t\le1$, and $t\ge t_0$. Hence
+
+$$
+B\succeq\beta I,\qquad \|A\|_{\rm op}\le A_0,\qquad
+\|A\|_{\rm HS}+\|B-L\|_{\rm HS}\le\delta. \tag{69.3}
+$$
+
+Let $Q$ project onto the dominant cold coordinate and $P$ onto the two largest eigenvalues of $S$. Min–max puts the high eigenvalues above $\beta$ and the low ones below $A_0$. For an isometric high eigenframe $\binom XY$ with positive eigenvalue matrix $\Lambda$, the Sylvester equation $X\Lambda-AX=CY$ has an integral solution giving $\|X\|\le\sqrt u/(\beta-A_0)$. The rare mass inequality $\beta^2\operatorname{Tr}X^*X\le s$ gives the other bound. Therefore $\|P-Q\|=\|X\|\le\epsilon$. Only the positive high/low gap is inverted; no low eigenvalue is inverted, and repeated high eigenvalues are allowed.
+
+Diagonalization of the cold marginal gives $\operatorname{Tr}((A+B)C)=0$. Thus $|\operatorname{Tr}(LC)|\le\delta\sqrt u$. Direct multiplication for arbitrary complex $C$ gives
+
+$$
+\|\operatorname{Off}_Q D_w\|_{\rm HS}^2
+=9u+9(|C_{00}|^2+|C_{11}|^2)-18|\operatorname{Tr}(LC)|^2
+\ge(9-18\delta^2)u.
+$$
+
+For any projection $W$, $\operatorname{Off}_W D=[D-(2W-I)D(2W-I)]/2$. Consequently
+
+$$
+\|\operatorname{Off}_P D_w-\operatorname{Off}_Q D_w\|_{\rm HS}
+\le2\epsilon\|D_w\|_{\rm HS},\qquad
+\|D_w\|_{\rm HS}^2\le\frac92E\le\frac{189}{20}u,
+$$
+
+and so $\|\operatorname{Off}_P D_w\|_{\rm HS}\ge\omega\sqrt u$.
+
+For a directed warm spectral cell set $X=2\lambda_i^{1/3}$, $Y=\lambda_j^{1/3}$, $a=\sqrt X$, $b=\sqrt Y$. Its energy weight is $|J_{ij}|^2(X-Y)^2(X+Y)/4$, and its squared $D_w$ weight is $|J_{ij}|^2(X^{3/2}-Y^{3/2})^2$. Their scalar ratio before the factor $1/4$, minus $8/9$, is exactly $f(\min(a,b)/\max(a,b))$, as follows from
+
+$$
+9(a+b)^2(a^2+b^2)-8(a^2+ab+b^2)^2=(a-b)^2(a^2+4ab+b^2).
+$$
+
+The ratio is interpreted continuously when $a=b$; a cell with both zero contributes zero. On $[0,1]$, $f\ge0$ and
+
+$$
+f'(z)=\frac{2z(z-1)(z+1)}{(z^2+z+1)^3}\le0. \tag{69.4}
+$$
+
+On either direction of a $P$-crossing cell the ratio of low to high $S$ eigenvalues is at most $A_0/\beta$. Thus $\min(a,b)/\max(a,b)\le z<1$, in both directions. A zero low eigenvalue uses $f(0)$ and satisfies the same inequality. All noncrossing cells retain the universal ratio $8/9$. Summing the directed inequalities gives
+
+$$
+E\ge\frac29\|D_w\|_{\rm HS}^2+\frac14 f(z)\|\operatorname{Off}_P D_w\|_{\rm HS}^2
+\ge2u+\frac14f(z)\omega^2u.
+$$
+
+This proves (69.2) for complex eigenframes and singular states as well.
+
+The replay checks the hypotheses on whole closed $(s,v)$ rectangles using outward rational intervals. If a hypothesis is not certified, it uses zero new gain. Otherwise it evaluates $f$ at an upper rational bound for $z$, $\omega$ at its lower bound, takes the minimum with $1/10$, and rounds down to a multiple of $10^{-6}$. The maximum with the applicable inherited $49/2304$ is still valid. Each resulting $g$ proves $E\ge(2+g)u$ throughout that tile at every energy.
+
+In particular, the whole rectangle $s\in[7/5000,3/2000]$, $v\in[22/25,47/50]$ has $g=15463/500000>3/100$, proving $E\ge(203/100)u$. At $(q,s,v)=(657/10000,143/100000,91/100)$ the point gain is $36651/1000000$; the new sufficient warm floor is $>1/50000$, while the old warm bound and old first 16-bin cold floor have negative upper enclosures. These compare sufficient estimates at the same coordinates; they assert neither physical attainment nor a negative state.
+

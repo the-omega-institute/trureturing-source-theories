@@ -1,0 +1,25 @@
+### 69.5. Exhaustive closed cover and proof of Theorem 69.1
+
+For $0\le s\le S_C=23/1000$, the replay partitions $s$ at `S_CUTS`, retaining every gain and inherited-sector boundary. It first tries the inherited entropy-dual floor, global in $v$; otherwise it subdivides $s$ until a full $v$ partition can be tested. Two entropy tangents give a function affine in $v$ and concave in $s$, so all four corner floors bound the entire tile. Hellinger and KL recovery have uniform lower bounds from rational probability rectangles, rather than corner evaluations of the recovery function.
+
+A tile wholly inside an inherited sector of §69.2 uses that all-energy theorem. Every other tile receives its certified variable gain $g$. The replay adaptively partitions $E/u\in[2+g,4]$. A whole energy bin passes either by (69.1), using its lower energy endpoint, or by (69.5), using its lower endpoint in the energy term and its upper endpoint in every compression error. A failed bin bisects. The unbounded tail $E\ge4u$ uses (69.1). No $v$ tile is accepted until every energy bin and its tail pass, and no $s$ strip is accepted until every $v$ tile passes. Failed tentative partial covers are discarded.
+
+The warm primitive's original fixed gain is removed before adding $\theta(k_a-2)u$, so that gain is not counted twice. Both estimates use the same certified start $2+g$. All accepted exact floors exceed $11/100000000>1/10000000$. Each energy partition checks exact adjacency and both endpoints. Each $v$ partition checks exact adjacency from $0$ to $1$ and total width $1$. The $s$ strips check exact adjacency from $0$ to $S_C$ and the binary-forest count identity. Per-method areas sum exactly to $S_C$, and multiplication by the $q$ width gives the slab volume. These volume checks supplement the adjacency and interval checks.
+
+If $E>1/3$ and $s\le S_C$, the decomposition and $K\le h(s)$ instead give
+
+$$
+\Delta>\theta/3-\alpha h(s)
+\ge\theta/3-A_U S_C[1+U(1/S_C)]>11/100000000, \tag{69.6}
+$$
+
+where $A_U$ bounds $\alpha$ from above and $U$ is the certified upper logarithm bound. At $s=0$, positivity forces support in warm $\otimes\operatorname{supp}(\sigma)$, so $u=K=0$ and $\Delta\ge C(0,q)$. The first raw-dual strip includes that endpoint without dividing by $s$; its artificial $v$ coordinate imposes no condition. For $s>0$ and $u=0$, the warm floor is nondecreasing in $E$ and applies without division by $u$; the energy-ratio notation imposes no extra hypothesis at that endpoint.
+
+For $s\ge S_C$, Theorem 45.2 of the pinned preceding volume applies: its hypotheses $2\le r\le4$, $R\ge16$, and $q\le1/5$ hold throughout this slab. It gives
+
+$$
+\Delta>\gamma\frac{256}{1000}=\frac{72}{512125}>11/100000000. \tag{69.7}
+$$
+
+That theorem's 4,071-cell verification is an explicit inherited dependency, not newly replayed here. The cover, the all-energy sectors, (69.6), (69.7), and the $s=0$ argument exhaust all states and all warm energies. No negative spectral power is used. The variable-gain proof and the inherited signed cold proof allow zero eigenvalues and repeated high eigenvalues. This proves Theorem 69.1 for all complex phases and PSD ranks $1$–$4$.
+
