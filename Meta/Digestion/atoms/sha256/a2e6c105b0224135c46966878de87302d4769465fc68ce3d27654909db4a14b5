@@ -1,0 +1,13 @@
+## 203. Uniform second relative derivatives and the affine sufficient fiber
+
+Fix a density $B$ with marginal $Q$, and constants $0<c\le C<\infty$. In the order chart $cB\le T\le CB$ on $E=\operatorname{supp}B$, write
+
+$$
+|H|_B=\|B^{-1/2}HB^{-1/2}\|,\qquad
+F(T)=\sqrt T B^{-1/2},\qquad
+r_B=\sqrt B L\sqrt B.
+\tag{203.1}
+$$
+
+The density $r_B$ need not have marginal $P$ or be sufficient. The notation $F(T)$ here is a root amplitude, distinct from the signed residual $F_j$ of §201.
+

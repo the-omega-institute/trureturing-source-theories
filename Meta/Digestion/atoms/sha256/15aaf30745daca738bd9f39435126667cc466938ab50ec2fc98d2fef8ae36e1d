@@ -1,0 +1,48 @@
+**Theorem 205.1 (Complete sufficient-fiber classification).** Let $Q$ be faithful on a retained qubit, $P$ any retained density, and $T$ a possibly singular density on $R\otimes K$ with marginal $Q$. Define $r=\Phi(T)$. The conditions $\operatorname{Tr}_Kr=P$ and $D(r\Vert T)=D(P\Vert Q)$ hold exactly for the following references:
+
+- If $P=Q$, every $T$ of marginal $Q$ is sufficient and $r=T$.
+- If $P,Q$ commute and differ, in their common eigenbasis $T=\bigoplus_{i=0}^1Q_i\tau_i$, with arbitrary environment densities $\tau_i$, and $r=\bigoplus_iP_i\tau_i$.
+- If $P,Q$ do not commute, $T=Q\otimes\tau$ with an arbitrary environment density $\tau$, and $r=P\otimes\tau$.
+
+*Proof.* Sufficiency of the listed forms follows from direct-sum and product entropy identities. For necessity first take faithful $P$. On $E=\operatorname{supp}T$, both $T$ and $r$ are faithful. Restrict the physical partial trace to $E$; its unital adjoint is $\Psi(B)=E(B\otimes I)E$. The exact nonnegative shifted defects of Theorem 180.1 vanish at every $u>0$. Faithfulness of their state weights makes both Schwarz defects at
+
+$$
+K_u=(L_Q+uR_P)^{-1}P
+$$
+
+zero. The Schwarz defects of a compression are squared off-diagonal blocks; hence $E$ reduces $K_u\otimes I$ and its adjoint. The vanishing Sylvester defect gives
+
+$$
+r=T\Psi(K_u)+u\Psi(K_u)r.
+\tag{205.1}
+$$
+
+Expand at infinity after right-multiplying the defining equation of $K_u$ by $P^{-1}$:
+
+$$
+K_u=u^{-1}I-u^{-2}X+u^{-3}Y+O(u^{-4}),\qquad
+X=QP^{-1},\quad Y=Q^2P^{-2}.
+$$
+
+Thus $E$ reduces $X\otimes I$, and coefficients of (205.1) give
+
+$$
+T=\Psi(X)r,\qquad T\Psi(X)=\Psi(Y)r.
+\tag{205.2}
+$$
+
+If $P,Q$ commute and differ, $X$ is Hermitian with two distinct eigenvalues. The support splits over those eigenspaces. Hermiticity of $T=\Psi(X)r$ makes $r$ commute with $\Psi(X)$; the same holds for $T$. This yields the asserted blocks on their respective environmental supports, and the marginal fixes their traces to $Q_i$.
+
+If $[P,Q]\ne0$, $X$ is nonnormal: it is similar to the positive Hermitian $M=Q^{1/2}P^{-1}Q^{1/2}$, and normality with positive real spectrum would make $X$ Hermitian, forcing $[P,Q]=0$. A unital qubit $*$-algebra containing a nonnormal matrix is all of $M_2$: diagonalize a nonscalar Hermitian member and use a nonzero off-diagonal entry of another member to generate the matrix units. Hence $E$, which reduces $X$ and $X^*$, equals $I_R\otimes E_K$. Restrict the environment to $E_K$ so retained matrices act without compression.
+
+Put $B'=Q^{-1/2}TQ^{-1/2}$. From the first identity in (205.2), $r=PQ^{-1}T$. Hermiticity of its conjugate $Q^{-1/2}rQ^{-1/2}=M^{-1}B'$ gives $[B',M]=0$. The second identity, after substitution, gives $(Q^{-1}T)X=X(Q^{-1}T)$, equivalently
+
+$$
+[B',QMQ^{-1}]=0.
+\tag{205.3}
+$$
+
+The matrix $M$ has distinct eigenvalues. In its eigenbasis, if $QMQ^{-1}$ were diagonal, $Q$ would preserve or exchange its two one-dimensional eigenspaces. Exchange contradicts positivity of $Q$; preservation contradicts $[P,Q]\ne0$. Thus $QMQ^{-1}$ has a nonzero off-diagonal entry. The first commutator makes $B'$ block diagonal in that basis, and (205.3) equates the two environmental blocks. Therefore $B'=I_R\otimes\tau$ and $T=Q\otimes\tau$, with $\operatorname{Tr}\tau=1$.
+
+For singular $P$, the same completed Petz decoder for $T$ reconstructs both $r$ and $T$. It therefore reconstructs $r_\delta=(1-\delta)r+\delta T$ from $P_\delta=(1-\delta)P+\delta Q$ for $0<\delta<1$. Data processing in both directions gives equality for this faithful source relative to $T$ on $E$. Moreover $[P_\delta,Q]=(1-\delta)[P,Q]$ and $P_\delta=Q$ if and only if $P=Q$. Apply the faithful classification to $T$ and then the explicit ordinary formula for its original $r$. This proves necessity without a positive eigenvalue bound or inversion of singular $P$. $\square$
+

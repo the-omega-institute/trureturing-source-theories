@@ -1,0 +1,75 @@
+**Proposition 204.2 (Two separated anchors, spectral collapse, and no common comparison source).** In retained-first basis $(00,01,10,11)$ take
+
+$$
+\begin{gathered}
+P=(I+X/3)/2,\quad Q=\operatorname{diag}(1-q,q),\quad 0<q\le1/4,\\
+\tau_+=\operatorname{diag}(3/4,1/4),\quad
+\tau_-=\operatorname{diag}(1/4,3/4),\quad
+B=Q\otimes I_2/2,\\
+A_s=Q\otimes\tau_s,\quad r_s=P\otimes\tau_s\quad(s=+,-).
+\end{gathered}
+\tag{204.5}
+$$
+
+Assign either sign to each label, with total $\beta$ mass $1/2$ per sign. Put $\alpha=\beta$, $\rho_j=r_{s(j)}$. Let $G$ be the adjacency matrix of the three-edge path through the four listed basis indices, $H_s=\sqrt{A_s}G\sqrt{A_s}$, $t_j\in[1/2,1]$, and
+
+$$
+T_j=A_{s(j)}+\epsilon t_jH_{s(j)},\qquad 0<\epsilon\le1/8.
+\tag{204.6}
+$$
+
+Then (204.1) holds uniformly with $d=4$, $c=3/8$, $C=15/8$, $L_0=\sqrt{5120}$. The two anchors remain separated: $|A_+-A_-|_B=1$ and $\|r_+-r_-\|_1=1$. Nevertheless, for every density $r$ with retained marginal $P$,
+
+$$
+\sum_j\beta_jD(r\Vert T_j)-D(P\Vert Q)
+\ge \delta_0-\log(1+2\epsilon),\qquad
+\delta_0=\log(2/\sqrt3)>0,
+\tag{204.7}
+$$
+
+whereas $\Delta\le16\epsilon^2/3$. Thus no finite uniform common-comparison constant as in (202.2) works along $\epsilon\downarrow0$, even if its comparison state and sufficient reference depend on the instance.
+
+*Proof.* The anchors are sufficient by product entropy identities. Every path edge flips the $K$ index, so $\operatorname{Tr}_KH_s=0$. Since $\|G\|\le2$ and $B/2\le A_s\le3B/2$, all references have marginal $Q$, $3B/8\le A_s,T_j\le15B/8$, and $|H_s|_B\le3$.
+
+For $f_s(x)=D(r_s\Vert A_s+xH_s)-D(r_s\Vert A_s)$, the linear term is zero: the resolvents and $r_s$ preserve the $K$ index while $H_s$ flips it. With $R_v=(A_s+vI)^{-1}$ and $Z_v=R_v^{1/2}H_sR_v^{1/2}$, the ordered identity is
+
+$$
+f_s(x)=x^2\int_0^\infty
+\operatorname{Tr}r_sR_v^{1/2}Z_v^2(I+xZ_v)^{-1}R_v^{1/2}\,dv.
+\tag{204.8}
+$$
+
+For $0\le x\le1/8$, $\|Z_v\|\le2$ makes the inverse lie between $4I/5$ and $4I/3$, commuting with $Z_v^2$. Let $E_s=\mathcal E_{r_s,A_s}(H_s)$. The lower estimate is $f_s(x)\ge(4/5)x^2E_s$. For the upper estimate put $B_v=A_s(A_s+vI)^{-1}$. Then $Z_v=B_v^{1/2}GB_v^{1/2}$, $Z_v^2\le4B_v$, and $\int_0^\infty R_v^{1/2}B_vR_v^{1/2}\,dv=I$. Hence $f_s(x)\le16x^2/3$ without a spectral floor.
+
+Now $\lambda_{\min}(r_s)=1/12$, $A_s\le I$, and the bright path edge with its transpose gives $\|H_s\|_2^2\ge(3/8)(1-q)^2\ge27/128$. Bounding the three resolvent factors below in the quadratic trace gives
+
+$$
+E_s\ge\frac1{12}\frac{27}{128}
+\int_0^\infty(1+v)^{-3}\,dv=\frac9{1024},\qquad
+\frac9{1280}x^2\le f_s(x)\le\frac{16}3x^2.
+$$
+
+Direct-sum entropy and $t_j\in[1/2,1]$ imply
+
+$$
+\frac9{5120}\epsilon^2\le
+\Delta=\sum_j\beta_j f_{s(j)}(\epsilon t_j)
+\le\frac{16}3\epsilon^2,\qquad
+\sum_j\beta_j|T_j-A_{s(j)}|_B\le3\epsilon
+\le\sqrt{5120}\sqrt\Delta.
+\tag{204.9}
+$$
+
+All constants are uniform for every positive $q$ and arbitrary permitted labels. Positive $q$ may tend to zero at an unrelated rate to $\epsilon$; literal $q=0$ is excluded because the faithful $P$ would not be supported by $Q$.
+
+Finally product logarithms and the fixed marginal of $r$ give exactly
+
+$$
+\frac{D(r\Vert A_+)+D(r\Vert A_-)}2-D(P\Vert Q)
+=D(r\Vert P\otimes I_2/2)+\delta_0.
+$$
+
+The order $T_j\le(1+2\epsilon)A_{s(j)}$ and operator monotonicity of log prove (204.7), uniformly even over entangled or instance-dependent $r$ with marginal $P$. For $\epsilon\le(e^{\delta_0/2}-1)/2$, the left side of (204.7) is at least $\delta_0/2$, and its ratio to $\Delta$ is at least $3\delta_0/(32\epsilon^2)$. Theorem 204.1 still applies. $\square$
+
+The obstruction concerns the auxiliary entropy criterion, with the specified marginal $P$. It is not an obstruction to every reference-change method: $B$ itself is sufficient, and the references even satisfy a symmetric relative neighborhood about $B$ with radius $7/8$. Label-dependent anchors are precisely what Theorem 204.1 uses. Neither this family nor the theorem exhibits a strict score above six.
+

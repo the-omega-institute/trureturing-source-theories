@@ -1,0 +1,22 @@
+**Lemma 201.1 (Signed physical decoder estimate).** The actual completed ordinary reference decoder $\mathcal D_\sigma$ of $M$ satisfies
+
+$$
+\begin{gathered}
+X_b=\beta_b(\widehat Y_b+\bar F_b+W_b),\qquad
+(\mathcal D_\sigma\rho_T)_j
+ =\beta_jV_j(\widehat Y_b+\bar F_b+W_b)V_j^*,\\
+\sum_{j\in b}\lambda_jV_j^*V_j=I_E,\qquad
+V_j\widehat Y_bV_j^*=Y_j,\qquad
+\mathcal D_\sigma(Y_T)=Y,\\
+q_{\rm dec}:=\|\rho-\mathcal D_\sigma\rho_T\|_1
+\le \sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1
+ +\sum_j\beta_j\|\bar F_{g(j)}-V_j\bar F_{g(j)}V_j^*\|_1
+ +\sum_b\beta_b\|W_b\|_1.
+\end{gathered}
+\tag{201.4}
+$$
+
+Grouping preserves the actual retained pair $P,Q$ and gives $0\le\Delta_T\le\Delta$, where $\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q)$. Reverse benchmark transport in (201.4) does not assert $MY=Y_T$.
+
+*Proof.* Sum the definitions in a cell and use supported cancellation of the reference roots. The supported decoder branch is $\sqrt{\lambda_j}V_j$. Its completeness identity in (201.4) makes the map $Z\mapsto\bigoplus_{j\in b}\lambda_jV_jZV_j^*$ trace preserving on $E$, hence trace-norm contractive on Hermitian $Z$, including $W_b$. Individual $V_j$ need not be contractions. Subtract the decoded source from its original blocks, insert $\bar F_b$, and apply this cell contraction to obtain the inequality. The usual reset on the complement of $\operatorname{supp}\sigma_T$ completes the decoder to a CPTP map; it vanishes on every input used here. The chain from the original pair through $M$ to its retained pair gives the loss inequalities by data processing. These are the supported identities of §192 applied to the actual cell matrices. $\square$
+

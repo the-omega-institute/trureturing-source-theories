@@ -1,0 +1,4 @@
+**Corollary 205.2 (Explicit chart-preserving anchor assignments).** In the commuting unequal case let $\Pi$ pinch in a common retained eigenbasis and assume $\Pi(B)=B$. Then $A_j=\Pi(T_j)$ is sufficient and $cB\le T_j\le CB$ implies $cB\le A_j\le CB$. Thus the displacement tested in (204.1) consists exactly of the off-diagonal retained blocks. In the noncommuting case, if $B=Q\otimes\tau_0$, set $A_j=Q\otimes\operatorname{Tr}_RT_j$. These anchors are sufficient and preserve the same chart bounds. Neither assignment deduces its displacement bound from loss.
+
+*Proof.* Pinching is positive, preserves the already pinched marginal $Q$ and chart reference $B$, and produces the two-block form of Theorem 205.1. In the product-chart case, partial trace over $R$ gives $c\tau_0\le\operatorname{Tr}_RT_j\le C\tau_0$; tensor by $Q$ and use the noncommuting classification. These arguments also preserve common support for singular chart matrices. $\square$
+

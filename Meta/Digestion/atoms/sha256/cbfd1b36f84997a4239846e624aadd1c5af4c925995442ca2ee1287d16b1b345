@@ -1,0 +1,44 @@
+## 201. Heterogeneous sources: signed residuals and the actual benchmark drift
+
+This batch appends to §§195–200 at theory revision `6c765e0b69787d4144d0c37b71a4c2d802f8f917`. Sections 201–202 give a sufficient common-comparison criterion for arbitrary physical source conditionals and unequal source/reference label weights. Sections 203–204 replace that comparison by proximity to moving exact sufficient references. Sections 205–206 describe the retained-qubit sufficient fiber and an obstruction to deducing this proximity from loss. Section 207 recodes §188 inside the common-source relative neighborhood and shows why the extra tensor energy-tail hypothesis is substantive. Existing atoms and conclusions are unchanged.
+
+Use a retained qubit $R$, a finite environment core $K$, and $d=\dim(R\otimes K)$. The original states are
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\qquad
+\sigma=\bigoplus_j\beta_jT_j,\qquad
+\operatorname{Tr}_KT_j=Q>0,\qquad
+P=\sum_j\alpha_j\operatorname{Tr}_K\rho_j,
+\qquad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{201.1}
+$$
+
+Both weight vectors are probabilities, $\beta_j>0$, and $\alpha_j\ge0$. Positive-source blocks are supported by their references. In §§202–204 all reference and anchor matrices have one common actual support $E$; inverse powers and identities act on $E$. A zero-source conditional may be chosen as any supported density. Singular $P$ is allowed; $Q$ remains faithful on the actual retained qubit, with no uniform positive eigenvalue bound.
+
+Write
+
+$$
+L=Q^{-1/2}PQ^{-1/2}\otimes I_K,\quad
+\Phi(T)=\sqrt T L\sqrt T,\quad
+Y_j=\Phi(T_j),\quad Y=\bigoplus_j\beta_jY_j,\quad
+\ell_j=\alpha_j/\beta_j,\quad F_j=\ell_j\rho_j-Y_j.
+\tag{201.2}
+$$
+
+Each $Y_j$ is a density because $\operatorname{Tr}T_jL=\operatorname{Tr}P=1$. The $F_j$ are Hermitian signed operators, with trace $\ell_j-1$; they need not be states or traceless. A physical deterministic label grouping $M$ has Kraus operators $I_R\otimes I_K\otimes|g(j)\rangle\langle j|$. For an occupied cell $b$ put
+
+$$
+\begin{aligned}
+\beta_b&=\sum_{j\in b}\beta_j,&\lambda_j&=\beta_j/\beta_b,&
+S_b&=\sum_{j\in b}\lambda_jT_j,\\
+X_b&=\sum_{j\in b}\alpha_j\rho_j,&
+\bar F_b&=\sum_{j\in b}\lambda_jF_j,&
+\widehat Y_b&=\Phi(S_b),\\
+W_b&=\sum_{j\in b}\lambda_jY_j-\widehat Y_b,&
+V_j&=\sqrt{T_j}S_b^{-1/2}.&&
+\end{aligned}
+\tag{201.3}
+$$
+
+Here $\rho_T=M\rho=\bigoplus_bX_b$, $\sigma_T=M\sigma=\bigoplus_b\beta_bS_b$, and the truly recomputed ordinary return is $Y_T=\bigoplus_b\beta_b\widehat Y_b$. In particular $W_b$ is a normalized conditional drift, whereas the actual block $(MY-Y_T)_b$ is $\beta_bW_b$.
+

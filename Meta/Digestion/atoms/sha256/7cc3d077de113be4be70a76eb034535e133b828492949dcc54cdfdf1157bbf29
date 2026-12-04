@@ -1,0 +1,6 @@
+**Theorem 205.1 (Complete sufficient-fiber classification).** Let $Q$ be faithful on a retained qubit, $P$ any retained density, and $T$ a possibly singular density on $R\otimes K$ with marginal $Q$. Define $r=\Phi(T)$. The conditions $\operatorname{Tr}_Kr=P$ and $D(r\Vert T)=D(P\Vert Q)$ hold exactly for the following references:
+
+- If $P=Q$, every $T$ of marginal $Q$ is sufficient and $r=T$.
+- If $P,Q$ commute and differ, in their common eigenbasis $T=\bigoplus_{i=0}^1Q_i\tau_i$, with arbitrary environment densities $\tau_i$, and $r=\bigoplus_iP_i\tau_i$.
+- If $P,Q$ do not commute, $T=Q\otimes\tau$ with an arbitrary environment density $\tau$, and $r=P\otimes\tau$.
+

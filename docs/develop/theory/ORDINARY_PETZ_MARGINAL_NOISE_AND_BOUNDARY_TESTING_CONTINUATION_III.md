@@ -735,3 +735,620 @@ Theorems 198.1 and 199.1 require a common source conditional and equal source/re
 The unrestricted problem with differing source conditionals, arbitrary coherent environmental labels, and the sharp finite-displacement ordinary-Petz constant-six assertion remain outstanding. This volume provides no strict-score-above-six seed. Any implication requiring an independently supplied strict seed remains conditional on that seed and its own hypotheses. The finite-window product comparison proved here is not a uniform assertion for unbounded $N\Delta$.
 
 ## 追加锚（本行以下为增补区）
+
+## 201. Heterogeneous sources: signed residuals and the actual benchmark drift
+
+This batch appends to §§195–200 at theory revision `6c765e0b69787d4144d0c37b71a4c2d802f8f917`. Sections 201–202 give a sufficient common-comparison criterion for arbitrary physical source conditionals and unequal source/reference label weights. Sections 203–204 replace that comparison by proximity to moving exact sufficient references. Sections 205–206 describe the retained-qubit sufficient fiber and an obstruction to deducing this proximity from loss. Section 207 recodes §188 inside the common-source relative neighborhood and shows why the extra tensor energy-tail hypothesis is substantive. Existing atoms and conclusions are unchanged.
+
+Use a retained qubit $R$, a finite environment core $K$, and $d=\dim(R\otimes K)$. The original states are
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\qquad
+\sigma=\bigoplus_j\beta_jT_j,\qquad
+\operatorname{Tr}_KT_j=Q>0,\qquad
+P=\sum_j\alpha_j\operatorname{Tr}_K\rho_j,
+\qquad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{201.1}
+$$
+
+Both weight vectors are probabilities, $\beta_j>0$, and $\alpha_j\ge0$. Positive-source blocks are supported by their references. In §§202–204 all reference and anchor matrices have one common actual support $E$; inverse powers and identities act on $E$. A zero-source conditional may be chosen as any supported density. Singular $P$ is allowed; $Q$ remains faithful on the actual retained qubit, with no uniform positive eigenvalue bound.
+
+Write
+
+$$
+L=Q^{-1/2}PQ^{-1/2}\otimes I_K,\quad
+\Phi(T)=\sqrt T L\sqrt T,\quad
+Y_j=\Phi(T_j),\quad Y=\bigoplus_j\beta_jY_j,\quad
+\ell_j=\alpha_j/\beta_j,\quad F_j=\ell_j\rho_j-Y_j.
+\tag{201.2}
+$$
+
+Each $Y_j$ is a density because $\operatorname{Tr}T_jL=\operatorname{Tr}P=1$. The $F_j$ are Hermitian signed operators, with trace $\ell_j-1$; they need not be states or traceless. A physical deterministic label grouping $M$ has Kraus operators $I_R\otimes I_K\otimes|g(j)\rangle\langle j|$. For an occupied cell $b$ put
+
+$$
+\begin{aligned}
+\beta_b&=\sum_{j\in b}\beta_j,&\lambda_j&=\beta_j/\beta_b,&
+S_b&=\sum_{j\in b}\lambda_jT_j,\\
+X_b&=\sum_{j\in b}\alpha_j\rho_j,&
+\bar F_b&=\sum_{j\in b}\lambda_jF_j,&
+\widehat Y_b&=\Phi(S_b),\\
+W_b&=\sum_{j\in b}\lambda_jY_j-\widehat Y_b,&
+V_j&=\sqrt{T_j}S_b^{-1/2}.&&
+\end{aligned}
+\tag{201.3}
+$$
+
+Here $\rho_T=M\rho=\bigoplus_bX_b$, $\sigma_T=M\sigma=\bigoplus_b\beta_bS_b$, and the truly recomputed ordinary return is $Y_T=\bigoplus_b\beta_b\widehat Y_b$. In particular $W_b$ is a normalized conditional drift, whereas the actual block $(MY-Y_T)_b$ is $\beta_bW_b$.
+
+**Lemma 201.1 (Signed physical decoder estimate).** The actual completed ordinary reference decoder $\mathcal D_\sigma$ of $M$ satisfies
+
+$$
+\begin{gathered}
+X_b=\beta_b(\widehat Y_b+\bar F_b+W_b),\qquad
+(\mathcal D_\sigma\rho_T)_j
+ =\beta_jV_j(\widehat Y_b+\bar F_b+W_b)V_j^*,\\
+\sum_{j\in b}\lambda_jV_j^*V_j=I_E,\qquad
+V_j\widehat Y_bV_j^*=Y_j,\qquad
+\mathcal D_\sigma(Y_T)=Y,\\
+q_{\rm dec}:=\|\rho-\mathcal D_\sigma\rho_T\|_1
+\le \sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1
+ +\sum_j\beta_j\|\bar F_{g(j)}-V_j\bar F_{g(j)}V_j^*\|_1
+ +\sum_b\beta_b\|W_b\|_1.
+\end{gathered}
+\tag{201.4}
+$$
+
+Grouping preserves the actual retained pair $P,Q$ and gives $0\le\Delta_T\le\Delta$, where $\Delta_T=D(\rho_T\Vert\sigma_T)-D(P\Vert Q)$. Reverse benchmark transport in (201.4) does not assert $MY=Y_T$.
+
+*Proof.* Sum the definitions in a cell and use supported cancellation of the reference roots. The supported decoder branch is $\sqrt{\lambda_j}V_j$. Its completeness identity in (201.4) makes the map $Z\mapsto\bigoplus_{j\in b}\lambda_jV_jZV_j^*$ trace preserving on $E$, hence trace-norm contractive on Hermitian $Z$, including $W_b$. Individual $V_j$ need not be contractions. Subtract the decoded source from its original blocks, insert $\bar F_b$, and apply this cell contraction to obtain the inequality. The usual reset on the complement of $\operatorname{supp}\sigma_T$ completes the decoder to a CPTP map; it vanishes on every input used here. The chain from the original pair through $M$ to its retained pair gives the loss inequalities by data processing. These are the supported identities of §192 applied to the actual cell matrices. $\square$
+
+**Lemma 201.2 (Residual budgets and small label sets).** Put $C_0=8+2\sqrt2$ and $B_0=\sqrt{C_0+4}$. For any subset $U$ of reference-label mass $w=\sum_U\beta_j$ and any $\Lambda\ge3$,
+
+$$
+\sum_j\beta_j\|F_j\|_1\le B_0\sqrt\Delta,\qquad
+\sum_{j\in U}\beta_j\|F_j\|_1
+\le B_0\sqrt{w\Lambda}\sqrt\Delta+
+\frac{2\Delta}{\log\Lambda-1}.
+\tag{201.5}
+$$
+
+For $0<\Delta\le D_*$, Proposition 193.1 supplies a partition with representatives $f_b$ and at most $N_{\rm res}(d,D_*,z)$ cells, the explicit bound (193.4), such that $\sum_j\beta_j\|F_j-f_{g(j)}\|_1\le z\sqrt\Delta$. Every refinement inherits this bound and therefore satisfies
+
+$$
+\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2z\sqrt\Delta.
+\tag{201.6}
+$$
+
+*Proof.* With $p_j=\operatorname{Tr}_K\rho_j$, the exact same-$Q$ identity is
+
+$$
+\Delta=I+c_{\rm lab}+\chi,\quad
+I=\sum_j\alpha_j[D(\rho_j\Vert T_j)-D(p_j\Vert Q)],\quad
+c_{\rm lab}=D(\alpha\Vert\beta),\quad
+\chi=\sum_j\alpha_jD(p_j\Vert P),
+\tag{201.7}
+$$
+
+with all three terms nonnegative. The conditional return $\mathcal R_j(x)=\sqrt{T_j}(Q^{-1/2}xQ^{-1/2}\otimes I)\sqrt{T_j}$ is CPTP. The retained-qubit ordinary recovery estimate reused in §193, Pinsker and contractivity give
+
+$$
+\|F_j\|_1\le|\ell_j-1|+
+\ell_j\|\rho_j-\mathcal R_j(p_j)\|_1+
+\ell_j\|p_j-P\|_1,
+\qquad
+\sum_j\beta_j\|F_j\|_1
+\le\sqrt{2c_{\rm lab}}+\sqrt{C_0I}+\sqrt{2\chi}.
+$$
+
+Cauchy–Schwarz proves the first bound in (201.5). On $\ell_j\le\Lambda$, (193.6) bounds the residual second moment by $\Lambda B_0^2\Delta$. On $\ell_j>\Lambda$, use $\|F_j\|_1\le\ell_j+1\le2(\ell_j-1)$ and $h(\ell_j)\ge(\log\Lambda-1)(\ell_j-1)$ for $h(t)=t\log t-t+1$, with $\sum_j\beta_jh(\ell_j)=c_{\rm lab}$. This proves the second bound. Insert and then average the inherited representative in each refined cell to prove (201.6). Zero-source labels have $F_j=-Y_j$ and are included by $h(0)=1$. $\square$
+
+## 202. A common comparison criterion for heterogeneous ordinary-Petz grouping
+
+**Theorem 202.1 (Heterogeneous grouping under a comparison loss).** In (201.1), suppose a density $A$ on $R\otimes K$ has marginal $Q$, and
+
+$$
+r=\Phi(A),\qquad \operatorname{Tr}_Kr=P,\qquad
+D(r\Vert A)=D(P\Vert Q),\qquad
+(1-\gamma)A\le T_j\le(1+\gamma)A,
+\quad 0\le\gamma<1.
+\tag{202.1}
+$$
+
+All positive-source blocks are supported on $E=\operatorname{supp}A$. Assume a finite $C_{\rm cmp}\ge0$ with
+
+$$
+J:=\sum_j\beta_jD(r\Vert T_j)-D(P\Vert Q)
+\le C_{\rm cmp}\Delta.
+\tag{202.2}
+$$
+
+For fixed $D_*>0$ and every $a>0$, all such pairs with $\Delta\le D_*$ admit a deterministic physical grouping into a number of cells depending only on $d,\gamma,C_{\rm cmp},D_*,a$ such that
+
+$$
+q_{\rm dec}\le a\sqrt\Delta,\qquad
+0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{202.3}
+$$
+
+The source conditionals and weight vectors can differ arbitrarily subject to these hypotheses; the theorem allows zero source weights and singular $P$. No positive spectral minimum enters the cell bound.
+
+*Proof.* Every summand $D(r\Vert T_j)-D(P\Vert Q)$ is nonnegative. Put $H_j=T_j-A$, $G_j=A^{-1/2}H_jA^{-1/2}$ and
+
+$$
+\mathcal E(H)=\int_0^\infty
+\|(A+vI)^{-1/2}H(A+vI)^{-1}\sqrt r\|_2^2\,dv.
+\tag{202.4}
+$$
+
+Sufficiency at $A$ implies $\operatorname{Tr}r\,D\log(A)[H]=0$ for every supported same-marginal direction $H$: the differentiable function $D(r\Vert A+tH)$ has a minimum at zero on a two-sided interval. Thus the ordered logarithmic remainder of §197 gives $\sum_j\beta_j\mathcal E(H_j)\le(1+\gamma)J$.
+
+First take $J>0$. Use the reference partition from §198: separate the tail $U=\{j:\mathcal E(H_j)>M^2J\}$, cover regular $H_j/\sqrt J$ in the energy seminorm at radius $\xi$, and cover regular $G_j$ at operator radius $\zeta$. The energy quotient has real dimension at most $d^2$, also for singular $r$. The reference partition has at most
+
+$$
+N_{\rm ref}=1+
+\left\lceil(1+2M/\xi)^{d^2}\right\rceil
+\left\lceil(1+2\gamma/\zeta)^{d^2}\right\rceil
+\tag{202.5}
+$$
+
+cells. Its tail mass is $w\le h/M^2$, where $h=1+\gamma$. Under every refinement $U$ remains a union of entire cells, and regular deviations from cell means are bounded by $2\xi\sqrt J$ in energy seminorm and $2\zeta$ in relative operator norm. Refine by Lemma 201.2, preserving these properties.
+
+Here are explicit estimates that justify using this construction for the actual benchmark. Write
+
+$$
+\begin{gathered}
+m_0=1-\gamma,\quad R_0=\sqrt{h/m_0},\quad U_0=1+R_0,\quad
+0<\zeta\le m_0/4,\\
+a_0=\frac{2\xi+2\zeta\sqrt h/m_0}{\sqrt{m_0}},\qquad
+K_0=2\sqrt{6d}/m_0.
+\end{gathered}
+\tag{202.6}
+$$
+
+Here $C_d$ is the finite dimension-only constant of Lemmas 196.1 and 197.1.
+
+Let $\mathcal J_r(T,S)=\operatorname{Tr}r[\log S+D\log(S)[T-S]-\log T]$ be the nonnegative weighted logarithmic remainder of §197. Set $J_j=\mathcal J_r(T_j,S_b)$, $L_b=\mathcal J_r(S_b,A)$. The regular energy calculation (198.7)–(198.8) and cancellation of the linear terms give, for every refinement,
+
+$$
+\sum_{j\notin U}\beta_jJ_j\le a_0^2J,\qquad
+\sum_j\beta_jJ_j+\sum_b\beta_bL_b=J.
+\tag{202.7}
+$$
+
+Indeed the first sum in the identity equals $\sum_j\beta_jD(r\Vert T_j)-\sum_b\beta_bD(r\Vert S_b)$, and $L_b=D(r\Vert S_b)-D(P\Vert Q)$. All terms are nonnegative. The ordinary relative-root estimate of §193 gives $\|V_j-I_E\|\le K_0\zeta$ on regular cells. Everywhere $\|V_j\|\le R_0$ and $\|V_j-I_E\|\le U_0$.
+
+Put $V_b=\sqrt{S_b}A^{-1/2}$. Supported cancellation yields
+
+$$
+\widehat Y_b=V_brV_b^*,\qquad
+Y_j=V_jV_brV_b^*V_j^*.
+$$
+
+Both amplitudes $V_b\sqrt r$ and $V_jV_b\sqrt r$ have Hilbert–Schmidt norm one individually, by the common-$Q$ trace identity. Applying (197.2) at $(T_j,S_b)$ and $(S_b,A)$ gives
+
+$$
+t_j:=\|(V_j-I_E)V_b\sqrt r\|_2
+\le C_d\sqrt{J_j}+C_d\|V_j-I_E\|\sqrt{L_b}.
+\tag{202.8}
+$$
+
+For regular labels, Cauchy–Schwarz and (202.7) bound the weighted sum by $C_d(a_0+K_0\zeta)\sqrt J$. On the tail, whole-cell Cauchy–Schwarz bounds it by $C_d(1+U_0)\sqrt{wJ}$. Since $\|Y_j-\widehat Y_b\|_1\le2t_j$, triangle inequality proves
+
+$$
+\sum_b\beta_b\|W_b\|_1\le D_{\rm ref}\sqrt J,\qquad
+D_{\rm ref}=2C_d\left[a_0+K_0\zeta+
+\frac{(1+U_0)\sqrt h}{M}\right].
+\tag{202.9}
+$$
+
+This is a weighted $L^1$ sum of Hilbert–Schmidt amplitude differences. It supplies no weighted squared-error estimate or tensorization without the extra hypothesis of §199.
+
+Apply Lemma 201.1. Regular conjugations cost at most $U_0K_0\zeta B_0\sqrt\Delta$. On a tail cell the two copies of $\bar F_b$ cost at most $2\beta_b\|\bar F_b\|_1$ by cell contraction, so Lemma 201.2 gives the full certificate
+
+$$
+\frac{q_{\rm dec}}{\sqrt\Delta}
+\le 2z+U_0K_0\zeta B_0+
+\frac{2B_0\sqrt{h\Lambda}}{M}+
+\frac{4\sqrt{D_*}}{\log\Lambda-1}+
+\sqrt{C_{\rm cmp}}D_{\rm ref}.
+\tag{202.10}
+$$
+
+Choose $\Lambda$ large first, then $M$ large, then $z,\xi,\zeta$ small to make this at most $a$. The finite count is $N_{\rm res}N_{\rm ref}$ with the stated dependence. The cap $D_*$ controls the rare-likelihood term; small reference mass alone would not control that term at the required scale.
+
+If $J=0<\Delta$, equality in every auxiliary conditional gives $Y_j=r$. Convexity in the reference and data processing also give $\widehat Y_b=r$ for every grouping, hence $W_b=0$. Use just an operator net for $G_j$ and the residual partition; (202.10) reduces to $2z+U_0K_0\zeta B_0$. This includes $C_{\rm cmp}=0$. If $\Delta=0$, equality along the whole physical channel chain gives exact reconstruction under every grouping. The loss and benchmark statements follow from Lemma 201.1 in all cases. $\square$
+
+**Proposition 202.2 (An automatic heterogeneous comparison condition).** Under (202.1), suppose, for a fixed $\kappa>0$,
+
+$$
+\ell_j\rho_j\ge\kappa r,\qquad
+\operatorname{Tr}\rho_jD\log(A)[H_j]\le0
+\quad\text{for every }j.
+\tag{202.11}
+$$
+
+Then (202.2) holds with $C_{\rm cmp}=(1+\gamma)/[\kappa(1-\gamma)]$.
+
+*Proof.* The ordered remainder identity gives
+
+$$
+D(\rho_j\Vert T_j)=D(\rho_j\Vert A)
+-\operatorname{Tr}\rho_jD\log(A)[H_j]+\mathcal J_{\rho_j}(T_j,A),
+\qquad
+\mathcal J_{\rho_j}(T_j,A)\ge
+\frac{\mathcal E_{\rho_j,A}(H_j)}{1+\gamma}.
+$$
+
+The energy is a positive linear functional of its state weight. Hence $\alpha_j\mathcal E_{\rho_j,A}(H_j)\ge\kappa\beta_j\mathcal E_{r,A}(H_j)$. Joint convexity followed by partial trace gives $\sum_j\alpha_jD(\rho_j\Vert A)\ge D(P\Vert Q)$; add $D(\alpha\Vert\beta)\ge0$. Thus
+
+$$
+\Delta\ge\frac{\kappa}{1+\gamma}\sum_j\beta_j\mathcal E_{r,A}(H_j),\qquad
+J\le\frac1{1-\gamma}\sum_j\beta_j\mathcal E_{r,A}(H_j).
+$$
+
+These imply the claim. The overlap condition itself entails $\ell_j\ge\kappa$, so this automatic subclass excludes zero source weights, although Theorem 202.1 does not. $\square$
+
+For a concrete mechanism, take $A=Q\otimes\tau$, $r=P\otimes\tau$, a faithful $\tau$, and a unitary involution $U$ on $K$ commuting with $\tau$. Require each $\rho_j$ invariant under $I_R\otimes U$ and each $H_j$ odd under that conjugation. Partial-trace invariance gives $\operatorname{Tr}_KH_j=0$, and equivariance of $D\log(A)$ makes the linear term in (202.11) zero. Heterogeneous invariant conditionals and unequal label weights satisfying the stated overlap are allowed, including singular $P$ and collapsing positive eigenvalues of $Q$.
+
+## 203. Uniform second relative derivatives and the affine sufficient fiber
+
+Fix a density $B$ with marginal $Q$, and constants $0<c\le C<\infty$. In the order chart $cB\le T\le CB$ on $E=\operatorname{supp}B$, write
+
+$$
+|H|_B=\|B^{-1/2}HB^{-1/2}\|,\qquad
+F(T)=\sqrt T B^{-1/2},\qquad
+r_B=\sqrt B L\sqrt B.
+\tag{203.1}
+$$
+
+The density $r_B$ need not have marginal $P$ or be sufficient. The notation $F(T)$ here is a root amplitude, distinct from the signed residual $F_j$ of §201.
+
+**Lemma 203.1 (Spectrum-independent relative Hessian).** With $L$ fixed by $P,Q$ as in (201.2),
+
+$$
+\begin{aligned}
+\|F(T)\|&\le\sqrt C,\\
+\|DF(T)[H]\|&\le\frac{\sqrt{dC}}c|H|_B,\\
+\|D^2F(T)[H,J]\|&\le
+\frac{2d^{3/2}\sqrt C}{c^2}|H|_B|J|_B,\\
+\|D^2\Phi(T)[H,J]\|_1&\le K|H|_B|J|_B,
+\qquad K=(4d^{3/2}+2d)C/c^2.
+\end{aligned}
+\tag{203.2}
+$$
+
+Consequently, for any $X,Z$ in the chart,
+
+$$
+\|(D\Phi(X)-D\Phi(Z))[H]\|_1
+\le K|X-Z|_B|H|_B.
+\tag{203.3}
+$$
+
+These bounds hold for singular $P$ and collapsing positive spectra of $B,T$.
+
+*Proof.* Let $U_H=D\sqrt T[H]$. Differentiating the root square gives $\sqrt T U_H+U_H\sqrt T=H$, with $U_H$ Hermitian. In a $T$ eigenbasis,
+
+$$
+(U_HT^{-1/2})_{ij}=
+\frac{\sqrt{t_i}}{\sqrt{t_i}+\sqrt{t_j}}
+(T^{-1/2}HT^{-1/2})_{ij}.
+$$
+
+The entrywise contraction is in Hilbert–Schmidt norm, not an asserted operator-norm Schur contraction. Thus $\|U_HT^{-1/2}\|\le\sqrt d|H|_T\le\sqrt d|H|_B/c$. The mixed root derivative $V_{HJ}$ solves
+
+$$
+\sqrt T V_{HJ}+V_{HJ}\sqrt T=-(U_HU_J+U_JU_H).
+$$
+
+Hermiticity gives $T^{-1/2}U_HU_JT^{-1/2}=(U_HT^{-1/2})^*(U_JT^{-1/2})$, so the relative norm of the right side is at most $2d|H|_T|J|_T$. Apply the same Sylvester bound and multiply on the right by $\sqrt T B^{-1/2}$ to obtain the first three estimates. Supported cancellation gives $\Phi(T)=F(T)r_BF(T)^*$ with $\operatorname{Tr}r_B=1$. The four product-rule terms and Schatten Hölder give the last estimate. Integrate along the convex segment from $X$ to $Z$ to prove (203.3). All differentiation takes place in the positive cone on $E$; no unweighted boundary Hessian bound is claimed. $\square$
+
+**Proposition 203.2 (Convexity and exact affinity of the sufficient fiber).** Fix $P,Q$. Suppose finitely many reference densities $A_j$ of marginal $Q$ are exact sufficient references, meaning
+
+$$
+r_j^A=\Phi(A_j),\qquad
+\operatorname{Tr}_Kr_j^A=P,\qquad
+D(r_j^A\Vert A_j)=D(P\Vert Q).
+\tag{203.4}
+$$
+
+For any probabilities $\lambda_j$, the mean $A_b=\sum_j\lambda_jA_j$ is also sufficient and
+
+$$
+\Phi(A_b)=\sum_j\lambda_j\Phi(A_j).
+\tag{203.5}
+$$
+
+This includes singular references and does not require a common commuting tilt.
+
+*Proof.* The direct-sum pair $\bigoplus_j\lambda_jr_j^A$, $\bigoplus_j\lambda_jA_j$ has entropy $D(P\Vert Q)$. Erasing $j$ gives $D(\sum_j\lambda_jr_j^A\Vert A_b)\le D(P\Vert Q)$, while partial trace gives the reverse inequality. Supported ordinary Petz equality therefore identifies $\sum_j\lambda_jr_j^A$ with $\Phi(A_b)$ and proves sufficiency. This proves affinity on the sufficient fiber; $\Phi$ is not asserted affine on the full order chart. $\square$
+
+## 204. Moving sufficient references and failure of every common comparison source
+
+**Theorem 204.1 (Grouping near moving exact sufficient references).** Use (201.1) and a density $B$ with marginal $Q$. Suppose densities $A_j$ satisfy (203.4), and for fixed $0<c\le C<\infty$, $L_0\ge0$,
+
+$$
+cB\le T_j,A_j\le CB,\qquad
+\sum_j\beta_j|T_j-A_j|_B\le L_0\sqrt\Delta.
+\tag{204.1}
+$$
+
+For fixed $D_*>0$ and any $a>0$, all such pairs with $\Delta\le D_*$ admit (202.3) with a cell bound depending only on $d,c,C,L_0,D_*,a$. No common-comparison entropy assumption or sufficiency at $B$ is required.
+
+*Proof.* For $\Delta>0$, refine the residual partition by separate radius-$u$ nets for $T_j$ and $A_j$ in $|\cdot|_B$. Each set lies in a radius-$C$ ball of real dimension at most $d^2$, so the number of cells is at most
+
+$$
+N_{\rm res}(d,D_*,z)
+\left\lceil(1+2C/u)^{d^2}\right\rceil^2.
+\tag{204.2}
+$$
+
+In a cell let $A_b=\sum_j\lambda_jA_j$, $S_b=\sum_j\lambda_jT_j$, $H_j=T_j-A_j$, and $H_b=S_b-A_b$. The two net assignments give $|A_j-A_b|_B,|T_j-S_b|_B\le2u$. For $X_j(t)=A_j+tH_j$ and $X_b(t)=A_b+tH_b$, all path points stay in the chart and $|X_j(t)-X_b(t)|_B\le2u$. Exact affinity (203.5) and $\sum_j\lambda_jH_j=H_b$ give the exact drift identity
+
+$$
+\begin{aligned}
+W_b&=\sum_j\lambda_j\Phi(T_j)-\Phi(S_b)\\
+&=\int_0^1\sum_j\lambda_j
+(D\Phi(X_j(t))-D\Phi(X_b(t)))[H_j]\,dt,\\
+\sum_b\beta_b\|W_b\|_1&\le
+2Ku\sum_j\beta_j|H_j|_B\le2KuL_0\sqrt\Delta.
+\end{aligned}
+\tag{204.3}
+$$
+
+The drift is controlled rather than set to zero. For $u\le c/4$, within-cell relative order about $S_b$ has parameter $\eta=2u/c\le1/2$. Lemma 193.3 and (193.17) give
+
+$$
+\|V_j ZV_j^*-Z\|_1\le g_d(\eta)\|Z\|_1,
+\qquad g_d(\eta)\le6\sqrt d\,\eta\le12\sqrt d\,u/c
+$$
+
+for Hermitian $Z$. There is no reference tail. Lemmas 201.1–201.2 therefore give
+
+$$
+q_{\rm dec}\le(2z+uA_0)\sqrt\Delta,\qquad
+A_0=12\sqrt d\,B_0/c+2KL_0.
+\tag{204.4}
+$$
+
+Take $z=a/4$ and $u=\min\{c/4,a/(2A_0)\}$. This proves the error bound with (204.2). The other statements follow from Lemma 201.1. If $\Delta=0$, equality along the physical channel chain gives exact reconstruction for any grouping. $L_0=0$ is allowed. $\square$
+
+**Proposition 204.2 (Two separated anchors, spectral collapse, and no common comparison source).** In retained-first basis $(00,01,10,11)$ take
+
+$$
+\begin{gathered}
+P=(I+X/3)/2,\quad Q=\operatorname{diag}(1-q,q),\quad 0<q\le1/4,\\
+\tau_+=\operatorname{diag}(3/4,1/4),\quad
+\tau_-=\operatorname{diag}(1/4,3/4),\quad
+B=Q\otimes I_2/2,\\
+A_s=Q\otimes\tau_s,\quad r_s=P\otimes\tau_s\quad(s=+,-).
+\end{gathered}
+\tag{204.5}
+$$
+
+Assign either sign to each label, with total $\beta$ mass $1/2$ per sign. Put $\alpha=\beta$, $\rho_j=r_{s(j)}$. Let $G$ be the adjacency matrix of the three-edge path through the four listed basis indices, $H_s=\sqrt{A_s}G\sqrt{A_s}$, $t_j\in[1/2,1]$, and
+
+$$
+T_j=A_{s(j)}+\epsilon t_jH_{s(j)},\qquad 0<\epsilon\le1/8.
+\tag{204.6}
+$$
+
+Then (204.1) holds uniformly with $d=4$, $c=3/8$, $C=15/8$, $L_0=\sqrt{5120}$. The two anchors remain separated: $|A_+-A_-|_B=1$ and $\|r_+-r_-\|_1=1$. Nevertheless, for every density $r$ with retained marginal $P$,
+
+$$
+\sum_j\beta_jD(r\Vert T_j)-D(P\Vert Q)
+\ge \delta_0-\log(1+2\epsilon),\qquad
+\delta_0=\log(2/\sqrt3)>0,
+\tag{204.7}
+$$
+
+whereas $\Delta\le16\epsilon^2/3$. Thus no finite uniform common-comparison constant as in (202.2) works along $\epsilon\downarrow0$, even if its comparison state and sufficient reference depend on the instance.
+
+*Proof.* The anchors are sufficient by product entropy identities. Every path edge flips the $K$ index, so $\operatorname{Tr}_KH_s=0$. Since $\|G\|\le2$ and $B/2\le A_s\le3B/2$, all references have marginal $Q$, $3B/8\le A_s,T_j\le15B/8$, and $|H_s|_B\le3$.
+
+For $f_s(x)=D(r_s\Vert A_s+xH_s)-D(r_s\Vert A_s)$, the linear term is zero: the resolvents and $r_s$ preserve the $K$ index while $H_s$ flips it. With $R_v=(A_s+vI)^{-1}$ and $Z_v=R_v^{1/2}H_sR_v^{1/2}$, the ordered identity is
+
+$$
+f_s(x)=x^2\int_0^\infty
+\operatorname{Tr}r_sR_v^{1/2}Z_v^2(I+xZ_v)^{-1}R_v^{1/2}\,dv.
+\tag{204.8}
+$$
+
+For $0\le x\le1/8$, $\|Z_v\|\le2$ makes the inverse lie between $4I/5$ and $4I/3$, commuting with $Z_v^2$. Let $E_s=\mathcal E_{r_s,A_s}(H_s)$. The lower estimate is $f_s(x)\ge(4/5)x^2E_s$. For the upper estimate put $B_v=A_s(A_s+vI)^{-1}$. Then $Z_v=B_v^{1/2}GB_v^{1/2}$, $Z_v^2\le4B_v$, and $\int_0^\infty R_v^{1/2}B_vR_v^{1/2}\,dv=I$. Hence $f_s(x)\le16x^2/3$ without a spectral floor.
+
+Now $\lambda_{\min}(r_s)=1/12$, $A_s\le I$, and the bright path edge with its transpose gives $\|H_s\|_2^2\ge(3/8)(1-q)^2\ge27/128$. Bounding the three resolvent factors below in the quadratic trace gives
+
+$$
+E_s\ge\frac1{12}\frac{27}{128}
+\int_0^\infty(1+v)^{-3}\,dv=\frac9{1024},\qquad
+\frac9{1280}x^2\le f_s(x)\le\frac{16}3x^2.
+$$
+
+Direct-sum entropy and $t_j\in[1/2,1]$ imply
+
+$$
+\frac9{5120}\epsilon^2\le
+\Delta=\sum_j\beta_j f_{s(j)}(\epsilon t_j)
+\le\frac{16}3\epsilon^2,\qquad
+\sum_j\beta_j|T_j-A_{s(j)}|_B\le3\epsilon
+\le\sqrt{5120}\sqrt\Delta.
+\tag{204.9}
+$$
+
+All constants are uniform for every positive $q$ and arbitrary permitted labels. Positive $q$ may tend to zero at an unrelated rate to $\epsilon$; literal $q=0$ is excluded because the faithful $P$ would not be supported by $Q$.
+
+Finally product logarithms and the fixed marginal of $r$ give exactly
+
+$$
+\frac{D(r\Vert A_+)+D(r\Vert A_-)}2-D(P\Vert Q)
+=D(r\Vert P\otimes I_2/2)+\delta_0.
+$$
+
+The order $T_j\le(1+2\epsilon)A_{s(j)}$ and operator monotonicity of log prove (204.7), uniformly even over entangled or instance-dependent $r$ with marginal $P$. For $\epsilon\le(e^{\delta_0/2}-1)/2$, the left side of (204.7) is at least $\delta_0/2$, and its ratio to $\Delta$ is at least $3\delta_0/(32\epsilon^2)$. Theorem 204.1 still applies. $\square$
+
+The obstruction concerns the auxiliary entropy criterion, with the specified marginal $P$. It is not an obstruction to every reference-change method: $B$ itself is sufficient, and the references even satisfy a symmetric relative neighborhood about $B$ with radius $7/8$. Label-dependent anchors are precisely what Theorem 204.1 uses. Neither this family nor the theorem exhibits a strict score above six.
+
+## 205. The exact sufficient-reference fiber of a retained qubit
+
+**Theorem 205.1 (Complete sufficient-fiber classification).** Let $Q$ be faithful on a retained qubit, $P$ any retained density, and $T$ a possibly singular density on $R\otimes K$ with marginal $Q$. Define $r=\Phi(T)$. The conditions $\operatorname{Tr}_Kr=P$ and $D(r\Vert T)=D(P\Vert Q)$ hold exactly for the following references:
+
+- If $P=Q$, every $T$ of marginal $Q$ is sufficient and $r=T$.
+- If $P,Q$ commute and differ, in their common eigenbasis $T=\bigoplus_{i=0}^1Q_i\tau_i$, with arbitrary environment densities $\tau_i$, and $r=\bigoplus_iP_i\tau_i$.
+- If $P,Q$ do not commute, $T=Q\otimes\tau$ with an arbitrary environment density $\tau$, and $r=P\otimes\tau$.
+
+*Proof.* Sufficiency of the listed forms follows from direct-sum and product entropy identities. For necessity first take faithful $P$. On $E=\operatorname{supp}T$, both $T$ and $r$ are faithful. Restrict the physical partial trace to $E$; its unital adjoint is $\Psi(B)=E(B\otimes I)E$. The exact nonnegative shifted defects of Theorem 180.1 vanish at every $u>0$. Faithfulness of their state weights makes both Schwarz defects at
+
+$$
+K_u=(L_Q+uR_P)^{-1}P
+$$
+
+zero. The Schwarz defects of a compression are squared off-diagonal blocks; hence $E$ reduces $K_u\otimes I$ and its adjoint. The vanishing Sylvester defect gives
+
+$$
+r=T\Psi(K_u)+u\Psi(K_u)r.
+\tag{205.1}
+$$
+
+Expand at infinity after right-multiplying the defining equation of $K_u$ by $P^{-1}$:
+
+$$
+K_u=u^{-1}I-u^{-2}X+u^{-3}Y+O(u^{-4}),\qquad
+X=QP^{-1},\quad Y=Q^2P^{-2}.
+$$
+
+Thus $E$ reduces $X\otimes I$, and coefficients of (205.1) give
+
+$$
+T=\Psi(X)r,\qquad T\Psi(X)=\Psi(Y)r.
+\tag{205.2}
+$$
+
+If $P,Q$ commute and differ, $X$ is Hermitian with two distinct eigenvalues. The support splits over those eigenspaces. Hermiticity of $T=\Psi(X)r$ makes $r$ commute with $\Psi(X)$; the same holds for $T$. This yields the asserted blocks on their respective environmental supports, and the marginal fixes their traces to $Q_i$.
+
+If $[P,Q]\ne0$, $X$ is nonnormal: it is similar to the positive Hermitian $M=Q^{1/2}P^{-1}Q^{1/2}$, and normality with positive real spectrum would make $X$ Hermitian, forcing $[P,Q]=0$. A unital qubit $*$-algebra containing a nonnormal matrix is all of $M_2$: diagonalize a nonscalar Hermitian member and use a nonzero off-diagonal entry of another member to generate the matrix units. Hence $E$, which reduces $X$ and $X^*$, equals $I_R\otimes E_K$. Restrict the environment to $E_K$ so retained matrices act without compression.
+
+Put $B'=Q^{-1/2}TQ^{-1/2}$. From the first identity in (205.2), $r=PQ^{-1}T$. Hermiticity of its conjugate $Q^{-1/2}rQ^{-1/2}=M^{-1}B'$ gives $[B',M]=0$. The second identity, after substitution, gives $(Q^{-1}T)X=X(Q^{-1}T)$, equivalently
+
+$$
+[B',QMQ^{-1}]=0.
+\tag{205.3}
+$$
+
+The matrix $M$ has distinct eigenvalues. In its eigenbasis, if $QMQ^{-1}$ were diagonal, $Q$ would preserve or exchange its two one-dimensional eigenspaces. Exchange contradicts positivity of $Q$; preservation contradicts $[P,Q]\ne0$. Thus $QMQ^{-1}$ has a nonzero off-diagonal entry. The first commutator makes $B'$ block diagonal in that basis, and (205.3) equates the two environmental blocks. Therefore $B'=I_R\otimes\tau$ and $T=Q\otimes\tau$, with $\operatorname{Tr}\tau=1$.
+
+For singular $P$, the same completed Petz decoder for $T$ reconstructs both $r$ and $T$. It therefore reconstructs $r_\delta=(1-\delta)r+\delta T$ from $P_\delta=(1-\delta)P+\delta Q$ for $0<\delta<1$. Data processing in both directions gives equality for this faithful source relative to $T$ on $E$. Moreover $[P_\delta,Q]=(1-\delta)[P,Q]$ and $P_\delta=Q$ if and only if $P=Q$. Apply the faithful classification to $T$ and then the explicit ordinary formula for its original $r$. This proves necessity without a positive eigenvalue bound or inversion of singular $P$. $\square$
+
+**Corollary 205.2 (Explicit chart-preserving anchor assignments).** In the commuting unequal case let $\Pi$ pinch in a common retained eigenbasis and assume $\Pi(B)=B$. Then $A_j=\Pi(T_j)$ is sufficient and $cB\le T_j\le CB$ implies $cB\le A_j\le CB$. Thus the displacement tested in (204.1) consists exactly of the off-diagonal retained blocks. In the noncommuting case, if $B=Q\otimes\tau_0$, set $A_j=Q\otimes\operatorname{Tr}_RT_j$. These anchors are sufficient and preserve the same chart bounds. Neither assignment deduces its displacement bound from loss.
+
+*Proof.* Pinching is positive, preserves the already pinched marginal $Q$ and chart reference $B$, and produces the two-block form of Theorem 205.1. In the product-chart case, partial trace over $R$ gives $c\tau_0\le\operatorname{Tr}_RT_j\le C\tau_0$; tensor by $Q$ and use the noncommuting classification. These arguments also preserve common support for singular chart matrices. $\square$
+
+## 206. True loss need not control distance to the exact sufficient fiber
+
+**Proposition 206.1 (A discontinuity at a commuting retained pair).** The moving-anchor displacement hypothesis (204.1) does not follow from true small loss, even in a fixed finite relative chart with faithful physical states.
+
+*Proof.* Take
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(2/3,1/3),\quad P_0=I_2/2,\quad
+\tau_0=\operatorname{diag}(3/4,1/4),\quad
+\tau_1=\operatorname{diag}(1/4,3/4),\\
+T=\bigoplus_iQ_i\tau_i,\qquad
+r_0=\bigoplus_i(P_0)_i\tau_i,\qquad
+r_\epsilon=r_0+(\epsilon/4)X\otimes I_2,\quad
+P_\epsilon=P_0+(\epsilon/2)X.
+\end{gathered}
+\tag{206.1}
+$$
+
+For sufficiently small $|\epsilon|$, $r_\epsilon$ remains faithful and has marginal $P_\epsilon$. The actual loss
+
+$$
+\Delta_\epsilon=D(r_\epsilon\Vert T)-D(P_\epsilon\Vert Q)
+$$
+
+is analytic near zero, nonnegative by data processing, and zero at zero. Hence $\Delta_\epsilon=O(\epsilon^2)$. For $\epsilon\ne0$, $[P_\epsilon,Q]\ne0$. If the loss were zero, supported equality would make $T$ sufficient for this retained pair, contrary to its nonproduct form and Theorem 205.1. Thus $\Delta_\epsilon>0$.
+
+Every exact sufficient anchor at $(P_\epsilon,Q)$ has form $Q\otimes\tau$, and for every environment density $\tau$,
+
+$$
+\begin{aligned}
+\|T-Q\otimes\tau\|_1
+&=\sum_iQ_i\|\tau_i-\tau\|_1\\
+&\ge\min_iQ_i\,\|\tau_0-\tau_1\|_1=1/3.
+\end{aligned}
+\tag{206.2}
+$$
+
+For any trace-one chart density $B$ supporting the difference, Schatten Hölder gives $\|Z\|_1\le|Z|_B$ for Hermitian $Z$. Therefore no such anchor can approach $T$ in relative norm at rate $O(\sqrt{\Delta_\epsilon})$. A chart with uniform constants is available already at $B=Q\otimes I_2/2$, since $B/2\le T\le3B/2$; the trace-norm obstruction holds even for all anchors outside this chart. Repeat the same source/reference pair across any number of equal-weight labels to obtain the same failure of the weighted displacement condition. The physical retained map remains partial trace. $\square$
+
+This is a comparison-hypothesis obstruction, not a failure of physical grouping: identical repeated blocks can be grouped exactly. It shows that the exact sufficient set changes discontinuously when retained commutation is broken. The counterexample varies $P_\epsilon$ toward a commuting pair: it does not exclude estimates with uncontrolled dependence on a fixed noncommuting $P,Q$, or estimates away from that locus. It motivates measuring transverse reference directions together with the retained family, without proving a uniquely necessary scaling. Neither comparison assumption in §§202 and 204 has been deduced from small loss alone.
+
+## 207. A sign-qubit recoding of the collective energy-tail obstruction
+
+**Proposition 207.1 (Collective obstruction inside a shrinking relative neighborhood).** The common-source hypotheses of Theorem 198.1, even with relative radius tending to zero, do not imply the energy-tail hypothesis of Theorem 199.1 or bounded-output two-way collective simulation on the true $N\Delta$ scale.
+
+*Proof.* Use the exact multispectral experiment (188.1)–(188.3), with $m\ge2$, $a_i=m^{-2i}$, $b=a_m^2/(2m)$ and faithful retained density $P$. Keep its original laws $\alpha^{\rm old},\beta^{\rm old}$. Recode the old sign as a classical qubit $K$, keep $i$ as the external label, split the old zero label by an independent fair sign under both hypotheses, and swap source and reference. There are physical CPTP maps in both directions exact on both states: the forward map relabels the nonzero basis labels and tosses that coin at zero; the reverse measures and relabels, merging the two zero signs. Off-diagonal inputs can be dephased, so these are channels on the full matrix spaces.
+
+Let $w_i=b/a_i^2$ for $i>0$ and $w_0=\beta^{\rm old}_0$. The new source and reference have exactly the same external weights $\alpha_i=\beta_i=w_i$, and
+
+$$
+\rho_i=r=A=P\otimes I_2/2,\qquad
+T_i=P\otimes\operatorname{diag}((1+a_i)/2,(1-a_i)/2)\ (i>0),
+\qquad T_0=A.
+\tag{207.1}
+$$
+
+Their retained pair is $P=Q$, their core dimension is $d=4$, and $A$ is exactly sufficient. Moreover $(1-\gamma_m)A\le T_i\le(1+\gamma_m)A$ with $\gamma_m=a_1=m^{-2}\le1/4$. The true directed loss is now the swapped divergence
+
+$$
+\Delta_m=D(\beta^{\rm old}\Vert\alpha^{\rm old})
+=-\frac12\sum_{i=1}^mw_i\log(1-a_i^2)
+=\frac{mb}2(1+O(m^{-4}))\sim\frac{a_m^2}4.
+\tag{207.2}
+$$
+
+It has ratio tending to one to the original directed loss (188.4). Thus $N_m\Delta_m\to\ell\in(0,\infty)$ is the same asymptotic window as in Theorem 188.1. The reversible recoding preserves native trace contrast and testing risk, and swapping hypotheses preserves equal-prior risk. Every encoder of the new environment $K\otimes\mathbb C^{m+1}$ into dimension $h_m=o(m)$, applied separately and identically to each copy, composes with the forward recoding to give an old encoder of that same output dimension. Theorem 188.1 therefore gives compressed collective risk tending uniformly to $1/2$, native risk tending to $\Phi_{\rm N}(-\sqrt{\ell/2})$, and reverse half-trace deficiency tending to
+
+$$
+\frac12-\Phi_{\rm N}(-\sqrt{\ell/2})>0,
+\tag{207.3}
+$$
+
+where $\Phi_{\rm N}$ denotes the standard normal distribution function. The reverse infimum allows arbitrary collective CPTP decoders. Forward deficiency is zero. A direct collective encoder acting on all $N_m$ inputs is outside this assertion, exactly as in §188.
+
+It remains to check the actual energy-tail condition. For $H_i=T_i-A$, the commuting matrices in (202.4) give
+
+$$
+\mathcal E(H_i)=a_i^2/2\quad(i>0),\qquad
+\mathcal E(H_0)=0,\qquad
+\sum_iw_i\mathcal E(H_i)=mb/2.
+\tag{207.4}
+$$
+
+Indeed, at a diagonal entry of $A$ with eigenvalue $s$, $H_i$ has entry $\pm s a_i$ and the state weight $r$ is $s$; the integral is $s a_i^2/2$, since $\int_0^\infty s^2(s+v)^{-3}\,dv=1/2$. Sum the weights $s$ to one. Each nonzero external level consequently contributes $b/2$ to the weighted energy.
+
+For each fixed $M$, eventually every $i\le m-1$ lies in $\{i:\mathcal E(H_i)>M^2\Delta_m\}$, because $a_i/a_m\ge m^2$ and (207.2) holds. Therefore
+
+$$
+\frac{\sum_{\mathcal E(H_i)>M^2\Delta_m}w_i\mathcal E(H_i)}{\Delta_m}
+\longrightarrow1.
+\tag{207.5}
+$$
+
+The lower bound uses $(m-1)b/2$ and the upper bound uses the full energy $mb/2$. No common function $w(M)\to0$ can satisfy (199.1) for this class. This is a concrete decision obstruction under the common-source relative-neighborhood hypotheses, stronger than the total-energy counterexample of Proposition 199.3, and consistent with the one-copy grouping conclusion of Theorem 198.1. $\square$
+
+## 208. Provenance, conditional scores and remaining scope
+
+The mathematical inputs for §§201–206 are the owner's `proof.txt`, `moving-sufficient-reference-proof.txt`, and `sufficient-fiber-proof.txt` in the heterogeneous-relative-cells research workspace. Section 207 uses the previously saved `tensor-tail-obstruction.txt` from the affine-label-commutant workspace; the publisher independently checked its sign recoding, swapped directed loss, output-channel composition and weighted energy against the exact physical construction and quantifiers of Continuation II §188. The working-file paths identify provenance; the complete arguments and assumptions needed by readers are given above.
+
+The production context is the owner's proof workspace followed by the repository's `theory-volume-template` and `codex-theory-ingest` writing/intake skills. The common-comparison independent audit returns PASS. Its clarifications appear in the signed block formulas, whole-cell contraction, explicit rare-likelihood budget and weighted $L^1$ amplitude estimate of §§201–202. The moving-reference independent audit returns APPROVE; its full relative Hessian calculation, explicit decoder constants, simplification $L_0=\sqrt{5120}$ and restriction of the comparison obstruction to marginal $P$ appear in §§203–204. The sufficient-fiber independent audit returns PASS, including singular sources, singular reference supports and the added explicit anchor assignments; its clarification about varying retained pairs and the limits of the distance counterexample is incorporated in §206. All three verdicts were read before PR creation. These are ordinary mathematical reviews, not Lean verification or formal acceptance; distinct review seats do not establish model-family independence.
+
+For an actual qualifying strict seed $e^2>(6+\eta)\Delta>0$, where $e=\|\rho-Y\|_1$, choose $a<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Contractivity and exact reverse benchmark transport give $e_T=\|\rho_T-Y_T\|_1\ge e-q_{\rm dec}>\sqrt{6+\eta/2}\sqrt\Delta$. If $\Delta_T=0$, supported equality for the compressed retained channel would give $\rho_T=Y_T$, a contradiction. Hence $0<\Delta_T\le\Delta$ and the compressed score exceeds $6+\eta/2$. The usual cap $D_*=2/3$ suffices since $e\le2$. This is a conditional transfer for seeds satisfying the corresponding comparison or moving-anchor hypotheses; no strict seed or resolution of the sharp constant-six problem is supplied.
+
+The sufficient conditions in Theorems 202.1 and 204.1 differ, and the two obstructions identify their separate limitations. Neither yields unrestricted heterogeneous grouping from small loss. The moving-reference theorem permits fixed separation of exact anchors; the distance obstruction concerns changes of the retained pair near a commuting point. Section 207 concerns per-copy environment encoding with collective tests and arbitrary collective reverse channels, not unrestricted collective encoding. The added theorems do not supply §199's squared-amplitude estimate for arbitrary heterogeneous classes. All cell bounds are independent of positive spectral minima within the stated supports, not assertions about incompatible singular retained supports.
+
+The ingredients inherited from earlier sections are Umegaki data processing, supported ordinary Petz equality, the retained-qubit recovery estimate already used in §193, the exact shifted defects of §180, and the finite-pole and root estimates of §§196–198. Elementary additions use Sylvester equations, ordered resolvent calculus, Schatten Hölder and finite-dimensional norm-ball packing. Petz equality is literature-attested; these particular extensions and comparison examples are repository-derived arguments. No literature-priority or external novelty claim is made, and no new native, Lean, freezing or coverage claim is made.
+
+## 追加锚（本行以下为增补区）

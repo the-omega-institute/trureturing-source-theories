@@ -1,0 +1,48 @@
+**Theorem 204.1 (Grouping near moving exact sufficient references).** Use (201.1) and a density $B$ with marginal $Q$. Suppose densities $A_j$ satisfy (203.4), and for fixed $0<c\le C<\infty$, $L_0\ge0$,
+
+$$
+cB\le T_j,A_j\le CB,\qquad
+\sum_j\beta_j|T_j-A_j|_B\le L_0\sqrt\Delta.
+\tag{204.1}
+$$
+
+For fixed $D_*>0$ and any $a>0$, all such pairs with $\Delta\le D_*$ admit (202.3) with a cell bound depending only on $d,c,C,L_0,D_*,a$. No common-comparison entropy assumption or sufficiency at $B$ is required.
+
+*Proof.* For $\Delta>0$, refine the residual partition by separate radius-$u$ nets for $T_j$ and $A_j$ in $|\cdot|_B$. Each set lies in a radius-$C$ ball of real dimension at most $d^2$, so the number of cells is at most
+
+$$
+N_{\rm res}(d,D_*,z)
+\left\lceil(1+2C/u)^{d^2}\right\rceil^2.
+\tag{204.2}
+$$
+
+In a cell let $A_b=\sum_j\lambda_jA_j$, $S_b=\sum_j\lambda_jT_j$, $H_j=T_j-A_j$, and $H_b=S_b-A_b$. The two net assignments give $|A_j-A_b|_B,|T_j-S_b|_B\le2u$. For $X_j(t)=A_j+tH_j$ and $X_b(t)=A_b+tH_b$, all path points stay in the chart and $|X_j(t)-X_b(t)|_B\le2u$. Exact affinity (203.5) and $\sum_j\lambda_jH_j=H_b$ give the exact drift identity
+
+$$
+\begin{aligned}
+W_b&=\sum_j\lambda_j\Phi(T_j)-\Phi(S_b)\\
+&=\int_0^1\sum_j\lambda_j
+(D\Phi(X_j(t))-D\Phi(X_b(t)))[H_j]\,dt,\\
+\sum_b\beta_b\|W_b\|_1&\le
+2Ku\sum_j\beta_j|H_j|_B\le2KuL_0\sqrt\Delta.
+\end{aligned}
+\tag{204.3}
+$$
+
+The drift is controlled rather than set to zero. For $u\le c/4$, within-cell relative order about $S_b$ has parameter $\eta=2u/c\le1/2$. Lemma 193.3 and (193.17) give
+
+$$
+\|V_j ZV_j^*-Z\|_1\le g_d(\eta)\|Z\|_1,
+\qquad g_d(\eta)\le6\sqrt d\,\eta\le12\sqrt d\,u/c
+$$
+
+for Hermitian $Z$. There is no reference tail. Lemmas 201.1–201.2 therefore give
+
+$$
+q_{\rm dec}\le(2z+uA_0)\sqrt\Delta,\qquad
+A_0=12\sqrt d\,B_0/c+2KL_0.
+\tag{204.4}
+$$
+
+Take $z=a/4$ and $u=\min\{c/4,a/(2A_0)\}$. This proves the error bound with (204.2). The other statements follow from Lemma 201.1. If $\Delta=0$, equality along the physical channel chain gives exact reconstruction for any grouping. $L_0=0$ is allowed. $\square$
+
