@@ -3136,3 +3136,600 @@ The energy condition follows directly from (58.4), $\delta_{16}\ge0$ and $K\le h
 At $q=1/4097$ the Gibbs density $D$ has $\Delta(D)=0$, so a universal strict-positive assertion on an occupation interval containing that state would be false. No negative state is exhibited here. The unrestricted unequal-odds two-mode inequality and Wu's full Conjecture 3.14 remain unresolved by this result. The proof supplied here is analytic with an exact rational scalar replay; no new Lean verification is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 59. A recovery-controlled complete occupation window at unequal odds $(2,16)$
+
+This section proves a complete cold-occupation window below the endpoint of §58. The additional estimate is the finite recovery penalty of Theorem 52.1, retained in the warm coherence/entropy tradeoff. It uses the literal signed CAR energies and the exact binary entropies. No limiting warm-energy coefficient is used as a finite estimate.
+
+### 59.1. Physical normalization and full-fiber theorem
+
+Use warm-first occupation order $00,01,10,11$, ordinary traces and partial traces, and
+$$
+e=|0\rangle\langle1|,\qquad Z=\operatorname{diag}(1,-1),\qquad
+J_r=e\otimes I,\qquad J_R=Z\otimes e,\qquad (r,R)=(2,16).
+$$
+Put
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=d_2\otimes d_{16},\qquad
+\gamma_t=\frac9{4(1+t^3)},\qquad
+\alpha=\alpha_3^*(3\log16)=\frac{255}{1456\log2}.
+$$
+The actual Gibbs ratios are $(8,4096)$ and the cap is $\beta=3\log16=12\log2$. For a complex trace-one PSD density $\rho\in M_4(\mathbb C)$, define
+$$
+\begin{aligned}
+E_t(\rho;J)&=\gamma_t\left[\operatorname{Tr}\rho(t^3JJ^*+J^*J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^*)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^*)\right],\\
+D_{\rm rel}(\rho\Vert D)&=\operatorname{Tr}(\rho\log\rho)-\operatorname{Tr}(\rho\log D),\\
+\Delta(\rho)&=E_2(\rho;J_r)+E_{16}(\rho;J_R)-\alpha D_{\rm rel}(\rho\Vert D),\\
+\sigma&=\operatorname{Tr}_{\rm warm}\rho,\qquad q=\sigma_{00},\qquad s=\lambda_{\min}(\sigma).
+\end{aligned}                                                        \tag{59.1}
+$$
+All logarithms are natural, powers are positive spectral powers, and $0\log0=0$.
+
+**Theorem 59.1 (Recovery-controlled closed occupation window).** Every density in (59.1) with
+$$
+q_0:=\frac{1373}{20000}\le q\le q_1:=\frac{69}{1000}
+$$
+satisfies
+$$
+\boxed{\qquad \Delta(\rho)>\frac1{10000000}.\qquad}                  \tag{59.2}
+$$
+This covers each entire occupation fiber: warm occupation and energy, feasible cold marginal spectrum, joint spectrum, multiplicities, and complex eigenframe are unrestricted. All ranks $1,2,3,4$ are included. The newly covered complete fibers relative to §58 are $[1373/20000,69/1000)$.
+
+For a nonzero physical observable $X\ge0$, set $G=D^{1/6}$, $Y=GXG$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$. In the physical normalization of §§45 and 58,
+$$
+\begin{aligned}
+\mathfrak D(X)&=\frac98\operatorname{Tr}\bigl(Y^2G\mathcal L(X)G\bigr)-\alpha H_D(Y)=T\Delta(\rho),\\
+H_D(Y)&=\operatorname{Tr}(Y^3\log Y^3)-T\log T-\operatorname{Tr}(Y^3\log D).
+\end{aligned}                                                        \tag{59.3}
+$$
+Consequently $\mathfrak D(X)>T/10000000$ under the induced occupation condition. Conversely $X=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every density with $T=1$. At $X=0$ the homogeneous deficit is zero. This is Wu v1 (3.54) at the coefficient of (3.55). [Wu v1](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+### 59.2. Signed decomposition and the finite recovery penalty
+
+Write
+$$
+E=E_2(\rho;J_r),\qquad \gamma=\frac9{4\cdot4097},\qquad
+\alpha(2)=\frac9{28\log2},\qquad
+\theta=1-\frac\alpha{\alpha(2)}=\frac{71}{156}.
+$$
+Let $\mathcal P_\sigma$ pinch in a cold eigenbasis, let $K=S(\mathcal P_\sigma\rho)-S(\rho)$, and let $u$ be the squared Hilbert--Schmidt norm of one cold off-diagonal block of $\sqrt\rho$ in that basis. Theorem 46.1 gives
+$$
+\Delta=\delta_{16}(\sigma)+G_{16}+\theta E
+ +(1-\theta)(J_\sigma+R_\sigma)-\alpha K,                            \tag{59.4}
+$$
+where
+$$
+\begin{aligned}
+\delta_{16}(\sigma)&=E_{16}(\sigma;e)-\alpha D_{\rm rel}(\sigma\Vert d_{16}),\\
+G_{16}&=E_{16}(\rho;Z\otimes e)-E_{16}(\sigma;e),\\
+J_\sigma&=E_2(\rho;e\otimes I)-E_2(\mathcal P_\sigma\rho;e\otimes I),\\
+R_\sigma&=\sum_i s_i\left[E_2(\tau_i;e)-\alpha(2)D_{\rm rel}(\tau_i\Vert d_2)\right].
+\end{aligned}
+$$
+Here $s_i$ are the actual cold eigenvalues and $\tau_i$ the normalized warm conditionals; zero-mass terms contribute zero. All three remainders are nonnegative. In particular, warm occupation pinching preserves the signed cold energy. Its resulting warm blocks have jumps $e,-e$, with identical one-qubit energies; convexity and homogeneity give $G_{16}\ge0$. This keeps the actual $Z\otimes e$ joint jump. Cold eigenbasis pinching preserves $e\otimes I$, giving $J_\sigma\ge0$, and the one-qubit inequality gives $R_\sigma\ge0$. The same one-qubit inequality gives $\delta_{16}\ge0$. Also $K\le h(s)$, where $h(p)=-p\log p-(1-p)\log(1-p)$.
+
+For $0<s<1/2$, put $b_s=1-s$ and $v=u/(s b_s)$. Theorem 52.1 states
+$$
+0\le v\le1,\qquad
+H_s(u)-K\ge\frac{s b_s v^2}{4}\|\omega_0-\omega_1\|_1^2
+\ge s b_s v^2(1-v)^2,\qquad
+H_s(u)=s h(u/s)+b_s h(u/b_s).                                      \tag{59.5}
+$$
+The normalized purifying conditional states are $\omega_i=\sqrt\rho P_i\sqrt\rho/s_i$, with their common basis transpose suppressed. Transposition preserves every entropy and norm used here. For completeness, the recovery factor follows as follows. The identity
+$$
+s b_s-u=\|\rho^{1/4}(P_0-sI)\rho^{1/4}\|_2^2
+$$
+gives $v\le1$. The two-measurement probability table has entries $s-u,u,u,b_s-u$. The Holevo-information loss under the second measurement is exactly $H_s(u)-K$.
+
+The universal rotated Petz recovery theorem, with reference $\rho=s\omega_0+b_s\omega_1$, gives a common recovery map whose prepared states are $\mathcal U(\omega_i)$. Here $\mathcal U$ averages unitary conjugations by imaginary powers of $\rho$ on its support; it fixes $\rho$ and contracts trace norm. Writing $A=\omega_0-\omega_1$, the recovered conditional errors are $b_s[A-(1-v)\mathcal U(A)]$ and $-s[A-(1-v)\mathcal U(A)]$. Their common factor has norm at least $v\|A\|_1$. The fidelity recovery bound and the Fuchs--van de Graaf inequality bound each relative-entropy loss below by one quarter of the squared trace-norm error. Weighting by $s,b_s$ gives $s b_s v^2\|A\|_1^2/4$. The measured conditional laws differ in trace norm by $2(1-v)$, yielding (59.5). Both conditionals are supported on $\rho$, so no faithful joint state is required. [Junge--Renner--Sutter--Wilde--Winter v3, Theorem 2.1 and Remark 2.2](https://arxiv.org/abs/1509.07127v3)
+
+For $E\le1/3$, Theorem 46.1 additionally gives $E\ge2u$. Therefore
+$$
+\theta E-\alpha K\ge2\theta s b_s v-\alpha H_s(s b_s v)
+ +\alpha s b_s v^2(1-v)^2.                                       \tag{59.6}
+$$
+This is a finite estimate on the same actual state, with the same marginal eigenbasis. The asymptotic coefficient $9/4$ of Theorems 50.1 and 52.2 is not substituted for the coefficient $2$ in (59.6).
+
+### 59.3. Exact entropy optimization and cold directed terms
+
+Define
+$$
+\begin{aligned}
+g(v)&=v^2(1-v)^2,\\
+F_0(s,v)&=2\theta s(1-s)v+\alpha\left[h(s)-H_s(s(1-s)v)\right],\\
+F_+(s,v)&=F_0(s,v)+\alpha s(1-s)g(v),\\
+L_+(s)&=\max_{0\le v\le1}\left\{\alpha H_s(s(1-s)v)-2\theta s(1-s)v-\alpha s(1-s)g(v)\right\}.
+\end{aligned}                                                        \tag{59.7}
+$$
+Thus $\min_v F_+(s,v)=\alpha h(s)-L_+(s)$ is the exact recovery-corrected scalar tradeoff. Its maximization includes the penalty inside the objective.
+
+To distinguish the two optimizations, let $k=2\theta/\alpha=(3976/765)\log2$. Without the recovery penalty, $H_s'(u)=\log((s-u)(1-s-u)/u^2)$, and the unique minimizer of $F_0$ is
+$$
+v_*^{(0)}(s)=\frac{2}{1+\sqrt{1+4(e^k-1)s(1-s)}}.                  \tag{59.8}
+$$
+This lies in $(0,1)$, so maximizing the former entropy--energy expression over $0\le u\le s$ or over the smaller physical interval $0\le u\le s(1-s)$ gives the same value. After recovery is included, the unique minimizer instead satisfies
+$$
+\log\frac{(s-u)(1-s-u)}{u^2}=k+g'(v),\qquad
+u=s(1-s)v,\qquad g'(v)=2v(1-v)(1-2v).                            \tag{59.9}
+$$
+Indeed, for $0<v<1$,
+$$
+\frac{\partial_v^2 F_+(s,v)}{\alpha s(1-s)}
+=\frac{1-s}{1-(1-s)v}+\frac{s}{1-sv}+\frac2v+g''(v)>0,
+$$
+since $g''(v)=2-12v+12v^2\ge-1$. The first derivative tends to $-\infty$ at $v=0$ and equals $2\theta s(1-s)>0$ at $v=1$. Formula (59.9) determines the corrected optimizer, but no numerical optimizer is used for certification below. Evaluating the penalty only at (59.8), or at a tangent anchor, would not establish a lower bound for the corrected minimum.
+
+For $s<1/2$, set
+$$
+x=s^{1/3},\quad y=(1-s)^{1/3},\quad \xi=\frac{q-s}{1-2s}.
+$$
+The spectral projection of $\sigma$ for eigenvalue $1-s$ has physical empty-basis weight $\xi$. Functional calculus gives the exact directed mixed traces
+$$
+\begin{aligned}
+M_1&=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\\
+M_2&=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi).
+\end{aligned}
+$$
+These formulas hold for arbitrary complex marginal phases. Put
+$$
+c=1-\frac\alpha\gamma\log\frac{4097}{4096},\qquad
+\lambda=\frac{1056}{273},\qquad
+C(s,q)=\gamma\left[c-\lambda q+256(q-M_1)+16(q-M_2)\right].
+$$
+The original cold energy bracket is $1+4095q-256M_1-16M_2$, and
+$$
+D_{\rm rel}(\sigma\Vert d_{16})=\log(4097/4096)+12q\log2-h(s),\qquad
+4095-\frac{12(255/1456)}\gamma=272-\lambda.
+$$
+Hence $\delta_{16}(\sigma)=C(s,q)+\alpha h(s)$. Combining (59.4) and (59.6) proves
+$$
+\boxed{\quad
+\Delta\ge C(s,q)+F_+(s,v)\ge C(s,q)+\min_{0\le a\le1}F_+(s,a),
+\qquad E\le1/3.
+\quad}                                                            \tag{59.10}
+$$
+This is a sufficient physical lower bound; scalar minimizing parameters are not asserted to be jointly physically attainable.
+
+**Strict obstruction to the former envelope.** At
+$$
+q=\frac{1373}{20000},\qquad s=\frac{123}{100000},\qquad v=\frac{24}{25},
+$$
+the outward rational evaluations below give
+$$
+C(s,q)+F_0(s,v)<-\frac1{5000000},\qquad
+C(s,q)+F_+(s,v)>\frac1{4000000}.                                 \tag{59.11}
+$$
+In particular $C(s,q)+\min_vF_0(s,v)<0$: even the exactly maximized former entropy--energy relaxation fails. The upper enclosure in the first inequality is approximately $-2.0267984943\times10^{-7}$; the lower enclosure in the second is approximately $2.5502586096\times10^{-7}$. These witness comparisons concern a scalar relaxation and exhibit no negative physical density. The second inequality alone is not the uniform proof; (59.10) is certified for all $v$ below.
+
+### 59.4. Rational continuum bounds
+
+Set $s_c=23/1000$. It suffices for the low-energy small-$s$ branch to certify the whole rectangle
+$$
+0\le s\le s_c,\qquad q_0\le q\le q_1,\qquad 0\le v\le1.
+$$
+Since $s_c<q_0<q_1<1/2$, every $(s,q)$ in this rectangle satisfies $s\le q\le1-s$.
+
+For a positive rational $V$, write $V=2^jW$ with $1\le W<2$. At $z=(W-1)/(W+1)$ use
+$$
+\ell_0(W)=2\sum_{i=0}^{15}\frac{z^{2i+1}}{2i+1},\qquad
+U_0(W)=\ell_0(W)+\frac{2z^{33}}{33(1-z^2)}.
+$$
+The positive arctanh series and geometric tail give $\ell_0(W)\le\log W\le U_0(W)$. Enclose $\log2$ by the same formula at $2$, restore $j\log2$, and reverse its endpoints when $j<0$. Denote the resulting bounds by $\ell,U$. Define
+$$
+\alpha_- =\frac{255/1456}{U(2)},\qquad \alpha_+ =\frac{255/1456}{\ell(2)},\qquad
+c_-=1-\frac{\alpha_+}{\gamma}U(4097/4096).
+$$
+
+On a closed $s$-cell $[a,b]$, let $X,Y$ be the least multiples of $10^{-12}$ with $X^3\ge b$ and $Y^3\ge1-a$. Integer bisection checks both inequalities and minimality. Put
+$$
+\begin{gathered}
+A=Y^2-X^2,\quad B=Y-X,\quad z_a(q)=\frac{q-a}{1-2a},\\
+f_1(z)=(X^2+Az)(Y-Bz),\qquad f_2(z)=(X+Bz)(Y^2-Az).
+\end{gathered}
+$$
+At fixed $\xi\in[0,1]$ both mixed-trace products increase with $x,y$, since every factor is a convex combination of nonnegative powers. Also $\partial_s\xi=(2q-1)/(1-2s)^2<0$. The replay checks $0\le X<Y\le1$ and
+$$
+f_1'(z_a(q_1))>0,\qquad f_2'(z_a(q_1))>0.
+$$
+These derivatives decrease linearly, so $M_i\le f_i(z_a(q))$ throughout the cell and occupation interval. The bracket obtained by these substitutions has second $q$-derivative $544AB/(1-2a)^2\ge0$. Its left derivative is checked to be positive:
+$$
+-\lambda+272-\frac{256f_1'(z_a(q_0))+16f_2'(z_a(q_0))}{1-2a}>0.
+$$
+Thus the cold part is uniformly bounded below by
+$$
+C_{a,b}=\gamma\left[c_--\lambda q_0
+ +256(q_0-f_1(z_a(q_0)))+16(q_0-f_2(z_a(q_0)))\right].              \tag{59.12}
+$$
+
+For a preliminary entropy bound, put
+$$
+c_0=\frac{3406756099}{125000000000},\qquad t=\frac{26}{25},\qquad
+ d(s)=c_0t+(1-c_0t)s,\qquad e(s)=1-(1-1/t)s,
+$$
+$$
+f(s)=-s\log d(s)-(1-s)\log e(s).
+$$
+The integer comparison
+$$
+3406756099^{765}\,2^{3976}>125000000000^{765}
+$$
+proves $c_0>e^{-k}$. Apply $h(p)\le\log(1+z)-p\log z$ to the two entropies using $z=c_0t(1-s)/s$ and $w=s/[t(1-s)]$. Their product is $c_0$. Cancelling $h(s)$ before interval evaluation gives
+$$
+F_0(s,v)\ge\alpha f(s)+(2\theta+\alpha\log c_0)u\ge\alpha f(s).      \tag{59.13}
+$$
+The continuous value is $f(0)=0$. Both summands of $f$ increase on $[0,s_c]$. For the first, $d(s_c)<1/16$ and $\log2>1/2$ give derivative greater than $4\log2-1>1$. For the second, writing $\eta=1-1/t>0$ and using $\log(1-\eta s)\ge-\eta s/(1-\eta s)$ gives derivative at least $\eta(1-2s)/(1-\eta s)>0$. Consequently $C_{a,b}+\alpha_- f_-(a)$ is a valid cell lower bound, where $f_-$ replaces both logarithms by $U$. This applies at $a=0$ by continuity.
+
+When the preliminary bound does not suffice and $a>0$, partition the entire coherence interval at
+$$
+0,\quad \frac{47}{50},\quad \frac{19}{20},\quad \frac{191}{200},\quad
+\frac{24}{25},\quad \frac{193}{200},\quad \frac{97}{100},\quad 1.      \tag{59.14}
+$$
+For a tile $[a,b]\times[l,r]$, put $m=(a+b)/2$, $v_0=\min(r,\max(l,24/25))$, and
+$$
+p_1=(1-m)v_0,\quad p_2=mv_0,\quad z=\frac{p_1}{1-p_1},\quad w=\frac{p_2}{1-p_2},\quad
+A_0=2\theta+\alpha\log(zw).
+$$
+All anchors are strictly between zero and one. The entropy tangents give the global bound
+$$
+F_0(s,v)\ge Q_{z,w}(s,v):=
+\alpha\left[h(s)-s\log(1+z)-(1-s)\log(1+w)\right]+A_0s(1-s)v,       \tag{59.15}
+$$
+with equality at $(m,v_0)$. The exact replay checks $A_0\ge-4$, $\alpha_->1/4$ and $s_c(1-s_c)<1/32$. Hence
+$$
+\partial_s^2 Q_{z,w}=-\frac\alpha{s(1-s)}-2vA_0<0.
+$$
+For fixed $s$, $Q_{z,w}$ is affine in $v$. Concavity in $s$ and affinity in $v$ therefore place its tile minimum at one of the four corners. This supplies a continuum bound, rather than an assumption that sampled corners suffice.
+
+At a rational corner, let $u=s(1-s)v$ and compute
+$$
+\begin{aligned}
+h_-(s)&=-sU(s)-(1-s)U(1-s),\\
+B_-&=h_-(s)-sU(1+z)-(1-s)U(1+w)+u\ell(zw),\\
+Q_-&=2\theta u+
+\begin{cases}\alpha_-B_-,&B_-\ge0,\\\alpha_+B_-,&B_-<0.\end{cases}
+\end{aligned}
+$$
+Use $h_-(0)=h_-(1)=0$. The sign choice ensures a lower bound after multiplication by the uncertain positive coefficient $\alpha$. The same sign rule certifies $A_0\ge-4$.
+
+Since $g(v)=v^2(1-v)^2$ increases up to $1/2$ and then decreases, its tile minimum is $\min(g(l),g(r))$. Since $s(1-s)$ increases here, the recovery contribution on the whole tile is at least
+$$
+\alpha_-a(1-a)\min(g(l),g(r)).                                   \tag{59.16}
+$$
+Add this to the minimum of the four $Q_-$ values and to $C_{a,b}$. Taking the minimum of these bounds over all seven coherence tiles gives a lower bound for every $v\in[0,1]$. Its maximum with the preliminary bound (59.13) remains valid. Every estimate concerns the same state; separate minimizers need not be jointly attainable.
+
+### 59.5. Complete rational replay and certificate
+
+Starting with $[0,s_c]$, bisect an unresolved cell at its exact midpoint and visit its left half first. Accept only a certified lower bound strictly above $11/100000000$. An unresolved cell at depth $32$ fails. Require every accepted left endpoint to equal the preceding right endpoint, the final endpoint to be $s_c$, and the sum of widths to be exactly $s_c$. Thus the accepted closed cells have no gaps, including their shared endpoints.
+
+The replay below returns 1836 accepted cells, 3671 tested cells and maximum accepted depth 20. Of the accepted cells, 1623 require recovery, giving 11361 accepted coherence tiles. The minimum accepted bound is approximately $1.1003123069071643\times10^{-7}$ on
+$$
+\left[\frac{160747}{131072000},\frac{643011}{524288000}\right]
+$$
+at depth 19. The minimum accepted cold-bracket derivative is exactly
+$$
+\frac{3848514538653272792320501529462026626867}
+{111083984375000000000000000000000000000}>0.
+$$
+Recovery cells lie in the hull $[897/819200,1679/1024000]$. Every accepted cell satisfies the exact rational comparisons
+$$
+\text{cell bound}>\frac{11}{100000000}>\frac1{10000000}.            \tag{59.17}
+$$
+The code prints the full exact rational minimum and witness enclosures. Decimals are displays only. The witness upper bound in (59.11), not a negative lower enclosure, proves failure of the former envelope.
+
+The following code is complete and uses only the Python standard library. Save the code block as `replay.py` and run `python3.12 -B replay.py` or a later Python version. It performs no file writes, subprocesses or network operations; integers and `Fraction` decide every admission. It uses one process, three caches bounded at 512 entries and a depth-first partition stack.
+
+```python
+"""Exact continuum certificate for the signed Wu cubic CAR deficit.
+
+Python >=3.12; standard library only. No network, subprocess, or file writes.
+All admission comparisons are rational. Floats occur only in JSON displays.
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+import json
+import sys
+
+assert sys.version_info >= (3, 12)
+Q0, Q1 = Q(1373, 20000), Q(69, 1000)
+SC = Q(23, 1000)
+TARGET = Q(1, 10_000_000)
+FLOOR = Q(11, 100_000_000)
+THETA, GAMMA = Q(71, 156), Q(9, 4*4097)
+LAMBDA = Q(1056, 273)
+CEXP = Q(27254048792, 10**12)
+TILT = Q(26, 25)
+SCALE = 10**12
+V_CUTS = [Q(0), Q(94,100), Q(95,100), Q(955,1000),
+          Q(96,100), Q(965,1000), Q(97,100), Q(1)]
+
+
+def log_series(v):
+    assert 1 <= v <= 2
+    z = (v-1)/(v+1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2*power/(2*j+1)
+        power *= z2
+    return lo, lo+2*power/(33*(1-z2))
+
+
+L2, U2 = log_series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = log_series(v)
+    if k >= 0:
+        return lo+k*L2, hi+k*U2
+    return lo+k*U2, hi+k*L2
+
+
+AL, AU = Q(255,1456)/U2, Q(255,1456)/L2
+CL = 1-AU/GAMMA*logs(Q(4097,4096))[1]
+
+
+@lru_cache(maxsize=512)
+def cube_up(v):
+    assert 0 <= v <= 1
+    lo, hi = 0, SCALE
+    while lo < hi:
+        m = (lo+hi)//2
+        if m**3*v.denominator >= v.numerator*SCALE**3:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo,SCALE)
+    assert ans**3 >= v
+    assert lo == 0 or Q(lo-1,SCALE)**3 < v
+    return ans
+
+
+@lru_cache(maxsize=512)
+def entropy_lower(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[1]-(1-s)*logs(1-s)[1]
+
+
+def entropy_upper(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[0]-(1-s)*logs(1-s)[0]
+
+
+def alpha_lower_times(value):
+    return (AL if value >= 0 else AU)*value
+
+
+def alpha_upper_times(value):
+    return (AU if value >= 0 else AL)*value
+
+
+def scalar_obstruction():
+    """Exact scalar witness, not a claimed realizing physical density."""
+    s,v=Q(123,100000),Q(24,25)
+    u=s*(1-s)*v
+    xi=(Q0-s)/(1-2*s)
+    xu,yu=cube_up(s),cube_up(1-s)
+    xl,yl=max(Q(0),xu-Q(1,SCALE)),max(Q(0),yu-Q(1,SCALE))
+    assert xl**3 <= s <= xu**3 and yl**3 <= 1-s <= yu**3
+    def mix(x,y):
+        return ((x*x+(y*y-x*x)*xi)*(y-(y-x)*xi),
+                (x+(y-x)*xi)*(y*y-(y*y-x*x)*xi))
+    m1l,m2l=mix(xl,yl)
+    m1u,m2u=mix(xu,yu)
+    cu=1-AL/GAMMA*logs(Q(4097,4096))[0]
+    cold_lo=GAMMA*(CL-LAMBDA*Q0+256*(Q0-m1u)+16*(Q0-m2u))
+    cold_hi=GAMMA*(cu-LAMBDA*Q0+256*(Q0-m1l)+16*(Q0-m2l))
+    ilo=entropy_lower(s)-s*entropy_upper(u/s)-(1-s)*entropy_upper(u/(1-s))
+    ihi=entropy_upper(s)-s*entropy_lower(u/s)-(1-s)*entropy_lower(u/(1-s))
+    bare_lo=cold_lo+2*THETA*u+alpha_lower_times(ilo)
+    bare_hi=cold_hi+2*THETA*u+alpha_upper_times(ihi)
+    recovery_lo=AL*s*(1-s)*v*v*(1-v)*(1-v)
+    assert bare_lo <= bare_hi < -Q(1,5_000_000)
+    assert bare_lo+recovery_lo > Q(1,4_000_000)
+    return s,v,bare_lo,bare_hi,bare_lo+recovery_lo
+
+
+def cold_cell(a,b):
+    """Signed cold nonentropy part, uniformly on [a,b] x [Q0,Q1]."""
+    x,y = cube_up(b),cube_up(1-a)
+    assert 0 <= x < y <= 1
+    A,B = y*y-x*x,y-x
+    def f1(v): return (x*x+A*v)*(y-B*v)
+    def f2(v): return (x+B*v)*(y*y-A*v)
+    def d1(v): return A*y-B*x*x-2*A*B*v
+    def d2(v): return B*y*y-A*x-2*A*B*v
+    v0,v1 = (Q0-a)/(1-2*a),(Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 < 1
+    assert d1(v1)>0 and d2(v1)>0
+    derivative = -LAMBDA+272-(256*d1(v0)+16*d2(v0))/(1-2*a)
+    assert derivative > 0
+    bound = GAMMA*(CL-LAMBDA*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    return bound,derivative
+
+
+def dual_correction_lower(a):
+    """Increasing, analytically cancelled tilted entropy-dual correction."""
+    d = CEXP*TILT+(1-CEXP*TILT)*a
+    e = 1-(1-1/TILT)*a
+    f = -a*logs(d)[1]-(1-a)*logs(e)[1]
+    assert f >= 0
+    return AL*f
+
+
+def recovery_correction_lower(a,b,l,r):
+    """Uniform lower bound for the full entropy/warm cost on a v-cell.
+
+    Two entropy tangents give a function affine in v and concave in s.
+    Its four corners suffice. The extra recovery term is bounded below
+    on the whole cell, not merely evaluated at its corners.
+    """
+    assert 0 < a < b <= SC and 0 <= l < r <= 1
+    m = (a+b)/2
+    anchor = min(r,max(l,Q(96,100)))
+    assert 0 < anchor < 1
+    p1,p2 = (1-m)*anchor,m*anchor
+    z,w = p1/(1-p1),p2/(1-p2)
+    lz = logs(z*w)[0]
+    L1,L2v = logs(1+z)[1],logs(1+w)[1]
+    # A = 2 theta + alpha log(z*w) >= -4. Then the tangent
+    # function has second s-derivative <= -alpha/[s(1-s)]+8 < 0.
+    assert 2*THETA+alpha_lower_times(lz) >= -4
+    assert AL > Q(1,4) and SC*(1-SC) < Q(1,32)
+    corners=[]
+    for s in (a,b):
+        for v in (l,r):
+            u=s*(1-s)*v
+            expr=entropy_lower(s)-s*L1-(1-s)*L2v+u*lz
+            corners.append(2*THETA*u+alpha_lower_times(expr))
+    g=min(l*l*(1-l)*(1-l),r*r*(1-r)*(1-r))
+    recovery=AL*a*(1-a)*g
+    return min(corners)+recovery,recovery
+
+
+def main():
+    assert CEXP.numerator**765 * 2**3976 > CEXP.denominator**765
+    assert 2*THETA/Q(255,1456) == Q(3976,765)
+    assert 4095-12*Q(255,1456)/GAMMA == 272-LAMBDA
+    assert 0<CEXP*TILT<1 and 1<TILT
+    assert CEXP*TILT+(1-CEXP*TILT)*SC < Q(1,16)
+    assert L2>Q(1,2)
+    assert FLOOR>TARGET
+    assert Q0< Q1 and SC<Q0
+    stack=[(Q(0),SC,0)]
+    endpoint,total=Q(0),Q(0)
+    leaves,tested,recovery_leaves,v_cells,maxdepth=0,0,0,0,0
+    minimum=None
+    min_derivative=None
+    minimum_raw=None
+    recovery_s_left,recovery_s_right=None,None
+    while stack:
+        a,b,depth=stack.pop()
+        tested+=1
+        cold,derivative=cold_cell(a,b)
+        raw=cold+dual_correction_lower(a)
+        mode='tilted_dual'
+        bound=raw
+        if bound<=FLOOR and a>0:
+            improved=[]
+            for l,r in zip(V_CUTS,V_CUTS[1:]):
+                correction,_=recovery_correction_lower(a,b,l,r)
+                improved.append(cold+correction)
+            bound=max(raw,min(improved))
+            mode='quantitative_recovery'
+        if bound<=FLOOR:
+            assert depth<32,(str(a),str(b),str(bound))
+            m=(a+b)/2
+            stack.append((m,b,depth+1))
+            stack.append((a,m,depth+1))
+            continue
+        assert a==endpoint
+        endpoint=b
+        total+=b-a
+        leaves+=1
+        maxdepth=max(maxdepth,depth)
+        min_derivative=derivative if min_derivative is None else min(min_derivative,derivative)
+        if mode=='quantitative_recovery':
+            recovery_leaves+=1
+            v_cells+=len(V_CUTS)-1
+            recovery_s_left=a if recovery_s_left is None else min(recovery_s_left,a)
+            recovery_s_right=b if recovery_s_right is None else max(recovery_s_right,b)
+            minimum_raw=raw if minimum_raw is None else min(minimum_raw,raw)
+        if minimum is None or bound<minimum[0]:
+            minimum=(bound,a,b,depth,mode)
+    assert endpoint==SC and total==SC
+    assert tested==2*leaves-1
+    assert recovery_leaves>0 and minimum_raw<0
+    large_e=THETA/3-AU*SC*(1+logs(1/SC)[1])
+    large_s=GAMMA*Q(256,1000)
+    assert large_e>FLOOR and large_s>FLOOR
+    ws,wv,wlo,whi,wplus=scalar_obstruction()
+    bound,a,b,depth,mode=minimum
+    assert bound>FLOOR>TARGET
+    print(json.dumps({
+        'status':'PASS',
+        'native_read_pin':'f35644650a084ed01a13b35c26cb9f38f746c941',
+        'theory_read_pin':'63d3912fdac06a5dee8b3cb725a20c0fa95349ff',
+        'root_odds':[2,16],
+        'closed_q_interval':[str(Q0),str(Q1)],
+        'small_s_interval':['0',str(SC)],
+        'strict_physical_margin':str(TARGET),
+        'all_cell_bounds_exceed':str(FLOOR),
+        'accepted_s_cells':leaves,'tested_s_cells':tested,
+        'max_s_bisection_depth':maxdepth,
+        'recovery_required_s_cells':recovery_leaves,
+        'accepted_recovery_v_cells':v_cells,
+        'v_partition':[str(v) for v in V_CUTS],
+        'recovery_s_hull':[str(recovery_s_left),str(recovery_s_right)],
+        'minimum_bound_exact':str(bound),
+        'minimum_bound_decimal_display_only':float(bound),
+        'minimum_s_cell':[str(a),str(b)],
+        'minimum_cell_depth':depth,'minimum_cell_method':mode,
+        'lowest_accepted_raw_dual_bound_exact':str(minimum_raw),
+        'lowest_accepted_raw_dual_bound_display_only':float(minimum_raw),
+        'minimum_cold_bracket_derivative_exact':str(min_derivative),
+        'minimum_cold_bracket_derivative_display_only':float(min_derivative),
+        'large_energy_lower_bound_exact':str(large_e),
+        'inherited_large_s_lower_bound_exact':str(large_s),
+        's_partition_total_width_exact':str(total),
+        'exponential_upper_bound':str(CEXP),'dual_tilt':str(TILT),
+        'scalar_obstruction_s':str(ws),'scalar_obstruction_v':str(wv),
+        'scalar_obstruction_bare_lower_exact':str(wlo),
+        'scalar_obstruction_bare_upper_exact':str(whi),
+        'scalar_obstruction_bare_upper_display_only':float(whi),
+        'scalar_obstruction_recovery_corrected_lower_exact':str(wplus),
+        'scalar_obstruction_recovery_corrected_lower_display_only':float(wplus),
+        'remaining_complete_fiber_gap':['1/10240',str(Q0)],
+        'implementation':'one process; three bounded caches of 512; depth-first stack',
+        'verification_kind':'analytic proof with exact rational scalar replay; no Lean',
+    },indent=2))
+
+
+if __name__=='__main__':
+    main()
+```
+
+### 59.6. Remaining energy regimes, complex phases and ranks
+
+For $0<s\le s_c$ and $E>1/3$, use (59.4), $\delta_{16}\ge0$, the nonnegative remainders and $K\le h(s)\le s[1+\log(1/s)]$. The last function increases on this interval, so
+$$
+\Delta>\frac\theta3-\alpha_+s_c\left[1+U(1/s_c)\right]
+>\frac{11}{100000000}>\frac1{10000000}.                            \tag{59.18}
+$$
+The rational lower bound is approximately $0.12397585749780657$. For $s\ge s_c$, Theorem 45.2 applies because $q\le69/1000<1/5$, and gives
+$$
+\Delta>(1-\theta)J_r^{\rm gain}+\gamma\frac{256}{1000}
+\ge\frac{72}{512125}>\frac{11}{100000000}>\frac1{10000000}.          \tag{59.19}
+$$
+Here $J_r^{\rm gain}\ge0$ is the physical warm gain for cold occupation pinching from §45, distinct from $J_\sigma$. The replay checks both rational margins. These branches, together with (59.10)--(59.17), cover every feasible $s>0$ and every warm energy. The low-energy branch includes $E=1/3$; both small- and large-$s$ estimates are valid at $s=s_c$.
+
+If $s=0$, positivity implies $\operatorname{supp}\rho\subseteq\mathbb C^2\otimes\operatorname{supp}\sigma$. Thus $K=u=0$ and (59.4) gives $\Delta\ge\delta_{16}(\sigma)=C(0,q)$. The cold formula has $x=0,y=1,\xi=q$ and the first accepted closed cell includes this case because $f(0)=0$.
+
+For $s>0$ the entropy, recovery and signed decomposition statements apply directly on the support of a singular joint density. The proof uses no lower joint spectral bound. Positive powers and $-x\log x$ extend continuously at zero joint eigenvalues. Every cold phase is retained by functional calculus, and the joint eigenframe is never reduced to real matrices or a four-edge form. This proves Theorem 59.1 for ranks $1,2,3,4$.
+
+### 59.7. Combined coverage and remaining boundary
+
+Combining Theorem 59.1 with the complete-fiber results summarized in §58.6 gives strict positivity at these fixed odds and cubic exponent on
+$$
+\boxed{\qquad
+\left[0,\frac1{10240}\right]\ \cup\ \left[\frac{1373}{20000},1\right].
+\qquad}                                                           \tag{59.20}
+$$
+The margin $1/10000000$ is asserted on $[1373/20000,69/1000]$. The stronger margins of §58 and the other inherited intervals retain their scopes; no common margin on the whole union is asserted. The remaining interval without a complete-fiber strict-positive theorem is
+$$
+\frac1{10240}<q<\frac{1373}{20000}.                               \tag{59.21}
+$$
+The applicable warm-occupation, cold-spectrum, energy, purity and matched-basis exclusions still constrain hypothetical failures inside this interval. At $q=1/4097$ the Gibbs state $D$ has $\Delta(D)=0$, so a universal strict-positive theorem across that state would be false. The scalar witness (59.11) supplies no physical counterexample. The unrestricted unequal-odds two-mode inequality and Wu's full Conjecture 3.14 remain unresolved. The result here is an analytic proof with an exact rational scalar replay; no new Lean verification is asserted.
+
+## 追加锚（本行以下为增补区）

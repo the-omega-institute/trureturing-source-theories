@@ -1,0 +1,14 @@
+### 59.7. Combined coverage and remaining boundary
+
+Combining Theorem 59.1 with the complete-fiber results summarized in §58.6 gives strict positivity at these fixed odds and cubic exponent on
+$$
+\boxed{\qquad
+\left[0,\frac1{10240}\right]\ \cup\ \left[\frac{1373}{20000},1\right].
+\qquad}                                                           \tag{59.20}
+$$
+The margin $1/10000000$ is asserted on $[1373/20000,69/1000]$. The stronger margins of §58 and the other inherited intervals retain their scopes; no common margin on the whole union is asserted. The remaining interval without a complete-fiber strict-positive theorem is
+$$
+\frac1{10240}<q<\frac{1373}{20000}.                               \tag{59.21}
+$$
+The applicable warm-occupation, cold-spectrum, energy, purity and matched-basis exclusions still constrain hypothetical failures inside this interval. At $q=1/4097$ the Gibbs state $D$ has $\Delta(D)=0$, so a universal strict-positive theorem across that state would be false. The scalar witness (59.11) supplies no physical counterexample. The unrestricted unequal-odds two-mode inequality and Wu's full Conjecture 3.14 remain unresolved. The result here is an analytic proof with an exact rational scalar replay; no new Lean verification is asserted.
+

@@ -1,0 +1,71 @@
+### 59.3. Exact entropy optimization and cold directed terms
+
+Define
+$$
+\begin{aligned}
+g(v)&=v^2(1-v)^2,\\
+F_0(s,v)&=2\theta s(1-s)v+\alpha\left[h(s)-H_s(s(1-s)v)\right],\\
+F_+(s,v)&=F_0(s,v)+\alpha s(1-s)g(v),\\
+L_+(s)&=\max_{0\le v\le1}\left\{\alpha H_s(s(1-s)v)-2\theta s(1-s)v-\alpha s(1-s)g(v)\right\}.
+\end{aligned}                                                        \tag{59.7}
+$$
+Thus $\min_v F_+(s,v)=\alpha h(s)-L_+(s)$ is the exact recovery-corrected scalar tradeoff. Its maximization includes the penalty inside the objective.
+
+To distinguish the two optimizations, let $k=2\theta/\alpha=(3976/765)\log2$. Without the recovery penalty, $H_s'(u)=\log((s-u)(1-s-u)/u^2)$, and the unique minimizer of $F_0$ is
+$$
+v_*^{(0)}(s)=\frac{2}{1+\sqrt{1+4(e^k-1)s(1-s)}}.                  \tag{59.8}
+$$
+This lies in $(0,1)$, so maximizing the former entropy--energy expression over $0\le u\le s$ or over the smaller physical interval $0\le u\le s(1-s)$ gives the same value. After recovery is included, the unique minimizer instead satisfies
+$$
+\log\frac{(s-u)(1-s-u)}{u^2}=k+g'(v),\qquad
+u=s(1-s)v,\qquad g'(v)=2v(1-v)(1-2v).                            \tag{59.9}
+$$
+Indeed, for $0<v<1$,
+$$
+\frac{\partial_v^2 F_+(s,v)}{\alpha s(1-s)}
+=\frac{1-s}{1-(1-s)v}+\frac{s}{1-sv}+\frac2v+g''(v)>0,
+$$
+since $g''(v)=2-12v+12v^2\ge-1$. The first derivative tends to $-\infty$ at $v=0$ and equals $2\theta s(1-s)>0$ at $v=1$. Formula (59.9) determines the corrected optimizer, but no numerical optimizer is used for certification below. Evaluating the penalty only at (59.8), or at a tangent anchor, would not establish a lower bound for the corrected minimum.
+
+For $s<1/2$, set
+$$
+x=s^{1/3},\quad y=(1-s)^{1/3},\quad \xi=\frac{q-s}{1-2s}.
+$$
+The spectral projection of $\sigma$ for eigenvalue $1-s$ has physical empty-basis weight $\xi$. Functional calculus gives the exact directed mixed traces
+$$
+\begin{aligned}
+M_1&=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\\
+M_2&=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi).
+\end{aligned}
+$$
+These formulas hold for arbitrary complex marginal phases. Put
+$$
+c=1-\frac\alpha\gamma\log\frac{4097}{4096},\qquad
+\lambda=\frac{1056}{273},\qquad
+C(s,q)=\gamma\left[c-\lambda q+256(q-M_1)+16(q-M_2)\right].
+$$
+The original cold energy bracket is $1+4095q-256M_1-16M_2$, and
+$$
+D_{\rm rel}(\sigma\Vert d_{16})=\log(4097/4096)+12q\log2-h(s),\qquad
+4095-\frac{12(255/1456)}\gamma=272-\lambda.
+$$
+Hence $\delta_{16}(\sigma)=C(s,q)+\alpha h(s)$. Combining (59.4) and (59.6) proves
+$$
+\boxed{\quad
+\Delta\ge C(s,q)+F_+(s,v)\ge C(s,q)+\min_{0\le a\le1}F_+(s,a),
+\qquad E\le1/3.
+\quad}                                                            \tag{59.10}
+$$
+This is a sufficient physical lower bound; scalar minimizing parameters are not asserted to be jointly physically attainable.
+
+**Strict obstruction to the former envelope.** At
+$$
+q=\frac{1373}{20000},\qquad s=\frac{123}{100000},\qquad v=\frac{24}{25},
+$$
+the outward rational evaluations below give
+$$
+C(s,q)+F_0(s,v)<-\frac1{5000000},\qquad
+C(s,q)+F_+(s,v)>\frac1{4000000}.                                 \tag{59.11}
+$$
+In particular $C(s,q)+\min_vF_0(s,v)<0$: even the exactly maximized former entropy--energy relaxation fails. The upper enclosure in the first inequality is approximately $-2.0267984943\times10^{-7}$; the lower enclosure in the second is approximately $2.5502586096\times10^{-7}$. These witness comparisons concern a scalar relaxation and exhibit no negative physical density. The second inequality alone is not the uniform proof; (59.10) is certified for all $v$ below.
+
