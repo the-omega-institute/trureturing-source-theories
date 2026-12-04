@@ -4224,7 +4224,7 @@ $$
 \|D^{-1/2}TD^{1/2}-E\|=\|(B-E)(A-E)\|\le\beta\alpha\le\alpha^2,\qquad
 \alpha=\|A-E\|,\quad\beta=\|B-E\|.
 $$
-The bound $\alpha^2$ is attained for each $0<\alpha<1$ with any number $m\ge2$ of positive-mass outcomes. For faithful $\rho$ and $\alpha<1$ the bound is strict.
+The bound $\alpha^2$ is attained for each $0<\alpha<1$ with any number $m\ge2$ of positive-mass outcomes. For faithful $\rho$, $m\ge2$ and $\alpha<1$, the bound is strict.
 
 *Proof.* The Fourier multiplier on a support eigenbasis with eigenvalues $\lambda_a>0$ is $f(z)=z/\sinh z$ at $z=(\log\lambda_a-\log\lambda_b)/2$, with $f(0)=1$. Indeed for real $z$ and $\beta_0(t)=\pi/[2(\cosh(\pi t)+1)]$, substituting $y=e^{\pi t}$ transforms $\int\beta_0(t)e^{izt}\,dt$ into $\int_0^\infty y^{iz/\pi}(1+y)^{-2}\,dy$. Euler's beta integral and the gamma reflection formula give $f(z)$. The entry weight in $H$ is therefore $\sqrt{\lambda_a\lambda_b}f(z)=\lambda_a\lambda_b(\log\lambda_a-\log\lambda_b)/(\lambda_a-\lambda_b)$. This is the weight from the derivative of the logarithm on $X_i,X_j$, with the continuous diagonal value. The expression is zero on entries involving a zero eigenvalue. [Sutter–Berta–Tomamichel v3, (60)–(61)](https://arxiv.org/html/1604.03023v3#S4.Thmtheorem2)
 
