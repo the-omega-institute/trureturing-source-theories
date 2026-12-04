@@ -1,0 +1,189 @@
+Verdict: the proposed sharp leading coefficient is correct. I find no missing constant, trace-normalization error, or obstruction to implementing the construction as one CPTP channel on the actual grouped mixed experiment.For fixed  $0<\eta<1$ ,  $0<t\leq 1/2$ , and arbitrary integer sequences  $N=N(b)\geq1$  satisfying  $Nb\to0$ , the exact result is
+$$\boxed{
+\delta_N=
+\frac{\sqrt{\eta^2+t^2}-\eta}{2}
+\sqrt{Nb}+o(\sqrt{Nb}).
+}$$
+In particular, the coefficient is not merely an artifact of pure-state replacement. The replacement gives a legitimate achievability construction on the original mixed states, with an error smaller than the leading scale.Here is the independent derivation.1. Verify the pure-state geometry and the signWrite the pure approximant as
+$$|\psi_c\rangle=
+\begin{pmatrix}
+\sqrt{1-|c|^2b}\\c\sqrt b
+\end{pmatrix}.$$
+The three relevant states are:
+$$P:\ c=\eta,\qquad
+Q:\ c=0,\qquad
+Q+htxY:\ c=iht.$$
+The last identity is important: with the stated convention
+$$Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},$$
+the lower-left entry is  $ihtx$ , so the sign is indeed  $h=j(-1)^k$ .The grouped pure pair has squared overlap
+$$r_{\rm in}^2
+=|\langle\psi_\eta,\psi_0\rangle|^2
+=1-\eta^2b.$$
+The original pure pair has
+$$\begin{aligned}
+r_{\rm out}^2
+&=|\langle\psi_\eta,\psi_{iht}\rangle|^2\\
+&=(1-\eta^2b)(1-t^2b)+\eta^2t^2b^2\\
+&=1-(\eta^2+t^2)b+2\eta^2t^2b^2.
+\end{aligned}$$
+Thus the overlap is independent of the sign  $h$ .There is no missing cross term: the imaginary contribution to the inner product contributes positively through its squared modulus.Define the acute  $N$ -copy angles by
+$$\begin{aligned}
+\theta_{\rm in}
+&=\arccos(1-\eta^2b)^{N/2},\\
+\theta_{\rm out}
+&=\arccos
+\left(1-(\eta^2+t^2)b+
+2\eta^2t^2b^2\right)^{N/2}.
+\end{aligned}$$
+For sufficiently small  $b$ ,
+$$0<\theta_{\rm in}<\theta_{\rm out}.$$
+Using  $\arccos\sqrt{1-z}=\arcsin\sqrt z$ , we obtain
+$$\theta_{\rm in}
+=\eta\sqrt{Nb}+o(\sqrt{Nb}),$$
+and
+$$\theta_{\rm out}
+=\sqrt{\eta^2+t^2}\sqrt{Nb}
++o(\sqrt{Nb}).$$
+Consequently,
+$$\boxed{
+\frac{\theta_{\rm out}-\theta_{\rm in}}2
+=
+\frac{\sqrt{\eta^2+t^2}-\eta}{2}
+\sqrt{Nb}+o(\sqrt{Nb}).
+}$$
+These expansions hold along arbitrary sequences with  $b\to0$  and  $Nb\to0$ . They do not require  $N\to\infty$ .2. The conditional Gram-matched channel really existsThis is the crucial achievability question.Put
+$$\alpha=\frac{\theta_{\rm out}-\theta_{\rm in}}2.$$
+Fix an actual output label string
+$$\ell=((j_1,k_1),\ldots,(j_N,k_N)).$$
+Its signs are
+$$h_r=j_r(-1)^{k_r}.$$
+The two original pure target vectors for this label string are
+$$|A\rangle=|\psi_\eta\rangle^{\otimes N},
+\qquad
+|B_\ell\rangle=
+\bigotimes_{r=1}^N|\psi_{i h_rt}\rangle.$$
+Their acute angle is exactly  $\theta_{\rm out}$ , regardless of the label string.Choose the physically irrelevant phase of  $B_\ell$  so that
+$$\langle A,B_\ell\rangle=\cos\theta_{\rm out}>0.$$
+In their real two-dimensional plane, define
+$$|A_\ell'\rangle
+=
+\cos\alpha\,|A\rangle
++\sin\alpha\,|e_\ell\rangle,$$
+where
+$$|e_\ell\rangle
+=
+\frac{|B_\ell\rangle-
+\cos\theta_{\rm out}|A\rangle}
+{\sin\theta_{\rm out}}.$$
+Define the second intermediate vector by moving  $B_\ell$  toward  $A$  by the same angle  $\alpha$ .The resulting pair satisfies
+$$\langle A_\ell',B_\ell'\rangle
+=\cos(\theta_{\rm out}-2\alpha)
+=\cos\theta_{\rm in}.$$
+Both vectors remain normalized.Now compare this with the grouped pure input pair
+$$|u\rangle=|\psi_\eta\rangle^{\otimes N},
+\qquad
+|v\rangle=|\psi_0\rangle^{\otimes N}.$$
+Its Gram matrix is
+$$G_{\rm in}
+=
+\begin{pmatrix}
+1&\cos\theta_{\rm in}\\
+\cos\theta_{\rm in}&1
+\end{pmatrix}.$$
+The intermediate target pair has precisely the same Gram matrix.By the elementary Gram-isometry lemma, there exists an isometry  $V_\ell$  on the two-dimensional input span satisfying
+$$V_\ell|u\rangle=|A_\ell'\rangle,
+\qquad
+V_\ell|v\rangle=|B_\ell'\rangle.$$
+This is a genuine linear isometry, not two separately chosen state transformations.Extension to a CPTP channelLet  $\Pi$  project onto the input span and let  $\{|e_m^\perp\rangle\}$  be an orthonormal basis of its complement.Choose a fixed normalized output vector  $|\omega\rangle$ . Kraus operators can be taken as
+$$K_0=V_\ell\Pi,
+\qquad
+K_m=|\omega\rangle\langle e_m^\perp|.$$
+They satisfy
+$$\sum_m K_m^\dagger K_m+K_0^\dagger K_0=I.$$
+Thus this prescription defines a CPTP map, not merely a partial isometry.For either pure input, the output is the corresponding intermediate vector. Its half trace distance from its original target is exactly
+$$T(|A_\ell'\rangle,|A\rangle)
+=
+T(|B_\ell'\rangle,|B_\ell\rangle)
+=\sin\alpha.$$
+The equality follows from the pure-state identity
+$$T(|\xi\rangle,|\zeta\rangle)
+=\sqrt{1-|\langle\xi,\zeta\rangle|^2}.$$
+3. The label conditioning does not secretly change the experimentThere are two distinct classical-label operations.The physical  $K$  labels are retained by the grouped experiment.The erased external  $j$  labels are sampled independently with their original uniform probabilities.For  $N$  copies, the channel can measure or control on the retained  $K$ -string, sample the missing  $j$ -string independently, and apply  $V_\ell$ .This produces precisely the original output-label distribution:
+$$\Pr(\ell)=4^{-N}.$$
+The channel is the same for both hypotheses. It does not learn which hypothesis was supplied.Moreover, all four conditional pure-state errors are equal to  $\sin\alpha$ . Therefore averaging over the actual output labels introduces no additional factor:
+$$\sum_\ell 4^{-N}\sin\alpha
+=\sin\alpha.$$
+This also explains why the sign  $j(-1)^k$  cannot be discarded when specifying the channel, even though it does not affect the optimal error.4. Transfer the construction to the actual mixed inputThe pure-state construction is not yet enough. We must control the replacement error in the physical experiment.For fixed  $|c|<1$ , the actual mixed state is
+$$M_c=
+\begin{pmatrix}
+1-b&\bar c\sqrt{b(1-b)}\\
+c\sqrt{b(1-b)}&b
+\end{pmatrix}.$$
+The pure approximant has density matrix
+$$|\psi_c\rangle\langle\psi_c|
+=
+\begin{pmatrix}
+1-|c|^2b&
+\bar c\sqrt{b(1-|c|^2b)}\\
+c\sqrt{b(1-|c|^2b)}&
+|c|^2b
+\end{pmatrix}.$$
+Their diagonal differences are  $O(b)$ , and their off-diagonal differences are  $O(b^{3/2})$ .Hence, in half trace norm,
+$$T(M_c,|\psi_c\rangle\langle\psi_c|)
+\leq C_c b.$$
+The constant can be chosen uniformly over the finite set
+$$c\in\{\eta,0,it,-it\}.$$
+Tensor-product telescoping and contractivity give
+$$T(M_c^{\otimes N},
+|\psi_c\rangle\langle\psi_c|^{\otimes N})
+\leq NCb.$$
+Importantly, this estimate also holds for every label string, with the same constant.Let  $\mathcal R_N$  be the channel which samples the output labels and applies the corresponding conditional Gram-matched channel.Apply contractivity to the input replacement, and then the triangle inequality to the target replacement. For each hypothesis, the actual reconstruction error is bounded by
+$$\boxed{
+\delta_N\leq \sin\alpha+2CNb.
+}$$
+The numerical factor 2 is immaterial, but the order  $Nb$  is essential.Since
+$$\frac{Nb}{\sqrt{Nb}}=\sqrt{Nb}\longrightarrow0,$$
+we conclude that
+$$\delta_N
+\leq
+\frac{\sqrt{\eta^2+t^2}-\eta}{2}
+\sqrt{Nb}
++o(\sqrt{Nb}).$$
+This establishes achievability on the true grouped mixed input.5. Independent optimality: the matching lower boundUse the elementary binary trace-distance deficiency inequality.For any two input states  $\rho_T,\sigma_T$ , target states  $\rho,\sigma$ , and CPTP map  $\mathcal R$ , suppose
+$$\max\{
+T(\mathcal R\rho_T,\rho),
+T(\mathcal R\sigma_T,\sigma)
+\}\leq e.$$
+Contractivity and the triangle inequality imply
+$$T(\rho,\sigma)
+\leq 2e+T(\rho_T,\sigma_T).$$
+Therefore
+$$\boxed{
+e\geq
+\frac{T(\rho,\sigma)-T(\rho_T,\sigma_T)}2.
+}$$
+This applies to arbitrary collective channels, not just channels preserving the physical block decomposition.For pure states, the exact trace distance is
+$$T_N=\sqrt{1-r^{2N}}.$$
+The mixed-to-pure replacement estimate established above gives
+$$\begin{aligned}
+T(\rho^N,\sigma^N)
+&=\sqrt{\eta^2+t^2}\sqrt{Nb}
++o(\sqrt{Nb}),\\
+T(\rho_T^N,\sigma_T^N)
+&=\eta\sqrt{Nb}
++o(\sqrt{Nb}).
+\end{aligned}$$
+The estimates are valid for the full classical-quantum states: their conditional trace distances are identical across labels, and their classical weights sum to one.Thus
+$$\delta_N
+\geq
+\frac{\sqrt{\eta^2+t^2}-\eta}{2}
+\sqrt{Nb}
++o(\sqrt{Nb}).$$
+Together with the upper bound, this proves the claimed limit.6. Constants and convention auditPotential issueVerdictSign  $h=j(-1)^k$ Correct, with  $c=iht$ Imaginary overlap contributionCorrectly gives  $+\eta^2t^2b^2$  $N$ -copy anglesCorrectEqual angular displacementMust be  $(\theta_{\rm out}-\theta_{\rm in})/2$ Gram-isometry existenceExactCPTP extensionExactPhysical  $K$ -label preservationCompatible with controlled channelsSampling erased  $j$ -labelsPreserves the actual uniform distributionFour-block averagingIntroduces no factorMixed-state replacement $O(Nb)=o(\sqrt{Nb})$ Trace-distance normalizationCorrect for  $T=\frac12\|\cdot\|_1$ Optimality against collective channelsFollows from contractivityOne notational correction: the letter  $h$  is used both for the physical sign  $j(-1)^k$  and for the angular displacement in the proposed construction. These should be distinguished, for example by writing  $s_\ell=j(-1)^k$  and  $\alpha=(\theta_{\rm out}-\theta_{\rm in})/2$ . This is a notation collision, not a mathematical flaw.Final theoremVerified Sharp small- $Nb$  reverse-deficiency asymptoticFor the exact physical binary experiment specified in the question, with fixed  $0<\eta<1$  and  $0<t\leq1/2$ , and with deficiency defined using maximum half trace norm over the two hypotheses,
+$$\boxed{
+\lim_{\substack{b\to0\\Nb\to0}}
+\frac{\delta_N}{\sqrt{Nb}}
+=
+\frac{\sqrt{\eta^2+t^2}-\eta}{2}.
+}$$
+The limit is sequential: it holds along every admissible integer sequence  $N(b)\geq1$ , without requiring  $N\to\infty$ .The result has two independent elementary ingredients:The exact binary trace-distance gap supplies the optimality bound.Conditional Gram-matched isometries, extended to CPTP maps and averaged over the actual labels, attain that bound to  $O(Nb)$ .No Petz equality assumption, asymptotic channel relaxation, or independent per-hypothesis reconstruction is needed. The leading coefficient is genuinely achievable by a single physical reconstruction channel on the grouped mixed experiment.

@@ -1,0 +1,22 @@
+**Proposition 240.1 (Three exact squared fidelities).** Set $u_\eta=\sqrt{1-\eta^2}$, $v=\sqrt{1-t^2}$ and $g=1-v>0$. Then
+
+$$
+\begin{aligned}
+F(\rho,\rho_{\rm rec})^2&=1-2abg,\\
+F(\rho,\sigma)^2&=1-2ab(1-u_\eta v),\\
+F(\rho_T,\sigma_T)^2&=1-2ab(1-u_\eta).
+\end{aligned}
+\tag{240.2}
+$$
+
+*Proof.* For normalized qubits $A,B$, $F(A,B)^2=\operatorname{Tr}(AB)+2\sqrt{\det A\det B}$. Indeed the two singular values of $\sqrt A\sqrt B$ have squared sum $\operatorname{Tr}(AB)$ and product $\sqrt{\det A\det B}$. In the present states
+
+$$
+\det P=ab u_\eta^2,\quad
+\det(Q+htxY)=abv^2,\quad
+\det S_h=ab u_\eta^2v^2,\quad
+\operatorname{Tr}(PS_h)=a^2+b^2+2\eta^2abv.
+$$
+
+Also $\operatorname{Tr}[P(Q+htxY)]=\operatorname{Tr}(PQ)=a^2+b^2$. This proves all conditional formulas. For common classical weights $w_l$, root fidelity is $\sum_lw_lF(A_l,B_l)$, not a sum of squared fidelities. Here the conditional values are independent of both $j$ and $k$, so the actual weights $1/4$ or $1/2$ sum to one without another factor. $\square$
+

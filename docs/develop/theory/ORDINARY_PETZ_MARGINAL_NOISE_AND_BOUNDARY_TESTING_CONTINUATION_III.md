@@ -2807,3 +2807,690 @@ The diagonal reference class here is narrower than §220's paired-block family, 
 Uniform removal of $\kappa$ from chart-free grouping, grouping uniform in an unbounded core, arbitrary $\Gamma$ rank in the unrestricted problem, unrestricted ambient count-free equivalences, tensor-power or collective claims, existence of strict score-above-six seeds, and unrestricted $C(2)$ and $C(3)$ remain open. This batch neither resolves the sharp-six problem nor promotes a diagonal-reference upper bound to an unrestricted one. These are ordinary source proofs and candidate formalization inputs, with no Lean-kernel verification, frozen coverage or official formal acceptance asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 234. Noncommuting physical blocks: scope and supported identities
+
+This batch continues the canonical manuscript at `8787397090075038863f9b12c21526f9e318f317`, the merge of source-theory PR #389. That revision ends with the mathematical §§226–232 and the provenance section §233. The present numbering therefore starts at §234. Sections 234–235 give a fully coupled environmental loss budget; §§236–238 reject one precise full-likelihood-gap extension and compute its actual loss and decoder; §239 proves corrected curvature along the entire displayed collapsing family; §§240–243 study the binary tensor experiment on those same physical states. Section 244 distinguishes the independent review and two Pro receipts and records the remaining questions. Existing source bytes, numbering, attributions and historical qualifications remain unchanged.
+
+Let $R=\mathbb C^2$, $K=\mathbb C^n$ with a fixed classical basis, and identify operators preserving that basis with direct sums of retained two-by-two blocks. This is a permutation of physical tensor coordinates. Let $B=\bigoplus_iB_i$ be a density, $E_i=\operatorname{supp}B_i$, $E=\bigoplus_iE_i$, and
+
+$$
+Q=\sum_iB_i>0,\qquad
+cB\le T_j\le CB,\qquad \operatorname{Tr}_KT_j=Q,
+\qquad 0<c\le C<\infty.
+\tag{234.1}
+$$
+
+Each $T_j$ preserves these physical $K$ blocks, but $B_i,T_{j,i}$ need not be diagonal on $R$. Use the actual heterogeneous experiment
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\quad
+\sigma=\bigoplus_j\beta_jT_j,\quad
+\beta_j>0,\quad\alpha_j\ge0,\quad
+\sum_j\alpha_j=\sum_j\beta_j=1,
+\quad P=\sum_j\alpha_j\operatorname{Tr}_K\rho_j>0,
+\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{234.2}
+$$
+
+Positive-source conditionals are supported on $E$ and may have coherence between different $K$ blocks. At zero source weight choose any supported conditional. The aggregate retained states $P,Q$ are faithful and need not commute. There is no positive lower bound on their spectra or the nonzero spectra of $B$. The budget below is not asserted here for singular aggregate $P$.
+
+Write $\ell_j=\alpha_j/\beta_j$, $M_j=\max(1,\ell_j)$ and $L=Q^{-1/2}PQ^{-1/2}\otimes I_K$. The ordinary return is $\Phi(T)=\sqrt T L\sqrt T$. Logarithms are natural. The notation $\|\cdot\|_1$ means full trace norm, $\|\cdot\|_2$ means Hilbert–Schmidt norm, and $|J|_B=\|B^{-1/2}JB^{-1/2}\|$ uses the supported inverse. Retained operators in physical products carry $I_K$.
+
+For a deterministic grouping of the original external label, keep $R,K$ unchanged. With the actual quantities $\beta_b,\lambda_j,S_b,X_b,\bar F_b,W_b$ of (201.3), the supported branches $\sqrt{\lambda_j}V_j$, $V_j=\sqrt{T_j}S_b^{-1/2}$, satisfy
+
+$$
+\begin{gathered}
+\sum_{j\in b}\lambda_jV_j^*V_j=I_E,\qquad
+V_j\Phi(S_b)V_j^*=\Phi(T_j),\\
+X_b=\beta_b[\Phi(S_b)+\bar F_b+W_b],\qquad
+\mathcal D_\sigma(Y_T)=Y,\qquad
+0\le\Delta_T\le\Delta.
+\end{gathered}
+\tag{234.3}
+$$
+
+The reset on the complement of the grouped reference support completes the decoder to a CPTP map. It vanishes on the inputs used here. Completeness gives contraction of the full weighted cell channel on supported Hermitian matrices; individual $V_j$ need not be contractions. These are the inherited physical identities of §§201 and 226. No forward identity $MY=Y_T$ is assumed. None of the fitted coefficients introduced next is a replacement for the physical source or decoder.
+
+## 235. A whole-axis coupled quadratic with an exact heterogeneous budget
+
+For $u>0$, let $K_u$ solve $QK_u+uK_uP=P$. For supported Hermitian blocks $Z_i$ define
+
+$$
+\begin{aligned}
+e_i(Z_i)^2&=\min_{\substack{X_i=X_i^*\\X_i=E_iX_iE_i}}
+\int_0^\infty
+\left\|(CB_i+uI_2)^{-1/2}
+\big[(I_2-uK_u)X_i-Z_iK_u\big]\right\|_2^2\,du,\\
+e_B(Z)^2&=\sum_i e_i(Z_i)^2.
+\end{aligned}
+\tag{235.1}
+$$
+
+The inverse in the integrand is a full inverse for $u>0$. One matrix $X_i$ is fitted on the entire shift axis. It is Hermitian and supported, with no positivity or normalization requirement. Throughout this batch $e_B$ denotes (235.1), the coupled quadratic called $e_B$ in the supplied proof and review. It is a new observable, distinct from the commuting block seminorm (220.3); no identification of those two formulas is claimed.
+
+**Theorem 235.1 (Coupled heterogeneous entropy budget).** Under (234.1)–(234.2),
+
+$$
+\boxed{\quad
+\sum_j\frac{\beta_j}{M_j}e_B(T_j)^2\le\Delta,\qquad
+\sum_j\beta_je_B(T_j)
+\le\sqrt{[1+\operatorname{TV}(\alpha,\beta)]\Delta}
+\le\sqrt{2\Delta}.
+\quad}
+\tag{235.2}
+$$
+
+Here $\operatorname{TV}(\alpha,\beta)=\frac12\sum_j|\alpha_j-\beta_j|$. For matched weights the linear constant is one. All constants are independent of positive spectral minima and the number of physical blocks and labels. No optimality claim for the constants is needed.
+
+*Proof.* Apply the full supported physical identity (209.3) once to the channel tracing out both label and $K$, with the aggregate $P,Q$. On label $j$ put
+
+$$
+S_j=\ell_j\rho_j,\quad
+\mathcal E_{j,u}=S_j-T_jK_u-uK_uS_j,\quad
+H_{j,u}=L_{T_j}+uR_{S_j}.
+$$
+
+Both the residual and its superoperator in the full identity scale by $\beta_j$. Therefore
+
+$$
+\Delta=\sum_j\beta_j\int_0^\infty
+\langle\mathcal E_{j,u},H_{j,u}^{\dagger}\mathcal E_{j,u}\rangle\,du.
+\tag{235.3}
+$$
+
+The range condition includes singular sources and references. In a left eigenbasis of $T_j$ and right eigenbasis of $S_j$, a kernel entry of $H_{j,u}$ has $t_m=s_n=0$; every term of $S_j-T_jK_u-uK_uS_j$ then vanishes in that entry. This also covers $\ell_j=0$, when the residual is $-T_jK_u$.
+
+Since $\rho_j\le I$,
+
+$$
+0\le H_{j,u}\le G_{j,u}:=M_j(CL_B+uI_{\rm mat}),\qquad G_{j,u}>0.
+$$
+
+For a residual $\mathcal E\in\operatorname{ran}H$, completing the square on that range gives
+
+$$
+\langle\mathcal E,H^\dagger\mathcal E\rangle
+=\sup_X\{2\operatorname{Re}\langle\mathcal E,X\rangle-\langle X,HX\rangle\}
+\ge\langle\mathcal E,G^{-1}\mathcal E\rangle.
+\tag{235.4}
+$$
+
+The kernel component contributes zero. Thus this comparison does not order Moore–Penrose inverses on different supports. Its right side is $M_j^{-1}\|(CB+uI)^{-1/2}\mathcal E_{j,u}\|_2^2$.
+
+Distinct physical $K$ matrix blocks are orthogonal for this row weight. Discard the off-diagonal $K$ blocks. Although $K_u$ need not preserve each $E_i$, $K_u\otimes I_K$ preserves the physical $K$ blocks. The diagonal residual in block $i$ has the form in (235.1) with the admissible constant matrix $X_i=\ell_j(\rho_j)_{ii}$. Minimizing and integrating proves the squared budget. Weighted Cauchy–Schwarz gives the other assertions because
+
+$$
+\sum_j\beta_jM_j=\sum_j\max(\alpha_j,\beta_j)
+=1+\operatorname{TV}(\alpha,\beta)\le2.
+$$
+
+No conditional retained marginal has been substituted for $P$. $\square$
+
+**Proposition 235.2 (Finite real Gram formula).** Formula (235.1) is an explicit quadratic seminorm obtained by a real Schur complement with at most four fitted variables per physical block.
+
+*Proof.* On the real Hermitian coefficient space supported on $E_i$, let $\mathcal A_uX=(I-uK_u)X$, $\mathcal C_uZ=ZK_u$, and let $W_i(u)$ be left multiplication by $(CB_i+uI_2)^{-1}$. The target is the realification of all complex two-by-two matrices. Form
+
+$$
+\mathsf A_i=\int\mathcal A_u^*W_i\mathcal A_u\,du,\quad
+\mathsf J_i=\int\mathcal A_u^*W_i\mathcal C_u\,du,\quad
+\mathsf C_i=\int\mathcal C_u^*W_i\mathcal C_u\,du.
+$$
+
+All adjoints are real adjoints on the stated spaces. The functional expands as $\langle X,\mathsf A_iX\rangle-2\langle X,\mathsf J_iZ\rangle+\langle Z,\mathsf C_iZ\rangle$. Thus
+
+$$
+e_i(Z)^2=\langle Z,(\mathsf C_i-\mathsf J_i^*\mathsf A_i^{-1}\mathsf J_i)Z\rangle,
+\qquad X_* =\mathsf A_i^{-1}\mathsf J_iZ.
+\tag{235.5}
+$$
+
+For a nonempty block, the small-$u$ contribution on supported rows gives $\mathsf A_i>0$, since $\mathcal A_0X=X$. An empty block contributes zero and needs no nontrivial inverse. Near zero $K_u$ is bounded because $Q>0$. Outside $E_i$, rows of $\mathcal A_uX$ are $O(u)$, rows of $ZK_u$ vanish, and the possible weight $1/u$ is integrable against these squares. Supported rows have bounded weights for each fixed $B$. At infinity, faithfulness of $P,Q$ gives $K_u=I/u+O(u^{-2})$, so both coefficient maps are $O(u^{-1})$ and the weighted Gram integrands are $O(u^{-3})$. This proves convergence, attainment, and positivity of the Schur complement, including rank-one $B_i$.
+
+In mixed eigenbases, $\langle q_r|K_u|p_s\rangle=\langle q_r|p_s\rangle/(u+q_r/p_s)$. The finite Gram entries are therefore rational integrals, evaluated by partial fractions and logarithms with continuous repeated-pole limits. The whole positive shift axis is retained. $\square$
+
+## 236. A precise full-likelihood-gap replacement fails even with uniform faithfulness
+
+To specify the rejected extension, take a diagonal chart in a $Q$ eigenbasis, $B_i=\operatorname{diag}(A_i,D_i)$, and put
+
+$$
+m_i^2=\frac{D_i}{A_i+D_i},\qquad
+\kappa=\lambda_{\max}(Q^{-1/2}PQ^{-1/2})-
+\lambda_{\min}(Q^{-1/2}PQ^{-1/2}),\qquad
+e_{\rm gap}(Z)^2=\kappa^2\sum_i m_i^2|(Z_i)_{01}|^2.
+\tag{236.1}
+$$
+
+Empty blocks contribute zero. This substitutes the full noncommuting likelihood gap for the commuting contrast in (220.3), in the prescribed physical $Q$ basis. Diagonalizing the likelihood while leaving the physical chart notionally diagonal would change the candidate.
+
+**Proposition 236.1 (Uniformly faithful budget obstruction).** No positive coefficient $\gamma(c,C,n)$ can make $\gamma\sum_j\beta_je_{\rm gap}(T_j)^2/M_j\le\Delta$ hold throughout this class. The failure already occurs with one external label, two original physical $K$ blocks, and uniform positive spectral floors for every state involved.
+
+*Proof.* Fix $\eta=t=1/2$. For $0<\delta\le1/2$ put $a=(1+\delta)/2$, $b=(1-\delta)/2$, $Q_\delta=\operatorname{diag}(a,b)$, $P=(I+\eta X)/2$, and, for physical block sign $s=\pm1$,
+
+$$
+B_s=Q_\delta/2,\quad
+T_s=Q_\delta/2+s\,t\sqrt{ab}\,X/2,\quad
+\omega_s=(I+\eta X)(I+stX)/4,\quad
+T=T_+\oplus T_-,\quad\omega=\omega_+\oplus\omega_-.
+\tag{236.2}
+$$
+
+The external weights are $\alpha=\beta=1$. Source block traces need not be equal. Their eigenvalues are $(1+\eta\epsilon)(1+st\epsilon)/4$, $\epsilon=\pm1$, and they sum to $P$. The references sum to $Q_\delta$, obey $(1-t)B\le T\le(1+t)B$, and have a uniform positive floor. The source is fixed and faithful. Also $\|[P,Q_\delta]\|_1=\eta\delta>0$; $Q_\delta$ is nondegenerate at every actual $\delta>0$.
+
+Let $f(x)=\operatorname{atanh}(x)/x$ and $v_\delta=\sqrt{t^2+(1-t^2)\delta^2}$. Direct block logarithms give
+
+$$
+\Delta_\delta
+=t^2[f(t)-\sqrt{1-\delta^2}\,f(v_\delta)],\qquad
+0\le\Delta_\delta\le t^2f(t)\delta^2.
+\tag{236.3}
+$$
+
+Indeed
+
+$$
+\log T_s=[\tfrac12\log(1-v_\delta^2)-\log4]I
++f(v_\delta)[\delta Z+st\sqrt{1-\delta^2}X].
+$$
+
+The source has zero $Z$ expectation and $\sum_s s\operatorname{Tr}(\omega_sX)=t$. The scalar change $\frac12\log(1-\delta^2)$ cancels the retained reference logarithmic change. At $\delta=0$ the pair is sufficient, yielding the first equality. Data processing gives nonnegativity. Since $f$ is increasing and $v_\delta\ge t$, the upper bound follows from $1-\sqrt{1-\delta^2}\le\delta^2$.
+
+On the other hand,
+
+$$
+\kappa_\delta^2=\frac{4\delta^2}{(1-\delta^2)^2}
++\frac{4\eta^2}{1-\delta^2}\ge4\eta^2,\qquad
+e_{\rm gap}(T)^2=\kappa_\delta^2t^2ab^2/2
+\ge\eta^2t^2/16.
+\tag{236.4}
+$$
+
+Thus any proposed $\gamma>0$ fails when $0<\delta<\min\{1/2,\eta\sqrt{\gamma/(16f(t))}\}$. Exchanging the $Q$ coordinates, or taking a symmetric larger environmental weight, leaves a positive metric limit. Each $\delta>0$ has its own fixed nondegenerate $Q$ eigenbasis; freedom at the limiting degenerate $Q_0$ does not repair the examples. The one-label grouping decoder here is the identity. $\square$
+
+For the corrected (235.1), with any valid fixed $C$ and in particular $C=2$, Theorem 235.1 instead gives $e_B(T)\le t\sqrt{f(t)}\,\delta$. It preserves the near-sufficiency cancellation missed by (236.1).
+
+## 237. Actual collapsing-family Hessian and Jensen obstructions for the gap candidate
+
+Use Pauli matrices $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$. For $0<b<1/4$, $a=1-b$, $x=\sqrt{ab}$ and $0<\eta<1$, set
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(a,b),\qquad P=Q+\eta xX,\qquad
+Q^{-1/2}PQ^{-1/2}=I+\eta X,\qquad\kappa=2\eta,\\
+B=(Q/2)\oplus(Q/2),\quad z=x/2,\quad
+J=(zY)\oplus(-zY),\quad r=(P/2)\oplus(P/2),\quad T_s=B+sJ.
+\end{gathered}
+\tag{237.1}
+$$
+
+These are the original physical $R=K=\mathbb C^2$. We have $\operatorname{Tr}_KJ=0$, $|J|_B=1$, $\det P=ab(1-\eta^2)>0$, and $\|[P,Q]\|_1=2\eta x(a-b)>0$. For $|s|\le1/2$, $T_s$ is faithful, has marginal $Q$, and lies in $\frac12B\le T_s\le\frac32B$.
+
+**Proposition 237.1 (Exact same-direction and actual-cell failure).** The candidate (236.1) cannot satisfy a spectrum-independent bound of the form
+
+$$
+\|D^2\Phi(T)[J,J]\|_1
+\le H(c,C,n)[|J|_B e_{\rm gap}(J)+|J|_B^2e_{\rm gap}(T)].
+\tag{237.2}
+$$
+
+Nor can it give a uniform actual Jensen certificate at any fixed positive relative radius.
+
+*Proof.* For a positive matrix $M$ with real diagonal and imaginary off-diagonal, the two-by-two root formula (218.3) gives $\sqrt M X\sqrt M=\sqrt{\det M}\,X$. Hence in either physical block $k=0,1$,
+
+$$
+\Phi(T_s)_k=(T_s)_k+\eta z\sqrt{1-s^2}\,X,\qquad
+\Phi(B)=r,\qquad
+\|D^2\Phi(B)[J,J]\|_1=2\eta x.
+\tag{237.3}
+$$
+
+Here $m_0^2=m_1^2=b$, so
+
+$$
+e_{\rm gap}(B)=0,\qquad e_{\rm gap}(J)=\eta\sqrt{2a}\,b,
+\qquad \frac{\|D^2\Phi(B)[J,J]\|_1}{e_{\rm gap}(J)}=\sqrt{2/b}.
+\tag{237.4}
+$$
+
+Every proposed $H>0$ fails at $0<b<\min\{1/4,2/H^2\}$. Any added diagonal-departure quadratic vanishing on $B$ and zero-diagonal directions also vanishes on this $B,J$.
+
+For the actual two-label experiment take external labels $j=\pm1$, $\alpha_j=\beta_j=1/2$, $\rho_j=r$, and $T_j=T_{jt}$, $0<t\le1/2$. Erase just $j$. The actual cell reference is $B$ and its source is $r$. Consequently
+
+$$
+W=\tfrac12[\Phi(T_t)+\Phi(T_{-t})]-\Phi(B),\quad
+W_k=\eta z(\sqrt{1-t^2}-1)X,\quad
+\|W\|_1=2\eta x(1-\sqrt{1-t^2}).
+\tag{237.5}
+$$
+
+Since $e_{\rm gap}(T_{\pm t})=t e_{\rm gap}(J)$,
+
+$$
+\frac{\|W\|_1}{t\sum_j\beta_je_{\rm gap}(T_j)}
+=\frac{\sqrt2(1-\sqrt{1-t^2})}{t^2\sqrt b}
+\ge\frac1{\sqrt{2b}}.
+\tag{237.6}
+$$
+
+For fixed $t$, even a finite coefficient depending arbitrarily on $c,C,n,t$ cannot bound this actual drift by $\sum_j\beta_je_{\rm gap}(T_j)$. Both physical $K$ blocks and both external label weights have been included. $\square$
+
+## 238. True entropy scale and the completed decoder on the same physical states
+
+**Proposition 238.1 (Exact loss and actual reconstruction).** For the two-label experiment in §237, put $M_t=Q+txY$. Its true loss and full source decoder error are
+
+$$
+\Delta=D(Q\Vert M_t)>0,\qquad
+q_{\rm dec}=\|\rho-\mathcal D_\sigma\rho_T\|_1
+=2x\sqrt{t^2+\eta^2(1-\sqrt{1-t^2})^2}.
+\tag{238.1}
+$$
+
+For fixed $t>0$, as $b\downarrow0$,
+
+$$
+\Delta=t^2b\log(1/b)+O_t(b),\qquad
+\frac{q_{\rm dec}}{\sqrt\Delta}\longrightarrow0,\qquad
+\frac{\|W\|_1}{t\sqrt\Delta}\longrightarrow0.
+\tag{238.2}
+$$
+
+*Proof.* The physical reference blocks are $M_t/2,M_{-t}/2$. Their logarithms have equal diagonals and opposite imaginary off-diagonals. Since $P,Q$ have the same diagonal and the off-diagonal of $P$ is real, $\operatorname{Tr}P\log M_{\pm t}=\operatorname{Tr}Q\log M_t$. The actual block entropy, after subtracting $D(P\Vert Q)$, is therefore $D(Q\Vert M_t)$, independent of $\eta$.
+
+For completeness set $d_t=\sqrt{(a-b)^2+4t^2ab}$ and $\lambda_+=(1+d_t)/2$, $\lambda_-=ab(1-t^2)/\lambda_+$. Spectral calculus gives
+
+$$
+\Delta=a\log a+b\log b-\tfrac12\log(\lambda_+\lambda_-)
+-\frac{(a-b)^2}{2d_t}\log(\lambda_+/\lambda_-).
+\tag{238.3}
+$$
+
+The small eigenvalue is $\lambda_-=b(1-t^2)+O_t(b^2)$ and its $Q$-weight is $b(1+t^2)+O_t(b^2)$. Inserting these into $\operatorname{Tr}Q\log M_t$, and using $a\log a+b\log b=b\log b+O(b)$, proves the logarithmic leading term in (238.2).
+
+The actual grouped pair is $(r,B)$. It is sufficient: $\Phi(B)=r$, $D(r\Vert B)=D(P\Vert Q)$, so $\Delta_T=0$ and $Y_T=r$. Its completed decoder has external-label branches
+
+$$
+2^{-1/2}V_j,\qquad V_j=\sqrt{T_{jt}}B^{-1/2},\qquad
+\tfrac12\sum_{j=\pm1}V_j^*V_j=I_4,
+\qquad V_jrV_j^*=\Phi(T_{jt}).
+\tag{238.4}
+$$
+
+The physical support is full, so the complementary reset is vacuous. Thus $\mathcal D_\sigma\sigma_T=\sigma$ and $\rho_{\rm rec}:=\mathcal D_\sigma\rho_T=Y$, generally different from $\rho$.
+
+In normalized physical block $(j,k)$, with $j=\pm1$, $k=0,1$, define
+
+$$
+h_{jk}=j(-1)^k,\qquad v=\sqrt{1-t^2},\qquad
+S_h=Q+htxY+\eta xvX.
+\tag{238.5}
+$$
+
+The original source block is $P$, the original reference block is $Q+h_{jk}txY$, and the recovered source block is $S_{h_{jk}}$. Every block has actual weight $1/4$. Thus
+
+$$
+\rho=\bigoplus_{j,k}\tfrac14P,\qquad
+\sigma=\bigoplus_{j,k}\tfrac14(Q+h_{jk}txY),\qquad
+\rho_{\rm rec}=\bigoplus_{j,k}\tfrac14S_{h_{jk}},\qquad
+\rho_T=\bigoplus_k\tfrac12P,\quad\sigma_T=\bigoplus_k\tfrac12Q.
+\tag{238.6}
+$$
+
+The two orthogonal Pauli components of $P-S_h$ give (238.1) after summing these actual weights. Equations (237.5) and (238.2) give the limiting ratios. The gap failures in §237 consequently refute the proposed metric bridge, not the standalone true-loss conclusion (215.4) or unrestricted physical grouping. $\square$
+
+## 239. The corrected quadratic controls actual curvature along the entire collapsing line
+
+Use the whole physical family (237.1), with $0<b<1/4$, $0<\eta<1$, and take $C=2$ in (235.1). This is a valid common upper chart bound for $|s|\le1/2$.
+
+**Theorem 239.1 (Reviewer F1–F3: a finite lower bound and a stronger lower limit).** For this family,
+
+$$
+e_B(B)=0,\qquad e_B(T_s)=|s|e_B(J),\qquad
+e_B(J)^2\ge\frac{\eta^2ab}{2160},\qquad
+\liminf_{b\downarrow0}\frac{e_B(J)^2}{\eta^2ab}\ge\frac12
+\quad\text{for each fixed }\eta.
+\tag{239.1}
+$$
+
+The finite constant is uniform in both $b$ and $\eta$. The limiting statement is only a lower bound, not an evaluation of the full quadratic.
+
+*Proof.* For $B_i=Q/2$, the fitted matrix $X_i=P/2$ has residual zero by the retained Sylvester equation. Thus $e_B(B)=0$, and the seminorm identity gives the assertion for $T_s$.
+
+Because $P,Q,K_u$ are real, the residual from a real symmetric fitted coefficient is real, orthogonal in the real weighted Hilbert space to the imaginary residual of $zY$. Only a fitted coefficient $X_i=\xi Y$, $\xi\in\mathbb R$, can reduce the latter. Set $h_0=1-\eta^2$ and
+
+$$
+\begin{aligned}
+d_0&=a(1+u)+bu(1+h_0u),&d_1&=b(1+u)+au(1+h_0u),\\
+k_{01}&=\eta\sqrt{ab}/d_0,&k_{10}&=\eta\sqrt{ab}/d_1,\\
+w_0&=(a+u)^{-1},&w_1&=(b+u)^{-1}.
+\end{aligned}
+\tag{239.2}
+$$
+
+Row-wise inversion of $QK_u+uK_uP=P$ gives these actual off-diagonal entries. After removing imaginary units, the two diagonal residual entries for $Z_i=zY$ are $zk_{10}-u\xi k_{01}$ and $u\xi k_{10}-zk_{01}$. Keep only these entries and allow $\xi$ to vary with $u$, a relaxation of the constant-coefficient minimum. Pointwise minimization yields
+
+$$
+z^2F_b(u),\qquad
+F_b(u)=\frac{w_0w_1(k_{10}^2-k_{01}^2)^2}
+{w_0k_{01}^2+w_1k_{10}^2}.
+\tag{239.3}
+$$
+
+The factor $u>0$ cancels in this minimization. On $b\le u\le2b$,
+
+$$
+d_0\le3/2,\quad d_1\le9b/2,\quad
+d_0-d_1=(a-b)(1-h_0u^2)\ge3/8,\quad
+w_0\ge4/5,\quad w_1\ge w_0.
+$$
+
+For $r_u=k_{01}/k_{10}=d_1/d_0$, these bounds give $0<r_u<1$ and $1-r_u^2\ge1/4$. Consequently
+
+$$
+F_b=w_0k_{10}^2\frac{w_1}{w_0r_u^2+w_1}(1-r_u^2)^2
+\ge k_{10}^2/40,\qquad
+k_{10}^2\ge\frac{4\eta^2a}{81b}.
+$$
+
+One block contributes at least $\eta^2a^2b/3240$ after integration over $[b,2b]$. There are two identical block minima, so $e_B(J)^2\ge\eta^2a^2b/1620\ge\eta^2ab/2160$.
+
+For the limiting claim set $u=bv$ with $v>0$. Then $d_0\to1$, $d_1/b\to1+v$, $w_0\to1$, $bw_1\to(1+v)^{-1}$, and
+
+$$
+\frac{bF_b(bv)}{\eta^2}\longrightarrow(1+v)^{-2}.
+$$
+
+Since $2z^2=ab/2$, positivity and Fatou's lemma applied to (239.3) give the lower limit $\frac12\int_0^\infty(1+v)^{-2}dv=1/2$. Discarded residual entries can add energy. This also strengthens the author's earlier $\liminf e_B(J)^2/(ab)\ge\eta^4/729$; its independent compact-interval argument is preserved in the companion proof. $\square$
+
+**Theorem 239.2 (Reviewer F4–F5: actual line curvature and actual-mean Jensen bound).** Put $G=(4/3)^{3/2}$ and $K_*=2\sqrt{2160}\,G$. For every $|s|\le1/2$,
+
+$$
+\begin{aligned}
+\|D^2\Phi(T_s)[J,J]\|_1
+&=\frac{2\eta\sqrt{ab}}{(1-s^2)^{3/2}}
+\le K_*e_B(J)\\
+&\le K_*[|J|_Be_B(J)+|J|_B^2e_B(T_s)].
+\end{aligned}
+\tag{239.4}
+$$
+
+Homogeneity gives the same-direction form for scalar multiples of $J$. For arbitrary positive probabilities $\lambda_j$, $s_j\in[-1/2,1/2]$, actual mean $\bar s=\sum_j\lambda_js_j$ and actual cell radius $r_{\rm cell}=\max_j|s_j-\bar s|$,
+
+$$
+\left\|\sum_j\lambda_j\Phi(T_{s_j})-\Phi(T_{\bar s})\right\|_1
+\le K_*r_{\rm cell}\sum_j\lambda_je_B(T_{s_j}).
+\tag{239.5}
+$$
+
+*Proof.* Differentiate (237.3) twice and use (239.1). For the Jensen statement let $g(s)=\sqrt{1-s^2}$. Its second derivative has magnitude at most $G$ on the whole interval. The exact drift norm is
+
+$$
+2\eta\sqrt{ab}\,[g(\bar s)-\sum_j\lambda_jg(s_j)]
+\le\eta\sqrt{ab}\,G\sum_j\lambda_j(s_j-\bar s)^2.
+$$
+
+The variance is at most $r_{\rm cell}\sum_j\lambda_j|s_j-\bar s|\le2r_{\rm cell}\sum_j\lambda_j|s_j|$. Apply (239.1) and $e_B(T_{s_j})=|s_j|e_B(J)$ to obtain (239.5).
+
+This is realized by actual physical data: take matched external weights $\alpha_j=\beta_j=\lambda_j$ and common source conditional $r$ of (237.1). The retained pair is still $P,Q$, the actual cell reference is $T_{\bar s}$, and the branches $\sqrt{\lambda_j}\sqrt{T_{s_j}}T_{\bar s}^{-1/2}$ have adjoint products summing to $I_4$. They transport $\Phi(T_{\bar s})$ exactly to the label benchmarks. Theorem 235.1 also gives $\|W\|_1\le K_*r_{\rm cell}\sqrt\Delta$ for this physical cell. This uses its true source and mean, rather than a fitted conditional. $\square$
+
+These results cover the entire line, uniformly as $b$ collapses and $\eta$ approaches zero through positive values. They do not prove the same Hessian form for arbitrary noncommuting retained pairs, arbitrary common block charts, or other zero-marginal directions.
+
+## 240. Exact binary fidelity and the physical product decoder
+
+In §§240–243 keep exactly the original and grouped states (238.6), with fixed $0<\eta<1$ and $0<t\le1/2$. Let $b\downarrow0$ and $N=N(b)\ge1$ be an arbitrary integer sequence. The notation $\omega^{\otimes N}$ always means the actual physical product state, including its classical flags. Define root fidelity, statistical trace distance, and purified distance by
+
+$$
+F(A,B)=\|\sqrt A\sqrt B\|_1,\qquad
+\mathsf T(A,B)=\tfrac12\|A-B\|_1,\qquad
+\mathsf P(A,B)=\sqrt{1-F(A,B)^2}.
+\tag{240.1}
+$$
+
+For normalized states, Fuchs–van de Graaf means $1-F\le\mathsf T\le\sqrt{1-F^2}$; in particular $\mathsf P\le\sqrt{2\mathsf T}$. Thus $F^2$, rather than $F$, is squared fidelity. The single-copy $q_{\rm dec}$ in §238 is a full trace norm.
+
+**Proposition 240.1 (Three exact squared fidelities).** Set $u_\eta=\sqrt{1-\eta^2}$, $v=\sqrt{1-t^2}$ and $g=1-v>0$. Then
+
+$$
+\begin{aligned}
+F(\rho,\rho_{\rm rec})^2&=1-2abg,\\
+F(\rho,\sigma)^2&=1-2ab(1-u_\eta v),\\
+F(\rho_T,\sigma_T)^2&=1-2ab(1-u_\eta).
+\end{aligned}
+\tag{240.2}
+$$
+
+*Proof.* For normalized qubits $A,B$, $F(A,B)^2=\operatorname{Tr}(AB)+2\sqrt{\det A\det B}$. Indeed the two singular values of $\sqrt A\sqrt B$ have squared sum $\operatorname{Tr}(AB)$ and product $\sqrt{\det A\det B}$. In the present states
+
+$$
+\det P=ab u_\eta^2,\quad
+\det(Q+htxY)=abv^2,\quad
+\det S_h=ab u_\eta^2v^2,\quad
+\operatorname{Tr}(PS_h)=a^2+b^2+2\eta^2abv.
+$$
+
+Also $\operatorname{Tr}[P(Q+htxY)]=\operatorname{Tr}(PQ)=a^2+b^2$. This proves all conditional formulas. For common classical weights $w_l$, root fidelity is $\sum_lw_lF(A_l,B_l)$, not a sum of squared fidelities. Here the conditional values are independent of both $j$ and $k$, so the actual weights $1/4$ or $1/2$ sum to one without another factor. $\square$
+
+**Corollary 240.2 (Product reconstruction in the true loss window).** Let
+
+$$
+e_{{\rm dec},N}=\mathsf T(\rho^{\otimes N},\rho_{\rm rec}^{\otimes N}).
+$$
+
+The product completed decoder recovers the reference exactly and satisfies
+
+$$
+1-(1-2abg)^{N/2}\le e_{{\rm dec},N}
+\le\sqrt{1-(1-2abg)^N}\le\sqrt{2Nabg}.
+\tag{240.3}
+$$
+
+If $N\Delta=O(1)$, then $Nb=O(1/\log(1/b))$ and $e_{{\rm dec},N}=O_t(1/\sqrt{\log(1/b)})\to0$. The actual binary experiments are asymptotically equivalent in both directions on this window.
+
+*Proof.* Apply product multiplicativity and (240.1) to the first line of (240.2). Use $1-(1-z)^N\le Nz$. Equation (238.2) gives the stated relation between the windows. The product forward label erasure is exact on both hypotheses; the product reverse decoder has only the displayed source error. This conclusion follows from physical fidelity, not from telescoping the full one-copy trace error. $\square$
+
+## 241. Intrinsic lower bounds against arbitrary collective reconstruction
+
+Define the reverse deficiency of this known binary experiment by
+
+$$
+\delta_N=\inf_{\mathcal R_N\ {\rm CPTP}}
+\max\{\mathsf T(\mathcal R_N(\rho_T^{\otimes N}),\rho^{\otimes N}),
+\mathsf T(\mathcal R_N(\sigma_T^{\otimes N}),\sigma^{\otimes N})\}.
+\tag{241.1}
+$$
+
+The infimum is over a single channel for both hypotheses on the full grouped input and original output spaces. It permits arbitrary collective processing and need not preserve any block decomposition. The forward deficiency is zero. In particular $\delta_N\le e_{{\rm dec},N}$.
+
+**Theorem 241.1 (Finite positive $Nb$ obstruction).** Put
+
+$$
+p_N=\sqrt{1-[1-2ab(1-u_\eta v)]^N},\qquad
+p_{T,N}=\sqrt{1-[1-2ab(1-u_\eta)]^N}.
+$$
+
+Then $\delta_N\ge(p_N-p_{T,N})^2/8$. If $Nb\to\ell\in(0,\infty)$,
+
+$$
+\liminf\delta_N\ge\frac18
+\left[\sqrt{1-e^{-2\ell(1-u_\eta v)}}
+-\sqrt{1-e^{-2\ell(1-u_\eta)}}\right]^2>0.
+\tag{241.2}
+$$
+
+*Proof.* If one reconstruction has maximum half-trace error $e$, each reconstructed state is at purified distance at most $\sqrt{2e}$ from its target. Contractivity bounds the purified distance between its two outputs by $p_{T,N}$. The triangle inequality gives $p_N\le p_{T,N}+2\sqrt{2e}$. Here $p_N>p_{T,N}$ because $0<u_\eta$ and $v<1$. Take the infimum and then use $ab\sim b$ in the product powers. The limiting difference is strictly positive. The argument imposes no product or label restriction on the reconstruction. $\square$
+
+**Lemma 241.2 (Physical pure-block approximation and the sharp-order lower bound).** For fixed $\eta,t$, as $b\downarrow0$ and $Nb\to0$,
+
+$$
+\begin{aligned}
+\mathsf T(\rho^{\otimes N},\sigma^{\otimes N})
+&=(\sqrt{\eta^2+t^2}+o(1))\sqrt{Nb},\\
+\mathsf T(\rho_T^{\otimes N},\sigma_T^{\otimes N})
+&=(\eta+o(1))\sqrt{Nb},\\
+\liminf\frac{\delta_N}{\sqrt{Nb}}
+&\ge\frac{\sqrt{\eta^2+t^2}-\eta}{2}>0.
+\end{aligned}
+\tag{241.3}
+$$
+
+In particular $\delta_N=\Theta(\sqrt{Nb})$ in this regime, using (240.3).
+
+*Proof.* For $|c|<1$ set
+
+$$
+M_c=\begin{pmatrix}a&\bar c\sqrt{ab}\\c\sqrt{ab}&b\end{pmatrix},\qquad
+\psi_c=\begin{pmatrix}\sqrt{1-|c|^2b}\\c\sqrt b\end{pmatrix}.
+\tag{241.4}
+$$
+
+The vector is normalized. Comparing its projector to $M_c$ gives diagonal error $O(b)$ and off-diagonal error $O(b^{3/2})$, so $\mathsf T(M_c,|\psi_c\rangle\langle\psi_c|)=O(b)$ uniformly over the fixed finite set $c\in\{\eta,0,it,-it\}$. Preserve every actual classical weight. Telescoping within products and averaging the identical uniform estimates over label strings cost $O(Nb)$ for either hypothesis, on both original and grouped spaces.
+
+The pure squared overlaps are exactly
+
+$$
+|\langle\psi_\eta,\psi_0\rangle|^2=1-\eta^2b,\qquad
+|\langle\psi_\eta,\psi_{iht}\rangle|^2
+=1-(\eta^2+t^2)b+2\eta^2t^2b^2.
+\tag{241.5}
+$$
+
+With the convention for $Y$ in §237, the physical reference has $c=iht$, where $h=j(-1)^k$. The overlap modulus is independent of this sign, although the target vector is not. For pure states the trace distance is $\sqrt{1-|\langle\psi,\phi\rangle|^2}$. In each product classical block the squared overlap is the corresponding expression in (241.5) raised to $N$. Their weighted trace distances therefore give the first two assertions after an $O(Nb)=o(\sqrt{Nb})$ error. The expansion $(1-cb+O(b^2))^N=1-cNb+o(Nb)$ holds along every sequence under consideration, including bounded $N$.
+
+For any reconstruction of maximum error $e$, trace-distance contractivity and the triangle inequality give
+
+$$
+2e\ge\mathsf T(\rho^{\otimes N},\sigma^{\otimes N})
+-\mathsf T(\rho_T^{\otimes N},\sigma_T^{\otimes N}).
+\tag{241.6}
+$$
+
+Taking the infimum proves the lower bound for arbitrary collective maps. $\square$
+
+## 242. The exact small-window leading coefficient is physically attainable
+
+**Theorem 242.1 (Sharp collective binary deficiency).** For fixed $0<\eta<1$, $0<t\le1/2$, and every integer sequence $N(b)\ge1$ with $b\downarrow0$ and $Nb\to0$,
+
+$$
+\boxed{\quad
+\delta_N=\frac{\sqrt{\eta^2+t^2}-\eta}{2}\sqrt{Nb}
++o(\sqrt{Nb}).\quad}
+\tag{242.1}
+$$
+
+No assumption $N\to\infty$ is needed. The reconstruction achieving the coefficient is one physical CPTP channel for the two actual mixed hypotheses.
+
+*Proof.* Define the acute angles of the pure-block approximants by
+
+$$
+\begin{aligned}
+\theta_{\rm in}&=\arccos(1-\eta^2b)^{N/2},\\
+\theta_{\rm out}&=\arccos[1-(\eta^2+t^2)b+2\eta^2t^2b^2]^{N/2},\\
+\alpha_{\rm ang}&=(\theta_{\rm out}-\theta_{\rm in})/2.
+\end{aligned}
+\tag{242.2}
+$$
+
+For sufficiently small $b$, $0<\theta_{\rm in}<\theta_{\rm out}$, and
+
+$$
+\theta_{\rm in}=\eta\sqrt{Nb}+o(\sqrt{Nb}),\qquad
+\theta_{\rm out}=\sqrt{\eta^2+t^2}\sqrt{Nb}+o(\sqrt{Nb}).
+\tag{242.3}
+$$
+
+Fix a physical output flag string $\ell=((j_1,k_1),\ldots,(j_N,k_N))$ and signs $h_r=j_r(-1)^{k_r}$. Its target vectors are $A=\psi_\eta^{\otimes N}$ and $B_\ell=\bigotimes_r\psi_{ih_rt}$. Choose the irrelevant global phase of $B_\ell$ so that $\langle A,B_\ell\rangle=\cos\theta_{\rm out}>0$. Put
+
+$$
+e_\ell=\frac{B_\ell-\cos\theta_{\rm out}A}{\sin\theta_{\rm out}},\quad
+A_\ell'=\cos\alpha_{\rm ang}A+\sin\alpha_{\rm ang}e_\ell,\quad
+B_\ell'=\cos(\theta_{\rm out}-\alpha_{\rm ang})A
++\sin(\theta_{\rm out}-\alpha_{\rm ang})e_\ell.
+\tag{242.4}
+$$
+
+Both vectors are normalized; each is at pure-state half-trace distance $\sin\alpha_{\rm ang}$ from its corresponding target. Their inner product is $\cos(\theta_{\rm out}-2\alpha_{\rm ang})=\cos\theta_{\rm in}$. Thus their Gram matrix is exactly that of the grouped pure pair $u=\psi_\eta^{\otimes N}$ and $v_0=\psi_0^{\otimes N}$, with suitable phases. The linear map $V_\ell$ sending $u$ to $A_\ell'$ and $v_0$ to $B_\ell'$ is an isometry on their common two-dimensional input span: equality of Gram matrices preserves the norm of every linear combination.
+
+Let $\Pi$ be the projection onto this input span, and choose any output density $\tau_\ell$. The full-space map
+
+$$
+\mathcal C_\ell(Z)=V_\ell\Pi Z\Pi V_\ell^*
++\operatorname{Tr}[(I-\Pi)Z]\tau_\ell
+\tag{242.5}
+$$
+
+is CPTP. The first term has trace $\operatorname{Tr}(\Pi Z)$ and the reset supplies the complement. It is the same channel for both inputs.
+
+To construct the physical reconstruction, first read the retained classical $K$ string, leaving its actual uniform law intact, then sample the erased $j$ string independently with its original uniform law, and use $\mathcal C_\ell$ on the retained quantum input. A preliminary dephasing on $K$ defines this operation on all inputs and fixes both physical hypotheses. Output the flags together with the reconstructed quantum state. The output flag law is exactly $4^{-N}$ per $\ell$. The actual sign $j_r(-1)^{k_r}$ determines $B_\ell$ and the conditional map; it has not been replaced by $j_r$ alone. Every conditional pure-state error equals $\sin\alpha_{\rm ang}$, so averaging introduces no additional factor.
+
+Finally replace the grouped mixed input by its pure approximant and the original pure target by its mixed state. Lemma 241.2, contractivity, and the triangle inequality give, for both hypotheses under this single channel,
+
+$$
+\delta_N\le\sin\alpha_{\rm ang}+O(Nb)
+=\left[\frac{\sqrt{\eta^2+t^2}-\eta}{2}+o(1)\right]\sqrt{Nb}.
+\tag{242.6}
+$$
+
+The replacement constant is uniform over every flag string for fixed $\eta,t$. Since $Nb=o(\sqrt{Nb})$, the replacement does not alter the coefficient. Combine (242.6) with (241.3). The infimum in (241.1) is unrestricted; the construction proves achievability within that infimum, not a restriction of the lower-bound quantifier. $\square$
+
+**Corollary 242.2 (Exact true-loss-window rate and the product decoder's different coefficient).** If $N\Delta\to\ell\in(0,\infty)$, then
+
+$$
+\sqrt{\log(1/b)}\,\delta_N\longrightarrow
+\frac{\sqrt\ell}{2t}(\sqrt{\eta^2+t^2}-\eta).
+\tag{242.7}
+$$
+
+For the completed product decoder itself, throughout $Nb\to0$,
+
+$$
+\frac{e_{{\rm dec},N}}{\sqrt{Nb}}
+\longrightarrow\sqrt{t^2+\eta^2(1-v)^2},\qquad v=\sqrt{1-t^2}.
+\tag{242.8}
+$$
+
+*Proof.* Equation (238.2) gives $Nb\log(1/b)\to\ell/t^2$, which proves (242.7). For (242.8), the recovered normalized block has parameter $c_h=\eta v+iht$ in (241.4), with $|c_h|^2=\eta^2v^2+t^2<1$. Add these two fixed values to the finite pure-approximation set. Direct expansion gives $|\langle\psi_\eta,\psi_{c_h}\rangle|^2=1-|\eta-c_h|^2b+O(b^2)$, with modulus independent of $h$. The same product and $O(Nb)$ replacement argument gives coefficient $|\eta-c_h|=\sqrt{t^2+\eta^2(1-v)^2}$. The optimal binary channel may use both known hypotheses and differs from the completed reference decoder. $\square$
+
+## 243. Large-window reconstruction and the full sequential criterion
+
+**Theorem 243.1 (Exactly when this binary reverse deficiency vanishes).** With the fixed parameters of §240, if $Nb\to\infty$, then $\delta_N\to0$, whereas $e_{{\rm dec},N}\to1$. More generally, along any $b\downarrow0$ and integer sequence $N(b)\ge1$,
+
+$$
+\delta_N\longrightarrow0
+\quad\Longleftrightarrow\quad
+\text{for every }0<c<C<\infty,\quad Nb\notin[c,C]\text{ eventually}.
+\tag{243.1}
+$$
+
+The condition allows oscillation between the small and large windows.
+
+*Proof.* Use an equal-prior Helstrom measurement on the actual grouped product hypotheses and prepare the corresponding original product state according to the outcome. The sum of its two hypothesis error probabilities is $1-\mathsf T(\rho_T^{\otimes N},\sigma_T^{\otimes N})$, at most their root fidelity by Fuchs–van de Graaf. Under either hypothesis the reconstruction error is at most its wrong-decision probability, since normalized states have statistical trace distance at most one. Hence this common CPTP reconstruction and (240.3) give the finite-$N$ bound
+
+$$
+\delta_N\le\min\left\{
+\sqrt{1-(1-2abg)^N},
+[1-2ab(1-u_\eta)]^{N/2}\right\}.
+\tag{243.2}
+$$
+
+The second term tends to zero for $Nb\to\infty$, since $0<\eta<1$. In contrast the lower bound on $e_{{\rm dec},N}$ in (240.3) tends to one. The optimizing channel here uses discrimination of the known pair; it is not required to recover the reference exactly at finite $N$.
+
+For sufficiency of (243.1), suppose the compact-avoidance condition holds and take any subsequence with allegedly nonvanishing $\delta_N$. Eventually $Nb$ lies outside $[1/2,2]$. On an infinite subsubsequence it lies either below $1/2$ or above $2$. In the first case avoidance of every $[\varepsilon,2]$ forces $Nb\to0$; in the second case avoidance of every $[1/2,M]$ forces $Nb\to\infty$. Equation (243.2) contradicts nonvanishing in either case. Conversely, failure of compact avoidance supplies infinitely many $Nb\in[c,C]$. Extract a convergent subsequence with limit $\ell\in[c,C]$ and apply the strictly positive lower bound (241.2). This proves necessity. $\square$
+
+Thus the true-loss scale $N\Delta=O(1)$ admits vanishing two-way binary simulation, while $Nb\to\ell\in(0,\infty)$ has intrinsic positive reverse deficiency even for collective maps. The separating copy scale is larger by the logarithm in (238.2). The exact limiting deficiency at a fixed positive $\ell$ is not computed here. This result concerns this fixed binary family, not arbitrary three-state experiments containing an independently constrained benchmark, simultaneous variation of $\eta,t$, or an unrestricted tensor theorem.
+
+## 244. Exact inputs, independent receipts and remaining targets
+
+The canonical baseline is source-theory commit `8787397090075038863f9b12c21526f9e318f317`; the continuation-III file there has SHA-256 `34a1d4be9f22b55fbecf47ac06f6fb50ab08c9475534c37291f437d1fcbaabea`, 172,944 bytes and 2,809 lines. The owner's original [proof](../next-petz-noncommuting-paired-20261204/proof.txt) used the earlier baseline `d57fc4b30997e6c7bf2462ad564a251114cc4817`. The present append follows #389, reuses its supported notation and diagonal-reference boundaries, and leaves all earlier bytes intact.
+
+The supplied independent SSHX [review](../next-petz-noncommuting-paired-20261204/independent/review.txt), flight `6b1279c97278764916e273b4`, returns APPROVE for the author's actual budget and gap obstructions. Its parts B–E check the singular-support range comparison, real Gram construction, both counterexamples, actual decoder, and true entropy asymptotic. The additional finite lower bound, stronger lower limit, and actual line Hessian/Jensen proof in §239 are the reviewer's F1–F5, attributed to that review rather than retroactively to the original author proof. The independent replay records corroborate those arguments; no numerical search establishes their uniformity. The author's original proof and its existing replay bytes are preserved.
+
+The same-object tensor extension is the owner's [tensor proof](../next-petz-noncommuting-paired-20261204/tensor-decoder.txt). The basic Pro [audit](../next-petz-noncommuting-paired-20261204/tensor-oracle-audit.txt), task `cd470b2c-e0e0-46c1-b07b-a4f4f38673d0`, observed model `gpt_6_pro`, effort `pro`, returns ACCEPT for exact fidelities, the physical product bound, arbitrary-collective lower bounds, the matching small-window order, large-window reconstruction and compact-avoidance equivalence. Its request predates the exact leading-coefficient addition. It is not represented as a receipt for that later claim.
+
+The distinct sharp-coefficient Pro [audit](../next-petz-noncommuting-paired-20261204/tensor-sharp-oracle-audit.txt), task `58f5b65b-8a3a-4ae8-8d88-7eaaf31755aa`, observed model `gpt_6_pro`, effort `pro`, has arrived and approves (242.1). It independently checks both physical signs, the exact Gram-isometry channel, retention of the $K$ flags and sampling of the erased $j$ flags, the mixed-input $O(Nb)$ transfer, half-trace normalization and optimality against arbitrary collective channels. Its notation-collision suggestion is implemented by distinguishing $h_{jk}$ from $\alpha_{\rm ang}$. The exact leading-coefficient receipt is therefore present, not pending. The scaled-loss consequence and product-decoder coefficient are proved explicitly in Corollary 242.2; no claim is made that either audit reviewed these final manuscript bytes as a whole. The two audit receipt JSON files and a compact input manifest record their exact provenance and byte hashes.
+
+The primary mathematical inputs are the owner proof and tensor proof, with the reviewer supplying F1–F5. Editorial expansion supplies the unified notation, fully specified collective channel, and the scope distinctions above. The production context is persistent research staging using the repository's `theory-volume-template` writing and `codex-theory-ingest` intake skills. This draft does not assert completed ingestion, a source PR, merge, CI, Lean-kernel verification, frozen coverage or official formal acceptance.
+
+The source classification is repository-derived, with no external priority claim. The supported physical Sylvester identity and source elimination are inherited from §§209–210. Ordinary benchmark transport and the completed decoder are inherited from §§201 and 226. Umegaki data processing, supported Petz equality, real least squares, finite-dimensional spectral calculus, Fatou's lemma, fidelity monotonicity and multiplicativity, Fuchs–van de Graaf, the pure-state trace-distance identity and Helstrom discrimination are background ingredients. The ordinary mathematical reviews are independent review seats; model-family independence is not asserted.
+
+The corrected budget is proved for faithful aggregate $P,Q$, arbitrary supported heterogeneous sources and weights, common classical $K$ blocks and the stated relative chart, including singular individual blocks and source conditionals. The general same-direction Hessian and Jensen inequalities for (235.1) remain open: §239 establishes them only along the entire explicit line (237.1). The gap no-go concerns exactly (236.1), and gives no impossibility theorem for physical grouping. Neither that no-go nor the loss computation refutes the standalone true-loss statement (215.4). Full noncommuting grouping for arbitrary off-diagonal reference blocks, references outside the common chart, uniformity in an unbounded core, unrestricted ambient count-free equivalences, strict score-above-six seed existence, the sharp-six question and unrestricted $C(2)$ and $C(3)$ remain open. The existing diagonal-reference results of §§226–232 retain their own scope. The new binary tensor results settle only the explicitly stated physical family and leave unrestricted collective and three-state questions outstanding.
+
+## 追加锚（本行以下为增补区）

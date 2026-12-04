@@ -1,0 +1,18 @@
+**Theorem 241.1 (Finite positive $Nb$ obstruction).** Put
+
+$$
+p_N=\sqrt{1-[1-2ab(1-u_\eta v)]^N},\qquad
+p_{T,N}=\sqrt{1-[1-2ab(1-u_\eta)]^N}.
+$$
+
+Then $\delta_N\ge(p_N-p_{T,N})^2/8$. If $Nb\to\ell\in(0,\infty)$,
+
+$$
+\liminf\delta_N\ge\frac18
+\left[\sqrt{1-e^{-2\ell(1-u_\eta v)}}
+-\sqrt{1-e^{-2\ell(1-u_\eta)}}\right]^2>0.
+\tag{241.2}
+$$
+
+*Proof.* If one reconstruction has maximum half-trace error $e$, each reconstructed state is at purified distance at most $\sqrt{2e}$ from its target. Contractivity bounds the purified distance between its two outputs by $p_{T,N}$. The triangle inequality gives $p_N\le p_{T,N}+2\sqrt{2e}$. Here $p_N>p_{T,N}$ because $0<u_\eta$ and $v<1$. Take the infimum and then use $ab\sim b$ in the product powers. The limiting difference is strictly positive. The argument imposes no product or label restriction on the reconstruction. $\square$
+

@@ -1,0 +1,61 @@
+**Proposition 238.1 (Exact loss and actual reconstruction).** For the two-label experiment in §237, put $M_t=Q+txY$. Its true loss and full source decoder error are
+
+$$
+\Delta=D(Q\Vert M_t)>0,\qquad
+q_{\rm dec}=\|\rho-\mathcal D_\sigma\rho_T\|_1
+=2x\sqrt{t^2+\eta^2(1-\sqrt{1-t^2})^2}.
+\tag{238.1}
+$$
+
+For fixed $t>0$, as $b\downarrow0$,
+
+$$
+\Delta=t^2b\log(1/b)+O_t(b),\qquad
+\frac{q_{\rm dec}}{\sqrt\Delta}\longrightarrow0,\qquad
+\frac{\|W\|_1}{t\sqrt\Delta}\longrightarrow0.
+\tag{238.2}
+$$
+
+*Proof.* The physical reference blocks are $M_t/2,M_{-t}/2$. Their logarithms have equal diagonals and opposite imaginary off-diagonals. Since $P,Q$ have the same diagonal and the off-diagonal of $P$ is real, $\operatorname{Tr}P\log M_{\pm t}=\operatorname{Tr}Q\log M_t$. The actual block entropy, after subtracting $D(P\Vert Q)$, is therefore $D(Q\Vert M_t)$, independent of $\eta$.
+
+For completeness set $d_t=\sqrt{(a-b)^2+4t^2ab}$ and $\lambda_+=(1+d_t)/2$, $\lambda_-=ab(1-t^2)/\lambda_+$. Spectral calculus gives
+
+$$
+\Delta=a\log a+b\log b-\tfrac12\log(\lambda_+\lambda_-)
+-\frac{(a-b)^2}{2d_t}\log(\lambda_+/\lambda_-).
+\tag{238.3}
+$$
+
+The small eigenvalue is $\lambda_-=b(1-t^2)+O_t(b^2)$ and its $Q$-weight is $b(1+t^2)+O_t(b^2)$. Inserting these into $\operatorname{Tr}Q\log M_t$, and using $a\log a+b\log b=b\log b+O(b)$, proves the logarithmic leading term in (238.2).
+
+The actual grouped pair is $(r,B)$. It is sufficient: $\Phi(B)=r$, $D(r\Vert B)=D(P\Vert Q)$, so $\Delta_T=0$ and $Y_T=r$. Its completed decoder has external-label branches
+
+$$
+2^{-1/2}V_j,\qquad V_j=\sqrt{T_{jt}}B^{-1/2},\qquad
+\tfrac12\sum_{j=\pm1}V_j^*V_j=I_4,
+\qquad V_jrV_j^*=\Phi(T_{jt}).
+\tag{238.4}
+$$
+
+The physical support is full, so the complementary reset is vacuous. Thus $\mathcal D_\sigma\sigma_T=\sigma$ and $\rho_{\rm rec}:=\mathcal D_\sigma\rho_T=Y$, generally different from $\rho$.
+
+In normalized physical block $(j,k)$, with $j=\pm1$, $k=0,1$, define
+
+$$
+h_{jk}=j(-1)^k,\qquad v=\sqrt{1-t^2},\qquad
+S_h=Q+htxY+\eta xvX.
+\tag{238.5}
+$$
+
+The original source block is $P$, the original reference block is $Q+h_{jk}txY$, and the recovered source block is $S_{h_{jk}}$. Every block has actual weight $1/4$. Thus
+
+$$
+\rho=\bigoplus_{j,k}\tfrac14P,\qquad
+\sigma=\bigoplus_{j,k}\tfrac14(Q+h_{jk}txY),\qquad
+\rho_{\rm rec}=\bigoplus_{j,k}\tfrac14S_{h_{jk}},\qquad
+\rho_T=\bigoplus_k\tfrac12P,\quad\sigma_T=\bigoplus_k\tfrac12Q.
+\tag{238.6}
+$$
+
+The two orthogonal Pauli components of $P-S_h$ give (238.1) after summing these actual weights. Equations (237.5) and (238.2) give the limiting ratios. The gap failures in §237 consequently refute the proposed metric bridge, not the standalone true-loss conclusion (215.4) or unrestricted physical grouping. $\square$
+

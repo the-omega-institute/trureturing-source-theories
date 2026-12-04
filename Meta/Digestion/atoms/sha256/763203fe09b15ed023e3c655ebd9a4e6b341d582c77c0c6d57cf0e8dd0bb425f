@@ -1,0 +1,14 @@
+## 236. A precise full-likelihood-gap replacement fails even with uniform faithfulness
+
+To specify the rejected extension, take a diagonal chart in a $Q$ eigenbasis, $B_i=\operatorname{diag}(A_i,D_i)$, and put
+
+$$
+m_i^2=\frac{D_i}{A_i+D_i},\qquad
+\kappa=\lambda_{\max}(Q^{-1/2}PQ^{-1/2})-
+\lambda_{\min}(Q^{-1/2}PQ^{-1/2}),\qquad
+e_{\rm gap}(Z)^2=\kappa^2\sum_i m_i^2|(Z_i)_{01}|^2.
+\tag{236.1}
+$$
+
+Empty blocks contribute zero. This substitutes the full noncommuting likelihood gap for the commuting contrast in (220.3), in the prescribed physical $Q$ basis. Diagonalizing the likelihood while leaving the physical chart notionally diagonal would change the candidate.
+

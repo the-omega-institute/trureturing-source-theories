@@ -1,0 +1,18 @@
+**Corollary 240.2 (Product reconstruction in the true loss window).** Let
+
+$$
+e_{{\rm dec},N}=\mathsf T(\rho^{\otimes N},\rho_{\rm rec}^{\otimes N}).
+$$
+
+The product completed decoder recovers the reference exactly and satisfies
+
+$$
+1-(1-2abg)^{N/2}\le e_{{\rm dec},N}
+\le\sqrt{1-(1-2abg)^N}\le\sqrt{2Nabg}.
+\tag{240.3}
+$$
+
+If $N\Delta=O(1)$, then $Nb=O(1/\log(1/b))$ and $e_{{\rm dec},N}=O_t(1/\sqrt{\log(1/b)})\to0$. The actual binary experiments are asymptotically equivalent in both directions on this window.
+
+*Proof.* Apply product multiplicativity and (240.1) to the first line of (240.2). Use $1-(1-z)^N\le Nz$. Equation (238.2) gives the stated relation between the windows. The product forward label erasure is exact on both hypotheses; the product reverse decoder has only the displayed source error. This conclusion follows from physical fidelity, not from telescoping the full one-copy trace error. $\square$
+

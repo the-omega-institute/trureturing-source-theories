@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-04T09:03:56.451749+00:00",
+  "status": "research-staged; no repository or GitHub mutation",
+  "classification": "repo-derived; no external-priority or formal-acceptance claim",
+  "canonical": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "local_read_only_repository": "/Users/macstudio/omega/trureturing-source-theories",
+    "commit": "8787397090075038863f9b12c21526f9e318f317",
+    "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md",
+    "sha256": "34a1d4be9f22b55fbecf47ac06f6fb50ab08c9475534c37291f437d1fcbaabea",
+    "bytes": 172944,
+    "lines": 2809,
+    "last_mathematical_sections": [
+      226,
+      232
+    ],
+    "last_section": 233,
+    "append_sections": [
+      234,
+      244
+    ],
+    "source_id": "ordinary-petz-marginal-noise-and-boundary-testing-continuation-iii"
+  },
+  "staged_artifacts": {
+    "append.txt": {
+      "sha256": "45c902ff36a3a87180cc74f10504e8bfb4fb9c512bd01c206cd2987aaaea5ece",
+      "bytes": 41431
+    },
+    "request-1363-update.txt": {
+      "sha256": "651966fc63a1f9322006dba9264f139f264eebfa14c5c2fbacaaf51d46fca6ae",
+      "bytes": 6924
+    }
+  },
+  "companion_destination_root": "docs/develop/next-petz-noncommuting-paired-20261204/",
+  "exact_minimal_companion_count": 8,
+  "byte_preserved_companions": [
+    {
+      "source": "../proof.txt",
+      "destination": "docs/develop/next-petz-noncommuting-paired-20261204/proof.txt",
+      "sha256": "d81033462eadfa161e5e5955cc48520bd1b9b4d496e4b1af5500d976f51add1c",
+      "bytes": 18306
+    },
+    {
+      "source": "../independent/review.txt",
+      "destination": "docs/develop/next-petz-noncommuting-paired-20261204/independent/review.txt",
+      "sha256": "8e4f8f5cfdef5902051cc6dd4eb25a34c7fb2fae64e821f5eec0c2fa54dd06b6",
+      "bytes": 15355
+    },
+    {
+      "source": "../tensor-decoder.txt",
+      "destination": "docs/develop/next-petz-noncommuting-paired-20261204/tensor-decoder.txt",
+      "sha256": "5989d2d4764daa073a784b1dd2dc591ee34e0835606b7b98b6225c26a01c1fd9",
+      "bytes": 9034
+    },
+    {
+      "source": "../tensor-oracle-audit.txt",
+      "destination": "docs/develop/next-petz-noncommuting-paired-20261204/tensor-oracle-audit.txt",
+      "sha256": "0d161a936536a6f97ef8da5534a1cda7d04e1769dd8c36a3312b682e5155ab37",
+      "bytes": 13095
+    },
+    {
+      "source": "../tensor-oracle-receipt.json",
+      "destination": "docs/develop/next-petz-noncommuting-paired-20261204/tensor-oracle-receipt.json",
+      "sha256": "7842afa789a180e52b6e553ccb34c0b91acf3b30639b87db79eeab383cdc3836",
+      "bytes": 159
+    },
+    {
+      "source": "../tensor-sharp-oracle-audit.txt",
+      "destination": "docs/develop/next-petz-noncommuting-paired-20261204/tensor-sharp-oracle-audit.txt",
+      "sha256": "71221901f5e722e12241aa352beec8e1fc6a4f92f16f2790a2317dba05708e84",
+      "bytes": 10399
+    },
+    {
+      "source": "../tensor-sharp-oracle-receipt.json",
+      "destination": "docs/develop/next-petz-noncommuting-paired-20261204/tensor-sharp-oracle-receipt.json",
+      "sha256": "9fa3b4345cfcb85ec732ff514472a7525b826708d7d8f772188ae1cae68e8647",
+      "bytes": 132
+    }
+  ],
+  "generated_companion": {
+    "source": "input-manifest.json",
+    "destination": "docs/develop/next-petz-noncommuting-paired-20261204/input-manifest.json",
+    "self_digest": "omitted to avoid self-reference; exact digest is in companion-list.txt"
+  },
+  "input_baseline": {
+    "commit": "d57fc4b30997e6c7bf2462ad564a251114cc4817",
+    "author_provenance": {
+      "source": "../provenance.json",
+      "sha256": "622be04826fd0fa53b3f7c2c16ff59d89444fb0a36006c06c000dcbbe3b0b5d2",
+      "bytes": 3374
+    }
+  },
+  "review": {
+    "source": "../independent/review.txt",
+    "transport": "supplied SSHX independent review",
+    "flight_id": "6b1279c97278764916e273b4",
+    "verdict": "APPROVE actual author claims",
+    "additional_result_origin": "reviewer F1-F5, canonical Theorems 239.1-239.2",
+    "general_coupled_hessian": "open"
+  },
+  "tensor_basic_pro": {
+    "receipt": {
+      "task_id": "cd470b2c-e0e0-46c1-b07b-a4f4f38673d0",
+      "conversation_id": null,
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    },
+    "verdict": "ACCEPT",
+    "scope": "exact physical fidelities, product decoder, arbitrary-collective lower bound, sharp order, large window and sequential compact-avoidance criterion",
+    "exact_leading_coefficient_covered": false
+  },
+  "tensor_sharp_pro": {
+    "receipt": {
+      "task_id": "58f5b65b-8a3a-4ae8-8d88-7eaaf31755aa",
+      "observed_model_switcher": "gpt_6_pro",
+      "observed_model_effort": "pro"
+    },
+    "verdict": "sharp leading coefficient correct; physically attainable by one CPTP channel",
+    "exact_leading_coefficient_status": "receipt present",
+    "claim": "delta_N/sqrt(Nb) -> (sqrt(eta^2+t^2)-eta)/2",
+    "scope": "fixed eta,t; b->0, Nb->0, arbitrary integer N>=1; actual mixed physical binary experiment"
+  },
+  "receipt_boundaries": {
+    "whole_canonical_draft_audited": false,
+    "basic_request_predates_exact_coefficient": true,
+    "scaled_loss_and_product_decoder_coefficient": "explicit derivations in Corollary 242.2, not claimed as a whole-draft Pro verdict",
+    "author_final_tensor_snapshot_sha256": "5989d2d4764daa073a784b1dd2dc591ee34e0835606b7b98b6225c26a01c1fd9"
+  },
+  "research_only_audit_request_snapshots": {
+    "tensor-oracle-request.json": {
+      "sha256": "6a506b7e17d2d906168c3b0cf5c80cd7845f9fed64b7fdbc2ef3f67b84c6c651",
+      "bytes": 7827
+    },
+    "tensor-sharp-oracle-request.json": {
+      "sha256": "e5e71e443d885a565b063196e64ee22cab99f91d7016958f1170a2f69122eacb",
+      "bytes": 9529
+    }
+  },
+  "preserved_replay_evidence_not_copied_to_canonical": {
+    "replay.py": {
+      "sha256": "b959d924ece92fc49bfbd7d2fe2befb26d5eea97f510d05d97cdff18342b7cdb",
+      "bytes": 8894
+    },
+    "replay.json": {
+      "sha256": "8c176539b75b8a66be9e24e89e13c2110e09386c08737bb8ad03584512967443",
+      "bytes": 6179
+    },
+    "independent/author_replay_independent.json": {
+      "sha256": "dd7f8ff5715d7094d06a71b7e52ec6734fa5e19769a33b4eb3729f2ec8612d64",
+      "bytes": 6322
+    },
+    "independent/family_checks.py": {
+      "sha256": "6bfeaf07790f71a89c30f90023d7e3e8cc1aa4f1fab593c517a5ddd9530b767b",
+      "bytes": 2932
+    },
+    "independent/family_checks.json": {
+      "sha256": "5d370fd45c1718d7d8915b968c8a7c75b208919e0532eb877e96e34e3bbbdd5d",
+      "bytes": 2141
+    }
+  },
+  "staging_checks": {
+    "baseline_prefix_preserved_in_memory": true,
+    "append_anchor_present": true,
+    "proposed_combined_lines": 3496,
+    "source_capacity_limit": 5000,
+    "original_proof_replay_hashes_match_supplied_review": true,
+    "new_numerical_searches": 0,
+    "new_audit_invocations": 0,
+    "author_file_writes_by_preparer": 0
+  },
+  "publication_route": {
+    "mode": "ordinary source PR",
+    "order_as_requested": [
+      "current Wu turn",
+      "already queued Q6.1 turn",
+      "this Petz append"
+    ],
+    "source_ingestion": "not run; use canonical scoped writer during publication",
+    "source_atom_ids": "not assigned; obtain exact IDs from scoped ingest readback",
+    "source_pr": "not created",
+    "source_merge_revision": "not available",
+    "required_checks": "not invoked in research staging",
+    "request_update_target": "https://github.com/the-omega-institute/trureturing-requests/issues/1363",
+    "request_update": "draft only; not posted"
+  },
+  "worktree_and_cleanup": {
+    "worktrees_created": 0,
+    "temporary_copies_created": 0,
+    "downloaded_materials_created": 0,
+    "retained": "four requested staging deliverables; original proof/review/receipt evidence remains in parent research workspace",
+    "author_and_repository_mutations": 0
+  }
+}

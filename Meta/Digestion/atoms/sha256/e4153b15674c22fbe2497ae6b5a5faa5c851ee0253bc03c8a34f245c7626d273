@@ -1,0 +1,44 @@
+## 234. Noncommuting physical blocks: scope and supported identities
+
+This batch continues the canonical manuscript at `8787397090075038863f9b12c21526f9e318f317`, the merge of source-theory PR #389. That revision ends with the mathematical §§226–232 and the provenance section §233. The present numbering therefore starts at §234. Sections 234–235 give a fully coupled environmental loss budget; §§236–238 reject one precise full-likelihood-gap extension and compute its actual loss and decoder; §239 proves corrected curvature along the entire displayed collapsing family; §§240–243 study the binary tensor experiment on those same physical states. Section 244 distinguishes the independent review and two Pro receipts and records the remaining questions. Existing source bytes, numbering, attributions and historical qualifications remain unchanged.
+
+Let $R=\mathbb C^2$, $K=\mathbb C^n$ with a fixed classical basis, and identify operators preserving that basis with direct sums of retained two-by-two blocks. This is a permutation of physical tensor coordinates. Let $B=\bigoplus_iB_i$ be a density, $E_i=\operatorname{supp}B_i$, $E=\bigoplus_iE_i$, and
+
+$$
+Q=\sum_iB_i>0,\qquad
+cB\le T_j\le CB,\qquad \operatorname{Tr}_KT_j=Q,
+\qquad 0<c\le C<\infty.
+\tag{234.1}
+$$
+
+Each $T_j$ preserves these physical $K$ blocks, but $B_i,T_{j,i}$ need not be diagonal on $R$. Use the actual heterogeneous experiment
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\quad
+\sigma=\bigoplus_j\beta_jT_j,\quad
+\beta_j>0,\quad\alpha_j\ge0,\quad
+\sum_j\alpha_j=\sum_j\beta_j=1,
+\quad P=\sum_j\alpha_j\operatorname{Tr}_K\rho_j>0,
+\quad \Delta=D(\rho\Vert\sigma)-D(P\Vert Q).
+\tag{234.2}
+$$
+
+Positive-source conditionals are supported on $E$ and may have coherence between different $K$ blocks. At zero source weight choose any supported conditional. The aggregate retained states $P,Q$ are faithful and need not commute. There is no positive lower bound on their spectra or the nonzero spectra of $B$. The budget below is not asserted here for singular aggregate $P$.
+
+Write $\ell_j=\alpha_j/\beta_j$, $M_j=\max(1,\ell_j)$ and $L=Q^{-1/2}PQ^{-1/2}\otimes I_K$. The ordinary return is $\Phi(T)=\sqrt T L\sqrt T$. Logarithms are natural. The notation $\|\cdot\|_1$ means full trace norm, $\|\cdot\|_2$ means Hilbert–Schmidt norm, and $|J|_B=\|B^{-1/2}JB^{-1/2}\|$ uses the supported inverse. Retained operators in physical products carry $I_K$.
+
+For a deterministic grouping of the original external label, keep $R,K$ unchanged. With the actual quantities $\beta_b,\lambda_j,S_b,X_b,\bar F_b,W_b$ of (201.3), the supported branches $\sqrt{\lambda_j}V_j$, $V_j=\sqrt{T_j}S_b^{-1/2}$, satisfy
+
+$$
+\begin{gathered}
+\sum_{j\in b}\lambda_jV_j^*V_j=I_E,\qquad
+V_j\Phi(S_b)V_j^*=\Phi(T_j),\\
+X_b=\beta_b[\Phi(S_b)+\bar F_b+W_b],\qquad
+\mathcal D_\sigma(Y_T)=Y,\qquad
+0\le\Delta_T\le\Delta.
+\end{gathered}
+\tag{234.3}
+$$
+
+The reset on the complement of the grouped reference support completes the decoder to a CPTP map. It vanishes on the inputs used here. Completeness gives contraction of the full weighted cell channel on supported Hermitian matrices; individual $V_j$ need not be contractions. These are the inherited physical identities of §§201 and 226. No forward identity $MY=Y_T$ is assumed. None of the fitted coefficients introduced next is a replacement for the physical source or decoder.
+

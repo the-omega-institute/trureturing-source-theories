@@ -1,0 +1,33 @@
+**Theorem 239.2 (Reviewer F4–F5: actual line curvature and actual-mean Jensen bound).** Put $G=(4/3)^{3/2}$ and $K_*=2\sqrt{2160}\,G$. For every $|s|\le1/2$,
+
+$$
+\begin{aligned}
+\|D^2\Phi(T_s)[J,J]\|_1
+&=\frac{2\eta\sqrt{ab}}{(1-s^2)^{3/2}}
+\le K_*e_B(J)\\
+&\le K_*[|J|_Be_B(J)+|J|_B^2e_B(T_s)].
+\end{aligned}
+\tag{239.4}
+$$
+
+Homogeneity gives the same-direction form for scalar multiples of $J$. For arbitrary positive probabilities $\lambda_j$, $s_j\in[-1/2,1/2]$, actual mean $\bar s=\sum_j\lambda_js_j$ and actual cell radius $r_{\rm cell}=\max_j|s_j-\bar s|$,
+
+$$
+\left\|\sum_j\lambda_j\Phi(T_{s_j})-\Phi(T_{\bar s})\right\|_1
+\le K_*r_{\rm cell}\sum_j\lambda_je_B(T_{s_j}).
+\tag{239.5}
+$$
+
+*Proof.* Differentiate (237.3) twice and use (239.1). For the Jensen statement let $g(s)=\sqrt{1-s^2}$. Its second derivative has magnitude at most $G$ on the whole interval. The exact drift norm is
+
+$$
+2\eta\sqrt{ab}\,[g(\bar s)-\sum_j\lambda_jg(s_j)]
+\le\eta\sqrt{ab}\,G\sum_j\lambda_j(s_j-\bar s)^2.
+$$
+
+The variance is at most $r_{\rm cell}\sum_j\lambda_j|s_j-\bar s|\le2r_{\rm cell}\sum_j\lambda_j|s_j|$. Apply (239.1) and $e_B(T_{s_j})=|s_j|e_B(J)$ to obtain (239.5).
+
+This is realized by actual physical data: take matched external weights $\alpha_j=\beta_j=\lambda_j$ and common source conditional $r$ of (237.1). The retained pair is still $P,Q$, the actual cell reference is $T_{\bar s}$, and the branches $\sqrt{\lambda_j}\sqrt{T_{s_j}}T_{\bar s}^{-1/2}$ have adjoint products summing to $I_4$. They transport $\Phi(T_{\bar s})$ exactly to the label benchmarks. Theorem 235.1 also gives $\|W\|_1\le K_*r_{\rm cell}\sqrt\Delta$ for this physical cell. This uses its true source and mean, rather than a fitted conditional. $\square$
+
+These results cover the entire line, uniformly as $b$ collapses and $\eta$ approaches zero through positive values. They do not prove the same Hessian form for arbitrary noncommuting retained pairs, arbitrary common block charts, or other zero-marginal directions.
+

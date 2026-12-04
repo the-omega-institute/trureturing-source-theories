@@ -1,0 +1,289 @@
+INDEPENDENT MATHEMATICAL REVIEW
+2026-12-04
+
+Verdict: APPROVE the results actually claimed in ../proof.txt.
+No correction to the author's proof or replay is required by this review.
+The unrestricted Hessian/Jensen assertion for the new e_B is NOT proved or
+disproved here. A stronger lower bound and an actual Hessian/Jensen theorem
+for the author's entire collapsing one-parameter physical family are proved
+in part F below. The distinction in scope is essential.
+
+A. Baseline, scope, and reproducibility
+
+Read-only source repository:
+  /Users/macstudio/omega/trureturing-source-theories
+Pinned commit:
+  d57fc4b30997e6c7bf2462ad564a251114cc4817
+Pinned file:
+  docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md
+Pinned-file SHA256:
+  2ca8e1bafb45dec7db7d5c665e56b44eb841406aff80789edbeb52b39f5e7030
+
+git cat-file confirmed the commit locally, and git show of that exact path
+and commit gave the recorded hash. In particular I read the full supported
+identity (209.3), real source-elimination construction (210.3)-(210.8),
+actual decoder identities (201.4), and commuting construction in 220-222.
+No network, Git mutation, Lean, publication, worktree, or subagent was used.
+Python computations were run sequentially, with BLAS/OMP restricted to one
+thread and Python bytecode writes disabled. All worker-created files are
+in this independent directory or the runner attempt directory.
+
+Author bytes were not changed. The initial and final hashes are recorded in
+author_replay_independent.json:
+  proof.txt  d81033462eadfa161e5e5955cc48520bd1b9b4d496e4b1af5500d976f51add1c
+  replay.py  b959d924ece92fc49bfbd7d2fe2befb26d5eea97f510d05d97cdff18342b7cdb
+  replay.json 8c176539b75b8a66be9e24e89e13c2110e09386c08737bb8ad03584512967443
+
+audit_replay.py executes the author's source with __name__ different from
+__main__, then calls every sample used by its main function and writes its
+own result. Thus it does not invoke the author's output writer. All seven
+90-decimal samples passed, including the three whole-axis Gram evaluations.
+
+B. Supported variational comparison, including missing ranks
+
+The comparison in proof.txt lines 76-96 is valid. An explicit range check
+does not need invertibility of the source, the reference, or B. On a label
+put S=ell*rho, H=L_T+u R_S, and E=S-TK-uKS. In an eigenbasis t_m of T on
+the left and s_n of S on the right, H has eigenvalues t_m+u*s_n. A kernel
+entry therefore has t_m=s_n=0. At that entry all three terms of E vanish:
+the first and third because S annihilates its right eigenvector, and the
+second because the left eigenvector annihilates T. Hence E is in ran H.
+This argument also covers ell=0: E=-TK and H=L_T.
+
+For E in ran H, completing the square on ran H proves
+  <E,H^dagger E> = sup_X {2 Re<E,X>-<X,HX>}.
+The kernel component of X contributes zero, so there is no infinite
+supremum from a missing rank. Since
+  0 <= H <= G=M*(C L_B+u I),
+and G is strictly positive on the FULL matrix space for u>0, the supremum
+for H is at least that for G. The latter equals
+  <E,G^-1 E> = M^-1 ||(CB+uI)^(-1/2) E||_2^2.
+No Moore-Penrose inverse order is asserted or needed.
+
+The full physical identity is applied once with the aggregate P,Q. Its
+restriction to a label scales the residual and H by beta, producing beta
+in the quadratic, including zero-source labels. On the weighted matrix
+space, distinct K matrix blocks are orthogonal because B is K diagonal.
+K_u tensor I_K preserves these K blocks even though K_u need not preserve
+each retained support E_i. The diagonal residual block uses exactly
+X_i=ell*(rho)_ii, which is Hermitian and supported by E_i. Source coherence
+between different K blocks does not invalidate this competitor.
+
+Finally sum beta*M=sum max(alpha,beta)=1+TV(alpha,beta), proving both
+constants as stated. Matched weights give constant one in the linear bound.
+The proof assumes faithful aggregate P,Q; no extension to singular P was
+silently made in this review.
+
+Independent numerical stress test (supported_checks.py): a rank-two
+physical reference with two rank-one blocks, a rank-one coherent physical
+source, faithful noncommuting retained marginals, and a variant with a
+zero-source label. Both full supported residual integrals agree with the
+direct entropy losses (approximately 0.6401152856166995 and
+1.5564060174908547). Every tested nullspace residual is zero to numerical
+precision, and the variational comparison holds. These samples supplement
+the analytic range argument; they are not its proof.
+
+C. Finite real Gram / Schur complement
+
+The construction in proof.txt lines 98-118 is correct. The coefficient
+domain is a REAL Hermitian space of dimension rank(E_i)^2, while the target
+is the realification of all complex 2x2 matrices. With W left multiplication,
+expansion of the squared residual is
+  <X,A X>-2<X,J Z>+<Z,C Z>.
+A>0 on the supported domain, so the minimizer is A^-1 J Z and the minimum
+is <Z,(C-J^* A^-1 J)Z>. An empty block has the zero-dimensional minimum and
+contributes zero; it introduces no inverse on a nontrivial kernel.
+
+At zero, K_u is bounded because Q>0. On rows outside E_i the A_u X term
+is O(u), while ZK_u is exactly zero. W on those rows is 1/u. On supported
+rows W is bounded for each fixed B. Thus every Gram integrand is locally
+integrable, even for rank-one B_i. At infinity P>0 gives
+K_u=I/u+O(u^-2); both maps are O(u^-1) and W=O(u^-1), giving integrable
+O(u^-3) terms. The positive small-u contribution on supported rows proves
+A>0. The coefficients are rational in u, with the stated logarithmic and
+repeated-pole evaluation conventions.
+
+The author's imaginary-sector Gram coefficients were independently
+expanded from (I-uK)xY-zYK, and the signs of both mixed terms are correct.
+A full four-real-variable least-squares evaluation agrees with the scalar
+sector calculation to approximately 7e-13 relative error for b=1e-2 and
+1e-6. Rank-one supported Gram integrals also passed. In the exploratory
+code the norm is evaluated from the fitted residual, avoiding cancellation
+from multiplying a nearly singular Schur matrix by a near-kernel vector.
+
+D. Two exact physical counterexamples and the actual decoder
+
+1. Collapsing family (proof.txt sections 3-4).
+The retained Q,P, the two ORIGINAL physical K blocks, the imaginary
+opposite directions, the common relative chart, and all trace/positivity
+conditions are correct. |J|_B=1; P has determinant ab(1-eta^2)>0.
+The identity sqrt(M) X sqrt(M)=sqrt(det M) X for a Hermitian M with real
+diagonal and purely imaginary off-diagonal follows directly from the
+two-by-two positive square root formula. It proves the exact Hessian and
+Jensen formulas, not merely their asymptotics. In particular
+  ||D^2 Phi(B)[J,J]||_1 / e_gap(J) = sqrt(2/b),
+with e_gap(B)=0. The same physical two-label experiment has
+  ||W||_1 = 2 eta sqrt(ab)(1-sqrt(1-t^2)),
+so its proposed fixed-radius e_gap Jensen certificate also fails.
+
+Direct block entropy calculation gives Delta=D(Q||M_t). The spectral
+formula (11), its leading term t^2*b*log(1/b), and both limiting ratios in
+(13) are correct. In particular this does NOT refute the standalone
+true-loss conclusion (215.4); the author correctly distinguishes them.
+
+There is no incomplete-decoder issue in this example. The common physical
+support is the whole four-dimensional R tensor K space. With
+V_+=sqrt(T_t) B^-1/2, V_-=sqrt(T_-t) B^-1/2, the two output-label Kraus
+branches sqrt(1/2)V_+, sqrt(1/2)V_- obey
+  (V_+^* V_+ + V_-^* V_-)/2 = I_4.
+The usual complement reset is vacuous on this full support. They transport
+Phi(B)=r to Phi(T_+),Phi(T_-) exactly, including the actual label weights.
+The grouped loss is zero and the decoded source is the ordinary benchmark
+Y. It need not equal the original source. Summing BOTH physical K blocks
+and BOTH label weights gives exactly
+  q_dec=2 sqrt(ab)*sqrt(t^2+eta^2(1-sqrt(1-t^2))^2).
+No factor of two or missing label normalization was found.
+
+2. Uniformly faithful family (proof.txt section 5).
+Here +/- really are physical K blocks, with ONE external label. Their
+sources are positive, generally have unequal block traces, and sum to P;
+their references sum to Q_delta. The source eigenvalues stated in the
+proof are correct. For eta=t=1/2 and 0<delta<=1/2 all reference, source,
+and retained spectra have a uniform positive floor. Q_delta is
+nondegenerate at every delta>0, so changing to an L eigenbasis is not an
+allowed repair of the precise candidate (4).
+
+The exact entropy identity (14) follows from the displayed block logs:
+the signed source X expectations sum to t and the scalar logarithmic
+change cancels the retained Q logarithmic change. The dependence on eta
+cancels. Monotonicity of f gives (15), and the kappa^2 expression gives
+e_gap(T)^2>=eta^2*t^2/16. The stated explicit delta threshold contradicts
+any positive BUDGET coefficient. This counterexample already needs no
+spectral collapse. Its one-label grouping decoder is simply the identity;
+the nontrivial completed grouping decoder belongs to the first example.
+
+E. Author's collapsing-integral lower bound
+
+Equation (17) is valid. In the imaginary sector write the fitted X=xY.
+Retaining entries 01 and 10 and minimizing pointwise in the one real x
+gives the stated two-entry minimum. Its limiting cross determinant has
+absolute value
+  eta^2(1-h u^2)/[(1+u)^2(1+h u)^2],  h=1-eta^2.
+On [1/4,1/2], numerator is at least 3 eta^2/4 and denominator at most
+81/16, giving 4 eta^2/27. The weight ratio is at least 1/2. Multiplying
+the squared determinant by that ratio and interval length 1/4 gives
+2 eta^4/729. Two physical blocks, each with z^2=ab/4, then give
+eta^4/729 after division by ab. Compact-interval convergence justifies the
+limit; there is no exchange with an uncontrolled infinite tail.
+
+F. Additional proved result for the corrected e_B
+
+This part concerns e_B defined by the author's FULL residual, with C=2,
+not e_gap and not a finite-shift substitute. Use the ENTIRE physical family
+in section 3: 0<b<1/4, a=1-b, 0<eta<1, B_i=Q/2 and J_i=+/-zY,
+z=sqrt(ab)/2. Then the following stronger finite bound holds:
+
+  e_B(J)^2 >= eta^2 ab / 2160.                         (F1)
+
+For each fixed eta one also has the stronger asymptotic bound
+
+  liminf_(b->0) e_B(J)^2/(eta^2 ab) >= 1/2.            (F2)
+
+Proof. Real symmetric fitted coefficients have real residuals, orthogonal
+to the imaginary residual of zY in the real weighted Hilbert space.
+Thus only X=xY can help. Write h=1-eta^2 and
+  d0=a(1+u)+bu(1+hu),   d1=b(1+u)+au(1+hu),
+  k01=eta*sqrt(ab)/d0,  k10=eta*sqrt(ab)/d1,
+  w0=1/(a+u),          w1=1/(b+u).
+These are the off-diagonal entries of the actual Sylvester solution.
+The two DIAGONAL residual entries, after removal of their imaginary unit,
+are z*k10-u*x*k01 and u*x*k10-z*k01. Keeping these entries and even allowing
+x to be chosen separately at every u gives the pointwise lower bound
+
+  z^2 F_b(u),
+  F_b(u)= w0*w1*(k10^2-k01^2)^2/(w0*k01^2+w1*k10^2).   (F3)
+
+The factor u cancels when minimizing the two squares. This use of a
+pointwise relaxation is a lower bound on the original constant-X minimum.
+
+For b<=u<=2b, we have u<=1/2, a>=3/4, and
+  d0<=3/2, d1<=9b/2,
+  d0-d1=(a-b)(1-hu^2)>=3/8.
+Put r=k01/k10=d1/d0. Consequently 0<r<1 and 1-r^2>=1/4.
+Also w0>=4/5 and w1>=w0. Rewriting (F3) gives
+  F_b=w0*k10^2*[w1/(w0*r^2+w1)]*(1-r^2)^2
+      >= (4/5)*k10^2*(1/2)*(1/16)=k10^2/40.
+Since k10^2>=4 eta^2*a/(81b), one block contributes at least
+  integral_b^(2b) z^2 F_b(u) du >= eta^2*a^2*b/3240.
+There are two identical block minima, so
+  e_B(J)^2 >= eta^2*a^2*b/1620 >= eta^2*ab/2160.
+This proves (F1) with no limit, numerical quadrature, or lower spectral
+cutoff and with a constant independent of eta as well as b.
+
+For (F2), set u=bv for v>0. At fixed v,
+  d0->1, d1/b->1+v, w0->1, b*w1->1/(1+v),
+and hence b*F_b(bv)/eta^2 -> 1/(1+v)^2. Positivity and Fatou's lemma give
+  liminf e_B(J)^2/(eta^2 ab)
+    >= (1/2)*integral_0^infinity (1+v)^(-2) dv = 1/2.
+Only a lower bound is claimed; discarded entries can add further energy.
+
+Actual Hessian and Jensen consequence on this family.
+Set G=(4/3)^(3/2), K=2*sqrt(2160)*G. Because e_B(B)=0,
+  e_B(T_s)=|s| e_B(J),  |J|_B=1,   |s|<=1/2.
+The exact root identity gives
+  ||D^2 Phi(T_s)[J,J]||_1
+    =2 eta sqrt(ab)/(1-s^2)^(3/2)
+    <=K e_B(J)
+    <=K*(|J|_B e_B(J)+|J|_B^2 e_B(T_s)).                (F4)
+Thus the desired SAME-DIRECTION Hessian form is genuinely proved along
+the whole collapsing line, uniformly in both eta and the collapsing b.
+Homogeneity gives the corresponding assertion for scalar multiples of J.
+
+For arbitrary positive label weights lambda_j, s_j in [-1/2,1/2], mean
+sbar=sum lambda_j*s_j, and actual cell radius r=max|s_j-sbar|, put
+W=sum lambda_j Phi(T_sj)-Phi(T_sbar). With g(s)=sqrt(1-s^2),
+  ||W||_1=2 eta sqrt(ab)*(g(sbar)-sum lambda_j*g(s_j)).
+Since |g''|<=G, this is at most
+  eta sqrt(ab)*G*sum lambda_j*(s_j-sbar)^2
+  <=2 eta sqrt(ab)*G*r*sum lambda_j*|s_j|
+  <=K*r*sum lambda_j e_B(T_sj).                         (F5)
+This is an actual physical Jensen certificate, not a fitted conditional
+mean. Taking every physical source conditional equal to r=(P/2) direct
+sum (P/2) realizes the same retained P,Q; the cell reference is exactly
+T_sbar, and its completed decoder has branches
+sqrt(lambda_j)*sqrt(T_sj)*T_sbar^(-1/2), whose adjoint products sum to I_4.
+It transports the recomputed cell benchmark exactly to the label benchmarks.
+
+G. What the additional test does and does not decide
+
+(F1)-(F5) prove that the author's first counterexample is repaired by e_B
+in a quantitative way, including eta->0. This strengthens (17) and does
+not change any of the author's bytes or claims. It is not a proof for
+arbitrary noncommuting P,Q, arbitrary common B blocks, or arbitrary
+zero-marginal directions at arbitrary base points.
+
+Supplementary exploratory least-squares tests included product anchors,
+general two-block anchors, small singular-value directions of the Gram,
+and several simultaneous spectral collapses. They did not yield a strict
+physical counterexample for the corrected metric. These are floating-point
+searches with finite logarithmic quadrature ranges; they establish no
+uniform theorem and are not used in any proof above. One cancellation
+artifact in an initial Gram-matrix contraction was removed by evaluating
+the fitted residual directly. No numerical artifact is reported as a
+counterexample. The reproduction code and compact scan metadata remain;
+large regenerable scan tables were removed.
+
+family_checks.py also passed four 90-decimal samples spanning eta=0.001
+and eta=0.99, including exact checks of (F3), the finite (F1) bound,
+(F4)-(F5), and completed-decoder transport at a nonzero actual cell mean.
+The analytic proofs in F, rather than those samples, establish uniformity.
+
+The general corrected-e_B Hessian/Jensen question remains unresolved by
+this audit. Approve applies to the loss budget and the precise no-go for
+e_gap actually claimed in the author's proof, NOT to an unclaimed general
+noncommuting grouping theorem, formal verification, or official acceptance.
+
+Cleanup: no worktree, downloaded dependency, cache tree, or external
+temporary directory was created. Persistent review/proof and replay
+evidence are retained here; the runner result and sentinel are retained in
+the assigned attempt directory. No author artifact was overwritten.

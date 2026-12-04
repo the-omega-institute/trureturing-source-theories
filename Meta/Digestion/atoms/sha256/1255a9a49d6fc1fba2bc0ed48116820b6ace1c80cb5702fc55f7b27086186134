@@ -1,0 +1,46 @@
+**Proposition 236.1 (Uniformly faithful budget obstruction).** No positive coefficient $\gamma(c,C,n)$ can make $\gamma\sum_j\beta_je_{\rm gap}(T_j)^2/M_j\le\Delta$ hold throughout this class. The failure already occurs with one external label, two original physical $K$ blocks, and uniform positive spectral floors for every state involved.
+
+*Proof.* Fix $\eta=t=1/2$. For $0<\delta\le1/2$ put $a=(1+\delta)/2$, $b=(1-\delta)/2$, $Q_\delta=\operatorname{diag}(a,b)$, $P=(I+\eta X)/2$, and, for physical block sign $s=\pm1$,
+
+$$
+B_s=Q_\delta/2,\quad
+T_s=Q_\delta/2+s\,t\sqrt{ab}\,X/2,\quad
+\omega_s=(I+\eta X)(I+stX)/4,\quad
+T=T_+\oplus T_-,\quad\omega=\omega_+\oplus\omega_-.
+\tag{236.2}
+$$
+
+The external weights are $\alpha=\beta=1$. Source block traces need not be equal. Their eigenvalues are $(1+\eta\epsilon)(1+st\epsilon)/4$, $\epsilon=\pm1$, and they sum to $P$. The references sum to $Q_\delta$, obey $(1-t)B\le T\le(1+t)B$, and have a uniform positive floor. The source is fixed and faithful. Also $\|[P,Q_\delta]\|_1=\eta\delta>0$; $Q_\delta$ is nondegenerate at every actual $\delta>0$.
+
+Let $f(x)=\operatorname{atanh}(x)/x$ and $v_\delta=\sqrt{t^2+(1-t^2)\delta^2}$. Direct block logarithms give
+
+$$
+\Delta_\delta
+=t^2[f(t)-\sqrt{1-\delta^2}\,f(v_\delta)],\qquad
+0\le\Delta_\delta\le t^2f(t)\delta^2.
+\tag{236.3}
+$$
+
+Indeed
+
+$$
+\log T_s=[\tfrac12\log(1-v_\delta^2)-\log4]I
++f(v_\delta)[\delta Z+st\sqrt{1-\delta^2}X].
+$$
+
+The source has zero $Z$ expectation and $\sum_s s\operatorname{Tr}(\omega_sX)=t$. The scalar change $\frac12\log(1-\delta^2)$ cancels the retained reference logarithmic change. At $\delta=0$ the pair is sufficient, yielding the first equality. Data processing gives nonnegativity. Since $f$ is increasing and $v_\delta\ge t$, the upper bound follows from $1-\sqrt{1-\delta^2}\le\delta^2$.
+
+On the other hand,
+
+$$
+\kappa_\delta^2=\frac{4\delta^2}{(1-\delta^2)^2}
++\frac{4\eta^2}{1-\delta^2}\ge4\eta^2,\qquad
+e_{\rm gap}(T)^2=\kappa_\delta^2t^2ab^2/2
+\ge\eta^2t^2/16.
+\tag{236.4}
+$$
+
+Thus any proposed $\gamma>0$ fails when $0<\delta<\min\{1/2,\eta\sqrt{\gamma/(16f(t))}\}$. Exchanging the $Q$ coordinates, or taking a symmetric larger environmental weight, leaves a positive metric limit. Each $\delta>0$ has its own fixed nondegenerate $Q$ eigenbasis; freedom at the limiting degenerate $Q_0$ does not repair the examples. The one-label grouping decoder here is the identity. $\square$
+
+For the corrected (235.1), with any valid fixed $C$ and in particular $C=2$, Theorem 235.1 instead gives $e_B(T)\le t\sqrt{f(t)}\,\delta$. It preserves the near-sufficiency cancellation missed by (236.1).
+
