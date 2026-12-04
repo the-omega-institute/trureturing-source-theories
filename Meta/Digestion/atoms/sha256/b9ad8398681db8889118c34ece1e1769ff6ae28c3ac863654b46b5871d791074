@@ -1,0 +1,39 @@
+**Corollary 351.2 (Arbitrary positive classical flags and sharpness).** Let $a=(a_j)_{j=1}^m$ and $b=(b_j)_{j=1}^m$ be fixed strictly positive probability laws, and let the source and effect blocks have the expansions
+
+$$
+X_j(t)=\begin{pmatrix}t^2r_j+O(t^3)&tz_j+O(t^2)\\t\overline z_j+O(t^2)&a_j+tv_j+O(t^2)\end{pmatrix},
+\quad
+M_j(t)=\begin{pmatrix}b_j+O(t)&tw_j+O(t^2)\\t\overline w_j+O(t^2)&a_j+tu_j+O(t^2)\end{pmatrix},
+$$
+
+with exact sums giving $\sum z_j=k$, $\sum r_j=1$, $\sum w_j=\sum u_j=\sum v_j=0$. If $z_j=k a_j$ for every $j$, set
+
+$$
+D=\sum_j a_j\log\frac{a_j}{b_j},\quad E=\sum_j\frac{|w_j|^2}{b_j},\quad R=\sum_j\frac{(v_j-u_j)^2}{2a_j},\quad
+L_j=r_j-k^2a_j,\quad I=\sum_jL_j\log\frac{L_j}{qb_j}.
+$$
+
+For positive limiting loss $g=k^2D+E+R+I$, the boundary score satisfies
+
+$$
+\limsup\frac{\|\rho_t-Y_{t,\tau}\|_1^2}{\Delta_{t,\tau}}
+\le4+4\frac{H_1(a,b)^2}{D},
+\qquad H_1(a,b)=\sum_j|a_j-\sqrt{a_jb_j}|.
+$$
+
+If $a\ne b$, then $H_1(a,b)^2<D/2$, so the bound is strictly below six; if $a=b$, it is four. The scalar estimate used here is
+
+$$
+\left(\sum_j|a_j-\sqrt{a_jb_j}|\right)^2\le\tfrac12D(a\|b),
+$$
+
+proved by the same $f$ inequality with $z_j=\sqrt{b_j/a_j}$ and weighted Cauchy–Schwarz. This constant is sharp as a supremum over the class. Take two flags with $a_\pm=1/2$, $b_\pm=1/2\mp e$, $u_\pm=v_\pm=0$, $L_\pm=qb_\pm$, and $w_+=-ke$, $w_-=ke$. The exact blocks
+
+$$
+X_j=\begin{pmatrix}t^2(k^2a_j+qb_j)&kt\sqrt{1-t^2}\,a_j\\kt\sqrt{1-t^2}\,a_j&(1-t^2)a_j\end{pmatrix},
+\quad
+M_j=\begin{pmatrix}b_j&tw_j\\tw_j&a_j\end{pmatrix}
+$$
+
+are faithful for sufficiently small positive $t$ and give exact marginals. For each fixed $e>0$ the limiting coefficient is below six, while it tends to six as $e\downarrow0$. No universal strict-excess or unrestricted $C(2)$ conclusion follows. $\square$
+
