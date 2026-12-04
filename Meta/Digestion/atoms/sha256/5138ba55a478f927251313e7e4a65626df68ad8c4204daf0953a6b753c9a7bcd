@@ -1,0 +1,20 @@
+**The finite exact system.** Refine the finite component-chart partition by all original guard and formula cuts, reset outputs, and zero. On each open chart use (18.12), retaining a common slope $\sigma_D$ for all charts in the same component. Introduce a point value $v_{i,c}$ at every physical partition point on every Alice track. At an interior point equate that value to both adjacent affine limits; at a physical endpoint use only its one adjoining limit. Do not impose $v_{i,a}=v_{i,a+L}$. Impose $-1/2\le\sigma_D\le1/2$ and $0\le v_{i,c}\le W_0$. Endpoint bounds control each affine chart, and continuity with the slope bounds gives a globally $1/2$-Lipschitz function on each physical track.
+
+For each original edge partition its source by the potential charts, its actual affine or constant formula regimes, and the inverse images in each regime of target potential cuts. On each resulting open interval, the difference in (18.11) is affine in the source coordinate. Require its two one-sided endpoint values to be nonnegative. At every literal source partition point require (18.11) separately, using that edge's actual gain and actual output representative. A constant-output regime evaluates the appropriate target point value or affine formula directly. Original closed contacts keep their original outputs; a one-sided limiting test never manufactures a reset or glues the two physical endpoints.
+
+All these are finitely many linear equalities and inequalities in $\sigma_D,b_{i,I},v_{i,c}$, with coefficients in $K$. Edge-check subdivisions introduce no new potential unknowns and require no iterated pullback closure. Exact elimination over the ordered field $K$ decides feasibility. A real solution exists if and only if a $K$-valued solution exists, by linear elimination and back substitution over this ordered subfield of $\mathbb R$. Selected-edge tight equalities may be included: necessity proves them, and otherwise they follow from (18.3) and the integrated slack argument.
+
+Necessity follows from (18.8)–(18.12). Conversely, any feasible solution defines a bounded physical potential satisfying (18.11) everywhere. Along any actual path starting at the zero Bob row,
+$$
+G_w(0)-|w|\mu\le
+h_{i_0}(0)-h_{i_{|w|}}(x_w)\le W_0.
+\tag{18.13}
+$$
+The original free-endpoint payoff is $W(w)=G_w(0)-|x_w|/2$, so $V\le\mu$. This handles arbitrary free terminal suffixes without a return-to-landmark condition. Combining with the lower bound proves (18.4).
+
+For the strict branch, infeasibility gives $V>\mu$. Choose $\varepsilon>0$ with $\mu+\varepsilon<V$. For sufficiently long near-optimal original words, $W(w)>n(\mu+\varepsilon)$. Closing by the fixed connector loses at most $dM$, so eventually
+$$
+W(u)\ge W(w)-dM>(n+d)\mu.
+$$
+Enumerating legal words and these connectors, computing each $W(u)$ directly by (18.1), must therefore find (18.5). Superadditivity proves that repeating $u$ has asymptotic payoff at least $r$; a finite connector transfers the lower bound to every prescribed Alice start. This is a certified lower bound, not an identification of the repeated word's exact rate or of $V$. $\square$
+

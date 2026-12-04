@@ -1895,3 +1895,159 @@ $$
 本节新增的是同一同时提升分量内的 SCC 精确分解、统一优选路径偏差障碍，以及无需匹配的临界子交换有限证书。其余依赖明确沿用 §12 的秩二唯一遍历性、正规旋转编码的有效 MSO 和 §§5–6、16 的原始物理比较及闭合论证。不等均值是有效否定条件，等均值不是充分条件；SCC gauge 与临界子交换均为给定的有限充分证书。本节不将这些承诺类结论扩张为 Meyerovitch–Young Question 6.1 的一般解答。
 
 ## 追加锚（本行以下为增补区）
+
+## 18. Covering equal-mean exchanges: a finite physical closed-threshold test
+
+Retain the original offline physical model of §§16–17. Put $K=\mathbb Q(\sqrt2)$. Alice has a finite nonempty primitive directed multigraph, and Bob has the complete two-state graph, including loops. Every original Alice edge $e:i\to j$ has a finite matrix $Q_e\in K^{2\times2}$. Alice supplies the whole word before Bob minimizes; both Bob endpoints and the terminal Alice vertex are free. Alice's initial vertex may be prescribed. The actual initial Bob score row is $(0,0)$, and the exact update and terminal payoff are
+$$
+a'_v=\min_{u\in\{0,1\}}(a_u+Q_e(u,v)),\qquad
+W(w)=\min_v a_v^{\mathrm{final}}.
+\tag{18.1}
+$$
+Writing $a=(g+x/2,g-x/2)$ gives the original physical update $x'=f_e(x)$, $g'=g+g_e(x)$. Assume that $X=[a,a+L]$ contains zero, is invariant under every original edge, and has $a,L\in K$, $L>0$. On each nonconstant uncut branch, $f_e$ is a translation by $L(\alpha+z)$, where $z\in\mathbb Z$ and one common $\alpha\in K\cap(0,1)\setminus\mathbb Q$ is supplied; $g_e$ is constant on that branch. All original formula and guard data are exact. Constant branches and strict clipping sides retain their actual outputs and gains. Closed uncut contacts remain uncut where that is the original branch. The two physical endpoints $a$ and $a+L$ are distinct.
+
+On the finite native regular-phase partition, or a finite $K$-endpoint refinement of it, with $t=(x-a)/L\pmod1$, supply a permutation $\pi(t)$ of all Alice tracks and a genuine original uncut edge at each selected position. This defines a covering exchange
+$$
+T(t,i)=(Rt,\pi(t)i),\qquad R(t)=\{t+\alpha\},
+\tag{18.2}
+$$
+on the entire regular physical state space. The selection need not maximize an assignment. Compute its finite component charts by the rank-two construction of §§12, 16–17, retaining the lifted sheet itinerary when checking connections. Let $w$ be the selected edge gain and let $D$ range over these regular minimal components. The additional hypothesis is that all their normalized length means coincide:
+$$
+\frac{1}{|D|}\int_D w\,d\ell=\mu\in K\qquad\text{for every }D.
+\tag{18.3}
+$$
+This is a finite exact check. All chart endpoints, lengths and selected gains lie in $K$, so the means do also. The exchanges have rational rank at most two and no periodic component, since they project to an irrational rotation. Their minimal components have the unique ergodicity used in §§12, 16–17; recurrence on a specified sheet is not inferred just from base recurrence.
+
+When the selection is the maximum-assignment selection of §17.1, a sufficient way to check (18.3) is to check that every label mean in every component of the simultaneous permutation lift has the same common value $\mu$. For each label $b$, the map $(t,g)\mapsto(t,g(b))$ is an exchange factor. Normalized length on a simultaneous component pushes forward to the invariant probability on a physical component, which is its normalized length by unique ergodicity. The images over all labels and simultaneous components cover all physical tracks. Alternatively, compute (18.3) directly on the smaller physical exchange. Equality only within one proper label SCC does not supply (18.3).
+
+**Theorem 18.1 (An exact closed-threshold test from a covering equal-mean exchange).** Under these hypotheses, $V\ge\mu$ from every prescribed Alice start. A finite effectively constructible linear system over $K$ satisfies
+$$
+\text{system feasible}\quad\Longleftrightarrow\quad
+V\le\mu\quad\Longleftrightarrow\quad V=\mu.
+\tag{18.4}
+$$
+It uses all original one-step physical edges, including their clipping and constant regimes. If it is infeasible, $V>\mu$, and a terminating enumeration returns a legal nonempty closed Alice word $u$ with the exact repeatable lower bound
+$$
+r=\frac{W(u)}{|u|}\in K,\qquad r>\mu.
+\tag{18.5}
+$$
+This conclusion does not compute $V$ in the strict branch or assert its membership in $K$. No assignment-additivity promise, global uncut cap at $\mu$, or drift condition outside a proper critical subexchange is assumed.
+
+**Proof: physical comparison and a bounded Bellman potential.** Set $R_0=\max(|a|,|a+L|)$. Choose $M\in K_{\ge0}$ bounding the absolute values of every original Bob payoff. Primitivity effectively supplies a common positive length $d$ and a legal Alice connector of that length between every ordered pair of vertices. All these are finite data.
+
+For a legal original word $w$ and virtual centered input row $(x/2,-x/2)$, let $G_w(x)$ denote its total center gain and $x_w$ its final physical difference. Min-plus composition is nonexpansive in the sup norm. Its free-endpoint payoff from that virtual row is $G_w(x)-|x_w|/2$, while the input row is at sup distance $|x|/2$ from $(0,0)$. Invariance of $X$ therefore gives
+$$
+|W(w)-G_w(x)|\le R_0\qquad(x\in X).
+\tag{18.6}
+$$
+An exchange component has a regular orbit with average selected gain $\mu$. Its prefixes are legal original Alice words. Comparing them by (18.6) and prepending a bounded Alice connector proves $V\ge\mu$ for each prescribed start. This uses a bounded comparison of initial rows, not exact reachability of the virtual phase from zero.
+
+Free-endpoint Bob minima are superadditive under legal Alice concatenation: every Bob response restricts on each block to one of the responses included in that block's free-endpoint minimum. Close a word $w:i\to j$ of length $n$ by the chosen length-$d$ connector $j\to i$. Repetition, followed if necessary by a connector from the prescribed initial Alice vertex, yields
+$$
+V\ge\frac{G_w(x)-R_0-dM}{n+d}.
+\tag{18.7}
+$$
+If $V=\mu$, every such virtual path consequently satisfies
+$$
+G_w(x)-n\mu\le W_0,
+\qquad W_0:=R_0+d(M+|\mu|)\in K.
+\tag{18.8}
+$$
+Define, using all legal finite continuations at vertex $i$ and including the empty path,
+$$
+h_i(x)=\sup_{w:i\to *}\bigl(G_w(x)-|w|\mu\bigr).
+\tag{18.9}
+$$
+Then $0\le h_i\le W_0$. Each coordinate of the terminal score row is a minimum of affine functions of $x$ with slopes $\pm1/2$. Its center gain is therefore $1/2$-Lipschitz, uniformly over words. The bounded supremum (18.9) is also $1/2$-Lipschitz. Splitting continuations according to their first edge gives the exact Bellman identity
+$$
+h_i(x)=\max\left(0,\max_{e:i\to j}
+\{g_e(x)-\mu+h_j(f_e(x))\}\right).
+\tag{18.10}
+$$
+In particular, every original edge, including every reset side, obeys
+$$
+h_i(x)\ge g_e(x)-\mu+h_j(f_e(x)).
+\tag{18.11}
+$$
+There is no online selection of a single Bob state in any of these formulas.
+
+**Componentwise affine rigidity.** On selected regular exchange charts, let
+$$
+s(z)=\mu+h(z)-w(z)-h(Tz)\ge0.
+$$
+Length preservation and (18.3) imply $\int_Ds\,d\ell=0$ for every component. On each open selected chart $s$ is continuous, so it vanishes there. Refine by component and selected-edge cuts. On the resulting charts the selected gain is constant and the selected map is a translation. Outside a null set, differentiation of $h-h\circ T=w-\mu$ therefore gives $h'=h'\circ T$. Finite piecewise translations preserve null sets. The bounded measurable derivative is invariant, and ergodicity of each $D$ makes it a constant $\sigma_D$ almost everywhere on that component. Since every $h_i$ is Lipschitz and hence absolutely continuous, on each physical component chart $I$ of track $i$,
+$$
+h_i(x)=\sigma_Dx+b_{i,I},\qquad |\sigma_D|\le\tfrac12.
+\tag{18.12}
+$$
+The intercepts are separate chart unknowns; different components may have different slopes. All components are critical under (18.3), and the selection covers the whole regular physical space. Thus no uncovered open region needs an additional drift or return-time argument.
+
+**The finite exact system.** Refine the finite component-chart partition by all original guard and formula cuts, reset outputs, and zero. On each open chart use (18.12), retaining a common slope $\sigma_D$ for all charts in the same component. Introduce a point value $v_{i,c}$ at every physical partition point on every Alice track. At an interior point equate that value to both adjacent affine limits; at a physical endpoint use only its one adjoining limit. Do not impose $v_{i,a}=v_{i,a+L}$. Impose $-1/2\le\sigma_D\le1/2$ and $0\le v_{i,c}\le W_0$. Endpoint bounds control each affine chart, and continuity with the slope bounds gives a globally $1/2$-Lipschitz function on each physical track.
+
+For each original edge partition its source by the potential charts, its actual affine or constant formula regimes, and the inverse images in each regime of target potential cuts. On each resulting open interval, the difference in (18.11) is affine in the source coordinate. Require its two one-sided endpoint values to be nonnegative. At every literal source partition point require (18.11) separately, using that edge's actual gain and actual output representative. A constant-output regime evaluates the appropriate target point value or affine formula directly. Original closed contacts keep their original outputs; a one-sided limiting test never manufactures a reset or glues the two physical endpoints.
+
+All these are finitely many linear equalities and inequalities in $\sigma_D,b_{i,I},v_{i,c}$, with coefficients in $K$. Edge-check subdivisions introduce no new potential unknowns and require no iterated pullback closure. Exact elimination over the ordered field $K$ decides feasibility. A real solution exists if and only if a $K$-valued solution exists, by linear elimination and back substitution over this ordered subfield of $\mathbb R$. Selected-edge tight equalities may be included: necessity proves them, and otherwise they follow from (18.3) and the integrated slack argument.
+
+Necessity follows from (18.8)–(18.12). Conversely, any feasible solution defines a bounded physical potential satisfying (18.11) everywhere. Along any actual path starting at the zero Bob row,
+$$
+G_w(0)-|w|\mu\le
+h_{i_0}(0)-h_{i_{|w|}}(x_w)\le W_0.
+\tag{18.13}
+$$
+The original free-endpoint payoff is $W(w)=G_w(0)-|x_w|/2$, so $V\le\mu$. This handles arbitrary free terminal suffixes without a return-to-landmark condition. Combining with the lower bound proves (18.4).
+
+For the strict branch, infeasibility gives $V>\mu$. Choose $\varepsilon>0$ with $\mu+\varepsilon<V$. For sufficiently long near-optimal original words, $W(w)>n(\mu+\varepsilon)$. Closing by the fixed connector loses at most $dM$, so eventually
+$$
+W(u)\ge W(w)-dM>(n+d)\mu.
+$$
+Enumerating legal words and these connectors, computing each $W(u)$ directly by (18.1), must therefore find (18.5). Superadditivity proves that repeating $u$ has asymptotic payoff at least $r$; a finite connector transfers the lower bound to every prescribed Alice start. This is a certified lower bound, not an identification of the repeated word's exact rate or of $V$. $\square$
+
+**Example 18.2 (An equal-mean three-track SCC with a strict uncut branch).** Let $X=[0,1]$, $\alpha=\sqrt2-1$, $s=1-\alpha$, and $r\in K\cap[-1,1]$. Alice has vertices $0,1,2$. For each ordered pair $i,j$, install two distinct original edges, with data
+$$
+(k,[l,u])=(\alpha,[0,s])\quad\text{or}\quad
+(\alpha-1,[s,1]),\qquad
+M(r)=\begin{pmatrix}r&0&-3\\-3&-3&0\\0&-3&-3\end{pmatrix}.
+\tag{18.14}
+$$
+For $\tau=M(r)_{ij}$, the original Bob matrix is
+$$
+Q(k,\tau,l,u)=
+\begin{pmatrix}
+\tau+k/2&\tau-k/2-l\\
+\tau+k/2+u&\tau-k/2
+\end{pmatrix}.
+\tag{18.15}
+$$
+There are eighteen physical edges. Alice is complete and primitive; every Bob matrix entry is finite and belongs to $K$. Direct minimization of its two columns gives, on the entire physical interval,
+$$
+p=\operatorname{clamp}_{[l,u]}x,\qquad
+f_e(x)=p+k,\qquad g_e(x)=\tau-|x-p|/2.
+\tag{18.16}
+$$
+For $x<l$, $l\le x\le u$, and $x>u$, respectively, the center gains are $\tau-(l-x)/2$, $\tau$, and $\tau-(x-u)/2$, and the outputs are $l+k$, $x+k$, and $u+k$. Thus all original edges preserve $X$. At $x=s$ the two closed uncut choices have distinct actual outputs $1$ and $0$; both are retained.
+
+The unique maximum assignment on either regular carry chart is the three-cycle $\pi=(0\to1\to2\to0)$, with total weight zero. The largest competing assignment is $r-3<0$. Selected gains are identically zero. The physical exchange is ergodic: its third power is the irrational rotation by $3\alpha$ on each sheet, and the exchange cyclically permutes the sheets. Its mean is $\mu=0$. The simultaneous permutation lift has two components of three sheets each, every label mean in either is zero, and every deviation graph is a single three-label SCC because $M(r)$ is fully supported. All preferred-path gain discrepancies vanish for every horizon, independently of $r$.
+
+Nevertheless the exact original physical value is
+$$
+V(r)=\max(0,r).
+\tag{18.17}
+$$
+Indeed every actual gain in (18.16) is at most $\max(0,r)$, giving the physical upper bound. For $r\le0$, follow the selected three-cycle, choosing the eligible carry edge at each actual phase from the zero row. Then $G_n=0$, $x_n=\{n\alpha\}$, and $W_n=-\{n\alpha\}/2$, which gives $V\ge0$ from every Alice start. For $r\ge0$, use the eligible $0\to0$ carry edges. From vertex zero they give $G_n=nr$ and $W_n=nr-\{n\alpha\}/2$. From either other vertex prepend a single original connector to zero and then make the carry choices from its actual output phase. This gives $V\ge r$, proving (18.17).
+
+For $r>0$, $\pi^3$ is the identity. Keep the three-step preferred paths from tracks one and two, but use three uncut $0\to0$ steps from track zero. These supply the three distinct diagonal product positions, hence
+$$
+d(M(r)^3)\ge3r>0=3d(M(r)).
+\tag{18.18}
+$$
+Every regular three-step rotation itinerary realizes these positions on a nonempty open physical phase domain. Thus this is an actual uncut assignment obstruction, and the true uncut rate is $r>\mu$. Equal SCC means, even with identically zero preferred discrepancies, do not decide equality of the physical value at the selected mean.
+
+At threshold zero, the new system is feasible exactly when $r\le0$: $h=0$ is then a full physical certificate. If $r>0$, selected-edge tightness makes $h$ invariant under the ergodic exchange. Continuity forces one common constant on all three physical tracks, and (18.11) on an open $0\to0$ uncut branch would require $0\ge r$, a contradiction. This gives an exact analytic elimination, with no numerical LP assumption.
+
+The family lies outside §11's common self-loop baseline: the two carry displacements with the same self-loop reward force each displacement-coboundary slope to vanish, whereas the three self-loop rewards are $r,-3,-3$. It also supplies no global uncut cap at the selected mean when $r>0$. This does not assert exclusion from every §17.2 certificate at a different, already known true uncut rate.
+
+For every $r\in[-1,1]$, no eventually periodic Alice word attains (18.17). For a nonempty legal closed period $u$, its continuous physical period map sends $[0,1]$ into itself and therefore has a fixed point. If its fixed-point orbit had no strictly clipped step, its real displacement would be $|u|\alpha+z$, $z\in\mathbb Z$, which is nonzero. Thus some step is strictly clipped. That step has gain strictly less than $\max(0,r)$ by (18.16); every other step has gain at most that number. The total fixed-period gain divided by $|u|$ is strictly below (18.17). Repeating from its centered fixed-point row gives exactly this limiting rate, and sup-norm nonexpansiveness transfers the rate to any finite initial row, including the actual zero row and any row left by a finite prefix. Every eventually periodic Alice path has a legal closed tail period. The aperiodic carry paths used above do attain the asymptotic value.
+
+The theorem extends the all-critical affine-rigidity mechanism in §12 to a covering equal-mean exchange on arbitrarily many Alice tracks, without first supplying the additivity or uncut-cap certificates of §§16–17. Its interval-exchange input is the component construction and rank-two unique ergodicity already cited there from Boshernitzan, *Rank Two Interval Exchange Transformations*, Theorems 1.1 and 2.16–2.17. The native `Q61CriticalPotential` supplies related physical word-gain, half-Lipschitz and Bellman ingredients; no Lean verification of Theorem 18.1 is asserted. Finite exact replay corroborates the original matrices, free-endpoint minima and example conventions; the all-length conclusions use the proofs above. For general inputs in the present class with $V>\mu$, exact value, field membership, a finite reset-duration cutoff and periodic attainment remain undetermined by this theorem. The example explicitly rules out a general strict-branch periodic-attainment conclusion. Inputs without the supplied covering equal-mean exchange and unrestricted Meyerovitch–Young Question 6.1 remain outside its scope.
+
+## 追加锚（本行以下为增补区）

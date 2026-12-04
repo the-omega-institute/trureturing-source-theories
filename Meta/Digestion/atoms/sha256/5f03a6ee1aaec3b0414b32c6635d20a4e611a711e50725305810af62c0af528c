@@ -1,0 +1,82 @@
+**Theorem 18.1 (An exact closed-threshold test from a covering equal-mean exchange).** Under these hypotheses, $V\ge\mu$ from every prescribed Alice start. A finite effectively constructible linear system over $K$ satisfies
+$$
+\text{system feasible}\quad\Longleftrightarrow\quad
+V\le\mu\quad\Longleftrightarrow\quad V=\mu.
+\tag{18.4}
+$$
+It uses all original one-step physical edges, including their clipping and constant regimes. If it is infeasible, $V>\mu$, and a terminating enumeration returns a legal nonempty closed Alice word $u$ with the exact repeatable lower bound
+$$
+r=\frac{W(u)}{|u|}\in K,\qquad r>\mu.
+\tag{18.5}
+$$
+This conclusion does not compute $V$ in the strict branch or assert its membership in $K$. No assignment-additivity promise, global uncut cap at $\mu$, or drift condition outside a proper critical subexchange is assumed.
+
+**Proof: physical comparison and a bounded Bellman potential.** Set $R_0=\max(|a|,|a+L|)$. Choose $M\in K_{\ge0}$ bounding the absolute values of every original Bob payoff. Primitivity effectively supplies a common positive length $d$ and a legal Alice connector of that length between every ordered pair of vertices. All these are finite data.
+
+For a legal original word $w$ and virtual centered input row $(x/2,-x/2)$, let $G_w(x)$ denote its total center gain and $x_w$ its final physical difference. Min-plus composition is nonexpansive in the sup norm. Its free-endpoint payoff from that virtual row is $G_w(x)-|x_w|/2$, while the input row is at sup distance $|x|/2$ from $(0,0)$. Invariance of $X$ therefore gives
+$$
+|W(w)-G_w(x)|\le R_0\qquad(x\in X).
+\tag{18.6}
+$$
+An exchange component has a regular orbit with average selected gain $\mu$. Its prefixes are legal original Alice words. Comparing them by (18.6) and prepending a bounded Alice connector proves $V\ge\mu$ for each prescribed start. This uses a bounded comparison of initial rows, not exact reachability of the virtual phase from zero.
+
+Free-endpoint Bob minima are superadditive under legal Alice concatenation: every Bob response restricts on each block to one of the responses included in that block's free-endpoint minimum. Close a word $w:i\to j$ of length $n$ by the chosen length-$d$ connector $j\to i$. Repetition, followed if necessary by a connector from the prescribed initial Alice vertex, yields
+$$
+V\ge\frac{G_w(x)-R_0-dM}{n+d}.
+\tag{18.7}
+$$
+If $V=\mu$, every such virtual path consequently satisfies
+$$
+G_w(x)-n\mu\le W_0,
+\qquad W_0:=R_0+d(M+|\mu|)\in K.
+\tag{18.8}
+$$
+Define, using all legal finite continuations at vertex $i$ and including the empty path,
+$$
+h_i(x)=\sup_{w:i\to *}\bigl(G_w(x)-|w|\mu\bigr).
+\tag{18.9}
+$$
+Then $0\le h_i\le W_0$. Each coordinate of the terminal score row is a minimum of affine functions of $x$ with slopes $\pm1/2$. Its center gain is therefore $1/2$-Lipschitz, uniformly over words. The bounded supremum (18.9) is also $1/2$-Lipschitz. Splitting continuations according to their first edge gives the exact Bellman identity
+$$
+h_i(x)=\max\left(0,\max_{e:i\to j}
+\{g_e(x)-\mu+h_j(f_e(x))\}\right).
+\tag{18.10}
+$$
+In particular, every original edge, including every reset side, obeys
+$$
+h_i(x)\ge g_e(x)-\mu+h_j(f_e(x)).
+\tag{18.11}
+$$
+There is no online selection of a single Bob state in any of these formulas.
+
+**Componentwise affine rigidity.** On selected regular exchange charts, let
+$$
+s(z)=\mu+h(z)-w(z)-h(Tz)\ge0.
+$$
+Length preservation and (18.3) imply $\int_Ds\,d\ell=0$ for every component. On each open selected chart $s$ is continuous, so it vanishes there. Refine by component and selected-edge cuts. On the resulting charts the selected gain is constant and the selected map is a translation. Outside a null set, differentiation of $h-h\circ T=w-\mu$ therefore gives $h'=h'\circ T$. Finite piecewise translations preserve null sets. The bounded measurable derivative is invariant, and ergodicity of each $D$ makes it a constant $\sigma_D$ almost everywhere on that component. Since every $h_i$ is Lipschitz and hence absolutely continuous, on each physical component chart $I$ of track $i$,
+$$
+h_i(x)=\sigma_Dx+b_{i,I},\qquad |\sigma_D|\le\tfrac12.
+\tag{18.12}
+$$
+The intercepts are separate chart unknowns; different components may have different slopes. All components are critical under (18.3), and the selection covers the whole regular physical space. Thus no uncovered open region needs an additional drift or return-time argument.
+
+**The finite exact system.** Refine the finite component-chart partition by all original guard and formula cuts, reset outputs, and zero. On each open chart use (18.12), retaining a common slope $\sigma_D$ for all charts in the same component. Introduce a point value $v_{i,c}$ at every physical partition point on every Alice track. At an interior point equate that value to both adjacent affine limits; at a physical endpoint use only its one adjoining limit. Do not impose $v_{i,a}=v_{i,a+L}$. Impose $-1/2\le\sigma_D\le1/2$ and $0\le v_{i,c}\le W_0$. Endpoint bounds control each affine chart, and continuity with the slope bounds gives a globally $1/2$-Lipschitz function on each physical track.
+
+For each original edge partition its source by the potential charts, its actual affine or constant formula regimes, and the inverse images in each regime of target potential cuts. On each resulting open interval, the difference in (18.11) is affine in the source coordinate. Require its two one-sided endpoint values to be nonnegative. At every literal source partition point require (18.11) separately, using that edge's actual gain and actual output representative. A constant-output regime evaluates the appropriate target point value or affine formula directly. Original closed contacts keep their original outputs; a one-sided limiting test never manufactures a reset or glues the two physical endpoints.
+
+All these are finitely many linear equalities and inequalities in $\sigma_D,b_{i,I},v_{i,c}$, with coefficients in $K$. Edge-check subdivisions introduce no new potential unknowns and require no iterated pullback closure. Exact elimination over the ordered field $K$ decides feasibility. A real solution exists if and only if a $K$-valued solution exists, by linear elimination and back substitution over this ordered subfield of $\mathbb R$. Selected-edge tight equalities may be included: necessity proves them, and otherwise they follow from (18.3) and the integrated slack argument.
+
+Necessity follows from (18.8)–(18.12). Conversely, any feasible solution defines a bounded physical potential satisfying (18.11) everywhere. Along any actual path starting at the zero Bob row,
+$$
+G_w(0)-|w|\mu\le
+h_{i_0}(0)-h_{i_{|w|}}(x_w)\le W_0.
+\tag{18.13}
+$$
+The original free-endpoint payoff is $W(w)=G_w(0)-|x_w|/2$, so $V\le\mu$. This handles arbitrary free terminal suffixes without a return-to-landmark condition. Combining with the lower bound proves (18.4).
+
+For the strict branch, infeasibility gives $V>\mu$. Choose $\varepsilon>0$ with $\mu+\varepsilon<V$. For sufficiently long near-optimal original words, $W(w)>n(\mu+\varepsilon)$. Closing by the fixed connector loses at most $dM$, so eventually
+$$
+W(u)\ge W(w)-dM>(n+d)\mu.
+$$
+Enumerating legal words and these connectors, computing each $W(u)$ directly by (18.1), must therefore find (18.5). Superadditivity proves that repeating $u$ has asymptotic payoff at least $r$; a finite connector transfers the lower bound to every prescribed Alice start. This is a certified lower bound, not an identification of the repeated word's exact rate or of $V$. $\square$
+
