@@ -1,0 +1,4 @@
+## 20. Exact late-period approximation on both rational sides
+
+This append continues the original eighteen-edge family of §19. It quantifies approximation by eventually periodic Alice words in the nonattainment regime, using both signs of the rational error. All payoffs and parameters retain their original field $K=\mathbb Q(\sqrt2)$: $\alpha\in K\setminus\mathbb Q$, $0<\alpha<1/3$, and $u,v,w\in K\cap[0,1]$, with $S=u+v+w$, $s=1-\alpha$ and $\delta=1-3\alpha$. The matrices, distinct contact outputs, actual Bob start $(0,0)$, offline minimization over whole Bob walks and free terminal conventions are exactly (19.1)–(19.6).
+
