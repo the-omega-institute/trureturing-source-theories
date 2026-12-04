@@ -136,3 +136,34 @@ Conversely assume $A$ is a projection. Split the labels into the connected compo
 *Proof.* The masses are $1/2$, the posterior density matrices are $E_i$, and the initial trace pairings give $K=A=\frac18\left(\begin{smallmatrix}5&3\\3&5\end{smallmatrix}\right)$. All modular rotations are trivial, so $B=A$ and $T=A^2$. This proves the norm equality. The conditional relative entropies to their uniform references are $\log2-h(3/4)$ and $\log2-h(5/8)$ before and after measurement respectively. Their strictly positive difference follows from the strict decrease of $h$ on $(1/2,1)$. For compression, stack the positive square roots of $E_0$ and $E_1$ as the isometry $V\colon\mathbb C^2\to\mathbb C^4$. If the two projections select the first and second coordinate pairs, then $V^\ast P_iV=E_i$. Use the rank-two density $VV^\ast/2$. Its corner is unitarily identified with the stated faithful unsharp experiment.
 
 ## 追加锚（本行以下为增补区）
+
+## 6. Small Araki loss and distance from exact sufficiency
+
+**命题 6.1 (Fixed-reference separation).** There exist one type III factor $M$ and one faithful normal state $\phi$ on it with binary PVMs $(P_n^+,P_n^-)$ of masses $1/2$ and strictly positive total Araki loss $\bar\delta_n\to0$. For either effect the distance to the entire centralizer in $x\mapsto\|x\xi_\phi\|$ is $1/2$. In particular every effect of any exactly sufficient finite POVM for this reference is at distance at least $1/2$ from $P_n^+$. Every centralizer-valued POVM also has identical laws on the two actual posterior states of the $n$th PVM. Thus it has equal-prior Bayes error $1/2$, whereas the $n$th PVM has error tending to zero and attains the optimal quantum error for those same states.
+
+*Proof.* Let $B$ be the tracial infinite tensor product of the two by two matrix algebras, with normalized trace $\tau$, and let $(R_\lambda,\psi)$ be the Powers factor and its faithful state as in Proposition 4.2, for a fixed $0<\lambda<1$. Use the Pauli matrices $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $Z=\operatorname{diag}(1,-1)$, with a subscript for the tensor site. Let $t_n=2^{-n}$, $d=\prod_{n\ge1}(I+t_n Z_n)$, $M=B\overline\otimes R_\lambda$ and $\phi=\tau(d\,\cdot)\otimes\psi$. The tensor product of the finite factor $B$ and the type III factor is a type III factor. The product for $d$ converges in operator norm because $\sum_n t_n<\infty$, with positive scalar bounds $\prod_n(1-t_n) I\le d\le\prod_n(1+t_n)I$. Normalization follows from $\tau(Z_n)=0$ and independence at distinct sites. This gives one fixed faithful normal state. Splitting off site $n$ writes it as the qubit density $D_n=\operatorname{diag}(p_n,q_n)$, where $p_n=(1+t_n)/2$ and $q_n=1-p_n$, tensored with the same faithful state on the remaining factor for both hypotheses below.
+
+Set $P_n^\pm=(I\pm X_n)/2$. The masses are $1/2$. The normalized posterior densities on site $n$ are
+$$
+\rho_n^\pm=2D_n^{1/2}P_n^\pm D_n^{1/2}=\begin{pmatrix}p_n&\pm\sqrt{p_nq_n}\\\pm\sqrt{p_nq_n}&q_n\end{pmatrix}.
+$$
+Both are rank one. Tensoring with the common state on the other factors leaves relative entropy unchanged by data processing in both directions along adjoining that state and restricting to site $n$. Write $h(x)=-x\log x-(1-x)\log(1-x)$ and $s_n=2\sqrt{p_nq_n}$. The initial laws have crossover probability $b_n=(1-s_n)/2$. Both input relative entropies equal $h(p_n)$ and both output relative entropies equal $\log2-h(b_n)$. Thus the total weighted loss is
+$$
+\begin{aligned}
+\bar\delta_n&=h(b_n)+h(p_n)-\log2\\
+&=\frac{t_n^2}{4}\left(\log\frac{4}{t_n^2}-1\right)+O\bigl(t_n^4\log(1/t_n)\bigr).
+\end{aligned}
+$$
+The expansion uses $b_n=t_n^2/4+O(t_n^4)$, $h(b)=b\log(1/b)+b+O(b^2)$ and $h((1+t)/2)=\log2-t^2/2+O(t^4)$. To see strict positivity for every $n$, the modular computation below places either projector outside the centralizer, and Theorem 1.2 applies.
+
+The matrix units $(e_{12})_n\xi_\phi$ and $(e_{21})_n\xi_\phi$ have opposite nonzero frequencies $\pm g_n$ for $\log\Delta_\phi$, where $g_n=\log(p_n/q_n)$. This follows from matrix conjugation by $D_n^{it}$ on site $n$ and the product modular flow. Consequently $X_n\xi_\phi$ is orthogonal to the fixed subspace of the modular unitaries. Every $C$ in the centralizer gives a fixed vector $C\xi_\phi$. Since $X_n^2=I$, orthogonality gives
+$$
+\|(P_n^\pm-C)\xi_\phi\|^2=\frac14+\|(I/2-C)\xi_\phi\|^2.
+$$
+The class of centralizer elements includes $I/2$, so the distance is attained. Theorem 5.2 puts every effect of every exactly sufficient finite POVM in the centralizer, including when the POVM has effects proportional to a shared projection. The same distance is attained by the binary exactly sufficient POVM $(I/2,I/2)$.
+
+For a self-adjoint centralizer effect $C$, the difference of posterior expectations is $2\langle X_n\xi_\phi,\Delta_\phi^{1/2}C\xi_\phi\rangle=0$, using the same standard-form pairing as in Theorem 1.1. This applies outcome by outcome and shows the equal-prior error is $1/2$. On the full algebra the difference of the two states has norm $2s_n$: restriction to site $n$ gives this lower bound, and adjoining the common state is contractive and gives the matching upper bound. Since the qubit difference is $s_nX$, the original PVM is the Helstrom measurement, with error $(1-s_n)/2=b_n$.
+
+Finally the centered eigenvalues of $A,B,BA$ on this family are $s_n$, $s_n f(g_n/2)$ and $s_n^2 f(g_n/2)$, respectively. The centered direction comes from $X_n$ and the two frequencies have the same value under the even multiplier $f$. As $g_n\to0$ the measured Gram and Araki curvature thus approach their exactly sufficient values while the effect and decision separations above persist. $\square$
+
+## 追加锚（本行以下为增补区）
