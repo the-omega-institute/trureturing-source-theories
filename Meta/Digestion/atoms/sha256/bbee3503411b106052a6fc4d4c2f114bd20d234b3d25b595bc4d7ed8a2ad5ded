@@ -1,0 +1,28 @@
+**定理 73.1 (Local normal limit and optimal testing risk).** Fix finite real $\beta$, let $J=P''(\beta)>0$, and fix $u\in\mathbb R$. Under $\pi_{n,\beta}$,
+
+$$
+\frac{W-nP'(\beta)}{\sqrt n}\ \Longrightarrow\ N(0,J),\qquad
+\frac1n\operatorname{Var}_{\pi_{n,\beta}}(W)\longrightarrow J. \tag{73.1}
+$$
+
+For equal-prior testing of $\beta$ against $\beta+u/\sqrt n$, the optimal risk tends to $\Phi(-|u|\sqrt J/2)$, where $\Phi$ is the standard normal distribution function. A single likelihood threshold on the actual physical score $W$ is optimal for every $n$; for $u\ne0$ its limiting errors under both hypotheses equal this risk. When $u=0$, fair randomization at the likelihood tie gives both errors $1/2$.
+
+*Proof.* Choose $s$ as in Theorem 71.1. Joint holomorphy holds on a neighborhood of its closed disk. Uniform continuity on $|z|=s$ and Rouché's theorem preserve the number of zeros of $1-R_b$ for complex parameter $b$ near $\beta$. The only zero is the simple analytic branch $r(b)$. Subtract its pole and use Cauchy's estimate uniformly on the circle to obtain
+
+$$
+Z_n(b)=c(b)e^{nP(b)}+O(s^{-n}),\qquad
+c(b)=\frac{B_b(r(b))}{r(b)\partial_zR_b(r(b))}. \tag{73.2}
+$$
+
+Use the logarithm branch through positive $r(\beta)$ to define $P(b)$. Shrinking the parameter neighborhood bounds $c$ away from zero and $|r(b)|$ strictly below $s$, so the relative error is uniformly exponential. Analytic Cauchy estimates also control its derivatives.
+
+The moment generating function of $W$ is $Z_n(\beta+t)/Z_n(\beta)$. With $t=z/\sqrt n$, subtracting $z\sqrt nP'(\beta)$ from its logarithm leaves $z^2J/2+o(1)$ for every fixed real $z$. The term $\log c(\beta+t)-\log c(\beta)$ is $o(1)$. Convergence of moment generating functions gives the normal limit, and two derivatives of (73.2) give the variance assertion. The same expansion holds uniformly at $\beta_n=\beta+u/\sqrt n$, centered at $nP'(\beta_n)$, with limiting variance $J$.
+
+The exact log likelihood of $\beta_n$ relative to $\beta$ is
+
+$$
+\ell_n=\frac{u}{\sqrt n}W-\log Z_n(\beta_n)+\log Z_n(\beta).
+$$
+
+Taylor expansion and (73.1) give limits $N(-u^2J/2,u^2J)$ under $\beta$ and $N(u^2J/2,u^2J)$ under $\beta_n$; the latter uses $\sqrt n(P'(\beta_n)-P'(\beta))\to uJ$. For $u\ne0$ these laws are continuous at zero. The exact likelihood-ratio rule, choosing the second hypothesis when $\ell_n\ge0$, therefore has both limiting errors $\Phi(-|u|\sqrt J/2)$ and is Bayes optimal at every $n$. For $u=0$ the laws coincide and the risk is exactly $1/2$. Likelihood ratios depend only on $W$, so this physical score is a sufficient statistic; the information per letter is exactly (72.1)'s $J$. $\square$
+

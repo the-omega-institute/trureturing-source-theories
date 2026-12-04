@@ -1,0 +1,11 @@
+## 71. Exact finite-temperature renewal root and leading coefficient
+
+Continue the complete physical game of Definition 66.1, [#429](https://github.com/the-omega-institute/trureturing-source-theories/pull/429), its zero-temperature pressure in [#430](https://github.com/the-omega-institute/trureturing-source-theories/pull/430), and the ground-language continuation [#431](https://github.com/the-omega-institute/trureturing-source-theories/pull/431). Alice still has all eight original loops; Bob still has all nine edges and both endpoints free. In particular, with $\theta=\sqrt2-1$,
+
+$$
+C=\begin{pmatrix}0&10&11\\12&0&13\\14&15&0\end{pmatrix},\qquad
+M_e(i,j)=C(i,j)+d_j(e)
+$$
+
+for the five moves $\mathcal M=\{I,X^+,X^-,Y^+,Y^-\}$, whose shifts are respectively $(0,0,0),(0,\theta,0),(0,\theta-1,0),(0,0,\theta),(0,0,\theta-1)$. Probe $p_i$ has row $i$ constantly $-32$ and the other rows constantly $1$. Let $A_j(w)$ be the minimum literal Bob path cost conditional on ending at $j$, with $A(\varepsilon)=0$, and $W(w)=\min_jA_j(w)$. These are the original offline minima of Meyerovitch–Young, [arXiv:2603.21449v1, equation (6) and Q6.1](https://arxiv.org/html/2603.21449v1#S4.E6). All logarithms below are natural, and $\beta$ is any finite real number.
+

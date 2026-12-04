@@ -1,0 +1,20 @@
+**定理 74.2 (Polynomial integer counting of the actual ground language).** The number $B_n=|\mathcal L_n(X)|$ can be computed with $O((n+1)^2)$ live states at depth $n$. With ordered dictionaries and schoolbook integer arithmetic, computation through horizon $N$ uses
+
+$$
+O\bigl(N^4+N^3\log^2(N+2)\bigr)
+$$
+
+bit operations. Together with Proposition 70.1, this yields an explicit entropy enclosure of width at most $320\log5/(N+320)$ using polynomial effort for the integer counts. Evaluating the logarithms for numerical endpoints is a separate elementary approximation step.
+
+*Proof.* Start $(0,+\infty,+\infty)$, read move letters, and discard a word as soon as coordinate $0$ is negative. At horizon $n$ apply one extra idle letter $I$ and the same test. By Theorem 69.1 this accepts exactly $\mathcal L_n(X)$. Before rejection, coordinate $0$ is exactly zero: its $00$ loop always gives a candidate of zero, so a nonnegative minimum must be zero. A fresh start at every boundary is therefore already available; explicitly resetting that coordinate, as in Proposition 69.2, changes nothing. Induction interprets rejection as detection of a negative $0$-to-$0$ factor of $uI$.
+
+After the first letter both other coordinates are finite and in $[-17,17]$, by column comparison with coordinate $0$. They are raw fixed-start endpoint minima, each attained by a literal length-$n$ path, rather than differences of two nonzero path costs. The conservative coefficient bound $|b|\le n$ in $a+b\sqrt2$ suffices. For each $b$ at most $35$ integers $a$ lie in the required real interval. Hence two finite coordinates give $O((n+1)^2)$ live rows. Aggregate integer word counts at duplicate rows; all future tests depend only on the row, so this preserves the exact accepted count.
+
+Counts are at most $5^n$ and have $O(n+1)$ bits. A layer has $O((n+1)^2)$ transitions. Each ordered-dictionary insertion uses $O(\log(n+2))$ comparisons of fixed-length tuples of $O(\log(n+2))$-bit integer coefficients, followed by an $O(n+1)$-bit count addition. The constantly many min-plus score comparisons use $O(\log^2(n+2))$ bit operations by integer squaring. Summing over layers proves the stated bound. Finally the independently proved 320-letter gluing estimate (70.1), not the finite-temperature pole argument, gives
+
+$$
+\frac{\log B_N}{N+320}\le h_{\rm top}(X)\le\frac{\log B_N}{N}.
+$$
+
+This counts the actual ground-state language, including its appended-$I$ boundary condition, rather than all words whose free-endpoint score happens to be nonnegative. $\square$
+

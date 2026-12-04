@@ -1,0 +1,26 @@
+**定理 72.1 (Analytic pressure and actual first-probe renewal law).** The functions $r$ and $P$ are real analytic on $\mathbb R$. For a literal block $b=up_i$, $u\in\mathcal M^{|u|}$, put $L(b)=|u|+1$, $S(b)=A_i(u)-32$ and
+
+$$
+q_\beta(b)=e^{\beta S(b)}r(\beta)^{L(b)}.
+$$
+
+This is a probability law with an exponential length tail. Under the original finite-volume law $\pi_{n,\beta}(w)=e^{\beta W(w)}/Z_n(\beta)$, any fixed list of successive first-probe blocks converges in distribution to independent blocks with law $q_\beta$. For each fixed number of blocks, the probability that fewer have appeared by time $n$ tends to zero. Furthermore,
+
+$$
+P'(\beta)=\frac{\mathbb E_q S}{\mathbb E_q L},\qquad
+P''(\beta)=\frac{\mathbb E_q[(S-P'(\beta)L)^2]}{\mathbb E_q L}>0. \tag{72.1}
+$$
+
+*Proof.* Fix real $\beta_0$ and $r(\beta_0)<\rho<1/\lambda_0(\beta_0)$. Every length-$n$ path score has absolute value at most $32n$. For complex $\beta$ near $\beta_0$, comparison to the positive series at $\beta_0$, with factor $e^{32n|\beta-\beta_0|}$, gives locally uniform convergence on $|z|\le\rho$. Thus $B_\beta,R_\beta$ are jointly holomorphic there. The analytic implicit function theorem at $R_{\beta_0}(r)=1$, whose $z$ derivative is positive, gives an analytic root branch. For nearby real $\beta$ it stays positive and agrees with the unique positive root, proving real analyticity everywhere.
+
+Normalization of $q$ is exactly $R_\beta(r)=1$. The coefficient bounds and $r\lambda_0<1$ give its exponential tail. If specified blocks $b_1,\ldots,b_k$ have total length $L\le n$, repeated use of (71.2) makes their finite-volume probability
+
+$$
+e^{\beta\sum_{j=1}^kS(b_j)}\frac{Z_{n-L}}{Z_n}
+\longrightarrow\prod_{j=1}^kq_\beta(b_j). \tag{72.2}
+$$
+
+The events for distinct $k$-block lists are disjoint. Sum their pointwise limits over any finite collection and then let that collection exhaust all lists, whose limiting product law has total mass one. This proves both absence of escaping mass and the assertion about fewer than $k$ blocks.
+
+Differentiate $\sum_b e^{\beta S(b)-P(\beta)L(b)}=1$, justified by the same local convergence and $|S|\le32L$. Its first derivative gives $\mathbb E_q(S-P'L)=0$, and its second gives $\mathbb E_q[(S-P'L)^2-P''L]=0$. This proves (72.1). The positive-mass blocks $p_0$ and $Ip_0$ have $(S,L)=(-32,1)$ and $(-32,2)$. They cannot both satisfy $S-P'L=0$, so the variance is strictly positive, including at $\beta=0$. The block limit here starts at the left boundary of the free-endpoint finite-volume ensemble; no stationary two-sided renewal theorem is asserted. $\square$
+

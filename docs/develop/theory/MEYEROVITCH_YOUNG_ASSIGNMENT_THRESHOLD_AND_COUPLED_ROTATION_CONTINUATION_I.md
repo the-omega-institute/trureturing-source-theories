@@ -1666,3 +1666,173 @@ Subtracting relative entropy from cross entropy and using $h_\mu(T)\le H(\nu)/38
 The [frequency proof](../q61-ground-rotation-polytope-20261205/proof.txt), [ground-language and gluing proof](../q61-ground-rotation-polytope-20261205/ground-language-gluing.txt), [exact replay results](../q61-ground-rotation-polytope-20261205/exact-replay.txt), and [approved independent Codex audit](../q61-ground-rotation-polytope-20261205/independent-audit.json) are preserved as supplied. The [Pro referee report](../q61-ground-rotation-polytope-20261205/oracle-audit.txt) accepts both proof cores with the endpoint, bridge-padding, pressure and face distinctions stated above; it did not independently check the underlying #429–430 artifacts or the later first-excluded-word addition. The latter has the direct proof in Theorem 70.2 and the supplied exact corroboration. Periodic realization here means membership in $X$ and asymptotic payoff $g=0$, not finite-block equality with the free-endpoint optimum $V_n=0$. These are repo-derived results for the explicit graph pair of §§66–67, using standard mechanical-word, continued-fraction, finite-graph cycle-mean and entropy arguments. The original question is [Meyerovitch–Young, arXiv:2603.21449v1, Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Nonsoficity here concerns this maximizing $X$, with no identification with the paired non-improvable shift of Q6.2 and no resolution of either universal Q6.1 assertion. This is an ordinary proof publication, with no Lean/kernel or main-repository changes and no additional agents. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7425422248).
 
 ## 追加锚（本行以下为增补区）
+
+## 71. Exact finite-temperature renewal root and leading coefficient
+
+Continue the complete physical game of Definition 66.1, [#429](https://github.com/the-omega-institute/trureturing-source-theories/pull/429), its zero-temperature pressure in [#430](https://github.com/the-omega-institute/trureturing-source-theories/pull/430), and the ground-language continuation [#431](https://github.com/the-omega-institute/trureturing-source-theories/pull/431). Alice still has all eight original loops; Bob still has all nine edges and both endpoints free. In particular, with $\theta=\sqrt2-1$,
+
+$$
+C=\begin{pmatrix}0&10&11\\12&0&13\\14&15&0\end{pmatrix},\qquad
+M_e(i,j)=C(i,j)+d_j(e)
+$$
+
+for the five moves $\mathcal M=\{I,X^+,X^-,Y^+,Y^-\}$, whose shifts are respectively $(0,0,0),(0,\theta,0),(0,\theta-1,0),(0,0,\theta),(0,0,\theta-1)$. Probe $p_i$ has row $i$ constantly $-32$ and the other rows constantly $1$. Let $A_j(w)$ be the minimum literal Bob path cost conditional on ending at $j$, with $A(\varepsilon)=0$, and $W(w)=\min_jA_j(w)$. These are the original offline minima of Meyerovitch–Young, [arXiv:2603.21449v1, equation (6) and Q6.1](https://arxiv.org/html/2603.21449v1#S4.E6). All logarithms below are natural, and $\beta$ is any finite real number.
+
+**定理 71.1 (Exact renewal identity, interior root and sharp asymptotics).** Define
+
+$$
+\begin{aligned}
+Z_n(\beta)&=\sum_{w\in\mathcal A^n}e^{\beta W(w)},&
+b_n(\beta)&=\sum_{u\in\mathcal M^n}e^{\beta W(u)},\\
+a_m(\beta)&=\sum_{u\in\mathcal M^{m-1}}\sum_{i=0}^2e^{\beta(A_i(u)-32)}\quad(m\ge1),&
+B_\beta(z)&=\sum_{n\ge0}b_n(\beta)z^n,\\
+R_\beta(z)&=\sum_{m\ge1}a_m(\beta)z^m,& Z_0&=b_0=1.
+\end{aligned}
+$$
+
+The move growth rate $\lambda_0(\beta)=\lim_n b_n(\beta)^{1/n}$ exists in $(0,\infty)$. Both $B_\beta$ and $R_\beta$ have radius $1/\lambda_0$. There is a unique positive solution $r=r(\beta)<1/\lambda_0$ of $R_\beta(r)=1$, and some $s>r$ below $1/\lambda_0$ such that
+
+$$
+\begin{aligned}
+Z_n&=b_n+\sum_{m=1}^n a_mZ_{n-m},&
+\sum_{n\ge0}Z_nz^n&=\frac{B_\beta(z)}{1-R_\beta(z)},\\
+Z_n&=c(\beta)r^{-n}+O(s^{-n}),&
+c(\beta)&=\frac{B_\beta(r)}{r\,\partial_zR_\beta(r)}>0.
+\end{aligned} \tag{71.1}
+$$
+
+Thus the full pressure $P(\beta)=\lim_n n^{-1}\log Z_n=-\log r$ strictly exceeds the move-only pressure $P_0(\beta)=\log\lambda_0(\beta)$ at every finite $\beta$.
+
+*Proof.* Proposition 66.2 gives spread at most $17$ and the strict reset $A(up_i)=(A_i(u)-32)\mathbf1$. Translation covariance of literal min-plus updates therefore gives, for every suffix $v$,
+
+$$
+W(up_iv)=A_i(u)-32+W(v). \tag{71.2}
+$$
+
+Splitting each original Alice word at its first probe proves the recurrence and its formal generating function. Bob's optimization has already been taken inside $A_i(u)$; no tie rule for Bob paths or exchange of optimizations is used.
+
+The splice inequality of Lemma 67.1 implies
+$|\log b_{n+m}-\log b_n-\log b_m|\le K=17|\beta|$.
+Apply the subadditive and superadditive Fekete inequalities to $\log b_n+K$ and $\log b_n-K$. Iteration at a fixed block length gives
+
+$$
+e^{-K}\lambda_0^n\le b_n\le e^K\lambda_0^n. \tag{71.3}
+$$
+
+Bounded edge costs give finite positive exponential bounds for $b_n$, and $0\le A_i(u)-W(u)\le17$ bounds $a_{n+1}$ above and below by positive $\beta$-dependent multiples of $b_n$. The radii follow. The lower geometric bound also makes $R_\beta(z)\to\infty$ as real $z\uparrow1/\lambda_0$. Since every $a_m>0$, the function increases strictly from zero and crosses one at a unique interior $r$.
+
+For $|z|<r$, $|R_\beta(z)|<1$. On $|z|=r$, equality $R_\beta(z)=1$ forces every term $a_mz^m$ to have positive real argument; the $m=1$ term forces $z=r$. Also $\partial_zR_\beta(r)>0$. Isolation of zeros and compactness therefore give $r<s<1/\lambda_0$ with no other zero of $1-R_\beta$ in the closed $s$-disk and no zero on its boundary. Subtracting $c(\beta)/(1-z/r)$ leaves an analytic function on a neighborhood of that disk. Cauchy's coefficient estimate proves (71.1). $\square$
+
+**命题 71.2 (Exact normalization and exponential probe gap).** At $\beta=0$, $B_0(z)=(1-5z)^{-1}$, $R_0(z)=3z/(1-5z)$, $r(0)=1/8$, $c(0)=1$, and $Z_n(0)=8^n$. For $\beta\ge0$,
+
+$$
+3e^{-49\beta}\le e^{P(\beta)}-e^{P_0(\beta)}\le3e^{-15\beta}. \tag{71.4}
+$$
+
+In particular $P_0(\beta)$ and $P(\beta)$ have the same limit $h_{\rm top}(X)$ as $\beta\to+\infty$.
+
+*Proof.* The zero-parameter formulas count five moves and three probes directly. For $\beta\ge0$ the lower splice inequality makes $b_{n+m}\ge b_nb_m$, hence $b_n\le\lambda_0^n$; combine this with (71.3) and the spread bound to get
+
+$$
+3e^{-49\beta}\lambda_0^n\le a_{n+1}\le3e^{-15\beta}\lambda_0^n.
+$$
+
+Sum at $r$ and use $R_\beta(r)=1$: the bounding geometric sums are the constants above times $r/(1-r\lambda_0)$. Rearrangement gives (71.4). Theorem 67.3 gives $P\to h_{\rm top}(X)\ge\log3$; (71.4) then gives $P_0\to h_{\rm top}(X)$. These bounds do not identify a sharp exponential decay rate for the probe contribution. $\square$
+
+## 72. Analytic pressure, literal block law and strict convexity
+
+**定理 72.1 (Analytic pressure and actual first-probe renewal law).** The functions $r$ and $P$ are real analytic on $\mathbb R$. For a literal block $b=up_i$, $u\in\mathcal M^{|u|}$, put $L(b)=|u|+1$, $S(b)=A_i(u)-32$ and
+
+$$
+q_\beta(b)=e^{\beta S(b)}r(\beta)^{L(b)}.
+$$
+
+This is a probability law with an exponential length tail. Under the original finite-volume law $\pi_{n,\beta}(w)=e^{\beta W(w)}/Z_n(\beta)$, any fixed list of successive first-probe blocks converges in distribution to independent blocks with law $q_\beta$. For each fixed number of blocks, the probability that fewer have appeared by time $n$ tends to zero. Furthermore,
+
+$$
+P'(\beta)=\frac{\mathbb E_q S}{\mathbb E_q L},\qquad
+P''(\beta)=\frac{\mathbb E_q[(S-P'(\beta)L)^2]}{\mathbb E_q L}>0. \tag{72.1}
+$$
+
+*Proof.* Fix real $\beta_0$ and $r(\beta_0)<\rho<1/\lambda_0(\beta_0)$. Every length-$n$ path score has absolute value at most $32n$. For complex $\beta$ near $\beta_0$, comparison to the positive series at $\beta_0$, with factor $e^{32n|\beta-\beta_0|}$, gives locally uniform convergence on $|z|\le\rho$. Thus $B_\beta,R_\beta$ are jointly holomorphic there. The analytic implicit function theorem at $R_{\beta_0}(r)=1$, whose $z$ derivative is positive, gives an analytic root branch. For nearby real $\beta$ it stays positive and agrees with the unique positive root, proving real analyticity everywhere.
+
+Normalization of $q$ is exactly $R_\beta(r)=1$. The coefficient bounds and $r\lambda_0<1$ give its exponential tail. If specified blocks $b_1,\ldots,b_k$ have total length $L\le n$, repeated use of (71.2) makes their finite-volume probability
+
+$$
+e^{\beta\sum_{j=1}^kS(b_j)}\frac{Z_{n-L}}{Z_n}
+\longrightarrow\prod_{j=1}^kq_\beta(b_j). \tag{72.2}
+$$
+
+The events for distinct $k$-block lists are disjoint. Sum their pointwise limits over any finite collection and then let that collection exhaust all lists, whose limiting product law has total mass one. This proves both absence of escaping mass and the assertion about fewer than $k$ blocks.
+
+Differentiate $\sum_b e^{\beta S(b)-P(\beta)L(b)}=1$, justified by the same local convergence and $|S|\le32L$. Its first derivative gives $\mathbb E_q(S-P'L)=0$, and its second gives $\mathbb E_q[(S-P'L)^2-P''L]=0$. This proves (72.1). The positive-mass blocks $p_0$ and $Ip_0$ have $(S,L)=(-32,1)$ and $(-32,2)$. They cannot both satisfy $S-P'L=0$, so the variance is strictly positive, including at $\beta=0$. The block limit here starts at the left boundary of the free-endpoint finite-volume ensemble; no stationary two-sided renewal theorem is asserted. $\square$
+
+## 73. Score-based local temperature discrimination
+
+**定理 73.1 (Local normal limit and optimal testing risk).** Fix finite real $\beta$, let $J=P''(\beta)>0$, and fix $u\in\mathbb R$. Under $\pi_{n,\beta}$,
+
+$$
+\frac{W-nP'(\beta)}{\sqrt n}\ \Longrightarrow\ N(0,J),\qquad
+\frac1n\operatorname{Var}_{\pi_{n,\beta}}(W)\longrightarrow J. \tag{73.1}
+$$
+
+For equal-prior testing of $\beta$ against $\beta+u/\sqrt n$, the optimal risk tends to $\Phi(-|u|\sqrt J/2)$, where $\Phi$ is the standard normal distribution function. A single likelihood threshold on the actual physical score $W$ is optimal for every $n$; for $u\ne0$ its limiting errors under both hypotheses equal this risk. When $u=0$, fair randomization at the likelihood tie gives both errors $1/2$.
+
+*Proof.* Choose $s$ as in Theorem 71.1. Joint holomorphy holds on a neighborhood of its closed disk. Uniform continuity on $|z|=s$ and Rouché's theorem preserve the number of zeros of $1-R_b$ for complex parameter $b$ near $\beta$. The only zero is the simple analytic branch $r(b)$. Subtract its pole and use Cauchy's estimate uniformly on the circle to obtain
+
+$$
+Z_n(b)=c(b)e^{nP(b)}+O(s^{-n}),\qquad
+c(b)=\frac{B_b(r(b))}{r(b)\partial_zR_b(r(b))}. \tag{73.2}
+$$
+
+Use the logarithm branch through positive $r(\beta)$ to define $P(b)$. Shrinking the parameter neighborhood bounds $c$ away from zero and $|r(b)|$ strictly below $s$, so the relative error is uniformly exponential. Analytic Cauchy estimates also control its derivatives.
+
+The moment generating function of $W$ is $Z_n(\beta+t)/Z_n(\beta)$. With $t=z/\sqrt n$, subtracting $z\sqrt nP'(\beta)$ from its logarithm leaves $z^2J/2+o(1)$ for every fixed real $z$. The term $\log c(\beta+t)-\log c(\beta)$ is $o(1)$. Convergence of moment generating functions gives the normal limit, and two derivatives of (73.2) give the variance assertion. The same expansion holds uniformly at $\beta_n=\beta+u/\sqrt n$, centered at $nP'(\beta_n)$, with limiting variance $J$.
+
+The exact log likelihood of $\beta_n$ relative to $\beta$ is
+
+$$
+\ell_n=\frac{u}{\sqrt n}W-\log Z_n(\beta_n)+\log Z_n(\beta).
+$$
+
+Taylor expansion and (73.1) give limits $N(-u^2J/2,u^2J)$ under $\beta$ and $N(u^2J/2,u^2J)$ under $\beta_n$; the latter uses $\sqrt n(P'(\beta_n)-P'(\beta))\to uJ$. For $u\ne0$ these laws are continuous at zero. The exact likelihood-ratio rule, choosing the second hypothesis when $\ell_n\ge0$, therefore has both limiting errors $\Phi(-|u|\sqrt J/2)$ and is Bayes optimal at every $n$. For $u=0$ the laws coincide and the risk is exactly $1/2$. Likelihood ratios depend only on $W$, so this physical score is a sufficient statistic; the information per letter is exactly (72.1)'s $J$. $\square$
+
+## 74. Quadratic exact state width and polynomial ground-state counting
+
+**定理 74.1 (Exact weighted recurrence with quadratic width).** Normalize $x=A-W\mathbf1$. At depth $n$, at most $O((n+1)^2)$ distinct such states are reachable. The width is also $\Omega(n^2)$ along even $n$, for both the full alphabet and the move-only recurrence. Exact aggregation computes $Z_n$, $b_n$ and the first-probe coefficients through horizon $N$ with $O(N^3)$ score transitions and arithmetic operations on weights, holding $O(N^2)$ states at once. This is weighted arithmetic complexity, not an exact bit-operation bound for transcendental weights.
+
+*Proof.* For letter $e$ let $h=F_e(x)$, $g_e(x)=\min_jh_j$, and $x'=h-g_e(x)\mathbf1$. Aggregate at $x'$ the weight at $x$ multiplied by $e^{\beta g_e(x)}$. Translation covariance proves that the mass after $n$ steps is exactly $\sum_we^{\beta W(w)}$. Restrict to moves to obtain $b_n$. From the move-only aggregated weights at depth $n$, multiply at $x$ by $\sum_i e^{\beta(x_i-32)}$ and sum to obtain $a_{n+1}$.
+
+Every $x_j\in[0,17]$ has form $a+b\sqrt2$ with integer coefficients and $|b|\le n$: each $A_j$ and $W$ is a literal path score with square-root coefficient between zero and $n$, and normalization subtracts two such scores. For fixed $b$, at most $18$ integers $a$ put the value in this interval. At least one coordinate is zero. Taking the union over its three positions bounds the number of rows by $O((n+1)^2)$. Integer signs and squaring compare these scores exactly on $O(\log(n+2))$-bit operands. The same-time physical grid of Proposition 66.2 supplies $(k+1)^2$ distinct rows at time $2k$, already using only moves; this is the source of the lower bound. Summing the layer bounds gives the transition and storage estimates. Exact weight arithmetic here is an arithmetic model; arbitrary real $\beta$ and $e^{\beta g}$ have not been converted into exact finite bit strings. $\square$
+
+**定理 74.2 (Polynomial integer counting of the actual ground language).** The number $B_n=|\mathcal L_n(X)|$ can be computed with $O((n+1)^2)$ live states at depth $n$. With ordered dictionaries and schoolbook integer arithmetic, computation through horizon $N$ uses
+
+$$
+O\bigl(N^4+N^3\log^2(N+2)\bigr)
+$$
+
+bit operations. Together with Proposition 70.1, this yields an explicit entropy enclosure of width at most $320\log5/(N+320)$ using polynomial effort for the integer counts. Evaluating the logarithms for numerical endpoints is a separate elementary approximation step.
+
+*Proof.* Start $(0,+\infty,+\infty)$, read move letters, and discard a word as soon as coordinate $0$ is negative. At horizon $n$ apply one extra idle letter $I$ and the same test. By Theorem 69.1 this accepts exactly $\mathcal L_n(X)$. Before rejection, coordinate $0$ is exactly zero: its $00$ loop always gives a candidate of zero, so a nonnegative minimum must be zero. A fresh start at every boundary is therefore already available; explicitly resetting that coordinate, as in Proposition 69.2, changes nothing. Induction interprets rejection as detection of a negative $0$-to-$0$ factor of $uI$.
+
+After the first letter both other coordinates are finite and in $[-17,17]$, by column comparison with coordinate $0$. They are raw fixed-start endpoint minima, each attained by a literal length-$n$ path, rather than differences of two nonzero path costs. The conservative coefficient bound $|b|\le n$ in $a+b\sqrt2$ suffices. For each $b$ at most $35$ integers $a$ lie in the required real interval. Hence two finite coordinates give $O((n+1)^2)$ live rows. Aggregate integer word counts at duplicate rows; all future tests depend only on the row, so this preserves the exact accepted count.
+
+Counts are at most $5^n$ and have $O(n+1)$ bits. A layer has $O((n+1)^2)$ transitions. Each ordered-dictionary insertion uses $O(\log(n+2))$ comparisons of fixed-length tuples of $O(\log(n+2))$-bit integer coefficients, followed by an $O(n+1)$-bit count addition. The constantly many min-plus score comparisons use $O(\log^2(n+2))$ bit operations by integer squaring. Summing over layers proves the stated bound. Finally the independently proved 320-letter gluing estimate (70.1), not the finite-temperature pole argument, gives
+
+$$
+\frac{\log B_N}{N+320}\le h_{\rm top}(X)\le\frac{\log B_N}{N}.
+$$
+
+This counts the actual ground-state language, including its appended-$I$ boundary condition, rather than all words whose free-endpoint score happens to be nonnegative. $\square$
+
+## 75. Sources, review and the original Q6.1 boundary
+
+The [reviewed renewal proof](../q61-finite-temperature-renewal-20261205/proof.txt) and [local temperature-testing proof](../q61-finite-temperature-renewal-20261205/local-temperature-testing.txt) are preserved byte for byte as dispatched. The supplied [GPT Pro referee report](../q61-finite-temperature-renewal-20261205/oracle-audit.txt) approves the renewal core, requests the conservative signed coefficient bound, and leaves the physical-grid lower bound and 320-letter gluing to their separate proofs. The preserved proof uses $|b|\le n$. The [independent Codex audit](../q61-finite-temperature-renewal-20261205/independent-audit.json) pins that exact proof hash, approves the core and width/counting claims, and directly checks the gluing argument in its [mathematical review](../q61-finite-temperature-renewal-20261205/independent-review.txt). Its additional quantitative temperature proposal is not part of this dispatched publication.
+
+The [raw finite replay](../q61-finite-temperature-renewal-20261205/exact-replay.txt) is separate evidence, with its [exact-integer replay program](../q61-finite-temperature-renewal-20261205/replay/replay.py) preserved unchanged. It compares every conditional endpoint row and free-endpoint minimum for all $4{,}681$ Alice words through length four against $1{,}038{,}603$ literal Bob walks, and checks the exact score-histogram renewal convolution through length eight. It also checks the appended-$I$ ground test, the distinction between the $38$-letter excluded word and the $39$-edge negative return, and finite same-time grids. The publication owner independently reran this program successfully. Finite replay is not a proof of the all-length pole, analyticity, entropy or asymptotic-width conclusions; those use the arguments above and their cited predecessors.
+
+These are ordinary, repo-derived mathematical results using the actual game of §§66–70, positive renewal series, elementary complex analysis and finite-dimensional statistical likelihoods. No exhaustive later-literature search or independent novelty priority is asserted. This author/ingest publication used the two repository theory skills and the supplied audits; it launched no additional agents, performed no Lean/kernel verification, and changed no main-repository source. A separate stationary-renewal draft is preserved outside this publication for independent review; only the left-boundary block limit of Theorem 72.1 is claimed here.
+
+The distinction from the universal question is substantive. The present explicit graph has $V_n=V=0$, and its finite-temperature pressure and finite-horizon algorithms do not compute the exact limiting value for arbitrary primitive inputs. [Theory #68, Theorem 22.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md) already proves an exact-output obstruction for representations with decidable zero comparison, even on its hard family promised to have value in $\mathbb Q(\sqrt2)$. Universal quadratic-field membership in the original [Meyerovitch–Young v1, Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) remains open. No Q6.2 identification or conclusion is made. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7425545658).
+
+## 追加锚（本行以下为增补区）
