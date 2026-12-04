@@ -1,0 +1,82 @@
+**Theorem 19.5 (Analytic connecting tangents and separating support).**
+Let $z\in C^\infty(\overline B)$ solve $Lz=0$ and extend analytically
+across a connected relatively open $A\subset\Sigma$ containing $D,N$.
+For every background nonresonant real $\mu$,
+
+$$
+\int_B zP_\mu fP_\mu\psi\,dx=0
+\quad\text{for all supported }f,\psi
+\quad\Longrightarrow\quad z=0.
+\tag{19.21}
+$$
+
+In particular, if $K$ is a finite union of pairwise disjoint closed
+coordinate caps disjoint from $\overline D\cup\overline N$, the full
+cross form is injective on all $L$-harmonic tangents whose trace is
+supported in $K$, not only on a finite span. No mean-zero or volume
+condition is needed. A nonzero homogeneous null tangent with zero
+trace on $D,N$ must have boundary support separating these patches.
+More generally $D,N$ cannot lie in the same connected component of
+the open set where its boundary trace is real analytic.
+
+*Proof.* The cross tests give $K_z=0$ on $N\times D$. Lemma 19.1 gives
+zero of the full local form on $A\times A$, and Lemma 19.2 gives
+$z=\partial_\nu z=0$ on $A$. Boundary unique continuation for
+$-\Delta+\kappa$, justified by the zero extension used in (19.20),
+gives $z=0$.
+
+The complement $\Sigma\setminus K$ is connected. The zero Dirichlet
+trace there and analytic boundary/operator give analytic extension
+across it by analytic Dirichlet regularity. Thus (19.21) applies to
+the entire cap-supported space, including §18's remote volume cap
+once its fixed positive cap radius has been chosen. Two full-block
+compensators for the same prescribed scale in this class must
+therefore coincide; existence has not been proved.
+
+If $D,N$ instead lie in one component of
+$\Sigma\setminus\operatorname{supp}(z|_\Sigma)$, use that component
+as $A$. If they lie in one component where the boundary trace is
+analytic, analytic Dirichlet regularity again supplies the needed
+extension. Both possibilities contradict a nonzero null tangent.
+This is a necessary support/analyticity barrier, not a construction
+of a separating nullspace.
+
+Finite spherical-harmonic and globally analytic boundary tangents are
+therefore detected. At $\lambda_0=0$ radial harmonic tangents are
+constant; zero tangent volume already makes those zero. A rotation
+interchanging $D,N$ only relates transformed kernel entries and does
+not annul all independently chosen pairings.
+
+For arbitrary smooth boundary-varying physical families, one must
+retain the endpoint terms that cancel only for (19.5). At $w=1$ the
+actual off-diagonal derivatives are, with $K_\mu$ the background DN
+kernel,
+
+$$
+\begin{aligned}
+\dot{\mathcal K}^S(y,x)
+ &=\left[z(x)-\frac na z(y)\right]K_\mu(y,x)-\delta rK_z(y,x),\\
+\dot{\mathcal K}^F(y,x)
+ &=[z(x)+z(y)]K_\mu(y,x)-\delta rK_z(y,x).
+\end{aligned}
+\tag{19.22}
+$$
+
+For analytic connecting $z$ these kernels also continue. Estimate
+(19.17) gives $K_z=O(|x-y|^{2-n})$, while the leading diagonal
+coefficients of (19.22) are $(-2/a)z$ and $2z$, respectively, times
+the nonzero Laplace coefficient. A zero actual derivative first
+forces $z|_A=0$. The endpoint terms then vanish on $A\times A$ and,
+at $\mu\ne\lambda_0$, Theorem 19.5 finishes the physical injectivity
+claim. Formula (19.21) itself is meaningful at every nonresonant
+background $\mu$; its physical second-frequency use needs
+$\delta\ne0$.
+
+The nonzero scale direction (19.5) lies outside this connecting
+analytic class. An analytic trace constant on $D$ is the same constant
+throughout connected $A$, whereas the two prescribed constants differ
+when $\tau\ne0$ in both conventions. The same is true of the nonlinear
+patch constants when $t\ne0$. Interior analyticity supplies no boundary
+analyticity across arbitrary smooth transition regions. The following
+criterion keeps those transitions and the actual scales.
+

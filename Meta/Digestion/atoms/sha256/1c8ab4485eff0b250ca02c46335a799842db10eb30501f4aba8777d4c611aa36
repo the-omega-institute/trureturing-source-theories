@@ -1,0 +1,48 @@
+### 19.8. Sources, attribution and verification boundary
+
+The literature-attested inputs are the actual outward unit-normal
+convention, conformal identity and normalized gauge in
+Daudé–Kamran–Nicoleau,
+[arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2),
+(1.4)–(1.5), (1.12)–(1.15), Definition 2.2/(2.21) and Q5(1).
+Q5(1) requires connected boundary without a prescribed measured metric
+or collar; its normalized conformal gauge sets $c=1$ on the measured
+sets and retains the proper-closure condition. The original energy-only
+weak display following (1.2) omits the Helmholtz mass term; (19.3)
+retains it. DKN supplies neither the new analytic argument nor the
+range conclusions by itself. The retained original TeX has SHA-256
+`4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d`.
+
+The repo-derived antecedents are §18, especially (18.10)–(18.12),
+(18.39)–(18.40), and its supplied finite-menu proof and rectangular
+supplement. The present supplied `proof.txt` develops the analytic
+connecting tangent theorem, normalized pairwise rigidity, support
+barrier and exact range/norm formulation. The stronger unknown-trace
+Theorem 19.3 and its diagonal-singularity proof originate in the
+separately supplied `owner-analytic-boundary-trace.txt`. They are
+combined here with one proof of the stronger theorem and its
+normalized corollary. No comprehensive priority search or claim of
+literature novelty is made.
+
+The supplied independent `audit.txt` gives PASS for these analytic
+rigidity and Hilbert-space equivalences. Its two local clarifications
+were incorporated in the supplied proof before publication: the
+finite-time heat justification (19.10) for possibly noncoercive
+operators and the cross-vanishing cutoffs (19.23). Its other explicit
+boundaries, including the untested scale forcing, inward-normal sign,
+actual weighted kernels and finite Sobolev regularity, are retained.
+The audit used the same supplied context and the original TeX; it is
+not a blind referee report or formal verification. A single Codex
+publication pass used the repository's `theory-volume-template` and
+`codex-theory-ingest` skills to prepare this appendix and preserve the
+existing manuscript and atom bytes. The source snapshot through §18
+has SHA-256
+`d4d685a65943a0aad90f385e0d74338a819fea9dc2dbd703f2972752bcda4942`.
+The persistent publication receipts identify the exact supplied source
+versions and canonical readbacks. The mathematics uses the stated
+smooth elliptic estimates, analytic boundary regularity, local layer
+calculation, unique continuation, spherical expansion and compact
+Hilbert-space arguments. No Lean verification, native implementation,
+new independent referee vote or external mathematical acceptance is
+claimed.
+

@@ -1,0 +1,59 @@
+**Theorem 19.7 (Equivalent monotone finite Gram tests).** Set $M_J=+\infty$
+if $b_J\notin\operatorname{Ran}G_J$. Otherwise set
+
+$$
+M_J^2=b_J^{\mathsf T}G_J^\dagger b_J,
+\tag{19.36}
+$$
+
+where $\dagger$ is the Moore–Penrose inverse. Then $M_J$ is the least
+$H^s$ norm satisfying the first $J$ exact cross constraints, is
+nondecreasing, and
+
+$$
+A_sh=y_b\text{ is solvable in }X_s
+\quad\Longleftrightarrow\quad \sup_JM_J<\infty.
+\tag{19.37}
+$$
+
+When solvable, $M_J$ increases to the norm of the full minimum-norm
+solution. Failure is either a finite inconsistency or unbounded
+compensation norms on this one fixed geometry even if every finite
+system is consistent.
+
+*Proof.* For $T_J=P_JA_s$, $G_J=T_JT_J^*$, so its range is that of
+$T_J$ and the finite Hilbert-space minimum is (19.36). The feasible
+affine spaces are nested, proving monotonicity. A full solution bounds
+every minimum. Conversely bounded finite minimizers have a weakly
+convergent subsequence in $X_s$. Each fixed row is continuous and
+holds for all sufficiently large $J$, so it passes to the weak limit.
+Completeness of the product basis proves $A_sh=y_b$. Weak lower
+semicontinuity and the reverse bound by the full minimum also show
+$M_J\uparrow\|h_*\|_{X_s}$. This proves necessity and sufficiency.
+An infinite output annihilator need not be a finite combination of
+these rows, so the unbounded-norm alternative cannot be omitted.
+
+For infinite-dimensional cap-supported $X_s$, the compact operator
+$A_s$ is injective by Theorem 19.5; consequently it has infinitely
+many positive singular values tending to zero. In particular no
+constant $C$ satisfies
+
+$$
+\|h\|_{H^s}\le C\|A_sh\|_Y\quad\text{for all }h\in X_s.
+\tag{19.38}
+$$
+
+Otherwise its inverse on the range composed with the compact map
+would make the identity compact. This excludes a bounded-cost inverse
+in the specified data norm, without asserting a universal rate or
+excluding conditional logarithmic estimates in weaker norms.
+
+The construction extends to general $\lambda_0$ under (19.6): replace
+$E$ by the $L$-Poisson extension and $t^k$ in (19.33) by
+$\rho_k(-\kappa,t)$. Rotation invariance makes its volume moment a
+constant times the boundary mean; positivity under (19.6) makes that
+constant nonzero. Use that extension in $A_s,y_b$ and retain the
+physical factor $-\delta r$. The same compactness, Picard and Gram
+arguments apply. The harmonic specialization above supplies the
+explicit moment $R/n$ and the direct realizing curve below.
+

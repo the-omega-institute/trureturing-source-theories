@@ -1,0 +1,59 @@
+**Lemma 19.2 (Local boundary layers and their normal sign).** Let
+$A_j=-\Delta+V_j$ be smooth real nonresonant Dirichlet operators. In a
+boundary chart let $t$ be inward distance, $\chi$ a compactly supported
+smooth cutoff and $\phi$ a real smooth phase with $d\phi\ne0$ on its
+support. Set $f_k=\chi e^{ik\phi}$ and $Q=V_1-V_2$. With complex
+bilinear pairings,
+
+$$
+\begin{aligned}
+\lim_{k\to\infty}k\langle(\Lambda_{V_1}-\Lambda_{V_2})
+                                f_k,\overline{f_k}\rangle
+ &=\int_\Sigma\frac{Q(y,0)|\chi|^2}{2|d\phi|}\,dS_g,\\
+\lim_{k\to\infty}k^2\langle(\Lambda_{V_1}-\Lambda_{V_2})
+                                f_k,\overline{f_k}\rangle
+ &=\int_\Sigma\frac{\partial_tQ(y,0)|\chi|^2}{4|d\phi|^2}\,dS_g
+ \quad\text{if }Q|_\Sigma=0\text{ near }\operatorname{supp}\chi.
+\end{aligned}
+\tag{19.13}
+$$
+
+The identical limits hold for $T_z$ with $Q$ replaced by $z$ and both
+Poisson operators equal to $P_\mu$. Since $\partial_t=-\partial_\nu$,
+the second coefficient has the negative outward-normal sign.
+Local vanishing of $T_z$ recovers $z=\partial_\nu z=0$ on the patch.
+Local DN equality for potentials already equal on the patch recovers
+equality of their outward derivatives.
+
+*Proof.* The leading Poisson boundary layer for $f_k$ is
+$e^{ik\phi(y)}e^{-kt|d\phi(y)|}\chi(y)$. The local eikonal and
+transport equations correct its phase and amplitudes to arbitrary
+finite order: the inward imaginary phase is positive and the normal
+transport coefficient is $2|d\phi|\ne0$. Taylor construction and
+cutoffs give a residual smaller than any prescribed inverse power
+of $k$ in a fixed Sobolev norm. Correct it and its trace error with
+the fixed Dirichlet inverse. Taking enough terms gives an
+$o(k^{-2})$ remainder in $L^2(B)$, including outside the chart, with
+exact supported trace $f_k$.
+
+The two leading layers have the same amplitude, $L^2$ norm
+$O(k^{-1/2})$, and product
+$e^{-2kt|d\phi|}(|\chi|^2+O(k^{-1}))$ in the needed rescaled integrals.
+The boundary Jacobian and amplitude corrections are $O(t)+O(k^{-1})$.
+If $Q$ vanishes on the boundary, write
+$Q=t\partial_tQ+O(t^2)$. Rescale $t=s/k$ and use
+
+$$
+\int_0^\infty e^{-2kdt}\,dt=\frac1{2kd},\qquad
+\int_0^\infty t e^{-2kdt}\,dt=\frac1{4k^2d^2},
+\qquad d=|d\phi|.
+\tag{19.14}
+$$
+
+All corrections have lower order, including after the $k^2$ scaling
+in the second limit. Green's identity yields (19.13); the same
+calculation with multiplier $z$ yields the assertion for $T_z$.
+Localizing $\chi$ recovers the coefficients pointwise. Real tests
+suffice by polarization. These are supported local parametrices,
+without a global supported Runge assertion.
+

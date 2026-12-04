@@ -1,0 +1,89 @@
+### 19.5. Exact range criterion on one fixed geometry
+
+Specialize first to $\lambda_0=0$, $E=P_0$ and a fixed real
+$\mu\ne0$ with $\mu<\lambda_1(-\Delta)$. Fix $B,D,N$ once and for
+all. Choose smooth cutoffs $\chi_D,\chi_N$ equal to one near their
+respective measured closures and satisfying the essential cross
+conditions
+
+$$
+\chi_D=0\text{ near }\overline N,\qquad
+\chi_N=0\text{ near }\overline D.
+\tag{19.23}
+$$
+
+Disjoint supports suffice and are possible by separation. Let
+$\chi_R$ be supported in the unmeasured region with nonzero integral.
+For $b_D=n$ in the scalar convention or $b_D=-a$ in the flux convention,
+put
+
+$$
+\begin{aligned}
+b&=b_D\chi_D+a\chi_N-\gamma\chi_R,\\
+\gamma&=\frac{\int_\Sigma(b_D\chi_D+a\chi_N)\,dS_g}
+                   {\int_\Sigma\chi_R\,dS_g},
+&\int_B Eh\,dx&=\frac Rn\int_\Sigma h\,dS_g.
+\end{aligned}
+\tag{19.24}
+$$
+
+The last identity follows by spherical averaging or the torsion
+function $(R^2-|x|^2)/(2n)$. Hence $b$ has the prescribed $\tau=1$
+patch traces and exactly zero tangent volume, including the factor
+$\ell$ in (19.7).
+
+Fix an integer $s>(n-1)/2+3$. Use the real Hilbert space
+
+$$
+X_s=\left\{h\in H^s(\Sigma):h|_{D\cup N}=0,
+                                  \int_\Sigma h\,dS_g=0\right\}.
+\tag{19.25}
+$$
+
+One may instead use its closed subspace with support in a specified
+closed unmeasured $K$; all range assertions below use whichever
+space is chosen. For numerical normalization, take harmonics
+$Y_{l\beta}$ orthonormal on the unit sphere, coefficients
+$h_{l\beta}=\int_{S^{n-1}}h(R\omega)Y_{l\beta}(\omega)d\omega$, and
+
+$$
+\|h\|_{H^s(\Sigma)}^2=R^{n-1}\sum_{l,\beta}
+ \left(1+\frac{l(l+n-2)}{R^2}\right)^s|h_{l\beta}|^2.
+\tag{19.26}
+$$
+
+Equivalent Sobolev norms preserve range membership and boundedness
+of the minima below, but not their individual numerical values.
+Set, with the first coordinate now the input point,
+
+$$
+\begin{aligned}
+Y&=L^2(D\times N,dS_g\,dS_g),\\
+(A_sh)(x,y)&=K_{Eh}(y,x),&
+y_b(x,y)&=-K_{Eb}(y,x),\\
+A_sh&=y_b,& z&=E(b+h).
+\end{aligned}
+\tag{19.27}
+$$
+
+The last line is exactly the full zero-derivative scale problem, with
+the common nonzero physical factor $-\mu r$ in both terms of (19.7).
+This equality of kernels is equivalent to every supported smooth
+cross test. No scalar/flux convention or volume constraint is exchanged.
+
+The operator $A_s$ is compact. Positive patch separation gives
+
+$$
+\sup_{x\in D,\ y\in N}
+ \int_B|P_\mu(\xi,x)P_\mu(\xi,y)|\,d\xi<\infty.
+\tag{19.28}
+$$
+
+Near either endpoint the other kernel is
+$O(\operatorname{dist}(\xi,\Sigma))$, making the singularity uniformly
+integrable; elsewhere both are smooth. Harmonic extension is bounded
+on $C^0$ by the maximum principle, so the kernel map is bounded from
+$C^0(\Sigma)$ to $Y$. Compact embedding $H^s\hookrightarrow C^0$
+proves compactness. Its kernel is continuous off the boundary diagonal,
+which also proves the asserted equivalence with all cross tests.
+

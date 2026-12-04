@@ -1,0 +1,74 @@
+### 19.6. Explicit coefficients and the exact finite-norm barrier
+
+Every coefficient in (19.27) can be specified without a supported
+global Runge assumption. With the spherical convention of (19.26), set
+
+$$
+F_l(v,\rho)=\sum_{j\ge0}
+ \frac{(-v\rho^2/4)^j}{j!(l+n/2)_j},\qquad
+\rho_l(v,t)=t^l\frac{F_l(v,Rt)}{F_l(v,R)},\quad 0\le t\le1.
+\tag{19.31}
+$$
+
+The denominator is nonzero at a Dirichlet nonresonant $v$. Substitution
+of $\rho^l\sum_j a_j\rho^{2j}$ into $(\Delta+v)u=0$ gives
+$a_{j+1}=-va_j/[4(j+1)(l+n/2+j)]$, proving the formula and
+
+$$
+P_v f(Rt\omega)=\sum_{l,\beta}
+                 \rho_l(v,t)f_{l\beta}Y_{l\beta}(\omega).
+\tag{19.32}
+$$
+
+For harmonic $Eh$ put
+
+$$
+\begin{aligned}
+\mathcal G_{k\alpha,l\beta,m\gamma}
+ &=\int_{S^{n-1}}Y_{k\alpha}Y_{l\beta}Y_{m\gamma}\,d\omega,\\
+C_{klm}(\mu)&=R^n\int_0^1t^{n-1+k}
+                               \rho_l(\mu,t)\rho_m(\mu,t)\,dt,\\
+\int_B(Eh)P_\mu fP_\mu\psi\,dx
+ &=\sum_{k\alpha,l\beta,m\gamma}
+   h_{k\alpha}f_{l\beta}\psi_{m\gamma}
+                 \mathcal G_{k\alpha,l\beta,m\gamma}C_{klm}(\mu).
+\end{aligned}
+\tag{19.33}
+$$
+
+Smooth harmonic truncations and continuity justify the formula, and
+then its $H^s$ version. The $R^n$ is the volume Jacobian; boundary
+pairings use $dS_g=R^{n-1}d\omega$. The check
+$C_{klm}(0)=R^n/(n+k+l+m)$ confirms this normalization; it is not a
+second-frequency claim at $\lambda_0=0$.
+
+Choose real orthonormal $L^2$ bases $(f_i)$ on $D$ and $(\psi_j)$ on
+$N$ consisting of smooth compactly supported functions, by
+Gram–Schmidt from dense smooth sequences. Enumerate their product
+basis $e_\alpha(x,y)=f_i(x)\psi_j(y)$ of $Y$, and let $P_J$ project
+onto its first $J$ elements. Define
+
+$$
+G_J[\alpha,\beta]
+ =\langle A_s^*e_\alpha,A_s^*e_\beta\rangle_{X_s},\qquad
+b_J[\alpha]=\langle y_b,e_\alpha\rangle_Y,
+\quad 1\le\alpha,\beta\le J.
+\tag{19.34}
+$$
+
+Here the adjoint and Riesz identification use the constrained $H^s$
+space, not unrestricted boundary $L^2$. Before that identification,
+the row functional is explicitly
+
+$$
+k_\alpha=-\partial_\nu R_0[(P_\mu f_i)(P_\mu\psi_j)],\qquad
+\langle A_sh,e_\alpha\rangle_Y
+                    =\int_\Sigma h k_\alpha\,dS_g.
+\tag{19.35}
+$$
+
+The sign follows from Green's identity with the outward normal.
+Thus (19.33) or (19.35), followed by the $H^s$ Riesz map and projection
+to $X_s$, specifies every entry, including the support and mean-zero
+constraints.
+
