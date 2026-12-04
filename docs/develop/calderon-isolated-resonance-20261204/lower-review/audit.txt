@@ -1,0 +1,102 @@
+SSHX TERMINAL REVIEW: APPROVE
+
+Verdict
+
+Approve both supplements as mathematical prose relative to the already-approved resonance-filter/proof.txt and its imported uniform Poisson/germ estimates. No substantive mathematical error remains in the requested lower-rate comparison. The finite double-pole construction gives the improved frequency-gap lower at every fixed isolated eigenspace. At the ground state the improvement already holds for every admissible mean-zero boundary input. These results concern the original physical LINEARIZED cap experiment.
+
+Primary sources checked
+
+U = ../uniform-analytic-rows-and-lower.txt (137 lines).
+D = ../double-pole-hard-directions.txt (62 lines).
+P = ../proof.txt, the approved upper proof.
+O = ../oracle-resonance-audit.txt, used as an objection to check, not as mathematical authority.
+T = /Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md.
+Read T Lemmas 22.2 and 22.3 and Theorems 22.5 and 22.6 in full, together with their local analytic input 22.1, tangent realization 22.4, and the physical definitions (21.1)-(21.9), (21.43), (22.1). T has the exact published SHA256 755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4.
+
+1. Uniform L1 regular resolvent: PASS (U 12-27)
+
+Let A=-Delta_D and Q=I-Pi_Lambda. For S=(A+a)^(-1), its positive Green kernel and bounded torsion integral give S:L1->L1. The heat representation of S^p gives an L1->L2 norm controlled at time zero by integral_0^1 u^(p-1-n/4) du; hence p>n/4 suffices. The large-time integral converges. The finite smooth projection Pi_Lambda, and therefore Q, act boundedly on L1 as well as L2.
+
+For every spectral value lambda other than Lambda, the scalar finite geometric identity
+  1/(lambda-mu) = sum_(j=0)^(p-1) (mu+a)^j/(lambda+a)^(j+1)
+                 + (mu+a)^p/[(lambda-mu)(lambda+a)^p]
+proves U's exact operator identity. Both sides vanish on U_Lambda. A fixed sufficiently small closed frequency neighborhood has positive distance from all remaining spectral values. The last term therefore factors L1 -> L2 -> L2 -> L1 with a uniform bound. Equality on L1 intersect L2 extends by density. This also defines the bounded regular value at mu=Lambda. Positivity of the near-resonant resolvent is unnecessary.
+
+2. Observation continuation and control rows: PASS (U 29-68)
+
+With R_mu=(A-mu)^(-1)=-Pi_Lambda/t+R_mu^Q and P_mu=-partial_nu G_mu, the stated P_mu^reg=-partial_nu G_mu^Q has the correct sign. In the interior it satisfies
+  (A-mu) P_mu^reg = P_res,
+and it has zero Dirichlet trace away from its boundary point source. The source term must be kept after removal of the pole; U keeps it.
+
+For real x outside K on the fixed separated families used in P, z=E_kappa h vanishes at the boundary near x and satisfies |z|<=C||h||_2 delta_B. The uniform regular Poisson source estimate then bounds z P_mu^reg(.,x) by C||h||_2 delta_B^2/|X-x|^n near x. Its radial absolute integral is O(integral r dr). Away from the source the original L2 extension bound suffices. Thus ||f_x||_1<=C||h||_2 uniformly.
+
+The actual transposition solution v_x=R_mu^Q f_x has zero Dirichlet trace and equation
+  (A-mu)v_x = f_x - Pi_Lambda f_x.
+Each projection coefficient is at most ||f_x||_1 ||phi_a||_infinity. On separated observation collars, z, P_mu^reg, their product, and this finite projection term have common factorial derivative bounds. The inhomogeneous analytic Dirichlet estimate gives a common holomorphic normal-trace neighborhood bounded by C||h||_2. Its constants are uniform for the compact set of lower-order coefficients mu. Truncation at x, L1 convergence, and the same local inhomogeneous estimates justify
+  -partial_nu v_x(y) = integral_B z P_mu^reg(.,x) P_mu^reg(.,y).
+Symmetry supplies the other observation variable. This is the observation estimate P needs, not a claim of analyticity through a source or through K.
+
+For control rows, the relevant inverse is the fixed L_kappa,D inverse. The product of two regular factors has a uniform L1 bound on the WHOLE original separated D x N: near either boundary source the other factor vanishes linearly. On a collar around the fixed small control cube all factors are analytic and source-free, with the explicit analytic P_res inhomogeneity allowed. The positive L_kappa Green/torsion bound and T Lemma 22.1 give uniform factorial bounds for
+  F=-partial_nu L_kappa,D^(-1)[P_mu^reg(.,x) P_mu^reg(.,y)].
+Green's identity represents the physical row by integral_Sigma h F dS. Shrink the cube once so A sum_i |theta_i-theta0_i|<q<1. Its total-degree Taylor remainder is then Ce^(-ck), uniformly in mu,x,y, exactly as in T Lemma 22.2. This argument also applies to the scaled factors tP_mu and to the two cross products with one fixed eigenfunction. A fixed eigenfunction vanishes linearly on Sigma, so its use only improves source integrability. All these families can use a single smaller cube and a single set of coordinate monomial constraints.
+
+3. Exact finite double-pole annihilation: PASS (D 9-42)
+
+For m=dim U_Lambda the exact coefficient is
+  K_res,res[h](x,y)=sum_(a,b) psi_a(x) psi_b(y) L_ab(h),
+  L_ab(h)=integral_B (E_kappa h) phi_a phi_b.
+These are real linear boundary functionals; symmetry leaves at most q=m(m+1)/2 of them. Their being physical volume integrals of E_kappa h is essential. No volume moment condition is substituted for a boundary constraint.
+
+Set d=n-1. The original disjoint smooth bump span has dimension (Lk)^d; the coordinate moments of degree <k number binom(k+d-1,d). Taking fixed L large enough ensures
+  (Lk)^d > binom(k+d-1,d)+q
+for every k>=1 (indeed binom(k+d-1,d)<=k^d). Thus a real nonzero vector satisfies all moments and all L_ab constraints exactly. Its constant moment gives exact mean zero in physical dS.
+
+T's integer Sobolev estimate holds for EVERY coefficient vector in this bump span; restricting to this common kernel leaves it intact. Interpolation with L2 and rescaling yield ||h_k||_(H^r)<=1 and ||h_k||_2=b_r k^(-r), with a changed fixed b_r if the grid was enlarged. This remains valid for any real r>0. Smoothness, support, and the mean constraint imply T Proposition 22.4's exact-volume TANGENT realization.
+
+Choose each vector once using only the known geometry/eigenspace and moment index. The resulting same sequence works simultaneously for regular, scaled, and cross rows, all allowed frequencies, all probes, all histories, and every private seed. These are representatives within the original physical moment hard spaces. The claim is not that an arbitrary previously chosen representative of the unconstrained moment kernel already satisfied L_ab=0; the construction chooses a common representative before the experiment. There is no post-seed modification of an alternative.
+
+Consequently, for these fixed inputs the full double pole is identically zero for every t, and the exact unscaled physical data obey
+  K_mu[h_k] = t^(-1)(K_res,reg[mu,h_k]+K_reg,res[mu,h_k])
+              + K_reg,reg[mu,h_k],
+  ||gamma(mu) K_mu[h_k]||_(L2(D x N)) <= C |t|^(-1) e^(-ck).
+The regular term is absorbed using |t|<=t0. This is exact annihilation of a finite channel, not an asymptotic truncation.
+
+4. Ground-state cancellation and the prior Pro objection: PASS (U 113-131)
+
+The original hypothesis is integral_Sigma h dS=0. It is a BOUNDARY mean condition on one sphere. For A_rot the Haar average over SO(n), transitivity on that sphere gives A_rot h=0 pointwise. Rotation invariance of the ball, constant-coefficient L_kappa, and boundary restriction shows L_kappa(A_rot z)=0 with zero boundary values. Since lambda_1+ kappa>0, Dirichlet uniqueness forces A_rot z=0 in B. Thus the angular mean of z vanishes on each concentric sphere. Averaging is only an auxiliary identity and need not preserve support in K.
+
+The positive normalized ground eigenfunction is radial by simplicity and rotational invariance. Its square is radial, so
+  integral_B z phi_1^2 = integral_B (A_rot z) phi_1^2 = 0.
+This holds for every admissible smooth mean-zero boundary input, including every original moment direction, without extra L_ab constraints. The former Pro objection correctly warns that a GLOBAL VOLUME mean alone does not imply shellwise cancellation, but that is not the assumption used here. The new SO(n)-plus-Dirichlet-uniqueness proof supplies exactly the missing implication for the actual PDE extension. Arbitrary radial, volume-mean-zero counterexamples are not admissible homogeneous extensions with zero averaged boundary data. Therefore tK_mu is precisely the sum of the two cross terms plus t times the regular product as claimed.
+
+5. Raw Gaussian frequency-gap lower and quantifiers: PASS (U 82-111, D 44-57)
+
+Take the nonempty allowed frequency set 0<omega_N<=|mu-Lambda|<=t0 inside the fixed isolated neighborhood. A strategy may select any real unit-L2 product probes on the original D,N and any allowed frequency predictably from past readings and a parameter-independent private seed. With the exact original likelihood, fixed alternatives 0,Mh_k have conditional mean difference at most
+  C0 M omega_N^(-1) e^(-ck).
+At a common transcript argument the strategy selects the same actions in both conditional densities; equality of the two random transcript laws is neither assumed nor required. Include the seed with its identical law. T Theorem 22.6's conditional Gaussian entropy identity gives
+  D_KL(P_(Mh_k) || P_0)
+    <= N C0^2 M^2 omega_N^(-2) e^(-2ck)/(2 sigma^2).
+Choose C1 sufficiently large and
+  k=max(1, ceil(c^(-1) log(C1 M omega_N^(-1) sqrt(N)/sigma))).
+Then D_KL<=1/8, including the k=1 case. Pinsker and the nearest-alternative testing argument give
+  inf_(strategies,estimators) sup_(h in smooth physical H^r radius M class)
+       E_h ||hhat-h||_2^2 >= c_r M^2 k^(-2r).
+The alternatives depend on known N,M,sigma,omega_N and fixed physical geometry, and are chosen before any strategy seed or history. The bound is uniform over all admissible strategies. The multiplier gamma=4(lambda_0-mu)/(n-2) remains in the actual mean; it is bounded on this interval and bounded away from zero for the upper proof. No frequency-dependent scaling of the actual noise is performed. The scaled kernels are proof devices only.
+
+U's omega_N^(-2) version is also valid without the extra finite constraints, by applying the same argument to (tP_mu)^2. D improves it to omega_N^(-1) at every selected finite eigenspace. Ground-state cancellation gives the improvement even for the unconstrained original moment sequence.
+
+T Theorem 22.5's common-midpoint argument likewise yields the deterministic modulus lower with k=max(1,ceil(c^(-1)log(C1 M/(omega delta)))) and L2 separation c M k^(-r); the corresponding squared randomized risk lower is c M^2 k^(-2r). For a collection of allowed frequencies the natural deterministic data norm is the supremum of the physical Y norms. The same alternatives work uniformly for that collection.
+
+6. Filtered scope and comparison with the upper: PASS (U 56-80, P 2-4)
+
+The bounded fixed filters give an exponentially small filtered kernel from the regular row bound. T's moment and two-point proofs therefore yield a lower only in the experiment where readings are restricted to that filtered information. This restriction is explicit in U. It is not a lower for all raw measurements. The regular filtered value at t=0 is a mathematical extension; no raw physical Dirichlet measurement at the resonant frequency is asserted.
+
+P implements each filtered product reading by transposed REAL probes supported in the SAME D,N, with fixed norm constants controlled by the chosen eigenspace Gram matrices. Rescaling these probes to physical norm at most one costs a fixed noise factor. The filters and this factor are independent of t. Thus the uniform filtered upper is an admissible raw upper at one allowed nonresonant frequency, under the same absolute independent Gaussian noise model. The lower covers all original raw cap probes, so it also covers this smaller upper strategy. Both recover the same real boundary h in the same physical Sobolev budget and surface measure, with the same unscaled gamma(mu)K_mu data. The auxiliary small control cube is used to choose a subset of hard truths, not to change the upper's unknown class or the physical experiment.
+
+For fixed M,sigma and a polynomial gap omega_N>=N^(-A) with fixed A, the displayed k is of order log N and hence the improved raw lower and uniform upper match in squared-risk order (log N)^(-2r). The deterministic counterpart matches in inverse logarithmic power under the analogous polynomial relation to delta. For faster shrinking gaps the quantitative k formula is valid but does not itself match a uniform logarithmic lower independent of the gap. The notes correctly leave unrestricted, arbitrarily close raw resonance evaluation outside their conclusion.
+
+Limits and delivery
+
+No claim is made about unrestricted nonlinear finite-amplitude likelihoods, changing eigenspaces/geometry with N, unbounded-frequency ranges, or a gap-free uniform raw minimax rate. Exact-volume realizations are direction-dependent tangents as in the canonical source. The accepted upper theorem and standard analytic elliptic estimates remain imported premises of this supplement audit.
+
+No Lean, Git mutations, external writes, extra agents, or worktree were used. Proof sources were left unchanged. Worker-owned audit/result/completion artifacts are retained only in this attempt directory; no temporary worktree or disposable research tree was created.

@@ -1,0 +1,12 @@
+**Corollary 31.2 (Original deterministic gap modulus).** For any nonempty allowed frequency set $J$ with $0<\omega\le|\mu-\Lambda|\le t_0$, give the full raw kernels the norm $\sup_{\mu\in J}\|\cdot\|_Y$. At adversarial tolerance $\delta>0$, the minimax physical $L^2$ error is at least $c_rMk_\delta^{-r}$, where
+
+$$
+k_\delta=\max\!\left\{1,\left\lceil c^{-1}\log\!\left(
+             \frac{C_1M}{\omega\delta}\right)\right\rceil\right\}.
+\tag{31.5}
+$$
+
+Randomized expected squared loss is at least $c_rM^2k_\delta^{-2r}$.
+
+*Proof.* Equation (31.3) makes the data of $0,Mh_{k_\delta}$ uniformly within $2\delta$ after enlarging $C_1$. Their common midpoint is an admissible report for both truths. The triangle inequality and the identical-report squared-loss argument of original Theorem 22.5 give the claims, even if the reconstruction uses the whole allowed frequency family.
+

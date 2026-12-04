@@ -1,0 +1,50 @@
+**Lemma 26.1 (Uniform reduced estimates on one disk).** The regular Poisson factors have the original two-order real source bounds with common constants,
+
+$$
+|P_\mu^{\rm reg}(X,x)|\le C d(X)|X-x|^{-n},\qquad
+|P_\mu^{\rm reg}-P_0|(X,x)\le C d(X)|X-x|^{2-n}.
+\tag{26.1}
+$$
+
+For $K_\mu^{\rm reg}(x,y)=\int_B zP_\mu^{\rm reg}(\cdot,x)P_\mu^{\rm reg}(\cdot,y)$, the separated observation bounds of §22 and exact common-disk germ of Theorem 21.1 hold uniformly through $\Lambda$, with the same signed leading coefficients (21.2).
+
+*Proof.* For fixed $T>0$, the reduced heat identity is
+
+$$
+S_\mu=\int_0^T e^{-s(\mathsf A-\mu)}(I-\Pi)\,ds
+       +S_\mu e^{-T(\mathsf A-\mu)}(I-\Pi).
+\tag{26.2}
+$$
+
+On the closed complex disk the finite-time heat kernel is bounded by $CG_0$ plus a smooth finite-rank kernel bounded by $Cd(X)d(Y)$. The last term is uniformly smooth up to the boundary, with zero trace in either variable: the nonresonant spectral denominators are separated from zero and the heat factor damps high modes exponentially. The ball inequality $G_0(X,Y)\ge c d(X)d(Y)$ absorbs these smooth terms. Thus $|S_\mu(X,Y)|\le CG_0(X,Y)$. Apply (25.4), the original Green–Poisson convolution bound and $P_{\rm res}=O(d)$ to get (26.1). This argument uses positivity of the harmonic Green kernel as a bound, without assuming positivity of the near-resonant resolvent.
+
+A second useful justification of the uniform $L^1$ operator bound keeps the projected source explicit. Set $H=(\mathsf A+a)^{-1}$ for fixed $a>0$ and choose an integer $p>n/4$. Its positive torsion integral bounds $H:L^1\to L^1$. The heat representation of $H^p$ and $\|e^{-s\mathsf A}\|_{1\to2}\le Cs^{-n/4}$ near zero give $H^p:L^1\to L^2$; the integrand is $O(s^{p-1-n/4})$. The exact finite geometric identity is
+
+$$
+S_\mu=\sum_{j=0}^{p-1}(\mu+a)^jH^{j+1}(I-\Pi)
+       +(\mu+a)^pS_\mu H^p(I-\Pi).
+\tag{26.3}
+$$
+
+The finite smooth projection is bounded on $L^1$. The last term factors uniformly through $L^2$, so (26.3), first on $L^1\cap L^2$ and then by density, bounds $S_\mu:L^1\to L^1$ including $\mu=\Lambda$.
+
+For real $x\in A$ put $f_x=zP_\mu^{\rm reg}(\cdot,x)$ and $v_x=S_\mu f_x$. Near $x$, $z=O(\|h\|_2d)$, so $|f_x|\le C\|h\|_2d^2/|X-x|^n$, an integrable majorant. Away from $x$ the original extension bound applies. Consequently $\|f_x\|_1+\|v_x\|_1\le C\|h\|_2$, and
+
+$$
+(\mathsf A-\mu)v_x=f_x-\Pi f_x,\quad v_x|_\Sigma=0,\qquad
+K_\mu^{\rm reg}(x,y)=-\partial_{\nu,y}v_x(y).
+\tag{26.4}
+$$
+
+On separated analytic collars the factors and the inhomogeneous term in (25.4) have uniform factorial bounds. Each coefficient of $\Pi f_x$ is bounded by $\|f_x\|_1\|\phi_a\|_\infty$. The inhomogeneous analytic Dirichlet estimate of the original Lemma 22.1 therefore supplies common observation polydisks with bound $C\|h\|_2$. Truncation at the real source, the $L^1$ estimate and local regularity justify the trace identity in (26.4). Symmetry gives the estimates in the other observation variable.
+
+For the diagonal germ use the exact radial construction of §§19–21. On this compact frequency disk choose one common exponential-growth bound for the Volterra coefficients and one high-degree cutoff with a strict growth margin. The same high-mode Laplace series then converges normally on a common angular domain and has no vanishing denominator. All resonant degrees are among finitely many low modes. Their radial Sturm–Liouville zeros are simple in $\mu$; subtracting (25.3) leaves bounded holomorphic low-mode corrections whose boundary trace relative to $P_0$ is zero. Analytic division by a boundary defining function is uniform on smaller fixed domains. The branch-safe endpoint domains in Lemma 20.1 and the two-scale majorants in Theorem 21.1 are unchanged. Thus, on one fixed disk,
+
+$$
+K_\mu^{\rm reg}(x,y_s)=s^{3-n}\sum_{j=0}^3G_{\mu,j}(s)(\log s)^j,
+\qquad \sup_{|s|<s_0}\sum_j|G_{\mu,j}(s)|\le C\|h\|_2.
+\tag{26.5}
+$$
+
+Its leading harmonic factor is unchanged: for $n\ge4$, $G_{\mu,0}(0)=c_n\alpha(x)$ and the other leading values vanish; for $n=3$, $G_{\mu,1}(0)=-\alpha(x)/(8\pi)$, $G_{\mu,2}(0)=G_{\mu,3}(0)=0$, while $G_{\mu,0}(0)$ is free. Normal convergence and the logarithmic cover supply this continuation, without rotating an unproved real-volume integral contour.
+

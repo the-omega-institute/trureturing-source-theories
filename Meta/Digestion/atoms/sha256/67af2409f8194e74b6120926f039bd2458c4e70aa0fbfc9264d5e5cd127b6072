@@ -1,0 +1,16 @@
+**Corollary 32.2 (Matching raw rates for polynomial separation).** Fix $r,M,\sigma>0$ and $A_0\ge0$. For any nonempty allowed menus as in Theorem 31.1 with $\omega_N\ge N^{-A_0}$, the optimal original raw squared risk satisfies, for sufficiently large $N$,
+
+$$
+c_{r,M,\sigma,A_0}(\log N)^{-2r}
+ \le\inf_{\text{strategies},\widehat h}\sup_{h\in\mathcal H_r(M)}
+       \mathbb E_h\|\widehat h-h\|_2^2
+ \le C_{r,M,\sigma}(\log N)^{-2r}.
+\tag{32.2}
+$$
+
+For deterministic tolerance $\delta/M\to0$, the analogous condition $\omega\ge c_0(\delta/M)^{A_0}$ gives matching original raw $L^2$ error of order $M[\log(CM/\delta)]^{-r}$ and squared randomized order.
+
+*Proof.* The gap condition in (31.1) gives $k_N\le C_{M,\sigma,A_0}\log N$ and therefore its displayed lower. Choose one permitted known frequency and use the transposed physical probes of Theorem 28.1 for the upper; their constants are independent of that choice and gap. The full original raw lower permits every such strategy and every other predictable raw probe. The deterministic comparison follows in the same way from (31.5) and bounded filtering of a raw report. Both sides retain exactly the original truth class, measures, caps, multiplier and absolute noise, with hard truths confined to a smaller cube only for the lower proof.
+
+For faster gap shrinkage (31.1) and (31.5) remain quantitative lower bounds, but do not establish a matching rate independent of the gap. A gap-free uniform raw rate for unrestricted arbitrarily close approach to $\Lambda$ remains outstanding; the remaining single-pole information cannot be discarded in that experiment. No unrestricted raw Dirichlet measurement is defined here exactly at resonance.
+

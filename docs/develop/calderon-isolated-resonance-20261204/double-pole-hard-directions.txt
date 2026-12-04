@@ -1,0 +1,62 @@
+Eliminating the double pole from the physical hard alternatives
+
+The finite double-pole channel of proof.txt can be annihilated exactly
+for a hard sequence at every isolated Dirichlet eigenvalue, including
+a multiple eigenvalue. This sharpens the raw frequency-gap lower in
+uniform-analytic-rows-and-lower.txt from the factor omega_N^(-2) to
+omega_N^(-1) while retaining arbitrary predictable raw probes.
+
+For the selected normalized real eigenspace basis phi_a, the actual
+double-pole coefficient of the moment at t=0 is
+
+ K_res,res[h](x,y)
+  = sum_(a,b) psi_a(x) psi_b(y) L_ab(h),
+ L_ab(h)=int_B (E_kappa h)(X) phi_a(X) phi_b(X) dX.
+
+These are at most dim(U_Lambda)(dim(U_Lambda)+1)/2 real linear
+functionals of the actual boundary h. Start with the same real bump
+space B_k from the original Theory Lemma 22.3, in a fixed small physical
+control cube. Impose both the usual moment constraints of total degree
+less than k and all these finitely many exact L_ab constraints.
+By raising the fixed bump-grid factor L once, the dimension
+(L k)^(n-1) exceeds binom(k+n-2,n-1)+dim(U_Lambda)(dim(U_Lambda)+1)/2
+for all k>=1. The common kernel thus contains a nonzero real smooth
+cap function, chosen to have L2 norm one. Its constant moment vanishes.
+
+The original Sobolev upper for arbitrary linear combinations of the
+disjoint bump basis is unaffected by taking a subspace. Exactly the
+same rescaling yields ||h_k||_H^r<=1 and ||h_k||_2=b_r k^(-r).
+All the original exact-volume tangent and pre-seed properties of
+these smooth mean-zero directions are preserved.
+
+For these inputs the actual raw data have
+ K_mu[h_k] = t^(-1)(K_res,reg[mu,h_k]+K_reg,res[mu,h_k])
+                 + K_reg,reg[mu,h_k].
+Each of the three kernels on the right has the same uniform analytic
+control-row approximation through Lambda. For the cross kernels use
+one smooth zero-Dirichlet finite eigenspace factor in place of one
+Poisson factor in the proof of uniform-analytic-rows-and-lower.txt.
+This only improves separated real-source integrability, and the
+analytic cap bounds are unchanged. Their degree-k Taylor moments all
+vanish on the same actual h_k. Thus, for 0<|t|<=t0,
+ ||gamma(mu) K_mu[h_k]|| <= C |t|^(-1) exp(-c k).
+
+For the original Gaussian model, at any predictable choice of
+allowed mu with |mu-Lambda|>=omega_N, the conditional mean separation
+for 0 and M h_k is bounded by C M omega_N^(-1) exp(-c k).
+Use identical histories and private seed for the two conditional
+likelihoods, and choose the alternatives before that seed. The exact
+relative entropy chain gives the squared minimax lower
+ c M^2 k^(-2r),
+ k=max(1,ceil[c^(-1) log(C M omega_N^(-1) sqrt(N)/sigma)]).
+The same argument gives a deterministic modulus lower at tolerance
+delta using omega^(-1)/delta instead of omega_N^(-1) sqrt(N)/sigma.
+For polynomially shrinking separation this still matches the
+uniform logarithmic upper. Arbitrarily close raw evaluation without
+any frequency-gap restriction remains a separate problem governed by
+the single-pole row information.
+
+At the first Dirichlet eigenvalue the double pole already vanishes
+for all actual physical mean-zero controls. At a general eigenvalue
+this argument needs no such identity because it kills the finite
+quadratic mode functionals only on the explicit hard sequence.

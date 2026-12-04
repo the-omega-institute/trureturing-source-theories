@@ -1,0 +1,137 @@
+Uniform analytic rows and lower-rate windows at an isolated resonance
+
+This supplements proof.txt in the resonance-filter directory. Let
+t=mu-Lambda, let Pi_Lambda be the physical L2 projection onto the chosen
+Dirichlet eigenspace, and Q=I-Pi_Lambda. Let R_mu^Q be the Dirichlet
+resolvent on the orthogonal complement, extended by zero on the
+eigenspace. The following bounds hold uniformly on a sufficiently
+small real neighborhood of Lambda, including t=0 for the regular terms.
+
+1. Uniform L1 control and analytic observation continuation.
+
+For a fixed a>0 take S=(-Delta_D+a)^(-1), a positive Dirichlet
+resolvent. It is bounded L1 -> L1 by its torsion integral. Its p-th
+power maps L1 -> L2 for a fixed integer p>n/4. One way to check the
+latter is to express S^p by the Dirichlet heat kernel, sum its
+Laplace-Gamma representation, and use the small-time L1->L2 bound
+C u^(-n/4) and exponential large-time bound on the ball. Q is bounded
+on both L1 and L2 because its removed part is a finite sum of smooth
+eigenfunction kernels. On L2 the exact spectral identity is
+
+ R_mu^Q = sum_(j=0)^(p-1)(mu+a)^j S^(j+1) Q
+            + (mu+a)^p R_mu^Q S^p Q.
+
+The first p terms are bounded L1->L1 uniformly on the neighborhood.
+For the last, S^p Q maps L1->L2, R_mu^Q is uniformly bounded on L2 by
+the distance to the remaining spectrum, and L2(B) embeds in L1(B).
+Thus the exact regular resolvent extends uniformly on L1.
+
+The actual regular Poisson factor is
+P_mu^reg(X,y)=-partial_(nu,y) G_mu^Q(X,y), as follows by subtracting
+the simple kernel residue of the Dirichlet resolvent. In particular,
+in the interior (-Delta-mu)P_mu^reg=P_res, and off the source its
+Dirichlet trace is zero. The right side is an analytic finite sum
+with fixed eigenfunctions. This addresses the inhomogeneous term
+that remains after pole removal.
+
+For a fixed real x and f_x=z P_mu^reg(.,x), the usual real source
+integrability uses the two-order and harmonic Poisson bounds
+uniformly furnished by the high-mode transmutation and regular low
+modes. Thus ||f_x||_1<=C||h||_2. The function v_x=R_mu^Q f_x has
+a uniform L1 bound and solves
+ (-Delta-mu)v_x = f_x-Pi_Lambda f_x
+with zero Dirichlet data. On any separated analytic observation
+collar f_x has uniform analytic bounds by the inhomogeneous
+analytic Dirichlet estimate for the original z and P_mu^reg.
+The correction Pi_Lambda f_x has the same type of bounds, since
+each coefficient is bounded by ||f_x||_1 sup |phi_a|.
+Therefore the actual analytic Dirichlet-to-normal trace estimate
+gives a common holomorphic neighborhood in y, bounded by
+C||h||_2, for -partial_nu v_x(y)=K_mu^reg(x,y).
+The identity follows by truncating at the real source if needed
+and using the uniform L1 resolvent plus local analytic estimates.
+It is valid at t=0 and gives the precise fixed-path bound consumed
+in section 3 of proof.txt. Symmetry provides the counterpart in x.
+
+2. A true uniform lower for the filtered model.
+
+Use a fixed smaller closed control cube within K, separated from
+the original measured caps. By the regular Poisson bounds, the
+physical row product f_(mu,x,y)=P_mu^reg(.,x) P_mu^reg(.,y) has uniform
+L1 norm, since near one measured boundary point the other factor
+vanishes linearly. On the control collar each factor has uniform
+analytic bounds and zero trace off its source, including the analytic
+inhomogeneous P_res term. The original L_kappa Dirichlet Green
+argument of Theory Lemma 22.2 therefore gives a uniform analytic
+control-row kernel, with uniform degree-k exponential approximation,
+for all the regular data on the whole actual caps. Applying the
+fixed bounded filter from proof.txt does not weaken this uniform bound.
+
+Use exactly the smooth real bump moment directions h_k from Theory
+Lemma 22.3, fixed before any probes or private seed. They can be
+constructed on the same fixed cube from these uniform analytic bounds;
+no change to the Sobolev order or physical surface measure is needed.
+Their L2 size is b_r k^(-r) at unit Sobolev radius, and the filtered
+actual kernel data norm is <=C exp(-c k) uniformly through the
+chosen resonance. This proves the same uniform deterministic and
+Gaussian lower in the experiment whose data and readings are
+restricted to the filtered kernel. The uniform upper of proof.txt
+therefore matches in that filtered model. A lower in the filtered
+experiment is not asserted to be a lower for unrestricted raw data.
+
+3. Quantitative raw lower off a shrinking frequency gap.
+
+For t nonzero the exact scaled Poisson kernel
+  t P_mu = P_res + t P_mu^reg
+has the same uniform real source bound and off-source analytic
+bounds. The identical physical control-row argument applied to its
+product gives the SAME type of pre-seed hard directions with
+
+  ||gamma(mu) K_mu[h_k]||_(L2(D x N)) <= C |t|^(-2) exp(-c k).
+
+Use a single common sequence for the regular and scaled rows:
+both have uniform factorial bounds on a common smaller cube, and
+the moment nullspace kills their Taylor polynomials by the same
+finite constraints. This retains the actual input h_k and physical
+data for every allowed mu. Now allow even a predictable adaptive
+choice of real mu in the isolated interval, with the sole frequency
+restriction |t|>=omega_N for a specified omega_N>0 at N readings.
+The same hard alternatives 0,M h_k are selected before the seed,
+with
+
+  k = max(1, ceil[c^(-1) log(C M omega_N^(-2) sqrt(N)/sigma)]).
+
+The conditional likelihood chain of original Theory Theorem 22.6
+gives the physical raw minimax squared lower c M^2 k^(-2r), uniformly
+over all those strategies. In particular for fixed noise and radius
+and omega_N>=N^(-A) with fixed A, the raw lower is still of order
+(log N)^(-2r). The filtered estimator gives a raw upper by using
+its projected physical probes at one allowed frequency. This also
+shows precisely where the logarithmic scale can change if resonance
+is approached faster than any polynomial.
+
+At the lowest Dirichlet eigenvalue the exact double pole vanishes
+for all these physical mean-zero *boundary* inputs. Let A_rot be
+averaging over SO(n) in B and on its boundary. The scalar equation,
+boundary restriction and uniqueness commute with A_rot. Thus
+A_rot z solves the same L_kappa homogeneous equation with boundary
+A_rot h=0, because the sphere is one rotation orbit and h has zero
+mean on that sphere. The strict Dirichlet gap gives A_rot z=0 in
+the ball. Equivalently z has zero angular mean separately on every
+concentric sphere. This follows from the original boundary mean
+condition and the PDE, and applies to every member of the original
+hard sequence. The ground eigenfunction is radial by simplicity
+and rotational invariance, so int z phi_1^2=0. The scaled actual product kernel
+t K_mu then consists precisely of the two regular-pole cross
+terms plus t times the regular product. These have uniform outgoing
+and control-row analytic bounds by the same argument. Consequently
+near that eigenvalue replace omega_N^(-2) by omega_N^(-1) in the
+displayed raw lower. This is a theorem about the actual operator
+and chosen physical mean-zero class, not merely a formal removal
+of a leading Laurent order.
+
+These lower statements preserve the original real product probe,
+mean, absolute independent Gaussian noise and pre-seed alternatives.
+They do not establish a rate uniform over unbounded near-resonance
+gain for unrestricted physical raw measurements. This supplementary
+quantitative extension awaits its own independent audit.

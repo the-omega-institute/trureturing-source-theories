@@ -1119,3 +1119,298 @@ The byte-preserved [five principal proof inputs](../calderon-nonzero-global-2026
 The contribution is repo-derived mathematical prose. It supplies the true fixed-frequency Volterra identity, common-radius finite-log germ, actual conditional trace and matching upper rates; it reuses the pinned physical model, signed leading coefficients, Cauchy and all-mode lemmas, and singleton lower bounds. No Lean or kernel verification or literature-priority certification is claimed. Every parameter, Sobolev budget and noise scale is fixed as quantified. Uniform approach to spectral resonance or $\gamma=0$, unknown-budget adaptation, dimension two, and finite-amplitude nonlinear stability or likelihoods are outside these theorems. The exact-volume realizations remain direction-dependent tangents and are not a uniform nonlinear statistical experiment.
 
 ## 追加锚（本行以下为增补区）
+
+## 25. One isolated eigenvalue in the original physical experiment
+
+This append extends the fixed-frequency result of [§§18–24 at revision `d6f9ea0`](https://github.com/the-omega-institute/trureturing-source-theories/blob/d6f9ea0b4a474c4a977aac2ed6147b643321a6ec/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#18-fixed-nonzero-frequency-global-cap-stability). It reuses the physical definitions and lower-bound constructions in [§§21–22 at revision `e313dc0`](https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#22-quantitative-logarithmic-obstruction-and-adaptive-gaussian-risk-for-cap-controls). References to the original Lemmas 22.1–22.3 and Theorems 22.5–22.6 below mean that pinned preceding volume; references to §§18–24 mean this volume at `d6f9ea0`. The frequency-uniform upper concerns a filtered operator; the original raw lower requires the explicitly quantified frequency gap.
+
+Keep $n\ge3$, $B=B_R^n$, $\Sigma=\partial B$, physical $dx,dS$, $\kappa=4\lambda_0/(n-2)$, and $\lambda_1(B)>\max\{\lambda_0,-\kappa,0\}$. The actual caps remain exactly
+
+$$
+D=\{R\omega:\omega_n>3/4\},\qquad
+N=\{R\omega:\omega_n<-3/4\},\qquad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\qquad A=\Sigma\setminus K.
+\tag{25.1}
+$$
+
+The original fixed cutoffs satisfy $\chi_D=1$ on $D$ and $\chi_N=1$ on $N$; no extra boundary weighting is introduced. The unknown is the real boundary control $h\in\mathcal H_r(M)=\{h\in C_c^\infty(K^\circ;\mathbb R):\int_\Sigma h\,dS=0,\ \|h\|_r\le M\}$, with the physical norm (18.2), and $z=E_\kappa h$. The operator and noise remain
+
+$$
+T_\mu h=\gamma(\mu)K_{\mu,z},\quad
+K_{\mu,z}(x,y)=\int_B zP_\mu(\cdot,x)P_\mu(\cdot,y)\,dx,\quad
+\gamma(\mu)=\frac{4(\lambda_0-\mu)}{n-2},\quad Y=L^2(D\times N,dS_xdS_y).
+\tag{25.2}
+$$
+
+These are the actual scalar derivative and, in its separately specified experiment, flux derivative at zero patch scale. Each Gaussian reading has mean $\langle T_{\mu_i}h,f_i\otimes g_i\rangle_Y$, real probes supported in the original $D,N$ with each physical $L^2$ norm at most one, and independent absolute $N(0,\sigma^2)$ noise. Frequencies and probes may be predictable functions of the preceding observations and a parameter-independent private seed.
+
+Fix one known Dirichlet eigenvalue $\Lambda$ and its entire real eigenspace $U_\Lambda$, of dimension $q$. Choose a closed complex disk $|\mu-\Lambda|\le t_0$ containing no other eigenvalue and avoiding $0,\lambda_0$. Shrink $t_0$ below as necessary, once only. Constants may depend on this disk, eigenspace, original geometry, $\lambda_0$ and indicated Sobolev order, but are independent of $|\mu-\Lambda|$, the unknown, bandwidth, observations and private seed. Risk constants may also depend on fixed $M,\sigma$. The real measurement frequency is known. There is no uniformity across different eigenvalues.
+
+**Lemma 25.1 (Exact physical pole and its signs).** Write $\mathsf A=-\Delta_D$, $\Pi$ for the physical $L^2(B)$ projection onto $U_\Lambda$, $t=\mu-\Lambda$, and $S_\mu=(\mathsf A-\mu)^{-1}(I-\Pi)$. For an orthonormal real basis $\phi_a$, set $\psi_a=\partial_\nu\phi_a$ with outward normal. Then
+
+$$
+(\mathsf A-\mu)^{-1}=-\Pi/t+S_\mu,\qquad
+P_\mu=P_{\rm res}/t+P_\mu^{\rm reg},\qquad
+P_{\rm res}(X,x)=\sum_{a=1}^q\phi_a(X)\psi_a(x).
+\tag{25.3}
+$$
+
+The reduced terms are holomorphic across $t=0$. In particular,
+
+$$
+P_\mu^{\rm reg}=-\partial_{\nu,x}S_\mu
+ =P_0+\mu S_\mu P_0+P_{\rm res}/\Lambda,\qquad
+(\mathsf A-\mu)P_\mu^{\rm reg}=P_{\rm res}\quad\text{in }B.
+\tag{25.4}
+$$
+
+*Proof.* The spectral resolvent identity gives its negative residue. Green's identity for boundary data $f$ gives $t\langle u_\mu,\phi_a\rangle=\int_\Sigma f\psi_a\,dS$, hence the positive Poisson residue. Since $\Pi P_0=-P_{\rm res}/\Lambda$, substitution into $P_\mu=P_0+\mu(\mathsf A-\mu)^{-1}P_0$ gives (25.4). Its last two terms have zero boundary trace; the full regular kernel retains the Poisson boundary identity and has zero trace only away from its source. The inward recovered trace $\alpha=\partial_{\rm in}z=-\partial_\nu z$ is distinct from the outward convention for $\psi_a$.
+
+## 26. Uniform regular kernels, observation continuation and the diagonal germ
+
+**Lemma 26.1 (Uniform reduced estimates on one disk).** The regular Poisson factors have the original two-order real source bounds with common constants,
+
+$$
+|P_\mu^{\rm reg}(X,x)|\le C d(X)|X-x|^{-n},\qquad
+|P_\mu^{\rm reg}-P_0|(X,x)\le C d(X)|X-x|^{2-n}.
+\tag{26.1}
+$$
+
+For $K_\mu^{\rm reg}(x,y)=\int_B zP_\mu^{\rm reg}(\cdot,x)P_\mu^{\rm reg}(\cdot,y)$, the separated observation bounds of §22 and exact common-disk germ of Theorem 21.1 hold uniformly through $\Lambda$, with the same signed leading coefficients (21.2).
+
+*Proof.* For fixed $T>0$, the reduced heat identity is
+
+$$
+S_\mu=\int_0^T e^{-s(\mathsf A-\mu)}(I-\Pi)\,ds
+       +S_\mu e^{-T(\mathsf A-\mu)}(I-\Pi).
+\tag{26.2}
+$$
+
+On the closed complex disk the finite-time heat kernel is bounded by $CG_0$ plus a smooth finite-rank kernel bounded by $Cd(X)d(Y)$. The last term is uniformly smooth up to the boundary, with zero trace in either variable: the nonresonant spectral denominators are separated from zero and the heat factor damps high modes exponentially. The ball inequality $G_0(X,Y)\ge c d(X)d(Y)$ absorbs these smooth terms. Thus $|S_\mu(X,Y)|\le CG_0(X,Y)$. Apply (25.4), the original Green–Poisson convolution bound and $P_{\rm res}=O(d)$ to get (26.1). This argument uses positivity of the harmonic Green kernel as a bound, without assuming positivity of the near-resonant resolvent.
+
+A second useful justification of the uniform $L^1$ operator bound keeps the projected source explicit. Set $H=(\mathsf A+a)^{-1}$ for fixed $a>0$ and choose an integer $p>n/4$. Its positive torsion integral bounds $H:L^1\to L^1$. The heat representation of $H^p$ and $\|e^{-s\mathsf A}\|_{1\to2}\le Cs^{-n/4}$ near zero give $H^p:L^1\to L^2$; the integrand is $O(s^{p-1-n/4})$. The exact finite geometric identity is
+
+$$
+S_\mu=\sum_{j=0}^{p-1}(\mu+a)^jH^{j+1}(I-\Pi)
+       +(\mu+a)^pS_\mu H^p(I-\Pi).
+\tag{26.3}
+$$
+
+The finite smooth projection is bounded on $L^1$. The last term factors uniformly through $L^2$, so (26.3), first on $L^1\cap L^2$ and then by density, bounds $S_\mu:L^1\to L^1$ including $\mu=\Lambda$.
+
+For real $x\in A$ put $f_x=zP_\mu^{\rm reg}(\cdot,x)$ and $v_x=S_\mu f_x$. Near $x$, $z=O(\|h\|_2d)$, so $|f_x|\le C\|h\|_2d^2/|X-x|^n$, an integrable majorant. Away from $x$ the original extension bound applies. Consequently $\|f_x\|_1+\|v_x\|_1\le C\|h\|_2$, and
+
+$$
+(\mathsf A-\mu)v_x=f_x-\Pi f_x,\quad v_x|_\Sigma=0,\qquad
+K_\mu^{\rm reg}(x,y)=-\partial_{\nu,y}v_x(y).
+\tag{26.4}
+$$
+
+On separated analytic collars the factors and the inhomogeneous term in (25.4) have uniform factorial bounds. Each coefficient of $\Pi f_x$ is bounded by $\|f_x\|_1\|\phi_a\|_\infty$. The inhomogeneous analytic Dirichlet estimate of the original Lemma 22.1 therefore supplies common observation polydisks with bound $C\|h\|_2$. Truncation at the real source, the $L^1$ estimate and local regularity justify the trace identity in (26.4). Symmetry gives the estimates in the other observation variable.
+
+For the diagonal germ use the exact radial construction of §§19–21. On this compact frequency disk choose one common exponential-growth bound for the Volterra coefficients and one high-degree cutoff with a strict growth margin. The same high-mode Laplace series then converges normally on a common angular domain and has no vanishing denominator. All resonant degrees are among finitely many low modes. Their radial Sturm–Liouville zeros are simple in $\mu$; subtracting (25.3) leaves bounded holomorphic low-mode corrections whose boundary trace relative to $P_0$ is zero. Analytic division by a boundary defining function is uniform on smaller fixed domains. The branch-safe endpoint domains in Lemma 20.1 and the two-scale majorants in Theorem 21.1 are unchanged. Thus, on one fixed disk,
+
+$$
+K_\mu^{\rm reg}(x,y_s)=s^{3-n}\sum_{j=0}^3G_{\mu,j}(s)(\log s)^j,
+\qquad \sup_{|s|<s_0}\sum_j|G_{\mu,j}(s)|\le C\|h\|_2.
+\tag{26.5}
+$$
+
+Its leading harmonic factor is unchanged: for $n\ge4$, $G_{\mu,0}(0)=c_n\alpha(x)$ and the other leading values vanish; for $n=3$, $G_{\mu,1}(0)=-\alpha(x)/(8\pi)$, $G_{\mu,2}(0)=G_{\mu,3}(0)=0$, while $G_{\mu,0}(0)$ is free. Normal convergence and the logarithmic cover supply this continuation, without rotating an unproved real-volume integral contour.
+
+## 27. Exact filtering and survival of the signed trace
+
+**Proposition 27.1 (Unknown-independent physical filters).** There are fixed bounded real projections $Q_D,Q_N$ on the original measured variables, and fixed recovery and observation rectangles $U\Subset D$, $N_0\Subset N$, such that
+
+$$
+\Psi_\mu=(Q_D\otimes Q_N)K_{\mu,z}
+        =(Q_D\otimes Q_N)K_\mu^{\rm reg},\qquad
+F_\mu h=\gamma(\mu)\Psi_\mu|_{U\times N_0}
+\tag{27.1}
+$$
+
+extend through $\mu=\Lambda$. Every pole-containing term is killed exactly, and for uniform $C,\theta>0$,
+
+$$
+\|\alpha\|_{L^\infty(U)}
+ \le C\|h\|_2^{1-\theta}\|F_\mu h\|_{L^2(U\times N_0)}^\theta.
+\tag{27.2}
+$$
+
+*Proof.* Choose $D_1\Subset D$ disjoint from $U$, and $N_1\Subset N$. The $\psi_a$ restricted to either patch are linearly independent: a combination of the eigenfunctions with both zero Dirichlet and zero Neumann data on an open patch vanishes by boundary uniqueness. Invert the physical Gram matrices to obtain fixed real duals $d_a,n_a$, supported in those patches, with $\int d_a\psi_b=\int n_a\psi_b=\delta_{ab}$. Define
+
+$$
+Q_D f=f-\sum_a\psi_a\int_D d_af\,dS,\qquad
+Q_N g=g-\sum_a\psi_a\int_N n_ag\,dS.
+\tag{27.3}
+$$
+
+They annihilate every $\psi_a$ and need not be orthogonal. Expansion of (25.3) in the two physical factors gives a double-pole term with a $\psi$ in each measured variable and two cross terms each with a $\psi$ in one variable. Equation (27.1) follows for every actual $h$, without estimating or subtracting any unknown-dependent coefficient.
+
+Expanding the right side of (27.1) adds to $K_\mu^{\rm reg}$ only terms of the form $-\psi_a(x)A_a(y)$, $-\psi_b(y)B_b(x)$ and $\psi_a(x)\psi_b(y)C_{ab}$, where $A_a$ integrates the regular kernel over $D_1$, $B_b$ over $N_1$, and $C_{ab}$ over $D_1\times N_1$, against the duals. Near $U\times U$ these terms are jointly holomorphic and bounded by $C\|h\|_2$, by separation and the fixed finite $L^1$ norms of the duals. In the geodesic germ they contribute an ordinary holomorphic $H(s)$. For $n\ge4$, $s^{n-3}H(s)$ has zero value at zero; for $n=3$ it changes only the free finite part. The signed leading trace coefficients in (26.5) survive.
+
+Choose $D_1$ to be a sufficiently small coordinate ball and fix a path from $N_0$ to a positive-separation point near a chosen $x_0\in U$, avoiding $K,D_1,x_0$. Such a path exists since $n-1\ge2$; one may fix the path first and place $D_1$ in a remaining part of $D$. Shrink $U$ so a common finite chain of analytic tubes stays separated for every real source in $U$. The path need not avoid $N_1$: integration there has already been performed and its moving-variable dependence is only through $\psi_b(y)$. All local diagonal loops remain separated from both integration patches.
+
+Use the measured norm on $U\times N_0$ directly. The uniform real derivative bounds give the initial $L^2$-to-sup power $1/n$ in product dimension $2(n-1)$, as in (22.1). The fixed interpolation and observation chain, then the base branch plus exactly three turns of §22, give four power-small values with Vandermonde determinant $12(2\pi i)^6$. Its bounded inverse and fixed propagation of the single-valued coefficients to zero recover (27.2). Division by $\gamma(\mu)$ costs a fixed constant because it stays bounded away from zero on the disk. No path, radius, exponent or dual depends on the data.
+
+## 28. Uniform upper reconstruction and actual finite probes
+
+**Theorem 28.1 (Upper through the isolated eigenvalue in the filtered model).** For every fixed $r>0$, all $h\in\mathcal H_r(M)$, and $0<\delta_f=\|F_\mu h\|_2\le M$,
+
+$$
+\|h\|_2\le C_r M[\log(eM/\delta_f)]^{-r}.
+\tag{28.1}
+$$
+
+The constants are uniform on the fixed real frequency interval including the filtered value at $\Lambda$. Zero filtered data imply $h=0$. The supported mean-zero $L^2$ closure and the closed physical $H^r$ class obey the same estimate, with actual difference budget at most $2M$. Bounded filtering gives a uniform deterministic upper for the original raw full-kernel data at every nonresonant frequency in the interval. At fixed $r,M,\sigma>0$, original finite physical probes attain the uniform squared-risk upper $C_{r,M,\sigma}(\log N)^{-2r}$ for $N$ readings at any one such known nonresonant frequency.
+
+*Proof.* The pinned Cauchy crossing, fixed three-ball chains and all-degree radial estimate in §§6–7, Lemma 9.3 and §23 use only $L_\kappa z=0$. They are independent of the observation frequency. Applied to (27.2), they give $\|\Pi_{\le k}h\|_2\le Ce^{C'k}\|h\|_2^{1-\theta}\delta_f^\theta$. Combine with the exact spectral tail in §23 and choose $k$ a sufficiently small positive multiple of $\log(eM/\delta_f)$, using $k\ge1$ and the trivial bound for bounded ratios. The same supported mean-zero $L^2$ density argument applies; the regular row bounds below give continuity. For a noisy full raw kernel, restriction after $Q_D\otimes Q_N$ multiplies its error by at most a fixed constant, so residual fitting gives the original-data upper with (28.1).
+
+The Gaussian implementation preserves the original absolute noise model. The real transposes are
+
+$$
+Q_D^*f=f-\sum_a d_a\int_D\psi_af\,dS,\qquad
+Q_N^*g=g-\sum_a n_a\int_N\psi_ag\,dS.
+\tag{28.2}
+$$
+
+They stay supported in the original caps. Let $B_D=\max(1,\|Q_D^*\|)$ and $B_N=\max(1,\|Q_N^*\|)$. Extend the real orthonormal physical polynomial bases on $U,N_0$ by zero. Query $(Q_D^*f_i)/B_D$ and $(Q_N^*g_j)/B_N$, each with norm at most one. Multiplying the reading by $B_DB_N$ gives exactly the corresponding coefficient of $F_\mu h$, with variance $(B_DB_N)^2\sigma^2$. Cancellation occurs in each physical mean before noise is added; no divergent noisy term is measured separately.
+
+Uniform separate analyticity gives a product-polynomial projection $\mathcal P_k$ with dimension $p_k=O(k^{2n-2})$ and tail $\|(I-\mathcal P_k)F_\mu h\|_2\le CM e^{-ck}$. With $\lfloor N/p_k\rfloor$ repeats per coefficient, the averaged noise satisfies $\mathbb E\|\xi_k\|_2^2\le C\sigma^2p_k^2/N$ when feasible. Use the projected measurable fit: in a countable dense sequence of the compact closed supported mean-zero radius-$M$ class, take the first residual within $N^{-1}$ of the countable infimum. Continuity supplies existence and the countable construction supplies measurability. Both approximation tails are retained:
+
+$$
+\|F_\mu(\widehat h-h)\|_2
+ \le 2\|\xi_k\|_2+N^{-1}+2CM e^{-ck}.
+\tag{28.3}
+$$
+
+For $k=\lceil C_0\log N\rceil$ with fixed sufficiently large $C_0$, its expected square is $O(N^{-1}\operatorname{polylog}N)$ uniformly in $\mu$. Apply (28.1) at difference budget $2M$ on the event that (28.3) is at most $MN^{-1/4}$; on the complement use Markov and loss at most $4M^2$. This proves the asserted squared-risk upper. A zero estimate handles the common finite infeasibility range. The regular filtered model has the same proof at $\Lambda$; that extension does not define an unrestricted resonant raw Dirichlet experiment.
+
+## 29. Uniform control rows and exact finite hard-space constraints
+
+**Lemma 29.1 (Common analytic rows and constrained smooth alternatives).** For every fixed $r>0$ there is one real sequence $h_k\in C_c^\infty(K^\circ)$, chosen before all probes, frequencies, histories and private seeds, such that
+
+$$
+\int_\Sigma h_k\,dS=0,\qquad \|h_k\|_r\le1,\qquad
+\|h_k\|_2=b_r k^{-r},\qquad
+L_{ab}(h_k)=0\quad(1\le a\le b\le q),
+\tag{29.1}
+$$
+
+where $L_{ab}(h)=\int_B(E_\kappa h)\phi_a\phi_b\,dx$. Uniformly through $\Lambda$, the regular-product and the two residue–regular cross kernels applied to $h_k$ have $Y$ norm at most $Ce^{-ck}$. The full filtered kernel $\widetilde F_\mu h=\gamma(\mu)(Q_D\otimes Q_N)K_\mu^{\rm reg}[h]$ on $D\times N$ has the same bound.
+
+*Proof.* Work on a fixed sufficiently small closed coordinate cube inside $K^\circ$, separated from the whole original measured caps. For the product of two regular factors, (26.1) gives a uniform $L^1(B)$ bound: near either measured source the other factor vanishes linearly. On the control collar both factors have common analytic bounds and zero off-source Dirichlet data, with the analytic inhomogeneity in (25.4) retained. A cross product replaces one factor by a smooth zero-Dirichlet eigenfunction and improves the source integrability. The original Lemma 22.2 applies to each family using the fixed inverse $L_{\kappa,D}^{-1}$, its positive Green/torsion bound, and the inhomogeneous analytic estimate of original Lemma 22.1. Their physical control rows are $-\partial_\nu L_{\kappa,D}^{-1}$ of these products. They have common factorial bounds and degree-less-than-$k$ Taylor remainders $Ce^{-ck}$ on one smaller cube, uniformly for all real frequencies and $(x,y)\in\overline D\times\overline N$. The same statement holds for the scaled product $(tP_\mu)^2$, although the cross-product estimate will be sharper.
+
+Use the original disjoint real bump span $\mathcal B_k$ on that cube, with dimension $(Lk)^{n-1}$. Impose the physical coordinate moments $\int h\theta^\alpha\,dS=0$, $|\alpha|<k$, and all $q(q+1)/2$ exact functionals $L_{ab}$. Choose the fixed grid factor $L$ sufficiently large that
+
+$$
+(Lk)^{n-1}>\binom{k+n-2}{n-1}+q(q+1)/2\qquad(k\ge1).
+\tag{29.2}
+$$
+
+The common kernel contains a nonzero real vector. Normalize it to physical $L^2$ norm one. The constant moment gives exact boundary mean zero, including chart density. The original integer Sobolev estimate holds for every coefficient vector in the bump span, so restriction to this subspace preserves it. Interpolation gives the same $C_rk^r$ bound for every real $r>0$. Rescaling by $(C_rk^r)^{-1}$ proves (29.1), with a fixed changed $b_r>0$ if necessary. Pairing the common moment constraints with each row's Taylor polynomial leaves only its exponential remainder. Bounded filtering and bounded $\gamma$ preserve that estimate.
+
+Choose these representatives once from the common kernels, using only the known geometry, eigenspace and index. This constructs a common sequence inside the original hard spaces; it does not assert that an arbitrary previously chosen representative already satisfied $L_{ab}=0$. Smoothness, support and exact mean zero preserve the original Proposition 22.4 exact-volume tangent realization, whose amplitude remains direction-dependent.
+
+## 30. Matching lower bounds in the filtered-information experiment
+
+**Theorem 30.1 (Uniform filtered minimax exponents).** The full filtered kernel $\widetilde F_\mu$ has adversarial physical $L^2$ minimax error of order $M[\log(CM/\delta)]^{-r}$ as $\delta/M\to0$, uniformly for real $|\mu-\Lambda|\le t_0$. For fixed $r,M,\sigma>0$, its finite product-reading experiment has optimal squared risk of order $(\log N)^{-2r}$ uniformly on this interval, even with predictable frequencies and private randomization. The reading convention is the actual bounded transposed-probe implementation (28.2), with unscaled noise variance $\sigma^2$ before the fixed rescaling. This theorem restricts information to the filtered kernel.
+
+*Proof.* Use the same alternatives $0,Mh_k$ from Lemma 29.1. Their full filtered separation is at most $CM e^{-ck}$ uniformly on the interval. The common-midpoint and randomized squared-loss proofs of original Theorem 22.5 give the deterministic lower and its squared version. The conditional Gaussian chain of original Theorem 22.6 applies to any unit product probes in the filtered coordinates, implemented by their fixed bounded transposes and the constants $B_D,B_N$; the physical mean separation is at most $CM e^{-ck}$, and the actual noise is still $N(0,\sigma^2)$. Choose $k$ of order $\log(CM\sqrt N/\sigma)$ before the private seed. This gives the lower $c_rM^2k^{-2r}$. The upper in Theorem 28.1 uses the same admissible physical probes and noise, and needs only the smaller rectangle restriction of this full filtered kernel. A lower for this restricted-information experiment does not imply a lower for arbitrary original raw readings. At $\Lambda$ the experiment means the regular filtered extension.
+
+## 31. Original raw frequency-gap lower with amplification exponent one
+
+**Theorem 31.1 (Quantitative lower for arbitrary predictable raw strategies).** Let $J_N$ be any known nonempty subset of the fixed real isolated punctured interval, with $|\mu-\Lambda|\ge\omega_N>0$ for every $\mu\in J_N$. In the original raw experiment (25.2), allow all normalized real cap probes and all predictable choices of frequencies in $J_N$. There are fixed $C_1,c,c_r>0$ such that
+
+$$
+k_N=\max\!\left\{1,\left\lceil c^{-1}\log\!\left(
+ \frac{C_1M\omega_N^{-1}\sqrt N}{\sigma}\right)\right\rceil\right\},
+\qquad
+\inf_{\text{strategies},\widehat h}\sup_{h\in\mathcal H_r(M)}
+ \mathbb E_h\|\widehat h-h\|_2^2\ge c_rM^2k_N^{-2r}.
+\tag{31.1}
+$$
+
+The amplification factor inside the logarithm has exponent one. The constants are independent of $J_N,\omega_N,N,M,\sigma$ with $r$ fixed and the physical parameters fixed as above.
+
+*Proof.* The exact double-pole coefficient is
+
+$$
+K_{{\rm res},{\rm res}}[h](x,y)
+ =\sum_{a,b}\psi_a(x)\psi_b(y)L_{ab}(h).
+\tag{31.2}
+$$
+
+For the sequence (29.1) this vanishes identically. Its actual unscaled raw data are exactly
+
+$$
+\begin{aligned}
+K_\mu[h_k]&=t^{-1}\bigl(K_{{\rm res},{\rm reg},\mu}[h_k]
+                   +K_{{\rm reg},{\rm res},\mu}[h_k]\bigr)
+                   +K_{{\rm reg},{\rm reg},\mu}[h_k],\\
+\|T_\mu h_k\|_Y&\le C|t|^{-1}e^{-ck},\qquad 0<|t|\le t_0.
+\end{aligned}
+\tag{31.3}
+$$
+
+The regular term is absorbed by a fixed constant depending on $t_0$. The physical multiplier is retained. Without the finite constraints the scaled-product row argument would give $|t|^{-2}$; (31.2) eliminates that entire channel exactly, including multiple eigenspaces.
+
+Choose $0,Mh_{k_N}$ before the strategy seed or any history. At each common transcript argument, a predictable strategy selects the same frequency and probes in the two conditional densities. Equation (31.3) bounds their conditional mean difference by $CM\omega_N^{-1}e^{-ck_N}$. Including the seed with its identical parameter-independent law, the exact Gaussian entropy chain gives
+
+$$
+D_{\rm KL}(P_{Mh_{k_N}}\|P_0)
+ \le\frac{NC^2M^2\omega_N^{-2}e^{-2ck_N}}{2\sigma^2}
+ \le\frac18
+\tag{31.4}
+$$
+
+for sufficiently large fixed $C_1$, also when the maximum in (31.1) selects one. Pinsker and the original nearest-alternative testing argument give (31.1) using $\|Mh_{k_N}\|_2=b_rMk_N^{-r}$. Equality of the random history laws is not assumed. The alternatives depend on the known experiment sizes and gap, and are common to every admissible strategy; no post-seed nullspace is selected. The scaled kernels are proof devices and do not rescale the actual Gaussian noise.
+
+**Corollary 31.2 (Original deterministic gap modulus).** For any nonempty allowed frequency set $J$ with $0<\omega\le|\mu-\Lambda|\le t_0$, give the full raw kernels the norm $\sup_{\mu\in J}\|\cdot\|_Y$. At adversarial tolerance $\delta>0$, the minimax physical $L^2$ error is at least $c_rMk_\delta^{-r}$, where
+
+$$
+k_\delta=\max\!\left\{1,\left\lceil c^{-1}\log\!\left(
+             \frac{C_1M}{\omega\delta}\right)\right\rceil\right\}.
+\tag{31.5}
+$$
+
+Randomized expected squared loss is at least $c_rM^2k_\delta^{-2r}$.
+
+*Proof.* Equation (31.3) makes the data of $0,Mh_{k_\delta}$ uniformly within $2\delta$ after enlarging $C_1$. Their common midpoint is an admissible report for both truths. The triangle inequality and the identical-report squared-loss argument of original Theorem 22.5 give the claims, even if the reconstruction uses the whole allowed frequency family.
+
+## 32. Ground-mode identity and matching original raw polynomial-gap rates
+
+**Proposition 32.1 (Ground double pole vanishes for every actual mean-zero control).** If $\Lambda=\lambda_1(B)$, then $\int_B(E_\kappa h)\phi_1^2\,dx=0$ for every actual smooth boundary control with $\int_\Sigma h\,dS=0$. Thus the raw double pole vanishes on the entire physical mean-zero class, without the additional hard-space constraints.
+
+*Proof.* Let $\mathcal R$ be Haar averaging over $SO(n)$ in the ball and on its boundary. Rotation invariance of $L_\kappa$, the ball and boundary restriction gives $L_\kappa(\mathcal Rz)=0$ and boundary trace $\mathcal Rh=0$, since the sphere is one rotation orbit. The strict gap $\lambda_1+\kappa>0$ gives Dirichlet uniqueness, hence $\mathcal Rz=0$ throughout the ball. In particular the angular mean of $z$ vanishes separately on every concentric sphere. Simplicity and rotational invariance make the positive ground eigenfunction radial, so
+
+$$
+\int_B z\phi_1^2\,dx=\int_B(\mathcal Rz)\phi_1^2\,dx=0.
+\tag{32.1}
+$$
+
+This uses the actual boundary mean and its homogeneous PDE extension; a global volume mean alone would not establish (32.1). Averaging is an auxiliary identity and is not required to preserve the support cap. At higher eigenvalues Lemma 29.1 kills the finite channel only on the chosen hard sequence.
+
+**Corollary 32.2 (Matching raw rates for polynomial separation).** Fix $r,M,\sigma>0$ and $A_0\ge0$. For any nonempty allowed menus as in Theorem 31.1 with $\omega_N\ge N^{-A_0}$, the optimal original raw squared risk satisfies, for sufficiently large $N$,
+
+$$
+c_{r,M,\sigma,A_0}(\log N)^{-2r}
+ \le\inf_{\text{strategies},\widehat h}\sup_{h\in\mathcal H_r(M)}
+       \mathbb E_h\|\widehat h-h\|_2^2
+ \le C_{r,M,\sigma}(\log N)^{-2r}.
+\tag{32.2}
+$$
+
+For deterministic tolerance $\delta/M\to0$, the analogous condition $\omega\ge c_0(\delta/M)^{A_0}$ gives matching original raw $L^2$ error of order $M[\log(CM/\delta)]^{-r}$ and squared randomized order.
+
+*Proof.* The gap condition in (31.1) gives $k_N\le C_{M,\sigma,A_0}\log N$ and therefore its displayed lower. Choose one permitted known frequency and use the transposed physical probes of Theorem 28.1 for the upper; their constants are independent of that choice and gap. The full original raw lower permits every such strategy and every other predictable raw probe. The deterministic comparison follows in the same way from (31.5) and bounded filtering of a raw report. Both sides retain exactly the original truth class, measures, caps, multiplier and absolute noise, with hard truths confined to a smaller cube only for the lower proof.
+
+For faster gap shrinkage (31.1) and (31.5) remain quantitative lower bounds, but do not establish a matching rate independent of the gap. A gap-free uniform raw rate for unrestricted arbitrarily close approach to $\Lambda$ remains outstanding; the remaining single-pole information cannot be discarded in that experiment. No unrestricted raw Dirichlet measurement is defined here exactly at resonance.
+
+## 33. Sources, independent scope and remaining boundary
+
+The [three byte-preserved proof inputs and their hashes](../calderon-isolated-resonance-20261204/input-manifest.json) supply this append. The [upper audit](../calderon-isolated-resonance-20261204/upper-review/audit.txt) and [terminal result](../calderon-isolated-resonance-20261204/upper-review/result.json) approve the uniform physical filtered upper. The [lower audit](../calderon-isolated-resonance-20261204/lower-review/audit.txt) and [terminal result](../calderon-isolated-resonance-20261204/lower-review/result.json) approve the supplements, including the finite exact constraints, amplification exponent one, and the rotation-plus-Dirichlet-uniqueness resolution of ground-mode cancellation. The inputs' earlier review-pending sentences describe their drafting time; these linked terminal reviews give the subsequent verdicts. The lower supplement sharpens the earlier unconstrained $\omega^{-2}$ bound to $\omega^{-1}$. Neither audit is represented as proving the unrestricted gap-free raw rate.
+
+This is repo-derived mathematical prose using the pinned original physical model, analytic elliptic inputs, Cauchy transfer, bump spaces and conditional likelihood argument. It claims no new Lean or kernel certification and no literature-priority determination. The original exact-volume constructions remain direction-dependent tangents. Unknown frequency, uniformity across eigenspaces or changing geometry, unknown-budget adaptation, dimension two, vanishing physical multiplier, finite-amplitude nonlinear stability and nonlinear likelihoods are outside the claims. All preceding manuscript bytes and atom identities are retained; this append supplies the newly quantified resonance statements without changing the historical fixed-frequency scope of §§18–24.
+
+## 追加锚（本行以下为增补区）
