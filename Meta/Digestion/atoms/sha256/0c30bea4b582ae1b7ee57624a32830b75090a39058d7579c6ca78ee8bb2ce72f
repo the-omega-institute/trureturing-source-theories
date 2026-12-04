@@ -1,0 +1,9 @@
+## 52. Dimension-six zero-case endpoint expansion
+
+Use unit-radius notation as in §§46–48; rescaling $B_R$ replaces the eigenvalue by $R^2\Lambda>0$ and changes only fixed constants. Keep a harmonic block of degree $L$, its actual radial eigenfunction $F_L$, $c=-F_L'(1)\ne0$ (boundary ODE uniqueness), $a=L+2$, $x=-\log\rho$, and $w(x)=e^{-2x}F_L(e^{-x})$. For $j\in\{-L,-L+2,\ldots,L\}$ set $D=2s+j$. The harmonic incoming factor at $\kappa=0$ is exactly one. In the notation of §46,
+
+$$
+I_j(s)=\int_0^\infty e^{-Dx}w(x)q(x)\,dx,\qquad
+q(x)=\frac{U_{s+j}(\Lambda,e^{-x})}{U_{s+j}(\Lambda,1)}.
+$$
+

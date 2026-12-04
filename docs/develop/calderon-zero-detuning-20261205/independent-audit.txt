@@ -1,0 +1,96 @@
+VERDICT: PASS for the stated physical linearized, unrestricted-frequency
+minimax experiment. The zero-first-parameter supplement closes kappa=0,
+including n=6 at every isolated radial resonance and angular multiplicity.
+The supported angular selector, one-frequency physical upper, and adaptive
+sphere-prior lower continue to apply. No negative-order normalization at
+zero kappa is needed. This is a mathematical audit, not a claim about a
+nonlinear experiment or a model with a prescribed minimum frequency gap.
+
+Independent radial recomputation (unit-radius notation).
+In n=6 set m=L+2, c=-F_L'(1), x=-log rho and
+w=e^(-2x)F_L(e^(-x)). The radial equation gives
+ w''=(m^2-Lambda e^(-2x))w,
+ (w,w',w'',w''',w'''')(0)
+   =(0,c,0,(m^2-Lambda)c,4Lambda c).
+Boundary ODE uniqueness gives c!=0, including for excited radial modes.
+At kappa=0, U_s(0,rho)/U_s(0,1)=1 exactly. For D=2s+j,
+ I_j(s)=integral_0^infinity e^(-Dx) w(x)q(x) dx,
+ q=U_(s+j)(Lambda,e^(-x))/U_(s+j)(Lambda,1).
+The first two terms of its unnormalized series are
+ -Lambda e^(-2x)/(2(D+j+2))
+ +Lambda^2 e^(-4x)/(8(D+j+2)(D+j+4)).
+Differentiation at zero and division by the boundary value give
+ q(0)=1,
+ q'(0)=Lambda/D-(j+2)Lambda/D^2+O(|D|^-3),
+ q''(0)=-2Lambda/D+O(|D|^-2),
+ q'''(0)=O(|D|^-1).
+In q', the quadratic-series derivative -Lambda^2/(2D^2)
+cancels the normalization contribution +Lambda^2/(2D^2).
+
+Writing f=wq, the endpoint terms needed in six integrations by parts are
+ f(0)=0, f'(0)=c,
+ f''(0)=2cLambda/D-2(j+2)cLambda/D^2+O(|D|^-3),
+ f'''(0)=(m^2-Lambda)c-6cLambda/D+O(|D|^-2),
+ f''''(0)=4Lambda c+O(|D|^-1), f'''''(0)=O(1).
+Consequently
+ I_j(s)=c/D^2+(m^2+Lambda)c/D^4
+          -(6+2j)Lambda c/D^5+O(|D|^-6).
+In particular the D^-3 coefficient vanishes. The D^-5 contributions
+are respectively -2(j+2), -6 and +4 times Lambda c.
+
+The error is justified on s=iu, |u| large: each fixed x derivative
+through order six of a radial-series term is bounded by a constant
+times a^6 (Lambda/4)^a/(a! |u|^a), and the boundary denominator is
+1+O(|u|^-1). Also w and its derivatives decay as e^(-(L+2)x).
+For negative j the integration-by-parts remainder uses the weighted
+L1 bound with |e^(-Dx)|=e^(-jx); it is uniform because L+2+j>=2.
+All endpoint terms at infinity vanish. Thus this calculation also
+applies to the reflected branch, not merely the positive shift.
+
+Reflection sends (s,j,D) to (-s,-j,-D), leaving m fixed. Hence
+ I_j(s)-I_-j(-s)=-12Lambda c/D^5+O(|D|^-6).
+Since Lambda>0, this is nonzero for sufficiently large |u|.
+
+Angular and statistical checks.
+The local differential contractions in higher-raw/dimension-six.txt
+do not use kappa!=0. Their polynomials Q_k kill precisely the unwanted
+branch pairs. For even L, the retained j=0 prefactor is nonzero and
+even. For odd L, write the retained terms as X_+, X_-. Evenness of
+both X_++X_- and the companion 2s(X_+-X_-) forces
+X_+(s)=X_-(-s). The reflected rational prefactors coincide, forcing
+I_1(s)=I_-1(-s), contradicted above. Finite exterior corrections
+remain finite harmonic sums even after the fixed differential
+operators. The supported-distribution transform bound and late-sample
+uniqueness therefore apply without any new regularity assumption on h.
+At zero kappa the radial quotient has the required meromorphic
+continuation directly; the old nonzero D_(-kappa)(-p) step is bypassed.
+For n!=6 the existing (n-6)c odd coefficient is already independent
+of kappa, and the same endpoint estimates remain valid at zero.
+
+In one-sided-residue-probes.txt, P_D tensor Q_O annihilates the
+double residue and the outgoing-psi mixed term exactly. If B_1 h=0,
+the physical Gram duals and exterior analyticity supply supported
+corrected components, with no skew condition required. The selector
+just checked proves injectivity. At kappa=0 the harmonic extension,
+Dirichlet inverse, trace estimates and regular Laurent bounds remain
+bounded; gamma(mu)=-4mu/(n-2) stays bounded away from zero near the
+positive Lambda. Cutoff division followed by normalization still
+gives real unit-L2 physical probes. Each coordinate approximation
+uses at most d products, d the fixed eigenspace dimension. For every
+finite list, one deterministic common nonzero detuning controls both
+the O(|t|) residue bias and the noise scaled by t, including all finite
+estimator weights. With p of order N coordinates for N readings this
+gives squared risk O(M^2 N^(-2r/(n-1))).
+
+The ground-raw/proof.txt sphere-prior lower uses only linearity of
+each actual reading and a d_0>2N dimensional supported mean-zero bump
+space with Sobolev scaling N^(r/(n-1)). Its noiseless adaptive oracle
+dominates every noisy predictable frequency strategy, regardless of
+gain. The residual Bayes risk is R_N^2(d_0-N)/d_0 with
+R_N comparable to M N^(-r/(n-1)). Thus the matching lower survives
+unchanged at kappa=0 and at higher resonances.
+
+Scope of work: supplied proof sources and their cited supporting
+arguments only; no other review outputs read. No Git, Lean, network
+operations, external writes, or edits to supplied proofs. This audit
+is the only artifact created; no worktree or temporary material.

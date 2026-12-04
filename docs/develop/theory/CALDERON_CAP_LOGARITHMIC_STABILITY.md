@@ -2071,3 +2071,122 @@ The subsequent [Pro analysis](../calderon-arbitrary-raw-20261204/pro-analysis.tx
 This is repo-derived mathematical prose. No Lean declarations, kernel certification or literature-priority certification are claimed. The fixed admissible nonzero first frequency, physical cap measures, original cutoffs, smooth pre-seed truth class, normalized real product rule and fixed absolute noise are retained. There are no measurements at the eigenvalue itself. Quantitative sufficient or necessary detuning versus sample size, restrictions from finite frequency precision, and a uniform finite-amplitude nonlinear likelihood remain open. The exact-volume realizations remain direction-dependent tangents. Historical scope statements in previous appends retain their original time reference; this append extends the ground-only raw theorem without modifying its bytes or duplicating its sampling and prior lemmas.
 
 ## 追加锚（本行以下为增补区）
+
+## 51. Zero first parameter in the same physical raw experiment
+
+This append extends Theorem 44.1 of [Theory #412, §§44–50](https://github.com/the-omega-institute/trureturing-source-theories/blob/d8867320a92151da3844a3634298850af9fa5275/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#44-every-fixed-isolated-resonance-with-one-common-raw-frequency) to $\lambda_0=0$, and supplies a necessary detuning for its sharp rate. It preserves the full earlier theorem for nonzero admissible $\lambda_0$ by reuse. The physical geometry, measures, caps, cutoffs, smooth supported mean-zero class $\mathcal H_r(M)$, scalar or separately specified zero-patch-scale flux convention, and actual linearized operator are exactly those of §44 and §§25–29. Set $\kappa=4\lambda_0/(n-2)=0$, so $E_0h$ is the harmonic extension. The original strict admissibility becomes $\lambda_1(B)>0$, which holds. Fix $n\ge3$, $r,M,\sigma>0$ and one positive isolated Dirichlet eigenvalue $\Lambda$ with its entire finite-dimensional eigenspace, including mixed angular multiplicity and every radial index. Choose the fixed isolated disk avoiding $0=\lambda_0$ and query only its nonresonant real frequencies. Constants depend on this fixed instance; no uniformity over varying eigenvalues is asserted.
+
+The actual readings remain
+
+$$
+Y_i=\langle T_{\mu_i}h,f_i\otimes g_i\rangle_{L^2(D\times N,dS_xdS_y)}+\sigma\xi_i,
+\quad T_\mu=\frac{-4\mu}{n-2}K_\mu,\quad \xi_i\stackrel{\rm iid}{\sim}N(0,1).
+$$
+
+The products are real and normalized in the original physical cap $L^2$ measures (unit norm for nonzero factors, with norm at most one allowed). The fixed absolute Gaussian noise precedes all estimator rescaling. Lower bounds allow arbitrary measurable predictable probes and frequencies and a parameter-independent private seed, with the unknown fixed before that seed; at most $m$ queries can be padded. The raw operator is never queried at $\Lambda$.
+
+**Theorem 51.1 (Sharp raw rate including zero first parameter).** Under the hypotheses above at $\lambda_0=0$, and also under the original nonzero admissibility of Theorem 44.1, for all sufficiently large $m$ the original squared physical $L^2$ minimax risk satisfies
+
+$$
+cM^2m^{-2r/(n-1)}\le
+\inf_{\mathcal S,\widehat h}\sup_{h\in\mathcal H_r(M)}
+\mathbb E_h\|\widehat h-h\|_{L^2(\Sigma,dS)}^2
+\le CM^2m^{-2r/(n-1)}.
+\tag{51.1}
+$$
+
+One deterministic common frequency $\mu_m\ne\Lambda$ for all readings at sample size $m$, selected before outcomes and seed, attains the upper with actual real normalized product probes. The lower allows the full predictable strategies just specified. Frequencies may approach $\Lambda$ arbitrarily closely but remain nonresonant.
+
+*Proof.* For nonzero $\lambda_0$ reuse Theorem 44.1 in full. At zero, the Laurent expansion, physical Gram duals, exterior correction and one-sided mixed filter of Lemmas 45.1–45.2 remain valid: the harmonic extension, Dirichlet inverse, trace maps and regular Laurent bounds are bounded, and $\gamma(\mu)=-4\mu/(n-2)$ is bounded away from zero on the fixed interval near positive $\Lambda$. The angular differential contractions of Lemma 47.2 are independent of $\kappa\ne0$. Lemma 46.2 for $n\ne6$ has nonzero odd coefficient $(n-6)c/(2s)^3$, independent of $\kappa$; its endpoint estimates apply unchanged at zero. Lemma 52.1 below supplies the missing dimension-six reflection defect without the nonzero negative-order normalization used in §48. Thus Lemmas 47.1–47.2 give injectivity of $B_1$ in every dimension. The physical realization and all finite-coordinate risk estimates of Lemma 49.1 now apply verbatim. In particular cutoff division and normalization retain actual probes; at most $\dim U_\Lambda$ products per fitted coordinate suffice, and one deterministic common nonzero $t_m$ controls all finite approximation weights, the $O(|t_m|)$ bias and the $t_m\sigma$ rescaled noise simultaneously. Choosing the harmonic cutoff of order $m^{1/(n-1)}$ gives the upper.
+
+For the lower reuse [Theory #411, Lemma 42.1 and Theorem 42.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#42-pre-seed-lower-against-arbitrary-adaptive-raw-gain), as applied in §49. The supported smooth mean-zero bump space and its Sobolev inverse bound do not use $\lambda_0\ne0$. Every actual reading is a real linear functional there plus absolute Gaussian noise. The exact adaptive linear oracle simulates the noisy history, including predictable frequencies and the independent seed, regardless of finite gain. Its sphere-prior residual risk gives precisely the lower in (51.1). This retains the original truth class and fixes the prior before the seed.
+
+## 52. Dimension-six zero-case endpoint expansion
+
+Use unit-radius notation as in §§46–48; rescaling $B_R$ replaces the eigenvalue by $R^2\Lambda>0$ and changes only fixed constants. Keep a harmonic block of degree $L$, its actual radial eigenfunction $F_L$, $c=-F_L'(1)\ne0$ (boundary ODE uniqueness), $a=L+2$, $x=-\log\rho$, and $w(x)=e^{-2x}F_L(e^{-x})$. For $j\in\{-L,-L+2,\ldots,L\}$ set $D=2s+j$. The harmonic incoming factor at $\kappa=0$ is exactly one. In the notation of §46,
+
+$$
+I_j(s)=\int_0^\infty e^{-Dx}w(x)q(x)\,dx,\qquad
+q(x)=\frac{U_{s+j}(\Lambda,e^{-x})}{U_{s+j}(\Lambda,1)}.
+$$
+
+**Lemma 52.1 (Zero-case reflection defect through order five).** On $s=iu$ as $|u|\to\infty$,
+
+$$
+\begin{aligned}
+I_j(s)&=\frac{c}{D^2}+\frac{(a^2+\Lambda)c}{D^4}
+ -\frac{(6+2j)\Lambda c}{D^5}+O(|D|^{-6}),\\
+I_j(s)-I_{-j}(-s)&=-\frac{12\Lambda c}{D^5}+O(|D|^{-6}).
+\end{aligned}
+\tag{52.1}
+$$
+
+There is no $D^{-3}$ term. In particular the retained $j=0$ branch for even $L$, or pair $j=1,-1$ for odd $L$, has a nonzero reflected defect at every radial index.
+
+*Proof.* The radial ODE gives $w''=(a^2-\Lambda e^{-2x})w$, hence
+
+$$
+(w,w',w'',w''',w'''')(0)=(0,c,0,(a^2-\Lambda)c,4\Lambda c).
+$$
+
+The first two nonconstant unnormalized outgoing radial-series terms are
+
+$$
+-\frac{\Lambda e^{-2x}}{2(D+j+2)}
++\frac{\Lambda^2e^{-4x}}{8(D+j+2)(D+j+4)}.
+$$
+
+Terms of order three and higher, in each fixed $x$ derivative through order six, are $O(|D|^{-3})$. Division by the boundary value yields
+
+$$
+q(0)=1,\quad q'(0)=\frac{\Lambda}{D}-\frac{(j+2)\Lambda}{D^2}+O(|D|^{-3}),
+\quad q''(0)=-\frac{2\Lambda}{D}+O(|D|^{-2}),\quad q'''(0)=O(|D|^{-1}).
+$$
+
+In $q'$, the apparent quadratic term $-\Lambda^2/(2D^2)$ cancels the inverse-normalization contribution $+\Lambda^2/(2D^2)$. For $f=wq$ the endpoint derivatives are
+
+$$
+\begin{aligned}
+f(0)&=0,& f'(0)&=c,\\
+f''(0)&=2c\Lambda/D-2(j+2)c\Lambda/D^2+O(|D|^{-3}),\\
+f'''(0)&=(a^2-\Lambda)c-6c\Lambda/D+O(|D|^{-2}),\\
+f''''(0)&=4\Lambda c+O(|D|^{-1}),& f'''''(0)&=O(1).
+\end{aligned}
+$$
+
+Six integrations by parts give the first expansion. The contributions to $D^{-5}$ are $-2(j+2)$, $-6$, and $+4$ times $\Lambda c$. For rigor on the imaginary axis, each differentiated radial-series term of index $b\ge1$ is bounded by a fixed constant times $b^6(\Lambda/4)^b/(b!|u|^b)$, and the boundary denominator is $1+O(|u|^{-1})$. The derivatives of $w$ decay as $e^{-(L+2)x}$. Thus the sixth-derivative remainder has a uniform weighted $L^1$ bound, including negative $j$: $|e^{-Dx}|=e^{-jx}$ and $L+2+j\ge2$. All infinity endpoint terms vanish. The fifth endpoint term and integrated sixth derivative contribute $O(|D|^{-6})$.
+
+Reflection sends $(s,j,D)$ to $(-s,-j,-D)$, with $a$ fixed. The even terms cancel and the two order-five coefficients sum to $-12\Lambda c$, proving (52.1). The normalized quotient has meromorphic continuation directly at zero incoming parameter. No division by the vanishing negative-order incoming normalization of §48 is needed.
+
+To connect this calculation to injectivity, reuse exactly the polynomials in the incoming and outgoing sphere Laplacians of Lemma 47.2. They annihilate unwanted branch pairs. For even $L$ the retained central prefactor is nonzero and even. For odd $L$, evenness of both retained combinations $X_++X_-$ and $2s(X_+-X_-)$ would force $X_+(s)=X_-(-s)$. The reflected rational prefactors agree, so this would give $I_1(s)=I_{-1}(-s)$, contrary to (52.1). The finite exterior corrections remain finite harmonic sums under these fixed differential operators. The finite-order supported-distribution bound and late-sample uniqueness of Lemma 47.1 therefore apply with no added regularity of $h$. This establishes precisely the selector needed in Theorem 51.1 for full finite multiplicity.
+
+## 53. Necessary detuning for the sharp polynomial rate
+
+**Theorem 53.1 (Necessary floor, including predictable strategies).** In the fixed physical experiment of Theorem 51.1, write $d_\Sigma=n-1$. Suppose a family of strategies satisfies, uniformly over all histories and its parameter-independent private seed, $|\mu_i-\Lambda|\ge\omega_m>0$ for every queried frequency. Its worst-case squared risk $R_m$ satisfies
+
+$$
+R_m\ge cM^2\left[\max\left\{1,\log\frac{CM\sqrt m}{\sigma\omega_m}\right\}\right]^{-2r},
+\qquad R_m\ge c'M^2m^{-2r/d_\Sigma}.
+\tag{53.1}
+$$
+
+Consequently, if $R_m\le C_*M^2m^{-2r/d_\Sigma}$ for all sufficiently large $m$, then
+
+$$
+\log(1/\omega_m)\ge c_*m^{1/d_\Sigma}-\tfrac12\log m-C_0.
+\tag{53.2}
+$$
+
+Every predetermined single-frequency design attaining that rate therefore has $|\mu_m-\Lambda|\le\exp(-c_1m^{1/d_\Sigma})$ for all sufficiently large $m$. With floor $\omega_m=\exp(-m^\alpha)$, $\alpha>0$, the combined lower is at least $c_\alpha M^2m^{-2r\min(\alpha,1/d_\Sigma)}$ for large $m$.
+
+*Proof.* Apply [Theory #410, Theorem 31.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/9993323060de3dbe5dee8d78166f345db69366f9/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#31-original-raw-frequency-gap-lower-with-amplification-exponent-one). Its hypotheses are the same isolated punctured interval, true cap class, actual physical multiplier, real unit product probes and fixed absolute Gaussian noise. At zero first parameter all its harmonic-extension and regular-cap estimates remain bounded, and $\gamma$ remains nonzero near $\Lambda$. Its finitely constrained alternatives kill the whole double residue and leave raw separation $CM\omega_m^{-1}e^{-ck}$, including finite eigenspace multiplicity. The known menu can be taken to be the entire allowed interval outside the floor; no finite menu or deterministic frequency policy is required. At a common transcript argument the predictable probes and frequencies coincide in the two conditional densities. With alternatives fixed before the seed, the Gaussian entropy chain is bounded by $mC^2M^2\omega_m^{-2}e^{-2ck}/(2\sigma^2)$. Thus the original proof, including its common pre-seed alternatives, gives the first inequality of (53.1), absorbing ceiling and fixed constants. The sphere-prior lower reused in Theorem 51.1 gives the second.
+
+Combining the first bound with the asserted sharp upper forces the maximum logarithm to be at least a positive constant times $m^{1/d_\Sigma}$. For large $m$ it exceeds one; expanding that logarithm gives (53.2). In a predetermined common-frequency design take $\omega_m=|\mu_m-\Lambda|$ and absorb $\tfrac12\log m+C_0$ into half the leading term. For the exponential floor, $m^\alpha$ dominates $\log m$, giving the exponent $2r\alpha$ from the first bound; combine with the second to obtain the stated minimum. This is a restriction on a uniform floor or, for a deterministic single frequency, on its actual gap. For an adaptive policy it does not assert that every history must attain a small gap.
+
+## 54. Sources and outstanding quantitative sufficiency
+
+The byte-preserved [zero-parameter proof](../calderon-zero-detuning-20261205/zero-first-parameter.txt), [independent audit](../calderon-zero-detuning-20261205/independent-audit.txt), and [exact necessary-detuning supplement](../calderon-zero-detuning-20261205/required-detuning.txt) supply this append. The audit approves the physical linearized unrestricted-frequency zero-case theorem and independently recomputes the dimension-six expansion, including the negative-shift weighted remainder. The detuning supplement is a separate deduction from the pinned quantitative floor lower; it is not attributed to that audit. The full earlier theorem, supported angular uniqueness, physical one-frequency estimator and ground adaptive lower are reused with the hypotheses checked above. This is repo-derived mathematical prose, with no new Lean/kernel certification or literature-priority claim.
+
+The unrestricted upper permits a sufficiently small gap after all finite approximation weights are known. It gives no quantitative bound on those weights and therefore does not establish sufficiency of the necessary exponential scale in (53.2). Quantitative sufficiency, finite frequency precision, and uniform finite-amplitude nonlinear inference remain outstanding. All observations here are actual linearized tangent readings; direction-dependent exact-volume realizations do not establish a nonlinear likelihood theorem. Historical scope statements in §§44–50 retain their original time reference; this append extends them without changing their bytes or atom identities.
+
+## 追加锚（本行以下为增补区）

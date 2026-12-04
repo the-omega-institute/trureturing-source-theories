@@ -1,0 +1,21 @@
+**Theorem 53.1 (Necessary floor, including predictable strategies).** In the fixed physical experiment of Theorem 51.1, write $d_\Sigma=n-1$. Suppose a family of strategies satisfies, uniformly over all histories and its parameter-independent private seed, $|\mu_i-\Lambda|\ge\omega_m>0$ for every queried frequency. Its worst-case squared risk $R_m$ satisfies
+
+$$
+R_m\ge cM^2\left[\max\left\{1,\log\frac{CM\sqrt m}{\sigma\omega_m}\right\}\right]^{-2r},
+\qquad R_m\ge c'M^2m^{-2r/d_\Sigma}.
+\tag{53.1}
+$$
+
+Consequently, if $R_m\le C_*M^2m^{-2r/d_\Sigma}$ for all sufficiently large $m$, then
+
+$$
+\log(1/\omega_m)\ge c_*m^{1/d_\Sigma}-\tfrac12\log m-C_0.
+\tag{53.2}
+$$
+
+Every predetermined single-frequency design attaining that rate therefore has $|\mu_m-\Lambda|\le\exp(-c_1m^{1/d_\Sigma})$ for all sufficiently large $m$. With floor $\omega_m=\exp(-m^\alpha)$, $\alpha>0$, the combined lower is at least $c_\alpha M^2m^{-2r\min(\alpha,1/d_\Sigma)}$ for large $m$.
+
+*Proof.* Apply [Theory #410, Theorem 31.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/9993323060de3dbe5dee8d78166f345db69366f9/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#31-original-raw-frequency-gap-lower-with-amplification-exponent-one). Its hypotheses are the same isolated punctured interval, true cap class, actual physical multiplier, real unit product probes and fixed absolute Gaussian noise. At zero first parameter all its harmonic-extension and regular-cap estimates remain bounded, and $\gamma$ remains nonzero near $\Lambda$. Its finitely constrained alternatives kill the whole double residue and leave raw separation $CM\omega_m^{-1}e^{-ck}$, including finite eigenspace multiplicity. The known menu can be taken to be the entire allowed interval outside the floor; no finite menu or deterministic frequency policy is required. At a common transcript argument the predictable probes and frequencies coincide in the two conditional densities. With alternatives fixed before the seed, the Gaussian entropy chain is bounded by $mC^2M^2\omega_m^{-2}e^{-2ck}/(2\sigma^2)$. Thus the original proof, including its common pre-seed alternatives, gives the first inequality of (53.1), absorbing ceiling and fixed constants. The sphere-prior lower reused in Theorem 51.1 gives the second.
+
+Combining the first bound with the asserted sharp upper forces the maximum logarithm to be at least a positive constant times $m^{1/d_\Sigma}$. For large $m$ it exceeds one; expanding that logarithm gives (53.2). In a predetermined common-frequency design take $\omega_m=|\mu_m-\Lambda|$ and absorb $\tfrac12\log m+C_0$ into half the leading term. For the exponential floor, $m^\alpha$ dominates $\log m$, giving the exponent $2r\alpha$ from the first bound; combine with the second to obtain the stated minimum. This is a restriction on a uniform floor or, for a deterministic single frequency, on its actual gap. For an adaptive policy it does not assert that every history must attain a small gap.
+
