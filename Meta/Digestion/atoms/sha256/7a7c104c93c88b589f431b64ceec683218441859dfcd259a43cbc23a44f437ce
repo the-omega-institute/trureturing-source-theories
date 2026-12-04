@@ -1,0 +1,45 @@
+**Lemma 274.1 (Unrestricted source populations at skew Q).** On $q\ge2b$,
+
+$$
+e(J)\ge c_T\sqrt q\,|v_\perp|,\qquad
+c_s|v|+|a-p||v_\perp|\le C_T e(J),
+\tag{274.1}
+$$
+
+with absolute constants. Together with Lemma 273.1 this covers every faithful $P$ when $0<b<1/4$.
+
+*Proof.* Put $s_0=b/q\le1/2$, $m_0=p-c_s^2/q\in[0,p]$, and $u=s_0v$. Test the second row of (272.3) with $f=g''$. The non-affine function is $G=(q+(k/b)u)d_0/d_1$, and exactly
+
+$$
+s_0G=F_{m_0}(v)
+=\frac{(q+m_0v)[a+s_0v+(qm_0/a)s_0^2v^2]}{q+v+m_0v^2}.
+\tag{274.2}
+$$
+
+On $1\le v\le2$ the denominator is at least one. Write $F_m=A_mR_m$ with the bracket as $A_m$ and $R_m=(q+mv)/(q+v+mv^2)$. Then $A_m\le7/3$, $|\partial_mA_m|\le4/3$, $0\le R_m\le1$, and
+
+$$
+0\le\partial_mR_m
+=\frac{v^2(1-q)+qv}{(q+v+mv^2)^2}\le1.
+$$
+
+Thus $|\partial_mF_m|<4$ uniformly. At $m=p$ the identity $(q+pv)(1+v)=q+v+pv^2$ gives
+
+$$
+F_p(v)=\frac{a+s_0v+(qp/a)s_0^2v^2}{1+v}.
+\tag{274.3}
+$$
+
+After division by $1+v$ its non-affine coefficient is $a-s_0+(qp/a)s_0^2\ge1/4$. The positive moment is explicit:
+
+$$
+\int_1^2\frac{f(v)}{1+v}\,dv
+=74\log(3/2)-30
+=\int_1^2\frac{2g(v)}{(1+v)^3}\,dv\ge\frac1{405}.
+\tag{274.4}
+$$
+
+Since $\int|f|\le1$, if $c_s^2/q\le\varepsilon_0=1/12960$, the perturbation of the moment is at most $4\varepsilon_0=1/3240$, whereas the commuting moment is at least $1/1620$. Therefore $|\int fG|\ge1/(3240s_0)$. Here $d_0\le7/3$, $a+u\le2$ and $du=s_0dv$. Cauchy–Schwarz gives, with deliberately coarse constants, $E(H)\ge|j|/(7560\sqrt{2s_0})$. Since $|j|/\sqrt{s_0}=\sqrt{aq}|v_\perp|/2$, this proves the transverse bound. If $c_s^2/q\ge\varepsilon_0$, Lemma 272.1 supplies it instead. No bound on $p^{-1}$ or $q/b$ entered.
+
+For the population coordinate use (273.3) and the two intercept moments. On $u\in[1,2]$, $d_0\le13/3$ and $(q+(k/b)u)/d_1\le1/u$, so $|B_{\rm top}|\le22/3$. On $u=bv$, $d_1/b\le4$, $d_0\ge3/4$ and $p+bhu=p+(k/a)bv\le7/6$, so $|B_{\rm bot}|/b\le83/9$. These are absolute estimates even when $h$ diverges. The same Hermitian fit therefore obeys $c_s|z|\le C[E(H)+|j|]$. The transverse bound absorbs $|j|$ because $x\le\sqrt q$; it also controls $|a-p||v_\perp|=(q-b)|v_\perp|$. Lemma 272.1 controls $c_s|v_\perp|$. Minimize after combining these inequalities. $\square$
+

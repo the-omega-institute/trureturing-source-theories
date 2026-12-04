@@ -1,0 +1,68 @@
+**Lemma 278.1 (Core-size-independent conjugation coefficient).** For an actual cell of radius $r\le c/2$, put $V_j=\sqrt{T_j}S_b^{-1/2}$. Then
+
+$$
+\|V_j-I\|\le v_r=\sqrt{12}\,r/c,\qquad
+\|F-V_jFV_j^*\|_1\le(2+v_r)v_r\|F\|_1
+\tag{278.1}
+$$
+
+for every supported Hermitian $F$, including arbitrary inter-block coherences.
+
+*Proof.* The actual means satisfy $S_b\ge cB$ and $(1-r/c)S_b\le T_j\le(1+r/c)S_b$. On every physical block $T_{j,i},S_{b,i}\ge cw_iQ>0$, so the same-support hypothesis of Continuation II Lemma 193.3/(193.16) holds on exactly the same two-dimensional physical space, regardless of the source rank. Apply it with $d=2$ and $\varepsilon=r/c\le1/2$. It gives $\|V_{j,i}-I\|\le\sqrt{12}r/c$. Since $V_j$ is their direct sum, its operator norm is their maximum. Finally $F-V_jFV_j^*=(I-V_j)F+V_jF(I-V_j^*)$ and $\|V_j\|\le1+v_r$. Hölder proves the trace estimate on the full coherent $F$. $\square$
+
+*Proof of Theorem 271.1 for faithful P.* The actual reference recovery and same-$Q$ entropy identity are precisely (201.4)–(201.7). They have no equal-population assumption. Set $d=2n$, $C_0=8+2\sqrt2$, $B_0=\sqrt{C_0+4}$ and $F_j=\ell_j\rho_j-\Phi(T_j)$. Their exact residual bound is $\sum_j\beta_j\|F_j\|_1\le B_0\sqrt\Delta$.
+
+For $0<\Delta\le D_*$ choose $z>0$, $\Lambda\ge3$ and $M_0>0$ with
+
+$$
+\log\Lambda-1\ge8\sqrt{D_*}/z,\qquad M_0\ge12\Lambda C_0/z.
+\tag{278.2}
+$$
+
+The signed partition proved in §268 applies to these very $F_j$: its likelihood and residual tails each cost at most $z\sqrt\Delta/4$, and a trace-norm net on the remaining radius-$M_0$ ball costs at most $z\sqrt\Delta/2$. It uses at most
+
+$$
+N_{\rm res}=1+(1+4M_0/z)^{(2n)^2}
+\tag{278.3}
+$$
+
+cells. Every refinement satisfies $\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2z\sqrt\Delta$. For specificity, the inherited inequalities are $\sum_{\ell_j\le\Lambda}\beta_j\|F_j\|_1^2\le3\Lambda C_0\Delta$ and $\sum_{\ell_j>\Lambda}\beta_j\|F_j\|_1\le2\Delta/(\log\Lambda-1)$; they follow from (201.7), qubit conditional recovery and $h(\ell)=\ell\log\ell-\ell+1$, including $\ell=0$. Thus no additional population hypothesis enters this use of §268.
+
+Cover the reference coordinates (276.1), in max operator norm and real dimension $4n$, at radius $r/2$ with at most $(1+4C/r)^{4n}$ representatives, and refine by that signed partition. Each actual cell has diameter at most $r$ and its actual mean has radius at most $r$. Hence its output environment dimension is at most
+
+$$
+n(1+4C/r)^{4n}N_{\rm res}.
+\tag{278.4}
+$$
+
+Use the actual supported branches $\sqrt{\lambda_j}V_j$. Their exact identities are
+
+$$
+\sum_{j\in b}\lambda_jV_j^*V_j=I,\qquad
+V_j\Phi(S_b)V_j^*=\Phi(T_j).
+\tag{278.5}
+$$
+
+Adjacent reference roots cancel without a commutation assumption. Complete by the fixed complement reset if the ambient space is larger. Thus the actual decoder is CPTP, $\mathcal D_\sigma(Y_T)=Y$ exactly, and the full cell channel is contractive on supported Hermitian matrices. Inserting the actual source $X_b=\beta_b[\Phi(S_b)+\bar F_b+W_b]$ gives precisely the three terms of (201.4). By (271.5), Lemma 278.1 and the residual budget,
+
+$$
+q_{\rm dec}\le
+[2z+A(c,C)r+B_0(2+v_r)v_r]\sqrt\Delta,
+\qquad v_r=\sqrt{12}r/c.
+\tag{278.6}
+$$
+
+All coefficients in this bracket are independent of $n$. For example, take $z=a_*/4$ and
+
+$$
+r=\min\left\{c/2,\frac{a_*}{2A_{\rm alloc}}\right\},\qquad
+A_{\rm alloc}=A(c,C)+\frac{\sqrt{12}}cB_0(2+\sqrt3).
+\tag{278.7}
+$$
+
+Then the bracket is at most $a_*$. Only the finite-net counts (278.3)–(278.4) retain the core-size dependence. Grouping keeps $R,K$ and both actual retained marginals, so data processing gives $0\le\Delta_T\le\Delta$. At $\Delta=0$, supported Petz equality gives $\rho=Y$ and $\rho_T=Y_T$; grouping into one external cell and using (278.5) gives zero decoder error. This proves the faithful-source theorem.
+
+For singular aggregate $P$, keep this finite datum, its reference, chart and physical support fixed, and set $\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$. The reference is faithful on the finite actual core and every original label has $\beta_j>0$. Therefore $P_\varepsilon=(1-\varepsilon)P+\varepsilon Q>0$, all needed source-label masses are positive, and the perturbation stays on that same support. Both terms of the true loss converge by finite-dimensional relative-entropy continuity there. Apply the uniform faithful theorem with loss cap $D_*+1$ for sufficiently small $\varepsilon$.
+
+The input label set is finite, and the output count is uniformly bounded. There are only finitely many deterministic groupings up to output relabeling. Along a sequence $\varepsilon\downarrow0$, choose one fixed grouping. Its actual reference means and completed ordinary reference decoder depend only on the fixed reference and grouping; they are identical throughout this sequence. Its source error, recomputed benchmarks and true compressed loss converge, because the source and benchmarks depend linearly on the physical source and relative entropy is continuous on the fixed supported pair. Equations (271.5)–(271.6) pass to the original singular source, including zero loss, with the same coefficients. This uses a fixed finite-input limiting argument, without claiming a dimension-uniform convergence rate. $\square$
+

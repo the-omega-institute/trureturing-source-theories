@@ -1,0 +1,19 @@
+## 276. The varying scalar coordinate and the exact physical mean
+
+For each actual physical block write
+
+$$
+T_{j,i}=w_iQ^{1/2}(\gamma_{j,i}I+v_{j,i}\cdot\sigma)Q^{1/2},\qquad
+cI\le\gamma_{j,i}I+v_{j,i}\cdot\sigma\le CI.
+\tag{276.1}
+$$
+
+The scalar $\gamma_{j,i}$ is distinct from the source-label weight $\alpha_j$. Suppress $i$ in one cell and set $\xi_j=v_j/\gamma_j$, $\bar\gamma=\sum_j\lambda_j\gamma_j$, $\mu_j=\lambda_j\gamma_j/\bar\gamma$. Its actual mean is $w_i\bar\gamma M(\bar\xi)$ with $\bar\xi=\sum_j\mu_j\xi_j$. The shape ball has radius $\rho_0=1-c/C<1$. The exact scalar-plus-Pauli norm and actual radius give
+
+$$
+\gamma_j|\xi_j-\bar\xi|
+\le|v_j-\bar v|+|\gamma_j-\bar\gamma||\bar\xi|\le r,\qquad
+\sum_j\mu_j|\xi_j-\bar\xi|\le2\sum_j\mu_j|\xi_j|.
+\tag{276.2}
+$$
+

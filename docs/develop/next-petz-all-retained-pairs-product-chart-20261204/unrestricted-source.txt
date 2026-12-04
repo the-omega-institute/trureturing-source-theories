@@ -1,0 +1,104 @@
+Arbitrary faithful retained source at every collapsing reference qubit
+
+Use the physical chart and proof of proof.txt. The bound on the
+rare-population ratio and the separate lower bound on the leading
+source population can both be removed when 0<b<1/4.
+The retained source P is now an arbitrary faithful qubit, after a
+diagonal unitary making its off-diagonal coordinate c_s=P01>=0.
+Its two populations are p and q=1-p. The exact true-loss drift and
+completed bounded-label decoder conclusions still hold, with constants
+only in the fixed chart parameters and core size. There is no bound on
+q/b. This supplement treats q>=2b. For q<=2b use proof.txt with
+L=2 and p_*=1/2, since p>=1-2b>1/2. No faithful spectrum floor is
+imposed on P in either case.
+
+1. A second scaled moment gives large-ratio transverse coercivity
+
+Keep the single-block normalized tangent J, j=x(s-it)/2, and physical
+Sylvester d0,d1 from proof.txt. In addition to
+e_i(J)>=c0 c_s |j|/x from its first off-diagonal test, we claim
+
+  e_i(J) >= c1 sqrt(q) sqrt(s^2+t^2)
+
+uniformly for q>=2b. Let u=s0 v, s0=b/q<=1/2 and 1<=v<=2.
+For the row R01, multiplication by d0 gives
+
+  d0 R01=(a+u q)H01-c_s u H11-c_s J00
+                - j (q+(det P/b)u)d0/d1.
+
+The first three terms are affine in v. Put m=p-c_s^2/q, so
+0<=m<=p and det P=q m. Under this scaling the final function
+G=(q+(det P/b)u)d0/d1 satisfies
+
+  s0 G = (q+m v) [a+s0 v+(q m/a)s0^2 v^2]/(q+v+m v^2).
+
+The right side is uniformly Lipschitz in m on m in [0,p] for this
+interval, since q+v+m v^2>=1 and all coefficients are bounded.
+For c_s=0, m=p and (q+p v)(1+v)=q+v+p v^2, so
+
+  s0 G_0=[a+s0 v+(q p/a)s0^2 v^2]/(1+v).
+
+After division by 1+v, the non-affine coefficient is
+a-s0+(q p/a)s0^2>=1/4. Test by the second derivative of
+(v-1)^2(2-v)^2, which annihilates all affine terms and has a
+strictly positive integral against 1/(1+v), by two integrations
+by parts. Hence if c_s^2/q is below an absolute constant eps0>0,
+the non-affine moment of G has magnitude at least c2/s0 by the
+uniform Lipschitz bound. The row weight and d0 are uniformly
+bounded on this interval, and du=s0 dv. Cauchy–Schwarz then gives
+
+  e_i(J) >= c3 |j|/sqrt(s0)
+          >= c4 sqrt(q) sqrt(s^2+t^2).
+
+If c_s^2/q>=eps0, the independent R00 bound from proof.txt instead
+gives e_i(J)>=c0 sqrt(eps0 q) |j|/x, as required. Its proof only uses
+det P<=1/4 and applies here without a population-ratio assumption.
+This dichotomy proves the claim. In this sector
+|a-p|=q-b<=sqrt(q), and x<=sqrt(q). Thus it controls the required
+nonlinear diagonal scale |a-p| |v_perp| as well as |j| itself,
+and the R00 bound separately controls c_s |v_perp|.
+
+2. Population moment without a ratio bound
+
+Use the same scalar zero-fit subtraction zP/2,zQ/2 and the same H
+substitution by the off-diagonal matrix with entry j as in proof.txt.
+The formulas for B_top and B_bot and the two signed linear moments
+remain exact. On u in [1,2], d0 is uniformly bounded above because
+det P<=1/4 and a>=3/4. Even if d1 is large,
+
+  (q+(det P/b) u)/d1 <= 1/u
+
+since q<=1 and d1>=u+ (det P/b)u^2. Thus |B_top| is absolutely
+bounded. On u=bv, 1<=v<=2, d1/b<=4, d0>=a and p+b h u is bounded
+by det P<=1/4; hence |B_bot|/b is absolutely bounded as well.
+The same two intercept moments therefore yield
+
+  c_s |z| <= C [E(H)+|j|].
+
+Minimizing and applying the preceding transverse bound gives
+c_s |z|<=C' e_i(J). Combined with the other estimates, it yields
+
+  c_s |v| + |a-p| |v_perp| <= C'' e_i(J)
+
+on the entire large-ratio sector, with a numerical constant.
+
+3. Reuse of the actual nonlinear and decoder arguments
+
+In the paired-population proof the coefficient of the X part in
+the normalized likelihood was eta=c_s/x. The scale eta x of its
+curvature is therefore exactly c_s, with no requirement eta<=1.
+The diagonal part still has scale |a-p| and the same factorization
+through its off-diagonal reference coordinate. Consequently the
+two nonlinear estimates consume precisely the coercive scales
+now established for this sector. The physical weight scaling,
+the actual varying-scalar perspective mean, and the true
+heterogeneous entropy budget continue to apply to the original
+arbitrary faithful P. The signed-residual partition and exact
+completed decoder are linear-algebraic on the same physical
+dimension n and likewise apply verbatim.
+
+This proves the chart theorem uniformly for arbitrary faithful
+P at all 0<b<1/4. It preserves full positive-loss and strict
+conditional compression statements on the chart. This argument
+does not cover the distinct regime Q approaching a scalar
+reference or the original unbounded-core supremum.

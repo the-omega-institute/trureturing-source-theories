@@ -1,0 +1,39 @@
+**Lemma 273.1 (Small-ratio three-direction coercivity).** Fix $L_0,p_*>0$. On $q\le L_0b$, $p\ge p_*$,
+
+$$
+c_s|v|+|a-p||v_\perp|\le C_{L_0,p_*}e(J),\qquad v_\perp=(s,t).
+\tag{273.1}
+$$
+
+*Proof.* Set $\eta=c_s/x$ and $D=(a-p)/b=q/b-1$. Positivity gives $\eta^2\le4L_0/3$, $h\le4L_0/3$. Test the third row of (272.3) on $u\in[1,2]$ with $f=g''$. Its affine terms vanish and the remaining function is $G_\eta=(p+bhu)d_1/d_0$. Its difference from $G_0$ with the same populations and zero coherence is uniformly $O_{L_0}(\eta^2)$. The exact commuting identities are
+
+$$
+G_0=p(1+uq/b)+\frac{p(b-a)(1+uq/b)}{a+pu},\qquad
+G_0''=\frac{2p^2(a-b)D}{(a+pu)^3}.
+\tag{273.2}
+$$
+
+The second derivative has the sign of $D$, and its magnitude on $[1,2]$ is at least $(p_*^2/27)|D|$. Thus $|D||j|\le C[E(H)+\eta^2|j|]$. Lemma 272.1 gives $\eta|j|\le C E(H)$ before minimization, so $\eta^2|j|\le\sqrt{4L_0/3}\,C E(H)$. This proves the $D$ bound without dividing by $\eta$ or an absorption requiring $\eta$ small.
+
+To detect $z$, subtract the scalar zero fit $(zQ/2,zP/2)$ and then subtract the Hermitian off-diagonal fit with entry $j$. Denote the remaining fit by $G$. The translated tangent has diagonals $(0,-zb)$ and the exact rows become
+
+$$
+\begin{aligned}
+d_0R_{01}&=(a+uq)G_{01}-c_suG_{11}+jB_{\rm top},\\
+d_1R_{10}&=(b+up)G_{10}-c_suG_{00}+zbc_s+\bar jB_{\rm bot},\\
+B_{\rm top}&=(a+uq)-(q+ahu)d_0/d_1,\\
+B_{\rm bot}&=(b+up)-(p+bhu)d_1/d_0.
+\end{aligned}
+\tag{273.3}
+$$
+
+Both $B$ terms vanish at $p=a,h=1$. Since $p-a=-bD$ and $h-1=D(1-q/a)-\eta^2$, the explicit ratios show $|B_{\rm top}|\le C_{L_0}(|D|+\eta^2)$ on $[1,2]$ and $|B_{\rm bot}|/b\le C_{L_0}(|D|+\eta^2)$ on $u=bv$, $1\le v\le2$. For the second estimate use the bounded positive denominators $d_0,d_1/b$ and the exact expression
+
+$$
+B_{\rm bot}/b=(1+vp)-(p+b^2hv)(d_1/b)/d_0.
+$$
+
+The polynomial $m(v)=28-18v$ has $\int m=1$, $\int vm=0$ and $\int m^2=28$. Apply it first to the top row on $u\in[1,2]$, then to the bottom row divided by $b$ on $u=bv$. The residual weights give uniform bounds for $|aG_{01}|$ and $|G_{10}+zc_s|$ by $C[E(H)+(|D|+\eta^2)|j|]$. In the bottom energy the substitution is exactly $\int|R_{10}(bv)|^2/(1+v)\,dv$, with no leftover factor $b$. Hermiticity $G_{10}=\overline{G_{01}}$ now controls $c_s|z|$. Combining the per-fit inequalities and only then minimizing proves (273.1); the transverse population scale follows from $|D||j|=(x/(2b))|a-p||v_\perp|$ and $x/b\ge1$. $\square$
+
+For the final theorem this lemma is used only with $L_0=2$, $p_*=1/2$, on $q\le2b$. Indeed $p\ge1-2b>1/2$. Its constant is therefore absolute.
+

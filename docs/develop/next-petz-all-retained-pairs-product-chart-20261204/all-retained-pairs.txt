@@ -1,0 +1,163 @@
+The full retained-qubit pair on the fixed-core product-anchor chart
+
+The product-anchor bounded-label theorem extends to every actual
+rank-two retained reference Q and every retained source P, with
+constants independent of both matrices and of the physical core
+weights w_i. As before the fixed core consists of n physical K blocks,
+B_i=w_i Q, and all actual references have marginal Q and satisfy
+cB<=T_j<=CB in those blocks. The individual sources are arbitrary,
+including inter-block coherences and singular ranks. Both physical
+weights and marginals are preserved. The two skew-Q cases already
+proved in proof.txt and unrestricted-source.txt cover b<1/4.
+This note handles Q>=I/4, including the approach to a scalar Q.
+
+For any a_*,D_*>0 the completed ordinary reference decoder of a
+deterministic bounded-label grouping achieves source trace error
+at most a_* sqrt(Delta) when 0<=Delta<=D_*, with
+0<=Delta_T<=Delta and exact reverse benchmark transport.
+The number of output labels depends only on n,c,C,a_*,D_*.
+Positive strict-score transfer follows as before.
+
+1. Derivatives of the actual coupled residual at zero shift
+
+First take P>0. Let L=Q^(-1/2) P Q^(-1/2) and write one normalized
+single-block T=Q^(1/2) G Q^(1/2). Suppress the harmless scalar
+physical block weight until part 3. For a constant Hermitian H
+take R_u=(I-uK_u)H-TK_u, and let E(H) be its weighted square-root
+objective at row weight (Q+uI)^(-1).
+
+On u in [0,1] there is an absolute constant such that
+
+  ||R_0||_HS+||R'_0||_HS <= C E(H).
+
+Indeed, diagonalize Q to use the exact two-row formulas of proof.txt.
+The product d_0 d_1 of the row denominators, times each entry of R_u,
+is a polynomial of degree at most four. The d_i, their product
+and its first derivative are bounded uniformly on this interval
+because Q>=I/4 and P is a density. The denominator at zero is
+bounded away from zero. The finite-degree polynomial evaluation
+and derivative functionals at zero have bounded norms on L2[0,1].
+Apply this to the numerator polynomial and divide at zero, using
+the quotient derivative. The row weight is at least I/2, so its
+L2 norm dominates that of the raw residual. This argument is
+uniform in the fitted H and the smallest eigenvalue of P.
+
+Put A=Q^(-1)T. The exact Sylvester equation implies
+
+  R_u=(I-uK_u)(H-P A)+ Q[K_u,A],
+  R_0=H-T Q^(-1)P.
+
+As H is Hermitian, H-P A=R_0^*. Also
+P A-T Q^(-1)P=Q^(1/2)[L,G]Q^(1/2).
+Thus the two residual estimates, including the derivative of the
+first identity, give
+
+  ||[L,G]||_HS + ||[Q^(-1)L Q L,G]||_HS <= C E(H).
+
+For the derivative term use
+K'_0=-Q^(-2)P^2, so that Q^(1/2)K'_0 Q^(-1/2)=-Q^(-1)L Q L.
+No inverse of P occurs. All norms involved in conjugating by
+Q^(1/2) or Q^(-1/2) are uniformly bounded.
+
+2. The commutators give the precise nonlinear scales
+
+In a common fixed eigenbasis of L let its two eigenvalues be
+lambda_0,lambda_1, with gap delta=|lambda_1-lambda_0|, and write
+G=alpha I+z Z+s X+t Y, v_perp=(s,t).
+Then the first commutator controls delta |v_perp|. For
+B'=Q^(-1)L Q L, one has ||B'-lambda_0^2 I||<=C delta
+because ||L||<=4. Its two off-diagonal entries in this basis are
+those of Q^(-1)[L,Q]L. In magnitude they are
+
+  delta (Q^(-1))00 |Q01| lambda_1,
+  delta (Q^(-1))11 |Q01| lambda_0.
+
+At least one lambda_i is at least one since Tr(Q L)=Tr P=1.
+Also Q<=I, so at least one off-diagonal entry therefore has
+magnitude >=delta |Q01|. The commutator of B' with zZ
+controls delta |Q01| |z| up to a numerical constant. The contribution
+from sX+tY is at most C delta |v_perp| by the displayed bound on
+B'-lambda_0^2 I. Taking the infimum over H gives the single-block
+coercivity
+
+  delta [|v_perp|+|Q01| |z|] <= C e_i(T).
+
+Here e_i uses row weight (Q+uI)^(-1). If delta=0 this estimate has
+both scales zero, and the ordinary map is affine.
+
+For a normalized shape v=(z,s,t) in the fixed ball of radius
+rho=1-c/C, put M(v)=Q^(1/2)(I+v.sigma)Q^(1/2) and
+
+  Psi_Q(v)=sqrt(M(v)) Pi_1 sqrt(M(v)) - M(v)11 Pi_1,
+
+where Pi_1 is the second coordinate projection in the L basis.
+The part of Phi(M(v)) outside lambda_0 M(v) and
+(lambda_1-lambda_0) M(v)11 Pi_1 is
+(lambda_1-lambda_0) Psi_Q(v). The subtracted terms are affine.
+The matrix Psi_Q is uniformly smooth up to all derivatives used
+below on Q>=I/4 and |v|<=rho. This follows directly from the
+positive 2-by-2 root formula because M(v)>=(1-rho)I/4.
+
+Decompose
+
+  Psi_Q(v)-Psi_Q(0)=s G_s(v)+t G_t(v)+z G_z(z),
+
+by integrating the first two directional derivatives along the
+straight segment from (z,0,0) to v and the z derivative from 0
+to z on the axis. The first two coefficient functions are
+uniformly Lipschitz. The last is Lipschitz with constant C|Q01|.
+Indeed for Q replaced by its diagonal part, Psi_Q(z,0,0) is
+identically zero. The path joining Q to that diagonal part
+stays at least I/4. Bounded mixed Q and z derivatives of the
+same explicit root formula give
+||partial_z Psi_Q(z,0,0)||+||partial_z^2 Psi_Q(z,0,0)|| <= C|Q01|.
+This also justifies the Lipschitz bound for G_z with the stated
+factor, including when the reference approaches scalar.
+
+3. Actual drift and decoder
+
+Use the perspective normalization for any varying scalar
+coordinate alpha. The actual normalized mean vbar uses weights
+proportional to lambda_j alpha_j. For each factor v_a G_a(v),
+subtract G_a(vbar) in its weighted average; the raw coordinates
+have the exact indicated mean. The resulting drift is bounded
+by C r times the physical weighted sum of
+delta[|v_perp|+|Q01||z|] in the raw coordinates.
+For the physical i-th block reinsert w_i. Its row weight
+(C w_iQ+uI)^(-1)>=C^(-1)(Q+uI)^(-1), and the residual is
+homogeneous in that block. Thus the bound scales as w_i times
+the same norm, and summing over n blocks costs only sqrt(n)
+by Cauchy–Schwarz against the actual e_B. Apply (235.2).
+
+Together with the skew-Q sectors this gives the same uniform
+actual true-loss Jensen estimate for every faithful P,Q at
+retained rank two. The fixed-dimension signed partition and
+the exact decoder argument of product-chart.txt now apply with
+this constant. Their dimension and relative-conjugation
+bounds do not depend on the source or reference spectra.
+
+4. Singular retained source
+
+For a finite actual datum with possibly singular aggregate P,
+take rho_epsilon=(1-epsilon)rho+epsilon sigma. The actual
+reference and both its chart and physical supports are fixed.
+The new source marginal is faithful, its label weights are
+the corresponding physical mixture weights, and both terms of
+the genuine entropy loss converge by finite-dimensional
+continuity on the actual supported pair. Apply the uniform
+theorem with loss cap D_*+1 for sufficiently small epsilon.
+For this fixed finite input label set and the uniform output
+count, there are only finitely many possible deterministic
+groupings after relabeling output cells. Select a sequence
+epsilon down to zero on which the grouping is fixed.
+The actual completed decoder then depends only on the fixed
+reference and grouping. Its source error and both actual
+benchmarks converge by linearity and trace-norm continuity.
+The complete error bound therefore passes to the original
+singular datum, including zero loss.
+
+The theorem covers all true retained pairs with reference rank
+two in this common product-anchor class. The fixed physical
+core size and common two-sided relative chart remain hypotheses.
+The unrestricted C(2) supremum and strict-excess existence
+remain separate problems.

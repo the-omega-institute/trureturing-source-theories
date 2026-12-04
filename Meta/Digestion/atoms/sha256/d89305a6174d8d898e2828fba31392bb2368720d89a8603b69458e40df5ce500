@@ -1,0 +1,6 @@
+**Corollary 279.1 (Conditional strict score above six).** If an actual datum of §271 has $\Delta>0$ and $\|\rho-Y\|_1^2/\Delta>6+\xi$, $\xi>0$, it admits a grouping with positive true compressed loss and score greater than $6+\xi/2$. Its output environment bound depends only on $n,c,C,\xi$.
+
+*Proof.* Full trace distance is at most two, so $\Delta<4/(6+\xi)<2/3$. Apply Theorem 271.1 with $D_*=2/3$ and $a_*<\sqrt{6+\xi}-\sqrt{6+\xi/2}$. Exact reverse benchmark transport and CPTP contraction give $\|\rho_T-Y_T\|_1\ge\|\rho-Y\|_1-q_{\rm dec}>\sqrt{6+\xi/2}\sqrt\Delta$. A zero compressed loss would imply $\rho_T=Y_T$ by supported Petz equality. Therefore $0<\Delta_T\le\Delta$, proving the score assertion. $\square$
+
+The actual retained reference has rank two, and may approach either a pure state or a scalar state. The actual source may have any rank. The reference chart still has one product anchor, positive $w_i$, fixed $c,C$, and reference matrices preserving the fixed physical $K$ blocks. Source coherences across those blocks are allowed throughout the delivered compression and decoder. This theorem does not construct a strict-score seed. The unrestricted $C(2)=6$ problem and existence of a strict score above six remain outstanding. A coefficient independent of $n$ does not supply an output-label bound independent of $n$.
+

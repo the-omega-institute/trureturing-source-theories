@@ -1,0 +1,84 @@
+{
+  "source_base_commit": "42eb4dc456e48d9aa375f9c28b930ef45451feb2",
+  "inherited_product_chart": {
+    "path": "docs/develop/next-petz-fixed-core-product-chart-20261204/product-chart.txt",
+    "sha256": "db91fd51de0d75a6d9bfb96ce316085309ebad3dd35532374ba2fccaa6106b81"
+  },
+  "files": {
+    "proof.txt": {
+      "bytes": 7645,
+      "sha256": "3e21a0c2adc3ae850e3ceaec0d9d7f338a86683ae205ada57576794dd837d5fb"
+    },
+    "unrestricted-source.txt": {
+      "bytes": 4612,
+      "sha256": "ca6103016983c1ec8dbd4774e6843794811539cd927e7f89c78748ae690f4883"
+    },
+    "all-retained-pairs.txt": {
+      "bytes": 7423,
+      "sha256": "35df3411cb248a50713a7feb5a3952da586aafd7a68aef984c07605d4048683b"
+    },
+    "transfer-details.txt": {
+      "bytes": 4260,
+      "sha256": "eb22627b90163b7af63dca9690748b38042dc2e640ba31013c73709ca43d3d4d"
+    },
+    "block-preserving-source.txt": {
+      "bytes": 4413,
+      "sha256": "9155ecac81cf94f4ea50a761323a8ae23fd239ece1bba65ef12e5a555bd50725"
+    },
+    "verify_exact.py": {
+      "bytes": 1325,
+      "sha256": "cd861dff829c4af62df51804496813243f1650e19977f9551dda38aca297afd5"
+    },
+    "oracle-complete-audit.txt": {
+      "bytes": 16081,
+      "sha256": "7a5a536f93825e4d202aba6033a5c1b0d6a066ae7eb2126a118190c54a4ff353"
+    },
+    "oracle-core-size-audit.txt": {
+      "bytes": 9207,
+      "sha256": "ea34bed2ea184d29e29fcc9ba7fa99fbf9d39b385621949bb60975eda3c489a3"
+    },
+    "independent/skew-audit.txt": {
+      "bytes": 17153,
+      "sha256": "06e794c4722c91cd844786f67cc621ba7114625bb08d00b3cf9a19005a35b50d"
+    },
+    "independent/skew-result.json": {
+      "bytes": 1733,
+      "sha256": "d447bd4508524d3f711408fddb054c4b69867cb768e2f72da5d86133df0a68ad"
+    },
+    "independent/all-audit.txt": {
+      "bytes": 18166,
+      "sha256": "57cef16af863216213a5b0ce976c9132204a1c2ea4d9bb2d47c905c8d7994bf8"
+    },
+    "independent/audit_checks.py": {
+      "bytes": 15745,
+      "sha256": "1c8ae6cef5e06643442e8ed12cf21ed5e5b5869d5f03b23142e9868cfbd96897"
+    },
+    "independent/all-result.json": {
+      "bytes": 8219,
+      "sha256": "caeb4868adbcdb120ecb9a32dde5f1c21eb2b90418d7f67cb44e9d219a75ed1c"
+    }
+  },
+  "inherited_sources": [
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md",
+      "commit": "42eb4dc456e48d9aa375f9c28b930ef45451feb2",
+      "bytes": 406996,
+      "sha256": "5742fff801669d418c3a193220c8d4eb5b7cfdb20dcae47c50fb64780152743d",
+      "remote_exact_match": true
+    },
+    {
+      "path": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md",
+      "commit": "42eb4dc456e48d9aa375f9c28b930ef45451feb2",
+      "bytes": 299439,
+      "sha256": "b951d27aa07ee94c27c07c1e5ed48e01de1e7235717711b623a6a1d01424cfee",
+      "remote_exact_match": true
+    },
+    {
+      "path": "docs/develop/next-petz-fixed-core-product-chart-20261204/product-chart.txt",
+      "commit": "42eb4dc456e48d9aa375f9c28b930ef45451feb2",
+      "bytes": 8941,
+      "sha256": "db91fd51de0d75a6d9bfb96ce316085309ebad3dd35532374ba2fccaa6106b81",
+      "remote_exact_match": true
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "flight_id": "6b12b4063b66211e6ac1b034",
+    "stage": "review",
+    "summary": "No blocking mathematical defect. Approve the all-retained-pair extension on precisely the fixed-n genuine product-anchor chart.",
+    "approved_scope": {
+      "retained_pair": "Every actual rank-two retained reference density Q>0 and every retained source density P, including rank-one P.",
+      "physical_reference_hypotheses": "Fixed n-dimensional core K with a fixed basis; B=direct_sum_i w_i Q, w_i>0, sum_i w_i=1; every reference conditional T_j preserves these K blocks, has Tr_K T_j=Q, and satisfies cB<=T_j<=CB for fixed 0<c<=1<=C<infinity.",
+      "actual_sources_and_weights": "Every finite external label set, beta_j>0 and alpha_j>=0 with both probability vectors normalized; arbitrary supported conditional sources, including singular conditionals, zero source weights and inter-block K coherence.",
+      "claim": "For all a_*,D_*>0 and 0<=Delta<=D_*, a deterministic grouping of the original external labels, leaving R,K unchanged, has a completed ordinary reference decoder D_sigma with ||rho-D_sigma(M rho)||_1<=a_*sqrt(Delta), D_sigma(Y_T)=Y, and 0<=Delta_T<=Delta.",
+      "preservation": "Both retained marginals P,Q are exact. All loss, grouping and decoder formulas use the original actual physical source/reference data and weights.",
+      "uniformity": "The output label count depends only on n,c,C,a_*,D_*; it is independent of both retained spectra, all physical weights w_i, source/reference probability minima and original label count.",
+      "strict_score": "Conditional transfer of a genuine input score >6+xi to a compressed score >6+xi/2, using D_*=2/3 and a_*<sqrt(6+xi)-sqrt(6+xi/2). No strict-score seed is established."
+    },
+    "mathematical_checks": [
+      {
+        "item": "near-scalar zero-shift evaluation",
+        "result": "Verified. Clearing the exact Sylvester row denominators gives degree-three numerators (hence degree at most four). Uniform denominator bounds and polynomial L2 endpoint evaluation/derivative bounds give ||R_0||+||R_prime_0||<=C E(H), uniformly in the Hermitian fit and source spectral minimum."
+      },
+      {
+        "item": "exact derivative and commutator identities",
+        "result": "Verified multiplication order and adjoints. K_prime_0=-Q^(-2)P^2; Q^(1/2)K_prime_0Q^(-1/2)=-Q^(-1)LQL; R_0-R_0^*=Q^(1/2)[L,G]Q^(1/2). Both [L,G] and [Q^(-1)LQL,G] are controlled per fit before minimization."
+      },
+      {
+        "item": "both coercivity scales",
+        "result": "Verified delta*|v_perp| and delta*|Q01|*|z| in one fixed L eigenbasis. The two explicit B-prime off-diagonal entries and Tr(QL)=1 supply the latter. The delta=0 and Q01=0 degeneracies match affine/axis-vanishing nonlinearities; neither quantity is divided out."
+      },
+      {
+        "item": "actual relative-chart Jensen drift",
+        "result": "Verified Psi_Q(v)-Psi_Q(0)=sG_s(v)+tG_t(v)+zG_z(z), with Lip(G_z)<=C|Q01|. Actual perspective weights are mu_j=lambda_j alpha_j/alpha_bar. Coefficient subtraction cancels exactly under these weights and yields the raw-coordinate physical scale. The skew sectors consume their separately approved scales c_s|v|+|a-p||v_perp|."
+      },
+      {
+        "item": "weighted true physical loss",
+        "result": "Verified against exact pinned (234.1)-(235.5). Actual row weights dominate C^(-1)(Q+uI)^(-1); residual homogeneity gives w_i scaling; summing blocks costs sqrt(n). The true heterogeneous budget uses aggregate P,Q and sum beta_j max(1,alpha_j/beta_j)=1+TV, and permits coherent and singular conditional sources."
+      },
+      {
+        "item": "prior signed residual partition and completed decoder",
+        "result": "Verified exact same-Q entropy chain, signed Hermitian residual dimension d^2=(2n)^2, both likelihood/residual tails, refinement stability, relative-order conjugation bound, branch completeness and exact reverse benchmark cancellation. The resulting decoder coefficient is 2z+sqrt(2)C_prime sqrt(n)r+B0(2+v_r)v_r with v_r=sqrt(6d)r/c."
+      },
+      {
+        "item": "singular aggregate P",
+        "result": "Verified rho_epsilon=(1-epsilon)rho+epsilon sigma gives faithful P_epsilon and positive source mass on every label with reference/support fixed. Finitely many partitions of a fixed finite input label set allow a fixed-grouping subsequence. Its decoder is fixed and recovers sigma exactly, so its source error scales by 1-epsilon; entropy and benchmark limits are valid, including Delta=0."
+      }
+    ],
+    "nonblocking_findings": [
+      {
+        "location": "../oracle-complete-audit.txt, residual identity discussion",
+        "finding": "The separate review writes R_0-R_0^*=2Q^(1/2)[L,G]Q^(1/2). The exact factor is 1. The candidate source itself has the correct identity; the review error has no effect on an unspecified coercivity constant."
+      }
+    ],
+    "blocking_findings": [],
+    "excluded_scope": [
+      "Arbitrary unbounded quantum core dimension n.",
+      "General non-product anchors or references with coherence between the fixed physical K blocks.",
+      "The unrestricted C(2) supremum or a proof of C(2)=6.",
+      "Existence of any strict-score-above-six input.",
+      "A forward benchmark identity M Y=Y_T.",
+      "Lean/kernel verification or new official formal acceptance."
+    ],
+    "dependency_status": "The skew-Q proof and unrestricted-source supplement were separately approved by flight 6b12b13f53b1eea3c34e29ab. This audit also read their exact source and reran verify_exact.py. The inherited supported ordinary retained-qubit recovery constant C0=8+2sqrt(2) is an explicit accepted source input; its signed-budget use and the exact inherited entropy/decoder lemmas were checked locally. No remote source reauthentication is claimed.",
+    "computation_status": {
+      "prior_exact_verifier_exit_code": 0,
+      "independent_checker_exit_code": 0,
+      "symbolic_checks": {
+        "status": "PASS",
+        "numerator_degrees": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "degree_four_endpoint_evaluation_norm_squared": 25,
+        "degree_four_endpoint_derivative_norm_squared": 4800,
+        "R0_minus_adjoint_factor": 1,
+        "identities": [
+          "Sylvester",
+          "full residual commutator identity",
+          "K derivative at zero",
+          "Hermitian-fit adjoint identity",
+          "residual derivative identity",
+          "both B-prime entries",
+          "normalized derivative conjugation"
+        ]
+      },
+      "physical_entropy_identity_error": 3.1654678878112463e-12,
+      "physical_decoder_completeness_error": 7.22670349038803e-15,
+      "physical_reverse_benchmark_error": 4.0863457947441e-16,
+      "qualification": "Finite diagnostics supplement the analytic proof; sampled numerical bounds are not claimed as universal constants."
+    },
+    "artifacts": {
+      "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/independent-all/audit.txt",
+      "checker": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/independent-all/audit_checks.py",
+      "checks": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/independent-all/checks.json",
+      "audit_sha256": "57cef16af863216213a5b0ce976c9132204a1c2ea4d9bb2d47c905c8d7994bf8",
+      "checker_sha256": "1c8ae6cef5e06643442e8ed12cf21ed5e5b5869d5f03b23142e9868cfbd96897",
+      "checks_sha256": "65eed850bbdd9372caad46e5a1e1edd435a2c6f900295d4113b68cd17193d919"
+    },
+    "cleanup": "No worktree or additional agents were created. No Git mutation, Lean, external service or source-file writes occurred. Audit source/evidence are retained in the assigned audit directory; redundant check stdout was removed. Only the explicitly required result/sentinel are written to the runner attempt directory."
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-unequal-population-product-chart-20261204/independent-all/audit.txt"
+}

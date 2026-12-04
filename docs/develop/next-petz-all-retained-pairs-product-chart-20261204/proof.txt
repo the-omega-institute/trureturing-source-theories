@@ -1,0 +1,167 @@
+Noncommuting bounded label compression with unequal retained populations
+
+Use the same physical product-anchor chart as product-chart.txt, with
+fixed n physical K blocks, weights w_i>0, B_i=w_i Q, and c B<=T_j<=C B.
+The actual aggregate P and Q now need not have equal populations. In
+the basis where Q=diag(a,b), a=1-b and 0<b<1/4, fix constants L and
+p_*>0 and assume
+
+  P=[[p,eta*x],[eta*x,1-p]]>0,    x=sqrt(ab),
+  p>=p_*,     1-p<=L b.
+
+A fixed diagonal unitary in this basis makes eta real and nonnegative,
+without restricting the arbitrary complex reference directions. All
+individual physical source states and both actual weight vectors remain
+arbitrary subject to the true retained P. The constants below are
+uniform under arbitrary collapse of both marginals within this class.
+In particular b can tend to zero, the rare-population ratio (1-p)/b
+can vary down to zero, and det(P)/(ab) need not have a positive floor.
+
+The actual Jensen drift of any relative-radius-r cell grouping is
+bounded by C_(n,c,C,L,p_*) r sqrt((1+TV) Delta). The complete signed
+partition and decoder transfer of product-chart.txt therefore give
+bounded-label compression, independent of spectral minima and original
+label count, with arbitrary accuracy a_* sqrt(Delta) and true
+0<=Delta_T<=Delta at any fixed loss cap. Both actual marginals and
+exact reverse benchmark transport are retained.
+
+1. Exact Sylvester formulas and three-direction coercivity
+
+Put q=1-p and h=det(P)/(ab). Define
+
+  d0=a+u+b h u^2,   d1=b+u+a h u^2,
+  K00=(p+b h u)/d0, K01=eta x/d0,
+  K10=eta x/d1, K11=(q+a h u)/d1.
+
+These follow by solving QK+uKP=P separately in the two rows. The
+ordinary residual for one Hermitian fitted H is R=(I-uK)H-JK.
+For J=Q^(1/2)(z Z+s X+t Y)Q^(1/2)/2 put j=x(s-it)/2. The row
+identity used for the off-diagonal estimate becomes
+
+  d0 R00=(a+u q)H00-eta x u H10
+                -J00(p+b h u)-j eta x d0/d1.
+
+All terms except the last are affine in u. On u=bv, 1<=v<=2,
+d0<=2, d1<=4b and 1-bh>=2/3. In fact a h b=det(P)<=1/4 and
+b h<=1/(4a)<=1/3. The exact second derivative of d0/d1 from the
+equal-population proof holds for every h>=0. The same moment test
+gives e_i(J)>=c0 eta |j|, with row weight (Q+uI)^(-1) and an
+absolute c0>0. This argument does not require p=a.
+
+Write D=(a-p)/b, the signed difference of rare relative populations.
+There is also a bound |D| |j| <= C_1 e_i(J), with constants depending
+only on L,p_* and not on the small parameter b. To prove it, use
+the bottom-left row on u in [1,2]:
+
+  d1 R10=(b+u p)H10-eta x u H00-J11 eta x-conj(j) G_eta(u),
+  G_eta=(p+b h u) d1/d0.
+
+The affine terms again vanish against f=d^2[(u-1)^2(2-u)^2]/du^2.
+On this interval the denominators are bounded away from zero
+and the d_i are bounded above by constants depending only on L,
+since h<=p L/a. The weighted residual therefore bounds
+|j| |int_1^2 f G_eta| by C_L E(H), where E(H) is the
+single-block square root objective. Compare to eta=0 with
+the same p and q. Since h changes by exactly eta^2, the explicit
+ratios give ||G_eta-G_0||_infty<=C_L eta^2. At eta=0,
+
+  G_0=p(1+u q/b) + p(b-a)(1+u q/b)/(a+p u),
+  G_0''=2p^2(a-b) D/(a+p u)^3.
+
+This second derivative has the fixed sign of D and absolute
+value at least c_(p_*) |D| on [1,2]. Integrating twice by parts
+with the same nonnegative polynomial primitive bounds
+|int f G_0| below by a constant times |D|.
+Thus |D| |j|<=C_(L,p_*)[E(H)+eta^2 |j|]. Minimize over H and
+use the first row bound and eta<=sqrt(4L/3) to prove the claim.
+
+It remains to bound eta x |z|. Subtract the exact fitted scalar
+zP/2 from H and zQ/2 from J. The new J has J00=0, J11=-z b,
+and off-diagonal j. Subtract its eta=0 equal-population fit
+[[0,j],[conj(j),0]] from the new H and write the result as G.
+Exactly,
+
+  d0 R01=(a+u q)G01-eta x u G11+j B_top,
+  d1 R10=(b+u p)G10-eta x u G00+z b eta x+conj(j) B_bot,
+  B_top=(a+u q)-(q+a h u)d0/d1,
+  B_bot=(b+u p)-(p+b h u)d1/d0.
+
+On u in [1,2], |B_top|<=C_L(|D|+eta^2), and on u=bv,
+1<=v<=2, |B_bot|/b<=C_L(|D|+eta^2). To check these uniform
+bounds, compare the displayed formulas to p=a, h=1, where
+both terms vanish. One has |p-a|=b|D| and
+|h-1|<=C_L |D|+eta^2 from h=p q/(ab)-eta^2 and q/b=1+D.
+On the first interval all d_i are bounded above and below.
+On the second interval the same holds for d0 and d1/b,
+and the expression B_bot/b=(1+v p)-(p+b^2 h v)(d1/b)/d0
+depends Lipschitz-continuously on p,h with constants depending
+only on L. These facts give the asserted perturbation bounds.
+
+Use the polynomial 28-18v with moments one and zero and squared
+norm 28, first in the top row at u in [1,2], then in the bottom
+row divided by b at u=bv. The two bounds control |a G01| and
+|G10+z eta x| by C_L[E(H)+(|D|+eta^2)|j|].
+The same estimates on d0,d1 and row weights as in proof.txt
+bound the residual terms uniformly. Hermiticity gives
+G10=conj(G01). Minimize and use the previous two bounds to get
+eta x |z|<=C_(L,p_*) e_i(J).
+
+In particular, for an actual physical traceless Pauli vector v,
+after adding an arbitrary scalar zero direction, we have
+
+  eta x |v| + |a-p| |v_perp| <= C_(L,p_*) e_i(J).
+
+Here v_perp=(s,t): the second term follows from
+|D| |j|= (x/(2b)) |a-p| |v_perp| and x/b>=1.
+This proof retains the full Hermitian fit, and the two distinct
+moment intervals are for the same fitted matrix.
+
+2. The actual nonlinear map consumes these two precise scales
+
+On a normalized shape v in the ball of radius rho=1-c/C<1,
+let M=Q+Q^(1/2)(v.sigma)Q^(1/2) and use A=M+x g I,
+g=sqrt(1-|v|^2), tau=Tr A. The retained likelihood is
+
+  Q^(-1/2)P Q^(-1/2)=(p/a) I+delta |1><1|+eta X,
+  delta=q/b-p/a .
+
+The X part of the ordinary map has uniformly bounded Hessian
+at scale eta x, exactly as in the three-direction proof.
+The diagonal part has an affine component and a different
+nonlinear term. The second column of sqrt(M) gives
+
+  sqrt(M)|1><1|sqrt(M)-b(1-z)|1><1|
+   = b [[a(s^2+t^2)/tau, (s-it)[x(1-z)+a g]/tau],
+        [(s+it)[x(1-z)+a g]/tau, -a(s^2+t^2)/tau]].
+
+This uses the exact squared column norm b(1-z). The factor
+|delta| b=|a-p|/a is controlled by |a-p| with absolute constant.
+The remaining matrix is a sum s G_s(v)+t G_t(v), where G_s,G_t
+are uniformly Lipschitz in the fixed shape ball. This follows
+directly from the displayed entries, bounded derivatives of
+g, and tau>=1-rho. At the actual weighted mean vbar its Jensen
+drift is controlled by C r times the weighted sum of |v_perp|,
+because the mean of s,t makes the terms with G_s(vbar),
+G_t(vbar) cancel exactly. This argument handles varying
+diagonal directions without assuming coercivity in them when
+eta=0.
+
+For varying scalar block coordinates and physical weights w_i,
+use the same perspective normalization and weighted mean as
+product-chart.txt. Applying the Hessian estimate to the X
+term and the exact factorization to the diagonal term bounds
+the actual drift of each block by C r w_i times the weighted
+sum of eta x|v|+|a-p| |v_perp| for the raw traceless block
+coordinates. The actual e_B row weights are bounded below
+by C^(-1)(Q+uI)^(-1), and the coercivity scales with w_i as
+in product-chart.txt. Sum over the n fixed blocks, then apply
+the true heterogeneous entropy budget (235.2).
+
+This proves the stated Jensen estimate. Apply the explicit
+dimension-dependent signed partition and the actual completed
+decoder certificate already proved on the product-anchor
+chart, with the drift constant replaced by this one. Those
+steps require arbitrary faithful actual retained P,Q, and
+do not use equal populations. The strict-score transfer is
+conditional on a genuine score above six. This proof leaves
+the regime (1-p)/b unbounded and the unrestricted C(2) question open.

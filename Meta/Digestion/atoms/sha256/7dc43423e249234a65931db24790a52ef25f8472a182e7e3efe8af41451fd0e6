@@ -1,0 +1,44 @@
+## 271. The actual all-retained-pair product-anchor theorem
+
+Let $R=\mathbb C^2$, let $K=\mathbb C^n$ have a fixed physical classical basis, and fix $0<c\le1\le C<\infty$. Choose any density $Q>0$ on $R$, any probabilities $w_i>0$, and the product anchor
+
+$$
+B=\bigoplus_{i=1}^n w_iQ,\qquad \sum_iw_i=1.
+\tag{271.1}
+$$
+
+Every actual reference $T_j$ preserves these physical $K$ blocks and satisfies $cB\le T_j\le CB$ and $\operatorname{Tr}_KT_j=Q$. With a finite external label set, use the actual states
+
+$$
+\rho=\bigoplus_j\alpha_j\rho_j,\quad
+\sigma=\bigoplus_j\beta_jT_j,\quad
+\beta_j>0,\quad\alpha_j\ge0,\quad
+\sum_j\alpha_j=\sum_j\beta_j=1,\quad
+P=\sum_j\alpha_j\operatorname{Tr}_K\rho_j\ge0.
+\tag{271.2}
+$$
+
+Every positive-source conditional is supported on the actual core $R\otimes K$. It may be singular and may have arbitrary coherence between distinct physical $K$ blocks. Choose any supported conditional at a zero-source label. Put
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+L=Q^{-1/2}PQ^{-1/2},\qquad
+\Phi(T)=\sqrt T(L\otimes I_K)\sqrt T,\qquad
+Y=\bigoplus_j\beta_j\Phi(T_j).
+\tag{271.3}
+$$
+
+For an external-label grouping $g$, keep the original $R,K$ and define the actual quantities
+
+$$
+\begin{aligned}
+\beta_b&=\sum_{j\in b}\beta_j,&\lambda_j&=\beta_j/\beta_b,&
+S_b&=\sum_{j\in b}\lambda_jT_j,\\
+W_b&=\sum_{j\in b}\lambda_j\Phi(T_j)-\Phi(S_b),&
+r&=\max_{b,j\in b}\|B^{-1/2}(T_j-S_b)B^{-1/2}\|.
+\end{aligned}
+\tag{271.4}
+$$
+
+Here $b$ denotes a cell; the small eigenvalue denoted by $b$ in §§272–275 is a separate scalar.
+

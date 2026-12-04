@@ -1,0 +1,6 @@
+# Ordinary Petz recovery: marginal noise and boundary testing — continuation IV
+
+This volume continues [Continuation III, §§264–270](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III.md) at source revision `42eb4dc456e48d9aa375f9c28b930ef45451feb2` (PR #402). It extends the same physical product-anchor chart from the specified equal-population retained pair to every faithful retained reference qubit and every actual retained source, including singular sources. Numbering continues at §271. Published bytes, atom identities, authorship and earlier qualifications are preserved. Corrections and subsequent developments belong after the final append anchor.
+
+The arguments are ordinary analytic source mathematics. Exact algebraic checks support the displayed identities; no Lean verification, frozen coverage or official formal acceptance is asserted. The supplied proof authors retain their attribution. Section 280 identifies the exact inputs, independent reviews, inherited contracts and the one audit transcription error corrected here.
+

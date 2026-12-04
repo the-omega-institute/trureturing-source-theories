@@ -1,0 +1,11 @@
+**Proposition 277.2 (The same drift for arbitrary source coherences).** The identical estimate holds for the original coherent physical sources; the actual compression and decoder need no pinching.
+
+*Proof.* Apply the physical pinching $\mathcal E_K$ only as an auxiliary comparison in the loss lower bound. Set $\rho'=\bigoplus_j\alpha_j\mathcal E_K(\rho_j)$. This channel fixes every $T_j$ and hence $\sigma$. It leaves every original label weight and retained conditional marginal unchanged, because $\operatorname{Tr}_K\mathcal E_K(\rho_j)=\operatorname{Tr}_K\rho_j$. In particular the actual retained state is the same $P$, and
+
+$$
+\Delta'=D(\rho'\Vert\sigma)-D(P\Vert Q)\le\Delta.
+\tag{277.5}
+$$
+
+For the fixed original grouping, the reference cells $S_b$ are identical and $L'=Q^{-1/2}P Q^{-1/2}=L$. Therefore $\Phi'=\Phi$ and every $W_b'=W_b$ exactly, on the same physical datum. Apply the block-preserving estimate to $\rho'$ and use (277.5). The result is (271.5) for the original source. This is data processing of the genuine entropy loss with its unchanged retained subtraction; no comparison of an auxiliary surrogate is substituted. $\square$
+
