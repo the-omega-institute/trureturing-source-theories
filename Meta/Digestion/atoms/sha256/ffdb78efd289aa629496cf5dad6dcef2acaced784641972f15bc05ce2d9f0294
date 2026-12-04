@@ -1,0 +1,7 @@
+**定理 5.2 (Complete exact recovery classification).** For the finite experiment of Theorem 5.1, the following are equivalent.
+
+- The total weighted Araki loss of the conditional preparations vanishes.
+- One normal preparation channel recovers all the $\omega_i$ from their measured columns.
+- The normalized Gram $A$ is a projection.
+- There is a partition of the outcomes into classes $C$ such that their effects on the corner have the form $E_i=(\pi_i/\pi_C)Q_C$ for $i\in C$, where $\pi_C=\sum_{i\in C}\pi_i$ and the $Q_C$ are mutually orthogonal centralizer projections summing to $s$.
+
