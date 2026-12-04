@@ -1,0 +1,25 @@
+### 72.4. Signed cold/recovery floors and exact coverage
+
+Retain the physical decomposition
+
+$$
+\Delta=\delta_{16}(\sigma)+G+\theta E+(1-\theta)(J_\sigma+R_\sigma)-\alpha K,
+$$
+
+with $\delta_{16},G,J_\sigma,R_\sigma\ge0$, $K\le h(s)$ and $K\le H_s(u)-R_{\rm rec}(s,v)$. Here $H_s(u)=s h(u/s)+(1-s)h(u/(1-s))$ with supported endpoint values, and $R_{\rm rec}$ is the inherited maximum of the original, full squared-Hellinger and Bernoulli-KL recovery terms for the same physical state. The squared-Hellinger convention has no factor $1/2$.
+
+The signed cold bound retains $J_c=Z\otimes e$ and weights $256,16$. Its residual in each $E/u$ bin $[k_a,k_b]$ uses the inherited three-update bound for $k_b$; its positive warm term remains the total $\theta k_a u$. The new combined residual changes the admissible all-energy endpoint $2+g$, without spending this warm energy twice. The complete cold formula and all capped norm derivatives are retained in the executable.
+
+The exact cover first tries the entropy-dual floor, then covers every closed $v$ tile, all closed energy bins from $2+g$ to $4$, and the tail $E\ge4u$. It checks whole-slab $q$ derivatives of the actual sufficient floors before evaluating at $q=29/500$. Energy, $v$ and $s$ adjacency, binary-tree identities and widths are checked explicitly; area equality is an additional invariant. Only the inherited all-energy sectors with $s\in[1/1250,3/2500]$, $v\in[19/20,1]$, and with $s\in[3/2500,1/500]$, $v\in[49/50,1]$, on $q\in[1/25,17/250]$, are reused. The sector requiring $q\ge8/125$ is excluded.
+
+For $s\le23/1000$, $E>1/3$, the bound $\Delta>\theta/3-\alpha h(s)$ exceeds $11/100000000$. For $s\ge23/1000$, the inherited 4,071-cell Theorem 45.2 gives $\Delta>72/512125$. The first raw strip includes $s=0$, where positivity forces $u=K=0$; the $u=0$ branch uses the universal floor directly. These cases retain all singular ranks and every warm energy. Choosing a cold eigenbasis never replaces the physical signed jump.
+
+The successful full replay accepts 2,382 of 4,757 tested $s$ cells and 33,018 of 44,598 tested $v$ tiles; it checks 54,982 finite energy bins, including 25,209 signed cold/recovery bins. The exact $sv$ area is $23/1000$ and the $sqv$ volume is $23/500000$. Its least accepted sufficient floor is
+
+$$
+\frac{27637305910945091}{250000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+The partition digest is `36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931`. The least floor is not asserted to be the physical infimum. Every mathematical decision uses integer/rational outward intervals, checked roots and logarithm series; CPU, recursion, cell and cache bounds abort on exhaustion.
+

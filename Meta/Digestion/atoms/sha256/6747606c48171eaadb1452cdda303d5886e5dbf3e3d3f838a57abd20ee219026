@@ -1,0 +1,20 @@
+### 72.2. Coercivity of the combined diagonal thermal residual
+
+In a cold marginal eigenbasis with the rare coordinate first, write
+
+$$
+S=\sqrt\rho=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\qquad
+s=\lambda_{\min}(\sigma),\qquad u=\|C\|_{\rm HS}^2,\qquad
+\eta=s-u,\qquad B_0=1-s-u.
+$$
+
+For $s>0$ put $v=u/[s(1-s)]\in[0,1]$. All norms below are Hilbert–Schmidt unless marked otherwise. Let $p$ be the squared distance of $S$ from the Hermitian thermal warm product subspace and put
+
+$$
+\begin{aligned}
+L&=\sqrt{d_2}=\operatorname{diag}(1,\sqrt8)/3,&
+a&=\operatorname{Tr}(LA),&t&=\operatorname{Tr}(LB),&c&=\operatorname{Tr}(LC),\\
+X&=A-aL,&F&=B-tL,&r&=\|X\|^2+\|F\|^2,&C_0&=C-cL.
+\end{aligned}
+$$
+

@@ -1,0 +1,356 @@
+#### Assigned independent analytic audit
+
+`audit.txt`: 19,648 bytes; SHA-256 `6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366`.
+
+```text
+Independent review of the sealed exact .0580--.0600 Wu continuation
+4 December 2026
+
+VERDICT: APPROVE. Mathematical PASS conditional on the explicitly inherited
+physical theorems and certificates; exact replay and arithmetic PASS.
+No mathematical or arithmetic discrepancy was found in the claimed slab.
+
+The statement checked is exactly: every complex trace-one PSD physical
+signed two-mode CAR density rho, with root odds (2,16) and
+29/500 <= q <= 3/50, has Delta(rho)>1/10000000. Every warm occupation,
+warm energy, complex phase, joint eigenframe, multiplicity and rank 1--4
+is retained. With the supplied antecedent the closed certified interval
+is [29/500,271/4000]. This is an analytic matrix proof and exact rational
+certificate, conditional on its stated inherited inputs. It is neither
+Lean/kernel verification nor official acceptance of the full Wu problem.
+
+Sealed inputs and actual source-pin verification
+
+Directly read ../proof.txt, ../replay.py and ../receipt.json. Their
+SHA-256 digests at review were:
+  proof.txt: 6426b101ae4b78f3e07444b9b921c9a7ea43e5a782e24183507f3392cd1e24f7
+  replay.py: 30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3
+  receipt.json: 7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9
+The executable agrees with the user-specified seal and the receipt.
+
+Independently resolved theory commit
+a8c53038192a22997cc00fc18f41615553358ccb in the existing read-only
+/Users/macstudio/omega/trureturing-source-theories repository. No Git
+command was invoked: a standard-library reader decompressed its existing
+loose commit, tree and blob objects, verified each object's SHA-1 and
+declared length, and followed exact tree entries to the three volumes.
+All working-file bytes equal their pinned blobs, whose SHA-256 values are:
+  WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md, 304582 bytes,
+    blob dcc54489251f0da806d6521f14e8e4256d11d7f1,
+    63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md, 196420 bytes,
+    blob 40024815582015c85ed91f7e174f3c42c014964f,
+    8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md, 216616 bytes,
+    blob 71ecd399a936161ee186bb15362658081148de03,
+    452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d
+Read the pertinent physical arguments in Sections 41,45--46,59--60,65,
+69--71, including the corrected cold-pinching argument, signed graph
+estimate, spectral ratio and actual antecedent independent-review record.
+The standalone replay's embedded SOURCE_AUDIT is historical metadata,
+not a runtime verification of these files; the verification above is new.
+
+Also reread the retained original Wu TeX at qubit:energy, spin:relations,
+spin:state, spin:Sblocks, spin:factor, same:spin-lsi and same:alpha.
+Its 119020 bytes have SHA-256
+c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c.
+No network retrieval or new verification of the external recovery papers
+was performed; their stated theorem inputs and attribution are retained.
+
+True physical normalization and signs
+
+The warm-first jumps are literally Jw[0,2]=Jw[1,3]=1 and
+Jc[0,1]=1, Jc[2,3]=-1. They obey the CAR relations. Their nonzero
+entries have Gibbs source/target ratios 8 and 4096, respectively, for
+D=d_2 tensor d_16, d_t=diag(1,t^3)/(1+t^3). The relative cold minus sign
+cannot be discarded, and is retained in the signed compression argument.
+An arbitrary cold eigenbasis changes e into e' while preserving the warm
+factor Z in the physical cold jump; it is only a coordinate change.
+
+For G=D^(1/6), Y=GXG, the conjugation GJG^(-1)=t^(-1/2)J transforms the
+physical positive generator
+  2 K_J/(1+t^3)+2t^3 K_(J*)/(1+t^3),
+  K_J(X)={J*J,X}/2-J*XJ.
+The cubic Dirichlet prefactor is pp'/4=9/8. Anticommutators therefore
+give Tr(Y^3(t^3 JJ*+J*J)) with coefficient gamma_t=9/[4(1+t^3)].
+The two gain traces have exactly coefficients t^2 and t, in the order
+used in proof.txt. Thus at T=Tr Y^3>0 the homogeneous deficit is exactly
+T times the displayed Delta(rho), rho=Y^3/T; the entropy is T D_rel.
+Every density is realized by X=D^(-1/6)rho^(1/3)D^(-1/6).
+This argument extends to PSD observables by continuous positive powers.
+The zero observable has zero homogeneous deficit, and is not assigned
+the strict nonzero-observable margin.
+
+At beta=12 log 2, Wu's coefficient is alpha=255/(1456 log 2).
+Independently checked its exact sinh reduction using 15/8,255/32,4095/128,
+and theta=1-alpha/alpha(2)=71/156. Ordinary trace, natural logarithms,
+gamma_2=1/4, gamma_16=9/(4*4097), and the directed weights 256,16 agree.
+Cold occupation q is not the deformation parameter in Wu's paper.
+This does not prove arbitrary signed-spin LSI or the full conjecture.
+The Gibbs equality occupation 1/4097 is outside the claimed interval.
+
+New combined diagonal thermal residual: direct analytic check
+
+Let S=[[A,C],[C*,B]] in the rare-first cold eigenbasis, L=diag(1,sqrt8)/3,
+a=Tr(LA), t=Tr(LB), c=Tr(LC), X=A-aL, F=B-tL, C0=C-cL,
+r=||X||^2+||F||^2, B0=1-s-u. Thermal projection is an orthogonal
+projection on the full complex Hilbert--Schmidt space. Its coefficient
+matrix [[a,c],[conj(c),t]] is Hermitian, giving
+  p=r+2u-2|c|^2, ||C0||^2=u-|c|^2, t^2=B0-||F||^2.
+
+The off-diagonal entry of Tr_w(S^2) is Tr(AC+CB)=0. Cyclicity and
+Tr(LC0)=Tr(LX)=Tr(LF)=0 then give
+  (a+t)c=-Tr((X+F)C0).
+This is an ordinary bilinear trace identity; it does not require real C.
+The Hilbert--Schmidt bound |Tr(MN)|<=||M|| ||N|| applies to this trace
+by taking M* in the inner product. Consequently
+  [(a+t)^2+2r]|c|^2 <= 2ru.
+A,B,L are PSD, so a,t>=0; the denominator is at least
+t^2+2r >= B0+r. Hence |c|^2<=2ru/(B0+r), including r=0.
+There is no inverse of rho and no division by a small eigenvalue.
+
+Substitution into p gives p>=2u+d*r, d=1-4u/B0, when B0>4u.
+On the entire small-s region u<=s(1-s),
+B0-4u=1-s-5u>=1-6s>=431/500>0. Thus this is a global all-energy
+inequality on that region, without the inherited E<=1/3 restriction.
+In E<=k*u, r<=R_k=(k-2)u/d. Since 2r/(B0+r) increases in r,
+  ||F||^2<=R_k and |c|^2/u<=2R_k/(B0+R_k), for u>0.
+These bounds concern the same actual state and residual. No assumption
+of simultaneous equality attainment or independent scalar minimizers
+enters their use. The old three-step finite recurrence supplies a second
+upper bound for ||F||^2 and c, and taking their minima is valid.
+
+For arbitrary Hermitian H=[[h,z],[conj(z),j]], direct multiplication gives
+  ||sqrt8 H e-eH||^2=9|z|^2+(sqrt8 h-j)^2<=9||H||^2.
+The difference is (h+sqrt8 j)^2+9|z|^2. D(L)=0, so the two diagonal
+blocks of D_w have squared norm <=9r. If Tr(LH)=0, h=-sqrt8*j and
+  ||D(H)||^2-(9/2)||H||^2=(81/2)j^2>=0.
+For arbitrary complex C the two off-block squared norms sum exactly to
+  9u+9(|C00|^2+|C11|^2)-18|c|^2.
+Since |c|^2<=|C00|^2+|C11|^2, this is >=9(u-|c|^2).
+These formulas prove (2/9)||D_w||^2>=p directly and establish both new
+crossing estimates without a phase restriction.
+
+All ratio and spectral conditions
+
+The new gain implementation requires positive s and v before dividing
+by u=s(1-s)v. For each independent cap k in {41/20,21/10,11/5} it checks
+k*u<=1/3 on the entire tile. joint_thermal_bounds checks B0>0,d>0 and
+positive t=sqrt(B0-w), with w=min(w3,R_k). It encloses the pointwise
+trace-ratio bound min(delta3^2,2R_k/(B0+R_k)). Interval dependency only
+enlarges bounds; it never asserts common extremizers.
+
+The subsequent checks are beta=t/3-sqrt(w)>sqrt(eta),
+epsilon=min(sqrt(u)/(beta-sqrt(eta)),sqrt(s)/beta)<1/2,
+9(1-trace2)>0, a strictly positive final crossing lower bound, and
+z=sqrt2*(sqrt(eta)/beta)^(1/3)<1. The reciprocal and root domains are
+checked throughout the tile. A failed domain supplies no new gain.
+
+The inherited min--max/Sylvester proof gives the two high S eigenvalues
+>=beta and the low two <=sqrt(eta), and ||P-Q||<=epsilon. It inverts
+only the positive separating gap. O_P and O_Q are orthogonal projections
+on complex matrix Hilbert space even though D_w is not Hermitian.
+The reflection formula gives ||O_P-O_Q||<=2epsilon. Orthogonality and
+reverse triangle yield the stated sqrt(1-4epsilon^2) crossing inequality.
+Using the new diagonal norm and trace bounds gives exactly the direct
+off expression in joint_warm_gain; its strictly positive lower endpoint
+is checked before squaring it.
+
+For a directed warm cell set Xc=2lambda_i^(1/3), Yc=lambda_j^(1/3).
+Its energy is |Jij|^2(Xc-Yc)^2(Xc+Yc)/4, and its D_w norm weight is
+|Jij|^2(Xc^(3/2)-Yc^(3/2))^2. The ratio before the factor 1/4 is
+8/9+f(min(sqrt(Xc),sqrt(Yc))/max(sqrt(Xc),sqrt(Yc))). Independently
+verified the displayed polynomial identity and derivative identity.
+For a high-to-low cell the smaller/larger root ratio is
+(low/high)^(1/3)/sqrt2; for the reverse direction it is
+sqrt2*(low/high)^(1/3), with the ordering guaranteed by z<1.
+Thus BOTH directions are <=z. f decreases on [0,1], giving precisely
+  E>=(2/9)||D_w||^2+(f(z)/4)||O_P D_w||^2.
+No odds factor or factor 1/4 is lost. Equal spectral cells use their
+continuous ratio; zero/zero cells contribute zero. Repeated eigenvalues
+within either separated group and zero low eigenvalues are allowed.
+
+The gain is capped by k-2, so the complementary branch E>k*u proves
+the same all-energy coefficient. Maxima over independent caps, the
+inherited variable gain and the applicable exact 49/2304 are legitimate;
+the gains are not summed. Newly computed gains round downward to 10^-6.
+The inherited fixed rational coefficient may be retained exactly.
+
+The completion-of-squares theorem is also analytically valid: with
+x=sqrt(r/u), b=6epsilon, kappa=f(z)/4, the SAME spectral energy bound
+and p>=2u+d*r give d*x^2+kappa*(A_cross-b*x)_+^2. Weighted
+Cauchy--Schwarz using A_cross<=(A_cross-b*x)_++b*x proves its displayed
+lower bound with positive denominator d+kappa*b^2. One has not added
+two unrelated lower bounds for E. The sealed full-slab executable uses
+the direct gain, without this completion term. The separate coupling
+supplement's numerical witness was not independently rerun here, and
+is not needed for this slab verdict. The below-.055 probe was neither
+run nor used as evidence for any occupation claim.
+
+Inherited bounds, signed cold terms and accounting
+
+Checked the actual immediate antecedent in
+../../next-wu-full-slab-below-629-20261204 against all five supplied hashes:
+  proof.txt: 07d804e2f6c75e189e4f479d406e0917b6638ebfd82960854c446cc19fc80261
+  replay.py: e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685
+  receipt.json: 71081b9e83ddb8c5349e4b25ebe1decab264694045e4b71dbb5e7518f10daf3f
+  independent/audit.txt:
+    316c7416c624ad95363ab6aecfb71ce902a458ca163f84a641cee12fd4082472
+  independent/replay-receipt.json:
+    fad7ffb623edee8e945e630840e1d870a154c7b5305d83595493e8a2fc84dc4a
+Its supplied original, independent and ../inherited-replay.json receipts
+agree on all non-observational fields. No ancestor replay was executed.
+
+Direct AST comparison with that antecedent finds 33 unchanged functions,
+including cold_formula, coupled_thermal_residual, energy_cover,
+entropy_warm_lower, full_cover and the arithmetic/recovery primitives.
+The embedded COLD_SOURCE is byte-identical. Only main and tile_cover
+change among existing functions, and joint_thermal_bounds and
+joint_warm_gain are new. Their implementations were reviewed directly.
+The literal new Q0=29/500 and inherited constants are checked separately
+from function AST equality.
+
+The inherited physical decomposition supplies nonnegative delta_16,G,
+J_sigma,R_sigma. Warm pinching contracts the actual signed cold energy
+by convexity/covariance; it does not preserve that entire energy. Its
+two pinched jumps e and -e have equal energies. Convexity and homogeneity
+give G>=0 for the actual marginal. Recovery is for the SAME physical
+state, and is max(old,Hellinger,KL), never their sum. Hellinger has no
+factor 1/2. The tangent entropy bound is affine in v and concave in s;
+the four corners bound the whole rectangle. Its recovery lower bounds
+hold throughout rectangles, with sign-correct alpha brackets.
+
+The refined signed cold estimate still uses the inherited w3 at kb,
+not the new R_k. Its legitimate substitution is only for ||F||^2 in
+beta,tau,d. In particular |B01|=|F01|<=sqrt(w3/2), and the high dominant
+block has |H01|<=tau*sqrt(w3/2)+s/2. The graph proof keeps literal Z,
+the different directed weights 256,16, and low mass <=eta. The only
+matrix inverse is on its certified positive high block. Cold domains
+check epsilon<1, m=beta^2-eta>0, (1-s-m)/m>=1, and
+1-s-eta>2m, in addition to the radical and gap conditions.
+
+The positive energy term is always theta*ka*u, the TOTAL warm energy.
+The inherited primitive's fixed theta*u/50 floor is explicitly removed
+before using the full new endpoint. Baseline 2u, the new gain and full
+recovery are each counted once. No assertion E<=w3 or E<=R_k is made.
+
+Every used cold bin checks the derivative of its SAME sufficient floor
+throughout q in [29/500,3/50] before evaluating at q=29/500. w3 and gain
+depend on s,v,kb, not q. Differentiation gives the stated coefficient 80
+from 176c+96b and the exact base derivative
+-lambda+544*(xi-s)/(1-2s). Capped directed norms use the uncapped
+derivative below the cap, zero above, and their hull across it.
+Local Lipschitz regularity on positive domains justifies the a.e.
+monotonicity argument. No derivative of a physical state is assumed.
+The independent cold_cell surrogate also checks its directed-root and
+q derivative signs on the whole slab. Failure causes another valid
+floor or subdivision, and cannot admit a cell.
+
+The only reused all-energy sectors are precisely Theorem 65.2's
+s=[1/1250,3/2500],v=[19/20,1],margin>1/50000 and
+s=[3/2500,1/500],v=[49/50,1],margin>1/100000. Their q range
+[1/25,17/250] contains the entire new slab. Sector B requires q>=8/125
+and is correctly excluded. These sector certificates, the 4071-cell
+large-s bound, sharp one-qubit input and external recovery theorems
+remain stated inherited inputs, not freshly established results.
+
+Coverage, all energies, all complex matrices and all ranks
+
+For each accepted nontrivial v tile, closed energy bins are exactly
+adjacent from 2+gain through 4, use ka for positive energy and kb for
+residual upper bounds, and check the entire tail E>=4u. A v tile is
+accepted only after all bins and tail pass. Each accepted v cover has
+exact adjacency 0 through 1; each accepted s strip has exact adjacency
+0 through 23/1000. Binary forest counts, widths and method areas provide
+additional checks, rather than replacing coverage by an area equality.
+Failed tentative covers contribute nothing to the accepted partition.
+
+Hilbert--Schmidt Cauchy--Schwarz gives eta>=s^2, equivalently
+0<=u<=s(1-s). Thus v in [0,1] covers every physical state when s>0.
+At s=0 PSD forces support in the one-dimensional cold support, so
+u=K=0. The first raw strip includes this endpoint without division.
+At s>0,u=0, use the energy-monotone warm floor directly. In the code,
+l=0 implies ulow=0, so the starting and tail warm tests coincide;
+an accepted boundary tile cannot rely on a division by zero E/u.
+At positive u every newly divided quantity has a positive checked
+denominator. There is no faithful-state or real-matrix assumption.
+
+E=1/3 lies in the closed small-energy case. For E>1/3 and s<=23/1000,
+the explicit theta/3-alpha*h(s) bracket exceeds 11/100000000.
+For s>=23/1000 the inherited Theorem 45.2 applies at these actual odds
+and q<=1/5, yielding 72/512125. The alternatives overlap at the s
+endpoint, so no rank or energy regime is omitted. All new bounds are
+unitary/complex Hilbert-space arguments, valid at singular rho and
+repeated spectral values. Continuous positive powers suffice; rho is
+never inverted. Closed antecedent/new intervals meet exactly at 3/50.
+
+Actual independent execution, equality and exact checks
+
+Executed the exact sealed file ONCE, in one process with assertions
+enabled, from this directory:
+  python3.12 -B -u ../replay.py > replay-output.json.tmp 2> replay-stderr.txt
+The process exited 0, stderr was empty, and its source hash was unchanged.
+No supplement, ancestor or lower probe was executed. No subagent or
+second full-cover process was used. The standard-library executable has
+no subprocess, network, multiprocessing or external write path. Its
+embedded exec only defines the reviewed fixed arithmetic namespace.
+
+Complete recursive JSON comparison finds identical top-level key sets,
+54 fields in each receipt. Excluding only elapsed_seconds_display_only,
+maximum_resident_set_size_platform_units, python_version and
+resource_platform leaves 50 fields and 356 scalar leaves, all identical.
+Python/platform themselves agree, 3.12.13/darwin. Parent time and RSS:
+220.4330317080021 seconds, 50184192 bytes. Fresh time and RSS:
+235.28282374993432 seconds, 52789248 bytes. These observations do not
+enter mathematical decisions. The hard CPU cap remains 360 seconds.
+
+Matching essential results:
+  accepted/tested s cells: 2382/4757; maximum depth 14
+  accepted/tested v tiles: 33018/44598; maximum depth 6
+  discarded partial covers: 0
+  finite energy bins: 54982; signed cold/recovery bins: 25209
+  maximum energy depth: 11
+  exact total sv area: 23/1000; sqv volume: 23/500000
+  partition SHA-256:
+    36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931
+  minimum sufficient tile floor:
+    27637305910945091/250000000000000000000000
+  minimum used cold q derivative lower enclosure:
+    3975077121519907381853/1000000000000000000000000 > 0
+The sufficient tile floor is strictly above 11/100000000, which is
+strictly above the claimed margin 1/10000000. It is not a physical
+infimum or an attainment assertion.
+
+Independent Fraction computations checked the count sum, binary forest
+4757=2*2382-7, method-area sum, volume, strict margin ordering,
+positive derivative, complementary-regime floors, sector inclusion and
+exclusion, global 431/500 denominator floor, exact alpha/theta, and
+the directed-ratio polynomial and derivative. These computations did
+not call a replay function or rerun any certificate. Static AST checks
+find no floating literal or literal numeric true-division expression in
+the executable or embedded arithmetic. Signed interval products use all
+four endpoints, square handles zero crossings, reciprocal excludes zero,
+root bounds use integer comparisons, and the 16/24-term range-reduced
+arctanh logarithm tails and negative binary-exponent brackets are correct.
+Structural or CPU budget exhaustion fails instead of emitting PASS.
+
+Minimal retained receipt and cleanup
+
+replay-receipt.json records the exit, exact source seal, complete
+non-observational comparison, observations and essential certificate.
+The canonical full non-observational JSON SHA-256 (sorted keys, compact
+separators, ensure_ascii=True) is
+f25b2a328daf8dc2405b8de8020016ab31a063e65f4ef9a93315bfa8edd93eb5.
+The complete fresh stdout SHA-256 before reducing to the minimal receipt
+was 78bb4a6410407952ee69940858884fb88ef46fbdf7c1381d7107085fba74f4fd.
+The redundant full stdout, empty stderr and temporary source-pin JSON
+were removed after their checks were incorporated here. Existing
+brief.txt and flight.json were untouched. No worktree, cache, bytecode,
+download or persistent background process was created. The parent,
+antecedent, original paper and theory-source artifacts were not edited.
+No Lean process, Git command, network call or external publication was
+performed. Outside this directory only the explicitly requested
+runner-owned attempt's worker result envelope and sentinel are written,
+through .tmp files and atomic renames.
+```
+

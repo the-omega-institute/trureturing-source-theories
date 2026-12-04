@@ -1,0 +1,33 @@
+**Proposition 72.4 (Completed-square same-energy gain and a uniform witness).** Under the checked branch conditions of Lemma 72.3, with the same actual residual $r$, let $x=\sqrt{r/u}$ and $b=6\epsilon$. Then
+
+$$
+\frac{E-2u}{u}\ge d x^2+\kappa(A_{\rm cross}-b x)_+^2
+\ge\frac{\kappa A_{\rm cross}^2d}{d+\kappa b^2}.
+$$
+
+Any nonnegative certified lower bound for this last expression, capped by $k-2$, gives an all-energy coefficient $E\ge(2+g_k)u$ by the same complementary-energy argument as Lemma 72.3. On the entire closed rectangle
+
+$$
+s\in\left[\frac{14999}{10000000},\frac{15001}{10000000}\right],\qquad
+v\in\left[\frac{8999}{10000},\frac{9001}{10000}\right],
+$$
+
+the supplement verifies at comparison cap $k=21/10$ the inherited rounded gain $55047/1000000$, direct combined-residual gain $59177/1000000$, and completed-square rounded gain $69269/1000000$. Every physical state in this rectangle, with all complex phases, ranks and warm energies allowed, therefore satisfies
+
+$$
+E\ge\frac{2069269}{1000000}u\ge\frac{2069}{1000}u.
+$$
+
+The gain improvement over the inherited coefficient is $7111/500000>13/1000$. Throughout the rectangle, the inherited diagonal-norm bound divided by $u$ exceeds $17/10$, the new valid bound is less than $1$, and the new $|c|^2/u$ bound is less than $1/3000$. These compare sufficient estimates and make no assertion of physical attainment.
+
+Proof. Retain the actual $r$ in both $p\ge2u+d r$ and the crossing estimate. They enter the single spectral energy inequality $E\ge p+\kappa\|\mathcal O_PD_w\|^2$, giving the first bound. Since $A_{\rm cross}\le(A_{\rm cross}-b x)_++b x$, weighted Cauchy–Schwarz gives
+
+$$
+A_{\rm cross}^2\le\bigl[d x^2+\kappa(A_{\rm cross}-b x)_+^2\bigr]
+\left(\frac{b^2}{d}+\frac1\kappa\right).
+$$
+
+The denominator is positive. This proves the bound on every $x\ge0$, including the zero-positive-part region, without adding two unrelated energy bounds. The supplement checks the corresponding polynomial identity with integer coefficients, all branch domains, the global denominator floor $431/500$, the whole-rectangle outward intervals, 33 unchanged antecedent function ASTs and the exact full-replay source hash. The numerical claims follow from its exact receipt and its independent matching replay. The full-slab theorem uses the direct gain alone; this proposition supplies no completed occupation certificate below $29/500$.
+
+To reproduce the supplement, save §72.8 as `replay.py` and §72.12 as `coupling-replay.py` in the same directory, then run `python3.12 -B coupling-replay.py > fresh-coupling-receipt.json`. Importing the full replay defines its arithmetic without running its full cover. The supplement verifies that file's exact SHA-256 and has its own 30-second hard CPU cap. Preserve the sealed original receipt separately.
+

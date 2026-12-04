@@ -1,0 +1,14 @@
+**Theorem 72.1 (Strict physical signed cubic deficit on the new closed slab).** Relative to the physical residual, recovery, signed cold and large-marginal inputs explicitly recorded in §§45–46, 59–65 and 69–71, every complex trace-one PSD $\rho\in M_4(\mathbb C)$ satisfies
+
+$$
+\frac{29}{500}\le q\le\frac3{50}
+\quad\Longrightarrow\quad
+\Delta(\rho)>\frac1{10000000}.
+$$
+
+The quantifiers include every warm occupation and energy, all complex phases and eigenframes, all spectral multiplicities and ranks $1,2,3,4$. Combining this theorem with the antecedent gives the same strict inequality for every $q\in[29/500,271/4000]$.
+
+For the original homogeneous cubic problem, every nonzero PSD $X$ has $Y=D^{1/6}XD^{1/6}$, $T=\operatorname{Tr}Y^3>0$ and $\rho=Y^3/T$; the inherited normalization identifies its homogeneous deficit with $T\Delta(\rho)$. Thus the new occupation slab has strict margin $T/10000000$. The Gibbs equality occupation $1/4097$ is outside this slab.
+
+Proof. The matrix estimates below strengthen the warm input to the same physical signed cold/recovery decomposition as §71. The closed rational cover and the separate endpoint, high-energy and large-marginal branches complete the argument. The full analytic proof and exact executable are preserved below; their inherited dependencies are stated rather than presented as newly re-executed results.
+
