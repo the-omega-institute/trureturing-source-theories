@@ -1,0 +1,113 @@
+**Theorem 195.2 (Uniform entropy scale and bounded-cell commutant obstruction).** For (195.1), write $D_0=D(P\Vert Q)$ and let $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$ be the actual loss to $R$. Then
+
+$$
+\left(\frac{3\epsilon}{50}\right)^2\le\Delta\le\frac{16}{3}\epsilon^2.
+\tag{195.4}
+$$
+
+For any common stochastic splitting of the labels into at most $m$ nonempty cells, let $w_b,S_b$ be its cell weight and conditional reference. Let $\mathcal A_b$ be the common commutant of its active $T_j$ and $E_b$ its trace-preserving conditional expectation. The optimal subtraction supplied by the normalized positive common-commutant reference tilts of Lemma 192.1 is
+
+$$
+\mathcal T=\sum_b w_bD(E_b(r)\Vert E_b(S_b)).
+$$
+
+It obeys
+
+$$
+D_0-\mathcal T\ge\left(1-\frac mn\right)D_0
+-\frac mn\frac{16}{3}\epsilon^2,\qquad D_0\ge\frac1{18}.
+\tag{195.5}
+$$
+
+For each fixed $C\ge0$, the comparison $D_0-\mathcal T\le C\Delta$ therefore requires
+
+$$
+\frac mn\ge\frac{D_0-C\Delta}{D_0+(16/3)\epsilon^2}
+\ge1-96(C+1)\epsilon^2.
+\tag{195.6}
+$$
+
+Thus this exact local-algebra certificate requires nearly singleton cells as $\epsilon\downarrow0$, uniformly in $q$, including arbitrary positive $q=q(\epsilon,n)\downarrow0$.
+
+*Proof.* Tensor additivity gives $D(r\Vert A)=D_0$. Equal label weights give
+
+$$
+\Delta=\frac1n\sum_j f(\epsilon t_j),\qquad
+f(x)=D(r\Vert A+xH)-D(r\Vert A).
+$$
+
+For $u\ge0$ put $R_u=(A+uI)^{-1}$, $F_u=R_u^{1/2}HR_u^{1/2}$ and $B_u=A(A+uI)^{-1}$. The logarithm integral and the exact identity
+
+$$
+(I+xF_u)^{-1}=I-xF_u+x^2F_u^2(I+xF_u)^{-1}
+$$
+
+give
+
+$$
+f(x)=x^2\int_0^\infty
+\operatorname{Tr}\!\left[rR_u^{1/2}F_u^2(I+xF_u)^{-1}R_u^{1/2}\right]du.
+\tag{195.7}
+$$
+
+The linear term is $-x\operatorname{Tr}(rR_uHR_u)$ at each $u$; it vanishes because $r,R_u$ preserve the $K$ index and $H$ flips it. Formula (195.7) is an exact resolvent formula, with no Taylor truncation. All integrals here converge for each $q>0$.
+
+Since $A$ commutes with $R_u$,
+
+$$
+F_u=B_u^{1/2}GB_u^{1/2},\qquad 0\le B_u\le I,\qquad
+\|F_u\|\le2,\qquad
+F_u^2\le B_u^{1/2}G^2B_u^{1/2}\le4B_u.
+$$
+
+For $0\le x\le1/8$, the inverse in (195.7) lies between $(4/5)I$ and $(4/3)I$ and commutes with $F_u^2$. Congruence followed by tracing against $r\ge0$ is therefore valid. Spectral calculus gives
+
+$$
+\int_0^\infty R_u^{1/2}B_uR_u^{1/2}du=I,
+\qquad \int_0^\infty\frac a{(a+u)^2}du=1\quad(a>0).
+$$
+
+The upper bound is $f(x)\le(16/3)x^2$. For the lower bound, $A\le I$ implies $R_u\ge(1+u)^{-1}I$, and
+
+$$
+R_u^{1/2}F_u^2R_u^{1/2}=R_uHR_uHR_u
+=(R_u^{1/2}HR_u)^*(R_u^{1/2}HR_u).
+$$
+
+The least-singular-value inequality on the two sides of $H$ gives $\|R_u^{1/2}HR_u\|_2^2\ge(1+u)^{-3}\|H\|_2^2$. Using $r\ge(2/15)I$, (195.3), and $\int_0^\infty(1+u)^{-3}du=1/2$ yields
+
+$$
+f(x)\ge\frac45\frac2{15}\frac{27}{100}\frac12x^2
+=\frac9{625}x^2.
+$$
+
+Since $1/4\le t_j^2\le1$, this proves (195.4).
+
+For $j\ne k$, the matrices $T_j,T_k$ linearly generate $A,H$:
+
+$$
+H=\frac{T_j-T_k}{\epsilon(t_j-t_k)},\qquad
+A=\frac{t_jT_k-t_kT_j}{t_j-t_k}.
+$$
+
+The four entries $3(1-q)/5,2(1-q)/5,3q/5,2q/5$ of $A$ are distinct in the stated range. A matrix commuting with $A$ is diagonal; commuting with $H$ forces its entries equal along the connected path. Thus every active set containing at least two labels has common commutant $\mathbb CI_4$, irrespective of the spacing of the distinct $t_j$.
+
+Explicitly write a stochastic splitting as $k_{bj}\ge0$, $\sum_b k_{bj}=1$. Then
+
+$$
+w_b=\frac1n\sum_jk_{bj},\qquad
+S_b=\frac{\sum_jk_{bj}T_j}{\sum_jk_{bj}},
+$$
+
+and its source conditional is exactly $r$. For a nonsingleton active set, $E_b(r)=E_b(S_b)=I_4/4$, and its subtraction is zero. In a singleton cell with label $j$, data processing bounds its subtraction per unit mass by $D(r\Vert T_j)\le D_0+U$, where $U=(16/3)\epsilon^2$. If $J_{\rm sing}$ denotes the original labels appearing in singleton cells, their total cell mass is
+
+$$
+\frac1n\sum_{j\in J_{\rm sing}}
+\sum_{b:\operatorname{active}(b)=\{j\}}k_{bj}
+\le\frac{|J_{\rm sing}|}{n}\le\frac mn.
+$$
+
+This includes splitting a single label among several singleton cells. Lemma 192.1 therefore gives $\mathcal T\le(m/n)(D_0+U)$. The class is normalized common-commutant tilts, rather than unrestricted reference changes or arbitrary decoders. Even allowing scalar redistribution of the total reference cell masses cannot increase the optimum: original source and reference cell masses coincide, and the scalar correction subtracts the nonnegative classical relative entropy from those masses.
+
+The norm-one Pauli observable has $\operatorname{Tr}X(P-Q)=1/3$. Full-norm Pinsker gives $D_0\ge\frac12(1/3)^2=1/18$, proving (195.5). Rearrangement gives the first inequality of (195.6); its right side is at least $1-(C\Delta+U)/D_0\ge1-96(C+1)\epsilon^2$. In particular if $n\ge2m$, then $D_0-\mathcal T\ge1/36-(8/3)\epsilon^2>C\Delta$ whenever $\epsilon^2<1/[96(2C+1)]$. This proves the claimed obstruction. $\square$
+

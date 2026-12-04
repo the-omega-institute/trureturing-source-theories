@@ -1,0 +1,6 @@
+## 195. An affine collapsing family separates physical grouping from exact commutant budgets
+
+The new results concern a common source conditional and equal source/reference label weights. Section 195 gives an explicit noncommuting affine family with simultaneous retained-reference and joint-reference spectral collapse. Sections 196–198 prove a general floorless finite-grouping theorem in a relative neighborhood of a sufficient reference. Section 199 adds a uniform energy-tail hypothesis to compare the true three-state product experiments, including their recomputed ordinary benchmarks. The positive results do not assume a spectral floor.
+
+All spaces are finite dimensional. Logarithms are natural. The notation $\|\cdot\|_1$ means the full trace norm and $\|\cdot\|_2$ the Hilbert–Schmidt norm. Root fidelity is $F(\rho,\omega)=\|\sqrt\rho\sqrt\omega\|_1$; statistical trace distance in §199 is $\frac12\|\rho-\omega\|_1$. Inverses are on the stated support, extended by zero. When a common support $E$ is proper, $I_E=\Pi_E$ is the identity in all root-difference estimates.
+

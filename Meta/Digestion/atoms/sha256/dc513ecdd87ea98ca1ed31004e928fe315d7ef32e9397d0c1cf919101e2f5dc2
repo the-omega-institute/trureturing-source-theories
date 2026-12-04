@@ -1,0 +1,167 @@
+**Theorem 198.1 (Actual grouping with no spectral floor).** Let $R,K$ be finite dimensional with $\dim(R\otimes K)\le d$. For finitely many positive weights $\beta_j$ summing to one, the actual source/reference on $RK$ and a classical environmental label are
+
+$$
+\rho=\bigoplus_j\beta_jr,\qquad
+\sigma=\bigoplus_j\beta_jT_j.
+\tag{198.1}
+$$
+
+Thus the source conditional is common and the label weights are equal under source and reference; the $\beta_j$ need not be equal to one another. Write $P=\operatorname{Tr}_K r$. Suppose a density $A$ supports $r$, every $T_j$ has the same retained state $Q=\operatorname{Tr}_K A$, and, for a fixed $0\le\gamma<1$,
+
+$$
+D(r\Vert A)=D(P\Vert Q),\qquad
+(1-\gamma)A\le T_j\le(1+\gamma)A.
+\tag{198.2}
+$$
+
+For every $a>0$ there is a deterministic grouping $M$ merging only the environmental labels, with cell count bounded solely by $d,\gamma,a$, such that
+
+$$
+\|\rho-\mathcal D_\sigma M(\rho)\|_1\le a\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y,
+\tag{198.3}
+$$
+
+where $\Delta=\sum_j\beta_jD(r\Vert T_j)-D(P\Vert Q)$. The map leaves $RK$ untouched, hence preserves both actual retained margins; $Y_T$ is recomputed from the grouped reference and retained $P,Q$. The decoder is the actual completed ordinary Petz decoder against $\sigma$. No positive lower bound on any nonzero eigenvalue is assumed.
+
+*Proof.* The orders in (198.2) force all references and all cell averages to have common support $E=\operatorname{supp}A$, with $r$ supported in $E$. All following operations take place on $E$ and all occurrences of the identity in differences mean $I_E$. Define $H_j=T_j-A$ and the Hilbert seminorm
+
+$$
+\mathcal E(H)=\int_0^\infty
+\|R_A(u)^{1/2}H R_A(u)\sqrt r\|_2^2du.
+\tag{198.4}
+$$
+
+The real vector space of supported Hermitian matrices has dimension at most $d^2$. Its quotient by the kernel of $\mathcal E^{1/2}$ is a finite dimensional normed space.
+
+For each $j$, $A+xH_j$ is a density with retained $Q$ on an open interval about zero, by the relative bound. Data processing says $D(r\Vert A+xH_j)\ge D(P\Vert Q)$, with equality at zero. Differentiability on $E$ therefore makes the linear term vanish. Lemma 197.1 and $R_{T_j}\ge R_A/(1+\gamma)$ give
+
+$$
+\sum_j\beta_j\mathcal E(H_j)\le(1+\gamma)\Delta.
+\tag{198.5}
+$$
+
+If $\Delta=0$, all nonnegative increments $D(r\Vert T_j)-D(P\Vert Q)$ vanish. Supported Petz equality gives the original benchmark $Y=\rho$. Joint convexity in the reference and data processing give equality also for any cell average, so $Y_T=M\rho$. Reverse benchmark transport, proved below, then gives exact source decoding. A one-cell grouping suffices. Hence suppose $\Delta>0$.
+
+Choose a threshold $M_0>0$. Put all labels with $\mathcal E(H_j)>M_0^2\Delta$ in one tail cell if that set is nonempty. Its mass is at most $(1+\gamma)/M_0^2$. On the remaining labels cover $H_j/\sqrt\Delta$ in the energy quotient at radius $\xi>0$, and also cover
+
+$$
+G_j=A^{-1/2}H_jA^{-1/2},\qquad\|G_j\|\le\gamma,
+$$
+
+at radius $\zeta>0$ in operator norm. A radius-$R$ ball in a normed real space of dimension at most $d^2$ has a radius-$t$ cover with at most $(1+2R/t)^{d^2}$ centers: take a maximal $t$-separated set and compare disjoint radius-$t/2$ balls with the ball of radius $R+t/2$. Refine the two covers, assigning each point to one covering ball in each net.
+
+For a regular nonempty cell set
+
+$$
+w_b=\sum_{j\in b}\beta_j,\qquad
+S_b=\frac1{w_b}\sum_{j\in b}\beta_jT_j,
+\qquad H_b=S_b-A,\qquad G_b=A^{-1/2}H_bA^{-1/2}.
+$$
+
+Convexity and the two net diameters give
+
+$$
+\mathcal E(H_j-H_b)^{1/2}\le2\xi\sqrt\Delta,
+\qquad \|G_j-G_b\|\le2\zeta.
+\tag{198.6}
+$$
+
+We next compare a cell Jensen remainder to base energy, retaining the matrix order. For $K_j=T_j-S_b$, put $F_K=R_A^{1/2}K_jR_A^{1/2}$ and $F_b=R_A^{1/2}H_bR_A^{1/2}$ at each $u$. Since $R_{S_b}=R_A^{1/2}(I_E+F_b)^{-1}R_A^{1/2}$,
+
+$$
+\begin{aligned}
+R_A^{1/2}K_jR_{S_b}\sqrt r
+&=F_K(I_E+F_b)^{-1}R_A^{1/2}\sqrt r\\
+&=F_KR_A^{1/2}\sqrt r
+-F_K(I_E+F_b)^{-1}F_bR_A^{1/2}\sqrt r.
+\end{aligned}
+$$
+
+Here $\|F_K\|\le\|G_j-G_b\|$, $\|F_b\|\le\gamma$, and $R_{T_j}\le R_A/(1-\gamma)$. Integrated Hilbert–Schmidt Minkowski in (197.1) proves
+
+$$
+J_r(T_j,S_b)^{1/2}\le\frac1{\sqrt{1-\gamma}}
+\left[\mathcal E(K_j)^{1/2}
++\frac{\|G_j-G_b\|}{1-\gamma}\mathcal E(H_b)^{1/2}\right].
+\tag{198.7}
+$$
+
+Jensen in the energy seminorm gives $\sum_bw_b\mathcal E(H_b)\le\sum_j\beta_j\mathcal E(H_j)$. Weighted $L^2$ Minkowski over regular labels, using (198.5)–(198.7), yields
+
+$$
+\left(\sum_{\rm reg}\beta_jJ_r(T_j,S_{b(j)})\right)^{1/2}
+\le a_0\sqrt\Delta,\qquad
+a_0=\frac{2\xi+2\zeta\sqrt{1+\gamma}/(1-\gamma)}{\sqrt{1-\gamma}}.
+\tag{198.8}
+$$
+
+On all cells the linear terms in (197.1) average to zero. Therefore
+
+$$
+\sum_j\beta_jJ_r(T_j,S_{b(j)})
+=D(\rho\Vert\sigma)-D(M\rho\Vert M\sigma)
+=\Delta-\Delta_T\le\Delta.
+\tag{198.9}
+$$
+
+The last inequality is data processing from the grouped state to $R$; the first data processing inequality also gives $\Delta_T\le\Delta$.
+
+For the physical channel use environmental Kraus operators $I_K\otimes|b(j)\rangle\langle j|$. Its ordinary reference decoder has supported branch operators $\sqrt{\beta_j/w_b}\,V_j$ from $b$ to $j$, with $V_j=\sqrt{T_j}S_b^{-1/2}$. It sends source block $w_br$ to blocks $\beta_jV_jrV_j^*$. Explicitly, if $s_T=\operatorname{supp}(M\sigma)$, one such completion is
+
+$$
+\mathcal D_\sigma(Z)=\sqrt\sigma\,M^*\!\left((M\sigma)^{-1/2}Z(M\sigma)^{-1/2}\right)\sqrt\sigma
+++\operatorname{Tr}((I-s_T)Z)\sigma.
+$$
+
+The first term is completely positive with trace $\operatorname{Tr}(s_TZ)$; the reset is completely positive with the complementary trace. Thus the completion is CPTP on the whole output space. Its reset vanishes on the actual supported source, reference and benchmark. Crucially,
+
+$$
+\sum_{j\in b}\beta_jV_j^*V_j=w_bI_E,
+\qquad
+\sum_{j\in b}\beta_j\|V_j\sqrt r\|_2^2=w_b.
+\tag{198.10}
+$$
+
+For any union of whole cells of mass $w$, expand $V_jrV_j^*-r$ into two products. Hölder bounds each trace norm by
+
+$$
+\|(V_j-I_E)\sqrt r\|_2\big(\|V_j\sqrt r\|_2+1\big).
+$$
+
+The weighted sum of squares of the second factor is at most $4w$ by (198.10) and Cauchy–Schwarz. Lemma 197.1 therefore gives
+
+$$
+\sum_j\beta_j\|V_jrV_j^*-r\|_1
+\le2C_d\sqrt w
+\left(\sum_j\beta_jJ_r(T_j,S_{b(j)})\right)^{1/2}
+\tag{198.11}
+$$
+
+on that union. Apply this separately to the tail cell, using its mass bound and (198.9), and to the regular cells using (198.8). The full error is at most
+
+$$
+2C_d\left(\frac{\sqrt{1+\gamma}}{M_0}+a_0\right)\sqrt\Delta.
+$$
+
+Choose $M_0$ large and positive $\xi,\zeta$ small so that each term contributes at most $a\sqrt\Delta/2$. The cell count is bounded by
+
+$$
+1+\left\lceil(1+2M_0/\xi)^{d^2}\right\rceil
+\left\lceil(1+2\gamma/\zeta)^{d^2}\right\rceil.
+\tag{198.12}
+$$
+
+For completeness, all benchmark statements use the actual retained pair. Let $L=(Q^{-1/2}PQ^{-1/2})\otimes I_K$. Positivity implies $\operatorname{supp}P\subset\operatorname{supp}Q$ and $E\subset\operatorname{supp}Q\otimes K$. The benchmarks have actual blocks
+
+$$
+Y_j=\beta_j\sqrt{T_j}L\sqrt{T_j},\qquad
+(Y_T)_b=w_b\sqrt{S_b}L\sqrt{S_b}.
+\tag{198.13}
+$$
+
+They are normalized because every conditional reference has retained state $Q$. Multiplying a grouped benchmark block by the supported decoder branches cancels $S_b^{-1/2}\sqrt{S_b}=\Pi_E$ on the reference roots, giving $\mathcal D_\sigma(Y_T)=Y$. The same calculation gives $\mathcal D_\sigma(M\sigma)=\sigma$. It does not assert $M(Y)=Y_T$. Neither $E$ being a tensor product nor $L$ preserving $E$ is required: the reference roots compress $L$ to $\Pi_EL\Pi_E$ automatically. This proves all of (198.3). $\square$
+
+The affine family satisfies (198.2) with $A=Q\otimes\tau$, $r=P\otimes\tau$ and $\gamma=1/4$. Theorem 195.2 consequently separates exact bounded-cell commutant budgets even within this sufficient relative neighborhood. For differing source conditionals, the decoder's common baseline no longer reduces to $r$; Theorem 198.1 makes no assertion for that enlarged class.
+

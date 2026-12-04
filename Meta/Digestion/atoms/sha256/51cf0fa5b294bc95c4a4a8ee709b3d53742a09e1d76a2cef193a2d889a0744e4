@@ -1,0 +1,32 @@
+**Definition 195.1 (Physical affine family).** Let $R=K=\mathbb C^2$, in retained-first order $(00,01,10,11)$. For the real Pauli flip $X$, set
+
+$$
+P=\frac{I+X/3}{2},\qquad Q=\operatorname{diag}(1-q,q),\qquad
+\tau=\operatorname{diag}(3/5,2/5),\qquad
+A=Q\otimes\tau,\qquad r=P\otimes\tau,
+\qquad 0<q\le\frac14.
+$$
+
+Let $G$ be the adjacency matrix of the path $00\leftrightarrow01\leftrightarrow10\leftrightarrow11$, with all three edge weights one, and put $H=\sqrt A\,G\sqrt A$. Choose $0<\epsilon\le1/8$ and $n$ distinct $t_j\in[1/2,1]$. The actual states, including their label weights, are
+
+$$
+T_j=A+\epsilon t_jH,\qquad
+\rho=\bigoplus_{j=1}^n\frac rn,\qquad
+\sigma=\bigoplus_{j=1}^n\frac{T_j}{n}.
+\tag{195.1}
+$$
+
+Every path edge changes the $K$ index, so $\operatorname{Tr}_K H=0$. Consequently every $T_j$ has retained state $Q$, and the actual retained source/reference are $P,Q$. In particular $[P,Q]\ne0$. Since $\|G\|\le2$,
+
+$$
+(1-2\epsilon)A\le T_j\le(1+2\epsilon)A.
+\tag{195.2}
+$$
+
+The matrices $T_j$ are faithful densities. The least eigenvalue of $Q$ is $q$, while $\lambda_{\min}(T_j)$ is between $3q/10$ and $q/2$. The source conditional $r$ remains faithful with least eigenvalue $2/15$; the joint source blocks have the additional factor $1/n$. The bright path edge $00\leftrightarrow01$ has weight $(1-q)\sqrt6/5$, whence
+
+$$
+\|H\|_2^2\ge 2\frac{6(1-q)^2}{25}\ge\frac{27}{100}.
+\tag{195.3}
+$$
+

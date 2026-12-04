@@ -1,0 +1,19 @@
+**Proposition 199.3 (The extra tail hypothesis does not follow from the total energy bound).** Even within (198.2), the bound (198.5) alone does not imply a common $w(M)\to0$ for the entire class.
+
+*Proof.* Fix $0<c_0<1$ and take $P=Q=I_2/2$, $r=A=I_4/4$ on $R\otimes K$ with $\dim K=2$. Let
+
+$$
+T_0=A,\qquad
+T_1=Q\otimes\operatorname{diag}((1+c_0)/2,(1-c_0)/2),
+\qquad \beta_1=p,\quad\beta_0=1-p.
+$$
+
+These have common retained $Q$, exact sufficiency at $A$, and relative radius $\gamma=c_0$. Since $H_1$ has eigenvalues $\pm c_0/4$, direct integration in (198.4) gives
+
+$$
+\mathcal E(H_1)=c_0^2/2,\qquad
+\Delta=pd_0,\qquad d_0=-\tfrac12\log(1-c_0^2)>0.
+$$
+
+For each fixed $M$, sufficiently small positive $p$ puts label 1 in the tail. Its weighted tail energy divided by $\Delta$ is then $c_0^2/(2d_0)>0$, independent of $p$. No common function tending to zero can satisfy (199.1) for this full class. This is a limitation of the added hypothesis, not a proof that physical grouping fails without it. $\square$
+

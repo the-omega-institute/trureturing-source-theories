@@ -1,0 +1,43 @@
+**Theorem 195.3 (Uniform physical grouping despite the obstruction).** For every $a>0$, (195.1) has a deterministic physical environmental grouping with at most $\max(1,\lceil200/a\rceil)$ occupied labels and
+
+$$
+\|\rho-\mathcal D_\sigma M(\rho)\|_1\le a\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\qquad
+\mathcal D_\sigma(Y_T)=Y.
+\tag{195.8}
+$$
+
+Here $Y,Y_T$ are the original and recomputed ordinary Petz benchmarks for the actual retained pair. The decoder is the completed ordinary Petz decoder of $M$ against the original $\sigma$.
+
+*Proof.* Partition $[1/2,1]$ into intervals of length at most $h\le1/2$. The environment Kraus operators are $I_K\otimes|b(j)\rangle\langle j|$; their adjoint products sum to the identity. They define a CPTP map on all environmental matrices. In an occupied cell of size $n_b$, set
+
+$$
+\bar t_b=\frac1{n_b}\sum_{j\in b}t_j,\qquad
+S_b=A+\epsilon\bar t_bH,\qquad V_j=\sqrt{T_j}S_b^{-1/2}.
+$$
+
+The grouped blocks are $(n_b/n)r,(n_b/n)S_b$. Inserting these actual blocks in the ordinary Petz formula gives decoded block $n^{-1}V_jrV_j^*$. Its trace is $n^{-1}\operatorname{Tr}(V_jrV_j^*)$, which need not equal $1/n$ individually; the decoded traces over the cell sum to $n_b/n$. Equality of source/reference label weights is what cancels the cell masses.
+
+Since $|t_j-\bar t_b|\le h$, $-2A\le H\le2A$, and $S_b\ge(3/4)A$,
+
+$$
+(1-z)S_b\le T_j\le(1+z)S_b,\qquad
+z=\frac83\epsilon h\le\frac16.
+$$
+
+Lemma 193.3 with dimension four gives
+
+$$
+\|V_j-I\|\le\frac{2z\sqrt{1+z}}{1-z}\le3z,\qquad
+\|V_j\|\le\sqrt{1+z}<2.
+$$
+
+The second assertion follows in the order $V_j^*V_j=S_b^{-1/2}T_jS_b^{-1/2}\le(1+z)I$. Expanding $V_jrV_j^*-r$ in its two factors and applying Schatten Hölder yields
+
+$$
+\|\rho-\mathcal D_\sigma M(\rho)\|_1
+\le9z\le24\epsilon h\le400h\sqrt\Delta.
+$$
+
+Take $h=\min(1/2,a/400)$. There are at most $\max(1,\lceil200/a\rceil)$ intervals. Loss contraction and reverse transport of the recomputed benchmark are the supported physical identities (192.3)–(192.6); §198 also derives them in the present common-conditional setting. The estimates hold for every positive $q$ without interchanging a singular limit with an integral. This proves (195.8). The certificate obstruction in Theorem 195.2 consequently does not obstruct actual decoding. $\square$
+
