@@ -1,0 +1,28 @@
+**Lemma 46.1 (Late physical multiplier).** Let $J=\{-L,-L+2,\ldots,L\}$, and $Z_s(0)=1$ be the normalized zonal function with degree $s-\nu$. Define rational $c_j(s)$ by
+
+$$
+Z_{\nu+L}(\theta)Z_s(\theta)=\sum_{j\in J}c_j(s)Z_{s+j}(\theta),\qquad
+\cos\theta Z_s=\frac{s+\nu}{2s}Z_{s+1}+\frac{s-\nu}{2s}Z_{s-1}.
+\tag{46.1}
+$$
+
+For all sufficiently large physical degrees $l$, the scalar multiplier of $\mathcal C_L$ is
+
+$$
+\begin{aligned}
+\mathcal A_L(s)&=\sum_{j\in J}c_j(s)I_j(s),\\
+I_j(s)&=\int_0^1\rho^{2s+j+1}F_L(\rho)
+ \frac{U_s(-\kappa,\rho)}{U_s(-\kappa,1)}
+ \frac{U_{s+j}(\Lambda,\rho)}{U_{s+j}(\Lambda,1)}\,d\rho,\\
+U_s(v,\rho)&=\sum_{a\ge0}\frac{(-v\rho^2/4)^a}{a!(s+1)_a},\qquad
+E_s(v,\rho)=\sum_{a\ge0}\frac{(-v\rho^2/4)^a}{a!\Gamma(s+a+1)}.
+\end{aligned}
+\tag{46.2}
+$$
+
+The coefficients have finitely many poles, satisfy $\sum c_j=1$, $c_j(-s)=c_{-j}(s)$, and $c_j(s)=c_j^0+O(|s|^{-1})$ with strictly positive symmetric $c_j^0=c_{-j}^0$. The multipliers are meromorphic on $\operatorname{Re}s>-1$ and holomorphic bounded on a sufficiently far right half-plane.
+
+*Proof.* Multiplication by a degree-$L$ harmonic couples only $q=l+j$, $j\in J$. Take $l$ beyond every resonant degree plus $L$; the outgoing solutions in these degrees are then genuinely nonresonant. By the addition theorem, the kernel of $C_L^{-1}\sum_a M(Y_a)\Pi_qM(Y_a)$ is $(\dim\mathcal H_q/|\Sigma|)Z_{\nu+L}Z_{\nu+q}$. Funk–Hecke and zonal orthogonality identify its degree-$l$ scalar with the coefficient of $Z_{\nu+q}$ in $Z_{\nu+L}Z_{\nu+l}$, exactly $c_j(s)$. The radial power from physical volume is $l+q+n-1=2s+j+1$. There is no additional multiplicity factor.
+
+Apply the recurrence repeatedly to the fixed normalized Gegenbauer polynomial. It proves the rational assertions, their reflection symmetry, and the exact coefficient sum. At large order each recurrence weight tends to $1/2$; the limits are the Fourier coefficients of that fixed polynomial. The generating function $(1-te^{i\theta})^{-\nu}(1-te^{-i\theta})^{-\nu}$ shows each allowed coefficient is positive and symmetric. In particular $\sum_jjc_j(s)=O(|s|^{-1})$. Use $E_s=U_s/\Gamma(s+1)$ in the quotients to remove artificial coefficient poles. The small-radius power has $j+L\ge0$, giving local normal convergence for $\operatorname{Re}s>-1$. On a far right half-plane the normalized series are $1+O(1/\operatorname{Re}s)$ uniformly in radius and all finite shifts, so denominators are nonzero and integrals bounded.
+

@@ -1,0 +1,5 @@
+**Lemma 45.2 (Exterior correction for arbitrary multiplicity).** If $B_1h=0$, there is a finite real matrix $D_{ab}$ such that
+$\widetilde a_a=a_a-\sum_bD_{ab}\psi_b$ is supported in $K$ for every $a$.
+
+*Proof.* The restrictions of all $\psi_a$ to either open patch are independent: a vanishing combination would give an eigenfunction with both zero Dirichlet and Neumann data there, hence zero by boundary uniqueness. Physical Gram duals on $D_0$ applied to $B_1h=0$ give $Q_Na_a=0$. Thus $a_a=\sum_bD_{ab}\psi_b$ on $N_0$. On the connected exterior $\Sigma\setminus K$, the source $(E_\kappa h)\phi_a$ and its finite removed projection are analytic on boundary collars. Analytic Dirichlet regularity for $S_\Lambda$, with zero boundary value, makes $a_a$ analytic there. The equality continues over that exterior. No skew condition on $D$ is needed. Each $\psi_b$ is a finite spherical harmonic sum, even if different angular degrees share $\Lambda$.
+

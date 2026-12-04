@@ -1,0 +1,10 @@
+## 46. Exact angular multiplier and the nonexceptional dimensions
+
+For the uniqueness proof only, pass by the fixed dilation and physical unitary norm rescaling to $R=1$; replace spectral parameters by $R^2\Lambda,R^2\kappa$ in these formulas. This is a change of variables, with the fixed powers of $R$ in $dx,dS$, eigenbasis and $\gamma$ retained on returning to actual probes. Continue to denote the scaled parameters by $\Lambda,\kappa$. Put $\nu=(n-2)/2$ and $s=l+\nu$. Select any complete angular block $\mathcal H_L$ in $U_\Lambda$, with real $dS$ orthonormal basis $Y_a$ and $\phi_a(\rho,\omega)=F_L(\rho)Y_a(\omega)$. Here $F_L(1)=0$, $F_L'(1)\ne0$, and $F_L(\rho)=\rho^Lf(\rho^2)$ with $f$ entire. The addition constant is $C_L=\dim\mathcal H_L/|\Sigma|$. Contract
+
+$$
+\mathcal C_Lh=C_L^{-1}\sum_{a\in L}Y_aa_a.
+$$
+
+Replacing $a_a$ by $\widetilde a_a$ adds only finitely many angular degrees. The corrected contraction is supported in $K$.
+

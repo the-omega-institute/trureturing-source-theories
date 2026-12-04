@@ -1,0 +1,11 @@
+**Lemma 47.2 (Exact branch separation).** Put
+
+$$
+Q_k(X,Y)=(Y-X-k^2)^2-4k^2(X+4)\quad(k\ge1),\qquad Q_0(X,Y)=Y-X.
+\tag{47.3}
+$$
+
+On $X=s^2-4,Y=(s+j)^2-4$, $Q_k$ vanishes identically precisely on $j=\pm k$. If $L$ is even, $P=\prod_{k\in J,\ k>0}Q_k$ retains just $j=0$, with nonzero even rational prefactor. If $L$ is odd, $P=\prod_{k\in J,\ k>1}Q_k$ retains just $j=\pm1$. If every retained multiplier realized by $P$ and $(Y-X-1)P$ were even, it would force $I_1(s)=I_{-1}(-s)$. In the even case evenness forces $I_0(s)=I_0(-s)$. Empty products equal one.
+
+*Proof.* On a branch, $Q_k=(2sj+j^2-k^2)^2-4k^2s^2$, whose $s^2$ coefficient is $4(j^2-k^2)$. The claimed vanishing and survival follow exactly. Nonzero prefactors follow from Lemma 46.1. For odd $L$, denote the retained weighted terms by $X_+(s),X_-(s)$. The two realized multipliers are $X_++X_-$ and $2s(X_+-X_-)$. If both are even, their sum and difference equations give $X_+(s)=X_-(-s)$. Reflected rational prefactors coincide by $c_j(-s)=c_{-j}(s)$ and the reflected branch coordinates. Cancel the nonzero meromorphic prefactor. For even $L$, the retained branch coordinates and $c_0$ are even and give the same conclusion for $j=0$.
+

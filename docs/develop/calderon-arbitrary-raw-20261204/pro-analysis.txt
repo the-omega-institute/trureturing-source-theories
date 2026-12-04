@@ -1,0 +1,167 @@
+Overall verdictConditionally promising; not yet a complete proofThe proposed argument has a potentially sound central idea: separate the angular branches by polynomial differential operators, then use Bessel order reflection to rule out evenness at the exceptional dimension six. The one-sided mixed-residue construction is also structurally stronger than the original two-frequency construction.I do not find an immediate algebraic counterexample to the polynomial branch selectors or to the proposed Bessel obstruction. In particular, the dimension-six argument appears to address the genuine exceptional case rather than merely assuming that the nonzero  $s^{-3}$  coefficient persists.However, several steps need additional proof before the claimed minimax theorem follows. The most important issues are:the exact meromorphic continuation and reflection calculation in dimension six;the passage from polynomial branch separation to a contradiction using supported-transform uniqueness;the physical operator-norm control needed for the one-sided residue filter;the uniform finite-dimensional statistical approximation argument.I distinguish actual logical gaps from things that look correct but need verification.1. Angular product coefficients: largely correctThe normalized Gegenbauer recurrence is
+$$\cos\theta Z_s(\theta)
+=
+\frac{s+\nu}{2s}Z_{s+1}(\theta)
++
+\frac{s-\nu}{2s}Z_{s-1}(\theta).$$
+This is consistent with the normalization  $Z_s(0)=1$ , with  $s=l+\nu$ .The fixed-degree product expansion
+$$Z_{\nu+L}Z_s
+=
+\sum_{j=-L,-L+2,\ldots,L}c_j(s)Z_{s+j}$$
+therefore has rational coefficients.Several assertions follow correctly: $\sum_j c_j(s)=1$ , by evaluation at  $\theta=0$ .The coefficients have finite poles.Their large- $s$  limits are symmetric:
+\[
+c_j^0=c_{-j}^0.
+\]The limiting coefficients are positive on the allowed parity class.The identity  $c_j(-s)=c_{-j}(s)$  follows from the recurrence.The exponent in the proposed multiplier is also correct:
+$$l+q+n-1=2s+j+1.$$
+In particular, the Funk–Hecke normalization has been handled correctly: the coefficient of  $Z_q$  in the product is the relevant scalar, rather than an additional independent multiplicity factor.I do not see a missing dimension factor in the displayed  $I_j(s)$ .One qualification: the statement that the  $c_j$  are bounded in a right half-plane should be made on a half-plane excluding their finitely many poles. This is a minor precision issue.2. Dimensions other than six: plausible, with one calculation to preserveThe endpoint expansion is the right place to detect non-evenness.Writing  $\rho=e^{-x}$ , the integral has the form
+$$I_j(s)=
+\int_0^\infty e^{-(2s+j+2)x} f_j(x,s)\,dx.$$
+The Dirichlet boundary condition gives
+$$F_L(1)=0,\qquad F_L'(1)=-c.$$
+The radial equation gives
+$$F_L''(1)=(n-1)c.$$
+The proposed expansion is
+$$I_j(s)=
+\frac{c}{(2s)^2}
++
+\frac{(n-6-2j)c}{(2s)^3}
++O(|s|^{-4}).$$
+The first coefficient is consistent with the boundary vanishing. The second is where the dimension-dependent information enters.There is an important distinction in combining these expansions.Since
+$$\sum_j c_j(s)=1$$
+exactly, the leading term combines without any first-order correction from the product coefficients.Moreover,
+$$\sum_j j c_j(s)=O(s^{-1}).$$
+Consequently, the contribution from the  $-2j$  term in the second coefficient is only  $O(s^{-4})$ , not  $O(s^{-3})$ .Thus, conditional on the displayed individual  $I_j$  expansions, one obtains
+$$A_L(s)=
+\frac{c}{(2s)^2}
++
+\frac{(n-6)c}{(2s)^3}
++O(|s|^{-4}).$$
+This is a coherent explanation of the exceptional dimension.Remaining gap: the four-integration-by-parts estimate must be established uniformly in the finite set of  $j$ 's, including the derivatives of the normalized radial solutions. The assertion that the shifted series is uniform is useful but is not itself the required derivative estimate.In particular, the remainder must genuinely be  $O(|s|^{-4})$ , not merely  $o(|s|^{-3})$ .This looks repairable by a detailed uniform endpoint lemma.3. Dimension six: the polynomial selectors are correctThis is the strongest part of the new argument.Set
+$$X=s^2-4,\qquad Y=(s+j)^2-4.$$
+For  $k\geq1$ , define
+$$Q_k(X,Y)
+=
+(Y-X-k^2)^2-4k^2(X+4).$$
+On the branch  $j=k$ ,
+$$Y-X-k^2=2sk,$$
+and on  $j=-k$ ,
+$$Y-X-k^2=-2sk.$$
+Since  $X+4=s^2$ , both branches satisfy  $Q_k=0$ .For any other fixed branch,  $Q_k$  is not identically zero.Thus these really are exact branch selectors, not asymptotic filters.Even  $L$ If  $L$  is even, the product
+$$P(X,Y)=\prod_{\substack{k\in J\\k>0}}Q_k(X,Y)$$
+annihilates every nonzero branch and retains  $j=0$ .For  $L=0$ , the product is empty and equals one. This boundary case is handled correctly.Odd  $L$ If  $L$  is odd, the product over  $k>1$  retains exactly the branches  $j=1,-1$ .The additional polynomial
+$$Y-X-1$$
+takes values  $2s$  and  $-2s$  on these branches, respectively.Hence the two polynomial contractions provide
+$$X_+(s)+X_-(s)$$
+and
+$$2s\bigl(X_+(s)-X_-(s)\bigr).$$
+If both are even, then
+$$X_+(s)=X_-(-s).$$
+The reflected rational prefactors coincide because
+$$c_{-1}(-s)=c_1(s),$$
+and the branch-selector polynomial has identical reflected values.Therefore the proposed reduction to
+$$I_j(s)=I_{-j}(-s)$$
+is algebraically sound.Branch-selection algebra checks outThis is a genuine improvement over an argument that tries to distinguish the two branches using only their leading asymptotics.4. Dimension-six Bessel reflection: promising, but the delicate proof is incompleteThis is the principal mathematical bottleneck.The proposed argument uses
+$$m=L+2,\qquad p=m-j.$$
+At  $s=p$ , the outgoing radial order is
+$$s+j=m.$$
+Because the selected resonance occurs in angular block  $L$ , the corresponding Bessel factor vanishes:
+$$J_m(\sqrt{\Lambda})=0.$$
+The sub-ground admissibility assumption ensures that the incoming denominator does not vanish.4.1 The positive integralThe assertion that  $J_j(p)\neq0$  is convincing, provided the stated radial normalization is used consistently.Indeed, the regular outgoing radial factor is proportional to
+$$\rho^L E_m(\Lambda,\rho).$$
+The product with the same outgoing factor in the eigenfunction gives a square. The incoming sub-ground solution has fixed positive sign.Thus the integral has a fixed nonzero sign.This is a valid way of avoiding an unjustified claim that a generic oscillatory Bessel integral cannot vanish.4.2 Negative-order continuationThe identity
+$$E_{-a}(v,\rho)
+=
+\left(-\frac{v\rho^2}{4}\right)^a E_a(v,\rho)$$
+is consistent with the usual gamma-normalized Bessel series.The exponent matching in the reflected integrals also checks out.However, the removable-singularity argument is not yet sufficiently detailed.The proof needs to establish all of the following:Which Taylor coefficients can produce poles at  $s=-p$ .That every potentially singular coefficient vanishes there.That the subtracted remainder is locally integrable and holomorphic in a neighborhood of  $-p$ .That differentiation of the cross-multiplied identity is legitimate despite the simultaneous zeros of the outgoing denominators.The text asserts these facts but does not display the coefficient calculation or the resulting local factorization.This matters because the entire Bessel contradiction depends on differentiating at precisely that simultaneous-zero point.4.3 The Wronskian argumentThe proposed final identity is
+$$-D_\Lambda'(-m)
+-
+\left(-\frac{\Lambda}{4}\right)^m
+D_\Lambda'(m)
+=
+-\pi(-1)^m
+\left(\frac{\sqrt{\Lambda}}2\right)^m
+Y_m(\sqrt{\Lambda}).$$
+There is an important point here.The fact that  $Y_m(k)$  is nonzero does not follow from the Wronskian alone for arbitrary  $k$ .It follows here because the selected resonance gives
+$$J_m(k)=0,\qquad k=\sqrt{\Lambda}>0.$$
+The Bessel Wronskian
+$$J_m(k)Y_m'(k)-J_m'(k)Y_m(k)
+=
+\frac{2}{\pi k}$$
+then implies
+$$Y_m(k)\neq0.$$
+So the nonvanishing conclusion is justified, conditional on the exact derivative identity.My verdict on the dimension-six obstruction: the underlying idea is mathematically credible and the branch-selection algebra is correct. But the proof currently has a genuine analytic gap in the local meromorphic continuation and differentiation step.I would not reject the method. I would require the missing local calculation before accepting the theorem.5. Supported-transform uniqueness: a second important gapThe proposed extension from supported functions to compactly supported distributions is reasonable.A distribution of finite order paired with an analytic zonal kernel can produce polynomial growth in the order parameter. Dividing by a sufficiently large polynomial before applying Carlson-type uniqueness is a standard strategy.But the proof needs to be more precise about the following.First: the claimed local derivative estimate for the generalized zonal function must be uniform on a neighborhood of the entire support of the distribution.A pointwise estimate for the zonal function is not sufficient. A distribution of order  $r$  requires control of derivatives through order  $r$ .Second: the analytic continuation must preserve the precise exponential type strictly below  $\pi$ .The proposed choice
+$$\theta_*<\theta_1<\pi$$
+is appropriate, but the transition from local derivative bounds to the global Carlson bound needs an explicit estimate.Third: division by  $(z+2)^J$  must not introduce a pole in the region where the sine quotient is being used. The zero at  $z=-2$  is not automatically removable merely because the original function has the required positive-integer zeros.This is likely repairable, but it is not a consequence of the ordinary function-valued Carlson argument without additional work.6. The one-sided mixed simple residue is a significant improvementI regard this as the strongest statistical improvement in the proposal.Write
+$$B=
+\sum_a
+\left(
+\psi_a\otimes a_a+a_a\otimes\psi_a
+\right).$$
+Let  $P_D$  and  $P_O$  project onto the corresponding normal-trace spans.Then
+$$B_1=(P_D\otimes Q_O)B
+=
+\sum_a\psi_a\otimes Q_Oa_a.$$
+This identity is correct because
+$$Q_O\psi_a=0.$$
+The second simple-residue term disappears, and the double-pole term also disappears.For  $f\in\operatorname{ran}P_D$  and  $g\in\operatorname{ran}Q_O$ ,
+$$\langle f\otimes g,A\rangle=0,$$
+and
+$$\langle f\otimes g,B\rangle
+=
+\sum_a
+\langle f,\psi_a\rangle
+\langle g,a_a\rangle.$$
+Thus a single frequency produces
+$$t\frac{Y_{\Lambda+t}(f,g)}
+{\gamma(\Lambda+t)}
+=
+\langle f\otimes g,B_1h\rangle
++
+O(t\|h\|_2)
++
+t\,\text{noise}.$$
+The noise variance is  $O(\sigma^2t^2)$ .This avoids the need for two distinct frequencies and their cancellation coefficients.Injectivity of  $B_1$ The proposed injectivity argument also looks correct.If  $B_1h=0$ , independence of the  $\psi_a$  on  $D_0$  gives
+$$Q_Oa_a=0$$
+for every  $a$ .Consequently,
+$$a_a=\sum_bD_{ab}\psi_b$$
+on  $O_0$ .Analytic continuation extends this identity through the connected exterior of  $K$ . Subtracting the finite harmonic correction leaves a supported object.Importantly, there is no need to impose the skew-symmetry constraint from the full  $B=0$  argument. This makes the one-sided proof simpler.The high-angular-degree argument can then be applied to the corrected components.I find no algebraic error in this step.7. Physical operator-norm control: needs one explicit clarificationThe resolvent bridge is plausible:
+$$a_a(\mu)
+=
+-\partial_\nu R_\mu^Q[(E_\kappa h)\phi_a].$$
+The asserted estimate
+$$\|a_a(\mu)-a_a(\Lambda)\|_{L^2(\Sigma)}
+\leq C|\mu-\Lambda|\|h\|_2$$
+follows if the source map
+$$E_\kappa:L^2(\Sigma)\longrightarrow L^2(B)$$
+is bounded and the reduced resolvent is uniformly bounded into  $H^2(B)$ .The Sobolev normal trace then supplies the required  $L^2$  output estimate.There is, however, a distinction between this estimate and the estimate actually needed for the raw measurement.The latter must be established for the full physical cap operator:
+$$\left\|
+K_{\Lambda+t}
+-
+\gamma(\Lambda+t)
+\left(t^{-2}A+t^{-1}B\right)
+\right\|_
+{L^2_{\rm source}\to L^2(D_0\times O_0)}
+\leq C.$$
+For the one-sided filter, it is sufficient that the remainder be uniformly bounded, but it must be bounded in the actual measurement norm, after multiplication by the physical cutoffs.A bound on the regular-resolvent output alone does not automatically establish this full product-kernel estimate.The proposed physical bridge points toward the correct proof. I would require the explicit composition and trace estimate.8. Statistical upper bound: the rate is consistentLet
+$$d=\dim U_\Lambda.$$
+The one-sided residue has the form
+$$B_1h=\sum_{a=1}^d\psi_a\otimes Q_Oa_a(h).$$
+For any finite linear combination of adjoint probes, choose a fixed orthonormal basis  $f_1,\ldots,f_d$  of the first-factor space.All terms can be regrouped into at most  $d$  probes:
+$$f_i\otimes g_i.$$
+Thus the rank bound is valid.For each finite-dimensional approximation level  $p$ , choose the finite set of probes needed to approximate the first  $p$  harmonic coefficient functionals.Then choose one common  $t=t_p$  sufficiently small.This simultaneously controls:the deterministic  $O(t)$  bias;the fixed absolute noise after multiplication by  $t$ ;the aggregate error from the finite collection of coefficient estimators.There is no need for a uniform bound on the approximation coefficients because the mathematical experiment permits arbitrarily small nonzero  $t$ .This is an important feature of the unrestricted-frequency model.For a boundary of dimension  $n-1$ , the harmonic counting law is
+$$\dim\left(\bigoplus_{l\leq p}\mathcal H_l\right)
+\asymp p^{n-1}.$$
+A Sobolev tail of order  $r$  has squared size
+$$O(p^{-2r}).$$
+With  $m$  measurements and  $p\asymp m^{1/(n-1)}$ , this gives
+$$\boxed{
+R_m\asymp M^2m^{-2r/(n-1)}.
+}$$
+This is the correct dimensionally predicted rate.The universal adaptive lower bound applies to this more restricted experiment as well, since restricting the frequency choice cannot improve the minimax risk.One qualification: the finite-dimensional approximation argument must explicitly construct a simultaneous approximation of the  $p$  coefficient functionals, with its error measured in the norm used in the statistical risk. Individual density statements are not enough without this finite simultaneous step. That step is available in principle, but should be written down.9. Summary of audit findingsComponentVerdictNormalized Gegenbauer recurrenceCorrectProduct coefficient normalizationCorrectExact radial exponentCorrectPolynomial  $Q_k$  selectorsCorrectOdd/even branch separationCorrectNon-six leading asymptoticsPlausible; uniform remainder needs proofDimension-six positive integralPlausibleNegative-order radial identityConsistent with standard normalizationDimension-six removable-singularity argumentIncompleteBessel Wronskian nonvanishingCorrect at the selected resonanceDistribution-valued Carlson extensionIncomplete technical justificationOne-sided mixed residueCorrect algebraicallyOne-sided injectivityPlausible, conditional on angular uniquenessPhysical Laurent remainderNeeds an explicit cap-operator boundOne-frequency statistical upperCorrect strategySharp exponentConsistent with the lower and harmonic counting10. Recommended repair orderI would not spend the next round reworking the entire proof. The architecture is sufficiently coherent to preserve.I would isolate four certificates.Certificate A — dimension-six local reflection lemma.Prove, in a self-contained statement, that the two numerator functions have the asserted holomorphic values at  $p$  and  $-p$ , establish the exact reflection identity, and justify differentiating the cross-multiplied equation.This is the highest-priority task.Certificate B — supported distribution Carlson lemma.State the finite-order distribution hypothesis, the support geometry, the exact derivative bounds, and the exponential-type estimate. Prove uniqueness with the polynomial normalization explicitly.Certificate C — physical one-sided Laurent lemma.Prove the full operator estimate
+$$K_{\Lambda+t}
+=
+\gamma(\Lambda+t)
+\left(t^{-2}A+t^{-1}B+R_t\right),
+\qquad
+\sup_{0<|t|<t_0}\|R_t\|<\infty,$$
+on the actual physical caps, including the cutoffs and the admissible probe normalization.Certificate D — simultaneous finite recovery lemma.For every  $p$ , explicitly produce at most  $dp$  one-sided adjoint probes whose span approximates the first  $p$  harmonic coordinate functionals, then choose one common frequency controlling all errors.Final conclusionThe proposed theorem has a credible route to proof in all dimensions  $n\geq3$ .The important new insight is that dimension six need not be treated by finding a replacement for the failed  $s^{-3}$  asymptotic. Polynomial differential separation isolates the individual shifted Bessel branches, and the integer-order Bessel reflection obstruction supplies a different mechanism.I find no demonstrated counterexample to that mechanism. The exact selectors and the one-sided physical residue filter both survive my algebraic audit.Nevertheless, I would not approve the complete theorem yet. The dimension-six meromorphic differentiation and the supported-distribution uniqueness are genuine proof obligations, not cosmetic exposition. The physical cap remainder and simultaneous recovery also need explicit operator-level statements.My recommendation is to retain the proposed theorem and architecture, but make the dimension-six local reflection certificate the immediate acceptance gate. If that certificate succeeds, the remaining gaps look substantially more routine and repairable.

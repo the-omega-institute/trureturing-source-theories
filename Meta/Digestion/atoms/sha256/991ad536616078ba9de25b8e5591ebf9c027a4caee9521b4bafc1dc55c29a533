@@ -1,0 +1,52 @@
+**Lemma 48.1 (Nonzero dimension-six reflection defect).** For the retained $j=0$ when $L$ is even or $j=1$ when $L$ is odd, $I_j(s)\ne I_{-j}(-s)$ as meromorphic functions. This holds for every radial index of the angular block.
+
+*Proof.* Put $a=L+2$, $p=a-j$; both are positive integers and $p\ge2$. To distinguish radial order from sample size, $a$ here denotes the outgoing Bessel order. Write $D_v(s)=E_s(v,1)$, $F_L(\rho)=\rho^Lf(\rho^2)$, and
+
+$$
+W_\epsilon(s)=\int_0^1\rho^{2s+\epsilon j+L+1}
+ f(\rho^2)E_s(-\kappa,\rho)E_{s+\epsilon j}(\Lambda,\rho)\,d\rho,
+\quad \epsilon\in\{+1,-1\}.
+\tag{48.1}
+$$
+
+Thus $I_{\epsilon j}(s)=W_\epsilon(s)/[D_{-\kappa}(s)D_\Lambda(s+\epsilon j)]$ initially far right. The series $E$ is normally convergent on compact sets of complex order and radius. If $b_{\epsilon,k}(s)$ are the Taylor coefficients in $\rho^2$ of the three final factors, subtract the first $N$ terms inside the integral and add
+
+$$
+\sum_{k=0}^{N-1}\frac{b_{\epsilon,k}(s)}{2s+\epsilon j+L+2+2k}.
+\tag{48.2}
+$$
+
+The remainder integral is holomorphic for $\operatorname{Re}s>-(\epsilon j+L+2)/2-N$, by dominated integration on compact subsets. Arbitrary $N$ gives a consistent meromorphic continuation to all orders.
+
+For $\epsilon=-1$ at $s=-p$ the only possible singular denominator corresponds to $k_0=p+(j-L)/2-1=p/2$, a nonnegative integer with $k_0\le p-1<a$. For $k\le k_0$ every summand in $b_{-,k}$ contains both $1/\Gamma(s+b+1)$ and $1/\Gamma(s-j+c+1)$ with $0\le b,c\le k$. Both vanish at $-p$, since $b\le p-1$ and $c\le a-1$. These coefficients vanish to at least second order. The possible simple integration pole is removable with value zero. Choose $N=k_0+1$; the remainder integral is holomorphic near $-p$ and its value there equals the ordinary full-product integral, since all subtraction coefficients vanish pointwise. This justifies evaluation and subsequent differentiation at the simultaneous denominator zeros.
+
+Shifting the entire series at negative integer order gives the exact identity
+
+$$
+E_{-b}(v,\rho)=(-v/4)^b\rho^{2b}E_b(v,\rho),\qquad b\in\mathbb Z_{\ge0}.
+\tag{48.3}
+$$
+
+The incoming $D_{-\kappa}(p)$ is nonzero and its radial factor has fixed positive sign: $p\ge\nu=2$ corresponds to a nonnegative angular degree. A first radial zero at or before radius one would give a Dirichlet eigenfunction on a smaller ball at $-\kappa<\lambda_1(B)$, contradicting the first-eigenvalue variational bound and domain monotonicity. The regular factor is positive at the origin, so it remains positive. Also $D_{-\kappa}(-p)=(\kappa/4)^pD_{-\kappa}(p)\ne0$, using $\kappa\ne0$. Define $J_+(s)=W_+(s)/D_{-\kappa}(s)$ and $J_-(s)=W_-(s)/D_{-\kappa}(s)$ near the relevant points. Because $F_L=C\rho^LE_a(\Lambda,\rho)$ for fixed real $C\ne0$, $J_+(p)\ne0$: its integrand has the sign of $C$, with an incoming positive factor and the outgoing factor squared. It remains nonzero when the eigenfunction has interior radial nodes. The reflected powers match, since $-2p-j+1+2p+2a=2p+j+1$, so (48.3) gives
+
+$$
+J_-(-p)=(-\Lambda/4)^aJ_+(p),\qquad
+D_\Lambda(a)=D_\Lambda(-a)=0.
+\tag{48.4}
+$$
+
+If $I_j(s)=I_{-j}(-s)$, the meromorphic identity extends from the common strip by (48.2). Cross multiplication gives a holomorphic identity near $p$,
+$J_+(s)D_\Lambda(-s-j)=J_-(-s)D_\Lambda(s+j)$.
+Differentiating at $p$ and using (48.4) would force
+$-D_\Lambda'(-a)=(-\Lambda/4)^aD_\Lambda'(a)$.
+But with $q=\sqrt\Lambda>0$, $D_\Lambda(s)=(2/q)^sJ_s(q)$ and the order connection formula
+$J_{-s}(q)=\cos(\pi s)J_s(q)-\sin(\pi s)Y_s(q)$ give
+
+$$
+-D_\Lambda'(-a)-(-\Lambda/4)^aD_\Lambda'(a)
+=-\pi(-1)^a(q/2)^aY_a(q)\ne0.
+\tag{48.5}
+$$
+
+Here $J_a(q)=0$, and $J_a(q)Y_a'(q)-J_a'(q)Y_a(q)=2/(\pi q)$ proves the asserted nonvanishing. Thus the reflected identity is impossible at every radial zero. Lemma 47.2 supplies at least one noneven realized multiplier. Lemma 47.1 then forces $h=0$ if $B_1h=0$. Together with Lemma 46.2, this proves injectivity of $B_1$ in every $n\ge3$, with the full eigenspace and all original control quantifiers.
+

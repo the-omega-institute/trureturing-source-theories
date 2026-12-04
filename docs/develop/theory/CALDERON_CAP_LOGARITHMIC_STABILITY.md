@@ -1787,3 +1787,287 @@ Reusable formalization targets are the coercive boundary-$L^2$ extension and red
 The required detuning scale, a rate with a prescribed lower gap, quantitative bounds on the approximate inverse weights, uniform nonlinear finite-amplitude observations and likelihoods, higher resonances, $\lambda_0=0$, and instance-uniform limits remain outside this theorem. The ground unrestricted raw rate (34.4) complements the old compact-menu logarithmic rates and the filtered-information rates; it does not change their frequency classes or absolute-noise conventions. All earlier manuscript bytes, numbering and atom identities are retained. The general isolated-resonance extension is reserved for separate review and publication.
 
 ## 追加锚（本行以下为增补区）
+
+## 44. Every fixed isolated resonance with one common raw frequency
+
+This append extends the ground-resonance theorem in [the ground publication at `f1d2916`](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#34-ground-resonance-with-unrestricted-raw-frequency-choices) to every fixed isolated ball Dirichlet eigenvalue, including all angular multiplicities and radial indices. Specifically, [Lemma 37.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#37-complex-zonal-sampling-with-type-strictly-below-pi) supplies harmonic sampling, and [Lemma 42.1 and Theorem 42.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#42-pre-seed-lower-against-arbitrary-adaptive-raw-gain) supply the adaptive spherical-prior lower. Their proofs are reused, not republished here. The original physical definitions and uniform regular-cap estimates mean [§§25–29 at Theory #410, revision `9993323`](https://github.com/the-omega-institute/trureturing-source-theories/blob/9993323060de3dbe5dee8d78166f345db69366f9/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#25-one-isolated-eigenvalue-in-the-original-physical-experiment).
+
+Keep $n\ge3$, $B=B_R^n$, $\Sigma=\partial B$, physical volume $dx$ and surface measure $dS$, $\lambda_0\ne0$, $\kappa=4\lambda_0/(n-2)$, and the strict original admissibility $\lambda_1(B)>\max\{\lambda_0,-\kappa,0\}$. The control and measured caps are exactly (25.1), with the original fixed cutoffs $\chi_D=1$ on $D$ and $\chi_N=1$ on $N$. The real truth class remains $\mathcal H_r(M)$ specified in §25: smooth interior-$K$ supported controls, zero physical boundary mean, and physical $H^r$ norm at most $M$. Put $X=\{h\in L^2(\Sigma;\mathbb R):\operatorname{supp}h\subset K,\int h\,dS=0\}$ and $z=E_\kappa h$. In the scalar experiment, or the separately specified flux experiment at zero patch scale, the raw operator is $T_\mu=\gamma(\mu)K_\mu$, with $\gamma(\mu)=4(\lambda_0-\mu)/(n-2)$ and the kernel in (25.2).
+
+Fix one Dirichlet eigenvalue $\Lambda$ and its entire real eigenspace $U_\Lambda$, of dimension $d$. Fix an isolated disk as in §25, avoiding $0,\lambda_0$; only its nonresonant real frequencies are queried. Constants may depend on this fixed model and resonance. There is no assertion uniform over all eigenvalues. Every actual reading is
+
+$$
+Y_i=\langle T_{\mu_i}h,f_i\otimes g_i\rangle_{L^2(D\times N,dS_xdS_y)}+\sigma\xi_i,
+\qquad \xi_i\stackrel{\rm iid}{\sim}N(0,1),\quad
+\|f_i\|_{L^2(D,dS)},\|g_i\|_{L^2(N,dS)}\le1.
+$$
+
+The noise $\sigma>0$ is fixed absolute noise before any estimator rescaling. Probes are real. Strategies in the lower bound may choose frequencies and products predictably from all past readings and a parameter-independent private seed; truths are fixed before that seed. Strategies stopping with at most $m$ readings are included by padding.
+
+**Theorem 44.1 (Sharp raw risk at every fixed isolated resonance).** For every fixed $r,M,\sigma>0$, the original squared physical $L^2$ minimax risk satisfies, for sufficiently large $m$,
+
+$$
+cM^2m^{-2r/(n-1)}\le
+\inf_{\mathcal S,\widehat h}\sup_{h\in\mathcal H_r(M)}
+\mathbb E_h\|\widehat h-h\|_{L^2(\Sigma,dS)}^2
+\le CM^2m^{-2r/(n-1)}.
+\tag{44.1}
+$$
+
+The upper uses deterministic products and one permissible frequency $\mu_m\ne\Lambda$ for all readings at sample size $m$, chosen before outcomes or private seed. It also proves the same order for the experiment restricted to one such common frequency. Arbitrarily small nonzero frequency gaps are allowed; an explicit required-gap estimate and finite-amplitude nonlinear inference remain open.
+
+*Proof.* The next sections prove injectivity of a single mixed simple-residue channel, physical realization with one orthogonal probe factor, and the simultaneous risk estimate. The lower is the pinned ground publication's adaptive spherical-prior lemma applied to these original raw readings; its application is specified in §49.
+
+## 45. The physical Laurent bound and the one-sided residue
+
+**Lemma 45.1 (Actual norm expansion and mixed filter).** Choose fixed $D_0\Subset D$, $N_0\Subset N$. For a real physical $L^2(B)$ orthonormal eigenbasis $\phi_a$, write $\psi_a=\partial_\nu\phi_a$ with outward normal. Let $P_D,P_N$ be the physical orthogonal projections onto the spans of $\psi_a|_{D_0},\psi_a|_{N_0}$ and $Q_N=I-P_N$. On $Y_0=L^2(D_0\times N_0,dS_xdS_y)$,
+
+$$
+\begin{aligned}
+K_{\Lambda+t}&=t^{-2}A+t^{-1}B+R_t,
+&\sup_{0<|t|<t_0}\|R_t\|_{X\to Y_0}&<\infty,\\
+A(h)&=\sum_{a,b}\psi_a\otimes\psi_b\int_Bz\phi_a\phi_b\,dx,
+&B(h)&=\sum_a(\psi_a\otimes a_a+a_a\otimes\psi_a),\\
+a_a&=-\partial_\nu S_\Lambda[(E_\kappa h)\phi_a],
+&B_1&=(P_D\otimes Q_N)B=\sum_a\psi_a\otimes Q_Na_a.
+\end{aligned}
+\tag{45.1}
+$$
+
+Here $S_\mu=(-\Delta_D-\mu)^{-1}(I-\Pi_{U_\Lambda})$ is the analytic reduced resolvent. If $f\in\operatorname{ran}P_D$ and $g\in\operatorname{ran}Q_N$ are normalized, then
+
+$$
+\frac{tY_{\Lambda+t}(f,g)}{\gamma(\Lambda+t)}
+=\langle B_1h,f\otimes g\rangle+e_t(h;f,g)
+ +\frac{t\sigma\xi}{\gamma(\Lambda+t)},\qquad
+|e_t|\le C|t|\|h\|_2.
+\tag{45.2}
+$$
+
+*Proof.* Green transposition and the $H^2$ Dirichlet estimate give $E_\kappa:L^2(\Sigma)\to L^2(B)$ bounded. The reduced resolvent is analytic $L^2(B)\to H^2(B)\cap H^1_0(B)$: use the $L^2$ resolvent identity and elliptic regularity, including the finite removed projection. The normal trace is bounded into $H^{1/2}(\Sigma)\subset L^2(\Sigma)$. Consequently the regular Poisson pairing gives, for every $a$,
+
+$$
+a_a(\mu)=-\partial_\nu S_\mu[(E_\kappa h)\phi_a],\qquad
+\|a_a(\mu)-a_a(\Lambda)\|_{L^2(\Sigma)}\le C|t|\|h\|_2.
+\tag{45.3}
+$$
+
+The regular product requires an actual cap bound as well. Here is its composition, using the estimates proved in pinned #410 Lemmas 26.1 and 29.1 and their pinned original Lemma 22.2. For $x\in D_0,y\in N_0$, put $F_{\mu,x,y}(X)=P_\mu^{\rm reg}(X,x)P_\mu^{\rm reg}(X,y)$. The two-order Poisson estimates give $\|F_{\mu,x,y}\|_{L^1(B)}\le C$ uniformly: near either boundary source the other factor vanishes linearly, and the local bound is $Cd(X)^2|X-x|^{-n}$ or its counterpart. On fixed collars covering the whole control cap $K$, the factors have uniform analytic derivative bounds and zero boundary value, with the finite analytic inhomogeneity in (25.4) retained. The fixed inverse $S_\kappa^0=(-\Delta+\kappa)_D^{-1}$ is $L^1\to L^1$ bounded by the positive Green/torsion estimate, since $-\kappa<\lambda_1$. Its local analytic Dirichlet normal-trace estimate on that finite cover gives
+
+$$
+\sup_{\mu,x,y}\| -\partial_\nu S_\kappa^0 F_{\mu,x,y}\|_{L^\infty(K)}\le C.
+$$
+
+Truncate the sources compactly in $B$ and use Green duality and the fixed separated collar, as in those lemmas. Pairing this row with $h$ proves $\|K_\mu^{\rm reg}[h]\|_{Y_0}\le C\|h\|_2$, uniformly through $\Lambda$. Thus (25.3) and (45.3), with fixed finite traces $\psi_a$, give the entire bounded remainder in (45.1). The multiplier $\gamma$ belongs to $T$, not to $K$; it is bounded away from zero here. For the indicated products $\langle A h,f\otimes g\rangle=0$ exactly, as is the simple term containing $\psi_a$ in its second factor. Multiplication of each raw reading by $t/\gamma(\Lambda+t)$ proves (45.2), with variance exactly $\sigma^2t^2/\gamma(\Lambda+t)^2$.
+
+The adjoint is physical. For example, if $V_g(X)=\int_{N_0}P_\Lambda^{\rm reg}(X,y)g(y)\,dS_y$ and $f,g$ are in the indicated spaces, Green's identity gives
+
+$$
+B_1^*(f\otimes g)=P_XE_\kappa^*
+ \left[\sum_a\langle\psi_a,f\rangle_{D_0}\phi_aV_g\right],
+\qquad E_\kappa^*F=-\partial_\nu S_\kappa^0F.
+\tag{45.4}
+$$
+
+All sources here are $L^2$. No derivative or distribution-valued observation has been added.
+
+**Lemma 45.2 (Exterior correction for arbitrary multiplicity).** If $B_1h=0$, there is a finite real matrix $D_{ab}$ such that
+$\widetilde a_a=a_a-\sum_bD_{ab}\psi_b$ is supported in $K$ for every $a$.
+
+*Proof.* The restrictions of all $\psi_a$ to either open patch are independent: a vanishing combination would give an eigenfunction with both zero Dirichlet and Neumann data there, hence zero by boundary uniqueness. Physical Gram duals on $D_0$ applied to $B_1h=0$ give $Q_Na_a=0$. Thus $a_a=\sum_bD_{ab}\psi_b$ on $N_0$. On the connected exterior $\Sigma\setminus K$, the source $(E_\kappa h)\phi_a$ and its finite removed projection are analytic on boundary collars. Analytic Dirichlet regularity for $S_\Lambda$, with zero boundary value, makes $a_a$ analytic there. The equality continues over that exterior. No skew condition on $D$ is needed. Each $\psi_b$ is a finite spherical harmonic sum, even if different angular degrees share $\Lambda$.
+
+## 46. Exact angular multiplier and the nonexceptional dimensions
+
+For the uniqueness proof only, pass by the fixed dilation and physical unitary norm rescaling to $R=1$; replace spectral parameters by $R^2\Lambda,R^2\kappa$ in these formulas. This is a change of variables, with the fixed powers of $R$ in $dx,dS$, eigenbasis and $\gamma$ retained on returning to actual probes. Continue to denote the scaled parameters by $\Lambda,\kappa$. Put $\nu=(n-2)/2$ and $s=l+\nu$. Select any complete angular block $\mathcal H_L$ in $U_\Lambda$, with real $dS$ orthonormal basis $Y_a$ and $\phi_a(\rho,\omega)=F_L(\rho)Y_a(\omega)$. Here $F_L(1)=0$, $F_L'(1)\ne0$, and $F_L(\rho)=\rho^Lf(\rho^2)$ with $f$ entire. The addition constant is $C_L=\dim\mathcal H_L/|\Sigma|$. Contract
+
+$$
+\mathcal C_Lh=C_L^{-1}\sum_{a\in L}Y_aa_a.
+$$
+
+Replacing $a_a$ by $\widetilde a_a$ adds only finitely many angular degrees. The corrected contraction is supported in $K$.
+
+**Lemma 46.1 (Late physical multiplier).** Let $J=\{-L,-L+2,\ldots,L\}$, and $Z_s(0)=1$ be the normalized zonal function with degree $s-\nu$. Define rational $c_j(s)$ by
+
+$$
+Z_{\nu+L}(\theta)Z_s(\theta)=\sum_{j\in J}c_j(s)Z_{s+j}(\theta),\qquad
+\cos\theta Z_s=\frac{s+\nu}{2s}Z_{s+1}+\frac{s-\nu}{2s}Z_{s-1}.
+\tag{46.1}
+$$
+
+For all sufficiently large physical degrees $l$, the scalar multiplier of $\mathcal C_L$ is
+
+$$
+\begin{aligned}
+\mathcal A_L(s)&=\sum_{j\in J}c_j(s)I_j(s),\\
+I_j(s)&=\int_0^1\rho^{2s+j+1}F_L(\rho)
+ \frac{U_s(-\kappa,\rho)}{U_s(-\kappa,1)}
+ \frac{U_{s+j}(\Lambda,\rho)}{U_{s+j}(\Lambda,1)}\,d\rho,\\
+U_s(v,\rho)&=\sum_{a\ge0}\frac{(-v\rho^2/4)^a}{a!(s+1)_a},\qquad
+E_s(v,\rho)=\sum_{a\ge0}\frac{(-v\rho^2/4)^a}{a!\Gamma(s+a+1)}.
+\end{aligned}
+\tag{46.2}
+$$
+
+The coefficients have finitely many poles, satisfy $\sum c_j=1$, $c_j(-s)=c_{-j}(s)$, and $c_j(s)=c_j^0+O(|s|^{-1})$ with strictly positive symmetric $c_j^0=c_{-j}^0$. The multipliers are meromorphic on $\operatorname{Re}s>-1$ and holomorphic bounded on a sufficiently far right half-plane.
+
+*Proof.* Multiplication by a degree-$L$ harmonic couples only $q=l+j$, $j\in J$. Take $l$ beyond every resonant degree plus $L$; the outgoing solutions in these degrees are then genuinely nonresonant. By the addition theorem, the kernel of $C_L^{-1}\sum_a M(Y_a)\Pi_qM(Y_a)$ is $(\dim\mathcal H_q/|\Sigma|)Z_{\nu+L}Z_{\nu+q}$. Funk–Hecke and zonal orthogonality identify its degree-$l$ scalar with the coefficient of $Z_{\nu+q}$ in $Z_{\nu+L}Z_{\nu+l}$, exactly $c_j(s)$. The radial power from physical volume is $l+q+n-1=2s+j+1$. There is no additional multiplicity factor.
+
+Apply the recurrence repeatedly to the fixed normalized Gegenbauer polynomial. It proves the rational assertions, their reflection symmetry, and the exact coefficient sum. At large order each recurrence weight tends to $1/2$; the limits are the Fourier coefficients of that fixed polynomial. The generating function $(1-te^{i\theta})^{-\nu}(1-te^{-i\theta})^{-\nu}$ shows each allowed coefficient is positive and symmetric. In particular $\sum_jjc_j(s)=O(|s|^{-1})$. Use $E_s=U_s/\Gamma(s+1)$ in the quotients to remove artificial coefficient poles. The small-radius power has $j+L\ge0$, giving local normal convergence for $\operatorname{Re}s>-1$. On a far right half-plane the normalized series are $1+O(1/\operatorname{Re}s)$ uniformly in radius and all finite shifts, so denominators are nonzero and integrals bounded.
+
+**Lemma 46.2 (Nonevenness for $n\ne6$).** With $c=-F_L'(1)\ne0$, on $s=iu$, $|u|\to\infty$,
+
+$$
+I_j(s)=\frac c{(2s)^2}+\frac{(n-6-2j)c}{(2s)^3}+O(|s|^{-4}),\qquad
+\mathcal A_L(s)=\frac c{(2s)^2}+\frac{(n-6)c}{(2s)^3}+O(|s|^{-4}).
+\tag{46.3}
+$$
+
+*Proof.* Put $\rho=e^{-x}$. The endpoint factor multiplying $e^{-2sx}$ is $H_j(x,s)=e^{-(2+j)x}F_L(e^{-x})$ times the two normalized radial factors. It has $H_j(0,s)=0$, $\partial_xH_j(0,s)=c$, and $\partial_x^2H_j(0,s)=(n-6-2j)c+O(|s|^{-1})$. The radial ODE gives $F_L''(1)=(n-1)c$, since its angular and spectral terms multiply $F_L(1)=0$.
+
+For completeness the fourth-derivative remainder is uniform. The $k$th $x$ derivative of the $a$th nonconstant shifted radial-series term, $0\le k\le4$, is bounded by
+
+$$
+\frac{(2a)^k(|v|/4)^a}{a!|u|^a}e^{-2ax},\qquad a\ge1,
+$$
+
+because $|iu+j+b|\ge|u|$ for integer $b$. Its sum is $O(|u|^{-1})$ uniformly; dividing by the boundary series preserves these bounds. The first four derivatives of $e^{-(2+j)x}F_L(e^{-x})$ are integrable, since $2+j+L\ge2$. Product differentiation thus bounds $\|\partial_x^4H_j\|_1$ uniformly, with lower derivatives vanishing at infinity. Four integrations by parts give the first formula, including its $O(|s|^{-4})$ remainder. The exact identity $\sum c_j=1$ and $\sum jc_j=O(1/|s|)$ give the second formula. Its odd coefficient is nonzero for $n\ne6$, so $\mathcal A_L$ is not even. The supported sampling argument in §47 therefore forces $h=0$ whenever $B_1h=0$ in these dimensions.
+
+## 47. Supported distributions and exact finite branch selectors in dimension six
+
+**Lemma 47.1 (Distribution version of the pinned sampling lemma).** If $u$ is a finite-order real distribution supported in a proper closed angular cap and $e$ ranges over a sufficiently small open set of containing-cap axes, its zonal transform $H_e(s)=\langle u,Z_s(e\cdot\omega)\rangle$ is even entire and obeys
+
+$$
+|H_e(s)|\le C_e(1+|s|)^J e^{\theta_2|\operatorname{Im}s|},\qquad \theta_2<\pi.
+\tag{47.1}
+$$
+
+Consequently the pinned ground harmonic-sampling lemma also applies to identities with such distributions and polynomially growing meromorphic multipliers, when sufficiently late physical degrees are sampled.
+
+*Proof.* Use a smooth cutoff equal to one near the support inside a slightly larger proper cap. In the generalized Mehler formula put $u=\theta v$, $0\le v\le1$. The kernel becomes an integral of $\cos(s\theta v)$ against $(1-v^2)^{\nu-1}M(\theta,v)$, where $M$ is even analytic on a fixed complex tube about the cutoff angles, uniformly bounded in $v$. Indeed
+
+$$
+\cos(\theta v)-\cos\theta
+=\tfrac12\theta^2(1-v^2)
+\operatorname{sinc}(\theta(1+v)/2)\operatorname{sinc}(\theta(1-v)/2).
+$$
+
+Together with $\sin\theta/\theta$, these factors stay away from zero on a smaller tube and admit the positive-real branches; all remaining powers of $\theta$ cancel. The weight is integrable because $\nu>0$.
+
+In $w=\cos\theta$, take complex disks of radius $c(1+|s|)^{-2}$. Away from $w=1$ use the local inverse cosine. Near $w=1$ use the analytic inverse $w\mapsto\theta^2$; a square root with nonnegative real part differs from the unperturbed nonnegative root by at most $C\sqrt{|\delta w|}$. Evenness removes the sign ambiguity and makes the kernel analytic across $w=1$. Thus the angular perturbation is at most $C/(1+|s|)$, and the kernel on these disks is bounded by $C\exp(\theta_2|\operatorname{Im}s|)$ with $\theta_2<\pi$. Cauchy estimates give the $b$th $w$ derivative a factor $(1+|s|)^{2b}$. A finite sphere atlas and the finite distribution order prove (47.1), including at the axis. Normal holomorphy proves entire even dependence.
+
+For a late-degree identity $G_e(s_*+k)=A(s_*+k)H_e(s_*+k)$, choose the starting degree $s_*$ far right of all poles. The sampling difference $F(z)=G_e(s_*+z)-A(s_*+z)H_e(s_*+z)$ is holomorphic near $\operatorname{Re}z\ge0$, vanishes at all nonnegative integers, and has polynomial growth times exponential type $\theta_2<\pi$. Divide by $(z+2)^J$ with $J$ large enough to absorb the polynomial; its zero is outside this half-plane and $|z+2|$ is comparable to $1+|z|$ there. Apply exactly the pinned bounded sine-quotient proof. It gives $F=0$. Meromorphic continuation and evenness then give $(A(s)-A(-s))H_e(s)=0$ on the common strip. A noneven multiplier implies $H_e=0$. Applying the addition theorem at physical degrees for all axes in the open set, then analytic uniqueness for each harmonic projection, gives $h=0$. This repeats neither the harmonic sampling proof nor its adaptive-prior companion.
+
+Now let $n=6$, $\nu=2$, and $\mathcal L=-\Delta_\Sigma$ on the unit sphere. From the supported corrected components in Lemma 45.2 form finite-order supported distributions
+
+$$
+F_b=C_L^{-1}\sum_{a\in L}Y_a\mathcal L^b\widetilde a_a,\qquad b\ge0.
+$$
+
+The exterior corrections have only finitely many spherical degrees even after differentiation. For a polynomial $P(X,Y)=\sum_{a,b}P_{ab}X^aY^b$, the supported distribution $\sum P_{ab}\mathcal L^aF_b$ has, in every sufficiently large degree, the exact multiplier
+
+$$
+\sum_{j\in J}c_j(s)I_j(s)P(s^2-4,(s+j)^2-4).
+\tag{47.2}
+$$
+
+These are local differential operators used only in uniqueness, so no extra regularity of $h$ or new observation is assumed.
+
+**Lemma 47.2 (Exact branch separation).** Put
+
+$$
+Q_k(X,Y)=(Y-X-k^2)^2-4k^2(X+4)\quad(k\ge1),\qquad Q_0(X,Y)=Y-X.
+\tag{47.3}
+$$
+
+On $X=s^2-4,Y=(s+j)^2-4$, $Q_k$ vanishes identically precisely on $j=\pm k$. If $L$ is even, $P=\prod_{k\in J,\ k>0}Q_k$ retains just $j=0$, with nonzero even rational prefactor. If $L$ is odd, $P=\prod_{k\in J,\ k>1}Q_k$ retains just $j=\pm1$. If every retained multiplier realized by $P$ and $(Y-X-1)P$ were even, it would force $I_1(s)=I_{-1}(-s)$. In the even case evenness forces $I_0(s)=I_0(-s)$. Empty products equal one.
+
+*Proof.* On a branch, $Q_k=(2sj+j^2-k^2)^2-4k^2s^2$, whose $s^2$ coefficient is $4(j^2-k^2)$. The claimed vanishing and survival follow exactly. Nonzero prefactors follow from Lemma 46.1. For odd $L$, denote the retained weighted terms by $X_+(s),X_-(s)$. The two realized multipliers are $X_++X_-$ and $2s(X_+-X_-)$. If both are even, their sum and difference equations give $X_+(s)=X_-(-s)$. Reflected rational prefactors coincide by $c_j(-s)=c_{-j}(s)$ and the reflected branch coordinates. Cancel the nonzero meromorphic prefactor. For even $L$, the retained branch coordinates and $c_0$ are even and give the same conclusion for $j=0$.
+
+## 48. Reflection continuation at every radial zero
+
+**Lemma 48.1 (Nonzero dimension-six reflection defect).** For the retained $j=0$ when $L$ is even or $j=1$ when $L$ is odd, $I_j(s)\ne I_{-j}(-s)$ as meromorphic functions. This holds for every radial index of the angular block.
+
+*Proof.* Put $a=L+2$, $p=a-j$; both are positive integers and $p\ge2$. To distinguish radial order from sample size, $a$ here denotes the outgoing Bessel order. Write $D_v(s)=E_s(v,1)$, $F_L(\rho)=\rho^Lf(\rho^2)$, and
+
+$$
+W_\epsilon(s)=\int_0^1\rho^{2s+\epsilon j+L+1}
+ f(\rho^2)E_s(-\kappa,\rho)E_{s+\epsilon j}(\Lambda,\rho)\,d\rho,
+\quad \epsilon\in\{+1,-1\}.
+\tag{48.1}
+$$
+
+Thus $I_{\epsilon j}(s)=W_\epsilon(s)/[D_{-\kappa}(s)D_\Lambda(s+\epsilon j)]$ initially far right. The series $E$ is normally convergent on compact sets of complex order and radius. If $b_{\epsilon,k}(s)$ are the Taylor coefficients in $\rho^2$ of the three final factors, subtract the first $N$ terms inside the integral and add
+
+$$
+\sum_{k=0}^{N-1}\frac{b_{\epsilon,k}(s)}{2s+\epsilon j+L+2+2k}.
+\tag{48.2}
+$$
+
+The remainder integral is holomorphic for $\operatorname{Re}s>-(\epsilon j+L+2)/2-N$, by dominated integration on compact subsets. Arbitrary $N$ gives a consistent meromorphic continuation to all orders.
+
+For $\epsilon=-1$ at $s=-p$ the only possible singular denominator corresponds to $k_0=p+(j-L)/2-1=p/2$, a nonnegative integer with $k_0\le p-1<a$. For $k\le k_0$ every summand in $b_{-,k}$ contains both $1/\Gamma(s+b+1)$ and $1/\Gamma(s-j+c+1)$ with $0\le b,c\le k$. Both vanish at $-p$, since $b\le p-1$ and $c\le a-1$. These coefficients vanish to at least second order. The possible simple integration pole is removable with value zero. Choose $N=k_0+1$; the remainder integral is holomorphic near $-p$ and its value there equals the ordinary full-product integral, since all subtraction coefficients vanish pointwise. This justifies evaluation and subsequent differentiation at the simultaneous denominator zeros.
+
+Shifting the entire series at negative integer order gives the exact identity
+
+$$
+E_{-b}(v,\rho)=(-v/4)^b\rho^{2b}E_b(v,\rho),\qquad b\in\mathbb Z_{\ge0}.
+\tag{48.3}
+$$
+
+The incoming $D_{-\kappa}(p)$ is nonzero and its radial factor has fixed positive sign: $p\ge\nu=2$ corresponds to a nonnegative angular degree. A first radial zero at or before radius one would give a Dirichlet eigenfunction on a smaller ball at $-\kappa<\lambda_1(B)$, contradicting the first-eigenvalue variational bound and domain monotonicity. The regular factor is positive at the origin, so it remains positive. Also $D_{-\kappa}(-p)=(\kappa/4)^pD_{-\kappa}(p)\ne0$, using $\kappa\ne0$. Define $J_+(s)=W_+(s)/D_{-\kappa}(s)$ and $J_-(s)=W_-(s)/D_{-\kappa}(s)$ near the relevant points. Because $F_L=C\rho^LE_a(\Lambda,\rho)$ for fixed real $C\ne0$, $J_+(p)\ne0$: its integrand has the sign of $C$, with an incoming positive factor and the outgoing factor squared. It remains nonzero when the eigenfunction has interior radial nodes. The reflected powers match, since $-2p-j+1+2p+2a=2p+j+1$, so (48.3) gives
+
+$$
+J_-(-p)=(-\Lambda/4)^aJ_+(p),\qquad
+D_\Lambda(a)=D_\Lambda(-a)=0.
+\tag{48.4}
+$$
+
+If $I_j(s)=I_{-j}(-s)$, the meromorphic identity extends from the common strip by (48.2). Cross multiplication gives a holomorphic identity near $p$,
+$J_+(s)D_\Lambda(-s-j)=J_-(-s)D_\Lambda(s+j)$.
+Differentiating at $p$ and using (48.4) would force
+$-D_\Lambda'(-a)=(-\Lambda/4)^aD_\Lambda'(a)$.
+But with $q=\sqrt\Lambda>0$, $D_\Lambda(s)=(2/q)^sJ_s(q)$ and the order connection formula
+$J_{-s}(q)=\cos(\pi s)J_s(q)-\sin(\pi s)Y_s(q)$ give
+
+$$
+-D_\Lambda'(-a)-(-\Lambda/4)^aD_\Lambda'(a)
+=-\pi(-1)^a(q/2)^aY_a(q)\ne0.
+\tag{48.5}
+$$
+
+Here $J_a(q)=0$, and $J_a(q)Y_a'(q)-J_a'(q)Y_a(q)=2/(\pi q)$ proves the asserted nonvanishing. Thus the reflected identity is impossible at every radial zero. Lemma 47.2 supplies at least one noneven realized multiplier. Lemma 47.1 then forces $h=0$ if $B_1h=0$. Together with Lemma 46.2, this proves injectivity of $B_1$ in every $n\ge3$, with the full eigenspace and all original control quantifiers.
+
+## 49. Simultaneous recovery, one frequency, and the adaptive raw lower
+
+**Lemma 49.1 (Finite physical recovery with one common frequency).** Every finite combination of $B_1$-adjoint product vectors can be regrouped into at most $d$ permitted products with finite known real coefficients. For each sample size one common nonzero gap can control all finite-coordinate errors simultaneously.
+
+*Proof.* Injectivity gives density of the adjoint product span in the real Hilbert space $X$. To see that these are actual tests, use (45.4); products separate the range of $B_1$ in $\operatorname{ran}P_D\otimes\operatorname{ran}Q_N$. Fix a real physical orthonormal basis $f_1,\ldots,f_d$ of $\operatorname{ran}P_D$. Expand and regroup the first factors of any finite test combination; it becomes $\sum_{i=1}^df_i\otimes g_i$, with $g_i\in\operatorname{ran}Q_N$. Normalize each nonzero factor, retaining its finite real scalar, and omit zero terms. All factors are supported in the original measured patches and normalized in $dS$. The original cutoffs equal one there. More generally, dividing by a known nonvanishing cutoff on these fixed subpatches before normalization gives the identical effective test and a finite known scalar, rather than changing the experiment.
+
+Take the $p_\ell\asymp\ell^{n-1}$ real physical orthonormal harmonics through degree $\ell$, and their coefficient vectors $u_j=P_XY_j$. For each $j$ choose a finite adjoint approximation within $\varepsilon=\ell^{-r}/\sqrt{p_\ell}$, then regroup as above. Use independent readings for every occurrence, at most $dp_\ell$ in all. With normalized tests $f_{ji},g_{ji}$ and their finite coefficients $b_{ji}$, define
+
+$$
+\widehat\theta_j=\sum_i b_{ji}\frac{tY_{ji}}{\gamma(\Lambda+t)},\qquad
+W^2=\sum_j\left(\sum_i|b_{ji}|\right)^2<\infty.
+\tag{49.1}
+$$
+
+The coordinate approximation contributes squared aggregate bias at most $p_\ell M^2\varepsilon^2=M^2\ell^{-2r}$. Lemma 45.1 bounds the squared aggregate physical remainder bias by $C^2t^2M^2W^2$ and the total variance by $C^2t^2\sigma^2W^2$, since $\sum_{j,i}|b_{ji}|^2\le W^2$. Choose one $t>0$ inside the fixed permissible punctured interval with
+
+$$
+t\max\{1,W\}\le c\frac{M}{M+\sigma}\ell^{-r}.
+\tag{49.2}
+$$
+
+This deterministic choice follows the entire finite list, depends only on the known model, $m,r,M,\sigma$, and is independent of $h$, outcomes and any private seed. All terms are then at most a fixed multiple of $M^2\ell^{-2r}$. The physical Sobolev tail has the same bound. Reconstruct $\sum_j\widehat\theta_jY_j$, choose $dp_\ell\le m$ with $\ell\asymp m^{1/(n-1)}$, and ignore leftover readings at that same frequency. Small $m$ use the zero estimator. This proves the upper in Theorem 44.1. Density makes no claim about uniform fit coefficients; the unrestricted choice of $t$ is what accommodates their finite size.
+
+*Application of the pinned adaptive spherical-prior lemma.* Fix before the seed a smooth, real, mean-zero, interior-cap bump space $V_m$ of dimension $q_m>2m$, with the lemma's inverse bound $\|v\|_r\le C_rm^{r/(n-1)}\|v\|_2$. Its uniform spherical prior of radius $\rho_m=c_rMm^{-r/(n-1)}$ lies in the original smooth truth class. At every nonresonant predictable frequency an actual raw reading restricts to a real linear functional on $V_m$, of arbitrary finite gain, plus independent absolute Gaussian noise. The lemma's adaptive exact linear oracle simulates this full noisy strategy by generating those same noises and histories, including frequency choices and private seed. Its posterior residual squared radius after at most $m$ linear readings has expectation at least $\rho_m^2(q_m-m)/q_m$. Hence the raw Bayes and minimax squared risks are at least $cM^2m^{-2r/(n-1)}$. The prior is fixed before the strategy's seed; no post-seed adversary or filtered-data lower is substituted. This proves both the frequency-adaptive and sample-adaptive lower and completes Theorem 44.1.
+
+## 50. Review attribution and the remaining boundary
+
+The [claim-specific input manifest](../calderon-arbitrary-raw-20261204/input-manifest.json) preserves exact proof sources, hashes and original locations. The [independent Codex audit](../calderon-arbitrary-raw-20261204/independent-audit.txt) and [result envelope](../calderon-arbitrary-raw-20261204/independent-result.json) approved the every-resonance theorem with a **two-frequency** realization: $4tY_{\Lambda+2t}/\gamma(\Lambda+2t)-tY_{\Lambda+t}/\gamma(\Lambda+t)$ cancels $A$ exactly, converges to $B$, and has variance $O(\sigma^2t^2)$. Its rank bound was at most $4d$ readings per fitted coefficient. The exact [independent algebra and numerical calculation records](../calderon-arbitrary-raw-20261204/independent-calculations.json) preserve the checks used in that audit, including second radial zeros with negative admissible $\kappa$; they support the derivation and do not replace proof.
+
+The subsequent [Pro analysis](../calderon-arbitrary-raw-20261204/pro-analysis.txt) endorsed the exact branch selectors and the one-sided residue algebra but explicitly withheld full approval pending analytic continuation, distribution-type, physical-remainder and simultaneous-fit details. It is not represented as approving the repaired manuscript. The later [author repair](../calderon-arbitrary-raw-20261204/audit-repairs.txt) supplies those details. The publication author independently verified and incorporated them in §§45–49, together with the later [one-sided improvement](../calderon-arbitrary-raw-20261204/one-sided-residue-probes.txt). The single-frequency upper is therefore an author-verified improvement of the independently approved two-frequency theorem, not a claim that the independent reviewer read that later construction. The author's [finite calculation check](../calderon-arbitrary-raw-20261204/author-check.json) is additional evidence, not an independent review or a replacement for the proofs above.
+
+This is repo-derived mathematical prose. No Lean declarations, kernel certification or literature-priority certification are claimed. The fixed admissible nonzero first frequency, physical cap measures, original cutoffs, smooth pre-seed truth class, normalized real product rule and fixed absolute noise are retained. There are no measurements at the eigenvalue itself. Quantitative sufficient or necessary detuning versus sample size, restrictions from finite frequency precision, and a uniform finite-amplitude nonlinear likelihood remain open. The exact-volume realizations remain direction-dependent tangents. Historical scope statements in previous appends retain their original time reference; this append extends the ground-only raw theorem without modifying its bytes or duplicating its sampling and prior lemmas.
+
+## 追加锚（本行以下为增补区）

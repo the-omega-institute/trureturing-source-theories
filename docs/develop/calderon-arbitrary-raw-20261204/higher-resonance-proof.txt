@@ -1,0 +1,47 @@
+Raw isolated resonances in dimension other than six
+
+Candidate follow-up to the ground-resonance proof, in the same linearized Calderon ball and the same unrestricted absolute-noise query model. For fixed n>=3 with n!=6 and any selected isolated Dirichlet eigenvalue Lambda, the raw minimax squared risk is of order M^2 m^(-2r/(n-1)). This also covers accidental degeneracy of distinct angular degrees, should any inhabit the selected eigenspace. Use the original admissible physical lambda_0 and kappa and true caps. Reuse the universal adaptive lower from the ground proof. In the upper, two nearby frequencies used nonadaptively cancel the double-pole channel for every h.
+
+1. Analytic cap data identify an angular contraction.
+
+In a real eigenbasis of the selected eigenspace, write phi_a(X) for its vectors and psi_a for their boundary normal derivatives. The full simple pole coefficient after expanding the actual Poisson kernels is
+ B(h)(x,y)=sum_a [psi_a(x) a_a(y) + a_a(x) psi_a(y)],
+ a_a(y)=int_B z(X) phi_a(X) P_Lambda^reg(X,y) dX.
+The a_a are bounded L2 outputs by the regular L2-to-H2 Dirichlet resolvent and normal trace, with analytic continuations across the actual exterior observation/control complement collar as in the single-mode proof. The known psi_a are analytic and each set of restrictions to an open patch is independent by the overdetermined Dirichlet–Neumann uniqueness for eigenfunctions. Use physical L2 duals d_i on a smaller D patch with <d_i,psi_j>=delta_ij. If B=0 on the measured product, put C_ij=<d_i,a_j>. Integrating in x yields a_i(y)=-sum_j C_ij psi_j(y) on the second patch and then throughout the connected sphere minus K by analyticity. Substitution on the measured product gives Psi(x)^T(C+C^T)Psi(y)=0, hence C is skew by independence on both patches.
+
+Choose any one angular degree L occurring in the eigenspace, with complete real surface harmonic basis Y_a orthonormal in dS and eigenfunctions phi_a=F_L(rho)Y_a in that block. The boundary derivative is psi_a=F_L'(1)Y_a, with nonzero radial derivative. The addition theorem gives C_L=sum_a Y_a(y)^2=dim(H_L)/|Sigma|, a positive constant. Define
+ A_L h(y)=C_L^(-1) sum_{a in L} Y_a(y) a_a(y).
+For the proof by contradiction, set a_tilde=a+C Psi. Each component is supported in K. Its contraction on this block is A_L h plus a finite linear combination of products of the known harmonics. Those correction products contain only finitely many angular degrees, so the supported contraction has the same large-degree multiplier as A_L h. This correction accounts for mixed-angular entries of C. A_L is equivariant for rotations by the full angular sum and the radial regular resolvent. We use the same even supported transforms, which require just the late angular samples.
+
+2. Exact late angular multiplier and finite rational coefficients.
+
+Use nu=(n-2)/2, s=l+nu and write Z_s(theta) for the normalized zonal degree, so large integer l corresponds to the actual zonal harmonic and Z_s(0)=1. For large l, the product by a fixed degree L only uses q=l+j where j=-L,-L+2,...,L. Choose l above the finite resonant degrees plus L, so the actual radial outgoing solution in every such q is nonresonant at Lambda. Define the coefficients c_j(s) in the normalized zonal product
+ Z_{nu+L}(theta) Z_s(theta)=sum_j c_j(s) Z_{s+j}(theta).
+For general complex s in the formula, define the rational coefficients by repeated use of
+ cos(theta) Z_s(theta) = [(s+nu)/(2s)] Z_{s+1}(theta) + [(s-nu)/(2s)] Z_{s-1}(theta)
+ applied to the fixed polynomial Z_{nu+L}. This is the normalized Gegenbauer recurrence (only large integer l is needed for the physical identity). The c_j are rational with finitely many poles, are bounded in a far right half-plane, and for imaginary s of large modulus converge to a symmetric limiting vector c_j^0=c_{-j}^0 by replacing each recurrence coefficient by 1/2. Each has expansion c_j(s)=c_j^0+O(1/|s|), and their sum is exactly one since both recurrence weights sum to one and the fixed polynomial is normalized at theta=0. In particular sum_j j c_j(s)=O(1/|s|).
+
+For h in spherical degree l the scalar multiplier of A_L is
+ A_L(s)=sum_j c_j(s) I_j(s),
+ I_j(s)=int_0^1 rho^(2s+j+1) F_L(rho)
+               [U_s(-kappa,rho)/U_s(-kappa,1)]
+               [U_(s+j)(Lambda,rho)/U_(s+j)(Lambda,1)] d rho.
+To check the exact coefficient, let Pi_q denote harmonic projection in physical surface measure and M(Y) multiplication. The operator C_L^(-1) sum_a M(Y_a) Pi_q M(Y_a) has kernel (dim(H_q)/|Sigma|) Z_L Z_q by the addition formula. Its scalar on degree l is (dim(H_q)/|Sigma|) times the surface integral of Z_L Z_q Z_l by Funk–Hecke, which is the coefficient of Z_q in the product Z_L Z_l by zonal orthogonality. This is c_j(s). The true radial exponent is l+q+n-1=2s+j+1, supplying the displayed formula.
+
+Each term extends meromorphically to Re s>-1 using the entire gamma-normalized E_{s+j} in numerator and denominator when U_{s+j} has artificial coefficient poles. The radial factor F_L(rho)=rho^L times a smooth radial even entire function of rho, so the small-radius integrability on this domain is uniform on compact sets for j+L>=0. All terms are holomorphic bounded on a sufficiently far right half-plane by the same uniform U series estimates. Thus the same supported-transform sampling lemma applies to A_L(s), ignoring only finitely many physical degrees in the uniqueness step as before.
+
+3. Non-evenness of the higher angular multiplier.
+
+Let c=-F_L'(1), which is nonzero, and D=2s. The radial Helmholtz ODE gives F_L''(1)=(n-1)c because the angular and spectral terms multiply F_L(1)=0. The imaginary-axis calculation in dimensions.txt applies to I_j(s) after replacing e^(-2x) by e^(-(2+j)x) and shifting the second normalized U order by j. The derivatives are still integrable even if j<0: F_L(e^(-x)) contains e^(-Lx), so j+L>=0. Derivatives in x share this factor, and the shifted series is uniform because |s+j+k|>=|Im s| for all k. The corresponding first and second endpoint derivatives of the integrand factor are c and (n-6-2j)c+O(|s|^(-1)). Four integrations by parts give
+ I_j(s)=c/(2s)^2 + (n-6-2j)c/(2s)^3 + O(|s|^(-4)).
+Combining with the sum and limiting symmetry of c_j yields
+ A_L(s)=c/(2s)^2+(n-6)c/(2s)^3+O(|s|^(-4)).
+The nonzero odd coefficient proves non-evenness for n!=6. The supported h and the supported corrected contraction force h=0 by applying the original even-transform argument to axes in an open set. Therefore B is injective.
+
+4. Actual two-frequency attainment.
+
+Divide out the known nonzero gamma and use K_(Lambda+t)=t^(-2) A +t^(-1)B+O(1) in bounded operator norm on the actual measured caps. The last bound follows from analytic dependence of the regular output and uniform separated row bounds. Use the same normalized product probe at t and 2t with the deterministic linear combination
+ 4t Y_(Lambda+2t)/gamma(Lambda+2t) - t Y_(Lambda+t)/gamma(Lambda+t).
+Its mean tends to <B h,f tensor g> in bounded operator norm uniformly in h, the double terms cancel exactly, and its variance is O(sigma^2 t^2). Both frequencies are allowed for sufficiently small t!=0 with the same isolated resonance.
+
+As before, injectivity implies a dense adjoint span, and any finite linear combination of B probes can be implemented up to known finite scalars by at most 2d products, where d=dim(U_Lambda). Let P_D and P_O be the physical orthogonal projections onto the known spans of the normal traces on the measurement patches. B lies in the sum of the ranges of P_D tensor I and I tensor P_O. A finite product combination with test kernel F has the same B pairing as (P_D tensor I)F + ((I-P_D) tensor P_O)F. The first term has rank at most d and the second at most d. Normalize each actual product factor as in the ground proof. Now use the same two frequencies for every term in every low-mode coefficient fit. A fixed 4d queries per coefficient suffice. Dense adjoint approximation and the limit t->0 control aggregate bias and noise uniformly exactly as before. A dimension count then gives the stated rate. The noiseless lower uses every adaptive raw probe, so it remains valid for this experiment. The proof uses unrestricted frequency precision of the mathematical linearized model. The angular case in dimension six and a quantitative required gap are further targets.

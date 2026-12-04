@@ -1,0 +1,16 @@
+## 44. Every fixed isolated resonance with one common raw frequency
+
+This append extends the ground-resonance theorem in [the ground publication at `f1d2916`](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#34-ground-resonance-with-unrestricted-raw-frequency-choices) to every fixed isolated ball Dirichlet eigenvalue, including all angular multiplicities and radial indices. Specifically, [Lemma 37.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#37-complex-zonal-sampling-with-type-strictly-below-pi) supplies harmonic sampling, and [Lemma 42.1 and Theorem 42.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#42-pre-seed-lower-against-arbitrary-adaptive-raw-gain) supply the adaptive spherical-prior lower. Their proofs are reused, not republished here. The original physical definitions and uniform regular-cap estimates mean [§§25–29 at Theory #410, revision `9993323`](https://github.com/the-omega-institute/trureturing-source-theories/blob/9993323060de3dbe5dee8d78166f345db69366f9/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#25-one-isolated-eigenvalue-in-the-original-physical-experiment).
+
+Keep $n\ge3$, $B=B_R^n$, $\Sigma=\partial B$, physical volume $dx$ and surface measure $dS$, $\lambda_0\ne0$, $\kappa=4\lambda_0/(n-2)$, and the strict original admissibility $\lambda_1(B)>\max\{\lambda_0,-\kappa,0\}$. The control and measured caps are exactly (25.1), with the original fixed cutoffs $\chi_D=1$ on $D$ and $\chi_N=1$ on $N$. The real truth class remains $\mathcal H_r(M)$ specified in §25: smooth interior-$K$ supported controls, zero physical boundary mean, and physical $H^r$ norm at most $M$. Put $X=\{h\in L^2(\Sigma;\mathbb R):\operatorname{supp}h\subset K,\int h\,dS=0\}$ and $z=E_\kappa h$. In the scalar experiment, or the separately specified flux experiment at zero patch scale, the raw operator is $T_\mu=\gamma(\mu)K_\mu$, with $\gamma(\mu)=4(\lambda_0-\mu)/(n-2)$ and the kernel in (25.2).
+
+Fix one Dirichlet eigenvalue $\Lambda$ and its entire real eigenspace $U_\Lambda$, of dimension $d$. Fix an isolated disk as in §25, avoiding $0,\lambda_0$; only its nonresonant real frequencies are queried. Constants may depend on this fixed model and resonance. There is no assertion uniform over all eigenvalues. Every actual reading is
+
+$$
+Y_i=\langle T_{\mu_i}h,f_i\otimes g_i\rangle_{L^2(D\times N,dS_xdS_y)}+\sigma\xi_i,
+\qquad \xi_i\stackrel{\rm iid}{\sim}N(0,1),\quad
+\|f_i\|_{L^2(D,dS)},\|g_i\|_{L^2(N,dS)}\le1.
+$$
+
+The noise $\sigma>0$ is fixed absolute noise before any estimator rescaling. Probes are real. Strategies in the lower bound may choose frequencies and products predictably from all past readings and a parameter-independent private seed; truths are fixed before that seed. Strategies stopping with at most $m$ readings are included by padding.
+

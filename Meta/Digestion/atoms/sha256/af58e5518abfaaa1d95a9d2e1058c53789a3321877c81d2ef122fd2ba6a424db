@@ -1,0 +1,38 @@
+**Lemma 47.1 (Distribution version of the pinned sampling lemma).** If $u$ is a finite-order real distribution supported in a proper closed angular cap and $e$ ranges over a sufficiently small open set of containing-cap axes, its zonal transform $H_e(s)=\langle u,Z_s(e\cdot\omega)\rangle$ is even entire and obeys
+
+$$
+|H_e(s)|\le C_e(1+|s|)^J e^{\theta_2|\operatorname{Im}s|},\qquad \theta_2<\pi.
+\tag{47.1}
+$$
+
+Consequently the pinned ground harmonic-sampling lemma also applies to identities with such distributions and polynomially growing meromorphic multipliers, when sufficiently late physical degrees are sampled.
+
+*Proof.* Use a smooth cutoff equal to one near the support inside a slightly larger proper cap. In the generalized Mehler formula put $u=\theta v$, $0\le v\le1$. The kernel becomes an integral of $\cos(s\theta v)$ against $(1-v^2)^{\nu-1}M(\theta,v)$, where $M$ is even analytic on a fixed complex tube about the cutoff angles, uniformly bounded in $v$. Indeed
+
+$$
+\cos(\theta v)-\cos\theta
+=\tfrac12\theta^2(1-v^2)
+\operatorname{sinc}(\theta(1+v)/2)\operatorname{sinc}(\theta(1-v)/2).
+$$
+
+Together with $\sin\theta/\theta$, these factors stay away from zero on a smaller tube and admit the positive-real branches; all remaining powers of $\theta$ cancel. The weight is integrable because $\nu>0$.
+
+In $w=\cos\theta$, take complex disks of radius $c(1+|s|)^{-2}$. Away from $w=1$ use the local inverse cosine. Near $w=1$ use the analytic inverse $w\mapsto\theta^2$; a square root with nonnegative real part differs from the unperturbed nonnegative root by at most $C\sqrt{|\delta w|}$. Evenness removes the sign ambiguity and makes the kernel analytic across $w=1$. Thus the angular perturbation is at most $C/(1+|s|)$, and the kernel on these disks is bounded by $C\exp(\theta_2|\operatorname{Im}s|)$ with $\theta_2<\pi$. Cauchy estimates give the $b$th $w$ derivative a factor $(1+|s|)^{2b}$. A finite sphere atlas and the finite distribution order prove (47.1), including at the axis. Normal holomorphy proves entire even dependence.
+
+For a late-degree identity $G_e(s_*+k)=A(s_*+k)H_e(s_*+k)$, choose the starting degree $s_*$ far right of all poles. The sampling difference $F(z)=G_e(s_*+z)-A(s_*+z)H_e(s_*+z)$ is holomorphic near $\operatorname{Re}z\ge0$, vanishes at all nonnegative integers, and has polynomial growth times exponential type $\theta_2<\pi$. Divide by $(z+2)^J$ with $J$ large enough to absorb the polynomial; its zero is outside this half-plane and $|z+2|$ is comparable to $1+|z|$ there. Apply exactly the pinned bounded sine-quotient proof. It gives $F=0$. Meromorphic continuation and evenness then give $(A(s)-A(-s))H_e(s)=0$ on the common strip. A noneven multiplier implies $H_e=0$. Applying the addition theorem at physical degrees for all axes in the open set, then analytic uniqueness for each harmonic projection, gives $h=0$. This repeats neither the harmonic sampling proof nor its adaptive-prior companion.
+
+Now let $n=6$, $\nu=2$, and $\mathcal L=-\Delta_\Sigma$ on the unit sphere. From the supported corrected components in Lemma 45.2 form finite-order supported distributions
+
+$$
+F_b=C_L^{-1}\sum_{a\in L}Y_a\mathcal L^b\widetilde a_a,\qquad b\ge0.
+$$
+
+The exterior corrections have only finitely many spherical degrees even after differentiation. For a polynomial $P(X,Y)=\sum_{a,b}P_{ab}X^aY^b$, the supported distribution $\sum P_{ab}\mathcal L^aF_b$ has, in every sufficiently large degree, the exact multiplier
+
+$$
+\sum_{j\in J}c_j(s)I_j(s)P(s^2-4,(s+j)^2-4).
+\tag{47.2}
+$$
+
+These are local differential operators used only in uniqueness, so no extra regularity of $h$ or new observation is assumed.
+

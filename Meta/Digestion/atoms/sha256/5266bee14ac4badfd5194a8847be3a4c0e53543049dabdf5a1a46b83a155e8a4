@@ -1,0 +1,23 @@
+**Lemma 49.1 (Finite physical recovery with one common frequency).** Every finite combination of $B_1$-adjoint product vectors can be regrouped into at most $d$ permitted products with finite known real coefficients. For each sample size one common nonzero gap can control all finite-coordinate errors simultaneously.
+
+*Proof.* Injectivity gives density of the adjoint product span in the real Hilbert space $X$. To see that these are actual tests, use (45.4); products separate the range of $B_1$ in $\operatorname{ran}P_D\otimes\operatorname{ran}Q_N$. Fix a real physical orthonormal basis $f_1,\ldots,f_d$ of $\operatorname{ran}P_D$. Expand and regroup the first factors of any finite test combination; it becomes $\sum_{i=1}^df_i\otimes g_i$, with $g_i\in\operatorname{ran}Q_N$. Normalize each nonzero factor, retaining its finite real scalar, and omit zero terms. All factors are supported in the original measured patches and normalized in $dS$. The original cutoffs equal one there. More generally, dividing by a known nonvanishing cutoff on these fixed subpatches before normalization gives the identical effective test and a finite known scalar, rather than changing the experiment.
+
+Take the $p_\ell\asymp\ell^{n-1}$ real physical orthonormal harmonics through degree $\ell$, and their coefficient vectors $u_j=P_XY_j$. For each $j$ choose a finite adjoint approximation within $\varepsilon=\ell^{-r}/\sqrt{p_\ell}$, then regroup as above. Use independent readings for every occurrence, at most $dp_\ell$ in all. With normalized tests $f_{ji},g_{ji}$ and their finite coefficients $b_{ji}$, define
+
+$$
+\widehat\theta_j=\sum_i b_{ji}\frac{tY_{ji}}{\gamma(\Lambda+t)},\qquad
+W^2=\sum_j\left(\sum_i|b_{ji}|\right)^2<\infty.
+\tag{49.1}
+$$
+
+The coordinate approximation contributes squared aggregate bias at most $p_\ell M^2\varepsilon^2=M^2\ell^{-2r}$. Lemma 45.1 bounds the squared aggregate physical remainder bias by $C^2t^2M^2W^2$ and the total variance by $C^2t^2\sigma^2W^2$, since $\sum_{j,i}|b_{ji}|^2\le W^2$. Choose one $t>0$ inside the fixed permissible punctured interval with
+
+$$
+t\max\{1,W\}\le c\frac{M}{M+\sigma}\ell^{-r}.
+\tag{49.2}
+$$
+
+This deterministic choice follows the entire finite list, depends only on the known model, $m,r,M,\sigma$, and is independent of $h$, outcomes and any private seed. All terms are then at most a fixed multiple of $M^2\ell^{-2r}$. The physical Sobolev tail has the same bound. Reconstruct $\sum_j\widehat\theta_jY_j$, choose $dp_\ell\le m$ with $\ell\asymp m^{1/(n-1)}$, and ignore leftover readings at that same frequency. Small $m$ use the zero estimator. This proves the upper in Theorem 44.1. Density makes no claim about uniform fit coefficients; the unrestricted choice of $t$ is what accommodates their finite size.
+
+*Application of the pinned adaptive spherical-prior lemma.* Fix before the seed a smooth, real, mean-zero, interior-cap bump space $V_m$ of dimension $q_m>2m$, with the lemma's inverse bound $\|v\|_r\le C_rm^{r/(n-1)}\|v\|_2$. Its uniform spherical prior of radius $\rho_m=c_rMm^{-r/(n-1)}$ lies in the original smooth truth class. At every nonresonant predictable frequency an actual raw reading restricts to a real linear functional on $V_m$, of arbitrary finite gain, plus independent absolute Gaussian noise. The lemma's adaptive exact linear oracle simulates this full noisy strategy by generating those same noises and histories, including frequency choices and private seed. Its posterior residual squared radius after at most $m$ linear readings has expectation at least $\rho_m^2(q_m-m)/q_m$. Hence the raw Bayes and minimax squared risks are at least $cM^2m^{-2r/(n-1)}$. The prior is fixed before the strategy's seed; no post-seed adversary or filtered-data lower is substituted. This proves both the frequency-adaptive and sample-adaptive lower and completes Theorem 44.1.
+

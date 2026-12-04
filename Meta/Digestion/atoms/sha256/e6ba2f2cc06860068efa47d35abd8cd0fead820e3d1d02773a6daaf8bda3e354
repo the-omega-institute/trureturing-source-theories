@@ -1,0 +1,51 @@
+**Lemma 45.1 (Actual norm expansion and mixed filter).** Choose fixed $D_0\Subset D$, $N_0\Subset N$. For a real physical $L^2(B)$ orthonormal eigenbasis $\phi_a$, write $\psi_a=\partial_\nu\phi_a$ with outward normal. Let $P_D,P_N$ be the physical orthogonal projections onto the spans of $\psi_a|_{D_0},\psi_a|_{N_0}$ and $Q_N=I-P_N$. On $Y_0=L^2(D_0\times N_0,dS_xdS_y)$,
+
+$$
+\begin{aligned}
+K_{\Lambda+t}&=t^{-2}A+t^{-1}B+R_t,
+&\sup_{0<|t|<t_0}\|R_t\|_{X\to Y_0}&<\infty,\\
+A(h)&=\sum_{a,b}\psi_a\otimes\psi_b\int_Bz\phi_a\phi_b\,dx,
+&B(h)&=\sum_a(\psi_a\otimes a_a+a_a\otimes\psi_a),\\
+a_a&=-\partial_\nu S_\Lambda[(E_\kappa h)\phi_a],
+&B_1&=(P_D\otimes Q_N)B=\sum_a\psi_a\otimes Q_Na_a.
+\end{aligned}
+\tag{45.1}
+$$
+
+Here $S_\mu=(-\Delta_D-\mu)^{-1}(I-\Pi_{U_\Lambda})$ is the analytic reduced resolvent. If $f\in\operatorname{ran}P_D$ and $g\in\operatorname{ran}Q_N$ are normalized, then
+
+$$
+\frac{tY_{\Lambda+t}(f,g)}{\gamma(\Lambda+t)}
+=\langle B_1h,f\otimes g\rangle+e_t(h;f,g)
+ +\frac{t\sigma\xi}{\gamma(\Lambda+t)},\qquad
+|e_t|\le C|t|\|h\|_2.
+\tag{45.2}
+$$
+
+*Proof.* Green transposition and the $H^2$ Dirichlet estimate give $E_\kappa:L^2(\Sigma)\to L^2(B)$ bounded. The reduced resolvent is analytic $L^2(B)\to H^2(B)\cap H^1_0(B)$: use the $L^2$ resolvent identity and elliptic regularity, including the finite removed projection. The normal trace is bounded into $H^{1/2}(\Sigma)\subset L^2(\Sigma)$. Consequently the regular Poisson pairing gives, for every $a$,
+
+$$
+a_a(\mu)=-\partial_\nu S_\mu[(E_\kappa h)\phi_a],\qquad
+\|a_a(\mu)-a_a(\Lambda)\|_{L^2(\Sigma)}\le C|t|\|h\|_2.
+\tag{45.3}
+$$
+
+The regular product requires an actual cap bound as well. Here is its composition, using the estimates proved in pinned #410 Lemmas 26.1 and 29.1 and their pinned original Lemma 22.2. For $x\in D_0,y\in N_0$, put $F_{\mu,x,y}(X)=P_\mu^{\rm reg}(X,x)P_\mu^{\rm reg}(X,y)$. The two-order Poisson estimates give $\|F_{\mu,x,y}\|_{L^1(B)}\le C$ uniformly: near either boundary source the other factor vanishes linearly, and the local bound is $Cd(X)^2|X-x|^{-n}$ or its counterpart. On fixed collars covering the whole control cap $K$, the factors have uniform analytic derivative bounds and zero boundary value, with the finite analytic inhomogeneity in (25.4) retained. The fixed inverse $S_\kappa^0=(-\Delta+\kappa)_D^{-1}$ is $L^1\to L^1$ bounded by the positive Green/torsion estimate, since $-\kappa<\lambda_1$. Its local analytic Dirichlet normal-trace estimate on that finite cover gives
+
+$$
+\sup_{\mu,x,y}\| -\partial_\nu S_\kappa^0 F_{\mu,x,y}\|_{L^\infty(K)}\le C.
+$$
+
+Truncate the sources compactly in $B$ and use Green duality and the fixed separated collar, as in those lemmas. Pairing this row with $h$ proves $\|K_\mu^{\rm reg}[h]\|_{Y_0}\le C\|h\|_2$, uniformly through $\Lambda$. Thus (25.3) and (45.3), with fixed finite traces $\psi_a$, give the entire bounded remainder in (45.1). The multiplier $\gamma$ belongs to $T$, not to $K$; it is bounded away from zero here. For the indicated products $\langle A h,f\otimes g\rangle=0$ exactly, as is the simple term containing $\psi_a$ in its second factor. Multiplication of each raw reading by $t/\gamma(\Lambda+t)$ proves (45.2), with variance exactly $\sigma^2t^2/\gamma(\Lambda+t)^2$.
+
+The adjoint is physical. For example, if $V_g(X)=\int_{N_0}P_\Lambda^{\rm reg}(X,y)g(y)\,dS_y$ and $f,g$ are in the indicated spaces, Green's identity gives
+
+$$
+B_1^*(f\otimes g)=P_XE_\kappa^*
+ \left[\sum_a\langle\psi_a,f\rangle_{D_0}\phi_aV_g\right],
+\qquad E_\kappa^*F=-\partial_\nu S_\kappa^0F.
+\tag{45.4}
+$$
+
+All sources here are $L^2$. No derivative or distribution-valued observation has been added.
+
