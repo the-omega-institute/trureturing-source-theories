@@ -1,0 +1,63 @@
+**Theorem 22.6 (Adaptive Gaussian minimax squared risk).**
+Let a strategy make $m\ge1$ real readings, with independent
+$N(0,\sigma^2)$ errors, $\sigma>0$. Before each reading it may choose
+$\mu_i\in J$ and real probes $f_i,g_i$ supported in $D,N$, with
+$\|f_i\|_{L^2(D)},\|g_i\|_{L^2(N)}\le1$, measurably from its private
+random seed and preceding observations. Conditional on these choices
+and on a fixed unknown $z\in\mathcal H_s$, the mean is
+
+$$
+b_i(z)=r(\lambda_0-\mu_i)
+             T_{E_\kappa z}^{\mu_i}(f_i,g_i).
+\tag{22.14}
+$$
+
+There are fixed constants $C_1,c,c_s>0$ such that, with
+
+$$
+k=\max\{1,\lceil c^{-1}\log(C_1\sqrt m/\sigma)\rceil\},\qquad
+\inf_{\text{strategies},\widehat z}\sup_{z\in\mathcal H_s}
+ \mathbb E_z\|\widehat z-z\|_2^2\ge c_sk^{-2s}.
+\tag{22.15}
+$$
+
+For fixed $\sigma>0$ and sufficiently large $m$, this is
+$c_{s,\sigma}(\log m)^{-2s}$. Arbitrary private randomization and
+predictable adaptation are included.
+
+*Proof.* Use the two alternatives $0,z_k$ of Lemma 22.3, fixed before
+the seed. At every common history and seed the strategy chooses the
+same frequency and probes in the two conditional likelihoods. The
+kernel bound and probe normalization give
+
+$$
+|b_i(z_k)-b_i(0)|\le
+ \|\mathcal A_{\mu_i}z_k\|_Y\|f_i\otimes g_i\|_Y\le Ce^{-ck}.
+\tag{22.16}
+$$
+
+This bound sees neither the strategy nor its seed. Include the seed
+in the transcript, with its identical parameter-independent law.
+The Gaussian conditional relative entropy and its chain rule give
+
+$$
+D_{\rm KL}(P_{z_k}\|P_0)
+ =\mathbb E_{z_k}\sum_{i=1}^m
+       \frac{|b_i(z_k)-b_i(0)|^2}{2\sigma^2}
+ \le\frac{mC^2e^{-2ck}}{2\sigma^2}.
+\tag{22.17}
+$$
+
+Discarding the seed only decreases relative entropy. Choose $C_1$
+so large that $C^2/(2C_1^2)\le1/8$. Formula (22.15) bounds (22.17)
+by $1/8$, also when the maximum chooses $k=1$: in that case
+$C_1\sqrt m/\sigma\le e^c$. Pinsker gives total variation at most
+$1/4$. Classify an estimator's output by the nearer of $0,z_k$;
+on a testing error its squared estimation error is at least
+$\|z_k\|_2^2/4$. The sum of the two testing errors is at least
+$1-\|P_{z_k}-P_0\|_{\rm TV}$, so the larger estimation risk is at
+least $3\|z_k\|_2^2/32$. Extra estimator randomness can be included
+in the seed. Substitute (22.7) to prove (22.15). Since the same
+alternative works for every strategy, no selection after observing
+the private seed is hidden in the minimax quantifiers.
+

@@ -4477,3 +4477,407 @@ a claim of Lean/kernel verification, a numerical certificate,
 canonical ingestion, or external mathematical acceptance.
 
 ## 追加锚（本行以下为增补区）
+
+## 22. Quantitative logarithmic obstruction and adaptive Gaussian risk for cap controls
+
+This appendix studies recovery of the cap control at zero patch scale,
+using the fixed ball, patches, cap, first frequency and physical
+conventions (21.1)–(21.9). It proves lower bounds for the entire
+linearized data, and for sequential noisy linearized measurements.
+The exact-volume realization input is Proposition 21.1, verified
+separately below. No matching upper stability estimate or nonlinear
+finite-amplitude statistical lower bound is inferred.
+
+### 22.1. Linearized experiment and the quantitative analytic input
+
+Put $d=n-1$, $L_\kappa=-\Delta+\kappa$, $\kappa=r\lambda_0$,
+$r=4/(n-2)$, and retain the positive gap $\lambda_1(B)+\kappa>0$
+from (21.1). Let $s>0$, with no embedding restriction on $s$, and set
+
+$$
+\begin{aligned}
+X_s&=\{h\in H^s(\Sigma;\mathbb R):\operatorname{supp}h\subset K,
+                                      \ \int_\Sigma h\,dS=0\},\\
+\mathcal H_s&=\{h\in X_s\cap C_c^\infty(K^\circ):\|h\|_s\le1\},\\
+Y&=L^2(D\times N,dS_xdS_y),\\
+A_\mu h(x,y)&=\int_B E_\kappa h(X)P_\mu(X,x)P_\mu(X,y)\,dX,\\
+\mathcal A_\mu h&=r(\lambda_0-\mu)A_\mu h.
+\tag{22.1}
+\end{aligned}
+$$
+
+Here $\|\cdot\|_s$ is the physical Sobolev norm (21.43); at $s=0$
+it is exactly $L^2(\Sigma,dS)$. For smooth $h$, (21.9) identifies
+$\mathcal A_\mu h$ with the actual scalar or flux derivative in
+its selected experiment. The unknown here is the boundary control
+$h$, not its interior extension $E_\kappa h$. Take a nonempty compact
+set $J\subset\mathbb R\setminus\operatorname{spec}(-\Delta_{B,D})$.
+A single allowed second frequency is the special case $J=\{\mu\}$.
+The estimates remain valid if $\lambda_0\in J$, where the physical
+multiplier vanishes; no lower bound on that multiplier is used.
+
+**Lemma 22.1 (Quantitative local analytic Dirichlet estimate).**
+Fix nested boundary collars $U_1\Subset U_0$ in an analytic chart of
+the sphere, where compact containment is relative to $\overline B$,
+and shrink once more when taking boundary traces. Suppose
+$L_\kappa v=f$ on $U_0\cap B$, $v=0$ on $U_0\cap\Sigma$, and $v$
+is a locally smooth Dirichlet solution with finite $L^1$ norm.
+If, in the fixed analytic collar coordinates,
+
+$$
+\|\partial^\beta f\|_{L^\infty(U_0\cap B)}
+ \le H B_0^{|\beta|}|\beta|!\quad\text{for every }\beta,
+\tag{22.2}
+$$
+
+then on the smaller boundary chart, with coordinates $\theta$,
+
+$$
+\|\partial_\theta^\alpha(\partial_\nu v)\|_{L^\infty(U_1\cap\Sigma)}
+ \le C_0 A_0^{|\alpha|}|\alpha|!
+       (\|v\|_{L^1(U_0\cap B)}+H).
+\tag{22.3}
+$$
+
+The constants depend on the fixed collars, analytic chart and
+operator and on $B_0$, and are independent of $v,f,H,\alpha$.
+The $L^1$ term can instead be a norm on a fixed larger collar.
+
+*Proof.* This is the local quantitative analytic boundary regularity
+estimate for an elliptic operator with analytic coefficients, analytic
+right-hand side and homogeneous analytic Dirichlet data. Its usual
+version has $\|v\|_{L^2}$ on an intermediate collar in (22.3).
+Here is the reduction needed for this application. For an integer
+$q>n/2$, $L^1$ bounds a fixed negative Sobolev norm $H^{-q}$ by
+duality with $H^q\hookrightarrow L^\infty$. Local interior and
+homogeneous Dirichlet elliptic estimates on a finite sequence of
+nested collars raise this to an $L^2$ bound on the intermediate
+collar, controlled by $\|v\|_{L^1}+H$; only finitely many source
+norms are used. There are no artificial-edge conditions because the
+estimates are local and the collars are shrunk. Apply analytic
+Dirichlet regularity there: its factorial estimates for all derivatives
+of $v$ control one additional derivative for the normal trace.
+The resulting factor $(|\alpha|+1)!$ is absorbed by enlarging $A_0$.
+The analytic coefficients of the normal and of chart changes satisfy
+factorial bounds as well, giving (22.3). Thus the global $L^1$ estimate
+below supplies a local solution norm; analyticity comes from the
+analytic Dirichlet estimate, not from integrability alone.
+
+**Lemma 22.2 (Uniform analytic row kernels on a compact frequency set).**
+Choose a sufficiently small closed coordinate cube $Q\Subset K^\circ$
+and a fixed larger boundary neighborhood separated from
+$\overline D\cup\overline N$. For every $\mu\in J$ and
+$(x,y)\in\overline D\times\overline N$, let
+
+$$
+\begin{aligned}
+f_{\mu,x,y}&=P_\mu(\cdot,x)P_\mu(\cdot,y),\\
+V_{\mu,x,y}&=L_{\kappa,D}^{-1}f_{\mu,x,y},&
+F_{\mu,x,y}&=-\partial_\nu V_{\mu,x,y}|_\Sigma.
+\tag{22.4}
+\end{aligned}
+$$
+
+There are $M,A,c,C>0$, independent of $\mu,x,y,k$, such that
+
+$$
+\begin{aligned}
+A_\mu h(x,y)&=\int_\Sigma hF_{\mu,x,y}\,dS,\\
+\sup_{\mu,x,y}\|\partial_\theta^\alpha F_{\mu,x,y}\|_{L^\infty(Q)}
+ &\le M A^{|\alpha|}|\alpha|!,\\
+\sup_{\mu,x,y}\|F_{\mu,x,y}-T_{\mu,x,y,k}\|_{L^\infty(Q)}
+ &\le Ce^{-ck},\qquad \deg T_{\mu,x,y,k}<k.
+\tag{22.5}
+\end{aligned}
+$$
+
+The kernel formula first applies to controls supported in this
+neighborhood, which is all that is needed below. The analogous
+bounded row formula on the whole separated cap defines a bounded
+extension $A_\mu:X_s\to Y$ for every $s>0$.
+
+*Proof.* The separated-source Poisson estimate, uniformly for $\mu\in J$,
+is $|P_\mu(X,x)|\le C_J\delta_B(X)|X-x|^{-n}$, with a harmless
+bounded smooth remainder absorbed in this estimate. Near $x$, the
+$y$ factor is $O(\delta_B(X))$, so the product is bounded by
+$C\delta_B(X)^2|X-x|^{-n}$, which is integrable uniformly in $x,y$.
+Near $y$ interchange the factors; away from both there is a uniform
+bound. Consequently $\sup_{\mu,x,y}\|f_{\mu,x,y}\|_{L^1(B)}<\infty$.
+
+For clarity, compactness and nonresonance are both used in the
+uniform Poisson estimate. If
+$\gamma_J=\operatorname{dist}(J,\operatorname{spec}(-\Delta_D))>0$,
+the spectral theorem gives
+$\sup_{\mu\in J}\|(-\Delta_D-\mu)^{-1}\|_{2\to2}\le\gamma_J^{-1}$.
+A boundary Green parametrix at the source, uniform for bounded $\mu$,
+leaves a smooth remainder controlled by this inverse. Local boundary
+estimates on fixed neighborhoods give the displayed Poisson bound
+and uniform off-source bounds. Equivalently one may use a reference
+parameter and the resolvent identity after removing the common
+source singularity. Merely applying an $L^2$ inverse bound directly
+to an unregularized boundary point source would not suffice.
+
+The positive Dirichlet Green function $G_\kappa$ and its symmetry give
+
+$$
+\begin{aligned}
+\|V_{\mu,x,y}\|_{L^1(B)}
+&\le\int_B T_\kappa(Y)|f_{\mu,x,y}(Y)|\,dY\le C,\\
+T_\kappa(Y)&=\int_B G_\kappa(X,Y)\,dX,\qquad
+\|T_\kappa\|_\infty<\infty.
+\tag{22.6}
+\end{aligned}
+$$
+
+This positivity is for $L_\kappa$, not for $-\Delta-\mu$ above its
+first eigenvalue. On the fixed cap collar, each Poisson factor has
+zero boundary trace, no source singularity and uniform off-source
+bounds. Analytic homogeneous Dirichlet regularity gives common
+factorial bounds there; the product satisfies (22.2) after enlarging
+its constants. Apply Lemma 22.1 to $V$ using (22.6) to obtain the
+second line of (22.5). Green's identity gives the first line,
+including the minus sign. One can first regularize the separated
+point sources and pass to the limit using the integrable bounds;
+all traces at the control cap are smooth. Covering the compact cap
+by finitely many such charts gives a uniform bounded row kernel on
+all of $K$, hence $\|A_\mu h\|_Y\le C\|h\|_{L^2(\Sigma)}$. This
+justifies the extension in (22.1) for every $s>0$.
+
+For the final line, expand at the center $\theta_0$ of $Q$. For the
+Taylor terms of degree $j$, the multinomial identity bounds their
+sum by $M(A\sum_i|\theta_i-\theta_{0,i}|)^j$. Choose $Q$ so that
+this parenthesis is at most a fixed $q_0<1$. Summing the tail gives
+$Mq_0^k/(1-q_0)$, proving (22.5). All collars and this cube are
+chosen once for the entire compact $J$.
+
+### 22.2. Smooth moment directions and arbitrary fractional regularity
+
+**Lemma 22.3 (One hard sequence for all frequencies and probes).**
+For every $s>0$ there are real $z_k\in\mathcal H_s$, $k\ge1$, and
+constants $b_s,C,c>0$ such that
+
+$$
+\|z_k\|_{L^2(\Sigma)}=b_sk^{-s},\qquad
+\sup_{\mu\in J}\bigl(\|A_\mu z_k\|_Y+
+                         \|\mathcal A_\mu z_k\|_Y\bigr)
+ \le Ce^{-ck}.
+\tag{22.7}
+$$
+
+They can be chosen before any measurement strategy or private seed.
+
+*Proof.* In $Q$ place $Lk$ disjoint bump supports per coordinate
+direction, with fixed sufficiently large integer $L$. Each bump is a
+translate and dilation of a fixed interior smooth bump to diameter
+$O(k^{-1})$, normalized in the actual surface measure. The real span
+$B_k$ has dimension $(Lk)^d>\binom{k+d-1}{d}$, the number of coordinate
+monomials of total degree less than $k$. Therefore its moment map
+has a nontrivial kernel. Choose $h_k$ in that kernel with $L^2$ norm
+one, so
+
+$$
+\int_\Sigma h_k(\theta)\theta^\alpha\,dS=0\quad(|\alpha|<k).
+\tag{22.8}
+$$
+
+These linear functionals include the chart density. The constant
+monomial gives exact mean zero, without an approximate correction.
+For every integer $q\ge0$, disjoint supports and derivative scaling
+show, uniformly over all coefficients,
+
+$$
+\Big\|\sum_j a_j\phi_{j,k}\Big\|_{H^q(\Sigma)}^2
+ \le C_q k^{2q}\sum_j|a_j|^2,
+\qquad \Big\|\sum_j a_j\phi_{j,k}\Big\|_2^2=\sum_j|a_j|^2.
+\tag{22.9}
+$$
+
+The surface density and all its needed derivatives are uniformly
+bounded on the fixed chart; the physical norm (21.43) is equivalent
+to these local integer norms. Given a real $s>0$, take an integer
+$q>s$ and interpolate with $L^2$ (or use the spectral norm directly):
+
+$$
+\|h_k\|_s\le\|h_k\|_0^{1-s/q}\|h_k\|_q^{s/q}
+ \le C_s k^s,\qquad z_k=(C_sk^s)^{-1}h_k.
+\tag{22.10}
+$$
+
+Choose $C_s\ge1$ once. Then $b_s=C_s^{-1}$ and the first claim follows.
+Pair (22.8) with the Taylor polynomial in (22.5). Cauchy–Schwarz on
+$Q$ bounds $\|h_k\|_1$, so the remaining integral is $O(e^{-ck})$
+uniformly in $x,y,\mu$. Integrating over $D\times N$ proves the
+$Y$ bound; the physical factor $r|\lambda_0-\mu|$ is bounded on $J$.
+The moment conditions, not any data-selected nullspace, choose the
+sequence, so it works simultaneously for all frequencies and probes.
+This proves fractional scaling without incorrectly adding nonlocal
+fractional seminorms over disjoint supports.
+
+**Proposition 22.4 (Separately verified exact-volume antecedent).**
+Every $z_k$ in Lemma 22.3 is the boundary tangent of a positive smooth
+exact-volume conformal family with unchanged entire first-frequency
+block, in either selected convention, at zero patch scale.
+
+*Proof.* This is Proposition 21.1 with $\tau=0$, checked as follows.
+Use the same fixed cap bump $\chi_R$ and semilinear solution map:
+$\eta(t,u)=1+tz_k+u\chi_R$, $w=\mathcal W(\eta)$. The radial torsion
+solution satisfies
+$\vartheta_\kappa=-\partial_\nu T_\kappa>0$, and Green's identity gives
+$\int_B E_\kappa\eta=\vartheta_\kappa\int_\Sigma\eta$.
+Thus for $\Phi(t,u)=\int_B\mathcal W(\eta(t,u))^\ell dx$,
+
+$$
+\Phi(0,0)=|B|,\quad \partial_t\Phi(0,0)=0,\quad
+\partial_u\Phi(0,0)=\ell\vartheta_\kappa I_R>0.
+\tag{22.11}
+$$
+
+The implicit function theorem gives $u_k(t)=O_k(t^2)$ and exact volume.
+The boundary values on $D,N$ are both one. Positivity and the branch
+identity (21.7) then make the entire first-frequency block unchanged;
+$\dot w(0)=E_\kappa z_k$. Smoothness permits this argument in a fixed
+high Sobolev space even when the unit budget is only $H^s$, $s>0$.
+The admissible amplitude interval and quadratic constant may depend
+on $k$; no uniform finite-amplitude remainder is asserted. This
+verifies the antecedent left uninspected in the supplied Pro audit.
+
+### 22.3. Full-data logarithmic lower bounds
+
+**Theorem 22.5 (No faster uniform modulus; deterministic and randomized risk).**
+Fix any $\mu\in J$. For all sufficiently small $\delta>0$, there is
+$z\in\mathcal H_s$ with
+
+$$
+\|\mathcal A_\mu z\|_Y\le\delta,\qquad
+\|z\|_2\ge c_s[\log(C/\delta)]^{-s}.
+\tag{22.12}
+$$
+
+The same assertion holds for $A_\mu$, and uniformly for the collection
+of kernels with data norm $\sup_{\mu\in J}\|\cdot\|_Y$.
+Consequently, a nondecreasing uniform $L^2$ modulus on the unit
+$H^s$ ball cannot be $o((\log(1/\delta))^{-s})$; in particular no
+positive-power Hölder modulus holds. For adversarial error of $Y$
+norm at most $\delta$, every reconstruction has worst-case $L^2$
+error at least $c_s[\log(C/\delta)]^{-s}$. Allowing randomization,
+its worst-case expected squared error is at least
+$c_s[\log(C/\delta)]^{-2s}$.
+
+*Proof.* Choose
+$k=\max\{1,\lceil c^{-1}\log(C/\delta)\rceil\}$ in (22.7), increasing
+$C$ if needed. Then both $0,z_k$ are admissible and (22.12) follows
+from $\|z_k\|_2=b_sk^{-s}$. This works for every sufficiently small
+$\delta$, not only a subsequence. The data modulus must majorize
+their separation at tolerance $\delta$ (if the actual distance is
+zero, uniqueness already fails). Since $\delta^\alpha$ is smaller
+than every inverse logarithmic power near zero, a Hölder bound is
+impossible. The single observation $y=\mathcal A_\mu z_k/2$ has
+allowed error for both alternatives. For deterministic outputs the
+triangle inequality gives half the signal separation as a worst-case
+error. For a randomized output $Z$ at this same observation,
+
+$$
+\mathbb E\|Z\|_2^2+\mathbb E\|Z-z_k\|_2^2
+ =2\mathbb E\|Z-z_k/2\|_2^2+\tfrac12\|z_k\|_2^2.
+\tag{22.13}
+$$
+
+The larger risk is at least $\|z_k\|_2^2/4$. All alternatives are
+smooth and enjoy Proposition 22.4's exact tangent realization.
+
+### 22.4. Sequential Gaussian readings and a fixed pre-seed alternative
+
+**Theorem 22.6 (Adaptive Gaussian minimax squared risk).**
+Let a strategy make $m\ge1$ real readings, with independent
+$N(0,\sigma^2)$ errors, $\sigma>0$. Before each reading it may choose
+$\mu_i\in J$ and real probes $f_i,g_i$ supported in $D,N$, with
+$\|f_i\|_{L^2(D)},\|g_i\|_{L^2(N)}\le1$, measurably from its private
+random seed and preceding observations. Conditional on these choices
+and on a fixed unknown $z\in\mathcal H_s$, the mean is
+
+$$
+b_i(z)=r(\lambda_0-\mu_i)
+             T_{E_\kappa z}^{\mu_i}(f_i,g_i).
+\tag{22.14}
+$$
+
+There are fixed constants $C_1,c,c_s>0$ such that, with
+
+$$
+k=\max\{1,\lceil c^{-1}\log(C_1\sqrt m/\sigma)\rceil\},\qquad
+\inf_{\text{strategies},\widehat z}\sup_{z\in\mathcal H_s}
+ \mathbb E_z\|\widehat z-z\|_2^2\ge c_sk^{-2s}.
+\tag{22.15}
+$$
+
+For fixed $\sigma>0$ and sufficiently large $m$, this is
+$c_{s,\sigma}(\log m)^{-2s}$. Arbitrary private randomization and
+predictable adaptation are included.
+
+*Proof.* Use the two alternatives $0,z_k$ of Lemma 22.3, fixed before
+the seed. At every common history and seed the strategy chooses the
+same frequency and probes in the two conditional likelihoods. The
+kernel bound and probe normalization give
+
+$$
+|b_i(z_k)-b_i(0)|\le
+ \|\mathcal A_{\mu_i}z_k\|_Y\|f_i\otimes g_i\|_Y\le Ce^{-ck}.
+\tag{22.16}
+$$
+
+This bound sees neither the strategy nor its seed. Include the seed
+in the transcript, with its identical parameter-independent law.
+The Gaussian conditional relative entropy and its chain rule give
+
+$$
+D_{\rm KL}(P_{z_k}\|P_0)
+ =\mathbb E_{z_k}\sum_{i=1}^m
+       \frac{|b_i(z_k)-b_i(0)|^2}{2\sigma^2}
+ \le\frac{mC^2e^{-2ck}}{2\sigma^2}.
+\tag{22.17}
+$$
+
+Discarding the seed only decreases relative entropy. Choose $C_1$
+so large that $C^2/(2C_1^2)\le1/8$. Formula (22.15) bounds (22.17)
+by $1/8$, also when the maximum chooses $k=1$: in that case
+$C_1\sqrt m/\sigma\le e^c$. Pinsker gives total variation at most
+$1/4$. Classify an estimator's output by the nearer of $0,z_k$;
+on a testing error its squared estimation error is at least
+$\|z_k\|_2^2/4$. The sum of the two testing errors is at least
+$1-\|P_{z_k}-P_0\|_{\rm TV}$, so the larger estimation risk is at
+least $3\|z_k\|_2^2/32$. Extra estimator randomness can be included
+in the seed. Substitute (22.7) to prove (22.15). Since the same
+alternative works for every strategy, no selection after observing
+the private seed is hidden in the minimax quantifiers.
+
+### 22.5. Provenance and scope of the lower bounds
+
+The supplied source is
+`next-calderon-flux-rotation-20261204/conditional-stability-lower.txt`;
+its supplied review `oracle-stability.txt` passes the logarithmic
+mechanism and adaptive Gaussian transfer. That review asks for an
+explicit analytic boundary lemma and independently checked tangent
+realization: Lemmas 22.1–22.2 and Proposition 22.4 supply these.
+The exact-volume antecedents are §§20–21, especially Proposition
+21.1 and (21.4)–(21.14); no new realization theorem is attributed
+to the moment construction. Analytic elliptic boundary regularity,
+Sobolev interpolation, the Gaussian entropy chain rule, Pinsker's
+inequality and two-point testing are standard inputs. The supplied
+argument combines them for this cap-control experiment; no priority
+claim or attribution of this result to DKN is made.
+
+The data in Theorem 22.5 are full linearized kernels in the stated
+$L^2$ norm, not an unnormalized DN norm. Theorem 22.6 uses unit-norm
+probes and a fixed compact nonresonant frequency set; frequencies
+approaching poles or unbounded frequencies are outside its uniform
+constants. Every hard direction is exactly-volume realizable as a
+tangent, but this supplies no uniform finite-amplitude replacement
+of the linearized likelihood. The nonlinear bounded-relative-control
+barriers of Theorems 20.7 and 21.9 remain separate results. This
+appendix proves neither unrestricted nonlinear identification nor a
+nonlinear logarithmic minimax lower bound, and supplies no matching
+upper estimate. It is a complete mathematical prose lower-bound
+argument with the indicated standard analytic inputs, not a claim
+of Lean verification or external mathematical acceptance.
+
+## 追加锚（本行以下为增补区）

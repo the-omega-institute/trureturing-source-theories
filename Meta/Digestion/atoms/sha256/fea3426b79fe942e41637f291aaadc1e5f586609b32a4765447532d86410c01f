@@ -1,0 +1,10 @@
+## 22. Quantitative logarithmic obstruction and adaptive Gaussian risk for cap controls
+
+This appendix studies recovery of the cap control at zero patch scale,
+using the fixed ball, patches, cap, first frequency and physical
+conventions (21.1)–(21.9). It proves lower bounds for the entire
+linearized data, and for sequential noisy linearized measurements.
+The exact-volume realization input is Proposition 21.1, verified
+separately below. No matching upper stability estimate or nonlinear
+finite-amplitude statistical lower bound is inferred.
+
