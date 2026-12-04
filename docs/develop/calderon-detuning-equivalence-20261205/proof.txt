@@ -1,0 +1,502 @@
+Quantitative ground-resonance cap inversion: normal operator, inverse
+weights, conditional exponential sufficiency, and a sharp-scale barrier
+
+1. Scope and exact dependencies
+
+This is a proved conditional reduction and an unconditional obstruction.
+It does NOT prove an unconditional sufficient detuning exp(-C m^(1/d)).
+The remaining analytic inequality is stated explicitly in sections 5, 8.
+No literature-priority, nonlinear, numerical, or formal-certification
+claim is made.
+
+The mathematical input is CALDERON_CAP_LOGARITHMIC_STABILITY.md,
+the-omega-institute/trureturing-source-theories, revision
+38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02, sections 34--54.
+The whole pinned file has SHA256
+028542d0c4b3f5a12a06b5b89d4f97f31832c09ab5e78ac9078308aa8a5591b9.
+In particular, use its physical extension and Laurent norm estimates
+(35.1)--(35.4), exact multiplier (36.1), supported sampling/injectivity
+(37)--(39), one-sided realization (45.1)--(45.4), and zero-parameter
+extension (51)--(52). Its section 53 already proves the necessary raw
+detuning exp(-c m^(1/d)); that lower bound is not a new result here.
+The regular-kernel estimates in its sections 25--29 are also used.
+
+The original external source is Daude--Kamran--Nicoleau,
+arXiv:1701.09056v2. Its saved original TeX was read at
+../next-calderon-two-frequency-20261204/sources/dkn-source.tex;
+SHA256 4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d.
+The Dirichlet problem and partial DN definition use the outward UNIT
+normal derivative and boundary trace zero outside the input patch.
+Proposition 2.1 supplies the conformal conjugation. Q5(1) concerns a
+fixed nonresonant frequency and does not state the statistical tangent
+experiment analyzed here. These distinctions are retained throughout.
+
+Fix the original physical ball B_R^n, n>=3, boundary Sigma, and d=n-1.
+The caps are D={R omega:omega_n>3/4},
+N={R omega:omega_n<-3/4}, K={R omega:omega_1>=sqrt(3)/2}.
+All surface norms and integrals use physical dS. Fix the first
+Dirichlet eigenvalue Lambda=lambda_1(B_R), kappa=4 lambda_0/(n-2),
+with Lambda>max(lambda_0,-kappa,0). The case lambda_0=0 is included
+using the pinned sections 51--52. Choose the fixed isolated punctured
+frequency interval as in the pin. All constants below may depend on
+this fixed instance and on r>0; they are not uniform in these inputs.
+
+Let X be the real supported mean-zero closed subspace of L2(Sigma).
+Let G be the H^r(Sigma) closure of the real smooth interior-K supported
+mean-zero functions, with exactly the physical spectral norm of (34.2).
+Write J:G->X for inclusion. Thus ||J||<=1, J is compact for r>0, and
+J(G) is dense in X. Every original truth of H_r(M) is in the radius-M
+ball of G. This definition avoids any extra boundary-density assertion
+at half-integral Sobolev orders. No stronger source regularity is used.
+
+2. Exact one-sided channel and its physical normal operator
+
+Let phi>0 be the L2(B_R)-unit ground eigenfunction, psi=phi'(R)<0 its
+constant outward boundary derivative, and z=E_kappa h. Put
+
+  a_h=-partial_nu S_Lambda[z phi],
+  b=||psi||_{L2(D)}=|psi| |D|^(1/2),
+  f_0=psi/b on D,
+  Q v=v-|N|^(-1) integral_N v dS,
+  Y={g in real L2(N): integral_N g dS=0}.
+
+Here S_Lambda is the reduced Dirichlet resolvent. All functions on a
+measured patch are extended by zero when used as probes. Let A be the
+whole-sphere multiplier h->a_h on mean-zero functions; define its
+degree-zero coefficient to be zero. Define the actual one-sided
+residue channel
+
+  C:X->Y,             Ch=b Q (Ah)|_N.                 (2.1)
+
+It is the channel of the physical mixed residue: for every g in Y,
+
+  <B_1 h,f_0 tensor g>=<Ch,g>_Y.
+
+Moreover ||B_1 h||_{L2(D x N)}=||Ch||_Y exactly, since
+B_1 h=psi|_D tensor Q(a_h|_N). Thus no observation-norm comparison
+is lost in identifying the one-sided product operator with C.
+
+The pinned one-sided injectivity proof applies at the ground resonance
+and gives C injective. In detail, Ch=0 makes a_h constant on N;
+analyticity makes it the same constant on the connected exterior of K.
+Subtracting this constant leaves a supported output with every positive
+degree multiplier unchanged. The pinned supported sampling and
+non-evenness proof then gives h=0, including the dimension-six zero
+case by section 52. No quantitative estimate follows from this step.
+
+For any real unit g in Y, the ACTUAL raw return at mu=Lambda+t is
+
+  Z_t(g)=<T_{Lambda+t}h,f_0 tensor g>+sigma xi,
+  xi~N(0,1),
+
+and satisfies
+
+  t Z_t(g)/gamma(Lambda+t)
+     =<Ch,g>+e_t(h,g)+t sigma xi/gamma(Lambda+t),
+  |e_t(h,g)|<=C_0 |t| ||h||_2,                        (2.2)
+
+uniformly over these unit g and h in X. Indeed the double residue is
+zero on X; the simple term having psi in its second factor is killed
+by integral_N g=0. The operator-norm remainder is bounded by (35.1)--
+(35.4), or the mixed expansion (45.1). The known gamma is bounded away
+from zero on the chosen interval. In (2.2) the variance sigma^2 belongs
+to the unprocessed raw reading; the displayed small variance arises
+only after estimator rescaling. All probes have true physical unit
+norm and are real. The original cutoffs equal one on D and N.
+
+Let R_N denote restriction and R_N^* extension by zero. Let P_X be the
+physical L2 projection onto X; explicitly
+
+  P_X u=1_K (u-|K|^(-1) integral_K u dS).
+
+Since A is a real selfadjoint multiplier, the exact normal operator is
+
+  N_C=C^*C
+      =b^2 P_X A R_N^* Q R_N A |_X.                  (2.3)
+
+In particular
+
+  <N_C h,h>
+    =b^2 [ integral_N |Ah|^2 dS
+                 -|N|^(-1) |integral_N Ah dS|^2 ].  (2.4)
+
+This is not the whole-sphere multiplier A^2. For real physical
+orthonormal spherical harmonics Y_i, define
+
+  M_ij=integral_N Y_i Y_j dS
+                 -|N|^(-1)(integral_N Y_i)(integral_N Y_j).
+
+If A has coefficients a_i by degree, (2.4) is exactly
+b^2 sum_ij a_i a_j h_i h_j M_ij, understood by L2 convergence, on
+coefficient sequences satisfying the original support and mean-zero
+conditions. This gives the normal quadratic form without selecting
+nonphysical measurements or discarding the support constraint.
+
+3. Whole-sphere Bessel multiplier and the precise support constraint
+
+Set nu=(n-2)/2, s=l+nu, and
+
+  U_s(v,rho)=sum_{j>=0} (-v rho^2/4)^j/[j! (s+1)_j].
+
+For every l>=1 the PHYSICAL multiplier of A is
+
+  a_l=R integral_0^1 rho^(2s+1) phi(R rho)
+      [U_s(-R^2 kappa,rho)/U_s(-R^2 kappa,1)]
+      [U_s(R^2 Lambda,rho)/U_s(R^2 Lambda,1)] d rho.  (3.1)
+
+The factor R follows by using the physical harmonic basis:
+the boundary kernel contributes R^(-d) and radial volume R^n.
+This also agrees with the unit-radius formula (36.1), since
+phi_R(R rho)=R^(-n/2) phi_1(rho).
+
+All a_l are strictly positive. The first eigenvalue in degree l>=1
+exceeds Lambda, and -kappa<Lambda; hence both boundary-normalized
+regular radial factors in (3.1) are positive on 0<rho<=1. This follows
+also from the radial first-zero characterization and domain
+monotonicity. The ground factor phi is positive in the interior.
+
+Put c_R=-phi'(R)>0. On the positive real orders s->infinity the two
+normalized U factors equal 1+O(1/s), uniformly for 0<=rho<=1, by their
+absolutely convergent series. Taylor's formula at rho=1 gives
+phi(R rho)=R c_R(1-rho)+O((1-rho)^2). Therefore
+
+  a_l=R^2 c_R/(4s^2)+O(s^(-3)).                     (3.2)
+
+For example, the linear Taylor term has integral
+R^2 c_R/[(2s+2)(2s+3)], and the quadratic remainder is O(s^(-3)).
+Together with positivity of the finite remaining coefficients this
+proves, with fixed positive constants,
+
+  c (1+l)^(-2)<=a_l<=C (1+l)^(-2), l>=1,
+  ||Ah||_{H^(q+2)} equivalent to ||h||_{H^q}          (3.3)
+
+for every fixed real q on whole-sphere mean-zero spaces. The inverse
+is defined spectrally there. It follows that the exact supported
+continuation problem is recovery of a=Ah subject to
+
+  integral_Sigma a=0,
+  A^(-1)a in J(G),  in particular supp(A^(-1)a) subset K,
+  data Q a|_N,
+  ||a||_{H^(r+2)} equivalent to ||h||_{H^r}.          (3.4)
+
+The function a itself is not assumed supported in K. Replacing the
+inverse-image support condition in (3.4) by supp(a) subset K changes
+the problem. Also, the only whole-sphere finite harmonic sum supported
+in the proper cap is zero, by analyticity; an unsupported harmonic
+truncation cannot be substituted for the original truth class.
+
+4. Explicit regularized inverse and a finite physical risk bound
+
+Let C_r=CJ:G->Y, let H=C_r^* C_r=J^* N_C J (adjoints use the stated
+G and physical L2 inner products), and for alpha>0 set
+
+  R_alpha=J(H+alpha I)^(-1) C_r^*:Y->X,
+  F_alpha=alpha(H+alpha I)^(-1):G->G,
+  beta_r(alpha)=||J F_alpha||_{G->X}.                (4.1)
+
+These are explicit in the normal quadratic form (2.3); in particular
+the Sobolev Riesz map J^* is constrained to G and cannot be silently
+commuted through cap restriction. Functional calculus gives
+
+  J-R_alpha C_r=J F_alpha,
+  ||R_alpha||<=1/(2 sqrt(alpha)),
+  ||C_r F_alpha||<=sqrt(alpha)/2,
+  ||F_alpha||<=1.                                   (4.2)
+
+Here use max_{lambda>=0} sqrt(lambda)/(lambda+alpha)=1/(2sqrt(alpha)).
+The compactness of J and injectivity of C_r imply beta_r(alpha)->0
+as alpha decreases to zero. Indeed F_alpha is selfadjoint, uniformly
+bounded, and converges strongly to zero because ker H=0. Approximate
+J in norm by finite-rank maps; their compositions with F_alpha tend
+to zero in norm, using selfadjointness. This proves the assertion
+without claiming a convergence rate.
+
+Let Pi_L be physical harmonic projection through degree L, with
+
+  p_L=binomial(L+n-1,n-1)+binomial(L+n-2,n-1)
+      equivalent to L^d,
+  ||(I-Pi_L)h||_2<=C_R L^(-r)||h||_r.               (4.3)
+
+For an orthonormal basis Y_j of this harmonic space define
+
+  v_j=R_alpha^* P_X Y_j in Y,
+  w_j=||v_j||_Y,
+  g_j=v_j/w_j when w_j>0.
+
+For each nonzero v_j make ONE independent raw reading Z_t(g_j) using
+the same f_0 and same common frequency Lambda+t. Use the estimator
+
+  h_hat=sum_{j:w_j>0} Y_j w_j t Z_t(g_j)/gamma(Lambda+t).
+                                                               (4.4)
+
+Zero terms need no reading. Thus there are at most p_L readings;
+each factor of every nonzero product is real and has physical norm
+exactly one. The known coefficients w_j are applied only to recorded
+data. Their total squared weight obeys
+
+  W_L(alpha)^2=sum_j w_j^2
+              =||Pi_L R_alpha||_HS^2<=p_L/(4alpha). (4.5)
+
+The residue part of the mean in (4.4) is Pi_L R_alpha C_r h. Its
+aggregate bias is at most M beta_r(alpha) for ||h||_r<=M; this is an
+operator-norm estimate, not a separate bias estimate for each j.
+Equation (2.2) bounds the remaining squared bias by
+C t^2 M^2 W_L(alpha)^2, and the total variance by
+C t^2 sigma^2 W_L(alpha)^2. Orthogonality and (4.3) consequently give
+
+  sup_{h in H_r(M)} E_h ||h_hat-h||_2^2
+   <=C [ M^2 L^(-2r)+M^2 beta_r(alpha)^2
+                  +t^2(M^2+sigma^2) p_L/alpha ].     (4.6)
+
+For the bias sum use (a+b)^2<=2a^2+2b^2; no independence of the
+deterministic errors is asserted. Independence is used only for the
+fresh Gaussian readings. Every choice in (4.1)--(4.4) is known before
+outcomes and independent of the unknown truth. If desired projection
+of h_hat onto the closed convex source ball cannot increase loss.
+
+Thus, unconditionally, any known alpha_L with
+beta_r(alpha_L)<=C L^(-r) yields the sharp rate using
+
+  0<t_L<=c [M/(M+sigma)] L^(-r) sqrt(alpha_L/p_L),
+  t_L<t_0,   p_L<=m.                                (4.7)
+
+This is an exact normal-operator specification of the unresolved
+scale, not an assertion that alpha_L has exponential size.
+
+5. Equivalent quantitative criteria: logarithmic stability and
+exponentially bounded aggregate inverse weights
+
+The following three conditions for THIS C and THIS G are equivalent,
+with changes of fixed constants.
+
+(LS) For all nonzero u in G, writing H_u=||u||_r and
+delta_u=||CJu||_Y,
+
+  ||Ju||_2<=C H_u [log(e+H_u/delta_u)]^(-r).         (5.1)
+
+At delta_u=0 interpret the right side as zero.
+
+(RB) For every sufficiently small alpha>0,
+
+  beta_r(alpha)<=C [log(1/alpha)]^(-r).             (5.2)
+
+(EW) For every sufficiently large integer L there is a real linear
+V_L:Y->ran Pi_L such that
+
+  ||Pi_L J-V_L C_r||_{G->L2}<=C L^(-r),
+  ||V_L||_HS^2<=C p_L exp(C L).                     (5.3)
+
+These Hilbert--Schmidt weights correspond exactly to at most one unit
+product per coordinate by the construction in section 4, with fixed
+first factor f_0. They control simultaneous Sobolev-ball bias.
+
+Proof of equivalence. Assume (LS) and apply it to F_alpha u. By (4.2)
+this vector has G norm at most ||u||_r and C_r norm at most
+sqrt(alpha)||u||_r/2. The function
+H/[log(e+H/delta)]^r need not be used as a monotone function of H:
+instead split into ||F_alpha u||_r<=alpha^(1/4)||u||_r, when the
+desired bound follows directly from ||J||<=1, and its complement.
+On the complement the ratio of that norm to the data norm is at
+least 2alpha^(-1/4). Equation (LS) then bounds ||J F_alpha u|| by
+C ||u||_r [log(1/alpha)]^(-r). This proves (RB).
+
+Conversely use Ju=J F_alpha u+R_alpha C_r u. For
+q=delta_u/H_u sufficiently small choose alpha=q. Equations (4.2),
+(5.2) give
+
+  ||Ju||/H_u<=C[log(1/q)]^(-r)+sqrt(q)/2
+              <=C'[log(e+1/q)]^(-r).
+
+For q bounded below, ||J||<=1 proves the same inequality with a larger
+constant (q is also bounded above by ||C_r||). Thus (RB) implies (LS).
+
+Condition (RB) implies (EW) by taking alpha=exp(-aL), with any fixed
+a>0, and V_L=Pi_L R_alpha. Equations (4.2), (4.5) give (5.3).
+Finally (EW) and the Sobolev tail give
+
+  ||Ju||_2<=C L^(-r) H_u+C sqrt(p_L) exp(C L/2) delta_u
+            <=C' L^(-r) H_u+C' exp(C' L) delta_u.
+
+For small q choose L a sufficiently small fixed multiple of log(1/q),
+rounded down; the second term is at most C H_u sqrt(q). The first
+term gives (LS); bounded q are handled as above. This proves all
+three equivalences. No quantitative Carlson theorem has been assumed
+in their proofs.
+
+In the Bessel output variable a=Ah, (LS) is equivalently the explicit
+conditional norm comparison
+
+  ||a||_{H^2}
+    <=C ||a||_{H^(r+2)}
+       [log(e+||a||_{H^(r+2)}/||Q a|_N||_2)]^(-r),  (5.4)
+
+on precisely the mean-zero class a with A^(-1)a in J(G). This follows
+from the two norm equivalences in (3.3); the fixed factor b and fixed
+norm-equivalence constants are absorbed by comparability of the
+logarithms. In particular (5.4) does not assert a continuation theorem
+for arbitrary supported outputs a.
+
+6. Conditional matching sufficient physical detuning
+
+If any one of (LS), (RB), (EW), equivalently (5.4), holds, take
+
+  alpha_L=exp(-aL),
+  t_L=c [M/(M+sigma)] L^(-r) p_L^(-1/2) exp(-aL/2),  (6.1)
+
+with c fixed sufficiently small and L large enough for t_L<t_0.
+Equations (4.6), (5.2) give
+
+  sup_{h in H_r(M)} E_h||h_hat-h||_2^2<=C M^2 L^(-2r).
+
+Choose the largest L with p_L<=m; then L equivalent to m^(1/d).
+All readings have the single true real frequency Lambda+t_L, and
+
+  log(1/t_L)=(a/2)L+(r+d/2)log L+O(1),
+  risk<=C M^2 m^(-2r/d).                            (6.2)
+
+Thus exp(-C m^(1/d)) is sufficient, with fixed-parameter constants,
+CONDITIONALLY on (5.1). For instance one may choose t_L=exp(-b_1 L)
+with b_1>a/2, for all sufficiently large L, to absorb the polynomial
+factors. The necessary exponential order is already the pinned
+Theorem 53.1. This conditional upper preserves the exact source
+Sobolev class, finite query count, original caps, fixed absolute noise,
+and real unit product restriction. It does not replace the raw data by
+an independently observed Laurent coefficient.
+
+7. Unconditional barrier: no finite-order elliptic cap normal bound
+
+There exist smooth real interior-K supported mean-zero h_k with
+
+  ||h_k||_2=1,   ||h_k||_q<=C_q k^q (every fixed q>=0),
+  ||C h_k||_Y<=C exp(-c k).                          (7.1)
+
+Here is a direct proof for C, rather than an assumption about its
+singular values. Its input-variable kernel is uniformly analytic on
+any fixed small coordinate cube U compactly inside K, with y in N.
+To justify this, use the adjoint representation (45.4) at the ground
+resonance: before cap projection it is the input-boundary normal trace
+of (-Delta+kappa)_D^(-1)[phi P_Lambda^reg(.,y)]. Near y the source is
+bounded by C dist(Z,Sigma)^2/|Z-y|^n and is uniformly integrable. The
+coercive Dirichlet inverse has the pinned L1 bound. On the collar of U
+the source has common analytic derivative bounds and is separated
+from y. Analytic Dirichlet boundary estimates give common input
+complex polydisks and bounds. The finite ground projection and the
+output subtraction Q preserve these estimates. This is exactly the
+separated-row argument in sections 26, 29, 45 of the pin, with phi in
+place of the other separated vanishing factor.
+
+Shrink U once inside such a polydisk. Truncating the kernel Taylor
+series in input coordinates at total degree k has uniform remainder
+C exp(-c k). There are P_k=binomial(k+d,d) input monomials. Place
+2P_k disjoint L2-normalized real smooth bumps in U, on a regular grid
+of spacing comparable to k^(-1). Their span has the inverse bound
+||v||_q<=C_q k^q||v||_2, by disjoint supports at integer derivative
+orders and interpolation for intermediate orders. Impose the P_k
+linear moment conditions
+
+  integral_U v(u) u^a dS=0,  |a|<=k.
+
+There is a nonzero null vector; normalize it in physical L2 to h_k.
+The constant moment enforces the original exact mean-zero condition.
+All moments use physical dS, so chart density does not change the
+cancellation. Taylor cancellation and the uniform remainder give
+||C h_k||<=C exp(-c k)||h_k||_L1<=C' exp(-c k).
+The same h_k satisfies every asserted fixed-order inverse bound.
+This proves (7.1) without numerical information or growing resources.
+In particular h'_k=M h_k/(C_r k^r), with C_r chosen as in (7.1),
+belongs to the ORIGINAL smooth truth class H_r(M), has physical L2
+norm comparable to M k^(-r), and satisfies
+||C h'_k||<=C M k^(-r) exp(-c k). Thus the obstruction does not use
+an enlarged or nonsmooth class.
+
+Consequences:
+
+(i) For no finite s>=0 is there c_s>0 with
+
+  <N_C h,h>>=c_s ||h||_{H^(-s)}^2  for all smooth h in X. (7.2)
+
+Indeed spectral interpolation between H^(-s), L2, and any fixed H^q
+with q>0 gives ||h_k||_{H^(-s)}>=c k^(-s), whereas (2.4), (7.1)
+give <N_C h_k,h_k><=C exp(-2c k). Thus the positive whole-sphere
+multiplier estimate (3.3) gives no finite-order elliptic lower bound
+for the cap normal operator (2.3).
+
+(ii) No Holder conditional stability
+
+  ||h||_2<=C ||h||_r^(1-theta)||Ch||^theta,
+  0<theta<=1,
+
+holds on the original smooth supported linear space. Substitution of
+(7.1) would give 1<=C k^(r(1-theta)) exp(-c theta k), a contradiction.
+Logarithmic stability of order r is the strongest power of inverse
+logarithm compatible with these examples: an exponent p>r would give
+1<=C k^(r-p) when the homogeneous source factor is ||h||_r and the
+logarithm contains ||h||_r/||Ch||. Constants in k do not repair it.
+
+(iii) The explicit regularization bias satisfies the lower bound
+
+  beta_r(alpha)>=c [log(1/alpha)]^(-r)               (7.3)
+
+for all sufficiently small alpha. Use the identity (4.2) on h_k to get
+
+  1<=C_r k^r beta_r(alpha)
+                      +C exp(-ck)/(2sqrt(alpha)).
+
+Choose k the ceiling of a sufficiently large constant plus
+(2c)^(-1)log(1/alpha), so the last term is <=1/2. This proves (7.3).
+The missing estimate (5.2) is therefore exactly the matching upper
+bound for an explicitly specified deterministic quantity.
+
+(iv) Any family of bounded linear residue reconstructions U_L:Y->L2(Sigma)
+with ||J-U_L C_r||_{G->L2}<=B L^(-r), B fixed, must satisfy
+
+  ||U_L||>=c_B exp(c_B L).                          (7.4)
+
+Take k=floor(eta L) in (7.1), with eta>0 fixed sufficiently small
+that B C_r eta^r<1/2. The residual error on h_k is then <1/2, so
+||U_L|| ||Ch_k||>=1/2. The same conclusion applies to V_L in (EW),
+by adding the harmonic tail to its bias. In particular its total
+squared measurement weights are >=||V_L||^2>=c exp(c L).
+These are bounds for residue reconstruction, not a new lower bound
+for every possible raw-frequency estimator; the latter is supplied
+by the pinned Theorem 53.1.
+
+8. Precise remaining gap
+
+The proved results give the explicit physical normal operator (2.3),
+the exact inverse-image support problem (3.4), actual one-frequency
+risk bound (4.6), and the equivalences (5.1)--(5.4). They give the
+unconditional lower (7.3) and the conditional matching detuning (6.1).
+They do not establish (5.1), (5.2), (5.3), or (5.4) for this instance.
+
+In particular the outstanding quantitative question is now the upper
+
+  || J alpha(J^* N_C J+alpha I)^(-1) ||
+         <=C [log(1/alpha)]^(-r),
+
+where N_C is EXACTLY b^2 P_X A R_N^* Q R_N A |_X with coefficients
+(3.1). Equivalently, prove (5.4) with the support constraint on
+A^(-1)a. The qualitative Carlson proof proves only that this norm
+tends to zero; (7.3) proves its best possible target scale from below.
+Positivity of each a_l and quadratic whole-sphere multiplier decay
+cannot replace the missing cap estimate, by (7.2). This reduction also
+shows that simultaneous Sobolev-to-L2 bias, rather than individual
+L2 adjoint errors at tolerance L^(-r)/sqrt(p_L), is sufficient to obtain
+the matching exponential scale without an artificial dimension loss.
+
+For a direct normal-operator inequality, let H=J^* N_C J as in (4.1).
+The outstanding upper is also equivalent, for small alpha, to
+
+  alpha^2 J^*J
+     <=C [log(1/alpha)]^(-2r) (H+alpha I)^2          (8.1)
+
+as quadratic forms on G. Indeed beta_r(alpha)^2 is exactly the norm
+of alpha^2(H+alpha I)^(-1) J^*J (H+alpha I)^(-1);
+congruence by the positive invertible H+alpha I gives (8.1).
+No commutation of J^*J with the cap normal operator is assumed.
+
+All claims above concern the physical linearized tangent experiment.
+There is no nonlinear finite-amplitude likelihood conclusion, no
+change of first parameter, geometry or truth class, and no assertion
+of uniformity over resonances. The first ground resonance is the only
+resonance analyzed by the new reductions here.

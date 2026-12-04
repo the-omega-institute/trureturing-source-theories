@@ -1,0 +1,59 @@
+Uniform analytic row estimate for the actual one-sided ground residue
+
+This supplies the kernel input in Section 7 of proof.txt, using the
+exact estimates already pinned in CALDERON_CAP_LOGARITHMIC_STABILITY
+at 38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02. Let F_y(X)=
+phi(X)P_Lambda^reg(X,y), y in the actual cap N, and let
+u_y=(-Delta+kappa)_D^(-1) F_y. Consider any fixed closed coordinate
+cube U compactly inside K. Then the extension of
+  J(y,z)=-partial_nu u_y(z)   (z in U)
+in the complexified input boundary chart has a common smaller
+polydisk and a bound independent of y and of all t in the regular
+frequency disk if Lambda is replaced by Lambda+t in the regular
+factor. The same assertion applies on a finite cover of the compact
+K, using larger collars separated from both measured caps.
+
+Indeed phi is the smooth fixed ground eigenfunction with zero trace,
+so |phi(X)|<=C d(X), using d(X)=distance to the physical boundary.
+The exact uniform regular Poisson bound (26.1) gives
+  |F_y(X)|<=C d(X)^2 |X-y|^(-n).
+Since d(X)<=|X-y| this has the uniform integrable majorant
+C |X-y|^(2-n) in a ball of fixed diameter. The Dirichlet inverse
+in this formula is the strictly positive-gap fixed operator, whose
+L1-to-L1 bound is proved in pinned §§29,45 via the positive Green
+torsion estimate. Thus ||u_y||_1 is uniformly bounded. On a fixed
+boundary collar of U enlarged slightly inside the separated exterior
+to N, F_y has uniform analytic factorial norms. This is the
+off-source analytic bound for the regular Poisson solution of
+(25.4) and the fixed analytic eigenfunction, used in the pinning
+Lemma 29.1; the finite projection source in (25.4) is retained,
+and both factors have zero trace there. Truncating only in a
+shrinking neighborhood of the remote real pole y gives regular
+sources converging in L1 and equal to F_y on that collar. The fixed
+inverse gives L1 convergence. The local analytic homogeneous estimate
+for differences on smaller collars gives convergence of normal
+traces there. For each truncated problem the pinned inhomogeneous
+analytic Dirichlet boundary estimate of original Lemma 22.1, used
+with zero trace, supplies the same factorial estimates and smaller
+normal-trace polydisk. Their constants use the uniform global L1
+bound and the local analytic source bounds, so they persist in the
+limit. Ordinary holomorphic Taylor majorization gives the asserted
+uniform extension and bounds. Green transposition against physical h
+identifies the resulting row with a_h(y) as in (45.4).
+
+Finally the output mean subtraction Q_N is an integral over the fixed
+finite-measure real patch. Apply it to the row at every complex
+input point; it preserves holomorphy by the uniform majorant, and
+its supremum changes by at most a fixed factor. Multiplying by the
+fixed physical constant b gives the exact kernel of C. A finite
+cover gives the same estimates for cross rows and regular-product
+rows on the whole K. For the regular product, (26.1) and separation
+make the nonsingular factor O(d(X)) near either remote measurement
+source, so the same L1 argument applies using two pole neighborhoods.
+This supplies the operator-norm finite-rank uniform approximation
+in the full-residue endpoint proof.
+
+In particular, the finite-order and Holder barriers and the lower
+regularization-bias scale in proof.txt are unconditional relative to
+the already established pinned analytic Dirichlet estimates. This
+lemma supplies no matching inverse-log upper bound.

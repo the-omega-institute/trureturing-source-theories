@@ -1,0 +1,14 @@
+**Lemma 57.1 (Uniform control rows on the original caps).** On every fixed small control cube compactly inside $K$, the input-boundary row of $C$ has a common complex polydisk and a bound uniform over the whole measured cap. The regular-product rows have the same property on a finite cover of $K$, uniformly for all $|t|\le t_0$.
+
+*Proof.* This is the separated-row estimate of the pinned §§25–29,45 with its trace justification made explicit. For $y\in N$, set $F_y(X)=\phi(X)P_\Lambda^{\rm reg}(X,y)$ and $u_y=(-\Delta+\kappa)_D^{-1}F_y$. The ground state obeys $|\phi(X)|\le C\operatorname{dist}(X,\Sigma)$. The exact regular Poisson bound (26.1) therefore gives
+
+$$
+|F_y(X)|\le C\operatorname{dist}(X,\Sigma)^2|X-y|^{-n}
+\le C|X-y|^{2-n}.
+\tag{57.1}
+$$
+
+This is uniformly integrable. The positive-gap inverse has the uniform $L^1\to L^1$ bound from the positive Green torsion estimate in §§29,45. On a larger collar of the control cube separated from $N$, the regular Poisson solution of (25.4), retaining its finite projection source, and $\phi$ have uniform analytic factorial norms and zero trace. Truncate only near the remote pole $y$. The sources and inverse solutions converge in $L^1$, agreeing with the original source on the collar. Local homogeneous analytic estimates give convergence of normal traces on a smaller collar. For each truncation the inhomogeneous analytic Dirichlet boundary estimate of Lemma 22.1 bounds that trace using the uniform global $L^1$ norm and local analytic source norms. The same factorial bounds and smaller polydisk persist in the limit. Taylor majorization gives uniform holomorphic extension. Green transposition identifies $-\partial_\nu u_y$ with the row of $a_h(y)$. Output mean subtraction, an integral over the fixed real patch with a uniform majorant, preserves holomorphy and the bound; multiply by $b$ for $C$.
+
+A finite cover by separated control collars applies to all of compact $K$. For the regular product use $P_{\Lambda+t}^{\rm reg}(X,x)P_{\Lambda+t}^{\rm reg}(X,y)$: near either remote source the other factor is $O(\operatorname{dist}(X,\Sigma))$ by separation, giving the same integrable majorant in two pole neighborhoods. The pinned regular resolvent estimates are uniform on the closed disk. This proves the asserted uniformity, not just pointwise analyticity.
+

@@ -1,0 +1,7 @@
+{
+  "proof.txt": "dd831defaa9a357c934de1b16898db40abc616f5ee767f15bcd6c89977f09528",
+  "analytic-control-rows.txt": "cdb8b1ee7b7a3798945d229b23859623cb3c921fa17d40416eb60be2cc35f3a6",
+  "full-residue-statistical-equivalence.txt": "6fa02158dbb85328c3e0a4752aeaa89e702af8348aa2f39f7911339fbb4f1fe5",
+  "full-residue-review/audit.txt": "35452946efacf71fd7747e866e54f0b5277c7a4ed1b3fe2d6a32264671835d93",
+  "oracle-audit.txt": "795047c47894c8c68132e4a835487a0293303ca6a87fec05fd4c0d7d2684bbf3"
+}

@@ -1,0 +1,346 @@
+Independent auditOverall verdict: The supplement has a sound mathematical architecture, and its central distinction between whole-sphere ellipticity and cap-restricted continuation is correct. The conditional inverse-weight argument is substantially stronger than a heuristic regularization argument: subject to the stated operator definitions, the equivalence of (LS), (RB), and (EW) is valid.I do not find a premature claim of unconditional exponential sufficiency in the actual conclusion. Sections 6 and 8 correctly make sufficiency conditional.There are, however, several points that need careful qualification. The most important are:The raw-probe normalization and risk calculation are consistent, provided the stated independent raw Gaussian experiment is genuinely available.The three-way equivalence in Section 5 is valid; in particular, it does not silently assume a quantitative Carlson theorem.The Bessel multiplier asymptotic has the correct leading coefficient and physical radius factor.The analytic moment construction gives a strong unconditional obstruction, but its analytic-kernel justification is an essential dependency that must be checked at the level of uniform estimates, not just pointwise analyticity.The lower bound on inverse weights is compatible with, rather than a proof of, the matching upper bound. This is the principal unresolved issue.I will distinguish algebraic consequences of the displayed assumptions from claims requiring the pinned analytic estimates.1. Physical normalization and the raw statistical experimentLet  $d=n-1$ . The first normalization check is immediate:
+$$b=|\psi|\,|D|^{1/2},
+\qquad
+f_0=\frac{\psi}{b}.$$
+Consequently,
+$$\|f_0\|_{L^2(D)}^2
+=\frac{|\psi|^2|D|}{b^2}=1.$$
+For  $g\in Y$  with  $\|g\|_{L^2(N)}=1$ , the product probe satisfies
+$$\|f_0\otimes g\|_{L^2(D\times N)}=1.$$
+It is real, and its two factors are supported on the actual measured caps. No artificial normalization by a conformal boundary measure is involved.The factor  $b$  in the channel is also correct:
+$$\langle B_1h,f_0\otimes g\rangle
+=
+b\langle Q(Ah)|_N,g\rangle
+=
+\langle Ch,g\rangle.$$
+Here the subtraction  $Q$  is harmless when paired against  $g$ , since  $g$  has zero integral.The zero-mean condition is essential. It removes the simple-residue contribution involving the second ground-state boundary factor. It is not merely a convenient way to remove an unknown constant after the experiment.The raw observation has variance  $\sigma^2$ , not the smaller variance of the rescaled observation. From
+$$Z_t(g)=\langle T_{\Lambda+t}h,f_0\otimes g\rangle+\sigma\xi$$
+one obtains
+$$\frac{t}{\gamma(\Lambda+t)}Z_t(g)
+=
+\langle Ch,g\rangle+e_t(h,g)
++\frac{t\sigma}{\gamma(\Lambda+t)}\xi.$$
+Thus the rescaled noise variance is
+$$\frac{t^2\sigma^2}{|\gamma(\Lambda+t)|^2}.$$
+This is the correct variance bookkeeping. The argument would be invalid if the rescaled noise variance were used as though it were the variance of the original physical measurement.The normal operatorThe adjoints must be taken with respect to the physical surface measures and the specified subspaces. With these conventions,
+$$C=b\,Q R_N A|_X,$$
+and hence
+$$C^*C
+=
+b^2P_X A R_N^* Q R_N A|_X.$$
+This is exactly (2.3).The quadratic form is
+$$\boxed{
+\langle N_Ch,h\rangle
+=
+b^2\left(
+\|Ah\|_{L^2(N)}^2
+-\frac{1}{|N|}
+\left|\int_N Ah\,dS\right|^2
+\right).
+}$$
+In particular, replacing  $N_C$  by  $A^2$  is incorrect.There is a useful additional interpretation:  $N_C$  measures the variance of  $Ah$  over the southern cap, multiplied by  $b^2$ . Its nullspace consists of inputs whose output is constant on that cap. Injectivity is therefore a continuation statement, not a consequence of positivity of the individual  $a_l$ .That distinction is maintained in the supplement.2. The finite physical risk boundThe construction in Section 4 is algebraically consistent.Write
+$$C_r=CJ,\qquad H=C_r^*C_r.$$
+Then
+$$R_\alpha=J(H+\alpha I)^{-1}C_r^*.$$
+Functional calculus gives
+$$J-R_\alpha C_r
+=
+J\alpha(H+\alpha I)^{-1}
+=JF_\alpha.$$
+The operator bound follows from
+$$\|R_\alpha\|
+\leq
+\sup_{\lambda\geq0}
+\frac{\sqrt{\lambda}}{\lambda+\alpha}
+=
+\frac{1}{2\sqrt{\alpha}}.$$
+Likewise,
+$$\|C_rF_\alpha\|
+\leq\frac{\sqrt{\alpha}}2.$$
+These are the right bounds for the proposed experiment.The coordinate constructionFor  $v_j=R_\alpha^*Y_j$ , write  $w_j=\|v_j\|$ . Then
+$$w_j\left\langle g_j,y\right\rangle
+=
+\langle R_\alpha^*Y_j,y\rangle
+=
+\langle Y_j,R_\alpha y\rangle.$$
+Therefore the residue part of the estimator is precisely
+$$\Pi_L R_\alpha C_r h.$$
+This verifies that the coordinate weights have not been inadvertently counted twice.Furthermore,
+$$\sum_jw_j^2
+=
+\|\Pi_LR_\alpha\|_{\mathrm{HS}}^2
+\leq p_L\|R_\alpha\|^2
+\leq\frac{p_L}{4\alpha}.$$
+There is no need to assume the individual  $w_j$  are bounded away from zero. Zero coordinates require no measurement.Bias and varianceLet  $\xi_j$  denote the independent Gaussian noise in the  $j$ -th raw reading. The noise contribution is
+$$\sum_jY_jw_j\frac{t\sigma}{\gamma}\xi_j.$$
+By orthonormality,
+$$\mathbb E\left\|
+\sum_jY_jw_j\frac{t\sigma}{\gamma}\xi_j
+\right\|_2^2
+=
+\frac{t^2\sigma^2}{|\gamma|^2}
+\sum_jw_j^2.$$
+The remainder contribution has squared norm bounded by
+$$C t^2\|h\|_2^2\sum_jw_j^2.$$
+No independence of the deterministic remainder terms is needed.Finally, the approximation error satisfies
+$$\|(I-\Pi_L)h\|_2
+\leq C L^{-r}\|h\|_{H^r}.$$
+Combining the three contributions gives
+$$\boxed{
+\sup_{\|h\|_G\leq M}
+\mathbb E\|\widehat h-h\|_2^2
+\leq
+C\left[
+M^2L^{-2r}
++M^2\beta_r(\alpha)^2
++t^2(M^2+\sigma^2)\frac{p_L}{\alpha}
+\right].
+}$$
+This is a valid simultaneous Sobolev-ball risk estimate.The use of  $\beta_r$  rather than a separate coordinatewise bias bound is particularly important. A coordinatewise argument could introduce an unnecessary factor depending on  $p_L$ .Detuning choiceIf
+$$\beta_r(\alpha_L)\leq CL^{-r},$$
+then choosing
+$$t_L
+=
+c\frac{M}{M+\sigma}
+L^{-r}p_L^{-1/2}\sqrt{\alpha_L}$$
+makes the noise and raw-expansion remainder terms  $O(M^2L^{-2r})$ .For  $p_L\asymp L^d$  and  $\alpha_L=e^{-aL}$ ,
+$$\log(1/t_L)
+=
+\frac a2L+
+\left(r+\frac d2\right)\log L+O(1).$$
+Thus the stated physical detuning scale follows.One qualification: the risk statement assumes that each fresh raw reading can indeed be obtained with independent Gaussian noise of variance  $\sigma^2$ , including when the probe depends on the known operator  $R_\alpha$ . This is part of the statistical experiment, not something implied by the PDE expansion alone.3. Bessel multiplier: asymptotics and physical radiusThe leading asymptotic in (3.2) is correct.Put  $s=l+(n-2)/2$ . The normalized radial factors have the form
+$$\frac{U_s(-R^2\kappa,\rho)}
+{U_s(-R^2\kappa,1)},\qquad
+\frac{U_s(R^2\Lambda,\rho)}
+{U_s(R^2\Lambda,1)}.$$
+For fixed parameters, the defining series gives
+$$U_s(v,\rho)=1+O(s^{-1})$$
+uniformly for  $0\leq\rho\leq1$ . The same holds for the normalized ratios.At the boundary,
+$$\phi(R\rho)
+=
+Rc_R(1-\rho)+O((1-\rho)^2),
+\qquad c_R=-\phi'(R)>0.$$
+Consequently, the leading contribution is
+$$R^2c_R\int_0^1\rho^{2s+1}(1-\rho)\,d\rho.$$
+The integral is exactly
+$$\frac{1}{(2s+2)(2s+3)}.$$
+The quadratic Taylor remainder contributes  $O(s^{-3})$ . The  $O(s^{-1})$  error in the radial factors also contributes  $O(s^{-3})$ .Thus
+$$\boxed{
+a_l=\frac{R^2c_R}{4s^2}+O(s^{-3}).
+}$$
+In particular, both the power and the leading coefficient are correct.The physical factor  $R^2$  is important. It comes from the combination of the boundary harmonic normalization and radial volume measure. Dropping the radius factor while retaining the physical surface measure would be inconsistent.PositivityFor  $l\geq1$ , the first Dirichlet eigenvalue in angular degree  $l$  is strictly greater than the degree-zero first eigenvalue  $\Lambda$ .The parameter assumptions ensure that both radial solutions used in (3.1) remain positive in the interior. Combined with positivity of the ground state, this gives
+$$a_l>0.$$
+The finitely many low-degree coefficients therefore cannot introduce additional zeros.It follows that
+$$a_l\asymp (1+l)^{-2},$$
+and hence
+$$\|Ah\|_{H^{q+2}}\asymp\|h\|_{H^q}$$
+on the whole-sphere mean-zero space.Important limitation: This is an ellipticity statement for  $A$ , not for  $C$ . The restriction to  $N$ , subtraction of its mean, and original support constraint intervene after applying  $A$ .The exact continuation problem is therefore
+$$a\longmapsto Qa|_N,
+\qquad
+A^{-1}a\in J(G).$$
+It would be incorrect to replace this with continuation of a function supported in  $K$ . The supported object is  $A^{-1}a$ , not  $a$ .I find no asymptotic or physical-normalization error in Section 3.4. The three-way equivalence: detailed auditThis is the most important part of the supplement. I checked all three implications independently.Write
+$$\delta_u=\|C_ru\|,\qquad H_u=\|u\|_G.$$
+The three assertions are:(LS): logarithmic conditional stability;(RB): logarithmic regularization bias;(EW): exponentially bounded aggregate inverse weights.They are genuinely equivalent for the specified  $C_r$  and  $J$ , assuming the stated injectivity and compactness.(LS) implies (RB)Apply (LS) to  $F_\alpha u$ .We know
+$$\|F_\alpha u\|_G\leq H_u,
+\qquad
+\|C_rF_\alpha u\|
+\leq\frac{\sqrt{\alpha}}2H_u.$$
+There are two cases.If
+$$\|F_\alpha u\|_G
+\leq\alpha^{1/4}H_u,$$
+then directly
+$$\|JF_\alpha u\|_2
+\leq\alpha^{1/4}H_u.$$
+Otherwise,
+$$\frac{\|F_\alpha u\|_G}
+{\|C_rF_\alpha u\|}
+\geq 2\alpha^{-1/4}.$$
+Applying (LS) gives
+$$\|JF_\alpha u\|_2
+\leq C H_u[\log(1/\alpha)]^{-r}.$$
+Taking the supremum proves (RB).The split is necessary because the expression in (LS) is not automatically monotone in its first argument. The supplement handles that issue correctly.(RB) implies (LS)Use the exact identity
+$$Ju=JF_\alpha u+R_\alpha C_ru.$$
+For  $q=\delta_u/H_u$ , choose  $\alpha=q$ , provided  $q$  is sufficiently small.Then
+$$\begin{aligned}
+\frac{\|Ju\|_2}{H_u}
+&\leq
+\beta_r(q)+
+\frac{q}{2\sqrt q}\\
+&\leq
+C[\log(1/q)]^{-r}+\frac12\sqrt q.
+\end{aligned}$$
+Since
+$$\sqrt q=O([\log(1/q)]^{-r}),$$
+we obtain the desired estimate.For  $q$  bounded away from zero, use  $\|J\|\leq1$  and enlarge the constant.Thus (RB) implies (LS).(RB) implies (EW)This is especially clean.Take
+$$\alpha_L=e^{-aL},
+\qquad
+V_L=\Pi_LR_{\alpha_L}.$$
+Then
+$$\|\Pi_LJ-V_LC_r\|
+\leq\|JF_{\alpha_L}\|
+\leq CL^{-r}.$$
+Also,
+$$\begin{aligned}
+\|V_L\|_{\mathrm{HS}}^2
+&\leq p_L\|R_{\alpha_L}\|^2\\
+&\leq\frac{p_L}{4\alpha_L}\\
+&\leq Cp_Le^{aL}.
+\end{aligned}$$
+This proves (EW).(EW) implies (LS)The estimate is
+$$\|Ju\|_2
+\leq
+CL^{-r}H_u
++
+\|V_L\|_{\mathrm{HS}}\delta_u.$$
+The second term is bounded by
+$$C\sqrt{p_L}\,e^{CL/2}\delta_u.$$
+Absorbing the polynomial into the exponential gives
+$$\|Ju\|_2
+\leq
+C L^{-r}H_u+Ce^{C'L}\delta_u.$$
+Set
+$$L=\lfloor\varepsilon\log(1/q)\rfloor,
+\qquad q=\delta_u/H_u,$$
+with  $\varepsilon>0$  sufficiently small.Then the second term is  $O(H_u\sqrt q)$ , while the first is
+$$O\left(H_u[\log(1/q)]^{-r}\right).$$
+This proves (LS).There is no missing factor of  $p_L$  in the exponent that invalidates the argument: its square root is absorbed by the exponential, and the small choice of  $\varepsilon$  controls the exponential growth.Equivalence verifiedThe equivalence is a valid abstract Hilbert-space result. It does not depend on a special property of the Bessel coefficients beyond the already established definitions, compactness and injectivity.Does (EW) really describe physical measurements?Yes, with an important distinction.For each coordinate  $Y_j$ , the reconstruction uses
+$$v_j=R_\alpha^*Y_j$$
+and a unit probe  $g_j=v_j/\|v_j\|$ . The coefficient multiplying the resulting observation is  $\|v_j\|$ .Thus the squared Hilbert--Schmidt norm is exactly the sum of squared physical measurement weights. It is not the sum of squared norms of nonphysical unnormalized probes.The fixed first factor  $f_0$  is common to all these measurements. Consequently, (EW) preserves the stipulated product-probe restriction.It does not, however, assert that every possible inverse algorithm has this form. It characterizes the specified linear aggregate reconstruction criterion.5. The Bessel-output formulationThe translation from (LS) to (5.4) is also correct.Let  $a=Ah$ . Then
+$$\|h\|_2\asymp\|a\|_{H^2},
+\qquad
+\|h\|_{H^r}\asymp\|a\|_{H^{r+2}}.$$
+The data norm is
+$$\|Ch\|_Y=b\|Qa|_N\|_Y.$$
+Since  $b>0$  is fixed, its contribution changes the logarithm only by a bounded multiplicative comparison of constants.Therefore (LS) is equivalent to
+$$\|a\|_{H^2}
+\leq
+C\|a\|_{H^{r+2}}
+\left[
+\log\left(
+e+\frac{\|a\|_{H^{r+2}}}
+{\|Qa|_N\|_2}
+\right)
+\right]^{-r}$$
+on the actual inverse-image class.The qualification
+$$A^{-1}a\in J(G)$$
+is indispensable.In particular, a theorem about arbitrary functions  $a$  with support in  $K$  would not establish this assertion, and a theorem about arbitrary smooth functions on the sphere would not establish it either.6. Unconditional analytic moment obstructionThe construction in Section 7 is mathematically effective. I checked the dimension count, moment cancellation, Sobolev scaling and consequences separately.6.1 Number of moments and available bumpsIn a  $d$ -dimensional coordinate chart, the number of monomials of total degree at most  $k$  is
+$$P_k=\binom{k+d}{d}\asymp k^d.$$
+A fixed interior cube contains a grid of order  $k^d$  disjoint balls of radius proportional to  $k^{-1}$ .Consequently, one can place  $2P_k$  disjoint normalized smooth bumps there, with constants chosen sufficiently small in the grid spacing.Let their span be  $E_k$ . Since
+$$\dim E_k=2P_k$$
+and there are only  $P_k$  linear moment constraints, the common nullspace is nonzero.The constraints are
+$$\int_U v(u)u^\alpha\,dS(u)=0,
+\qquad |\alpha|\leq k.$$
+The constant monomial enforces the exact physical mean-zero condition.There is no need to replace physical surface measure by coordinate Lebesgue measure. The chart density is simply included in the moment functionals.6.2 Sobolev scalingFor disjoint normalized bumps of scale  $k^{-1}$ , integer-order differentiation gives
+$$\|v\|_{H^j}\leq C_j k^j\|v\|_2.$$
+Interpolation and the corresponding negative-order bounds give the asserted estimates for every fixed  $q\geq0$ :
+$$\|v\|_{H^q}\leq C_q k^q\|v\|_2.$$
+After normalization,
+$$\|h_k\|_2=1,
+\qquad
+\|h_k\|_{H^q}\leq C_qk^q.$$
+These are genuine smooth functions supported in the interior of  $K$ , not merely approximate supported functions.6.3 Exponential cancellationSuppose the input-variable kernel  $K_C(x,y)$  of  $C$  has a uniform complex analytic extension in  $x$  to a fixed neighborhood of  $U$ , with a uniform bound for  $y\in N$ .Then its Taylor polynomial of total degree  $k$  has uniform remainder
+$$\sup_{x\in U,y\in N}
+|K_C(x,y)-T_{k,y}(x)|
+\leq Ce^{-ck}.$$
+Because every monomial in  $T_{k,y}$  is annihilated by the moment conditions,
+$$Ch_k(y)
+=
+\int_U
+[K_C(x,y)-T_{k,y}(x)]h_k(x)\,dS(x).$$
+Therefore
+$$\begin{aligned}
+\|Ch_k\|_{L^2(N)}
+&\leq
+C e^{-ck}\|h_k\|_{L^1(U)}\\
+&\leq C'e^{-ck}.
+\end{aligned}$$
+The last step uses the fixed finite area of  $U$  and the unit  $L^2$  norm.This proves (7.1), conditional on the uniform analytic-kernel assertion.An important audit qualificationThe Taylor cancellation argument itself is rigorous. The part that needs the most scrutiny in the original pinned source is the derivation of the uniform analytic extension.Pointwise analyticity in  $x$ , for each individual  $y$ , is insufficient. The proof needs a common complex neighborhood and a bound uniform over the entire measured cap  $N$ .The proposed justification has the right structure:the source singularity near the output boundary point is uniformly integrable;the input cube is separated from that singularity;the coercive Dirichlet inverse controls the resulting source;analytic boundary estimates apply on the separated input collar;the ground-state projection and output mean subtraction preserve uniform analyticity.The estimate
+$$\frac{\operatorname{dist}(Z,\Sigma)^2}{|Z-y|^n}$$
+has the appropriate local integrability: since  $y\in\Sigma$ ,
+$$\operatorname{dist}(Z,\Sigma)\leq |Z-y|,$$
+and the singularity is bounded by  $C|Z-y|^{2-n}$ . Its local volume integral behaves as
+$$\int_0^\varepsilon r\,dr.$$
+This removes a potential nonintegrable-source objection.However, one must also verify that the pinned  $L^1$  estimate controls the particular boundary-normal trace being used, not merely the interior resolvent solution. Those are different estimates.This is the one technical dependency in the moment construction that I would explicitly retain as a lemma with its uniform constants and boundary-trace justification. If sections 26, 29 and 45 establish precisely that assertion for the ground-resonance adjoint kernel, the argument goes through. Merely citing analyticity of the PDE coefficients would not suffice.6.4 ConsequencesAssuming the kernel lemma, the four stated consequences follow.No finite-order elliptic normal lower bound.Interpolation gives
+$$\|h_k\|_{H^{-s}}
+\geq c k^{-s}.$$
+But
+$$\langle N_Ch_k,h_k\rangle
+=\|Ch_k\|^2
+\leq Ce^{-2ck}.$$
+Hence no estimate
+$$\langle N_Ch,h\rangle
+\geq c_s\|h\|_{H^{-s}}^2$$
+can hold for any finite  $s$ .This is a particularly important conclusion: positivity of every whole-sphere Bessel coefficient does not prevent exponentially severe loss from cap restriction.No Hölder conditional stability.Substitution into a proposed Hölder estimate gives
+$$1\leq
+C k^{r(1-\theta)}e^{-c\theta k},$$
+which is impossible for every fixed  $\theta>0$ .Sharp logarithmic exponent obstruction.For a logarithmic exponent  $p>r$ , the normalized estimate would imply
+$$1\leq Ck^{r-p},$$
+again impossible.Thus  $r$  is the largest possible inverse-logarithm exponent for this source norm and these examples.This does not establish that exponent  $r$  is attainable.Lower bound on the regularization bias.From
+$$h_k=JF_\alpha u_k+R_\alpha C_ru_k$$
+and  $\|R_\alpha\|\leq(2\sqrt\alpha)^{-1}$ , we obtain
+$$1\leq C k^r\beta_r(\alpha)
++\frac{Ce^{-ck}}{2\sqrt\alpha}.$$
+Taking  $k$  proportional to  $\log(1/\alpha)$ , with a sufficiently large proportionality constant, gives
+$$\boxed{
+\beta_r(\alpha)\geq
+c[\log(1/\alpha)]^{-r}.
+}$$
+The direction of this inequality is correct.It proves that the desired upper bound in (RB), if true, is optimal in order.6.5 Exponential lower bound on reconstruction weightsSuppose
+$$\|J-U_LC_r\|_{G\to X}
+\leq BL^{-r}.$$
+For the moment examples, choose  $k=\lfloor\eta L\rfloor$ . Then
+$$\|U_LCh_k\|
+\geq 1-CB\eta^r.$$
+Choosing  $\eta$  sufficiently small gives a lower bound of  $1/2$ .Consequently,
+$$\|U_L\|
+\geq
+\frac{1}{2\|Ch_k\|}
+\geq c e^{c'L}.$$
+The same reasoning applies to (EW), because
+$$\|J-\Pi_LJ\|_{G\to X}
+\leq CL^{-r}.$$
+Adding the harmonic tail converts its approximation property into the required approximation of  $J$ .Finally,
+$$\|V_L\|_{\mathrm{HS}}\geq\|V_L\|$$
+gives the exponential lower bound on total squared weights.One minor wording qualification: constants in this argument depend on the fixed bias constant  $B$ . The notation  $c_B$  is appropriate.7. Is the conditional inverse claim strengthening the physical assumptions?This deserves an explicit answer.There is no hidden strengthening inside the equivalence proof, but there is a genuinely additional analytic hypothesis in the conditional sufficiency theorem.The original physical assumptions specify:the ball and the three caps;the actual ground eigenfunction and its outward unit normal derivative;the original mean-zero supported truth class;the physical Sobolev norm;the actual mixed-residue channel;one fixed first ground resonance;real unit product measurements;fixed absolute raw noise.The new assumption (LS) is not a consequence of these qualitative facts by definition. It is a quantitative continuation estimate on the exact original truth class.Likewise, (RB) is not merely the already-proved statement
+$$\beta_r(\alpha)\longrightarrow0.$$
+It asks for a specific convergence rate.And (EW) is not merely existence of finite-dimensional approximations. It requires their aggregate inverse weights to grow at most exponentially in the harmonic cutoff.The three are equivalent, so none is an independent escape route around the missing estimate.The distinction between qualitative and quantitative Carlson argumentsInjectivity gives
+$$\ker C_r=\{0\}.$$
+Compactness of  $J$  then gives
+$$\beta_r(\alpha)\to0.$$
+But this argument does not control the rate.The moment examples establish
+$$\beta_r(\alpha)\gtrsim
+[\log(1/\alpha)]^{-r}.$$
+They do not establish
+$$\beta_r(\alpha)\lesssim
+[\log(1/\alpha)]^{-r}.$$
+There is no contradiction between these statements.The first is qualitative uniqueness; the second is an optimal-scale obstruction; the missing third statement is a quantitative continuation theorem.This is exactly where a premature sufficiency claim would arise. The supplement avoids it in its stated theorem, although the distinction should remain prominent in any abstract, summary or publication description.8. Precise remaining gaps and qualificationsI would retain the following four items in the research record.ItemAudit resultWhat remainsPhysical probe normalizationVerifiedIndependence of fresh raw readings is an experiment assumptionNormal operator and finite riskVerifiedNo additional mathematical gap in (4.6)Three-way equivalenceVerifiedNo quantitative continuation theorem suppliedBessel asymptoticsVerifiedConstants depend on the fixed physical instanceMoment obstructionValid conditional on uniform kernel lemmaExplicit boundary-trace estimate should be recordedExponential sufficiencyCorrectly conditionalProve (LS), equivalently (RB) or (EW)Gap A: The uniform analytic-kernel lemmaThis is the technical point to isolate in the unconditional barrier proof.A satisfactory standalone statement would be:There exist a coordinate cube  $U\Subset K$ , a complex neighborhood  $\mathcal U$  of its closure, and constants  $C,\rho>0$ , such that the integral kernel of  $C$  extends holomorphically in its input variable to  $\mathcal U$ , with
+$$\sup_{y\in N}\sup_{z\in\mathcal U}
+|K_C(z,y)|\leq C.$$
+The proof must establish the uniform boundary-normal trace estimate for the adjoint representation, including its integrable source singularity.Once this lemma is established, the rest of the moment construction is elementary.Gap B: The quantitative cap continuation theoremThe central open estimate remains
+$$\boxed{
+\left\|
+J\alpha(J^*N_CJ+\alpha I)^{-1}
+\right\|_{G\to X}
+\leq C[\log(1/\alpha)]^{-r}.
+}$$
+Equivalently,
+$$\|h\|_2
+\leq
+C\|h\|_{H^r}
+\left[
+\log\left(e+
+\frac{\|h\|_{H^r}}{\|Ch\|_Y}
+\right)
+\right]^{-r}$$
+for the original supported truth class.The analytic moment construction establishes the matching lower bound, not this upper bound.Gap C: The exact support constraintAny attempt to import an existing logarithmic continuation theorem must verify that it applies to
+$$a\in
+\left\{
+Ah:
+h\in J(G)
+\right\},$$
+with data  $Qa|_N$ .A theorem with a different support condition, a different boundary norm, or a different measured-set geometry is not automatically transferable.In particular, whole-sphere Bessel ellipticity and ordinary analytic continuation estimates cannot simply be combined without proving that their constants yield the required logarithmic exponent.Gap D: The physical experiment versus the linearized operatorThe risk theorem is a theorem about the stipulated linearized tangent experiment.To extend it to the nonlinear original DN experiment, one would additionally need uniform control of nonlinear terms over the shrinking detuning sequence and the entire Sobolev source ball.Nothing in (4.6) supplies that control.The supplement correctly excludes such a conclusion.9. Final mathematical assessmentPhysical constructionPassReal unit product probes, correct raw-noise rescaling, physical normal operator and finite-dimensional risk bound.Abstract inverse equivalencePass $(LS)\iff(RB)\iff(EW)$ , with the correct simultaneous Sobolev-ball bias and exponential aggregate weights.Bessel multiplierPassCorrect  $R^2c_R/(4s^2)$  leading term and whole-sphere order-two ellipticity.Unconditional obstructionConditional technical dependencyMoment cancellation, interpolation, Hölder exclusion and matching lower bias scale are correct, provided uniform analytic-kernel control is established.Exponential sufficiencyOpenRequires the unproved upper logarithmic continuation estimate.The main conceptual achievement is the reduction of the original statistical question to one exact deterministic operator inequality.The detuning question is no longer obscured by individual probe errors, harmonic-coordinate losses, or normalization conventions. The proposed physical experiment already has the correct risk structure. What is missing is the matching quantitative inverse estimate for the cap normal operator.There is also a useful sharpness statement:
+$$\boxed{
+\beta_r(\alpha)
+\asymp [\log(1/\alpha)]^{-r}
+}$$
+is now the exact target, with the lower inequality established unconditionally under the analytic-kernel lemma and the upper inequality equivalent to the desired physical sufficiency.My recommendation: preserve this supplement as a conditional reduction plus unconditional obstruction, rather than promoting it as a completed exponential-detuning theorem. The next mathematical effort should concentrate exclusively on the upper bound for  $\beta_r$ , using the exact inverse-image support constraint. A proof of that estimate would close the conditional/unconditional gap without changing the physical experiment, truth class, measurement count or noise model.No unconditional exponential sufficiency has been established by the displayed arguments.

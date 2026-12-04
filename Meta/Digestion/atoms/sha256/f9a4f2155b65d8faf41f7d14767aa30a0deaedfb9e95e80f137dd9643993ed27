@@ -1,0 +1,50 @@
+**Theorem 58.1 (Exact full-residue iff).** For $r\ge d/2$ the following are equivalent: full-residue logarithmic stability
+
+$$
+\|Ju\|_2\le C\|u\|_r[\log(e+\|u\|_r/\|BJu\|_{\mathcal Y})]^{-r};
+\tag{58.2}
+$$
+
+existence of an exponentially admissible family with raw minimax squared risk $O(M^2m^{-2r/d})$ on the original smooth class, allowing all predictable probes and frequencies; and existence of such a family using deterministic real unit products and one common deterministic real frequency per sample size, with at most two products per harmonic coordinate. For every $r>0$, (58.2) implies this deterministic sufficiency. The detuning constant is existential; attainment for every prescribed $K_*$ is not claimed.
+
+*Proof of sufficiency.* Use (56.1) with $BJ$ in place of $C_r$. The proof of Theorem 56.1 makes its bias $O(M[\log(1/\alpha)]^{-r})$ under (58.2). Let $g_0=\psi/\|\psi\|_{L^2(N)}$. The range of $B$ lies in the closed orthogonal sum
+
+$$
+\mathcal S=(\operatorname{span}\{f_0\}\otimes L^2(N))
+\mathbin{\oplus}(f_0^\perp\otimes\operatorname{span}\{g_0\}).
+\tag{58.3}
+$$
+
+For any coordinate weight $W$, its projection is $f_0\otimes v+u\otimes g_0$ with $u\perp f_0$ and $\|u\|^2+\|v\|^2\le\|W\|^2$. Explicitly $v=\int_DW(x,\cdot)f_0(x)dS_x$, $w=\int_NW(\cdot,y)g_0(y)dS_y$, and $u=w-\langle w,f_0\rangle f_0$. The shared constant component is retained exactly in the first summand. Normalize each nonzero $u,v$ and apply its known norm only after its fresh raw query. Thus every coordinate uses at most two actual real unit products; arbitrary nonproduct weights are not assumed measurable. Combined rescaled variance is $\sigma^2t^2(\|u\|^2+\|v\|^2)/\gamma^2$, and squared remainder is at most $Ct^2\|h\|_2^2(\|u\|+\|v\|)^2\le2Ct^2\|h\|_2^2\|W\|^2$. The bound (56.4) therefore holds for $B$. Choose $\alpha=e^{-aL}$, $t=e^{-bL}$ with $b>a/2$, and maximal $2p_L\le m$. Then $L\asymp m^{1/d}$ and a sufficiently large fixed $K_*$ admits this single positive real detuning. This proves sufficiency for all $r>0$ and also gives an upper on the whole $G$ ball.
+
+*Proof of necessity.* If (58.2) fails, density in the defined completion, homogeneity and continuity give smooth witnesses $\|h_j\|_r=1$, $\eta_j=\|h_j\|_2$, $\delta_j=\|Bh_j\|>0$, with $\delta_j\to0$ and $\eta_j[\log(1/\delta_j)]^r\to\infty$. Strict failure survives smooth approximation; no larger supported Sobolev density is used. Fix the $K_*$ and risk constant of a hypothetical successful family. Take integers $m_j$ with $L_j=m_j^{1/d}\sim\log(1/\delta_j)/(2(K_*+1))$. For each fixed $H_*>0$, set $g_j=H_*L_j^{-r}h_j/\eta_j$. Eventually $\|g_j\|_r\le M$, $\|g_j\|_2=H_*L_j^{-r}$ and $\|Bg_j\|\le M\delta_j$. These two alternatives $0,g_j$ are fixed before histories and seed.
+
+At a common history and seed the actions coincide. Uniformly over the permitted unit products and frequencies their conditional mean difference is at most $C[M e^{K_*L_j}\delta_j+H_*L_j^{-r}]$. Gaussian entropy chain rule therefore bounds transcript KL by $C_\sigma m_j$ times its square. The pole term decays exponentially; the regular term tends to zero when $r>d/2$. At $r=d/2$ the following stronger uniform remainder property is needed and holds:
+
+$$
+v_j\rightharpoonup0,\quad \sup_j\|v_j\|_2<\infty
+\quad\Longrightarrow\quad
+\sup_{|t|\le t_0}\|\mathcal R_tv_j\|_{\mathcal Y}\longrightarrow0.
+\tag{58.4}
+$$
+
+Here is its proof, rather than an appeal to collective compactness alone. Write $B(\mu)$ for the two cross kernels formed with the regular reduced resolvent, so
+
+$$
+\mathcal R_t=\mathcal K_{\Lambda+t}^{\rm reg}
++[B(\Lambda+t)-B(\Lambda)]/t,
+\tag{58.5}
+$$
+
+extended at zero by the derivative. For a cross factor the reduced-resolvent identity gives $[a_h(\Lambda+t)-a_h(\Lambda)]/t=-\partial_\nu S_{\Lambda+t}S_\Lambda[(E_\kappa h)\phi]$. Its pre-trace map is operator-norm continuous into $H^2(B_R)$ on the closed isolated interval. Normal trace into $H^{1/2}(\Sigma)$ followed by compact embedding into $L^2(\Sigma)$ makes each cross operator compact. A finite operator-norm cover of the interval proves uniform weak-to-strong decay, including at zero. For the regular product, Lemma 57.1 on a finite control cover, with a fixed smooth partition $\chi_a$, gives Taylor approximations with uniform operator error $Ce^{-ck}$. Crucially their input functionals are the same finite set $h\mapsto\int_Kh(z)\chi_a(z)\theta_a(z)^\beta dS_z$, $|\beta|\le k$, for every $t$; coefficient functions in $\mathcal Y$ are uniformly bounded for fixed $k$. A bounded weakly null sequence makes all these functionals vanish uniformly after applying the coefficient maps. First choose $k$ large, then $j$ large. This proves (58.4) for (58.5) on the entire frequency interval. A merely bounded remainder or collectively compact family would not suffice.
+
+Now $v_j=h_j/\eta_j$ has unit norm and $\|Bv_j\|=\delta_j/\eta_j\to0$. Injectivity of $B$ forces every weak subsequential limit to be zero, hence $v_j\rightharpoonup0$. Put $\epsilon_j=\sup_t\|\mathcal R_tv_j\|\to0$. The actual transcript KL is bounded by
+
+$$
+C_\sigma\left[m_jM^2e^{2K_*L_j}\delta_j^2
++H_*^2L_j^{d-2r}\epsilon_j^2\right]\longrightarrow0
+\tag{58.6}
+$$
+
+also at $r=d/2$. The known bounded $\gamma$ only changes constants. Conditional Gaussian variances remain exactly $\sigma^2$; private seed and action kernels cancel. The argument covers all predictable actions and at most $m_j$ queries. Midpoint testing and Pinsker give maximum squared risk at least $H_*^2L_j^{-2r}/16$ eventually. Choose a fixed $H_*$ whose square divided by 16 exceeds the hypothetical fixed upper coefficient including $M^2$, then let $j$ grow. Since $\|g_j\|_r\to0$, admissibility persists, yielding a contradiction. This proves necessity and the iff.
+

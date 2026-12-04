@@ -1,0 +1,25 @@
+## 55. Ground cap normal operator and the exact supported space
+
+This append uses [Theory #414, §§51–54](https://github.com/the-omega-institute/trureturing-source-theories/pull/414) at manuscript revision `38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02` (whole-file SHA256 `028542d0c4b3f5a12a06b5b89d4f97f31832c09ab5e78ac9078308aa8a5591b9`). The necessary exponential detuning is already Theorem 53.1. The new assertions below are deterministic spectral reductions, a compact analytic obstruction, and a full-residue statistical equivalence; neither inverse-log upper estimate is proved.
+
+Fix the physical ball $B_R^n$, $n\ge3$, $d=n-1$, original caps $D=\{R\omega:\omega_n>3/4\}$, $N=\{R\omega:\omega_n<-3/4\}$ and support $K=\{R\omega:\omega_1\ge\sqrt3/2\}$. Use physical surface measure throughout. Fix the ground eigenvalue $\Lambda=\lambda_1(B_R)$, $\kappa=4\lambda_0/(n-2)$, $\Lambda>\max(\lambda_0,-\kappa,0)$, including $\lambda_0=0$ by §§51–52. The real punctured interval $0<|t|<t_0$ is fixed sufficiently small that its closed regular disk has no other spectrum. All constants may depend on this instance, $r>0$ and fixed positive budgets $M,\sigma$; no uniformity over changing geometry, parameters, noise or budgets is asserted. Original physical cutoffs equal one on the measured caps.
+
+Let $X$ be the real mean-zero supported subspace of $L^2(\Sigma)$, $\Sigma=\partial B_R$. Define $G$ to be exactly the $H^r(\Sigma)$ closure of real smooth interior-$K$ supported mean-zero controls, with the physical spectral norm (34.2), and $J:G\to X$ inclusion. Then $\|J\|\le1$, $J$ is compact and has dense range. The statistical truth class is the original smooth radius-$M$ class, not a purported larger supported Sobolev space. No extra density assertion at half-integral orders is used.
+
+Write $\phi>0$ for the volume-unit ground state, $\psi=\phi'(R)<0$ for its constant outward unit normal derivative, $z=E_\kappa h$, $a_h=-\partial_\nu S_\Lambda[z\phi]$, and $Ah=a_h$ on whole-sphere mean-zero functions, with degree-zero coefficient zero. Put $b=\|\psi\|_{L^2(D)}$, $f_0=\psi/b$ on $D$, $Qv=v-|N|^{-1}\int_Nv\,dS$, and $Y=QL^2(N)$. The one-sided channel and its exact normal operator are
+
+$$
+C h=bQ(Ah)|_N,\qquad
+N_C=C^*C=b^2P_X A R_N^*Q R_N A|_X,
+\tag{55.1}
+$$
+
+where $R_N$ is restriction, its adjoint is zero extension and $P_Xu=1_K(u-|K|^{-1}\int_Ku\,dS)$. Thus
+
+$$
+\langle N_Ch,h\rangle=b^2\left(\int_N|Ah|^2dS-|N|^{-1}\left|\int_NAh\,dS\right|^2\right).
+\tag{55.2}
+$$
+
+In physical orthonormal harmonics its matrix form is $b^2\sum_{i,j}a_i a_jh_i h_jM_{ij}$, where $M_{ij}=\int_NY_iY_j-|N|^{-1}(\int_NY_i)(\int_NY_j)$; the coefficient sequences retain the original support and mean-zero constraints. In particular this is not the whole-sphere multiplier $A^2$.
+

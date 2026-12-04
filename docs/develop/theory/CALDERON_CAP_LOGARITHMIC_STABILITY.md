@@ -2190,3 +2190,204 @@ The byte-preserved [zero-parameter proof](../calderon-zero-detuning-20261205/zer
 The unrestricted upper permits a sufficiently small gap after all finite approximation weights are known. It gives no quantitative bound on those weights and therefore does not establish sufficiency of the necessary exponential scale in (53.2). Quantitative sufficiency, finite frequency precision, and uniform finite-amplitude nonlinear inference remain outstanding. All observations here are actual linearized tangent readings; direction-dependent exact-volume realizations do not establish a nonlinear likelihood theorem. Historical scope statements in §§44–50 retain their original time reference; this append extends them without changing their bytes or atom identities.
 
 ## 追加锚（本行以下为增补区）
+
+## 55. Ground cap normal operator and the exact supported space
+
+This append uses [Theory #414, §§51–54](https://github.com/the-omega-institute/trureturing-source-theories/pull/414) at manuscript revision `38b4db6961f0962ca7a6c9a1b950d56fe9a1ea02` (whole-file SHA256 `028542d0c4b3f5a12a06b5b89d4f97f31832c09ab5e78ac9078308aa8a5591b9`). The necessary exponential detuning is already Theorem 53.1. The new assertions below are deterministic spectral reductions, a compact analytic obstruction, and a full-residue statistical equivalence; neither inverse-log upper estimate is proved.
+
+Fix the physical ball $B_R^n$, $n\ge3$, $d=n-1$, original caps $D=\{R\omega:\omega_n>3/4\}$, $N=\{R\omega:\omega_n<-3/4\}$ and support $K=\{R\omega:\omega_1\ge\sqrt3/2\}$. Use physical surface measure throughout. Fix the ground eigenvalue $\Lambda=\lambda_1(B_R)$, $\kappa=4\lambda_0/(n-2)$, $\Lambda>\max(\lambda_0,-\kappa,0)$, including $\lambda_0=0$ by §§51–52. The real punctured interval $0<|t|<t_0$ is fixed sufficiently small that its closed regular disk has no other spectrum. All constants may depend on this instance, $r>0$ and fixed positive budgets $M,\sigma$; no uniformity over changing geometry, parameters, noise or budgets is asserted. Original physical cutoffs equal one on the measured caps.
+
+Let $X$ be the real mean-zero supported subspace of $L^2(\Sigma)$, $\Sigma=\partial B_R$. Define $G$ to be exactly the $H^r(\Sigma)$ closure of real smooth interior-$K$ supported mean-zero controls, with the physical spectral norm (34.2), and $J:G\to X$ inclusion. Then $\|J\|\le1$, $J$ is compact and has dense range. The statistical truth class is the original smooth radius-$M$ class, not a purported larger supported Sobolev space. No extra density assertion at half-integral orders is used.
+
+Write $\phi>0$ for the volume-unit ground state, $\psi=\phi'(R)<0$ for its constant outward unit normal derivative, $z=E_\kappa h$, $a_h=-\partial_\nu S_\Lambda[z\phi]$, and $Ah=a_h$ on whole-sphere mean-zero functions, with degree-zero coefficient zero. Put $b=\|\psi\|_{L^2(D)}$, $f_0=\psi/b$ on $D$, $Qv=v-|N|^{-1}\int_Nv\,dS$, and $Y=QL^2(N)$. The one-sided channel and its exact normal operator are
+
+$$
+C h=bQ(Ah)|_N,\qquad
+N_C=C^*C=b^2P_X A R_N^*Q R_N A|_X,
+\tag{55.1}
+$$
+
+where $R_N$ is restriction, its adjoint is zero extension and $P_Xu=1_K(u-|K|^{-1}\int_Ku\,dS)$. Thus
+
+$$
+\langle N_Ch,h\rangle=b^2\left(\int_N|Ah|^2dS-|N|^{-1}\left|\int_NAh\,dS\right|^2\right).
+\tag{55.2}
+$$
+
+In physical orthonormal harmonics its matrix form is $b^2\sum_{i,j}a_i a_jh_i h_jM_{ij}$, where $M_{ij}=\int_NY_iY_j-|N|^{-1}(\int_NY_i)(\int_NY_j)$; the coefficient sequences retain the original support and mean-zero constraints. In particular this is not the whole-sphere multiplier $A^2$.
+
+**Proposition 55.1 (Physical Bessel coefficient and inverse-image support).** Set $\nu=(n-2)/2$, $s=l+\nu$, and $U_s(v,\rho)=\sum_{j\ge0}(-v\rho^2/4)^j/[j!(s+1)_j]$. For $l\ge1$,
+
+$$
+a_l=R\int_0^1\rho^{2s+1}\phi(R\rho)
+\frac{U_s(-R^2\kappa,\rho)}{U_s(-R^2\kappa,1)}
+\frac{U_s(R^2\Lambda,\rho)}{U_s(R^2\Lambda,1)}\,d\rho
+=\frac{R^2[-\phi'(R)]}{4s^2}+O(s^{-3})>0.
+\tag{55.3}
+$$
+
+Consequently $a_l\asymp(1+l)^{-2}$ and $\|Ah\|_{H^{q+2}}\asymp\|h\|_{H^q}$ for each fixed real $q$ on whole-sphere mean-zero spaces. The exact continuation variable $a=Ah$ satisfies $A^{-1}a\in J(G)$; it is not $a$ that is required to be supported in $K$.
+
+*Proof.* The physical harmonic boundary kernel contributes $R^{-d}$ and radial volume contributes $R^n$, giving the factor $R$. In positive degree the first radial eigenvalue exceeds $\Lambda$, while $-\kappa<\Lambda$, so both boundary-normalized radial factors and $\phi$ are positive. Their absolutely convergent series give $1+O(s^{-1})$ uniformly on $[0,1]$. Taylor expansion gives $\phi(R\rho)=R[-\phi'(R)](1-\rho)+O((1-\rho)^2)$. The leading integral is $R^2[-\phi'(R)]/[(2s+2)(2s+3)]$, and the errors are $O(s^{-3})$. Positivity handles the finitely many remaining degrees and proves the norm equivalences. These whole-sphere statements do not remove cap restriction or the inverse-image support condition.
+
+The pinned supported sampling and non-evenness proof, including §52 at zero first parameter, makes $C$ injective: $Ch=0$ makes $a_h$ constant on $N$ and on the connected analytic exterior of $K$; subtracting that constant leaves the supported-output argument with positive degrees unchanged. This is qualitative uniqueness only. For every real unit $g\in Y$, the actual unit product $f_0\otimes g$ has raw return $Z_t(g)$ satisfying
+
+$$
+\frac{tZ_t(g)}{\gamma(\Lambda+t)}=\langle Ch,g\rangle+e_t(h,g)
++\frac{t\sigma\xi}{\gamma(\Lambda+t)},\qquad
+|e_t(h,g)|\le C|t|\|h\|_2.
+\tag{55.4}
+$$
+
+The ground double residue vanishes on $X$; the other simple term is killed by $\int_Ng=0$. The uniform physical Laurent bound and nonvanishing known $\gamma$ give (55.4). Raw noise remains $\sigma^2$ before estimator rescaling.
+
+## 56. One-sided spectral equivalence and actual finite-query risk
+
+**Theorem 56.1 (Exact one-sided inverse criteria).** Put $C_r=CJ$, $H=C_r^*C_r=J^*N_CJ$ and
+
+$$
+R_\alpha=J(H+\alpha I)^{-1}C_r^*,\quad
+F_\alpha=\alpha(H+\alpha I)^{-1},\quad
+\beta_r(\alpha)=\|JF_\alpha\|_{G\to X}.
+\tag{56.1}
+$$
+
+The following are equivalent, with fixed constants: logarithmic stability
+
+$$
+\|Ju\|_2\le C\|u\|_r[\log(e+\|u\|_r/\|C_ru\|)]^{-r};
+\tag{56.2}
+$$
+
+regularization bias $\beta_r(\alpha)\le C[\log(1/\alpha)]^{-r}$ for all sufficiently small $\alpha$; and real linear maps $V_L:Y\to\operatorname{ran}\Pi_L$ satisfying
+
+$$
+\|\Pi_LJ-V_LC_r\|\le CL^{-r},\qquad
+\|V_L\|_{\mathrm{HS}}^2\le Cp_L\exp(CL),\quad p_L=\operatorname{rank}\Pi_L\asymp L^d.
+\tag{56.3}
+$$
+
+The zero-data right side is interpreted as zero. Equivalently, (56.2) is the estimate for $a=Ah$ with $A^{-1}a\in J(G)$ obtained by replacing its left norm by $\|a\|_{H^2}$, source norm by $\|a\|_{H^{r+2}}$ and datum by $\|Qa|_N\|_2$.
+
+*Proof.* Functional calculus gives $J-R_\alpha C_r=JF_\alpha$, $\|R_\alpha\|\le(2\sqrt\alpha)^{-1}$, $\|C_rF_\alpha\|\le\sqrt\alpha/2$, and $\|F_\alpha\|\le1$. Injectivity gives strong convergence $F_\alpha\to0$; compactness of $J$ and selfadjointness of $F_\alpha$ give $\beta_r(\alpha)\to0$, without a rate. To obtain the stated rate from (56.2), split into $\|F_\alpha u\|_r\le\alpha^{1/4}\|u\|_r$ and its complement. On the latter the source-to-data ratio is at least $2\alpha^{-1/4}$; on the former use $\|J\|\le1$. This avoids assuming monotonicity of the homogeneous logarithmic expression. Conversely set $q=\|C_ru\|/\|u\|_r$ and $\alpha=q$ for small $q$ in the identity: the normalized error is at most $C[\log(1/q)]^{-r}+\sqrt q/2$. Bounded $q$ are harmless. The bias criterion gives (56.3) using $V_L=\Pi_LR_{e^{-aL}}$, since $\|\Pi_LR_\alpha\|_{\mathrm{HS}}^2\le p_L/(4\alpha)$. Conversely the harmonic tail and (56.3) imply $\|Ju\|\le CL^{-r}\|u\|_r+Ce^{C'L}\|C_ru\|$; take $L$ a small fixed multiple of $\log(1/q)$. Proposition 55.1 proves the output formulation with its exact inverse-image constraint.
+
+For physical harmonics $Y_j$ through degree $L$, take $v_j=R_\alpha^*P_XY_j$, normalize each nonzero $v_j$ to $g_j$, and collect one fresh reading of $f_0\otimes g_j$ at the same real $\Lambda+t$. Applying the known coefficient $\|v_j\|t/\gamma(\Lambda+t)$ after collection gives an estimator with
+
+$$
+\sup_{h\in\mathcal H_r(M)}\mathbb E_h\|\widehat h-h\|_2^2
+\le C\left[M^2L^{-2r}+M^2\beta_r(\alpha)^2+
+ t^2(M^2+\sigma^2)p_L/\alpha\right].
+\tag{56.4}
+$$
+
+Indeed the simultaneous residue bias is $M\beta_r(\alpha)$, the tail is $O(ML^{-r})$, and the sum of squared physical weights is at most $p_L/(4\alpha)$. Use (55.4) for the deterministic remainder and fresh Gaussian variance; no independence of deterministic errors is needed. Under the equivalent conditions take $\alpha=e^{-aL}$ and $t=e^{-bL}$, $b>a/2$, with maximal $p_L\le m$. This yields $O(M^2m^{-2r/d})$ for every $r>0$ with one real unit product per coordinate. This sufficiency is conditional on the unproved upper (56.2).
+
+The open bias upper is also exactly the quadratic-form inequality
+
+$$
+\alpha^2J^*J\le C[\log(1/\alpha)]^{-2r}(H+\alpha I)^2
+\tag{56.5}
+$$
+
+on $G$, by congruence with $H+\alpha I$. No commutation of the Sobolev Riesz map with cap restriction is assumed.
+
+## 57. Uniform analytic rows and the compact analytic barrier
+
+**Lemma 57.1 (Uniform control rows on the original caps).** On every fixed small control cube compactly inside $K$, the input-boundary row of $C$ has a common complex polydisk and a bound uniform over the whole measured cap. The regular-product rows have the same property on a finite cover of $K$, uniformly for all $|t|\le t_0$.
+
+*Proof.* This is the separated-row estimate of the pinned §§25–29,45 with its trace justification made explicit. For $y\in N$, set $F_y(X)=\phi(X)P_\Lambda^{\rm reg}(X,y)$ and $u_y=(-\Delta+\kappa)_D^{-1}F_y$. The ground state obeys $|\phi(X)|\le C\operatorname{dist}(X,\Sigma)$. The exact regular Poisson bound (26.1) therefore gives
+
+$$
+|F_y(X)|\le C\operatorname{dist}(X,\Sigma)^2|X-y|^{-n}
+\le C|X-y|^{2-n}.
+\tag{57.1}
+$$
+
+This is uniformly integrable. The positive-gap inverse has the uniform $L^1\to L^1$ bound from the positive Green torsion estimate in §§29,45. On a larger collar of the control cube separated from $N$, the regular Poisson solution of (25.4), retaining its finite projection source, and $\phi$ have uniform analytic factorial norms and zero trace. Truncate only near the remote pole $y$. The sources and inverse solutions converge in $L^1$, agreeing with the original source on the collar. Local homogeneous analytic estimates give convergence of normal traces on a smaller collar. For each truncation the inhomogeneous analytic Dirichlet boundary estimate of Lemma 22.1 bounds that trace using the uniform global $L^1$ norm and local analytic source norms. The same factorial bounds and smaller polydisk persist in the limit. Taylor majorization gives uniform holomorphic extension. Green transposition identifies $-\partial_\nu u_y$ with the row of $a_h(y)$. Output mean subtraction, an integral over the fixed real patch with a uniform majorant, preserves holomorphy and the bound; multiply by $b$ for $C$.
+
+A finite cover by separated control collars applies to all of compact $K$. For the regular product use $P_{\Lambda+t}^{\rm reg}(X,x)P_{\Lambda+t}^{\rm reg}(X,y)$: near either remote source the other factor is $O(\operatorname{dist}(X,\Sigma))$ by separation, giving the same integrable majorant in two pole neighborhoods. The pinned regular resolvent estimates are uniform on the closed disk. This proves the asserted uniformity, not just pointwise analyticity.
+
+**Proposition 57.2 (Analytic moment obstruction).** There are smooth real interior-$K$ supported mean-zero $h_k$ with $\|h_k\|_2=1$, $\|h_k\|_{H^q}\le C_qk^q$ for every fixed $q\ge0$, and $\|Ch_k\|\le Ce^{-ck}$. Consequently no finite-order elliptic lower bound $\langle N_Ch,h\rangle\ge c_s\|h\|_{H^{-s}}^2$, no positive Hölder conditional stability, and no inverse-log exponent larger than $r$ with homogeneous $H^r$ source norm hold. Moreover
+
+$$
+\beta_r(\alpha)\ge c[\log(1/\alpha)]^{-r},\qquad
+\|U_L\|\ge c_Be^{c_BL}
+\tag{57.2}
+$$
+
+for every bounded linear reconstruction with $\|J-U_LC_r\|\le BL^{-r}$, $B$ fixed.
+
+*Proof.* Shrink one interior cube into a polydisk of Lemma 57.1. Taylor degree $k$ has $P_k=\binom{k+d}{d}$ monomials and uniform remainder $Ce^{-ck}$. Place $2P_k$ disjoint normalized smooth bumps at scale $k^{-1}$ there. Their span satisfies the stated inverse Sobolev bounds by disjoint-support integer differentiation and interpolation. Impose the $P_k$ moments $\int h(u)u^\beta\,dS=0$, $|\beta|\le k$, and normalize a nonzero null vector in physical $L^2$. The constant moment enforces exact mean zero; physical chart density is retained. Taylor cancellation proves the exponential data bound. Scaling by $M/(C_rk^r)$ gives alternatives in the original smooth truth class. Spectral interpolation gives $\|h_k\|_{H^{-s}}\ge ck^{-s}$, excluding finite-order lower bounds; substitution excludes Hölder stability and logarithmic exponents $p>r$. The inverse identity gives $1\le C_rk^r\beta_r(\alpha)+Ce^{-ck}/(2\sqrt\alpha)$; choose $k$ proportional to $\log(1/\alpha)$ with fixed additive allowance to make the last term at most $1/2$. For reconstruction weights take $k=\lfloor\eta L\rfloor$ with $BC_r\eta^r<1/2$. Then $\|U_LCh_k\|\ge1/2$, proving the second bound. Adding the harmonic tail applies it also to (56.3), so its squared Hilbert–Schmidt weights must grow at least exponentially. These are residue reconstruction barriers, not a new all-strategy raw lower bound.
+
+## 58. Full-residue statistical equivalence, including the critical order
+
+Write $\mathcal Y=L^2(D\times N;\mathbb R)$ and retain the entire ground simple residue
+
+$$
+Bh=\psi|_D\otimes a_h|_N+a_h|_D\otimes\psi|_N.
+\tag{58.1}
+$$
+
+Projection to the injective $C$ proves injectivity of $B$. The actual kernel before the known multiplier has $\mathcal K_{\Lambda+t}=B/t+\mathcal R_t$, with uniformly bounded $\mathcal R_t:X\to\mathcal Y$. This follows on the original full caps from §§26–29,35, not just the smaller rectangles of §45. A strategy is exponentially admissible if some finite constant $K_*>0$, fixed uniformly in $m$, histories and parameter-independent private seed, gives $e^{-K_*m^{1/d}}\le|t_i|<t_0$ for every query. Probes and frequencies may be arbitrary predictable real physical unit products in this whole two-sided menu.
+
+**Theorem 58.1 (Exact full-residue iff).** For $r\ge d/2$ the following are equivalent: full-residue logarithmic stability
+
+$$
+\|Ju\|_2\le C\|u\|_r[\log(e+\|u\|_r/\|BJu\|_{\mathcal Y})]^{-r};
+\tag{58.2}
+$$
+
+existence of an exponentially admissible family with raw minimax squared risk $O(M^2m^{-2r/d})$ on the original smooth class, allowing all predictable probes and frequencies; and existence of such a family using deterministic real unit products and one common deterministic real frequency per sample size, with at most two products per harmonic coordinate. For every $r>0$, (58.2) implies this deterministic sufficiency. The detuning constant is existential; attainment for every prescribed $K_*$ is not claimed.
+
+*Proof of sufficiency.* Use (56.1) with $BJ$ in place of $C_r$. The proof of Theorem 56.1 makes its bias $O(M[\log(1/\alpha)]^{-r})$ under (58.2). Let $g_0=\psi/\|\psi\|_{L^2(N)}$. The range of $B$ lies in the closed orthogonal sum
+
+$$
+\mathcal S=(\operatorname{span}\{f_0\}\otimes L^2(N))
+\mathbin{\oplus}(f_0^\perp\otimes\operatorname{span}\{g_0\}).
+\tag{58.3}
+$$
+
+For any coordinate weight $W$, its projection is $f_0\otimes v+u\otimes g_0$ with $u\perp f_0$ and $\|u\|^2+\|v\|^2\le\|W\|^2$. Explicitly $v=\int_DW(x,\cdot)f_0(x)dS_x$, $w=\int_NW(\cdot,y)g_0(y)dS_y$, and $u=w-\langle w,f_0\rangle f_0$. The shared constant component is retained exactly in the first summand. Normalize each nonzero $u,v$ and apply its known norm only after its fresh raw query. Thus every coordinate uses at most two actual real unit products; arbitrary nonproduct weights are not assumed measurable. Combined rescaled variance is $\sigma^2t^2(\|u\|^2+\|v\|^2)/\gamma^2$, and squared remainder is at most $Ct^2\|h\|_2^2(\|u\|+\|v\|)^2\le2Ct^2\|h\|_2^2\|W\|^2$. The bound (56.4) therefore holds for $B$. Choose $\alpha=e^{-aL}$, $t=e^{-bL}$ with $b>a/2$, and maximal $2p_L\le m$. Then $L\asymp m^{1/d}$ and a sufficiently large fixed $K_*$ admits this single positive real detuning. This proves sufficiency for all $r>0$ and also gives an upper on the whole $G$ ball.
+
+*Proof of necessity.* If (58.2) fails, density in the defined completion, homogeneity and continuity give smooth witnesses $\|h_j\|_r=1$, $\eta_j=\|h_j\|_2$, $\delta_j=\|Bh_j\|>0$, with $\delta_j\to0$ and $\eta_j[\log(1/\delta_j)]^r\to\infty$. Strict failure survives smooth approximation; no larger supported Sobolev density is used. Fix the $K_*$ and risk constant of a hypothetical successful family. Take integers $m_j$ with $L_j=m_j^{1/d}\sim\log(1/\delta_j)/(2(K_*+1))$. For each fixed $H_*>0$, set $g_j=H_*L_j^{-r}h_j/\eta_j$. Eventually $\|g_j\|_r\le M$, $\|g_j\|_2=H_*L_j^{-r}$ and $\|Bg_j\|\le M\delta_j$. These two alternatives $0,g_j$ are fixed before histories and seed.
+
+At a common history and seed the actions coincide. Uniformly over the permitted unit products and frequencies their conditional mean difference is at most $C[M e^{K_*L_j}\delta_j+H_*L_j^{-r}]$. Gaussian entropy chain rule therefore bounds transcript KL by $C_\sigma m_j$ times its square. The pole term decays exponentially; the regular term tends to zero when $r>d/2$. At $r=d/2$ the following stronger uniform remainder property is needed and holds:
+
+$$
+v_j\rightharpoonup0,\quad \sup_j\|v_j\|_2<\infty
+\quad\Longrightarrow\quad
+\sup_{|t|\le t_0}\|\mathcal R_tv_j\|_{\mathcal Y}\longrightarrow0.
+\tag{58.4}
+$$
+
+Here is its proof, rather than an appeal to collective compactness alone. Write $B(\mu)$ for the two cross kernels formed with the regular reduced resolvent, so
+
+$$
+\mathcal R_t=\mathcal K_{\Lambda+t}^{\rm reg}
++[B(\Lambda+t)-B(\Lambda)]/t,
+\tag{58.5}
+$$
+
+extended at zero by the derivative. For a cross factor the reduced-resolvent identity gives $[a_h(\Lambda+t)-a_h(\Lambda)]/t=-\partial_\nu S_{\Lambda+t}S_\Lambda[(E_\kappa h)\phi]$. Its pre-trace map is operator-norm continuous into $H^2(B_R)$ on the closed isolated interval. Normal trace into $H^{1/2}(\Sigma)$ followed by compact embedding into $L^2(\Sigma)$ makes each cross operator compact. A finite operator-norm cover of the interval proves uniform weak-to-strong decay, including at zero. For the regular product, Lemma 57.1 on a finite control cover, with a fixed smooth partition $\chi_a$, gives Taylor approximations with uniform operator error $Ce^{-ck}$. Crucially their input functionals are the same finite set $h\mapsto\int_Kh(z)\chi_a(z)\theta_a(z)^\beta dS_z$, $|\beta|\le k$, for every $t$; coefficient functions in $\mathcal Y$ are uniformly bounded for fixed $k$. A bounded weakly null sequence makes all these functionals vanish uniformly after applying the coefficient maps. First choose $k$ large, then $j$ large. This proves (58.4) for (58.5) on the entire frequency interval. A merely bounded remainder or collectively compact family would not suffice.
+
+Now $v_j=h_j/\eta_j$ has unit norm and $\|Bv_j\|=\delta_j/\eta_j\to0$. Injectivity of $B$ forces every weak subsequential limit to be zero, hence $v_j\rightharpoonup0$. Put $\epsilon_j=\sup_t\|\mathcal R_tv_j\|\to0$. The actual transcript KL is bounded by
+
+$$
+C_\sigma\left[m_jM^2e^{2K_*L_j}\delta_j^2
++H_*^2L_j^{d-2r}\epsilon_j^2\right]\longrightarrow0
+\tag{58.6}
+$$
+
+also at $r=d/2$. The known bounded $\gamma$ only changes constants. Conditional Gaussian variances remain exactly $\sigma^2$; private seed and action kernels cancel. The argument covers all predictable actions and at most $m_j$ queries. Midpoint testing and Pinsker give maximum squared risk at least $H_*^2L_j^{-2r}/16$ eventually. Choose a fixed $H_*$ whose square divided by 16 exceeds the hypothetical fixed upper coefficient including $M^2$, then let $j$ grow. Since $\|g_j\|_r\to0$, admissibility persists, yielding a contradiction. This proves necessity and the iff.
+
+## 59. Attribution and the remaining analytic upper estimates
+
+The source proof, analytic-row supplement and full-residue supplement were prepared on 2026-12-05. The byte-preserved inputs are the [source proof](../calderon-detuning-equivalence-20261205/proof.txt), [uniform analytic rows](../calderon-detuning-equivalence-20261205/analytic-control-rows.txt), [full-residue proof](../calderon-detuning-equivalence-20261205/full-residue-statistical-equivalence.txt), [independent Codex audit](../calderon-detuning-equivalence-20261205/independent-audit.txt) and [Pro audit](../calderon-detuning-equivalence-20261205/oracle-audit.txt). These are repo-derived mathematical arguments, not literature-priority or formal-certification claims. The original external source remains Daudé–Kamran–Nicoleau, arXiv:1701.09056v2, with outward unit normal and zero-extended physical inputs; its fixed-frequency Q5(1) is not this statistical tangent experiment.
+
+ChatGPT Pro reviewed the one-sided physical normal operator, Bessel coefficient, risk bound and three-way spectral equivalence, and approved the moment obstruction conditional on a uniform analytic control-row lemma. Pro explicitly left that trace-uniformity input to be verified; the analytic-row supplement supplies the argument from the pinned §§25–29,45 recorded in Lemma 57.1. Pro is not credited with reviewing the later full-residue statistical iff. A separate independent Codex audit approved that full-residue equivalence, including $r=d/2$, the common input functionals and norm-continuous compact cross remainder, with the exact supported-space and fixed-budget qualifications incorporated above. That audit approves the equivalence, not the deterministic upper estimate.
+
+Both full-residue (58.2) and one-sided (56.2), equivalently its upper bias or quadratic-form inequality (56.5), remain open. Lemma 57.1 closes the uniform-row input to the compact analytic barrier; it supplies neither matching inverse-log upper. Qualitative injectivity yields only vanishing bias. Whole-sphere order-two ellipticity cannot replace the missing supported cap estimate. A proof for an output supported in $K$ would change the constraint $A^{-1}a\in J(G)$ and would not settle it.
+
+Theorem 58.1 makes no necessity claim for $r<d/2$ or for the smaller one-sided channel $C$. Its lower bound uses the entire raw experiment and full residue, whereas full queries retain information outside $C$. Theorem 53.1 already supplies necessary exponential detuning and the unrestricted $m^{-2r/d}$ lower. Conditional sufficiency at that exponential scale is now equivalent to a precise full-residue logarithmic theorem in the stated high-smoothness range; it is not unconditional sharp exponential sufficiency. All results concern the original linearized tangent experiment with fixed budgets, real physical unit products and original cutoffs. Nonlinear finite-amplitude likelihood control and finite frequency precision remain outside these claims. Existing bytes and historical scope statements are preserved.
+
+## 追加锚（本行以下为增补区）

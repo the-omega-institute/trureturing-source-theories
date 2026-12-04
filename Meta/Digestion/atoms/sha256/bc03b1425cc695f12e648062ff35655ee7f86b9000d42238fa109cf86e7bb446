@@ -1,0 +1,48 @@
+**Theorem 56.1 (Exact one-sided inverse criteria).** Put $C_r=CJ$, $H=C_r^*C_r=J^*N_CJ$ and
+
+$$
+R_\alpha=J(H+\alpha I)^{-1}C_r^*,\quad
+F_\alpha=\alpha(H+\alpha I)^{-1},\quad
+\beta_r(\alpha)=\|JF_\alpha\|_{G\to X}.
+\tag{56.1}
+$$
+
+The following are equivalent, with fixed constants: logarithmic stability
+
+$$
+\|Ju\|_2\le C\|u\|_r[\log(e+\|u\|_r/\|C_ru\|)]^{-r};
+\tag{56.2}
+$$
+
+regularization bias $\beta_r(\alpha)\le C[\log(1/\alpha)]^{-r}$ for all sufficiently small $\alpha$; and real linear maps $V_L:Y\to\operatorname{ran}\Pi_L$ satisfying
+
+$$
+\|\Pi_LJ-V_LC_r\|\le CL^{-r},\qquad
+\|V_L\|_{\mathrm{HS}}^2\le Cp_L\exp(CL),\quad p_L=\operatorname{rank}\Pi_L\asymp L^d.
+\tag{56.3}
+$$
+
+The zero-data right side is interpreted as zero. Equivalently, (56.2) is the estimate for $a=Ah$ with $A^{-1}a\in J(G)$ obtained by replacing its left norm by $\|a\|_{H^2}$, source norm by $\|a\|_{H^{r+2}}$ and datum by $\|Qa|_N\|_2$.
+
+*Proof.* Functional calculus gives $J-R_\alpha C_r=JF_\alpha$, $\|R_\alpha\|\le(2\sqrt\alpha)^{-1}$, $\|C_rF_\alpha\|\le\sqrt\alpha/2$, and $\|F_\alpha\|\le1$. Injectivity gives strong convergence $F_\alpha\to0$; compactness of $J$ and selfadjointness of $F_\alpha$ give $\beta_r(\alpha)\to0$, without a rate. To obtain the stated rate from (56.2), split into $\|F_\alpha u\|_r\le\alpha^{1/4}\|u\|_r$ and its complement. On the latter the source-to-data ratio is at least $2\alpha^{-1/4}$; on the former use $\|J\|\le1$. This avoids assuming monotonicity of the homogeneous logarithmic expression. Conversely set $q=\|C_ru\|/\|u\|_r$ and $\alpha=q$ for small $q$ in the identity: the normalized error is at most $C[\log(1/q)]^{-r}+\sqrt q/2$. Bounded $q$ are harmless. The bias criterion gives (56.3) using $V_L=\Pi_LR_{e^{-aL}}$, since $\|\Pi_LR_\alpha\|_{\mathrm{HS}}^2\le p_L/(4\alpha)$. Conversely the harmonic tail and (56.3) imply $\|Ju\|\le CL^{-r}\|u\|_r+Ce^{C'L}\|C_ru\|$; take $L$ a small fixed multiple of $\log(1/q)$. Proposition 55.1 proves the output formulation with its exact inverse-image constraint.
+
+For physical harmonics $Y_j$ through degree $L$, take $v_j=R_\alpha^*P_XY_j$, normalize each nonzero $v_j$ to $g_j$, and collect one fresh reading of $f_0\otimes g_j$ at the same real $\Lambda+t$. Applying the known coefficient $\|v_j\|t/\gamma(\Lambda+t)$ after collection gives an estimator with
+
+$$
+\sup_{h\in\mathcal H_r(M)}\mathbb E_h\|\widehat h-h\|_2^2
+\le C\left[M^2L^{-2r}+M^2\beta_r(\alpha)^2+
+ t^2(M^2+\sigma^2)p_L/\alpha\right].
+\tag{56.4}
+$$
+
+Indeed the simultaneous residue bias is $M\beta_r(\alpha)$, the tail is $O(ML^{-r})$, and the sum of squared physical weights is at most $p_L/(4\alpha)$. Use (55.4) for the deterministic remainder and fresh Gaussian variance; no independence of deterministic errors is needed. Under the equivalent conditions take $\alpha=e^{-aL}$ and $t=e^{-bL}$, $b>a/2$, with maximal $p_L\le m$. This yields $O(M^2m^{-2r/d})$ for every $r>0$ with one real unit product per coordinate. This sufficiency is conditional on the unproved upper (56.2).
+
+The open bias upper is also exactly the quadratic-form inequality
+
+$$
+\alpha^2J^*J\le C[\log(1/\alpha)]^{-2r}(H+\alpha I)^2
+\tag{56.5}
+$$
+
+on $G$, by congruence with $H+\alpha I$. No commutation of the Sobolev Riesz map with cap restriction is assumed.
+
