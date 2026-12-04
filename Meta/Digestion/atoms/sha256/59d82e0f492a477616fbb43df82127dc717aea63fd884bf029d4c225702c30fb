@@ -1,0 +1,44 @@
+**定理 65.1 (Finite signed cold remainder).** For an upper bound $\bar E\ge E$, define
+$$
+\begin{aligned}
+\beta&=\sqrt{1-s-u-\bar E}/3-\sqrt{\bar E},&
+\epsilon&=\min\{\sqrt u/(\beta-\sqrt\eta),\sqrt s/\beta\},\\
+g&=\epsilon/\sqrt{1-\epsilon^2},&
+m&=\beta^2-\eta,&
+\kappa&=(1-s-m)/m,\\
+\tau_0&=(1+\sqrt8)/3,&
+\tau&=\tau_0+\sqrt{2-\tau_0^2}\sqrt{\bar E},&
+d&=2(\tau\sqrt{\bar E/2}+s/2)\sqrt{1/m+1/(1-s-\eta-m)} .
+\end{aligned}
+$$
+Assume the radicals are defined, $\beta>\sqrt\eta$, $\epsilon<1$, $m>0$, $\kappa\ge1$, and $1-s-\eta>2m$. Let $\xi=(q-s)/(1-2s)$, $a=\sqrt{\xi(1-\xi)}$, $b=1-\xi$, $c=\xi$, $x=s^{1/3}$ and $y=(1-s)^{1/3}$. Put
+$$
+\begin{aligned}
+O={}&272a\eta+2a(176c+96b)d\sqrt s\\
+ &+s\{176(b+c\sqrt\kappa+ag)^2+96(b\sqrt\kappa+c+ag)^2+544a^2\sqrt\kappa-272a^2\},\\
+B_d={}&\min(1,b+2a\epsilon+c\epsilon^2),\qquad
+C_d=\min(1,c+2a\epsilon+b\epsilon^2),\qquad
+L_d=\min(1,a(1+\epsilon^2)+\epsilon),\\
+T_c={}&(256\eta^{2/3}+16\eta^{1/3})B_d^2
+ +(256\eta^{1/3}+16\eta^{2/3})C_d^2+272\eta L_d^2,\\
+M_c={}&(256x^2y+16xy^2)b^2+(256xy^2+16x^2y)c^2.
+\end{aligned}
+$$
+Then $G\ge\gamma(M_c-O-T_c)$.
+
+*Proof.* Write $P$ for the spectral projection of the two largest eigenvalues of $S$ and $Q$ for the dominant cold-coordinate projection. Interlacing against $A$ gives $\ell=\operatorname{Tr}((I-P)\rho)\le\operatorname{Tr}A^2=\eta$. The warm square-root estimate of §45.2 of the preceding volume writes $B=t\sqrt{d_2}+F$ with $t\in[0,1]$, $F$ orthogonal to $\sqrt{d_2}$ in Hilbert–Schmidt norm and $\|F\|_2\le\sqrt{\bar E}$. Therefore $t^2\ge1-s-u-\bar E$ and $B\succeq\beta I$. Min–max gives $S|_P\succeq\beta I$ and $S|_{I-P}\preceq\sqrt\eta I$. For an isometric high eigenframe $\binom{X}{Y}$ with eigenvalue matrix $\Lambda$ the Sylvester equation $X\Lambda-AX=CY$ gives $\|X\|\le\sqrt u/(\beta-\sqrt\eta)$. The rare mass inequality $\beta^2\operatorname{Tr}X^\ast X\le s$ gives the other bound. Thus $\|P-Q\|\le\epsilon$.
+
+Write the high subspace as a graph with isometry $V=\binom{L}{I}N$, $N=(I+L^\ast L)^{-1/2}$ and $\|L\|\le g$. Let $T=V^\ast\rho V$, $H=NTN$ and $p=\operatorname{Tr}HL^\ast L$. The high density has dominant block $H$, rare block $LHL^\ast$ and off-diagonal block $LH$. Thus $p\le s$, $\operatorname{Tr}H=1-\ell-p$ and $H\succeq(\beta^2-\eta)I=mI$. Its condition number is at most $\kappa$. For this last bound, the maximal eigenvalue is at most $\operatorname{Tr}H-m\le1-m$. More precisely $H=B^2+C^\ast C-(\rho_{\rm low})_{11}$ has trace $1-s-u+\|C\|_2^2-\operatorname{Tr}(\rho_{\rm low})_{11}\le1-s$, giving the stated $\kappa$. The vanishing marginal off-diagonal entry gives $|\operatorname{Tr}HL|\le\ell/2$, by positivity of the low marginal.
+
+Put $D_0=ZHZ-H$. Orthogonality of $F$ gives $\operatorname{Tr}B\le\tau$. Also $|B_{01}|\le\sqrt{\bar E/2}$ by the warm off-diagonal square-root bound. Since the off-diagonal entries of $C^\ast C$ and of the dominant low block have modulus at most $u/2$ and $\ell/2$ respectively, $|H_{01}|\le\tau\sqrt{\bar E/2}+s/2$. Therefore $D_0^2=4|H_{01}|^2I$ gives $\operatorname{Tr}(H^{-1}D_0^2)\le d^2$, using the trace lower bound $1-s-\eta$ and eigenvalue floor $m$. Hilbert–Schmidt Cauchy–Schwarz gives $|\operatorname{Tr}D_0 L|\le d\sqrt p$ and the same bound with $L^\ast$.
+
+The cold jump on the two cold coordinates has four blocks $e'_{ij} Z$, where $e'$ is the matrix of $e$ in the cold eigenbasis. Its diagonal entries satisfy $e'_{11}=-e'_{00}$ with modulus $a$. Its off-diagonal moduli are $b,c$ in directions $01,10$. The high compression is $N M N$ with
+$$
+M=-e'_{00}Z+e'_{01}L^\ast Z+e'_{10}ZL+e'_{00}L^\ast ZL.
+$$
+Write $F_h=\operatorname{Tr}(T(NMN)(NMN)^\ast)$ and $F'_h=\operatorname{Tr}(T(NMN)^\ast(NMN))$. Since $N^2\preceq I$, these are bounded by $\operatorname{Tr}HMM^\ast$ and $\operatorname{Tr}HM^\ast M$. Weighted arithmetic–geometric mean bounds the high-high mixed sum with weights $256,16$ by $176F_h+96F'_h$.
+
+In the first weighted norm the linear part of $M$ has norm at most $(b+c\sqrt\kappa)\sqrt p$ and in the second at most $(b\sqrt\kappa+c)\sqrt p$. The quadratic part has norm at most $ag\sqrt p$ in each, since $(L^\ast ZL)^2\preceq\|L\|^2 L^\ast L$. The constant–linear cross terms are bounded by $a\ell+2ac d\sqrt p$ and $a\ell+2ab d\sqrt p$. Indeed the terms are traces against $H$ or $ZHZ$, so one can use $\operatorname{Tr}HL$ first and then the bound on $\operatorname{Tr}D_0 L$. The constant–quadratic cross term is at most $2a^2\sqrt\kappa\,p$ in each by weighted Cauchy–Schwarz. The constant part has square $a^2\operatorname{Tr}H$. On substituting $\operatorname{Tr}H=1-\ell-p$, $\ell\le\eta$ and $p\le s$, the resulting high-high bound is $272a^2+O$.
+
+Expanding the physical jump in its four blocks and using $\|P-Q\|\le\epsilon$ bounds the directed norms of $(I-P)J_cP$, $PJ_c(I-P)$, and $(I-P)J_c(I-P)$ by $B_d,C_d,L_d$ respectively. For instance the second block gets an unattenuated contribution from $e'_{10}Z$ and a factor $\epsilon^2$ from $e'_{01}Z$. Schatten Hölder gives $\operatorname{Tr}(U^t D V^{1-t}D^\ast)\le \|D\|^2(\operatorname{Tr}U)^t(\operatorname{Tr}V)^{1-t}$ for PSD $U,V$ and $0<t<1$. With low trace at most $\eta$, the two directions and the low-low term give $T_c$. The two marginal mixed traces are $a^2+x^2y b^2+xy^2c^2$ and $a^2+xy^2b^2+x^2yc^2$. Their weighted sum is $272a^2+M_c$. The linear field is $1+4095q$ both jointly and on the marginal because $Z^2=I$. Subtracting the two energies proves the estimate.
+

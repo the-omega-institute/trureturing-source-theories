@@ -1,0 +1,5 @@
+**定理 65.2 (All-energy occupation sectors).** At the same root odds, on $q\in[1/25,17/250]$ the following closed regions hold for every complex PSD physical density.
+
+- On $s\in[1/1250,3/2500]$ and $v\in[19/20,1]$, if $E\le3u$ then $G>1/5000$. For every $E$ in that region the full deficit exceeds $1/50000$.
+- On $s\in[3/2500,1/500]$ and $v\in[49/50,1]$, the full deficit exceeds $1/100000$ for every $E$.
+

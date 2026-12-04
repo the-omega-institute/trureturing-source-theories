@@ -1,0 +1,4 @@
+# Signed cold spectral transfer for Wu's cubic inequality
+
+This volume continues [dimension-free occupation transfer, §§59–64](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md). All logarithms are natural. The source is [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). The new estimates below are derived from the signed physical energies and cover finite-dimensional trace-one PSD states. Codex CLI developed and independently checked the estimates and the rational replay. Lean verification is tracked in [requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256).
+
