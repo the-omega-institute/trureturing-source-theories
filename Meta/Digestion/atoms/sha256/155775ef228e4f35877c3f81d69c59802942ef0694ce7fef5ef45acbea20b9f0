@@ -1,0 +1,32 @@
+**Lemma 72.2 (Same-state combined residual).** On $0\le s\le23/1000$, $0\le u\le s(1-s)$, the following hold for the same physical state:
+
+$$
+\begin{aligned}
+p&=r+2u-2|c|^2,\\
+(a+t)c&=-\operatorname{Tr}((X+F)C_0),\\
+|c|^2&\le\frac{2ru}{B_0+r},\\
+E&\ge p\ge2u+d r,\qquad d=1-\frac{4u}{B_0}>0.
+\end{aligned}
+$$
+
+For a rational $k\ge2$, in the branch $E\le ku$, put $R_k=(k-2)u/d$. Then
+
+$$
+r\le R_k,\qquad \|F\|^2\le R_k,\qquad
+\frac{|c|^2}{u}\le\frac{2R_k}{B_0+R_k}\quad(u>0).
+$$
+
+Proof. Marginal diagonality gives $\operatorname{Tr}((A+B)C)=0$. Orthogonality gives $\operatorname{Tr}(LC_0)=\operatorname{Tr}((X+F)L)=0$. Expanding proves the exact trace identity even for complex $C$. Since $A,B,L$ are PSD, $a,t\ge0$, and Cauchy–Schwarz gives
+
+$$
+(a+t)^2|c|^2\le2r(u-|c|^2).
+$$
+
+Also $t^2=B_0-\|F\|^2$, so $(a+t)^2+2r\ge B_0+r>0$. This proves the trace bound, including $r=0$. Substitute it into the projection identity to obtain
+
+$$
+p\ge2u+r\left(1-\frac{4u}{B_0+r}\right)\ge2u+d r.
+$$
+
+The denominator is positive because $B_0-4u=1-s-5u\ge1-6s\ge431/500$. The inherited inequality $E\ge p$ then gives the cap bounds, using monotonicity of $2r/(B_0+r)$. This argument inverts no eigenvalue of $\rho$ and applies to singular states.
+

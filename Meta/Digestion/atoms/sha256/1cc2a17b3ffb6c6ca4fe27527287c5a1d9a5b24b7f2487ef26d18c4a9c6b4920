@@ -1,0 +1,6 @@
+# Signed cold spectral transfer for Wu's cubic inequality, second continuation
+
+This volume continues [§§70–71 of the first continuation](WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md#71-residual-and-orthogonal-crossing-warm-gains-on-the-lower-signed-car-slab). That volume has 4,819 lines at the source pin `a8c53038192a22997cc00fc18f41615553358ccb`; the complete proof, runnable arithmetic and receipts for §72 require a linked volume to respect the 5,000-line limit. The earlier volumes retain their bytes, numbering, authorship and source licenses.
+
+This is an append-only theory manuscript, using the repository's `generic-v1` ingestion. It gives an analytic matrix proof and a finite exact rational continuum certificate relative to the explicit inherited physical inputs. It does not assert Lean/kernel verification or official acceptance. Corrections and later results belong after the append anchor.
+

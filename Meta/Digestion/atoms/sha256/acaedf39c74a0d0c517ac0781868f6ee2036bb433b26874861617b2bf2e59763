@@ -1,0 +1,183 @@
+### 72.12. Complete runnable supplement
+
+`coupling-replay.py`: 11,039 bytes; SHA-256 `8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89`.
+
+```python
+"""Exact warm-coupling supplement to the certified [.0580,.0600] replay.
+
+Checks the new same-residual coercivity and square-completion witness.
+Does not certify a full occupation slab below .0580. Standard library,
+one process, hard CPU bound 30 seconds; no file writes or subprocesses.
+Run: python3.12 -B coupling-replay.py > coupling-receipt.json
+"""
+from replay import *
+import ast
+
+EXPECTED_FULL_REPLAY_SHA256 = '30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3'
+EXPECTED_UNCHANGED_ANTECEDENT_FUNCTIONS = {'sqrt_up': 'ad37d5e3a10a30bd97416a19de43b42a66e89b77e9feb0bea52c01ef9f1cdc5d', 'hellinger_tile': '211f04efb0ff21382cd2938df4ce330b660f0ad8cf23539e08a08bae94334313', 'log_series': '4476bbda94c1703000c4497ee8a77ddb773a28ef4e2a30f1b6c807b58a3dc959', 'logs': '4d789439896522f0fd56059151ff958960e980bdc14878003ce544b7b2afdb96', 'cube_up': '9435db487e09005677ce263ee74abb5c667c1ea94b2183bd5a0cc9d045f51682', 'entropy_lower': 'aac1fc3b615ebe204210a0515fb3d0cfa4620d99788c8d35b800292f372a48d2', 'entropy_upper': 'ebf89f91e87dd0e9401b45ab445c3671284824db98ff0448f8b834158a29dd04', 'alpha_lower_times': '3b3ae2cfd02f1c09a6a5e7e709a1f123e41bdd6f5da3e6991ef89dd41b0564b4', 'alpha_upper_times': 'e86b03dc94b40c9bcc2ffe18eccf9bd10e65db9fa814dbc62ab36bf5525f54ab', 'cold_cell': '94185a4173b14e8da501abb263032442db80303bdfa2901186e09e98ebd3b148', 'dual_correction_lower': '69846d631169ae972cfefa0d57f4bbe114d781d80302f45d5e8d24d7482426ec', 'kl_tile': 'f5980c65109415c6f04ab3009cd8815c6379cd0c613132c7652571aca54ea996', 'recovery_correction_lower': '634c3f5774bd5abff65b89b453c74f176ecfe065a82ed4c1b02468e8dd2aa3e4', 'floor24': 'db652a45483e49929177218ecf5937416c5738ed765fd6ade2e55304ee3bc583', 'ceil24': 'd121eacf58b026479b6c8463e5252d7bb1a4fe9481aac3637b17c55e2ab22ea1', 'algebra_audit': '9689129a46378f9112c304cc1e866d5eb44841f18556b60bdce780258a47dd52', 'warm_point_enclosures': '72d37a4dd2c5950233c82b387dd2588b0ed64005ed13538a56b37056cfee98c6', 'variable_warm_gain': '22a964a96013dd5eb707a25cb322982a3ed78904fab191dd5b4a99ed05cb620e', 'coupled_thermal_residual': 'b143545137f326f5388eca80795c6a7aad424caec19d08a92b5cca3070cff638', 'residual_warm_gain': '390b002805272d6f3371c85dc2bf813ba5c1efbe1a8333923339d035558f80bd', 'cap_derivative': '9f5357c2e322587d64ebd6f6e202e00c1786ecd620d98b9818c4b634233698fe', 'cold_formula': 'a9c7cd564626e82f2a8bc960f549580e74658d51947cc694ca725d97d23476f5', 'predecessor_cold_formula': '346057467c59b6f3119e4bf1ecfc485a9ce377473131c2ab65431962ad47eab6', 'sector': '4da353b6c9bcecc02541bbd702f309e6cd7c312be9cced5b44100f0db15ee5db', 'entropy_warm_lower': 'f5a71d4841312484e776a103eb28205f02f930d06ca44b02c478818bbb6a78da', 'energy_cover': '6b11e6821e5d9b638d346c77748e64f4fbf9c57b59338dfd8fdec92292e3d557', 'full_cover': 'f707f45a4d9b4b6d6d0c4aebf5ec0d4db84402a0f574f4609a93ffd7a6a7719f', 'provenance_audit': '882a1f37bf297cecc3f317312a7db0c18b0e148ca12128c9dc5e478047296207', 'analytic_audit': '8d1dae85afbb5bfd20d2035d18b9935b08dadc0020da43be60f1ac70d795e540', 'direct_recovery_interval': 'bbcb093349522004a92562c145a428a773273a9f6a142b62f9f512c7a7d211c1', 'coupling_audit': '8e02af1dd2cd0f83e7d168ca94a7314701e55ce0be18c7146cb0788aa8c8339f', 'relative_gain_expression': 'b49a4e9413c0768a7ebef10e1e02593cf9fad8edc8db0adbdc77f8ed3314f71c', 'new_gain_audit': '6be3154afe37faadfc8590404e12c3ddab730dbd002b7642c290d5ed53c26529'}
+
+def joint_thermal_bounds(s,v,cap):
+    """Bound BOTH diagonal thermal residuals by the excess E-2u.
+
+    X=A-Tr(LA)L, F=B-Tr(LB)L, r=||X||^2+||F||^2.
+    Marginal diagonality gives (a+t)c=-Tr((X+F)(C-cL)), hence
+    |c|^2 <= 2*r*u/(1-s-u+r).  The exact projection identity gives
+    E >= p >= 2*u + (1-4*u/(1-s-u))*r.
+    The returned R bounds r in the branch E<=cap*u.
+    """
+    assert cap>=2
+    u=s*(1-s)*v
+    b0=1-s-u
+    d=1-4*u/b0
+    assert b0.lo>0 and d.lo>0
+    R=I(cap-2)*u/d
+    trace2=2*R/(b0+R)
+    oldw,oldt,olddelta=coupled_thermal_residual(s,v,cap)
+    w=oldw.cap(R)
+    t=(b0-w).sqrt()
+    assert t.lo>0
+    trace2=trace2.cap(olddelta**2)
+    return R,w,t,trace2
+
+def joint_warm_gain(a,b,l,r,details=False):
+    """All-energy directed warm gain using the combined residual.
+
+    Diag_Q D_w=D(X) direct-sum D(F), so its squared norm is <=9*R.
+    The exact off-block identity and |Tr(LC)|^2<=||diag C||^2 give
+    ||Off_Q D_w||^2 >= 9*(1-trace2)*u.
+    Other spectral steps are the inherited orthogonal-crossing proof.
+    """
+    best=variable_warm_gain(a,b,l,r)
+    records=[]
+    if a<=0 or l<=0:
+        return (best,records) if details else best
+    s,v=I(a,b),I(l,r)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    for cap in (Q(41,20),Q(21,10),Q(11,5)):
+        try:
+            assert (I(cap)*u).hi*3<=COLD.SCALE
+            R,w,t,trace2=joint_thermal_bounds(s,v,cap)
+            beta=t/3-w.sqrt()
+            assert beta.lo>eta.sqrt().hi
+            eps=(u.sqrt()/(beta-eta.sqrt())).cap(s.sqrt()/beta)
+            assert 2*eps.hi<COLD.SCALE
+            offsq=9*(1-trace2)
+            assert offsq.lo>0
+            off=(1-4*eps**2).sqrt()*offsq.sqrt()-2*eps*(9*R/u).sqrt()
+            z=I(2).sqrt()*(eta.sqrt()/beta).cbrt()
+            assert off.lo>0 and z.hi<COLD.SCALE
+            zu=I(Q(z.hi,COLD.SCALE))
+            gap=(1-zu)**2*(1+4*zu+zu**2)/(9*(1+zu+zu**2)**2)
+            direct_gain=gap*I(Q(off.lo,COLD.SCALE))**2/4
+            # Retain the SAME actual residual r in both p>=2u+d*r and
+            # ||Off_P D||/sqrt(u)>=(a-6*eps*sqrt(r/u))_+.
+            # The minimum over x>=0 of d*x^2+(f/4)*(a-6*eps*x)_+^2
+            # is (f/4)*a^2*d/(d+9*f*eps^2).  These are terms in one
+            # directed spectral energy inequality, not added energy bounds.
+            d=1-4*u/(1-s-u)
+            completion_gain=gap*(1-4*eps**2)*offsq*d/(4*d+36*gap*eps**2)
+            gainlo=max(direct_gain.lo,completion_gain.lo)
+            accepted=max(Q(0),min(cap-2,Q(gainlo*10**6//COLD.SCALE,10**6)))
+            best=max(best,accepted)
+            records.append(dict(cap=str(cap),gain=str(accepted),
+                joint_residual_ratio=(R/u).show(),cold_residual_ratio=(w/u).show(),
+                trace_ratio_square=trace2.show(),beta=beta.show(),epsilon=eps.show(),
+                z=z.show(),crossing_norm=off.show(),gap=gap.show(),
+                direct_gain=direct_gain.show(),completion_gain=completion_gain.show(),
+                residual_coercivity=d.show()))
+        except (AssertionError,ZeroDivisionError):
+            records.append(dict(cap=str(cap),gain='0',domain_certified=False))
+    return (best,records) if details else best
+
+def joint_coupling_audit():
+    # A formal polynomial identity for the unconstrained square completion.
+    # Variables are d,kappa,a,b,x; exact integer coefficient dictionaries.
+    def add(p,q,scale=1):
+        z=p.copy()
+        for key,c in q.items():
+            z[key]=z.get(key,0)+scale*c
+            if z[key]==0:del z[key]
+        return z
+    def mul(p,q):
+        z={}
+        for x,c in p.items():
+            for y,e in q.items():
+                key=tuple(a+b for a,b in zip(x,y))
+                z[key]=z.get(key,0)+c*e
+        return {key:c for key,c in z.items() if c}
+    var=[{tuple(int(i==j) for j in range(5)):1} for i in range(5)]
+    d,k,a,b,x=var
+    den=add(d,mul(k,mul(b,b)))
+    ax=add(a,mul(b,x),-1)
+    total=add(mul(d,mul(x,x)),mul(k,mul(ax,ax)))
+    square=add(mul(den,x),mul(k,mul(a,b)),-1)
+    identity=add(add(mul(den,total),mul(square,square),-1),mul(k,mul(mul(a,a),d)),-1)
+    assert identity=={}
+    assert 1-6*SC==Q(431,500)>0
+    sa,sb=Q(14999,10**7),Q(15001,10**7)
+    va,vb=Q(8999,10**4),Q(9001,10**4)
+    s,v=I(sa,sb),I(va,vb)
+    u=s*(1-s)*v
+    eta=s*(1-(1-s)*v)
+    cap=Q(21,10)
+    old_gain=residual_warm_gain(sa,sb,va,vb)
+    new_gain,records=joint_warm_gain(sa,sb,va,vb,True)
+    R,w,t,trace2=joint_thermal_bounds(s,v,cap)
+    oldw,_,_=coupled_thermal_residual(s,v,cap)
+    old_diag=(8*eta+9*oldw)/u
+    new_diag=9*R/u
+    assert old_gain==Q(55047,10**6)
+    assert new_gain>Q(69,1000)
+    assert new_gain-old_gain>Q(13,1000)
+    assert Q(old_diag.lo,COLD.SCALE)>Q(17,10)
+    assert Q(new_diag.hi,COLD.SCALE)<1
+    assert Q(trace2.hi,COLD.SCALE)<Q(1,3000)
+    return dict(status='PASS',
+        new_identity='(a+t)c=-Tr((A-aL+B-tL)(C-cL))',
+        trace_bound='|c|^2 <= 2*r*u/(1-s-u+r)',
+        residual_coercivity='E >= p >= 2u+[1-4u/(1-s-u)]r',
+        diagonal_norm_bound='||Diag_Q D_w||^2 <= 9r',
+        offdiagonal_norm_bound='||Off_Q D_w||^2 >= 9(u-|c|^2)',
+        square_completion_polynomial_identity='PASS',
+        positive_part_proof='weighted Cauchy-Schwarz, a <= (a-bx)_+ + bx',
+        global_small_s_denominator_lower='431/500',
+        s=[str(sa),str(sb)],v=[str(va),str(vb)],comparison_cap=str(cap),
+        old_rounded_all_energy_gain=str(old_gain),new_rounded_all_energy_gain=str(new_gain),
+        simple_proved_energy_coefficient='2069/1000',
+        new_minus_old_gain_lower_greater_than='13/1000',
+        old_diagonal_norm_square_over_u=old_diag.show(),
+        new_diagonal_norm_square_over_u=new_diag.show(),
+        joint_residual_ratio=(R/u).show(),trace_ratio_square=trace2.show(),
+        finite_cap_records=records,all_complex_psd_ranks=True,all_warm_energies=True,
+        interpretation='whole-rectangle sufficient bounds for the same physical energy and residual; no state attainment asserted')
+
+def main():
+    resource.setrlimit(resource.RLIMIT_CPU,(30,30))
+    started=time.monotonic()
+    parent=Path(__file__).with_name('replay.py').read_bytes()
+    assert hashlib.sha256(parent).hexdigest()==EXPECTED_FULL_REPLAY_SHA256
+    def digest(n):
+        return hashlib.sha256(ast.dump(n,include_attributes=False).encode()).hexdigest()
+    parsed=ast.parse(parent.decode())
+    actual={n.name:digest(n) for n in parsed.body
+        if isinstance(n,ast.FunctionDef) and n.name in EXPECTED_UNCHANGED_ANTECEDENT_FUNCTIONS}
+    assert actual==EXPECTED_UNCHANGED_ANTECEDENT_FUNCTIONS
+    provenance=provenance_audit()
+    result=dict(status='PASS',scope='new analytic warm coupling and exact uniform witness; full occupation certificate is the separate replay.py/receipt.json',
+        full_fiber_closed_q_interval=['29/500','3/50'],full_replay_sha256=EXPECTED_FULL_REPLAY_SHA256,
+        unchanged_antecedent_function_count=len(actual),unchanged_antecedent_functions=actual,
+        inherited_provenance=provenance,new_combined_residual_audit=joint_coupling_audit(),
+        source_read_audit=SOURCE_AUDIT,cpu_seconds_hard_limit=30,
+        elapsed_seconds_display_only=time.monotonic()-started,
+        maximum_resident_set_size_platform_units=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        resource_platform=sys.platform,python_version=sys.version.split()[0],
+        arithmetic='integer/rational outward intervals and exact polynomial identity; no floating mathematical decisions',
+        lower_occupation_claim_below_29_over_500=False,
+        replay_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    print(json.dumps(result,indent=2))
+
+if __name__=='__main__':
+    main()
+```
+

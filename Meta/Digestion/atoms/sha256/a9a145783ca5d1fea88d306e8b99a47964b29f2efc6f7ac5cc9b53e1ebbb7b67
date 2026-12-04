@@ -1,0 +1,4 @@
+### 72.11. Independently checked completed-square supplement
+
+The assigned independent audit above analytically checked the completed-square proof. Its explicit exclusion of a numerical supplement replay is preserved verbatim. Subsequently, the publication editor, independently of the author, read the supplement implementation and ran the sealed `coupling-replay.py` once, in one process with assertions enabled. It exited 0 and matched every one of the 13 non-observational top-level fields and 238 scalar leaves of the supplied supplement receipt. This is a separate verification step, recorded in §72.14; it is not attributed to the assigned auditor and does not rerun or extend the occupation cover.
+

@@ -1,0 +1,4 @@
+### 72.6. Preservation and reproduction instructions
+
+The following artifacts preserve the supplied bytes, including author-stage review statements and historical local paths. Those paths are provenance strings; the full-slab replay reads only itself. Save the Python block as `replay.py` and run `python3.12 -B replay.py > fresh-receipt.json`. Compare all non-observational receipt fields recursively; elapsed time, peak RSS, Python version and platform are observations. Do not replace the sealed receipt with a new run.
+

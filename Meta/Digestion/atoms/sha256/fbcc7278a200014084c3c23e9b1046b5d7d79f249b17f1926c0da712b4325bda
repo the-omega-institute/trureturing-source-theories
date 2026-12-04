@@ -1,0 +1,70 @@
+#### Assigned independent replay receipt
+
+`replay-receipt.json`: 2,201 bytes; SHA-256 `02a95fb91aee8d6f9892bd977e91a6b420fd3bcfa7cd6252bbb606b5d325044a`.
+
+```json
+{
+  "status": "PASS",
+  "exact_replay_runs": 1,
+  "single_process": true,
+  "command": "python3.12 -B -u ../replay.py",
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "replay_sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3",
+  "supplied_receipt_sha256": "7377cf83e0803ca7fe4e95baa2b8880558b687c70a72ba323386037188334bd9",
+  "fresh_full_stdout_sha256": "78bb4a6410407952ee69940858884fb88ef46fbdf7c1381d7107085fba74f4fd",
+  "same_top_level_keys": true,
+  "total_top_level_fields": 54,
+  "excluded_observational_fields": [
+    "elapsed_seconds_display_only",
+    "maximum_resident_set_size_platform_units",
+    "python_version",
+    "resource_platform"
+  ],
+  "compared_nonobservational_fields": 50,
+  "compared_nonobservational_scalar_leaves": 356,
+  "all_nonobservational_fields_equal": true,
+  "canonical_nonobservational_sha256": "f25b2a328daf8dc2405b8de8020016ab31a063e65f4ef9a93315bfa8edd93eb5",
+  "observations": {
+    "supplied": {
+      "elapsed_seconds_display_only": 220.4330317080021,
+      "maximum_resident_set_size_platform_units": 50184192,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    },
+    "fresh": {
+      "elapsed_seconds_display_only": 235.28282374993432,
+      "maximum_resident_set_size_platform_units": 52789248,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    }
+  },
+  "certificate": {
+    "closed_q_interval": [
+      "29/500",
+      "3/50"
+    ],
+    "combined_closed_q_interval": [
+      "29/500",
+      "271/4000"
+    ],
+    "strict_full_fiber_margin": "1/10000000",
+    "accepted_s_cells": 2382,
+    "tested_s_cells": 4757,
+    "accepted_v_tiles": 33018,
+    "tested_v_tiles": 44598,
+    "energy_cells": 54982,
+    "cold_energy_cells": 25209,
+    "max_s_depth": 14,
+    "max_v_depth": 6,
+    "max_energy_depth": 11,
+    "discarded_partial_v_covers": 0,
+    "partition_sha256": "36ea991c893a51c313f68563f3e46d34d0be609e1c46b599c719fd1909762931",
+    "minimum_lower_exact": "27637305910945091/250000000000000000000000",
+    "minimum_cold_q_derivative_exact": "3975077121519907381853/1000000000000000000000000",
+    "exact_total_sv_area": "23/1000",
+    "exact_total_sqv_volume": "23/500000"
+  }
+}
+```
+

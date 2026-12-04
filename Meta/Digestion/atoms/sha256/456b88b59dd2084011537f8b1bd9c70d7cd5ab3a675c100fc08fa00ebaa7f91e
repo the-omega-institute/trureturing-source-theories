@@ -1,0 +1,48 @@
+### 72.14. Independent supplement replay and matching receipt
+
+`coupling-independent-receipt.json`: 1,809 bytes; SHA-256 `f41a479682a3b656d33f4dd325004476b0defe5dfd650dec7a50e3f05ce794dd`.
+
+```json
+{
+  "status": "PASS",
+  "review_role": "publication editor, independent of author; assigned independent audit checked square-completion proof but did not rerun this supplement",
+  "analytic_review": "../independent/audit.txt",
+  "analytic_review_sha256": "6a38c4f512ee6a3ecd071247a65afaf67816bd8547ff493176978a2062f02366",
+  "command": "python3.12 -B ../coupling-replay.py",
+  "exact_supplement_runs": 1,
+  "single_process": true,
+  "exit_code": 0,
+  "source_sha256": "8bb05fdb4de9782d0636d97fb7e0420fff9688bfd2866df6ce836b8d6ad52d89",
+  "full_replay_sha256": "30e74798cd39f942a8fea566a4b5a21e8a47acbaa0ece018ded774b4215b35f3",
+  "supplied_receipt_sha256": "488023218d804e4e126ba56447a0868da187f55e9caacbdba8c8a97619a30cf6",
+  "fresh_full_stdout_sha256": "b9087a31d23b26caad26097fa0895e48549ca73804cd8d535bced920652a2b30",
+  "total_top_level_fields": 17,
+  "excluded_observational_fields": [
+    "elapsed_seconds_display_only",
+    "maximum_resident_set_size_platform_units",
+    "python_version",
+    "resource_platform"
+  ],
+  "compared_nonobservational_fields": 13,
+  "compared_nonobservational_scalar_leaves": 238,
+  "all_nonobservational_fields_equal": true,
+  "canonical_nonobservational_sha256": "d054f306ef0c5997d42ad0d2a7df2c02ad5570a9f5b5efbd6d29a3e05505d89d",
+  "observations": {
+    "supplied": {
+      "elapsed_seconds_display_only": 0.030561915948055685,
+      "maximum_resident_set_size_platform_units": 37486592,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    },
+    "fresh": {
+      "elapsed_seconds_display_only": 0.0303144589997828,
+      "maximum_resident_set_size_platform_units": 36372480,
+      "python_version": "3.12.13",
+      "resource_platform": "darwin"
+    }
+  },
+  "whole_rectangle_gain": "69269/1000000",
+  "no_lower_occupation_certificate": true
+}
+```
+

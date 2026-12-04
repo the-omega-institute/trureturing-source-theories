@@ -1,0 +1,10 @@
+### 72.5. Attribution, provenance and verification limits
+
+The source problem remains Jinsong Wu, *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), cubic exponent $3$, cap $12\log2$, Gibbs odds $8,4096$. Recovery inputs retain their attribution to entropy data processing; Junge–Renner–Sutter–Wilde–Winter, arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2; Sutter–Berta–Tomamichel, arXiv:1604.03023v3, Corollary 4.2. The new combined-residual proof is repository-derived; no literature novelty claim is made.
+
+The author artifacts were supplied from the SSHX research flight `6b1260f45e0ca3adee367531`; the assigned independent Codex CLI audit is flight `6b126625ce2ee747eaf2135b`. The publication editor uses the repository's theory-volume-template instructions and preserves those distinct roles. This is a serial author/reviewer/publication handoff, not a claim of independent model-family consensus. Only actual terminal audit results and actual executions are reported below.
+
+The inherited sector certificates and the 4,071-cell large-$s$ result are dependencies, not newly replayed or independently re-proved here. The manuscript proves this physical two-mode signed-CAR occupation slab, not arbitrary finite signed spins or the full hypercontractivity conjecture.
+
+The separate exploratory target $[.0550,.0600]$ exhausted its 480-second CPU budget with exit 152, produced no JSON receipt and no whole-slab PASS. It is a saved calculation checkpoint, not a theorem, counterexample or mathematical failure. No completed full-occupation assertion below $29/500$ is made.
+

@@ -1,0 +1,24 @@
+### 72.3. Direct residual gain at every warm energy
+
+Retain the antecedent's three finite thermal updates, with $w_0=ku$, $T_0=\sqrt{B_0-w_0}$ and $\delta_0=\sqrt\eta+\sqrt{w_0}+1-T_0$:
+
+$$
+\begin{aligned}
+w_{j+1}&=\min\{w_j,(k-2+2\delta_j^2)u\},\\
+T_{j+1}&=\sqrt{B_0-w_{j+1}},\\
+\delta_{j+1}&=\min\{\delta_j,(\sqrt\eta+\sqrt{w_{j+1}})/T_{j+1}\},\qquad j=0,1,2.
+\end{aligned}
+$$
+
+Use $w=\min(w_3,R_k)$, $T=\sqrt{B_0-w}$, $\delta_2^{\rm tr}=\min\{\delta_3^2,2R_k/(B_0+R_k)\}$, $\beta=T/3-\sqrt w$, and
+
+$$
+\epsilon=\min\left\{\frac{\sqrt u}{\beta-\sqrt\eta},\frac{\sqrt s}{\beta}\right\}.
+$$
+
+Here $\delta_2^{\rm tr}$ denotes a squared trace bound, not the second finite-update iterate. Every use checks $ku\le1/3$, $\beta>\sqrt\eta$, $\epsilon<1/2$ and the positive denominators on the whole tile. Let $Q$ project on the dominant cold coordinate and $P$ on the high spectral pair of $S$. The inherited Sylvester/min–max argument gives $\|P-Q\|_{\rm op}\le\epsilon$, allowing repeated high and zero low eigenvalues. For $\mathcal O_WH=WH(I-W)+(I-W)HW$, the inherited orthogonal-crossing estimate is
+
+$$
+\|\mathcal O_PH\|\ge\sqrt{1-4\epsilon^2}\,\|\mathcal O_QH\|-2\epsilon\,\|(I-\mathcal O_Q)H\|.
+$$
+
