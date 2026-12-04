@@ -1,0 +1,46 @@
+**Proposition 302.1 (A separate exact witness).** The independent Codex CLI construction uses
+
+$$
+A_2=\frac15\begin{pmatrix}0&32&-17\\32&18&47\\-17&47&47\end{pmatrix},\qquad
+B_2=\frac15\begin{pmatrix}0&-32&17\\-32&-129&-47\\17&-47&-456\end{pmatrix}.
+\tag{302.1}
+$$
+
+Both summands have exactly three distinct eigenvalues. Their sum is $C_2=\operatorname{diag}(0,-111/5,-409/5)$ and
+
+$$
+\left\|e^{C_2/2}e^{A_2/2}e^{B_2/2}\right\|_1
+<\frac{501}{1000}<1<\operatorname{Tr}e^{C_2}.
+\tag{302.2}
+$$
+
+Proof. The characteristic polynomials of $5A_2$ and $5B_2$ are
+
+$$
+t^3-65t^2-2676t+104466,\qquad
+t^3+585t^2+55302t-555361.
+\tag{302.3}
+$$
+
+Their exact discriminants are $254081881212$ and $483113443480641$, respectively. They are nonzero, so real symmetry gives three distinct real roots for each matrix. The [independent certificate](../petz-three-level-trace-norm-exact-20261204/independent-certify.py) checks both polynomials and discriminants with rational arithmetic.
+
+For $N=300$, each half matrix has row norm at most $52$, and the same certificate checks
+
+$$
+\delta_2=\frac{2\,52^{301}}{301!}<10^{-99},\qquad
+\frac{52}{302}<\frac12,\qquad
+\sum_{k=0}^{300}\frac{52^k}{k!}+10^{-99}<K=10^{23}.
+\tag{302.4}
+$$
+
+Thus every exact exponential and its polynomial has row norm less than $K$. With $T_2=E_{300}(C_2/2)E_{300}(A_2/2)E_{300}(B_2/2)$, the exact squared-Frobenius comparison is
+
+$$
+12\sum_{i,j}(T_2)_{ij}^2<1.
+\tag{302.5}
+$$
+
+Consequently $\|T_2\|_1\le\sqrt3\|T_2\|_F<1/2$. Telescoping gives row-norm error less than $3K^2\cdot10^{-99}$. For any $3$ by $3$ matrix $D$, $\|D\|_1\le\sqrt3\|D\|_F\le3\|D\|_\infty$. Hence the actual trace norm is less than $1/2+9\cdot10^{-53}<501/1000$. Finally $\operatorname{Tr}e^{C_2}=1+e^{-111/5}+e^{-409/5}>1$. $\square$
+
+This independent algebraic certificate confirms the three-level failure. The explicit physical construction below uses only the first, separate witness (301.1), with its original constants.
+

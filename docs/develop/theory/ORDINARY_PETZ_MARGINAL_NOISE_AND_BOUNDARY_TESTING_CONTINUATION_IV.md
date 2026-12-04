@@ -1216,3 +1216,286 @@ The independent [Pro audit](../petz-chart-free-equal-retained-20261204/oracle-ch
 The equality $P=Q$ is essential to this proof's quantifier: it supplies $\Delta=D(\rho\Vert\sigma)$ and the affine benchmark $\Phi(T)=T$. For unequal retained states the available joint-entropy budget is $\Delta+D(P\Vert Q)$ and the Jensen drift generally returns. The genuinely scalar but unequal-retained problem remains out of scope, as do coherent environments, retained dimension above two and many-copy recovery claims. The preserved [shape-obstruction note](../petz-chart-free-equal-retained-20261204/chart-free-shape-obstruction.txt) concerns a particular unequal-population drift criterion; it is not a disproof of that broader compression problem. This equal-retained class also supplies no score-above-six seed: Pinsker bounds $\|\rho-\sigma\|_1^2/\Delta\le2$ at positive loss.
 
 ## 追加锚（本行以下为增补区）
+
+## 301. A strict three-level trace-norm obstruction
+
+This append separates a matrix obstruction from its physical realization. [Continuation I, Theorem 42.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/f68cd97563f178c3f46e4576a6c7630f73929edd/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#42-the-jensen-defect-in-ordinary-petz-recovery) supplies the Gibbs comparison when at least one of the two Hermitian summands has at most two distinct eigenvalues, in arbitrary finite dimension. Its projection-moment argument is reused as the antecedent, without extending its spectral hypothesis. Here the unrestricted three-level trace-norm comparison fails, and a two-flag construction realizes that failure with actual faithful partial-trace data and retained reference exactly $I_3/3$.
+
+All logarithms are natural, $\|\cdot\|_1$ is the unhalved Schatten trace norm, and $F(S,T)=\|\sqrt S\sqrt T\|_1$ is root fidelity. In polynomial estimates $\|\cdot\|_\infty$ means induced maximum absolute row-sum norm; elsewhere $\|\cdot\|$ is operator norm. All matrices used in the construction are real.
+
+**Theorem 301.1 (An exact integer witness).** Set
+
+$$
+A=\begin{pmatrix}-6&2&2\\2&0&-9\\2&-9&-5\end{pmatrix},\qquad
+B=\operatorname{diag}(16,-16,4),\qquad
+C=A+B=\begin{pmatrix}10&2&2\\2&-16&-9\\2&-9&-1\end{pmatrix}.
+\tag{301.1}
+$$
+
+Then $B$ has three distinct spectral values and
+
+$$
+\left\|e^{C/2}e^{A/2}e^{B/2}\right\|_1
+<22811<31000<\operatorname{Tr}e^C.
+\tag{301.2}
+$$
+
+Proof. Put $E_N(H)=\sum_{k=0}^NH^k/k!$ with $N=160$. The row norm of $C$ is $27$ and those of the three half matrices are at most $14$. For any of these four matrices the exponential remainder has row norm at most
+
+$$
+\delta=\frac{2\,27^{161}}{161!}<10^{-50},
+\qquad \frac{27}{162}<\frac12.
+\tag{301.3}
+$$
+
+The geometric-tail inequality uses the displayed ratio for the terms following degree $161$. Each half-matrix exponential and its Taylor polynomial have row norm at most $e^{14}<3^{14}$. For the rational polynomial product $T=E_{160}(C/2)E_{160}(A/2)E_{160}(B/2)$, telescoping the three factors gives
+
+$$
+\|e^{C/2}e^{A/2}e^{B/2}-T\|_\infty
+\le3\cdot3^{28}\delta<10^{-30}.
+\tag{301.4}
+$$
+
+The unchanged [exact replay](../petz-three-level-trace-norm-exact-20261204/replay.py) computes the rational Taylor recurrence and proves
+
+$$
+\sum_iT_{i1}^2<21499^2,\qquad
+\sum_iT_{i2}^2<(1/2)^2,\qquad
+\sum_iT_{i3}^2<1309^2,\qquad
+\operatorname{Tr}E_{160}(C)>31001.
+\tag{301.5}
+$$
+
+Each actual column differs in Euclidean norm by less than $3\cdot10^{-30}$ from its rational approximation. Decomposition into the three one-column rank-one operators bounds the trace norm by the sum of their Euclidean norms, which is strictly less than $21500+1+1310=22811$. The trace error is at most $3\delta<1$, giving $\operatorname{Tr}e^C>31000$. Every comparison in (301.3)–(301.5) is an integer or rational comparison; floating-point singular values and a signed-trace surrogate are unnecessary. $\square$
+
+## 302. Independent confirmation with diagonal sum and three simple eigenvalues
+
+**Proposition 302.1 (A separate exact witness).** The independent Codex CLI construction uses
+
+$$
+A_2=\frac15\begin{pmatrix}0&32&-17\\32&18&47\\-17&47&47\end{pmatrix},\qquad
+B_2=\frac15\begin{pmatrix}0&-32&17\\-32&-129&-47\\17&-47&-456\end{pmatrix}.
+\tag{302.1}
+$$
+
+Both summands have exactly three distinct eigenvalues. Their sum is $C_2=\operatorname{diag}(0,-111/5,-409/5)$ and
+
+$$
+\left\|e^{C_2/2}e^{A_2/2}e^{B_2/2}\right\|_1
+<\frac{501}{1000}<1<\operatorname{Tr}e^{C_2}.
+\tag{302.2}
+$$
+
+Proof. The characteristic polynomials of $5A_2$ and $5B_2$ are
+
+$$
+t^3-65t^2-2676t+104466,\qquad
+t^3+585t^2+55302t-555361.
+\tag{302.3}
+$$
+
+Their exact discriminants are $254081881212$ and $483113443480641$, respectively. They are nonzero, so real symmetry gives three distinct real roots for each matrix. The [independent certificate](../petz-three-level-trace-norm-exact-20261204/independent-certify.py) checks both polynomials and discriminants with rational arithmetic.
+
+For $N=300$, each half matrix has row norm at most $52$, and the same certificate checks
+
+$$
+\delta_2=\frac{2\,52^{301}}{301!}<10^{-99},\qquad
+\frac{52}{302}<\frac12,\qquad
+\sum_{k=0}^{300}\frac{52^k}{k!}+10^{-99}<K=10^{23}.
+\tag{302.4}
+$$
+
+Thus every exact exponential and its polynomial has row norm less than $K$. With $T_2=E_{300}(C_2/2)E_{300}(A_2/2)E_{300}(B_2/2)$, the exact squared-Frobenius comparison is
+
+$$
+12\sum_{i,j}(T_2)_{ij}^2<1.
+\tag{302.5}
+$$
+
+Consequently $\|T_2\|_1\le\sqrt3\|T_2\|_F<1/2$. Telescoping gives row-norm error less than $3K^2\cdot10^{-99}$. For any $3$ by $3$ matrix $D$, $\|D\|_1\le\sqrt3\|D\|_F\le3\|D\|_\infty$. Hence the actual trace norm is less than $1/2+9\cdot10^{-53}<501/1000$. Finally $\operatorname{Tr}e^{C_2}=1+e^{-111/5}+e^{-409/5}>1$. $\square$
+
+This independent algebraic certificate confirms the three-level failure. The explicit physical construction below uses only the first, separate witness (301.1), with its original constants.
+
+## 303. Homogeneity and complete first-order cancellation
+
+For fixed $B$ from (301.1) and any positive definite $3$ by $3$ matrix $M$, define
+
+$$
+D_B(M)=\left\|e^{(\log M+B)/2}\sqrt M e^{B/2}\right\|_1
+-\operatorname{Tr}e^{\log M+B}.
+\tag{303.1}
+$$
+
+**Lemma 303.1 (The compensating block has no linear defect).** For $c>0$, $D_B(cM)=cD_B(M)$. Moreover $D_B(I)=0$ and $D'_B(I)[H]=0$ for every Hermitian $H$. In particular, for fixed $W=e^A$, $D_B(I-\epsilon W)=O(\epsilon^2)$ as $\epsilon\downarrow0$.
+
+Proof. The scalar logarithm shift and the two square-root scalar factors give homogeneity. Put $U_0=e^{B/2}$ and $X(M)=e^{(\log M+B)/2}\sqrt M U_0$, so $X(I)=e^B>0$. At $I$ the logarithm and square-root derivatives in direction $H$ are $H$ and $H/2$. Duhamel's formula gives
+
+$$
+X'_I[H]=\frac12\int_0^1e^{(1-t)B/2}He^{tB/2}\,dt\,U_0
++\frac12U_0HU_0.
+\tag{303.2}
+$$
+
+Cyclicity shows that the traces of these two terms are each $\operatorname{Tr}(e^BH)/2$. The trace norm is differentiable at the positive definite matrix $e^B$, with derivative $E\mapsto\operatorname{Re}\operatorname{Tr}E$, obtained by differentiating $\operatorname{Tr}\sqrt{X^*X}$. The derivative of $\operatorname{Tr}e^{\log M+B}$ is also $\operatorname{Tr}(e^BH)$. Thus all first-order terms cancel for every Hermitian direction, without a commutation assumption. Positive definite logarithms and roots are analytic, and $X$ remains invertible near $I$, so the trace norm is real analytic there. This proves the stated second-order conclusion. $\square$
+
+## 304. An outward error bound at the explicit parameter
+
+**Lemma 304.1 (A certified compensating-block upper bound).** For $W=e^A$ with $A$ as in (301.1), the explicit parameter $\epsilon=10^{-60}$ satisfies $I-\epsilon W>0$ and
+
+$$
+D_B(I-\epsilon W)\le10^{46}\epsilon^2.
+\tag{304.1}
+$$
+
+Proof. The symmetry and row norm of $A$ give $\|A\|\le16$ and $\|W\|\le e^{16}<10^8$. Let $H=-\epsilon W$ and $h=\|H\|\le10^{-52}$. For Hermitian $H$ with $h\le1/2$, set $L=\log(I+H)$. Spectral calculus gives
+
+$$
+\|L\|\le2h,\qquad \|L-H\|\le h^2,\qquad
+\left\|\sqrt{I+H}-I-H/2\right\|\le h^2,\qquad
+\|\sqrt{I+H}-I\|\le h.
+\tag{304.2}
+$$
+
+For example, the logarithmic tail is at most $h^2/[2(1-h)]\le h^2$; the root bounds follow from its scalar Taylor remainder and $\sqrt{1+x}-1=x/(\sqrt{1+x}+1)$. Duhamel's twice-differentiated integral yields, for Hermitian $K,V$,
+
+$$
+\|e^{K+V}-e^K-D\exp_K[V]\|
+\le\tfrac12e^{\|K\|+\|V\|}\|V\|^2.
+\tag{304.3}
+$$
+
+Here $\|B\|=16$, $e^8<10^4$, $e^9<10^5$ and $e^{17}<10^9$; these coarse bounds and $e^{16}<10^8$ follow already from $e<3$. With $U=e^{(B+L)/2}$ and $U_0=e^{B/2}$, (304.2)–(304.3) imply
+
+$$
+\|U-U_0\|\le10^5h,\qquad
+\|U-U_0-D\exp_{B/2}[H/2]\|\le10^5h^2.
+\tag{304.4}
+$$
+
+The second inequality includes the replacement of $L$ by $H$. Expanding $X=U\sqrt{I+H}\,U_0$ and writing $X_{\rm lin}(H)$ for its first derivative term from (303.2), we obtain
+
+$$
+\|X-e^B\|\le10^{10}h,\qquad
+\|X-e^B-X_{\rm lin}(H)\|\le10^{11}h^2.
+\tag{304.5}
+$$
+
+Indeed $\|U_0\|<10^4$, the root displacement has norm at most $h$, and its remainder at most $h^2$. The remainder products are bounded by $10^9h^2+10^8h^2+10^9h^2<10^{11}h^2$. At the scalar trace level, (304.3) at $B$, together with $|\operatorname{Tr}T|\le3\|T\|$, similarly gives
+
+$$
+\left|\operatorname{Tr}e^{B+L}-\operatorname{Tr}e^B-\operatorname{Tr}(e^BH)\right|
+\le10^{11}h^2.
+\tag{304.6}
+$$
+
+To control the polar optimization, for $X_0>0$ and arbitrary $E$ the unitary variational formula gives
+
+$$
+\|X_0+E\|_1\le\operatorname{Tr}X_0+\operatorname{Re}\operatorname{Tr}E
++\frac{\|E\|_F^2}{2\lambda_{\min}(X_0)}.
+\tag{304.7}
+$$
+
+In fact, for each unitary $V$,
+
+$$
+\operatorname{Tr}X_0-\operatorname{Re}\operatorname{Tr}(V^*X_0)
+=\tfrac12\|(V-I)X_0^{1/2}\|_F^2
+\ge\tfrac12\lambda_{\min}(X_0)\|V-I\|_F^2.
+\tag{304.8}
+$$
+
+Cauchy–Schwarz bounds the remaining linear term by $\|V-I\|_F\|E\|_F$; maximizing the resulting scalar quadratic proves (304.7). For $X_0=e^B$ we have $\lambda_{\min}(X_0)=e^{-16}>10^{-8}$ and, by (304.5), $\|E\|_F\le\sqrt3\,10^{10}h$. The last term in (304.7) is less than $1.5\cdot10^{28}h^2$. Equations (303.2), (304.5) and (304.6) cancel the linear traces exactly. The trace of the product remainder contributes at most $3\cdot10^{11}h^2$ and the scalar remainder at most $10^{11}h^2$. Therefore
+
+$$
+D_B(I+H)\le10^{30}h^2\le10^{46}\epsilon^2.
+\tag{304.9}
+$$
+
+Every constant was rounded outwards, including the inverse smallest-eigenvalue factor. The bound $h<1$ also proves positivity. $\square$
+
+## 305. Faithful real physical qutrit data with exact retained reference
+
+**Theorem 305.1 (Failure of the physical Gibbs–ordinary-Petz fidelity comparison).** Let $E=\mathbb C^2$ be a classical flag, $R=\mathbb C^3$ the retained system, and use exactly the matrices (301.1), $W=e^A$ and $\epsilon=10^{-60}$. Define
+
+$$
+\sigma=\frac13\bigl[\epsilon W\oplus(I-\epsilon W)\bigr],\qquad
+P=\frac{e^B}{\operatorname{Tr}e^B},\qquad
+\rho=\frac{I_E}{2}\otimes P.
+\tag{305.1}
+$$
+
+These are real faithful physical densities, with actual retained states
+
+$$
+Q=\operatorname{Tr}_E\sigma=I_3/3,\qquad
+\operatorname{Tr}_E\rho=P>0.
+\tag{305.2}
+$$
+
+Put $b=\log(3/\operatorname{Tr}e^B)$, $B_{\rm ph}=\log(3P)=B+bI$, and lift retained factors by $I_E$. The genuine ordinary Petz map and its return on the actual $P$ are
+
+$$
+\begin{aligned}
+\mathcal R_{\sigma,\operatorname{Tr}_E}(T)
+&=\sqrt\sigma\,(I_E\otimes Q^{-1/2}TQ^{-1/2})\sqrt\sigma,\\
+Y=\mathcal R_{\sigma,\operatorname{Tr}_E}(P)
+&=\sqrt\sigma\,(I_E\otimes3P)\sqrt\sigma.
+\end{aligned}
+\tag{305.3}
+$$
+
+With the true partition function and normalized Gibbs comparator
+
+$$
+Z=\operatorname{Tr}e^{\log\sigma+I_E\otimes B_{\rm ph}},\qquad
+G=Z^{-1}e^{\log\sigma+I_E\otimes B_{\rm ph}},
+\tag{305.4}
+$$
+
+one has the strict physical inequality $F(G,Y)<\sqrt Z$.
+
+Proof. Lemma 304.1 gives positivity of both reference blocks. Their sum is $I_3/3$, proving exact normalization and marginal, while the displayed product source is faithful with marginal $P$. Since $e^{B_{\rm ph}}=3P$, (305.3) is the ordinary reference Petz formula. Cyclicity gives $\operatorname{Tr}Y=\operatorname{Tr}(Q\,3P)=1$.
+
+The direct-sum norm and trace are additive. Homogeneity, the scalar shifts in the block logarithms and $B_{\rm ph}=B+bI$ yield the exact defect identity
+
+$$
+\begin{aligned}
+&\left\|e^{(\log\sigma+I_E\otimes B_{\rm ph})/2}
+\sqrt\sigma\,(I_E\otimes e^{B_{\rm ph}/2})\right\|_1-Z\\
+&\hspace{12mm}=\frac{e^b}{3}
+\bigl[\epsilon D_B(W)+D_B(I-\epsilon W)\bigr].
+\end{aligned}
+\tag{305.5}
+$$
+
+Theorem 301.1 gives $D_B(W)<-8189$, and Lemma 304.1 proves
+
+$$
+\epsilon D_B(W)+D_B(I-\epsilon W)
+<-8189\cdot10^{-60}+10^{-74}<0.
+\tag{305.6}
+$$
+
+The factor $e^b/3$ is positive. Finally set $X=\sqrt\sigma\,(I_E\otimes e^{B_{\rm ph}/2})$. Then $XX^*=Y$, and polar decomposition and unitary invariance imply
+
+$$
+F(G,Y)=\|\sqrt G\sqrt Y\|_1
+=\|\sqrt G X\|_1
+=Z^{-1/2}\left\|e^{(\log\sigma+I_E\otimes B_{\rm ph})/2}X\right\|_1.
+\tag{305.7}
+$$
+
+Equations (305.5)–(305.6) therefore give $F(G,Y)<\sqrt Z$. This is on the actual partial-trace channel with the actual retained source and reference, rather than an unconstrained positive matrix substituted for $Y$. The physical entropy loss $D(\rho\Vert\sigma)-D(P\Vert Q)$ is finite, since all four states are faithful. $\square$
+
+## 306. Exact inputs, independent review and score boundary
+
+The original research line supplied the unchanged [integer-witness proof](../petz-three-level-trace-norm-exact-20261204/proof.txt), [rational replay](../petz-three-level-trace-norm-exact-20261204/replay.py) and [physical embedding with explicit outward bounds](../petz-three-level-trace-norm-exact-20261204/physical-scalar-qutrit.txt). The algebraic proof's initial physicality disclaimer concerns the isolated matrices; Theorem 305.1 supplies the separately proved physical realization. The existing [Requests #1363 registration](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7415692294) records these precise physical claims and the two-eigenvalue antecedent.
+
+The preserved [independent GPT Pro audit](../petz-three-level-trace-norm-exact-20261204/oracle-audit.txt) checked the rational Taylor bounds, homogeneous two-flag reduction, full first-order cancellation, physical normalization, fidelity conversion and explicit $10^{-60}$ parameter. Its displayed general Petz-map formula in its §3 contains a transcription error: its inverse factors must use the reference marginal $Q$, as in (305.3), rather than $P$. The displayed final return $\sqrt\sigma(I_E\otimes3P)\sqrt\sigma$ is correct. That audit is retained verbatim; this append states and verifies the corrected map explicitly and does not attribute a new review of this editorial correction to the reviewer.
+
+The independent Codex CLI supplied the separate [diagonal-sum proof](../petz-three-level-trace-norm-exact-20261204/independent-proof.txt) and unchanged [certificate](../petz-three-level-trace-norm-exact-20261204/independent-certify.py), including both rational discriminants. The caller reported a successful local replay. The publishing agent reran both unchanged exact certificates in its owned linked source worktree; their [integer-witness output](../petz-three-level-trace-norm-exact-20261204/replay-output.txt) and [independent output](../petz-three-level-trace-norm-exact-20261204/independent-replay-output.txt) are preserved, and the companion [manifest](../petz-three-level-trace-norm-exact-20261204/manifest.json) pins the proof and review bytes. This is repo-derived analytic mathematics and exact rational certification, with the supplied authors' and reviewers' separate attribution. No external publication-priority claim, Lean/kernel verification, frozen coverage or formal acceptance is asserted.
+
+The conclusion refutes the unrestricted matrix supplier and the proposed universal physical Gibbs-versus-ordinary-Petz fidelity sufficient comparison at retained dimension three. It preserves Continuation I Theorem 42.1 under its stated two-eigenvalue hypotheses. The Gibbs comparator need not have retained marginal $P$; the actual source is the separate state $\rho$ in (305.1). This determines neither the sharp ordinary Petz constant $C(3)$ nor a physical score above six: no such score was evaluated here. The unrestricted retained-qubit score problem remains outstanding. A failure of this sufficient comparison alone does not settle an entropy-versus-recovery inequality by another proof.
+
+## 追加锚（本行以下为增补区）

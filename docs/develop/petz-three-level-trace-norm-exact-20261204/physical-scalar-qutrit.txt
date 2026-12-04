@@ -1,0 +1,28 @@
+A physical scalar-qutrit obstruction to the Golden–Thompson fidelity comparison
+
+Use the exact matrices A,B and strict trace-norm witness of proof.txt. Let W=exp(A)>0 and work on E tensor R with E of dimension 2 (a classical flag) and R of dimension 3. Choose small epsilon>0 with epsilon||W||<1 and take the physical reference
+ sigma_epsilon= (1/3) [ epsilon W direct-sum (I-epsilon W) ].
+This is faithful with exact retained marginal Q=Tr_E sigma_epsilon=I/3 and trace one. Fix P=exp(B)/Tr exp(B), a genuine faithful three-valued retained density. For instance rho=I_E/2 tensor P is a faithful source with this marginal. The physical B term is I_E tensor B_ph, where B_ph=log(3P)=B+bI and exp(b)=3/Tr exp(B). Set
+ Z=Tr exp(log sigma_epsilon+I_E tensor B_ph),
+ G=exp(log sigma_epsilon+I_E tensor B_ph)/Z,
+ Y=sqrt(sigma_epsilon)(I_E tensor exp(B_ph))sqrt(sigma_epsilon).
+Y is exactly the ordinary Petz return on the actual P, with trace one.
+
+For a positive 3 by 3 matrix M define the real defect
+ D(M)=||exp((log M+B)/2) sqrt(M) exp(B/2)||_1 - Tr exp(log M+B).
+It is homogeneous in positive scalar multiples of M. Also D(I)=0 and the full first derivative at I vanishes. For a Hermitian H as variation, the derivatives of log and sqrt at I are H and H/2. The derivative of the trace norm at X=e^B>0 in an arbitrary variation X' is Re Tr X': use the trace derivative of sqrt at X*X and cycle X with its inverse. The first product derivative under the trace contributes Tr(e^B H)/2 from the derivative of the exponential, by its Duhamel integral and cyclicity. The derivative of sqrt(M) contributes the other Tr(e^B H)/2. The derivative of Tr exp(log M+B) is Tr(e^B H) by the same Duhamel formula. Therefore the difference is zero. Local real analyticity follows from the positive definite log and square-root maps and from ||X||_1=Tr sqrt(X*X) with X invertible. This proves D(I-epsilon W)=O(epsilon^2) for the fixed W,B.
+
+The physical overlap defect, with the actual sigma and B_ph, is
+ (exp(b)/3) [epsilon D(W)+D(I-epsilon W)],
+since the norm and trace are additive on the two flag blocks and scaling multiplies each defect by the corresponding scalar. In the exact witness D(W)<22811-31000<0, so the physical overlap defect is strictly negative for every sufficiently small epsilon>0. In particular
+ ||exp((log sigma_epsilon+I_E tensor B_ph)/2)
+          sqrt(sigma_epsilon) (I_E tensor exp(B_ph/2))||_1 < Z.
+If X=sqrt(sigma_epsilon)(I_E tensor exp(B_ph/2)), then Y=XX* and the left side divided by sqrt(Z) is exactly the root fidelity F(G,Y), by polar decomposition. Thus F(G,Y)<sqrt(Z) on genuine faithful two-flag qutrit partial-trace data with scalar Q and arbitrary allowed noncommuting joint sigma. The actual Gibbs state need not have marginal P, as in the published use of the comparison. For the displayed physical rho the loss Delta is finite. The reference and source define an ordinary physical channel (the genuine partial trace).
+
+This refutes the candidate sufficient fidelity comparison in the physical scalar-retained qutrit setting. It leaves the sharp Petz score C(3) and the two-dimensional noncommuting problem open. The construction uses the strict trace-norm witness as its only non-perturbative input. A positive scalar reference and a two-valued retained P remain covered by the already published two-eigenvalue comparison.
+
+An explicit positive choice is epsilon=10^(-60). Here are coarse dimension-three operator-norm bounds to certify it. Let H=-epsilon W and h=||H||. Since ||A||<=16, ||W||<=e^16<10^8, so h<=10^(-52). For h<=1/2, the spectral calculus gives ||L||<=2h, ||L-H||<=h^2 for L=log(I+H), and ||sqrt(I+H)-I-H/2||<=h^2. The exponential first-order Taylor remainder in direction V has norm at most e^(||K||+||V||)||V||^2/2 at base K, by the twice-differentiated Duhamel integral. Since ||B||=16, use e^8<10^4, e^9<10^5 and e^17<10^9. With U=exp((B+L)/2) and U_0=exp(B/2) this gives ||U-U_0||<=10^5 h and ||U-U_0-Dexp_(B/2)(H/2)||<=10^5 h^2. The product X=U sqrt(I+H) U_0 satisfies ||X-e^B||<=10^10 h, and its difference from its linear Taylor approximation in H has norm <=10^11 h^2 by expanding the two factors. The scalar trace Tr exp(B+L) differs from its linear approximation by at most 10^11 h^2 by the full-matrix remainder and |Tr Z|<=3||Z||.
+
+For X_0=e^B and any E', the unitary variational formula gives
+ ||X_0+E'||_1 <= Tr X_0 + Re Tr E' + ||E'||_F^2/(2 lambda_min(X_0)).
+Indeed Tr X_0-Re Tr U^*X_0 = ||(U-I)X_0^(1/2)||_F^2/2, so bound the remaining scalar quadratic in ||U-I||_F. Here lambda_min(X_0)=e^(-16)>10^(-8) and ||E'||_F<=sqrt(3) 10^10 h. The linear trace terms cancel exactly as above. Together these estimates give D(I+H)<=10^30 h^2<=10^46 epsilon^2. Since D(W)<-8189 and 10^46 epsilon<10^(-13), the physical overlap deficit is strictly negative for this explicit epsilon. All constants have been rounded outwards.

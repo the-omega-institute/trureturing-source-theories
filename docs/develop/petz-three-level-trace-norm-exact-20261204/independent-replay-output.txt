@@ -1,0 +1,4 @@
+5A characteristic coefficients: (1, -65, -2676, 104466) discriminant: 254081881212
+5B characteristic coefficients: (1, 585, 55302, -555361) discriminant: 483113443480641
+CERTIFIED: ||exp(C/2) exp(A/2) exp(B/2)||_1 < 501/1000 < 1 < Tr exp(C).
+CERTIFIED: Tr exp(C) - the trace norm > 499/1000.

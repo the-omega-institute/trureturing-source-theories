@@ -1,0 +1,6 @@
+## 301. A strict three-level trace-norm obstruction
+
+This append separates a matrix obstruction from its physical realization. [Continuation I, Theorem 42.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/f68cd97563f178c3f46e4576a6c7630f73929edd/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#42-the-jensen-defect-in-ordinary-petz-recovery) supplies the Gibbs comparison when at least one of the two Hermitian summands has at most two distinct eigenvalues, in arbitrary finite dimension. Its projection-moment argument is reused as the antecedent, without extending its spectral hypothesis. Here the unrestricted three-level trace-norm comparison fails, and a two-flag construction realizes that failure with actual faithful partial-trace data and retained reference exactly $I_3/3$.
+
+All logarithms are natural, $\|\cdot\|_1$ is the unhalved Schatten trace norm, and $F(S,T)=\|\sqrt S\sqrt T\|_1$ is root fidelity. In polynomial estimates $\|\cdot\|_\infty$ means induced maximum absolute row-sum norm; elsewhere $\|\cdot\|$ is operator norm. All matrices used in the construction are real.
+

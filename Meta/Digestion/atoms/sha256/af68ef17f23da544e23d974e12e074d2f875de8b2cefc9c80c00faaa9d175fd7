@@ -1,0 +1,74 @@
+**Lemma 304.1 (A certified compensating-block upper bound).** For $W=e^A$ with $A$ as in (301.1), the explicit parameter $\epsilon=10^{-60}$ satisfies $I-\epsilon W>0$ and
+
+$$
+D_B(I-\epsilon W)\le10^{46}\epsilon^2.
+\tag{304.1}
+$$
+
+Proof. The symmetry and row norm of $A$ give $\|A\|\le16$ and $\|W\|\le e^{16}<10^8$. Let $H=-\epsilon W$ and $h=\|H\|\le10^{-52}$. For Hermitian $H$ with $h\le1/2$, set $L=\log(I+H)$. Spectral calculus gives
+
+$$
+\|L\|\le2h,\qquad \|L-H\|\le h^2,\qquad
+\left\|\sqrt{I+H}-I-H/2\right\|\le h^2,\qquad
+\|\sqrt{I+H}-I\|\le h.
+\tag{304.2}
+$$
+
+For example, the logarithmic tail is at most $h^2/[2(1-h)]\le h^2$; the root bounds follow from its scalar Taylor remainder and $\sqrt{1+x}-1=x/(\sqrt{1+x}+1)$. Duhamel's twice-differentiated integral yields, for Hermitian $K,V$,
+
+$$
+\|e^{K+V}-e^K-D\exp_K[V]\|
+\le\tfrac12e^{\|K\|+\|V\|}\|V\|^2.
+\tag{304.3}
+$$
+
+Here $\|B\|=16$, $e^8<10^4$, $e^9<10^5$ and $e^{17}<10^9$; these coarse bounds and $e^{16}<10^8$ follow already from $e<3$. With $U=e^{(B+L)/2}$ and $U_0=e^{B/2}$, (304.2)–(304.3) imply
+
+$$
+\|U-U_0\|\le10^5h,\qquad
+\|U-U_0-D\exp_{B/2}[H/2]\|\le10^5h^2.
+\tag{304.4}
+$$
+
+The second inequality includes the replacement of $L$ by $H$. Expanding $X=U\sqrt{I+H}\,U_0$ and writing $X_{\rm lin}(H)$ for its first derivative term from (303.2), we obtain
+
+$$
+\|X-e^B\|\le10^{10}h,\qquad
+\|X-e^B-X_{\rm lin}(H)\|\le10^{11}h^2.
+\tag{304.5}
+$$
+
+Indeed $\|U_0\|<10^4$, the root displacement has norm at most $h$, and its remainder at most $h^2$. The remainder products are bounded by $10^9h^2+10^8h^2+10^9h^2<10^{11}h^2$. At the scalar trace level, (304.3) at $B$, together with $|\operatorname{Tr}T|\le3\|T\|$, similarly gives
+
+$$
+\left|\operatorname{Tr}e^{B+L}-\operatorname{Tr}e^B-\operatorname{Tr}(e^BH)\right|
+\le10^{11}h^2.
+\tag{304.6}
+$$
+
+To control the polar optimization, for $X_0>0$ and arbitrary $E$ the unitary variational formula gives
+
+$$
+\|X_0+E\|_1\le\operatorname{Tr}X_0+\operatorname{Re}\operatorname{Tr}E
++\frac{\|E\|_F^2}{2\lambda_{\min}(X_0)}.
+\tag{304.7}
+$$
+
+In fact, for each unitary $V$,
+
+$$
+\operatorname{Tr}X_0-\operatorname{Re}\operatorname{Tr}(V^*X_0)
+=\tfrac12\|(V-I)X_0^{1/2}\|_F^2
+\ge\tfrac12\lambda_{\min}(X_0)\|V-I\|_F^2.
+\tag{304.8}
+$$
+
+Cauchy–Schwarz bounds the remaining linear term by $\|V-I\|_F\|E\|_F$; maximizing the resulting scalar quadratic proves (304.7). For $X_0=e^B$ we have $\lambda_{\min}(X_0)=e^{-16}>10^{-8}$ and, by (304.5), $\|E\|_F\le\sqrt3\,10^{10}h$. The last term in (304.7) is less than $1.5\cdot10^{28}h^2$. Equations (303.2), (304.5) and (304.6) cancel the linear traces exactly. The trace of the product remainder contributes at most $3\cdot10^{11}h^2$ and the scalar remainder at most $10^{11}h^2$. Therefore
+
+$$
+D_B(I+H)\le10^{30}h^2\le10^{46}\epsilon^2.
+\tag{304.9}
+$$
+
+Every constant was rounded outwards, including the inverse smallest-eigenvalue factor. The bound $h<1$ also proves positivity. $\square$
+
