@@ -1,0 +1,20 @@
+**Lemma 36.1 (Actual multiplier and support consequence).** On the mean-zero harmonic degrees $\ell\ge1$, the whole-sphere map $h\mapsto a_h$ is the bounded real rotation-equivariant multiplier $A(\ell+\nu)$, where
+
+$$
+\begin{aligned}
+U_s(v,\rho)&=\sum_{j=0}^\infty\frac{(-v\rho^2/4)^j}{j!(s+1)_j},\\
+A(s)&=\frac{\displaystyle\int_0^1\rho^{2s+1}\phi(\rho)
+ U_s(-\kappa,\rho)U_s(\Lambda,\rho)\,d\rho}
+ {U_s(-\kappa,1)U_s(\Lambda,1)}.
+\tag{36.1}
+\end{aligned}
+$$
+
+The degree-zero coefficient of $a_h$ is zero for mean-zero $h$. The function $A$ is meromorphic on $\operatorname{Re}s>-1$ and bounded holomorphic on a sufficiently far right half-plane. If $Bh=0$ on $D\times O$, then both $h$ and $a_h$ are supported in $K$.
+
+*Proof.* A boundary-trace-normalized harmonic of degree $\ell$ has radial factor $\rho^\ell U_{\ell+\nu}(v,\rho)/U_{\ell+\nu}(v,1)$ for the equation $(-\Delta-v)u=0$. In the regular Poisson factor at $\Lambda$, every degree $\ell\ge1$ has this factor because its ground projection vanishes. Angular orthogonality in $a_h$ gives the product of these two radial factors against the actual radial value $\phi(\rho)$ and volume $\rho^{n-1}d\rho$. Since $2\ell+n-1=2s+1$, this is (36.1). No normal derivative or degree multiplicity is introduced into a boundary-trace-normalized Poisson coefficient. Rotations preserve degrees, so mean-zero input gives zero degree zero. The original gap $-\kappa<\Lambda$, and the fact that $\Lambda$ is below every positive-degree Dirichlet eigenvalue, make all physical denominators nonzero. For large $\ell$ the radial quotients are uniformly bounded; the remaining finite set is bounded. This proves whole-sphere $L^2$ boundedness, also already furnished by (35.3).
+
+On compact subsets of $\operatorname{Re}s>-1$ the series and radial integral converge locally normally, so the quotient is meromorphic. For $\operatorname{Re}s\ge S$ large, $|(s+1)_j|\ge(S+1)_j$ gives $U_s(v,\rho)=1+O(S^{-1})$, uniformly in $\rho\in[0,1]$, for each of the two fixed real $v$. Hence the boundary factors stay away from zero and $A$ is bounded holomorphic there. This holds for both admissible signs of $\kappa$.
+
+If $Bh=0$, analyticity of $a_h$ on $A$ upgrades its almost-everywhere vanishing sum to a pointwise identity on the observation product. Fixing each observation variable shows $a_h$ is constant on $D$ and constant on $O$, with opposite constants. Analytic continuation on connected $A$ makes these constants equal, so both are zero and $a_h$ vanishes throughout $A$. The same reasoning works from any fixed nonempty open observation subpatches.
+

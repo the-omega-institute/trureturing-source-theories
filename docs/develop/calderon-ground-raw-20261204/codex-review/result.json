@@ -1,0 +1,145 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "flight_id": "6b12d408091369210949dd05",
+    "attempt": 1,
+    "iteration_answer": "Yes. The first isolated ground resonance closes for every fixed original admissible instance in every dimension n>=3 and every admissible nonzero lambda_0, in the stipulated unrestricted punctured-neighborhood linearized raw-frequency experiment.",
+    "exact_claim": {
+      "admissibility": "lambda_0 != 0 and lambda_1(B_R^n) > max{lambda_0, -4 lambda_0/(n-2), 0}; equivalently -(n-2)lambda_1/4 < lambda_0 < 0 or 0 < lambda_0 < lambda_1.",
+      "geometry": "The original physical ball and the original separated caps D={omega_n>3/4}, O=N={omega_n<-3/4}, K={omega_1>=sqrt(3)/2}; no data-dependent or seed-dependent control geometry.",
+      "parameter_class": "Original real smooth compactly interior-supported mean-zero cap controls with physical H^r norm <= M; upper also holds on the corresponding closed supported Sobolev ball.",
+      "risk": "For each fixed n,R,lambda_0,r,M,sigma with n>=3 and r,M,sigma>0, squared minimax physical L2 risk is comparable to M^2*m^(-2r/(n-1)) as m tends to infinity.",
+      "observations": "Actual physical linearized scalar or separately specified flux readings, with gamma(mu)=4(lambda_0-mu)/(n-2), real physical L2-normalized product factors, and independent absolute N(0,sigma^2) noise.",
+      "frequency_rule": "Any nonresonant real mu in a punctured fixed neighborhood of the first Dirichlet eigenvalue; no minimum gap. The upper selects one common frequency mu_m deterministically for each m.",
+      "lower_quantifiers": "All measurable predictable frequency/probe choices and parameter-independent private randomization; the fixed prior is chosen before the seed.",
+      "uniformity": "Pointwise in each known admissible instance; no assertion uniform in dimension, first frequency, spectral gap, or varying M/sigma."
+    },
+    "verified_claims": [
+      {
+        "id": "physical-normalizations",
+        "status": "verified",
+        "claim": "Original physical gamma, unit-normal/flux conventions, surface and volume measures, radius scaling, and ground-residue sign are retained. Gaussian noise is not redefined as frequency-dependent.",
+        "evidence": [
+          "audit.txt:1. Original experiment and normalization",
+          "audit.txt:2. Residue, boundedness and multiplier",
+          "proof.txt:3,7-10,19",
+          "source-excerpts.txt:S(21.1)-(21.9),T(1.1)-(1.5),T(8.1),T(9.1)-(9.2)"
+        ]
+      },
+      {
+        "id": "pole-and-operator-limit",
+        "status": "verified",
+        "claim": "Zero physical mean forces the whole radial average of E_kappa h to vanish, canceling the double pole exactly; the stated simple residue and operator-norm convergence on supported mean-zero L2 are valid.",
+        "evidence": [
+          "proof.txt:7-10",
+          "dimensions.txt:5",
+          "audit.txt:2. Residue, boundedness and multiplier"
+        ]
+      },
+      {
+        "id": "complex-zonal-sampling",
+        "status": "verified",
+        "claim": "The all-dimensional normalized Gegenbauer continuation is even entire with exponential type theta_*<pi, and the half-plane sampling uniqueness proof is valid. Complex zonal tests are proof devices, not physical probes.",
+        "evidence": [
+          "proof.txt:21-27",
+          "dimensions.txt:7-9",
+          "audit.txt:3. Complex zonal tests and half-plane sampling",
+          "public-identities.txt:DLMF 14.12.1"
+        ]
+      },
+      {
+        "id": "non-evenness-other-dimensions",
+        "status": "verified",
+        "claim": "For n!=6, the imaginary-axis expansion has odd coefficient (n-6)c/(2s)^3 and O(|s|^-4) remainder, proving non-evenness for both admissible signs of kappa.",
+        "evidence": [
+          "dimensions.txt:11-16",
+          "audit.txt:4. Non-evenness outside dimension six"
+        ]
+      },
+      {
+        "id": "exceptional-n6",
+        "status": "verified",
+        "claim": "The Mellin numerator extends to Re s>-3 with removable apparent poles; E_-2(v,rho)=v^2*rho^4*E_2(v,rho)/16 gives H(-2)=Lambda^2*H(2)/16. The original gap ensures H(2)!=0 for either allowed sign. Bessel order reflection yields the nonzero correction -pi*(k/2)^2*Y_2(k), contradicting evenness.",
+        "evidence": [
+          "dimensions.txt:18-29",
+          "source-excerpts.txt:S(21.1),T(9.1)",
+          "audit.txt:5. Exceptional dimension six",
+          "public-identities.txt:DLMF 10.2.3 and 10.5.2"
+        ]
+      },
+      {
+        "id": "matching-estimator",
+        "status": "verified",
+        "claim": "Density of real B-adjoint product functionals and exact two-product compression of marginals permit at most 2p_L normalized raw readings. One sufficiently small common gap controls all finite-coordinate biases and the variance after postprocessing, yielding the polynomial upper rate.",
+        "evidence": [
+          "proof.txt:29-33",
+          "dimensions.txt:3,31",
+          "audit.txt:6. Upper bound with normalized real products"
+        ]
+      },
+      {
+        "id": "adaptive-lower",
+        "status": "verified",
+        "claim": "A pre-seed sphere prior in a fixed disjoint smooth mean-zero bump space gives the Sobolev scaling. An exact adaptive linear oracle dominates every noisy raw strategy and retains expected residual energy R_m^2*(N-m)/N, establishing the lower rate with unrestricted gain.",
+        "evidence": [
+          "proof.txt:35-39",
+          "dimensions.txt:3",
+          "audit.txt:7. Lower bound for all predictable queries and gains"
+        ]
+      }
+    ],
+    "substantive_findings": [],
+    "blocking_issues": [],
+    "nonblocking_clarifications": [
+      "Spell out the original coercive gap and gamma(mu)=4(lambda_0-mu)/(n-2) in the all-dimensional theorem statement.",
+      "State the unrestricted punctured-neighborhood frequency rule explicitly; the result does not replace the old compact-J logarithmic theorem by a polynomial rate within that old fixed menu.",
+      "Keep fixed-instance quantifiers and distinguish the mathematical tangent experiment from uniform nonlinear finite-amplitude observations."
+    ],
+    "limits": [
+      "No quantitative minimum gap mu_m-Lambda is certified.",
+      "No claim for higher resonances or lambda_0=0 is approved.",
+      "No external priority or novelty determination is made."
+    ],
+    "independence": {
+      "carrier": "repo-prior-exposed as declared in task",
+      "judgment_basis": "Independent mathematical derivation from immutable candidate inputs, original mathematical source definitions, and official DLMF identities.",
+      "other_reviews_or_oracle_files_read": false,
+      "other_workers_used": false,
+      "review_links_followed": false
+    },
+    "evidence": {
+      "inputs": [
+        {
+          "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-raw/proof.txt",
+          "sha256": "65cce02741bae9e9034b617275a6c6a73ba0f25b099518807e2d7106ed3643bc"
+        },
+        {
+          "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-raw/dimensions.txt",
+          "sha256": "74e4198797f53eee4c3c9c6a246c4d6b68376dddf1ec8c8fbec787f1a4802db8"
+        }
+      ],
+      "audit": {
+        "path": "/Users/macstudio/.sshx/6b12d408091369210949dd05/attempt-1/audit.txt",
+        "sha256": "cac2654663b963cd13af2ab2826285e8643ff01b6211518d89bb3742c3cc3686"
+      },
+      "original_source_excerpts": "/Users/macstudio/.sshx/6b12d408091369210949dd05/attempt-1/source-excerpts.txt",
+      "special_function_evidence": "/Users/macstudio/.sshx/6b12d408091369210949dd05/attempt-1/public-identities.txt",
+      "official_identity_urls": [
+        "https://dlmf.nist.gov/14.12.E1.tex",
+        "https://dlmf.nist.gov/10.2.E3.tex",
+        "https://dlmf.nist.gov/10.5.E2.tex"
+      ]
+    },
+    "operations": {
+      "writes": "Only private worker-owned artifacts in this attempt directory.",
+      "lean_operations": false,
+      "git_mutations": false,
+      "worktrees_created": false,
+      "repository_modifications": false,
+      "external_writes": false,
+      "cleanup": "No worktree, extracted/downloaded tree, or disposable test carrier was created. Requested private evidence and artifacts are retained; no temporary publication files remain after promotion."
+    }
+  },
+  "log_ref": "/Users/macstudio/.sshx/6b12d408091369210949dd05/attempt-1/audit.txt"
+}

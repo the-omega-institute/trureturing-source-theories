@@ -1,0 +1,46 @@
+**Lemma 35.1 (Ground residue on the whole physical control space).** Let $\phi>0$ be the real $L^2(B)$-unit ground eigenfunction and $\psi=\partial_\nu\phi$ its constant nonzero boundary derivative. There is a bounded map $a:X\to L^2(\Sigma)$, analytic in the observation variable off $K$, such that, for $t=\mu-\Lambda_R$,
+
+$$
+\begin{gathered}
+Bh(x,y)=\psi\,[a_h(x)+a_h(y)],\qquad
+a_h=-\partial_\nu R^Q_{\Lambda_R}[(E_\kappa h)\phi],\\
+\|tT_{\Lambda_R+t}-\gamma(\Lambda_R)B\|_{X\to L^2(D\times O)}\le C|t|.
+\tag{35.1}
+\end{gathered}
+$$
+
+The same holds on any fixed nonempty smaller observation patches. The mean-zero extension has zero angular average on every concentric sphere and the entire double residue vanishes.
+
+*Proof.* With $\mathsf A=-\Delta_D$, $\Pi=\phi\otimes\phi$ and $Q=I-\Pi$, the exact resolvent and Poisson identities are
+
+$$
+(\mathsf A-\mu)^{-1}=-\Pi/t+R^Q_\mu,\qquad
+P_\mu(Z,y)=\phi(Z)\psi(y)/t+P^{\rm reg}_\mu(Z,y),\qquad
+R^Q_\mu=(\mathsf A|_Q-\mu)^{-1}Q.
+\tag{35.2}
+$$
+
+The sign follows from $P_\mu=-\partial_{\nu,y}G_\mu$ and $\Lambda_R-\mu=-t$. The spectral gap bounds $R^Q_\mu:L^2(B)\to L^2(B)$ on the closed disk. The Dirichlet elliptic estimate gives a uniform bound into $H^2(B)\cap H^1_0(B)$. The resolvent identity
+$R^Q_\mu-R^Q_{\Lambda_R}=tR^Q_\mu R^Q_{\Lambda_R}$, with the first factor estimated in that output norm, proves analyticity there and a Lipschitz bound. The normal trace is bounded $H^2(B)\to H^{1/2}(\Sigma)\to L^2(\Sigma)$.
+
+The coercivity gap $\Lambda_R+\kappa>0$ similarly bounds the zero-Dirichlet inverse of $-\Delta+\kappa$ into $H^2$. Its normal trace and Green duality define the bounded transposition extension $E_\kappa:L^2(\Sigma)\to L^2(B)$. For smooth data this is the usual extension, so by density it is the same operator on $X$. Consequently
+
+$$
+a_h(\mu)=-\partial_\nu R^Q_\mu[(E_\kappa h)\phi],\qquad
+\|a_h(\mu)-a_h(\Lambda_R)\|_{L^2(\Sigma)}\le C|t|\|h\|_2.
+\tag{35.3}
+$$
+
+Green's identity identifies this trace with $\int_B(E_\kappa h)\phi P^{\rm reg}_\mu(\cdot,y)$. This identity extends from smooth data by the displayed trace bounds. On every boundary collar disjoint from $K$, $z=E_\kappa h$ has zero boundary trace and is analytic. The equation for $R^Q_\mu[z\phi]$ is $(-\Delta-\mu)v=Q(z\phi)$, with zero trace. Both $z\phi$ and its finite removed projection are analytic on that collar. Analytic Dirichlet boundary regularity therefore proves the claimed observation analyticity of $a_h$ there, with the projected inhomogeneity included.
+
+Full $SO(n)$ averaging commutes with the coercive extension and gives boundary value zero, since $\int h\,dS=0$. Dirichlet uniqueness gives $\mathcal Rz=0$. Radiality of $\phi$ implies $\int_B z\phi^2=0$, exactly as in Proposition 32.1. Expanding (35.2) in the actual kernel now gives
+
+$$
+K_\mu[h](x,y)
+ =t^{-1}\psi[a_h(\mu)(x)+a_h(\mu)(y)]+C_\mu[h](x,y),\qquad
+C_\mu[h]=\int_BzP^{\rm reg}_\mu(\cdot,x)P^{\rm reg}_\mu(\cdot,y).
+\tag{35.4}
+$$
+
+For completeness the physical norm bound on the last term follows directly from the accepted uniform estimates of Lemma 26.1 and Lemma 29.1. Near a measured source $x$, separation gives $|z(Z)|\le C\|h\|_2d(Z)$, $|P^{\rm reg}_\mu(Z,x)|\le Cd(Z)|Z-x|^{-n}$ (a smooth $O(d)$ addition is absorbed), and the other factor is $O(d(Z))$. Their product is bounded by $C\|h\|_2d(Z)^3/|Z-x|^n$. Its local volume integral is bounded by a constant times $\int_0^\epsilon \rho^2d\rho$ in every dimension. The same holds near $y$; off these collars the volume $L^2$ bound for $z$ suffices. The disk constants are uniform by the reduced resolvent estimate in #410, so $\|C_\mu\|_{X\to L^2(D\times O)}\le C$. Equations (35.3)–(35.4) and analyticity of the nonzero physical multiplier give (35.1). Smooth interior mean-zero cap functions are $L^2$ dense in $X$ (approximate inside the cap and subtract the mean times one fixed interior unit-integral bump), so all identities extend to that space. This supplies the physical operator-norm premise explicitly, without separately observing or adding noise to Laurent terms.
+

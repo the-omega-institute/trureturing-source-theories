@@ -1414,3 +1414,376 @@ The [three byte-preserved proof inputs and their hashes](../calderon-isolated-re
 This is repo-derived mathematical prose using the pinned original physical model, analytic elliptic inputs, Cauchy transfer, bump spaces and conditional likelihood argument. It claims no new Lean or kernel certification and no literature-priority determination. The original exact-volume constructions remain direction-dependent tangents. Unknown frequency, uniformity across eigenspaces or changing geometry, unknown-budget adaptation, dimension two, vanishing physical multiplier, finite-amplitude nonlinear stability and nonlinear likelihoods are outside the claims. All preceding manuscript bytes and atom identities are retained; this append supplies the newly quantified resonance statements without changing the historical fixed-frequency scope of §§18–24.
 
 ## 追加锚（本行以下为增补区）
+
+## 34. Ground resonance with unrestricted raw frequency choices
+
+This append closes the ground-only, gap-free raw statistical question left open after §32. It uses the same physical tangent response, caps, surface measures and absolute Gaussian noise; the allowed frequency menu is now the whole punctured neighborhood of the first Dirichlet eigenvalue. The isolated-eigenvalue regular-resolvent and row estimates used below are pinned to [Theory #410, §§25–29](https://github.com/the-omega-institute/trureturing-source-theories/blob/9993323060de3dbe5dee8d78166f345db69366f9/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#25-one-isolated-eigenvalue-in-the-original-physical-experiment). No assertion about general higher resonances is made here.
+
+Put $d=n-1$, $B=B_R^n$, $\Sigma=\partial B$, and fix precisely the original admissible instance
+
+$$
+\begin{gathered}
+n\ge3,\quad R>0,\quad \lambda_0\ne0,\quad
+\Lambda_R=\lambda_1(B)>\max\{\lambda_0,-4\lambda_0/(n-2),0\},\qquad
+\kappa=4\lambda_0/(n-2),\\
+D=\{R\omega:\omega_n>3/4\},\quad
+O=N=\{R\omega:\omega_n<-3/4\},\quad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\quad A=\Sigma\setminus K.
+\tag{34.1}
+\end{gathered}
+$$
+
+Thus either $-(n-2)\Lambda_R/4<\lambda_0<0$ or $0<\lambda_0<\Lambda_R$. The control cap is fixed and proper; $A$ is connected. Let $X$ be the closed real subspace of physical $L^2(\Sigma,dS)$ consisting of functions supported in $K$ with integral zero. The physical spectral norm and original smooth truth class are
+
+$$
+\|h\|_r^2=\sum_{\ell,j}[1+\ell(\ell+n-2)/R^2]^r
+             |\langle h,Y^R_{\ell j}\rangle_{L^2(dS)}|^2,
+\qquad
+\mathcal H_r(M)=\{h\in C_c^\infty(K^\circ;\mathbb R):\int_\Sigma h\,dS=0,\ \|h\|_r\le M\},
+\tag{34.2}
+$$
+
+where the $Y^R_{\ell j}$ form a real physical orthonormal harmonic basis. The upper will also hold on $X\cap\{\|h\|_r\le M\}$.
+
+Choose a fixed $t_0>0$ so the closed frequency disk about $\Lambda_R$ contains no other Dirichlet eigenvalue and no $\lambda_0$. At query $i$ the experiment permits any real $0<|\mu_i-\Lambda_R|<t_0$ and any real factors $f_i,g_i$ supported respectively in $D,O$, each with physical $L^2$ norm at most one. Unit normalization is possible for every nonzero factor. Its actual return is
+
+$$
+\begin{aligned}
+Y_i&=\langle T_{\mu_i}h,f_i\otimes g_i\rangle_{L^2(D\times O,dS\,dS)}+\sigma\xi_i,
+ &\xi_i&\stackrel{\rm iid}{\sim}N(0,1),\\
+T_\mu h&=\gamma(\mu)K_\mu[h],\qquad \gamma(\mu)=\frac4{n-2}(\lambda_0-\mu),
+ &K_\mu[h](x,y)&=\int_B(E_\kappa h)(Z)P_\mu(Z,x)P_\mu(Z,y)\,dZ.
+\tag{34.3}
+\end{aligned}
+$$
+
+Here $E_\kappa h$ solves $(-\Delta+\kappa)z=0$, $z|_\Sigma=h$, and $P_\mu$ is boundary-trace-normalized relative to physical $dS$. This is the scalar outward unit-normal tangent experiment, or separately the flux-density experiment under its original convention: at the zero patch scale both measured conformal traces are one, and their derivatives give (34.3). The massive Green identity and original conformal factors in §§1,9 are retained. No frequency-dependent noise normalization is imposed. Frequencies and factors may be measurable functions of past readings and of a parameter-independent private seed.
+
+**Theorem 34.1 (Sharp raw ground-resonance minimax risk).** For every fixed instance (34.1) and fixed $r,M,\sigma>0$, there are $c,C,m_0>0$ such that for $m\ge m_0$,
+
+$$
+cM^2m^{-2r/(n-1)}\ \le\
+\inf_{\mathcal A_m,\widehat h}\ \sup_{h\in\mathcal H_r(M)}
+   \mathbb E_h\|\widehat h-h\|_{L^2(dS)}^2
+\ \le\ CM^2m^{-2r/(n-1)}.
+\tag{34.4}
+$$
+
+The infimum allows every predictable strategy in (34.3), including private randomization. The upper uses a deterministic design, one common permissible frequency $\mu_m$ for all its readings, and at most two normalized real product probes per recovered harmonic coefficient. All constants and $\mu_m$ may depend on the known fixed instance and budgets. There is no assertion uniform in varying dimension, spectral gap, geometry or $M/\sigma$. Sections 35–42 prove the theorem. No raw query at $\mu=\Lambda_R$ is defined.
+
+The radius reduction used only in the injectivity proof is harmless but has definite physical factors. Under $Z=R\zeta$, set $\bar\mu=R^2\mu$, $\bar\kappa=R^2\kappa$, $\bar\lambda_0=R^2\lambda_0$ and $\bar h(\omega)=R^{d/2}h(R\omega)$, with the same unitary boundary transform for $f,g$. Then
+
+$$
+P^R_\mu(R\zeta,R\omega)=R^{1-n}P^1_{\bar\mu}(\zeta,\omega),\qquad
+\langle T^R_\mu h,f\otimes g\rangle
+ =R^{-(n+1)/2}\langle T^1_{\bar\mu}\bar h,\bar f\otimes\bar g\rangle.
+\tag{34.5}
+$$
+
+The loss is unchanged by the unitary map and the Sobolev norms are equivalent for fixed $R$. If readings are expressed in unit-ball coordinates, their variance changes only by the fixed radius factor $R^{n+1}$. In the statistical proof below all queries and noise remain physical as in (34.3).
+
+## 35. Physical simple residue and its operator-norm limit
+
+**Lemma 35.1 (Ground residue on the whole physical control space).** Let $\phi>0$ be the real $L^2(B)$-unit ground eigenfunction and $\psi=\partial_\nu\phi$ its constant nonzero boundary derivative. There is a bounded map $a:X\to L^2(\Sigma)$, analytic in the observation variable off $K$, such that, for $t=\mu-\Lambda_R$,
+
+$$
+\begin{gathered}
+Bh(x,y)=\psi\,[a_h(x)+a_h(y)],\qquad
+a_h=-\partial_\nu R^Q_{\Lambda_R}[(E_\kappa h)\phi],\\
+\|tT_{\Lambda_R+t}-\gamma(\Lambda_R)B\|_{X\to L^2(D\times O)}\le C|t|.
+\tag{35.1}
+\end{gathered}
+$$
+
+The same holds on any fixed nonempty smaller observation patches. The mean-zero extension has zero angular average on every concentric sphere and the entire double residue vanishes.
+
+*Proof.* With $\mathsf A=-\Delta_D$, $\Pi=\phi\otimes\phi$ and $Q=I-\Pi$, the exact resolvent and Poisson identities are
+
+$$
+(\mathsf A-\mu)^{-1}=-\Pi/t+R^Q_\mu,\qquad
+P_\mu(Z,y)=\phi(Z)\psi(y)/t+P^{\rm reg}_\mu(Z,y),\qquad
+R^Q_\mu=(\mathsf A|_Q-\mu)^{-1}Q.
+\tag{35.2}
+$$
+
+The sign follows from $P_\mu=-\partial_{\nu,y}G_\mu$ and $\Lambda_R-\mu=-t$. The spectral gap bounds $R^Q_\mu:L^2(B)\to L^2(B)$ on the closed disk. The Dirichlet elliptic estimate gives a uniform bound into $H^2(B)\cap H^1_0(B)$. The resolvent identity
+$R^Q_\mu-R^Q_{\Lambda_R}=tR^Q_\mu R^Q_{\Lambda_R}$, with the first factor estimated in that output norm, proves analyticity there and a Lipschitz bound. The normal trace is bounded $H^2(B)\to H^{1/2}(\Sigma)\to L^2(\Sigma)$.
+
+The coercivity gap $\Lambda_R+\kappa>0$ similarly bounds the zero-Dirichlet inverse of $-\Delta+\kappa$ into $H^2$. Its normal trace and Green duality define the bounded transposition extension $E_\kappa:L^2(\Sigma)\to L^2(B)$. For smooth data this is the usual extension, so by density it is the same operator on $X$. Consequently
+
+$$
+a_h(\mu)=-\partial_\nu R^Q_\mu[(E_\kappa h)\phi],\qquad
+\|a_h(\mu)-a_h(\Lambda_R)\|_{L^2(\Sigma)}\le C|t|\|h\|_2.
+\tag{35.3}
+$$
+
+Green's identity identifies this trace with $\int_B(E_\kappa h)\phi P^{\rm reg}_\mu(\cdot,y)$. This identity extends from smooth data by the displayed trace bounds. On every boundary collar disjoint from $K$, $z=E_\kappa h$ has zero boundary trace and is analytic. The equation for $R^Q_\mu[z\phi]$ is $(-\Delta-\mu)v=Q(z\phi)$, with zero trace. Both $z\phi$ and its finite removed projection are analytic on that collar. Analytic Dirichlet boundary regularity therefore proves the claimed observation analyticity of $a_h$ there, with the projected inhomogeneity included.
+
+Full $SO(n)$ averaging commutes with the coercive extension and gives boundary value zero, since $\int h\,dS=0$. Dirichlet uniqueness gives $\mathcal Rz=0$. Radiality of $\phi$ implies $\int_B z\phi^2=0$, exactly as in Proposition 32.1. Expanding (35.2) in the actual kernel now gives
+
+$$
+K_\mu[h](x,y)
+ =t^{-1}\psi[a_h(\mu)(x)+a_h(\mu)(y)]+C_\mu[h](x,y),\qquad
+C_\mu[h]=\int_BzP^{\rm reg}_\mu(\cdot,x)P^{\rm reg}_\mu(\cdot,y).
+\tag{35.4}
+$$
+
+For completeness the physical norm bound on the last term follows directly from the accepted uniform estimates of Lemma 26.1 and Lemma 29.1. Near a measured source $x$, separation gives $|z(Z)|\le C\|h\|_2d(Z)$, $|P^{\rm reg}_\mu(Z,x)|\le Cd(Z)|Z-x|^{-n}$ (a smooth $O(d)$ addition is absorbed), and the other factor is $O(d(Z))$. Their product is bounded by $C\|h\|_2d(Z)^3/|Z-x|^n$. Its local volume integral is bounded by a constant times $\int_0^\epsilon \rho^2d\rho$ in every dimension. The same holds near $y$; off these collars the volume $L^2$ bound for $z$ suffices. The disk constants are uniform by the reduced resolvent estimate in #410, so $\|C_\mu\|_{X\to L^2(D\times O)}\le C$. Equations (35.3)–(35.4) and analyticity of the nonzero physical multiplier give (35.1). Smooth interior mean-zero cap functions are $L^2$ dense in $X$ (approximate inside the cap and subtract the mean times one fixed interior unit-integral bump), so all identities extend to that space. This supplies the physical operator-norm premise explicitly, without separately observing or adding noise to Laurent terms.
+
+## 36. The radial multiplier and supported-output reduction
+
+For the injectivity proof only, use the unit ball and omit bars from (34.5). Write $\nu=(n-2)/2$, $\Lambda=j_{\nu,1}^2$, and $c=-\phi'(1)>0$.
+
+**Lemma 36.1 (Actual multiplier and support consequence).** On the mean-zero harmonic degrees $\ell\ge1$, the whole-sphere map $h\mapsto a_h$ is the bounded real rotation-equivariant multiplier $A(\ell+\nu)$, where
+
+$$
+\begin{aligned}
+U_s(v,\rho)&=\sum_{j=0}^\infty\frac{(-v\rho^2/4)^j}{j!(s+1)_j},\\
+A(s)&=\frac{\displaystyle\int_0^1\rho^{2s+1}\phi(\rho)
+ U_s(-\kappa,\rho)U_s(\Lambda,\rho)\,d\rho}
+ {U_s(-\kappa,1)U_s(\Lambda,1)}.
+\tag{36.1}
+\end{aligned}
+$$
+
+The degree-zero coefficient of $a_h$ is zero for mean-zero $h$. The function $A$ is meromorphic on $\operatorname{Re}s>-1$ and bounded holomorphic on a sufficiently far right half-plane. If $Bh=0$ on $D\times O$, then both $h$ and $a_h$ are supported in $K$.
+
+*Proof.* A boundary-trace-normalized harmonic of degree $\ell$ has radial factor $\rho^\ell U_{\ell+\nu}(v,\rho)/U_{\ell+\nu}(v,1)$ for the equation $(-\Delta-v)u=0$. In the regular Poisson factor at $\Lambda$, every degree $\ell\ge1$ has this factor because its ground projection vanishes. Angular orthogonality in $a_h$ gives the product of these two radial factors against the actual radial value $\phi(\rho)$ and volume $\rho^{n-1}d\rho$. Since $2\ell+n-1=2s+1$, this is (36.1). No normal derivative or degree multiplicity is introduced into a boundary-trace-normalized Poisson coefficient. Rotations preserve degrees, so mean-zero input gives zero degree zero. The original gap $-\kappa<\Lambda$, and the fact that $\Lambda$ is below every positive-degree Dirichlet eigenvalue, make all physical denominators nonzero. For large $\ell$ the radial quotients are uniformly bounded; the remaining finite set is bounded. This proves whole-sphere $L^2$ boundedness, also already furnished by (35.3).
+
+On compact subsets of $\operatorname{Re}s>-1$ the series and radial integral converge locally normally, so the quotient is meromorphic. For $\operatorname{Re}s\ge S$ large, $|(s+1)_j|\ge(S+1)_j$ gives $U_s(v,\rho)=1+O(S^{-1})$, uniformly in $\rho\in[0,1]$, for each of the two fixed real $v$. Hence the boundary factors stay away from zero and $A$ is bounded holomorphic there. This holds for both admissible signs of $\kappa$.
+
+If $Bh=0$, analyticity of $a_h$ on $A$ upgrades its almost-everywhere vanishing sum to a pointwise identity on the observation product. Fixing each observation variable shows $a_h$ is constant on $D$ and constant on $O$, with opposite constants. Analytic continuation on connected $A$ makes these constants equal, so both are zero and $a_h$ vanishes throughout $A$. The same reasoning works from any fixed nonempty open observation subpatches.
+
+## 37. Complex zonal sampling with type strictly below pi
+
+**Lemma 37.1 (Support forces even spectral interpolation).** Suppose $h\in X$ and $a_h$ are supported in the original proper cap. For every axis $e$ in a fixed open neighborhood of the cap center, define $H_e,G_e$ by integrating $h,a_h$ respectively against the normalized complex zonal function $Z_s(\arccos(e\cdot\omega))$ with actual sphere measure. Then these transforms are even entire of exponential type at most $\theta_*<\pi$, and
+
+$$
+G_e(s)=A(s)H_e(s)\quad(\operatorname{Re}s>-1)
+\tag{37.1}
+$$
+
+as a meromorphic identity. In particular, if $A(s)-A(-s)$ is not the zero meromorphic function on $-1<\operatorname{Re}s<1$, then $h=0$.
+
+*Proof.* The original cap lies in a cap of radius $\theta_*<\pi$ about every $e$ in a small open neighborhood of its center. This auxiliary variation moves no experimental patch. For $\nu=(n-2)/2>0$, set
+
+$$
+Z_s(\theta)=\frac{2^\nu\Gamma(\nu+1/2)}{\sqrt\pi\Gamma(\nu)}
+(\sin\theta)^{1-2\nu}\int_0^\theta
+ (\cos u-\cos\theta)^{\nu-1}\cos(su)\,du.
+\tag{37.2}
+$$
+
+This is DLMF [14.12.1](https://dlmf.nist.gov/14.12.E1), with Ferrers degree $s-1/2$ and order $1/2-\nu$, multiplied by the appropriate power of $\sin\theta$ and normalized at zero. Directly, $Z_s(0)=1$ and it solves
+$Z_s''+(n-2)\cot\theta\,Z_s'+(s^2-\nu^2)Z_s=0$.
+Thus at $s=\ell+\nu$ it is $C_\ell^\nu(\cos\theta)/C_\ell^\nu(1)$. On $0\le\theta\le\theta_*$, $\cos u-\cos\theta$ is comparable to $\theta^2-u^2$; the kernel exponent $\nu-1>-1$ is integrable. The integral mass scales as $\theta^{2\nu-1}$ near zero, canceled by the displayed prefactor, and is uniformly bounded on this fixed interval. It follows that
+
+$$
+|H_e(s)|+|G_e(s)|\le C_e e^{\theta_*|\operatorname{Im}s|},\qquad
+H_e(-s)=H_e(s),\quad G_e(-s)=G_e(s).
+\tag{37.3}
+$$
+
+Normal convergence proves entire dependence. The addition formula gives at every real harmonic sample
+$H_e(\ell+\nu)=|S^{n-1}|(\Pi_\ell h)(e)/\dim\mathcal Y_\ell$, and the same nonzero factor for $G_e$. Lemma 36.1 therefore gives $G_e(\ell+\nu)=A(\ell+\nu)H_e(\ell+\nu)$ for $\ell\ge1$.
+
+Here are the sampling details. Choose $s_* =\ell_*+\nu$ far enough right that $A$ is bounded holomorphic on a neighborhood of $s_*+\{\operatorname{Re}z\ge0\}$. Then $F(z)=G_e(s_*+z)-A(s_*+z)H_e(s_*+z)$ is holomorphic there, vanishes at every nonnegative integer, and is bounded by $Ce^{\theta_*|\operatorname{Im}z|}$. The quotient $q(z)=F(z)/\sin\pi z$ has removable singularities at all integers in $\operatorname{Re}z>1/2$. It is bounded there: outside uniform small disks about the integers this follows from the sine bound, and on the disks from the maximum principle. On its boundary line,
+
+$$
+|q(1/2+iy)|\le Ce^{-(\pi-\theta_*)|y|}.
+\tag{37.4}
+$$
+
+A nonzero bounded holomorphic function on a half-plane has finite integral of the negative part of its boundary logarithm with harmonic-measure weight comparable to $(1+y^2)^{-1}$. To see this, conformally send a nonzero interior point to the center of the disk, divide the function by an upper bound, apply Jensen's inequality to its negative logarithm on circles, and use Fatou's lemma for the boundary values. Here the function extends across the boundary line, so its boundary values cause no ambiguity. Equation (37.4) would make that integral infinite, since $\pi-\theta_*>0$. Thus $q=0$, and $F=0$. Meromorphic continuation proves (37.1).
+
+On the common strip, evenness now gives $(A(s)-A(-s))H_e(s)=0$. If the meromorphic difference is nonzero, $H_e$ vanishes on an open set and hence identically. This argument does not divide by its degree-zero value, which is already zero. For each $\ell$, the addition formula then makes the analytic harmonic $\Pi_\ell h$ vanish on the open set of axes, hence everywhere on the connected sphere. Harmonic completeness gives $h=0$. The complex zonal functions are only proof devices; no complex physical probe has been introduced.
+
+## 38. Non-evenness of the residue multiplier outside dimension six
+
+**Lemma 38.1 (Odd boundary coefficient).** If $n\ne6$, then $A$ is not even on the common strip in Lemma 37.1, for either original admissible sign of $\kappa$.
+
+*Proof.* Put $x=-\log\rho$. For imaginary $s=iu$ of large modulus define
+
+$$
+F_s(x)=e^{-2x}\phi(e^{-x})
+\frac{U_s(-\kappa,e^{-x})U_s(\Lambda,e^{-x})}
+     {U_s(-\kappa,1)U_s(\Lambda,1)},\qquad
+A(s)=\int_0^\infty e^{-2sx}F_s(x)\,dx.
+\tag{38.1}
+$$
+
+The inequality $|(s+1)_j|\ge|s|^j$ bounds the series and each fixed $x$ derivative. Uniformly on $x\ge0$, $U_s(v,e^{-x})=1+O(|s|^{-1})$ and its positive derivatives through order four are $O(|s|^{-1})$. The boundary denominators are nonzero for these $s$. The function $F_s$ and its first four derivatives are uniformly integrable and tend to zero at infinity, using the factor $e^{-2x}$ and the smooth radial ground state. The normalized $U$ product equals one at $x=0$ and its first derivative is $O(|s|^{-1})$.
+
+The radial equation and $\phi(1)=0$, $\phi'(1)=-c$ give $\phi''(1)=(n-1)c$. Thus
+
+$$
+F_s(0)=0,\qquad F_s'(0)=c,\qquad
+F_s''(0)=(n-6)c+O(|s|^{-1}).
+\tag{38.2}
+$$
+
+Indeed the second derivative of $\phi(e^{-x})$ at zero is $(n-2)c$, and $e^{-2x}$ contributes $-4c$. Four integrations by parts, justified by the uniform integrable derivatives, give
+
+$$
+A(s)=\frac{c}{(2s)^2}+\frac{(n-6)c}{(2s)^3}+O(|s|^{-4}),
+\qquad s=\pm iu,\quad |u|\longrightarrow\infty.
+\tag{38.3}
+$$
+
+The bounded third boundary derivative and the fourth-derivative integral are both included in the last remainder. The leading even term cancels in $A(iu)-A(-iu)$; its cubic term is nonzero for $n\ne6$. These points lie in the common meromorphic strip, proving the claim without any assumption on low-order eigenvalue poles.
+
+## 39. Exceptional dimension six by exact order reflection
+
+**Lemma 39.1 (Non-evenness in dimension six).** For $n=6$ the same non-evenness conclusion holds for every original admissible nonzero $\kappa$.
+
+*Proof.* Now $\nu=2$, $\Lambda=j_{2,1}^2$. Remove the artificial order poles by setting
+
+$$
+\begin{gathered}
+E_s(v,\rho)=\sum_{j=0}^\infty\frac{(-v\rho^2/4)^j}{j!\Gamma(s+j+1)},\qquad
+D_v(s)=E_s(v,1),\\
+W(s)=\int_0^1\rho^{2s+1}\phi(\rho)E_s(-\kappa,\rho)E_s(\Lambda,\rho)\,d\rho,
+\qquad H(s)=W(s)/D_{-\kappa}(s),\qquad A(s)=H(s)/D_\Lambda(s).
+\tag{39.1}
+\end{gathered}
+$$
+
+For $\operatorname{Re}s>-1$ this equals (36.1), since $E_s=U_s/\Gamma(s+1)$. The series is entire in $s,\rho^2$ by local normal convergence. Near $\rho=0$ write its numerator integrand without the Mellin power as
+$\phi(\rho)E_s(-\kappa,\rho)E_s(\Lambda,\rho)=w_0(s)+w_1(s)\rho^2+O(\rho^4)$.
+Subtract the first two terms in the integral and add $w_0(s)/(2s+2)+w_1(s)/(2s+4)$. The remainder integral is holomorphic on $\operatorname{Re}s>-3$. At $s=-1$, $w_0$ has a zero of order at least two from the two factors $1/\Gamma(s+1)$. At $s=-2$, every term of $w_1$ contains two reciprocal-Gamma zeros (from indices zero and one), so it too vanishes to order at least two. Hence both apparent Mellin poles are removable and $W$ is holomorphic on that larger half-plane. At $s=-2$ both added rational terms have value zero, as do the subtracted coefficients, so $W(-2)$ equals the ordinary convergent integral of the full integrand evaluated at $-2$.
+
+Reindexing the entire series gives
+
+$$
+E_{-2}(v,\rho)=\frac{v^2\rho^4}{16}E_2(v,\rho),\quad
+W(-2)=\frac{\kappa^2\Lambda^2}{256}W(2),\quad
+D_{-\kappa}(-2)=\frac{\kappa^2}{16}D_{-\kappa}(2).
+\tag{39.2}
+$$
+
+The original coercive gap $-\kappa<\Lambda$ makes $E_2(-\kappa,\rho)>0$ up to the boundary: for $-\kappa>0$ its first Bessel zero occurs beyond this radius, and for $-\kappa<0$ positivity follows from its positive series. Also $E_2(\Lambda,\rho)>0$ in the interior. Since $\phi>0$, $W(2)>0$ and $D_{-\kappa}(2)>0$. Nonzero $\kappa$ makes $D_{-\kappa}(-2)\ne0$. Consequently $H$ is holomorphic near $\pm2$ with
+
+$$
+H(2)\ne0,\qquad H(-2)=\frac{\Lambda^2}{16}H(2).
+\tag{39.3}
+$$
+
+If $A$ were even on the initial common strip, its meromorphic extension would be even on $|\operatorname{Re}s|<3$. Cross multiplication gives $H(s)D_\Lambda(-s)=H(-s)D_\Lambda(s)$. Both $D_\Lambda(2)$ and $D_\Lambda(-2)$ vanish. Differentiating at $2$ and using (39.3) therefore requires
+
+$$
+-D_\Lambda'(-2)=\frac{\Lambda^2}{16}D_\Lambda'(2),
+\tag{39.4}
+$$
+
+where primes denote differentiation in the order $s$. No simplicity in the order variable has been assumed. Put $k=\sqrt\Lambda=j_{2,1}$. The series for $J_s$ gives $D_\Lambda(s)=(2/k)^sJ_s(k)$, and DLMF [10.2.3](https://dlmf.nist.gov/10.2.E3) gives $J_{-s}(k)=\cos(\pi s)J_s(k)-\sin(\pi s)Y_s(k)$. Differentiation at $s=2$, using $J_2(k)=0$, yields instead
+
+$$
+-D_\Lambda'(-2)=\frac{\Lambda^2}{16}D_\Lambda'(2)
+                  -\pi(k/2)^2Y_2(k).
+\tag{39.5}
+$$
+
+The last term is nonzero: DLMF [10.5.2](https://dlmf.nist.gov/10.5.E2) gives the Bessel Wronskian $J_3(k)Y_2(k)-J_2(k)Y_3(k)=2/(\pi k)\ne0$. This contradicts (39.4). The proof covers negative $\kappa$ under exactly the original gap, and uses $\kappa\ne0$ at the precise division in (39.2).
+
+**Theorem 39.2 (Injectivity of the physical ground simple residue).** For every instance (34.1), $B:X\to L^2(D\times O)$ in (35.1) is injective, as is its restriction to any fixed nonempty open observation subpatches.
+
+*Proof.* Lemma 36.1 makes both $h$ and $a_h$ supported in $K$ when $Bh=0$. Lemma 38.1 or Lemma 39.1 supplies non-evenness, and Lemma 37.1 gives $h=0$. The physical radius is restored by (34.5). This proves injectivity of the limiting residue; injectivity of every raw fixed-frequency operator is not needed for the next argument.
+
+## 40. Exact two-product compression of residue functionals
+
+**Lemma 40.1 (Two actual normalized readings per approximate coordinate).** The span of the real functionals $h\mapsto\langle Bh,f\otimes g\rangle$ is dense in $X$ after Riesz representation. Every element of that span can be represented at the residue level by a linear combination of at most two real normalized product tests, with finite known reconstruction coefficients.
+
+*Proof.* Products of real $L^2$ factors span a dense subspace of the real product $L^2$ space. If $h\in X$ annihilates all their adjoint functionals, $Bh=0$, so Theorem 39.2 gives $h=0$. Orthogonal complementation proves density.
+
+For a finite sum of product kernels $F$, write its two marginals as $f(x)=\int_OF(x,y)dS_y$, $g(y)=\int_DF(x,y)dS_x$, and $q=\int_Df=\int_Og$. Fix real $f_0,g_0$ on the patches with integral one. Then
+
+$$
+\widetilde F(x,y)=f(x)g_0(y)+f_0(x)[g(y)-qg_0(y)]
+\tag{40.1}
+$$
+
+has exactly the same two marginals as $F$. Since $Bh=\psi(a_h(x)+a_h(y))$, $\langle Bh,F\rangle=\langle Bh,\widetilde F\rangle$ for all $h\in X$. Each nonzero product in (40.1) can be written $b(f_1\otimes g_1)$ with each factor of physical $L^2$ norm one and finite known $b$; omit zero terms. These scalars are applied to recorded readings, so physical factors are never enlarged beyond their allowed norm.
+
+If known observation cutoffs are included in a chosen presentation, first choose fixed nonempty interior subpatches on which each is bounded away from zero. Apply the same compression to the uncut residue there, divide each requested factor by its cutoff, and then normalize in the original physical measure. Keep the resulting finite norm products in $b$. Theorem 39.2 holds on these subpatches. Thus this convention neither discards a control direction nor changes the scalar query count. In (34.3) itself no extra cutoff is required; a positive smooth control parametrization on the cap interior also represents all the smooth compactly supported truths used here.
+
+## 41. One common detuning and the polynomial upper
+
+**Theorem 41.1 (Deterministic finite-probe attainment).** The upper bound in (34.4) holds on the closed supported radius-$M$ Sobolev ball, with one frequency $\mu_m$ and at most two normalized real products per recovered coefficient.
+
+*Proof.* Let $\Pi_{\le L}$ be physical harmonic projection and
+
+$$
+p_L=\binom{L+n-1}{n-1}+\binom{L+n-2}{n-1}\asymp L^d,\qquad
+\|(I-\Pi_{\le L})h\|_2^2\le C_R M^2L^{-2r}\quad(L\ge1).
+\tag{41.1}
+$$
+
+For each physical unit harmonic $Y_k$ among these $p_L$ modes, its coefficient on $X$ is represented by the orthogonal projection $P_XY_k$. Lemma 40.1 supplies real normalized products $q_{k1},q_{k2}$ and finite real scalars $b_{k1},b_{k2}$, omitting zero terms, such that
+
+$$
+\left\|P_XY_k-\sum_{j=1}^2b_{kj}B^*q_{kj}\right\|_2\le\varepsilon_L,
+\qquad \varepsilon_L=L^{-r}/\sqrt{p_L}.
+\tag{41.2}
+$$
+
+All these choices precede any data and depend only on the known instance and $L$. Let $W_L^2=\sum_{k,j}b_{kj}^2<\infty$. At a single nonzero $t$ use fresh physical readings $Y_{kj}$ at the products $q_{kj}$ and frequency $\Lambda_R+t$, and define
+
+$$
+\widehat c_k=\frac{t}{\gamma(\Lambda_R)}\sum_jb_{kj}Y_{kj},\qquad
+\widehat h_L=\sum_{k=1}^{p_L}\widehat c_kY_k.
+\tag{41.3}
+$$
+
+If $e(t)=\|tT_{\Lambda_R+t}/\gamma(\Lambda_R)-B\|_{X\to Y}$, Lemma 35.1 gives $e(t)\le C|t|$. By Cauchy–Schwarz, $\sum_k(\sum_j|b_{kj}|)^2\le2W_L^2$. Consequently the total squared coordinate bias is at most
+
+$$
+\sum_k|\mathbb E_h\widehat c_k-\langle h,Y_k\rangle|^2
+ \le2p_LM^2\varepsilon_L^2+4M^2e(t)^2W_L^2,
+\qquad
+\sum_k\operatorname{Var}_h\widehat c_k
+ =\frac{\sigma^2t^2W_L^2}{|\gamma(\Lambda_R)|^2}.
+\tag{41.4}
+$$
+
+Choose one sufficiently small $0<|t|<t_0$ so the second bias term and the variance are each at most $M^2L^{-2r}$. This is possible for this finite set, however large its finite reconstruction weights, since the frequency rule has no lower gap bound. If $W_L=0$ these constraints are automatic. The actual unprocessed errors in each $Y_{kj}$ still have variance $\sigma^2$; (41.4) concerns only the estimator after multiplying the recorded readings by $t/\gamma(\Lambda_R)$. The physical multiplier sign is retained.
+
+Take the largest $L\ge1$ with $2p_L\le m$. Then $L\asymp m^{1/d}$ for large $m$, the number of queries is at most $m$, and orthogonality plus (41.1)–(41.4) gives $\mathbb E_h\|\widehat h_L-h\|_2^2\le CM^2m^{-2r/d}$. A zero estimate covers the finite infeasibility range after changing the constant. Projection of the output onto $X$, if desired, cannot increase loss. The finite-coordinate choices, weights and common $t=t_m$ are deterministic; no control, frequency or estimator tuning depends on the unknown truth. This existence proof gives no growth bound on $W_L$ and hence no quantitative necessary or sufficient detuning scale in terms of $m$ alone.
+
+## 42. Pre-seed lower against arbitrary adaptive raw gain
+
+**Lemma 42.1 (Adaptive exact-linear oracle lower).** Let a parameter be uniform on the radius-$R_*$ sphere in a real $N$-dimensional Hilbert space, independently of any private seed. After at most $m<N$ predictable exact real linear measurements, the expected squared residual uncertainty is at least $R_*^2(N-m)/N$, and so is the Bayes squared risk. The claim allows arbitrary measurable directions, zero or redundant queries, and unbounded finite gains.
+
+*Proof.* Condition on the parameter-independent seed. Given the past exact transcript, the chosen directions are known. Disintegration of the uniform spherical measure under a known coordinate says that its conditional distribution is uniform on the residual sphere in the orthogonal complement of the measured span, centered at the known minimum-norm solution. The same induction applies to adaptive directions, because conditioned on that transcript the next direction is fixed. If the residual dimension is $q$ and squared radius is $S$, its component in any fixed residual unit direction has conditional second moment $S/q$. An independent measurement leaves conditional expected squared radius $S(q-1)/q$. A redundant or zero direction leaves the information unchanged. Pad such directions, if necessary, with independent residual directions and ignore the extra answers when simulating the original strategy; giving extra exact information only decreases optimal Bayes risk. After $m$ independent directions, iterated conditional expectation telescopes to $R_*^2(N-m)/N$. The posterior mean minimizes squared loss and its conditional risk is precisely the residual squared radius. Conditioning and then integrating over the seed proves the assertion. Scaling a queried functional changes none of these ranks.
+
+**Theorem 42.2 (Physical smooth pre-seed lower).** The lower bound in (34.4) holds for the original smooth class and every strategy in (34.3).
+
+*Proof.* Fix one coordinate cube compactly inside the original $K^\circ$. At grid scale $\delta\asymp m^{-1/d}$ put $N\asymp m$ disjoint smooth bumps there with $N>2m$. If the chart has surface density $J$, use $J^{-1}\partial_{u_1}\eta((u-u_a)/\delta)$, then normalize in physical $L^2$. Each has exactly zero physical integral, compact interior support and real values. Disjoint support makes their normalized versions orthonormal. For every vector in their span $V_m$, scaling and the uniform smooth chart bounds give $\|v\|_q\le C_q\delta^{-q}\|v\|_2$ at every fixed integer $q\ge0$: derivatives remain disjointly supported. Interpolation between $L^2$ and any integer order above $r$ therefore gives, with a constant independent of $m$ and of the coefficients,
+
+$$
+\|v\|_r\le C_r m^{r/d}\|v\|_2\qquad(v\in V_m).
+\tag{42.1}
+$$
+
+Choose once for this $m$ the uniform physical $L^2$ sphere prior of radius $R_m=c_rMm^{-r/d}$ in $V_m$, taking $c_r>0$ small enough for (42.1). Its entire support is in $\mathcal H_r(M)$, before every private seed, history, probe and frequency choice. These are actual smooth physical tangent directions by the original exact-volume construction, whose nonlinear amplitude interval is allowed to depend on the direction.
+
+Every nonresonant raw mean restricted to $V_m$ is one real linear functional, of finite but possibly arbitrarily large norm. Give the algorithm instead an oracle returning its exact value, and additionally allow it to choose any real linear functional on $V_m$. This oracle can simulate the full noisy adaptive experiment: generate independent Gaussian errors, add each to the exact answer and feed that value to the original policy, which then selects its next physical frequency and factors. The simulated transcript has exactly the original law. The oracle is therefore at least as informative, including when gain and frequency depend on the noisy history. Put these simulation noises into its parameter-independent private seed before applying Lemma 42.1. That lemma gives Bayes loss at least
+
+$$
+R_m^2\frac{N-m}{N}\ge\frac12R_m^2
+ \ge cM^2m^{-2r/d}.
+\tag{42.2}
+$$
+
+Minimax loss dominates the Bayes loss of this fixed prior. The lower thus includes every measurable predictable policy and all parameter-independent private randomization, without a bound on frequency gain and without a post-seed selection of hard truths. Theorems 41.1 and 42.2 prove Theorem 34.1.
+
+## 43. Ground-only scope, sources and reusable proof targets
+
+The [input manifest](../calderon-ground-raw-20261204/input-manifest.json) records byte-exact proof inputs and hashes. The [three-dimensional proof](../calderon-ground-raw-20261204/proof.txt), [all-dimensional extension](../calderon-ground-raw-20261204/dimensions.txt), and [physical resolvent bridge](../calderon-ground-raw-20261204/resolvent-bridge.txt), together with the pinned #410 regular-product/row estimates, supply this complete append. The [independent Codex audit](../calderon-ground-raw-20261204/codex-review/audit.txt) and [approved terminal result](../calderon-ground-raw-20261204/codex-review/result.json) check all dimensions, both admissible signs, the exceptional $n=6$ identity, normalized real probe realization and the adaptive pre-seed lower. Its [source excerpts](../calderon-ground-raw-20261204/codex-review/source-excerpts.txt) and [official identity evidence](../calderon-ground-raw-20261204/codex-review/public-identities.txt) are preserved from the temporary runner. The unused 404 request recorded in the latter file is not an input to any identity here. The separate [Pro three-dimensional audit](../calderon-ground-raw-20261204/oracle-audit.txt) approved the interpolation, compression and lower argument conditionally on explicit physical operator estimates; Lemma 35.1 supplies those details using the bridge and accepted #410 estimates. The proof input's initial restriction to dimension three is superseded precisely by the all-dimensional extension and its independent approval.
+
+The external question remains pinned to Daudé–Kamran–Nicoleau, [arXiv:1701.09056v2, §5, p. 22, Q5(1)](https://arxiv.org/pdf/1701.09056v2), with its scalar unit-normal definitions (1.4)–(1.5). The present result concerns the physical tangent statistical experiment under the explicitly enlarged frequency rule; it is not attributed to DKN and is not a solution of unrestricted nonlinear Q5(1). The standard special-function inputs are DLMF 14.12.1, 10.2.3 and 10.5.2, explicitly instantiated in §§37,39.
+
+Reusable formalization targets are the coercive boundary-$L^2$ extension and reduced-resolvent normal-trace limit (35.1)–(35.4); supported-output multiplier injectivity via even entire zonal sampling (36.1)–(39.5); the exact two-marginal, two-product identity (40.1); finite-coordinate common-frequency bias and noise control (41.2)–(41.4); and the conditional-sphere adaptive oracle lemma plus physical mean-zero Sobolev bump realization (42.1)–(42.2). These are proved mathematical prose targets for later Lean work, with no claim of new Lean declarations, kernel certification, frozen coverage or external priority.
+
+The required detuning scale, a rate with a prescribed lower gap, quantitative bounds on the approximate inverse weights, uniform nonlinear finite-amplitude observations and likelihoods, higher resonances, $\lambda_0=0$, and instance-uniform limits remain outside this theorem. The ground unrestricted raw rate (34.4) complements the old compact-menu logarithmic rates and the filtered-information rates; it does not change their frequency classes or absolute-noise conventions. All earlier manuscript bytes, numbering and atom identities are retained. The general isolated-resonance extension is reserved for separate review and publication.
+
+## 追加锚（本行以下为增补区）

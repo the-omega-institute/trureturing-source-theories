@@ -1,0 +1,4 @@
+## 36. The radial multiplier and supported-output reduction
+
+For the injectivity proof only, use the unit ball and omit bars from (34.5). Write $\nu=(n-2)/2$, $\Lambda=j_{\nu,1}^2$, and $c=-\phi'(1)>0$.
+

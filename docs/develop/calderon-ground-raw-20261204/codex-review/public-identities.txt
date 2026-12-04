@@ -1,0 +1,17 @@
+https://dlmf.nist.gov/14.12.E1.tex
+\[\mathsf{P}^{\mu}_{\nu}\left(\cos\theta\right)=\frac{2^{1/2}(\sin\theta)^{\mu}}%
+{\pi^{1/2}\Gamma\left(\frac{1}{2}-\mu\right)}\int_{0}^{\theta}\frac{\cos\left(%
+\left(\nu+\frac{1}{2}\right)t\right)}{(\cos t-\cos\theta)^{\mu+(1/2)}}\,%
+\mathrm{d}t,\]
+
+https://dlmf.nist.gov/10.2.E3.tex
+\[Y_{\nu}\left(z\right)=\frac{J_{\nu}\left(z\right)\cos\left(\nu\pi\right)-J_{-%
+\nu}\left(z\right)}{\sin\left(\nu\pi\right)}.\]
+
+https://dlmf.nist.gov/10.4.E2.tex
+ERROR HTTP Error 404: Not Found
+
+https://dlmf.nist.gov/10.5.E2.tex
+\[\mathscr{W}\left\{J_{\nu}\left(z\right),Y_{\nu}\left(z\right)\right\}=J_{\nu+1%
+}\left(z\right)Y_{\nu}\left(z\right)-J_{\nu}\left(z\right)Y_{\nu+1}\left(z%
+\right)=2/(\pi z),\]

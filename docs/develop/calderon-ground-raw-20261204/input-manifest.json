@@ -1,0 +1,69 @@
+{
+  "publication": "calderon-ground-raw-20261204",
+  "scope": "First Dirichlet ground resonance only; every n>=3 and original admissible nonzero lambda_0; physical tangent, fixed absolute noise, unrestricted punctured-neighborhood raw frequencies.",
+  "files": [
+    {
+      "path": "proof.txt",
+      "bytes": 11736,
+      "sha256": "65cce02741bae9e9034b617275a6c6a73ba0f25b099518807e2d7106ed3643bc",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-raw/proof.txt"
+    },
+    {
+      "path": "dimensions.txt",
+      "bytes": 6303,
+      "sha256": "74e4198797f53eee4c3c9c6a246c4d6b68376dddf1ec8c8fbec787f1a4802db8",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-raw/dimensions.txt"
+    },
+    {
+      "path": "resolvent-bridge.txt",
+      "bytes": 1893,
+      "sha256": "f557923441fca0e85dd477bc8ddf127b91ecfbefa44ec067a89f1e2b2c2bbac7",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/higher-raw/resolvent-bridge.txt"
+    },
+    {
+      "path": "oracle-audit.txt",
+      "bytes": 17476,
+      "sha256": "cbd04d375319d88fe359d944b8ec5512c3a1516c6e5cc89ec07ae24951be491b",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-raw/oracle-audit.txt"
+    },
+    {
+      "path": "codex-review/result.json",
+      "bytes": 8579,
+      "sha256": "e32508f61c5ca629330f28c3127dc541edc8e52790a4ff8442328cc8e4f46001",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-publication/approved-evidence/result.json"
+    },
+    {
+      "path": "codex-review/audit.txt",
+      "bytes": 21663,
+      "sha256": "cac2654663b963cd13af2ab2826285e8643ff01b6211518d89bb3742c3cc3686",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-publication/approved-evidence/audit.txt"
+    },
+    {
+      "path": "codex-review/source-excerpts.txt",
+      "bytes": 16516,
+      "sha256": "cde5b20eea9dd9c449c11ea9aeaa6a4161549e3d200deedecabbf4209f89087f",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-publication/approved-evidence/source-excerpts.txt"
+    },
+    {
+      "path": "codex-review/public-identities.txt",
+      "bytes": 731,
+      "sha256": "58c55a318b6d940b26bbaea0ceb194f7a3d8e25f23b11240eb2812fbb573ecc1",
+      "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/ground-publication/approved-evidence/public-identities.txt"
+    }
+  ],
+  "accepted_dependency": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "commit": "9993323060de3dbe5dee8d78166f345db69366f9",
+    "path": "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+    "sections": "25-29,32.1",
+    "sha256": "308b7d4a64ac3083748b2a24ff47900b44226fd054b490baeb1785840b1ad8ef"
+  },
+  "external_sources": [
+    "https://arxiv.org/pdf/1701.09056v2 (Q5(1), p.22; definitions (1.4)-(1.5))",
+    "https://dlmf.nist.gov/14.12.E1",
+    "https://dlmf.nist.gov/10.2.E3",
+    "https://dlmf.nist.gov/10.5.E2"
+  ],
+  "provenance": "Repo-derived mathematical prose, independently reviewed; no new Lean/kernel certification or external priority claim.",
+  "scope_corrections": "proof.txt drafting-time dimension-three limitation is superseded by dimensions.txt and its approved independent review. Pro conditional physical estimates are supplied by resolvent-bridge.txt, accepted #410 and Lemma 35.1. The unused DLMF 10.4.E2 404 in preserved identity evidence is not used."
+}

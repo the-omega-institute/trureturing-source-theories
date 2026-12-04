@@ -1,0 +1,21 @@
+**Theorem 42.2 (Physical smooth pre-seed lower).** The lower bound in (34.4) holds for the original smooth class and every strategy in (34.3).
+
+*Proof.* Fix one coordinate cube compactly inside the original $K^\circ$. At grid scale $\delta\asymp m^{-1/d}$ put $N\asymp m$ disjoint smooth bumps there with $N>2m$. If the chart has surface density $J$, use $J^{-1}\partial_{u_1}\eta((u-u_a)/\delta)$, then normalize in physical $L^2$. Each has exactly zero physical integral, compact interior support and real values. Disjoint support makes their normalized versions orthonormal. For every vector in their span $V_m$, scaling and the uniform smooth chart bounds give $\|v\|_q\le C_q\delta^{-q}\|v\|_2$ at every fixed integer $q\ge0$: derivatives remain disjointly supported. Interpolation between $L^2$ and any integer order above $r$ therefore gives, with a constant independent of $m$ and of the coefficients,
+
+$$
+\|v\|_r\le C_r m^{r/d}\|v\|_2\qquad(v\in V_m).
+\tag{42.1}
+$$
+
+Choose once for this $m$ the uniform physical $L^2$ sphere prior of radius $R_m=c_rMm^{-r/d}$ in $V_m$, taking $c_r>0$ small enough for (42.1). Its entire support is in $\mathcal H_r(M)$, before every private seed, history, probe and frequency choice. These are actual smooth physical tangent directions by the original exact-volume construction, whose nonlinear amplitude interval is allowed to depend on the direction.
+
+Every nonresonant raw mean restricted to $V_m$ is one real linear functional, of finite but possibly arbitrarily large norm. Give the algorithm instead an oracle returning its exact value, and additionally allow it to choose any real linear functional on $V_m$. This oracle can simulate the full noisy adaptive experiment: generate independent Gaussian errors, add each to the exact answer and feed that value to the original policy, which then selects its next physical frequency and factors. The simulated transcript has exactly the original law. The oracle is therefore at least as informative, including when gain and frequency depend on the noisy history. Put these simulation noises into its parameter-independent private seed before applying Lemma 42.1. That lemma gives Bayes loss at least
+
+$$
+R_m^2\frac{N-m}{N}\ge\frac12R_m^2
+ \ge cM^2m^{-2r/d}.
+\tag{42.2}
+$$
+
+Minimax loss dominates the Bayes loss of this fixed prior. The lower thus includes every measurable predictable policy and all parameter-independent private randomization, without a bound on frequency gain and without a post-seed selection of hard truths. Theorems 41.1 and 42.2 prove Theorem 34.1.
+

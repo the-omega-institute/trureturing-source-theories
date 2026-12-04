@@ -1,0 +1,44 @@
+## 34. Ground resonance with unrestricted raw frequency choices
+
+This append closes the ground-only, gap-free raw statistical question left open after §32. It uses the same physical tangent response, caps, surface measures and absolute Gaussian noise; the allowed frequency menu is now the whole punctured neighborhood of the first Dirichlet eigenvalue. The isolated-eigenvalue regular-resolvent and row estimates used below are pinned to [Theory #410, §§25–29](https://github.com/the-omega-institute/trureturing-source-theories/blob/9993323060de3dbe5dee8d78166f345db69366f9/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#25-one-isolated-eigenvalue-in-the-original-physical-experiment). No assertion about general higher resonances is made here.
+
+Put $d=n-1$, $B=B_R^n$, $\Sigma=\partial B$, and fix precisely the original admissible instance
+
+$$
+\begin{gathered}
+n\ge3,\quad R>0,\quad \lambda_0\ne0,\quad
+\Lambda_R=\lambda_1(B)>\max\{\lambda_0,-4\lambda_0/(n-2),0\},\qquad
+\kappa=4\lambda_0/(n-2),\\
+D=\{R\omega:\omega_n>3/4\},\quad
+O=N=\{R\omega:\omega_n<-3/4\},\quad
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\quad A=\Sigma\setminus K.
+\tag{34.1}
+\end{gathered}
+$$
+
+Thus either $-(n-2)\Lambda_R/4<\lambda_0<0$ or $0<\lambda_0<\Lambda_R$. The control cap is fixed and proper; $A$ is connected. Let $X$ be the closed real subspace of physical $L^2(\Sigma,dS)$ consisting of functions supported in $K$ with integral zero. The physical spectral norm and original smooth truth class are
+
+$$
+\|h\|_r^2=\sum_{\ell,j}[1+\ell(\ell+n-2)/R^2]^r
+             |\langle h,Y^R_{\ell j}\rangle_{L^2(dS)}|^2,
+\qquad
+\mathcal H_r(M)=\{h\in C_c^\infty(K^\circ;\mathbb R):\int_\Sigma h\,dS=0,\ \|h\|_r\le M\},
+\tag{34.2}
+$$
+
+where the $Y^R_{\ell j}$ form a real physical orthonormal harmonic basis. The upper will also hold on $X\cap\{\|h\|_r\le M\}$.
+
+Choose a fixed $t_0>0$ so the closed frequency disk about $\Lambda_R$ contains no other Dirichlet eigenvalue and no $\lambda_0$. At query $i$ the experiment permits any real $0<|\mu_i-\Lambda_R|<t_0$ and any real factors $f_i,g_i$ supported respectively in $D,O$, each with physical $L^2$ norm at most one. Unit normalization is possible for every nonzero factor. Its actual return is
+
+$$
+\begin{aligned}
+Y_i&=\langle T_{\mu_i}h,f_i\otimes g_i\rangle_{L^2(D\times O,dS\,dS)}+\sigma\xi_i,
+ &\xi_i&\stackrel{\rm iid}{\sim}N(0,1),\\
+T_\mu h&=\gamma(\mu)K_\mu[h],\qquad \gamma(\mu)=\frac4{n-2}(\lambda_0-\mu),
+ &K_\mu[h](x,y)&=\int_B(E_\kappa h)(Z)P_\mu(Z,x)P_\mu(Z,y)\,dZ.
+\tag{34.3}
+\end{aligned}
+$$
+
+Here $E_\kappa h$ solves $(-\Delta+\kappa)z=0$, $z|_\Sigma=h$, and $P_\mu$ is boundary-trace-normalized relative to physical $dS$. This is the scalar outward unit-normal tangent experiment, or separately the flux-density experiment under its original convention: at the zero patch scale both measured conformal traces are one, and their derivatives give (34.3). The massive Green identity and original conformal factors in §§1,9 are retained. No frequency-dependent noise normalization is imposed. Frequencies and factors may be measurable functions of past readings and of a parameter-independent private seed.
+

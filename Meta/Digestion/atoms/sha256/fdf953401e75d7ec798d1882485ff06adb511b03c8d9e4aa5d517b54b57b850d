@@ -1,0 +1,41 @@
+**Theorem 41.1 (Deterministic finite-probe attainment).** The upper bound in (34.4) holds on the closed supported radius-$M$ Sobolev ball, with one frequency $\mu_m$ and at most two normalized real products per recovered coefficient.
+
+*Proof.* Let $\Pi_{\le L}$ be physical harmonic projection and
+
+$$
+p_L=\binom{L+n-1}{n-1}+\binom{L+n-2}{n-1}\asymp L^d,\qquad
+\|(I-\Pi_{\le L})h\|_2^2\le C_R M^2L^{-2r}\quad(L\ge1).
+\tag{41.1}
+$$
+
+For each physical unit harmonic $Y_k$ among these $p_L$ modes, its coefficient on $X$ is represented by the orthogonal projection $P_XY_k$. Lemma 40.1 supplies real normalized products $q_{k1},q_{k2}$ and finite real scalars $b_{k1},b_{k2}$, omitting zero terms, such that
+
+$$
+\left\|P_XY_k-\sum_{j=1}^2b_{kj}B^*q_{kj}\right\|_2\le\varepsilon_L,
+\qquad \varepsilon_L=L^{-r}/\sqrt{p_L}.
+\tag{41.2}
+$$
+
+All these choices precede any data and depend only on the known instance and $L$. Let $W_L^2=\sum_{k,j}b_{kj}^2<\infty$. At a single nonzero $t$ use fresh physical readings $Y_{kj}$ at the products $q_{kj}$ and frequency $\Lambda_R+t$, and define
+
+$$
+\widehat c_k=\frac{t}{\gamma(\Lambda_R)}\sum_jb_{kj}Y_{kj},\qquad
+\widehat h_L=\sum_{k=1}^{p_L}\widehat c_kY_k.
+\tag{41.3}
+$$
+
+If $e(t)=\|tT_{\Lambda_R+t}/\gamma(\Lambda_R)-B\|_{X\to Y}$, Lemma 35.1 gives $e(t)\le C|t|$. By Cauchy–Schwarz, $\sum_k(\sum_j|b_{kj}|)^2\le2W_L^2$. Consequently the total squared coordinate bias is at most
+
+$$
+\sum_k|\mathbb E_h\widehat c_k-\langle h,Y_k\rangle|^2
+ \le2p_LM^2\varepsilon_L^2+4M^2e(t)^2W_L^2,
+\qquad
+\sum_k\operatorname{Var}_h\widehat c_k
+ =\frac{\sigma^2t^2W_L^2}{|\gamma(\Lambda_R)|^2}.
+\tag{41.4}
+$$
+
+Choose one sufficiently small $0<|t|<t_0$ so the second bias term and the variance are each at most $M^2L^{-2r}$. This is possible for this finite set, however large its finite reconstruction weights, since the frequency rule has no lower gap bound. If $W_L=0$ these constraints are automatic. The actual unprocessed errors in each $Y_{kj}$ still have variance $\sigma^2$; (41.4) concerns only the estimator after multiplying the recorded readings by $t/\gamma(\Lambda_R)$. The physical multiplier sign is retained.
+
+Take the largest $L\ge1$ with $2p_L\le m$. Then $L\asymp m^{1/d}$ for large $m$, the number of queries is at most $m$, and orthogonality plus (41.1)–(41.4) gives $\mathbb E_h\|\widehat h_L-h\|_2^2\le CM^2m^{-2r/d}$. A zero estimate covers the finite infeasibility range after changing the constant. Projection of the output onto $X$, if desired, cannot increase loss. The finite-coordinate choices, weights and common $t=t_m$ are deterministic; no control, frequency or estimator tuning depends on the unknown truth. This existence proof gives no growth bound on $W_L$ and hence no quantitative necessary or sufficient detuning scale in terms of $m$ alone.
+
