@@ -1,0 +1,4 @@
+## 76. Unique stationary finite-temperature equilibrium
+
+This continuation uses the unchanged eight-letter physical game of §§66–74 and [Theory #432](https://github.com/the-omega-institute/trureturing-source-theories/pull/432). Alice chooses an entire legal word before Bob minimizes its literal path cost, with both Bob endpoints free: $A(\varepsilon)=0$ and $W(w)=\min_j A_j(w)$. The model is the original offline payoff of [Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Q6.1](https://arxiv.org/html/2603.21449v1#S4.E6). Write $\mathcal M=\{I,X^+,X^-,Y^+,Y^-\}$, $\mathcal A=\mathcal M\cup\{p_0,p_1,p_2\}$, and $X$ for the maximizing five-move subshift of §67. All logarithms are natural. The definitions of $P,P_0,r$ and $q_\beta$ are those of §§71–72. No earlier statement or manuscript byte is revised.
+

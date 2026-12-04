@@ -1,0 +1,101 @@
+Polynomial fixed-horizon width for primitive Bob in a fixed number field
+
+Let Bob have b finite vertices and a primitive directed multigraph.
+Let Alice have a finite directed multigraph with a given allowed
+starting set and free terminal vertex. All literal edge-pair
+payoffs lie in a fixed real number field K of degree d. Bob starts
+freely and has a free terminal vertex. For this fixed input and
+each horizon n, the exact offline value is computable by a
+layered dynamic program using O((n+1)^((d-1)(b-1))) normalized
+Bob scores per Alice vertex per layer and polynomially many
+bit operations in n. The width exponent is attained for each fixed K and b in
+the exact word-scoring model, by independent coordinate rotations.
+This is a horizon algorithm, with n counted in unary.
+
+Fix p such that Bob has a length-p path between any two vertices.
+All entries of the conditional p-step scoring matrix along any
+actual Alice p-block are finite and in [-pM,pM], where M bounds
+the absolute value of an edge-pair payoff. Therefore every
+physical score row at a depth at least p has spread at most 2pM.
+Indeed take a minimizing origin i for any one output column,
+and use the same origin for the other column. The two candidate
+increments differ by at most 2pM. The first p-1 layers form a
+finite exceptional prefix, independent of n.
+
+Take a positive rational rescaling so that the finitely many
+payoffs have integer coefficients in a fixed rational basis
+1,alpha_2,...,alpha_d of K. Each conditional score is the
+literal path cost of at least one Bob path, so its coefficients
+have absolute value at most a constant times n. The normalized
+row x=A-min(A) then has the same coefficient bound up to a
+factor of two. Every x_j belongs to a fixed bounded real interval.
+After fixing its last d-1 coefficients there are only a fixed
+number of possibilities for the first coefficient, since the
+real value of x_j determines an interval of fixed length for
+that integer. Hence one coordinate has O((n+1)^(d-1)) possible
+values. At least one coordinate is zero. Taking the union over
+its possible positions proves the stated width for the row.
+
+Store at each Alice vertex and normalized score the largest
+physical accumulated scalar min(A) among prefixes with this
+state. Drop all other scalars with that same key. Each literal
+Alice edge updates the row by a fixed min-plus matrix, respecting
+its source and target. Translation covariance of the update shows
+that two prefixes in the same key have identical future scalar
+increments along any common continuation. Keeping the largest
+scalar therefore preserves the exact maximin after every step.
+The scalar kept at a key is attained by a single actual prefix.
+For the first p-1 steps, either store exact rows or enumerate
+the finite prefix before applying the uniform width argument.
+An unreachable terminal yields no candidate.
+
+For fixed K, signs and equalities of linear combinations of
+the fixed basis with O(log(n+2))-bit integer coefficients have
+polynomial bit cost. One direct justification is to use a fixed
+common denominator making basis elements algebraic integers.
+The nonzero norm of the scaled difference is then an integer
+of magnitude at least 1. Every conjugate other than the
+distinguished real embedding has modulus bounded by O(n+1).
+Thus a nonzero score difference in that embedding has modulus
+bounded below by a constant times (n+1)^(-(d-1)). Precomputing
+the finitely many embedded basis values to O(log(n+2)) bits
+certifies its sign, with exact zero identified by its basis
+coefficients. A fixed algebraic number can be approximated via
+its squarefree minimal polynomial and an isolating interval.
+The stored scalar and all increments also have O(log(n+2))-bit
+basis coefficients as literal path scores or their differences.
+With ordered dictionaries this proves the polynomial bit bound.
+
+Sharpness for all b and d: take Bob complete on states 0,...,b-1
+with diagonal toll zero and off-diagonal toll 10. Choose elements
+theta_2,...,theta_d in (0,1) such that 1,theta_2,...,theta_d form
+a rational basis of K. Subtracting the integer part of each
+nonrational basis element from above produces such a basis.
+Alice has idle and both shifts theta_l and theta_l-1 in coordinate
+j for each (j,l), along with one reset probe per coordinate. All
+are literal loops on a one-vertex Alice. After t_(j,l) letters
+of each type, always selecting the sign that keeps the cumulative
+coordinate in [0,1), the j-th coordinate equals
+{sum_l t_(j,l) theta_l}. The diagonal candidates win as before,
+because the toll is 10 and the incoming scores lie in [0,1).
+Pad with idle letters to get horizon n for every nonnegative
+count tuple with sum <=n. Distinct tuples give distinct profiles,
+by rational independence of the basis. Writing D=(d-1)(b-1),
+there are binomial(n+D,D) same-score, same-time profiles. A probe
+with designated row -32 and other rows +1 strictly selects the
+designated coordinate and reads its value minus 32. Distinct
+profiles have different literal future score functions. This
+matches the width for scoring that preserves all future values.
+The worst-case runtime of algorithms computing only the maximum
+is a separate question.
+
+The original game definition is arXiv:2603.21449v1, (6) and
+Question 6.1. The exact score recurrence is pre-existing
+(Lean MeyerovitchYoungQ61Complete.lean and Theory #229).
+The role of primitivity here is bounding the real spread of
+physically reachable rows, permitting a coefficient count
+and polynomial finite-horizon computation. The same fixture's
+one-register obstruction is Theory #429. General quadratic
+field membership remains open. Exact-output impossibility
+with decidable zero comparison on the promised hard family
+is already proved in Theory #68, Theorem 22.1.

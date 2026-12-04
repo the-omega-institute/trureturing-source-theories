@@ -1,0 +1,78 @@
+Stationary finite-temperature equilibrium and its ground-state limit
+
+Use the same game and notation as proof.txt. For every real finite
+beta the variational pressure P(beta) has a unique invariant
+equilibrium. It is the stationary version of the two-sided iid
+sequence of first-probe words with law
+q(up_i)=exp(beta (A_i(u)-32)-P(beta)(|u|+1)).
+As beta tends to +infinity this equilibrium converges weakly to
+the unique maximal-entropy law of the maximizing subshift X.
+
+The bounded splice defect for the full alphabet gives the continuous
+affine score rate g(mu) and the variational identity
+P(beta)=max_mu (h(mu)+beta g(mu)). The proof of Theory #430 applies to
+real beta with absolute approximation error 17 |beta|/l when using
+the finite-block potential beta W_l/l. The same argument with only
+the five moves gives the move-only pressure P_0(beta) and bounds
+the contribution of any invariant law without probes by P_0(beta).
+
+Now let mu be an ergodic invariant law with positive probe probability.
+Induce on the set where the letter just before the origin is a probe.
+The successive first returns encode a stationary process of first-probe
+blocks, uniquely parsing the original sequence on this induced set.
+Let p be the distribution of one block B and let L(B), E(B) be its
+length and actual reset cost. Kac's formula gives finite E_p L and
+g(mu)=E_p E/E_p L. To see the latter directly, from a reset origin the
+score of any concatenation of complete blocks is exactly the sum of
+their costs. The block ergodic theorem gives the claimed limiting
+score per letter along return times. The almost-additive ergodic
+average also exists almost surely in the original shift, as the
+integrated affine rate g: for fixed l average the l aligned
+decompositions, apply Birkhoff, and then let l tend to infinity
+using the uniform splice error 17/l. Thus the subsequence has the
+same limit. There is no leftover cost at any complete-block time.
+The starting free Bob row is the zero normalized state at each
+of these boundaries by the literal probe reset.
+
+The block entropy H(p) is finite. Conditional on length m there
+are 3*5^(m-1) possibilities, and a positive integer-valued length
+variable with finite mean has finite entropy, by comparison with
+a geometric law. Abramov's formula gives h(mu)=h_ind/E_p L,
+where h_ind is the entropy rate of the stationary block process.
+For the normalized positive law q in proof.txt, relative entropy
+therefore yields
+  h(mu)+beta g(mu)
+  = P(beta) - [D(p||q)+H(p)-h_ind]/E_p L.
+Indeed -log q(B)=P(beta)L(B)-beta E(B) has finite mean, using
+|E(B)|<=32L(B). The bracket is nonnegative, and vanishes exactly
+when p=q and the stationary block process is iid. The latter
+follows because the finite entropy conditional on the entire past
+equals the one-block entropy exactly when the block is independent
+of its past. The stationary suspension of iid q blocks with the
+finite integer roof L yields such an invariant ergodic law.
+Explicitly, at the stationary origin the block containing the
+origin is length biased and its offset is uniform in that block.
+The preceding and succeeding complete blocks have iid law q.
+This also uniquely reconstructs the invariant measure from its
+induced block process and mean roof.
+
+Laws without probes have pressure strictly smaller, by P_0<P.
+By entropy and score-rate affinity in the ergodic decomposition,
+any maximizing invariant law must be this same law on almost
+every ergodic component. This proves uniqueness at each finite beta.
+
+As beta tends to +infinity, every subsequential weak limit is
+concentrated on X and has entropy h_top(X). Indeed g is continuous,
+g<=0, entropy is bounded and upper semicontinuous, and testing any
+maximal-entropy law supported on X bounds P(beta) below by h_top(X).
+Thus g tends to 0, and the entropies are at least h_top(X). Theory
+#430 identifies the g=0 laws exactly. The explicit 320-letter
+periodic specification for the same X gives intrinsic ergodicity
+by Bowen's specification theorem for a finite-alphabet subshift.
+Hence every accumulation point is its unique maximal-entropy law,
+which gives the asserted convergence.
+
+Standard ingredients: Kac's return-time formula, Abramov's induced
+entropy formula, and Bowen's intrinsic ergodicity theorem for
+expansive systems with periodic specification. Theory #430 supplies
+the graph-specific variational and maximizing-subshift identities.

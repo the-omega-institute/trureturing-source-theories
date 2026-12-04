@@ -1836,3 +1836,152 @@ These are ordinary, repo-derived mathematical results using the actual game of �
 The distinction from the universal question is substantive. The present explicit graph has $V_n=V=0$, and its finite-temperature pressure and finite-horizon algorithms do not compute the exact limiting value for arbitrary primitive inputs. [Theory #68, Theorem 22.1](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md) already proves an exact-output obstruction for representations with decidable zero comparison, even on its hard family promised to have value in $\mathbb Q(\sqrt2)$. Universal quadratic-field membership in the original [Meyerovitch–Young v1, Q6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1) remains open. No Q6.2 identification or conclusion is made. [Public Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7425545658).
 
 ## 追加锚（本行以下为增补区）
+
+## 76. Unique stationary finite-temperature equilibrium
+
+This continuation uses the unchanged eight-letter physical game of §§66–74 and [Theory #432](https://github.com/the-omega-institute/trureturing-source-theories/pull/432). Alice chooses an entire legal word before Bob minimizes its literal path cost, with both Bob endpoints free: $A(\varepsilon)=0$ and $W(w)=\min_j A_j(w)$. The model is the original offline payoff of [Meyerovitch–Young, arXiv:2603.21449v1, equation (6) and Q6.1](https://arxiv.org/html/2603.21449v1#S4.E6). Write $\mathcal M=\{I,X^+,X^-,Y^+,Y^-\}$, $\mathcal A=\mathcal M\cup\{p_0,p_1,p_2\}$, and $X$ for the maximizing five-move subshift of §67. All logarithms are natural. The definitions of $P,P_0,r$ and $q_\beta$ are those of §§71–72. No earlier statement or manuscript byte is revised.
+
+**定理 76.1 (Stationary reset law and uniqueness).** For every finite real $\beta$, the variational pressure on the two-sided full $\mathcal A$ shift has a unique invariant equilibrium $\mu_\beta$. It is the stationary suspension of iid literal first-probe blocks $B=up_i$, with
+
+$$
+L(B)=|u|+1,\qquad S(B)=A_i(u)-32,\qquad
+q_\beta(B)=\exp\bigl(\beta S(B)-P(\beta)L(B)\bigr).
+$$
+
+At a stationary origin the containing block has law $L(B)q_\beta(B)/m_\beta$, where $m_\beta=\mathbb E_q L<\infty$, and the offset is uniform in that block. The complete blocks on either side are independent with law $q_\beta$.
+
+*Proof.* The uniform splice bound $0\le W(uv)-W(u)-W(v)\le17$ gives the continuous affine invariant score rate $g(\mu)=\lim_n n^{-1}\int W(x_0\cdots x_{n-1})\,d\mu$. The finite-block-potential proof of Theorem 67.3 works for every real $\beta$, with absolute approximation error $17|\beta|/\ell$, and gives
+
+$$
+P(\beta)=\max_{\mu\in\mathcal M_T(\mathcal A^{\mathbb Z})}
+\bigl(h_\mu(T)+\beta g(\mu)\bigr).
+$$
+
+The same proof restricted to $\mathcal M$ gives $P_0(\beta)$ and bounds every zero-probe invariant law by $P_0(\beta)<P(\beta)$, the strict inequality being Theorem 71.1.
+
+Let $\mu$ first be ergodic with positive probe probability. Induce on the event that the letter immediately before the origin is a probe. Its return words are exactly the unambiguously parsed first-probe blocks. If $p$ is their one-block marginal, Kac's formula gives $\mathbb E_p L=1/\mu(\text{probe})<\infty$. A probe literally resets every normalized Bob row to zero, and (71.2) makes the costs of complete blocks add exactly. The induced ergodic theorem therefore gives $g(\mu)=\mathbb E_p S/\mathbb E_p L$. To identify this return-time limit with the original score rate, average the $\ell$ aligned block decompositions, apply Birkhoff to their bounded block potentials, and then let $\ell\to\infty$; the uniform splice error is at most $17/\ell$. Thus the almost-additive pointwise rate exists and agrees with $g(\mu)$, including along complete-block times. There is no terminal remainder at those times.
+
+There are $3\cdot5^{m-1}$ blocks of length $m$. A positive integer-valued variable of finite mean has finite entropy by comparison with a geometric law, so
+$H(p)\le H(L)+\mathbb E_p(L-1)\log5+\log3<\infty$.
+Let $h_{\rm ind}$ be the entropy rate of the stationary block process. Its marker coding is generating, and Abramov's formula gives $h_\mu(T)=h_{\rm ind}/\mathbb E_p L$. Since $|S(B)|\le32L(B)$, the cross entropy against the positive normalized law $q_\beta$ is integrable. Consequently
+
+$$
+h_\mu(T)+\beta g(\mu)
+=P(\beta)-\frac{D(p\Vert q_\beta)+H(p)-h_{\rm ind}}{\mathbb E_p L}.
+\tag{76.1}
+$$
+
+The deficit is nonnegative. Equality forces $p=q_\beta$ and $h_{\rm ind}=H(p)$. For a stationary process with finite one-block entropy, the latter says that the conditional entropy given the entire past equals the marginal entropy. Hence a block is independent of its past, and the whole process is iid.
+
+Conversely, $q_\beta$ has exponential length tails by Theorem 72.1. The integer-roof tower over its two-sided iid process is an ergodic invariant probability, with the length bias and uniform offset stated above. Its induced entropy is $H(q_\beta)$, so (76.1) gives pressure $P(\beta)$. The inducing tower uniquely reconstructs an invariant law from its block process and mean roof. Finally, entropy and $g$ are affine under ergodic decomposition. Every component of any equilibrium must maximize: zero-probe components are strictly excluded, and all positive-probe components equal this same tower law. This proves uniqueness among all invariant laws. $\square$
+
+## 77. Unique zero-temperature selection
+
+**定理 77.1 (Intrinsic ergodicity and convergence of the stationary laws).** The subshift $X$ has a unique measure $\nu_X$ of maximal entropy, and $\mu_\beta\Rightarrow\nu_X$ weakly as $\beta\to+\infty$.
+
+*Proof.* Theorem 69.1 and Corollary 69.3, published in [Theory #431](https://github.com/the-omega-institute/trureturing-source-theories/pull/431), give cyclic gluing with independently prescribed gaps of every length at least $320$, filled by $(X^+Y^+)^{160}$ and idles. Enlarging gaps by the finite cylinder-window margins gives periodic specification at each metric scale. A compact finite-alphabet two-sided subshift is expansive. Bowen's intrinsic ergodicity theorem for expansive systems with periodic specification therefore applies to the zero potential on $X$, proving uniqueness of $\nu_X$. No finite-type or sofic assumption is used.
+
+Put $h=h_{\rm top}(X)$. Theorem 67.3 identifies $g\le0$ and identifies its zero-rate invariant laws precisely with those carried by $X$. Testing the equilibrium variational principle on $\nu_X$ gives, for $\beta>0$,
+
+$$
+h\le h_{\mu_\beta}(T)+\beta g(\mu_\beta),\qquad
+h_{\mu_\beta}(T)\ge h,\qquad
+0\ge g(\mu_\beta)\ge\frac{h-\log8}{\beta}.
+$$
+
+Every sequence $\beta\to\infty$ has a weakly convergent subsequence. Continuity of $g$ puts its limit on $X$, and upper semicontinuity of entropy on the full finite-alphabet shift gives limit entropy at least $h$, hence exactly $h$. Intrinsic ergodicity identifies the limit as $\nu_X$. All accumulation points agree, which proves convergence of the entire family. $\square$
+
+## 78. An explicit full-pressure convergence bound
+
+**定理 78.1 (A quantitative zero-temperature upper bound).** Put $h=h_{\rm top}(X)$ and $c=\log(5/3)$. For every integer $N\ge1$ and $\beta\ge0$,
+
+$$
+0\le P(\beta)-h\le
+\frac{320\log5+\log\bigl(1+\exp(Nc-\beta/(3N+1))\bigr)}{N+1}
++\log(1+e^{-15\beta}). \tag{78.1}
+$$
+
+For $\beta\ge4c$ take $N=\lfloor\sqrt{\beta/(4c)}\rfloor$. Then
+
+$$
+0\le P(\beta)-h\le
+\frac{320\log5+\log2}{N+1}+\log(1+e^{-15\beta})
+=O(\beta^{-1/2}). \tag{78.2}
+$$
+
+*Proof.* Set $\delta_N=1/(3N+1)$. If a length-$N$ word $u$ fails the ground-language test of Theorem 69.1, a factor of $uI$ admits a negative literal return to $0$ with cost $z=a+b\sqrt2$, $a,b\in\mathbb Z$, $0\le b\le N$. The appended final return has zero column shift, so cannot add a square-root coefficient. If $|z|<1$, its algebraic conjugate satisfies
+
+$$
+|a-b\sqrt2|\le |z|+2\sqrt2 b<1+2\sqrt2 N<3N+1.
+$$
+
+The norm $a^2-2b^2$ is a nonzero integer. Thus $|z|>\delta_N$; if $|z|\ge1$ the same weak lower bound holds. If the witness uses the appended $I$, replace that letter by any actual following move: its terminal column is $0$, whose shift is identically zero, so the return cost is exactly preserved.
+
+For a stationary five-move law let $p$ be the probability that its first $N$ letters are outside $\mathcal L_N(X)$. In each bad aligned block of length $N+1$, Bob can follow such a negative $0$-return and use the $00$ loops before and after it. On a good block Bob stays at $0$. These are compatible literal paths, so their concatenation and stationarity give
+$g\le-\delta_N p/(N+1)$.
+Writing $B_N=|\mathcal L_N(X)|$, the length-$(N+1)$ partition has $5B_N$ good words and $5(5^N-B_N)$ bad words: all five final letters must be counted in both classes. Entropy is bounded by block entropy divided by $N+1$. Maximizing its binary-class bound plus the score penalty over $p$, and using the five-move variational principle, yields
+
+$$
+P_0(\beta)\le
+\frac1{N+1}\log\left[5B_N+5(5^N-B_N)e^{-\beta\delta_N}\right].
+\tag{78.3}
+$$
+
+If the bad class is empty the same formula holds directly. The gluing estimate (70.1) gives $\log B_N\le(N+320)h$. Also $\log3\le h\le\log5$ and $B_N\ge3^N$. Factoring $5B_N$ in (78.3) therefore gives
+
+$$
+P_0(\beta)-h\le
+\frac{320\log5+\log(1+e^{Nc-\beta\delta_N})}{N+1}.
+$$
+
+Indeed the nonpenalty numerator is $\log5+\log B_N-(N+1)h\le\log5+319h\le320\log5$, while $(5^N/B_N-1)e^{-\beta\delta_N}\le e^{Nc-\beta\delta_N}$. The full $\{I,X^+,Y^+\}$ shift has score zero, so $e^{P_0}\ge3$. Proposition 71.2 now gives
+
+$$
+0<P-P_0\le\log(1+e^{-15\beta}).
+$$
+
+Testing on $\nu_X$ gives $P\ge h$ and proves (78.1). Finally $\beta\ge4cN^2$ and $3N+1\le4N$, hence $Nc-\beta/(3N+1)\le0$, proving (78.2). This bound is conservative; it asserts neither a sharp decay exponent nor uniform complex pole separation. $\square$
+
+## 79. Primitive Bob over every fixed real number field
+
+**定理 79.1 (Polynomial finite-horizon profiles and matched scoring width).** Fix a real number field $K$ of degree $d\ge1$, finite Alice and Bob directed multigraphs with $b\ge1$ Bob vertices, and literal edge-pair payoffs in $K$. Bob's adjacency is primitive and both Bob endpoints are free. Alice has a specified allowed starting set and a free terminal vertex. Put $D=(d-1)(b-1)$. For this fixed input, the exact original offline horizon-$n$ value is computable with $O((n+1)^D)$ normalized Bob profiles per Alice vertex per layer, and $O((n+1)^{D+1}\operatorname{polylog}(n+2))$ bit operations. The horizon is counted in unary and constants depend on the fixed input. For each fixed $K,b$, a separate complete-Bob witness family attains $\Theta((n+1)^D)$ profiles distinguishable by literal future word scores. This is a lower bound for scoring configurations preserving all such scores; it is not a runtime lower bound for algorithms computing only the maximum value.
+
+*Proof.* Choose $p$ such that every ordered Bob vertex pair has a length-$p$ path, and let $M$ bound all absolute edge-pair payoffs. Along any actual Alice $p$-block, every conditional min-plus matrix entry $H_{ij}$ lies in $[-pM,pM]$. If origin $i$ minimizes output column $j$, the candidate from that same origin for column $k$ gives $A'_k-A'_j\le H_{ik}-H_{ij}\le2pM$. Interchanging columns proves a spread bound $2pM$ for every physically reachable row at depths at least $p$. The first $p-1$ layers are a fixed finite exceptional prefix.
+
+Choose a rational basis $1,\alpha_2,\ldots,\alpha_d$ and a fixed positive rational scaling making every payoff's basis coefficients integral. Each conditional minimum is attained by a literal Bob path, so its coefficients have magnitude at most $Cn$. A coordinate of the normalized row $x=A-\min(A)\mathbf1$ has coefficient height at most $2Cn$ and lies in $[0,L]$ for a fixed scaled spread bound $L$. Fixing the last $d-1$ coefficients leaves at most $\lfloor L\rfloor+1$ possible integer constant coefficients. Thus one coordinate has at most
+
+$$
+Q(n)=(\lfloor L\rfloor+1)(4Cn+1)^{d-1}
+$$
+
+possible values. Some coordinate is zero. Taking the union over its $b$ possible positions gives at most $bQ(n)^{b-1}=O((n+1)^D)$ rows.
+
+Initialize each allowed Alice start with Bob row zero. At a key consisting of an Alice vertex and a normalized row retain the largest attained scalar $\min(A)$. Update by the actual min-plus matrix of each legal outgoing Alice edge. Translation covariance makes every common legal continuation add the same scalar increment to prefixes sharing a key. Keeping the largest scalar therefore preserves the exact offline maximum, and that scalar is always attained by one actual prefix. Enumerate the finite exceptional prefix if necessary. At the final layer maximize the scalars over all keys, with no candidate if Alice has no walk of length $n$. This argument retains Alice legality and optimizes Bob's entire literal path; it makes no online replacement. Partition sums would instead require adding weights, without discarding smaller scalars.
+
+For bit cost, exact zero is coefficientwise zero in the rational basis. Multiply the basis by a fixed integer making its elements algebraic integers. The norm of a nonzero scaled score difference is a nonzero integer. Each of the other $d-1$ conjugates is $O(n+1)$, even when $K$ is not totally real, so the distinguished real magnitude is at least $c_K(n+1)^{-(d-1)}$. Approximating the finitely many fixed embedded basis elements to $d\log_2(n+2)+O_K(1)$ bits controls coefficient magnification and certifies the sign. Their squarefree minimal polynomials and isolating intervals supply these approximations in polynomial time in the precision. All coefficients of retained scalars, rows and score differences have $O(\log(n+2))$ bits. Additions, comparisons, and ordered-dictionary operations therefore have polylogarithmic bit cost for fixed input. Summing the $O((n+1)^D)$ transitions per layer proves the stated bound.
+
+For sharpness use a separate Bob graph complete on $0,\ldots,b-1$, with toll matrix $C_{ii}=0$, $C_{ik}=10$ for $i\ne k$. Choose $\theta_2,\ldots,\theta_d\in(0,1)$ with $1,\theta_2,\ldots,\theta_d$ a rational basis of $K$, by subtracting integer parts from nonrational basis elements. Alice has one vertex and literal loop labels for idle $C$, both column shifts $\theta_\ell$ and $\theta_\ell-1$ for every pair $j=1,\ldots,b-1$, $\ell=2,\ldots,d$, and a probe for each Bob coordinate. Coordinate $0$ is the unshifted reference and stays exactly zero.
+
+For nonnegative counts $t_{j,\ell}$ with total at most $n$, execute that many occurrences of each rotation generator across its two signs. At each occurrence choose the sign keeping its coordinate in $[0,1)$. If incoming coordinates lie in $[0,1)$, an off-diagonal candidate exceeds the diagonal candidate in the same column by $10+A_i-A_k>9$, independently of the common column displacement. Thus actual literal minima give
+
+$$
+A_0=0,\qquad
+A_j=\left\{\sum_{\ell=2}^d t_{j,\ell}\theta_\ell\right\}\quad(1\le j<b),
+\qquad W=0.
+$$
+
+Idle padding puts every tuple at horizon $n$. Equality of two profiles would give, in a differing coordinate, a nontrivial integer relation among $1,\theta_2,\ldots,\theta_d$. Rational independence excludes this. Stars and bars gives $\binom{n+D}{D}$ distinct exhibited profiles at the same time and score. A probe with designated row $-32$ and other rows $1$ reads $A_j-32$ with a strictly minimizing designated row and a free terminal endpoint, separating any two exhibited profiles by one common literal suffix. This matches the upper exponent. If $b=1$ or $d=1$, $D=0$, the rotation index set is empty and the construction gives the single profile, as required. $\square$
+
+The min-plus recurrence is pre-existing: Theory #229 and the main repository's `MeyerovitchYoungQ61Complete.lean` already implement the free-endpoint finite-horizon reduction. The new use of primitivity is the uniform real-spread bound permitting the number-field coefficient count. The common-toll sharpness graph is a separate witness from the nonuniform graph of §§66–78; the physical grid and probe mechanism is credited to Theory #429. No asymptotic exact-value algorithm for all primitive inputs follows from this fixed-input horizon theorem.
+
+## 80. Sources, independent approvals and scope of this continuation
+
+The supplied [stationary renewal proof](../q61-equilibrium-continuation-20261205/stationary-renewal.txt) and its [approved independent Codex audit](../q61-equilibrium-continuation-20261205/stationary-audit.json) support §§76–77. The standard inputs are Kac's return-time formula, Abramov's induced entropy formula, and Bowen's intrinsic ergodicity theorem for expansive systems with periodic specification. The graph-specific splice and zero-rate identities are from Theory #430; the periodic specification is the explicit gluing result of Theory #431. [Public stationary-law registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7425845301).
+
+The supplied [quantitative pressure proof](../q61-equilibrium-continuation-20261205/low-temperature-rate.txt) is the ordinary mathematical consequence recorded in the [independent pressure audit](../q61-equilibrium-continuation-20261205/pressure-audit.json). The supplied [primitive score-width proof](../q61-equilibrium-continuation-20261205/primitive-score-width.txt) and [approved independent transfer audit](../q61-equilibrium-continuation-20261205/transfer-audit.json) support §79, including the explicit unshifted reference coordinate. [Public width registration](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7425858444). These supplied proofs and audit envelopes are preserved byte for byte. The current publication owner supplied the editorial continuation and checked the approval/input hashes; no additional agents or oracle calls were used for this continuation.
+
+Finite exact replay is corroboration rather than an all-length proof. The stationary audit records $585$ Alice words, $43{,}275$ literal Bob walks, $5{,}329$ splice checks and $34{,}164$ first-probe suffix checks with no failures. The pressure audit records $4{,}681$ Alice words and $1{,}038{,}603$ literal Bob walks through horizon $4$, and exact ground counts through horizon $40$. These are prior independent audit computations, not new runs by this publication owner. The all-horizon, equilibrium and weak-limit conclusions rely on the proofs above. No Lean/kernel verification or main-repository change is claimed; the new formalizable claims remain outstanding in the Theory ledger.
+
+These are repo-derived continuations for the specified pressure graph and the stated fixed-input number-field model. They do not settle unrestricted Q6.1 or universal quadratic-field membership, which remains open. Theory #68, Theorem 22.1 already supplies the exact-output obstruction on its promised hard family for representations with decidable zero comparison. Neither a finite-horizon algorithm nor a profile-width lower bound removes that obstruction.
+
+## 追加锚（本行以下为增补区）
