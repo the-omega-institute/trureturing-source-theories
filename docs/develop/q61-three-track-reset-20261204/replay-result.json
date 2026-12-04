@@ -1,0 +1,921 @@
+{
+  "status": "PASS",
+  "arithmetic": "exact Q(sqrt(2)), Fraction pairs",
+  "theory_pin": "a8c53038192a22997cc00fc18f41615553358ccb",
+  "cases": [
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "S": [
+        "0",
+        "0"
+      ],
+      "value": [
+        "0",
+        "0"
+      ],
+      "uncut_rate": [
+        "0",
+        "0"
+      ],
+      "clipped_period_rate": [
+        "1/3",
+        "-1/4"
+      ],
+      "periodic_optimizer": false,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 0,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1/12",
+          "0"
+        ],
+        [
+          "1/12",
+          "0"
+        ],
+        [
+          "1/12",
+          "0"
+        ]
+      ],
+      "S": [
+        "1/4",
+        "0"
+      ],
+      "value": [
+        "1/4",
+        "-1/8"
+      ],
+      "uncut_rate": [
+        "1/4",
+        "-1/8"
+      ],
+      "clipped_period_rate": [
+        "5/12",
+        "-1/4"
+      ],
+      "periodic_optimizer": false,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1/6",
+          "0"
+        ],
+        [
+          "1/6",
+          "0"
+        ],
+        [
+          "1/6",
+          "0"
+        ]
+      ],
+      "S": [
+        "1/2",
+        "0"
+      ],
+      "value": [
+        "1/2",
+        "-1/4"
+      ],
+      "uncut_rate": [
+        "1/2",
+        "-1/4"
+      ],
+      "clipped_period_rate": [
+        "1/2",
+        "-1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1/3",
+          "0"
+        ],
+        [
+          "1/3",
+          "0"
+        ],
+        [
+          "1/3",
+          "0"
+        ]
+      ],
+      "S": [
+        "1",
+        "0"
+      ],
+      "value": [
+        "2/3",
+        "-1/4"
+      ],
+      "uncut_rate": [
+        "1",
+        "-1/2"
+      ],
+      "clipped_period_rate": [
+        "2/3",
+        "-1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "1/16",
+          "0"
+        ]
+      ],
+      "S": [
+        "7/16",
+        "0"
+      ],
+      "value": [
+        "7/16",
+        "-7/32"
+      ],
+      "uncut_rate": [
+        "7/16",
+        "-7/32"
+      ],
+      "clipped_period_rate": [
+        "23/48",
+        "-1/4"
+      ],
+      "periodic_optimizer": false,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "1/8",
+          "0"
+        ]
+      ],
+      "S": [
+        "1/2",
+        "0"
+      ],
+      "value": [
+        "1/2",
+        "-1/4"
+      ],
+      "uncut_rate": [
+        "1/2",
+        "-1/4"
+      ],
+      "clipped_period_rate": [
+        "1/2",
+        "-1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "S": [
+        "1",
+        "0"
+      ],
+      "value": [
+        "2/3",
+        "-1/4"
+      ],
+      "uncut_rate": [
+        "1",
+        "-1/2"
+      ],
+      "clipped_period_rate": [
+        "2/3",
+        "-1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "S": [
+        "3",
+        "0"
+      ],
+      "value": [
+        "4/3",
+        "-1/4"
+      ],
+      "uncut_rate": [
+        "3",
+        "-3/2"
+      ],
+      "clipped_period_rate": [
+        "4/3",
+        "-1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "S": [
+        "1",
+        "0"
+      ],
+      "value": [
+        "2/3",
+        "-1/4"
+      ],
+      "uncut_rate": [
+        "1",
+        "-1/2"
+      ],
+      "clipped_period_rate": [
+        "2/3",
+        "-1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "S": [
+        "0",
+        "0"
+      ],
+      "value": [
+        "0",
+        "0"
+      ],
+      "uncut_rate": [
+        "0",
+        "0"
+      ],
+      "clipped_period_rate": [
+        "-5/12",
+        "1/4"
+      ],
+      "periodic_optimizer": false,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 0,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "1/12",
+          "0"
+        ],
+        [
+          "1/12",
+          "0"
+        ],
+        [
+          "1/12",
+          "0"
+        ]
+      ],
+      "S": [
+        "1/4",
+        "0"
+      ],
+      "value": [
+        "-1/8",
+        "1/8"
+      ],
+      "uncut_rate": [
+        "-1/8",
+        "1/8"
+      ],
+      "clipped_period_rate": [
+        "-1/3",
+        "1/4"
+      ],
+      "periodic_optimizer": false,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "1/6",
+          "0"
+        ],
+        [
+          "1/6",
+          "0"
+        ],
+        [
+          "1/6",
+          "0"
+        ]
+      ],
+      "S": [
+        "1/2",
+        "0"
+      ],
+      "value": [
+        "-1/4",
+        "1/4"
+      ],
+      "uncut_rate": [
+        "-1/4",
+        "1/4"
+      ],
+      "clipped_period_rate": [
+        "-1/4",
+        "1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "1/3",
+          "0"
+        ],
+        [
+          "1/3",
+          "0"
+        ],
+        [
+          "1/3",
+          "0"
+        ]
+      ],
+      "S": [
+        "1",
+        "0"
+      ],
+      "value": [
+        "-1/12",
+        "1/4"
+      ],
+      "uncut_rate": [
+        "-1/2",
+        "1/2"
+      ],
+      "clipped_period_rate": [
+        "-1/12",
+        "1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "1/16",
+          "0"
+        ]
+      ],
+      "S": [
+        "7/16",
+        "0"
+      ],
+      "value": [
+        "-7/32",
+        "7/32"
+      ],
+      "uncut_rate": [
+        "-7/32",
+        "7/32"
+      ],
+      "clipped_period_rate": [
+        "-13/48",
+        "1/4"
+      ],
+      "periodic_optimizer": false,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "1/8",
+          "0"
+        ]
+      ],
+      "S": [
+        "1/2",
+        "0"
+      ],
+      "value": [
+        "-1/4",
+        "1/4"
+      ],
+      "uncut_rate": [
+        "-1/4",
+        "1/4"
+      ],
+      "clipped_period_rate": [
+        "-1/4",
+        "1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "S": [
+        "1",
+        "0"
+      ],
+      "value": [
+        "-1/12",
+        "1/4"
+      ],
+      "uncut_rate": [
+        "-1/2",
+        "1/2"
+      ],
+      "clipped_period_rate": [
+        "-1/12",
+        "1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "S": [
+        "3",
+        "0"
+      ],
+      "value": [
+        "7/12",
+        "1/4"
+      ],
+      "uncut_rate": [
+        "-3/2",
+        "3/2"
+      ],
+      "clipped_period_rate": [
+        "7/12",
+        "1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    },
+    {
+      "alpha": [
+        "-1/2",
+        "1/2"
+      ],
+      "rewards": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "S": [
+        "1",
+        "0"
+      ],
+      "value": [
+        "-1/12",
+        "1/4"
+      ],
+      "uncut_rate": [
+        "-1/2",
+        "1/2"
+      ],
+      "clipped_period_rate": [
+        "-1/12",
+        "1/4"
+      ],
+      "periodic_optimizer": true,
+      "counts": {
+        "physical_formula": 90,
+        "potential": 90,
+        "uncut_potential": 54,
+        "contact_outputs": 18,
+        "assignments": 12,
+        "alice_words": 774,
+        "bob_walks": 11304,
+        "closed_periods": 258,
+        "critical_prefixes": 256,
+        "product_obstructions": 1,
+        "period_eigenrows": 16
+      }
+    }
+  ],
+  "totals": {
+    "physical_formula": 1620,
+    "potential": 1620,
+    "uncut_potential": 972,
+    "contact_outputs": 324,
+    "assignments": 216,
+    "alice_words": 13932,
+    "bob_walks": 203472,
+    "closed_periods": 4644,
+    "critical_prefixes": 4608,
+    "product_obstructions": 16,
+    "period_eigenrows": 288
+  },
+  "scope": "Finite corroboration; all-length claims use proof.txt."
+}

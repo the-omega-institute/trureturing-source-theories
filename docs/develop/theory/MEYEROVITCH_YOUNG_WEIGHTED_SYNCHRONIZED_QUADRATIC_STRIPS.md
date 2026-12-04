@@ -2051,3 +2051,248 @@ For every $r\in[-1,1]$, no eventually periodic Alice word attains (18.17). For a
 The theorem extends the all-critical affine-rigidity mechanism in §12 to a covering equal-mean exchange on arbitrarily many Alice tracks, without first supplying the additivity or uncut-cap certificates of §§16–17. Its interval-exchange input is the component construction and rank-two unique ergodicity already cited there from Boshernitzan, *Rank Two Interval Exchange Transformations*, Theorems 1.1 and 2.16–2.17. The native `Q61CriticalPotential` supplies related physical word-gain, half-Lipschitz and Bellman ingredients; no Lean verification of Theorem 18.1 is asserted. Finite exact replay corroborates the original matrices, free-endpoint minima and example conventions; the all-length conclusions use the proofs above. For general inputs in the present class with $V>\mu$, exact value, field membership, a finite reset-duration cutoff and periodic attainment remain undetermined by this theorem. The example explicitly rules out a general strict-branch periodic-attainment conclusion. Inputs without the supplied covering equal-mean exchange and unrestricted Meyerovitch–Young Question 6.1 remain outside its scope.
 
 ## 追加锚（本行以下为增补区）
+
+## 19. Three critical tracks: exact uncut/reset transition and inclusive periodic attainment
+
+This batch continues §§17–18 from Theory commit `a8c53038192a22997cc00fc18f41615553358ccb`, without changing their statements. The new family has phase-dependent switching rewards, uses all three critical tracks, and has a nonsofic critical carry language. A physical potential computes both its uncut branch and its larger reset branch. This is a family in the original offline model of Meyerovitch–Young Question 6.1, rather than an algorithm for all primitive pairs. In particular, nonsoficity below is not identified with failure of the finite normalized weighted-row hypothesis in §7.
+
+### 19.1. Original finite matrices, row update and literal contacts
+
+Put $K=\mathbb Q(\sqrt2)$. Choose irrational $\alpha\in K$ with $0<\alpha<1/3$, and $u,v,w\in K\cap[0,1]$. Write
+
+$$
+s=1-\alpha,\qquad \delta=1-3\alpha>0,\qquad S=u+v+w.
+\tag{19.1}
+$$
+
+Alice has vertices $0,1,2$ and two original edges, named $A$ and $B$, for every ordered pair of vertices, including loops. Thus Alice's graph is finite and primitive. Bob has the complete two-state graph with loops. Every original payoff is finite and belongs to $K$. Alice supplies the whole edge word before Bob minimizes; both Bob endpoints and Alice's terminal vertex are free. Alice's initial vertex may be prescribed.
+
+The native reward arrays on the two carry charts are
+
+$$
+M_A=\begin{pmatrix}0&u&-3\\-3&0&-3\\w&-3&0\end{pmatrix},
+\qquad
+M_B=\begin{pmatrix}0&-3&-3\\-3&0&v\\-3&-3&0\end{pmatrix}.
+\tag{19.2}
+$$
+
+For chart $A$ take $(k,l,h)=(\alpha,0,s)$, and for chart $B$ take $(k,l,h)=(\alpha-1,s,1)$. If $\tau=(M_A)_{ij}$ or $(M_B)_{ij}$ on its chart, the original edge $i\to j$ has the Bob payoff matrix
+
+$$
+Q(k,\tau,l,h)=
+\begin{pmatrix}
+\tau+k/2&\tau-k/2-l\\
+\tau+k/2+h&\tau-k/2
+\end{pmatrix}.
+\tag{19.3}
+$$
+
+For an Alice word $e_1\cdots e_n$, propagate the entire conditional Bob row by
+
+$$
+r^{(0)}=(0,0),\qquad
+r^{(t+1)}_b=\min_{a\in\{0,1\}}\bigl(r^{(t)}_a+Q_{e_{t+1}}(a,b)\bigr),
+\qquad W_n=\min_b r^{(n)}_b.
+\tag{19.4}
+$$
+
+This is exactly minimization over all $2^{n+1}$ Bob walks, with both endpoints free. Write $r=(g+x/2,g-x/2)$. Direct column minimization of (19.3) gives
+
+$$
+p=\operatorname{clamp}(x,l,h),\qquad y=p+k,\qquad
+g'-g=\tau-\tfrac12|x-p|.
+\tag{19.5}
+$$
+
+The actual initial phase is $x_0=0$. The closed interval $X=[0,1]$ is invariant under every original edge. At the common guard contact $x=s$, an $A$ edge has the actual output $1$ and a $B$ edge has the actual output $0$; both have gain $\tau$. These are two legal, distinct outputs, with no endpoint identification. At $x=0$ the $A$ edge is uncut, and at $x=1$ the $B$ edge is uncut. An edge outside its closed guard is still an original legal edge and has precisely the clipping loss in (19.5). In particular, if $G_n$ is the sum of center gains, then
+
+$$
+r^{(n)}=(G_n+x_n/2,G_n-x_n/2),\qquad W_n=G_n-x_n/2.
+\tag{19.6}
+$$
+
+The unique maximum assignment of each array in (19.2) is the identity, with weight zero. A nonidentity transposition has weight at most $-2$. The largest possible three-cycle weight on $A$ is $u+w-3\le-1$, and on $B$ it is at most $v-6\le-5$. Thus the selected edges are the zero-reward self-loops. They give three irrational-rotation components, each of mean $\mu=0$. The simultaneous permutation lift has six components, all three label means in each are zero, and full deviation support gives one three-label SCC in each component. Every preferred-path gain discrepancy is identically zero at every horizon. These facts are independent of the reward parameters.
+
+For $S>0$, there is also an actual open-product obstruction. The word $AAB$ is uncut on the nonempty interval $(\delta,1-2\alpha)$, of length $\alpha$. Its path $2\to0\to1\to2$ gains $S$, and the other two diagonal product positions have their zero-gain preferred paths. Hence
+
+$$
+d(M_AM_AM_B)\ge S>0,
+\tag{19.7}
+$$
+
+although both one-step assignment weights are zero. This is a realizable open physical product, not a declaration that its virtual initial phase is reachable from the zero row. The actual-start proof follows.
+
+### 19.2. Exact physical value at every closed threshold
+
+**Theorem 19.1 (Three-track value and sharp attaining boundary).** For the eighteen original matrices (19.3), let $M_n(a)$ be the maximum of (19.4) over all length-$n$ Alice words starting at a prescribed vertex $a$, with terminal vertex free. Then, for every $a$,
+
+$$
+M_n(a)=nV+O(1),\qquad
+V=\max\left(\alpha S,\frac S3-\frac{1-3\alpha}{6}\right)
+=\begin{cases}
+\alpha S,&0\le S\le\tfrac12,\\
+S/3-\delta/6,&\tfrac12\le S\le3.
+\end{cases}
+\tag{19.8}
+$$
+
+The true uncut rate is $\alpha S$ throughout. There exists an eventually periodic original Alice word attaining $V$ if and only if $S\ge1/2$. In that inclusive case the period
+
+$$
+P=(A:2\to0,\ A:0\to1,\ B:1\to2)
+\tag{19.9}
+$$
+
+attains $V$, after a finite original connector when needed. An actual uncut orbit from the zero row attains $\alpha S$ and uses all three critical tracks. In particular, both periodic-attainment outcomes occur in the strict branch $V>\mu$.
+
+For every closed threshold $\theta\in K$, exact field comparison gives
+
+$$
+V\le\theta\quad\Longleftrightarrow\quad
+\alpha S\le\theta\ \text{ and }\ S/3-\delta/6\le\theta.
+\tag{19.10}
+$$
+
+At the selected mean $\mu=0$, equality $V=\mu$ holds exactly when $S=0$.
+
+**Proof.** Set
+
+$$
+\begin{aligned}
+\beta&=\min(S,1/2),&q&=(S-\beta)/3,
+&\lambda&=\alpha\beta+q=S/3-\beta\delta/3,\\
+c_1&=0,&c_0&=u-q,&c_2&=u+w-2q,\qquad H_i(x)=\beta x+c_i.
+\end{aligned}
+\tag{19.11}
+$$
+
+Since $\delta>0$, $\lambda$ is the maximum in (19.8). For every original physical edge $i\to j$, including its clipped parts, we claim
+
+$$
+\operatorname{gain}\le\lambda+H_i(x)-H_j(y).
+\tag{19.12}
+$$
+
+Using (19.5), its slack is
+
+$$
+D=\lambda-\tau+c_i-c_j-\beta k
+  +\beta(x-p)+\tfrac12|x-p|.
+\tag{19.13}
+$$
+
+The last two terms are at least $(1/2-\beta)|x-p|\ge0$. For a diagonal edge the first four terms are $q$ on $A$, and $q+\beta$ on $B$. They are zero on $A:2\to0$, $A:0\to1$ and $B:1\to2$: use $c_2-c_0=w-q$, $c_0-c_1=u-q$, and $c_1-c_2=v-q-\beta$.
+
+Every remaining entry is $-3$ and has strictly positive slack on its full physical domain. Indeed
+
+$$
+c_0=(2u-v-w+\beta)/3,\qquad
+c_2=(u+w-2v+2\beta)/3
+\tag{19.14}
+$$
+
+lie between $-2/3$ and $1$. Hence $-2/3\le H_i(x)\le3/2$ on $X$. Since the actual gain of such an entry is at most $-3$ and $\lambda\ge0$, its slack is at least $3-13/6=5/6$. This proves (19.12) for all eighteen original edges and all their contacts and clipping sides.
+
+Telescoping from (19.4) yields the uniform all-word bound
+
+$$
+W_n\le n\lambda+H_a(0)-H_{i_n}(x_n)-x_n/2
+      \le n\lambda+O(1).
+\tag{19.15}
+$$
+
+For the uncut rate, instead take $\beta=S$, $q=0$ and $\lambda_u=\alpha S$, and write
+
+$$
+F_i(x)=Sx+d_i,\qquad(d_0,d_1,d_2)=(u,0,u+w).
+\tag{19.16}
+$$
+
+Only on an uncut edge, the slack $\lambda_u+F_i(x)-\tau-F_j(x+k)$ is zero on the three switching positions and on the $A$ self-loops, and is $S$ on the $B$ self-loops. For a $-3$ entry it is $3+d_i-d_j$ on $A$ or $3+S+d_i-d_j$ on $B$, each at least $1$. Thus all literal uncut paths satisfy $G_n\le n\alpha S+O(1)$, even when $S>1/2$; a full physical inequality at slope $S$ is not asserted in that case.
+
+Now start at vertex $2$ with the actual Bob row $(0,0)$. Put $t_n=\{n\alpha\}$ and assign the tracks by
+
+$$
+C_2=[0,\alpha),\qquad C_0=[\alpha,2\alpha),\qquad C_1=[2\alpha,1).
+\tag{19.17}
+$$
+
+From track $2$ use $A:2\to0$, from track $0$ use $A:0\to1$, and from track $1$ use its $A$ self-loop until $t_n\ge s$, when use $B:1\to2$. Each rule sends the stated phase interval to the next correct track; $3\alpha<1$ guarantees the two $A$ steps after each $B$. Every step is literally uncut, the phase is $x_n=t_n$, and the initial states after one and two edges are exactly $(0,\alpha)$ and $(1,2\alpha)$. Thus the half-open track boundaries in (19.17) are resolved by actual edges, rather than a limiting phase convention. Every chosen edge is tight for (19.16), so for every $n\ge0$,
+
+$$
+\begin{aligned}
+G_n&=n\alpha S+u+w-F_{i_n}(t_n),\\
+r^{(n)}&=\left(n\alpha S+u+w-F_{i_n}(t_n)+t_n/2,
+                    n\alpha S+u+w-F_{i_n}(t_n)-t_n/2\right),\\
+W_n&=n\alpha S+u+w-F_{i_n}(t_n)-t_n/2.
+\end{aligned}
+\tag{19.18}
+$$
+
+The correction is bounded. This proves the exact uncut rate and an actual-start lower bound at every length. Irrational rotation equidistribution gives track frequencies $\alpha,\alpha,1-2\alpha$ on tracks $2,0,1$ and carry-$B$ frequency $\alpha$; the exact gain identity itself needs no ergodic theorem.
+
+The original word $P$ in (19.9), also from the actual zero row, has phases
+
+$$
+0\longmapsto\alpha\longmapsto2\alpha\longmapsto0.
+\tag{19.19}
+$$
+
+Only the last edge clips: its projection is from $2\alpha$ up to $s$, with distance $\delta$. The gains are $w,u,v-\delta/2$. Consequently
+
+$$
+W(P)=S-\delta/2,\qquad
+r(P^m)=\bigl(m(S-\delta/2),m(S-\delta/2)\bigr)
+\quad(m\ge0).
+\tag{19.20}
+$$
+
+The prefixes of $P^\infty$ of lengths $3m+r$, $r\in\{0,1,2\}$, differ from $mW(P)$ by one of three fixed finite corrections. Thus they give the all-length lower bound $n(S/3-\delta/6)-O(1)$, not merely a bound along multiples of three. Together with (19.18) and (19.15) this proves (19.8) from vertex $2$.
+
+For any other prescribed start, prepend one original connector to vertex $2$. It leaves a finite Bob row. Min-plus propagation by the same tail is nonexpansive in the sup norm: if $\|r-\widetilde r\|_\infty\le C$, then the two propagated rows and their terminal minima differ by at most $C$ at every tail length. Compare the connector row with $(0,0)$ in (19.18) or (19.20). Its fixed length and bounded comparison cost preserve both the asymptotic rate and the all-length $O(1)$ estimate. This does not reset Bob for free at the connector.
+
+It remains to prove that the attaining boundary is necessary. If $S<1/2$, then $\beta=S<1/2$, and (19.13) is strictly positive at every strict clip, including the favorable switching edges. It is already strictly positive everywhere on a $-3$ entry. Take any nonempty legal closed Alice period of length $p$. Its physical map is a continuous self-map of $[0,1]$, hence has a fixed point. The corresponding period must have a strict clip. Otherwise each step is a translation, including a zero-overshoot closed contact, so its total real displacement is $p\alpha+z$ for an integer $z$, which cannot vanish.
+
+Sum (19.12) around this fixed physical period. The potentials cancel and at least one strict slack remains. Thus its total center gain is strictly less than $p\lambda$. From the centered row at the fixed phase, repeating the period adds exactly this center gain each time, with unchanged phase, so its limiting free-terminal payoff per edge is strictly below $V$. Nonexpansiveness transfers that rate to every finite initial Bob row. A finite prefix has no effect on the rate, and an eventually periodic legal Alice path has a closed tail period. Hence none attains $V$ when $S<1/2$.
+
+For $S\ge1/2$, (19.20) attains $V$. At $S=1/2$ its clipping loss is exactly compensated by the saturated slope $\beta=1/2$ in (19.13); the equality case must therefore be included. Finally, (19.10) and the assertion at $\mu=0$ follow directly from (19.8). $\square$
+
+### 19.3. A nonsofic critical language and explicit parameter cases
+
+**Proposition 19.2 (Nonsofic critical carry shift).** The compact shift orbit closure of the $A/B$ coding of the uncut critical orbit (19.17) is nonempty and nonsofic. Its three-track critical edge shift is also nonsofic.
+
+**Proof.** On every finite segment of length $n$, rotation by $\alpha$ has a number of $B$ carries differing from $n\alpha$ by at most one. The same inequality holds for every finite block in the compact shift orbit closure, by passage to limits. Thus every sequence in this closure has $B$ frequency $\alpha$, which is irrational; none is periodic. The closure is nonempty: one may take limits of shifted longer interior segments of the actual one-sided orbit to obtain its two-sided language shift. Every nonempty sofic shift has a periodic point, obtained from a directed cycle in a finite labeled presentation after discarding vertices not on bi-infinite paths. This contradicts the frequency conclusion. The three-track edge shift has this carry shift as a letterwise factor. A factor of a sofic shift is sofic, so the edge shift cannot be sofic either. $\square$
+
+Nonsoficity here concerns the selected uncut symbolic language. It does not identify this shift with the endpoint-order non-improvable pair shift in Meyerovitch–Young Equation (19), or give a new answer to Question 6.2. For $S>1/2$ the uncut orbit is not a physical value optimizer. Nor does nonsoficity imply that the union of normalized max-plus reward rows in §7 is infinite, or exclude finite potential certificates, rotation codings or MSO descriptions. No finite graph presentation of the critical language is used in Theorem 19.1.
+
+**Example 19.3 (Both sides of the transition with unchanged preferred data).** Take $\alpha=1-\sqrt2/2$. If $u=v=w=1/12$, then $S=1/4$ and
+
+$$
+V=1/4-\sqrt2/8>0=\mu,\qquad
+W(P)/3=5/12-\sqrt2/4<V.
+\tag{19.21}
+$$
+
+The actual uncut aperiodic optimizer uses all three tracks, and no eventually periodic optimizer exists. If $u=v=w=1/6$, then $S=1/2$ and $V=1/2-\sqrt2/4$; $P$ already attains this closed transition value. If $u=v=w=1/3$, then $S=1$ and
+
+$$
+\text{uncut rate}=1-\sqrt2/2,\qquad
+V=2/3-\sqrt2/4>1-\sqrt2/2,
+\tag{19.22}
+$$
+
+with $P$ attaining the larger physical value. The preferred identity, the three-label SCCs in its simultaneous lift, all preferred means and all preferred discrepancies are unchanged across these inputs. The two native matrices depend on the chart and their favorable switches form a cycle using all three tracks. The attained high branch distinguishes this family from the constant-matrix Example 18.2, which has no periodic optimizer for any of its parameters.
+
+These rational-reward specializations satisfy the existing finite-row certificate of Theorem 8.1: either native chart is fully supported, and its reward-lattice condition holds with $\lambda_0=H=U(i)=0$ and respective positive reward units $1/12$, $1/6$ and $1/3$. Every $-3$ entry is also an integer multiple of the indicated unit. More generally rational $u,v,w$ admit a common positive rational unit. Thus the nonsofic carry language in these examples coexists with finite admissible normalized weighted rows. No infinite-row assertion for arbitrary $K$-valued rewards is made.
+
+### 19.4. Sources, exact replay and remaining scope
+
+The original offline question is Meyerovitch–Young, [arXiv:2603.21449v1, Equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). The physical row conventions, assignment lift and equal-mean boundary are those of §§17–18 at the stated Theory pin. Theorem 19.1, Proposition 19.2 and Example 19.3 are repo-derived December 4, 2026 results, adapted from this attempt's `proof.txt`; the family is not attributed to the cited literature. The prior equal-rate attempt is reused for its field-arithmetic implementation and conceptual ingredients. Its general equality test and constant-matrix special case are already Theorem 18.1 and Example 18.2 and are not claimed again as new results.
+
+The supplied standalone [exact replay](../q61-three-track-reset-20261204/replay.py) uses Fraction-pair arithmetic in $K$. Its Bob-walk enumeration is independent of the conditional-row propagation. The [recorded result](../q61-three-track-reset-20261204/replay-result.json), reproduced with identical bytes during publication, reports PASS on eighteen parameter cases, with two exact irrational values of $\alpha$ and zero, low, boundary, high and asymmetric rewards: 1,620 physical-formula checks, 1,620 full physical-potential checks, 972 uncut-potential checks, 324 literal contact-output checks, 216 one-step assignments, 13,932 legal Alice words with all 203,472 Bob walks for those words, 4,644 closed-period fixed-point/Bob-cycle-mean checks, 4,608 exact zero-row critical prefixes, sixteen positive-product obstructions and 288 repeated-period eigenrows. These finite checks corroborate the original conventions and formulas. The all-length value, nonsoficity and all-period attainment criterion are proved above.
+
+The assigned [independent ordinary-proof audit](../q61-three-track-reset-20261204/audit.txt) approves this concrete exact family and reports no blocking mathematical error. It matched the [research proof](../q61-three-track-reset-20261204/proof.txt), replay and result by SHA-256, compared the pinned Theory and the original paper, and independently reproduced every recorded case and total. Its [additional exact evidence](../q61-three-track-reset-20261204/replay-evidence.json) covers fifteen parameter cases with genuinely irrational rewards, including an asymmetric $S=1/2$ input and points $1/10000$ to either side: 1,350 independently assembled raw-matrix/formula/potential checks, 1,920 actual-start critical prefixes, fifteen reset periods and all 240 Bob walks for those periods. The audit's scope clarification about the rational examples and Theorem 8.1 is incorporated above. This is ordinary proof review and finite exact corroboration, not Lean/kernel verification. The supplied research proof and replay are the originating artifacts; this append and its source-theory intake were prepared separately for publication.
+
+This gives an explicit exact family in the positive-open-cycle regime, where §11 alone supplies strict rise rather than its value. It is not asserted to fall outside every §17.2 certificate at its now-known true uncut rate. No generic algorithm for arbitrary equal-mean three-track SCCs, no general reset-duration cutoff and no removal of §7's separate finite normalized-row hypothesis is proved. The broader exact-value and attainment problem for all primitive pairs in original Question 6.1 remains open. No Lean verification or frozen declaration for this batch is asserted.
+
+## 追加锚（本行以下为增补区）

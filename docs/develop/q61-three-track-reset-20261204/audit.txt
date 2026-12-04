@@ -1,0 +1,259 @@
+Independent review of the three-track switching/reset family
+
+Verdict: APPROVE as a concrete exact family, with the scope limits below.
+No blocking mathematical error was found. This is an ordinary proof audit
+and exact finite replay, not a Lean/kernel verification or a general
+solution to Meyerovitch--Young Question 6.1.
+
+Reviewed inputs and source identity
+
+The final reviewed ../proof.txt has SHA-256
+12f7cad7606cd79193224a02844378d398362871fd2a5a38381e2584fb56d828.
+An earlier read had hash f3ee863107c6175b18798ce43c20e580d2209a2086b10f8c98a62234c14423a3;
+the later version adds the replay counts in section 8. The mathematical
+argument reviewed is unchanged. ../replay.py has SHA-256
+7e9784c4ffe55c884f693722c2b60c84c3d6d29f9f37ea298dc906d223ffadfa,
+and ../replay-result.json has SHA-256
+acaef666da8e3e469c200bcdf607da3c782f529b1e070c7044335ed95ce2607d.
+
+The Theory source was read from the shared source-theories checkout.
+Its complete bytes were independently matched to the read-only raw URL
+https://raw.githubusercontent.com/the-omega-institute/trureturing-source-theories/a8c53038192a22997cc00fc18f41615553358ccb/docs/develop/theory/MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md
+Both have SHA-256
+ba1394b7a8b01ff7ced50b2cfed8f8b39d0e4e172f81ec9c1e9de3a3acea27f5.
+No Git invocation was used to obtain or inspect this source.
+
+The current arXiv abstract page lists only v1, submitted 22 March 2026.
+The live https://arxiv.org/html/2603.21449v1 was read; its response had
+SHA-256 584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543.
+Comparison uses its section 4, equations (6)--(7), and Questions 6.1--6.2.
+The attributed earlier proof has the asserted SHA-256
+481aa069252b51dfc9a0e0baf667e19bf75d828883095c22cd06a8e9ce6bd875,
+and its section 7 really is "Validation and limits".
+
+1. Original offline model and physical conventions: verified.
+
+There are eighteen distinct original Alice edges: two for each of the
+nine ordered vertex pairs. The resulting directed multigraph is complete
+with loops, hence primitive. Bob's four directed transitions, including
+loops, are all present. Each of their payoffs is a finite entry of Q and
+belongs to K=Q(sqrt(2)); there are no artificial infinite Bob payoffs or
+deleted outside-guard actions. This is an actual subclass of the paper's
+primitive-pair game, with Bob as G and Alice as H in its notation.
+
+Min-plus propagation starts with the full row (0,0). Keeping both
+conditional Bob scores implements minimization over Bob's entire walk
+after Alice has supplied the word. The final payoff is min(row), so both
+Bob endpoints are free. Alice's terminal vertex is also free. The paper's
+value permits all Alice starts; proving the same value for every prescribed
+start proves that original value as well.
+
+For row (g+x/2,g-x/2), direct column minima give the claimed clamp map and
+center gain: p=clamp(x,l,h), y=p+k, gain=tau-|x-p|/2. On either chart this
+preserves [0,1]. At x=s the A edge outputs 1 and the B edge outputs 0;
+these are distinct physical outputs. Strict clips are still legal original
+edges with their actual losses. Since x remains nonnegative, the free Bob
+payoff is G-x/2. Replacing it by G at finite horizons would be incorrect;
+the submitted proof does not do that.
+
+2. Preferred means and the open-product obstruction: verified.
+
+The identity is uniquely optimal on each one-step native matrix. Every
+transposition has weight at most -2. The best possible nonidentity
+three-cycle is at most u+w-3<=-1 on A and v-6<=-5 on B. The three physical
+preferred components are irrational rotations with zero selected gains.
+The simultaneous permutation lift has six components; every label mean
+and every preferred gain discrepancy is zero. Full support makes each
+deviation graph one three-label SCC.
+
+AAB is uncut on (1-3alpha,1-2alpha), a nonempty interval of length alpha.
+The 2->0->1->2 path has gain S. The remaining preferred diagonal product
+positions have gain zero, so the product assignment is at least S. For
+S>0 this disproves assignment additivity despite identical preferred
+means. This is a genuine open physical itinerary. The proof correctly
+does not call its virtual phase the actual zero-row start.
+
+3. All-length upper bound and exact value: verified for all parameters.
+
+For beta=min(S,1/2), q=(S-beta)/3, lambda=alpha*beta+q, the submitted
+H_i(x)=beta*x+c_i has the correct slack
+
+  lambda-tau+c_i-c_j-beta*k + beta*(x-p)+|x-p|/2.
+
+The last part is nonnegative, and is strictly positive at every strict
+clip when S<1/2. On A diagonals the constant part is q; on B diagonals
+it is q+beta. On A:2->0, A:0->1 and B:1->2 it is exactly zero. These
+are all nonnegative. For every entry -3, the given uniform range
+-2/3<=H_i(x)<=3/2 yields slack at least 3-13/6=5/6. The bounds on c_0
+and c_2 used here are valid throughout 0<=u,v,w<=1.
+
+Thus every original edge, including every clip and contact, satisfies
+gain<=lambda+H_i(x)-H_j(y). Telescoping gives a uniform all-word and
+all-length bound; taking the free Bob terminal minimum only subtracts
+x_n/2. No restriction on the terminal Alice vertex or terminal suffix
+is introduced. The argument supplies a Bellman supersolution; it does
+not need to claim that this particular affine function is the canonical
+supremum solution of a Bellman equality.
+
+For the uncut problem, using slope S and offsets (u,0,u+w) gives the
+correct separate upper bound alpha*S, even if S>1/2. This steeper
+potential is used only where there is no clipping.
+
+The actual-start lower bounds below therefore prove exactly
+
+  V=max(alpha*S, S/3-(1-3alpha)/6).
+
+This belongs to K, and the two exact inequalities in the submitted (5)
+decide every closed threshold theta in K. Equality V=0 occurs precisely
+at S=0. The upper bound is analytic, not extrapolated from short words.
+
+4. Critical three-track orbit: verified, including consistency.
+
+The phase-to-track assignment is C_2=[0,alpha), C_0=[alpha,2alpha),
+C_1=[2alpha,1). Its proposed selected maps have the following images:
+
+  C_2 --A:2->0--> [alpha,2alpha) on track 0;
+  C_0 --A:0->1--> [2alpha,3alpha) on track 1;
+  [2alpha,s) on track 1 --A:1->1--> [3alpha,1) on track 1;
+  [s,1) on track 1 --B:1->2--> [0,alpha) on track 2.
+
+Because 3alpha<1, these images fit and cover the selected charts. This
+proves consistency for every step, rather than inferring it from a
+finite prefix. From the actual state (2,0), phases are {n alpha}; the
+first two transitions land at (0,alpha) and (1,2alpha) with the specified
+half-open conventions. The later orbit cannot hit s or return to 0 by
+irrationality. Every edge is tight for the uncut potential, so formula
+(9) is exact at every n and gives an actual infinite path with rate
+alpha*S. Each B crossing is followed by the two switching A edges.
+The bounded rotation carry discrepancy gives B frequency alpha; the
+track frequencies are alpha, alpha, 1-2alpha. All are positive.
+
+5. Reset lower bound, start transfer, and attainment: verified.
+
+The actual zero-row cycle P has phases 0,alpha,2alpha,0 and gains
+w,u,v-(1-3alpha)/2. Its only strict clip is the final B move, upwards
+from 2alpha to s before translation. The final row is exactly
+(S-delta/2,S-delta/2). Repetition therefore has rate S/3-delta/6.
+Together with the two upper bounds this proves both branches and
+their common equality at S=1/2.
+
+For any other Alice start, a finite original connector reaches vertex
+2 and leaves a finite Bob score row. Comparing this row to (0,0) and
+using sup-norm nonexpansiveness of all subsequent min-plus products
+changes all tail payoffs by at most one fixed constant. This justifies
+using the same fixed tails without resetting Bob for free. Bounded
+remainders of a period also do not affect the full asymptotic rate.
+
+For any nonempty closed Alice period, the continuous physical period
+map has a fixed point in [0,1]. A fixed orbit without a strict clip would
+have real displacement p*alpha+z, z integral, which cannot vanish.
+Zero-overshoot guard contacts do not evade this argument. For S<1/2
+the forced strict clip has positive Bellman slack, and the potential
+telescopes around this fixed period. Hence that period's center gain
+per step is strictly below V. Starting at its centered fixed-point row
+makes it an exact min-plus eigenrow; nonexpansiveness transfers its
+limiting rate to every finite initial row and every finite prefix.
+This proves nonattainment for ALL eventually periodic words, not only
+the enumerated short periods. No uniform gap across all periods is
+claimed or needed. For S>=1/2, P attains V, including at equality.
+
+Thus the correct criterion is existence of an eventually periodic
+optimizer iff S>=1/2, not iff S>1/2 and not only at S=1/2.
+
+6. Nonsoficity: verified for the stated orbit closures.
+
+Every finite carry block has B count within one of n*alpha. The same
+inequality passes to the compact shift orbit closure. Thus every point
+has irrational B frequency alpha and none is periodic. A nonempty
+sofic shift contains a periodic point, so this carry shift is nonsofic.
+The orbit closure of the chosen three-track edge coding has this carry
+shift as a factor; so it too is nonsofic. One may formulate this using
+the two-sided factor language of the recurrent rotation orbit, avoiding
+any one-sided/two-sided terminological ambiguity.
+
+This is a statement about the selected uncut orbit language. It neither
+identifies that language with the paper's endpoint-order non-improvable
+pair shift Y-dagger in (19), nor proves a new answer to Question 6.2.
+For S>1/2 this uncut orbit is not even a physical value optimizer.
+
+7. Comparison with the pinned Theory and original questions.
+
+Theory 17.1 already has a phase-dependent two-letter equal-mean SCC
+assignment obstruction. Its two-track example is not this formula or
+this reset transition. Theory 17.2 already supplies a general algorithm
+under a finite critical-subexchange certificate, a global uncut cap at
+its supplied rate, and a strict outside-drift certificate. The submitted
+family does not prove exclusion from every such certificate, and the
+proof explicitly preserves that limit. Theory 11.1's positive-open-cycle
+alternative supplies strict rise but does not itself compute this exact
+higher value.
+
+Theory 18.1 already gives the covering equal-mean test V=mu versus V>mu;
+its strict branch supplies a repeatable lower-bound word, not an exact
+general strict-branch value. The submitted selected identity has mu=0,
+so S>0 lies in that strict branch. The family now explicitly computes
+both the higher uncut rate and the potentially still higher reset rate.
+
+Example 18.2 already has an exact three-track equal-mean family with a
+constant native matrix and NO eventually periodic optimizer for any
+parameter. The present chart-dependent family has a favorable switching
+cycle using all three tracks and a periodic optimizer on S>=1/2.
+Accordingly the submitted result is not that example merely renamed.
+This novelty assessment is relative to the requested pin; it is not an
+exhaustive claim of priority against all literature.
+
+The original paper's Question 6.1 asks for a terminating exact-value
+algorithm and field membership for arbitrary primitive G,H with K-valued
+payoffs. This result treats complete two-state Bob, a particular three-
+vertex Alice multigraph and a specially prescribed parameter family.
+It proves an exact formula and field membership for those inputs; it
+does not settle the arbitrary primitive-pair algorithm or membership.
+
+Theory 7.1's actual extra condition is finiteness of normalized weighted
+rows over realizable rotation factors and genuine seed tails. It is NOT
+finiteness or soficity of a carry-language. The distinction in the proof
+is correct and essential. More concretely, all the displayed rational-
+reward specializations already satisfy Theory 8.1's sufficient finite-
+row certificate: each generic transfer is fully supported, and one can
+take lambda_0=H=U=0 and a common positive rational reward unit. For the
+symmetric rewards 1/12, 1/6, 1/3, take respectively units 1/12, 1/6,
+1/3; every -3 entry is also an integer multiple of the chosen unit.
+Hence those examples have finite admissible weighted rows despite the
+nonsofic carry shift. No infinite-row conclusion for arbitrary K-valued
+u,v,w was proved or inferred here. Describing this as a demonstrated
+removal of the finite normalized-row hypothesis would be unsupported;
+the submission expressly declines that claim.
+
+8. Exact replay and execution scope.
+
+The provided replay was reexecuted read-only using runpy with a non-main
+run name and calling all eighteen check_case parameter inputs. Every
+case record and every total matched replay-result.json exactly. Main's
+writeback entry point was not run. The run exited 0 in 15.092 seconds.
+Counts: 1,620 physical formulas, 1,620 physical potentials, 972 uncut
+potentials, 324 contact outputs, 216 one-step assignment weights,
+13,932 legal Alice words, 203,472 Bob walks, 4,644 closed periods,
+4,608 critical prefixes, 16 positive products, 288 period eigenrows.
+
+A separate direct-raw-matrix supplement used fifteen parameter cases:
+three irrational alphas, including ones near both ends of (0,1/3), and
+five reward triples with genuinely irrational field entries, including
+asymmetric S=1/2 and values 1/10000 to either side. It passed 1,350
+raw-matrix/formula/potential checks over piecewise endpoints and
+midpoints, 1,920 critical prefixes, fifteen reset periods and all 240
+Bob walks for those periods. Its field arithmetic uses the reviewed
+Fraction-pair K class; its matrices and propagation checks were assembled
+separately from the submitted fixture/physical/check_case functions.
+These are finite corroborations; sections 1--6 above audit the all-length
+arguments. Exact counts, hashes and parameters are in replay-evidence.json.
+
+No required correction. Suggested clarification for any later public
+description: explicitly say that the showcased rational examples satisfy
+the existing finite-row certificate. Preserve the already stated limits
+on Q6.1, Q6.2 and possible applicability of Theory 17.2.
+
+Only worker-owned audit/evidence/envelope artifacts were written in this
+authorized attempt directory. No Git, Lean, shared-source edit, external
+mutation, clone or worktree was used. No downloaded source file or test
+tree needs cleanup; read-only network responses stayed in memory. The
+audit and minimal evidence are intentionally retained for review.

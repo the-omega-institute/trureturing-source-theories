@@ -1,0 +1,327 @@
+Three genuinely used critical tracks: an exact uncut/reset transition
+
+1. Source boundary and what is new
+
+Read-only Theory pin: a8c53038192a22997cc00fc18f41615553358ccb.
+Manuscript: docs/develop/theory/
+MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md.
+Its SHA-256 at the pin and in the inspected local checkout is
+ba1394b7a8b01ff7ced50b2cfed8f8b39d0e4e172f81ec9c1e9de3a3acea27f5.
+The source reused from the previous attempt is
+../next-q61-equal-rate-critical-language-20261204/proof.txt,
+SHA-256 481aa069252b51dfc9a0e0baf667e19bf75d828883095c22cd06a8e9ce6bd875.
+
+There is a premise mismatch in the brief: that source's Section 7 is
+"Validation and limits", not a finite critical-language hypothesis.
+Its covering equal-mean threshold theorem is already Theorem 18.1 at
+the requested Theory pin. Its exact constant-matrix family is already
+Example 18.2. Neither is republished or claimed as a new result here.
+
+The new result below is an explicit exact-value and attainment formula
+for a phase-dependent three-track switching cycle. All three tracks are
+used by its critical orbit. It computes both a strict uncut branch and
+a strictly higher reset branch, with an inclusive transition boundary.
+It needs no enumeration or finite graph presentation of critical words.
+Indeed its displayed critical language is nonsofic. This last property
+is NOT identified with the finite normalized weighted-row hypothesis
+in Theory Section 7, and no claim of infinite normalized rows is made.
+
+Theory Section 11 computes exact values in its no-positive-open-cycle
+regime; its positive-open-cycle conclusion is only strict rise. Our
+family has a positive open cycle when the reward sum is positive.
+Section 17.1 has a two-track, two-letter assignment obstruction; it does
+not give the following three-track value or its clipping transition.
+Section 17.2 and Section 18 supply useful conceptual ingredients. This
+family is not asserted to lie outside every Section 17.2 certificate
+at its newly identified true uncut rate. The result is a concrete exact
+continuation, not a new general algorithm for all equal-mean SCCs.
+
+2. Original physical matrices and the equal-mean SCC
+
+Let K=Q(sqrt(2)). Choose any irrational alpha in K with 0<alpha<1/3,
+and rewards u,v,w in K with 0<=u,v,w<=1. Put
+
+  s=1-alpha,  delta=1-3 alpha>0,  S=u+v+w.
+
+Alice has vertices 0,1,2, all ordered pairs, and two original edges per
+ordered pair. Bob is the complete two-state graph with loops. Every
+original Bob payoff is finite. Both Bob endpoints and Alice's terminal
+vertex are free; an arbitrary Alice initial vertex may be prescribed.
+The actual initial Bob score row is (0,0).
+
+On the two carry charts, use respectively these native reward matrices:
+
+            [ 0   u  -3 ]                 [ 0  -3  -3 ]
+  M_A =     [-3   0  -3 ],       M_B =    [-3   0   v ].
+            [ w  -3   0 ]                 [-3  -3   0 ]
+
+For chart A let (k,l,h)=(alpha,0,s); for chart B let
+(k,l,h)=(alpha-1,s,1). For each matrix entry tau on its chart, the
+corresponding ORIGINAL Alice edge has Bob payoff matrix
+
+  Q(k,tau,l,h) = [tau+k/2    tau-k/2-l]
+                 [tau+k/2+h  tau-k/2  ].                         (1)
+
+There are eighteen edges. Alice is complete with loops, hence primitive.
+Writing the two conditional Bob scores as (g+x/2,g-x/2), direct column
+minimization in (1), without choosing one online Bob state, gives
+
+  p=clamp(x,l,h),  y=p+k,  gain=tau-|x-p|/2.                     (2)
+
+Thus X=[0,1] contains the actual initial difference and is invariant
+under EVERY original edge. At x=s the A and B edges have distinct
+actual outputs 1 and 0. Both contacts are legal; the two endpoints
+are not glued. Outside a guard, the same original edge is still legal
+and has its genuine strict clipping output and loss in (2).
+
+The unique one-step maximum assignment on BOTH charts is the identity,
+with weight zero. A nonidentity transposition has weight at most -2.
+The possibly best three-cycle on A has weight u+w-3<=-1; on B every
+three-cycle has weight at most v-6<=-5. All other cases are smaller.
+The selected edges are the zero-reward self-loops. The physical selected
+exchange consists of three irrational-rotation components, each with
+mean mu=0. The simultaneous permutation lift has six components, each
+with all three label means zero. In every component the deviation graph
+is fully supported, hence one three-label SCC. Preferred-path gain
+discrepancies are identically zero for every horizon. These data do not
+depend on u,v,w. Every original Alice vertex is reachable from every
+prescribed initial vertex, and the lower-bound orbit below starts from
+the actual zero row, not an asserted reachable virtual phase.
+
+For S>0 there is also a literal open product obstruction: AAB is uncut
+on the nonempty open phase interval (delta,1-2 alpha), of length alpha.
+Its path 2->0->1->2 gains S, whereas both other preferred diagonal
+paths gain zero. Thus d(M_A M_A M_B)>=S>0 although every one-step
+assignment has weight zero. This is an actual realizable native product,
+not a claim that its virtual starting phase equals the zero-row start.
+The physical value proof below handles that start separately.
+
+3. Exact theorem, including every closed threshold
+
+The original physical value, for every prescribed Alice start, is
+
+  V = max(alpha S, S/3-delta/6)
+    = alpha S,                  if 0<=S<=1/2,
+      S/3-delta/6,              if 1/2<=S<=3.                    (3)
+
+The two formulas coincide at S=1/2. The true uncut rate is alpha S
+throughout. An eventually periodic original Alice word attains V if
+and only if S>=1/2. In that inclusive case the three-edge period
+
+  P = (2->0 on A, 0->1 on A, 1->2 on B)                         (4)
+
+attains it, after a finite connector if required. In particular the
+strict branch V>mu has both attainment outcomes.
+
+All expressions are in K and exact comparisons decide any CLOSED
+threshold theta in K:
+
+  V<=theta  iff  alpha S<=theta AND S/3-delta/6<=theta.           (5)
+
+At the selected mean mu=0, equality holds precisely when S=0. Formula
+(5) also handles equality at the new transition; no strict-threshold
+relaxation or finite-horizon approximation is involved.
+
+4. A physical potential proves the all-word upper bound
+
+Set
+
+  beta=min(S,1/2),       q=(S-beta)/3,
+  lambda=alpha beta+q = S/3-beta delta/3,
+  c_1=0,  c_0=u-q,  c_2=u+w-2q,
+  H_i(x)=beta x+c_i.                                           (6)
+
+Since delta>0, lambda is exactly the maximum in (3). We prove for
+EVERY original physical edge and EVERY x in [0,1] that
+
+  gain <= lambda+H_i(x)-H_j(y).                                (7)
+
+For an edge with entry tau and carry k, its slack, using (2), is
+
+  D = lambda-tau+c_i-c_j-beta k
+      + beta(x-p)+|x-p|/2.                                    (8)
+
+The last two terms are at least (1/2-beta)|x-p|>=0. For a diagonal
+edge, the first line is q on A and q+beta on B. For A:2->0, A:0->1,
+and B:1->2 the first line is exactly zero: respectively
+c_2-c_0=w-q, c_0-c_1=u-q, and c_1-c_2=v-q-beta.
+
+For every entry -3, (7) is strict. To check this without discarding
+any clipped domain, write
+
+  c_0=(2u-v-w+beta)/3,
+  c_2=(u+w-2v+2 beta)/3.
+
+Both constants are at least -2/3 and at most 1, while 0<=beta<=1/2.
+Thus -2/3<=H_i(x)<=3/2 for all physical states. The gain of an entry
+-3 is at most -3. Its slack is at least 3-13/6=5/6>0 because lambda
+is nonnegative. This checks all eighteen original edges, including
+their clipping sides and literal contact outputs.
+
+Along a word of length n starting at the actual zero row, telescope
+(7) to obtain G_n<=n lambda+H_start(0)-H_end(x_n). The true free Bob
+minimum is W_n=G_n-x_n/2, not just G_n. Boundedness of H and X gives
+W_n<=n lambda+O(1), uniformly over all Alice words and free terminal
+vertices. Hence V<=lambda from every initial Alice vertex. The whole
+Bob score row is propagated; no online-Bob replacement enters this
+bound.
+
+5. Exact actual-start lower bounds and the true uncut rate
+
+First use the same affine expressions with beta=S, q=0 and
+lambda_u=alpha S, allowing slope S even when it exceeds 1/2. They
+remain a valid UNCLIPPED bound, not a claimed full physical bound.
+Let F_i(x)=Sx+d_i, with d_1=0,d_0=u,d_2=u+w. For an uncut edge the
+slack lambda_u+F_i(x)-tau-F_j(x+k) is zero on the three positive
+positions and on A self-loops, and is S on B self-loops. On an entry
+-3 it is 3+d_i-d_j on A and 3+S+d_i-d_j on B; these are at least
+1 and 1, respectively. Consequently every literal uncut path obeys
+G_n<=n alpha S+O(1), including closed carry contacts separately.
+
+Now start at Alice vertex 2 with the ACTUAL zero row. Let t_n={n alpha}.
+For t in [0,alpha) use A:2->0; for t in [alpha,2 alpha) use A:0->1;
+on track 1 use its A self-loop until the B chart, then use B:1->2.
+Equivalently the critical physical charts are
+
+  C_2=[0,alpha), C_0=[alpha,2 alpha), C_1=[2 alpha,1).
+
+Since 3 alpha<1, each B is followed by at least two A steps. The rule
+is consistent, executes all three positive positions once per rotation
+crossing, and remains uncut at every step. Its physical phase really
+is t_n. At n=1,2 the exact cut contacts are handled by the stated
+edges: the states are (0,alpha) and (1,2 alpha).
+
+Every edge of this orbit is tight for F, so, for all n,
+
+  G_n=n alpha S+u+w-F_{i_n}(t_n),
+  W_n=n alpha S+u+w-F_{i_n}(t_n)-t_n/2.                         (9)
+
+The correction is bounded. This proves a literal asymptotic lower
+bound alpha S and identifies the true uncut rate for every S. No
+ergodicity theorem is needed for (9). The rotation frequency and all
+three critical track frequencies are respectively alpha for B and
+alpha,alpha,1-2 alpha for tracks 2,0,1.
+
+Next evaluate the original word P in (4) from the actual zero row.
+The successive phase inputs/outputs are
+
+  0 -> alpha -> 2 alpha -> 0.
+
+Only the last edge clips, projecting 2 alpha UP to s; its clipping
+distance is s-2 alpha=delta. Its gains are w,u,v-delta/2. Hence
+
+  W(P)=S-delta/2,      final score row=(W(P),W(P)).               (10)
+
+The row after P^m is exactly (m W(P),m W(P)); thus repeating P has
+exact rate S/3-delta/6. Combining (9),(10) with the physical upper
+bound proves (3) at all parameter values, including S=1/2.
+
+For a different prescribed Alice start, prepend an original connector
+to vertex 2 and use either of these fixed infinite tails. Every entry
+of the resulting finite Bob score row is finite. Min-plus composition
+is nonexpansive in sup norm, so its free-terminal payoff differs by
+at most a fixed constant from the same tail started with row (0,0).
+The initial connector and free terminal suffix therefore do not change
+the rate. This proves the assertions with the original initial and
+terminal conventions, without resetting Bob for free at a connector.
+
+6. The sharp inclusive attainment boundary and the infinite language
+
+If S<1/2 then beta=S<1/2. Equation (8) shows that EVERY strict clip
+has strictly positive slack, including positive switching edges.
+Entries -3 have strictly positive slack everywhere as already proved.
+
+Take any legal nonempty closed Alice period of length p. Its actual
+phase map is a continuous self-map of [0,1], so it has a fixed point.
+At that point its orbit must contain a strict clip. Otherwise all p
+steps are genuine translations, and total real displacement is
+p alpha+z for an integer z; irrationality makes it nonzero, contrary
+to being fixed. A closed guard contact with zero overshoot is still a
+translation and cannot supply an exception. Summing (7) around the
+fixed physical period cancels the H terms and leaves a strictly
+positive total slack. Its mean gain is strictly smaller than V.
+
+From the centered row at this fixed phase, the period returns the row
+plus its center gain. Nonexpansiveness transfers its exact limiting
+rate to any other finite initial Bob row. A finite prefix also only
+changes the rate by a bounded comparison. Thus NO eventually periodic
+Alice word attains V when S<1/2. This is an all-period proof, not a
+bounded search and not a uniform-gap assertion over all periods.
+
+When S>=1/2, (10) attains V, including at equality. At S=1/2 the
+lower clipping loss in (10) is precisely canceled by the saturated
+slope beta=1/2. Omitting that closed boundary would give the wrong
+attainment answer.
+
+The carry-language of the critical uncut orbit in (9) is infinite and
+nonsofic. Indeed its B count in any n steps differs from n alpha by
+at most one, for any initial phase. This also holds in its compact
+shift orbit closure by passing each fixed-length count inequality to
+limits. Every sequence in that closure consequently has irrational B
+frequency alpha, so none is periodic. Every nonempty sofic shift has
+a periodic point, by taking a directed cycle in a finite presentation.
+Thus no finite labeled graph presents this carry shift. The chosen
+three-track critical edge shift projects onto it, so it too cannot be
+sofic. The exact formulas above use no finite presentation of it.
+This does not rule out finite symbolic descriptions by other means,
+or existing rotation/MSO methods or finite potential certificates.
+
+7. A fully specified new three-track specialization
+
+Take alpha=1-sqrt(2)/2 (so 0<alpha<1/3). For u=v=w=1/12,
+
+  S=1/4, V=1/4-sqrt(2)/8>0=mu,
+  W(P)/3=5/12-sqrt(2)/4<V.
+
+There is an actual aperiodic optimizer using all three critical tracks
+and no eventually periodic optimizer. At u=v=w=1/6 the exact closed
+boundary is S=1/2 and V=1/2-sqrt(2)/4; P already attains it. At
+u=v=w=1/3,
+
+  S=1, true uncut rate=1-sqrt(2)/2,
+  V=2/3-sqrt(2)/4 > true uncut rate,
+
+and P attains this strictly higher physical value. The preferred
+identity, its three-label SCCs, every preferred mean, and every
+preferred discrepancy are unchanged across these three inputs.
+
+The matrices differ on A and B and their favorable switches form a
+three-edge cycle using ALL tracks. In the high branch a periodic word
+attains the value, whereas no parameter of the already published
+Example 18.2 has a periodic optimizer. This is therefore not that
+constant-matrix special case in new notation.
+
+8. Verification and remaining scope
+
+replay.py is standalone standard-library exact arithmetic in K, with
+the Fraction-pair field representation attributed to the earlier
+replay. It independently compares original row propagation against
+enumeration of ALL Bob walks for short Alice words. It checks every
+edge's physical formulas, both distinct carry-contact outputs, the
+full potential inequalities, the exact zero-row critical prefixes,
+the period eigenrow, short closed-period fixed points and their Bob
+cycle means, all one-step assignments, and a realizable positive
+three-step assignment witness. Its exact counts are in replay-result.json.
+The replay exited 0 with PASS on 18 parameter cases, using two exact
+irrational alphas and zero, low, boundary, high and asymmetric rewards:
+1,620 physical-formula checks; 1,620 full physical-potential checks;
+972 uncut-potential checks; 324 literal contact-output checks; 216
+one-step assignments; 13,932 legal Alice words and all 203,472 Bob
+walks for those words; 4,644 closed-period fixed-point/Bob-cycle-mean
+checks; 4,608 exact actual-start critical prefixes; 16 positive-product
+obstructions; and 288 exact repeated-period eigenrows.
+These finite checks corroborate conventions and implementation. The
+all-length value, nonsoficity and sharp attainment boundary rest on
+the ordinary proofs above; no Lean or independent review is claimed.
+
+No generic algorithm for arbitrary equal-mean three-track SCCs is
+proved. In particular, the mismatch about a "finite critical-language"
+hypothesis is disclosed rather than silently reinterpreted as a
+theorem hypothesis. We supply a concrete exact family beyond the
+previous result's uncomputed general strict branch, with a nonsofic
+critical language. We do not claim to remove the separate finite
+weighted-row hypothesis of Theory Section 7 on all inputs. All source
+and replay writes are local to this attempt's research directory;
+the SSHX result and sentinel are written only to the authorized attempt
+directory. Theory and prior sources remain unchanged. No Lean, Git
+write, network write, worktree, download or temporary clone is used.

@@ -1,0 +1,4 @@
+## 19. Three critical tracks: exact uncut/reset transition and inclusive periodic attainment
+
+This batch continues §§17–18 from Theory commit `a8c53038192a22997cc00fc18f41615553358ccb`, without changing their statements. The new family has phase-dependent switching rewards, uses all three critical tracks, and has a nonsofic critical carry language. A physical potential computes both its uncut branch and its larger reset branch. This is a family in the original offline model of Meyerovitch–Young Question 6.1, rather than an algorithm for all primitive pairs. In particular, nonsoficity below is not identified with failure of the finite normalized weighted-row hypothesis in §7.
+

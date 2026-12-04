@@ -1,0 +1,66 @@
+### 19.1. Original finite matrices, row update and literal contacts
+
+Put $K=\mathbb Q(\sqrt2)$. Choose irrational $\alpha\in K$ with $0<\alpha<1/3$, and $u,v,w\in K\cap[0,1]$. Write
+
+$$
+s=1-\alpha,\qquad \delta=1-3\alpha>0,\qquad S=u+v+w.
+\tag{19.1}
+$$
+
+Alice has vertices $0,1,2$ and two original edges, named $A$ and $B$, for every ordered pair of vertices, including loops. Thus Alice's graph is finite and primitive. Bob has the complete two-state graph with loops. Every original payoff is finite and belongs to $K$. Alice supplies the whole edge word before Bob minimizes; both Bob endpoints and Alice's terminal vertex are free. Alice's initial vertex may be prescribed.
+
+The native reward arrays on the two carry charts are
+
+$$
+M_A=\begin{pmatrix}0&u&-3\\-3&0&-3\\w&-3&0\end{pmatrix},
+\qquad
+M_B=\begin{pmatrix}0&-3&-3\\-3&0&v\\-3&-3&0\end{pmatrix}.
+\tag{19.2}
+$$
+
+For chart $A$ take $(k,l,h)=(\alpha,0,s)$, and for chart $B$ take $(k,l,h)=(\alpha-1,s,1)$. If $\tau=(M_A)_{ij}$ or $(M_B)_{ij}$ on its chart, the original edge $i\to j$ has the Bob payoff matrix
+
+$$
+Q(k,\tau,l,h)=
+\begin{pmatrix}
+\tau+k/2&\tau-k/2-l\\
+\tau+k/2+h&\tau-k/2
+\end{pmatrix}.
+\tag{19.3}
+$$
+
+For an Alice word $e_1\cdots e_n$, propagate the entire conditional Bob row by
+
+$$
+r^{(0)}=(0,0),\qquad
+r^{(t+1)}_b=\min_{a\in\{0,1\}}\bigl(r^{(t)}_a+Q_{e_{t+1}}(a,b)\bigr),
+\qquad W_n=\min_b r^{(n)}_b.
+\tag{19.4}
+$$
+
+This is exactly minimization over all $2^{n+1}$ Bob walks, with both endpoints free. Write $r=(g+x/2,g-x/2)$. Direct column minimization of (19.3) gives
+
+$$
+p=\operatorname{clamp}(x,l,h),\qquad y=p+k,\qquad
+g'-g=\tau-\tfrac12|x-p|.
+\tag{19.5}
+$$
+
+The actual initial phase is $x_0=0$. The closed interval $X=[0,1]$ is invariant under every original edge. At the common guard contact $x=s$, an $A$ edge has the actual output $1$ and a $B$ edge has the actual output $0$; both have gain $\tau$. These are two legal, distinct outputs, with no endpoint identification. At $x=0$ the $A$ edge is uncut, and at $x=1$ the $B$ edge is uncut. An edge outside its closed guard is still an original legal edge and has precisely the clipping loss in (19.5). In particular, if $G_n$ is the sum of center gains, then
+
+$$
+r^{(n)}=(G_n+x_n/2,G_n-x_n/2),\qquad W_n=G_n-x_n/2.
+\tag{19.6}
+$$
+
+The unique maximum assignment of each array in (19.2) is the identity, with weight zero. A nonidentity transposition has weight at most $-2$. The largest possible three-cycle weight on $A$ is $u+w-3\le-1$, and on $B$ it is at most $v-6\le-5$. Thus the selected edges are the zero-reward self-loops. They give three irrational-rotation components, each of mean $\mu=0$. The simultaneous permutation lift has six components, all three label means in each are zero, and full deviation support gives one three-label SCC in each component. Every preferred-path gain discrepancy is identically zero at every horizon. These facts are independent of the reward parameters.
+
+For $S>0$, there is also an actual open-product obstruction. The word $AAB$ is uncut on the nonempty interval $(\delta,1-2\alpha)$, of length $\alpha$. Its path $2\to0\to1\to2$ gains $S$, and the other two diagonal product positions have their zero-gain preferred paths. Hence
+
+$$
+d(M_AM_AM_B)\ge S>0,
+\tag{19.7}
+$$
+
+although both one-step assignment weights are zero. This is a realizable open physical product, not a declaration that its virtual initial phase is reachable from the zero row. The actual-start proof follows.
+
