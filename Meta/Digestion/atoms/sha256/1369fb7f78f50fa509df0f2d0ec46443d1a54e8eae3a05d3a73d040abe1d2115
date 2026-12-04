@@ -1,0 +1,19 @@
+**命题 63.3 (Faithful qutrit with an asymmetric recovered kernel).** With the three coordinate projections, let $\rho=O\operatorname{diag}(1,4,16)O^T/21$ for
+$$
+O=\frac13
+\begin{pmatrix}1&2&2\\2&1&-2\\-2&2&-1\end{pmatrix}.
+$$
+The state is faithful and $\pi=(3/7,8/21,4/21)$. The two normalized symmetric matrices $A,B$ of Theorem 63.1 have a nonzero commutator, so the recovered law $T$ is nonreversible. Its centered operator norm strictly exceeds its centered spectral radius.
+
+*Proof.* Multiplying the rational matrices and using the logarithmic divided difference in Theorem 63.1 gives
+$$
+\begin{aligned}
+G&=\frac1{1701}\begin{pmatrix}625&100&4\\100&484&64\\4&64&256\end{pmatrix},\\
+H&=\frac1{567}\begin{pmatrix}107&92&44\\92&92&32\\44&32&32\end{pmatrix}
++\frac{\log2}{8505}\begin{pmatrix}1984&-1088&-896\\-1088&1216&-128\\-896&-128&1024\end{pmatrix}.
+\end{aligned}
+$$
+The $(1,2)$ entry of $GD^{-1}H-HD^{-1}G$ is $16(105-148\log2)/688905>0$ since $\log2<7/10$. The normalized commutator is obtained by congruence with $D^{-1/2}$. The centered space has dimension two, and the product there is similar to a positive symmetric matrix because $A$ is positive definite. If its Euclidean norm equaled its spectral radius, a real eigenvector at the top eigenvalue would also be a maximizing right singular vector. It would then be an eigenvector of the transpose with the same eigenvalue. Its one-dimensional orthogonal complement would reduce the product, making the product symmetric. The nonzero commutator excludes this.
+
+For a fixed $0<\alpha<1$, the attaining family of Theorem 63.1 also gives a limitation of entropy lower bounds based on contraction alone. Its centered spectra are fixed as $\pi$ tends to a point mass through positive vectors. Yet $D(\omega_j\Vert\rho)=\alpha\log(1/\pi_j)$, so $\sum_j\pi_j\delta_j\le\alpha H(\pi)\to0$. The outcome weights matter in addition to the spectra.
+
