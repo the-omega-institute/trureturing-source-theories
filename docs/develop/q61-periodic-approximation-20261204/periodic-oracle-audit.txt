@@ -1,0 +1,68 @@
+PASS — no substantive mathematical gap foundThe two-sided approximation argument is correct under the explicitly supplied three-track family. In particular, the two clipping coefficients have the correct signs, both rational-error constructions realize the appropriate weighted side, and the transfer from the phase-one construction to the actual initial zero row is legitimate.I checked the four main potential failure points separately.1. Exact signs of the two clipping costsPut  $d_i=x_i-z_i$ . The clipping contribution in the saturated potential with  $\beta=S$  is
+$$S d_i+\frac{|d_i|}{2}.$$
+There are two cases:Downward clipping:  $x_i>z_i$ , so  $d_i>0$ . Its cost is
+\[
+\left(\frac12+S\right)d_i=\rho_+d_i.
+\]Upward clipping:  $x_i<z_i$ , so  $d_i<0$ . Its cost is
+\[
+\left(\frac12-S\right)(-d_i)=\rho_-(-d_i).
+\]Both coefficients are strictly positive for  $0\le S<1/2$ .Closedness gives
+$$\sum_i d_i=p\alpha-m.$$
+Writing  $A_+$  and  $A_-$  for the respective total clipping distances,
+$$A_+-A_-=p\alpha-m.$$
+Consequently,
+$$\rho_+A_++\rho_-A_-
+\ge
+\rho_+\max(p\alpha-m,0)
++\rho_-\max(m-p\alpha,0).$$
+This is the sharp minimum under the signed-displacement constraint. In particular, the two coefficients are not interchangeable: their assignment in  $E_N$  is correct.The other potential slack terms are nonnegative. In the stated regime, the selected switches and A self-loops have zero phase-independent slack, B self-loops have slack  $S$ , and the  $-3$  entries have strictly positive slack.Thus the lower bound applies to every original physical period, not merely to uncut symbolic periods.2. Both rational-error constructionsBoth constructions use the actual original edges and their actual clipping intervals.Negative discrepancy:  $m-p\alpha=\varepsilon$ .Here
+$$(p-1)\alpha=m-\varepsilon-\alpha,$$
+and, provided  $\varepsilon<\delta=1-3\alpha$ ,
+$$\{(p-1)\alpha\}=1-\alpha-\varepsilon
+=s-\varepsilon>2\alpha.$$
+The orbit starting at phase zero on vertex 2 follows the uncut critical rule for  $p-1$  steps and arrives at vertex 1. The final B switch projects upward to  $s$ , returning the phase to zero.Its clipping distance is exactly  $\varepsilon$ , so its total slack is
+$$\rho_-\varepsilon.$$
+Positive discrepancy:  $p\alpha-m=\varepsilon$ .Here  $\varepsilon<\alpha$ , and
+$$\{(p-1)\alpha\}
+=s+\varepsilon>2\alpha.$$
+The initial three transitions from phase one are precisely
+$$1\xrightarrow{B:1\to2}\alpha
+\xrightarrow{A:2\to0}2\alpha
+\xrightarrow{A:0\to1}3\alpha.$$
+The remaining uncut critical transitions arrive at phase  $s+\varepsilon$  on vertex 1. The final A self-loop projects downward to  $s$ , returning to phase one.Its clipping distance is exactly  $\varepsilon$ , and its total slack is
+$$\rho_+\varepsilon.$$
+The phase-one starting point is a genuine fixed point of the resulting physical period map. It is not an assumed freely available initial Bob row.The B-count assertions also agree with the closed phase equation. In particular, the initial B transition in the second construction must be included when counting the  $m$  B edges.3. Transfer to the actual initial rowThis is an important part of the proof, and I find it sound.For a fixed periodic Alice word, let  $T$  denote its min-plus period operator. At either constructed fixed phase, the corresponding finite Bob row  $r_*$  satisfies
+$$T(r_*)=r_*+\lambda\mathbf 1,$$
+where  $\lambda$  is the period's center increment.Min-plus nonexpansiveness gives
+$$\|T^k(r)-T^k(r_*)\|_\infty
+\le \|r-r_*\|_\infty.$$
+Since
+$$T^k(r_*)=r_*+k\lambda\mathbf 1,$$
+the free-terminal payoff from any other finite initial row differs from  $k\lambda$  by a bounded amount.This applies to the actual zero row. It also applies after a finite physical connector from any prescribed Alice initial vertex.Therefore the phase-one construction does not require resetting Bob, and its rate is genuinely achievable under the original initial and terminal conventions.The same reasoning justifies using a fixed point of an arbitrary physical period map in the universal lower-bound argument.4. Arithmetic and eventual exact equalityThe arithmetic argument is correct.For an integral quadratic polynomial  $F$  with roots  $\alpha,\alpha'$ , rationality of  $m/p$  and irrationality of both roots imply
+$$|F(m/p)|\ge p^{-2}.$$
+On a bounded neighborhood of  $\alpha$ , the other factor  $|m/p-\alpha'|$  is bounded above. Hence
+$$\left|\alpha-\frac mp\right|
+\ge \frac{c_0}{p^2}.$$
+This gives
+$$E_N\ge
+\min(\rho_-,\rho_+)\frac{c_0}{N^2}.$$
+For the upper bound, consecutive convergents satisfy
+$$\frac{c_0}{q_k^2}
+\le
+\left|\alpha-\frac{a_k}{q_k}\right|
+<
+\frac1{q_kq_{k+1}},$$
+so
+$$q_{k+1}<c_0^{-1}q_k.$$
+Taking the largest convergent denominator  $q_k\le N$  gives  $q_k\ge c_0N$  up to the harmless strict-inequality adjustment. Therefore
+$$E_N=O(N^{-2}).$$
+Finally, for a minimizing pair  $(p_N,m_N)$ ,
+$$\frac{|p_N\alpha-m_N|}{p_N}
+=O(N^{-2}),$$
+and hence
+$$|p_N\alpha-m_N|=O(N^{-1}).$$
+Irrationality implies  $p_N\to\infty$ . Thus, eventually, every minimizing pair satisfies: $p_N\ge5$ ;its positive discrepancy is below  $\alpha$ ;its negative discrepancy is below  $\delta$ .The corresponding construction from §2 therefore realizes the minimizing value exactly.Combining the universal lower bound with this construction establishes
+$$\boxed{V-V_N=E_N}$$
+for all sufficiently large  $N$ , and
+$$\boxed{\frac c{N^2}\le V-V_N\le\frac C{N^2}.}$$
+5. Boundary and scope checksTwo additional points are consistent:At  $S=1/2$ , the lower clipping coefficient vanishes. The three-edge reset period still attains  $V$ , so the separate  $S\ge1/2$  assertion correctly includes equality.For  $S<1/2$ , both clipping coefficients are positive, and every closed physical period must contain a strict clip. Thus no eventually periodic word attains  $V$ . This is consistent with the positive finite-period approximation error.Final verdictPASSThe proposed exact periodic approximation theorem follows from the supplied physical family.The key achievement is stronger than a Diophantine estimate alone: the lower bound identifies the exact weighted one-sided rational approximation error, while the two constructions realize both signs using original physical edges. The min-plus transfer then makes those constructions valid for the actual initial zero row.I find no missing reset, contact, phase-transfer, or arithmetic hypothesis in the argument as supplied.The result establishes an eventual exact formula, not merely matching asymptotic order. It also correctly keeps the  $S\ge1/2$  reset-attainment regime separate from the  $S<1/2$  nonattainment regime.

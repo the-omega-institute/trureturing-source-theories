@@ -2296,3 +2296,214 @@ The assigned [independent ordinary-proof audit](../q61-three-track-reset-2026120
 This gives an explicit exact family in the positive-open-cycle regime, where §11 alone supplies strict rise rather than its value. It is not asserted to fall outside every §17.2 certificate at its now-known true uncut rate. No generic algorithm for arbitrary equal-mean three-track SCCs, no general reset-duration cutoff and no removal of §7's separate finite normalized-row hypothesis is proved. The broader exact-value and attainment problem for all primitive pairs in original Question 6.1 remains open. No Lean verification or frozen declaration for this batch is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 20. Exact late-period approximation on both rational sides
+
+This append continues the original eighteen-edge family of §19. It quantifies approximation by eventually periodic Alice words in the nonattainment regime, using both signs of the rational error. All payoffs and parameters retain their original field $K=\mathbb Q(\sqrt2)$: $\alpha\in K\setminus\mathbb Q$, $0<\alpha<1/3$, and $u,v,w\in K\cap[0,1]$, with $S=u+v+w$, $s=1-\alpha$ and $\delta=1-3\alpha$. The matrices, distinct contact outputs, actual Bob start $(0,0)$, offline minimization over whole Bob walks and free terminal conventions are exactly (19.1)–(19.6).
+
+### 20.1. Capped repeating length and the exact two-sided error
+
+**Theorem 20.1 (Exact late-$N$ two-sided periodic approximation).** For the original family (19.1)–(19.6), prescribe any Alice initial vertex $a$. For an integer $N\ge1$, let $V_N(a)$ be the supremum of the limiting free-terminal payoff rates of legal eventually periodic original Alice edge words starting at $a$, whose repeating tail has length at most $N$. The finite initial connector has no length cap, the actual initial Bob row is $(0,0)$, both Bob endpoints are free, and Alice's terminal vertex is free at each finite horizon. Then $V_N(a)$ is independent of $a$; write it as $V_N$.
+
+If $0\le S<1/2$, put
+
+$$
+\rho_- = \tfrac12-S>0,\qquad \rho_+=\tfrac12+S>0,
+\qquad
+E_N=\min_{\substack{1\le p\le N\\m\in\mathbb Z}}
+\frac{\rho_+\max(p\alpha-m,0)+\rho_-\max(m-p\alpha,0)}{p}.
+\tag{20.1}
+$$
+
+For all sufficiently large integers $N$,
+
+$$
+V-V_N=E_N,\qquad V=\alpha S.
+\tag{20.2}
+$$
+
+There are constants $0<c\le C<\infty$, depending only on $\alpha,S$, such that at every sufficiently large $N$,
+
+$$
+\frac{c}{N^2}\le V-V_N\le\frac{C}{N^2}.
+\tag{20.3}
+$$
+
+If $S\ge1/2$, instead $V_N=V=S/3-\delta/6$ for every $N\ge3$, including the closed boundary $S=1/2$.
+
+**Proof.** First we justify computing the rate at a fixed phase, without changing the original start or terminal conditions. Any legal nonempty closed Alice period $P$ of length $p$ has a continuous physical phase map $[0,1]\to[0,1]$, by the clamp formula (19.5). Choose a fixed phase $x_*$. Its finite centered Bob row $r_*=(x_*/2,-x_*/2)$ satisfies
+
+$$
+T_P(r_*)=r_*+L\mathbf1,
+\tag{20.4}
+$$
+
+where $T_P$ is the exact min-plus row operator of the period and $L$ its total center gain at that phase. Min-plus row propagation is additively homogeneous and nonexpansive in the sup norm. Thus for any finite row $r$,
+
+$$
+\|T_P^k(r)-r_*-kL\mathbf1\|_\infty
+\le\|r-r_*\|_\infty.
+\tag{20.5}
+$$
+
+Applying each of the finitely many proper prefixes of $P$ gives the same bounded comparison at intermediate horizons. Taking the minimum of the two terminal scores therefore gives limiting rate $L/p$ from every finite row, in particular the actual zero row. Every prescribed Alice vertex can reach the base vertex of $P$ by a finite original connector. Its propagated Bob row is finite, so (20.5) also applies after this connector; Bob is never reset for free. Conversely, any eventually periodic legal Alice edge word has a closed tail period and a finite prefix, so its rate is one of these period rates. There are only finitely many periods of length at most $N$; consequently their best rate is attained and equals $V_N(a)$ for every $a$.
+
+Assume now $S<1/2$. We first bound the gap of every original period, including those that clip or use unfavorable edges. At its fixed physical orbit write its edges as $e_t:a_t\to a_{t+1}$, its input phases as $x_t$, their actual projections as $z_t=\operatorname{clamp}(x_t,l_t,h_t)$, its native rewards as $\tau_t$, and its chart-$B$ indicators as $b_t\in\{0,1\}$. Then
+
+$$
+x_{t+1}=z_t+\alpha-b_t,\qquad
+g_{t+1}-g_t=\tau_t-\tfrac12|x_t-z_t|.
+\tag{20.6}
+$$
+
+Let $m=\sum_t b_t$ be the actual number of $B$ edges. Summing the closed phase equation gives
+
+$$
+\sum_{t=0}^{p-1}(x_t-z_t)=p\alpha-m.
+\tag{20.7}
+$$
+
+Use the physical potential $F_j(x)=Sx+d_j$ with $(d_0,d_1,d_2)=(u,0,u+w)$, the $\beta=S$, $q=0$ specialization of (19.11)–(19.13). Its exact slack on $e_t$ is
+
+$$
+D_t=\alpha S-\tau_t+d_{a_t}-d_{a_{t+1}}-S(\alpha-b_t)
+       +S(x_t-z_t)+\tfrac12|x_t-z_t|.
+\tag{20.8}
+$$
+
+The phase-independent part is zero on $A:2\to0$, $A:0\to1$, $B:1\to2$ and the $A$ self-loops; it is $S$ on the $B$ self-loops. For a $-3$ entry it is $3+d_i-d_j$ on $A$ and $3+S+d_i-d_j$ on $B$, each at least $1$ because $0\le u,v,w\le1$. These exhaust all eighteen original edges. In particular every such part is nonnegative.
+
+The remaining part charges $\rho_+$ per unit downward projection and $\rho_-$ per unit upward projection. Let $A_+$ and $A_-$ be their respective total nonnegative distances. Equation (20.7) gives $A_+-A_-=p\alpha-m$, so
+
+$$
+\sum_t D_t\ge\rho_+A_++\rho_-A_-
+\ge\rho_+\max(p\alpha-m,0)+\rho_-\max(m-p\alpha,0).
+\tag{20.9}
+$$
+
+The potentials telescope at the closed fixed phase, hence $pV-L=\sum_tD_t$. Dividing by $p$ and using the actual-start transfer already proved yields
+
+$$
+V-V_N\ge E_N
+\quad\hbox{for every }N\ge1.
+\tag{20.10}
+$$
+
+We next realize either sufficiently small signed discrepancy by an actual closed original period. Suppose $p\ge5$ and $m-p\alpha=\varepsilon$ with $0<\varepsilon<\delta$. Start at phase $0$ on vertex $2$ and follow the literal uncut critical rule (19.17) for $p-1$ steps. The phase at that time is
+
+$$
+\{(p-1)\alpha\}=s-\varepsilon>2\alpha,
+\tag{20.11}
+$$
+
+and its track is vertex $1$. Close with the original edge $B:1\to2$. It projects upward from $s-\varepsilon$ to $s$, then returns the phase to $0$. All earlier edges are tight and uncut, and the last edge has slack exactly $\rho_-\varepsilon$. This legal closed Alice period therefore has gap $\rho_-\varepsilon/p$.
+
+For the other sign, suppose $p\ge5$ and $p\alpha-m=\varepsilon$ with $0<\varepsilon<\alpha$. Calculate initially at phase $1$ on vertex $1$, with the following three actual edges:
+
+$$
+(1,1)\xrightarrow{B:1\to2}(2,\alpha)
+\xrightarrow{A:2\to0}(0,2\alpha)
+\xrightarrow{A:0\to1}(1,3\alpha).
+\tag{20.12}
+$$
+
+Here each pair denotes (Alice vertex, phase). The first two resulting track labels are the closed contacts of the preceding critical intervals, with exactly the edges displayed; they are not reassigned by a half-open convention. Both $A$ inputs are below $s$ because $3\alpha<1$. These three edges are uncut and tight, and their final state lies in the ordinary critical chart for vertex $1$. Continue its uncut rule until $p-1$ edges have been used. The resulting phase and track are
+
+$$
+\{(p-1)\alpha\}=s+\varepsilon\in(2\alpha,1),\qquad i_{p-1}=1.
+\tag{20.13}
+$$
+
+Close with the original $A:1\to1$ self-loop. It projects downward to $s$, then returns the phase to $1$. The period's only nonzero slack is $\rho_+\varepsilon$ on this last edge. Its gap is therefore $\rho_+\varepsilon/p$. Phase $1$ is a genuine fixed point of this physical period, and (20.4)–(20.5) transfer its rate to the actual zero row, including after any required connector. No ability to initialize Bob at phase $1$ is assumed. In both constructions, summing (20.6) and counting the final clipping displacement proves that the number of $B$ edges is exactly $m$, including the first $B$ in (20.12). The words are built entirely from the original labeled Alice edges and their original Bob matrices.
+
+It remains to show that a minimizing pair in (20.1) eventually meets these construction bounds, with inverse-square error. Choose a positive constant $c_0\le1$ for which
+
+$$
+\left|\alpha-\frac mp\right|\ge\frac{c_0}{p^2}
+\qquad(p\ge1,\ m\in\mathbb Z).
+\tag{20.14}
+$$
+
+Such a constant exists by an elementary quadratic calculation. Take an integral quadratic polynomial $F(t)=A(t-\alpha)(t-\alpha')$ with the distinct conjugate $\alpha'$. At any rational $m/p$, $p^2F(m/p)$ is a nonzero integer. When $|m/p-\alpha|\le1$, the other factor has absolute value at most $1+|\alpha-\alpha'|$, giving (20.14) after decreasing $c_0$. Outside this neighborhood, any $c_0\le1$ suffices. It follows immediately that
+
+$$
+E_N\ge\frac{\rho_{\min}c_0}{N^2},\qquad
+\rho_{\min}=\min(\rho_-,\rho_+),\quad
+\rho_{\max}=\max(\rho_-,\rho_+).
+\tag{20.15}
+$$
+
+For completeness, let $a_k/q_k$ be the usual simple continued-fraction convergents of $\alpha$. Their recurrence gives determinant $a_kq_{k-1}-a_{k-1}q_k=(-1)^{k-1}$. Writing $t_{k+1}$ for the complete quotient, the identity
+
+$$
+\alpha=\frac{a_kt_{k+1}+a_{k-1}}{q_kt_{k+1}+q_{k-1}}
+\quad\hbox{gives}\quad
+\left|\alpha-\frac{a_k}{q_k}\right|
+=\frac1{q_k(q_kt_{k+1}+q_{k-1})}
+<\frac1{q_kq_{k+1}}.
+\tag{20.16}
+$$
+
+Combine this with (20.14) to get $q_{k+1}<q_k/c_0$. After the first strictly increasing pair of convergent denominators, choose the largest $q_k\le N$. Then $q_{k+1}>N$, so $q_k>c_0N$, and (20.16) gives
+
+$$
+E_N\le\frac{\rho_{\max}}{q_k^2}
+\le\frac{C}{N^2},\qquad C=\frac{\rho_{\max}}{c_0^2}.
+\tag{20.17}
+$$
+
+The minimum in (20.1) exists: for each of the finitely many $p$, its numerator tends to infinity as $|m|\to\infty$. More explicitly, positivity of both weights means only $m=\lfloor p\alpha\rfloor$ and $m=\lceil p\alpha\rceil$ need be considered. Thus $E_N\in K$ is a finite exactly computable minimum for this family. For any minimizing pair $(p,m)$, (20.17) implies
+
+$$
+|p\alpha-m|\le\frac{pE_N}{\rho_{\min}}
+\le\frac{C}{\rho_{\min}N}\longrightarrow0.
+\tag{20.18}
+$$
+
+Irrationality forces the denominators of all such minimizers to tend to infinity; a bounded set of denominators has a positive distance from its multiples of $\alpha$ to the integers. Thus eventually $p\ge5$ and the discrepancy is strictly below both $\alpha$ and $\delta$. It is nonzero. According to its sign, one of (20.11) or (20.12)–(20.13) realizes the minimizing error exactly. This proves the reverse of (20.10) for all sufficiently large $N$, hence (20.2). Equations (20.15) and (20.17) give (20.3) with $c=\rho_{\min}c_0$ and the displayed $C$.
+
+Finally, if $S\ge1/2$, the actual reset period $P=(A:2\to0,A:0\to1,B:1\to2)$ has length $3$ and attains $V$ by (19.19)–(19.20). The actual-start connector argument applies, and the unrestricted upper bound $V_N\le V$ gives the stated equality for $N\ge3$. This includes $S=1/2$. $\square$
+
+### 20.2. An elementary effective threshold
+
+**Corollary 20.2 (Effective late-$N$ bound in the original field).** In the regime $0\le S<1/2$ of Theorem 20.1, choose a positive rational $c_0\le1$ satisfying (20.14), and put
+
+$$
+C=\rho_{\max}/c_0^2,\qquad
+d_* = \min_{1\le p\le4}\operatorname{dist}(p\alpha,\mathbb Z)>0,
+\qquad \eta=\min(\alpha,\delta,d_*).
+\tag{20.19}
+$$
+
+Let $N_{\rm cf}$ be the larger denominator in the first strictly increasing pair of convergent denominators. Any integer $N_0$ satisfying
+
+$$
+N_0\ge N_{\rm cf},\qquad
+N_0>\frac{C}{\rho_{\min}\eta}
+\tag{20.20}
+$$
+
+is a valid threshold: (20.2) and (20.3), with $c=\rho_{\min}c_0$ and $C$ as above, hold for every integer $N\ge N_0$. These choices are effective using integer/rational arithmetic and exact comparisons in $\mathbb Q(\sqrt2)$.
+
+**Proof.** The construction of (20.14) can be made rational: choose a rational $L>|\alpha-\alpha'|$ and take any positive rational
+
+$$
+c_0\le\min\left(1,\frac1{|A|(1+L)}\right).
+\tag{20.21}
+$$
+
+The integral polynomial and such an $L$ are computable from the two rational coefficients of $\alpha\in\mathbb Q(\sqrt2)\setminus\mathbb Q$. The finitely many distances in $d_*$ are positive field elements; nearest integers and their exact distances are decidable in the same field. The finite continued-fraction prefix defining $N_{\rm cf}$ is also computable by exact comparisons. In fact $0<\alpha<1/3$ gives $q_0=1$ and $q_1=\lfloor1/\alpha\rfloor\ge3$.
+
+For every $N\ge N_0$, (20.17) applies, and (20.18) is strictly less than $\eta$. If a minimizing pair had $p\le4$, its discrepancy would be at least $d_*$, a contradiction. Thus $p\ge5$. A positive discrepancy is strictly below $\alpha$ and a negative discrepancy has magnitude strictly below $\delta$, exactly the hypotheses of the two physical constructions. Their exact realization and (20.10) prove (20.2) throughout this explicit range, and (20.15)–(20.17) give (20.3). All quantities in (20.20) are positive and belong to $K$, so an integer strictly above its right-hand side is effectively available by exact field comparisons. For the §19 specialization $\alpha=1-\sqrt2/2$, $S=1/4$, the polynomial $F(t)=2t^2-4t+1$ and $L=2$ allow $c_0=1/6$. Then $C=27$, $\eta=d_*=\delta$, $N_{\rm cf}=3$, and the strict lower threshold is $108/\delta=432+324\sqrt2<891$. Thus $N_0=891$ is one explicit valid choice; the last strict comparison follows from $459^2>2\cdot324^2$. $\square$
+
+### 20.3. Source, audit and scope
+
+The original question and endpoint conventions remain Meyerovitch–Young, [arXiv:2603.21449v1, Equation (6) and Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Theorem 20.1 is repo-derived for the specific §19 family, from the supplied [periodic approximation proof](../q61-periodic-approximation-20261204/periodic-approximation.txt). The full [GPT Pro audit](../q61-periodic-approximation-20261204/periodic-oracle-audit.txt) reports PASS with no substantive mathematical gap. It checks both clipping signs, both original-edge constructions, fixed-phase transfer to the actual zero row, the quadratic approximation argument and the closed $S=1/2$ boundary. Its [model receipt](../q61-periodic-approximation-20261204/periodic-oracle-receipt.json) records the observed model as `gpt_6_pro` with effort `pro`. Corollary 20.2 spells out the elementary effective-bound follow-on in the supplied final proof; this publication does not claim that the Pro review separately audited that added explicit threshold.
+
+A publication [exact replay](../q61-periodic-approximation-20261204/replay.py), with its [result](../q61-periodic-approximation-20261204/replay-result.json), corroborates six parameter cases, including zero rewards, genuinely irrational rewards, a small angle and a reward sum just below $1/2$. It reuses the attributed Fraction-pair field class from the reviewed §19 replay, assembles the original Bob matrices directly, and uses no floating-point decisions. It checks 9,324 closed periods of length at most four by their full two-state Bob period matrices; 184 positive-error and 186 negative-error constructed periods up to length 128; all 370 exact fixed-phase eigenrows; 3,330 actual-start/connector comparisons; and 786 minimizing-pair realizations across the checked caps. From the source repository root, run `python3 -B docs/develop/q61-periodic-approximation-20261204/replay.py`; its default dependency is the preserved §19 replay beside this artifact directory. This is finite corroboration prepared for publication, separate from the supplied Pro review. The all-period lower bound, eventual exact equality and effective threshold rest on the ordinary proofs above.
+
+The underlying physical matrices, row potential, original-start argument and attainment transition were reviewed in the [§19 research proof](../q61-three-track-reset-20261204/proof.txt) and its [independent audit](../q61-three-track-reset-20261204/audit.txt). Those are reused dependencies, with their original attribution and evidence. The two-sided error weights and the realizations here use the literal physical clipping operations; neither an online Bob state nor an identified contact endpoint is substituted. The constants depend only on $\alpha,S$, and the rate is measured per original Alice edge, with the finite connector excluded from the repeating length.
+
+This is an eventual exact finite-period approximation formula in one explicit field-valued family. It preserves the broader open scope of Q6.1 for arbitrary primitive pairs and unrestricted field membership. It also preserves the §19 distinction between a nonsofic critical carry language and finiteness of normalized weighted rows; no new conclusion about the endpoint-order shift in Q6.2 follows. Ordinary proof and the supplied Pro audit are the mathematical evidence here; no Lean/kernel verification or new literature priority claim is made.
+
+## 追加锚（本行以下为增补区）

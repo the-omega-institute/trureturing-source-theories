@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "family_replay_sha256": "7e9784c4ffe55c884f693722c2b60c84c3d6d29f9f37ea298dc906d223ffadfa",
+  "arithmetic": "exact Fraction pairs in Q(sqrt(2)); no floating-point decisions",
+  "period_cap": 128,
+  "exhaustive_closed_period_cap": 4,
+  "cases": [
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1/12",
+          "0"
+        ],
+        [
+          "1/12",
+          "0"
+        ],
+        [
+          "1/12",
+          "0"
+        ]
+      ],
+      "checked_caps_with_all_minimizers_realized": 122,
+      "constructed_periods": 51
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "checked_caps_with_all_minimizers_realized": 122,
+      "constructed_periods": 51
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "1/6",
+          "0"
+        ],
+        [
+          "0",
+          "1/30"
+        ],
+        [
+          "1/20",
+          "0"
+        ]
+      ],
+      "checked_caps_with_all_minimizers_realized": 122,
+      "constructed_periods": 51
+    },
+    {
+      "alpha": [
+        "-7/5",
+        "1"
+      ],
+      "rewards": [
+        [
+          "1/10",
+          "0"
+        ],
+        [
+          "1/20",
+          "0"
+        ],
+        [
+          "1/25",
+          "0"
+        ]
+      ],
+      "checked_caps_with_all_minimizers_realized": 107,
+      "constructed_periods": 122
+    },
+    {
+      "alpha": [
+        "26/15",
+        "-1"
+      ],
+      "rewards": [
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "1/8",
+          "0"
+        ]
+      ],
+      "checked_caps_with_all_minimizers_realized": 107,
+      "constructed_periods": 44
+    },
+    {
+      "alpha": [
+        "1",
+        "-1/2"
+      ],
+      "rewards": [
+        [
+          "4999/10000",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "checked_caps_with_all_minimizers_realized": 119,
+      "constructed_periods": 51
+    }
+  ],
+  "totals": {
+    "short_closed_periods": 9324,
+    "positive_error_periods": 184,
+    "negative_error_periods": 186,
+    "exact_eigenrows": 370,
+    "actual_start_comparisons": 3330,
+    "minimizer_realizations": 786
+  },
+  "limitation": "Finite corroboration; the manuscript proves the all-period and late-N assertions."
+}

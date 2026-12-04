@@ -1,0 +1,128 @@
+Exact periodic approximation for the physical three-track example
+
+Use the actual original three-track family in proof.txt §§2–6.
+Let α be its irrational angle in Q(sqrt(2)), S the reward sum, and
+fix the nonattainment regime 0<=S<1/2. Let V_N be the supremum of
+the payoff rates of eventually periodic, legal original Alice words
+whose repeating length is at most N. The initial Alice vertex can
+be any specified original vertex; Bob has its actual initial zero
+row and free terminal. Define
+  ρ_- = 1/2-S,  ρ_+ = 1/2+S,
+  E_N = min over 1<=p<=N, m in Z of
+       [ρ_+ max(pα-m,0)+ρ_- max(m-pα,0)]/p.
+Then for every sufficiently large N, all quantifiers fixed above,
+  V-V_N=E_N,    V=α S,
+and there exist constants 0<c<=C<∞ depending only on α and S with
+  c/N² <= V-V_N <= C/N².
+For S>=1/2, V_N=V for every N>=3 by the published-in-draft reset period.
+
+1. Lower bound on the gap for every period
+
+For any nonempty legal closed Alice period of length p, the phase
+map of its exact physical Bob row is a continuous self-map of [0,1].
+Choose a fixed phase of the period. Its affine center increment gives
+the period's exact rate for any other initial Bob row by min-plus
+nonexpansiveness and bounded free-terminal difference. A finite
+physical connector from a prescribed Alice start only changes the
+payoff by a bounded amount. Thus it suffices to evaluate the fixed
+phase, with all actual physical clip operations included.
+
+Write x_i for its phases and z_i=clamp(x_i, l_i, h_i) on its actual
+edge i. Let m be the number of B edges in the period. From the
+actual update x_(i+1)=z_i+α-1_(B), closedness gives
+  sum_i (x_i-z_i) = pα-m.
+The affine upper potential in (6)–(8) of proof.txt takes β=S
+and q=0 when S<1/2. Its phase-independent slack terms on the
+selected switch positions and A self-loops are zero, on B
+self-loops equal S, and on -3 entries strictly positive. For the
+last assertion the phase-independent term for a -3 edge is
+3+c_i-c_j on A and 3+S+c_i-c_j on B, and both are at least 1
+since c=(u,0,u+w). The clip contribution is exactly
+  S(x_i-z_i)+|x_i-z_i|/2.
+It charges ρ_+ per unit downward clip and ρ_- per unit upward
+clip. Both coefficients are positive. With A_+ and A_- their
+total nonnegative distances, we have A_+-A_-=pα-m. Thus the
+total slack is at least
+  ρ_+ max(pα-m,0)+ρ_- max(m-pα,0).
+The potential telescopes around the fixed phase. Dividing by p
+proves V-V_N>=E_N. This estimate uses the actual offline minimum
+of the propagated Bob row and applies to every original period.
+
+2. Exact attainment of both appropriate rational errors
+
+Let p>=5, and put s=1-α, δ=1-3α. First take m-pα=ε with
+0<ε<δ. Follow the uncut critical orbit from actual phase 0 on
+Alice vertex 2 for p-1 steps. Its phase is then
+  {(p-1)α}=s-ε>2α,
+hence the track is vertex 1. Close the period with original B:1→2.
+It clips UP to s and returns the phase to 0. Its only positive
+slack is ρ_- ε on this last step, and its period is an actual
+closed Alice word. Its gap from V is exactly ρ_- ε/p.
+
+Now take pα-m=ε with 0<ε<α. Start for the calculation at phase
+1 and Alice vertex 1. Take B:1→2, A:2→0, A:0→1. These are
+all uncut and all tight. Their successive phases are α,2α,3α.
+The track labels after the first two steps use the closed contacts
+on the preceding intervals, and both A inputs are below s because
+3α<1. The state after the third step is in the ordinary critical
+chart for vertex 1. Continue the uncut rule until p-1 edges have
+been used. Its phase is then
+  {(p-1)α}=s+ε>2α,
+and it is on vertex 1. Close the period with original A:1→1.
+It clips DOWN to s and returns the phase to 1. This produces a
+fixed point for that physical period, with its only slack equal
+to ρ_+ ε. It has gap exactly ρ_+ ε/p. The phase-one calculation
+does not assume that Bob can start at the prescribed fixed point.
+Min-plus nonexpansiveness gives the same rate from the true zero
+row or any finite row produced by a physical connector, as in §1.
+
+Every displayed word uses actual labelled Alice edges with their
+original Bob payoff matrices. At each closed contact we have
+specified which edge is used. In both cases the number of B edges
+is the stated integer m, by summing the exact closed phase updates.
+
+3. Late-N exact formula and matching inverse-square rate
+
+The quadratic irrational α is badly approximable. To see directly,
+let F be an integral quadratic polynomial having roots α and its
+distinct conjugate α'. For rational m/p, its nonzero integer numerator
+gives |F(m/p)|>=p^(-2). On |m/p-α|<=1 the other linear factor
+has a uniform upper bound, yielding |α-m/p|>=c_0 p^(-2).
+Outside that neighborhood slightly decrease c_0. Therefore
+E_N>=min(ρ_-,ρ_+) c_0 N^(-2).
+
+Let a_k/q_k be the usual continued-fraction convergents. The
+standard estimate |α-a_k/q_k|<1/(q_k q_(k+1)), together with
+the preceding lower bound, implies q_(k+1)<c_0^(-1) q_k.
+For the largest convergent denominator q_k<=N, this shows
+q_k>=c'_0 N for all sufficiently large N. Its weight is at most
+max(ρ_-,ρ_+) and its error <=q_k^(-2), proving E_N<=C N^(-2).
+These continued-fraction facts follow from the determinant
+identity and continued-fraction error formula, with no arithmetic
+scope beyond this quadratic irrational.
+
+The minimum defining E_N is attained since p ranges over a finite
+set and the objective increases linearly as |m| grows for fixed p.
+For any minimizing pair (p,m), the signed discrepancy |pα-m| is
+at most C/[min(ρ_-,ρ_+)N] and tends to zero. Such minimizers have
+p→∞ by irrationality. Thus for all sufficiently large N each such
+pair meets the bound p>=5 and the strict overshoot bounds from §2.
+One of the two constructed legal periods then realizes the
+minimizing value. This proves equality and the matching rate.
+
+The result is a rate for eventually periodic approximants of
+this exact original parameter family, with a finite cap on the
+period length. The initial and free-terminal conventions match
+Meyerovitch–Young arXiv:2603.21449v1 (6) and Q6.1. It does not
+change the exact unbounded value or the separate generic finite
+quotient problem.
+
+The eventual threshold can be chosen effectively. Choose a positive
+rational c_0<=1 for the quadratic lower bound, and write
+C=ρ_max/c_0² for the convergent upper constant (start after the first
+strictly increasing pair of convergent denominators). Put
+d_0=min_{1<=p<=4} dist(pα,Z)>0. It is enough to take
+N>C/[ρ_min min(α,δ,d_0)] and beyond that first convergent boundary.
+Then every minimizer satisfies |pα-m|<min(α,δ,d_0), ensuring p>=5
+and the exact physical period constructions above. All constants
+can be bounded conservatively using arithmetic on Q(sqrt(2)).
