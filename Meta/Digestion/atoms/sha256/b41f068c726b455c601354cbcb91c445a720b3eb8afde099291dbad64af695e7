@@ -1,0 +1,17 @@
+## 21. Seven-substitution lists and variable-budget ambiguity on the native mask
+
+Retain exactly the physical mask and conventions of §§19–20. Its source has rows $ab,ac,cb,ad,db$ and a finite rooted forest meeting the core only at its roots. Let $t$ count attached source edges, $m=5+t$, and $N=94+19t$. Each row has private paths $(U,P,L,Q)$ of lengths $(4,5,4,5)$; each source vertex has one actual lower-to-upper vertical, also when several rows meet there. In working horizontal orientations, with head-positive source incidence $D$,
+
+$$
+T=U+P+L+Q,\qquad DT=0,\qquad S=U+P,\qquad V=-DS,
+\qquad H=\sum_e\epsilon_e(U_e+Q_e),\quad \epsilon_e\in\{\pm1\}.
+$$
+
+Let $R=\mathbb Z/d$, $d\ge2$. Inputs are integral mask circulations, queried modulo $d$, with each physical coordinate queried at most once. The input and whole substituted word are fixed before any private seed. For a full mask word $\rho$ define
+
+$$
+\mathcal L_E(\rho)=\{z\in Z_1(G_t;R):\operatorname{dist}(z,\rho)\le E\}.
+$$
+
+Distance counts individual segments and the single vertical at each vertex. Off-mask replies, if queried, have common honest value zero and spend the same error budget; all lower witnesses set them to zero. Grouping candidates by source totals supplies no extra observations. Tree totals vanish, and core totals are $(-x-y,x,x,y,y)$. Every residue candidate lifts integrally: lift $x,y,U,P,L$, impose these exact integer totals and zero tree totals, and set $Q=T-U-P-L$, $V=-D(U+P)$ over $\mathbb Z$.
+

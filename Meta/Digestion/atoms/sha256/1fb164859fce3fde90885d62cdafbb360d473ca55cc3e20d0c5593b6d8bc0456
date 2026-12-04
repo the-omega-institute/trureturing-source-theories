@@ -1,0 +1,21 @@
+**定理 21.3 (Exact connector-line calculation for every budget).** On any affine integral unit-connector line $z_{\rm base}+\alpha W$, $\alpha\in R$, the maximum number of compatible residue currents is
+
+$$
+M_d(E)=
+\begin{cases}
+\min\!\left(d,\left\lfloor\dfrac9{9-E}\right\rfloor\right),&0\le E<9,\\
+d,&E\ge9.
+\end{cases}
+$$
+
+The exact maximum number of compatible integral-lift labels on this restricted line is $\min(a,M_d(E))r/a$. In particular $E=8$ permits $\min(d,9)$ currents and $\min(a,9)r/a$ labels in one full word. These are local maxima and global lower bounds; for $d\ge5$ the global four-current bound cannot extend to eight substitutions.
+
+*Proof.* Distinct line parameters disagree at each of the nine support positions and agree elsewhere. Let $f$ count off-support discrepancies and $n_\alpha$ count support positions matching $\alpha$. Since the direction entries are units $\pm1$, every support reply matches exactly one parameter. Hence
+
+$$
+\sum_{\alpha\in R}n_\alpha=9,\qquad
+\operatorname{dist}(z_{\rm base}+\alpha W,\rho)=9-n_\alpha+f.
+$$
+
+For $E<9$, every admitted parameter needs at least $9-E+f\ge9-E$ positions, giving the stated bound. Conversely choose $M_d(E)$ distinct parameters and partition the nine positions into that many groups, each of size at least $9-E$; assign each group its parameter's word and use honest off-support replies. For $E\ge9$ the base word admits all $d$ parameters. For labels there are at most $a$ gain classes modulo $a$ and at most $M_d(E)$ currents. Choose $\min(a,M_d(E))$ parameters distinct modulo $a$ and the same partition construction; their integral lifts realize the corresponding full cosets. $\square$
+
