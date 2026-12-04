@@ -1,0 +1,32 @@
+## 327. Relative rank-two reference neighborhood and physical domain
+
+This append follows [PR #417](https://github.com/the-omega-institute/trureturing-source-theories/pull/417), pinned at `665187f12554e98713d299f360c17ddc943e8416`. It adds a weighted linear return modulus and a coherence-sensitive loss transfer to §§321–323, without changing earlier claims. Throughout, densities are normalized finite positive matrices, logarithms are natural, and the trace norm is the full trace norm.
+
+Let $Q=\operatorname{Tr}_E\sigma$ have actual rank two, restrict the retained space to $R=\operatorname{supp}Q$, and write $V(T)=I_E\otimes T$. For nonscalar $Q$, let $E_1,E_2$ be its lifted spectral projections and set
+
+$$
+A=\mathcal E_Q(\sigma)=\sum_{i=1}^2E_i\sigma E_i,\qquad H=\sigma-A,\qquad J=E_1-E_2.
+$$
+
+Then $\operatorname{Tr}_E A=Q$ exactly, $[A,V(Q)]=0$, and $A-H=J\sigma J$. Assume, for $0\le\varepsilon<1$,
+
+$$
+(1-\varepsilon)A\le\sigma\le(1+\varepsilon)A.
+$$
+
+In retained block order, write $\sigma=\left(\begin{smallmatrix}A_1&B\\B^*&A_2\end{smallmatrix}\right)$. Positivity puts $B$ between the actual supports of $A_2$ and $A_1$. The relative hypothesis is exactly $\|A_1^{-1/2}BA_2^{-1/2}\|_\infty\le\varepsilon$, using inverses only on these supports: the whitened perturbation has off-diagonal blocks $K,K^*$ and norm $\|K\|_\infty$. It implies the exact common joint support $S=\operatorname{supp}\sigma=\operatorname{supp}A$. This support reduces $E_i,J$ but need not be a product space. Strictness at one is essential.
+
+Keep the original source $\rho$, with $\operatorname{supp}\rho\subseteq S$, and its actual $P=\operatorname{Tr}_E\rho$. Define
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad
+\Delta_0=D(\rho\Vert A)-D(P\Vert Q),\quad
+W=Q^{-1/2}PQ^{-1/2},
+$$
+
+$$
+Y=\sqrt\sigma V(W)\sqrt\sigma,\qquad Y_0=\sqrt A V(W)\sqrt A.
+$$
+
+These are the physical ordinary Petz returns, not rotated returns or Gibbs comparators. Both losses are finite and nonnegative; no infinity subtraction is used. The source, $P$, and either reference may be singular in the ambient space. Logs of the references are taken on $S$, inverses of $Q$ on $R$. No commutation of $P,Q$ is assumed. If $Q$ is scalar of rank two, use §323 directly and take $\varepsilon=0$; rank one has $Y=\sigma$, $\Delta=D(\rho\Vert\sigma)$ and Pinsker's bound $\|\rho-Y\|_1^2\le2\Delta$.
+

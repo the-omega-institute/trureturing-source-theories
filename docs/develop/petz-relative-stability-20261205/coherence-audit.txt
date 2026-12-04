@@ -1,0 +1,174 @@
+Independent mathematical audit of ../coherence-sensitive-loss.txt
+2026-12-05
+
+VERDICT: PASS for the stated finite-dimensional physical relative-reference
+class. The singular-support argument, physical pinching sign, actual-marginal
+entropy identity, exact quadratic bound, and asymptotic transfer are correct.
+The numerical constant 18/5 is inherited from the stated tracial theorem; this
+audit verifies its transfer, not a new proof of that antecedent theorem.
+
+Scope and sources
+I read coherence-sensitive-loss.txt, relative-centralizer-stability.txt,
+quadratic-root-stability.txt, tracial-bounds-transfer.txt, and
+exact-reference-change.txt. I did not read previous audit files, run Lean,
+use other workers, or modify source files. All logarithms below are natural.
+The model is normalized positive finite matrices, the actual partial trace,
+retained reference rank at most two, finite source relative entropy, and
+0 <= e < 1 with (1-e)A <= sigma <= (1+e)A, where A=E_Q(sigma).
+The nonscalar rank-two case has two physical lifted spectral projections
+E_1,E_2, J=E_1-E_2, and E_Q(T)=(T+JTJ)/2. Scalar Q and rank one use the
+tracial theorem directly; no artificial two-eigenprojection construction is
+needed in those cases.
+
+1. Singular supports
+
+The two relative inequalities imply ker(sigma)=ker(A). Let S be their
+common support. Since A is block diagonal, S reduces E_1,E_2 and J.
+Consequently sigma, J sigma J and A are faithful on S, and all uses of
+operator logarithms and square roots can be made on S. Finite
+D(rho||sigma) implies supp(rho) <= S. Partial trace then puts P on
+supp(Q), where Q is faithful. No smallest-eigenvalue lower bound is used.
+
+For rho_d=E_Q(rho), two-block pinching gives rho <= 2 rho_d. Thus
+supp(rho) <= supp(rho_d), D(rho||rho_d) is finite, and supp(rho_d) <= S.
+Similarly P <= 2 P_d, P_d=e_Q(P), so C_P=D(P||P_d) is finite. The support
+of rho_d reduces the lifted projections and the support of P_d reduces
+the retained projections. Their supported logarithms are block diagonal.
+Trace pairings involving these logarithms can be extended by zero on
+their kernels because rho and P have no mass there. This supplies a
+direct support proof of the entropy identities, without relying on an
+unspecified limiting prescription.
+
+2. Physical pinching and concavity sign
+
+On S, monotonicity of log gives
+ log(1-e) I <= L := log(sigma)-log(A) <= log(1+e) I.
+Since log(1+e) <= -log(1-e)=theta, ||L||_infty <= theta.
+Concavity of log under the actual J conjugation gives
+ E_Q(log sigma) <= log(E_Q sigma)=log A.
+Here log(J sigma J)=J(log sigma)J on S. Hence E_Q(L)<=0.
+The trace self-adjointness of E_Q and positivity of rho_d imply
+ Tr rho_d L=Tr rho_d E_Q(L)<=0.
+
+Both reference losses use the same rho and its actual P, so their
+marginal relative-entropy terms cancel exactly:
+ Delta_0-Delta=Tr rho L
+              <= Tr (rho-rho_d)L
+              <= theta ||rho-rho_d||_1
+              <= theta sqrt(2 D(rho||rho_d)).
+The last step is quantum Pinsker for natural logarithms and normalized
+states. No commutation assumption on P is present. The cruder bound
+Delta_0-Delta <= log(1+e) follows from the upper operator bound on L.
+
+3. Exact entropy identity and true losses
+
+Block diagonality and trace self-adjointness give the two identities
+ D(rho||A)=D(rho_d||A)+D(rho||rho_d),
+ D(P||Q)=D(P_d||Q)+D(P||P_d).
+Furthermore Tr_E(rho_d)=P_d and Tr_E(A)=Q, because this is the physical
+lifted pinching. Subtraction proves exactly
+ Delta_0 = [D(rho_d||A)-D(P_d||Q)]
+           + D(rho||rho_d)-C_P.
+Partial-trace data processing makes the square bracket nonnegative.
+Writing h=D(rho||rho_d) therefore yields
+ 0 <= h <= Delta_0+C_P.
+Both Delta and Delta_0 are nonnegative by data processing on their
+respective references and the same actual source. This step does not
+replace rho by rho_d in the score. The subtraction of C_P is essential
+when the retained source actually has coherence.
+
+4. Exact quadratic inequality
+
+Set x=Delta_0+C_P and d=Delta+C_P. Then x,d>=0 and the previous steps
+give x-d <= theta sqrt(2x). With u=sqrt(2x)>=0 this becomes
+ u^2-2 theta u-2d <= 0,
+so u <= theta+sqrt(theta^2+2d). Squaring gives
+ x <= d+theta^2+theta sqrt(theta^2+2d),
+or exactly
+ Delta_0 <= Delta + theta^2
+                    +theta sqrt(theta^2+2(Delta+C_P)).
+Combining this with the independent upper bound log(1+e) proves the
+displayed minimum in the target file. The derivation remains valid at
+e=0 and d=0. It uses no replacement of a true loss by a surrogate.
+If [P,Q]=0 in the nonscalar case, then P=P_d and C_P=0 as asserted.
+
+5. Independent check of the linear return comparison used in transfer
+
+Put H=sigma-A, C=A^(-1/2) H A^(-1/2) on S. Then C is self-adjoint,
+||C||<=e and JHJ=-H. For t>0 let R=A+tI,
+B=A^(1/2)R^(-1/2), L=R^(-1/2) H R^(-1/2)=BCB.
+The crucial square bound is valid despite noncommutation:
+ L^2=BC B^2 C B <= BC^2B <= e^2 B^2,
+because 0<=B^2<=I and congruence by C preserves order. Also ||L||<=e.
+The averaged resolvent defect is exactly
+ R^(-1/2) L^2(I-L^2)^(-1) R^(-1/2).
+Functional calculus first bounds L^2(I-L^2)^(-1) by
+L^2/(1-e^2), after which the square bound gives
+ 0 <= defect <= [e^2/(1-e^2)] A(A+tI)^(-2).
+There is no use of invalid operator monotonicity of the square map.
+
+The difference form of the square-root integral thus yields
+ 0 <= X0-X_av <= [e^2/(2(1-e^2))] X0,
+where X0=sqrt(A) and X_av=(sqrt(A+H)+sqrt(A-H))/2=E_Q(sqrt(sigma)).
+The scalar integral is
+ pi^(-1) integral_0^infinity t^(1/2) a/(a+t)^2 dt=sqrt(a)/2.
+Its domination justifies integration on S; extend by zero on S-perp.
+
+Let X=sqrt(sigma), M=X-X0, and q_i=Tr(E_i A)=Tr(E_i sigma).
+Block diagonality of X0 and the equal physical block traces imply
+ Tr E_i M^2=2 Tr E_i X0(X0-X_av)
+            <= [e^2/(1-e^2)] q_i.
+The trace order step is legitimate because E_i X0 is positive;
+commutation with X_av is not required.
+
+Let V(T)=I_E tensor T and D=M V(Q^(-1/2)). Then T=Tr_E(D*D)>=0 and
+ Tr T=sum_i q_i^(-1) Tr E_i M^2 <= 2e^2/(1-e^2).
+For K=Q^(-1/2)P Q^(-1/2), cyclicity gives
+ ||M V(sqrt K)||_HS^2=Tr P T <= Tr T,
+using 0<=P<=I. This equality does not assume [P,Q]=0.
+The amplitudes F=X V(sqrt K), G=X0 V(sqrt K) have unit HS norm:
+ ||F||_HS^2=||G||_HS^2=Tr QK=Tr P=1.
+Their left Gram matrices are precisely Y and Y0. Factoring their
+difference and applying Schatten Cauchy-Schwarz gives
+ ||Y-Y0||_1 <= (||F||_HS+||G||_HS)||F-G||_HS
+             <= 2 sqrt(2) e/sqrt(1-e^2).
+This verifies the linear bound uniformly over singular supports,
+environment dimensions, and actual coherent retained marginals.
+
+6. Asymptotic transfer
+
+Consider any stated sequence with delta=Delta>0 tending to zero,
+e^2=o(delta), and e sqrt(C_P)=o(delta). Necessarily e->0 and
+theta=O(e). For sufficiently small e,
+ theta^2+theta sqrt(theta^2+2(delta+C_P))
+ = O(e^2+e sqrt(delta)+e sqrt(C_P))=o(delta).
+Thus Delta_0<=delta+o(delta), and also Delta_0>=0. The linear return
+bound gives ||Y-Y0||_1=O(e)=o(sqrt(delta)). All estimates are uniform;
+no hidden reference eigenvalue or dimension constant enters this limit.
+
+For completeness the centralizer-to-tracial transfer used here is
+algebraically exact. Since A commutes with V(Q), define
+ A_flat=V(Q^(-1/2)) A V(Q^(-1/2))/2.
+Its retained marginal is I/2, its trace is one, and it has the same
+joint support. On that support
+ log A_flat=log A-V(log Q)-(log 2)I.
+The actual source and actual P are unchanged. The logarithmic shifts
+cancel in the relative-entropy difference and the square-root formula
+shows the ordinary Petz return is Y0. This holds even if [P,Q]!=0.
+The stated antecedent tracial inequality therefore gives
+ ||rho-Y0||_1 <= 2 sqrt((9/10)Delta_0)+2 Delta_0.
+Triangle inequality and division by sqrt(delta) now give
+ limsup ||rho-Y||_1/sqrt(delta) <= 2 sqrt(9/10),
+and hence limsup ||rho-Y||_1^2/delta <= 18/5.
+When C_P=0, the extra coherence condition is automatic and the remaining
+condition is precisely e=o(sqrt(delta)). This includes singular data.
+
+No correction to the target statement is required. Its scope limitation
+to the explicit relative-reference class and its lack of a sharpness
+claim are appropriate. The only inherited numerical input is the
+tracial low-loss inequality just identified, rather than an independent
+recertification of that earlier theorem.
+
+Deliverable/cleanup: only this private audit.txt was created. No worktree,
+Git changes, temporary artifacts, external writes, or worker processes
+were created by this audit.

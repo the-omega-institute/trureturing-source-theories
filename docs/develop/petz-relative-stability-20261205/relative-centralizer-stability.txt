@@ -1,0 +1,27 @@
+A floor-free relative neighborhood of the reference centralizer
+
+Let the original partial trace have retained reference rank at most two. Work on that actual output support. If Q=Tr_E sigma is scalar, the earlier tracial theorem applies directly. Otherwise take the two spectral projections of Q and let sigma_0 be the pinching of sigma in the retained eigenbasis. Its retained Q is exact and it commutes with the lifted Q. Suppose for a number 0<=e<1 that
+ (1-e) sigma_0 <= sigma <= (1+e) sigma_0.
+This condition is equivalent, for a qubit with nonscalar Q, to the norm of the off-diagonal joint block after whitening by the two diagonal joint blocks being <=e. In the singular case use inverses on the two actual diagonal block supports. Indeed in those supports the whitened perturbation is [[0,K],[K*,0]], whose norm is ||K||. Positivity places the off-diagonal block inside these supports. The relative assumption with e<1 gives equality of the joint supports of sigma and sigma_0.
+
+Keep every actual finite-loss source rho and its true P. Set Delta=D(rho||sigma)-D(P||Q), Delta_0=D(rho||sigma_0)-D(P||Q), and denote by Y,Y_0 the ordinary Petz returns for these two references. Logarithm operator monotonicity on the common support gives
+ Delta_0<=Delta+log(1+e).
+This direction uses only sigma <= (1+e)sigma_0.
+
+For the ordinary candidate difference, write X=sqrt(sigma), X_0=sqrt(sigma_0), V(K)=I_E tensor K, K=Q^(-1/2) P Q^(-1/2). Let E_i denote the lifted retained rank-one eigenspace and q_i the corresponding eigenvalue of Q. Then
+ Tr E_i (X-X_0)^2
+ =2q_i-2 Tr E_i X_0 X
+ <=2 q_i [1-sqrt(1-e)].
+Here X_0 commutes with E_i, and Tr E_i sigma=Tr E_i sigma_0=q_i. The cross trace is real and at least sqrt(1-e) q_i, since X>=sqrt(1-e) X_0 by square-root operator monotonicity and E_i X_0 is positive. Define D=(X-X_0)V(Q^(-1/2)). The two displayed bounds show
+ Tr_E D*D>=0,
+ Tr(Tr_E D*D)<=4[1-sqrt(1-e)].
+Thus ||(X-X_0)V(sqrt K)||_HS^2=Tr P Tr_E D*D <=4[1-sqrt(1-e)]. This identity uses cyclicity and no commutation of P,Q, or of K with either root. The two left amplitudes X V(sqrt K), X_0 V(sqrt K) each have unit Hilbert–Schmidt norm by their actual reference marginal. Factoring the difference of their left Gram matrices and applying Schatten Cauchy–Schwarz gives
+ ||Y-Y_0||_1 <=4 sqrt(1-sqrt(1-e)).
+There is no reference eigenvalue floor, no q_min and no environment dimension in this estimate.
+
+The exact reference change and the certified tracial rank-two theorem for sigma_0 now give both physical bounds, with a=Delta+log(1+e):
+ ||rho-Y||_1 <= sqrt((97/20) a)+4 sqrt(1-sqrt(1-e)),
+ ||rho-Y||_1 <= 2 sqrt((9/10) a)+2 a+4 sqrt(1-sqrt(1-e)).
+Consequently, in any sequence of these true physical states with Delta->0 positive and limsup e/Delta<=s<infinity, the squared ratio satisfies
+ limsup ||rho-Y||_1^2/Delta <= [sqrt((18/5)(1+s))+sqrt(8s)]^2.
+In particular if s<=1/32, the bound is at most [sqrt(297/80)+1/2]^2<6. Indeed the square is 317/80+sqrt(297/80), and sqrt(297/80)<163/80 by squaring. Thus an unrestricted low-loss near-six sequence in the physical rank-two problem must have liminf e/Delta greater than 1/32, in the sense that any subsequence of scores tending to at least six cannot have liminf e/Delta<=1/32. More precisely its liminf is at least the unique positive solution of sqrt((18/5)(1+s))+sqrt(8s)=sqrt(6). For e approaching one or outside the strict relative class this gives no exclusion. The theorem also applies when Q is degenerate by invoking the old bound directly and assigning e=0.

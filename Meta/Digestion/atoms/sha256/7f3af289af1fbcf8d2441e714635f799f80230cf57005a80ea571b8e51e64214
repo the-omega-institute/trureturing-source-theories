@@ -1,0 +1,12 @@
+**Corollary 330.2 (Coherence-sensitive low-loss gap).** For any sequence in §327 with $0<\Delta_n\to0$,
+
+$$
+\varepsilon_n^2=o(\Delta_n),\quad \varepsilon_n\sqrt{C_{P_n}}=o(\Delta_n)
+\quad\Longrightarrow\quad
+\limsup\frac{\|\rho_n-Y_n\|_1^2}{\Delta_n}\le\frac{18}{5}.
+$$
+
+Proof. Here $\theta=O(\varepsilon)$, and the quadratic correction in Theorem 329.1 is $O(\varepsilon^2+\varepsilon\sqrt\Delta+\varepsilon\sqrt{C_P})=o(\Delta)$. Thus $\Delta_0\le\Delta+o(\Delta)$ and $r(\varepsilon)=o(\sqrt\Delta)$; apply the same finite bound. If $[P,Q]=0$, then $C_P=0$ and the condition reduces to $\varepsilon=o(\sqrt\Delta)$. The general statement allows true noncommutation. Dimensions, spectra and supports may vary along the sequence, with no dimension bound or eigenvalue floor.
+
+The new proofs are repository-derived relative-reference estimates, with no historical novelty, sharpness or formal-verification claim. The [relative-domain argument](../petz-relative-stability-20261205/relative-centralizer-stability.txt), [linear-root argument](../petz-relative-stability-20261205/quadratic-root-stability.txt) and [coherence argument](../petz-relative-stability-20261205/coherence-sensitive-loss.txt) are preserved with their respective [support audit](../petz-relative-stability-20261205/stability-audit.txt), [quadratic audit](../petz-relative-stability-20261205/quadratic-audit.txt) and [coherence audit](../petz-relative-stability-20261205/coherence-audit.txt), plus an exact-byte hash manifest. The earlier square-root modulus is superseded for these conclusions by the linear estimate; no extra weaker estimate is needed. The scalar supplier remains pinned in PR #417 and §323, including its original attribution and independently certified singular extension. These are mathematical reviews, not Lean acceptance. The present bounds are local to the strict relative neighborhood; they do not settle the remaining unrestricted $C(2)$, which stays open.
+

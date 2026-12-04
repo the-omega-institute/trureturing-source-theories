@@ -1,0 +1,10 @@
+**Corollary 330.1 (Relative distance required by a near-six score).** For any sequence in §327 with $0<\Delta_n\to0$ and $\limsup\varepsilon_n/\Delta_n\le s<\infty$,
+
+$$
+\limsup\frac{\|\rho_n-Y_n\|_1^2}{\Delta_n}\le\frac{18}{5}(1+s).
+$$
+
+In particular, if the scores have lower limit at least six, then $\liminf\varepsilon_n/\Delta_n\ge2/3$.
+
+Proof. Use $a\le\Delta+\log(1+\varepsilon)$. At bounded $\varepsilon/\Delta$, $\limsup a/\Delta\le1+s$, $2a=o(\sqrt\Delta)$ and $r(\varepsilon)=O(\varepsilon)=o(\sqrt\Delta)$. Divide the second finite bound by $\sqrt\Delta$. If the asserted lower limit of relative distances were below $2/3$, take a subsequence attaining that finite lower limit; the score upper bound would be strictly below six. Equality at $2/3$ is not excluded or asserted attainable. The hypothesis concerns relative-class sequences, not all references.
+

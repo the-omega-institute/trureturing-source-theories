@@ -1,0 +1,29 @@
+**Theorem 329.1 (Actual-marginal coherence budget).** In §327 let $\rho_d=\mathcal E_Q(\rho)$, $P_d=\operatorname{Tr}_E\rho_d$ be the retained pinching of $P$, $C_P=D(P\Vert P_d)$, and $\theta=-\log(1-\varepsilon)$. Then
+
+$$
+\Delta_0\le a:=\Delta+\min\left\{\log(1+\varepsilon),\ \theta^2+\theta\sqrt{\theta^2+2(\Delta+C_P)}\right\}.
+$$
+
+Consequently, using the independently certified same-source transfer of Theorem 323.2,
+
+$$
+\|\rho-Y\|_1\le\sqrt{\frac{97}{20}a}+r(\varepsilon),\qquad
+\|\rho-Y\|_1\le2\sqrt{\frac9{10}a}+2a+r(\varepsilon).
+$$
+
+Proof. On $S$, $L=\log\sigma-\log A$ obeys $\|L\|_\infty\le\theta$ by log monotonicity. Log concavity under the physical $J$ conjugation gives $\mathcal E_Q(L)\le0$. Thus $\operatorname{Tr}\rho_d L\le0$ and Pinsker gives
+
+$$
+\Delta_0-\Delta=\operatorname{Tr}\rho L
+\le\theta\|\rho-\rho_d\|_1
+\le\theta\sqrt{2D(\rho\Vert\rho_d)}.
+$$
+
+Pinching dominates the original positive state divided by two, so the coherence entropies are finite. Supported logarithms of $\rho_d,P_d$ are block diagonal; $\rho,P$ have no mass on their kernels. Expanding entropies therefore gives the exact identity
+
+$$
+\Delta_0=\big[D(\rho_d\Vert A)-D(P_d\Vert Q)\big]+D(\rho\Vert\rho_d)-C_P.
+$$
+
+The bracket is nonnegative by partial-trace data processing, hence $D(\rho\Vert\rho_d)\le\Delta_0+C_P$. Set $x=\Delta_0+C_P$, $d=\Delta+C_P$. From $x-d\le\theta\sqrt{2x}$ one obtains $\sqrt{2x}\le\theta+\sqrt{\theta^2+2d}$ and the second entry of the minimum. The first follows independently from $\sigma\le(1+\varepsilon)A$ and log monotonicity. This compares the two true losses of the unchanged source; dephasing is only an auxiliary identity. Theorem 323.2 applies to $A$ on its exact joint support and preserves arbitrary noncommuting $P,Q$. Its two increasing right sides and Theorem 328.1 prove the finite bounds. The tracial supplier and its independent certificate remain those credited in §§321–323; they are not reproved here.
+

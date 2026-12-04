@@ -1,0 +1,27 @@
+Linear Petz-return stability under relative two-block perturbation
+
+Use the physical rank-two model, actual pinching A=sigma_0 and reference sigma=A+H of relative-centralizer-stability.txt. Write J=E_1-E_2. Then A-H=J sigma J, and the pinching of sqrt(sigma) is precisely X_av=(sqrt(A+H)+sqrt(A-H))/2. Work on the common support, where A is positive. Assume ||A^(-1/2) H A^(-1/2)||<=e<1.
+
+For t>0 put B_t=A^1/2(A+t I)^(-1/2) and L_t=(A+t I)^(-1/2) H (A+t I)^(-1/2). Then L_t=B_t C B_t with ||C||<=e and 0<=B_t^2<=I, so
+ 0<=L_t^2<=B_t C^2 B_t<=e^2 B_t^2.
+The resolvent identity and commutative functional calculus of L_t give
+ [(A+H+t I)^(-1)+(A-H+t I)^(-1)]/2 -(A+t I)^(-1)
+ =(A+t I)^(-1/2) L_t^2 (I-L_t^2)^(-1) (A+t I)^(-1/2)
+ <= [e^2/(1-e^2)] A(A+t I)^(-2).
+The inequality also gives a positive lower bound of zero. Apply the square-root integral formula sqrt(S)=pi^-1 int_0^infty t^-1/2 S(S+t I)^(-1) dt. Written as a difference, its integrand is t^1/2 times the resolvent defect above. Scalar substitution t=a v gives
+ pi^-1 int_0^infty t^1/2 a/(a+t)^2 dt = sqrt(a)/2.
+Thus
+ 0<=sqrt(A)-X_av <= [e^2/(2(1-e^2))] sqrt(A).
+All integrals converge by scalar domination, and the conclusion extends by zero on the common kernel.
+
+Let X=sqrt(sigma), X0=sqrt(A). For each retained eigenprojection E_i,
+ Tr E_i (X-X0)^2
+ =2 Tr E_i X0 (X0-X_av)
+ <= [e^2/(1-e^2)] q_i,
+using the equal physical block traces and E_i X0>=0 as in the initial stability proof. Consequently Tr Tr_E((X-X0) V(Q^-1/2))^*((X-X0) V(Q^-1/2)) <= 2e^2/(1-e^2). The same genuine normalized amplitudes and Schatten inequality now yield
+ ||Y-Y0||_1 <= 2 sqrt(2) e/sqrt(1-e^2).
+This gain from a square-root modulus to a linear one retains arbitrary noncommuting P,Q and has no dimension or spectral floor constants.
+
+Combine the old loss comparison Delta0<=a=Delta+log(1+e) and the transferred tracial bounds. Each of the two original stability inequalities holds with the sharper additive error 2 sqrt(2)e/sqrt(1-e^2). In particular, whenever Delta tends to zero positively and limsup e/Delta<=s<infinity, one has
+ limsup ||rho-Y||_1^2/Delta <= (18/5)(1+s),
+since the additive return difference is O(e), hence o(sqrt(Delta)) at bounded e/Delta. Therefore any physical rank-two sequence with Delta->0 and score converging to six or more must satisfy liminf e/Delta>=2/3. This follows by applying the upper bound to any subsequence with e/Delta approaching a smaller finite limit. Equality at 2/3 is not excluded, and the result does not control the true score in the remaining noncentralizer regime.
