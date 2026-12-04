@@ -1,0 +1,84 @@
+Independent normalization and bound-transfer audit
+Date: 2026-12-05
+
+VERDICT: APPROVE the exact reference reduction, its faithful converse, and the stated rank-two upper-bound transfer. No mathematical blocker found. The constants 97/20 and 18/5 are established antecedents, not new constants or asserted sharp optima. The new use in the reviewed text is the loss- and return-preserving change of reference and its application to the physical reference-centralizer class. This audit does not establish a historical priority claim.
+
+Materials actually read
+
+../exact-reference-change.txt, ../tracial-bounds-transfer.txt, ../proof.txt;
+../../petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/{proof.txt,verify.py,independent-review.json,implementation-result.json};
+../../petz-noncommuting-gt-research/noncommuting-multiplier-ordinary-petz.proof.txt, especially Section 1.
+
+I independently followed the flattening and converse algebra and checked the applicability and main estimates of the tracial antecedent against its original proof, prior audit, and executable certificate. I ran the original certificate directly, with bytecode disabled:
+  python3 -I -B ../../petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/verify.py
+Exit status 0; output:
+  Verified finite loss and score, asymptotic witness, and upper-bound scalars.
+The actual SHA-256 hashes agree with those recorded in the prior audit:
+  proof.txt  2c8c762c5e66eab89a403061a83024fe63175fb9ec07d6269647ea2918453746
+  verify.py  e3628b0bc7862d56f09d327d0551ea95d77545a51ae53541675345f08a0d3251
+The certificate proves its stated rational scalar enclosures and inequalities; the operator theorem additionally depends on the analytic argument in proof.txt. A successful replay alone is not a certificate of every operator step.
+
+1. Same physical problem and exact flattening
+
+Let H=E tensor R, V(X)=I_E tensor X, Q=Tr_E sigma, and first restrict R to supp Q. Positivity implies sigma is supported in this retained corner. For the finite-relative-entropy domain supp rho subset supp sigma, the same is true of rho and P=Tr_E rho. Thus this restriction removes only an unused output corner; it does not change the physical source, marginal, partial trace, trace norm, or relative entropies. Q is now invertible and d=rank Q.
+
+Under [sigma,V(Q)]=0, set T=V(Q^(-1/2)) sigma V(Q^(-1/2)) and tau=T/d. Partial tracing gives Tr_E T=I_R, so tau is a positive normalized reference with actual output I_R/d. Because the invertible multiplier commutes with sigma, tau and sigma have exactly the same joint support S. In particular the allowed source set is identical, including singular sources. No filtering, renormalization, or change of rho is performed.
+
+The square-root identity sqrt(tau)=sqrt(sigma)V(Q^(-1/2))/sqrt(d) holds also for singular sigma. For the unchanged channel Phi=Tr_E and unchanged output P,
+  R_(tau,Phi)(P)=d sqrt(tau)V(P)sqrt(tau)
+               =sqrt(sigma)V(Q^(-1/2) P Q^(-1/2))sqrt(sigma)
+               =R_(sigma,Phi)(P).
+The order of the factors is essential and is respected here: no commutation of P and Q was used. These are the ordinary, unrotated Petz returns. Both have trace one because their references have the stated actual marginals.
+
+S reduces V(log Q), and on S the reference logarithms obey
+  log tau=log sigma-V(log Q)-(log d)I.
+Consequently, for every allowed rho,
+  D(rho||tau)=D(rho||sigma)+Tr P log Q+log d,
+  D(P||I_R/d)=D(P||Q)+Tr P log Q+log d.
+Subtracting gives exactly the same true entropy loss. This includes noncommuting P,Q and does not require lower spectral floors. In finite dimension, support containment makes these relative entropies finite even when rho, P, or sigma is singular. “Finite loss” should be understood in this ordinary finite-relative-entropy domain, not as a proposed subtraction of two infinities.
+
+For faithful data the full unnormalized Gibbs exponent also agrees:
+  log tau+V(log P-log(I_R/d))
+    =log sigma+V(log P-log Q).
+Hence F, Z, and the normalized Gibbs comparator agree. For singular sigma, this means exponentiation on S with the lifted perturbation compressed to S, not assigning an ordinary finite logarithm to the kernel. For singular P, use the corresponding supported or limiting Gibbs construction. The equality persists since the cancellation is exact for faithful P approximants before taking the limit. This convention makes the comparator assertion precise; the return and loss identities themselves already hold directly on the finite-entropy domain.
+
+For any fixed physical P, both references therefore have the same feasible sources, trace-norm errors, losses, and scores wherever the score denominator is positive. Zero loss is preserved as well. The claimed entire fixed-P variational transfer is justified. Source support and channel-specific hypotheses of any transferred theorem must, of course, still be its actual hypotheses.
+
+2. Faithful converse
+
+Assume sigma and a normalized tau are faithful on the same E tensor R, Q=Tr_E sigma, Tr_E tau=I_R/d, and equality of their losses for every density rho with the same partial trace channel. All input states are then admissible. Subtracting the two loss formulas gives
+  Tr rho K=0 for every rho,
+  K=log tau-log sigma+V(log Q)+(log d)I.
+K is Hermitian; testing pure states yields K=0, not merely an unspecified scalar. Thus necessarily
+  tau=exp(log sigma-V(log Q))/d.
+Normalization forces Tr exp(log sigma-V(log Q))=d. On the other hand
+  Tr exp(log sigma) exp(-V(log Q))
+    =Tr sigma V(Q^(-1))=Tr Q Q^(-1)=d.
+Golden–Thompson is therefore saturated for the finite Hermitian pair log sigma and -V(log Q). Its equality condition gives [log sigma,V(log Q)]=0, equivalently [sigma,V(Q)]=0 by functional calculus. In that case the forced tau is precisely the flattening already proved sufficient.
+
+The converse is valid with exactly its stated quantifiers: faithful references, the same source space and channel, scalar retained reference, and equality for every source. No converse for singular references, a single source or fibre, a changed channel, or source-dependent transformations follows from this argument. Equality of all losses already forces the commutation; equality of all returns is an additional consequence, not an assumption needed in the necessity proof.
+
+3. Antecedent and exact rank-two transfer
+
+The original tracial theorem is for every finite CPTP map with reference output I_2/2 on its exact two-dimensional support and every source supported in the input reference. It uses natural logarithms and the full trace norm. It proves
+  e^2 <= (97/20) Delta,
+  e <= 2 sqrt((9/10) Delta)+2 Delta,
+where e is the ordinary Petz error. It does not require the source output to have rank two or the input reference to be faithful.
+
+The proof's output dephasing fixes 2P and thus the Petz return and both entropies. Its POVM dilation preserves the actual source/reference and return isometrically. The finite entropy Gram identity uses the physical orthogonality and matched norms of the source and return amplitude families; its scalar estimate gives U^2 <= (9/10) Delta. Together with w^2 <= 2 Delta and e <= 2U+w^2 this yields the second displayed bound. The bias split and likelihood estimate give 97/20 globally. Section 6's common faithful approximation preserves the tracial output exactly and covers singular supported data. These are the established ingredients, consistent with the prior independent audit and actual rational replay. The replay checks the finite witness, scalar cutoffs, and dual-witness polynomial estimates; it does not manufacture the physical support or entropy identities.
+
+For the present partial-trace problem with rank Q=2 and [sigma,V(Q)]=0, the flattened tau has actual output I_2/2 on that very retained space and supp tau=supp sigma. The unchanged partial trace is a finite CPTP map. Apply the antecedent to this reference and the original rho, and substitute the exact equalities of return and Delta from Section 1. This transfers both inequalities verbatim. No two-eigenvalue condition on the conditional reference amplitude, no commutation of P,Q, no faithful approximation with a changed source in the final statement, and no condition-number bound is needed. The source output may have rank one.
+
+For Delta>0 the second inequality implies
+  e^2/Delta <= (2 sqrt(9/10)+2 sqrt(Delta))^2.
+Taking the supremum over all these physical instances with 0<Delta<=epsilon and then epsilon down to zero gives the uniform limsup upper bound 18/5. Uniformity follows from the dimension- and spectrum-independent remainder, not just pointwise continuity for a fixed reference. At Delta=0 the first inequality forces e=0; the quotient need not be assigned a value. The numbers 18/5 and 97/20 are upper bounds, not proven sharp constants. No lower-bound witness for a nontracial subclass is supplied or needed by this transfer.
+
+Since 97/20=4.85<6, any sequence in the unrestricted physical rank-two problem whose defined scores tend to six or a larger value is eventually outside this exact centralizer class. This does not imply a quantitative lower bound on a commutator, or exclude a sequence of noncentralizer references approaching the class. It restricts the joint reference, not merely the pair of retained states.
+
+4. Attribution and limits
+
+The prior noncommuting-multiplier proof, Section 1, already has Gamma=sigma V(Q^(-1)), Tr_E Gamma=I, the exact logarithmic cancellation, and the same ordinary Petz factorization for faithful retained-qubit data. Its two-eigenvalue fidelity comparison and associated coefficient-six route are antecedents; they are not newly proved by renaming Gamma as T. The older tracial proof and independent review already establish the stronger numerical bounds used here.
+
+The additional argument audited here is the explicit normalized reference tau=Gamma/d on the actual source space, preservation of every physical source's loss and return, the faithful necessity argument by Golden–Thompson equality, and application of the existing tracial estimates through that identity. These establish the claimed larger comparison scope. They do not solve the general noncentralizer rank-two problem or determine the sharp constant even within the transferred class. The separate higher-dimensional sparsity/matrix claims in ../proof.txt are not needed for this transfer and are not newly certified by this audit.
+
+Execution scope: only this audit.txt was written by this audit. No external writes, Lean runs, checkout mutations, worker creation, temporary source trees, or generated certificate artifacts were used. The existing certificate was read and executed in place with -I -B; no cleanup is outstanding.

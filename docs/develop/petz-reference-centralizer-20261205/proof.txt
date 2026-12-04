@@ -1,0 +1,24 @@
+Ordinary Petz coefficient six for references commuting with their retained marginal
+
+Let sigma and rho be physical joint densities on E tensor R, Q=Tr_E sigma, P=Tr_E rho, with finite loss Delta=D(rho||sigma)-D(P||Q). Work on the actual supporting retained space of Q. Assume sigma commutes with I_E tensor Q. P and Q are allowed to fail to commute. Put the conditional reference amplitude
+ T=(I_E tensor Q^(-1/2)) sigma (I_E tensor Q^(-1/2)).
+The exact ordinary Petz candidate is Y=sqrt(sigma)(I_E tensor Q^(-1/2) P Q^(-1/2))sqrt(sigma). If P or T has at most two spectral values, counting zero if present on the working space, then
+ ||rho-Y||_1^2 <= 6 Delta.
+In particular this applies to arbitrary actual sources, including noncommuting P,Q, at retained reference rank two whenever sigma commutes with the lifted Q. The proof preserves joint reference support and finite entropy loss by continuity.
+
+For faithful sigma,P, write V(X)=I_E tensor X. The centralizer relation gives T=sigma V(Q^(-1)), log T=log sigma -V(log Q), and sqrt(T)=sqrt(sigma)V(Q^(-1/2)), even when the two physical marginals fail to commute. Hence with A=log T and B=V(log P),
+ Y=e^(A/2)e^B e^(A/2),
+ F=e^(A+B)=exp(log sigma +V(log P-log Q)).
+The true trace is Tr Y=Tr P=1 by the exact physical reference marginal. Put Z=Tr F. Golden–Thompson gives 0<Z<=1, and for G=F/Z the exact true fiber identity is
+ Delta=D(rho||G)-log Z,
+since Tr rho V(log P-log Q)=D(P||Q) exactly. The two-eigenvalue matrix comparison inside published Theory Continuation I §42.1 applies to A,B because of the spectral assumption on P or T. It says
+ ||e^((A+B)/2)e^(A/2)e^(B/2)||_1 >= Tr e^(A+B) = Z.
+This is the two-Hermitian-matrix step of that proof, which does not require a channel or commuting physical P,Q. It is used here with the conditional reference normalization. Polar decomposition gives root fidelity F_root(G,Y)>=sqrt Z. For a=D(rho||G) and b=-log Z, Pinsker and Fuchs–van de Graaf give
+ ||rho-Y||_1 <= sqrt(2a)+2 sqrt(1-Z) <= sqrt(2a)+2 sqrt(b),
+and Cauchy–Schwarz proves the claimed coefficient six. The same proof gives a stronger upper using the exact partition deficit 1-Z before Cauchy–Schwarz.
+
+For singular inputs, first restrict R to support Q. Positivity and relative support ensure both joint states are supported on E tensor support Q. If sigma is singular, regularize by sigma_eta=(1-eta)sigma+eta I_E/d_E tensor Q, keeping Q exact and keeping commutation. This has corresponding T_eta=(1-eta)T+eta I/d_E, preserving an at-most-two-eigenvalue condition on T. The new reference is full rank on the working space. For fixed eta regularize the source by mixing with I_E/d_E tensor I_R/d_R. Its marginal P_delta is an affine function of P and I, so it preserves the at-most-two-eigenvalue condition on P when that is the selected hypothesis. If it is T_eta that has at most two spectral values the source regularization needs no spectral restriction. First let delta decrease to zero, using continuity of finite-dimensional entropy on fixed faithful references and the affine ordinary Petz return. Then let eta decrease to zero. Sigma and I_E/d_E tensor Q commute, so they have a common eigenbasis. The rho support assumption ensures zero weights on the kernel of sigma, so D(rho||sigma_eta)->D(rho||sigma). The retained Q is fixed and square roots converge in operator norm, hence the ordinary candidate converges in trace norm. This proves the singular assertion.
+
+This class includes genuinely noncommuting retained pairs. For example let E and R both be qubits, take sigma to be the real diagonal joint matrix diag(4,1,2,3)/10 in environment-first order. Its actual retained Q=diag(3/5,2/5), and the product source rho=I_E/2 tensor [[1/2,1/4],[1/4,1/2]] has actual faithful P with [P,Q]!=0. The inequality applies with no cutoffs on spectral floors. The upper in this class leaves its own sharp constant and the full unrestricted C(2) open.
+
+For the faithful case the tridiagonal/exterior-power matrix supplier inside Continuation I §44.1 can likewise be invoked whenever V(log P) is tridiagonal in an ordered eigenbasis of log T on each common reducing block. It gives the same direct ordinary Petz coefficient with the actual noncommuting physical marginals. This follows from the same conditional factorization and exact entropy identity. No such additional sparsity hypothesis is needed for the retained-qubit statement.

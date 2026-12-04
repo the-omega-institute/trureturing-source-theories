@@ -1,0 +1,55 @@
+{
+  "conclusion": {
+    "status": "finite_counterexample_and_uniform_bounds_proved",
+    "scope": "Actual finite CPTP, Q=I_2/2 on exact output support, arbitrary supported source and input rank, ordinary Petz, natural logarithms and full trace norm.",
+    "finite_counterexample": {
+      "channel": "Projective measurement on C^4 with F_plus=diag(1,0,0,0) and F_minus=I-F_plus",
+      "input_ranks": [
+        4,
+        4
+      ],
+      "marginal_ranks": [
+        2,
+        2
+      ],
+      "parameters": {
+        "a": "1/2",
+        "c": "1/6",
+        "b": "-99/100",
+        "t": "1/100",
+        "ell": "6/5"
+      },
+      "loss_interval": [
+        "7054438/10^10",
+        "7054439/10^10"
+      ],
+      "squared_score_interval": [
+        "14971581/10^10",
+        "14971582/10^10"
+      ],
+      "ratio_strictly_greater_than": "106/50"
+    },
+    "uniform_finite_squared_trace_norm_coefficient": "97/20",
+    "finite_small_loss_estimate": "||tau-R||_1 <= 2 sqrt((9/10) Delta) + 2 Delta",
+    "small_loss_supremum_interval": [
+      "4/3+4(4-2 sqrt(3))/(6-3 log(3))",
+      "18/5"
+    ],
+    "commuting_reference_effects_sharp_coefficient": 2,
+    "sharpness_status": "Exact universal finite and small-loss optima remain open.",
+    "verification": "Complete ordinary proof. Python exact rational certificate executed successfully. Independent review and Lean verification were outside this attempt.",
+    "artifacts": {
+      "proof.txt": {
+        "path": "/Users/macstudio/.sshx/6b04a2d2e05910f15da584ed/attempt-1/proof.txt",
+        "persistent_copy": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/proof.txt",
+        "sha256": "2c8c762c5e66eab89a403061a83024fe63175fb9ec07d6269647ea2918453746"
+      },
+      "verify.py": {
+        "path": "/Users/macstudio/.sshx/6b04a2d2e05910f15da584ed/attempt-1/verify.py",
+        "persistent_copy": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/verify.py",
+        "sha256": "e3628b0bc7862d56f09d327d0551ea95d77545a51ae53541675345f08a0d3251"
+      }
+    }
+  },
+  "log_ref": "/Users/macstudio/.sshx/6b04a2d2e05910f15da584ed/attempt-1/worker.stdout.log"
+}

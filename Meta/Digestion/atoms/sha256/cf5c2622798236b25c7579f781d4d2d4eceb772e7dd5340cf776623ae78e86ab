@@ -1,0 +1,30 @@
+**Lemma 323.1 (Credited tracial supplier).** For every finite CPTP map $\Psi$, every reference density $\omega$ whose actual output is $I_2/2$ on its exact rank-two support, and every density $\theta$ supported in $\omega$, let $e=\|\theta-\mathcal R_{\omega,\Psi}(\Psi\theta)\|_1$ and $\delta=D(\theta\Vert\omega)-D(\Psi\theta\Vert\Psi\omega)$. Then
+
+$$
+e^2\le\frac{97}{20}\delta,\qquad e\le2\sqrt{\frac9{10}\delta}+2\delta.
+$$
+
+These are upper bounds, not assertions of sharp constants. The source output need not have rank two and neither input need be faithful.
+
+Proof and certificate provenance. The reproduced tracial proof, §§1,3–6, reduces by output dephasing and isometric two-outcome POVM dilation to projective readout, keeping the actual loss and ordinary return. Its exact entropy Gram is
+
+$$
+\delta=\sum_{r,c}\boldsymbol\delta_{rc}^{*}L\boldsymbol\delta_{rc},\quad
+L(a,c)=(1+\sqrt a)(1+\sqrt c)\int_0^\infty\frac{t\,dt}{(1+t)(a+t)(c+t)}.
+$$
+
+The source/reference spectral ratio is $x^2=\nu/\mu$ and the two likelihoods obey $h_0+h_1=2$. The pointwise dual bound is
+
+$$
+|\delta_0+\delta_1|^2\le(12/25+21x^2/50)\boldsymbol\delta^*L\boldsymbol\delta.
+$$
+
+The two physical moments of the norming contraction are at most one. The proof therefore obtains $U^2\le(9/10)\delta$, $w^2\le2\delta$, and $e\le2U+w^2$, giving the second inequality. For bias $|b|\le993/1000$ it has $w^2\le(50/33)\delta$ and $e\le U+w$, which yield $e^2<(97/20)\delta$ when $\delta>0$. For the remaining bias range the likelihood estimate gives
+
+$$
+\frac{e^2}{\delta}\le4+\frac4{1+r(\sqrt h)}\le\frac{97}{20},\qquad
+r(u)=\frac{2(u-1-\log u)}{(u-1)^2},\quad h=\min(h_0,h_1).
+$$
+
+The full dual witness, Gram cancellation, Jensen step and rational cutoff inequalities are in the reproduced proof and certificate, not an appeal to numerical experimentation. Section 6's common faithful mixture keeps the reference output exactly $I_2/2$ and extends to all supported inputs by joint convexity, lower semicontinuity and square-root continuity. At zero loss $w=0$ and $e=0$, so no quotient or strict inequality is needed. The incidental rank-three statement at $b=-1$ in the original illustrative family is used only for $|\ell t|<v$; at its positivity endpoint the source has rank two. These qualifications preserve the original antecedent bytes while making its precise use explicit.
+

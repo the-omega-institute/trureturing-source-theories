@@ -2020,3 +2020,200 @@ The [study](../petz-direct-gibbs-trace-20261205/proof.txt), [unchanged rational 
 The [Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7417703714) concerns this direct study. Fixed dilution and fixed-reference tracial tangents exclude those particular counterexample mechanisms, while the entropy obstruction rules out both universal entropy-deficit shortcuts. The sharp comparator coefficient and the entire-fiber local upper are different conclusions. The global direct log-deficit estimate, the scalar-reference three-level direct comparison, and the unrestricted global ordinary Petz constants $C(2),C(3)$ remain open. In particular a comparator failure need not violate the physical score; the exact dual retains the true marginal, negative baseline and genuinely ordinary return even for noncommuting $P,Q$.
 
 ## 追加锚（本行以下为增补区）
+
+## 321. The same-source scalar-reference equivalence
+
+This increment uses natural logarithms and the full, unhalved trace norm. All spaces are finite dimensional. The channel throughout §§321–326 is the unchanged physical partial trace $\Phi=\operatorname{Tr}_E$, with adjoint $V(X)=I_E\otimes X$. Let $\sigma$ be a joint density, let $Q=\Phi(\sigma)$ be its actual marginal, and restrict the retained space to $R=\operatorname{supp}Q$, of dimension $d$. The working joint space is $\mathcal H=E\otimes R$. A source means every density $\rho$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and $P=\Phi(\rho)$ always denotes its actual marginal. In particular, finite loss means the ordinary finite-relative-entropy domain, never a subtraction of infinities. Put
+
+$$
+\Delta_\sigma(\rho)=D(\rho\Vert\sigma)-D(P\Vert Q),\qquad
+Y_\sigma(P)=\sqrt\sigma\,V(Q^{-1/2}P Q^{-1/2})\sqrt\sigma.
+$$
+
+These conventions allow singular $\sigma,\rho,P$. Positivity places $\sigma$ in the retained corner, and relative support places every allowed $\rho$ there too. Removing the unused corner changes neither the source, channel action, entropy nor trace norm. The reference-centralizer hypothesis below concerns the joint reference, not commutation of $P,Q$.
+
+**Theorem 321.1 (Exact physical loss and return equivalence).** Suppose $[\sigma,V(Q)]=0$. Define
+
+$$
+T=V(Q^{-1/2})\sigma V(Q^{-1/2}),\qquad \sigma_{\mathrm{flat}}=T/d.
+$$
+
+Then $\sigma_{\mathrm{flat}}$ is a density with actual retained marginal $I_R/d$, and has exactly the same joint support as $\sigma$. For every source in the domain above, keeping that very $\rho$, its actual $P$, and the same partial trace, one has
+
+$$
+Y_{\sigma_{\mathrm{flat}}}(P)=Y_\sigma(P),\qquad
+\Delta_{\sigma_{\mathrm{flat}}}(\rho)=\Delta_\sigma(\rho).
+$$
+
+Consequently the entire fixed-$P$ feasible source set, its errors and losses, and its score function $\|\rho-Y\|_1^2/\Delta$ wherever $\Delta>0$ are identical. Zero loss is preserved as well. There is no commutation assumption on $P,Q$ and no lower spectral floor.
+
+Proof. The invertible multiplier $V(Q^{-1/2})$ commutes with $\sigma$. Thus $T=\sigma V(Q^{-1})$, $\operatorname{Tr}_E T=I_R$, and $T$ has the same support $S$ as $\sigma$. In particular $\operatorname{Tr}T=d$ and
+
+$$
+\sqrt{\sigma_{\mathrm{flat}}}=d^{-1/2}\sqrt\sigma V(Q^{-1/2}),\qquad
+\log(\sigma_{\mathrm{flat}}|_S)=\log(\sigma|_S)-V(\log Q)|_S-(\log d)I_S.
+$$
+
+Here $S$ reduces $V(\log Q)$; all reference logarithms in this formula are on $S$. The scalar marginal gives
+
+$$
+\begin{aligned}
+Y_{\sigma_{\mathrm{flat}}}(P)
+ &=d\sqrt{\sigma_{\mathrm{flat}}}V(P)\sqrt{\sigma_{\mathrm{flat}}}
+ =\sqrt\sigma V(Q^{-1/2}P Q^{-1/2})\sqrt\sigma,\\
+D(\rho\Vert\sigma_{\mathrm{flat}})
+ &=D(\rho\Vert\sigma)+\operatorname{Tr}P\log Q+\log d,\\
+D(P\Vert I_R/d)&=D(P\Vert Q)+\operatorname{Tr}P\log Q+\log d.
+\end{aligned}
+$$
+
+Subtract the last two identities. No factor of $P$ was commuted past $Q$. Both returns have trace one by the exact actual marginal normalization. Equal joint supports give equal feasible sets, including for singular sources, proving all assertions.
+
+**Proposition 321.2 (The faithful Gibbs problem is identical too).** If $\sigma$ and $P$ are faithful on their working spaces, define
+
+$$
+F_\sigma(P)=\exp\!\bigl(\log\sigma+V(\log P-\log Q)\bigr),\quad
+Z_\sigma(P)=\operatorname{Tr}F_\sigma(P),\quad G_\sigma(P)=F_\sigma(P)/Z_\sigma(P).
+$$
+
+Under Theorem 321.1 these three objects agree exactly with those for $\sigma_{\mathrm{flat}}$. In particular every actual source of marginal $P$ has the same exact Gibbs budget
+
+$$
+\Delta_\sigma(\rho)=D(\rho\Vert G_\sigma(P))-\log Z_\sigma(P).
+$$
+
+Proof. Since $\log(I_R/d)=-(\log d)I_R$, the two lifted logarithmic shifts cancel the reference change exactly. Adjointness gives $\operatorname{Tr}\rho V(\log P-\log Q)=D(P\Vert Q)$; expansion of $\log G$ proves the identity. This is an actual-source identity: $G$ need not itself have marginal $P$. For singular $\sigma$ and faithful $P$, the same exponent equality holds after compression to the common support $S$. No finite logarithm on a reference kernel is asserted. The return and loss equivalence of Theorem 321.1 already holds directly for singular $P$, without requiring any Gibbs logarithm there.
+
+## 322. The faithful converse with every-source quantifiers
+
+**Theorem 322.1 (Necessity and uniqueness of faithful flattening).** Fix a faithful density $\sigma$ on $E\otimes R$, its actual $Q=\operatorname{Tr}_E\sigma$, and $d=\dim R$. There exists a faithful normalized reference $\tau$ on the same joint space with actual marginal $I_R/d$ such that
+
+$$
+D(\rho\Vert\tau)-D(\operatorname{Tr}_E\rho\Vert I_R/d)
+=D(\rho\Vert\sigma)-D(\operatorname{Tr}_E\rho\Vert Q)
+\quad\hbox{for every joint density }\rho
+$$
+
+if and only if $[\sigma,V(Q)]=0$. When it exists it is uniquely $\tau=\sigma_{\mathrm{flat}}$ of Theorem 321.1 and preserves every ordinary return too.
+
+Proof. Subtracting the two loss formulas yields $\operatorname{Tr}\rho K=0$ for every density, where
+
+$$
+K=\log\tau-\log\sigma+V(\log Q)+(\log d)I.
+$$
+
+Testing every pure state gives $K=0$ exactly. Hence necessarily
+
+$$
+\tau=d^{-1}\exp(\log\sigma-V(\log Q)),\qquad
+\operatorname{Tr}\exp(\log\sigma-V(\log Q))=d.
+$$
+
+But $\operatorname{Tr}e^{\log\sigma}e^{-V(\log Q)}=\operatorname{Tr}\sigma V(Q^{-1})=\operatorname{Tr}Q Q^{-1}=d$. Thus Golden–Thompson is saturated. Its equality criterion for finite Hermitian matrices forces $[\log\sigma,V(\log Q)]=0$, equivalently $[\sigma,V(Q)]=0$ by functional calculus. The forced expression then becomes $\sigma V(Q^{-1})/d$. Theorem 321.1 proves sufficiency and return preservation.
+
+The quantifiers are essential: both references are faithful, the source space and channel stay fixed, and loss equality holds for every source. This argument supplies no converse for a single source or a single fixed-marginal fiber, for singular references, for a changed channel, or for a source-dependent transformation.
+
+## 323. Transfer of the reviewed tracial-binary bounds
+
+The established tracial antecedent is *Finite ordinary Petz recovery for a tracial binary output*, from the study `petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp`. Its original proof, exact rational certificate and prior independent review are reproduced in [the accompanying antecedent package](../petz-reference-centralizer-20261205/tracial-proof.txt). The package's [verify.py](../petz-reference-centralizer-20261205/verify.py) runs with `python3 -I -B docs/develop/petz-reference-centralizer-20261205/verify.py`. The scalar replay supports the analytic proof; it does not replace its operator and support arguments.
+
+**Lemma 323.1 (Credited tracial supplier).** For every finite CPTP map $\Psi$, every reference density $\omega$ whose actual output is $I_2/2$ on its exact rank-two support, and every density $\theta$ supported in $\omega$, let $e=\|\theta-\mathcal R_{\omega,\Psi}(\Psi\theta)\|_1$ and $\delta=D(\theta\Vert\omega)-D(\Psi\theta\Vert\Psi\omega)$. Then
+
+$$
+e^2\le\frac{97}{20}\delta,\qquad e\le2\sqrt{\frac9{10}\delta}+2\delta.
+$$
+
+These are upper bounds, not assertions of sharp constants. The source output need not have rank two and neither input need be faithful.
+
+Proof and certificate provenance. The reproduced tracial proof, §§1,3–6, reduces by output dephasing and isometric two-outcome POVM dilation to projective readout, keeping the actual loss and ordinary return. Its exact entropy Gram is
+
+$$
+\delta=\sum_{r,c}\boldsymbol\delta_{rc}^{*}L\boldsymbol\delta_{rc},\quad
+L(a,c)=(1+\sqrt a)(1+\sqrt c)\int_0^\infty\frac{t\,dt}{(1+t)(a+t)(c+t)}.
+$$
+
+The source/reference spectral ratio is $x^2=\nu/\mu$ and the two likelihoods obey $h_0+h_1=2$. The pointwise dual bound is
+
+$$
+|\delta_0+\delta_1|^2\le(12/25+21x^2/50)\boldsymbol\delta^*L\boldsymbol\delta.
+$$
+
+The two physical moments of the norming contraction are at most one. The proof therefore obtains $U^2\le(9/10)\delta$, $w^2\le2\delta$, and $e\le2U+w^2$, giving the second inequality. For bias $|b|\le993/1000$ it has $w^2\le(50/33)\delta$ and $e\le U+w$, which yield $e^2<(97/20)\delta$ when $\delta>0$. For the remaining bias range the likelihood estimate gives
+
+$$
+\frac{e^2}{\delta}\le4+\frac4{1+r(\sqrt h)}\le\frac{97}{20},\qquad
+r(u)=\frac{2(u-1-\log u)}{(u-1)^2},\quad h=\min(h_0,h_1).
+$$
+
+The full dual witness, Gram cancellation, Jensen step and rational cutoff inequalities are in the reproduced proof and certificate, not an appeal to numerical experimentation. Section 6's common faithful mixture keeps the reference output exactly $I_2/2$ and extends to all supported inputs by joint convexity, lower semicontinuity and square-root continuity. At zero loss $w=0$ and $e=0$, so no quotient or strict inequality is needed. The incidental rank-three statement at $b=-1$ in the original illustrative family is used only for $|\ell t|<v$; at its positivity endpoint the source has rank two. These qualifications preserve the original antecedent bytes while making its precise use explicit.
+
+**Theorem 323.2 (Same-source rank-two centralizer transfer).** For every finite environment, every joint reference $\sigma$ with actual retained rank $\operatorname{rank}Q=2$ and $[\sigma,V(Q)]=0$, and every supported physical source $\rho$, set $e=\|\rho-Y_\sigma(P)\|_1$ and $\Delta=\Delta_\sigma(\rho)$. Then
+
+$$
+e^2\le\frac{97}{20}\Delta,\qquad e\le2\sqrt{\frac9{10}\Delta}+2\Delta.
+$$
+
+The bounds allow singular references, sources and actual source marginals; arbitrary noncommutation of $P,Q$; arbitrary finite input rank; and arbitrarily small positive eigenvalues of $Q$. No spectral restriction on $T$ is needed.
+
+Proof. Theorem 321.1 gives a physical density $\sigma_{\mathrm{flat}}$ with actual marginal $I_2/2$, the same joint support, and exactly the same return and loss for the original source and unchanged CPTP partial trace. Apply Lemma 323.1 to those very data and substitute the two exact identities. There is no filtering of the source and no replacement of its marginal.
+
+**Corollary 323.3 (Uniform low-loss upper and reference geometry).** Over the whole class in Theorem 323.2,
+
+$$
+\limsup_{\epsilon\downarrow0}\ \sup_{0<\Delta\le\epsilon}\frac{e^2}{\Delta}\le\frac{18}{5}.
+$$
+
+In particular any physical rank-two sequence with defined scores tending to six or a larger value is eventually outside this exact reference-centralizer class.
+
+Proof. The second bound gives $e^2/\Delta\le(2\sqrt{9/10}+2\sqrt\Delta)^2$, uniformly in all dimensions and spectra. Take the indicated supremum and limit. The first bound is $97/20<6$, proving the sequence assertion. This gives no quantitative commutator lower bound and does not exclude noncentralizer references approaching the class. The restrictions concern the joint reference, not merely the pair $P,Q$.
+
+## 324. Two spectral values in any retained dimension
+
+**Corollary 324.1 (Conditional-amplitude two-value bound).** Under the physical conventions of §321 and $[\sigma,V(Q)]=0$, suppose either the actual $P$ or $T=V(Q^{-1/2})\sigma V(Q^{-1/2})$ has at most two distinct spectral values on its entire working space, counting zero if present. Then every such source satisfies
+
+$$
+\|\rho-Y_\sigma(P)\|_1^2\le6\Delta_\sigma(\rho).
+$$
+
+This holds in any finite retained dimension. It concerns values on $R$ for $P$, and on $E\otimes R$ for $T$; two positive values plus an additional zero is not the stated hypothesis.
+
+Proof. First let $\sigma,P$ be faithful. The conditional cancellation gives, with $A=\log T$, $B=V(\log P)$,
+
+$$
+Y=e^{A/2}e^B e^{A/2},\qquad F=e^{A+B},\qquad Z=\operatorname{Tr}F\le\operatorname{Tr}T V(P)=1.
+$$
+
+For $G=F/Z$, adjointness gives exactly $\Delta=D(\rho\Vert G)-\log Z$. The two-Hermitian-matrix proof inside Continuation I, Theorem 42.1, yields
+
+$$
+\|e^{(A+B)/2}e^{A/2}e^{B/2}\|_1\ge\operatorname{Tr}e^{A+B}=Z
+$$
+
+whenever either $A$ or $B$ has at most two eigenvalues. This reuses that theorem's matrix argument, not its physical statement with commuting-output hypotheses removed. Explicitly its projection interpolation has two vanishing conditional moments and a concave-secant remainder; exchanging $A,B$ and conjugating the trace treats the other alternative. The product times its adjoint is $Y$, so its trace norm is root fidelity $F_{\rm root}(F,Y)$. Hence $F_{\rm root}(G,Y)\ge\sqrt Z$. Put $a=D(\rho\Vert G)$ and $b=-\log Z$. Pinsker, Fuchs–van de Graaf and the triangle inequality give the stronger intermediate estimate
+
+$$
+\|\rho-Y\|_1\le\sqrt{2a}+2\sqrt{1-Z}\le\sqrt{2a}+2\sqrt b,\qquad
+(\sqrt{2a}+2\sqrt b)^2\le6(a+b)=6\Delta.
+$$
+
+For singular data keep $Q$ exact and first use $\sigma_\eta=(1-\eta)\sigma+\eta(I_E/d_E\otimes Q)$, $\eta>0$. This is faithful on $\mathcal H$, still centralizes $V(Q)$, and has $T_\eta=(1-\eta)T+\eta I_{\mathcal H}/d_E$, preserving the $T$ alternative. At fixed $\eta$ replace the source temporarily by $\rho_\delta=(1-\delta)\rho+\delta I_{\mathcal H}/(d_Ed)$. Its actual $P_\delta=(1-\delta)P+\delta I_R/d$ preserves the $P$ alternative. Under the $T$ alternative no spectral condition on $P_\delta$ is required. First let $\delta\downarrow0$: entropy is continuous against the fixed faithful references and the return is affine in $P_\delta$. Then let $\eta\downarrow0$. The reference mixture commutes with $\sigma$; in their common eigenbasis the source has zero weights on $\ker\sigma$, so the input relative entropy converges. $Q$ stays fixed and square-root continuity gives convergence of the return. The final source is the original $\rho$. The approximating reference generally has larger support; only the final reference has its original support.
+
+Retained rank at most two ensures the $P$ alternative, but in exact rank two Theorem 323.2 supplies the stronger bound. For a concrete noncommuting pair take $\sigma=\operatorname{diag}(4,1,2,3)/10$ on two qubits in environment-first order. Then $Q=\operatorname{diag}(3/5,2/5)$, while $\rho=I_E/2\otimes P$ with $P=\left(\begin{smallmatrix}1/2&1/4\\1/4&1/2\end{smallmatrix}\right)$ has $[P,Q]\ne0$. This faithful physical example belongs to the centralizer class even though $T$ has four distinct values.
+
+## 325. The faithful tridiagonal extension
+
+**Corollary 325.1 (Exact common-block hypothesis).** Suppose $\sigma$ is faithful on $E\otimes R$, its actual $Q=\operatorname{Tr}_E\sigma$ satisfies $[\sigma,V(Q)]=0$, and the actual source marginal $P$ is faithful on $R$. Let $A=\log T$, $B=V(\log P)$. Assume there is an orthogonal common reducing decomposition for these two matrices and, on each block, an ordered eigenbasis of $A$ in which $B$ is Hermitian tridiagonal. Then every joint source with that actual $P$ satisfies $\|\rho-Y_\sigma(P)\|_1^2\le6\Delta_\sigma(\rho)$. The source may be singular and may have coherence across the common reducing blocks.
+
+Proof. The phase/exterior-power/determinant argument inside Continuation I, Theorem 44.1, proves $F_{\rm root}(e^{A+B},e^{A/2}e^B e^{A/2})\ge\operatorname{Tr}e^{A+B}$ for precisely this Hermitian matrix pair. Its matrix proof needs the stated ordered tridiagonal structure, not physical commutation of $P,Q$. In each block the phases make nearest-neighbor entries nonnegative; the additive exterior actions retain that sign, the rotated three-matrix trace bound orders every determinant coefficient, and integrating $\log\det(I+tX)$ against $t^{-3/2}dt/(2\pi)$ yields the root-fidelity comparison. Conditional cancellation gives the exact normalized physical $Y$, $F$, $Z$ and entropy budget used in §324. The same Pinsker/fidelity argument finishes the proof. No singular extension of this sparsity assertion is automatic: logarithms of affine regularizations need not preserve the tridiagonal hypothesis. No such extension is claimed here.
+
+## 326. Attribution and the unrestricted boundary
+
+The faithful conditional cancellation and retained-qubit Gibbs/Petz comparison already occur in *noncommuting-multiplier-ordinary-petz.proof.txt*, §1, “Exact cancellation for [σ,Q̃]=0 and any multiplier” (SHA-256 `e2e8541a93c57f9aebfed86b12b48591cb02ca57d06ebbbd78641e2db547e725`). Its arbitrary faithful multiplier parametrizes every faithful $P$ by choosing $\log P-\log Q$. That mechanism and the associated coefficient-six route are antecedents, not new findings from renaming the conditional amplitude. The exact source is reproduced as [faithful-cancellation-antecedent.txt](../petz-reference-centralizer-20261205/faithful-cancellation-antecedent.txt).
+
+The tracial proof has SHA-256 `2c8c762c5e66eab89a403061a83024fe63175fb9ec07d6269647ea2918453746`; its certificate has SHA-256 `e3628b0bc7862d56f09d327d0551ea95d77545a51ae53541675345f08a0d3251`. The accompanying [original independent review](../petz-reference-centralizer-20261205/tracial-independent-review.json) and [implementation result](../petz-reference-centralizer-20261205/tracial-implementation-result.json) preserve the prior verdicts and scope. The reproduced proof retains its attribution to the tracial tangent and commuting-marginal entropy-Gram research. The stronger numerical bounds here are reused unchanged, with the same all-supported-source quantifiers.
+
+The separate matrix suppliers are pinned at Theory revision `f68cd97563f178c3f46e4576a6c7630f73929edd`, [Continuation I §§42–44](https://github.com/the-omega-institute/trureturing-source-theories/blob/f68cd97563f178c3f46e4576a6c7630f73929edd/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#42-the-jensen-defect-in-ordinary-petz-recovery). Their physical theorems retain their original hypotheses; §§324–325 explicitly reuse the proved matrix comparisons with the conditional pair $\log T,V(\log P)$. Their cited two-eigenvalue, exterior-power, three-matrix trace, Pinsker and fidelity sources remain credited there.
+
+This increment follows [the submitted proof](../petz-reference-centralizer-20261205/proof.txt), [exact reference-change proof](../petz-reference-centralizer-20261205/exact-reference-change.txt) and [bound-transfer argument](../petz-reference-centralizer-20261205/tracial-bounds-transfer.txt). The [independent matrix/support audit](../petz-reference-centralizer-20261205/independent-audit.txt) approves the spectral alternatives and faithful tridiagonal extension; the [independent normalization audit](../petz-reference-centralizer-20261205/normalization-audit.txt) approves the all-source reference equivalence, faithful converse and stronger transfer. These are ordinary mathematical reviews, not Lean verification or a historical-priority certificate. The explicit all-source reference equivalence and its faithful necessity organize the comparison without changing any physical source. No historical novelty or sharpness claim is made. The unrestricted noncentralizer problems $C(2)$ and $C(3)$ remain open here.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,97 @@
+Independent mathematical audit — 2026-12-05
+
+VERDICT: PASS as an ordinary finite-dimensional mathematical proof, with the scope and attribution qualifications below. No substantive gap found in the coefficient-six theorem, either spectral alternative, its singular extension, or the optional faithful tridiagonal extension. This is not a Lean or official formal acceptance, nor a sharpness or novelty certificate.
+
+Reviewed input: ../proof.txt, SHA-256 c367c322356c4a2681982bda8e027d40cd322136eb88fd28d938a79cb6afe800.
+
+1. Pinned suppliers and local antecedents
+
+Read Theory Continuation I §§42–44 in the canonical local source-theory repository. The earlier pin explicitly identified in the local scalar-retained reduction is f68cd97563f178c3f46e4576a6c7630f73929edd, Continuation I blob d078987cb18601a957bb38dc6aa0f67efce6ca2d. I also pinned the presently observed source-theory HEAD a690de884365b3d5e0bf8869dae47440701746f6. The complete §§42–44 text is byte-identical at these two revisions (SHA-256 5d5bc91f714c14864dd6422799f243b9b7578abfebabbd7d3345098ce3c015b9). All Git reads used GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0.
+
+Theorem 42.1 as stated assumes commuting outputs. Its proof, however, explicitly proves the required comparison for arbitrary Hermitian A,B when either has at most two distinct eigenvalues, using the two conditional moment cancellations and concave secant. This matrix argument has no physical-output commutation hypothesis. Theorem 44.1 as stated also assumes commuting marginals, but its exterior-power matrix proof only needs the common reducing blocks and tridiagonal hypothesis on its chosen A,B. The submitted proof correctly reuses those matrix arguments with different A,B; it must not be described as a direct application of the physical statements with their hypotheses removed.
+
+Important direct antecedent found locally:
+ /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-noncommuting-gt-research/noncommuting-multiplier-ordinary-petz.proof.txt
+ SHA-256 e2e8541a93c57f9aebfed86b12b48591cb02ca57d06ebbbd78641e2db547e725,
+ §1, “Exact cancellation for [σ,Q̃]=0 and any multiplier”.
+It already defines Γ=σ Q̃^(-1), proves log Γ=log σ−(log Q)̃ and sqrt Γ=sqrt σ (Q^(-1/2))̃, proves Tr_E Γ=I, and uses the two-level log of an arbitrary faithful retained qubit density to establish precisely the Gibbs/Petz fidelity comparison. Its arbitrary tilt parametrizes every faithful retained density: choose A=log P−log Q, so Z_Q=1. Thus the faithful retained-qubit mechanism and comparison here are already present internally. The actual-source coefficient-six conclusion follows from that comparison by the existing exact entropy identity and Pinsker/fidelity triangle argument. Do not claim that mechanism or its faithful qubit consequence as internally new merely because the antecedent emphasizes paired Gibbs deficits and branch bounds.
+
+Additional antecedents inspected: next-petz-scalar-retained-gt-20261204/fidelity-two-level-proof.txt and fidelity-gibbs-reduction.txt (scalar-Q retained-qubit specialization, explicitly marked reuse); petz-two-coordinate-reference-gibbs-bound-proof.txt; petz-jacobi-exterior-gibbs-bound-proof.txt; petz-qubit-commuting-retained-pairs.txt. Searched all five local Ordinary Petz theory volumes and relevant Petz research proof/answer text for the conditional-reference/centralizer shape; a bounded keyword search of the local D5/S3/Quantum/Recovery Lean sources found no matching supplier. No exhaustive literature-priority conclusion follows. I did not locate the full submitted higher-rank P-or-T formulation with its two-stage singular approximation as an identical earlier statement. That negative search is not a novelty proof; the generalization is a transparent reuse of established matrix suppliers.
+
+2. Physical factorization and entropy budget
+
+Work on H=E tensor supp Q, in finite dimensions, with normalized densities and natural logarithms. Finite relative entropy means supp rho is contained in supp sigma; the entropy loss must be a well-defined finite difference, not infinity minus infinity. Positivity puts sigma on H, and support containment does the same for rho. Q is invertible on its retained working space.
+
+For faithful sigma, [sigma,V(Q)]=0 gives
+ T=sigma V(Q^(-1))>0,
+ sqrt T=sqrt sigma V(Q^(-1/2)),
+ log T=log sigma−V(log Q),
+ Tr_E T=I_R.
+No step commutes P through Q. Therefore
+ Y=sqrt T V(P) sqrt T
+is exactly the ordinary Petz candidate, and Tr Y=Tr P=1. With A=log T and B=V(log P),
+ F=exp(A+B)=exp(log sigma+V(log P−log Q)).
+The last expression uses linearity of the lifted logarithmic difference, not the false identity log(PQ^(-1))=log P−log Q.
+
+Golden–Thompson gives 0<Z=Tr F<=Tr T V(P)=1. For G=F/Z, exact adjointness at the actual source yields
+ Tr rho V(log P−log Q)=Tr P(log P−log Q)=D(P||Q),
+ Delta=D(rho||G)−log Z.
+G need not have retained marginal P. Rho may have arbitrary joint coherences; even in the faithful-reference argument rho itself need not be faithful.
+
+3. Both spectral alternatives and coefficient
+
+If P has at most two distinct spectral values and is faithful, B has at most two. If T has at most two and is faithful, A has at most two. The lifted multiplicities do not add spectral values. The §42.1 matrix proof, including its exchange-of-A,B argument, applies to either alternative.
+
+For X=exp(A/2)exp(B/2), XX*=Y. Consequently
+ ||sqrt F X||_1=Tr sqrt(sqrt F Y sqrt F)=F_root(F,Y).
+The comparison gives this quantity >=Z, so F_root(G,Y)>=sqrt Z. Both G and Y are densities. With a=D(rho||G)>=0 and b=−log Z>=0, the triangle inequality, natural-log Pinsker, and Fuchs–van de Graaf give
+ ||rho−Y||_1<=sqrt(2a)+2 sqrt(1−Z)
+             <=sqrt(2a)+2 sqrt b,
+ ||rho−Y||_1^2<=6(a+b)=6 Delta.
+All normalization and constants are correct for the full, unhalved trace norm. The stronger pre-Cauchy bound is valid. No sharpness of six is proved.
+
+In particular rank Q<=2 guarantees the P alternative, in every finite environment dimension. This does NOT cover arbitrary retained-qubit references: the lifted-reference commutation assumption remains essential to this proof. It also does not follow merely from rank sigma<=2 or from two positive eigenvalues with an additional zero eigenvalue on the working space.
+
+4. Singular approximation
+
+The specified order of limits is valid and avoids an important possible support error. Fix eta>0 and set
+ sigma_eta=(1−eta)sigma+eta (I_E/d_E tensor Q).
+This is faithful on H, has the exact same marginal Q, and still commutes with V(Q). Moreover
+ T_eta=(1−eta)T+eta I_H/d_E,
+so the T alternative is preserved, including when an original eigenvalue is zero.
+
+For this fixed faithful reference, mix rho with I_H/(d_E d_R). Its actual marginal is
+ P_delta=(1−delta)P+delta I_R/d_R.
+This preserves the P alternative and makes the marginal faithful. It need not commute with Q, and no such commutation is needed. Under the T alternative no spectral condition on P_delta is required. The intermediate source can extend outside supp sigma because sigma_eta is already faithful. First delta tends to zero at fixed eta: both entropies are continuous and the return is affine in P_delta.
+
+Then eta tends to zero with rho fixed. Sigma and I_E/d_E tensor Q commute. In their common eigenbasis, rho has zero diagonal weights on ker sigma, by relative support. On every positive eigenvalue the regularized logarithm converges, proving D(rho||sigma_eta)->D(rho||sigma). Q stays fixed and faithful, and square-root continuity gives convergence of Y_eta in trace norm. The limit proves the theorem without spectral floors.
+
+Wording clarification: “preserves joint reference support” must mean preserves the required support containment and obtains the correct limiting supported statement. The regularized reference generally has strictly larger support, namely all H; its support is not literally equal to supp sigma at positive eta. This is harmless and necessary for the presented regularization. The Gibbs decomposition with finite logarithms is not asserted at the singular endpoint.
+
+5. Exact example
+
+In environment-first order, sigma=diag(4,1,2,3)/10 is faithful and has
+ Q=diag(3/5,2/5),
+ T=diag(2/3,1/4,1/3,3/4).
+The proposed P has eigenvalues 3/4,1/4 and
+ [P,Q]=[[0,−1/20],[1/20,0]] !=0.
+The product rho=I_E/2 tensor P is faithful with precisely that actual marginal. Sigma commutes with V(Q). T has four distinct values, so this example genuinely uses the P alternative.
+
+The exact return consists of the two environment blocks
+ Y_0=[[1/3,1/(4 sqrt 6)],[1/(4 sqrt 6),1/8]],
+ Y_1=[[1/6,1/8],[1/8,3/8]].
+Its trace is one. Direct entropy cancellation yields
+ Delta=(1/4)log(3/2)>0.
+Writing c=1/8−1/(4 sqrt 6), direct 2-by-2 eigenvalues give
+ ||rho−Y||_1=sqrt(25/576+4c^2)+5/24.
+Numerical evaluation of these exact expressions gives norm 0.4216579025429738, squared norm 0.17779538677694, and 6 Delta=0.60819766216225 (score about 1.753989512). These decimals are illustrative; physicality, noncommutation and the exact formulas above establish the example without numerical certification.
+
+6. Optional faithful tridiagonal supplier
+
+Valid with sigma and P faithful on the working spaces, and with the SAME reference commutation hypothesis. The relevant matrices are A=log T and B=V(log P), not log sigma and V(log(PQ^(-1))). Require an orthogonal common reducing decomposition for A,B and, on each block, an ordered eigenbasis of A in which B is Hermitian tridiagonal. Section 44.1's phase/exterior-power/determinant argument proves F_root(F,Y)>=Tr F for these matrices independently of the original physical hypotheses; the exact normalization and entropy argument above then gives six. Source coherence across the reducing blocks is allowed.
+
+No singular extension of this optional sparsity assertion is supplied automatically. Logarithms of affine regularizations of a tridiagonal matrix need not stay tridiagonal in the required eigenbasis. A singular extension would need a qualifying approximating family or a separate argument. The submitted proof limits this optional assertion to the faithful case and is correct to do so. The retained-qubit theorem needs no tridiagonal assumption.
+
+Final scope: a correct floorless coefficient-six upper bound for finite-dimensional partial trace, [sigma,I_E tensor Q]=0, finite relative support, and either P or conditional amplitude T having at most two distinct values counting zero; plus the separately stated faithful tridiagonal class. Arbitrary noncommuting P,Q are permitted within those hypotheses. No unrestricted C(2) or C(3), sharp constant, general-channel theorem, infinite-dimensional extension, or new matrix comparison is established.
+
+Execution/cleanup: only this requested audit.txt was created by this review. No workers, worktrees, Git mutations, Lean, source edits, external writes, downloads, or temporary artifacts were created. Existing caller-owned brief/log files were left untouched.

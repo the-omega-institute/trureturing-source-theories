@@ -1,0 +1,575 @@
+Noncommuting qubit tilts for the physical ordinary Petz map
+
+Let Q=Tr_E σ for a faithful state σ on C²⊗E, with arbitrary finite E.
+Write X̃=X⊗I_E. For a Hermitian A let
+
+  Z_Q=Tr exp(log Q+A),     Z_σ=Tr exp(log σ+Ã),
+  τ=exp(log Q+A)/Z_Q,     ω=exp(log σ+Ã)/Z_σ,
+  δ=log Z_Q−log Z_σ,      T=Rσ(τ)=√σ (Q⁻¹/²τQ⁻¹/²)̃ √σ.
+
+F denotes root fidelity. For a Hermitian contraction Y let B=Rσ*(Y),
+μ=Tr Y(ω−T), ν=V_ω(Y)−V_τ(B) and S=ν+μ²/(2δ) when δ>0.
+Here K_D(X)=∫₀¹ D^u X D^(1−u) du and
+V_D(X)=Tr X K_D(X)−(Tr DX)². All logarithms are natural.
+
+Both F(ω,T)²≥exp(−δ) and ||ω−T||₁²≤4δ fail for faithful two-qubit
+references. One finite counterexample satisfies S≤2.995 for every Y
+and the paired branch bound at every real field. The branch bound also
+holds for every σ with [σ,Q̃]=0 and arbitrary noncommuting A. The
+uniform small-tilt theorem covers coherent references at q→0 with
+operator-valued perturbations within the eigenspaces of a faithful
+environment density.
+All recovery maps in these statements are the original Rσ.
+
+1. Exact cancellation for [σ,Q̃]=0 and any multiplier
+
+Set Γ=σ Q̃⁻¹. The commutation condition makes Γ positive definite,
+log Γ=log σ−(log Q)̃, and √Γ=√σ (Q⁻¹/²)̃. The actual partial
+trace is Tr_E Γ=I, so Tr Γ τ̃=1. The identities below
+use the same multiplier and ordinary Petz map.
+
+  Ω=exp(log Γ+(log τ)̃),  Tr Ω=e^(−δ),  ω=Ω/Tr Ω,
+  T=√Γ τ̃ √Γ.
+
+Apply the established two-eigenvalue trace inequality of
+commuting-multiplier-gt-fidelity.proof.txt with H=log Γ and
+the two-eigenvalue summand (log τ)̃, and take b=1/2 there.
+It gives Re Tr √Ω √Γ √τ̃ ≥ Tr Ω. As T has right amplitude
+√Γ √τ̃, taking the trace norm yields
+
+  F(ω,T)² ≥ e^(−δ),    ||ω−T||₁² ≤ 4(1−e^(−δ)).       (1)
+
+The second inequality also follows by factoring the difference of
+the two normalized amplitudes as in the commuting-multiplier proof.
+It gives S≤1+2(1−e^(−δ))/δ<3 for δ>0. At δ=0, μ=0.
+For every real t the paired branch
+
+  F_A(t)=log Tr exp(log σ+Ã+tY)−log Tr exp(log Q+A+tB)
+
+has F_A(0)=−δ, F_A'(0)=μ and F_A''(t)≤1. Thus
+F_A(t)≤−δ+tμ+t²/2≤3t²/2, using (1) and completing the square
+when δ>0. This exact domain allows noncommuting conditional
+environment densities in the two retained blocks of σ. It imposes
+no constraint on A, q, dimension, ε or δ.
+
+2. Pauli coordinates and the two-step estimate
+
+Choose Pauli matrices X and Z so Q=e^(uZ)/(2 cosh u) and, after
+discarding the scalar in A and changing a phase, A=a_z Z+x X.
+Put a=(a_z²+x²)^(1/2), b=((u+a_z)²+x²)^(1/2). For
+G=Tr Qe^A and ε=log G−log Z_Q the exact expression is
+
+  ε=log[cosh u cosh a+(a_z/a) sinh u sinh a]−log cosh b.    (2)
+
+Use sinh a/a=1 at a=0. This follows from
+e^(w·Pauli)=cosh|w| I+sinh(|w|)(w·Pauli)/|w| and the Pauli trace
+orthogonality relations. The two-eigenvalue fidelity bound applied
+with reference σ and then with reference Q, and fidelity monotonicity
+under Rσ, give the two bounds
+
+  F(ω,χ)≥e^(-(δ+ε)/2),     F(χ,T)≥e^(-ε/2),
+  χ=Rσ(Q^1/2 e^A Q^1/2/G).
+
+The application to σ uses χ=√σ (e^A/G)̃ √σ, so both legs use
+the same σ. The trace distance triangle and the fidelity-to-trace
+bound give
+
+  ||ω−T||₁ ≤ 2√(1−e^(-(δ+ε)))+2√(1−e^(-ε)).             (3)
+
+In particular for δ>0 the ratio ||ω−T||₁²/(4δ) is at most
+M(r)=(√(1+r)+√r)² with r=ε/δ. For a norm ratio ≥1+c,
+c>0, one necessarily has r≥c²/[4(1+c)]. A static excess S≥3+κ
+requires r≥κ²/[16(1+κ/2)]. These are exact necessary bounds
+from (3), using 1−e^(-s)≤s and ν≤1. In particular ε=o(δ)
+gives S≤3+o(1) uniformly and the corresponding small-field bound.
+For an exact trace bound, the Bures angle triangle gives a sharper
+finite criterion when 0<δ<1. Write d=e^(-δ/2), c=√(1−δ).
+If
+
+  ε ≤ log(1+(d−c)²/δ),                                     (4)
+
+then F(ω,T)≥c, hence ||ω−T||₁²≤4δ. To see this, write
+x₀=e^(-ε). The cosine of the sum of the two angle bounds is
+d x₀−√((1−d²x₀)(1−x₀)). Requiring this to be at least c
+gives x₀≥δ/(1+d²−2dc) by squaring, with the sign valid there
+because dδ−c(1+d²−2dc)=(d−c)(1−dc)>0.
+The threshold in (4) is δ³/16+O(δ⁴).
+
+For a_z=0, (2) gives
+  ε=(1−tanh u/u)x²/2+O_u(x⁴).
+Near (u,x)=(0,0) the analytic even expression vanishes on either
+axis and is u²x²(1/6+O(u²+x²)). For a block diagonal example
+in the Q eigenbasis write σ=diag(q C,(1−q) D) and take C,D
+diagonal with unequal positive probability vectors c_i,d_i.
+The Hessian at x=0 gives
+
+  δ=[Λ(q,1−q)−Σ_i Λ(q c_i,(1−q)d_i)] x²+O_q(x⁴),        (5)
+
+where Λ is the logarithmic mean. The coefficient is strict by
+Hölder applied to Σ_i c_i^v d_i^(1−v)<1 for 0<v<1, then
+integrated with positive weight q^v(1−q)^(1−v). Conjugating
+by Z makes each whole partition function even in x. In particular
+for C=diag(3/4,1/4), D=diag(1/4,3/4), the coefficient at
+u=0 is (1−1/log 3)/2. On the joint path u,x→0 with u x≠0,
+ε/δ ∼ u²/[3(1−1/log 3)]. For fixed u≠0, both deficits have
+order x² with the exact positive ratio from (2) and (5).
+Both cases lie in the domain of (1).
+
+The actual triangle through χ can lose even the order of
+magnitude. Fix nontracial Q and a noncommuting
+τ=(I+rX)/2 with 0<r<1, and use A=log τ−log Q. For σ take two
+equal environment flags with physical retained blocks
+√Q diag(1±s,1∓s)√Q/2. By section 3 with h=0,
+δ=[1−r/atanh r]s²/2+O(s⁴)>0 for small nonzero s.
+At s=0 this is the product Q⊗I/2. There ω=T=τ⊗I/2 but
+χ=κ⊗I/2, with κ=Q^1/2 e^A Q^1/2/G and κ≠τ.
+For the latter assertion, in (2) take u≠0, a_z=−u, x=atanh r.
+With a=√(u²+x²), the ratio of diagonal difference to the
+trace of Q^1/2 e^A Q^1/2 has numerator proportional to
+sinh u cosh a−(u/a) cosh u sinh a. This is nonzero because
+tanh y/y is strictly decreasing for y>0 and a>|u|.
+Thus each actual leg has a nonzero limiting trace distance while
+the direct difference tends to zero. The two-eigenvalue proof of
+(1) incorporates the cancellation at once.
+
+There is no upper bound on the retained deficit from the full
+minus retained deficit even when Q becomes singular. For example,
+take Q=diag(q,1−q)=e^(-uZ)/(2 cosh u) with q→0 and fix the same τ.
+Use A=log τ−log Q with scalar removed, so A=uZ+bX where
+b=atanh r>0. If a=√(u²+b²), then
+
+  G/Z_Q =
+  [(1−u/a) cosh(u+a)+(1+u/a) cosh(u−a)]/(2 cosh b)
+  ∼ b² e^(2u)/(8u² cosh b).
+
+Here a−u→0 and 1−u/a∼b²/(2u²). Thus ε→∞. On the two-flag
+path just described δ is independent of q and tends to zero as
+s→0. Section 3 gives the same ε divergence even with actual
+coherent references where both comparisons in (1) fail.
+
+3. Uniform coherent rare-reference theorem
+
+Let E have any finite orthonormal flag basis, fixed probabilities
+p_j>0 with Σ_j p_j=1, fixed real v_j and complex h_j, and assume
+
+  Σ_j p_j v_j=Σ_j p_j h_j=0,       Σ_j p_j |h_j|²>0.
+
+For 0<q<1/2 put Q=diag(q,1−q). The reference in environment
+flag order is the direct sum of the qubit blocks
+
+  σ_j=p_j √Q M_j(s) √Q,
+  M_j(s)=[[1+s v_j, s conj(h_j)], [s h_j, 1−s v_j]].       (6)
+
+These are faithful when |s|√(v_j²+|h_j|²)<1 for all j. The
+retained marginal is exactly Q for every allowed s. The limit
+is q→0 and s→0 through s≠0, with no relative scale restriction.
+Let τ be any varying faithful qubit density with τ_00≥p_*>0 and
+take A=log τ−log Q. Uniformly over these τ and all Hermitian
+contractions Y,
+
+  limsup S≤3.                                               (7)
+
+If τ is further restricted by λ_min(τ)≥m_*>0, there exist
+q₀,s₀>0 depending only on the displayed flag data, p_* and m_*
+for which the actual branch obeys F_A(t)≤3t²/2 for every
+0<q<q₀, 0<|s|<s₀, every Hermitian contraction Y and every
+real t. This includes cases with noncommuting σ, Q̃ and A, Q.
+
+Proof of the uniform expansions. For a flag write C=1+s v,
+D=1−s v, H=s h, and U=C−|H|²/D. Write N=√Q M_j(s) √Q.
+For |s|≤s₀ with s₀ chosen strictly within the positivity range,
+the limit as q→0 is
+
+  log N−log Q → diag(log U,log D),
+  √N Q⁻¹/² → [[√U,0],[H/√D,√D]].                         (8)
+
+Both converge in C^k in s at each fixed k on that interval.
+Indeed λ_+(N)→D, λ_-(N)/q=(1−q)DU/λ_+(N)→U.
+The small spectral projection P_- tends to Π₀=|0><0| with
+P_-−Π₀=O_{C^k}(√q), from its two-by-two formula using the
+eigenvalue gap bounded below. The logarithm difference is
+Σ_{i=−,+} log(λ_i/q_i)P_i+log(q/(1−q))(P_-−Π₀) with
+q_-=q and q_+=1−q. For the root use the exact identity
+√N=(N+√det N I)/√(Tr N+2√det N) and det N=q(1−q)DU.
+These bounded-denominator formulas prove (8), including all
+fixed-order derivatives in s. They use physical Q at each q.
+
+In the chosen gauge Z_Q=1. The actual unnormalized Gibbs flag
+is p_j exp(log τ+log N−log Q). At s=0 it is p_j τ, and the
+Petz flag is also p_j τ. The joint partition trace at s=0 is
+one and its first derivative vanishes for every q. This follows
+from δ≥0 with equality at s=0, or by linearity of the first
+variation and the two weighted centering identities in (6).
+
+Write τ=(I+r n·Pauli)/2, 0≤r<1, ℓ=r/atanh r with ℓ(0)=1,
+k=1−ℓ, and n_z n·Pauli as the component of Z along n. Put
+W=Z−n_z n·Pauli, with vector z_⊥=e_z−n_z n. If r=0, choose
+any n since k=0. Put p=τ_00. Define
+
+  d₂=Σ_j p_j [p |h_j|² + k v_j² |z_⊥|²/2].
+  L_j=−p_j [k v_j W/2 + h_j E₁₀ τ + conj(h_j) τ E₀₁].
+
+Then the uniform expansions are
+
+  δ=s²(d₂+o(1)),
+  (ω−T)/s = ⊕_j L_j + o(1) in trace norm.                 (9)
+
+To verify the coefficients use the first limit in (8). Its
+derivative at s=0 is v_j Z and its coefficient of s² is
+−v_j² I/2−|h_j|² Π₀. The second exponential trace variation
+is Tr Z K_τ(Z), which is n_z²+ℓ|z_⊥|². The coefficient of
+s² in the total unnormalized trace is therefore −d₂.
+The Gibbs state derivative is p_j v_j K_τ(Z), with no
+normalization derivative. The physical root derivative from
+(8) is v_j Z/2+h_j E₁₀ in each normalized flag. Subtract its
+ordinary Petz derivative and use
+K_τ(Z)−(Zτ+τZ)/2=−k W/2. This proves the coefficients.
+
+All expansion errors in (9) are uniform in τ, including along
+arbitrarily small positive λ_min(τ). In fact, for Hermitian
+M of bounded norm, Fréchet derivatives of fixed order of
+exp(log τ+M) in trace norm are bounded by e^||M|| times the
+product of the operator norms of their arguments. Pair a
+Duhamel simplex integrand with an arbitrary operator of norm
+at most one and use Schatten Hölder on the exponential factors,
+whose time fractions sum to one. The resulting bound is
+Tr exp(log τ+M)≤e^||M||. Integrating the simplex cancels the
+permutation count. Thus the C² convergence for log in (8)
+gives convergence of the relevant jets uniformly, and the C³
+bounds give uniform Taylor remainders. The square root maps
+in (8) are uniformly C². The diagonal Gibbs normalization
+is bounded below by e^(−max_j||log N_j−log Q||), using
+eigenvalue monotonicity and Tr τ=1. These facts imply (9)
+with error O(|s|+√q(1+|log q|)) at fixed flag data, and
+d₂≥p_* Σ_j p_j |h_j|²>0.
+
+Proof of the static bound. At s=0 one has ω₀=⊕_j p_j τ
+and Rσ*Y=barY=Σ_j p_j Y_jj. Write C_j=Y_jj−barY and let
+Y_off be the off-flag part. Then the limiting variance
+difference, with the current τ as an argument, is
+
+  ν₀=Σ_j p_j Tr C_j K_τ(C_j) + Tr Y_off K_ω₀(Y_off).       (10)
+
+The formula follows by splitting BKM in the flag basis.
+The diagonal means cancel and diagonal/off-diagonal
+cross terms vanish. Uniformly ν−ν₀→0 as q,s→0. The BKM
+kernel extends continuously to the positive semidefinite
+boundary by the spectral logarithmic mean Λ(a,b), taking
+Λ(a,0)=0 for a≥0. Its continuity follows directly away from
+(0,0) and at (0,0) from 0≤Λ(a,b)≤(a+b)/2. To see
+matrix continuity even at repeated eigenvalues, take any
+convergent subsequence of diagonalizing unitaries in finite
+dimension and use the entrywise mean with the limiting basis.
+The root maps in (8) and the Gibbs trace estimates imply
+ω−ω₀→0 and B−barY→0 uniformly on the observer ball.
+These facts prove the variance assertion.
+
+The leading moment μ₁=Σ_j Tr C_j L_j uses C_j by the two
+centering assumptions in (6). Write C_j=c_j I+x_j·Pauli
+with real x_j and x_{j,⊥}=x_j−(x_j·n)n. Put
+a_j=<0|τ C_j|1>. Then up to an overall sign μ₁ is the
+sum with weights p_j of
+2 Re(h_j a_j)+k v_j (x_{j,⊥}·z_⊥).
+Cauchy–Schwarz with the weights in d₂ gives
+
+  μ₁²/(2d₂)
+  ≤ Σ_j p_j [2|a_j|²/p + k |x_{j,⊥}·z_⊥|²/|z_⊥|²],   (11)
+
+where the last term is zero when k|z_⊥|²=0. In the
+τ eigenbasis, each transverse Pauli component has the
+same arithmetic and logarithmic mean gap k.
+
+  Tr C_j K_τ(C_j) = Tr τ C_j² − k |x_{j,⊥}|².             (12)
+
+Equation (12) pays for the conditional-contrast term of
+(11). For the physical root term use Cauchy–Schwarz in τ,
+
+  |a_j|²/p ≤ <1|C_j τ C_j|1> ≤ Tr τ C_j².                  (13)
+
+Finally Tr Y_off K_ω₀(Y_off)≤Tr ω₀ Y_off² by
+Λ(a,b)≤(a+b)/2. Consequently the limiting static score
+is bounded by
+
+  ν₀+μ₁²/(2d₂) ≤ 3 Σ_j p_j Tr τ C_j²+Tr ω₀ Y_off²
+                ≤ 3 Tr ω₀ Y² ≤3.
+
+The second inequality follows by expanding the squares and
+discarding Tr τ barY² and two extra copies of the off-flag
+second moment. Uniform (9) and (10) give (7). This variance
+comparison includes all complex Hermitian Y.
+
+With λ_min(τ)≥m_*>0 the gap in (13) has an explicit
+positive floor. For a Hermitian C write a=<0|τ C|1>.
+The Schur complement τ−τ|0><0|τ/p has only one
+nonzero entry, det(τ)/p at (1,1). Hence
+
+  Tr τ C²−|a|²/p =
+       <0|CτC|0>+(det τ/p)|C₁₁|²
+       ≥ m_*(|C₀₀|²+|C₁₀|²+|C₁₁|²)
+       ≥ (m_*/2) Tr τ C².
+
+The bound det(τ)/p≥m_* follows from
+det(τ)/p=1/(τ⁻¹)₁₁. Thus the limiting score is bounded by
+3−m_* on the contraction ball. Uniform convergence gives
+S≤3−ζ for all sufficiently small q,|s| with ζ=m_*/2.
+The uniform cubic remainder of answer.txt gives for |t|≤ζ/4
+
+  F_A(t)≤−δ+tμ+t²ν/2+2|t|³
+        ≤(3−ζ)t²/2+2|t|³ ≤3t²/2.
+
+For |t|≥ζ/4, decrease s₀,q₀ so that (9) ensures |μ|≤ζ/4.
+Then F_A(t)≤−δ+tμ+t²/2≤3t²/2 by the global curvature
+bound. This proves the full-field claim.
+
+
+3a. Operator-valued environment extension
+
+The conclusions of section 3 hold on the following larger domain.
+Fix a faithful density γ on arbitrary finite E and operators
+V=V*, H on E satisfying [V,γ]=[H,γ]=0,
+Tr γV=Tr γH=0 and Tr γH*H>0. Define the faithful physical
+reference, now in retained qubit order, by
+
+  σ=(√Q⊗√γ) [[I+sV,sH*],[sH,I−sV]] (√Q⊗√γ).             (16)
+
+All |s| in a sufficiently small fixed interval about zero are
+allowed, by the operator norm bound on the perturbation of the
+identity. The marginal is exactly Q. The domain allows V,H
+with no common reducing subspace on an eigenspace of γ of
+dimension greater than one. In particular γ=I/dim E imposes
+no commutation condition on the environment perturbations.
+
+To justify the rare-q limit in (8) for operator-valued blocks,
+decompose E by the eigenspaces of γ and work on one block,
+removing its scalar weight. Put C=I+sV, D=I−sV, H_s=sH,
+U=C−H_s* D⁻¹ H_s and u=√(q/(1−q)). Use the positive matrix
+
+  M(u,s)=[[u² C,u H_s*],[u H_s,D]].
+
+Both D and U have uniform positive floors on a small fixed
+s interval. At u=0 the lower spectral cluster is zero and
+the higher cluster D is uniformly separated from it. The
+lower spectral projection P_-(u,s) is analytic in u and s
+near the compact interval at u=0. This follows by integrating
+(z I−M)⁻¹ on a fixed circle separating the two clusters,
+where Neumann expansion of the resolvent is uniform. Its
+range is the graph of J=P_{-,10}(P_{-,00})⁻¹. Differentiating
+M P_-=P_- M at u=0 gives D ∂_u P_{-,10}=−H_s.
+Hence J=−uD⁻¹H_s+O_{C^k}(u²).
+
+Let the two columns of an orthonormal block frame be the
+graphs [I;J](I+J*J)⁻¹/² and [−J*;I](I+JJ*)⁻¹/².
+They form a unitary U_f that diagonalizes the two clusters.
+The small rotated block is u² U_u with U_u→U in C^k.
+Indeed its expression before the two frame normalizations
+is u² C+u H_s*J+u J*H_s+J*D J. The large rotated block
+D_u tends to D in C^k. Both errors are O_{C^k}(u). Thus
+
+  log M−diag(2 log u I,0)
+       = U_f diag(log U_u,log D_u) U_f*+2 log u(P_-−Π₀)
+      →diag(log U,log D).
+
+The error is O_{C^k}(u(1+|log u|)). The resolvent formula
+gives smooth operator logs of U_u,D_u at their common
+positive floor. For the normalized root, write
+√M=U_f diag(u√U_u,√D_u) U_f* and multiply its first column by
+1/u. The large-cluster contribution to the resulting
+lower-left block is −√D J/u+O_{C^k}(u), which tends to
+D⁻¹/² H_s. The small-cluster contribution to this block
+is O_{C^k}(u). The top-left block tends to √U, the top-right
+to zero, and the bottom-right to √D. These limits give (8)
+on each eigenspace. The identities apply at positive q
+with the full physical reference in (16).
+
+Put tr_γ(U_E)=Tr γ U_E on environment operators. Taylor
+expansion as in section 3, using the fixed common spectral
+floor for C,D,U, gives (9) with d₂ and L below.
+
+  d₂ = p tr_γ(H*H) + k |z_⊥|² tr_γ(V²)/2,
+
+  L = −(I⊗γ)[k W⊗V/2 + E₁₀τ⊗H + τ E₀₁⊗H*].
+
+The matrix W denotes the Pauli observable
+Z−n_z n·Pauli of section 3. The quadratic log coefficient
+in the two blocks is −V²/2 on both and −H*H on the first.
+At s=0 the Gibbs derivative on each γ eigenspace is the
+scalar environment weight times K_τ(Z)⊗V. The same uniform
+Duhamel estimates and log/root convergence justify (9)
+for arbitrary varying faithful τ with τ_00≥p_*>0.
+
+For an arbitrary Hermitian contraction Y, let Y_d retain
+its blocks within the eigenspaces of γ and write
+Y_off=Y−Y_d. Put barY=(id⊗tr_γ)(Y), C_Y=Y_d−barY⊗I and
+ω₀=τ⊗γ. The limiting variance difference is
+Tr C_Y K_ω₀(C_Y)+Tr Y_off K_ω₀(Y_off), as seen by splitting
+by eigenspaces and cancelling the mean and barY terms.
+Expand C_Y=I⊗J₀+Σ_i Pauli_i⊗J_i with Hermitian J_i, which
+all commute with γ. Define J_⊥ as the vector of environment
+operators orthogonal to the Pauli axis n. Define the
+environment matrix a=( (τ⊗I)C_Y )₀₁ in retained coordinates.
+The moment coefficient paired with L uses C_Y by the weighted
+trace centering of V,H. Cauchy–Schwarz using tr_γ gives
+
+  μ₁²/(2d₂) ≤ 2 tr_γ(a*a)/p
+              + k tr_γ((z_⊥·J_⊥)²)/|z_⊥|².
+
+Use zero for the last term when k|z_⊥|²=0. The last term is
+at most k tr_γ(Σ_i J_{⊥,i}²), which is exactly
+Tr ω₀ C_Y²−Tr C_Y K_ω₀(C_Y), by the Pauli arithmetic/logarithmic
+mean identity on each γ eigenspace. Moreover
+
+  tr_γ(a*a)/p ≤ tr_γ((C_Y(τ⊗I)C_Y)₁₁) ≤ Tr ω₀ C_Y².
+
+The first inequality is the positive Schur complement
+τ−τ|0><0|τ/p tensored with I_E. Its diagonal entry
+det(τ)/p yields the same gap ≥(m_*/2) Tr ω₀ C_Y² when
+τ≥m_* I. Indeed the deficit on the left is bounded below
+by m_* times the weighted Hilbert–Schmidt squares of the
+00,10,11 blocks of C_Y, which includes at least half of
+the total. Finally
+Tr ω₀ C_Y²+Tr ω₀ Y_off²≤Tr ω₀ Y²,
+by expanding and discarding Tr τ barY². These are the
+same static and all-field estimates of section 3. The
+uniformity uses fixed E,γ,V,H and p_* and permits every
+Hermitian contraction on the entire joint space.
+
+4. Coherent violation and the sharp static mechanism
+
+Take two equal flags, (v_+,h_+)=(-1/2,1),
+(v_-,h_-)=(1/2,−1), and τ=(I+rX)/2. Take q,s→0 and r→1
+through faithful values. By (9), d₂→5/8 and the two
+residual derivative blocks are opposites. With the plus
+flag the derivative divided by p_+=1/2 is
+−[I+X−(3/2)Z]/2. Its eigenvalues have different signs.
+Therefore
+
+  ||ω−T||₁/|s| → √13/2,
+  ||ω−T||₁²/(4δ) → 13/10.                                 (14)
+
+For each fixed 0<r<1 the same q,s limit gives the exact ratio
+
+  [1+(r+k/2)²]/[2(1+k/4)],   k=1−r/atanh r.                (15)
+
+Here the first flag residual divided by p_+ equals
+−[rI+X−(r+k/2)Z]/2, whose determinant is negative.
+Thus the entire open set (r+k/2)²>1+k/2 gives strict
+trace violations for all sufficiently small q and |s|.
+On each fixed r in this set section 3 controls S strictly
+and gives the full-field bound. The fidelity-to-trace
+inequality forces F(ω,T)²<e^(-δ) wherever the trace
+comparison fails. One can choose the path to (14) with ε→∞
+by first choosing each r<1 and then choosing q small
+enough using (2). Equation (14) holds along that path.
+
+For Y with plus flag (X−Z)/√2 and minus flag its negative,
+(9)–(10) give μ²/(2δ)→5/2 and ν→1/2, so S→3. The
+sign of μ may be reversed by changing the sign of Y.
+At the trace-norm observable sign(ω−T), instead
+μ²/(2δ)→13/5 and ν→4/13, so S→189/65. The norm
+violation combines the ordinary triangular root term
+h E₁₀ from (8) with the logarithmic-mean displacement
+from conditional contrast v in (9). These terms have
+aligned components in this example. The squared penalty
+d₂ has no cross term between h and v. Equations (11)–(13)
+quantify how the transverse conditional term that increases
+the squared moment is offset by the BKM deficit in (12). This is the
+reason the separate trace bound fails while S stays
+at or below the threshold in the limiting theorem.
+
+The S→3 path also attains the physical lower threshold
+by the field test of answer.txt. Orient Y with μ>0 and
+use t=2δ/μ along the path. The uniform expansion gives
+F_A(t)/t²→3/2. The actual trial source
+ρ_t=exp(log σ+Ã+tY)/Tr exp(log σ+Ã+tY) has objective
+at least F_A(t), by adding the actual marginal relative
+entropy D(Tr_E ρ_t||τ_t), with τ_t defined by the paired
+retained pencil. In particular all matrices in this
+lower construction are physical at finite points.
+
+5. Finite outward-interval certificate for both failures and S
+
+Use the above two flags with q=10^(-9), s=10^(-4), r=99/100.
+All are exact rational parameters, with the one algebraic
+square root √(q(1−q)) in the reference blocks. Both σ and τ
+are faithful by (6), Q is their stated marginal, Z_Q=1 in
+the gauge A=log τ−log Q, and [A,Q] and [σ,Q̃] are nonzero.
+
+The self-contained certificate certify.py uses outward
+intervals with integer endpoints on a 10^(-65) grid.
+Logs use the 2 atanh series after base-two range reduction,
+and exponentials use the Taylor series after halving the
+argument. The code includes positive rational remainder
+bounds. Square roots use integer square roots with outward
+rounding. The certificate uses the explicit two-by-two
+spectral projectors, and computes root fidelity by summing
+across the flags the square roots of
+Tr(ω_j T_j)+2√(det ω_j det T_j). It verifies the intervals below.
+
+  δ                           ∈ (0.000000005785,0.000000005786)
+  ε                           ∈ (14.2408,14.2409)
+  ||ω−T||₁                    ∈ (0.0001641,0.0001643)
+  ||ω−T||₁²/(4δ)              ∈ (1.16512,1.16513)
+  (1−F(ω,T)²)/(1−e^(-δ))      ∈ (1.16512,1.16513)
+  S(sign(ω−T))                ∈ (2.9361,2.9362).
+
+It also certifies S(Y)≤(599/200) Tr ωY² for every Hermitian Y,
+where S is understood as the same quadratic form even if Y
+has larger norm. On real symmetric flag-diagonal observables,
+the code certifies positive LDL pivots of the Gram matrix of
+(599/200) Tr ωY²−S(Y), in the six basis directions I,X,Z on
+each flag. The displayed upper bound applies to complex or
+off-flag observables too. For the flag off-diagonal part μ=0,
+B=0, its mean vanishes and its BKM second moment is ≤Tr ωY².
+For the imaginary antisymmetric parts of the diagonal blocks
+the real σ, τ and ω imply μ=0 and zero means, so
+S≤V_ω(Y)≤Tr ωY² there. Both quadratic forms split orthogonally
+across these three spaces, by the flag blocks and by complex
+conjugation. This proves the asserted bound for arbitrary Y.
+In particular S≤2.995 for contractions. The cubic remainder
+proves the exact branch bound for |t|≤1/800. At larger |t|,
+the certified ||ω−T||₁<1/800 and the global curvature bound
+give F_A(t)≤3t²/2. This one finite branch therefore satisfies
+the threshold for all observables and fields.
+
+Provenance and scope
+
+Parent files were located under
+../petz-rank-two-interior-stationarity-20261122/ relative to
+this proof directory. The paired Gibbs identity and cubic
+remainder are from joint-threshold-oracle/answer.txt
+(SHA-256 9f2387353cb3f2cbcb484ebbf997bb25457efd85d44b325e5141f824db329470).
+The two-eigenvalue trace estimate is from the adjacent
+commuting-multiplier-gt-fidelity.proof.txt
+(SHA-256 ade187c3938c5590f3095e9c7e169a53631fec12b086dc29d5500435fc1a2d15).
+The rare-root formulas were matched to joint-singular-finite-profile-proof.txt,
+joint-vanishing-tilt-near-pure-bounded-scale.txt,
+joint-rare-source-local-field-spectrum-uniform.txt, and
+tracial-interior-bias-tangent/joint-degeneration/joint-spectral-escape.proof.txt.
+Those files treat actual source fibres. The present expansions
+compute the paired Gibbs deficit and the actual Petz return at a
+common multiplier, including the marginal discrepancy in δ.
+
+Read-only library coordinates used trureturing
+61c6f96b8fbab3e6a3b25c083c856ed589a93d29 at the start and Mathlib
+56a005855ea17e0b0958f73ec801ae140b0a1679. The listed trureturing files
+match at the follow-up HEAD a4d994a50cb49eddd3698e9ae51e6eff16974dca.
+Under
+D5/S3/Quantum/Recovery, CanonicalPetzEquality.lean supplies
+supported_entropy_equality_iff_fixed_petz_recovery, and
+ReferencePetzChannel.lean supplies completed_reference_petz_channel.
+BKMSpectralVariance.lean supplies omegaLinear and its spectral
+pairing infrastructure. PetzPhysicalQubitRoot.lean formalizes a
+physical normalized two-by-two root and its first variation in
+the earlier flags. PetzRetainedQubitPairing.lean contains the
+general qubit-output (8+2√2) entropy-loss bound, a different
+constant and deficit. Mathlib's Analysis/SpecialFunctions/
+ContinuousFunctionalCalculus/ExpLog/Basic.lean supplies CFC log
+and exp, including CFC.exp_log and CFC.exp_eq_normedSpace_exp.
+The seeded search used 25,000 tentative random 4×4 references
+and rare-spectrum families in double precision, followed by
+75-decimal-digit rechecks of candidate ratios. The deterministic
+structured sweep and the candidate recheck are in precision.py.
+Only the analytic families and the outward-interval fixture are
+used for strict claims. This is a mathematical proof and exact
+interval computation kept in the research workspace. The general coherent-reference
+static inequality and universal C(2)=6 remain open here.

@@ -1,0 +1,27 @@
+**Theorem 322.1 (Necessity and uniqueness of faithful flattening).** Fix a faithful density $\sigma$ on $E\otimes R$, its actual $Q=\operatorname{Tr}_E\sigma$, and $d=\dim R$. There exists a faithful normalized reference $\tau$ on the same joint space with actual marginal $I_R/d$ such that
+
+$$
+D(\rho\Vert\tau)-D(\operatorname{Tr}_E\rho\Vert I_R/d)
+=D(\rho\Vert\sigma)-D(\operatorname{Tr}_E\rho\Vert Q)
+\quad\hbox{for every joint density }\rho
+$$
+
+if and only if $[\sigma,V(Q)]=0$. When it exists it is uniquely $\tau=\sigma_{\mathrm{flat}}$ of Theorem 321.1 and preserves every ordinary return too.
+
+Proof. Subtracting the two loss formulas yields $\operatorname{Tr}\rho K=0$ for every density, where
+
+$$
+K=\log\tau-\log\sigma+V(\log Q)+(\log d)I.
+$$
+
+Testing every pure state gives $K=0$ exactly. Hence necessarily
+
+$$
+\tau=d^{-1}\exp(\log\sigma-V(\log Q)),\qquad
+\operatorname{Tr}\exp(\log\sigma-V(\log Q))=d.
+$$
+
+But $\operatorname{Tr}e^{\log\sigma}e^{-V(\log Q)}=\operatorname{Tr}\sigma V(Q^{-1})=\operatorname{Tr}Q Q^{-1}=d$. Thus Golden–Thompson is saturated. Its equality criterion for finite Hermitian matrices forces $[\log\sigma,V(\log Q)]=0$, equivalently $[\sigma,V(Q)]=0$ by functional calculus. The forced expression then becomes $\sigma V(Q^{-1})/d$. Theorem 321.1 proves sufficiency and return preservation.
+
+The quantifiers are essential: both references are faithful, the source space and channel stay fixed, and loss equality holds for every source. This argument supplies no converse for a single source or a single fixed-marginal fiber, for singular references, for a changed channel, or for a source-dependent transformation.
+

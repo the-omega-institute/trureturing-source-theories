@@ -1,0 +1,42 @@
+{
+  "proof.txt": {
+    "sha256": "c367c322356c4a2681982bda8e027d40cd322136eb88fd28d938a79cb6afe800",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-noncommuting-output-reference-centralizer-20261205/proof.txt"
+  },
+  "exact-reference-change.txt": {
+    "sha256": "1853e52f6cdea4dc634ffe0677c3e849089daef31d3cbf2c863739719060dfea",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-noncommuting-output-reference-centralizer-20261205/exact-reference-change.txt"
+  },
+  "tracial-bounds-transfer.txt": {
+    "sha256": "09902d4f8f7b4ff4532aeb5086d1a277f7b267360b362ccd1924aea83cb9ebb6",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-noncommuting-output-reference-centralizer-20261205/tracial-bounds-transfer.txt"
+  },
+  "independent-audit.txt": {
+    "sha256": "2267ef0a2fd5910678b87221acccea1804f57a41bcf414d5ef2201990523ffeb",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-noncommuting-output-reference-centralizer-20261205/independent/audit.txt"
+  },
+  "normalization-audit.txt": {
+    "sha256": "2d1fe7c0b1e0754608efd1c9614911b42b2c82f2600220c65180f0fc9602160c",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-noncommuting-output-reference-centralizer-20261205/normalization-review/audit.txt"
+  },
+  "tracial-proof.txt": {
+    "sha256": "2c8c762c5e66eab89a403061a83024fe63175fb9ec07d6269647ea2918453746",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/proof.txt"
+  },
+  "verify.py": {
+    "sha256": "e3628b0bc7862d56f09d327d0551ea95d77545a51ae53541675345f08a0d3251",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/verify.py"
+  },
+  "tracial-independent-review.json": {
+    "sha256": "e3008cca12f523b9d981eef6a9d7aad50143045d8e86247ac00a3e6e84ac8c8e",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/independent-review.json"
+  },
+  "tracial-implementation-result.json": {
+    "sha256": "f87bdbe86284e1def87f92cbd052ee9217bba5da2d7d931292bac41e8b8f2f97",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/implementation-result.json"
+  },
+  "faithful-cancellation-antecedent.txt": {
+    "sha256": "e2e8541a93c57f9aebfed86b12b48591cb02ca57d06ebbbd78641e2db547e725",
+    "source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-noncommuting-gt-research/noncommuting-multiplier-ordinary-petz.proof.txt"
+  }
+}

@@ -1,0 +1,15 @@
+**Proposition 321.2 (The faithful Gibbs problem is identical too).** If $\sigma$ and $P$ are faithful on their working spaces, define
+
+$$
+F_\sigma(P)=\exp\!\bigl(\log\sigma+V(\log P-\log Q)\bigr),\quad
+Z_\sigma(P)=\operatorname{Tr}F_\sigma(P),\quad G_\sigma(P)=F_\sigma(P)/Z_\sigma(P).
+$$
+
+Under Theorem 321.1 these three objects agree exactly with those for $\sigma_{\mathrm{flat}}$. In particular every actual source of marginal $P$ has the same exact Gibbs budget
+
+$$
+\Delta_\sigma(\rho)=D(\rho\Vert G_\sigma(P))-\log Z_\sigma(P).
+$$
+
+Proof. Since $\log(I_R/d)=-(\log d)I_R$, the two lifted logarithmic shifts cancel the reference change exactly. Adjointness gives $\operatorname{Tr}\rho V(\log P-\log Q)=D(P\Vert Q)$; expansion of $\log G$ proves the identity. This is an actual-source identity: $G$ need not itself have marginal $P$. For singular $\sigma$ and faithful $P$, the same exponent equality holds after compression to the common support $S$. No finite logarithm on a reference kernel is asserted. The return and loss equivalence of Theorem 321.1 already holds directly for singular $P$, without requiring any Gibbs logarithm there.
+
