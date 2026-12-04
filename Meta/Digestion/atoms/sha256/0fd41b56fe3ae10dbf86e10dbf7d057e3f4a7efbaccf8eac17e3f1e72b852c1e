@@ -1,0 +1,41 @@
+**Theorem 22.2 (Finite arithmetic determination and its boundary).** Let $M_8(d)$ be the maximum full current-list size over all allowed attached forests and words. If $\mathfrak M_{32}$ denotes the finite family of allowed masks with at most $32$ attached rows, then
+
+$$
+M_8(d)=\max_{G\in\mathfrak M_{32}}\max_{\rho\in R^{N(G)}}
+|\mathcal L_8^G(\rho)|,
+\qquad
+\min(d,9)\le M_8(d)\le K:=\sum_{i=0}^{8}\binom{702}{i}.
+$$
+
+It admits an exact finite arithmetic prescription using fixed integer matrices, polynomial/gcd counts, positivity tests and a bounded maximum. At radius nine, current lists are unbounded as the number of attached rows increases, for each fixed $d\ge2$.
+
+*Proof.* Theorem 22.1 gives the equality of maxima; every bounded mask is itself allowed. Such a mask has at most $94+19\cdot32=702$ coordinates. By §20.1 the minimum nonzero current support is nine. Two distinct radius-eight candidates cannot have the same mismatch set relative to $\rho$, since their difference would then have support at most eight. This injects the list into coordinate subsets of size at most eight and proves the $d$-independent bound $K$. The lower bound is the connector-line construction of §21.3.
+
+For completeness, an exact arithmetic prescription need not enumerate residue symbols separately for every $d$. For each bounded mask and $1\le k\le K$, choose $k$ mismatch sets of size at most eight and, for each candidate pair, a coordinate witnessing their inequality. Use variables for the common received word and the $k$ physical currents. Incidence equations, agreement outside the mismatch sets, and disagreement inside them, together with the pair witnesses, form homogeneous integer linear equations and finitely many nonzero linear-form constraints modulo $d$.
+
+For each such finite pattern $\alpha$, inclusion-exclusion over its nonzero constraints counts its realizations. If forcing a subset $J$ of those forms to zero gives a matrix on $n_\alpha$ variables of rational rank $s_{\alpha,J}$ and nonzero Smith factors $a_{\alpha,J,i}$, the count is
+
+$$
+C_\alpha(d)=\sum_J(-1)^{|J|}
+d^{\,n_\alpha-s_{\alpha,J}}
+\prod_{i=1}^{s_{\alpha,J}}\gcd(d,a_{\alpha,J,i}).
+$$
+
+All these matrices are fixed independently of $d$. Each $C_\alpha(d)$ is a nonnegative integer counting the indicated solutions. Sum over the finitely many patterns for $k$ to obtain $F_k(d)$. Then
+
+$$
+M_8(d)=\max\{1\le k\le K:F_k(d)>0\}.
+$$
+
+This establishes exact finite determination without evaluating these counts or the resulting sharp maximum.
+
+At radius nine take the zero full word. On each of the $5+t$ source rows and for every $x\in R\setminus\{0\}$, use $U=x,P=-x,L=Q=0$, with all other rows zero. Here $T=S=V=0$ globally and the physical support has size $4+5=9$. These distinct residue currents all lift integrally by §21. Together with zero they give
+
+$$
+|\mathcal L_9(0)|\ge1+(5+t)(d-1).
+$$
+
+Thus nine is the first integer radius with no current-list bound uniform in the attached forest: all smaller radii inherit the radius-eight bound. This divergence concerns current lists; a label set for a fixed finite target still has at most $r$ elements. $\square$
+
+The sharp evaluated value of $M_8(d)$ remains unresolved here. The connector-line value $\min(d,9)$ is a lower bound, and $K$ is an upper bound. The bounded-mask construction uses the full received word and establishes no minimum adaptive query count. These are mathematical arguments without a Lean/kernel-verification claim.
+
