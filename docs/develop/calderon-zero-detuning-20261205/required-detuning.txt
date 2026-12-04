@@ -1,0 +1,9 @@
+Necessary detuning scale for the unrestricted-rate statistical gain
+
+Let d=n-1 and fix the physical geometry, selected isolated eigenvalue Lambda, Sobolev parameters r,M>0 and absolute Gaussian noise sigma>0. If a strategy family is restricted, uniformly over its histories and private seed, to detunings |mu-Lambda|>=omega_m>0, Theorem 31.1 of Theory #410 gives squared risk at least
+ c M^2 [max(1, log(C M sqrt(m)/(sigma omega_m)))]^(-2r).
+The independent adaptive linear-oracle lower at any raw detuning gives the additional bound c' M^2 m^(-2r/d). These lower bounds concern the same true cap class and raw Gaussian experiment, with the unknown fixed before the seed.
+
+Consequently, a family achieving risk at most C_* M^2 m^(-2r/d) for all sufficiently large m must allow its smallest detuning scale to satisfy
+ log(1/omega_m) >= c_* m^(1/d) - (1/2) log(m) - C_0.
+In particular every predetermined single-frequency design achieving the sharp unrestricted rate has |mu_m-Lambda|<=exp(-c_1 m^(1/d)) for all sufficiently large m, with c_1 depending on its risk constant and fixed parameters. For a deterministic detuning floor exp(-m^alpha), alpha>0, the combined lower is at least c_alpha M^2 m^(-2r min(alpha,1/d)) for large m. The attained unrestricted upper establishes the fully free endpoint. Sufficiency of the necessary exponential detuning scale is a distinct outstanding question.

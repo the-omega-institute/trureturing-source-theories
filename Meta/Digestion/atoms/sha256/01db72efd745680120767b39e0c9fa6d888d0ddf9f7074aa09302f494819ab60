@@ -1,0 +1,13 @@
+## 51. Zero first parameter in the same physical raw experiment
+
+This append extends Theorem 44.1 of [Theory #412, §§44–50](https://github.com/the-omega-institute/trureturing-source-theories/blob/d8867320a92151da3844a3634298850af9fa5275/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#44-every-fixed-isolated-resonance-with-one-common-raw-frequency) to $\lambda_0=0$, and supplies a necessary detuning for its sharp rate. It preserves the full earlier theorem for nonzero admissible $\lambda_0$ by reuse. The physical geometry, measures, caps, cutoffs, smooth supported mean-zero class $\mathcal H_r(M)$, scalar or separately specified zero-patch-scale flux convention, and actual linearized operator are exactly those of §44 and §§25–29. Set $\kappa=4\lambda_0/(n-2)=0$, so $E_0h$ is the harmonic extension. The original strict admissibility becomes $\lambda_1(B)>0$, which holds. Fix $n\ge3$, $r,M,\sigma>0$ and one positive isolated Dirichlet eigenvalue $\Lambda$ with its entire finite-dimensional eigenspace, including mixed angular multiplicity and every radial index. Choose the fixed isolated disk avoiding $0=\lambda_0$ and query only its nonresonant real frequencies. Constants depend on this fixed instance; no uniformity over varying eigenvalues is asserted.
+
+The actual readings remain
+
+$$
+Y_i=\langle T_{\mu_i}h,f_i\otimes g_i\rangle_{L^2(D\times N,dS_xdS_y)}+\sigma\xi_i,
+\quad T_\mu=\frac{-4\mu}{n-2}K_\mu,\quad \xi_i\stackrel{\rm iid}{\sim}N(0,1).
+$$
+
+The products are real and normalized in the original physical cap $L^2$ measures (unit norm for nonzero factors, with norm at most one allowed). The fixed absolute Gaussian noise precedes all estimator rescaling. Lower bounds allow arbitrary measurable predictable probes and frequencies and a parameter-independent private seed, with the unknown fixed before that seed; at most $m$ queries can be padded. The raw operator is never queried at $\Lambda$.
+

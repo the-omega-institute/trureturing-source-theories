@@ -1,0 +1,16 @@
+**Theorem 51.1 (Sharp raw rate including zero first parameter).** Under the hypotheses above at $\lambda_0=0$, and also under the original nonzero admissibility of Theorem 44.1, for all sufficiently large $m$ the original squared physical $L^2$ minimax risk satisfies
+
+$$
+cM^2m^{-2r/(n-1)}\le
+\inf_{\mathcal S,\widehat h}\sup_{h\in\mathcal H_r(M)}
+\mathbb E_h\|\widehat h-h\|_{L^2(\Sigma,dS)}^2
+\le CM^2m^{-2r/(n-1)}.
+\tag{51.1}
+$$
+
+One deterministic common frequency $\mu_m\ne\Lambda$ for all readings at sample size $m$, selected before outcomes and seed, attains the upper with actual real normalized product probes. The lower allows the full predictable strategies just specified. Frequencies may approach $\Lambda$ arbitrarily closely but remain nonresonant.
+
+*Proof.* For nonzero $\lambda_0$ reuse Theorem 44.1 in full. At zero, the Laurent expansion, physical Gram duals, exterior correction and one-sided mixed filter of Lemmas 45.1–45.2 remain valid: the harmonic extension, Dirichlet inverse, trace maps and regular Laurent bounds are bounded, and $\gamma(\mu)=-4\mu/(n-2)$ is bounded away from zero on the fixed interval near positive $\Lambda$. The angular differential contractions of Lemma 47.2 are independent of $\kappa\ne0$. Lemma 46.2 for $n\ne6$ has nonzero odd coefficient $(n-6)c/(2s)^3$, independent of $\kappa$; its endpoint estimates apply unchanged at zero. Lemma 52.1 below supplies the missing dimension-six reflection defect without the nonzero negative-order normalization used in §48. Thus Lemmas 47.1–47.2 give injectivity of $B_1$ in every dimension. The physical realization and all finite-coordinate risk estimates of Lemma 49.1 now apply verbatim. In particular cutoff division and normalization retain actual probes; at most $\dim U_\Lambda$ products per fitted coordinate suffice, and one deterministic common nonzero $t_m$ controls all finite approximation weights, the $O(|t_m|)$ bias and the $t_m\sigma$ rescaled noise simultaneously. Choosing the harmonic cutoff of order $m^{1/(n-1)}$ gives the upper.
+
+For the lower reuse [Theory #411, Lemma 42.1 and Theorem 42.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/f1d291624c45d1b906ddc90a200492ce63981625/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#42-pre-seed-lower-against-arbitrary-adaptive-raw-gain), as applied in §49. The supported smooth mean-zero bump space and its Sobolev inverse bound do not use $\lambda_0\ne0$. Every actual reading is a real linear functional there plus absolute Gaussian noise. The exact adaptive linear oracle simulates the noisy history, including predictable frequencies and the independent seed, regardless of finite gain. Its sphere-prior residual risk gives precisely the lower in (51.1). This retains the original truth class and fixes the prior before the seed.
+

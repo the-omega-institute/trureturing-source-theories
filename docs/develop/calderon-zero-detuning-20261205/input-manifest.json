@@ -1,0 +1,24 @@
+{
+  "inputs": [
+    {
+      "path": "zero-first-parameter.txt",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/zero-first-parameter.txt",
+      "sha256": "d09493ecf0f7da37f427b05fa52c62104df84e222b6ab1c07445f72e9906a5f9",
+      "bytes": 3154
+    },
+    {
+      "path": "independent-audit.txt",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/zero-parameter-review/audit.txt",
+      "sha256": "52840a60d0ac9509758c7dee36dc00e2493a7837dd5d5c83e30d9c13f22421da",
+      "bytes": 5101
+    },
+    {
+      "path": "required-detuning.txt",
+      "original": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/required-detuning.txt",
+      "sha256": "e43d8290bfe368f5ce450c844554e1127043c214bf279186459987291dcd62b1",
+      "bytes": 1393
+    }
+  ],
+  "scope": "Actual linearized physical model; independent audit covers zero-case theorem; necessary detuning is a separate deduction.",
+  "prior_theory_revision": "d8867320a92151da3844a3634298850af9fa5275"
+}

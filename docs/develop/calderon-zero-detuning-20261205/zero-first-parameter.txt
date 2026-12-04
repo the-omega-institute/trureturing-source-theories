@@ -1,0 +1,22 @@
+Zero first parameter at arbitrary isolated raw resonance
+
+This supplement closes the parameter kappa=0 in the all-dimensional polynomial raw rate, using the same angular separator as higher-raw/dimension-six.txt. The treatment of n!=6 already applies unchanged at kappa=0, since the endpoint coefficient (n-6)c has no kappa contribution. The exact lower and one-sided normalized probe estimator also apply if the residue channel is injective. In n=6 the previous Bessel-reflection proof used kappa!=0 in a negative-order normalization; instead the next high-order coefficient supplies the needed nonevenness at kappa=0.
+
+Keep an eigenspace harmonic block of degree L and radial F_L, put c=-F_L'(1)!=0, and set x=-log rho, m=L+2, w(x)=e^(-2x)F_L(e^(-x)). The radial eigenvalue equation becomes w''+(Lambda e^(-2x)-m^2)w=0. Hence
+ w(0)=0, w'(0)=c, w''(0)=0, w'''(0)=(m^2-Lambda)c, w''''(0)=4 Lambda c.
+For the j-th branch let D=2s+j and
+ q(x)=U_(s+j)(Lambda,e^(-x))/U_(s+j)(Lambda,1).
+The other normalized radial factor is identically 1. Thus I_j(s)=int_0^infty e^(-D x) w(x)q(x) d x. On s imaginary with large modulus, the derivative bounds from general-raw-audit-repairs.txt apply up to order six. All those derivatives of wq are uniformly integrable and vanish at infinity. Near x=0, the first two nonconstant terms of the unnormalized radial series are
+ -Lambda e^(-2x)/[2(D+j+2)] + Lambda^2 e^(-4x)/[8(D+j+2)(D+j+4)].
+Terms of order three and above, in every fixed x derivative, are O(|D|^-3) uniformly. Differentiation and normalization at x=0 yield
+ q'(0)=Lambda/D-(j+2)Lambda/D^2+O(|D|^-3),
+ q''(0)=-2 Lambda/D+O(|D|^-2).
+For the first equality, the two apparent terms of order Lambda^2 D^-2 cancel: differentiation of the displayed quadratic term gives -Lambda^2/(2D^2), and multiplication by the inverse boundary normalization contributes +Lambda^2/(2D^2). The first-order estimates also give q'''(0)=O(|D|^-1).
+
+Integrating by parts six times and using the derivative values of w gives
+ I_j(s)=c/D^2+(m^2+Lambda)c/D^4-(6+2j)Lambda c/D^5+O(|D|^-6).
+In detail, the second endpoint derivative (wq)''=2c q' supplies +2c Lambda/D^4 and -2(j+2)c Lambda/D^5. The third gives (m^2-Lambda)c/D^4-6c Lambda/D^5. The fourth contributes +4c Lambda/D^5. Endpoint terms of order five and the integrated sixth derivative are uniformly O(|D|^-6). There is no term of order D^-3.
+
+For I_-j(-s) the reflected D is exactly -D and the fourth-order coefficient is unchanged. Comparing the two expansions cancels both even terms and leaves
+ I_j(s)-I_-j(-s)= -12 Lambda c/D^5+O(|D|^-6).
+Since Lambda>0 and c!=0, this is nonzero on the imaginary axis for sufficiently large modulus. Choose j=0 for even L and the selected pair j=1,-1 for odd L. This disproves the reflected equality needed by the supported-distribution argument and proves injectivity. The proof holds at every radial index and allows mixed angular multiplicity. With kappa=0 the actual physical multiplier is 4(0-mu)/(n-2), still bounded away from zero in the fixed punctured interval near the positive Lambda. The original one-sided probe and adaptive sphere lower therefore give the same sharp rate.

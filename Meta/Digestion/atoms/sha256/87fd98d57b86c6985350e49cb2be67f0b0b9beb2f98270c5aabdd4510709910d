@@ -1,0 +1,50 @@
+**Lemma 52.1 (Zero-case reflection defect through order five).** On $s=iu$ as $|u|\to\infty$,
+
+$$
+\begin{aligned}
+I_j(s)&=\frac{c}{D^2}+\frac{(a^2+\Lambda)c}{D^4}
+ -\frac{(6+2j)\Lambda c}{D^5}+O(|D|^{-6}),\\
+I_j(s)-I_{-j}(-s)&=-\frac{12\Lambda c}{D^5}+O(|D|^{-6}).
+\end{aligned}
+\tag{52.1}
+$$
+
+There is no $D^{-3}$ term. In particular the retained $j=0$ branch for even $L$, or pair $j=1,-1$ for odd $L$, has a nonzero reflected defect at every radial index.
+
+*Proof.* The radial ODE gives $w''=(a^2-\Lambda e^{-2x})w$, hence
+
+$$
+(w,w',w'',w''',w'''')(0)=(0,c,0,(a^2-\Lambda)c,4\Lambda c).
+$$
+
+The first two nonconstant unnormalized outgoing radial-series terms are
+
+$$
+-\frac{\Lambda e^{-2x}}{2(D+j+2)}
++\frac{\Lambda^2e^{-4x}}{8(D+j+2)(D+j+4)}.
+$$
+
+Terms of order three and higher, in each fixed $x$ derivative through order six, are $O(|D|^{-3})$. Division by the boundary value yields
+
+$$
+q(0)=1,\quad q'(0)=\frac{\Lambda}{D}-\frac{(j+2)\Lambda}{D^2}+O(|D|^{-3}),
+\quad q''(0)=-\frac{2\Lambda}{D}+O(|D|^{-2}),\quad q'''(0)=O(|D|^{-1}).
+$$
+
+In $q'$, the apparent quadratic term $-\Lambda^2/(2D^2)$ cancels the inverse-normalization contribution $+\Lambda^2/(2D^2)$. For $f=wq$ the endpoint derivatives are
+
+$$
+\begin{aligned}
+f(0)&=0,& f'(0)&=c,\\
+f''(0)&=2c\Lambda/D-2(j+2)c\Lambda/D^2+O(|D|^{-3}),\\
+f'''(0)&=(a^2-\Lambda)c-6c\Lambda/D+O(|D|^{-2}),\\
+f''''(0)&=4\Lambda c+O(|D|^{-1}),& f'''''(0)&=O(1).
+\end{aligned}
+$$
+
+Six integrations by parts give the first expansion. The contributions to $D^{-5}$ are $-2(j+2)$, $-6$, and $+4$ times $\Lambda c$. For rigor on the imaginary axis, each differentiated radial-series term of index $b\ge1$ is bounded by a fixed constant times $b^6(\Lambda/4)^b/(b!|u|^b)$, and the boundary denominator is $1+O(|u|^{-1})$. The derivatives of $w$ decay as $e^{-(L+2)x}$. Thus the sixth-derivative remainder has a uniform weighted $L^1$ bound, including negative $j$: $|e^{-Dx}|=e^{-jx}$ and $L+2+j\ge2$. All infinity endpoint terms vanish. The fifth endpoint term and integrated sixth derivative contribute $O(|D|^{-6})$.
+
+Reflection sends $(s,j,D)$ to $(-s,-j,-D)$, with $a$ fixed. The even terms cancel and the two order-five coefficients sum to $-12\Lambda c$, proving (52.1). The normalized quotient has meromorphic continuation directly at zero incoming parameter. No division by the vanishing negative-order incoming normalization of §48 is needed.
+
+To connect this calculation to injectivity, reuse exactly the polynomials in the incoming and outgoing sphere Laplacians of Lemma 47.2. They annihilate unwanted branch pairs. For even $L$ the retained central prefactor is nonzero and even. For odd $L$, evenness of both retained combinations $X_++X_-$ and $2s(X_+-X_-)$ would force $X_+(s)=X_-(-s)$. The reflected rational prefactors agree, so this would give $I_1(s)=I_{-1}(-s)$, contrary to (52.1). The finite exterior corrections remain finite harmonic sums under these fixed differential operators. The finite-order supported-distribution bound and late-sample uniqueness of Lemma 47.1 therefore apply with no added regularity of $h$. This establishes precisely the selector needed in Theorem 51.1 for full finite multiplicity.
+
