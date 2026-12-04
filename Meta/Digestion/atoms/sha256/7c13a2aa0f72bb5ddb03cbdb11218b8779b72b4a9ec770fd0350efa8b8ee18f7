@@ -1,0 +1,64 @@
+**Theorem 221.1 (Physical heterogeneous block budget).** In the class (220.1)–(220.2), put $\ell_j=\alpha_j/\beta_j$, $M_j=\max(1,\ell_j)$, and use the actual full loss $\Delta$ in (201.1). Then
+
+$$
+\begin{gathered}
+c_*\sum_j\frac{\beta_j}{M_j}e_B(T_j)^2\le\Delta,\qquad
+\sum_j\beta_je_B(T_j)\le\sqrt{2/c_*}\sqrt\Delta,\\
+c_*=\frac{v_0}{9\max(C,2)},\qquad
+v_0=\int_1^2\left(\frac1{1+t}-\log(3/2)\right)^2dt
+=\frac16-\log(3/2)^2>0.
+\end{gathered}
+\tag{221.1}
+$$
+
+These constants are independent of positive spectral minima, the number of labels, the source conditionals and their weights. For matched weights $M_j=1$.
+
+*Proof.* First let $P>0$. Apply (209.3) once to the original channel tracing out both label and environment, with the single aggregate retained $P,Q$. On label $j$ its residual and Sylvester operator scale as $\beta_jE_{j,u}$ and $\beta_jH_{j,u}$, where
+
+$$
+E_{j,u}=\ell_j\rho_j-T_jK_u-uK_u\ell_j\rho_j,\qquad
+H_{j,u}=L_{T_j}+uR_{\ell_j\rho_j}.
+$$
+
+Thus $\Delta=\sum_j\beta_jg_j$, with $g_j=\int_0^\infty\langle E_{j,u},H_{j,u}^\dagger E_{j,u}\rangle_{\rm HS}du$. No conditional loss with a substituted retained marginal is used. Since $\rho_j$ is a density and $T_j\le CB$,
+$0\le H_{j,u}\le G_{j,u}:=M_j(CL_B+uI)$.
+For $u>0$, $G_{j,u}$ is positive definite on the full complex matrix space. The actual residual lies in $\operatorname{ran}H_{j,u}$ by (209.3), so the variational formula
+
+$$
+\langle E,H^\dagger E\rangle
+=\sup_X\{2\operatorname{Re}\langle E,X\rangle-\langle X,HX\rangle\}
+$$
+
+gives $\langle E,H_{j,u}^\dagger E\rangle\ge\langle E,G_{j,u}^{-1}E\rangle$. This also covers singular sources and references without ordering pseudoinverses on different supports.
+
+The paired vectors form an orthonormal basis of the physical space. Both $K_u$ and $L$ are scalar on each retained sector, and $B$ is diagonal in this basis. Thus $G_{j,u}^{-1}$ is diagonal on matrix entries. Retain only the entry from $|1\rangle\otimes v_i$ to $|0\rangle\otimes u_i$. For $X_0=\ell_j(\rho_j)_{0u_i,1v_i}$, $Z=(T_j)_{0u_i,1v_i}$, its exact residual is
+
+$$
+\frac{x}{x+u}\left[X_0-Z\left(\frac1x+\frac{ky}{y+u}\right)\right].
+\tag{221.2}
+$$
+
+Its comparison denominator is $M_j(CA_i+u)$, belonging to the row coordinate. On $y\le u\le2y$, $x/(x+u)\ge1/3$. Substitute $u=yt$ and minimize over the one complex scalar $X_0$ throughout this interval. The mean of $(1+t)^{-1}$ is $\log(3/2)$, giving
+
+$$
+g_j\ge\sum_i\frac{v_0yk^2}{9M_j(CA_i+2y)}|Z|^2.
+\tag{221.3}
+$$
+
+An arbitrary complex minimizer only decreases the functional; it does not replace the physical source by a fitted state. Since $\sum_iD_i=b=wy\le y$,
+
+$$
+\frac{y}{CA_i+2y}\ge
+\frac1{\max(C,2)}\frac{y}{A_i+y}\ge
+\frac1{\max(C,2)}\frac{D_i}{A_i+D_i}.
+$$
+
+The final comparison is $A_i(y-D_i)\ge0$. This proves the squared budget. Weighted Cauchy–Schwarz and $\sum_j\beta_jM_j=\sum_j\max(\alpha_j,\beta_j)=1+\operatorname{TV}(\alpha,\beta)\le2$ give the linear bound.
+
+For singular $P$, mix the full source with the full reference:
+$\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$.
+Then $\alpha_{\varepsilon,j}=(1-\varepsilon)\alpha_j+\varepsilon\beta_j$,
+$\ell_{\varepsilon,j}=(1-\varepsilon)\ell_j+\varepsilon$, and
+$\alpha_{\varepsilon,j}\rho_{\varepsilon,j}=(1-\varepsilon)\alpha_j\rho_j+\varepsilon\beta_jT_j$.
+Its aggregate marginal is $P_\varepsilon=(1-\varepsilon)P+\varepsilon Q>0$. The ordered likelihood difference is $k_\varepsilon=(1-\varepsilon)k$, so the ordering is fixed and $e_{B,\varepsilon}=(1-\varepsilon)e_B$. The $M_{\varepsilon,j}$ converge, including at zero source weights. Entropy is continuous on the fixed finite reference support and $Q>0$. Passing to the limit proves (221.1). $\square$
+

@@ -1883,3 +1883,465 @@ Petz equality and the Petz/Koashi–Imoto sufficient-experiment classification a
 Formalization may register the proved statements in §§209–214 and the explicitly conditional Proposition 215.2. Open inequality 215.1 must remain outstanding; it is not a proved bridge or an admission criterion for publishing the completed results. This batch claims no general grouping impossibility, no strict score-above-six seed and no sharp-six theorem. Further Hessian research is independent of the completed spectral theory contribution.
 
 ## 追加锚（本行以下为增补区）
+
+## 217. Correction: a same-direction counterexample to the diagonal spectral Hessian bridge
+
+This batch continues §§209–216 at source revision a8c53038192a22997cc00fc18f41615553358ccb. Proposition 217.1 disproves the proposed diagonal Hessian inequality (215.1), and Proposition 218.1 disproves the intermediate spectral-seminorm Jensen estimate (215.3). The true-loss drift inequality (215.4) is not refuted: its conditional derivation has lost its premise, but its conclusion remains a separate question. Section 219 gives an explicit faithful noncommuting counterexample. Sections 220–224 replace the unsuccessful spectral bridge by an environmental block-weighted seminorm and prove actual physical grouping for commuting aggregate retained states and common paired two-by-two reference blocks. All earlier manuscript bytes, including historical open statements, remain unchanged.
+
+Throughout this batch logarithms are natural, $\|\cdot\|_1$ is the full trace norm, and $\|\cdot\|_2$ is the Hilbert–Schmidt norm. Retained operators in physical products are tensored with the environmental identity. The ordinary benchmark is always
+
+$$
+L=Q^{-1/2}PQ^{-1/2}\otimes I_K,\qquad \Phi(T)=\sqrt T L\sqrt T.
+\tag{217.1}
+$$
+
+The actual retained $P,Q$, and therefore $L$ and the all-positive-shift observable $S_{P,Q}$ of §210, stay fixed when differentiating or grouping a given experiment.
+
+**Proposition 217.1 (Failure of (215.1) in dimension four).** There are faithful commuting retained densities, faithful same-$Q$ references in the fixed chart $\frac12B\le T\le\frac32B$, and Hermitian same-$Q$ directions $J$, with
+
+$$
+|J|_B=1,\qquad d_S(B)=0,\qquad d_S(J)\sim\frac{\sqrt b}{2},\qquad
+\|D^2\Phi(B)[J,J]\|_1\longrightarrow\frac14\quad(b\downarrow0).
+\tag{217.2}
+$$
+
+Consequently no constant $K_{4,1/2,3/2}$ as in (215.1) exists, even with the fixed faithful source marginal $P=I_2/2$.
+
+*Proof.* Let $R=K=\mathbb C^2$, $0<b<1/4$, and set $a=1-b$, $z=b/2$, $A=a-z$, $Q=\operatorname{diag}(a,b)$ and $P=I_2/2$. In environmental block order define
+
+$$
+B=(zI_2)\oplus\operatorname{diag}(A,z),\qquad
+J=(zX)\oplus(-zX),\qquad X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\tag{217.3}
+$$
+
+This is only a permutation of physical tensor coordinates: in the usual order $(00,01,10,11)$, $B=\operatorname{diag}(z,A,z,z)$, $J_{02}=J_{20}=z$, and $J_{13}=J_{31}=-z$. Thus $\operatorname{Tr}B=1$, $\operatorname{Tr}_KB=Q$ and $\operatorname{Tr}_KJ=0$. The two relative direction blocks are $X$ and $-\sqrt{z/A}X$, so $|J|_B=1$. The two-sided physical path $T_t=B+tJ$, $|t|\le1/2$, has the stated relative order and is faithful.
+
+Write $l_0=1/(2a)$, $l_1=1/(2b)$ and $k=l_1-l_0>0$. The faithful physical density
+
+$$
+r_B=\Phi(B)=
+\operatorname{diag}\!\left(\frac z{2a},\frac z{2b}\right)
+\oplus\operatorname{diag}\!\left(\frac A{2a},\frac z{2b}\right)
+\tag{217.4}
+$$
+
+has marginal $P$. Direct diagonal evaluation gives $D(r_B\Vert B)=D(P\Vert Q)$; hence $d_S(B)=0$ by §211. For completeness, put
+
+$$
+\begin{aligned}
+I(x,y)&=\int_0^\infty\frac{du}{(1+u)(x+u)(y+u)},\\
+s(x,y)&=\frac12\left[I(x,x)+I(y,y)
+-\frac{(x+y)^2I(x,y)^2}{x^2I(x,x)+y^2I(y,y)}\right].
+\end{aligned}
+\tag{217.5}
+$$
+
+By Proposition 212.1 this is the transverse eigenvalue in the normalized retained Pauli directions. The retained flip coefficient of $J=zX\otimes\operatorname{diag}(1,-1)$ has squared environmental Hilbert–Schmidt norm $4z^2=b^2$. Thus
+
+$$
+d_S(J)^2=b^2s(2a,2b)\sim b/4.
+\tag{217.6}
+$$
+
+This uses the all-shift observable itself. Indeed $I(y,y)\sim1/y$, $I(x,y)=O(\log(1/y))$ as $y\downarrow0$, $x\to2$, and the subtracted term in (217.5) is only $O(\log(1/y)^2)$.
+
+For $D=\operatorname{diag}(u,v)$, $H=hX$ and diagonal $L=\operatorname{diag}(l_0,l_1)$, the square-root Sylvester equations give
+
+$$
+\begin{gathered}
+U=D\sqrt D[H]=gX,\quad
+V=D^2\sqrt D[H,H]=-g^2\operatorname{diag}(u^{-1/2},v^{-1/2}),\quad
+g=\frac h{\sqrt u+\sqrt v},\\
+D^2\Phi(D)[H,H]
+=VL\sqrt D+\sqrt DLV+2ULU
+=2g^2(l_1-l_0)\operatorname{diag}(1,-1).
+\end{gathered}
+\tag{217.7}
+$$
+
+Both environmental blocks therefore give the exact full trace norm
+
+$$
+\|D^2\Phi(B)[J,J]\|_1
+=4z^2k\left[\frac1{4z}+\frac1{(\sqrt A+\sqrt z)^2}\right]
+=\frac{a-b}{4a}\left[1+\frac{2b}{(\sqrt A+\sqrt{b/2})^2}\right]
+\longrightarrow\frac14.
+\tag{217.8}
+$$
+
+The first block alone has norm $zk=(a-b)/(4a)$. Distinct direct-sum blocks cannot cancel. Equations (217.6)–(217.8) contradict (215.1). $\square$
+
+## 218. Actual two-label Jensen drift and the distinct true entropy loss
+
+**Proposition 218.1 (Failure of (215.3), without refuting (215.4)).** Use (217.3), fix $0<h\le1/2$, and take $\alpha_\pm=\beta_\pm=1/2$, $\rho_\pm=r_B$, $T_\pm=B\pm hJ$. Their actual grouped reference is $B$, their retained pair is the same $P,Q$, and their recomputed ordinary drift satisfies
+
+$$
+\begin{aligned}
+W&=\tfrac12[\Phi(T_+)+\Phi(T_-)]-\Phi(B),\\
+\|W\|_1&=2kh^2z^2\left[
+\frac1{2z+2z\sqrt{1-h^2}}+
+\frac1{A+z+2\sqrt{Az-h^2z^2}}\right]
+\longrightarrow \frac{1-\sqrt{1-h^2}}4>0.
+\end{aligned}
+\tag{218.1}
+$$
+
+Nevertheless $d_S(T_\pm)=d_S(T_\pm-B)=h\,d_S(J)\to0$ and $d_S(B)=0$. With cell radius $r=h$, the right side of (215.3), divided by its proposed uniform constant, tends to zero. The actual entropy loss instead satisfies
+
+$$
+\Delta\longrightarrow-\frac18\log(1-h^2)>0.
+\tag{218.2}
+$$
+
+*Proof.* For every positive two-by-two matrix $M$,
+
+$$
+\sqrt M=\frac{M+\sqrt{\det M}\,I}{\sqrt{\operatorname{Tr}M+2\sqrt{\det M}}}.
+\tag{218.3}
+$$
+
+At a block $\operatorname{diag}(u,v)\pm hzX$, the roots have equal diagonal entries and opposite off-diagonal entries. Averaging their ordinary benchmarks cancels the off-diagonal entry. Since $(\sqrt M)^2=M$, its diagonal difference from $\operatorname{diag}(u,v)L$ is exactly $kh^2z^2\operatorname{diag}(1,-1)/(u+v+2\sqrt{uv-h^2z^2})$. This proves (218.1). The seminorm identities follow from linearity and $d_S(B)=0$; the relevant right side is $(h^2/2+h^3/6)d_S(J)$.
+
+Sufficiency at $B$ gives the true physical loss
+
+$$
+\Delta=\operatorname{Tr}r_B\left[\log B-\tfrac12(\log T_++\log T_-)\right].
+\tag{218.4}
+$$
+
+In the scalar block this is exactly $-\log(1-h^2)/(8a)$, since $\operatorname{Tr}(r_B)_0=1/(4a)$. In the other block put $D_v=\operatorname{diag}(A+v,z+v)$ and $K_v=hzX/\sqrt{(A+v)(z+v)}$. The averaged resolvent difference in the logarithm integral is $D_v^{-1/2}K_v^2(I-K_v^2)^{-1}D_v^{-1/2}$. It is positive and $\|K_v\|\le h$. Its integrated trace against $(r_B)_1$ is at most
+
+$$
+\frac{h^2z^2}{1-h^2}\,\frac{\operatorname{Tr}(r_B)_1}{Az}=O(b)
+$$
+
+for fixed $h$. Each of $\int_0^\infty(A+v)^{-2}(z+v)^{-1}dv$ and its reverse is at most $1/(Az)$, by bounding its linear denominator at zero. This proves (218.2). After $b\downarrow0$ and then $h\downarrow0$, drift and loss are both asymptotic to $h^2/8$, and
+
+$$
+\frac{\|W\|_1}{h\sqrt\Delta}\longrightarrow\frac1{2\sqrt2}.
+\tag{218.5}
+$$
+
+Thus the counterexample destroys the $d_S$ route through (215.1) and (215.3), but supplies no contradiction to the standalone true-loss estimate (215.4). $\square$
+
+## 219. An exact faithful noncommuting variant with explicit bounds
+
+**Proposition 219.1 (The base-point term cannot rescue (215.1)).** Keep exactly $B,J,Q$ from (217.3), and set
+
+$$
+P_e=\tfrac12I+\tfrac e2X,\qquad e=b^2,\qquad
+\rho_e=r_B+\tfrac e4 X\otimes I_K.
+\tag{219.1}
+$$
+
+Every $P_e,\rho_e,B,T_t$ is faithful, $\operatorname{Tr}_K\rho_e=P_e$, and $[P_e,Q]\ne0$. For the actual all-shift seminorm $d_e$ defined by $P_e,Q$,
+
+$$
+|J|_B=1,\quad d_e(J)\le4\sqrt b,\quad d_e(B)\le8b^{3/2},\quad
+\|D^2\Phi_e(B)[J,J]\|_1\ge\frac{a-b}{4a}\ge\frac16.
+\tag{219.2}
+$$
+
+In particular $|J|_Bd_e(J)+|J|_B^2d_e(B)\le6\sqrt b$. Any proposed constant $K>0$ in (215.1) is contradicted by $0<b<\min\{1/4,1/(1296K^2)\}$.
+
+*Proof.* The least eigenvalue of $P_e$ is $(1-e)/2>1/4$, and $\|[P_e,Q]\|_1=e(a-b)>0$. The least eigenvalue of $r_B$ is $b/(4a)>b^2/4=\|(e/4)X\otimes I_K\|$. Thus $\rho_e$ is a faithful density with the stated marginal and is supported by every faithful $T_t$.
+
+The exact source-elimination formula (210.5), since $P_e$ is faithful, is
+
+$$
+d_e(Z)^2=\min_{Y=Y^*}\int_0^\infty
+\|Y-ZK_e-uK_eY\|_2^2\,\frac{du}{1+u},\qquad
+QK_e+uK_eP_e=P_e.
+\tag{219.3}
+$$
+
+The retained Sylvester inverse has Hilbert–Schmidt operator norm at most $(b+u/4)^{-1}$. Since $\|P_e\|_2\le1$, $\|K_e\|\le\|K_e\|_2\le4/(b+u)$. Use $Y=0$ in (219.3), and $\|J\|_2=b$, to obtain
+
+$$
+d_e(J)^2\le16b^2\int_0^\infty
+\frac{du}{(1+u)(b+u)^2}\le16b.
+\tag{219.4}
+$$
+
+For the base point use the fixed physical $Y=r_B$. With $P_0=I/2$, its residual vanishes: $r_B-BK_0-uK_0r_B=0$. Subtract the retained Sylvester equations:
+
+$$
+Q(K_e-K_0)+u(K_e-K_0)P_e=(I-uK_0)(P_e-P_0).
+$$
+
+Now $I-uK_0=\operatorname{diag}(2a/(2a+u),2b/(2b+u))$, so $\|I-uK_0\|\le2/(1+u)$ and $\|P_e-P_0\|_2=e/\sqrt2$. Consequently
+
+$$
+\|K_e-K_0\|_2\le\frac{4\sqrt2\,e}{(1+u)(b+u)}.
+$$
+
+Tensoring a retained matrix with $I_K$ multiplies its Hilbert–Schmidt norm by $\sqrt2$. Since $\|B\|,\|r_B\|\le1$, the physical residual at $Y=r_B$ is at most $8e/(b+u)$. Hence
+
+$$
+d_e(B)^2\le64e^2\int_0^\infty
+\frac{du}{(1+u)(b+u)^2}\le64e^2/b.
+\tag{219.5}
+$$
+
+This includes the physical environmental factor. In the first scalar block the exact Hessian for arbitrary Hermitian $L$ is $(z/2)(XLX-L)$. The likelihood $L_e=Q^{-1/2}P_eQ^{-1/2}$ has unchanged diagonal entries; its real off-diagonal multiple of $X$ commutes with $X$ and contributes zero to this expression. That block retains the norm $(a-b)/(4a)$. The full Hessian is an environmental direct sum. Finally $4\sqrt b+8b^{3/2}\le6\sqrt b$ for $b<1/4$, proving the explicit threshold. No unquantified continuity argument or omission of the base-point term is used. $\square$
+
+## 220. The physical paired-block class and its environmental weights
+
+Use exactly the labelled physical experiment (201.1), with $R=\mathbb C^2$, $\dim K=n$, and $d=2n$. Thus $\beta_j>0$, $\alpha_j\ge0$, both vectors sum to one, and the actual global retained source is $P=\sum_j\alpha_j\operatorname{Tr}_K\rho_j$. Every positive-source conditional is supported by its reference; zero-source conditionals may be any supported density. Assume $Q>0$ and $[P,Q]=0$. Conditional source marginals need not agree, and their environmental entries may be coherent.
+
+Choose a common diagonal retained basis and two fixed orthonormal bases $(u_i)_{i=1}^n$, $(v_i)_{i=1}^n$ of the original environment. Assume every reference $T_j$ preserves the mutually orthogonal spaces
+
+$$
+E_i=\operatorname{span}\{|0\rangle\otimes u_i,\ |1\rangle\otimes v_i\},
+\quad B|_{E_i}=\operatorname{diag}(A_i,D_i),\quad cB\le T_j\le CB
+\tag{220.1}
+$$
+
+for a density $B$ of marginal $Q$ and fixed $0<c\le C<\infty$. The supported inverse defining $|\cdot|_B$ acts on $E=\operatorname{supp}B$. Every reference, cell mean and interpolation has this common support. The physical marginal hypothesis is retained explicitly:
+
+$$
+\operatorname{Tr}_KT_j=Q,\qquad
+\sum_i(T_j)_{0u_i,1v_i}\langle v_i,u_i\rangle=0.
+\tag{220.2}
+$$
+
+The off-diagonal entry of the physical partial trace is exactly this complex sum; the diagonal entries are the sums of the two block diagonals. No retained-controlled change of the physical channel is made. The classical-environment case is $u_i=v_i$; the larger class permits coherent and entangled references.
+
+For faithful $P=\operatorname{diag}(p,w)$, $Q=\operatorname{diag}(a,b)$, exchange retained coordinates if necessary so that $x=a/p\ge y=b/w$ and $k=1/y-1/x\ge0$. For singular $P$, use directly the ordering of the finite likelihoods $p/a,w/b$ and their difference $k$. Define
+
+$$
+m_i=\sqrt{\frac{D_i}{A_i+D_i}},\qquad
+e_B(Z)^2=k^2\sum_i m_i^2|Z_{0u_i,1v_i}|^2.
+\tag{220.3}
+$$
+
+An empty block contributes zero. If exactly one of $A_i,D_i$ vanishes, every supported off-diagonal entry vanishes, so that block also contributes zero. For $P=Q$, $k=0$, $\Phi(T)=T$ and all drift statements are immediate.
+
+## 221. A block-weighted budget from the actual heterogeneous entropy loss
+
+**Theorem 221.1 (Physical heterogeneous block budget).** In the class (220.1)–(220.2), put $\ell_j=\alpha_j/\beta_j$, $M_j=\max(1,\ell_j)$, and use the actual full loss $\Delta$ in (201.1). Then
+
+$$
+\begin{gathered}
+c_*\sum_j\frac{\beta_j}{M_j}e_B(T_j)^2\le\Delta,\qquad
+\sum_j\beta_je_B(T_j)\le\sqrt{2/c_*}\sqrt\Delta,\\
+c_*=\frac{v_0}{9\max(C,2)},\qquad
+v_0=\int_1^2\left(\frac1{1+t}-\log(3/2)\right)^2dt
+=\frac16-\log(3/2)^2>0.
+\end{gathered}
+\tag{221.1}
+$$
+
+These constants are independent of positive spectral minima, the number of labels, the source conditionals and their weights. For matched weights $M_j=1$.
+
+*Proof.* First let $P>0$. Apply (209.3) once to the original channel tracing out both label and environment, with the single aggregate retained $P,Q$. On label $j$ its residual and Sylvester operator scale as $\beta_jE_{j,u}$ and $\beta_jH_{j,u}$, where
+
+$$
+E_{j,u}=\ell_j\rho_j-T_jK_u-uK_u\ell_j\rho_j,\qquad
+H_{j,u}=L_{T_j}+uR_{\ell_j\rho_j}.
+$$
+
+Thus $\Delta=\sum_j\beta_jg_j$, with $g_j=\int_0^\infty\langle E_{j,u},H_{j,u}^\dagger E_{j,u}\rangle_{\rm HS}du$. No conditional loss with a substituted retained marginal is used. Since $\rho_j$ is a density and $T_j\le CB$,
+$0\le H_{j,u}\le G_{j,u}:=M_j(CL_B+uI)$.
+For $u>0$, $G_{j,u}$ is positive definite on the full complex matrix space. The actual residual lies in $\operatorname{ran}H_{j,u}$ by (209.3), so the variational formula
+
+$$
+\langle E,H^\dagger E\rangle
+=\sup_X\{2\operatorname{Re}\langle E,X\rangle-\langle X,HX\rangle\}
+$$
+
+gives $\langle E,H_{j,u}^\dagger E\rangle\ge\langle E,G_{j,u}^{-1}E\rangle$. This also covers singular sources and references without ordering pseudoinverses on different supports.
+
+The paired vectors form an orthonormal basis of the physical space. Both $K_u$ and $L$ are scalar on each retained sector, and $B$ is diagonal in this basis. Thus $G_{j,u}^{-1}$ is diagonal on matrix entries. Retain only the entry from $|1\rangle\otimes v_i$ to $|0\rangle\otimes u_i$. For $X_0=\ell_j(\rho_j)_{0u_i,1v_i}$, $Z=(T_j)_{0u_i,1v_i}$, its exact residual is
+
+$$
+\frac{x}{x+u}\left[X_0-Z\left(\frac1x+\frac{ky}{y+u}\right)\right].
+\tag{221.2}
+$$
+
+Its comparison denominator is $M_j(CA_i+u)$, belonging to the row coordinate. On $y\le u\le2y$, $x/(x+u)\ge1/3$. Substitute $u=yt$ and minimize over the one complex scalar $X_0$ throughout this interval. The mean of $(1+t)^{-1}$ is $\log(3/2)$, giving
+
+$$
+g_j\ge\sum_i\frac{v_0yk^2}{9M_j(CA_i+2y)}|Z|^2.
+\tag{221.3}
+$$
+
+An arbitrary complex minimizer only decreases the functional; it does not replace the physical source by a fitted state. Since $\sum_iD_i=b=wy\le y$,
+
+$$
+\frac{y}{CA_i+2y}\ge
+\frac1{\max(C,2)}\frac{y}{A_i+y}\ge
+\frac1{\max(C,2)}\frac{D_i}{A_i+D_i}.
+$$
+
+The final comparison is $A_i(y-D_i)\ge0$. This proves the squared budget. Weighted Cauchy–Schwarz and $\sum_j\beta_jM_j=\sum_j\max(\alpha_j,\beta_j)=1+\operatorname{TV}(\alpha,\beta)\le2$ give the linear bound.
+
+For singular $P$, mix the full source with the full reference:
+$\rho_\varepsilon=(1-\varepsilon)\rho+\varepsilon\sigma$.
+Then $\alpha_{\varepsilon,j}=(1-\varepsilon)\alpha_j+\varepsilon\beta_j$,
+$\ell_{\varepsilon,j}=(1-\varepsilon)\ell_j+\varepsilon$, and
+$\alpha_{\varepsilon,j}\rho_{\varepsilon,j}=(1-\varepsilon)\alpha_j\rho_j+\varepsilon\beta_jT_j$.
+Its aggregate marginal is $P_\varepsilon=(1-\varepsilon)P+\varepsilon Q>0$. The ordered likelihood difference is $k_\varepsilon=(1-\varepsilon)k$, so the ordering is fixed and $e_{B,\varepsilon}=(1-\varepsilon)e_B$. The $M_{\varepsilon,j}$ converge, including at zero source weights. Entropy is continuous on the fixed finite reference support and $Q>0$. Passing to the limit proves (221.1). $\square$
+
+## 222. Uniform ordinary-root Hessians in the paired-block seminorm
+
+**Theorem 222.1 (Block-weighted diagonal Hessian).** There is a finite constant $C_1=C_1(c,C,n)$ such that every $T$ preserving the paired blocks with $cB\le T\le CB$ and every Hermitian $J$ preserving those blocks and supported on $E$ satisfy
+
+$$
+\|D^2\Phi(T)[J,J]\|_1
+\le C_1\bigl(|J|_B e_B(J)+|J|_B^2e_B(T)\bigr).
+\tag{222.1}
+$$
+
+Here $P,Q,B$ stay fixed. The within-class Hessian statement needs no condition $\operatorname{Tr}_KJ=0$, although physical cell directions satisfy it. The constant contains no positive spectral minimum.
+
+*Proof.* In a full block put $A=A_i>0$, $D=D_i>0$, $S=A+D$, $m=\sqrt{D/S}$ and
+
+$$
+T_i=\begin{pmatrix}A\alpha&\sqrt{AD}\,z\\
+\sqrt{AD}\,\overline z&D\beta\end{pmatrix},\qquad
+J_i=\begin{pmatrix}A\alpha'&\sqrt{AD}\,z'\\
+\sqrt{AD}\,\overline{z'}&D\beta'\end{pmatrix}.
+$$
+
+The normalized $T_i$ lies between $cI$ and $CI$, and its normalized direction has norm at most $j=|J|_B$, bounding each entry derivative by $j$. Set
+$\delta=\sqrt{\alpha\beta-|z|^2}$, $Z=\sqrt{AD}z$ and $U=A\alpha+D\beta+2\sqrt{AD}\delta$.
+Then $c\le\delta\le C$ and $c\le U/S\le2C$. Differentiating the quadratic determinant and its square root on $[c^2,C^2]$ bounds $\delta',\delta''$ by constants depending only on $c,C$ times $j,j^2$. The same bounds hold for $U/S$ and its reciprocal, since $\sqrt{AD}/S\le1/2$.
+
+With $l_0=p/a$ and $L=l_0I+k\Pi_1$, subtract the affine terms $l_0T_i$ and $k\operatorname{diag}(0,D\beta)$ from $\Phi(T_i)$. Formula (218.3) gives the exact remainder
+
+$$
+k\begin{pmatrix}|Z|^2/U&ZR\\
+\overline ZR&-|Z|^2/U\end{pmatrix},
+\qquad R=\frac{D\beta+\sqrt{AD}\delta}{U}.
+\tag{222.2}
+$$
+
+Both $D/S$ and $\sqrt{AD}/S$ are at most $m$, so $R,R',R''$ are bounded by constants times $m,mj,mj^2$. Since $Z$ is affine, $(ZR)''$ is bounded by a constant times $m(|Z'|j+|Z|j^2)$. Differentiating $|Z|^2/U$ bounds its second derivative by a constant times
+
+$$
+S^{-1}(|Z'|^2+|Z'||Z|j+|Z|^2j^2)
+\le C_2m(|Z'|j+|Z|j^2),
+$$
+
+using $|Z'|/S\le mj$ and $|Z|/S\le Cm$. The two-by-two trace norm is at most twice the sum of the diagonal and off-diagonal magnitudes in (222.2). Sum over blocks and use $\sum_i km_i|Z_i'|\le\sqrt n\,e_B(J)$ and $\sum_i km_i|Z_i|\le\sqrt n\,e_B(T)$. Rank-zero and rank-one blocks have only affine supported contributions. This proves (222.1), also for singular $P$. $\square$
+
+In (217.3), $m_0^2=1/2$ and the first block alone contributes $k^2z^2/2\to1/32$ to $e_B(J)^2$. This weight retains the environmental scale missed by $d_S$, while Theorem 221.1 controls it by the actual loss.
+
+## 223. Actual deterministic physical grouping and strict-score transport
+
+**Theorem 223.1 (Bounded-output grouping in the paired-block class).** Fix $d=2n$, $c,C$, $D_*>0$ and $a_*>0$. Every supported experiment (201.1) in the class (220.1)–(220.2), with $0\le\Delta\le D_*$, admits a deterministic encoder $M$ acting only on its original external label, with output label count bounded in terms of $d,c,C,D_*,a_*$ alone, whose actual completed ordinary reference decoder satisfies
+
+$$
+\|\rho-\mathcal D_\sigma M\rho\|_1\le a_*\sqrt\Delta,\qquad
+0\le\Delta_T\le\Delta,\qquad \mathcal D_\sigma(Y_T)=Y.
+\tag{223.1}
+$$
+
+The bound is independent of positive spectra, the input label count, heterogeneous source conditionals and their label weights. The fixed core dimension and common paired relative chart remain hypotheses.
+
+*Proof.* We first make the physical dependencies explicit. Put $F_j=\ell_j\rho_j-Y_j$, $X_b=\sum_{j\in b}\alpha_j\rho_j$, and use the actual $\beta$-weighted quantities in (201.3). On the common support $E$, the decoder branch is $\sqrt{\lambda_j}V_j$, with $V_j=\sqrt{T_j}S_b^{-1/2}$. Direct multiplication gives
+
+$$
+\begin{gathered}
+\sum_{j\in b}\lambda_jV_j^*V_j=I_E,\qquad
+V_j\Phi(S_b)V_j^*=\Phi(T_j),\\
+X_b=\beta_b\bigl(\Phi(S_b)+\bar F_b+W_b\bigr).
+\end{gathered}
+\tag{223.2}
+$$
+
+Completing by the usual reset outside the reference support makes the decoder CPTP. Its action on $\beta_b\Phi(S_b)$ is exactly $\beta_j\Phi(T_j)$ in label $j$, proving $\mathcal D_\sigma(Y_T)=Y$ independently of any approximation. Completeness also makes the direct-sum decoder contractive on Hermitian cell inputs. Inserting $\bar F_b$ in the actual source error consequently gives precisely the three terms in (201.4).
+
+The residual estimates (201.5)–(201.6) apply with the present arbitrary weights and coherent source conditionals. To identify their scope, put $p_j=\operatorname{Tr}_K\rho_j$. Their loss decomposition is
+$\Delta=I+c_{\rm lab}+\chi$,
+where $I=\sum_j\alpha_j[D(\rho_j\Vert T_j)-D(p_j\Vert Q)]$,
+$c_{\rm lab}=D(\alpha\Vert\beta)$ and $\chi=\sum_j\alpha_jD(p_j\Vert P)$.
+The conditional ordinary maps are CPTP; the retained-qubit bound and Pinsker give
+$\sum_j\beta_j\|F_j\|_1\le\sqrt{(8+2\sqrt2)I}+\sqrt{2c_{\rm lab}}+\sqrt{2\chi}\le B_0\sqrt\Delta$.
+The likelihood-tail estimate and finite-dimensional signed partition in Lemma 201.2 use these same weights. They give at most $N_{\rm res}(d,D_*,\zeta)$ cells and, after any refinement,
+$\sum_j\beta_j\|F_j-\bar F_{g(j)}\|_1\le2\zeta\sqrt\Delta$.
+No matched-weight or common-conditional-source assumption enters either estimate; zero-source labels have $F_j=-Y_j$ and are included.
+
+Now suppose $\Delta>0$ and choose $0<r\le c/2$. In $B$-relative coordinates the references have norm at most $C$ in real dimension at most $d^2$. A maximal $r/2$-separated set covers at radius $r/2$; assigned cells have diameter at most $r$. Packing bounds their number by $(1+4C/r)^{d^2}$. Refine by this physical signed-residual partition. There are at most
+
+$$
+(1+4C/r)^{d^2}N_{\rm res}(d,D_*,\zeta)
+\tag{223.3}
+$$
+
+cells. Refinement preserves the residual estimate and diameter bound. Actual $\beta$-weighted means $S_b$ stay in the paired chart, have physical marginal $Q$, and satisfy $|T_j-S_b|_B\le r$.
+
+Use the actual $S_b,\lambda_j,D_j=T_j-S_b,W_b$ of (201.3) and (215.2). Taylor's exact identity (215.5) cancels the first derivative at the actual mean. Theorem 222.1 and $e_B(S_b+tD_j)\le e_B(S_b)+te_B(D_j)$ give
+
+$$
+\|W_b\|_1\le C_1\left[
+\left(\frac r2+\frac{r^2}6\right)\sum_{j\in b}\lambda_je_B(D_j)
++\frac{r^2}2e_B(S_b)\right].
+$$
+
+Now $\sum\lambda_je_B(D_j)\le2\sum\lambda_je_B(T_j)$ and $e_B(S_b)\le\sum\lambda_je_B(T_j)$. Theorem 221.1 yields
+
+$$
+\sum_b\beta_b\|W_b\|_1
+\le C_1\sqrt{2/c_*}\left(r+\frac{5r^2}6\right)\sqrt\Delta.
+\tag{223.4}
+$$
+
+The signed-residual term of the actual decoder estimate (201.4) is at most $2\zeta\sqrt\Delta$. Moreover $-rB\le T_j-S_b\le rB$ and $S_b\ge cB$, giving $(1-r/c)S_b\le T_j\le(1+r/c)S_b$ on $E$. Lemma 193.3 of Continuation II, with $r/c\le1/2$, implies $\|V_j-I_E\|\le v_r:=\sqrt{6d}\,r/c$. Expansion gives $\|F-V_jFV_j^*\|_1\le(2+v_r)v_r\|F\|_1$ for every supported Hermitian $F$. Lemma 201.2 and $\sum_b\beta_b\|\bar F_b\|_1\le\sum_j\beta_j\|F_j\|_1$ yield the complete certificate
+
+$$
+\frac{\|\rho-\mathcal D_\sigma M\rho\|_1}{\sqrt\Delta}
+\le2\zeta+C_1\sqrt{2/c_*}\left(r+\frac{5r^2}6\right)
++B_0(2+v_r)v_r,\qquad B_0=\sqrt{12+2\sqrt2}.
+\tag{223.5}
+$$
+
+Take $r,\zeta>0$ small enough to make this at most $a_*$. The other assertions follow from Lemma 201.1. If $\Delta=0$, supported Petz equality for the whole channel gives $\rho=Y$; grouping to a single label and exact reverse benchmark transport give $\mathcal D_\sigma M\rho=\rho$. This proves the zero-loss case as well. $\square$
+
+**Corollary 223.2 (Strict-margin reduction inside the class).** For every $\eta>0$, any input in this class with $\|\rho-Y\|_1^2/\Delta>6+\eta$ has a deterministic bounded-output grouping whose actual recomputed score is $>6+\eta/2$. Its output dimension depends only on $d,c,C,\eta$.
+
+*Proof.* Both $\rho,Y$ are densities, so $0<\Delta<4/(6+\eta)<2/3$. Use Theorem 223.1 with $D_*=2/3$ and $0<a_*<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Contraction of the completed decoder and $\mathcal D_\sigma(Y_T)=Y$ give
+
+$$
+\|\rho_T-Y_T\|_1
+\ge\|\rho-Y\|_1-\|\rho-\mathcal D_\sigma\rho_T\|_1
+>\bigl(\sqrt{6+\eta}-a_*\bigr)\sqrt\Delta
+>\sqrt{6+\eta/2}\sqrt{\Delta_T}.
+$$
+
+If $\Delta_T=0$, supported Petz equality gives $\rho_T=Y_T$, contradicting the strict positive lower bound. Thus the output score is well-defined. The total output environment dimension is $n$ times the bounded label count. This transports an independently supplied seed and does not construct one. $\square$
+
+## 224. Faithful entangled references in the same two physical qubits
+
+**Proposition 224.1 (A nonclassical reference example).** The paired-block class includes faithful entangled two-qubit references with nonzero likelihood contrast and the original physical marginal.
+
+*Proof.* Let $u_0=|0\rangle$, $u_1=|1\rangle$, $v_0=|1\rangle$, $v_1=|0\rangle$. On the even block $(|00\rangle,|11\rangle)$ and odd block $(|01\rangle,|10\rangle)$ respectively put
+
+$$
+B_0=\operatorname{diag}(3/8,3/8),\quad
+T_0=\begin{pmatrix}3/8&1/4\\1/4&3/8\end{pmatrix},
+\qquad B_1=T_1=I_2/8.
+\tag{224.1}
+$$
+
+The total traces are one, both retained marginals are $Q=I_2/2$, and the physical off-diagonal marginal vanishes since $\langle v_i,u_i\rangle=0$. The eigenvalues of $T$ are $5/8,1/8,1/8,1/8$; its relative eigenvalues are $5/3,1/3,1,1$. Thus $T$ is faithful and $\frac13B\le T\le\frac53B$.
+
+Partial transpose in the retained qubit sends the $1/4$ even-block coherence to the odd block, which has eigenvalues $1/8\pm1/4$, including $-1/8$. Every separable state has positive partial transpose, so $T$ is entangled. Take $P=\operatorname{diag}(3/4,1/4)$ and the faithful supported source $P\otimes I_2/2$. Then $P,Q$ commute and $L=\operatorname{diag}(3/2,1/2)\otimes I_2$, with nonzero $\Lambda=L-(\min L)I$. Exchanging retained coordinates gives the orientation of §220 if desired. This uses the original two physical qubits, with no added classical register. It establishes class membership, not a score-above-six seed. $\square$
+
+## 225. Sources, review boundaries and remaining targets
+
+The principal input is the owner's corrected [proof.txt](../next-petz-paired-blocks-20261204/proof.txt), together with the independent [audit.txt](../next-petz-paired-blocks-20261204/independent-audit.txt) and the [paired-bases extension](../next-petz-paired-blocks-20261204/paired-bases.txt). Proposition 219.1 preserves the exact noncommuting family and explicit bounds from §5 of the separate [diagonal-Hessian proof](../next-petz-paired-blocks-20261204/diagonal-hessian-proof.txt). The input manifest records exact byte hashes and the independently reviewed snapshot. The subsequent owner corrections distinguish (215.3) from (215.4), locate Lemma 193.3 in Continuation II, and make $r/c\le1/2$ explicit.
+
+The supplied independent audit found no fatal gap in the core counterexample or classical-block heterogeneous grouping argument and requested those corrections. The subsequent [full oracle audit](../next-petz-paired-blocks-20261204/oracle-full-audit.txt) supported the block calculations and paired-basis extension, but withheld an unconditional grouping verdict pending explicit reference-weight, residual-range, heterogeneous partition and decoder closure. These obligations are addressed here: $\beta_j>0$ is explicit in §220, the full-space quadratic comparison and range condition appear in §221, and (223.5) and its accompanying residual estimates display the actual heterogeneous decoder argument. A label with $\beta_j=0<\alpha_j$ has infinite full relative entropy and is outside the finite-loss theorem; a label with both weights zero can be discarded.
+
+The publishing session independently checked the noncommuting Sylvester estimates, including the physical $\sqrt2$ tensor factor, the original paired-basis partial trace, the Hessian argument in those paired blocks, the inherited heterogeneous identities (201.4)–(201.7), and the faithful entangled example. This is editorial closure of the audit's stated dependencies, not a claim that the oracle subsequently approved the final draft. The production context is the persistent owner workspace and a single linked source-theory worktree using the repository's writing and canonical ingestion skills. Exact input and claim receipts accompany publication. Finite matrix replay corroborates conventions and examples; the analytic arguments above prove uniformity.
+
+The classification is repository-derived, with no external priority claim. Theorem 209.1, source elimination in §210, the commuting formula in §212, the supported ordinary decoder and signed-residual partition of §201, and the relative-root estimate of Continuation II, Lemma 193.3, are reused with their inherited hypotheses. Petz equality, data processing, and positivity of partial transpose for separable states are background results.
+
+The unconditional grouping theorem requires a fixed finite core, commuting aggregate $P,Q$, faithful $Q$, common paired blocks and a common two-sided relative chart. Sources and weights are arbitrary within physical support. The bounded-loss hypothesis in Theorem 223.1 is automatic with $D_*=2/3$ in its strict-score application. The output label count is independent of input label count and positive spectral minima, but is not uniform in $\dim K$.
+
+A direct proof or counterexample to (215.4) in its original larger class remains open here. Grouping for noncommuting retained marginals, references without common paired blocks, or references without a common relative chart remains open. Uniformity as the core environment dimension grows, unrestricted ambient count-free equivalences, collective or tensor-power assertions, strict score-above-six seed existence and the sharp constant-six problem are also unsettled. No Lean verification, frozen coverage or official formal acceptance is asserted, and no existing source-ledger status is manually changed.
+
+## 追加锚（本行以下为增补区）

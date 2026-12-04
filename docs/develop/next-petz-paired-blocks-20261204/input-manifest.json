@@ -1,0 +1,32 @@
+{
+  "baseline_commit": "a8c53038192a22997cc00fc18f41615553358ccb",
+  "inputs": [
+    {
+      "file": "proof.txt",
+      "bytes": 12469,
+      "sha256": "f2dd1634be2ec6798a8b5719bf9c214a19c746d71418a30405f86e283e4009f7"
+    },
+    {
+      "file": "independent-audit.txt",
+      "bytes": 16554,
+      "sha256": "73295fa1846e60e62452d518beaec67ce8b5610df70f97e9087521f7aa12351a"
+    },
+    {
+      "file": "paired-bases.txt",
+      "bytes": 3140,
+      "sha256": "f0f7a285815d062155b77e2406da32ad98035e096c0f544e6cdfcd33ca933656"
+    },
+    {
+      "file": "diagonal-hessian-proof.txt",
+      "bytes": 15428,
+      "sha256": "f9e79c898ae5362429ed6e8e5f436f33315d981ca22c375f9e78bc76663ef277"
+    },
+    {
+      "file": "oracle-full-audit.txt",
+      "bytes": 25186,
+      "sha256": "d74d4e14cf5ebdc2cc98fddfad389369c26642de322c7a7859a63963cf198a00"
+    }
+  ],
+  "independent_review_snapshot_sha256": "e3cbaa09da99c7e9a787e07cd004c6183401988a7e94acda7a630129579ffd46",
+  "provenance": "Owner proof and paired extension; independent ordinary audit; full oracle audit with stated dependencies explicitly closed in final source. Editorial expansion and independent checks by publishing Codex session. No external priority or formal acceptance claim."
+}

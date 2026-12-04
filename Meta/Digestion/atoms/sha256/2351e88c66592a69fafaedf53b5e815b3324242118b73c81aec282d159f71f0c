@@ -1,0 +1,13 @@
+**Corollary 223.2 (Strict-margin reduction inside the class).** For every $\eta>0$, any input in this class with $\|\rho-Y\|_1^2/\Delta>6+\eta$ has a deterministic bounded-output grouping whose actual recomputed score is $>6+\eta/2$. Its output dimension depends only on $d,c,C,\eta$.
+
+*Proof.* Both $\rho,Y$ are densities, so $0<\Delta<4/(6+\eta)<2/3$. Use Theorem 223.1 with $D_*=2/3$ and $0<a_*<\sqrt{6+\eta}-\sqrt{6+\eta/2}$. Contraction of the completed decoder and $\mathcal D_\sigma(Y_T)=Y$ give
+
+$$
+\|\rho_T-Y_T\|_1
+\ge\|\rho-Y\|_1-\|\rho-\mathcal D_\sigma\rho_T\|_1
+>\bigl(\sqrt{6+\eta}-a_*\bigr)\sqrt\Delta
+>\sqrt{6+\eta/2}\sqrt{\Delta_T}.
+$$
+
+If $\Delta_T=0$, supported Petz equality gives $\rho_T=Y_T$, contradicting the strict positive lower bound. Thus the output score is well-defined. The total output environment dimension is $n$ times the bounded label count. This transports an independently supplied seed and does not construct one. $\square$
+

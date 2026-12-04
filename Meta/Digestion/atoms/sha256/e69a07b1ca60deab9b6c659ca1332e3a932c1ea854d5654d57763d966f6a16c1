@@ -1,0 +1,75 @@
+**Proposition 217.1 (Failure of (215.1) in dimension four).** There are faithful commuting retained densities, faithful same-$Q$ references in the fixed chart $\frac12B\le T\le\frac32B$, and Hermitian same-$Q$ directions $J$, with
+
+$$
+|J|_B=1,\qquad d_S(B)=0,\qquad d_S(J)\sim\frac{\sqrt b}{2},\qquad
+\|D^2\Phi(B)[J,J]\|_1\longrightarrow\frac14\quad(b\downarrow0).
+\tag{217.2}
+$$
+
+Consequently no constant $K_{4,1/2,3/2}$ as in (215.1) exists, even with the fixed faithful source marginal $P=I_2/2$.
+
+*Proof.* Let $R=K=\mathbb C^2$, $0<b<1/4$, and set $a=1-b$, $z=b/2$, $A=a-z$, $Q=\operatorname{diag}(a,b)$ and $P=I_2/2$. In environmental block order define
+
+$$
+B=(zI_2)\oplus\operatorname{diag}(A,z),\qquad
+J=(zX)\oplus(-zX),\qquad X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\tag{217.3}
+$$
+
+This is only a permutation of physical tensor coordinates: in the usual order $(00,01,10,11)$, $B=\operatorname{diag}(z,A,z,z)$, $J_{02}=J_{20}=z$, and $J_{13}=J_{31}=-z$. Thus $\operatorname{Tr}B=1$, $\operatorname{Tr}_KB=Q$ and $\operatorname{Tr}_KJ=0$. The two relative direction blocks are $X$ and $-\sqrt{z/A}X$, so $|J|_B=1$. The two-sided physical path $T_t=B+tJ$, $|t|\le1/2$, has the stated relative order and is faithful.
+
+Write $l_0=1/(2a)$, $l_1=1/(2b)$ and $k=l_1-l_0>0$. The faithful physical density
+
+$$
+r_B=\Phi(B)=
+\operatorname{diag}\!\left(\frac z{2a},\frac z{2b}\right)
+\oplus\operatorname{diag}\!\left(\frac A{2a},\frac z{2b}\right)
+\tag{217.4}
+$$
+
+has marginal $P$. Direct diagonal evaluation gives $D(r_B\Vert B)=D(P\Vert Q)$; hence $d_S(B)=0$ by §211. For completeness, put
+
+$$
+\begin{aligned}
+I(x,y)&=\int_0^\infty\frac{du}{(1+u)(x+u)(y+u)},\\
+s(x,y)&=\frac12\left[I(x,x)+I(y,y)
+-\frac{(x+y)^2I(x,y)^2}{x^2I(x,x)+y^2I(y,y)}\right].
+\end{aligned}
+\tag{217.5}
+$$
+
+By Proposition 212.1 this is the transverse eigenvalue in the normalized retained Pauli directions. The retained flip coefficient of $J=zX\otimes\operatorname{diag}(1,-1)$ has squared environmental Hilbert–Schmidt norm $4z^2=b^2$. Thus
+
+$$
+d_S(J)^2=b^2s(2a,2b)\sim b/4.
+\tag{217.6}
+$$
+
+This uses the all-shift observable itself. Indeed $I(y,y)\sim1/y$, $I(x,y)=O(\log(1/y))$ as $y\downarrow0$, $x\to2$, and the subtracted term in (217.5) is only $O(\log(1/y)^2)$.
+
+For $D=\operatorname{diag}(u,v)$, $H=hX$ and diagonal $L=\operatorname{diag}(l_0,l_1)$, the square-root Sylvester equations give
+
+$$
+\begin{gathered}
+U=D\sqrt D[H]=gX,\quad
+V=D^2\sqrt D[H,H]=-g^2\operatorname{diag}(u^{-1/2},v^{-1/2}),\quad
+g=\frac h{\sqrt u+\sqrt v},\\
+D^2\Phi(D)[H,H]
+=VL\sqrt D+\sqrt DLV+2ULU
+=2g^2(l_1-l_0)\operatorname{diag}(1,-1).
+\end{gathered}
+\tag{217.7}
+$$
+
+Both environmental blocks therefore give the exact full trace norm
+
+$$
+\|D^2\Phi(B)[J,J]\|_1
+=4z^2k\left[\frac1{4z}+\frac1{(\sqrt A+\sqrt z)^2}\right]
+=\frac{a-b}{4a}\left[1+\frac{2b}{(\sqrt A+\sqrt{b/2})^2}\right]
+\longrightarrow\frac14.
+\tag{217.8}
+$$
+
+The first block alone has norm $zk=(a-b)/(4a)$. Distinct direct-sum blocks cannot cancel. Equations (217.6)–(217.8) contradict (215.1). $\square$
+

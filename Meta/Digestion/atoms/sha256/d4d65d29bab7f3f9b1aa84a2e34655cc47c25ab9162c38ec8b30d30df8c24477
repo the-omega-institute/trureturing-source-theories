@@ -1,0 +1,59 @@
+**Proposition 219.1 (The base-point term cannot rescue (215.1)).** Keep exactly $B,J,Q$ from (217.3), and set
+
+$$
+P_e=\tfrac12I+\tfrac e2X,\qquad e=b^2,\qquad
+\rho_e=r_B+\tfrac e4 X\otimes I_K.
+\tag{219.1}
+$$
+
+Every $P_e,\rho_e,B,T_t$ is faithful, $\operatorname{Tr}_K\rho_e=P_e$, and $[P_e,Q]\ne0$. For the actual all-shift seminorm $d_e$ defined by $P_e,Q$,
+
+$$
+|J|_B=1,\quad d_e(J)\le4\sqrt b,\quad d_e(B)\le8b^{3/2},\quad
+\|D^2\Phi_e(B)[J,J]\|_1\ge\frac{a-b}{4a}\ge\frac16.
+\tag{219.2}
+$$
+
+In particular $|J|_Bd_e(J)+|J|_B^2d_e(B)\le6\sqrt b$. Any proposed constant $K>0$ in (215.1) is contradicted by $0<b<\min\{1/4,1/(1296K^2)\}$.
+
+*Proof.* The least eigenvalue of $P_e$ is $(1-e)/2>1/4$, and $\|[P_e,Q]\|_1=e(a-b)>0$. The least eigenvalue of $r_B$ is $b/(4a)>b^2/4=\|(e/4)X\otimes I_K\|$. Thus $\rho_e$ is a faithful density with the stated marginal and is supported by every faithful $T_t$.
+
+The exact source-elimination formula (210.5), since $P_e$ is faithful, is
+
+$$
+d_e(Z)^2=\min_{Y=Y^*}\int_0^\infty
+\|Y-ZK_e-uK_eY\|_2^2\,\frac{du}{1+u},\qquad
+QK_e+uK_eP_e=P_e.
+\tag{219.3}
+$$
+
+The retained Sylvester inverse has Hilbert–Schmidt operator norm at most $(b+u/4)^{-1}$. Since $\|P_e\|_2\le1$, $\|K_e\|\le\|K_e\|_2\le4/(b+u)$. Use $Y=0$ in (219.3), and $\|J\|_2=b$, to obtain
+
+$$
+d_e(J)^2\le16b^2\int_0^\infty
+\frac{du}{(1+u)(b+u)^2}\le16b.
+\tag{219.4}
+$$
+
+For the base point use the fixed physical $Y=r_B$. With $P_0=I/2$, its residual vanishes: $r_B-BK_0-uK_0r_B=0$. Subtract the retained Sylvester equations:
+
+$$
+Q(K_e-K_0)+u(K_e-K_0)P_e=(I-uK_0)(P_e-P_0).
+$$
+
+Now $I-uK_0=\operatorname{diag}(2a/(2a+u),2b/(2b+u))$, so $\|I-uK_0\|\le2/(1+u)$ and $\|P_e-P_0\|_2=e/\sqrt2$. Consequently
+
+$$
+\|K_e-K_0\|_2\le\frac{4\sqrt2\,e}{(1+u)(b+u)}.
+$$
+
+Tensoring a retained matrix with $I_K$ multiplies its Hilbert–Schmidt norm by $\sqrt2$. Since $\|B\|,\|r_B\|\le1$, the physical residual at $Y=r_B$ is at most $8e/(b+u)$. Hence
+
+$$
+d_e(B)^2\le64e^2\int_0^\infty
+\frac{du}{(1+u)(b+u)^2}\le64e^2/b.
+\tag{219.5}
+$$
+
+This includes the physical environmental factor. In the first scalar block the exact Hessian for arbitrary Hermitian $L$ is $(z/2)(XLX-L)$. The likelihood $L_e=Q^{-1/2}P_eQ^{-1/2}$ has unchanged diagonal entries; its real off-diagonal multiple of $X$ commutes with $X$ and contributes zero to this expression. That block retains the norm $(a-b)/(4a)$. The full Hessian is an environmental direct sum. Finally $4\sqrt b+8b^{3/2}\le6\sqrt b$ for $b<1/4$, proving the explicit threshold. No unquantified continuity argument or omission of the base-point term is used. $\square$
+

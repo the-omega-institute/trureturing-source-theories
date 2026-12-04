@@ -1,0 +1,290 @@
+Independent mathematical audit of ../proof.txt, sections 1--5
+
+VERDICT: COMMENT -- the central mathematical claims pass in their stated class.
+No fatal gap was found in the diagonal Hessian counterexample or in the
+block-weighted heterogeneous-source grouping argument. Two textual corrections
+are recommended, and the small-radius convention should be explicit.
+
+Snapshot and inherited sources
+------------------------------
+Audited proof: 235 lines, SHA-256 e3cbaa09da99c7e9a787e07cd004c6183401988a7e94acda7a630129579ffd46.
+Theory pin: a8c53038192a22997cc00fc18f41615553358ccb.
+The local theory HEAD is exactly that pin; the two consulted manuscripts have
+no working-tree diff. Continuation III's pinned blob is
+5da7ccfe96ac0e14cb47b010324d8c0eba12610c. I read the actual statements of
+201.1--201.7, 209.1--209.4, 210.1--210.9, 211.1--211.7,
+212.1--212.5, and 215.1--215.6, together with Lemma 193.3.
+
+Recommended textual corrections
+------------------------------
+1. Lines 50--52: distinguish the false seminorm-based Jensen estimate from
+   published (215.4). The published (215.4) has sqrt(Delta) on its right-hand
+   side, not a weighted d_S budget. This example has a nonvanishing limiting
+   true loss at fixed h, so it does NOT refute (215.4) as a standalone
+   entropy-based inequality. It refutes the stronger intermediate estimate
+   (215.3), or an analogous estimate with a vanishing d_S budget. Its premise
+   (215.1) is false, so the published conditional proof of (215.4) fails;
+   the conclusion itself is not disproved here.
+   Suggested wording: "The finite-cell d_S Jensen bound (215.3), and hence
+   the route from (215.1) through that seminorm bound, is false. This example
+   does not refute a direct drift estimate in terms of the true loss."
+   Indeed, after b -> 0 and then h -> 0, with r=h,
+   drift/(r sqrt(Delta)) -> 1/(2 sqrt(2)), which is finite.
+2. Lines 4--5: section 193, including Lemma 193.3, is in Continuation II;
+   sections 201 and 209--215 are in Continuation III.
+3. Lines 219--225: state r/c <= 1/2 (or any fixed value strictly below 1)
+   when replacing the root estimate by C_d r/c. This restriction is already
+   available under "choose r,z sufficiently small"; it is not a gap in the
+   existence conclusion. Every identity I in this step means I_E on the
+   common support E, as stipulated in the inherited source.
+
+1. Same-Q, same-direction Hessian counterexample: PASS
+----------------------------------------------------
+The four diagonal entries of B are z,z,a-z,z. They are positive, sum to one,
+and have retained marginal diag(a,b), since b=2z. The two opposite flip
+blocks give Tr_K J=0. Their B-relative norms are 1 and sqrt(z/(a-z))<1.
+The reference and all states used below are faithful for every b>0.
+
+B commutes with the retained diagonal L. The actual ordinary return is BL,
+and its retained marginal is P=I/2. Directly, its conditional environment
+laws agree with those of B in each retained coordinate. Its loss is zero;
+therefore the inherited exact-zero-fiber result gives d_S(B)=0.
+
+Expanding sqrt(I+tX)=I+tX/2-t^2 I/8+O(t^3) gives the ACTUAL second derivative
+in the first block as (z/2)(X L X-L). Its trace norm is
+z k=(a-b)/(4a) -> 1/4. The full trace norm is at least this block norm;
+there can be no cancellation between distinct environment blocks.
+The normalized retained flip coefficient is sqrt(2)z diag(1,-1) on K,
+with squared Hilbert--Schmidt norm 4z^2=b^2. Thus
+  d_S(J)^2=b^2 s(2a,2b) ~ b/4.
+The right side of (215.1) tends to zero, while its left side does not.
+This is a genuine counterexample with fixed core dimension four, commuting
+faithful retained states, a sufficient base point, and SAME-Q directions.
+The fixed chart c=1/2,C=3/2 is legitimate: |J|_B=1 and |t|<1/2 suffice.
+It does not rely on the independently chosen mixed directions of section 214.
+
+2. Actual two-label experiment, drift, and true loss: PASS
+--------------------------------------------------------
+The physical weights alpha_+=alpha_-=beta_+=beta_-=1/2 and source r_B give
+exactly the original labelled setup. Reference means and source marginals
+are recomputed correctly; the grouped reference is B, not an anchor used
+in place of the actual mean.
+
+For a block T=[[A,q],[q*,D]], the positive root is
+(T+sqrt(det(T))I)/sqrt(U), U=A+D+2sqrt(det(T)). With L=diag(l0,l0+k),
+the average first diagonal increment of Phi at q=+hz and -hz is
+k h^2 z^2/U; the other diagonal increment has the opposite sign, and the
+off-diagonal entries cancel. Summing block trace norms gives exactly
+  2 k h^2 z^2 (1/U0+1/U1).
+The first block tends to (1-sqrt(1-h^2))/4 and the second tends to zero.
+Also d_S(T_+)=d_S(T_-)=h d_S(J) -> 0. This proves failure of the
+seminorm-based finite-cell Jensen control, subject to correction 1 above.
+
+The true loss is the displayed trace-log difference, using sufficiency
+at B. In block zero its value is -log(1-h^2)/(8a), since
+Tr(r_B)_0=1/(4a). For block one the averaged resolvent increment is positive
+and has precisely the K_v^2(I-K_v^2)^(-1) expression in the proof.
+Here ||K_v||<=h, and each of the two integrals is at most 1/(A1 D1).
+As z^2/(A1 D1)=z/A1=O(b), that block contributes O(b), nonnegatively.
+Consequently Delta -> -log(1-h^2)/8. The stated subsequent small-h limits
+and drift/sqrt(loss) ~ h/(2 sqrt(2)) are correct. The example distinguishes
+loss of environmental scale in d_S from loss in the original experiment.
+
+3. Genuine heterogeneous loss budget: PASS
+-----------------------------------------
+The correct global states are rho=direct_sum alpha_j rho_j and
+sigma=direct_sum beta_j T_j, and the retained source is the AGGREGATE P.
+There is no assumption here that each rho_j has marginal P or that alpha=beta.
+Applying (209.3) once to this actual channel is valid. On diagonal label j,
+  E_global,j=beta_j E_j,
+  H_global,j=beta_j (L_Tj+u R_(ell_j rho_j)).
+The pseudoinverse quadratic consequently scales by beta_j, giving
+Delta=sum beta_j g_j. This is not a replacement by per-label losses with
+wrong marginals. Off-label residual entries vanish and contribute nothing.
+
+On the full complex matrix Hilbert space put H_j=L_Tj+u R_(ell_j rho_j).
+Since T_j<=CB and ||ell_j rho_j||<=ell_j<=M_j,
+  0<=H_j<=M_j(C L_B+u I)=G_j.
+G_j is positive definite for u>0 even if B is singular. The inherited
+full-space residual lies in ran(H_j). The variational formula over arbitrary
+complex matrices X therefore gives
+  <E,H_j^dagger E> >= <E,G_j^(-1) E>.
+This is a QUADRATIC inequality on the actual residual, not an unjustified
+Loewner ordering of pseudoinverses on mismatched supports. Its direction
+and treatment of singular sources are correct.
+
+Because B is diagonal in the product basis, G_j^(-1) is diagonal on matrix
+entries. Keeping only E_(0i,1i) is legitimate even with coherent source
+environment entries. With the single common retained K_u,
+  E_(0i,1i)=x/(x+u) [X0-Z(1/x+k y/(y+u))].
+This agrees directly with (212.5). The denominator belongs to the ROW
+coordinate, hence is C A_i+u; no D_i is inadvertently substituted.
+No factor of two from the conjugate residual entry is required or claimed.
+
+On u in [y,2y], x/(x+u)>=1/3. Replacing the denominator by its upper bound,
+then minimizing over the ONE complex scalar X0 throughout this interval,
+gives exactly the coefficient in line 120. The best constant scalar is the
+mean of 1/(1+t), namely log(3/2). Thus
+  v0=1/6-log(3/2)^2>0.
+Allowing arbitrary X0 only decreases the functional; it does not replace
+the physical source by a fitted positive state. The minimization is in the
+correct direction for a lower bound.
+
+Since D_i<=b=w y<=y,
+  y/(C A_i+2y) >= y/[max(C,2)(A_i+y)]
+                  >= D_i/[max(C,2)(A_i+D_i)].
+The last inequality is equivalent to A_i(y-D_i)>=0. This proves
+c_*=v0/[9 max(C,2)], uniformly without a positive spectral minimum.
+Finally sum beta_j M_j=sum max(alpha_j,beta_j)=1+TV(alpha,beta)<=2,
+so the weighted Cauchy--Schwarz bound follows. Zero source weights have
+ell_j=0, M_j=1 and are included. Reference probabilities are positive,
+as required in (201.1); zero-reference, zero-source labels can be discarded.
+
+Singular P and singular physical references: PASS
+-------------------------------------------------
+The regularization must, and does, mix the FULL source with sigma:
+  alpha_e,j=(1-e)alpha_j+e beta_j,
+  ell_e,j=(1-e)ell_j+e,
+  alpha_e,j rho_e,j=(1-e)alpha_j rho_j+e beta_j T_j.
+It leaves the actual full reference fixed and gives
+P_e=(1-e)P+eQ. The ordered difference of diagonal likelihoods scales as
+k_e=(1-e)k, so the ordering is fixed and e_B,e=(1-e)e_B.
+M_e,j converges to M_j, including at alpha_j=0. In the fixed finite
+reference support, entropy and the trace against log(sigma) are continuous;
+Q>0 makes the retained limit continuous as well. Passing to the limit
+proves the asserted singular-P budget. No uniform eigenvalue bound is used.
+For P=Q, k=0 and Phi(T)=T, so the relevant statements are trivial.
+
+The chart cB<=T_j<=CB implies a common support E=supp(B), for T_j and all
+cell means and paths. A missing diagonal entry of a B_i block forces its
+supported off-diagonal entries to vanish. Rank-one blocks restrict Phi to
+an affine map, and empty blocks contribute zero. The full-space variational
+argument remains valid without discarding compression terms. Singular Q
+is not part of the theorem; no extension to it should be inferred.
+
+4. Uniform 2x2 ordinary-root derivatives: PASS
+---------------------------------------------
+The normalized block N=B_i^(-1/2)T_i B_i^(-1/2) lies between cI and CI.
+Writing d0=alpha beta-|z|^2 and delta=sqrt(d0), one has
+c<=delta<=C. Along an affine normalized direction whose entries are bounded
+by j=|J|_B,
+  d0'=alpha' beta+alpha beta'-2 Re(conj(z)z'),
+  d0''=2(alpha' beta'-|z'|^2),
+  delta'=d0'/(2delta),
+  delta''=d0''/(2delta)-(d0')^2/(4delta^3).
+These are bounded by constants depending only on c,C times j and j^2.
+Since c<=U/S<=2C and sqrt(A D)/S<=1/2, U/S and its inverse have the
+required derivative bounds, uniformly as A/D tends to zero or infinity.
+There is no hidden lower bound on A,D in this argument.
+
+The exact non-affine remainder of sqrt(T) Pi_1 sqrt(T) is
+  [[|Z|^2/U, Z R], [conj(Z) R, -|Z|^2/U]],
+  R=(D beta+sqrt(A D)delta)/U.
+The subtracted part diag(0,D beta), and l0 T, are affine.
+D/S<=m and sqrt(A D)/S<=m give the claimed R,R',R'' bounds.
+Differentiating ZR gives a bound proportional to
+m(|Z'| j+|Z| j^2). The diagonal expression has the same bound, using
+|Z'|/S<=m j and |Z|/S<=C m. Multiplication by k and the 2x2 trace norm
+bound, followed by Cauchy--Schwarz over n=dim(K) blocks, gives a constant
+of the allowed form C1(c,C,n) (a factor sqrt(n) suffices for this last sum).
+The proof covers complex off-diagonal entries and both equal directions.
+It works for singular P as well, since l0 and k themselves remain finite
+for each Q>0 and are factored exactly, rather than absorbed into constants.
+
+The term "ambient Hessian" in lines 149--150 only removes Tr_K J=0.
+It does not remove the classical-environment and supported-direction
+restrictions or recompute P,Q when differentiating. With fixed L, the
+stated stronger within-class Hessian assertion is valid.
+For the counterexample, k^2 z^2/2 -> 1/32, as claimed.
+
+5. Physical grouping, relative order, and score transport: PASS
+--------------------------------------------------------------
+In B-relative operator coordinates, all references lie in a bounded
+finite-dimensional set with norm <=C and real dimension <=d^2.
+A maximal r/2-separated set covers at radius r/2; assigned cells have
+diameter <=r. A packing bound such as (1+4C/r)^(d^2) suffices.
+Refining with the actual signed-residual partition multiplies finite cell
+counts. Actual beta-weighted cell means stay in the chart and satisfy
+|T_j-S_b|_B<=r. Singular common support causes no change to this reasoning.
+
+The first derivatives cancel at the actual mean, with the actual beta
+weights. Integrating the Hessian and using the seminorm triangle inequality
+gives exactly r/2+r^2/6 and r^2/2 in line 207. The elementary inequalities
+for e_B(D_j) and e_B(S_b) yield r+5r^2/6 in line 211. The heterogeneous
+budget of section 3 is used without replacing alpha by beta.
+
+Relative order follows from
+  -r B<=T_j-S_b<=r B,   B<=S_b/c,
+so (1-r/c)S_b<=T_j<=(1+r/c)S_b. For r/c<=1/2, (193.16) gives
+  ||V_j-I_E||<=sqrt(6d) r/c=:v_r.
+The signed Hermitian residual bar F_b is supported on E, so expanding its
+conjugation gives (2+v_r)v_r ||bar F_b||_1, even though the individual V_j
+are not contractions. The aggregate reference decoder is CPTP, as required.
+With B0 from (201.5), the complete decoder estimate is explicitly
+  q_dec/sqrt(Delta) <= 2z
+    + C1 sqrt(2/c_*) (r+5r^2/6) + B0(2+v_r)v_r.
+This tends to zero with r,z. It proves the stated arbitrary target a_*>0.
+
+The exact decoder uses the beta-based branches sqrt(beta_j/beta_b)V_j,
+while X_b is the actual sum of alpha_j rho_j. It transports the recomputed
+benchmark exactly: D_sigma(Y_T)=Y. It does not assume MY=Y_T.
+Data processing gives 0<=Delta_T<=Delta. If the full trace-norm score is
+||rho-Y||_1^2/Delta>6+eta, contraction and exact transport give
+  ||rho_T-Y_T||_1 >= ||rho-Y||_1-q_dec
+      > [sqrt(6+eta)-a_*]sqrt(Delta)
+      > sqrt(6+eta/2)sqrt(Delta_T).
+Delta_T cannot be zero in this situation: supported Petz equality would
+then give rho_T=Y_T, contradicting the preceding strict positive bound.
+Thus the claimed output score is well-defined and is >6+eta/2.
+This is conditional transport of an independently supplied seed, not seed
+construction or an assertion of the sharp constant-six inequality.
+
+Count-free / ambient "iff" scope: NO OVERCLAIM FOUND
+----------------------------------------------------
+The proof states no ambient count-free iff beyond fixed core dimension.
+Its label count is independent of the INPUT NUMBER OF LABELS and of
+positive spectral minima, but depends on d=2 dim(K), c,C,D_*,a_*.
+The dependence on dim(K) occurs in the Hessian sum; dependence on d occurs
+in both the reference net and the signed-residual partition and in the
+relative-root estimate. Keeping only the retained dimension two fixed
+while allowing K to grow is not covered by a uniform count bound.
+The class also requires a common relative diagonal B chart, common
+classical reference environment basis, commuting aggregate P,Q, and
+bounded loss. Arbitrary coherent source environments are allowed;
+arbitrary coherent REFERENCE environments are not.
+Within a fixed such class one may infer a strict-margin bounded-label
+witness reduction. No equivalence for the unrestricted ambient problem,
+no necessity of the chart assumptions, and no dimension-free collective
+or tensor-power statement follows. Lines 232--235 keep the scope honest.
+
+Independent finite sanity checks (not substitutes for the proof)
+---------------------------------------------------------------
+Local inline Python/numpy calculations, without saved scripts or caches,
+verified the root formula and actual entropy of the two-label example.
+At h=0.3 and b=1e-6, the drift is 0.0115152105988 and Delta is
+0.0117888579728, tending respectively to 0.0115151996458 and
+0.0117888349339. The exact drift formula agreed to <1e-11.
+
+A three-label example used alpha=(0.3,0.7,0), beta=(0.55,0.1,0.35),
+common Q=(0.8,0.2), different conditional source marginals with opposite
+nonzero retained coherences, and different coherent environment sources.
+The aggregate P was (0.41,0.59). The oriented residual formula agreed at
+all selected shifts; the true loss was 2.228683872277001 and c_* times
+the proposed squared budget was 2.2211896047060732e-7. Actual ordinary
+benchmark transport had matrix error <3.4e-16; the actual decoder error
+1.4398907817322297 was below the signed-decoder upper bound
+1.5176348927912902. Source/reference mixtures verified exact k scaling.
+A further pure-retained-source example with rank-three physical reference
+support and a zero source label verified the supported regularization
+limit. These examples check conventions and scaling, not uniformity.
+
+Writes and cleanup
+------------------
+Only this audit.txt and the explicitly requested runner result/sentinel
+artifacts were written. No proof/source edits, Git writes, Lean invocations,
+network operations, worktree creation, or persistent replay files were made.
+There are no self-created worktrees or temporary research artifacts to clean.
+The local inline numerical runs ended normally. This is an ordinary
+mathematical audit, not formal verification or a literature-priority claim.
+
+Audit completed: 2026-12-04T06:53:42.814196+00:00

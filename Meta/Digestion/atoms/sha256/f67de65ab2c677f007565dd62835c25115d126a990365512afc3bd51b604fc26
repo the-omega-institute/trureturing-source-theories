@@ -1,0 +1,15 @@
+**Proposition 224.1 (A nonclassical reference example).** The paired-block class includes faithful entangled two-qubit references with nonzero likelihood contrast and the original physical marginal.
+
+*Proof.* Let $u_0=|0\rangle$, $u_1=|1\rangle$, $v_0=|1\rangle$, $v_1=|0\rangle$. On the even block $(|00\rangle,|11\rangle)$ and odd block $(|01\rangle,|10\rangle)$ respectively put
+
+$$
+B_0=\operatorname{diag}(3/8,3/8),\quad
+T_0=\begin{pmatrix}3/8&1/4\\1/4&3/8\end{pmatrix},
+\qquad B_1=T_1=I_2/8.
+\tag{224.1}
+$$
+
+The total traces are one, both retained marginals are $Q=I_2/2$, and the physical off-diagonal marginal vanishes since $\langle v_i,u_i\rangle=0$. The eigenvalues of $T$ are $5/8,1/8,1/8,1/8$; its relative eigenvalues are $5/3,1/3,1,1$. Thus $T$ is faithful and $\frac13B\le T\le\frac53B$.
+
+Partial transpose in the retained qubit sends the $1/4$ even-block coherence to the odd block, which has eigenvalues $1/8\pm1/4$, including $-1/8$. Every separable state has positive partial transpose, so $T$ is entangled. Take $P=\operatorname{diag}(3/4,1/4)$ and the faithful supported source $P\otimes I_2/2$. Then $P,Q$ commute and $L=\operatorname{diag}(3/2,1/2)\otimes I_2$, with nonzero $\Lambda=L-(\min L)I$. Exchanging retained coordinates gives the orientation of §220 if desired. This uses the original two physical qubits, with no added classical register. It establishes class membership, not a score-above-six seed. $\square$
+
