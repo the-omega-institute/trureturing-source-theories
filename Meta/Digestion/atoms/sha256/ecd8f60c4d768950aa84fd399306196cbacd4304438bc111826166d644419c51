@@ -1,0 +1,12 @@
+**Proposition 57.2 (Analytic moment obstruction).** There are smooth real interior-$K$ supported mean-zero $h_k$ with $\|h_k\|_2=1$, $\|h_k\|_{H^q}\le C_qk^q$ for every fixed $q\ge0$, and $\|Ch_k\|\le Ce^{-ck}$. Consequently no finite-order elliptic lower bound $\langle N_Ch,h\rangle\ge c_s\|h\|_{H^{-s}}^2$, no positive Hölder conditional stability, and no inverse-log exponent larger than $r$ with homogeneous $H^r$ source norm hold. Moreover
+
+$$
+\beta_r(\alpha)\ge c[\log(1/\alpha)]^{-r},\qquad
+\|U_L\|\ge c_Be^{c_BL}
+\tag{57.2}
+$$
+
+for every bounded linear reconstruction with $\|J-U_LC_r\|\le BL^{-r}$, $B$ fixed.
+
+*Proof.* Shrink one interior cube into a polydisk of Lemma 57.1. Taylor degree $k$ has $P_k=\binom{k+d}{d}$ monomials and uniform remainder $Ce^{-ck}$. Place $2P_k$ disjoint normalized smooth bumps at scale $k^{-1}$ there. Their span satisfies the stated inverse Sobolev bounds by disjoint-support integer differentiation and interpolation. Impose the $P_k$ moments $\int h(u)u^\beta\,dS=0$, $|\beta|\le k$, and normalize a nonzero null vector in physical $L^2$. The constant moment enforces exact mean zero; physical chart density is retained. Taylor cancellation proves the exponential data bound. Scaling by $M/(C_rk^r)$ gives alternatives in the original smooth truth class. Spectral interpolation gives $\|h_k\|_{H^{-s}}\ge ck^{-s}$, excluding finite-order lower bounds; substitution excludes Hölder stability and logarithmic exponents $p>r$. The inverse identity gives $1\le C_rk^r\beta_r(\alpha)+Ce^{-ck}/(2\sqrt\alpha)$; choose $k$ proportional to $\log(1/\alpha)$ with fixed additive allowance to make the last term at most $1/2$. For reconstruction weights take $k=\lfloor\eta L\rfloor$ with $BC_r\eta^r<1/2$. Then $\|U_LCh_k\|\ge1/2$, proving the second bound. Adding the harmonic tail applies it also to (56.3), so its squared Hilbert–Schmidt weights must grow at least exponentially. These are residue reconstruction barriers, not a new all-strategy raw lower bound.
+

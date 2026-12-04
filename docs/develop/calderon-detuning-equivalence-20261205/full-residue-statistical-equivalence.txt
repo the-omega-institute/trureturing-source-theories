@@ -1,0 +1,172 @@
+Exponential detuning and deterministic stability of the full ground residue
+
+Fix the actual physical model and the support and Sobolev class in
+proof.txt, with d=n-1 and one fixed ground Dirichlet eigenvalue Lambda.
+Let B:X->L2(D x N) be the full physical ground residue before the
+two-sided kernel is restricted to the mean-zero second-factor
+subspace. Thus B h=psi tensor a_h|_N+a_h|_D tensor psi, with the same
+phi, psi and a_h as in the pinned source. Denote the data space by Yb.
+The actual normalized real product probes and original Gaussian
+noise are retained. A raw experiment is admissible for this theorem
+if all its queried detunings obey exp(-K m^(1/d))<=|t|<t0 with some
+fixed K>0. The choice of K is part of the family of experiments. The
+known model parameters and Sobolev radius and noise are fixed. The
+claimed matching risk upper has its own fixed constant.
+
+For r>=d/2 the following are equivalent:
+
+  (i) B has inverse-logarithmic conditional stability with exponent r
+      on the actual Sobolev truth space, in the sense
+      ||h||_2 <= C ||h||_r
+                 [log(euler+||h||_r/||Bh||_Yb)]^(-r).
+
+  (ii) Some admissible family achieves original raw minimax squared
+       risk O(M^2 m^(-2r/d)), allowing fully predictable random
+       normalized product probes and frequencies.
+
+  (iii) Such a family exists with deterministic real normalized
+        product probes and one common deterministic frequency for
+        each sample size.
+
+For any r>0 condition (i) implies (iii). The converse below uses
+r>=d/2. It concerns the full residue and the full raw experiment, so
+no projection to a one-sided datum is assumed in the necessity
+statement. The original unquantified injectivity of the residue
+does not alone give any of these three assertions.
+
+1. Sufficiency by the full-residue normal operator
+
+The operator B is bounded and injective on X by the pinned proof,
+or by projection to the injective operator C in proof.txt. Use the
+same Sobolev space G and inclusion J, replacing C by B in the
+Tikhonov construction. The spectral argument of proof.txt sections
+4 and 5 is valid with this replacement. In particular (i) implies
+regularization bias O(M L^-r) at alpha=exp(-a L) for any fixed
+a>0. Use one estimator coordinate for each harmonic through degree L.
+
+There are at most two physical product readings per such coordinate.
+Indeed let f0=psi/||psi||_D on D and g0=psi/||psi||_N on N. The range of
+B is contained in the closed subspace
+ S=(f0 tensor L2(N)) plus (f0-perp tensor g0)
+of Yb, where the two displayed real spaces are orthogonal. Here
+f0-perp is its L2(D) orthogonal complement, and in the second term
+the last tensor factor is the line spanned by g0. An adjoint weight
+can be orthogonally projected onto this subspace without changing
+its pairing with Bh and without increasing its norm. Each projected
+weight is the sum of two product kernels f0 tensor v_j and u_j tensor
+g0 with u_j perpendicular to f0. The squared norms of v_j,u_j sum to
+the squared norm of the weight. Ignore any zero term and use the
+remaining terms as separate physical real unit products, with the
+known norms multiplying the recorded values after the query. This
+argument also covers a nonzero component in f0 tensor g0.
+
+At the ground resonance the double pole vanishes for every supported
+mean-zero truth. The pinned physical Laurent bound then holds for
+each raw normalized product with full residue B, without discarding
+the constant output coordinate. Scaling the reading by t/gamma(mu)
+gives Bh plus a remainder uniformly bounded by C|t|||h||_2 and
+per-reading variance O(t^2 sigma^2). After each two-term combination
+each coordinate's squared remainder bias is at most twice the sum
+of the two term bounds, and its variance is the sum of the two
+independent contributions. Thus proof.txt (4.6) and the choice
+alpha=exp(-a L), t=exp(-b L) for fixed b>a/2 continue to apply.
+Set L maximal with 2p_L<=m. Then L is comparable to m^(1/d), so
+the design has deterministic allowed detuning exp(-K m^(1/d))<=t
+for a sufficiently large fixed K and all large m. The risk is
+O(M^2 m^(-2r/d)) with the actual original query cap. This proves
+(i) implies (iii). Condition (iii) is a subclass of (ii).
+
+2. Necessity for r>=d/2, including adaptive raw queries
+
+Assume (ii) and suppose (i) fails. By density, homogeneity and
+continuity one can choose smooth real interior-K supported
+mean-zero h_j with ||h_j||_r=1, such that, writing
+ eta_j=||h_j||_2, delta_j=||B h_j||_Yb,
+one has delta_j->0 and eta_j [log(1/delta_j)]^r->infinity.
+The logarithm can be taken positive on the tail, since ||J||<=1.
+Density here only uses the definition of the original completion G,
+and the strict inequalities witnessing failure survive approximation.
+Injectivity gives delta_j>0. Fix the constant K from (ii). Choose
+integers m_j diverging with
+ L_j=m_j^(1/d) ~ log(1/delta_j)/(2(K+1)),
+for instance by taking floors of the corresponding positive d-th
+powers. Then eta_j L_j^r tends to infinity. For every fixed H>0
+the smooth function
+ g_j=H L_j^-r h_j/eta_j
+has physical Sobolev norm at most M for all sufficiently large j.
+Its L2 norm is exactly H L_j^-r and its full residue norm is at most
+M delta_j. The alternatives 0 and g_j are fixed before the private
+random seed and any adaptively chosen probe.
+
+For any admissible raw strategy at m_j, after fixing an arbitrary
+common history and the seed, the difference of conditional means
+in the two hypotheses is bounded by
+ C [ exp(K L_j) M delta_j + H L_j^-r ].
+Indeed the unit product has unit data norm, the pole contribution
+is at most C |t|^-1 ||B g_j||, and the physical remainder is at most
+C||g_j||_2 by the pinned Laurent operator bound, uniform on the
+fixed isolated punctured interval. The known multiplier is bounded
+on that interval. The conditional variances are exactly sigma^2
+in the two raw laws. The chain rule for the transcript relative
+entropy, including the same independent private seed, therefore
+bounds it by C_sigma m_j times the square of the displayed bracket.
+The pole term decays exponentially in L_j. When r>d/2 the squared
+remainder term times m_j is H^2 L_j^(d-2r), which tends to zero.
+At r=d/2 one uses the uniformly compact genuine Laurent remainder.
+In detail, define
+ R_t=K_(Lambda+t)^reg + (B(Lambda+t)-B(Lambda))/t,
+where B(mu) is the sum of the two actual cross kernels, using the
+regular reduced-resolvent term a_h(mu) and the fixed eigenfunction.
+At t=0 use its derivative as the divided difference. Every
+B(mu) factors through the uniformly compact physical normal trace
+H^2(B)->H^(1/2)(Sigma)->L^2(Sigma), and its derivative and divided
+differences factor through the same trace. They are uniformly
+bounded into H^(1/2) in the boundary variable belonging to the
+regular factor, by differentiating the analytic reduced resolvent
+of pinned §45 and multiplying the other factor by the fixed psi.
+Thus their divided-difference family is collectively compact. For
+the regular-product part use the uniformly analytic control-variable
+rows on a finite cover of the whole K as in pinned §§26,29,45.
+For clarity choose a fixed smooth partition of unity of K subordinate
+to sufficiently small coordinate patches and use the uniform
+degree-k Taylor remainder on each. This gives finite-rank maps
+R_t^(k) approximating the regular part in X->Yb norm by C exp(-ck),
+whose input functionals belong to a common finite span of restricted
+partition functions times monomials, independent of t. Their
+coefficients are uniformly bounded for fixed k. It follows that
+the family sends every bounded weakly null sequence of X to zero
+uniformly in t. The same property holds for the divided-difference
+cross kernels. One way to see it there is that the operator into the
+pre-trace H^2 space is norm continuous in t up to zero by analytic
+resolvents. Each individual composition is compact since the normal
+trace embeds compactly in L^2, so a finite operator-norm cover of the
+compact t interval yields uniform convergence on weakly null inputs.
+The isolated punctured interval in the experiment is a fixed
+sufficiently small interval whose closure has no other spectrum,
+as in the pinned Laurent bound.
+
+Now v_j=h_j/eta_j has unit L^2 norm, while ||B v_j||=delta_j/eta_j
+tends to zero because eta_j L_j^r diverges. Every weak limit of a
+subsequence is zero by injectivity of B, so v_j converges weakly
+to zero. Therefore sup_t ||R_t g_j||=o(H L_j^-r), and the
+regular contribution to the KL tends to zero also at r=d/2.
+The operator K is the kernel before the known physical multiplier;
+bounded gamma keeps the same estimate. No independence of probes
+from their previous readings is used.
+
+The two-point Le Cam bound, or the midpoint testing argument and
+Pinsker applied to these transcript laws, now gives squared minimax
+risk at least (H^2/16) L_j^(-2r) for large j. Choose H so large that
+H^2/16 exceeds the fixed upper risk constant in (ii) including M^2.
+This contradiction proves (i). The argument uses an actual fixed
+frequency floor and the full residue and keeps every original
+measurement convention.
+
+The equivalence therefore identifies a specific deterministic
+analytic theorem needed for an exponential-scale sufficient
+detuning in the high-smoothness class. It makes no claim that this
+logarithmic stability has itself been proved. A proof or
+counterexample for (i), and necessity in the range r<d/2, remain
+open. The lower-bound argument just described uses the full
+residue; it does not imply the analogous necessity for the
+one-sided restriction C.

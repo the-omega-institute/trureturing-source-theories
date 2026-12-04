@@ -1,0 +1,11 @@
+## 58. Full-residue statistical equivalence, including the critical order
+
+Write $\mathcal Y=L^2(D\times N;\mathbb R)$ and retain the entire ground simple residue
+
+$$
+Bh=\psi|_D\otimes a_h|_N+a_h|_D\otimes\psi|_N.
+\tag{58.1}
+$$
+
+Projection to the injective $C$ proves injectivity of $B$. The actual kernel before the known multiplier has $\mathcal K_{\Lambda+t}=B/t+\mathcal R_t$, with uniformly bounded $\mathcal R_t:X\to\mathcal Y$. This follows on the original full caps from §§26–29,35, not just the smaller rectangles of §45. A strategy is exponentially admissible if some finite constant $K_*>0$, fixed uniformly in $m$, histories and parameter-independent private seed, gives $e^{-K_*m^{1/d}}\le|t_i|<t_0$ for every query. Probes and frequencies may be arbitrary predictable real physical unit products in this whole two-sided menu.
+

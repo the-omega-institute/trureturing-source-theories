@@ -1,0 +1,25 @@
+**Proposition 55.1 (Physical Bessel coefficient and inverse-image support).** Set $\nu=(n-2)/2$, $s=l+\nu$, and $U_s(v,\rho)=\sum_{j\ge0}(-v\rho^2/4)^j/[j!(s+1)_j]$. For $l\ge1$,
+
+$$
+a_l=R\int_0^1\rho^{2s+1}\phi(R\rho)
+\frac{U_s(-R^2\kappa,\rho)}{U_s(-R^2\kappa,1)}
+\frac{U_s(R^2\Lambda,\rho)}{U_s(R^2\Lambda,1)}\,d\rho
+=\frac{R^2[-\phi'(R)]}{4s^2}+O(s^{-3})>0.
+\tag{55.3}
+$$
+
+Consequently $a_l\asymp(1+l)^{-2}$ and $\|Ah\|_{H^{q+2}}\asymp\|h\|_{H^q}$ for each fixed real $q$ on whole-sphere mean-zero spaces. The exact continuation variable $a=Ah$ satisfies $A^{-1}a\in J(G)$; it is not $a$ that is required to be supported in $K$.
+
+*Proof.* The physical harmonic boundary kernel contributes $R^{-d}$ and radial volume contributes $R^n$, giving the factor $R$. In positive degree the first radial eigenvalue exceeds $\Lambda$, while $-\kappa<\Lambda$, so both boundary-normalized radial factors and $\phi$ are positive. Their absolutely convergent series give $1+O(s^{-1})$ uniformly on $[0,1]$. Taylor expansion gives $\phi(R\rho)=R[-\phi'(R)](1-\rho)+O((1-\rho)^2)$. The leading integral is $R^2[-\phi'(R)]/[(2s+2)(2s+3)]$, and the errors are $O(s^{-3})$. Positivity handles the finitely many remaining degrees and proves the norm equivalences. These whole-sphere statements do not remove cap restriction or the inverse-image support condition.
+
+The pinned supported sampling and non-evenness proof, including §52 at zero first parameter, makes $C$ injective: $Ch=0$ makes $a_h$ constant on $N$ and on the connected analytic exterior of $K$; subtracting that constant leaves the supported-output argument with positive degrees unchanged. This is qualitative uniqueness only. For every real unit $g\in Y$, the actual unit product $f_0\otimes g$ has raw return $Z_t(g)$ satisfying
+
+$$
+\frac{tZ_t(g)}{\gamma(\Lambda+t)}=\langle Ch,g\rangle+e_t(h,g)
++\frac{t\sigma\xi}{\gamma(\Lambda+t)},\qquad
+|e_t(h,g)|\le C|t|\|h\|_2.
+\tag{55.4}
+$$
+
+The ground double residue vanishes on $X$; the other simple term is killed by $\int_Ng=0$. The uniform physical Laurent bound and nonvanishing known $\gamma$ give (55.4). Raw noise remains $\sigma^2$ before estimator rescaling.
+

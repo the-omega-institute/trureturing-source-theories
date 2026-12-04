@@ -1,0 +1,34 @@
+{
+  "role": "publication author; not independent review",
+  "two_product_checks": [
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "pairing_error": 3.885780586188048e-16,
+      "orthogonal_two_product_norm": true
+    },
+    {
+      "dimensions": [
+        4,
+        5
+      ],
+      "pairing_error": 3.885780586188048e-16,
+      "orthogonal_two_product_norm": true
+    },
+    {
+      "dimensions": [
+        7,
+        6
+      ],
+      "pairing_error": 3.0531133177191805e-16,
+      "orthogonal_two_product_norm": true
+    }
+  ],
+  "radial_linear_integral_exact_cases": 30,
+  "spectral_inverse_weight_bound": true,
+  "endpoint_condition": "d-2r=0; uniform epsilon_j -> 0 is essential",
+  "script_sha256": "3c8e8b2f81afc3090923b16269d223911927ec7fc3196f74f9ffa3650166d10a",
+  "limitations": "Finite checks do not prove analytic trace estimates or inverse-log upper stability."
+}
