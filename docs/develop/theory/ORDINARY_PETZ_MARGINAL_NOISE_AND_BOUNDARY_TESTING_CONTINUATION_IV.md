@@ -2217,3 +2217,143 @@ The separate matrix suppliers are pinned at Theory revision `f68cd97563f178c3f46
 This increment follows [the submitted proof](../petz-reference-centralizer-20261205/proof.txt), [exact reference-change proof](../petz-reference-centralizer-20261205/exact-reference-change.txt) and [bound-transfer argument](../petz-reference-centralizer-20261205/tracial-bounds-transfer.txt). The [independent matrix/support audit](../petz-reference-centralizer-20261205/independent-audit.txt) approves the spectral alternatives and faithful tridiagonal extension; the [independent normalization audit](../petz-reference-centralizer-20261205/normalization-audit.txt) approves the all-source reference equivalence, faithful converse and stronger transfer. These are ordinary mathematical reviews, not Lean verification or a historical-priority certificate. The explicit all-source reference equivalence and its faithful necessity organize the comparison without changing any physical source. No historical novelty or sharpness claim is made. The unrestricted noncentralizer problems $C(2)$ and $C(3)$ remain open here.
 
 ## 追加锚（本行以下为增补区）
+
+## 327. Relative rank-two reference neighborhood and physical domain
+
+This append follows [PR #417](https://github.com/the-omega-institute/trureturing-source-theories/pull/417), pinned at `665187f12554e98713d299f360c17ddc943e8416`. It adds a weighted linear return modulus and a coherence-sensitive loss transfer to §§321–323, without changing earlier claims. Throughout, densities are normalized finite positive matrices, logarithms are natural, and the trace norm is the full trace norm.
+
+Let $Q=\operatorname{Tr}_E\sigma$ have actual rank two, restrict the retained space to $R=\operatorname{supp}Q$, and write $V(T)=I_E\otimes T$. For nonscalar $Q$, let $E_1,E_2$ be its lifted spectral projections and set
+
+$$
+A=\mathcal E_Q(\sigma)=\sum_{i=1}^2E_i\sigma E_i,\qquad H=\sigma-A,\qquad J=E_1-E_2.
+$$
+
+Then $\operatorname{Tr}_E A=Q$ exactly, $[A,V(Q)]=0$, and $A-H=J\sigma J$. Assume, for $0\le\varepsilon<1$,
+
+$$
+(1-\varepsilon)A\le\sigma\le(1+\varepsilon)A.
+$$
+
+In retained block order, write $\sigma=\left(\begin{smallmatrix}A_1&B\\B^*&A_2\end{smallmatrix}\right)$. Positivity puts $B$ between the actual supports of $A_2$ and $A_1$. The relative hypothesis is exactly $\|A_1^{-1/2}BA_2^{-1/2}\|_\infty\le\varepsilon$, using inverses only on these supports: the whitened perturbation has off-diagonal blocks $K,K^*$ and norm $\|K\|_\infty$. It implies the exact common joint support $S=\operatorname{supp}\sigma=\operatorname{supp}A$. This support reduces $E_i,J$ but need not be a product space. Strictness at one is essential.
+
+Keep the original source $\rho$, with $\operatorname{supp}\rho\subseteq S$, and its actual $P=\operatorname{Tr}_E\rho$. Define
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q),\quad
+\Delta_0=D(\rho\Vert A)-D(P\Vert Q),\quad
+W=Q^{-1/2}PQ^{-1/2},
+$$
+
+$$
+Y=\sqrt\sigma V(W)\sqrt\sigma,\qquad Y_0=\sqrt A V(W)\sqrt A.
+$$
+
+These are the physical ordinary Petz returns, not rotated returns or Gibbs comparators. Both losses are finite and nonnegative; no infinity subtraction is used. The source, $P$, and either reference may be singular in the ambient space. Logs of the references are taken on $S$, inverses of $Q$ on $R$. No commutation of $P,Q$ is assumed. If $Q$ is scalar of rank two, use §323 directly and take $\varepsilon=0$; rank one has $Y=\sigma$, $\Delta=D(\rho\Vert\sigma)$ and Pinsker's bound $\|\rho-Y\|_1^2\le2\Delta$.
+
+## 328. Weighted linear ordinary-return stability
+
+**Theorem 328.1 (Floor-free relative Lipschitz return bound).** For the physical data of §327,
+
+$$
+\|Y-Y_0\|_1\le r(\varepsilon):=\frac{2\sqrt2\,\varepsilon}{\sqrt{1-\varepsilon^2}}.
+$$
+
+The constants are independent of environment dimension and all positive eigenvalues, including those of $Q$.
+
+Proof. Work first on $S$, where $A$ is faithful. Set $C=A^{-1/2}HA^{-1/2}$, so $\|C\|_\infty\le\varepsilon$. For $t>0$, put $R_t=A+tI$, $B_t=A^{1/2}R_t^{-1/2}$ and $L_t=R_t^{-1/2}HR_t^{-1/2}=B_tCB_t$. Since $0\le B_t^2\le I$,
+
+$$
+0\le L_t^2\le B_t C^2B_t\le\varepsilon^2 B_t^2;
+\qquad B_t C^2B_t-L_t^2=B_tC(I-B_t^2)CB_t\ge0.
+$$
+
+Averaging the two resolvents uses functional calculus of the single self-adjoint $L_t$, not commutation with $A$. Their defect from $R_t^{-1}$ is
+
+$$
+\begin{aligned}
+0&\le\tfrac12\big((A+H+tI)^{-1}+(A-H+tI)^{-1}\big)-R_t^{-1}\\
+&=R_t^{-1/2}L_t^2(I-L_t^2)^{-1}R_t^{-1/2}
+\le\frac{\varepsilon^2}{1-\varepsilon^2}A(A+tI)^{-2}.
+\end{aligned}
+$$
+
+The difference form of the square-root integral and
+$\pi^{-1}\int_0^\infty t^{1/2}a(a+t)^{-2}\,dt=\sqrt a/2$ give, with $X=\sqrt\sigma$, $X_0=\sqrt A$ and $X_{\rm av}=(\sqrt{A+H}+\sqrt{A-H})/2=\mathcal E_Q(X)$,
+
+$$
+0\le X_0-X_{\rm av}\le\frac{\varepsilon^2}{2(1-\varepsilon^2)}X_0.
+$$
+
+The scalar integral supplies integrable domination in finite dimension; extend the roots by zero on the common kernel. Put $M=X-X_0$. The actual equal block traces $\operatorname{Tr}E_i\sigma=\operatorname{Tr}E_i A=q_i$ and $[E_i,X_0]=0$ give
+
+$$
+\operatorname{Tr}E_iM^2=2\operatorname{Tr}E_iX_0(X_0-X_{\rm av})
+\le\frac{\varepsilon^2}{1-\varepsilon^2}q_i.
+$$
+
+The trace order step pairs the root defect with positive $E_iX_0$; it does not square an operator inequality. For $D=M V(Q^{-1/2})$ and $T=\operatorname{Tr}_E(D^*D)$, one therefore has
+
+$$
+T\ge0,\qquad \operatorname{Tr}T=\sum_iq_i^{-1}\operatorname{Tr}E_iM^2
+\le\frac{2\varepsilon^2}{1-\varepsilon^2},\qquad
+\|M V(\sqrt W)\|_{\rm HS}^2=\operatorname{Tr}PT\le\operatorname{Tr}T.
+$$
+
+The weighted identity follows by cyclicity and the partial-trace bimodule identity; it remains exact when $[P,Q]\ne0$. In particular it uses no false factorization of $\sqrt W$. The amplitudes $F=XV(\sqrt W)$ and $G=X_0V(\sqrt W)$ have unit Hilbert–Schmidt norm because both actual reference marginals are $Q$. Their left Gram matrices are $Y,Y_0$. Factor $FF^*-GG^*=(F-G)F^*+G(F-G)^*$ and apply Schatten Cauchy–Schwarz to obtain $\|Y-Y_0\|_1\le2\|F-G\|_{\rm HS}\le r(\varepsilon)$.
+
+## 329. Coherence-sensitive loss and finite transfer
+
+**Theorem 329.1 (Actual-marginal coherence budget).** In §327 let $\rho_d=\mathcal E_Q(\rho)$, $P_d=\operatorname{Tr}_E\rho_d$ be the retained pinching of $P$, $C_P=D(P\Vert P_d)$, and $\theta=-\log(1-\varepsilon)$. Then
+
+$$
+\Delta_0\le a:=\Delta+\min\left\{\log(1+\varepsilon),\ \theta^2+\theta\sqrt{\theta^2+2(\Delta+C_P)}\right\}.
+$$
+
+Consequently, using the independently certified same-source transfer of Theorem 323.2,
+
+$$
+\|\rho-Y\|_1\le\sqrt{\frac{97}{20}a}+r(\varepsilon),\qquad
+\|\rho-Y\|_1\le2\sqrt{\frac9{10}a}+2a+r(\varepsilon).
+$$
+
+Proof. On $S$, $L=\log\sigma-\log A$ obeys $\|L\|_\infty\le\theta$ by log monotonicity. Log concavity under the physical $J$ conjugation gives $\mathcal E_Q(L)\le0$. Thus $\operatorname{Tr}\rho_d L\le0$ and Pinsker gives
+
+$$
+\Delta_0-\Delta=\operatorname{Tr}\rho L
+\le\theta\|\rho-\rho_d\|_1
+\le\theta\sqrt{2D(\rho\Vert\rho_d)}.
+$$
+
+Pinching dominates the original positive state divided by two, so the coherence entropies are finite. Supported logarithms of $\rho_d,P_d$ are block diagonal; $\rho,P$ have no mass on their kernels. Expanding entropies therefore gives the exact identity
+
+$$
+\Delta_0=\big[D(\rho_d\Vert A)-D(P_d\Vert Q)\big]+D(\rho\Vert\rho_d)-C_P.
+$$
+
+The bracket is nonnegative by partial-trace data processing, hence $D(\rho\Vert\rho_d)\le\Delta_0+C_P$. Set $x=\Delta_0+C_P$, $d=\Delta+C_P$. From $x-d\le\theta\sqrt{2x}$ one obtains $\sqrt{2x}\le\theta+\sqrt{\theta^2+2d}$ and the second entry of the minimum. The first follows independently from $\sigma\le(1+\varepsilon)A$ and log monotonicity. This compares the two true losses of the unchanged source; dephasing is only an auxiliary identity. Theorem 323.2 applies to $A$ on its exact joint support and preserves arbitrary noncommuting $P,Q$. Its two increasing right sides and Theorem 328.1 prove the finite bounds. The tracial supplier and its independent certificate remain those credited in §§321–323; they are not reproved here.
+
+## 330. Low-loss exclusions and the remaining boundary
+
+**Corollary 330.1 (Relative distance required by a near-six score).** For any sequence in §327 with $0<\Delta_n\to0$ and $\limsup\varepsilon_n/\Delta_n\le s<\infty$,
+
+$$
+\limsup\frac{\|\rho_n-Y_n\|_1^2}{\Delta_n}\le\frac{18}{5}(1+s).
+$$
+
+In particular, if the scores have lower limit at least six, then $\liminf\varepsilon_n/\Delta_n\ge2/3$.
+
+Proof. Use $a\le\Delta+\log(1+\varepsilon)$. At bounded $\varepsilon/\Delta$, $\limsup a/\Delta\le1+s$, $2a=o(\sqrt\Delta)$ and $r(\varepsilon)=O(\varepsilon)=o(\sqrt\Delta)$. Divide the second finite bound by $\sqrt\Delta$. If the asserted lower limit of relative distances were below $2/3$, take a subsequence attaining that finite lower limit; the score upper bound would be strictly below six. Equality at $2/3$ is not excluded or asserted attainable. The hypothesis concerns relative-class sequences, not all references.
+
+**Corollary 330.2 (Coherence-sensitive low-loss gap).** For any sequence in §327 with $0<\Delta_n\to0$,
+
+$$
+\varepsilon_n^2=o(\Delta_n),\quad \varepsilon_n\sqrt{C_{P_n}}=o(\Delta_n)
+\quad\Longrightarrow\quad
+\limsup\frac{\|\rho_n-Y_n\|_1^2}{\Delta_n}\le\frac{18}{5}.
+$$
+
+Proof. Here $\theta=O(\varepsilon)$, and the quadratic correction in Theorem 329.1 is $O(\varepsilon^2+\varepsilon\sqrt\Delta+\varepsilon\sqrt{C_P})=o(\Delta)$. Thus $\Delta_0\le\Delta+o(\Delta)$ and $r(\varepsilon)=o(\sqrt\Delta)$; apply the same finite bound. If $[P,Q]=0$, then $C_P=0$ and the condition reduces to $\varepsilon=o(\sqrt\Delta)$. The general statement allows true noncommutation. Dimensions, spectra and supports may vary along the sequence, with no dimension bound or eigenvalue floor.
+
+The new proofs are repository-derived relative-reference estimates, with no historical novelty, sharpness or formal-verification claim. The [relative-domain argument](../petz-relative-stability-20261205/relative-centralizer-stability.txt), [linear-root argument](../petz-relative-stability-20261205/quadratic-root-stability.txt) and [coherence argument](../petz-relative-stability-20261205/coherence-sensitive-loss.txt) are preserved with their respective [support audit](../petz-relative-stability-20261205/stability-audit.txt), [quadratic audit](../petz-relative-stability-20261205/quadratic-audit.txt) and [coherence audit](../petz-relative-stability-20261205/coherence-audit.txt), plus an exact-byte hash manifest. The earlier square-root modulus is superseded for these conclusions by the linear estimate; no extra weaker estimate is needed. The scalar supplier remains pinned in PR #417 and §323, including its original attribution and independently certified singular extension. These are mathematical reviews, not Lean acceptance. The present bounds are local to the strict relative neighborhood; they do not settle the remaining unrestricted $C(2)$, which stays open.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,105 @@
+Independent stability audit — 2026-12-05
+
+VERDICT: PASS for the finite-dimensional, ordinary Petz, actual-source statement. The finite inequalities and the stated low-loss exclusion are correct. No commutation of P and Q, spectral floor, or environment-dimension bound is needed. The endpoint threshold is a necessary lower bound, not an attained or optimal stability constant. Precise domain and sequence qualifications are given below.
+
+Reviewed target ../relative-centralizer-stability.txt:
+ SHA-256 324e5460cacac8132e336d3d6da5d2335c46d26875c0fbb8932b26535aa9fa22.
+Also checked ../exact-reference-change.txt and ../tracial-bounds-transfer.txt locally, and read the original tracial proof, exact verifier, and independent-review.json in ../../petz-rank-two-interior-stationarity-20261122/tracial-output-finite-sharp/.
+
+1. Physical marginal, pinching, and relative support
+
+Use normalized positive joint densities, the full trace norm, and natural logarithms. “Finite loss” means the usual finite-relative-entropy domain supp rho subset supp sigma; it does not permit infinity minus infinity. Positivity puts sigma on E tensor supp Q, and the source support condition puts rho there too. Restricting to this retained corner preserves the source, its actual marginal P, and the partial trace. Q is invertible on this corner.
+
+For nonscalar rank-two Q, let E_i=I_E tensor |i><i| in its eigenbasis and sigma_0=sum_i E_i sigma E_i. This is positive, normalized, and commutes with V(Q). Partial trace gives exactly Tr_E sigma_0=Q: pinching removes only the off-diagonal retained entries, already zero in the spectral representation of Q. In particular Tr E_i sigma=Tr E_i sigma_0=q_i. The source is not pinched, filtered, or replaced; its true P is unchanged and may fail to commute with Q.
+
+Write the joint reference in retained block order as [[A,B],[B*,C]]. Positivity implies B=pi_A B pi_C, where pi_A and pi_C project onto the actual supports of A and C. On S=supp A direct-sum supp C define K=A^(-1/2) B C^(-1/2), with supported inverses. Congruence by diag(A^(-1/2),C^(-1/2)) sends sigma_0 to I_S and sigma-sigma_0 to H=[[0,K],[K*,0]]. The two relative inequalities are exactly -e I_S<=H<=e I_S. Since H^2=diag(KK*,K*K), ||H||=||K||. Empty block supports cause no problem. Thus the claimed equivalence is exact, including singular blocks. Positivity alone gives ||K||<=1; strict ||K||<1 is an additional hypothesis.
+
+If 0<=e<1, the two-sided inequalities imply ker sigma=ker sigma_0 and hence identical joint support S. This S reduces the E_i and V(Q), although it need not be a tensor-product subspace. Every admissible rho is supported in S and is therefore admissible for sigma_0. The strict hypothesis matters: support equality can fail at e=1.
+
+2. Loss comparison with singular references
+
+On S, both references are strictly positive matrices. From sigma<=(1+e)sigma_0, operator monotonicity of log gives
+ log sigma<=log sigma_0+log(1+e) I_S.
+Taking the rho expectation gives
+ Delta_0-Delta=Tr rho(log sigma-log sigma_0)<=log(1+e).
+Both output terms are the identical D(P||Q); no marginal commutation is used. Singular rho or P is harmless. No logarithm on the kernel of either reference is taken. The lower relative inequality is needed for support equality and the root estimate, but not for this direction of the entropy comparison. Data processing also gives Delta,Delta_0>=0.
+
+3. Root estimate and the noncommuting weighted identity
+
+Put X=sqrt sigma, X_0=sqrt sigma_0, A=X-X_0, and c=1-sqrt(1-e). Square-root monotonicity gives X>=sqrt(1-e)X_0, also as matrices on the full retained working space with zeros on the common kernel. Since E_i commutes with X_0, E_i X_0 is positive. Therefore
+ Tr E_i X_0 X >= sqrt(1-e) Tr E_i X_0^2
+                     = sqrt(1-e) q_i.
+This trace is real: it is the trace of a product of two positive matrices. Cyclicity and [E_i,X_0]=0 show that the two cross terms in Tr E_i A^2 coincide. Consequently
+ Tr E_i A^2=2q_i-2 Tr E_i X_0 X<=2q_i c.
+No commutation of X and X_0 has been assumed.
+
+Define D=A V(Q^(-1/2)), H=Tr_E A^2, and M=Tr_E D*D. Then
+ M=Q^(-1/2) H Q^(-1/2)>=0,
+ Tr M=sum_i q_i^(-1) Tr E_i A^2<=4c.
+For K=Q^(-1/2)P Q^(-1/2), the exact identity is
+ ||A V(sqrt K)||_HS^2
+   =Tr V(sqrt K) A^2 V(sqrt K)
+   =Tr K H
+   =Tr P Q^(-1/2)H Q^(-1/2)
+   =Tr P M<=Tr M<=4c.
+The final inequality uses 0<=P<=I and M>=0. This proves exactly the target's weighted identity, including noncommuting P,Q. It does not require sqrt K=Q^(-1/2)sqrt P, an identity that would generally be false. P need not be invertible.
+
+Let L=X V(sqrt K) and L_0=X_0 V(sqrt K). Their squared Hilbert–Schmidt norms are both Tr KQ=Tr P=1, by the actual reference marginals. Their left Gram matrices are the ordinary Petz returns Y=LL* and Y_0=L_0L_0*. Factoring
+ Y-Y_0=(L-L_0)L*+L_0(L-L_0)*
+and using Schatten Holder gives
+ ||Y-Y_0||_1<=2||L-L_0||_HS<=4 sqrt c.
+The factor 4 and the absence of q_min and environment dimension are correct.
+
+4. Exact reference change and the audited tracial supplier
+
+For the block-diagonal sigma_0, set d=rank Q and
+ tau=V(Q^(-1/2)) sigma_0 V(Q^(-1/2))/d.
+Then Tr_E tau=I/d, Tr tau=1, and supp tau=supp sigma_0, since the invertible multiplier commutes with sigma_0. Direct functional calculus gives
+ sqrt tau=sqrt sigma_0 V(Q^(-1/2))/sqrt d.
+Substitution in the ordinary Petz formula with scalar reference output gives exactly Y_tau(P)=Y_0(P), with no reordering of P through Q. On S,
+ log tau=log sigma_0-V(log Q)-log d,
+so the change in D(rho||reference) is Tr P log Q+log d, exactly the same change as in the output relative entropy. Thus Delta_tau=Delta_0 for the unchanged source and channel, also for singular supported data. This is an exact reference replacement, not an approximation or a change of source.
+
+The faithful converse in ../exact-reference-change.txt is also valid with its stated universal quantifier. Equality of losses for every rho forces log tau-log sigma+V(log Q)+log d=0. Normalization then saturates Golden–Thompson for log sigma and -V(log Q), forcing their commutation. This converse is not needed for the stability estimate and does not assert a singular or single-source converse. The auxiliary Gibbs-comparator assertion uses compressed/supported logarithms or faithful limits at singular endpoints; the loss and return identities above need no such auxiliary construction.
+
+The original tracial supplier proves, for every finite CPTP map with actual reference output I_2/2 on its exact support and every supported source,
+ ||rho-Y_0||_1^2<=(97/20)Delta_0,
+ ||rho-Y_0||_1<=2 sqrt((9/10)Delta_0)+2Delta_0.
+Its proof locally verifies output dephasing, physical POVM dilation, the finite entropy Gram, the scalar dual estimate, and the two bias regimes. The estimate U^2<=(9/10)Delta_0, together with w^2<=2Delta_0 and error<=2U+w^2, gives the second inequality. The bias split gives 97/20. Its common faithful mixture after dilation preserves the actual tracial output and covers singular supported references and sources. These hypotheses fit tau and the unchanged partial trace exactly.
+
+The current proof and verifier hashes are respectively
+ 2c8c762c5e66eab89a403061a83024fe63175fb9ec07d6269647ea2918453746,
+ e3628b0bc7862d56f09d327d0551ea95d77545a51ae53541675345f08a0d3251.
+They match the hashes in the prior approving independent-review.json. The verifier was inspected and rerun using python3 -I -B verify.py. It exited 0 and printed “Verified finite loss and score, asymptotic witness, and upper-bound scalars.” This rational replay checks the finite witness and scalar certificates; the physical identities and support arguments were checked mathematically rather than inferred from a script's success.
+
+For retained rank one, the exact output is the unique scalar state and Y=sigma. Hence Delta=D(rho||sigma) and Pinsker gives error^2<=2Delta, stronger than either reused bound. This supplies the trivial rank-one case implicit in the target's “rank at most two.” For scalar rank-two Q, use the tracial theorem directly and set e=0; there is no need to choose spectral rank-one projections.
+
+5. Triangle transfer and limits
+
+Put a=Delta+log(1+e)>=Delta_0. Both tracial right sides are increasing for nonnegative arguments. The trace-norm triangle inequality therefore gives exactly the two displayed target bounds, including their additive 4 sqrt c term.
+
+For a sequence with 0<Delta_n->0 and limsup e_n/Delta_n<=s<infinity, necessarily e_n->0. Uniformly along this sequence,
+ limsup a_n/Delta_n<=1+s,
+ c_n=e_n/(1+sqrt(1-e_n)),
+ limsup 16c_n/Delta_n<=8s,
+ a_n/sqrt(Delta_n)->0.
+Dividing the second finite bound by sqrt Delta_n thus yields
+ limsup ||rho_n-Y_n||_1^2/Delta_n
+   <= f(s)=[sqrt((18/5)(1+s))+sqrt(8s)]^2.
+This handles varying dimensions, vanishing eigenvalues, singular states, and varying references; it is not merely pointwise continuity for fixed data. The case s=0 follows from the same rationalized formula for c_n.
+
+At s=1/32,
+ f(s)=[sqrt(297/80)+1/2]^2
+     =317/80+sqrt(297/80)<6,
+because (163/80)^2-297/80=2809/6400>0. The numerical value is about 5.889284887. The strict gap is genuine.
+
+The correct inference for a low-loss sequence whose scores converge to L>=6 (or have liminf scores>=6) uses a further subsequence: if t=liminf e_n/Delta_n is finite, select a subsequence on which these ratios converge to t. The score condition persists there, so 6<=f(t). Since f is continuous and strictly increasing, necessarily
+ t>=s_*=(534-60 sqrt(78))/121 approximately 0.03383758694
+          >1/32.
+This is the unique nonnegative solution of sqrt((18/5)(1+s))+sqrt(8s)=sqrt 6. Squaring to obtain the displayed radical respects the required sign; the other algebraic root is extraneous. The argument gives t>=s_*, not t>s_*. It does give the target's strict t>1/32. The threshold is the sharp logical consequence of this particular upper envelope, not a proof of attainable or optimal constants.
+
+One must apply this inference to the score-convergent subsequence itself. A sequence with only limsup score>=6 could alternate low and high scores; the proof does not constrain its entire liminf e/Delta. The target's “in the sense that any subsequence of scores tending to at least six” correctly imposes the needed qualification. The assumed low-loss limit remains necessary here.
+
+Outside the strict relative class the displayed finite theorem asserts no estimate. If a single parameter is wanted on all nonscalar rank-two references, the minimal whitening norm lies in [0,1] by positivity; norm 1 is outside this theorem and has ratio 1/Delta->infinity in the low-loss regime. For any choice of valid relative comparison parameter, the stated exclusion holds. The proof does not claim a lower bound on an unweighted commutator, solve the unrestricted coefficient problem, or show any matching extremizer.
+
+Execution/cleanup: only this requested private audit.txt was written. No external writes, Lean, extra workers, Git operations or mutations, downloads, temporary trees, or generated certificate files were used. The Python certificate ran with bytecode writing disabled. No temporary artifacts require cleanup.

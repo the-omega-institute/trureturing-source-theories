@@ -1,0 +1,49 @@
+**Theorem 328.1 (Floor-free relative Lipschitz return bound).** For the physical data of §327,
+
+$$
+\|Y-Y_0\|_1\le r(\varepsilon):=\frac{2\sqrt2\,\varepsilon}{\sqrt{1-\varepsilon^2}}.
+$$
+
+The constants are independent of environment dimension and all positive eigenvalues, including those of $Q$.
+
+Proof. Work first on $S$, where $A$ is faithful. Set $C=A^{-1/2}HA^{-1/2}$, so $\|C\|_\infty\le\varepsilon$. For $t>0$, put $R_t=A+tI$, $B_t=A^{1/2}R_t^{-1/2}$ and $L_t=R_t^{-1/2}HR_t^{-1/2}=B_tCB_t$. Since $0\le B_t^2\le I$,
+
+$$
+0\le L_t^2\le B_t C^2B_t\le\varepsilon^2 B_t^2;
+\qquad B_t C^2B_t-L_t^2=B_tC(I-B_t^2)CB_t\ge0.
+$$
+
+Averaging the two resolvents uses functional calculus of the single self-adjoint $L_t$, not commutation with $A$. Their defect from $R_t^{-1}$ is
+
+$$
+\begin{aligned}
+0&\le\tfrac12\big((A+H+tI)^{-1}+(A-H+tI)^{-1}\big)-R_t^{-1}\\
+&=R_t^{-1/2}L_t^2(I-L_t^2)^{-1}R_t^{-1/2}
+\le\frac{\varepsilon^2}{1-\varepsilon^2}A(A+tI)^{-2}.
+\end{aligned}
+$$
+
+The difference form of the square-root integral and
+$\pi^{-1}\int_0^\infty t^{1/2}a(a+t)^{-2}\,dt=\sqrt a/2$ give, with $X=\sqrt\sigma$, $X_0=\sqrt A$ and $X_{\rm av}=(\sqrt{A+H}+\sqrt{A-H})/2=\mathcal E_Q(X)$,
+
+$$
+0\le X_0-X_{\rm av}\le\frac{\varepsilon^2}{2(1-\varepsilon^2)}X_0.
+$$
+
+The scalar integral supplies integrable domination in finite dimension; extend the roots by zero on the common kernel. Put $M=X-X_0$. The actual equal block traces $\operatorname{Tr}E_i\sigma=\operatorname{Tr}E_i A=q_i$ and $[E_i,X_0]=0$ give
+
+$$
+\operatorname{Tr}E_iM^2=2\operatorname{Tr}E_iX_0(X_0-X_{\rm av})
+\le\frac{\varepsilon^2}{1-\varepsilon^2}q_i.
+$$
+
+The trace order step pairs the root defect with positive $E_iX_0$; it does not square an operator inequality. For $D=M V(Q^{-1/2})$ and $T=\operatorname{Tr}_E(D^*D)$, one therefore has
+
+$$
+T\ge0,\qquad \operatorname{Tr}T=\sum_iq_i^{-1}\operatorname{Tr}E_iM^2
+\le\frac{2\varepsilon^2}{1-\varepsilon^2},\qquad
+\|M V(\sqrt W)\|_{\rm HS}^2=\operatorname{Tr}PT\le\operatorname{Tr}T.
+$$
+
+The weighted identity follows by cyclicity and the partial-trace bimodule identity; it remains exact when $[P,Q]\ne0$. In particular it uses no false factorization of $\sqrt W$. The amplitudes $F=XV(\sqrt W)$ and $G=X_0V(\sqrt W)$ have unit Hilbert–Schmidt norm because both actual reference marginals are $Q$. Their left Gram matrices are $Y,Y_0$. Factor $FF^*-GG^*=(F-G)F^*+G(F-G)^*$ and apply Schatten Cauchy–Schwarz to obtain $\|Y-Y_0\|_1\le2\|F-G\|_{\rm HS}\le r(\varepsilon)$.
+

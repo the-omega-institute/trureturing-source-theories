@@ -1,0 +1,103 @@
+VERDICT: APPROVE, within the finite-dimensional physical relative two-block setting stated at the start of quadratic-root-stability.txt. The quadratic root defect, linear return estimate, transferred bounds, and threshold 2/3 are correct. No commutation of P and Q, or of the perturbation with the diagonal reference, is needed. The final sequence assertion inherits the relative-class hypothesis; it does not assign a finite e<1 to arbitrary references outside that class.
+
+Read: ../quadratic-root-stability.txt, ../relative-centralizer-stability.txt, ../proof.txt, ../exact-reference-change.txt, and ../tracial-bounds-transfer.txt. Also read the staged antecedent tracial-proof.txt, its independent-review.json, and verify.py in ../publication/temporary-stage/. Ran python3 -I -B ../publication/temporary-stage/verify.py successfully: "Verified finite loss and score, asymptotic witness, and upper-bound scalars." This is a scalar-certificate replay, not a formal proof check. The reference-change and new stability steps below were checked directly.
+
+1. Actual pinching, whitening, and supports
+
+On E tensor supp(Q), with nonscalar rank-two Q, write the reference in its two retained spectral blocks. A is the actual pinching, H is off diagonal, and J=E_1-E_2 is a self-adjoint unitary. Consequently JAJ=A, JHJ=-H, and A-H=J sigma J. Functional calculus gives sqrt(A-H)=J sqrt(sigma) J, so X_av is exactly the pinching of X=sqrt(sigma).
+
+For a positive block matrix, its off-diagonal block annihilates the kernel of the opposite diagonal block and has range in the support of its own diagonal block. Thus H is supported on S=supp(A), and whitening on S is legitimate even when either diagonal block is singular. Here C=A^(-1/2) H A^(-1/2) is self-adjoint and has the form [[0,K],[K*,0]], so ||C||=||K||. The relative inequalities are equivalent to -eI<=C<=eI. Since e<1, sigma=A^(1/2)(I+C)A^(1/2) has exactly support S, as does A-H. The support S is preserved by E_i and J. All inverse operations in the resolvent proof can therefore be performed on S. On its orthogonal complement all three roots vanish.
+
+Finite loss ensures rho is supported on sigma, hence on S; the same source has finite relative entropy with respect to A. Retained Q is positive on its actual retained support. None of these restrictions require a uniform positive spectral floor. Scalar Q requires no perturbative argument: sigma already centralizes V(Q), and the tracial bound applies directly (rank-one output is also covered by the elementary constant-channel/Pinsker case).
+
+2. Noncommutative square bound and resolvent averaging
+
+Put R=A+tI on S. Since B=A^(1/2)R^(-1/2) is a positive function of A, 0<=B^2<=I, and L=R^(-1/2)HR^(-1/2)=BCB is self-adjoint with ||L||<=e. Crucially,
+
+ B C^2 B-L^2 = B C(I-B^2)C B >= 0,
+
+because C(I-B^2)C is a positive congruence. Also B C^2 B<=e^2 B^2 because C^2<=e^2 I. Thus 0<=L^2<=e^2 B^2 holds with no commutation between C and B. This is not an invalid attempt to square a Loewner inequality.
+
+The two resolvents are R^(-1/2)(I+/-L)^(-1)R^(-1/2). Averaging their middle factors uses only functional calculus of the single self-adjoint L:
+
+ ((I+L)^(-1)+(I-L)^(-1))/2-I
+   =(I-L^2)^(-1)-I=L^2(I-L^2)^(-1).
+
+For spectral values 0<=u<=e^2, u/(1-u)<=u/(1-e^2). Therefore the middle defect is positive and at most L^2/(1-e^2), hence at most e^2 B^2/(1-e^2). Congruence by R^(-1/2) gives exactly e^2 A(A+tI)^(-2)/(1-e^2). No resolvents of different noncommuting matrices were multiplied as if commuting.
+
+3. Root integral and scalar constant
+
+Using S(S+tI)^(-1)=I-t(S+tI)^(-1), the difference sqrt(A)-X_av equals pi^(-1) times the integral of t^(1/2) times the positive averaged resolvent defect. The sign and the power of t in the text are correct. For a>0, substitution t=av gives
+
+ pi^(-1) integral_0^infinity t^(1/2)a/(a+t)^2 dt
+   =sqrt(a)/pi integral_0^infinity v^(1/2)/(1+v)^2 dv
+   =sqrt(a)/2.
+
+The final scalar integral is Beta(3/2,1/2)=pi/2; it also follows by v=u^2 and the elementary integral of 2u^2/(1+u^2)^2. At a=0 the integrand and result are zero. For a>0 it is O(t^(1/2)) near zero and O(t^(-3/2)) at infinity. In finite dimension this yields integrable operator-norm domination on S and justifies integrating the order bounds. Thus, with c=e^2/[2(1-e^2)],
+
+ 0<=X0-X_av<=c X0.
+
+The extension by zero to the common kernel is valid.
+
+4. Exact physical block trace
+
+Let M=X-X0. Actual partial traces give Tr E_i X^2=Tr E_i X0^2=q_i. Since E_i commutes with X0, cyclicity makes the two cross traces equal. Pinching leaves the trace against the block-diagonal E_i X0 unchanged. Hence
+
+ Tr E_i M^2
+   =2q_i-2 Tr E_i X0 X
+   =2 Tr E_i X0(X0-X_av).
+
+These are exact identities, not bounds obtained by commuting X through E_i. The cross trace is real. Since E_i X0 is positive, tracing the root-defect order inequality against it gives
+
+ 0<=Tr E_i M^2<=2c Tr E_i X0^2
+   =[e^2/(1-e^2)]q_i.
+
+One need not assert that the product of the positive factors is positive as an operator; positivity of its trace suffices.
+
+5. Physical weighted amplitude and ordinary Petz return
+
+Write V(T)=I_E tensor T, K=Q^(-1/2)P Q^(-1/2), D=M V(Q^(-1/2)), and T=Tr_E(D*D). Then T>=0 and
+
+ Tr T=sum_i q_i^(-1) Tr E_i M^2<=2e^2/(1-e^2).
+
+The weighting identity used in the initial stability proof is exactly
+
+ ||M V(sqrt(K))||_HS^2
+   =Tr M^2 V(K)
+   =Tr P Q^(-1/2)(Tr_E M^2)Q^(-1/2)
+   =Tr P T<=Tr T,
+
+where the last step uses 0<=P<=I. It uses cyclicity and the partial-trace bimodule identity, with no interchange of noncommuting P and Q. In particular this is the genuine physical weighting, rather than an unweighted estimate with an implicit q_min.
+
+For U=X V(sqrt(K)) and U0=X0 V(sqrt(K)), their left Gram matrices are the ordinary candidates Y=UU* and Y0=U0U0*. Actual marginal equality yields ||U||_HS^2=Tr QK=Tr P=1, and the same for U0. The factorization
+
+ UU*-U0U0*=(U-U0)U*+U0(U-U0)*
+
+and Schatten Cauchy-Schwarz give ||Y-Y0||_1<=2||U-U0||_HS, proving 2sqrt(2)e/sqrt(1-e^2). Singular P and K cause no issue. The initial, weaker square-root-modulus estimate follows by the same identities and X>=sqrt(1-e)X0; its use as a dependency is valid.
+
+6. Loss comparison and exact reference transfer
+
+Operator monotonicity gives log sigma<=log A+log(1+e)I on S. Therefore Delta0-Delta=Tr rho(log sigma-log A)<=log(1+e), with the sign stated in the text.
+
+A centralizes V(Q). For retained rank d=2, the flattened reference tau=V(Q^(-1/2))A V(Q^(-1/2))/d is positive, normalized, and has marginal I/d. Its support equals S because the invertible retained weight commutes with A. Its square root is sqrt(A)V(Q^(-1/2))/sqrt(d), proving equality of the ordinary returns even when [P,Q]!=0. On S,
+
+ log tau=log A-V(log Q)-log(d)I.
+
+The input and output entropy changes both equal Tr P log Q+log d, so they cancel exactly. The same physical rho and partial trace remain in force. Thus the cited arbitrary-supported-source tracial theorem transfers to A without loss or a support approximation gap. The separate matrix suppliers in the initial proof are not needed for these stronger transferred estimates.
+
+Explicitly, putting a=Delta+log(1+e) and r(e)=2sqrt(2)e/sqrt(1-e^2), the verified bounds are
+
+ ||rho-Y||_1<=sqrt((97/20)a)+r(e),
+ ||rho-Y||_1<=2sqrt((9/10)a)+2a+r(e).
+
+7. Low-loss transfer and threshold 2/3
+
+If Delta_n>0 tends to zero and limsup e_n/Delta_n<=s<infinity, then e_n=O(Delta_n), a_n/Delta_n has limsup at most 1+s, and a_n=O(Delta_n). Thus 2a_n/sqrt(Delta_n)->0 and r(e_n)/sqrt(Delta_n)->0. Dividing the second bound by sqrt(Delta_n) and squaring yields exactly
+
+ limsup ||rho_n-Y_n||_1^2/Delta_n<=(18/5)(1+s).
+
+If scores converge to L>=6 and liminf e_n/Delta_n=l<2/3, choose a subsequence on which e_n/Delta_n->l. The same estimate gives L<=(18/5)(1+l)<6, a contradiction. This also works for scores with liminf at least six. Solving (18/5)(1+l)>=6 gives l>=2/3. Equality is not ruled out, and the argument does not establish sharpness or existence at that endpoint.
+
+Scope clarification: e must be a valid relative perturbation bound for each term under consideration. Outside the strict relative class no such finite e<1 is supplied; one can state the exclusion for relative-class subsequences or explicitly extend the relative parameter outside that class. This is already consistent with the opening hypothesis and the closing limitation of the proof, rather than a failure of the threshold argument.
+
+Only audit.txt was written. No Git writes, Lean runs, additional workers, external writes, or worktrees were used.

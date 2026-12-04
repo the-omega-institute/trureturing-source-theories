@@ -1,0 +1,24 @@
+The reference perturbation loss bound also depends on the actual retained coherence
+
+Keep the ranks, supports, physical states and relative perturbation e of relative-centralizer-stability.txt. Let E_Q be the pinching on the joint space by the two lifted retained eigenprojections, and let e_Q be the corresponding pinching on the retained space. Set rho_d=E_Q rho, P_d=e_Q P, C_P=D(P||P_d), and theta=-log(1-e). The dephased source has its actual marginal P_d; no replacement of the original source is used in the score. Finite support relative entropy implies D(rho||rho_d) is finite, as positive pinching dominates rho divided by the number of blocks.
+
+On the common support of sigma and sigma_0, log operator monotonicity gives ||log sigma-log sigma_0||_infty<=theta. Operator concavity of log under the average of I and E_1-E_2 conjugations gives
+ E_Q(log sigma-log sigma_0)<=0.
+The support reduces both projections, so this use of log is on faithful matrices on that support, even when the original states are singular in the full product space. The trace pairing with the block diagonal positive rho_d is therefore nonpositive. Hence
+ Delta_0-Delta = Tr rho(log sigma-log sigma_0)
+              <= theta ||rho-rho_d||_1
+              <= theta sqrt(2 D(rho||rho_d)).
+The first inequality applies to every actual P, including a coherent retained marginal.
+
+The entropy identity for orthogonal pinching gives
+ Delta_0 =
+ D(rho_d||sigma_0)-D(P_d||Q) + D(rho||rho_d)-C_P .
+To prove it, expand the two pairs of entropies and use that log sigma_0, log rho_d, log Q and log P_d are block diagonal on their supporting spaces. The supporting spaces reduce the relevant projections, the original positive matrices give zero trace on the complementary kernels, and the identity follows also by a finite-dimensional continuity argument. The first pair of terms on the right is nonnegative by partial-trace monotonicity. Thus D(rho||rho_d)<=Delta_0+C_P.
+
+Solving the resulting quadratic inequality for sqrt(2(Delta_0+C_P)) gives
+ Delta_0 <= Delta + min{log(1+e), theta^2+theta sqrt(theta^2+2(Delta+C_P))}.
+The first entry is the previous monotonicity bound. The second holds for arbitrary physical retained coherence C_P. It reduces to a second-order-stable loss comparison if P actually commutes with Q, since then C_P=0. It uses the true loss for each of the two references on the same physical source.
+
+Combine this with the linear return comparison of quadratic-root-stability.txt. Along every sequence Delta->0 positive with e^2=o(Delta) and e sqrt(C_P)=o(Delta), one has Delta_0<=Delta+o(Delta) and ||Y-Y_0||_1=o(sqrt(Delta)). Applying the transferred tracial low-loss bound gives
+ limsup ||rho-Y||_1^2/Delta <= 18/5.
+Thus the known gap from six persists in a larger neighborhood when the actual marginal is nearly diagonal on the relevant scale. In particular for [P,Q]=0 the displayed smallness condition is only e=o(sqrt(Delta)), and it still includes singular data. This statement is local to the explicit relative reference condition and inherits no claim of sharpness for the tracial coefficient.
