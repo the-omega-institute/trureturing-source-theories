@@ -1,0 +1,550 @@
+# Conditional logarithmic stability and finite Gaussian probes for Calderón cap controls
+
+This continuation supplies a matching upper bound for the physical cap-control lower bounds in [the frozen preceding volume, §§21–22](https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md). The initial result fixes dimension three, first frequency $\lambda_0=1$, and measurement frequency $\mu=0$. It concerns the linearized recovery of a real boundary control. The Gaussian upper bound uses predetermined real unit-norm product probes and attains the exponent of the existing adaptive lower bound. Section 9 extends the result to each fixed admissible dimension and nonzero first frequency; its terminal independent approval and Pro dependency qualifications are recorded separately in §10.
+
+The source repository is `the-omega-institute/trureturing-source-theories`; the preceding revision is `e313dc09898a130aa37d3db74f011945fbdade93`, path `docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md`. Its saved bytes have SHA256 `755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4`. References such as (21.9) and Theorem 22.6 refer to that revision, not a moving branch. This is a separate volume because the predecessor already has 4,883 lines. The [delivery manifest](../calderon-cap-logarithmic-stability-20261204/manifest.json) records exact inputs, intended destinations, and staging status; the [reproducibility archive](../calderon-cap-logarithmic-stability-20261204/reproducibility.zip) preserves their bytes.
+
+This is mathematical prose, without new Lean declarations or kernel verification. It is staged for later canonical delivery; ingestion and publication have not been performed. After delivery, amendments belong after the final append anchor, preserving existing text. The intended atomizer is `generic-v1`. The review history and its unresolved acceptance limitations are stated in §10; the proofs below include the explicit continuation repair rather than treating an audit as a substitute for proof.
+
+## 1. The physical experiment and its source
+
+Daudé, Kamran and Nicoleau, *On the hidden mechanism behind non-uniqueness for the anisotropic Calderón problem with data on disjoint sets*, [arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), equations (1.4)–(1.5), define the directed scalar outward **unit-normal derivative**, with Dirichlet trace supported in the input patch and zero elsewhere. Their §5, p. 22, Q5(1) asks about a single fixed nonresonant frequency on a smooth connected manifold with connected boundary and disjoint measured patches. It does not impose exact volume, a second frequency, or a prescribed collar. Its normalized conformal gauge has $c=1$ on both measured patches. The present quantitative cap theorem is derived here from the frozen Theory construction; it is not a theorem attributed to DKN and does not resolve unrestricted Q5(1).
+
+Use $\Delta=\operatorname{div}\nabla$, the Euclidean ball $B=B_R^3$, and its physical surface measure $dS$ on $\Sigma=\partial B$. Fix
+
+$$
+\begin{gathered}
+R=1/10,\qquad D=\{R\omega:\omega_3>3/4\},\qquad
+N=\{R\omega:\omega_3<-3/4\},\\
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\qquad A=\Sigma\setminus K,\\
+\lambda_0=1,\qquad \mu=0,\qquad r_{\rm phys}=4,\qquad \kappa=4.
+\tag{1.1}
+\end{gathered}
+$$
+
+These are exactly (21.1)–(21.3). In particular, $\lambda_1(B)=100\pi^2>1$, the linearized Dirichlet mass has a positive gap, and (21.2) expressly allows $\mu=0$ when $\lambda_0\ne0$. The zero frequency here is the **measurement** frequency; the first frequency is nonzero.
+
+Let $z=E_4h$ solve $(-\Delta+4)z=0$ with boundary value $h$, and let $P_0(X,x)$ be the harmonic Poisson kernel relative to physical $dS$. Set
+
+$$
+K_z(x,y)=\int_B z(X)P_0(X,x)P_0(X,y)\,dX,\qquad
+Th=4K_z|_{D\times N},\qquad Y=L^2(D\times N,dS_xdS_y).
+\tag{1.2}
+$$
+
+The input-first kernel $K_z$ is symmetric. Equation (21.9) identifies $T=\mathcal A_0$ with the actual scalar derivative, and separately with the actual flux-density derivative, at zero patch scale. The multiplier is $+r_{\rm phys}(\lambda_0-\mu)=+4$. Scalar measurements are paired with fixed $dS$; flux measurements use the actual density. Those are separately specified experiments. At zero patch scale both measured traces equal one, so their derivatives here agree.
+
+For clarity, the conformal metric is $g_w=w^4g$ in this dimension. Its volume is $\int_Bw^6dx$, its boundary density is $w^4dS$, and its unit normal is $w^{-2}\nu$. In general dimension, $g_w=w^{4/(n-2)}g$, $dV_{g_w}=w^{2n/(n-2)}dx$, $dS_{g_w}=w^{2(n-1)/(n-2)}dS$, and $\nu_{g_w}=w^{-2/(n-2)}\nu$. At a nonzero spectral parameter $\lambda$, the weak flux identity is
+
+$$
+\langle F_{g_w}(\lambda)f,\psi\rangle
+=\int_B\bigl(\langle\nabla_{g_w}u,\nabla_{g_w}V\rangle_{g_w}
+             -\lambda uV\bigr)dV_{g_w},\qquad V|_\Sigma=\psi.
+\tag{1.3}
+$$
+
+The mass term is necessary. The bare-gradient weak display in the original v2 TeX cannot replace this identity at nonzero frequency. We retain the original unit-normal definition and the corrected massive Green identity (21.6).
+
+Write $h(R\omega)=\sum_{l,j}h_{lj}Y_{lj}(\omega)$ using unit-sphere orthonormal harmonics. For each real $s>0$ the norm is precisely
+
+$$
+\|h\|_s^2=R^2\sum_{l,j}\left(1+\frac{l(l+1)}{R^2}\right)^s|h_{lj}|^2.
+\tag{1.4}
+$$
+
+Thus $\|h\|_0=\|h\|_{L^2(\Sigma,dS)}$. The smooth truth class of radius $M$ is
+
+$$
+\mathcal H_s(M)=\left\{h\in C_c^\infty(K^\circ;\mathbb R):
+          \int_\Sigma h\,dS=0,\quad\|h\|_s\le M\right\}.
+\tag{1.5}
+$$
+
+The unknown is $h$, not its interior extension $z$. Neither an analytic boundary-control class nor a bandlimit is imposed.
+
+Every such smooth direction has the actual exact-volume antecedent of Proposition 21.1 and Proposition 22.4. With the same bump $\chi_R(R\omega)=\beta(\omega_1-\sqrt3/2)$, where $\beta(t)=e^{-1/t}$ for $t>0$ and zero otherwise, solve
+
+$$
+\Delta w=w^5-w,\qquad w|_\Sigma=1+th+u\chi_R.
+\tag{1.6}
+$$
+
+The zero-boundary linearization is $-\Delta+4$. Its radial torsion solution satisfies $\vartheta_4=-\partial_\nu T_4>0$ and
+$\int_BE_4h=\vartheta_4\int_\Sigma h=0$. Consequently the derivatives of $\int_Bw^6dx$ in $t,u$ at zero are $0$ and $6\vartheta_4\int_\Sigma\chi_R>0$. The implicit function theorem gives $u(t)=O_h(t^2)$ and exact volume. The traces on $D,N$ remain one, and $Q_w(\lambda)=(1-\lambda)(w^4-1)$ vanishes at the first frequency $\lambda=1$. Hence the entire selected first-frequency cross block stays exactly unchanged. The amplitude interval can depend on $h$; no uniform finite-amplitude conclusion follows from this tangent realization.
+
+## 2. Matching conditional upper bound
+
+**Theorem 2.1 (Actual low moments and logarithmic stability).** For (1.1)–(1.5) there are fixed $C_0,C_1>0$ such that, for every real smooth interior-cap mean-zero $h$ and every integer $k\ge1$,
+
+$$
+\|\Pi_kh\|_0\le C_0e^{C_1k}\|Th\|_Y+C_0e^{-k}\|h\|_0,
+\tag{2.1}
+$$
+
+where $\Pi_k$ is the physical orthogonal projection onto spherical degrees $l\le k$. For every fixed real $s>0$ there are $C_s,c_s>0$ such that, for every $M>0$ and $h\in\mathcal H_s(M)$ with $0<\delta=\|Th\|_Y\le c_sM$,
+
+$$
+\|h\|_0\le C_sM\left[\log\left(\frac{C_sM}{\delta}\right)\right]^{-s}.
+\tag{2.2}
+$$
+
+Zero data imply $h=0$. Both inequalities extend to the real mean-zero $L^2$ cap closure, with the Sobolev budget imposed only when using (2.2). They apply to differences with their corresponding budget. Constants depend on the fixed geometry and frequencies, and in (2.2) on $s$; they are independent of $h,k,M$, the data report, and any measurement strategy.
+
+*Proof organization.* Sections 3–5 recover a local normal trace with a fixed positive power of the measured data. Section 6 propagates that estimate to a fixed interior ball. Section 7 proves the all-degree bound, spectral tail, and closure assertion. Every continuation path, analytic radius, and loop is fixed before the data.
+
+**Corollary 2.2 (Sharp full-kernel adversarial rate).** For fixed $s,M>0$, the minimax worst-case $L^2$ error for truths in $\mathcal H_s(M)$ and additive $Y$ error of norm at most $\delta$ has order $M[\log(CM/\delta)]^{-s}$ as $\delta/M\to0$. The minimax expected squared error, allowing randomized reconstruction, has the squared order.
+
+*Proof.* Minimize the residual over the closed supported mean-zero $H^s$ radius-$M$ ball; §7 proves existence, uniqueness, and measurability. Against a smooth truth the difference has $H^s$ norm at most $2M$ and data norm at most $2\delta$, giving the upper bound. Theorem 22.5 at exactly $J=\{0\}$ supplies the lower bound using $0,Mz_k$ in the same smooth truth class and the same operator $4K_{E_4h}$. Allowing outputs in the closed ball does not enlarge the lower-bound truth class. Its midpoint and randomized squared-loss arguments therefore apply directly.
+
+## 3. The convergent three-dimensional logarithmic germ
+
+Fix a Möbius half-space-to-ball map $F$, with its omitted boundary point at the center of $K$, and conformal scale $\Omega$. Before a fixed rotation one may use
+
+$$
+F(u,t)=\frac{R(2u_1,2u_2,|u|^2+t^2-1)}{|u|^2+(t+1)^2},\qquad
+\Omega(u,t)=\frac{2R}{|u|^2+(t+1)^2}.
+\tag{3.1}
+$$
+
+In this fixed chart the harmonic Poisson covariance and the product integral are
+
+$$
+\begin{aligned}
+P_B(Fq,Fv)&=\Omega(q)^{-1/2}\Omega(v)^{-3/2}P_H(q,v),\\
+P_H((u,t),v)&=\frac{t}{2\pi(|u-v|^2+t^2)^{3/2}},\\
+\mathcal F_v(\zeta)&:=\Omega(v)^{3/2}\Omega(v+\zeta e_1)^{3/2}
+                       K_z(Fv,F(v+\zeta e_1))\\
+&=\int_H Z(q)P_H(q,v)P_H(q,v+\zeta e_1)\,dq,
+\qquad Z(q)=\Omega(q)^2z(Fq).
+\tag{3.2}
+\end{aligned}
+$$
+
+This transforms harmonic measurement kernels. It does not apply harmonic Kelvin covariance to the massive solution $z$.
+
+**Lemma 3.1 (Uniform exact germ).** There are a fixed smaller real patch $U\Subset D$ and a fixed $a_*>0$ such that, for every real $v$ in its chart and $0<\zeta<a_*$,
+
+$$
+\mathcal F_v(\zeta)=B_v(\zeta)\log\zeta+C_v(\zeta),\qquad
+\sup_{|\zeta|<a_*}(|B_v|+|C_v|)\le C\|h\|_0,
+\tag{3.3}
+$$
+
+with $B_v,C_v$ holomorphic and
+
+$$
+B_v(0)=-\frac{\partial_tZ(v,0)}{8\pi},\qquad
+\partial_tZ(v,0)=\Omega(v)^3\partial_{\rm in}z(Fv).
+\tag{3.4}
+$$
+
+Here $\partial_{\rm in}=-\partial_\nu$. For the actual normalized kernel $T=4K_z$, the logarithmic coefficient is $-\Omega(v)^3\partial_{\rm in}z(Fv)/(2\pi)$.
+
+*Proof.* Put $m_0=\|h\|_0$. Homogeneous analytic Dirichlet regularity on collars separated from $K$, starting from $\|z\|_{L^2(B)}\le Cm_0$ as proved in §7, supplies a uniform analytic radius. Choose $r_0$ only afterwards so that, after translating $v$ to zero,
+
+$$
+Z(q)=\sum_{m\ge1}Z_m(q),\qquad
+|Z_m(\omega)|\le Cm_0a^{-m},\qquad a>4r_0.
+\tag{3.5}
+$$
+
+The $Z_m$ are homogeneous of degree $m$. The constant term and the boundary Taylor series vanish since $Z(u,0)=0$.
+
+Split the integral at $|q|=r_0$. On the far region the roots in $\zeta$ of $(u_1-\zeta)^2+u_2^2+t^2$ have modulus $|q|\ge r_0$. For $|\zeta|<r_0/4$ there is a uniform branch of its complex power. Its absolute integral is controlled by the physical $L^2$ bound on $z$, as this region stays away from both local boundary sources. This also handles chart infinity at the remote cap. Hence the far integral is holomorphic with bound $Cm_0$.
+
+For real $0<\zeta<r_0/4$, split the remaining half-ball at $|q|=2\zeta$. The inner dilation $q=\zeta W$ gives
+
+$$
+I_{\rm in}(\zeta)=\sum_{m\ge1}d_m\zeta^{m-1},\qquad
+d_m=\frac1{4\pi^2}\int_{H\cap\{|W|<2\}}
+ \frac{Z_m(W)W_3^2}{|W|^3|W-e_1|^3}\,dW.
+\tag{3.6}
+$$
+
+The weight is integrable at both boundary singularities, and $|d_m|\le Cm_0(2/a)^m$. Thus this is a convergent holomorphic series.
+
+On $2\zeta<r<r_0$, expand the second denominator with the convergent Gegenbauer series, whose coefficients satisfy $|C_j^{3/2}(x)|\le(j+1)(j+2)/2$ on $[-1,1]$. The result is
+
+$$
+\begin{aligned}
+I_{\rm out}(\zeta)&=\frac1{4\pi^2}
+  \sum_{m\ge1,j\ge0}c_{mj}\zeta^j\int_{2\zeta}^{r_0}r^{m-j-2}\,dr,\\
+c_{mj}&=\int_{S^2_+}Z_m(\omega)\omega_3^2C_j^{3/2}(\omega_1)\,d\omega,
+\qquad |c_{mj}|\le Cm_0a^{-m}(j+1)^2.
+\tag{3.7}
+\end{aligned}
+$$
+
+Only $j=m-1$ produces a logarithm, giving
+
+$$
+B_v(\zeta)=-\frac1{4\pi^2}\sum_{m\ge1}c_{m,m-1}\zeta^{m-1}.
+\tag{3.8}
+$$
+
+For all other terms the radial integral is $[r_0^{m-j-1}-(2\zeta)^{m-j-1}]/(m-j-1)$, with denominator of magnitude at least one. The upper-end coefficients, grouped by $j$, are bounded by $Cm_0(j+1)^2r_0^{-j-1}\sum_m(r_0/a)^m$. The lower-end coefficients, grouped by $m$, are bounded by $Cm_0(2/a)^m\sum_j(j+1)^22^{-j}$. These are convergent power series on a smaller fixed disk. The logarithmic series and the terms involving $\log(r_0/2)$ converge there as well. This proves the exact representation (3.3), with one power of the logarithm and uniform bounds; it is not merely an asymptotic expansion.
+
+Finally $Z_1(q)=\alpha t$, where $\alpha=\partial_tZ(v,0)$. Since $\int_{S^2_+}\omega_3^3d\omega=\pi/2$, (3.8) gives $B_v(0)=-\alpha/(8\pi)$. Conformality and the zero boundary trace give the second identity in (3.4). All endpoint factors are known and nonzero on the fixed chart.
+
+## 4. Uniform physical continuation with a real source
+
+Fix the source point $x$ real throughout. Symmetry and the Dirichlet Green representation give
+
+$$
+v_x=(-\Delta_D)^{-1}[zP_0(\cdot,x)],\qquad
+K_z(x,y)=-\partial_{\nu_y}v_x(y).
+\tag{4.1}
+$$
+
+For compact separated real pairs $(x,y)$ outside $K$, analytic zero-trace collar estimates give $|z(X)|\le Cm_0\operatorname{dist}(X,\Sigma)$ near $x$. Consequently
+
+$$
+|z(X)P_0(X,x)|\le
+ Cm_0\frac{\operatorname{dist}(X,\Sigma)^2}{|X-x|^3},\qquad
+\|zP_0(\cdot,x)\|_1+\|v_x\|_1\le Cm_0.
+\tag{4.2}
+$$
+
+The first bound is integrable; away from $x$ use the global $L^2$ estimate. Positivity of the harmonic Dirichlet Green kernel and boundedness of its integrated kernel, the torsion function, give the second $L^1$ bound. To identify the actual boundary trace, truncate the source near $x$. The approximants agree on the separated observation collar. Their Green solutions converge in $L^1$; local homogeneous boundary estimates make their normal traces converge there. Dominated convergence in the Poisson boundary integral gives precisely (4.1).
+
+On each observation collar separated from $x,K$, the source in (4.1) has uniform analytic factorial bounds: the explicit Poisson denominator stays away from zero, and $z$ has analytic collar estimates. Apply Lemma 22.1 with mass zero to $v_x$. On fixed smaller charts,
+
+$$
+|\partial_y^\alpha K_z(x,y)|\le C_*m_0B_*^{|\alpha|}|\alpha|!.
+\tag{4.3}
+$$
+
+The two-coordinate Taylor series then converges on a common complex polydisk of coordinate radius $r$ with $2B_*r<1/2$, and is bounded by $2C_*m_0$. The multinomial identity controls each total degree. The real Taylor remainder tends to zero, so this holomorphic germ equals the physical real trace. Thus integrability supplies a solution norm; analytic elliptic regularity supplies analyticity.
+
+Use the single Kelvin boundary chart omitting the center of $K$ for the following compact construction. Choose $v_0\in D$, $0<4b<a_*$, $I=[b,2b]$, and a compact real path $\gamma$ from a smaller rectangle in $N$ to $w_0=v_0+(3b/2)e_1$ in $A\setminus\{v_0\}$. The path has positive distance $d$ from $v_0$ and positive distance from $K$. Shrink $U$ around $v_0$ to chart radius $\epsilon<\min(d/4,b/8)$. For every real $v\in U$ and $\zeta\in I$, follow $\gamma$ and then the straight chart segment from $w_0$ to $v+\zeta e_1$. On the first segment the distance to $v$ is at least $3d/4$; on the final segment its $e_1$ separation is at least $b-\epsilon$. Choose the local strip small enough to stay away from $K$. The resulting whole family is compact and separated. It uses this one chart, so analytic transition compatibility creates no additional issue.
+
+Take common-radius holomorphy polydisks of radius $4r$ along this family, bounded by $Cm_0$. Initially, a bounded holomorphic function small on a real interval is power-small on a smaller complex disk: slit an interior disk along that interval and apply the subharmonic maximum principle to its logarithmic absolute value. The slit has positive harmonic measure on the fixed smaller disk. Apply this in the first coordinate with the second real, then in the second with the first complex, to thicken a real square. This gives an initial exponent $a_0>0$.
+
+For the subsequent polydisk step, three-circles on each complex line through its center bounds the maximum at radius $2r$ by the geometric mean of the maxima at $r,4r$. Space successive centers by at most $r/2$ in maximum-coordinate norm; the next radius-$r$ polydisk lies in the preceding radius-$2r$ polydisk. After $J$ steps, an initial bound $\varepsilon$ becomes
+
+$$
+C_Jm_0^{1-a}\varepsilon^a,\qquad a=a_0 2^{-J}>0.
+\tag{4.4}
+$$
+
+A finite grid covers the terminal strip. Both the maximum $J$ and the constants are uniform in $v,\zeta,h$.
+
+Let $\delta=\|Th\|_Y$. On fixed smaller measured rectangles, the real gradient bound $Cm_0$ and four-dimensional volume imply
+
+$$
+\|K_z\|_{L^\infty(D_1\times N_1)}
+ \le Cm_0^{2/3}\delta^{1/3}.
+\tag{4.5}
+$$
+
+Indeed, a peak of size $a$ supplies a ball of radius comparable to $a/m_0$ with amplitude at least $a/2$, so $\delta^2\ge ca^6/m_0^4$. Fixed margins handle chart edges. Known surface Jacobians and the physical factor four enter only the fixed constants. When $\delta/m_0$ is large the same later inequalities follow by enlarging constants. Combining (4.4)–(4.5) and (3.2),
+
+$$
+\sup_{v\in U,\,\zeta\in I}|\mathcal F_v(\zeta)|
+ \le Cm_0^{1-\theta_0}\delta^{\theta_0},\qquad
+\theta_0=a/3>0.
+\tag{4.6}
+$$
+
+Only the observation coordinate of a fixed real-source solution was complexified. This inference does not change the physical measured patches and does not continue a complex point-source kernel through its diagonal.
+
+## 5. A fixed loop extracts the normal trace
+
+**Lemma 5.1 (Quantitative bounded monodromy).** If $F(\zeta)=B(\zeta)\log\zeta+C(\zeta)$, with $B,C$ holomorphic and bounded by $M_0$ on $|\zeta|<a_*$, then for fixed $I=[b,2b]$ with $0<4b<a_*$,
+
+$$
+|B(0)|\le CM_0^{1-\tau}\bigl(\sup_I|F|\bigr)^\tau
+\tag{5.1}
+$$
+
+for fixed $C>0$ and $\tau>0$.
+
+*Proof.* Put $\sigma=3b/2$ and use the 128 lifted successive centers $\sigma e^{2\pi ij/128}$, including the returned center on the next sheet. At each center use holomorphy radius $\sigma/4$, inner radius $\sigma/16$, and middle radius $\sigma/8$. Adjacent centers are less than $\sigma/16$ apart. These disks avoid zero and lie within the fixed germ disk; on their logarithmic lifts the argument stays in a bounded interval containing $[0,2\pi]$. Hence $|F|\le C_bM_0$ directly from its exact representation. A slit estimate starts the first small disk. Each three-circles step has exponent $1/2$, so the once-continued branch has a fixed power bound at the returned disk. Compare it with the initial branch there: their difference is exactly $2\pi iB(\zeta)$.
+
+For $B$, now single-valued and regular at zero, use concentric disks centered at $\sigma$ with radii $\sigma/16$, $5\sigma/4$, $3\sigma/2$. The outer disk lies inside $|\zeta|<a_*$, since its farthest point has modulus $15b/4<4b$; the middle contains zero. Three-circles gives exponent $\log(6/5)/\log(24)>0$. Thus one possible total exponent is the initial slit exponent times $2^{-128}\log(6/5)/\log(24)$. Its numerical size is irrelevant to the rate; it is positive and fixed. This proves (5.1).
+
+Apply the lemma to (3.3), using (4.6) and the identity between the physical real germ and its explicit continuation on $I$. Equations (3.4) and the known nonvanishing conformal factor give
+
+$$
+\|\partial_\nu z\|_{L^\infty(U)}
+ \le Cm_0^{1-\theta_1}\delta^{\theta_1},\qquad\theta_1>0.
+\tag{5.2}
+$$
+
+The loop is fixed. Its bound comes from the convergent $B\log+C$ representation. No distance to the diagonal depends on the noise, so these two continuation losses are fixed powers, rather than successive logarithmic losses.
+
+## 6. A fixed Cauchy crossing and interior propagation
+
+Choose $x_0\in U$ and its outward normal $\nu_0$. Choose $a<R/4$ so that $\overline{B_a(x_0)}\cap\Sigma\subset U$. In the crossing ball $W=B_a(x_0)$ the balls of radius $a/8$ centered at $x_0\pm(a/2)\nu_0$ lie on the exterior and interior sides respectively. Put $\eta=\|\partial_\nu z\|_{L^\infty(U)}$. The zero extension $w=z\mathbf1_B$ satisfies locally
+
+$$
+(-\Delta+4)w=(\partial_\nu z)\delta_\Sigma.
+\tag{6.1}
+$$
+
+For a test function, Green's identity gives the positive term $\int_\Sigma\phi\partial_\nu z$; the zero boundary value removes a derivative of the surface measure. The trace theorem bounds the right side in $H^{-1}(W)$ by $C\eta$. Solve it away with zero local Dirichlet boundary conditions, obtaining $\phi\in H_0^1(W)$ with $\|\phi\|_{H^1}\le C\eta$.
+
+Then $v=w-\phi$ solves the homogeneous equation on all of $W$, with $L^2$ norm at most $C(m_0+\eta)$ and exterior-small-ball norm at most $C\eta$. For $\delta\le Cm_0$, (5.2) gives $\eta\le Cm_0$. On the segment joining the small-ball centers, radius-$4r$ balls with $r=a/16$ stay inside $W$. Centers spaced by at most $r/2$ give a fixed finite three-ball chain to an interior radius-$r$ ball. Thus its $L^2$ norm is at most $Cm_0^{1-c}\eta^c$ for fixed $c>0$. Add back $\phi$; its $C\eta$ term is absorbed in this bound because $\eta\le Cm_0$.
+
+The convex hull of the interior endpoint and $\overline{B_{R/2}}$ is compactly contained in $B$. Choose a fixed radius smaller than one fifth of its distance to $\Sigma$ and cover it by finitely many chains from that endpoint. The global $L^2$ bound and three-ball propagation give
+
+$$
+\|z\|_{L^2(B_{R/2})}\le Cm_0^{1-\theta}\delta^\theta,
+\qquad\theta>0.
+\tag{6.2}
+$$
+
+The three-ball estimate is the standard constant-coefficient elliptic one for $-\Delta+4$; a harmonic lift $v(X)\cos(2t)$ also gives it on fixed small cylinders. Only local $H^1$ regularity on the zero-trace collar is used. No global $H^{1/2}$ bound on $h$ is introduced. Zero data are included by continuity or unique continuation.
+
+## 7. Every spherical mode, the tail, and the estimator
+
+The regular radial factor for angular degree $l$ is
+
+$$
+q_l(r)=\left(\frac rR\right)^l\frac{S_l(r)}{S_l(R)},\qquad
+S_l(r)=\sum_{j\ge0}\frac{r^{2j}}{j!(l+3/2)_j}.
+\tag{7.1}
+$$
+
+Substitution in $\Delta z=4z$ gives the all-degree recurrence $a_j=a_{j-1}/[j(l+j+1/2)]$. Positivity of the series and monotonicity give, for every $l$ and $0\le r\le R$,
+
+$$
+c(r/R)^l\le q_l(r)\le(r/R)^l,\qquad c=e^{-2R^2/3}.
+\tag{7.2}
+$$
+
+Orthogonality in the physical volume and (1.4) give
+
+$$
+\begin{aligned}
+\|z\|_{L^2(B)}^2&\le(R/3)m_0^2,\\
+\|z\|_{L^2(B_\rho)}^2&\ge c^2\sum_{l,j}|h_{lj}|^2
+             R^{-2l}\frac{\rho^{2l+3}}{2l+3},\qquad \rho=R/2,\\
+\|\Pi_kh\|_0&\le Rc^{-1}\rho^{-3/2}\sqrt{2k+3}(R/\rho)^k
+                  \|z\|_{L^2(B_\rho)}\\
+&\le Ce^{C_2k}m_0^{1-\theta}\delta^\theta.
+\tag{7.3}
+\end{aligned}
+$$
+
+The first line supplies the global bound used earlier. These estimates hold for every angular degree and keep the entire high-mode input. Weighted arithmetic-geometric mean applied to $e^{-k}m_0$ and $e^{(C_2+1-\theta)k/\theta}\delta$ gives (2.1). The exact physical spectral tail is
+
+$$
+\|(I-\Pi_k)h\|_0
+ \le\left[1+\frac{(k+1)(k+2)}{R^2}\right]^{-s/2}\|h\|_s.
+\tag{7.4}
+$$
+
+Choose $k$ to be a sufficiently small fixed positive multiple of $\log(M/\delta)$, rounded to an integer, in (2.1) and (7.4). The exponential data term and the $e^{-k}M$ term are smaller than $M[\log(M/\delta)]^{-s}$ for small $\delta/M$. This proves (2.2) for every real $s>0$. If $\delta=0$, let $k\to\infty$ in (2.1). The case $m_0=0$ is immediate; boundedness of $T$ and enlargement of constants handle the complementary noise regime.
+
+To extend (2.1), approximate any real mean-zero $L^2$ function supported in $K$ by smooth interior-cap functions, using that $\partial K$ has surface measure zero. Subtract the mean of each approximant times one fixed smooth interior bump of integral one. This correction tends to zero in $L^2$. Boundedness of $T$ and each $\Pi_k$ passes (2.1) to the limit. This asserts only $L^2$ density; no $H^s$ density claim at critical half-integer exponents is needed. The spectral tail is then applied to the actual limiting function and its actual $H^s$ norm. Injectivity follows on this entire mean-zero cap subspace.
+
+The closed supported mean-zero $H^s$ radius-$M$ ball is convex and compact in $L^2$ for $s>0$: Rellich gives relative compactness, and weak $H^s$ lower semicontinuity gives closedness. The squared residual is continuous and strictly convex by injectivity. It has a unique minimizer. If reports converge in $Y$, compactness and uniqueness identify every subsequential limit of their minimizers; therefore the minimizer depends continuously on the report and is Borel measurable. This completes Theorem 2.1 and the estimator justification in Corollary 2.2.
+
+## 8. Predetermined real probes attain the Gaussian risk
+
+**Theorem 8.1 (Matched finite-probe Gaussian exponent).** Fix (1.1), real $s>0$, and $M,\sigma>0$. A reading has mean $\langle Th,f\otimes g\rangle$ and independent error $N(0,\sigma^2)$, with real $f,g$ supported in $D,N$ and each of $L^2(dS)$ norm at most one. As the number $m$ of readings tends to infinity,
+
+$$
+\inf_{\text{allowed strategies},\widehat h}
+ \sup_{h\in\mathcal H_s(M)}\mathbb E_h\|\widehat h-h\|_0^2
+ \asymp_{s,M,\sigma}(\log m)^{-2s}.
+\tag{8.1}
+$$
+
+The upper bound uses a deterministic nonadaptive menu at the single measurement frequency zero. The lower bound includes arbitrary predictable adaptation and a private parameter-independent seed. This is an asymptotic statement for fixed $M,\sigma$; it asserts no uniform asymptotic equivalence as their ratio varies.
+
+*Proof.* Choose small nonempty coordinate rectangles $D'\Subset D$, $N'\Subset N$. The proof of Theorem 2.1 starts on smaller subrectangles of this measured product, fixes $U\Subset D'$, and uses the same compact separated path construction from $N'$. It therefore yields logarithmic stability with $Y'=L^2(D'\times N',dS\,dS)$ and new fixed geometry constants. Stability from a smaller norm is established this way, rather than inferred from an inequality for the larger norm.
+
+Separate factorial bounds (4.3) hold uniformly in each variable on larger rectangles. Choose chart half-width $r$ with $2Br<1$. The multinomial Taylor estimate in either two-dimensional variable bounds its total-degree-$k$ remainder by $Cm_0(2Br)^{k+1}/(1-2Br)$. Let $P_D,P_N$ be the physical $L^2$ orthogonal projections onto coordinate polynomials of total degree at most $k$. Each has dimension $d_k=(k+1)(k+2)/2$. Best approximation, integration in the other variable, and commuting contractions give
+
+$$
+\|(I-P_DP_N)Th\|_{Y'}\le Ce^{-ck}\|h\|_0.
+\tag{8.2}
+$$
+
+Only separate uniform analyticity is used. This approximates the data of the whole input, including all its high harmonics.
+
+Choose real orthonormal bases $(f_i),(g_j)$ in these polynomial spaces with their actual surface measures and extend them by zero to $D,N$. Each probe has exactly unit $L^2$ norm. These readings belong to the $L^2$ probe class of Theorem 22.6; the separated linearized kernel defines them continuously. No boundary Sobolev trace assumption is imposed on these probes.
+
+Write $p=d_k^2$. Whenever $p\le m$, repeat each pair $q=\lfloor m/p\rfloor\ge m/(2p)$ times and average its independent readings. Unused readings can be ignored. The estimated tensor polynomial $\widehat Y$ has exact mean $P_DP_NTh$. Orthogonality and independence yield
+
+$$
+\begin{aligned}
+\mathbb E_h\|\widehat Y-Th\|_{Y'}^2
+&=\|(I-P_DP_N)Th\|_{Y'}^2+\frac{p\sigma^2}{q}\\
+&\le CM^2e^{-2ck}+\frac{2\sigma^2p^2}{m}=:V.
+\tag{8.3}
+\end{aligned}
+$$
+
+The variance cost is $p^2/m$, not $p/m$. Let $\widehat h$ minimize the residual against $\widehat Y$ over the closed radius-$M$ class. Section 7, applied with $Y'$, gives a unique measurable estimator. On $\|\widehat Y-Th\|\le t$, its data difference from truth is at most $2t$ and its Sobolev budget at most $2M$; its squared $L^2$ error is always at most $4M^2$. Hence for every feasible $k$, every $m\ge1$, and $0<t\le c_sM$,
+
+$$
+\sup_h\mathbb E_h\|\widehat h-h\|_0^2
+ \le C_sM^2[\log(C_sM/t)]^{-2s}
+       +4M^2\min(1,V/t^2).
+\tag{8.4}
+$$
+
+For all sufficiently large $m$, take $k=\lceil A\log m\rceil$, $A\ge1/(2c)$, and $t=Mm^{-1/4}$. The feasibility $p=O((\log m)^4)\le m$ and the threshold for $t$ hold after a fixed $m_0$. Then (8.4) is at most
+
+$$
+C_sM^2(\log m)^{-2s}
+ +CM^2m^{1/2}e^{-2ck}
+ +C\sigma^2(\log m)^8m^{-1/2}.
+\tag{8.5}
+$$
+
+The last two terms are negligible for fixed $M,\sigma,s$. Below $m_0$ use the zero estimator, whose risk is at most $M^2$; $k=0$ is also always a feasible one-pair menu. This supplies a valid small-budget convention.
+
+For the lower bound, Lemma 22.3 and Theorem 22.6 at $J=\{0\}$ use the same smooth physical boundary controls and the same factor four. Scale their alternatives to $0,Mz_k$ and take
+
+$$
+k=\max\left\{1,\left\lceil c^{-1}\log\left(\frac{C_1M\sqrt m}{\sigma}\right)\right\rceil\right\}.
+\tag{8.6}
+$$
+
+The transcript relative entropy, including the seed with its identical parameter-independent law, is at most $mM^2C^2e^{-2ck}/(2\sigma^2)$. With $C_1$ large it is at most $1/8$, including when $k=1$. The two-point testing bound gives risk at least $c_sM^2k^{-2s}$. The alternatives are fixed before the seed and work for every predictable strategy on the full original patches. They also give the lower bound for the restricted upper construction. For fixed $M,\sigma$, (8.6) has order $\log m$, proving (8.1). Here $k$ is a hard-sequence or moment index; every measurement frequency remains exactly zero.
+
+## 9. Extension: every fixed dimension and the exact pole coefficient
+
+This section incorporates `all-dimensions.txt` and `normal-trace-constant.txt`. The extension was held pending until terminal evidence arrived during staging. The independent audit is complete with carrier exit zero and verdict **approve with minor clarifications**; it checks the actual pinned physical construction and both minimax transfers. The terminal Pro response accepts the analytic repair and the exact constant, while retaining a conditional verdict on the full theorem because it did not certify those cited dependencies from its supplied text. The statements below use the actual dependencies, checked explicitly here and by the independent audit. This does not convert Pro's qualified verdict into unconditional approval. The archive preserves both terminal texts and their evidence.
+
+**Theorem 9.1 (Each fixed admissible dimension and first frequency).** Fix any integer $n\ge3$, $\lambda_0\ne0$, and $R>0$ satisfying the actual condition (21.1):
+
+$$
+\lambda_1(B_R^n)>\max\{\lambda_0,-4\lambda_0/(n-2),0\},\qquad
+\mu=0,\quad r_{\rm phys}=4/(n-2),\quad\kappa=r_{\rm phys}\lambda_0.
+\tag{9.1}
+$$
+
+Use exactly $D=\{R\omega:\omega_n>3/4\}$, $N=\{R\omega:\omega_n<-3/4\}$, $K=\{R\omega:\omega_1\ge\sqrt3/2\}$, the same real mean-zero interior-cap controls, and the norm
+
+$$
+\|h\|_s^2=R^{n-1}\sum_{l,j}\left(1+\frac{l(l+n-2)}{R^2}\right)^s|h_{lj}|^2.
+\tag{9.2}
+$$
+
+The physical operator is $Th=r_{\rm phys}\lambda_0K_{E_\kappa h}$, with a nonzero, possibly negative, measurement factor. For every such fixed instance there are $C_0,C_1>0$ such that (2.1) holds for every integer $k\ge1$ and every real smooth interior-cap mean-zero control, with $\Pi_k$ now the spherical projection in dimension $n$. For each real $s>0$ there are $C_s,c_s>0$ giving (2.2) for every $M>0$ and $0<\|Th\|_Y\le c_sM$; zero data imply zero control. The same $L^2$ closure and difference assertions hold. The full-kernel adversarial minimax error has exponent $s$, and for every fixed $M,\sigma>0$ the finite-probe Gaussian squared minimax rate has exponent $2s$, attained by predetermined real unit probes. The low-mode constants depend only on the fixed $n,R,\lambda_0$, gap and geometry; the stability constants may also depend on $s$, and the risk constants on $M,\sigma$. There is no parameter-uniform assertion.
+
+*Proof.* The following germ calculation, Proposition 9.2 and Lemma 9.3 extend the argument of §§3–8. The source's condition is equivalently $0<\lambda_0<\lambda_1(B)$ or $-(n-2)\lambda_1(B)/4<\lambda_0<0$. Thus both signs are permitted, the first frequency is nonresonant, and the mass gap is positive. The same cap class, physical multiplier and norm occur in (22.1). Lemma 22.3 and Theorems 22.5–22.6 apply at exactly $J=\{0\}$, so their smooth pre-seed alternatives supply the matching lower bounds once the upper argument below is established.
+
+The Kelvin covariance has interior weight $\Omega^{-(n-2)/2}$ and boundary weight $\Omega^{-n/2}$. Thus the product and volume still leave $Z=\Omega^2z\circ F$, and $\partial_tZ=\Omega(v)^3\partial_{\rm in}z(Fv)$. With
+
+$$
+a_n=\frac{\Gamma(n/2)}{\pi^{n/2}},\qquad P_H(q,v)=\frac{a_nq_n}{|q-v|^n},
+\tag{9.3}
+$$
+
+the convergent germ for $n\ge4$ is
+
+$$
+\mathcal F_v(\zeta)=\zeta^{3-n}G_v(\zeta)+B_v(\zeta)\log\zeta,
+\qquad \|G_v\|_\infty+\|B_v\|_\infty\le C\|h\|_0.
+\tag{9.4}
+$$
+
+Here both coefficients are holomorphic on a fixed disk. To obtain it, repeat the homogeneous split in §3, with $|Z_m(\omega)|\le Cm_0a^{-m}$, choosing $r_0$ after the analytic radius so that $4r_0<a$, and a smaller disk radius $\varrho<r_0/4$. The inner term has powers $\zeta^{m+2-n}$, so factoring $\zeta^{3-n}$ leaves a convergent power series. On the annulus the radial exponent is $m-n+1-j$. Its logarithmic term occurs at $j=m+2-n\ge0$. The bound $|C_j^{n/2}(x)|\le\binom{j+n-1}{n-1}$ follows by factoring the generating function into $(1-\tau e^{i\theta})^{-n/2}(1-\tau e^{-i\theta})^{-n/2}$ and bounding absolute coefficient sums by those at $\theta=0$. In the notation of (3.7), now in dimension $n$,
+
+$$
+|c_{mj}|\le Cm_0a^{-m}(1+j)^{n-1},\qquad
+B_v(\zeta)=-a_n^2\sum_{m\ge n-2}c_{m,m+2-n}\zeta^{m+2-n}.
+\tag{9.4a}
+$$
+
+The upper-end absolute sum is bounded by $Cm_0r_0^{2-n}\sum_{m\ge1}(r_0/a)^m\sum_{j\ge0}(1+j)^{n-1}(\varrho/r_0)^j$. After multiplying lower-end terms by $\zeta^{n-3}$, their degree-$(m-1)$ coefficients are bounded by $Cm_0(2/a)^m\sum_{j\ge0}(1+j)^{n-1}2^{-j}$. Both sums converge normally on a fixed smaller disk. The nonlogarithmic denominators are nonzero integers. The resonant series is holomorphic with no negative logarithmic powers; the far part is holomorphic by the same physical majorant as §3. This proves exact convergence and the stated uniform bounds, rather than a formal Laurent expansion.
+
+**Proposition 9.2 (Exact leading coefficient).** The coefficient derived in `normal-trace-constant.txt` and confirmed in both terminal extension reviews is
+
+$$
+G_v(0)=c_n\partial_tZ(v,0),\qquad
+c_n=\frac{\Gamma((n-3)/2)}{16\pi^{(n-1)/2}}>0\quad(n\ge4).
+\tag{9.5}
+$$
+
+In particular $c_4=1/(16\pi)$ and $c_5=1/(16\pi^2)$. This is the Kelvin-normalized moment kernel before multiplying by $r_{\rm phys}\lambda_0$. Its physical coefficient in that normalization is $r_{\rm phys}\lambda_0c_n\Omega(v)^3\partial_{\rm in}z(Fv)$, retaining its sign. Removing the endpoint normalization gives the coefficient $r_{\rm phys}\lambda_0c_n\Omega(v)^{3-n}\partial_{\rm in}z(Fv)$ for the chart separation $\zeta$.
+
+For its integral derivation, multiply the actual real local kernel by $\zeta^{n-3}$ and dilate $q=\zeta W$. The limit is
+
+$$
+a_n^2\partial_tZ(v,0)\int_H\frac{W_n^3}{|W|^n|W-e_1|^n}\,dW.
+\tag{9.6}
+$$
+
+The majorant using $|Z(\zeta W)/\zeta|\le Cm_0|W|$ is integrable at both finite singularities and at infinity for $n>3$, so dominated convergence applies. The integral is positive. To evaluate it, combine the two denominators by
+
+$$
+A^{-n/2}B^{-n/2}=\frac{\Gamma(n)}{\Gamma(n/2)^2}
+ \int_0^1\frac{[u(1-u)]^{n/2-1}}{[uA+(1-u)B]^n}\,du.
+\tag{9.7}
+$$
+
+This follows from two positive Gamma integrals. Tonelli is applicable. Complete the horizontal square and use
+
+$$
+\int_H\frac{V_n^3}{(|V|^2+a^2)^n}\,dV
+ =\frac{\pi^{(n-1)/2}\Gamma((n-3)/2)}{2\Gamma(n)}a^{3-n}.
+\tag{9.8}
+$$
+
+The angular factor is $\pi^{(n-1)/2}/\Gamma((n+3)/2)$; the radial factor is $a^{3-n}\operatorname B((n+3)/2,(n-3)/2)/2$. Substituting $a^2=u(1-u)$ leaves $\int_0^1[u(1-u)]^{1/2}du=\pi/8$, giving (9.5). The analytic coefficient formula has residue $1/(8\pi)$ at $n=3$; expansion of $\zeta^{3-n}$ predicts the coefficient $-1/(8\pi)$ of $\log\zeta$. The literal three-dimensional logarithmic coefficient was proved directly in §3 and does not depend on a dimensional continuation argument.
+
+For extraction in $n\ge4$, monodromy on the same fixed lifted loop first gives $2\pi iB_v$. After obtaining a power bound for $B_v$ on a fixed disk near $I$, subtract $B_v\log\zeta$ and multiply by $\zeta^{n-3}$ there. The result is the bounded holomorphic $G_v$, whose constant coefficient is recovered by a fixed disk propagation to zero. Thus the pole is handled together with the logarithmic term, rather than by a noise-dependent approach to its singularity.
+
+**Lemma 9.3 (Uniform continuation and negative-mass radial estimate).** In dimension $n$, the source $zP_0(\cdot,x)$ is bounded near its real source by $Cm_0\operatorname{dist}(X,\Sigma)^2/|X-x|^n$. Its radial integral is of order $\int r\,dr$, so the real-source $L^1$, factorial, and fixed-polydisk arguments remain available. With $d=n-1$ observation coordinates choose $dB_*r<1/2$ for the Taylor sum, and $nB_*r<1/2$ for the collar of $Z$. The equation for $z$ is $(-\Delta+\kappa)z=0$; the Green equation for $v_x$ in (4.1) still has mass zero. The initial real product dimension is $2(n-1)$, giving exponent $1/n$ in place of $1/3$ in (4.5). The initial slit thickening uses $n-1$ coordinates, and a compact path in $(\Sigma\setminus K)\setminus\{v\}$ exists for $n\ge3$. All lengths and radii stay fixed.
+
+The spectral gap is $\lambda_1(B_R^n)+\kappa>0$, including when $\kappa<0$, and
+
+$$
+\|(-\Delta_D+\kappa)^{-1}\|_{2\to2}
+ \le[\lambda_1(B_R^n)+\kappa]^{-1}.
+\tag{9.9}
+$$
+
+For every angular degree the regular radial solution has
+
+$$
+q_l(r)=(r/R)^l\frac{W_l(r)}{W_l(R)},\quad W_l(0)=1,\quad
+(r^{2l+n-1}W_l')'=\kappa r^{2l+n-1}W_l.
+\tag{9.10}
+$$
+
+Its entire even series has coefficient ratio $\kappa/[4j(l+j+n/2-1)]$. A first zero at $R'\le R$ would give a nonzero zero-Dirichlet solution on $B_{R'}$, contradicting the gap and domain monotonicity. Hence $W_l>0$. For $\kappa\ge0$, $W_l$ increases and $0\le W_l'/W_l\le\kappa r/(2l+n)$, giving $e^{-\kappa R^2/(2n)}\le W_l(r)/W_l(R)\le1$. For $\kappa<0$, it decreases and is at most one; integration of (9.10) gives
+
+$$
+|W_l'(r)|\le\frac{|\kappa|r}{2l+n},\qquad
+W_l(R)\ge1-\frac{|\kappa|R^2}{2(2l+n)}.
+\tag{9.11}
+$$
+
+This is at least $1/2$ for all sufficiently high degrees. The finitely many remaining positive endpoint values have a positive minimum. Thus $c(r/R)^l\le q_l(r)\le C(r/R)^l$ for all $l$ and both signs of $\kappa$. Integrating $r^{2l+n-1}$ gives $\|z\|_{L^2(B)}^2\le C^2(R/n)m_0^2$ and the lower bound $c^2\sum_{l,j}|h_{lj}|^2R^{-2l}\rho^{2l+n}/(2l+n)$ on $\|z\|_{L^2(B_\rho)}^2$. Consequently the physical low-mode cost is at most $c^{-1}R^{(n-1)/2}\rho^{-n/2}\sqrt{2k+n}(R/\rho)^k$. Combine the fixed interior power bound with weighted arithmetic-geometric mean as in §7 to obtain (2.1). The exact tail is $[1+(k+1)(k+n-1)/R^2]^{-s/2}\|h\|_s$, giving (2.2) for every real $s>0$.
+
+In the Cauchy crossing, choose the local ball small enough that $-\Delta+\kappa$ with zero local Dirichlet data is coercive even for $\kappa<0$. The same $H^{-1}$ correction and fixed geometry apply. A harmonic lift uses $\cos(\sqrt\kappa\,t)$ for positive $\kappa$, one for zero mass, and $e^{\sqrt{-\kappa}t}$ for negative $\kappa$, on a fixed interval with upper and lower bounds. This gives the fixed interior power bound just used. The mean-zero $L^2$ density argument and the compact residual estimator from §7 use the same constraints and norm (9.2), so they extend without an extra boundary-regularity budget.
+
+For the actual volume antecedent, solve $\Delta w=\lambda_0(w^{1+r_{\rm phys}}-w)$ with trace $1+th+u\chi_R$ and volume $\int_Bw^\ell dx$, $\ell=2n/(n-2)$. The coercive Dirichlet linearization is $L_\kappa$ for either sign. Its radial torsion has positive constant $\vartheta_\kappa=-\partial_\nu T_\kappa$, and $\int_BE_\kappa h=\vartheta_\kappa\int_\Sigma h=0$. The volume derivatives are zero in $t$ and $\ell\vartheta_\kappa I_R>0$ in $u$, giving $u(t)=O_h(t^2)$, positivity, and exact volume. The traces on $D,N$ stay one, $Q_w(\lambda_0)=0$, and (21.9) gives precisely $Th=\kappa K_{E_\kappa h}$ at $\mu=0$. This checks the physical dependency for each sign without a uniform nonlinear amplitude claim.
+
+For Gaussian transfer let $d=n-1$. Use the smaller-rectangle proof of stability as in §8, and choose the rectangles with $dBr<1/2$ so separate total-degree Taylor approximation is exponential. Each physical polynomial space has dimension $\binom{k+d}{d}$, so $p=\binom{k+d}{d}^2=O(k^{2d})$. Real physical orthonormal bases, extended by zero, give actual unit probes. With $q=\lfloor m/p\rfloor$ replications the variance is exactly $p\sigma^2/q\le2\sigma^2p^2/m$, and the bias is at most $CM^2e^{-2ck}$ in squared norm. Choose $k=\lceil A\log m\rceil$, $2cA\ge1$, after feasibility holds. At threshold $t=Mm^{-1/4}$ the bad-event contribution to risk is at most $CM^2m^{-1/2}+C\sigma^2(\log m)^{4d}m^{-1/2}$; below the fixed feasibility threshold use the zero estimator. The residual estimator and bound (8.4) therefore give exponent $2s$. The lower alternatives at $J=\{0\}$, their physical norms and multiplier, and the entropy calculation (8.6) are unchanged in every fixed dimension by Lemma 22.3 and Theorem 22.6. This verifies the Gaussian transfer and completes Theorem 9.1. The theorem covers neither $\lambda_0=0$ nor nonzero measurement frequency, and asserts no uniform constants while changing parameters.
+
+## 10. Provenance, review limits, and delivery boundary
+
+The work is `repo-derived`: the exact physical experiment and norm are (21.1)–(21.9), (21.43), (22.1); exact-volume tangents are Proposition 21.1 and Proposition 22.4; the sharp lower bounds are Theorems 22.5–22.6. The new upper argument is the convergent Kelvin germ, bounded fixed-loop extraction, real-source uniform continuation, Cauchy crossing, and all-degree radial recovery in `proof.txt` and `continuation-repair.txt`. The finite-probe transfer is `gaussian-attainment.txt`. The staged extension is `all-dimensions.txt` with `normal-trace-constant.txt`. No literature priority claim is made. DKN v2 is `literature-attested` for the operator definition, conformal mechanism, and Q5(1), not for these quantitative cap results.
+
+The delivery used the `theory-volume-template` writing skill and `codex-theory-ingest` guidance for layout and staging only. The supplied proof and independent review are distinct local research artifacts; their model-family independence is not certified by this writing pass. The supplied Pro responses identify their model as `gpt_6_pro` in the retained receipts. This writer integrated the proofs and checked source correspondence; it did not convene a new review, run a new algebra replay, or claim a unanimous verdict.
+
+The exact supplied audit limits are preserved in the archive:
+
+- `independent/review.txt`: **APPROVE WITH MINOR CLARIFICATIONS**, for the fixed 3D experiment. Its finite symbolic replay supports algebra only; analytic convergence and continuation are justified in prose. It did not reauthenticate the canonical pin over the network. Its approval of the main proof did not establish a Gaussian upper bound by itself.
+- `oracle-audit.txt`, the first Pro audit: conditional acceptance of the strategy, withholding certification of the upper theorem because uniform complex continuation had not been adequately established. It also requested explicit radii, normal orientation, closure, and lower-bound attribution. This limitation remains part of the historical verdict.
+- `oracle-repair.txt`, the second Pro audit: accepted the mechanism of fixed-real-source, observation-variable complexification, while withholding acceptance of the whole matching theorem pending quantitative finite-chain propagation, a uniform Kelvin-disk estimate, Cauchy geometry, and the exact minimax-class comparison. Sections 4–7 here incorporate the explicit closure in `continuation-repair.txt` §5 and the independent review's loop construction. The subsequent extension Pro response, described below, accepts these analytic repairs while retaining separate dependency qualifications on the full theorem.
+- `independent-gaussian/audit.txt`: **APPROVE, conditional on the main local germ and continuation argument**. Its corrections are incorporated: reduced-rectangle stability is reproved, probes are real physical unit vectors, the variance is $p^2/m$, the estimator is measurable, the finite-budget convention is valid, and the lower-bound index is a moment index. This is conditional Gaussian approval, not an independent unconditional approval of the main analytic theorem.
+- `independent-all-dimensions/audit.txt`: terminal **APPROVE WITH MINOR CLARIFICATIONS**, with runner status `COMPLETE`, carrier exit `0`, sentinel `complete`, and an exact review digest in its result. It directly checks the frozen physical formulas, both signs, every angular degree, both minimax transfers, and independently derives the constant (9.5). No new finite replay was needed.
+- `oracle-all-dimensions.txt`: terminal **analytic repair passes; full theorem conditionally accepted**. It accepts the finite-polydisk step, Laurent–log convergence, exact Gamma constant, monodromy, Cauchy geometry, negative-mass case and all angular modes. It retains three dependency qualifications: actual (21.1)–(21.9), (21.43) and Lemma 22.1; applicability of Theorems 22.5–22.6 at $J=\{0\}$; and the dimension-dependent Gaussian transfer. Those premises are identified and checked in §§1, 8–9 and in the independent extension audit; Pro itself did not provide an unconditional certification of them. Its stream has the terminal `[DONE]` marker. The extension status was updated only after these actual terminal artifacts were read.
+
+The existing author replay and independent SymPy replay, together with their saved results, are reproducibility supplements. They check specified algebraic identities and finite ranges. The convergent series bounds, all-degree ODE estimates, finite fixed continuation chains, and the cited standard analytic Dirichlet and three-ball estimates carry the infinite-dimensional argument. No finite matrix or finite replay is promoted to a proof of a universal estimate.
+
+The scope is spectral and linearized, with measurement frequency zero and fixed nonzero first frequency. Sections 2–8 prove the initial 3D instance; §9 treats each fixed $n\ge3$ under (9.1), with its distinct review qualifications above. Smooth directions have exact-volume nonlinear realizations as tangents, with possibly direction-dependent amplitude intervals. The full-kernel norm is the physical $L^2$ norm specified above, and the Gaussian experiment has normalized real readings. Unrestricted nonlinear finite-amplitude stability or identification, a nonzero measurement-frequency analogue, dimension two, and uniform parameter limits are outside these conclusions.
+
+Canonical ingest, source registration, Git delivery, and PR work were not executed in this staging pass. The existing post-publication assembly remains pending **Q6.1 §22**; this manuscript does not mark that dependency complete. There are no new Lean claims or coverage records.
+
+## 追加锚（本行以下为增补区）

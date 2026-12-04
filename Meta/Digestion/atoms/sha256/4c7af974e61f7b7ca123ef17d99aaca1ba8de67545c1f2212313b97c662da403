@@ -1,0 +1,64 @@
+**Lemma 3.1 (Uniform exact germ).** There are a fixed smaller real patch $U\Subset D$ and a fixed $a_*>0$ such that, for every real $v$ in its chart and $0<\zeta<a_*$,
+
+$$
+\mathcal F_v(\zeta)=B_v(\zeta)\log\zeta+C_v(\zeta),\qquad
+\sup_{|\zeta|<a_*}(|B_v|+|C_v|)\le C\|h\|_0,
+\tag{3.3}
+$$
+
+with $B_v,C_v$ holomorphic and
+
+$$
+B_v(0)=-\frac{\partial_tZ(v,0)}{8\pi},\qquad
+\partial_tZ(v,0)=\Omega(v)^3\partial_{\rm in}z(Fv).
+\tag{3.4}
+$$
+
+Here $\partial_{\rm in}=-\partial_\nu$. For the actual normalized kernel $T=4K_z$, the logarithmic coefficient is $-\Omega(v)^3\partial_{\rm in}z(Fv)/(2\pi)$.
+
+*Proof.* Put $m_0=\|h\|_0$. Homogeneous analytic Dirichlet regularity on collars separated from $K$, starting from $\|z\|_{L^2(B)}\le Cm_0$ as proved in §7, supplies a uniform analytic radius. Choose $r_0$ only afterwards so that, after translating $v$ to zero,
+
+$$
+Z(q)=\sum_{m\ge1}Z_m(q),\qquad
+|Z_m(\omega)|\le Cm_0a^{-m},\qquad a>4r_0.
+\tag{3.5}
+$$
+
+The $Z_m$ are homogeneous of degree $m$. The constant term and the boundary Taylor series vanish since $Z(u,0)=0$.
+
+Split the integral at $|q|=r_0$. On the far region the roots in $\zeta$ of $(u_1-\zeta)^2+u_2^2+t^2$ have modulus $|q|\ge r_0$. For $|\zeta|<r_0/4$ there is a uniform branch of its complex power. Its absolute integral is controlled by the physical $L^2$ bound on $z$, as this region stays away from both local boundary sources. This also handles chart infinity at the remote cap. Hence the far integral is holomorphic with bound $Cm_0$.
+
+For real $0<\zeta<r_0/4$, split the remaining half-ball at $|q|=2\zeta$. The inner dilation $q=\zeta W$ gives
+
+$$
+I_{\rm in}(\zeta)=\sum_{m\ge1}d_m\zeta^{m-1},\qquad
+d_m=\frac1{4\pi^2}\int_{H\cap\{|W|<2\}}
+ \frac{Z_m(W)W_3^2}{|W|^3|W-e_1|^3}\,dW.
+\tag{3.6}
+$$
+
+The weight is integrable at both boundary singularities, and $|d_m|\le Cm_0(2/a)^m$. Thus this is a convergent holomorphic series.
+
+On $2\zeta<r<r_0$, expand the second denominator with the convergent Gegenbauer series, whose coefficients satisfy $|C_j^{3/2}(x)|\le(j+1)(j+2)/2$ on $[-1,1]$. The result is
+
+$$
+\begin{aligned}
+I_{\rm out}(\zeta)&=\frac1{4\pi^2}
+  \sum_{m\ge1,j\ge0}c_{mj}\zeta^j\int_{2\zeta}^{r_0}r^{m-j-2}\,dr,\\
+c_{mj}&=\int_{S^2_+}Z_m(\omega)\omega_3^2C_j^{3/2}(\omega_1)\,d\omega,
+\qquad |c_{mj}|\le Cm_0a^{-m}(j+1)^2.
+\tag{3.7}
+\end{aligned}
+$$
+
+Only $j=m-1$ produces a logarithm, giving
+
+$$
+B_v(\zeta)=-\frac1{4\pi^2}\sum_{m\ge1}c_{m,m-1}\zeta^{m-1}.
+\tag{3.8}
+$$
+
+For all other terms the radial integral is $[r_0^{m-j-1}-(2\zeta)^{m-j-1}]/(m-j-1)$, with denominator of magnitude at least one. The upper-end coefficients, grouped by $j$, are bounded by $Cm_0(j+1)^2r_0^{-j-1}\sum_m(r_0/a)^m$. The lower-end coefficients, grouped by $m$, are bounded by $Cm_0(2/a)^m\sum_j(j+1)^22^{-j}$. These are convergent power series on a smaller fixed disk. The logarithmic series and the terms involving $\log(r_0/2)$ converge there as well. This proves the exact representation (3.3), with one power of the logarithm and uniform bounds; it is not merely an asymptotic expansion.
+
+Finally $Z_1(q)=\alpha t$, where $\alpha=\partial_tZ(v,0)$. Since $\int_{S^2_+}\omega_3^3d\omega=\pi/2$, (3.8) gives $B_v(0)=-\alpha/(8\pi)$. Conformality and the zero boundary trace give the second identity in (3.4). All endpoint factors are known and nonzero on the fixed chart.
+

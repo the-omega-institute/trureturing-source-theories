@@ -1,0 +1,62 @@
+## 4. Uniform physical continuation with a real source
+
+Fix the source point $x$ real throughout. Symmetry and the Dirichlet Green representation give
+
+$$
+v_x=(-\Delta_D)^{-1}[zP_0(\cdot,x)],\qquad
+K_z(x,y)=-\partial_{\nu_y}v_x(y).
+\tag{4.1}
+$$
+
+For compact separated real pairs $(x,y)$ outside $K$, analytic zero-trace collar estimates give $|z(X)|\le Cm_0\operatorname{dist}(X,\Sigma)$ near $x$. Consequently
+
+$$
+|z(X)P_0(X,x)|\le
+ Cm_0\frac{\operatorname{dist}(X,\Sigma)^2}{|X-x|^3},\qquad
+\|zP_0(\cdot,x)\|_1+\|v_x\|_1\le Cm_0.
+\tag{4.2}
+$$
+
+The first bound is integrable; away from $x$ use the global $L^2$ estimate. Positivity of the harmonic Dirichlet Green kernel and boundedness of its integrated kernel, the torsion function, give the second $L^1$ bound. To identify the actual boundary trace, truncate the source near $x$. The approximants agree on the separated observation collar. Their Green solutions converge in $L^1$; local homogeneous boundary estimates make their normal traces converge there. Dominated convergence in the Poisson boundary integral gives precisely (4.1).
+
+On each observation collar separated from $x,K$, the source in (4.1) has uniform analytic factorial bounds: the explicit Poisson denominator stays away from zero, and $z$ has analytic collar estimates. Apply Lemma 22.1 with mass zero to $v_x$. On fixed smaller charts,
+
+$$
+|\partial_y^\alpha K_z(x,y)|\le C_*m_0B_*^{|\alpha|}|\alpha|!.
+\tag{4.3}
+$$
+
+The two-coordinate Taylor series then converges on a common complex polydisk of coordinate radius $r$ with $2B_*r<1/2$, and is bounded by $2C_*m_0$. The multinomial identity controls each total degree. The real Taylor remainder tends to zero, so this holomorphic germ equals the physical real trace. Thus integrability supplies a solution norm; analytic elliptic regularity supplies analyticity.
+
+Use the single Kelvin boundary chart omitting the center of $K$ for the following compact construction. Choose $v_0\in D$, $0<4b<a_*$, $I=[b,2b]$, and a compact real path $\gamma$ from a smaller rectangle in $N$ to $w_0=v_0+(3b/2)e_1$ in $A\setminus\{v_0\}$. The path has positive distance $d$ from $v_0$ and positive distance from $K$. Shrink $U$ around $v_0$ to chart radius $\epsilon<\min(d/4,b/8)$. For every real $v\in U$ and $\zeta\in I$, follow $\gamma$ and then the straight chart segment from $w_0$ to $v+\zeta e_1$. On the first segment the distance to $v$ is at least $3d/4$; on the final segment its $e_1$ separation is at least $b-\epsilon$. Choose the local strip small enough to stay away from $K$. The resulting whole family is compact and separated. It uses this one chart, so analytic transition compatibility creates no additional issue.
+
+Take common-radius holomorphy polydisks of radius $4r$ along this family, bounded by $Cm_0$. Initially, a bounded holomorphic function small on a real interval is power-small on a smaller complex disk: slit an interior disk along that interval and apply the subharmonic maximum principle to its logarithmic absolute value. The slit has positive harmonic measure on the fixed smaller disk. Apply this in the first coordinate with the second real, then in the second with the first complex, to thicken a real square. This gives an initial exponent $a_0>0$.
+
+For the subsequent polydisk step, three-circles on each complex line through its center bounds the maximum at radius $2r$ by the geometric mean of the maxima at $r,4r$. Space successive centers by at most $r/2$ in maximum-coordinate norm; the next radius-$r$ polydisk lies in the preceding radius-$2r$ polydisk. After $J$ steps, an initial bound $\varepsilon$ becomes
+
+$$
+C_Jm_0^{1-a}\varepsilon^a,\qquad a=a_0 2^{-J}>0.
+\tag{4.4}
+$$
+
+A finite grid covers the terminal strip. Both the maximum $J$ and the constants are uniform in $v,\zeta,h$.
+
+Let $\delta=\|Th\|_Y$. On fixed smaller measured rectangles, the real gradient bound $Cm_0$ and four-dimensional volume imply
+
+$$
+\|K_z\|_{L^\infty(D_1\times N_1)}
+ \le Cm_0^{2/3}\delta^{1/3}.
+\tag{4.5}
+$$
+
+Indeed, a peak of size $a$ supplies a ball of radius comparable to $a/m_0$ with amplitude at least $a/2$, so $\delta^2\ge ca^6/m_0^4$. Fixed margins handle chart edges. Known surface Jacobians and the physical factor four enter only the fixed constants. When $\delta/m_0$ is large the same later inequalities follow by enlarging constants. Combining (4.4)–(4.5) and (3.2),
+
+$$
+\sup_{v\in U,\,\zeta\in I}|\mathcal F_v(\zeta)|
+ \le Cm_0^{1-\theta_0}\delta^{\theta_0},\qquad
+\theta_0=a/3>0.
+\tag{4.6}
+$$
+
+Only the observation coordinate of a fixed real-source solution was complexified. This inference does not change the physical measured patches and does not continue a complex point-source kernel through its diagonal.
+

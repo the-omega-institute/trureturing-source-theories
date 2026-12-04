@@ -1,0 +1,34 @@
+**Lemma 9.3 (Uniform continuation and negative-mass radial estimate).** In dimension $n$, the source $zP_0(\cdot,x)$ is bounded near its real source by $Cm_0\operatorname{dist}(X,\Sigma)^2/|X-x|^n$. Its radial integral is of order $\int r\,dr$, so the real-source $L^1$, factorial, and fixed-polydisk arguments remain available. With $d=n-1$ observation coordinates choose $dB_*r<1/2$ for the Taylor sum, and $nB_*r<1/2$ for the collar of $Z$. The equation for $z$ is $(-\Delta+\kappa)z=0$; the Green equation for $v_x$ in (4.1) still has mass zero. The initial real product dimension is $2(n-1)$, giving exponent $1/n$ in place of $1/3$ in (4.5). The initial slit thickening uses $n-1$ coordinates, and a compact path in $(\Sigma\setminus K)\setminus\{v\}$ exists for $n\ge3$. All lengths and radii stay fixed.
+
+The spectral gap is $\lambda_1(B_R^n)+\kappa>0$, including when $\kappa<0$, and
+
+$$
+\|(-\Delta_D+\kappa)^{-1}\|_{2\to2}
+ \le[\lambda_1(B_R^n)+\kappa]^{-1}.
+\tag{9.9}
+$$
+
+For every angular degree the regular radial solution has
+
+$$
+q_l(r)=(r/R)^l\frac{W_l(r)}{W_l(R)},\quad W_l(0)=1,\quad
+(r^{2l+n-1}W_l')'=\kappa r^{2l+n-1}W_l.
+\tag{9.10}
+$$
+
+Its entire even series has coefficient ratio $\kappa/[4j(l+j+n/2-1)]$. A first zero at $R'\le R$ would give a nonzero zero-Dirichlet solution on $B_{R'}$, contradicting the gap and domain monotonicity. Hence $W_l>0$. For $\kappa\ge0$, $W_l$ increases and $0\le W_l'/W_l\le\kappa r/(2l+n)$, giving $e^{-\kappa R^2/(2n)}\le W_l(r)/W_l(R)\le1$. For $\kappa<0$, it decreases and is at most one; integration of (9.10) gives
+
+$$
+|W_l'(r)|\le\frac{|\kappa|r}{2l+n},\qquad
+W_l(R)\ge1-\frac{|\kappa|R^2}{2(2l+n)}.
+\tag{9.11}
+$$
+
+This is at least $1/2$ for all sufficiently high degrees. The finitely many remaining positive endpoint values have a positive minimum. Thus $c(r/R)^l\le q_l(r)\le C(r/R)^l$ for all $l$ and both signs of $\kappa$. Integrating $r^{2l+n-1}$ gives $\|z\|_{L^2(B)}^2\le C^2(R/n)m_0^2$ and the lower bound $c^2\sum_{l,j}|h_{lj}|^2R^{-2l}\rho^{2l+n}/(2l+n)$ on $\|z\|_{L^2(B_\rho)}^2$. Consequently the physical low-mode cost is at most $c^{-1}R^{(n-1)/2}\rho^{-n/2}\sqrt{2k+n}(R/\rho)^k$. Combine the fixed interior power bound with weighted arithmetic-geometric mean as in §7 to obtain (2.1). The exact tail is $[1+(k+1)(k+n-1)/R^2]^{-s/2}\|h\|_s$, giving (2.2) for every real $s>0$.
+
+In the Cauchy crossing, choose the local ball small enough that $-\Delta+\kappa$ with zero local Dirichlet data is coercive even for $\kappa<0$. The same $H^{-1}$ correction and fixed geometry apply. A harmonic lift uses $\cos(\sqrt\kappa\,t)$ for positive $\kappa$, one for zero mass, and $e^{\sqrt{-\kappa}t}$ for negative $\kappa$, on a fixed interval with upper and lower bounds. This gives the fixed interior power bound just used. The mean-zero $L^2$ density argument and the compact residual estimator from §7 use the same constraints and norm (9.2), so they extend without an extra boundary-regularity budget.
+
+For the actual volume antecedent, solve $\Delta w=\lambda_0(w^{1+r_{\rm phys}}-w)$ with trace $1+th+u\chi_R$ and volume $\int_Bw^\ell dx$, $\ell=2n/(n-2)$. The coercive Dirichlet linearization is $L_\kappa$ for either sign. Its radial torsion has positive constant $\vartheta_\kappa=-\partial_\nu T_\kappa$, and $\int_BE_\kappa h=\vartheta_\kappa\int_\Sigma h=0$. The volume derivatives are zero in $t$ and $\ell\vartheta_\kappa I_R>0$ in $u$, giving $u(t)=O_h(t^2)$, positivity, and exact volume. The traces on $D,N$ stay one, $Q_w(\lambda_0)=0$, and (21.9) gives precisely $Th=\kappa K_{E_\kappa h}$ at $\mu=0$. This checks the physical dependency for each sign without a uniform nonlinear amplitude claim.
+
+For Gaussian transfer let $d=n-1$. Use the smaller-rectangle proof of stability as in §8, and choose the rectangles with $dBr<1/2$ so separate total-degree Taylor approximation is exponential. Each physical polynomial space has dimension $\binom{k+d}{d}$, so $p=\binom{k+d}{d}^2=O(k^{2d})$. Real physical orthonormal bases, extended by zero, give actual unit probes. With $q=\lfloor m/p\rfloor$ replications the variance is exactly $p\sigma^2/q\le2\sigma^2p^2/m$, and the bias is at most $CM^2e^{-2ck}$ in squared norm. Choose $k=\lceil A\log m\rceil$, $2cA\ge1$, after feasibility holds. At threshold $t=Mm^{-1/4}$ the bad-event contribution to risk is at most $CM^2m^{-1/2}+C\sigma^2(\log m)^{4d}m^{-1/2}$; below the fixed feasibility threshold use the zero estimator. The residual estimator and bound (8.4) therefore give exponent $2s$. The lower alternatives at $J=\{0\}$, their physical norms and multiplier, and the entropy calculation (8.6) are unchanged in every fixed dimension by Lemma 22.3 and Theorem 22.6. This verifies the Gaussian transfer and completes Theorem 9.1. The theorem covers neither $\lambda_0=0$ nor nonzero measurement frequency, and asserts no uniform constants while changing parameters.
+

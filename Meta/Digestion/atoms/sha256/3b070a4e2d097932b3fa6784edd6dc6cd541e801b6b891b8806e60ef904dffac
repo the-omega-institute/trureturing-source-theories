@@ -1,0 +1,26 @@
+## 3. The convergent three-dimensional logarithmic germ
+
+Fix a Möbius half-space-to-ball map $F$, with its omitted boundary point at the center of $K$, and conformal scale $\Omega$. Before a fixed rotation one may use
+
+$$
+F(u,t)=\frac{R(2u_1,2u_2,|u|^2+t^2-1)}{|u|^2+(t+1)^2},\qquad
+\Omega(u,t)=\frac{2R}{|u|^2+(t+1)^2}.
+\tag{3.1}
+$$
+
+In this fixed chart the harmonic Poisson covariance and the product integral are
+
+$$
+\begin{aligned}
+P_B(Fq,Fv)&=\Omega(q)^{-1/2}\Omega(v)^{-3/2}P_H(q,v),\\
+P_H((u,t),v)&=\frac{t}{2\pi(|u-v|^2+t^2)^{3/2}},\\
+\mathcal F_v(\zeta)&:=\Omega(v)^{3/2}\Omega(v+\zeta e_1)^{3/2}
+                       K_z(Fv,F(v+\zeta e_1))\\
+&=\int_H Z(q)P_H(q,v)P_H(q,v+\zeta e_1)\,dq,
+\qquad Z(q)=\Omega(q)^2z(Fq).
+\tag{3.2}
+\end{aligned}
+$$
+
+This transforms harmonic measurement kernels. It does not apply harmonic Kelvin covariance to the massive solution $z$.
+

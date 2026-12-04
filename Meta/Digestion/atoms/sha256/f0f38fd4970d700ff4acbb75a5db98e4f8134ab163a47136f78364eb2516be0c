@@ -1,0 +1,4 @@
+**Corollary 2.2 (Sharp full-kernel adversarial rate).** For fixed $s,M>0$, the minimax worst-case $L^2$ error for truths in $\mathcal H_s(M)$ and additive $Y$ error of norm at most $\delta$ has order $M[\log(CM/\delta)]^{-s}$ as $\delta/M\to0$. The minimax expected squared error, allowing randomized reconstruction, has the squared order.
+
+*Proof.* Minimize the residual over the closed supported mean-zero $H^s$ radius-$M$ ball; §7 proves existence, uniqueness, and measurability. Against a smooth truth the difference has $H^s$ norm at most $2M$ and data norm at most $2\delta$, giving the upper bound. Theorem 22.5 at exactly $J=\{0\}$ supplies the lower bound using $0,Mz_k$ in the same smooth truth class and the same operator $4K_{E_4h}$. Allowing outputs in the closed ball does not enlarge the lower-bound truth class. Its midpoint and randomized squared-loss arguments therefore apply directly.
+
