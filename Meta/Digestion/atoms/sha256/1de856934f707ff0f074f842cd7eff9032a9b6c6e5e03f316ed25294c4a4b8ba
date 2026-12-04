@@ -1,0 +1,52 @@
+**Proposition 21.1 (Volume coefficient and exact-volume realization).**
+There is a positive constant $\vartheta_\kappa$ such that
+
+$$
+\begin{aligned}
+L_\kappa T_\kappa&=1,\quad T_\kappa|_\Sigma=0,
+&\vartheta_\kappa&=-\partial_\nu T_\kappa|_\Sigma>0,\\
+\int_BE_\kappa\eta\,dx&=\vartheta_\kappa\int_\Sigma\eta\,dS,
+&\dot{\operatorname{Vol}}(g_w)&=
+\ell\vartheta_\kappa\int_\Sigma\dot\eta\,dS.
+\tag{21.12}
+\end{aligned}
+$$
+
+When $\lambda_0=0$, $T_0=(R^2-|x|^2)/(2n)$ and
+$\vartheta_0=R/n$, so the volume derivative is exactly
+$\ell(R/n)\int_\Sigma\dot\eta=(2R/a)\int_\Sigma\dot\eta$.
+Every $E_\kappa(\tau b_C+h)$, $h\in X_s$, is attained by positive
+exact-volume factors in its selected experiment, with the exact
+patch scales of (21.8).
+
+*Proof.* Coercivity from (21.1), the maximum principle and Hopf's
+lemma give $T_\kappa>0$ inside and negative outward derivative.
+Rotational uniqueness makes $T_\kappa$ radial, so this derivative
+is constant. Green's identity with $L_\kappa E_\kappa\eta=0$
+gives (21.12), including its outward-normal sign. Differentiating
+the actual volume $\int_Bw^\ell dx$ gives its last formula.
+
+For flux choose the boundary trace
+
+$$
+\eta_F(t,u)=e^{-a\tau t}\chi_D+e^{a\tau t}\chi_N+t h+u\chi_R.
+\tag{21.13}
+$$
+
+For scalar choose instead
+
+$$
+\eta_S(t,u)=e^{n\tau t}\chi_D+e^{a\tau t}\chi_N
+                     +t(h-\tau\gamma_S\chi_R)+u\chi_R.
+\tag{21.14}
+$$
+
+For $w=\mathcal W(\eta_C(t,u))$ the derivative of volume in $t$
+at $(0,0)$ is zero, while that in $u$ is
+$\ell\vartheta_\kappa I_R>0$. The scalar implicit function theorem
+gives $u(t)=O(t^2)$ with volume exactly $|B|$. The measured traces
+are unchanged by the cap correction. Positivity, regularity and
+spectral admissibility follow from the local solution map and
+(21.1)–(21.2). Thus exact volume imposes ordinary mean zero on
+the total tangent boundary trace even when $\lambda_0\ne0$.
+

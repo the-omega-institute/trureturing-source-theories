@@ -1,0 +1,65 @@
+**Lemma 21.2 (Continuation and cap injectivity).** Let
+$z=E_\kappa\eta$ with $\eta\in H^s(\Sigma)$ and $s$ as above.
+If its boundary trace is analytic on a connected open
+$A\subset\Sigma$ containing $D,N$, and $T_z^\mu$ vanishes for
+all $D,N$-supported pairs, then $\eta|_A=0$. If additionally
+$\eta$ is supported in a finite union of pairwise disjoint closed
+caps away from $\overline D\cup\overline N$, then $z=0$ and
+$\eta=0$. The same holds for smooth traces.
+
+*Proof.* The nonresonant Poisson bounds of Lemma 19.1 give
+
+$$
+|P_\mu(\xi,x)|\le C\frac{\operatorname{dist}(\xi,\Sigma)}
+                                      {|\xi-x|^n},\qquad
+\|K_z^\mu\|_{L^1(\Sigma\times\Sigma)}\le C^2\|z\|_{L^1(B)}.
+\tag{21.16}
+$$
+
+The latter follows by Tonelli from the uniform boundary integral
+bound for $P_\mu$. Thus this is the entire local bilinear kernel,
+with no additional diagonal distribution. Analytic boundary data
+and the analytic constant-coefficient equation give analytic
+extension of $z$ across $A$. The Dirichlet resolvent argument of
+§19.2 makes $K_z^\mu$ separately analytic there off the diagonal:
+for fixed $y$, apply analytic boundary regularity to
+$(-\Delta-\mu)_D^{-1}[zP_\mu(\cdot,y)]$ away from $y$ and take
+its negative outward derivative. Finite regularity at the remote
+caps causes no loss in this local argument; $z$ is bounded globally.
+
+Since $\dim A=n-1\ge2$, removing a point leaves it connected.
+Continue the zero kernel first in one boundary variable and then
+the other to obtain zero off the diagonal on $A\times A$.
+Its $L^1$ representative implies zero of the entire local form.
+For local $f_k=\chi e^{ik\phi}$, with real smooth $\chi,\phi$
+and $d\phi\ne0$ on $\operatorname{supp}\chi\Subset A$, the
+boundary layers of Lemma 19.2 give, using inward distance $t$,
+
+$$
+\begin{aligned}
+\lim_{k\to\infty}kT_z^\mu(f_k,\overline f_k)
+ &=\int_A\eta\frac{|\chi|^2}{2|d\phi|}\,dS,\\
+\lim_{k\to\infty}k^2T_z^\mu(f_k,\overline f_k)
+ &=\int_A\partial_tz\frac{|\chi|^2}{4|d\phi|^2}\,dS
+       \quad\text{if }\eta|_A=0,
+\qquad \partial_t=-\partial_\nu.
+\tag{21.17}
+\end{aligned}
+$$
+
+The leading layers are $\chi e^{\pm ik\phi}e^{-kt|d\phi|}$;
+the normal integrals are $(2k|d\phi|)^{-1}$ and
+$(4k^2|d\phi|^2)^{-1}$. Arbitrarily many local parametrix terms,
+corrected with the fixed nonresonant Dirichlet inverse, make the
+global remainder negligible at these two orders. This uses only
+local smoothness and a bounded multiplier elsewhere, exactly as
+in (20.11), (20.17). Hence the first limit recovers $\eta|_A=0$.
+For cap-supported data their connected complement provides $A$;
+the second limit gives $\partial_\nu z=0$ there. Extension by zero
+across a smaller patch and unique continuation for
+$-\Delta+\kappa$ give $z=0$. When $\kappa=0$, the explicit
+Kelvin reflection in (20.15) is another justification of extension
+across the zero-trace region. For nonzero $\kappa$, analytic
+Dirichlet regularity supplies it; the harmonic Kelvin formula is
+not used for a massive equation.
+

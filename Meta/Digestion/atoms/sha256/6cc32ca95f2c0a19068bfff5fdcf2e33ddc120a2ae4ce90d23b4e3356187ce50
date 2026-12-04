@@ -1,0 +1,30 @@
+**Proposition 21.3 (Rotation eliminates the entire flux control).**
+For every real $\tau$ and every real $H^s$ trace $h$ supported in
+$K$, without a mean or norm restriction,
+
+$$
+T_{E_\kappa(\tau b_F^0+h)}^\mu=0\text{ on all cross tests}
+\quad\Longrightarrow\quad h=0.
+\tag{21.18}
+$$
+
+*Proof.* Let $L$ be rotation through $\pi$ in the horizontal
+$(e_1,e_2)$-plane. It fixes the axial coordinate and $b_F^0$,
+preserves $D,N$, and maps $K$ to the disjoint opposite cap
+$K^-=-K=\{R\omega:\omega_1\le-\sqrt3/2\}$. Equivariance gives
+
+$$
+T_{z\circ L}^\mu(f,\psi)=T_z^\mu(f\circ L,\psi\circ L),
+\qquad
+z-z\circ L=E_\kappa(h-h\circ L).
+\tag{21.19}
+$$
+
+Both original and rotated full cross forms vanish, so their
+difference does. Its trace is supported in $K\cup K^-$.
+These caps are disjoint and away from the measured closures;
+their complement in $S^{n-1}$ is connected. Lemma 21.2 forces
+$h=h\circ L$. Their disjoint supports force $h=0$.
+This operation is on the moment form after the physical endpoint
+factors have canceled in (21.9); it introduces no reverse experiment.
+

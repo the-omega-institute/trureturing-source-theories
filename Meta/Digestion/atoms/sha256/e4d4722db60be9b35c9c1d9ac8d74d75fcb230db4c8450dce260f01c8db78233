@@ -1,0 +1,23 @@
+**Batch navigation.** This appendix resolves the fixed axial flux
+forcing left open in §20.5. The ball, polar patches, equatorial control
+cap and complementary axial cutoffs of §20 stay fixed. Rotation first
+eliminates every cap-supported compensator. A reflected half-ball
+identity then detects the axial forcing; an exact angular-mode lift
+removes the restriction that the second frequency lie below the first
+eigenvalue. The first frequency may also be nonzero, under the explicit
+gap below. The scalar companion retains its different physical patch
+scales. Both conventions have exact-volume realizations, finite
+certificates for each bounded control budget, and nonlinear lower
+bounds under bounded relative compensation.
+
+The antecedents are §§18–20: the separate physical experiments of §18,
+the continuation, boundary recovery and constrained range tests of
+§19, and the fixed geometry and scalar obstruction of §20. The baseline
+through §19 is `6c765e0b69787d4144d0c37b71a4c2d802f8f917`.
+The pinned preceding manuscript consists of 1,814 lines followed by
+the 900-line §19 append and the 727-line §20 append, hence 3,441 lines.
+Earlier statements that flux or nonzero first frequency remained open
+refer to their original batches. This appendix adds the conclusions
+below without changing those earlier bytes or extending them to
+arbitrary transition geometries.
+

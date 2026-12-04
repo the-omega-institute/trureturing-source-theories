@@ -1,0 +1,106 @@
+**Lemma 21.4 (Explicit reflected sign factorization).** Set
+
+$$
+x=Re_n\in D,\qquad y=R\left(\frac35e_1-\frac45e_n\right)\in N,
+\qquad m=\frac{x+y}{|x+y|}=\frac{3e_1+e_n}{\sqrt{10}}.
+\tag{21.20}
+$$
+
+Let $S$ reflect in $m^\perp$ and let $H=B\cap\{u\cdot m>0\}$.
+Then the point-source moment is finite and strictly negative:
+
+$$
+\int_BZ(u)P_\mu^B(u,x)P_\mu^B(u,y)\,du<0.
+\tag{21.21}
+$$
+
+*Proof.* Since $|x|=|y|=R$, one has
+$x\cdot m=y\cdot m=|x+y|/2>0$, $Sx=-y$ and $Sy=-x$.
+Writing $W(u)=P_\mu^B(u,x)P_\mu^B(u,y)$, equivariance yields
+$W(-Su)=W(u)$ while $Z(-u)=-Z(u)$. Changing variables by
+$-S$, averaging, and then splitting the ball by $S$ give the exact
+identity, with its factor $1/2$,
+
+$$
+\begin{aligned}
+\int_BZW
+ &=-\int_B(Z\circ S)W
+  =\frac12\int_B(Z-Z\circ S)W\\
+ &=\frac12\int_H(Z-Z\circ S)(W-W\circ S)\,du.
+\tag{21.22}
+\end{aligned}
+$$
+
+For $u,v\in H$, the Dirichlet Green functions obey the image
+identity
+
+$$
+G_{H,\mu}(u,v)=G_{B,\mu}(u,v)-G_{B,\mu}(Su,v).
+\tag{21.23}
+$$
+
+The difference has its only pole in $H$ at $u=v$, and zero
+trace on both the flat and spherical faces. Uniqueness holds since
+$\mu<\lambda_1(B)\le\lambda_1(H)$. Taking the negative outward
+normal derivative in $v$ at an open spherical-face point gives
+
+$$
+P_\mu^H(u,v)=P_\mu^B(u,v)-P_\mu^B(Su,v)>0.
+\tag{21.24}
+$$
+
+The inequality follows from the positive Green function and Hopf's
+lemma on this smooth face. The whole-ball Poisson kernels are
+positive as well. To make the product sign explicit, write
+$A=P_\mu^B(u,x)$, $A'=P_\mu^B(Su,x)$,
+$B_1=P_\mu^B(u,y)$, $B_1'=P_\mu^B(Su,y)$. Then
+
+$$
+W(u)-W(Su)=(A-A')B_1+A'(B_1-B_1')>0
+\quad (u\in H).
+\tag{21.25}
+$$
+
+For the other factor, on the spherical face,
+
+$$
+\omega_n-(S\omega)_n=2(\omega\cdot m)m_n>0,
+\qquad b_F^0(\omega)-b_F^0(S\omega)\le0.
+\tag{21.26}
+$$
+
+There is strict inequality on a nonempty open part of that face.
+Indeed choose $p\in(-1/2,1/2)$ with $q'(p)>0$. On the equator
+$m^\perp\cap S^{n-1}$ the available latitudes range from
+$-3/\sqrt{10}$ to $3/\sqrt{10}$. Choose $\omega_0$ there of
+latitude $p$ and set
+$\omega(\varepsilon)=\cos\varepsilon\,\omega_0+
+\sin\varepsilon\,m$. Its latitude and that of its reflection
+stay near $p$ and are strictly ordered for small $\varepsilon>0$.
+The trace difference is then strictly negative. On the plane face
+$Z-Z\circ S=0$, and in $H$ it solves $L_\kappa(Z-Z\circ S)=0$.
+The maximum principle applies since
+$\lambda_1(H)+\kappa>0$ by (21.1). Its strong form gives
+
+$$
+Z(u)-Z(Su)<0\quad(u\in H).
+\tag{21.27}
+$$
+
+Together (21.22), (21.25), (21.27) give the strict negative sign.
+For integrability, near $x$ the separated factor at $y$ is
+$O(\operatorname{dist}(u,\Sigma))$, so the product is bounded by
+$C\operatorname{dist}(u,\Sigma)^2/|u-x|^n$, an integrable
+function; the same holds near $y$ and reflected sources.
+The moment is continuous near the separated pair $(x,y)$.
+Nonnegative smooth boundary probes in sufficiently small
+neighborhoods of these points therefore have a negative moment.
+
+The same proof of (21.27) holds for every unit normal $m$ with
+$m_n>0$. For $0<m_n<1/2$, the equatorial latitude range
+$[-\sqrt{1-m_n^2},\sqrt{1-m_n^2}]$ contains such a $p$, so the
+preceding perturbation works. For $m_n\ge1/2$, the boundary point
+$\omega=m$ has trace difference $-2a<0$ by the fixed tails of $q$.
+This general reflection ordering of the original coefficient is
+the input used in the dimension lift below.
+

@@ -1,0 +1,167 @@
+**Theorem 21.6 (Every distinct nonresonant second frequency).**
+For (21.1)–(21.3) and every $\mu$ in (21.2),
+
+$$
+\left.
+\begin{gathered}
+\tau\in\mathbb R,\quad h\in H^s(\Sigma;\mathbb R),
+\quad\operatorname{supp}h\subset K,\\
+T_{E_\kappa(\tau b_F^0+h)}^\mu(f,\psi)=0
+\quad\text{for all }f\in C_c^\infty(D),\ \psi\in C_c^\infty(N)
+\end{gathered}
+\right\}
+\quad\Longrightarrow\quad \tau=0,\quad h=0.
+\tag{21.30}
+$$
+
+This includes smooth controls without any amplitude or mean
+restriction. In particular, no cap-only compensator of finite
+$H^s$ norm cancels the entire physical second-frequency derivative
+at $\tau=1$, even on the zero-volume slice.
+
+*Proof.* Proposition 21.3 already forces $h=0$. It remains to
+detect $Z$ for arbitrary nonresonant $\mu$, possibly above the
+original first eigenvalue. Choose two horizontal coordinates and
+write the original point as $(v,u_1,u_2)$, $v\in\mathbb R^{n-2}$,
+with the axial coordinate among the components of $v$. Put
+$\varrho=(u_1^2+u_2^2)^{1/2}$. Choose an integer $j\ge0$ such that
+
+$$
+d=n+2j,\qquad k=2+2j,\qquad
+\lambda_1(B_R^d)>\max\{\mu,0\}.
+\tag{21.31}
+$$
+
+Such a $j$ exists. For $v_0\in H_0^1(B_R^d)$, integration by
+parts with the vector field $X$ gives
+$d\|v_0\|_2^2\le2R\|v_0\|_2\|\nabla v_0\|_2$,
+hence $\lambda_1(B_R^d)\ge d^2/(4R^2)$.
+
+Write lifted points as $(v,Y)$ with $Y\in\mathbb R^k$. Choose
+nonnegative nonzero smooth boundary traces $F,G$, depending only
+on axial latitude, with respective supports strictly inside
+
+$$
+\frac9{10}<x_n/R<\frac{19}{20},\qquad
+-\frac{17}{20}<y_n/R<-\frac45.
+\tag{21.32}
+$$
+
+Their solutions $V_F,V_G$ of $-\Delta_d-\mu$ on $B_R^d$ are
+$O(k)$-invariant in $Y$. Let a superscript $0$ denote restriction
+to $Y=(u_1,u_2,0,\ldots,0)$. For the polynomial
+$Q_j(u_1,u_2)=(u_1+iu_2)^j$, take original-dimensional probes
+
+$$
+f=Q_j F^0,
+\qquad \psi=\overline{Q_j}\,G^0.
+\tag{21.33}
+$$
+
+They are smooth and supported in the original fixed $D,N$.
+For a radial-in-$Y$ function $V(v,\varrho)$, the exact identity is
+
+$$
+\Delta_n(Q_jV^0)
+=Q_j\left(\Delta_vV+\partial_\varrho^2V
+                     +\frac{1+2j}{\varrho}\partial_\varrho V\right)^0
+=Q_j(\Delta_dV)^0.
+\tag{21.34}
+$$
+
+Both sides extend smoothly across $\varrho=0$. Original-dimensional
+nonresonance identifies the solutions, so
+$P_\mu^{(n)}f=Q_jV_F^0$ and
+$P_\mu^{(n)}\psi=\overline{Q_j}V_G^0$ exactly.
+
+Define the lifted coefficient
+$Z_d(v,Y)=Z_n(v,|Y|,0)$, with $Z_n=Z$. Axial symmetry makes
+this a bounded continuous function depending only on axial
+coordinate and total horizontal radius. It is odd under central
+inversion. It need not solve the lifted equation. Polar integration
+in the original two transverse coordinates has radial measure
+$|S^1|\varrho^{2j+1}d\varrho$ after multiplication by
+$Q_j\overline{Q_j}$; in the lifted $k$ coordinates the measure
+is $|S^{1+2j}|\varrho^{2j+1}d\varrho$. Therefore
+
+$$
+T_Z^\mu(f,\psi)
+=\frac{|S^1|}{|S^{1+2j}|}\int_{B_R^d}Z_dV_FV_G\,dX
+=\frac{j!}{\pi^j}\int_{B_R^d}Z_dV_FV_G\,dX.
+\tag{21.35}
+$$
+
+These are unit-sphere areas; $|S^{1+2j}|=2\pi^{j+1}/j!$.
+The polynomial in (21.33) uses the physical coordinates $u_1,u_2$,
+so there is no extra power of $R$ in (21.35). The pairing is complex
+bilinear, not sesquilinear; the conjugate polynomial is part of
+the second probe and supplies the factor $\varrho^{2j}$.
+
+For each lifted boundary pair in the two supports, set
+$m=(x+y)/|x+y|$ and $S_dX=X-2(X\cdot m)m$.
+Their axial sum is greater than $R/20$, so $m_n>0$.
+As before $x\cdot m=y\cdot m>0$, $S_dx=-y$, $S_dy=-x$.
+To transfer the original reflection sign, write
+$m=\alpha e_d+m_ne_n$ in lifted space, with $\alpha\ge0$
+and $e_d$ a horizontal unit vector; if $\alpha=0$, choose any
+such $e_d$. Choose orthonormal original horizontal vectors $e,e'$
+and put $m^{(n)}=\alpha e+m_ne_n$ in the original space.
+This is possible since $n\ge3$. Decompose a lifted point as
+$X=se_d+te_n+X_\perp$ and define the original-dimensional point
+
+$$
+\iota_m(X)=se+te_n+|X_\perp|e'.
+\tag{21.36}
+$$
+
+Here $X_\perp$ includes all remaining horizontal coordinates,
+including any in the $v$ block. Let $S_n$ be reflection in
+$(m^{(n)})^\perp$, using the original axial vector $e_n$.
+Then
+
+$$
+\begin{gathered}
+|\iota_m(X)|=|X|,\qquad (\iota_m(X))_n=X_n,
+\qquad\iota_m(X)\cdot m^{(n)}=X\cdot m,\\
+\iota_m\circ S_d=S_n\circ\iota_m,
+\qquad Z_d(X)=Z_n(\iota_m(X)).
+\tag{21.37}
+\end{gathered}
+$$
+
+The reflection changes only $s,t$ and leaves $X_\perp$ unchanged.
+Consequently (21.27) in the original dimension gives
+
+$$
+Z_d(X)-Z_d(S_dX)
+=Z_n(\iota_m(X))-Z_n(S_n\iota_m(X))<0
+\quad\text{when }X\cdot m>0.
+\tag{21.38}
+$$
+
+This uses the original $L_\kappa$ maximum principle, with its
+actual mass $\kappa$. It asserts no higher-dimensional PDE for
+$Z_d$. On the other hand the two lifted Poisson kernels do solve
+the lifted second-frequency equation. By (21.31) the positive
+half-ball image identity (21.23)–(21.25) applies to them in
+dimension $d$. Oddness of $Z_d$ gives the same factor $1/2$
+identity (21.22), and (21.38) makes every lifted point-pair
+moment strictly negative. The separated supports make the
+Poisson products absolutely integrable. Integrating against
+$F(x)G(y)\ge0$ therefore gives
+
+$$
+\int_{B_R^d}Z_dV_FV_G\,dX<0,
+\qquad T_Z^\mu(f,\psi)<0.
+\tag{21.39}
+$$
+
+Real tests suffice: expansion of a nonzero complex bilinear
+pairing into the real and imaginary parts of its two arguments
+gives at least one nonzero real supported pairing. Thus the
+remaining equation $\tau T_Z^\mu=0$ forces $\tau=0$.
+The integer $j$ and the probes may depend on $\mu$. The conclusion
+covers every (21.2), not merely the complement of the zero set
+of one fixed pair. Exact original Dirichlet eigenvalues remain
+excluded.
+

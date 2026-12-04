@@ -1,0 +1,49 @@
+**Theorem 21.7 (Scalar scale-plus-cap injectivity).** Under the same
+geometry, gap and frequency assumptions,
+
+$$
+T_{E_\kappa(\tau b_S^0+h)}^\mu=0\text{ on all cross tests},
+\quad\operatorname{supp}h\subset K
+\quad\Longrightarrow\quad \tau=0,\quad h=0
+\tag{21.40}
+$$
+
+for real smooth or stated $H^s$ controls without a norm or mean
+restriction. The selected physical scalar derivative is the one
+in (21.9), with patch scales $e^{n\tau t},e^{a\tau t}$ for $w$.
+Its exact tangent-volume subclass is
+$E_\kappa(\tau b_S+h)$, $h\in X_s$, from (21.11).
+
+*Proof.* Reflection $\rho$ exchanges $D,N$ and preserves $K$.
+Symmetry of the moment form and equivariance give
+
+$$
+T_{z\circ\rho}^\mu(f,\psi)
+=T_z^\mu(f\circ\rho,\psi\circ\rho)
+=T_z^\mu(\psi\circ\rho,f\circ\rho).
+\tag{21.41}
+$$
+
+The last ordered pair is supported in $D,N$. A null full directed
+moment form therefore gives a null form for
+$z_+=(z+z\circ\rho)/2$, whose boundary trace is
+
+$$
+z_+|_\Sigma=\tau(n-1)+\frac{h+h\circ\rho}{2},
+\qquad z_+|_{\Sigma\setminus K}=\tau(n-1).
+\tag{21.42}
+$$
+
+It extends analytically across the connected complement of $K$
+by analytic Dirichlet regularity for $L_\kappa$. The first local
+coefficient in Lemma 21.2 forces $\tau(n-1)=0$, hence $\tau=0$.
+Return now to the original full vanishing equation, rather than
+only its even projection. Its remaining cap-supported tangent
+vanishes by that lemma's second coefficient and Cauchy uniqueness.
+The projection is on
+the symmetric moment form after scalar endpoint cancellation;
+the reflected tangent itself is not being asserted to cancel
+the scalar endpoint multipliers. This is the extension of
+Theorem 20.3 and Corollary 20.4 to nonzero first frequency and
+all distinct nonresonant second frequencies.
+
