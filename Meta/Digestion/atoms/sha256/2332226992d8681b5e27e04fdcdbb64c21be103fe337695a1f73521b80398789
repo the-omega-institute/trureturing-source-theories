@@ -1,0 +1,58 @@
+**Theorem 235.1 (Coupled heterogeneous entropy budget).** Under (234.1)–(234.2),
+
+$$
+\boxed{\quad
+\sum_j\frac{\beta_j}{M_j}e_B(T_j)^2\le\Delta,\qquad
+\sum_j\beta_je_B(T_j)
+\le\sqrt{[1+\operatorname{TV}(\alpha,\beta)]\Delta}
+\le\sqrt{2\Delta}.
+\quad}
+\tag{235.2}
+$$
+
+Here $\operatorname{TV}(\alpha,\beta)=\frac12\sum_j|\alpha_j-\beta_j|$. For matched weights the linear constant is one. All constants are independent of positive spectral minima and the number of physical blocks and labels. No optimality claim for the constants is needed.
+
+*Proof.* Apply the full supported physical identity (209.3) once to the channel tracing out both label and $K$, with the aggregate $P,Q$. On label $j$ put
+
+$$
+S_j=\ell_j\rho_j,\quad
+\mathcal E_{j,u}=S_j-T_jK_u-uK_uS_j,\quad
+H_{j,u}=L_{T_j}+uR_{S_j}.
+$$
+
+Both the residual and its superoperator in the full identity scale by $\beta_j$. Therefore
+
+$$
+\Delta=\sum_j\beta_j\int_0^\infty
+\langle\mathcal E_{j,u},H_{j,u}^{\dagger}\mathcal E_{j,u}\rangle\,du.
+\tag{235.3}
+$$
+
+The range condition includes singular sources and references. In a left eigenbasis of $T_j$ and right eigenbasis of $S_j$, a kernel entry of $H_{j,u}$ has $t_m=s_n=0$; every term of $S_j-T_jK_u-uK_uS_j$ then vanishes in that entry. This also covers $\ell_j=0$, when the residual is $-T_jK_u$.
+
+Since $\rho_j\le I$,
+
+$$
+0\le H_{j,u}\le G_{j,u}:=M_j(CL_B+uI_{\rm mat}),\qquad G_{j,u}>0.
+$$
+
+For a residual $\mathcal E\in\operatorname{ran}H$, completing the square on that range gives
+
+$$
+\langle\mathcal E,H^\dagger\mathcal E\rangle
+=\sup_X\{2\operatorname{Re}\langle\mathcal E,X\rangle-\langle X,HX\rangle\}
+\ge\langle\mathcal E,G^{-1}\mathcal E\rangle.
+\tag{235.4}
+$$
+
+The kernel component contributes zero. Thus this comparison does not order Moore–Penrose inverses on different supports. Its right side is $M_j^{-1}\|(CB+uI)^{-1/2}\mathcal E_{j,u}\|_2^2$.
+
+Distinct physical $K$ matrix blocks are orthogonal for this row weight. Discard the off-diagonal $K$ blocks. Although $K_u$ need not preserve each $E_i$, $K_u\otimes I_K$ preserves the physical $K$ blocks. The diagonal residual in block $i$ has the form in (235.1) with the admissible constant matrix $X_i=\ell_j(\rho_j)_{ii}$. Minimizing and integrating proves the squared budget. Weighted Cauchy–Schwarz gives the other assertions because
+
+$$
+\sum_j\beta_jM_j=\sum_j\max(\alpha_j,\beta_j)
+=1+\operatorname{TV}(\alpha,\beta)\le2.
+$$
+
+No conditional retained marginal has been substituted for $P$. $\square$
+

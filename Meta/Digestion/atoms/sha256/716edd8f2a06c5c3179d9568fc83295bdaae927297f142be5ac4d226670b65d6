@@ -1,0 +1,13 @@
+## 241. Intrinsic lower bounds against arbitrary collective reconstruction
+
+Define the reverse deficiency of this known binary experiment by
+
+$$
+\delta_N=\inf_{\mathcal R_N\ {\rm CPTP}}
+\max\{\mathsf T(\mathcal R_N(\rho_T^{\otimes N}),\rho^{\otimes N}),
+\mathsf T(\mathcal R_N(\sigma_T^{\otimes N}),\sigma^{\otimes N})\}.
+\tag{241.1}
+$$
+
+The infimum is over a single channel for both hypotheses on the full grouped input and original output spaces. It permits arbitrary collective processing and need not preserve any block decomposition. The forward deficiency is zero. In particular $\delta_N\le e_{{\rm dec},N}$.
+

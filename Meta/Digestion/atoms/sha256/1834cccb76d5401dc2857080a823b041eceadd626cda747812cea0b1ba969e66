@@ -1,0 +1,13 @@
+## 240. Exact binary fidelity and the physical product decoder
+
+In §§240–243 keep exactly the original and grouped states (238.6), with fixed $0<\eta<1$ and $0<t\le1/2$. Let $b\downarrow0$ and $N=N(b)\ge1$ be an arbitrary integer sequence. The notation $\omega^{\otimes N}$ always means the actual physical product state, including its classical flags. Define root fidelity, statistical trace distance, and purified distance by
+
+$$
+F(A,B)=\|\sqrt A\sqrt B\|_1,\qquad
+\mathsf T(A,B)=\tfrac12\|A-B\|_1,\qquad
+\mathsf P(A,B)=\sqrt{1-F(A,B)^2}.
+\tag{240.1}
+$$
+
+For normalized states, Fuchs–van de Graaf means $1-F\le\mathsf T\le\sqrt{1-F^2}$; in particular $\mathsf P\le\sqrt{2\mathsf T}$. Thus $F^2$, rather than $F$, is squared fidelity. The single-copy $q_{\rm dec}$ in §238 is a full trace norm.
+

@@ -1,0 +1,17 @@
+## 235. A whole-axis coupled quadratic with an exact heterogeneous budget
+
+For $u>0$, let $K_u$ solve $QK_u+uK_uP=P$. For supported Hermitian blocks $Z_i$ define
+
+$$
+\begin{aligned}
+e_i(Z_i)^2&=\min_{\substack{X_i=X_i^*\\X_i=E_iX_iE_i}}
+\int_0^\infty
+\left\|(CB_i+uI_2)^{-1/2}
+\big[(I_2-uK_u)X_i-Z_iK_u\big]\right\|_2^2\,du,\\
+e_B(Z)^2&=\sum_i e_i(Z_i)^2.
+\end{aligned}
+\tag{235.1}
+$$
+
+The inverse in the integrand is a full inverse for $u>0$. One matrix $X_i$ is fitted on the entire shift axis. It is Hermitian and supported, with no positivity or normalization requirement. Throughout this batch $e_B$ denotes (235.1), the coupled quadratic called $e_B$ in the supplied proof and review. It is a new observable, distinct from the commuting block seminorm (220.3); no identification of those two formulas is claimed.
+

@@ -1,0 +1,49 @@
+**Proposition 237.1 (Exact same-direction and actual-cell failure).** The candidate (236.1) cannot satisfy a spectrum-independent bound of the form
+
+$$
+\|D^2\Phi(T)[J,J]\|_1
+\le H(c,C,n)[|J|_B e_{\rm gap}(J)+|J|_B^2e_{\rm gap}(T)].
+\tag{237.2}
+$$
+
+Nor can it give a uniform actual Jensen certificate at any fixed positive relative radius.
+
+*Proof.* For a positive matrix $M$ with real diagonal and imaginary off-diagonal, the two-by-two root formula (218.3) gives $\sqrt M X\sqrt M=\sqrt{\det M}\,X$. Hence in either physical block $k=0,1$,
+
+$$
+\Phi(T_s)_k=(T_s)_k+\eta z\sqrt{1-s^2}\,X,\qquad
+\Phi(B)=r,\qquad
+\|D^2\Phi(B)[J,J]\|_1=2\eta x.
+\tag{237.3}
+$$
+
+Here $m_0^2=m_1^2=b$, so
+
+$$
+e_{\rm gap}(B)=0,\qquad e_{\rm gap}(J)=\eta\sqrt{2a}\,b,
+\qquad \frac{\|D^2\Phi(B)[J,J]\|_1}{e_{\rm gap}(J)}=\sqrt{2/b}.
+\tag{237.4}
+$$
+
+Every proposed $H>0$ fails at $0<b<\min\{1/4,2/H^2\}$. Any added diagonal-departure quadratic vanishing on $B$ and zero-diagonal directions also vanishes on this $B,J$.
+
+For the actual two-label experiment take external labels $j=\pm1$, $\alpha_j=\beta_j=1/2$, $\rho_j=r$, and $T_j=T_{jt}$, $0<t\le1/2$. Erase just $j$. The actual cell reference is $B$ and its source is $r$. Consequently
+
+$$
+W=\tfrac12[\Phi(T_t)+\Phi(T_{-t})]-\Phi(B),\quad
+W_k=\eta z(\sqrt{1-t^2}-1)X,\quad
+\|W\|_1=2\eta x(1-\sqrt{1-t^2}).
+\tag{237.5}
+$$
+
+Since $e_{\rm gap}(T_{\pm t})=t e_{\rm gap}(J)$,
+
+$$
+\frac{\|W\|_1}{t\sum_j\beta_je_{\rm gap}(T_j)}
+=\frac{\sqrt2(1-\sqrt{1-t^2})}{t^2\sqrt b}
+\ge\frac1{\sqrt{2b}}.
+\tag{237.6}
+$$
+
+For fixed $t$, even a finite coefficient depending arbitrarily on $c,C,n,t$ cannot bound this actual drift by $\sum_j\beta_je_{\rm gap}(T_j)$. Both physical $K$ blocks and both external label weights have been included. $\square$
+

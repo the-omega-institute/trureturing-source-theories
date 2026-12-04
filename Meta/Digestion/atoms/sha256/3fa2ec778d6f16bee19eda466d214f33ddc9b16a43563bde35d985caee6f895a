@@ -1,0 +1,26 @@
+**Theorem 243.1 (Exactly when this binary reverse deficiency vanishes).** With the fixed parameters of §240, if $Nb\to\infty$, then $\delta_N\to0$, whereas $e_{{\rm dec},N}\to1$. More generally, along any $b\downarrow0$ and integer sequence $N(b)\ge1$,
+
+$$
+\delta_N\longrightarrow0
+\quad\Longleftrightarrow\quad
+\text{for every }0<c<C<\infty,\quad Nb\notin[c,C]\text{ eventually}.
+\tag{243.1}
+$$
+
+The condition allows oscillation between the small and large windows.
+
+*Proof.* Use an equal-prior Helstrom measurement on the actual grouped product hypotheses and prepare the corresponding original product state according to the outcome. The sum of its two hypothesis error probabilities is $1-\mathsf T(\rho_T^{\otimes N},\sigma_T^{\otimes N})$, at most their root fidelity by Fuchs–van de Graaf. Under either hypothesis the reconstruction error is at most its wrong-decision probability, since normalized states have statistical trace distance at most one. Hence this common CPTP reconstruction and (240.3) give the finite-$N$ bound
+
+$$
+\delta_N\le\min\left\{
+\sqrt{1-(1-2abg)^N},
+[1-2ab(1-u_\eta)]^{N/2}\right\}.
+\tag{243.2}
+$$
+
+The second term tends to zero for $Nb\to\infty$, since $0<\eta<1$. In contrast the lower bound on $e_{{\rm dec},N}$ in (240.3) tends to one. The optimizing channel here uses discrimination of the known pair; it is not required to recover the reference exactly at finite $N$.
+
+For sufficiency of (243.1), suppose the compact-avoidance condition holds and take any subsequence with allegedly nonvanishing $\delta_N$. Eventually $Nb$ lies outside $[1/2,2]$. On an infinite subsubsequence it lies either below $1/2$ or above $2$. In the first case avoidance of every $[\varepsilon,2]$ forces $Nb\to0$; in the second case avoidance of every $[1/2,M]$ forces $Nb\to\infty$. Equation (243.2) contradicts nonvanishing in either case. Conversely, failure of compact avoidance supplies infinitely many $Nb\in[c,C]$. Extract a convergent subsequence with limit $\ell\in[c,C]$ and apply the strictly positive lower bound (241.2). This proves necessity. $\square$
+
+Thus the true-loss scale $N\Delta=O(1)$ admits vanishing two-way binary simulation, while $Nb\to\ell\in(0,\infty)$ has intrinsic positive reverse deficiency even for collective maps. The separating copy scale is larger by the logarithm in (238.2). The exact limiting deficiency at a fixed positive $\ell$ is not computed here. This result concerns this fixed binary family, not arbitrary three-state experiments containing an independently constrained benchmark, simultaneous variation of $\eta,t$, or an unrestricted tensor theorem.
+

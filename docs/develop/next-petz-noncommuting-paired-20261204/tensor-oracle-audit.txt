@@ -1,0 +1,227 @@
+Independent proof auditAccept — no substantive mathematical error foundThe proposed theorem is internally consistent. I independently checked the qubit determinant and fidelity calculations, the product-state estimates, the pure-block approximation, the collective lower bounds, and the full subsequence quantifiers.I find no substantive obstruction to the stated binary physical-family theorem. In particular, the argument genuinely covers arbitrary collective CPTP reconstructions, not merely product decoders or reconstructions preserving the original block structure.There are a few points where the proof should be made more explicit to prevent ambiguity in a formal presentation.1. Exact qubit geometryWrite  $x^2=ab$ ,  $u^2=1-\eta^2$ , and  $v^2=1-t^2$ .The three relevant matrices have the following determinants:
+$$\det P=ab-\eta^2ab=ab u^2.$$
+For the original reference block,
+$$\det(Q+jt xY)=ab-t^2ab=abv^2.$$
+For the decoded source,
+$$\begin{aligned}
+\det S_j
+&=ab-\eta^2abv^2-t^2ab\\
+&=ab(1-\eta^2v^2-t^2)\\
+&=ab(1-\eta^2)(1-t^2)\\
+&=ab u^2v^2.
+\end{aligned}$$
+All three matrices are positive definite in the stated parameter range. In particular, there is no hidden rank-deficiency problem.For normalized qubits,
+$$F(A,B)^2=\operatorname{Tr}(AB)
+       +2\sqrt{\det A\det B}.$$
+The identity is correctly normalized: the product of the two singular values of  $\sqrt A\sqrt B$  is  $\sqrt{\det A\det B}$ .For  $P,S_j$ ,
+$$\operatorname{Tr}(PS_j)
+=a^2+b^2+2\eta^2abv.$$
+Consequently,
+$$\begin{aligned}
+F(P,S_j)^2
+&=1-2ab+2\eta^2abv+2ab u^2v\\
+&=1-2ab+2abv\\
+&=\boxed{1-2ab(1-v)}.
+\end{aligned}$$
+This is exact.For the original source-reference pair,
+$$\operatorname{Tr}(P(Q+jt xY))=a^2+b^2,$$
+and therefore
+$$\boxed{F(\rho,\sigma)^2
+=1-2ab(1-uv)}.$$
+For the grouped pair,
+$$\operatorname{Tr}(PQ)=a^2+b^2,$$
+giving
+$$\boxed{F(\rho_T,\sigma_T)^2
+=1-2ab(1-u)}.$$
+The classical labels and the physical  $K$ -blocks do not introduce additional factors: fidelity of block-diagonal states with matching classical weights is the weighted sum of conditional fidelities.Verdict on Section 1 and the exact fidelity calculations: correct.2. Product decoder and entropy-loss windowPut  $g=1-v>0$ . The recovered reference is exact, while the source has one-copy squared fidelity
+$$1-2abg.$$
+By multiplicativity,
+$$F(\rho^{\otimes N},\rho_{\rm rec}^{\otimes N})^2
+=(1-2abg)^N.$$
+Fuchs–van de Graaf gives
+$$T(\rho^{\otimes N},\rho_{\rm rec}^{\otimes N})
+\leq
+\sqrt{1-(1-2abg)^N}.$$
+The reverse inequality is also correctly used:
+$$T(\rho^{\otimes N},\rho_{\rm rec}^{\otimes N})
+\geq 1-(1-2abg)^{N/2}.$$
+Since  $ab\sim b$ ,
+$$T(\rho^{\otimes N},\rho_{\rm rec}^{\otimes N})
+=O(\sqrt{Nb})$$
+when  $Nb$  is small.Now use the supplied entropy asymptotic
+$$\Delta=t^2b\log(1/b)+O_t(b).$$
+For fixed positive  $t$ ,
+$$N\Delta=O(1)
+\quad\Longrightarrow\quad
+Nb=O\left(\frac1{\log(1/b)}\right).$$
+Thus
+$$T(\rho^{\otimes N},\rho_{\rm rec}^{\otimes N})
+=O_t\left(\frac1{\sqrt{\log(1/b)}}\right).$$
+This establishes asymptotic equivalence in both directions: the forward channel is exact, and the physical decoder gives the reverse channel.There is no need to telescope the original one-copy trace distance. The fidelity calculation provides the stronger product estimate.Verdict: correct.3. Collective purified-distance obstructionThis is the central argument, and it survives arbitrary collective processing.Define
+$$q=1-2ab(1-uv),\qquad
+r=1-2ab(1-u).$$
+Then
+$$p_N=\sqrt{1-q^N},
+\qquad
+p_{T,N}=\sqrt{1-r^N}.$$
+Consider any CPTP reconstruction  $\mathcal R_N$ , and write
+$$\mathcal R_N(\rho_T^{\otimes N})=\widehat\rho,
+\qquad
+\mathcal R_N(\sigma_T^{\otimes N})=\widehat\sigma.$$
+Suppose both reconstruction errors are at most  $e$ .By the Fuchs–van de Graaf inequalities,
+$$P(\widehat\rho,\rho^{\otimes N})
+\leq\sqrt{2e},$$
+and likewise for  $\sigma$ .By contractivity of purified distance,
+$$P(\widehat\rho,\widehat\sigma)
+\leq p_{T,N}.$$
+The triangle inequality now gives
+$$p_N\leq 2\sqrt{2e}+p_{T,N}.$$
+Whenever  $p_N>p_{T,N}$ ,
+$$e\geq\frac{(p_N-p_{T,N})^2}{8}.$$
+If the difference is nonpositive, the same lower bound holds trivially because the right-hand side is zero.Taking the infimum over all reconstruction maps therefore gives the claimed inequality:
+$$\boxed{
+\delta_N\geq
+\frac{(p_N-p_{T,N})^2}{8}.
+}$$
+This proof does not assume that the reconstruction preserves labels, acts independently on copies, or has any special algebraic form.Positive finite limiting windowIf
+$$Nb\longrightarrow\ell\in(0,\infty),$$
+then
+$$q^N\longrightarrow e^{-2\ell(1-uv)},$$
+and
+$$r^N\longrightarrow e^{-2\ell(1-u)}.$$
+Hence
+$$\liminf\delta_N
+\geq
+\frac18
+\left[
+\sqrt{1-e^{-2\ell(1-uv)}}
+-
+\sqrt{1-e^{-2\ell(1-u)}}
+\right]^2.$$
+The expression is strictly positive because
+$$1-uv>1-u$$
+for  $v<1$  and  $u>0$ .There is no sign reversal or lost square-root factor.Verdict: correct, including the collective quantifier.4. Pure-block approximationThis is an important technical component, and the proposed approximation works.For fixed  $|c|<1$ , define
+$$M_c=
+\begin{pmatrix}
+a&\bar c\sqrt{ab}\\
+c\sqrt{ab}&b
+\end{pmatrix}$$
+and
+$$\psi_c=
+\begin{pmatrix}
+\sqrt{1-|c|^2b}\\
+c\sqrt b
+\end{pmatrix}.$$
+The vector is normalized.Its projector has diagonal entries
+$$1-|c|^2b,\qquad |c|^2b$$
+and off-diagonal entry
+$$\bar c\sqrt b\sqrt{1-|c|^2b}.$$
+Comparing with  $M_c$ , the diagonal discrepancy is  $O(b)$ , while
+$$\sqrt b\left(
+\sqrt{1-|c|^2b}-\sqrt{1-b}
+\right)=O(b^{3/2}).$$
+Thus
+$$\boxed{
+T(M_c,|\psi_c\rangle\langle\psi_c|)=O(b).
+}$$
+This applies to all four needed cases: $c=\eta$ ; $c=0$ ; $c=it$ ; $c=-it$ .The constants may depend on the fixed parameters, which is harmless.For tensor powers, the telescoping inequality gives
+$$T(\rho^{\otimes N},\widetilde\rho^{\otimes N})
+\leq N T(\rho,\widetilde\rho)
+=O(Nb).$$
+This remains valid even though the tensor factors are subsequently organized into classical blocks: the weights are unchanged, and the blockwise errors are uniform.Pure-state overlapsThe first overlap is
+$$|\langle\psi_\eta,\psi_0\rangle|^2
+=1-\eta^2b.$$
+For the original reference,
+$$\begin{aligned}
+|\langle\psi_\eta,\psi_{\pm it}\rangle|^2
+&=(1-\eta^2b)(1-t^2b)+\eta^2t^2b^2\\
+&=1-(\eta^2+t^2)b+2\eta^2t^2b^2.
+\end{aligned}$$
+Both signs give the same modulus.These expressions are exact.For pure states, trace distance is
+$$T(|\psi\rangle\langle\psi|,
+|\phi\rangle\langle\phi|)
+=\sqrt{1-|\langle\psi,\phi\rangle|^2}.$$
+For tensor powers, the overlap is raised to the  $N$ -th power before applying this formula.Consequently, if  $Nb\to0$ ,
+$$\boxed{
+T(\rho^N,\sigma^N)
+=
+(\sqrt{\eta^2+t^2}+o(1))\sqrt{Nb}
+}$$
+and
+$$\boxed{
+T(\rho_T^N,\sigma_T^N)
+=
+(\eta+o(1))\sqrt{Nb}.
+}$$
+The approximation error  $O(Nb)$  is indeed negligible because
+$$Nb=o(\sqrt{Nb}).$$
+The use of the weighted block trace distance is also correct: for states with orthogonal classical block labels, trace distance is the weighted average of conditional trace distances.Verdict: correct.5. Sharp small-window collective lower boundFor any CPTP reconstruction, contractivity gives
+$$T(\rho_T^N,\sigma_T^N)
+\geq
+T(\mathcal R_N(\rho_T^N),
+  \mathcal R_N(\sigma_T^N)).$$
+If the maximum reconstruction error is  $e$ , the triangle inequality gives
+$$T(\rho^N,\sigma^N)
+\leq
+2e+T(\rho_T^N,\sigma_T^N).$$
+Therefore,
+$$\delta_N
+\geq
+\frac12\left[
+T(\rho^N,\sigma^N)
+-
+T(\rho_T^N,\sigma_T^N)
+\right].$$
+Substituting the preceding asymptotics,
+$$\delta_N
+\geq
+\left[
+\frac{\sqrt{\eta^2+t^2}-\eta}{2}
++o(1)
+\right]\sqrt{Nb}.$$
+The coefficient is strictly positive for every allowed  $t,\eta$ .On the other hand, the physical product decoder gives
+$$\delta_N\leq\sqrt{2Nabg}.$$
+Thus, for  $Nb\to0$ ,
+$$\boxed{\delta_N=\Theta(\sqrt{Nb}).}$$
+The matching-order conclusion is justified even against arbitrary collective CPTP maps.In particular, if  $N\Delta\to d\in(0,\infty)$ , then
+$$Nb\sim\frac{d}{t^2\log(1/b)}$$
+and
+$$\boxed{
+\delta_N
+=
+\Theta\left(\frac1{\sqrt{\log(1/b)}}\right).
+}$$
+The lower and upper constants can depend on the fixed parameters and on the limiting regime.6. Large-window reconstructionSuppose
+$$Nb\longrightarrow\infty.$$
+The grouped one-copy squared fidelity is
+$$r=1-2ab(1-u).$$
+Since  $1-u>0$ ,
+$$r^N\longrightarrow0.$$
+The grouped  $N$ -copy root fidelity therefore tends to zero.For equal-prior binary discrimination, the Helstrom measurement satisfies
+$$P_{\rm err}^{(0)}+P_{\rm err}^{(1)}
+\leq F(\rho_T^N,\sigma_T^N).$$
+After measuring, prepare the corresponding original hypothesis.This is one common CPTP reconstruction map: it does not require knowing which hypothesis was actually supplied.For each hypothesis, its output is a mixture of the two possible preparations. Its trace-distance error is bounded by the probability of selecting the wrong preparation, since the trace distance between two normalized states is at most one.Therefore,
+$$\delta_N
+\leq F(\rho_T^N,\sigma_T^N)
+\longrightarrow0.$$
+This argument is valid for the actual physical output states, not just their pure approximations.The additional observation that the original exact reference decoder has source error tending to one follows from
+$$1-(1-2abg)^{N/2}\longrightarrow1.$$
+There is no contradiction: the optimal reconstruction in the large-window regime is allowed to exploit both known hypotheses.Verdict: correct.7. The full if-and-only-ifThis is the part most likely to invite an incorrect quantifier interpretation, but the proposed formulation is sound.The condition is
+$$\forall\,0<c<C<\infty,\quad
+Nb\notin[c,C]\quad\text{eventually}.$$
+It does not assert that  $Nb$  must converge to zero or infinity along the entire sequence.It allows oscillation between the two regimes.SufficiencySuppose the compact-avoidance condition holds.Consider any subsequence along which the deficiency allegedly fails to tend to zero.There is a further subsequence on which  $Nb$  tends either to zero or to infinity.To see this, first use avoidance of  $[1/2,2]$ . Eventually the values lie below  $1/2$  or above  $2$ . At least one of those alternatives occurs infinitely often. Repeating the argument with increasingly small or increasingly large compact intervals extracts a subsequence tending to zero or infinity.But:if  $Nb\to0$ , the product decoder gives  $\delta_N=O(\sqrt{Nb})\to0$ ;if  $Nb\to\infty$ , Helstrom discrimination and repreparation give  $\delta_N\to0$ .Both contradict the alleged nonvanishing subsequence.Thus
+$$\delta_N\longrightarrow0.$$
+NecessityIf compact avoidance fails, there are  $0<c<C<\infty$  and infinitely many indices with
+$$Nb\in[c,C].$$
+Compactness yields a further subsequence with
+$$Nb\longrightarrow\ell\in[c,C].$$
+The positive finite-window purified-distance lower bound then gives
+$$\liminf\delta_N>0$$
+on that subsequence.Therefore  $\delta_N$  cannot tend to zero.Combining both directions,
+$$\boxed{
+\delta_N\to0
+\iff
+\forall\,0<c<C<\infty,\quad
+Nb\notin[c,C]\text{ eventually}.
+}$$
+The equivalence is correctly quantified.One minor presentational improvement: explicitly state that  $b\to0$  along the underlying sequence and that  $N=N(b)$  is integer-valued. This makes the subsequence argument entirely unambiguous.8. Final assessmentComponentAssessmentQubit squared-fidelity identityCorrectFour physical block determinantsCorrectExact product fidelityCorrectProduct decoder upper boundCorrectEntropy-loss logarithmic windowCorrect, given supplied asymptoticCollective purified-distance lower boundCorrectArbitrary CPTP reconstruction coverageCorrectPure-block approximationCorrectComplex overlap calculationsCorrectSmall- $Nb$  trace-distance asymptoticsCorrectMatching  $\Theta(\sqrt{Nb})$  rateCorrectLarge- $Nb$  Helstrom reconstructionCorrectCompact-avoidance iffCorrectRecommended editorial clarificationsI would make three small improvements before regarding the write-up as fully self-contained.1. Define fidelity conventions once. Explicitly say that  $F$  denotes root fidelity and  $F^2$  denotes squared fidelity. This avoids confusion when switching between tensor-product fidelities and purified distances.2. State uniformity of the pure-block approximation. The  $O(b)$  approximation is needed for four fixed values of  $c$ . State that the constant is uniform over this finite set, with  $\eta,t$  fixed.3. Make the compact-subsequence extraction explicit. The current proof is correct, but the short nested-interval argument above is more transparent than simply asserting the existence of a further subsequence.These are exposition improvements, not mathematical repairs.Overall judgment: ACCEPT.The main achievement is stronger than a failure of the particular physical decoder: it establishes an intrinsic binary collective deficiency obstruction, proves its sharp small-window order, and characterizes exactly when the deficiency vanishes, including oscillatory sequences.The conclusion is appropriately restricted to this fixed physical collapsing Petz family. Nothing in the proof establishes the same characterization for general Petz maps, arbitrary three-state experiments, or varying  $\eta,t$ . Those boundaries are correctly acknowledged.

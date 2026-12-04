@@ -1,0 +1,64 @@
+**Theorem 242.1 (Sharp collective binary deficiency).** For fixed $0<\eta<1$, $0<t\le1/2$, and every integer sequence $N(b)\ge1$ with $b\downarrow0$ and $Nb\to0$,
+
+$$
+\boxed{\quad
+\delta_N=\frac{\sqrt{\eta^2+t^2}-\eta}{2}\sqrt{Nb}
++o(\sqrt{Nb}).\quad}
+\tag{242.1}
+$$
+
+No assumption $N\to\infty$ is needed. The reconstruction achieving the coefficient is one physical CPTP channel for the two actual mixed hypotheses.
+
+*Proof.* Define the acute angles of the pure-block approximants by
+
+$$
+\begin{aligned}
+\theta_{\rm in}&=\arccos(1-\eta^2b)^{N/2},\\
+\theta_{\rm out}&=\arccos[1-(\eta^2+t^2)b+2\eta^2t^2b^2]^{N/2},\\
+\alpha_{\rm ang}&=(\theta_{\rm out}-\theta_{\rm in})/2.
+\end{aligned}
+\tag{242.2}
+$$
+
+For sufficiently small $b$, $0<\theta_{\rm in}<\theta_{\rm out}$, and
+
+$$
+\theta_{\rm in}=\eta\sqrt{Nb}+o(\sqrt{Nb}),\qquad
+\theta_{\rm out}=\sqrt{\eta^2+t^2}\sqrt{Nb}+o(\sqrt{Nb}).
+\tag{242.3}
+$$
+
+Fix a physical output flag string $\ell=((j_1,k_1),\ldots,(j_N,k_N))$ and signs $h_r=j_r(-1)^{k_r}$. Its target vectors are $A=\psi_\eta^{\otimes N}$ and $B_\ell=\bigotimes_r\psi_{ih_rt}$. Choose the irrelevant global phase of $B_\ell$ so that $\langle A,B_\ell\rangle=\cos\theta_{\rm out}>0$. Put
+
+$$
+e_\ell=\frac{B_\ell-\cos\theta_{\rm out}A}{\sin\theta_{\rm out}},\quad
+A_\ell'=\cos\alpha_{\rm ang}A+\sin\alpha_{\rm ang}e_\ell,\quad
+B_\ell'=\cos(\theta_{\rm out}-\alpha_{\rm ang})A
++\sin(\theta_{\rm out}-\alpha_{\rm ang})e_\ell.
+\tag{242.4}
+$$
+
+Both vectors are normalized; each is at pure-state half-trace distance $\sin\alpha_{\rm ang}$ from its corresponding target. Their inner product is $\cos(\theta_{\rm out}-2\alpha_{\rm ang})=\cos\theta_{\rm in}$. Thus their Gram matrix is exactly that of the grouped pure pair $u=\psi_\eta^{\otimes N}$ and $v_0=\psi_0^{\otimes N}$, with suitable phases. The linear map $V_\ell$ sending $u$ to $A_\ell'$ and $v_0$ to $B_\ell'$ is an isometry on their common two-dimensional input span: equality of Gram matrices preserves the norm of every linear combination.
+
+Let $\Pi$ be the projection onto this input span, and choose any output density $\tau_\ell$. The full-space map
+
+$$
+\mathcal C_\ell(Z)=V_\ell\Pi Z\Pi V_\ell^*
++\operatorname{Tr}[(I-\Pi)Z]\tau_\ell
+\tag{242.5}
+$$
+
+is CPTP. The first term has trace $\operatorname{Tr}(\Pi Z)$ and the reset supplies the complement. It is the same channel for both inputs.
+
+To construct the physical reconstruction, first read the retained classical $K$ string, leaving its actual uniform law intact, then sample the erased $j$ string independently with its original uniform law, and use $\mathcal C_\ell$ on the retained quantum input. A preliminary dephasing on $K$ defines this operation on all inputs and fixes both physical hypotheses. Output the flags together with the reconstructed quantum state. The output flag law is exactly $4^{-N}$ per $\ell$. The actual sign $j_r(-1)^{k_r}$ determines $B_\ell$ and the conditional map; it has not been replaced by $j_r$ alone. Every conditional pure-state error equals $\sin\alpha_{\rm ang}$, so averaging introduces no additional factor.
+
+Finally replace the grouped mixed input by its pure approximant and the original pure target by its mixed state. Lemma 241.2, contractivity, and the triangle inequality give, for both hypotheses under this single channel,
+
+$$
+\delta_N\le\sin\alpha_{\rm ang}+O(Nb)
+=\left[\frac{\sqrt{\eta^2+t^2}-\eta}{2}+o(1)\right]\sqrt{Nb}.
+\tag{242.6}
+$$
+
+The replacement constant is uniform over every flag string for fixed $\eta,t$. Since $Nb=o(\sqrt{Nb})$, the replacement does not alter the coefficient. Combine (242.6) with (241.3). The infimum in (241.1) is unrestricted; the construction proves achievability within that infimum, not a restriction of the lower-bound quantifier. $\square$
+

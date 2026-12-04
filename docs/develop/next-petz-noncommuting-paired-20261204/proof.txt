@@ -1,0 +1,355 @@
+NONCOMMUTING RETAINED QUBIT: A COUPLED LOSS BUDGET AND TWO PHYSICAL
+OBSTRUCTIONS TO THE FULL-LIKELIHOOD-GAP EXTENSION
+
+Scope and verdict
+=================
+This is a proposal of a proved obstruction, not a general noncommuting
+grouping theorem. The precise extension rejected below replaces the commuting
+likelihood contrast k in III (220.3) by the eigenvalue gap of the full
+noncommuting likelihood L, retaining the environmental factor m_i. It fails
+both as a uniform loss budget and as a uniform Hessian/Jensen certificate.
+The failures occur in the original physical retained qubit, with two common
+classical K blocks, actual sources, actual partial traces and a fixed common
+relative chart. No ancillary change of the retained channel is made.
+
+There is also a positive result: keeping the environmental row weight inside
+the full Sylvester residual gives an explicit coupled quadratic budget for
+every faithful retained P,Q, with constants 1 and sqrt(2), independent of
+spectral minima. A general Hessian estimate for this corrected quadratic is
+not proved here. The obstruction does not refute III (215.4), or unrestricted
+noncommuting physical grouping.
+
+Read-only baseline: Theory dev d57fc4b30997e6c7bf2462ad564a251114cc4817,
+ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_III,
+especially (201.1)-(201.7), (209.2)-(210.7), and Sections 217-225.
+Sources and exact byte hashes are in provenance.json. This proof reuses the
+full supported residual identity, the actual decoder identities, and the
+distinction between a seminorm counterexample and a true-loss counterexample.
+The two families below are new calculations in this workspace; no external
+priority, independent-review, Lean, or official-acceptance claim is made.
+
+All logarithms are natural. Trace norm means full trace norm. Environmental
+block order identifies the physical operator with a direct sum of 2 by 2
+retained matrices. This is just a permutation of tensor coordinates.
+
+1. A valid fully coupled environmental loss budget
+==================================================
+Let R=C^2 and K=C^n with a fixed classical basis. Let B=direct_sum_i B_i be a
+density, possibly singular, with faithful retained marginal Q=sum_i B_i.
+Let E_i=supp B_i and E=direct_sum E_i. References T_j preserve these same
+classical K blocks, have marginal Q, and satisfy c B <= T_j <= C B, where
+0<c<=C<infinity. All inverses on E are supported inverses; the inverses
+(C B_i+u I_2)^(-1) below are full inverses for u>0.
+
+Use the actual heterogeneous experiment
+  rho=direct_sum_j alpha_j rho_j,
+  sigma=direct_sum_j beta_j T_j,
+  beta_j>0, alpha_j>=0, sum alpha=sum beta=1,
+  P=sum_j alpha_j Tr_K rho_j >0,
+  supp rho_j <= E when alpha_j>0.
+The source rho_j can have coherence between distinct K blocks. At zero
+source weights choose any supported conditional. Define
+  ell_j=alpha_j/beta_j, M_j=max(1,ell_j),
+  Delta=D(rho||sigma)-D(P||Q),
+  Q K_u+u K_u P=P  (u>0).
+The retained K_u is the actual one for aggregate P,Q throughout.
+
+For supported Hermitian Z_i on E_i define the quadratic seminorm
+
+  e_i(Z_i)^2 = min_{X_i=X_i*, supp X_i<=E_i} integral_0^infinity
+       || (C B_i+u I_2)^(-1/2)
+          [(I_2-u K_u) X_i-Z_i K_u] ||_2^2 du,                  (1)
+  e_B(Z)^2 = sum_i e_i(Z_i)^2.
+
+The minimizer is one matrix X_i, constant over the whole shift axis, not a
+shift-dependent fitted physical state. No positivity or normalization of
+the fitted X_i is claimed. Formula (1) depends only on B,P,Q,C and Z.
+
+Then the explicit weighted budget is
+
+  sum_j (beta_j/M_j) e_B(T_j)^2 <= Delta,                     (2)
+  sum_j beta_j e_B(T_j) <= sqrt(2 Delta).                    (3)
+
+For matched source/reference label weights the factor sqrt(2) is 1.
+These constants have no dependence on n or on a positive spectral minimum.
+
+Proof. Apply III (209.3) once to the full physical channel tracing out both
+the label and K. Its label-j residual and Sylvester operator are beta_j E_j,u
+and beta_j H_j,u, where
+  E_j,u=ell_j rho_j-T_j K_u-u K_u ell_j rho_j,
+  H_j,u=L_{T_j}+u R_{ell_j rho_j}.
+Thus Delta=sum_j beta_j integral <E_j,u,H_j,u^dagger E_j,u> du.
+The actual residual is in ran H_j,u, including at singular source/reference
+supports, by the full supported identity. Since a density rho_j <= I,
+  H_j,u <= M_j (C L_B+u I_matrixspace).
+The right comparison operator is strictly positive for u>0, even if B is
+singular. Applying the variational quadratic formula, rather than ordering
+pseudoinverses on different supports, gives
+  <E_j,u,H_j,u^dagger E_j,u>
+    >= M_j^(-1) ||(C B+u I)^(-1/2) E_j,u||_2^2.
+Discard the off-diagonal K matrix blocks. In diagonal block i the actual
+source coefficient X_i=ell_j (rho_j)_ii is an admissible competitor in (1).
+This proves (2). Weighted Cauchy-Schwarz gives
+  (sum beta_j e_B(T_j))^2
+    <= (sum beta_j M_j)(sum beta_j e_B(T_j)^2/M_j)
+    <= (1+TV(alpha,beta)) Delta <= 2 Delta,
+which proves (3). No conditional retained marginal was substituted. QED.
+
+Explicit finite Gram implementation of (1). Choose real Hilbert-Schmidt
+orthonormal Hermitian bases on E_i. Put A_u X=(I-u K_u)X, C_u Z=Z K_u, and
+W_i(u)=(C B_i+u I)^(-1). Integrate the real quadratic forms
+  A_i=integral A_u^* W_i A_u du,
+  J_i=integral A_u^* W_i C_u du,
+  C_i=integral C_u^* W_i C_u du.
+Here W_i denotes left multiplication, and adjoints are real adjoints on
+the specified Hermitian coefficient spaces. Then
+  e_i(Z_i)^2=<Z_i,(C_i-J_i^* A_i^(-1) J_i) Z_i>.
+There are at most four real variables per block. A_i>0: on nonzero supported
+X, A_u X tends to X at u=0 and the corresponding integral is positive.
+At infinity K_u=I/u+O(u^(-2)) because P,Q are faithful, so both residual
+coefficient maps are O(u^(-1)) and W_i=O(u^(-1)). At zero, rows outside E_i
+of A_u X are O(u), those of Z K_u vanish, and the possible W_i=1/u on those
+rows is harmless. On E_i all coefficients are bounded at zero. The Gram
+integrals are therefore finite also for singular B. They define a genuine
+quadratic seminorm with a minimum attained by a linear function of Z.
+In mixed Q/P eigenbases K_u has entries <q_r|p_s>/(u+q_r/p_s), so all these
+integrals are finite rational integrals, with logarithmic partial fractions
+and continuous repeated-pole limits. Formula (1) is an explicit coupled
+weight, rather than an existence assertion about an unknown norm.
+
+2. The precise proposed extension that fails
+===========================================
+Fix a Q eigenbasis and a common diagonal physical chart
+  B_i=diag(A_i,D_i), S_i=A_i+D_i,
+  m_i=sqrt(D_i/S_i).
+Let L=Q^(-1/2) P Q^(-1/2) and
+  kappa=lambda_max(L)-lambda_min(L).
+The direct full-gap replacement of III (220.3) would use
+
+  e_gap(Z)^2=kappa^2 sum_i m_i^2 |(Z_i)_01|^2.                (4)
+
+It is a direct extension in the prescribed Q basis of the commuting formula
+when the larger likelihood is in coordinate 1. It does not mean changing
+the physical retained basis to an L eigenbasis while pretending B remains
+diagonal. The exact candidate being rejected is (4) in the Q basis.
+
+Two claims that such an extension would need are:
+  (BUDGET) gamma(c,C,n) sum_j beta_j e_gap(T_j)^2/M_j <= Delta
+           with gamma(c,C,n)>0;
+  (HESSIAN) ||D^2 Phi(T)[J,J]||_1 <= H(c,C,n)
+           ( |J|_B e_gap(J)+|J|_B^2 e_gap(T) ),
+           Phi(T)=sqrt(T) (L tensor I_K) sqrt(T),             (5)
+with finite constants independent of positive spectra. The associated
+seminorm Jensen certificate ||W||_1 <= H'(c,C,n,r) sum lambda_j e_gap(T_j)
+at any fixed positive cell radius would be needed as well. We disprove all
+three claims. Only the Hessian and Jensen failures require spectral collapse;
+the budget failure is uniformly faithful.
+
+3. Exact physical collapsing counterexample to the Hessian and Jensen claims
+===========================================================================
+Let 0<b<1/4, a=1-b, 0<eta<1 (eta=1/2 is sufficient), and use Pauli matrices
+  X=[[0,1],[1,0]], Y=[[0,-i],[i,0]].
+Set retained states and physical K blocks
+  Q=diag(a,b), P=[[a,eta sqrt(ab)],[eta sqrt(ab),b]],
+  L=I+eta X, kappa=2 eta,
+  B_0=B_1=Q/2, B=B_0 direct_sum B_1,
+  z=sqrt(ab)/2, J_0=z Y, J_1=-z Y,
+  J=J_0 direct_sum J_1, r=(P/2) direct_sum (P/2).
+All these are on the same physical R=C^2,K=C^2. In particular
+  Tr_K B=Q, Tr_K J=0, Tr_K r=P, |J|_B=1,
+  det P=ab(1-eta^2)>0,
+  ||[P,Q]||_1=2 eta sqrt(ab)(a-b)>0.
+For |t|<=1/2 put T_t=B+tJ. Its relative blocks are I+tY and I-tY,
+so it is a faithful density with marginal Q and
+  (1/2) B <= T_t <= (3/2) B.
+The common physical support is full. Eigenvalues of both retained states
+and physical references may collapse as b decreases, but none is zero.
+
+Exact root calculation. For M=[[A,-i v],[i v,D]] positive definite, the root
+formula sqrt(M)=(M+sqrt(det M) I)/sqrt(Tr M+2 sqrt(det M)) gives
+  sqrt(M) X sqrt(M)=sqrt(det M) X.
+This can also be checked by multiplying its two diagonal real root entries
+and its imaginary off-diagonal entries: the off-diagonal result is det sqrt M,
+and the diagonal contributions cancel. Consequently, block by block,
+  Phi(T_t)_i=(T_t)_i+eta z sqrt(1-t^2) X,
+  Phi(B)_i=B_i+eta z X=P/2,
+  D^2 Phi(B)[J,J]_i=-eta z X.
+Therefore
+
+  ||D^2 Phi(B)[J,J]||_1=2 eta sqrt(ab).                      (6)
+
+In (4), m_0^2=m_1^2=b, and hence
+  e_gap(B)=0,
+  e_gap(J)=eta sqrt(2a) b,
+  ||D^2 Phi(B)[J,J]||_1/e_gap(J)=sqrt(2/b).                 (7)
+Given any proposed H>0 in (5), every
+  0<b<min(1/4,2/H^2)
+contradicts it. The physical relative direction norm and the full likelihood
+gap stay fixed. This is not a dimension-growth or spectral-gap-smallness
+example. Adding any diagonal-departure quadratic that vanishes on B and
+on matrices with zero diagonal does not repair this example: it vanishes
+on B,J and T_t-B as well.
+
+Actual two-label experiment. Fix 0<t<=1/2, choose alpha_+=alpha_-=beta_+=beta_-=1/2,
+rho_+=rho_-=r, and T_+=T_t,T_-=T_-t. These are external labels; K remains
+the original two-dimensional physical core. Group the two labels into one.
+Its actual reference is B, its actual source is r, and its retained pair
+is still exactly P,Q. The truly recomputed benchmark drift is
+  W=(Phi(T_t)+Phi(T_-t))/2-Phi(B),
+  W_i=eta z (sqrt(1-t^2)-1) X,
+  ||W||_1=2 eta sqrt(ab)(1-sqrt(1-t^2)).                    (8)
+Moreover e_gap(T_+)=e_gap(T_-)=t e_gap(J). Thus
+  ||W||_1/[t sum_j beta_j e_gap(T_j)]
+    =sqrt(2) (1-sqrt(1-t^2))/(t^2 sqrt(b))
+    >=1/sqrt(2b).                                         (9)
+At fixed t, even a bound with an arbitrary finite coefficient depending on
+c,C,n,t in front of sum beta_j e_gap(T_j) fails. This is the actual physical
+Jensen drift, not a surrogate conditional marginal or a fitted source.
+
+4. True entropy loss and actual completed decoder for this same experiment
+==========================================================================
+Let M_t=Q+t sqrt(ab) Y. The actual loss is exactly
+
+  Delta=D(Q||M_t)>0.                                      (10)
+
+Indeed the two K blocks of T_t are M_t/2 and M_-t/2. Their logarithms have
+equal diagonals and opposite imaginary off-diagonals. P and Q have the same
+diagonal, and P has real off-diagonal, so Tr P log M_{+/-t}=Tr Q log M_t.
+Subtracting D(P||Q) proves (10). With
+  d=sqrt((a-b)^2+4 t^2 ab), lambda_+=(1+d)/2,
+  lambda_-=ab(1-t^2)/lambda_+,
+one explicit stable formula is
+  Delta=a log a+b log b
+        -(1/2)log(lambda_+ lambda_-)
+        -[(a-b)^2/(2d)] log(lambda_+/lambda_-).              (11)
+
+The grouped pair is (r,B); r=Phi(B)=P tensor I_K/2 is sufficient, so Delta_T=0
+and Y_T=r. The actual supported decoder has label branches
+  sqrt(1/2) V_+, sqrt(1/2) V_-,
+  V_+=sqrt(T_t) B^(-1/2), V_-=sqrt(T_-t) B^(-1/2).
+Their adjoint products sum to I, and
+  V_{+/-} Phi(B) V_{+/-}^*=Phi(T_{+/-t}).
+Thus the exact actual decoded source equals the original ordinary benchmark
+Y, not the original source in general. The full source decoder error is
+
+  q_dec=2 sqrt(ab) sqrt(t^2+eta^2(1-sqrt(1-t^2))^2).         (12)
+
+For fixed t and b decreasing to zero, direct expansion of (11) gives
+  Delta=t^2 b log(1/b)+O_t(b),
+  q_dec/sqrt(Delta) -> 0,
+  ||W||_1/(t sqrt(Delta)) -> 0.                            (13)
+For example lambda_-=b(1-t^2)+O_t(b^2) and the Q-weight of its spectral
+projector is b(1+t^2)+O_t(b^2), which gives the displayed loss asymptotic.
+Therefore (7)-(9) refute the gap-based bridge, not the standalone true-loss
+bound III (215.4) or bounded-output physical grouping. The actual decoder
+identities are respected and explicitly recomputed here.
+
+5. A uniformly faithful obstruction to the proposed loss budget itself
+=====================================================================
+The same candidate (4) also cannot have a positive uniform loss coefficient.
+Fix eta=t=1/2; the following formulas hold for any eta,t in (0,1). Let
+  0<delta<=1/2, a=(1+delta)/2, b=(1-delta)/2,
+  Q_delta=diag(a,b), P=(I+eta X)/2,
+  B_i=Q_delta/2,
+  T_s=Q_delta/2+s t sqrt(ab) X/2, s in {+1,-1},
+  rho_s=(I+eta X)(I+s t X)/4,
+  T=T_+ direct_sum T_-, rho=rho_+ direct_sum rho_-.
+Here s indexes the two physical K blocks, not external labels; the experiment
+has one external label with alpha=beta=1. The source blocks are positive
+because their eigenvalues are (1+eta epsilon)(1+s t epsilon)/4, epsilon=+/-1.
+They sum to P; the references sum to Q_delta. All states are faithful, and
+  ||[P,Q_delta]||_1=eta delta>0,
+  (1-t) B <= T <= (1+t) B.
+For delta<=1/2 every retained/reference spectrum has a uniform positive
+floor (the source is fixed). At delta=0, T and rho commute blockwise and
+rho=(I+eta X)T, so the retained channel is sufficient there.
+
+Here is an exact quantitative evaluation, avoiding a continuity-only claim.
+Let f(x)=atanh(x)/x and v_delta=sqrt(t^2+(1-t^2)delta^2). Then
+
+  Delta_delta=D(rho||T)-D(P||Q_delta)
+    =t^2[f(t)-sqrt(1-delta^2) f(v_delta)],                  (14)
+  0<=Delta_delta<=t^2 f(t) delta^2.                        (15)
+
+To verify (14), use
+  log T_s=[(1/2)log(1-v_delta^2)-log4] I
+             +f(v_delta)[delta Z+s t sqrt(1-delta^2) X].
+The rho_s have no Z expectation; their signed X expectation sums to t.
+The scalar logarithmic change is (1/2)log(1-delta^2) and cancels exactly
+against Tr P(log Q_delta-log Q_0). At delta=0 the loss is zero, yielding
+(14). Nonnegativity is physical data processing. Since v_delta>=t and f
+is increasing on (0,1), the difference in (14) is at most
+t^2 f(t)(1-sqrt(1-delta^2))<=t^2 f(t)delta^2, proving (15).
+
+The full likelihood gap satisfies
+  kappa_delta^2=4 delta^2/(1-delta^2)^2
+                     +4 eta^2/(1-delta^2) >=4 eta^2.
+Formula (4) in the Q_delta eigenbasis gives
+  e_gap(T)^2=kappa_delta^2 t^2 a b^2/2
+            >=eta^2 t^2/16,                               (16)
+using a>=1/2,b>=1/4. Consequently a proposed positive coefficient gamma
+in BUDGET is contradicted whenever
+  0<delta<min(1/2, eta sqrt(gamma/(16 f(t)))).
+This also defeats choosing the other Q coordinate for m_i, or replacing
+m_i by a symmetric larger weight: a and b both approach 1/2, so the metric
+stays bounded below while the actual loss is O(delta^2). At the limiting
+degenerate Q, choosing the Q basis aligned with X would change (4); each
+delta>0 here has a nondegenerate Q and its eigenbasis is fixed up to phase
+and exchange, so there is no such freedom in the actual counterexamples.
+
+6. The coupled budget retains the mode missed in Section 3
+=========================================================
+Take C=2 in (1), which is a valid common upper chart bound for all examples.
+For the collapsing family, e_B(B)=0 exactly, with fitted X_i=P/2, by the
+retained Sylvester equation. Thus (2) gives
+  t^2 e_B(J)^2 <= Delta.
+In contrast to e_gap(J)=O(b), the coupled metric has the needed sqrt(b)
+scale. The following analytic lower limit verifies this independently of
+the numerical Gram replay:
+
+  liminf_{b->0} e_B(J)^2/(ab) >= eta^4/729.                 (17)
+
+Proof. Since P,Q and K_u are real, real-symmetric fitted source matrices
+are orthogonal to the imaginary residual of zY in the row-weighted real
+Hilbert space. Only X_i=xY is needed. For one block retain just residual
+entries 01 and 10, and even allow x to be optimized independently at each
+u (which only decreases the lower bound). Write k_00,k_11 for the diagonal
+entries of K_u, A_0=1-u k_00, A_1=1-u k_11, and row weights
+  w_0=1/(a+u), w_1=1/(b+u).
+The resulting two-entry minimum divided by z^2 is
+  w_0 w_1 (k_11 A_1-k_00 A_0)^2/(w_0 A_0^2+w_1 A_1^2).
+On u in [1/4,1/2], as b->0, uniformly,
+  k_00->1/(1+u), k_11->h/(1+h u), h=1-eta^2,
+  A_0->1/(1+u), A_1->1/(1+h u),
+  w_0->1/(1+u), w_1->1/u.
+The absolute cross determinant tends to
+  eta^2(1-h u^2)/[(1+u)^2(1+h u)^2] >=4 eta^2/27.
+Also the limiting A_0,A_1 are at most 1 and
+  w_0 w_1/(w_0+w_1)=1/(1+2u)>=1/2.
+Its limiting integral on this interval is at least 2 eta^4/729. There are
+two blocks and z^2=ab/4, proving (17). All limits were on a compact positive
+shift interval with uniformly nonsingular rational denominators. QED.
+
+For the uniformly faithful family of Section 5, the same valid budget also
+gives e_B(T)<=t sqrt(f(t)) delta, so it keeps the near-sufficiency cancellation
+which (4) loses. These two tests distinguish an environmental row-weighted
+coupled residual from a scalar likelihood-gap substitution.
+
+7. Replay and limits of the result
+=================================
+Run python3 replay.py. It writes replay.json and checks at high precision:
+the faithful physical marginals and chart; direct matrix Hessians versus
+(6); actual Jensen matrices versus (8); actual entropies versus (11),(14);
+completed decoder branches and error versus (12); the diverging ratios;
+and a direct one-variable integral Gram evaluation of the valid coupled
+budget on selected collapsing samples. The replay corroborates conventions
+and arithmetic; the proofs above, not finite samples, establish uniform
+obstruction and the budget.
+
+The general coupled Hessian inequality and general actual grouping for the
+full noncommuting class remain open in this result. What is settled is a
+precise, uniform physical no-go for (4): adding the full retained likelihood
+gap to the old environmental factor is insufficient. Both phase coupling
+and orientation relative to the retained modular pair matter. Any eventual
+positive extension must keep those cancellations; (1) does keep them and
+has a valid actual heterogeneous loss budget.

@@ -1,0 +1,18 @@
+**Corollary 242.2 (Exact true-loss-window rate and the product decoder's different coefficient).** If $N\Delta\to\ell\in(0,\infty)$, then
+
+$$
+\sqrt{\log(1/b)}\,\delta_N\longrightarrow
+\frac{\sqrt\ell}{2t}(\sqrt{\eta^2+t^2}-\eta).
+\tag{242.7}
+$$
+
+For the completed product decoder itself, throughout $Nb\to0$,
+
+$$
+\frac{e_{{\rm dec},N}}{\sqrt{Nb}}
+\longrightarrow\sqrt{t^2+\eta^2(1-v)^2},\qquad v=\sqrt{1-t^2}.
+\tag{242.8}
+$$
+
+*Proof.* Equation (238.2) gives $Nb\log(1/b)\to\ell/t^2$, which proves (242.7). For (242.8), the recovered normalized block has parameter $c_h=\eta v+iht$ in (241.4), with $|c_h|^2=\eta^2v^2+t^2<1$. Add these two fixed values to the finite pure-approximation set. Direct expansion gives $|\langle\psi_\eta,\psi_{c_h}\rangle|^2=1-|\eta-c_h|^2b+O(b^2)$, with modulus independent of $h$. The same product and $O(Nb)$ replacement argument gives coefficient $|\eta-c_h|=\sqrt{t^2+\eta^2(1-v)^2}$. The optimal binary channel may use both known hypotheses and differs from the completed reference decoder. $\square$
+

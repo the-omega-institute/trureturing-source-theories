@@ -1,0 +1,16 @@
+## 237. Actual collapsing-family Hessian and Jensen obstructions for the gap candidate
+
+Use Pauli matrices $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$. For $0<b<1/4$, $a=1-b$, $x=\sqrt{ab}$ and $0<\eta<1$, set
+
+$$
+\begin{gathered}
+Q=\operatorname{diag}(a,b),\qquad P=Q+\eta xX,\qquad
+Q^{-1/2}PQ^{-1/2}=I+\eta X,\qquad\kappa=2\eta,\\
+B=(Q/2)\oplus(Q/2),\quad z=x/2,\quad
+J=(zY)\oplus(-zY),\quad r=(P/2)\oplus(P/2),\quad T_s=B+sJ.
+\end{gathered}
+\tag{237.1}
+$$
+
+These are the original physical $R=K=\mathbb C^2$. We have $\operatorname{Tr}_KJ=0$, $|J|_B=1$, $\det P=ab(1-\eta^2)>0$, and $\|[P,Q]\|_1=2\eta x(a-b)>0$. For $|s|\le1/2$, $T_s$ is faithful, has marginal $Q$, and lies in $\frac12B\le T_s\le\frac32B$.
+

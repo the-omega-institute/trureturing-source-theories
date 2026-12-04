@@ -1,0 +1,62 @@
+Exact fidelity and collective reverse deficiency for the physical collapsing Petz family
+
+This extends the independently checked collapsing physical family in proof.txt, Sections 3–4. Fix 0<t<=1/2 and 0<eta<1. Let b tend to zero, a=1−b, x=sqrt(ab), Q=diag(a,b), and P=Q+eta x X for the Pauli X. Use its actual two equal-weight external labels j=±1, each with two equal-weight physical K blocks k=0,1. Put h=j(-1)^k. The original source has normalized state P in each block. The original reference in block (j,k) has normalized state Q+htxY. The label-erasure channel T sends the binary experiment to normalized blocks P and Q, preserving the physical K. The completed physical decoder D_sigma exactly recovers the reference. Its decoded source in block (j,k) has normalized state
+  S_h=Q+htxY+eta x sqrt(1−t^2) X.
+All four block weights remain 1/4. The actual entropy loss is Delta=t^2 b log(1/b)+O_t(b), from the exact expression in proof.txt. The grouped ordinary Petz benchmark is the grouped source. Every formula below uses these fixed source and reference pairs.
+
+1. Exact product fidelity and the entropy-loss window
+
+For normalized qubits A,B, the squared root fidelity is
+  F(A,B)^2=Tr(AB)+2 sqrt(det A det B).
+Indeed the squares of the two singular values of sqrt(A)sqrt(B) sum to Tr(AB) and their product is det A det B. The fidelity of block-diagonal states with identical classical weights is the weighted sum of the block fidelities, and all block fidelities here are independent of j and K.
+
+Write u=sqrt(1−eta^2), v=sqrt(1−t^2), and g=1−v>0. Directly,
+  det P=ab u^2, det S_h=ab u^2 v^2,
+  Tr(P S_h)=a^2+b^2+2 eta^2 ab v.
+Thus for the original source rho and the actual recovered source rho_rec=D_sigma(T rho),
+  F(rho,rho_rec)^2=1−2ab g.
+The reference is recovered exactly. The product decoder has maximal error in half trace norm at most
+  sqrt(1−(1−2ab g)^N) <= sqrt(2Nab g).
+It has source error at least 1−(1−2ab g)^(N/2). These are the Fuchs–van de Graaf inequalities and product multiplicativity, all in the physical output. The forward channel stays exact. In particular for any N=N(b) with N Delta bounded, Nb=O(1/log(1/b)), and the two experiments are asymptotically equivalent in both directions by these explicit product channels. This gives an O(1/sqrt(log(1/b))) error bound for the actual decoder, even though no bound tending to zero at this scale follows from simply telescoping its full one-copy trace error 2 sqrt(ab) sqrt(t^2+eta^2(1−sqrt(1−t^2))^2).
+
+2. Matching location of the collective obstruction
+
+Let delta_N be the infimum over all CPTP reconstructions from the grouped N-copy experiment, allowing collective processing, of the larger of the two half-trace-norm errors against the original N-copy states. Denote normalized pair states on the original experiment by rho,sigma and on the grouped experiment by rho_T,sigma_T. Direct computation now yields
+  F(rho,sigma)^2=1−2ab(1−uv),
+  F(rho_T,sigma_T)^2=1−2ab(1−u).
+For the first equation, Tr(P(Q+htxY))=a^2+b^2 because X and Y are orthogonal. Both determinant factors are exact. In the second equation, det Q=ab and Tr(PQ)=a^2+b^2.
+
+Let p_N and p_T,N be the corresponding N-copy purified distances sqrt(1−F^(2N)). For any proposed reconstruction with maximum error e, its two output states have purified distance at most p_T,N by CPTP contraction. Each output can be at purified distance at most sqrt(2e) from its target, by the lower fidelity bound. The triangle inequality gives
+  delta_N >= (p_N−p_T,N)^2/8.
+If Nb tends to ell in (0,infinity), then
+  liminf delta_N >=
+  (sqrt(1−exp(−2ell(1−uv)))−sqrt(1−exp(−2ell(1−u))))^2/8 >0.
+The strict inequality holds for any fixed eta,t in the stated ranges. Together with the upper bound in Section 1, this shows vanishing collective reconstruction at the N Delta=O(1) scale and a strict finite-copy-scale separation at Nb tending to a positive finite constant. The horizon at which separation occurs is larger by the logarithmic factor in the true loss.
+
+The small-Nb reconstruction rate is sharp, even against arbitrary collective maps. For a complex c with |c|<1, write
+  M_c=[[a,conj(c) sqrt(ab)],[c sqrt(ab),b]],
+  psi_c=(sqrt(1−|c|^2 b),c sqrt(b)).
+The trace distance T(M_c,|psi_c><psi_c|) is O(b). The diagonal difference is O(b) and the off-diagonal difference is O(b^(3/2)). Apply this to c=eta for P, c=0 for Q, and c=±it for the original references. After N copies the trace-distance cost of replacing any one hypothesis by its pure-block approximation is O(Nb) by telescoping. All classical weights are preserved. The pure squared overlaps satisfy
+  |<psi_eta,psi_0>|^2=1−eta^2 b,
+  |<psi_eta,psi_{+/-it}>|^2=1−(eta^2+t^2)b+2eta^2 t^2 b^2.
+The second overlap is independent of the sign, and all tensor blocks have the same modulus. The full trace distance is the weighted average of the conditional pure-state distances. Therefore for any integer N>=1 with Nb tending to zero,
+  T(rho^N,sigma^N)=(sqrt(eta^2+t^2)+o(1)) sqrt(Nb),
+  T(rho_T^N,sigma_T^N)=(eta+o(1)) sqrt(Nb).
+Here (1−cb+O(b^2))^N=1−cNb+o(Nb) and O(Nb)=o(sqrt(Nb)). Contractivity of trace distance and its triangle inequality give
+  delta_N >= (T(rho^N,sigma^N)−T(rho_T^N,sigma_T^N))/2.
+Combining with Section 1 gives the matching order delta_N=Theta(sqrt(Nb)) when Nb tends to zero. In particular if N Delta tends to a positive finite number, delta_N=Theta(1/sqrt(log(1/b))).
+
+One obtains the exact leading coefficient by constructing an alternative collective channel. Let theta_out and theta_in be the acute pure-state angles arccos |<psi,phi>| for the N-copy pure-block approximants to the original and grouped pairs. By the overlap formulas, theta_out>theta_in for small b and they are independent of the sampled original label string. For each original label string choose both target unit vectors with real nonnegative inner product and move each along their real two-dimensional unit-circle arc toward the other by h=(theta_out−theta_in)/2. The resulting two approximants now have exactly the same Gram matrix as the two grouped ideal vectors with suitable phases. Map the grouped pair by the isometry between these two-dimensional spans. Extend the isometry to a CPTP map on the actual input space by sending the orthogonal complement to a fixed output state. Sample the output labels from their actual independent uniform distribution, including the identical K flags, and apply the channel for that label string. Each pure-state conditional has half trace distance sin h to its target. Replacing inputs and targets by the actual mixed states costs O(Nb) by contractivity and the earlier telescoping estimate, so delta_N<=sin h+O(Nb).
+
+In the small-Nb regime this upper bound and the trace-distance lower bound have the same coefficient:
+  delta_N/sqrt(Nb) -> (sqrt(eta^2+t^2)−eta)/2.
+Thus if N Delta tends to ell>0, then
+  sqrt(log(1/b)) delta_N -> sqrt(ell) (sqrt(eta^2+t^2)−eta)/(2t).
+The product completed decoder's actual source-error coefficient is sqrt(t^2+eta^2(1−v)^2). Apply the same pure-block estimate to c=eta v+hit for the decoded source. The squared pure overlap equals 1−|eta−c|^2 b+O(b^2), with its value independent of h, so its N-copy error divided by sqrt(Nb) tends to |eta−c|. The optimal coefficient above allows an arbitrary collective reconstruction of the known two-point experiment.
+
+If Nb tends to infinity then the grouped states can be distinguished almost perfectly. Their product root fidelity tends to zero. An equal-prior Helstrom measurement has the sum of the two error probabilities at most that fidelity. Reprepare the corresponding actual N-copy original state according to its outcome. Each preparation error is bounded by the corresponding hypothesis error, giving delta_N tending to zero. Thus for this binary physical family,
+  delta_N -> 0 iff for every compact interval [c,C] in (0,infinity),
+  Nb lies outside [c,C] eventually.
+For the reverse implication, every allegedly nonvanishing-error subsequence has a further subsequence with Nb tending to 0 or infinity under the stated condition, and both yield a vanishing upper bound. Conversely infinitely many Nb in one such compact interval contain a convergent subsequence with positive lower bound. The exact reference decoder itself has error tending to one when Nb tends to infinity by Section 1. The optimizing reconstructions in that last regime may use both given hypotheses, as is allowed by the two-point deficiency definition.
+
+Scope. Fixed eta,t apply throughout. The statement gives a quantitative same-object transfer from the corrected Petz physical geometry to binary experiments and their collective distinguishability. It does not determine the exact limiting deficiency on Nb in (0,infinity), or assert a uniform theorem for simultaneous variation of eta,t or arbitrary three-state experiments. The equality cases eta=0 or t=0 are excluded from the strict claims. No new Lean or external-priority assertion is made.

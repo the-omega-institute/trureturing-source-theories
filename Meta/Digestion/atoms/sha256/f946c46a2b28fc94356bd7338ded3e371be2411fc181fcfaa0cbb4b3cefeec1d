@@ -1,0 +1,47 @@
+**Lemma 241.2 (Physical pure-block approximation and the sharp-order lower bound).** For fixed $\eta,t$, as $b\downarrow0$ and $Nb\to0$,
+
+$$
+\begin{aligned}
+\mathsf T(\rho^{\otimes N},\sigma^{\otimes N})
+&=(\sqrt{\eta^2+t^2}+o(1))\sqrt{Nb},\\
+\mathsf T(\rho_T^{\otimes N},\sigma_T^{\otimes N})
+&=(\eta+o(1))\sqrt{Nb},\\
+\liminf\frac{\delta_N}{\sqrt{Nb}}
+&\ge\frac{\sqrt{\eta^2+t^2}-\eta}{2}>0.
+\end{aligned}
+\tag{241.3}
+$$
+
+In particular $\delta_N=\Theta(\sqrt{Nb})$ in this regime, using (240.3).
+
+*Proof.* For $|c|<1$ set
+
+$$
+M_c=\begin{pmatrix}a&\bar c\sqrt{ab}\\c\sqrt{ab}&b\end{pmatrix},\qquad
+\psi_c=\begin{pmatrix}\sqrt{1-|c|^2b}\\c\sqrt b\end{pmatrix}.
+\tag{241.4}
+$$
+
+The vector is normalized. Comparing its projector to $M_c$ gives diagonal error $O(b)$ and off-diagonal error $O(b^{3/2})$, so $\mathsf T(M_c,|\psi_c\rangle\langle\psi_c|)=O(b)$ uniformly over the fixed finite set $c\in\{\eta,0,it,-it\}$. Preserve every actual classical weight. Telescoping within products and averaging the identical uniform estimates over label strings cost $O(Nb)$ for either hypothesis, on both original and grouped spaces.
+
+The pure squared overlaps are exactly
+
+$$
+|\langle\psi_\eta,\psi_0\rangle|^2=1-\eta^2b,\qquad
+|\langle\psi_\eta,\psi_{iht}\rangle|^2
+=1-(\eta^2+t^2)b+2\eta^2t^2b^2.
+\tag{241.5}
+$$
+
+With the convention for $Y$ in §237, the physical reference has $c=iht$, where $h=j(-1)^k$. The overlap modulus is independent of this sign, although the target vector is not. For pure states the trace distance is $\sqrt{1-|\langle\psi,\phi\rangle|^2}$. In each product classical block the squared overlap is the corresponding expression in (241.5) raised to $N$. Their weighted trace distances therefore give the first two assertions after an $O(Nb)=o(\sqrt{Nb})$ error. The expansion $(1-cb+O(b^2))^N=1-cNb+o(Nb)$ holds along every sequence under consideration, including bounded $N$.
+
+For any reconstruction of maximum error $e$, trace-distance contractivity and the triangle inequality give
+
+$$
+2e\ge\mathsf T(\rho^{\otimes N},\sigma^{\otimes N})
+-\mathsf T(\rho_T^{\otimes N},\sigma_T^{\otimes N}).
+\tag{241.6}
+$$
+
+Taking the infimum proves the lower bound for arbitrary collective maps. $\square$
+

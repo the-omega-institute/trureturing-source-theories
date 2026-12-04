@@ -1,0 +1,22 @@
+**Proposition 235.2 (Finite real Gram formula).** Formula (235.1) is an explicit quadratic seminorm obtained by a real Schur complement with at most four fitted variables per physical block.
+
+*Proof.* On the real Hermitian coefficient space supported on $E_i$, let $\mathcal A_uX=(I-uK_u)X$, $\mathcal C_uZ=ZK_u$, and let $W_i(u)$ be left multiplication by $(CB_i+uI_2)^{-1}$. The target is the realification of all complex two-by-two matrices. Form
+
+$$
+\mathsf A_i=\int\mathcal A_u^*W_i\mathcal A_u\,du,\quad
+\mathsf J_i=\int\mathcal A_u^*W_i\mathcal C_u\,du,\quad
+\mathsf C_i=\int\mathcal C_u^*W_i\mathcal C_u\,du.
+$$
+
+All adjoints are real adjoints on the stated spaces. The functional expands as $\langle X,\mathsf A_iX\rangle-2\langle X,\mathsf J_iZ\rangle+\langle Z,\mathsf C_iZ\rangle$. Thus
+
+$$
+e_i(Z)^2=\langle Z,(\mathsf C_i-\mathsf J_i^*\mathsf A_i^{-1}\mathsf J_i)Z\rangle,
+\qquad X_* =\mathsf A_i^{-1}\mathsf J_iZ.
+\tag{235.5}
+$$
+
+For a nonempty block, the small-$u$ contribution on supported rows gives $\mathsf A_i>0$, since $\mathcal A_0X=X$. An empty block contributes zero and needs no nontrivial inverse. Near zero $K_u$ is bounded because $Q>0$. Outside $E_i$, rows of $\mathcal A_uX$ are $O(u)$, rows of $ZK_u$ vanish, and the possible weight $1/u$ is integrable against these squares. Supported rows have bounded weights for each fixed $B$. At infinity, faithfulness of $P,Q$ gives $K_u=I/u+O(u^{-2})$, so both coefficient maps are $O(u^{-1})$ and the weighted Gram integrands are $O(u^{-3})$. This proves convergence, attainment, and positivity of the Schur complement, including rank-one $B_i$.
+
+In mixed eigenbases, $\langle q_r|K_u|p_s\rangle=\langle q_r|p_s\rangle/(u+q_r/p_s)$. The finite Gram entries are therefore rational integrals, evaluated by partial fractions and logarithms with continuous repeated-pole limits. The whole positive shift axis is retained. $\square$
+

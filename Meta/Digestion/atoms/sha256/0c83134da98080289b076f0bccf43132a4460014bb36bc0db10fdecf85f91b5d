@@ -1,0 +1,60 @@
+**Theorem 239.1 (Reviewer F1–F3: a finite lower bound and a stronger lower limit).** For this family,
+
+$$
+e_B(B)=0,\qquad e_B(T_s)=|s|e_B(J),\qquad
+e_B(J)^2\ge\frac{\eta^2ab}{2160},\qquad
+\liminf_{b\downarrow0}\frac{e_B(J)^2}{\eta^2ab}\ge\frac12
+\quad\text{for each fixed }\eta.
+\tag{239.1}
+$$
+
+The finite constant is uniform in both $b$ and $\eta$. The limiting statement is only a lower bound, not an evaluation of the full quadratic.
+
+*Proof.* For $B_i=Q/2$, the fitted matrix $X_i=P/2$ has residual zero by the retained Sylvester equation. Thus $e_B(B)=0$, and the seminorm identity gives the assertion for $T_s$.
+
+Because $P,Q,K_u$ are real, the residual from a real symmetric fitted coefficient is real, orthogonal in the real weighted Hilbert space to the imaginary residual of $zY$. Only a fitted coefficient $X_i=\xi Y$, $\xi\in\mathbb R$, can reduce the latter. Set $h_0=1-\eta^2$ and
+
+$$
+\begin{aligned}
+d_0&=a(1+u)+bu(1+h_0u),&d_1&=b(1+u)+au(1+h_0u),\\
+k_{01}&=\eta\sqrt{ab}/d_0,&k_{10}&=\eta\sqrt{ab}/d_1,\\
+w_0&=(a+u)^{-1},&w_1&=(b+u)^{-1}.
+\end{aligned}
+\tag{239.2}
+$$
+
+Row-wise inversion of $QK_u+uK_uP=P$ gives these actual off-diagonal entries. After removing imaginary units, the two diagonal residual entries for $Z_i=zY$ are $zk_{10}-u\xi k_{01}$ and $u\xi k_{10}-zk_{01}$. Keep only these entries and allow $\xi$ to vary with $u$, a relaxation of the constant-coefficient minimum. Pointwise minimization yields
+
+$$
+z^2F_b(u),\qquad
+F_b(u)=\frac{w_0w_1(k_{10}^2-k_{01}^2)^2}
+{w_0k_{01}^2+w_1k_{10}^2}.
+\tag{239.3}
+$$
+
+The factor $u>0$ cancels in this minimization. On $b\le u\le2b$,
+
+$$
+d_0\le3/2,\quad d_1\le9b/2,\quad
+d_0-d_1=(a-b)(1-h_0u^2)\ge3/8,\quad
+w_0\ge4/5,\quad w_1\ge w_0.
+$$
+
+For $r_u=k_{01}/k_{10}=d_1/d_0$, these bounds give $0<r_u<1$ and $1-r_u^2\ge1/4$. Consequently
+
+$$
+F_b=w_0k_{10}^2\frac{w_1}{w_0r_u^2+w_1}(1-r_u^2)^2
+\ge k_{10}^2/40,\qquad
+k_{10}^2\ge\frac{4\eta^2a}{81b}.
+$$
+
+One block contributes at least $\eta^2a^2b/3240$ after integration over $[b,2b]$. There are two identical block minima, so $e_B(J)^2\ge\eta^2a^2b/1620\ge\eta^2ab/2160$.
+
+For the limiting claim set $u=bv$ with $v>0$. Then $d_0\to1$, $d_1/b\to1+v$, $w_0\to1$, $bw_1\to(1+v)^{-1}$, and
+
+$$
+\frac{bF_b(bv)}{\eta^2}\longrightarrow(1+v)^{-2}.
+$$
+
+Since $2z^2=ab/2$, positivity and Fatou's lemma applied to (239.3) give the lower limit $\frac12\int_0^\infty(1+v)^{-2}dv=1/2$. Discarded residual entries can add energy. This also strengthens the author's earlier $\liminf e_B(J)^2/(ab)\ge\eta^4/729$; its independent compact-interval argument is preserved in the companion proof. $\square$
+
