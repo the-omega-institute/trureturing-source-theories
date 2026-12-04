@@ -1,0 +1,400 @@
+Shrinking-target reset bonuses obstruct a fixed reset/uncut cutoff
+
+Result and scope
+
+There is no reset-duration cutoff determined by the unweighted graph,
+physical phase maps, closed guards and uncut asymptotic rate alone.
+The failure is a STRICT value/threshold failure, even with one Alice
+vertex, complete two-state Bob, three finite original payoff matrices,
+and true uncut rate zero. It is not just nonattainment at the uncut rate.
+
+More precisely, fix the graph and all physical maps below. For every
+integer D>=1, set epsilon=1/(16D). In the original offline game,
+
+  V_epsilon > 0 = max(c_nc, S_D),                         (1)
+
+where c_nc=0 is the TRUE free-phase uncut asymptotic rate, and S_D is
+the maximum cycle rate in the graph of ALL actual first-reset returns
+whose INDIVIDUAL durations are at most D. All allowed connectors and
+both endpoint reset labels are included in this graph. In fact every
+one of its edges has strictly negative reward. Thus (1) refutes the
+precise proposed reduction V=max(c_nc,S_D) with a cutoff chosen before
+the reset reward. It also refutes any single cutoff valid in a whole
+neighborhood of the zero-bonus instance with those fixed phase maps.
+
+The proof supplies more: an exact convergent-to-finite-search formula
+for this new family, every closed-threshold decision, and
+
+  epsilon^2/8 <= V_epsilon < 8 epsilon^2,
+  1/(8 epsilon) < length of any positive-rate period,
+  length of an optimal period <= 8/epsilon.                (2)
+
+The numerical constants are deliberately conservative. A fully
+specified original graph pair at epsilon=1/4096 has S_256<0<V_epsilon,
+with c_nc=0, and
+
+  V_epsilon = sqrt(2)/2 - 6887423/9740288 > 0,              (3)
+
+attained by an original period of length 2378.
+
+This is an obstruction to a GEOMETRY-ONLY or LOCALLY UNIFORM cutoff,
+not to a cutoff depending on the full payoff input. Such an adaptive
+cutoff exists here and is computed below. It does not disprove the
+strict-separation algorithms already present in Theory, nor settle
+general Meyerovitch--Young Q6.1. It does not assert failure of every
+possible finite certificate or reduction.
+The obstruction uses one legal constant connector with a singleton
+zero-loss contact, in addition to both full carry guards and their
+actual clipping sides. It does not address a separately restricted
+input class that forbids such original matrices.
+
+1. Read-only sources and novelty boundary
+
+Source Theory: docs/develop/theory/
+MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md in
+/Users/macstudio/omega/trureturing-source-theories, read at exact commit
+d57fc4b30997e6c7bf2462ad564a251114cc4817.
+Its pinned bytes have SHA-256
+1b0df6656bac61b6366f8b05da6f194fce39d8330ca8a048475ea99d60a06f90.
+Sections 18--20 are the requested source boundary. Section 18 decides
+equality to a supplied covering equal mean; Section 19 computes the
+special three-track transition; Section 20 computes that family's
+periodic approximation below its nonattainment boundary.
+
+Also reused read-only:
+../next-q61-critical-equal-mean-20261204/proof.txt and
+../next-q61-critical-equal-mean-20261204/periodic-approximation.txt.
+The field-arithmetic representation in our replay is adapted from its
+replay.py. Two older read-only notes were checked to avoid claiming
+their results anew: ../q61-two-mode-reset-cycle-exact.txt and
+../q61-bounded-span-reset-cycle-exact.txt. In particular, the general
+strict-separation reset graph and finite cutoff are already known.
+Theory Section 5 already gives an algorithm for single-vertex Alice
+in this narrow phase width. No claim to extend that algorithm is made.
+
+What is new relative to those statements is the explicit shrinking-
+target bonus family, its all-word renewal formula, the strict failure
+of every proposed geometry-only reset truncation, the quantitative
+epsilon^2 value / epsilon^(-1) winning-period scale, and the exact
+three-edge witness (3). The theorem changes the original payoff
+matrices; it is not merely a different approximation cap on the
+unchanged three-track family in Section 20.
+
+2. Original finite graph pair and exact offline row
+
+Put K=Q(sqrt(2)), alpha=sqrt(2)-1, s=1-alpha=2-sqrt(2), and
+0<=epsilon<=1/8, epsilon in K. Alice has ONE vertex and THREE distinct
+original loops A,B,Z. Bob has vertices 0,1 and all four transitions,
+including loops. Their original payoff matrices are
+
+  Q_A = [ alpha/2       -alpha/2 ]
+        [ alpha/2+s     -alpha/2 ],
+
+  Q_B = [ -s/2          -s/2 ]
+        [ 1-s/2          s/2 ],
+
+  Q_Z = [ epsilon-s/2   epsilon-s/2 ]
+        [ epsilon+s/2   epsilon+s/2 ].                    (4)
+
+Both graphs are primitive. Every entry is finite and in K. No Bob
+transition, outside-guard Alice action or finite connector is deleted.
+Alice's prescribed start is the unique vertex; her terminal vertex
+is free. Both Bob endpoints are free and his ACTUAL initial row is
+(0,0). This is an exact original graph pair, not a surrogate game.
+
+For the whole conditional offline row a=(g+x/2,g-x/2), use
+
+  a'_v = min_u(a_u+Q_e(u,v)).                              (5)
+
+Induction on the word proves that the entries are the minima over
+ALL Bob walks ending at each vertex, after Alice supplies the word.
+The payoff is min_v a_v, rather than an online choice of one Bob mode.
+Direct column minimization in (4) gives
+
+  A: p=min(x,s),  x'=p+alpha,  Delta g=-|x-p|/2;
+  B: p=max(x,s),  x'=p-s,      Delta g=-|x-p|/2;
+  Z: p=s,         x'=0,        Delta g=epsilon-|x-s|/2.    (6)
+
+These formulas hold on all X=[0,1], contain the actual start x=0,
+and preserve X under every edge. Thus
+
+  W(w)=G_w(0)-x_final/2.                                  (7)
+
+The two physical endpoints remain distinct. At x=s, A really outputs
+1 and B really outputs 0, both without loss. Z outputs 0 and gains
+epsilon there. One-sided limits do not replace these literal choices.
+
+A and B have their closed uncut guards [0,s] and [s,1]. Their strict
+clipping sides reset to 1 and 0 with the actual negative losses (6).
+Z has the degenerate closed guard {s}, displacement -s=alpha-1, and
+gain epsilon minus the clipping distance/2. Its map is constant.
+Consequently it can equivalently be classified as a constant reset,
+as in the Theory. If one instead calls its zero-distance singleton
+contact uncut, the uncut asymptotic rate below is unchanged.
+
+Every actual phase reached from (0,0) belongs to Gamma=Z+Z alpha:
+translations use alpha or alpha-1, and resets output 0 or 1.
+More specifically, after any reset to 0 or 1, a positive-length uncut
+A/B tail has phase t_n={n alpha}; from 1 its first edge is B and from
+0 its first edge is A, both landing at alpha. A forward such tail
+never hits s, since t_n=s would make (n+1)alpha integral. Therefore
+every Z used on an actual zero-start trajectory is a STRICT clip;
+its favorable contact is only approached, never falsely attained.
+
+3. The true uncut rate, with singleton contacts included
+
+Following the legal uncut A/B rule from 0 gives x_n=t_n and G_n=0
+at every length. Its true free-terminal payoff is -t_n/2, proving
+the asymptotic lower rate zero. All A/B gains are nonpositive.
+
+For virtual free-phase uncut paths the A/B gains are zero. If Z's
+literal singleton contact is counted as uncut, it can occur at most
+once: it outputs 0, and no subsequent uncut tail from 0 hits s.
+Thus every such word has total uncut center gain at most epsilon,
+uniformly in its duration, vertex and initial phase. This proves
+the TRUE uncut rate c_nc=0 under either convention. The result does
+not substitute a selected-track mean or a bounded-horizon estimate
+for that true rate. Arbitrarily long uncut paths exist.
+
+4. All-word reduction to a single reset return
+
+Let
+
+  t_n={n alpha},
+  q_n=epsilon-|t_n-s|/2,
+  r_n=q_n/(n+1)                  (n>=0).                    (8)
+
+The legal word consisting of n uncut A/B steps from 0 followed by Z
+returns to phase 0. Its actual row is exactly (q_n,q_n). Repetition
+has exact rate r_n at all period endpoints, and bounded intermediate
+prefixes give the same limiting rate. This uses the real zero row.
+
+Here is why arbitrary A/B connectors, including their clipping sides,
+cannot give a larger positive rate. Split ANY original word at its
+successive Z occurrences. Each completed block starts at phase 0,
+uses an arbitrary finite A/B word, and ends in Z. Its A/B rewards
+are nonpositive. If the block reward is nonpositive, it cannot
+violate an upper bound by a nonnegative rate.
+
+For a positive block, examine its LAST strictly clipping A/B step.
+If it is B, it returns to 0; discard the prefix through that step.
+The remaining A/B suffix is uncut, and ends at the same phase before
+the same Z. Reward increases and duration decreases. If the last
+clip is A, it returns to 1. The next edge cannot be Z: Z at 1 pays
+epsilon-alpha/2<0, and all previous rewards are nonpositive. The
+next edge is B, since A at 1 would be another strict clip. This B
+is uncut and goes to alpha. Replace the whole prefix through that B
+by the single original A edge from 0 to alpha. Reward increases,
+duration decreases, and the final phase and actual Z edge are
+unchanged. The suffix is again uncut. These are physical word
+replacements, not a reset of Bob's scores without paying for it.
+
+Consequently every positive block is dominated in reward and duration
+by one of (8). A word's final A/B suffix has nonpositive gain. If
+R=max(0,sup_n r_n), summing the block estimates gives G_w(0)<=R|w|
+for EVERY word, and (7) gives the same payoff upper bound. The uncut
+lower path and the literal return words prove the exact identity
+
+  V_epsilon = max(0, sup_{n>=0} r_n).                       (9)
+
+No restriction to eventually periodic Alice words is assumed in this
+upper bound; it controls all original finite words and all horizons.
+For epsilon=0 it gives V_0=0. For epsilon>0, density of irrational
+rotation provides |t_n-s|<2epsilon, hence r_n>0. Since
+r_n<=epsilon/(n+1), a positive maximum is attained at a finite n.
+Thus EVERY epsilon>0 in the displayed regime has V_epsilon>c_nc,
+V_epsilon in K, and an optimal original reset period.
+
+5. Exact closed thresholds and a payoff-dependent finite cutoff
+
+Given theta in K, (9) gives the following terminating exact test.
+
+* theta<0: V_epsilon<=theta is false.
+* theta=0: V_epsilon<=theta iff epsilon=0.
+* theta>0: put N=floor(epsilon/theta). Check
+
+    epsilon-|t_{d-1}-s|/2 <= theta*d   for 1<=d<=N.         (10)
+
+  Their conjunction is equivalent to V_epsilon<=theta. For d>N,
+  q_{d-1}<=epsilon<theta*d, so equality cannot hide in the tail.
+
+All operations and comparisons are exact in K. To compute the value
+itself when epsilon>0, enumerate n until r_n=r_*>0. Set
+N=floor(epsilon/r_*), and maximize (8) over 1<=n+1<=N. Any omitted
+return has smaller rate. Together with (9) this proves exactness,
+field membership and finite termination for this family. Equation
+(10) includes the equality case; it is not a strict-threshold proxy.
+
+This adaptive bound uses the reset payoff and its positive witness.
+It is consistent with the known general strict-separation method.
+
+6. Strict failure of the bounded FIRST-reset/uncut reduction
+
+Define the proposed truncation precisely. Its labels are the TWO
+physical endpoint states 0 and 1 (with the unique Alice vertex).
+For each label b, retain EVERY actual word of duration d<=D that
+has d-1 uncut A/B steps from b and a final strict A or B clip or
+the original constant Z reset. Its weight is its exact center gain,
+and its target is its actual output endpoint. If Z's singleton
+contact is instead deemed uncut, no prefix from these seeds hits it;
+the retained first-reset words are identical. S_D is the maximum
+total gain / original elapsed duration over all cycles of this
+finite multigraph, with -infinity for no cycle. This includes
+arbitrarily many short returns in a cycle and all connector choices;
+it is NOT merely a cap on total period length or on the number of
+resets. Both endpoint labels are kept even if a particular word
+would not first reach one from the zero row.
+
+An A or B reset arc has strictly negative reward. A Z arc of duration
+d from seed 0 has reward epsilon-|t_{d-1}-s|/2. From seed 1 it has
+the same reward for d>=2; at d=1 it has epsilon-alpha/2.
+
+For d>=1 put m=floor((d-1)alpha)+1, so 1<=m<=d. Then
+
+  t_{d-1}-s = d alpha-m = d sqrt(2)-(d+m).                  (11)
+
+Its algebraic norm is the nonzero integer 2d^2-(d+m)^2. The absolute
+value of its conjugate is d sqrt(2)+d+m < 4d. Therefore
+
+  |t_{d-1}-s| > 1/(4d).                                  (12)
+
+For seed 1 and d=1, alpha>1/4 gives the same strict bound. It follows
+that every Z first-reset arc of duration d<=D satisfies
+
+  gain < epsilon-1/(8d) <= epsilon-1/(8D).                 (13)
+
+Now choose epsilon_D=1/(16D). This is a legal rational bonus in the
+stated range, and EVERY retained edge is strictly negative. There
+are reset self-loops, so S_D is finite and S_D<0. Yet (9) and density
+give V_epsilon_D>0=c_nc. This proves the strict obstruction (1).
+The same strict failure holds for every 0<epsilon<=1/(16D), by
+the same estimate and the density argument.
+
+Only a common additive epsilon is varied in Q_Z; the entire graph,
+every physical update f_e, every closed guard, every reset output,
+the field, the initial/terminal conventions, and c_nc remain fixed.
+Thus no bound depending just on those data, or uniform over a
+neighborhood epsilon->0 with them fixed, can make that truncation
+exact. All three original connector choices were checked; no
+assumption that a losing reset edge can be deleted was used.
+
+7. Quantitative scale and explicit-witness size
+
+By (12), a positive return in (8) must have d=n+1>1/(8epsilon).
+The replacement proof in Section 4 implies that ANY positive-rate
+closed original period contains a positive Z-to-Z block which can
+be replaced by a positive return of no greater length. Hence
+every positive-rate period has length >1/(8epsilon). Periods using
+no Z have nonpositive gain from every phase and cannot be exceptions.
+This also applies to eventual periods after a finite prefix, by the
+row comparison in Section 9 below.
+
+For an effective lower value bound, take Pell pairs (h_j,q_j) given by
+
+  (h_1,q_1)=(3,2),
+  h_{j+1}=3h_j+4q_j,     q_{j+1}=2h_j+3q_j.
+
+They obey h_j^2-2q_j^2=1, q_j even, h_j odd, q_j->infinity and
+q_{j+1}<=6q_j. Let eta_j=h_j-q_j sqrt(2)=1/(h_j+q_j sqrt(2)).
+Choose the first q_j>=1/epsilon. Then q_j<=6/epsilon and
+0<eta_j<1/(2q_j)<=epsilon/2. With d=q_j,
+
+  t_{d-1}=s-eta_j,
+  q_{d-1}=epsilon-eta_j/2 > 3epsilon/4.
+
+The phase identity follows by subtracting alpha from
+q_j alpha=(h_j-q_j)-eta_j; alpha+eta_j<1. This is an actual
+uncut prefix and strict final Z clip. Its rate is >epsilon^2/8.
+
+For any positive return, (12) and q_n<=epsilon give
+r_n<8epsilon^2. Combining with (9) proves (2)'s value bounds.
+An optimal return has d<=epsilon/V_epsilon<=8/epsilon, while the
+lower period bound applies to every optimizer. Thus the shortest
+optimal period has length Theta(1/epsilon), and V_epsilon is
+Theta(epsilon^2). A period can of course be repeated arbitrarily
+many times without changing its rate.
+
+For epsilon=2^(-k), k>=3, the bonus has O(k) input bits while ANY
+positive-rate period has more than 2^(k-3) edges. This is a lower
+bound on an explicitly expanded winning-period witness, not a lower
+bound on threshold-decision complexity or on compressed witnesses.
+In particular, arbitrarily small strictly positive bonuses cannot
+be handled by a fixed finite catalogue of physical return words.
+
+8. The exact epsilon=1/4096 graph pair
+
+Use exactly (4), with epsilon=1/4096. This is epsilon_D for D=256.
+All first-reset returns of individual duration at most 256 have
+negative weights by (13), so their whole finite graph has S_256<0.
+
+The exact recurrence t_0=0, t_{n+1}=t_n+alpha if below 1 and
+t_n+alpha-1 otherwise enumerates (8). The first positive record is
+
+  d=985,
+  gain = 2852865/4096 - 985 sqrt(2)/2,
+  rate = 570573/806912 - sqrt(2)/2.
+
+The only later positive rate record before the certified tail bound is
+
+  d=2378,
+  gain = -6887423/4096 + 1189 sqrt(2),
+  rate = -6887423/9740288 + sqrt(2)/2.                     (14)
+
+For this last rate r, exact ordered-field division gives
+floor(epsilon/r)=3419. Checking every d=1,...,3419 by the exact
+recurrence, and using epsilon/d<r for all d>=3420, proves (3).
+The first-positive record also proves the stronger fixed-instance
+statement S_984<0: every Z reset arc of duration at most 984 is
+strictly negative from both seeds, and all A/B strict-reset arcs
+are strictly negative. The shortest positive-rate original period
+has length exactly 985, by Section 4's replacement and the literal
+positive return of that length. This does not identify 985 with
+the optimal period length 2378.
+The replay performs these finite comparisons and checks the raw
+min-plus period product independently. The winning word is precisely
+the 2377 uncut A/B steps from the ACTUAL zero row followed by Z.
+It returns that row plus the gain in (14), so it is legally repeatable.
+
+9. Initial rows, free terminals, and verification limits
+
+All value bounds used W=G-x/2 and the actual initial row (0,0).
+No virtual endpoint is identified with another and no start phase
+is supplied for free. For completeness, any finite prefix, including
+any legal finite connector, produces a finite Bob row. Every min-plus
+operator (5) is monotone, commutes with common scalar addition and is
+nonexpansive in sup norm. Its whole subsequent row and its free
+terminal minimum therefore differ from the same tail started at
+(0,0) by at most a fixed constant, uniformly in tail length. The
+period rates, the period lower bound and eventual-period assertions
+are consequently unchanged by a finite prefix. With the unique
+Alice vertex this covers every prescribed Alice start. The result
+does not claim a theorem for arbitrary extra edges added to (4).
+
+replay.py is a standard-library exact K replay. It checks the original
+column minima, both physical contact outputs, all Bob walks for short
+original words, clipping-removal replacements with positive cases,
+every bounded first-reset edge, the finite-search maxima and bounds,
+and the raw min-plus product and repeated zero rows of the length-2378
+winner. Counts and exact values are in replay-result.json. This is
+finite corroboration and an executable finite arithmetic certificate
+for Section 8; the all-length obstruction and scale are proved above.
+No independent reviewer or Lean/kernel verification is claimed.
+
+The final replay exited 0 with PASS: 72 raw-matrix physical formula
+checks, 12 literal contact outputs, 1,089 original Alice words and
+all 55,980 Bob walks for those words, 2,047 clipping-removal candidates
+(eight positive blocks, including three with strict clips), 1,364
+strictly negative bounded first-reset edges over D=1,4,16,64,256,
+4,408 exact renewal comparisons, and 33 closed-threshold cases with
+15,433 return comparisons, including equality to the computed value.
+It also checked the winner's full raw Bob period matrix and its
+minimum cycle mean, three repeated zero rows, and 14,268 raw initial-
+row nonexpansiveness comparisons. The last comparisons corroborate
+the physical start transfer and do not impose an online Bob policy.
+
+Only our proof, replay and evidence are written here. The required
+SSHX envelope and completion sentinel are written in the authorized
+attempt directory. No shared source, Git state, external service,
+Lean build, worktree, download, temporary tree or other owner's work
+is changed. These small unique proof/evidence artifacts are retained
+for review; no disposable test carrier needs cleanup.

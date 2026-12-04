@@ -1,0 +1,317 @@
+Independent review of the physical Q6.1 shrinking-target reset-bonus family
+Verdict: APPROVE. No blocking mathematical or replay defect found.
+Reviewer: this independent SSHX review worker, 2026-12-04.
+
+Audited inputs and source boundary
+
+The final proof reviewed here is preserved as reviewed-proof.txt, SHA-256
+12f869833eb4777918af1c5caf069b22bdca69e522a4dcdd2b9ceb7eeb896567.
+The author replay SHA-256 is
+229f4b5064a25220ce4675c9a38bae317c5829ac6e065f14ec7e86fc85d4b156;
+the author recorded result SHA-256 is
+855377eae5b22a623c6d0a5e53527550fb8915a2a855dd1a64aa2ee712bc9311.
+The winning-word SHA-256, including its terminal newline, is
+88e140e1df7b64a87927b6696aed45dfc5c09ab1c5d69ad473ec5d5bf3f9caf0.
+
+I read shared Theory sections 18--20 in
+/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/
+MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md,
+and its offline definitions and Section 5. The local bytes hash to
+1b0df6656bac61b6366f8b05da6f194fce39d8330ca8a048475ea99d60a06f90,
+matching the immutable d57fc4b30997e6c7bf2462ad564a251114cc4817 pin in
+the existing periodic-publication/reader-readback.json. I used local
+files and that existing pin receipt; no Git or network operation was
+needed. I also checked the older reset-cycle and bounded-span notes
+for the relevant definitions and scope.
+
+The author's proof was being polished while this review ran. Its replay
+and recorded evidence were stable during reproduction; proof prose was
+subsequently reread in full and the final reviewed bytes were preserved.
+author-reproduction.json records the proof hash at reproduction time;
+that earlier hash is not the final proof hash identified above.
+
+1. The literal original matrices and offline meaning are correct
+
+For alpha=sqrt(2)-1, s=2-sqrt(2), 0<=epsilon<=1/8, the three matrices
+in (4) are finite K=Q(sqrt(2)) matrices on the complete two-state Bob
+graph. The single-vertex Alice multigraph has the three distinct loops
+A,B,Z and is primitive. The initial row (0,0) is exactly free initial
+Bob state; propagation a'_v=min_u(a_u+Q_e(u,v)) retains the minimum
+cost of every Bob path ending at v. A final minimum over v is exactly
+free terminal Bob state. There is no online Bob decision substituted
+for this conditional row. Alice's only vertex is both her prescribed
+start and her free terminal.
+
+Direct column minimization gives, for a=(g+x/2,g-x/2), on all [0,1]:
+
+  A: x'=min(x,s)+alpha,   dg=-(x-s)_+/2;
+  B: x'=max(x,s)-s,       dg=-(s-x)_+/2;
+  Z: x'=0,               dg=epsilon-|x-s|/2.
+
+All maps preserve [0,1], which contains the actual start x=0.
+Consequently W=G-x_final/2, including every unfinished terminal suffix.
+At s, A outputs 1, B outputs 0, and Z outputs 0 with bonus epsilon.
+The endpoints 0 and 1 have not been identified. A at 1 and B at 0
+are genuine losing strict resets; B at 1 and A at 0 are genuine uncut
+moves. Every original action remains legal outside its uncut guard.
+
+The constant Z map is a legal original matrix, with a singleton
+zero-distance contact at s. It can be treated as a constant reset or
+its singleton contact can be called uncut. Both conventions give the
+same conclusions. This example does use that legal constant matrix;
+it makes no claim for a subclass that forbids it.
+
+2. The actual uncut rate is zero, also from arbitrary phases
+
+From 0 the unique uncut A/B rule has x_n={n alpha} and G_n=0.
+Thus its actual free-terminal payoff lies in [-1/2,0], at every length.
+Every uncut A/B step from any virtual phase has zero center gain.
+If Z at s is counted as uncut, it occurs at most once: it outputs 0,
+and a later uncut path from 0 never hits s, because that would force
+(n+1)alpha to be an integer. Total uncut gain is therefore at most
+epsilon at every length and from every virtual starting phase.
+Arbitrarily long uncut paths exist. These uniform bounds prove the
+true free-phase rate c_nc=0, rather than just a preferred-track mean.
+
+Every actually reachable phase is an endpoint followed by an uncut
+tail, or is 0 initially; a strict A/B clip outputs an endpoint and Z
+outputs 0. No actual trajectory can reach s. In particular all actual
+Z uses have strictly positive clipping distance; the proof does not
+claim to attain the ideal singleton contact.
+
+3. The renewal formula controls every word and every horizon
+
+Put t_n={n alpha}, q_n=epsilon-|t_n-s|/2, and r_n=q_n/(n+1).
+The n-step uncut word from 0 followed by the original Z edge returns
+the actual row to (q_n,q_n). It is repeatable with exact rate r_n;
+its proper prefixes have uniformly bounded deviations from that rate.
+
+For the converse, split an arbitrary word at Z occurrences. Every
+completed block starts at phase 0, has arbitrary A/B letters, and
+ends in Z. A nonpositive block is bounded by any nonnegative rate.
+For a positive block, use its last strictly clipping A/B letter:
+
+* If it is B, the output is 0. Remove everything through that clip.
+  Its total removed gain is strictly negative. The remaining A/B
+  suffix is uncut and reaches precisely the same final Z input.
+* If it is A, the output is 1. Z immediately afterward would have
+  gain epsilon-alpha/2<0; preceding A/B losses cannot make that block
+  positive. The next A/B letter must be B, since A at 1 would be a
+  later strict clip. That uncut B lands at alpha. Replace the entire
+  prefix through this B by a single uncut A from 0 to alpha.
+  Again reward increases, duration decreases, and the final Z input
+  is identical.
+
+These replacements are legal original words. They do not grant a free
+reset of the Bob score row. Every positive block is therefore dominated
+in reward and duration by one of the returns q_n. The terminal A/B
+suffix has nonpositive gain. With R=max(0,sup r_n), this proves
+
+  G_w(0)<=R|w| and W(w)<=R|w| for every original finite word w.
+
+The uncut path and the repeated return words prove
+V_epsilon=max(0,sup_n r_n). This also proves existence of the same
+asymptotic max rate over all integer horizons, without imposing an
+eventually periodic restriction on the upper bound. For epsilon>0,
+density gives a positive return; q_n<=epsilon gives a finite strict
+tail bound below that return's rate, so the positive maximum is attained.
+For epsilon=0 the value is 0. In each case a lower word exists at
+every horizon with nV-O(1), and the upper bound is nV.
+
+4. The pre-bonus cutoff obstruction is strict and correctly scoped
+
+Both endpoint reset labels must be kept, including label 1 even if
+it is not supplied for free at the physical start. From 0 the uncut
+prefix before a duration-d reset is t_{d-1}; from 1 the same is true
+for d>=2. At d=1, Z from 1 has gain epsilon-alpha/2. No uncut prefix
+from these seeds hits s, so its next uncut A/B letter is unique, and
+the possible final resets are exactly the other A/B letter and Z.
+There are exactly 4D retained first-reset arcs through duration D.
+
+For m=floor((d-1)alpha)+1, 1<=m<=d, the distance is
+|d sqrt(2)-(d+m)|. Its product with the absolute conjugate has
+nonzero integer magnitude, and the absolute conjugate is less than
+4d. Thus the distance is strictly greater than 1/(4d).
+The seed-1 duration-1 exception obeys the same bound since alpha>1/4.
+Every Z arc through duration D has gain
+
+  < epsilon-1/(8d) <= epsilon-1/(8D).
+
+All strict A/B resets have negative gains as well. For
+epsilon=1/(16D), every retained edge is strictly negative, and a
+finite graph with positive elapsed durations and available self-loops
+has a finite strictly negative maximum cycle rate S_D. Longer cycles
+made from arbitrarily many retained short returns cannot change that
+sign. Nevertheless the true value is positive. Hence
+
+  V_epsilon>0=max(c_nc,S_D).
+
+The same argument works for every 0<epsilon<=1/(16D). Only the common
+additive bonus in Q_Z changes; the unweighted graph, all physical maps,
+closed guards, reset outputs and true uncut rate stay fixed. This
+refutes a geometry-only cutoff and a single cutoff uniform near zero
+bonus. It does not refute a cutoff using the full payoff input or the
+known strict-separation algorithms. It does not assert that arbitrary
+new edges could be added without changing the answer.
+
+5. Exact field membership and genuinely closed thresholds
+
+All t_n,q_n,r_n are exactly computable in K. A positive witness r_*
+gives the finite cutoff floor(epsilon/r_*). Every omitted duration d
+has r_{d-1}<=epsilon/d<r_*. Thus the maximum belongs to K and can be
+computed by a terminating exact finite search.
+
+For a threshold theta<0 the closed decision V<=theta is false. At
+theta=0 it holds exactly when epsilon=0. For theta>0 it holds exactly
+when q_{d-1}<=theta*d for all 1<=d<=floor(epsilon/theta).
+All omitted durations obey the strict upper bound epsilon/d<theta.
+Equality is retained inside the finite test; this is not just a
+strict-inequality semidecision. The empty finite test when the floor
+is zero is also correct.
+
+6. The period and rate estimates are valid
+
+The distance bound forces every positive return to have duration
+d>1/(8epsilon). Any positive-rate original period without Z is
+impossible since all A/B gains are nonpositive. A period with Z can
+be rotated to a post-Z phase 0; its Z-to-Z block lengths sum to the
+period length, and one block must have positive gain. The replacement
+argument yields a positive return no longer than that block. This
+establishes the lower bound for every positive-rate period, not just
+for an optimizing return. Min-plus nonexpansiveness transfers its
+rate to the actual zero row and to any finite-prefix row, so it also
+applies to eventual periods with arbitrary finite connectors.
+
+The Pell recurrence (3,2)->(3h+4q,2h+3q) satisfies h^2-2q^2=1,
+q_next<=6q, and eta=h-q sqrt(2)=1/(h+q sqrt(2))<1/(2q).
+For the first q>=1/epsilon, q<=6/epsilon and eta<epsilon/2.
+Since alpha+eta<1, t_{q-1}=s-eta. The actual return of duration q
+has gain >3epsilon/4, hence rate >epsilon^2/8.
+Every positive return has rate <=epsilon/d<8epsilon^2.
+An optimal return then has d<=epsilon/V<=8/epsilon. Therefore the
+claimed conservative bounds and the Theta(epsilon^2) value and
+Theta(1/epsilon) shortest-optimal-period scales hold for epsilon>0.
+The upper bound is existential for an optimal period (equivalently
+for the shortest one); repetitions of that period can be arbitrarily
+long. For epsilon=2^-k, the exponential lower bound concerns expanded
+positive-period length, with no asserted threshold-complexity bound.
+
+7. Exact numerical certificate, independently recomputed
+
+At epsilon=1/4096 I get exactly
+
+  V=sqrt(2)/2-6887423/9740288>0,
+  gain(2378)=-6887423/4096+1189 sqrt(2),
+  floor(epsilon/V)=3419.
+
+The first positive return has duration 985, with rate
+570573/806912-sqrt(2)/2. The next and only later strict record in
+the certified search is duration 2378. My independent Pell witness
+has duration 13860 and certifies a larger finite search through
+14623; that entire independent scan has the same maximum.
+The regenerated word has 1393 A letters, 984 B letters and one Z.
+Its full raw two-by-two min-plus period matrix is
+
+  [ L  L ]
+  [ H  H ],
+  L=-6887423/4096+1189 sqrt(2),
+  H= 6887425/4096-1189 sqrt(2).
+
+The raw zero row maps to (L,L). The independent Bob period graph's
+minimum cycle mean is min(L,H,(L+H)/2)=L, confirming the exact
+period rate as well as repeatability. Five repeated zero rows and
+finite-connector comparisons also agree.
+
+By enumerating every simple cycle on the two-label truncated reset
+graphs, independently of the author's negativity-only certificate,
+I obtain the following exact S_D at epsilon=1/(16D):
+
+  D=1:   1/2-sqrt(2)/2;
+  D=4:   -95/128+sqrt(2)/2;
+  D=16:  -725/1024+sqrt(2)/2;
+  D=64:  20993/29696-sqrt(2)/2;
+  D=256: 489473/692224-sqrt(2)/2.
+
+All are strictly negative. The maximizing D=256 cycle is a single
+duration-169 return. I additionally checked each duration 1,...,984
+has strictly negative Z gain at epsilon=1/4096, and checked the
+seed-1 duration-1 exception. With all A/B reset gains negative, this
+also verifies the proof's added S_984<0 statement. The positive
+duration-985 return and the all-period lower argument make 985 the
+shortest positive-rate period; this is different from the optimal
+rate attained at duration 2378.
+
+8. Replay integrity and independent finite evidence
+
+reproduce_author.py executes the author's unedited source through
+runpy. Only its two output writes are redirected into this audit
+directory, with any unexpected write rejected. Both generated files
+match the corresponding original result and winning word byte for
+byte. Input hashes were unchanged across that run. The original
+replay's exact sign arithmetic, field division, floor search, raw
+matrix updates, Bob enumeration and cycle-mean computation were
+also inspected. Its final totals are reproduced, including:
+
+  72 physical-formula checks; 12 contacts; 1089 original Alice words;
+  all 55980 Bob walks for those words; 2047 replacement candidates,
+  eight positive blocks and three positive clipped replacements;
+  1364 negative bounded first-reset edges; 4408 renewal comparisons;
+  33 closed-threshold cases and 15433 threshold return comparisons;
+  three repeated winning rows; 14268 initial-row comparisons.
+
+audit_replay.py was written independently without importing author
+code. It uses normalized integer triples (a+b sqrt(2))/c rather than
+the author's Fraction-pair class, and computes
+t_n=n sqrt(2)-isqrt(2n^2) directly rather than iterating the author's
+rotation recurrence. All decisions are exact. Its result records:
+
+  ten bonus cases, including zero, 1/8, the five obstruction bonuses,
+  and three genuinely irrational bonuses;
+  20493 exact return comparisons;
+  57 closed-threshold decisions and 13485 return comparisons,
+  including thresholds exactly equal to the computed maxima;
+  240 raw-matrix/formula checks and 12 literal contacts;
+  13120 exhaustive original-word bounds through length seven,
+  with 12440 independent Bob walks through length four;
+  all 1364 retained arcs in the five bounded reset graphs;
+  46399 simple-cycle rate comparisons in those graphs;
+  2377 raw period-matrix products; five repeated winning rows;
+  45 finite-connector nonexpansiveness comparisons.
+
+These are finite corroboration. The arguments in points 1--6 above
+are the basis for the universal all-length and all-epsilon statements.
+No Lean/kernel verification was requested or performed.
+
+9. Nonblocking correction and scope assessment
+
+The sole mathematical notation correction is in proof Section 6:
+the usual field norm of d sqrt(2)-(d+m) is
+(d+m)^2-2d^2, the negative of the displayed 2d^2-(d+m)^2.
+The proof uses only the nonzero absolute integer magnitude, so the
+distance inequality and every downstream conclusion are unaffected.
+Writing its ABSOLUTE norm as |(d+m)^2-2d^2|>=1 removes the typo.
+
+The phrase "three-edge witness (3)" means the graph has three original
+Alice loops; its winning period has 2378 original steps. The explicit
+matrices and period statements resolve this potential wording ambiguity.
+
+Relative to pinned Sections 18--20, the new concrete family and strict
+geometry-only-cutoff obstruction are not the existing three-track
+transition or its period-cap approximation. Nevertheless Section 5
+already supplies an algorithm for the narrow single-Alice-vertex
+class containing this example, as the proof acknowledges. This is
+a concrete exact obstruction and quantitative family, not a general
+solution or a new general exact-value algorithm for Q6.1. Nothing
+here rules out full-payoff-dependent finite reductions or compressed
+winning witnesses. No external literature-priority claim was audited.
+
+Disposition and retained artifacts
+
+Approve the family, its ordinary proof, its quantitative claims and
+the exact replay, with the harmless norm-sign correction above.
+The audit report, reviewed proof snapshot, own replay and reproduction
+evidence remain in this independent directory as the requested review
+deliverable. The SSHX result and sentinel are worker-owned artifacts
+in the authorized attempt directory. No Git command, Lean operation,
+publication, worktree, download, or disposable temporary tree was used.
+The author inputs and shared theory were read only by this worker.

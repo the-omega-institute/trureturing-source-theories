@@ -1,0 +1,50 @@
+Exact Pell optimization and compressed original-edge witnesses for the Q6.1 reset family
+
+The setting is the three-loop physical instance of the accompanying reset-cutoff proof, with primitive one-vertex Alice and complete two-vertex offline Bob, both Bob endpoints free, actual initial row (0,0), and alpha=sqrt(2)-1. The published predecessor is the weighted synchronized quadratic strips manuscript at Theory d57fc4b30997e6c7bf2462ad564a251114cc4817, §§18–20. The original question is Meyerovitch–Young, arXiv:2603.21449v1, Eq. (6) and Q6.1. The v1 abstract-page history was checked on December 4, 2026. We use the all-word physical reduction in ../next-q61-bounded-reset-cycle-20261204/proof.txt. In particular, an actual positive return of duration d from the zero row uses d−1 uncut carry edges and then Z. Its gain is epsilon−|{(d−1)alpha}−(1−alpha)|/2. The supremum of these rates and zero is the exact value. The conclusions below concern this physical family, with 0<epsilon<=1/8.
+
+The existing Lean source at main e98ef1065f407bb25fc87727b64bb9e78bc6a886 already supplies `silverPell_error_formula`, `silverPell_determinant`, and `silver_best_approximation` in D5.S1.Words.Mechanical.SilverSlopeAbelianPellArithmetic, and `Q61PellClockRate.optimalGain_eq_pell_plateau` for the earlier three-state clock. The latter is the running-minimum gain plateau. In this two-Bob-state family the objective divides a tunable bonus minus the signed-phase loss by the original duration. The novelty claims here concern that physical transfer, its strict equality analysis, the exact rate crossover and coefficient, and the min-plus grammar witness. Reuse the existing silver arithmetic for eventual formalization.
+
+1. Exact winning denominators
+
+Let lambda=1+sqrt(2), and define positive-denominator Pell pairs by p_k+q_k sqrt(2)=lambda^k for k>=1. The first two pairs are (1,1), (3,2). The recurrence (p_{k+1},q_{k+1})=2(p_k,q_k)+(p_{k-1},q_{k-1}) holds for k>=2. Conjugation gives p_k−q_k sqrt(2)=(-1)^k lambda^(−k). Consecutive pairs form a unimodular integer basis by their first determinant −1 and the recurrence.
+
+Write the signed actual phase difference at duration d as d sqrt(2)−m, where m=d+floor((d−1)alpha)+1. It is in [−(1−alpha),alpha). Any positive reward requires absolute phase difference <2epsilon<=1/4, so m is the nearest integer to d sqrt(2). Conversely any integer m with |d sqrt(2)−m|<1/4 gives the actual phase difference: it lies in the same half-open interval of length one, which contains a unique representative. In particular, for k>=2 the actual absolute phase difference at q_k is lambda^(−k).
+
+Given q_k<=d<q_{k+1}, express (m,d)=a(p_k,q_k)+b(p_{k+1},q_{k+1}) with integers a,b. If b>0 then a<0, and if b<0 then a>0, from 0<d<q_{k+1}. Thus for b≠0 the two signed errors add in absolute value and |m−d sqrt(2)|>lambda^(−k). For b=0, a>=1 and equality requires a=1. A positive-rate return with d not a Pell denominator is strictly dominated by the return at q_k, whose absolute phase difference is smaller and duration is shorter. The case k=1 has d=1 and the actual phase distance 1−alpha>1/4, so it is already excluded from positive returns. As k increases the Pell phase error tends to zero, guaranteeing a positive return. It follows that the exact value is the maximum over k>=2 of
+  r_k(epsilon)=(epsilon−a_k)/q_k,  a_k=lambda^(−k)/2.
+For formulas only one can include the fictive score r_1, which is strictly negative throughout the stated regime.
+
+2. Strictly ordered adjacent switch points and bit complexity
+
+Define the exact crossover
+  e_k=(q_{k+1}a_k−q_k a_{k+1})/(q_{k+1}−q_k),  k>=1.
+Then r_k>=r_{k+1} iff epsilon>=e_k. The recurrence gives 2<=q_{k+1}/q_k<=5/2, including k=1. Hence e_k/a_k=1+(1−1/lambda)/(q_{k+1}/q_k−1) is greater than 1 and less than 2. Since 2<lambda, e_{k+1}<2a_{k+1}<a_k<e_k. The e_k tend to zero. Also e_1>a_1>1/8. For epsilon in [e_k,e_{k-1}], k>=2, r_k is maximal by ordered adjacent comparisons in both directions. There is a unique winning index in the interior, and precisely the two adjacent indices at a switch. Both winning indices have positive rates. The smallest k with e_k<=epsilon suffices to compute the value and decide every closed threshold exactly in Q(sqrt(2)).
+
+If encoded rational coefficients in epsilon have total bit length L, then epsilon>=2^(−O(L)) for epsilon>0. Indeed write epsilon=(u+v sqrt(2))/w in integers with w>0, take the nonzero algebraic norm at least 1 in absolute value of the numerator, and bound the absolute conjugate numerator and w by 2^O(L). The adjacent scan needs O(L) iterations, with O(L)-bit Pell integers and rational coefficient arithmetic, plus the target threshold's input bits. It is polynomial in the encoded input size. For dyadic epsilon=2^(−j), the lower bound from the reset proof forces every positive-rate explicit period to have >2^(j−3) edges.
+
+3. Construction and exact verification of a compressed original word
+
+Use the rational slope b_k/q_k where b_k=p_k−q_k. For 1<=j<q_k,
+  |j alpha−j b_k/q_k|=j lambda^(−k)/q_k <1/q_k.
+The last inequality follows from q_k lambda^(−k)=(1−(-1)^k lambda^(−2k))/(2 sqrt(2))<1. Also gcd(b_k,q_k)=1 by the norm of the Pell pair. The rational grid is therefore at least 1/q_k from the nearest integer for these j, and the two floors agree. In the actual uncut path from phase zero, label A corresponds to a zero increment of floor(j alpha) and B to an increment one. Thus its prefix of length q_k−1 is the lower rational mechanical word at b_k/q_k with its final letter deleted. For k>=2 the fraction lies in (0,1), so the full lower rational word ends in B. Append the original Z to that prefix.
+
+Here is a direct concatenation proof and a linear-size construction. Let fractions a/b<c/d satisfy bc−ad=1 with b,d>0, and let s=(a+c)/(b+d). For 0<=n<=b,
+  ns−n a/b=n/[b(b+d)].
+For n=b+j, 0<=j<=d,
+  ns−(a+j c/d)=(d−j)/[d(b+d)].
+In either case the nonnegative shift is at most 1/(b+d), strictly below the corresponding rational grid spacing. The floors coincide. Hence the lower mechanical word of the mediant is the concatenation of the lower word of the smaller parent followed by that of the larger parent.
+
+The vectors (b_k,q_k) satisfy the same recurrence as the Pell pairs. They start at (0,1) and (1,2), with words A and AB. For each k>=3, take the mediant of consecutive k−2 and k−1, then the mediant of the result with k−1. Both mediants have determinant-one parents in their increasing slope order, and the result is exactly (b_k,q_k). Consequently the two new concatenation nodes use the previous nodes by reference and generate the exact rational word. Delete its last leaf by following and rebuilding only the rightmost path and append Z. The resulting straight-line program uses O(k) nodes and encodes the actual original Alice period, with all q_k original edges represented. Its raw 2-by-2 min-plus product is evaluated at the nodes in topological order. Each entry is a sum of at most q_k original entries, so its rational coefficients have polynomial bit length in the input and k. That product applied to the zero row gives (epsilon−a_k,epsilon−a_k). The grammar is therefore a verifiable positive-rate witness and an achieving witness for every winning k. For exact optimality, ordered adjacent comparisons certify the upper bound independently of the grammar.
+
+At any positive epsilon, a periodic word with optimum rate must have a Z. Rotate it to a position after Z, starting at phase zero. The original all-word proof strictly improves every positive block containing an A/B clip by replacing the clipped prefix with a shorter word of no smaller gain. Every nonpositive block has rate below the positive optimum. A globally optimal periodic word therefore consists of uncut carry plus Z blocks with individually optimal durations. Conversely any periodic repetition or concatenation of such blocks attains the optimum. This characterizes the shortest optimal period as the smallest winning Pell denominator and handles the exact adjacent tie.
+
+4. Oscillating sharp quadratic coefficient
+
+For epsilon approaching zero let m be the least positive integer with x=epsilon lambda^m>=1. Then x lies in [1,lambda). For any r_k>0 put y=epsilon lambda^k>1/2. Conjugation gives exactly
+  r_k/epsilon^2=F(y)/(1−(-1)^k lambda^(−2k)),
+  F(y)=sqrt(2)(2y−1)_+/y^2.
+Here z_+=max(0,z). In fact only m and m−1 can win. If k<=m−2 then y<=x/lambda^2<1/lambda<1/2, which precludes positive reward. If k>=m+1 then r_k<=epsilon/q_{m+1}<epsilon/(2q_m)<=r_m, by the recurrence and x>=1. The correction to F(y) is uniformly O(epsilon^2) over all positive-rate k, since lambda^(−2k)<4epsilon^2 and 0<=F(y)<=sqrt(2). This remains true for the positive-part scores at all other k. Thus
+  V_epsilon/epsilon^2=max(F(x),F(x/lambda))+O(epsilon^2).
+At small epsilon the indices m and m−1 are both at least 2, so the displayed maximizers are available. On x in [1,lambda], F(x) decreases and F(x/lambda) increases where positive. Their unique crossing is x=(lambda+1)/2, with value 4−2 sqrt(2). Their maximum equals sqrt(2) at each endpoint. The resulting full set of subsequential limits is [4−2 sqrt(2),sqrt(2)]. In particular each coefficient arises along epsilon in Q(sqrt(2)): take x in the dense set Q(sqrt(2)) intersected with [1,lambda), then epsilon=x lambda^(−m), and use continuity and a diagonal choice to obtain all limit points.
+
+The reset-cutoff obstruction, closed threshold algorithm, and compressed witnesses all refer to the same physical graph and payoff matrices. Unrestricted primitive graph pairs in Meyerovitch–Young Q6.1 remain open. The proof depends on the silver-ratio arithmetic and the all-word domination in this explicit family. No Lean evaluation or literature-priority claim is made.

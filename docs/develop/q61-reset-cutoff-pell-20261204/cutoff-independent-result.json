@@ -1,0 +1,590 @@
+{
+  "arithmetic": "independent normalized integer triples in Q(sqrt(2))",
+  "counts": {
+    "closed_threshold_decisions": 57,
+    "closed_threshold_return_comparisons": 13485,
+    "connector_nonexpansiveness_checks": 45,
+    "exact_repeated_period_rows": 5,
+    "independent_bob_walks": 12440,
+    "independent_return_comparisons": 20493,
+    "literal_contacts": 12,
+    "negative_first_reset_arcs": 1364,
+    "original_word_upper_bounds": 13120,
+    "raw_formula_and_guard_checks": 240,
+    "raw_period_matrix_products": 2377,
+    "truncated_simple_cycle_rates": 46399
+  },
+  "explicit_winner": {
+    "gain": [
+      "-6887423/4096",
+      "1189"
+    ],
+    "length": 2378,
+    "letters": {
+      "A": 1393,
+      "B": 984,
+      "Z": 1
+    },
+    "matrix": [
+      [
+        [
+          "-6887423/4096",
+          "1189"
+        ],
+        [
+          "-6887423/4096",
+          "1189"
+        ]
+      ],
+      [
+        [
+          "6887425/4096",
+          "-1189"
+        ],
+        [
+          "6887425/4096",
+          "-1189"
+        ]
+      ]
+    ],
+    "value": [
+      "-6887423/9740288",
+      "1/2"
+    ],
+    "word_sha256": "88e140e1df7b64a87927b6696aed45dfc5c09ab1c5d69ad473ec5d5bf3f9caf0"
+  },
+  "phase_method": "direct integer square roots, not author recurrence",
+  "reset_graphs": [
+    {
+      "D": 1,
+      "edge_counts": {
+        "A": 1,
+        "B": 1,
+        "Z": 2
+      },
+      "epsilon": [
+        "1/16",
+        "0"
+      ],
+      "exact_S_D": [
+        "1/2",
+        "-1/2"
+      ],
+      "max_cycle_edge_durations": [
+        1
+      ]
+    },
+    {
+      "D": 4,
+      "edge_counts": {
+        "A": 3,
+        "B": 5,
+        "Z": 8
+      },
+      "epsilon": [
+        "1/64",
+        "0"
+      ],
+      "exact_S_D": [
+        "-95/128",
+        "1/2"
+      ],
+      "max_cycle_edge_durations": [
+        2
+      ]
+    },
+    {
+      "D": 16,
+      "edge_counts": {
+        "A": 13,
+        "B": 19,
+        "Z": 32
+      },
+      "epsilon": [
+        "1/256",
+        "0"
+      ],
+      "exact_S_D": [
+        "-725/1024",
+        "1/2"
+      ],
+      "max_cycle_edge_durations": [
+        12
+      ]
+    },
+    {
+      "D": 64,
+      "edge_counts": {
+        "A": 53,
+        "B": 75,
+        "Z": 128
+      },
+      "epsilon": [
+        "1/1024",
+        "0"
+      ],
+      "exact_S_D": [
+        "20993/29696",
+        "-1/2"
+      ],
+      "max_cycle_edge_durations": [
+        29
+      ]
+    },
+    {
+      "D": 256,
+      "edge_counts": {
+        "A": 213,
+        "B": 299,
+        "Z": 512
+      },
+      "epsilon": [
+        "1/4096",
+        "0"
+      ],
+      "exact_S_D": [
+        "489473/692224",
+        "-1/2"
+      ],
+      "max_cycle_edge_durations": [
+        169
+      ]
+    }
+  ],
+  "status": "PASS",
+  "value_cases": [
+    {
+      "epsilon": [
+        "0",
+        "0"
+      ],
+      "finite_horizon_raw_maxima_0_to_7": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "-3/2",
+          "1"
+        ],
+        [
+          "2",
+          "-3/2"
+        ],
+        [
+          "-3",
+          "2"
+        ],
+        [
+          "7/2",
+          "-5/2"
+        ],
+        [
+          "4",
+          "-3"
+        ],
+        [
+          "-5",
+          "7/2"
+        ]
+      ],
+      "maximum": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "epsilon": [
+        "1/8",
+        "0"
+      ],
+      "finite_horizon_raw_maxima_0_to_7": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "-7/8",
+          "1/2"
+        ],
+        [
+          "-11/8",
+          "1"
+        ],
+        [
+          "17/8",
+          "-3/2"
+        ],
+        [
+          "-11/4",
+          "2"
+        ],
+        [
+          "29/8",
+          "-5/2"
+        ],
+        [
+          "-33/8",
+          "3"
+        ],
+        [
+          "9/4",
+          "-3/2"
+        ]
+      ],
+      "first_positive_duration": 2,
+      "maximum": [
+        "-11/16",
+        "1/2"
+      ],
+      "optimal_tail_cutoff": 6,
+      "pell_certified_scan_cap": 13,
+      "pell_witness_duration": 12,
+      "records": [
+        {
+          "duration": 2,
+          "gain": [
+            "-11/8",
+            "1"
+          ],
+          "rate": [
+            "-11/16",
+            "1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "1/16",
+        "0"
+      ],
+      "first_positive_duration": 5,
+      "maximum": [
+        "57/80",
+        "-1/2"
+      ],
+      "optimal_tail_cutoff": 11,
+      "pell_certified_scan_cap": 72,
+      "pell_witness_duration": 70,
+      "records": [
+        {
+          "duration": 5,
+          "gain": [
+            "57/16",
+            "-5/2"
+          ],
+          "rate": [
+            "57/80",
+            "-1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "1/64",
+        "0"
+      ],
+      "first_positive_duration": 12,
+      "maximum": [
+        "1313/1856",
+        "-1/2"
+      ],
+      "optimal_tail_cutoff": 47,
+      "pell_certified_scan_cap": 83,
+      "pell_witness_duration": 70,
+      "records": [
+        {
+          "duration": 12,
+          "gain": [
+            "-543/64",
+            "6"
+          ],
+          "rate": [
+            "-181/256",
+            "1/2"
+          ]
+        },
+        {
+          "duration": 29,
+          "gain": [
+            "1313/64",
+            "-29/2"
+          ],
+          "rate": [
+            "1313/1856",
+            "-1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "1/256",
+        "0"
+      ],
+      "first_positive_duration": 70,
+      "maximum": [
+        "-12671/17920",
+        "1/2"
+      ],
+      "optimal_tail_cutoff": 198,
+      "pell_certified_scan_cap": 458,
+      "pell_witness_duration": 408,
+      "records": [
+        {
+          "duration": 70,
+          "gain": [
+            "-12671/256",
+            "35"
+          ],
+          "rate": [
+            "-12671/17920",
+            "1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "1/1024",
+        "0"
+      ],
+      "first_positive_duration": 408,
+      "maximum": [
+        "-295423/417792",
+        "1/2"
+      ],
+      "optimal_tail_cutoff": 733,
+      "pell_certified_scan_cap": 2573,
+      "pell_witness_duration": 2378,
+      "records": [
+        {
+          "duration": 408,
+          "gain": [
+            "-295423/1024",
+            "204"
+          ],
+          "rate": [
+            "-295423/417792",
+            "1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "1/4096",
+        "0"
+      ],
+      "finite_horizon_raw_maxima_0_to_7": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "-6143/4096",
+          "1"
+        ],
+        [
+          "8193/4096",
+          "-3/2"
+        ],
+        [
+          "-6143/2048",
+          "2"
+        ],
+        [
+          "14337/4096",
+          "-5/2"
+        ],
+        [
+          "8193/2048",
+          "-3"
+        ],
+        [
+          "-20479/4096",
+          "7/2"
+        ]
+      ],
+      "first_positive_duration": 985,
+      "maximum": [
+        "-6887423/9740288",
+        "1/2"
+      ],
+      "optimal_tail_cutoff": 3419,
+      "pell_certified_scan_cap": 14623,
+      "pell_witness_duration": 13860,
+      "records": [
+        {
+          "duration": 985,
+          "gain": [
+            "2852865/4096",
+            "-985/2"
+          ],
+          "rate": [
+            "570573/806912",
+            "-1/2"
+          ]
+        },
+        {
+          "duration": 2378,
+          "gain": [
+            "-6887423/4096",
+            "1189"
+          ],
+          "rate": [
+            "-6887423/9740288",
+            "1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "-1/8",
+        "1/8"
+      ],
+      "finite_horizon_raw_maxima_0_to_7": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "-13/8",
+          "9/8"
+        ],
+        [
+          "15/8",
+          "-11/8"
+        ],
+        [
+          "-13/4",
+          "9/4"
+        ],
+        [
+          "27/8",
+          "-19/8"
+        ],
+        [
+          "-39/8",
+          "27/8"
+        ],
+        [
+          "-41/8",
+          "29/8"
+        ]
+      ],
+      "first_positive_duration": 5,
+      "maximum": [
+        "27/40",
+        "-19/40"
+      ],
+      "optimal_tail_cutoff": 15,
+      "pell_certified_scan_cap": 73,
+      "pell_witness_duration": 70,
+      "records": [
+        {
+          "duration": 5,
+          "gain": [
+            "27/8",
+            "-19/8"
+          ],
+          "rate": [
+            "27/40",
+            "-19/40"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "1/16",
+        "-1/32"
+      ],
+      "first_positive_duration": 12,
+      "maximum": [
+        "329/464",
+        "-465/928"
+      ],
+      "optimal_tail_cutoff": 43,
+      "pell_certified_scan_cap": 81,
+      "pell_witness_duration": 70,
+      "records": [
+        {
+          "duration": 12,
+          "gain": [
+            "-135/16",
+            "191/32"
+          ],
+          "rate": [
+            "-45/64",
+            "191/384"
+          ]
+        },
+        {
+          "duration": 29,
+          "gain": [
+            "329/16",
+            "-465/32"
+          ],
+          "rate": [
+            "329/464",
+            "-465/928"
+          ]
+        }
+      ]
+    },
+    {
+      "epsilon": [
+        "3/128",
+        "-1/64"
+      ],
+      "first_positive_duration": 169,
+      "maximum": [
+        "-36925/52224",
+        "13055/26112"
+      ],
+      "optimal_tail_cutoff": 602,
+      "pell_certified_scan_cap": 2517,
+      "pell_witness_duration": 2378,
+      "records": [
+        {
+          "duration": 169,
+          "gain": [
+            "15299/128",
+            "-5409/64"
+          ],
+          "rate": [
+            "15299/21632",
+            "-5409/10816"
+          ]
+        },
+        {
+          "duration": 408,
+          "gain": [
+            "-36925/128",
+            "13055/64"
+          ],
+          "rate": [
+            "-36925/52224",
+            "13055/26112"
+          ]
+        }
+      ]
+    }
+  ]
+}

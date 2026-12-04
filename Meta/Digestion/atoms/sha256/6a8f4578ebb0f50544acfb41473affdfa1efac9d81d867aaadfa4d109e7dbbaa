@@ -1,0 +1,35 @@
+### 21.1. Original matrices, closed contacts and the short-return graph
+
+Put $K=\mathbb Q(\sqrt2)$, $\alpha=\sqrt2-1$, $s=1-\alpha=2-\sqrt2$, and $\varepsilon\in K\cap[0,1/8]$. Alice has one vertex and three distinct original loops $A,B,Z$. Bob has vertices $0,1$ and all four transitions, including loops. The original payoff matrices, with Bob source indexing rows, are
+
+$$
+Q_A=\begin{pmatrix}\alpha/2&-\alpha/2\\\alpha/2+s&-\alpha/2\end{pmatrix},\qquad
+Q_B=\begin{pmatrix}-s/2&-s/2\\1-s/2&s/2\end{pmatrix},\qquad
+Q_Z=\begin{pmatrix}\varepsilon-s/2&\varepsilon-s/2\\\varepsilon+s/2&\varepsilon+s/2\end{pmatrix}.
+\tag{21.1}
+$$
+
+Both graphs are primitive and every entry is finite. Alice supplies the entire word before Bob minimizes over entire walks, with both Bob endpoints free. Alice's only vertex is her prescribed start and free terminal. For a word $w=e_1\cdots e_n$, the actual initial row and update are
+
+$$
+a^{(0)}=(0,0),\qquad
+a^{(j+1)}_v=\min_{u\in\{0,1\}}\bigl(a^{(j)}_u+Q_{e_{j+1}}(u,v)\bigr),\qquad
+W(w)=\min_v a^{(n)}_v.
+\tag{21.2}
+$$
+
+Thus the two row entries retain the minima over all Bob walks ending at each state. No online choice of a Bob mode is substituted. Write $a=(g+x/2,g-x/2)$. Direct column minimization gives, on the entire invariant interval $X=[0,1]$,
+
+$$
+\begin{aligned}
+A:&\quad p=\min(x,s),& x'&=p+\alpha,&\Delta g&=-|x-p|/2,\\
+B:&\quad p=\max(x,s),& x'&=p-s,&\Delta g&=-|x-p|/2,\\
+Z:&\quad p=s,&x'&=0,&\Delta g&=\varepsilon-|x-s|/2.
+\end{aligned}
+\tag{21.3}
+$$
+
+The actual start is $x=0$ and $W(w)=G_w(0)-x_{\rm final}/2$, where $G_w(0)$ is total center gain. The uncut guards of $A,B$ are the closed intervals $[0,s]$, $[s,1]$. At $s$ their actual outputs are respectively $1$ and $0$, with zero loss. Their strict clipping sides reset to $1$ and $0$ with the displayed negative losses. Every such action remains legal. The constant map $Z$ has a singleton zero-distance contact at $s$; it is classified as a constant reset. If its singleton contact is instead called uncut, the true uncut rate below is unchanged. The physical endpoints $0$ and $1$ are distinct throughout.
+
+For $D\ge1$, define the truncated first-reset multigraph on both endpoint labels $0,1$. From either seed retain every original word of individual duration $d\le D$ consisting of $d-1$ uncut $A/B$ steps and a final strict $A/B$ clip or the original constant $Z$. Its weight is its actual center gain, its duration is the number of original edges, and its target is the actual output endpoint. Let $S_D$ be the maximum total weight divided by total duration over all cycles, with value $-\infty$ if there is no cycle. Cycles may concatenate arbitrarily many retained returns. This is a bound on each first-reset duration, not on total period length or reset count. Both endpoint seeds and every original connector choice are included.
+

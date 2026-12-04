@@ -1,0 +1,384 @@
+{
+  "arithmetic": "exact Fraction pairs in Q(sqrt(2))",
+  "counts": {
+    "closed_threshold_cases": 33,
+    "closed_threshold_return_comparisons": 15433,
+    "enumerated_bob_walks": 55980,
+    "exact_renewal_comparisons": 4408,
+    "independent_period_bob_cycle_mean": 1,
+    "literal_contact_outputs": 12,
+    "original_alice_words": 1089,
+    "positive_clipped_replacements": 3,
+    "positive_replacements": 8,
+    "raw_initial_row_nonexpansiveness": 14268,
+    "raw_matrix_physical_formulas": 72,
+    "replacement_candidates": 2047,
+    "strictly_negative_truncated_reset_edges": 1364,
+    "winner_raw_repeated_zero_rows": 3,
+    "winner_raw_zero_row_checks": 1
+  },
+  "explicit_winner": {
+    "duration": 2378,
+    "gain": [
+      "-6887423/4096",
+      "1189"
+    ],
+    "raw_period_matrix": [
+      [
+        [
+          "-6887423/4096",
+          "1189"
+        ],
+        [
+          "-6887423/4096",
+          "1189"
+        ]
+      ],
+      [
+        [
+          "6887425/4096",
+          "-1189"
+        ],
+        [
+          "6887425/4096",
+          "-1189"
+        ]
+      ]
+    ],
+    "value": [
+      "-6887423/9740288",
+      "1/2"
+    ],
+    "word_sha256": "88e140e1df7b64a87927b6696aed45dfc5c09ab1c5d69ad473ec5d5bf3f9caf0"
+  },
+  "pinned_theory_sha256": "1b0df6656bac61b6366f8b05da6f194fce39d8330ca8a048475ea99d60a06f90",
+  "scope": "Publication replay of author arithmetic; all-length statements are in appendix-21 and the preserved proof. Supplied independent review is cutoff-audit.txt. No Lean verification.",
+  "source_sha256": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/publication/cutoff-audit.txt": "80b2713e5b5cd21efd48fe87a856380944d12f738a1069834cb5d331eb191e6e",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/publication/cutoff-proof.txt": "12f869833eb4777918af1c5caf069b22bdca69e522a4dcdd2b9ceb7eeb896567"
+  },
+  "status": "PASS",
+  "strict_obstruction_cases": [
+    {
+      "D": 1,
+      "S_D": "strictly negative: every edge is strictly negative",
+      "all_first_reset_edges": {
+        "A": 1,
+        "B": 1,
+        "Z": 2
+      },
+      "epsilon": [
+        "1/16",
+        "0"
+      ],
+      "largest_arc_reward": [
+        "9/16",
+        "-1/2"
+      ],
+      "reduced_value": [
+        "0",
+        "0"
+      ],
+      "renewal_certificate": {
+        "epsilon": [
+          "1/16",
+          "0"
+        ],
+        "first_positive_duration": 5,
+        "last_duration_checked": 11,
+        "maximum": [
+          "57/80",
+          "-1/2"
+        ],
+        "records": [
+          {
+            "duration": 5,
+            "gain": [
+              "57/16",
+              "-5/2"
+            ],
+            "phase": [
+              "-5",
+              "4"
+            ],
+            "rate": [
+              "57/80",
+              "-1/2"
+            ]
+          }
+        ]
+      },
+      "true_uncut_rate": [
+        "0",
+        "0"
+      ],
+      "true_value": [
+        "57/80",
+        "-1/2"
+      ]
+    },
+    {
+      "D": 4,
+      "S_D": "strictly negative: every edge is strictly negative",
+      "all_first_reset_edges": {
+        "A": 3,
+        "B": 5,
+        "Z": 8
+      },
+      "epsilon": [
+        "1/64",
+        "0"
+      ],
+      "largest_arc_reward": [
+        "-95/64",
+        "1"
+      ],
+      "reduced_value": [
+        "0",
+        "0"
+      ],
+      "renewal_certificate": {
+        "epsilon": [
+          "1/64",
+          "0"
+        ],
+        "first_positive_duration": 12,
+        "last_duration_checked": 47,
+        "maximum": [
+          "1313/1856",
+          "-1/2"
+        ],
+        "records": [
+          {
+            "duration": 12,
+            "gain": [
+              "-543/64",
+              "6"
+            ],
+            "phase": [
+              "-15",
+              "11"
+            ],
+            "rate": [
+              "-181/256",
+              "1/2"
+            ]
+          },
+          {
+            "duration": 29,
+            "gain": [
+              "1313/64",
+              "-29/2"
+            ],
+            "phase": [
+              "-39",
+              "28"
+            ],
+            "rate": [
+              "1313/1856",
+              "-1/2"
+            ]
+          }
+        ]
+      },
+      "true_uncut_rate": [
+        "0",
+        "0"
+      ],
+      "true_value": [
+        "1313/1856",
+        "-1/2"
+      ]
+    },
+    {
+      "D": 16,
+      "S_D": "strictly negative: every edge is strictly negative",
+      "all_first_reset_edges": {
+        "A": 13,
+        "B": 19,
+        "Z": 32
+      },
+      "epsilon": [
+        "1/256",
+        "0"
+      ],
+      "largest_arc_reward": [
+        "-2175/256",
+        "6"
+      ],
+      "reduced_value": [
+        "0",
+        "0"
+      ],
+      "renewal_certificate": {
+        "epsilon": [
+          "1/256",
+          "0"
+        ],
+        "first_positive_duration": 70,
+        "last_duration_checked": 198,
+        "maximum": [
+          "-12671/17920",
+          "1/2"
+        ],
+        "records": [
+          {
+            "duration": 70,
+            "gain": [
+              "-12671/256",
+              "35"
+            ],
+            "phase": [
+              "-97",
+              "69"
+            ],
+            "rate": [
+              "-12671/17920",
+              "1/2"
+            ]
+          }
+        ]
+      },
+      "true_uncut_rate": [
+        "0",
+        "0"
+      ],
+      "true_value": [
+        "-12671/17920",
+        "1/2"
+      ]
+    },
+    {
+      "D": 64,
+      "S_D": "strictly negative: every edge is strictly negative",
+      "all_first_reset_edges": {
+        "A": 53,
+        "B": 75,
+        "Z": 128
+      },
+      "epsilon": [
+        "1/1024",
+        "0"
+      ],
+      "largest_arc_reward": [
+        "20993/1024",
+        "-29/2"
+      ],
+      "reduced_value": [
+        "0",
+        "0"
+      ],
+      "renewal_certificate": {
+        "epsilon": [
+          "1/1024",
+          "0"
+        ],
+        "first_positive_duration": 408,
+        "last_duration_checked": 733,
+        "maximum": [
+          "-295423/417792",
+          "1/2"
+        ],
+        "records": [
+          {
+            "duration": 408,
+            "gain": [
+              "-295423/1024",
+              "204"
+            ],
+            "phase": [
+              "-575",
+              "407"
+            ],
+            "rate": [
+              "-295423/417792",
+              "1/2"
+            ]
+          }
+        ]
+      },
+      "true_uncut_rate": [
+        "0",
+        "0"
+      ],
+      "true_value": [
+        "-295423/417792",
+        "1/2"
+      ]
+    },
+    {
+      "D": 256,
+      "S_D": "strictly negative: every edge is strictly negative",
+      "all_first_reset_edges": {
+        "A": 213,
+        "B": 299,
+        "Z": 512
+      },
+      "epsilon": [
+        "1/4096",
+        "0"
+      ],
+      "largest_arc_reward": [
+        "489473/4096",
+        "-169/2"
+      ],
+      "reduced_value": [
+        "0",
+        "0"
+      ],
+      "renewal_certificate": {
+        "epsilon": [
+          "1/4096",
+          "0"
+        ],
+        "first_positive_duration": 985,
+        "last_duration_checked": 3419,
+        "maximum": [
+          "-6887423/9740288",
+          "1/2"
+        ],
+        "records": [
+          {
+            "duration": 985,
+            "gain": [
+              "2852865/4096",
+              "-985/2"
+            ],
+            "phase": [
+              "-1391",
+              "984"
+            ],
+            "rate": [
+              "570573/806912",
+              "-1/2"
+            ]
+          },
+          {
+            "duration": 2378,
+            "gain": [
+              "-6887423/4096",
+              "1189"
+            ],
+            "phase": [
+              "-3361",
+              "2377"
+            ],
+            "rate": [
+              "-6887423/9740288",
+              "1/2"
+            ]
+          }
+        ]
+      },
+      "true_uncut_rate": [
+        "0",
+        "0"
+      ],
+      "true_value": [
+        "-6887423/9740288",
+        "1/2"
+      ]
+    }
+  ],
+  "theory_commit": "d57fc4b30997e6c7bf2462ad564a251114cc4817"
+}
