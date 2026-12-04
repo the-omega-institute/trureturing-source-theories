@@ -1,0 +1,49 @@
+**定理 78.1 (A quantitative zero-temperature upper bound).** Put $h=h_{\rm top}(X)$ and $c=\log(5/3)$. For every integer $N\ge1$ and $\beta\ge0$,
+
+$$
+0\le P(\beta)-h\le
+\frac{320\log5+\log\bigl(1+\exp(Nc-\beta/(3N+1))\bigr)}{N+1}
++\log(1+e^{-15\beta}). \tag{78.1}
+$$
+
+For $\beta\ge4c$ take $N=\lfloor\sqrt{\beta/(4c)}\rfloor$. Then
+
+$$
+0\le P(\beta)-h\le
+\frac{320\log5+\log2}{N+1}+\log(1+e^{-15\beta})
+=O(\beta^{-1/2}). \tag{78.2}
+$$
+
+*Proof.* Set $\delta_N=1/(3N+1)$. If a length-$N$ word $u$ fails the ground-language test of Theorem 69.1, a factor of $uI$ admits a negative literal return to $0$ with cost $z=a+b\sqrt2$, $a,b\in\mathbb Z$, $0\le b\le N$. The appended final return has zero column shift, so cannot add a square-root coefficient. If $|z|<1$, its algebraic conjugate satisfies
+
+$$
+|a-b\sqrt2|\le |z|+2\sqrt2 b<1+2\sqrt2 N<3N+1.
+$$
+
+The norm $a^2-2b^2$ is a nonzero integer. Thus $|z|>\delta_N$; if $|z|\ge1$ the same weak lower bound holds. If the witness uses the appended $I$, replace that letter by any actual following move: its terminal column is $0$, whose shift is identically zero, so the return cost is exactly preserved.
+
+For a stationary five-move law let $p$ be the probability that its first $N$ letters are outside $\mathcal L_N(X)$. In each bad aligned block of length $N+1$, Bob can follow such a negative $0$-return and use the $00$ loops before and after it. On a good block Bob stays at $0$. These are compatible literal paths, so their concatenation and stationarity give
+$g\le-\delta_N p/(N+1)$.
+Writing $B_N=|\mathcal L_N(X)|$, the length-$(N+1)$ partition has $5B_N$ good words and $5(5^N-B_N)$ bad words: all five final letters must be counted in both classes. Entropy is bounded by block entropy divided by $N+1$. Maximizing its binary-class bound plus the score penalty over $p$, and using the five-move variational principle, yields
+
+$$
+P_0(\beta)\le
+\frac1{N+1}\log\left[5B_N+5(5^N-B_N)e^{-\beta\delta_N}\right].
+\tag{78.3}
+$$
+
+If the bad class is empty the same formula holds directly. The gluing estimate (70.1) gives $\log B_N\le(N+320)h$. Also $\log3\le h\le\log5$ and $B_N\ge3^N$. Factoring $5B_N$ in (78.3) therefore gives
+
+$$
+P_0(\beta)-h\le
+\frac{320\log5+\log(1+e^{Nc-\beta\delta_N})}{N+1}.
+$$
+
+Indeed the nonpenalty numerator is $\log5+\log B_N-(N+1)h\le\log5+319h\le320\log5$, while $(5^N/B_N-1)e^{-\beta\delta_N}\le e^{Nc-\beta\delta_N}$. The full $\{I,X^+,Y^+\}$ shift has score zero, so $e^{P_0}\ge3$. Proposition 71.2 now gives
+
+$$
+0<P-P_0\le\log(1+e^{-15\beta}).
+$$
+
+Testing on $\nu_X$ gives $P\ge h$ and proves (78.1). Finally $\beta\ge4cN^2$ and $3N+1\le4N$, hence $Nc-\beta/(3N+1)\le0$, proving (78.2). This bound is conservative; it asserts neither a sharp decay exponent nor uniform complex pole separation. $\square$
+

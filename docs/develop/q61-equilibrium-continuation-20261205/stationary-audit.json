@@ -1,0 +1,79 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "The stationary finite-temperature equilibrium and zero-temperature selection argument is correct for the specified eight-label graph pair. No mathematical repair is required.",
+    "target": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/stationary-renewal.txt",
+      "sha256": "bc902170c92e38db97437c512e3d9b668c9940a989c3e96053eaa1227eed74d8"
+    },
+    "comparison": {
+      "theory_commit": "4953e1905756c45929eab84cc9ea258e64430093",
+      "theory_commit_subject": "Merge pull request #430 from the-omega-institute/theory/q61-same-game-zero-temperature-20261205",
+      "predecessor_read": "docs/develop/q61-unrestricted-toll-obstruction-20261205/zero-temperature-pressure.txt",
+      "main_commit": "8577ad3ae83c6b149a1dffef702fef78b8403b5b",
+      "main_source_read": "D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean",
+      "proof_sha256": "06c799ed42b0abe67114da5fb062f082d4b9d40d93688eeffacd6a9df36c8b61",
+      "ground_language_gluing_sha256": "0a9db46b324df870e4b8dd75e10d3777fcc037c721a0b33fff8888bdf739cd56"
+    },
+    "findings": [
+      {
+        "topic": "Actual free-start path score",
+        "result": "pass",
+        "reason": "A(empty)=(0,0,0) includes every Bob start, and W=min_j A_j includes every Bob finish. The spread bound 17 gives a designated probe predecessor advantage at least 33-17=16. Hence F_pi(A)=(A_i-32)1 and W(up_i v)=A_i(u)-32+W(v). Complete reset-block costs therefore add exactly, without changing the offline minimizing convention."
+      },
+      {
+        "topic": "Variational principle and integrability",
+        "result": "pass",
+        "reason": "The uniform splice defect gives continuous affine g and the additive-potential approximation error 17|beta|/ell for every fixed real beta. It applies on both the eight-letter shift and the five-move shift. For an ergodic positive-probe law, inducing immediately after a probe gives E_p L=1/mu(probe)<infinity. Literal edge bounds give |E|<=32L. The pointwise almost-additive limit agrees with g, so exact complete-block addition and the induced ergodic theorem give g=E_p E/E_p L."
+      },
+      {
+        "topic": "Induced entropy versus one-block entropy",
+        "result": "pass",
+        "reason": "Finite mean length and at most 3*5^(m-1) blocks of length m imply finite H(p). The unambiguous marker coding is generating for the induced map, so Abramov uses the block-process entropy rate h_ind, not H(p). Cross entropy against q is integrable, and the exact deficit is [D(p||q)+H(p)-h_ind]/E_p L. Equality forces p=q and independence from the entire block past; stationarity then forces the whole block process to be iid."
+      },
+      {
+        "topic": "Stationary suspension",
+        "result": "pass",
+        "reason": "The interior renewal root gives q exponential length tails and finite mean roof m=r R_prime(r). The tower over the two-sided iid q shift is ergodic and reconstructs the original invariant measure uniquely. At a random time the current block has probability L(B)q(B)/m, its offset is uniform, and surrounding complete blocks have independent law q. This correctly distinguishes the stationary measure from a renewal process anchored at the origin."
+      },
+      {
+        "topic": "Strict exclusion of zero-probe components",
+        "result": "pass",
+        "reason": "The positive renewal coefficients and divergence at the move-only radius yield r<1/lambda_0, hence P>P_0 at every finite real beta. Every invariant zero-probe law has variational value at most P_0. Entropy and score-rate affinity in the ergodic decomposition therefore exclude zero-probe components and identify every equilibrium component with the same iid-block suspension."
+      },
+      {
+        "topic": "Applicable specification theorem",
+        "result": "pass",
+        "reason": "The ground-language argument gives cyclic gluing with arbitrary gap lengths at least 320, filled by b followed by idles. Its bridge cost bound 60 and tested-factor bound -30 make every excursion crossing k>=2 tested words nonnegative: 60(k-1)-30k>=0. Directed triangle inequalities handle a single tested word. Thus the cyclic gluing establishes periodic specification for X; enlarging the gaps by the finite cylinder-window margins gives specification at every metric scale. The compact finite-alphabet two-sided subshift is expansive, so Bowen intrinsic ergodicity applies to the zero potential on X. No finite-type hypothesis or regularity claim about the free-score potential is needed."
+      },
+      {
+        "topic": "Weak zero-temperature limit",
+        "result": "pass",
+        "reason": "Writing h_X=h_top(X), equilibrium and g<=0 give h(mu_beta)>=h_X and 0>=g(mu_beta)>=(h_X-log(8))/beta for beta>0. Every weak accumulation point therefore has g=0 and is carried by X by Theory #430. Entropy upper semicontinuity gives entropy at least h_X, hence exactly h_X. Intrinsic ergodicity identifies every accumulation point, proving convergence of the entire family."
+      }
+    ],
+    "exact_checks": {
+      "arithmetic": "Z[sqrt(2)] with exact integer-square sign comparison",
+      "alice_words_through_length_3_including_empty": 585,
+      "literal_free_start_free_end_bob_walks_enumerated": 43275,
+      "splice_pairs_checked": 5329,
+      "first_probe_suffix_identities_checked": 34164,
+      "beta_zero_q_normalization": "1",
+      "beta_zero_mean_roof": "8/3",
+      "failures": 0,
+      "process_exit_code": 0,
+      "interpretation": "Finite checks corroborate the literal scoring identities; the all-length equilibrium and limit conclusions rest on the mathematical arguments above."
+    },
+    "required_repairs": [],
+    "scope_limit": "Only this specified primitive graph pair is certified. No solution of unrestricted Question 6.1 or fresh Lean/kernel verification is claimed.",
+    "side_effects": {
+      "same_round_peer_outputs_read": false,
+      "repository_writes": false,
+      "worktrees_created": false,
+      "builds_or_ci": false,
+      "temporary_source_files_created": false,
+      "only_writes": "The explicitly required result envelope and completion sentinel in the runner attempt directory."
+    }
+  },
+  "log_ref": "/Users/macstudio/.sshx/fca33e040eacc42300c80e27/attempt-1/worker.stdout.log"
+}

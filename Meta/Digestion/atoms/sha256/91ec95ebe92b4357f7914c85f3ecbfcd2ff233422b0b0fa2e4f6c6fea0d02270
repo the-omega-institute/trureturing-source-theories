@@ -1,0 +1,34 @@
+**定理 76.1 (Stationary reset law and uniqueness).** For every finite real $\beta$, the variational pressure on the two-sided full $\mathcal A$ shift has a unique invariant equilibrium $\mu_\beta$. It is the stationary suspension of iid literal first-probe blocks $B=up_i$, with
+
+$$
+L(B)=|u|+1,\qquad S(B)=A_i(u)-32,\qquad
+q_\beta(B)=\exp\bigl(\beta S(B)-P(\beta)L(B)\bigr).
+$$
+
+At a stationary origin the containing block has law $L(B)q_\beta(B)/m_\beta$, where $m_\beta=\mathbb E_q L<\infty$, and the offset is uniform in that block. The complete blocks on either side are independent with law $q_\beta$.
+
+*Proof.* The uniform splice bound $0\le W(uv)-W(u)-W(v)\le17$ gives the continuous affine invariant score rate $g(\mu)=\lim_n n^{-1}\int W(x_0\cdots x_{n-1})\,d\mu$. The finite-block-potential proof of Theorem 67.3 works for every real $\beta$, with absolute approximation error $17|\beta|/\ell$, and gives
+
+$$
+P(\beta)=\max_{\mu\in\mathcal M_T(\mathcal A^{\mathbb Z})}
+\bigl(h_\mu(T)+\beta g(\mu)\bigr).
+$$
+
+The same proof restricted to $\mathcal M$ gives $P_0(\beta)$ and bounds every zero-probe invariant law by $P_0(\beta)<P(\beta)$, the strict inequality being Theorem 71.1.
+
+Let $\mu$ first be ergodic with positive probe probability. Induce on the event that the letter immediately before the origin is a probe. Its return words are exactly the unambiguously parsed first-probe blocks. If $p$ is their one-block marginal, Kac's formula gives $\mathbb E_p L=1/\mu(\text{probe})<\infty$. A probe literally resets every normalized Bob row to zero, and (71.2) makes the costs of complete blocks add exactly. The induced ergodic theorem therefore gives $g(\mu)=\mathbb E_p S/\mathbb E_p L$. To identify this return-time limit with the original score rate, average the $\ell$ aligned block decompositions, apply Birkhoff to their bounded block potentials, and then let $\ell\to\infty$; the uniform splice error is at most $17/\ell$. Thus the almost-additive pointwise rate exists and agrees with $g(\mu)$, including along complete-block times. There is no terminal remainder at those times.
+
+There are $3\cdot5^{m-1}$ blocks of length $m$. A positive integer-valued variable of finite mean has finite entropy by comparison with a geometric law, so
+$H(p)\le H(L)+\mathbb E_p(L-1)\log5+\log3<\infty$.
+Let $h_{\rm ind}$ be the entropy rate of the stationary block process. Its marker coding is generating, and Abramov's formula gives $h_\mu(T)=h_{\rm ind}/\mathbb E_p L$. Since $|S(B)|\le32L(B)$, the cross entropy against the positive normalized law $q_\beta$ is integrable. Consequently
+
+$$
+h_\mu(T)+\beta g(\mu)
+=P(\beta)-\frac{D(p\Vert q_\beta)+H(p)-h_{\rm ind}}{\mathbb E_p L}.
+\tag{76.1}
+$$
+
+The deficit is nonnegative. Equality forces $p=q_\beta$ and $h_{\rm ind}=H(p)$. For a stationary process with finite one-block entropy, the latter says that the conditional entropy given the entire past equals the marginal entropy. Hence a block is independent of its past, and the whole process is iid.
+
+Conversely, $q_\beta$ has exponential length tails by Theorem 72.1. The integer-roof tower over its two-sided iid process is an ergodic invariant probability, with the length bias and uniform offset stated above. Its induced entropy is $H(q_\beta)$, so (76.1) gives pressure $P(\beta)$. The inducing tower uniquely reconstructs an invariant law from its block process and mean roof. Finally, entropy and $g$ are affine under ergodic decomposition. Every component of any equilibrium must maximize: zero-probe components are strictly excluded, and all positive-probe components equal this same tower law. This proves uniqueness among all invariant laws. $\square$
+

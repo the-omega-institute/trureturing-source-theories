@@ -1,0 +1,14 @@
+**定理 77.1 (Intrinsic ergodicity and convergence of the stationary laws).** The subshift $X$ has a unique measure $\nu_X$ of maximal entropy, and $\mu_\beta\Rightarrow\nu_X$ weakly as $\beta\to+\infty$.
+
+*Proof.* Theorem 69.1 and Corollary 69.3, published in [Theory #431](https://github.com/the-omega-institute/trureturing-source-theories/pull/431), give cyclic gluing with independently prescribed gaps of every length at least $320$, filled by $(X^+Y^+)^{160}$ and idles. Enlarging gaps by the finite cylinder-window margins gives periodic specification at each metric scale. A compact finite-alphabet two-sided subshift is expansive. Bowen's intrinsic ergodicity theorem for expansive systems with periodic specification therefore applies to the zero potential on $X$, proving uniqueness of $\nu_X$. No finite-type or sofic assumption is used.
+
+Put $h=h_{\rm top}(X)$. Theorem 67.3 identifies $g\le0$ and identifies its zero-rate invariant laws precisely with those carried by $X$. Testing the equilibrium variational principle on $\nu_X$ gives, for $\beta>0$,
+
+$$
+h\le h_{\mu_\beta}(T)+\beta g(\mu_\beta),\qquad
+h_{\mu_\beta}(T)\ge h,\qquad
+0\ge g(\mu_\beta)\ge\frac{h-\log8}{\beta}.
+$$
+
+Every sequence $\beta\to\infty$ has a weakly convergent subsequence. Continuity of $g$ puts its limit on $X$, and upper semicontinuity of entropy on the full finite-alphabet shift gives limit entropy at least $h$, hence exactly $h$. Intrinsic ergodicity identifies the limit as $\nu_X$. All accumulation points agree, which proves convergence of the entire family. $\square$
+

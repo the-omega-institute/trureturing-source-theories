@@ -1,0 +1,46 @@
+7. A quantitative positive-temperature extension
+
+The proof plus its checked gluing lemma gives a rate for the entire
+zero-temperature convergence, not just the exponentially small probe gap.
+Put h=h_top(X), c=log(5/3), and delta_N=1/(3N+1), N>=1. Then for beta>=0,
+
+0 <= P(beta)-h <=
+ [320 log 5 + log(1+exp(N c-beta/(3N+1)))]/(N+1)
+ + log(1+exp(-15beta)).                                      (E)
+
+Proof of the score gap: a negative literal return witnessing failure of
+the uI test has cost a+b sqrt(2), with a,b integers and 0<=b<=N. If its
+magnitude is <1, its conjugate has magnitude <1+2sqrt(2)N<3N+1. The norm
+is a nonzero integer, so its magnitude is >delta_N. A larger negative
+cost also has magnitude >=delta_N. Column-0 independence transfers the
+witness to any actual following move.
+
+For a stationary move measure let p be the probability that its first N
+letters do not belong to the ground language. In each aligned (N+1)-block
+with this property, Bob can take the witnessing 0-return and otherwise
+stay at 0. These paths concatenate, giving g<=-delta_N p/(N+1). There
+are 5B_N good and 5(5^N-B_N) bad (N+1)-blocks. The entropy bound by block
+entropy, followed by maximization over p, and the move-only variational
+principle (the proof of Theory #430 restricted to five letters) give
+
+P_0(beta) <= log[5B_N+5(5^N-B_N)exp(-beta delta_N)]/(N+1).
+
+The gluing lower bound h>=log B_N/(N+320), and 3^N<=B_N<=5^N, now imply
+the first term on the right of (E). Also exp(P_0)>=3, so the theorem's
+probe estimate gives P-P_0<=log(1+exp(-15beta)), the second term.
+
+In particular, for beta>=4c and N=floor(sqrt(beta/(4c))),
+
+0 <= P(beta)-h <= (320 log 5+log 2)/(N+1)+log(1+exp(-15beta)).
+
+This is an explicit O(beta^(-1/2)) bound with unchanged endpoints and costs.
+It is conservative and does not claim a sharp rate or uniform complex
+pole separation. All conclusions remain specific to this primitive pair.
+
+Side effects and completion
+
+No worktree, build, Git mutation, dependency download, or peer-output read
+was performed. Only this runner attempt directory contains new output.
+No disposable worktree or temporary package was created. Reproducibility
+evidence is retained here; atomic result/sentinel staging files are renamed
+away at publication.

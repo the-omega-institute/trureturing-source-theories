@@ -1,0 +1,174 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "Both ordinary proofs are mathematically sound for the stated fixed-input models. No essential inference or hypothesis needs repair. The local-temperature argument gives the two Gibbs-law limits and optimal score threshold, and the primitive-Bob argument gives the claimed fixed-horizon width and bit-polynomial algorithm. The sharpness construction works for every fixed real number field and every positive Bob vertex count, with the reference coordinate made explicit as described below.",
+    "iteration_answer": {
+      "essential_mathematical_repairs": [],
+      "nonblocking_clarifications": [
+        "In the sharpness fixture explicitly set j=1,...,b-1, leave coordinate 0 unshifted, and let t_(j,l) count occurrences of that rotation generator across its two signs.",
+        "The common-toll sharpness fixture is a separate witness family from the nonuniform Theory #429-430 graph. Credit the same grid/probe mechanism without calling the two physical graphs identical."
+      ],
+      "scope_boundary": "These results do not settle unrestricted Q6.1, its asymptotic exact-output algorithm, or universal quadratic-field membership. The lower bound concerns preservation of all literal future word scores and is not a value-only runtime lower bound."
+    },
+    "independence_and_constraints": {
+      "peer_outputs_read": false,
+      "subagents_or_oracles_used": false,
+      "repository_builds": false,
+      "lean_builds": false,
+      "repository_writes": false,
+      "research_input_writes": false,
+      "actual_offline_words_preserved": true,
+      "bob_initial_endpoint": "free",
+      "bob_terminal_endpoint": "free",
+      "writes": "Only this worker result envelope and completion sentinel, using temporary siblings and atomic renames.",
+      "formal_verification_claim": "None; this is an ordinary mathematical audit with exact finite replay corroboration."
+    },
+    "inputs_sha256": {
+      "proof.txt": "06c799ed42b0abe67114da5fb062f082d4b9d40d93688eeffacd6a9df36c8b61",
+      "local-temperature-testing.txt": "26bc2af22c816b952f095edfa92139bad1a85ed98aa1acac11351b71b33fd3d1",
+      "primitive-score-width.txt": "a6285f16eedc20858a0f1267a7f44b026925a079b9a22e14bdb1f3fc3e1ed501"
+    },
+    "fixed_comparison": {
+      "theory_430": {
+        "merge_commit": "4953e1905756c45929eab84cc9ea258e64430093",
+        "parent_theory_429_merge": "868675873e75cc7e4c9c247ac78460d8823ec364",
+        "source": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md",
+        "source_sha256": "508a8f1d86a1b60eeaaed2bc63249c8cdb4a590903525ee2304f7ba06ee440bb",
+        "method": "Read the original manuscript sections 66-67 from the clean source checkout whose HEAD is exactly the Theory #430 merge; independently read PR #430 metadata. No linked peer audits or replay outputs were opened.",
+        "matched": "The same eight Alice loops; C01=10,C02=11,C10=12,C12=13,C20=14,C21=15; column shifts theta or theta-1; probe rows -32/+1; theta=sqrt(2)-1; A(empty)=0; W=min A; spread 17; V_n=0; the same forbidden negative 0-to-0-factor subshift and zero-temperature pressure."
+      },
+      "trureturing": {
+        "commit": "8577ad3ae83c6b149a1dffef702fef78b8403b5b",
+        "source": "D5/S3/Combinatorics/Graph/Walks/MeyerovitchYoungQ61Complete.lean",
+        "method": "The commit was locally known but its tree object was absent in the partial clone. Read the exact file with authenticated gh contents API ref=8577ad3ae83c6b149a1dffef702fef78b8403b5b, without lazy fetching or modifying the shared checkout.",
+        "declarations_checked": [
+          "Legal",
+          "wordCost",
+          "IsMinimum",
+          "freeMinimum",
+          "matrixMinimum",
+          "matrixMinimum_spec",
+          "finite_horizon_reduction"
+        ],
+        "matched": "Legal existentially quantifies both endpoints, IsMinimum minimizes over legal Bob edge words of matching length, matrixMinimum is that free-endpoint minimum on the complete graph, and finite_horizon_reduction retains legal Alice words and the original maximin. For this one-vertex Alice example there is no Alice legality or boundary-charge change.",
+        "limit": "Source inspection establishes the comparison of definitions; no fresh kernel acceptance of the new ordinary proofs is claimed."
+      }
+    },
+    "local_temperature_testing": {
+      "verdict": "approve",
+      "complex_uniform_approximation": {
+        "check": "At real beta choose r<s<rho<1/lambda_0 with only r a denominator zero inside |z|<=s. The |score|<=32m bound gives locally uniform convergence of B_b and R_b on the larger rho disk after shrinking the complex b neighborhood. Rouche preserves exactly one zero counted with multiplicity, and the implicit branch r(b) is simple. On a smaller compact parameter disk the boundary denominator is bounded away from zero. Subtract c(b)/(1-z/r(b)); its residue agrees with that of B_b/(1-R_b). The remainder is jointly holomorphic through the moving pole and uniformly bounded on |z|=s.",
+        "coefficient_result": "Z_n(b)=c(b)r(b)^(-n)+O(s^(-n)), c(b)=B_b(r(b))/(r(b) R_b_z(r(b))).",
+        "relative_error": "After shrinking again, min |c|>0 and kappa=max |r(b)|/s<1. Hence Z_n(b)/(c(b)exp(nP(b)))=1+E_n(b) with E_n holomorphic and sup |E_n|<=C kappa^n. Local analytic logarithms exist for c, r and, for all large n, 1+E_n. Cauchy bounds on a slightly smaller parameter disk control its first and second derivatives too.",
+        "two_alternative_test": "Uniformly for bounded real h and bounded complex z, put a_n=beta+h/sqrt(n). The log mgf of (W-nP'(a_n))/sqrt(n) under pi_(n,a_n) is log Z_n(a_n+z/sqrt(n))-log Z_n(a_n)-z sqrt(n)P'(a_n)=z^2 J/2+O(n^(-1/2))+O(kappa^n). This follows by analytic Taylor expansion and the uniform bound, and applies to h=0 and h=u on the same parameter disk. Thus both triangular Gibbs laws have the asserted centered normal limit."
+      },
+      "likelihood_and_information": {
+        "formula": "L_n=(u/sqrt(n))W-log Z_n(beta+u/sqrt(n))+log Z_n(beta).",
+        "first_law": "Under pi_(n,beta), L_n converges to Normal(-u^2 J/2,u^2 J).",
+        "second_law": "Under pi_(n,beta+u/sqrt(n)), L_n converges to Normal(+u^2 J/2,u^2 J). The extra mean is u sqrt(n)(P'(beta+u/sqrt(n))-P'(beta)) -> u^2 J.",
+        "threshold": "For u>0 choose the second law when W >= (sqrt(n)/u)(log Z_n(beta+u/sqrt(n))-log Z_n(beta)); reverse the comparison for u<0. Arbitrary tie handling has vanishing asymptotic effect for u!=0. Both per-hypothesis errors tend to Phi(-abs(u)sqrt(J)/2), and the likelihood-ratio rule is exactly Bayes optimal at every finite n. For u=0 risk is 1/2.",
+        "information": "Finite-n Fisher information is Var(W); the analytic error derivative bounds give Var(W)/n -> P''(beta)=J. W is a sufficient statistic by factorization of the finite exponential family, and W/n -> P'(beta) in probability.",
+        "contiguity": "The limiting log likelihood is finite and tight under both laws. Splitting at bounded likelihood levels gives mutual contiguity, independently of any appeal to that word in the statement.",
+        "positive_J": "The first-probe law has exponential length tails. Its scores/lengths (-32,1) for p0 and (-32,2) for Ip0 cannot both satisfy score=P'(beta)*length. Both blocks have positive mass at every finite real beta, so the displayed renewal variance is strictly positive."
+      }
+    },
+    "primitive_score_width": {
+      "verdict": "approve",
+      "spread": "For the last p letters of an actual Alice prefix, conditional Bob costs H_ij all lie in [-pM,pM]. If i minimizes output j, output k is at most A_i+H_ik, so A'_k-A'_j <= H_ik-H_ij <=2pM. Swap j,k. This applies along each literal Alice block, including parallel Bob edges, and does not optimize Alice online.",
+      "integer_count": "After a single fixed positive rational scaling, write payoffs in a rational basis (1,alpha2,...,alphad) with integer coefficients. Literal minimizing paths have height <=C n; normalized coordinates have height <=2C n and real value in [0,L], L fixed. Fixing their d-1 nonconstant coefficients leaves at most floor(L)+1 integer constant coefficients. Thus Q(n)<= (floor(L)+1)(4C n+1)^(d-1) values per coordinate. The union over the b possible zero-coordinate positions gives at most b Q(n)^(b-1)=O((n+1)^((d-1)(b-1))) normalized rows. The finite n<p prefix only changes constants.",
+      "dominance": "At a fixed Alice endpoint and normalized row, translation covariance makes every common legal future continuation add the same scalar increment. Retain the largest min(A), attained by an actual prefix. This is valid for the maximin algorithm; the partition-sum algorithm instead sums weights and does not discard smaller scalars.",
+      "bit_cost": "For fixed K, choose a fixed multiplier making the basis integral. A nonzero linear combination of coefficient height O(n) has nonzero integer norm after this scaling. Its d-1 other conjugates are O(n+1), giving distinguished absolute value >=c(n+1)^(-(d-1)). Basis approximations with precision d log2(n+2)+O_K(1) suffice after accounting for coefficient magnification. Exact zero is coefficientwise zero. Consequently field comparisons, additions and key operations have polynomial (indeed polylogarithmic for fixed input) bit cost. There are O(n^(D+1)) transitions up to polylogarithmic overhead, D=(d-1)(b-1); stored scalars remain literal path scores with O(log(n+2))-bit coefficients.",
+      "sharpness": {
+        "precise_fixture": "Assume b>=1,d>=1. Choose a rational basis (1,theta2,...,thetad), each theta_l in (0,1), by subtracting integer parts from nonrational basis elements. Keep Bob coordinate 0 unshifted. For j=1,...,b-1 and l=2,...,d use literal matrices M_(j,l,+/-)(i,k)=C(i,k)+1_(k=j)*(theta_l or theta_l-1), with C diagonal 0 and off-diagonal 10; idle is C. All Alice labels are loops on one vertex. Include the row-constant probes.",
+        "physical_execution": "Starting from all zero, choose the sign at each occurrence so the affected coordinate remains in [0,1). Incoming coordinates are in [0,1); an off-diagonal candidate exceeds the diagonal candidate in the same column by 10+A_i-A_j>9, independent of its common column displacement. Hence the desired diagonal path is the actual conditional minimum, not a proposed Bob policy. Coordinate 0 stays zero, and W=0 throughout.",
+        "injectivity_and_count": "For a nonnegative tuple t_(j,l) with total <=n, execute exactly that many occurrences across the two signs and pad by idle. Its jth coordinate is fractional_part(sum_l t_(j,l) theta_l). Equality of two such profiles would produce an integer relation among 1 and the theta_l in a differing coordinate, which is impossible. Stars and bars gives binomial(n+D,D) distinct same-time, same-score profiles. This is the cardinality of the exhibited subset, not a claim that no other reachable profiles exist.",
+        "future_separation": "A probe for coordinate j has unique minimizing predecessor j because an undesignated predecessor exceeds it by A_i-A_j+33>32. Its free-endpoint output is A_j-32. It separates any pair of distinct exhibited profiles with a common single literal suffix.",
+        "all_sizes_and_degrees": "The basis argument works in every real number field, without assuming it is totally real. For d=1 or b=1, D=0 and the generator index set is empty; the construction gives the single profile and binomial(n,0)=1, so sharpness is the trivial Theta(1) assertion. No b=0 game is claimed. The theorem assumes a nonempty primitive Bob graph, as do the pinned free-minimum definitions.",
+        "boundary": "This proves optimal growth in the number of future-distinct scoring configurations. It neither bounds the number of arbitrary real registers nor proves a lower bound for algorithms computing only the horizon maximum."
+      }
+    },
+    "core_proof_checks": {
+      "renewal": "The first-probe split is a disjoint decomposition of literal Alice words. The strict probe identity and scalar translation give W(up_i v)=A_i(u)-32+W(v), with no imposed Bob start or finish. No Bob-path tie preference is needed.",
+      "pressure_and_exponents": "The splice defect is in [0,17], so |log b_(n+m)-log b_n-log b_m|<=17 abs(beta). Iterating blocks gives exp(-17 abs(beta))*lambda0^n <= b_n <= exp(17 abs(beta))*lambda0^n. Coefficient comparability forces both B,R to have move-only radius 1/lambda0 and R to diverge there. Positivity and the m=1 coefficient make r the only zero on its modulus circle; R'(r)>0 makes it simple. For beta>=0, supermultiplicativity improves b_n<=lambda0^n. Combining A_i-W in [0,17] with the lower b bound gives precisely 3 exp(-49 beta)lambda0^n <= a_(n+1) <=3 exp(-15 beta)lambda0^n. Substitution into R(r)=1 gives the stated bounds on exp(P)-exp(P0). At beta=0, r=1/8 and c=1, so Z_n=8^n.",
+      "renewal_derivatives": "With block score S and length L, q=exp(beta S-P L), E_q(S-P' L)=0. Differentiation gives P'=E S/E L and P''=E(S-P' L)^2/E L. The same jointly convergent series justify all moments and derivatives.",
+      "quadratic_counts": "Every path score in the original graph has sqrt(2) coefficient in {0,...,n}. Normalization subtracts two such scores, giving |b|<=n, not an unjustified bounded coefficient. For fixed b there are at most 18 integer a with a+b sqrt(2) in [0,17]. At least one normalized coordinate is zero, so an explicit loose bound is 3*[18(2n+1)]^2. In the fixed-start accepted-language recurrence A0=0 and no normalization is taken: the other two coordinates have sqrt(2) coefficient in {0,...,n}. Their interval [-17,17] has length 34 and at most 35 integer constant coefficients for each b. Thus a loose live-state bound is [35(n+1)]^2. These constants justify the exponents in both state counts.",
+      "operation_counts": "Summing O(n^2) states over layers gives O(N^3) score transitions and weight arithmetic operations, with O(N^2) state memory. This is not an exact transcendental bit-cost claim. For integer language counts, each count has O(n+1) bits. Count additions cost O(n), field sign computations cost O(log^2(n+2)) by squaring, and dictionary insertion compares O(log(n+2)) fixed-length integer tuples at O(log(n+2)) bit cost each. Summation gives O(N^4+N^3 log^2(N+2)), as stated.",
+      "prefix_language_and_entropy_enclosure": "Because every move has zero 00 loop, rejecting on the first negative coordinate 0 tests every fixed-0 factor: the minimum already includes every later start at 0. Testing uI detects factors requiring the right return. All move columns 0 coincide, and row0(C)=(0,10,11) satisfies row0(C) min-plus C=row0(C), so I extensions on the left cannot introduce a cheaper initial segment. Thus the uI test is exactly the language of the Theory #430 subshift. A direct 320-letter bridge is G=(X+)^80(Y+)^80(X+)^80(Y+)^80. Accepted u has A0=0,A1>=-12,A2>=-14. Exact application of G to this worst lower corner gives (0,10,10+sqrt(2)), with coordinate 0 never negative along G. Monotonicity therefore gives F_G(A(u)) >= (0,10,11). For every nonempty v the first move sends (0,10,11) to exactly the fixed-start row, so any two accepted words glue with this fixed G. Writing A_n for the accepted count gives log A_n/(n+320) <= h_top(X) <= log A_n/n, hence enclosure width <=320 log(5)/(n+320). This independently checks the O(1/N) assertion rather than treating the cited continuation as an extra unexamined hypothesis."
+    },
+    "verification_evidence": {
+      "original_graph_literal_enumeration": {
+        "method": "Inline Python 3.12, no files, exact integer pairs a+b sqrt(2) with sign by integer squares. Independently enumerate every Bob vertex sequence, then compare conditional minima and free-endpoint readout to min-plus updates.",
+        "max_horizon": 4,
+        "alice_words": 4681,
+        "bob_vertex_walks": 1038603,
+        "passed": [
+          "Every conditional endpoint row",
+          "Every free-endpoint score",
+          "Spread <=17",
+          "Every strict probe reset",
+          "First-probe renewal as an exact Counter of algebraic score coefficients for horizons 0..4, hence valid for complex beta too"
+        ],
+        "same_time_original_graph_grid": "Checked all (k+1)^2 profiles at lengths 2k for k=0,...,10; all physical rows and W=0 matched exactly."
+      },
+      "general_sharpness_fixture": {
+        "fields": "Q(2^(1/d)), d=1,...,6; x^d-2 is Eisenstein, so monomial bases have exactly these degrees.",
+        "bob_sizes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "number_of_field_size_cases": 30,
+        "horizon": 3,
+        "method": "Enumerated every count tuple of total <=3. Used certified rational isolating intervals for the real root, interval polynomial signs, exact basis coefficients, full min-plus updates, idle padding and probe readouts. Also independently enumerated literal free-endpoint Bob walks for the subfamily d<=4,b<=3.",
+        "passed": "All profile counts equal binomial(3+D,D), all profiles are distinct, W=0, the b-1 active-coordinate coefficient tuples match the specified counts, and probe outputs equal the designated coordinate minus 32. D=0 cases all give one profile. Largest checked case d=6,b=5 has D=20 and 1771 profiles.",
+        "limit": "These are finite corroborations. The rational-basis and integer-relation proof above, not finite testing, covers all fixed K,b."
+      },
+      "ground_language_and_bridge": {
+        "move_words": 3906,
+        "max_horizon": 5,
+        "passed": "The fixed-start rejection test on uI agreed with testing every factor in IuI. The explicit 320-letter bridge was checked exactly from (0,-12,-14), including every intermediate coordinate 0 and its final row (0,10,10+sqrt(2))."
+      },
+      "complex_two_law_corrobation": {
+        "method": "Exact move scores through length 7, followed by complex exponential coefficient sums and a renewal truncation at block length 8; no repository code executed. Center beta=-0.2, alternative offset u=0.5, Fourier frequency t=0.5. Center the score by nP'(beta+h/sqrt(n)) for h=0,u.",
+        "approximations": {
+          "P_prime_at_beta": -31.9112041245669,
+          "J_at_beta": 2.8305161186266248,
+          "limiting_characteristic_value": 0.7020051668288687
+        },
+        "absolute_characteristic_errors": [
+          {
+            "n": 64,
+            "h0": 0.16081905134921096,
+            "hu": 0.6876184462332414
+          },
+          {
+            "n": 256,
+            "h0": 0.08182914147421327,
+            "hu": 0.3283180510258057
+          },
+          {
+            "n": 1024,
+            "h0": 0.04104883416377925,
+            "hu": 0.1485818455438652
+          }
+        ],
+        "numeric_pole_relative_residual_max": 2.2968072192114066e-13,
+        "omitted_R_coefficient_absolute_tail_bound_max_at_computed_pole_moduli": 6.456499921814262e-14,
+        "limits": "Numerical corroboration, not an exact finite-volume calculation beyond the truncation or an interval-certified root computation. The coefficient tail bound uses b_n <= [5 exp((2-sqrt(2)) max(0,-Re beta))]^n and the block score lower bound -(2-sqrt(2))n-32. The slow approach under h=u at these horizons reflects the variation of P'' along the local alternatives. The analytic compact-parameter expansion is the actual proof for both laws, for every finite real beta and every fixed real u."
+      }
+    },
+    "cleanup": {
+      "worktree_created": false,
+      "temporary_research_files_created": false,
+      "repository_files_changed": [],
+      "retained_artifacts": [
+        "result.json",
+        "completion.sentinel"
+      ],
+      "temporary_publish_files": "Atomically renamed; none intentionally retained."
+    }
+  },
+  "log_ref": "/Users/macstudio/.sshx/982fe551f43e8fd2003aab21/attempt-1/worker.stdout.log"
+}
