@@ -1,0 +1,20 @@
+Implement the vanishing-partition-deficit obstruction at vanishing true loss
+
+Keep sigma_e, P, Q=I/3, G_e, Y_e, Z_e and the fixed matrices of small-deficit-separation.txt. Write the two orthogonal flag blocks of G_e as G_e,1 and G_e,2 and put
+ H_e=P-(G_e,1+G_e,2).
+The matrix H_e is Hermitian, has trace zero and is O(e) in operator norm as e decreases to zero, since G_e,1=O(e) and G_e,2=P+O(e). Define the actual source
+ rho_e=G_e,1 direct-sum (G_e,2+H_e).
+Its marginal is exactly P for every positive sufficiently small e. Both blocks are faithful: the first is unchanged from the positive Gibbs block, and the second is P-G_e,1, which is positive for sufficiently small e because P is fixed faithful and G_e,1 tends to zero. This is an actual source with the same exact ordinary return Y_e and the same Gibbs pair as before.
+
+The first block contributes zero to D(rho_e||G_e). On the second block the analytic function
+ f(X,H)=Tr (X+H)[log(X+H)-log X]
+satisfies f(X,0)=0 and its partial first derivative in H at zero is Tr H. One may verify the derivative from the Fréchet derivative of trace X log X and the cancellation under the trace. The matrices X=G_e,2 converge to the fixed positive P, so the H-H derivatives are bounded on a small neighborhood in the fixed finite-dimensional space. Taylor's theorem gives f(X,H_e)=O(e^2), uniformly for small e, because Tr H_e=0. In particular no derivative through the collapsing first reference block is required.
+
+By the exact physical Gibbs identity,
+ Delta_e = D(rho_e||sigma_e)-D(P||Q)
+         = -log Z_e + D(rho_e||G_e)
+         = e g + O(e^2),
+with g=(r_W-z_W)/t0>0. Thus this realizing source has strictly positive actual loss tending to zero and saturates the Gibbs partition lower to first order. The verified fidelity obstruction strengthens to
+ lim_(e->0+) [1-F_root(G_e,Y_e)^2]/Delta_e
+   = 1-2 d_W/(r_W-z_W)>1.
+Consequently the small-deficit fidelity failure occurs at small true loss as well, within the actual fixed retained marginal P. Meanwhile ||rho_e-Y_e||_1 is O(e) by the verified direct trace expansion and ||rho_e-G_e||_1=||H_e||_1=O(e), so the sharp actual Petz score of this constructed family tends to zero. The two conclusions concern the same physical source, reference and candidate, with only the source changed from the uniform flag product used in the earlier example.

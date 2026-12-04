@@ -1,0 +1,10 @@
+**Corollary 310.2 (Physical local coefficient six).** Let $\sigma(t),\rho(t)$ be smooth faithful partial-trace data in fixed finite dimension, with $Q(t)=\operatorname{Tr}_E\sigma(t)$, $P(t)=\operatorname{Tr}_E\rho(t)$ and $[P(t),Q(t)]=0$ along the curve. Set $A=\log\sigma$, $B=I_E\otimes(\log P-\log Q)$ and assume $[A(0),B(0)]=0$. For the genuine ordinary Petz return $Y$ and true loss $\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)$,
+
+$$
+\|\rho-Y\|_1^2\le6\Delta+O(|t|^3).
+$$
+
+Proof. Commutation gives $R=Y$, $r=1$ and the exact identity $\Delta=a+b$, with $a=D(\rho\Vert G)$ and $b=-\log Z\ge1-Z$. Let $x=\|\rho-G\|_1$ and $y=\|G-Y\|_1$. Pinsker gives $x^2\le2a$, and Theorem 310.1 gives $y^2\le4b+C|t|^3$. Thus triangle inequality and $(x+y)^2\le3x^2+(3/2)y^2$ prove the assertion without taking a square root of a signed remainder. $\square$
+
+This includes scalar $Q$. At a true zero-loss base with positive quadratic loss coefficient, it implies the corresponding limsup with denominator $6\Delta$ is at most one. It supplies neither a uniform remainder at spectral degeneration nor an all-order ratio statement on flat loss curves, and does not prove the global coefficient-six inequality.
+

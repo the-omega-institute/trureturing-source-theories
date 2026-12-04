@@ -1,0 +1,11 @@
+## 311. Log fidelity failure at vanishing partition deficit on the same two flags
+
+Use exactly the first witness of §301, now denoted $A_0=\left(\begin{smallmatrix}-6&2&2\\2&0&-9\\2&-9&-5\end{smallmatrix}\right)$, $B_0=\operatorname{diag}(16,-16,4)$, $W=e^{A_0}$ and $T=e^{B_0}$. These are different from the direct-trace matrices of §307. For positive $M$ define
+
+$$
+F_0(M)=e^{\log M+B_0},\quad R_0(M)=\sqrt M\,T\sqrt M,\quad
+a_0(M)=\|e^{(\log M+B_0)/2}\sqrt M\,e^{B_0/2}\|_1.
+$$
+
+Put $t_0=\operatorname{Tr}T$, $F_W=F_0(W)$, $R_W=R_0(W)$, $z_W=\operatorname{Tr}F_W$, $r_W=\operatorname{Tr}R_W$, $d_W=a_0(W)-z_W<0$ and $g=(r_W-z_W)/t_0>0$. Section 301's exact certificate gives $d_W<-8189$; strict Golden–Thompson gives $r_W>z_W$ since $[A_0,B_0]\ne0$.
+

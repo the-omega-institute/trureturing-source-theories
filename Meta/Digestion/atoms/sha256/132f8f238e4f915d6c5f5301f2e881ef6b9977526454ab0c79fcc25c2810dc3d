@@ -1,0 +1,46 @@
+**Theorem 310.1 (Arbitrary simultaneous Hermitian velocities).** Let $A(t),B(t)$ be $C^3$ curves of finite complex Hermitian matrices of any size, for real $t$ near zero, with $[A(0),B(0)]=0$. Write $F=e^{A+B}$, $R=e^{A/2}e^Be^{A/2}$, $z=\operatorname{Tr}F$, $r=\operatorname{Tr}R$, $Z=z/r$. Then
+
+$$
+\|F/z-R/r\|_1^2\le4(1-Z)+O(|t|^3).
+$$
+
+The coefficient four is independent of the dimension and fixed spectra. The remainder and neighborhood may depend on the whole fixed curve. If $1-Z$ has positive quadratic coefficient, the limsup of the left side divided by $4(1-Z)$ is at most one. The quadratic inequality also holds when that coefficient vanishes.
+
+Proof. Simultaneously diagonalize the base pair and put $u_i=\exp(A_{ii}(0)+B_{ii}(0))$, $r_0=\sum_i u_i$. Write
+
+$$
+R-F=tV+O(t^2),\qquad r-z=t^2D+O(|t|^3).
+$$
+
+Golden–Thompson makes $h(A,B)=r-z$ nonnegative on the real space of Hermitian pairs with value zero at the base, so its full derivative vanishes there. Hence the second coefficient depends only on the velocity, not on the acceleration. The derivative $V$ has zero diagonal and each off-diagonal entry depends only on that pair's velocity entries: diagonal-unitary equivariance preserves each off-diagonal character, and the derivative on diagonal velocities vanishes because diagonal pairs agree exactly.
+
+Decompose the velocity into its diagonal part and one Hermitian component for each unordered pair $\{i,j\}$. Diagonal sign conjugations fix the base and show that the Hessian has zero mixed term between distinct pair components, or between a diagonal component and a pair component: a sign choice flips exactly one of the two components. The purely diagonal Hessian is zero. Consequently $D=\sum_{i<j}D_{ij}$, where $D_{ij}\ge0$ is the isolated two-by-two deficit coefficient. This argument permits simultaneous velocities in both matrices, complex phases and repeated spectra.
+
+For each two-by-two path, $B(t)$ has at most two spectral values. The matrix comparison in the proof of Continuation I Theorem 42.1 gives
+
+$$
+\|F/z-R/r\|_1\le2\sqrt{1-z/r}
+$$
+
+on this isolated block. Its unnormalized version follows by replacing $A$ with $A-\log r\,I$ in that matrix comparison. Equivalently one can normalize both reference and return with $A'=A-\log\operatorname{Tr}e^A\,I$ and $B'=B+\log(\operatorname{Tr}e^A/r)I$; the spectral count is unchanged. This uses the theorem's matrix proof, not an assertion that the scalar shift alone provides physical data. The block's first normalized difference has full trace norm $2|tV_{ij}|/(u_i+u_j)+O(t^2)$. Comparing quadratic coefficients yields
+
+$$
+|V_{ij}|^2\le(u_i+u_j)D_{ij},
+$$
+
+including zero coefficients. For every Hermitian contraction $K$, weighted Cauchy–Schwarz now gives
+
+$$
+|\operatorname{Tr}KV|
+\le2\sqrt{D}\left(\sum_{i<j}(u_i+u_j)|K_{ij}|^2\right)^{1/2}
+\le2\sqrt{Dr_0},
+$$
+
+because the sum in parentheses equals $\sum_i u_i\sum_{j\ne i}|K_{ij}|^2\le r_0$, by $K^2\le I$. Duality proves $\|V\|_1^2\le4Dr_0$. Since $z(0)=r(0)=r_0$ and their first derivatives agree,
+
+$$
+F/z-R/r=-tV/r_0+O(t^2),\qquad1-Z=t^2D/r_0+O(|t|^3).
+$$
+
+Squaring the trace-norm expansion proves the result. $\square$
+

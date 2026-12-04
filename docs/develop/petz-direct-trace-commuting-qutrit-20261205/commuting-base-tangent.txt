@@ -1,0 +1,25 @@
+Dimension-free tangent trace bound at an arbitrary commuting pair
+
+Let A(t),B(t) be C^3 curves of finite Hermitian matrices of any size with [A(0),B(0)]=0. Put F=e^(A+B), R=e^(A/2)e^B e^(A/2), z=Tr F, r=Tr R, and Z=z/r, with each quantity evaluated at t unless otherwise indicated. Then
+ ||F/z-R/r||_1^2 <= 4(1-Z) + O(|t|^3) .
+The constant 4 is independent of the dimension and spectra. The remainder is for a fixed finite-dimensional curve near zero. In particular whenever the Golden–Thompson deficit has a positive quadratic coefficient, the limsup of the ratio of squared quantities is at most one. The quadratic inequality holds even in degeneracies with zero quadratic coefficient.
+
+Simultaneously diagonalize the base pair, and write u_i=exp(A_ii(0)+B_ii(0)) and r0=sum_i u_i. For real t write R-F=t V+O(t^2) in trace norm and r-z=t^2 D+O(|t|^3). The last statement uses vanishing of the full first derivative of the deficit at the commuting base, since Golden–Thompson gives r-z>=0 and the base is a minimum. The matrix V has zero diagonal, and V_ij depends only on the (i,j),(j,i) entries of the first derivative pair. To see this, the derivative is equivariant under each diagonal unitary, so it preserves individual complex off-diagonal characters and the diagonal space. Its diagonal-space restriction is zero because the operators agree for any diagonal pair. Equivalently the property follows directly by differentiating all three exponential factors with Duhamel.
+
+Decompose the velocity pair into its diagonal part and one component for each unordered pair {i,j}. The Hessian of r-z at the base has zero bilinear term between any two distinct such components. Indeed the base is fixed by diagonal sign conjugations, and for distinct pairs there is a sign conjugation that flips exactly one of the two components. A diagonal component is fixed under all signs. The purely diagonal Hessian is zero. The remaining contribution of a pair velocity equals the coefficient D_ij of the isolated 2-by-2 Golden–Thompson deficit on those indices because the other scalar blocks do not change. Thus D=sum_(i<j) D_ij, with every D_ij>=0. This reasoning permits arbitrary simultaneous Hermitian velocities, repeated spectra and complex phases.
+
+Apply the published two-eigenvalue trace estimate from Continuation I §42.1 to the isolated 2-by-2 pair path. For that path any Hermitian B(t) has at most two eigenvalues. The needed unnormalized formulation follows by dividing both F and R by r and shifting A by -log(r) I in the theorem. In that block r(0)=u_i+u_j, the first-order normalized difference has off-diagonal entry t V_ij/(u_i+u_j), and its full trace norm has leading coefficient 2|V_ij|/(u_i+u_j). Squaring the established physical trace estimate on the two levels and taking the t^2 coefficient yields
+ |V_ij|^2 <= (u_i+u_j) D_ij.
+This coefficient statement includes D_ij=0.
+
+Let K be any Hermitian contraction. Pairing V and using weighted Cauchy–Schwarz gives
+ |Tr K V|
+ <= 2 (sum D_ij)^(1/2) (sum_(i<j) (u_i+u_j) |K_ij|^2)^(1/2)
+ <= 2 sqrt(D r0).
+Here sum_(i<j)(u_i+u_j)|K_ij|^2=sum_i u_i sum_(j!=i)|K_ij|^2 <=r0 by the row norm bound from K^2<=I. Taking the supremum proves ||V||_1^2<=4 D r0. Because z(0)=r(0)=r0 and their first derivatives agree, F/z-R/r=-t V/r0+O(t^2) in trace norm. Also 1-Z=t^2 D/r0+O(|t|^3). This proves the claimed quadratic dominance in every dimension.
+
+Physical commuting-marginal consequence. For actual faithful smooth partial-trace data sigma(t),rho(t), put Q(t)=Tr_E sigma(t), P(t)=Tr_E rho(t) and suppose [P(t),Q(t)]=0 along the curve. Set A=log sigma and B=I_E tensor (log P-log Q), and require [A(0),B(0)]=0. Then Tr R=1 and R is the exact ordinary Petz candidate Y. The true loss satisfies Delta=D(rho||G)-log Z for G=F/Z. The tangent inequality then gives
+ ||rho-Y||_1^2 <= 6 Delta + O(|t|^3).
+Indeed Pinsker and the triangle inequality give ||rho-Y||_1<=sqrt(2D(rho||G))+||G-Y||_1. With b=-log Z>=1-Z, the squared second term is <=4b+O(|t|^3). Apply Cauchy–Schwarz to the resulting sum with coefficients sqrt(2),2. This consequence holds with scalar Q as a special case and is informative at true zero-loss bases with a positive quadratic loss coefficient. It uses no cutoff on the simultaneous velocities. It does not yield a uniform remainder at spectral degeneration or an all-order conclusion along flat loss curves.
+
+Source for the only two-level input: Theory Continuation I §42.1 at f68cd97563f178c3f46e4576a6c7630f73929edd.

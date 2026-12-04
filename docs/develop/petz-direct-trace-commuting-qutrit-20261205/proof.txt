@@ -1,0 +1,18 @@
+Strict failure of the direct Golden–Thompson deficit trace-distance estimate at commuting qutrit marginals
+
+Take the real symmetric matrices A=[[-113,57,142],[57,-123,-83],[142,-83,-178]]/10 and B=diag(-58/5,0,-60). Set M=exp(A), F=exp(A+B), R=sqrt(M) exp(B) sqrt(M), z=Tr F, r=Tr R. With v=(-379,-925,21) and the orthogonal rank-one projection H=vv*/||v||^2, exact rational certificate replay.py proves
+ z/r > 1/125,
+ Tr(H F)/z > 9993/10000,
+ Tr(H R)/r < 7/10000.
+Consequently Tr[H(F/z-R/r)] > 4993/5000, whose square is >1-1/125>1-z/r. Since F/z and R/r are density matrices, the Jordan decomposition gives their trace distance in full norm at least twice the projection difference. Thus
+ ||F/z-R/r||_1 > 2 sqrt(1-z/r).
+
+The degree-520 Taylor approximation of e^V for the three inputs A+B, A/2, B has induced row norm error <10^-130, by the geometric bound 2*101^521/521!, with term ratios bounded by 101/522<1/2. The input row-norm bounds are 101, 21, 60 respectively. Both exact exponentials and polynomials have induced row norm ≤exp(||V||), and the sum of the three exact factor input norms is at most 101. In each telescoping term one factor is a remainder and the other two are exact exponentials or polynomials. Their combined norm is at most 3^101, so the total product error is at most 3*3^101*10^-130. Trace and unit-vector quadratic-form errors are each ≤3 times the row norm for these real matrices, by norm comparison or the entrywise bound. A common error 10^-80 suffices. The replay performs the three strict inequalities via rational interval endpoints, with no spectral computation or floating input.
+
+Physical embedding preserving the normalized comparison. Let U_l be diagonal sign matrices indexed by the four characters of the two-dimensional vector space over the two-element field. Concretely U_l can be every diag(1, sign_2, sign_3). Averaging U_l M U_l* gives diag M. Every U_l commutes with B. Take the faithful reference sigma=(direct sum_l U_l M U_l*)/(4 Tr M) on a four-dimensional flag and retained qutrit. Its actual retained reference Q is diag(M)/Tr M. Set the actual retained input P=diag(M) exp(B)/r, a positive diagonal density, and take rho=I_flag/4 tensor P. Then Q is faithful and P commutes with Q. The actual lifted log-density shift is B_ph=log(P)-log(Q)=B+log(Tr M/r) I. Put Omega=exp(log(sigma)+I_flag tensor B_ph), Z=Tr Omega, G=Omega/Z, and Y=R_(sigma,Tr_flag)(P).
+
+Each physical Omega block is U_l F U_l*/(4r), since log sigma contributes -log(4 Tr M), and the two scalar shifts combine. Hence Z=z/r and each G block is U_l F U_l*/(4z). Commutation of P,Q gives Q^-1/2 P Q^-1/2=exp(B_ph), so each actual Y block is U_l R U_l*/(4r). Unitary invariance and trace-norm additivity give
+ ||G-Y||_1 = ||F/z-R/r||_1 > 2 sqrt(1-Z).
+This is a faithful physical trace-distance obstruction on commuting retained data. The actual coefficient-six proof using the weaker 2 sqrt(-log Z) estimate and the sharp ordinary Petz constants remain open. The same rational replay shows Z<1/100. For the displayed physical reference and marginal the true loss is at least -log Z>log 100 for every faithful realizing source by the Gibbs decomposition. In this spectrum regime the log-deficit estimate follows from the universal trace norm upper 2.
+
+The embedding works for every finite real symmetric A and diagonal B by a finite diagonal sign average. It preserves the direct trace distance and log-Gibbs partition ratio. Theorem 42.1 of Continuation I supplies the positive estimate when B has at most two values, including every commuting retained qubit. The qutrit witness therefore uses the smallest commuting retained dimension that can violate this direct estimate.

@@ -1,0 +1,131 @@
+Independent audit of true-loss-source.txt — 2026-12-05
+
+Verdict: PASS, for the fixed-witness, sufficiently-small-positive-parameter claims. The new source is faithful, normalized, has exactly the original retained marginal P, and has strictly positive true entropy loss tending to zero. The same physical Gibbs and ordinary Petz comparators retain their fidelity obstruction. The actual source-versus-Petz trace-distance score tends to zero. These conclusions do not disprove a direct logarithmic trace bound or a coefficient-six recovery inequality, and do not determine a sharp Petz constant.
+
+Scope and evidence
+
+I read ../true-loss-source.txt and ../small-deficit-separation.txt, the local Theory Continuation IV §§301–306 identified as Theory #413, and its first-witness rational replay. The theory and certificate are located under /Users/macstudio/omega/trureturing-source-theories/docs/develop/, respectively at theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md and petz-three-level-trace-norm-exact-20261204/replay.py. I also read the adjacent earlier proof and audit for context; their conclusions are not substitutes for the checks below. I reran the unchanged replay with python3 -B: exit 0, output “Exact rational witness: trace norm < 22811 < 31000 < exponential trace.” No historical commit or PR identity was independently authenticated. This is an analytic audit with an exact rational witness replay, not Lean/kernel or official acceptance.
+
+1. Fixed data and exact physical normalization
+
+Use precisely the FIRST witness of §301:
+  A = [[-6,2,2],[2,0,-9],[2,-9,-5]],
+  B = diag(16,-16,4), W = exp A, T = exp B, t0 = Tr T,
+  P = T/t0, Q = I/3.
+In particular this is not the different direct-trace witness in the adjacent proof.txt.
+
+Write F = exp(log W+B), R = sqrt(W) T sqrt(W), z = Tr F, r = Tr R, and a = ||exp((log W+B)/2) sqrt(W) exp(B/2)||_1. The replay and its stated remainder bounds give d = a-z < -8189 < 0. Since B has distinct diagonal entries and A has nonzero off-diagonal entries, [A,B] != 0. Strict Golden–Thompson therefore gives r-z > 0. Put g = (r-z)/t0 > 0. All constants below depend on these fixed matrices; no uniform spectral or dimensional remainder is claimed.
+
+For 0 < e < 1/||W||, let M_e = I-eW and sigma_e = (eW direct-sum M_e)/3. Both reference blocks are positive definite, Tr sigma_e = Tr I/3 = 1, and Tr_flag sigma_e = Q exactly. The actual lifted logarithmic shift is
+  L = I_flag tensor (log P-log Q)
+    = I_flag tensor (B+log(3/t0) I).
+Consequently the unnormalized Gibbs blocks are exactly
+  Omega_1 = e F/t0,
+  Omega_2 = F_B(M_e)/t0,
+where F_B(M) = exp(log M+B). Thus
+  Z_e = [e z+Tr F_B(M_e)]/t0 > 0,
+  G_1 = e F/(t0 Z_e), G_2 = F_B(M_e)/(t0 Z_e).
+Their total trace is exactly one, not just one to first order.
+
+The ordinary Petz return for this reference and retained input P is exactly
+  Y_e = sqrt(sigma_e)(I_flag tensor 3P)sqrt(sigma_e)
+      = [e R direct-sum R_B(M_e)]/t0,
+  R_B(M) = sqrt(M) T sqrt(M).
+It is faithful and normalized, since
+  Tr Y_e = [e Tr(WT)+Tr((I-eW)T)]/t0 = 1.
+Neither G_e nor Y_e depends on the choice of realizing source beyond its retained marginal P. Neither comparator is being assumed to have marginal P.
+
+2. The new realizing source and its correction
+
+Set H_e = P-G_1-G_2. This is Hermitian and
+  Tr H_e = 1-Tr G_e = 0
+EXACTLY. Define rho_e = G_1 direct-sum (G_2+H_e). Equivalently,
+  rho_e = G_1 direct-sum (P-G_1).
+Its retained marginal is exactly P and its total trace is exactly one.
+
+Continuity gives Z_e -> 1, G_1 = O(e), G_2 -> P. Since P is fixed positive definite, P-G_1 is positive definite for all sufficiently small positive e. More quantitatively, after restricting to Z_e >= 1/2,
+  ||G_1|| <= 2e ||F||/t0;
+choosing also 2e ||F||/t0 <= lambda_min(P)/2 ensures P-G_1 >= lambda_min(P) I/2. The first block G_1 is positive definite for every e > 0. Hence rho_e is faithful on the full six-dimensional space throughout a sufficiently small positive interval, although its endpoint at e=0 is not faithful. No assertion is made that this source is positive over the entire reference-positivity interval, or at the earlier explicit parameter without a separate threshold check.
+
+For completeness, with E = Dexp_B[W], the compensating Gibbs numerator is T-eE+O(e^2). Its trace derivative is -Tr(TW)=-r, giving
+  Z_e = 1-eg+O(e^2),
+  G_1 = eF/t0+O(e^2),
+  G_2 = P+e(gT-E)/t0+O(e^2),
+  H_e = e(E-F-gT)/t0+O(e^2).
+This proves the claimed O(e) correction. Its displayed leading coefficient also has trace r-z-g t0=0, consistent with the exact trace identity.
+
+3. Relative entropy: no singular-block Taylor expansion
+
+Direct-sum logarithms give, for each e > 0,
+  D(rho_e||G_e)
+    = Tr G_1(log G_1-log G_1)
+      + Tr (G_2+H_e)[log(G_2+H_e)-log G_2]
+    = f(G_2,H_e).
+The first term is exactly zero. No estimate for the logarithmic derivative of G_1 is used. In particular, the collapsing eigenvalues do not generate an uncontrolled e^2 log e term here.
+
+A direct integral Taylor bound makes the remaining estimate rigorous. For X>0 and X+tH>0 on 0<=t<=1, put h(t)=f(X,tH). Differentiating the trace functional Tr K log K yields
+  h(0)=0, h'(0)=Tr H,
+  h''(t)=Tr H Dlog_(X+tH)[H].
+The derivative formula follows without assuming [X,H]=0. If X+tH >= mI, the resolvent representation
+  Dlog_K[H] = integral_0^infinity (K+sI)^(-1) H (K+sI)^(-1) ds
+gives
+  0 <= Tr H Dlog_K[H] <= ||H||_F^2/m.
+Thus when Tr H=0,
+  0 <= f(X,H) <= ||H||_F^2/(2m).
+Here X=G_2 -> P and X+H_e=P-G_1 -> P. Both endpoints, hence their entire line segment, have a common strictly positive lower bound m for sufficiently small e. As H_e=O(e) in fixed dimension, this proves
+  0 <= D(rho_e||G_e)=O(e^2).
+This bound deals only with a uniformly positive block; it justifies precisely the Taylor step in the proposed source.
+
+4. Exact Gibbs identity and vanishing true loss
+
+For each positive admissible e, log G_e = log sigma_e+L-log Z_e I. Partial-trace adjointness and the EXACT source marginal give
+  Tr rho_e L = Tr P(log P-log Q) = D(P||Q).
+Using Tr rho_e=1 therefore gives the exact identity
+  Delta_e := D(rho_e||sigma_e)-D(P||Q)
+          = D(rho_e||G_e)-log Z_e.
+There is no extra marginal correction, Jensen term, or assumption that G_e realizes P. Since -log Z_e=eg+O(e^2),
+  Delta_e = eg+O(e^2) > 0
+for all sufficiently small positive e, and Delta_e -> 0. Also D(rho_e||G_e)/(-log Z_e) -> 0: the source attains the Gibbs partition lower bound to first order. Logarithmic singularities in separate formulas do not affect this exact cancellation at any positive e.
+
+5. Fidelity ratio with the TRUE loss denominator
+
+I checked the first-order input from small-deficit-separation.txt. At M=I in direction -W, both Tr F_B(M) and a_B(M) have derivative -r. For the latter, the matrix inside the trace norm equals T>0 at I; its trace-norm derivative is the real trace of its derivative, and the two differentiated factors contribute -r/2 each. The compensating functions are real analytic near I. Homogeneity gives the first-block terms exactly linear in e. Hence the physical overlap numerator obeys
+  U_e = [e a+a_B(M_e)]/t0
+      = 1+e(a-r)/t0+O(e^2).
+The polar decomposition of sqrt(sigma_e) exp(L/2) identifies the ACTUAL root fidelity as
+  F_root(G_e,Y_e) = U_e/sqrt(Z_e).
+It follows that
+  F_root(G_e,Y_e)^2
+    = 1-eg+2ed/t0+O(e^2),
+  1-F_root(G_e,Y_e)^2
+    = e(g-2d/t0)+O(e^2).
+Dividing by Delta_e=eg+O(e^2) proves the requested limit
+  lim_(e->0+) [1-F_root(G_e,Y_e)^2]/Delta_e
+    = 1-2d/(r-z) > 1.
+Thus the sufficient fidelity condition F_root(G_e,Y_e)^2 >= 1-Delta_e fails even with positive true loss arbitrarily close to zero. The earlier condition with 1+log Z_e also continues to fail. The fidelity here is between G_e and Y_e; it is not a claimed fidelity obstruction between rho_e and Y_e.
+
+6. Actual source-versus-Petz score
+
+The O(e) trace-norm argument in the source is valid: ||rho_e-G_e||_1=||H_e||_1=O(e) and ||G_e-Y_e||_1=O(e). One can verify the actual comparison directly, including its leading coefficient. Put S=(WT+TW)/2. Then
+  (rho_e-Y_e)_1 = e(F-R)/t0+O(e^2),
+  (rho_e-Y_e)_2 = e(S-F)/t0+O(e^2).
+Consequently direct-sum additivity and norm Lipschitz continuity give
+  ||rho_e-Y_e||_1 = e c+O(e^2),
+  c = [||F-R||_1+||S-F||_1]/t0 > 0.
+Indeed the two leading block traces are z-r and r-z. The source correction changes the second block's leading matrix from the Gibbs-versus-Petz coefficient; it must not be omitted when discussing the actual score.
+
+With the full trace-norm squared entropy-loss score this yields
+  ||rho_e-Y_e||_1^2/Delta_e
+    = e c^2/g+O(e^2) -> 0.
+Equivalently,
+  ||rho_e-Y_e||_1/(2 sqrt(Delta_e))
+    = [c/(2 sqrt(g))] sqrt(e)+O(e^(3/2)) -> 0.
+Any fixed rescaling of this score, including the half trace-distance convention, has the same zero limit. The earlier comparator ratio ||G_e-Y_e||_1/(2 sqrt(-log Z_e)) also remains zero, since its objects were unchanged.
+
+Exact conclusion and limitations
+
+The modification repairs the earlier uniform-flag source's divergent true loss: it supplies an actual faithful source with the SAME fixed P, SAME Q, SAME reference sigma_e, SAME Gibbs pair (Z_e,G_e), and SAME ordinary Petz return Y_e, for every sufficiently small positive e. The obstruction is now witnessed along vanishing TRUE entropy loss, not merely vanishing log partition deficit. The endpoint is a rank-deficient flag boundary, so this is not a smooth finite-logarithm commuting-base assertion at e=0. Fixed faithful P can have a very small minimum eigenvalue; all neighborhood and error constants here are allowed to depend on it.
+
+The result excludes this sufficient Gibbs-versus-Petz fidelity route at small true loss. It does not establish a violation of ||G_e-Y_e||_1 <= 2 sqrt(-log Z_e), of an actual source recovery bound with coefficient six, or of any positive fixed coefficient near this limit: the relevant trace scores tend to zero. No global optimization, sharp-constant determination, external priority claim, or formal acceptance is certified.
+
+Only this private audit.txt was written. No Lean, Git, worktree, extra worker, external write, temporary file, or cache artifact was created by this audit; nothing requires cleanup.

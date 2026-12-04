@@ -1,0 +1,26 @@
+The logarithmic Fuchs–van de Graaf route fails at vanishing physical scalar-qutrit deficit
+
+Use the exact physical two-flag construction of Theory #413. Fix the first witness there with W=exp A, diagonal B, and define for positive M
+ F_B(M)=exp(log M+B),
+ R_B(M)=sqrt(M) exp(B) sqrt(M),
+ a_B(M)=||exp((log M+B)/2) sqrt(M) exp(B/2)||_1.
+Let t0=Tr exp B, z_W=Tr F_B(W), r_W=Tr R_B(W), and d_W=a_B(W)-z_W<0, as certified in #413. We have r_W-z_W>0 because A,B do not commute and strict Golden–Thompson applies. One can also infer strictness from the equality case of the two-matrix Araki–Lieb–Thirring inequality or check the ordinary scalar traces directly. Put g=(r_W-z_W)/t0>0.
+
+On the actual reference sigma_e=(e W direct-sum (I-e W))/3 with scalar retained Q=I/3 and true P=exp B/t0, the physical Gibbs partition function and overlap numerator are
+ Z_e=[e z_W+Tr F_B(I-eW)]/t0,
+ U_e=[e a_B(W)+a_B(I-eW)]/t0.
+Both functions are real analytic near e=0 on the compensating block. The derivatives of its two displayed terms in direction -W both equal -r_W, exactly as in the first-variation proof of #413. Homogeneity supplies the exact first-block terms. Thus
+ Z_e=1-e g+O(e^2),
+ U_e=Z_e+e d_W/t0+O(e^2),
+ F_root(G_e,Y_e)^2=U_e^2/Z_e=Z_e+2e d_W/t0+O(e^2).
+Because 1+log Z_e=Z_e+O(e^2), this yields
+ F_root(G_e,Y_e)^2 < 1+log Z_e
+throughout every sufficiently small positive e. More precisely, the ratio
+ [1-F_root(G_e,Y_e)^2] / [-log Z_e]
+tends to the strictly greater than one number 1-2d_W/(r_W-z_W). The sufficient root-fidelity estimate for obtaining a 2 sqrt(-log Z) trace bound from Fuchs–van de Graaf cannot be restored by replacing the linear partition deficit by the log deficit, even as the true log partition deficit goes to zero.
+
+The direct trace distance behaves differently on the same physical objects. Let E_B(W)=Dexp_B[W], the Duhamel derivative, and S_B(W)=(W exp B+exp B W)/2. The first flag is e F_B(W)/(t0 Z_e) for G_e and e R_B(W)/t0 for Y_e. On the second flag differentiate the analytic blocks; the Gibbs normalization contributes g exp B. Trace-norm additivity and the reverse triangle inequality for the O(e^2) remainder show
+ ||G_e-Y_e||_1
+ = (e/t0)[||F_B(W)-R_B(W)||_1
+           +||S_B(W)-E_B(W)+g exp B||_1] + O(e^2).
+The leading coefficient is strictly positive because the first trace has difference z_W-r_W<0. Consequently the direct comparator ratio ||G_e-Y_e||_1/(2 sqrt(-log Z_e)) tends to zero. This separation uses the same two faithful marginal constraints, states and ordinary Petz candidate as #413. It leaves the direct log bound open.

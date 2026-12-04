@@ -1,0 +1,29 @@
+**Theorem 307.1 (Strict direct trace obstruction).** Set
+
+$$
+A=\frac1{10}\begin{pmatrix}-113&57&142\\57&-123&-83\\142&-83&-178\end{pmatrix},\qquad
+B=\operatorname{diag}(-58/5,0,-60),\qquad v=(-379,-925,21)^T,
+$$
+
+and define $M=e^A$, $F=e^{A+B}$, $R=e^{A/2}e^Be^{A/2}$, $z=\operatorname{Tr}F$, $r=\operatorname{Tr}R$ and $H=vv^*/\|v\|^2$. Then
+
+$$
+\frac1{125}<\frac zr<\frac1{100},\qquad
+\frac{\operatorname{Tr}(HF)}z>\frac{9993}{10000},\qquad
+\frac{\operatorname{Tr}(HR)}r<\frac7{10000},
+$$
+
+and consequently
+
+$$
+\left\|F/z-R/r\right\|_1>2\sqrt{1-z/r}.
+$$
+
+Proof. The exact rational certification of the displayed inequalities is given in §308. For the traceless Hermitian difference of the two density matrices, its positive and negative parts have equal trace. Thus its full trace norm is at least twice its expectation on any projection, and here that expectation exceeds $4993/5000$. Finally
+
+$$
+(4993/5000)^2>124/125>1-z/r.
+$$
+
+No numerical eigenvector or floating spectral computation is used. $\square$
+
