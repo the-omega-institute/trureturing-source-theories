@@ -1,0 +1,31 @@
+### 71.2. Finite residual coupling and the new crossing estimate
+
+Put $s=\lambda_{\min}(\sigma)$ and $S=\sqrt\rho$. In a cold marginal eigenbasis with rare coordinate first, write
+
+$$
+S=\begin{pmatrix}A&C\\C^*&B\end{pmatrix},\quad
+u=\|C\|_{\rm HS}^2,\quad \eta=s-u=\operatorname{Tr}A^2,\quad
+\operatorname{Tr}B^2=1-s-u,\quad v=\frac{u}{s(1-s)}.
+$$
+
+All unmarked matrix norms below are Hilbert–Schmidt norms. Hilbert–Schmidt Cauchy–Schwarz applied to $\rho^{1/4}P_{\rm rare}\rho^{1/4}$ and $\rho^{1/2}$ gives $\eta\ge s^2$, hence $0\le v\le1$ whenever $s>0$ on this slab. Let $L=\sqrt{d_2}=\operatorname{diag}(1,\sqrt8)/3$, $a=\operatorname{Tr}(LA)$, $t=\operatorname{Tr}(LB)$, $c=\operatorname{Tr}(LC)$, and $F=B-tL$. Let $p$ be the squared Hilbert–Schmidt distance from $S$ to $\{L\otimes T:T=T^*\}$ in warm-first order. The inherited bounds are $p\le E$ and, when $E\le1/3$, $(2/9)\|D_w\|^2\ge p\ge2u$. The thermal projection identity and marginal diagonality give
+
+$$
+\begin{aligned}
+p&=\|A-aL\|^2+\|F\|^2+2u-2|c|^2,\\
+tc&=-\operatorname{Tr}((A+F)C),\qquad t^2=1-s-u-\|F\|^2,\qquad 0\le t\le1.
+\end{aligned}
+$$
+
+For $E\le K_0u\le1/3$, start with $w_0=K_0u$, $T_0=\sqrt{1-s-u-w_0}$, $\delta_0=\sqrt\eta+\sqrt{w_0}+1-T_0$ and perform exactly three updates:
+
+$$
+\begin{aligned}
+w_{j+1}&=\min\{w_j,(K_0-2+2\delta_j^2)u\},\\
+T_{j+1}&=\sqrt{1-s-u-w_{j+1}},\\
+\delta_{j+1}&=\min\{\delta_j,(\sqrt\eta+\sqrt{w_{j+1}})/T_{j+1}\}.
+\end{aligned}
+$$
+
+The checked $T_j>0$ and the two identities imply by finite induction $\|F\|^2\le w_j$ and $|c|\le\delta_j\sqrt u$. This works for arbitrary complex $C$ and uses no limiting iteration. Use $w=w_3$, $T=T_3$, $\delta=\delta_3$ below.
+

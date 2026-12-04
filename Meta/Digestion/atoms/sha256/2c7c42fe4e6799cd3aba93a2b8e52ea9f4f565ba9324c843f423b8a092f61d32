@@ -1,0 +1,18 @@
+### 71.9. Independent review, essential certificate, and source integrity
+
+The supplied independent audit, dated 4 December 2026, returned **APPROVE**, mathematical **PASS** conditional on the stated inherited physical theorems, and arithmetic **PASS**. It found no mathematical or arithmetic discrepancy. Its one fresh single-process exact replay exited 0 with no stderr. The audit directly checked the supplied and antecedent artifacts and relevant physical proofs, actual complex-block identities, all 21 unchanged function ASTs and the embedded cold source, the new directed ratios and gains, signed cold graph and capped derivatives, recovery accounting, adjacency, singular endpoints and high-energy cases. It independently checked the count, area, volume, strict-margin and witness identities using Fractions. It did not newly rerun the ancestor sectors or the 4,071-cell large-$s$ certificate.
+
+The two complete 54-field receipts have identical key sets. Removing the four observational fields (`elapsed_seconds_display_only`, `maximum_resident_set_size_platform_units`, `python_version`, `resource_platform`) leaves 50 fields with 337 scalar leaves, all equal recursively. The latter two observational fields themselves agree. Parent observations were 155.12396912497934 seconds and 49,987,584 bytes peak RSS on Darwin; independent observations were 147.7451793330256 seconds and 52,903,936 bytes. Only the supplied executions are reported here.
+
+For integrity, the exact source artifacts used for this appendix have these SHA-256 digests:
+
+- Author proof, 20,247 bytes: `07d804e2f6c75e189e4f479d406e0917b6638ebfd82960854c446cc19fc80261`.
+- Complete replay, 55,008 bytes: `e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685`.
+- Original receipt, 21,546 bytes: `71081b9e83ddb8c5349e4b25ebe1decab264694045e4b71dbb5e7518f10daf3f`.
+- Independent audit, 17,279 bytes: `316c7416c624ad95363ab6aecfb71ce902a458ca163f84a641cee12fd4082472`.
+- Independent replay receipt, 21,545 bytes: `fad7ffb623edee8e945e630840e1d870a154c7b5305d83595493e8a2fc84dc4a`.
+
+The full primary receipt and executable preserve the essential certificate without requiring access to either audit directory. The independent receipt differs only in the two observations already identified. Historical `scope` and `residual_usage` strings in inherited audit records describe those earlier audits; the current warm use is given by Lemma 71.3 and the new gain fields. No inherited source, author identity, or license is replaced by this appendix.
+
+The pinned §70 continuation has 2,301 lines and SHA-256 `2b5548a4d1f2c237688f42a24987814fa5b71b69f948b9b9e9710e86da9475e0`. Append this batch after its existing append anchor, preserving all preceding bytes. This artifact is a manuscript batch only: it does not claim ingestion, ledger coverage, freezing, publication, or a change to any prior atom.
+

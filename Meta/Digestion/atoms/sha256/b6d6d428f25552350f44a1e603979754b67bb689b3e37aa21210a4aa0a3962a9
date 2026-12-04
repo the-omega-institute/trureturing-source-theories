@@ -1,0 +1,399 @@
+### 71.6. Verbatim author proof and historical provenance
+
+The following block preserves `proof.txt` byte for byte, including its original date, attribution and author-stage execution record. Its statements that no independent review of this continuation yet exists describe the earlier author stage. They are superseded, as a review-status record, by the later independent APPROVE/PASS summarized in §71.9; the source bytes remain intact. Local directory strings in this block and in the executable's embedded provenance record historical reads only. They are not runtime dependencies.
+
+<!-- BEGIN EXACT PROOF 71 -->
+```text
+Residual and orthogonal-crossing warm gains for the signed cubic CAR fiber
+4 December 2026
+
+1. Physical normalization and scope.
+
+Use warm-first order 00,01,10,11 and ordinary matrix trace. Write
+ e=|0><1|, Z=diag(1,-1), J_w=e tensor I, J_c=Z tensor e,
+ d_t=diag(1,t^3)/(1+t^3), D=d_2 tensor d_16,
+ gamma_t=9/[4(1+t^3)], gamma=gamma_16,
+ alpha=255/(1456 log 2), theta=71/156,
+ E_t(rho;J)=gamma_t[Tr rho(t^3 JJ*+J*J)
+  -t^2 Tr(rho^(2/3)J rho^(1/3)J*)
+  -t Tr(rho^(1/3)J rho^(2/3)J*)],
+ E=E_2(rho;J_w), Delta=E+E_16(rho;J_c)-alpha D_rel(rho||D).
+Here q=(Tr_w rho)00 is cold empty occupation, not Wu's deformation q.
+The relative cold sign J_c[0,1]=1, J_c[2,3]=-1 is retained throughout.
+
+This proof concerns every complex trace-one positive semidefinite 4x4
+rho, without restrictions on warm occupation or energy, phases, joint
+multiplicities, or ranks 1--4. The new exact theorem is
+ 3/50<=q<=629/10000  =>  Delta(rho)>1/10000000.
+Its final exact execution results are recorded in Section 9.
+
+2. Inherited inputs and provenance.
+
+The explicitly supplied antecedent is
+ ../next-wu-full-slab-629-20261204/{proof.txt,replay.py,receipt.json}
+with independent/audit.txt and independent/replay-receipt.json. Its exact
+closed slab [629/10000,643/10000] and the preceding results together prove
+Delta>1/10000000 on [629/10000,271/4000]. The independent audit was PASS;
+it is an inherited audit, not an independent review of this new work.
+
+The two theory volumes, read at pinned source SHA
+6c765e0b69787d4144d0c37b71a4c2d802f8f917 in the shared read-only repository
+/Users/macstudio/omega/trureturing-source-theories, are
+ docs/develop/theory/ContextualSpacetimeQuantum/
+  WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md.
+The pinned bytes equal working bytes. Their SHA-256 hashes respectively are
+ 63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6
+ 8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5
+and their byte lengths are 304582 and 196420. The SHA belongs to this
+source repository; it is not a tree in the main implementation repository.
+No source checkout, fetch, write or build was used.
+
+Let sigma=Tr_w rho, s=lambda_min(sigma), S=sqrt(rho). In a cold marginal
+eigenbasis with rare coordinate first, put
+ S=[[A,C],[C*,B]], u=||C||_HS^2, eta=s-u=Tr A^2,
+ Tr B^2=1-s-u, v=u/[s(1-s)].
+For 0<s<1/2, 0<=v<=1. Indeed s^2<=Tr(S P S P)=eta by HS Cauchy--Schwarz
+applied to rho^(1/4) P rho^(1/4) and rho^(1/2), for rare projection P.
+
+Inherited physical inputs (signed volume Sections 65 and 69) are
+ Delta=delta_16(sigma)+G+theta E
+       +(1-theta)(J_sigma+R_sigma)-alpha K,
+ delta_16,G,J_sigma,R_sigma>=0, K<=h(s),
+ K<=H_s(u)-R(s,v), H_s(u)=s h(u/s)+(1-s)h(u/(1-s)),
+ E>=(2/9)||D_w||_HS^2, p<=E, and E<=1/3 implies
+ (2/9)||D_w||_HS^2>=p>=2u,
+ D_w=sqrt(8) S J_w-J_w S.
+Here p is squared distance to {sqrt(d_2) tensor T:T=T*}, h is continuous
+binary entropy with natural logarithms, and
+ p0=1-(1-s)v, r0=1-(1-s)v(2-v), p1=sv, r1=sv(2-v),
+ R_old=s(1-s)v^2(1-v)^2,
+ R_H=s H2(p0,r0)+(1-s)H2(p1,r1),
+ R_KL=s d(p0||r0)+(1-s)d(p1||r1), R=max(R_old,R_H,R_KL),
+ H2(p,r)=(sqrt(p)-sqrt(r))^2+(sqrt(1-p)-sqrt(1-r))^2.
+There is no factor 1/2 in H2. All these recovery terms refer to the SAME
+physical state. Their original attribution is entropy data processing;
+Junge--Renner--Sutter--Wilde--Winter, arXiv:1509.07127v3, Theorem 2.1
+and Remark 2.2; Sutter--Berta--Tomamichel, arXiv:1604.03023v3,
+Corollary 4.2. They are retained inputs, not newly established here.
+
+G>=0 is the physical signed inequality. Warm occupation pinching
+contracts cold energy by convexity and covariance; the two diagonal
+jumps e,-e have equal energies, and convexity/homogeneity give the
+marginal lower bound. Pinching does not preserve the whole energy.
+
+3. Finite thermal-residual coupling, inherited and reused.
+
+Let L=sqrt(d_2)=diag(1,sqrt8)/3, a=Tr(LA), t=Tr(LB), c=Tr(LC),
+F=B-tL. Then ||L||_HS=1, F is Hermitian and Tr(LF)=0, and
+ p=||A-aL||_HS^2+||F||_HS^2+2u-2|c|^2,
+ t*c=-Tr((A+F)C), t>=0, t^2=1-s-u-||F||_HS^2, t<=1.
+The trace identity uses marginal diagonality Tr((A+B)C)=0 and holds
+for arbitrary complex C. For E<=K0 u<=1/3, begin with
+ w0=K0 u, T0=sqrt(1-s-u-w0),
+ delta0=sqrt(eta)+sqrt(w0)+1-T0.
+Use exactly three finite updates
+ w_{j+1}=min(w_j,(K0-2+2 delta_j^2)u),
+ T_{j+1}=sqrt(1-s-u-w_{j+1}),
+ delta_{j+1}=min(delta_j,(sqrt(eta)+sqrt(w_{j+1}))/T_{j+1}).
+Every T is required positive. Induction from the projection identity and
+HS Cauchy--Schwarz proves ||F||^2<=w_j and |c|<=delta_j sqrt(u).
+There is no infinite iteration, fixed-point or attainability assumption.
+The antecedent used this bound only in its signed cold estimates. The
+new step is to use it also in the warm directed spectral gain below.
+
+4. New orthogonal-crossing estimate.
+
+For any orthogonal projection W on the underlying Hilbert space, define
+ O_W X=W X(I-W)+(I-W)X W.
+This is an orthogonal projection on complex Hilbert--Schmidt matrices.
+If ||P-Q||_op<=epsilon, then ||O_P-O_Q||_{HS->HS}<=2epsilon:
+write O_W X=[X-(2W-I)X(2W-I)]/2, expand the difference and use unitary
+invariance of HS norm. Put h0=2epsilon<1. For X=O_Q D and
+Y=(I-O_Q)D, orthogonality gives
+ ||O_P X||^2=||X||^2-||(I-O_P)X||^2 >=(1-h0^2)||X||^2,
+ ||O_P Y||<=h0||Y||.
+The triangle inequality proves, for every complex matrix D,
+ ||O_P D|| >=sqrt(1-4epsilon^2)||O_Q D||
+               -2epsilon||(I-O_Q)D||.                    (A)
+
+Here Q projects on the dominant cold coordinate and P on the two largest
+S eigenvalues. Take w=w3, T=T3, delta=delta3 and set
+ beta=T/3-sqrt(w), a0=sqrt(eta),
+ epsilon=min(sqrt(u)/(beta-a0),sqrt(s)/beta).
+If beta>a0, the inherited Sylvester/min--max argument gives
+ ||P-Q||<=epsilon. Only a positive high/low gap is inverted.
+Repeated high eigenvalues and zero low eigenvalues are allowed.
+
+The diagonal blocks of D_w are D(A) and D(B), where
+ D(H)=sqrt8 H e-eH, and D(B)=D(F) since D(L)=0.
+For a Hermitian H=[[a,z],[conj(z),b]], direct multiplication gives
+ ||D(H)||^2=9|z|^2+(sqrt8 a-b)^2.
+Thus ||D(F)||^2<=9||F||^2. Since A is PSD, a,b>=0, also
+ ||D(A)||^2<=8||A||^2: the difference equals
+ 7b^2+7|z|^2+2sqrt8 ab>=0.
+Consequently
+ ||(I-O_Q)D_w||^2<=8eta+9w.                              (B)
+The unchanged exact off-diagonal identity is
+ ||O_Q D_w||^2=9u+9(|C00|^2+|C11|^2)-18|c|^2
+               >=(9-18delta^2)u.                        (C)
+Combining (A)--(C) gives
+ ||O_P D_w||>=omega_orth sqrt(u),
+ omega_orth=sqrt(1-4epsilon^2)sqrt(9-18delta^2)
+              -2epsilon sqrt((8eta+9w)/u).               (D)
+All radicals are checked on the entire tile. This improves the old
+projection loss, whose linear epsilon term multiplied the whole D_w.
+It now multiplies only its controlled diagonal part.
+
+The old total-norm estimate remains simultaneously valid with the
+refined delta and epsilon:
+ omega_total=sqrt(9-18delta^2)-2epsilon sqrt((9/2)K0).
+Use any positive certified lower bound for
+ omega=max(omega_total,omega_orth); failure of a domain test contributes
+no new gain. This is a maximum of valid bounds on the same actual norm.
+
+5. New all-energy warm relative gain.
+
+For any fixed rational K0>=2 with K0 u<=1/3 and all the checked domains
+above, let
+ z=sqrt2 (sqrt(eta)/beta)^(1/3)<1,
+ f(z)=(1-z)^2(1+4z+z^2)/[9(1+z+z^2)^2],
+ g(K0)=min(K0-2,f(z)omega^2/4).
+Then, at EVERY warm energy,
+ E>=(2+g(K0))u.                                          (E)
+If E>K0 u this follows from g<=K0-2. Otherwise the previous sections
+apply. In the directed spectral expansion of Lemma 69.2 the universal
+ratio is 8/9; every P-crossing cell has additional ratio at least f(z).
+The exact polynomial identity behind that ratio is
+ 9(a+b)^2(a^2+b^2)-8(a^2+ab+b^2)^2
+  =(a-b)^2(a^2+4ab+b^2).
+Since f'(z)=2z(z-1)(z+1)/(z^2+z+1)^3<=0 for 0<=z<=1, both directed
+crossing ratios have the stated bound. Summing yields
+ E>=(2/9)||D_w||^2+(f(z)/4)||O_P D_w||^2
+   >=2u+(f(z)omega^2/4)u.
+This proves (E), including singular states by continuity of the positive
+powers (or direct zero-cell interpretation). No low eigenvalue is inverted.
+
+For a finite list of K0 the maximum of the certified g(K0) and the
+inherited variable gain and applicable 49/2304 gain is again valid at
+every energy. This does not add gains or assume simultaneous scalar
+minimizers. All final constants are rounded down to multiples of 10^-6.
+
+6. Signed cold/recovery combination and exhaustive certificate.
+
+The replay is self-contained standard-library Python 3.12. It retains
+verbatim all fourteen arithmetic/warm/recovery primitives, the embedded
+cold interval arithmetic, variable_warm_gain, cap_derivative,
+entropy_warm_lower, energy_cover, and the older cold formula. Their AST
+hashes are checked. The antecedent's coupled_thermal_residual and refined
+cold_formula are unchanged; new warm gain logic is inserted in tile_cover.
+No subtraction or duplication of recovery or gain is introduced.
+
+The inherited marginal identity is delta_16(sigma)=C(s,q)+alpha h(s),
+where x=s^(1/3), y=(1-s)^(1/3), xi=(q-s)/(1-2s),
+ M1=(x^2+(y^2-x^2)xi)(y-(y-x)xi),
+ M2=(x+(y-x)xi)(y^2-(y^2-x^2)xi),
+ c0=1-(alpha/gamma)log(4097/4096), lambda=1056/273,
+ C=gamma[c0-lambda q+256(q-M1)+16(q-M2)].
+Consequently, for the same physical state,
+ Delta>=C+theta E+alpha[h(s)-H_s(u)+R(s,v)].                (F)
+
+The signed cold graph estimate of Theorem 65.1 remains available with
+w3 in place of its residual upper bound. Specifically use
+ beta=sqrt(1-s-u-w3)/3-sqrt(w3),
+ tau=(1+sqrt8)/3+sqrt(2-((1+sqrt8)/3)^2)sqrt(w3)
+in its beta,tau,d expressions, exactly as in the antecedent proof
+Sections 3--4 and the unchanged cold_formula here. For each ratio bin
+E/u in [ka,kb], w3 uses K0=kb, whereas the positive warm contribution
+is theta*ka*u, still the TOTAL energy lower bound. This gives
+ Delta>=gamma[Bbase-O(w3)-Tc(w3)]
+           +theta ka u+alpha[h(s)-H_s(u)+R(s,v)],           (G)
+ Bbase=c0-lambda q+272[s(1-2q)/(1-2s)+xi^2].
+The O,Tc functions are the displayed phase-sensitive directed formulas
+in the antecedent proof and the verbatim cold_formula in this replay.
+They retain the signed Z, different weights 256 and 16, low spectral
+mass <=eta, and an inverse only of a checked positive high block.
+They do not use E<=w3. The new warm bound and (G) hold simultaneously
+for the original state, regardless of whether any scalar extremizer
+is physically attainable.
+
+For 0<=s<=23/1000 the s forest first tries the inherited entropy-dual
+bound, uniform in v. Otherwise it covers all v in [0,1], with closed
+rectangles and inherited entropy tangents and whole-rectangle recovery
+bounds. The new energy lower endpoint is 2+g, where g is the maximum
+certified gain over caps 41/20,21/10,11/5 and the applicable inherited
+bounds. Each cap uses three residual updates. Every scalar admission
+uses exact integers/rationals. The algorithm uses (F) or (G) over
+closed energy bins from 2+g to 4 and uses (F) for the whole unbounded
+tail E>=4u. It accepts a v tile only after every energy bin and the tail
+pass, and an s strip only after its full v cover passes. Old fixed
+1/50 gain is first removed from the inherited primitive before the
+full new energy endpoint is used. Gains are never added together.
+
+For (F), cold_cell verifies its monotonicity on the entire q slab.
+For (G), the exact derivative of the same explicit floor, including
+capped directed norms, is enclosed throughout q in [3/50,629/10000].
+w3, g, and the energy endpoints do not depend on q. Every used cold
+bin has strictly positive certified q derivative, justifying evaluation
+at q=3/50. At a cap crossing the derivative interval contains both the
+uncapped derivative and zero. The functions are locally Lipschitz on
+the checked compact domains, so the a.e. derivative proves monotonicity
+on the whole closed interval. Domain/derivative failures cannot admit
+a cold bin: they use another valid bound or trigger subdivision.
+
+The only inherited all-energy sectors used are
+ s in [1/1250,3/2500], v in [19/20,1], q in [1/25,17/250],
+      Delta>1/50000;
+ s in [3/2500,1/500], v in [49/50,1], q in [1/25,17/250],
+      Delta>1/100000.
+They contain the WHOLE new q slab. Sector B requires q>=8/125 and is
+excluded. The old sector certificates themselves are not rerun.
+
+All accepted energy bins have exact adjacency from 2+g to 4; all v
+partitions have exact adjacency from 0 to 1 and width 1; the s forest
+has exact adjacency from 0 to 23/1000, with its binary-tree node count.
+Exact method areas sum to 23/1000. These checks supplement the interval
+inequalities; area equality alone is not a coverage argument. All used
+floors strictly exceed 11/100000000>1/10000000.
+
+For E>1/3 and s<=23/1000, inherited nonnegative remainders and K<=h(s)
+give Delta>theta/3-alpha h(s). The exact log brackets verify
+ theta/3-AU*(23/1000)[1+U(1000/23)]>11/100000000.
+For s>=23/1000, inherited Theorem 45.2 (4071-cell result, not rerun)
+applies since root odds are 2,16 and q<=1/5, giving
+ Delta>gamma*256/1000=72/512125>11/100000000.
+At s=0 positivity forces support in warm tensor supp(sigma), so u=K=0;
+the raw first strip includes this endpoint without dividing by s.
+At s>0,u=0, (F) is nondecreasing in E, and the energy-ratio division is
+unnecessary. The refined branches are used only with positive u and
+checked domains. These cases exhaust all complex PSD ranks, including
+singular states and repeated spectral values, at arbitrary warm budget.
+
+7. Uniform exact improvement witness.
+
+On the entire closed rectangle
+ s in [14999/10000000,15001/10000000],
+ v in [8999/10000,9001/10000],
+with the single comparison cap K0=21/10, the exact outward replay proves
+ original scalar gain expression <17/500=.034,
+ residual-only scalar gain expression >21/500=.042,
+ orthogonal-crossing scalar gain expression >11/200=.055.
+It also proves new minus original >21/1000=.021 throughout the rectangle.
+The full interval endpoints and intermediate cap records are in the
+new_relative_gain_audit receipt field. The implemented whole-tile rounded
+gain is 55047/1000000>11/200, proving for every physical state in that
+rectangle and every warm budget
+ E >= (411/200)u.
+These are comparisons of sufficient expressions for the SAME physical
+norm and energy. No negative physical state, state attainment of any
+bin, or equality of a sufficient floor and the true deficit is claimed.
+
+8. Arithmetic, source attribution, and limits.
+
+The exact interval denominator for the cold and new gain calculations
+is 10^24. Products, reciprocals, min and max enclose whole intervals.
+Square/cube roots use integer comparisons. Logarithms use range-reduced
+positive arctanh series of 24 terms with explicit tails; inherited
+warm/recovery Fractions use 16-term log bounds and checked 10^-12 roots.
+Products by alpha choose brackets according to the sign. No floating
+point number participates in a mathematical admission decision.
+Elapsed time and memory are observational only. The hard per-process
+CPU limit is 240 seconds; structural budgets bound tested s/v cells
+at 12000/250000, and s/v/energy bisection depths at 26/11/11.
+An exhausted budget aborts rather than emitting PASS.
+
+The replay reads only itself. Source-read and antecedent hash records
+are embedded provenance from the actual read-only checks, not runtime
+reopening of those sources. The old sector certificates, large-s result,
+one-qubit inequality, entropy/recovery theorems and Wu normalization
+remain explicitly inherited inputs. This is an analytic matrix proof
+plus exact rational continuum certificate, conditional on those inputs.
+It is neither Lean/kernel verification nor official acceptance. The new
+continuation has no separate independent reviewer; the earlier PASS is
+only the antecedent's supplied independent audit.
+
+The original source attribution remains Jinsong Wu, Sharp Logarithmic
+Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups,
+arXiv:2610.33686v1, equations (3.54)--(3.55). The cubic exponent is 3,
+cap beta=12 log 2, and Gibbs odds are 8 and 4096. For nonzero PSD X,
+Y=D^(1/6) X D^(1/6), T=Tr Y^3>0, rho=Y^3/T, the inherited normalization
+identifies the original homogeneous deficit exactly with T Delta(rho).
+Thus a certified full-fiber margin gives the corresponding margin times
+T at these powered-density occupations. This does not prove arbitrary
+finite signed-spin LSI or the whole hypercontractivity conjecture. The
+known Gibbs equality at q=1/4097 is outside the certified slab.
+
+9. Final mathematical verdict, exact execution and cleanup.
+
+VERDICT: PROVED, relative to the explicitly inherited physical theorems.
+For EVERY complex trace-one PSD physical signed two-mode CAR density,
+
+  3/50 <= q <= 629/10000  =>  Delta(rho)>1/10000000.
+
+Combined with the supplied antecedent and its preceding results, the
+same margin holds on the closed interval [3/50,271/4000]. The lower
+endpoint decreases from 629/10000 by 29/10000=.0029. The new slab is a
+continuum result with arbitrary warm energy, all phases, multiplicities
+and ranks 1--4. It is not a numerical sample claim.
+
+Final exact command (one process):
+ python3.12 -B -u replay.py --progress > receipt.json.tmp 2> replay-progress.txt
+The final process exited 0 and receipt status is PASS, under Python 3.12.13.
+After checking the source SHA and all result fields, receipt.json.tmp was
+renamed to receipt.json. The optional --progress affects only stderr;
+ python3.12 -B replay.py > receipt.json
+reproduces the same mathematical receipt fields. CPU and memory fields
+may differ; no such field enters a mathematical admission decision.
+
+Final counts:
+ accepted/tested s strips: 2200/4393, maximum s depth 14;
+ accepted/tested v tiles: 27772/35744, maximum v depth 5;
+ discarded tentative partial v covers: 0;
+ accepted finite energy bins: 35300, signed cold/recovery bins: 16753;
+ maximum energy depth: 11.
+By method: tilted_dual 504, variable_warm 11483, joint_energy 13865,
+ cold_original_1 1024, cold_original_2 896.
+Exact sv method areas, in the same order:
+ 342501/16384000, 13867169/8192000000, 3003419/8192000000,
+ 1/50000, 1/62500.
+They sum to 23/1000. The whole-slab sqv volume is 667/10000000.
+
+The least accepted exact tile lower bound (NOT the physical infimum) is
+ 111672020318141217/10^24 >11/100000000>1/10000000,
+on s in [571/640000,1143/1280000], v in [7/10,4/5], using joint_energy
+with gain 22653/500000 and 82 energy bins. The least used refined cold
+q-derivative lower enclosure is
+ 5111134231102457320529/10^24>0.
+The certified gain range on tiles that record an energy gain is
+ [0,63501/500000]. No gain is imposed on tiles where it is unneeded.
+
+The accepted partition SHA-256 is
+ 192eaf99b48694be8b4a06401bc6217281bd3011a98ae7d94f2a61ce29ee3fc3.
+The final standalone replay SHA-256 is
+ e7a2f43e4db2174578aaaf00f9e4577a330d1e45bee910fb6cce3e7bc83f2685.
+Observed final elapsed time was 155.12396912497934 seconds; peak resident
+set size was 49987584 bytes on Darwin. The hard CPU limit was 240 seconds.
+No claim of an independent audit of this continuation is made.
+
+The supplied independent antecedent receipt was compared directly with
+its original: every non-observational field agrees. Direct AST comparison
+with the actual antecedent additionally checked 21 unchanged functions,
+including coupled_thermal_residual, cold_formula, energy_cover and all
+fourteen pinned primitives; this is stronger than self-hash checks alone.
+Antecedent proof/replay/receipt/audit hashes were checked before work and
+after final execution and are unchanged. Source checks and mathematical
+counts were checked without rerunning the complete final cover a second
+time. An earlier residual-only candidate also passed the same whole slab;
+its redundant receipt/progress were removed after the stronger final PASS.
+
+Cleanup: only proof.txt, replay.py and receipt.json are retained as new
+mathematical deliverables in this dedicated persistent directory. Trial
+receipts and progress files were removed after verification. The supplied
+brief.txt and flight.json are untouched. No worktree, download, build
+cache, bytecode cache, Lean process, Git write, network operation, publish
+action or external service mutation was created. The runner envelope and
+completion sentinel are separately written only at their explicitly
+requested attempt paths, using temporary files and atomic renames.
+```
+<!-- END EXACT PROOF 71 -->
+

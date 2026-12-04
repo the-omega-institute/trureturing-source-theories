@@ -1,0 +1,46 @@
+**Lemma 71.2 (orthogonal crossing).** For an orthogonal projection $W$, let $\mathcal O_W X=WX(I-W)+(I-W)XW$. If $\|P-Q\|_{\rm op}\le\epsilon<1/2$, then every complex matrix $X$ satisfies
+
+$$
+\|\mathcal O_P X\|_{\rm HS}\ge
+\sqrt{1-4\epsilon^2}\,\|\mathcal O_Q X\|_{\rm HS}
+-2\epsilon\,\|(I-\mathcal O_Q)X\|_{\rm HS}.
+$$
+
+Proof. The reflection formula $\mathcal O_WX=[X-(2W-I)X(2W-I)]/2$ gives $\|\mathcal O_P-\mathcal O_Q\|\le2\epsilon$. These are orthogonal projections on the complex Hilbert–Schmidt space. For $X_1=\mathcal O_QX$, orthogonality yields $\|\mathcal O_PX_1\|^2\ge(1-4\epsilon^2)\|X_1\|^2$; for $X_0=(I-\mathcal O_Q)X$, $\|\mathcal O_PX_0\|\le2\epsilon\|X_0\|$. The reverse triangle inequality proves the claim.
+
+Take $Q$ to project on the dominant cold coordinate and $P$ on the two largest eigenvalues of $S$. With
+
+$$
+\beta=T/3-\sqrt w>\sqrt\eta,\qquad
+\epsilon=\min\left\{\frac{\sqrt u}{\beta-\sqrt\eta},\frac{\sqrt s}{\beta}\right\},\qquad
+D_w=\sqrt8\,SJ_w-J_wS,
+$$
+
+the inherited Sylvester/min–max argument supplies $\|P-Q\|_{\rm op}\le\epsilon$. Only a positive high/low gap is inverted. For Hermitian $H=\begin{pmatrix}a&z\\\bar z&b\end{pmatrix}$,
+
+$$
+\|\sqrt8\,He-eH\|^2=9|z|^2+(\sqrt8a-b)^2.
+$$
+
+Its upper bound is $9\|H\|^2$ in general and $8\|H\|^2$ for PSD $H$. Apply the latter to $A$, the former to $F$, and use $\sqrt8Le-eL=0$. The exact directed off-block identity then gives
+
+$$
+\begin{aligned}
+\|(I-\mathcal O_Q)D_w\|^2&\le8\eta+9w,\\
+\|\mathcal O_QD_w\|^2&=9u+9(|C_{00}|^2+|C_{11}|^2)-18|c|^2
+\ge(9-18\delta^2)u.
+\end{aligned}
+$$
+
+Thus $\|\mathcal O_PD_w\|\ge\omega\sqrt u$, for any positive certified lower bound on the maximum of
+
+$$
+\begin{aligned}
+\omega_{\rm orth}&=\sqrt{1-4\epsilon^2}\sqrt{9-18\delta^2}
+-2\epsilon\sqrt{(8\eta+9w)/u},\\
+\omega_{\rm total}&=\sqrt{9-18\delta^2}-2\epsilon\sqrt{9K_0/2}.
+\end{aligned}
+$$
+
+Every domain and radical is checked on the whole tile. A failed domain contributes no new gain.
+
