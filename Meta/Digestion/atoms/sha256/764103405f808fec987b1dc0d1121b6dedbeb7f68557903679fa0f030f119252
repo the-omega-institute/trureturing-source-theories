@@ -1,0 +1,18 @@
+**Lemma 46.2 (Nonevenness for $n\ne6$).** With $c=-F_L'(1)\ne0$, on $s=iu$, $|u|\to\infty$,
+
+$$
+I_j(s)=\frac c{(2s)^2}+\frac{(n-6-2j)c}{(2s)^3}+O(|s|^{-4}),\qquad
+\mathcal A_L(s)=\frac c{(2s)^2}+\frac{(n-6)c}{(2s)^3}+O(|s|^{-4}).
+\tag{46.3}
+$$
+
+*Proof.* Put $\rho=e^{-x}$. The endpoint factor multiplying $e^{-2sx}$ is $H_j(x,s)=e^{-(2+j)x}F_L(e^{-x})$ times the two normalized radial factors. It has $H_j(0,s)=0$, $\partial_xH_j(0,s)=c$, and $\partial_x^2H_j(0,s)=(n-6-2j)c+O(|s|^{-1})$. The radial ODE gives $F_L''(1)=(n-1)c$, since its angular and spectral terms multiply $F_L(1)=0$.
+
+For completeness the fourth-derivative remainder is uniform. The $k$th $x$ derivative of the $a$th nonconstant shifted radial-series term, $0\le k\le4$, is bounded by
+
+$$
+\frac{(2a)^k(|v|/4)^a}{a!|u|^a}e^{-2ax},\qquad a\ge1,
+$$
+
+because $|iu+j+b|\ge|u|$ for integer $b$. Its sum is $O(|u|^{-1})$ uniformly; dividing by the boundary series preserves these bounds. The first four derivatives of $e^{-(2+j)x}F_L(e^{-x})$ are integrable, since $2+j+L\ge2$. Product differentiation thus bounds $\|\partial_x^4H_j\|_1$ uniformly, with lower derivatives vanishing at infinity. Four integrations by parts give the first formula, including its $O(|s|^{-4})$ remainder. The exact identity $\sum c_j=1$ and $\sum jc_j=O(1/|s|)$ give the second formula. Its odd coefficient is nonzero for $n\ne6$, so $\mathcal A_L$ is not even. The supported sampling argument in §47 therefore forces $h=0$ whenever $B_1h=0$ in these dimensions.
+

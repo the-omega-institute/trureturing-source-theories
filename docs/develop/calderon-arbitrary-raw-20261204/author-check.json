@@ -1,0 +1,506 @@
+{
+  "role": "publication author; not an independent reviewer",
+  "precision_digits": 50,
+  "symbolic": [
+    {
+      "n": 3,
+      "L": 0,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 3,
+      "L": 1,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 3,
+      "L": 2,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 3,
+      "L": 3,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 3,
+      "L": 4,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 3,
+      "L": 5,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 4,
+      "L": 0,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 4,
+      "L": 1,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 4,
+      "L": 2,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 4,
+      "L": 3,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 4,
+      "L": 4,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 4,
+      "L": 5,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 5,
+      "L": 0,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 5,
+      "L": 1,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 5,
+      "L": 2,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 5,
+      "L": 3,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 5,
+      "L": 4,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 5,
+      "L": 5,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 6,
+      "L": 0,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": true
+    },
+    {
+      "n": 6,
+      "L": 1,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": true
+    },
+    {
+      "n": 6,
+      "L": 2,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": true
+    },
+    {
+      "n": 6,
+      "L": 3,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": true
+    },
+    {
+      "n": 6,
+      "L": 4,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": true
+    },
+    {
+      "n": 6,
+      "L": 5,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": true
+    },
+    {
+      "n": 7,
+      "L": 0,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 7,
+      "L": 1,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 7,
+      "L": 2,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 7,
+      "L": 3,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 7,
+      "L": 4,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 7,
+      "L": 5,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 9,
+      "L": 0,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 9,
+      "L": 1,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 9,
+      "L": 2,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 9,
+      "L": 3,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 9,
+      "L": 4,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    },
+    {
+      "n": 9,
+      "L": 5,
+      "coefficient_sum": true,
+      "reflected_coefficients": true,
+      "positive_symmetric_limits": true,
+      "exact_selectors": false
+    }
+  ],
+  "reflection": [
+    {
+      "L": 0,
+      "j": 0,
+      "incoming_order": 2,
+      "outgoing_order": 2,
+      "radial_index": 1,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "0.000848636232618630777668331",
+      "nonzero_bessel_defect": "-7.5597510973533058108677",
+      "relative_defect_identity_error": "2.8284156e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 0,
+      "j": 0,
+      "incoming_order": 2,
+      "outgoing_order": 2,
+      "radial_index": 1,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "0.0025196830544714904348339",
+      "nonzero_bessel_defect": "-7.5597510973533058108677",
+      "relative_defect_identity_error": "2.8284156e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 0,
+      "j": 0,
+      "incoming_order": 2,
+      "outgoing_order": 2,
+      "radial_index": 2,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "0.0000729261674056307439722756",
+      "nonzero_bessel_defect": "15.5080769156131969688665",
+      "relative_defect_identity_error": "9.651411e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 0,
+      "j": 0,
+      "incoming_order": 2,
+      "outgoing_order": 2,
+      "radial_index": 2,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "0.000236058284570091492126847",
+      "nonzero_bessel_defect": "15.5080769156131969688665",
+      "relative_defect_identity_error": "9.651411e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 1,
+      "j": 1,
+      "incoming_order": 2,
+      "outgoing_order": 3,
+      "radial_index": 1,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "0.0000281995819408353617603868",
+      "nonzero_bessel_defect": "34.1184260353671670454986",
+      "relative_defect_identity_error": "2.5068117e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 1,
+      "j": 1,
+      "incoming_order": 2,
+      "outgoing_order": 3,
+      "radial_index": 1,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "0.0000758907083312767781739756",
+      "nonzero_bessel_defect": "34.1184260353671670454986",
+      "relative_defect_identity_error": "2.5068117e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 1,
+      "j": 1,
+      "incoming_order": 2,
+      "outgoing_order": 3,
+      "radial_index": 2,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "0.00000146083099593274729375163",
+      "nonzero_bessel_defect": "-95.5003574884593198775749",
+      "relative_defect_identity_error": "5.3734964e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 1,
+      "j": 1,
+      "incoming_order": 2,
+      "outgoing_order": 3,
+      "radial_index": 2,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "0.00000450133557006838131751445",
+      "nonzero_bessel_defect": "-95.5003574884593198775749",
+      "relative_defect_identity_error": "5.3734964e-51",
+      "removable_taylor_index": 1,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 2,
+      "j": 0,
+      "incoming_order": 4,
+      "outgoing_order": 4,
+      "radial_index": 1,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "0.000000343006854008800990956462",
+      "nonzero_bessel_defect": "-203.529442514855370192081",
+      "relative_defect_identity_error": "1.6809061e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 2,
+      "j": 0,
+      "incoming_order": 4,
+      "outgoing_order": 4,
+      "radial_index": 1,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "0.000000547359028606352133281363",
+      "nonzero_bessel_defect": "-203.529442514855370192081",
+      "relative_defect_identity_error": "1.6809061e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 2,
+      "j": 0,
+      "incoming_order": 4,
+      "outgoing_order": 4,
+      "radial_index": 2,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "1.02887646535408235769147e-8",
+      "nonzero_bessel_defect": "730.254720840508236069823",
+      "relative_defect_identity_error": "1.8739427e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 2,
+      "j": 0,
+      "incoming_order": 4,
+      "outgoing_order": 4,
+      "radial_index": 2,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "1.64465006344242627363706e-8",
+      "nonzero_bessel_defect": "730.254720840508236069823",
+      "relative_defect_identity_error": "1.8739427e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 3,
+      "j": 1,
+      "incoming_order": 4,
+      "outgoing_order": 5,
+      "radial_index": 1,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "5.06257869028989681375977e-9",
+      "nonzero_bessel_defect": "1507.43009374372482457924",
+      "relative_defect_identity_error": "7.2624557e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 3,
+      "j": 1,
+      "incoming_order": 4,
+      "outgoing_order": 5,
+      "radial_index": 1,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "7.85365655915900485437379e-9",
+      "nonzero_bessel_defect": "1507.43009374372482457924",
+      "relative_defect_identity_error": "7.2624557e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 3,
+      "j": 1,
+      "incoming_order": 4,
+      "outgoing_order": 5,
+      "radial_index": 2,
+      "kappa": "10.5498465708653563",
+      "positive_numerator": "1.05321587862511163529786e-10",
+      "nonzero_bessel_defect": "-6662.37816047923838058855",
+      "relative_defect_identity_error": "4.929611e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    },
+    {
+      "L": 3,
+      "j": 1,
+      "incoming_order": 4,
+      "outgoing_order": 5,
+      "radial_index": 2,
+      "kappa": "-10.5498465708653563",
+      "positive_numerator": "1.67241864254823096985447e-10",
+      "nonzero_bessel_defect": "-6662.37816047923838058855",
+      "relative_defect_identity_error": "4.929611e-51",
+      "removable_taylor_index": 2,
+      "reflected_radial_power_equal": true
+    }
+  ],
+  "limitations": "Finite checks only. The manuscript supplies the general proofs, physical trace estimates, distribution bounds and statistical argument.",
+  "script_sha256": "1ed4529e52df1ffa713a8ba72f2101aa132112a0be3f426e1ca737fd5dc8b73b"
+}

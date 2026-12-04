@@ -1,0 +1,14 @@
+**Theorem 44.1 (Sharp raw risk at every fixed isolated resonance).** For every fixed $r,M,\sigma>0$, the original squared physical $L^2$ minimax risk satisfies, for sufficiently large $m$,
+
+$$
+cM^2m^{-2r/(n-1)}\le
+\inf_{\mathcal S,\widehat h}\sup_{h\in\mathcal H_r(M)}
+\mathbb E_h\|\widehat h-h\|_{L^2(\Sigma,dS)}^2
+\le CM^2m^{-2r/(n-1)}.
+\tag{44.1}
+$$
+
+The upper uses deterministic products and one permissible frequency $\mu_m\ne\Lambda$ for all readings at sample size $m$, chosen before outcomes or private seed. It also proves the same order for the experiment restricted to one such common frequency. Arbitrarily small nonzero frequency gaps are allowed; an explicit required-gap estimate and finite-amplitude nonlinear inference remain open.
+
+*Proof.* The next sections prove injectivity of a single mixed simple-residue channel, physical realization with one orthogonal probe factor, and the simultaneous risk estimate. The lower is the pinned ground publication's adaptive spherical-prior lemma applied to these original raw readings; its application is specified in §49.
+

@@ -1,0 +1,24 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "The proof closes arbitrary eigenspace multiplicities and dimension-six higher eigenspaces in the original unrestricted raw Gaussian product-query model.",
+    "iteration_answer": "Yes, without weakening the original cap, real L2 products, absolute Gaussian noise, pre-seed parameter class, or nonzero admissible lambda_0.",
+    "rate": "For each fixed n>=3 and fixed isolated Lambda: R_m is comparable to M^2 m^(-2r/(n-1)).",
+    "verified": [
+      "Physical resolvent/normal-trace identity, bounded Laurent remainder, and actual cap-space adjoint.",
+      "Mixed-angular skew correction and exact late spherical multiplier with physical normalization.",
+      "Non-evenness for n!=6 and polynomial branch separation with supported distributions for n=6.",
+      "Negative-order numerator removability and nonzero Bessel reflection defect at every radial index.",
+      "Exact cancellation of the double pole with two physical frequencies and O(sigma^2 t^2) noise variance.",
+      "At most 4 dim(U_Lambda) normalized queries per fitted coefficient and matching measurable pre-seed adaptive lower."
+    ],
+    "blocking_findings": [],
+    "scope_limits": [
+      "Constants depend on the fixed resonance and physical model; no uniformity over all eigenvalues is asserted.",
+      "The upper uses unrestricted arbitrarily small frequency gaps; it gives no explicit required-gap bound."
+    ],
+    "independence": "Only the three candidate files and three expressly permitted prepared proofs were read; no worker results or oracle were consulted.",
+    "constraints": "Private audit only; no source/repository/Git/worktree/Lean/external-service changes. Only runner artifacts were authored."
+  },
+  "log_ref": "/Users/macstudio/.sshx/6b12d55a7c2575f06d74b219/attempt-1/proof-audit.txt"
+}

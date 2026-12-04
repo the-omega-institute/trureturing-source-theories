@@ -1,0 +1,98 @@
+{
+  "delivery": "calderon-arbitrary-raw-20261204",
+  "files": [
+    {
+      "file": "higher-resonance-proof.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/higher-raw/proof.txt",
+      "sha256": "82456b2a06c98c4aea98e66d8689843e15a4b7cf172f2a8ad4d31fdeb239098e",
+      "bytes": 8334
+    },
+    {
+      "file": "dimension-six.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/higher-raw/dimension-six.txt",
+      "sha256": "75ebc3de9e75be731d54a5f09a1da10a914456785dfead7b10d147a7ee779ca4",
+      "bytes": 6810
+    },
+    {
+      "file": "resolvent-bridge.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/higher-raw/resolvent-bridge.txt",
+      "sha256": "f557923441fca0e85dd477bc8ddf127b91ecfbefa44ec067a89f1e2b2c2bbac7",
+      "bytes": 1893
+    },
+    {
+      "file": "one-sided-residue-probes.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/one-sided-residue-probes.txt",
+      "sha256": "19837fcc66abc604e744232cd647c5dcb4c864b76e4d844dab25fb63f24be04e",
+      "bytes": 3450
+    },
+    {
+      "file": "audit-repairs.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/general-raw-audit-repairs.txt",
+      "sha256": "d5a585661f402e9e58429f9bb15b6abbad1e567f7b70eef9167b507a3236e14b",
+      "bytes": 10884
+    },
+    {
+      "file": "pro-analysis.txt",
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/resonance-filter/general-raw-oracle-audit.txt",
+      "sha256": "8a8ddd8a426f1391d3864113d0391b052af17bef6484f30a375f9761ee479d80",
+      "bytes": 17609
+    },
+    {
+      "file": "independent-result.json",
+      "original_path": "/Users/macstudio/.sshx/6b12d55a7c2575f06d74b219/attempt-1/result.json",
+      "sha256": "f04fe6f48c3b1ec11de9e1ea1e3a5fea263b269ef063d504b34abd7baed1054d",
+      "bytes": 1849
+    },
+    {
+      "file": "independent-audit.txt",
+      "original_path": "/Users/macstudio/.sshx/6b12d55a7c2575f06d74b219/attempt-1/proof-audit.txt",
+      "sha256": "b4b26c7db00344c47ad9640b1ea36ecb58df26302c9164524ace125f320a3af6",
+      "bytes": 12598
+    },
+    {
+      "file": "independent-calculations.json",
+      "sha256": "c43a20c1e9321a350eb82e84c11a2aea8e0cdb65d4e845bb2a427e41d804208c",
+      "bytes": 3602,
+      "extracted_records": 2
+    },
+    {
+      "file": "author-check.py",
+      "original_path": "publication author; authored in private staging",
+      "sha256": "1ed4529e52df1ffa713a8ba72f2101aa132112a0be3f426e1ca737fd5dc8b73b",
+      "bytes": 5379
+    },
+    {
+      "file": "author-check.json",
+      "original_path": "publication author; authored in private staging",
+      "sha256": "59c51c654f1f5f0b719dec2a22437d2151742540bcc41a83bbcb350657eb75ad",
+      "bytes": 13562
+    }
+  ],
+  "review_scope": "Independent Codex approved the two-frequency theorem. Pro endorsed selectors and one-sided algebra conditionally. Author verifies later repair and one-frequency bridges in the append.",
+  "excluded": "Ground manuscript and prior proofs are pinned, not copied; no SSE, requests, launcher logs or unrelated runner artifacts.",
+  "pinned_dependencies": [
+    {
+      "repository": "the-omega-institute/trureturing-source-theories",
+      "commit": "f1d291624c45d1b906ddc90a200492ce63981625",
+      "path": "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+      "claims": [
+        "Lemma 37.1",
+        "Lemma 42.1",
+        "Theorem 42.2"
+      ],
+      "copied": false,
+      "sha256": "88532eb4ff3e834fb3b2e5e4edfac2367f5c9b589394a1405045182b2224567b",
+      "terminal_owner_delivery_verified": true
+    },
+    {
+      "repository": "the-omega-institute/trureturing-source-theories",
+      "commit": "9993323060de3dbe5dee8d78166f345db69366f9",
+      "path": "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+      "claims": [
+        "Lemma 26.1",
+        "Lemma 29.1 and its pinned original Lemma 22.2"
+      ],
+      "copied": false
+    }
+  ]
+}
