@@ -1,0 +1,175 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "terminal": "SSHX",
+    "stage": "review",
+    "summary": "The combined four-file proof closes the true physical fixed nonzero-frequency finite-log-power germ, fixed-chain normal-trace recovery, conditional logarithmic upper, and matching deterministic and Gaussian exponents. No blocking mathematical gap remains in the stated linearized scope.",
+    "iteration_answer": "With the original ball, caps, physical dS, actual Helmholtz factors and exact singleton frequency, the matching conditional and statistical rates follow without an extra analytic, collar, bandlimit or sub-first-eigenvalue assumption on the unknown. The theorem is for the original linearized model; it is not a finite-amplitude nonlinear inverse result.",
+    "closed_scope": {
+      "dimension": "Every fixed integer n>=3.",
+      "parameters": "r_phys=4/(n-2), kappa=r_phys*lambda_0; lambda_1(B_R)>max{lambda_0,-kappa,0}; fixed real mu!=0, mu!=lambda_0, mu outside the Dirichlet spectrum. Either sign and lambda_0=0 are included.",
+      "geometry": "Original B_R, D={R omega:omega_n>3/4}, N={R omega:omega_n<-3/4}, K={R omega:omega_1>=sqrt(3)/2}; no geometric change.",
+      "unknown": "Real smooth interior-cap supported mean-zero h, z=E_kappa h, physical Sobolev radius M of any fixed order r>0. Upper estimates extend to the supported mean-zero L2 closure with the actual Sobolev constraint.",
+      "operator": "T_mu h=gamma K_(mu,E_kappa h)|_(D x N), gamma=4(lambda_0-mu)/(n-2)!=0, Y=L2(D x N,dS dS). Separate physical scalar and flux conventions agree at zero patch scale.",
+      "germ": "K(x,y_s)=s^(3-n) sum_{j=0}^3 G_j(s)(log s)^j, exact on a positive interval, all G_j holomorphic and bounded by C||h||_2 on a common fixed disk, uniformly in the real compact source and unit tangent families.",
+      "normal_trace": "||partial_in z||_(L-infinity(U))<=C||h||_2^(1-theta)||T_mu h||_Y^theta for a fixed theta>0 and U compactly inside D.",
+      "conditional_modulus": "||h||_2<=C_r M[log(e M/delta)]^(-r), delta=||T_mu h||_Y, 0<delta<=M. Differences use their true budget; zero data imply h=0.",
+      "deterministic_minimax": "L2 error has matching order M[log(C M/delta)]^(-r) as delta/M->0; randomized expected squared loss has the squared order.",
+      "gaussian_minimax": "For fixed r,M,sigma>0 and N real individually unit-L2 product readings at exactly mu, minimax squared L2 risk is of order (log N)^(-2r). Upper is deterministic nonadaptive; lower includes arbitrary predictable adaptive strategies and a parameter-independent private seed."
+    },
+    "checks": [
+      {
+        "topic": "Exact radial Volterra representation",
+        "status": "pass",
+        "detail": "Beta transform, entire convolution resolvent, L_R=0, divided difference and exponential tail bounds are valid. Laplace convention is integral exp(-ell*u)f(u)du. A strict ell_0+1 growth margin supplies the common tail majorant and all finite actual spectral modes are retained."
+      },
+      {
+        "topic": "Single-factor true analytic germ",
+        "status": "pass",
+        "detail": "Completed-square denominator and exact w numerator imply c_0 divisible by l. The inner denominator remains >=1 on the full v in [0,1] segment family. Geometric upper/lower sums and resonances prove the uniform d[rho^(-n)A_0+rho^(2-n)A_1+B_1 log rho] identity including normal and angular faces."
+      },
+      {
+        "topic": "Product geometry and all angles",
+        "status": "pass",
+        "detail": "Relative chord factorizations persist arbitrarily near both sources. Three normal factors give the common integrable u^2(1+|log u|)^2 du majorant. The outer root polynomial has all tau roots on the unit circle, and a smaller common tau disk keeps every v ratio within the single-factor domain on the entire closed hemisphere."
+      },
+      {
+        "topic": "Upper/lower normal convergence and split choices",
+        "status": "pass",
+        "detail": "The new lemma supplies |a_ijk|<=Cm R_1^(-i)T_1^(-j). The endpoint sums are controlled by (r_0/R_1)^i(|s|/(r_0 T_1))^j and (M_split|s|/R_1)^i(1/(M_split T_1))^j. Nonzero integer denominators are bounded; p=0 raises log degree to at most three. Uniform angular integration preserves all bounds. M_split and final s_0 can be chosen compatibly and independently of data or class budget."
+      },
+      {
+        "topic": "Original physical D x N continuation",
+        "status": "pass",
+        "detail": "For fixed real x, v_x=R_mu[zP_mu(.,x)] has uniform L1 norm; local analytic estimates for -Delta-mu give observation polydisks. Initial L2-to-sup exponent is 1/n. Fixed compact separated paths and coordinatewise slit/three-circles chains give a fixed positive exponent, with no complex source or altered measurement geometry."
+      },
+      {
+        "topic": "Actual branch continuation and extraction",
+        "status": "pass",
+        "detail": "The exact germ bounds the lifted branches on fixed loops. Four branches on one overlap disk have Vandermonde determinant 12(2*pi*i)^6. Their inversion and a fixed regular-coefficient propagation to zero recover the signed trace: G_0(0)=c_n alpha for n>=4 and G_1(0)=-alpha/(8*pi) for n=3."
+      },
+      {
+        "topic": "Cauchy crossing, negative parameters and all angular degrees",
+        "status": "pass",
+        "detail": "The zero extension has surface source +(partial_nu z)delta_Sigma. A small locally coercive crossing ball and finite three-ball chains give an interior power estimate for -Delta+kappa. The spectral gap proves positive extension radial multipliers comparable to (rho/R)^ell for every degree and both signs of kappa. The physical tail then yields the logarithmic modulus."
+      },
+      {
+        "topic": "Estimator closure and measurability",
+        "status": "pass",
+        "detail": "L2 mean-zero cap density extends the estimate without an H^r boundary density assumption. Rellich compactness and lower semicontinuity give a compact closed estimation class. Injectivity makes its squared-residual minimizer unique, continuous in the report and Borel measurable."
+      },
+      {
+        "topic": "Finite Gaussian upper with exact probes",
+        "status": "pass",
+        "detail": "Stability is reproved for D prime x N prime. Physical polynomial spaces have product dimension p_k=binomial(k+n-1,n-1)^2. Real normalized product probes and floor(N/p_k) replication give variance <=2 sigma^2 p_k^2/N. Exponential bias, k proportional to log N, a fixed-budget Markov split, bounded loss and a zero-estimator small-budget convention prove the upper."
+      },
+      {
+        "topic": "Published exact singleton lower statements",
+        "status": "pass",
+        "detail": "Theory (22.1), Lemma 22.3 and Theorems 22.5-22.6 explicitly permit J={mu}, with the same unknown, physical norms and gamma. The smooth hard sequence is fixed before probes and seed. Scaling to M and the Gaussian conditional entropy chain rule preserve the original adaptive minimax quantifiers."
+      }
+    ],
+    "blocking_findings": [],
+    "nonblocking_clarifications": [
+      {
+        "location": "oracle-full-germ-audit.txt, leading coefficients in dimension three",
+        "detail": "Its claim G_0(0)=0 does not follow from the logarithmic asymptotic. G_0(0) is generally a free finite part. The submitted full-germ-route.txt correctly does not claim or use this vanishing.",
+        "repair": "Do not import that extra condition from the earlier Pro commentary."
+      },
+      {
+        "location": "full-germ-route.txt, logarithmic primitive wording",
+        "detail": "The uniform bounds concern coefficients after extracting explicit log powers, not the full primitives at a moving cutoff.",
+        "repair": "uniform-two-scale-integration.txt already supplies this correction and the complete coefficient majorants."
+      },
+      {
+        "location": "Four-branch extraction and class budget",
+        "detail": "Four branches require three turns plus the initial branch; four turns are harmless surplus. M in the transfer is the fixed Sobolev class radius; the geometric cap stays fixed.",
+        "repair": "Use the precise interpretation and explicit chains recorded in audit.txt."
+      }
+    ],
+    "limitations": [
+      "Mathematical prose verification using the identified standard analytic elliptic, trace, three-ball, compactness and testing inputs; no Lean/kernel certification.",
+      "No unrestricted nonlinear or uniform finite-amplitude statistical conclusion; smooth hard directions have exact-volume tangent realizations with direction-dependent intervals.",
+      "No dimension-two, varying-parameter, resonance-uniform, vanishing-gamma, SNR-uniform or unknown-budget-adaptive claim.",
+      "Canonical supplier bytes were read locally and match the supplied published digests. This audit did not authenticate publication over the network or claim to audit the full external literature."
+    ],
+    "sources": [
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/radial-transmutation.txt",
+        "sha256": "8777d1ca3ff966665ac6c66bcb06e0942bedf64c194cc9a2dbed67ab6d6e1851",
+        "bytes": 4923,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/full-germ-route.txt",
+        "sha256": "52447b57be10131e23be39f98cd05c6ca03cf2ebda2fe2c19e10a59bba168e6a",
+        "bytes": 11861,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/uniform-two-scale-integration.txt",
+        "sha256": "4353a3320dcb90b1a76edc4316ad7cda53c26436e8335d14191e217ed214c55c",
+        "bytes": 3157,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/fixed-frequency-stability-transfer.txt",
+        "sha256": "f77ba78166da3d75031023cd4f3f1332225b00de024be8757ec91df176c2dfda",
+        "bytes": 4266,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/proof.txt",
+        "sha256": "708f96756e26e8ef617088f280a1e8472c62b884014c56b53f6b229da6316f17",
+        "bytes": 26197,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/oracle-full-germ-audit.txt",
+        "sha256": "8e838d47305957c984985e9bcbac42bb27ff52e6db0ff3cb74d0ea7ca246150e",
+        "bytes": 19023,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md",
+        "sha256": "755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4",
+        "bytes": 263852,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+        "sha256": "4ff4efc7c9ef90e1b59fc531df8db98df2b34fc1c388a6d6cb4a39e5980456b3",
+        "bytes": 47723,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/independent/consensus-rnd/sshx/0f9d03dd4a4e1ba3ee26bf5c/attempt-1/result.json",
+        "sha256": "0eaca26e9d9b3d3a7952c0f266f2c83f27fba8ffc3fde7a1ce915aab75a9bea6",
+        "bytes": 6185,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/independent/consensus-rnd/sshx/0f9d03dd4a4e1ba3ee26bf5c/attempt-1/audit.txt",
+        "sha256": "8ca354d4e673a4e12f80bb73c59bc1b7de45f848a844e0701dd6296106ece341",
+        "bytes": 14036,
+        "verification": "Locally read; digest rechecked immediately before terminal publication."
+      }
+    ],
+    "audit": {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/full-proof-review/consensus-rnd/sshx/45452366ed2b31b0ca7aeb7f/attempt-1/audit.txt",
+      "sha256": "cc27f4bbae91563ea7fd510c971dfc8d5d5a7fc77bc9e1782c74216bf36fcc16"
+    },
+    "constraints_and_cleanup": {
+      "no_lean": true,
+      "no_git_operations_or_remote_mutations": true,
+      "no_worktree": true,
+      "no_other_agents": true,
+      "no_heavy_computation": true,
+      "research_writes_only_in_assigned_attempt": true,
+      "runner_logs_unmodified": true,
+      "cleanup": "No worktrees, downloads or disposable test artifacts created. Retained audit.txt, result.json and completion.sentinel are the requested terminal review evidence; atomic temporary files are renamed away."
+    },
+    "completed_at_utc": "2026-12-04T14:25:45.937896+00:00"
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/full-proof-review/consensus-rnd/sshx/45452366ed2b31b0ca7aeb7f/attempt-1/audit.txt"
+}

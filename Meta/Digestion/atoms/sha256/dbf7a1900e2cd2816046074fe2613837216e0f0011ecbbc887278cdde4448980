@@ -1,0 +1,20 @@
+**Theorem 18.1 (Conditional stability at the original fixed frequency).** There are a fixed $U\Subset D$, $C>0$ and $\theta>0$ such that
+
+$$
+\|\partial_{\rm in}z\|_{L^\infty(U)}
+ \le C m^{1-\theta}\|T_\mu h\|_Y^\theta,
+\qquad
+\|\Pi_{\le k}h\|_2\le Ce^{C'k}m^{1-\theta}\|T_\mu h\|_Y^\theta
+\quad(k\ge1).
+\tag{18.3}
+$$
+
+The exponent can be decreased to make both inequalities hold. Consequently, for every fixed $r>0$, $\|h\|_r\le M$ and $0<\delta=\|T_\mu h\|_Y\le M$,
+
+$$
+\|h\|_2\le C_r M[\log(eM/\delta)]^{-r}.
+\tag{18.4}
+$$
+
+Zero data imply $h=0$. The estimates extend to the supported mean-zero $L^2$ closure with the stated Sobolev constraint; differences use their actual budget, at most $2M$. Constants depend on the fixed physical parameters and spectral distance, and on $r$ where indicated. Sections 19–22 prove the new germ and quantitative trace step; §23 applies the pinned downstream lemmas and proves attainment. No extra analyticity, angular cutoff or collar assumption is imposed on $h$.
+

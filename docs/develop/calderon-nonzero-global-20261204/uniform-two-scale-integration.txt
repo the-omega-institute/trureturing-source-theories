@@ -1,0 +1,70 @@
+Uniform normal convergence for the outer two-scale integral
+
+This supplies the coefficientwise step in Part 2 of full-germ-route.txt.
+Let n>=3, nu=3-n and let A_k(r,tau,Omega), k=0,1,2, be holomorphic
+on a common (r,tau) polydisk, uniformly bounded by C m for the finite
+real angular family Omega. Assume measurable dependence on Omega.
+Then the actual real outer integral, for s sufficiently small,
+
+  int_(M s)^(r0) r^(nu-1)
+        sum_(k=0)^2 (log r)^k A_k(r,s/r,Omega) dr,
+
+is exactly s^nu sum_(j=0)^3 H_j(s,Omega)(log s)^j. The coefficient
+functions are holomorphic on a common fixed disk and bounded by C' m,
+uniformly in Omega and in the physical input h.
+
+Proof. Fix closed Cauchy circles |r|=R1 and |tau|=T1 inside the common
+polydisk. The double Taylor coefficients obey
+
+ |a_(i,j,k)(Omega)| <= C m R1^(-i) T1^(-j),  i,j>=0, k=0,1,2.
+
+Choose 0<r0<R1 and M>1/T1, both fixed. Choose the final disk radius
+s0 sufficiently small that
+
+  M s0/R1 < 1/2,    s0/(r0 T1)<1/2,    M s0<r0.
+
+At real 0<s<s0 the point (r,s/r) stays strictly within both Cauchy
+circles through the outer interval. The double Taylor expansion
+converges absolutely uniformly on that interval for each fixed s,
+so termwise integration is valid.
+
+Each term is
+  a_(i,j,k) s^j int_(M s)^(r0) r^(p-1)(log r)^k dr,
+with integer p=nu+i-j. For p nonzero, the primitive is
+
+  r^p sum_(l=0)^k [(-1)^(k-l) k!/(l! p^(k-l+1))] (log r)^l.
+
+Its polynomial coefficients are uniformly bounded for k<=2 and
+integer p nonzero. This bound is on the coefficients after
+extracting r^p, not on the primitive as r approaches zero.
+For p=0 the primitive is (log r)^(k+1)/(k+1), and k+1<=3.
+
+At the upper endpoint r0 all powers of log r0 are fixed. For
+each k and p, the absolute coefficient contribution before
+normalization by s^nu is bounded by a constant times
+  C m r0^nu (r0/R1)^i (|s|/(r0 T1))^j.
+This also covers p=0 because r0^p=1 there. These contributions
+sum normally and define an ordinary holomorphic function of s.
+After extracting s^nu multiply this holomorphic term by
+s^(-nu), which is analytic and bounded because -nu>=0.
+
+At the lower endpoint use s^j (M s)^p = M^p s^(nu+i)
+and expand (log s+log M)^l, where l<=2, or l=k+1<=3 in the
+resonant case. After extracting s^nu, each coefficient of a
+fixed power of log s is bounded by a constant times
+  C m M^nu (M |s|/R1)^i (1/(M T1))^j.
+Again this includes the resonances because M^p=1 when
+p=0, and j=nu+i there. Both geometric ratios are strictly
+below one on the chosen disk. Thus all separated coefficients
+converge normally and are bounded uniformly by C' m. This proves
+the representation and the common domain.
+
+The displayed coefficient majorants do not depend on Omega.
+Integrating them over the physical hemisphere with its finite
+surface measure preserves the common disk and the uniform bounds
+and gives the corresponding log-power identity for the full
+outer moment. There is no exchange of an uncontrolled holomorphic
+limit with a moving lower cutoff. The cutoff M s was evaluated
+exactly on the positive real interval, and the holomorphic
+coefficient functions are then fixed by these normally convergent
+endpoint series.

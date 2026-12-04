@@ -1,0 +1,11 @@
+## 23. Conditional modulus, closed estimator, and matching minimax rates
+
+*Completion of Theorem 18.1.* Apply the pinned §6 crossing and Lemma 9.3 to this actual normal trace. Their equation is $-\Delta+\kappa$, independent of $\mu$. The zero extension has surface source $+(\partial_\nu z)\delta_\Sigma$; a sufficiently small locally coercive crossing ball works for either sign of $\kappa$. The fixed three-ball chains and the all-degree extension multipliers $c(a/R)^\ell\le q_\ell(a)\le C(a/R)^\ell$ therefore apply with precisely the same hypotheses. They give the second inequality of (18.3). No new Cauchy lemma is assumed. Combining it with the original exact tail
+
+$$
+\|\Pi_{>k}h\|_2\le
+ [1+(k+1)(k+n-1)/R^2]^{-r/2}\|h\|_r
+$$
+
+and taking $k\ge1$ a small fixed multiple of $\log(eM/\delta)$ proves (18.4), using $m\le M$. For $\delta=0$ let $k\to\infty$. Smooth interior approximations and subtraction of the mean times one fixed unit-integral cap bump give density in the supported mean-zero $L^2$ space. The actual separated row-kernel bound of pinned Lemma 22.2 makes $T_\mu$ bounded there, so the trace and interior estimates extend. This uses $L^2$ density only, without asserting false critical-exponent $H^r$ density.
+

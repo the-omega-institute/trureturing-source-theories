@@ -1,0 +1,40 @@
+**Lemma 19.1 (Volterra identity with all spectral modes retained).** Put $c=n/2$ and
+
+$$
+W_\ell(a)=\sum_{j\ge0}\frac{(-\mu a^2/4)^j}{j!(\ell+c)_j},\qquad
+k_a(u)=e^{-cu}\sum_{j\ge1}
+ \frac{(-\mu a^2/4)^j(1-e^{-u})^{j-1}}{j!(j-1)!}.
+$$
+
+There is an entire coefficient $B_a(u)$ in $(a^2,u)$ with a fixed real-$u$ exponential bound such that, for a sufficiently large fixed $\ell_0$,
+
+$$
+\begin{aligned}
+P_\mu(a\omega,x)={}&P_0(a\omega,x)
+ +\sum_{\ell\le\ell_0}(a/R)^\ell
+  \left[\frac{W_\ell(a)}{W_\ell(R)}-1\right]\Pi_\ell(\omega,x)\\
+&+(R^2-a^2)\int_0^\infty B_a(u)
+ P_{0,>\ell_0}(e^{-u}a\omega,x)\,du.
+\end{aligned}
+\tag{19.1}
+$$
+
+Projection kernels use physical $dS$, and $P_{0,>\ell_0}$ removes exactly the displayed low degrees from the harmonic kernel.
+
+*Proof.* Nonresonance makes every $W_\ell(R)$ nonzero. With $\mathcal L_\ell f=\int_0^\infty e^{-\ell u}f(u)\,du$, the beta integral gives
+
+$$
+\int_0^\infty e^{-(\ell+c)u}(1-e^{-u})^{j-1}\,du
+ =\frac{(j-1)!}{(\ell+c)_j},\qquad W_\ell(a)=1+\mathcal L_\ell k_a.
+$$
+
+On real $u\ge0$ and a fixed complex $a$ compact, $|k_a(u)|\le C_0e^{-cu}$. Set $D=\sum_{p\ge1}(-1)^p k_R^{*p}$, with convolution along straight complex segments. The simplex bound $C_T^p|u|^{p-1}/(p-1)!$ on each complex disk proves normal convergence and entirety. On the real ray it gives $|D(u)|\le C_0e^{(C_0-c)u}$. For all sufficiently high $\ell$, absolute Laplace convergence and a scalar geometric series give $1+\mathcal L_\ell D=1/W_\ell(R)$.
+
+The entire convolution identity $k_R+D+k_R*D=0$ implies
+
+$$
+k_a+D+k_a*D=(k_a-k_R)+(k_a-k_R)*D=(R^2-a^2)B_a.
+$$
+
+The difference quotient is entire in $a^2$ and bounded by $Ce^{-cu}$ on the real ray. Convolution therefore gives a fixed exponential bound for $B_a$, uniformly on that complex compact. Choose $\ell_0+1$ strictly larger than its growth exponent and large enough for the Laplace identities. Modewise inversion now gives (19.1). Absolute summation with polynomial spherical multiplicities justifies its integral at every interior point. The removed low modes give an integrable common tail majorant. This proves the identity without positivity of the Helmholtz kernel or a smallness condition on $\mu$.
+

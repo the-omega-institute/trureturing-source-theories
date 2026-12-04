@@ -1,0 +1,24 @@
+## 18. Fixed nonzero frequency: global cap stability
+
+This append proves the global upper and matching minimax exponents at the original fixed nonzero measurement frequency. The physical model and signed local coefficient are supplied by [§§11–15 at revision `48087d1`](https://github.com/the-omega-institute/trureturing-source-theories/blob/48087d1ca9afb4375be44669ed1428b468c06d9d/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#11-nonzero-measurement-frequency-the-signed-physical-diagonal). The Cauchy crossing and all-degree recovery are reused from [§§6–7 and Lemma 9.3 of that revision](https://github.com/the-omega-institute/trureturing-source-theories/blob/48087d1ca9afb4375be44669ed1428b468c06d9d/docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md#6-a-fixed-cauchy-crossing-and-interior-propagation). The original norm, experiment and singleton lower bounds are [§22 at revision `e313dc0`](https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md#22-quantitative-logarithmic-obstruction-and-adaptive-gaussian-risk-for-cap-controls). These immutable suppliers fix the meaning of all earlier equation and theorem references below.
+
+Retain exactly (11.1)–(11.3): $n\ge3$, the physical ball, caps $D,N,K$, measure $dS$, real $\lambda_0$, $r_{\rm phys}=4/(n-2)$, $\kappa=r_{\rm phys}\lambda_0$, and $\lambda_1(B)>\max\{\lambda_0,-\kappa,0\}$. Fix real $\mu\ne0,\lambda_0$ outside the Dirichlet spectrum, including nonresonant frequencies above $\lambda_1$. Write
+
+$$
+z=E_\kappa h,\quad m=\|h\|_2,\quad
+T_\mu h=\gamma K_{\mu,z}|_{D\times N},\quad
+\gamma=\frac{4(\lambda_0-\mu)}{n-2}\ne0,\quad
+Y=L^2(D\times N,dS_xdS_y).
+\tag{18.1}
+$$
+
+The truth is real $h\in C_c^\infty(K^\circ)$ with $\int_\Sigma h\,dS=0$. For a fixed Sobolev order $r>0$, use the original physical norm
+
+$$
+\|h\|_r^2=R^{n-1}\sum_{\ell,\beta}
+ [1+\ell(\ell+n-2)/R^2]^r|h_{\ell,\beta}|^2.
+\tag{18.2}
+$$
+
+Here $r$ is the regularity order, and $M>0$ below is the norm budget; neither changes the physical geometry.
+

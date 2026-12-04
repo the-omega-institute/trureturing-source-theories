@@ -1,0 +1,99 @@
+An exact radial Volterra representation of the ball Helmholtz Poisson kernel
+
+Use the same ball B_R^n, real nonresonant measurement frequency mu and
+physical Poisson kernel P_mu as proof.txt. For fixed n,R,mu, the true
+kernel has an exact representation as harmonic Poisson kernels at
+radially contracted interior points, plus finitely many explicit
+angular modes. The representation keeps the spectral effects of a
+possibly supercritical but nonresonant mu. It is an input towards the
+complex diagonal germ, not that germ.
+
+Let c=n/2. In degree ell the regular radial multiplier is
+ (r/R)^ell W_ell(r)/W_ell(R),
+ W_ell(r)=sum_(j>=0) (-mu r^2/4)^j/[j! (ell+c)_j].
+The power series solves the radial differential equation. Its value
+at R is nonzero for each ell by Dirichlet nonresonance.
+
+The elementary beta integral gives for ell+c>0
+ 1/(ell+c)_j = int_0^infty
+ e^(-(ell+c)u)(1-e^(-u))^(j-1) du/(j-1)!     (j>=1).
+Hence W_ell(r)=1+Laplace_ell K_r, where
+ K_r(u)=e^(-cu) sum_(j>=1)
+   (-mu r^2/4)^j (1-e^(-u))^(j-1)/[j!(j-1)!].
+This scale kernel is entire in r and u, with normal convergence
+on each complex compact. On real u>=0 and r in a fixed complex
+bounded set, |K_r(u)|<=M e^(-cu) for a fixed M.
+
+For additive convolution in u put
+ D_R=sum_(m>=1)(-1)^m K_R^(star m).
+Use integration along straight segments for complex u. The m-fold
+convolution is bounded by M_compact^m |u|^(m-1)/(m-1)! on a
+closed complex disk. This follows by iterating integrals over the
+simplex of nonnegative subdivisions of u. Therefore D_R is entire
+with normal convergence, and for real u>=0
+ |D_R(u)|<=M e^((M-c)u).
+For ell large enough that ell+c>M, each Laplace transform is
+absolutely convergent and Laplace converts convolution to ordinary
+multiplication. Since |Laplace_ell K_R|<=M/(ell+c)<1,
+ 1+Laplace_ell D_R = 1/(1+Laplace_ell K_R).
+No positivity of the Helmholtz resolvent is used.
+
+Set L_r=K_r+D_R+K_r star D_R. The exact ratio is
+ W_ell(r)/W_ell(R)=1+Laplace_ell L_r
+for all the large degrees. The convolution Neumann identity gives
+L_R=0 identically. The kernel is even entire in r, so
+ L_r(u)=(R^2-r^2) B_r(u)
+with B_r analytic near r in the physical compact interval and u
+complex. Its uniform real-u exponential bound may use any slightly
+larger exponent than M-c, absorbing the convolution polynomial
+and taking a Cauchy estimate or the derivative in r^2 of K_r.
+Explicitly
+ L_r = (K_r-K_R)+(K_r-K_R) star D_R.
+The difference quotients of K by r^2-R^2 are bounded by
+C e^(-cu) on the physical interval, and hence B_r has the same
+exponential bound, with a fixed constant and enlarged exponent.
+
+Let Pi_ell be the physical spherical harmonic projection kernel
+relative to dS, with its interior angular argument on the unit
+direction and the other argument on the physical boundary. Choose
+an integer l0 so large that all Laplace identities above hold for
+ell>l0 and ell>l0 exceeds the exponential growth bound of B_r.
+Write P_(0,>l0)(r,omega;x) for the harmonic Poisson kernel with
+the finite projections sum_(ell<=l0)(r/R)^ell Pi_ell removed.
+Exactly, at every point r<R,
+
+ P_mu(r,omega;x) = P_0(r,omega;x)
+   + sum_(ell<=l0) (r/R)^ell (W_ell(r)/W_ell(R)-1) Pi_ell(omega;x)
+   + (R^2-r^2) int_0^infty B_r(u)
+          P_(0,>l0)(e^(-u) r,omega;x) du.
+
+For each fixed r<R the mode series is absolutely summable with
+its polynomial angular multiplicities, and the u integral
+is dominated at infinity by e^(-(l0+1)u) times the kernel growth.
+Thus all exchanges used in the identity are justified. The
+formula at r=0 uses the usual regular radial interpretation.
+For u bounded away from zero, the harmonic arguments stay
+uniformly in an interior ball and the u integral has bounded
+holomorphic angular continuation. The finite low-mode correction
+is also regular near the boundary. The remaining interval close
+to u=0 is explicit harmonic Poisson singularity with one added
+real normal-scale integration and the vanishing factor R^2-r^2.
+This isolates the part that must be integrated in the product
+moment kernel to obtain a convergent complex log-power germ.
+
+For example it also supplies the expected two-order comparison
+on the real ball by the usual harmonic Poisson bound. Writing
+d=R-r and rho^2=d^2+rR|omega-x/R|^2, for r sufficiently near R
+the contracted radius has normal depth comparable to d+u on
+a fixed small u interval after absorbing R into constants, and
+the squared source distance to the boundary point is comparable
+to (d+u)^2+rR|omega-x/R|^2. The magnitude of the singular remainder
+is at most a constant times
+ d int_0^(u0) (d+u)/[(d+u)^2+rR|omega-x/R|^2]^(n/2) du
+ <= C d rho^(2-n)
+for n>=3, plus an analytic O(d) term. This is in the true original
+physical ball, at arbitrary fixed nonresonant mu.
+
+The representation does not by itself prove the convergent complex
+diagonal germ of the product moment kernel. That remains the precise
+step needed for the matching nonzero-frequency logarithmic upper.

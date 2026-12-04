@@ -1,0 +1,36 @@
+**Proposition 22.1 (Actual conditional trace extraction).** For some fixed $U\Subset D$ and $\theta>0$, the first inequality of (18.3) holds, driven by the actual physical $Y$ norm. It also holds with $Y'=L^2(D'\times N')$ for sufficiently small fixed interior observation rectangles, after choosing $U\Subset D'$ and new fixed constants.
+
+*Proof.* The pinned real-source argument in §15 uses $v_x=R_\mu[zP_\mu(\cdot,x)]$ and $K(x,y)=-\partial_{\nu,y}v_x(y)$. Its source near $x$ is bounded by $Cm\,d(X)^2/|X-x|^n$, which is integrable. The bound $|G_\mu|\le C_\mu G_0$ gives $\|v_x\|_{L^1}\le Cm$. On separated collars the source has analytic factorial bounds. The original Lemma 22.1 applied to $-\Delta-\mu$ yields common observation holomorphy polydisks and bound $Cm$ on each compact separated pair family. This uses local ellipticity, not positivity at $\mu$. Symmetry supplies first real derivative bounds in both variables; no complex source is needed.
+
+Put $\delta=\|T_\mu h\|_Y$. On smaller rectangles a peak of height $b$ in $|\gamma K|$ persists on a coordinate ball of radius $cb/m$. The product real dimension is $2(n-1)$, so
+
+$$
+\delta^2\ge c b^{2n}/m^{2n-2},\qquad
+\sup|K|\le Cm^{1-1/n}\delta^{1/n}.
+\tag{22.1}
+$$
+
+Choose real $x_0$ in the smaller $D$ rectangle and a local unit tangent field. Take a small fixed $b_0>0$ inside the common germ disk. A compact path in $A\setminus\{x_0\}$ joins the smaller $N$ rectangle to $y_{3b_0/2}(x_0)$. Such a path exists since the spherical cap complement has dimension at least two. Shrink $U$ around $x_0$ so all paths and analytic collars stay separated from $\overline U$ and $K$. A finite cover of this path and the terminal strip $y_s(x)$, $x\in U$, $s\in I=[b_0,2b_0]$, has common radii and a uniform maximum chain length.
+
+For completeness, the initial real-to-complex power estimate follows by interpolation. For a holomorphic $f$ bounded by $B$ on a radius-$R$ disk and by $\epsilon$ on $[-a,a]$, $a<R/20$, interpolation at $k+1$ equally spaced nodes bounds the polynomial on $|s|\le a$ by $\epsilon(2e)^k$. The Cauchy remainder is bounded by $CB[2a/(R/2-a)]^{k+1}$. Choosing $k$ a small fixed multiple of $\log(B/\epsilon)$ gives $CB^{1-\eta}\epsilon^\eta$ for fixed $\eta>0$; bounded ratios use the trivial estimate. Successive coordinate applications thicken a real rectangle. Three-circles with radii $a,2a,4a$ propagates a small-disk bound with exponent $1/2$ per step. Fixed chart changes only add finitely many steps. Applying this to the preceding path and (22.1) gives
+
+$$
+\sup_{x\in U,\ s\in I}|K(x,y_s(x))|
+ \le Cm^{1-\theta_0}\delta^{\theta_0},\qquad \theta_0>0.
+\tag{22.2}
+$$
+
+Hereafter fix $\sigma=3b_0/2$, with $4b_0<s_0$, and the initial real logarithm on $I$. Let $F(s)=s^{n-3}K(x,y_s)=\sum_{j=0}^3G_j(s)(\log s)^j$. Interpolation gives power smallness on a fixed disk about $\sigma$. Cover the circle $|s|=\sigma$ on its logarithmic cover by 128 equally spaced centers per turn. Use holomorphy radius $\sigma/4$, small radius $\sigma/16$, and middle radius $\sigma/8$; adjacent centers are less than $\sigma/16$ apart. The germ bounds every lifted disk by $Cm$ through three turns, since both the modulus and the lifted argument of $\log s$ stay bounded. Repeated three-circles therefore makes each returned branch power-small on one common smaller base disk, with one fixed positive exponent uniform in real $x,h$.
+
+There are exactly four values, from the initial branch and three positive turns:
+
+$$
+F_\ell(s)=\sum_{j=0}^3G_j(s)(L(s)+2\pi i\ell)^j,
+\qquad \ell=0,1,2,3.
+\tag{22.3}
+$$
+
+Their Vandermonde determinant is $12(2\pi i)^6\ne0$. Its inverse is uniformly bounded on the base disk because the local initial logarithm $L$ is bounded there. Each $G_j$ is thus power-small there. Each is also single-valued and bounded by $Cm$ on $|s|<s_0$. Concentric radii $\sigma/16,5\sigma/4,3\sigma/2$ about $\sigma$ lie in that disk after $4b_0<s_0$; the middle contains zero. Three-circles propagates coefficient smallness to zero with another fixed exponent $\log(6/5)/\log24$. Equation (21.2) recovers $\alpha$ from $G_0(0)$ for $n\ge4$ and $G_1(0)$ for $n=3$, retaining the signed physical scalar $\gamma$ in the constants. The free $G_0(0)$ in $n=3$ plays no role.
+
+All paths, radii and exponents were fixed before $h$ or $\delta$. For $Y'$ repeat the construction with its own measured rectangles; this proves its stability directly. Smallness for the larger $Y$ norm is never used to infer the stronger smaller-rectangle estimate. Zero input and zero data follow by continuity or the identity principle.
+

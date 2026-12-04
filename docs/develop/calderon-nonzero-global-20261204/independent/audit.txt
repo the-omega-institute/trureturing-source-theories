@@ -1,0 +1,487 @@
+TERMINAL SSHX: INDEPENDENT COMPLETE FIXED-FREQUENCY AUDIT
+Verdict: APPROVE, for the fixed physical linearized experiment specified below.
+
+The four new files, taken together with the local theorem in proof.txt and
+the stated standard analytic elliptic estimates, close the nonzero-frequency
+argument. I find no remaining mathematical gap in the finite log-power germ,
+fixed continuation, conditional modulus, or matching statistical exponent.
+In particular, uniform-two-scale-integration.txt supplies the coefficientwise
+normal convergence missing in the initial Pro audit. Its estimates concern
+the coefficients of explicit logarithms, rather than falsely bounding the
+unextracted primitives uniformly at a moving endpoint.
+
+This is an independent mathematical prose audit, not Lean verification or a
+new oracle consultation. Prior approvals have been read as evidence of their
+scope, not used in place of the proofs. No other agent was used.
+
+1. EXACT CLOSED SCOPE AND ANSWER TO THE ITERATION QUESTION
+
+Keep the original B_R^n, n>=3, physical dS, disjoint polar D,N, and control
+cap K. Let r_phys=4/(n-2), kappa=r_phys*lambda_0, and assume exactly
+lambda_1(B)>max{lambda_0,-kappa,0}. Fix real mu!=0, mu!=lambda_0,
+mu outside the Dirichlet spectrum. No sub-first-eigenvalue restriction on
+mu is added. Either sign of lambda_0 or mu is allowed, as is lambda_0=0.
+
+The unknown is the real supported mean-zero boundary control h, initially
+smooth and supported in K interior. The extension is z=E_kappa h, not an
+arbitrary interior potential. The data operator is exactly
+  T_mu h = gamma * integral_B z(X) P_mu(X,x) P_mu(X,y) dX |_(D x N),
+  gamma = r_phys*(lambda_0-mu) != 0,
+  Y = L2(D x N,dS_x dS_y).
+Here P_mu is the actual Helmholtz Poisson kernel, including all low modes.
+The Sobolev norm of order r>0 is precisely
+  ||h||_r^2 = R^(n-1) sum_(ell,beta)
+    [1+ell(ell+n-2)/R^2]^r |h_(ell,beta)|^2.
+The notation r for this order does not identify it with r_phys.
+
+With all parameters and geometry fixed, the following conclusions follow:
+  (a) There is an exact identity on a fixed positive interval
+      K_(mu,z)(x,y_s)=s^(3-n) sum_(j=0)^3 G_j(s)(log s)^j,
+      with G_j holomorphic on one fixed disk and bounded by C||h||_2,
+      uniformly for real x in the chosen compact patch and unit tangents.
+  (b) For some fixed theta>0 and smaller U compactly inside D,
+      ||partial_in z||_(L-infinity(U))
+        <= C ||h||_2^(1-theta) ||T_mu h||_Y^theta.
+  (c) The actual low spherical modes satisfy, for every k>=1,
+      ||Pi_<=k h||_2 <= C exp(C'k) ||h||_2^(1-theta) ||T_mu h||_Y^theta.
+      Weighted Young also gives the familiar form
+      ||Pi_<=k h||_2 <= C exp(C''k)||T_mu h||_Y + C exp(-k)||h||_2.
+  (d) On the physical H^r radius-M cap class, the conditional modulus is
+      C_r M [log(e M/delta)]^(-r), 0<delta<=M, with constants enlarged
+      in the bounded-noise regime. It applies to differences using 2M.
+      Zero data determine h uniquely, including on the L2 cap closure.
+  (e) Full-kernel adversarial minimax L2 error has matching order
+      M[log(C M/delta)]^(-r) as delta/M tends to zero; randomized squared
+      risk has the squared order.
+  (f) For fixed r,M,sigma>0, N real unit-product Gaussian readings, all at
+      exactly mu, have minimax squared risk of order (log N)^(-2r).
+      The upper uses predetermined real probes; the matching lower includes
+      all predictable adaptive strategies and a parameter-independent seed.
+
+Constants may depend on every fixed physical parameter, gamma and spectral
+distance. There is no uniform resonance limit or uniform limit gamma->0.
+M is the fixed Sobolev class budget, not a changed geometric cap radius;
+the estimator may depend on r and M as in the original minimax experiment.
+No adaptation to an unknown budget or noise level is asserted. These are
+the original linearized likelihoods of Theory (22.14). Exact-volume tangent
+realization does not turn them into a finite-amplitude nonlinear theorem.
+
+2. PHYSICAL IDENTITY, SIGNS, AND THE LOCAL SUPPLIER
+
+I read the actual Theory (21.1)-(21.9), norm (21.43), all of the published
+zero-frequency upper supplier, and the lower statements and proofs in
+22.1-22.6. Formula (21.7) is the massive conjugation identity
+Q_w=(lambda_0-mu)(w^r_phys-1). Differentiating gives +gamma z. At zero
+patch scale both measured traces are one; the scalar unit-normal output
+paired with fixed dS and the separately defined physical flux-density
+output have this same derivative. There is no discarded endpoint density
+or omitted Helmholtz mass term. For lambda_0=0 the factor is -r_phys*mu.
+
+The volume antecedent survives lambda_0=0 and negative kappa. The positive
+gap lambda_1+kappa>0 gives the radial Dirichlet torsion function with a
+strictly positive constant -partial_nu. Thus mean-zero h has zero first
+volume variation and the fixed chi_R direction has a nonzero one. The
+implicit function theorem gives u(t)=O_h(t^2), with the prescribed ball,
+cap, boundary values and unchanged entire first-frequency block. The
+allowed interval may depend on h, which suffices for the tangent model.
+
+The local theorem does use the true Poisson factors. For any fixed real
+nonresonant mu, the finite-time heat decomposition of the resolvent in
+proof.txt is valid even above the first eigenvalue. Its remainder is smooth
+and double Dirichlet, hence O(d(X)d(Y)); comparison with the positive
+Laplace Green kernel gives |G_mu|<=C_mu G_0 without positivity of G_mu.
+The exact difference is P_mu-P_0=mu R_mu P_0. Its boundary-source
+convolution is bounded by C d(X)|X-x|^(2-n), with no n>=3 endpoint log.
+The mixed product correction has far radial exponent 4-n, giving O(m)
+in n=3,4, O(m log(1/s)) in n=5, and O(m s^(5-n)) in n>=6.
+It cannot change the stated leading coefficient.
+
+As an independent normalization check, the harmonic flat moment with
+z=alpha*t has tangential multiplier alpha/(4|xi|^2). The fundamental
+solution in tangential dimension n-1 gives
+  n=3:  -alpha log(s)/(8*pi),
+  n>3:  alpha*Gamma((n-3)/2)/(16*pi^((n-1)/2))*s^(3-n).
+These are the physical geodesic coefficients: no extra R factor occurs.
+The signed trace is alpha=partial_in z=-partial_nu z. The flat lower-order
+s^2 log(s) correction in proof.txt is consistent with, and retained by,
+the finite log-power germ; it is not being declared an ordinary analytic
+remainder. The previous independent local review approved only this local
+theorem and qualitative injectivity. The additional quantitative approval
+here comes from the new germ and the checks below.
+
+3. EXACT RADIAL TRANSMUTATION
+
+Use the convention L_ell f=int_0^infinity exp(-ell*u)f(u)du: exp(-c*u)
+is already in K_r. Substitution t=exp(-u) gives the beta identity and
+W_ell(r)=1+L_ell K_r with the stated hypergeometric coefficients.
+On real u>=0, |K_r(u)|<=M exp(-c*u), uniformly for r in a fixed complex
+bounded set. The m-fold convolution is bounded by
+M^m exp(-c*u)u^(m-1)/(m-1)!, and on complex compact disks by the same
+simplex mechanism. Thus D_R is entire and has exponential real-u growth.
+For sufficiently large ell, absolute convergence and the scalar Neumann
+series give
+  1+L_ell D_R=(1+L_ell K_R)^(-1),
+  1+L_ell(K_r+D_R+K_r*D_R)=W_ell(r)/W_ell(R).
+
+The convolution identity at r=R gives L_R=0. Even entire dependence on r
+therefore permits division by R^2-r^2. More directly,
+L_r=(K_r-K_R)+(K_r-K_R)*D_R, and its divided differences have a fixed
+exponential bound uniformly also in a small complex r-neighborhood.
+Choose ell_0 with a strict margin ell_0+1 greater than that growth
+exponent and large enough for all Laplace identities. Summing the high
+physical harmonic projections then proves exactly the displayed formula.
+All remaining degrees are the explicit finite correction, with actual
+nonzero W_ell(R). This retains possible supercritical spectral effects.
+
+For u>=u_0 the contracted radius is separated from R. A sufficiently small
+common complex neighborhood of the zonal variable makes its exponential
+angular-polynomial growth less than the radial gain at u_0. At infinity
+the removed degrees give exp(-(ell_0+1)u), beating B_r's growth. This is
+one common neighborhood for the whole series, not an ell-dependent
+intersection of shrinking domains. The tail and finite corrections are
+analytic in d,l and divisible by d. Physical projection normalization
+relative to dS agrees with the R^(1-n) factor in proof.txt.
+
+4. SINGLE-FACTOR GERM, INCLUDING v=0 AND v=1
+
+With l=2R^2(1-omega dot x/R), d=rho*v, l=rho^2(1-v^2), the harmonic
+squared distance factors exactly as rho^2[1-rho*v*(1-v^2)/R]. Its root
+and inverse powers are holomorphic on a common neighborhood of rho=0,
+v in the compact real interval [0,1].
+
+In the short Volterra integral put w=R-exp(-u)(R-d) and
+x_1=w-l/(2R). The denominator is exactly x_1^2+a^2,
+a^2=l-l^2/(4R^2). The numerator is analytic and contains w, because
+the Poisson numerator is w(2R-w) and du=dw/(R-w). The extra original
+factor is d(2R-d). Consequently c_0(d,l) in the x_1 Taylor series is
+divisible by l. This exact divisibility is needed at the angular face.
+The varying upper endpoint can be replaced by a fixed small x_*>0:
+the intervening path is bounded away from the denominator's zero set.
+
+For x_1=rho*X, the lower endpoint is
+X=v-rho*(1-v^2)/(2R). At rho=0 the segment X in [v,2] has
+X^2+1-v^2>=1, including both v=0 and v=1. Compactness supplies a
+fixed zero-free complex neighborhood for the entire segment family.
+The analytic numerator is divisible by rho after scaling. Thus this
+inner piece is rho^(2-n) times a bounded holomorphic amplitude.
+
+For the outer piece choose a Taylor radius T>2x_* with
+|c_m(d,l)|<=C T^(-m). The binomial coefficients b_j have only polynomial
+growth. Shrink the rho disk and v-neighborhood so that
+|a^2/rho^2|/4<=q<1 and |a^2|/x_*^2<q. For p=m-n-2j+1!=0,
+the lower endpoint, after extracting rho^(2-n), has factors
+  c_m(rho*v,rho^2(1-v^2)) rho^(m-1)
+        2^(m-n+1) [a^2/(4rho^2)]^j / p.
+For m>=1 its sums are controlled by 2|rho|/T and q, with the polynomial
+factor in j harmless. For m=0, c_0=O(rho^2) removes the apparent negative
+power. Upper endpoint sums are controlled by x_*/T and |a^2|/x_*^2.
+The resonant terms have m=n+2j-1 and an ordinary normally convergent
+analytic coefficient multiplying log rho. This proves, with all regular
+d terms absorbed by rho^(n-2),
+  P_mu=d[rho^(-n) A_0(rho,v)+rho^(2-n) A_1(rho,v)
+                    +B_1(rho,v) log rho].
+There are no lost negative powers or extra logarithms at either face.
+
+5. PRODUCT GEOMETRY, ALL ANGLES, AND COMPATIBLE SPLITS
+
+The collar quotient z/d is uniformly analytic with bound Cm, by the
+local analytic Dirichlet estimate and ||z||_L2<=Cm. In the physical
+geodesic chart q=(d,t), the volume Jacobian is analytic. Off the fixed
+local half-ball both Poisson sources are separated; their actual analytic
+off-source bounds, paired with the global L2 bound on z, make that
+complement an ordinary bounded holomorphic function of s.
+
+In the inner scaling q=sQ on any fixed |Q|<=M_split, the chord difference
+F(sT)-F(se_1) is s times the integral of DF along the coordinate segment
+applied to T-e_1. Its squared norm is therefore a quadratic form on
+T-e_1 differing from the identity by O(s), uniformly for bounded Q.
+Adding d^2 proves the relative, not merely absolute, factorizations
+  rho_x=s|Q|H_x(s,Q), rho_y=s|Q-e_1|H_y(s,Q),
+with H_x,H_y=1 at s=0 and bounded holomorphic roots and logarithms.
+These bounds remain uniform arbitrarily close to either source. The
+ratios d/rho_x and d/rho_y are small complex perturbations of real
+numbers in [0,1]. Their values at the isolated zero-distance points
+are irrelevant to integration. There is no singularity in the normal
+face Q_d=0 away from these points, since all three normal factors remain.
+
+After extracting s^(3-n), each inner coefficient has the local majorant
+  Cm Q_d^3 |Q|^(-n) (1+|log|Q||)^2
+near 0, or its translate near e_1; the other denominator is separated.
+Since Q_d<=|Q| and also Q_d<=|Q-e_1|, its radial integral is bounded
+by C m int_0^epsilon u^2(1+|log u|)^2 du. Thus dominated holomorphic
+integration applies on one fixed complex s disk. Remaining inner angles
+form a compact nonsingular set. At most two powers of log s occur here.
+
+For the outer scaling q=r Omega, s=r tau, Omega ranges over the entire
+closed physical hemisphere, not a finite discretization. At r=0 the
+second normalized squared distance is 1-2tau Omega_1+tau^2. All its
+roots have modulus one, including the repeated roots at Omega_1=+/-1.
+On a smaller tau disk its root and logarithm are uniformly bounded.
+At tau=0, v_x=v_y=Omega_d in [0,1]. Choose the tau disk still smaller
+so the ratios stay in the single-factor v-neighborhood, and then choose
+the r disk small enough for the exact chords. This handles the complete
+normal face Omega_d=0, its tangential endpoints, and the normal axis.
+
+Explicitly, a single factor on this polydisk is
+  r^(1-n) Omega_d [H^(-n) A_0 + r^2 H^(2-n) A_1
+                              +r^n B_1(log r+log H)].
+Together with z=r Omega_d Z and the volume element this gives exactly
+  r^(2-n) sum_(k=0)^2 (log r)^k A_k(r,tau,Omega),
+where A_k are jointly holomorphic and bounded by Cm on a common polydisk,
+uniformly for every real Omega. Their angular dependence need only be
+measurable. In particular the premise of the two-scale lemma is supplied
+by the actual kernels and is not a new analytic hypothesis on h.
+
+Take closed Cauchy radii R_1,T_1 inside this product polydisk. Choose
+r_0<R_1, then M_split>max{2,1/T_1}, and only afterwards a small final
+s_0 with M_split*s_0<R_1/2, s_0<r_0*T_1/2 and M_split*s_0<r_0.
+Shrink it further for the inner |Q|<=M_split bounds. Thus replacing the
+preliminary split 2s by M_split*s is compatible with every radius; the
+choices are fixed and noncircular. M_split is unrelated to the Sobolev
+budget M.
+
+6. BOTH ENDPOINTS AND EVERY RESONANCE CONVERGE NORMALLY
+
+Put nu=3-n<=0. Cauchy's formula gives
+  |a_(i,j,k)(Omega)|<=Cm R_1^(-i) T_1^(-j).
+For p=nu+i-j!=0 the primitive of r^(p-1)(log r)^k is
+  r^p sum_(ell=0)^k (-1)^(k-ell) k!/(ell! p^(k-ell+1)) (log r)^ell.
+All these polynomial coefficients are bounded for integer |p|>=1 and
+k<=2. For p=0 it is (log r)^(k+1)/(k+1), so degree at most three.
+
+The absolute upper contribution at r_0 is bounded by a fixed multiple of
+  Cm r_0^nu (r_0/R_1)^i (|s|/(r_0*T_1))^j.
+It defines an ordinary holomorphic sum. Dividing by s^nu multiplies it
+by s^(n-3), an analytic nonnegative power; this is why n>=3 suffices.
+After extracting s^nu and each explicit log(s) power, the lower
+contribution at M_split*s is bounded by a fixed multiple of
+  Cm M_split^nu (M_split*|s|/R_1)^i (1/(M_split*T_1))^j.
+Both are products of strictly convergent geometric sums. Resonances
+p=0 are included: j=nu+i makes M_split^p=1 and produces precisely the
+same bound, including the constants from log M_split. These bounds are
+uniform in every Omega. The hemisphere has finite surface measure, so
+angular integration preserves the disk, coefficient bounds and normal
+convergence. No angular analyticity or limiting exchange with an
+uncontrolled moving cutoff is required.
+
+Combining inner, outer and far pieces proves the exact four-coefficient
+germ. It is an identity for real s>0 with specified holomorphic
+coefficients; this fixes its genuine continuation on the logarithmic
+cover. It is stronger than a formal asymptotic pseudodifferential series.
+
+The local signed asymptotic then identifies
+  n>=4: G_0(0)=c_n alpha, G_j(0)=0 for j=1,2,3;
+  n=3:  G_1(0)=-alpha/(8*pi), G_2(0)=G_3(0)=0.
+Terms O(s)(log s)^j vanish. The dimension-three G_0(0) is generally a
+free finite part. The initial Pro audit erroneously also set G_0(0)=0
+in that case. This does NOT follow from the asymptotic and is not a
+claim of full-germ-route.txt; no such restriction is used in this proof.
+
+7. ACTUAL FIXED CHAINS FROM THE OBSERVED PHYSICAL NORM
+
+The local proof states the separated analytic estimates but only uses
+them qualitatively there. They quantitatively support the fixed chains
+of the published supplier, with the following checks at nonzero mu.
+For a fixed REAL source x in a compact subset of A,
+  v_x=R_mu[z P_mu(.,x)], K(x,y)=-partial_(nu,y)v_x(y).
+Near x the source is bounded by Cm d(X)^2/|X-x|^n, with radial integral
+of order int r dr; elsewhere use ||z||_2<=Cm. The comparison
+|G_mu|<=C G_0 bounds v_x in L1. On separated observation collars the
+source is analytic with factorial bounds Cm B^j j!. Lemma 22.1, now
+with local operator -Delta-mu, yields uniform factorial observation
+derivatives. This local analytic estimate needs ellipticity and fixed
+coefficients, not positivity of -Delta-mu. Truncation near x and local
+homogeneous boundary estimates justify the displayed normal trace.
+
+The factorial-to-Taylor argument gives observation polydisks of common
+radius 4a and bound Cm on every fixed compact separated pair family.
+Symmetry gives the real derivatives in the source variable as well.
+On smaller measured rectangles the product has real dimension 2(n-1).
+A peak of height b persists on radius c b/m, whence
+  delta^2 >= c b^(2n)/m^(2n-2),
+  sup |K| <= C m^(1-1/n) delta^(1/n).
+Here delta=||T_mu h||_Y; the fixed |gamma| is included in C.
+
+Choose x_0 in a smaller D rectangle, a small fixed separation interval
+I=[b,2b] within the germ disk, and one path in A\{x_0} from a smaller
+N rectangle to y_(3b/2)(x_0). Such a path exists because n-1>=2 and
+A minus a point is connected. Its compact image has positive distances
+from x_0 and K. Shrink U around x_0 and choose a continuous local unit
+tangent field. A small terminal strip covers y_s(x), x in U, s in I,
+and remains separated. A finite cover of the path and strip has common
+analytic radii and a uniform maximum number J of steps. A stereographic
+chart omitting the center of K can cover this entire compact construction;
+the final geodesic parametrization is an analytic chart substitution.
+
+Coordinatewise slit estimates thicken the initial real rectangle to a
+small complex observation polydisk. Three-circles with radii a,2a,4a,
+and center spacing <=a/2, propagates smallness with exponent 2^(-J).
+The slit exponent and J are fixed. Uniformity in real x supplies
+sup_(x in U,s in I)|K(x,y_s)|<=C m^(1-theta_0)delta^theta_0.
+No complex source parameter or overlapping physical probe has been used.
+
+Let F(s)=s^(n-3)K(x,y_s). Choose sigma=3b/2 with 4b<s_0. On the
+fixed lifted annulus about |s|=sigma, the exact germ bounds F by Cm
+through three turns (or four, as allowed by the text). One can use
+128 centers per turn, holomorphy radius sigma/4, small radius sigma/16
+and middle radius sigma/8, exactly as in the supplier. Adjacent centers
+are less than sigma/16 apart. An initial slit estimate and these finite
+three-circles steps make every returned branch power-small on the same
+small disk about sigma. The real kernel agrees with the initial branch
+on I, which anchors this continuation to the observed data.
+
+For branches ell=0,1,2,3, the interpolation nodes are
+L(s)+2*pi*i*ell, where L is the initial local logarithm. The determinant
+is 12(2*pi*i)^6, independent of s and nonzero. The inverse is bounded
+on that fixed disk because L is bounded there. It follows that every
+G_j is power-small there. Each is single-valued, analytic and bounded
+by Cm on |s|<s_0. The concentric disks about sigma with radii
+sigma/16,5sigma/4,3sigma/2 lie in this domain after 4b<s_0; the middle
+contains zero. Three-circles gives another fixed positive exponent
+log(6/5)/log(24). This estimates G_0(0) for n>=4 and G_1(0) for n=3,
+hence alpha. Only four branches, i.e. three turns plus the initial
+branch, are necessary; an extra fourth turn is harmless.
+
+All paths, radii, multipliers and exponents are fixed before the data.
+The phrase in full-germ-route.txt about coefficient smallness in the
+measured Hilbert norm can be made precise by the stronger uniform
+coefficient bound just obtained, driven by delta=||T_mu h||_Y.
+There is no noise-dependent approach to the diagonal and no assumption
+that the harmonic kernel is small when the Helmholtz kernel is small.
+
+8. CAUCHY CROSSING, ALL DEGREES, AND THE CLOSED ESTIMATOR CLASS
+
+The remaining PDE is -Delta+kappa for z, independent of mu. In a fixed
+small crossing ball W centered on Sigma inside U, the zero extension
+satisfies (-Delta+kappa)(z*1_B)=(partial_nu z)delta_Sigma. The sign is
+positive by Green's identity with zero boundary value. The trace theorem
+bounds this source in H^-1(W) by C eta, eta=||partial_nu z||_infinity.
+Shrink W so its local Dirichlet operator is coercive also for kappa<0.
+Subtract its zero-Dirichlet H1 solution of norm C eta. The result is
+homogeneous throughout W, O(m) globally and O(eta) on a fixed exterior
+ball. A finite three-ball chain reaches a fixed interior ball. A second
+finite family inside B reaches B_(R/2). This gives
+  ||z||_(L2(B_(R/2))) <= C m^(1-theta)delta^theta.
+The explicit crossing geometry and chains in the published supplier
+apply unchanged. Standard constant-coefficient three-ball estimates work
+for either sign of kappa; the stated harmonic lifts have the correct signs.
+
+For the extension's regular radial mode W_ell, not the measurement mode,
+(r^(2ell+n-1) W_ell')'=kappa r^(2ell+n-1)W_ell. A first zero on a
+smaller ball contradicts lambda_1(B)+kappa>0 and domain monotonicity.
+For kappa>=0, W_ell is increasing and W_ell'/W_ell<=kappa*r/(2ell+n).
+For kappa<0, it decreases from one and
+W_ell(R)>=1-|kappa|R^2/[2(2ell+n)]. High degrees are bounded below by
+1/2; finitely many positive remaining values have a positive minimum.
+Thus for every degree c(r/R)^ell<=q_ell(r)<=C(r/R)^ell. Orthogonality
+in physical volume gives the exponential low-mode cost for all k without
+assuming that the input is bandlimited. The exact tail is
+  [1+(k+1)(k+n-1)/R^2]^(-r/2)||h||_r.
+Balancing k with a sufficiently small multiple of log(e M/delta)
+proves the claimed conditional modulus; weighted Young gives the
+linear-data low-mode form stated in section 1.
+
+All these statements extend to the supported mean-zero L2 subspace:
+smooth interior approximation followed by subtraction of the mean times
+one fixed unit-integral cap bump converges in L2. No false H^r density
+assertion at a critical boundary exponent is needed. T_mu is bounded on
+this subspace by the actual separated row-kernel formula of Lemma 22.2.
+
+For r>0, the closed supported mean-zero H^r radius-M ball is compact in
+physical L2, by Rellich and weak H^r lower semicontinuity. Its continuous
+squared residual has a unique minimizer, since the same continuation
+proof gives injectivity on this closure. Compactness and uniqueness make
+the minimizer continuous in the data report and hence Borel measurable.
+For adversarial Y error delta the fitted truth difference has data norm
+at most 2delta and H^r budget at most 2M. This proves attainment on the
+original smooth truth class using a valid closed estimation class.
+
+9. EXACT GAUSSIAN TRANSFER AND BOTH LOWER QUANTIFIERS
+
+The published lower statements expressly take any nonempty compact
+J disjoint from the Dirichlet spectrum, with singleton J={mu} stated
+explicitly. They impose no condition mu<lambda_1. Their physical
+operator is exactly gamma A_mu, their unknown and norm are h and the
+physical Sobolev norm above, and their hard alternatives are smooth,
+interior-cap, mean-zero controls with exact-volume tangent realization.
+
+For the upper, choose D' compactly inside D and N' inside N. Re-run the
+same path construction with U inside D' and its starting rectangle inside
+N'. Thus stability for Y'=L2(D' x N') is proved directly, rather than
+inferred in the wrong direction from stability for the larger Y norm.
+Separate uniform analytic estimates on larger rectangles give exponential
+polynomial approximation of the entire data of h, including its high
+harmonics. With d=n-1, the two physical polynomial spaces have dimension
+binomial(k+d,d), so the product space dimension is
+  p_k=binomial(k+d,d)^2=O(k^(2n-2)).
+Choose real orthonormal bases with the actual surface measures and extend
+them by zero to D,N. These are permitted unit L2 probes under (22.14),
+even though sharp rectangle extensions need not be boundary H^(1/2)
+functions: the original separated linearized model explicitly uses L2
+probes and its bounded kernel extends their pairings.
+
+For N>=p_k use q=floor(N/p_k) independent replications per product probe,
+all at exactly mu. The data estimator has expected squared error
+  V <= C M^2 exp(-2c k)+p_k*sigma^2/q
+    <= C M^2 exp(-2c k)+2sigma^2 p_k^2/N.
+This verifies the replication penalty p_k^2/N, not p_k/N. Choose k a
+sufficiently large fixed multiple of log N after feasibility holds. Then
+V=O_(M,sigma)(N^(-1)(log N)^(4n-4)). At threshold t=M N^(-1/4),
+Markov gives bad-event probability <=V/t^2. On the good event the same
+measurable residual fit has squared loss <=C M^2(log N)^(-2r); on the
+bad event it is <=4M^2. The latter contribution is a decaying polynomial
+times a logarithmic factor, negligible for fixed r,M,sigma. For the
+finite range before feasibility or threshold conditions hold, the zero
+estimator has risk <=M^2. This is a complete asymptotic upper strategy
+for the exact fixed-frequency N-reading model.
+
+Lemma 22.3 gives one sequence z_k chosen before all probes and seeds,
+||z_k||_2=b_r k^(-r), ||z_k||_r<=1, and
+sup_(mu in J)||T_mu z_k||_Y<=C exp(-c k). Scaling by M is legitimate.
+Theorem 22.5's midpoint data argument yields the matching adversarial
+error and randomized squared-risk orders with k of order log(M/delta).
+
+For the adaptive Gaussian lower, the two alternatives 0,M z_k are fixed
+before the strategy and its seed. At each common history the selected
+unit product probe has mean difference at most CM exp(-c k). Including
+the identical parameter-independent seed, the conditional entropy chain
+rule gives KL<=N C^2 M^2 exp(-2c k)/(2sigma^2). Taking
+  k=max{1,ceil(c^(-1)log(C_1 M sqrt(N)/sigma))}
+makes this <=1/8 for sufficiently large fixed C_1, including the k=1
+case. Pinsker and two-point testing give risk >=c M^2 k^(-2r).
+For fixed M,sigma this is the claimed (log N)^(-2r). Neither the hard
+alternative nor its frequency is selected after seeing a private seed;
+the upper and lower have exactly the same original singleton likelihood.
+
+10. SOURCE IDENTITY, LIMITATIONS, AND CLEANUP
+
+The result envelope records SHA256 digests of all six principal input
+files, both canonical Theory suppliers, and the terminal local review.
+The canonical hashes are exactly those declared in the supplied proof:
+  predecessor: 755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4
+  zero upper:  4ff4efc7c9ef90e1b59fc531df8db98df2b34fc1c388a6d6cb4a39e5980456b3
+They were read locally. This audit makes no new network authentication or
+publication claim. Standard local analytic elliptic regularity, trace
+estimates, unique continuation/three-ball estimates, compact Sobolev
+embedding and elementary statistical testing are the identified suppliers.
+
+There is one nonblocking correction to the previous Pro commentary:
+G_0(0)=0 in dimension three is unwarranted. The proof being approved
+does not impose it. The older primitive wording in full-germ-route.txt
+must be read with the explicit coefficient interpretation supplied by
+uniform-two-scale-integration.txt; a uniform bound on the full logarithmic
+primitive itself is neither true nor needed. Four branches require three
+turns plus the initial branch; four full turns are permissible surplus.
+
+The closed conclusions concern fixed n>=3, fixed admissible parameters,
+the original linearized physical cap experiment and fixed smooth Sobolev
+truth classes. They do not assert an unrestricted nonlinear inverse
+theorem, a uniform finite-amplitude likelihood, dimension two, a varying
+frequency menu, uniform resonance/SNR limits, or formal/kernel acceptance.
+
+All research writes for this audit are in the assigned attempt directory:
+this audit, the strict result envelope and completion sentinel. No Lean,
+Git operation, remote mutation, worktree, further agent, download, heavy
+computation or disposable test tree was used. No worktree or temporary
+test artifact needs cleanup. The retained files are the requested terminal
+review evidence. The runner-owned stdout/stderr files were not modified.

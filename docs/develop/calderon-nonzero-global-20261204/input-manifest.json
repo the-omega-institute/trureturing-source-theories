@@ -1,0 +1,56 @@
+{
+  "classification": "repo-derived mathematical prose; not Lean verified",
+  "description": "Fixed physical nonzero-frequency global cap stability and matching deterministic and Gaussian minimax exponents",
+  "author_text_preserved": true,
+  "approved_verdict": "approve",
+  "append_sections": "18-24",
+  "inputs": {
+    "radial-transmutation.txt": {
+      "original_relative_path": "../radial-transmutation.txt",
+      "bytes": 4923,
+      "sha256": "8777d1ca3ff966665ac6c66bcb06e0942bedf64c194cc9a2dbed67ab6d6e1851"
+    },
+    "full-germ-route.txt": {
+      "original_relative_path": "../full-germ-route.txt",
+      "bytes": 11861,
+      "sha256": "52447b57be10131e23be39f98cd05c6ca03cf2ebda2fe2c19e10a59bba168e6a"
+    },
+    "uniform-two-scale-integration.txt": {
+      "original_relative_path": "../uniform-two-scale-integration.txt",
+      "bytes": 3157,
+      "sha256": "4353a3320dcb90b1a76edc4316ad7cda53c26436e8335d14191e217ed214c55c"
+    },
+    "quantitative-trace-extraction.txt": {
+      "original_relative_path": "../quantitative-trace-extraction.txt",
+      "bytes": 9197,
+      "sha256": "7341daf612fa096c16fb2c397677c69148e754209e265986e15b996a9065747d"
+    },
+    "fixed-frequency-stability-transfer.txt": {
+      "original_relative_path": "../fixed-frequency-stability-transfer.txt",
+      "bytes": 4905,
+      "sha256": "1a6b409d2786df81cbf801db7ebb00d73b5f8149a286228fbde9f1f1b99cc4a7"
+    },
+    "independent/audit.txt": {
+      "original_relative_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/full-proof-review/consensus-rnd/sshx/45452366ed2b31b0ca7aeb7f/attempt-1/audit.txt",
+      "bytes": 28277,
+      "sha256": "cc27f4bbae91563ea7fd510c971dfc8d5d5a7fc77bc9e1782c74216bf36fcc16"
+    },
+    "independent/result.json": {
+      "original_relative_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-nonzero-cap-upper-20261204/full-proof-review/consensus-rnd/sshx/45452366ed2b31b0ca7aeb7f/attempt-1/result.json",
+      "bytes": 13930,
+      "sha256": "d5bdfe04fb25ec7af489c74b411275ec63188da324fe635c5b39ce1b9e6c4ebe"
+    }
+  },
+  "exposition_inputs": {
+    "complex-germ/complex-germ-proof.txt": {
+      "bytes": 26700,
+      "sha256": "f522fb2abb9b0e63459c7db5f3b20e462cbf34dfdf8bd3808532d7e76d1470f6",
+      "scope": "Local branch/endpoint exposition; no unconditional Pro global approval claimed"
+    },
+    "oracle-complex-branch-audit.txt": {
+      "bytes": 13817,
+      "sha256": "9ad80049554c54698b22269a750d773b53d9c18af40324200e82761df7222191",
+      "scope": "Local branch/endpoint exposition; no unconditional Pro global approval claimed"
+    }
+  }
+}
