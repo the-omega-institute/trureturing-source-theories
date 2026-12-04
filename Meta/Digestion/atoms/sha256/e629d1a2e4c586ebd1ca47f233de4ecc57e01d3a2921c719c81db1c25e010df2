@@ -1,0 +1,76 @@
+**Theorem 191.1 (Accessible reference-type localization).** For every $a,D_*>0$, if $\delta\le D_*$ there is an environment CPTP channel $T:E_0\to F$ such that $M=\operatorname{id}_R\otimes T$ preserves the retained partial trace for every matrix and, for the actual compressed pair and its completed ordinary reference decoder,
+$$
+\begin{gathered}
+q=\|\rho-\mathcal D_\sigma(M\rho)\|_1\le a\sqrt\delta\le a\sqrt\Delta,
+\qquad 0\le\Delta_T\le\Delta,\\
+Y_T=MY,\qquad \mathcal D_\sigma(Y_T)=Y,\qquad
+\Delta_T=D(M\rho\Vert M\sigma)-D(P\Vert Q).
+\end{gathered}
+\tag{191.5}
+$$
+Let $\mathsf B_{190}(t,H;k,\ell)=k\ell N_FN_S$ denote the sufficient bound (190.4) evaluated with tolerance $t$ and budget cap $H$. One sufficient bound here is
+$$
+\dim F\le\mathsf B(a,D_*):=
+\sum_s\mathsf B_{190}(a/2,\Lambda;k_s,\ell_s),
+\qquad \Lambda=\max\{1,4\sqrt{D_*}/a\}.
+\tag{191.6}
+$$
+Thus it depends only on $a,D_*$ and the bounded sector dimensions, independently of all label counts, weights, supports and positive spectral minima. The actual output also has dimension at most $\dim E_0$.
+
+*Proof: grouping and the exact decoder.* In a positive-source type with $\delta_s\le\Lambda$, use §190 with tolerance $a/2$ and cap $\Lambda$. Its proof requires only the conditional remainder budget $\delta_s\le\Lambda$, rather than a cap on that type's full retained loss. If $\delta_s>\Lambda$, or $u_s=0$, erase its label to one cell. Write $g_s:J_s\to B_s$ for these groupings and $F=\bigoplus_s(K_s\otimes L_s\otimes B_s)$. With $\pi_s:E_0\to K_s\otimes L_s\otimes A_s$ the coordinate projection and $\iota_{sb}:K_s\otimes L_s\to F$ the cell inclusion, the environment Kraus operators are
+$$
+L_{sj}=\iota_{s,g_s(j)}(I_{K_sL_s}\otimes\langle j|)\pi_sW^*,
+\qquad \sum_{s,j}L_{sj}^*L_{sj}=I_{E_0}.
+\tag{191.7}
+$$
+This proves CPTP and retained-partial-trace preservation on all inputs. For a nonempty cell put
+$$
+\beta_{sb}=\sum_{j\in b}b_{sj},\qquad
+\bar S_{sb}=\sum_{j\in b}\frac{b_{sj}}{\beta_{sb}}S_{sj},
+\qquad X_{sb}=u_s\sum_{j\in b}a_{sj}\rho_{sj}.
+$$
+The physical outputs are
+$\rho_T=\bigoplus_{s,b}X_{sb}$ and
+$\sigma_T=\bigoplus_{s,b}v_s\beta_{sb}\sigma_s\otimes\bar S_{sb}$.
+With $p_T=\operatorname{supp}\sigma_T$, their actual completed decoder is
+$$
+\mathcal D_\sigma(Z)=
+\sqrt\sigma M^*(\sigma_T^{-1/2}Z\sigma_T^{-1/2})\sqrt\sigma
++\operatorname{Tr}[(I-p_T)Z]\sigma.
+\tag{191.8}
+$$
+The first term has trace $\operatorname{Tr}(p_TZ)$, proving that this completion is CPTP. On supported block inputs its untwisted $(s,j)$ block, with $b=g_s(j)$, is exactly
+$$
+\begin{gathered}
+(V^*\mathcal D_\sigma(Z)V)_{sj}
+=\frac{b_{sj}}{\beta_{sb}}(I_{C_s}\otimes A_{sj})Z_{sb}
+ (I_{C_s}\otimes A_{sj})^*,\qquad
+A_{sj}=\sqrt{S_{sj}}\,\bar S_{sb}^{-1/2},\\
+A_{sj}\bar S_{sb}A_{sj}^*=S_{sj},\qquad
+\sum_{j\in b}\frac{b_{sj}}{\beta_{sb}}A_{sj}^*A_{sj}
+=\operatorname{supp}\bar S_{sb}.
+\end{gathered}
+\tag{191.9}
+$$
+The factors $v_s$ cancel exactly. The $\sigma_s$ factors cancel to their support projections, which act identically on these supported inputs; $\operatorname{supp}S_{sj}\subseteq\operatorname{supp}\bar S_{sb}$. The reset vanishes here. Consequently the global source error is exactly $\sum_su_sq_s$, with $q_s$ the conditional recovery error. Every supported operator $Z_s^C\otimes\tau_s$ is recovered exactly, so (191.9) proves both benchmark transports in (191.5), using the same global $B$ in every type. No conditional retained likelihood is substituted for $B$.
+
+For the selected groupings, $q_s\le(a/2)\sqrt{\delta_s}$ on low-loss types by §190 and $q_s\le2$ on the others by CPTP. Hence
+$$
+q\le\frac a2\sum_su_s\sqrt{\delta_s}
+       +2\sum_{\delta_s>\Lambda}u_s
+\le\frac a2\sqrt\delta+\frac{2\delta}{\Lambda}
+\le a\sqrt\delta.
+\tag{191.10}
+$$
+Here Cauchy--Schwarz uses $\sum_su_s=1$, and $\delta\le D_*$. No positive-source type is discarded. At $\delta=0$, each positive-source type is $r_s\otimes\tau_s$; one cell per type decodes exactly, with dimension $\kappa$.
+
+Grouping leaves $r,t,P,Q$ unchanged. If $M_s$ denotes its conditional grouping, the exact physical compressed entropy is
+$$
+\delta_{s,T}=D\!\left(M_s\rho_s\,\middle\Vert\,
+ r_s\otimes\sum_b\beta_{sb}\bar S_{sb}\otimes|b\rangle\langle b|\right)
+\le\delta_s,\qquad
+\Delta_T=\Gamma+\sum_su_s\delta_{s,T}.
+\tag{191.11}
+$$
+This proves true-loss contraction and completes the proof. In particular $\Delta\le D_*$ suffices for the theorem. Without any loss cap, use (191.6) with $D_*=4/a^2$ when $\delta\le4/a^2$, and otherwise erase all labels within their types: $q\le2<a\sqrt\delta$. All benchmark identities remain exact. $\square$
+

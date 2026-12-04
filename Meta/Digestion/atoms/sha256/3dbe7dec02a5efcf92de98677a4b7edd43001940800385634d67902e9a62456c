@@ -1,0 +1,15 @@
+**One global loss budget.** On the physically retained type/core system put $r=\bigoplus_su_sr_s$, $t=\bigoplus_sv_s\sigma_s$, and
+$$
+\begin{gathered}
+\Gamma=D(r\Vert t)-D(P\Vert Q)\ge0,\qquad
+\delta_s=D(\rho_s\Vert r_s\otimes\tau_s),\\
+\delta_s=D(a_s\Vert b_s)+
+ \sum_{j:a_{sj}>0}a_{sj}D(\rho_{sj}\Vert r_s\otimes S_{sj})\ge0,\\
+\delta=\sum_su_s\delta_s,\qquad \Delta=\Gamma+\delta.
+\end{gathered}
+\tag{191.4}
+$$
+Positivity puts every positive source block on $\operatorname{supp}(r_s\otimes S_{sj})$. Tensor and direct-sum logarithms then give
+$D(\rho_s\Vert\sigma_s\otimes\tau_s)=D(r_s\Vert\sigma_s)+\delta_s$,
+which proves (191.4), including singular supports. Erasing $L_s,A_s$ while retaining the environmental type and $K_s$ is an actual channel; its subsequent trace to $R$ proves $\Gamma\ge0$. No bound on an individual $\delta_s$ follows from a bound on $\Delta$.
+
