@@ -1,0 +1,38 @@
+### 69.8. Exact receipt and independent audit
+
+The original replay and the independent fresh-process replay both exited 0 with status `PASS` under Python 3.12.13. The independent proof audit returned `PASS` for the new analytic extension relative to the explicitly inherited physical inequalities and sectors. It checked the complex-block identity, variable directed ratio, signed cold/recovery combination, capped derivatives, full cover, high-energy and singular cases, and actual Gibbs equality. Its pinching-wording correction is incorporated explicitly in §69.2. The 47 receipt fields other than elapsed time and peak memory match recursively and exactly. This is analytic proof and exact arithmetic; no Lean/kernel or official acceptance is asserted.
+
+| Certificate item | Exact result |
+| --- | --- |
+| Accepted / tested $s$ cells | 1725 / 3443 |
+| Accepted / tested $v$ tiles | 23705 / 31885 |
+| Accepted energy bins | 23982 |
+| Cold/recovery energy bins | 6006 |
+| Maximum energy depth | 11 |
+| Exact $sv$ area | 23/1000 |
+| Exact $sqv$ volume | 69/2000000 |
+
+| Method | Accepted tiles | Exact $sv$ area |
+| --- | --- | --- |
+| `tilted_dual` | 612 | $44029/2048000$ |
+| `variable_warm` | 14537 | $2813113/2048000000$ |
+| `joint_energy` | 5612 | $155391/2048000000$ |
+| `cold_extra_B` | 1024 | $1/62500$ |
+| `cold_original_1` | 1024 | $1/50000$ |
+| `cold_original_2` | 896 | $1/62500$ |
+
+The least accepted exact tile floor, not a physical minimum, is
+
+$$
+\frac{27666400870261337}{250000000000000000000000}
+>\frac{11}{100000000}>\frac1{10000000}.
+$$
+
+It occurs on $s\in[3567/2560000,357/256000]$, $v\in[709/800,71/80]$ using the variable-warm floor with gain $277/8000$. Maximum $s,v$ depths are $14,5$, and no tentative partial $v$ cover was discarded. The least lower enclosure of a used cold $q$ derivative is
+
+$$
+\frac{6774471920150498567931}{1000000000000000000000000}>0.
+$$
+
+The accepted partition SHA-256 is `0fd836463be8ad315c06327b2b96696ae19c71adeae160f5171e844e8a8bf150`. The source receipt SHA-256 is `d8381d931e4784328e83b31800fab71881c7ceac7298d48a66d08bba3f5f32db`; its observational fields need not be reproduced byte for byte. The independent audit SHA-256 is `a64d7efc73383be2666e7ec72d852407b81c339538cb3a1ec58d703078e81615`. Its fresh replay took approximately 116 seconds and used approximately 47 MB peak resident memory on Darwin; neither observation enters any mathematical decision. The replay's inherited-sector and large-$s$ dependencies remain as declared in §§69.2 and 69.5.
+

@@ -1,0 +1,36 @@
+**命题 69.3 (Joint signed cold/recovery floor).** Use $O,T_c,M_c$ and all gap hypotheses of Theorem 65.1, with $\bar E=k_bu$. Set
+
+$$
+B_{\rm base}=c_0-\lambda q+272\left[\frac{s(1-2q)}{1-2s}+\xi^2\right].
+$$
+
+For $E/u\in[k_a,k_b]$ the same physical state satisfies both (69.1), with $E\ge k_au$, and
+
+$$
+\Delta\ge\gamma[B_{\rm base}-O(k_bu)-T_c(k_bu)]
++\theta k_au+\alpha[h(s)-H_s(u)+R(s,v)]. \tag{69.5}
+$$
+
+*Proof.* Theorem 65.1 gives $G\ge\gamma[M_c-O-T_c]$ for the actual signed cold jump. Add this to the physical decomposition in §69.2 and retain the same bound $K\le H_s(u)-R(s,v)$. The identity $\delta_{16}=\gamma(B_{\rm base}-M_c)+\alpha h(s)$ cancels $M_c$. The positive energy term uses $k_a$, and the cold compression errors use the upper bound $\bar E=k_bu$. This gives (69.5). Both floors concern identical entropy and energy variables, so their maximum is a lower bound on a whole tile and energy interval. No simultaneous attainment of separate scalar minima is needed.
+
+The all-complex proof of Theorem 65.1 is essential here: the graph compression retains $Z$ in every block, performs the phase-sensitive constant/linear cancellation using $\operatorname{Tr}(HL)$ before taking absolute values, and estimates the two directed high/low terms separately with weights $256,16$. Interlacing bounds the total low mass $\ell\le\eta$, with no dimension factor. Only the positive high-block inverse justified by $m>0$ is used; there is no inverse of $\rho$. Thus this combination retains the signed physical proof at all PSD ranks.
+
+For clarity, the exact occupation monotonicity used by the new replay is also recorded. With $s,v,k_a,k_b$ fixed, all $q$ dependence in (69.5) lies in $\xi$, $a=\sqrt{\xi(1-\xi)}$, $b=1-\xi$, $c=\xi$ and the directed capped bounds of Theorem 65.1. Put $j=1/(1-2s)$, $a'=j(1-2\xi)/(2a)$, $k=\sqrt\kappa$, $f_1=b+ck+ag$, $f_2=bk+c+ag$. Direct differentiation gives
+
+$$
+\begin{aligned}
+f_1'&=-j+jk+a'g,& f_2'&=-jk+j+a'g,\\
+O'&=272a'\eta+2d\sqrt s[a'(176c+96b)+80aj]\\
+&\quad+s[352f_1f_1'+192f_2f_2'+(1088k-544)aa'],\\
+B_{\rm base}'&=-\lambda+544(\xi-s)/(1-2s).
+\end{aligned}
+$$
+
+The derivatives of the three uncapped directed bounds are respectively $-j+2a'\epsilon+j\epsilon^2$, $j+2a'\epsilon-j\epsilon^2$, and $a'(1+\epsilon^2)$. For $\min(1,F)$ use $F'$ below the cap, zero above it, and the convex hull of zero and the enclosure of $F'$ when the interval crosses the cap. Call the capped bounds $B,C,L$ and their derivative enclosures $B',C',L'$. For $c_b=256\eta^{2/3}+16\eta^{1/3}$ and $c_c=256\eta^{1/3}+16\eta^{2/3}$,
+
+$$
+T_c'=2c_bBB'+2c_cCC'+544\eta LL'.
+$$
+
+Thus `cold_formula(..., derivative=True)` encloses precisely $\gamma(B_{\rm base}'-O'-T_c')$. Recovery and the other terms are independent of $q$. The capped functions are Lipschitz on the certified compact domain. A strictly positive lower derivative almost everywhere implies monotonicity on the entire interval. Before using (69.5) at $q=643/10000$, the replay proves this positivity over the whole $[643/10000,329/5000]$ slab, for the whole $(s,v)$ tile and energy bin. If certification fails, it does not use that cold floor. The warm $C(s,q)$ monotonicity uses the inherited directed-root derivative argument in `cold_cell`, whose signs are checked exactly.
+

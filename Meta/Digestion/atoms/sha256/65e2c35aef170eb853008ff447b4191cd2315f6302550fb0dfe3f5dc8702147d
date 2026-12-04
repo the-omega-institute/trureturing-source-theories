@@ -1,0 +1,59 @@
+### 69.2. Physical entropy, energy and recovery inputs
+
+Theorem 46.1 and the entropy/recovery results of the preceding volume give the physical identities and inequalities
+
+$$
+\begin{aligned}
+\Delta&=\delta_{16}(\sigma)+G+\theta E+(1-\theta)(J_\sigma+R_\sigma)-\alpha K,\\
+\delta_{16},G,J_\sigma,R_\sigma&\ge0,\qquad
+K\le h(s),\qquad K\le H_s(u)-R(s,v),\\
+H_s(u)&=s h(u/s)+(1-s)h(u/(1-s)),\\
+E\le1/3&\Longrightarrow \frac29\|D_w\|_{\rm HS}^2\ge p\ge2u,\qquad
+D_w=\sqrt8\,SJ_w-J_wS.
+\end{aligned}
+$$
+
+Here $p$ is the squared Hilbert–Schmidt distance of $S$ to $\{\sqrt{d_2}\otimes T:T=T^*\}$; also $p\le E$. The cold remainder $G$ is for the actual signed jump. Warm occupation pinching preserves the jump and linear field and contracts the cold energy by convexity and covariance. Its two pinched jumps $e,-e$ have the same one-qubit energy; convexity and homogeneity give $E_{16}(\rho;J_c)\ge E_{16}(\mathcal P_w\rho;J_c)\ge E_{16}(\sigma;e)$, hence $G\ge0$. This explicitly corrects the inherited loose wording that pinching preserves the whole energy. Cold eigenbasis pinching preserves $J_w$, giving $J_\sigma\ge0$; the one-qubit theorem gives the conditional remainders. These are physical matrix inequalities.
+
+Retain the maximum of all three measured recovery penalties:
+
+$$
+\begin{aligned}
+p_0&=1-(1-s)v,& r_0&=1-(1-s)v(2-v),&p_1&=sv,&r_1&=sv(2-v),\\
+R_{\rm old}&=s(1-s)v^2(1-v)^2,\\
+R_H&=s H_2(p_0,r_0)+(1-s)H_2(p_1,r_1),\\
+R_{\rm KL}&=s d(p_0\Vert r_0)+(1-s)d(p_1\Vert r_1),\\
+R&=\max(R_{\rm old},R_H,R_{\rm KL}),\\
+H_2(p,r)&=(\sqrt p-\sqrt r)^2+(\sqrt{1-p}-\sqrt{1-r})^2.
+\end{aligned}
+$$
+
+There is no factor $1/2$ in $H_2$. The analytic recovery inputs retain their prior attribution and normalization: entropy data processing; Junge–Renner–Sutter–Wilde–Winter, [arXiv:1509.07127v3](https://arxiv.org/abs/1509.07127v3), Theorem 2.1 and Remark 2.2; and Sutter–Berta–Tomamichel, [arXiv:1604.03023v3](https://arxiv.org/abs/1604.03023v3), Corollary 4.2.
+
+Put $x=s^{1/3}$, $y=(1-s)^{1/3}$, $\xi=(q-s)/(1-2s)$, and
+
+$$
+\begin{aligned}
+M_1&=(x^2+(y^2-x^2)\xi)(y-(y-x)\xi),\\
+M_2&=(x+(y-x)\xi)(y^2-(y^2-x^2)\xi),\\
+c_0&=1-(\alpha/\gamma)\log(4097/4096),\qquad\lambda=1056/273,\\
+C(s,q)&=\gamma[c_0-\lambda q+256(q-M_1)+16(q-M_2)].
+\end{aligned}
+$$
+
+The complex phase of the cold marginal cancels in its directed traces. The exact identity $\delta_{16}(\sigma)=C(s,q)+\alpha h(s)$ yields
+
+$$
+\Delta\ge C(s,q)+\theta E+\alpha[h(s)-H_s(u)+R(s,v)]. \tag{69.1}
+$$
+
+We also retain the full finite gain $49/2304$ on $s\le1/500$, $v\ge19/20$ from Theorem 64.1. The only inherited all-energy cold sectors consumed by this replay are the following literal regions:
+
+| Source | $s$ | $v$ | $q$ | Strict deficit margin |
+| --- | --- | --- | --- | --- |
+| Theorem 65.2, first sector | $[1/1250,3/2500]$ | $[19/20,1]$ | $[1/25,17/250]$ | $1/50000$ |
+| Theorem 65.2, second sector | $[3/2500,1/500]$ | $[49/50,1]$ | $[1/25,17/250]$ | $1/100000$ |
+| Theorem 67.2, sector B | $[1/1250,3/2000]$ | $[47/50,1]$ | $[8/125,17/250]$ | $1/100000$ |
+
+These are used as established all-energy theorems. Their older subdivisions are not newly replayed in §69.7. Every listed $q$ range contains the entire new interval.
+

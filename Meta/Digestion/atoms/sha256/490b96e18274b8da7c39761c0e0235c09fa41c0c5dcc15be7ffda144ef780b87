@@ -1,0 +1,13 @@
+### 69.8. Exact receipt and independent audit
+
+The original replay and the independent fresh-process replay both exited 0 with status `PASS` under Python 3.12.13. The independent proof audit returned `PASS` for the new analytic extension relative to the explicitly inherited physical inequalities and sectors. It checked the complex-block identity, variable directed ratio, signed cold/recovery combination, capped derivatives, full cover, high-energy and singular cases, and actual Gibbs equality. Its pinching-wording correction is incorporated explicitly in §69.2. The 47 receipt fields other than elapsed time and peak memory match recursively and exactly. This is analytic proof and exact arithmetic; no Lean/kernel or official acceptance is asserted.
+
+| Certificate item | Exact result |
+| --- | --- |
+| Accepted / tested $s$ cells | 1725 / 3443 |
+| Accepted / tested $v$ tiles | 23705 / 31885 |
+| Accepted energy bins | 23982 |
+| Cold/recovery energy bins | 6006 |
+| Maximum energy depth | 11 |
+| Exact $sv$ area | 23/1000 |
+| Exact $sqv$ volume | 69/2000000 |
