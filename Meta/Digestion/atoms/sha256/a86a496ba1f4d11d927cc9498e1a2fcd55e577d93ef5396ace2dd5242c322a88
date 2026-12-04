@@ -1,0 +1,42 @@
+**Theorem 42.1 (Endpoint without directed-span continuity).** At $h=1$, with the alternative orientation labels identified in their single physical image,
+
+$$
+ 1-\kappa(1)^2\le1458r^4=\frac{18}{390625},\qquad
+ 0<C_2(1)\le\frac{599907147856}{2124305340444886883}
+                         <\frac{E_{\rm pair}(1)}{100}.
+\tag{42.1}
+$$
+
+*Proof.* In the true $(0,0)$ seven-edge sector, project onto even counts of each loop and odd counts of each of the three undirected edges. Call this coarse coordinate projection $\Pi$. At $\delta=0$ it is a sum of invariant directed-parity projections. At $\delta=1$ the six effective entry functions are the three loops and the three undirected edges. At each of the three phases there is one diagonal and one off-diagonal constant, differing by $r$, both exceeding the cosine amplitude. Their twelve simple branch points are distinct by the rotated-ray argument of Lemma 41.1. The six independent monodromies prove that $\Pi$ preserves the alternative span. Directed parity at $h=1$ is not assumed.
+
+Balance makes the signed circulation of a closed word the same integer on each side of the triangle. Odd undirected counts force odd circulation, and length seven forces it to be $+1$ or $-1$, since absolute circulation at least three would need nine edges. Subtract the directed triangle with this sign. The remainder is exactly two units, each a doubled loop or an opposite directed pair.
+
+For each $\delta\in\{0,1\}$ write $B_{\delta,\sigma}(\epsilon,t)$ for the three-entry product of the directed backbone with circulation sign $\sigma$. Transposition reverses $\epsilon$ and exchanges the two products. The positive scalar
+
+$$
+ A_\delta(t)=\frac{\sqrt{B_{\delta,+}(\epsilon,t)}
+                        +\sqrt{B_{\delta,-}(\epsilon,t)}}2
+$$
+
+is independent of $\epsilon$. Project the physical vector with $\Pi$, multiply by $\sqrt3/A_\delta(t)$ and average over both orientations and the full angle circle, obtaining $x_\delta$ in the actual full class span. For either backbone sign the orientation average of its square root divided by $A_\delta$ is exactly one. The residual factors are independent of $\epsilon$, so both signs cancel their backbone inside this same coarse projection. The scalars are bounded and nonzero; duplicate labels at $\delta=1$ merely average the same physical vector.
+
+For a loop the residual factor is $g_\delta=H_e+\beta_\delta S_e(t)$. For an opposite pair it is $\sqrt{g_\delta^2-\gamma_\delta^2J_e^2}$. These factors are at most $b/3=79/225$, and $g_\delta\ge a/3=8/25$. At the null, rationalization bounds the opposite-pair factor's deficit from $g_0$ by $r^2/(12g_0)\le25r^2/96$. Replacing two such factors by their symmetric counterparts costs at most $2(79/225)(25/96)r^2$. The difference of the angle-averaged pure symmetric products at one and zero is $(3r^2/4)\mathbb E S_eS_f$, of absolute value at most $r^2/6$. Hence each coordinate difference obeys
+
+$$
+ |(x_1-x_0)_{\rm word}|\le
+ \left(\frac16+2\frac{79}{225}\frac{25}{96}\right)r^2
+ =\frac{151}{432}r^2<\frac{r^2}{2}.
+$$
+
+There are at most $3^6=729$ legal words, so $\|x_1-x_0\|^2\le729r^4/4$. The source cycle witness plane lies inside $\Pi$. Its two normals at zero and one are independent and orthogonal to the respective full spans, so the plane is orthogonal to their full intersection. On its extra-loop profiles the backbone cancellation is exact and the identities of Lemma 41.2 still hold. Thus the intersection-removed vectors have squared norms at least $m_*^2>1/8$. The same line-distance argument yields $1-k(1)^2\le1458r^4$. The separate plane coefficient $25/562448656$ is smaller than $1458r^4$, proving the claimed bound for $\kappa$ as well.
+
+Put $D_1=1458r^4$. Equation (41.5) remains valid at one. Therefore
+
+$$
+ C_2(1)\le\frac{pD_1}{7(1-pD_1)}
+ =\frac{599907147856}{2124305340444886883}<\frac{2}{49375\cdot100}
+ \le\frac{E_{\rm pair}(1)}{100}.
+$$
+
+For an elementary rational check, $p<43/1000$ and $D_1<47/10^6$ imply that the middle expression is less than $2021/[7(10^9-2021)]<2/(49375\cdot100)$. $\square$
+

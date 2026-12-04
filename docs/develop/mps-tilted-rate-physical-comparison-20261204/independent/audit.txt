@@ -1,0 +1,187 @@
+INDEPENDENT MATHEMATICAL REVIEW — APPROVE
+
+Approved claim and exact scope
+
+For the full physical O(2) classes of Theory dev commit
+34b900aec76f4bb7ce3b52ea43657c10575ca253, with the exact canonical
+p=2099675017496/48944091796875 and kappa=min(k,k_plane) of §§36–39,
+
+  0<C_2(h)<E_pair(h)  for every 0<h<=1.
+
+More precisely, proof.txt establishes, for 0<h<1,
+
+  1-kappa(h)^2 <= (154/932080815) h^2,
+  C_2(h) <= [4199350034992/4147258968010555614431] h^2
+          < E_pair(h)/40000,
+  E_pair(h) >= (2/49375) h^2.
+
+The separate endpoint-h1.txt argument establishes
+
+  1-kappa(1)^2 <= 1458/75^4 = 18/390625,
+  C_2(1) <= 599907147856/2124305340444886883
+          < E_pair(1)/100.
+
+No substantive mathematical gap was found in these claims. Both complete
+orientation circles are used before the alternative's physical orientation
+labels coalesce at h=1. The endpoint conclusion is proved separately; it is
+not obtained by assuming continuity of the directed-parity span at h=1.
+
+This approves failure of the canonical scalar envelope's sufficient all-s
+criterion C_2>=E_pair. At s_2=D_Ber(v_2||p)/7, §39 gives
+L(s_2)-s_2=C_2<E_pair. It proves no lower bound on the physical floor or
+physical error, no minimax obstruction or equality, and no obstruction to a
+marked-transfer refinement. It does not locate s_2 inside the residual band
+left by the separate endpoint floor estimates. The comparison uses the full
+class constants; it is not an optimality claim for restricted prior supports.
+
+Directed and undirected monodromy
+
+For 0<=delta<1, in one fixed orientation the nine entry functions have three
+phases separated by 2pi/3 and three distinct constants at each phase. The
+diagonal constant exceeds either off-diagonal constant: their difference
+is r minus or plus gamma_delta/sqrt(3), and gamma_delta<=r/2. Every constant
+exceeds the cosine amplitude. Each Laurent polynomial consequently has
+two simple nonzero roots on its phase's rotated negative ray. On one ray
+the inner roots lie strictly inside the unit circle and the outer roots
+strictly outside; distinct positive constants give different roots. Thus
+all eighteen roots are distinct.
+
+Continuation around an individual root flips exactly its own square root.
+For any constant linear relation among the physical coordinate functions,
+the corresponding sign-character averages isolate each directed parity.
+The integer-power factors are rational and single valued. Hence the
+coordinate parity projections preserve the annihilator, and by orthogonal
+self-adjointness preserve the actual class span. Common poles do not spoil
+the independent loops about the distinct roots. Real spans follow by taking
+real parts. The argument applies separately on each orientation circle,
+and therefore to their sum.
+
+At delta=1 there are six effective functions: three loops and three
+undirected edges. Each phase has one diagonal and one off-diagonal constant,
+differing by r; both exceed the amplitude. Their twelve roots are distinct
+by the same reasoning. This isolates six undirected parities, not nine
+directed parities. The endpoint projection in endpoint-h1.txt is exactly
+such an invariant projection. At delta=0 it is a sum of directed-parity
+projections, so it also preserves the null span.
+
+Physical vectors and the two backbone signs
+
+In the interior directed-cycle sector, n=eta+2m with sum m=2. Balance forces
+m to be two loops or an opposite directed pair. Dividing each parity-projected
+physical vector by its own strictly positive directed-backbone square root
+is an allowed scalar operation on a span vector. Equal orientation averaging
+cancels the skew terms linear in epsilon. Full-angle averaging then gives
+exactly H_e H_f+beta_delta^2 T_ef+gamma_delta^2 J_e J_f. It does not change
+the physical mixtures or their priors.
+
+For the endpoint's coarse sector, vertex balance makes the signed circulation
+the same integer on all three sides. Odd undirected counts make it odd, and
+length seven makes it +1 or -1. Subtracting the corresponding directed
+triangle leaves exactly two units, each a doubled loop or an opposite pair.
+This is a unique count decomposition for every word in the coarse sector.
+
+Write A_delta(t)=(sqrt(B_delta,+)+sqrt(B_delta,-))/2, with the dependence on
+delta understood in the endpoint note. Transposition at fixed symmetric
+angle exchanges the two backbone products. For either circulation sign,
+
+  (1/2) sum_epsilon sqrt(B_delta,sigma(epsilon,t))/A_delta(t) = 1.
+
+All residual loop or opposite-pair factors are independent of epsilon. Thus
+the shared positive normalization used in the note cancels the backbone
+for both signs at once. It never requires an unavailable directed-parity
+projection at h=1. The normalizing scalars and all integrands are bounded
+for fixed delta; finite-dimensional spans are closed under these averages.
+Repeated orientation labels at delta=1 simply give the same physical vector.
+
+Endpoint estimate
+
+A null opposite-pair unit has factor sqrt(g_0^2-r^2/12). Rationalization and
+g_0>=8/25 give its deficit from g_0 at most (25/96)r^2. Both factors are at
+most 79/225. The angle-averaged symmetric product changes by at most r^2/6.
+The resulting absolute coordinate difference is bounded by
+
+  [1/6+2(79/225)(25/96)]r^2 = (151/432)r^2 < r^2/2.
+
+Independent enumeration finds 168 words in this coarse sector, 84 for each
+circulation sign, with 21 two-unit profiles per sign. The note's larger
+729-word bound is therefore valid. Its squared-distance bound
+729r^4/4 follows without any angular quadrature or numerical square roots.
+
+Intersection removal and canonical angles
+
+The source's cycle witness plane has orthogonal u,v with squared norms
+11/5 and 20/3. Its normal (1-C_delta)u-C_delta v annihilates the FULL
+closure-delta span, for both orientations. Since C_h>C_0, the two normals
+span the witness plane, so that plane is orthogonal to the full intersection
+I=S_0 intersect S_h. This reasoning does not replace I by an intersection
+of projected images.
+
+The witness's loop-profile supports lie in the endpoint coarse projection;
+both directed cycle witness supports were checked explicitly. Their extra
+factors are loops, so the shared endpoint normalization preserves the same
+inner-product identities as in the interior. In either construction,
+
+  <u,x_delta>=L^2 C_delta,  <u+v,x_delta>=L^2,
+  ||Proj_Pw x_delta||^2=L^4 A(C_delta)
+      >=144990349/1113750000 > 1/8.
+
+For y_delta=(Id-Proj_I)x_delta, one has y_delta in S_delta intersect I^perp,
+the same norm lower bound, and ||y_h-y_0||<=||x_h-x_0||. The distance from
+y_h to the line through y_0 bounds the sine of their actual angle. These
+are actual intersection-removed class vectors, so their absolute cosine is
+a lower bound on the canonical maximum k(h). The plane projection is used
+only to keep their norms positive, not to infer a full-space angle from an
+arbitrary projected angle.
+
+The separate scheme also matters because kappa is a minimum. Taking the
+(S,V)=(3,12) plane in the source formula gives
+1-k_plane(h)^2<=(25/562448656)h^2. This coefficient is below the interior
+coefficient D and below the endpoint D_1. Both pieces of the minimum are
+therefore bounded in the required direction.
+
+Enumeration, constants and rates
+
+The 729 rooted seven-edge words give exactly the proposed 21-word directed
+sector. Its nine extra-edge profile multiplicities are 5,1,1,3,3,1,3,3,1.
+The covariance/skew categories have seven words apiece. Independently summing
+the exact quadratic coordinate polynomials gives
+
+  ||x_h-x_0||^2=r^4 h^2(35/54+7h^2/216)
+              <=(49/72)r^4 h^2.
+
+All 36 canonical witness planes across the nine endpoint sectors were
+rebuilt from legal words, checking their norms and mutual support
+disjointness. The exact source probability was reconstructed from
+L^4(6m^3 A_0+2Lm^2 B_0), with m=8/25, rather than merely matching its digits.
+
+For arbitrary null/alternative angles, orthogonality of symmetric and skew
+plane operators gives Frobenius distance squared at least r^2 h^2. The
+opposite-orientation minimum is r^2(h^2-2h+2), also at least r^2h^2 on the
+physical domain. Applying source (15.5) at a maximizing pair and using
+-log(1-t)>=t gives E_pair(h)>=(2/49375)h^2, including h=1.
+
+Finally -log(1-t)<=t/(1-t), with t=p(1-kappa^2), gives precisely the stated
+interior and endpoint upper constants. The two strict comparisons were
+checked as rational inequalities, including the narrow interior 1/40000
+comparison. Strict positivity follows from p>0 and 0<kappa<1 at h>0.
+
+Evidence and boundaries
+
+Read directly: ../proof.txt, ../endpoint-h1.txt, ../verify.py and canonical
+STATIONARY_EDGE_MPS_SEGMENTED_MEASUREMENTS §§1,15,17,19,35–40 at the pin above.
+The source checkout matched that pin. The supplied verifier passed 127
+checks; its sole output write was redirected in memory to this directory's
+author-replay.json, preserving the original verifier and author artifacts.
+independent_check.py imports no author code and passed its 30 grouped exact
+checks, including exhaustive support assertions in all nine endpoint sectors.
+Input hashes and rational constants are retained in independent-results.json.
+Finite replay supports the audit; the continuum monodromy, span and projector
+arguments are the analytic reasoning reviewed above.
+
+This is independent Codex mathematical approval of the limited comparison,
+not Lean/kernel verification or official mathematical acceptance. No
+subdelegation, runtime control, Git change, worktree, download or external
+publication was used. Audit outputs are confined to this independent
+directory, apart from the explicitly required SSHX result and completion
+artifacts. No disposable worktree or temporary test copy remains; the audit,
+checker and exact evidence are retained as the review deliverables.

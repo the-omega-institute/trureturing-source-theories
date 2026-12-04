@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "checks": {
+    "endpoint_constant_is_uniform_constant": true,
+    "interior_constant_below_uniform_constant": true,
+    "canonical_probability_is_normalized": true,
+    "uniform_constant_below_stated_decimal_rational": true,
+    "uniform_angle_rate_strictly_below_pair_lower_rate": true,
+    "specific_failed_floor_exponent_strictly_below_pair_lower_rate": true,
+    "bernoulli_variance_upper_bound": true,
+    "all_log_denominators_positive": true,
+    "tilted_probability_difference_coefficient": true,
+    "chi_square_coefficient_identity": true,
+    "strict_tilt_is_below_p": true
+  },
+  "constants": {
+    "p": "2099675017496/48944091796875",
+    "Dstar": "18/390625",
+    "angle_rate_upper_coefficient": "18/2734249",
+    "s2_upper_coefficient": "81/1068016799143",
+    "E_pair_lower_coefficient": "2/49375"
+  },
+  "input_sha256": {
+    "proof.txt": "9cb1e646204dfb46c81bdc4153e5c33294f23f011bc38b6b40aea25501302322",
+    "endpoint-h1.txt": "15fecd83ccc6f39c7fea411946062ff82276a6c84cbf29f593a64f29de02ec31",
+    "uniform-angle-limit.txt": "76e5fc64364b63558a6e382ca9a93715577e93781ed3a9124884d69658f1986b",
+    "independent/audit.txt": "99c8f606f9f8bb65af0908544120cc494d0c9c1ea0491ab8307ba79d80dbace8",
+    "check-addendum.py": "ea85cc247e6e8c404575c2ea97655c5a436f120eec1c8567dff273ddfaef960b"
+  },
+  "analytic_scope": "The normalized-law inequality and Bernoulli KL inequality are proved in addendum-audit.txt; rational checks do not replace them."
+}

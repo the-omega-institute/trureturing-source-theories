@@ -1,0 +1,28 @@
+**Lemma 41.1 (Directed parity preserves the actual interior spans).** For $0\le\delta<1$, in any fixed true seven-edge endpoint sector and on either full orientation circle, the orthogonal coordinate projection onto each specified vector of nine directed-edge count parities preserves the physical class span. It also preserves the sum of both orientation spans.
+
+*Proof.* The nine physical entry functions have the form
+
+$$
+ f_e(t)=c+q_\delta\cos(t+\phi_k),\qquad q_\delta=\frac{r(1+\delta)}3,
+ \qquad c\in\left\{\frac L3,\frac{1-r}3+\frac{\gamma_\delta}{\sqrt3},
+                              \frac{1-r}3-\frac{\gamma_\delta}{\sqrt3}\right\}.
+$$
+
+There is one of each constant at each phase. The constants at a phase are distinct because $\gamma_\delta>0$ and $r>\gamma_\delta/\sqrt3$. Each constant exceeds $q_\delta$: even the smallest exceeds $(1-r)/3-r/2>2r/3\ge q_\delta$. With $z=e^{it}$, the two simple nonzero roots of $f_e$ are
+
+$$
+ e^{-i\phi_k}\left[-\frac c{q_\delta}
+             \mathbin\pm\sqrt{\left(\frac c{q_\delta}\right)^2-1}\right].
+$$
+
+Different phases give different rotated negative rays. At one phase, distinct constants give disjoint roots, with one root inside and one outside the unit circle. All eighteen roots are therefore distinct. The common poles at zero and infinity do not prevent loops around these individual roots.
+
+For a legal physical coordinate with edge counts $n_e$, write $n_e=\eta_e+2m_e$. Up to its common stationary scalar, that coordinate is
+
+$$
+ \prod_e f_e^{n_e/2}=\left(\prod_e\sqrt{f_e}^{\,\eta_e}\right)
+                                    \prod_e f_e^{m_e}.
+$$
+
+A constant linear relation among these coordinates is analytic near the real circle. Continuation around a unique root of $f_e$ flips just its square root. Sign-character averaging over these continuations isolates each parity subrelation, which must vanish separately. Thus every parity projection preserves the annihilator of the class span, and by self-adjointness preserves the span itself. This argument applies separately on both orientation circles and hence to their sum; real spans follow by taking real parts. Normalized and unnormalized bridges have the same span because their scalar normalizations are everywhere nonzero. $\square$
+

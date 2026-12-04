@@ -1,0 +1,17 @@
+## 41. Physical comparison of the count tilt and the pair rate
+
+This append follows §§37–40 at Theory dev `34b900aec76f4bb7ce3b52ea43657c10575ca253`. It resolves the physical comparison left open in Theorem 39.2, using exactly its full-class $p,\kappa,C_2$ and $E=E_{\rm pair}(h)$. Fix $0<h\le1$ independently of $T$. Both hypotheses retain their complete $O(2)$ frame classes; a single frame is shared across all genuinely independent stationary blocks under each hypothesis, and the two frame priors are independent arbitrary Borel probability measures, including atomic, singular, supply-dependent and continuous Haar priors. At $h=1$ the alternative orientation labels are pushed forward to their single physical circle. The original trace-one mixtures, endpoint masses, common $q$, positive eigenvalues and floor denominator of §37 are unchanged.
+
+Write $P=\mathbf1\mathbf1^T/3$, $Q=I-P$, $r=1/75$, $L=1+2r=77/75$, $a=24/25$ and $b=79/75$. The physical matrices and their one-orientation parametrization are
+
+$$
+\begin{aligned}
+ M(W,\delta)&=P+rQ+r(uv^T+\delta vu^T),\\
+ M_\delta^\epsilon(t)&=H+\beta_\delta S(t)+\epsilon\gamma_\delta J,\\
+ H&=P+rQ,\qquad \beta_\delta=\frac{r(1+\delta)}2,\qquad
+ \gamma_\delta=\frac{r(1-\delta)}2,\qquad \epsilon\in\{+1,-1\}.
+\end{aligned}
+$$
+
+Here $S(t)$ is symmetric traceless on $\mathbf1^\perp$, with eigenvalues $+1,-1$, and $J$ is a fixed orthogonal skew plane operator. Both have squared Frobenius norm two. The three diagonal entries of $S$ are $(2/3)\cos(t+\phi_k)$ with phases separated by $2\pi/3$; for distinct $i,j$ and remaining vertex $k$, $S_{ij}=S_{kk}$. Diagonal entries of $J$ vanish and its off-diagonal entries are $\pm1/\sqrt3$.
+

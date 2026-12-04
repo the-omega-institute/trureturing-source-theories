@@ -1,0 +1,52 @@
+DELIVERY-OWNER INDEPENDENT AUDIT OF uniform-angle-limit.txt — APPROVE
+
+The delivery owner read the addendum separately from the supplied independent
+review of proof.txt and endpoint-h1.txt. The original independent/audit.txt
+is preserved; its approval is not extended retrospectively to this addendum.
+No additional agent, external reviewer or formal verification is claimed.
+
+The common geometry bound is valid on every fixed 0<h<=1: the interior
+constant 154/932080815 is less than Dstar=18/390625, and the endpoint
+constant is exactly Dstar. Thus 0<d=1-kappa^2<=Dstar*h^2<1. Applying
+-log(1-x)<=x/(1-x) gives
+ a_kappa<=Dstar*h^2/[7(1-Dstar)]<(2/49375)*h^2<=E_pair(h).
+The exact strict comparison is checked in check-addendum.py. This argument
+does not assume continuity of the directed class span at h=1.
+
+For one genuinely stationary block, N=floor(T/7) and any integer count
+0<=J<=N, the pointwise inequality kappa^(2J)>=kappa^(2N) follows from
+0<kappa<1. Under ANY normalized probability law, including the actual
+endpoint-dependent marked-path law at a fixed frame or either normalized
+prior mixture, its average Q_T has
+ 0<=-log(Q_T)/T<=-(2N/T)log(kappa)<=(a_kappa).
+No iid law, independence among steps, particular success probability or
+limiting empirical-count law is required. Any subsequential exponential
+rate therefore is at most a_kappa<E_pair. This is a bound on this scalar
+squared-count-angle weight. It is not a lower bound on the original F(q),
+K, statistical risk, or a receiver's error. An unnormalized endpoint mass
+must not silently be inserted into this normalized Q_T. The physical
+mixtures and their original masses stay unchanged. More precise local
+overlap factors or retained coherent marked information are outside the
+obstruction; the independent Fourier small-floor estimate remains valid.
+
+The second claim uses the particular canonical binomial-envelope minimizer,
+not a minimizer of the exact marked law. For v=p(1-d)/(1-pd),
+ p-v=p(1-p)d/(1-pd)>0 and 0<v<p<1.
+Strict convexity of Bernoulli relative entropy yields D_Ber(v||p)>0.
+Applying log(x)<=x-1 separately to both terms gives
+ D_Ber(v||p)<=v(v/p-1)+(1-v)((1-v)/(1-p)-1)
+             =(v-p)^2/[p(1-p)]
+             =p(1-p)d^2/(1-pd)^2.
+Since p(1-p)<=1/4, d<=Dstar*h^2, 1-pd>=1-Dstar and h^4<=h^2,
+ 0<s2<=Dstar^2*h^4/[28(1-Dstar)^2]
+       <(2/49375)*h^2<=E_pair(h).
+Thus the specific failure L(s2)-s2=C2<E_pair occurs in (0,E_pair).
+No comparison to c_h or to the residual band of section 15 has been made.
+
+The delivery owner actually replayed verify.py (127 exact checks) and
+independent/independent_check.py (30 grouped exact checks), and ran the
+separate addendum checker. Their exact rational arithmetic corroborates
+the constants; the continuum span/monodromy and the normalized-law/KL
+arguments remain analytic proofs. Both full O(2) class spans, shared-frame
+constraints and independent Borel priors of sections 37--39 are retained.
+The geometric span averages in the proofs do not replace statistical priors.

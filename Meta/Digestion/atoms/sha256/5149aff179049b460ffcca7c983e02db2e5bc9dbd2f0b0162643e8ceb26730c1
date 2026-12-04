@@ -1,0 +1,22 @@
+**Proposition 43.1 (Normalized exact count laws cannot repair this scalar weight).** For every fixed $0<h\le1$, set $\Delta(h)=1-\kappa(h)^2$ and $D_*=18/390625$. Then
+
+$$
+ 0<\Delta(h)\le D_*h^2,\qquad
+ a_\kappa\le\frac{D_*h^2}{7(1-D_*)}
+           <\frac{2}{49375}h^2\le E_{\rm pair}(h).
+\tag{43.1}
+$$
+
+In one stationary block of length $T$, let $N=\lfloor T/7\rfloor$ and let $J$ be any informative-step count with $0\le J\le N$, under any normalized probability law. In particular this may be the actual endpoint-dependent marked-path law, or its normalized integral under either physical prior. If the only retained overlap factor per informative step is the single full-class $\kappa^2$, then its scalar count-weight average $Q_T=\mathbb E[\kappa^{2J}]$ satisfies
+
+$$
+ \kappa^{2N}\le Q_T\le1,\qquad
+ 0\le-\frac1T\log Q_T\le-\frac{2N}{T}\log\kappa
+                                      \le a_\kappa<E_{\rm pair}(h).
+\tag{43.2}
+$$
+
+*Proof.* The interior constant in (41.4) is smaller than $D_*$, while (42.1) gives exactly $D_*$ at the endpoint. Apply $-\log(1-x)\le x/(1-x)$ and use $\Delta\le D_*h^2$, $h\le1$. The strict rational comparison is $D_*/[7(1-D_*)]=18/2734249<2/49375$. Pointwise, $0<\kappa<1$ and $J\le N$ imply $\kappa^{2J}\ge\kappa^{2N}$. Averaging under a normalized law proves (43.2), without independence of steps or a binomial approximation. $\square$
+
+Thus the exponential rate of this squared count-angle weight is too small even if every step is informative. Using the exact Markov count law while retaining that same single worst angle cannot reach $E_{\rm pair}$ at the zero-floor end of this scalar argument. This statement concerns $Q_T$, not a lower bound on the physical $F$, $K$ or statistical risk. It permits improvements using more precise local overlap factors or coherent information in marked steps; it also leaves the separate Fourier-analytic small-floor bound intact. No unnormalized endpoint mass is inserted into $Q_T$, and no physical state or prior has been replaced.
+
