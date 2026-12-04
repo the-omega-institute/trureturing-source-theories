@@ -1,0 +1,250 @@
+Independent SSHX review of the varying-slope physical Q6.1 theorem
+Verdict: APPROVE. No blocking mathematical or implementation defect found.
+2026-12-04. Ordinary proof audit and exact replay, not Lean/kernel verification.
+
+Audited input: ../proof.txt, SHA-256
+d0057975643f2fe5804fc3d12f9e9523552b1e6a0d278403c7c7bfc0bf8493f6.
+The exact paths and hashes of the original local arXiv v1 source, the
+bounded-reset proof/audit, both approved sibling proofs/audits, the reused
+field class, and existing silver/clock Lean sources are in sources.json and
+receipt.json. All eleven inputs were hashed before and after the replay
+and remained unchanged. No source input was executed or overwritten.
+
+1. The original offline protocol and the all-word physical argument agree.
+
+I read Meyerovitch--Young, arXiv:2603.21449v1, Section 4, Equation (6), and
+Question 6.1 in the existing local HTML. The formal definition is
+ V_n=max_{p in W_n(H)} min_{q in W_n(G)} sum_i P(q_i,p_i),
+ V=lim_n V_n/n.
+The surrounding prose has a graph-label typo; the displayed max/min
+definition is unambiguous. Alice commits her entire word before Bob
+chooses his entire walk. There is no online Bob policy restriction.
+With all Bob starts free, the conditional initial row is (0,0), and free
+terminal choice is the minimum of the final row. These are exactly the
+endpoint conventions used in the theorem and in the raw replay.
+
+Direct column minima of all three original matrices, with s=1-alpha, give
+ A: x'=min(x,s)+alpha, dg=-(x-s)_+/2;
+ B: x'=max(x,s)-s,     dg=-(s-x)_+/2;
+ Z: x'=0,             dg=epsilon-|x-s|/2.
+The row is (g+x/2,g-x/2), [0,1] is invariant, and its final minimum is
+g-x/2. The literal outputs at s are A->1, B->0, Z->0. Those contacts are
+distinct; no one-sided limit or free phase reset replaces an original edge.
+
+Split an arbitrary finite word at Z. Its first completed block starts at
+zero, as do all subsequent blocks. In a positive block, a last strict B
+clip can be removed with its entire prefix, since it outputs zero and
+all that prefix's A/B gains are nonpositive. A last strict A clip outputs
+one. It cannot be followed immediately by Z in a positive block because
+epsilon-alpha/2<0, using alpha>1/4 and epsilon<=1/8. Its next letter must
+be uncut B, since A at one would be another strict clip. Replace the
+prefix through that B by A from zero. Both paths now reach alpha, the
+replacement has zero gain, and the removed prefix has strictly negative
+gain. Thus both replacements strictly improve a clipped positive block,
+shorten it, and preserve the phase entering its remaining uncut suffix.
+
+For R=max(0,sup_d r_d), a positive original block is bounded by the
+gain of its shortened uncut return, then by R times the shorter length,
+then by R times its original length. Nonpositive blocks satisfy the same
+bound. The final A/B tail adds no positive center gain, and -x/2 cannot
+increase the terminal score. This proves W(w)<=R|w| for EVERY original
+finite word; it does not assume eventual periodicity. An uncut word has
+bounded terminal loss and rate zero. An uncut prefix followed by Z maps
+the actual zero row to (gain,gain); repetition realizes r_d. Bounded
+within-period remainders give the same lower rate at arbitrary horizons.
+Consequently the claimed all-word renewal formula is exact, also at
+epsilon=0. All finite original connectors and strict clips remain legal.
+
+The physical signed error is
+ delta_d=d*alpha-[floor((d-1)*alpha)+1] in [-s,alpha).
+Positivity implies |delta_d|<2epsilon<=1/4<min(alpha,s), so its integer
+is nearest. Conversely a nearest-integer error with magnitude <2epsilon
+lies inside that same representative interval and is physically realized.
+At duration one the physical error is -s, NOT +alpha. The fictive i=0
+convergent score (epsilon-alpha/2) is strictly negative throughout the
+input range, so allowing that arithmetic line cannot create a winner.
+The replay checks both representative directions and this boundary.
+
+2. The payoff-aware cutoff is uniform in the partial quotients.
+
+For epsilon>0 let M=ceil(1/epsilon), and use the half-open bins
+[j/M,(j+1)/M). Among the M+1 fractional parts of j*alpha a pair lies in
+one bin. Their difference supplies 1<=d<=M with ||d*alpha||<1/M<=epsilon.
+The inequality is strict even when 1/epsilon is an integer. By the phase
+criterion its physical gain is >epsilon/2, hence its rate is
+>epsilon/(2M). Every d>2M has r_d<=epsilon/d<epsilon/(2M). Thus all true
+maximizers have d<=2M. No geometry-only cutoff or bounded-partial-quotient
+assumption enters this argument.
+
+For modest cases the code actually constructs the colliding bin pair.
+For enormous M it does not enumerate the bins: the last convergent with
+q<=M, whose next denominator is >M, has error <1/q_next<1/M and supplies
+an exact arithmetic certificate of the same strict positive lower bound.
+This is an efficient corroborating certificate, not a substitute for the
+all-input pigeonhole proof above.
+
+3. General best approximation excludes all other positive durations.
+
+For consecutive convergent vectors v_i=(p_i,q_i), v_next=(p_next,q_next)
+the determinant is +/-1 and their nonzero signed errors have opposite
+signs. When q_i<=d<q_next, every integer vector (p,d)=A*v_i+B*v_next
+has integer coefficients. If B>0, then A<0; if B<0, then A>0, simply
+from 0<d<q_next. For B!=0, |A|>=1 and the two signed-error contributions
+have the same sign. Thus
+ |p-d*alpha|=|A|*|p_i-q_i*alpha|+|B|*|p_next-q_next*alpha|
+             >|p_i-q_i*alpha|.
+If B=0, then A>=1, with equality of errors exactly when A=1. Therefore
+a positive return in this denominator interval is dominated by the
+positive, physically valid return at q_i. Domination is strict unless
+the duration and numerator are that convergent. In particular, multiples
+and intermediate/semiconvergent denominators cannot tie a positive winner.
+
+Scanning every convergent with q_i<=2M, together with zero, is therefore
+exact. Negative fictive lines may remain in the arithmetic maximum; they
+cannot win. The solver compares all candidate lines and retains ALL exact
+ties. It assumes neither that adjacent crossings are ordered nor that
+every convergent wins. For sqrt(2)/4 at epsilon=1/164 it returns q=17 and
+q=99 with exact value 29/164-sqrt(2)/8; q=82 is strictly worse. For silver
+it independently recovers the q=12,29 tie at
+epsilon=985/34-(348/17)*sqrt(2), with value 29/17-(41/34)*sqrt(2).
+
+I read the existing silverPell_error_formula, silverPell_determinant and
+silver_best_approximation statements/proofs and the clock's
+optimalGain_eq_pell_plateau read-only. I also read the imported generic
+UnimodularApproximationBound.lean. Its opposite-error integer-coordinate
+argument is reusable mathematical infrastructure; the silver declarations
+and running-minimum clock plateau do not themselves establish the varying
+physical reward-per-duration theorem. No new formalization is asserted.
+
+4. The encoded algorithm has polynomial bit cost, including overshoot.
+
+Let L be the combined binary rational-coefficient input length, including
+any submitted threshold. After clearing the two rational denominators,
+epsilon=(u+v*sqrt(2))/w has integers with O(L) bits and w>0. For nonzero
+epsilon, |u^2-2v^2|>=1, while |u-v*sqrt(2)| and w are at most 2^O(L).
+Thus positive epsilon>=2^(-O(L)), and 2M has O(L) bits. This also handles
+strong cancellation; estimating epsilon only from its separate positive
+coefficients would not suffice.
+
+The denominator recurrence gives q_(i+2)>=2q_i, so only O(L) convergents
+are relevant. For a current relevant convergent the next complete quotient
+is recomputed DIRECTLY from the original alpha as
+ x_next=(p_prev-q_prev*alpha)/(q_i*alpha-p_i).
+Its denominator is nonzero. Since p_i,q_i and their predecessors have
+O(L) bits, rationalizing this expression yields field coordinates of
+O(L) bits: all numerator, denominator and nonzero norm coordinates have
+that bound before reduction as well. Its magnitude and its floor can be
+exponentially large numerically, but their integer encodings have O(L)
+bits. Binary search uses exact integer-square sign comparisons in the
+fixed quadratic field and O(L) iterations. The first EXCLUDED denominator
+q_next=a_next*q_i+q_prev also has O(L) bits. The code computes and records
+that overshoot, including near-endpoint cases where it is very large.
+It never enumerates up to a large digit or a large duration cutoff.
+
+All candidate scores have O(L)-bit rational field coordinates. Comparing
+the computed maximum to theta is an exact closed comparison, including
+theta=V and epsilon=0. The proof and code apply to the promised irrational
+alpha in Q(sqrt(2)) in (1/4,1/2) and the stated bonus range. They make no
+claim for unrepresented reals. Threshold input bits contribute their
+ordinary exact comparison cost. The cancelling test
+epsilon=(3-2sqrt(2))^64 exercises a tiny positive bonus with large,
+oppositely signed field coordinates.
+
+5. Power-compressed mechanical words are actual original-edge witnesses.
+
+For a winning p/q, unimodularity gives gcd(p,q)=1. The complete quotient
+identity gives |q*alpha-p|=1/(q*x_next+q_prev)<1/q. For 1<=j<q,
+|j*alpha-j*p/q|<1/q, whereas the noninteger rational j*p/q is at least
+1/q from every integer. Thus both floors agree. Since p>0 and p<q for
+a positive winner, the lower rational word ends in B. Delete that B
+and append Z: the first q-1 letters now agree with the uncut irrational
+path from the actual zero row, for either error sign. Keeping the full
+rational word instead would not be justified; the implementation deletes
+its final leaf explicitly.
+
+For a/b<c/d and bc-ad=1 the mediant floor shifts are
+ n/[b(b+d)] for 0<=n<=b,
+ (d-j)/[d(b+d)] for n=b+j, 0<=j<=d.
+Both are nonnegative and strictly smaller than the parent grid spacing.
+Hence the lower mediant word is lower-parent word followed by
+upper-parent word. At the first digit the word is A^(a_1-1)B. Thereafter
+v_i=v_(i-2)+a_i*v_(i-1); the variable parent remains on its original side
+of the fixed parent, with determinant magnitude one. All a_i mediants
+therefore concatenate one fixed word power on the correct side of the
+older word. The code determines the side by integer cross products and
+builds that power by doubling and binary concatenation.
+
+The number of binary grammar nodes is
+O(i+sum_j log(a_j+1))=O(log q), since q>=product_j a_j and
+i=O(log q). Rightmost-leaf deletion rebuilds at most the grammar depth,
+also O(log q). Explicit node-ID encodings cost an additional
+O(log log q) bits each, still polynomial in L. This distinction between
+node count and encoded bit count causes no gap in the claimed polynomial
+certificate bound.
+
+For alpha=1/3+delta with delta=sqrt(2)/2^k, the convergents begin
+0/1, 1/2, 1/3 and then a growing digit
+ a_3=floor(1/(9delta)-2/3).
+Use epsilon=delta/4. The 1/3 candidate has gain
+delta/4-3delta/2<0, and preceding errors are larger, whereas the cutoff
+proves some positive winner. Every winner therefore lies beyond the large
+digit and must carry its power inside its certificate. These are DIRECT
+near-rational field perturbations; no long continued-fraction prefix is
+materialized to manufacture the input. Runs k=32,128,512,1024 give largest
+digit bit lengths 29,125,509,1021 respectively. At k=1024 the winning
+duration has 1025 bits, and its original-edge grammar has 1553 reachable
+nodes (1554 published when including the full mechanical-word root).
+
+6. Raw min-plus evaluation and exact replay receipts.
+
+Every grammar leaf is one ORIGINAL A/B/Z matrix from the theorem. Every
+internal product is a raw 2x2 min-plus multiplication; no phase formula,
+surrogate reset reward or approximate number is used in that evaluator.
+For each winning root, applying the product to (0,0) gives exactly
+(epsilon-|q*alpha-p|/2, epsilon-|q*alpha-p|/2). Two-period products and
+the raw period graph's minimum cycle mean agree with this gain. The
+published JSON is read back, its full convergent table is rechecked, and
+all original matrix products are recomputed solely from its nodes.
+
+Each raw product entry is the sum of q original field entries along a
+minimizing Bob walk. A fixed common denominator of the input payoff
+coordinates has O(L) bits, and all integer multiplicities are bounded by
+q. Thus the coefficients have O(L+log q)=O(L) bits. Choosing the minimum
+does not introduce a new arithmetic operation beyond comparison; the
+SLP therefore evaluates in polynomial bit time as claimed.
+
+Final command: python3 -B replay.py, exit 0, 2.826 seconds in one process.
+The final receipt contains:
+ - 17 parameter cases and 19 exact compressed winning products/read-backs;
+ - 10 modest physical scans, 2660 duration comparisons in total, largest
+   individual cutoff 1450; no enormous-duration brute force;
+ - 10640 general unimodular integer-coordinate checks, including 55
+   strictly dominated positive nonconvergent returns;
+ - 10 literal pigeonhole certificates, 60 physical closed-threshold
+   comparisons, and 9 zero-bonus closed-threshold cases;
+ - 126 original column-minimum/endpoint checks;
+ - all 720 Alice words of lengths 1..4 in the tested three-slope/two-bonus
+   grid, against all 18648 corresponding Bob walks;
+ - 12285 shortening candidates, with 26 positive last-A-clip replacements
+   and 3 positive last-B-clip replacements;
+ - 605 independent exact floor checks and 55 rational mediant identities;
+ - 470 explicitly evaluated original edges for modest winning periods;
+ - 582 binary power requests and 565 power-mediant updates; the counters
+   include separate certificates at exact ties;
+ - huge silver and sqrt(2)/4 dyadic-bonus cases, the cancelling bonus,
+   both allowed-slope boundary probes, and the growing-digit cases above.
+
+These are exact finite arithmetic certificates and finite corroboration.
+All-length/all-input conclusions rest on the ordinary arguments above,
+not on sampling, a benchmark, or a claimed formal proof. Unrestricted
+Meyerovitch--Young Q6.1 remains open; this approval is for the displayed
+varying-slope physical reset family and its offline protocol.
+
+Retained artifacts: replay.py, sources.json, receipt.json,
+compressed-witnesses.json, replay-stdout.txt, this audit, and the runner's
+result.json/completion.sentinel. No Git operation, Lean invocation,
+additional worktree, network request, publication or delegated worker was
+used. All replay and artifact writes stayed in this directory and the
+authorized runner attempt. No worktree, download, cache, temporary tree
+or other disposable test copy was created; no cleanup remains. The
+requested source, audit, receipts and certificates are intentionally kept.

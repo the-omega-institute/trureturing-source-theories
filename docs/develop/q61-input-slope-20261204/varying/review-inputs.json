@@ -1,0 +1,13 @@
+{
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/proof.txt": "d0057975643f2fe5804fc3d12f9e9523552b1e6a0d278403c7c7bfc0bf8493f6",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/proof.txt": "12f869833eb4777918af1c5caf069b22bdca69e522a4dcdd2b9ceb7eeb896567",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/independent/audit.txt": "80b2713e5b5cd21efd48fe87a856380944d12f738a1069834cb5d331eb191e6e",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/independent/audit_replay.py": "8c7e65da8702cb36ab028d8d9f4b12f7715c4ca6661bb2c065def2859d8f5daf",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/proof.txt": "d4984b044459645310ae978fe51d18c17fe9c7edb5341cccef0a0371b8b7e9d8",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/independent/review.txt": "a5adba0ff3b42d1171fdd18489f46dda89c8e2d7279492f45214fd386ec21ebb",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/proof.txt": "f996a5b683b0411afc2a481c580b90b612b6ce98564218232660616ddb3a153d",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/independent/review.txt": "6b8bb1385e8df78db623f602e406bf3f6e97012c5eb842728a8ea8fecbfb9946",
+  "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-free-start-audit-20261203/original-2603.21449v1.html": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+  "/Users/macstudio/omega/trureturing/D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.lean": "6af5e9615958cda556aeef6075f5b1c5b9eee1fa67c13f08c059deb949ed1a33",
+  "/Users/macstudio/omega/trureturing/D5/S3/Combinatorics/Graph/Walks/Q61Clock/Q61PellClockRate.lean": "cdf592fbc05833397a2987c6cd5cb4d87464dd0fc2c3ba27bf23cb29dfa1bd2f"
+}

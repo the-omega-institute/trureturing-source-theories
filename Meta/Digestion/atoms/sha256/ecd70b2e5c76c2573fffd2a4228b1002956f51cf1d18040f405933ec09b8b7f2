@@ -1,0 +1,85 @@
+**Theorem 22.2 (Strict odd-convergent skipping, rational crossovers and sharp cluster interval).** For $0<\varepsilon\in K$, $\varepsilon\le1/8$, every odd-index convergent line is strictly below the maximum of its two even neighbors. The physical value is $V=\max_{m\ge1}R_m(\varepsilon)>0$. The rational numbers $b_m$ strictly decrease to zero, with $b_0=1/4$. If $b_m\le\varepsilon\le b_{m-1}$, then $R_m$ wins. On each open interval it is the unique winning return duration; at $\varepsilon=b_m$ exactly $Q_m,Q_{m+1}$ win. The shortest optimal period has the smaller winning duration. Selecting the least $m\ge1$ with $b_m\le\varepsilon$ gives the shorter winner at a tie.
+
+The recurrence scan uses $O(1+\log(1/\varepsilon))$ index steps. This counts arithmetic iterations. With binary rational coefficients, the exact values, closed threshold comparisons and compressed original words have polynomial bit cost in the combined bonus and threshold encoding length, by Theorem 22.1. An $O(m)$ node count is not an assertion of constant bit cost per operation or per node address.
+
+For sufficiently small positive $\varepsilon$, let $n$ be the least nonnegative integer with $x=(\varepsilon/\alpha)\Lambda^n\ge1$, so $x\in[1,\Lambda)$. Set $F(y)=(2y-1)_+/(\alpha y^2)$ and $H(x)=\max(F(x),F(x/\Lambda))$. Then
+
+$$
+\left|\frac{V}{\varepsilon^2}-H(x)\right|\le\frac{4\varepsilon^2}{\alpha^3},\qquad
+\operatorname{Clust}_{\varepsilon\downarrow0,\ \varepsilon\in K}\frac{V}{\varepsilon^2}
+=[\sqrt2,2\sqrt2].
+\tag{22.12}
+$$
+
+The leading branches cross at $x_*=(\Lambda+1)/2$. Every point of this interval, including both endpoints, is a subsequential limit along allowed field-valued bonuses.
+
+*Proof: strict skipping.* The successive complete quotients after $\alpha$ are $2\sqrt2$, $(\sqrt2+1)/2$, and $2(\sqrt2+1)$; the last two repeat. This proves the continued fraction. Put $c_j=|q_j\alpha-p_j|/2$ and $r_j=(\varepsilon-c_j)/q_j$. Theorem 22.1 restricts all positive winners to these lines. For even $j$, write $q=q_j$, $Q=q_{j+1}$. The next digit is one, so $q_{j+2}=q+Q$ and $c_j=c_{j+1}+c_{j+2}$. The neighboring crossover levels are
+
+$$
+t_j=c_{j+1}+\frac{Q c_{j+2}}{Q-q},\qquad
+t_{j+1}=c_{j+1}+\frac{Q(c_{j+1}-c_{j+2})}{q}.
+\tag{22.13}
+$$
+
+Their strict order $t_j<t_{j+1}$ is equivalent to $c_{j+2}/c_{j+1}<1-q/Q$. The following digit four gives $c_{j+2}/c_{j+1}<1/4$. The right side is $1/2$ at $j=0$ and greater than $3/4$ thereafter, since $Q=4q+q_{j-1}$. Thus the strict order holds for every even $j$. Since $1/q_j$ decreases with $j$, the odd line could be at least both neighbors only if $\varepsilon\le t_j$ and $\varepsilon\ge t_{j+1}$, which is impossible. This includes the crossing points and proves strict domination, even when the odd line itself is positive.
+
+*Closed even winners and rationality of the switch.* The even vectors satisfy $v_{m+1}=6v_m-v_{m-1}$. The closed forms (22.11) satisfy that recurrence and the initial values, and give
+
+$$
+Q_m\alpha-P_m=\alpha\Lambda^{-m}>0,\qquad
+Q_mP_{m+1}-Q_{m+1}P_m=1.
+\tag{22.14}
+$$
+
+The determinant also follows by the intervening continued-fraction digit one. Equating neighboring even rates cancels the common $-\alpha/2$ and gives
+
+$$
+\varepsilon(Q_{m+1}-Q_m)
+=\frac{Q_mP_{m+1}-Q_{m+1}P_m}{2}=\frac12.
+\tag{22.15}
+$$
+
+This proves the rational formula $b_m$, rather than inferring rationality from a numerical crossing. The differences $Q_{m+1}-Q_m$ strictly increase to infinity, so $b_m\downarrow0$. Moreover $R_m\ge R_{m+1}$ exactly when $\varepsilon\ge b_m$. Chaining these comparisons in both directions proves the global winner intervals and excludes every other even line, with exactly two even ties at a boundary. Positivity follows also from Theorem 22.1; alternatively $b_m>\alpha\Lambda^{-m}/2$. Strict nonconvergent domination and strict odd skipping exclude any additional duration ties.
+
+At $\varepsilon=1/164=b_2$, the complete winning set is $\{17,99\}$ and
+
+$$
+V=\frac{29}{164}-\frac{\sqrt2}{8},\qquad
+r_{q=82}=-\frac{2377}{13448}+\frac{\sqrt2}{8}<V.
+\tag{22.16}
+$$
+
+At $\varepsilon=1/200$ the unique winner is $99$ and $V=389/2200-\sqrt2/8$. These are exact identities in $K$; the decision $V\le V$ is true. Theorem 22.1 constructs the physical word at each winner. Here the digits one and four require a bounded number of mediants per update, giving $O(m)$ grammar nodes with original $A/B/Z$ leaves.
+
+For the shortest-period assertion, a positive optimal period must contain $Z$, since every $A/B$ gain is nonpositive. Rotate just past a $Z$. Its completed blocks start at zero, and its periodic rate is the duration-weighted average of their rates. Nonpositive blocks, strictly clipped positive blocks, and nonwinning uncut returns all lie strictly below $V$ by the physical replacement and strict domination arguments. Every block of an optimal period must therefore have a winning return duration. The smallest such duration is a lower bound on the whole period and is achieved by its own repeated return. This argument uses the actual reset row; a finite change of starting row affects the payoff by a bounded amount under min-plus nonexpansiveness.
+
+*Uniform asymptotic error and the entire sharp interval.* For $y=(\varepsilon/\alpha)\Lambda^m$, a positive even line satisfies exactly
+
+$$
+\frac{R_m(\varepsilon)}{\varepsilon^2}
+=\frac{F(y)}{1+\Lambda^{-2m}}.
+\tag{22.17}
+$$
+
+For nonpositive lines take the positive part on the left. Positivity gives $\Lambda^{-2m}<4\varepsilon^2/\alpha^2$, and $F(y)\le1/\alpha$. Thus the absolute error from $F(y)$ is at most $4\varepsilon^2/\alpha^3$, uniformly in $m$. Taking maxima preserves this bound.
+
+For small enough bonus $n-1\ge1$. Indices $m\le n-2$ have $y<1/\Lambda<1/2$, so their rates are nonpositive. For $m\ge n+1$,
+
+$$
+R_m\le\frac{\varepsilon}{Q_{n+1}}
+<\frac{\varepsilon}{2Q_n}\le R_n.
+\tag{22.18}
+$$
+
+Here $Q_{n+1}>2Q_n$, and $x\ge1$ implies the gain of line $n$ is at least $\varepsilon/2$. Thus only $n,n-1$ can win. The corresponding leading multiplicative-grid maximum is also $H(x)$, since $F$ increases up to one and decreases thereafter. This proves the error bound in (22.12), an $O(\varepsilon^2)$ error in normalized value and $O(\varepsilon^4)$ in value.
+
+On $[1,\Lambda]$, $F(x)$ decreases from $1/\alpha$ and $F(x/\Lambda)$ increases wherever positive to $1/\alpha$. Equating the positive branches gives $2x-1=\Lambda(2x-\Lambda)$, hence $x_*=(\Lambda+1)/2$. Their common value and endpoint maximum are
+
+$$
+\frac{4\Lambda}{\alpha(\Lambda+1)^2}=\sqrt2,\qquad
+\frac1\alpha=2\sqrt2.
+\tag{22.19}
+$$
+
+Continuity gives the entire image $[\sqrt2,2\sqrt2]$. The uniform error excludes other cluster limits. For any point in the image choose a corresponding $x\in[1,\Lambda]$, choose $x_j\in K\cap[1,\Lambda)$ approaching it, and set $\varepsilon_j=\alpha x_j\Lambda^{-n_j}$ with integers $n_j\to\infty$. These bonuses are field-valued, eventually in the allowed range, and have the prescribed limit. This proves the full cluster set. In contrast, the silver slope in Theorem 21.2 has cluster interval $[4-2\sqrt2,\sqrt2]$ and consecutive winning Pell denominators. Both families use the same physical topology, clipping mechanism and offline minimization. $\square$
+

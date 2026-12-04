@@ -1,0 +1,1361 @@
+{
+  "status": "PASS",
+  "command": "python3 -B replay.py",
+  "arithmetic": "normalized (a+b*sqrt(2))/c; integer signs, binary-search floor; no floating decisions",
+  "sources_read_only_unchanged": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/proof.txt": "d0057975643f2fe5804fc3d12f9e9523552b1e6a0d278403c7c7bfc0bf8493f6",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/proof.txt": "12f869833eb4777918af1c5caf069b22bdca69e522a4dcdd2b9ceb7eeb896567",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/independent/audit.txt": "80b2713e5b5cd21efd48fe87a856380944d12f738a1069834cb5d331eb191e6e",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-bounded-reset-cycle-20261204/independent/audit_replay.py": "8c7e65da8702cb36ab028d8d9f4b12f7715c4ca6661bb2c065def2859d8f5daf",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/proof.txt": "d4984b044459645310ae978fe51d18c17fe9c7edb5341cccef0a0371b8b7e9d8",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-pell-envelope-20261204/independent/review.txt": "a5adba0ff3b42d1171fdd18489f46dda89c8e2d7279492f45214fd386ec21ebb",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/proof.txt": "f996a5b683b0411afc2a481c580b90b612b6ce98564218232660616ddb3a153d",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/independent/review.txt": "6b8bb1385e8df78db623f602e406bf3f6e97012c5eb842728a8ea8fecbfb9946",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-free-start-audit-20261203/original-2603.21449v1.html": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "/Users/macstudio/omega/trureturing/D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.lean": "6af5e9615958cda556aeef6075f5b1c5b9eee1fa67c13f08c059deb949ed1a33",
+    "/Users/macstudio/omega/trureturing/D5/S3/Combinatorics/Graph/Walks/Q61Clock/Q61PellClockRate.lean": "cdf592fbc05833397a2987c6cd5cb4d87464dd0fc2c3ba27bf23cb29dfa1bd2f"
+  },
+  "counts": {
+    "independent_field_floor_checks": 605,
+    "small_mediant_floor_identities": 55,
+    "continued_fraction_steps": 1245,
+    "general_unimodular_integer_checks": 10640,
+    "explicit_duration_comparisons": 2660,
+    "positive_nonconvergent_strict_dominations": 55,
+    "literal_pigeonhole_certificates": 10,
+    "closed_threshold_physical_cross_checks": 60,
+    "binary_power_requests": 582,
+    "rightmost_path_rebuild_nodes": 319,
+    "raw_min_plus_multiplications": 8430,
+    "expanded_original_edges": 470,
+    "compressed_original_product_certificates": 19,
+    "power_mediant_updates": 565,
+    "physical_column_minimum_checks": 126,
+    "all_short_original_words": 720,
+    "all_explicit_bob_walks": 18648,
+    "shortening_candidates": 12285,
+    "zero_bonus_closed_threshold_checks": 9,
+    "serialized_certificate_readback_checks": 19
+  },
+  "small_scans": [
+    {
+      "label": "silver_1_8",
+      "cap": 16,
+      "winning_durations": [
+        2
+      ],
+      "pigeonhole_pair": [
+        0,
+        5
+      ],
+      "pigeonhole_duration": 5
+    },
+    {
+      "label": "silver_1_32",
+      "cap": 64,
+      "winning_durations": [
+        12
+      ],
+      "pigeonhole_pair": [
+        0,
+        29
+      ],
+      "pigeonhole_duration": 29
+    },
+    {
+      "label": "silver_1_128",
+      "cap": 256,
+      "winning_durations": [
+        70
+      ],
+      "pigeonhole_pair": [
+        0,
+        99
+      ],
+      "pigeonhole_duration": 99
+    },
+    {
+      "label": "alternating_1_8",
+      "cap": 16,
+      "winning_durations": [
+        3
+      ],
+      "pigeonhole_pair": [
+        0,
+        3
+      ],
+      "pigeonhole_duration": 3
+    },
+    {
+      "label": "alternating_even_tie",
+      "cap": 328,
+      "winning_durations": [
+        17,
+        99
+      ],
+      "pigeonhole_pair": [
+        0,
+        99
+      ],
+      "pigeonhole_duration": 99
+    },
+    {
+      "label": "alternating_1_200",
+      "cap": 400,
+      "winning_durations": [
+        99
+      ],
+      "pigeonhole_pair": [
+        0,
+        99
+      ],
+      "pigeonhole_duration": 99
+    },
+    {
+      "label": "near_rational_small",
+      "cap": 1450,
+      "winning_durations": [
+        121
+      ],
+      "pigeonhole_pair": [
+        1,
+        544
+      ],
+      "pigeonhole_duration": 543
+    },
+    {
+      "label": "near_quarter_boundary",
+      "cap": 16,
+      "winning_durations": [
+        4
+      ],
+      "pigeonhole_pair": [
+        0,
+        4
+      ],
+      "pigeonhole_duration": 4
+    },
+    {
+      "label": "near_half_boundary",
+      "cap": 16,
+      "winning_durations": [
+        2
+      ],
+      "pigeonhole_pair": [
+        1,
+        3
+      ],
+      "pigeonhole_duration": 2
+    },
+    {
+      "label": "silver_exact_tie",
+      "cap": 98,
+      "winning_durations": [
+        12,
+        29
+      ],
+      "pigeonhole_pair": [
+        0,
+        29
+      ],
+      "pigeonhole_duration": 29
+    }
+  ],
+  "shortening": {
+    "positive_clipped_blocks": {
+      "A": 26,
+      "B": 3
+    },
+    "examples": [
+      {
+        "alpha": [
+          "-1",
+          "1"
+        ],
+        "old": "ABAABAZ",
+        "new": "AABAZ",
+        "last_clip": "B"
+      },
+      {
+        "alpha": [
+          "-1",
+          "1"
+        ],
+        "old": "AABABABAABAZ",
+        "new": "AABAZ",
+        "last_clip": "B"
+      },
+      {
+        "alpha": [
+          "-1",
+          "1"
+        ],
+        "old": "AABAABZ",
+        "new": "AZ",
+        "last_clip": "A"
+      },
+      {
+        "alpha": [
+          "-1",
+          "1"
+        ],
+        "old": "AABAABABAZ",
+        "new": "AABAZ",
+        "last_clip": "A"
+      },
+      {
+        "alpha": [
+          "-1",
+          "1"
+        ],
+        "old": "AABAABABABAZ",
+        "new": "AABABAZ",
+        "last_clip": "A"
+      },
+      {
+        "alpha": [
+          "0",
+          "1/4"
+        ],
+        "old": "AABAABABAAZ",
+        "new": "AAZ",
+        "last_clip": "B"
+      },
+      {
+        "alpha": [
+          "0",
+          "1/4"
+        ],
+        "old": "AABAABAAABAZ",
+        "new": "AAZ",
+        "last_clip": "A"
+      },
+      {
+        "alpha": [
+          "0",
+          "1/4"
+        ],
+        "old": "AABAAABAZ",
+        "new": "AAZ",
+        "last_clip": "A"
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "label": "silver_1_8",
+      "alpha": [
+        "-1",
+        "1"
+      ],
+      "epsilon": [
+        "1/8",
+        "0"
+      ],
+      "input_encoding_bits": 14,
+      "value": [
+        "-11/16",
+        "1/2"
+      ],
+      "cap_bits": 5,
+      "convergent_count": 4,
+      "peak_cf_coordinate_bits": 7,
+      "first_excluded_denominator_bits": 5,
+      "largest_partial_quotient": "2",
+      "largest_partial_quotient_bits": 2,
+      "total_nodes_constructed": 5,
+      "published_nodes": 5,
+      "periods": [
+        {
+          "index": 1,
+          "p": "1",
+          "duration": "2",
+          "duration_bits": 2,
+          "reachable_nodes": 3,
+          "raw_product": [
+            [
+              [
+                "-11/8",
+                "1"
+              ],
+              [
+                "-11/8",
+                "1"
+              ]
+            ],
+            [
+              [
+                "13/8",
+                "-1"
+              ],
+              [
+                "13/8",
+                "-1"
+              ]
+            ]
+          ],
+          "gain": [
+            "-11/8",
+            "1"
+          ],
+          "peak_raw_coordinate_bits": 4,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "silver_1_32",
+      "alpha": [
+        "-1",
+        "1"
+      ],
+      "epsilon": [
+        "1/32",
+        "0"
+      ],
+      "input_encoding_bits": 16,
+      "value": [
+        "-271/384",
+        "1/2"
+      ],
+      "cap_bits": 7,
+      "convergent_count": 5,
+      "peak_cf_coordinate_bits": 10,
+      "first_excluded_denominator_bits": 7,
+      "largest_partial_quotient": "2",
+      "largest_partial_quotient_bits": 2,
+      "total_nodes_constructed": 10,
+      "published_nodes": 10,
+      "periods": [
+        {
+          "index": 3,
+          "p": "5",
+          "duration": "12",
+          "duration_bits": 4,
+          "reachable_nodes": 9,
+          "raw_product": [
+            [
+              [
+                "-271/32",
+                "6"
+              ],
+              [
+                "-271/32",
+                "6"
+              ]
+            ],
+            [
+              [
+                "273/32",
+                "-6"
+              ],
+              [
+                "273/32",
+                "-6"
+              ]
+            ]
+          ],
+          "gain": [
+            "-271/32",
+            "6"
+          ],
+          "peak_raw_coordinate_bits": 9,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "silver_1_128",
+      "alpha": [
+        "-1",
+        "1"
+      ],
+      "epsilon": [
+        "1/128",
+        "0"
+      ],
+      "input_encoding_bits": 18,
+      "value": [
+        "-181/256",
+        "1/2"
+      ],
+      "cap_bits": 9,
+      "convergent_count": 7,
+      "peak_cf_coordinate_bits": 15,
+      "first_excluded_denominator_bits": 9,
+      "largest_partial_quotient": "2",
+      "largest_partial_quotient_bits": 2,
+      "total_nodes_constructed": 15,
+      "published_nodes": 15,
+      "periods": [
+        {
+          "index": 5,
+          "p": "29",
+          "duration": "70",
+          "duration_bits": 7,
+          "reachable_nodes": 14,
+          "raw_product": [
+            [
+              [
+                "-6335/128",
+                "35"
+              ],
+              [
+                "-6335/128",
+                "35"
+              ]
+            ],
+            [
+              [
+                "6337/128",
+                "-35"
+              ],
+              [
+                "6337/128",
+                "-35"
+              ]
+            ]
+          ],
+          "gain": [
+            "-6335/128",
+            "35"
+          ],
+          "peak_raw_coordinate_bits": 13,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "alternating_1_8",
+      "alpha": [
+        "0",
+        "1/4"
+      ],
+      "epsilon": [
+        "1/8",
+        "0"
+      ],
+      "input_encoding_bits": 15,
+      "value": [
+        "5/24",
+        "-1/8"
+      ],
+      "cap_bits": 5,
+      "convergent_count": 4,
+      "peak_cf_coordinate_bits": 7,
+      "first_excluded_denominator_bits": 5,
+      "largest_partial_quotient": "4",
+      "largest_partial_quotient_bits": 3,
+      "total_nodes_constructed": 7,
+      "published_nodes": 7,
+      "periods": [
+        {
+          "index": 2,
+          "p": "1",
+          "duration": "3",
+          "duration_bits": 2,
+          "reachable_nodes": 4,
+          "raw_product": [
+            [
+              [
+                "5/8",
+                "-3/8"
+              ],
+              [
+                "5/8",
+                "-3/8"
+              ]
+            ],
+            [
+              [
+                "5/8",
+                "-3/8"
+              ],
+              [
+                "5/8",
+                "-3/8"
+              ]
+            ]
+          ],
+          "gain": [
+            "5/8",
+            "-3/8"
+          ],
+          "peak_raw_coordinate_bits": 4,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "alternating_even_tie",
+      "alpha": [
+        "0",
+        "1/4"
+      ],
+      "epsilon": [
+        "1/164",
+        "0"
+      ],
+      "input_encoding_bits": 19,
+      "value": [
+        "29/164",
+        "-1/8"
+      ],
+      "cap_bits": 9,
+      "convergent_count": 7,
+      "peak_cf_coordinate_bits": 14,
+      "first_excluded_denominator_bits": 9,
+      "largest_partial_quotient": "4",
+      "largest_partial_quotient_bits": 3,
+      "total_nodes_constructed": 20,
+      "published_nodes": 20,
+      "periods": [
+        {
+          "index": 4,
+          "p": "6",
+          "duration": "17",
+          "duration_bits": 5,
+          "reachable_nodes": 10,
+          "raw_product": [
+            [
+              [
+                "493/164",
+                "-17/8"
+              ],
+              [
+                "493/164",
+                "-17/8"
+              ]
+            ],
+            [
+              [
+                "493/164",
+                "-17/8"
+              ],
+              [
+                "493/164",
+                "-17/8"
+              ]
+            ]
+          ],
+          "gain": [
+            "493/164",
+            "-17/8"
+          ],
+          "peak_raw_coordinate_bits": 10,
+          "expanded": true
+        },
+        {
+          "index": 6,
+          "p": "35",
+          "duration": "99",
+          "duration_bits": 7,
+          "reachable_nodes": 15,
+          "raw_product": [
+            [
+              [
+                "2871/164",
+                "-99/8"
+              ],
+              [
+                "2871/164",
+                "-99/8"
+              ]
+            ],
+            [
+              [
+                "2871/164",
+                "-99/8"
+              ],
+              [
+                "2871/164",
+                "-99/8"
+              ]
+            ]
+          ],
+          "gain": [
+            "2871/164",
+            "-99/8"
+          ],
+          "peak_raw_coordinate_bits": 13,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "alternating_1_200",
+      "alpha": [
+        "0",
+        "1/4"
+      ],
+      "epsilon": [
+        "1/200",
+        "0"
+      ],
+      "input_encoding_bits": 19,
+      "value": [
+        "389/2200",
+        "-1/8"
+      ],
+      "cap_bits": 9,
+      "convergent_count": 7,
+      "peak_cf_coordinate_bits": 15,
+      "first_excluded_denominator_bits": 9,
+      "largest_partial_quotient": "4",
+      "largest_partial_quotient_bits": 3,
+      "total_nodes_constructed": 17,
+      "published_nodes": 17,
+      "periods": [
+        {
+          "index": 6,
+          "p": "35",
+          "duration": "99",
+          "duration_bits": 7,
+          "reachable_nodes": 15,
+          "raw_product": [
+            [
+              [
+                "3501/200",
+                "-99/8"
+              ],
+              [
+                "3501/200",
+                "-99/8"
+              ]
+            ],
+            [
+              [
+                "3501/200",
+                "-99/8"
+              ],
+              [
+                "3501/200",
+                "-99/8"
+              ]
+            ]
+          ],
+          "gain": [
+            "3501/200",
+            "-99/8"
+          ],
+          "peak_raw_coordinate_bits": 12,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "near_rational_small",
+      "alpha": [
+        "1/3",
+        "1/256"
+      ],
+      "epsilon": [
+        "0",
+        "1/1024"
+      ],
+      "input_encoding_bits": 30,
+      "value": [
+        "1/363",
+        "-241/123904"
+      ],
+      "cap_bits": 11,
+      "convergent_count": 6,
+      "peak_cf_coordinate_bits": 20,
+      "first_excluded_denominator_bits": 12,
+      "largest_partial_quotient": "19",
+      "largest_partial_quotient_bits": 5,
+      "total_nodes_constructed": 18,
+      "published_nodes": 18,
+      "periods": [
+        {
+          "index": 4,
+          "p": "41",
+          "duration": "121",
+          "duration_bits": 7,
+          "reachable_nodes": 16,
+          "raw_product": [
+            [
+              [
+                "1/3",
+                "-241/1024"
+              ],
+              [
+                "1/3",
+                "-241/1024"
+              ]
+            ],
+            [
+              [
+                "1/3",
+                "-241/1024"
+              ],
+              [
+                "1/3",
+                "-241/1024"
+              ]
+            ]
+          ],
+          "gain": [
+            "1/3",
+            "-241/1024"
+          ],
+          "peak_raw_coordinate_bits": 12,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "near_quarter_boundary",
+      "alpha": [
+        "1/4",
+        "1/65536"
+      ],
+      "epsilon": [
+        "1/8",
+        "0"
+      ],
+      "input_encoding_bits": 32,
+      "value": [
+        "1/32",
+        "-1/131072"
+      ],
+      "cap_bits": 5,
+      "convergent_count": 3,
+      "peak_cf_coordinate_bits": 30,
+      "first_excluded_denominator_bits": 14,
+      "largest_partial_quotient": "2895",
+      "largest_partial_quotient_bits": 12,
+      "total_nodes_constructed": 8,
+      "published_nodes": 8,
+      "periods": [
+        {
+          "index": 2,
+          "p": "1",
+          "duration": "4",
+          "duration_bits": 3,
+          "reachable_nodes": 5,
+          "raw_product": [
+            [
+              [
+                "1/8",
+                "-1/32768"
+              ],
+              [
+                "1/8",
+                "-1/32768"
+              ]
+            ],
+            [
+              [
+                "1/8",
+                "-1/32768"
+              ],
+              [
+                "1/8",
+                "-1/32768"
+              ]
+            ]
+          ],
+          "gain": [
+            "1/8",
+            "-1/32768"
+          ],
+          "peak_raw_coordinate_bits": 18,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "near_half_boundary",
+      "alpha": [
+        "1/2",
+        "-1/65536"
+      ],
+      "epsilon": [
+        "1/8",
+        "0"
+      ],
+      "input_encoding_bits": 31,
+      "value": [
+        "1/16",
+        "-1/131072"
+      ],
+      "cap_bits": 5,
+      "convergent_count": 2,
+      "peak_cf_coordinate_bits": 31,
+      "first_excluded_denominator_bits": 15,
+      "largest_partial_quotient": "11584",
+      "largest_partial_quotient_bits": 14,
+      "total_nodes_constructed": 5,
+      "published_nodes": 5,
+      "periods": [
+        {
+          "index": 1,
+          "p": "1",
+          "duration": "2",
+          "duration_bits": 2,
+          "reachable_nodes": 3,
+          "raw_product": [
+            [
+              [
+                "1/8",
+                "-1/65536"
+              ],
+              [
+                "1/8",
+                "-1/65536"
+              ]
+            ],
+            [
+              [
+                "1/8",
+                "1/65536"
+              ],
+              [
+                "1/8",
+                "1/65536"
+              ]
+            ]
+          ],
+          "gain": [
+            "1/8",
+            "-1/65536"
+          ],
+          "peak_raw_coordinate_bits": 18,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "silver_exact_tie",
+      "alpha": [
+        "-1",
+        "1"
+      ],
+      "epsilon": [
+        "985/34",
+        "-348/17"
+      ],
+      "input_encoding_bits": 38,
+      "value": [
+        "29/17",
+        "-41/34"
+      ],
+      "cap_bits": 7,
+      "convergent_count": 6,
+      "peak_cf_coordinate_bits": 11,
+      "first_excluded_denominator_bits": 8,
+      "largest_partial_quotient": "2",
+      "largest_partial_quotient_bits": 2,
+      "total_nodes_constructed": 16,
+      "published_nodes": 16,
+      "periods": [
+        {
+          "index": 3,
+          "p": "5",
+          "duration": "12",
+          "duration_bits": 4,
+          "reachable_nodes": 9,
+          "raw_product": [
+            [
+              [
+                "348/17",
+                "-246/17"
+              ],
+              [
+                "348/17",
+                "-246/17"
+              ]
+            ],
+            [
+              [
+                "637/17",
+                "-450/17"
+              ],
+              [
+                "637/17",
+                "-450/17"
+              ]
+            ]
+          ],
+          "gain": [
+            "348/17",
+            "-246/17"
+          ],
+          "peak_raw_coordinate_bits": 10,
+          "expanded": true
+        },
+        {
+          "index": 4,
+          "p": "12",
+          "duration": "29",
+          "duration_bits": 5,
+          "reachable_nodes": 12,
+          "raw_product": [
+            [
+              [
+                "841/17",
+                "-1189/34"
+              ],
+              [
+                "841/17",
+                "-1189/34"
+              ]
+            ],
+            [
+              [
+                "841/17",
+                "-1189/34"
+              ],
+              [
+                "841/17",
+                "-1189/34"
+              ]
+            ]
+          ],
+          "gain": [
+            "841/17",
+            "-1189/34"
+          ],
+          "peak_raw_coordinate_bits": 11,
+          "expanded": true
+        }
+      ]
+    },
+    {
+      "label": "silver_dyadic_256",
+      "alpha": [
+        "-1",
+        "1"
+      ],
+      "epsilon": [
+        "1/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "0"
+      ],
+      "input_encoding_bits": 267,
+      "value": [
+        "501835808561909427804644026103824560988769662873153577843768578968253047811138992545960705137841717814113641055207212139702128405932696423338442306145485/709703006552720484902827986365476360754299152271947074299305637091284854440456736973362252699730063681282435713688296399423461640511559700774663999193088",
+        "-1/2"
+      ],
+      "cap_bits": 258,
+      "convergent_count": 203,
+      "peak_cf_coordinate_bits": 513,
+      "first_excluded_denominator_bits": 258,
+      "largest_partial_quotient": "2",
+      "largest_partial_quotient_bits": 2,
+      "total_nodes_constructed": 504,
+      "published_nodes": 504,
+      "periods": [
+        {
+          "index": 200,
+          "p": "12693812353994620481037986488739368440399451028645237163046012909971924256728",
+          "duration": "30645573943232956180057972969833245887630954508753693529117371074705767728665",
+          "duration_bits": 255,
+          "reachable_nodes": 502,
+          "raw_product": [
+            [
+              [
+                "2509179042809547139023220130519122804943848314365767889218842894841265239055694962729803525689208589070568205276036060698510642029663482116692211530727425/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-30645573943232956180057972969833245887630954508753693529117371074705767728665/2"
+              ],
+              [
+                "2509179042809547139023220130519122804943848314365767889218842894841265239055694962729803525689208589070568205276036060698510642029663482116692211530727425/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-30645573943232956180057972969833245887630954508753693529117371074705767728665/2"
+              ]
+            ],
+            [
+              [
+                "2509179042809547139023220130519122804943848314365767889218842894841265239055694962729803525689208589070568205276036060698510642029663482116692211530727425/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-30645573943232956180057972969833245887630954508753693529117371074705767728665/2"
+              ],
+              [
+                "2509179042809547139023220130519122804943848314365767889218842894841265239055694962729803525689208589070568205276036060698510642029663482116692211530727425/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-30645573943232956180057972969833245887630954508753693529117371074705767728665/2"
+              ]
+            ]
+          ],
+          "gain": [
+            "2509179042809547139023220130519122804943848314365767889218842894841265239055694962729803525689208589070568205276036060698510642029663482116692211530727425/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+            "-30645573943232956180057972969833245887630954508753693529117371074705767728665/2"
+          ],
+          "peak_raw_coordinate_bits": 510,
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "label": "alternating_dyadic_256",
+      "alpha": [
+        "0",
+        "1/4"
+      ],
+      "epsilon": [
+        "1/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+        "0"
+      ],
+      "input_encoding_bits": 268,
+      "value": [
+        "367460763213872963383075082302715951529050216842950101735289401056526551477276560148198946969941714933681057995907659849975993964192291432377775766372353/2078671979908110570981839602616517997655294893987934964555370581230318066293177444274015475618883458671687946584810842597213332345788632774362216930476032",
+        "-1/8"
+      ],
+      "cap_bits": 258,
+      "convergent_count": 203,
+      "peak_cf_coordinate_bits": 512,
+      "first_excluded_denominator_bits": 259,
+      "largest_partial_quotient": "4",
+      "largest_partial_quotient_bits": 3,
+      "total_nodes_constructed": 502,
+      "published_nodes": 502,
+      "periods": [
+        {
+          "index": 200,
+          "p": "6346906176997310240518993244369684220199725514322618581523006454985962128364",
+          "duration": "17951761589238335699019986481093877447231503480108456366071358164733843471937",
+          "duration_bits": 254,
+          "reachable_nodes": 500,
+          "raw_product": [
+            [
+              [
+                "367460763213872963383075082302715951529050216842950101735289401056526551477276560148198946969941714933681057995907659849975993964192291432377775766372353/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-17951761589238335699019986481093877447231503480108456366071358164733843471937/8"
+              ],
+              [
+                "367460763213872963383075082302715951529050216842950101735289401056526551477276560148198946969941714933681057995907659849975993964192291432377775766372353/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-17951761589238335699019986481093877447231503480108456366071358164733843471937/8"
+              ]
+            ],
+            [
+              [
+                "367460763213872963383075082302715951529050216842950101735289401056526551477276560148198946969941714933681057995907659849975993964192291432377775766372353/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-17951761589238335699019986481093877447231503480108456366071358164733843471937/8"
+              ],
+              [
+                "367460763213872963383075082302715951529050216842950101735289401056526551477276560148198946969941714933681057995907659849975993964192291432377775766372353/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+                "-17951761589238335699019986481093877447231503480108456366071358164733843471937/8"
+              ]
+            ]
+          ],
+          "gain": [
+            "367460763213872963383075082302715951529050216842950101735289401056526551477276560148198946969941714933681057995907659849975993964192291432377775766372353/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+            "-17951761589238335699019986481093877447231503480108456366071358164733843471937/8"
+          ],
+          "peak_raw_coordinate_bits": 507,
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "label": "silver_cancelling_field_bonus",
+      "alpha": [
+        "-1",
+        "1"
+      ],
+      "epsilon": [
+        "4946041176255201878775086487573351061418968498177",
+        "-3497379255757941172020851852070562919437964212608"
+      ],
+      "input_encoding_bits": 334,
+      "value": [
+        "4946041176255201878775086487573351061418968498177/6994758511515882344041703704141125838875928425216",
+        "-1/2"
+      ],
+      "cap_bits": 164,
+      "convergent_count": 129,
+      "peak_cf_coordinate_bits": 165,
+      "first_excluded_denominator_bits": 164,
+      "largest_partial_quotient": "2",
+      "largest_partial_quotient_bits": 2,
+      "total_nodes_constructed": 320,
+      "published_nodes": 320,
+      "periods": [
+        {
+          "index": 127,
+          "p": "1448661920497260706754234635502788141981004285569",
+          "duration": "3497379255757941172020851852070562919437964212608",
+          "duration_bits": 162,
+          "reachable_nodes": 319,
+          "raw_product": [
+            [
+              [
+                "4946041176255201878775086487573351061418968498177/2",
+                "-1748689627878970586010425926035281459718982106304"
+              ],
+              [
+                "4946041176255201878775086487573351061418968498177/2",
+                "-1748689627878970586010425926035281459718982106304"
+              ]
+            ],
+            [
+              [
+                "14838123528765605636325259462720053184256905494531/2",
+                "-5246068883636911758031277778105844379156946318912"
+              ],
+              [
+                "14838123528765605636325259462720053184256905494531/2",
+                "-5246068883636911758031277778105844379156946318912"
+              ]
+            ]
+          ],
+          "gain": [
+            "4946041176255201878775086487573351061418968498177/2",
+            "-1748689627878970586010425926035281459718982106304"
+          ],
+          "peak_raw_coordinate_bits": 164,
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "label": "near_rational_growing_digit_32",
+      "alpha": [
+        "1/3",
+        "1/4294967296"
+      ],
+      "epsilon": [
+        "0",
+        "1/17179869184"
+      ],
+      "input_encoding_bits": 78,
+      "value": [
+        "1/6074001000",
+        "-6074000999/52175271301742592000"
+      ],
+      "cap_bits": 35,
+      "convergent_count": 5,
+      "peak_cf_coordinate_bits": 66,
+      "first_excluded_denominator_bits": 37,
+      "largest_partial_quotient": "337444499",
+      "largest_partial_quotient_bits": 29,
+      "total_nodes_constructed": 57,
+      "published_nodes": 57,
+      "periods": [
+        {
+          "index": 4,
+          "p": "1012333501",
+          "duration": "3037000500",
+          "duration_bits": 32,
+          "reachable_nodes": 54,
+          "raw_product": [
+            [
+              [
+                "1/2",
+                "-6074000999/17179869184"
+              ],
+              [
+                "1/2",
+                "-6074000999/17179869184"
+              ]
+            ],
+            [
+              [
+                "1/2",
+                "-6074000999/17179869184"
+              ],
+              [
+                "1/2",
+                "-6074000999/17179869184"
+              ]
+            ]
+          ],
+          "gain": [
+            "1/2",
+            "-6074000999/17179869184"
+          ],
+          "peak_raw_coordinate_bits": 36,
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "label": "near_rational_growing_digit_128",
+      "alpha": [
+        "1/3",
+        "1/340282366920938463463374607431768211456"
+      ],
+      "epsilon": [
+        "0",
+        "1/1361129467683753853853498429727072845824"
+      ],
+      "input_encoding_bits": 270,
+      "value": [
+        "7/3368623568352063161630472814686750796980",
+        "-1122874522784021053876824271562250265659/764188800736331857763811214401143197536824570979451408254981871581358110801920"
+      ],
+      "cap_bits": 131,
+      "convergent_count": 7,
+      "peak_cf_coordinate_bits": 261,
+      "first_excluded_denominator_bits": 132,
+      "largest_partial_quotient": "26735107685333834616114863608625006324",
+      "largest_partial_quotient_bits": 125,
+      "total_nodes_constructed": 202,
+      "published_nodes": 202,
+      "periods": [
+        {
+          "index": 6,
+          "p": "187145753797336842312804045260375044279",
+          "duration": "561437261392010526938412135781125132830",
+          "duration_bits": 129,
+          "reachable_nodes": 199,
+          "raw_product": [
+            [
+              [
+                "7/6",
+                "-1122874522784021053876824271562250265659/1361129467683753853853498429727072845824"
+              ],
+              [
+                "7/6",
+                "-1122874522784021053876824271562250265659/1361129467683753853853498429727072845824"
+              ]
+            ],
+            [
+              [
+                "7/6",
+                "-1122874522784021053876824271562250265659/1361129467683753853853498429727072845824"
+              ],
+              [
+                "7/6",
+                "-1122874522784021053876824271562250265659/1361129467683753853853498429727072845824"
+              ]
+            ]
+          ],
+          "gain": [
+            "7/6",
+            "-1122874522784021053876824271562250265659/1361129467683753853853498429727072845824"
+          ],
+          "peak_raw_coordinate_bits": 132,
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "label": "near_rational_growing_digit_512",
+      "alpha": [
+        "1/3",
+        "1/13407807929942597099574024998205846127479365820592393377723561443721764030073546976801874298166903427690031858186486050853753882811946569946433649006084096"
+      ],
+      "epsilon": [
+        "0",
+        "1/53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384"
+      ],
+      "input_encoding_bits": 1038,
+      "value": [
+        "1/18961503816218353453665052911304318520169083488062659727584886670101304606956281649590911456814841466013866181228359565248136634476482621300874151481069266",
+        "-18961503816218353453665052911304318520169083488062659727584886670101304606956281649590911456814841466013866181228359565248136634476482621300874151481069265/508464402461458513464208113688913540438197357453111094674851096484820455531345540982317192857119825711565578717908528537175663227739345042525471983968543303366005596647453279469772435195968948717163129459752206209239063080313033450170541817000774968810271897242281004347796844748702132763314127322003193987072"
+      ],
+      "cap_bits": 515,
+      "convergent_count": 6,
+      "peak_cf_coordinate_bits": 1030,
+      "first_excluded_denominator_bits": 516,
+      "largest_partial_quotient": "1053416878678797414092502939516906584453837971559036651532493703894516922608682313866161747600824525889659232290464420291563146359804590072270786193392736",
+      "largest_partial_quotient_bits": 509,
+      "total_nodes_constructed": 779,
+      "published_nodes": 779,
+      "periods": [
+        {
+          "index": 4,
+          "p": "3160250636036392242277508818550719753361513914677109954597481111683550767826046941598485242802473577668977696871393260874689439079413770216812358580178212",
+          "duration": "9480751908109176726832526455652159260084541744031329863792443335050652303478140824795455728407420733006933090614179782624068317238241310650437075740534633",
+          "duration_bits": 512,
+          "reachable_nodes": 776,
+          "raw_product": [
+            [
+              [
+                "1/2",
+                "-18961503816218353453665052911304318520169083488062659727584886670101304606956281649590911456814841466013866181228359565248136634476482621300874151481069265/53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384"
+              ],
+              [
+                "1/2",
+                "-18961503816218353453665052911304318520169083488062659727584886670101304606956281649590911456814841466013866181228359565248136634476482621300874151481069265/53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384"
+              ]
+            ],
+            [
+              [
+                "1/2",
+                "-18961503816218353453665052911304318520169083488062659727584886670101304606956281649590911456814841466013866181228359565248136634476482621300874151481069265/53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384"
+              ],
+              [
+                "1/2",
+                "-18961503816218353453665052911304318520169083488062659727584886670101304606956281649590911456814841466013866181228359565248136634476482621300874151481069265/53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384"
+              ]
+            ]
+          ],
+          "gain": [
+            "1/2",
+            "-18961503816218353453665052911304318520169083488062659727584886670101304606956281649590911456814841466013866181228359565248136634476482621300874151481069265/53631231719770388398296099992823384509917463282369573510894245774887056120294187907207497192667613710760127432745944203415015531247786279785734596024336384"
+          ],
+          "peak_raw_coordinate_bits": 516,
+          "expanded": false
+        }
+      ]
+    },
+    {
+      "label": "near_rational_growing_digit_1024",
+      "alpha": [
+        "1/3",
+        "1/179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216"
+      ],
+      "epsilon": [
+        "0",
+        "1/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864"
+      ],
+      "input_encoding_bits": 2062,
+      "value": [
+        "-7/1779625408615104797124728397911197391533690751085888831361978837696871594359709393438110174999919389990479525512679849880114821297087707648839151943889901528144178276967438291808371513267622894679772151991569564875876693215600861294780590588882246248289667149837574617635702346557269298998789058615251139498002",
+        "593208469538368265708242799303732463844563583695296277120659612565623864786569797812703391666639796663493175170893283293371607099029235882946383981296633842714726092322479430602790504422540964893257383997189854958625564405200287098260196862960748749429889049945858205878567448852423099666263019538417046499335/213281358646261176141977129182365050530770311397541587556643832463076645839592620913657937639868231226159271643442299550971998366237439724258917211749522600255905588741950667432831732345617556956663624399397055234480861961378204951260801309318094149113612838572746237214164405145091151281088970228538225734341592236561169553224040927914693570836209651240127221148816877882766470826139747654439442550624341021907665721175681311305747483651902717518479291824121019357845579316863971754104649651635937162649836089679187711424144475128774673835806586399573549116231437475156077324206165225554788581074565204639438537228288"
+      ],
+      "cap_bits": 1027,
+      "convergent_count": 10,
+      "peak_cf_coordinate_bits": 2053,
+      "first_excluded_denominator_bits": 1029,
+      "largest_partial_quotient": "14124011179484958707339114269136487234394371040364197074301419346800568209204042805064366468253328491987932742164125792699323978548315140070151999554681758159874430769582843585780726295774784878410890095171187022824418200123816359482385639594303541653092596427282338235203986877438645230149119512819453488078",
+      "largest_partial_quotient_bits": 1021,
+      "total_nodes_constructed": 1554,
+      "published_nodes": 1554,
+      "periods": [
+        {
+          "index": 7,
+          "p": "98868078256394710951373799883955410640760597282549379520109935427603977464428299635450565277773299443915529195148880548895267849838205980491063996882772307119121015387079905100465084070423494148876230666198309159770927400866714516376699477160124791571648174990976367646427908142070516611043836589736174416558",
+          "duration": "296604234769184132854121399651866231922281791847648138560329806282811932393284898906351695833319898331746587585446641646685803549514617941473191990648316921357363046161239715301395252211270482446628691998594927479312782202600143549130098431480374374714944524972929102939283724426211549833131509769208523249667",
+          "duration_bits": 1025,
+          "reachable_nodes": 1553,
+          "raw_product": [
+            [
+              [
+                "-7/6",
+                "593208469538368265708242799303732463844563583695296277120659612565623864786569797812703391666639796663493175170893283293371607099029235882946383981296633842714726092322479430602790504422540964893257383997189854958625564405200287098260196862960748749429889049945858205878567448852423099666263019538417046499335/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864"
+              ],
+              [
+                "-7/6",
+                "593208469538368265708242799303732463844563583695296277120659612565623864786569797812703391666639796663493175170893283293371607099029235882946383981296633842714726092322479430602790504422540964893257383997189854958625564405200287098260196862960748749429889049945858205878567448852423099666263019538417046499335/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864"
+              ]
+            ],
+            [
+              [
+                "7/6",
+                "-593208469538368265708242799303732463844563583695296277120659612565623864786569797812703391666639796663493175170893283293371607099029235882946383981296633842714726092322479430602790504422540964893257383997189854958625564405200287098260196862960748749429889049945858205878567448852423099666263019538417046499333/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864"
+              ],
+              [
+                "7/6",
+                "-593208469538368265708242799303732463844563583695296277120659612565623864786569797812703391666639796663493175170893283293371607099029235882946383981296633842714726092322479430602790504422540964893257383997189854958625564405200287098260196862960748749429889049945858205878567448852423099666263019538417046499333/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864"
+              ]
+            ]
+          ],
+          "gain": [
+            "-7/6",
+            "593208469538368265708242799303732463844563583695296277120659612565623864786569797812703391666639796663493175170893283293371607099029235882946383981296633842714726092322479430602790504422540964893257383997189854958625564405200287098260196862960748749429889049945858205878567448852423099666263019538417046499335/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864"
+          ],
+          "peak_raw_coordinate_bits": 1028,
+          "expanded": false
+        }
+      ]
+    }
+  ],
+  "maximum_bruteforce_duration": 1450,
+  "witness_file": {
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/independent/compressed-witnesses.json",
+    "sha256": "4d1eac2a150eba6263ddb6ef9dff4654ab548462aa752f462101ef8040ecb7f3"
+  },
+  "code_sha256": "039886789899efa21c438d369fb0bbbb7e90d601b33a59f6f924b624f2fcb3cf",
+  "elapsed_seconds": 2.826,
+  "scope": "exact finite replay certificates and ordinary proof audit; no Lean/kernel verification; special displayed family only"
+}
