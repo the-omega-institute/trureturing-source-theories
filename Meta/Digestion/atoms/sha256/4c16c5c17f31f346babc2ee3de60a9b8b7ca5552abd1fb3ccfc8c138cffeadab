@@ -1,0 +1,64 @@
+**Theorem 8.1 (Matched finite-probe Gaussian exponent).** Fix (1.1), real $s>0$, and $M,\sigma>0$. A reading has mean $\langle Th,f\otimes g\rangle$ and independent error $N(0,\sigma^2)$, with real $f,g$ supported in $D,N$ and each of $L^2(dS)$ norm at most one. As the number $m$ of readings tends to infinity,
+
+$$
+\inf_{\text{allowed strategies},\widehat h}
+ \sup_{h\in\mathcal H_s(M)}\mathbb E_h\|\widehat h-h\|_0^2
+ \asymp_{s,M,\sigma}(\log m)^{-2s}.
+\tag{8.1}
+$$
+
+The upper bound uses a deterministic nonadaptive menu at the single measurement frequency zero. The lower bound includes arbitrary predictable adaptation and a private parameter-independent seed. This is an asymptotic statement for fixed $M,\sigma$; it asserts no uniform asymptotic equivalence as their ratio varies.
+
+*Proof.* Choose small nonempty coordinate rectangles $D'\Subset D$, $N'\Subset N$. The proof of Theorem 2.1 starts on smaller subrectangles of this measured product, fixes $U\Subset D'$, and uses the same compact separated path construction from $N'$. It therefore yields logarithmic stability with $Y'=L^2(D'\times N',dS\,dS)$ and new fixed geometry constants. Stability from a smaller norm is established this way, rather than inferred from an inequality for the larger norm.
+
+Separate factorial bounds (4.3) hold uniformly in each variable on larger rectangles. Choose chart half-width $r$ with $2Br<1$. The multinomial Taylor estimate in either two-dimensional variable bounds its total-degree-$k$ remainder by $Cm_0(2Br)^{k+1}/(1-2Br)$. Let $P_D,P_N$ be the physical $L^2$ orthogonal projections onto coordinate polynomials of total degree at most $k$. Each has dimension $d_k=(k+1)(k+2)/2$. Best approximation, integration in the other variable, and commuting contractions give
+
+$$
+\|(I-P_DP_N)Th\|_{Y'}\le Ce^{-ck}\|h\|_0.
+\tag{8.2}
+$$
+
+Only separate uniform analyticity is used. This approximates the data of the whole input, including all its high harmonics.
+
+Choose real orthonormal bases $(f_i),(g_j)$ in these polynomial spaces with their actual surface measures and extend them by zero to $D,N$. Each probe has exactly unit $L^2$ norm. These readings belong to the $L^2$ probe class of Theorem 22.6; the separated linearized kernel defines them continuously. No boundary Sobolev trace assumption is imposed on these probes.
+
+Write $p=d_k^2$. Whenever $p\le m$, repeat each pair $q=\lfloor m/p\rfloor\ge m/(2p)$ times and average its independent readings. Unused readings can be ignored. The estimated tensor polynomial $\widehat Y$ has exact mean $P_DP_NTh$. Orthogonality and independence yield
+
+$$
+\begin{aligned}
+\mathbb E_h\|\widehat Y-Th\|_{Y'}^2
+&=\|(I-P_DP_N)Th\|_{Y'}^2+\frac{p\sigma^2}{q}\\
+&\le CM^2e^{-2ck}+\frac{2\sigma^2p^2}{m}=:V.
+\tag{8.3}
+\end{aligned}
+$$
+
+The variance cost is $p^2/m$, not $p/m$. Let $\widehat h$ minimize the residual against $\widehat Y$ over the closed radius-$M$ class. Section 7, applied with $Y'$, gives a unique measurable estimator. On $\|\widehat Y-Th\|\le t$, its data difference from truth is at most $2t$ and its Sobolev budget at most $2M$; its squared $L^2$ error is always at most $4M^2$. Hence for every feasible $k$, every $m\ge1$, and $0<t\le c_sM$,
+
+$$
+\sup_h\mathbb E_h\|\widehat h-h\|_0^2
+ \le C_sM^2[\log(C_sM/t)]^{-2s}
+       +4M^2\min(1,V/t^2).
+\tag{8.4}
+$$
+
+For all sufficiently large $m$, take $k=\lceil A\log m\rceil$, $A\ge1/(2c)$, and $t=Mm^{-1/4}$. The feasibility $p=O((\log m)^4)\le m$ and the threshold for $t$ hold after a fixed $m_0$. Then (8.4) is at most
+
+$$
+C_sM^2(\log m)^{-2s}
+ +CM^2m^{1/2}e^{-2ck}
+ +C\sigma^2(\log m)^8m^{-1/2}.
+\tag{8.5}
+$$
+
+The last two terms are negligible for fixed $M,\sigma,s$. Below $m_0$ use the zero estimator, whose risk is at most $M^2$; $k=0$ is also always a feasible one-pair menu. This supplies a valid small-budget convention.
+
+For the lower bound, Lemma 22.3 and Theorem 22.6 at $J=\{0\}$ use the same smooth physical boundary controls and the same factor four. Scale their alternatives to $0,Mz_k$ and take
+
+$$
+k=\max\left\{1,\left\lceil c^{-1}\log\left(\frac{C_1M\sqrt m}{\sigma}\right)\right\rceil\right\}.
+\tag{8.6}
+$$
+
+The transcript relative entropy, including the seed with its identical parameter-independent law, is at most $mM^2C^2e^{-2ck}/(2\sigma^2)$. With $C_1$ large it is at most $1/8$, including when $k=1$. The two-point testing bound gives risk at least $c_sM^2k^{-2s}$. The alternatives are fixed before the seed and work for every predictable strategy on the full original patches. They also give the lower bound for the restricted upper construction. For fixed $M,\sigma$, (8.6) has order $\log m$, proving (8.1). Here $k$ is a hard-sequence or moment index; every measurement frequency remains exactly zero.
+

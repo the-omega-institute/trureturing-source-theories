@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "kind": "local Theory writing and ingest staging; not an ingest receipt",
+  "date": "2026-12-04",
+  "repository": "the-omega-institute/trureturing-source-theories",
+  "volume": {
+    "path": "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+    "title": "Conditional logarithmic stability and finite Gaussian probes for Calderón cap controls",
+    "source_id_candidate": "calderon-cap-logarithmic-stability",
+    "atomizer": "generic-v1",
+    "lines": 550,
+    "sha256": "4ff4efc7c9ef90e1b59fc531df8db98df2b34fc1c388a6d6cb4a39e5980456b3",
+    "new_volume": true
+  },
+  "predecessor": {
+    "revision": "e313dc09898a130aa37d3db74f011945fbdade93",
+    "path": "docs/develop/theory/CALDERON_DISJOINT_BOUNDARY_ZERO_FREQUENCY.md",
+    "sections_read": [
+      21,
+      22
+    ],
+    "saved_lines": 4883,
+    "saved_sha256": "755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4",
+    "verification": "Saved exact pin bytes and supplied provenance hashes checked locally; no network reauthentication or Git operation.",
+    "relationship": "Linked continuation; predecessor bytes untouched. Frozen equations and theorem numbers cited."
+  },
+  "original_literature": {
+    "authors": [
+      "Thierry Daudé",
+      "Niky Kamran",
+      "François Nicoleau"
+    ],
+    "title": "On the hidden mechanism behind non-uniqueness for the anisotropic Calderón problem with data on disjoint sets",
+    "arxiv": "1701.09056v2",
+    "url": "https://arxiv.org/pdf/1701.09056v2",
+    "used_for": "Equations (1.4)-(1.5), conformal mechanism, §5 p.22 Q5(1); not the new cap stability or minimax results.",
+    "original_bytes_preserved": true,
+    "new_license_inferred": false
+  },
+  "scope": {
+    "kind": "spectral, linearized physical boundary control, zero patch scale",
+    "measurement_frequency": 0,
+    "initial_instance": {
+      "dimension": 3,
+      "radius": "1/10",
+      "first_frequency": 1,
+      "kappa": 4,
+      "physical_multiplier": 4
+    },
+    "extension": "Each FIXED n>=3, nonzero fixed lambda_0, R satisfying (21.1); T=kappa*K_(E_kappa h), kappa=4*lambda_0/(n-2); both signs allowed.",
+    "unknown": "real smooth interior-cap boundary h, same exact K, mean zero in physical dS, physical H^s budget for any real s>0",
+    "upper_probes": "real predetermined nonadaptive product probes, each physical L2 norm exactly one; deterministic replication",
+    "lower_strategies": "predictable adaptation and parameter-independent private seeds; alternatives fixed before seed",
+    "uniform_parameters": false,
+    "nonlinear_finite_amplitude_result": false,
+    "new_lean": false
+  },
+  "claims": [
+    {
+      "locator": "Theorem/2.1",
+      "content": "3D actual low-mode estimate, log^(-s) modulus, injectivity and L2 mean-zero cap closure",
+      "inputs": [
+        "proof.txt",
+        "continuation-repair.txt"
+      ]
+    },
+    {
+      "locator": "Corollary/2.2",
+      "content": "sharp physical full-kernel adversarial L2 error and randomized squared error",
+      "lower_source": "frozen Theorem 22.5 at J={0}"
+    },
+    {
+      "locator": "Theorem/8.1",
+      "content": "fixed-M, fixed-sigma Gaussian squared minimax exponent 2s; exact p^2/m variance and finite-budget convention",
+      "inputs": [
+        "gaussian-attainment.txt",
+        "independent-gaussian/audit.txt"
+      ],
+      "qualification": "Standalone Gaussian approval conditional on main germ and continuation; not unconditional main approval."
+    },
+    {
+      "locator": "Theorem/9.1",
+      "content": "each fixed admissible dimension and nonzero first frequency, both signs, same sharp exponents",
+      "status": "included after actual terminal reviews; independent approve, Pro analytic pass and full-theorem dependency qualification"
+    },
+    {
+      "locator": "Proposition/9.2",
+      "content": "n>=4 pole coefficient Gamma((n-3)/2)/(16*pi^((n-1)/2)); 3D direct log coefficient -1/(8*pi)",
+      "inputs": [
+        "normal-trace-constant.txt",
+        "all-dimensions.txt"
+      ],
+      "review": "exact coefficient confirmed in both terminal extension reviews"
+    },
+    {
+      "locator": "Lemma/9.3",
+      "content": "real-source continuation and all-degree radial estimate including negative kappa with positive gap"
+    }
+  ],
+  "review_limits": {
+    "main_independent": "APPROVE WITH MINOR CLARIFICATIONS for fixed 3D instance; saved pin only, no network reauthentication; no formal verification.",
+    "first_pro": "Withheld full theorem acceptance over missing uniform complexification and quantitative details.",
+    "second_pro": "Accepted fixed-real-source observation complexification; withheld full theorem pending finite-chain, Kelvin-disk, Cauchy geometry and class comparison. Explicit closure in continuation-repair.txt §5 incorporated into manuscript §§4-7.",
+    "gaussian_independent": "APPROVE conditional on main analytic argument. Reduced rectangles, real unit probes, p^2/m variance, measurable estimator, finite-budget completion, moment-index wording incorporated.",
+    "extension_independent": {
+      "verdict": "approve with minor clarifications",
+      "status": "COMPLETE",
+      "carrier_exit": 0,
+      "finished_at": "2026-12-04T10:05:41Z",
+      "flight_id": "6b128e3e42f4505214ca6507",
+      "review_sha256": "4f77b6ee55ea6bce40b02c8ffb3a55b9c38ca5453abe592ee7fe2c24f3efc3bd",
+      "checks": "Actual pin, real-source closure, infinite-degree convergence, exact coefficient, both signs, matching lower and Gaussian upper."
+    },
+    "extension_pro": {
+      "verdict": "analytic repair passes; full theorem conditionally accepted",
+      "terminal_done": true,
+      "task_id": "b9a7c9a2-948c-4a6f-97bd-d2a4bcd1f0d8",
+      "conditions": [
+        "actual pinned physical construction and Lemma 22.1",
+        "actual Theorems 22.5-22.6 at J={0}",
+        "dimension-dependent normalized Gaussian upper transfer"
+      ],
+      "dependency_checks": "Frozen formulas read in this pass; manuscript §§1,8,9 and independent extension audit §§1,9-11 check these premises explicitly. This is not recharacterized as unconditional Pro approval."
+    },
+    "pro_unconditional_full_acceptance": false,
+    "new_review_invoked_by_writer": false
+  },
+  "reproducibility": {
+    "archive": "docs/develop/calderon-cap-logarithmic-stability-20261204/reproducibility.zip",
+    "bytes": 200557,
+    "sha256": "853ed756fb0236823dd323fc589b9d655f3598623e15eb8cec9cef11a71da9cf",
+    "members": [
+      {
+        "archive_member": "all-dimensions.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/all-dimensions.txt",
+        "bytes": 11060,
+        "sha256": "8e34a7d4855264a23fe3ec337bbc0f1eee45c1477b154ac16a7e7b7ed6c5387f"
+      },
+      {
+        "archive_member": "continuation-repair.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/continuation-repair.txt",
+        "bytes": 13803,
+        "sha256": "d11699cdbc45bf20c111fbe31acc871510aae6aa2228003c997028912ca4f5ce"
+      },
+      {
+        "archive_member": "gaussian-attainment.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/gaussian-attainment.txt",
+        "bytes": 6742,
+        "sha256": "cb2bf95f392f338488c7214b116d6d95eac96b5f8418ab34c40ac693fe90413f"
+      },
+      {
+        "archive_member": "independent-all-dimensions/audit.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/independent-all-dimensions/audit.txt",
+        "bytes": 27652,
+        "sha256": "4f77b6ee55ea6bce40b02c8ffb3a55b9c38ca5453abe592ee7fe2c24f3efc3bd"
+      },
+      {
+        "archive_member": "independent-all-dimensions/terminal/carrier.exit",
+        "origin": "/Users/macstudio/.sshx/6b128e3e42f4505214ca6507/attempt-1/carrier.exit",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "archive_member": "independent-all-dimensions/terminal/completion.sentinel",
+        "origin": "/Users/macstudio/.sshx/6b128e3e42f4505214ca6507/attempt-1/completion.sentinel",
+        "bytes": 9,
+        "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+      },
+      {
+        "archive_member": "independent-all-dimensions/terminal/result.json",
+        "origin": "/Users/macstudio/.sshx/6b128e3e42f4505214ca6507/attempt-1/result.json",
+        "bytes": 6764,
+        "sha256": "63af0925be8fc7159eec8d8a3def70630dbad81943eaf47a650345ace8f769b3"
+      },
+      {
+        "archive_member": "independent-all-dimensions/terminal/status.json",
+        "origin": "/Users/macstudio/.sshx/6b128e3e42f4505214ca6507/attempt-1/status.json",
+        "bytes": 1154,
+        "sha256": "b50ed288fb2e7eb36a70bc0575fa9f4b74ea2a56157d2c6feb7019842f2c98aa"
+      },
+      {
+        "archive_member": "independent-gaussian/audit.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/independent-gaussian/audit.txt",
+        "bytes": 6217,
+        "sha256": "f38d71672d9bf0a8035108c92429609410e11660de19aa216416e364d72736e1"
+      },
+      {
+        "archive_member": "independent/audit-receipts.json",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/independent/audit-receipts.json",
+        "bytes": 2290,
+        "sha256": "f44d1001d4dcbf2e51173aefbcf546e134fa1bc807e5713314da353655d21c45"
+      },
+      {
+        "archive_member": "independent/audit-replay.py",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/independent/audit-replay.py",
+        "bytes": 5967,
+        "sha256": "9888107ee732ad1ec93cca36f3e7bbbde6daa558466507c0438a80d6c82d73c2"
+      },
+      {
+        "archive_member": "independent/review.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/independent/review.txt",
+        "bytes": 15345,
+        "sha256": "76734edcb4112ed0ccf6908dc2a5b7247b8a403ac0bc8c1617e20efc32925f61"
+      },
+      {
+        "archive_member": "normal-trace-constant.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/normal-trace-constant.txt",
+        "bytes": 1763,
+        "sha256": "7a0ef2c34c099e9108dc02c633e362bdf472818249bb69d139630addc2b632b0"
+      },
+      {
+        "archive_member": "oracle-all-dimensions-receipt.json",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/oracle-all-dimensions-receipt.json",
+        "bytes": 132,
+        "sha256": "1df9ee57f2699bb1a685fa9c21977027a3a6cd06c5818f13ba41a0cdfed12227"
+      },
+      {
+        "archive_member": "oracle-all-dimensions.sse",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/oracle-all-dimensions.sse",
+        "bytes": 13416,
+        "sha256": "72767cc866e500959500ca463c38ab5b01d43774e967d2ae86ba0fbbc801b6a9"
+      },
+      {
+        "archive_member": "oracle-all-dimensions.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/oracle-all-dimensions.txt",
+        "bytes": 11470,
+        "sha256": "665d56efaa9f08ac63ac898196ecf56b76df4aa91a61668ca389e5465b0c5b6c"
+      },
+      {
+        "archive_member": "oracle-audit-receipt.json",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/oracle-audit-receipt.json",
+        "bytes": 132,
+        "sha256": "2a5a6b72c707fb9d99550445845755ce9e9ba092b0bd35701049714e0ccf5fb9"
+      },
+      {
+        "archive_member": "oracle-audit.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/oracle-audit.txt",
+        "bytes": 25258,
+        "sha256": "41b961e2fdf6cc41bc7711ce42ee540e47d6196e5f1c219230f98e95d8fc6468"
+      },
+      {
+        "archive_member": "oracle-repair-receipt.json",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/oracle-repair-receipt.json",
+        "bytes": 132,
+        "sha256": "5ed584fc999c04ff3f115e68a23f82405c6208ae2ff00cba122408058b92317f"
+      },
+      {
+        "archive_member": "oracle-repair.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/oracle-repair.txt",
+        "bytes": 12978,
+        "sha256": "cfbdcab7c8f6cee4289df80e3336e5231dc46486aa416fb155b767c2a6c14670"
+      },
+      {
+        "archive_member": "proof.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/proof.txt",
+        "bytes": 21867,
+        "sha256": "b45cec5a64ffc0526320fd5b2500b6a5ae2caf77edb9f2ed5631435783112aed"
+      },
+      {
+        "archive_member": "replay-result.json",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/replay-result.json",
+        "bytes": 602,
+        "sha256": "6d5edc74ddf393e693a7eb59a7ebcd79a8e6a9d6db81d1f7717cbb1f3f0401af"
+      },
+      {
+        "archive_member": "replay.py",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/replay.py",
+        "bytes": 3322,
+        "sha256": "5414a6a919d9393ebbc55466b014c9dc5fb55adc3f7a7dfe84a924c3ba941bff"
+      },
+      {
+        "archive_member": "sources/dkn-source-v2.tex",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/sources/dkn-source-v2.tex",
+        "bytes": 101663,
+        "sha256": "4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d"
+      },
+      {
+        "archive_member": "sources/pinned-theory.txt",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/sources/pinned-theory.txt",
+        "bytes": 263852,
+        "sha256": "755b0019a5ae049ab1798ff9c3e04c56a7dccf2aff525a6f4d0183f0d093c4b4"
+      },
+      {
+        "archive_member": "sources/provenance.json",
+        "origin": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/sources/provenance.json",
+        "bytes": 2248,
+        "sha256": "51bc20fc0d185db118a84a94e4eabd7339e60f904ac80234e3d4d71b1e2e9e04"
+      }
+    ],
+    "archive_metadata": "Sorted names, ZIP_DEFLATED level 9, timestamp 2026-12-04T00:00:00, Unix regular mode 0644; member bytes unchanged.",
+    "execution_this_pass": "No mathematical replay. Source/archive hashes and terminal evidence checked only.",
+    "existing_replays": [
+      "replay.py uses Python standard library; writes replay-result.json beside itself",
+      "independent/audit-replay.py uses SymPy; writes audit-receipts.json beside itself"
+    ],
+    "optional_reproduction": "Unpack a disposable copy before invoking the existing scripts so their writes do not alter preserved receipts. Finite replays do not establish all-degree analytic arguments."
+  },
+  "source_metadata": {
+    "candidate": "source.toml",
+    "sha256": "ccfe740da6d0aa1ade50745b21077756f11ecf3919bf6c48cec96fdb3a3d2d11",
+    "fields": {
+      "source_id": "calderon-cap-logarithmic-stability",
+      "path": "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+      "atomizer": "generic-v1",
+      "genre_registry_check": "no-registry",
+      "unregistered_genres": []
+    },
+    "intended_native_path": "Meta/Digestion/backfill/calderon-cap-logarithmic-stability/source.toml",
+    "registered": false,
+    "instruction": "Candidate only. Native ingest must produce actual source registration and ATOM files; compare source ID/path/atomizer. Do not install this file alone or fabricate ATOM IDs, coverage, or acceptance."
+  },
+  "later_ingest_handoff": {
+    "executed": false,
+    "install_from_stage": [
+      "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+      "docs/develop/calderon-cap-logarithmic-stability-20261204/manifest.json",
+      "docs/develop/calderon-cap-logarithmic-stability-20261204/reproducibility.zip"
+    ],
+    "scope_command": "make ingest SOURCE=docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+    "then": "Use the writer-produced source ID with scoped search-atoms and atom-context for the new named claims.",
+    "required_readback": [
+      "ingest exit 0 and coarse_fallbacks=0",
+      "source metadata path/atomizer match the continuation",
+      "new claim wording and hypotheses match the manuscript, including review qualifications",
+      "native generated write set adds only necessary new records, preserving existing source/ATOM bytes",
+      "no new Lean declaration or cover record claimed"
+    ],
+    "post_publication_assembly": {
+      "status": "pending",
+      "dependency": "Q6.1 §22",
+      "completed_by_this_stage": false
+    }
+  },
+  "actions": {
+    "git": false,
+    "worktree": false,
+    "lean_or_build": false,
+    "ingest": false,
+    "network": false,
+    "external_write": false,
+    "pr": false,
+    "new_replay": false,
+    "new_delegation": false
+  },
+  "write_scope": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-cap-upper-20261204/publication",
+  "cleanup": {
+    "worktrees_created": 0,
+    "temporary_extractions_or_downloads": 0,
+    "background_jobs_created": 0,
+    "retained": "Primary manuscript, candidate source metadata, one compact reproducibility archive, and this manifest. Pre-existing brief/log untouched."
+  },
+  "delivery_editor_review": {
+    "verdict": "APPROVE after one transcription correction",
+    "role": "delivery owner editorial review; no additional independent analytic audit claimed",
+    "correction": {
+      "equation": "4.4",
+      "before": "a=a_0,2^{-J}",
+      "after": "a=a_0 2^{-J}",
+      "basis": "continuation-repair.txt section 5 gives a=a_0 2^(-J)"
+    },
+    "staging_sha256": "ea54bd08b867317e22130209283453a5957dd8889c4aba380a9210af65617613",
+    "reviewed_sha256": "4ff4efc7c9ef90e1b59fc531df8db98df2b34fc1c388a6d6cb4a39e5980456b3",
+    "checks": [
+      "complete payload hashes and archive CRC",
+      "26 archived member bytes equal originals",
+      "fixed n and nonzero admissible lambda_0; both signs; physical norm and multiplier",
+      "real-source continuation and finite polydisk/Cauchy details including repair section 5",
+      "normal convergence and signed log coefficient; higher-dimensional G_v(0) pole extraction",
+      "support and mean constraints; L2 density; normalized real probes and p^2/m variance",
+      "historical Pro qualifications preserved; pinned source and lower-bound dependencies checked",
+      "no full DKN or nonlinear finite-amplitude claim"
+    ]
+  }
+}

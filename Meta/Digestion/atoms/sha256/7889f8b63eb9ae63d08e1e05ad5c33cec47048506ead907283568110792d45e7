@@ -1,0 +1,18 @@
+**Theorem 2.1 (Actual low moments and logarithmic stability).** For (1.1)–(1.5) there are fixed $C_0,C_1>0$ such that, for every real smooth interior-cap mean-zero $h$ and every integer $k\ge1$,
+
+$$
+\|\Pi_kh\|_0\le C_0e^{C_1k}\|Th\|_Y+C_0e^{-k}\|h\|_0,
+\tag{2.1}
+$$
+
+where $\Pi_k$ is the physical orthogonal projection onto spherical degrees $l\le k$. For every fixed real $s>0$ there are $C_s,c_s>0$ such that, for every $M>0$ and $h\in\mathcal H_s(M)$ with $0<\delta=\|Th\|_Y\le c_sM$,
+
+$$
+\|h\|_0\le C_sM\left[\log\left(\frac{C_sM}{\delta}\right)\right]^{-s}.
+\tag{2.2}
+$$
+
+Zero data imply $h=0$. Both inequalities extend to the real mean-zero $L^2$ cap closure, with the Sobolev budget imposed only when using (2.2). They apply to differences with their corresponding budget. Constants depend on the fixed geometry and frequencies, and in (2.2) on $s$; they are independent of $h,k,M$, the data report, and any measurement strategy.
+
+*Proof organization.* Sections 3–5 recover a local normal trace with a fixed positive power of the measured data. Section 6 propagates that estimate to a fixed interior ball. Section 7 proves the all-degree bound, spectral tail, and closure assertion. Every continuation path, analytic radius, and loop is fixed before the data.
+

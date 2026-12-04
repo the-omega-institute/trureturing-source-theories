@@ -1,0 +1,66 @@
+## 1. The physical experiment and its source
+
+Daudé, Kamran and Nicoleau, *On the hidden mechanism behind non-uniqueness for the anisotropic Calderón problem with data on disjoint sets*, [arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), equations (1.4)–(1.5), define the directed scalar outward **unit-normal derivative**, with Dirichlet trace supported in the input patch and zero elsewhere. Their §5, p. 22, Q5(1) asks about a single fixed nonresonant frequency on a smooth connected manifold with connected boundary and disjoint measured patches. It does not impose exact volume, a second frequency, or a prescribed collar. Its normalized conformal gauge has $c=1$ on both measured patches. The present quantitative cap theorem is derived here from the frozen Theory construction; it is not a theorem attributed to DKN and does not resolve unrestricted Q5(1).
+
+Use $\Delta=\operatorname{div}\nabla$, the Euclidean ball $B=B_R^3$, and its physical surface measure $dS$ on $\Sigma=\partial B$. Fix
+
+$$
+\begin{gathered}
+R=1/10,\qquad D=\{R\omega:\omega_3>3/4\},\qquad
+N=\{R\omega:\omega_3<-3/4\},\\
+K=\{R\omega:\omega_1\ge\sqrt3/2\},\qquad A=\Sigma\setminus K,\\
+\lambda_0=1,\qquad \mu=0,\qquad r_{\rm phys}=4,\qquad \kappa=4.
+\tag{1.1}
+\end{gathered}
+$$
+
+These are exactly (21.1)–(21.3). In particular, $\lambda_1(B)=100\pi^2>1$, the linearized Dirichlet mass has a positive gap, and (21.2) expressly allows $\mu=0$ when $\lambda_0\ne0$. The zero frequency here is the **measurement** frequency; the first frequency is nonzero.
+
+Let $z=E_4h$ solve $(-\Delta+4)z=0$ with boundary value $h$, and let $P_0(X,x)$ be the harmonic Poisson kernel relative to physical $dS$. Set
+
+$$
+K_z(x,y)=\int_B z(X)P_0(X,x)P_0(X,y)\,dX,\qquad
+Th=4K_z|_{D\times N},\qquad Y=L^2(D\times N,dS_xdS_y).
+\tag{1.2}
+$$
+
+The input-first kernel $K_z$ is symmetric. Equation (21.9) identifies $T=\mathcal A_0$ with the actual scalar derivative, and separately with the actual flux-density derivative, at zero patch scale. The multiplier is $+r_{\rm phys}(\lambda_0-\mu)=+4$. Scalar measurements are paired with fixed $dS$; flux measurements use the actual density. Those are separately specified experiments. At zero patch scale both measured traces equal one, so their derivatives here agree.
+
+For clarity, the conformal metric is $g_w=w^4g$ in this dimension. Its volume is $\int_Bw^6dx$, its boundary density is $w^4dS$, and its unit normal is $w^{-2}\nu$. In general dimension, $g_w=w^{4/(n-2)}g$, $dV_{g_w}=w^{2n/(n-2)}dx$, $dS_{g_w}=w^{2(n-1)/(n-2)}dS$, and $\nu_{g_w}=w^{-2/(n-2)}\nu$. At a nonzero spectral parameter $\lambda$, the weak flux identity is
+
+$$
+\langle F_{g_w}(\lambda)f,\psi\rangle
+=\int_B\bigl(\langle\nabla_{g_w}u,\nabla_{g_w}V\rangle_{g_w}
+             -\lambda uV\bigr)dV_{g_w},\qquad V|_\Sigma=\psi.
+\tag{1.3}
+$$
+
+The mass term is necessary. The bare-gradient weak display in the original v2 TeX cannot replace this identity at nonzero frequency. We retain the original unit-normal definition and the corrected massive Green identity (21.6).
+
+Write $h(R\omega)=\sum_{l,j}h_{lj}Y_{lj}(\omega)$ using unit-sphere orthonormal harmonics. For each real $s>0$ the norm is precisely
+
+$$
+\|h\|_s^2=R^2\sum_{l,j}\left(1+\frac{l(l+1)}{R^2}\right)^s|h_{lj}|^2.
+\tag{1.4}
+$$
+
+Thus $\|h\|_0=\|h\|_{L^2(\Sigma,dS)}$. The smooth truth class of radius $M$ is
+
+$$
+\mathcal H_s(M)=\left\{h\in C_c^\infty(K^\circ;\mathbb R):
+          \int_\Sigma h\,dS=0,\quad\|h\|_s\le M\right\}.
+\tag{1.5}
+$$
+
+The unknown is $h$, not its interior extension $z$. Neither an analytic boundary-control class nor a bandlimit is imposed.
+
+Every such smooth direction has the actual exact-volume antecedent of Proposition 21.1 and Proposition 22.4. With the same bump $\chi_R(R\omega)=\beta(\omega_1-\sqrt3/2)$, where $\beta(t)=e^{-1/t}$ for $t>0$ and zero otherwise, solve
+
+$$
+\Delta w=w^5-w,\qquad w|_\Sigma=1+th+u\chi_R.
+\tag{1.6}
+$$
+
+The zero-boundary linearization is $-\Delta+4$. Its radial torsion solution satisfies $\vartheta_4=-\partial_\nu T_4>0$ and
+$\int_BE_4h=\vartheta_4\int_\Sigma h=0$. Consequently the derivatives of $\int_Bw^6dx$ in $t,u$ at zero are $0$ and $6\vartheta_4\int_\Sigma\chi_R>0$. The implicit function theorem gives $u(t)=O_h(t^2)$ and exact volume. The traces on $D,N$ remain one, and $Q_w(\lambda)=(1-\lambda)(w^4-1)$ vanishes at the first frequency $\lambda=1$. Hence the entire selected first-frequency cross block stays exactly unchanged. The amplitude interval can depend on $h$; no uniform finite-amplitude conclusion follows from this tangent realization.
+

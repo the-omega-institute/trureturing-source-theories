@@ -1,0 +1,23 @@
+## 6. A fixed Cauchy crossing and interior propagation
+
+Choose $x_0\in U$ and its outward normal $\nu_0$. Choose $a<R/4$ so that $\overline{B_a(x_0)}\cap\Sigma\subset U$. In the crossing ball $W=B_a(x_0)$ the balls of radius $a/8$ centered at $x_0\pm(a/2)\nu_0$ lie on the exterior and interior sides respectively. Put $\eta=\|\partial_\nu z\|_{L^\infty(U)}$. The zero extension $w=z\mathbf1_B$ satisfies locally
+
+$$
+(-\Delta+4)w=(\partial_\nu z)\delta_\Sigma.
+\tag{6.1}
+$$
+
+For a test function, Green's identity gives the positive term $\int_\Sigma\phi\partial_\nu z$; the zero boundary value removes a derivative of the surface measure. The trace theorem bounds the right side in $H^{-1}(W)$ by $C\eta$. Solve it away with zero local Dirichlet boundary conditions, obtaining $\phi\in H_0^1(W)$ with $\|\phi\|_{H^1}\le C\eta$.
+
+Then $v=w-\phi$ solves the homogeneous equation on all of $W$, with $L^2$ norm at most $C(m_0+\eta)$ and exterior-small-ball norm at most $C\eta$. For $\delta\le Cm_0$, (5.2) gives $\eta\le Cm_0$. On the segment joining the small-ball centers, radius-$4r$ balls with $r=a/16$ stay inside $W$. Centers spaced by at most $r/2$ give a fixed finite three-ball chain to an interior radius-$r$ ball. Thus its $L^2$ norm is at most $Cm_0^{1-c}\eta^c$ for fixed $c>0$. Add back $\phi$; its $C\eta$ term is absorbed in this bound because $\eta\le Cm_0$.
+
+The convex hull of the interior endpoint and $\overline{B_{R/2}}$ is compactly contained in $B$. Choose a fixed radius smaller than one fifth of its distance to $\Sigma$ and cover it by finitely many chains from that endpoint. The global $L^2$ bound and three-ball propagation give
+
+$$
+\|z\|_{L^2(B_{R/2})}\le Cm_0^{1-\theta}\delta^\theta,
+\qquad\theta>0.
+\tag{6.2}
+$$
+
+The three-ball estimate is the standard constant-coefficient elliptic one for $-\Delta+4$; a harmonic lift $v(X)\cos(2t)$ also gives it on fixed small cylinders. Only local $H^1$ regularity on the zero-trace collar is used. No global $H^{1/2}$ bound on $h$ is introduced. Zero data are included by continuity or unique continuation.
+

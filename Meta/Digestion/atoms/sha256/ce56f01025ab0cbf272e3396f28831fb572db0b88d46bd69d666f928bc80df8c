@@ -1,0 +1,44 @@
+**Theorem 9.1 (Each fixed admissible dimension and first frequency).** Fix any integer $n\ge3$, $\lambda_0\ne0$, and $R>0$ satisfying the actual condition (21.1):
+
+$$
+\lambda_1(B_R^n)>\max\{\lambda_0,-4\lambda_0/(n-2),0\},\qquad
+\mu=0,\quad r_{\rm phys}=4/(n-2),\quad\kappa=r_{\rm phys}\lambda_0.
+\tag{9.1}
+$$
+
+Use exactly $D=\{R\omega:\omega_n>3/4\}$, $N=\{R\omega:\omega_n<-3/4\}$, $K=\{R\omega:\omega_1\ge\sqrt3/2\}$, the same real mean-zero interior-cap controls, and the norm
+
+$$
+\|h\|_s^2=R^{n-1}\sum_{l,j}\left(1+\frac{l(l+n-2)}{R^2}\right)^s|h_{lj}|^2.
+\tag{9.2}
+$$
+
+The physical operator is $Th=r_{\rm phys}\lambda_0K_{E_\kappa h}$, with a nonzero, possibly negative, measurement factor. For every such fixed instance there are $C_0,C_1>0$ such that (2.1) holds for every integer $k\ge1$ and every real smooth interior-cap mean-zero control, with $\Pi_k$ now the spherical projection in dimension $n$. For each real $s>0$ there are $C_s,c_s>0$ giving (2.2) for every $M>0$ and $0<\|Th\|_Y\le c_sM$; zero data imply zero control. The same $L^2$ closure and difference assertions hold. The full-kernel adversarial minimax error has exponent $s$, and for every fixed $M,\sigma>0$ the finite-probe Gaussian squared minimax rate has exponent $2s$, attained by predetermined real unit probes. The low-mode constants depend only on the fixed $n,R,\lambda_0$, gap and geometry; the stability constants may also depend on $s$, and the risk constants on $M,\sigma$. There is no parameter-uniform assertion.
+
+*Proof.* The following germ calculation, Proposition 9.2 and Lemma 9.3 extend the argument of §§3–8. The source's condition is equivalently $0<\lambda_0<\lambda_1(B)$ or $-(n-2)\lambda_1(B)/4<\lambda_0<0$. Thus both signs are permitted, the first frequency is nonresonant, and the mass gap is positive. The same cap class, physical multiplier and norm occur in (22.1). Lemma 22.3 and Theorems 22.5–22.6 apply at exactly $J=\{0\}$, so their smooth pre-seed alternatives supply the matching lower bounds once the upper argument below is established.
+
+The Kelvin covariance has interior weight $\Omega^{-(n-2)/2}$ and boundary weight $\Omega^{-n/2}$. Thus the product and volume still leave $Z=\Omega^2z\circ F$, and $\partial_tZ=\Omega(v)^3\partial_{\rm in}z(Fv)$. With
+
+$$
+a_n=\frac{\Gamma(n/2)}{\pi^{n/2}},\qquad P_H(q,v)=\frac{a_nq_n}{|q-v|^n},
+\tag{9.3}
+$$
+
+the convergent germ for $n\ge4$ is
+
+$$
+\mathcal F_v(\zeta)=\zeta^{3-n}G_v(\zeta)+B_v(\zeta)\log\zeta,
+\qquad \|G_v\|_\infty+\|B_v\|_\infty\le C\|h\|_0.
+\tag{9.4}
+$$
+
+Here both coefficients are holomorphic on a fixed disk. To obtain it, repeat the homogeneous split in §3, with $|Z_m(\omega)|\le Cm_0a^{-m}$, choosing $r_0$ after the analytic radius so that $4r_0<a$, and a smaller disk radius $\varrho<r_0/4$. The inner term has powers $\zeta^{m+2-n}$, so factoring $\zeta^{3-n}$ leaves a convergent power series. On the annulus the radial exponent is $m-n+1-j$. Its logarithmic term occurs at $j=m+2-n\ge0$. The bound $|C_j^{n/2}(x)|\le\binom{j+n-1}{n-1}$ follows by factoring the generating function into $(1-\tau e^{i\theta})^{-n/2}(1-\tau e^{-i\theta})^{-n/2}$ and bounding absolute coefficient sums by those at $\theta=0$. In the notation of (3.7), now in dimension $n$,
+
+$$
+|c_{mj}|\le Cm_0a^{-m}(1+j)^{n-1},\qquad
+B_v(\zeta)=-a_n^2\sum_{m\ge n-2}c_{m,m+2-n}\zeta^{m+2-n}.
+\tag{9.4a}
+$$
+
+The upper-end absolute sum is bounded by $Cm_0r_0^{2-n}\sum_{m\ge1}(r_0/a)^m\sum_{j\ge0}(1+j)^{n-1}(\varrho/r_0)^j$. After multiplying lower-end terms by $\zeta^{n-3}$, their degree-$(m-1)$ coefficients are bounded by $Cm_0(2/a)^m\sum_{j\ge0}(1+j)^{n-1}2^{-j}$. Both sums converge normally on a fixed smaller disk. The nonlogarithmic denominators are nonzero integers. The resonant series is holomorphic with no negative logarithmic powers; the far part is holomorphic by the same physical majorant as §3. This proves exact convergence and the stated uniform bounds, rather than a formal Laurent expansion.
+

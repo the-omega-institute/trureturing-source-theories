@@ -1,0 +1,23 @@
+**Lemma 5.1 (Quantitative bounded monodromy).** If $F(\zeta)=B(\zeta)\log\zeta+C(\zeta)$, with $B,C$ holomorphic and bounded by $M_0$ on $|\zeta|<a_*$, then for fixed $I=[b,2b]$ with $0<4b<a_*$,
+
+$$
+|B(0)|\le CM_0^{1-\tau}\bigl(\sup_I|F|\bigr)^\tau
+\tag{5.1}
+$$
+
+for fixed $C>0$ and $\tau>0$.
+
+*Proof.* Put $\sigma=3b/2$ and use the 128 lifted successive centers $\sigma e^{2\pi ij/128}$, including the returned center on the next sheet. At each center use holomorphy radius $\sigma/4$, inner radius $\sigma/16$, and middle radius $\sigma/8$. Adjacent centers are less than $\sigma/16$ apart. These disks avoid zero and lie within the fixed germ disk; on their logarithmic lifts the argument stays in a bounded interval containing $[0,2\pi]$. Hence $|F|\le C_bM_0$ directly from its exact representation. A slit estimate starts the first small disk. Each three-circles step has exponent $1/2$, so the once-continued branch has a fixed power bound at the returned disk. Compare it with the initial branch there: their difference is exactly $2\pi iB(\zeta)$.
+
+For $B$, now single-valued and regular at zero, use concentric disks centered at $\sigma$ with radii $\sigma/16$, $5\sigma/4$, $3\sigma/2$. The outer disk lies inside $|\zeta|<a_*$, since its farthest point has modulus $15b/4<4b$; the middle contains zero. Three-circles gives exponent $\log(6/5)/\log(24)>0$. Thus one possible total exponent is the initial slit exponent times $2^{-128}\log(6/5)/\log(24)$. Its numerical size is irrelevant to the rate; it is positive and fixed. This proves (5.1).
+
+Apply the lemma to (3.3), using (4.6) and the identity between the physical real germ and its explicit continuation on $I$. Equations (3.4) and the known nonvanishing conformal factor give
+
+$$
+\|\partial_\nu z\|_{L^\infty(U)}
+ \le Cm_0^{1-\theta_1}\delta^{\theta_1},\qquad\theta_1>0.
+\tag{5.2}
+$$
+
+The loop is fixed. Its bound comes from the convergent $B\log+C$ representation. No distance to the diagonal depends on the noise, so these two continuation losses are fixed powers, rather than successive logarithmic losses.
+

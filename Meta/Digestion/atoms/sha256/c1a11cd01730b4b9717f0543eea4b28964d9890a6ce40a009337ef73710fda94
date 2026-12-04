@@ -1,0 +1,45 @@
+## 7. Every spherical mode, the tail, and the estimator
+
+The regular radial factor for angular degree $l$ is
+
+$$
+q_l(r)=\left(\frac rR\right)^l\frac{S_l(r)}{S_l(R)},\qquad
+S_l(r)=\sum_{j\ge0}\frac{r^{2j}}{j!(l+3/2)_j}.
+\tag{7.1}
+$$
+
+Substitution in $\Delta z=4z$ gives the all-degree recurrence $a_j=a_{j-1}/[j(l+j+1/2)]$. Positivity of the series and monotonicity give, for every $l$ and $0\le r\le R$,
+
+$$
+c(r/R)^l\le q_l(r)\le(r/R)^l,\qquad c=e^{-2R^2/3}.
+\tag{7.2}
+$$
+
+Orthogonality in the physical volume and (1.4) give
+
+$$
+\begin{aligned}
+\|z\|_{L^2(B)}^2&\le(R/3)m_0^2,\\
+\|z\|_{L^2(B_\rho)}^2&\ge c^2\sum_{l,j}|h_{lj}|^2
+             R^{-2l}\frac{\rho^{2l+3}}{2l+3},\qquad \rho=R/2,\\
+\|\Pi_kh\|_0&\le Rc^{-1}\rho^{-3/2}\sqrt{2k+3}(R/\rho)^k
+                  \|z\|_{L^2(B_\rho)}\\
+&\le Ce^{C_2k}m_0^{1-\theta}\delta^\theta.
+\tag{7.3}
+\end{aligned}
+$$
+
+The first line supplies the global bound used earlier. These estimates hold for every angular degree and keep the entire high-mode input. Weighted arithmetic-geometric mean applied to $e^{-k}m_0$ and $e^{(C_2+1-\theta)k/\theta}\delta$ gives (2.1). The exact physical spectral tail is
+
+$$
+\|(I-\Pi_k)h\|_0
+ \le\left[1+\frac{(k+1)(k+2)}{R^2}\right]^{-s/2}\|h\|_s.
+\tag{7.4}
+$$
+
+Choose $k$ to be a sufficiently small fixed positive multiple of $\log(M/\delta)$, rounded to an integer, in (2.1) and (7.4). The exponential data term and the $e^{-k}M$ term are smaller than $M[\log(M/\delta)]^{-s}$ for small $\delta/M$. This proves (2.2) for every real $s>0$. If $\delta=0$, let $k\to\infty$ in (2.1). The case $m_0=0$ is immediate; boundedness of $T$ and enlargement of constants handle the complementary noise regime.
+
+To extend (2.1), approximate any real mean-zero $L^2$ function supported in $K$ by smooth interior-cap functions, using that $\partial K$ has surface measure zero. Subtract the mean of each approximant times one fixed smooth interior bump of integral one. This correction tends to zero in $L^2$. Boundedness of $T$ and each $\Pi_k$ passes (2.1) to the limit. This asserts only $L^2$ density; no $H^s$ density claim at critical half-integer exponents is needed. The spectral tail is then applied to the actual limiting function and its actual $H^s$ norm. Injectivity follows on this entire mean-zero cap subspace.
+
+The closed supported mean-zero $H^s$ radius-$M$ ball is convex and compact in $L^2$ for $s>0$: Rellich gives relative compactness, and weak $H^s$ lower semicontinuity gives closedness. The squared residual is continuous and strictly convex by injectivity. It has a unique minimizer. If reports converge in $Y$, compactness and uniqueness identify every subsequential limit of their minimizers; therefore the minimizer depends continuously on the report and is Borel measurable. This completes Theorem 2.1 and the estimator justification in Corollary 2.2.
+

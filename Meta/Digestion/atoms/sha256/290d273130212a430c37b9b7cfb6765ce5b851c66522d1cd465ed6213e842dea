@@ -1,0 +1,37 @@
+**Proposition 9.2 (Exact leading coefficient).** The coefficient derived in `normal-trace-constant.txt` and confirmed in both terminal extension reviews is
+
+$$
+G_v(0)=c_n\partial_tZ(v,0),\qquad
+c_n=\frac{\Gamma((n-3)/2)}{16\pi^{(n-1)/2}}>0\quad(n\ge4).
+\tag{9.5}
+$$
+
+In particular $c_4=1/(16\pi)$ and $c_5=1/(16\pi^2)$. This is the Kelvin-normalized moment kernel before multiplying by $r_{\rm phys}\lambda_0$. Its physical coefficient in that normalization is $r_{\rm phys}\lambda_0c_n\Omega(v)^3\partial_{\rm in}z(Fv)$, retaining its sign. Removing the endpoint normalization gives the coefficient $r_{\rm phys}\lambda_0c_n\Omega(v)^{3-n}\partial_{\rm in}z(Fv)$ for the chart separation $\zeta$.
+
+For its integral derivation, multiply the actual real local kernel by $\zeta^{n-3}$ and dilate $q=\zeta W$. The limit is
+
+$$
+a_n^2\partial_tZ(v,0)\int_H\frac{W_n^3}{|W|^n|W-e_1|^n}\,dW.
+\tag{9.6}
+$$
+
+The majorant using $|Z(\zeta W)/\zeta|\le Cm_0|W|$ is integrable at both finite singularities and at infinity for $n>3$, so dominated convergence applies. The integral is positive. To evaluate it, combine the two denominators by
+
+$$
+A^{-n/2}B^{-n/2}=\frac{\Gamma(n)}{\Gamma(n/2)^2}
+ \int_0^1\frac{[u(1-u)]^{n/2-1}}{[uA+(1-u)B]^n}\,du.
+\tag{9.7}
+$$
+
+This follows from two positive Gamma integrals. Tonelli is applicable. Complete the horizontal square and use
+
+$$
+\int_H\frac{V_n^3}{(|V|^2+a^2)^n}\,dV
+ =\frac{\pi^{(n-1)/2}\Gamma((n-3)/2)}{2\Gamma(n)}a^{3-n}.
+\tag{9.8}
+$$
+
+The angular factor is $\pi^{(n-1)/2}/\Gamma((n+3)/2)$; the radial factor is $a^{3-n}\operatorname B((n+3)/2,(n-3)/2)/2$. Substituting $a^2=u(1-u)$ leaves $\int_0^1[u(1-u)]^{1/2}du=\pi/8$, giving (9.5). The analytic coefficient formula has residue $1/(8\pi)$ at $n=3$; expansion of $\zeta^{3-n}$ predicts the coefficient $-1/(8\pi)$ of $\log\zeta$. The literal three-dimensional logarithmic coefficient was proved directly in §3 and does not depend on a dimensional continuation argument.
+
+For extraction in $n\ge4$, monodromy on the same fixed lifted loop first gives $2\pi iB_v$. After obtaining a power bound for $B_v$ on a fixed disk near $I$, subtract $B_v\log\zeta$ and multiply by $\zeta^{n-3}$ there. The result is the bounded holomorphic $G_v$, whose constant coefficient is recovered by a fixed disk propagation to zero. Thus the pole is handled together with the logarithmic term, rather than by a noise-dependent approach to its singularity.
+
