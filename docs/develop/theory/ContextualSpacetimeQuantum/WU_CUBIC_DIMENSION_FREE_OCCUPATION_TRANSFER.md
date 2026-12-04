@@ -4262,3 +4262,547 @@ The $(1,2)$ entry of $GD^{-1}H-HD^{-1}G$ is $16(105-148\log2)/688905>0$ since $\
 For a fixed $0<\alpha<1$, the attaining family of Theorem 63.1 also gives a limitation of entropy lower bounds based on contraction alone. Its centered spectra are fixed as $\pi$ tends to a point mass through positive vectors. Yet $D(\omega_j\Vert\rho)=\alpha\log(1/\pi_j)$, so $\sum_j\pi_j\delta_j\le\alpha H(\pi)\to0$. The outcome weights matter in addition to the spectra.
 
 ## 追加锚（本行以下为增补区）
+
+## 64. Finite warm energy from separated spectral lines
+
+**定理 64.1 (Finite coherence gain).** In the cubic two-mode normalization of §59 with warm root odds $2$, define $s,u$ as in Theorem 46.1 and $v=u/[s(1-s)]$. For every complex PSD density with $0<s\le1/500$ and $19/20\le v\le1$,
+$$
+E_2(\rho)\ge (101/50)u .
+$$
+
+*Proof.* Use the rare and dominant cold eigenspaces to write $\sqrt\rho=S=\left(\begin{smallmatrix}A&C\\C^\ast&B\end{smallmatrix}\right)$, so $\|C\|_2^2=u$, $\operatorname{Tr}A^2=s-u$ and $\operatorname{Tr}B^2=1-s-u$. Let $L=\sqrt{d_2}=\operatorname{diag}(1,\sqrt8)/3$, $J=e\oplus e$ on the cold blocks and $D_1=\sqrt8SJ-JS$. If $E_2>(21/10)u$ the result holds. Otherwise $E_2\le21/5000$. The square-root estimate of §45.2 gives $\|D_1\|_2^2\le (9/2)E_2$ and squared distance at most $E_2$ from the thermal warm product subspace. Thus $B=tL+F$ where $t=\operatorname{Tr}LB\in[0,1]$, $\operatorname{Tr}LF=0$ and $\|F\|_2<13/200$. Since $\operatorname{Tr}B^2\ge249/250$, $t^2\ge4959/5000$ and $t>199/200$. In particular $B\succeq(4/15)I$. Also $\|A\|_2^2=s-u\le13/125000$, giving $\|A\|<103/10000$ and $\|A\|_2+\|B-L\|_2<81/1000$.
+
+Let $P$ be the projection onto the two largest eigenvalues of $S$, and $Q$ the dominant cold-coordinate projection. By min–max the high spectrum of $S$ is at least $4/15$, while the low spectrum is below $103/10000$. If $\binom{X}{Y}$ is an isometric high eigenframe with eigenvalue matrix $\Lambda$, then $X\Lambda-AX=CY$. The integral $\int_0^\infty e^{tA}CY e^{-t\Lambda}\,dt$ solves this equation and gives $\|X\|\le4\sqrt u$, because the spectral gap in the integral exceeds $1/4$. The principal-angle identity then gives $\|P-Q\|=\|X\|<9/50$.
+
+The marginal is diagonal, so $\operatorname{Tr}((A+B)C)=0$. Hence $m=\operatorname{Tr}LC$ has $|m|\le(81/1000)\sqrt u$. For a projection $Q_0$, write $\operatorname{Off}_{Q_0}(D_1)=Q_0D_1(I-Q_0)+(I-Q_0)D_1Q_0$. Direct multiplication gives
+$$
+\|\operatorname{Off}_Q(D_1)\|_2^2
+=9(|C_{01}|^2+|C_{10}|^2)+2|\sqrt8 C_{00}-C_{11}|^2
+=9u+9(|C_{00}|^2+|C_{11}|^2)-18|m|^2 .
+$$
+Its norm exceeds $(29/10)\sqrt u$. Since the off-diagonal map equals $\bigl(D_1-(2Q_0-I)D_1(2Q_0-I)\bigr)/2$, changing the projection from $Q$ to $P$ changes the norm by at most $2\|P-Q\|\|D_1\|_2$. Here $\|D_1\|_2< (31/10)\sqrt u$ and so $\|\operatorname{Off}_P(D_1)\|_2>(7/4)\sqrt u$.
+
+A directed pair with density eigenvalues $\lambda_i,\lambda_j$ contributes $\frac14|J_{ij}|^2 (x-y)^2(x+y)$ to $E_2$ for $x=2\lambda_i^{1/3}$, $y=\lambda_j^{1/3}$. Its contribution to $\|D_1\|_2^2$ is $|J_{ij}|^2(x^{3/2}-y^{3/2})^2$. For $a=\sqrt x,b=\sqrt y$, the ratio of the two scalar weights before the factor $1/4$, minus $8/9$, is
+$$
+\frac{(a-b)^2(a^2+4ab+b^2)}{9(a^2+ab+b^2)^2}\ge0.
+$$
+Across $P$ the ratio of the smaller to the larger eigenvalue of $S$ is below $1/25$. Thus $\min(x,y)/\max(x,y)<1/4$ even with the root odds factor. With $z=\min(a,b)/\max(a,b)<1/2$, $(1+4z+z^2)/(1+z+z^2)^2\ge1$ since the numerator difference is $z(2-2z-2z^2-z^3)\ge0$. The excess ratio on crossing pairs therefore exceeds $1/36$. Zero and resonant weights satisfy the non-strict weighted inequality by continuity. Summing yields
+$$
+E_2\ge \frac29\|D_1\|_2^2+\frac1{144}\|\operatorname{Off}_P(D_1)\|_2^2
+\ge 2u+\frac{49}{2304}u .
+$$
+For the last inequality use the square-root variables in §§45.2 and 46 and $E_2<1/3$. The first term equals $2(v_{\rm w}+z_{\rm w})\ge2u$. The two-dimensional high subspace exists with the stated separation even for singular densities.
+
+**定理 64.2 (Complete occupation fibers with the finite gain).** At cubic root odds $(2,16)$ each complex trace-one PSD physical CAR density with $271/4000\le q\le683/10000$ has normalized signed deficit greater than $10^{-7}$. All warm energies, all feasible marginal and joint spectra, and arbitrary complex phases are included. In the homogeneous original normalization of Wu (3.54), the same conclusion is a deficit greater than $T/10^7$ for each nonzero PSD observable whose powered density has the stated occupation, with $T$ as in Theorem 62.1. [Wu v1 (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54)
+
+*Proof.* Use the signed decomposition of §59.2, including the physical cold jump $Z\otimes e$. In the small-$s$, small-energy regime of Theorem 62.1, add $\theta s(1-s)v/50$ to its lower bound whenever $0<s\le1/500$ and $v\ge19/20$, by Theorem 64.1. At $s=0$, $u=0$ and the original scalar bound applies by continuity. For the larger-$s$ or larger-energy regimes use the same bounds from Theorems 45.2 and 62.1, since the new cold occupation range is still in $[0,1/5]$.
+
+The rational proof partitions the closed $s$ interval $[0,23/1000]$, splitting at $1/500$, and partitions the needed $v$ intervals with a cut at $19/20$. On $[a,b]\times[l,r]$ wholly in the gain regime the new term is at least $\theta a(1-a)l/50$. The complementary tiles use the original measured relative entropy, Hellinger, and entropy-dual or tangent floors of §§59 and 62. The cold floor on each tile uses the same exact derivative checks in $q$. The replay checks coverage and the strict margin from rational bounds on 873 closed spectrum cells and 14,456 coherence tiles. At $q=339/5000$, $s=233/200000$, $v=497/500$, the prior exact scalar relaxation is below $-1/125000$ and the new certified lower bound exceeds $1/500000$.
+
+### 64.1. Exact rational replay
+
+Standard-library Python 3.12 suffices. All admissions and coverage checks use rational arithmetic.
+
+```python
+"""Exact finite-warm continuum certificate for the signed Wu cubic CAR deficit.
+
+Adapted from ../next-wu-measured-recovery-window-20261204/kl-replay.py;
+its rational root/log/cold/dual/recovery primitives are reused.
+No runtime dependency on that source; its bytes remain unmodified.
+
+Python >=3.12; standard library only. No network, subprocess, or file writes.
+All admission comparisons are rational. Floats occur only in JSON displays.
+"""
+from fractions import Fraction as Q
+from functools import lru_cache
+from math import isqrt
+import json
+import sys
+import hashlib
+from pathlib import Path
+import time
+import resource
+
+assert sys.version_info >= (3, 12)
+Q0, Q1 = Q(271, 4000), Q(683, 10000)
+SC = Q(23, 1000)
+S_GAIN, V_GAIN = Q(1,500), Q(19,20)
+S_WIDTH = SC / 2**14
+TARGET = Q(1, 10_000_000)
+FLOOR = Q(11, 100_000_000)
+THETA, GAMMA = Q(71, 156), Q(9, 4*4097)
+LAMBDA = Q(1056, 273)
+CEXP = Q(27254048792, 10**12)
+TILT = Q(26, 25)
+SCALE = 10**12
+V_CUTS = [Q(0), Q(94,100), V_GAIN, Q(97,100), Q(975,1000),
+          Q(98,100), Q(985,1000), Q(99,100), Q(993,1000), Q(995,1000), Q(997,1000), Q(1)]
+
+
+def sqrt_up(v):
+    """Least multiple of 10^-12 whose square is >= v."""
+    assert v >= 0
+    n = isqrt(v.numerator*SCALE*SCALE//v.denominator)
+    if n*n*v.denominator < v.numerator*SCALE*SCALE:
+        n += 1
+    ans = Q(n,SCALE)
+    assert ans*ans >= v
+    assert n == 0 or Q(n-1,SCALE)**2 < v
+    return ans
+
+
+def hellinger_tile(a,b,l,r):
+    """Lower bound for weighted measured-recovery Hellinger on a closed tile.
+
+    Uses (p-q)^2/(p+q+2 sqrt(pq)), with factored homogeneous
+    complementary terms. All denominators are bounded ABOVE.
+    """
+    g = min(l*l*(1-l)**2, r*r*(1-r)**2)
+    # Row 0, outcome 0: both probabilities increase in s, decrease in v.
+    p, q = 1-(1-b)*l, 1-(1-b)*l*(2-l)
+    d0 = p+q+2*sqrt_up(p*q)
+    # Row 1, outcome 1: both probabilities decrease in s and v.
+    p, q = 1-a*l, 1-a*l*(2-l)
+    d1 = p+q+2*sqrt_up(p*q)
+    # The two other terms combine exactly as
+    # 2 s(1-s) v(1-v)^2 / (1+sqrt(2-v))^2.
+    h = min(l*(1-l)**2, r*(1-r)**2)
+    d2 = (1+sqrt_up(2-l))**2
+    return (a*(1-a)**2*g/d0 + a*a*(1-a)*g/d1
+            +2*a*(1-a)*h/d2)
+
+
+def log_series(v):
+    assert 1 <= v <= 2
+    z = (v-1)/(v+1)
+    z2, power, lo = z*z, z, Q(0)
+    for j in range(16):
+        lo += 2*power/(2*j+1)
+        power *= z2
+    return lo, lo+2*power/(33*(1-z2))
+
+
+L2, U2 = log_series(Q(2))
+
+
+@lru_cache(maxsize=512)
+def logs(v):
+    assert v > 0
+    k = 0
+    while v >= 2:
+        v /= 2
+        k += 1
+    while v < 1:
+        v *= 2
+        k -= 1
+    lo, hi = log_series(v)
+    if k >= 0:
+        return lo+k*L2, hi+k*U2
+    return lo+k*U2, hi+k*L2
+
+
+AL, AU = Q(255,1456)/U2, Q(255,1456)/L2
+CL = 1-AU/GAMMA*logs(Q(4097,4096))[1]
+
+
+@lru_cache(maxsize=512)
+def cube_up(v):
+    assert 0 <= v <= 1
+    lo, hi = 0, SCALE
+    while lo < hi:
+        m = (lo+hi)//2
+        if m**3*v.denominator >= v.numerator*SCALE**3:
+            hi = m
+        else:
+            lo = m+1
+    ans = Q(lo,SCALE)
+    assert ans**3 >= v
+    assert lo == 0 or Q(lo-1,SCALE)**3 < v
+    return ans
+
+
+@lru_cache(maxsize=512)
+def entropy_lower(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[1]-(1-s)*logs(1-s)[1]
+
+
+def entropy_upper(s):
+    if s == 0 or s == 1:
+        return Q(0)
+    return -s*logs(s)[0]-(1-s)*logs(1-s)[0]
+
+
+def alpha_lower_times(value):
+    return (AL if value >= 0 else AU)*value
+
+
+def alpha_upper_times(value):
+    return (AU if value >= 0 else AL)*value
+
+
+def cold_cell(a,b):
+    """Signed cold nonentropy part, uniformly on [a,b] x [Q0,Q1]."""
+    x,y = cube_up(b),cube_up(1-a)
+    assert 0 <= x < y <= 1
+    A,B = y*y-x*x,y-x
+    def f1(v): return (x*x+A*v)*(y-B*v)
+    def f2(v): return (x+B*v)*(y*y-A*v)
+    def d1(v): return A*y-B*x*x-2*A*B*v
+    def d2(v): return B*y*y-A*x-2*A*B*v
+    v0,v1 = (Q0-a)/(1-2*a),(Q1-a)/(1-2*a)
+    assert 0 <= v0 <= v1 < 1
+    assert d1(v1)>0 and d2(v1)>0
+    derivative = -LAMBDA+272-(256*d1(v0)+16*d2(v0))/(1-2*a)
+    assert derivative > 0
+    bound = GAMMA*(CL-LAMBDA*Q0+256*(Q0-f1(v0))+16*(Q0-f2(v0)))
+    return bound,derivative
+
+
+def dual_correction_lower(a):
+    """Increasing, analytically cancelled tilted entropy-dual correction."""
+    d = CEXP*TILT+(1-CEXP*TILT)*a
+    e = 1-(1-1/TILT)*a
+    f = -a*logs(d)[1]-(1-a)*logs(e)[1]
+    assert f >= 0
+    return AL*f
+
+
+def kl_tile(a,b,l,r):
+    # Joint monotonicity of d(p||q) along each ordered coordinate.
+    p0, q0 = 1-(1-a)*r, 1-(1-b)*l*(2-l)
+    p1, q1 = b*r, a*l*(2-l)
+    def lower(p,q):
+        return p*logs(p/q)[0]+(1-p)*logs((1-p)/(1-q))[0]
+    row0 = lower(p0,q0) if 0<q0<p0<1 else Q(0)
+    row1 = lower(p1,q1) if 0<p1<q1<1 else Q(0)
+    return a*max(Q(0),row0)+(1-b)*max(Q(0),row1)
+
+
+def recovery_correction_lower(a,b,l,r):
+    """Uniform lower bound for the full entropy/warm cost on a v-cell.
+
+    Two entropy tangents give a function affine in v and concave in s.
+    Its four corners suffice. The extra recovery term is bounded below
+    on the whole cell, not merely evaluated at its corners.
+    """
+    assert 0 < a < b <= SC and 0 <= l < r <= 1
+    m = (a+b)/2
+    anchor = min(r,max(l,Q(994,1000)))
+    assert 0 < anchor < 1
+    p1,p2 = (1-m)*anchor,m*anchor
+    z,w = p1/(1-p1),p2/(1-p2)
+    lz = logs(z*w)[0]
+    L1,L2v = logs(1+z)[1],logs(1+w)[1]
+    # A = 2 theta + alpha log(z*w) >= -4. Then the tangent
+    # function has second s-derivative <= -alpha/[s(1-s)]+8 < 0.
+    assert 2*THETA+alpha_lower_times(lz) >= -4
+    assert AL > Q(1,4) and SC*(1-SC) < Q(1,32)
+    corners=[]
+    for s in (a,b):
+        for v in (l,r):
+            u=s*(1-s)*v
+            expr=entropy_lower(s)-s*L1-(1-s)*L2v+u*lz
+            corners.append(2*THETA*u+alpha_lower_times(expr))
+    g=min(l*l*(1-l)*(1-l),r*r*(1-r)*(1-r))
+    recovery=AL*max(a*(1-a)*g,hellinger_tile(a,b,l,r),kl_tile(a,b,l,r))
+    # Uniform minimum of theta*u/50 on a tile wholly in the gain regime.
+    gain = THETA*a*(1-a)*l/50 if b<=S_GAIN and l>=V_GAIN else Q(0)
+    return min(corners)+recovery+gain,recovery
+
+
+def coherence_cover(a,b,cold):
+    """Certify all v, bisecting only unresolved closed coherence tiles."""
+    todo=[(l,r,0) for l,r in zip(V_CUTS,V_CUTS[1:])]
+    # Visit the difficult region first, to reject overly wide s cells promptly.
+    todo.sort(key=lambda x: -abs((x[0]+x[1])/2-Q(994,1000)))
+    accepted=[]
+    tested=0
+    while todo:
+        l,r,depth=todo.pop()
+        assert r<=V_GAIN or l>=V_GAIN
+        tested+=1
+        correction,_=recovery_correction_lower(a,b,l,r)
+        value=cold+correction
+        if value>FLOOR:
+            accepted.append((l,r,value,depth))
+        elif depth<6:
+            m=(l+r)/2
+            todo.extend([(m,r,depth+1),(l,m,depth+1)])
+        else:
+            return None,tested
+    accepted.sort()
+    end=Q(0)
+    for l,r,_,_ in accepted:
+        assert l==end
+        end=r
+    assert end==1 and sum((r-l for l,r,_,_ in accepted),Q(0))==1
+    return (min(x[2] for x in accepted),len(accepted),
+            max(x[3] for x in accepted)),tested
+
+
+def algebra_audit():
+    """Exact arithmetic for every finite warm-gain constant and physical CAR."""
+    emax=Q(21,10)*S_GAIN
+    assert emax==Q(21,5000) < Q(1,3)
+    assert emax < Q(13,200)**2
+    b2min=1-2*S_GAIN
+    t2min=b2min-emax
+    assert b2min==Q(249,250) and t2min==Q(4959,5000)
+    assert t2min>Q(199,200)**2
+    assert Q(199,200)/3-Q(13,200)==Q(4,15)
+    amin2=S_GAIN*(1-V_GAIN+S_GAIN*V_GAIN)
+    assert amin2==Q(519,5000000) < Q(13,125000) < Q(103,10000)**2
+    assert Q(103,10000)+Q(13,200)+Q(1,200) < Q(81,1000)
+    gap=Q(4,15)-Q(103,10000)
+    assert gap>Q(1,4)
+    assert 16*S_GAIN < Q(9,50)**2
+    assert 9-18*Q(81,1000)**2 > Q(29,10)**2
+    assert Q(189,20)<Q(31,10)**2
+    off_floor=Q(29,10)-2*Q(9,50)*Q(31,10)
+    assert off_floor==Q(223,125)>Q(7,4)
+    assert Q(103,10000)/Q(4,15)<Q(1,25)
+    # Cubing 2*(1/25)^(2/3)<1/4 eliminates every irrational.
+    assert Q(8,625)<Q(1,64)
+    # For 0<=z<=1/2, 2-2z-2z^2-z^3 >=3/8.
+    assert 2-2*Q(1,2)-2*Q(1,2)**2-Q(1,2)**3==Q(3,8)>0
+    assert Q(1,4)/9==Q(1,36)
+    assert Q(1,4)*Q(1,36)==Q(1,144)
+    assert Q(1,144)*Q(7,4)**2==Q(49,2304)>Q(1,50)
+    assert Q(2)+Q(49,2304)>Q(101,50)
+
+    def poly_mul(a,b):
+        out=[Q(0)]*(len(a)+len(b)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                out[i+j]+=x*y
+        return out
+    # 9(1+z)^2(1+z^2)-8(1+z+z^2)^2
+    #       = (1-z)^2(1+4z+z^2).
+    lhs=[9*x-8*y for x,y in zip(poly_mul([1,2,1],[1,0,1]),
+                                       poly_mul([1,1,1],[1,1,1]))]
+    assert lhs==poly_mul([1,-2,1],[1,4,1])
+    # Difference of numerator and denominator in the second ratio.
+    assert [x-y for x,y in zip([1,4,1,0,0],
+                               poly_mul([1,1,1],[1,1,1]))]==[0,2,-2,-2,-1]
+    # ||Off_Q D||^2 identity: diag coefficients and Re(c00 conj(c11)).
+    # m=(c00+sqrt(8)c11)/3; cross coefficients here divide out sqrt(8).
+    assert [18-2,18-16,-4]==[16,2,-4]
+
+    jw=[[0,0,1,0],[0,0,0,1],[0,0,0,0],[0,0,0,0]]
+    jc=[[0,1,0,0],[0,0,0,0],[0,0,0,-1],[0,0,0,0]]
+    ident=[[int(i==j) for j in range(4)] for i in range(4)]
+    zero=[[0]*4 for _ in range(4)]
+    def mm(a,b):
+        return [[sum(a[i][k]*b[k][j] for k in range(4))
+                 for j in range(4)] for i in range(4)]
+    def adj(a): return [list(row) for row in zip(*a)]
+    def add(a,b): return [[a[i][j]+b[i][j] for j in range(4)]
+                          for i in range(4)]
+    for j in (jw,jc):
+        assert mm(j,j)==zero
+        assert add(mm(j,adj(j)),mm(adj(j),j))==ident
+    assert add(mm(jw,jc),mm(jc,jw))==zero
+    assert add(mm(jw,adj(jc)),mm(adj(jc),jw))==zero
+    d=[Q(1,9*4097),Q(4096,9*4097),Q(8,9*4097),Q(8*4096,9*4097)]
+    for jump,t in ((jw,2),(jc,16)):
+        for i in range(4):
+            for j in range(4):
+                if jump[i][j]:
+                    assert d[j]==t**3*d[i]
+    assert 1-Q(255,1456)/Q(9,28)==THETA
+    assert GAMMA==Q(9,4*(1+16**3))
+    assert Q(9,4*(1+2**3))==Q(1,4)
+    assert Q(8,9)*Q(1,4)==Q(2,9)
+    return {'warm_small_energy_cap':str(emax),
+            'rare_block_norm_square_upper':str(amin2),
+            'spectral_gap_lower':str(gap),
+            'crossing_off_norm_coefficient_lower':str(off_floor),
+            'proved_energy_gain_coefficient':str(Q(49,2304)),
+            'used_energy_gain_coefficient':'1/50',
+            'signed_CAR_and_Gibbs_ratios':'PASS',
+            'directed_scalar_ratio_identity':'PASS'}
+
+
+def scalar_witness():
+    """Enclose prior KL/Hellinger/old relaxation and new one at SAME point."""
+    q,s,v=Q(339,5000),Q(233,200000),Q(497,500)
+    assert 0<s<=S_GAIN and V_GAIN<=v<=1
+    u=s*(1-s)*v
+    xi=(q-s)/(1-2*s)
+    xu,yu=cube_up(s),cube_up(1-s)
+    xl,yl=max(Q(0),xu-Q(1,SCALE)),max(Q(0),yu-Q(1,SCALE))
+    assert xl**3<=s<=xu**3 and yl**3<=1-s<=yu**3
+    def mix(x,y):
+        return ((x*x+(y*y-x*x)*xi)*(y-(y-x)*xi),
+                (x+(y-x)*xi)*(y*y-(y*y-x*x)*xi))
+    m1l,m2l=mix(xl,yl)
+    m1u,m2u=mix(xu,yu)
+    cu=1-AL/GAMMA*logs(Q(4097,4096))[0]
+    cold_lo=GAMMA*(CL-LAMBDA*q+256*(q-m1u)+16*(q-m2u))
+    cold_hi=GAMMA*(cu-LAMBDA*q+256*(q-m1l)+16*(q-m2l))
+    ilo=entropy_lower(s)-s*entropy_upper(u/s)-(1-s)*entropy_upper(u/(1-s))
+    ihi=entropy_upper(s)-s*entropy_lower(u/s)-(1-s)*entropy_lower(u/(1-s))
+    bare_lo=cold_lo+2*THETA*u+alpha_lower_times(ilo)
+    bare_hi=cold_hi+2*THETA*u+alpha_upper_times(ihi)
+    old=s*(1-s)*v*v*(1-v)**2
+    def h_upper(p,q):
+        def term(x,y):
+            root_floor=max(Q(0),sqrt_up(x*y)-Q(1,SCALE))
+            assert root_floor**2<=x*y
+            return (x-y)**2/(x+y+2*root_floor)
+        return term(p,q)+term(1-p,1-q)
+    def kl_upper(p,q):
+        assert 0<p<1 and 0<q<1
+        return p*logs(p/q)[1]+(1-p)*logs((1-p)/(1-q))[1]
+    p0,q0=1-(1-s)*v,1-(1-s)*v*(2-v)
+    p1,q1=s*v,s*v*(2-v)
+    hhi=s*h_upper(p0,q0)+(1-s)*h_upper(p1,q1)
+    khi=s*kl_upper(p0,q0)+(1-s)*kl_upper(p1,q1)
+    rlo=max(old,hellinger_tile(s,s,v,v),kl_tile(s,s,v,v))
+    rhi=max(old,hhi,khi)
+    assert 0<=rlo<=rhi
+    prior_lo,prior_hi=bare_lo+AL*rlo,bare_hi+AU*rhi
+    gain=THETA*u/50
+    new_lo,new_hi=prior_lo+gain,prior_hi+gain
+    assert prior_lo<=prior_hi < -Q(8,1_000_000)
+    assert Q(2,1_000_000)<new_lo<=new_hi
+    return {'q':str(q),'s':str(s),'v':str(v),'u':str(u),
+            'meaning':'scalar relaxations; no physical state asserted to realize all parameters',
+            'prior_relaxation':'C+2*theta*u+alpha*(h-H+max(Rold,RH,RKL))',
+            'prior_lower_exact':str(prior_lo),'prior_upper_exact':str(prior_hi),
+            'prior_upper_display_only':float(prior_hi),
+            'exact_added_gain':str(gain),
+            'new_lower_exact':str(new_lo),'new_upper_exact':str(new_hi),
+            'new_lower_display_only':float(new_lo),
+            'prior_upper_less_than':'-1/125000','new_lower_greater_than':'1/500000'}
+
+
+def main():
+    started=time.monotonic()
+    audit=algebra_audit()
+    assert CEXP.numerator**765 * 2**3976 > CEXP.denominator**765
+    assert 2*THETA/Q(255,1456)==Q(3976,765)
+    assert 4095-12*Q(255,1456)/GAMMA==272-LAMBDA
+    assert 0<CEXP*TILT<1 and TILT>1
+    assert CEXP*TILT+(1-CEXP*TILT)*SC<Q(1,16)
+    assert L2>Q(1,2) and FLOOR>TARGET
+    assert S_GAIN<SC<Q0<Q1<Q(1,5)
+    assert V_GAIN in V_CUTS
+    # Exact root cuts: no s leaf can straddle the finite-gain boundary.
+    stack=[(S_GAIN,SC,0),(Q(0),S_GAIN,0)]
+    endpoint,total=Q(0),Q(0)
+    leaves,tested,recovery_leaves,v_cells,maxdepth=0,0,0,0,0
+    v_tested,v_maxdepth=0,0
+    minimum=min_derivative=minimum_raw=None
+    recovery_s_left=recovery_s_right=None
+    s_gain_cut_seen=False
+    gain_tiles=0
+    while stack:
+        a,b,depth=stack.pop()
+        tested+=1
+        assert b<=S_GAIN or a>=S_GAIN
+        cold,derivative=cold_cell(a,b)
+        raw=cold+dual_correction_lower(a)
+        mode='tilted_dual'
+        bound=raw
+        count=0
+        if bound<=FLOOR and a>0 and b-a<=S_WIDTH:
+            cover,nt=coherence_cover(a,b,cold)
+            v_tested+=nt
+            if cover is not None:
+                value,count,vd=cover
+                bound=max(raw,value)
+                v_maxdepth=max(v_maxdepth,vd)
+                mode='measured_recovery_and_finite_warm_gain'
+        if bound<=FLOOR:
+            assert depth<32,(str(a),str(b),str(bound))
+            m=(a+b)/2
+            stack.extend([(m,b,depth+1),(a,m,depth+1)])
+            continue
+        assert a==endpoint
+        endpoint=b
+        total+=b-a
+        leaves+=1
+        maxdepth=max(maxdepth,depth)
+        s_gain_cut_seen=s_gain_cut_seen or b==S_GAIN
+        min_derivative=derivative if min_derivative is None else min(min_derivative,derivative)
+        if mode!='tilted_dual':
+            recovery_leaves+=1
+            v_cells+=count
+            if b<=S_GAIN:
+                gain_tiles+=1  # s strips whose accepted cover includes gain tiles.
+            recovery_s_left=a if recovery_s_left is None else min(recovery_s_left,a)
+            recovery_s_right=b if recovery_s_right is None else max(recovery_s_right,b)
+            minimum_raw=raw if minimum_raw is None else min(minimum_raw,raw)
+        if minimum is None or bound<minimum[0]:
+            minimum=(bound,a,b,depth,mode)
+    assert endpoint==SC and total==SC and s_gain_cut_seen
+    assert tested==2*leaves-2
+    assert recovery_leaves>0 and minimum_raw<0 and gain_tiles>0
+    large_e=THETA/3-AU*SC*(1+logs(1/SC)[1])
+    large_s=GAMMA*Q(256,1000)
+    assert large_e>FLOOR and large_s>FLOOR
+    witness=scalar_witness()
+    bound,a,b,depth,mode=minimum
+    assert bound>FLOOR>TARGET
+    result={
+        'status':'PASS',
+        'verification_kind':'analytic physical proof plus exact rational continuum replay; no Lean',
+        'native_read_pin':'c3419a1299466dec01f288d46496bb6b50bdb16b',
+        'theory_read_pin':'58f6a7962b4e84691eb77a1a29e66e8ff68d09a9',
+        'reused_kl_replay_sha256':'a78bfd3ea07b2662a8f1f48da0d0e4e8046f49f43a52c0be41aaeca60a70e7e8',
+        'reused_occupation_proof_sha256':'d1756e2dc0f09d11a0fc43fc940ab3f62cc7eaebaab2c994685227abf5bff81f',
+        'warm_bound_source_sha256':'adb25c38ad480eacb046639cf7b47a245ab35db3eb24b68392a4bdb3539e06b1',
+        'replay_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'root_odds':[2,16],
+        'closed_q_interval':[str(Q0),str(Q1)],
+        'small_s_interval':['0',str(SC)],
+        'gain_closed_s_interval':['0',str(S_GAIN)],
+        'gain_closed_v_interval':[str(V_GAIN),'1'],
+        'physical_gain_lemma_s_endpoint_zero':'u=0; lemma used for positive s only',
+        'strict_physical_margin':str(TARGET),
+        'all_cell_bounds_exceed':str(FLOOR),
+        'accepted_s_cells':leaves,'tested_s_cells':tested,
+        'initial_s_roots':[['0',str(S_GAIN)],[str(S_GAIN),str(SC)]],
+        'max_s_bisection_depth_within_root':maxdepth,
+        'recovery_required_s_cells':recovery_leaves,
+        'gain_using_s_strips':gain_tiles,
+        'accepted_recovery_v_cells':v_cells,'tested_recovery_v_cells':v_tested,
+        'max_v_bisection_depth':v_maxdepth,
+        'v_partition':[str(v) for v in V_CUTS],
+        'dual_only_v_partition':['0',str(V_GAIN),'1'],
+        'recovery_s_hull':[str(recovery_s_left),str(recovery_s_right)],
+        'minimum_bound_exact':str(bound),'minimum_bound_display_only':float(bound),
+        'minimum_s_cell':[str(a),str(b)],'minimum_cell_depth':depth,
+        'minimum_cell_method':mode,
+        'lowest_accepted_raw_dual_bound_exact':str(minimum_raw),
+        'lowest_accepted_raw_dual_bound_display_only':float(minimum_raw),
+        'minimum_cold_bracket_derivative_exact':str(min_derivative),
+        'minimum_cold_bracket_derivative_display_only':float(min_derivative),
+        'large_energy_lower_bound_exact':str(large_e),
+        'inherited_large_s_lower_bound_exact':str(large_s),
+        's_partition_total_width_exact':str(total),
+        's_gain_cut_seen':s_gain_cut_seen,
+        'finite_warm_constant_audit':audit,
+        'scalar_witness':witness,
+        'remaining_complete_fiber_gap':['1/10240',str(Q0)],
+        'implementation':'one process; three bounded caches of 512; depth-first closed tiles',
+        'python_version':sys.version.split()[0],
+        'elapsed_seconds_display_only':time.monotonic()-started,
+        'maximum_resident_set_size_platform_units':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        'resource_platform':sys.platform,
+    }
+    print(json.dumps(result,indent=2))
+
+
+if __name__=='__main__':
+    main()
+```
+
+### 64.2. Combined coverage
+
+Combining with the earlier complete fibers leaves $1/10240<q<271/4000$ for the unrestricted occupation-fiber analysis at these odds. The Gibbs state lies in this interval and has zero deficit.
+
+## 追加锚（本行以下为增补区）
