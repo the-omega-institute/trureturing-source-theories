@@ -1,0 +1,94 @@
+**Proposition 65.1 (Necessity at and above the critical order).** For $r\ge d/2$, any attaining family in Theorem 64.1 with one common pre-reading detuning satisfying (64.6) implies (64.5), even with private-seed detuning and measurable predictable product choices.
+
+*Proof.* Suppose (64.5) fails. By the defining smooth density of $G$, strict witnessing inequalities can be retained by smooth legal controls $h_j$ with
+
+$$
+\|h_j\|_r=1,\quad \eta_j=\|h_j\|_2,\quad
+\delta_j=\|\mathcal D_1h_j\|\to0,\qquad
+\eta_j[\log(1/\delta_j)]^r\to\infty.
+\tag{65.1}
+$$
+
+Compact inclusion and injectivity imply $\eta_j\to0$, and (65.1) implies $\delta_j/\eta_j\to0$. Every weak cluster point of $v_j=h_j/\eta_j$ is in $\ker\mathcal D_1$, so $v_j\rightharpoonup0$ in $X$. By compactness of $B$ and the actual property (64.4),
+
+$$
+\epsilon_j=\|Bv_j\|_{\mathcal Y}
+       +\sup_{0<|t|<t_0}\|R_tv_j\|_{\mathcal Y}\to0.
+\tag{65.2}
+$$
+
+Smooth legal controls form a dense linear subspace of $X$. Their $H$ images therefore equal the finite-dimensional space $E$. Choose a fixed smooth linear right inverse $\mathcal J:E\to G$ with $H\mathcal J=I_E$, and set $W=\mathcal J(E)\subset X$. Let $Q_W$ denote orthogonal projection in the physical $X$ onto $W^\perp$. Finite dimension and weak nullity give $\|Q_Wh_j\|_2/\eta_j\to1$.
+
+Choose a centered cube of fixed sufficiently small side $\ell$ in physical orthonormal coordinates of $E$, and let $U$ be uniform on it, independent of every strategy seed. Arrange $\|\mathcal JU\|_r\le M/4$ throughout the cube. With $c_0=M/2$, the two actual priors are
+
+$$
+\pi_{0,j}=\operatorname{Law}(\mathcal JU),\qquad
+\pi_{1,j}=\operatorname{Law}(c_0h_j+\mathcal JU).
+\tag{65.3}
+$$
+
+Every draw is an original smooth interior-supported mean-zero truth of norm at most $3M/4$. These priors are fixed before the seed. Their projected targets are exactly $0$ and $c_0Q_Wh_j$. If $E=\{0\}$, use $U=0$, $\mathcal J=0$ and no nuisance.
+
+Fix a sufficiently large constant $a>0$ and take $m_j=\lceil(a\eta_j^{-1/r})^d\rceil$, $L_j=m_j^{1/d}$. Condition on a seed, which fixes the common $t$. For a fixed sufficiently small $\tau>0$ put
+
+$$
+\begin{aligned}
+F_t&=P(H+tB+t^2R_t),\\
+\zeta_{j,t}&=c_0(F_t\mathcal J)^{-1}F_th_j
+                &&(0<|t|<\tau),\\
+\zeta_{j,t}&=0 &&(\tau\le |t|<t_0).
+\end{aligned}
+\tag{65.4}
+$$
+
+Indeed $F_t\mathcal J=I_E+tPB\mathcal J+t^2PR_t\mathcal J$ is uniformly invertible on a fixed punctured neighborhood. In particular, explicitly retaining $h_j=\eta_jv_j$,
+
+$$
+\|F_th_j\|\le\delta_j+|t|\eta_j\|Bv_j\|
+                  +t^2\eta_j\sup_u\|R_uv_j\|,
+\qquad \sup_t\|\zeta_{j,t}\|=o(\eta_j).
+\tag{65.5}
+$$
+
+Use $c_0h_j+\mathcal J(U-\zeta_{j,t})$ only as an auxiliary comparison law after conditioning on the seed. This does not alter the true second prior. For $k=\dim E$, cube translation gives
+
+$$
+\operatorname{TV}(U,U-\zeta)
+=1-\prod_{b=1}^k(1-|\zeta_b|/\ell)_+
+\le\min\{1,\sqrt{k}\|\zeta\|/\ell\}.
+\tag{65.6}
+$$
+
+Thus the auxiliary law differs from the true second law by $o(\eta_j)$ in TV, uniformly in seeds, also after the conditional observation channel. It remains in the radius-$M$ smooth class for large $j$ by its $M/4$ slack and (65.5).
+
+At small detuning the physical difference $g_{j,t}=c_0h_j-\mathcal J\zeta_{j,t}$ satisfies $F_tg_{j,t}=0$ and hence $PK_{\Lambda+t}g_{j,t}=0$ exactly. On $E^\perp$, $H$ vanishes for every source. The uncorrected part is bounded by $C[|t|^{-1}\delta_j+\eta_j\epsilon_j]$; the correction costs at most $C(|t|^{-1}+1)\|F_th_j\|$. Substituting (65.5) yields
+
+$$
+\|K_{\Lambda+t}g_{j,t}\|_{\mathcal Y}
+\le C[|t|^{-1}\delta_j+\eta_j\epsilon_j].
+\tag{65.7}
+$$
+
+For $|t|\ge\tau$, take $g_{j,t}=c_0h_j$ and use bounded inverse powers of $t$ to obtain the same bound with $|t|^{-1}\delta_j$ replaced by $C_\tau\delta_j$. The known $\gamma$ is absorbed into fixed constants. Combining both ranges and (64.6), the conditional raw mean difference against any physical unit product is at most
+
+$$
+\beta_j=C[e^{K_*L_j}\delta_j+\eta_j\epsilon_j].
+\tag{65.8}
+$$
+
+Conditional on the same latent $U$ and seed, compare Gaussian densities at the same history. The predictable product is then identical in the two densities, regardless of the different history laws, and its $\mathcal Y$ norm is at most one. The raw variance is exactly $\sigma^2$. The Gaussian chain rule therefore gives $\operatorname{KL}\le m_j\beta_j^2/(2\sigma^2)$, uniformly over $U$ and seeds; padding handles fewer than $m_j$ readings. The two terms vanish because
+
+$$
+\frac{\log(1/\delta_j)}{L_j}\to\infty,\qquad
+\sqrt{m_j}\,e^{K_*L_j}\delta_j\to0,\qquad
+\sqrt{m_j}\,\eta_j\epsilon_j
+\asymp a^{d/2}\eta_j^{1-d/(2r)}\epsilon_j\to0.
+\tag{65.9}
+$$
+
+The last convergence includes $r=d/2$ precisely because $\epsilon_j\to0$. Pinsker, mixing over the common $U$ and seed, and the uniform translation cost (65.6) show that the two true pre-seed mixture transcript laws, including the seed available to the estimator, have TV tending to zero.
+
+Projection of any estimator onto $W^\perp$ cannot increase its physical squared loss. Midpoint testing between the two fixed projected targets in (65.3) gives maximum Bayes risk at least $M^2\eta_j^2/64$ eventually. This is also a lower bound for worst-case risk on the original smooth class. But $m_j^{-2r/d}\sim a^{-2r}\eta_j^2$; choosing the fixed $a$ sufficiently large contradicts the assumed upper coefficient $A$. This proves necessity. Deterministic detunings and products are a subclass of the allowed randomized strategies, completing all equivalences in Theorem 64.1.
+
+For deterministic detunings one may instead use the fixed alternatives $0$ and $(M/2)[h_j-\mathcal J(F_t\mathcal J)^{-1}F_th_j]$ at small $t$, and $0,(M/2)h_j$ away from zero. They are fixed before the private seed. For randomized detunings these seed-dependent alternatives are replaced by the true pre-seed priors (65.3); only the auxiliary comparison is translated after conditioning.
+

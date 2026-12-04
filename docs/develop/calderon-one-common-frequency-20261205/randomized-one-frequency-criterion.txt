@@ -1,0 +1,78 @@
+Pre-seed randomized common frequency in the same physical Laurent experiment
+
+Keep the data, operator P, compressed residue D_1=(H,(I-P)B), physical
+truth class and exponent r>=d/2 of deterministic-one-frequency-criterion.txt.
+The same inverse-log criterion on D_1 is necessary even when the one
+common detuning t_m is sampled using the parameter-independent private
+seed before the readings. The product probes can use that seed and all
+past readings. The sufficient direction already uses a deterministic
+common detuning and therefore gives the same equivalence in this class.
+
+Take smooth failed-modulus witnesses h_j and eta_j, delta_j, m_j, L_j
+as in the deterministic proof. In particular v_j=h_j/eta_j is weakly
+null, ||Bv_j||+sup_t||R_t v_j||->0, and
+sqrt(m_j) exp(K L_j) delta_j->0. Let J:E->G be the fixed smooth
+right inverse of H, with E=ran H, and W=J(E) as a finite-dimensional
+subspace of X. All its elements are smooth interior-supported and
+mean-zero. Let Q_W be orthogonal projection in X onto W^perp.
+Then ||Q_W h_j||_2 / eta_j -> 1.
+
+Construct two actual priors independent of all strategy seeds. Let U
+have the uniform law on a fixed small cube in an orthonormal coordinate
+system of E. Choose its side so that ||J U||_r<=M/4 on the cube.
+For E={0} use U=0. With c_0=M/2, the priors on the original truth
+ball are the laws of
+
+    J U                       and                  c_0 h_j + J U.
+
+Both priors are supported on the smooth physical truths. The two
+projected targets Q_W h are the fixed points 0 and c_0 Q_W h_j
+respectively, separated by (c_0+o(1)) eta_j.
+
+Condition on a seed s. It fixes the experiment's common detuning t,
+with |t|>=exp(-K L_j). For fixed small tau as in the deterministic
+proof define
+
+    zeta_{j,t}= c_0 (F_t J)^(-1) F_t h_j    if 0<|t|<tau,
+    zeta_{j,t}= 0                          if |t|>=tau.
+
+Here F_t=P(H+t B+t^2 R_t). The right inverse and the estimates in that
+proof give sup_t ||zeta_{j,t}||=o(eta_j). For any conditional t, use
+the translated prior c_0 h_j + J(U-zeta_{j,t}) as an auxiliary law
+for comparison only. The total variation of this law from the true
+second prior is bounded by that of U and U-zeta_{j,t}, at most
+C ||zeta_{j,t}|| by the symmetric difference volume of their cubes.
+The same bound holds after any observation channel conditional on s.
+The true priors above are unchanged and fixed before s.
+
+Under the first prior and this auxiliary second prior, condition on
+the same U and seed, and compare the two Gaussian transcripts along
+common histories. Their difference of sources is
+
+    c_0 h_j-J zeta_{j,t},
+
+independent of U. At small |t| the exact P component of K_t applied
+to this difference vanishes, by the defining equation for zeta_{j,t}.
+The orthogonal component is bounded in Y by
+C[exp(K L_j)delta_j+eta_j(||Bv_j||+sup_t||R_t v_j||)] from the
+deterministic proof. At large |t|, where no correction is needed, the
+same estimate follows from the bounded factors |t|^-1 and |t|^-2.
+This is uniform in s and U and includes the bounded gamma multiplier.
+With fixed Gaussian variance and any predictable real unit product
+policy, the conditional KL is bounded by m_j times the squared bound
+divided by 2 sigma^2. It tends to zero at r>=d/2. Apply Pinsker and
+integrate over the common U, then over the common seed. The true
+mixture transcript laws for the two pre-seed priors have TV tending to
+zero, by the additional uniform cube-translation bound.
+
+Every estimator of the physical truth yields a projected estimator
+with no greater squared loss. Midpoint testing between the two fixed
+projected targets therefore gives worst-case risk at least c M^2 eta_j^2
+for all large j. This contradicts a fixed sharp upper at m_j by taking
+the constant in m_j=ceil((a eta_j^(-1/r))^d) sufficiently large.
+
+This proves the single-frequency converse for arbitrary seed-randomized
+detuning with the floor on every seed value, or almost surely. The
+finite-dimensional masking prior is supported in the original
+function class and valid for the original probe process. It changes
+neither the allowed measurements nor the assumptions on the noise.

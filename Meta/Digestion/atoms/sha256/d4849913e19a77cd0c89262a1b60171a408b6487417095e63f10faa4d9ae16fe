@@ -1,0 +1,41 @@
+## 64. One common physical frequency: the compressed residue criterion
+
+This append extends §§60–63 at delivered [Theory #422](https://github.com/the-omega-institute/trureturing-source-theories/pull/422), revision `0ad47b60b7c6fce6a6f9b4a7a6a6ad09ca1a5585`. In particular it supplies the conditional one-common-frequency theorem at multiple resonances left open in §63. All preceding bytes and historical statements retain their original meaning.
+
+Keep exactly the original fixed admissible ball, first parameter $\lambda_0$ (including zero), $\kappa=4\lambda_0/(n-2)$, positive auxiliary gap, disjoint physical caps, cutoffs, interior control support and exact mean-zero constraint of §§44,51,55,60. Write $d=n-1$, $X$ for the real supported mean-zero physical $L^2$ space, and $G$ for the exact $H^r$ closure of the smooth interior-supported real mean-zero controls, with inclusion $J:G\to X$. We identify a control with its image under $J$ when writing $\|h\|_r$. The statistical truths remain the original smooth radius-$M$ class $\mathcal H_r(M)$, rather than a larger supported Sobolev class. Let $\mathcal Y=L^2(D\times N;\mathbb R,dS_xdS_y)$ with the original physical measures. At the fixed isolated eigenvalue $\Lambda$ with full real eigenspace dimension $q$, the observation at the actual frequency $\Lambda+t$, $0<|t|<t_0$, is
+
+$$
+Y_i=\gamma(\Lambda+t)\langle K_{\Lambda+t}h,f_i\otimes g_i\rangle_{\mathcal Y}+\sigma\xi_i,
+\qquad \gamma(\mu)=\frac{4(\lambda_0-\mu)}{n-2},\quad \xi_i\sim N(0,1).
+\tag{64.1}
+$$
+
+Here $f_i,g_i$ are real physical unit factors on the original caps, with the original cutoffs equal to one there, and every fresh raw noise has the same fixed absolute variance $\sigma^2>0$. The known multiplier is bounded and bounded away from zero on the original isolated interval. A common detuning is selected before any readings; the factors may be measurable functions of a parameter-independent private seed and all past readings.
+
+Use the actual Laurent coefficients (60.1), with $z=E_\kappa h$, $\psi_a=\partial_\nu\phi_a$, outward unit normal, volume-orthonormal eigenfunctions and analytic reduced resolvent $S_\Lambda$:
+
+$$
+\begin{aligned}
+K_{\Lambda+t}h&=t^{-2}Hh+t^{-1}Bh+R_th,\\
+Hh&=\sum_{a,b=1}^q\psi_a|_D\otimes\psi_b|_N
+                  \int_{B_R}z\phi_a\phi_b\,dx,\\
+Bh&=\sum_{a=1}^q\bigl(\psi_a|_D\otimes a_a|_N+a_a|_D\otimes\psi_a|_N\bigr),
+\qquad a_a=-\partial_\nu S_\Lambda[z\phi_a].
+\end{aligned}
+\tag{64.2}
+$$
+
+The product of two regular Poisson factors belongs to $R_t$, not $B$. Set $U_D=\operatorname{span}\{\psi_a|_D\}$, $U_N=\operatorname{span}\{\psi_a|_N\}$ and $E=\operatorname{ran}H\subset U_D\otimes U_N$. Let $P$ be orthogonal projection onto precisely $E$ in the original $\mathcal Y$, and define
+
+$$
+\mathcal D_1h=(Hh,(I-P)Bh)\in E\oplus E^\perp.
+\tag{64.3}
+$$
+
+There is no identification of $E$ with the entire cap tensor space. Restriction to the fixed interior subcaps followed by the mixed filter of §§45–48,51–52 annihilates $E$ and takes $(I-P)B$ to the injective one-sided residue $B_1$. Consequently $\mathcal D_1$ is bounded and injective on $X$. Formula (64.2), the pre-trace $H^2$ bound and the compact normal trace into physical $L^2$ also show that $B:X\to\mathcal Y$ is compact. The actual remainder has the uniform weak-to-strong property (60.6): for every bounded weakly null $v_j\in X$,
+
+$$
+\sup_{0<|t|<t_0}\|R_tv_j\|_{\mathcal Y}\longrightarrow0.
+\tag{64.4}
+$$
+

@@ -2611,3 +2611,186 @@ The related original tangent model comes from Daudé–Kamran–Nicoleau, *On th
 The unconditional inverse-log bound for the physical residue or joint residue remains open. Accordingly sharp exponential-scale sufficiency here remains conditional. The subcritical converse $r<d/2$ and a quantitative one-common-frequency theorem for multiple resonances remain open. No nonlinear finite-amplitude likelihood result, finite-precision frequency result, or uniformity over changing resonances is asserted. All preceding manuscript bytes, atom identities and historical statements are retained.
 
 ## 追加锚（本行以下为增补区）
+
+## 64. One common physical frequency: the compressed residue criterion
+
+This append extends §§60–63 at delivered [Theory #422](https://github.com/the-omega-institute/trureturing-source-theories/pull/422), revision `0ad47b60b7c6fce6a6f9b4a7a6a6ad09ca1a5585`. In particular it supplies the conditional one-common-frequency theorem at multiple resonances left open in §63. All preceding bytes and historical statements retain their original meaning.
+
+Keep exactly the original fixed admissible ball, first parameter $\lambda_0$ (including zero), $\kappa=4\lambda_0/(n-2)$, positive auxiliary gap, disjoint physical caps, cutoffs, interior control support and exact mean-zero constraint of §§44,51,55,60. Write $d=n-1$, $X$ for the real supported mean-zero physical $L^2$ space, and $G$ for the exact $H^r$ closure of the smooth interior-supported real mean-zero controls, with inclusion $J:G\to X$. We identify a control with its image under $J$ when writing $\|h\|_r$. The statistical truths remain the original smooth radius-$M$ class $\mathcal H_r(M)$, rather than a larger supported Sobolev class. Let $\mathcal Y=L^2(D\times N;\mathbb R,dS_xdS_y)$ with the original physical measures. At the fixed isolated eigenvalue $\Lambda$ with full real eigenspace dimension $q$, the observation at the actual frequency $\Lambda+t$, $0<|t|<t_0$, is
+
+$$
+Y_i=\gamma(\Lambda+t)\langle K_{\Lambda+t}h,f_i\otimes g_i\rangle_{\mathcal Y}+\sigma\xi_i,
+\qquad \gamma(\mu)=\frac{4(\lambda_0-\mu)}{n-2},\quad \xi_i\sim N(0,1).
+\tag{64.1}
+$$
+
+Here $f_i,g_i$ are real physical unit factors on the original caps, with the original cutoffs equal to one there, and every fresh raw noise has the same fixed absolute variance $\sigma^2>0$. The known multiplier is bounded and bounded away from zero on the original isolated interval. A common detuning is selected before any readings; the factors may be measurable functions of a parameter-independent private seed and all past readings.
+
+Use the actual Laurent coefficients (60.1), with $z=E_\kappa h$, $\psi_a=\partial_\nu\phi_a$, outward unit normal, volume-orthonormal eigenfunctions and analytic reduced resolvent $S_\Lambda$:
+
+$$
+\begin{aligned}
+K_{\Lambda+t}h&=t^{-2}Hh+t^{-1}Bh+R_th,\\
+Hh&=\sum_{a,b=1}^q\psi_a|_D\otimes\psi_b|_N
+                  \int_{B_R}z\phi_a\phi_b\,dx,\\
+Bh&=\sum_{a=1}^q\bigl(\psi_a|_D\otimes a_a|_N+a_a|_D\otimes\psi_a|_N\bigr),
+\qquad a_a=-\partial_\nu S_\Lambda[z\phi_a].
+\end{aligned}
+\tag{64.2}
+$$
+
+The product of two regular Poisson factors belongs to $R_t$, not $B$. Set $U_D=\operatorname{span}\{\psi_a|_D\}$, $U_N=\operatorname{span}\{\psi_a|_N\}$ and $E=\operatorname{ran}H\subset U_D\otimes U_N$. Let $P$ be orthogonal projection onto precisely $E$ in the original $\mathcal Y$, and define
+
+$$
+\mathcal D_1h=(Hh,(I-P)Bh)\in E\oplus E^\perp.
+\tag{64.3}
+$$
+
+There is no identification of $E$ with the entire cap tensor space. Restriction to the fixed interior subcaps followed by the mixed filter of §§45–48,51–52 annihilates $E$ and takes $(I-P)B$ to the injective one-sided residue $B_1$. Consequently $\mathcal D_1$ is bounded and injective on $X$. Formula (64.2), the pre-trace $H^2$ bound and the compact normal trace into physical $L^2$ also show that $B:X\to\mathcal Y$ is compact. The actual remainder has the uniform weak-to-strong property (60.6): for every bounded weakly null $v_j\in X$,
+
+$$
+\sup_{0<|t|<t_0}\|R_tv_j\|_{\mathcal Y}\longrightarrow0.
+\tag{64.4}
+$$
+
+**Theorem 64.1 (Conditional one-common-frequency characterization).** The homogeneous estimate
+
+$$
+\|h\|_2\le C\|h\|_r
+ \left[\log\left(e+\frac{\|h\|_r}{\|\mathcal D_1h\|}\right)\right]^{-r},
+\qquad h\in J(G),
+\tag{64.5}
+$$
+
+with zero-data right side zero, implies, for every $r>0$, squared physical $L^2$ minimax risk of order $m^{-2r/d}$ on $\mathcal H_r(M)$ using one common deterministic frequency and at most $3q$ deterministic physical product readings per fitted real harmonic. For $r\ge d/2$, (64.5) is equivalent both to existence of such a deterministic family and to existence of a family allowing private-seed randomized common detunings and arbitrary measurable predictable real physical products, with squared risk at most $A m^{-2r/d}$ and
+
+$$
+e^{-K_*m^{1/d}}\le |t_m(S)|<t_0\quad\text{almost surely}
+\tag{64.6}
+$$
+
+for some fixed finite $K_*,A$ uniformly over sample sizes and seeds. The constant $K_*$ is existential. No assertion is made for every prescribed floor constant or every randomized detuning distribution. Necessity, including $r=d/2$, is proved in §65.
+
+*Proof of sufficiency.* Apply the Hilbert-space construction of §§55–58 to $\mathcal D_1J$. At $\alpha=e^{-aL}$, (64.5) gives logarithmic squared bias $O(M^2L^{-2r})$, and the first $p_L\asymp L^d$ harmonic coordinates have real adjoint weights $(w_H,w_B)$ with aggregate squared norm at most $p_L/(4\alpha)$. Project the first weight into $E$. Formula (64.2) places both $B(X)$ and $E$ in the closed orthogonal sum
+
+$$
+\mathcal S=(U_D\otimes L^2(N))\mathbin{\oplus}(U_D^\perp\otimes U_N).
+\tag{64.7}
+$$
+
+Because $E\subset\mathcal S$, the second weight can be projected into $\mathcal S\cap E^\perp$, preserving its pairings with $(I-P)Bh$ and decreasing its norm. Expanding the first weight in an orthonormal basis of $U_D$ requires at most $q$ products. Expanding the two orthogonal summands of the second weight in bases of $U_D$ and $U_N$, respectively, requires at most $2q$ products. Parseval identifies each sum of squared product amplitudes with the squared weight norm. Normalize every nonzero product factor before querying; its known amplitude is used only in postprocessing.
+
+Take fresh readings of all these products at the same $t$. Combine the first weights after multiplication by $t^2/\gamma(\Lambda+t)$, and the second by $t/\gamma(\Lambda+t)$. The first mean is its $H$ pairing with error $O(|t|\|h\|_2\|w_H\|)$ and variance $O(t^4\sigma^2\|w_H\|^2)$. For the complete second weight the double-pole mean cancels exactly because $w_B\perp E$; individual products need not cancel it. Its mean is the desired simple pairing with error $O(|t|\|h\|_2\|w_B\|)$ and variance $O(t^2\sigma^2\|w_B\|^2)$. Cauchy–Schwarz over at most $3q$ amplitudes, with fixed $q$, controls the deterministic error; the raw noises are independent. The total risk is at most
+
+$$
+C\left[M^2L^{-2r}+(M^2+\sigma^2)t^2p_L/\alpha\right].
+\tag{64.8}
+$$
+
+Choose maximal $L$ with $3q p_L\le m$, and $t=e^{-bL}$ with $b>a/2$, within the original isolated interval for all sufficiently large $m$. Then $L\asymp m^{1/d}$ and some finite fixed $K_*$ gives (64.6). Unused readings may be ignored; finitely many small sample sizes can be absorbed into the risk constant. The existing unrestricted physical raw lower bound supplies the matching polynomial order.
+
+## 65. Pre-seed smooth priors and the randomized common-frequency converse
+
+**Proposition 65.1 (Necessity at and above the critical order).** For $r\ge d/2$, any attaining family in Theorem 64.1 with one common pre-reading detuning satisfying (64.6) implies (64.5), even with private-seed detuning and measurable predictable product choices.
+
+*Proof.* Suppose (64.5) fails. By the defining smooth density of $G$, strict witnessing inequalities can be retained by smooth legal controls $h_j$ with
+
+$$
+\|h_j\|_r=1,\quad \eta_j=\|h_j\|_2,\quad
+\delta_j=\|\mathcal D_1h_j\|\to0,\qquad
+\eta_j[\log(1/\delta_j)]^r\to\infty.
+\tag{65.1}
+$$
+
+Compact inclusion and injectivity imply $\eta_j\to0$, and (65.1) implies $\delta_j/\eta_j\to0$. Every weak cluster point of $v_j=h_j/\eta_j$ is in $\ker\mathcal D_1$, so $v_j\rightharpoonup0$ in $X$. By compactness of $B$ and the actual property (64.4),
+
+$$
+\epsilon_j=\|Bv_j\|_{\mathcal Y}
+       +\sup_{0<|t|<t_0}\|R_tv_j\|_{\mathcal Y}\to0.
+\tag{65.2}
+$$
+
+Smooth legal controls form a dense linear subspace of $X$. Their $H$ images therefore equal the finite-dimensional space $E$. Choose a fixed smooth linear right inverse $\mathcal J:E\to G$ with $H\mathcal J=I_E$, and set $W=\mathcal J(E)\subset X$. Let $Q_W$ denote orthogonal projection in the physical $X$ onto $W^\perp$. Finite dimension and weak nullity give $\|Q_Wh_j\|_2/\eta_j\to1$.
+
+Choose a centered cube of fixed sufficiently small side $\ell$ in physical orthonormal coordinates of $E$, and let $U$ be uniform on it, independent of every strategy seed. Arrange $\|\mathcal JU\|_r\le M/4$ throughout the cube. With $c_0=M/2$, the two actual priors are
+
+$$
+\pi_{0,j}=\operatorname{Law}(\mathcal JU),\qquad
+\pi_{1,j}=\operatorname{Law}(c_0h_j+\mathcal JU).
+\tag{65.3}
+$$
+
+Every draw is an original smooth interior-supported mean-zero truth of norm at most $3M/4$. These priors are fixed before the seed. Their projected targets are exactly $0$ and $c_0Q_Wh_j$. If $E=\{0\}$, use $U=0$, $\mathcal J=0$ and no nuisance.
+
+Fix a sufficiently large constant $a>0$ and take $m_j=\lceil(a\eta_j^{-1/r})^d\rceil$, $L_j=m_j^{1/d}$. Condition on a seed, which fixes the common $t$. For a fixed sufficiently small $\tau>0$ put
+
+$$
+\begin{aligned}
+F_t&=P(H+tB+t^2R_t),\\
+\zeta_{j,t}&=c_0(F_t\mathcal J)^{-1}F_th_j
+                &&(0<|t|<\tau),\\
+\zeta_{j,t}&=0 &&(\tau\le |t|<t_0).
+\end{aligned}
+\tag{65.4}
+$$
+
+Indeed $F_t\mathcal J=I_E+tPB\mathcal J+t^2PR_t\mathcal J$ is uniformly invertible on a fixed punctured neighborhood. In particular, explicitly retaining $h_j=\eta_jv_j$,
+
+$$
+\|F_th_j\|\le\delta_j+|t|\eta_j\|Bv_j\|
+                  +t^2\eta_j\sup_u\|R_uv_j\|,
+\qquad \sup_t\|\zeta_{j,t}\|=o(\eta_j).
+\tag{65.5}
+$$
+
+Use $c_0h_j+\mathcal J(U-\zeta_{j,t})$ only as an auxiliary comparison law after conditioning on the seed. This does not alter the true second prior. For $k=\dim E$, cube translation gives
+
+$$
+\operatorname{TV}(U,U-\zeta)
+=1-\prod_{b=1}^k(1-|\zeta_b|/\ell)_+
+\le\min\{1,\sqrt{k}\|\zeta\|/\ell\}.
+\tag{65.6}
+$$
+
+Thus the auxiliary law differs from the true second law by $o(\eta_j)$ in TV, uniformly in seeds, also after the conditional observation channel. It remains in the radius-$M$ smooth class for large $j$ by its $M/4$ slack and (65.5).
+
+At small detuning the physical difference $g_{j,t}=c_0h_j-\mathcal J\zeta_{j,t}$ satisfies $F_tg_{j,t}=0$ and hence $PK_{\Lambda+t}g_{j,t}=0$ exactly. On $E^\perp$, $H$ vanishes for every source. The uncorrected part is bounded by $C[|t|^{-1}\delta_j+\eta_j\epsilon_j]$; the correction costs at most $C(|t|^{-1}+1)\|F_th_j\|$. Substituting (65.5) yields
+
+$$
+\|K_{\Lambda+t}g_{j,t}\|_{\mathcal Y}
+\le C[|t|^{-1}\delta_j+\eta_j\epsilon_j].
+\tag{65.7}
+$$
+
+For $|t|\ge\tau$, take $g_{j,t}=c_0h_j$ and use bounded inverse powers of $t$ to obtain the same bound with $|t|^{-1}\delta_j$ replaced by $C_\tau\delta_j$. The known $\gamma$ is absorbed into fixed constants. Combining both ranges and (64.6), the conditional raw mean difference against any physical unit product is at most
+
+$$
+\beta_j=C[e^{K_*L_j}\delta_j+\eta_j\epsilon_j].
+\tag{65.8}
+$$
+
+Conditional on the same latent $U$ and seed, compare Gaussian densities at the same history. The predictable product is then identical in the two densities, regardless of the different history laws, and its $\mathcal Y$ norm is at most one. The raw variance is exactly $\sigma^2$. The Gaussian chain rule therefore gives $\operatorname{KL}\le m_j\beta_j^2/(2\sigma^2)$, uniformly over $U$ and seeds; padding handles fewer than $m_j$ readings. The two terms vanish because
+
+$$
+\frac{\log(1/\delta_j)}{L_j}\to\infty,\qquad
+\sqrt{m_j}\,e^{K_*L_j}\delta_j\to0,\qquad
+\sqrt{m_j}\,\eta_j\epsilon_j
+\asymp a^{d/2}\eta_j^{1-d/(2r)}\epsilon_j\to0.
+\tag{65.9}
+$$
+
+The last convergence includes $r=d/2$ precisely because $\epsilon_j\to0$. Pinsker, mixing over the common $U$ and seed, and the uniform translation cost (65.6) show that the two true pre-seed mixture transcript laws, including the seed available to the estimator, have TV tending to zero.
+
+Projection of any estimator onto $W^\perp$ cannot increase its physical squared loss. Midpoint testing between the two fixed projected targets in (65.3) gives maximum Bayes risk at least $M^2\eta_j^2/64$ eventually. This is also a lower bound for worst-case risk on the original smooth class. But $m_j^{-2r/d}\sim a^{-2r}\eta_j^2$; choosing the fixed $a$ sufficiently large contradicts the assumed upper coefficient $A$. This proves necessity. Deterministic detunings and products are a subclass of the allowed randomized strategies, completing all equivalences in Theorem 64.1.
+
+For deterministic detunings one may instead use the fixed alternatives $0$ and $(M/2)[h_j-\mathcal J(F_t\mathcal J)^{-1}F_th_j]$ at small $t$, and $0,(M/2)h_j$ away from zero. They are fixed before the private seed. For randomized detunings these seed-dependent alternatives are replaced by the true pre-seed priors (65.3); only the auxiliary comparison is translated after conditioning.
+
+## 66. Provenance and remaining physical upper problems
+
+The repo-derived append preserves byte-for-byte the [revised deterministic proof](../calderon-one-common-frequency-20261205/deterministic-one-frequency-criterion.txt), SHA256 `6eeb83dd0cc1baa61cb62d079c924a9b753667ce9d2e5cb1b9f951761806443e`, [randomized proof](../calderon-one-common-frequency-20261205/randomized-one-frequency-criterion.txt), SHA256 `003d28afe7d6acf2a5871ec49f20df0d520f23237b64453080752416a7093d13`, [independent Codex approval](../calderon-one-common-frequency-20261205/randomized-one-frequency-independent-audit.json), SHA256 `17b55ea7729fdf4bdfb0519338abfa3adea61c53924f6b57c921974e11dcf366`, and [deterministic Pro report](../calderon-one-common-frequency-20261205/deterministic-one-frequency-pro-audit.txt), SHA256 `a054d2a5594674f20b28a75781aa15c8c44dcf5f2d5d75abcb7d8edf39c41ccc`, dated 2026-12-05. The independent audit approved the randomized argument and deterministic sufficiency without required revisions; it records an earlier deterministic input hash. The revised deterministic source and (64.2),(65.5)–(65.9) explicitly state the physical Laurent formula and the $\eta_j$ scaling requested by Pro. Pro confirmed the central finite-dimensional cancellation and endpoint mechanism. Its quotation of a submitted remainder term as $\sup_t\|R_tv_j\|$ misreads $h_j$ as $v_j$; the factor from $h_j=\eta_jv_j$ is retained explicitly here. Pro is not credited with reviewing the randomized-prior supplement. The registration is [Requests #1235](https://github.com/the-omega-institute/trureturing-requests/issues/1235#issuecomment-7420857239). This is independently reviewed mathematical prose, without Lean/kernel certification or an external-priority claim.
+
+The original tangent-model provenance remains Daudé–Kamran–Nicoleau, [arXiv:1701.09056v2](https://arxiv.org/pdf/1701.09056v2), §5, p. 22, Q5(1), with the conventions in §§1,59,63. The conditional statistical characterization here is repo-derived and does not resolve that unrestricted fixed-frequency question.
+
+The actual physical exponent-$r$ inverse-log upper estimate (64.5) remains open. For multiple resonances, proving that the full joint-residue modulus for $(H,B)$ implies the compressed modulus for $(H,(I-P)B)$ remains open. Establishing the one-common-frequency converse for $r<d/2$ remains open. When $H=0$, the compressed datum is the full simple residue, recovering §61. No extension to outcome-dependent common detuning, several detunings in the converse, nonlinear finite-amplitude likelihoods, finite frequency precision, or uniformity over varying resonances is asserted. All original support, cutoffs, measures, frequency parameters and absolute noise are retained.
+
+## 追加锚（本行以下为增补区）
