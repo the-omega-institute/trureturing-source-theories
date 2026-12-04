@@ -1,0 +1,26 @@
+### 22.1. The shared physical family and exact closed decisions
+
+Put $K=\mathbb Q(\sqrt2)$. Let $\alpha\in K\cap(1/4,1/2)$ be irrational, set $s=1-\alpha$, and let $\varepsilon\in K\cap[0,1/8]$. Alice has one vertex and the three original loops $A,B,Z$. Bob has two vertices and all four transitions, including loops. With Bob source indexing rows, use exactly
+
+$$
+Q_A=\begin{pmatrix}\alpha/2&-\alpha/2\\\alpha/2+s&-\alpha/2\end{pmatrix},\qquad
+Q_B=\begin{pmatrix}-s/2&-s/2\\1-s/2&s/2\end{pmatrix},\qquad
+Q_Z=\begin{pmatrix}\varepsilon-s/2&\varepsilon-s/2\\\varepsilon+s/2&\varepsilon+s/2\end{pmatrix}.
+\tag{22.1}
+$$
+
+Both graphs are primitive. Alice commits her whole word before Bob minimizes over whole walks, with both Bob endpoints free. The actual initial row is $(0,0)$, each update is $a'_v=\min_u(a_u+Q_e(u,v))$, and the terminal score is $W(w)=\min_v a_v$. Writing the row as $(g+x/2,g-x/2)$ gives, on the invariant interval $[0,1]$,
+
+$$
+\begin{aligned}
+A:&\quad x'=\min(x,s)+\alpha,&\Delta g&=-(x-s)_+/2,\\
+B:&\quad x'=\max(x,s)-s,&\Delta g&=-(s-x)_+/2,\\
+Z:&\quad x'=0,&\Delta g&=\varepsilon-|x-s|/2.
+\end{aligned}
+\tag{22.2}
+$$
+
+Here $W(w)=G_w(0)-x_{\mathrm{final}}/2$. At the literal contact $s$, the outputs are $1,0,0$, respectively. Strict clipping remains legal, and the endpoints $0,1$ remain distinct. The uncut orbit from zero is the irrational rotation with carry letters $A$ below $s$ and $B$ above $s$.
+
+Let $p_i/q_i$ be the ordinary simple continued-fraction convergents of $\alpha$, with $p_0/q_0=0/1$, and put $c_i=|q_i\alpha-p_i|/2$.
+

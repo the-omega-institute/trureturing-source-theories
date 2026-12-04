@@ -1,0 +1,200 @@
+{
+  "format": "q61-input-slope-reader-v1",
+  "published_base": {
+    "repository": "the-omega-institute/trureturing-source-theories",
+    "commit": "e313dc09898a130aa37d3db74f011945fbdade93",
+    "pr": 391,
+    "volume": "docs/develop/theory/MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md",
+    "bytes": 291006,
+    "lines": 2808,
+    "sha256": "318147b4cb2164421b6838d151bb66328e2d85105ff7d263442fe76f7c184b81"
+  },
+  "queue": {
+    "comment": "https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7407199965",
+    "ahead": [
+      "current Petz publication",
+      "next independently audited Wu publication"
+    ],
+    "mode": "research staging only; no ingestion, repository/worktree mutation, or GitHub writes"
+  },
+  "original_sources": {
+    "varying/proof.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/proof.txt",
+      "original_sha256": "d0057975643f2fe5804fc3d12f9e9523552b1e6a0d278403c7c7bfc0bf8493f6"
+    },
+    "varying/audit.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/independent/audit.txt",
+      "original_sha256": "99527218551c8bf8d7288e417b1884b5d339c64c8e9c260ceb58952c25b1287f"
+    },
+    "varying/replay.py": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/independent/replay.py",
+      "original_sha256": "039886789899efa21c438d369fb0bbbb7e90d601b33a59f6f924b624f2fcb3cf"
+    },
+    "varying/original-receipt.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/independent/receipt.json",
+      "original_sha256": "3c16f1e2800ae057d04a504f550501ab1635e3973ef2608b7e79530ebe183289"
+    },
+    "varying/review-inputs.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/independent/sources.json",
+      "original_sha256": "2740be9cab64e0d59861080d43333dccdf7e2a40b2e0391bdad9dee3da0019b0"
+    },
+    "varying/compressed-witnesses.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-input-uniform-reset-20261204/independent/compressed-witnesses.json",
+      "original_sha256": "4d1eac2a150eba6263ddb6ef9dff4654ab548462aa752f462101ef8040ecb7f3"
+    },
+    "alternating/proof.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/proof.txt",
+      "original_sha256": "f996a5b683b0411afc2a481c580b90b612b6ce98564218232660616ddb3a153d"
+    },
+    "alternating/review.txt": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/independent/review.txt",
+      "original_sha256": "6b8bb1385e8df78db623f602e406bf3f6e97012c5eb842728a8ea8fecbfb9946"
+    },
+    "alternating/replay.py": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/independent/replay.py",
+      "original_sha256": "94d361b466a42b8c0ff7f838a61b5e67c0a96668584e532f4bb7b96ac9b9a0b6"
+    },
+    "alternating/author-replay.py": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/replay.py",
+      "original_sha256": "e5e43ab2a13494f2c9e837ca139587a14cb902979be6b66b2df3bc863f30d042"
+    },
+    "alternating/original-receipt.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/independent/replay-result.json",
+      "original_sha256": "1fe13593ce77a43760a17e41473dea84e7db3f5932c2214a7ed99bd09762a39d"
+    },
+    "alternating/compressed-witnesses.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/independent/compressed-witnesses.json",
+      "original_sha256": "257a15ac0ee6db5fb12b5a12259516d7ed2d9229cb8b6418582b487c669a4da3"
+    },
+    "alternating/fixture-replay.json": {
+      "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-alternating-continued-fraction-20261204/fixture-replay.json",
+      "original_sha256": "894114129f71c773dd317a9746708e78cb1ef30be69790b893ca4463219d1cca"
+    }
+  },
+  "path_only_adaptations": {
+    "varying/replay.py": "--- reviewed-original\n+++ varying/replay.py\n@@ -106,7 +106,10 @@\n \n \n ZERO, ONE, SQ = E(), E(1), E(0, 1)\n-HERE = Path(__file__).resolve().parent\n+SOURCE = Path(__file__).resolve().parent\n+BUNDLE = SOURCE.parent\n+HERE = Path(__import__('os').environ.get('Q61_REPLAY_OUT', str(SOURCE))).resolve()\n+HERE.mkdir(parents=True, exist_ok=True)\n COUNTS = {}\n \n \n@@ -594,7 +597,8 @@\n \n def main():\n     start = time.monotonic()\n-    expected = json.loads((HERE/'sources.json').read_text())\n+    manifest = json.loads((BUNDLE/'provenance.json').read_text())\n+    expected = {str((BUNDLE/r['path']).resolve()): r['sha256'] for r in manifest['local_inputs']}\n     assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest() == digest\n                for p, digest in expected.items())\n     # Cross-check floor with a separate integer-square-root formula, including\n",
+    "alternating/replay.py": "--- reviewed-original\n+++ alternating/replay.py\n@@ -16,8 +16,11 @@\n import time\n \n sys.dont_write_bytecode = True\n-HERE = Path(__file__).resolve().parent\n-BASE = HERE.parent.parent\n+SOURCE = Path(__file__).resolve().parent\n+BUNDLE = SOURCE.parent\n+HERE = Path(__import__('os').environ.get('Q61_REPLAY_OUT', str(SOURCE))).resolve()\n+HERE.mkdir(parents=True, exist_ok=True)\n+ANTECEDENT = Path(__import__('os').environ.get('Q61_ANTECEDENT_DIR', str(BUNDLE.parent/'q61-reset-cutoff-pell-20261204'))).resolve()\n \n \n def load(name, path):\n@@ -28,7 +31,7 @@\n     return module\n \n \n-LIB = load('readonly_silver_review', BASE/'next-q61-pell-envelope-20261204/independent/replay.py')\n+LIB = load('readonly_silver_review', ANTECEDENT/'pell-replay.py')\n E = LIB.E\n ZERO, ONE, SQ = E(), E(1), E(0, 1)\n ALPHA, S, LAM, INV = SQ/4, 1-SQ/4, 3+2*SQ, 3-2*SQ\n@@ -457,17 +460,15 @@\n def main():\n     start = time.monotonic()\n     sources = {\n-        'reviewed_proof': HERE.parent/'proof.txt',\n-        'author_replay': HERE.parent/'replay.py',\n-        'author_fixture': HERE.parent/'fixture-replay.json',\n-        'physical_proof': BASE/'next-q61-bounded-reset-cycle-20261204/proof.txt',\n-        'physical_field_implementation': BASE/'next-q61-bounded-reset-cycle-20261204/replay.py',\n-        'silver_proof': BASE/'next-q61-pell-envelope-20261204/proof.txt',\n-        'reused_exact_field': BASE/'next-q61-pell-envelope-20261204/independent/replay.py',\n-        'original_v1_local_html': BASE/'next-q61-free-start-audit-20261203/original-2603.21449v1.html',\n-        'existing_silver_library': Path('/Users/macstudio/omega/trureturing/D5/S1/Words/Mechanical/SilverSlopeAbelianPellArithmetic.lean'),\n-        'existing_clock_library': Path('/Users/macstudio/omega/trureturing/D5/S3/Combinatorics/Graph/Walks/Q61Clock/Q61PellClockRate.lean'),\n-        'existing_theory': Path('/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/MEYEROVITCH_YOUNG_WEIGHTED_SYNCHRONIZED_QUADRATIC_STRIPS.md'),\n+        'reviewed_proof': SOURCE/'proof.txt',\n+        'author_replay': SOURCE/'author-replay.py',\n+        'author_fixture': SOURCE/'fixture-replay.json',\n+        'physical_proof': ANTECEDENT/'cutoff-proof.txt',\n+        'physical_field_implementation': ANTECEDENT/'cutoff-replay.py',\n+        'silver_proof': ANTECEDENT/'pell-proof.txt',\n+        'reused_exact_field': ANTECEDENT/'pell-replay.py',\n+        'independent_review': SOURCE/'review.txt',\n+        'reviewed_varying_proof': BUNDLE/'varying/proof.txt',\n     }\n     hashes = {k: {'path': str(p), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}\n               for k, p in sources.items()}\n",
+    "alternating/author-replay.py": "--- reviewed-original\n+++ alternating/author-replay.py\n@@ -6,9 +6,17 @@\n from pathlib import Path\n import sys\n \n-ROOT = Path(__file__).resolve().parent\n-sys.path.insert(0, str(ROOT.parent / \"next-q61-bounded-reset-cycle-20261204\"))\n-from replay import K, row_step\n+import importlib.util\n+import os\n+SOURCE = Path(__file__).resolve().parent\n+ROOT = Path(os.environ.get('Q61_REPLAY_OUT', str(SOURCE))).resolve()\n+ROOT.mkdir(parents=True, exist_ok=True)\n+ANTECEDENT = Path(os.environ.get('Q61_ANTECEDENT_DIR', str(SOURCE.parent.parent/'q61-reset-cutoff-pell-20261204'))).resolve()\n+spec = importlib.util.spec_from_file_location('q61_pinned_cutoff', ANTECEDENT/'cutoff-replay.py')\n+module = importlib.util.module_from_spec(spec)\n+sys.modules[spec.name] = module\n+spec.loader.exec_module(module)\n+K, row_step = module.K, module.row_step\n \n ALPHA = K(0, Fraction(1, 4))\n S = 1 - ALPHA\n"
+  },
+  "antecedent_dependencies": [
+    {
+      "path": "cutoff-replay.py",
+      "sha256": "f8d9567f7a962519536a7fece62bde8f59d68193c003503af9bbfbd1486fa5a2",
+      "published_path": "docs/develop/q61-reset-cutoff-pell-20261204/cutoff-replay.py",
+      "url": "https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/q61-reset-cutoff-pell-20261204/cutoff-replay.py"
+    },
+    {
+      "path": "pell-replay.py",
+      "sha256": "cb659e7f63011b91a7b9916baaa018699dd40f4d9522a75eaaead7996f493d25",
+      "published_path": "docs/develop/q61-reset-cutoff-pell-20261204/pell-replay.py",
+      "url": "https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/q61-reset-cutoff-pell-20261204/pell-replay.py"
+    },
+    {
+      "path": "cutoff-proof.txt",
+      "sha256": "12f869833eb4777918af1c5caf069b22bdca69e522a4dcdd2b9ceb7eeb896567",
+      "published_path": "docs/develop/q61-reset-cutoff-pell-20261204/cutoff-proof.txt",
+      "url": "https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/q61-reset-cutoff-pell-20261204/cutoff-proof.txt"
+    },
+    {
+      "path": "pell-proof.txt",
+      "sha256": "d4984b044459645310ae978fe51d18c17fe9c7edb5341cccef0a0371b8b7e9d8",
+      "published_path": "docs/develop/q61-reset-cutoff-pell-20261204/pell-proof.txt",
+      "url": "https://github.com/the-omega-institute/trureturing-source-theories/blob/e313dc09898a130aa37d3db74f011945fbdade93/docs/develop/q61-reset-cutoff-pell-20261204/pell-proof.txt"
+    }
+  ],
+  "original_question": {
+    "url": "https://arxiv.org/html/2603.21449v1#S4.E6",
+    "question_url": "https://arxiv.org/html/2603.21449v1#S6.Thmlemma1",
+    "local_html_sha256": "584c699f38874f3bb2ee38ae7ee13a51c831685f994fbf3894b3280362f28543",
+    "role": "literature definition and question; no priority assertion"
+  },
+  "attribution": {
+    "varying": "supplied varying-slope author proof; existing independent SSHX audit and replay",
+    "alternating": "supplied alternating continued-fraction author proof and fixture replay; separate existing independent SSHX review and replay",
+    "publication": "section 22 exposition and reader path/provenance adaptations; fresh finite replay, not an additional independent review",
+    "field_code": "varying E attributed to bounded-reset independent audit; alternating imports published Pell E; author fixture imports published cutoff K"
+  },
+  "scope": "ordinary proofs plus exact finite corroboration, displayed physical reset family; no Lean/kernel verification; unrestricted Q6.1 open",
+  "local_inputs": [
+    {
+      "path": "README.txt",
+      "sha256": "09582905cd084019101943fafd284f04918f9505b8b3233a11e9f2b98f61feda",
+      "bytes": 2304
+    },
+    {
+      "path": "alternating/author-replay.py",
+      "sha256": "e4106565971632bc839591df3adaae6da326d8924b96231bb032a37773f53dda",
+      "bytes": 2544
+    },
+    {
+      "path": "alternating/compressed-witnesses.json",
+      "sha256": "257a15ac0ee6db5fb12b5a12259516d7ed2d9229cb8b6418582b487c669a4da3",
+      "bytes": 38999
+    },
+    {
+      "path": "alternating/fixture-replay.json",
+      "sha256": "894114129f71c773dd317a9746708e78cb1ef30be69790b893ca4463219d1cca",
+      "bytes": 972
+    },
+    {
+      "path": "alternating/original-receipt.json",
+      "sha256": "1fe13593ce77a43760a17e41473dea84e7db3f5932c2214a7ed99bd09762a39d",
+      "bytes": 28922
+    },
+    {
+      "path": "alternating/proof.txt",
+      "sha256": "f996a5b683b0411afc2a481c580b90b612b6ce98564218232660616ddb3a153d",
+      "bytes": 6816
+    },
+    {
+      "path": "alternating/replay.py",
+      "sha256": "e539587e272e1c932ced701401b73b57824486e7f87685c33987becfed37d4c3",
+      "bytes": 19367
+    },
+    {
+      "path": "alternating/review.txt",
+      "sha256": "6b8bb1385e8df78db623f602e406bf3f6e97012c5eb842728a8ea8fecbfb9946",
+      "bytes": 9080
+    },
+    {
+      "path": "publication-check.json",
+      "sha256": "877d08263a24e18ad67e6f8c0ecbce2d438840f16d678edf7f457f9bd9b29388",
+      "bytes": 12366
+    },
+    {
+      "path": "q61.py",
+      "sha256": "28a340cead7ed7cd5865a783ae3092dba05707a277c0858338d205ce436b2dc0",
+      "bytes": 7502
+    },
+    {
+      "path": "varying/audit.txt",
+      "sha256": "99527218551c8bf8d7288e417b1884b5d339c64c8e9c260ceb58952c25b1287f",
+      "bytes": 14604
+    },
+    {
+      "path": "varying/compressed-witnesses.json",
+      "sha256": "4d1eac2a150eba6263ddb6ef9dff4654ab548462aa752f462101ef8040ecb7f3",
+      "bytes": 360662
+    },
+    {
+      "path": "varying/original-receipt.json",
+      "sha256": "3c16f1e2800ae057d04a504f550501ab1635e3973ef2608b7e79530ebe183289",
+      "bytes": 44980
+    },
+    {
+      "path": "varying/proof.txt",
+      "sha256": "d0057975643f2fe5804fc3d12f9e9523552b1e6a0d278403c7c7bfc0bf8493f6",
+      "bytes": 9798
+    },
+    {
+      "path": "varying/replay.py",
+      "sha256": "b480aceed96a33dd1af87e6251f4500e0fca52d47418d3640dd98f6055789f4c",
+      "bytes": 28886
+    },
+    {
+      "path": "varying/review-inputs.json",
+      "sha256": "2740be9cab64e0d59861080d43333dccdf7e2a40b2e0391bdad9dee3da0019b0",
+      "bytes": 2097
+    }
+  ]
+}

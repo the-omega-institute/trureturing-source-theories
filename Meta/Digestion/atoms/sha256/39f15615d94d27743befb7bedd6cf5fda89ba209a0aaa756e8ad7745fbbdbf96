@@ -1,0 +1,88 @@
+**Theorem 22.1 (Varying-slope exact optimizer and compressed original-edge certificate).** For (22.1), every original finite word satisfies $G_w(0)\le |w|V$ and $W(w)\le |w|V$, where
+
+$$
+V=\max\left(0,\sup_{d\ge1}\frac{\varepsilon-|\{(d-1)\alpha\}-s|/2}{d}\right).
+\tag{22.3}
+$$
+
+The maximum original offline payoff at horizon $n$ is $nV+O(1)$. At $\varepsilon=0$, $V=0$. For $\varepsilon>0$, put $M=\lceil1/\varepsilon\rceil$. Then
+
+$$
+V>\frac{\varepsilon}{2M}>0,\qquad
+V=\max\left(0,\max_{q_i\le2M}\frac{\varepsilon-c_i}{q_i}\right)\in K.
+\tag{22.4}
+$$
+
+All maximizing positive physical return durations are among these convergent denominators. Every nonconvergent positive return is strictly dominated. The algorithm scans all retained convergents and preserves all exact ties; it need not assume that adjacent crossover levels are ordered or that every convergent wins.
+
+Encode $\alpha,\varepsilon$, and a submitted threshold $\theta\in K$ by two binary rational coefficients each, of combined length $L$. The exact value and all closed decisions $V\le\theta$ can be computed with polynomial bit cost in $L$. When $V>0$, a winning original-edge straight-line program can also be computed with that bound. A winning duration $q$ admits $O(\log q)$ binary grammar nodes. Node addresses contribute $O(\log\log(q+2))$ bits per node; the full certificate and its raw min-plus verification still have polynomial encoded size and cost. These are claims for this promised irrational $K$-input representation and the displayed bonus range.
+
+*Proof: the physical all-word reduction.* The column minima give (22.2) directly. Split an arbitrary word at its occurrences of $Z$. Each completed block starts at zero. Its $A/B$ prefix has nonpositive center gain. In a positive block with a strict clip, inspect the last clip. If it is $B$, delete the prefix through it: it outputs zero and the deleted gain is strictly negative. If it is $A$, it outputs one. An immediate $Z$ would give total gain at most $\varepsilon-\alpha/2<0$. The next letter must therefore be the uncut $B$ from one to $\alpha$; an $A$ would be another strict clip. Replace the entire prefix through that $B$ by the single original $A$ from zero to $\alpha$. The gain strictly increases, the duration decreases, and the final phase is preserved. After either replacement the remaining suffix is uncut.
+
+Thus a positive completed block is bounded by the gain of a shorter uncut prefix followed by $Z$. Its gain is bounded by (22.3) times the shorter duration, hence by that nonnegative rate times the original duration. Nonpositive blocks satisfy the same bound. The final $A/B$ tail has nonpositive center gain, and its terminal correction cannot increase the score. This proves the bound for every word, without an eventual-periodicity assumption. Conversely an uncut prefix of length $d-1$ followed by $Z$ maps the actual zero row to $(h,h)$, with $h=\varepsilon-|\{(d-1)\alpha\}-s|/2$. Repetition realizes $h/d$; the uncut path realizes rate zero with bounded terminal loss. Once a positive maximizing return is found, its repetitions and bounded remainders prove the assertion at all horizons. At zero bonus use the uncut path.
+
+The actual signed error is
+
+$$
+\delta_d=d\alpha-\bigl(\lfloor(d-1)\alpha\rfloor+1\bigr)\in[-s,\alpha).
+\tag{22.5}
+$$
+
+Positive gain forces $|\delta_d|<2\varepsilon\le1/4<\min(\alpha,s)$, so its integer is nearest. Conversely a nearest-integer error of magnitude $<2\varepsilon$ lies in this same representative interval and is physically realized. At $d=1$ the actual signed error is $-s$, whereas the $0/1$ convergent has absolute error $\alpha$. Its arithmetic line $\varepsilon-\alpha/2$ is strictly negative throughout the stated range, so including it in a maximum with zero is harmless. Positive candidate lines always have the correct physical representative.
+
+*Uniform cutoff and all-convergent comparison.* Partition $[0,1)$ into $M$ half-open intervals of length $1/M$ and place the $M+1$ points $\{j\alpha\}$, $0\le j\le M$, in them. Two in one interval supply $1\le d\le M$ with $\|d\alpha\|<1/M\le\varepsilon$. This is a physical return of gain $>\varepsilon/2$ and rate $>\varepsilon/(2M)$. Every $d>2M$ has rate at most $\varepsilon/d<\varepsilon/(2M)$. A maximizer is therefore attained within the claimed cutoff, which depends on the payoff bonus rather than geometry alone.
+
+Consecutive convergent vectors form an integer unimodular basis, have strictly increasing denominators here, and have opposite nonzero signed errors. These facts follow from the continued-fraction determinant recurrence and substitution identity. For $q_i\le d<q_{i+1}$, write any integer pair uniquely as
+
+$$
+(p,d)=a(p_i,q_i)+b(p_{i+1},q_{i+1}),\qquad a,b\in\mathbb Z.
+\tag{22.6}
+$$
+
+If $b>0$, the duration bound forces $a<0$; if $b<0$, positivity of $d$ forces $a>0$. For $b\ne0$ the error contributions therefore add in magnitude, and
+
+$$
+|p-d\alpha|=|a|\,|p_i-q_i\alpha|+|b|\,|p_{i+1}-q_{i+1}\alpha|
+>|p_i-q_i\alpha|.
+\tag{22.7}
+$$
+
+If $b=0$, then $a\ge1$, with equal error only for $a=1$. A positive physical return in this interval is consequently dominated by the positive physical candidate at $q_i$, strictly unless it is that convergent. This excludes intermediate convergents and multiples as additional positive winners. Negative candidate lines cannot win because the cutoff already supplies a strictly positive one. This proves (22.4).
+
+The genuinely closed decision is false for $\theta<0$; for $\theta=0$ it holds exactly when $\varepsilon=0$. For $\theta>0$ one may either compare the exact finite maximum in (22.4), or use the equivalent physical finite test
+
+$$
+V\le\theta\quad\Longleftrightarrow\quad
+\varepsilon-|\{(d-1)\alpha\}-s|/2\le\theta d
+\quad(1\le d\le\lfloor\varepsilon/\theta\rfloor).
+\tag{22.8}
+$$
+
+The omitted tail has $\varepsilon/d<\theta$. Equality is included, including $\theta=V$. The convergent algorithm uses (22.4), not enumeration of the possibly enormous interval in (22.8).
+
+*Joint-input bit complexity, including overshoot.* Clear the rational coefficient denominators to write positive $\varepsilon=(u+v\sqrt2)/w$, with integers of $O(L)$ bits and $w>0$. The nonzero integer norm $u^2-2v^2$ has absolute value at least one, and the conjugate numerator and $w$ are at most $2^{O(L)}$. Hence $\varepsilon\ge2^{-O(L)}$, also under cancellation. The cutoff has $O(L)$ bits. Since $q_{i+2}\ge2q_i$, only $O(L)$ convergents are relevant.
+
+From a retained convergent and its predecessor, with $(p_{-1},q_{-1})=(1,0)$, recompute the next complete quotient directly from the original input:
+
+$$
+x_{i+1}=\frac{p_{i-1}-q_{i-1}\alpha}{q_i\alpha-p_i},\qquad
+\alpha=\frac{p_ix_{i+1}+p_{i-1}}{q_ix_{i+1}+q_{i-1}}.
+\tag{22.9}
+$$
+
+The denominator is nonzero. The retained integer coefficients have $O(L)$ bits. Rationalizing this expression uses a fixed number of operations on rational coordinates with $O(L)$ bits, including a nonzero norm with that bound. Thus the next quotient and its floor have $O(L)$-bit encodings even when the next partial quotient is numerically huge. Exact signs in $K$ reduce to integer signs and squared-integer comparisons; binary search finds the floor in polynomial bit time. The first excluded denominator $q_{i+1}=\lfloor x_{i+1}\rfloor q_i+q_{i-1}$ also has $O(L)$ bits. Scores and threshold comparisons have polynomial bit cost. No bound on partial-quotient sizes and no enumeration up to a partial quotient or the cutoff is assumed.
+
+*The actual word and its compressed matrix product.* For a winning $p/q$, the complete-quotient identity gives $|q\alpha-p|<1/q$, and unimodularity gives $\gcd(p,q)=1$. For $1\le j<q$, the displacement between $j\alpha$ and $jp/q$ is $<1/q$, while the noninteger rational grid point $jp/q$ is at distance at least $1/q$ from any integer. Their floors coincide. The lower rational mechanical word of slope $p/q$ therefore agrees with the uncut physical prefix through its first $q-1$ letters. It ends in $B$ because $0<p<q$. Delete that final $B$ and append the original $Z$.
+
+For determinant-one parents $a/b<c/d$, $bc-ad=1$, and $z=(a+c)/(b+d)$, the exact floor shifts are
+
+$$
+nz-na/b=\frac{n}{b(b+d)}\quad(0\le n\le b),\qquad
+(b+j)z-(a+jc/d)=\frac{d-j}{d(b+d)}\quad(0\le j\le d).
+\tag{22.10}
+$$
+
+These are nonnegative and smaller than the respective parent grid spacings. The lower mediant word is consequently the lower-parent word followed by the upper-parent word. Start at words $A$ for $0/1$ and $B$ for $1/1$. The first digit $a_1$ gives $A^{a_1-1}B$. At each later digit, the variable parent remains on the same side of the fixed previous parent, with determinant magnitude one. Its $a_i$ mediants produce the previous word raised to $a_i$, concatenated on the appropriate side of the older word. Build this power by binary doubling. Since $q_i\ge\prod_{j=1}^i a_j$ and $i=O(\log q_i)$, the node count is $O(i+\sum_j\log(a_j+1))=O(\log q_i)$. Rebuilding the rightmost path deletes the final leaf within the same order; append one $Z$ leaf.
+
+Each leaf is an original matrix in (22.1). Each internal node takes their raw $2\times2$ min-plus product. A product entry is the cost of some minimizing Bob walk, a sum of at most $q$ original entries. A fixed common denominator for the input entries has $O(L)$ bits, and integer multiplicities are bounded by $q$. Entries therefore have $O(L+\log q)=O(L)$-bit coordinates. Applying the resulting matrix to $(0,0)$ gives exactly $(\varepsilon-c_i,\varepsilon-c_i)$ at a winning root. This verifies attainment by original edges in polynomial bit time; optimality uses the all-word and convergent arguments above. $\square$
+

@@ -1,0 +1,161 @@
+Independent SSHX review: second physical Q6.1 rotation alpha=sqrt(2)/4
+Verdict: APPROVE. No blocking mathematical or replay defect found.
+Reviewed on 2026-12-04; ordinary proof audit, not Lean/kernel verification.
+
+Audited proof: ../proof.txt, SHA-256
+f996a5b683b0411afc2a481c580b90b612b6ce98564218232660616ddb3a153d.
+All inspected input hashes and absolute paths are in replay-result.json.
+The predecessor physical and silver proofs, local original arXiv v1 HTML,
+existing Theory definitions and existing silver/clock Lean declarations were
+read only. No network or Git operation was used. The existing silver library
+statements concern their original slope and clock objective; they are not
+claimed as a formal verification of this new physical envelope.
+
+1. Original graph, all-word reduction and physical representative
+
+The local original paper's Equation (6) maximizes over whole Alice walks
+before minimizing over whole Bob walks. The complete two-state Bob graph,
+free endpoints, initial row (0,0), and update
+ a'_v=min_u(a_u+Q_e(u,v))
+implement exactly that order. From (g+x/2,g-x/2), the three displayed matrices
+give
+ A: x'=min(x,s)+alpha, dg=-(x-s)_+/2;
+ B: x'=max(x,s)-s, dg=-(s-x)_+/2;
+ Z: x'=0, dg=epsilon-|x-s|/2.
+All actions remain legal, [0,1] is invariant, and the terminal payoff is
+g-x/2. Literal contacts at s output 1 under A and 0 under B or Z.
+
+The predecessor's all-word proof applies because epsilon<=1/8<alpha/2.
+Split at Z; each block starts at zero. For a positive block, delete the
+prefix through its last B clip, or replace the prefix through the B after
+its last A clip by the single A from zero. Immediately using Z at phase 1
+is negative; after a last A clip its next A would be another clip. These
+are actual original-word replacements, strictly improving a clipped
+positive block while shortening it. Nonpositive blocks and the final A/B
+tail cannot exceed a nonnegative candidate-rate upper bound. The terminal
+correction is nonpositive. Repetition of a zero-phase return realizes its
+rate; the uncut path has rate zero. Thus the return supremum is the exact
+value, with an upper bound at every finite horizon. Positive maxima are
+attained by finite returns since r_d<=epsilon/d.
+
+The actual signed distance at duration d is
+ delta_d=d*alpha-[floor((d-1)*alpha)+1] in [-s,alpha).
+Positive gain forces |delta_d|<2epsilon<=1/4<min(alpha,s). The canonical
+integer is then nearest; conversely any integer error of magnitude <1/4
+lies in this same interval and is the physical representative. At d=1 the
+actual distance is -s, not the nearest error +alpha. The fictive j=0 line
+and the j=1 line are both negative throughout the stated epsilon range,
+so neither can cause a false positive optimum. For any fixed cutoff the
+finitely many endpoint-seeded Z distances are nonzero, whereas density
+provides positive longer returns for every positive epsilon. This also
+justifies the asserted qualitative geometry-only cutoff obstruction.
+
+2. All-index arithmetic and strict omission of every odd convergent
+
+The exact complete quotients give [0;2,overline{1,4}]. For
+q_j<=d<q_(j+1), write (p,d)=a(p_j,q_j)+b(p_(j+1),q_(j+1)). Unimodularity
+makes a,b integers. If b!=0 the denominator bounds force a,b to have
+opposite signs; the alternating convergent errors then add in magnitude,
+strictly exceeding |q_j*alpha-p_j|. For b=0, a>=1, with equality only at
+the convergent itself. Consequently every positive nonconvergent return
+is strictly dominated by a positive physical convergent return.
+
+For even j, the digit 1 gives q_(j+2)=q_j+q_(j+1) and
+a_j=a_(j+1)+a_(j+2). The two neighboring crossing formulas in the proof
+are correct. Their strict order is equivalent to
+ a_(j+2)/a_(j+1)<1-q_j/q_(j+1).
+The next digit 4 makes the left side <1/4; the right side is 1/2 at j=0
+and >3/4 thereafter. Therefore an odd line cannot be >= both neighbors
+at any epsilon, including the two crossing points. This proves strict
+domination of every odd convergent, rather than merely its exclusion from
+some sampled parameter values.
+
+The even closed forms, error alpha*Lambda^(-m), norm Q_m^2-8P_m^2=1,
+and determinant Q_m*P_(m+1)-Q_(m+1)*P_m=1 are correct. They give
+ R_m=(epsilon+P_m/2)/Q_m-alpha/2,
+ b_m=1/[2(Q_(m+1)-Q_m)].
+The b_m decrease strictly to zero. Chaining adjacent comparisons proves
+global optimality on [b_m,b_(m-1)], with exactly the two adjacent even
+winners at b_m. Also b_m>alpha*Lambda^(-m)/2, so winning rates are positive. Since
+b_0=1/4, only m>=1 matters here. Strict nonconvergent and odd domination
+exclude additional ties. The scan takes O(log(1/epsilon)) index steps.
+
+At epsilon=1/164 the complete winning set is {17,99}, with value
+29/164-sqrt(2)/8. The odd convergent 29/82 is strictly worse. At
+epsilon=1/200 the unique winner is 99, with value
+389/2200-sqrt(2)/8. These are exact field equalities, not rounded tests.
+
+3. Authentic compressed original words
+
+For m>=1, 0<P_m/Q_m<1 and gcd(P_m,Q_m)=1. At 1<=j<Q_m the slope
+perturbation is <1/Q_m because Q_m*|Q_m*alpha-P_m|<=alpha<1.
+The rational nonintegral grid is at least 1/Q_m from the next integer,
+so both floors agree. The lower rational mechanical word ends in B;
+deleting that B and appending Z gives precisely the physical uncut
+prefix and original reset, with the correct total duration Q_m.
+
+The predecessor's exact determinant-one mediant concatenation proof
+applies with parents sorted by slope. Digits 1 and 4 require only a
+bounded number of concatenations per update. The rightmost path deletion
+adds O(m) nodes, so a target period has an O(m)-size straight-line program.
+Every leaf is an original A/B/Z matrix. Bottom-up raw min-plus products
+from those leaves yield exactly
+ (epsilon-alpha*Lambda^(-m)/2, epsilon-alpha*Lambda^(-m)/2)
+on the zero row. No phase or reward shortcut is used inside these products.
+
+4. Full sharp cluster interval
+
+For y=(epsilon/alpha)*Lambda^m, a positive even line satisfies exactly
+ R_m/epsilon^2=F(y)/(1+Lambda^(-2m)),
+ F(y)=(2y-1)_+/(alpha*y^2).
+Positivity implies Lambda^(-2m)<4epsilon^2/alpha^2. Since F<=1/alpha,
+the absolute error after taking positive parts is uniformly bounded by
+4epsilon^2/alpha^3. This bound survives taking the maximum.
+
+Choose the least n with x=(epsilon/alpha)*Lambda^n>=1, so x<Lambda.
+Indices m<=n-2 have y<1/Lambda<1/2. For m>=n+1,
+ R_m<=epsilon/Q_(n+1)<epsilon/(2Q_n)<=R_n,
+using Q_(n+1)>2Q_n. Thus the leading envelope is exactly
+ H(x)=max(F(x),F(x/Lambda)).
+The first branch decreases from 1/alpha; the second increases wherever
+positive up to 1/alpha. They cross only at x=(Lambda+1)/2, with value
+4Lambda/[alpha*(Lambda+1)^2]=sqrt(2). The endpoint maxima are
+1/alpha=2sqrt(2). Continuity gives image exactly [sqrt(2),2sqrt(2)].
+The uniform error excludes other cluster points. To realize each value,
+choose a corresponding real x, approximate it by field-valued x_n in
+[1,Lambda), and take epsilon_n=alpha*x_n*Lambda^(-n). These parameters
+are in Q(sqrt(2)), eventually satisfy the stated range, and give the
+desired limit. Both endpoints and the entire interval are included.
+The predecessor silver family has [4-2sqrt(2),sqrt(2)] and consecutive
+winning Pell denominators; the comparison in the proof is accurate.
+
+Exact evidence and scope
+
+Run: python3 -B replay.py. The successful single-process run took 1.672 s.
+The exact author's main was executed with only its output directory and
+stdout redirected here. Its 4,000 raw reset checks passed, and the produced
+fixture-replay.json is byte-identical to the author's recorded fixture.
+All eleven inspected input files were hashed before and after and unchanged.
+
+The additional independent replay passed 259 exact continued-fraction
+digits, 129 odd-neighbor checks, 129 even-form/crossover checks, seven
+exact ties with both sides, eleven rigorously capped physical scans
+(1,720 durations), 39 physical nearest-integer/basis checks including
+15 strict nonconvergent dominations, all 240 Alice words of length <=4
+at two bonuses against all 6,216 Bob walks, 36 physical formula checks,
+1,023 clipping-replacement candidates including four strict positive
+replacements, 636 determinant-one grammar nodes, 35 small mediant floor
+checks, five expanded periods totaling 4,059 original edges, six large
+compressed raw products (up to 325-bit duration and 1,145 reachable
+nodes), 81 normalized coefficient identities and 51 uniform-error/two-
+branch checks. The all-index and full-cluster claims rest on the ordinary
+arguments above, with these finite exact checks as corroboration.
+
+Retained here: this concise review, replay.py, replay-result.json,
+compressed-witnesses.json, replay-stdout.txt, and the redirected author
+fixture/stdout. No author artifact was overwritten. No Git mutation, Lean,
+worktree, publication, external call, delegation or unrelated write was
+performed. No worktree, cache, download or disposable temporary tree was
+created; only the requested review and replay evidence are retained.
+The result is for this explicit physical family and does not settle the
+unrestricted Q6.1 or establish a new literature-priority claim.

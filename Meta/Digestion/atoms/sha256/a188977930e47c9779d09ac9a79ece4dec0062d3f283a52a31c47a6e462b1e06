@@ -1,0 +1,32 @@
+### 22.3. Large actual-edge witnesses, reuse and provenance
+
+The [varying-slope proof](../q61-input-slope-20261204/varying/proof.txt), SHA-256 `d0057975643f2fe5804fc3d12f9e9523552b1e6a0d278403c7c7bfc0bf8493f6`, and its separate [independent SSHX audit](../q61-input-slope-20261204/varying/audit.txt) are the supplied ordinary-proof evidence for Theorem 22.1. The [alternating proof](../q61-input-slope-20261204/alternating/proof.txt), SHA-256 `f996a5b683b0411afc2a481c580b90b612b6ce98564218232660616ddb3a153d`, and its [independent SSHX review](../q61-input-slope-20261204/alternating/review.txt) supply the separate evidence for Theorem 22.2. Both verdicts are APPROVE. These are ordinary mathematical reviews; they are not claimed as Pro reviews or Lean/kernel verification.
+
+The varying [original receipt](../q61-input-slope-20261204/varying/original-receipt.json) and [actual compressed witnesses](../q61-input-slope-20261204/varying/compressed-witnesses.json) retain 17 input cases and 19 winning products, including exact ties. They include direct near-rational inputs
+
+$$
+\delta_k=\frac{\sqrt2}{2^k},\qquad
+\alpha_k=\frac13+\delta_k,\qquad
+\varepsilon_k=\frac{\delta_k}{4},\qquad k=32,128,512,1024.
+\tag{22.20}
+$$
+
+Their continued fractions begin $0/1,1/2,1/3$ and then have digit $a_3=\lfloor1/(9\delta_k)-2/3\rfloor$. The $1/3$ candidate has negative gain, whereas (22.4) supplies a positive winner, so every winner lies beyond that large digit. The input is a direct field perturbation, rather than a materialized long prefix. The largest digit has respectively $29,125,509,1021$ bits. At $k=1024$ the winning duration has **1025 bits** and the actual original-edge period root reaches **1553 nodes**; the retained certificate has **1554 nodes** when its full rational mechanical-word root is included. Its full integer duration, convergent table, root IDs, all concatenation nodes, and exact raw matrix entries are in that JSON. The period is not expanded. The same file retains huge silver and alternating dyadic-bonus examples and a cancelling bonus $(3-2\sqrt2)^{64}$.
+
+More explicitly, let $p,q$ be the stored winner in case `near_rational_growing_digit_1024`; its convergent index is seven and $q=3p-7$. The raw product of its original period is
+
+$$
+\begin{pmatrix}G&G\\H&H\end{pmatrix},\qquad
+G=-\frac76+\frac{(2q+1)\sqrt2}{2^{1026}}>0,\qquad
+H=\frac76-\frac{(2q-1)\sqrt2}{2^{1026}},\qquad V=G/q.
+\tag{22.21}
+$$
+
+The replay evaluates this product from its actual concatenation nodes, maps $(0,0)$ to $(G,G)$, and checks the two-period product and minimum cycle mean. The compressed certificate retains the integer $q$ itself, rather than only its bit count.
+
+The varying replay checks all 720 short Alice words against 18,648 Bob walks, 2,660 modest duration comparisons, 10,640 integer-basis checks, both strict clipping replacements, 60 physical closed-threshold checks, nine zero-bonus comparisons and 19 serialized grammar readbacks. The maximum explicit duration scan is 1450; large durations use raw compressed products. In each winning period the zero row maps exactly to the equal-coordinate gain, the two-period product doubles that gain, and the period graph's minimum cycle mean agrees. The [review input hashes](../q61-input-slope-20261204/varying/review-inputs.json) preserve the source inventory used by the independent auditor.
+
+The alternating [original receipt](../q61-input-slope-20261204/alternating/original-receipt.json), [real compressed witnesses](../q61-input-slope-20261204/alternating/compressed-witnesses.json), and [author fixture](../q61-input-slope-20261204/alternating/fixture-replay.json) preserve its separate evidence. Its independent replay checks 129 odd-neighbor dominations, 129 even-form/crossover identities, seven exact ties with both sides, 1,720 modest physical durations, all 240 short Alice words against 6,216 Bob walks, five expanded periods totaling 4,059 original edges, six large compressed products through 325-bit durations, and 51 exact uniform-error/two-branch checks. The author fixture performs 4,000 original-row reset checks and verifies both (22.16) and the $1/200$ example. These finite checks corroborate the all-index and all-input proofs; sampling does not establish the theorems.
+
+The source question and offline convention are literature-attested. The varying-slope optimizer, skipped-convergent envelope and its coefficient interval are repo-derived from the supplied proofs and the §21 physical and determinant-one word arguments. The existing silver arithmetic and general unimodular approximation infrastructure remain reusable; the three-state running-distance clock objective is different from the physical reward per original edge here. Section 5 already gives an algorithm for a narrow single-Alice-vertex class containing this example; the contribution here is the joint-input bit bound, robust all-convergent selection, physical compressed certificate and explicit alternate envelope. No new literature-priority claim or resolution of arbitrary original Q6.1 is made.
+

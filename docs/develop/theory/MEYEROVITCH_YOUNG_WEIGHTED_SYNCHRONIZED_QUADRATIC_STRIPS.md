@@ -2806,3 +2806,271 @@ The [Pell replay](../q61-reset-cutoff-pell-20261204/pell-replay.py), [result](..
 Section 5 already provides an algorithm for the narrow single-Alice-vertex class containing this example. The strict-separation methods elsewhere in the volume may use full-payoff-dependent bounds and are unaffected. This append proves neither a general geometry-independent reduction nor a solution of the exact-value or field-membership questions for arbitrary original Q6.1. It makes no literature-priority claim. The alternating-rotation successor remains outside both theorems pending separate review.
 
 ## 追加锚（本行以下为增补区）
+## 22. Input-dependent quadratic slopes and an alternating continued-fraction envelope
+
+This append continues §21 at published Theory commit `e313dc09898a130aa37d3db74f011945fbdade93` ([Theory #391](https://github.com/the-omega-institute/trureturing-source-theories/pull/391)), preserving all preceding bytes and numbering. The same original physical reset matrices now admit an input slope. Theorem 22.1 gives polynomial bit complexity for the promised quadratic-field representation, including large partial quotients and a compressed original-edge witness. Theorem 22.2 specializes that theorem to a slope whose odd convergents never win, proves its rational switching thresholds, and determines its full sharp coefficient interval. The earlier statement that this successor awaited review describes the scope of the earlier publication; the separate reviews cited below now supply its evidence.
+
+The original question is Meyerovitch–Young, [arXiv:2603.21449v1, §4 Equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). The latest queue registration for this append is [requests #1255, comment 7407199965](https://github.com/the-omega-institute/trureturing-requests/issues/1255#issuecomment-7407199965). These results concern the displayed physical family and its offline protocol. The exact-value and field-membership questions for arbitrary primitive graph pairs remain open.
+
+### 22.1. The shared physical family and exact closed decisions
+
+Put $K=\mathbb Q(\sqrt2)$. Let $\alpha\in K\cap(1/4,1/2)$ be irrational, set $s=1-\alpha$, and let $\varepsilon\in K\cap[0,1/8]$. Alice has one vertex and the three original loops $A,B,Z$. Bob has two vertices and all four transitions, including loops. With Bob source indexing rows, use exactly
+
+$$
+Q_A=\begin{pmatrix}\alpha/2&-\alpha/2\\\alpha/2+s&-\alpha/2\end{pmatrix},\qquad
+Q_B=\begin{pmatrix}-s/2&-s/2\\1-s/2&s/2\end{pmatrix},\qquad
+Q_Z=\begin{pmatrix}\varepsilon-s/2&\varepsilon-s/2\\\varepsilon+s/2&\varepsilon+s/2\end{pmatrix}.
+\tag{22.1}
+$$
+
+Both graphs are primitive. Alice commits her whole word before Bob minimizes over whole walks, with both Bob endpoints free. The actual initial row is $(0,0)$, each update is $a'_v=\min_u(a_u+Q_e(u,v))$, and the terminal score is $W(w)=\min_v a_v$. Writing the row as $(g+x/2,g-x/2)$ gives, on the invariant interval $[0,1]$,
+
+$$
+\begin{aligned}
+A:&\quad x'=\min(x,s)+\alpha,&\Delta g&=-(x-s)_+/2,\\
+B:&\quad x'=\max(x,s)-s,&\Delta g&=-(s-x)_+/2,\\
+Z:&\quad x'=0,&\Delta g&=\varepsilon-|x-s|/2.
+\end{aligned}
+\tag{22.2}
+$$
+
+Here $W(w)=G_w(0)-x_{\mathrm{final}}/2$. At the literal contact $s$, the outputs are $1,0,0$, respectively. Strict clipping remains legal, and the endpoints $0,1$ remain distinct. The uncut orbit from zero is the irrational rotation with carry letters $A$ below $s$ and $B$ above $s$.
+
+Let $p_i/q_i$ be the ordinary simple continued-fraction convergents of $\alpha$, with $p_0/q_0=0/1$, and put $c_i=|q_i\alpha-p_i|/2$.
+
+**Theorem 22.1 (Varying-slope exact optimizer and compressed original-edge certificate).** For (22.1), every original finite word satisfies $G_w(0)\le |w|V$ and $W(w)\le |w|V$, where
+
+$$
+V=\max\left(0,\sup_{d\ge1}\frac{\varepsilon-|\{(d-1)\alpha\}-s|/2}{d}\right).
+\tag{22.3}
+$$
+
+The maximum original offline payoff at horizon $n$ is $nV+O(1)$. At $\varepsilon=0$, $V=0$. For $\varepsilon>0$, put $M=\lceil1/\varepsilon\rceil$. Then
+
+$$
+V>\frac{\varepsilon}{2M}>0,\qquad
+V=\max\left(0,\max_{q_i\le2M}\frac{\varepsilon-c_i}{q_i}\right)\in K.
+\tag{22.4}
+$$
+
+All maximizing positive physical return durations are among these convergent denominators. Every nonconvergent positive return is strictly dominated. The algorithm scans all retained convergents and preserves all exact ties; it need not assume that adjacent crossover levels are ordered or that every convergent wins.
+
+Encode $\alpha,\varepsilon$, and a submitted threshold $\theta\in K$ by two binary rational coefficients each, of combined length $L$. The exact value and all closed decisions $V\le\theta$ can be computed with polynomial bit cost in $L$. When $V>0$, a winning original-edge straight-line program can also be computed with that bound. A winning duration $q$ admits $O(\log q)$ binary grammar nodes. Node addresses contribute $O(\log\log(q+2))$ bits per node; the full certificate and its raw min-plus verification still have polynomial encoded size and cost. These are claims for this promised irrational $K$-input representation and the displayed bonus range.
+
+*Proof: the physical all-word reduction.* The column minima give (22.2) directly. Split an arbitrary word at its occurrences of $Z$. Each completed block starts at zero. Its $A/B$ prefix has nonpositive center gain. In a positive block with a strict clip, inspect the last clip. If it is $B$, delete the prefix through it: it outputs zero and the deleted gain is strictly negative. If it is $A$, it outputs one. An immediate $Z$ would give total gain at most $\varepsilon-\alpha/2<0$. The next letter must therefore be the uncut $B$ from one to $\alpha$; an $A$ would be another strict clip. Replace the entire prefix through that $B$ by the single original $A$ from zero to $\alpha$. The gain strictly increases, the duration decreases, and the final phase is preserved. After either replacement the remaining suffix is uncut.
+
+Thus a positive completed block is bounded by the gain of a shorter uncut prefix followed by $Z$. Its gain is bounded by (22.3) times the shorter duration, hence by that nonnegative rate times the original duration. Nonpositive blocks satisfy the same bound. The final $A/B$ tail has nonpositive center gain, and its terminal correction cannot increase the score. This proves the bound for every word, without an eventual-periodicity assumption. Conversely an uncut prefix of length $d-1$ followed by $Z$ maps the actual zero row to $(h,h)$, with $h=\varepsilon-|\{(d-1)\alpha\}-s|/2$. Repetition realizes $h/d$; the uncut path realizes rate zero with bounded terminal loss. Once a positive maximizing return is found, its repetitions and bounded remainders prove the assertion at all horizons. At zero bonus use the uncut path.
+
+The actual signed error is
+
+$$
+\delta_d=d\alpha-\bigl(\lfloor(d-1)\alpha\rfloor+1\bigr)\in[-s,\alpha).
+\tag{22.5}
+$$
+
+Positive gain forces $|\delta_d|<2\varepsilon\le1/4<\min(\alpha,s)$, so its integer is nearest. Conversely a nearest-integer error of magnitude $<2\varepsilon$ lies in this same representative interval and is physically realized. At $d=1$ the actual signed error is $-s$, whereas the $0/1$ convergent has absolute error $\alpha$. Its arithmetic line $\varepsilon-\alpha/2$ is strictly negative throughout the stated range, so including it in a maximum with zero is harmless. Positive candidate lines always have the correct physical representative.
+
+*Uniform cutoff and all-convergent comparison.* Partition $[0,1)$ into $M$ half-open intervals of length $1/M$ and place the $M+1$ points $\{j\alpha\}$, $0\le j\le M$, in them. Two in one interval supply $1\le d\le M$ with $\|d\alpha\|<1/M\le\varepsilon$. This is a physical return of gain $>\varepsilon/2$ and rate $>\varepsilon/(2M)$. Every $d>2M$ has rate at most $\varepsilon/d<\varepsilon/(2M)$. A maximizer is therefore attained within the claimed cutoff, which depends on the payoff bonus rather than geometry alone.
+
+Consecutive convergent vectors form an integer unimodular basis, have strictly increasing denominators here, and have opposite nonzero signed errors. These facts follow from the continued-fraction determinant recurrence and substitution identity. For $q_i\le d<q_{i+1}$, write any integer pair uniquely as
+
+$$
+(p,d)=a(p_i,q_i)+b(p_{i+1},q_{i+1}),\qquad a,b\in\mathbb Z.
+\tag{22.6}
+$$
+
+If $b>0$, the duration bound forces $a<0$; if $b<0$, positivity of $d$ forces $a>0$. For $b\ne0$ the error contributions therefore add in magnitude, and
+
+$$
+|p-d\alpha|=|a|\,|p_i-q_i\alpha|+|b|\,|p_{i+1}-q_{i+1}\alpha|
+>|p_i-q_i\alpha|.
+\tag{22.7}
+$$
+
+If $b=0$, then $a\ge1$, with equal error only for $a=1$. A positive physical return in this interval is consequently dominated by the positive physical candidate at $q_i$, strictly unless it is that convergent. This excludes intermediate convergents and multiples as additional positive winners. Negative candidate lines cannot win because the cutoff already supplies a strictly positive one. This proves (22.4).
+
+The genuinely closed decision is false for $\theta<0$; for $\theta=0$ it holds exactly when $\varepsilon=0$. For $\theta>0$ one may either compare the exact finite maximum in (22.4), or use the equivalent physical finite test
+
+$$
+V\le\theta\quad\Longleftrightarrow\quad
+\varepsilon-|\{(d-1)\alpha\}-s|/2\le\theta d
+\quad(1\le d\le\lfloor\varepsilon/\theta\rfloor).
+\tag{22.8}
+$$
+
+The omitted tail has $\varepsilon/d<\theta$. Equality is included, including $\theta=V$. The convergent algorithm uses (22.4), not enumeration of the possibly enormous interval in (22.8).
+
+*Joint-input bit complexity, including overshoot.* Clear the rational coefficient denominators to write positive $\varepsilon=(u+v\sqrt2)/w$, with integers of $O(L)$ bits and $w>0$. The nonzero integer norm $u^2-2v^2$ has absolute value at least one, and the conjugate numerator and $w$ are at most $2^{O(L)}$. Hence $\varepsilon\ge2^{-O(L)}$, also under cancellation. The cutoff has $O(L)$ bits. Since $q_{i+2}\ge2q_i$, only $O(L)$ convergents are relevant.
+
+From a retained convergent and its predecessor, with $(p_{-1},q_{-1})=(1,0)$, recompute the next complete quotient directly from the original input:
+
+$$
+x_{i+1}=\frac{p_{i-1}-q_{i-1}\alpha}{q_i\alpha-p_i},\qquad
+\alpha=\frac{p_ix_{i+1}+p_{i-1}}{q_ix_{i+1}+q_{i-1}}.
+\tag{22.9}
+$$
+
+The denominator is nonzero. The retained integer coefficients have $O(L)$ bits. Rationalizing this expression uses a fixed number of operations on rational coordinates with $O(L)$ bits, including a nonzero norm with that bound. Thus the next quotient and its floor have $O(L)$-bit encodings even when the next partial quotient is numerically huge. Exact signs in $K$ reduce to integer signs and squared-integer comparisons; binary search finds the floor in polynomial bit time. The first excluded denominator $q_{i+1}=\lfloor x_{i+1}\rfloor q_i+q_{i-1}$ also has $O(L)$ bits. Scores and threshold comparisons have polynomial bit cost. No bound on partial-quotient sizes and no enumeration up to a partial quotient or the cutoff is assumed.
+
+*The actual word and its compressed matrix product.* For a winning $p/q$, the complete-quotient identity gives $|q\alpha-p|<1/q$, and unimodularity gives $\gcd(p,q)=1$. For $1\le j<q$, the displacement between $j\alpha$ and $jp/q$ is $<1/q$, while the noninteger rational grid point $jp/q$ is at distance at least $1/q$ from any integer. Their floors coincide. The lower rational mechanical word of slope $p/q$ therefore agrees with the uncut physical prefix through its first $q-1$ letters. It ends in $B$ because $0<p<q$. Delete that final $B$ and append the original $Z$.
+
+For determinant-one parents $a/b<c/d$, $bc-ad=1$, and $z=(a+c)/(b+d)$, the exact floor shifts are
+
+$$
+nz-na/b=\frac{n}{b(b+d)}\quad(0\le n\le b),\qquad
+(b+j)z-(a+jc/d)=\frac{d-j}{d(b+d)}\quad(0\le j\le d).
+\tag{22.10}
+$$
+
+These are nonnegative and smaller than the respective parent grid spacings. The lower mediant word is consequently the lower-parent word followed by the upper-parent word. Start at words $A$ for $0/1$ and $B$ for $1/1$. The first digit $a_1$ gives $A^{a_1-1}B$. At each later digit, the variable parent remains on the same side of the fixed previous parent, with determinant magnitude one. Its $a_i$ mediants produce the previous word raised to $a_i$, concatenated on the appropriate side of the older word. Build this power by binary doubling. Since $q_i\ge\prod_{j=1}^i a_j$ and $i=O(\log q_i)$, the node count is $O(i+\sum_j\log(a_j+1))=O(\log q_i)$. Rebuilding the rightmost path deletes the final leaf within the same order; append one $Z$ leaf.
+
+Each leaf is an original matrix in (22.1). Each internal node takes their raw $2\times2$ min-plus product. A product entry is the cost of some minimizing Bob walk, a sum of at most $q$ original entries. A fixed common denominator for the input entries has $O(L)$ bits, and integer multiplicities are bounded by $q$. Entries therefore have $O(L+\log q)=O(L)$-bit coordinates. Applying the resulting matrix to $(0,0)$ gives exactly $(\varepsilon-c_i,\varepsilon-c_i)$ at a winning root. This verifies attainment by original edges in polynomial bit time; optimality uses the all-word and convergent arguments above. $\square$
+
+### 22.2. Explicit alternating slope: skipped convergents and rational switches
+
+Now fix $\alpha=\sqrt2/4$ in the same matrices (22.1), and put $\Lambda=3+2\sqrt2$. Its continued fraction is $[0;2,\overline{1,4}]$. Write $(P_m,Q_m)=(p_{2m},q_{2m})$ for the even convergents, starting with $(0,1),(1,3),(6,17),(35,99)$, and define
+
+$$
+Q_m=\frac{\Lambda^m+\Lambda^{-m}}2,\qquad
+P_m=\frac{\Lambda^m-\Lambda^{-m}}{4\sqrt2},\qquad
+R_m(\varepsilon)=\frac{\varepsilon+P_m/2}{Q_m}-\frac\alpha2,\qquad
+b_m=\frac1{2(Q_{m+1}-Q_m)}.
+\tag{22.11}
+$$
+
+**Theorem 22.2 (Strict odd-convergent skipping, rational crossovers and sharp cluster interval).** For $0<\varepsilon\in K$, $\varepsilon\le1/8$, every odd-index convergent line is strictly below the maximum of its two even neighbors. The physical value is $V=\max_{m\ge1}R_m(\varepsilon)>0$. The rational numbers $b_m$ strictly decrease to zero, with $b_0=1/4$. If $b_m\le\varepsilon\le b_{m-1}$, then $R_m$ wins. On each open interval it is the unique winning return duration; at $\varepsilon=b_m$ exactly $Q_m,Q_{m+1}$ win. The shortest optimal period has the smaller winning duration. Selecting the least $m\ge1$ with $b_m\le\varepsilon$ gives the shorter winner at a tie.
+
+The recurrence scan uses $O(1+\log(1/\varepsilon))$ index steps. This counts arithmetic iterations. With binary rational coefficients, the exact values, closed threshold comparisons and compressed original words have polynomial bit cost in the combined bonus and threshold encoding length, by Theorem 22.1. An $O(m)$ node count is not an assertion of constant bit cost per operation or per node address.
+
+For sufficiently small positive $\varepsilon$, let $n$ be the least nonnegative integer with $x=(\varepsilon/\alpha)\Lambda^n\ge1$, so $x\in[1,\Lambda)$. Set $F(y)=(2y-1)_+/(\alpha y^2)$ and $H(x)=\max(F(x),F(x/\Lambda))$. Then
+
+$$
+\left|\frac{V}{\varepsilon^2}-H(x)\right|\le\frac{4\varepsilon^2}{\alpha^3},\qquad
+\operatorname{Clust}_{\varepsilon\downarrow0,\ \varepsilon\in K}\frac{V}{\varepsilon^2}
+=[\sqrt2,2\sqrt2].
+\tag{22.12}
+$$
+
+The leading branches cross at $x_*=(\Lambda+1)/2$. Every point of this interval, including both endpoints, is a subsequential limit along allowed field-valued bonuses.
+
+*Proof: strict skipping.* The successive complete quotients after $\alpha$ are $2\sqrt2$, $(\sqrt2+1)/2$, and $2(\sqrt2+1)$; the last two repeat. This proves the continued fraction. Put $c_j=|q_j\alpha-p_j|/2$ and $r_j=(\varepsilon-c_j)/q_j$. Theorem 22.1 restricts all positive winners to these lines. For even $j$, write $q=q_j$, $Q=q_{j+1}$. The next digit is one, so $q_{j+2}=q+Q$ and $c_j=c_{j+1}+c_{j+2}$. The neighboring crossover levels are
+
+$$
+t_j=c_{j+1}+\frac{Q c_{j+2}}{Q-q},\qquad
+t_{j+1}=c_{j+1}+\frac{Q(c_{j+1}-c_{j+2})}{q}.
+\tag{22.13}
+$$
+
+Their strict order $t_j<t_{j+1}$ is equivalent to $c_{j+2}/c_{j+1}<1-q/Q$. The following digit four gives $c_{j+2}/c_{j+1}<1/4$. The right side is $1/2$ at $j=0$ and greater than $3/4$ thereafter, since $Q=4q+q_{j-1}$. Thus the strict order holds for every even $j$. Since $1/q_j$ decreases with $j$, the odd line could be at least both neighbors only if $\varepsilon\le t_j$ and $\varepsilon\ge t_{j+1}$, which is impossible. This includes the crossing points and proves strict domination, even when the odd line itself is positive.
+
+*Closed even winners and rationality of the switch.* The even vectors satisfy $v_{m+1}=6v_m-v_{m-1}$. The closed forms (22.11) satisfy that recurrence and the initial values, and give
+
+$$
+Q_m\alpha-P_m=\alpha\Lambda^{-m}>0,\qquad
+Q_mP_{m+1}-Q_{m+1}P_m=1.
+\tag{22.14}
+$$
+
+The determinant also follows by the intervening continued-fraction digit one. Equating neighboring even rates cancels the common $-\alpha/2$ and gives
+
+$$
+\varepsilon(Q_{m+1}-Q_m)
+=\frac{Q_mP_{m+1}-Q_{m+1}P_m}{2}=\frac12.
+\tag{22.15}
+$$
+
+This proves the rational formula $b_m$, rather than inferring rationality from a numerical crossing. The differences $Q_{m+1}-Q_m$ strictly increase to infinity, so $b_m\downarrow0$. Moreover $R_m\ge R_{m+1}$ exactly when $\varepsilon\ge b_m$. Chaining these comparisons in both directions proves the global winner intervals and excludes every other even line, with exactly two even ties at a boundary. Positivity follows also from Theorem 22.1; alternatively $b_m>\alpha\Lambda^{-m}/2$. Strict nonconvergent domination and strict odd skipping exclude any additional duration ties.
+
+At $\varepsilon=1/164=b_2$, the complete winning set is $\{17,99\}$ and
+
+$$
+V=\frac{29}{164}-\frac{\sqrt2}{8},\qquad
+r_{q=82}=-\frac{2377}{13448}+\frac{\sqrt2}{8}<V.
+\tag{22.16}
+$$
+
+At $\varepsilon=1/200$ the unique winner is $99$ and $V=389/2200-\sqrt2/8$. These are exact identities in $K$; the decision $V\le V$ is true. Theorem 22.1 constructs the physical word at each winner. Here the digits one and four require a bounded number of mediants per update, giving $O(m)$ grammar nodes with original $A/B/Z$ leaves.
+
+For the shortest-period assertion, a positive optimal period must contain $Z$, since every $A/B$ gain is nonpositive. Rotate just past a $Z$. Its completed blocks start at zero, and its periodic rate is the duration-weighted average of their rates. Nonpositive blocks, strictly clipped positive blocks, and nonwinning uncut returns all lie strictly below $V$ by the physical replacement and strict domination arguments. Every block of an optimal period must therefore have a winning return duration. The smallest such duration is a lower bound on the whole period and is achieved by its own repeated return. This argument uses the actual reset row; a finite change of starting row affects the payoff by a bounded amount under min-plus nonexpansiveness.
+
+*Uniform asymptotic error and the entire sharp interval.* For $y=(\varepsilon/\alpha)\Lambda^m$, a positive even line satisfies exactly
+
+$$
+\frac{R_m(\varepsilon)}{\varepsilon^2}
+=\frac{F(y)}{1+\Lambda^{-2m}}.
+\tag{22.17}
+$$
+
+For nonpositive lines take the positive part on the left. Positivity gives $\Lambda^{-2m}<4\varepsilon^2/\alpha^2$, and $F(y)\le1/\alpha$. Thus the absolute error from $F(y)$ is at most $4\varepsilon^2/\alpha^3$, uniformly in $m$. Taking maxima preserves this bound.
+
+For small enough bonus $n-1\ge1$. Indices $m\le n-2$ have $y<1/\Lambda<1/2$, so their rates are nonpositive. For $m\ge n+1$,
+
+$$
+R_m\le\frac{\varepsilon}{Q_{n+1}}
+<\frac{\varepsilon}{2Q_n}\le R_n.
+\tag{22.18}
+$$
+
+Here $Q_{n+1}>2Q_n$, and $x\ge1$ implies the gain of line $n$ is at least $\varepsilon/2$. Thus only $n,n-1$ can win. The corresponding leading multiplicative-grid maximum is also $H(x)$, since $F$ increases up to one and decreases thereafter. This proves the error bound in (22.12), an $O(\varepsilon^2)$ error in normalized value and $O(\varepsilon^4)$ in value.
+
+On $[1,\Lambda]$, $F(x)$ decreases from $1/\alpha$ and $F(x/\Lambda)$ increases wherever positive to $1/\alpha$. Equating the positive branches gives $2x-1=\Lambda(2x-\Lambda)$, hence $x_*=(\Lambda+1)/2$. Their common value and endpoint maximum are
+
+$$
+\frac{4\Lambda}{\alpha(\Lambda+1)^2}=\sqrt2,\qquad
+\frac1\alpha=2\sqrt2.
+\tag{22.19}
+$$
+
+Continuity gives the entire image $[\sqrt2,2\sqrt2]$. The uniform error excludes other cluster limits. For any point in the image choose a corresponding $x\in[1,\Lambda]$, choose $x_j\in K\cap[1,\Lambda)$ approaching it, and set $\varepsilon_j=\alpha x_j\Lambda^{-n_j}$ with integers $n_j\to\infty$. These bonuses are field-valued, eventually in the allowed range, and have the prescribed limit. This proves the full cluster set. In contrast, the silver slope in Theorem 21.2 has cluster interval $[4-2\sqrt2,\sqrt2]$ and consecutive winning Pell denominators. Both families use the same physical topology, clipping mechanism and offline minimization. $\square$
+
+### 22.3. Large actual-edge witnesses, reuse and provenance
+
+The [varying-slope proof](../q61-input-slope-20261204/varying/proof.txt), SHA-256 `d0057975643f2fe5804fc3d12f9e9523552b1e6a0d278403c7c7bfc0bf8493f6`, and its separate [independent SSHX audit](../q61-input-slope-20261204/varying/audit.txt) are the supplied ordinary-proof evidence for Theorem 22.1. The [alternating proof](../q61-input-slope-20261204/alternating/proof.txt), SHA-256 `f996a5b683b0411afc2a481c580b90b612b6ce98564218232660616ddb3a153d`, and its [independent SSHX review](../q61-input-slope-20261204/alternating/review.txt) supply the separate evidence for Theorem 22.2. Both verdicts are APPROVE. These are ordinary mathematical reviews; they are not claimed as Pro reviews or Lean/kernel verification.
+
+The varying [original receipt](../q61-input-slope-20261204/varying/original-receipt.json) and [actual compressed witnesses](../q61-input-slope-20261204/varying/compressed-witnesses.json) retain 17 input cases and 19 winning products, including exact ties. They include direct near-rational inputs
+
+$$
+\delta_k=\frac{\sqrt2}{2^k},\qquad
+\alpha_k=\frac13+\delta_k,\qquad
+\varepsilon_k=\frac{\delta_k}{4},\qquad k=32,128,512,1024.
+\tag{22.20}
+$$
+
+Their continued fractions begin $0/1,1/2,1/3$ and then have digit $a_3=\lfloor1/(9\delta_k)-2/3\rfloor$. The $1/3$ candidate has negative gain, whereas (22.4) supplies a positive winner, so every winner lies beyond that large digit. The input is a direct field perturbation, rather than a materialized long prefix. The largest digit has respectively $29,125,509,1021$ bits. At $k=1024$ the winning duration has **1025 bits** and the actual original-edge period root reaches **1553 nodes**; the retained certificate has **1554 nodes** when its full rational mechanical-word root is included. Its full integer duration, convergent table, root IDs, all concatenation nodes, and exact raw matrix entries are in that JSON. The period is not expanded. The same file retains huge silver and alternating dyadic-bonus examples and a cancelling bonus $(3-2\sqrt2)^{64}$.
+
+More explicitly, let $p,q$ be the stored winner in case `near_rational_growing_digit_1024`; its convergent index is seven and $q=3p-7$. The raw product of its original period is
+
+$$
+\begin{pmatrix}G&G\\H&H\end{pmatrix},\qquad
+G=-\frac76+\frac{(2q+1)\sqrt2}{2^{1026}}>0,\qquad
+H=\frac76-\frac{(2q-1)\sqrt2}{2^{1026}},\qquad V=G/q.
+\tag{22.21}
+$$
+
+The replay evaluates this product from its actual concatenation nodes, maps $(0,0)$ to $(G,G)$, and checks the two-period product and minimum cycle mean. The compressed certificate retains the integer $q$ itself, rather than only its bit count.
+
+The varying replay checks all 720 short Alice words against 18,648 Bob walks, 2,660 modest duration comparisons, 10,640 integer-basis checks, both strict clipping replacements, 60 physical closed-threshold checks, nine zero-bonus comparisons and 19 serialized grammar readbacks. The maximum explicit duration scan is 1450; large durations use raw compressed products. In each winning period the zero row maps exactly to the equal-coordinate gain, the two-period product doubles that gain, and the period graph's minimum cycle mean agrees. The [review input hashes](../q61-input-slope-20261204/varying/review-inputs.json) preserve the source inventory used by the independent auditor.
+
+The alternating [original receipt](../q61-input-slope-20261204/alternating/original-receipt.json), [real compressed witnesses](../q61-input-slope-20261204/alternating/compressed-witnesses.json), and [author fixture](../q61-input-slope-20261204/alternating/fixture-replay.json) preserve its separate evidence. Its independent replay checks 129 odd-neighbor dominations, 129 even-form/crossover identities, seven exact ties with both sides, 1,720 modest physical durations, all 240 short Alice words against 6,216 Bob walks, five expanded periods totaling 4,059 original edges, six large compressed products through 325-bit durations, and 51 exact uniform-error/two-branch checks. The author fixture performs 4,000 original-row reset checks and verifies both (22.16) and the $1/200$ example. These finite checks corroborate the all-index and all-input proofs; sampling does not establish the theorems.
+
+The source question and offline convention are literature-attested. The varying-slope optimizer, skipped-convergent envelope and its coefficient interval are repo-derived from the supplied proofs and the §21 physical and determinant-one word arguments. The existing silver arithmetic and general unimodular approximation infrastructure remain reusable; the three-state running-distance clock objective is different from the physical reward per original edge here. Section 5 already gives an algorithm for a narrow single-Alice-vertex class containing this example; the contribution here is the joint-input bit bound, robust all-convergent selection, physical compressed certificate and explicit alternate envelope. No new literature-priority claim or resolution of arbitrary original Q6.1 is made.
+
+### 22.4. Exact reusable reader commands and evidence boundary
+
+The [reader program](../q61-input-slope-20261204/q61.py) provides arbitrary promised inputs, closed comparisons, actual witness generation and stored-certificate verification. A field pair denotes its rational coefficient and its $\sqrt2$ coefficient. Python 3.12 or newer and the standard library suffice. From the source-theories repository root, run:
+
+```sh
+python3 -B docs/develop/q61-input-slope-20261204/q61.py solve --alpha 0 1/4 --epsilon 1/164 0 --theta 29/164 -1/8
+python3 -B docs/develop/q61-input-slope-20261204/q61.py solve --alpha 0 1/4 --epsilon 1/200 0 --witness /tmp/q61-user-witness.json
+python3 -B docs/develop/q61-input-slope-20261204/q61.py verify /tmp/q61-user-witness.json
+python3 -B docs/develop/q61-input-slope-20261204/q61.py verify
+python3 -B docs/develop/q61-input-slope-20261204/q61.py replay
+```
+
+The first command returns both winning durations and a true closed comparison at exact equality. The default verifier reads the retained 17-case varying witness file, recomputes every convergent table and evaluates the original min-plus leaves; it does not trust stored rates or node lengths. The replay command reproduces both supplied independent programs and the author's alternating fixture, verifies byte-identical regenerated witnesses and fixture, and compares all mathematical receipt sections. It uses a temporary directory and removes the generated duplicates on exit. A user-requested witness output is a reusable artifact; remove the `/tmp` example when finished.
+
+The [varying replay source](../q61-input-slope-20261204/varying/replay.py), [alternating independent replay source](../q61-input-slope-20261204/alternating/replay.py), and [alternating author source](../q61-input-slope-20261204/alternating/author-replay.py) retain the mathematical implementations and checks. The [provenance manifest](../q61-input-slope-20261204/provenance.json) records original hashes, exact path/provenance-only adaptation diffs and final reader hashes. The two field implementations reused by the alternating programs are the existing §21 `pell-replay.py` and `cutoff-replay.py`, checked against their hashes at `e313dc09898a130aa37d3db74f011945fbdade93`; they are referenced rather than copied again. No historical local research path is needed to run the companions. Original audit receipts retain their historical paths as provenance, not executable dependencies.
+
+The separate [publication replay receipt](../q61-input-slope-20261204/publication-check.json) records fresh reproduction of those finite checks and cleanup of generated duplicates. This reproduction adds no independent-review identity to the two supplied reviews. The section and companions assert no Lean/kernel verification, freezing, or general primitive-pair theorem. The queue and local staging records are not mathematical premises; later ingestion and repository checks belong to the publication step.
+
+## 追加锚（本行以下为增补区）

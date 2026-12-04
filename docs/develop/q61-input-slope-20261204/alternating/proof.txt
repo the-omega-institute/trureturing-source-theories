@@ -1,0 +1,46 @@
+A second physical Q6.1 rotation whose winner skips every odd convergent
+
+This is a continuation of the shrinking-target reset family and its Pell envelope for alpha=sqrt(2)-1. Replace alpha by sqrt(2)/4, and keep s=1−alpha and the same three original matrices
+ A=[[alpha/2,−alpha/2],[alpha/2+s,−alpha/2]],
+ B=[[−s/2,−s/2],[1−s/2,s/2]],
+ Z=[[epsilon−s/2,epsilon−s/2],[epsilon+s/2,epsilon+s/2]].
+Alice has one vertex and these three loops. Bob has both vertices and all four transitions, with both endpoints free and initial row (0,0). For 0<epsilon<=1/8 these are actual Q(sqrt(2))-valued payoffs. The original source is Meyerovitch–Young arXiv:2603.21449v1, Equation (6) and Q6.1.
+
+The original min-plus update verifies on [0,1] exactly the same closed guard, loss, and endpoint output formulas as in the preceding shrinking-target proof. To see why its all-word replacement still holds, after the last clipping B the phase is 0, so we can discard the clipped prefix. After the last clipping A the phase is 1, and any positive block must next use the uncut B (a Z at 1 earns epsilon−alpha/2<0). The edge B goes to alpha, so we substitute the single original A from 0. An uncut terminal tail has no positive reward without Z. These substitutions reduce positive blocks to d−1 uncut carry steps and one Z from phase zero. Therefore
+ V=max(0,sup_{d>=1}(epsilon−|{(d−1)alpha}−s|/2)/d).
+This also gives a geometry-only cutoff obstruction for this irrational alpha.
+
+1. Every odd-index convergent is strictly dominated
+
+The continued fraction is [0;2,overline{1,4}]. Indeed the first three complete quotients after alpha are 2 sqrt(2), (sqrt(2)+1)/2, and 2(sqrt(2)+1). The next quotient repeats the second. Denote the convergents starting with p_0/q_0=0/1 and p_1/q_1=1/2. Consecutive vectors form an integer unimodular basis, their errors alternate and the denominator sequence increases strictly. These facts also follow directly from the two-step recurrence and complete quotients. Set a_j=|q_j alpha−p_j|/2 and r_j=(epsilon−a_j)/q_j.
+
+Positive gain has physical absolute phase distance <2epsilon<=1/4<min(alpha,s), which makes the canonical integer the nearest integer. Any signed error of magnitude <1/4 is the physical signed error. For q_j<=d<q_{j+1}, the consecutive unimodular lattice argument from the preceding Pell case gives |d alpha−p|>=2a_j for every integer p, strictly unless (p,d)=(p_j,q_j). If a positive rate at d is possible, it is dominated by r_j, which is positive and physical by the signed-error criterion. Density or the convergent errors gives some positive return. Thus V is exactly the maximum of these candidate lines, with negative lines irrelevant.
+
+Let s_j be the crossing of r_j and r_{j+1}. For even j, set q=q_j, Q=q_{j+1}. Since the (j+2)-th continued fraction digit is 1, q_{j+2}=Q+q and a_j=a_{j+1}+a_{j+2}. The two crossings are
+ s_j=a_{j+1}+Q a_{j+2}/(Q−q),
+ s_{j+1}=a_{j+1}+Q(a_{j+1}−a_{j+2})/q.
+Thus s_j<s_{j+1} iff a_{j+2}/a_{j+1}<1−q/Q. The (j+3)-th digit is 4, so a_{j+2}/a_{j+1}<1/4. For j=0 we have 1−q/Q=1/2, and for j>=2 even it is >3/4 because the (j+1)-th digit is 4. Consequently s_j<s_{j+1} holds strictly for every even j. Since slopes 1/q_j decrease, r_{j+1} could be at least as large as both neighbors only for epsilon<=s_j and epsilon>=s_{j+1}, an impossibility. Every odd-index convergent is strictly below the maximum of its two even neighbors. In particular odd convergents can have positive gains and still never be optimal.
+
+2. Exact even winners, rational transitions, and raw compressed words
+
+Let Lambda=3+2 sqrt(2) and write Q_m=q_{2m}, P_m=p_{2m}. Then
+ Q_m=(Lambda^m+Lambda^(−m))/2,
+ P_m=(Lambda^m−Lambda^(−m))/(4 sqrt(2)),
+ Q_m alpha−P_m=alpha Lambda^(−m)>0.
+The first points (P_m,Q_m) are (0,1),(1,3),(6,17),(35,99).
+To verify the formulas, the two-step continued fraction recurrence for successive even vectors is v_(m+1)=6v_m−v_(m−1). The displayed expressions satisfy it and match the two initial points.
+
+The exact score of a positive even candidate is
+ R_m=(epsilon+P_m/2)/Q_m−alpha/2.
+Since the intervening update into the next even convergent has digit 1, Q_m P_(m+1)−Q_(m+1) P_m=1. Equating adjacent even scores therefore gives the rational thresholds
+ b_m=1/[2(Q_(m+1)−Q_m)].
+The differences are strictly increasing (from the formula for Q_m), so b_m is strictly decreasing to zero. The score R_m wins for b_m<=epsilon<=b_(m−1), with two adjacent even denominators exactly at b_m. Here m>=1 because b_0=1/4. All winning rates are positive. In particular Q=17 and Q=99 tie at epsilon=1/164 and attain V=29/164−sqrt(2)/8. The intermediate odd convergent 29/82 has strictly lower rate. At epsilon=1/200, Q=99 is the unique winner and V=389/2200−sqrt(2)/8. The rational breakpoints give an exact closed-threshold scan in O(log(1/epsilon)) index steps.
+
+The physical carry prefix at Q_m agrees with the lower rational mechanical word of slope P_m/Q_m up to its final letter B, because Q_m |Q_m alpha−P_m|<=alpha<1. With consecutive determinant-one parents, lower rational mechanical words concatenate in slope order under a mediant, by the exact floor proof in the preceding Pell envelope. Starting at 0/1 and 1/2, the continued fraction digits 1 and 4 require at most four successive mediants per update. Delete the last B and append Z. This gives an O(m)-size straight-line program over the original Alice letters whose exact raw min-plus product attains the value at the winning m.
+
+3. Sharp coefficient and a separation of the two families
+
+Set x=(epsilon/alpha) Lambda^n in [1,Lambda) with n minimal. As epsilon tends to zero, the normalized even lines have the form
+ R_m/epsilon^2 = F((epsilon/alpha)Lambda^m)/(1+Lambda^(−2m))
+ for positive R_m, with F(x)=(2x−1)_+/(alpha x^2).
+The relative correction from 1+Lambda^(−2m) is uniformly O(epsilon^2) when the candidate is positive. Factors of Lambda^m put only n and n−1 into the leading envelope. The same exact tail argument as in the silver case works since Q_(m+1)>2 Q_m and Lambda>2. The crossing of the limiting adjacent branches is x=(Lambda+1)/2 and the envelope's image is [4 Lambda/((Lambda+1)^2 alpha),1/alpha]=[sqrt(2),2 sqrt(2)]. Each coefficient is attained as a subsequential limit with epsilon in Q(sqrt(2)), by taking the desired x in the limit and the sequence epsilon=x_n alpha Lambda^(−n) with field-valued x_n. The original silver setting has image [4−2sqrt(2),sqrt(2)] and every sufficiently large consecutive Pell denominator wins for a nonempty interval. Both examples use the same primitive graph topology, literal clipping mechanism and original offline minimization. The change of physical quadratic slope changes the optimizing subsequence and the full sharp coefficient interval.

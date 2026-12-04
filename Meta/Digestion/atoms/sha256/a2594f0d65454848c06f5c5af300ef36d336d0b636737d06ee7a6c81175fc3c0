@@ -1,0 +1,18 @@
+### 22.4. Exact reusable reader commands and evidence boundary
+
+The [reader program](../q61-input-slope-20261204/q61.py) provides arbitrary promised inputs, closed comparisons, actual witness generation and stored-certificate verification. A field pair denotes its rational coefficient and its $\sqrt2$ coefficient. Python 3.12 or newer and the standard library suffice. From the source-theories repository root, run:
+
+```sh
+python3 -B docs/develop/q61-input-slope-20261204/q61.py solve --alpha 0 1/4 --epsilon 1/164 0 --theta 29/164 -1/8
+python3 -B docs/develop/q61-input-slope-20261204/q61.py solve --alpha 0 1/4 --epsilon 1/200 0 --witness /tmp/q61-user-witness.json
+python3 -B docs/develop/q61-input-slope-20261204/q61.py verify /tmp/q61-user-witness.json
+python3 -B docs/develop/q61-input-slope-20261204/q61.py verify
+python3 -B docs/develop/q61-input-slope-20261204/q61.py replay
+```
+
+The first command returns both winning durations and a true closed comparison at exact equality. The default verifier reads the retained 17-case varying witness file, recomputes every convergent table and evaluates the original min-plus leaves; it does not trust stored rates or node lengths. The replay command reproduces both supplied independent programs and the author's alternating fixture, verifies byte-identical regenerated witnesses and fixture, and compares all mathematical receipt sections. It uses a temporary directory and removes the generated duplicates on exit. A user-requested witness output is a reusable artifact; remove the `/tmp` example when finished.
+
+The [varying replay source](../q61-input-slope-20261204/varying/replay.py), [alternating independent replay source](../q61-input-slope-20261204/alternating/replay.py), and [alternating author source](../q61-input-slope-20261204/alternating/author-replay.py) retain the mathematical implementations and checks. The [provenance manifest](../q61-input-slope-20261204/provenance.json) records original hashes, exact path/provenance-only adaptation diffs and final reader hashes. The two field implementations reused by the alternating programs are the existing §21 `pell-replay.py` and `cutoff-replay.py`, checked against their hashes at `e313dc09898a130aa37d3db74f011945fbdade93`; they are referenced rather than copied again. No historical local research path is needed to run the companions. Original audit receipts retain their historical paths as provenance, not executable dependencies.
+
+The separate [publication replay receipt](../q61-input-slope-20261204/publication-check.json) records fresh reproduction of those finite checks and cleanup of generated duplicates. This reproduction adds no independent-review identity to the two supplied reviews. The section and companions assert no Lean/kernel verification, freezing, or general primitive-pair theorem. The queue and local staging records are not mathematical premises; later ingestion and repository checks belong to the publication step.
+
