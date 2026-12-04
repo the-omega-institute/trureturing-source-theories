@@ -1,0 +1,152 @@
+One deterministic common frequency at arbitrary fixed isolated resonances
+
+Use the original physical model, admissible fixed ball, caps, truth space,
+products, Laurent kernel and absolute Gaussian noise of Theory #421,
+commit b57e4827d2b5297ddfb701bb1e2061ad0460d40f. In particular d=n-1,
+X is the real supported mean-zero L2 space, G is the H^r closure of the
+smooth interior-supported real mean-zero controls, Y=L2(D x N) with
+the physical measures, and the unmultiplied kernel is
+
+    K_t = t^(-2) H + t^(-1) B + R_t,   0<|t|<t0.
+
+Here H and B are the true double and simple Laurent coefficients,
+gamma(t) multiplying K_t is bounded and bounded away from zero, and R_t
+is the actual uniformly bounded, uniformly weak-to-strong remainder of
+Theory #421. That is, sup_t ||R_t v_j|| ->0 on every bounded weakly null
+sequence in X. Let U_D,U_N be the cap spans of the outward normal traces
+of the full eigenspace, of dimension q on each cap. Set E=ran H in Y,
+let P be its orthogonal projection, and put
+
+    D_1 h = (Hh, (I-P)Bh) in E direct sum E^perp.
+
+Both components retain the physical cap measures. In particular E is
+contained in U_D tensor U_N. In the exact (60.1), write
+
+    B h = sum_a [psi_a|_D tensor a_a|_N + a_a|_D tensor psi_a|_N],
+    a_a = -partial_nu S_Lambda[(E_kappa h) phi_a].
+
+Each term has at least one factor in the corresponding cap span.
+The product of the two regular Poisson factors contributes to R_t.
+This proves the claimed physical tensor inclusion for B directly.
+The restricted
+one-sided residue of Theory §§45–48 and 51–52 annihilates E and is
+injective on X after restriction to fixed interior subpatches. Its
+composition with the simple component of D_1 therefore gives an
+injective operator. Indeed the restriction of E is contained in the
+two interior normal-trace spans, and the second-factor orthogonal
+projection used by that residue kills it. Thus D_1 is injective on X.
+
+Theorem. For r>=d/2, the inverse-log conditional estimate
+
+  ||h||_2 <= C ||h||_r [log(e+||h||_r/||D_1 h||)]^(-r),   h in G,
+
+is equivalent to squared risk O(m^(-2r/d)) on the original fixed radius
+ball at some deterministic common detuning t_m with the floor
+|t_m|>=exp(-K m^(1/d)) for a fixed K. The products may be arbitrary
+predictable randomized products at that deterministic frequency in
+the necessity direction. The sufficient direction holds for every
+r>0 and uses at most 3q deterministic unit-product readings per real
+harmonic coordinate. The frequency is fixed before the private seed.
+
+Sufficiency. Repeat the Hilbert-space construction of Theory §§55–58
+with D_1:G->E direct sum E^perp. Under the estimate at alpha=exp(-a L),
+the first p_L harmonic coordinates have real adjoint weights
+(w_H,w_B) with aggregate squared norm at most p_L/(4alpha).
+The squared approximation bias is O(M^2 L^(-2r)).
+
+Project the first weights into E, which is contained in
+U_D tensor U_N, so each expands into at most q physical products
+with one factor in an orthonormal basis of U_D. The second weights can
+be projected into the closed space
+
+  [(U_D tensor L2(N)) plus (U_D^perp tensor U_N)] intersect E^perp.
+
+The bracket is an orthogonal sum and contains B(X) and E. This
+projection preserves their pairings with (I-P)Bh and does not increase
+norm. Expand the resulting weight in at most 2q physical products
+using orthonormal bases first on D and then on N in the respective
+summands. In both expansions the sum of squared product amplitudes
+is the squared weight norm.
+
+Query every nonzero normalized real product at the same t and use
+independent raw noise. For w_H scale-and-combine by t^2/gamma(t).
+Its mean is the H pairing plus O(|t| ||h||_2 ||w_H||), and its variance
+is O(t^4 sigma^2 ||w_H||^2). For the complete weight w_B use
+t/gamma(t). The double-pole mean cancels in the exact weighted sum
+since w_B is perpendicular to E. Its mean is the intended simple
+pairing plus O(|t| ||h||_2 ||w_B||), and its variance is
+O(t^2 sigma^2 ||w_B||^2). The aggregate squared extra error is at
+most C (M^2+sigma^2) t^2 p_L/alpha. Take L maximal with 3q p_L<=m
+and t=exp(-b L), b>a/2. The permitted floor holds for some fixed K,
+and the squared risk bound follows.
+
+Necessity. Suppose an attaining sequence of deterministic frequencies
+and predictable product policies exists at r>=d/2. If the estimate
+fails, choose smooth permitted h_j with ||h_j||_r=1 and write
+eta_j=||h_j||_2 and delta_j=||D_1 h_j||. Choose them so that delta_j->0
+and eta_j [log(1/delta_j)]^r->infinity. The strict witnessing inequalities
+survive smooth approximation by the definition of G. Compact inclusion
+and injectivity give eta_j->0. The normalized directions v_j=h_j/eta_j
+are weakly null in X: their D_1 images tend to zero, so every weak
+cluster point is in ker D_1. The compactness of B follows from the
+pre-trace H^2 bound and compact normal trace to L2 in the regular
+factor, with a fixed factor psi_a and finitely many terms. Therefore
+epsilon_j = ||B v_j|| + sup_t ||R_t v_j|| ->0.
+
+Choose a fixed sufficiently large a>0 and
+m_j=ceil((a eta_j^(-1/r))^d), so L_j=m_j^(1/d) is comparable to
+a eta_j^(-1/r). Denote the common deterministic frequency at m_j by
+t_j. Fix a number tau>0 sufficiently small as below. For |t_j|>=tau
+take g_j=h_j. The raw kernel on h_j then has norm o(eta_j) by the
+weak convergence estimates, finite-rank H, and the detuning cutoff.
+
+For 0<|t_j|<tau use the following exact correction. The smooth
+permitted controls form a linear space dense in X. Their H images
+span E, so there is a fixed right inverse J:E->G with values in
+their span and bounded G norm. Define
+
+  F_t = P (H+t B+t^2 R_t),   J_t=J (F_t J)^(-1),
+  g_j = h_j-J_(t_j) F_(t_j) h_j.
+
+The finite matrix F_t J from E to E is I+O(|t|) in operator norm,
+by bounded B,R_t and J. It is invertible for sufficiently small
+fixed tau, and J_t is bounded uniformly into G. For E={0} the
+correction is zero. Every g_j is smooth, supported and mean-zero.
+It has exactly zero P component of K_(t_j)g_j. Also
+
+  ||F_t h_j|| <= delta_j + |t| ||B h_j|| + t^2 ||R_t h_j||.
+
+Consequently ||g_j-h_j||_r=o(eta_j) and ||g_j||_2/eta_j->1, with
+the estimate uniform over 0<|t|<tau. On E^perp the H term vanishes
+for every source. The triangle inequality gives
+
+  ||K_(t_j)g_j|| <= C[ |t_j|^(-1) delta_j + eta_j epsilon_j ].
+
+Indeed the uncorrected E^perp mean obeys this bound, and the
+correction is bounded by (|t_j|^(-1)||B||+sup_t||R_t||) times
+C||F_(t_j) h_j||. The exact cancellation uses only the deterministic
+frequency of the experiment, so g_j remains fixed before the private
+seed or any outcomes. The argument permits every predictable choice
+of product at that common frequency.
+
+The alternatives 0 and (M/2) g_j are in the original truth ball for
+all large j. Their squared distance is asymptotic to M^2 eta_j^2/4.
+The conditional Gaussian chain rule bounds their transcript KL by
+
+   C m_j [exp(K L_j) delta_j + o(eta_j)]^2.
+
+For large detunings use the earlier o(eta_j) bound alone. The first
+term in brackets times sqrt(m_j) tends to zero because
+log(1/delta_j)/L_j->infinity. The second term times sqrt(m_j) tends
+to zero for r>=d/2, including equality. Thus midpoint testing and
+Pinsker give minimax risk at least c M^2 eta_j^2 for a universal c>0
+and all large j. Choosing a large enough contradicts the assumed
+fixed upper constant times m_j^(-2r/d). This proves necessity.
+
+The conditional criterion here is D_1. Theory #421 uses (H,B) for two
+opposite common frequencies. The component PB is finite dimensional.
+At a simple resonance H=0 on the legal truth space and the two criteria
+coincide. The companion randomized-one-frequency-criterion.txt proves
+the same criterion when the common frequency is chosen with the private
+seed. For multiple resonances the implication from the physical
+full-residue criterion to the D_1 criterion remains open.

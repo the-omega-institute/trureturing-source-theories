@@ -1,0 +1,143 @@
+{
+  "verdict": "approve",
+  "summary": "The randomized one-common-frequency necessity argument is valid under the inherited physical model and stated quantifiers. The seed-independent finite-dimensional nuisance prior repairs the seed-dependence obstruction to using the deterministic corrected alternatives directly. Together with the deterministic sufficiency it proves the claimed existence equivalence for r >= d/2.",
+  "answer_to_iteration_question": {
+    "failing_step": null,
+    "smallest_faithful_repair": "No mathematical repair is required. The fixed detuning-floor constant K must remain uniform over sample sizes and almost every seed, and the common detuning must be chosen before readings, as stipulated by the inherited model."
+  },
+  "verified_equivalence": {
+    "criterion": "The homogeneous inverse-log estimate of order r for D_1 h = (Hh,(I-P)Bh) on the exact H^r closure G of smooth interior-supported real mean-zero controls.",
+    "statistical_statement": "There exist finite constants K and C and a strategy family with one common pre-reading detuning t_m(S) satisfying exp(-K m^(1/d)) <= |t_m(S)| < t0 almost surely, whose worst-case squared physical L2 risk on the original smooth radius-M class is at most C m^(-2r/d).",
+    "equivalent_deterministic_statement": "Such a family exists with deterministic common detunings and deterministic physical unit-product probes.",
+    "range": "Necessity and equivalence: r >= d/2, including equality. Conditional deterministic sufficiency: every r > 0."
+  },
+  "inputs": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-quantitative-detuning-20261205/randomized-one-frequency-criterion.txt",
+      "sha256": "003d28afe7d6acf2a5871ec49f20df0d520f23237b64453080752416a7093d13"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-calderon-quantitative-detuning-20261205/deterministic-one-frequency-criterion.txt",
+      "sha256": "cc841ec4bdd07cd93fc6537f6cc7fcac026b26eb242c9250cf2a67110a550a98"
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "commit": "b57e4827d2b5297ddfb701bb1e2061ad0460d40f",
+      "path": "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+      "sha256": "4b67acbf63fa60b2b08c1ad6ae2a9261d2da7f4b66922787aab43aa305086465",
+      "checked_sections": [
+        "25-26",
+        "34",
+        "42",
+        "44-49",
+        "51-52",
+        "55-60"
+      ],
+      "read_method": "Read the exact pinned Git blob with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0; no checkout, fetch or Git mutation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "physical_spaces_and_injectivity",
+      "status": "verified",
+      "locations": [
+        "deterministic-one-frequency-criterion.txt:3-29",
+        "Theory pinned blob:1136-1147,1823-1877,1935-2038,2075-2161,2200,2399-2412"
+      ],
+      "detail": "The experiment keeps the physical cap surface measures, real unit-product factors, smooth compact interior support, exact mean zero and absolute N(0,sigma^2) raw noise. E is ran H, with no identification with the whole U_D tensor U_N. If T0 is restriction to the fixed interior subcaps followed by the pinned mixed filter, T0 annihilates E and T0(I-P)B=T0B=B_1. The pinned injectivity of B_1 therefore implies injectivity of D_1. No larger supported Sobolev truth class or extra observation is introduced."
+    },
+    {
+      "id": "failed_modulus_witnesses",
+      "status": "verified",
+      "locations": [
+        "deterministic-one-frequency-criterion.txt:75-93",
+        "randomized-one-frequency-criterion.txt:11-18",
+        "Theory pinned blob:2272,2460-2467"
+      ],
+      "detail": "Smooth density preserves strict failed-modulus inequalities. With ||h_j||_r=1, eta_j=||h_j||_2 and delta_j=||D_1 h_j||, failure gives eta_j[log(1/delta_j)]^r -> infinity. Compact inclusion and injectivity yield eta_j -> 0; also delta_j/eta_j -> 0. Consequently every weak cluster point of v_j=h_j/eta_j lies in ker D_1, so v_j is weakly null. B is compact by its finite cross-factor representation, H^2 regularity and compact normal trace into physical L2. The actual uniformly weak-to-strong R_t of (60.6), rather than boundedness or collective compactness alone, gives epsilon_j=||Bv_j||+sup_t||R_t v_j|| -> 0."
+    },
+    {
+      "id": "pre_seed_nuisance_priors",
+      "status": "verified",
+      "locations": [
+        "randomized-one-frequency-criterion.txt:14-30",
+        "deterministic-one-frequency-criterion.txt:95-106"
+      ],
+      "detail": "The images under H of the smooth legal linear space form a dense linear subspace of finite-dimensional E and hence equal E. A fixed smooth linear right inverse J exists, with HJ=I_E and bounded H^r norm. Choose U independently of all strategy seeds, uniform on a sufficiently small centered cube in physical orthonormal E coordinates. Then ||JU||_r <= M/4, ||c_0 h_j+JU||_r <= 3M/4 for c_0=M/2, and every draw is an original smooth supported mean-zero truth. These two actual priors depend on j, not on the realized seed or detuning. E={0} reduces to U=0 and needs no nuisance."
+    },
+    {
+      "id": "exact_finite_dimensional_cancellation",
+      "status": "verified",
+      "locations": [
+        "randomized-one-frequency-criterion.txt:32-60",
+        "deterministic-one-frequency-criterion.txt:100-120"
+      ],
+      "detail": "For small |t|, F_t J=I_E+tPBJ+t^2PR_tJ is uniformly invertible on one fixed punctured neighborhood. The definition zeta=c_0(F_tJ)^(-1)F_t h_j gives F_t(c_0 h_j-J zeta)=0 and hence P K_t(c_0 h_j-J zeta)=0 exactly. Moreover ||zeta|| <= C c_0[delta_j+|t| eta_j||Bv_j||+t^2 eta_j sup_u||R_u v_j||], uniformly in small t. Thus sup_t||zeta||=o(eta_j). On E-perp the double pole vanishes for every source, and the correction costs only delta_j/|t| plus C eta_j epsilon_j, rather than delta_j/t^2."
+    },
+    {
+      "id": "auxiliary_translation_and_uniform_tv",
+      "status": "verified",
+      "locations": [
+        "randomized-one-frequency-criterion.txt:36-46"
+      ],
+      "detail": "Only the comparison law c_0h_j+J(U-zeta_{j,t}) depends on the conditioned seed; the true second prior is unchanged. If the cube has fixed side ell and k=dim E, TV(U,U-zeta)=1-product_l(1-|zeta_l|/ell)_+ <= min(1,sqrt(k)||zeta||/ell). Pushforward under J and the conditional adaptive observation channel cannot increase TV. This is uniform in all allowed seed values, including arbitrarily small detunings satisfying the floor. The auxiliary truths are themselves still in the radius-M ball for all sufficiently large j, since their H^r norm is at most 3M/4+||J zeta||_r. For E={0} this translation error is exactly zero."
+    },
+    {
+      "id": "conditional_adaptive_transcript_kl",
+      "status": "verified",
+      "locations": [
+        "randomized-one-frequency-criterion.txt:48-66",
+        "Theory pinned blob:1145,1800-1805,2471-2484"
+      ],
+      "detail": "Conditional on the same latent U and seed, compare the two laws at the same history. The predictable physical product chosen by the strategy is then identical in the two conditional Gaussian densities. The source difference is c_0h_j-J zeta, independent of U, and the physical product has Y norm at most one. With beta_j=C[exp(K L_j)delta_j+eta_j epsilon_j], the exact chain rule gives KL <= m_j beta_j^2/(2 sigma^2), uniformly in seed, U and histories. The bounded physical gamma is included in C. No independence of probes from earlier readings or equality of the history laws is used. Mixing over a common U and then the common seed is legitimate by convexity/data processing; adding the uniform translation-TV error bounds the two true pre-seed mixture laws, including the seed available to the estimator."
+    },
+    {
+      "id": "varying_detunings_and_critical_order",
+      "status": "verified",
+      "locations": [
+        "randomized-one-frequency-criterion.txt:32-37,56-66,74-75",
+        "deterministic-one-frequency-criterion.txt:88-93,131-134"
+      ],
+      "detail": "The estimates are uniform for both signs and all 0<|t|<tau. For tau<=|t|<t0, set zeta=0 and use the fixed bounds on |t|^(-1) and |t|^(-2); this gives the same beta_j bound. Thus t may vary arbitrarily with sample size and seed within the fixed isolated interval. For each fixed a, L_j is asymptotic to a eta_j^(-1/r), log(1/delta_j)/L_j -> infinity and sqrt(m_j)exp(K L_j)delta_j -> 0. Also sqrt(m_j)eta_j epsilon_j is asymptotic to a^(d/2) eta_j^(1-d/(2r))epsilon_j -> 0 for r>=d/2. At equality its remaining factor is epsilon_j -> 0. A floor holding almost surely suffices; no control on null seed values is needed."
+    },
+    {
+      "id": "projection_loss_and_pre_seed_lower_bound",
+      "status": "verified",
+      "locations": [
+        "randomized-one-frequency-criterion.txt:14-30,68-72",
+        "Theory pinned blob:1754-1777,2063"
+      ],
+      "detail": "Since W=J(E) is fixed and finite-dimensional, ||P_W v_j||_2 -> 0 and ||Q_W h_j||_2/eta_j -> 1. Under the two actual priors the projected truths are the fixed points 0 and c_0 Q_W h_j. Orthogonal projection contracts squared physical L2 loss (an arbitrary ambient estimator can first be projected to X). If Delta_j=c_0||Q_W h_j||_2 and nu_0,nu_1 are the true seed-and-transcript mixtures, midpoint testing yields sup_h risk >= Delta_j^2[1-TV(nu_0,nu_1)]/8. Hence the lower bound is asymptotically at least M^2 eta_j^2/32, and is at least M^2 eta_j^2/64 eventually. This is a Bayes-to-minimax bound on the original smooth class with priors fixed before the seed. Since m_j^(-2r/d) is asymptotic to a^(-2r)eta_j^2, choosing a sufficiently large fixed constant contradicts any proposed fixed sharp upper coefficient."
+    },
+    {
+      "id": "deterministic_sufficiency_and_equivalence",
+      "status": "verified",
+      "locations": [
+        "deterministic-one-frequency-criterion.txt:43-73",
+        "Theory pinned blob:2244-2283,2424-2455"
+      ],
+      "detail": "The pinned Hilbert-space inverse-log-to-Tikhonov construction applies to D_1 on the exact G and yields aggregate squared adjoint norm <=p_L/(4 alpha). The space S_B=(U_D tensor L2(N)) direct-sum (U_D-perp tensor U_N) is closed and contains both B(X) and E, so projection to S_B intersect E-perp preserves the simple-component pairing. The H and B weights require at most q and 2q real physical products, respectively, with Parseval giving exact sums of squared product amplitudes. Summing the entire B weight cancels its double-pole mean exactly; individual products need not annihilate H. Fresh raw noises give the asserted variances. The total extra squared bias and variance is at most C(M^2+sigma^2)t^2 p_L/alpha. With alpha=exp(-aL), t=exp(-bL), b>a/2 and 3q p_L<=m, this attains the rate under some finite fixed K. Deterministic designs are included among seed-randomized designs, so necessity and sufficiency give the claimed existence equivalence. The pinned pre-seed sphere lower supplies the matching unrestricted polynomial order."
+    }
+  ],
+  "required_revisions": [],
+  "scope_limits": [
+    "The floor constant is existential and uniform. Sufficiency is not asserted for every prescribed K or every randomized frequency distribution.",
+    "One common detuning is selected before readings. The masking proof does not cover several frequencies or a frequency chosen from observed outcomes.",
+    "No converse for r<d/2 or unconditional physical inverse-log upper estimate is established.",
+    "The equivalence uses the compressed physical datum D_1. It does not establish that the full joint-residue criterion implies this compressed criterion.",
+    "All statements concern the original linearized physical Gaussian experiment; no nonlinear finite-amplitude likelihood or finite precision guarantee is inferred."
+  ],
+  "review_execution": {
+    "independent_cli_review": true,
+    "further_delegation": false,
+    "lean_used": false,
+    "git_writes": false,
+    "external_service_writes": false,
+    "separate_trees_created": false,
+    "authored_artifacts": [
+      "result.json",
+      "completion.sentinel"
+    ],
+    "worktree_cleanup": "No worktree or temporary research copy was created."
+  }
+}

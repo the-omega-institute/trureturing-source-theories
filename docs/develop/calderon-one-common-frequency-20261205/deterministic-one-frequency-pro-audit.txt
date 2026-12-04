@@ -1,0 +1,144 @@
+Referee reportVerdict: the proposed  $D_1=(H,(I-P)B)$  criterion is mathematically plausible and the central necessity mechanism is sound, but the proof as written needs a quantitative correction in the remainder estimate. There is also one physical structural inclusion that must be established from the actual Laurent coefficient  $B$ , rather than inferred merely from the dimensions of the cap spaces.I do not find an obstruction at the critical endpoint  $r=d/2$ . In fact, the weak-to-strong hypothesis on  $R_t$  is precisely what makes that endpoint work.The distinction between a conditional characterization and an unconditional logarithmic upper bound is essential: the argument does not establish the latter.1. The physical finite-dimensional correctionThis is the strongest part of the proposed necessity argument.First, the asserted right inverse  $J:E\to G$  exists, provided  $H$  is bounded and finite rank as stipulated.Indeed, smooth permitted controls are dense in  $X$ . Consequently,
+$$\overline{H(G)}=\overline{H(X)}=E.$$
+Since  $E$  is finite dimensional,  $H(G)=E$ . Choose finitely many smooth preimages of a basis of  $E$ . This gives a linear right inverse with finite operator norm:
+$$HJ=I_E,\qquad \|J\|_{E\to G}<\infty.$$
+Now put
+$$F_t=P(H+tB+t^2R_t).$$
+We have
+$$F_tJ=I_E+tPBJ+t^2PR_tJ.$$
+Uniform boundedness of  $B,R_t,J$  gives
+$$\|F_tJ-I_E\|\le C(|t|+t^2).$$
+Thus, for a sufficiently small fixed  $\tau>0$ ,
+$$J_t=J(F_tJ)^{-1}$$
+exists and satisfies
+$$\sup_{0<|t|<\tau}\|J_t\|_{E\to G}<\infty.$$
+The correction
+$$g_j=h_j-J_{t_j}F_{t_j}h_j$$
+therefore has the exact property
+$$\boxed{PK_{t_j}g_j=0.}$$
+This is a genuine physical correction, not an abstract projection onto an enlarged observation space.In particular, it removes the entire finite-dimensional double-pole row, including the  $PB$  contribution that is absent from  $D_1$ .There is no requirement that  $PB=0$ .2. Preservation of the alternativesLet
+$$\beta_j=\|Bv_j\|_Y,\qquad
+\rho_j=\sup_{0<|t|<t_0}\|R_tv_j\|_Y.$$
+The hypotheses give
+$$\beta_j\longrightarrow0,\qquad
+\rho_j\longrightarrow0.$$
+Because  $h_j=\eta_jv_j$ ,
+$$\|Bh_j\|=\eta_j\beta_j,\qquad
+\|R_th_j\|\le\eta_j\rho_j.$$
+The actual correction bound is consequently
+$$\boxed{
+\|F_th_j\|
+\le C\left(
+\delta_j+|t|\eta_j\beta_j+t^2\eta_j\rho_j
+\right).
+}$$
+Failure of the inverse-log estimate supplies
+$$\eta_j\,[\log(1/\delta_j)]^r\longrightarrow\infty,$$
+and hence
+$$\delta_j=o(\eta_j).$$
+It follows that
+$$\sup_{0<|t|<\tau}
+\|g_j-h_j\|_G=o(\eta_j).$$
+This establishes all three necessary physical properties: $g_j$  remains a smooth, supported, mean-zero permitted control.Its  $G$ -norm differs from that of  $h_j$  by  $o(\eta_j)$ .Its  $L^2$ -norm satisfies
+\[
+|g_j|_2=(1+o(1))\eta_j.
+\]Thus  $0$  and  $Mg_j/2$  really are alternatives in the original fixed-radius truth ball for sufficiently large  $j$ .Pre-seed issue: There is no anticipatory-information loophole. The alternative depends on  $h_j$  and the deterministic scheduled frequency  $t_j$ , but not on the private seed, product choices, or observed outcomes. It is therefore a legitimate fixed alternative against every predictable randomized product policy.3. The critical endpoint  $r=d/2$ This endpoint deserves an explicit calculation.The proposed sample sizes satisfy
+$$m_j\asymp a^d\eta_j^{-d/r},
+\qquad
+\sqrt{m_j}\asymp a^{d/2}\eta_j^{-d/(2r)}.$$
+The compactness argument is sound:Boundedness in  $G$  gives weakly convergent subsequences.Compact inclusion  $G\hookrightarrow X$  gives strong convergence in  $X$ .Since  $D_1h_j\to0$ , injectivity of  $D_1$  forces every such limit to be zero.Thus  $\eta_j\to0$ , and  $v_j=h_j/\eta_j$  is weakly null in  $X$ .The endpoint calculation is
+$$\sqrt{m_j}\eta_j
+\asymp a^{d/2}\eta_j^{1-d/(2r)}.$$
+For  $r>d/2$ , this tends to zero.For  $r=d/2$ , it remains bounded, rather than tending to zero. But the remainder contribution has the stronger form
+$$\sqrt{m_j}\|R_{t_j}h_j\|
+\le \sqrt{m_j}\eta_j\rho_j
+=o(1).$$
+Likewise,
+$$\sqrt{m_j}\|Bh_j\|
+=\sqrt{m_j}\eta_j\beta_j=o(1).$$
+The correction term also contributes  $o(\eta_j)$ , uniformly over the small-detuning range.Therefore the endpoint works. It does not require a strict inequality  $r>d/2$ .An important correction to the displayed proofThe submitted bound is written as
+$$\|K_{t_j}g_j\|
+\le C\left[
+|t_j|^{-1}\delta_j+
+\|Bh_j\|+
+\sup_t\|R_tv_j\|
+\right].$$
+This is too weak for the endpoint. The last term is only  $o(1)$ , and multiplying it by  $\sqrt{m_j}$  need not give zero.The correct bound, using the actual weak-to-strong hypothesis, is
+$$\boxed{
+\|K_{t_j}g_j\|
+\le C\left[
+|t_j|^{-1}\delta_j+
+\eta_j(\beta_j+\rho_j)
+\right].
+}
+\tag{1}$$
+To see this, use the exact cancellation of the  $P$ -component and write
+$$(I-P)K_tg
+=t^{-1}(I-P)Bg+(I-P)R_tg.$$
+Substitute  $g=h-J_tF_th$ . The first term is bounded by
+$$|t|^{-1}\delta_j+
+C|t|^{-1}\|F_th_j\|,$$
+and the second by
+$$\eta_j\rho_j+C\|F_th_j\|.$$
+Inserting the preceding correction estimate gives (1), after absorbing fixed constants and using  $|t|<\tau<1$ .This is the quantitative estimate needed for the critical endpoint.It is a repair using the existing hypotheses, not a new assumption.4. Exact physical product readingsThe proposed  $3q$  count is correct, conditional on the stated physical tensor inclusion.Write
+$$\mathcal S=
+\big(U_D\otimes L^2(N)\big)
+\oplus
+\big(U_D^\perp\otimes U_N\big).$$
+The two summands are orthogonal.For the double-pole weight,
+$$w_H\in E\subset U_D\otimes U_N.$$
+Expanding in an orthonormal basis  $u_1,\ldots,u_q$  of  $U_D$ ,
+$$w_H=\sum_{i=1}^q u_i\otimes v_i.$$
+This requires at most  $q$  real product readings, with
+$$\sum_i\|v_i\|^2=\|w_H\|^2.$$
+For the simple-pole weight, provided
+$$B(X)\subset\mathcal S,
+\qquad E\subset\mathcal S,$$
+the projection onto  $\mathcal S\cap E^\perp$  preserves all required pairings.Its orthogonal decomposition has the form
+$$w_B=
+\sum_{i=1}^q u_i\otimes z_i
++
+\sum_{k=1}^q \widetilde u_k\otimes v'_k,$$
+where the  $\widetilde u_k$  form an orthonormal basis of  $U_D^\perp$ , and  $v'_k\in U_N$ .This takes at most  $2q$  product readings, with aggregate squared amplitude exactly
+$$\|w_B\|^2.$$
+The two summands are orthogonal, so there is no hidden cross-term in this variance calculation.Thus the total is at most
+$$\boxed{3q\,p_L}$$
+readings for  $p_L$  real harmonic coordinates.The noise and bias scalings also check out:
+$$\begin{array}{c|c|c}
+&\text{scaled remainder}&\text{variance}\\ \hline
+H&tR_t&t^4\sigma^2\|w_H\|^2\\
+B&tR_t&t^2\sigma^2\|w_B\|^2
+\end{array}$$
+where the simple-pole scaling uses the exact orthogonality  $w_B\perp E$  to cancel the double-pole contribution.Consequently, the stated aggregate additional squared error
+$$C(M^2+\sigma^2)t^2p_L/\alpha$$
+has the correct order.The remaining physical verification obligation: the inclusion
+$$B(X)\subset
+U_D\otimes L^2(N)+L^2(D)\otimes U_N
+\tag{2}$$
+must follow from the actual simple-residue formula of Theory #421. The cap dimensions alone do not prove it.For the usual one-resonant-factor decomposition of the simple Laurent coefficient, (2) follows: one factor is a full-eigenspace normal trace, while the other is unrestricted. Decomposing the unrestricted factor relative to  $U_D$  gives precisely  $\mathcal S$ .If Theory #421's actual  $B$  has an additional regular-regular component, the claimed  $3q$  count does not follow. That would require a different physical reading argument or an additional hypothesis.5. The testing contradictionAssuming the physical inclusion and corrected bound (1), the remaining argument works.For small detunings,
+$$|t_j|^{-1}\le e^{KL_j}$$
+by the stipulated floor. Therefore
+$$\sqrt{m_j}\,|t_j|^{-1}\delta_j
+\le
+C\eta_j^{-d/(2r)}e^{KL_j}\delta_j
+\longrightarrow0,$$
+because
+$$\frac{\log(1/\delta_j)}{L_j}\longrightarrow\infty.$$
+The other contribution tends to zero by the endpoint calculation.For  $|t_j|\ge\tau$ , the uncorrected alternative  $h_j$  suffices: finite rank of  $H$ , compactness of  $B$ , and uniform weak-to-strong convergence of  $R_t$  give
+$$\sup_{|t|\ge\tau}\|K_th_j\|=o(\eta_j).$$
+The adaptive Gaussian chain rule then gives
+$$\operatorname{KL}(\mathbb P_0,\mathbb P_{Mg_j/2})
+\le C m_j o(\eta_j^2)=o(1).$$
+Pinsker and two-point testing imply a risk lower bound
+$$\mathcal R_{m_j}\ge cM^2\eta_j^2.$$
+Meanwhile,
+$$m_j^{-2r/d}\asymp a^{-2r}\eta_j^2.$$
+Choosing the fixed constant  $a$  sufficiently large contradicts any proposed uniform sharp-rate upper constant.The argument handles predictable randomized product policies because the alternatives are fixed before their private randomness is realized.6. Final distinction: conditional versus unconditional resultThe proposed statement is not an unconditional physical logarithmic upper theorem.Its logical content is:
+$$\begin{aligned}
+&\text{inverse-log stability of }D_1\\
+&\qquad\Longleftrightarrow\\
+&\text{attainability of the sharp physical rate}\\
+&\qquad\text{at some deterministic common detuning}\\
+&\qquad\text{with the stipulated exponential floor}.
+\end{aligned}$$
+It does not establish that  $D_1$  necessarily satisfies inverse-log stability.In particular, injectivity alone does not provide the required quantitative inverse modulus. A compact injective operator can have an arbitrarily poor inverse modulus.Nor does this prove that the full-residue criterion  $(H,B)$  from the opposite-frequency experiment is equivalent to the new criterion. The latter deliberately removes the finite-dimensional  $PB$  row using a frequency-dependent physical correction.The two criteria should remain distinct unless an additional argument identifies their stability moduli.Final assessmentMain necessity mechanism survives Physical inclusion needs explicit source derivationIssueReferee assessmentFinite-dimensional right inverse  $J$ CorrectExact cancellation of  $PK_tg_j$ CorrectPreservation of original truth ballCorrectIndependence from private seedCorrectCompactness and injectivity argumentCorrectCritical endpoint  $r=d/2$ Correct with strengthened displayed boundAdaptive Gaussian testingCorrect $3q$  exact product countCorrect conditional on (2)Unconditional logarithmic upperNot establishedMy verdict: I would accept the central theorem as a conditional mathematical result after two clarifications:Replace the displayed necessity bound by (1), explicitly retaining the factor  $\eta_j$  from  $h_j=\eta_jv_j$ .Derive the simple-residue tensor inclusion (2) directly from the original physical Laurent formula, including its full cap measures and all regular-factor terms.Neither correction requires changing the proposed  $D_1$  criterion or excluding  $r=d/2$ .I would not certify the complete physical theorem solely from the supplied excerpt without the second derivation. In particular, the  $3q$  claim is a structural statement about the actual physical kernel, not merely an abstract Hilbert-space consequence.

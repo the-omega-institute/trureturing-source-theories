@@ -1,0 +1,36 @@
+**Theorem 64.1 (Conditional one-common-frequency characterization).** The homogeneous estimate
+
+$$
+\|h\|_2\le C\|h\|_r
+ \left[\log\left(e+\frac{\|h\|_r}{\|\mathcal D_1h\|}\right)\right]^{-r},
+\qquad h\in J(G),
+\tag{64.5}
+$$
+
+with zero-data right side zero, implies, for every $r>0$, squared physical $L^2$ minimax risk of order $m^{-2r/d}$ on $\mathcal H_r(M)$ using one common deterministic frequency and at most $3q$ deterministic physical product readings per fitted real harmonic. For $r\ge d/2$, (64.5) is equivalent both to existence of such a deterministic family and to existence of a family allowing private-seed randomized common detunings and arbitrary measurable predictable real physical products, with squared risk at most $A m^{-2r/d}$ and
+
+$$
+e^{-K_*m^{1/d}}\le |t_m(S)|<t_0\quad\text{almost surely}
+\tag{64.6}
+$$
+
+for some fixed finite $K_*,A$ uniformly over sample sizes and seeds. The constant $K_*$ is existential. No assertion is made for every prescribed floor constant or every randomized detuning distribution. Necessity, including $r=d/2$, is proved in §65.
+
+*Proof of sufficiency.* Apply the Hilbert-space construction of §§55–58 to $\mathcal D_1J$. At $\alpha=e^{-aL}$, (64.5) gives logarithmic squared bias $O(M^2L^{-2r})$, and the first $p_L\asymp L^d$ harmonic coordinates have real adjoint weights $(w_H,w_B)$ with aggregate squared norm at most $p_L/(4\alpha)$. Project the first weight into $E$. Formula (64.2) places both $B(X)$ and $E$ in the closed orthogonal sum
+
+$$
+\mathcal S=(U_D\otimes L^2(N))\mathbin{\oplus}(U_D^\perp\otimes U_N).
+\tag{64.7}
+$$
+
+Because $E\subset\mathcal S$, the second weight can be projected into $\mathcal S\cap E^\perp$, preserving its pairings with $(I-P)Bh$ and decreasing its norm. Expanding the first weight in an orthonormal basis of $U_D$ requires at most $q$ products. Expanding the two orthogonal summands of the second weight in bases of $U_D$ and $U_N$, respectively, requires at most $2q$ products. Parseval identifies each sum of squared product amplitudes with the squared weight norm. Normalize every nonzero product factor before querying; its known amplitude is used only in postprocessing.
+
+Take fresh readings of all these products at the same $t$. Combine the first weights after multiplication by $t^2/\gamma(\Lambda+t)$, and the second by $t/\gamma(\Lambda+t)$. The first mean is its $H$ pairing with error $O(|t|\|h\|_2\|w_H\|)$ and variance $O(t^4\sigma^2\|w_H\|^2)$. For the complete second weight the double-pole mean cancels exactly because $w_B\perp E$; individual products need not cancel it. Its mean is the desired simple pairing with error $O(|t|\|h\|_2\|w_B\|)$ and variance $O(t^2\sigma^2\|w_B\|^2)$. Cauchy–Schwarz over at most $3q$ amplitudes, with fixed $q$, controls the deterministic error; the raw noises are independent. The total risk is at most
+
+$$
+C\left[M^2L^{-2r}+(M^2+\sigma^2)t^2p_L/\alpha\right].
+\tag{64.8}
+$$
+
+Choose maximal $L$ with $3q p_L\le m$, and $t=e^{-bL}$ with $b>a/2$, within the original isolated interval for all sufficiently large $m$. Then $L\asymp m^{1/d}$ and some finite fixed $K_*$ gives (64.6). Unused readings may be ignored; finitely many small sample sizes can be absorbed into the risk constant. The existing unrestricted physical raw lower bound supplies the matching polynomial order.
+
