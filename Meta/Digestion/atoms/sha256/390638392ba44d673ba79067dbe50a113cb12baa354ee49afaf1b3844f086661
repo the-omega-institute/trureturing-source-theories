@@ -1,0 +1,133 @@
+**Theorem 19.1 (Three-track value and sharp attaining boundary).** For the eighteen original matrices (19.3), let $M_n(a)$ be the maximum of (19.4) over all length-$n$ Alice words starting at a prescribed vertex $a$, with terminal vertex free. Then, for every $a$,
+
+$$
+M_n(a)=nV+O(1),\qquad
+V=\max\left(\alpha S,\frac S3-\frac{1-3\alpha}{6}\right)
+=\begin{cases}
+\alpha S,&0\le S\le\tfrac12,\\
+S/3-\delta/6,&\tfrac12\le S\le3.
+\end{cases}
+\tag{19.8}
+$$
+
+The true uncut rate is $\alpha S$ throughout. There exists an eventually periodic original Alice word attaining $V$ if and only if $S\ge1/2$. In that inclusive case the period
+
+$$
+P=(A:2\to0,\ A:0\to1,\ B:1\to2)
+\tag{19.9}
+$$
+
+attains $V$, after a finite original connector when needed. An actual uncut orbit from the zero row attains $\alpha S$ and uses all three critical tracks. In particular, both periodic-attainment outcomes occur in the strict branch $V>\mu$.
+
+For every closed threshold $\theta\in K$, exact field comparison gives
+
+$$
+V\le\theta\quad\Longleftrightarrow\quad
+\alpha S\le\theta\ \text{ and }\ S/3-\delta/6\le\theta.
+\tag{19.10}
+$$
+
+At the selected mean $\mu=0$, equality $V=\mu$ holds exactly when $S=0$.
+
+**Proof.** Set
+
+$$
+\begin{aligned}
+\beta&=\min(S,1/2),&q&=(S-\beta)/3,
+&\lambda&=\alpha\beta+q=S/3-\beta\delta/3,\\
+c_1&=0,&c_0&=u-q,&c_2&=u+w-2q,\qquad H_i(x)=\beta x+c_i.
+\end{aligned}
+\tag{19.11}
+$$
+
+Since $\delta>0$, $\lambda$ is the maximum in (19.8). For every original physical edge $i\to j$, including its clipped parts, we claim
+
+$$
+\operatorname{gain}\le\lambda+H_i(x)-H_j(y).
+\tag{19.12}
+$$
+
+Using (19.5), its slack is
+
+$$
+D=\lambda-\tau+c_i-c_j-\beta k
+  +\beta(x-p)+\tfrac12|x-p|.
+\tag{19.13}
+$$
+
+The last two terms are at least $(1/2-\beta)|x-p|\ge0$. For a diagonal edge the first four terms are $q$ on $A$, and $q+\beta$ on $B$. They are zero on $A:2\to0$, $A:0\to1$ and $B:1\to2$: use $c_2-c_0=w-q$, $c_0-c_1=u-q$, and $c_1-c_2=v-q-\beta$.
+
+Every remaining entry is $-3$ and has strictly positive slack on its full physical domain. Indeed
+
+$$
+c_0=(2u-v-w+\beta)/3,\qquad
+c_2=(u+w-2v+2\beta)/3
+\tag{19.14}
+$$
+
+lie between $-2/3$ and $1$. Hence $-2/3\le H_i(x)\le3/2$ on $X$. Since the actual gain of such an entry is at most $-3$ and $\lambda\ge0$, its slack is at least $3-13/6=5/6$. This proves (19.12) for all eighteen original edges and all their contacts and clipping sides.
+
+Telescoping from (19.4) yields the uniform all-word bound
+
+$$
+W_n\le n\lambda+H_a(0)-H_{i_n}(x_n)-x_n/2
+      \le n\lambda+O(1).
+\tag{19.15}
+$$
+
+For the uncut rate, instead take $\beta=S$, $q=0$ and $\lambda_u=\alpha S$, and write
+
+$$
+F_i(x)=Sx+d_i,\qquad(d_0,d_1,d_2)=(u,0,u+w).
+\tag{19.16}
+$$
+
+Only on an uncut edge, the slack $\lambda_u+F_i(x)-\tau-F_j(x+k)$ is zero on the three switching positions and on the $A$ self-loops, and is $S$ on the $B$ self-loops. For a $-3$ entry it is $3+d_i-d_j$ on $A$ or $3+S+d_i-d_j$ on $B$, each at least $1$. Thus all literal uncut paths satisfy $G_n\le n\alpha S+O(1)$, even when $S>1/2$; a full physical inequality at slope $S$ is not asserted in that case.
+
+Now start at vertex $2$ with the actual Bob row $(0,0)$. Put $t_n=\{n\alpha\}$ and assign the tracks by
+
+$$
+C_2=[0,\alpha),\qquad C_0=[\alpha,2\alpha),\qquad C_1=[2\alpha,1).
+\tag{19.17}
+$$
+
+From track $2$ use $A:2\to0$, from track $0$ use $A:0\to1$, and from track $1$ use its $A$ self-loop until $t_n\ge s$, when use $B:1\to2$. Each rule sends the stated phase interval to the next correct track; $3\alpha<1$ guarantees the two $A$ steps after each $B$. Every step is literally uncut, the phase is $x_n=t_n$, and the initial states after one and two edges are exactly $(0,\alpha)$ and $(1,2\alpha)$. Thus the half-open track boundaries in (19.17) are resolved by actual edges, rather than a limiting phase convention. Every chosen edge is tight for (19.16), so for every $n\ge0$,
+
+$$
+\begin{aligned}
+G_n&=n\alpha S+u+w-F_{i_n}(t_n),\\
+r^{(n)}&=\left(n\alpha S+u+w-F_{i_n}(t_n)+t_n/2,
+                    n\alpha S+u+w-F_{i_n}(t_n)-t_n/2\right),\\
+W_n&=n\alpha S+u+w-F_{i_n}(t_n)-t_n/2.
+\end{aligned}
+\tag{19.18}
+$$
+
+The correction is bounded. This proves the exact uncut rate and an actual-start lower bound at every length. Irrational rotation equidistribution gives track frequencies $\alpha,\alpha,1-2\alpha$ on tracks $2,0,1$ and carry-$B$ frequency $\alpha$; the exact gain identity itself needs no ergodic theorem.
+
+The original word $P$ in (19.9), also from the actual zero row, has phases
+
+$$
+0\longmapsto\alpha\longmapsto2\alpha\longmapsto0.
+\tag{19.19}
+$$
+
+Only the last edge clips: its projection is from $2\alpha$ up to $s$, with distance $\delta$. The gains are $w,u,v-\delta/2$. Consequently
+
+$$
+W(P)=S-\delta/2,\qquad
+r(P^m)=\bigl(m(S-\delta/2),m(S-\delta/2)\bigr)
+\quad(m\ge0).
+\tag{19.20}
+$$
+
+The prefixes of $P^\infty$ of lengths $3m+r$, $r\in\{0,1,2\}$, differ from $mW(P)$ by one of three fixed finite corrections. Thus they give the all-length lower bound $n(S/3-\delta/6)-O(1)$, not merely a bound along multiples of three. Together with (19.18) and (19.15) this proves (19.8) from vertex $2$.
+
+For any other prescribed start, prepend one original connector to vertex $2$. It leaves a finite Bob row. Min-plus propagation by the same tail is nonexpansive in the sup norm: if $\|r-\widetilde r\|_\infty\le C$, then the two propagated rows and their terminal minima differ by at most $C$ at every tail length. Compare the connector row with $(0,0)$ in (19.18) or (19.20). Its fixed length and bounded comparison cost preserve both the asymptotic rate and the all-length $O(1)$ estimate. This does not reset Bob for free at the connector.
+
+It remains to prove that the attaining boundary is necessary. If $S<1/2$, then $\beta=S<1/2$, and (19.13) is strictly positive at every strict clip, including the favorable switching edges. It is already strictly positive everywhere on a $-3$ entry. Take any nonempty legal closed Alice period of length $p$. Its physical map is a continuous self-map of $[0,1]$, hence has a fixed point. The corresponding period must have a strict clip. Otherwise each step is a translation, including a zero-overshoot closed contact, so its total real displacement is $p\alpha+z$ for an integer $z$, which cannot vanish.
+
+Sum (19.12) around this fixed physical period. The potentials cancel and at least one strict slack remains. Thus its total center gain is strictly less than $p\lambda$. From the centered row at the fixed phase, repeating the period adds exactly this center gain each time, with unchanged phase, so its limiting free-terminal payoff per edge is strictly below $V$. Nonexpansiveness transfers that rate to every finite initial Bob row. A finite prefix has no effect on the rate, and an eventually periodic legal Alice path has a closed tail period. Hence none attains $V$ when $S<1/2$.
+
+For $S\ge1/2$, (19.20) attains $V$. At $S=1/2$ its clipping loss is exactly compensated by the saturated slope $\beta=1/2$ in (19.13); the equality case must therefore be included. Finally, (19.10) and the assertion at $\mu=0$ follow directly from (19.8). $\square$
+

@@ -1,0 +1,20 @@
+**Example 19.3 (Both sides of the transition with unchanged preferred data).** Take $\alpha=1-\sqrt2/2$. If $u=v=w=1/12$, then $S=1/4$ and
+
+$$
+V=1/4-\sqrt2/8>0=\mu,\qquad
+W(P)/3=5/12-\sqrt2/4<V.
+\tag{19.21}
+$$
+
+The actual uncut aperiodic optimizer uses all three tracks, and no eventually periodic optimizer exists. If $u=v=w=1/6$, then $S=1/2$ and $V=1/2-\sqrt2/4$; $P$ already attains this closed transition value. If $u=v=w=1/3$, then $S=1$ and
+
+$$
+\text{uncut rate}=1-\sqrt2/2,\qquad
+V=2/3-\sqrt2/4>1-\sqrt2/2,
+\tag{19.22}
+$$
+
+with $P$ attaining the larger physical value. The preferred identity, the three-label SCCs in its simultaneous lift, all preferred means and all preferred discrepancies are unchanged across these inputs. The two native matrices depend on the chart and their favorable switches form a cycle using all three tracks. The attained high branch distinguishes this family from the constant-matrix Example 18.2, which has no periodic optimizer for any of its parameters.
+
+These rational-reward specializations satisfy the existing finite-row certificate of Theorem 8.1: either native chart is fully supported, and its reward-lattice condition holds with $\lambda_0=H=U(i)=0$ and respective positive reward units $1/12$, $1/6$ and $1/3$. Every $-3$ entry is also an integer multiple of the indicated unit. More generally rational $u,v,w$ admit a common positive rational unit. Thus the nonsofic carry language in these examples coexists with finite admissible normalized weighted rows. No infinite-row assertion for arbitrary $K$-valued rewards is made.
+

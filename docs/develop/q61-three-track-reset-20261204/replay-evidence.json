@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "inputs_sha256": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-critical-equal-mean-20261204/proof.txt": "12f7cad7606cd79193224a02844378d398362871fd2a5a38381e2584fb56d828",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-critical-equal-mean-20261204/replay.py": "7e9784c4ffe55c884f693722c2b60c84c3d6d29f9f37ea298dc906d223ffadfa",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-q61-critical-equal-mean-20261204/replay-result.json": "acaef666da8e3e469c200bcdf607da3c782f529b1e070c7044335ed95ce2607d"
+  },
+  "provided_replay_reexecution": {
+    "method": "runpy.run_path with a non-main run_name; invoked all 18 check_case inputs and compared cases and totals exactly with replay-result.json; no main/writeback execution",
+    "status": "PASS",
+    "exit_code": 0,
+    "elapsed_seconds": 15.092,
+    "cases": 18,
+    "all_case_records_equal": true,
+    "all_totals_equal": true,
+    "totals": {
+      "physical_formula": 1620,
+      "potential": 1620,
+      "uncut_potential": 972,
+      "contact_outputs": 324,
+      "assignments": 216,
+      "alice_words": 13932,
+      "bob_walks": 203472,
+      "closed_periods": 4644,
+      "critical_prefixes": 4608,
+      "product_obstructions": 16,
+      "period_eigenrows": 288
+    }
+  },
+  "independent_supplement": {
+    "method": "direct raw 2x2 min-plus propagation, independently assembled original matrices, exact field arithmetic from reviewed K class; full piecewise potential endpoints and midpoints; actual-zero-row critical prefixes and all 16 Bob walks for each reset period",
+    "status": "PASS",
+    "counts": {
+      "parameter_cases": 15,
+      "raw_matrix_physical_and_potential_checks": 1350,
+      "critical_prefixes": 1920,
+      "reset_periods": 15,
+      "bob_walks_for_reset_periods": 240
+    },
+    "alphas": [
+      [
+        "-1/10",
+        "1/10"
+      ],
+      [
+        "1",
+        "-1/2"
+      ],
+      [
+        "103/300",
+        "-1/100"
+      ]
+    ],
+    "rewards": [
+      [
+        [
+          "0",
+          "1/10"
+        ],
+        [
+          "1/8",
+          "0"
+        ],
+        [
+          "1/16",
+          "0"
+        ]
+      ],
+      [
+        [
+          "0",
+          "1/10"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "1/4",
+          "-1/10"
+        ]
+      ],
+      [
+        [
+          "0",
+          "1/10"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "2499/10000",
+          "-1/10"
+        ]
+      ],
+      [
+        [
+          "0",
+          "1/10"
+        ],
+        [
+          "1/4",
+          "0"
+        ],
+        [
+          "2501/10000",
+          "-1/10"
+        ]
+      ],
+      [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "-1/10"
+        ],
+        [
+          "1/3",
+          "0"
+        ]
+      ]
+    ]
+  },
+  "scope": "Finite replay corroboration. All-length value, all-period nonattainment and nonsoficity are audited analytically in audit.txt. No parent or shared files were written."
+}
