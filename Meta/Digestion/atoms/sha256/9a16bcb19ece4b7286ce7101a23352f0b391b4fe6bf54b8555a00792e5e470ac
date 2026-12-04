@@ -1,0 +1,24 @@
+**定理 2.1 (BKM Hessian on the projected tangents).** Take $F=\sum_i c_iP_i=F^\ast$ with $\phi(F)=0$ and $\psi_F(x)=\langle \xi,x JFJ\xi\rangle$. For real $z$ near zero the normal state $\phi_z=\phi+z\psi_F$ satisfies
+$$
+D_{\rm Araki}(\phi\Vert\phi_z)=\tfrac12 z^2 c^T H c+o(z^2).
+$$
+Thus the centered Gram of these normal state directions is $H-\pi\pi^T$.
+
+*Proof.* The relative modular operator $\Delta_{\phi_z,\phi}$ has closed form $\Delta^{1/2}(I+zF)\Delta^{1/2}$. On the core $x\xi$ its form is $\phi_z(xx^\ast)$ by the definition of the relative Tomita operator and $x^\ast\xi=J\Delta^{1/2}x\xi$. The two form domains agree since $I+zF$ is bounded above and below by positive constants for $|z|\|F\|<1$.
+
+For $t>0$, set $R_t=(\Delta+t)^{-1}$, $U_t=\Delta^{1/2}R_t^{1/2}$, and $L_t=U_t F U_t$. The perturbed resolvent is $R_t^{1/2}(I+zL_t)^{-1}R_t^{1/2}$. Since $\Delta\xi=\xi$, the Araki formula and the logarithm resolvent identity give
+$$
+D_{\rm Araki}(\phi\Vert\phi_z)
+=-z\phi(F)+z^2\int_0^\infty
+  \frac{\langle L_t\xi,(I+zL_t)^{-1}L_t\xi\rangle}{1+t}\,dt .
+$$
+Here $\|L_t\xi\|\le(1+t)^{-1/2}\|F\xi\|$ by contraction of $U_t$. For $|z|\|F\|\le1/2$ the remainder under the integral is bounded by $2\|F\xi\|^2/(1+t)^2$. This verifies the logarithm integral and permits its limit after division by $z^2$.
+
+The second derivative integrates
+$$
+k(\lambda)=2\lambda\int_0^\infty\frac{dt}{(1+t)^2(\lambda+t)}
+=\frac{2\lambda(\lambda-1-\log\lambda)}{(\lambda-1)^2},
+\qquad k(1)=1,
+$$
+against the spectral measure of $F\xi$ for $\Delta$. The relation $JF\xi=\Delta^{1/2}F\xi$ gives $\int g(\lambda)\,d\mu=\int\lambda g(1/\lambda)\,d\mu$ for nonnegative $g$, since $J\Delta J=\Delta^{-1}$. Symmetrizing $k$ yields $\bigl(k(\lambda)+\lambda k(1/\lambda)\bigr)/2=\lambda\log\lambda/(\lambda-1)=\sqrt\lambda f((\log\lambda)/2)$. Its form is $c^T H c$. Since $H\mathbf 1=\pi$ and $\mathbf 1^T H\mathbf 1=1$, replacing an arbitrary direction $c$ by $c-(\pi^Tc)\mathbf 1$ gives the stated centered Gram.
+

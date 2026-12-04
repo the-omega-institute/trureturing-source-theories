@@ -1,0 +1,4 @@
+**命题 4.1 (Intrinsic strict contraction in type III).** Every faithful normal state on a $\sigma$-finite type III algebra admits a binary projective experiment with strict centered contraction and a positive Araki information loss.
+
+*Proof.* If all projections lay in the centralizer, spectral decomposition would put all operators in it and the faithful state would be tracial. Hence some projection $P$ lies outside. In the binary measurement $(P,1-P)$ the intersection of the span with the centralizer is precisely the scalars. Theorems 1.1–1.2 then give the claim.
+

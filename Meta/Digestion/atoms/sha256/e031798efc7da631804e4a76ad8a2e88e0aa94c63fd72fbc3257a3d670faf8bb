@@ -1,0 +1,15 @@
+**定理 3.1 (Measured relative entropy for the actual recovery columns).** Let
+$$
+\delta_j=D_{\rm Araki}(\omega_j\Vert\phi)-D(Ke_j\Vert\pi)
+$$
+and let $\widehat\omega_j$ be the common averaged rotated Petz recovery of $Ke_j$. Then
+$$
+\delta_j\ge D_{\rm meas}(\omega_j\Vert\widehat\omega_j)
+          \ge D(Ke_j\Vert Te_j).
+$$
+For every prior $\nu$ and loss in $[0,1]$, the optimal risk after observing $M_P$ exceeds the optimal quantum risk by at most $\sqrt{\sum_j\nu_j\delta_j/2}$.
+
+*Proof.* Hollands’ published Theorem 2, equations (121)–(122), gives the first inequality for a normal unital two-positive map between $sigma$-finite von Neumann algebras, with both the reference and its pullback faithful. Here the map is the inclusion of $N$, whose masses are all positive. Equation (115) specifies the common averaged rotated Petz map used in Theorem 1.1. Its measured entropy is given by the variational formula (96) and the measurement characterization (101). The entropies against $phi$ are finite since $pi_jomega_jlephi$. [Hollands, Publ. RIMS 59 (2023), Theorem 2](https://doi.org/10.4171/PRIMS/59-4-1)
+
+Choosing $M_P$ in the measured relative entropy gives the second inequality. Choosing a binary support test for the normal functional $\omega_j-\widehat\omega_j$ and applying classical Pinsker gives $\delta_j\ge\|\omega_j-\widehat\omega_j\|_*^2/2$. Composing any quantum rule with the common decoder changes its conditional risk by at most $\|\omega_j-\widehat\omega_j\|_*/2$. The prior average is bounded by Cauchy–Schwarz. In particular zero total loss gives exact decoding, hence the centralizer condition of Theorem 1.2.
+

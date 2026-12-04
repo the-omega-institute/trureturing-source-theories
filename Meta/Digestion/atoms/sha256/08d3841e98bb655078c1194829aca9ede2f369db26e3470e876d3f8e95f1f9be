@@ -1,0 +1,13 @@
+**命题 4.2 (Nonproduct type III example).** In a Powers type III$_\lambda$ factor with $0<\lambda<1$, its faithful infinite product state $\psi$ has a diffuse diagonal subalgebra in the centralizer. Take $h$ there with uniform law on $[0,1]$. On $M_3\overline\otimes R_\lambda$, fix $\epsilon=10^{-8}$ and define
+$$
+\phi(X)=\frac{\psi\bigl(X_{11}+(4+\epsilon h)^{1/2}X_{22}(4+\epsilon h)^{1/2}+16X_{33}\bigr)}
+                   {21+\epsilon/2}.
+$$
+The projectors of the qutrit in §63.3, placed in the eigenbasis of that example and tensored with $I$, give a measured recovery whose normalized factors fail to commute. The actual projected modular spectral measure has a nonzero continuous component.
+
+*Proof.* The state is faithful and normal as a bounded invertible centralizer perturbation of the normalized matrix trace tensor $\psi$. It is nonproduct since the first block forces the second-factor marginal of a product representation to be $\psi$, while the second block would then force $\psi(h^2)=\psi(h)^2$. In $M_3\overline\otimes W^\ast(h)$ the modular action is fiberwise conjugation by imaginary powers of $k(x)=\operatorname{diag}(1,4+\epsilon x,16)$. This subalgebra is invariant, and the kernels in Theorem 1.1 are computed by integrating the square-root and logarithmic divided-difference weights for $k(x)$ with common normalization $21+\epsilon/2$.
+
+At $\epsilon=0$, the $(1,2)$ entry of $GD^{-1}H-HD^{-1}G$ is greater than $112/3444525$ by the formula and logarithm bound in §63.3. Varying the middle weight by at most $\epsilon$ changes $\sqrt{ab}$ by at most $\epsilon$ for each involved pair. The logarithmic weight $ab\int_0^1 ((1-t)a+tb)^{-1}\,dt$ changes by at most $16\epsilon$, since its derivative in the middle coordinate is at most $b^2/\min(a,b)^2\le16$ and its coincident diagonal value equals that coordinate. The sum of absolute products of two rank-one projector entries is at most one by Hilbert–Schmidt Cauchy–Schwarz. Including the common normalizer thus changes each entry of $G$, $H$, and each $\pi_i$ by less than $\epsilon$. Since $\pi_i\ge1/22$, the commutator entry changes by at most $3(88+484)\epsilon=1716\epsilon$. It remains positive at the chosen $\epsilon$.
+
+For at least one projector the $(2,1)$ entry in the $k(x)$ eigenbasis is nonzero. Its vector $P_i\xi$ therefore has a nonzero spectral contribution at the frequency $\log(4+\epsilon x)$ for $\log\Delta$. The contribution is the pushforward of a positive density times the uniform law by a strictly monotone function, so it is nonatomic.
+
