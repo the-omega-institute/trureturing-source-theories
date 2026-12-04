@@ -1762,3 +1762,261 @@ The publishing agent ran the corrected rational replay; its [output](../petz-dir
 The direct global estimate $\|G-Y\|_1\le2\sqrt{-\log Z}$ remains open. So do the global physical coefficient-six question, sharp ordinary Petz constants, and the previously outstanding unrestricted retained-qubit and noncommuting-marginal questions. No unrelated outstanding item is retired by this append. No new proposition from the separate pending dual/entropy study is included. The direct trace counterexample, the quadratic local bound and the failure of a sufficient fidelity route are distinct conclusions.
 
 ## 追加锚（本行以下为增补区）
+
+## 314. Direct trace comparison and the exact physical objects
+
+This append develops the independently reviewed direct-Petz study after [Theory #413](https://github.com/the-omega-institute/trureturing-source-theories/pull/413). Its antecedents are Continuation I Theorem 42.1 and this volume §§301–306, read at `361600c5b803a42c295d7fc2e900b04fee6388ed`. The distinct commuting-qutrit obstruction in §§307–313 remains unchanged. Logarithms are natural, trace norm is unhalved, and tensor order is environment $E$ then retained system $R$. Write $k=\dim E$, $d=\dim R$, $V(L)=I_E\otimes L$, and $V^*=\operatorname{Tr}_E$.
+
+For faithful densities $\sigma,P$, always use the actual $Q=V^*\sigma$ and the genuine ordinary Petz return
+
+$$
+Y=\sqrt\sigma\,V(Q^{-1/2}PQ^{-1/2})\sqrt\sigma.
+$$
+
+Every source in the physical fiber satisfies $V^*\rho=P$; for example $\rho=(I_E/k)\otimes P$. In the scalar-reference case $Q=I/d$, put
+
+$$
+B_{\rm ph}=V(\log(dP)),\quad \Omega=e^{\log\sigma+B_{\rm ph}},\quad
+Z=\operatorname{Tr}\Omega,\quad G=\Omega/Z,\quad b=-\log Z.
+$$
+
+Then $0<Z\le1$, $\operatorname{Tr}Y=1$, and the true loss is
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(\rho\Vert G)+b.
+$$
+
+This identity uses the true marginal. Neither $G$ nor $Y$ is generally in the fiber. Theorem 42.1 covers all scalar-reference retained qubits and the scalar-reference qutrit targets with at most two eigenvalues. It does not cover general noncommuting $P,Q$: then $e^{\log P-\log Q}$ generally differs from $Q^{-1/2}PQ^{-1/2}$.
+
+## 315. The stronger direct-trace behavior of the scalar witness
+
+**Theorem 315.1 (Certified direct trace bound for the exact #413 data).** Use precisely $A,B,W=e^A,\epsilon=10^{-60}$ and the physical two-flag state of (301.1), (305.1). Thus $B=\operatorname{diag}(16,-16,4)$, $T=\operatorname{Tr}e^B$, $P=e^B/T$, and $\sigma=[\epsilon W\oplus(I-\epsilon W)]/3$. For these same normalized $G$ and ordinary $Y$,
+
+$$
+1-Z\ge\epsilon/2,\qquad \|G-Y\|_1\le2\cdot10^{18}\epsilon,\qquad
+\frac{\|G-Y\|_1^2}{4(1-Z)}\le2\cdot10^{-24}<1.
+$$
+
+Proof. The [exact rational replay](../petz-direct-gibbs-trace-20261205/certify.py) uses $E_{160}(M)=\sum_{j=0}^{160}M^j/j!$ and certifies
+
+$$
+t:=\operatorname{Tr}e^Ae^B>8000000,\quad z:=\operatorname{Tr}e^{A+B}<32000,\quad T<9000000.
+$$
+
+The row norms of $A,B,A+B$ are at most $16,16,27$. The common exponential remainder is $r=2\,27^{161}/161!<10^{-50}$, since $27/162<1/2$. The exact polynomial trace bounds have unit margins: $\operatorname{Tr}(E_{160}(A)E_{160}(B))>8000001$, $\operatorname{Tr}E_{160}(A+B)<31999$, $\operatorname{Tr}E_{160}(B)<8999999$. Each exact or polynomial $A,B$ exponential has row norm below $3^{16}<10^8$, so product-trace error is at most $6\cdot10^8r<1$ and single-trace error at most $3r<1$. Hence $(t-z)/T>7/9$.
+
+Set $h=\|\epsilon W\|\le10^8\epsilon=10^{-52}$, $M=I-\epsilon W$, $L=\log M$. Spectral calculus gives $\|L\|\le2h$, $\|L+\epsilon W\|\le h^2$, $\|\sqrt M-I\|\le h$, $\|\sqrt M\|\le1$. Twice-differentiated Duhamel, as in (304.6), bounds
+
+$$
+|\operatorname{Tr}e^{B+L}-T+\epsilon t|\le10^{11}h^2\le10^{27}\epsilon^2.
+$$
+
+The exact blocks are $\Omega=[\epsilon e^{A+B}\oplus e^{B+L}]/T$ and $Y=[\epsilon\sqrt W e^B\sqrt W\oplus\sqrt M e^B\sqrt M]/T$. Since $T>1$,
+$1-Z\ge(7/9)\epsilon-10^{27}\epsilon^2\ge\epsilon/2$.
+For $Y_0=0\oplus e^B/T$, Duhamel and $e^{17}<10^9$ give
+$\|\Omega-Y_0\|_1\le32000\epsilon+6\cdot10^{17}\epsilon\le7\cdot10^{17}\epsilon$.
+Also $\|G-\Omega\|_1=1-Z\le\|\Omega-Y_0\|_1$.
+The rare $Y$ block has trace at most $10^8\epsilon$; expanding its main block gives displacement at most $6\cdot10^{16}\epsilon$. Thus $\|Y-Y_0\|_1\le7\cdot10^{16}\epsilon$, and the displayed trace bound follows. Squaring and dividing gives $2\cdot10^{36}\epsilon=2\cdot10^{-24}$. This is a coarse outward certificate, independent of floating-point entropy or singular-value evaluation. $\square$
+
+**Proposition 315.2 (Every fixed dilute witness has vanishing direct-trace ratio).** Fix $W>0$ and Hermitian $B$ of size $d$, set $T=\operatorname{Tr}e^B$, $P=e^B/T$, $\sigma_\epsilon=[\epsilon W\oplus(I-\epsilon W)]/d$. If $[W,B]\ne0$, then for fixed constants $\kappa>0,L_0\ge0$,
+
+$$
+1-Z_\epsilon=\kappa\epsilon+O(\epsilon^2),\quad
+\|G_\epsilon-Y_\epsilon\|_1=L_0\epsilon+O(\epsilon^2),\quad
+\frac{\|G_\epsilon-Y_\epsilon\|_1^2}{4(1-Z_\epsilon)}\longrightarrow0.
+$$
+
+Proof. Write $O=e^{\log W+B}$, $U=\sqrt W e^B\sqrt W$, $z=\operatorname{Tr}O$, $t=\operatorname{Tr}U$. The exact blocks have the same form as above. Their main blocks expand as $e^B-\epsilon D\exp_B[W]+O(\epsilon^2)$ and $e^B-\epsilon\{W,e^B\}/2+O(\epsilon^2)$. Cyclicity gives $\operatorname{Tr}D\exp_B[W]=t$, so $\kappa=(t-z)/T>0$ by strict Golden–Thompson. The derivative of $G-Y$ has blocks $(O-U)/T$ and $[-D\exp_B[W]+\{W,e^B\}/2+\kappa e^B]/T$; take $L_0$ to be their trace-norm sum and use Lipschitz continuity of that norm. If $[W,B]=0$, $G=Y$ and $Z=1$ identically. No moving-$W,B$ assertion is made. $\square$
+
+Thus the #413 overlap obstruction and this strict direct-trace upper coexist on exactly the same data; they are different comparisons.
+
+## 316. Both entropy-deficit routes fail for faithful scalar-reference qubits
+
+**Theorem 316.1 (Two flags and an explicit rational parameter).** For $j=\pm1$ let
+
+$$
+S_j=\begin{pmatrix}1/4&j3/20\\j3/20&1/4\end{pmatrix},\quad
+\sigma=S_+\oplus S_-,\quad P_t=\operatorname{diag}(1-t,t),\quad 0<t<1/2.
+$$
+
+The reference is faithful with actual $Q=I/2$, and $\rho_t=(P_t/2)\oplus(P_t/2)$ is a faithful source with actual marginal $P_t$. Nevertheless, as $t\downarrow0$,
+
+$$
+Z_t\to4/5,\qquad D(G_t\Vert Y_t)\to\infty,\qquad D(Y_t\Vert G_t)\to\infty.
+$$
+
+At the exact $t=2^{-100}$, $0<b_t<\log2$ while $D(G_t\Vert Y_t)\ge4\log2$ and $D(Y_t\Vert G_t)\ge7\log2$. Thus neither entropy is bounded by any universal finite multiple of $b$, even though this entire qubit family satisfies $\|G-Y\|_1^2\le4(1-Z)$ by Theorem 42.1.
+
+Proof. The block eigenvalues are $2/5,1/10$ and $S_++S_-=I/2$. With Pauli matrices $X,Z_p$, set $h=\log2$, $z=\tfrac12\log((1-t)/t)$, $r=\sqrt{z^2+h^2}$, $\alpha=-\log5+\log2+\tfrac12\log(t(1-t))$. Direct spectral calculus gives
+
+$$
+\log S_j=-\log5\,I+jhX,\quad \sqrt{S_j}=(3I+jX)/(2\sqrt{10}),
+$$
+
+$$
+(G_t)_j=\tfrac14[I+\tanh(r)(jhX+zZ_p)/r],\quad
+(Y_t)_j=\tfrac1{20}\begin{pmatrix}9-8t&j3\\j3&1+8t\end{pmatrix},\quad
+Z_t=4e^\alpha\cosh r.
+$$
+
+Since $r-z\to0$ and $\alpha+z=\log((2/5)(1-t))$, the limits are $G_j\to|0\rangle\langle0|/2$ and $Y_j\to\left(\begin{smallmatrix}9&j3\\j3&1\end{smallmatrix}\right)/20$. On each flag project onto $(-1,j3)/\sqrt{10}$, the kernel of limiting $Y_j$. The total binary probabilities are
+
+$$
+q_t=16t/25\le t,\qquad
+p_t=\tfrac12[1-\tanh(r)(3h+4z)/(5r)]\ge1/20\quad(z\ge6h).
+$$
+
+Binary data processing and binary entropy at most $\log2$ imply
+$D(G_t\Vert Y_t)\ge(1/20)\log(1/t)-\log2$.
+For the reverse direction use the exact $\log G=\log\sigma+B_{\rm ph}-\log Z$. The retained low-level probability of $Y$ is $(1+8t)/10\ge1/10$, whence $-\operatorname{Tr}YB_{\rm ph}\ge-\log2+(1/10)\log(1/t)$. Also $\operatorname{Tr}Y\log Y\ge-\log4$, $-\operatorname{Tr}Y\log\sigma\ge\log(5/2)$ and $Z\ge(4/5)(1-t)\ge2/5$. Therefore
+
+$$
+D(Y_t\Vert G_t)\ge(1/10)\log(1/t)-3\log2.
+$$
+
+These bounds prove both divergences. At $t=2^{-100}$, $z\ge(99/2)h>6h$, giving the claimed $4\log2,7\log2$ lower bounds. The explicit $Z$ lower bound is greater than $1/2$, while strict Golden–Thompson gives $Z<1$. The rational replay checks the exact parameter inequalities; no numerical entropy evaluation is needed. Finally the limiting difference blocks are $\left(\begin{smallmatrix}1&-j3\\-j3&-1\end{smallmatrix}\right)/20$, so $\|G-Y\|_1^2\to2/5$ and its ratio to $4(1-Z)$ tends to $1/2$. $\square$
+
+**Corollary 316.2 (Three distinct faithful qutrit likelihoods).** On each flag set $S_j^{(3)}=(2S_j/3)\oplus(1/6)$ and $P_t^{(3)}=\operatorname{diag}(2(1-t)/3,2t/3,1/3)$. The exact reference marginal is $I_3/3$; a product source realizes this faithful target. Both entropy ratios to $-\log Z_3$ are unbounded, and both coefficient-two routes fail already at $t=2^{-100}$.
+
+Proof. Group both flags by retained invariant subspace and let $T_3$ be the normalized third-coordinate state. The correct weights, explicitly clarifying the third-block wording in the study, are
+
+$$
+Z_3=(2/3)Z_2+1/3\to13/15,\quad
+Y_3=(2/3)Y_2\oplus(1/3)T_3,\quad
+G_3=\beta G_2\oplus(1-\beta)T_3,\quad
+\beta=2Z_2/(2Z_2+1)\to8/13.
+$$
+
+Entropy splits into a nonnegative binary term plus $\beta D(G_2\Vert Y_2)$ or $(2/3)D(Y_2\Vert G_2)$. At the explicit parameter $\beta>1/2$, $Z_3>2/3$, so both exceed $2\log(3/2)>2b_3$. The target has three distinct eigenvalues. This still is not a trace-distance obstruction: block fidelity and the qubit theorem give $F(G_3,Y_3)=[(2/3)\sqrt{Z_2}F(G_2,Y_2)+1/3]/\sqrt{Z_3}\ge\sqrt{Z_3}$. $\square$
+
+## 317. Sharp tracial-target comparator tangent and its physical upper
+
+**Theorem 317.1 (Exact attained comparator coefficient).** Fix any faithful $\sigma$ in finite dimension with actual $Q=I/d$, and any fixed Hermitian $H$. Set $P_t=e^{tH}/\operatorname{Tr}e^{tH}$ and use the physical objects of §314. For noncommuting $[\sigma,V(H)]\ne0$, the tangent limit exists and
+
+$$
+\lim_{t\to0}\frac{\|G_t-Y_t\|_1^2}{1-Z_t}\le L_*:=\max_{x>0}
+\frac{2(\sinh(x)/x-1)^2}{\cosh(x)(\cosh(x)-\sinh(x)/x)}<\frac13.
+$$
+
+The dimension-independent constant $L_*$ is exact and attained as a tangent limit by a fixed faithful two-flag retained qubit reference.
+
+Proof. Center $H$ so $\operatorname{Tr}H=0$, write $K=V(H)$, and diagonalize $\sigma$ with eigenvalues $s_i>0$. Put $A_{ij}=(s_i+s_j)/2$, $g_{ij}=\sqrt{s_is_j}$ and $L_{ij}=(s_i-s_j)/(\log s_i-\log s_j)$, continued to $s_i$ at equality. Duhamel differentiation and the actual marginal identity give
+
+$$
+E=(G-Y)'_0,\quad E_{ij}=(L_{ij}-g_{ij})K_{ij},\qquad
+1-Z_t=t^2q+O(t^3),\quad q=\sum_{i<j}(A_{ij}-L_{ij})|K_{ij}|^2.
+$$
+
+Indeed $\operatorname{Tr}\sigma K=0$ and $\operatorname{Tr}\sigma K^2=\operatorname{Tr}H^2/d$ cancel the target normalizer terms. Equal eigenvalues contribute zero; $q>0$ exactly in the noncommuting case. For $\mathcal A_\sigma(T)=(\sigma T+T\sigma)/2$, weighted Cauchy–Schwarz against $S=\operatorname{sign}E$ gives
+
+$$
+\|E\|_1^2\le\operatorname{Tr}E\mathcal A_\sigma^{-1}(E)
+=\sum_{i<j}\frac{2(L_{ij}-g_{ij})^2}{A_{ij}}|K_{ij}|^2,
+$$
+
+because $\operatorname{Tr}\sigma S^2\le1$. This includes all environment coherences. For an unequal pair write $s_i=ge^x,s_j=ge^{-x}$, up to interchange. Then $A=g\cosh x$, $L=g\sinh(x)/x$, and $2(L-g)^2/[A(A-L)]$ is exactly the function $f(x)$ displayed above. Summandwise comparison proves $\|E\|_1^2\le L_*q$.
+The even power series give $g<L\le(A+2g)/3<A$, hence $f(x)\le(A-g)/(3A)<1/3$. Moreover $f(x)=x^2/6+O(x^4)$ at zero and $f(x)\sim2/x^2$ at infinity. Its positivity and continuity therefore force a maximum at a finite positive point, proving the strict maximum bound.
+
+For each fixed finite $x>0$, use
+
+$$
+S_+=\frac{\operatorname{diag}(e^x,e^{-x})}{4\cosh x},\quad
+S_-=\frac{\operatorname{diag}(e^{-x},e^x)}{4\cosh x},\quad
+\sigma=S_+\oplus S_-,\quad H=X.
+$$
+
+This reference is faithful with actual $Q=I/2$. The exact target $P_t=(I+\tanh(t)X)/2$ is realized by $(P_t/2)\oplus(P_t/2)$. Both contributing spectral pairs have $A=1/4$, $g=1/(4\cosh x)$, $L=\tanh(x)/(4x)$, giving $\|E\|_1=4(L-g)$, $q=2(A-L)$ and $\|E\|_1^2/q=f(x)$. Choose a finite maximizer of $f$ and keep that faithful reference fixed while $t\to0$. For an additional exact check, with $r=\sqrt{x^2+t^2}$ the blocks are
+
+$$
+Z_t=\frac{\cosh r}{\cosh x\cosh t},\quad
+(G_t)_j=\tfrac14[I+(\tanh r/r)(jxZ_p+tX)],\quad
+(Y_t)_j=\tfrac14[I+j\tanh(x)Z_p+\operatorname{sech}(x)\tanh(t)X].
+$$
+
+Thus the attained limit concerns the comparator: $V^*G_t=[I+(t\tanh(r)/r)X]/2\ne P_t$ for $x>0,t\ne0$. If $[\sigma,K]=0$, $G_t=Y_t$, $Z_t=1$ exactly and no $0/0$ ratio is asserted. $\square$
+
+**Corollary 317.2 (Upper over the entire true source fiber).** For every fixed faithful reference and fixed direction in Theorem 317.1,
+
+$$
+\sup_{\substack{V^*\rho=P_t\\\Delta>0}}
+\frac{\|\rho-Y_t\|_1^2}{\Delta}\le2+L_*+o(1)\qquad(t\to0).
+$$
+
+The error depends only on the fixed $\sigma,H,t$, uniformly over all sources in the fiber, including singular sources. This is an upper bound; comparator sharpness does not establish sharpness of this physical score coefficient.
+
+Proof. In the noncommuting case $q>0$, so Theorem 317.1 gives $\|G_t-Y_t\|_1^2\le(L_*+o(1))(1-Z_t)\le(L_*+o(1))b_t$. For every actual source put $a=D(\rho\Vert G_t)$; Pinsker and the triangle inequality give $\|\rho-Y_t\|_1\le\sqrt{2a}+\sqrt{(L_*+o(1))b_t}$. Scalar Cauchy–Schwarz bounds its square by $(2+L_*+o(1))(a+b_t)$. In the commuting case $G_t=Y_t$, $b_t=0$, and Pinsker gives coefficient two exactly. All constants are independent of $\rho$. No remainder uniform over varying references, dimensions, or directions is claimed. $\square$
+
+## 318. Exact fixed-marginal score dual and a genuine feasibility certificate
+
+**Theorem 318.1 (Physical-fiber equivalence without commuting outputs).** Fix faithful $\sigma,P$, their actual $Q=V^*\sigma$, and the ordinary $Y$ from §314, without assuming $[P,Q]=0$. For Hermitian contraction $H$ and real $u$ put
+
+$$
+M(u,H)=\inf_{L=L^*}\{\log\operatorname{Tr}e^{\log\sigma+uH+V(L)}-\operatorname{Tr}PL\}
+-u\operatorname{Tr}HY+D(P\Vert Q).
+$$
+
+For $c>0$, $\|\rho-Y\|_1^2\le c\Delta$ for every $V^*\rho=P$ if and only if $M(u,H)\le cu^2/4$ for every real $u$ and Hermitian contraction $H$. Equivalently it suffices to test $u\ge0$ and $H=2\Pi-I$ for all orthogonal joint projectors $\Pi$.
+
+Proof. Gauge-fix $\operatorname{Tr}L=0$. With $A=\log\sigma+uH$, the inner objective is bounded below by $\lambda_{\max}(L)-\operatorname{Tr}PL-\|A\|$. For $p_{\min}=\lambda_{\min}(P)>0$ the first two terms are at least $p_{\min}d\lambda_{\max}(L)$, which grows linearly in $\|L\|$ on this traceless space for $d>1$. Thus a minimizer exists ($d=1$ has no nontrivial field). The log-partition Hessian is strictly positive on nonscalar lifted fields at a faithful Gibbs state, so the minimizer is unique modulo scalars. Stationarity gives the exactly feasible state
+
+$$
+\tau_u=\frac{e^{\log\sigma+uH+V(L(u))}}{\operatorname{Tr}e^{\log\sigma+uH+V(L(u))}},\qquad V^*\tau_u=P.
+$$
+
+For any feasible $\rho$, trace expansion shows that the trial inner objective minus $u\operatorname{Tr}H\rho-D(\rho\Vert\sigma)$ equals $D(\rho\Vert\rho_L)\ge0$. At the minimizing feasible Gibbs state it vanishes. Consequently
+
+$$
+M(u,H)=\sup_{V^*\rho=P}\{u\operatorname{Tr}H(\rho-Y)-\Delta\}.
+$$
+
+Trace-norm duality and $x^2/c=\sup_{u\in\mathbb R}(ux-cu^2/4)$ give the stated equivalence by exchanging suprema. Symmetry allows $u\ge0$. For fixed $u$, $M$ is continuous convex in $H$, so its maximum over Hermitian contractions occurs at an extreme Hermitian unitary $2\Pi-I$. These projectors form a continuum, not a finite preferred-basis list. Singular sources are included by continuity against faithful $\sigma$. $\square$
+
+**Proposition 318.2 (Explicit residual correction and rigorous two-sided bracket).** For any finite trial $L$, let $\rho_L$ be its normalized Gibbs state, $q_L=V^*\rho_L$, $\delta=P-q_L$ and
+
+$$
+\widehat\rho_L=\rho_L+(I_E/k)\otimes\delta.
+$$
+
+If $\|\delta\|_{\rm op}/k<\lambda_{\min}(\rho_L)$, this is an actual faithful density with exact marginal $P$. If $M_L$ is the trial expression defining $M$, then
+
+$$
+M_L-\eta\le M(u,H)\le M_L,\qquad
+\eta=\log\left(1+\frac{\|\delta\|_{\rm HS}^2}{k\lambda_{\min}(\rho_L)}\right).
+$$
+
+Proof. The correction has zero trace and exactly the missing marginal; Weyl's inequality proves strict positivity. The trial-dual minus this feasible primal objective is $D(\widehat\rho_L\Vert\rho_L)$. For faithful $\rho$ and any state $\tau$, Jensen with weights $\tau_i|\langle i_\tau,j_\rho\rangle|^2$ and variable $\tau_i/\rho_j$ gives $D(\tau\Vert\rho)\le\log\operatorname{Tr}\tau^2\rho^{-1}$. With $E=\tau-\rho$ traceless the last trace is $1+\operatorname{Tr}E^2\rho^{-1}\le1+\|E\|_{\rm HS}^2/\lambda_{\min}(\rho)$; here $\|E\|_{\rm HS}^2=\|\delta\|_{\rm HS}^2/k$. Weak duality proves both bounds. Thus an outward-certified $M_L-\eta>cu^2/4$ supplies the explicit true-marginal counterexample $\widehat\rho_L$, while $M_L\le cu^2/4$ certifies only that particular $u,H$. This theorem is a feasibility certificate recipe, not a reported numerical strict violation; an optimizer residual is never treated as zero. $\square$
+
+## 319. Conditional BKM curvature and the compact exact test
+
+**Theorem 319.1 (The retained-field Schur complement).** In Theorem 318.1, define the real symmetric centered Gibbs covariance
+
+$$
+\mathcal C_\tau(X,W)=\operatorname{Re}\int_0^1\operatorname{Tr}\tau^a(X-\operatorname{Tr}(\tau X)I)\tau^{1-a}(W-\operatorname{Tr}(\tau W)I)\,da.
+$$
+
+The minimizing traceless field $L(u)$ and its feasible state $\tau_u$ are real analytic at every finite real $u$, and
+
+$$
+M'(u,H)=\operatorname{Tr}H(\tau_u-Y),\qquad
+M''(u,H)=\min_{K=K^*}\mathcal C_{\tau_u}(H+V(K),H+V(K)).
+$$
+
+If $\delta(H)=\inf_{K=K^*}\|H+V(K)\|_{\rm op}$, then $0\le M''\le\delta(H)^2\le1$ for contractions. Put $\ell=\min_{V^*\rho=P}D(\rho\Vert\sigma)-D(P\Vert Q)\ge0$ and $m=\operatorname{Tr}H(\tau_0-Y)$. For $u\ge0$,
+
+$$
+M(u,H)-cu^2/4\le-\ell+um-(c-2\delta(H)^2)u^2/4.
+$$
+
+Proof. Duhamel identifies $\mathcal C$ as the finite log-partition Hessian, positive definite modulo scalars. Its retained restriction is invertible on traceless fields. The analytic implicit function theorem applied to $V^*\tau_u=P$, patched by uniqueness, gives the analyticity at finite $u$. Differentiation of this constraint gives $\mathcal C_{\tau_u}(H+V(L'),V(K))=0$ for every $K$. The envelope derivative then yields $M''=\mathcal C(H,H+V(L'))=\mathcal C(H+V(L'),H+V(L'))$, the stated orthogonal residual or Schur complement. In an eigenbasis logarithmic mean at most arithmetic mean gives $\mathcal C_\tau(X,X)\le\operatorname{Var}_\tau(X)\le\|X\|_{\rm op}^2$. Minimize over retained fields (including scalars) to obtain the curvature bound. Integrate twice from $M(0,H)=-\ell$, $M'(0,H)=m$. $\square$
+
+For $c>2$, a sufficient fixed-fiber certificate is $m_+^2\le(c-2\delta(H)^2)\ell$ for every extreme $H=2\Pi-I$. It is not equivalent to the exact dual test. The simpler sufficient condition $\|\tau_0-Y\|_1^2\le(c-2)\ell$ also follows from exact constrained Gibbs Pythagoras, $\Delta=D(\rho\Vert\tau_0)+\ell$, Pinsker and scalar Cauchy–Schwarz. At $c=6$ this simpler coefficient-four shortcut is already false for unrestricted retained qubits: [Continuation I, Theorem 77.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/361600c5b803a42c295d7fc2e900b04fee6388ed/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#77-exact-fixed-vector-coefficient-in-the-retained-hierarchy) already gives matched-state ratios approaching six; the [study, §5c](../petz-direct-gibbs-trace-20261205/proof.txt) recalls the simpler hierarchical value $26/5>4$. This fact does not refute the conditional-curvature criterion or a scalar-reference qutrit comparator bound.
+
+Data processing and $\|\rho-Y\|_1\le2$ give $M(u,H)\le2u$ for $u\ge0$. Hence $M\le cu^2/4$ automatically for $u\ge8/c$. The exact test therefore reduces, at each fixed faithful $\sigma,P$, to $0\le u\le8/c$ (to $[0,4/3]$ at $c=6$), the compact union of projector Grassmannians, and an inner convex minimization in $d^2-1$ real coordinates. It does not compactify all faithful references away from singular boundaries, nor replace the required global inequality by finite sampling.
+
+## 320. Provenance and the remaining global boundary
+
+The [study](../petz-direct-gibbs-trace-20261205/proof.txt), [unchanged rational replay](../petz-direct-gibbs-trace-20261205/certify.py), [independent mathematical audit](../petz-direct-gibbs-trace-20261205/independent-audit.txt), [sharp tangent derivation](../petz-direct-gibbs-trace-20261205/sharp-tracial-target-tangent.txt), [independent sharpness audit](../petz-direct-gibbs-trace-20261205/sharp-review-audit.txt), [true-fiber transfer](../petz-direct-gibbs-trace-20261205/sharp-tangent-physical-transfer.txt), and [conditional-curvature derivation](../petz-direct-gibbs-trace-20261205/conditional-dual-curvature.txt) preserve their separate attribution. Replay is `python3 certify.py` with standard Python exact `Fraction` arithmetic. The publishing agent reran the unchanged certificate; its [output](../petz-direct-gibbs-trace-20261205/certificate-output.txt) is included. The first audit approves the substantive lemmas with the third-subspace weighting clarification made explicitly in Corollary 316.2; the separate sharpness audit approves the exact maximum and fixed faithful attainment. These are repo-derived analytic results and exact rational checks, with no claim of external priority, Lean verification, frozen coverage, or certified numerical score violation. Exploratory solver scripts are not proof evidence and are not included.
+
+The [Requests registration](https://github.com/the-omega-institute/trureturing-requests/issues/1363#issuecomment-7417703714) concerns this direct study. Fixed dilution and fixed-reference tracial tangents exclude those particular counterexample mechanisms, while the entropy obstruction rules out both universal entropy-deficit shortcuts. The sharp comparator coefficient and the entire-fiber local upper are different conclusions. The global direct log-deficit estimate, the scalar-reference three-level direct comparison, and the unrestricted global ordinary Petz constants $C(2),C(3)$ remain open. In particular a comparator failure need not violate the physical score; the exact dual retains the true marginal, negative baseline and genuinely ordinary return even for noncommuting $P,Q$.
+
+## 追加锚（本行以下为增补区）

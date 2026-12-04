@@ -1,0 +1,28 @@
+**Theorem 315.1 (Certified direct trace bound for the exact #413 data).** Use precisely $A,B,W=e^A,\epsilon=10^{-60}$ and the physical two-flag state of (301.1), (305.1). Thus $B=\operatorname{diag}(16,-16,4)$, $T=\operatorname{Tr}e^B$, $P=e^B/T$, and $\sigma=[\epsilon W\oplus(I-\epsilon W)]/3$. For these same normalized $G$ and ordinary $Y$,
+
+$$
+1-Z\ge\epsilon/2,\qquad \|G-Y\|_1\le2\cdot10^{18}\epsilon,\qquad
+\frac{\|G-Y\|_1^2}{4(1-Z)}\le2\cdot10^{-24}<1.
+$$
+
+Proof. The [exact rational replay](../petz-direct-gibbs-trace-20261205/certify.py) uses $E_{160}(M)=\sum_{j=0}^{160}M^j/j!$ and certifies
+
+$$
+t:=\operatorname{Tr}e^Ae^B>8000000,\quad z:=\operatorname{Tr}e^{A+B}<32000,\quad T<9000000.
+$$
+
+The row norms of $A,B,A+B$ are at most $16,16,27$. The common exponential remainder is $r=2\,27^{161}/161!<10^{-50}$, since $27/162<1/2$. The exact polynomial trace bounds have unit margins: $\operatorname{Tr}(E_{160}(A)E_{160}(B))>8000001$, $\operatorname{Tr}E_{160}(A+B)<31999$, $\operatorname{Tr}E_{160}(B)<8999999$. Each exact or polynomial $A,B$ exponential has row norm below $3^{16}<10^8$, so product-trace error is at most $6\cdot10^8r<1$ and single-trace error at most $3r<1$. Hence $(t-z)/T>7/9$.
+
+Set $h=\|\epsilon W\|\le10^8\epsilon=10^{-52}$, $M=I-\epsilon W$, $L=\log M$. Spectral calculus gives $\|L\|\le2h$, $\|L+\epsilon W\|\le h^2$, $\|\sqrt M-I\|\le h$, $\|\sqrt M\|\le1$. Twice-differentiated Duhamel, as in (304.6), bounds
+
+$$
+|\operatorname{Tr}e^{B+L}-T+\epsilon t|\le10^{11}h^2\le10^{27}\epsilon^2.
+$$
+
+The exact blocks are $\Omega=[\epsilon e^{A+B}\oplus e^{B+L}]/T$ and $Y=[\epsilon\sqrt W e^B\sqrt W\oplus\sqrt M e^B\sqrt M]/T$. Since $T>1$,
+$1-Z\ge(7/9)\epsilon-10^{27}\epsilon^2\ge\epsilon/2$.
+For $Y_0=0\oplus e^B/T$, Duhamel and $e^{17}<10^9$ give
+$\|\Omega-Y_0\|_1\le32000\epsilon+6\cdot10^{17}\epsilon\le7\cdot10^{17}\epsilon$.
+Also $\|G-\Omega\|_1=1-Z\le\|\Omega-Y_0\|_1$.
+The rare $Y$ block has trace at most $10^8\epsilon$; expanding its main block gives displacement at most $6\cdot10^{16}\epsilon$. Thus $\|Y-Y_0\|_1\le7\cdot10^{16}\epsilon$, and the displayed trace bound follows. Squaring and dividing gives $2\cdot10^{36}\epsilon=2\cdot10^{-24}$. This is a coarse outward certificate, independent of floating-point entropy or singular-value evaluation. $\square$
+

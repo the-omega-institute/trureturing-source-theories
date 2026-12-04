@@ -1,0 +1,12 @@
+**Proposition 315.2 (Every fixed dilute witness has vanishing direct-trace ratio).** Fix $W>0$ and Hermitian $B$ of size $d$, set $T=\operatorname{Tr}e^B$, $P=e^B/T$, $\sigma_\epsilon=[\epsilon W\oplus(I-\epsilon W)]/d$. If $[W,B]\ne0$, then for fixed constants $\kappa>0,L_0\ge0$,
+
+$$
+1-Z_\epsilon=\kappa\epsilon+O(\epsilon^2),\quad
+\|G_\epsilon-Y_\epsilon\|_1=L_0\epsilon+O(\epsilon^2),\quad
+\frac{\|G_\epsilon-Y_\epsilon\|_1^2}{4(1-Z_\epsilon)}\longrightarrow0.
+$$
+
+Proof. Write $O=e^{\log W+B}$, $U=\sqrt W e^B\sqrt W$, $z=\operatorname{Tr}O$, $t=\operatorname{Tr}U$. The exact blocks have the same form as above. Their main blocks expand as $e^B-\epsilon D\exp_B[W]+O(\epsilon^2)$ and $e^B-\epsilon\{W,e^B\}/2+O(\epsilon^2)$. Cyclicity gives $\operatorname{Tr}D\exp_B[W]=t$, so $\kappa=(t-z)/T>0$ by strict Golden–Thompson. The derivative of $G-Y$ has blocks $(O-U)/T$ and $[-D\exp_B[W]+\{W,e^B\}/2+\kappa e^B]/T$; take $L_0$ to be their trace-norm sum and use Lipschitz continuity of that norm. If $[W,B]=0$, $G=Y$ and $Z=1$ identically. No moving-$W,B$ assertion is made. $\square$
+
+Thus the #413 overlap obstruction and this strict direct-trace upper coexist on exactly the same data; they are different comparisons.
+

@@ -1,0 +1,16 @@
+Sharp dimension-free tangent constant at the tracial retained target
+
+Consider Theorem 3 of proof.txt, with fixed faithful joint sigma whose actual retained Q=I/d, and fixed Hermitian H defining the actual exponential marginal P_t=e^(tH)/Tr e^(tH). The optimal universal constant for the nonzero leading ratio ||G_t-Y_t||_1^2/(1-Z_t) over all finite actual instances and noncommuting directions is exactly
+ L_star=max_(x>0) 2 (sinh(x)/x-1)^2/[cosh(x)(cosh(x)-sinh(x)/x)].
+This constant is attained as a tangent limit with a faithful two-flag retained qubit. In particular it is strictly less than 1/3.
+
+Adopt A_ij,L_ij,g_ij and E,q from Theorem 3. Equal eigenvalues give no contribution to E or q. If s_i,s_j differ, write s_i=g_ij exp(x), s_j=g_ij exp(-x) with x>0 up to swapping. The ratio 2(L_ij-g_ij)^2/[A_ij(A_ij-L_ij)] is then exactly the function displayed above. The arithmetic-mean superoperator trace dual bound gives ||E||_1^2<=sum_(i<j) 2(L_ij-g_ij)^2 |K_ij|^2/A_ij, hence <=L_star q by comparing each summand. This argument works with arbitrary retained dimensions and environment coherence. For any finite x>0, L<= (A+2g)/3, L>=g, A>L, so the function is bounded by (A-g)/(3A)<1/3. Its limits at x=0 and x=infinity are zero, by the exponential power series at zero and sinh x/(x cosh x)~1/x at infinity. It is positive in the interior and continuous. Therefore its global maximum occurs at some finite positive x and is strictly below 1/3. Approximate maximization gives 0.18141 as an orientation only. The max formula and attainment are exact.
+
+For an arbitrary fixed x>0, take actual retained qubit and two flags:
+ S_+ = diag(e^x,e^(-x))/(4 cosh x),
+ S_- = diag(e^(-x),e^x)/(4 cosh x),
+ sigma = S_+ direct-sum S_-,
+ H = [[0,1],[1,0]].
+The actual retained Q=I/2 is exact, and the exponential P_t is faithful and can be realized by the uniform flag product source. The fixed reference is faithful and does not commute with the lifted H. All nonzero entries of K=I_E tensor H are the within-flag off-diagonal pair. Both such pairs have the same s_i,s_j, arithmetic mean A=1/4, logarithmic mean L and geometric mean g. The derivative E consists of two off-diagonal blocks each with entries L-g. Thus ||E||_1=4(L-g), while q=2(A-L). Their ratio is
+ (4(L-g))^2/[2(A-L)] = 2(L-g)^2/[A(A-L)].
+This is the exact displayed function at x because A=1/4. Choosing its maximizer proves sharpness for the dimension-free leading comparison. The claim is local at a fixed tracial retained target and does not assert a uniform remainder or a sharp constant for the actual source-to-recovery score.

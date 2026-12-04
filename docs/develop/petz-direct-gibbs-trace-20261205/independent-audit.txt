@@ -1,0 +1,296 @@
+INDEPENDENT MATHEMATICAL AUDIT — 2026-12-05
+
+Scope: ../proof.txt, principally sections 2–5, and
+../conditional-dual-curvature.txt. I checked the displayed arguments
+directly, read certify.py and the implementation fiber_dual.py, and
+replayed `python3 certify.py` from its own directory. Exit code 0; all
+assertions passed. I did not read other reviewers' reports or exploratory
+outputs. No Lean, worker, worktree, repository mutation or external write
+was used. This audit.txt is the only file written by this review.
+
+Verdict: the substantive lemmas reviewed below are correct under their
+stated finite-dimensional faithfulness assumptions. I found no fatal
+gap in sections 2–5 or the conditional curvature argument. There are
+minor exposition issues and important limits to what has been proved,
+specified below. In particular, neither a universal C(2) upper bound
+six nor the remaining qutrit/global C(3) problem has been settled.
+
+1. PHYSICAL CONSTRAINTS AND REPOSITORY ANTECEDENT
+
+I independently compared the pinned excerpts with the actual files at
+commit 361600c5b803a42c295d7fc2e900b04fee6388ed in the read-only checkout
+/Users/macstudio/omega/trureturing-source-theories, using git show with
+GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0. Continuation I section 42
+and Continuation IV sections 301–306 match the pinned text exactly,
+after removing provenance headers/outer whitespace. The ordinary
+trureturing checkout does not contain that object; the separate Theory
+checkout does. No history traversal or object download was needed.
+
+Theorem 42.1 assumes commuting actual outputs P,Q, and its spectral
+condition is on sigma on its support or the lifted multiplier
+M=Psi(PQ^{-1}). For a faithful partial trace with Q=I/d, Psi=V is a
+unital *-homomorphism and M=V(dP). Thus log M=V(log(dP)); the Jensen
+defect is zero. Counting distinct eigenvalues of log sigma or of this
+lifted logarithm is equivalent to counting those of sigma or M.
+Consequently all scalar-Q retained qubits, and scalar-Q qutrits with
+at most two target eigenvalues, really are covered. Commutation of
+sigma with V(P) is NOT required for this two-eigenvalue result.
+
+For general noncommuting P,Q, the entropy multiplier
+V(log P-log Q) must be distinguished from the true Petz multiplier
+V(Q^{-1/2}P Q^{-1/2}). Exponentiating the former does not generally
+produce the latter. Section 5 makes this distinction correctly; a
+two-valued entropy multiplier in retained dimension two does not
+license application of Theorem 42.1 to the ordinary return. The
+commuting-output hypothesis cannot silently be dropped.
+
+The scalar-Q normalization is exact: Tr sigma=1, Tr_E sigma=I/d,
+Tr Y=Tr[(Tr_E sigma)dP]=1. All faithful P are physically attainable
+using (I_E/k) tensor P. Such a source is separate from G. In general
+neither G nor Y has marginal P. The review found no substitution of
+either for a feasible source in a score claim.
+
+The antecedent #413 is indeed a fidelity/overlap obstruction. Its
+matrix trace norm is a product representing fidelity, not ||G-Y||_1.
+The exact physical two-flag embedding and epsilon=10^-60 in the proof
+match the repository antecedent.
+
+2. SECTION 2: DIRECT STRONG ESTIMATE FOR #413
+
+The physical blocks are Omega=(epsilon exp(A+B)) direct-sum
+exp(log(I-epsilon W)+B), divided by T, and the corresponding sandwich
+blocks for Y. Scalar shifts from log sigma and log(3P) cancel exactly.
+
+The degree-160 rational replay verifies the advertised trace bounds
+t>8,000,000, z<32,000, T<9,000,000. The tail
+2*27^161/161!<10^-50 is valid by the geometric tail ratio. Submultiplicative
+row norms give the product-trace error <=6*10^8 times this tail, and
+single-trace errors <=3 times the tail. These errors are much less
+than the unit margins in the rational comparisons. Thus t-z>7*10^6
+and (t-z)/T>7/9 really follow without floating-point exponentials.
+
+The compensating-block scalar trace remainder is bounded by
+10^11 h^2 <=10^27 epsilon^2. This follows from the stated twice
+differentiated Duhamel estimate, ||log(I-epsilon W)||<=2h, and the
+quadratic error replacing that logarithm by -epsilon W. Hence
+1-Z >=(7/9)epsilon-10^27 epsilon^2 >=epsilon/2.
+
+For the trace displacement, Duhamel gives a main-block bound
+3 exp(16+||L||)||L||/T <=6*10^17 epsilon. The rare block is positive
+and has trace <32,000 epsilon/T. The bound
+||Omega-Y0||_1<=7*10^17 epsilon is therefore valid. Because Omega>=0,
+Z<=1 and G=Omega/Z, exactly ||G-Omega||_1=1-Z; this justifies the
+normalization step, rather than assuming Z=1. The sandwich displacement
+uses ||sqrt(I-epsilon W)||<=1 and is bounded as stated. Its rare trace
+is epsilon Tr(W exp B)/T <=epsilon ||W||. The resulting
+||G-Y||_1<=2*10^18 epsilon and ratio <=2*10^-24 are correct.
+
+This is a genuine strong trace-distance certificate at the exact
+physical #413 parameter, although very coarse. It is compatible with
+the antecedent's strict failure F(G,Y)>=sqrt Z. It does not certify
+the score of G as a source or make G marginal-feasible.
+
+3. SECTION 3: LOCAL COEFFICIENT AT A SCALAR TARGET
+
+Centering H by its scalar trace leaves P_t unchanged. The exact marginal
+condition gives Tr sigma K=0 and Tr sigma K^2=Tr H^2/d. Differentiating
+the scalar target normalization is essential: it supplies the
+-Tr H^2/d term in Z''(0). With this term included, the displayed
+q=sum_{i<j}(A_ij-L_ij)|K_ij|^2 and E_ij=(L_ij-g_ij)K_ij are correct.
+The degeneracy cases use the continuous logarithmic mean; q=0 exactly
+when [sigma,K]=0, including repeated eigenvalues.
+
+The superoperator Cauchy–Schwarz argument proves
+||E||_1^2 <=Tr E A_sigma^{-1}(E), since
+Tr sign(E) A_sigma(sign(E))=Tr sigma sign(E)^2<=1.
+The scalar series inequality L<=(A+2g)/3 has zero constant and
+quadratic coefficients and nonnegative higher coefficients. It implies
+L-g<=(A-g)/3 and A-L>=2(A-g)/3, whence
+(L-g)^2/[A(A-L)] <=(A-g)/(6A)<=1/6.
+The two off-diagonal occurrences then give ||E||_1^2<=q/3.
+
+Thus, in a noncommuting fixed direction, the ratio actually has the
+limit ||E||_1^2/q<=1/3. The commuting direction is exactly G=Y, Z=1
+and must not be interpreted as a defined 0/0 ratio. The proof handles
+this separately. The claimed local (S) and (W) follow. No uniform
+neighborhood in direction or reference follows, and joint singular
+limits remain outside this lemma.
+
+4. SECTION 4: BOTH ENTROPIES DIVERGE; EXACT t=2^-100
+
+The rational reference blocks have eigenvalues 2/5 and 1/10 and sum
+to I/2. The source blocks P_t/2 give exactly the target marginal. I
+checked the logarithms, square roots, normalized G_j, Y_j, and
+Z=4 exp(alpha)cosh r. They imply precisely Z->4/5 and the displayed
+two limiting blocks.
+
+For the kernel projector of limiting Y, direct multiplication gives
+q_t=16t/25 and
+p_t=[1-tanh(r)(3h+4z)/(5r)]/2.
+If z>=6h then (3h+4z)/(5r)<=9/10, hence p_t>=1/20.
+Binary data processing and binary entropy <=log 2 yield (4.4).
+This proves divergence of D(G||Y), not merely a divergent matrix
+entry or a discontinuity assertion at the singular limit.
+
+For the reverse entropy, log G=log sigma+B-log Z is exact. The low
+retained probability in Y is (1+8t)/10. Combining its contribution
+to -Tr Y B with Tr Y log Y>=-log 4,
+-Tr Y log sigma>=log(5/2), and Z>=(4/5)(1-t)>=2/5 gives (4.5).
+Thus D(Y||G) diverges as well. The denominator -log Z instead tends
+to log(5/4)>0, proving failure of every universal finite multiple in
+both directions, not just of the coefficient two.
+
+At t=2^-100, (1-t)/t=2^100-1>=2^99, so z>=99h/2>6h.
+The two analytic lower bounds become 4 log 2 and 7 log 2. Also
+Z>1/2 by the explicit lower bound, while strict Golden–Thompson
+gives Z<1 since [log sigma,B] is nonzero. This establishes all of
+(4.1) at the exact rational parameter. The replay supplements these
+analytic logarithmic estimates; it is not a floating-point entropy
+calculation. The limiting trace ratio is correctly 1/2.
+
+The qutrit embedding has exact marginal I_3/3, preserves faithfulness,
+and has three distinct target eigenvalues for the specified small t.
+The subspace mass calculations, entropy splitting, and fidelity
+calculation are correct. One notation issue should be clarified:
+if T3 is the normalized state on the third-coordinate subspace, then
+Y3=(2/3)Y2 direct-sum (1/3)T3 and
+G3=alpha G2 direct-sum (1-alpha)T3.
+The phrase "the same normalized third-coordinate state" in the
+display for G3 must mean T3 with weight 1-alpha, not an unchanged
+third block of mass 1/3. Subsequent entropy and fidelity computations
+use the correct weights. This is an exposition issue, not a failed
+entropy counterexample or a trace-distance counterexample.
+
+5. SECTION 5: TRUE-FIBER DUAL AND FEASIBILITY CERTIFICATE
+
+The identity Delta=D(rho||G)-log Z uses Tr_E rho=P exactly.
+Pinsker and scalar Cauchy–Schwarz give (5.2) and (5.3), with unhalved
+trace norm and coefficient six. The singular-source/target extension
+by mixing with sigma is legitimate for the physical score: Petz is
+affine and relative entropy is continuous against fixed faithful
+references. It does not require a limiting Gibbs comparator.
+
+For arbitrary faithful sigma and P, the variational equality (5.8) is
+the correct constrained dual, with the sign of Tr PL and the additive
+D(P||Q) both correct. At its optimum the normalized Gibbs state is
+faithful and has exactly marginal P. This statement uses no [P,Q]=0.
+Strict BKM convexity on traceless retained fields gives uniqueness.
+
+The proof cites coercivity rather than spelling it out. It can be
+closed directly, so is not a substantive gap: for A=log sigma+uH,
+log Tr exp(A+V(L))-Tr PL >=lambda_max(L)-Tr PL-||A||.
+On traceless L, writing p_min=lambda_min(P)>0, the difference is
+Tr P(lambda_max(L)I-L)>=p_min*d*lambda_max(L), which grows at least
+linearly in ||L|| for d>1. Thus a minimizer exists; d=1 has no
+nontrivial retained field. No unproved infinite-dimensional duality
+assumption is being imported here.
+
+The Legendre representation of x^2/c, trace-norm duality and the
+feasible-state supremum prove the exact equivalence (5.6)<=> (5.7).
+Convexity in H permits restriction to extreme Hermitian contractions
+H=2Pi-I, and symmetry permits u>=0. This is a continuum of projectors,
+not a finite collection in a fixed basis.
+
+The residual correction tau_L=rho_L+(I_E/k) tensor (P-q_L) has trace
+one and marginal exactly P. The strict operator-norm/eigenvalue
+condition implies positivity by Weyl's inequality. Expanding entropy
+shows that the trial-dual minus this feasible primal objective is
+exactly D(tau_L||rho_L). Jensen in the two eigenbases proves
+D(tau||rho)<=log Tr tau^2 rho^{-1}; the zero trace of E=tau-rho
+cancels both cross terms, giving
+Tr tau^2 rho^{-1}=1+Tr E^2 rho^{-1}.
+The Hilbert–Schmidt bound and ||E||_HS^2=||P-q_L||_HS^2/k prove
+(5.9) as written.
+
+Consequently a rigorously enclosed lower bracket above the threshold
+produces the explicit feasible source tau_L; an exact optimum also
+supplies a feasible Gibbs source. Neither construction treats a
+numerical residual as zero or falsely calls G a physical source.
+Conversely any genuine score violation supplies a dual violation.
+
+fiber_dual.py implements the stated correction and error-bracket
+formulas and labels its floating-point results exploratory. No
+outward-rounded numerical feasibility/violation certificate for a
+particular nontrivial dual instance is supplied by that implementation
+or established in this audit. The theorem is an exact a posteriori
+certificate recipe. Upper trial bounds certify only their specific
+u,H, not all projectors, u, references or targets. This qualification
+is necessary and is already acknowledged by the proof.
+
+6. CONDITIONAL BKM SCHUR COMPLEMENT AND OSCILLATION CURVATURE
+
+For fixed H, the minimizing traceless field L(u) exists for every
+finite real u by the preceding coercivity argument. The log-partition
+Hessian is exactly the displayed centered real symmetric BKM covariance.
+It is positive definite modulo scalar observables at a faithful state.
+Its retained block is therefore invertible on traceless retained fields.
+The real analytic implicit function theorem gives local analyticity;
+uniqueness patches these solutions on the entire finite real axis.
+No assertion of a uniform spectral floor or analyticity at infinity
+is needed.
+
+Differentiating the exact marginal constraint yields
+C_tau(H+V(L'),V(K))=0 for every retained K.
+The envelope identities are consequently
+M'=Tr H(tau_u-Y),
+M''=C_tau(H,H+V(L'))
+   =min_K C_tau(H+V(K),H+V(K)).
+This is the exact Schur complement of the retained BKM block; it is
+not the unconditioned variance of H and not a covariance computed at
+the uncorrected comparator G. Keeping Y in M' is essential even
+though Y need not lie in the fiber.
+
+Logarithmic mean <= arithmetic mean gives C_tau(X,X)<=Var_tau(X).
+The variance is bounded by osc(X)^2/4, where
+osc(X)=lambda_max(X)-lambda_min(X). Since scalar fields are included,
+delta(H)=inf_K ||H+V(K)||
+        =(1/2)inf_K osc(H+V(K)).
+Hence 0<=M''<=delta(H)^2 is the claimed oscillation bound. It holds
+for complex Hermitian observables as well as real symmetric ones;
+the real part makes this a real bilinear form on the Hermitian space.
+
+Integrating twice from M(0)=-ell and M'(0)=m yields precisely
+M(u,H)-c*u^2/4 <=-ell+um-(c-2delta(H)^2)u^2/4.
+For contractions delta<=1, so c>2 makes the quadratic coefficient
+strictly positive. Maximizing this upper bound over u>=0 gives the
+stated sufficient condition m_+^2<=(c-2delta^2)ell. This is sufficient,
+not equivalent to the exact score test. The dimension-free condition
+||tau_0-Y||_1^2<=(c-2)ell is also valid: constrained Gibbs Pythagoras
+gives Delta=D(rho||tau_0)+ell, and Pinsker plus the triangle inequality
+and Cauchy–Schwarz give coefficient c.
+
+Finally, data processing gives Delta>=0 for every feasible rho.
+Since rho,Y are densities, the physical dual supremum gives M<=2u
+for u>=0 and contractions H. For u>=8/c, 2u<=c*u^2/4. Thus all
+possible violations lie within 0<=u<=8/c; for c=6 the interval is
+[0,4/3]. Endpoints cause no omission. At each fixed faithful sigma,P,
+this reduces the exact test to a compact scalar interval and compact
+projector sets. It does not compactify the global faithful reference
+and target class away from singular boundaries.
+
+7. WHAT IS REVIEWED AND WHAT REMAINS OPEN
+
+Reviewed: the explicit strong #413 estimate; the fixed-reference,
+fixed-direction local coefficient <=1/3; full divergence of both
+entropy routes and their exact t=2^-100 violations; the true-marginal
+dual equivalence and residual feasibility certificate; the exact
+conditional BKM Schur complement, oscillation curvature bound,
+sufficient baseline criteria, and compact u interval.
+
+Original limitations/gaps relative to a global solution: no universal
+scalar-Q three-level comparator bound (S) or (W); no all-fiber proof
+of the dual inequality for noncommuting retained qubits or qutrits;
+no certified strict dual violation; no uniform singular-boundary
+argument that substitutes for those tasks. The cited lower bound six
+for retained qubits was not independently reproved in this audit.
+Three distinct qutrit likelihoods alone do not imply applicability
+or failure of the two-eigenvalue theorem on the joint reference.
+
+The original attempted universal fidelity supplier is genuinely false
+by the repository antecedent. Replacing it by either universal
+relative-entropy shortcut is genuinely blocked by section 4. Neither
+obstruction refutes the desired physical score inequality. The new
+lemmas correctly repair or avoid these particular routes but leave
+the open global C(2)/C(3) conclusions open. Subject to the minor
+third-subspace notation clarification above, the manuscript's stated
+partial-result status accurately reflects its mathematical content.

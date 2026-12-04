@@ -1,0 +1,25 @@
+**Theorem 319.1 (The retained-field Schur complement).** In Theorem 318.1, define the real symmetric centered Gibbs covariance
+
+$$
+\mathcal C_\tau(X,W)=\operatorname{Re}\int_0^1\operatorname{Tr}\tau^a(X-\operatorname{Tr}(\tau X)I)\tau^{1-a}(W-\operatorname{Tr}(\tau W)I)\,da.
+$$
+
+The minimizing traceless field $L(u)$ and its feasible state $\tau_u$ are real analytic at every finite real $u$, and
+
+$$
+M'(u,H)=\operatorname{Tr}H(\tau_u-Y),\qquad
+M''(u,H)=\min_{K=K^*}\mathcal C_{\tau_u}(H+V(K),H+V(K)).
+$$
+
+If $\delta(H)=\inf_{K=K^*}\|H+V(K)\|_{\rm op}$, then $0\le M''\le\delta(H)^2\le1$ for contractions. Put $\ell=\min_{V^*\rho=P}D(\rho\Vert\sigma)-D(P\Vert Q)\ge0$ and $m=\operatorname{Tr}H(\tau_0-Y)$. For $u\ge0$,
+
+$$
+M(u,H)-cu^2/4\le-\ell+um-(c-2\delta(H)^2)u^2/4.
+$$
+
+Proof. Duhamel identifies $\mathcal C$ as the finite log-partition Hessian, positive definite modulo scalars. Its retained restriction is invertible on traceless fields. The analytic implicit function theorem applied to $V^*\tau_u=P$, patched by uniqueness, gives the analyticity at finite $u$. Differentiation of this constraint gives $\mathcal C_{\tau_u}(H+V(L'),V(K))=0$ for every $K$. The envelope derivative then yields $M''=\mathcal C(H,H+V(L'))=\mathcal C(H+V(L'),H+V(L'))$, the stated orthogonal residual or Schur complement. In an eigenbasis logarithmic mean at most arithmetic mean gives $\mathcal C_\tau(X,X)\le\operatorname{Var}_\tau(X)\le\|X\|_{\rm op}^2$. Minimize over retained fields (including scalars) to obtain the curvature bound. Integrate twice from $M(0,H)=-\ell$, $M'(0,H)=m$. $\square$
+
+For $c>2$, a sufficient fixed-fiber certificate is $m_+^2\le(c-2\delta(H)^2)\ell$ for every extreme $H=2\Pi-I$. It is not equivalent to the exact dual test. The simpler sufficient condition $\|\tau_0-Y\|_1^2\le(c-2)\ell$ also follows from exact constrained Gibbs Pythagoras, $\Delta=D(\rho\Vert\tau_0)+\ell$, Pinsker and scalar Cauchy–Schwarz. At $c=6$ this simpler coefficient-four shortcut is already false for unrestricted retained qubits: [Continuation I, Theorem 77.1](https://github.com/the-omega-institute/trureturing-source-theories/blob/361600c5b803a42c295d7fc2e900b04fee6388ed/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_I.md#77-exact-fixed-vector-coefficient-in-the-retained-hierarchy) already gives matched-state ratios approaching six; the [study, §5c](../petz-direct-gibbs-trace-20261205/proof.txt) recalls the simpler hierarchical value $26/5>4$. This fact does not refute the conditional-curvature criterion or a scalar-reference qutrit comparator bound.
+
+Data processing and $\|\rho-Y\|_1\le2$ give $M(u,H)\le2u$ for $u\ge0$. Hence $M\le cu^2/4$ automatically for $u\ge8/c$. The exact test therefore reduces, at each fixed faithful $\sigma,P$, to $0\le u\le8/c$ (to $[0,4/3]$ at $c=6$), the compact union of projector Grassmannians, and an inner convex minimization in $d^2-1$ real coordinates. It does not compactify all faithful references away from singular boundaries, nor replace the required global inequality by finite sampling.
+

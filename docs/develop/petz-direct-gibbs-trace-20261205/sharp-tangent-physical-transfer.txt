@@ -1,0 +1,10 @@
+True-score consequence of the sharp tracial-target comparison
+
+Fix any faithful sigma with actual Q=I/d and any fixed Hermitian exponential direction H in sharp-tracial-target-tangent.txt. For every small nonzero t, let rho range over the entire actual marginal fiber Tr_E rho=P_t. The physical quotient has the upper bound
+ sup_(rho: Delta>0, Tr_E rho=P_t) ||rho-Y_t||_1^2/Delta
+ <= 2+L_star+o(1)      as t->0.
+The error depends on the fixed sigma,H and t only, uniformly in rho. It includes singular realizing sources.
+
+If [sigma,I_E tensor H]=0, the operators G_t and Y_t agree exactly and Z_t=1. Pinsker with Delta=D(rho||G_t) gives coefficient 2. Otherwise, the partition gap has a strictly positive quadratic leading term, and the sharp comparator gives
+ ||G_t-Y_t||_1^2 <= (L_star+o(1))(1-Z_t) <= (L_star+o(1))(-log Z_t).
+The true loss in the fiber is Delta=D(rho||G_t)-log Z_t with a fixed nonnegative partition part. Apply Pinsker to the first part and Cauchy–Schwarz to the sum of the two square-root bounds. This produces the displayed coefficient 2+L_star+o(1) uniformly over the true source fiber. The sharpness of L_star refers to the comparator, with no corresponding sharpness assertion for the true-score upper. The result applies to each fixed faithful reference and fixed direction, including arbitrarily many retained levels in the dimension-independent leading bound.

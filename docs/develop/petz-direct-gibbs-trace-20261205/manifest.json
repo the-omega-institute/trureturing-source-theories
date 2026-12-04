@@ -1,0 +1,13 @@
+{
+  "provenance": "Supplied study and independent audits, preserved verbatim; exact rational replay; exploratory solvers excluded",
+  "sha256": {
+    "sharp-review-audit.txt": "ada35cbadcf2b69dedf7e2c4990fc386cc203411de9950c9f825ec47febc3ae2",
+    "conditional-dual-curvature.txt": "9c10d3c650547d56084a3077ce63ef5be71f237b912e28b05c8d6ae47b6ef2e4",
+    "certificate-output.txt": "c07a1ce0b039c3a12f14144c38481fa6cb2069a55d8d2dd35615f9eca046c028",
+    "sharp-tracial-target-tangent.txt": "1a713faa1d8b86aaf9d4a89198cd5a5867a341d4406a3d7938e304d201450449",
+    "certify.py": "0c9fca8854f5ae202e05a1075dad2b4a0a8738c34946ce82908b79e117fb8cd6",
+    "sharp-tangent-physical-transfer.txt": "ee169441b5ac6cca652a06db615874d67667a0107f5a8d3974432983014240e8",
+    "independent-audit.txt": "b6dfc74486c472be4d7c2ef5702496abfa99222975ad782b48bc062e3184dfa7",
+    "proof.txt": "c1908ed5c896484b0771849c6b1fbcb628864a42efc52f9c5c6a4afd01926963"
+  }
+}
