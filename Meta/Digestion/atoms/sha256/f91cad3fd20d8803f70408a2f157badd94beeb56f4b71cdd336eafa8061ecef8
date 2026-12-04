@@ -1,0 +1,11 @@
+**Corollary 317.2 (Upper over the entire true source fiber).** For every fixed faithful reference and fixed direction in Theorem 317.1,
+
+$$
+\sup_{\substack{V^*\rho=P_t\\\Delta>0}}
+\frac{\|\rho-Y_t\|_1^2}{\Delta}\le2+L_*+o(1)\qquad(t\to0).
+$$
+
+The error depends only on the fixed $\sigma,H,t$, uniformly over all sources in the fiber, including singular sources. This is an upper bound; comparator sharpness does not establish sharpness of this physical score coefficient.
+
+Proof. In the noncommuting case $q>0$, so Theorem 317.1 gives $\|G_t-Y_t\|_1^2\le(L_*+o(1))(1-Z_t)\le(L_*+o(1))b_t$. For every actual source put $a=D(\rho\Vert G_t)$; Pinsker and the triangle inequality give $\|\rho-Y_t\|_1\le\sqrt{2a}+\sqrt{(L_*+o(1))b_t}$. Scalar Cauchy–Schwarz bounds its square by $(2+L_*+o(1))(a+b_t)$. In the commuting case $G_t=Y_t$, $b_t=0$, and Pinsker gives coefficient two exactly. All constants are independent of $\rho$. No remainder uniform over varying references, dimensions, or directions is claimed. $\square$
+

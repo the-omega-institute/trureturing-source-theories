@@ -1,0 +1,44 @@
+**Theorem 316.1 (Two flags and an explicit rational parameter).** For $j=\pm1$ let
+
+$$
+S_j=\begin{pmatrix}1/4&j3/20\\j3/20&1/4\end{pmatrix},\quad
+\sigma=S_+\oplus S_-,\quad P_t=\operatorname{diag}(1-t,t),\quad 0<t<1/2.
+$$
+
+The reference is faithful with actual $Q=I/2$, and $\rho_t=(P_t/2)\oplus(P_t/2)$ is a faithful source with actual marginal $P_t$. Nevertheless, as $t\downarrow0$,
+
+$$
+Z_t\to4/5,\qquad D(G_t\Vert Y_t)\to\infty,\qquad D(Y_t\Vert G_t)\to\infty.
+$$
+
+At the exact $t=2^{-100}$, $0<b_t<\log2$ while $D(G_t\Vert Y_t)\ge4\log2$ and $D(Y_t\Vert G_t)\ge7\log2$. Thus neither entropy is bounded by any universal finite multiple of $b$, even though this entire qubit family satisfies $\|G-Y\|_1^2\le4(1-Z)$ by Theorem 42.1.
+
+Proof. The block eigenvalues are $2/5,1/10$ and $S_++S_-=I/2$. With Pauli matrices $X,Z_p$, set $h=\log2$, $z=\tfrac12\log((1-t)/t)$, $r=\sqrt{z^2+h^2}$, $\alpha=-\log5+\log2+\tfrac12\log(t(1-t))$. Direct spectral calculus gives
+
+$$
+\log S_j=-\log5\,I+jhX,\quad \sqrt{S_j}=(3I+jX)/(2\sqrt{10}),
+$$
+
+$$
+(G_t)_j=\tfrac14[I+\tanh(r)(jhX+zZ_p)/r],\quad
+(Y_t)_j=\tfrac1{20}\begin{pmatrix}9-8t&j3\\j3&1+8t\end{pmatrix},\quad
+Z_t=4e^\alpha\cosh r.
+$$
+
+Since $r-z\to0$ and $\alpha+z=\log((2/5)(1-t))$, the limits are $G_j\to|0\rangle\langle0|/2$ and $Y_j\to\left(\begin{smallmatrix}9&j3\\j3&1\end{smallmatrix}\right)/20$. On each flag project onto $(-1,j3)/\sqrt{10}$, the kernel of limiting $Y_j$. The total binary probabilities are
+
+$$
+q_t=16t/25\le t,\qquad
+p_t=\tfrac12[1-\tanh(r)(3h+4z)/(5r)]\ge1/20\quad(z\ge6h).
+$$
+
+Binary data processing and binary entropy at most $\log2$ imply
+$D(G_t\Vert Y_t)\ge(1/20)\log(1/t)-\log2$.
+For the reverse direction use the exact $\log G=\log\sigma+B_{\rm ph}-\log Z$. The retained low-level probability of $Y$ is $(1+8t)/10\ge1/10$, whence $-\operatorname{Tr}YB_{\rm ph}\ge-\log2+(1/10)\log(1/t)$. Also $\operatorname{Tr}Y\log Y\ge-\log4$, $-\operatorname{Tr}Y\log\sigma\ge\log(5/2)$ and $Z\ge(4/5)(1-t)\ge2/5$. Therefore
+
+$$
+D(Y_t\Vert G_t)\ge(1/10)\log(1/t)-3\log2.
+$$
+
+These bounds prove both divergences. At $t=2^{-100}$, $z\ge(99/2)h>6h$, giving the claimed $4\log2,7\log2$ lower bounds. The explicit $Z$ lower bound is greater than $1/2$, while strict Golden–Thompson gives $Z<1$. The rational replay checks the exact parameter inequalities; no numerical entropy evaluation is needed. Finally the limiting difference blocks are $\left(\begin{smallmatrix}1&-j3\\-j3&-1\end{smallmatrix}\right)/20$, so $\|G-Y\|_1^2\to2/5$ and its ratio to $4(1-Z)$ tends to $1/2$. $\square$
+

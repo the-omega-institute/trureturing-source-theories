@@ -1,0 +1,617 @@
+Petz after Theory #413: direct trace distance, entropy obstructions,
+and an exact physical-fiber test
+2026-12-05. Ordinary mathematics and exact rational checks; no Lean.
+
+STATUS AND SCOPE
+
+The general scalar-Q qutrit inequalities
+
+  ||G-Y||_1^2 <= 4(1-Z),                                 (S)
+  ||G-Y||_1^2 <= 4(-log Z)                               (W)
+
+are not proved or refuted here. The unrestricted noncommuting retained
+qubit score is not settled. The results below are rigorous partial
+results and a computable characterization of the remaining physical
+score test, rather than a numerical assertion of either conjecture.
+
+New work in this directory establishes:
+
+* The exact #413 witness at epsilon=10^(-60) satisfies (S), with the
+  certified upper bound ||G-Y||_1^2/[4(1-Z)] <= 2*10^(-24).
+* Every fixed-witness dilute flag has this ratio tending to zero.
+* In every retained dimension, at any fixed faithful reference with
+  Q=I/d, every fixed exponential direction away from P=I/d satisfies
+  limsup ||G-Y||_1^2/(1-Z) <= 1/3. Thus (S) holds in a sufficiently
+  small interval in that direction. This neighborhood is not asserted
+  uniform as the reference becomes singular or the direction changes.
+* Neither D(G||Y) <= c(-log Z) nor D(Y||G) <= c(-log Z) has a universal
+  finite c, even for faithful physical scalar-Q qubits. An explicit
+  rational reference and t=2^(-100) disprove both c=2 shortcuts.
+* A finite-dimensional convex dual below gives an exact test for the
+  actual Petz score in a fixed true-marginal fiber. It applies to both
+  scalar-Q qutrits and unrestricted noncommuting retained qubits.
+
+Throughout, logarithms are natural, trace norm is unhalved, and tensor
+order is E tensor R. Define V(H)=I_E tensor H and V*=Tr_E.
+
+0. Antecedents actually read, attribution, and normalization
+
+The local file pinned-excerpts.txt contains git-show excerpts at exactly
+361600c5b803a42c295d7fc2e900b04fee6388ed of Theory Continuation I section
+42 and Continuation IV sections 301--306. The canonical Theory checkout
+was read only. The published two-eigenvalue supplier and its secant
+proof belong to Theorem 42.1, not to this study. The integer matrices,
+physical epsilon, and compensating-block estimates used in section 2
+belong to #413, especially 301.1 and 303--305. The source's trace-norm
+obstruction is an overlap obstruction, not an asserted trace-distance
+obstruction.
+
+The following pre-existing local suppliers were also read:
+  ../next-petz-scalar-retained-gt-20261204/fidelity-gibbs-reduction.txt
+  ../next-petz-scalar-retained-gt-20261204/fidelity-two-level-proof.txt
+  ../petz-three-level-trace-norm-exact-20261204/proof.txt
+  ../petz-three-level-trace-norm-exact-20261204/physical-scalar-qutrit.txt
+  ../petz-dimension-free-order-and-gibbs.txt
+  ../petz-complementary-entropy-output-gibbs-correction.txt
+  ../petz-global-marginal-gibbs-modular-hessian-proof.txt
+  ../petz-qubit-gibbs-fixed-point-frontier.txt
+  ../petz-conditional-gibbs-retained-qubit-arbitrarily-small.txt
+  ../petz-noncommuting-retained-qubit-conditional-gibbs-obstruction.txt
+
+In the main scalar-Q setting, sigma>0, Tr sigma=1, V*sigma=I/d,
+P>0, Tr P=1, B=V(log(dP)), Omega=exp(log sigma+B), Z=Tr Omega,
+G=Omega/Z, and Y=sqrt(sigma) V(dP) sqrt(sigma). Then Tr Y=1 and
+0<Z<=1 by Golden--Thompson. Any P is realizable as a true marginal,
+for example by rho=I_E/dim(E) tensor P. A score statement must concern
+such an actual rho; G is not generally in this fiber.
+
+If B or log sigma has at most two eigenvalues, Theorem 42.1 already
+gives F(G,Y)>=sqrt Z and therefore (S). In particular the scalar-Q
+retained-qubit subclass is already covered, as are qutrit P with two
+distinct eigenvalues. The current genuinely new spectral case for
+scalar-Q qutrits has three distinct likelihood values and no applicable
+two-eigenvalue condition on the joint reference.
+
+1. Why fixed dilute flags cannot transfer #413 to trace distance
+
+Theorem 1. Fix positive W on C^d and Hermitian B on C^d, put T=Tr e^B,
+P=e^B/T, and, for 0<epsilon<1/||W||, let
+
+  sigma_epsilon=(epsilon W direct-sum (I-epsilon W))/d.
+
+Use the actual two-flag partial trace and the definitions in section 0.
+If [W,B] is nonzero, there are finite constants kappa>0 and L>=0 with
+
+  1-Z_epsilon=kappa epsilon+O(epsilon^2),
+  ||G_epsilon-Y_epsilon||_1=L epsilon+O(epsilon^2).
+
+Consequently ||G_epsilon-Y_epsilon||_1^2/[4(1-Z_epsilon)] tends to zero,
+and (S) holds for every sufficiently small positive epsilon. If [W,B]=0,
+G=Y and Z=1 identically.
+
+Proof. Let O=exp(log W+B), U=sqrt(W)e^B sqrt(W), z=Tr O, t=Tr U.
+The exact, physically normalized blocks are
+
+  Omega=(epsilon O direct-sum exp(log(I-epsilon W)+B))/T,
+  Y=(epsilon U direct-sum sqrt(I-epsilon W)e^B sqrt(I-epsilon W))/T.
+
+At epsilon=0 their common value is Y0=0 direct-sum e^B/T. Analyticity
+on the compensating block and the Duhamel formula give
+
+  exp(log(I-epsilon W)+B)=e^B-epsilon Dexp_B[W]+O(epsilon^2),
+  sqrt(I-epsilon W)e^B sqrt(I-epsilon W)
+       =e^B-epsilon {W,e^B}/2+O(epsilon^2).
+
+Cyclicity gives Tr Dexp_B[W]=t. Hence kappa=(t-z)/T. Strictness in
+Golden--Thompson for finite Hermitian matrices gives kappa>0 precisely
+when [W,B] is nonzero. All normalized quantities have the expansions
+claimed. More explicitly the first derivative E=G'-Y' has blocks
+
+  E_rare=(O-U)/T,
+  E_main=(-Dexp_B[W]+{W,e^B}/2+kappa e^B)/T.
+
+Thus L=||E_rare||_1+||E_main||_1. The trace norm is Lipschitz, so
+||epsilon E+O(epsilon^2)||_1=epsilon ||E||_1+O(epsilon^2) for epsilon>0.
+This proves the theorem. No claim is made for W or B varying with
+epsilon. Such nonuniform variation is a distinct remaining mechanism.
+
+2. The actual explicit #413 witness passes (S)
+
+Use exactly
+
+  A=[[-6,2,2],[2,0,-9],[2,-9,-5]],  B=diag(16,-16,4),
+  W=e^A, epsilon=10^(-60), P=e^B/T.
+
+Theorem 2. For the physical sigma of Theorem 1 at these parameters,
+
+  1-Z >= epsilon/2,
+  ||G-Y||_1 <= 2*10^18 epsilon,
+  ||G-Y||_1^2/[4(1-Z)] <= 2*10^(-24) < 1.
+
+Proof. certify.py uses exact Fraction arithmetic and degree-160 Taylor
+polynomials to certify
+
+  t=Tr e^A e^B > 8000000,
+  z=Tr e^(A+B) < 32000,
+  T=Tr e^B < 9000000.
+
+For the row norms 16,16,27 the common remainder is at most
+2*27^161/161!<10^(-50). Each A/B exponential and polynomial has row
+norm at most e^16<3^16<10^8. The error in the product trace is at most
+6*10^8 times the common remainder, and each single trace error is at
+most three times that remainder. The exact polynomial checks have
+margin at least one. They imply t-z>7*10^6 and kappa>7/9.
+
+As in #413, ||W||<=e^16<10^8. Put H=-epsilon W, h=||H||<=10^(-52),
+M=I+H, and L=log M. Then ||L||<=2h, ||L-H||<=h^2,
+||sqrt M-I||<=h, and ||sqrt M||<=1. The twice-differentiated Duhamel
+estimate at B, including the replacement of L by H, gives
+
+ |Tr exp(B+L)-T+epsilon t| <= 10^11 h^2 <= 10^27 epsilon^2.
+
+This is also exactly the scalar estimate of #413 (304.6). Since T>1,
+
+  1-Z >= (7/9)epsilon-10^27 epsilon^2 >= epsilon/2.
+
+For completeness, use Y0=0 direct-sum e^B/T and e^17<10^9.
+The rare Omega block has trace <32000 epsilon, and the main block
+has trace-norm displacement at most
+
+  (3/T)e^(||B||+||L||)||L|| <= 6*10^17 epsilon.
+
+Thus ||Omega-Y0||_1<=7*10^17 epsilon. Since Tr Omega=Z<=1,
+||G-Omega||_1=1-Z<=||Omega-Y0||_1, so
+||G-Y0||_1<=14*10^17 epsilon.
+
+The rare Y block has trace epsilon t/T<=10^8 epsilon. Expanding the
+main block about e^B and using ||sqrt M||<=1 gives displacement at most
+(3/T)2 e^16 h <=6*10^16 epsilon. Therefore
+||Y-Y0||_1<=7*10^16 epsilon. The triangle inequality now gives the
+stated 2*10^18 epsilon bound. Squaring and dividing by 4(1-Z) gives
+2*10^36 epsilon=2*10^(-24). This is a very coarse but strict certificate.
+
+This calculation concerns the SAME normalized G and genuine Y as
+#413, not a signed trace, fidelity replacement, or abstract surrogate.
+Together with #413 it exhibits F(G,Y)<sqrt Z and (S) on the same data.
+
+3. A spectral theorem near the tracial target
+
+Theorem 3. Fix faithful sigma on E tensor C^d with V*sigma=I/d, and
+fix Hermitian H on C^d. Let
+
+  P_t=e^(tH)/Tr e^(tH), B_t=V(log(dP_t)),
+  Omega_t=e^(log sigma+B_t), Z_t=Tr Omega_t,
+  G_t=Omega_t/Z_t, Y_t=sqrt(sigma)V(dP_t)sqrt(sigma).
+
+If [sigma,V(H)]=0, then G_t=Y_t and Z_t=1 for all real t. Otherwise
+
+  lim_(t->0) ||G_t-Y_t||_1^2/(1-Z_t) <= 1/3.              (3.1)
+
+In particular both (S) and (W) hold for all sufficiently small nonzero
+t in this fixed direction. No spectral floor uniform over references
+is used or concluded.
+
+Proof. Subtract a scalar from H so Tr H=0; this changes no P_t.
+Write K=V(H), and diagonalize sigma with eigenvalues s_i>0. Define
+
+  A_ij=(s_i+s_j)/2,
+  L_ij=(s_i-s_j)/(log s_i-log s_j), with L_ii=s_i,
+  g_ij=sqrt(s_i s_j).
+
+The physical marginal identity implies Tr sigma K=0 and
+Tr sigma K^2=Tr H^2/d. Duhamel differentiation and the scalar target
+normalizer give
+
+  G_0=Y_0=sigma,
+  E:=(G-Y)'_0=K_sigma(K)-sqrt(sigma)K sqrt(sigma),
+  E_ij=(L_ij-g_ij)K_ij,
+  1-Z_t=t^2 q+O(t^3),
+  q=(Tr sigma K^2-Tr K K_sigma(K))/2
+    =sum_(i<j)(A_ij-L_ij)|K_ij|^2,                       (3.2)
+
+where K_sigma(X)=integral_0^1 sigma^u X sigma^(1-u) du. The diagonal
+contributions to E and q vanish. The strict scalar logarithmic-mean
+inequality shows q>0 iff [sigma,K] is nonzero.
+
+Let A_sigma(X)=(sigma X+X sigma)/2. For any Hermitian E,
+
+  ||E||_1^2 <= Tr E A_sigma^(-1)(E).                     (3.3)
+
+Indeed apply Cauchy--Schwarz in this positive superoperator pairing to
+S=sign E, and use Tr S A_sigma(S)=Tr sigma S^2<=1. Thus the right side
+for the E in (3.2) is
+
+  sum_(i<j) 2(L_ij-g_ij)^2 |K_ij|^2/A_ij.
+
+For any two positive scalars, write them as g e^x, g e^(-x). Then
+A=g cosh x and L=g sinh(x)/x. Termwise comparison of the even series
+proves
+
+  L <= (A+2g)/3,
+
+because the coefficient of x^(2n)/(2n)! in
+(cosh x+2)/3-sinh(x)/x is 1/3-1/(2n+1), zero for n=1 and positive for
+n>=2. Also g<=L<=A. Consequently
+
+  (L-g)^2/[A(A-L)] <= (A-g)/(6A) <= 1/6,
+
+with the coincident-value case handled by continuity. Combining with
+(3.3) gives ||E||_1^2<=q/3. Finally
+||G_t-Y_t||_1^2=t^2||E||_1^2+O(|t|^3), proving (3.1).
+If q=0, commutation makes both exponential and sandwich products equal
+for every t, and their physical trace is one. This handles that case
+without dividing by a vanishing quadratic coefficient.
+
+This proof uses spectral geometry directly. It does not assume or
+attempt to restore the false global fidelity comparison. It excludes a
+fixed faithful infinitesimal departure from P=I/d as a counterexample
+mechanism. It does not exclude a joint singular-reference/target limit,
+a finite excursion in three-level likelihoods, or a rank-two target
+boundary with two unequal surviving eigenvalues.
+
+4. Independent entropy paths fail even in a covered qubit subclass
+
+A tempting sufficient route to (W) is Pinsker together with either
+D(G||Y)<=2b or D(Y||G)<=2b, b=-log Z. Both routes are impossible with
+any universal finite multiple of b, as the following physical family
+shows. This statement concerns auxiliary entropies, not the Petz score.
+
+Theorem 4. Let retained and flag dimensions both be two, and define
+
+  sigma=S_+ direct-sum S_-,
+  S_j=[[1/4,j*3/20],[j*3/20,1/4]], j=+1,-1,
+  P_t=diag(1-t,t), 0<t<1/2.
+
+Then sigma is a faithful rational density with exact Q=I/2 and each
+P_t is faithful and realizable as the actual marginal of
+rho_t=(P_t/2) direct-sum (P_t/2). Use the exact G_t,Y_t,Z_t of section 0.
+As t decreases to zero,
+
+  Z_t -> 4/5,
+  D(G_t||Y_t) -> infinity,
+  D(Y_t||G_t) -> infinity.
+
+At the explicit rational parameter t=2^(-100),
+
+  0<b_t<log 2,
+  D(G_t||Y_t)>=4 log 2>2b_t,
+  D(Y_t||G_t)>=7 log 2>2b_t.                             (4.1)
+
+Nevertheless Theorem 42.1 applies for every t, so this family satisfies
+(S). Its trace ratio actually tends to 1/2.
+
+Proof. The eigenvalues of each S_j are 2/5 and 1/10. Their sum is I/2,
+so sigma has trace one and the exact required retained reference.
+Let X,Zp be Pauli X,Z (Zp denotes a Pauli matrix, not the partition
+function), and h=log 2. The logarithms and roots are explicit:
+
+  log S_j=-(log 5)I+j h X,
+  sqrt S_j=(3I+jX)/(2 sqrt 10).
+
+Set z=(1/2)log((1-t)/t), r=sqrt(z^2+h^2). On each flag,
+
+  log S_j+log(2P_t)=alpha I+jhX+z Zp,
+  alpha=-(log 5)+log 2+(1/2)log(t(1-t)),
+  G_j=(1/4)[I+tanh(r)(jhX+z Zp)/r],
+  Y_j=(1/20)[[9-8t,j*3],[j*3,1+8t]].                   (4.2)
+
+The top eigenvalue of the log in (4.2) is alpha+r, with r-z->0 and
+alpha+z=log((2/5)(1-t)). Its bottom exponential tends to zero.
+Thus Z_t=4 exp(alpha)cosh r ->4/5, while
+
+  G_j -> (1/2)|0><0|,
+  Y_j -> (1/20)[[9,j*3],[j*3,1]].                      (4.3)
+
+To certify D(G||Y), take the two-flag projector Pi whose j-th block
+projects onto (-1,j*3)/sqrt 10, the kernel of the limit Y_j in (4.3).
+The binary probabilities obtained by measuring Pi satisfy exactly
+
+  q_t=Tr Pi Y_t=16t/25 <=t,
+  p_t=Tr Pi G_t=(1/2)[1-tanh(r)(3h+4z)/(5r)].
+
+If z>=6h, then r>=z and tanh r<=1 imply p_t>=1/20.
+Binary data processing and binary entropy <=log 2 give
+
+  D(G_t||Y_t)>=D_bin(p_t||q_t)
+             >=p_t log(1/q_t)-log 2
+             >=(1/20)log(1/t)-log 2.                   (4.4)
+
+For the other direction use log G=log sigma+B-log Z, exactly. The
+retained low-level probability in Y is (1+8t)/10>=1/10, so
+
+  -Tr Y B >= -log 2+(1/10)log(1/t).
+
+Also Tr Y log Y>=-log 4 and -Tr Y log sigma>=log(5/2). Since the top
+log eigenvalue alpha+r is at least its (0,0) entry,
+Z>= (4/5)(1-t) >=2/5 for t<=1/2. Hence log Z>=-log(5/2), and
+
+  D(Y_t||G_t)>= (1/10)log(1/t)-3 log 2.                 (4.5)
+
+Equations (4.4)--(4.5) prove both divergences, whereas b tends to
+log(5/4)>0. At t=2^(-100), z>= (99/2)h>6h. The lower bounds become
+4 log 2 and 7 log 2. Also Z>1/2 and strict Golden--Thompson gives Z<1,
+which proves (4.1). These are analytic rational-parameter certificates;
+no floating-point entropy evaluation is being certified.
+
+Finally each difference block in the limit (4.3) is
+(1/20)[[1,-j*3],[-j*3,-1]], with eigenvalues +/-sqrt(10)/20.
+The full trace norm is therefore 2/sqrt(10), its square is 2/5, and
+4(1-Z) tends to 4/5. Their ratio tends to 1/2, as claimed.
+
+Corollary 4.1. The same obstruction to both entropy routes occurs at
+retained dimension three with THREE distinct faithful target eigenvalues
+and exact Q=I_3/3. On each flag extend the preceding data by
+
+  S_j^(3)=((2/3)S_j) direct-sum (1/6),
+  P_t^(3)=diag((2/3)(1-t),(2/3)t,1/3).
+
+The two reference blocks sum exactly to I_3/3. Their total state is
+faithful, and P_t^(3) is again a genuine marginal, for instance of the
+product source. The qutrit physical log multiplier restricts to the
+old log(2P_t) on the first two coordinates and is zero on the third.
+Hence
+
+  Z_3=(2/3)Z_2+1/3 ->13/15,
+  Y_3=(2/3)Y_2 direct-sum a third-coordinate state of mass 1/3,
+  G_3=alpha G_2 direct-sum (1-alpha) T_3, where T_3 is the normalized third-coordinate state,
+  alpha=2 Z_2/(2 Z_2+1) ->8/13.
+
+The direct sums here group retained invariant subspaces, including both
+flags. Relative entropy splits into a binary relative entropy of the
+subspace masses plus alpha D(G_2||Y_2) in one direction and
+(2/3)D(Y_2||G_2) in the other. Both divergences therefore persist while
+b_3 tends to log(15/13). At t=2^(-100), Z_2>1/2 implies alpha>1/2 and
+Z_3>2/3. Thus both relative entropies exceed 2b_3 explicitly.
+
+Even this qutrit entropy obstruction satisfies (S): block fidelity gives
+
+  F(G_3,Y_3)
+   =[(2/3)sqrt(Z_2)F(G_2,Y_2)+1/3]/sqrt(Z_3)
+   >=[(2/3)Z_2+1/3]/sqrt(Z_3)=sqrt(Z_3).
+
+Thus the entropy obstruction remains distinct from a trace-distance
+obstruction even with three faithful retained likelihood values.
+
+5. Exact Pinsker transfer and a physical-fiber characterization
+
+5a. What a successful comparator theorem would imply
+
+For every actual source rho with V*rho=P, the scalar-Q definitions give
+
+  Delta=D(rho||sigma)-D(P||I/d)
+       =D(rho||G)-log Z=a+b,                             (5.1)
+
+because Tr rho B=Tr P log(dP). This identity needs the TRUE marginal;
+substituting an arbitrary comparator for rho does not establish a
+physical score claim.
+
+If (W) is proved for that sigma,P, Pinsker, the triangle inequality,
+and scalar Cauchy--Schwarz imply
+
+  ||rho-Y||_1 <=sqrt(2a)+2sqrt b,
+  ||rho-Y||_1^2 <=6(a+b)=6 Delta.                        (5.2)
+
+If (S) is proved instead, keeping the exponential improves this to
+
+  ||rho-Y||_1^2 <=6[a+1-exp(-b)]
+                =6 Delta-6[b-1+exp(-b)].               (5.3)
+
+One does NOT need G to have marginal P for this forward implication.
+A counterexample to (S) or (W), however, need NOT violate (5.2).
+In particular taking rho=G is invalid unless V*G=P. A negative
+fidelity comparison is an even more remote obstruction. If a universal
+comparator result were available for faithful P, the actual score bound
+extends to singular P by rho_eta=(1-eta)rho+eta sigma and affinity of
+ordinary Petz; the physical entropy and return are continuous. A separate
+limit of the Gibbs comparator need not be assumed.
+
+For noncommuting retained qubits one can retain the entropy identity
+with B=V(log P-log Q), but the actual return is
+Y=sqrt(sigma)V(Q^(-1/2)P Q^(-1/2))sqrt(sigma), whose multiplier generally
+is NOT exp(log P-log Q). The two-eigenvalue theorem for the latter
+exponential therefore does not settle unrestricted C(2).
+
+5b. An exact test that does concern the actual score
+
+Fix any faithful sigma with actual marginal Q (not necessarily scalar),
+a faithful P, and let Y be the genuine ordinary Petz return defined just
+above. Put
+
+  I_sigma(P)=min_(rho>=0,Tr rho=1,V*rho=P) D(rho||sigma),
+  ell(P)=I_sigma(P)-D(P||Q).
+
+The pre-existing local global-matching supplier proves existence and
+uniqueness of the marginal-matched Gibbs state. The following dual form
+uses that supplier/standard Gibbs variational duality, not a new claim of
+priority for the matching method.
+
+For a Hermitian contraction H and real u define
+
+  M(u,H)= inf_(L=L*) {
+       log Tr exp(log sigma+uH+V(L))-Tr PL }
+       -u Tr HY+D(P||Q).                               (5.4)
+
+The infimum is attained uniquely modulo scalar L when P is faithful.
+It is a finite convex minimization in d^2-1 real retained coordinates:
+three for d=2 and eight for d=3. Its minimizing L is characterized by
+
+  rho_(u,H)=exp(log sigma+uH+V(L))/Tr exp(log sigma+uH+V(L)),
+  V*rho_(u,H)=P.                                       (5.5)
+
+Theorem 5. For c>0 the actual inequality
+
+  ||rho-Y||_1^2 <=c[D(rho||sigma)-D(P||Q)]                (5.6)
+
+for every rho in this fixed marginal fiber is equivalent to
+
+  M(u,H)<=c u^2/4                                      (5.7)
+
+for every u in R and every Hermitian contraction H. In (5.7) one may
+equivalently use u>=0 and H=2Pi-I with Pi any orthogonal projector.
+
+Proof. Gibbs variational duality with the marginal constraint gives
+
+ inf_L {log Tr exp(log sigma+uH+V(L))-Tr PL}
+   =sup_(rho in fiber){u Tr H rho-D(rho||sigma)}.        (5.8)
+
+Here equality follows explicitly by choosing the matched Gibbs state
+(5.5). The matching field exists for the positive reference
+exp(log sigma+uH) by the same strict convexity/coercivity proof as the
+local supplier. For every feasible rho, trace expansion gives the
+nonnegative difference D(rho||rho_(u,H)), proving weak duality and
+attainment directly. The logarithmic partition Hessian is a strictly
+positive covariance on non-scalar lifted directions at a faithful
+state; this gives uniqueness modulo the scalar gauge.
+
+For real x, x^2/c=sup_u (ux-c u^2/4). For Hermitian rho-Y,
+||rho-Y||_1=sup_(H=H*,||H||<=1) Tr H(rho-Y). Symmetry of this set also
+handles negative u. Taking these suprema and (5.8) proves precisely
+(5.6)<=> (5.7). For fixed u>=0 the expression M(u,H) is convex and
+continuous in H, since (5.8) expresses it as a supremum of affine
+functions. Its maximum on Hermitian contractions is attained at an
+extreme point, which is a Hermitian unitary 2Pi-I. This proves the last
+claim. The compact physical fiber includes singular states; their
+relative entropies are continuous for fixed faithful sigma. Thus no
+singular source is lost by the argument.
+
+A posteriori certification of the inner convex solve is also explicit.
+For ANY finite trial L, let rho_L denote the normalized Gibbs state,
+q_L=V*rho_L, delta=P-q_L, and let k=dim(E). Define
+
+  tau_L=rho_L+(I_E/k) tensor delta.
+
+This state has exactly marginal P and trace one. If
+||delta||_op/k < lambda_min(rho_L), it is faithful. Put
+
+  eta=log(1+||delta||_HS^2/[k lambda_min(rho_L)]).
+
+If M_L denotes (5.4) evaluated at this trial L, then rigorously
+
+  M_L-eta <= M(u,H) <= M_L.                             (5.9)
+
+Indeed weak duality using tau_L and trace expansion show that the
+upper-to-primal gap is D(tau_L||rho_L). For faithful rho and any state
+tau, scalar Jensen in the two eigenbases gives
+D(tau||rho)<=log Tr tau^2 rho^(-1). With E=tau-rho traceless, the last
+trace is 1+Tr E^2 rho^(-1)<=1+||E||_HS^2/lambda_min(rho). Here
+||E||_HS^2=||delta||_HS^2/k, proving (5.9). More explicitly the scalar
+Jensen weights are tau_i |<i_tau,j_rho>|^2 and the random variable is
+tau_i/rho_j, whose mean is Tr tau^2 rho^(-1).
+
+Thus certified enclosures with M_L-eta>c u^2/4 produce a strict physical
+score counterexample tau_L with EXACT P, without treating an optimizer
+residual as zero. Conversely M_L<=c u^2/4 certifies (5.7) at that fixed
+u,H. The strict lower eigenvalue condition and all quantities in (5.9)
+are directly computable. Floating-point evaluations alone are not
+certificates. fiber_dual.py implements the inner solve and this error
+bracket as an explicitly exploratory tool; certification would require
+outward bounds for its inputs and matrix functions.
+
+At u=0, M=-ell(P), so the negative baseline is the actual minimal
+conditional entropy loss. A strict violation of (5.7) supplies the
+faithful source (5.5) with exactly the true marginal. Indeed
+M=u Tr H(rho-Y)-Delta; M>c u^2/4 implies
+Delta<(Tr H(rho-Y))^2/c<=||rho-Y||_1^2/c.
+Conversely a strict score violation supplies H=sign(rho-Y) (extend
+arbitrarily on its kernel) and u=2||rho-Y||_1/c with a strict dual
+violation. This is an exact bidirectional physical test, not a
+sufficient comparator replacement.
+
+For c=6 the right side is 3u^2/2. To close unrestricted C(2) one would
+need to establish (5.7) for every faithful sigma,Q,P in retained
+dimension two, or produce a strict certified violation. To close the
+scalar-Q qutrit upper bound one needs the analogous all-eight-coordinate
+assertion (or a different physical proof). A proof of (S) or (W) in the
+scalar-Q qutrit class would suffice by 5a, but is not necessary for 5.7.
+The known retained-qubit lower bound six and the non-scalar examples
+from the local suppliers have not been altered by this study.
+
+5c. Compact outer interval and the conditional-curvature mechanism
+
+The supplementary private note conditional-dual-curvature.txt gives a
+useful refinement of the dual test. The covariance and Schur-complement
+calculation below were checked directly against (5.4)--(5.5). Define
+
+  C_tau(X,W)=Re integral_0^1 Tr tau^a (X-Tr(tau X)I)
+                              tau^(1-a)(W-Tr(tau W)I) da.
+
+Let tau_u denote the matched state (5.5). Implicit differentiation of
+its fixed marginal, or the Schur complement of the retained log-partition
+Hessian, gives
+
+  M'(u,H)=Tr H(tau_u-Y),
+  M''(u,H)=min_(K=K*) C_(tau_u)(H+V(K),H+V(K)).         (5.10)
+
+All fields are analytic at each finite u: the retained covariance is
+strictly positive on traceless fields, so the implicit function theorem
+applies at the unique optimizer. Explicitly, differentiating the retained
+gradient gives C_tau(H+V(L'),V(K))=0 for every K; differentiating the
+envelope derivative then proves (5.10). The scalar gauge drops out.
+Logarithmic mean <= arithmetic mean bounds covariance by ordinary
+variance. With delta(H)=inf_K ||H+V(K)||_op it follows that
+
+  0<=M''(u,H)<=delta(H)^2<=1.
+
+At u=0 put tau_0=Omega(P), the actual marginal-matched entropy optimizer,
+m=Tr H(tau_0-Y), and ell=ell(P). For u>=0 this gives the rigorous bound
+
+  M(u,H)-c u^2/4
+      <=-ell+u m-(c-2delta(H)^2)u^2/4.                 (5.11)
+
+Thus m_+^2<=(c-2delta(H)^2)ell for every extreme H is a sufficient
+fixed-fiber certificate for c>2. Keeping the actual conditional covariance
+rather than replacing it by its upper bound is the remaining coupled
+entropy mechanism. A simpler sufficient condition is
+||Omega(P)-Y||_1^2<=(c-2)ell(P), but this condition is ALREADY FALSE for
+unrestricted retained qubits at c=6. The pre-existing supplier
+../petz-matched-gibbs-sharp-six-hierarchical-proof.txt proves faithful
+matched-state ratios approaching six; its explicit hierarchical choice
+has limiting ratio 26/5>4. It was read here to avoid presenting the
+failed coefficient-four matched-state shortcut as an open supplier.
+This is a non-scalar, noncommuting Q mechanism, and it is not a refutation
+of the separate scalar-Q qutrit comparator bound.
+
+Finally, the exact physical supremum (5.8), true data processing, and
+||rho-Y||_1<=2 imply M(u,H)<=2u for u>=0. Therefore (5.7) is automatic
+when u>=8/c. It is enough to test
+
+  0<=u<=8/c, i.e. 0<=u<=4/3 for c=6.                   (5.12)
+
+For fixed sigma,P the remaining outer search consists of this compact
+scalar interval and the finite union of compact Grassmannians of joint
+projectors Pi. The retained inner search is the convex three- or
+eight-coordinate problem with the explicit error bracket (5.9). This
+provides a substantive finite computable characterization, including
+true-marginal correction and the precise baseline and curvature that a
+proof or strict counterexample must control. It does not replace a proof
+of the required global inequalities by numerical optimization.
+
+6. What the remaining mechanism must overcome
+
+For scalar-Q qutrits a failure of the proposed trace bound cannot come
+from a two-valued likelihood, the fixed #413 dilute construction at its
+explicit parameter, any sufficiently dilute fixed witness, or an
+infinitesimal fixed direction from the tracial target at a fixed faithful
+reference. The first remaining possibilities are finite three-level
+noncommutativity or a nonuniform boundary regime in which the reference,
+likelihood ratios and flag scales move together. This statement is an
+exclusion of the proved regimes, not a classification of all qutrit
+states or a claim that such a failure exists.
+
+The two simple entropy upper bounds in section 4 are unavailable even
+in a subclass satisfying the desired trace inequality. Spectral or
+geometric estimates must therefore control trace distance directly or
+retain a more refined coupled entropy quantity. The fixed-fiber dual
+(5.4) keeps the true marginal and the negative baseline ell(P), and it
+is a concrete route for both remaining score problems.
+
+The exploratory searches in explore.py and entropy_probe.py used
+ordinary floating point, finite samples, no certification and no
+exhaustiveness claim. Their results are saved only as research leads.
+The rigorous conclusions in this proof do not depend on those samples.
+certify.py and certificate-output.txt contain the exact rational replay
+for section 2 and rational checks of the explicit entropy parameters.
+No external writes, new worker, worktree, Lean invocation, or repository
+mutation was performed. All created artifacts are in this private
+research directory. Regenerable random-candidate binary files were
+removed after recording aggregate exploratory results.

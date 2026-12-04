@@ -1,0 +1,200 @@
+Independent audit of sharp-tracial-target-tangent.txt
+
+Verdict: PASS. The exact maximum formula, universal spectral upper
+bound, and faithful physical two-flag qubit attainment are correct.
+Sharpness is established for the fixed-reference comparator tangent
+ratio only. No substantive correction is required.
+
+Inputs and scope
+
+I read only ../sharp-tracial-target-tangent.txt and ../proof.txt. The
+dependence audited here is on Theorem 3 and its defining normalization;
+this is not an audit of the other theorems or their external suppliers.
+No other review inputs, Git, Lean, workers, remote operations, or
+worktree changes were used. This audit.txt is the sole created artifact.
+
+1. Recheck of the required part of Theorem 3
+
+Center H by subtracting Tr(H)/d times I, without changing P_t. Set
+K=I_E tensor H and c(t)=log(Tr exp(tH)/d), so B_t=tK-c(t)I.
+The actual reference marginal Q=Tr_E sigma=I/d implies
+
+  Tr sigma K=0,
+  c''(0)=Tr H^2/d=Tr sigma K^2.
+
+For F(t)=Tr exp(log sigma+tK), Duhamel differentiation gives
+F'(0)=0 and F''(0)=Tr K K_sigma(K). Since Z_t=exp(-c(t))F(t),
+
+  1-Z_t=t^2 q+O(t^3),
+  q=(Tr sigma K^2-Tr K K_sigma(K))/2.
+
+Also Z'_0=0, so normalization of G contributes no first-order term.
+Differentiating Y and G gives
+
+  E=(G-Y)'_0=K_sigma(K)-sqrt(sigma)K sqrt(sigma).
+
+In any joint eigenbasis of sigma these identities are exactly
+
+  E_ij=(L_ij-g_ij)K_ij,
+  q=sum_{i<j}(A_ij-L_ij)|K_ij|^2.
+
+Here equal eigenvalues, including distinct indices in a degenerate
+eigenspace, contribute zero. A_ij>L_ij whenever s_i differs from s_j.
+Thus q>0 precisely when [sigma,K] is nonzero. In that case analyticity
+and the trace-norm Lipschitz bound imply the two-sided limit
+
+  lim_{t->0} ||G_t-Y_t||_1^2/(1-Z_t)=||E||_1^2/q.
+
+In particular the relevant limit exists, rather than merely a limsup.
+Moreover L_ij>g_ij for unequal positive eigenvalues, so this limit is
+positive in every noncommuting direction. For a commuting direction,
+the exponential and sandwich coincide and have trace one for all t;
+the undefined 0/0 quotient is not included in the sharpness assertion.
+
+2. Universal upper bound, including all environment coherences
+
+Define A_sigma(X)=(sigma X+X sigma)/2. This is a strictly positive
+operator on the real Hilbert space of Hermitian joint matrices, with
+inner product Tr XY. For S=sign(E), weighted Cauchy--Schwarz gives
+
+  ||E||_1^2=(Tr SE)^2
+    <=[Tr S A_sigma(S)] [Tr E A_sigma^{-1}(E)]
+    <=Tr E A_sigma^{-1}(E),
+
+because Tr S A_sigma(S)=Tr sigma S^2<=Tr sigma=1. This argument does
+not require S, E, K, or sigma to respect any environment decomposition.
+In the joint eigenbasis A_sigma acts entrywise by A_ij, hence
+
+  ||E||_1^2
+    <=sum_{i<j} 2(L_ij-g_ij)^2 |K_ij|^2/A_ij.
+
+All joint off-diagonal matrix elements are included. In particular no
+environment coherence or cross-environment matrix element was dropped;
+the block form used below is needed only to prove attainability.
+
+For an unequal spectral pair put x=|log(s_i/s_j)|/2>0 and
+g=sqrt(s_i s_j). Then A=g cosh x and L=g sinh(x)/x, so exactly
+
+  2(L-g)^2/[A(A-L)]
+    =f(x):=2(sinh(x)/x-1)^2/
+            [cosh(x)(cosh(x)-sinh(x)/x)].
+
+Termwise comparison against q therefore proves
+
+  ||E||_1^2 <= (sup_{x>0} f(x)) q
+
+in every finite retained and environment dimension. This verifies the
+claimed exact spectral upper bound, including its factor of two.
+
+3. Endpoint behavior, maximum, and strict bound below 1/3
+
+For x>0, g<L<A. Comparing the even power series gives
+L<=(A+2g)/3, strictly for x>0. With a=L-g and b=A-g this says
+0<a<=b/3, and consequently
+
+  f(x)=2a^2/[A(b-a)] <=b/(3A)
+       =(1-sech x)/3 <1/3.
+
+The denominator is positive throughout (0,infinity). At zero,
+
+  sinh(x)/x-1=x^2/6+O(x^4),
+  cosh(x)-sinh(x)/x=x^2/3+O(x^4),
+  f(x)=x^2/6+O(x^4).
+
+At infinity it is convenient to divide numerator and denominator by
+cosh(x)^2:
+
+  f(x)=2(tanh(x)/x-sech(x))^2/(1-tanh(x)/x)
+       ~2/x^2.
+
+Thus f extends continuously with value zero at both endpoints. It is
+strictly positive in the interior. Choosing any interior positive
+value, the endpoint limits exclude neighborhoods of zero and infinity
+from a maximizing sequence; the maximum is attained on a compact
+interior interval. Since its maximizer is finite and positive, the
+pointwise strict bound proves max f<1/3. This last compactness step is
+essential: pointwise strictness alone would not bound a supremum
+strictly below 1/3.
+
+The decimal 0.18141 is explicitly nonessential orientation in the
+target note. The exact characterization and this audit do not depend
+on a numerical maximization or a uniqueness claim for its maximizer.
+
+4. Physical qubit construction and equality for every fixed x>0
+
+Let E and R both have dimension two and use the stated blocks
+
+  S_+=diag(e^x,e^(-x))/(4 cosh x),
+  S_-=diag(e^(-x),e^x)/(4 cosh x),
+  sigma=S_+ direct-sum S_-, H=X=[[0,1],[1,0]].
+
+Every eigenvalue is positive for every finite x, each block has trace
+1/2, and S_++S_-=I/2. Hence sigma is a faithful density with its actual
+partial-trace marginal Q=I/2, not merely a formally assigned Q.
+The actual target and an explicit faithful source are
+
+  P_t=(I+tanh(t)X)/2,
+  rho_t=(P_t/2) direct-sum (P_t/2).
+
+For every finite real t, rho_t has trace one, is faithful, and has true
+retained marginal P_t. The lifted H fails to commute with sigma for
+x>0. Thus the construction is an actual instance of the definitions,
+with the original physical Q and P, and Y is the ordinary Petz return
+of this source under partial trace.
+
+Each of the two within-flag pairs has
+
+  A=1/4, g=1/(4 cosh x), L=tanh(x)/(4x).
+
+K has entry one on these pairs and zero elsewhere. Consequently
+
+  E=(L-g)X direct-sum (L-g)X,
+  ||E||_1=4(L-g), q=2(A-L)>0,
+  ||E||_1^2/q=8(L-g)^2/(A-L)
+              =2(L-g)^2/[A(A-L)]=f(x).
+
+The weighted trace-dual bound is exactly saturated: S=X direct-sum X
+satisfies S^2=I and E=4(L-g) A_sigma(S). The spectral comparison is
+also saturated because both contributing pairs have the same x.
+This verifies equality for every fixed finite positive x, rather than
+only an approximation based on large or small spectral gaps.
+
+As a further direct check, writing r=sqrt(x^2+t^2), the exact matrices
+on flag j=+1,-1 are
+
+  Z_t=cosh r/(cosh x cosh t),
+  (G_t)_j=[I+(tanh r/r)(j x Z_pauli+tX)]/4,
+  (Y_t)_j=[I+j tanh(x) Z_pauli+sech(x)tanh(t)X]/4.
+
+They give E_j=(tanh(x)/x-sech(x))X/4 and
+q=(1-tanh(x)/x)/2, reproducing the same f(x) without using the
+general spectral calculation.
+
+5. Precisely what is sharp
+
+The universal upper bound and the physical witness together prove
+
+  sup_{fixed faithful actual sigma, fixed noncommuting H}
+      lim_{t->0} ||G_t-Y_t||_1^2/(1-Z_t)
+    =max_{x>0} f(x).
+
+Choosing a finite interior maximizer makes this an attained tangent
+limit with a fixed faithful reference. It is not an assertion that a
+nonzero finite t attains this ratio. Nor is it a uniform remainder
+bound when x, sigma, dimension, or H changes with t. In particular the
+x->infinity endpoint leaves every uniform spectral floor, whereas
+x=0 is commuting; the displayed endpoint limits concern f and do not
+justify dividing by q at those degenerate endpoints or exchanging
+joint parameter limits.
+
+Finally G is a Gibbs comparator, not automatically a source with
+marginal P_t. Physical realizability of P_t does not change that fact.
+For the displayed witness, for example,
+
+  Tr_E G_t=[I+(t tanh(r)/r)X]/2,
+
+which differs from P_t for x>0 and t!=0: tanh(u)/u is strictly
+decreasing for u>0. Thus the equality just proved supplies no sharp
+constant for ||rho_t-Y_t||_1^2 divided by the physical entropy loss.
+It also supplies no finite-excursion comparator optimum. The target
+note expressly makes these scope distinctions, correctly.

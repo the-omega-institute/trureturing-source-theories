@@ -1,0 +1,25 @@
+## 314. Direct trace comparison and the exact physical objects
+
+This append develops the independently reviewed direct-Petz study after [Theory #413](https://github.com/the-omega-institute/trureturing-source-theories/pull/413). Its antecedents are Continuation I Theorem 42.1 and this volume §§301–306, read at `361600c5b803a42c295d7fc2e900b04fee6388ed`. The distinct commuting-qutrit obstruction in §§307–313 remains unchanged. Logarithms are natural, trace norm is unhalved, and tensor order is environment $E$ then retained system $R$. Write $k=\dim E$, $d=\dim R$, $V(L)=I_E\otimes L$, and $V^*=\operatorname{Tr}_E$.
+
+For faithful densities $\sigma,P$, always use the actual $Q=V^*\sigma$ and the genuine ordinary Petz return
+
+$$
+Y=\sqrt\sigma\,V(Q^{-1/2}PQ^{-1/2})\sqrt\sigma.
+$$
+
+Every source in the physical fiber satisfies $V^*\rho=P$; for example $\rho=(I_E/k)\otimes P$. In the scalar-reference case $Q=I/d$, put
+
+$$
+B_{\rm ph}=V(\log(dP)),\quad \Omega=e^{\log\sigma+B_{\rm ph}},\quad
+Z=\operatorname{Tr}\Omega,\quad G=\Omega/Z,\quad b=-\log Z.
+$$
+
+Then $0<Z\le1$, $\operatorname{Tr}Y=1$, and the true loss is
+
+$$
+\Delta=D(\rho\Vert\sigma)-D(P\Vert Q)=D(\rho\Vert G)+b.
+$$
+
+This identity uses the true marginal. Neither $G$ nor $Y$ is generally in the fiber. Theorem 42.1 covers all scalar-reference retained qubits and the scalar-reference qutrit targets with at most two eigenvalues. It does not cover general noncommuting $P,Q$: then $e^{\log P-\log Q}$ generally differs from $Q^{-1/2}PQ^{-1/2}$.
+

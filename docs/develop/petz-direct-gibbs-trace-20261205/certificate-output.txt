@@ -1,0 +1,4 @@
+CERTIFIED: t=Tr exp(A)exp(B)>8000000; z=Tr exp(A+B)<32000; T=Tr exp(B)<9000000.
+CERTIFIED using analytic bounds in proof.txt: #413 trace ratio <= 2*10^(-24) < 1.
+CERTIFIED: faithful scalar-Q qubit entropy obstruction at t=2^(-100), with D(G||Y)>=4 log 2 and D(Y||G)>=7 log 2, whereas 0<b<log 2.
+All certificate assertions passed. No claim of a trace-distance counterexample.

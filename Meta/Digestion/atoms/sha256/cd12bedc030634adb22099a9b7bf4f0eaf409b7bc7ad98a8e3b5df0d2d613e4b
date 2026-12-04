@@ -1,0 +1,13 @@
+**Corollary 316.2 (Three distinct faithful qutrit likelihoods).** On each flag set $S_j^{(3)}=(2S_j/3)\oplus(1/6)$ and $P_t^{(3)}=\operatorname{diag}(2(1-t)/3,2t/3,1/3)$. The exact reference marginal is $I_3/3$; a product source realizes this faithful target. Both entropy ratios to $-\log Z_3$ are unbounded, and both coefficient-two routes fail already at $t=2^{-100}$.
+
+Proof. Group both flags by retained invariant subspace and let $T_3$ be the normalized third-coordinate state. The correct weights, explicitly clarifying the third-block wording in the study, are
+
+$$
+Z_3=(2/3)Z_2+1/3\to13/15,\quad
+Y_3=(2/3)Y_2\oplus(1/3)T_3,\quad
+G_3=\beta G_2\oplus(1-\beta)T_3,\quad
+\beta=2Z_2/(2Z_2+1)\to8/13.
+$$
+
+Entropy splits into a nonnegative binary term plus $\beta D(G_2\Vert Y_2)$ or $(2/3)D(Y_2\Vert G_2)$. At the explicit parameter $\beta>1/2$, $Z_3>2/3$, so both exceed $2\log(3/2)>2b_3$. The target has three distinct eigenvalues. This still is not a trace-distance obstruction: block fidelity and the qubit theorem give $F(G_3,Y_3)=[(2/3)\sqrt{Z_2}F(G_2,Y_2)+1/3]/\sqrt{Z_3}\ge\sqrt{Z_3}$. $\square$
+

@@ -1,0 +1,15 @@
+**Proposition 318.2 (Explicit residual correction and rigorous two-sided bracket).** For any finite trial $L$, let $\rho_L$ be its normalized Gibbs state, $q_L=V^*\rho_L$, $\delta=P-q_L$ and
+
+$$
+\widehat\rho_L=\rho_L+(I_E/k)\otimes\delta.
+$$
+
+If $\|\delta\|_{\rm op}/k<\lambda_{\min}(\rho_L)$, this is an actual faithful density with exact marginal $P$. If $M_L$ is the trial expression defining $M$, then
+
+$$
+M_L-\eta\le M(u,H)\le M_L,\qquad
+\eta=\log\left(1+\frac{\|\delta\|_{\rm HS}^2}{k\lambda_{\min}(\rho_L)}\right).
+$$
+
+Proof. The correction has zero trace and exactly the missing marginal; Weyl's inequality proves strict positivity. The trial-dual minus this feasible primal objective is $D(\widehat\rho_L\Vert\rho_L)$. For faithful $\rho$ and any state $\tau$, Jensen with weights $\tau_i|\langle i_\tau,j_\rho\rangle|^2$ and variable $\tau_i/\rho_j$ gives $D(\tau\Vert\rho)\le\log\operatorname{Tr}\tau^2\rho^{-1}$. With $E=\tau-\rho$ traceless the last trace is $1+\operatorname{Tr}E^2\rho^{-1}\le1+\|E\|_{\rm HS}^2/\lambda_{\min}(\rho)$; here $\|E\|_{\rm HS}^2=\|\delta\|_{\rm HS}^2/k$. Weak duality proves both bounds. Thus an outward-certified $M_L-\eta>cu^2/4$ supplies the explicit true-marginal counterexample $\widehat\rho_L$, while $M_L\le cu^2/4$ certifies only that particular $u,H$. This theorem is a feasibility certificate recipe, not a reported numerical strict violation; an optimizer residual is never treated as zero. $\square$
+

@@ -1,0 +1,44 @@
+**Theorem 317.1 (Exact attained comparator coefficient).** Fix any faithful $\sigma$ in finite dimension with actual $Q=I/d$, and any fixed Hermitian $H$. Set $P_t=e^{tH}/\operatorname{Tr}e^{tH}$ and use the physical objects of §314. For noncommuting $[\sigma,V(H)]\ne0$, the tangent limit exists and
+
+$$
+\lim_{t\to0}\frac{\|G_t-Y_t\|_1^2}{1-Z_t}\le L_*:=\max_{x>0}
+\frac{2(\sinh(x)/x-1)^2}{\cosh(x)(\cosh(x)-\sinh(x)/x)}<\frac13.
+$$
+
+The dimension-independent constant $L_*$ is exact and attained as a tangent limit by a fixed faithful two-flag retained qubit reference.
+
+Proof. Center $H$ so $\operatorname{Tr}H=0$, write $K=V(H)$, and diagonalize $\sigma$ with eigenvalues $s_i>0$. Put $A_{ij}=(s_i+s_j)/2$, $g_{ij}=\sqrt{s_is_j}$ and $L_{ij}=(s_i-s_j)/(\log s_i-\log s_j)$, continued to $s_i$ at equality. Duhamel differentiation and the actual marginal identity give
+
+$$
+E=(G-Y)'_0,\quad E_{ij}=(L_{ij}-g_{ij})K_{ij},\qquad
+1-Z_t=t^2q+O(t^3),\quad q=\sum_{i<j}(A_{ij}-L_{ij})|K_{ij}|^2.
+$$
+
+Indeed $\operatorname{Tr}\sigma K=0$ and $\operatorname{Tr}\sigma K^2=\operatorname{Tr}H^2/d$ cancel the target normalizer terms. Equal eigenvalues contribute zero; $q>0$ exactly in the noncommuting case. For $\mathcal A_\sigma(T)=(\sigma T+T\sigma)/2$, weighted Cauchy–Schwarz against $S=\operatorname{sign}E$ gives
+
+$$
+\|E\|_1^2\le\operatorname{Tr}E\mathcal A_\sigma^{-1}(E)
+=\sum_{i<j}\frac{2(L_{ij}-g_{ij})^2}{A_{ij}}|K_{ij}|^2,
+$$
+
+because $\operatorname{Tr}\sigma S^2\le1$. This includes all environment coherences. For an unequal pair write $s_i=ge^x,s_j=ge^{-x}$, up to interchange. Then $A=g\cosh x$, $L=g\sinh(x)/x$, and $2(L-g)^2/[A(A-L)]$ is exactly the function $f(x)$ displayed above. Summandwise comparison proves $\|E\|_1^2\le L_*q$.
+The even power series give $g<L\le(A+2g)/3<A$, hence $f(x)\le(A-g)/(3A)<1/3$. Moreover $f(x)=x^2/6+O(x^4)$ at zero and $f(x)\sim2/x^2$ at infinity. Its positivity and continuity therefore force a maximum at a finite positive point, proving the strict maximum bound.
+
+For each fixed finite $x>0$, use
+
+$$
+S_+=\frac{\operatorname{diag}(e^x,e^{-x})}{4\cosh x},\quad
+S_-=\frac{\operatorname{diag}(e^{-x},e^x)}{4\cosh x},\quad
+\sigma=S_+\oplus S_-,\quad H=X.
+$$
+
+This reference is faithful with actual $Q=I/2$. The exact target $P_t=(I+\tanh(t)X)/2$ is realized by $(P_t/2)\oplus(P_t/2)$. Both contributing spectral pairs have $A=1/4$, $g=1/(4\cosh x)$, $L=\tanh(x)/(4x)$, giving $\|E\|_1=4(L-g)$, $q=2(A-L)$ and $\|E\|_1^2/q=f(x)$. Choose a finite maximizer of $f$ and keep that faithful reference fixed while $t\to0$. For an additional exact check, with $r=\sqrt{x^2+t^2}$ the blocks are
+
+$$
+Z_t=\frac{\cosh r}{\cosh x\cosh t},\quad
+(G_t)_j=\tfrac14[I+(\tanh r/r)(jxZ_p+tX)],\quad
+(Y_t)_j=\tfrac14[I+j\tanh(x)Z_p+\operatorname{sech}(x)\tanh(t)X].
+$$
+
+Thus the attained limit concerns the comparator: $V^*G_t=[I+(t\tanh(r)/r)X]/2\ne P_t$ for $x>0,t\ne0$. If $[\sigma,K]=0$, $G_t=Y_t$, $Z_t=1$ exactly and no $0/0$ ratio is asserted. $\square$
+

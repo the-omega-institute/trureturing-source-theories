@@ -1,0 +1,23 @@
+**Theorem 318.1 (Physical-fiber equivalence without commuting outputs).** Fix faithful $\sigma,P$, their actual $Q=V^*\sigma$, and the ordinary $Y$ from §314, without assuming $[P,Q]=0$. For Hermitian contraction $H$ and real $u$ put
+
+$$
+M(u,H)=\inf_{L=L^*}\{\log\operatorname{Tr}e^{\log\sigma+uH+V(L)}-\operatorname{Tr}PL\}
+-u\operatorname{Tr}HY+D(P\Vert Q).
+$$
+
+For $c>0$, $\|\rho-Y\|_1^2\le c\Delta$ for every $V^*\rho=P$ if and only if $M(u,H)\le cu^2/4$ for every real $u$ and Hermitian contraction $H$. Equivalently it suffices to test $u\ge0$ and $H=2\Pi-I$ for all orthogonal joint projectors $\Pi$.
+
+Proof. Gauge-fix $\operatorname{Tr}L=0$. With $A=\log\sigma+uH$, the inner objective is bounded below by $\lambda_{\max}(L)-\operatorname{Tr}PL-\|A\|$. For $p_{\min}=\lambda_{\min}(P)>0$ the first two terms are at least $p_{\min}d\lambda_{\max}(L)$, which grows linearly in $\|L\|$ on this traceless space for $d>1$. Thus a minimizer exists ($d=1$ has no nontrivial field). The log-partition Hessian is strictly positive on nonscalar lifted fields at a faithful Gibbs state, so the minimizer is unique modulo scalars. Stationarity gives the exactly feasible state
+
+$$
+\tau_u=\frac{e^{\log\sigma+uH+V(L(u))}}{\operatorname{Tr}e^{\log\sigma+uH+V(L(u))}},\qquad V^*\tau_u=P.
+$$
+
+For any feasible $\rho$, trace expansion shows that the trial inner objective minus $u\operatorname{Tr}H\rho-D(\rho\Vert\sigma)$ equals $D(\rho\Vert\rho_L)\ge0$. At the minimizing feasible Gibbs state it vanishes. Consequently
+
+$$
+M(u,H)=\sup_{V^*\rho=P}\{u\operatorname{Tr}H(\rho-Y)-\Delta\}.
+$$
+
+Trace-norm duality and $x^2/c=\sup_{u\in\mathbb R}(ux-cu^2/4)$ give the stated equivalence by exchanging suprema. Symmetry allows $u\ge0$. For fixed $u$, $M$ is continuous convex in $H$, so its maximum over Hermitian contractions occurs at an extreme Hermitian unitary $2\Pi-I$. These projectors form a continuum, not a finite preferred-basis list. Singular sources are included by continuity against faithful $\sigma$. $\square$
+

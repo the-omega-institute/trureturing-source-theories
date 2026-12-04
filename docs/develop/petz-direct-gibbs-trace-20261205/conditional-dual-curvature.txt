@@ -1,0 +1,16 @@
+Conditional BKM curvature of the exact fixed-marginal score dual
+
+Keep the physical fiber, faithful reference sigma, faithful retained P, Q=Tr_E sigma, true ordinary Petz return Y and score dual M(u,H) from proof.txt, Theorem 5. No commutation of P,Q is used. On the traceless retained field adopt the unique minimizing field L(u) and write tau_u for its feasible Gibbs state. All fields and states are real analytic at finite u. Define the real symmetric Gibbs covariance
+ C_tau(X,W)=Re integral_0^1 Tr tau^a (X-Tr(tau X)I) tau^(1-a) (W-Tr(tau W)I) da.
+It is positive definite on Hermitian matrices modulo scalars. Differentiating the finite matrix log partition using Duhamel identifies this as its exact Hessian. The retained Hessian at the optimizer is the restriction C_tau(V(L),V(L)), positive definite on traceless L because V is the faithful partial-trace adjoint I_E tensor L. The implicit function theorem applied to the marginal constraint therefore gives the asserted analyticity of L(u), using uniqueness of the solution on the whole real u axis.
+
+The envelope derivative and conditional covariance are
+ M'(u,H)=Tr H(tau_u-Y),
+ M''(u,H)=min_(K=K*) C_(tau_u)(H+V(K),H+V(K)).
+Indeed the derivative of the retained gradient with fixed P is zero. It gives C_(tau_u)(H+V(L'(u)),V(K))=0 for all retained fields K. Envelope differentiation then gives M''=C_(tau_u)(H,H+V(L'))=C_(tau_u)(H+V(L'),H+V(L')), exactly the squared residual after orthogonal projection off the retained directions in the covariance. This is the Schur complement of the retained-field block and separately retains the ordinary Y, which need not be feasible in the marginal constraint.
+
+For any state tau and real Hermitian X, C_tau(X,X)<=Tr tau (X-Tr tau X)^2. In an eigenbasis this follows by applying the logarithmic-mean <= arithmetic-mean inequality to every pair of eigenvalues, including repetitions. The ordinary variance is at most ||X||_infty^2. Define delta(H)=inf_K ||H+V(K)||_infty, where scalars are included among retained fields. Then 0<=M''(u,H)<=delta(H)^2 at every finite u. At u=0 write ell=I_sigma(P)-D(P||Q)>=0 and m=Tr H(tau_0-Y). The exact quantifier-reducing estimate is
+ M(u,H) - c u^2/4 <= -ell+u m - (c-2delta(H)^2)u^2/4,  u>=0.
+For c>2 and Hermitian contractions H, a sufficient fixed-fiber certificate is m_+^2<= (c-2delta(H)^2)ell for every extreme H=2Pi-I. This retains the sharper conditional curvature when the contrast is close to retained observables. The simpler dimension-free certificate for all H is ||tau_0-Y||_1^2<=(c-2)ell. The latter also follows directly from exact Gibbs Pythagoras, Pinsker, and the triangle inequality. It identifies the actual marginal-matched state as a potential proof target.
+
+Finally, the physical dual sup representation gives M(u,H)<=2u for u>=0 since every true loss is nonnegative and both rho,Y are densities with ||H||<=1. Therefore it is enough in the exact score test to consider 0<=u<=8/c (for c=6, 0<=u<=4/3). This is a compact scalar interval for the exact Hermitian projector dual. These curvature and interval conclusions hold in any dimension, with faithful sigma,P fixed, without a commuting-output assumption. They sharpen the test and give a sufficient route, but leave the actual global score inequality to be proved or refuted.
