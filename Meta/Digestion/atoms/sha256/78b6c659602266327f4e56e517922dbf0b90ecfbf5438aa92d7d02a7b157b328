@@ -1,0 +1,24 @@
+**Theorem 97.3 (Wide-guard converse with the same graph and uncut rewards).** Fix the primitive Alice graph, its prescribed start, every nonconstant uncut action $s_ex+k_e$ and its constant uncut mean gain $\tau_e$, and any constant matrices. If an SCC of the orientation lift has both positive and negative cycle displacements and rational cycle rank two, then these same data admit physical matrices over $K$ with sufficiently wide guards and infinitely many reachable profiles. No new Alice edges are needed. Thus Theorem 97.1 is an exact criterion, based on this lift alone, for finiteness for every choice of physical guard widths. Failure of the test need not make a particular narrow-guard instance infinite.
+
+Proof. At a fixed lifted vertex in the bad SCC, transport a positive cycle to that vertex by fixed directed connectors and repeat the cycle enough times to dominate the connectors; do the same for a negative cycle. This gives positive and negative closed-walk shifts there. Moreover every original cycle shift belongs to the rational span of shifts of closed walks based there: subtract the shift of its two connectors without that cycle from the shift with the cycle inserted. Fix a positive based shift $p$ and a negative based shift $n$. If $n/p$ is irrational use them. Otherwise rank two gives a based closed walk of shift $h$ irrational relative to $p$; following it by sufficiently many copies of the negative walk makes its shift negative while preserving that irrationality. We obtain two actual closed edge words at one lifted vertex with shifts $p,-q$, $p,q>0$, $p/q\notin\mathbb Q$. Both return the lifted orientation.
+
+For each nonconstant edge use a common large $R\in K$, $R>0$, and the actual matrix
+
+$$
+Q_e(R)=\begin{pmatrix}\tau_e+k_e/2&\tau_e+k_e/2+R\\
+\tau_e-k_e/2+R&\tau_e-k_e/2\end{pmatrix}
+\tag{97.8}
+$$
+
+when $s_e=1$; exchange its two input rows when $s_e=-1$. Direct minima give
+
+$$
+x'=\operatorname{clip}_{[-R,R]}(s_ex+k_e),\qquad
+m'-m=\tau_e-\tfrac12|s_ex+k_e-x'|.
+\tag{97.9}
+$$
+
+Thus every uncut affine action and uncut reward is unchanged, with strict clips still resets. Retain the original constant matrices. Choose a fixed Alice connector from $v_0$ to the underlying vertex of the two closed words. Compute it from physical $x=0$ using the affine actions on nonconstant steps and the original constant maps otherwise, before choosing $R$. Choose orientation bookkeeping along this connector to end in the selected lifted orientation; its initial sign is arbitrary and signs may restart at constants. This is bookkeeping only and changes no physical score. Let its final signed difference be $y_0$.
+
+At macro endpoints in $[y_0,y_0+p+q)$ use the positive word if $y<y_0+q$ and the negative word otherwise. The return map is addition of $p$ modulo $p+q$. Irrationality makes all its iterates distinct. There are only finitely many within-word affine isometries; their images of the closed starting band have a finite absolute bound. Choose $R$ strictly larger than this bound, the connector's intermediate absolute differences, and all within-row column differences of retained constant matrices. All intended nonconstant steps are physically uncut, and the actual constant steps agree with the computed connector. Hence every constructed macro endpoint is physically attained from zero, and infinitely many $(v,x)$ are distinct. This proves the converse on the same graph and with the same uncut rewards. It is a reachability obstruction, not an impossibility theorem for computing the one limiting value.
+

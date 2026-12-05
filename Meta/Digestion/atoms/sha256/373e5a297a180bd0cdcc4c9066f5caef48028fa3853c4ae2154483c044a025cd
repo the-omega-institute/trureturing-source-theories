@@ -1,0 +1,52 @@
+**Theorem 97.6 (Separated critical components have exactly a reciprocal-width gap).** Under the interior-slope hypotheses of Theorem 97.5, suppose every cyclic critical SCC has one strict sign on its simple cycle shifts. Let $a=|V_A|$, $d_{\max}=\max_e|d_e|$, and let $\mu>0$ be the minimum of $|\sum_Cd_e|/|C|$ over critical simple cycles (use $1$ if there are none). Let $c_0$ be the least positive slack on noncritical edges (use $1$ if none exist). Put
+
+$$
+A_R=a(a+1)+\frac{a(2R+a d_{\max})}{\mu},\qquad
+\varepsilon_R=\min\left(\frac{c_0}{A_R+1},\;\mu\delta\right),\qquad \delta=\tfrac12-|h|.
+\tag{97.14}
+$$
+
+For every finite $R>0$, $V_R\le\Lambda-\varepsilon_R<\Lambda$. There are computable constants $\kappa,B_1,R_0>0$, independent of $R$, such that
+
+$$
+\frac{\kappa}{R}\le\Lambda-V_R\le\frac{B_1}{R}\qquad(R\ge R_0,\ R\in K).
+\tag{97.15}
+$$
+
+Thus the preceding equality alternative and this separated alternative form an exact wide-radius dichotomy. The theorem does not assert $V_R\in K$ for arbitrary finite $R$ in the separated case.
+
+Proof. In a consecutive critical run, the critical condensation DAG visits at most $a$ SCCs, with at most $a-1$ crossing edges. In one internal piece, delete simple cycles, leaving a path of at most $a$ steps and displacement at most $a d_{\max}$. The cycles have one strict sign. If $Z_i$ is the sum of $|z|$ in that piece, the physical displacement identity $\sum d_e=x_{\rm end}-x_{\rm start}+\sum z$ bounds the absolute sum of its deleted cycle shifts by $2R+a d_{\max}+Z_i$. Their total length is at most this quantity divided by $\mu$. The internal length is therefore at most
+
+$$
+a+(2R+a d_{\max}+Z_i)/\mu.
+\tag{97.16}
+$$
+
+For acyclic pieces the same bound holds without deleted cycles. Sum (97.16) over the at most $a$ pieces and add crossings to bound each critical run by $A_R+Z_{\rm run}/\mu$. A physical length-$n$ word with $k$ noncritical steps and total clipped amount $Z$ has at most $k+1$ critical runs, hence
+
+$$
+n\le(A_R+1)k+A_R+Z/\mu.
+\tag{97.17}
+$$
+
+By (97.13) the cumulative loss from $n\Lambda$, apart from bounded boundary terms at fixed $R$, is at least $c_0k+\delta Z\ge\varepsilon_R(n-A_R)$. Taking the maximum over all words and then the limiting rate proves the strict upper bound in (97.14). In particular write $A_R=\alpha R+\beta$ with $\alpha=2a/\mu$ and $\beta=a(a+1)+a^2d_{\max}/\mu$. For $R\ge1$,
+
+$$
+\varepsilon_R\ge\frac{\kappa}{R},\qquad
+\kappa=\min\left(\frac{c_0}{\alpha+\beta+1},\;\mu\delta\right)>0.
+\tag{97.18}
+$$
+
+For the matching construction, interior optimality in (97.11) implies that zero belongs to the convex hull of the slopes of its active cycle lines: otherwise moving $h$ slightly toward decreasing all active lines decreases their finite maximum, since inactive lines have positive separation. In the separated case no active cycle has zero displacement. There must therefore be maximizing cycles $P,N$ of total shifts $p>0,-q<0$, based at vertices $u,v$ in different critical SCCs. Choose fixed physical directed paths $J:u\to v$ and $H:v\to u$ in the original strongly connected Alice graph. Let $d_0$ be their combined displacement and $L_0$ their combined slack. Both cycles are critical. Also $L_0>0$: if both paths had zero total slack, every edge on them would be critical and the two cycles would lie in the same critical SCC.
+
+For large integers $k$ set $\ell=\lfloor(kp+d_0)/q\rfloor\ge0$ and $D_k=kp+d_0-\ell q\in[0,q)$. At $u$ use the two actual physical closed words
+
+$$
+P^kJN^\ell H,\qquad P^kJN^{\ell+1}H,
+\tag{97.19}
+$$
+
+of shifts $D_k$ and $D_k-q$. If $D_k=0$, repeat the first. Otherwise, after a fixed connector from $v_0$ with endpoint $x_0$, keep macro endpoints in $[x_0,x_0+q)$: use the first word below $x_0+q-D_k$, and the second at or above it. This is addition of $D_k$ modulo $q$. Since $\ell=O(k)$, the finite prefix shifts inside $P,N,J,H$ give a computable constant $C\ge1$ such that every absolute physical prefix difference in this construction, including the initial connector and all starts in the band, is at most $C(k+1)$. For example bound each repeated cycle by its repetition count times its absolute total shift plus its maximum within-cycle prefix shift, and add the fixed connector and band bounds; all these constants are independent of $R,k$.
+
+For sufficiently large $R$ choose $k=\lfloor R/(2C)\rfloor$ large enough that $\ell\ge0$. Since $C(k+1)\le R$ for $R\ge2C$, every step is physically uncut. Both macro words have length at least $k$ and exactly $L_0$ slack; no guards or actual matrices have been substituted by virtual jumps. At fixed $R$ the initial connector and an unfinished macro word contribute bounded terms. In (97.13) the complete macro words have total slack at most $L_0n/k+O_R(1)$ and no clipping; telescoping and the free-endpoint correction therefore give $V_R\ge\Lambda-L_0/k$. For $R\ge4C$, $k\ge R/(4C)$, so (97.15) holds with $B_1=4CL_0$ and a computable $R_0$ absorbing the earlier thresholds. This proves both quantitative orders using legal duration-one physical words and literal offline Bob minima.
+

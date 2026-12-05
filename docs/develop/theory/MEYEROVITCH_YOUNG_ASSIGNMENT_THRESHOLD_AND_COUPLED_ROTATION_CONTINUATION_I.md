@@ -4466,3 +4466,209 @@ For the asymptotic assertion let $Q(z)=\sum_{k=0}^s q_kz^k$ be the monic charact
 The four fixed proof inputs for this repo-derived append are `fixed-prior-periodic-binning.txt` (SHA-256 `9190e53400707f7d6809aecb22d4a0891cb1725d6759a4c6151eddf49e4263a5`), `periodic-binning-uniform-nominal-bin.txt` (`d1927a2c8f7f685a2d55d71caddc38591095a182095c20e328c7e6de4cf98d0d`), `periodic-binning-matched-transfer.txt` (`9ba6f8a2054b026c59d33a8ecee25693f6c0efe48c9a1698ddff515ffd01b426`), and `periodic-binning-transfer-dimension.txt` (`6180d76d81960f07edb69fab8c22aab039bc7bdea221134116cf5e9edb265c77`). The second input supplies the actual nominal-bin refinement used throughout 96.3–96.4. All new arguments are included above, using only the permitted preceding results and repository instructions. The local writing and ingestion skills were used directly, without other agents, oracle calls, neighboring research or Lean. Earlier text, atom identities, source metadata, authorship, licenses and context versions are retained. The new claims remain outstanding in the source ledger, with no assertion of formal verification, frozen coverage, or a universal Q6.1 or Q6.2 conclusion.
 
 ## 追加锚（本行以下为增补区）
+
+## 97. Oriented cycle drift, finite physical search and the critical width dichotomy
+
+This append starts from `492921f05a940b2b80d5d01402bcd624515d0f85`. It uses the literal offline game of Meyerovitch and Young, *Rationality and computability of the covering radius for sofic shifts*, [arXiv:2603.21449v1, §4, equation (6)](https://arxiv.org/html/2603.21449v1#S4.E6) and [Question 6.1](https://arxiv.org/html/2603.21449v1#S6.Thmlemma1). Alice has a finite primitive directed multigraph $G_A$, with prescribed start $v_0$ and free terminal vertex; parallel edges retain their identities. Bob has the complete two-vertex directed graph with both loops and both endpoints free. Every Alice edge $e$ has its actual matrix $Q_e\in K^{2\times2}$, where $K=\mathbb Q(\sqrt2)$ in its positive real embedding. No choice of Bob's response is made available to Alice before her whole word is fixed.
+
+For a legal Alice word $w=e_1\cdots e_n$, start $A=(0,0)$ and iterate
+
+$$
+A'_j=\min_{i=0,1}(A_i+Q_e(i,j)),\quad x=A_0-A_1,\quad m=(A_0+A_1)/2,\quad W(w)=m-|x|/2.
+\tag{97.1}
+$$
+
+Splitting a Bob walk at its last edge proves this recurrence by induction, and the last minimum is over both physical terminal states. Put $V_n=\max_{w:v_0,\,|w|=n}W(w)/n$; $V$ denotes its limiting value. All transitions below have physical duration one. The two-state normal form in §63 is used for arbitrarily many matrices here. The discrete projection of cycle displacements and finite-history refinement in [Theory volume I, §24](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION.md#24-cycle-displacement-and-finite-history-for-the-closed-threshold) are antecedents for guarded two-coordinate viability with virtual starts; the present statements concern physical zero-start scores, signed one-coordinate lifts and exact weighted values.
+
+**Theorem 97.1 (Sign or discrete drift gives finite physical search).** For each nonconstant uncut branch of $Q_e$, write $x'=s_ex+k_e$, $s_e\in\{1,-1\}$, on its closed uncut interval. Form the orientation lift with vertices $(v,o)$, $o\in\{1,-1\}$, and edge
+
+$$
+(v,o)\longrightarrow(w,o'),\qquad o'=os_e,\qquad d_{e,o}=o'k_e,
+\tag{97.2}
+$$
+
+for every nonconstant edge $e:v\to w$. Constant projective maps contribute no lift edges. Suppose in every SCC of this finite lift either all directed simple cycle displacements have one weak sign, or their $\mathbb Q$-span has dimension at most one. Then the set of reachable physical profiles $(v,x)$ from $(v_0,0)$ is finite, with an effective a priori upper bound. Exact exploration using the original matrices terminates, computes $V\in K$ and exact closed threshold comparisons in $K$, and produces an eventually periodic legal Alice word attaining $V$. No restriction on the number of clipping bounds, on individual signs of edge shifts, or on reflections is imposed.
+
+Proof. First derive all branches directly. For $Q=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ set $\alpha=c-a$, $\beta=d-b$, $l=\min(\alpha,\beta)$, $u=\max(\alpha,\beta)$, $p(x)=\max(l,\min(u,x))$ and $\tau=\min(a+d,b+c)/2$. Taking the column minima in (97.1) gives
+
+$$
+x'=s p(x)+k,\qquad g_e(x):=m'-m=\tau-|x-p(x)|/2,
+\tag{97.3}
+$$
+
+with $(s,k)=(1,a-d)$ for $\alpha>\beta$, and $(-1,c-b)$ for $\alpha<\beta$. For $\alpha=\beta$ the map is constant, with output $a-b=c-d$. For a nonconstant branch the endpoints $l,u$ are uncut, including ties; each strict clip outside $[l,u]$ resets $x$ to one of two fixed outputs. Thus all reset outputs lie in $K$ and form a finite list with their target Alice vertices. The gain depends only on $(e,x)$, not on $m$.
+
+Let $B=\max_{e,i}|Q_e(i,0)-Q_e(i,1)|$. If $i_j$ minimizes column $j$, then $x'\le Q_e(i_1,0)-Q_e(i_1,1)$ and $x'\ge Q_e(i_0,0)-Q_e(i_0,1)$. Consequently $|x|\le B$ at every physical time, including the zero start, and every reset output is in this interval.
+
+Between resets initialize $o=1$ and put $y=ox$. Equation (97.2) gives $y'=y+d_{e,o}$ and $|y|\le B$. Fix an entry oriented vertex and entry value in a component $C$. Delete directed simple cycles from any internal path as an additive identity, leaving a vertex-simple path $P$ with the same endpoints. If $C_1,\ldots,C_t$ are the simple directed cycles, its displacement is
+
+$$
+d(P)+\sum_{j=1}^t n_jd(C_j),\qquad n_j\in\mathbb Z_{\ge0}.
+\tag{97.4}
+$$
+
+This deletion makes no assertion that the shortened path satisfies guards. Let $D_C$ bound $|d(P)|$ over the finite simple-path list, including empty paths. The original endpoints give $|\sum_jn_jd(C_j)|\le2B+D_C$. In a one-sign component let $\epsilon_C$ be the least nonzero $|d(C_j)|$; at most $\lfloor(2B+D_C)/\epsilon_C\rfloor$ nonzero cycle summands occur. Zero cycles add nothing. If every cycle is zero the simple-path list alone suffices. In a rank-one component, clearing denominators in the rational multiples of one nonzero cycle gives $c_C>0$ in $K$ with every cycle shift in $c_C\mathbb Z$. Then the excess in (97.4) is $\ell c_C$ with $|\ell|\le\lfloor(2B+D_C)/c_C\rfloor$. This gives finite, exactly enumerable internal shift lists, retaining endpoint vertices.
+
+The condensation graph is a finite DAG. From each reset seed, or the zero seed, an uncut segment visits each component at most once. Combine its finite internal lists with the finitely many intercomponent edges along all DAG routes. This produces a finite over-cover of all $(v,o,y)$, hence of $(v,x)$ by $x=oy$. Starting each segment with orientation $1$ loses no physical trajectory. Apply the actual column minima, including all strict clips and endpoint ties, in breadth-first search from $(v_0,0)$; the over-cover proves termination and is not used to admit infeasible paths. Exact equality and order in $K$ decide every transition. Label it with $g_e(x)$ and duration one.
+
+Let $\lambda$ be the maximum mean of a reachable directed simple cycle of the resulting finite weighted graph. There is a reachable cycle because arbitrary physical horizons exist. Deleting cycles from a path leaves a bounded-length residual path, so its total gain is at most $n\lambda+O(1)$. Reach a maximizing cycle from the actual start and repeat its physical edge word. The profile returns after each circuit; every intermediate horizon differs from $n\lambda$ by $O(1)$. Finally $W=m-|x|/2$ differs from accumulated mean gain by at most $B/2$. These two bounds prove $V_n\to\lambda$, attainment and $V=\lambda\in K$. Finite cycle enumeration computes it exactly. A freely chosen Alice start has the same limit: fixed primitive connectors reach each vertex, and monotonicity and additive homogeneity of the minima imply $\|F_w(A)-F_w(\widetilde A)\|_\infty\le\|A-\widetilde A\|_\infty$, so a bounded connector and its resulting profile change scores by a bounded amount. This also identifies the rate with the original free-start Q6.1 convention.
+
+**Proposition 97.2 (Norm height cutoff, effective test and exponential exploration).** Under Theorem 97.1 choose an integer $D\ge1$ clearing denominators and an integer $H\ge1$ so that every lifted shift, signed reset seed and $B$ has form $(a_0+a_1\sqrt2)/D$ with $|a_i|\le H$. Let $N=2|V_A|$. Every reachable $x$ has scaled integer coefficients bounded by
+
+$$
+L=H+NH+N\bigl[NH+9N^2(N+2)H^3\bigr].
+\tag{97.5}
+$$
+
+There are at most $|V_A|(2L+1)^2$ reachable physical profiles. The SCC hypothesis has a polynomial-time exact graph and rational-linear-algebra test; for binary input the stated explicit state bound is singly exponential. This exponential order can be necessary for enumerating reachable profiles, without being necessary for a different algorithm computing the value.
+
+Proof. A simple path or cycle has at most $N$ edges, scaled coefficients bounded by $NH$, and absolute displacement at most $3NH/D$. For a nonzero integer pair with $|c_i|\le NH$,
+
+$$
+1\le|c_0^2-2c_1^2|=|c_0+c_1\sqrt2|\,|c_0-c_1\sqrt2|,
+\qquad |c_0+c_1\sqrt2|\ge(3NH)^{-1}.
+\tag{97.6}
+$$
+
+Also $2B+3NH/D\le3(N+2)H/D$. Therefore in a one-sign component (97.4) has at most $9N(N+2)H^2$ nonzero cycle summands, whose total scaled coefficients are bounded by $9N^2(N+2)H^3$. A zero shift has both coefficients zero. In a nonzero rank-one component divide one simple cycle's integer coefficient vector by its coordinate gcd to obtain a primitive vector $u$, with $|u_i|\le NH$. Every integer vector on its rational line equals $\ell u$ for an integer $\ell$: Bézout applied to $u$ makes this scalar integral. By (97.6) applied to $u$, the bounded excess has $|\ell|\le9N(N+2)H^2$, giving the same coefficient bound. Rank zero has no excess.
+
+An uncut segment uses at most $N$ components and $N-1$ crossing edges. Add its seed, the crossing-edge coefficient bound $NH$, and at most $N$ internal contributions consisting of a simple path and the preceding cycle excess. This is exactly (97.5); changing orientation preserves the bound. Taking all integer coefficient pairs in $[-L,L]^2$ gives the claimed over-cover, including reset segments of length zero.
+
+For the hypothesis test, find negative cycles with weights $d_e$ and with weights $-d_e$ by the finite shortest-path relaxation algorithm. Absence of a negative cycle in one of the two tests is exactly the one-weak-sign condition. For the rank test choose directed root paths of shifts $h_v$ inside an SCC and put $r_e=d_e+h_v-h_w$ for each internal $e:v\to w$. Potential terms telescope on cycles. Conversely, append a fixed return path from $w$ to the root to the two paths with shifts $h_v+d_e$ and $h_w$; the difference of the resulting closed-walk shifts is $r_e$. Decomposition of closed walks into simple cycles proves equality of the rational spans of the $r_e$ and cycle shifts. Compute its rank in the two rational coordinates of $K$. Path lengths, rational bit lengths and exact sign comparisons via integer squares are polynomial in the input length. A common denominator and $H$ can be chosen with $D,H\le2^{O(s)}$ for binary input length $s$, while $N=O(s)$, so (97.5) is singly exponential. The maximum cycle mean can also be computed in polynomial time in the size and bit length of the explicit graph, for example by the usual length-indexed maximum-path dynamic program.
+
+For the lower example take one primitive Alice vertex with one loop, shift $k=2^{-b}$, uncut gain zero, and radius $1$. Its actual matrix is
+
+$$
+Q=\begin{pmatrix}k/2&k/2+1\\-k/2+1&-k/2\end{pmatrix}.
+\tag{97.7}
+$$
+
+Direct minima give $x_j=\min(1,j2^{-b})$ from zero: exactly $2^b+1$ profiles for input bit length $O(b)$. Its two lift loops have one sign each. Once $x=1$ the mean gain is $-k/2$, so its value is directly $-k/2$ despite the exponential explicit search. The upper count and this example concern state enumeration, not a general lower bound on exact value computation.
+
+**Theorem 97.3 (Wide-guard converse with the same graph and uncut rewards).** Fix the primitive Alice graph, its prescribed start, every nonconstant uncut action $s_ex+k_e$ and its constant uncut mean gain $\tau_e$, and any constant matrices. If an SCC of the orientation lift has both positive and negative cycle displacements and rational cycle rank two, then these same data admit physical matrices over $K$ with sufficiently wide guards and infinitely many reachable profiles. No new Alice edges are needed. Thus Theorem 97.1 is an exact criterion, based on this lift alone, for finiteness for every choice of physical guard widths. Failure of the test need not make a particular narrow-guard instance infinite.
+
+Proof. At a fixed lifted vertex in the bad SCC, transport a positive cycle to that vertex by fixed directed connectors and repeat the cycle enough times to dominate the connectors; do the same for a negative cycle. This gives positive and negative closed-walk shifts there. Moreover every original cycle shift belongs to the rational span of shifts of closed walks based there: subtract the shift of its two connectors without that cycle from the shift with the cycle inserted. Fix a positive based shift $p$ and a negative based shift $n$. If $n/p$ is irrational use them. Otherwise rank two gives a based closed walk of shift $h$ irrational relative to $p$; following it by sufficiently many copies of the negative walk makes its shift negative while preserving that irrationality. We obtain two actual closed edge words at one lifted vertex with shifts $p,-q$, $p,q>0$, $p/q\notin\mathbb Q$. Both return the lifted orientation.
+
+For each nonconstant edge use a common large $R\in K$, $R>0$, and the actual matrix
+
+$$
+Q_e(R)=\begin{pmatrix}\tau_e+k_e/2&\tau_e+k_e/2+R\\
+\tau_e-k_e/2+R&\tau_e-k_e/2\end{pmatrix}
+\tag{97.8}
+$$
+
+when $s_e=1$; exchange its two input rows when $s_e=-1$. Direct minima give
+
+$$
+x'=\operatorname{clip}_{[-R,R]}(s_ex+k_e),\qquad
+m'-m=\tau_e-\tfrac12|s_ex+k_e-x'|.
+\tag{97.9}
+$$
+
+Thus every uncut affine action and uncut reward is unchanged, with strict clips still resets. Retain the original constant matrices. Choose a fixed Alice connector from $v_0$ to the underlying vertex of the two closed words. Compute it from physical $x=0$ using the affine actions on nonconstant steps and the original constant maps otherwise, before choosing $R$. Choose orientation bookkeeping along this connector to end in the selected lifted orientation; its initial sign is arbitrary and signs may restart at constants. This is bookkeeping only and changes no physical score. Let its final signed difference be $y_0$.
+
+At macro endpoints in $[y_0,y_0+p+q)$ use the positive word if $y<y_0+q$ and the negative word otherwise. The return map is addition of $p$ modulo $p+q$. Irrationality makes all its iterates distinct. There are only finitely many within-word affine isometries; their images of the closed starting band have a finite absolute bound. Choose $R$ strictly larger than this bound, the connector's intermediate absolute differences, and all within-row column differences of retained constant matrices. All intended nonconstant steps are physically uncut, and the actual constant steps agree with the computed connector. Hence every constructed macro endpoint is physically attained from zero, and infinitely many $(v,x)$ are distinct. This proves the converse on the same graph and with the same uncut rewards. It is a reachability obstruction, not an impossibility theorem for computing the one limiting value.
+
+**Proposition 97.4 (Optional probes distinguish future literal scores).** To the wide witness of Theorem 97.3 one may separately add two rank-one probe loops at its macro vertex. The resulting game has no deterministic finite-state exact representation of all legal word scores by accumulated additive rewards and a state-dependent terminal correction, even allowing arbitrary real rewards. The uncut lift is unchanged by the probes. This assertion concerns the enlarged graph; Theorem 97.3 itself needs no probes or added edges.
+
+Proof. Its profiles satisfy $|x|\le R$ by the choice of $R$. Choose $C\in K$ with $C>2R$. Probe $j\in\{0,1\}$ has both columns equal, entry $-C$ on input row $j$ and $0$ on the other row. The designated row strictly minimizes both columns, so its exact score is $A_j-C$ and its output difference is zero. Relative to the prefix's own score $\min(A_0,A_1)$, the two one-probe increments are
+
+$$
+\bigl(-C+\max(x,0),\;-C+\max(-x,0)\bigr).
+\tag{97.10}
+$$
+
+Their difference is $x$, so the infinitely many macro profiles have distinct future incremental score maps. In a deterministic finite-state additive representation, subtracting the output on a prefix from the output on its extension cancels all previously accumulated rewards. The remainder depends only on the current state, the suffix and the two terminal corrections. At one Alice vertex there can be only finitely many such maps, contradicting (97.10). Both probe maps are constant, so they add no uncut lift edges. Adding loops preserves Alice primitivity; Bob is still the same complete graph. This excludes finite additive scoring realizations of all words for this optional extension, and supplies no general lower bound for algorithms computing $V$.
+
+**Theorem 97.5 (Interior dual slope and wide-radius equality).** For a second family fix the primitive Alice graph and $d_e,t_e\in K$, and use (97.8) with $s_e=1$, $k_e=d_e$, $\tau_e=t_e$ on every edge. Denote its literal value at radius $R>0$ in $K$ by $V_R$. Over all directed simple Alice cycles put
+
+$$
+\Lambda=\min_{h\in[-1/2,1/2]}\max_C\frac{\sum_{e\in C}(t_e-hd_e)}{|C|}.
+\tag{97.11}
+$$
+
+Assume an interior minimizer exists; choose one $h\in K$ with $|h|<1/2$. There are $U:V_A\to K$ and $c_e\ge0$ in $K$ with
+
+$$
+t_e-hd_e=\Lambda+U(w)-U(v)-c_e\quad(e:v\to w).
+\tag{97.12}
+$$
+
+Call the zero-slack subgraph critical. Always $V_R\le\Lambda$. If a critical SCC contains a nonempty zero-displacement closed word, or contains cycles with opposite displacement signs, then $V_R=\Lambda$ for all sufficiently large $R$. Otherwise every cyclic critical SCC has all its simple cycle shifts strictly positive or all strictly negative, and the strict quantitative alternative in Theorem 97.6 holds at every finite radius. These alternatives are decidable by finite simple-cycle checks.
+
+Proof. Formula (97.11) is a finite maximum of affine functions, so its minimum and a minimizer are found exactly from endpoints, intersections and any flat minimizing interval. All breakpoints lie in $K$; an interior minimizing interval has a point in $K$. For $h$ as stated, the weights $t_e-hd_e-\Lambda$ have no positive cycle. Fix a root and let $U(w)$ be the maximum weight of a path from it to $w$. Cycles of nonpositive weight can be deleted, so simple paths give this finite maximum in $K$. Appending an edge shows (97.12) with $c_e\ge0$. Summing around a maximizing cycle gives $\sum c_e=0$, so all its edges are critical. Conversely every all-critical cycle maximizes the tilted mean.
+
+For a physical step let $z=x+d_e-x'$. Equation (97.9) and (97.12) give the exact identity
+
+$$
+m'-m=\Lambda+U(w)-U(v)+h(x'-x)-c_e+hz-|z|/2.
+\tag{97.13}
+$$
+
+Write $\delta=1/2-|h|>0$. The last terms lose at least $c_e+\delta|z|$. Summing (97.13) telescopes $U$ and $hx$; at fixed $R$ their boundary terms and the actual terminal correction $-|x|/2$ are bounded. This proves the upper rate bound uniformly over physical words. Here is also a direct proof of the limiting-value convention. Let $M_n$ be the maximum literal score with Alice start free, and $T$ the maximum absolute physical matrix entry at this fixed radius. After a prefix of score $W$, its row entries lie in $[W,W+R]$, so monotonicity and homogeneity give $M_{n+m}\le M_n+M_m+R$. Primitivity gives a common connector length $r$ between all Alice vertex pairs. Concatenating maximizing words with such a connector gives $M_{n+r+m}\ge M_n+M_m-rT$. Extending or truncating one edge changes an optimum by at most $T$, hence $M_{n+m}\ge M_n+M_m-2rT$. Thus $|M_{n+m}-M_n-M_m|\le C_R$ for a fixed $C_R$. Repeated concatenation in blocks of any fixed length $j$, with a bounded remainder, places the lower and upper limiting rates between $(M_j-C_R)/j$ and $(M_j+C_R)/j$. Their difference is at most $2C_R/j$ for every $j$, proving convergence. A connector of length $r$ from $v_0$ reaches the start of an optimal length-$(n-r)$ word, so the prescribed-start optimum is between $M_n-2rT$ and $M_n$ for $n\ge r$. Its limit is the same $V_R$.
+
+A critical closed word with zero shift has bounded intermediate displacements under arbitrary repetition. Prepend any fixed connector from $v_0$ and take $R$ large enough for this connector and all repeated-word offsets. All steps are uncut, and (97.13) then gives $W=n\Lambda+O(1)$. If one critical SCC has positive and negative cycles, critical directed connectors inside that SCC transport sufficiently many repetitions to two closed critical words at a common vertex, of shifts $p,-q$ with $p,q>0$. From the fixed connector's endpoint $x_0$, use the positive word below $x_0+q$ and the negative word above, in $[x_0,x_0+p+q)$. All internal offsets are bounded, so this is uncut for all sufficiently large $R$. Every used edge has zero slack and again $W=n\Lambda+O(1)$. The rules specify a fixed legal Alice word via the exact prefix recurrence; they require no observation of Bob's chosen response. If $p/q$ is irrational, infinitely many profiles are attained and this word is aperiodic: an eventually periodic uncut edge word in a bounded interval must have zero period shift and only finitely many profiles.
+
+Finally, decomposing a nonempty zero-shift closed word into simple cycles gives either a zero-shift simple cycle or cycles of opposite signs in its SCC. If neither occurs, each cyclic critical SCC has one strict sign on all its simple cycles. This proves exhaustiveness of the alternatives; mixed signs in different critical SCCs belong to the separated alternative, not to the equality construction.
+
+**Theorem 97.6 (Separated critical components have exactly a reciprocal-width gap).** Under the interior-slope hypotheses of Theorem 97.5, suppose every cyclic critical SCC has one strict sign on its simple cycle shifts. Let $a=|V_A|$, $d_{\max}=\max_e|d_e|$, and let $\mu>0$ be the minimum of $|\sum_Cd_e|/|C|$ over critical simple cycles (use $1$ if there are none). Let $c_0$ be the least positive slack on noncritical edges (use $1$ if none exist). Put
+
+$$
+A_R=a(a+1)+\frac{a(2R+a d_{\max})}{\mu},\qquad
+\varepsilon_R=\min\left(\frac{c_0}{A_R+1},\;\mu\delta\right),\qquad \delta=\tfrac12-|h|.
+\tag{97.14}
+$$
+
+For every finite $R>0$, $V_R\le\Lambda-\varepsilon_R<\Lambda$. There are computable constants $\kappa,B_1,R_0>0$, independent of $R$, such that
+
+$$
+\frac{\kappa}{R}\le\Lambda-V_R\le\frac{B_1}{R}\qquad(R\ge R_0,\ R\in K).
+\tag{97.15}
+$$
+
+Thus the preceding equality alternative and this separated alternative form an exact wide-radius dichotomy. The theorem does not assert $V_R\in K$ for arbitrary finite $R$ in the separated case.
+
+Proof. In a consecutive critical run, the critical condensation DAG visits at most $a$ SCCs, with at most $a-1$ crossing edges. In one internal piece, delete simple cycles, leaving a path of at most $a$ steps and displacement at most $a d_{\max}$. The cycles have one strict sign. If $Z_i$ is the sum of $|z|$ in that piece, the physical displacement identity $\sum d_e=x_{\rm end}-x_{\rm start}+\sum z$ bounds the absolute sum of its deleted cycle shifts by $2R+a d_{\max}+Z_i$. Their total length is at most this quantity divided by $\mu$. The internal length is therefore at most
+
+$$
+a+(2R+a d_{\max}+Z_i)/\mu.
+\tag{97.16}
+$$
+
+For acyclic pieces the same bound holds without deleted cycles. Sum (97.16) over the at most $a$ pieces and add crossings to bound each critical run by $A_R+Z_{\rm run}/\mu$. A physical length-$n$ word with $k$ noncritical steps and total clipped amount $Z$ has at most $k+1$ critical runs, hence
+
+$$
+n\le(A_R+1)k+A_R+Z/\mu.
+\tag{97.17}
+$$
+
+By (97.13) the cumulative loss from $n\Lambda$, apart from bounded boundary terms at fixed $R$, is at least $c_0k+\delta Z\ge\varepsilon_R(n-A_R)$. Taking the maximum over all words and then the limiting rate proves the strict upper bound in (97.14). In particular write $A_R=\alpha R+\beta$ with $\alpha=2a/\mu$ and $\beta=a(a+1)+a^2d_{\max}/\mu$. For $R\ge1$,
+
+$$
+\varepsilon_R\ge\frac{\kappa}{R},\qquad
+\kappa=\min\left(\frac{c_0}{\alpha+\beta+1},\;\mu\delta\right)>0.
+\tag{97.18}
+$$
+
+For the matching construction, interior optimality in (97.11) implies that zero belongs to the convex hull of the slopes of its active cycle lines: otherwise moving $h$ slightly toward decreasing all active lines decreases their finite maximum, since inactive lines have positive separation. In the separated case no active cycle has zero displacement. There must therefore be maximizing cycles $P,N$ of total shifts $p>0,-q<0$, based at vertices $u,v$ in different critical SCCs. Choose fixed physical directed paths $J:u\to v$ and $H:v\to u$ in the original strongly connected Alice graph. Let $d_0$ be their combined displacement and $L_0$ their combined slack. Both cycles are critical. Also $L_0>0$: if both paths had zero total slack, every edge on them would be critical and the two cycles would lie in the same critical SCC.
+
+For large integers $k$ set $\ell=\lfloor(kp+d_0)/q\rfloor\ge0$ and $D_k=kp+d_0-\ell q\in[0,q)$. At $u$ use the two actual physical closed words
+
+$$
+P^kJN^\ell H,\qquad P^kJN^{\ell+1}H,
+\tag{97.19}
+$$
+
+of shifts $D_k$ and $D_k-q$. If $D_k=0$, repeat the first. Otherwise, after a fixed connector from $v_0$ with endpoint $x_0$, keep macro endpoints in $[x_0,x_0+q)$: use the first word below $x_0+q-D_k$, and the second at or above it. This is addition of $D_k$ modulo $q$. Since $\ell=O(k)$, the finite prefix shifts inside $P,N,J,H$ give a computable constant $C\ge1$ such that every absolute physical prefix difference in this construction, including the initial connector and all starts in the band, is at most $C(k+1)$. For example bound each repeated cycle by its repetition count times its absolute total shift plus its maximum within-cycle prefix shift, and add the fixed connector and band bounds; all these constants are independent of $R,k$.
+
+For sufficiently large $R$ choose $k=\lfloor R/(2C)\rfloor$ large enough that $\ell\ge0$. Since $C(k+1)\le R$ for $R\ge2C$, every step is physically uncut. Both macro words have length at least $k$ and exactly $L_0$ slack; no guards or actual matrices have been substituted by virtual jumps. At fixed $R$ the initial connector and an unfinished macro word contribute bounded terms. In (97.13) the complete macro words have total slack at most $L_0n/k+O_R(1)$ and no clipping; telescoping and the free-endpoint correction therefore give $V_R\ge\Lambda-L_0/k$. For $R\ge4C$, $k\ge R/(4C)$, so (97.15) holds with $B_1=4CL_0$ and a computable $R_0$ absorbing the earlier thresholds. This proves both quantitative orders using legal duration-one physical words and literal offline Bob minima.
+
+### 97.7. Sources, exact replay and scope
+
+This repo-derived continuation expands the three supplied ordinary proof inputs in `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-q61-frontier-20261206/oriented-cycles/`: `proof.txt` supplies 97.1 and 97.3–97.4; `coefficient-cutoff.txt` supplies 97.2; `critical-cycle-clip-width.txt` supplies 97.5–97.6. Their SHA-256 hashes are respectively `c4dd8818a7ec1038411430d961b1ca4ea6266479ce29dda3fd3c46d0fae26a24`, `cd8301cdc1544de2eea38ff8580d7538edfff4f57135a65c96001d29dbc2642b`, and `f890aaf0b20d280704364e615700a8680a00d72ddb88548a27bc5d8a63e71ea3`. The formulas and complete direct arguments are included above. The normal form and literal endpoint convention are those of §63; the componentwise cycle-span reduction has the discrete-projection antecedent in Theory volume I §24. The game and original question belong to Meyerovitch and Young as cited at the start of this section.
+
+The supplied `replay.py` (SHA-256 `3b39fd16071dafa99858c66e648da88aeba5de506405b49424cf5b0193a809d3`) was actually executed with exact rational pairs for $a+b\sqrt2$, and its stdout was compared byte for byte with `replay-output.txt` (SHA-256 `27faff6c22e9af7cc51bdb38305f339e76509522f6daf96af18a08f07fcec012`). It reports 14 reachable profiles and 35 transitions in a reflected, rank-two but sign-definite fixture with exact value $\sqrt2/2$; it independently checks the literal free-endpoint Bob minimum on 231 physical Alice words through horizon five, and checks 1,001 distinct attained phases in the mixed-sign wide fixture. The script's transition inequalities and attained loop certify that fixture's value. These finite checks corroborate the physical recurrence; the all-input finiteness, infinitude and width estimates rest on the proofs above. In particular the supplied replay does not enumerate the critical-width dichotomy or establish infinite orbits merely by a finite sample. Essential replay and intake logs, input hashes and the canonical claim-byte map are preserved in the assigned implementation attempt.
+
+Sharpness here concerns explicit reachable-profile enumeration and, only after the explicitly optional probes, deterministic finite additive representations of all word scores. It does not rule out another exact algorithm for a single limiting value, prove universal quadratic-field membership, or resolve the unrestricted Q6.1 assertions or Q6.2. This append used the local Theory writing and intake skills as sole writer, without other agents, writes outside the assigned checkout and attempt, commits or Lean. Earlier manuscript bytes, atom identities, context versions, authorship and source licenses are retained; the new formalizable claims remain outstanding for the owner's review and subsequent formal work.
+
+## 追加锚（本行以下为增补区）
