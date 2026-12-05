@@ -1,0 +1,4 @@
+## 236. Notation correction to Proposition 233.2
+
+The comparison that omits one full marginal uses $p=2$ and the tracial pair $\beta=(0,0)$. This is the temperature indicated by the malformed symbol in the second proof paragraph of Proposition 233.2. At these parameters the $u_1,u_2$ coherence state and the $u_j,g$ coherence state have energies $2-2\sqrt{2}/3$ and $5/3-\sqrt{2}/3$, respectively. Their spectra and occupations agree, so the second state's deficit exceeds the first by $(\sqrt{2}-1)/3$.
+
