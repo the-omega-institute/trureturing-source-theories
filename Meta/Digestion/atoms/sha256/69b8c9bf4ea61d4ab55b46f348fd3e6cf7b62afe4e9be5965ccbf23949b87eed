@@ -1,0 +1,27 @@
+**Theorem 85.1 (block-product identity and equality condition).** Keep the signed data, real exponent and chosen gauge of §§80–81. Partition the sites into tensor blocks $\Lambda$ and assume $R=\bigotimes_\Lambda R_\Lambda$ for arbitrary complex trace-one $R_\Lambda\ge0$, including singular factors. For the jump at $j\in\Lambda$, split $C_j$ into its internal jump $C_j^\Lambda$ and the Hermitian parity unitaries $W_{j,\Gamma}$ on other blocks. Put $\theta=1/s$ and
+
+$$
+f_\theta(A,W)=\operatorname{Tr}(A^\theta WA^{1-\theta}W),
+\qquad P_j=\prod_{\Gamma\ne\Lambda}f_\theta(R_\Gamma,W_{j,\Gamma}).
+\tag{85.1}
+$$
+
+For a density $A$ and Hermitian unitary $W$, $f_\theta=f_{1-\theta}$, $0\le f_\theta\le1$, and $f_\theta=1$ exactly when $[A,W]=0$. Let $B_j\ge0$ be the sum of the two nonlinear terms from (81.2) computed on $R_\Lambda$ with $C_j^\Lambda$, with their same positive coefficients $c_jt_j^{s-1}$ and $c_jt_j$. Then
+
+$$
+F(R)=\sum_\Lambda F_\Lambda(R_\Lambda;\alpha)+\sum_jB_j(1-P_j).
+\tag{85.2}
+$$
+
+Each block uses its induced signs, actual temperatures and the common global coefficient $\alpha$. Equality on dropping the last nonnegative sum holds exactly when every external $W_{j,\Gamma}$ commutes with $R_\Gamma$ for each $j$ with $B_j>0$; a zero $B_j$ imposes no such condition. The identity at arbitrary original mass is multiplied by $T$.
+
+Proof. In an eigenbasis of $A$, with eigenvalues $x_k\ge0$,
+
+$$
+f_\theta(A,W)=\sum_{k,l}x_k^\theta x_l^{1-\theta}|W_{kl}|^2.
+$$
+
+Hermiticity gives the symmetry under $\theta\leftrightarrow1-\theta$ and nonnegativity is immediate. The matrix $|W_{kl}|^2$ is bistochastic. Apply Young's scalar bound $x_k^\theta x_l^{1-\theta}\le\theta x_k+(1-\theta)x_l$ and sum to obtain $f_\theta\le1$. Scalar equality holds exactly when $x_k=x_l$ at every nonzero $W_{kl}$, including zero eigenvalues, which is precisely commutation.
+
+Functional calculus on tensor products and trace factorization multiply each directed nonlinear term at $j$ by the same $P_j$, by the symmetry just proved. Its linear occupation term is the internal one, because every other factor has trace one. Relative entropy to the product reference adds, including at rank loss. Substitution in (81.2) proves (85.2). Since every factor is in $[0,1]$, $P_j=1$ exactly when each factor equals one. This proves the equality condition. The normalized physical input is itself the corresponding tensor product, up to the scalar $T^{1/s}$, because $D$ is a product. $\square$
+

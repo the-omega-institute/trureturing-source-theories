@@ -1,0 +1,4 @@
+## 80. Signed Wick generator and the two occupation gauges
+
+This batch extends the fixed-phase cold circles of §§77–79 to every one-site phase, any chosen site, all finite signed-spin systems and every real exponent $s>1$. It also gives an exact block-product parity correction and the sharp local constant within a fixed singleton product class. The baseline is Theory revision `ab6067ec2666ebc7bdac3eaa59abc7b9e71044b6`. Existing statements and their ledger statuses are unchanged. All references to Wu below mean [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), especially (3.20)–(3.27), (3.54)–(3.55), and Conjecture 3.14.
+

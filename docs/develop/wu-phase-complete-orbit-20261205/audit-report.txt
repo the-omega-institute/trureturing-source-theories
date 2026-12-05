@@ -1,0 +1,95 @@
+Verdict: REVISE for two literal/expository errors. The signed generator, complete complex one-site orbit reduction, sphere/slab minimization, signed Gram witness, exact block-product correction, and sharp Gibbs tangent product constant are mathematically sound after the phase correction below. I found no counterexample to their declared physical quantifiers. This is an independent analytic audit with exact and numerical matrix checks, not Lean/kernel acceptance or a solution of Wu's unrestricted (3.54).
+
+Audited inputs and source
+
+proof.txt: 13,949 bytes, SHA-256 3815917ef63a7058e033cda6b9c4a67d98dfbf369e2825a3c82080c9184c9098.
+product-parity.txt: 8,069 bytes, SHA-256 356118ad6a4059475633d2f37cf3d0f9aede9e650907a2d16117593152d03d39.
+The proof acquired its source-recursion paragraph during this audit; the digest above identifies the final version reviewed, including that paragraph.
+replay.py: SHA-256 4ebc9a37808b6fdf366291f6b5ff27311f122b928d858b1a2341eff749acfc11.
+replay-output.txt: SHA-256 993a465cfb17684a567acddc3d9f5187a496e80026d0b37cc6a8641c2be6d8b6.
+I read the live https://arxiv.org/html/2610.33686v1 successfully (HTTP 200, 1,000,582 bytes). Its SHA-256 is c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892, matching the supplied source. I compared repository objects at precisely Theory ab6067ec2666ebc7bdac3eaa59abc7b9e71044b6 and main 11a6b5746679bd78784e890a568a40a66592776f, using read-only Git with lazy fetch and optional locks disabled.
+
+Required correction 1: literal source phase (proof.txt lines 20-24 and 35-36)
+
+With the stated e=|0><1| and Q=e e*, Wu (3.22) has
+  1-2 gamma_k* gamma_k/(mu_k^2+mu_k^(-2)) = I-2Q_k = -Z_k.
+Consequently its literal recursion, after putting tensor factors in increasing order, gives
+  gamma_j/sqrt(mu_j^2+mu_j^(-2))
+    = (-1)^(r_j) e_j* product_(k<j, epsilon_jk=-1) Z_k,
+  r_j = #{k<j: epsilon_jk=-1}.
+Already for two CAR modes the second generator is -Z tensor e*, rather than +Z tensor e*. Likewise u_n=(-1)^(r_n) product Z_k in the added recursion paragraph.
+
+Precise fix: insert these constant signs in both statements. Alternatively explicitly define rephased letters and say the displayed gamma formula is only up to that phase, while retaining the literal sign in the source u_n formula. The extra scalar sign has square one; it does not change conjugation by u_n, a dissipator, gamma_j*gamma_j, the Wick degree, or any energy formula. This is a real literal-identification error, not a failure of the asserted physical generator.
+
+Required correction 2: stationarity wording (product-parity.txt lines 64-66)
+
+The relative entropy D_rel(R||D) and energy have zero first variation at D. The intrinsic entropy Tr(R log R) generally does not. For R(t)=diag(1/9+t,8/9-t), its derivative at zero is -log 8. The Gibbs reference term cancels that derivative in relative entropy.
+
+Precise fix: replace "The intrinsic entropy and total energy have no linear term at D" with "The relative entropy to D and total energy have no linear term at D." The Hessian weights and subsequent calculations already use relative entropy, so no coefficient changes.
+
+Generator and invariance: PASS with correction 1
+
+The first occupation realization uses the reverse-string dissipative jumps A_j=e_j product_(k>j,negative) Z_k, despite the creation letters having earlier strings. Their paired rates are exactly 2a_j and 2b_j. In particular L(Q_j-a_j I)=2(Q_j-a_j I), and the off-diagonal local letters have degree one. For k != j the two anticommutation signs cancel or the supports are disjoint, so the dissipator factors through the other Wick letters. This proves the generator on the full Wick basis in arbitrary finite dimension; the missing constant gamma phases do not affect that argument. The added recursion from (3.24)-(3.27) is also valid after correcting the literal u_n sign.
+
+The graph-controlled diagonal unitary W in proof.txt satisfies W A_j W=J_j exactly for the chosen phase-free jumps, W D W=D, and
+  L_J=Ad_W L_A Ad_W,
+  F_J(W R W)=F_A(R).
+Both the energy and the relative entropy transport with the density and generator. One must not replace the density by the same matrix while merely reversing its parity strings. Local rotations transport to W U W, which can be nonlocal; reduced densities and product membership can change. The texts acknowledge those restrictions correctly.
+
+Normalized energy and full complex orbit: PASS
+
+Wu's definitions (2.1) and (2.4), including ordinary trace and the ss'/4 prefactor, give exactly T times equation (2). Its directed cell has first slot the target of the lowering jump and coefficients t^s,t^(s-1),t in the displayed order. The mass entropy term and the full Gibbs field are retained. The change of variables R=(GXG)^s/T reaches every trace-one PSD R because D is faithful for every finite cap. Positive powers and x log x extend the expressions to rank loss.
+
+For fixed nu=V*ZV the remaining effective phase multiplies V*eV by a scalar phase, so the deficit descends from U(2) to the entire sphere S^2 in R^3. This does not assert that every density orbit itself has dimension two. For the form linear in the first argument,
+  H((p+i q).G/2,(p+i q).G/2)
+    = [tr S - nu^T S nu + 2 a_im.nu]/4.
+Thus the sign and factor of the imaginary contribution are correct. Every spectator string containing Z_i contributes -nu^T S_(j|i) nu to the deficit, and no other spectator nonlinear term changes. The Gibbs-field derivative supplies -alpha beta_i m/2. These facts prove exactly the stated h and B, including arbitrary complex PSD data, arbitrary n and symmetric exchange signs, every real s>1, and all finite beta_j in [0,beta]. There is no residual assumption that B is PSD.
+
+Global and constrained stationary enumeration: PASS
+
+For full-sphere minimization the multiplier is on the lower side mu <= lambda_min(B). The regular norm equation has the stated unique exterior root; if the lowest component vanishes and the limiting inverse norm is at most one, the pseudoinverse plus the full lowest eigenspace supplies all minimizers. The square completion has the correct signs. Its Schur-complement formulation proves the four-by-four PSD certificate, including a singular top-left block.
+
+For a slab, the endpoint slice reduction covers the entire circle, including complex phases, and correctly becomes a point at |z|=1. Strict interior minima are stationary on the sphere. All off-pole real secular roots must be considered there, not only the exterior root selecting the unconstrained global minimum. At every pole, the stated orthogonality and norm conditions are necessary and sufficient. The square-completion identity remains algebraically valid for indefinite B-mu I, so the stationary value is constant on each such singular family. A one-dimensional kernel supplies two discrete occupations; a kernel of dimension at least two supplies the whole interval. The text distinguishes these cases correctly. Repeated eigenvalues, h=0, scalar B, a zero marginal Bloch vector, point slabs, extreme slices, and empty feasibility are covered. I found no missing stationary branch.
+
+Signed Gram witness: PASS
+
+At cubic Gibbs roots the exact one-mode computation is
+  H(e,e)=2 c a t^3,
+  H(e*,e*)=c a(t^4+t^2),
+  Im H(X,Y)=-c a t^2(t-1)^2.
+The warm parity factors cancel in the physical traces. At nu=(0,0,1), deleting the imaginary term lowers the correct zero deficit to Im H(X,Y)/2<0. This remains a faithful physical witness for all finite warm odds and t>1. It is a counterexample to the modified Gram reconstruction, not a negative physical Wu deficit.
+
+Exact product correction and its corollary: PASS
+
+For Hermitian parity W, the scalar overlap f_theta is symmetric under theta <-> 1-theta, lies in [0,1], and equals one exactly when the density commutes with W, also with zero eigenvalues. Both directed nonlinear terms factor with the same spectator product P_j. Relative entropy adds, so the identity
+  F(R)=sum_Lambda F_Lambda(R_Lambda;alpha)+sum_j B_j(1-P_j)
+is exact, with B_j>=0. Its equality condition correctly imposes commutation only for j with B_j>0. It works for noncontiguous blocks and arbitrary cross-block signs in either declared gauge.
+
+Combining it with Wu's one-qubit theorem and the pinned all-real repeated-middle Theorem 4.4 proves the claimed product class: each block is a singleton or a negative-sign pair with repeated middle roots. It does not establish (3.54) for arbitrary internally entangled blocks. For clarity, add one sentence when the colder site comes first inside a pair: swap the two factors and apply the pair controlled-phase gauge to reach the inherited warm-first convention. Those unitaries preserve the repeated-root property, and that inherited theorem allows every complex eigenframe. This is a short missing convention clarification, with an immediate valid remedy rather than a mathematical obstruction.
+
+Sharp local product constant: PASS with correction 2
+
+The diagonal entropy weight is (a_i x_i^2+b_i y_i^2)/2; the complex off-diagonal weight is L(a_i,b_i)|z_i|^2. Their exact one-site energy ratios are 1 and A_s(beta_i). At repeated Gibbs eigenvalues the stated divided-difference limits are correct. The spectator expansion has the factor 4, and the Gibbs internal nonlinear value is B_j^0=2c_j b_j=ss'a_j b_j. Hence equation (3) is correct. Equivalently it is
+  C_product = min{1, min_i A_s(beta_i)
+                      [1+8 sum_(j>i, epsilon_ij=-1) a_j b_j]}.
+This follows from M_theta/L=2 A_s/(ss'). In the first/reverse-string realization replace j>i by j<i. The constant is the infimum limiting energy/relative-entropy ratio for smooth product paths with nonzero tangent; a finite-neighborhood inequality with this exact coefficient is not proved by that Hessian statement alone. The text's explicit limiting-ratio definition is sufficient, but "sharp Gibbs tangent product constant" would be a clearer title.
+
+If the cap equals the largest actual beta_j, the criterion involving an unpenalized coldest site and the strict gap otherwise are correct. For cold-first cubic CAR odds (16,2), the exact minimum is 12325/(39312 log 2) = 0.452310143949849..., compared with unrestricted A_3(3 log 16)=255/(1456 log 2)=0.252669804551295.... The degree-one coherence W(gamma_i+gamma_i*)W has the claimed unrestricted tangent ratio; it can be parity dressed and outside the fixed product class.
+
+Source scope and novelty relative to the two pins
+
+Wu Remark 3.15 posits (3.54) for every finite signed-spin system, every commutation-sign choice, all 1<=mu_j^4<=exp(beta), all real s>1, and all positive invertible inputs. It is a sufficient route to Conjecture 3.14, not a theorem Wu has already proved for arbitrary signs. The source qubit theorem and its continuous singular extension are valid inputs here. The current orbit theorem supplies an exact state-dependent minimum/certificate, not universal positivity on every orbit. The product theorem supplies positivity only on its declared block-product class. No step establishes the unrestricted conjecture, tensorization over arbitrary entangled states, or convex mixtures of the product class.
+
+Theory's signed-cold continuation III already has the fixed-phase two-mode cubic circle identity, secular minimum, collar quartic, singular cases, and derivative continuation at (2,16). The all-real repeated-middle volume already has the physical real-power cell identity (Lemma 3.2), strict cold-cap order (Lemma 3.1), and complex repeated-middle theorem (Theorem 4.4). Its Sections 15-16 and the rank-two/unequal-temperature volume's Section 24 already treat arbitrary-sign Gibbs neighborhoods, Bohr tangent coefficients, and the unrestricted sharp local time. These are inherited results. In particular add an explicit citation to those Sections 16/24 for the unrestricted tangent assertion in product-parity.txt lines 126-138 if it is included in a novelty/provenance presentation.
+
+The main pin contains narrower two-mode results such as WuParityOrbit.cubicDeficit_parity_orbit and cubic_inequality_of_commute_parity, WuAlignedRealPowerOrbit.realPowerDeficit_affine, WuTwoLevelOrientationMinimum.twoMode_exact_minimum, WuCubicConditionalTensorization.occupation_conditional_bound, the cubic signed Gibbs basis/Bohr results, and the matched-occupation product obstruction. Their displayed statements concern different restricted orbits, conditional block decompositions, or cubic/local comparisons; they do not supply this arbitrary-n full complex one-site quadratic with complete slab solver or the exact arbitrary-partition parity correction and its oriented singleton product tangent constant.
+
+I found no duplicate of those combined extensions at the specified pins. This is a bounded repository-relative novelty finding, not a global literature priority certification. The trust-region/secular method, Schur completion and the Wigner-Yanase-Dyson parity overlap are standard mathematical ingredients and should not be presented as inventions of this work. No new Lean proof or frozen declaration was established in this audit.
+
+Checks and retained artifacts
+
+I executed python3 -B ../replay.py once. It exited zero and reproduced all eight PASS lines, covering 64 Wick words for every three-mode sign pattern, generator conjugation and the complex orbit formula in both gauges at all three sites. It uses s=3, one fixed complex rank-seven density and one fixed unitary per site; the universal theorem follows from the analytic proof, not exhaustive sampling. It does not itself test the product theorem or the complete stationary enumeration.
+
+independent-check.py additionally passed 64 exact symbolic product energy identities covering all eight sign patterns, both gauges, singleton and noncontiguous pair partitions, and faithful/singular complex roots. It checks spectator symmetry, positivity and equality-to-commutation on those cases, and the symbolic Gibbs imaginary-Gram identity. Its 64 direct source-energy/local-relative-entropy ratio checks use 80-digit mpmath at s=1.3,2,3,4.7, zero and unequal temperatures, both gauges, both sites and diagonal/imaginary coherence directions. The maximum discrepancy is 1.34061891405e-16. These numerical checks are diagnostic evidence, not rigorous error bounds or a substitute for the proof.
+
+The check program and independent-check-results.json are retained beside this report. No Lean build, remote mutation, repository write, worktree creation, or extra review seat was used. Regenerable extracted source copies and search scratch files were removed after review. The retained report/checks are the audit delivery and evidence; there is no audit-owned worktree to clean.

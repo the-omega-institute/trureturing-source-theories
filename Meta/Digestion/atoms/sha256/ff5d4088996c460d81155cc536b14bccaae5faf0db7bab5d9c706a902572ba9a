@@ -1,0 +1,41 @@
+**Theorem 82.1 (full sphere, regular and singular cases).** For any real symmetric $B\in\mathbb R^{d\times d}$, real $h\in\mathbb R^d$ and real $\kappa$, with $d\ge2$, let $f(\nu)=\kappa+h^\top\nu+\nu^\top B\nu$ on $\|\nu\|=1$. Write $\lambda_{\min}=\lambda_{\min}(B)$.
+For $\mu\le\lambda_{\min}$ put $M=B-\mu I$. When $h\in\operatorname{ran}M$,
+
+$$
+f(\nu)=\kappa+\mu-\tfrac14h^\top M^\dagger h
++(\nu+\tfrac12M^\dagger h)^\top M(\nu+\tfrac12M^\dagger h).
+\tag{82.1}
+$$
+
+If $h$ has a nonzero component in the lowest eigenspace, or if it is orthogonal to that eigenspace but $\|(B-\lambda_{\min}I)^\dagger h/2\|>1$, there is a unique $\mu<\lambda_{\min}$ with $\|(B-\mu I)^{-1}h/2\|=1$. The unique minimizer is $-(B-\mu I)^{-1}h/2$. Otherwise use $\mu=\lambda_{\min}$; all minimizers are
+
+$$
+-\tfrac12M^\dagger h+z,
+\qquad z\in\ker M,
+\qquad\|z\|^2=1-\|M^\dagger h/2\|^2.
+\tag{82.2}
+$$
+
+In each case the minimum is $\kappa+\mu-h^\top M^\dagger h/4$. For the distinct eigenvalues $\lambda_\ell$ and spectral projections $P_\ell$, the regular multiplier is the unique root on $(-\infty,\lambda_{\min})$ of
+
+$$
+\sum_\ell\|P_\ell h\|^2\prod_{k\ne\ell}(\lambda_k-\mu)^2
+=4\prod_k(\lambda_k-\mu)^2.
+\tag{82.3}
+$$
+
+The polynomial has degree at most six when $d=3$, and at most four when $d=2$. Its cleared form is used only away from the poles. For every real $\eta$, the condition $f\ge\eta$ on the whole sphere is equivalent to existence of real $\mu$ such that
+
+$$
+\begin{pmatrix}
+B-\mu I&h/2\\h^\top/2&\kappa+\mu-\eta
+\end{pmatrix}\succeq0.
+\tag{82.4}
+$$
+
+Consequently the physical quadratic (81.5) has an exact four-dimensional positivity certificate, independently of the number of signed modes.
+
+Proof. Complete the square to obtain (82.1). On $(-\infty,\lambda_{\min})$, for $h\ne0$, the norm of $(B-\mu I)^{-1}h/2$ increases strictly from zero. At the upper endpoint it diverges if $h$ meets the lowest eigenspace, and otherwise tends to $\|(B-\lambda_{\min}I)^\dagger h/2\|$. This proves existence and uniqueness exactly in the stated regular cases. The resulting vector attains equality in (82.1). In the remaining cases $h$ is in the range at the endpoint and the orthogonal kernel component supplies exactly the missing norm; (82.2) exhausts equality. This includes $h=0$, scalar $B$, repeated eigenvalues and the equality threshold of norm one. Spectral resolution of the norm equation gives (82.3).
+
+If (82.4) holds, testing its quadratic form on $(\nu,1)$ proves $f(\nu)\ge\eta$. Conversely use the optimizing $\mu$ just constructed. The range condition holds, and Schur completion makes (82.4) equivalent to $\kappa+\mu-\eta-h^\top M^\dagger h/4\ge0$, precisely the asserted minimum bound. Taking $\eta>0$ certifies strict positivity. $\square$
+

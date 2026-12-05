@@ -1,0 +1,62 @@
+**Theorem 81.2 (complex Gram and spectator parity quadratic).** Fix any site $i$ and any complex density $R\ge0$ of any rank. For a unitary $V$ at site $i$ let $U=V_i$ and $R_V=URU^\ast$. Use Pauli matrices $\sigma_1,\sigma_2,\sigma_3=Z$, with $e=(\sigma_1+i\sigma_2)/2$, and define $m_k=\operatorname{Tr}(R\sigma_k^{(i)})$. If $V^\ast ZV=\nu\cdot\sigma$, then every $\nu\in S^2$ occurs and
+
+$$
+x_i(\nu)=\operatorname{Tr}(R_VQ_i)=\tfrac12(1+m\cdot\nu).
+\tag{81.3}
+$$
+
+Define a positive sesquilinear form, linear in its first argument, by
+
+$$
+H_j(B,C)=c_jt_j^{s-1}\operatorname{Tr}(R^{1-1/s}BR^{1/s}C^\ast)
++c_jt_j\operatorname{Tr}(R^{1/s}BR^{1-1/s}C^\ast).
+\tag{81.4}
+$$
+
+Write $C_i=e_iP_i$, where $P_i$ is its parity on other sites, and put
+
+$$
+\begin{aligned}
+G_i^{(k)}&=\sigma_k^{(i)}P_i,&
+(S_i)_{kl}&=\operatorname{Re}H_i(G_i^{(k)},G_i^{(l)}),\\
+(I_i)_{kl}&=\operatorname{Im}H_i(G_i^{(k)},G_i^{(l)}),&
+a_i^{\rm im}&=((I_i)_{23},(I_i)_{31},(I_i)_{12}).
+\end{aligned}
+$$
+
+For each $j\ne i$ whose parity string contains $Z_i$, let $C_j^{(k)}$ replace that $Z_i$ by $\sigma_k^{(i)}$ and let $(S_{j|i})_{kl}=\operatorname{Re}H_j(C_j^{(k)},C_j^{(l)})$. These real Gram matrices are positive semidefinite. The exact deficit is the real three-dimensional quadratic
+
+$$
+\begin{aligned}
+F(R_V)&=\kappa+h^\top\nu+\nu^\top B\nu,\\
+h&=\tfrac12\bigl[(c_i(t_i^s-1)-\alpha\beta_i)m-a_i^{\rm im}\bigr],\\
+B&=\tfrac14S_i-\sum_{j\ne i:\ Z_i\text{ in the parity of }C_j}S_{j|i}.
+\end{aligned} \tag{81.5}
+$$
+
+The constant is fixed uniquely by evaluating (81.2) at the unrotated direction $\nu=e_3$. These formulas require no division by any joint or marginal eigenvalue. At mass $T$ the corresponding physical input is $G^{-1}(TR_V)^{1/s}G^{-1}$ and the entire deficit is multiplied by $T$.
+
+Proof. Expanding the weighted energy in a spectral basis of $GXG$, the directed cell from root $v$ to root $u$ is
+
+$$
+c_j[(t_ju)^s+v^s-(t_ju)^{s-1}v-t_juv^{s-1}].
+$$
+
+This is the calculation of Lemma 3.2 in [the all-real repeated-middle volume](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#3-coefficient-order-and-directed-cell-formula). Its row and column sums use $C_jC_j^\ast=Q_j$ and $C_j^\ast C_j=I-Q_j$, giving (81.2); homogeneity gives the factor $T$. Both mixed traces in (81.4) at $B=C$ are squared Hilbert–Schmidt norms with positive coefficients. Thus $H_j$ is Hermitian positive and its real Gram matrix is real positive semidefinite, while its imaginary Gram matrix is skew-symmetric.
+
+Let $p,q,\nu$ be the real orthonormal Pauli frame under $V^\ast(\cdot)V$, oriented by $p\times q=\nu$. Pullback gives $U^\ast C_iU=(p\cdot G_i+iq\cdot G_i)/2$, so the linear-first convention yields
+
+$$
+\begin{aligned}
+H_i(U^\ast C_iU,U^\ast C_iU)
+&=\tfrac14\bigl(p^\top S_ip+q^\top S_iq+2p^\top I_iq\bigr)\\
+&=\tfrac14[\operatorname{tr}S_i-\nu^\top S_i\nu+2a_i^{\rm im}\cdot\nu].
+\end{aligned} \tag{81.6}
+$$
+
+Here $pp^\top+qq^\top=I-\nu\nu^\top$ and $p^\top I_iq=a_i^{\rm im}\cdot(p\times q)$. Frames with the same $\nu$ differ by a rotation of $p,q$ and hence by a scalar phase on the pulled-back lowering jump. The form at equal arguments is invariant under this phase. Thus the entire physical energy depends only on $\nu$, although the density orbit itself may have additional invariances.
+
+For a spectator jump containing $Z_i$, its pullback is $\sum_k\nu_kC_j^{(k)}$, and its nonlinear term is exactly $\nu^\top S_{j|i}\nu$. Every other spectator jump and every occupation term at $j\ne i$ is unchanged. The intrinsic entropy is unitary invariant. The $i$-th Gibbs contribution to $D_{\rm rel}$ is $\log(1+e^{\beta_i})-\beta_i(1-x_i)$; its varying part is $\beta_i m\cdot\nu/2$. Combining it with the linear energy and (81.6) proves (81.5). In the forward warm-first two-CAR gauge, a cold-site rotation leaves the warm jump unchanged; a warm-site rotation includes the cold spectator parity quadratic. Both cases are covered.
+
+The calculation is direct for faithful $R$. For a singular density use $(R+\epsilon I)/(1+2^n\epsilon)$ and pass to the limit: all positive powers in the mixed traces are continuous, as is $\operatorname{Tr}R\log R$. Equivalently the finite spectral cell identity itself holds at zero roots. This preserves every rank, repeated spectrum and phase. $\square$
+
