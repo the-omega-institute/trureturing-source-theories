@@ -1,0 +1,45 @@
+**Theorem 353.1 (Explicit optimizer on the entire transverse fibre).** The unique minimizer of the true loss over this full joint fibre is
+
+$$
+\Omega=\frac{P(I+\tanh(b)X)}2\oplus
+\frac{P(I-\tanh(b)X)}2.
+$$
+
+It has exactly the marginal $P$. For every allowed source, including singular sources and $r=\pm1$,
+
+$$
+\Delta=D(\rho\|\Omega)+\ell.
+$$
+
+Proof. Set $c=\tfrac12\log\det S_+$, $c_0=\tfrac12\log\det Q$, and $\beta=\operatorname{atanh}(R_e)/R_e$. Pauli functional calculus gives
+
+$$
+\log S_\pm=cI-\alpha\beta Z\pm bX,
+\qquad \log Q=c_0I-\operatorname{atanh}(\alpha)Z.
+$$
+
+For $|r|<1$ use the retained field
+
+$$
+H=\log P+\alpha\beta Z-(c+\log\cosh b)I.
+$$
+
+The $Z$ terms in $\log\sigma+H\otimes I_E$ cancel. Since $\log P$ commutes with $X$, exponentiation gives the blocks $P\exp(\pm bX)/(2\cosh b)$, precisely those of $\Omega$. Their sum is $P$. Expanding the relative entropies on the full joint space gives
+
+$$
+\Delta-D(\rho\|\Omega)
+=\operatorname{Tr}P(H-\log P+\log Q)
+=c_0-c-\log\cosh b=\ell,
+$$
+
+because $\operatorname{Tr}PZ=0$ and $\det S_+/\det Q=t^2$. No environmental dephasing was used, so this includes all source coherences.
+
+If $r=\pm1$, positivity forces every feasible source onto the retained support line tensored with $E$: its trace against the complementary projection is zero, so its positive square root annihilates that complement. Compress the actual $\log\sigma$ to this line. The two flag entries are $c-\log2\pm b$, with their signs exchanged at $r=-1$. Writing $\rho=J\eta J^*$ on this support and $Z_E=\operatorname{diag}(1,-1)$ in the flag basis, its compressed logarithm is $(c-\log2)I_E+rbZ_E$ and the supported optimizer is $\eta_*=e^{rbZ_E}/(2\cosh b)$. Thus the supported variational identity is explicitly
+
+$$
+D(\rho\|\sigma)=D(\eta\|\eta_*)-c-\log\cosh b,\qquad
+D(P\|Q)=-c_0.
+$$
+
+Their difference gives the same identity, with $D(\eta\|\eta_*)=D(\rho\|\Omega)$. In both cases nonnegativity of relative entropy, with equality only at $\rho=\Omega$, proves uniqueness. $\square$
+

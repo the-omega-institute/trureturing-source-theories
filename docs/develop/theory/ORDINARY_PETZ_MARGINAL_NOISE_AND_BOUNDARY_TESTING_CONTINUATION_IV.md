@@ -3654,3 +3654,225 @@ Since $d/b\to1$ and $c/b\to1$ as $b\downarrow0$, $\Xi/g\to2$. The exact source h
 The flat aligned case $g=0$ remains outside the quotient proof: a higher-order degeneration can have a nonzero later score, so the coefficient-four statement is only for positive limiting quadratic loss. No claim of general $C(2)$, strict score above six, Lean/kernel coverage, freezing, or official entropy-score acceptance is made. The exact fidelity transfer also makes no unique aligned Helstrom-error claim.
 
 ## 追加锚（本行以下为增补区）
+
+## 353. An exact matched Gibbs fibre at every transverse amplitude
+
+This append follows §§350–352 at `d05e1a454a33ca0f4d41737b6309bb2f1910a773`. Those sections concern source tangents and boundary jets. Here an explicit symmetric two-flag reference permits a finite-amplitude result for every source with the prescribed transverse marginal, including sources coherent between the environmental flags. The retained system and environment are both two-dimensional. Logarithms are natural, the trace norm is unhalved, and root fidelity is $F(A,B)=\|\sqrt A\sqrt B\|_1$.
+
+Let $X,Z$ be the Pauli matrices and put
+
+$$
+Q=\frac{I-\alpha Z}{2},\qquad P=\frac{I+rX}{2},\qquad
+S_\pm=Q\pm eX,\qquad \sigma=\frac{S_+}{2}\oplus\frac{S_-}{2},
+\quad 0<\alpha<1,\quad |r|\le1,\quad 0<e<\frac{\sqrt{1-\alpha^2}}2.
+$$
+
+The direct sum uses the actual environmental flag basis; thus $\sigma>0$ and $\operatorname{Tr}_E\sigma=Q$. Allow every joint density $\rho$ with $\operatorname{Tr}_E\rho=P$, without a flag-diagonality hypothesis. Keep the ordinary return and true loss
+
+$$
+Y=\sqrt\sigma\bigl(Q^{-1/2}PQ^{-1/2}\otimes I_E\bigr)\sqrt\sigma,
+\qquad \Delta=D(\rho\|\sigma)-D(P\|Q).
+$$
+
+For $r\ne0$ the retained pair $P,Q$ does not commute. Define
+
+$$
+R_e=\sqrt{\alpha^2+4e^2},\quad a=\sqrt{1-\alpha^2},\quad
+s=\sqrt{1-R_e^2},\quad t=s/a,\quad
+b=\frac{2e\operatorname{atanh}R_e}{R_e},\quad
+b_0=\operatorname{atanh}(2e/a),\quad
+\ell=-\log(t\cosh b).
+$$
+
+In this range $0<a,t<1$ and $b_0>0$.
+
+**Theorem 353.1 (Explicit optimizer on the entire transverse fibre).** The unique minimizer of the true loss over this full joint fibre is
+
+$$
+\Omega=\frac{P(I+\tanh(b)X)}2\oplus
+\frac{P(I-\tanh(b)X)}2.
+$$
+
+It has exactly the marginal $P$. For every allowed source, including singular sources and $r=\pm1$,
+
+$$
+\Delta=D(\rho\|\Omega)+\ell.
+$$
+
+Proof. Set $c=\tfrac12\log\det S_+$, $c_0=\tfrac12\log\det Q$, and $\beta=\operatorname{atanh}(R_e)/R_e$. Pauli functional calculus gives
+
+$$
+\log S_\pm=cI-\alpha\beta Z\pm bX,
+\qquad \log Q=c_0I-\operatorname{atanh}(\alpha)Z.
+$$
+
+For $|r|<1$ use the retained field
+
+$$
+H=\log P+\alpha\beta Z-(c+\log\cosh b)I.
+$$
+
+The $Z$ terms in $\log\sigma+H\otimes I_E$ cancel. Since $\log P$ commutes with $X$, exponentiation gives the blocks $P\exp(\pm bX)/(2\cosh b)$, precisely those of $\Omega$. Their sum is $P$. Expanding the relative entropies on the full joint space gives
+
+$$
+\Delta-D(\rho\|\Omega)
+=\operatorname{Tr}P(H-\log P+\log Q)
+=c_0-c-\log\cosh b=\ell,
+$$
+
+because $\operatorname{Tr}PZ=0$ and $\det S_+/\det Q=t^2$. No environmental dephasing was used, so this includes all source coherences.
+
+If $r=\pm1$, positivity forces every feasible source onto the retained support line tensored with $E$: its trace against the complementary projection is zero, so its positive square root annihilates that complement. Compress the actual $\log\sigma$ to this line. The two flag entries are $c-\log2\pm b$, with their signs exchanged at $r=-1$. Writing $\rho=J\eta J^*$ on this support and $Z_E=\operatorname{diag}(1,-1)$ in the flag basis, its compressed logarithm is $(c-\log2)I_E+rbZ_E$ and the supported optimizer is $\eta_*=e^{rbZ_E}/(2\cosh b)$. Thus the supported variational identity is explicitly
+
+$$
+D(\rho\|\sigma)=D(\eta\|\eta_*)-c-\log\cosh b,\qquad
+D(P\|Q)=-c_0.
+$$
+
+Their difference gives the same identity, with $D(\eta\|\eta_*)=D(\rho\|\Omega)$. In both cases nonnegativity of relative entropy, with equality only at $\rho=\Omega$, proves uniqueness. $\square$
+
+## 354. A finite scalar certificate for the optimizer's actual Petz fidelity
+
+**Lemma 354.1 (Uniform finite-amplitude fidelity bound).** For every parameter choice in §353,
+
+$$
+\ell>0,\qquad F(\Omega,Y)^2\ge e^{-\ell}.
+$$
+
+Proof. Both $\Omega$ and $Y$ depend affinely on $P$ in this family. Joint concavity of root fidelity reduces the lower bound to $r=\pm1$. These endpoint fidelities agree: conjugation by retained $Z$ together with the environmental flag swap preserves $\sigma$ and exchanges the endpoints.
+
+At $r=1$ set $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ and $L_\pm=\sqrt{S_\pm}Q^{-1/2}$. The $Y$ blocks are $|L_\pm+\rangle\langle L_\pm+|/2$. The two-dimensional square-root identity
+
+$$
+\sqrt{S_\pm}=\frac{S_\pm+\sqrt{\det S_\pm}I}{\sqrt{1+2\sqrt{\det S_\pm}}}
+$$
+
+gives, with $L=\sqrt{(1+a)/(1+at)}$,
+
+$$
+\langle+|L_\pm|+\rangle=\frac L2(1+t\pm\sqrt{1-t^2})>0.
+$$
+
+Taking the fidelity of the two direct sums, whose $\Omega$ weights are $e^{\pm b}/(2\cosh b)$, gives
+
+$$
+F(\Omega,Y)=\frac{L}{2\sqrt{\cosh b}}
+\left[(1+t)\cosh(b/2)+\sqrt{1-t^2}\sinh(b/2)\right].
+$$
+
+Since $t=\operatorname{sech}b_0$, this simplifies to
+
+$$
+\frac{F(\Omega,Y)^2}{e^{-\ell}}
+=K\left[\frac{\cosh((b+b_0)/2)}{\cosh b}\right]^2,
+\qquad K=\frac{(1+a)(1+t)}{2(1+at)}.
+\tag{354.1}
+$$
+
+We prove that the right side is at least one throughout the physical range. Define
+
+$$
+m(x)=\frac{x\operatorname{atanh}\sqrt{1-x^2}}{\sqrt{1-x^2}},\qquad 0<x\le1,
+$$
+
+with the continuous value at one. For $v=\sqrt{1-x^2}$,
+
+$$
+\frac{d\log m(x)}{d\log x}
+=\frac1{v^2}-\frac1{v\operatorname{atanh}v}\ge\frac13.
+$$
+
+Indeed, the convergent series satisfies
+
+$$
+\frac{\operatorname{atanh}v}{v}
+=\sum_{j\ge0}\frac{v^{2j}}{2j+1}
+\ge\frac1{1-v^2/3},
+$$
+
+as $3^j\ge2j+1$; the case $v=0$ is obtained by continuity. Since $b/b_0=m(at)/m(t)$, integration yields $b/b_0\le a^{1/3}<1$. Consequently $t\cosh b<t\cosh b_0=1$, proving $\ell>0$.
+
+Put $u=a^{1/3}$ and $T_0=\tanh(b_0/2)$, so $b_0=2\operatorname{atanh}T_0$ and $t=\operatorname{sech}b_0$. The logarithm of the right side of (354.1), regarded as a function of $b$ with $a,t$ fixed, has second derivative
+
+$$
+\tfrac12\operatorname{sech}^2((b+b_0)/2)-2\operatorname{sech}^2 b
+\le-\tfrac32\operatorname{sech}^2b\quad(0\le b\le b_0).
+$$
+
+Its minimum on $[0,ub_0]$ is therefore at an endpoint. At zero the right side of (354.1) is $L^2(1+t)^2/(4t)\ge1$. At $b=ub_0$ its logarithm apart from $\log K$ is
+
+$$
+2\int_{ub_0}^{(1+u)b_0/2}\tanh z\,dz.
+$$
+
+Concavity of $\tanh$ on the positive half-line bounds this below by
+
+$$
+\frac{(1-u)b_0}{2}
+\left[\tanh(ub_0)+\tanh((1+u)b_0/2)\right]
+\ge(1-u)(1+\min(2u,1))T_0^2.
+$$
+
+Here the upper endpoint's hyperbolic tangent is at least $T_0$, the lower endpoint's is at least $\min(2u,1)T_0$, and $b_0\ge2T_0$. On the other hand,
+
+$$
+-\log K
+=\log\left(1+\frac{1-a}{1+a}\frac{1-t}{1+t}\right)
+\le\frac{(1-u)(1+u+u^2)}{1+u^3}T_0^2.
+$$
+
+For $0\le u\le1/2$, comparison of these coefficients reduces to
+
+$$
+(1+2u)(1+u^3)-(1+u+u^2)=u-u^2+u^3+2u^4\ge0;
+$$
+
+for $1/2\le u\le1$ it reduces to
+
+$$
+2(1+u^3)-(1+u+u^2)=(1-u)+(2u-1)u^2\ge0.
+$$
+
+Thus (354.1) is at least one at both endpoints and throughout the interval containing the physical $b$. Joint concavity now proves the asserted fidelity bound for every $r$. $\square$
+
+## 355. Arbitrary-source coefficient six and the same-pair collective consumer
+
+**Theorem 355.1 (Strict coefficient below six on the full transverse fibre).** For every actual source in §353,
+
+$$
+\|\rho-Y\|_1^2
+\le\left[2+4\frac{1-e^{-\ell}}{\ell}\right]\Delta
+<6\Delta.
+$$
+
+Proof. Write $d_0=D(\rho\|\Omega)\ge0$. The exact identity gives $\Delta=d_0+\ell>0$. Pinsker and Fuchs–van de Graaf, followed by the triangle inequality, give
+
+$$
+\|\rho-Y\|_1\le\sqrt{2d_0}+2\sqrt{1-e^{-\ell}}.
+$$
+
+Weighted Cauchy–Schwarz bounds its square by $[2+4(1-e^{-\ell})/\ell](d_0+\ell)$. Finally $1-e^{-\ell}<\ell$ since $\ell>0$. This estimates the original $\rho$ against its actual ordinary return $Y$; the optimizer serves through the exact entropy identity. $\square$
+
+**Corollary 355.2 (Full fidelity and critical-copy testing lower bound).** Every source in this family satisfies
+
+$$
+F(\rho,Y)\ge
+\max\left(0,e^{-\Delta/2}-\sqrt{(1-e^{-d_0})(1-e^{-\ell})}\right)
+\ge\max(0,2e^{-\Delta/2}-1).
+$$
+
+Along any sequence of such physical data with $\Delta\to0$ and positive integers $N$ satisfying $N\Delta\to\lambda<\infty$, let $p_e^{(N)}$ denote the equal-prior optimal error for $\rho^{\otimes N}$ against $Y^{\otimes N}$. Then
+
+$$
+\liminf F(\rho^{\otimes N},Y^{\otimes N})\ge e^{-\lambda},
+\qquad
+\liminf p_e^{(N)}\ge\frac{1-\sqrt{1-e^{-2\lambda}}}{2}.
+$$
+
+Proof. The entropy-to-fidelity bound gives $F(\rho,\Omega)\ge e^{-d_0/2}$, while Lemma 354.1 gives $F(\Omega,Y)\ge e^{-\ell/2}$. The Bures-angle triangle inequality proves the first bound. For $x,y\in[0,1]$, $(1-x)(1-y)\le(1-\sqrt{xy})^2$; applying this with $x=e^{-d_0}$ and $y=e^{-\ell}$ proves the second. For small $\Delta$ its positive lower bound is $1-\Delta+O(\Delta^2)$. Fidelity tensorization and $N\Delta^2\to0$ give the claimed tensor lower bound. Finally $p_e^{(N)}=(1-\|\rho^{\otimes N}-Y^{\otimes N}\|_1/2)/2$ and Fuchs–van de Graaf give the testing bound. It controls discrimination advantage and does not assert an attained or unique risk profile. $\square$
+
+Scope and provenance. The supplied owner proof is `transverse-symmetric-fibre.txt` (SHA-256 `abc1d1b3b417b2b760f806eac4c757683cdb7b02f21c0dea67847bfc4494b72f`). Its Gibbs identity inherits `petz-global-marginal-gibbs-modular-hessian-proof.txt` and the earlier matching-field machinery. Oracle task `2fc854ed-ade2-40fc-bb2b-bc8124aad2fc` suggested the fixed $q=1/3,r=1/2$ source and computed one reference tangent; it is not credited with the full-fibre theorem. The exact matching for all allowed $\alpha,e,r$, the scalar fidelity certificate, and the arbitrary-source consequences are the supplied owner's strengthening, checked independently during publication. The independent publication replay at 70 decimal digits checked 60 physical cases with coherent sources, including pure target endpoints and reference parameters close to both open boundaries: the exact marginal, Gibbs identity, endpoint fidelity formula, scalar ratio, strict score bound and original-source fidelity bound all passed. This finite arithmetic corroboration is not an interval certificate. The independent Pro audit, task `581056eb-8cf2-48fd-8b75-b7f9f6a053ae` (observed `gpt_6_pro/pro`; `transverse-oracle-audit.txt`, SHA-256 `eb3dcf1884fa4eeb71d7c5344467c2752ae19768c68f3d17b5c9db2f4974d8f3`), approved the central theorem and its quantifiers; its requested root-fidelity, half-angle and pure-support clarifications are explicit above. The owner’s separate numerical replay passed 80 physical cases. These are repository-derived ordinary finite-dimensional results, without an external priority claim.
+
+All amplitudes in the stated open reference range are covered, with no asymptotic expansion or uniform lower bound on the retained eigenvalues. This does not classify nontransverse targets, nonsymmetric effects, or references coherent between environmental flags. It establishes neither an unrestricted retained-rank-two coefficient nor strict excess above six, and does not claim that six is optimal within this transverse family. No Lean/kernel verification, frozen coverage or official formal acceptance is asserted. The exact source identities and scalar certificate are future formalization candidates, linked through [Requests #1363](https://github.com/the-omega-institute/trureturing-requests/issues/1363).
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,16 @@
+**Theorem 355.1 (Strict coefficient below six on the full transverse fibre).** For every actual source in §353,
+
+$$
+\|\rho-Y\|_1^2
+\le\left[2+4\frac{1-e^{-\ell}}{\ell}\right]\Delta
+<6\Delta.
+$$
+
+Proof. Write $d_0=D(\rho\|\Omega)\ge0$. The exact identity gives $\Delta=d_0+\ell>0$. Pinsker and Fuchs–van de Graaf, followed by the triangle inequality, give
+
+$$
+\|\rho-Y\|_1\le\sqrt{2d_0}+2\sqrt{1-e^{-\ell}}.
+$$
+
+Weighted Cauchy–Schwarz bounds its square by $[2+4(1-e^{-\ell})/\ell](d_0+\ell)$. Finally $1-e^{-\ell}<\ell$ since $\ell>0$. This estimates the original $\rho$ against its actual ordinary return $Y$; the optimizer serves through the exact entropy identity. $\square$
+
