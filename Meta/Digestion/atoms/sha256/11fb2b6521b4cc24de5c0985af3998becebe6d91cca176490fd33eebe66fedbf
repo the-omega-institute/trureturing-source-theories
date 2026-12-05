@@ -1,0 +1,32 @@
+**定理 96.2 (Instantiation of the full-torus saddle proof).** For this cycle product the coefficient span is $\mathbb Z^d$ at every length $n\ge2$. On a sufficiently small real neighborhood of any $\beta\ell$, $\beta\in B$, put
+
+$$
+ G(\mathbf b)=\mathcal P(\mathbf b)+\log\lambda_{b_1},\qquad
+ \widetilde c(\mathbf b)=c(\mathbf b)H_0/h_0,\qquad
+ \mathsf H(\mathbf b)=\nabla^2G(\mathbf b)>0.
+\tag{96.6}
+$$
+
+The uniform coefficient local limit (95.8) holds with this $G,\widetilde c,\mathsf H$. In particular, for fixed $\mathbf b$ and a sufficiently small closed saddle neighborhood $V$ of $\nabla G(\mathbf b)$, let $\nabla G(\mathbf b(y))=y$. Then
+
+$$
+ \begin{aligned}
+ I_{\mathbf b}(y)&=G(\mathbf b)-G(\mathbf b(y))
+                    +(\mathbf b(y)-\mathbf b)\cdot y\ge0,\\
+ C_y&=\frac{\widetilde c(\mathbf b(y))}{\widetilde c(\mathbf b)}
+       \frac1{(2\pi)^{d/2}\sqrt{\det\mathsf H(\mathbf b(y))}}>0,\\
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+   &=C_{k/n}n^{-d/2}e^{-nI_{\mathbf b}(k/n)}(1+o(1))
+    \ge c_*n^{-d/2}e^{-nI_{\mathbf b}(k/n)}
+ \quad(k\in\mathbb Z^d,\ k/n\in V).
+ \end{aligned}
+\tag{96.7}
+$$
+
+The relative error and positive lower bound are uniform over these moving integer slopes for all sufficiently large $n$. Every such integer vector is physically attained; the lattice normalization is one.
+
+*Proof.* Fix one zero-cost auxiliary loop at $0$. Pair its all-loop path with the original length-two probe-ended words used in 89.1 and append identical probes to reach length $n$. Their unchanged differences $e_j,-e_1+e_j$ generate $\mathbb Z^d$, exactly as in 95.2. The torus is consequently the full coefficient torus, rather than a torus of separately retained auxiliary coordinates. Formula (96.5) is analytic in a complex first parameter. Near each real parameter with $t>a$, $|\mu/\lambda|<1$ remains uniformly strict on a smaller complex neighborhood, and the leading coefficient $H_0/h_0$ is nonzero. Thus the analytic leading product expansion required by the proof of 95.2 holds locally uniformly. Further,
+$\log\lambda_t=\log((m-1)a+Me^{-t})$ is convex, so its added Hessian is positive semidefinite and the original positive definite Hessian stays positive definite.
+
+At every real coefficient frequency $z$, the normalized auxiliary factor $F_n(b_1+iz_1)/F_n(b_1)$ is a characteristic function of positive real path weights and has modulus at most one. The original uniform exponential torus gap from 89.1 therefore bounds the product outside every fixed zero neighborhood. These are exactly the span, analytic pole, Hessian and Fourier hypotheses of the proof of 95.2 (equivalently 94.3). Its near-zero Gaussian inversion gives the parameter-uniform local limit with covolume one; its inverse-function and exact-tilt argument gives (96.7), including the residue ratio, uniform relative error and attainability. No additional Fourier assertion about an enlarged auxiliary-coordinate torus is needed. $\square$
+

@@ -1,0 +1,133 @@
+**定理 96.3 (Arbitrary period on the entire synchronized progression and a common nominal readout).** Fix $m\ge2$, a nonempty proper subset $H\subset\mathbb Z/m\mathbb Z$, and any prescribed positive rational magnitudes $v_j$, $j\in H$. Choose rational $\epsilon>0$ with $\epsilon\max_{j\in H}v_j<1$ and set
+
+$$
+ c_j=\begin{cases}-\epsilon v_j,&j\in H,\\
+ \displaystyle\frac{\epsilon\sum_{i\in H}v_i}{m-|H|},&j\notin H,
+ \end{cases}
+ \qquad h_j=1+c_j.
+\tag{96.8}
+$$
+
+Then $H_0=1$, every $c_j>-1$, $\sum_jc_j=0$, and 96.1 gives a single primitive physical product. Fix its allowed $a,M$ and interval $B$ so that (96.4) holds. There exist one rational vector $x\in\mathbb Q^d$ with a positive common denominator $q$ coprime to $m$, fixed temperatures $\beta_0<b_*<\beta_1$ in $\operatorname{int}B$, and one fixed prior $p\in(0,1)$ on $\beta_0$, satisfying
+
+$$
+ a_*:=\ell\cdot x=\widetilde P'(b_*)
+       =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}{D},\qquad
+ D=\beta_1-\beta_0,\qquad
+ \frac p{1-p}=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_1)}.
+\tag{96.9}
+$$
+
+Put $\mathbf b=b_*\ell$, $I_0=I_{\mathbf b}(x)$, $\alpha=b_*-\beta_0>0$, $\eta=\beta_1-b_*>0$, and $\tau=-\log r_{\beta_0}>0$. There is $\Gamma<\infty$ such that for every fixed finite $\gamma>\Gamma$ one may then choose a fixed left margin $l\in(0,1)$ so that the following holds for every sufficiently large multiple $n$ of $q$. Set $w_n=\gamma n^{-(d-1)}$, $Q_n=w_n^{-1/(d-1)}=\rho n$, $\rho=\gamma^{-1/(d-1)}$. The observation is the integer bin index of the actual score $\widetilde W$ in the uniform half-open partition
+
+$$
+ [\,na_*-lw_n+h(l+3)w_n,\ na_*-lw_n+(h+1)(l+3)w_n\,),
+ \qquad h\in\mathbb Z.
+\tag{96.10}
+$$
+
+Thus its actual width is $(l+3)w_n$, and its distinguished bin is the nominal common bin $\mathcal B_n=[na_*-lw_n,na_*+3w_n)$. The offset uses the publicly fixed nominal slope, with no adjustment to an exact threshold. Full observation means the full product Alice path, or equivalently its exact score for these two likelihoods. With the same prior and temperatures, let $\mathcal E_n=R_{\rm bin}-R_{\rm full}$. Define the exact threshold and exact tilt factor by
+
+$$
+ \begin{aligned}
+ T_n&=\frac{\log\widetilde Z_n(\beta_1)-\log\widetilde Z_n(\beta_0)
+                           +\log(p/(1-p))}{D}=na_*+e_n,\\
+ K_n&=p\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_0)}e^{-\alpha T_n}
+      =(1-p)\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_1)}e^{\eta T_n}.
+ \end{aligned}
+\tag{96.11}
+$$
+
+Writing $j=n\bmod m$, the full-progression loss law and its full prefactor are
+
+$$
+ \begin{aligned}
+ &\mathcal E_n=0 &&(j\notin H),\\
+ &\mathcal E_n>0,\qquad
+ \mathcal E_n\sim K_n C_x(-c_j)n^{-d/2}e^{-n(I_0+\tau)}
+       \sim\mathcal A_j n^{-d/2}e^{-n(\mathcal C+I_0+\tau)}
+       &&(j\in H),\\
+ &\mathcal C=\widetilde P(\beta_0)+\alpha a_*-\widetilde P(b_*)
+             =\widetilde P(\beta_1)-\eta a_*-\widetilde P(b_*)>0,\\
+ &\mathcal A_j=
+ \frac{(-c_j)\widetilde c(\mathbf b(x))}
+      {\widetilde c(\beta_0)+\widetilde c(\beta_1)}
+ \frac1{(2\pi)^{d/2}\sqrt{\det\mathsf H(\mathbf b(x))}}>0.
+ \end{aligned}
+\tag{96.12}
+$$
+
+Equivalents here are along each residue within $q\mathbb N$; the zero law holds at every sufficiently large synchronized horizon outside $H$. Moreover there are $m$ paired subsequences, covering every residue, on which the full ambient affine coefficient lattices centered at the respective true thresholds have the same limiting lattice, and the nominal coefficient layer has the same limiting origin. For example, the unscaled choices $h=(1,1/2,1/2)$ and $h=(1,1/2,1/4)$ give normalized coefficients $(1/2,-1/4,-1/4)$ and $(5/7,-1/7,-4/7)$, hence positive-loss profiles proportional to $(0,1/4,1/4)$ and $(0,1/7,4/7)$ respectively.
+
+*Proof.* First fix the graph and $B$, hence the endpoint-independent constant
+$\tau_{\min}=\min_{\beta\in B}(-\log r_\beta)>0$. Choose $\beta\in\operatorname{int}B$. Rational grids with common denominator $q=km+1$ are dense. Fit $x$ on one sufficiently fine such grid near $\nabla G(\beta\ell)$, before choosing either endpoint. Strict scalar convexity gives a nearby $b_*$ with $\widetilde P'(b_*)=\ell\cdot x$. Continuity of the local saddle inverse and of its nonnegative rate, which vanishes at the mean, permits this fit so that a closed neighborhood $V_0$ of $x$ lies in the saddle chart at $\mathbf b=b_*\ell$ and
+
+$$
+ \sup_{y\in V_0}I_{\mathbf b}(y)<\tau_{\min}/2.
+\tag{96.13}
+$$
+
+Only now choose two endpoints on a common level slightly above the strict minimum of $\widetilde P(t)-a_*t$, inside $\operatorname{int}B$. This gives (96.9), and then fixes the displayed prior. From (96.4) its leading residues cancel exactly in (96.11). For $r_i=r_{\beta_i}$ and $j=n\bmod m$,
+
+$$
+ \begin{aligned}
+ e_n&=\frac1D\bigl[\log\{1+c_jr_1^n+O(\sigma^n)\}
+                    -\log\{1+c_jr_0^n+O(\sigma^n)\}\bigr]\\
+     &=-\frac{c_j}{D}r_0^n+O(r_1^n+r_0^{2n}+\sigma^n)
+      =-\frac{c_j}{D}e^{-n\tau}(1+o(1)).
+ \end{aligned}
+\tag{96.14}
+$$
+
+The logarithms denote the exact positive partition remainders. Since $r_0>\max(r_1,\sigma)$ and every $c_j\ne0$, the relative equivalent and strict sign are uniform over the finite set of residues: eventually $e_n>0$ exactly on $H$. Equation (96.7) physically attains $nx$ for every sufficiently large multiple of $q$, with mass $C_xn^{-d/2}e^{-nI_0}(1+o(1))$.
+
+Apply 91.3 in coordinates centered at $nx$ to the interval $(1,2)$. Its constant $R_{12}$ is independent of the affine phase and of $\gamma$. For every sufficiently large synchronized $n$ it gives an ambient integer $k$ such that
+
+$$
+ 1<s:=\frac{\ell\cdot k-na_*}{w_n}<2,\qquad
+ y:=\frac{k_\perp-nx_\perp}{Q_n},\quad |y|<R_{12},\qquad
+ \frac kn=x+\rho(-\theta\cdot y,y)+\frac{w_ns}{n}e_1.
+\tag{96.15}
+$$
+
+Choose $\Gamma$ so large that for every fixed finite $\gamma>\Gamma$ these slopes lie in $V_0$ for all sufficiently large $n$. They are then physically attained by (96.7), with mass at least $c n^{-d/2}e^{-n\tau/2}$ by (96.13). This step uses a positive physical point estimate, beyond merely finding an ambient lattice label.
+
+Fix that $\gamma$ before selecting the left margin. For any physically reachable $k\ne nx$, the integral difference $k-nx$ has norm at most $(L+|x|)n$. Equation (89.10), applied to this difference, gives the uniform isolation
+
+$$
+ \frac{|\ell\cdot k-na_*|}{w_n}
+ \ge\delta:=\frac{c_{\rm field}}
+                  {\gamma\max(1,L+|x|)^{d-1}}>0.
+\tag{96.16}
+$$
+
+Choose once $0<l<\min(1,\delta/2)$. Since $e_n=o(w_n)$, the true threshold lies strictly inside $\mathcal B_n$ eventually. A nonnominal score in that bin cannot have negative nominal displacement, since its magnitude would be at least $\delta w_n>lw_n$; its positive displacement is at least $\delta w_n>|e_n|$. Thus no nonnominal point in the bin lies weakly below $T_n$. This argument holds on the entire synchronized progression, without taking a lattice subsequence. In particular the only below-threshold mass is the nominal point when $j\in H$, and there is none when $j\notin H$. Every other bin lies wholly on one side of the true threshold. The candidates (96.15) are above it and strictly inside the same nominal bin.
+
+The two prior-weighted path densities relative to $\widetilde\mu_{n,\mathbf b}$ are exactly $K_ne^{-\alpha(W-T_n)}$ and $K_ne^{\eta(W-T_n)}$. Put $f_n(W)=e^{-\alpha(W-T_n)}-e^{\eta(W-T_n)}$ and let $S_-$ and $S_+$ be the integrals of $(f_n)_+$ and $(-f_n)_+$ over $\mathcal B_n$. The finite sign-min identity 91.1 gives $\mathcal E_n/K_n=\min(S_-,S_+)$; ties contribute zero. For $j\notin H$, $S_-=0$ exactly. For $j\in H$, (96.14) yields the relative, exponentially small-distance estimate
+
+$$
+ \begin{aligned}
+ f_n(na_*)&=e^{\alpha e_n}-e^{-\eta e_n}=De_n(1+o(1))
+                =(-c_j)e^{-n\tau}(1+o(1)),\\
+ S_-&\sim C_x(-c_j)n^{-d/2}e^{-n(I_0+\tau)},\\
+ S_+&\ge c w_n n^{-d/2}e^{-n\tau/2},\qquad
+ S_-/S_+\le Cw_n^{-1}e^{-n(I_0+\tau/2)}(1+o(1))\longrightarrow0.
+ \end{aligned}
+\tag{96.17}
+$$
+
+The last lower bound uses the attained candidate (96.15) and the likelihood derivative bound from 91.1, since its distance above $T_n$ is between $w_n/2$ and $3w_n$ eventually. Hence the minimum is eventually the strictly positive $S_-$ on $H$, proving the first equivalent with no residual $D$ factor. Also
+$K_n\sim[\widetilde c(b_*)/(\widetilde c(\beta_0)+\widetilde c(\beta_1))]e^{-n\mathcal C}$ by (96.4), $e_n\to0$ and (96.11). Strict convexity gives $\mathcal C>0$; substituting $C_x$ from (96.7) proves the full prefactor in (96.12).
+
+For the additional common geometry, use 89.2 to take increasing multiples $n_k$ of $mq$ with converging bases of $\mathcal L_{Q_{n_k}}$. Pair them with $n_k+tq$, $0\le t<m$. Since $\gcd(q,m)=1$, these cover all residues, and all nominal vectors remain integral. The exact basis transformation is
+
+$$
+ \mathcal L_{Q_{n_k+tq}}=
+ \operatorname{diag}\bigl((1+tq/n_k)^{d-1},(1+tq/n_k)^{-1}I_{d-1}\bigr)
+ \mathcal L_{Q_{n_k}}.
+\tag{96.18}
+$$
+
+It tends to the identity. The full ambient coordinates centered at each true threshold are exactly
+$\mathcal L_{Q_n}+(-e_n/w_n,0)$, whose extra translation tends to zero. Thus all $m$ paired affine lattices converge by bases to the same linear lattice, and the nominal layer tends to its origin. This final subsequence choice adds the common limiting geometry; the bin and loss law already hold on the full progression. $\square$
+
