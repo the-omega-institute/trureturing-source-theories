@@ -1,0 +1,76 @@
+**定理 67.1 (sharp physical order reflection).** Fix $0<\eta<1$. There
+are instance-dependent $c,C,U>0$ such that, uniformly for
+$|\Re s|\le\eta$ and $|\Im s|\ge U$,
+$$
+c|s|^{-p}\le|\mathcal A(s)-\mathcal A(-s)|\le C|s|^{-p},
+\qquad
+p=\begin{cases}3,&n\ne6,\\
+5,&n=6\text{ and }R^2\kappa\ne3R^2\Lambda/5,\\
+7,&n=6\text{ and }R^2\kappa=3R^2\Lambda/5.
+\end{cases}
+$$
+The exceptional ratio is admissible: in dimension six, $\kappa=\lambda_0$,
+and $\lambda_0=3\Lambda/5$ satisfies all strict spectral inequalities.
+The constants are fixed-instance constants and are not uniform as the
+six-dimensional ratio approaches the exceptional value.
+
+**证明。** Write $D_s=2s$, $\lambda=R^2\Lambda$, and
+$k=R^2\kappa$. With $x=-\log\rho$ and
+$w(x)=e^{-2x}\phi(Re^{-x})$, the exact integral is
+$$
+\mathcal A(s)=R\int_0^\infty e^{-D_sx}w(x)q_s(x)\,dx,
+\quad q_s(x)=\frac{U_s(-k,e^{-x})U_s(\lambda,e^{-x})}
+{U_s(-k,1)U_s(\lambda,1)}.
+$$
+For $n\ne6$, the radial equation gives the endpoint expansion
+$$
+\mathcal A(s)=R^2c_R\left(D_s^{-2}+(n-6)D_s^{-3}
++O(|D_s|^{-4})\right).
+$$
+Hence reflection changes the sign of the cubic term and its coefficient is
+nonzero exactly outside dimension six.
+
+For $n=6$, the normalized radial endpoint derivatives are
+$$
+(w^{(j)}(0)/R c_R)_{j=0}^6=(0,1,0,4-\lambda,4\lambda,
+\lambda^2-20\lambda+16,-12\lambda^2+80\lambda).
+$$
+The normalized Bessel factors satisfy, with $\varepsilon=D_s^{-1}$,
+$$
+\begin{aligned}
+q(0)&=1,\\
+q'(0)&=(\lambda-k)\varepsilon-2(\lambda-k)\varepsilon^2
+ +(4(\lambda-k)+\lambda^2+k^2)\varepsilon^3
+ -8(\lambda-k+\lambda^2+k^2)\varepsilon^4+O(\varepsilon^5),
+end{aligned}
+$$
+and differentiation of $q'=p_sq$ gives the remaining endpoint terms.
+Eight integrations by parts, with the weighted bound
+$\int_0^\infty e^{-2(1-\eta)x}dx<\infty$, give the uniform expansion
+$$
+\frac{\mathcal A(s)}{R^2c_R}=D_s^{-2}+B_4D_s^{-4}+B_5D_s^{-5}
++B_6D_s^{-6}+B_7D_s^{-7}+O(|D_s|^{-8}),
+$$
+where
+$$
+\begin{aligned}
+B_4&=4+\lambda-2k,\\
+B_5&=10k-6\lambda,\\
+B_6&=2\lambda^2-2\lambda k+5k^2+32\lambda-52k+16,\\
+B_7&=-4(7\lambda^2-6\lambda k+16k^2+36\lambda-56k).
+\end{aligned}
+$$
+The exact rational endpoint calculation is preserved in
+`endpoint_coefficients.py` and `endpoint_coefficients.json`. The only
+zero of $B_5$ is $k=3\lambda/5$, and there
+$$
+B_7=-\frac{4\lambda(229\lambda+60)}{25}<0.
+$$
+All omitted terms are uniformly $O(|D_s|^{-8})$ on the closed vertical
+strip: the Bessel series tails and their fixed derivatives are normally
+summable, the boundary denominators stay separated from zero at large
+imaginary height, and the radial derivatives have the required decay.
+Reflection cancels the even powers and leaves the nonzero cubic, fifth,
+or seventh coefficient. This proves both bounds with the real physical
+factor $R^2c_R$. END PROOF.
+

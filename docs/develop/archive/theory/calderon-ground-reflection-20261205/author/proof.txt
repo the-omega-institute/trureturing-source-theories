@@ -1,0 +1,462 @@
+Quantitative reflection of the actual ground mixed-residue multiplier
+and the remaining supported Carlson barrier
+
+Status. This note proves a new, sharp polynomial lower bound for the
+order-reflection defect of the SAME physical Bessel multiplier. It also
+reduces the actual measured, centered cap datum to an approximate
+supported-transform problem, and gives a finite-band recovery inequality.
+It does not prove the exponent-r logarithmic cap estimate or unconditional
+exponential-scale sufficient detuning. A generic analytic-envelope
+counterexample below obstructs one tempting quantitative Carlson step;
+it is expressly not a counterexample in the physical source range.
+
+1. Sources, fixed objects, and the exact scope
+
+Read-only checkouts inspected before the derivation:
+  Main: /Users/macstudio/omega/trureturing
+    HEAD 9421942dbd5dc6c552c260985ac3447ff267ed5b.
+  Theory: /Users/macstudio/omega/trureturing-source-theories
+    HEAD 79d29999d346bd10620123527cfc1f872f3936d2.
+
+The principal repository source is Theory's
+docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md,
+whole-file SHA256
+6fbbff3af185079df9b72a6ba2a3945ea48bd53a14f5b4d293d98d5573db351f.
+Sections 36--39 give the exact multiplier, supported zonal sampling,
+and qualitative reflection argument; 45 supplies the actual Laurent
+residue and analytic exterior trace; 51--52 include zero first parameter;
+55--59 give the physical cap normal operator, spectral reduction, and
+the still-open logarithmic upper estimates. Sections 60--66 were checked
+for later closure: their upper claims remain conditional. Section 4's
+fixed finite-chain analytic propagation is used below, with the same
+argument in boundary dimension d rather than two coordinates.
+
+The immediate task input is
+../next-calderon-quantitative-detuning-20261205/proof.txt,
+SHA256 dd831defaa9a357c934de1b16898db40abc616f5ee767f15bcd6c89977f09528.
+Its sections 5,8 leave the inverse-log upper open. Its already-proved
+analytic hard directions and lower bias are not new results of this note.
+
+The primary external source is Daude--Kamran--Nicoleau,
+arXiv:1701.09056v2. The current official arXiv abstract page was retrieved
+on 2026-12-05 into sources/arxiv-1701.09056-current.html; its submission
+history lists v2 (2017-06-26) as the latest version. The original saved
+TeX read here is
+../next-calderon-two-frequency-20261204/sources/dkn-source.tex,
+SHA256 4badf253383db106011915b01b67c14d95444d7555d7b264c6547abda417da3d.
+Its equations (1.4)--(1.5) and surrounding definition use outward UNIT
+normal derivative, input supported on the Dirichlet patch and zero
+elsewhere. Q5(1), in the concluding section, concerns nonlinear metric
+uniqueness modulo the stated gauges at one fixed nonresonant frequency,
+on a connected manifold with connected boundary. It is not the
+statistical tangent experiment below. This note does not settle Q5(1).
+All new mathematical results here are repo-derived, with no claim of
+external priority, Lean certification, or independent worker review.
+
+Keep B_R^n, n>=3, Sigma=partial B_R, d=n-1, and precisely the original
+caps D={omega_n>3/4}, N={omega_n<-3/4},
+K={omega_1>=sqrt(3)/2}, interpreted on the physical sphere R omega.
+All norms and integrals on Sigma use physical dS. Let
+  Lambda=lambda_1(B_R), kappa=4 lambda_0/(n-2),
+  Lambda>max(lambda_0,-kappa,0).
+Allow lambda_0=0. Constants may depend on this fixed instance and r>0.
+Let phi>0 be the volume-unit ground eigenfunction, c_R=-phi'(R)>0,
+psi=phi'(R), b=||psi||_{L2(D)}, and X the real L2 supported mean-zero
+space. The exact mixed-residue channel studied here is
+
+  a=Ah=-partial_nu S_Lambda[(E_kappa h)phi],
+  C h=b Q_N a|_N,   Q_N v=v-|N|^(-1) integral_N v dS.       (1.1)
+
+It is realized by the actual real unit first factor psi/b on D and
+real unit mean-zero second factors on N, as in pinned (55.4). In
+particular its datum is not an independently observed Laurent coefficient.
+The normal operator remains exactly
+
+  C^*C=b^2 P_X A R_N^* Q_N R_N A|_X.                       (1.2)
+
+No whole-sphere observation, changed support, extra regularity, or changed
+noise convention is introduced. Put nu=(n-2)/2, lambda=R^2 Lambda,
+k=R^2 kappa. On physical degrees l>=1, s=l+nu, the analytic multiplier
+is the following SAME multiplier from pinned (55.3):
+
+  U_s(v,rho)=sum_{j>=0} (-v rho^2/4)^j/[j!(s+1)_j],
+  Acal(s)=R integral_0^1 rho^(2s+1) phi(R rho)
+       U_s(-k,rho) U_s(lambda,rho)
+       /[U_s(-k,1) U_s(lambda,1)] d rho.                  (1.3)
+
+Define a_0=0 on mean-zero spaces as in the pin. Formula (1.3) away from
+physical degrees is a proof device; no complex physical measurement is
+used. Positive-degree coefficients are positive and comparable to
+(1+l)^(-2), as already proved in the pin.
+
+2. Sharp polynomial reflection defect in every fixed dimension
+
+THEOREM 2.1. Fix any 0<eta<1. There are U,c,C>0 such that, uniformly
+on |Re s|<=eta, |Im s|>=U,
+
+  c |s|^(-p) <= |Acal(s)-Acal(-s)| <= C |s|^(-p),          (2.1)
+
+where the exact exponent is
+
+  p=3,  n!=6;
+  p=5,  n=6 and k!=3 lambda/5;
+  p=7,  n=6 and k=3 lambda/5.                            (2.2)
+
+In six dimensions the exceptional ratio is admissible: lambda_0=kappa,
+so lambda_0=3 Lambda/5 satisfies both original spectral inequalities.
+Zero first parameter is in the p=5 case. No parameter-uniform constants
+are asserted near k=3 lambda/5.
+
+Proof. Write D_s=2s. The n!=6 endpoint calculation of pinned section 38,
+with its same physical rescaling, gives
+
+  Acal(s)=R^2 c_R [D_s^(-2)+(n-6)D_s^(-3)
+                             +O(|D_s|^(-4))].           (2.3)
+
+The proof works uniformly on the stated vertical strip: each fixed
+derivative of the normalized U series is uniformly bounded for large
+|Im s|, and the endpoint integrands decay at least as exp(-2x),
+x=-log rho. The extra weight exp(2 eta x) is integrable. Subtract the
+formula at -s. The cubic coefficient is nonzero exactly when n!=6.
+
+Here is a direct computation of the first two possible odd terms for
+n=6, including both true radial factors and their boundary denominators.
+Set
+
+  w(x)=exp(-2x) phi(R exp(-x)),   cbar=R c_R,
+  q_v(x)=U_s(v,exp(-x))/U_s(v,1),
+  q(x)=q_{-k}(x)q_lambda(x),
+  Acal(s)=R integral_0^infinity exp(-D_s x) w(x)q(x) dx.
+                                                               (2.4)
+
+The radial eigenfunction equation gives EXACTLY
+
+  w''=(4-lambda exp(-2x))w,  w(0)=0, w'(0)=cbar.
+
+Consequently its first six derivatives at zero, divided by cbar, are
+
+  w0=0, w1=1, w2=0, w3=4-lambda, w4=4lambda,
+  w5=lambda^2-20lambda+16, w6=-12lambda^2+80lambda.          (2.5)
+
+For completeness the needed normalized radial expansion can be obtained
+without differentiating any Bessel zero. If p_v=q_v'/q_v and z=exp(-2x),
+the radial equation gives
+
+  p_v'+p_v^2-D_s p_v+v z=0,
+  p_v= v z/D_s -2v z/D_s^2
+       +(4v z+v^2 z^2)/D_s^3
+       +(-8v z-8v^2 z^2)/D_s^4 + O(|D_s|^(-5)).           (2.6)
+
+Indeed, writing p_v=sum p_j D_s^(-j), the recurrence is
+  p_1=v z,
+  p_{m+1}=p_m'+sum_{i+j=m, i,j>=1}p_i p_j.
+Alternatively (2.6) follows by expanding the first four terms of U and
+its boundary-normalized quotient. For large |Im s| both U factors are
+1+O(|s|^(-1)), uniformly in x>=0, so the logarithmic derivatives exist.
+
+Put S=lambda-k and T=lambda^2+k^2. At x=0 the derivatives needed in
+the integral are, with epsilon=1/D_s,
+
+  q0=1,
+  q1=S epsilon-2S epsilon^2+(4S+T)epsilon^3
+                                  +(-8S-8T)epsilon^4+O(epsilon^5),
+  q2=-2S epsilon+(4S+S^2)epsilon^2
+                           +(-8S-4T-4S^2)epsilon^3+O(epsilon^4),
+  q3=4S epsilon+(-8S-6S^2)epsilon^2+O(epsilon^3),
+  q4=-8S epsilon+O(epsilon^2).                            (2.7)
+
+These follow from q'=Pq, P=p_{-k}+p_lambda, by differentiation. In
+particular q2=P'+P^2 and q3=P''+3PP'+P^3; all denominators of (1.3)
+have been retained in (2.6)--(2.7).
+
+Let f=wq. The relevant endpoint combinations, divided by cbar and using
+the normalized w_j of (2.5), are
+
+  f1=1,
+  f2=2q1,
+  f3=w3+3q2,
+  f4=w4+4w3 q1+4q3,
+  f5=w5+5w4 q1+10w3 q2+5q4,
+  f6=w6+O(D_s^(-1)).                                    (2.8)
+
+Inserting (2.7) into sum_{j=1}^6 f_j D_s^(-j-1) gives
+
+  Acal(s)/(R^2 c_R)
+    =D_s^(-2)+B4 D_s^(-4)+B5 D_s^(-5)
+                     +B6 D_s^(-6)+B7 D_s^(-7)+O(|D_s|^(-8)),
+  B4=4+lambda-2k,
+  B5=10k-6lambda,
+  B6=2lambda^2-2lambda k+5k^2+32lambda-52k+16,
+  B7=-4(7lambda^2-6lambda k+16k^2+36lambda-56k).            (2.9)
+
+This is a rigorous asymptotic expansion, not only a formal one. For
+s in the strip, |(s+1)_j|>=|Im s|^j. The tail of U starting at j=5,
+together with each fixed x derivative, is O(|s|^(-5)), by summing
+C_m j^m (|v|/4)^j/(j! |Im s|^j). Its normalized quotient has the same
+finite expansion with controlled remainders. For the finitely many
+low indices, expand the exact rational products in 1/D_s. Derivatives
+of w of every fixed order decay as exp(-2x). Eight integrations by
+parts in (2.4) are therefore valid, uniformly after the weight
+exp(2 eta x). The f7 endpoint and eighth-derivative integral are both
+O(|D_s|^(-8)); all discarded contributions in (2.7)--(2.8) are of that
+order or smaller. This proves the error term in (2.9).
+
+Under s -> -s, D_s changes sign and all even powers cancel. If B5!=0,
+the reflection defect has leading term 2 R^2 c_R B5 D_s^(-5).
+At the unique zero k=3lambda/5,
+
+  B7=-4lambda(229lambda+60)/25 < 0,                       (2.10)
+
+since lambda>0. The leading reflection term is then
+2 R^2 c_R B7 D_s^(-7). Uniform upper and lower bounds follow from
+these nonzero coefficients and the uniform remainder. This proves
+(2.1)--(2.2), including their sharp polynomial orders. END PROOF.
+
+The coefficient computation is reproduced by exact rational symbolic
+arithmetic in endpoint_coefficients.py and endpoint_coefficients.json.
+Those are calculation aids. The endpoint recurrence, normalized
+derivative table, and remainder argument above carry the proof.
+
+3. Actual centered patch data give approximate supported transforms
+
+This step fixes rather than replaces the original inverse-image support
+condition: h is supported, but a=Ah need not be.
+
+Let theta(omega)=arccos omega_1. Choose a fixed smooth real cutoff chi
+which equals one for theta<=pi/4 and has support in theta<pi/3. Define
+
+  c_N=|N|^(-1) integral_N a dS,
+  g=chi(a-c_N),  e=(1-chi)(a-c_N),
+  H0=||h||_2, delta=||Ch||_2.                            (3.1)
+
+The letter e here denotes an error function; axes below are denoted v.
+
+LEMMA 3.1. There exist fixed C and q in (0,1) such that for every h in X
+
+  ||g||_2<=C H0,
+  ||e||_2<=C H0^(1-q) delta^q.                           (3.2)
+
+The zero case is interpreted by continuity. No new regularity of h is
+assumed. These estimates do not say that the physical output a is
+supported in K or in the larger cap.
+
+Proof. Global boundedness of A gives ||a||_2+|c_N|<=C H0. On the compact
+connected exterior {theta>=pi/4}, a has analytic coordinate germs on
+fixed complex polydisks bounded by C H0. To check this input, use
+E_kappa:L2(Sigma)->L2(B_R), the zero Dirichlet trace outside K, and
+analytic boundary estimates on separated collars for z=E_kappa h.
+Then z phi has the same factorial bounds there. The reduced resolvent
+is bounded L2->H2, and its removed finite projection is analytic. The
+inhomogeneous analytic Dirichlet estimate for its zero boundary trace
+gives the same factorial normal-trace bounds for a. This is exactly
+the exterior regularity used in pinned Lemma 45.2, now with its bound
+kept; all collars have fixed positive distance from K. Subtracting c_N
+preserves these bounds.
+
+On a smaller real ball in N the L2 norm of a-c_N is delta/b. The
+gradient bound C H0 and a peak-ball argument in dimension d give a
+supremum bound C H0^(d/(d+2))(delta/b)^(2/(d+2)). Slit-disk harmonic
+measure thickens a real interval to a smaller complex disk; repeat in
+each coordinate. Three-circles then propagate this power-small bound
+along a finite chain of the fixed polydisks. A finite cover of
+{theta>=pi/4} yields one positive exponent q and a bound
+C H0^(1-q) delta^q there. This is the fixed-chain proof of pinned
+section 4, with d coordinates; no chain approaches the edge of K.
+Multiplication by 1-chi and integration on the fixed finite-measure
+sphere prove the second bound. The first follows from the global
+bound already noted. END PROOF.
+
+For every axis v in a fixed small cap V about the omega_1-axis, define
+the normalized zonal transforms
+
+  H_v(s)=integral_Sigma h(R omega) Z_s(arccos(v dot omega)) dS,
+  G_v(s)=integral_Sigma g(R omega) Z_s(arccos(v dot omega)) dS,
+  F_v(s)=G_v(s)-Acal(s)H_v(s).                            (3.3)
+
+Use the exact Mehler integral (37.2) in the pin for Z_s. Shrink V so
+both supports lie in theta<=theta_*<pi about every v in V. The two
+transforms H_v,G_v are even entire and satisfy, uniformly in v,
+
+  |H_v(s)|+|G_v(s)|<=C H0 exp(theta_* |Im s|).             (3.4)
+
+For l>=1, the physical addition formula and (1.3) give the EXACT
+sampling error, with m_l=dim Y_l and s_l=l+nu,
+
+  F_v(s_l)=-integral_Sigma e(R omega)Z_{s_l}(arccos(v dot omega))dS,
+  |F_v(s_l)|<=C ||e||_2.                                (3.5)
+
+Indeed g=a-c_N-e and positive degrees remove c_N; the normalized
+physical zonal harmonic has norm (|Sigma|/m_l)^(1/2). Degree zero is
+not used. On a far right half-plane F_v is holomorphic with the same
+type bound as (3.4), because Acal is bounded there. On the common
+meromorphic strip the exact reflection identity is
+
+  F_v(s)-F_v(-s)=-[Acal(s)-Acal(-s)]H_v(s).               (3.6)
+
+Theorem 2.1 therefore proves the quantitative division estimate
+
+  |H_v(s)|<=C |s|^p |F_v(s)-F_v(-s)|,
+  |Re s|<=eta, |Im s|>=U.                               (3.7)
+
+In particular the actual physical multiplier causes only a polynomial
+loss on these vertical bands, even at the exceptional six-dimensional
+parameter ratio. All transforms are proof devices; (3.1) starts from
+the actual centered physical cap datum.
+
+As a corollary, this also gives a direct new proof of the known
+injectivity of C in every dimension, including zero first parameter:
+if Ch=0, then e=0 and all samples of F_v vanish. The exact-zero
+Carlson argument of pinned section 37 makes F_v identically zero
+on its far right half-plane, then meromorphically zero. Equation
+(3.7) makes H_v zero on an interval, hence entire zero. The addition
+formula, analytic uniqueness of each finite harmonic on the open
+axis cap V, and harmonic completeness give h=0. No quantitative
+stability estimate is inferred from that exact-zero argument.
+
+4. A verified finite-band recovery inequality and a sufficient first gap
+
+For integer L sufficiently large, let
+
+  D_L(h)=sup_{v in V, L<=u<=2L}|F_v(iu)-F_v(-iu)|.        (4.1)
+
+PROPOSITION 4.1. There are fixed C and beta in (0,1) such that
+
+  ||Pi_L h||_2<=C exp(C L) H0^(1-beta) D_L(h)^beta.        (4.2)
+
+Hence, for every smooth original mean-zero supported h and r>0,
+
+  ||h||_2<=C L^(-r)||h||_r
+         +C exp(C L)||h||_r^(1-beta)D_L(h)^beta.          (4.3)
+
+Proof. By (3.7), H_v is bounded by C L^p D_L on the vertical slit
+i[L,2L]. On the disk |s|<5L, (3.4) bounds it by C H0 exp(5theta_*L).
+In the disk cut along that slit, the harmonic measure of the slit is
+bounded below by one beta>0 for all real s in [0,2L]. This is the
+scale-invariant fixed domain |z|<5 cut along i[1,2]; its slit harmonic
+measure is positive and continuous on the compact interval [0,2].
+The two-constants principle for log|H_v| gives, for 1<=l<=L,
+
+  |H_v(l+nu)|<=C exp(C L) H0^(1-beta)D_L^beta.           (4.4)
+
+Enlarge the lower threshold for L so l+nu<=2L. If the slit bound exceeds
+the disk bound, the same conclusion follows directly from the latter.
+Polynomial factors L^p have been absorbed into exp(C L).
+
+The addition formula is
+  H_v(l+nu)=|Sigma| (Pi_l h)(Rv)/m_l.
+For a degree-l spherical harmonic Y, one has
+  ||Y||_{L2(Sigma)}<=C exp(C l) sup_{v in V}|Y(Rv)|.
+An elementary proof extends Y to its homogeneous degree-l polynomial.
+A fixed Euclidean box lies in the cone {r v:v in V,1/2<r<1}; on that
+box its modulus is at most the displayed supremum. Successive
+one-variable Chebyshev extrapolation in the n coordinates bounds it
+on a cube containing the unit sphere by C^(n l) times that supremum.
+Homogeneity and the fixed R account for the physical normalization.
+Summing the orthogonal degrees and their polynomial multiplicities
+in (4.4) proves (4.2). The usual physical H^r harmonic tail proves
+(4.3). END PROOF.
+
+A concrete sufficient missing assertion is the following uniform
+quantitative sampling statement for the PHYSICAL pairs (H_v,G_v):
+there exist fixed 0<a<=1 and C such that, for every large L and h in X,
+
+  D_L(h)<=C exp(C L) H0^(1-a)||e||_2^a.                 (SC)
+
+This is not asserted here and is not asserted necessary. It isolates
+one precise sufficient continuation problem left after the actual
+patch reduction, the physical multiplier calculation, and finite-band
+recovery have all been proved.
+
+If (SC) held, (3.2) and (4.3), with Hr=||h||_r, would give
+
+  ||h||_2<=C L^(-r)Hr+C exp(C' L)Hr (delta/Hr)^(q a beta).
+
+For delta/Hr small, choose L a sufficiently small positive multiple
+of log(Hr/delta). This proves exactly the exponent-r logarithmic
+estimate left open in the task, with bounded ratios handled by
+||h||_2<=Hr. Its extension to G follows by its defining H^r density
+and continuity of C. The predecessor's proved LS/RB/EW equivalence
+and physical risk bound would then imply exponential-scale sufficient
+common detuning. This implication is conditional on (SC).
+
+5. A rigorous obstruction to using the qualitative Carlson envelope
+
+There is a genuine obstacle to deducing (SC) merely from holomorphy,
+type less than pi, uniform bounds on a strip and right half-plane,
+and small samples at every integer 2,3,... in a fixed late tail.
+The following explicit
+family has all those analytic-envelope properties and violates every
+fixed positive-power sampling bound, already on a fixed vertical band.
+
+For integers N>=1 put
+
+  f_N(z)=N^(-2) exp(-z) product_{j=0}^{N-1}(z-(2+j))/(z+(2+j)).
+                                                               (5.1)
+
+It is holomorphic on Re z>-2 and uniformly bounded on Re z>=-1:
+for Re z>=0 each rational factor has modulus <=1; for -1<=Re z<=0
+its modulus is at most (j+3)/(j+1). Their product is
+(N+1)(N+2)/2, so |f_N(z)|<=3e. In particular its vertical exponential
+type there is zero, strictly less than pi. For all k>=0,
+
+  |f_N(2+k)|<=epsilon_N:=N^(-2)exp(-N-2),                (5.2)
+
+since the first N samples vanish and the remaining samples have
+Re z>=N+2. On the imaginary axis each rational factor has modulus
+one, so |f_N(iu)|=N^(-2). Write its continuous phase as phi_N(u).
+For every fixed compact positive interval I,
+
+  phi_N'(u)=-1-2 sum_{j=0}^{N-1}(2+j)/((2+j)^2+u^2)
+           =-2 log N+O_I(1).                            (5.3)
+
+The phase crosses an interval of length tending to infinity on any
+fixed I with positive length. Real coefficients give
+f_N(-iu)=conjugate(f_N(iu)); hence for all sufficiently large N,
+
+  sup_{u in I}|f_N(iu)-f_N(-iu)|=2N^(-2).                (5.4)
+
+For every fixed a>0 and C, 2N^(-2)>C epsilon_N^a eventually. Thus
+there is no uniform positive-power sampling-to-reflection estimate
+on that analytic envelope, even with infinitely many small samples.
+The exhibited loss is inverse-logarithmic in epsilon_N, not a
+fixed power. Taking a fixed sufficiently large L and I=[L,2L]
+also defeats the exp(C L) version of such a generic assertion.
+
+This is a METHOD obstruction, with its scope exact: f_N has not been
+represented as G_v-Acal H_v for an admissible physical h and the
+linked g of (3.1). It is not a physical counterexample to (SC), LS,
+or exponential detuning. Its poles outside the common strip and its
+free numerator need not have the structure imposed by the exact
+Bessel multiplier and the common physical source. Quantitative use
+of Carlson must exploit that extra structure, or employ a different
+estimate that tolerates the loss. The exact-zero Carlson uniqueness
+argument remains valid and is not contradicted by (5.1).
+
+6. What this settles and what first remains open
+
+Unconditional new result for the actual physical object: the reflection
+defect has the precise polynomial orders 3,5,7 in Theorem 2.1. In six
+dimensions the potentially hidden cancellation occurs at kappa=3Lambda/5,
+and the next coefficient is explicitly nonzero, including its physical
+normalization. Thus exponentially small reflection defects are not the
+reason for the current lack of an exponential detuning upper.
+
+The actual centered cap datum has been carried, with a fixed power
+loss, into the small physical sampling defect (3.5), and the converse
+finite-band link (4.3) has been proved. No support condition was moved
+from A^(-1)a to a. The remaining sufficient step (SC) is stated on
+exactly the resulting physical pair. Section 5 proves that the generic
+analytic envelope from the qualitative Carlson proof cannot supply
+that step by itself. It does not prove physical failure.
+
+The original exponent-r cap stability, upper regularization bias,
+aggregate exponential inverse weights, and unconditional sufficient
+exp(-C m^(1/d)) detuning remain OPEN. The existing exponential necessary
+scale and unconditional arbitrary-detuning existence theorem are
+unchanged. Neither they nor this note resolve nonlinear DKN Q5(1).
+
+No Lean, Git mutation, external publication, extra worker, new worktree,
+or build was used. All new files are in the assigned durable directory;
+only the runner's required result and sentinel are written outside it.
+The small retained symbolic calculation and current-source page are
+useful evidence for this independent finding, not temporary build trees.

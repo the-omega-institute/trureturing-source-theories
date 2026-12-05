@@ -1,0 +1,119 @@
+{
+  "source_id": "calderon-cap-logarithmic-stability",
+  "source_path": "docs/develop/theory/CALDERON_CAP_LOGARITHMIC_STABILITY.md",
+  "source_pre_sha256": "6fbbff3af185079df9b72a6ba2a3945ea48bd53a14f5b4d293d98d5573db351f",
+  "source_post_sha256": "caef582a458e644da07f447985f8f440a85dc0eb01e703fff82b01c7900c1d57",
+  "source_prefix_byte_exact": true,
+  "old_source_bytes": 262237,
+  "post_source_bytes": 273965,
+  "post_source_lines": 3060,
+  "new_atom_ids": [
+    "0bb7625732d362c1a5f4fcc760dda3b2a51117f7ed190d8fd98f6adbba53b09e",
+    "0e162407469692dbc6e18b8564d5cdbf92156a7812bead6a9a39fcf2bd86a3c0",
+    "26ef6e77a900478e5ab193d25409528f700a5890a78baccb25d3e15a8d5f7d0e",
+    "3529dc3814eb11479fbae2945dd84c366703a459a290c2a0c0266c5b0ed3842f",
+    "391d44f7c3ae861facf9042f333e796a4b02e845d48c899d02716d22ad3c10b1",
+    "4ea3ce5ac45e55e93577cd2e512a0c54624d03d9fb3f8b4845c3cd6d71dc88d4",
+    "6846ce661f83e7743c4669de0bb1fabb93308c20f976cc73fdb4b2bdd4056c0d",
+    "6f637a716bbcb91597e084506cf08430c1d6d7c1317e0823422f6f9d9a5b4af9",
+    "81c9950c0560947f19e771498024f0bcc9cbd392d6bed06b1c09b3138380a155",
+    "86365a7ddd48c4573593b93b9ccd43b210ce5a41421c81742243d98e317c5213",
+    "8dc25346cd1cc838acaa3b1f7db04fe2cfebadc8c273607dc034954a5e86a07d",
+    "94eb4bafc4dfea25ac0bebb61455a98fb5981578713449675f8cc98859caa892",
+    "b5c0c4fbc6ea2d55f2f163c2be20847c6b87ffa9eb37a15a852b905f700e9665"
+  ],
+  "new_residual_open_atom_ids": [
+    "0bb7625732d362c1a5f4fcc760dda3b2a51117f7ed190d8fd98f6adbba53b09e",
+    "0e162407469692dbc6e18b8564d5cdbf92156a7812bead6a9a39fcf2bd86a3c0",
+    "26ef6e77a900478e5ab193d25409528f700a5890a78baccb25d3e15a8d5f7d0e",
+    "3529dc3814eb11479fbae2945dd84c366703a459a290c2a0c0266c5b0ed3842f",
+    "391d44f7c3ae861facf9042f333e796a4b02e845d48c899d02716d22ad3c10b1",
+    "4ea3ce5ac45e55e93577cd2e512a0c54624d03d9fb3f8b4845c3cd6d71dc88d4",
+    "6846ce661f83e7743c4669de0bb1fabb93308c20f976cc73fdb4b2bdd4056c0d",
+    "81c9950c0560947f19e771498024f0bcc9cbd392d6bed06b1c09b3138380a155",
+    "86365a7ddd48c4573593b93b9ccd43b210ce5a41421c81742243d98e317c5213",
+    "8dc25346cd1cc838acaa3b1f7db04fe2cfebadc8c273607dc034954a5e86a07d",
+    "94eb4bafc4dfea25ac0bebb61455a98fb5981578713449675f8cc98859caa892"
+  ],
+  "context_readbacks": [
+    {
+      "atom_id": "0bb7625732d362c1a5f4fcc760dda3b2a51117f7ed190d8fd98f6adbba53b09e",
+      "context_sha256": "e727d9ca4ba2280d1bced928e8c7ee8171cd81b4157e55aca1ac0bc99bb28158",
+      "output_bytes": 8610,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "0e162407469692dbc6e18b8564d5cdbf92156a7812bead6a9a39fcf2bd86a3c0",
+      "context_sha256": "27b9c3d887bdafe7e07a7bb1059006a36004eabc51d0f2820c9157b1abfe90b5",
+      "output_bytes": 7995,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "26ef6e77a900478e5ab193d25409528f700a5890a78baccb25d3e15a8d5f7d0e",
+      "context_sha256": "25f49b25d225167af1218961dbc2662e16c32bd0af89be14707be814df55374c",
+      "output_bytes": 4586,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "3529dc3814eb11479fbae2945dd84c366703a459a290c2a0c0266c5b0ed3842f",
+      "context_sha256": "05090cb24b8d51ae061e7fafa0cee21e0e627cb3af61ecddffca9a947494a9f1",
+      "output_bytes": 7978,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "391d44f7c3ae861facf9042f333e796a4b02e845d48c899d02716d22ad3c10b1",
+      "context_sha256": "47571337a35c057a3357d7730eada68e04df866c7d8eadb6205af4619446dfb8",
+      "output_bytes": 7936,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "4ea3ce5ac45e55e93577cd2e512a0c54624d03d9fb3f8b4845c3cd6d71dc88d4",
+      "context_sha256": "9cdd5320d17daaff185cefe0f4d9a853b20d6194c06813f35e48fbf704585511",
+      "output_bytes": 5894,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "6846ce661f83e7743c4669de0bb1fabb93308c20f976cc73fdb4b2bdd4056c0d",
+      "context_sha256": "9a0552c0cc65adaf398d9988830e45a8efac345f1b761535fc7ac8c73dc161d3",
+      "output_bytes": 7974,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "81c9950c0560947f19e771498024f0bcc9cbd392d6bed06b1c09b3138380a155",
+      "context_sha256": "a65758adb2e60c7bde02ea532622026fdb5a97f2c3903e22ff0ca77ba1260bcc",
+      "output_bytes": 6292,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "86365a7ddd48c4573593b93b9ccd43b210ce5a41421c81742243d98e317c5213",
+      "context_sha256": "698c15a1e7b124163c8b05143b847f41aeb152288bf065d6277980c5b47e4326",
+      "output_bytes": 5982,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "8dc25346cd1cc838acaa3b1f7db04fe2cfebadc8c273607dc034954a5e86a07d",
+      "context_sha256": "3578610a647f345890ffd4e1da88ae67d2a139bac6e6ab83e2a6320b35ac97d3",
+      "output_bytes": 8723,
+      "readback": "PASS"
+    },
+    {
+      "atom_id": "94eb4bafc4dfea25ac0bebb61455a98fb5981578713449675f8cc98859caa892",
+      "context_sha256": "d48f9b86ac8170a11482a38e7b836797446a868a669d9c67c92109d2294f643c",
+      "output_bytes": 6125,
+      "readback": "PASS"
+    }
+  ],
+  "context_readback_count": 11,
+  "ingest": "residual_open_added=11 skipped_existing=97 coarse_fallbacks=0 open_genres=0 cas_objects_written=13 ledger_changed=true",
+  "tests": {
+    "make_test": "PASS 236 dotnet + 14 Python",
+    "reader_build": "PASS catalogue includes source",
+    "reader_test": "PASS 2"
+  },
+  "author_endpoint_replay": "PASS /opt/homebrew/bin/python3.12",
+  "independent_audit_replay": "PASS; approved theorem/cap reduction/finite-band bound",
+  "pins": {
+    "theory": "79d29999d346bd10620123527cfc1f872f3936d2",
+    "main": "9421942dbd5dc6c552c260985ac3447ff267ed5b"
+  }
+}

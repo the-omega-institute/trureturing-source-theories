@@ -2794,3 +2794,267 @@ The original tangent-model provenance remains Daudé–Kamran–Nicoleau, [arXiv
 The actual physical exponent-$r$ inverse-log upper estimate (64.5) remains open. For multiple resonances, proving that the full joint-residue modulus for $(H,B)$ implies the compressed modulus for $(H,(I-P)B)$ remains open. Establishing the one-common-frequency converse for $r<d/2$ remains open. When $H=0$, the compressed datum is the full simple residue, recovering §61. No extension to outcome-dependent common detuning, several detunings in the converse, nonlinear finite-amplitude likelihoods, finite frequency precision, or uniformity over varying resonances is asserted. All original support, cutoffs, measures, frequency parameters and absolute noise are retained.
 
 ## 追加锚（本行以下为增补区）
+
+## 67. Exact ground mixed-residue reflection and the supported sampling gap
+
+**本批导航。** This append continues §66 at Theory reference `79d29999d346bd10620123527cfc1f872f3936d2`. It records the exact physical ground mixed-residue multiplier, its two-sided order-reflection bounds, the supported cap-to-transform identity, and the finite-band consequence. It does not change any preceding byte or claim. The late-tail sampling correction is built into the analytic example: its controlled samples are at the integers $2,3,\ldots$.
+
+Keep the fixed ball, physical radius $R$, disjoint caps
+$D=\{\omega_n>3/4\}$, $N=\{\omega_n<-3/4\}$, and the control cap
+$K=\{\omega_1\ge\sqrt3/2\}$ from §§35--39 and 55--66. Put
+$d=n-1$, $\nu=(n-2)/2$, $\Lambda=\lambda_1(B_R)$,
+$\kappa=4\lambda_0/(n-2)$, and assume
+$\Lambda>\max(\lambda_0,-\kappa,0)$, allowing $\lambda_0=0$.
+Let $\phi>0$ be the volume-unit ground state, $c_R=-\phi'(R)>0$,
+$\psi=\phi'(R)$, $b=\|\psi\|_{L^2(D)}$, and let $X$ be the real
+supported mean-zero $L^2$ space. For $h\in X$, write
+$$
+a=Ah=-\partial_\nu S_\Lambda[(E_\kappa h)\phi],\qquad
+Ch=bQ_N(a|_N),\qquad Q_Nv=v-|N|^{-1}\int_Nv\,dS.
+$$
+Thus the physical normal operator is still
+$C^*C=b^2P_XA R_N^*Q_NR_NA|_X$. No support condition is imposed on
+$Ah$; only $h$ is supported and mean zero.
+
+For positive physical degrees $l\ge1$, put $s=l+\nu$ and
+$$
+U_s(v,\rho)=\sum_{j\ge0}\frac{(-v\rho^2/4)^j}{j!(s+1)_j},qquad
+\mathcal A(s)=R\int_0^1\frac{\rho^{2s+1}\phi(R\rho)
+U_s(-R^2\kappa,\rho)U_s(R^2\Lambda,\rho)}
+{U_s(-R^2\kappa,1)U_s(R^2\Lambda,1)}\,d\rho.
+$$
+The degree-zero coefficient is set to zero on the supported mean-zero
+spaces. The positive-degree coefficients are positive and retain the
+$(1+l)^{-2}$ comparability of §55. This is the same physical Bessel
+multiplier, including its boundary denominators and the factor $R$;
+no complex measurement is introduced.
+
+**定理 67.1 (sharp physical order reflection).** Fix $0<\eta<1$. There
+are instance-dependent $c,C,U>0$ such that, uniformly for
+$|\Re s|\le\eta$ and $|\Im s|\ge U$,
+$$
+c|s|^{-p}\le|\mathcal A(s)-\mathcal A(-s)|\le C|s|^{-p},
+\qquad
+p=\begin{cases}3,&n\ne6,\\
+5,&n=6\text{ and }R^2\kappa\ne3R^2\Lambda/5,\\
+7,&n=6\text{ and }R^2\kappa=3R^2\Lambda/5.
+\end{cases}
+$$
+The exceptional ratio is admissible: in dimension six, $\kappa=\lambda_0$,
+and $\lambda_0=3\Lambda/5$ satisfies all strict spectral inequalities.
+The constants are fixed-instance constants and are not uniform as the
+six-dimensional ratio approaches the exceptional value.
+
+**证明。** Write $D_s=2s$, $\lambda=R^2\Lambda$, and
+$k=R^2\kappa$. With $x=-\log\rho$ and
+$w(x)=e^{-2x}\phi(Re^{-x})$, the exact integral is
+$$
+\mathcal A(s)=R\int_0^\infty e^{-D_sx}w(x)q_s(x)\,dx,
+\quad q_s(x)=\frac{U_s(-k,e^{-x})U_s(\lambda,e^{-x})}
+{U_s(-k,1)U_s(\lambda,1)}.
+$$
+For $n\ne6$, the radial equation gives the endpoint expansion
+$$
+\mathcal A(s)=R^2c_R\left(D_s^{-2}+(n-6)D_s^{-3}
++O(|D_s|^{-4})\right).
+$$
+Hence reflection changes the sign of the cubic term and its coefficient is
+nonzero exactly outside dimension six.
+
+For $n=6$, the normalized radial endpoint derivatives are
+$$
+(w^{(j)}(0)/R c_R)_{j=0}^6=(0,1,0,4-\lambda,4\lambda,
+\lambda^2-20\lambda+16,-12\lambda^2+80\lambda).
+$$
+The normalized Bessel factors satisfy, with $\varepsilon=D_s^{-1}$,
+$$
+\begin{aligned}
+q(0)&=1,\\
+q'(0)&=(\lambda-k)\varepsilon-2(\lambda-k)\varepsilon^2
+ +(4(\lambda-k)+\lambda^2+k^2)\varepsilon^3
+ -8(\lambda-k+\lambda^2+k^2)\varepsilon^4+O(\varepsilon^5),
+end{aligned}
+$$
+and differentiation of $q'=p_sq$ gives the remaining endpoint terms.
+Eight integrations by parts, with the weighted bound
+$\int_0^\infty e^{-2(1-\eta)x}dx<\infty$, give the uniform expansion
+$$
+\frac{\mathcal A(s)}{R^2c_R}=D_s^{-2}+B_4D_s^{-4}+B_5D_s^{-5}
++B_6D_s^{-6}+B_7D_s^{-7}+O(|D_s|^{-8}),
+$$
+where
+$$
+\begin{aligned}
+B_4&=4+\lambda-2k,\\
+B_5&=10k-6\lambda,\\
+B_6&=2\lambda^2-2\lambda k+5k^2+32\lambda-52k+16,\\
+B_7&=-4(7\lambda^2-6\lambda k+16k^2+36\lambda-56k).
+\end{aligned}
+$$
+The exact rational endpoint calculation is preserved in
+`endpoint_coefficients.py` and `endpoint_coefficients.json`. The only
+zero of $B_5$ is $k=3\lambda/5$, and there
+$$
+B_7=-\frac{4\lambda(229\lambda+60)}{25}<0.
+$$
+All omitted terms are uniformly $O(|D_s|^{-8})$ on the closed vertical
+strip: the Bessel series tails and their fixed derivatives are normally
+summable, the boundary denominators stay separated from zero at large
+imaginary height, and the radial derivatives have the required decay.
+Reflection cancels the even powers and leaves the nonzero cubic, fifth,
+or seventh coefficient. This proves both bounds with the real physical
+factor $R^2c_R$. END PROOF.
+
+**命题 67.2 (supported cap data and the exact transform identity).** Fix a
+smooth cutoff $\chi$ equal to one near the $\omega_1$-axis and supported
+in a cap strictly larger than $K$. Set
+$$
+H_0=\|h\|_2,\quad \delta=\|Ch\|_2,\quad
+c_N=|N|^{-1}\int_Na\,dS,\quad
+g=\chi(a-c_N),\quad e=(1-\chi)(a-c_N).
+$$
+There are fixed $q\in(0,1)$ and $C$ such that
+$$
+\|g\|_2\le CH_0,\qquad
+\|e\|_2\le C H_0^{1-q}\delta^q.                         \tag{67.1}
+$$
+For every axis $v$ in a sufficiently small open cap, let $Z_s$ be the
+normalized zonal kernel of §37 and define
+$$
+H_v(s)=\int_\Sigma h(R\omega)Z_s(\arccos(v\!\cdot\!\omega))\,dS,
+\quad G_v(s)=\int_\Sigma g(R\omega)Z_s(\arccos(v\!\cdot\!\omega))\,dS,
+\quad F_v=G_v-\mathcal A H_v.
+$$
+The transforms $H_v,G_v$ are even entire of type $\theta_*<\pi$ and
+$|H_v(s)|+|G_v(s)|\le CH_0e^{\theta_*|\Im s|}$. At each physical sample
+$s_l=l+\nu$, $l\ge1$, the supported mean-zero normalization gives the
+exact identity
+$$
+F_v(s_l)=-\int_\Sigma e(R\omega)Z_{s_l}(\arccos(v\!\cdot\!\omega))\,dS,
+\qquad |F_v(s_l)|\le C\|e\|_2.                         \tag{67.2}
+$$
+On the common meromorphic strip,
+$$
+F_v(s)-F_v(-s)=-[\mathcal A(s)-\mathcal A(-s)]H_v(s).   \tag{67.3}
+$$
+Consequently Theorem 67.1 supplies the two-sided physical division scale
+and, in particular,
+$$
+|H_v(s)|\le C|s|^p|F_v(s)-F_v(-s)|
+$$
+for the same vertical bands. Formula (67.2) is conditional on the actual
+supported mean-zero datum and does not assert that $a=Ah$ is supported.
+
+**证明。** On the fixed exterior of $K$, separated analytic boundary
+collars for $E_\kappa h$ and the reduced resolvent give uniform analytic
+germs for $a-c_N$. A gradient bound and a peak-ball estimate on $N$ turn
+$\delta/b$ into a power-small real bound; slit-disk harmonic measure and
+three-circles along a finite fixed chain give (67.1). The Mehler integral
+for $Z_s$ gives the even entire type bound. At $s_l$, constants disappear
+from positive degrees and the physical addition formula with the actual
+surface measure gives (67.2). Evenness of $H_v,G_v$ gives (67.3). END
+PROOF.
+
+**命题 67.3 (finite-band recovery and the remaining sampling assertion).** For
+large integers $L$, set
+$$
+D_L(h)=\sup_{v,\,L\le u\le2L}|F_v(iu)-F_v(-iu)|.
+$$
+There are fixed $\beta\in(0,1)$ and $C$ such that
+$$
+\|\Pi_Lh\|_2\le C e^{CL}H_0^{1-\beta}D_L(h)^\beta,
+$$
+and hence, for every smooth supported mean-zero $h$ and $r>0$,
+$$
+\|h\|_2\le CL^{-r}\|h\|_r
+ +Ce^{CL}\|h\|_r^{1-\beta}D_L(h)^\beta.                 \tag{67.4}
+$$
+A sufficient but currently unproved physical sampling assertion is that
+for some fixed $\alpha\in(0,1]$,
+$$
+D_L(h)\le Ce^{CL}H_0^{1-\alpha}\|e\|_2^\alpha
+\quad\text{for every }h\in X\text{ and all large }L.  \tag{SC}
+$$
+If (SC) held, (67.1) and (67.4), with $H_r=\|h\|_r$, would yield
+$$
+\|h\|_2\le CL^{-r}H_r+Ce^{C'L}H_r(\delta/H_r)^{q\alpha\beta}.
+$$
+Choosing $L$ proportional to $\log(H_r/\delta)$ gives the exponent-$r
+logarithmic physical inverse upper, with bounded ratios handled by
+$\|h\|_2\le H_r$. This implication is conditional on (SC).
+
+**证明。** By Theorem 67.1 and (67.3), $H_v$ is bounded by
+$CL^pD_L$ on the vertical slit $i[L,2L]$. On $|s|\le5L$, the type
+bound gives $CH_0e^{5\theta_*L}$. The two-constants principle on the
+fixed disk slit along $i[1,2]$ supplies a uniform harmonic-measure exponent
+$\beta>0$ at the real interval $[1,2]$, giving the first inequality in
+(67.4). The addition formula and Chebyshev continuation from the open axis
+cap bound each degree-$l$ spherical harmonic by $C^l$ times its sampled
+values; summing degrees and using the physical Sobolev tail gives the
+second inequality. END PROOF.
+
+The generic analytic envelope cannot prove (SC) by itself. For
+$N\ge1$, define
+$$
+f_N(z)=N^{-2}e^{-z}\prod_{j=0}^{N-1}\frac{z-(2+j)}{z+(2+j)}.
+$$
+It is holomorphic on $\Re z>-2$, uniformly bounded on $\Re z\ge-1$, of
+vertical type zero, and satisfies
+$|f_N(2+k)|\le N^{-2}e^{-N-2}$ for every $k\ge0$; the first $N$ samples
+vanish. On the imaginary axis $|f_N(iu)|=N^{-2}$ and its phase derivative
+is $-2\log N+O_I(1)$ on each fixed compact positive interval $I$, so
+$\sup_{u\in I}|f_N(iu)-f_N(-iu)|=2N^{-2}$ for large $N$. Hence no fixed
+positive-power sampling-to-reflection estimate follows from this envelope,
+even with the corrected late tail $2,3,\ldots$. This is a method
+obstruction only: $f_N$ is not represented as
+$G_v-\mathcal A H_v$ for an admissible physical $h$, and it is not a
+counterexample to (SC), the logarithmic inverse, or exponential
+sufficient detuning.
+
+## 68. Sources, review scope, and unresolved physical questions
+
+**文献与来源。** The exact source author is
+`../calderon-ground-detuning-next-20261205/proof.txt`, SHA-256
+`1d0107da181924b68bb0b7631b17099b951517acd3c65c399c63cba328461ef7`,
+with the calculation aids `endpoint_coefficients.py`
+(`52a75c93549a8485a25dd9fa6c78c27592e1208080609f8a4454944c51f75413`)
+and `endpoint_coefficients.json`
+(`7e79a94e499851b64052ec7c13b466a94897930bfd206d3389f4bd242a324023`).
+The independent native review is
+`../calderon-ground-reflection-audit-20261205/audit.txt`, SHA-256
+`fd97265ab1c246b1b8bc7de8a6065d8246606f1abc0ba1ea590cdada06ae976b`,
+with exact check data in `independent_check.py`
+(`46bb7b6cfb396788ca2e5a7450161ac8fbebc0bc2a94433e206ebf401796df17`)
+and `independent_coefficients.json`
+(`a57ac6177ddabf14837e2089858c94b3461932116ce9c114ee3b45f20738ee5e`).
+The review approved the theorem, cap reduction, and finite-band bound; its
+required correction is reflected here: the generic envelope uses samples
+$2,3,\ldots$ only. The analytic premises retained from §§35--39, 45,
+51--52, and 55--66 are fixed physical collars, the actual Bessel
+normalization, the supported mean-zero space, and positive degrees.
+
+The physical source readback is Daudé--Kamran--Nicoleau,
+arXiv:1701.09056v2, current official page hash
+`200057846d49ac8741433e5bdd1940a11ed71916fb5208044ea439f418b00fca`,
+and saved PDF hash
+`4aafa000cdf095b69daa9137a71bdf0917d7591eaa1b19149f1e433c5a4ce075`.
+Its outward unit-normal convention, supported Dirichlet input, and Q5(1)
+quantifiers are retained. This append is a repo-derived tangent/residue
+result; it does not make a network-priority claim.
+
+**本批不主张的。** The original nonlinear DKN Q5(1) remains open. The
+exponent-$r$ logarithmic physical inverse upper, the upper regularization
+bias, aggregate exponential inverse-weight bound, and unconditional
+exponential-scale sufficient detuning remain open; (SC) is only a
+sufficient missing implication. The generic $f_N$ family is not a
+physical counterexample. No Lean/kernel certification or formal coverage
+is claimed.
+
+**Author and source hashes.** The Theory source before this append is
+`6fbbff3af185079df9b72a6ba2a3945ea48bd53a14f5b4d293d98d5573db351f` at
+pin `79d29999d346bd10620123527cfc1f872f3936d2`; the exact post-append
+source hash is recorded in the delivery receipt and native ingest result.
+The main repository reference is exact object
+`9421942dbd5dc6c552c260985ac3447ff267ed5b`.
+
+## 追加锚（本行以下为增补区）

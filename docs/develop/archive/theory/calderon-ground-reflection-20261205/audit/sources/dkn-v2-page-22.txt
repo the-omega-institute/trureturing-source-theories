@@ -1,0 +1,40 @@
+Theorem 4.1. Let M = [0, 1] ×K be a cylindrical manifold having two ends equipped with a warpe d
+product metric g as in (3.5). Let ΓD, ΓN be open sets that belong to diﬀerent connected components of
+∂M . Let λ ∈ R be a ﬁxed frequency. Then there exists an inﬁnite number of sm ooth positive conformal
+factors c and ˜c on M with aren’t gauge equivalent in the sense of Deﬁnition 2.2 su ch that
+Λc4g,ΓD ,ΓN (λ) = Λ ˜c4g,ΓD ,ΓN (λ).
+5 Conclusions and open problems
+In this paper, we have highlighted a natural gauge invarianc e for the anisotropic Calderón problem on
+smooth compact connected Riemannian manifolds, that arise s in the case of disjoint data. We refer to
+Deﬁnition 2.2 for the deﬁnition of the gauge invariance that led to the formulation (Q4) of the anisotropic
+Calderón conjecture. Moreover, we managed to construct som e explicit counterexamples to uniqueness
+for (Q4), i.e. modulo this gauge invariance, within the class (M,g ) of cylindrical manifolds with two
+ends equipped with a warped product metric. This was done in T heorem 3.1 for Schrödinger operators
+in dimensions ≥ 2 and in Theorem 4.1 for the usual anisotropic Calderón proble m in dimensions ≥ 3.
+The latter counterexamples to uniqueness rely crucially on the fact that the boundary of (M,g ) has
+more than one connected component and that the Dirichlet and Neumann data are measured on distinct
+connected components of the boundary. This can easily be see n from the expression (3.16) of the asso-
+ciated DN map. On the one hand, the expression of the partial D N map when ΓD, ΓN belong to the
+same connected component of ∂M depends essentially on the Weyl-Titchmarsh operator (3.14 ). On the
+other hand, the expression of the partial DN map when ΓD, ΓN do not belong to the same connected
+component of ∂M depends essentially on the characteristic operator (3.13) . The latter contains much less
+information than the former (this fact is encoded in the Borg -Marchenko theorem, see [2, 3, 4, 8, 9, 10, 25])
+and allows us to construct the above mentioned counterexamp les when ΓD and ΓN belong to diﬀerent
+connected components of ∂M . Finally, we stress the fact that if ΓD and ΓN were disjoint but belonged to
+the same connected component of ∂M , then we would have uniqueness for the the anisotropic Calde rón
+problem (Q3) and thus also for (Q2) modulo the gauge invariance (see Remark 3.4). Therefore, we see
+that the connectedness or non-connectedness of the boundar y∂M plays a critical role in the anisotropic
+Calderón problem with disjoint data. More precisely, we con jecture:
+(Q5): LetM be a smooth compact connected manifold with smooth boundary ∂M and let g, ˜g be smooth
+Riemannian metrics on M . Let ΓD, ΓN be any open sets of ∂M such that ΓD ∩ ΓN = ∅ and suppose that
+λ ∈ R does not belong to σ(−∆g) ∪σ(−∆˜g).
+1. If ∂M is connected and Λg,ΓD,ΓN (λ) = Λ ˜g,ΓD,ΓN (λ), then g = ˜g up to the gauge invariances:
+• (1.6) in any dimension,
+• (1.7) if dimM = 2 and λ = 0,
+• (2.21) if dimM ≥ 3 and ΓD ∪ ΓN ⁄=∂M .
+2. If ∂M is not connected, then there exist metrics g and ˜g not related by one of the above gauge in-
+variances for which Λg,ΓD ,ΓN (λ) = Λ ˜g,ΓD,ΓN (λ), at least when ΓD and ΓN belong to distinct connected
+components of the boundary.
+Acknowledgements: The authors would like to warmly thank Yves Dermenjian for s uggesting the cru-
+cial role of the transformation law of the Laplacian under co nformal scaling in the gauge invariance for
+22

@@ -1,0 +1,41 @@
+from H 1/2(∂M ) to H −1/2(∂M ) deﬁned for all ψ ∈H 1/2(∂M ) by
+Λg(λ)(ψ) = (∂νu)|∂M , (1.2)
+whereu is the unique solution of (1.1) and (∂νu)|∂M is its normal derivative with respect to the unit outer
+normal vector ν on∂M . Here (∂νu)|∂M is interpreted in the weak sense as an element of H −1/2(∂M ) by
+⟨Λg(λ)ψ|φ⟩ =
+∫
+M
+⟨du,dv ⟩gdVol g,
+for anyψ ∈H 1/2(∂M ) andφ ∈H 1/2(∂M ) such thatu is the unique solution of (1.1) and v is any element
+of H 1(M ) such that v|∂M =φ. If ψ is suﬃciently smooth, we can check that
+Λg(λ)ψ =g(ν, ∇u)|∂M =du(ν)|∂M =ν(u)|∂M,
+whereν represents the unit outer normal vector to ∂M , so that an expression in local coordinates for the
+normal derivative is thus given by
+∂νu =νi∂iu. (1.3)
+We shall be interested in the partial DN maps deﬁned as follows. Let ΓD and ΓN be two open subsets
+of ∂M . We deﬁne the partial DN map Λg,ΓD,ΓN (λ) as the restriction of the global DN map Λg(λ) to
+Dirichlet data given on ΓD and Neumann data measured on ΓN . Precisely, consider the Dirichlet problem
+
+
+
+−∆gu =λu, on M,
+u =ψ, on ΓD,
+u = 0, on ∂M \ ΓD.
+(1.4)
+We deﬁne Λg,ΓD,ΓN (λ) as the operator acting on the functions ψ ∈H 1/2(∂M ) with suppψ ⊂ ΓD by
+Λg,ΓD ,ΓN (λ)(ψ) = (∂νu)|ΓN, (1.5)
+where u is the unique solution of (1.4).
+In its simplest form, the anisotropic partial Calderón prob lem can be stated as follows: Does the
+knowledge of the partial DN map Λg,ΓD ,ΓN (λ) at a ﬁxed frequency λ determine uniquely the metric g?
+The answer to the above question is negative because of a numb er of natural gauge invariances that
+are inherent to the problem. Indeed, it follows from the deﬁn ition (1.4) - (1.5) that in any dimension,
+the partial DN map Λg,ΓD,ΓN (λ) is invariant under pullback of the metric by the diﬀeomorphi sms of M
+that restrict to the identity on ΓD ∪ ΓN , i.e.
+∀φ ∈ Diﬀ(M ) such that φ|ΓD ∪ΓN =Id, Λφ∗g,ΓD ,ΓN (λ) = Λ g,ΓD ,ΓN (λ). (1.6)
+In the two dimensional case and for zero frequency λ = 0 , there is an additional gauge invariance of
+the DN map due to the fact that the Laplace-Beltrami operator is acted on by scalings under conformal
+changes of the metric. More precisely, recall that if dimM = 2, then
+∆cg = 1c ∆g,
+for any smooth function c> 0. Therefore, we have in dimension 2
+∀c ∈C∞(M ) such that c> 0 and c|ΓN = 1, Λcg,ΓD,ΓN (0) = Λ g,ΓD ,ΓN (0), (1.7)
+3
