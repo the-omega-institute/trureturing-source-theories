@@ -1,0 +1,4 @@
+## 409. Audited source sharpness with the actual discarded entropy
+
+This appendix adds the source obstruction missing from §§400–408 and then phase-matches it to the benchmark witness of §404. Sections 410–413 prove a separation between two specified classes of common physical reverse channels. They do not change the exact testing limits or any earlier text. All notation, supported powers and CPTP completions are those of Definitions 391.1 and 400.1; in particular the error called sharp below is the squared Bures distance $d_{\rm B}^2=2(1-f)$, and $d_1$ denotes half trace distance.
+
