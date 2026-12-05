@@ -1,0 +1,86 @@
+{
+  "immutable_prefix_bytes": 275531,
+  "immutable_prefix_sha256": "64b41bf1c8e80819754cdbeafcde142eb0deb7d976d168de70c11e1dd4233179",
+  "source_sha256": "bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58",
+  "source_lines": 3810,
+  "old_context_files_extended_once": 102,
+  "old_context_versions_preserved": 756,
+  "old_atom_metadata_and_statuses_untouched": true,
+  "coarse_fallbacks": 0,
+  "native_exact_atom_readbacks": 11,
+  "native_exact_context_readbacks": 11,
+  "formalizable_new_claims": 9,
+  "local_links_resolve": 11,
+  "atoms": [
+    {
+      "atom_id": "eb68c4a8c2bb847db84e13b93f0a61461878ce723b65c18a62b3abbad7958ab6",
+      "lead": "## 142. Occupation differences and independent parity slices after the exterior",
+      "start_byte": 275532,
+      "end_byte": 278839
+    },
+    {
+      "atom_id": "c3adc6c750f25ad863307e173b6392ebbf5a850fbaef5a0b136719dae97f5008",
+      "lead": "**Lemma 143.1 (sharp binary tensorization).** Define",
+      "start_byte": 278893,
+      "end_byte": 281259
+    },
+    {
+      "atom_id": "1f98f0bb30c3a40f77abb472afddee058e462e268b41aa6958e84caf06e5b429",
+      "lead": "**Theorem 144.1 (complex pair interpolation).** Fix $v\\in\\{0,1\\}^n$ of Hamming weight at least two and put $S=\\operatorname{supp}v$. Suppose $\\rho_{xy}=0$ unless $x\\mathbin\\oplus y\\in\\{0,v\\}$. After freezing the outside bits $z$, let $\\rho_z$ be a normalized nonzero active block. There is a finite distribution of diagonal states $Q_\\omega$ with exactly the spectrum of $\\rho_z$ such that, for every $j\\in S$,",
+      "start_byte": 281324,
+      "end_byte": 283401
+    },
+    {
+      "atom_id": "85cfa013f39b5e9581bea2445a3570a27cdaaca42942e35aa0a54fa77366f43f",
+      "lead": "**Theorem 145.1 (sharp fixed-difference Wu inequality).** Under the data of \u00a7142 and the support condition of Theorem 144.1, every density satisfies",
+      "start_byte": 283463,
+      "end_byte": 286421
+    },
+    {
+      "atom_id": "0068edded2353bc1ba6c843ebb1250cec876017b1140d5c073012d121583fbf1",
+      "lead": "**Proposition 146.1 (physical isospectral obstruction at positive cap).** For three commuting modes, $p=3$, all three exchange signs positive, and common root odds $t$, let $u_E,u_O$ be the uniform unit vectors in the two occupation-parity subspaces and $P=|u_E\\rangle\\langle u_E|+|u_O\\rangle\\langle u_O|$. The faithful parity-even state $\\rho=(I+7P)/22$ has a strictly smaller original deficit than every diagonal state of the same spectrum, both at $t=1$ and at $t=101/100$. The exact best diagonal minus coherent deficits are respectively",
+      "start_byte": 286493,
+      "end_byte": 289230
+    },
+    {
+      "atom_id": "b890086384e8fcb3c3aeb8c5a6b307b8fa1536165b1331ab0df283a87daa2280",
+      "lead": "**Theorem 147.1 (particle-hole transition identity and tracial parity optimum).** In three genuine CAR modes, all three exchange signs negative, let $\\mathcal H_E,\\mathcal H_O$ be the four-dimensional parity spaces. Put $g_{2j-1}=J_j+J_j^*$, $g_{2j}=i(J_j^*-J_j)$, and let $K$ be occupation conjugation. Then $C=g_1g_3g_5K$ is antiunitary, exchanges parity, satisfies $C^2=-I$, and commutes with each $g_a$. For unit complex $x\\in\\mathcal H_E$, $y\\in\\mathcal H_O$,",
+      "start_byte": 289310,
+      "end_byte": 293375
+    },
+    {
+      "atom_id": "986e197fdcac4973e045354bf1e3869aa5e5b05102ea9b5e5db9e54199bf2db3",
+      "lead": "**Proposition 148.1 (averaged and invariant positive-cap CAR slices).** In the same three-CAR model with common finite $\\beta_j=b\\ge0$, put $\\rho^C=C\\rho C^{-1}$ for any parity-even density. With $c(p,b)$ the common binary optimum (143.1),",
+      "start_byte": 293434,
+      "end_byte": 294969
+    },
+    {
+      "atom_id": "16f76accc0bbd2a2e920411c2822c7c92055c9bf8ec4d1f985d6cc2af0d1a02f",
+      "lead": "**Theorem 149.1 (signed switching on the parity algebra).** For arbitrary finite caps and real exponent, toggling the signs across a site cut preserves the signed physical semigroup, reference and deficit on the full occupation-parity commuting algebra, up to a diagonal controlled-phase conjugation. In three sites the triangle product $\\varepsilon_{12}\\varepsilon_{13}\\varepsilon_{23}$ completely determines this equivalence class. The four patterns with product $-1$ transport to CAR; the other four transport to commuting signs. Consequently the tracial theorem (147.2) applies to every product-$-1$ pattern, and Proposition 146.1 transports to every product-$+1$ pattern.",
+      "start_byte": 295035,
+      "end_byte": 297011
+    },
+    {
+      "atom_id": "faebe01ba86a98be6a8a110134dbf4d975dc46dfdee16130424a38931bfddf2f",
+      "lead": "**Theorem 150.1 (sharp tracial time and finite-cap infinitesimal time).** Let $\\mathcal A_v$ be the algebra supported on differences $0,v$, $|v|\\ge2$, for the actual signed finite system. For positive inputs define $T_{\\mathcal A_v}(p,r)$ as the least $t\\ge0$ for which $\\|\\Phi_tX\\|_{r,D}\\le\\|X\\|_{p,D}$ for every $X\\ge0$ in this algebra, where",
+      "start_byte": 297076,
+      "end_byte": 300925
+    },
+    {
+      "atom_id": "1aa5cc4f4131eb2cb3ede049d76a09a75cabd166f92e684a99f7cc039b09e02a",
+      "lead": "**Proposition 151.1 (attainable commuting obstruction and sign-dependent time).** At zero caps in the three-mode commuting representative, the parity algebra contains an invariant abelian four-point algebra whose exact positive $2\\to4$ contraction time is",
+      "start_byte": 300995,
+      "end_byte": 304398
+    },
+    {
+      "atom_id": "6de58838d5a1867bcdb5c3e86947cc2421794615dafae0414e4350c8ebf67f75",
+      "lead": "## 152. Occupation-parity provenance, independent audits and formalization dependencies",
+      "start_byte": 304398,
+      "end_byte": 308973
+    }
+  ],
+  "native_build": "PASS; zero warnings/errors",
+  "reader_tests": "2 passed",
+  "capacity": "PASS; 3810 source lines",
+  "runtime_changes": false
+}

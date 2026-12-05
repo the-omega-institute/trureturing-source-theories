@@ -1,0 +1,44 @@
+**Lemma 143.1 (sharp binary tensorization).** Define
+
+$$
+\begin{aligned}
+B_j(q)&=q\log(q/a_j)+(1-q)\log((1-q)/b_j),\\
+e_j(q)&=C_j(q^{1/p},(1-q)^{1/p}),\\
+r_j(q)&=e_j(q)/B_j(q)\quad(q\ne a_j),\qquad r_j(a_j)=1,\\
+c_j(p)&=\min_{q\in[0,1]}r_j(q),\qquad c_*(p)=\min_jc_j(p).
+\end{aligned} \tag{143.1}
+$$
+
+These are continuous compact minima, $c_*(p)>A_p(\beta)$, and $\sum_jE_j(P)\ge c_*(p)D(P\Vert D)$ for every diagonal law $P$. The common best diagonal coefficient is exactly $c_*(p)$. If every $\beta_j=0$, then $c_*(p)=1$ for every real $p>1$.
+
+Proof. Put $a=a_j$, $b=b_j$, $z=(b/a)q$, $y=1-q$. Then
+
+$$
+e_j(q)=\frac{a}{2\theta(1-\theta)}(z^\theta-y^\theta)(z^{1-\theta}-y^{1-\theta}).
+$$
+
+At $q=a+h$, $z=y=b$ at $h=0$, and $z'-y'=1/a$. Consequently $e_j(a+h)=h^2/(2ab)+o(h^2)$, exactly the leading term of $B_j(a+h)$. This proves the removable value. Endpoint denominators are positive and finite. Pinned Lemma 11.1 gives $r_j(q)>A_p(\beta_j)$ away from Gibbs, including singular binary laws; at Gibbs, $1>A_p(\beta_j)$. Compactness and pinned Lemma 3.1 give $c_j(p)>A_p(\beta_j)\ge A_p(\beta)$.
+
+For each mode, freeze all other bits. Homogeneity of the directed cell gives the mass of that fiber times its binary energy. Thus
+
+$$
+E_j(P)\ge c_*\sum_{x_{-j}}P(x_{-j})D(P(X_j\mid x_{-j})\Vert d_j).
+$$
+
+The Gibbs fields sum to the full field, and conditioning reduces Shannon entropy, so
+
+$$
+\sum_jH(X_j\mid X_{-j})\le\sum_jH(X_j\mid X_1,\ldots,X_{j-1})=H(X).
+$$
+
+Summing proves the bound. Zero-mass fibers are omitted. Products with every site Gibbs except one attain or approach the minimum ratio at the minimizing site. An endpoint minimizer or the removed Gibbs point is approached by non-Gibbs laws inside $(0,1)$, so faithful products suffice for sharpness.
+
+For the tracial value, Cauchy–Schwarz on the integrals of the two power derivatives, for $x\ge y\ge0$, gives
+
+$$
+(x^\theta-y^\theta)(x^{1-\theta}-y^{1-\theta})
+\ge4\theta(1-\theta)(\sqrt{x}-\sqrt{y})^2.
+$$
+
+At $a=b=1/2$ this implies $e_j(q)\ge(\sqrt q-\sqrt{1-q})^2$. With $q=(1+u)/2$ and $0\le u\le1$, the latter is $1-\sqrt{1-u^2}$. Its derivative is $u/\sqrt{1-u^2}\ge\operatorname{atanh}u=B_j'(u)$, since the difference starts at zero and has nonnegative derivative. Integration, symmetry and endpoint continuity prove $e_j(q)\ge B_j(q)$. The Gibbs expansion proves sharpness at $1$. $\square$
+

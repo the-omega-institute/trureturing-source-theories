@@ -1,0 +1,22 @@
+**Theorem 144.1 (complex pair interpolation).** Fix $v\in\{0,1\}^n$ of Hamming weight at least two and put $S=\operatorname{supp}v$. Suppose $\rho_{xy}=0$ unless $x\mathbin\oplus y\in\{0,v\}$. After freezing the outside bits $z$, let $\rho_z$ be a normalized nonzero active block. There is a finite distribution of diagonal states $Q_\omega$ with exactly the spectrum of $\rho_z$ such that, for every $j\in S$,
+
+$$
+E_j(\rho_z)=\mathbb E E_j(Q_\omega),\qquad
+D_{\rm rel}(\rho_z\Vert D_S)=\mathbb E D_{\rm rel}(Q_\omega\Vert D_S).
+\tag{144.1}
+$$
+
+Hence every active deficit with any common real entropy coefficient is exactly the corresponding average of diagonal deficits. All complex frames, ranks, ties and source signs are included.
+
+Proof. Partition the active cube into pairs $P=\{x,x\oplus v\}$. Diagonalize each $2\times2$ block by $U_P$. The squared entries $|U_P(x,a)|^2$ form a bistochastic matrix, thus a mixture of identity and swap. Independently in each pair choose one of these two permutations and place the pair's two eigenvalues on its vertices. Every resulting state has exactly the block spectrum and its expected diagonal is the physical diagonal of $\rho_z$.
+
+A nonzero restriction of $J_j$ from a source pair $P$ to a target pair $Q$, for $j\in S$, is a single monomial $s|x\rangle\langle y|$, $|s|=1$. Each pair has one vertex with bit $j$ equal to one. Moreover $P\ne Q$: otherwise $v=e_j$, excluded by the weight hypothesis. Its squared eigenbasis entry is exactly
+
+$$
+|\langle\psi_{Q,a},J_j\psi_{P,b}\rangle|^2
+=|U_Q(x,a)|^2|U_P(y,b)|^2.
+\tag{144.2}
+$$
+
+The actual phase cancels. The independent permutation choices in these distinct pairs put the two eigenvalues on this physical directed edge with exactly probability (144.2). Multiplication by each directed cell and summation proves the energy identities, without changing any original negative sign. Spectral entropy is unchanged in each realization and the Gibbs field agrees in expectation, proving the entropy identity. Arbitrary choices in tied and zero blocks cause no exception. $\square$
+

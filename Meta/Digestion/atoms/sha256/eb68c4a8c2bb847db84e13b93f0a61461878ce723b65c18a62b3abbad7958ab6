@@ -1,0 +1,23 @@
+## 142. Occupation differences and independent parity slices after the exterior
+
+This batch follows Theory [#451](https://github.com/the-omega-institute/trureturing-source-theories/pull/451), §§136–141, whose full-rank exterior result at root odds $(2,16)$ precedes these independent symmetry slices. Every earlier byte, atom status and context-history entry remains historical and unchanged. The unrestricted two-mode faithful interior sign remains open. The present statements concern the actual finite signed-spin generator in [Wu, arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), especially (3.54)–(3.55), with all occupation signs and Gibbs fields retained.
+
+The normalization and inherited inputs are fixed at Theory revision `73722774e7aa582fce9d21b4cc21c357dccb5873`: Lemmas 3.1, 3.2 and 11.1 of [the all-real repeated-middle volume](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md), and §§80–81,85 here. Take $n\ge2$, real $p>1$, $p'=p/(p-1)$, $0\le\beta_j\le\beta<\infty$, $a_j=(1+e^{\beta_j})^{-1}$, $b_j=1-a_j$, $d_j=\operatorname{diag}(a_j,b_j)$, and $D=\bigotimes_jd_j$. Use either complete source occupation gauge of §80, with its actual lowering jumps $J_j$, so $J_j^*J_j=N_j$ and $J_jJ_j^*=I-N_j$. Different gauges transport the state together with the jumps. All traces below are ordinary, logarithms are natural, and zero eigenvalues have the continuous entropy convention.
+
+For a density $\rho\ge0$, set $\theta=1/p$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, and
+
+$$
+\begin{aligned}
+C_j(u,w)&=\gamma_j(t_ju-w)((t_ju)^{p-1}-w^{p-1}),\\
+E_j(\rho)&=\gamma_j\bigl[\operatorname{Tr}\rho(t_j^pJ_jJ_j^*+J_j^*J_j)
+-t_j^{p-1}\operatorname{Tr}(\rho^{1-\theta}J_j\rho^\theta J_j^*)
+-t_j\operatorname{Tr}(\rho^\theta J_j\rho^{1-\theta}J_j^*)\bigr],\\
+\Delta(\rho)&=\sum_jE_j(\rho)-A_p(\beta)D_{\rm rel}(\rho\Vert D),\\
+A_p(\beta)&=\frac{pp'\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\beta\sinh(\beta/2)},\qquad A_p(0)=\tfrac12.
+\end{aligned} \tag{142.1}
+$$
+
+In a complex spectral basis with density eigenvalues $\lambda_i$, the directed energy is $\sum_{i,k}C_j(\lambda_i^{1/p},\lambda_k^{1/p})|\langle\psi_i,J_j\psi_k\rangle|^2$, target first. This follows by the sandwich calculation of the pinned Lemma 3.2, equally for the monomial jumps of §80. Both negative mixed terms are essential. For physical $X\ge0$, put $G=D^{1/(2p)}$, $T=\operatorname{Tr}(GXG)^p$, $\rho=(GXG)^p/T$ when $T>0$. Wu's original homogeneous deficit is exactly $T\Delta(\rho)$; every density is realized at $T=1$ by $X=G^{-1}\rho^{1/p}G^{-1}$. Zero $X$ is equality.
+
+The frozen main-repository prior is `D5/S3/Quantum/Semigroups/WuParityOrbit.lean`, declarations `cubicDeficit_parity_orbit` and `cubic_inequality_of_commute_parity`, at the clean review lookup `e015441d7304fe591360813953ce241eccc0a1c5`. They already supply the equal-cap two-CAR-mode cubic orbit identity and parity inequality. The extension below adds all real exponents, arbitrary finite unequal caps, arbitrary signed finite mode number and fixed differences, spectators, the exact diagonal optimum, and separate three-mode spinor and time results. It does not rebrand that frozen cubic theorem as new. The prior block-product identity §85 assumes a tensor product; the new difference class includes nonproduct states.
+

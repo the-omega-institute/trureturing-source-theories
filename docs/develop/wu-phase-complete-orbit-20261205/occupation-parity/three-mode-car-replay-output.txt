@@ -1,0 +1,1 @@
+PASS — all eight signed gauges, physical CAR amplitudes, exact four-point moments

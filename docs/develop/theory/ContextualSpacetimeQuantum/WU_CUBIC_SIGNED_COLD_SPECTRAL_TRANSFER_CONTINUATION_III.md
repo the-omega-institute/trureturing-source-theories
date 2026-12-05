@@ -3487,3 +3487,324 @@ The exact original coefficient, physical normalization and one-mode inequality a
 The exact formalization candidates are Lemmas 137.1 and 138.1, Theorem 139.1 and Corollary 140.1, with the hypotheses, continuous boundary conventions and physical normalization displayed here. They remain outstanding in the native ledger. This delivery supplies no Lean or kernel acceptance, no unrestricted full-rank positivity, no cold-decision result, no Gibbs synchronization and no many-mode proof. The main rank-four sign inside $\mathcal B$ remains open even after (140.1). The Gibbs state $\rho=D$ lies inside it, with roots $(2,1,1/8,1/16)$ and $u=1/2$, and has $\Delta=0$; strict positivity throughout the interior is not asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 142. Occupation differences and independent parity slices after the exterior
+
+This batch follows Theory [#451](https://github.com/the-omega-institute/trureturing-source-theories/pull/451), §§136–141, whose full-rank exterior result at root odds $(2,16)$ precedes these independent symmetry slices. Every earlier byte, atom status and context-history entry remains historical and unchanged. The unrestricted two-mode faithful interior sign remains open. The present statements concern the actual finite signed-spin generator in [Wu, arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), especially (3.54)–(3.55), with all occupation signs and Gibbs fields retained.
+
+The normalization and inherited inputs are fixed at Theory revision `73722774e7aa582fce9d21b4cc21c357dccb5873`: Lemmas 3.1, 3.2 and 11.1 of [the all-real repeated-middle volume](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md), and §§80–81,85 here. Take $n\ge2$, real $p>1$, $p'=p/(p-1)$, $0\le\beta_j\le\beta<\infty$, $a_j=(1+e^{\beta_j})^{-1}$, $b_j=1-a_j$, $d_j=\operatorname{diag}(a_j,b_j)$, and $D=\bigotimes_jd_j$. Use either complete source occupation gauge of §80, with its actual lowering jumps $J_j$, so $J_j^*J_j=N_j$ and $J_jJ_j^*=I-N_j$. Different gauges transport the state together with the jumps. All traces below are ordinary, logarithms are natural, and zero eigenvalues have the continuous entropy convention.
+
+For a density $\rho\ge0$, set $\theta=1/p$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, and
+
+$$
+\begin{aligned}
+C_j(u,w)&=\gamma_j(t_ju-w)((t_ju)^{p-1}-w^{p-1}),\\
+E_j(\rho)&=\gamma_j\bigl[\operatorname{Tr}\rho(t_j^pJ_jJ_j^*+J_j^*J_j)
+-t_j^{p-1}\operatorname{Tr}(\rho^{1-\theta}J_j\rho^\theta J_j^*)
+-t_j\operatorname{Tr}(\rho^\theta J_j\rho^{1-\theta}J_j^*)\bigr],\\
+\Delta(\rho)&=\sum_jE_j(\rho)-A_p(\beta)D_{\rm rel}(\rho\Vert D),\\
+A_p(\beta)&=\frac{pp'\sinh(\beta/(2p))\sinh(\beta/(2p'))}{\beta\sinh(\beta/2)},\qquad A_p(0)=\tfrac12.
+\end{aligned} \tag{142.1}
+$$
+
+In a complex spectral basis with density eigenvalues $\lambda_i$, the directed energy is $\sum_{i,k}C_j(\lambda_i^{1/p},\lambda_k^{1/p})|\langle\psi_i,J_j\psi_k\rangle|^2$, target first. This follows by the sandwich calculation of the pinned Lemma 3.2, equally for the monomial jumps of §80. Both negative mixed terms are essential. For physical $X\ge0$, put $G=D^{1/(2p)}$, $T=\operatorname{Tr}(GXG)^p$, $\rho=(GXG)^p/T$ when $T>0$. Wu's original homogeneous deficit is exactly $T\Delta(\rho)$; every density is realized at $T=1$ by $X=G^{-1}\rho^{1/p}G^{-1}$. Zero $X$ is equality.
+
+The frozen main-repository prior is `D5/S3/Quantum/Semigroups/WuParityOrbit.lean`, declarations `cubicDeficit_parity_orbit` and `cubic_inequality_of_commute_parity`, at the clean review lookup `e015441d7304fe591360813953ce241eccc0a1c5`. They already supply the equal-cap two-CAR-mode cubic orbit identity and parity inequality. The extension below adds all real exponents, arbitrary finite unequal caps, arbitrary signed finite mode number and fixed differences, spectators, the exact diagonal optimum, and separate three-mode spinor and time results. It does not rebrand that frozen cubic theorem as new. The prior block-product identity §85 assumes a tensor product; the new difference class includes nonproduct states.
+
+## 143. Exact diagonal coefficient and tracial value
+
+**Lemma 143.1 (sharp binary tensorization).** Define
+
+$$
+\begin{aligned}
+B_j(q)&=q\log(q/a_j)+(1-q)\log((1-q)/b_j),\\
+e_j(q)&=C_j(q^{1/p},(1-q)^{1/p}),\\
+r_j(q)&=e_j(q)/B_j(q)\quad(q\ne a_j),\qquad r_j(a_j)=1,\\
+c_j(p)&=\min_{q\in[0,1]}r_j(q),\qquad c_*(p)=\min_jc_j(p).
+\end{aligned} \tag{143.1}
+$$
+
+These are continuous compact minima, $c_*(p)>A_p(\beta)$, and $\sum_jE_j(P)\ge c_*(p)D(P\Vert D)$ for every diagonal law $P$. The common best diagonal coefficient is exactly $c_*(p)$. If every $\beta_j=0$, then $c_*(p)=1$ for every real $p>1$.
+
+Proof. Put $a=a_j$, $b=b_j$, $z=(b/a)q$, $y=1-q$. Then
+
+$$
+e_j(q)=\frac{a}{2\theta(1-\theta)}(z^\theta-y^\theta)(z^{1-\theta}-y^{1-\theta}).
+$$
+
+At $q=a+h$, $z=y=b$ at $h=0$, and $z'-y'=1/a$. Consequently $e_j(a+h)=h^2/(2ab)+o(h^2)$, exactly the leading term of $B_j(a+h)$. This proves the removable value. Endpoint denominators are positive and finite. Pinned Lemma 11.1 gives $r_j(q)>A_p(\beta_j)$ away from Gibbs, including singular binary laws; at Gibbs, $1>A_p(\beta_j)$. Compactness and pinned Lemma 3.1 give $c_j(p)>A_p(\beta_j)\ge A_p(\beta)$.
+
+For each mode, freeze all other bits. Homogeneity of the directed cell gives the mass of that fiber times its binary energy. Thus
+
+$$
+E_j(P)\ge c_*\sum_{x_{-j}}P(x_{-j})D(P(X_j\mid x_{-j})\Vert d_j).
+$$
+
+The Gibbs fields sum to the full field, and conditioning reduces Shannon entropy, so
+
+$$
+\sum_jH(X_j\mid X_{-j})\le\sum_jH(X_j\mid X_1,\ldots,X_{j-1})=H(X).
+$$
+
+Summing proves the bound. Zero-mass fibers are omitted. Products with every site Gibbs except one attain or approach the minimum ratio at the minimizing site. An endpoint minimizer or the removed Gibbs point is approached by non-Gibbs laws inside $(0,1)$, so faithful products suffice for sharpness.
+
+For the tracial value, Cauchy–Schwarz on the integrals of the two power derivatives, for $x\ge y\ge0$, gives
+
+$$
+(x^\theta-y^\theta)(x^{1-\theta}-y^{1-\theta})
+\ge4\theta(1-\theta)(\sqrt{x}-\sqrt{y})^2.
+$$
+
+At $a=b=1/2$ this implies $e_j(q)\ge(\sqrt q-\sqrt{1-q})^2$. With $q=(1+u)/2$ and $0\le u\le1$, the latter is $1-\sqrt{1-u^2}$. Its derivative is $u/\sqrt{1-u^2}\ge\operatorname{atanh}u=B_j'(u)$, since the difference starts at zero and has nonnegative derivative. Integration, symmetry and endpoint continuity prove $e_j(q)\ge B_j(q)$. The Gibbs expansion proves sharpness at $1$. $\square$
+
+## 144. Exact active interpolation at one occupation difference
+
+**Theorem 144.1 (complex pair interpolation).** Fix $v\in\{0,1\}^n$ of Hamming weight at least two and put $S=\operatorname{supp}v$. Suppose $\rho_{xy}=0$ unless $x\mathbin\oplus y\in\{0,v\}$. After freezing the outside bits $z$, let $\rho_z$ be a normalized nonzero active block. There is a finite distribution of diagonal states $Q_\omega$ with exactly the spectrum of $\rho_z$ such that, for every $j\in S$,
+
+$$
+E_j(\rho_z)=\mathbb E E_j(Q_\omega),\qquad
+D_{\rm rel}(\rho_z\Vert D_S)=\mathbb E D_{\rm rel}(Q_\omega\Vert D_S).
+\tag{144.1}
+$$
+
+Hence every active deficit with any common real entropy coefficient is exactly the corresponding average of diagonal deficits. All complex frames, ranks, ties and source signs are included.
+
+Proof. Partition the active cube into pairs $P=\{x,x\oplus v\}$. Diagonalize each $2\times2$ block by $U_P$. The squared entries $|U_P(x,a)|^2$ form a bistochastic matrix, thus a mixture of identity and swap. Independently in each pair choose one of these two permutations and place the pair's two eigenvalues on its vertices. Every resulting state has exactly the block spectrum and its expected diagonal is the physical diagonal of $\rho_z$.
+
+A nonzero restriction of $J_j$ from a source pair $P$ to a target pair $Q$, for $j\in S$, is a single monomial $s|x\rangle\langle y|$, $|s|=1$. Each pair has one vertex with bit $j$ equal to one. Moreover $P\ne Q$: otherwise $v=e_j$, excluded by the weight hypothesis. Its squared eigenbasis entry is exactly
+
+$$
+|\langle\psi_{Q,a},J_j\psi_{P,b}\rangle|^2
+=|U_Q(x,a)|^2|U_P(y,b)|^2.
+\tag{144.2}
+$$
+
+The actual phase cancels. The independent permutation choices in these distinct pairs put the two eigenvalues on this physical directed edge with exactly probability (144.2). Multiplication by each directed cell and summation proves the energy identities, without changing any original negative sign. Spectral entropy is unchanged in each realization and the Gibbs field agrees in expectation, proving the entropy identity. Arbitrary choices in tied and zero blocks cause no exception. $\square$
+
+## 145. Spectators, exact optimum and the two-mode corollary
+
+**Theorem 145.1 (sharp fixed-difference Wu inequality).** Under the data of §142 and the support condition of Theorem 144.1, every density satisfies
+
+$$
+\sum_jE_j(\rho)\ge c_*(p)D_{\rm rel}(\rho\Vert D),\qquad
+\Delta(\rho)\ge(c_*(p)-A_p(\beta))D_{\rm rel}(\rho\Vert D).
+\tag{145.1}
+$$
+
+For every fixed $v$ of weight at least two, $c_*(p)$ is the exact best coefficient on the entire class. Equality in the original Wu inequality is precisely $\rho=D$, or $X=\lambda I$ with $\lambda\ge0$ in physical coordinates. In two modes $v=11$ is exactly the full total-occupation-parity commuting class, including arbitrary complex faithful states, unequal finite caps, and the cubic root odds $(2,16)$.
+
+Proof. Write $\rho=\bigoplus_zm_z\rho_z$ using the outside occupations. For active modes Theorem 144.1 and Lemma 143.1 on the active cube imply
+
+$$
+\sum_{j\in S}E_j(\rho)\ge c_*\sum_zm_zD(\rho_z\Vert D_S).
+$$
+
+Here the active optimum is at least the global minimum $c_*$. For a spectator mode $j\notin S$, freeze its other outside bits. Its jump transfers a whole active block $B$ to $A$ with a diagonal unitary $V$ of the actual signs. Put $x=\operatorname{Tr}A$, $y=\operatorname{Tr}B$. Schatten Hölder gives
+
+$$
+\operatorname{Tr}(A^\theta VB^{1-\theta}V^*)\le x^\theta y^{1-\theta},\qquad
+\operatorname{Tr}(A^{1-\theta}VB^\theta V^*)\le x^{1-\theta}y^\theta.
+$$
+
+The pure term is $\gamma_j(t_j^px+y)$ and the mixed coefficients in (142.1) are negative. Therefore that fiber energy is at least $C_j(x^\theta,y^\theta)$. Diagonal tensorization on the outside block-mass law gives $\sum_{j\notin S}E_j(\rho)\ge c_*D(m\Vert D_{S^c})$. Finally,
+
+$$
+D(\rho\Vert D)=D(m\Vert D_{S^c})+\sum_zm_zD(\rho_z\Vert D_S).
+$$
+
+Zero masses drop out. This proves (145.1). The faithful diagonal product minimizing sequences from Lemma 143.1 lie in every fixed-difference class, including when the minimizing site is a spectator; hence the coefficient is sharp. The strict gap $c_*>A_p(\beta)$ forces $\rho=D$ at equality. Translating by §142 gives exactly scalar $X$, including zero. No real-frame, simple-spectrum, rank, integer-exponent or positive-temperature restriction entered the proof. $\square$
+
+The two single-flip matching classes $v=01,10$ in two modes are occupation-block states covered by the prior block comparison in [the rank-two volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md), §§37–38, especially (38.7); its Hölder argument and the strict all-real one-qubit bound extend the original Wu inequality to real exponents. Swapping the physical sites transports the signs and reference. Their sharp coefficient is not identified here with $c_*$. Every matching of off-diagonal support on four occupation vertices has one common XOR difference, so these prior classes together with $v=11$ cover precisely the matching-support cases. They do not cover states joining multiple differences, and no general two-mode faithful interior conclusion follows.
+
+## 146. A faithful commuting three-mode diagonal-reduction obstruction
+
+**Proposition 146.1 (physical isospectral obstruction at positive cap).** For three commuting modes, $p=3$, all three exchange signs positive, and common root odds $t$, let $u_E,u_O$ be the uniform unit vectors in the two occupation-parity subspaces and $P=|u_E\rangle\langle u_E|+|u_O\rangle\langle u_O|$. The faithful parity-even state $\rho=(I+7P)/22$ has a strictly smaller original deficit than every diagonal state of the same spectrum, both at $t=1$ and at $t=101/100$. The exact best diagonal minus coherent deficits are respectively
+
+$$
+\frac{27}{176},\qquad \frac{1166951475}{8128788668}.
+\tag{146.1}
+$$
+
+Proof. The projection $P$ has rank two, so the eigenvalues are $8/22$ twice and $1/22$ six times. For each physical commuting jump direct multiplication gives high-high squared weight $1/2$, total high-target weight $1$, total high-source weight $1$, and total edge weight $4$. For a diagonal placement of the two high roots at vertices $r,s$, the high-high weight in mode $j$ is $1$ precisely if $r\oplus s=e_j$, and high-target/source counts are their zero/one bit counts.
+
+All placements have the same spectral entropy. Before division by $22$, the remaining energy plus original Gibbs-field score per mode for weights $(h,a,b)$ is exactly
+
+$$
+\begin{aligned}
+F_t(h,a,b)&=hC_t(2,2)+(a-h)C_t(2,1)+(b-h)C_t(1,2)\\
+&\quad +(4-a-b+h)C_t(1,1)+k_t(4+7b),\\
+C_t(u,w)&=\frac9{4(1+t^3)}(tu-w)^2(tu+w),\qquad
+k_t=\frac{9(t^2-1)}{4(t^2+t+1)}.
+\end{aligned} \tag{146.2}
+$$
+
+Indeed $k_t=A_3(3\log t)(3\log t)$, with the continuous value zero at $t=1$, and the sign is positive because the deficit subtracts relative entropy. The coherent score is $3F_t(1/2,1,1)$. Enumerate the $\binom82=28$ high-vertex placements, using $h=\mathbf1_{r\oplus s=e_j}$, $a=\mathbf1_{r_j=0}+\mathbf1_{s_j=0}$ and $b=2-a$ per mode. This is the complete finite minimum, using rational arithmetic at the two stated odds. At $t=1$ adjacent pairs minimize: coherent total cross weight is $3$, diagonal minimum is $4$, and each cross cost is $27/8$, giving $27/176$. At $101/100$ the minimizing unordered vertex pairs, in ordinary binary numbering, are $\{3,7\},\{5,7\},\{6,7\}$; substitution in (146.2) gives the second fraction in (146.1). The exact 28-case enumeration is reproduced in the archived unchanged `three-mode-comparison.py` and independently by the matrix audit. $\square$
+
+This disproves unrestricted isospectral diagonal minimization for the signed-spin three-mode parity class, at an actual strictly positive finite cap. It is not a negative Wu-deficit witness, and it uses commuting signs, not CAR. The state joins several occupation differences and lies outside Theorem 145.1. The later CAR theorem is consistent with this obstruction.
+
+## 147. Three-CAR-mode complex spinor identity and exact tracial interpolation
+
+**Theorem 147.1 (particle-hole transition identity and tracial parity optimum).** In three genuine CAR modes, all three exchange signs negative, let $\mathcal H_E,\mathcal H_O$ be the four-dimensional parity spaces. Put $g_{2j-1}=J_j+J_j^*$, $g_{2j}=i(J_j^*-J_j)$, and let $K$ be occupation conjugation. Then $C=g_1g_3g_5K$ is antiunitary, exchanges parity, satisfies $C^2=-I$, and commutes with each $g_a$. For unit complex $x\in\mathcal H_E$, $y\in\mathcal H_O$,
+
+$$
+\sum_{j=1}^3\bigl(|\langle y,J_jx\rangle|^2+|\langle y,J_j^*x\rangle|^2\bigr)
+=1-|\langle y,Cx\rangle|^2.
+\tag{147.1}
+$$
+
+At $\beta_j=\beta=0$, for every real $p>1$, every complex parity-commuting density has its deficit with any common entropy coefficient exactly a finite convex combination of diagonal deficits with the same two parity spectra. Its sharp energy-to-entropy coefficient is $1$, and
+
+$$
+\sum_jE_j(\rho)\ge D(\rho\Vert I/8),\qquad
+\Delta(\rho)\ge\tfrac12D(\rho\Vert I/8).
+\tag{147.2}
+$$
+
+Proof. The six Majoranas are Hermitian CAR involutions. The odd-indexed ones are real and even-indexed ones imaginary. Their real triple product commutes with the real ones and anticommutes with the imaginary ones; $K$ supplies the latter extra sign. Its square is $-I$. Thus $C$ has the stated properties and maps each occupation vertex to its bitwise complement up to sign. Anti-linearity in recovering $J_j$ also gives $CJ_jC^{-1}=J_j^*$.
+
+Use inner products conjugate-linear in their first variable. The complex-bilinear form $b(u,v)=\langle Cu,v\rangle$ is skew because $C^2=-I$. Hermiticity and commutation give $b(x,g_ax)=b(g_ax,x)=-b(x,g_ax)$, so $g_ax$ is perpendicular to $Cx$. The CAR relations give $\operatorname{Re}\langle g_ax,g_bx\rangle=\delta_{ab}$ for unit $x$. These six real-orthonormal vectors form a real basis of the three-complex-dimensional hyperplane $(Cx)^\perp$. Real Parseval applied to $y$ and $iy$ yields $\sum_a|\langle y,g_ax\rangle|^2=2(1-|\langle y,Cx\rangle|^2)$. Expanding each Majorana pair proves (147.1), including genuinely complex spinors.
+
+Choose parity eigenbases $x_i,y_k$ with eigenvalues $\lambda_i,\mu_k\ge0$, $i,k=1,\ldots,4$. The matrix $W_{ik}=|\langle y_k,Cx_i\rangle|^2$ is bistochastic. At zero cap, the directed cell $C_0$ is symmetric and independent of the mode. Equation (147.1), summing both jump orientations, therefore gives the exact physical formula
+
+$$
+\begin{aligned}
+E(\rho)&=\sum_{i,k}C_0(\lambda_i^\theta,\mu_k^\theta)(1-W_{ik})\\
+&=\frac{pp'}4\left[3-\sum_{i,k}H_{ik}+\sum_{i,k}H_{ik}W_{ik}\right],\\
+H_{ik}&=\lambda_i^{1-\theta}\mu_k^\theta+\lambda_i^\theta\mu_k^{1-\theta}.
+\end{aligned} \tag{147.3}
+$$
+
+To decompose $W$, its positive support has a perfect matching: for any set of rows the total row mass forces at least that many neighboring columns. Subtract the minimum positive entry on a matching, then renormalize the remaining equal row and column sums. At least one positive entry disappears at each nonterminal step. This finite procedure expresses $W$ as a convex combination of permutation matrices.
+
+For a permutation $\pi$, put $\lambda_i$ at the four even vertices and $\mu_{\pi(i)}$ at their odd complements. In the three-cube an even and an odd vertex are adjacent exactly when not complementary. Thus this diagonal placement realizes $1-W$ for that permutation. Entropy relative to $I/8$ depends only on the spectrum. Equation (147.3) proves exact interpolation. In particular the fixed-parity-spectra minimum is
+
+$$
+\min E=\frac{pp'}4\left[3-\sum_{i,k}H_{ik}+\min_\pi\sum_iH_{i,\pi(i)}\right].
+\tag{147.4}
+$$
+
+For decreasing $\lambda,\mu$, the minimum pairs opposite orders: each crossed difference of $H$ is a sum of two products of nonnegative power differences, so successive exchanges prove the rearrangement assertion, with zeros and ties allowed. Lemma 143.1 gives coefficient $1$. Diagonal products varying one site near uniform are parity-even and make it sharp. Original Wu equality is precisely uniform $\rho$, or scalar physical $X$. Gauge conjugation transports all identities. $\square$
+
+## 148. Equal positive caps and the particle-hole average
+
+**Proposition 148.1 (averaged and invariant positive-cap CAR slices).** In the same three-CAR model with common finite $\beta_j=b\ge0$, put $\rho^C=C\rho C^{-1}$ for any parity-even density. With $c(p,b)$ the common binary optimum (143.1),
+
+$$
+\frac{E(\rho)+E(\rho^C)}2\ge
+c(p,b)\frac{D(\rho\Vert D)+D(\rho^C\Vert D)}2.
+\tag{148.1}
+$$
+
+More precisely each averaged deficit, with any common real entropy coefficient, is exactly a convex combination of averaged diagonal/complement deficits with the same two parity spectra. If $\rho=\rho^C$, this is the stated lower bound for that individual physical state. Sharpness of $c(p,b)$ on this invariant slice is not asserted.
+
+Proof. Antiunitary conjugation exchanges $J_j$ and $J_j^*$, preserves the spectrum and complements each occupation. It replaces the directed cell in the averaged energy by $[C_b(u,w)+C_b(w,u)]/2$. All modes have this same symmetric cost. The average occupation is $1/2$ at every site, so the averaged Gibbs field is constant and the averaged entropy is spectral plus a constant. Repeat (147.1) and the Birkhoff decomposition, now with the symmetrized cost. Every permutation is realized by a diagonal state and its complemented partner. Each diagonal state satisfies Lemma 143.1; averaging proves (148.1). If $\rho=\rho^C$, both spectra match and eigenbases can be chosen $y_i=Cx_i$, so $W=I$; complementary diagonal placements reproduce its individual deficit. This does not turn the average for a general state into an individual positive-cap bound. $\square$
+
+## 149. Physical switching classes of three-mode parity algebras
+
+**Theorem 149.1 (signed switching on the parity algebra).** For arbitrary finite caps and real exponent, toggling the signs across a site cut preserves the signed physical semigroup, reference and deficit on the full occupation-parity commuting algebra, up to a diagonal controlled-phase conjugation. In three sites the triangle product $\varepsilon_{12}\varepsilon_{13}\varepsilon_{23}$ completely determines this equivalence class. The four patterns with product $-1$ transport to CAR; the other four transport to commuting signs. Consequently the tracial theorem (147.2) applies to every product-$-1$ pattern, and Proposition 146.1 transports to every product-$+1$ pattern.
+
+Proof. Let $P_{\rm occ}=\prod_jZ_j$. For $X$ commuting with $P_{\rm occ}$, replacing a jump by $P_{\rm occ}J_j$ leaves both mixed dissipator terms unchanged, since $P_{\rm occ}XP_{\rm occ}=X$. Its initial and final projections are also unchanged. Hence both orientations of that mode's dissipator agree on the parity algebra, including their unequal thermal coefficients. Toggle a set of jumps. A toggled and untoggled pair has its commutation sign reversed; two toggled jumps retain their mutual sign. This is exactly switching across the cut.
+
+The new strings differ from a standard forward or backward gauge for the switched signs by symmetric $Z$ factors. Products of controlled phases $(-1)^{x_ix_j}$ implement those symmetric factors, by the same entry calculation as (80.3). This diagonal unitary commutes with $D$, preserves parity and transports the generator, weighted norms, energies and entropy. It also preserves diagonal competitors. For three sites choose switches to fix the two signs incident to site one; their triangle product fixes the remaining sign. The triangle product is unchanged by a cut switch, giving precisely the two claimed classes. All transported states and references use the same conjugation; this is not a sign change at a fixed untransported state. $\square$
+
+## 150. Invariant-sector contraction time and exact local slope
+
+**Theorem 150.1 (sharp tracial time and finite-cap infinitesimal time).** Let $\mathcal A_v$ be the algebra supported on differences $0,v$, $|v|\ge2$, for the actual signed finite system. For positive inputs define $T_{\mathcal A_v}(p,r)$ as the least $t\ge0$ for which $\|\Phi_tX\|_{r,D}\le\|X\|_{p,D}$ for every $X\ge0$ in this algebra, where
+
+$$
+\|X\|_{q,D}=\|D^{1/(2q)}XD^{1/(2q)}\|_q.
+$$
+
+For $1<p<r<\infty$, at arbitrary finite caps,
+
+$$
+T_{\mathcal A_v}(p,r)\le\int_p^r\frac{dq}{4(q-1)c_*(q)},\qquad
+\lim_{r\downarrow p}\frac{T_{\mathcal A_v}(p,r)}{r-p}
+=\frac1{4(p-1)c_*(p)}.
+\tag{150.1}
+$$
+
+At zero caps its exact time is $\tfrac14\log((r-1)/(p-1))$. The same exact tracial time holds on the full three-mode parity algebra in each product-$-1$ sign class. These are statements for positive inputs; the finite-cap integral is an upper bound, not a claimed globally exact finite time. No finite-positive-cap full three-CAR parity slope is inferred from (148.1).
+
+Proof. Anticommutators multiply entries by diagonal factors; a jump transfer shifts both indices by the same bit whenever nonzero. It preserves their XOR difference. Thus $\mathcal A_v$ is invariant under the generator and semigroup. It is a direct sum of pair matrix algebras, closed under functional calculus and diagonal sandwiching. The full parity algebra is likewise invariant because every jump changes both parities. Positivity is supplied by the source semigroup.
+
+For strictly positive $Y=\Phi_tX$, a differentiable exponent $q=q(t)$, $M=D^{1/(2q)}YD^{1/(2q)}$, $B=\operatorname{Tr}M^q$, and $\sigma=M^q/B$, let $\mathcal H=BD(\sigma\Vert D)$ and $\mathcal E=B\sum_jE_{j,q}(\sigma)$. Direct differentiation gives
+
+$$
+\frac{d}{dt}\log\|Y\|_{q,D}
+=\frac{\dot q\,\mathcal H-4(q-1)\mathcal E}{q^2B}.
+\tag{150.2}
+$$
+
+Indeed cyclicity differentiates the matrix power to $q\operatorname{Tr}M^{q-1}\dot M$. For variation of $q$, the two $D^{1/(2q)}$ factors contribute $-\operatorname{Tr}(M^q\log D)/q$; differentiating the power and the factor $1/q$ in $\log B/q$ supplies the remaining spectral and mass terms. Hence $\partial_q\log\|Y\|_{q,D}=\mathcal H/(q^2B)$. For time variation $\dot Y=-LY$ and the energy prefactor $qq'/4=q^2/[4(q-1)]$ give the negative term in (150.2).
+
+Theorem 145.1 gives $\mathcal E\ge c_*(q)\mathcal H$. Integrate with $\dot q=4(q-1)c_*(q)$. The binary ratios, including their removable Gibbs values, are jointly continuous in the exponent and binary mass: the scalar Taylor expansion in Lemma 143.1 is locally uniform in $q$. Compact minimization gives continuity of $c_*$. Thus the ODE and integral are valid. Add $\epsilon I$ to cover singular positive inputs and pass to the limit.
+
+For necessity of the local slope, fix a faithful diagonal product with $\mathcal H>0$ and $\mathcal E/\mathcal H$ as close as desired to $c_*(p)$, provided by Lemma 143.1. Expand its log norm at $(p,0)$. Every admissible $t=O(r-p)$ satisfies
+
+$$
+(r-p)\mathcal H-4(p-1)t\mathcal E\le o(r-p).
+$$
+
+The upper bound is $O(r-p)$. Admissible times form a closed upper interval: at fixed exponent (150.2) and $\mathcal E\ge0$ prove same-norm contraction, and continuity proves closedness. Taking $r\downarrow p$, then the diagonal ratio to $c_*(p)$, proves the lower slope and (150.1).
+
+At zero cap, Lemma 143.1 gives $c_*(q)=1$, so integration gives the asserted upper time. Necessity uses $I+\epsilon Z_j>0$: $\Phi_tZ_j=e^{-2t}Z_j$ and its tracial weighted norm expansion is $1+(q-1)\epsilon^2/2+o(\epsilon^2)$. Consequently $(r-1)e^{-4t}\le p-1$ is necessary. These diagonal inputs belong to every declared algebra. Theorem 147.1 supplies the identical coefficient at every exponent on the full CAR parity algebra, so the same argument proves its exact time; Theorem 149.1 transports it to all product-$-1$ patterns. Same-norm contraction handles $p=r$. $\square$
+
+## 151. Exact four-point time and strict full-sector sign separation
+
+**Proposition 151.1 (attainable commuting obstruction and sign-dependent time).** At zero caps in the three-mode commuting representative, the parity algebra contains an invariant abelian four-point algebra whose exact positive $2\to4$ contraction time is
+
+$$
+t_4=\frac14\log\frac{4\sqrt3+3}{3}>\frac14\log3.
+\tag{151.1}
+$$
+
+Thus every product-$+1$ full parity sector has $2\to4$ time at least $t_4$, strictly above the exact product-$-1$ time. The exact time of the entire product-$+1$ parity sector is not determined here. At exponent $p=2$ its best energy-to-entropy coefficient is at most $1/\log3<1$, whereas the product-$-1$ coefficient is $1$.
+
+Proof. Let $X_j$ be on-site Pauli $X$. The commuting semigroup damps $X_j$ by $e^{-t}$. The abelian algebra generated by $X_1X_2,X_1X_3$ lies in occupation parity and has four equiprobable characters. Its three nonconstant characters $X_1X_2,X_1X_3,X_2X_3$ are all damped by $s=e^{-2t}$.
+
+A positive element has mean $\mu>0$ and centered part $h=xX_1X_2+yX_1X_3+zX_2X_3$, with real $x,y,z$. Set $B=x^2+y^2+z^2$. The four values of $h$ are $x+y+z,x-y-z,-x+y-z,-x-y+z$. Direct expansion and scalar power means give
+
+$$
+\mathbb Eh^3=6xyz\le\frac2{\sqrt3}B^{3/2},\qquad
+\mathbb Eh^4=3B^2-2(x^4+y^4+z^4)\le\frac73B^2.
+$$
+
+Both bounds are attained by $x=y=z\ge0$. With $b=\sqrt B/\mu$, expansion yields
+
+$$
+\|\mu+sh\|_4^4-\|\mu+h\|_2^4
+\le\mu^4b^2\left[6s^2-2+\frac8{\sqrt3}s^3b+\left(\frac73s^4-1\right)b^2\right].
+\tag{151.2}
+$$
+
+If $s^2>1/3$, arbitrarily small $b>0$ gives a positive violating witness in the equal-coefficient direction. For $u=s^2\le1/3$, the bracket is a concave quadratic; its maximum for $b\ge0$ is
+
+$$
+6u-2+\frac{(16/3)u^3}{1-(7/3)u^2},\qquad
+b_{\max}=\frac{4s^3}{\sqrt3(1-(7/3)s^4)}\le\frac35.
+$$
+
+The radius bound follows by monotonicity on $0\le u\le1/3$, with equality at $1/3$. The equal-coefficient witness has minimum value $\mu(1-b/\sqrt3)>0$ at this radius, so the maximum is physically attained among strictly positive inputs. Multiplying by the positive denominator gives
+
+$$
+\frac23(1-u)(13u^2+6u-3).
+$$
+
+It is nonpositive precisely for $u\le(4\sqrt3-3)/13$. This is equivalent to (151.1). It proves sufficiency for every positive four-point input and necessity with actual positive witnesses, including equality at the threshold. For a concrete strict witness already at the CAR time, take $\mu=1$, $x=y=z=\sqrt3/5$ and $s=1/\sqrt3$. The four input values are $1+3\sqrt3/5$ and $1-\sqrt3/5$ three times, all positive; the fourth powers of the output $4$-norm and input $2$-norm are $1216/625$ and $1156/625$, a strict gap $12/125$. The full sector contains this subalgebra, so its required time is at least $t_4$; Theorems 149.1 and 150.1 give the strict sign-class comparison.
+
+For the coefficient comparison, let $P$ be the rank-two projection onto the joint positive character of $X_1X_2,X_1X_3$, equivalently the two uniform parity lines of §146, and set $\rho=(I+8P)/24$. At $p=2$, its high and low roots are $3,1$ before division by $\sqrt{24}$. Each mode has high-high weight $1/2$ and total high-low plus low-high weight $1$. At zero cap the directed cell is $(u-w)^2$, giving $E_2=3(3-1)^2/24=1/2$. Its eigenvalues $9/24$ twice and $1/24$ six times give $D(\rho\Vert I/8)=\tfrac12\log3$. Its ratio is $1/\log3$. The CAR value $1$ was proved in Theorem 147.1; switching transports both conclusions. $\square$
+
+## 152. Occupation-parity provenance, independent audits and formalization dependencies
+
+The complete author companions are preserved byte for byte in [proof.txt](../../wu-phase-complete-orbit-20261205/occupation-parity/proof.txt), [three-mode-car.txt](../../wu-phase-complete-orbit-20261205/occupation-parity/three-mode-car.txt), [time-transfer.txt](../../wu-phase-complete-orbit-20261205/occupation-parity/time-transfer.txt), and [three-mode-sign-switching.txt](../../wu-phase-complete-orbit-20261205/occupation-parity/three-mode-sign-switching.txt). These are provenance inputs; the numbered statements and proofs above supply the integrated readable formulation. The raw core companion's closing statement that the unrestricted three-mode CAR case remains separate predates its tracial supplement; the exact later scope is Theorem 147.1, not an unrestricted positive-cap theorem. No unsuccessful Oracle Gibbs-orbit query or separate conditional-ancillary draft is included.
+
+The exact finite companions [three-mode-comparison.py](../../wu-phase-complete-orbit-20261205/occupation-parity/three-mode-comparison.py) and [three-mode-car-replay.py](../../wu-phase-complete-orbit-20261205/occupation-parity/three-mode-car-replay.py) run with Python 3 (the latter also needs SymPy). The former enumerates all 28 diagonal competitors at both rational odds. The latter verifies all eight sign gauges, parity-restricted dissipator switching, complex CAR amplitudes and the exact four-point moments and threshold polynomial. Their fresh final-layout outputs and hashes are in the [delivery evidence](../../wu-phase-complete-orbit-20261205/occupation-parity/acceptance.json). These finite checks support the displayed finite algebra; the real-exponent, compactness, Hölder, entropy and differentiation arguments are the proofs above, not an inference from numerical sampling.
+
+The independent [core audit](../../wu-phase-complete-orbit-20261205/occupation-parity/core-audit.txt) approves the fixed-difference theorem and faithful commuting obstruction, independently derives the three-CAR tracial reduction and checks all 256 spinor tensor coefficients. The independent [time and switching audit](../../wu-phase-complete-orbit-20261205/occupation-parity/time-switching-audit.txt) supplies the terminal review of the actual generator, invariance, Gross derivative, switching, positive witnesses and exact time. Their terminal durable envelopes accompany the archive. Integration uses those terminal verdicts and corrects its own manuscript at source before ingestion. The archive records any bounded corrections without altering author companion bytes.
+
+The repository comparison is bounded to the stated Theory pin and frozen main prior. Binary tensorization, Hölder, Birkhoff and tracial hypercontractivity are established methods, not external priority claims. The extension relative to those pinned Wu volumes is the fixed-difference global statement with sharp variational coefficient and the explicit three-mode complex particle-hole identity, its exact orbit interpolation and sign-sensitive time conclusions. The prior repeated-middle, rank-two/rank-three and exterior results intersect these classes without implying these quantifiers. The positive-cap CAR average is not a general CAR diagonal reduction. The commuting counterexample is not a Wu counterexample.
+
+Actionable dependencies for the existing [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are: retain the frozen two-mode cubic orbit declarations; extend the directed real-power cell and binary removable-ratio analysis; formalize independent pair permutations and spectator Schatten Hölder with zero blocks; formalize finite complex spinors, antiunitary particle-hole conjugation, the six-Majorana Parseval identity and four-by-four bistochastic decomposition; certify the two rational 28-placement minima, eight signed switching gauges and four-point moment polynomial; then connect invariant algebras, sandwiched norm differentiation, diagonal sharp witnesses and the exact local rate. Formalize finite algebra and finite replay as lemmas feeding the continuum statements, with explicit dimensions, complex scalars, zero spectra, original coefficients and reference. Native atom IDs and this delivery revision identify the exact new targets. No new claim here has Lean/kernel acceptance or frozen membership; statuses remain outstanding until the main repository proves and freezes them. This delivery performs no main trureturing write and starts no Lean build.
+
+## 追加锚（本行以下为增补区）

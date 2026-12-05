@@ -1,0 +1,19 @@
+{
+  "theory": "73722774e7aa582fce9d21b4cc21c357dccb5873",
+  "delivery_base": "a298f116fcf631c13c0d9f90a8a667b2d88639ae",
+  "predecessor_merge": "a298f116fcf631c13c0d9f90a8a667b2d88639ae",
+  "main_review_lookup": "e015441d7304fe591360813953ce241eccc0a1c5",
+  "frozen_WuParityOrbit_sha256": "2d99411eafb37b6185193314add76710d9c8fc3148cdf172b22814b4f154a69f",
+  "authors": {
+    "proof.txt": "f2a8108419bf62ffae08925052d897f5a3f21971a74ba7bd7f57615193780ab1",
+    "three-mode-car.txt": "8649bbd142798dd63773d3528d4dc09092ba4025a0747f0f0a78a5f423ac4dd3",
+    "time-transfer.txt": "08ec78abc0a383c4405fb61bbf6c8bb56ce630542f90dc54b350d6605d10d892",
+    "three-mode-sign-switching.txt": "44e73d5b4c9e5dafaa162981f1281c01bf7188be439ac4e98f33c84e21c53085",
+    "three-mode-comparison.py": "ecb7d8560999b9058ee7f7ba9b7e7bd6857f2d7a0ad15ef616ce881dd890dae8",
+    "three-mode-car-replay.py": "03b1e7d1d5a8e7d790ed779364f48497b5cc8f2355e9592a1f7682c0ac65f4ca"
+  },
+  "excluded": [
+    "unsuccessful Oracle Gibbs-orbit queries",
+    "conditional-ancillary draft"
+  ]
+}

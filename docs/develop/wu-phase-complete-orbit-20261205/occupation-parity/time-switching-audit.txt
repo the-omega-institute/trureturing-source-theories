@@ -1,0 +1,357 @@
+Wu three-mode parity/time audit — 2026-12-05
+
+Verdict: APPROVE, with the exact scope stated below. No mathematical repair
+of the reviewed time constants or sign classification is needed. Two wording
+clarifications are supplied in section 7. This is an independent analytic
+review with fresh exact algebra checks, not a Lean/kernel acceptance claim.
+
+1. Answer to the iteration question
+
+Use the edge order (epsilon_12, epsilon_13, epsilon_23), occupation parity
+P_occ=Z_1 Z_2 Z_3, positive observables, D=I/8, and Wu's actual generator
+normalization. At beta_1=beta_2=beta_3=0:
+
+  Triangle product -1:
+    (---), (-++), (+-+), (++-).
+    The FULL parity-even algebra has exact positive 2-to-4 time
+        T_CAR = log(3)/4 = 0.274653072167027423...
+
+  Triangle product +1:
+    (+++), (--+), (-+-), (+--).
+    The FULL parity-even algebra has contraction time at least
+        T_4 = log((4 sqrt(3)+3)/3)/4
+            = 0.299191807359803973... > T_CAR.
+    T_4 is the exact, positively attained time on an actual invariant
+    four-point abelian subalgebra. It is NOT established here as the exact
+    time of the full parity-even algebra in this sign class.
+
+Thus the separation is between actual signed systems, not between a CAR
+system and an unsigned surrogate. It concerns the declared even algebra
+and positive inputs. It does not identify the full signed-spin operator
+p-to-r norm or resolve Wu's unrestricted conjecture.
+
+2. Pinned inputs, source normalization, and fresh checks
+
+Reviewed the requested proof.txt, three-mode-car.txt,
+three-mode-sign-switching.txt, time-transfer.txt and replay under
+../antipodal-occupation. Their exact SHA-256 values appear in
+independent-checks.json. Reasoning uses Theory revision
+73722774e7aa582fce9d21b4cc21c357dccb5873, not moving dev.
+
+The neighboring read-only source-pins.json identifies that revision's
+continuation-III file by SHA-256
+72e651cbd94c568c26ab726dfe95e4b65b4ba6aa1389b621951bc40a63dc637c.
+I independently rehashed its full local readback, theory-fixed.txt, and
+confirmed that value. Its sections 80-81 supply the exact occupation
+generator, both diagonal gauges, and the normalized directed energy.
+The fixed-pin excerpts also supply the cited one-qubit strictness input.
+An older all-real draft was inspected for comparison only; no extra claim
+from that differently hashed draft is used as a pinned premise.
+
+The versioned Wu HTML was independently rehashed:
+  arXiv:2610.33686v1,
+  SHA-256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+I read its literal (2.1)-(2.4), (3.53)-(3.55), and the supplied occupation
+recursion (3.20)-(3.27). In particular its ordinary-trace entropy is
+  H=Tr M^q(log M^q-log D)-B log B,  B=Tr M^q,
+and its energy is
+  E=(q q*/4) Tr[M^(q-1) G_q L(Y) G_q],
+  q*=q/(q-1), G_q=D^(1/(2q)), M=G_q Y G_q.
+These source normalizations, including the mass subtraction, are retained.
+
+Executed, with the source directory as cwd, without modifying it:
+  python3 -B three-mode-car-replay.py
+Exit 0; exact output:
+  PASS — all eight signed gauges, physical CAR amplitudes, exact four-point moments
+
+Also wrote and ran the independent script in this assigned audit directory:
+  python3 -B independent-exact-checks.py > independent-checks.json
+Final exit 0, status PASS; Python 3.9.6, SymPy 1.14.0. Its checks include:
+  * All 8 sign patterns and all 64 matrix units: the generator preserves
+    each occupation XOR difference, with nonidentical rational site rates.
+  * Exact CAR, C^2=-I, and C J_j C^-1=J_j^*.
+  * Nonreal rational-unitary parity eigenframes; every transition identity;
+    an explicit exact Birkhoff decomposition with 7 terms.
+  * p=2 and p=3: direct sandwiched physical generator traces equal
+    target-first directed cells at unequal rational root odds; Gibbs
+    roots give exactly zero energy.
+  * Zero-cap individual interpolation; equal-positive-cap paired
+    interpolation and each averaged occupation exactly 1/2; a coherent
+    C-invariant state satisfying the individual interpolation.
+  * Exact four-point moment/norm polynomial, critical root, strictly
+    positive equality witness and a rational norm-power separation.
+  * The physical rank-two p=2 energy-to-entropy fixture.
+
+These finite checks support, rather than replace, the general derivations
+below. They use the actual complex matrices and ordinary traces.
+
+3. Sign switching and invariance
+
+For every parity-even X, replace any jump J by J'=P_occ J. Then
+J'^*J'=J^*J, J'J'^*=JJ^*, J'^*XJ'=J^*XJ, and
+J'XJ'^*=JXJ^*. Both orientations of K_J, hence all positive-temperature
+weighted dissipators with their original site rates, are unchanged on
+this algebra. The same equalities apply to all powers of an even density
+in the energy traces.
+
+If s_j in {0,1} records whether jump j is toggled, its pair sign changes
+as epsilon'_ij=(-1)^(s_i+s_j) epsilon_ij. The residual strings have the
+standard forward-string gauge after a diagonal controlled-phase unitary.
+More explicitly, in the forward convention one can use
+  U_s|x>=(-1)^(sum_(i<j) s_i x_i x_j)|x>,
+so U_s(P_occ^s_j J_j)U_s=J'_j with the new standard signs.
+This formula was checked for every sign pattern by the requested replay.
+U_s commutes with D, parity, the occupation projections and all powers of
+D. It therefore transports the actual restricted semigroup, weighted
+norms, entropy and energy, not only commutation relations. No rates or
+temperatures are replaced. Cut switching preserves the triangle product;
+fixing s_1=0 and choosing s_2,s_3 to set the two edges at site 1 proves
+that this product is the complete three-site switching invariant.
+
+For invariance, anticommutators with J_j^*J_j and J_jJ_j^* multiply a
+matrix unit by scalars. Each nonzero jump term changes both endpoint
+bits by e_j. Thus x XOR y is preserved. The single-difference algebra
+(differences 0 or a fixed nonzero v) and the full even algebra (all even
+differences) are invariant. Both are finite-dimensional unital *-algebras,
+so positive functional calculus stays inside them. Sandwiching by D also
+preserves them. These facts justify using the actual semigroup throughout
+the norm interpolation argument.
+
+4. CAR Majorana transfer, traces, and entropy
+
+For all-negative signs put g_(2j-1)=J_j+J_j^* and
+g_(2j)=i(J_j^*-J_j). These obey {g_a,g_b}=2 delta_ab I.
+Let C=g_1 g_3 g_5 K with occupation conjugation K. The product of the
+three real Majoranas is real and squares to -I. It commutes with the
+three real generators and anticommutes with the three imaginary ones;
+K supplies the latter compensating signs. Consequently C is antiunitary,
+C^2=-I, C commutes with every g_a, exchanges the two parity spaces,
+and sends J_j to J_j^*. The last adjoint is essential: C conjugates i.
+It sends each occupation vertex to its bit complement up to a phase.
+
+For unit x in H_E, b(u,v)=<Cu,v> is a skew complex-bilinear form.
+Hermiticity of g_a and Cg_a=g_aC give b(x,g_a x)=b(g_a x,x), so it is
+zero. Thus every g_a x is complex-orthogonal to Cx. Moreover
+Re<g_a x,g_b x>=delta_ab. These six vectors form a real orthonormal
+basis of the real six-dimensional complex hyperplane (Cx)^perp in H_O.
+Applying real Parseval to y and iy gives
+  sum_a |<y,g_a x>|^2=2(1-|<y,Cx>|^2).
+Expanding each J_j,J_j^* pair divides this by 2, yielding exactly
+  sum_j (|<y,J_j x>|^2+|<y,J_j^* x>|^2)
+       =1-|<y,Cx>|^2.
+There is no additional factor 2 in the physical energy.
+
+Indeed, choose parity spectral bases x_i,y_k with density eigenvalues
+lambda_i,mu_k. Set P_ik=|<y_k,Cx_i>|^2. C maps an orthonormal basis
+to an orthonormal basis, so P is doubly stochastic. At beta_j=0 the
+cost C_0(u,v)=q q*/4 (u-v)(u^(q-1)-v^(q-1)) is symmetric. The two
+physical orientations between x_i,y_k combine, giving total energy
+  sum_(i,k) C_0(lambda_i^(1/q),mu_k^(1/q)) (1-P_ik).
+All same-parity entries vanish. The first slot of the original directed
+cell is the lowering target: C_beta(u,v)=gamma(tu-v)((tu)^(q-1)-v^(q-1)).
+This orientation was independently checked against the generator, also
+at unequal positive root odds, so symmetry has not hidden a reversal.
+
+Birkhoff decomposes P into permutation matrices. Assign lambda_i to
+even vertex v_i and mu_pi(i) to its complement. An even and an odd
+three-cube vertex are adjacent iff they are not complementary. This
+diagonal state therefore has exactly the required complementary-zero
+matrix and retains each parity spectrum. Since D=I/8, entropy is purely
+spectral plus log 8. Thus both energy and entropy, and the deficit at
+ANY common coefficient, have the stated exact convex interpolation.
+All ranks and multiplicities are covered by spectral bases and continuity.
+Diagonal tensorization then proves the claimed global even-sector sharp
+coefficient b_diag(q,0), including sharpness via diagonal one-site states.
+
+At a common finite beta>0, conjugating the density by C reverses each
+directed cell. Pair averaging replaces it by
+  (C_beta(u,v)+C_beta(v,u))/2.
+Each occupation N_j has paired average 1/2. In particular the paired
+relative entropy is
+  Tr rho log rho - (3/2)(log a+log b),
+which is spectral and has the CORRECT sign of the Gibbs field. The same
+Birkhoff calculation gives the stated b_diag(q,beta) lower bound for
+the PAIR AVERAGE. If rho=C rho C^-1 it also applies individually, and
+complementary diagonal assignments with matching spectra reproduce the
+individual total deficit. Nothing here turns a paired-average estimate
+into an individual estimate for a general positive-cap state. Nor does
+the C-invariant density slice automatically supply an invariant norm
+interpolation class as q varies. Unequal positive caps lack even the
+common symmetrized cost needed by this argument.
+
+5. Gross derivative, sharp slopes, and exact zero-cap time
+
+Write dot q=dq/dt and q*=q/(q-1) to avoid the source note's overloaded
+prime. With Y=P_t X and the definitions in section 2, cyclic trace
+differentiation yields
+  partial_q M=-{log D,M}/(2q^2),
+  partial_q log||Y||_(q,D)=H/(q^2 B),
+  partial_t log||Y||_(q,D)=-4(q-1)E/(q^2 B).
+For the exponent derivative, differentiate (log B)/q. The derivative
+of M contributes -(Tr M^q log D)/q to partial_q B, and the
+explicit q exponent contributes Tr M^q log M. Including -log B/q^2
+gives precisely H above. For time, dY/dt=-L(Y) and the source factor
+q q*/4 give the displayed factor 4(q-1), with the negative sign.
+Therefore along an exponent curve
+  d/dt log||Y||_(q,D)=[dot q H-4(q-1)E]/(q^2 B).
+
+On the single-occupation-difference algebra of proof.txt at arbitrary
+finite beta_j, E>=b_*(q)H, where b_* is the sharp minimum of the one-site
+diagonal energy/entropy ratios. Functional calculus and semigroup
+invariance are both available. Integrating dot q=4(q-1)b_*(q) proves
+  T(p,r) <= integral_p^r dq/[4(q-1)b_*(q)].
+The ratio extends continuously with value 1 at each binary Gibbs point;
+its Taylor expansion is uniform on compact q intervals. Minimizing the
+continuous binary ratio over a compact interval makes b_* continuous.
+It is strictly positive at finite caps. This suffices for the ODE and
+finite upper time. Singular PSD inputs follow from X+epsilon I and
+continuity; the unital semigroup preserves that regularization.
+
+For a faithful diagonal one-site perturbation with H>0 and E/H near
+b_*(p), expansion of output-minus-input log norm gives
+  [(r-p)H-4(p-1)tE]/(p^2 B)+o(r-p+t).
+The upper bound provides t=O(r-p). Fixed-exponent contractivity makes
+admissible times a closed upper interval. Taking its lower endpoint,
+then r down to p, and finally the witness ratio down to b_*(p), proves
+  lim_(r down to p) T(p,r)/(r-p)=1/[4(p-1)b_*(p)].
+This is a sharp RIGHT SLOPE; at positive caps it is not an equality
+claim for a finite p-to-r interval.
+
+For beta_j=0, b_diag(q,0)=1 for every real q>1. Here is an independent
+derivation. Cauchy-Schwarz applied to integrals of the two power
+derivatives gives, for x,y>=0,
+  (x^(1/q)-y^(1/q))(x^(1-1/q)-y^(1-1/q))
+      >=4/(q q*) (sqrt(x)-sqrt(y))^2.
+Multiplication by gamma=q q*/4 bounds the cell below by its q=2 cell.
+For a binary law x+y=1, u=|x-y|, the latter is
+  1-sqrt(1-u^2).
+Binary relative entropy to (1/2,1/2) has derivative atanh u, while this
+energy has derivative u/sqrt(1-u^2). Their difference is nondecreasing
+from zero because 1/(1-u^2) <= 1/(1-u^2)^(3/2). Hence energy>=entropy,
+including endpoints. The Gibbs quadratic expansion gives ratio tending
+to 1 for every q. This establishes the exact coefficient, not merely a
+coefficient above Wu's 1/2.
+
+The integral consequently equals
+  T(p,r)=log((r-1)/(p-1))/4
+on (i) every single-difference algebra with support size>=2, any signs,
+and (ii) the entire three-mode even algebra in the negative-triangle
+class, in both cases at zero cap. Necessity follows from the physical
+strictly positive X=I+epsilon Z_j, |epsilon|<1. It lies in each declared
+algebra, P_t Z_j=e^(-2t)Z_j, and
+  ||I+epsilon Z_j||_q=1+(q-1)epsilon^2/2+O(epsilon^4).
+Every smaller time is therefore violated by sufficiently small nonzero
+epsilon. At p=2,r=4 this gives T_CAR. At p=r the minimum time is zero.
+
+6. Positive-triangle obstruction: exact norm calculation and witnesses
+
+In the commuting representative let A=X_1 X_2, B=X_1 X_3, C=X_2 X_3.
+They commute, square to I, satisfy AB=C, and generate an actual
+four-character algebra. Each character has multiplicity 2, so the
+physical norm with D=I/8 is the uniform four-point norm. Directly from
+the generator, L(A)=2A, L(B)=2B, L(C)=2C. Its restriction acts as
+  mu+h -> mu+s h,  s=e^(-2t).
+For h=xA+yB+zC and V=x^2+y^2+z^2, character averaging gives
+  E h^3=6xyz <=2 V^(3/2)/sqrt(3),
+  E h^4=3V^2-2(x^4+y^4+z^4) <=7V^2/3.
+Both bounds are attained simultaneously at x=y=z>=0.
+
+For positive f=mu+h, mu>0, put b=sqrt(V)/mu. The output fourth norm
+power minus the input second norm power squared is bounded by
+  mu^4 b^2 [6s^2-2+(8/sqrt(3))s^3 b+((7/3)s^4-1)b^2].
+If w=s^2<=1/3 the bracket is concave in b; its exact maximum is
+  6w-2+(16/3)w^3/(1-(7/3)w^2).
+Its numerator after multiplication by the positive denominator is
+  (2/3)(1-w)(13w^2+6w-3).
+The critical value is
+  alpha=(4sqrt(3)-3)/13=3/(4sqrt(3)+3)<1/3.
+At the critical value the moment-attaining radius is positive and
+faithful. For larger s a fixed faithful witness below gives failure,
+also covering s^2>1/3. Thus the exact positive subalgebra threshold is
+s^2<=alpha, equivalently t>=T_4.
+
+In particular, with s_*=sqrt(alpha), set
+  c_*=4 alpha^(3/2)/(3-7alpha^2)=0.281427496307670828...,
+  f_*=I+c_*(A+B+C).
+Its four character values are 1+3c_* and 1-c_* (three times), all
+strictly positive. At t=T_4 it has EXACT equality in the 2-to-4 norm
+inequality. For this fixed input
+  ||P_t f_*||_4^4=1+18s^2 c_*^2+24s^3 c_*^3+21s^4 c_*^4,
+which increases strictly with s>0. Therefore the SAME faithful input
+fails at every 0<=t<T_4, not just in a limiting or nonpositive sense.
+
+A particularly simple separation at the CAR time is
+  f=I+(sqrt(3)/5)(A+B+C)>0.
+At t=T_CAR, s=1/sqrt(3), direct exact calculation gives
+  ||P_t f||_4^4=1216/625,
+  ||f||_2^4=1156/625,
+  difference=12/125>0.
+Conjugating these observables by the switching unitary transports their
+positivity, physical norms and failures to each positive-triangle sign
+pattern. This proves the strict full-sector time separation with an
+attainable witness.
+
+The p=2 energy fixture is also correctly normalized. If
+P=(I+A)(I+B)/4 has rank 2, rho=(9P+I-P)/24 has eigenvalues 9/24 twice
+and 1/24 six times. Then E_2=1/2 and
+D_rel(rho||I/8)=log(3)/2. Hence the full positive-triangle even energy
+constant is at most 1/log(3)<1, whereas the negative-triangle value is
+exactly 1. No optimality of that upper bound on the full positive class
+is inferred. Neither this energy separation nor T_4 supplies the missing
+upper contraction bound for its full even algebra.
+
+7. Scope clarifications and comparison with the prior Lean artifact
+
+For integration, make the domain of the positive-cap paragraph in
+time-transfer.txt explicit. A safe replacement is:
+  "At arbitrary finite caps the integral upper bound and exact right
+   slope apply to the single-occupation-difference algebra of proof.txt.
+   For the full three-mode parity-even algebra they are established
+   here only when every beta_j=0 and the triangle product is -1."
+This removes a possible reading of its final positive-cap sentence as
+an unpaired positive-temperature CAR theorem. The preceding CAR note
+correctly states only the paired average and the individual C-invariant
+density case. The time argument must not silently enlarge that scope.
+Also replace the overloaded q' by dot q for dq/dt and q* for q/(q-1).
+These are exposition repairs; the derivative and numerical factors above
+are correct under the intended reading. Reviewed sibling files were
+left unchanged under the assigned-path write constraint.
+
+Compared the requested older local WuParityOrbit.lean, SHA-256
+6b783f04bb257184f690c75581deb7ef9663b9bb42a65dcbf6ad2783fec592fc.
+That staging file's literal parityBlocks is blockDiagonal followed only
+by Prod.swap; it is an occupation-bit block algebra in the displayed
+tensor coordinates. Its endpoint certificate bounds an averaged scalar
+deficit, and parity_matrix_psd_bound_of_orbit_identity explicitly assumes
+the actual matrix/orbit identity. Those definitions alone should not be
+cited as a proof of the physical total-parity interpolation.
+
+For an accurate comparison I also inspected the already-existing local
+WuParityOrbit.canonical.delivery.lean, SHA-256
+2d99411eafb37b6185193314add76710d9c8fc3148cdf172b22814b4f154a69f.
+It uses the correct parityIndex rows [00,11] and [01,10], proves the
+signed mixed traces and cubicDeficit_parity_orbit, and states the actual
+two-mode cubic equal-cap inequality for inputs commuting with physical
+parity. This agrees with the two-mode rank-one-between-blocks argument
+in the supplied old proof. This review does not rerun Lean or assert a
+new formal verification of either snapshot.
+
+The three-mode result is a different inference: each individual jump
+between its four-dimensional parity blocks has rank 2, so independent
+two-point frame permutations do not prove it. The Majorana sum identity
+and symmetric zero-cap costs give the exact complementary matching
+reduction. At common positive caps symmetry costs a particle-hole PAIR
+AVERAGE; arbitrary unequal caps retain neither common cost nor that
+argument. For the positive sign class, exactness costs restriction to
+the four-point subalgebra. These are the exact tradeoffs retained here.
+
+8. Delivery and cleanup
+
+All writes are confined to this assigned research directory and the
+specified attempt-1 runner directory. No main repository or worktree,
+Lean invocation, GitHub write, worker spawn, or source-directory mutation
+was performed. No worktree or download was created. Python ran with -B;
+there is no generated bytecode cache or outstanding background job.
+The retained audit, exact checker and its JSON output are reproducibility
+deliverables. Atomic result/sentinel temporary files are consumed by
+rename. No other temporary material requires cleanup.

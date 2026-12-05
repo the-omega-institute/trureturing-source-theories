@@ -1,0 +1,12 @@
+**Proposition 148.1 (averaged and invariant positive-cap CAR slices).** In the same three-CAR model with common finite $\beta_j=b\ge0$, put $\rho^C=C\rho C^{-1}$ for any parity-even density. With $c(p,b)$ the common binary optimum (143.1),
+
+$$
+\frac{E(\rho)+E(\rho^C)}2\ge
+c(p,b)\frac{D(\rho\Vert D)+D(\rho^C\Vert D)}2.
+\tag{148.1}
+$$
+
+More precisely each averaged deficit, with any common real entropy coefficient, is exactly a convex combination of averaged diagonal/complement deficits with the same two parity spectra. If $\rho=\rho^C$, this is the stated lower bound for that individual physical state. Sharpness of $c(p,b)$ on this invariant slice is not asserted.
+
+Proof. Antiunitary conjugation exchanges $J_j$ and $J_j^*$, preserves the spectrum and complements each occupation. It replaces the directed cell in the averaged energy by $[C_b(u,w)+C_b(w,u)]/2$. All modes have this same symmetric cost. The average occupation is $1/2$ at every site, so the averaged Gibbs field is constant and the averaged entropy is spectral plus a constant. Repeat (147.1) and the Birkhoff decomposition, now with the symmetrized cost. Every permutation is realized by a diagonal state and its complemented partner. Each diagonal state satisfies Lemma 143.1; averaging proves (148.1). If $\rho=\rho^C$, both spectra match and eigenbases can be chosen $y_i=Cx_i$, so $W=I$; complementary diagonal placements reproduce its individual deficit. This does not turn the average for a general state into an individual positive-cap bound. $\square$
+

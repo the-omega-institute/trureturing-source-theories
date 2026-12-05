@@ -1,0 +1,41 @@
+**Theorem 150.1 (sharp tracial time and finite-cap infinitesimal time).** Let $\mathcal A_v$ be the algebra supported on differences $0,v$, $|v|\ge2$, for the actual signed finite system. For positive inputs define $T_{\mathcal A_v}(p,r)$ as the least $t\ge0$ for which $\|\Phi_tX\|_{r,D}\le\|X\|_{p,D}$ for every $X\ge0$ in this algebra, where
+
+$$
+\|X\|_{q,D}=\|D^{1/(2q)}XD^{1/(2q)}\|_q.
+$$
+
+For $1<p<r<\infty$, at arbitrary finite caps,
+
+$$
+T_{\mathcal A_v}(p,r)\le\int_p^r\frac{dq}{4(q-1)c_*(q)},\qquad
+\lim_{r\downarrow p}\frac{T_{\mathcal A_v}(p,r)}{r-p}
+=\frac1{4(p-1)c_*(p)}.
+\tag{150.1}
+$$
+
+At zero caps its exact time is $\tfrac14\log((r-1)/(p-1))$. The same exact tracial time holds on the full three-mode parity algebra in each product-$-1$ sign class. These are statements for positive inputs; the finite-cap integral is an upper bound, not a claimed globally exact finite time. No finite-positive-cap full three-CAR parity slope is inferred from (148.1).
+
+Proof. Anticommutators multiply entries by diagonal factors; a jump transfer shifts both indices by the same bit whenever nonzero. It preserves their XOR difference. Thus $\mathcal A_v$ is invariant under the generator and semigroup. It is a direct sum of pair matrix algebras, closed under functional calculus and diagonal sandwiching. The full parity algebra is likewise invariant because every jump changes both parities. Positivity is supplied by the source semigroup.
+
+For strictly positive $Y=\Phi_tX$, a differentiable exponent $q=q(t)$, $M=D^{1/(2q)}YD^{1/(2q)}$, $B=\operatorname{Tr}M^q$, and $\sigma=M^q/B$, let $\mathcal H=BD(\sigma\Vert D)$ and $\mathcal E=B\sum_jE_{j,q}(\sigma)$. Direct differentiation gives
+
+$$
+\frac{d}{dt}\log\|Y\|_{q,D}
+=\frac{\dot q\,\mathcal H-4(q-1)\mathcal E}{q^2B}.
+\tag{150.2}
+$$
+
+Indeed cyclicity differentiates the matrix power to $q\operatorname{Tr}M^{q-1}\dot M$. For variation of $q$, the two $D^{1/(2q)}$ factors contribute $-\operatorname{Tr}(M^q\log D)/q$; differentiating the power and the factor $1/q$ in $\log B/q$ supplies the remaining spectral and mass terms. Hence $\partial_q\log\|Y\|_{q,D}=\mathcal H/(q^2B)$. For time variation $\dot Y=-LY$ and the energy prefactor $qq'/4=q^2/[4(q-1)]$ give the negative term in (150.2).
+
+Theorem 145.1 gives $\mathcal E\ge c_*(q)\mathcal H$. Integrate with $\dot q=4(q-1)c_*(q)$. The binary ratios, including their removable Gibbs values, are jointly continuous in the exponent and binary mass: the scalar Taylor expansion in Lemma 143.1 is locally uniform in $q$. Compact minimization gives continuity of $c_*$. Thus the ODE and integral are valid. Add $\epsilon I$ to cover singular positive inputs and pass to the limit.
+
+For necessity of the local slope, fix a faithful diagonal product with $\mathcal H>0$ and $\mathcal E/\mathcal H$ as close as desired to $c_*(p)$, provided by Lemma 143.1. Expand its log norm at $(p,0)$. Every admissible $t=O(r-p)$ satisfies
+
+$$
+(r-p)\mathcal H-4(p-1)t\mathcal E\le o(r-p).
+$$
+
+The upper bound is $O(r-p)$. Admissible times form a closed upper interval: at fixed exponent (150.2) and $\mathcal E\ge0$ prove same-norm contraction, and continuity proves closedness. Taking $r\downarrow p$, then the diagonal ratio to $c_*(p)$, proves the lower slope and (150.1).
+
+At zero cap, Lemma 143.1 gives $c_*(q)=1$, so integration gives the asserted upper time. Necessity uses $I+\epsilon Z_j>0$: $\Phi_tZ_j=e^{-2t}Z_j$ and its tracial weighted norm expansion is $1+(q-1)\epsilon^2/2+o(\epsilon^2)$. Consequently $(r-1)e^{-4t}\le p-1$ is necessary. These diagonal inputs belong to every declared algebra. Theorem 147.1 supplies the identical coefficient at every exponent on the full CAR parity algebra, so the same argument proves its exact time; Theorem 149.1 transports it to all product-$-1$ patterns. Same-norm contraction handles $p=r$. $\square$
+

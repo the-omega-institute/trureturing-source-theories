@@ -1,0 +1,48 @@
+{
+  "python": "3.9.6",
+  "sympy": "1.14.0",
+  "checks": {
+    "all_eight_signs_all_64_units_preserve_xor_difference": true,
+    "CAR_and_particle_hole_orientations": true,
+    "complex_frame_transition_identity_and_birkhoff": {
+      "terms": 7,
+      "P": "Matrix([[144/625, 2304/4225, 16/169, 81/625], [256/4225, 4896/28561, 20961/28561, 144/4225], [36864/105625, 202249/714025, 4896/28561, 20736/105625], [9/25, 0, 0, 16/25]])"
+    },
+    "direct_generator_equals_target_first_cells_p2_p3_unequal_caps": true,
+    "zero_cap_individual_and_equal_cap_paired_diagonal_interpolation": {
+      "p=2,root_odds=1": "358453091/3570125",
+      "p=2,root_odds=3/2": "5554550967/46411625",
+      "p=3,root_odds=1": "2003912217/2197000",
+      "p=3,root_odds=3/2": "2356377561/2197000"
+    },
+    "paired_occupation_each_one_half_entropy_orientation": true,
+    "equal_positive_cap_C_invariant_individual_interpolation": true,
+    "four_point_sharp_time_and_positive_witness": {
+      "alpha=e^-4t4": "-3/13 + 4*sqrt(3)/13",
+      "cstar": "4*(-3/13 + 4*sqrt(3)/13)**(3/2)/(3 - 7*(-3/13 + 4*sqrt(3)/13)**2)",
+      "cstar_decimal": "0.281427496307670828",
+      "t4": "log(1 + 4*sqrt(3)/3)/4",
+      "t4_decimal": "0.299191807359803973",
+      "tCAR": "log(3)/4",
+      "tCAR_decimal": "0.274653072167027423",
+      "gap_at_CAR_time_for_c=sqrt(3)/5": "12/125",
+      "norm4_fourth": "1216/625",
+      "norm2_fourth": "1156/625"
+    },
+    "physical_commuting_subalgebra_degree2_and_energy_witness": {
+      "rank_P": 2,
+      "E2": "1/2",
+      "relative_entropy": "log(3)/2",
+      "E2_over_entropy": "1/log(3)"
+    },
+    "source_v1_and_fixed_theory_continuation_hashes": true
+  },
+  "input_sha256": {
+    "/Users/macstudio/omega/trureturing-source-theories-wu-occupation-parity-20261205/docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/proof.txt": "f2a8108419bf62ffae08925052d897f5a3f21971a74ba7bd7f57615193780ab1",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-occupation-parity-20261205/docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/three-mode-car.txt": "8649bbd142798dd63773d3528d4dc09092ba4025a0747f0f0a78a5f423ac4dd3",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-occupation-parity-20261205/docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/three-mode-sign-switching.txt": "44e73d5b4c9e5dafaa162981f1281c01bf7188be439ac4e98f33c84e21c53085",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-occupation-parity-20261205/docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/time-transfer.txt": "08ec78abc0a383c4405fb61bbf6c8bb56ce630542f90dc54b350d6605d10d892",
+    "/Users/macstudio/omega/trureturing-source-theories-wu-occupation-parity-20261205/docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/three-mode-car-replay.py": "03b1e7d1d5a8e7d790ed779364f48497b5cc8f2355e9592a1f7682c0ac65f4ca"
+  },
+  "status": "PASS"
+}
