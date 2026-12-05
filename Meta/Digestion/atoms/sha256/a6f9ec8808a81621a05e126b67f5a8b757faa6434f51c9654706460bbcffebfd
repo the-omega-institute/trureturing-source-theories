@@ -1,0 +1,26 @@
+**Theorem 234.1 (matched marginal testing and the collective parity exponent).** For the equal-purity pair $\rho_\pm$ in Proposition 233.2 with equal priors, adaptive classical selection and retention of either one-mode marginal per independent copy has error $1/2$. The optimal single-copy joint error is $1/3$ and is attained by a total-parity-preserving effect. The optimal equal-prior error on $N$ full independent copies is of order $(7/9)^N$ and its exponent is $\log(9/7)$, including under the requirement that the POVM commute with total parity.
+
+Proof. Each mode restriction agrees for both labels, so conditioning on any earlier outcome and on the chosen mode gives identical conditional transcript laws. The induction holds for randomized choices and for retaining the resulting one-mode registers for subsequent joint processing. The labels have the same purity and the same two-outcome swap law on fresh pairs measured separately. The full difference is $(|u_1\rangle\langle u_2|+|u_2\rangle\langle u_1|)/3$, with eigenvalues $\pm1/3$ and zero. Its positive and negative eigenspaces lie in one-particle parity, so the Helstrom effect yields the stated joint error. The third moments differ, giving outcome-one probabilities $29/54$ and $1/2$ for the Hermitian three-cycle observable, whose remaining eigenvalue is $-1/2$.
+
+For the collective exponent, set $v_+=(1,1,1)/\sqrt3$ and $v_-=(1,1,-1)/\sqrt3$ in the given basis. The states are $\rho_+=I/6+|v_+\rangle\langle v_+|/2$ and $\rho_-=(I-|v_-\rangle\langle v_-|)/2$. The squared overlap of the two special vectors is $1/9$, giving the quantum Chernoff moment
+$$
+M(s)=\operatorname{Tr}(\rho_+^s\rho_-^{1-s})
+  =\frac49(4/3)^s+\frac59(1/3)^s,\qquad 0\le s\le1 ,
+$$
+with exponent zero interpreted as the actual support projection. The moment is strictly convex and $M'(1)<0$ by $4^{16}<3^{21}$. Its minimum is $7/9$ at $s=1$. The quantum Chernoff theorem now bounds the error exponent above by $\log(9/7)$ even for unrestricted joint effects. [Achievability and theorem](https://arxiv.org/abs/quant-ph/0610027) · [Converse](https://arxiv.org/abs/quant-ph/0607216)
+
+Let $\Pi=\operatorname{diag}(-1,-1,1)$, $P_A=I-|v_-\rangle\langle v_-|$, and $P_B=\Pi P_A\Pi=I-|v_+\rangle\langle v_+|$. On $N$ copies, project onto the sum of the ranges of $P_A^{\otimes N}$ and $P_B^{\otimes N}$. Call this effect $Q_N$. It commutes with $\Pi^{\otimes N}$ because parity switches the two ranges. It is always accepted under $\rho_-^{\otimes N}$. The two single-copy planes share $w=(1,-1,0)/\sqrt2$. In $w^\perp$ their remaining unit generators are $(1,1,2)/\sqrt6$ and $(1,1,-2)/\sqrt6$, with overlap of modulus $1/3$. In the tensor sector where exactly $k$ specified positions lie in $w^\perp$, the ranges on that sector are lines with overlap $3^{-k}$ in modulus. For $k\ge1$, the sum of the two line projections has smallest eigenvalue $1-3^{-k}\ge2/3$ on the range of their join. For $k=0$ it is twice the common projection. This proves $Q_N\le\frac32(P_A^{\otimes N}+P_B^{\otimes N})$. Extension by zero on basis sectors with vacuum in any copy keeps the commutation and inequality.
+
+Finally $\operatorname{Tr}(\rho_+P_A)=7/9$ and $\operatorname{Tr}(\rho_+P_B)=1/3$. The parity-preserving test that assigns the minus label on $Q_N$ has error at most $\frac34[(7/9)^N+(1/3)^N]$. The collective audit also gives a direct lower bound on the finite-copy risk. For densities $A,B$ with eigenvalues $\lambda_i,\mu_j$ and eigenbases $e_i,f_j$, split $\langle e_i,f_j\rangle$ into the contributions from any minus effect $T$ and from $I-T$. Squaring and using $\min(\lambda_i,\mu_j)\le\lambda_i,\mu_j$, followed by $T^2\le T$ and $(I-T)^2\le I-T$, gives
+$$
+\sum_{i,j}\min(\lambda_i,\mu_j)|\langle e_i,f_j\rangle|^2
+  \le 2\operatorname{Tr}(AT)+2\operatorname{Tr}(B(I-T))=4R(T).
+$$
+For $A=\rho_+^{\otimes N}$ and $B=\rho_-^{\otimes N}$, the diagonal weights of $P_A$ in the eigenbasis of $\rho_+$ are $8/9,1,1/9$, in the order $v_+,w,(1,1,-2)/\sqrt6$. The nonzero eigenvalues of $B$ all equal $2^{-N}$. Counting the $k$ factors along $v_+$ shows that the sum on the left is
+$$
+\sum_{k=0}^N\binom Nk(8/9)^k(10/9)^{N-k}
+  \min\{(2/3)^k(1/6)^{N-k},2^{-N}\}
+  =(7/9)^N\,\mathbb E\min\{1,3^N/4^{K_N}\},
+$$
+where $K_N$ is binomial with parameters $N,16/21$. Since $16/21<\log3/\log4$, the expectation tends to one by the law of large numbers. This supplies the matching order of the risk for unrestricted and total-parity-preserving effects. The same sector projections give an exact finite attained risk, recorded in the collective review. The signed matrix inputs here allow coherence between different parity subspaces, and the displayed attaining effects commute with the total parity. $\square$
+

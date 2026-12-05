@@ -1,0 +1,363 @@
+Independent mathematical audit: hot-sum-proof.txt
+Stage: review
+Terminal verdict: APPROVE
+
+The stated theorem is correct on its precise domain. For every finite real
+p>1, every beta_1,beta_2>=0 with beta_1+beta_2<=4/5, and every trace-one PSD
+rho supported on H_nv=span{|01>,|10>,|11>}, including ranks 1,2,3, zero or
+repeated roots and arbitrary complex coherences, the original signed deficit
+with alpha=A_p(max beta_j) satisfies
+
+  Delta_p(rho) >= epsilon = 16387/45000000 > 0.
+
+No mathematical correction or additional restriction is needed. The proof
+uses the full joint Gibbs relative entropy and the literal CAR jumps. The
+boundary minimization is used at beta=(0,0), p=2 only. It is not asserted at
+unequal temperatures.
+
+1. Source identity and audit method
+
+Shared repository, read-only throughout:
+  /Users/macstudio/omega/trureturing-source-theories
+Exact pinned commit:
+  35bb2b06a3847e1a424a004c90520fb8bb20ddb7
+Pinned manuscript:
+  docs/develop/theory/ContextualSpacetimeQuantum/
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md
+
+I read §§225 and 227-231 at this pin, with §§196,203,220 for the literal
+normalization. HEAD was the requested pin. I also compared the complete local
+manuscript bytes with git show at that exact pin; they agreed. The pinned
+manuscript SHA256 is
+  88f73903b0c44a2b0fcdcd352e6ed98d8d2767da72c502c09f8b25492ac39caa.
+The reviewed ../hot-sum-proof.txt SHA256 is
+  5e0a05bbcb64ad64fc71987aad4002c0c1c1f21113ecc99c191fdd7e5bf28ccc.
+
+All claims in the proposed proof were treated as requiring proof. The
+neighboring supplied replay and predecessor audit were inspected for context;
+the present audit independently derives the inequalities below and supplies
+its own symbolic and full signed-matrix replay. No Pro/oracle was consulted,
+and predecessor review verdicts are not mathematical premises. This is a
+mathematical/source audit, with exact symbolic arithmetic and finite numerical
+identity checks; it is not Lean/kernel verification or official acceptance.
+
+2. Literal signed formula, coefficient and all-p comparison
+
+In occupation order 00,01,10,11 the four-dimensional jumps are exactly
+
+  J_1 = E_02 + E_13 = e tensor I,
+  J_2 = E_01 - E_23 = Z tensor e,
+  e=|0><1|, Z=diag(1,-1).
+
+Put r=1/p in (0,1), b=1-r, X_j=exp(beta_j), p'=p/(p-1), and
+
+  gamma_j=pp'/[2(1+X_j)]=1/[2rb(1+X_j)],
+  G_j=diag(1,X_j)/(1+X_j), G=G_1 tensor G_2,
+  z_j=Tr(rho J_j J_j*).
+
+The literal energy from the pinned normalization is
+
+  E_{p,j}=gamma_j[Tr rho(X_j J_j J_j*+J_j*J_j)
+        - X_j^b Tr(rho^b J_j rho^r J_j*)
+        - X_j^r Tr(rho^r J_j rho^b J_j*)]
+     =gamma_j[1+(X_j-1)z_j
+        - X_j^b Tr(rho^b J_j rho^r J_j*)
+        - X_j^r Tr(rho^r J_j rho^b J_j*)].
+
+The relative entropy and original deficit are
+
+  D_beta=-S(rho)+sum_j[log(1+exp(-beta_j))+beta_j z_j],
+  Delta_p=sum_j E_{p,j}-alpha D_beta,
+  alpha=A_p(max beta_j),
+  A_p(beta)=pp' sinh(r beta/2)sinh(b beta/2)
+                     /[beta sinh(beta/2)], A_p(0)=1/2.
+
+Here S is the intrinsic entropy of rho; D_beta is the relative entropy to
+the full four-dimensional product G, not a substituted marginal expression.
+It is nonnegative because G is faithful and rho has trace one.
+
+Take a full four-dimensional orthonormal spectral frame, including all zero
+roots, and write J_ik=<v_i,J_j v_k>. Its contribution to the energy is
+
+  gamma_j |J_ik|^2 [X_j lambda_i+lambda_k
+        - X_j^b lambda_i^b lambda_k^r
+        - X_j^r lambda_i^r lambda_k^b]
+  = |J_ik|^2 (u^r-v^r)(u^b-v^b)/[2rb(1+X_j)],
+       u=X_j lambda_i, v=lambda_k.
+
+Indeed the JJ* term sums over spectral rows with weight lambda_i; the J*J
+term sums over spectral columns with weight lambda_k. The directed traces
+have precisely the two displayed weights. This fixes both the direction of
+the pairing and the factor 1/[2rb(1+X_j)]. For a pure occupied one-mode state
+this gives E_p=gamma_j, which also checks the normalization. All signed and
+complex entries are retained before taking |J_ik|^2.
+
+For u>v>=0, Cauchy-Schwarz applied to t^((r-1)/2) and t^((b-1)/2) gives
+
+  [(u^r-v^r)/r][(u^b-v^b)/b]
+    = integral_v^u t^(r-1)dt integral_v^u t^(b-1)dt
+    >= (integral_v^u t^(-1/2)dt)^2
+    = 4(sqrt(u)-sqrt(v))^2.
+
+Both integrals are finite at zero since r,b>0. Swapping u,v handles u<v;
+u=v is immediate. Consequently, term by term,
+
+  E_{p,j} >= sum_ik 2|J_ik|^2(sqrt(X_j lambda_i)-sqrt(lambda_k))^2/(1+X_j)
+           = E_{2,j}.
+
+This identity includes the absent-vacuum eigenvector. Compressing the mixed
+traces to H_nv is valid, but replacing JJ* or J*J by products of compressed
+jumps would lose physical leakage and would be wrong.
+
+Also alpha<=1/2. For beta>0 rewrite
+
+  A_p(beta)=pp'/[beta(coth(r beta/2)+coth(b beta/2))].
+
+For c>0 the derivative of beta coth(c beta) is nonnegative: its numerator is
+sinh(c beta)cosh(c beta)-c beta, which starts at zero and has derivative
+2sinh^2(c beta) in the variable c beta. Thus A_p is nonincreasing, and its
+limit at zero is 1/2. Since D_beta>=0, the original deficit obeys
+
+  Delta_p >= Q_beta(rho):=sum_j E_{2,j}(beta_j)-D_beta/2.
+
+The coefficient 1/2 in this auxiliary certificate does not alter the original
+coefficient alpha in the theorem. No p=2 restriction on the theorem follows
+from this comparison.
+
+3. Attaining tracial boundary, occupation conditioning and sharp scalar bound
+
+At beta=(0,0), p=2 write A=sqrt(rho), S_1/2=Tr A, and
+  a=<g,A g>, g=11.
+On H_nv the mixed-trace jumps compress to |u_1><g| and -|u_2><g|.
+Their minus signs cancel with the adjoints, so
+
+  sum_j Tr(A J_j A J_j*)=a(S_1/2-a),
+  Q_0=2-2a(S_1/2-a)-log 2+S(rho)/2.
+
+At a fixed spectrum this expression depends only on the single scalar a.
+Let w_i=sqrt(lambda_i), x_i=|<g,v_i>|^2, so a=sum_i w_i x_i. Any value of a
+between the extreme w_i has a representation supported on the two extreme
+coordinates: if w_-<w_+, choose weights
+
+  x'_-=(w_+-a)/(w_+-w_-), x'_+=(a-w_-)/(w_+-w_-),
+
+and zero on the remaining coordinate. The all-equal case is immediate. Take
+the g row to be sqrt(x'), put the omitted eigenvector on u_2, and complete
+the other row in span{g,u_1}. This is an actual orthonormal eigenframe, with
+the original spectrum and exactly the same Q_0. In particular the minimum
+is attained on a physical boundary row, as in §225. Complex orientations
+are covered by the scalar identity, without a relaxation of the orbit.
+
+This attaining state is block diagonal in mode 2 occupation:
+
+  rho'=q tau_0 tensor P_0+(1-q)tau_1 tensor P_1.
+
+If q>0, no-vacuum support forces tau_0=P_1 on the other mode. The other
+conditional state tau_1 may be any complex qubit. Mode 1 energy is its
+weighted conditional energy. The two mode 2 mixed traces are bounded above
+by the diagonal marginal terms. In particular, at p=2 the relevant trace is
+
+  sqrt(q(1-q)) Tr(sqrt(tau_0) Z sqrt(tau_1) Z)
+    <= sqrt(q(1-q)),
+
+by Hilbert-Schmidt Cauchy-Schwarz (or Lemma 229.1's Schatten Holder).
+The tracial relative entropy splits exactly:
+
+  D_0(rho')=q D(tau_0||I/2)+(1-q)D(tau_1||I/2)
+                    +D(diag(q,1-q)||I/2).
+
+Thus, with delta(tau)=E_2^{one}(tau)-D(tau||I/2)/2,
+
+  Q_0(rho')>=q delta(P_1)+(1-q)delta(tau_1)
+                         +delta(diag(q,1-q)).
+
+This reproduces the precise conditioning step in Lemma 229.1. Conditioning
+on the other mode is related by the fermionic swap |ab> -> (-1)^(ab)|ba>,
+which interchanges the literal jumps. Zero-weight blocks are handled by
+continuity and require no arbitrary conditional density.
+
+Here delta(P_1)=d=1-(log 2)/2. The one-mode nonnegativity used in the
+supplied proof follows from Wu's one-mode theorem, as cited in §229. It can
+also be proved directly for the present tracial p=2 input using the same
+scalar comparison, so this audit does not need an unproved many-mode sign:
+
+For v in [0,1], let
+  D_bin(v)=log 2-h_2((1-v)/2),
+  H(v)=1-sqrt(1-v^2).
+They vanish at zero, and for 0<=v<1
+
+  D_bin'(v)=artanh(v), H'(v)=v/sqrt(1-v^2),
+  (artanh(v))'=1/(1-v^2)
+       <= (v/sqrt(1-v^2))'=1/(1-v^2)^(3/2).
+
+Integrate from zero twice to obtain D_bin(v)<=H(v). Continuity covers
+v=1, even though individual derivatives diverge. The coefficient 1 in
+this comparison is sharp: D_bin(v)/H(v) tends to 1 as v tends to zero.
+
+For a general complex qubit tau with eigenvalues eta_1,eta_2, write its
+positive square root in occupation coordinates with diagonal entries c,d.
+Then E_2^{one}(tau)=1-2cd, and
+  cd<=(Tr sqrt(tau))^2/4=(1+2sqrt(eta_1 eta_2))/4.
+With v=|eta_1-eta_2| this gives E_2^{one}(tau)>=H(v)/2>=D_bin(v)/2.
+Hence delta(tau)>=0 for every complex qubit. This also justifies dropping
+the occupied-block conditional term in the preceding inequality.
+
+Finally, the positive exponential-series remainder gives
+  exp(7/10)>1+7/10+(7/10)^2/2+(7/10)^3/6=12013/6000>2,
+so log 2<7/10 and d>=13/20. Applying the scalar bound with v=|1-2q| gives
+
+  Q_0>=qd+[1-2sqrt(q(1-q))]-[log 2-h_2(q)]/2
+      >=(13/20)q+H(v)/2
+      >=(13/20)q+v^2/4
+      =(q-7/40)^2+351/1600
+      >=351/1600.
+
+The step H(v)>=v^2/2 follows from H(v)=v^2/(1+sqrt(1-v^2)). The minimum
+of the final polynomial is at q=7/40 inside [0,1]. The original fixed-
+spectrum state has the same Q_0 as the attaining boundary state, so this
+bound applies to every original no-vacuum state. It is not a boundary-only
+or repeated-spectrum theorem.
+
+4. Exact thermal shifts and the loss certificate
+
+Keep the density fixed and put t=beta_j/2, z=Tr(rho J_j J_j*), and
+  T=Tr(sqrt(rho) J_j sqrt(rho) J_j*)
+   =||rho^(1/4) J_j rho^(1/4)||_HS^2>=0.
+Here 0<=z<=1 for the actual occupation projection. At p=2,
+
+  gamma_j=2/(1+exp(2t)),
+  gamma_j exp(t)=sech(t),
+  E_{2,j}(beta_j)=1+tanh(t)(2z-1)-2sech(t)T.
+
+The exact mode shift of the full joint relative entropy is
+
+  D_beta-D_0 (mode j)=log cosh(t)+2t(z-1/2).
+
+Intrinsic entropy is unchanged. Therefore that mode's exact change in Q is
+
+  [2tanh(t)-t](z-1/2)+2[1-sech(t)]T-(log cosh(t))/2.
+
+For 0<=t<=2/5, y(t)=tanh(t) satisfies 0<=y<=t and y'=1-y^2. Integration
+gives y>=t-t^3/3>=0, hence 2y-t>=t-2t^3/3>=0 on this interval. It is
+therefore valid to use z-1/2>=-1/2 and discard the nonnegative T term.
+The loss is bounded above by
+
+  B(t)=tanh(t)-t/2+(log cosh(t))/2.
+
+No independent optimization of incompatible occupation and coherence data
+is assumed: bounding each term this way is a one-sided inequality for the
+same physical state.
+
+For an algebraic bound, substitute the nonnegative lower bound
+ell=t-t^3/3 into y'=1-y^2 and integrate:
+
+  y'<=1-ell^2=1-t^2+(2/3)t^4-t^6/9,
+  y<=t-t^3/3+(2/15)t^5-t^7/63
+    <=U(t):=t-t^3/3+(2/15)t^5.
+
+Also log cosh(t)=integral_0^t y(s)ds<=integral_0^t U(s)ds. Hence B(t)<=
+
+  L(t)=t/2+t^2/4-t^3/3-t^4/24+(2/15)t^5+t^6/90.
+
+Its derivative has the valid lower bound
+
+  L'(t)>=1/2-t^2-t^3/6>=247/750>0,  0<=t<=2/5.
+
+If t_1+t_2<=2/5, monotonicity permits increasing a coordinate to equality.
+For t_1=1/5+s, t_2=1/5-s, |s|<=1/5, exact expansion gives
+
+  L(t_1)+L(t_2)=603619/2812500+(191/1875)s^2
+                                  +(59/300)s^4+s^6/45.
+
+All coefficients of positive powers of s^2 are positive. The maximum on
+this segment occurs at |s|=1/5 and is
+
+  L(2/5)+L(0)=153992/703125.
+
+Since beta_1+beta_2<=4/5 means t_1+t_2<=2/5, the complete chain is
+
+  Delta_p >= Q_beta >= Q_0-L(t_1)-L(t_2)
+           >=351/1600-153992/703125
+           =16387/45000000>0.
+
+The rational endpoint, centered expansion, derivative bound, q minimizer
+and exponential-series bound have all been replayed exactly.
+
+5. Compact criterion, scope and overlaps
+
+For every fixed spectrum and spectral row x, §227's compressed Hermitian
+matrix is F(x)I_2+M_x. Every unit Rayleigh vector is a physically attainable
+remaining eigenframe. The just-proved bound therefore gives, uniformly in
+p, temperatures under the budget, the spectrum and x,
+
+  lambda_min(FI_2+M_x)>=epsilon,
+  2F+s>=2epsilon,
+  F^2+Fs+d>=epsilon^2=268533769/2025000000000000>0.
+
+Thus the claimed consequence for §229.4 is correct, including its determinant
+interior. Its domain is the full complex orbit on the specified support.
+
+Scope qualifications and genuine overlaps:
+
+* All-real-p means every finite real p>1. The p=1 and p=infinity endpoints
+  are not claimed. The uniform constant is independent of p within this
+  domain; the proof does not rely on a compact exponent interval.
+* The support remains exactly the fixed no-vacuum three-space, with rho
+  allowed any rank on it. No parity-commutation, real-frame, repeated-root,
+  rank-two, face, or small-coherence restriction is introduced.
+* The temperature hypothesis is beta_j>=0 and beta_1+beta_2<=4/5, allowing
+  either ordering and zero-temperature-parameter endpoints. Negative beta,
+  an unrestricted sum, vacuum support, general two-mode four-dimensional
+  states and arbitrary mode count are outside this result. It does not
+  settle unrestricted Wu (3.54) or Conjecture 3.14.
+* Such four-dimensional rho are singular. The pinned conventions already
+  use the continuous PSD extension of the literal inequality: positive
+  powers and x log x extend continuously at zero, and the finite-temperature
+  reference is faithful. The bound is on that extension, with no change
+  of powers at zero. No claim of a strictly invertible no-vacuum state is
+  made.
+* The diagonal equal-temperature overlap is inherited from §225, which
+  already proves sign for all equal finite beta, even beyond this budget.
+  Repeated spectra, physical boundary rows and the sufficient face/repeated-
+  spectrum neighborhoods overlap §§229-230, which hold at all finite
+  temperature pairs. The new content is a common positive bound for whole
+  arbitrary-spectrum complex orbits throughout this bounded-sum sector.
+* The §228 fixture is itself inside the present budget:
+    beta_1+beta_2=18log(33/32)<18/32=9/16<4/5.
+  Its original deficit was already >17/20. An interior row beating all
+  boundary rows at its p=6 unequal temperatures is compatible with positive
+  deficit everywhere. The current proof transfers from a tracial p=2
+  boundary certificate; it does not reverse that obstruction.
+* The sharp scalar entropy comparison is sharp at v=0. Neither 4/5 as a
+  maximal possible temperature budget nor epsilon as the best statewise
+  gap has been proved or asserted. No independent literature-priority claim
+  follows from this audit. Wu's coefficient, original problem and one-mode
+  antecedent keep their source attribution; the owner retains source and
+  publication custody.
+
+6. Replay and completion
+
+Worker-owned files in this seat:
+  review.txt -- this complete independent derivation and verdict;
+  audit_replay.py -- separate exact symbolic and signed-matrix replay;
+  replay-output.json -- actual successful replay output and input hashes.
+
+The symbolic replay derives L from the tanh ODE bound, checks its centered
+sum and exact rational endpoint, verifies the literal cell factorization,
+and completes the square for the tracial minimum. The finite diagnostics
+use the literal four-dimensional signed jumps in 480 deterministic cases:
+four eigenframes (three complex), ranks 1/2/3 and repeated roots, exponents
+1.01,sqrt(2),2,pi,6,101, and five temperature pairs including (0,0),(.8,0),
+(.4,.4),(.61,.19),(.04,.71). They check the spectral pairing, both thermal
+identities, tracial boundary equality, comparison E_p>=E_2, original margin,
+and compression trace/determinant. The largest identity discrepancy is
+2.28e-12 (determinant); all tolerances passed. Finite sampling supports the
+algebraic identities and is not used as proof of continuum sign.
+
+No Lean, Git writes, repository changes, new seats, external messages or
+publication were performed. No worktree, download, cache or disposable tree
+was created. The retained seat files are the requested review and its replay
+evidence. Runner result.json and completion.sentinel are published atomically
+in the designated attempt directory after this review is complete.
+
+Terminal result: APPROVE; no mathematical blockers or required corrections.

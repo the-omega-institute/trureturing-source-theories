@@ -1,0 +1,40 @@
+**Theorem 232.1 (uniform sign on the hot temperature simplex).** Every density supported on $\mathcal H_{\rm nv}$, with arbitrary complex entries, satisfies
+$$
+\Delta_p(\rho;\beta_1,\beta_2)\ \ge\ \frac{16387}{45000000}
+\qquad\text{if }\beta_1,\beta_2\ge0,\quad \beta_1+\beta_2\le\frac45 .
+$$
+For every fixed spectrum and spectral row in this sector, the smaller eigenvalue and the determinant of the shifted compression in Corollary 229.4 are therefore strictly positive.
+
+Proof. Write $r=1/p$, $b=1-r$ and $X=e^\beta$ for one mode. Expand the energy in a full eigenframe of $\rho$, using $\lambda_i$ for its eigenvalues and $J_{ik}$ for the signed jump entries. The diagonal terms use $JJ^\ast+J^\ast J=I$. For each $(i,k)$, their combined scalar and the two mixed traces give exactly
+$$
+\frac{|J_{ik}|^2}{2(1+X)}
+  \frac{(u^r-v^r)(u^b-v^b)}{rb},\qquad u=X\lambda_i,\quad v=\lambda_k .
+$$
+For $u\ge v$, apply Cauchy–Schwarz to the two integrals of $t^{r-1}$ and $t^{b-1}$ over $[v,u]$. The product bounds the square of the integral of $t^{-1/2}$, which is $4(\sqrt u-\sqrt v)^2$. Interchanging the endpoints and taking the integrable zero limit gives the bound for all $u,v$. Each original mode energy therefore bounds its $p=2$ energy at the same temperature. Relative entropy is nonnegative, and the actual coefficient is at most $1/2$ by §229. Thus $\Delta_p\ge E_2-D_\beta/2$, with $D_\beta=D_{\rm rel}(\rho\Vert G_1\otimes G_2)$ for the actual pair.
+
+At $\beta_1=\beta_2=0$ and $p=2$, the minimum for each spectrum is attained at a spectral boundary as in §225. Use the attaining occupation-conditioned density in Lemma 229.1. Its conditional state in the block of empty selected occupation is the occupied projection of the other mode. Its one-mode deficit is $d=1-\log(2)/2\ge13/20$, using $\exp(7/10)>2$ from the first four terms of its series. For its empty occupation $q$, the lemma gives
+$$
+\Delta_2\ \ge\ qd+1-2\sqrt{q(1-q)}-\frac{\log2-h_2(q)}2 .
+$$
+For $v=|1-2q|$, compare the binary relative entropy $\log2-h_2(q)$ to $1-\sqrt{1-v^2}$. Both vanish at zero. Their derivatives with respect to $v$ are $\operatorname{artanh}v$ and $v/\sqrt{1-v^2}$, respectively, with the first at most the second by integrating $1/(1-v^2)\le(1-v^2)^{-3/2}$. Continuity covers $v=1$. The tracial deficit is consequently at least $(13/20)q+(q-1/2)^2$, whose minimum on $[0,1]$ is $351/1600$.
+
+To control the thermal change at $p=2$, write $t=\beta/2$, $z=\operatorname{Tr}(\rho JJ^\ast)$ and $T=\operatorname{Tr}(\rho^{1/2}J\rho^{1/2}J^\ast)\ge0$ in one mode. Its energy is
+$$
+1+\tanh(t)(2z-1)-2\operatorname{sech}(t)T .
+$$
+The mode change of $D_\beta$ from its tracial value is $\log\cosh(t)+2t(z-1/2)$. Hence the change in $E_2-D_\beta/2$ from this mode is
+$$
+(2\tanh t-t)(z-1/2)+2(1-\operatorname{sech}t)T-\tfrac12\log\cosh t .
+$$
+On $[0,2/5]$, the differential identity for $\tanh$ gives $t-t^3/3\le\tanh t\le t$. Inserting the lower bound into $1-\tanh^2t$ gives $\tanh t\le t-t^3/3+2t^5/15$ after integration. This also gives an upper bound on $\log\cosh t$ by integrating once more. Since $2\tanh t-t\ge0$, the displayed change is at least $-L(t)$, where
+$$
+L(t)=\frac t2+\frac{t^2}4-\frac{t^3}3-\frac{t^4}{24}+\frac{2t^5}{15}+\frac{t^6}{90}.
+$$
+Here $L'(t)\ge1/2-t^2-t^3/6>0$. For $t_1+t_2\le2/5$, increase one argument to reach equality. Writing the arguments as $1/5+s,1/5-s$ gives
+$$
+L(t_1)+L(t_2)\le L(2/5)=\frac{153992}{703125},
+\qquad
+L(1/5+s)+L(1/5-s)=\frac{603619}{2812500}+\frac{191s^2}{1875}+\frac{59s^4}{300}+\frac{s^6}{45}.
+$$
+The positive margin is $351/1600-153992/703125=16387/45000000$. The attained fixed-row minimum in Theorem 227.1 transfers it to both compressed eigenvalues and hence to their product. $\square$
+

@@ -1,0 +1,325 @@
+TERMINAL VERDICT: APPROVE
+
+Independent Codex mathematical review, 2026-12-05. No blocking mathematical
+defect found in the stated no-vacuum transfer, with the fixed-support and copy
+conventions made explicit below. This is an analytic and exact symbolic audit,
+not a Lean/kernel verification or an exhaustive literature-priority review.
+One reviewer; no delegated reviewer, Pro consultation, build, worktree,
+external registration, publication, or modification of a shared checkout.
+Theory and publication custody remain with the owner.
+
+Reviewed target: ../marginal-readout.txt
+SHA256: e15a925d9033d46f7ebc54b94001367069b8bf22b72476ecc6676be408caa7ac
+Normalization source: trureturing-source-theories commit
+35bb2b06a3847e1a424a004c90520fb8bb20ddb7, read with git show, file
+docs/develop/theory/ContextualSpacetimeQuantum/
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md, sections 227-231.
+Pinned source blob: f52d1708778b0a14768ef717e350d3dd1335869d.
+The pinned checkout was already at the requested commit; no pull or checkout.
+
+1. The actual signed formula and the ambient space
+
+Write R for the 3x3 matrix on the FIXED space (u1,u2,g)=(01,10,11), and write
+rho=0 direct-sum R for its 4x4 embedding in order (00,01,10,11). In everything
+below det means det(R), including all three fixed-space eigenvalues even when
+some vanish. It is neither the full 4x4 determinant (always zero here) nor the
+pseudodeterminant on the varying range. The cubic and the degree-two power
+interpolation in target lines 3 and 9-12 are statements about R.
+
+The full jumps are J1=E02+E13=e tensor I and J2=E01-E23=Z tensor e.
+Let P project onto the fixed no-vacuum space. Their compressions are
+K1=|u1><g| and K2=-|u2><g|. For r=1/p, b=1-r,
+ Tr(rho^b Jj rho^r Jj*)=(R^r)gg (R^b)uj,uj,
+ Tr(rho^r Jj rho^b Jj*)=(R^b)gg (R^r)uj,uj.
+The vacuum terms vanish between the two supported powers, and the second
+jump's minus sign cancels with its adjoint. These are exact full signed trace
+identities, not a substitution of unsigned independent qubit generators.
+The actual z_j=Tr(rho Jj Jj*) equal R_uj,uj.
+
+From section 227, with beta_j >= 0 finite and p>1,
+ gamma_j=pp'/[2(1+exp(beta_j))], t_j=exp(beta_j/p),
+ A_j=gamma_j t_j^(p-1), B_j=gamma_j t_j,
+ alpha=A_p(max beta_j), H_j=gamma_j(exp(beta_j)-1)-alpha beta_j.
+Consequently the exact deficit is
+ Delta=gamma_1+gamma_2-alpha SUM_j log(1+exp(-beta_j))
+       +alpha S(R)+H_1 d1+H_2 d2
+       -SUM_j [A_j (R^r)gg (R^b)uj,uj
+                +B_j (R^b)gg (R^r)uj,uj].
+This uses the intrinsic joint entropy, not a sum of marginal entropies.
+The source explicitly permits all complex coherences and ranks on this space.
+The audit inherits its nonnegative temperature domain; the target's phrase
+"finite beta pair" should retain that domain when made standalone.
+
+Compression is legitimate for the mixed traces, but not for replacing every
+full CAR product. For example K_j* K_j is |g><g|, whereas P J_j* J_j P also
+contains a one-particle projection. The full energy formula above preserves
+the correct diagonal terms. Also the exchange observable later in the target
+is P(J1*J2+J2*J1)P. Multiplying the compressed jumps instead gives zero.
+The replay checks both distinctions exactly.
+
+2. Forward sufficiency, including phases, zero eigenvalues and repetitions
+
+Parameterize
+ R=[[d1,h,a],[conj(h),d2,b],[conj(a),conj(b),d3]], d3=1-d1-d2.
+The two ordinary qubit partial traces are exactly
+ M1=[[d1,a],[conj(a),1-d1]],
+ M2=[[d2,b],[conj(b),1-d2]].
+Thus they supply all three diagonal entries and both a,b, including their
+complex phases, but neither sees h.
+
+If m2=Tr R^2, then
+ |h|^2=(m2-d1^2-d2^2-d3^2)/2-|a|^2-|b|^2,
+ (R^2)11=d1^2+|h|^2+|a|^2,
+ (R^2)22=d2^2+|h|^2+|b|^2,
+ (R^2)33=d3^2+|a|^2+|b|^2.
+These identities are valid for arbitrary complex h,a,b. For 0<v<1 and the
+distinct eigenvalues theta_1,...,theta_k of R, k<=3, set
+ q_v(x)=SUM_l theta_l^v PROD_{m!=l}(x-theta_m)/(theta_l-theta_m).
+Then R^v=q_v(R), and its diagonal entries depend only on I3, diag R and
+diag R^2. No differentiation at a repeated eigenvalue is needed: interpolate
+only at distinct values. Zero is included with 0^v=0. This proves the target's
+spectrum-plus-two-full-marginal sufficiency in every rank and multiplicity.
+If R has three positive eigenvalues, q_v need not vanish at zero: applying
+it to the full 4x4 matrix as though it were rho^v would be erroneous. Apply
+it on the fixed 3x3 space and then embed by zero.
+
+Since Tr R=1, its characteristic polynomial is
+ x^3-x^2+[(1-m2)/2]x-det R.
+Thus m2 and det R determine the spectral multiset and S(R). With both full
+marginals they recover every term of the displayed signed deficit.
+
+An alternative direct proof is the target's diagonal resolvent identity.
+For {i,j,k}={1,2,3} and s>0,
+ [(sI3+R)^(-1)]kk = [(s+d_i)(s+d_j)-|R_ij|^2]
+                    /[s^3+s^2+((1-m2)/2)s+det R].
+The denominator is positive for PSD R and s>0. The numerator is known from
+the marginals and m2, even for k=g, where it involves the recovered |h|^2.
+Using
+ R^v=(sin(pi v)/pi) INTEGRAL_0^infty s^(v-1) R(sI3+R)^(-1) ds
+and R(sI3+R)^(-1)=I3-s(sI3+R)^(-1) recovers every power diagonal. The scalar
+integral converges at both endpoints for 0<v<1, including eigenvalue zero.
+This proves forward sufficiency without reconstructing the missing phase.
+That phase can affect the determinant through 2 Re(h b conj(a)), which is
+precisely why purity alone cannot generally replace both spectral readouts.
+
+3. Every strict separation and its sign
+
+All matrices in this section are PSD with trace one, checked by exact spectra
+in replay.py. At p=2, beta=(0,0), alpha=1/2, gamma_j=1, A_j=B_j=1, so
+ E=2-2(R^(1/2))gg[(R^(1/2))11+(R^(1/2))22].
+For pairs with the same diagonals, the Gibbs occupation and normalizer terms
+cancel, and Delta(R)-Delta(T)=E(R)-E(T)+(S(R)-S(T))/2.
+
+(a) Occupations plus the entire spectrum, target line 5.
+Let A have diagonals 1/3 and only a=1/3, and B have only b=1/3. Both spectra
+are (0,1/3,2/3) and both occupations are 1/3. The paired square-root diagonals
+are sqrt(6)/6 and the singleton is sqrt(3)/3. The paired and cross directed
+products are 1/6 and sqrt(2)/6, respectively. At beta=(0,log 4),
+ U1=2, U2=8/5, alpha=2/(3 log 4)=1/(3 log 2),
+ Delta(A)-Delta(B)=(U1-U2)(sqrt(2)-1)/6=(sqrt(2)-1)/15>0.
+The entropy and all diagonal terms agree, so alpha cancels, rather than
+being silently changed. The replay evaluates the source's alpha exactly.
+
+(b) Both complete marginals but no spectral readout, target line 7.
+Let D=I3/3 and H=D+(|u1><u2|+|u2><u1|)/3. Both have the same two diagonal
+marginals; H has spectrum (0,1/3,2/3). Directly,
+ E(H)-E(D)=(4-2 sqrt(2))/3,
+ S(H)-S(D)=-(2/3)log 2,
+ Delta(H)-Delta(D)=(4-2 sqrt(2)-log 2)/3>0.
+Indeed sqrt(2)<3/2 because 2<9/4 and log 2<1 because exp(1)>2.
+
+(c) Both marginals and purity, but missing determinant, target line 14.
+Let R+ have every diagonal 1/3 and every off-diagonal +1/6. Let R- differ
+only by h=-1/6. Both have the same M1,M2 and m2=1/2. Their exact spectra are
+ (2/3,1/6,1/6) and (0,1/2,1/2), respectively.
+Their fixed-space determinants are 1/54 and 0. R+ has square-root diagonal
+2 sqrt(6)/9; R- has square-root diagonal sqrt(2)/3. Therefore
+ E(R-)-E(R+)=10/9-22/27=8/27,
+ S(R-)-S(R+)=(4/3)log 2-log 3,
+ Delta(R-)-Delta(R+)=8/27+(2/3)log 2-(1/2)log 3 > 17/270 > 0.
+For the exact lower bound, log 3<2 log 2 and log 2<7/10 give
+ gap>8/27-(1/3)log 2>8/27-7/30=17/270.
+The latter logarithmic bound follows from
+ exp(7/10)>1+7/10+(7/10)^2/2+(7/10)^3/6=12013/6000>2.
+Also S(R-)<S(R+) follows from 27>16; the negative entropy contribution has
+therefore been included with the correct sign.
+
+(d) Both marginals and determinant, but missing purity, target line 16.
+Let Q0=diag(1/2,1/2,0) and Q1 have the same diagonal with h=1/4. Their
+spectra are (1/2,1/2,0) and (3/4,1/4,0); m2 is 1/2 and 5/8. Both have
+det R=0 and the same two marginals. Their g power diagonals vanish, so every
+directed mixed trace is zero and E(Q0)=E(Q1)=2. Precisely,
+ Delta(Q1)-Delta(Q0)=(4 log 2-3 log 3)/8=-log(27/16)/8<0.
+Equivalently the reverse gap is log(27/16)/8>0, certified by 27>16.
+This supplies the target's unspecified nonzero entropy difference exactly.
+
+(e) If "each missing coordinate" includes either complete marginal itself,
+there are also strict witnesses retaining the other marginal AND the full
+spectrum, hence retaining purity and determinant. Use A versus H above to
+remove M1: their M2, both occupations and spectrum agree. Use B versus H
+to remove M2. At beta=(0,0), both gaps are (sqrt(2)-1)/3>0. Thus the result
+does not merely show that removing both marginal coherence records can fail.
+None of these examples asserts necessity at every fixed spectrum, parameter
+or state; the necessity is failure of a universal reduced-data rule.
+
+4. Ordinary partial traces versus single-mode CAR restrictions
+
+For a state on one CAR mode, use the abstract occupation basis in which e is
+the lowering matrix. The restriction to the algebra generated by J1 has
+density sigma1=M1. The restriction to the algebra generated by J2 has
+density sigma2=Z M2 Z=[[d2,-b],[-conj(b),1-d2]], since
+ Tr(rho J1)=conj(a), Tr(rho J2)=-conj(b).
+Thus the second ordinary partial trace and the second local CAR restriction
+are not literally the same matrix. On this fixed no-vacuum family they are
+related by a known sign conjugation, so the full information content is the
+same and all matching-marginal pairs also match both CAR restrictions.
+For a general state with vacuum coherences the unsigned sum and signed
+difference need not be related this way. The two CAR mode algebras also have
+anticommuting odd elements, so they must not be identified with two commuting
+local tensor algebras when specifying an experiment.
+
+The source expressly allows parity-odd coherences a,b. The equal-purity pair
+and the occupations/spectrum witness use that allowance. If an application
+imposes parity superselection, arbitrary preparations and phase measurements
+in this audit require an appropriate reference or a different state model.
+The strict need for full marginal coherence data is not established inside
+the smaller parity-even-only family; in that family a=b=0. The exchange
+observable O used below is itself even. This audit concerns the source's
+unrestricted density-matrix model, without an added superselection rule.
+
+5. The testing experiment, adaptivity and attained Helstrom bound
+
+For the equal-purity pair, R+-R-=O/3, with
+ O=|u1><u2|+|u2><u1|=P(J1*J2+J2*J1)P.
+Its eigenvectors v+=(u1+u2)/sqrt(2), v-=(u1-u2)/sqrt(2) have eigenvalues
++1,-1, and g spans the remaining kernel. Thus ||R+-R-||_1=2/3 and the
+equal-prior optimum on ONE full two-mode preparation is
+ P_error=1/2-||R+-R-||_1/4=1/3.
+The projective measurement on v+,v-,g attains it, guessing + on v+, - on
+v-, and assigning g arbitrarily. In fact the v+ probabilities under +,- are
+1/2,1/6 and the v- probabilities are 1/6,1/2; both g probabilities are 1/3.
+An assignment fraction on the kernel also gives an optimal binary effect.
+
+The indistinguishability experiment must mean independent identically
+prepared copies under a fixed unknown label, with classical selection of
+mode j from the preceding transcript, and irreversible disposal of the
+other mode of that fresh copy. No outcome from the discarded mode is kept.
+It may use arbitrary label-independent randomness and arbitrary instruments
+on the retained density, and can receive the common purity as a classical
+record. It does not receive an unmeasured second mode from the same copy.
+
+Proof: the empty transcript has the same law. Given any prefix with equal
+probability under both labels, the mode-selection distribution is the same.
+For either selected mode, the next retained state is identical under both
+labels. Every allowed next instrument consequently has identical transition
+probabilities. Induction proves equality of every finite transcript law,
+including adaptive stopping and postprocessing. Hence the equal-prior risk
+is 1/2. This also permits storing retained systems and measuring them together:
+the conditional retained quantum states stay identical by the same argument.
+
+This does NOT cover measuring both modes locally on the same copy, choosing
+the retained mode after an outcome on the other mode, a coherent selector
+accessing both modes, or full-copy preprocessing. For example measuring
+X tensor X on the same copy already sees expectation 2h=+1/3 or -1/3 and
+achieves error 1/3. The gap is about losing one subsystem per preparation,
+not an impossibility theorem for LOCC or for all separable measurements.
+
+There is a further exact access boundary. A projective full-copy swap
+measurement on two copies, followed on the SAME surviving pair by the local
+effect A=(I+X_mode1)/2 on the first copy, has joint probability
+ P(swap=+, A=+)=[Tr(A R)+Tr(A R^2)]/2.
+For R+ and R- these are 19/36 and 1/2. Thus equal marginal laws and equal
+standalone swap laws do not imply equal laws of this stronger combined
+instrument. The target only gives common purity as a classical side record
+to its marginal experiment, and compares separate readout laws. Its claims
+are correct on that reading; do not enlarge them to this stronger access.
+
+6. Swap and three-cycle readout, and the actual resource assumption
+
+On independently prepared full copies of R, let S exchange two complete
+copy factors. Tr(S R tensor R)=Tr R^2=m2. Its outcome probabilities are
+(1+m2)/2 and (1-m2)/2. Let C be the ordinary tensor-factor three-cycle on
+three complete copies. Tr(C R tensor R tensor R)=m3=Tr R^3 is real, so the
+Hermitian observable T=(C+C*)/2 has expectation m3. Since C^3=I,
+2T^2-T-I=0, and T has eigenvalues 1,-1/2 with spectral projection
+P_1=(I+2T)/3. Hence P(T=1)=(1+2m3)/3.
+
+Newton's identity gives det R=(1-3m2+2m3)/6. This stays true if the moments
+are computed in the full 4x4 embedding: its added zero eigenvalue changes
+no positive moment, but this expression is still the fixed 3x3 determinant.
+
+For R+,R-, respectively,
+ m2=1/2,1/2;  P(S=+)=3/4,3/4;
+ m3=11/36,1/4; P(T=1)=29/54,1/2.
+The three-cycle outcome laws have total variation 1/27; their equal-prior
+binary testing error is 13/27 if only this measurement is used. The target
+claims separation here, not that this three-copy test is globally optimal.
+The earlier attained error 1/3 concerns an unrestricted joint two-mode
+measurement on one full copy, a different measurement resource.
+
+These observations assume fresh iid preparations and access to full copies
+for the swap/three-cycle measurements, rather than copies of only one
+retained marginal. They are ordinary tensor-copy permutation observables;
+identifying them with an uncorrected fermionic mode-exchange operation would
+require checking its parity signs. No particular hardware implementation is
+proved. Exact marginal density matrices and readout laws, or their exact
+expectations, determine the exact deficit. Finitely many random outcomes
+generally provide only estimates. The target explicitly says recovery from
+the laws, so it does not claim exact finite-shot reconstruction. Separate
+preparation batches can supply both marginal tomographies, the swap law and
+the three-cycle law without cloning an unknown state.
+
+7. Comparison with the existing main-repository result
+
+Read-only comparison pin: main repository HEAD
+4b7f0ed11937d590df719f20ba3ee8f054f3d69c, module
+D5/S3/Quantum/Measurement/WuGibbs/WuGibbsThreeCopyDiscrimination.lean.
+Blob: f8a1f03bfac434f1a85ffa645559a91d4a9867bf.
+SHA256: aa3f25bc8fe0dc8aa9d8036644a4e6f419dcde6d7cad85b38a83a5d92c677d62.
+
+That module defines Q(x,z)=(I+zZ+xX)/2 and compares Q(x,z) tensor-power 3
+with Q(-x,z) tensor-power 3. For x>0, x^2+z^2<1, its theorem
+threeCopy_helstrom supplies an explicit unique optimal binary effect and
+trace norm 2*x*[sqrt(1+z^2+z^4)+(1-x^2-z^2)/2]. For z>0 its theorem
+threeCopy_ppt_lt shows every binary PPT effect across the first-copy-qubit
+cut has strictly smaller payoff. I read the definitions and theorem
+signatures; I did not build or freshly kernel-check this module.
+
+The present target has different hypotheses, information loss and outputs:
+two modes per preparation, a fixed no-vacuum qutrit with equal full one-mode
+marginals and purity, different spectra/determinants, exact recovery of the
+original nonlinear signed Wu deficit, a one-full-copy Helstrom error with
+a nontrivial kernel, and a permutation moment readout of the missing cubic
+coordinate. Its restricted observer discards one mode inside each copy;
+the existing module restricts PPT effects across a cut between three active
+qubit copies. Moreover Q(x,z) and Q(-x,z) are isospectral, so swap and cycle
+spectral readouts cannot distinguish that existing pair, unlike the present
+matched-purity qutrit pair. The existing result does not supply this transfer
+or these separations, and this audit makes no claim of global literature
+novelty or of formalization of the new target.
+
+8. Exact replay, disposition and cleanup
+
+Command: python3.12 replay.py
+Environment: Python 3.12.13, SymPy 1.14.0. Exit code 0, status PASS.
+The script has 714 exact assertions (including repeated helper assertions):
+full signed CAR identities, directed traces in both orders for symbolic
+matrices, arbitrary complex marginal/purity/adjugate/Newton identities,
+all eight fixture spectra and square roots, all signed energy/entropy gaps,
+source alpha at log 4, exact strict-sign certificates, attained Helstrom
+effect, explicit 9x9 swap and 27x27 cycle matrices and laws, and the stronger
+same-copy swap instrument countercheck. The continuum sufficiency and
+adaptive induction are analytic arguments above, not consequences of a
+finite fixture enumeration.
+
+No blocking revision requested. When transferring to a standalone theorem,
+state det(R) on the fixed no-vacuum space, beta_j>=0, ordinary qubit versus
+CAR marginal convention, iid full-copy preparation access, and the precise
+one-marginal-discard experiment. These are essential interpretation limits,
+not evidence that the displayed claims fail in their inherited setting.
+
+Only this directory's review.txt and replay.py and the explicitly requested
+worker-owned attempt artifacts were written. No shared source, build cache,
+or other owner's artifact was changed. No worktree, downloaded dependency,
+temporary source tree, or build product was created; none requires cleanup.
+The review and replay are retained as requested audit evidence.
