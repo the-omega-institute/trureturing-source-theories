@@ -1,0 +1,54 @@
+**Theorem 158.1 (entropy cost of the true displacement).** Put $h(x)=-x\log x$, $h(0)=0$. If $\lambda_4>0$, then
+
+$$
+0\le S(P)-S(\rho)\le z\log(\lambda_1/\lambda_4).
+\tag{158.1}
+$$
+
+At all ranks and $z>0$ one has the floor-free bound
+
+$$
+S(P)-S(\rho)\le z\,[1+\log(2\lambda_1/z)],
+\tag{158.2}
+$$
+
+with value zero at $z=0$ by continuity. If
+
+$$
+0\le z\le\min(\lambda_3-\lambda_4,\lambda_1-\lambda_2),\qquad
+L+z\le1/2,\qquad z\le\lambda_1-\lambda_4,
+\tag{158.3}
+$$
+
+the exact maximum of $S(P)-S(\rho)$ over joint states with this spectrum and actual least cold mass $L+z$ is
+
+$$
+\Psi_\lambda(z)=h(\lambda_4+z)+h(\lambda_1-z)-h(\lambda_4)-h(\lambda_1).
+\tag{158.4}
+$$
+
+In particular the slope in (158.1) is sharp at every strictly ordered faithful spectrum.
+
+Proof. Let $l_1\ge l_2$ and $u_1\ge u_2$ be the eigenvalues of the low and high compressions, respectively. Cauchy interlacing gives
+
+$$
+l_1\ge\lambda_3,\quad l_2\ge\lambda_4,\quad
+u_1\le\lambda_1,\quad u_2\le\lambda_2,\qquad
+\sum_i(l_i-\lambda_{i+2})=\sum_i(\lambda_i-u_i)=z,
+\tag{158.5}
+$$
+
+These are bounds for the two separately labeled blocks even if their eigenvalues interleave. Upper tangents to $h$ at the joint eigenvalues give
+
+$$
+\sum_i[h(l_i)-h(\lambda_{i+2})]\le(-1-\log\lambda_4)z,
+\qquad
+\sum_i[h(u_i)-h(\lambda_i)]\le(1+\log\lambda_1)z.
+$$
+
+Adding proves (158.1). For (158.2), write $l_i=\lambda_{i+2}+e_i$, $e_i\ge0$, $e_1+e_2=z$. The elementary subadditivity $h(x+y)\le h(x)+h(y)$ bounds the low increment by $h(e_1)+h(e_2)\le z\log(2/z)$. The high tangent estimate is unchanged, yielding the displayed $+1$ as well as the logarithm. If a high eigenvalue is zero its decrement is zero; positive high masses obey the same tangent bound. Thus the proof includes singularity.
+
+Before the low entries meet, decreasing $h'$ makes it optimal to spend all low increment on $\lambda_4$. Before the high entries meet, the same derivative comparison makes it optimal to remove all high decrement from $\lambda_1$. More explicitly, for low increment $e$ on $\lambda_3$ the derivative of $h(\lambda_3+e)+h(\lambda_4+z-e)$ is nonpositive under (158.3), so its maximum is at $e=0$. For high decrement $v$ from $\lambda_2$, the derivative of $h(\lambda_1-z+v)+h(\lambda_2-v)$ is nonpositive, so its maximum is at $v=0$. This gives (158.4) as an upper bound using only (158.5).
+
+It is physically attained by the top-bottom rotation in (157.2) with $u=z/(\lambda_1-\lambda_4)$. Its marginal is diagonal with masses $L+z,1-L-z$, while pinching gives exactly $\lambda_3,\lambda_4+z$ in the low block and $\lambda_1-z,\lambda_2$ in the high block. Continuity handles zero masses, and the zero-spread case has $z=0$. Differentiating (158.4) at zero when faithful gives $\log(\lambda_1/\lambda_4)$. After either pair meets, a concave allocation with the block sums and the interlacing constraints remains an upper bound, but (158.4) is asserted only before that water filling. $\square$
+

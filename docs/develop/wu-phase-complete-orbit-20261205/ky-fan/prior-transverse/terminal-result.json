@@ -1,0 +1,102 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "result_type": "exact physical exclusion strip plus strict replayable obstruction",
+    "original_goal": "Continue the external Wu v1 original cubic problem with physical complex states, genuine signed jumps, checked exact arguments, and preserve the full goal.",
+    "full_goal_status": "open; no claim of the unrestricted Wu inequality or complete faithful root box",
+    "model": {
+      "source": "arXiv:2610.33686v1 (3.54)-(3.55)",
+      "root_odds": [
+        2,
+        16
+      ],
+      "jumps": [
+        "e tensor I",
+        "Z tensor e"
+      ],
+      "alpha": "255/(1456 log 2)",
+      "states": "arbitrary complex faithful physical two-mode densities",
+      "marginals": "actual sigma=Tr_w rho; s=lambda_min(sigma), q=sigma_00; z=s-(lambda_3+lambda_4)"
+    },
+    "theory_sha": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+    "proved_exclusions": [
+      {
+        "scope": "remaining faithful root box; more generally lambda_4>1/7000000",
+        "s_interval": [
+          "1/5000",
+          "3/2000"
+        ],
+        "q_lower": "1/100",
+        "z_interval": [
+          "0",
+          "1/1000000"
+        ],
+        "strict_delta_lower": "69/20000000",
+        "complex_frames": "all; no actual warm occupation or phase restriction"
+      },
+      {
+        "scope": "same spectral floor",
+        "s_interval": [
+          "1/4200",
+          "1/4000"
+        ],
+        "q_lower": "1/100",
+        "z_interval": [
+          "0",
+          "1/400000"
+        ],
+        "strict_delta_lower": "19/8000000"
+      }
+    ],
+    "key_bound": "K<=log(lambda_1/lambda_4) z; Delta>=delta_16(sigma)+theta E_w-alpha log(lambda_1/lambda_4) z, retaining further nonnegative signed remainders in the proof",
+    "spectral_gap_control": "g=lambda_2-lambda_3>207/2000, ||P-Q||_HS^2<=2z/g; actual cold off-block squared norm <=(lambda_1-lambda_4)z",
+    "obstruction": {
+      "proposed_inequality_rejected": "Delta(rho)>=Delta(Pi_sigma rho)-C z with finite uniform C",
+      "physical_family": "rho(t)=(I tensor O)(diag(8,4096,1,32768)+t H0)(I tensor O*)/36873, O=[[323,-36],[36,323]]/325, H0_01=H0_10=1, H0_23=H0_32=-1",
+      "actual_marginal": "fixed O d16 O*",
+      "derivative_at_zero": "-1438894706688/49999467202734765625",
+      "z_upper": "585/78399897016 t^2",
+      "explicit_t": "2^-48",
+      "strict_deficit_drop": "<-2^-75",
+      "interpretation": "strictly positive physical states in the proved strip; obstruction is to the pinching comparison, not to Wu"
+    },
+    "thermal_calibration": {
+      "signed_original_odds_quadratic": "all six real marginal-preserving cold transverse directions checked; Hessian >=||V||_HS^2",
+      "mixed_derivative_bound": "|D^3 Delta(R)[A,B,C]|<=2^96 product ||direction||op for lambda_min(R)>=2^-23",
+      "gibbs_equality": "Delta(D)=0, preserved"
+    },
+    "verification": {
+      "command": "python3 replay.py",
+      "status": "PASS",
+      "arithmetic": "exact Fraction and SymPy Rational; no floating point acceptance",
+      "complex_warm_coherent_fixture_delta": "9343335149123209275584/414713067606456044553765625",
+      "official_acceptance": "none; no Lean or independent audit was run"
+    },
+    "remaining_scope": "general z outside the two strips, q<1/100 in the remaining occupation window, other marginal spectra, entire isospectral Gibbs orbit and full original quantifiers remain open",
+    "overlap": "z=0, root exterior, rank<=3 and qualitative/local Gibbs neighborhoods already have inherited results; these strips overlap those and add explicit positive-width physical coverage",
+    "execution": {
+      "repository_tracked_edits": false,
+      "lean": false,
+      "github_writes": false,
+      "spawned_agents": false,
+      "worktrees_created": false,
+      "temporary_cleanup": "exploratory obstruction-check.py removed; persistent proof, replay and pinned source evidence retained",
+      "constraint_incident": "one untracked Theory-root snapshot file was accidentally written by redirection, immediately moved into the allowed research directory, and its absence there was checked; no tracked content changed"
+    },
+    "artifacts": {
+      "proof.txt": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-transverse-20261205/proof.txt",
+        "sha256": "287fdd36ef4797b77bbdb9abbe831f89b584701781a9a4585e20e3125bea57f3"
+      },
+      "replay.py": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-transverse-20261205/replay.py",
+        "sha256": "ee5c0357d3a1afb8c66764e9ff27a8f01963b04431ac6ba24cfaee481a2f9dcb"
+      },
+      "replay-output.txt": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-transverse-20261205/replay-output.txt",
+        "sha256": "d91e8ffdd2cfbb456c892e79cb114e4e00ae49437469ae5ac2bd795ee798402d"
+      }
+    }
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-transverse-20261205/proof.txt"
+}

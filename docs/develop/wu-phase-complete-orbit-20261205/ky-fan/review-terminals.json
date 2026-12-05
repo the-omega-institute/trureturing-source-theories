@@ -1,0 +1,29 @@
+[
+  {
+    "label": "independent face derivation",
+    "flight_id": "wu-ky-fan-face-review-01a1da1d-20261205",
+    "status": "COMPLETE",
+    "carrier_exit": 0,
+    "verdict": "propose",
+    "finished_at": "2026-12-05T06:17:40Z",
+    "result_sha256": "87329601a7193af069c82d685c8bc6aae95486c9c8c05dd7779e0444e27c72f2"
+  },
+  {
+    "label": "independent prior transverse approach",
+    "flight_id": "wu-ky-fan-transverse-01a1da1d-20261205",
+    "status": "COMPLETE",
+    "carrier_exit": 0,
+    "verdict": "propose",
+    "finished_at": "2026-12-05T06:17:13Z",
+    "result_sha256": "7b42fc973f45bafcf4a4bb36899dd17751d390ac3c0c96623e66bcf4d46ef626"
+  },
+  {
+    "label": "focused exact strip audit",
+    "flight_id": "wu-ky-fan-exact-strip-audit-01a1da1d-20261205",
+    "status": "COMPLETE",
+    "carrier_exit": 0,
+    "verdict": "approve",
+    "finished_at": "2026-12-05T06:26:08Z",
+    "result_sha256": "2df102df5a877c7f325d76cbef361b100b324a5e76d017b0a5e136a6cd3c324c"
+  }
+]

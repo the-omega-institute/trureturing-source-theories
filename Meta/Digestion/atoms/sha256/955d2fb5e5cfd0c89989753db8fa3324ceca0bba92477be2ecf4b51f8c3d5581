@@ -1,0 +1,29 @@
+**Theorem 157.1 (spectrum-dependent sharp coefficient).** With $d=\lambda_1-\lambda_4$,
+
+$$
+\|\rho-P\|_{\rm HS}^2\le2d(s-L).
+\tag{157.1}
+$$
+
+For each strictly ordered spectrum, the coefficient $2d$ is attained asymptotically as $s-L\downarrow0$ by actual physical states with any prescribed cold eigenbasis.
+
+Proof. In the joint eigenbasis,
+
+$$
+\|[\rho,Q]\|_{\rm HS}^2
+=\sum_{i\ne j}(\lambda_i-\lambda_j)^2|Q_{ij}|^2,
+\qquad \sum_{j\ne i}|Q_{ij}|^2=b_i(1-b_i).
+$$
+
+Since $|\lambda_i-\lambda_j|\le d$ and $|\lambda_i-\lambda_j|\le|\lambda_i-\xi|+|\lambda_j-\xi|$, the first sum is at most $2d\sum_i|\lambda_i-\xi|b_i(1-b_i)$. Above $\xi$ use $b_i(1-b_i)\le b_i$ and below it use $b_i(1-b_i)\le1-b_i$. Equation (156.1) gives (157.1), because relative to $Q$ the commutator and $\rho-P$ have the same two off-diagonal blocks up to sign and hence the same Hilbert–Schmidt norm.
+
+For sharpness, start with bottom masses $\lambda_3,\lambda_4$ in the low cold block and top masses $\lambda_1,\lambda_2$ in the other. Put the $\lambda_1$ and $\lambda_4$ lines at opposite warm labels. Rotate just those lines with squared sine $u$. The off-diagonal coupling vanishes under the warm partial trace, and so, for $L+du\le1/2$, the actual least cold mass is $s=L+du$. Directly,
+
+$$
+z=du,\qquad \|\rho-P\|_{\rm HS}^2=2d^2u(1-u),
+\qquad \frac{\|\rho-P\|_{\rm HS}^2}{z}=2d(1-u).
+\tag{157.2}
+$$
+
+The construction is in the coordinates $|w\rangle\otimes f_i$ and therefore works in any chosen cold eigenbasis. The equal-spectrum case has $d=z=0$ and is immediate. $\square$
+

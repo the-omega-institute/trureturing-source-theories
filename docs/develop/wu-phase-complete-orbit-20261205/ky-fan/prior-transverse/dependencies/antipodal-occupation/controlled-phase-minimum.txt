@@ -1,0 +1,93 @@
+Exact physical controlled-phase minimum in the remaining two-mode orbit
+
+Fix a complex two-mode density rho of arbitrary rank with finite Gibbs
+inverse temperatures, and any real p>1. Keep occupation order (00,01,10,11)
+and the literal jumps J_w=E_{00,10}+E_{01,11}, J_c=E_{00,01}-E_{10,11}.
+For diagonal unitary U_phi define rho_phi=U_phi rho U_phi^*. This preserves
+the joint spectrum, both physical occupations, relative entropy to D and
+the homogeneous mass (when conveyed to the source observable by the
+inverse Gibbs sandwich). Physical marginal coherences may vary.
+
+Set
+  theta=1/p, X=rho^theta, Y=rho^(1-theta),
+  chi=phi_00+phi_11-phi_01-phi_10, z=exp(-i chi),
+  gamma_j=pp'/[2(1+t_j^p)], t_j=exp(beta_j/p),
+and define
+  B_w=gamma_w[t_w^(p-1) Y_(01,00) X_(10,11)
+                  + t_w X_(01,00) Y_(10,11)],
+  B_c=gamma_c[t_c^(p-1) Y_(10,00) X_(01,11)
+                  + t_c X_(10,00) Y_(01,11)].
+Then the exact signed deficit is
+  Delta(rho_phi)=D_av-2 Re[z (B_w-B_c)],                 (1)
+where D_av is its phase mean. The unrestricted physical minimum on this
+diagonal-unitary class is D_av-2|B_w-B_c|, attained at z=conj(B_w-B_c)/
+|B_w-B_c| when the difference is nonzero. When it vanishes all phases
+give the same deficit. In particular an actual minimizing orientation
+can be selected without changing any spectrum, q, w, or entropy test.
+
+For the proof expand Tr(Y J X J^*) for the two nonzero transitions
+(a_1,b_1),(a_2,b_2) of either jump, with signs s_1,s_2. Its two mixed
+off-diagonal contributions combine to
+  2 Re[ s_1 conj(s_2) Y_(a_2,a_1) X_(b_1,b_2) ].
+After diagonal conjugation the same term picks up the phase
+exp(i(phi_a2-phi_a1+phi_b1-phi_b2)). For both physical jumps this is z.
+For the warm jump s_1 conj(s_2)=1 and for the cold jump it is -1.
+The remaining terms use only physical diagonal entries of X and Y and
+do not change. The other directed nonlinear term exchanges X and Y.
+The linear energy terms, intrinsic entropy and reference field are
+phase invariant. Subtracting the exact directed terms gives (1).
+Every z is realized by a phase at vertex 11 alone. The scalar obtained
+is the original deficit at each phase, not a relaxation of the
+simultaneous signed jumps.
+
+To retain the actual cold marginal, let q be its fixed empty occupation
+and put A=rho_(00,01), B=rho_(10,11). Its off-diagonal magnitude has
+square |A|^2+|B|^2+2 Re(z conj(A) B), because a common local cold phase
+factors out. Thus the least cold marginal eigenvalue s satisfies
+  s(1-s)=q(1-q)-|A|^2-|B|^2-2 Re(z conj(A) B).
+The same formula with w, A'=rho_(00,10), B'=rho_(01,11) gives the actual
+warm least eigenvalue. Since s in [0,1/2], any prescribed closed range
+of s is a closed affine band in Re(z conj(A) B). Fixed spectrum is a
+single affine constraint. The intersection of the unit circle with
+one or both bands gives an exact finite endpoint/stationary reduction
+of (1). If a constraint has zero coefficient, it is constant and either
+leaves the circle or makes the slice empty. Nonzero constraints have
+at most two boundary points apiece. Include endpoints and the
+unconstrained minimizer of (1) when feasible and include any boundary
+point for a singleton. When the feasible set is the full circle use
+the formula above. For this phase objective a nonconstant linear
+score cannot have an interior minimum along an arc except at its
+global minimizing phase. For open inequalities the same construction
+gives the infimum on the closure of the nonempty feasible arcs,
+with attainment checked against the actual strict boundaries.
+Local warm and cold number phases are independent, so after fixing z
+the argument of each nonzero marginal coherence can be assigned
+independently if one needs the actual marginals, not merely their
+eigenvalues. Explicitly the two conjugations exp(i t N_w) and
+exp(i t' N_c) leave chi unchanged and rotate their own marginal only.
+
+At Gibbs the power matrices have no off-diagonal entries, making
+both phase terms zero. At fixed odds (2,16), the exterior cuts and
+the faithful floor of Theory #451 remain available. The condition
+s-L<3/400 becomes exactly a bound of the above type within each
+physical class, so minimizers in that constraint can be found without
+a phase search. The remaining optimization across classes is open.
+The same phase computation for the commuting comparison replaces
+B_w-B_c by B_w+B_c, giving an exact sign-sensitive interference term.
+
+The source uses Wu v1 (3.54)-(3.55) and Theory all-real Lemma 3.2 for
+the directed terms. Theory §80 already identifies the diagonal sign
+gauge, and §81 eliminates a one-site Bloch orientation. This note
+holds the joint spectrum and actual occupations fixed and removes
+the entangling diagonal phase, including feasible actual marginals.
+
+An exact complex check uses p=3, (t_w,t_c)=(2,16) and rho=M^3/2322,
+where the rows of the positive Hermitian M are
+  (6,1+i,2,0)
+  (1-i,7,1-i,1)
+  (2,1+i,8,1+i)
+  (0,1,1-i,9).
+Strict diagonal dominance with positive diagonal gives positivity. Its
+cube has trace 2322. For this fixture B_w-B_c=29680/1585539, obtained
+by substituting M and M^2 and moving the normalization factor to gamma.
+Direct ordinary matrix traces match (1) at z=1,-1,i,-i,(3+4i)/5.

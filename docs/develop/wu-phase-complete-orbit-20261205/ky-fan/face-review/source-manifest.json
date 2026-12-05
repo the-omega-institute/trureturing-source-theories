@@ -1,0 +1,81 @@
+{
+  "theory": {
+    "root": "/Users/macstudio/omega/trureturing-source-theories",
+    "commit": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+    "files": [
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+        "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511"
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_GLOBAL_MARGINAL_SECTORS.md",
+        "sha256": "a3ff6a9f996860256edfdd874ddcf6a9a9dae51ab270127d4a29de3be4b3d94e"
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+        "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6"
+      },
+      {
+        "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+        "sha256": "bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58"
+      }
+    ]
+  },
+  "main": {
+    "root": "/Users/macstudio/omega/trureturing",
+    "commit": "1edf95b82dbaea3b3362162b1a1d381eb3a6c378",
+    "files": [
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuOneModeCubic.lean",
+        "sha256": "d9d04b1db35296b87059464387db1401b7eacdbc805a2988251850404a9c98c1",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuCubicConditionalTensorization.lean",
+        "sha256": "c8b9386d9add6dbeffa21af2b21e636b91e569580993cf2e21cd5a4a8b98747c",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuCubicOperatorBridge.lean",
+        "sha256": "a0eb7c25e382008d66a0cb2680f0ccdb61ddfbd06ac9f48d918c4e006b6fe017",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuRepeatedMiddleCubic.lean",
+        "sha256": "06d875607a0f96309a71c8b165e4a647bc25dce6d5d6b15fbcbaff3bdb1c6de2",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuTwoTemperatureCubicDeficit.lean",
+        "sha256": "c2e5d815d631b93cfa50ff0c8caf64adf867442fa43cb3130ac9b77bc6b55e33",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuAlignedRealPowerOrbit.lean",
+        "sha256": "aefbd709dcb6f20965c05c4c26281315b3db51a258435e4c128921762e5a5485",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuPhysicalProductCut.lean",
+        "sha256": "0fd4d33a6bfa69855b274dad372cd7ab18c047a3dab1b378bcc9a0ccb9077c0b",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuColdSignedGibbs.lean",
+        "sha256": "a5bad17b7679025710d7f8002ab5c4b612421b2a4da441501ddb30199017287f",
+        "working_file_matches_pinned_head": true
+      },
+      {
+        "path": "D5/S3/Quantum/Semigroups/WuTwoModeCliffordPluecker.lean",
+        "sha256": "6760cfeadaf4763469f9f4c3703937840b5d4933d60e807c67e22b72b2340d93",
+        "working_file_matches_pinned_head": true
+      }
+    ]
+  },
+  "wu_v1": {
+    "url": "https://arxiv.org/html/2610.33686v1",
+    "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-exceptional-gibbs-four-root-20261203/wu-v1.html",
+    "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892"
+  },
+  "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.3.2)]"
+}

@@ -1,0 +1,104 @@
+{
+  "immutable_prefix_bytes": 309016,
+  "immutable_prefix_sha256": "bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58",
+  "source_sha256": "8ca7d886bfcb99d8ae5a1e18aba1af169115d54a0b92009f26238fe336263776",
+  "source_lines": 4302,
+  "old_context_files_extended_once": 113,
+  "old_context_versions_preserved": 869,
+  "old_metadata_and_dispositions_unchanged": true,
+  "coarse_fallbacks": 0,
+  "native_exact_atom_readbacks": 14,
+  "native_exact_context_readbacks": 14,
+  "formalizable_new_claims": 11,
+  "new_atoms": [
+    {
+      "atom_id": "f2d5ae901763c04541b99123e68e1e5f3406aa1784576b951759c1a5b7f2ba91",
+      "lead": "## 153. True cold marginals after the parity interpolation",
+      "start_byte": 309017,
+      "end_byte": 312730
+    },
+    {
+      "atom_id": "8eada5ac88e78c275e68f6399b0239a195bcd2de3a6614f700b27cec60817dfe",
+      "lead": "**Theorem 154.1 (global true-marginal energy and deficit comparison).** Under (153.1)\u2013(153.4), at every rank,",
+      "start_byte": 312790,
+      "end_byte": 315287
+    },
+    {
+      "atom_id": "ae490c1a09c6a210b4b3593fda642bbe9273849189a5a24ae53b7cce79c37ec9",
+      "lead": "**Theorem 155.1 (strict classical-in-the-cold-basis inequality).** Every state $P$ of (153.4) obeys the exact decomposition",
+      "start_byte": 315342,
+      "end_byte": 317463
+    },
+    {
+      "atom_id": "e32e563db8af9bfee3dc0748d8728fdd11e78e2478aeb8b2a14e039f77deef20",
+      "lead": "**Theorem 156.1 (sharp cold-marginal face).** One always has $s\\ge L$. If $s=L$, then $[Q,\\rho]=0$, so $\\rho=P$ and the original Wu inequality holds, with equality exactly at $\\rho=D$. This includes all ranks, repeated joint eigenvalues and arbitrary complex cold eigenbases, for both signs and every finite pair of temperatures in (153.1).",
+      "start_byte": 317529,
+      "end_byte": 318668
+    },
+    {
+      "atom_id": "955d2fb5e5cfd0c89989753db8fa3324ceca0bba92477be2ecf4b51f8c3d5581",
+      "lead": "**Theorem 157.1 (spectrum-dependent sharp coefficient).** With $d=\\lambda_1-\\lambda_4$,",
+      "start_byte": 318717,
+      "end_byte": 320276
+    },
+    {
+      "atom_id": "3dc630a59673e52d9fdb026d6bc6184909e39bcd4582b9bc067db80d1488d1d9",
+      "lead": "**Theorem 158.1 (entropy cost of the true displacement).** Put $h(x)=-x\\log x$, $h(0)=0$. If $\\lambda_4>0$, then",
+      "start_byte": 320340,
+      "end_byte": 323281
+    },
+    {
+      "atom_id": "98eda8b049da72c9187f085e611f342b793765874c4e7e9d78eb87f9a98e4dd8",
+      "lead": "**Corollary 159.1 (coupled marginal and conditional test).** A faithful state with $\\Delta(\\rho)\\le0$ must satisfy",
+      "start_byte": 323329,
+      "end_byte": 323968
+    },
+    {
+      "atom_id": "690564d90e4808b902223b38349881910d6c4b59aed4860bfba8f0ab6b68f317",
+      "lead": "## 160. The exact cubic cold polynomial at the named colder site",
+      "start_byte": 323968,
+      "end_byte": 324559
+    },
+    {
+      "atom_id": "4d1edadac210163c7f1da81c00336408a5d85f9a6355c7a086592406f0c7b4b2",
+      "lead": "**Lemma 160.1 (cold polynomial with arbitrary phase).** For $0\\le s<1/2$, let $x=(s/(1-s))^{1/3}$ and $v=(q-s)/(1-2s)$. The physical range is $0\\le v\\le1$, and",
+      "start_byte": 324559,
+      "end_byte": 325535
+    },
+    {
+      "atom_id": "6fdee26c92a9413d76664e856e2bc1d514030f8b2735466e32eb8a4450910b2f",
+      "lead": "**Lemma 161.1 (strict cold rectangle floor).** Throughout the closed rectangle",
+      "start_byte": 325589,
+      "end_byte": 327922
+    },
+    {
+      "atom_id": "f6def5883263d5cea80b84d1bac09e60f0b31474b90f60ede4f0bb6522fb6f7a",
+      "lead": "**Theorem 162.1 (quadratic occupation floor).** For every actual qubit with $s\\le9/1000$ and every physical $q$, including zero eigenvalues,",
+      "start_byte": 327980,
+      "end_byte": 330580
+    },
+    {
+      "atom_id": "6f46336f1e755c103a480303b6020d1761f65081ac1e32954637b8b0fa23abd1",
+      "lead": "**Theorem 163.1 (uniform and parabolic positive strips).** In the faithful CAR residual root box of [#451, \u00a7\u00a7136\u2013140](#136-full-rank-physical-exterior-at-the-original-wu-odds), write the ordered roots and actual occupations as",
+      "start_byte": 330649,
+      "end_byte": 333957
+    },
+    {
+      "atom_id": "62326fdc840f084647983fc3bc24d0e5ccc2ee7d8ed4200173f084c0aaebcbdd",
+      "lead": "**Proposition 164.1 (faithful signed derivative obstruction).** The original CAR deficit need not satisfy $\\Delta(\\rho)\\ge\\Delta(P)-C(s-L)$ for a locally uniform finite $C$, even on a faithful physical neighborhood in (163.1). This is an obstruction to comparison with the state's own pinch, not a negative physical deficit.",
+      "start_byte": 334034,
+      "end_byte": 337035
+    },
+    {
+      "atom_id": "f3000308fa0e989220e472fef71af8fb4abb6e434c398252bcc7e5f833cfc198",
+      "lead": "## 165. Ky Fan provenance, reviews and exact formalization scope",
+      "start_byte": 337035,
+      "end_byte": 342895
+    }
+  ],
+  "archive_links_resolve": true,
+  "reader_tests": "2 passed",
+  "fresh_final_layout_replays": "both authors and both standalone independent checks pass; independent outputs match",
+  "native_build": "PASS",
+  "runtime_changes": false
+}

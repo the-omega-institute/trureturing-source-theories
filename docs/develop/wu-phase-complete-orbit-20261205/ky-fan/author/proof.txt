@@ -1,0 +1,222 @@
+Exact Wu inequality on the cold-marginal spectral face and a transverse bound
+
+Let p>1 and let the two physical site Gibbs laws be d_w,d_c at finite
+inverse temperatures beta_w,beta_c. Put alpha=A_p(max(beta_w,beta_c))
+from Wu v1 (3.55), D=d_w tensor d_c, and let E_w,E_c be the original
+normalized energies in Wu v1 (3.54). Occupation order is (00,01,10,11).
+The jumps are J_w=e tensor I and J_c=Z tensor e, with e=|0><1|,
+Z=diag(1,-1). With commuting signs replace Z by I everywhere below.
+Write theta=1/p, t_j=exp(beta_j/p), gamma_j=pp'/[2(1+t_j^p)],
+p'=p/(p-1). The deficit is Delta=E_w+E_c-alpha D_rel(rho||D).
+
+Let sigma=Tr_w rho, s=lambda_min(sigma), L=lambda_3(rho)+lambda_4(rho)
+in decreasing spectral order. Fix an orthonormal eigenbasis f_0,f_1 of
+sigma, with f_0 a low line. Set Q=I tensor |f_0><f_0|, and denote the
+pinch of rho by P=Q rho Q+(I-Q)rho(I-Q). In all cases the actual warm
+and cold marginals of P are those of rho. Write P as
+  P = sum_i m_i tau_i tensor |f_i><f_i|,       (m_0,m_1)=(s,1-s),
+omitting the zero mass conditional when it occurs. This is a real
+physical pinching, with complex eigenbases and the actual partial trace.
+
+1. Exact deficit of states classical in the cold marginal basis
+
+Translate the directed formula of Theory all-real Lemma 3.2 into its
+two mixed traces. The energy for each mode is
+  E_j(S)=gamma_j Tr[S(t_j^p J_j J_j^*+J_j^* J_j)]
+    -gamma_j [t_j^(p-1) Tr S^(1-theta) J_j S^theta J_j^*
+                        +t_j Tr S^theta J_j S^(1-theta) J_j^*].
+For the cold jump let eta_ij=<f_i,e f_j>. The first linear trace
+of P equals that of sigma for the one-qubit jump, since Z^2=I.
+For each a in {theta,1-theta}, the mixed trace of P is exactly
+  sum_ij m_i^a m_j^(1-a) |eta_ij|^2
+                  Tr(tau_i^a Z tau_j^(1-a) Z).
+Schatten Hoelder bounds the last trace by one. It is real and
+nonnegative by positivity of the two factors. Equality in the
+weighted spectral Young inequality is exactly tau_i=Z tau_j Z
+for a nonzero weight term. Indeed, diagonalize tau_i and Z tau_j Z,
+apply scalar Young to their eigenvalues with doubly stochastic
+squared eigenvector overlaps, and read off common eigenvalues on
+every nonzero overlap. This includes zero eigenvalues. The actual
+qubit mixed trace is the same sum with these factors replaced by
+one. Consequently its cold energy is at most the actual E_c(P).
+The warm jump preserves the physical cold eigenbasis, so
+  E_w(P)=sum_i m_i E_w^(1)(tau_i).
+Spectral direct sum and actual logarithmic fields give
+  D_rel(P||D)=D_rel(sigma||d_c)+sum_i m_i D_rel(tau_i||d_w).
+Together these prove the exact decomposition
+  Delta(P)=delta_c(sigma)+sum_i m_i delta_w(tau_i)+G(P),
+with delta_j the one-qubit deficit at the same alpha and
+G(P)=E_c(P)-E_c^(1)(sigma) given by the explicit Hoelder deficits
+above. Every summand is nonnegative by the one-qubit sharp Wu theorem.
+Its strict equality at Gibbs is supplied by Theory all-real Lemma 11.1.
+It follows that across this whole class equality holds only at D,
+including equal temperatures. At fixed sigma, d_w tensor sigma
+lies in this class and attains delta_c(sigma): d_w commutes with the
+parity Z, its warm energy is zero, and every cold affinity is one.
+It is the unique minimizer because every warm one-qubit deficit must
+vanish for equality with the fixed-marginal minimum.
+
+Ky Fan gives s>=L. If s=L, minimization of Tr(Q rho) implies
+[Q,rho]=0 even with repeated joint eigenvalues. Indeed write lambda_i
+for joint eigenvalues, p_i=<v_i,Q v_i>, and choose xi in [lambda_3,
+lambda_2]. Then z=s-L equals
+  sum_{i<=2} (lambda_i-xi)p_i
+    +sum_{i>2} (xi-lambda_i)(1-p_i).
+For eigenvalues above xi all Q diagonal entries must be zero, and
+below xi they must be one. A projection with diagonal entry zero or
+one in a direction annihilates or fixes that direction, respectively.
+The remaining eigenspace has constant eigenvalue xi and reduces Q.
+This yields rho=P. Thus the original Wu sign holds on the entire
+s=L face, with all ranks and all complex matrices and finite caps.
+
+2. Sharp estimate of the transverse coherence in terms of s-L
+
+The same formula for z works for all rho. Set d=lambda_1-lambda_4.
+In the joint eigenbasis the squared HS norm of [rho,Q] is
+  sum_{i!=j} (lambda_i-lambda_j)^2 |Q_ij|^2.
+For distinct indices,
+  (lambda_i-lambda_j)^2
+     <=d (|lambda_i-xi|+|lambda_j-xi|).
+Since sum_{j!=i}|Q_ij|^2=p_i(1-p_i), summing gives a bound by
+  2d sum_i |lambda_i-xi| p_i(1-p_i) <=2d z.
+The last inequality uses p_i(1-p_i)<=p_i above xi and <=1-p_i below.
+The equality ||rho-P||_HS^2=||[rho,Q]||_HS^2 follows by writing
+the two off-diagonal blocks relative to Q. Thus
+  ||rho-P||_HS^2 <=2 (lambda_1-lambda_4)(s-L).             (1)
+The constant for fixed distinct spectrum is sharp as z decreases
+to zero. Start with a diagonal assignment where Q takes the bottom
+two masses. Rotate only the top and bottom lines across the cold
+split, with DIFFERENT warm occupation labels. Then Tr_w of the
+joint off-diagonal entry is zero, so the physical marginal is still
+diagonal. For small squared sine u the low marginal eigenvalue is
+L+d u, and the squared off-block norm is 2d^2 u(1-u), as claimed.
+This can be realized with any prescribed joint eigenvalues and
+any physical cold marginal eigenbasis.
+
+3. A transverse positivity estimate for faithful states
+
+Here specialize to p=3 and beta_w<beta_c, and put
+k=A_3(beta_w)-A_3(beta_c)>0. Take rho>=mu I, with mu>0, write
+rho_*=d_w tensor sigma and assume P,rho_*>=m I for some m>0.
+For example P>=mu I and rho_*>=lambda_min(d_w) s I are automatic.
+With K=P-rho_*, H=rho-P, both directions have zero cold partial trace.
+The exact face decomposition, one-qubit sharp bound and Pinsker give
+  Delta(P)>=delta_c(sigma)+k ||K||_HS^2.                  (2)
+To check the coefficient, the warm excess is at least
+k sum_i m_i D_rel(tau_i||d_w). Each tau_i-d_w is trace-zero Hermitian
+2x2, so one half of its squared trace norm is its squared HS norm.
+Since m_i>=m_i^2, their weighted sum is at least ||K||_HS^2.
+
+The actual warm energy is convex and invariant under the cold
+reflection I tensor (|f_0><f_0|-|f_1><f_1|). Hence E_w(rho)>=E_w(P).
+The cold energy is also convex as a function of the state by Lieb
+joint trace concavity, so
+  E_c(rho)>=E_c(P)+DE_c(P)[H].
+Moreover DE_c(rho_*)[H]=0 for all H of vanishing cold partial trace.
+The product is invariant under conjugation by physical warm Z.
+The same is true of the cold energy functional, so warm-odd
+directions have derivative zero. On warm-block diagonal states,
+cold energy is the sum of the two homogeneous one-qubit energies
+on the two blocks, with its parity signs cancelling inside each.
+At rho_* these blocks are positive multiples of sigma. Derivatives
+of a degree-one homogeneous differentiable function agree at
+positive multiples, so the sum of the two derivatives vanishes
+if the sum of the two directions is zero. This proves the claim
+for the whole fixed-sigma tangent space.
+
+An explicit derivative bound can be computed on the segment from
+rho_* to P. For 0<a<1 on A>=m I, the resolvent power derivatives give
+  ||D(A^a)[U]||_HS <= a m^(a-1) ||U||_HS,
+  ||D^2(A^a)[U,V]||_1 <= a(1-a)m^(a-2)||U||_HS||V||_HS.
+The first follows by bounding each resolvent by (m+x)^(-1). The
+second contains two terms with three resolvents and uses Schatten
+Hoelder to take one HS norm for each direction. The scalar integrals
+are the first and the negative of the second derivatives of m^a.
+The affine cold part contributes zero to the Hessian. Using
+||A^a||<=1 on the trace-one segment, each mixed trace has
+bilinear Hessian bound at most
+  a(1-a)(m^(a-2)+m^(-1-a)+2/m) ||U||_HS||V||_HS.
+In particular, for t_c=16 and a=1/3 or 2/3 this gives
+  |D^2 E_c(A)[U,V]| <= M||U||_HS||V||_HS,
+  M=(8/9) gamma_c (16^2+16) m^(-5/3).
+Thus DE_c(P)[H]>=-M ||K||_HS||H||_HS.
+
+Even in the rotated physical cold basis the relative entropy splits
+as D_rel(rho||D)=D_rel(P||D)+D_rel(rho||P). The reference field
+is the same because the actual marginals are fixed. The entropy
+Hessian along [P,rho] has HS bound 1/mu by the log resolvent, so
+  D_rel(rho||P)<=||H||_HS^2/(2 mu).
+For clarity, P>=mu I and the relative entropy first derivative
+at P is zero on trace-zero directions, giving the asserted factor.
+Collecting these estimates and using Young gives
+  Delta(rho) >= delta_c(sigma) + (k/2)||P-rho_*||_HS^2
+    - [M^2/(2k)+alpha/(2mu)] ||rho-P||_HS^2.            (3)
+This is quadratic in the true transverse coherence. Equivalently
+a necessary condition for nonpositivity is
+  delta_c(sigma)+(k/2)||P-rho_*||_HS^2
+    <= (M^2/k+alpha/mu)(lambda_1-lambda_4)(s-L).        (4)
+No quantitative bound near Gibbs is inferred from a positive
+margin on a compact set excluding Gibbs. The left side in (4)
+retains the actual cold qubit deficit and the squared warm
+conditional deviations. It directly combines with prior localized
+faithful bounds mu=1/7000000 and cutoff s-L<3/400 at (2,16).
+The resulting constant is conservative. For tighter statewise
+evaluation, replace M||K|| by the actual linear functional norm
+of DE_c(P) on zero-partial-trace off-block directions, computed
+via the divided differences below.
+
+4. Exact first variation and an obstruction to a stronger pinch claim
+
+Write cold blocks A=s tau_0 and B=(1-s)tau_1, and set
+H=[0 X; X* 0] in the cold eigenbasis, so Tr X=0. Define
+T_a(X)=sum_{i,j} f_a^[1](lambda_i(A),lambda_j(B)) Pi_i X Q_j
+for spectral projections of A,B and f_a(x)=x^a, with derivative
+on coincident positive arguments. This is the off-block Fréchet
+derivative and is self-adjoint in HS under the identification of
+the two warm copies. Pinch directions in the slice are faithful
+for the derivative argument. The derivative of
+Tr rho^a J_c rho^(1-a) J_c^* at P is
+  2 Re Tr[ T_a(X)^* (J_c P^(1-a) J_c^*)_01
+             + T_(1-a)(X)^* (J_c^* P^a J_c)_01 ].
+This follows by differentiating each of the two powers and taking
+the trace across paired off-blocks. The affine term has derivative
+zero for these directions because the actual cold marginal is fixed.
+The expression explicitly keeps both signed cold jump contributions.
+
+For an exact physical example set root values in cold eigenbasis
+(cold low first, warm within each block)
+  ((d,c),(1,r))=((3/40,1/8),(1,2)).
+Let T be the sum of their cubes, let unnormalized P have those cubes
+on its diagonal, and take unnormalized H with X=diag(1,-1). In the
+physical warm-first basis use cold eigenbasis matrix
+  (1/101) [[99,20],[-20,99]].
+The physical joint density is the inverse permutation and conjugation
+of (P+uH)/T for all sufficiently small real u. It is faithful.
+Its two physical marginals and thus their occupation fields are
+constant, since the partial traces of H vanish. Its warm energy
+on this ray is even by the cold reflection, and the first
+entropy derivative is zero at u=0 by the off-block trace.
+The companion exact rational replay computes the nonzero cold
+derivative from formula (5) in the code. It checks both
+normalization and the inherited strict root-box bounds at u=0,
+which persist near zero. The cold entropy bias remains inside
+the same low-occupation range. The spectral perturbation is
+second order because all four joint eigenvalues are simple and
+H has zero diagonal in their eigenbasis. Therefore s-L=O(u^2),
+but one sign of u decreases Delta linearly from its pinch value.
+Consequently cold-minimum pinching alone cannot give
+Delta(rho)>=Delta(P)-C(s-L) for a universal finite C, even locally
+on this actual faithful physical box. Estimate (3) avoids this
+obstruction by spending part of the positive warm conditional gap.
+
+Source scope and dependence
+
+Wu v1 (3.54)-(3.55) fixes the original signed problem. Theory §§39 and
+45 established separate occupation pinches and conditional comparisons.
+The all-real Lemmas 3.2 and 11.1 supply the trace formula and strict
+single-qubit equality. The new projection estimate (1) uses the
+actual cold marginal. The proof of (3) uses Jensen, a stationary
+product gradient on the true fixed-marginal fiber, and the exact
+face identity. Ties, complex eigenvectors and singular densities
+are allowed in Parts 1 and 2. Positivity of the full general faithful
+interior remains a research problem.

@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "kind": "exact-rational-and-symbolic-algebra",
+  "symbolic_identity_checks": 9,
+  "example": {
+    "s": {
+      "exact": "1/4097",
+      "decimal": "0.000244081034903587991"
+    },
+    "L": {
+      "exact": "1/4097",
+      "decimal": "0.000244081034903587991"
+    },
+    "q": {
+      "exact": "96953/2458441",
+      "decimal": "0.0394367812772403324"
+    },
+    "warm_occupation": {
+      "exact": "11697681928/85752770625",
+      "decimal": "0.136411708248522845"
+    },
+    "cold_marginal_deficit": {
+      "exact": "1296000000/6043932150481",
+      "decimal": "0.000214429938611547649"
+    },
+    "warm_conditional_deficit": {
+      "exact": "53617203412405439/4609020859381250000",
+      "decimal": "0.0116331006190333059"
+    },
+    "signed_penalty": {
+      "exact": "6054489056286097293312/22228382823373687372765625",
+      "decimal": "0.000272376497399516360"
+    },
+    "total_deficit": {
+      "exact": "1400910855776815989943192799/115587590681543174338381250000",
+      "decimal": "0.0121199070550443699"
+    }
+  },
+  "limitation": "Algebra replay supports the analytic proof; it is not Lean/kernel verification."
+}

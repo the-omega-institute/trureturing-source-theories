@@ -1,0 +1,78 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "summary": "The actual signed original states obey the announced sufficient positivity strips, including attainable faithful states with nonzero s-L. No mathematical gap found in the scoped claims.",
+    "audit_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-strip-audit-20261205/audit.txt",
+    "runner_audit_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-ky-fan-exact-strip-audit-01a1da1d-20261205/attempt-1/audit.txt",
+    "theory_sha": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+    "source_check_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-strip-audit-20261205/source-check.json",
+    "checks": {
+      "all_rank_actual_signed_marginal_comparison": "pass",
+      "exact_entropy_maximum_and_fixed_true_marginal_attainment": "pass",
+      "face_and_sharp_transverse_hs_bound": "pass",
+      "zero_mass_singular_and_rank_zero_conventions": "pass",
+      "exact_cold_qubit_polynomial_and_physical_q_range": "pass",
+      "physical_warm_first_signed_trace": "pass",
+      "author_closed_covers": {
+        "rectangle_leaves": 719,
+        "rectangle_max_depth": 15,
+        "discriminant_leaves": 43,
+        "discriminant_max_depth": 8
+      },
+      "independent_closed_cover": {
+        "cells": 2048,
+        "partition": "fixed equal cells on two complement segments plus central analytic chart",
+        "exit_code": 0
+      },
+      "all_replay_exit_codes": 0
+    },
+    "certified_strips": [
+      {
+        "root_box": "49/25<r<51/25, 7/100<c<1/5, 4/25<d/c<41/50; normalized roots (r,1,c,d)",
+        "q": "1/25<=q<=11/200 (announced residual upper endpoint is strictly 2724999/50000000)",
+        "z": "0<=s-L<=1/25000",
+        "strict_margin": "Delta>1/25000"
+      },
+      {
+        "q": "1/25<=q<=11/200",
+        "z": "0<=s-L<=1/15000",
+        "strict_margin": "Delta>1/100000",
+        "domain": "same faithful root box"
+      },
+      {
+        "domain": "same root box with s<=9/1000, or via inherited nonpositive-state localization",
+        "q": "q!=1/4097",
+        "z": "0<=s-L<=(q-1/4097)^2/100",
+        "strict_margin": "Delta>(q-1/4097)^2/100"
+      }
+    ],
+    "uniform_qubit_bound": {
+      "domain": "0<=s<=9/1000; every physical q in [s,1-s]",
+      "bound": "delta_c(sigma)>=(q-1/4097)^2/20"
+    },
+    "physical_first_variation": {
+      "delta_prime_zero": "159557713920000/7583950664487623621",
+      "z_quadratic_coefficient": "740556800/5923634769",
+      "interpretation": "Obstructs a deficit comparison to Delta(P)-C*z, not a negative-deficit counterexample; fixture q is below 1/25."
+    },
+    "required_mathematical_repairs": [],
+    "integration_notes": [
+      "Pinned Theory \u00a745.1 already proves the cubic true-marginal energy comparison and actual cold-eigenbasis conditional entropy chain; preserve this attribution rather than claiming those as new cubic results.",
+      "Use the direct s<=9/1000 domain for the quadratic qubit certificate; a broader positivity formulation uses the inherited localization by contradiction.",
+      "Supplementary proof.txt Part 3 derivative bound was not certified and is not needed for the approved strips."
+    ],
+    "limitations": [
+      "General faithful interior and unrestricted original Wu problem remain open.",
+      "No exhaustive literature-priority claim, Lean build, kernel acceptance or repository publication."
+    ],
+    "evidence_refs": [
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-strip-audit-20261205/independent-check.py",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-strip-audit-20261205/independent-output.txt",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-strip-audit-20261205/transverse-strip-replay-output.txt",
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-strip-audit-20261205/first-variation-replay-output.txt"
+    ],
+    "cleanup": "No worktree, build, package, temporary source copy or new worker created; only assigned research evidence and runner-owned artifacts retained."
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-ky-fan-exact-strip-audit-01a1da1d-20261205/attempt-1/audit.txt"
+}

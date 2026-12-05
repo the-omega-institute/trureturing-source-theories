@@ -1,0 +1,128 @@
+VerdictThere is a genuine obstruction to the proposed absorption argument: a Cauchy–Schwarz estimate on the signed cold interference is naturally of order  $\sqrt{s-L}$ , whereas the available warm conditional and cold radial/angular deficits are generally only controlled at order  $s-L$ .Consequently, the three nonnegative quantities cannot simply be combined with fixed coefficients to absorb the interference. This does not establish that the physical Wu deficit is negative. It identifies a gap in the proposed proof method, and shows what additional estimate a successful positivity-strip argument must establish.The important distinction is between:positivity on the exactly pinched face;continuity of the cold energy under departure from that face;a quadratic transverse lower bound strong enough to dominate its signed first variation.The first two do not imply the third.1. Exact signed-interference identityLet  $R$  denote the cold marginal reflection, in its actual eigenbasis:
+$$R=I_w\otimes(P_+-P_-),\qquad R^2=I.$$
+Decompose the physical cold jump into its two reflection components:
+$$J_c=J_c^{+}+J_c^{-},\qquad
+J_c^\pm=\frac12(J_c\pm RJ_cR).$$
+Thus
+$$RJ_c^\pm R=\pm J_c^\pm.$$
+For fixed  $\rho$ , write  $x_i=\xi_i$  and introduce the positive pair weight
+$$W_{ij}=(t x_i-x_j)^2(t x_i+x_j).$$
+Define the weighted sesquilinear form
+$$\mathcal B_\rho(A,B)=
+\sum_{i,j}W_{ij}
+\langle v_i,Av_j\rangle
+\overline{\langle v_i,Bv_j\rangle}.$$
+Then the cold energy has the exact decomposition
+$$E_c(\rho)=\frac9{4(1+t^3)}
+\left[
+\mathcal B_\rho(J_c^+,J_c^+)
++\mathcal B_\rho(J_c^-,J_c^-)
++2\operatorname{Re}\mathcal B_\rho(J_c^+,J_c^-)
+\right].$$
+In particular, the interference satisfies
+$$\boxed{
+|\mathcal B_\rho(J_c^+,J_c^-)|
+\le
+\sqrt{
+\mathcal B_\rho(J_c^+,J_c^+)
+\mathcal B_\rho(J_c^-,J_c^-)
+}.
+}
+\tag{1}$$
+This is exact and retains the original signed jump. It does not replace  $J_c$  by either of its components.Under reflection, the two pure terms remain unchanged and the mixed term changes sign. Consequently,
+$$\frac{E_c(\rho)+E_c(R\rho R)}2
+=
+\frac9{4(1+t^3)}
+\left(\mathcal B_\rho(J_c^+,J_c^+)
++\mathcal B_\rho(J_c^-,J_c^-)\right),$$
+with the corresponding difference equal to the signed interference contribution.This identity isolates precisely what is lost by treating the cold energy as though it were reflection-monotone.2. Why the straightforward absorption failsPut
+$$\varepsilon=s-L.$$
+At the block-diagonal face,  $\varepsilon=0$ , the eigenvectors can be chosen with definite cold parity. The two components  $J_c^+$  and  $J_c^-$  then have disjoint parity-transition supports, so
+$$\mathcal B_{\rho_0}(J_c^+,J_c^-)=0.$$
+But this vanishing is not itself a quantitative estimate.Consider a smooth physical unitary perturbation
+$$\rho(u)=e^{uK}\rho_0e^{-uK},
+\qquad K^*=-K,$$
+where  $K$  couples opposite cold-parity sectors.Provided the marginal minimum is simple and the perturbation is transverse, the usual eigenvalue perturbation expansion gives
+$$s(u)-L(u)=\gamma u^2+O(u^3),
+\qquad \gamma>0.
+\tag{2}$$
+Meanwhile, the mixed cold term has an expansion of the form
+$$\operatorname{Re}\mathcal B_{\rho(u)}
+(J_c^+,J_c^-)
+=\beta u+O(u^2).
+\tag{3}$$
+Here  $\beta$  is a directional derivative, not a universal positive constant.Equations (2)–(3) expose the difficulty:
+$$\text{interference}=O(\sqrt{\varepsilon}),
+\qquad
+\text{transverse quadratic controls}=O(\varepsilon).$$
+Thus (1) cannot by itself establish the desired strip.There is an important qualification:  $\beta$  may vanish for special face states or special transverse directions. Establishing that it is nonzero for an admissible face state requires an actual calculation with the physical jump and the Wu pair weights. It must not be assumed merely from the presence of two reflection components.3. The sharper obstruction: a missing first-variation conditionThere is a useful way to make the issue decisive.Suppose the face point  $\rho_0$  has simple spectrum and is strictly inside the stated root-spectrum bounds. Let
+$$\rho(u)=e^{uK}\rho_0e^{-uK},
+\qquad RKR=-K.$$
+Then
+$$\rho(-u)=R\rho(u)R.$$
+The following quantities are even in  $u$ :the spectrum of  $\rho(u)$ ;the cold marginal eigenvalues;the warm energy, since  $RJ_wR=J_w$ ;the relative entropy to the product Gibbs state;the two pure cold-component contributions.The mixed cold contribution is odd in  $u$ .Consequently the full deficit has the local structure
+$$\boxed{
+\mathcal F(\rho(u))
+=
+\mathcal F(\rho_0)+2C_t\beta u+O(u^2),
+\qquad
+C_t=\frac9{4(1+t^3)}.
+}
+\tag{4}$$
+This gives a particularly useful test.If there is a face point with
+$$\mathcal F(\rho_0)=0,\qquad \beta\ne0,$$
+then one sign of  $u$  gives an actual negative physical state. This is a genuine obstruction to positivity, not merely to the proposed estimate.If instead
+$$\mathcal F(\rho_0)>0,$$
+a nonzero  $\beta$  does not contradict positivity at that particular point. It does, however, rule out an estimate that bounds the transverse loss solely by a uniform multiple of  $s-L$ .For a family of face points approaching a zero-deficit state, the decisive condition is whether the face deficit dominates the square of the transverse first variation.More precisely, if
+$$\mathcal F(\rho_0(v))=A v^2+o(v^2),$$
+and the transverse derivative is
+$$\beta(v)=Bv+o(v),$$
+then the relevant two-variable expansion is
+$$\mathcal F(\rho(v,u))
+=
+Av^2+2C_tBvu+Qu^2
++o(v^2+u^2).
+\tag{5}$$
+The necessary local positivity condition is
+$$\boxed{AQ\ge C_t^2B^2.}
+\tag{6}$$
+This is the transverse Schur-complement condition. It is stronger than positivity on the face  $u=0$ .It also explains why a positive face theorem cannot simply be extended by continuity.4. What would actually prove a positivity strip?I would use a two-variable quadratic estimate, rather than attempting to estimate the signed interference in isolation.Let  $h$  denote the off-diagonal cold-parity block of  $\rho$ , in the actual marginal eigenbasis. The target estimate should have the form
+$$\mathcal F(\rho)
+\ge
+\mathcal F(P\rho)
++2\operatorname{Re}\ell_{P\rho}(h)
++\mathcal Q_{P\rho}(h)
+-C\|h\|^3.
+\tag{7}$$
+Here: $\ell$  is the actual first variation of the signed cold energy; $\mathcal Q$  includes the warm conditional excess, cold energy curvature and entropy curvature;the last term is a controlled higher-order remainder.The appropriate condition is not simply  $\mathcal Q\ge0$ . It is the stronger inequality
+$$\boxed{
+\mathcal Q_{P\rho}(h)
+-
+\frac{|\ell_{P\rho}(h)|^2}
+{\mathcal F(P\rho)+\delta}
+\ge \mu\|h\|^2
+}
+\tag{8}$$
+for some  $\mu>0$  and a suitable nonnegative regularizer  $\delta$ , with constants uniform over the relevant face region.Indeed, completing the square gives
+$$F_0-2|\ell(h)|+Q(h)
+\ge
+F_0-\frac{|\ell(h)|^2}{Q(h)}$$
+when  $Q(h)>0$ .This is the correct mechanism for absorbing interference into the face deficit and transverse curvature.There are two separate tasks:Obtain a quantitative comparison between  $\|h\|^2$  and  $s-L$ , with constants controlled by the root-spectrum gaps.Prove (8) for the actual cold signed jump, not for its reflection average.The first task is essentially finite-dimensional eigenvalue perturbation theory. The second is the substantive mathematical problem.5. The physical-family test and the missing calculationThe perturbation above is physical, not an arbitrary perturbation of four independent eigenvalues:
+$$\rho(u)=e^{uK}\rho_0e^{-uK}$$
+preserves positivity, trace, and the complete joint spectrum exactly. For sufficiently small  $u$ , it also preserves faithfulness and the strict root-spectrum inequalities.If the transverse direction changes the cold marginal eigenbasis nontrivially, its cold coherence is first order in  $u$ . Thus the asymptotic comparison
+$$\begin{aligned}
+s(u)-L(u)&=\gamma u^2+O(u^3),\\
+I_c(u)&=2C_t\beta u+O(u^2)
+\end{aligned}$$
+is the correct sharp scaling test.What remains uncomputed is the actual coefficient
+$$\beta=
+\left.\frac{d}{du}
+\operatorname{Re}\mathcal B_{\rho(u)}
+(J_c^+,J_c^-)\right|_{u=0}.$$
+It must be evaluated using the divided differences of  $x\mapsto x^{1/3}$ , the eigenvector derivatives, and the actual signed  $J_c$ . Without this calculation, claiming either  $\beta\ne0$  or  $\beta=0$  would be unjustified.In particular, the physical unitary family proves the possible order of the obstruction, but is not yet a verified negative-deficit counterexample.6. Recommended theorem to targetI would formulate the next result as follows.Transverse signed-cold positivity criterion.On the admissible compact root-spectrum region, prove that the physical deficit admits a decomposition
+$$\mathcal F(\rho)
+\ge
+\mathcal F(P\rho)
++2\ell_{P\rho}(h)
++\mu\|h\|^2-C\|h\|^3,$$
+where  $h$  is the actual cold-parity off-diagonal block.Then establish either:a positive Schur complement uniformly over the face, giving a genuine positivity strip; oran admissible face point and transverse direction for which the Schur complement is negative, giving a genuine local counterexample if the face deficit vanishes there.The spectral restrictions in the question are useful here: they provide separation between the large roots  $r,1$  and the small roots  $c,d$ , and also  $c-d\ge0.18c$ . These gaps should permit uniform control of the matrix-root derivatives on the stated compact region. They do not, by themselves, imply the Schur-complement inequality.Literature and source distinction. Wu's original arXiv:2610.33686v1 Remark 3.15, equation (3.54), formulates the finite signed-spin logarithmic Sobolev inequality and explicitly cautions that the one-qubit result does not settle the arbitrary-sign case. arXiv The transverse signed-interference decomposition above is my derivation, not a theorem asserted in Wu's paper.Bottom line: I find a precise obstruction to the proposed square-root/Cauchy absorption: it loses one full power of transverse coherence. The right replacement is a signed first-variation calculation followed by a uniform Schur-complement estimate. I would not certify a positive numerical strip, or claim a physical counterexample, until the coefficient  $\beta$  and the corresponding transverse Hessian have been evaluated for the actual two-CAR jump.

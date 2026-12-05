@@ -1,0 +1,7 @@
+command: python3 ../ky-fan-face-20261205/transverse-strip-replay.py
+exit: 0
+PASS strict cold deficit floor 1/5000, 719 leaves, depth 15
+PASS entropy slope below 4 after multiplying by alpha
+PASS full physical strip Delta > 1/25000 for z <= 1/25000
+PASS wider physical strip Delta > 1/100000 for z <= 1/15000
+PASS cold deficit at least (q-1/4097)^2/20, central analytic chart and 43 leaves, depth 8

@@ -1,0 +1,110 @@
+Exact cold orientation minimization for a fixed physical warm jump
+
+Fix an arbitrary ordered spectrum of a two-mode density in its
+joint spectral coordinates D_spec, and fix a physical warm jump
+K=U*J_w U in those same coordinates. The full family of cold jumps
+compatible with K, including arbitrary complex phases and all
+ranks of the density, reduces to a quadratic on a real unit
+sphere. This comparison preserves the original signed deficit,
+actual occupation q, equality, and physical attainability.
+
+1. Exact compatible family
+
+K²=0 and KK*+K*K=I give complementary initial/final planes.
+Choose a unitary identifying them by K, so K=e⊗I on a warm
+qubit tensor a two-dimensional commutant. Let Z_K=KK*−K*K.
+A physical cold jump C anticommutes with both K and K*.
+Consequently T=Z_K C commutes with both K and K*, since
+Z_K anticommutes with these two operators. In these
+coordinates T=I⊗T_0. It satisfies T_0²=0 and
+T_0T_0*+T_0*T_0=I. Conversely every such T_0 gives the
+physical C=Z_K T in this chosen warm representation, by
+a cold unitary conjugation. Thus the family consists of
+T_0=(a+i b)·σ/2, where a,b are orthonormal real 3-vectors
+and σ=(X,Y,Z) is a fixed Pauli frame. For n=a×b the cold
+empty projection is (I+I⊗n·σ)/2. A change of the oriented
+pair a,b about the same n only changes the phase of C.
+
+Fix the density ρ given by D_spec in the chosen warm
+representation and put H_i=Z⊗σ_i. The energy and entropy
+parts that involve the warm jump are fixed throughout.
+The physical cold marginal Bloch vector is s with
+s_i=Tr ρ(I⊗σ_i), hence
+  q=(1+s·n)/2,    λ_min(σ_cold)=(1−||s||)/2.
+These formulas retain the actual physical marginal for each
+chosen orientation of the cold occupation.
+
+2. Exact signed cold score
+
+Let M_ij=Tr ρ^(2/3) H_i ρ^(1/3) H_j. This matrix is Hermitian.
+Write A_ij=Re M_ij and define a real vector v by
+Im M_ij=Σ_k ε_ijk v_k. The real matrix A is positive
+semidefinite, by the squared-matrix expression for u^T A u.
+For orientation (a,b,n), the first cold mixed trace is
+  Tr ρ^(2/3) C ρ^(1/3) C*
+      =[Tr A−n^T A n+2 v·n]/4.
+This follows by expanding C=(H_a+iH_b)/2, with cross term
+i(M_ba−M_ab)=2 v·n. The complementary exponent trace has
+the same A and −v, since interchanging the powers transposes
+M by cyclicity. This accounts for the actual Jordan–Wigner
+sign Z on the warm plane.
+
+At cold odds t, let γ_t=9/[4(1+t³)] and use the actual
+global entropy coefficient α. The full normalized deficit,
+as n varies, is a constant plus
+  n^T Q n+g·n,
+where
+  Q=γ_t(t²+t)A/4,
+  g=[γ_t(t³−1)−3α log t]s/2−γ_t(t²−t)v/2.
+The constant is obtained by taking the Gibbs cold field and
+occupation energy at q=1/2, subtracting γ_t(t²+t)Tr A/4,
+and adding the unchanged literal warm energy and spectral
+entropy terms. Thus the entire cold orientation minimization
+is exact, with every feasible n attained by a cold unitary.
+
+For fixed q with s≠0, constrain n to be on the plane
+s·n=2q−1. Write s_hat=s/||s|| and c=(2q−1)/||s||.
+For |c|<1, parameterize n=c s_hat+R F u with
+R=sqrt(1−c²), where F embeds the chosen orthonormal frame
+of s^⊥ and u is a unit vector in R². The new quadratic
+matrix is R² F^T Q F and its linear vector is
+R F^T(g+2c Q s_hat). At |c|=1 there is one orientation.
+If s=0 then q=1/2 for every n.
+
+For either sphere the exact quadratic minimum is obtained
+by the standard completing-square secular equation. For a
+real symmetric Q and real g, let m=λ_min(Q). If
+||(Q−λ I)^(-1)g/2||=1 has a solution λ<m, choose
+n=−(Q−λ I)^(-1)g/2. This is globally minimizing since
+Q−λ I is PSD and its gradient equation is exact. If no
+such λ exists, g is orthogonal to the kernel of Q−mI and
+||(Q−mI)^† g/2||≤1, as follows by the monotone secular
+norm. Take λ=m and adjoin to the pseudoinverse solution
+a vector in that kernel of the length required for unit
+norm. The same quadratic remainder argument proves global
+attainment and characterizes all the minimizers. No
+restriction to real physical eigenvectors was used.
+
+3. Reproduction of the exact Gibbs paired subcase
+
+At r=(2,1,1/8,1/16) and the exact warm pairing W_21=W_43=1,
+the density in the warm representation is d_2⊗d_16, up
+to cold basis choice. Take that basis as the Pauli frame.
+At t=16 the original coefficient is α=255/(1456 log2),
+so α log16=255/364. Writing a_0=1/(1+t³), b_0=t³ a_0 gives
+  A=diag(h,h,1),  h=(t+t²)/(1+t³),
+  v=(0,0,(t−t²)/(1+t³)), s=(0,0,a_0−b_0).
+The coefficients above give exactly
+  Δ(n)=[γ_t(t²+t)(1−h)/4](1−n_z)².
+This recovers the unique cold Gibbs orientation, at zero
+deficit in this minimizing warm frame. It also explains why
+a negative relaxed orbit value can appear if two cold rows
+paired by the warm jump are allowed to pick independent
+weight systems. The exact sphere formula preserves that
+coupling for every genuine warm jump, not only this endpoint.
+
+The remaining variational problem is over K compatible with
+the prescribed spectrum. The displayed formula eliminates
+the full cold orientation analytically and still returns
+an attaining cold jump, including the circle-constrained
+problem at the same physical occupation.
