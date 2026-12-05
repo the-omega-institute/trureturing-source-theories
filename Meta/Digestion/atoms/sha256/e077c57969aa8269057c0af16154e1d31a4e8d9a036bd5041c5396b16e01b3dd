@@ -1,0 +1,46 @@
+**定理 91.8 (Nonresonant subcritical logarithmic constant).** Retain both subcritical hypotheses of 91.6 and put $A_n=Q_n^2/n\to\infty$. Along a subsequence let the scale-$Q_n$ affine lattices just used converge, by bases and reduced shifts, to $\mathcal L^{\rm aff}$ and let $l_n\to l$, $r_n\to r$. Suppose $-l,0,r$ all avoid its first projection. Define
+
+$$
+V(y)=\frac12(-\theta\cdot y,y)^{\mathsf T}H^{-1}(-\theta\cdot y,y),\qquad
+I_- =\min_{\substack{(s,y)\in\mathcal L^{\rm aff}\\-l<s<0}}V(y),\quad
+I_+ =\min_{\substack{(s,y)\in\mathcal L^{\rm aff}\\0<s<r}}V(y).
+$$
+
+Both minima are attained, and $\max\{I_-,I_+\}>0$. The exact logarithmic limit is
+
+$$
+-\frac1{A_n}\log\left(\frac{\mathcal E_n}{K_nw_nN^{-d}}\right)
+\longrightarrow\max\{I_-,I_+\}.
+\tag{91.11}
+$$
+
+*Proof.* The form $V$ is strictly coercive in $y$. Density gives a point in each open strip; discreteness and coercivity leave finitely many candidates below any fixed energy, so the minima exist. The vertical projection of the underlying limiting linear lattice is injective, since Lemma 89.2 excludes a nonzero horizontal vector. Hence at most one affine point in the two strips has $y=0$; the two minima cannot both vanish.
+
+At a fixed affine label with limit $(s,y)$, centrality and $N/Q_n\to0$ give
+
+$$
+\frac{k-nm}{Q_n}\longrightarrow(-\theta\cdot y,y).
+$$
+
+For $g=k/n-m$ and the exact saddle displacement $\delta$ of 91.6, Taylor expansion and inversion give
+
+$$
+\delta=H^{-1}g+O(|g|^2),\qquad
+\mathcal P(\mathbf b+\delta)-\mathcal P(\mathbf b)-\delta\cdot(k/n)
+=-\tfrac12g^{\mathsf T}H^{-1}g+O(|g|^3).
+$$
+
+Here $|g|=O(Q_n/n)$, so the cubic term multiplied by $n/A_n$ tends to zero. The exact-center limit (91.8) and uniform residue comparison bound the $N^d$-scaled prefactor above and away from zero. Thus
+$-A_n^{-1}\log[N^d\mu_n\{X=k\}]\to V(y)$. At a point strictly in one sign strip, $|f_n|/w_n\to D|s|>0$, whose logarithm divided by $A_n$ vanishes. On each fixed vertical truncation, the three nonresonance hypotheses stabilize all memberships and signs, and there are only finitely many affine labels. Each sign's finite sum consequently has rate the minimum of its occurring energies.
+
+For $|y|>L$, $L\ge1$, packing at scale $Q_n$ and the global Gaussian point bound give, for either sign, a normalized contribution at most
+
+$$
+\frac{1}{w_nN^{-d}}\int_{\mathcal B_n\cap\{|y|>L\}}(\pm f_n)_+\,d\mu_n
+\le C\exp(-cL^2A_n),\qquad A_n\ge1,
+$$
+
+with fixed positive constants (enlarging the minimum allowed $L$ if necessary). Indeed each vertical unit cube has uniformly bounded multiplicity in the fixed horizontal strip, and its point weights have exponent $-cQ_n^2|y|^2/n$; the Gaussian-series tail absorbs all polynomial factors. Choose $L$ avoiding limiting point heights, containing both minimizers, and so large that its tail exponent exceeds both $I_-$ and $I_+$. The tail cannot change either logarithmic rate. Finally, (91.2) takes the lesser of the two positive sign sums, which selects the larger rate and proves (91.11). $\square$
+
+The sole new supplied proof input is `number-field-binning-regimes.txt` (SHA-256 `2537cf879e38cca77e529f058463058afaff124fa678051c412205f546b25a47`), read from the assigned `q61-finite-temperature-renewal-20261205` directory. Its parts 1–8 correspond respectively to 91.1–91.8. This repo-derived append uses §§89–90 and §88 only within the hypotheses distinguished above, and does not revise their prior wording. The local writing and intake skills were used without other agents, oracle calls, neighboring research or review logs, or Lean. Earlier manuscript bytes, atom identities, authorship, licenses and context versions are retained. These new claims remain outstanding in the source ledger; no formal verification, universal Q6.1 conclusion or Q6.2 conclusion is asserted.
+

@@ -1,0 +1,20 @@
+**定理 91.2 (Supercritical constant).** If $w_n/h_n\to\infty$, then, uniformly in the stated margins and centers,
+
+$$
+\frac{\mathcal E_n}{K_n}
+=\frac{Dg_J(z_n)}{2}\min\{l_n^2,r_n^2\}\frac{w_n^2}{N}
++o(w_n^2/N).
+\tag{91.3}
+$$
+
+*Proof.* Divide each side of the crossing bin into a fixed number $j$ of equal half-open cells. Each cell has length between $Ew_n/j$ and $Bw_n/j$, hence is supercritical. The uniform law (89.12), applied to any such moving cell and its starting point, gives its mass as its length times $[g_J(z_n)+o(1)]/N$: the starting point is $O(w_n)$ from $T_n$, and $g_J$ is uniformly continuous on the bounded center range. Upper and lower Riemann sums for the distance from $T_n$, first taking $n\to\infty$ and then $j\to\infty$, yield
+
+$$
+\int_{\mathcal B_n}(T_n-W)_+\,d\mu_n
+=\frac{g_J(z_n)l_n^2w_n^2}{2N}+o(w_n^2/N),\qquad
+\int_{\mathcal B_n}(W-T_n)_+\,d\mu_n
+=\frac{g_J(z_n)r_n^2w_n^2}{2N}+o(w_n^2/N).
+$$
+
+Uniformity for the varying cell lengths follows from (89.12), or by applying it along any contrary sequence of lengths and centers. The whole bin has mass $O(w_n/N)$, so the likelihood Taylor error integrates to $O(w_n^3/N)=o(w_n^2/N)$. Now take the minimum in (91.2). $\square$
+

@@ -1,0 +1,11 @@
+**引理 91.3 (Uniform packing and two-sided affine strip hits).** For real $q\ge1$ let
+
+$$
+\mathcal L_q=\{(q^{d-1}\ell\cdot k,k_\perp/q):k\in\mathbb Z^d\}.
+\tag{91.4}
+$$
+
+For any fixed bounded horizontal width, the number of points of any affine translate in that strip over any vertical unit cube is uniformly bounded. For each fixed nonempty open horizontal interval $I$ there are $R_I<\infty$ and $q_I$ such that every affine translate of $\mathcal L_q$, $q\ge q_I$, meets $I\times\{|y|<R_I\}$.
+
+*Proof.* Lemma 89.2 gives precompactness and a uniform positive shortest-vector length; disjoint small balls about the points prove the packing assertion. If the second assertion failed, take $q_j\to\infty$ and translates missing $I\times\{|y|<j\}$. Choose convergent bases for a lattice subsequence, reduce each affine shift in that basis to $[0,1]^d$, and pass to a convergent shift subsequence. The limit is an affine translate of a lattice in the limit set of Lemma 89.2, so its first projection is dense. A limiting point strictly inside $I$ has finite vertical coordinate. Its fixed integer label persists in the approximating affine bases, contradicting the missing strips. The same lemma excludes nonzero horizontal vectors in each limiting linear lattice, a fact also used in 91.8. $\square$
+

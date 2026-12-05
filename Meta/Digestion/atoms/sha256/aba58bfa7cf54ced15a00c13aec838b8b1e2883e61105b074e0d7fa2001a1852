@@ -1,0 +1,31 @@
+## 91. Bayes binning above and below the number-field observation scale
+
+This append, at base `efb930de8b9142facc7a74d1de6880916bc4a9aa`, returns to the separate degree-$d$ physical witness of §89: $d\ge2$, a fixed number field with its specified real embedding and basis $\ell=(1,\theta)$, complete two-state Bob with both endpoints free, and each original Alice word counted once after taking its actual offline minimum. No total-reality assumption is made. Sections 88 and 90 concern the different three-state game of Definition 66.1; their finite Bayes algebra applies here, but their bivariate/Pell limits are not hypotheses for this witness. We use the physical renewal and uniform Fourier bounds of Theorem 89.1, the field-norm and compactness conclusions of Lemma 89.2, and the supercritical half-open-window law (89.12).
+
+Fix finite real $\beta_0<\beta_1$. Positive definiteness in Theorem 89.1 gives $P''(\beta)>0$ all along the physical scalar line, so there is a unique $b_*\in(\beta_0,\beta_1)$ with
+
+$$
+a_*=P'(b_*)=\frac{P(\beta_1)-P(\beta_0)}{\beta_1-\beta_0},\qquad
+u=b_*-\beta_0>0,\quad v=\beta_1-b_*>0,\quad D=u+v.
+$$
+
+Put $\mathbf b=b_*\ell$, $m=\nabla\mathcal P(\mathbf b)$, $H=\nabla^2\mathcal P(\mathbf b)>0$, $J=\ell H\ell^{\mathsf T}>0$, $N=\sqrt n$, and $\mu_n=\Pr_{\mathbf b}$. For any prior $p_n\in(0,1)$ on $\beta_0$, use its exact threshold and normalization
+
+$$
+\begin{aligned}
+T_n&=\frac{\log Z_n(\beta_1)-\log Z_n(\beta_0)+\log(p_n/(1-p_n))}{D},\\
+K_n&=p_n\frac{Z_n(b_*)}{Z_n(\beta_0)}e^{-uT_n}
+=(1-p_n)\frac{Z_n(b_*)}{Z_n(\beta_1)}e^{vT_n}.
+\end{aligned}
+\tag{91.1}
+$$
+
+Except in the finite-separation assertion 91.7, assume $|T_n-na_*|\le MN$ for a fixed finite $M$, and put $z_n=(T_n-na_*)/N$. Let the observed score partition have half-open interval bins, with threshold bin
+
+$$
+\mathcal B_n=[T_n-l_nw_n,T_n+r_nw_n),\qquad
+0<E\le l_n,r_n\le B<\infty,\qquad w_n>0,\quad w_n\to0.
+$$
+
+Uniform binning is included by taking its actual width to be $(l_n+r_n)w_n$. Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$, $h_n=N^{-(d-1)}$, $Q_n=w_n^{-1/(d-1)}$, and use $g_H$ from (89.3) and $g_J(z)=(2\pi J)^{-1/2}e^{-z^2/(2J)}$. Constants below depend only on the fixed witness, temperatures and displayed fixed bounds, not on the allowed prior or bin phase; compact critical-width bounds are also fixed when used.
+

@@ -1,0 +1,32 @@
+**定理 91.4 (Critical affine weighted constant and uniform positive loss).** If $0<c_-\le w_n/h_n\le c_+<\infty$, then for all sufficiently large $n$, uniformly over all the stated phases and priors,
+
+$$
+cK_nN^{-(2d-1)}\le\mathcal E_n\le CK_nN^{-(2d-1)}.
+\tag{91.5}
+$$
+
+Set $s=N^{d-1}(W-T_n)$, $y=(k_\perp-nm_\perp)/N$; these coordinates form an affine translate of $\mathcal L_N$. Along any subsequence with convergent bases and reduced shifts giving an affine limit $\mathcal L^{\rm aff}$, $z_n\to z$, and $l_nw_n/h_n\to L>0$, $r_nw_n/h_n\to R>0$, assume only that $-L,R$ avoid its first projection. Then
+
+$$
+\frac{N^{2d-1}\mathcal E_n}{K_n}\longrightarrow
+D\min\left\{
+\sum_{\substack{(s,y)\in\mathcal L^{\rm aff}\\-L\le s<R}}(-s)_+g_H(z-\theta\cdot y,y),\quad
+\sum_{\substack{(s,y)\in\mathcal L^{\rm aff}\\-L\le s<R}}s_+g_H(z-\theta\cdot y,y)
+\right\}.
+\tag{91.6}
+$$
+
+Both sums converge and are strictly positive. Avoidance at zero is unnecessary, and (91.5) needs no endpoint-avoidance assumption.
+
+*Proof.* At each fixed affine label,
+
+$$
+\frac{k-nm}{N}=(z_n+s/N^d-\theta\cdot y,y),\qquad
+N^d\mu_n\{X=k\}\longrightarrow g_H(z-\theta\cdot y,y),\qquad
+N^{d-1}f_n\longrightarrow-Ds.
+$$
+
+The point limit is Theorem 89.1. Packing and its Gaussian upper point bound give uniformly summable vertical tails, even after multiplying by the bounded scaled likelihood factor. On a fixed vertical truncation only finitely many labels occur; endpoint avoidance stabilizes their memberships. The finite-sum limit followed by tail removal proves (91.6). A label at $s=0$ has zero limiting weight. Density of the limiting first projection supplies points in both open halves of the bin, proving strict positivity.
+
+For the upper bound in (91.5), packing and the point bound give total bin mass $O(N^{-d})$, while $|f_n|=O(N^{-(d-1)})$. For the uniform lower bound apply 91.3 to the fixed intervals $(-3Ec_-/4,-Ec_-/4)$ and $(Ec_-/4,3Ec_-/4)$. They lie strictly inside every scaled left and right margin. Each has a point with uniformly bounded $|y|$, whose tilted mass is at least $cN^{-d}$ by the uniform local limit and Gaussian positivity on the resulting compact coefficient region. Its likelihood magnitude is at least $cN^{-(d-1)}$. These two points bound both sign integrals below, uniformly including boundary-resonant phases. This proves (91.5). $\square$
+

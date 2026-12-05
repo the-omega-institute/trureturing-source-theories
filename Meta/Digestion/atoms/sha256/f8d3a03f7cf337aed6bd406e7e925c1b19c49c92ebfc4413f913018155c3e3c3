@@ -1,0 +1,4 @@
+**命题 91.7 (Vanishing below finite separation).** If $w_nn^{d-1}\to0$, then $\mathcal E_n=0$ for every sufficiently large $n$, uniformly over arbitrary threshold locations and all $p_n\in(0,1)$, without the centrality hypothesis.
+
+*Proof.* The physical path bound in Theorem 89.1 gives $|X(w)|\le Cn$ for every reachable word. For two distinct scores, their distinct coefficient vectors therefore have difference of norm $O(n)$; (89.10) separates their scores by at least $cn^{-(d-1)}$. The threshold bin has width at most $2Bw_n$, so eventually contains at most one score. Only one strict likelihood sign can then occur, and (91.2) gives exactly zero loss. This finite identity needs no tilt estimate at an extreme prior. No general assertion is made here when $w_nn^{d-1}$ tends to a positive finite constant, or in the unresolved transition sequences between the stated hypotheses. $\square$
+
