@@ -1,0 +1,268 @@
+VERDICT: APPROVE
+
+Audited target SHA256:
+7624c852c0c1607343171c54c8035d1068ba2e1cca5aacea419cf453bb567177.
+
+I independently checked ../joint-parity-likelihood.txt against the exact
+Theory predecessor a85910d38cc5705d98e1ac091bf09978e5fb142a, especially
+Sections 234 and 237--241, and rederived the estimates in its local proof
+dependencies. I find no substantive mathematical error. The likelihood-
+dependent cuts prove the constant-factor assertion for arbitrary schedules
+with a positive lower bound, including moving thresholds without a strict
+gap. They also prove exact fixed-opening exponent equality for mixing and
+the flattened phase pair. The stated weaker conclusion for the unflattened
+phase pair is justified and does not assert an unproved fixed-phase limit.
+
+The Theory repository is /Users/macstudio/omega/trureturing-source-theories.
+I read the precise pinned blob with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0. The manuscript path is
+docs/develop/theory/ContextualSpacetimeQuantum/
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md.
+Its SHA256 is
+6a12af2ca9e80f2d09d056878baff1a6f20cb73caf44189965f94058a4c78909.
+The relevant lines are preserved in pinned-predecessor-excerpt.txt here.
+The pin leaves parity polynomial order and the fixed-opening correction
+open; this audit verifies the additional proof rather than attributing
+those new conclusions to the predecessor. No other audit verdict is used
+as mathematical evidence.
+
+The main local dependencies read were joint-support-testing.txt,
+joint-moderate-drift.txt, joint-parity-mixing.txt,
+joint-parity-phase.txt, and support-opening-chernoff.txt. The actual matrix
+pair, parity and phase spectrum were checked directly against the pin.
+The local Cheng--Liu Section 4 extract agrees with the cited comparison,
+but that external comparison is unnecessary for the fixed-opening rate:
+Lemma 238.1 applied to all N+1 B layers already supplies a polynomial
+comparison with L. Source hashes are recorded by exact_replay.py.
+
+1. The count cut and equality cases (target lines 13 and 32--36).
+
+Let h_j be the first n with lambda_n>mu_j and f=ceil(q_* N). Then
+n_j=max(h_j,f). The assumptions a>c>=d and a/b>1 ensure that h_j exists
+in {0,...,N} for the sufficiently small openings in use. Strict inequality
+in its definition is correct: counts with lambda_n=mu_j may be placed in
+X_j without changing the minimum overlap.
+
+Writing w_nj=Tr(P_n Q_j), the cutoff contribution is
+  S_j = sum_{n<n_j} lambda_n w_nj + sum_{n>=n_j} mu_j w_nj.
+If h_j>=f, this is exactly L_{N,j}. If h_j<f, its excess is precisely
+  S_j-L_{N,j} = sum_{h_j<=n<f} (lambda_n-mu_j) w_nj
+             <= Tr[A 1_{high count<f} Q_j].
+This proves the claimed bound, including h_j=f, adjacent lattice counts,
+and exact likelihood equality. It requires no lower bound on |h_j-f|.
+One must apply the lower-tail explanation only in the case where the floor
+is active; the text's case distinction does that.
+
+The normalized A-weighted layer law is a sum of N-j common-slot and j
+rare-slot Bernoulli variables. Its mean fraction converges to p=16/21
+when j/N tends to zero. Uniformly for j/N<=rho, the mean remains above
+q_* by a fixed amount if rho and the openings are sufficiently small.
+A bounded-Bernoulli lower-tail estimate therefore bounds the excess by
+exp(-c4 N) Tr(AQ_j), with c4>0 independent of j, N and small opening.
+This remains valid as the natural likelihood cutoff moves through q_*N.
+
+2. Uniform projection bounds and the two different A orientations
+   (target lines 15 and 21--28).
+
+The high line u has equal component moduli in both paths, so
+|<u,Pi u>|=1/3 exactly, also after the phase rotation. The product of the
+q1 and q2 count projections is bounded by the stated tensor exponential
+expression. For this overlap the one-slot logarithmic norm is exactly
+  t/2 + asinh(sinh(t/2)/3) = (2/3)t+O(t^3).
+Thus a fixed positive angle exponent works uniformly for every n_j>=f,
+both for F_j F'_j and F0 F'_j. No likelihood-dependent threshold can
+weaken this angle bound. For large N the join obeys
+G_j<=2(F_j+F'_j), and V_j=F'_j X_j F'_j on Ran F'_j is bounded below
+by 1-||F_jF'_j||^2. The inverse formula in line 22 follows by taking
+the orthogonal sum Ran F_j plus Ran(X_jF'_j).
+
+On Q_j the correction contains
+F'_jX_jQ_j=F'_jQ_j-F'_jF_jQ_j. In mixing its first term is zero.
+For the second, the bound A X_j<=theta_j and
+theta_j Tr(F_jQ_j)<=Tr(AQ_j) give an exponentially small weighted
+Hilbert--Schmidt square. The squared triangle inequality gives the
+displayed 2 Tr(AX_jQ_j) plus the exponential residue. This argument
+does not substitute an unweighted dimension bound for the A cost.
+
+The conjugate orientation needs the stronger split at F0. Since A, F0
+and X_j commute, their two spectral pieces are orthogonal for the A
+quadratic form, and
+  ||A^(1/2) X_j F'_j||^2
+   <= lambda_{ceil(q0 N)} + theta_j ||F0F'_j||^2.
+The first scalar divided by theta_j is bounded by
+(a/b)^[-(q_*-q0)N+O(1)], uniformly in j. The second is controlled by
+the angle estimate. Combining this with
+theta_j Tr(F'_jQ'_j)<=Tr(A'Q'_j)=Tr(AQ_j)
+proves the required second-orientation cost. Its initial term is
+Tr(AQ'_j), not Tr(AQ_j). Confusing these two terms would invalidate
+the argument; the submitted proof keeps them separate.
+
+For phase, F'_j Q_j and F_j Q'_j need not vanish. Expanding the exact
+count projectors gives at most 4^N pairs of placements. Each placement
+has at least f-M high-versus-common slots, each of norm O(|delta|).
+Consequently the operator bound is 4^N(C0|delta|)^(f-M). Squaring and
+multiplying by 3^N bounds every needed Hilbert--Schmidt square. The
+inverse V_j has a uniform bound, and no inverse power of theta_j is
+needed on these approximate-zero terms. A prescribed absolute error
+exp(-DN) can therefore be obtained by choosing the phase neighborhood
+after D and rho have been fixed. On schedule (A) these errors are
+superexponential uniformly in sigma_N>=sigma_min.
+
+3. The constructed measurement really is even (target lines 13, 17,
+   28 and 30--31).
+
+The w sectors reduce Q_j, Q'_j and parity. They need not reduce A,
+F_j or G_j in the phase case, so the extra factor I-W is necessary.
+The proof uses it correctly. Restricting the original two alternative
+families to I-W gives individually orthogonal layer decompositions.
+In a sector with l>r0N their mutual product norm is at most
+  (N+1) exp{N[h_bin(rho)+2rho log3-r0 log3]}.
+Choosing h_bin(rho)+2rho log3<r0 log3 makes this tend to zero.
+The unmodified addition map thus has least singular value at least
+sqrt(3/4) for all large N.
+
+For each restricted layer, the retained spectral subspace of QG_jQ has
+||G_j v||^2<=delta0||v||^2. Since v is orthogonal to W, replacing it
+by (I-W)(I-G_j)v perturbs the combined map by at most
+sqrt(2(M+1)delta0)=1/4. Its squared least singular value is at least
+g=(sqrt(3/4)-1/4)^2>0. Hence its range projection is bounded by
+g^{-1} UU*, including when some or all retained subspaces are empty.
+The range lies in I-W, so adding W is an orthogonal addition of ranges.
+
+Parity swaps the two restricted families at the same j and conjugates
+their compressions, because G_j and W are even. It therefore swaps
+their retained spectral subspaces and intertwines the modified maps.
+Their combined range and Ran W are invariant under S. The orthogonal
+projection T onto their sum is Hermitian, idempotent and commutes with
+S; T and I-T are a genuine binary POVM. Extending T by zero on the
+vacuum-containing tensor basis assigns that zero-probability complement
+to the null and preserves physical parity.
+
+For the A cost, inserting I-W is legitimate without a commutation claim:
+for any column contraction H, the squared norm of A^(1/2)(I-W)H is
+at most twice the squared norm of A^(1/2)H plus 2 Tr(AW), since
+WHH*W<=W. There are only 2(M+1) columns in the direct-sum sense.
+For B, a retained v is approximated by its image with squared error
+||(I-W)G_jv||^2<=||G_jv||^2; the removed dimension is bounded by
+delta0^{-1}Tr(QG_j). W itself is fully accepted. These facts give
+the stated linear-in-M+1 weighted B loss, plus the discarded trace.
+Restricting Q to I-W only decreases its trace against the positive G_j.
+
+4. Parameter order and residual exponents (target lines 17, 28, 38--40).
+
+The admissible order is q0,q_* first, then r0, then rho, then the opening
+neighborhood. In particular rho must be small compared with c3 and c4,
+not merely smaller than q_*. This is compatible with every other bound.
+An explicit feasibility witness is
+  q0=7/10, q_*=11/15, r0=1/20, rho=1/1000000.
+For t=1/20, sinh(x)<=x+x^3 and asinh(x)<=x imply the exact angle
+exponent lower bound
+  t[(q0+q_*)/2-2/3]-t^3/24 = 479/192000 > 0.00249.
+One can therefore take c3=1/250 after reducing the opening neighborhood;
+the cutoff ratio exponent (q_*-q0)log(a/b) has a much larger limit.
+If the Bernoulli mean differs from p by at most (p-q_*)/2, Hoeffding
+gives c4 at least 2[(p-q_*)/2]^2>1/3000, so c4=1/3000 is available.
+The entropy h_bin(rho) is about 0.000014816, smaller than both.
+The large-sector exponent is about 0.054914>0.
+
+At zero opening the small-sector A trace has exponent
+D_Ber(r0||5/6), about 1.51277, greater than C=log(9/7), about 0.251314.
+This remains true with a margin at small fixed opening. The conjugate
+alternative family's common-slot A mass tends to 1/3. Its retained
+trace has exponent at least
+log3-h_bin(rho)-rho log2+o_open(1)>C.
+For the original family, rare/common A mass tends to 2/7<1, giving
+H_N=sum_{j<=M}Tr(AQ_j)
+ <=(N+1)(m+o_open(1))^N exp(N h_bin(rho)).
+Thus multiplying H_N by exp(-min(c3,c4)N) leaves an exponent strictly
+greater than C. All polynomial column factors can be absorbed in a
+smaller positive margin.
+
+Only after these choices must the opening be reduced enough that
+D_Ber(rho||d)>C+1 and the phase approximate-zero residue has D>C+1.
+Both are possible: d tends to zero and f/N-M/N>=q_*-rho>0. There is
+no circular dependence. The sufficiently-small range can be very small;
+the proof makes an existence claim, not a quantitative practical range.
+For fixed openings, o_open(1) denotes a small fixed number, and the
+choice of neighborhood makes it smaller than the established margins.
+
+5. Schedule (A), sharp normal/moderate levels and fixed-opening rates.
+
+For sigma_N>=sigma_min>0 choose one finite M with
+(M+1)sigma_min>C in mixing, or 2(M+1)sigma_min>C in phase. The rare
+tail is bounded by binom(N,M+1)d_N^(M+1)=o(m^N), uniformly over the
+schedule. The retained A traces sum to O(N^M m^N); every exponential
+residue times this sum is o(m^N). The j=0 overlap is asymptotic to m^N
+uniformly, since its tilted likelihood log ratio divided by N tends
+in probability to tau=log3-p log4>0. The construction consequently gives
+  L/4 <= optimal unrestricted risk <= optimal even risk <= K L,
+with K and the sufficiently-large-N threshold depending on sigma_min
+and fixed construction choices, not the particular schedule.
+This proves (A) even when sigma_N oscillates or the moving count cuts
+approach equality. It transfers the normal and logarithmic moderate-
+drift orders from the exact layer formulas. It does not identify the
+optimal risk's leading constant with the overlap's leading constant.
+
+For fixed opening, take M=floor(rho N). The preceding estimates give
+optimal even risk <= O(N+1)L+O(exp(-(C+eta)N)) for some eta>0.
+The j=0 tilted likelihood still has a positive mean margin near tau,
+so L>=exp[-(C+o_open(1))N+o_N(N)]. The residue is negligible relative
+to L after one further reduction of the opening neighborhood. The lower
+bound L/4 and the polynomial upper factor prove equality of logarithmic
+rates. To identify the rate of L without Cheng--Liu, apply the pin's
+finite-layer comparison with all N+1 positive B layers: its factor is
+O(N+1) and its discarded trace is zero. The ordinary fixed-state
+quantum Chernoff theorem then identifies this rate as C_epsilon, or
+the fixed flattened phase Chernoff exponent. Both parity limits exist.
+
+6. Flattening and the truthful full-phase conclusion (lines 7, 9, 42).
+
+For the actual phase matrix in Section 240, its rare vector is
+D_delta v_- and its rare eigenvalue is d_delta=(1-cos(delta/3))/3.
+Replacing only the two common roots by c_delta=(1-d_delta)/2 keeps
+the whole original eigenbasis, including the rare line. Thus
+  (1-K|delta|) B_flat <= B_actual <= (1+K|delta|) B_flat.
+This is a relative spectral comparison, not an additive trace-distance
+estimate. After N tensors it bounds the risk of every individual effect,
+including every even effect, and hence each optimum. The unchanged
+nonnegative null cost is covered because the lower multiplier is <=1
+and the upper multiplier is >=1. The same scalar inequalities bound L
+term by term in the shared eigenbasis using min(a,l b)>=l min(a,b)
+for 0<=l<=1 and its upper counterpart. Degeneracy of the flattened
+common roots causes no problem because L is basis-independent there.
+
+On schedule (A), N|delta_N|->0 uniformly, so these comparisons give
+relative 1+o(1) bounds for each risk optimum and overlap. At fixed small
+delta they give only exp(O(N|delta|)) bounds, hence an O(|delta|)
+displacement of liminf and limsup exponents. The unrestricted actual
+and flattened exponents differ by at most the same order, so the actual
+parity exponents differ from the actual unrestricted exponent by
+O(|delta|). Restricting effects also makes their exponents no larger
+than the unrestricted exponent. The submitted statement correctly
+leaves existence of the actual fixed-delta parity limit unasserted.
+Since |delta|=o(1/L) for L=log(54/delta^2)+O(delta^2), both bounds
+inherit the complete displayed 1/L expansion, including its constant
+term. No stronger full-phase equality follows from this argument.
+
+Exact replay and scope of verification.
+
+Run python3 -B exact_replay.py from this seat; replay-output.json records
+PASS for 1,584 cutoff cases, including 1,464 exact likelihood equalities.
+It checks exact rational count weights for the physical mixing
+and rotated flattened phase paths, strict/equality cutoff identities,
+raised-floor errors, and rare-position union bounds. It also constructs
+the actual spectral-filtered N=2,M=0 mixing projection and verifies its
+Hermiticity, idempotence, parity, complement and exact risk. An exact
+rational point on the phase unit circle checks the rare eigenspace,
+flattening, rotation, fixed high-line angle, join-complement identity,
+and a relative spectral bracket. In that example W does not commute
+with G, explicitly confirming why the I-W insertion is needed.
+
+The replay's finite matrices illustrate identities; they do not replace
+the asymptotic estimates established above, or claim small N satisfies
+the large-sector 1/4 angle bound. No Lean/kernel verification is claimed.
+I changed no source outside this seat, ran no builds, dispatched no
+workers, and performed no publication. No worktree, download or disposable
+test tree was created. This seat's review, pinned excerpt and replay are
+retained as the requested audit evidence; the required runner envelope
+and completion sentinel are written separately in the given attempt path.

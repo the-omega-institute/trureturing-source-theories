@@ -1,0 +1,266 @@
+VERDICT: APPROVE
+
+I independently checked ../joint-moderate-drift.txt against Theory #470,
+a85910d38cc5705d98e1ac091bf09978e5fb142a. The moderate-deviation formula,
+the two-layer reduction, the loop-phase extension, and the logarithmic
+crossover constant are correct. The displayed exact coefficient belongs
+to the Nussbaum–Szkoła overlap, as the draft explicitly says; the argument
+proves the quantum risk only up to constant factors. No parity-constrained
+moderate-window statement is needed or established by this draft.
+
+There is one nonblocking wording clarification at line 15: the change
+sqrt(Nv) to sqrt((N-k)v) costs O(a_N/sqrt(N)); changing the centering Np to
+(N-k)p also contributes the fixed constant kp. That constant is already
+covered by the preceding uniform O(1), so the formulas and proof survive
+unchanged. Saying "the square-root substitution" would be more precise
+than "the N versus n substitution."
+
+Source and scope
+
+GitHub's read-only PR metadata identifies #470 as merged at the requested
+SHA. I read the exact commit locally with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0 in the source-theories repository, without fetching
+objects or changing that checkout. The audited manuscript is
+  docs/develop/theory/ContextualSpacetimeQuantum/
+    WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md
+Its full committed bytes have SHA256
+  6a12af2ca9e80f2d09d056878baff1a6f20cb73caf44189965f94058a4c78909.
+The draft audited here has SHA256
+  dcfb8028041fc617de73867e16cc50f0440854884832241933ab88250a2a60cb.
+The relevant pinned text, including §§237–240, is preserved with original
+line numbers in pinned-source-excerpt.txt; source-pin.json records the pin.
+
+I checked the exact layer law in §239, the finite projection in §238,
+and the phase spectral data in §240. The local joint-support-testing.txt
+has the same law and constants. The fixed physical vectors are
+v_+=(1,1,1)/sqrt(3), v_-=(1,1,-1)/sqrt(3), with squared overlap 1/9.
+In particular
+  p=16/21, v=80/441, lambda=log(4), m=7/9,
+  tau=log(3)-(16/21)log(4)=0.0423880135291457... > 0.
+
+Exact cutoff and bounded rare-slot shifts
+
+For the mixing path the single-copy eigenvalues are
+  A: a_e=(2-e)/3, b_e=(1+e)/6;
+  B: c_e=(3-e)/6, d_e=e/3.
+The exact A-weighted layer masses and Bernoulli parameters are
+  m_e=(7-e)/9, n_e=(2+e)/9,
+  p_e=8(2-e)/[3(7-e)], q_e=(2-e)/[3(2+e)].
+Thus §239's kth layer is exactly
+  binom(N,k) m_e^(N-k) n_e^k E min(1,exp(log(mu_k/alpha_K))),
+where K=Z+R, Z~Bin(N-k,p_e), R~Bin(k,q_e), independently, and
+mu_k=c_e^(N-k)d_e^k, alpha_K=a_e^K b_e^(N-K).
+
+Since sigma_N tends to the positive constant tau/k, e_N is exponentially
+small. Coupling Z to Bin(N-k,p) costs at most (N-k)|p_e-p|=O(Ne_N).
+If a_N<=C sqrt(log N), the proposed tail is at least a positive constant
+times N^(-C^2/2)/sqrt(log N) eventually. The coupling error is negligible
+relative to this tail, not merely negligible in absolute probability.
+
+Put a=a_N, n=N-k and condition on R=r, 0<=r<=k. The exact log likelihood
+is affine decreasing in Z with slope lambda_e=log(a_e/b_e)=lambda+O(e_N).
+Its zero, before integer rounding, is
+  Np-a sqrt(Nv)+k log(2/3)/lambda-r+O(Ne_N).
+Consequently the greatest integer T_r on which the ratio is at least one
+satisfies, uniformly over all r,
+  T_r=np-a sqrt(nv)+b_{N,r},
+  b_{N,r}=kp+k log(2/3)/lambda-r+O(1)+O(a/sqrt(N)).
+Here the O(1) includes a rounding error of magnitude at most one, and the
+last term tends to zero. All b_{N,r} are uniformly bounded. This verifies
+the sign of the drift, the constant k log(2/3), and the effect of every
+rare-slot count. One can keep the exact q_e weights: uniformity in r means
+their sum is one, with no additional leading coefficient.
+
+Uniform Stirling estimate and left-tail summation
+
+Write f(l)=P(Bin(n,p)=l), T=np-a sqrt(nv)+b_N with |b_N| bounded, and
+beta_N=a/sqrt(nv). Then beta_N tends to zero. Uniform Stirling, since
+T/n stays in a compact subinterval of (0,1), gives
+  log f(T)=-n D(T/n||p)-0.5 log(2 pi n (T/n)(1-T/n))+O(1/n).
+The Taylor remainder is uniform and
+  n D(T/n||p)=a^2/2+O((a+a^3)/sqrt(n)+1/n).
+The error tends to zero under the stated a=O(sqrt(log N)) hypothesis.
+Also (T/n)(1-T/n)=v(1+o(1)). Hence, including all bounded shifts,
+  f(T)~exp(-a^2/2)/sqrt(2 pi n v).
+No lattice-dependent constant survives this estimate.
+
+For h>=1 the exact backward ratio is
+  f(T-h)/f(T)=product_{i=0}^{h-1}
+                  [(T-i)(1-p)/((n-T+i+1)p)].
+For any fixed B, uniformly for 0<=h<=B/beta_N, taking logarithms gives
+  log(f(T-h)/f(T))=-beta_N h
+              +O(h a^2/n+h^2/n+h/n).
+This bound is slightly sharper than the draft's allowed h/sqrt(n) term;
+either bound tends to zero uniformly on this range. Indeed the three
+terms in the sharper bound are O_B(a/sqrt(n)+1/a^2+1/(a sqrt(n))).
+The fixed-B partial sum is therefore asymptotic to
+  f(T)(1-exp(-B))/beta_N.
+
+To justify the rest of the sum, the backward ratios decrease with i.
+Their first value is
+  r_0=exp(-beta_N+o(beta_N)) < 1.
+For H=floor(B/beta_N), their monotonicity bounds the remaining sum by
+  f(T) r_0^(H+1)/(1-r_0).
+After division by f(T)/beta_N its limsup is at most exp(-B). First take
+N to infinity for fixed B, then B to infinity. This proves
+  P(Z<=T)~f(T)/beta_N
+          ~exp(-a^2/2)/(sqrt(2 pi) a).
+In particular the proof controls the entire remainder rather than using
+a local ratio estimate outside its valid range.
+
+The likelihood-weighted overshoot
+
+Let rho_T=mu_k/alpha_(T+r). The exact slope and the cutoff convention give
+  1<=rho_T<exp(lambda_e),
+  mu_k/alpha_(T+h+r)=rho_T exp(-lambda_e h), h>=1.
+The successive forward mass ratios decrease with their location, and
+  f(T+1)/f(T)=1+O(a/sqrt(n)).
+It follows that, uniformly over bounded cutoff shifts and rare counts,
+  sum_{h>=1} f(T+h) rho_T exp(-lambda_e h)=O(f(T)),
+because the combined successive ratio is at most
+  exp(-lambda_e)[1+O(a/sqrt(n))] -> 1/4 < 1.
+This is smaller than the left tail by O(beta_N)=o(1). In particular no
+factor such as (1-exp(-lambda))^(-1) belongs in the leading Gaussian
+tail coefficient. The convention at an exact integer tie affects only
+a single mass and is likewise negligible.
+
+Combining this with the coupling and
+  binom(N,k)m_e^(N-k)n_e^k
+       ~m^N N^k (2/7)^k/k!
+gives exactly line 7 of the draft, including sqrt(2 pi), k!, and 2/7.
+
+Other layers and the quantum projection
+
+For each fixed j<k the limiting log-likelihood gap at its typical count
+is tau-j tau/k>0; its expectation tends to one exponentially fast. For
+each fixed j>k the gap is strictly negative, and a bounded-Bernoulli
+concentration estimate makes its expectation exponentially small.
+
+To control all j>k together, take any eventual positive lower bound
+sigma_* on sigma_N, and a fixed M>=k with (M+1)sigma_*>log(9/7). The
+discarded B trace is at most binom(N,M+1)d_e^(M+1). Dividing it by m^N
+leaves a polynomial times a strictly decreasing exponential. Each
+discarded overlap term is at most its B trace. The finitely many retained
+j>k have the strict gaps just described. Thus the total of all j>k is
+exponentially small relative to m^N. The leading lower layer is k-1,
+including the case k=1, when it is the zeroth layer. Lower layers below
+k-1 are smaller by at least one power of N. Therefore
+  L_N=(1+o(1))(L_{N,k}+L_{N,k-1}).
+
+The pinned Lemma 238.1 gives, with J=M+1,
+  L_N/4 <= R*_N <= [(1+16J) sum_{j=0}^M L_{N,j}+discarded trace]/2.
+Its projection is physical: filtering each Q_j by the compression of
+F_j=1_(mu_j,infinity)(A) with cutoff 1/(16J) changes the orthogonal
+addition map by norm at most 1/4, giving Gram lower bound 9/16. The
+resulting range projection bounds the A cost by 16/9 times the low-A
+overlap; the removed dimensions and kept-vector distances bound the B
+cost by (1+16J) times the other overlap. Its constant depends on the
+fixed retained layer count, not on N. This applies unchanged here and
+proves precisely the draft's constant-factor quantum-risk statement.
+
+Exact crossover constants
+
+In the window a_N^2=2 log N-log log N+c+o(1),
+  exp(-a_N^2/2)=N^(-1) sqrt(log N) exp(-c/2)(1+o(1)),
+  sqrt(2 pi) a_N~sqrt(4 pi log N).
+Consequently
+  N exp(-a_N^2/2)/(sqrt(2 pi) a_N)->exp(-c/2)/sqrt(4 pi).
+Adding the two layers gives exactly lines 11–12. The logarithms are
+natural; the minus sign on log log N and sqrt(4 pi) are both correct.
+There is no residual factor of lambda, v, q_e, or a lattice span.
+
+More explicitly, the ratio of the two contributions tends to
+  L_{N,k}/L_{N,k-1} -> exp(-c/2)/(7 k sqrt(pi)).
+Thus any fixed real c gives comparable layers. Exact equality of their
+limiting contributions occurs at
+  c_equal=-2 log(7 k sqrt(pi)).
+For k=1 this is -5.036550183960027..., and for k=2,3 it is respectively
+-6.422844545079918... and -7.233774761296246.... The corresponding mixing
+drift is
+  sigma_N=tau/k+[lambda sqrt(v)/(k sqrt(N))]
+                       sqrt(2 log N-log log N+c+o(1)).
+These are constants for the overlap crossover; the constant-factor risk
+comparison does not specify an exact quantum-risk crossover constant.
+
+Loop-phase path and transfer to its exact overlap
+
+For the original R(pi+delta) of §240, direct spectral calculation gives
+  d_delta=(1-cos(delta/3))/3=delta^2/54+O(delta^4),
+  v_delta=(exp(i delta/3),exp(-i delta/3),-1)/sqrt(3),
+  s_delta=|<v_+,v_delta>|^2=(2 cos(delta/3)-1)^2/9
+                                       =1/9+O(delta^2).
+The other two eigenvalues are 1/2+O(|delta|). The matrix still has the
+same two one-mode restrictions and purity 1/2 as R(0); the varying entry
+connects u_1 and u_2 and disappears from either one-mode reduction.
+
+Flattening those common roots to c_delta=(1-d_delta)/2 retains the rare
+root and a common eigenbasis with the true alternative. Write B and Bf
+for the N-copy alternatives. For some fixed C and all sufficiently small
+delta,
+  l_N Bf<=B<=u_N Bf,
+  l_N=(1-C|delta|)^N, u_N=(1+C|delta|)^N.
+Here l_N<=1<=u_N. For each effect the unchanged nonnegative null cost
+and the alternative cost give
+  l_N R_f(T)<=R_true(T)<=u_N R_f(T).
+Taking infima preserves these bounds. For the overlap use the common
+eigenbasis and the scalar inequality
+  l_N min(alpha,beta_f)<=min(alpha,beta_true)
+                                     <=u_N min(alpha,beta_f).
+Summing with the nonnegative spectral overlap weights proves the same
+comparison for L. This remains valid after regrouping the split common
+roots into layers counted by their number of rare slots. It does not
+assume that flattening preserves the original alternative's purity.
+
+On the proposed phase sequence sigma_N tends to tau/(2k)>0, so
+N|delta_N| tends to zero and l_N,u_N tend to one. Thus both the exact
+overlap and exact optimal risk are within relative 1+o(1) of their
+flattened counterparts. An additive trace-distance bound alone would
+not have sufficed against the exponentially small risks; the spectral
+multiplicative comparison is the appropriate argument.
+
+For the flattened pair the A-weighted masses and parameters are
+  m_delta=(2/3)(1-s_delta)+(1/6)(1+s_delta)=7/9+O(delta^2),
+  n_delta=(2/3)s_delta+(1/6)(1-s_delta)=2/9+O(delta^2),
+  p_delta=16/21+O(delta^2), q_delta=1/3+O(delta^2).
+Also, uniformly in the total count K,
+  log(mu_k/alpha_K)
+    =N(tau-2k sigma_N)-(K-Np)lambda-k log(27)+O(N delta_N^2).
+Indeed log d_delta=-2 sigma_N N-log(54)+O(delta_N^2) and
+log c_delta=-log(2)+O(delta_N^2), so the finite per-rare-slot constant
+is log(2/54)=-log(27). Its resulting cutoff shift is bounded. It cannot
+produce a factor 27^(-k) in the moderate tail's leading coefficient.
+
+The common-slot coupling now costs O(N delta_N^2), again exponentially
+negligible relative to the tail. Everything above applies with
+  a_N=2k sqrt(N)(sigma_N-tau/(2k))/(lambda sqrt(v)).
+The coefficients and c_equal remain the same, while the coefficient
+lambda sqrt(v)/(k sqrt(N)) in the mixing drift becomes
+lambda sqrt(v)/(2k sqrt(N)) in the phase drift. This verifies line 19
+including its factor 2 and the shift -k log(27).
+
+Replay and completion
+
+replay.py independently evaluates the binomial sums by cutoff-mass
+ratios, using 70-digit log-gamma arithmetic for the cutoff masses. Its
+left-tail truncation has an explicit geometric remainder bound; all
+used damped right ratios are at most 1/2, so the omitted terms after
+100 are negligible. It checks 36 moderate cases on both paths, 36
+crossover cases for k=1,2,3 and c=0 or c_equal, and 27 bounded-shift/local
+ratio cases. These use N=10^4,10^6,10^8. Twelve additional matrix cases
+check the exact phase rare eigenvector, the purity, and the multiplicative
+overlap and finite Helstrom-risk bounds for N=1,2,3.
+
+All checks passed; replay-output.json retains the actual values. The
+Gaussian tail equivalence converges slowly when a grows only like
+sqrt(log N). For example, at N=10^8, k=3 and c_equal, the numerical
+mixing layer ratio is about 1.140, converging to the proved limit 1.
+The replay is finite numerical evidence, not a replacement for the
+uniform estimates and double-limit remainder proof above. No Lean or
+kernel verification is claimed.
+
+I changed no source outside this review seat, created no new seat or
+worktree, ran no build, and made no repository publication. The requested
+review, replay and source-pin evidence are retained in this seat. No
+download package, build cache, or disposable staging tree was created.
+Only the explicitly required result envelope and completion sentinel
+are written to the runner-owned attempt directory.

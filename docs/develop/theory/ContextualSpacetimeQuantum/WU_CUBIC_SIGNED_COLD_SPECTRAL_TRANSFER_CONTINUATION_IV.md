@@ -2292,3 +2292,104 @@ The matrix pair and its zero-eigenvalue parity test come from §§233–234. The
 The fixed-parameter audit approved Theorem 237.1 and supplied the loop-phase opening and the block test for the leading parity exponent. The independent joint investigation derived the same polynomial order with a separate spectral filter and replay. A further native Codex audit approved the direct finite-layer construction and the joint asymptotic. The Pro seat located the dimension-free Cheng–Liu comparison, which was checked in the original v1 text. [Fixed-parameter audit](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/opening-audit/review.txt) · [Joint derivation](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/joint-audit/review.txt) · [Joint proof audit](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/joint-proof-audit/review.txt) · [Local exact replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/joint-support/replay.py)
 
 ## 追加锚（本行以下为增补区）
+
+## 242. Count cutoffs in the two parity orientations
+
+Retain the no-vacuum qutrit and the two opening paths of §§237 and 240. Write $m=7/9$, $C=-\log m$, $p_0=16/21$, and $\tau=\log3-p_0\log4$. In the phase path conjugate both states by $D_\delta^\ast$ with $D_\delta=\operatorname{diag}(e^{i\delta/3},e^{-i\delta/3},1)$. This diagonal change of coordinates commutes with parity. It puts the rare line and its parity image at the fixed lines $v_-$ and $v_+$ from §234. Write $A,B$ for the resulting $N$-copy states, $S=\Pi^{\otimes N}$ for total parity, and $A'=SAS$. A spectral layer $Q_\nu$ of $B$ has weight $\mu_\nu$ and parity image $Q'_\nu=SQ_\nu S$. One may keep separate orthogonal tensor count layers when their eigenvalues coincide. The null has one-slot high line $u$, high eigenvalue $a$, and two equal low eigenvalues $b$. Its parity image has high line $\Pi u$ with $|\langle u,\Pi u\rangle|=1/3$. The null count-$n$ eigenvalue is $\lambda_n=a^n b^{N-n}$. All estimates below use positive openings sufficiently close to the original pair.
+
+**Lemma 242.1 (even cutoffs with two orientation bounds).** Fix $2/3<q_0<q_*<p_0$ and retain alternative layers whose rare count is at most $M\le \rho N$ for a sufficiently small fixed $\rho>0$. For a retained layer let $F_\nu$ be the null high-count projection at the first threshold $n_\nu$ with $\lambda_{n_\nu}>\mu_\nu$, increased if necessary to $\lceil q_*N\rceil$. Write $F'_\nu=SF_\nu S$, $G_\nu=F_\nu\vee F'_\nu$, $X_\nu=I-F_\nu$, and $\theta_\nu=\lambda_{n_\nu}$. Then $G_\nu$ is even. For some $c>0$, uniformly in the retained layers and all sufficiently small openings,
+$$
+\begin{aligned}
+\operatorname{Tr}\bigl[A(I-G_\nu)Q_\nu(I-G_\nu)\bigr]
+ &\le 2\operatorname{Tr}(AX_\nu Q_\nu)+O(e^{-cN}\operatorname{Tr}(AQ_\nu))+O(e^{-DN}),\\
+\operatorname{Tr}\bigl[A(I-G_\nu)Q'_\nu(I-G_\nu)\bigr]
+ &\le 2\operatorname{Tr}(AQ'_\nu)+O(e^{-cN}\operatorname{Tr}(AQ_\nu))+O(e^{-DN}),\\
+\mu_\nu\operatorname{Tr}(Q_\nu G_\nu)
+ &\le 2\mu_\nu\operatorname{Tr}(Q_\nu F_\nu)+O(e^{-DN}).
+\end{aligned}
+$$
+Here any desired fixed $D>0$ is allowed by reducing the admissible opening.
+
+Proof. For high-line projections $P,P'$ onto $u,\Pi u$, and their corresponding tensor count cutoffs $E_1,E_2$ at fractions $q_1,q_2$, respectively, insertion of their exponential count weights gives
+$$
+\|E_1E_2\|\le
+ e^{-t(q_1+q_2)N/2}\|e^{tP/2}e^{tP'/2}\|^N,\qquad t>0 .
+$$
+The logarithm of the one-slot norm is $2t/3+O(t^2)$ since the largest eigenvalue of $P+P'$ is $4/3$. Thus the angle between $F_\nu$ and $F'_\nu$ is exponentially small uniformly in $\nu$. The same holds for $F_0$ and $F'_\nu$ where $F_0$ is the null cutoff at fraction $q_0$. The addition map on the two high-count spaces has Gram lower bound $1-\|F_\nu F'_\nu\|$. Its range projection consequently obeys $G_\nu\le2(F_\nu+F'_\nu)$ for large $N$.
+
+In the mixing path, $F'_\nu Q_\nu$ and $F_\nu Q'_\nu$ vanish because their high-line count would have to be at once at most $M$ and at least $q_*N$. In the rotated phase path, the high lines of the cross orientations are within $O(|\delta|)$ of the respective rare lines. Expand both coarse count projections by selected positions. At least $\lceil q_*N\rceil-M$ slots in each product pair a high line with the orthogonal complement of its nearby rare line. Its total norm is bounded by $4^N(O(|\delta|))^{\lceil q_*N\rceil-M}$, even for a finer subprojection of a count layer. This gives arbitrarily fast exponential decay at small fixed $|\delta|$ and also bounds the Hilbert–Schmidt norms after a factor at most $3^{N/2}$.
+
+On the range of $F'_\nu$, let $V_\nu=F'_\nu X_\nu F'_\nu$, whose lower bound is $1-\|F_\nu F'_\nu\|^2$. The complementary join projection is
+$$
+I-G_\nu=X_\nu-X_\nu F'_\nu V_\nu^{-1}F'_\nu X_\nu.
+$$
+On $Q_\nu$ the correction uses $F'_\nu X_\nu Q_\nu=F'_\nu Q_\nu-F'_\nu F_\nu Q_\nu$. The first term has the arbitrarily fast decay just proved. For the second use $\|A^{1/2}X_\nu\|^2\le\theta_\nu$ and $\theta_\nu\operatorname{Tr}(F_\nu Q_\nu)\le\operatorname{Tr}(AQ_\nu)$. This yields the first bound. On $Q'_\nu$, the contribution $X_\nu Q'_\nu$ has the same leading trace bound as $Q'_\nu$, by the cross-product estimate. For the correction use
+$$
+\|A^{1/2}X_\nu F'_\nu\|^2
+ \le \lambda_{\lceil q_0N\rceil}+\theta_\nu\|F_0F'_\nu\|^2
+ =O(e^{-cN}\theta_\nu)
+$$
+and $\theta_\nu\operatorname{Tr}(F'_\nu Q'_\nu)\le\operatorname{Tr}(A'Q'_\nu)=\operatorname{Tr}(AQ_\nu)$. Apply the squared-triangle bound with leading term $A^{1/2}Q'_\nu$ and combine the two corrections before bounding their squared norm. Taking the trace of the join bound proves the last inequality. $\square$
+
+## 243. One parity measurement for the retained likelihood layers
+
+**Theorem 243.1 (parity preserves the joint risk order and the small-opening Chernoff exponent).** For either opening, if its opening parameter is $e^{-\sigma_N N}$ with $\inf_N\sigma_N>0$, the optimal parity-preserving equal-prior risk is comparable to the unrestricted risk with constants independent of $N$ and of the sequence subject to that lower bound. This gives the integer powers and the normal drift of §§239–240 under total parity. For each sufficiently small fixed positive mixing parameter and each sufficiently small fixed nonzero phase displacement, the limiting parity-preserving exponent equals the unrestricted Chernoff exponent of the actual states. The fixed-parameter expansion in §§237 and 240 therefore also holds for parity.
+
+Proof. Put $w=(1,-1,0)/\sqrt2$ and let $W$ project onto the tensor sectors with at most $\lfloor r_0N\rfloor$ positions outside the $w$ line, where $r_0>0$ is fixed and small. The two full truncated alternative supports commute with $W$. In a sector with $\ell>r_0 N$ positions outside that line, they have product bases in which at most $M$ positions use a rare line. For both orientations the remaining common lines have inner product of modulus $1/3$. The product of the two truncated support projections in this sector therefore has norm at most
+$$
+\left(\sum_{j\le M}\binom{\ell}{j}\right)3^{-(\ell-2M)} .
+$$
+For $M\le\rho N$, choose $\rho$ small enough that $h_{\rm bin}(\rho)+2\rho\log3<r_0\log3$ with $h_{\rm bin}$ the binary entropy. The last bound is then at most $1/4$ for all large $N$ after restricting to $I-W$.
+
+Let $J$ be the number of retained layers in each orientation and set $\eta=1/(128J)$. In each full layer $Q$ of either orientation retain the spectral subspace $U_Q$ of $Q(W+G_\nu)Q$ inside $\operatorname{ran} Q$ at eigenvalues at most $\eta$. Form the addition map with columns
+$$
+v\in U_Q\longmapsto (I-W)(I-G_\nu)v .
+$$
+Within each orientation the unmodified addition map is isometric. Its $W$ component has norm at most $\sqrt{J\eta}$, by the column bound and Cauchy–Schwarz. The cross Gram block of the two unmodified addition maps consequently has norm at most $1/4+J\eta$, by splitting at $W$. Modifying the columns changes the full addition map by norm at most $2\sqrt{2J\eta}=1/4$. It follows that the modified map has a uniform positive Gram lower bound. Define $T$ to project onto its range and onto $\operatorname{ran}W$, which are orthogonal. Parity permutes the two sets of columns and fixes their spectral cutoffs, so $T$ commutes with $S$.
+
+The $A$ cost is bounded by a constant times the sum of the $A$ costs of the columns plus $\operatorname{Tr}(AW)$. Inserting $I-W$ gives at most twice the unprojected column cost plus $2\operatorname{Tr}(AW)$ per column map. In fact, for $Y=(I-G_\nu)R_{U_Q}$ one has $WYY^\ast W\le W$, and the squared-triangle bound applied to $A^{1/2}Y-A^{1/2}WY$ gives the claim. Lemma 242.1 bounds the remaining column costs. For the $B$ cost, a retained unit vector has squared distance from the range at most $2(\|Wv\|^2+\|G_\nu v\|^2)$. The removed dimension in $Q$ is at most $\eta^{-1}\operatorname{Tr}[Q(W+G_\nu)]$. Hence the total retained $B$ cost is bounded by a constant times
+$$
+J\operatorname{Tr}(BW)+J\sum_{\nu}\mu_\nu\operatorname{Tr}(Q_\nu F_\nu)+O(\operatorname{poly}(N)e^{-DN}).
+$$
+Discarded layers cost at most their total $B$ trace. The two costs involving $W$ decay exponentially faster than $m^N$ for small $r_0$ and small openings. Indeed the one-slot $w$ probabilities under $A,B$ tend to $1/6,1/2$, respectively. The total $\sum_\nu\operatorname{Tr}(AQ'_\nu)$ has the same decay for small $\rho$, since its one-slot common probability tends to $1/3$.
+
+Use the exact cutoff $\lambda_n>\mu_\nu$ before clamping. Its two weighted terms $\operatorname{Tr}(AX_\nu Q_\nu)+\mu_\nu\operatorname{Tr}(F_\nu Q_\nu)$ give the spectral minimum overlap from the layer. When clamped at $q_*$, the second term remains bounded by that overlap because the high projection shrinks. The first term is an exponentially small fraction of $\operatorname{Tr}(AQ_\nu)$ on every clamped layer. Under the null-weighted overlap law each common slot has high-line probability tending to $p_0>q_*$, the rare count is at most $\rho N$, and Hoeffding's bound gives the uniform lower-tail estimate. In the flattened phase and mixing models this follows directly from the two-column overlap table. In the exact phase model use its three common/rare species before diagonal conjugation. The normalized eigenvectors are $(e^{i\theta},e^{-i\theta},1)/\sqrt3$ with $\theta=(\phi+2\pi j)/3$, by the three row equations. Both common angles have cosine $1/2$ at $\phi=\pi$, and their squared overlaps with $v_+$ each tend to $4/9$. The high probability in a null-weighted common slot therefore tends to $4a/(4a+5b)=16/21$. This gives the same estimate for every fine count layer.
+
+For the moving schedules, flatten the phase common roots as in §240 and retain a fixed number of rare-count layers such that the discarded rare-binomial tail is $o(m^N)$. The number of columns is bounded, their total $\sum_\nu\operatorname{Tr}(AQ_\nu)$ is $O(N^M m^N)$, and the layer with zero rare count alone gives overlap of order $m^N$. The preceding exponentially small errors are negligible relative to this, and the projection cost is bounded by a constant times the overlap. Lemma 238.1 gives the converse. Comparison in the common eigenbasis with relative tensor factors $1+o(1)$ transfers both the risk and overlap back to the actual phase states.
+
+For fixed openings, retain rare counts at most $\lfloor\rho N\rfloor$. Use the actual common spectral species without flattening in the phase path. There are at most $(N+1)^2$ layers, including orthogonal refinements if eigenvalues coincide. The discarded binomial tail has exponent at least $D_{\rm Ber}(\rho\Vert d)$, where $d$ is the small one-slot rare probability, so its exponent exceeds $C+1$ for sufficiently small openings. The total null mass of retained layers is at most $(N+1)\exp[N h_{\rm bin}(\rho)](m+o(1))^N$ where $o(1)$ here tends to zero with the opening. Choose $q_0,q_*$ first, then $r_0$, and then $\rho$ small compared to the angle and lower-tail exponents. Finally reduce the openings. Each error multiplied by the retained null mass then has exponent strictly greater than $C$ uniformly at sufficiently small openings. On the other hand the overlap at zero rare count has rate $C+o(1)$ as the opening tends to zero. Indeed under the null-weighted law its log-likelihood ratio per slot tends to $\tau>0$, since both common alternative roots tend to $1/2$ and the tilted high probability tends to $p_0$. The risk is therefore bounded above by a polynomial factor times the exact overlap with an exponentially negligible remainder, and below by one quarter of it. Cheng–Liu's comparison and the unrestricted Chernoff theorem give the exact fixed-parameter parity exponent. $\square$
+
+## 244. Logarithmic drift where two adjacent layers contribute
+
+**Theorem 244.1 (two-layer moderate drift).** In the mixing path write $s_N=\sigma_N$ and in the phase path write $s_N=2\sigma_N$. Let $s_N\to\tau/k$ from above for an integer $k\ge1$. Set $v_0=p_0(1-p_0)$ and
+$$
+z_N=\frac{k\sqrt N(s_N-\tau/k)}{\log4\sqrt{v_0}} .
+$$
+If $z_N\to\infty$ and $z_N=O(\sqrt{\log N})$, the $k$th overlap layer has asymptotic
+$$
+\mathcal L_{N,k}\sim
+ m^N N^k\frac{(2/7)^k}{k!}\frac{e^{-z_N^2/2}}{\sqrt{2\pi}\,z_N}.
+$$
+In the crossover window $z_N^2=2\log N-\log\log N+c+o(1)$ the full overlap has limit
+$$
+\frac{\mathcal L_N}{m^N N^{k-1}}\longrightarrow
+\frac{(2/7)^{k-1}}{(k-1)!}+\frac{(2/7)^k}{k!}\frac{e^{-c/2}}{\sqrt{4\pi}} .
+$$
+For both measurement classes the actual risk is comparable to this spectral overlap. The displayed coefficient belongs to the overlap.
+
+Proof. Keep the exact $k$th-layer expression from §239. Conditional on the finitely many rare-slot successes, the cutoff of its geometric likelihood at one is an integer $T=np_0-z_N\sqrt{nv_0}+O(1)$ with $n=N-k$. The square-root substitution changes the unnormalized cutoff by $o(1)$. The centering change contributes the bounded shift $kp_0$. Replacing the common-slot Bernoulli variables by ones with parameter $p_0$ has exponentially small total variation cost. The phase flattening and its fixed likelihood offset from §240 do not change this cutoff beyond $O(1)$. Let $f$ be the binomial mass with parameters $n,p_0$. For $j$ at most a fixed multiple of $\sqrt n/z_N$,
+$$
+\frac{f(T-j)}{f(T)}
+ =\exp\!\left[-\frac{z_N j}{\sqrt{nv_0}}+o(1)\right]
+$$
+uniformly, by multiplying the consecutive ratios $(T-i)(1-p_0)/[(n-T+i+1)p_0]$. Those ratios decrease as one moves left, so a geometric tail bounds the remainder past a large fixed multiple of $\sqrt n/z_N$. Thus the lower tail is asymptotic to $f(T)\sqrt{nv_0}/z_N$. Stirling's formula gives $f(T)\sim e^{-z_N^2/2}/\sqrt{2\pi nv_0}$, since the cubic remainder is $O(z_N^3/\sqrt n)=o(1)$. For the terms above the cutoff, the likelihood decreases geometrically at a rate bounded away from one. The successive binomial growth ratios there are at most $1+O(z_N/\sqrt n)$, so their weighted sum is $O(f(T))$, negligible against the lower tail. These estimates are uniform in the finitely many rare-slot successes.
+
+Use the outside normalization of the $k$th layer from §239. All $j>k$ within a fixed truncation cost exponentially less, the tail beyond it is negligible, and $j=k-1$ has expectation tending to one. At the displayed drift, $N e^{-z_N^2/2}/(\sqrt{2\pi}z_N)\to e^{-c/2}/\sqrt{4\pi}$. The same result holds on the actual phase path by the relative spectral comparison in §240. Theorem 243.1 gives the corresponding risk order under total parity. $\square$
+
+## 245. Sources, replays, and scope
+
+The actual states and unrestricted overlap estimates come from §§237–240. The new estimates use the parity exchange of the exceptional lines and a two-orientation measurement, and lift the overlap comparison to total parity for the specified limits. The fixed-opening result holds in a neighborhood of the originating pair. For the unrestricted one-shot constants the input is Cheng–Liu's harmonic-mean comparison. [Cheng–Liu v1](https://arxiv.org/html/2606.06246v1#S4.Thmshadetheorem1) · [Predecessor #470](https://github.com/the-omega-institute/trureturing-source-theories/pull/470)
+
+The native reviews approved the fixed-rate and central-window parity construction, the moderate-deviation calculation, the moving likelihood cutoff, and the exact phase result with separate common roots. The Pro review independently checked the weighted join correction, the clamped likelihood threshold, and the polynomial cost of spectral subdivision. [Parity review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/parity-growth-audit/review.txt) · [Moderate drift review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/moderate-drift-audit/review.txt) · [Likelihood review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/likelihood-parity-audit/review.txt) · [Exact phase review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/parity-likelihood/fixed-phase-parity-audit/review.txt)
+
+## 追加锚（本行以下为增补区）

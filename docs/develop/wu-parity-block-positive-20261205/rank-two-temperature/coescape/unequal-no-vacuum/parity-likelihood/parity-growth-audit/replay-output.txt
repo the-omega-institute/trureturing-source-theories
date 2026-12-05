@@ -1,0 +1,9 @@
+m=0.7777777777777778, p=0.7619047619047619, tau=0.04238801352914567
+mixing: N=5, columns=2, min singular=0.99794027, finite even-projection risk=0.3630429578
+phase: N=5, columns=2, min singular=0.99794027, finite even-projection risk=0.3424536203
+M=1 support-angle bounds passed for ell=5,...,20; limit follows from polynomial/exponential decay.
+phase suppression N=40: log(bound)/N^2=-0.107116176
+phase suppression N=80: log(bound)/N^2=-0.115386423
+phase suppression N=160: log(bound)/N^2=-0.119369045
+Limiting quadratic coefficient is -sigma*q=-0.1241.
+PASS: finite identities and projection checks. Asymptotic proof is in review.txt.
