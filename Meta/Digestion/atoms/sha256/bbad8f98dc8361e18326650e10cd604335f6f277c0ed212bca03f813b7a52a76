@@ -1,0 +1,96 @@
+**Theorem 424.1 (actual ordinary Petz, no spectrum factor).** Under Definition 423.1, for arbitrary source and reference ranks and arbitrary CPTP $\Phi$,
+
+$$
+1-f(\rho,\mathcal R(X))\le a,\qquad
+ d_{\rm B}^2(\rho,\mathcal R(X))\le2a,\qquad
+ \|\rho-\mathcal R(X)\|_1\le\sqrt{8a}.
+\tag{424.1}
+$$
+
+The returned state here is the complete physical $\mathcal R(X)$, including any coherences between distinct input likelihood groups.
+
+Proof. On $p_\sigma$, write the distinct likelihood resolution $\sigma^{-1}\rho=\sum_i\lambda_iP_i$ and put
+
+$$
+\begin{aligned}
+\sigma_i&=\sigma P_i,&s_i&=\operatorname{Tr}\sigma_i,&T_i&=\Phi(\sigma_i),\\
+B_i&=p_\sigma\Phi^*(S^{-1/2}T_iS^{-1/2})p_\sigma,&
+J_{ij}&=\operatorname{Tr}\sigma_iB_j
+       =\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2},\\
+A&=\sum_i\lambda_iP_i,&C&=\sum_i\lambda_iB_i,&
+H_J&=\frac12\sum_{ij}J_{ij}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2.
+\end{aligned}
+\tag{424.2}
+$$
+
+The $B_i$ form a POVM on $p_\sigma$. The $J_{ij}$ are real, nonnegative, symmetric, and have row sums $s_i$. Nonnegativity follows by writing each trace as the trace of the product of the positive matrices $S^{-1/4}T_iS^{-1/4}$ and $S^{-1/4}T_jS^{-1/4}$; cyclicity gives symmetry. The actual states are $\sqrt\sigma A\sqrt\sigma$ and $\sqrt\sigma C\sqrt\sigma$. The amplitude formula for fidelity and operator concavity of the square root give
+
+$$
+\begin{aligned}
+f(\rho,\mathcal R(X))
+ &=\|\sqrt A\,\sigma\sqrt C\|_1
+ \ge\operatorname{Tr}\sqrt A\,\sigma\sqrt C\\
+ &\ge\sum_{ij}\sqrt{\lambda_i\lambda_j}\,J_{ij}=1-H_J.
+\end{aligned}
+\tag{424.3}
+$$
+
+Indeed $\sqrt C\ge\sum_j\sqrt{\lambda_j}B_j$, and $\sqrt A\,\sigma\ge0$ because $[A,\sigma]=0$. This estimates the original amplitudes, without removing any matrix entry of $C$.
+
+First assume $\lambda_i>0$. Set $r_i(t)=1-t+t\lambda_i$, $S_t=\sum_i r_i(t)T_i$, $H=\sum_i(\lambda_i-1)T_i$ and $h_i(t)=(\lambda_i-1)/r_i(t)$. The exact Bregman remainder for $\operatorname{Tr}U\log U$ on the input and output lines is
+
+$$
+\begin{aligned}
+a&=\int_0^1(1-t)G_t\,dt,\\
+G_t&=\sum_i r_i(t)s_i h_i(t)^2
+ -\langle H,D\log_{S_t}[H]\rangle_{\rm HS}.
+\end{aligned}
+\tag{424.4}
+$$
+
+The reference logarithms are the linear terms in the Bregman remainders; the traces of both tangents vanish. In particular (424.4) uses the true noncommuting output BKM Hessian.
+
+For $0\le v\le1$ let $K_{T,v}=(1-v)L_T+vR_T$ on complex matrices, with $L_TZ=TZ$, $R_TZ=ZT$ and $\|Z\|_{T,v}^2=\langle Z,K_{T,v}Z\rangle_{\rm HS}$. Divided differences give $D\log_U=\int_0^1K_{U,v}^{-1}dv$ for $U>0$. Completing the square, over the full complex matrix space on $q_S$, yields
+
+$$
+\inf_Z\sum_i r_i\|Z-h_iI\|_{T_i,v}^2
+ =\sum_i r_i s_i h_i^2-\langle H,K_{S_t,v}^{-1}H\rangle_{\rm HS}.
+\tag{424.5}
+$$
+
+Here $K_{T_i,v}I=T_i$. Since $r_i(t)\ge1-t$, comparison of the nonnegative losses inside these infima, keeping their targets $h_i(t)$ fixed, bounds $G_t$ below by $1-t$ times the reference-weighted gap. For every real vector $h$, that gap is
+
+$$
+\sum_i s_i h_i^2-\langle H_h,D\log_S[H_h]\rangle_{\rm HS},
+\qquad H_h=\sum_i h_iT_i.
+$$
+
+The scalar divided difference satisfies $(\log x-\log y)/(x-y)\le1/\sqrt{xy}$, with its continuous value at $x=y$. Applying this inequality entrywise in an eigenbasis of $S$ gives
+
+$$
+\langle H_h,D\log_S[H_h]\rangle_{\rm HS}
+ \le\operatorname{Tr}H_hS^{-1/2}H_hS^{-1/2}
+ =\sum_{ij}h_ih_jJ_{ij}.
+$$
+
+Symmetry and the row sums therefore imply
+
+$$
+G_t\ge\frac{1-t}{2}\sum_{ij}J_{ij}(h_i(t)-h_j(t))^2,
+\qquad h_i(t)-h_j(t)=\frac{\lambda_i-\lambda_j}{r_i(t)r_j(t)}.
+\tag{424.6}
+$$
+
+For $x,y\ge0$ with $x+y>0$,
+
+$$
+\int_0^1\frac{(1-t)^2dt}{(1-t+tx)^2(1-t+ty)^2}
+ =\int_0^\infty\frac{du}{(1+xu)^2(1+yu)^2}
+ \ge\frac1{(\sqrt x+\sqrt y)^2}.
+\tag{424.7}
+$$
+
+The substitution is $u=t/(1-t)$. To verify the inequality, take $x\ge y$, rescale by $x$ and put $c=\sqrt{y/x}$. For $0<c<1$ the rescaled integral is $(1-c^4+4c^2\log c)/(1-c^2)^3$. Subtracting $1/(1+c)^2$ leaves numerator $2c(1-c^2+2c\log c)\ge0$: the bracket decreases to zero at $c=1$, with derivative $2(1-c+\log c)\le0$. At $c=0,1$ the integral is respectively $1,1/3$. Equal-likelihood pairs contribute zero to (424.6). Equations (424.4)–(424.7) now give $a\ge H_J$.
+
+For zero likelihoods replace $\rho$ by $(1-\varepsilon)\rho+\varepsilon\sigma$. The fixed $P_i,T_i,B_i,J_{ij}$ still apply; only the likelihoods change affinely. Relative entropies against the fixed references, actual recovered states and fidelity are continuous on these finite supports. Passing to $\varepsilon\downarrow0$ proves $1-f\le H_J\le a$ in every rank. Finally $\|U-V\|_1\le2\sqrt{1-f(U,V)^2}$ gives the trace estimate. $\square$
+

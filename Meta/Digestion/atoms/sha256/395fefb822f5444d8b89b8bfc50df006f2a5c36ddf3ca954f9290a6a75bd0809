@@ -1,0 +1,18 @@
+**Lemma 427.1 (supported ordinary involution).** For an arbitrary finite-dimensional CPTP $\Phi$ and reference $\sigma$, let $S=\Phi\sigma$ and $\mathcal R=\mathcal R_{\sigma,\Phi}$. Then $\mathcal R(S)=\sigma$ and
+
+$$
+\mathcal R_{S,\mathcal R}=\Phi\big|_{p_\sigma}.
+\tag{427.1}
+$$
+
+These are identities on the actual supported carriers, independent of the ambient reset choices. They also hold for the normal maps of §426.
+
+Proof. The supported adjoint is (426.2). Substitute it into
+$\mathcal R_{S,\mathcal R}(Z)=\sqrt S\,\mathcal R^*(\sigma^{-1/2}Z\sigma^{-1/2})\sqrt S$ and cancel on the positive supports. The residual $q_S$ projections disappear because $\Phi$ maps the supported input into $q_S$. Substitution of $S$ into (423.1) gives reference preservation. For the normal extension, duality in (426.2) gives, for every bounded $A\ge0$ on $q_S$,
+
+$$
+\mathcal R(\sqrt S A\sqrt S)=\sqrt\sigma\,\Phi^*(A)\sqrt\sigma.
+$$
+
+Indeed pairing with bounded $B\ge0$ gives $\operatorname{Tr}\mathcal R^*(B)\sqrt S A\sqrt S=\operatorname{Tr}\Phi(\sqrt\sigma B\sqrt\sigma)A$ by the defining forms. Applying the bounded-form definition of the second Petz adjoint to this identity yields $\mathcal R_{S,\mathcal R}^*(A)=p_\sigma\Phi^*(A)p_\sigma$. Taking preduals proves (427.1) without applying a bounded adjoint to an unbounded argument. No reset term survives on these supports. $\square$
+

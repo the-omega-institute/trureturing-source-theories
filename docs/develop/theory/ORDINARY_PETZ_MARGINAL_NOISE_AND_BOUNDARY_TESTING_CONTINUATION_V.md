@@ -2818,3 +2818,420 @@ The external analytic input is specifically Junge, Renner, Sutter, Wilde and Win
 The full-support count dependence has sharp order for the fixed ordinary decoder on the family in §418. This leaves open the optimal dependence on $M$ for arbitrary sources when $D_{\rm freq}$ grows faster than $M$, and the necessity of the worst-case quadratic conversion $D_{\rm freq}\le M(M-1)+1$ on actual mixed physical examples. Neither the fixed-window upper rate nor its logarithmic factor is asserted sharp. The bounds do not construct a uniformly bounded-output compressor for every strict input, produce a strict above-six seed, or settle unrestricted $C(2)=6$. These remain open. The new claims are ordinary mathematical proofs and remain outstanding ledger claims; no Lean/kernel verification, frozen coverage or official formal acceptance is claimed. The user owns scope, the publication owner retains integration and publication, and this worker owns this append and changed-volume ingestion only.
 
 ## 追加锚（本行以下为增补区）
+
+## 423. Appendix: spectrum-free ordinary recovery for commuting input
+
+This appendix continues §422 at Theory revision `28e8809eaabe93c33f220573cf679d8154d12de5`. It replaces spectral-count budgets by a dimension-free estimate when the actual source commutes with its reference. The encoder remains an arbitrary quantum CPTP map: neither a factorization through classical likelihood labels nor a pinching of its returned state is assumed. Sections 424–425 prove the finite estimates, §426 passes to finite-relative-entropy type I, and §427 applies the same physical channels to both actual decision labels. Section 428 isolates the stronger binary classical-input statement; §429 records two precise obstructions to extending its proof mechanism. All historical text and records remain unchanged.
+
+**Definition 423.1 (supports, loss and actual return).** Let $\rho,\sigma$ be finite-dimensional densities with $[\rho,\sigma]=0$ and $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. For any CPTP $\Phi$, set
+
+$$
+\begin{aligned}
+p_\sigma&=\operatorname{supp}\sigma,&q_S&=\operatorname{supp}S,&
+S&=\Phi(\sigma),&X&=\Phi(\rho),\\
+a&=D(\rho\Vert\sigma)-D(X\Vert S),&
+\mathcal R(Z)&=\sqrt\sigma\,\Phi^*(S^{-1/2}ZS^{-1/2})\sqrt\sigma.
+\end{aligned}
+\tag{423.1}
+$$
+
+All inverse powers and logarithms are on the entire positive supports, with no spectral floor or discarded positive eigenvalues. Each Kraus operator satisfies $K_\ell p_\sigma=q_SK_\ell p_\sigma$, since $\sum_\ell\|(I-q_S)K_\ell\sqrt\sigma\|_{\rm HS}^2=0$. Thus $X$ is supported on $q_S$, and $\mathcal R$ is CPTP from that support to $p_\sigma$. On ambient carriers use the fixed completion $\mathcal R(q_SZq_S)+\operatorname{Tr}((I-q_S)Z)\omega$ for any fixed density $\omega$ on $p_\sigma$; it never acts on the states in (423.1). Use natural logarithms, root fidelity $f(U,V)=\|\sqrt U\sqrt V\|_1$, $d_{\rm B}^2=2(1-f)$ and half trace distance $d_1=\|U-V\|_1/2$. In finite dimension $0\le a<\infty$.
+
+## 424. Arbitrary-rank commuting input with the full BKM loss
+
+**Theorem 424.1 (actual ordinary Petz, no spectrum factor).** Under Definition 423.1, for arbitrary source and reference ranks and arbitrary CPTP $\Phi$,
+
+$$
+1-f(\rho,\mathcal R(X))\le a,\qquad
+ d_{\rm B}^2(\rho,\mathcal R(X))\le2a,\qquad
+ \|\rho-\mathcal R(X)\|_1\le\sqrt{8a}.
+\tag{424.1}
+$$
+
+The returned state here is the complete physical $\mathcal R(X)$, including any coherences between distinct input likelihood groups.
+
+Proof. On $p_\sigma$, write the distinct likelihood resolution $\sigma^{-1}\rho=\sum_i\lambda_iP_i$ and put
+
+$$
+\begin{aligned}
+\sigma_i&=\sigma P_i,&s_i&=\operatorname{Tr}\sigma_i,&T_i&=\Phi(\sigma_i),\\
+B_i&=p_\sigma\Phi^*(S^{-1/2}T_iS^{-1/2})p_\sigma,&
+J_{ij}&=\operatorname{Tr}\sigma_iB_j
+       =\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2},\\
+A&=\sum_i\lambda_iP_i,&C&=\sum_i\lambda_iB_i,&
+H_J&=\frac12\sum_{ij}J_{ij}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2.
+\end{aligned}
+\tag{424.2}
+$$
+
+The $B_i$ form a POVM on $p_\sigma$. The $J_{ij}$ are real, nonnegative, symmetric, and have row sums $s_i$. Nonnegativity follows by writing each trace as the trace of the product of the positive matrices $S^{-1/4}T_iS^{-1/4}$ and $S^{-1/4}T_jS^{-1/4}$; cyclicity gives symmetry. The actual states are $\sqrt\sigma A\sqrt\sigma$ and $\sqrt\sigma C\sqrt\sigma$. The amplitude formula for fidelity and operator concavity of the square root give
+
+$$
+\begin{aligned}
+f(\rho,\mathcal R(X))
+ &=\|\sqrt A\,\sigma\sqrt C\|_1
+ \ge\operatorname{Tr}\sqrt A\,\sigma\sqrt C\\
+ &\ge\sum_{ij}\sqrt{\lambda_i\lambda_j}\,J_{ij}=1-H_J.
+\end{aligned}
+\tag{424.3}
+$$
+
+Indeed $\sqrt C\ge\sum_j\sqrt{\lambda_j}B_j$, and $\sqrt A\,\sigma\ge0$ because $[A,\sigma]=0$. This estimates the original amplitudes, without removing any matrix entry of $C$.
+
+First assume $\lambda_i>0$. Set $r_i(t)=1-t+t\lambda_i$, $S_t=\sum_i r_i(t)T_i$, $H=\sum_i(\lambda_i-1)T_i$ and $h_i(t)=(\lambda_i-1)/r_i(t)$. The exact Bregman remainder for $\operatorname{Tr}U\log U$ on the input and output lines is
+
+$$
+\begin{aligned}
+a&=\int_0^1(1-t)G_t\,dt,\\
+G_t&=\sum_i r_i(t)s_i h_i(t)^2
+ -\langle H,D\log_{S_t}[H]\rangle_{\rm HS}.
+\end{aligned}
+\tag{424.4}
+$$
+
+The reference logarithms are the linear terms in the Bregman remainders; the traces of both tangents vanish. In particular (424.4) uses the true noncommuting output BKM Hessian.
+
+For $0\le v\le1$ let $K_{T,v}=(1-v)L_T+vR_T$ on complex matrices, with $L_TZ=TZ$, $R_TZ=ZT$ and $\|Z\|_{T,v}^2=\langle Z,K_{T,v}Z\rangle_{\rm HS}$. Divided differences give $D\log_U=\int_0^1K_{U,v}^{-1}dv$ for $U>0$. Completing the square, over the full complex matrix space on $q_S$, yields
+
+$$
+\inf_Z\sum_i r_i\|Z-h_iI\|_{T_i,v}^2
+ =\sum_i r_i s_i h_i^2-\langle H,K_{S_t,v}^{-1}H\rangle_{\rm HS}.
+\tag{424.5}
+$$
+
+Here $K_{T_i,v}I=T_i$. Since $r_i(t)\ge1-t$, comparison of the nonnegative losses inside these infima, keeping their targets $h_i(t)$ fixed, bounds $G_t$ below by $1-t$ times the reference-weighted gap. For every real vector $h$, that gap is
+
+$$
+\sum_i s_i h_i^2-\langle H_h,D\log_S[H_h]\rangle_{\rm HS},
+\qquad H_h=\sum_i h_iT_i.
+$$
+
+The scalar divided difference satisfies $(\log x-\log y)/(x-y)\le1/\sqrt{xy}$, with its continuous value at $x=y$. Applying this inequality entrywise in an eigenbasis of $S$ gives
+
+$$
+\langle H_h,D\log_S[H_h]\rangle_{\rm HS}
+ \le\operatorname{Tr}H_hS^{-1/2}H_hS^{-1/2}
+ =\sum_{ij}h_ih_jJ_{ij}.
+$$
+
+Symmetry and the row sums therefore imply
+
+$$
+G_t\ge\frac{1-t}{2}\sum_{ij}J_{ij}(h_i(t)-h_j(t))^2,
+\qquad h_i(t)-h_j(t)=\frac{\lambda_i-\lambda_j}{r_i(t)r_j(t)}.
+\tag{424.6}
+$$
+
+For $x,y\ge0$ with $x+y>0$,
+
+$$
+\int_0^1\frac{(1-t)^2dt}{(1-t+tx)^2(1-t+ty)^2}
+ =\int_0^\infty\frac{du}{(1+xu)^2(1+yu)^2}
+ \ge\frac1{(\sqrt x+\sqrt y)^2}.
+\tag{424.7}
+$$
+
+The substitution is $u=t/(1-t)$. To verify the inequality, take $x\ge y$, rescale by $x$ and put $c=\sqrt{y/x}$. For $0<c<1$ the rescaled integral is $(1-c^4+4c^2\log c)/(1-c^2)^3$. Subtracting $1/(1+c)^2$ leaves numerator $2c(1-c^2+2c\log c)\ge0$: the bracket decreases to zero at $c=1$, with derivative $2(1-c+\log c)\le0$. At $c=0,1$ the integral is respectively $1,1/3$. Equal-likelihood pairs contribute zero to (424.6). Equations (424.4)–(424.7) now give $a\ge H_J$.
+
+For zero likelihoods replace $\rho$ by $(1-\varepsilon)\rho+\varepsilon\sigma$. The fixed $P_i,T_i,B_i,J_{ij}$ still apply; only the likelihoods change affinely. Relative entropies against the fixed references, actual recovered states and fidelity are continuous on these finite supports. Passing to $\varepsilon\downarrow0$ proves $1-f\le H_J\le a$ in every rank. Finally $\|U-V\|_1\le2\sqrt{1-f(U,V)^2}$ gives the trace estimate. $\square$
+
+## 425. A sharper two-likelihood estimate for the same quantum decoder
+
+**Theorem 425.1 (two likelihood levels).** Suppose $P$ is a projection commuting with $\sigma$, $s=\operatorname{Tr}\sigma P\in(0,1)$, and
+$\rho=\alpha\sigma P+\beta\sigma(I-P)$, where $\alpha\ge\beta\ge0$ and $\alpha s+\beta(1-s)=1$. For the arbitrary channel of Definition 423.1, if $\alpha>\beta$ put $c=\sqrt{\beta/\alpha}$. Then
+
+$$
+\begin{aligned}
+d_{\rm B}^2(\rho,\mathcal R(X))&\le\frac{2a}{1+c},\\
+\|\rho-\mathcal R(X)\|_1^2
+ &\le\min\{2\alpha(1+c),\,8/(1+c)\}\,a.
+\end{aligned}
+\tag{425.1}
+$$
+
+If $\alpha=\beta$, normalization gives $\rho=\sigma$ and exact recovery. A zero-mass likelihood group is also trivial. No label-factorization assumption is used.
+
+Proof. Set $B=p_\sigma\Phi^*(S^{-1/2}\Phi(\sigma P)S^{-1/2})p_\sigma$. Then $0\le B\le I$, $\operatorname{Tr}\sigma B=s$, and
+
+$$
+\mathcal R(X)=\sqrt\sigma[\beta I+(\alpha-\beta)B]\sqrt\sigma,
+\qquad J=\operatorname{Tr}\sigma P(I-B)=\operatorname{Tr}\sigma(I-P)B\ge0.
+$$
+
+The chord inequality $\sqrt{\alpha B+\beta(I-B)}\ge\sqrt\alpha B+\sqrt\beta(I-B)$ in (424.3) gives
+$1-f\le(\sqrt\alpha-\sqrt\beta)^2J$.
+
+Put $p=\alpha s$, $\tau_0=\Phi(\sigma P)/s$, $\tau_1=\Phi(\sigma(I-P))/(1-s)$, $S_r=r\tau_0+(1-r)\tau_1$ and $H=\tau_0-\tau_1$. The exact input divergence is Bernoulli $D(p\Vert s)$, and the output divergence is $D(S_p\Vert S_s)$. For interior $p$ their Bregman difference is
+
+$$
+\begin{aligned}
+a&=(p-s)^2\int_0^1(1-t)g(s+t(p-s))dt,\\
+g(r)&=\frac1{r(1-r)}-\operatorname{Tr}H D\log_{S_r}[H]
+ =\int_0^1\frac{m_v(r)}{r^2(1-r)^2}dv,\\
+m_v(r)&=\inf_Z\{r\|Z-I\|_{\tau_0,v}^2+(1-r)\|Z\|_{\tau_1,v}^2\}.
+\end{aligned}
+\tag{425.2}
+$$
+
+For the last identity complete the square with targets $I/r$ and $-I/(1-r)$, and then substitute $Z=(W-rI)/(r(1-r))$. All infima are over full complex matrices, as in (424.5). Write $\alpha_t=1-t+t\alpha$, $\beta_t=1-t+t\beta$ and $r=s+t(p-s)$. Since $r/s=\alpha_t\ge\beta_t=(1-r)/(1-s)$, positivity of the losses gives $m_v(r)\ge\beta_t m_v(s)$, hence $g(r)\ge g(s)/(\alpha_t^2\beta_t)$.
+
+Let $E=sS^{-1/2}\tau_0S^{-1/2}$. Then $\operatorname{Tr}SE=s$, $H=S^{1/2}(E-sI)S^{1/2}/[s(1-s)]$, and
+
+$$
+J=\operatorname{Tr}S^{1/2}ES^{1/2}(I-E)
+ =s(1-s)-\operatorname{Tr}S^{1/2}(E-sI)S^{1/2}(E-sI).
+$$
+
+The same log divided-difference bound as in §424 therefore yields $g(s)\ge J/[s^2(1-s)^2]$. As $(p-s)/[s(1-s)]=\alpha-\beta$,
+
+$$
+\begin{aligned}
+a&\ge J(\alpha-\beta)^2 I(\alpha,\beta),\\
+I(\alpha,\beta)&=\int_0^1\frac{1-t}{\alpha_t^2\beta_t}dt
+ =\int_0^\infty\frac{du}{(1+\alpha u)^2(1+\beta u)},\\
+\alpha I(\alpha,\beta)&=\int_0^1\frac{x\,dx}{c^2+(1-c^2)x}\ge\frac1{1+c}.
+\end{aligned}
+\tag{425.3}
+$$
+
+For $0<c<1$ the last integral equals $(1-c^2+2c^2\log c)/(1-c^2)^2$; its claimed lower bound reduces to $1-c^2+2c\log c\ge0$, already proved in §424. Its values at $c=0,1$ are $1,1/2$. Thus
+$a\ge J(\sqrt\alpha-\sqrt\beta)^2(1+c)$, proving the Bures bound. The endpoint $p=1$ follows by continuity against the fixed supports.
+
+Finally $(P-B)^2\le P+B-PB-BP$ gives $\operatorname{Tr}\sigma(P-B)^2\le2J$. Schatten Cauchy–Schwarz implies
+$\|\rho-\mathcal R(X)\|_1\le(\alpha-\beta)\sqrt{2J}$, which gives the first trace coefficient in (425.1); trace-fidelity comparison gives the second. Neither step replaces the returned coherences by classical probabilities. $\square$
+
+## 426. Finite-relative-entropy type-I limit
+
+**Theorem 426.1 (separable normal extension).** Let $\rho,\sigma$ be commuting normal densities on a separable Hilbert space, with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and $D(\rho\Vert\sigma)<\infty$. Let $\Phi$ be CPTP on trace-class operators with normal unital adjoint and separable output. Then its actual normal supported ordinary Petz map satisfies
+
+$$
+d_{\rm B}^2(\rho,\mathcal R(\Phi\rho))
+ \le2\{D(\rho\Vert\sigma)-D(\Phi\rho\Vert\Phi\sigma)\}.
+\tag{426.1}
+$$
+
+The difference is finite by data processing. No bounded inverse of either reference is assumed.
+
+Proof. First define the normal decoder rigorously. For $A\ge0$ bounded on $p_\sigma$, set
+
+$$
+\mathcal R^*(A)=S^{-1/2}\Phi(\sqrt\sigma A\sqrt\sigma)S^{-1/2}
+\tag{426.2}
+$$
+
+as a quadratic form on $\operatorname{ran}\sqrt S$. For $0\le A\le cI$ its numerator lies between $0$ and $cS$, so the form extends uniquely to a bounded operator between $0$ and $cI$ on $q_S$. The same argument at every matrix size proves complete positivity, and $\mathcal R^*(I)=I$. If $A_k\uparrow A$ is bounded, then $\sqrt\sigma A_k\sqrt\sigma\to\sqrt\sigma A\sqrt\sigma$ in trace norm. Evaluating the forms on their dense domain proves $\mathcal R^*(A_k)\uparrow\mathcal R^*(A)$; thus the map is normal. Its predual is the required trace-norm contractive CPTP decoder. These form formulas also prove supported Petz composition by cancellation on dense ranges.
+
+First take finite input and separable output. Let $Q_n\uparrow q_S$ be finite spectral projections of $S$. Let $C_n$ keep the $Q_n$ corner and send its complementary trace to an orthogonal flag. Its ordinary reverse $J_n$ at reference $S$ keeps that corner and prepares the normalized reference tail from the flag. A zero tail has zero flag probability and requires no preparation. Then
+
+$$
+J_nC_nS=S,\qquad J_nC_nX\longrightarrow X\quad\hbox{in trace norm}.
+$$
+
+The second assertion follows from $Q_nXQ_n\to X$ and vanishing tail trace. Data processing and lower semicontinuity sandwich the entropies:
+
+$$
+D(J_nC_nX\Vert S)\le D(C_nX\Vert C_nS)\le D(X\Vert S),
+$$
+
+so $D(C_nX\Vert C_nS)\to D(X\Vert S)$. Apply Theorem 424.1 to the finite-output channel $C_n\Phi$. Its ordinary reverse is $\mathcal R J_n$. Fidelity continuity and contractivity give (426.1) for finite input and arbitrary separable output.
+
+For general input choose finite-rank joint spectral projections $P_m\uparrow p_\sigma$ of $\rho,\sigma$. Define $C_m^{\rm in}$ and $J_m^{\rm in}$ by the same corner/flag and reference-tail preparation construction. Set
+
+$$
+\rho_m=C_m^{\rm in}\rho,\quad\sigma_m=C_m^{\rm in}\sigma,\quad
+\Phi_m=\Phi J_m^{\rm in},\quad X_m=\Phi J_m^{\rm in}\rho_m.
+$$
+
+The reduced densities commute, $J_m^{\rm in}\sigma_m=\sigma$, $\Phi_m\sigma_m=S$, and $X_m\to X$ in trace norm. Direct block substitution shows that the ordinary reverse of $J_m^{\rm in}$ at reference $\sigma_m$ is $C_m^{\rm in}$ on the supported carrier. Hence the ordinary reverse of $\Phi_m$ is $C_m^{\rm in}\mathcal R$. The already proved finite-input bound, followed by contraction under $J_m^{\rm in}$, gives
+
+$$
+\begin{aligned}
+&d_{\rm B}^2(J_m^{\rm in}\rho_m,
+ J_m^{\rm in}C_m^{\rm in}\mathcal R(X_m))\\
+&\hspace{1cm}\le2\{D(\rho_m\Vert\sigma_m)-D(X_m\Vert S)\}.
+\end{aligned}
+\tag{426.3}
+$$
+
+The maps $J_m^{\rm in}C_m^{\rm in}$ converge pointwise in trace norm to the identity on the supported trace class, including nondiagonal operators. Contractivity therefore gives convergence of both left-hand states to $\rho,\mathcal R(X)$. The same entropy sandwich gives $D(\rho_m\Vert\sigma_m)\to D(\rho\Vert\sigma)$, while lower semicontinuity gives $D(X\Vert S)\le\liminf_mD(X_m\Vert S)$. Taking the limsup of the finite right-hand differences proves (426.1). This limit recovers the full returned state, rather than a pinched limit of it. $\square$
+
+The argument does not assign a value to an $\infty-\infty$ entropy difference and does not address general type-III algebras.
+
+## 427. Ordinary involution, actual benchmarks and two decision directions
+
+**Lemma 427.1 (supported ordinary involution).** For an arbitrary finite-dimensional CPTP $\Phi$ and reference $\sigma$, let $S=\Phi\sigma$ and $\mathcal R=\mathcal R_{\sigma,\Phi}$. Then $\mathcal R(S)=\sigma$ and
+
+$$
+\mathcal R_{S,\mathcal R}=\Phi\big|_{p_\sigma}.
+\tag{427.1}
+$$
+
+These are identities on the actual supported carriers, independent of the ambient reset choices. They also hold for the normal maps of §426.
+
+Proof. The supported adjoint is (426.2). Substitute it into
+$\mathcal R_{S,\mathcal R}(Z)=\sqrt S\,\mathcal R^*(\sigma^{-1/2}Z\sigma^{-1/2})\sqrt S$ and cancel on the positive supports. The residual $q_S$ projections disappear because $\Phi$ maps the supported input into $q_S$. Substitution of $S$ into (423.1) gives reference preservation. For the normal extension, duality in (426.2) gives, for every bounded $A\ge0$ on $q_S$,
+
+$$
+\mathcal R(\sqrt S A\sqrt S)=\sqrt\sigma\,\Phi^*(A)\sqrt\sigma.
+$$
+
+Indeed pairing with bounded $B\ge0$ gives $\operatorname{Tr}\mathcal R^*(B)\sqrt S A\sqrt S=\operatorname{Tr}\Phi(\sqrt\sigma B\sqrt\sigma)A$ by the defining forms. Applying the bounded-form definition of the second Petz adjoint to this identity yields $\mathcal R_{S,\mathcal R}^*(A)=p_\sigma\Phi^*(A)p_\sigma$. Taking preduals proves (427.1) without applying a bounded adjoint to an unbounded argument. No reset term survives on these supports. $\square$
+
+**Theorem 427.2 (the same physical forward and reverse).** Use the actual environmental experiment of (421.1): $\Phi=T\otimes\mathrm{id}_R$, $X=\Phi\rho$, $S=\Phi\sigma$, retained marginals $P,Q$, and actual recomputed benchmarks $Y,Y_1$. Assume $[\rho,\sigma]=0$ and $[Y_1,S]=0$. Define the true one-copy losses
+
+$$
+a=D(\rho\Vert\sigma)-D(X\Vert S),\qquad
+b=D(Y_1\Vert S)-D(Y\Vert\sigma).
+\tag{427.2}
+$$
+
+For every $N\ge1$, put $\varepsilon_a=\min\{1,\sqrt{2Na}\}$ and $\varepsilon_b=\min\{1,\sqrt{2Nb}\}$. Then the fixed ordinary $\mathcal R$ exactly returns $Y_1$ to $Y$, the fixed physical $\Phi$ exactly sends $\rho$ to $X$, and
+
+$$
+\begin{aligned}
+d_{\rm B}^2(\rho,\mathcal R(X))&\le2a,&
+d_{\rm B}^2(Y_1,\Phi(Y))&\le2b,\\
+\sup_{L\in\{\rho,Y\}}d_1(L^{\otimes N},\mathcal R^{\otimes N}(L_1^{\otimes N}))&\le\varepsilon_a,&
+\sup_{L\in\{\rho,Y\}}d_1(L_1^{\otimes N},\Phi^{\otimes N}(L^{\otimes N}))&\le\varepsilon_b,
+\end{aligned}
+\tag{427.3}
+$$
+
+where $\rho_1=X$ and $Y_1$ is the recomputed benchmark, not a replacement by $\Phi(Y)$. Consequently, for source prior $\pi$ and any finite decision problem with losses in $[0,1]$,
+
+$$
+-(1-\pi)\varepsilon_b
+ \le r_{\mathsf C_N}-r_{\mathsf O_N}
+ \le\pi\varepsilon_a.
+\tag{427.4}
+$$
+
+Each Bures bound separately needs only its corresponding commutation condition. Along $\Delta\downarrow0$ with $N\Delta=O(1)$, the two-sided comparison vanishes uniformly if $a,b=o(\Delta)$. The statement extends to separable type I when $D(\rho\Vert\sigma)$ and $D(Y_1\Vert S)$ are finite, with the benchmarks defined by the normal supported Petz maps for the retained partial traces.
+
+Proof. The exact physical identity $\mathcal R(Y_1)=Y$ is proved in §421 by Petz composition and retention of $R$; the same supported composition proves it in type I. Thus $b\ge0$ is the actual loss of channel $\mathcal R$ at source/reference $(Y_1,S)$. Apply Theorem 424.1 to $(\rho,\sigma,\Phi)$ and to $(Y_1,S,\mathcal R)$; Lemma 427.1 identifies the latter's ordinary reverse as the original physical $\Phi$. Theorem 426.1 supplies the stated type-I applications. Fidelity multiplicativity gives product half-trace error at most $\sqrt{N d_{\rm B}^2}$, as in (421.4). Pull an original decision POVM back through $\mathcal R^{\otimes N}$: only its source conditional loss changes, giving the right-hand inequality of (427.4). Pull a compressed POVM back through $\Phi^{\otimes N}$: only its benchmark conditional loss changes, giving the left-hand inequality. These are one pair of physical channels for all $N$, priors and bounded losses. $\square$
+
+For a two-likelihood input in either application, §425 replaces its $2a$ or $2b$ by $2a/(1+c)$ or $2b/(1+c)$, with that application's own likelihood ratio. In the retained-qubit strict-score test of Proposition 421.2, the sufficient margin is correspondingly $\sqrt{8a}< (\sqrt{6+\eta}-\sqrt{6+\eta/2})\sqrt\Delta$, or $2\sqrt{2a/(1+c)}$ in the two-likelihood case. The denominator remains the actual $\Delta_T=\Delta-a$. These estimates certify a specified compressor; they do not construct a uniformly bounded-output one.
+
+**Proposition 427.3 (faithful retained-qubit forward drift).** There is a faithful commuting physical input for which both commutation conditions of Theorem 427.2 hold and $\Phi(Y)\ne Y_1$, hence $b>0$.
+
+Proof. Take four orthogonal environmental flags $(j,\epsilon)$, $j=0,1$, $\epsilon=\pm1$, and a retained qubit with Pauli matrices $X_{\rm P},Z$. Set
+
+$$
+\begin{aligned}
+\tau_{0,\epsilon}&=(I+\epsilon X_{\rm P}/4)/2,&
+\tau_{1,\epsilon}&=(I+Z/2+\epsilon X_{\rm P}/4)/2,\\
+\sigma&=\bigoplus_{j,\epsilon}\tfrac14\tau_{j,\epsilon},&
+\rho&=\bigoplus_\epsilon\tfrac38\tau_{0,\epsilon}
+       \ \oplus\ \bigoplus_\epsilon\tfrac18\tau_{1,\epsilon}.
+\end{aligned}
+\tag{427.5}
+$$
+
+Use the same flag order in both direct sums. The Bloch lengths are $1/4$ and $\sqrt5/4<1$, so every block is faithful; $\rho$ is blockwise proportional to $\sigma$. Let $\Phi$ discard the flags. Then
+$S=Q=(I+Z/4)/2$, $X=P=(I+Z/8)/2$, and $Y_1=P$ commutes with $Q$. The actual original benchmark has blocks $\tfrac14\sqrt{\tau_{j,\epsilon}}L\sqrt{\tau_{j,\epsilon}}$, where
+$L=Q^{-1/2}PQ^{-1/2}=\operatorname{diag}(9/10,7/6)$. Expansion of their first diagonal entries gives
+
+$$
+(\Phi(Y)-P)_{00}
+ =-(L_0-L_1)\sum_{j,\epsilon}\tfrac14
+       |(\sqrt{\tau_{j,\epsilon}})_{01}|^2
+ =\frac4{15}\sum_{j,\epsilon}\tfrac14
+       |(\sqrt{\tau_{j,\epsilon}})_{01}|^2>0.
+\tag{427.6}
+$$
+
+The diagonal contribution before subtracting the off-diagonal squares is $L_0Q_{00}=P_{00}$. Each square-root off-diagonal entry is nonzero, since otherwise its square $\tau_{j,\epsilon}$ would be diagonal. Thus forward drift is physical even though the relevant input pairs commute. The second bound of (427.3) forces $b>0$. $\square$
+
+## 428. Binary CQ pointwise optimality and its exact decoder scope
+
+**Theorem 428.1 (binary classical-input ordinary inequality).** Let the input be the classical two-point algebra, with reference probabilities $(s,1-s)$, $0<s<1$, source $(p,1-p)$, $0\le p\le1$, and ordinary CQ preparation $\Phi(p)=p\tau_0+(1-p)\tau_1$ for arbitrary finite-dimensional quantum densities $\tau_0,\tau_1$. Set $S=\Phi(s)$, $X=\Phi(p)$ and $a=D(p\Vert s)-D(X\Vert S)$. If $q(t)$ is the first probability returned by the supported rotated Petz map of §391, then
+
+$$
+f(p,q(t))\le f(p,q(0))\quad(t\in\mathbb R),\qquad
+-2\log f(p,q(0))\le a,\qquad d_{\rm B}^2(p,q(0))\le a.
+\tag{428.1}
+$$
+
+The fixed ordinary decoder works for every $p$ simultaneously, with $N$-copy half-trace error at most $\min\{1,\sqrt{Na}\}$.
+
+Proof. On $\operatorname{supp}S$ put $E=sS^{-1/2}\tau_0S^{-1/2}$, $A=E-sI$ and $c=(p-s)/(s(1-s))$. Then $0\le E\le I$, $\operatorname{Tr}SE=s$, $X=S^{1/2}(I+cA)S^{1/2}$, and direct adjoint substitution gives
+
+$$
+\begin{aligned}
+q(t)&=s+cL(t),\\
+L(t)&=\operatorname{Tr}A S^{1/2}S^{-it/2}A S^{it/2}S^{1/2}\\
+ &=\sum_{ij}\sqrt{S_iS_j}|A_{ij}|^2
+        \cos\bigl(t(\log S_i-\log S_j)/2\bigr)\le L(0).
+\end{aligned}
+\tag{428.2}
+$$
+
+Moreover $L(0)\le\operatorname{Tr}SA^2\le s(1-s)$ by AM–GM and $E^2\le E$. If $p>s$, this implies $q(t)\le q(0)\le p$; if $p<s$, it implies $q(t)\ge q(0)\ge p$. Bernoulli root fidelity $\sqrt{pq}+\sqrt{(1-p)(1-q)}$ increases toward $p$ on each side, including endpoints; the case $p=s$ is exact. This proves the pointwise assertion. The true integrated logarithmic-fidelity inequality (415.3) then yields $-2\log f(p,q(0))\le\int\beta(t)[-2\log f(p,q(t))]dt\le a$. Use $2(1-f)\le-2\log f$ and product fidelity for the other claims. The logarithmic constant is sharp: if $\tau_0=\tau_1$ and $p=1$, both sides are $-\log s$; the Bures-square ratio tends to one as $s\uparrow1$. $\square$
+
+For orthogonally supported fixed densities $\sigma_0,\sigma_1$, the same statement concerns the actual ordinary Petz map of a quantum encoder if that encoder factors through their support labels: on that supported carrier it measures the two projections and prepares $\tau_0,\tau_1$. Direct substitution then returns $q(t)\sigma_0+(1-q(t))\sigma_1$; entropy and fidelity reduce exactly to the Bernoulli expressions. For a general quantum CPTP encoder on the same carrier, setting $\tau_i=\Phi(\sigma_i)$ still gives a common reverse that measures the effects $(E,I-E)$ and prepares $(\sigma_0,\sigma_1)$. It preserves $s\sigma_0+(1-s)\sigma_1$ and obeys (428.1) throughout this labelled simplex. Its equality to the given encoder's actual ordinary Petz map is not asserted without factorization. In that general case Theorem 425.1 applies directly to the full actual returned quantum state.
+
+## 429. Final obstructions: three labels and scalar sparse rulers
+
+**Proposition 429.1 (exact three-label pointwise obstruction).** The pointwise optimality in Theorem 428.1 fails already for a faithful three-label classical input with a physical qubit output.
+
+Proof. Set $S=\operatorname{diag}(4/5,1/5)$, $s_i=1/3$, $e=1/6$ and
+
+$$
+E_1=I/3+eX_{\rm P},\quad E_2=I/3+eY_{\rm P},\quad
+E_3=I/3-e(X_{\rm P}+Y_{\rm P}),\quad
+\tau_i=3S^{1/2}E_iS^{1/2}.
+$$
+
+All effects and prepared densities are strictly positive, since $e\sqrt2<1/3$; they satisfy $\sum_iE_i=I$, $\operatorname{Tr}\tau_i=1$ and $\sum_i\tau_i/3=S$. For the faithful source $p=(1/2,1/3,1/6)$, its actual output is $S^{1/2}(I+eX_{\rm P}+(e/2)Y_{\rm P})S^{1/2}$. Parameterize the modular phase by $\theta$, choosing its sign so the $(X_{\rm P},Y_{\rm P})$ vector rotates counterclockwise. Direct evaluation gives
+
+$$
+q(0)=(16/45,31/90,3/10),\qquad
+q'(0)=(-1,2,-1)/90,
+$$
+
+and therefore
+
+$$
+\left.\frac{d}{d\theta}\sum_i\sqrt{p_iq_i(\theta)}\right|_{0}
+ =\frac{2\sqrt{30/31}-\sqrt{45/32}-\sqrt{5/9}}{180}>0.
+\tag{429.1}
+$$
+
+For an exact sign check, $\sqrt{30/31}>98/100$, $\sqrt{45/32}<119/100$ and $\sqrt{5/9}<75/100$ follow by squaring; thus the numerator exceeds $2/100$. Since $S$ has distinct eigenvalues, $\theta$ is a nonzero linear reparameterization of the physical modular time. A sufficiently small positive phase strictly improves the ordinary root fidelity. This refutes the pointwise mechanism, without refuting Theorem 424.1 or deciding whether (428.1)'s entropy coefficient extends beyond the binary class. $\square$
+
+**Proposition 429.2 (quadratic scalar-only obstruction).** For $M=2n$, $n\ge1$, there is a unit vector with $M$ distinct phases and a fixed binary POVM effect with spectrum in $[1/4,3/4]$ such that its scalar Hellinger point-evaluation ratio has order $M^2$.
+
+Proof. Let $\Omega=\{0,\ldots,n-1\}\cup\{n,2n,\ldots,n^2\}$ and $z_\omega(t)=e^{it\omega}/\sqrt{2n}$. Let $E$ have diagonal $I/2$, cross-block entries $1/(4n)$, and all other off-diagonal entries zero. Its cross-block matrix has norm $1/4$, proving $I/4\le E\le3I/4$. The positive cross differences $jn-i$, $1\le j\le n$, $0\le i<n$, enumerate $1,\ldots,n^2$ once each; in particular $|\Omega-\Omega|=2n^2+1$. Consequently
+
+$$
+q(t)=\langle z(t),Ez(t)\rangle
+ =\frac12+\frac1{4n^2}\sum_{k=1}^{n^2}\cos kt,
+\qquad
+\int_{-\pi}^{\pi}|q(t)-1/2|^2dt=\frac{\pi}{16n^2}.
+\tag{429.2}
+$$
+
+For $H(t)=(\sqrt{q(t)}-\sqrt{1/2})^2$, $q(t)\in[1/4,3/4]$ makes $H(t)$ uniformly comparable to $|q(t)-1/2|^2$, whereas $H(0)=(\sqrt{3/4}-\sqrt{1/2})^2>0$ is independent of $n$. Periodicity replaces integration against $\beta$ on the line by its periodization on $[-\pi,\pi]$. That periodization is bounded above by its exponential tails and below by the positive minimum of $\beta$ on this interval. Thus
+
+$$
+\frac{H(0)}{\int_{\mathbb R}\beta(t)H(t)dt}=\Theta(n^2)=\Theta(M^2).
+\tag{429.3}
+$$
+
+The complementary effect gives the same order for the full binary Hellinger sum. This rules out an $O(M)$ bound for the scalar POVM evaluation step alone. It is not a mixed-source lower bound coupling an actual ordinary Petz return to its actual discarded entropy; the pure-source leakage estimate in §416 and the commuting-input BKM coupling in §424 contain additional structure. $\square$
+
+## 430. Provenance and remaining scope
+
+The five proof inputs are repo-derived texts under `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206/`, read directly for this implementation. Their filenames and SHA-256 digests are:
+
+- `commuting-input-actual-ordinary.txt`: `428a9353a2b86a883c17ea1f05f1bf11c022de16f6693a65e591e7218635d0f6` (§424 and its physical application).
+- `two-likelihood-actual-decoder.txt`: `083c824e090e5b755caefafa217d5665763df5fb1e12105a66f16432d5c018ef` (§425).
+- `type-i-limit.txt`: `6ddd2dba389f976b8e1839569f271e603fec2f120a5c11da95166da5b7fed6f3` (§426).
+- `two-sided-physical.txt`: `2e457ed4d3738209ee85ad93e89b9db1d1d2e248fd2430963cc65c9d0cf6ab33` (§427).
+- `binary-cq-and-sparse-ruler.txt`: `b826fbeeb2af741b7b94c3297f5a54df9708f8b28b614cb0f39060f814f15e38` (§§428–429).
+
+The task brief reports independent approvals for the finite commuting-input and two-likelihood proofs and the binary/sparse examples, and a separate audit still in progress for the type-I and two-sided proofs. This appendix does not treat that pending audit as completed or extend any source approval to the editorial implementation. No same-round peer output is used as a proof source. The only imported external recovery inequality used here is Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, [arXiv:1509.07127v3, Theorem 2.1, Eq. (17)](https://arxiv.org/abs/1509.07127v3), with the even logistic law and supported convention of §§391 and 415. The finite BKM proofs, normal limit, physical involution and examples are not attributed to that equation. Existing authorship and source licenses are preserved; no external priority claim is made.
+
+The iteration reaches finite commuting-input recovery, its finite-relative-entropy separable type-I limit and conditional physical decision comparisons while retaining all returned coherences. It does not prove an $\infty-\infty$ extension, a type-III result, the stronger binary coefficient for general quantum CPTP input, or a quadratic lower bound for the actual mixed-source entropy problem. Uniformly bounded-output compression in the strict-excess class, a strict above-six seed and unrestricted $C(2)=6$ remain open. The new propositions remain outstanding ledger claims, without Lean/kernel verification, frozen coverage or official formal acceptance. The parent owns scope and integration; this worker owns this append and ingestion of this volume only.
+
+## 追加锚（本行以下为增补区）

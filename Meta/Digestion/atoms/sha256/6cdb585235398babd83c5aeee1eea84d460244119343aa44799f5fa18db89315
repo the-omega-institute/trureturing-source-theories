@@ -1,0 +1,27 @@
+**Proposition 429.1 (exact three-label pointwise obstruction).** The pointwise optimality in Theorem 428.1 fails already for a faithful three-label classical input with a physical qubit output.
+
+Proof. Set $S=\operatorname{diag}(4/5,1/5)$, $s_i=1/3$, $e=1/6$ and
+
+$$
+E_1=I/3+eX_{\rm P},\quad E_2=I/3+eY_{\rm P},\quad
+E_3=I/3-e(X_{\rm P}+Y_{\rm P}),\quad
+\tau_i=3S^{1/2}E_iS^{1/2}.
+$$
+
+All effects and prepared densities are strictly positive, since $e\sqrt2<1/3$; they satisfy $\sum_iE_i=I$, $\operatorname{Tr}\tau_i=1$ and $\sum_i\tau_i/3=S$. For the faithful source $p=(1/2,1/3,1/6)$, its actual output is $S^{1/2}(I+eX_{\rm P}+(e/2)Y_{\rm P})S^{1/2}$. Parameterize the modular phase by $\theta$, choosing its sign so the $(X_{\rm P},Y_{\rm P})$ vector rotates counterclockwise. Direct evaluation gives
+
+$$
+q(0)=(16/45,31/90,3/10),\qquad
+q'(0)=(-1,2,-1)/90,
+$$
+
+and therefore
+
+$$
+\left.\frac{d}{d\theta}\sum_i\sqrt{p_iq_i(\theta)}\right|_{0}
+ =\frac{2\sqrt{30/31}-\sqrt{45/32}-\sqrt{5/9}}{180}>0.
+\tag{429.1}
+$$
+
+For an exact sign check, $\sqrt{30/31}>98/100$, $\sqrt{45/32}<119/100$ and $\sqrt{5/9}<75/100$ follow by squaring; thus the numerator exceeds $2/100$. Since $S$ has distinct eigenvalues, $\theta$ is a nonzero linear reparameterization of the physical modular time. A sufficiently small positive phase strictly improves the ordinary root fidelity. This refutes the pointwise mechanism, without refuting Theorem 424.1 or deciding whether (428.1)'s entropy coefficient extends beyond the binary class. $\square$
+

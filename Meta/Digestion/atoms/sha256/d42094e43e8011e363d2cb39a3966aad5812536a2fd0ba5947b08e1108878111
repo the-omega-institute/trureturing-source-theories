@@ -1,0 +1,14 @@
+## 430. Provenance and remaining scope
+
+The five proof inputs are repo-derived texts under `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206/`, read directly for this implementation. Their filenames and SHA-256 digests are:
+
+- `commuting-input-actual-ordinary.txt`: `428a9353a2b86a883c17ea1f05f1bf11c022de16f6693a65e591e7218635d0f6` (§424 and its physical application).
+- `two-likelihood-actual-decoder.txt`: `083c824e090e5b755caefafa217d5665763df5fb1e12105a66f16432d5c018ef` (§425).
+- `type-i-limit.txt`: `6ddd2dba389f976b8e1839569f271e603fec2f120a5c11da95166da5b7fed6f3` (§426).
+- `two-sided-physical.txt`: `2e457ed4d3738209ee85ad93e89b9db1d1d2e248fd2430963cc65c9d0cf6ab33` (§427).
+- `binary-cq-and-sparse-ruler.txt`: `b826fbeeb2af741b7b94c3297f5a54df9708f8b28b614cb0f39060f814f15e38` (§§428–429).
+
+The task brief reports independent approvals for the finite commuting-input and two-likelihood proofs and the binary/sparse examples, and a separate audit still in progress for the type-I and two-sided proofs. This appendix does not treat that pending audit as completed or extend any source approval to the editorial implementation. No same-round peer output is used as a proof source. The only imported external recovery inequality used here is Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, [arXiv:1509.07127v3, Theorem 2.1, Eq. (17)](https://arxiv.org/abs/1509.07127v3), with the even logistic law and supported convention of §§391 and 415. The finite BKM proofs, normal limit, physical involution and examples are not attributed to that equation. Existing authorship and source licenses are preserved; no external priority claim is made.
+
+The iteration reaches finite commuting-input recovery, its finite-relative-entropy separable type-I limit and conditional physical decision comparisons while retaining all returned coherences. It does not prove an $\infty-\infty$ extension, a type-III result, the stronger binary coefficient for general quantum CPTP input, or a quadratic lower bound for the actual mixed-source entropy problem. Uniformly bounded-output compression in the strict-excess class, a strict above-six seed and unrestricted $C(2)=6$ remain open. The new propositions remain outstanding ledger claims, without Lean/kernel verification, frozen coverage or official formal acceptance. The parent owns scope and integration; this worker owns this append and ingestion of this volume only.
+

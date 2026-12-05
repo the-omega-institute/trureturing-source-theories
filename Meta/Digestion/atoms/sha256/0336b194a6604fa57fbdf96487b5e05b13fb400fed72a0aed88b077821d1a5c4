@@ -1,0 +1,35 @@
+**Theorem 427.2 (the same physical forward and reverse).** Use the actual environmental experiment of (421.1): $\Phi=T\otimes\mathrm{id}_R$, $X=\Phi\rho$, $S=\Phi\sigma$, retained marginals $P,Q$, and actual recomputed benchmarks $Y,Y_1$. Assume $[\rho,\sigma]=0$ and $[Y_1,S]=0$. Define the true one-copy losses
+
+$$
+a=D(\rho\Vert\sigma)-D(X\Vert S),\qquad
+b=D(Y_1\Vert S)-D(Y\Vert\sigma).
+\tag{427.2}
+$$
+
+For every $N\ge1$, put $\varepsilon_a=\min\{1,\sqrt{2Na}\}$ and $\varepsilon_b=\min\{1,\sqrt{2Nb}\}$. Then the fixed ordinary $\mathcal R$ exactly returns $Y_1$ to $Y$, the fixed physical $\Phi$ exactly sends $\rho$ to $X$, and
+
+$$
+\begin{aligned}
+d_{\rm B}^2(\rho,\mathcal R(X))&\le2a,&
+d_{\rm B}^2(Y_1,\Phi(Y))&\le2b,\\
+\sup_{L\in\{\rho,Y\}}d_1(L^{\otimes N},\mathcal R^{\otimes N}(L_1^{\otimes N}))&\le\varepsilon_a,&
+\sup_{L\in\{\rho,Y\}}d_1(L_1^{\otimes N},\Phi^{\otimes N}(L^{\otimes N}))&\le\varepsilon_b,
+\end{aligned}
+\tag{427.3}
+$$
+
+where $\rho_1=X$ and $Y_1$ is the recomputed benchmark, not a replacement by $\Phi(Y)$. Consequently, for source prior $\pi$ and any finite decision problem with losses in $[0,1]$,
+
+$$
+-(1-\pi)\varepsilon_b
+ \le r_{\mathsf C_N}-r_{\mathsf O_N}
+ \le\pi\varepsilon_a.
+\tag{427.4}
+$$
+
+Each Bures bound separately needs only its corresponding commutation condition. Along $\Delta\downarrow0$ with $N\Delta=O(1)$, the two-sided comparison vanishes uniformly if $a,b=o(\Delta)$. The statement extends to separable type I when $D(\rho\Vert\sigma)$ and $D(Y_1\Vert S)$ are finite, with the benchmarks defined by the normal supported Petz maps for the retained partial traces.
+
+Proof. The exact physical identity $\mathcal R(Y_1)=Y$ is proved in §421 by Petz composition and retention of $R$; the same supported composition proves it in type I. Thus $b\ge0$ is the actual loss of channel $\mathcal R$ at source/reference $(Y_1,S)$. Apply Theorem 424.1 to $(\rho,\sigma,\Phi)$ and to $(Y_1,S,\mathcal R)$; Lemma 427.1 identifies the latter's ordinary reverse as the original physical $\Phi$. Theorem 426.1 supplies the stated type-I applications. Fidelity multiplicativity gives product half-trace error at most $\sqrt{N d_{\rm B}^2}$, as in (421.4). Pull an original decision POVM back through $\mathcal R^{\otimes N}$: only its source conditional loss changes, giving the right-hand inequality of (427.4). Pull a compressed POVM back through $\Phi^{\otimes N}$: only its benchmark conditional loss changes, giving the left-hand inequality. These are one pair of physical channels for all $N$, priors and bounded losses. $\square$
+
+For a two-likelihood input in either application, §425 replaces its $2a$ or $2b$ by $2a/(1+c)$ or $2b/(1+c)$, with that application's own likelihood ratio. In the retained-qubit strict-score test of Proposition 421.2, the sufficient margin is correspondingly $\sqrt{8a}< (\sqrt{6+\eta}-\sqrt{6+\eta/2})\sqrt\Delta$, or $2\sqrt{2a/(1+c)}$ in the two-likelihood case. The denominator remains the actual $\Delta_T=\Delta-a$. These estimates certify a specified compressor; they do not construct a uniformly bounded-output one.
+

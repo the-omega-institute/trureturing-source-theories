@@ -1,0 +1,21 @@
+**Proposition 429.2 (quadratic scalar-only obstruction).** For $M=2n$, $n\ge1$, there is a unit vector with $M$ distinct phases and a fixed binary POVM effect with spectrum in $[1/4,3/4]$ such that its scalar Hellinger point-evaluation ratio has order $M^2$.
+
+Proof. Let $\Omega=\{0,\ldots,n-1\}\cup\{n,2n,\ldots,n^2\}$ and $z_\omega(t)=e^{it\omega}/\sqrt{2n}$. Let $E$ have diagonal $I/2$, cross-block entries $1/(4n)$, and all other off-diagonal entries zero. Its cross-block matrix has norm $1/4$, proving $I/4\le E\le3I/4$. The positive cross differences $jn-i$, $1\le j\le n$, $0\le i<n$, enumerate $1,\ldots,n^2$ once each; in particular $|\Omega-\Omega|=2n^2+1$. Consequently
+
+$$
+q(t)=\langle z(t),Ez(t)\rangle
+ =\frac12+\frac1{4n^2}\sum_{k=1}^{n^2}\cos kt,
+\qquad
+\int_{-\pi}^{\pi}|q(t)-1/2|^2dt=\frac{\pi}{16n^2}.
+\tag{429.2}
+$$
+
+For $H(t)=(\sqrt{q(t)}-\sqrt{1/2})^2$, $q(t)\in[1/4,3/4]$ makes $H(t)$ uniformly comparable to $|q(t)-1/2|^2$, whereas $H(0)=(\sqrt{3/4}-\sqrt{1/2})^2>0$ is independent of $n$. Periodicity replaces integration against $\beta$ on the line by its periodization on $[-\pi,\pi]$. That periodization is bounded above by its exponential tails and below by the positive minimum of $\beta$ on this interval. Thus
+
+$$
+\frac{H(0)}{\int_{\mathbb R}\beta(t)H(t)dt}=\Theta(n^2)=\Theta(M^2).
+\tag{429.3}
+$$
+
+The complementary effect gives the same order for the full binary Hellinger sum. This rules out an $O(M)$ bound for the scalar POVM evaluation step alone. It is not a mixed-source lower bound coupling an actual ordinary Petz return to its actual discarded entropy; the pure-source leakage estimate in §416 and the commuting-input BKM coupling in §424 contain additional structure. $\square$
+

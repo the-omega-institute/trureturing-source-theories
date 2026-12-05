@@ -1,0 +1,63 @@
+**Theorem 425.1 (two likelihood levels).** Suppose $P$ is a projection commuting with $\sigma$, $s=\operatorname{Tr}\sigma P\in(0,1)$, and
+$\rho=\alpha\sigma P+\beta\sigma(I-P)$, where $\alpha\ge\beta\ge0$ and $\alpha s+\beta(1-s)=1$. For the arbitrary channel of Definition 423.1, if $\alpha>\beta$ put $c=\sqrt{\beta/\alpha}$. Then
+
+$$
+\begin{aligned}
+d_{\rm B}^2(\rho,\mathcal R(X))&\le\frac{2a}{1+c},\\
+\|\rho-\mathcal R(X)\|_1^2
+ &\le\min\{2\alpha(1+c),\,8/(1+c)\}\,a.
+\end{aligned}
+\tag{425.1}
+$$
+
+If $\alpha=\beta$, normalization gives $\rho=\sigma$ and exact recovery. A zero-mass likelihood group is also trivial. No label-factorization assumption is used.
+
+Proof. Set $B=p_\sigma\Phi^*(S^{-1/2}\Phi(\sigma P)S^{-1/2})p_\sigma$. Then $0\le B\le I$, $\operatorname{Tr}\sigma B=s$, and
+
+$$
+\mathcal R(X)=\sqrt\sigma[\beta I+(\alpha-\beta)B]\sqrt\sigma,
+\qquad J=\operatorname{Tr}\sigma P(I-B)=\operatorname{Tr}\sigma(I-P)B\ge0.
+$$
+
+The chord inequality $\sqrt{\alpha B+\beta(I-B)}\ge\sqrt\alpha B+\sqrt\beta(I-B)$ in (424.3) gives
+$1-f\le(\sqrt\alpha-\sqrt\beta)^2J$.
+
+Put $p=\alpha s$, $\tau_0=\Phi(\sigma P)/s$, $\tau_1=\Phi(\sigma(I-P))/(1-s)$, $S_r=r\tau_0+(1-r)\tau_1$ and $H=\tau_0-\tau_1$. The exact input divergence is Bernoulli $D(p\Vert s)$, and the output divergence is $D(S_p\Vert S_s)$. For interior $p$ their Bregman difference is
+
+$$
+\begin{aligned}
+a&=(p-s)^2\int_0^1(1-t)g(s+t(p-s))dt,\\
+g(r)&=\frac1{r(1-r)}-\operatorname{Tr}H D\log_{S_r}[H]
+ =\int_0^1\frac{m_v(r)}{r^2(1-r)^2}dv,\\
+m_v(r)&=\inf_Z\{r\|Z-I\|_{\tau_0,v}^2+(1-r)\|Z\|_{\tau_1,v}^2\}.
+\end{aligned}
+\tag{425.2}
+$$
+
+For the last identity complete the square with targets $I/r$ and $-I/(1-r)$, and then substitute $Z=(W-rI)/(r(1-r))$. All infima are over full complex matrices, as in (424.5). Write $\alpha_t=1-t+t\alpha$, $\beta_t=1-t+t\beta$ and $r=s+t(p-s)$. Since $r/s=\alpha_t\ge\beta_t=(1-r)/(1-s)$, positivity of the losses gives $m_v(r)\ge\beta_t m_v(s)$, hence $g(r)\ge g(s)/(\alpha_t^2\beta_t)$.
+
+Let $E=sS^{-1/2}\tau_0S^{-1/2}$. Then $\operatorname{Tr}SE=s$, $H=S^{1/2}(E-sI)S^{1/2}/[s(1-s)]$, and
+
+$$
+J=\operatorname{Tr}S^{1/2}ES^{1/2}(I-E)
+ =s(1-s)-\operatorname{Tr}S^{1/2}(E-sI)S^{1/2}(E-sI).
+$$
+
+The same log divided-difference bound as in §424 therefore yields $g(s)\ge J/[s^2(1-s)^2]$. As $(p-s)/[s(1-s)]=\alpha-\beta$,
+
+$$
+\begin{aligned}
+a&\ge J(\alpha-\beta)^2 I(\alpha,\beta),\\
+I(\alpha,\beta)&=\int_0^1\frac{1-t}{\alpha_t^2\beta_t}dt
+ =\int_0^\infty\frac{du}{(1+\alpha u)^2(1+\beta u)},\\
+\alpha I(\alpha,\beta)&=\int_0^1\frac{x\,dx}{c^2+(1-c^2)x}\ge\frac1{1+c}.
+\end{aligned}
+\tag{425.3}
+$$
+
+For $0<c<1$ the last integral equals $(1-c^2+2c^2\log c)/(1-c^2)^2$; its claimed lower bound reduces to $1-c^2+2c\log c\ge0$, already proved in §424. Its values at $c=0,1$ are $1,1/2$. Thus
+$a\ge J(\sqrt\alpha-\sqrt\beta)^2(1+c)$, proving the Bures bound. The endpoint $p=1$ follows by continuity against the fixed supports.
+
+Finally $(P-B)^2\le P+B-PB-BP$ gives $\operatorname{Tr}\sigma(P-B)^2\le2J$. Schatten Cauchy–Schwarz implies
+$\|\rho-\mathcal R(X)\|_1\le(\alpha-\beta)\sqrt{2J}$, which gives the first trace coefficient in (425.1); trace-fidelity comparison gives the second. Neither step replaces the returned coherences by classical probabilities. $\square$
+

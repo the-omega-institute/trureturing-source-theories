@@ -1,0 +1,30 @@
+**Proposition 427.3 (faithful retained-qubit forward drift).** There is a faithful commuting physical input for which both commutation conditions of Theorem 427.2 hold and $\Phi(Y)\ne Y_1$, hence $b>0$.
+
+Proof. Take four orthogonal environmental flags $(j,\epsilon)$, $j=0,1$, $\epsilon=\pm1$, and a retained qubit with Pauli matrices $X_{\rm P},Z$. Set
+
+$$
+\begin{aligned}
+\tau_{0,\epsilon}&=(I+\epsilon X_{\rm P}/4)/2,&
+\tau_{1,\epsilon}&=(I+Z/2+\epsilon X_{\rm P}/4)/2,\\
+\sigma&=\bigoplus_{j,\epsilon}\tfrac14\tau_{j,\epsilon},&
+\rho&=\bigoplus_\epsilon\tfrac38\tau_{0,\epsilon}
+       \ \oplus\ \bigoplus_\epsilon\tfrac18\tau_{1,\epsilon}.
+\end{aligned}
+\tag{427.5}
+$$
+
+Use the same flag order in both direct sums. The Bloch lengths are $1/4$ and $\sqrt5/4<1$, so every block is faithful; $\rho$ is blockwise proportional to $\sigma$. Let $\Phi$ discard the flags. Then
+$S=Q=(I+Z/4)/2$, $X=P=(I+Z/8)/2$, and $Y_1=P$ commutes with $Q$. The actual original benchmark has blocks $\tfrac14\sqrt{\tau_{j,\epsilon}}L\sqrt{\tau_{j,\epsilon}}$, where
+$L=Q^{-1/2}PQ^{-1/2}=\operatorname{diag}(9/10,7/6)$. Expansion of their first diagonal entries gives
+
+$$
+(\Phi(Y)-P)_{00}
+ =-(L_0-L_1)\sum_{j,\epsilon}\tfrac14
+       |(\sqrt{\tau_{j,\epsilon}})_{01}|^2
+ =\frac4{15}\sum_{j,\epsilon}\tfrac14
+       |(\sqrt{\tau_{j,\epsilon}})_{01}|^2>0.
+\tag{427.6}
+$$
+
+The diagonal contribution before subtracting the off-diagonal squares is $L_0Q_{00}=P_{00}$. Each square-root off-diagonal entry is nonzero, since otherwise its square $\tau_{j,\epsilon}$ would be diagonal. Thus forward drift is physical even though the relevant input pairs commute. The second bound of (427.3) forces $b>0$. $\square$
+
