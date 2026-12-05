@@ -1,0 +1,63 @@
+**定理 95.2 (Full coefficient torus and product saddle masses).** For the product of 95.1, differences of physical length-$n$ coefficient vectors generate $\mathbb Z^d$ for every $n\ge2$. Its vector partition, pressure and residue near any scalar point $\beta\ell$, $\beta\in B$, are
+
+$$
+ \begin{aligned}
+ \widetilde Z_n(\mathbf b')&=Z_n(\mathbf b')U_n(b_1'),\\
+ G(\mathbf b')&=\mathcal P(\mathbf b')+\log\lambda_+(b_1'),\qquad
+ \widetilde c(\mathbf b')=c(\mathbf b')a_+(b_1'),\\
+ G(\beta\ell)&=\widetilde P(\beta),\qquad
+ \widetilde c(\beta\ell)=\widetilde c(\beta).
+ \end{aligned}
+\tag{95.7}
+$$
+
+On a sufficiently small closed real parameter ball $U$ about that point, $H(\mathbf b')=\nabla^2G(\mathbf b')$ is positive definite and, uniformly in $\mathbf b'\in U$ and $k\in\mathbb Z^d$,
+
+$$
+ n^{d/2}\widetilde\mu_{n,\mathbf b'}\{\widetilde X=k\}
+ =g_{H(\mathbf b')}\left(\frac{k-n\nabla G(\mathbf b')}{\sqrt n}\right)+o(1),\qquad
+ g_H(z)=\frac{e^{-z^{\mathsf T}H^{-1}z/2}}{(2\pi)^{d/2}\sqrt{\det H}}.
+\tag{95.8}
+$$
+
+For each fixed $\mathbf b$ in the interior of a smaller such ball, put $m=\nabla G(\mathbf b)$. There is a closed neighborhood $V$ of $m$ on which $\nabla G(\mathbf b(x))=x$ has a unique nearby solution and
+
+$$
+ \begin{aligned}
+ I_{\mathbf b}(x)&=G(\mathbf b)-G(\mathbf b(x))
+                      +(\mathbf b(x)-\mathbf b)\cdot x,
+       &0\le I_{\mathbf b}(x)&\le C|x-m|^2,\\
+ C_x&=\frac{\widetilde c(\mathbf b(x))}{\widetilde c(\mathbf b)}
+                         g_{H(\mathbf b(x))}(0)>0.
+ \end{aligned}
+\tag{95.9}
+$$
+
+Uniformly for every ambient integer vector $k$ with $k/n\in V$,
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ =C_{k/n}n^{-d/2}e^{-nI_{\mathbf b}(k/n)}(1+o(1))
+ \ge c n^{-d/2}e^{-nI_{\mathbf b}(k/n)}
+\tag{95.10}
+$$
+
+for all sufficiently large $n$. Thus every such integer vector is physically attained. In particular, for every fixed rational $x\in V$, its point equivalent holds along all sufficiently large integer hits $nx\in\mathbb Z^d$, with the constant $C_x$ and lattice normalization one.
+
+*Proof.* Use one fixed auxiliary zero-cost loop at $0$ for all compared words. The original length-two probe-ended words of 89.1 have coefficient differences $e_j$ and $-e_1+e_j$; append identical probes to reach every length $n\ge2$. Reset additivity preserves these differences, which generate $\mathbb Z^d$. The auxiliary all-loop paths leave them unchanged. Thus the inversion torus is the full $\mathbb R^d/(2\pi\mathbb Z^d)$.
+
+The auxiliary eigenvalues are distinct and analytic locally in the complex first parameter. Although the secondary eigenvalue is negative at real parameters, its modulus ratio is strictly below one on a sufficiently small complex neighborhood. The leading projection is nonzero there. Combining its expansion with 89.1 gives $\widetilde Z_n(\mathbf b')=\widetilde c(\mathbf b')e^{nG(\mathbf b')}(1+O(\zeta^n))$ locally uniformly, for some $\zeta<1$. The function $\log\lambda_+(t)$ is convex as the limit of the convex functions $n^{-1}\log U_n(t)$. Its added vector Hessian is positive semidefinite, so the original positive definite Hessian remains positive definite, uniformly after shrinking $U$.
+
+At each real coefficient frequency $t\in\mathbb R^d$, the normalized auxiliary Fourier factor satisfies $|U_n(b_1'+it_1)/U_n(b_1')|\le1$, since it is a characteristic function of positive path weights. The original uniform exponential Fourier decay away from zero on the full torus therefore persists for the product. Near zero, its centered characteristic function, with $t=\xi/\sqrt n$, tends uniformly on bounded $\xi$-sets and in $\mathbf b'\in U$ to $e^{-\xi^{\mathsf T}H(\mathbf b')\xi/2}$. Uniform positive definiteness bounds the remaining rescaled zero neighborhood by $Ce^{-c|\xi|^2}$; the integrated pole error and the outside-torus-neighborhood contribution are $O(n^{d/2}\zeta_1^n)$ for some $\zeta_1<1$. Fourier inversion and Gaussian tail truncation give uniform $L^1$ convergence and hence (95.8), with no additional sublattice or covolume factor.
+
+The inverse function theorem gives $\mathbf b(x)$ and $|\mathbf b(x)-\mathbf b|\le C|x-m|$. Convexity and Taylor's theorem give the nonnegative quadratic bound in (95.9). At the exact center $k=n\nabla G(\mathbf b(k/n))$, (95.8) is uniformly relative because its Gaussian value at zero stays positive. The exact tilt identity
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ =\frac{\widetilde Z_n(\mathbf b(k/n))}{\widetilde Z_n(\mathbf b)}
+ e^{-(\mathbf b(k/n)-\mathbf b)\cdot k}
+ \widetilde\mu_{n,\mathbf b(k/n)}\{\widetilde X=k\}
+$$
+
+then gives (95.9)–(95.10), including the residue ratio. The positive constants are bounded away from zero on $V$, proving the uniform lower bound and actual attainability of moving integer centers. $\square$
+

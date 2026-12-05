@@ -1,0 +1,4 @@
+## 95. One fixed prior with paired zero and positive parity losses
+
+Fix any degree-$d$ number-field physical witness of §89, with $d\ge2$, its specified real embedding and coefficient basis $\ell=(1,\theta)$, and the original two-state Bob graph with both endpoints free. Each original Alice word $w$ has the literal offline score $W(w)=\ell\cdot X(w)$, $X(w)\in\mathbb Z^d$. We construct one primitive physical product and one fixed interior prior for which paired odd and even horizons have the same limiting affine coefficient lattice and the same nominal coefficient slope, but their actual Bayes binning losses have different eventual behavior.
+

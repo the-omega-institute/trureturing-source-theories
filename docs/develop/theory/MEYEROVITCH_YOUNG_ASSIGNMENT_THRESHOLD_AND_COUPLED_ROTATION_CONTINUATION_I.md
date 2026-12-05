@@ -3853,3 +3853,322 @@ $K_n\sim[\widetilde c(b_*)/(\widetilde c(\beta_0)+\widetilde c(\beta_1))]e^{-n\m
 This repo-derived append expands the three parts of the exact proof input cited above: part 1 gives 94.1–94.2, part 2 gives the ambient lattice and direct torus/saddle argument in 94.3, and part 3 gives the fixed choices, physically attained covering candidate, bin construction and prefactor in 94.4. It uses only the stated physical renewal and field-lattice results already in this volume. The local Theory writing and intake skills were followed directly, without surrounding research, other agents, oracle calls or Lean. Existing manuscript bytes, atom bytes and identities, source metadata, authorship, licenses and all old context versions are preserved. These new formalizable claims remain outstanding; this append records no frozen coverage or formal verification and asserts no universal Q6.1 or Q6.2 conclusion.
 
 ## 追加锚（本行以下为增补区）
+
+## 95. One fixed prior with paired zero and positive parity losses
+
+Fix any degree-$d$ number-field physical witness of §89, with $d\ge2$, its specified real embedding and coefficient basis $\ell=(1,\theta)$, and the original two-state Bob graph with both endpoints free. Each original Alice word $w$ has the literal offline score $W(w)=\ell\cdot X(w)$, $X(w)\in\mathbb Z^d$. We construct one primitive physical product and one fixed interior prior for which paired odd and even horizons have the same limiting affine coefficient lattice and the same nominal coefficient slope, but their actual Bayes binning losses have different eventual behavior.
+
+**定理 95.1 (Physical product, negative secondary mode and alternating fixed-prior threshold).** Let $B\subset\mathbb R$ be any compact interval of positive length. For all sufficiently large integers $M$, take the auxiliary graph with vertices $0,1$, one loop at $0$, two loops at $1$, all of cost zero, and $M$ distinct parallel edges in each direction, all of cost $-1$. Start its path at $0$ and allow either terminal vertex. Replace Alice by her graph product with this auxiliary graph and add the auxiliary cost to each original edge-pair payoff. Bob and his free endpoints are unchanged. For every legal length-$n$ product word $(w,a)$, writing $j(a)$ for its number of auxiliary switches,
+
+$$
+ \widetilde W(w,a)=W(w)-j(a),\qquad
+ \widetilde X(w,a)=X(w)-j(a)e_1,\qquad
+ |\widetilde X(w,a)|\le Cn.
+\tag{95.1}
+$$
+
+Both physical graphs are primitive, and every payoff stays in the original number field. With $Z_n$ the original partition, put
+
+$$
+ \begin{aligned}
+ t_\beta&=Me^{-\beta},\qquad
+ A_\beta=\begin{pmatrix}1&t_\beta\\t_\beta&2\end{pmatrix},\qquad
+ U_n(\beta)=e_0^{\mathsf T}A_\beta^n\mathbf1,\\
+ s_\beta&=\sqrt{1/4+t_\beta^2},\qquad
+ \lambda_\pm(\beta)=3/2\pm s_\beta,\qquad
+ r_\beta=\frac{s_\beta-3/2}{s_\beta+3/2}.
+ \end{aligned}
+\tag{95.2}
+$$
+
+Choose the positive unit Perron vector $v=(v_0,v_1)$ and set
+
+$$
+ a_+(\beta)=v_0(v_0+v_1)>0,\qquad
+ a_-(\beta)=v_1(v_1-v_0)>0,\qquad
+ d_\beta=\frac{a_-(\beta)}{a_+(\beta)}>0.
+\tag{95.3}
+$$
+
+There are $0<\sigma<1$ and $M_0$ such that for every integer $M\ge M_0$, uniformly on $B$, $s_\beta>3/2$, $\lambda_-<0$, $\sigma<r_\beta<1$, $r_\beta$ strictly decreases in $\beta$, and
+
+$$
+ \begin{aligned}
+ U_n(\beta)&=a_+(\beta)\lambda_+(\beta)^n
+                   [1+d_\beta(-r_\beta)^n],\\
+ \widetilde Z_n(\beta)&=Z_n(\beta)U_n(\beta)
+  =\widetilde c(\beta)e^{n\widetilde P(\beta)}
+                   [1+d_\beta(-r_\beta)^n+O(\sigma^n)],\\
+ \widetilde P(\beta)&=P(\beta)+\log\lambda_+(\beta),\qquad
+ \widetilde c(\beta)=c(\beta)a_+(\beta)>0.
+ \end{aligned}
+\tag{95.4}
+$$
+
+For any two fixed temperatures $\beta_0<\beta_1$ in $B$, set $D=\beta_1-\beta_0$ and fix the prior on $\beta_0$ by
+
+$$
+ \frac p{1-p}=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_1)},\qquad
+ p=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_0)+\widetilde c(\beta_1)}\in(0,1),\qquad
+ a_* =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}D.
+\tag{95.5}
+$$
+
+The exact likelihood threshold is $T_n=na_*+e_n$, where, writing $r_i=r_{\beta_i}$ and $d_i=d_{\beta_i}$,
+
+$$
+ \begin{aligned}
+ e_n&=\frac1D\left[
+  \log\{1+d_1(-r_1)^n+O(\sigma^n)\}
+ -\log\{1+d_0(-r_0)^n+O(\sigma^n)\}\right]\\
+ &=-\frac{d_0}D(-r_0)^n
+       +O(r_1^n+r_0^{2n}+\sigma^n)
+  =-\frac{d_0}D(-r_0)^n(1+o(1)).
+ \end{aligned}
+\tag{95.6}
+$$
+
+The $O(\sigma^n)$ terms in the logarithms denote the exact real remainders from (95.4). In particular $e_n>0$ at every sufficiently large odd horizon and $e_n<0$ at every sufficiently large even horizon.
+
+*Proof.* Product Alice paths are exactly pairs of an original word and an auxiliary path with the specified start. For each pair, every Bob path receives the same extra cost $-j(a)$. Taking the literal minimum over the original free-endpoint Bob paths therefore gives (95.1), before any temperature is introduced. It also proves exact factorization of physical word counts and weighted partitions. The coefficient bound follows from $|X(w)|\le C_0n$ and $j(a)\le n$. Alice's adjacency matrix is $(2d+1)\left(\begin{smallmatrix}1&M\\M&2\end{smallmatrix}\right)$, with every entry positive; Bob's original adjacency remains positive. Thus both graphs are primitive.
+
+The symmetric matrix in (95.2) has the displayed eigenvalues. Its Perron ratio is $v_1/v_0=(s_\beta+1/2)/t_\beta>1$. Projection between $e_0$ and $\mathbf1$ onto $v$ and its perpendicular unit vector $(v_1,-v_0)$ gives (95.3) and the exact first line of (95.4). A finite cover of the local complex pole neighborhoods of 89.1 gives $Z_n(\beta)=c(\beta)e^{nP(\beta)}(1+\eta_n(\beta))$ with $\eta_n=O(\sigma^n)$ uniformly on $B$, for a single $\sigma<1$ independent of $M$. As $M\to\infty$, $s_\beta\to\infty$ and $r_\beta\to1$ uniformly on $B$. Choose $M_0$ so that $s_\beta>3/2$ and $\inf_B r_\beta>\sigma$ for every $M\ge M_0$. Moreover
+
+$$
+ s_\beta'=-t_\beta^2/s_\beta<0,\qquad
+ r_\beta'=\frac{3s_\beta'}{(s_\beta+3/2)^2}<0.
+$$
+
+Multiplying $(1+\eta_n(\beta))[1+d_\beta(-r_\beta)^n]$ proves the uniform remainder in (95.4). Substitute it into the finite-horizon identity
+$DT_n=\log\widetilde Z_n(\beta_1)-\log\widetilde Z_n(\beta_0)+\log(p/(1-p))$. The residues cancel exactly by (95.5), giving (95.6); all logarithm arguments are positive. Since $r_0>\max\{r_1,\sigma\}$ and $r_0<1$, expanding the logarithms gives the stated relative equivalent and its strict parity signs. $\square$
+
+**定理 95.2 (Full coefficient torus and product saddle masses).** For the product of 95.1, differences of physical length-$n$ coefficient vectors generate $\mathbb Z^d$ for every $n\ge2$. Its vector partition, pressure and residue near any scalar point $\beta\ell$, $\beta\in B$, are
+
+$$
+ \begin{aligned}
+ \widetilde Z_n(\mathbf b')&=Z_n(\mathbf b')U_n(b_1'),\\
+ G(\mathbf b')&=\mathcal P(\mathbf b')+\log\lambda_+(b_1'),\qquad
+ \widetilde c(\mathbf b')=c(\mathbf b')a_+(b_1'),\\
+ G(\beta\ell)&=\widetilde P(\beta),\qquad
+ \widetilde c(\beta\ell)=\widetilde c(\beta).
+ \end{aligned}
+\tag{95.7}
+$$
+
+On a sufficiently small closed real parameter ball $U$ about that point, $H(\mathbf b')=\nabla^2G(\mathbf b')$ is positive definite and, uniformly in $\mathbf b'\in U$ and $k\in\mathbb Z^d$,
+
+$$
+ n^{d/2}\widetilde\mu_{n,\mathbf b'}\{\widetilde X=k\}
+ =g_{H(\mathbf b')}\left(\frac{k-n\nabla G(\mathbf b')}{\sqrt n}\right)+o(1),\qquad
+ g_H(z)=\frac{e^{-z^{\mathsf T}H^{-1}z/2}}{(2\pi)^{d/2}\sqrt{\det H}}.
+\tag{95.8}
+$$
+
+For each fixed $\mathbf b$ in the interior of a smaller such ball, put $m=\nabla G(\mathbf b)$. There is a closed neighborhood $V$ of $m$ on which $\nabla G(\mathbf b(x))=x$ has a unique nearby solution and
+
+$$
+ \begin{aligned}
+ I_{\mathbf b}(x)&=G(\mathbf b)-G(\mathbf b(x))
+                      +(\mathbf b(x)-\mathbf b)\cdot x,
+       &0\le I_{\mathbf b}(x)&\le C|x-m|^2,\\
+ C_x&=\frac{\widetilde c(\mathbf b(x))}{\widetilde c(\mathbf b)}
+                         g_{H(\mathbf b(x))}(0)>0.
+ \end{aligned}
+\tag{95.9}
+$$
+
+Uniformly for every ambient integer vector $k$ with $k/n\in V$,
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ =C_{k/n}n^{-d/2}e^{-nI_{\mathbf b}(k/n)}(1+o(1))
+ \ge c n^{-d/2}e^{-nI_{\mathbf b}(k/n)}
+\tag{95.10}
+$$
+
+for all sufficiently large $n$. Thus every such integer vector is physically attained. In particular, for every fixed rational $x\in V$, its point equivalent holds along all sufficiently large integer hits $nx\in\mathbb Z^d$, with the constant $C_x$ and lattice normalization one.
+
+*Proof.* Use one fixed auxiliary zero-cost loop at $0$ for all compared words. The original length-two probe-ended words of 89.1 have coefficient differences $e_j$ and $-e_1+e_j$; append identical probes to reach every length $n\ge2$. Reset additivity preserves these differences, which generate $\mathbb Z^d$. The auxiliary all-loop paths leave them unchanged. Thus the inversion torus is the full $\mathbb R^d/(2\pi\mathbb Z^d)$.
+
+The auxiliary eigenvalues are distinct and analytic locally in the complex first parameter. Although the secondary eigenvalue is negative at real parameters, its modulus ratio is strictly below one on a sufficiently small complex neighborhood. The leading projection is nonzero there. Combining its expansion with 89.1 gives $\widetilde Z_n(\mathbf b')=\widetilde c(\mathbf b')e^{nG(\mathbf b')}(1+O(\zeta^n))$ locally uniformly, for some $\zeta<1$. The function $\log\lambda_+(t)$ is convex as the limit of the convex functions $n^{-1}\log U_n(t)$. Its added vector Hessian is positive semidefinite, so the original positive definite Hessian remains positive definite, uniformly after shrinking $U$.
+
+At each real coefficient frequency $t\in\mathbb R^d$, the normalized auxiliary Fourier factor satisfies $|U_n(b_1'+it_1)/U_n(b_1')|\le1$, since it is a characteristic function of positive path weights. The original uniform exponential Fourier decay away from zero on the full torus therefore persists for the product. Near zero, its centered characteristic function, with $t=\xi/\sqrt n$, tends uniformly on bounded $\xi$-sets and in $\mathbf b'\in U$ to $e^{-\xi^{\mathsf T}H(\mathbf b')\xi/2}$. Uniform positive definiteness bounds the remaining rescaled zero neighborhood by $Ce^{-c|\xi|^2}$; the integrated pole error and the outside-torus-neighborhood contribution are $O(n^{d/2}\zeta_1^n)$ for some $\zeta_1<1$. Fourier inversion and Gaussian tail truncation give uniform $L^1$ convergence and hence (95.8), with no additional sublattice or covolume factor.
+
+The inverse function theorem gives $\mathbf b(x)$ and $|\mathbf b(x)-\mathbf b|\le C|x-m|$. Convexity and Taylor's theorem give the nonnegative quadratic bound in (95.9). At the exact center $k=n\nabla G(\mathbf b(k/n))$, (95.8) is uniformly relative because its Gaussian value at zero stays positive. The exact tilt identity
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ =\frac{\widetilde Z_n(\mathbf b(k/n))}{\widetilde Z_n(\mathbf b)}
+ e^{-(\mathbf b(k/n)-\mathbf b)\cdot k}
+ \widetilde\mu_{n,\mathbf b(k/n)}\{\widetilde X=k\}
+$$
+
+then gives (95.9)–(95.10), including the residue ratio. The positive constants are bounded away from zero on $V$, proving the uniform lower bound and actual attainability of moving integer centers. $\square$
+
+**定理 95.3 (One fixed prior, paired horizons and exact parity losses).** For every fixed field witness above and every compact interval $B$ of positive length, fix any integer $M\ge M_0$ from 95.1. There exist fixed finite temperatures $\beta_0<b_*<\beta_1$ in $\operatorname{int}B$, a rational vector $x_0\in\mathbb Q^d$ with an odd positive common denominator $q$, and the single interior prior (95.5), such that
+
+$$
+ \widetilde P'(b_*)=a_* =\ell\cdot x_0
+  =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}{\beta_1-\beta_0}.
+\tag{95.11}
+$$
+
+Write $\mathbf b=b_*\ell$, $I_0=I_{\mathbf b}(x_0)\ge0$, $u=b_*-\beta_0>0$, $v=\beta_1-b_*>0$, $D=u+v$, and $\tau=-\log r_{\beta_0}>0$. Every sufficiently large multiple $n$ of $q$ physically attains the nominal vector $k_n^0=nx_0$ and score $na_*$. There is $\Gamma<\infty$ such that for every fixed finite $\gamma>\Gamma$ there are increasing odd multiples $n_j\to\infty$ of $q$, paired even multiples $\widehat n_j=n_j+q$, and one fixed $l\in(0,1)$ with the following properties. Put
+
+$$
+ w_n=\gamma n^{-(d-1)},\qquad
+ Q_n=w_n^{-1/(d-1)}=\rho n,\qquad
+ \rho=\gamma^{-1/(d-1)}>0.
+\tag{95.12}
+$$
+
+At horizon $n$ use the actual uniform half-open score partition
+
+$$
+ [\,T_n-lw_n+h(l+3)w_n,\ T_n-lw_n+(h+1)(l+3)w_n\,),
+ \qquad h\in\mathbb Z,
+\tag{95.13}
+$$
+
+whose crossing bin is $\mathcal B_n=[T_n-lw_n,T_n+3w_n)$. All graph parameters, both temperatures, the prior, $\gamma$, and the margins $l,3$ are fixed on both subsequences; the bin offset tracks the exact threshold $T_n$. Define the exact common prior/tilt factor and the physical loss by
+
+$$
+ K_n=p\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_0)}e^{-uT_n}
+ =(1-p)\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_1)}e^{vT_n}>0,
+ \qquad \mathcal E_n=R_{\rm bin}-R_{\rm full}.
+\tag{95.14}
+$$
+
+The full ambient affine lattices centered at the exact threshold and nominal perpendicular coordinate converge by paired bases to the same linear lattice $\mathcal L$ on both subsequences:
+
+$$
+ \begin{aligned}
+ \mathcal A_n
+ &=\left\{\left(\frac{\ell\cdot k-T_n}{w_n},
+             \frac{k_\perp-k^0_{n,\perp}}{Q_n}\right):k\in\mathbb Z^d\right\}
+   =\mathcal L_{Q_n}+(-e_n/w_n,0),\\
+ \mathcal A_{n_j}&\longrightarrow\mathcal L,\qquad
+ \mathcal A_{\widehat n_j}\longrightarrow\mathcal L.
+ \end{aligned}
+\tag{95.15}
+$$
+
+Here $\mathcal L_{Q_n}$ is the full field lattice of 89.2 and (91.4). Nevertheless, for every sufficiently large $j$,
+
+$$
+ \mathcal E_{\widehat n_j}=0,\qquad \mathcal E_{n_j}>0,\qquad
+ \mathcal E_{n_j}\sim
+ K_{n_j}C_{x_0}d_{\beta_0}\,n_j^{-d/2}
+                  e^{-n_j(I_0+\tau)}.
+\tag{95.16}
+$$
+
+*Proof.* First fix $B,M$ and then the positive number
+$\tau_{\min}=\min_{\beta\in B}(-\log r_\beta)>0$. Select $\beta\in\operatorname{int}B$. The positive definite product Hessian gives $\widetilde P''(\beta)>0$ and uniform local saddle estimates near $\beta\ell$. Rational vectors with an odd common denominator are dense: round each coordinate on grids with increasing odd denominator. Choose such an $x_0$ arbitrarily close to $\nabla G(\beta\ell)$ and set $a_* =\ell\cdot x_0$. Inverting the strictly increasing scalar derivative gives a nearby $b_*$ with $\widetilde P'(b_*)=a_*$. As the approximation is tightened, $b_*\to\beta$ and $\nabla G(b_*\ell)\to\nabla G(\beta\ell)$. We may therefore choose $x_0$ so that a fixed closed neighborhood $V_0$ of $x_0$ lies in the saddle neighborhood at $\mathbf b=b_*\ell$ and
+
+$$
+ \sup_{x\in V_0} I_{\mathbf b}(x)<\tau_{\min}/2.
+\tag{95.17}
+$$
+
+The strictly convex function $\widetilde P(t)-a_*t$ has a strict local minimum at $b_*$. A common level sufficiently close above this minimum gives fixed $\beta_0<b_*<\beta_1$ in $\operatorname{int}B$, proving (95.11). Now fix exactly the prior (95.5). Equation (95.6) gives $T_n=na_*+e_n$ with the stated parity signs and $|e_n|\sim(d_{\beta_0}/D)e^{-n\tau}$, $\tau\ge\tau_{\min}$. Equation (95.10) gives physical attainment of $nx_0$ for every sufficiently large multiple of its odd denominator $q$, with
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=nx_0\}
+ \sim C_{x_0}n^{-d/2}e^{-nI_0}.
+\tag{95.18}
+$$
+
+These parameter choices precede all horizon subsequences.
+
+We next use the uniform affine strip input 91.3. In the coordinates (95.15), its assertion for the fixed open interval $(1,2)$ supplies a constant $R_{12}<\infty$, independent of the affine phase and of $\gamma$, such that for every sufficiently large multiple $n$ of $q$ there is an ambient integer candidate $k$ with
+
+$$
+ 1<\frac{\ell\cdot k-T_n}{w_n}<2,\qquad
+ \frac{|k_\perp-k^0_{n,\perp}|}{Q_n}<R_{12},\qquad
+ \left|\frac kn-x_0\right|
+ \le C_1R_{12}\rho+C_2\frac{w_n+|e_n|}{n}.
+\tag{95.19}
+$$
+
+The last bound follows by recovering the first coefficient from $\ell=(1,\theta)$. Choose $\Gamma$ large enough that for every fixed finite $\gamma>\Gamma$ these candidates have slope in $V_0$ for all sufficiently large $n$. This is possible since $\rho=\gamma^{-1/(d-1)}$. By (95.10) and (95.17), every such candidate is physically attained and satisfies
+
+$$
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+ \ge c n^{-d/2}e^{-n\tau/2}.
+\tag{95.20}
+$$
+
+Thus 91.3 supplies an ambient label, and the saddle lower bound supplies its actual physical mass.
+
+Fix any such $\gamma$. By compactness in 89.2 choose increasing odd multiples $n_j$ of $q$ for which bases of $\mathcal L_{Q_{n_j}}$ converge to a basis of a linear lattice $\mathcal L$. Put $\widehat n_j=n_j+q$, an even multiple of $q$. The exact linear transformation between the two full lattices is
+
+$$
+ \mathcal L_{Q_{\widehat n_j}}=
+ \operatorname{diag}\left((1+q/n_j)^{d-1},
+                    (1+q/n_j)^{-1}I_{d-1}\right)\mathcal L_{Q_{n_j}}.
+\tag{95.21}
+$$
+
+It tends to the identity, so applying it to the chosen bases gives the same limit on the paired even horizons. Since $|e_n|/w_n\to0$ on both subsequences, their exact affine lattices also converge to $\mathcal L$, proving (95.15). The nominal coefficient vector has coordinates $(-e_n/w_n,0)$ on each, so the limiting nominal layer is the origin on both.
+
+We also need the primal no-vertical-vector input in 89.2. Its compact limit set is invariant under $\operatorname{diag}(e^{(d-1)t},e^{-t}I_{d-1})$. A nonzero vertical vector would shrink to zero as $t\to+\infty$, contradicting the uniform positive systole. Consequently the origin is the only point of $\mathcal L$ whose first coordinate is zero. This assertion concerns the full ambient lattices, so it applies to every physical support label inside them.
+
+The physical bound (95.1) confines every reachable score with horizontal coordinate in $[-1,3]$ to a common bounded vertical region, because $Q_n=\rho n$ and $x_0,\rho$ are fixed. Choose a strictly larger cutoff rectangle. Convergent invertible bases and vanishing affine shifts put all integer labels that can occur in this rectangle on either subsequence in one finite set. None of its nonzero limiting labels has first coordinate zero. Choose $0<l<1$ strictly smaller than the absolute value of every negative first coordinate in this finite set; if there are no such coordinates, choose any $l\in(0,1)$. The strict cutoff and this strict choice imply that, on both subsequences for all sufficiently large horizons, no nonzero label can lie in the part $[-l,0)$ of the crossing bin. The nominal label lies strictly inside the bin because $|e_n|/w_n\to0$. On odd horizons it is below $T_n$; on even horizons it is above $T_n$. In particular it is the sole possible below-threshold physical score on odd horizons, and there is no below-threshold physical score in the crossing bin on even horizons.
+
+For clarity label the sums by their coordinate sides. The two prior-weighted densities relative to the tilted physical product law $\widetilde\mu_{n,\mathbf b}$ are exactly $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. Put
+
+$$
+ \begin{aligned}
+ f_n(W)&=e^{-u(W-T_n)}-e^{v(W-T_n)},\\
+ S_n^{\mathrm{below}}&=
+  \sum_{\substack{W\in\mathcal B_n\\ W<T_n}}
+  \widetilde\mu_{n,\mathbf b}\{\widetilde W=W\}\,f_n(W),\\
+ S_n^{\mathrm{above}}&=
+  \sum_{\substack{W\in\mathcal B_n\\ W>T_n}}
+  \widetilde\mu_{n,\mathbf b}\{\widetilde W=W\}\,[-f_n(W)].
+ \end{aligned}
+\tag{95.22}
+$$
+
+Here $f_n>0$ below $T_n$ and $f_n<0$ above it. Both displayed sums are nonnegative. All other bins have constant likelihood sign; ties contribute zero. The finite Bayes identity (91.2) therefore gives the exact real sign minimum
+
+$$
+ \frac{\mathcal E_n}{K_n}
+ =\frac12\left(\int_{\mathcal B_n}|f_n|\,d\widetilde\mu_{n,\mathbf b}
+       -\left|\int_{\mathcal B_n}f_n\,d\widetilde\mu_{n,\mathbf b}\right|\right)
+ =\min\{S_n^{\mathrm{below}},S_n^{\mathrm{above}}\}.
+\tag{95.23}
+$$
+
+At every sufficiently large paired even horizon, $S_n^{\mathrm{below}}=0$ identically, so (95.23) proves the exact equality $\mathcal E_n=0$.
+
+On the paired odd horizons the sole below-threshold score is $na_*$, and $e_n>0$. The relative mean value estimate at its exponentially small displacement is
+
+$$
+ f_n(na_*)=e^{ue_n}-e^{-ve_n}
+       =De_n(1+O(e_n)),\qquad
+ De_n\sim d_{\beta_0}e^{-n\tau}.
+\tag{95.24}
+$$
+
+Multiplying by (95.18) gives a strictly positive below-threshold sum and its full equivalent
+
+$$
+ S_n^{\mathrm{below}}
+ \sim C_{x_0}d_{\beta_0}n^{-d/2}e^{-n(I_0+\tau)}.
+\tag{95.25}
+$$
+
+For the physically attained candidate (95.19), $w_n<W-T_n<2w_n$, strictly inside the above-threshold part of the bin. Taylor's formula gives $-f_n(W)\ge c w_n$ there. Equation (95.20) thus yields
+
+$$
+ S_n^{\mathrm{above}}\ge c w_n n^{-d/2}e^{-n\tau/2},\qquad
+ \frac{S_n^{\mathrm{below}}}{S_n^{\mathrm{above}}}
+ \le Cw_n^{-1}e^{-n(I_0+\tau/2)}(1+o(1))\longrightarrow0.
+\tag{95.26}
+$$
+
+Here $I_0\ge0$ and $w_n$ is polynomial. Both coordinate-side sums are strictly positive on every sufficiently large paired odd horizon, and the exact minimum in (95.23) is eventually $S_n^{\mathrm{below}}$. Restoring the exact factor $K_n$ proves (95.16), including strict positivity and the full constant $C_{x_0}d_{\beta_0}$; the likelihood factor $D$ cancels the $1/D$ in the threshold remainder. Thus the paired behavior is realized by one primitive physical graph, one fixed prior and fixed margins, with no parity-dependent parameter choices. $\square$
+
+## 追加锚（本行以下为增补区）
