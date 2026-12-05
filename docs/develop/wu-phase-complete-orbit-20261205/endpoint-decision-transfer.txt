@@ -1,0 +1,147 @@
+The same Wu endpoint pair separates equal-prior testing from Fisher information and recovery
+
+Use exactly the two-mode model, t_0, c, H and faithful curved path
+of two-mode-endpoint.txt. Let X_δ=(I+δσ+δ² H)⊗I, |δ|≤1. The
+physical Schrödinger input is ω_δ=D^(1/2) X_δ D^(1/2), with trace one.
+Let ρ_δ=P_(t_0)^*ω_δ be the actual output, and let σ_δ=Tr_2 ρ_δ
+forget the spectator. For δ=0 both models have the corresponding
+Gibbs reference, with fixed faithful marginals.
+
+1. Physical dual transport. For Γ_D(X)=D^(1/2)XD^(1/2), one has
+P_t^* Γ_D=Γ_D P_t for the actual signed jumps. To check the
+generator identity, all jump projections commute with D. The jump
+J_j lowers site j and commutes with other Gibbs factors. Thus
+D^(1/2) J_j D^(−1/2)=sqrt(a_j/b_j) J_j and the factor for J_j^*
+is its inverse. Conjugating J_j^* X J_j by Γ_D multiplies its
+superoperator relative to J_j^* Γ_D(X) J_j by b_j/a_j. This
+exchanges the actual prefactors 2a_j and 2b_j in the gain terms,
+exactly the trace adjoint. The anticommutator terms retain their
+projection and coefficient, so the identity holds for L and
+then for its exponential.
+
+Consequently the actual output is block diagonal in the spectator bit:
+  ρ_δ = Σ_(w=0,1) p_w [d̃_δ+δ c V_w σ] ⊗ |w><w|,
+  σ_δ = d̃_δ+δ c v σ,     d̃_δ=d_1+δ² z a b diag(1,−1),
+where z=1/8, p_0=3/7, p_1=4/7, V_0=0, V_1=1/(8sqrt(2)),
+and v=EV=(4/7)V_1. All matrices follow by applying the exact
+time formula to the same X_δ at both δ and −δ.
+
+2. Strict Fisher loss with attaining measurements. The scalar SLD
+Fisher information of the resolved model at δ=0 is 4c² E V².
+For the unresolved model it is 4c² v². Indeed in a spectator
+block the SLD is 2c V_w σ, since d_1 σ+σ d_1=σ and the
+spectator probabilities are independent of δ. Without the
+spectator its value is 2c v σ. Measuring the spectator bit and
+the σ basis on site 1 attains the full SLD value at zero: the
+outcome probabilities in a bit block are p_w(1/2±δ c V_w).
+Measuring σ alone attains the unresolved value. The exact
+information ratio is E V²/v²=7/4. Any measurement of the retained
+state has at most its SLD value by the Hilbert--Schmidt
+Cauchy--Schwarz bound for the SLD and POVM effects. There is
+therefore a strict loss in attainable local Fisher information.
+
+3. Equal-prior binary risk is preserved while unequal-prior risk
+strictly separates. For every |δ|≤1 the two outputs at ±δ have
+the same trace distance before and after forgetting the spectator.
+The difference in block w is 2δ c V_w σ, and V_w≥0, so the
+1-norm contributions add to 4|δ| c v in both experiments.
+
+For any fixed 0<|δ|≤1, set u=Tr(d̃_δ Z), c̃=sqrt(det d̃_δ),
+and choose a prior π=(1+r)/2 for the +δ label with
+  r= (|δ| c/c̃)(v+V_1)/2.
+The diagonal shift toward equal masses gives c̃≥c for this model:
+a<1/16, z=1/8 and a+δ² z a b<1/2. Thus 0<r<1.
+For a conditional label effect at fixed V,
+  ||π[d̃_δ+δ c Vσ]−(1−π)[d̃_δ−δ c Vσ]||_1
+    = max{r,sqrt(r²u²+4δ²c² V²)}.
+This is the trace and eigenvalue difference formula for a
+two-by-two Hermitian matrix. The right side is r up to the
+threshold |δ|c V≤r c̃ and strictly larger above it, since
+1−u²=4c̃². By choice of r, V=v and V=0 are below the threshold
+and V=V_1 is above it. With spectator discarded the norm is r.
+With spectator retained the norm is
+  p_0 r + p_1 sqrt(r²u²+4δ²c² V_1²) > r.
+The explicit attaining measurement first reads w and then
+measures the positive/negative spectral projections of the
+displayed two-by-two decision matrix, with a deterministic
+guess for a block where that matrix is positive.
+
+As a result, no single CPTP recovery of the erased spectator
+can recover both states σ_δ,σ_(−δ) to ρ_δ,ρ_(−δ). In fact the
+infimum over channels R of max over these two labels of
+(1/2)||R(σ_label)−ρ_label||_1 is bounded below by the positive
+Helstrom error gap
+  (p_1/2)[sqrt(r²u²+4δ² c² V_1²)−r].
+This follows by trace-norm contractivity and the triangle
+inequality for the prior-weighted real linear combination.
+An explicit reverse channel appends an independent Gibbs spectator
+with probabilities p_0,p_1 and leaves the input qubit untouched.
+Its maximum half trace error on the two labels is exactly
+  |δ| c E|V−v| = 2p_0p_1 |δ| c V_1.
+The lower bound has a strictly positive finite limit after division
+by |δ| as δ tends to zero. Indeed put k=(v+V_1)/(2V_1)<1.
+The difference of squares under the lower-bound root and r² is
+4δ² c² V_1²(1−k²)>0, and both terms in the corresponding sum are
+of order |δ| with c̃ tending to c>0. This gives matching linear
+order of the reverse deficiency at the same fixed physical model.
+This same two-mode physical pair therefore realizes endpoint
+hypercontractive failure, strict measured Fisher loss, equality
+of equal-prior binary risks, and positive reverse deficiency.
+
+4. The first strict equal-prior risk gap occurs at two copies.
+For two flag values with amplitudes V and W, the difference of the
+conditional two-copy hypotheses is 2δc(V σ⊗d̃_δ+W d̃_δ⊗σ).
+Reorder the qubit occupation basis to 00,11,01,10. The matrix
+in parentheses is off diagonal between even and odd occupations
+with upper-right block
+  C=[[ã W, ã V], [b̃ V, b̃ W]], d̃_δ=diag(ã,b̃).
+The trace norm of the difference is 4|δ|c times the sum of the two
+singular values of C. Their sum squared is Tr(C C*)+2|det C|,
+namely max(V²,W²)+u² min(V²,W²), with u=ã−b̃ from §3.
+Writing p=p_1, the resolved norm is therefore
+  4|δ| c V_1 [p² sqrt(1+u²)+2p(1−p)],
+whereas the unresolved norm is 4|δ| c V_1 p sqrt(1+u²).
+Their gap is
+  4|δ| c V_1 p(1−p) [2−sqrt(1+u²)] > 0.
+In the flagged case the attaining collective POVM first reads both
+spectator bits, then measures the sign of the displayed Hermitian
+matrix. In the compressed case use its sign at V=W=v. The equal
+priors are fixed before observing either copy. Section 3 proves
+equality at one copy, so the first strict equal-prior collective
+advantage occurs exactly at two copies.
+
+More generally, write e_k(V) for the equal-prior optimal error for
+k copies of A_±(V), with e_0(V)=1/2. Conditional on the full flag
+record in N samples, the inactive A_±(0)=d̃_δ factors carry no label
+information. Reading the classical record and permuting the active
+factors reduces the conditional quantum problem exactly to k active
+copies, where k is the number of flags equal to one. The permutation
+and discarding inactive factors are reversible for this experiment
+given the record, by appending the fixed states. The conditional
+Helstrom POVM achieves the optimal error. Thus the two exact risk
+curves are E[e_K(V_1)] for K binomial with parameters (N,p_1), and
+e_N(v) after the record is erased, at the same diagonal d̃_δ.
+
+5. Strict collective Chernoff exponent separation at equal priors.
+At fixed nonzero δ let A_±(V)=d̃_δ±δc Vσ and h_V=sqrt(det A_+(V)).
+The two hypotheses are conjugate by Z on site 1. Their Chernoff
+overlap Tr(A_+^s A_-^(1−s)) is invariant under s↔1−s by this
+conjugation and cyclicity. It is convex in s by expanding in the
+two eigenbases as a nonnegative weighted sum of exponentials.
+Therefore the exact minimizing s for both resolved and unresolved
+families is 1/2. The trace-one qubit square root is
+ (A_±+h_V I)/sqrt(1+2h_V), by Cayley--Hamilton. It gives
+  Tr(sqrt(A_+)sqrt(A_-))=1−g(V),
+  g(V)=4δ² c² V²/[1+2 sqrt(c̃²−δ² c² V²)].
+The resolved overlap is 1−p_1 g(V_1), including the identical
+V=0 block. The unresolved one is 1−g(v). Since g(V)/V² increases
+with V>0, and v=p_1 V_1, one has g(v)≤p_1²g(V_1)<p_1g(V_1).
+The resolved experiment thus strictly improves the optimal collective
+equal-prior error exponent for iid repetition of these physical states,
+by the quantum Chernoff theorem of Audenaert et al. (2007),
+arXiv:quant-ph/0610027v1. These are fixed-pair exponents. The leading
+small-δ coefficients, in the resolved and unresolved cases, are
+  4c²/(1+2c) · E V²    and    4c²/(1+2c) · (EV)²,
+respectively. Their ratio is again exactly 7/4. The theorem supplies
+optimal collective asymptotic rates, whereas the σ-basis measurement
+in §2 attains the local Fisher information on a single copy.
