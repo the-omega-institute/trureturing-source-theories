@@ -1,0 +1,6 @@
+PASS physical minimum 41/368 and original deficit floor 2693029/57408000.
+PASS same-marginal slope 1/256 and full-rank minimum 5063/46004.
+PASS uniform triangle exclusion, original deficit floor 7069/7488000.
+PASS exact physical fixture 41/368; triangle cost strictly below both paired costs.
+PASS exact physical fixture 5063/46004; triangle cost strictly below both paired costs.
+PASS modified slack matrices, faithful 5063/46004, and same-state slope 1/256.

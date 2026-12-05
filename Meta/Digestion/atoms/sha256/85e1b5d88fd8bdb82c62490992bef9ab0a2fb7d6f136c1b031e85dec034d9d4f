@@ -1,0 +1,12 @@
+## 115. A physical nilpotence certificate beyond the triangular relaxation
+
+This append continues §§109–114 at Theory [#446](https://github.com/the-omega-institute/trureturing-source-theories/pull/446), merge `f99c6e807b9ea9424183c49f5f1e4ac382ba1880`. Section 113 established only a strict lower bound and a paired upper bound at the first triangular spectrum. Sections 115–117 now determine its exact physical minimum, a full-rank example and a correction using the same cold marginal. Section 118 excludes the entire triangular branch from the inherited low-occupation signed-deficit reduction. These strengthen the earlier bounds by addition; prior statements retain their historical scope and bytes.
+
+Keep the original warm-first physical basis $00,01,10,11$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_w=e\otimes I$ and $J_c=Z\otimes e$. For ordered nonnegative roots $r_1\ge r_2\ge r_3\ge r_4$, $T=\sum_i r_i^3>0$, the state has joint eigenvalues $\lambda_i=r_i^3/T$. For any complex eigenframe $U$, put $K=U^\ast J_wU$, $W_{ij}=|K_{ij}|^2$ and
+
+$$
+k_{ij}=k(r_i,r_j)=(2r_i-r_j)^2(2r_i+r_j),\qquad A=k_{21}+k_{43}.
+$$
+
+The directed identity (109.4) gives $4TE_w=\sum_{ij}k_{ij}W_{ij}$. Its direction is target $i$, source $j$. The physical identities $K^2=0$, $\operatorname{Tr}K=0$ and $KK^\ast+K^\ast K=I$ hold at every rank of the density. In particular $\sum_j(W_{ij}+W_{ji})=1$.
+

@@ -1,0 +1,49 @@
+All triangular spectral branches are excluded from the low-occupation deficit problem
+
+Keep Wu v1, the literal warm and cold jumps and the normalization
+in cubic-frontier-next/proof.txt at root odds (2,16). Write k(u,v)
+for (2u−v)²(2u+v), T for the sum of the four cubed roots, H_i
+for the triangle-plus-loop costs there, and M=min(A,B)/(4T).
+Then every H_i/(4T) is at least 1/96, for every ordered nonnegative
+joint spectrum, including zero and tied roots.
+
+Indeed take the three triangle roots u≥v≥w≥0 and write
+K=k(v,u)+k(w,u)+k(w,v). We prove
+  K≥(u³+v³+w³)/12.
+The claim is immediate if u=0. If w≤u/3, monotonicity of k(x,u)
+on [0,u/2] gives k(w,u)≥5u³/27, while the root sum is at most
+(55/27)u³. If v≥2u/3, monotonicity on [u/2,u] instead gives
+k(v,u)≥7u³/27>3u³/12. These monotonicities follow by differentiating
+k(x,u)=(2x−u)²(2x+u). In the remaining case u/3≤w≤v≤2u/3,
+put e_1=2v−u, e_2=2w−u, e_3=2w−v. The identity
+  e_1−2e_2+2e_3=u
+and Cauchy–Schwarz give
+  u²≤[1/(2v+u)+4/(2w+u)+4/(2w+v)] K≤(7/u)K.
+Here the root sum is at most (43/27)u³, and 1/7>43/324.
+This proves the common triangle bound. The remaining isolated
+root z contributes 3z³ to 2H_i, so 2H_i≥T/12.
+
+The exact six-cost bound now gives E_2≥min(M,1/96).
+If M<1/96, the attaining-pair theorem yields the exact physical
+orbit minimum M. This uses the actual complex J_w orbit, with
+no constraint on the cold basis. Within q≤1/5, the inherited
+actual signed deficit estimate is Δ>θ E_2−243/64000 with
+θ=71/156. Put h_*=9477/1136000. Since h_*<1/96, this proves
+
+  M≥h_*  ==>  Δ>0 for every physical eigenframe with q≤1/5.
+  Δ≤0 and q≤1/5  ==>  M<h_* and the physical warm orbit
+                      has attained exact minimum M.
+
+In particular, every spectrum for which a triangular cost
+is no greater than either paired cost has
+  Δ>θ/96−243/64000>0.
+Equality of costs, joint rank loss and arbitrary complex
+eigenframes are included. This disposes of the full triangular
+branch for the inherited signed-deficit reduction, even though
+the exact physical warm minimum on most of that branch is a
+separate orbit question. In the original small occupation
+sector (1/10240,2724999/50000000), a hypothetical counterexample
+therefore has the inexpensive paired spectrum above. Theorem
+45.1 and Theorem 45.2 can further restrict its actual cold
+marginal. This leaves an original all-state problem near
+the matched thermal pairs.

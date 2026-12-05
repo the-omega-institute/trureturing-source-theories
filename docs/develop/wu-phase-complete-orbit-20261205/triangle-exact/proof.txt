@@ -1,0 +1,142 @@
+The first triangular spectrum has the exact physical paired minimum
+
+Use the original warm-mode energy in Wu v1 at root odds 2 and
+exponent 3. The normalized joint spectrum is r_i³/T, where
+r_1≥r_2≥r_3≥r_4≥0 and T=Σr_i³>0. The warm jump is J_w=e⊗I.
+In an arbitrary complex eigenframe U put K=U*J_wU and W_ij=|K_ij|².
+Then K²=0, Tr K=0, KK*+K*K=I, and Σ_j(W_ij+W_ji)=1.
+The original warm energy is (4T)^(-1)Σ_ij k_ij W_ij, where
+k_ij=(2r_i−r_j)²(2r_i+r_j). Write A=k_21+k_43 for the raw
+physical paired value. The eigenframe placing r_2,r_1 in one
+warm column and r_4,r_3 in the other attains exactly A/(4T).
+
+1. A certificate using nilpotence of the actual jump
+
+Choose real degree multipliers λ_i such that
+λ_1+λ_2=k_21 and λ_3+λ_4=k_43, and put
+S_ij=k_ij−λ_i−λ_j. Suppose every off-diagonal S_ij is nonnegative,
+d_i=S_ii>0 for i=1,2,3, and S_44=−c with c≥0. Set
+  g=(1/d_1+1/d_2+1/d_3)^(-1).
+If c≤g, the raw energy is at least A. Otherwise assume d_3>c,
+and define
+  D=(c−g)/4,
+  l=min(S_41,S_42), m=S_34, n=min(S_14,S_24), f=min(S_13,S_23),
+  ω=1/2−D(1/l+1/m+1/n).
+When l,m,n,ω>0 and f≥[d_3 c/(d_3−c)]·D/(lω), the same
+lower bound holds. Both statements include zero joint eigenvalues
+and all complex eigenframes.
+
+Proof. The raw energy minus A is exactly Σ S_ij W_ij by the
+degree identities. Trace zero and weighted Cauchy–Schwarz imply
+  d_1 W_11+d_2 W_22+d_3 W_33 ≥ g W_44.
+This proves the first criterion directly. For the second, it
+suffices to treat physical K with raw energy at most A. All
+off-diagonal weighted contributions then sum to at most
+(c−g)W_44≤D. Here |K_44|²≤p_4(1−p_4)≤1/4 follows by inserting
+the complementary initial and final projections of the partial
+isometry K on either side of K. In particular
+  W_41+W_42≤D/l,  W_34≤D/m,  W_14+W_24≤D/n.
+The degree of vertex 4 yields W_43≥ω, since it is one minus
+the three listed contributions and 2W_44.
+
+Set z=K_33+K_44. The literal equation (K²)_43=0 reads
+  z K_43 = −K_41 K_13 − K_42 K_23.
+Consequently
+  |z|² ≤ [D/(lω)](W_13+W_23).
+Lastly complete a scalar complex square:
+  d_3|K_33|²−c|K_44|²
+   = (d_3−c)|K_33+c z/(d_3−c)|²
+     −[d_3 c/(d_3−c)] |z|².
+The chosen lower bound f on S_13,S_23 pays this last term.
+The high diagonal costs and the remaining off-diagonal costs
+are nonnegative. Hence Σ S_ij W_ij≥0 after all. This proves
+the certificate and attainment by the stated physical pairing.
+
+2. Evaluation at and around the triangular spectrum
+
+Take r=(1,3/4,1/4,0) and T=23/16. For ease of arithmetic use
+costs 64k_ij and multipliers (59,21,−11,13)/2. Their slack matrix is
+  [133 235 417 476;
+     0  60 170 199;
+     0   0  14   7;
+    28  10   0 −13].
+In these scaled cost units the paired value is 41. Weighted
+trace Cauchy–Schwarz gives g>10, since 1/133+1/60+1/14<1/10.
+Thus D<3/4, l=10, m=7, n=199, f=170 and ω>3/10. The criterion
+holds strictly since d_3 c/(d_3−c)=182 and D/(lω)<1/4.
+The exact normalized physical minimum is
+  min_U E_2(U diag(1,(3/4)³,(1/4)³,0) U*/T; J_w)=41/368.
+
+The degree-only relaxation on the same spectrum has raw
+unscaled minimum 69/128, and the quadratic loop-cap relaxation
+has raw unscaled minimum 3111/5120. Both values are strictly
+below the exact physical raw value 41/64. The higher physical
+bound here follows from the actual K² entry, including its
+complex phase cancellation. It does not require a search in
+the space of eigenframes.
+
+For nearby ordered roots, choose multipliers continuously by
+  λ_1=(k_21+k_31−k_32)/2,
+  λ_2=(k_21−k_31+k_32)/2,
+  λ_3=(k_31+k_32−k_21)/2,
+  λ_4=k_43−λ_3.
+Then S_21,S_31,S_32,S_43 vanish identically. Every other
+off-diagonal slack is strictly positive at the specified
+spectrum, and all strict hypotheses in the second branch of
+the certificate persist in a relative neighborhood among
+ordered nonnegative roots. In that same neighborhood the
+strict inequality between the triangular cost and the cheaper
+pairing persists by continuity. Taking r_4>0 small gives
+full-rank spectra still in this region, with exact physical
+minimum A/(4T) throughout the whole complex orbit.
+
+3. A linear bound in the actual cold marginal
+
+Let N be the sum of W_ij over all edges between {1,2} and {3,4}.
+In the scaled cost units of section 2 subtract one from each
+such cost. Simultaneously decrease λ_3 by one and increase λ_4
+by one, preserving the paired cost. The updated slack matrix is
+  [133 235 417 474;
+     0  60 170 197;
+     0   0  16   7;
+    26   8   0 −15].
+Here g>23/2 and D<7/8, so ω>1/4, D/(lω)<7/16, and
+[16·15/(16−15)](7/16)=105<170. Applying the same certificate
+to the modified linear cost proves that the original scaled cost
+is at least 41+N. The explicit paired frame has N=0.
+
+Let Q be the actual joint spectral projection onto the two low
+eigenlines, and let s_* be the sum of their eigenvalues. As in
+directed-marginal-linear.txt, in warm blocks write Q=[[F,C],[C*,G]]
+and let R=I⊗P, where P is the top eigenprojection of (F+G)/2.
+Then ||Q−R||²_HS≤2N and Tr(Q^⊥ R)=Tr(Q(I−R))≤N. Since ρ
+commutes with Q, splitting Trρ(R−Q) across Q and Q^⊥ gives
+  0≤s−s_*≤Trρ(R−Q)≤(λ_1−λ_4)N,
+where s is the actual cold marginal's least eigenvalue. At the
+first triangular spectrum s_*=1/92 and λ_1−λ_4=16/23. Therefore
+  E_2(ρ;J_w) ≥ 41/368 + (s−1/92)/256.
+This combines the exact physical minimum with the same cold
+marginal. The positive linear coefficient also persists on
+nearby spectra by using the same subtraction and strict margins.
+
+The full-rank rational spectrum r=(1,3/4,1/4,1/20) satisfies
+the stronger modified-cost criterion by the arithmetic replay.
+Its degree-only triangular cost is still below both pairings.
+
+4. Transfer to the signed two-mode deficit
+
+Keep the same joint spectrum and the literal cold jump Z⊗e
+in the original (2,16) problem. On the first spectrum and
+for every physical state with cold empty probability q≤1/5,
+Theory section 44 gives
+  Δ > θ E_2−243/64000 ≥ 2693029/57408000,
+where θ=71/156. This is an all-frame strict original-deficit
+bound at the spectrum, including q in the previously unfinished
+low-occupation interval. The pair minimum is physically attained
+there, for example by diag(0,27/92,1/92,64/92) in warm-first basis.
+The same marginal correction adds θ(s−1/92)/256 to the lower
+bound. The bound concerns the exact warm energy on this orbit.
+The triangular cost already suffices for this spectrum's positivity,
+as shown by the separate uniform triangle exclusion. The exact
+orbit minimum on other triangular spectra and the unrestricted
+Wu problem remain open.

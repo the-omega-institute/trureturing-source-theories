@@ -1,0 +1,21 @@
+{
+  "task_id": "ab66f285-704f-4890-88e3-0e0122644541",
+  "observed_model": "gpt_6_pro",
+  "observed_effort": "pro",
+  "finish_reason": "stop",
+  "stream_DONE": true,
+  "core_verdict": "approved",
+  "conditional_dependency": "same-marginal projection comparison; inherited proof explicitly supplied in published section 111 and new Lemma 117.1",
+  "inherited_inputs_not_independently_reproved": [
+    "directed-cell identity",
+    "six-cost matching reduction",
+    "signed-deficit estimate"
+  ],
+  "source_sha256": {
+    "proof.txt": "1f794f1ffb781905bd472871db152477ef218bc03b12db443a052ff57ab85421",
+    "triangle-exclusion.txt": "b7c16610d73e06cc341b6da9ee732bb94c796ac004b7ed86774ca6fc6850d1a3",
+    "replay.py": "763051ce82ce81d3dc0bd5adadbb3e8e2d481123215bfa60abffc7b77e85aa10",
+    "oracle.sse": "979eac4975b5bdc7f9b999111870bfd0d7ab38b406eb4cdd67a5bcb0e9e2c0dc",
+    "audit.txt": "d7efce3cb3aa1fc0e5a5b7459a9551967983aa1d81fd601ec12236584021045b"
+  }
+}
