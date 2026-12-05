@@ -1,0 +1,24 @@
+## 110. Capped greedy endpoints and the actual signed reset arrows
+
+This append extends Theorem 107.2 from closed comparison to unconditional exact field-coordinate output in the remaining low-remainder range. Its baseline is Theory `dev` at revision `ebd340d9f56c69a474ce96154e6f679c31578762`, through §109. Retain the physical recurrence, prescribed Alice start, two free offline Bob endpoints, unit duration of every edge, and strict-reset convention of §100. Retain the countdown construction of §106 and its effective uncut estimates and rate from §107. In particular, assume for now
+
+$$
+L=Mq+r,\qquad M\ge2,\qquad 0<r<p\le q,\qquad
+p/q\notin\mathbb Q,\qquad K=\mathbb Q(\sqrt2).
+\tag{110.1}
+$$
+
+All parameters are exact elements of the positive real embedding of $K$. Let $u=(A,L)$ and $v=(B,0)$ be the actual strict-clip outputs. For a word $w$, write its signed defect at the uncut benchmark as
+
+$$
+\begin{gathered}
+\Phi(w)=D(w)-\rho_U|w|,\qquad
+h=1+q/p,\qquad a_0=\alpha/d,\\
+\rho_U=\frac{C}{2+h/a_0},\qquad
+\gamma=C-2\rho_U>0,\qquad \gamma a_0=\rho_Uh.
+\end{gathered}
+\tag{110.2}
+$$
+
+Here $H,d,U,\alpha$ are exactly those of Lemmas 106.2–106.3 and Theorem 107.1; no rank-one assumption is imposed. In normalized phase write $\omega=q/p$, $\ell=r/p$, $Tt=t+\omega\pmod1$, and $\widehat U(t)=U(pt)$. Thus $\int_0^1\widehat U=\alpha$.
+

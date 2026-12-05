@@ -1,0 +1,22 @@
+**Theorem 114.1 (Unconditional exact output for the two-component family).** For every physical two-component parameter tuple of §100 in $K$, with $L=2R>0$, there is a terminating algorithm that returns the two rational coefficients of $V_R\in\mathbb Q(\sqrt2)$. In particular, in (110.1) the algorithm decides $V_R=-\rho_U$ versus $V_R>-\rho_U$, and returns exact coordinates in both branches. In the strict branch it also returns an eventually periodic optimizing original Alice word after a finite access prefix.
+
+Proof. Here is the full low-remainder procedure. Compute $H,d,\widehat U,\alpha,a_0,\rho_U$ by §§106–107, using exact arithmetic and the terminating regular-rank test of Lemma 106.2. Compute the endpoint-orbit jumps and $\kappa$ by Lemma 111.1.
+
+If $\kappa=0$, compute the four infima by Theorem 112.1, including its finite initial replay, one-sided limits on open cells, actual singleton tests, and all physical endpoint inequalities. If none of the three strict tests (112.2) passes, return the exact coefficients of $-\rho_U$. This is a finite equality certificate, rather than a nonterminating search for an improvement.
+
+If a strict test passes, or if $\kappa\ne0$, enumerate positive-length closed physical words from $u$ and $v$ until a word with exact rate $\mu<\rho_U$ is found. Theorems 112.1 and 113.1 respectively prove termination of this search in the two cases. A closed uncut word cannot have such a rate: applying (107.3) to its arbitrary repetitions and then taking $\varepsilon\downarrow0$ gives rate at least $\rho_U$. Thus the witnessed word necessarily contains a strict clip.
+
+Choose, by exact sequential testing, $0<\varepsilon<a_0$ with $\mu<\rho_\varepsilon<\rho_U$. This search terminates since the explicit $\rho_\varepsilon$ in (107.3) increases to $\rho_U$ as $\varepsilon\downarrow0$. Compute its uniform $K_\varepsilon$ and set
+
+$$
+N=\left\lfloor\frac{2(K_\varepsilon+\rho_\varepsilon)}
+{\rho_\varepsilon-\mu}\right\rfloor.
+\tag{114.1}
+$$
+
+Apply Lemma 100.1: enumerate all legal positive-length physical words of length at most $N$ from each reset seed that return to that same profile. Exact minimization of $D(w)/|w|$ returns the global loss rate $\lambda$ and a minimizing closed word. Return the rational coefficients of $-\lambda$. Proposition 104.1 supplies an exact finite dynamic program if desired. The access prefix, repeated word, unfinished-period bound and (100.1) prove convergence of its payoff rate to $V_R$ along every sequence of original horizons, with the original free Bob endpoints. No alteration of the physical width or stopping convention is involved.
+
+Every finite arithmetic step is in $K$: orbit membership uses its rational basis $1,\omega$, and field comparisons, integer floors and conversion to the basis $1,\sqrt2$ are exact as in §104. The searches are terminating for the reasons proved above; no polynomial bound on their length is claimed.
+
+For the other widths, use the already terminating algorithms: rational $p/q$ and irrational widths $L<p+q$ use Theorem 99.1 in Continuation I; irrational residuals $r\ge p$ use Theorem 101.1, including $L=p+q$; and $r=0$, $M\ge2$, uses Theorem 103.1. The cases $M=0$ and $M=1$, $r<p$, fall below $p+q$. The only remaining irrational case is (110.1), now solved above. This proves exact coordinate output at every width of this specified physical family. $\square$
+

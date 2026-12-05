@@ -1,0 +1,43 @@
+**Lemma 111.1 (Effective two-orbit decomposition).** The normalized step function $\widehat U$ admits an effective decomposition
+
+$$
+\widehat U(t)-\alpha
+=\kappa\bigl(I(t)-\ell\bigr)+G(t)-G(Tt),
+\qquad I=\mathbf1_{[0,\ell]},
+\tag{111.1}
+$$
+
+outside a finite, exactly known set of points. Here $\kappa\in\mathbb Z$ and $G$ is a bounded periodic piecewise affine function with breakpoints and coefficients in $K$. Each fixed rotation orbit meets the exceptional set only finitely many times, so the discrepancy in (111.1) has a uniformly bounded contribution to every orbit sum. If $\ell\in\mathbb Z+\mathbb Z\omega$, take $\kappa=0$. Otherwise $\kappa$ is minus the sum of the open-cell jumps of $\widehat U$ on $\ell+\mathbb Z\omega\pmod1$.
+
+Proof. By (106.6), every possible discontinuity belongs to one of
+
+$$
+\mathcal O_0=\mathbb Z\omega\pmod1,
+\qquad \mathcal O_\ell=\ell+\mathbb Z\omega\pmod1.
+$$
+
+Combine coincident endpoints before taking jumps. Since $\omega\in K\setminus\mathbb Q$, the pair $1,\omega$ is a rational basis for $K$. Expressing an endpoint difference in this basis decides exactly whether it lies in $\mathbb Z+\mathbb Z\omega$ and, if so, gives its unique integer rotation shift. This also decides whether the two endpoint orbits coincide.
+
+For a collection of jumps $\Delta_j$ at $e+n_j\omega\pmod1$ whose sum is zero, write $s(t)=\{t\}$. The function
+
+$$
+-\sum_j\Delta_j s(t-e-n_j\omega)
+=-\sum_j\Delta_j\bigl(s(t-e-n_j\omega)-s(t-e)\bigr)
+\tag{111.2}
+$$
+
+has those jumps, zero slope on its open cells, and zero mean. To express it as a coboundary, define
+
+$$
+H_{e,n}(t)=
+\begin{cases}
+\displaystyle\sum_{j=1}^{n}s(t-e-j\omega)&n>0,\\
+0&n=0,\\
+\displaystyle-\sum_{j=0}^{-n-1}s(t-e+j\omega)&n<0.
+\end{cases}
+$$
+
+Direct telescoping gives $H_{e,n}-H_{e,n}\circ T=s(t-e-n\omega)-s(t-e)$. Thus (111.2) is $G_e-G_e\circ T$ with $G_e=-\sum_j\Delta_jH_{e,n_j}$. This is a finite construction.
+
+The sum of all circle jumps of $\widehat U$ is zero. If its endpoint orbits coincide, apply this construction once. If they are distinct, $I$ has open-cell jumps $+1$ at $0$ and $-1$ at $\ell$. For the stated $\kappa$, the jumps of $\widehat U-\kappa I$ sum to zero separately on both orbits. Apply the construction on each orbit and add the two transfer functions. The resulting coboundary has the same jumps and mean as $\widehat U-\alpha-\kappa(I-\ell)$, proving (111.1) on all open cells. Record any different singleton values as a finite exception set. An irrational rotation visits each fixed point at most once, so these exceptions have a uniform total contribution. $\square$
+

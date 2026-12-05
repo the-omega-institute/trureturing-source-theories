@@ -1,0 +1,35 @@
+**Theorem 112.1 (Finite arrow-infimum decision when jumps balance).** Under (110.1), if $\kappa=0$, the four actual first-reset-arrow infima
+
+$$
+I_{zz'}=\inf\{\Phi(w):w\text{ is a first-reset arrow }z\to z'\},
+\qquad z,z'\in\{u,v\},
+\tag{112.1}
+$$
+
+are exactly computable in $K$. There is a reset cycle of strictly negative defect if and only if
+
+$$
+I_{uu}<0\quad\hbox{or}\quad I_{vv}<0
+\quad\hbox{or}\quad I_{uv}+I_{vu}<0.
+\tag{112.2}
+$$
+
+If none holds, $V_R=-\rho_U$, with exact field coordinates computable in finite time. Equality to zero in these tests is allowed, whether or not an infimum is attained.
+
+Proof. First compute the tails in Lemma 111.2. Choose an integer $b_*$ so large that for both seeds $b_*-M\ge n_{0,z}$ and $\mathcal A_z(b)\ge\lfloor L/p\rfloor$ for all $b\ge b_*$. The latter condition is effective because $\mathcal A_z$ is nondecreasing and unbounded. Replay all candidates with $b<b_*$ using Lemmas 110.1–110.2, including $b<M$ and the immediate $v\to v$ arrow. Only finitely many $k$ are permitted at each $b$.
+
+For each seed and residue $b\pmod P$, substitute (111.4) and (111.7) into (110.7)–(110.9). For a negative clip, split into the finitely many integers $0\le k\le\lfloor L/p\rfloor$ and $\nu\in\{M-1,M\}$. The term $E_z(b-\nu)$ uses the same lifted formulas with phase $\{s-\nu\omega/P\}$ and residue $b-\nu\pmod P$. Partition the lifted circle at every breakpoint of these expressions and at every boundary of the physical windows in (110.8). In particular, retain $d_{z,b}=0$, include $y=r$ in the branch $\nu=M$, and exclude $y=q$.
+
+On every nonempty open cell the relevant defect is affine in $s$. The fixed-residue orbit is dense on that cell, so its exact infimum is the smaller of the two one-sided affine endpoint limits. These limits count even when the endpoint itself is excluded. Evaluate singleton cells only after the exact orbit test (111.8); if a singleton is reached, evaluate its actual physical arrow, including all weak and strict inequalities. Every small index has already been replayed. This gives finitely many values in $K$, whose minimum is $I_{zz'}$. The infima are finite, since (111.4) bounds both discrepancies and all other terms in Lemma 110.2 are bounded. All four arrow types are nonempty: saturating legal ascents or descents and actual switches provide them.
+
+A simple cycle on two reset profiles is a self arrow or a pair of oppositely oriented arrows. An arrow with negative defect exists exactly when its infimum is negative. Independently choosing the two opposite arrows shows the analogous statement for their sum: if the sum of the infima is negative, approximate each within less than half the strict negative margin to obtain an actual negative cycle. If the sum is nonnegative, every such sum of actual defects is nonnegative. Thus (112.2) is exact even at zero and for unattained infima. Extra switch pairs cannot improve it, by Lemma 110.2. A general reset cycle decomposes into simple ones, so testing the simple cycles suffices.
+
+Suppose no strict test passes. Fix an effective uncut slope $\rho_\varepsilon<\rho_U$ and constant $K_\varepsilon$ from (107.3). Every reset cycle has nonnegative defect also at $\rho_\varepsilon$. For any original word, remove simple reset cycles as in Lemma 100.1. Its prefix through the first reset and its at-most-one remaining reset arrow each satisfy the lower estimate with error $K_\varepsilon+\rho_\varepsilon$; its final uncut tail has error $K_\varepsilon$. Consequently
+
+$$
+D(w)\ge\rho_\varepsilon|w|-(3K_\varepsilon+2\rho_\varepsilon)
+\tag{112.3}
+$$
+
+for every word, including words with missing pieces or no reset. Taking horizon limits at fixed width and then $\varepsilon\downarrow0$ gives a loss lower bound $\rho_U$. The physical greedy word attains that rate by Theorem 107.1. The bounded terminal correction (100.1) therefore gives $V_R=-\rho_U$ for the original offline problem. Its exact coefficients are obtained from (110.2). No attainment of an arrow infimum was used. $\square$
+
