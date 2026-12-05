@@ -3058,3 +3058,67 @@ The main repository reference is exact object
 `9421942dbd5dc6c552c260985ac3447ff267ed5b`.
 
 ## 追加锚（本行以下为增补区）
+
+## 69. Exact cutoff, low-degree continuation, and reviewed source hashes
+
+This paragraph fixes the precise reading of Proposition 67.2 and the
+proof of Proposition 67.3 in [Theory #461](https://github.com/the-omega-institute/trureturing-source-theories/pull/461),
+revision `38545de809b1e60d906aec63c47f16abac44260e`. It retains their
+conclusions with the following reviewed conventions; the preceding bytes
+and their historical meaning are preserved.
+
+In Proposition 67.2, fix $\theta(\omega)=\arccos\omega_1$ and choose
+$\chi\in C^\infty(\Sigma;\mathbb R)$ with $\chi=1$ for
+$\theta\le\pi/4$ and $\operatorname{supp}\chi\subset\{\theta<\pi/3\}$.
+These explicit radii replace the underspecified phrase "equal to one
+near the axis": they ensure that $e$ is supported in the separated
+exterior $\theta\ge\pi/4$, where the analytic collar argument applies.
+Choose the axis cap $V$ small enough that both $h$ and $g$ lie in a fixed
+angular radius $\theta_*<\pi$ about every $v\in V$. All norms, averages,
+and zonal integrals use the physical measure $dS$ on $\Sigma$.
+
+In the proof of Proposition 67.3, the compact real target after scaling
+$s=Lz$ is $[0,2]$, including every $(l+\nu)/L$ for $1\le l\le L$ and
+$L\ge\nu$. Thus the reference to the interval $[1,2]$ there must be read
+as $[0,2]$. In the fixed domain $\{|z|<5\}\setminus i[1,2]$, slit harmonic
+measure has a positive minimum $\beta$ on the compact interval $[0,2]$.
+The two-constants principle gives
+$$
+|H_v(l+\nu)|\le Ce^{CL}H_0^{1-\beta}D_L(h)^\beta,
+\qquad 1\le l\le L.
+$$
+This proves the full low-degree bound stated in (67.4). The constant
+mode is absent because $h$ has physical mean zero. The addition formula
+is exactly $H_v(l+\nu)=|\Sigma|(\Pi_lh)(Rv)/m_l$, with
+$m_l=\dim\mathcal Y_l$; its zonal norm is $(|\Sigma|/m_l)^{1/2}$.
+
+For clarity, the radial series in §67 is
+$$
+U_s(v,\rho)=\sum_{j\ge0}\frac{(-v\rho^2/4)^j}{j!(s+1)_j}.
+$$
+The letters `qquad` following that displayed series are a typographical
+separator only. The physical mixed-residue channel uses the real unit
+first factor $\psi/b$ on $D$ and real unit mean-zero second factors on
+$N$, exactly as in (55.4). It is measured through those original product
+readings; no Laurent coefficient is supplied as an extra observation.
+
+The independent audit read author proof SHA-256
+`f8a72ad1b38b14dd2526e30278b4c352e9c9700ec4eea1b990ee8d74b2b3bd63`.
+The corrected author proof preserved in the [archive](../archive/theory/calderon-ground-reflection-20261205/author/proof.txt)
+has SHA-256 `1d0107da181924b68bb0b7631b17099b951517acd3c65c399c63cba328461ef7`.
+The reviewed input used the overbroad phrase "every positive integer";
+the current source restricts it to the fixed late tail $2,3,\ldots$.
+The recorded review-input hash and the actual corrected-byte hash are
+kept separately; the audit is not credited with a fresh review of the
+post-correction bytes.
+The [audit](../archive/theory/calderon-ground-reflection-20261205/audit/audit.txt)
+ended natively `COMPLETE / COMMENT / exit 0`: its substantive approval and
+minor sampling-index comment are distinguished. The archived symbolic
+checks corroborate coefficients; the uniform analytic remainders and
+collar estimates remain the reviewed analytic proofs, not consequences
+of a finite computation. The authoritative current DKN readback and
+physical source conventions in §68 remain in force. The original
+nonlinear Q5(1), physical (SC), and exponent-$r$ inverse-log upper remain
+open.
+
+## 追加锚（本行以下为增补区）
