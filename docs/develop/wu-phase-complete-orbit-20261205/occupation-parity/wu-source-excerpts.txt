@@ -1,0 +1,60 @@
+S2.E2
+(2.2) Ent p , φ ( X ) = D ( 𝐣 φ 1 / p ( X ) p ∥ D φ ) . \Ent_{p,\varphi}(X)=D(\mathbf{j}_{\varphi}^{1/p}(X)^{p}\|D_{\varphi}).
+\Ent_{p,\varphi}(X)=D(\mathbf{j}_{\varphi}^{1/p}(X)^{p}\|D_{\varphi}).
+
+S2.E4
+(2.4) ℰ p , φ ​ ( X ) \displaystyle\mathcal{E}_{p,\varphi}(X) = p ​ p ′ 4 ​ Tr ⁡ ( ( 𝐣 φ 1 / p ​ ( X ) ) p − 1 ​ 𝐣 φ 1 / p ​ ( ℒ ⁡ ( X ) ) ) . \displaystyle=\frac{pp^{\prime}}{4}\Tr\!\left((\mathbf{j}_{\varphi}^{1/p}(X))^{p-1}\mathbf{j}_{\varphi}^{1/p}(\mathcal{L}(X))\right).
+\displaystyle\mathcal{E}_{p,\varphi}(X)
+\displaystyle=\frac{pp^{\prime}}{4}\Tr\!\left((\mathbf{j}_{\varphi}^{1/p}(X))^{p-1}\mathbf{j}_{\varphi}^{1/p}(\mathcal{L}(X))\right).
+
+S3.E20
+(3.20) γ i ​ γ j \displaystyle\gamma_{i}\gamma_{j} = ε i ​ j ​ γ j ​ γ i , \displaystyle=\varepsilon_{ij}\gamma_{j}\gamma_{i}, γ i ∗ ​ γ j \displaystyle\gamma_{i}^{*}\gamma_{j} = ε i ​ j ​ γ j ​ γ i ∗ , i ≠ j . \displaystyle=\varepsilon_{ij}\gamma_{j}\gamma_{i}^{*},\qquad i\neq j.
+\displaystyle\gamma_{i}\gamma_{j}
+\displaystyle=\varepsilon_{ij}\gamma_{j}\gamma_{i},
+\displaystyle\gamma_{i}^{*}\gamma_{j}
+\displaystyle=\varepsilon_{ij}\gamma_{j}\gamma_{i}^{*},\qquad i\neq j.
+
+S3.E21
+(3.21) σ j = ( a j 0 0 b j ) , a j = 1 1 + μ j 4 , b j = μ j 4 1 + μ j 4 . \sigma_{j}=\begin{pmatrix}a_{j}&0\\
+0&b_{j}\end{pmatrix},\qquad a_{j}=\frac{1}{1+\mu_{j}^{4}},\quad b_{j}=\frac{\mu_{j}^{4}}{1+\mu_{j}^{4}}.
+\sigma_{j}=\begin{pmatrix}a_{j}&0\\
+0&b_{j}\end{pmatrix},\qquad a_{j}=\frac{1}{1+\mu_{j}^{4}},\quad b_{j}=\frac{\mu_{j}^{4}}{1+\mu_{j}^{4}}.
+
+S3.E22
+(3.22) u n = ∏ i < n ε i ​ n = − 1 ( 1 − 2 ​ ( μ i 2 + μ i − 2 ) − 1 ​ γ i ∗ ​ γ i ) ∈ Γ ⟨ 1 , … , n − 1 ⟩ u_{n}=\prod_{\begin{subarray}{c}i<n\\
+\varepsilon_{in}=-1\end{subarray}}\left(1-2(\mu_{i}^{2}+\mu_{i}^{-2})^{-1}\gamma_{i}^{*}\gamma_{i}\right)\in\Gamma_{\langle 1,\ldots,n-1\rangle}
+u_{n}=\prod_{\begin{subarray}{c}i<n\\
+\varepsilon_{in}=-1\end{subarray}}\left(1-2(\mu_{i}^{2}+\mu_{i}^{-2})^{-1}\gamma_{i}^{*}\gamma_{i}\right)\in\Gamma_{\langle 1,\ldots,n-1\rangle}
+
+S3.E23
+(3.23) Φ t ( n − 1 ) ​ ( u n ​ x ​ u n ) = u n ​ Φ t ( n − 1 ) ​ ( x ) ​ u n . \Phi_{t}^{(n-1)}(u_{n}xu_{n})=u_{n}\Phi_{t}^{(n-1)}(x)u_{n}.
+\Phi_{t}^{(n-1)}(u_{n}xu_{n})=u_{n}\Phi_{t}^{(n-1)}(x)u_{n}.
+
+S3.E24
+(3.24) S t = Ad W ∘ ( I ​ d M 2 ​ ( ℂ ) ⊗ Φ t ( n − 1 ) ) ∘ Ad W . S_{t}=\operatorname{Ad}_{W}\circ(\mathrm{I}d_{M_{2}(\mathbb{C})}\otimes\Phi_{t}^{(n-1)})\circ\operatorname{Ad}_{W}.
+S_{t}=\operatorname{Ad}_{W}\circ(\mathrm{I}d_{M_{2}(\mathbb{C})}\otimes\Phi_{t}^{(n-1)})\circ\operatorname{Ad}_{W}.
+
+S3.E25
+(3.25) S t ​ ( X ) = ( Φ t ( n − 1 ) ​ ( X 0 ) Φ t ( n − 1 ) ​ ( B ​ u n ) ​ u n u n ​ Φ t ( n − 1 ) ​ ( u n ​ C ) Φ t ( n − 1 ) ​ ( D ) ) . S_{t}(X)=\begin{pmatrix}\Phi_{t}^{(n-1)}(X_{0})&\Phi_{t}^{(n-1)}(Bu_{n})u_{n}\\
+u_{n}\Phi_{t}^{(n-1)}(u_{n}C)&\Phi_{t}^{(n-1)}(D)\end{pmatrix}.
+S_{t}(X)=\begin{pmatrix}\Phi_{t}^{(n-1)}(X_{0})&\Phi_{t}^{(n-1)}(Bu_{n})u_{n}\\
+u_{n}\Phi_{t}^{(n-1)}(u_{n}C)&\Phi_{t}^{(n-1)}(D)\end{pmatrix}.
+
+S3.E26
+(3.26) = \displaystyle= ( ( a n + e − 2 ​ t ​ b n ) ​ x 11 + b n ​ ( 1 − e − 2 ​ t ) ​ x 22 e − t ​ x 12 e − t ​ x 21 a n ​ ( 1 − e − 2 ​ t ) ​ x 11 + ( b n + e − 2 ​ t ​ a n ) ​ x 22 ) . \displaystyle\begin{pmatrix}(a_{n}+e^{-2t}b_{n})x_{11}+b_{n}(1-e^{-2t})x_{22}&e^{-t}x_{12}\\
+e^{-t}x_{21}&a_{n}(1-e^{-2t})x_{11}+(b_{n}+e^{-2t}a_{n})x_{22}\end{pmatrix}.
+\displaystyle=
+\displaystyle\begin{pmatrix}(a_{n}+e^{-2t}b_{n})x_{11}+b_{n}(1-e^{-2t})x_{22}&e^{-t}x_{12}\\
+e^{-t}x_{21}&a_{n}(1-e^{-2t})x_{11}+(b_{n}+e^{-2t}a_{n})x_{22}\end{pmatrix}.
+
+S3.E27
+(3.27) Φ t ( n ) = S t ​ T t . \Phi_{t}^{(n)}=S_{t}T_{t}.
+\Phi_{t}^{(n)}=S_{t}T_{t}.
+
+S3.E54
+(3.54) ℰ s , τ n ε ​ ( x ) ≥ α s ∗ ​ ( β ) ​ Ent s , τ n ε ⁡ ( x ) , \mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+\mathcal{E}_{s,\tau_{n}^{\varepsilon}}(x)\geq\alpha_{s}^{*}(\beta)\Ent_{s,\tau_{n}^{\varepsilon}}(x),
+
+S3.E55
+(3.55) α s ∗ ​ ( β ) = s ​ s ′ ​ sinh ⁡ ( β / ( 2 ​ s ) ) ​ sinh ⁡ ( β / ( 2 ​ s ′ ) ) β ​ sinh ⁡ ( β / 2 ) , α s ∗ ​ ( 0 ) = 1 2 . \alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.
+\alpha_{s}^{*}(\beta)=\frac{ss^{\prime}\sinh(\beta/(2s))\sinh(\beta/(2s^{\prime}))}{\beta\sinh(\beta/2)},\qquad\alpha_{s}^{*}(0)=\frac{1}{2}.

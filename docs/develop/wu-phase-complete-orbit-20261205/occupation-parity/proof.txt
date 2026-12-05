@@ -1,0 +1,172 @@
+Sharp Wu energy constants when occupation coherences share one difference
+
+Let p>1, p'=p/(p-1), and let all n spin temperatures satisfy
+0<=beta_j<infinity. Use the occupation representation of Wu v1
+(3.54)-(3.55), with d_j=diag(a_j,b_j), a_j=(1+exp(beta_j))^(-1),
+b_j=1-a_j, D=product_j d_j and lowering jumps
+J_j|x>=s_j(x)|x xor e_j> for x_j=1, and zero for x_j=0.
+Here |s_j(x)|=1 and the source's two real sign gauges are covered.
+The proof uses ordinary traces and includes complex densities of any rank.
+
+Fix v in {0,1}^n of Hamming weight at least two. Consider every state
+rho with rho[x,y]=0 unless x xor y is 0 or v. Set t_j=exp(beta_j/p)
+and let C_j denote the directed cell from Lemma 3.2 in
+WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING
+and the occupation representation in Theory §80–81:
+  C_j(u,z)=gamma_j(t_j u-z)((t_j u)^(p-1)-z^(p-1)),
+  gamma_j=p p'/[2(1+t_j^p)].
+The normalized source energy is
+  E_j(rho)=sum_ab C_j(lambda_a^(1/p),lambda_b^(1/p))
+                      |<psi_a,J_j psi_b>|^2.
+
+For a single diagonal site let
+  B_j(q)=q log(q/a_j)+(1-q)log((1-q)/b_j),
+  b_j^diag(p)=min_{0<=q<=1} C_j(q^(1/p),(1-q)^(1/p))/B_j(q),
+where at q=a_j the ratio is defined to be 1. The best common energy
+coefficient for the whole specified state class is exactly
+  b_* = min_j b_j^diag(p).
+In particular b_*>A_p(max_j beta_j); every non-Gibbs state in the class
+has strictly positive original Wu deficit, at all finite caps. If
+T=Tr(G X G)^p>0 where G=D^(1/(2p)), the statement for the original
+observable X is T times the normalized inequality. The zero observable
+is equality as well.
+
+1. Diagonal constant and exact tensorization
+
+For a law P on occupation strings, freeze all coordinates except j.
+Every edge of the jump gives exactly its conditional one-site binary
+energy, weighted by the mass of that fiber, by homogeneity of C_j.
+Thus E_j(P)>=b_* E_{X_-j} D(P(X_j|X_-j)||d_j).
+The Gibbs fields of these n averaged conditional relative entropies sum
+to the full Gibbs field. For any fixed order, conditioning gives
+  sum_j H(X_j|X_-j)<=sum_j H(X_j|X_1,...,X_{j-1})=H(X).
+As a result the conditional relative entropies sum to at least D(P||D).
+This proves tensorization for arbitrary diagonal distributions, including
+zeros. The common best coefficient is b_* because a product diagonal
+law that varies only the minimizing site has its exact one-site ratio,
+and non-Gibbs binary laws can approach that infimum.
+
+For the extension of the one-site ratio at Gibbs put z=t_j^p q and
+y=1-q. The energy is gamma_j times
+ (z^(1/p)-y^(1/p))(z^(1-1/p)-y^(1-1/p)).
+At q=a_j the two scalars equal b_j>0. The energy is
+(q-a_j)^2/(2a_j b_j)+o((q-a_j)^2), the same leading term as B_j.
+Away from Gibbs, the strict all-real qubit bound from Theory Lemma 11.1
+gives the ratio > A_p(beta_j), also at q=0,1. At Gibbs the value 1 is
+strictly larger since A_p(beta_j)<=1/2. Continuity and compactness give
+b_j^diag(p)>A_p(beta_j)>=A_p(max_i beta_i).
+
+2. Exact isospectral diagonal interpolation within the active coordinates
+
+Let S=supp(v), and first set all coordinates outside S to fixed values.
+The active occupation basis is partitioned into pairs P={x,x xor v}.
+Choose a spectral basis within each pair, even at tied or zero masses.
+The squared entry overlaps of its 2x2 unitary form a bistochastic
+matrix. Independently for each pair assign its two eigenvalues to the
+two occupation vertices by a random choice of the two permutations,
+with probabilities given by that matrix. Each resulting diagonal state
+has the physical spectrum in that outside block.
+
+For j in S each nonzero restriction from one pair into another is a
+rank-one monomial. Each source pair has exactly one x with x_j=1,
+and its target lies in a distinct pair because v has weight >=2.
+Therefore in the physical eigenbasis the squared jump entry is the
+product of the two expected indicator functions for the selected
+eigenvalue lines on that edge. Its single phase has unit modulus.
+The source and target permutation choices are independent. Summation
+of the directed cells proves each physical E_j is exactly the mean
+spectral energy of these diagonal states. The spectral entropy is
+unchanged and the diagonal Gibbs field is its expected physical value.
+Consequently every common signed deficit, with any coefficient, is
+exactly the same mean of diagonal deficits in this active block.
+
+3. Reinsert every spectator coordinate
+
+Use the outside coordinates as a classical label z. The original state
+has blocks m_z rho_z, with m_z the corresponding trace. For j in S
+the jumps preserve z and the preceding argument proves
+  sum_{j in S} E_j(rho)>=b_* sum_z m_z D(rho_z||D_S).
+This uses the restricted active jumps with their actual outside phases.
+
+For a spectator j outside S, fix the remaining outside values. The jump
+goes from one whole active block B to another A by a diagonal unitary V
+on the active basis. The pure terms of its energy are gamma_j(bumped)
+with exact masses x=Tr A, y=Tr B, namely gamma_j(t_j^p x+y).
+The two mixed traces are
+  Tr A^theta V B^(1-theta) V^*,    theta in {1/p,1-1/p}.
+Each is at most x^theta y^(1-theta) by weighted Young in the two
+spectral bases (or Schatten Holder). The multipliers in the actual
+energy are negative. It follows that the spectator contribution is
+at least C_j(x^(1/p),y^(1/p)). Summing and applying Section 1 proves
+  sum_{j outside S} E_j(rho)>=b_* D(m||D_{S^c}).
+Direct-sum relative entropy gives the identity
+  D(rho||D)=D(m||D_{S^c})+sum_z m_z D(rho_z||D_S).
+The formulas hold with zero blocks by continuity and the zero-mass
+convention. The diagonal minimizing sequence from Section 1 belongs to
+this sector, proving exact sharpness for every v of weight at least two.
+
+In two modes v=11 is exactly the full density class commuting with
+total occupation parity, so its entire complex all-rank sector is
+settled at all real p>1, including the signed physical odds (2,16).
+The older two-mode warm-block comparison is Theory §38.2, equation
+(38.7) and its one-site cold complement. Together the three block
+sectors cover every two-mode state whose off-diagonal support is a
+matching in the physical occupation graph, since the three perfect
+matchings on the four basis vertices have differences 01,10,11.
+For the single-flip sectors one applies that warm-block argument with
+the two sites in either order, with the fermionic swap transporting
+the signs if needed. Strictness follows from the strict one-site
+conditional deficits and equality in the mixed-trace Young bound
+when both blocks have positive mass.
+
+In all n the occupation sector is preserved by the source semigroup.
+The anticommutator terms multiply a matrix entry by diagonal factors.
+A jump transfer either vanishes or changes both indices by the same
+e_j, preserving their difference. Functional calculus inside the
+two-dimensional blocks preserves the class as well.
+
+4. First failure of the isospectral diagonal comparison for general parity
+
+Three commuting signed-spin modes (all signs positive) at equal
+root odds t and p=3 have a physical parity-even isospectral obstruction.
+In each of the two four-dimensional parity blocks take the uniform
+normalized vector, u_E and u_O. Let P project onto these two lines
+and take the faithful rho=(8 P+I-P)/22. The two upper roots are 2
+and all six lower roots are 1 before dividing by cube root(22).
+Each physical J_j is a sum of unit-weight lowering edges. In either
+parity direction two edges contribute to <u_E,J_j u_O> or
+<u_O,J_j u_E>, giving amplitude 1/2 in each direction. Therefore
+the total high-to-high squared weight per j is 1/2, both total
+high-target and high-source weights are 1, and all edge weights sum
+to 4. For a diagonal spectral placement, the high-to-high weight is
+the indicator that the two high vertices differ at coordinate j alone.
+High target/source counts are the numbers among those two vertices
+with j-th bit 0/1. They determine the full four-way aggregate weights.
+
+Every diagonal state of this spectrum shares the exact spectral entropy.
+The remaining entropy field in the homogeneous deficit is
++ A_3(3 log t) (3 log t) times the total source occupancy mass, with
+  A_3(3 log t) (3 log t) = 9(t^2-1)/[4(t^2+t+1)].
+The source mass per j is 4 plus seven times the high-source count.
+The exact rational Python replay compares all 28 diagonal placements.
+At t=1 the best diagonal deficit exceeds the coherent deficit by 27/176.
+Indeed each high-low cost at t=1 is 27/8 before division by 22.
+The total cross weight is 3 in the physical state and at least 4 in
+a diagonal placement. At t=101/100 the exact normalized excess is
+1166951475/8128788668. Thus exact diagonal minimization on all
+parity-even states fails starting at three modes in the signed-spin
+family. This comparison uses the commuting sign pattern. The unrestricted
+three-mode CAR case and the two-mode states joining multiple occupation
+differences remain separate sign questions.
+
+Sources:
+- Jinsong Wu, arXiv:2610.33686v1, Theorem 3.1 and (3.54)–(3.55).
+  The arXiv record was checked on 2026-12-05 and lists v1.
+- Theory 73722774e7aa582fce9d21b4cc21c357dccb5873,
+  WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING, Lemmas 3.1,
+  3.2, and 11.1. The latter gives strict single-qubit equality at every p.
+- Same revision, WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III,
+  §§80–81 and §85. These give the actual signed jumps, energy and product
+  identities. The present sector contains nonproduct states.
+- Same revision, WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES, §§37–38.
+  These contain the prior pinching estimates and block comparison.

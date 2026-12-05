@@ -1,0 +1,326 @@
+Independent occupation-pair audit, 5 December 2026
+Verdict: APPROVE the core theorem and the commuting three-mode obstruction.
+The statement about exact interpolation is exact on the active coordinates;
+with spectators the full result also uses Holder, as the submitted proof says.
+No repair of the core theorem or of either fixture number is required.
+An additional complete three-CAR-mode, zero-cap, parity-even reduction is
+proved in Part F below. It does not extend the commuting obstruction to CAR.
+
+A. Sources, independence and normalization
+
+All Theory comparisons use the immutable commit
+73722774e7aa582fce9d21b4cc21c357dccb5873 in the existing shared checkout
+/Users/macstudio/omega/trureturing-source-theories. No checkout, repository,
+Lean, GitHub or worker mutation was performed. source-pins.json contains the
+byte hashes, including both reviewed author files. pinned-excerpts.txt retains
+the relevant Theory extracts. The original local Wu v1 HTML was independently
+parsed; its SHA256 is c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+The literal formulas are retained in wu-source-excerpts.txt.
+
+The source generator and general p energy were checked before the author files
+were opened. The active random-permutation mechanism was derived first; at that
+point the spectator step was still unresolved. The comparison with the author
+proof supplied that block-mass Holder step, which was then checked directly.
+Thus this is an independent audit, not a claim of a completely blind derivation
+of every step. The fixture and CAR supplement below were calculated separately
+from eight-dimensional matrices, without importing the author's score routine.
+
+Set theta=1/p, p'=p/(p-1), t_j=exp(beta_j/p),
+  gamma_j=pp'/[2(1+t_j^p)],
+  d_j=diag(1,t_j^p)/(1+t_j^p), D=tensor_j d_j.
+Use exactly the occupation jumps of pinned Theory 80.1: e_j times the prescribed
+Z string, either all forward or all backward. In either gauge J_j lowers bit j,
+J_j^*J_j=N_j, J_j J_j^*=I-N_j, and
+  L_j=2a_j K_(J_j)+2b_j K_(J_j^*),
+  K_J(X)={J^*J,X}/2-J^*XJ.
+These follow by differentiating Wu v1 (3.24)-(3.27). The diagonal controlled-phase
+gauge commutes with D and preserves each difference support. It does not justify
+changing signs at a fixed state without conjugating that state.
+
+For G=D^(1/(2p)), M=GXG, T=Tr M^p>0, rho=M^p/T, direct sandwiching gives
+  G L_j(G^-1 M G^-1) G
+   =a_j{N_j,M}+b_j{I-N_j,M}
+     -2a_j t_j J_j^* M J_j-2a_j t_j^(p-1) J_j M J_j^*.
+Tracing against (pp'/4)M^(p-1), including BOTH mixed terms, gives the directed
+cell (target first, source second)
+  C_j(u,w)=gamma_j (t_j u-w)((t_j u)^(p-1)-w^(p-1)).              (A1)
+Equivalently the normalized energy is
+  E_j(rho)=gamma_j[Tr rho(t_j^p J_j J_j^*+J_j^*J_j)
+     -t_j^(p-1) Tr(rho^(1-theta) J_j rho^theta J_j^*)
+     -t_j Tr(rho^theta J_j rho^(1-theta) J_j^*)].                 (A2)
+The exact original deficit is T times
+  Delta(rho)=sum_j E_j(rho)-A_p(beta)D_rel(rho||D),
+  A_p(beta)=pp' sinh(beta/(2p))sinh(beta/(2p'))/[beta sinh(beta/2)],
+  A_p(0)=1/2, beta>=max_j beta_j finite.
+Every density is realized by X=G^-1 rho^(1/p)G^-1 at T=1. All powers in (A2)
+have positive exponent; natural entropy has the continuous zero convention.
+Consequently complex frames, repeated eigenvalues, rank loss and beta_j=0
+cause no exceptional case. Zero X gives equality by homogeneity.
+
+B. Exact sharp diagonal coefficient
+
+For a_j=(1+exp(beta_j))^-1 let
+  B_j(q)=q log(q/a_j)+(1-q)log((1-q)/(1-a_j)),
+  e_j(q)=C_j(q^theta,(1-q)^theta),
+  c_j=min_{q in [0,1]} r_j(q), r_j(q)=e_j(q)/B_j(q) off q=a_j,
+  r_j(a_j)=1, c_*=min_j c_j.                                   (B1)
+This is an exact one-variable variational specification; it is not a claim
+of an elementary closed-form minimizer for arbitrary p and beta_j.
+
+The removable value is independently checked as follows. Put a=a_j, b=1-a,
+q=a+h, z=(b/a)q, y=1-q. Then
+  e_j(q)=a/[2 theta(1-theta)] (z^theta-y^theta)
+                                  (z^(1-theta)-y^(1-theta)).
+At h=0, z=y=b, and z'-y'=1/a. Taylor expansion gives
+  e_j(a+h)=h^2/(2ab)+o(h^2),
+  B_j(a+h)=h^2/(2ab)+o(h^2).                                   (B2)
+At q=0,1 the denominator is positive and finite. Hence r_j is continuous on
+the compact interval with the removable value (B2). Pinned all-real Lemma 11.1
+states strict qubit deficit away from the Gibbs density, including singular
+qubits and beta=0. Applied only to diagonal qubits, it gives
+  r_j(q)>A_p(beta_j) for q!=a_j;
+at a_j the value 1>A_p(beta_j). Compactness and pinned Lemma 3.1 therefore give
+  c_j>A_p(beta_j)>=A_p(beta), c_*>A_p(beta).                    (B3)
+This use of the inherited strict qubit lemma is explicit; the replay alone
+is not offered as a proof of its continuum statement.
+
+For any classical occupation law P, fiberwise homogeneity of (A1) gives
+  E_j(P)>=c_* sum_x_-j P(x_-j) D(P(X_j|x_-j)||d_j).
+The sum of these conditional relative entropies is at least D(P||D): their
+Gibbs fields sum to the full Gibbs field, and
+  sum_j H(X_j|X_-j)<=sum_j H(X_j|X_1,...,X_(j-1))=H(X).
+This proves diagonal tensorization at c_*, with zero fibers omitted.
+It is sharp: take a product law with all but one site Gibbs, and vary a site
+minimizing c_j. If its infimum is at the removed Gibbs point, use non-Gibbs
+q tending to that point. Such product laws are faithful when q is interior;
+endpoint minimizers can equally be approached from the interior.
+
+Useful zero-cap evaluation: c_j=1 for EVERY p>1 if beta_j=0. For x>=y>=0,
+Cauchy-Schwarz applied to the integrals of u^(theta-1) and u^(-theta) gives
+  (x^theta-y^theta)(x^(1-theta)-y^(1-theta))
+      >=4 theta(1-theta)(sqrt(x)-sqrt(y))^2.
+Thus e_j(q)>=(sqrt(q)-sqrt(1-q))^2>=B_j(q). For the last inequality write
+q=(1+u)/2, use symmetry, and note
+  d/du [1-sqrt(1-u^2)]=u/sqrt(1-u^2)>=atanh u=d/du B_j(q).
+Indeed the derivative of u/sqrt(1-u^2)-atanh u is nonnegative, and its value
+at zero is zero. Continuity handles u=1. Formula (B2) makes the bound sharp.
+
+C. Independent exact active interpolation
+
+Fix a nonzero difference v of weight k>=2 and S=supp(v). First freeze outside
+bits z. The density restricted to this outside label is a direct sum over
+pairs P={x,x xor v} in S. Diagonalize each two-dimensional block with a complex
+unitary U_P, with arbitrary choices at ties/zero mass. The matrix
+  B_P(x,a)=|U_P(x,a)|^2
+is 2 by 2 bistochastic, hence the convex combination of identity and swap.
+Independently choose that random permutation for each pair P, and assign the
+two density eigenvalues to its two vertices. Denote the resulting diagonal
+state by Q_omega. It has exactly the same spectrum in the z block, and
+  E Q_omega(x)=rho_z(x,x).                                      (C1)
+
+For any j in S, the restriction of J_j from one pair P to another Q is either
+zero or a single rank-one monomial s|x><y|. It is a DIFFERENT pair: if a bit-j
+flip stayed in the same pair then v=e_j, contrary to k>=2. In these eigenbases
+  |<psi_(Q,a),J_j psi_(P,b)>|^2
+       =|U_Q(x,a)|^2 |U_P(y,b)|^2.                            (C2)
+The source phase cancels in (C2), including each original negative sign.
+Independent permutations in distinct pairs have exactly the probability
+(C2) of putting these eigenvalues at x and y. Summing (A1) on all physical
+edges proves, mode by mode,
+  E_j(rho_z)=E_omega E_j(Q_omega), j in S.                     (C3)
+All spectral entropy terms are fixed for each omega, and (C1) preserves the
+Gibbs field in expectation. Therefore for ANY real coefficient c,
+  sum_(j in S) E_j(rho_z)-c D(rho_z||D_S)
+    =E_omega[sum_(j in S) E_j(Q_omega)-c D(Q_omega||D_S)].       (C4)
+This is the exact interpolation asserted by the theorem; no inequality and
+no independent assignment of occupations in a single pair is being smuggled
+into it. Setting c=c_* and applying Part B proves the active estimate.
+
+D. Spectators, sharpness, physical sectors and overlap
+
+Write the full density as direct sum_z m_z rho_z, with z the outside occupations.
+For a spectator bit j, fix its other outside bits. Its jump sends one WHOLE
+active block B to another A with a diagonal unitary V of actual signs. If
+x=Tr A and y=Tr B, the two mixed terms in (A2) obey
+  Tr(A^(1-theta) V B^theta V^*)<=x^(1-theta)y^theta,
+  Tr(A^theta V B^(1-theta) V^*)<=x^theta y^(1-theta),             (D1)
+by Schatten Holder. Their coefficients in (A2) are negative, whereas the
+linear term is gamma_j(t_j^p x+y). Hence each spectator fiber contributes
+at least C_j(x^theta,y^theta), exactly its classical block-mass energy.
+Summing spectator fibers and Part B gives
+  sum_(j outside S) E_j(rho)>=c_* D(m||D_(S^c)).                 (D2)
+The direct-sum entropy identity is
+  D(rho||D)=D(m||D_(S^c))+sum_z m_z D(rho_z||D_S).               (D3)
+Together (C4), (D2), (D3) prove
+  sum_j E_j(rho)>=c_* D(rho||D).                              (D4)
+Blocks of zero mass simply drop out. No invertibility, spectral simplicity,
+real eigenframe, thermal lower bound, integer p or strict beta>0 is used.
+
+All diagonal product minimizing sequences from Part B belong to this class
+for EVERY fixed v. Thus c_* is exactly sharp for the full class, including
+when the minimizing site is a spectator. From (B3), the original Wu deficit
+is at least (c_*-A_p(beta))D(rho||D), strictly positive off rho=D. Its equality
+cases in physical observable coordinates are exactly X=lambda I, lambda>=0.
+
+In two modes v=11 is the entire total-parity-commuting density class. This
+settles that class for all real p>1 and all finite caps, including complex,
+faithful full-rank states at the actual cubic root odds (2,16). It is not an
+all-two-mode, all-frame statement. The v=01 and v=10 matching classes are
+occupation-block states; the existing block comparison plus the one-qubit
+bound proves their original Wu inequality too. Their sharp coefficient is
+not being identified with c_* in this audit. A two-edge matching on four
+vertices necessarily has one common XOR difference, so these three classes
+cover precisely every two-mode matrix whose off-diagonal support is a matching.
+
+The support is preserved by the source semigroup: its anticommutators are
+diagonal multipliers and each jump transfer changes both indices by the same
+bit. Functional calculus stays within each pair. This also establishes the
+corresponding invariance after forming the physical normalized density.
+
+Overlap audit at the pinned Theory revision:
+* Classical fiber tensorization is a standard argument, not a novelty claim.
+* The v=01/10 block comparison is already the content of the warm-block
+  estimate in cubic §§37.1,38.2, especially (38.7), with the other site obtained
+  by the physical swap. Extending its Holder proof to real p is immediate.
+* The all-real repeated-middle theorem and cubic rank-two/rank-three results
+  already prove intersecting spectral subsets. They do not cover arbitrary
+  full-rank pair blocks at all temperatures and all real exponents.
+* Theory §39/40 matched-bases bounds retain an overlap/rearrangement condition;
+  the present occupation-pair interpolation removes that condition on this
+  fixed support. It must not be described as proving all matched-bases states.
+* Theory §§80-81 supply the normalization and §85 the block-PRODUCT identity;
+  the present class includes nonproduct states and is not restricted to it.
+I found no identical fixed-difference global theorem or sharp coefficient
+statement in the pinned Wu volumes. This is a bounded repository comparison,
+not a claim of priority over all external literature. In particular old
+pinching/marginal certificates and the new sector must not be double-counted.
+
+E. Faithful commuting three-mode obstruction
+
+Use n=3, p=3, ALL exchange signs positive, equal t>=1. Let E/O be the two
+occupation parity classes, u_E,u_O their normalized uniform vectors, and
+P=|u_E><u_E|+|u_O><u_O|. Set M=I+P and rho=M^3/22=(I+7P)/22.
+P is a rank-two projection commuting with parity. The density has eigenvalues
+8/22 twice and 1/22 six times, so it is faithful. It has multiple nonzero XOR
+differences inside each parity block, hence is outside Part C.
+
+For every commuting J_j, direct matrix multiplication gives
+  Tr(P J_j P J_j^*)=1/2,
+  Tr(P J_j J_j^*)=Tr(P J_j^*J_j)=1,
+  Tr(J_j^*J_j)=4.                                             (E1)
+Thus its high-high, high-target and high-source totals are respectively
+1/2,1,1, as in the author script. A diagonal placement has two high vertices
+among eight; there are exactly 28 placements. Its high-high weight in mode j
+is one precisely when those vertices differ by e_j. High-target/source totals
+count their zero/one j bits. Since all 28 states have the same spectral entropy,
+the remaining score is the physical energy plus
+  A_3(3log t)(3log t) sum_j Tr(rho N_j),
+  A_3(3log t)(3log t)=9(t^2-1)/[4(t^2+t+1)].                   (E2)
+This retains the sign and the source coefficient of the original Gibbs field.
+
+An independent direct 8 by 8 matrix replay enumerates all placements and gives
+  min_diagonal Delta-Delta(rho)=27/176 at t=1,
+  min_diagonal Delta-Delta(rho)=1166951475/8128788668 at t=101/100.
+At t=1 every adjacent high pair minimizes. At 101/100 the three minimizers
+are {3,7},{5,7},{6,7} in the usual binary vertex numbering.
+At zero cap C(2,1)=C(1,2)=27/8; coherent cross weight is 3 whereas the minimum
+diagonal cross weight is 4, explaining 27/(8*22)=27/176 directly.
+
+This is a strict failure of isospectral diagonal minimization for general
+three-mode parity-even states in the signed-spin family. It is NOT a negative
+Wu-deficit witness. For example at t=1 its energy is 81/176 and its entropy
+is (46/11)log 2-log 11, giving a positive original deficit. The sign pattern
+must remain explicit: this construction does not disprove the CAR comparison.
+Nor does its existence contradict (D4), which fixes one XOR difference.
+
+F. Complete additional zero-cap CAR parity-even reduction
+
+Here ALL three pair signs are negative, beta_j=beta=0. In forward gauge let
+  c_(2j-1)=J_j+J_j^*, c_(2j)=i(J_j^*-J_j), j=1,2,3.
+These six Hermitian matrices satisfy {c_a,c_b}=2 delta_ab I and exchange
+H_E and H_O, each four-dimensional. Let K be occupation conjugation and define
+  C=(c_1 c_3 c_5)K.                                           (F1)
+It is antiunitary, exchanges the chiralities, C^2=-I, and commutes with every
+c_a. It is the particle-hole complement; each occupation vector goes to its
+bitwise complement up to sign. In orders E=(000,011,101,110),
+O=(001,010,100,111), its E-to-O matrix before K is
+  B=[[0,0,0,-1],[0,0,1,0],[0,-1,0,0],[1,0,0,0]].
+
+Let M_a be c_a restricted from E to O. The six A_a=B^*M_a are skew-symmetric
+4 by 4 matrices and Tr(A_a^* A_b)=4 delta_ab. They therefore form an orthogonal
+basis of the six-dimensional space of complex skew-symmetric matrices.
+Completeness in that space (equivalently the exterior-square norm identity)
+gives, for ANY complex u in E and v in O,
+  sum_(a=1)^6 |<v,c_a u>|^2
+     =2(||u||^2 ||v||^2-|<v,Cu>|^2).                         (F2)
+For clarity, put v=Cw. Then the left side is sum_a |w^T A_a u|^2, which by
+this skew basis is 2 sum_(i<j)|w_i u_j-w_j u_i|^2. The latter equals
+2(||w||^2||u||^2-|<w,u>|^2), exactly the right side. This proves (F2) for
+arbitrary complex spinors, not just real spinors. The replay verifies all
+256 tensor coefficients of (F2), as well as the CAR and skew-basis identities.
+
+Now let an arbitrary parity-commuting density have orthonormal eigenvectors
+e_i in E, o_j in O and eigenvalues lambda_i,mu_j, i,j=1,...,4. All values can
+be zero or tied. Put theta=1/p and
+  W_ij=|<o_j,C e_i>|^2,
+  H_ij=lambda_i^(1-theta)mu_j^theta+lambda_i^theta mu_j^(1-theta).
+W is bistochastic, indeed unistochastic. Combining (A2), the equal weights
+of the six Majoranas, and (F2) gives the EXACT formula
+  E(rho)=pp'/4 [3 - sum_ij H_ij + sum_ij H_ij W_ij].            (F3)
+One check on factors: for each mode the sum of its two mixed traces is
+half the sum of its two Majorana overlaps. The latter sum over both chiral
+directions is 2 sum_ij H_ij(1-W_ij). This gives (F3), with no discarded term.
+
+Every bistochastic W is a convex combination of permutation matrices. An
+elementary proof repeatedly chooses a perfect matching in its positive
+support (Hall follows from its unit row/column sums), subtracts the smallest
+matching entry, and renormalizes; at least one positive entry disappears
+at each nonterminal step. A permutation W is realized by a diagonal density:
+place lambda_i at the four even occupation vertices and place mu_(pi(i))
+at their odd bitwise complements. Thus (F3) is exactly a convex combination
+of energies of diagonal states with the SAME two chiral spectra. At beta=0
+D=I/8, so their relative entropies agree as well. This completes the entire
+zero-cap, three-CAR-mode parity-even reduction for all real p>1.
+
+More explicitly, the exact energy minimum at fixed chiral spectra is
+  min E=pp'/4 [3-sum_ij H_ij+min_pi sum_i H_i,pi(i)].           (F4)
+If lambda and mu are decreasing, the minimizing pi reverses the order.
+Indeed for lambda_i>=lambda_k and mu_j>=mu_l the difference
+H_ij+H_kl-H_il-H_kj is the sum of two products of nonnegative power differences.
+Repeated swaps prove reverse-order optimality, including ties and zeros.
+
+Part B at zero cap makes the sharp energy-to-entropy coefficient on this
+whole parity-even CAR class exactly 1, hence
+  E(rho)>=D_rel(rho||I/8),
+  Delta_Wu(rho)>=D_rel(rho||I/8)/2.                            (F5)
+Sharpness follows from diagonal products varying only one binary site near
+uniform; these states commute with total parity. Equality in the original
+Wu inequality is precisely the uniform density, or scalar physical X.
+A common conjugation transports the proof to the backward CAR gauge.
+The supplement is a finite-dimensional proof, not a priority claim: the
+weaker tracial Wu bound is already inherited from tracial hypercontractivity.
+
+The limitations in (F3) are concrete: nonzero temperatures introduce
+occupation fields, and for general p the directed mixed coefficients differ.
+The simple unweighted six-map completeness does not by itself diagonalize
+those additional terms (at p=2 the two mixed coefficients coincide). At nonzero equal or unequal caps no complete
+general three-CAR parity reduction is asserted. For commuting signs the
+Majoranas do not obey the six-map CAR completeness, consistent with Part E.
+
+G. Replay and disposition
+
+Run from this directory:
+  python3 independent-replay.py
+The exact finite algebra needs Python 3 and SymPy. The arbitrary-real-p,
+Holder, entropy and compactness arguments are the proofs above, not a finite
+floating-point sampling surrogate. The successful output is retained in
+independent-replay-output.txt and independent-results.json: 288 exact active
+interpolations, 1024 expected diagonal power entries, 28 placements at each
+of two fixture temperatures, 256 complex Fierz coefficients, and two exact
+complex-frame chiral energy/minimum calculations. The author's
+three-mode-comparison.py was also executed unchanged and agreed with both
+exact independent fixture gaps. No Lean compilation or formal acceptance
+is claimed. This reviewer owns this verdict; integration remains with root.
+Only persistent audit artifacts and the runner-owned terminal envelope were
+written. No worktree or temporary downloaded source was created, and there
+is no audit build process or cache left for another owner to clean up.

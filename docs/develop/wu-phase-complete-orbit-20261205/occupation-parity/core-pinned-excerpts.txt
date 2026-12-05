@@ -1,0 +1,825 @@
+PINNED WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md
+## 11. Sharp exceptional margin and repeated-middle equalities
+
+This append extends §§5 and 9 at Theory `dev` commit `dfddc95a854ba8c743b7511ba319d58bf58fefc8`. Their statements that exceptional strictness was not then supplied remain historical records, with every earlier byte and number preserved. The additional information is proved below and in the complete [author proof][sharp-author] and [independent audit proof][sharp-audit]. The audit accepts the author theorem and additionally proves the linear opening in §12. Requests [#1144][request1144] receives this finite two-CAR advancement; its unrestricted original target remains open.
+
+Throughout this append, $b=\beta_w$, $c=\beta_c$, and $\Phi_{s;b,c}(M)$ denotes exactly the physical deficit of §2. Thus $M=GXG$, $D=d_b\otimes d_c$, $G=D^{1/(2s)}$, $d_v=\operatorname{diag}(a_v,1-a_v)$, $a_v=(1+e^v)^{-1}$, and the coefficient is always $A_s(c)$. In occupation order $00,01,10,11$, the jumps are literally $J_w=E_{02}+E_{13}$ and $J_c=E_{01}-E_{23}$. Traces are ordinary, and $f(t)=t\log t$, $f(0)=0$. In particular,
+
+$$
+\Phi_{s;b,c}(M)=\frac{ss'}4\operatorname{Tr}\!\left[M^{s-1}G L(G^{-1}MG^{-1})G\right]
+-A_s(c)\left[\operatorname{Tr}f(M^s)-f(\operatorname{Tr}M^s)-\operatorname{Tr}(M^s\log D)\right],
+\quad s'=\frac{s}{s-1}. \tag{11.1}
+$$
+
+All frames below are arbitrary complex unitaries, and all exponents are real $1<s<\infty$. No diagonal-input or real-frame restriction is imposed. Homogeneity gives $\Phi(h_0M)=h_0^s\Phi(M)$ for $h_0>0$.
+
+**引理 11.1 (qubit equality and constrained angular minimum).** For every finite $\beta\ge0$, let $F_\beta(B)=E_\beta(B;e)-A_s(\beta)H_\beta(B)$ be the physical qubit deficit from §4. For every positive semidefinite $B$,
+
+$$
+F_\beta(B)=0\quad\Longleftrightarrow\quad B^s=\lambda d_\beta\text{ for some }\lambda\ge0. \tag{11.2}
+$$
+
+If its positive sorted roots are $v\le w$ and $u=(s/2)\log(w/v)\le h=\beta/2$, the minimum over the qubit's complex eigenframes is attained with the larger root on the larger Gibbs weight. For $h>0$ put $k=|1-2/s|$, $r=1-k^2=4/(ss')$. Then
+
+$$
+\frac{F_\beta(B)}{\operatorname{Tr}B^s}\ge
+\frac{(h-u)^2}{(2+h^2/4)^2\cosh(kh)\cosh(h)^3},\qquad 0\le u\le h. \tag{11.3}
+$$
+
+Proof. The complete Bloch calculation is [author §§2–3][sharp-author] and [audit §3][sharp-audit]. Write $rF_\beta/\operatorname{Tr}B^s=A(u)+B_0(u)z+C(u)z^2=G_0(u)+C(u)(z-z_0(u))^2$, where $-1\le z\le1$, the Gibbs direction is $z=1$, and
+
+$$
+C(u)=\frac{\cosh(kh)}{2\cosh h}\left(1-\frac{\cosh(ku)}{\cosh u}\right).
+$$
+
+For $h>0$, differentiation using Wu v1 Lemma 2.2 gives
+
+$$
+G_0(u)\ge\frac{r\operatorname{sech}^2(\max(u,h))(u^2-h^2)^2}{48\cosh h\cosh(kh)}.
+$$
+
+It is strict off $u=h$; at $u=h>0$ the angular square vanishes only at $z=1$. The rank-one limit is strict by monotonicity of $G_0$ above $h$, retaining its positive value at $h+1$. At $u=0$ take continuity. At $h=0$ the separate angular minimum $g$ of the normalized polynomial satisfies $g'(u)=\operatorname{sech}^2u\,[R(u)-ru]/2$, where $R'(u)=r\cosh(ku)\cosh u$ and $R(0)=0$. Thus $R(u)-ru\ge ru^3/6$ and $F_0/\operatorname{Tr}B^s\ge\operatorname{sech}^2u\,u^4/48>0$ for $0<u<\infty$; monotonicity also handles rank one. This proves (11.2), including zero and singular qubits.
+
+For the constrained minimum define
+
+$$
+D_0(u)=\frac{\cosh h\cosh(kh)-1}{\sinh h}\sinh u-\cosh(kh)\cosh u+\cosh(k(h-u)).
+$$
+
+It satisfies $D_0(0)=D_0(h)=0$, $(-\partial_u^2+1)D_0=r\cosh(k(h-u))\ge r$, and $B_0+2C=-D_0/(\cosh h\cosh u)$. Comparison with $ru(h-u)/(2+h^2/4)$ by the Dirichlet maximum principle gives $D_0\ge ru(h-u)/(2+h^2/4)$. Hence $B_0+2C<0$ for $0<u<h$: the constrained minimum is $z=1$, uniquely for $u>0$, also at $u=h$. Finally $\cosh u-\cosh(ku)\le ru^2\cosh h/2$ in the angular square proves (11.3); $u=0$ follows by continuity. The vertex beyond $z=1$ is never treated as a physical frame. $\square$
+
+**定理 11.2 (sharp exceptional repeated-middle minimum).** For every finite $0\le b<c$, every real $s>1$, and $h_0>0$, put $q=e^{-b}$, $n=e^{-b/s}$ and
+
+$$
+\begin{aligned}
+C_c(v,w)&=\frac{ss'}{2(1+e^c)}(e^{c/s}v-w)\bigl((e^{c/s}v)^{s-1}-w^{s-1}\bigr),\\
+h_c(v,w)&=f(v^s)+f(w^s)-f(v^s+w^s)-v^s\log a_c-w^s\log(1-a_c),\\
+\mu_s(b,c)&=(1+q)\left[C_c(n,1)-A_s(c)h_c(n,1)\right].
+\end{aligned} \tag{11.4}
+$$
+
+Then the exact attained minimum over all complex $U\in U(4)$ is
+
+$$
+\min_U\Phi_{s;b,c}\!\left(h_0U\operatorname{diag}(n^2,n,n,1)U^\ast\right)=h_0^s\mu_s(b,c)>0. \tag{11.5}
+$$
+
+For $b>0$ the unique minimizing matrix is $h_0\operatorname{diag}(n^2,n,n,1)$ in physical occupation order. Endpoint phases and an arbitrary complex middle $U(2)$ basis do not change that matrix. For $b=0$ the orbit is the singleton $\{h_0I\}$, attained by every frame. With $H_c=c/2$,
+
+$$
+\mu_s(b,c)\ge\frac{(1+q)^2(c-b)^2}{4(2+H_c^2/4)^2\cosh(kH_c)\cosh(H_c)^3}>0. \tag{11.6}
+$$
+
+For fixed $b\ge0$ and $\delta=c-b\downarrow0$,
+
+$$
+\mu_s(b,b+\delta)=\frac q2(1-A_s(b))\delta^2+O(\delta^3). \tag{11.7}
+$$
+
+The remainder is uniform for $(s,b)$ in compact subsets of $(1,\infty)\times[0,\infty)$; at $b=0$ its quadratic coefficient is $1/4$ for every $s>1$.
+
+Proof. In (4.11), $I_s=0$ and the two cold auxiliary spectra are $(n^2,n)$ and $(n,1)$, each with contrast $u=b/2<c/2$. Lemma 11.1 and homogeneity show that their sum is at least $(1+q)F_c(\operatorname{diag}(n,1))=\mu_s(b,c)$. All other summands are nonnegative. The physical diagonal anchor attains this bound simultaneously: both $L_j$ vanish, the warm $F$ and $H$ vanish, and the cold qubits attain their constrained minima. For $b>0$, equality forces cold endpoint occupations $\nu_-^c=0$, $\nu_+^c=1$; the positive warm-surplus coefficient forces $\nu_-^w=0$, $\nu_+^w=1$. Their common empty/full lines are precisely $|00\rangle,|11\rangle$, proving matrix uniqueness. For $b=0$ every root is one. Summing (11.3) with total auxiliary mass $(1+q)^2$ proves (11.6).
+
+Directly,
+
+$$
+\begin{aligned}
+C_c(n,1)&=\frac{ss'}{2(1+e^c)}(e^{\delta/s}-1)(e^{(s-1)\delta/s}-1),\\
+h_c(n,1)&=(1+q)\log\frac{1+e^{b+\delta}}{1+e^b}-\delta.
+\end{aligned}
+$$
+
+Both have expansion $q\delta^2/[2(1+q)]+O(\delta^3)$. Substitution gives (11.7); joint analyticity, with the removable value $A_s(0)=1/2$, gives the stated uniformity. Full attainment and constant calculations are [author §§4–5][sharp-author] and [audit §§4–5][sharp-audit]. $\square$
+
+**推论 11.3 (strict and equal-cap repeated-middle scopes).** For every real $s>1$, every finite $0\le b<c$, every $h_0>0$, every $U\in U(4)$, and every $0\le m\le n\le1$, the nonzero repeated-middle matrix $M=h_0U\operatorname{diag}(m,n,n,1)U^\ast$ has $\Phi_{s;b,c}(M)>0$. All singular and tied faces are included. At equal finite caps $b=c=\beta\ge0$, equality in this family is exactly $X=\lambda I$, $\lambda\ge0$. The zero input always has zero deficit.
+
+Proof. Proposition 5.1 is strict except at its exceptional pair, where Theorem 11.2 is strict. For equal caps, (4.11) forces $I_s=0$ and every qubit deficit to vanish. By (11.2), for $\beta>0$ this forces $n=e^{-\beta/s}$, $m=n^2$, and the simultaneous physical empty/full endpoint lines, so $M$ is proportional to $D^{1/s}$ and $X$ is scalar. For $\beta=0$ the upper qubits force $n=1$, then $I_s=0$ forces $m=1$. Conversely scalar $X$ has zero energy and entropy. Continuity and (11.2) include all singular faces. $\square$
+
+
+
+PINNED WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+## 37. Wu cubic inequality on the cold Gibbs marginal slice
+
+In occupation order $00,01,10,11$, write $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$ and $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$. Use the physical jumps $J_2=e\otimes I$ and $J_{16}=Z\otimes e$, with $D=d_2\otimes d_{16}$, $G=D^{1/6}$ and $\alpha=255/(1456\log 2)$. For a trace-one density $\rho$, let $(x_i,v_i)$ be the eigenpairs of $\rho^{1/3}$ and put $E=E_2+E_{16}$, where
+
+$$
+E_t(\rho)=\gamma_t\sum_{i,j}(t x_i-x_j)^2(t x_i+x_j)
+  |\langle v_i,J_t v_j\rangle|^2,\qquad
+\gamma_t=\frac{9}{4(1+t^3)} .
+\tag{37.1}
+$$
+
+The index $i$ is the target and $j$ the source. All logarithms are natural. Relative entropies use the continuous zero convention and take the second argument on the support of the first.
+
+**Theorem 37.1 (cold Gibbs marginal at odds $(2,16)$).** Let $\rho$ be any complex positive semidefinite trace-one matrix with $\operatorname{Tr}_{\mathrm{warm}}\rho=d_{16}$. Write $P=\operatorname{diag}(A,B)$ for its warm occupation pinching, $C$ for the upper-right block of $\rho$, and $w_0=\operatorname{Tr}A$. Then
+
+$$
+E(\rho)-E_{16}(P)
+\ \ge\
+\alpha\left[D_{\mathrm{rel}}(\rho\Vert P)
++D_{\mathrm{KL}}\!\left((w_0,1-w_0)\middle\Vert(1/9,8/9)\right)\right].
+\tag{37.2}
+$$
+
+Equality holds exactly at $\rho=D$. In particular, $E(\rho)\ge\alpha D_{\mathrm{rel}}(\rho\Vert D)$ with the same equality case. For a nonzero positive semidefinite physical observable $X$, set $Y=GXG$ and $\rho=Y^3/\operatorname{Tr}Y^3$. When $\rho$ has the stated marginal, Wu v1 Eq. (3.54) holds at exponent $3$ with coefficient $\alpha$ from Eq. (3.55). Its equality cases, including the zero observable, are exactly $X=cI$ with $c\ge0$. The theorem includes both possible nonzero ranks of $C$, all complex entries, every positivity-allowed amplitude, and singular states.
+
+For $A,B>0$ write $C=A^{1/2}TB^{1/2}$, so positivity is equivalent to $\|T\|_{\mathrm{op}}\le1$. Let $K$ have upper-right block $C$, lower-left block $C^*$ and zero diagonal blocks, and let $\rho_s=P+sK$ for $0\le s\le1$. Define $g=[s^2]E(\rho_s)$ and
+
+$$
+W=E_2(P)-\alpha D_{\mathrm{KL}}\!\left((w_0,1-w_0)\middle\Vert(1/9,8/9)\right),
+\qquad H(s)=D_{\mathrm{rel}}(\rho_s\Vert P).
+$$
+
+The proof gives $W+g\ge\alpha H(1)$, with equality only when $T=0$ and $P=D$. For $1/32\le w_0\le 3/7$ it gives the quantitative bounds
+
+$$
+\begin{aligned}
+ W+g-\alpha H(1)&\ge \frac{\|T\|_F^2}{64\cdot4097},\\
+ W+E(\rho_s)-E(P)-\alpha H(s)&\ge (1-s^2)W+\frac{s^2\|T\|_F^2}{64\cdot4097}.
+\end{aligned}
+\tag{37.3}
+$$
+
+**Proof.** Write $a_t=1/(1+t^3)$, $b_t=t^3a_t$ and $\mathcal K_J(X)=\{J^*J,X\}/2-J^*XJ$. In Wu's signed-spin convention the generator of mode $t$ is $2a_t\mathcal K_{J_t}+2b_t\mathcal K_{J_t^*}$. Here $GJ_tG^{-1}=t^{-1/2}J_t$ and the occupation projections commute with $G$. In the cubic energy $(9/8)\operatorname{Tr}(Y^2G\mathcal L_t(X)G)$ the pure terms are $(9/4)\operatorname{Tr}(Y^3[a_tJ_t^*J_t+b_tJ_tJ_t^*])$. The mixed terms are $-(9a_t/4)[t^2\operatorname{Tr}(Y^2J_tYJ_t^*)+t\operatorname{Tr}(YJ_tY^2J_t^*)]$. Entry by entry this gives (37.1) with the roots of $Y^3$. Wu's entropy equals $\operatorname{Tr}(Y^3)D_{\mathrm{rel}}(\rho\Vert D)$ and the energy scales by the same factor. At $\beta=3\log t$, Eq. (3.55) reads $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. In particular $\alpha(2)-\alpha(16)=213/(1456\log 2)>0$. [Wu v1, Theorem 3.1 and Eqs. (3.54)–(3.55)][wu37-wu]
+
+### 37.1. Warm comparison and entropy integral
+
+For $P$, the pure warm terms depend only on the two block traces. The two mixed traces $\operatorname{Tr}(A^{2/3}B^{1/3})$ and $\operatorname{Tr}(A^{1/3}B^{2/3})$ are bounded by the corresponding products of powers of those traces. For positive masses this follows by diagonalizing the normalized blocks in their own bases and applying $u^p v^{1-p}\le pu+(1-p)v$ with the squared overlaps as weights. Equality requires equal normalized eigenvalues on every pair with nonzero overlap. Each eigenvector therefore belongs to the matching eigenspace of the other block, including at zero eigenvalues. If a mass vanishes, the mixed terms vanish. Consequently
+
+$$
+E_2(P)\ge e(w_0)
+=\tfrac14\big(2w_0^{1/3}-(1-w_0)^{1/3}\big)^2
+            \big(2w_0^{1/3}+(1-w_0)^{1/3}\big).
+$$
+
+Wu's warm qubit inequality gives $W\ge(\alpha(2)-\alpha)D_{\mathrm{KL}}((w_0,1-w_0)\Vert(1/9,8/9))$. If $W=0$, then $w_0=1/9$ and the normalized blocks are equal. Since $A+B=d_{16}$, this is exactly $P=D$.
+
+Take $P>0$. For $z>0$ put $A_z=A(A+zI)^{-1}$, $B_z=B(B+zI)^{-1}$ and $M_z=A_z^{1/2}TB_zT^*A_z^{1/2}$. The Schur complement gives
+
+$$
+\frac{\det(\rho_s+zI)}{\det(P+zI)}=\det(I-s^2M_z),\qquad
+H(s)=-\int_0^\infty \log\det(I-s^2 M_z)\,dz .
+\tag{37.4}
+$$
+
+Indeed $\operatorname{Tr}K\log P=0$. In $x\log x=\int_0^\infty[x/(1+z)-x/(x+z)]\,dz$ the equal-mass terms cancel, leaving the integral of $z$ times the derivative of the log determinant ratio. The log is $O(z^{-2})$ at infinity and $O(1+|\log z|)$ at zero, also for singular $\rho_s$. Integration by parts gives (37.4). Congruence by $\operatorname{diag}(A^{-1/2},B^{-1/2})$ shows that at $s=1$ the nullity of $\rho_1$ is the number of unit singular values of $T$.
+
+Let $a_i,b_j$ be eigenvalues of $A,B$ in their separate eigenbases, and let $f(x)=-\log(1-x)$. For a scalar pair $(a,b)$ with unit saturated coherence, the endpoint spectrum is $(a+b,0)$. Thus the scalar integral of $f(ab/[(a+z)(b+z)])$ is
+
+$$
+S(a,b)=(a+b)\log(a+b)-a\log a-b\log b .
+\tag{37.5}
+$$
+
+The calculation requires equal masses for the two arguments of the relative entropy and works for any scalar pair, with the zero conventions by continuity.
+
+For rank one write $T=\sigma uv^*$ with unit $u,v$ and $0<\sigma\le1$. The determinant in (37.4) is $1-s^2\sigma^2\langle u,A_z u\rangle\langle v,B_z v\rangle$. Jensen's inequality with the weights $|u_i|^2|v_j|^2$ and $f(\sigma^2 x)\le \sigma^2 f(x)$ give the endpoint integral bound with coefficients $\sigma^2|u_i|^2|v_j|^2=|T_{ij}|^2$.
+
+For a general contraction, dilate $T$ to the upper-left block of a unitary $U$ by replacing each singular value $\sigma$ with the rotation having diagonal $\sigma$ and off-diagonals $\sqrt{1-\sigma^2}$ and $-\sqrt{1-\sigma^2}$, then using the left and right singular bases. Set $A'=\operatorname{diag}(A_z,0)$ and $B'=U\operatorname{diag}(B_z,0)U^*$. Their product in the form $(A')^{1/2}B'(A')^{1/2}$ equals $\operatorname{diag}(M_z,0)$. Trace Araki–Lieb–Thirring at every integer power $n\ge1$ gives
+
+$$
+\operatorname{Tr} M_z^n\le\operatorname{Tr}[(A')^n(B')^n]
+=\sum_{i,j}|T_{ij}|^2
+\left[\frac{a_i b_j}{(a_i+z)(b_j+z)}\right]^n .
+$$
+
+Multiply by $s^{2n}/n$, sum the positive series, and integrate by monotone convergence. Since $s^{2n}\le s^2$ and (37.5) is finite, this yields
+
+$$
+H(s)\le s^2\sum_{i,j}|T_{ij}|^2 S(a_i,b_j),\qquad 0\le s\le1 .
+\tag{37.6}
+$$
+
+### 37.2. Quadratic energy growth
+
+The pure energy terms are constant along $\rho_s$ because their projections are warm block diagonal. Each mixed trace is the Hilbert–Schmidt form at $J_t$ of $L_{\rho_s}^{p}R_{\rho_s}^{1-p}$, with $p=1/3$ or $2/3$ and $L,R$ left and right multiplication. The scalar kernel $xy/(x+\lambda y)$ with measure $\sin(\pi p)\lambda^{p-1}d\lambda/\pi$ integrates to $x^p y^{1-p}$. Put $U_s=R_{\rho_s}$, $F_s=U_s+L_{\rho_s}/\lambda$ and $z=F_0^{-1}U_0J_t$. Then the kernel is $U_s-U_s F_s^{-1}U_s$. Writing $U_s J_t=F_s z+s a$ makes its form at $J_t$ affine in $s$ minus $s^2\langle a,F_s^{-1}a\rangle$.
+
+Conjugation by $Z\otimes I$ sends $s$ to $-s$ and each jump to itself or its negative. Averaging the two resolvents expresses the overlap loss as $s^2$ times the integral of $\langle b,(I-s^2V^2)^{-1}b\rangle$, where $b=F_0^{-1/2}a$ and $V=F_0^{-1/2}F'_0F_0^{-1/2}$. Both endpoints are positive semidefinite, so $-I\le V\le I$. Evaluating at any fixed $0<s_0<1$ proves integrability of $\|b\|^2$ because the mixed traces are finite and the resolvent dominates $I$. For $|s|\le s_0$, the integrand is bounded by $\|b\|^2/(1-s_0^2)$, so its integral at zero is the quadratic coefficient. The domination by $I$ and continuity of the powers in (37.1) give
+
+$$
+E(\rho_s)-E(P)\ge s^2g,\qquad g\ge0,\qquad 0\le s\le1 .
+\tag{37.7}
+$$
+
+### 37.3. The signed matrix envelope
+
+Use scaled mass $m=4097$ for the matrix computation and the charts below, so $A+B=\operatorname{diag}(1,4096)$. The contraction $T$ is unchanged and $W,g,H,S$ scale linearly. A simultaneous cold diagonal phase makes $A_{01}=o\ge0$ and $B_{01}=-o$. It changes the cold jump by a scalar phase and preserves the warm jump. Write
+
+$$
+A=\begin{pmatrix}k&o\\o&4096p\end{pmatrix},
+\qquad B=\begin{pmatrix}1-k&-o\\-o&4096(1-p)\end{pmatrix}.
+$$
+
+The second diagonal entry exceeds the first in both blocks on the charts used below. Use the real eigenbasis of $A$ with columns $(c,-u),(u,c)$ and that of $B$ with columns $(d,v),(-v,d)$, in increasing eigenvalue order and with nonnegative rotation parameters. The cold jump has diagonal blocks $J_A,J_B$. The warm jump has only the upper-right block $(J_2)_{A,B}$.
+
+$$
+J_A=\begin{pmatrix}-cu&c^2\\-u^2&cu\end{pmatrix},
+\qquad J_B=\begin{pmatrix}-dv&-d^2\\v^2&dv\end{pmatrix},
+\qquad (J_2)_{A,B}=\begin{pmatrix}cd-uv&-ud-cv\\ud+cv&cd-uv\end{pmatrix}.
+\tag{37.8}
+$$
+
+The entries of $T$ in these bases remain arbitrary complex numbers. Number the four vertices $0,1,2,3$ in block order. For $F=\operatorname{diag}(x_i)=P^{1/3}$, write $\rho_s^{1/3}=F+sL+s^2Q+O(s^3)$ and $\rho_s^{2/3}=F^2+sN_1+s^2N+O(s^3)$ at faithful $P$. With $D_{vw}=x_v^2+x_vx_w+x_w^2$, cubing and squaring give
+
+$$
+\begin{aligned}
+ L_{vw}&=K_{vw}/D_{vw}, & (N_1)_{vw}&=(x_v+x_w)L_{vw},\\
+ Q_{vw}&=-\sum_z(x_v+x_z+x_w)L_{vz}L_{zw}/D_{vw},\\
+ N_{vw}&=-\sum_z[x_vx_w+(x_v+x_w)x_z]L_{vz}L_{zw}/D_{vw}.
+\end{aligned}
+\tag{37.9}
+$$
+
+Define the real symmetric matrices
+
+$$
+F_N=\sum_t\gamma_t(t^2J_tFJ_t^*+tJ_t^*FJ_t),\qquad
+F_Q=\sum_t\gamma_t(tJ_tF^2J_t^*+t^2J_t^*F^2J_t).
+$$
+
+The mixed traces give
+
+$$
+g=-\operatorname{Tr}(NF_N)-\operatorname{Tr}(QF_Q)
+-\gamma_{16}\big[256\operatorname{Tr}(N_1 J_{16} L J_{16}^*)
+                 +16\operatorname{Tr}(L J_{16} N_1 J_{16}^*)\big].
+\tag{37.10}
+$$
+
+The corresponding warm cross terms vanish because $J_2$ has only its upper-right block and $L,N_1$ are block off-diagonal. Order the coordinates of $T$ by edges $(0,2),(0,3),(1,2),(1,3)$. For $e=(i,j)$ let $\ell_e=(x_i x_j)^{3/2}/D_{ij}$ and $\eta_e=(x_i+x_j)\ell_e$. Thus $L_{ij}=\ell_e T_{ij}$ and $(N_1)_{ij}=\eta_e T_{ij}$. The first two traces of (37.10) contribute to the diagonal at edge $e$
+
+$$
+q_i(F_Q)_{ii}+q_j(F_Q)_{jj}+n_i(F_N)_{ii}+n_j(F_N)_{jj},
+\quad q_i=\frac{x_i x_j^3(2x_i+x_j)}{3D_{ij}^2},\quad
+n_i=\frac{x_i^2x_j^3(x_i+2x_j)}{3D_{ij}^2},
+$$
+
+where $q_j,n_j$ exchange $i,j$. Distinct edges $e,f$ sharing a vertex $z$ with other vertices $v,w$ have entry
+
+$$
+\frac{\ell_e\ell_f}{D_{vw}}
+\left[(x_v+x_w+x_z)(F_Q)_{vw}
++[x_vx_w+(x_v+x_w)x_z](F_N)_{vw}\right].
+$$
+
+Disjoint edges have zero entry from these traces. A shared $A$ vertex gives the product $\overline{T_e}T_f$ and its conjugate, while a shared $B$ vertex interchanges the conjugation. For any edges $e=(i,j), f=(k,l)$, including $e=f$, the last two traces contribute
+
+$$
+-\gamma_{16}\left[
+ J_{ik}J_{jl}(256\eta_e\ell_f+16\ell_e\eta_f)
+ +J_{ki}J_{lj}(256\ell_e\eta_f+16\eta_e\ell_f)\right],
+\quad J=J_{16}.
+\tag{37.11}
+$$
+
+Indeed the two opposite block traces in $\operatorname{Tr}(N_1JLJ^*)$ sum to $2\sum_{e,f}\eta_e\ell_f J_{ik}J_{jl}\operatorname{Re}(\overline{T_e}T_f)$. Symmetrizing gives the two terms with factor $256$ and exchanging $\ell,\eta$ gives those with factor $16$. Thus (37.9)–(37.11) specify the entire matrix of $g$ as a Hermitian form on $\mathbb C^4$.
+
+Let $M$ be this matrix minus $\alpha S(a_i,b_j)$ at the diagonal edge $(i,j)$. The warm mixing weights are $1-\theta$ on the two diagonal cells of $(J_2)_{A,B}$ and $\theta=(ud+cv)^2$ on its off-diagonal cells. A warm cell of roots $x,y$ has energy $(2x-y)^2(2x+y)/4$. With $\omega=\operatorname{Tr}A$ in scaled units, subtract
+
+$$
+\alpha\left[\omega\log\frac{9\omega}{m}+(m-\omega)\log\frac{9(m-\omega)}{8m}\right]
+$$
+
+from the weighted warm energy to obtain $W$.
+
+### 37.4. Occupation tails and closed charts
+
+In trace-one units let an isometry copy the warm occupation into a two-level register. Its joint output has the entropy of $\rho_s$ and its marginals have the entropies of $P$ and the binary occupation. Araki–Lieb gives $H(s)\le h_{\mathrm{bin}}(w_0)$. Adding the binary Gibbs relative entropy cancels the binary entropy, so $W-\alpha H(s)\ge f_0(w_0)$ with
+
+$$
+f_0(w_0)=e(w_0)-\alpha\log(9/8)-c_0w_0,\qquad c_0=765/1456.
+$$
+
+The pure terms of $e$ are affine, and the mixed terms are negative multiples of concave weighted geometric means. Thus $e$ is convex with minimum zero at $1/9$. On $w_0\le1/32$, $f_0(w_0)\ge f_0(1/32)>0$. On $w_0\ge3/7$, the secant from $1/9$ to $3/7$ has slope greater than $c_0$, and $f_0(w_0)\ge f_0(3/7)>0$. The replay verifies both signs and the secant inequality. Independently, $\log2>56/81$ from its first two atanh terms gives $\alpha<51/200$, and $c_0<53/100$, $\log(9/8)<1/8$. Cubing rational endpoints gives $31/100<(1/32)^{1/3}<63/200$, $(31/32)^{1/3}>49/50$, $(3/7)^{1/3}>3/4$ and $41/50<(4/7)^{1/3}<83/100$. These imply $e(1/32)>49/1000$ and $e(3/7)>130181/500000>26/100$, giving $f_0(1/32)>9/16000$, $f_0(3/7)>11/11200$ and $e(3/7)>c_0(3/7-1/9)$.
+
+Return to scaled mass $m$ for the middle range. Since $0\le k\le1$, the inequalities $1+4096(31/1000)<m/32$ and $4096(43/100)>3m/7$ put $p$ in $[31/1000,43/100]$. The second diagonal entry exceeds the first in both blocks. Positivity requires $o^2\le\min\{4096kp,4096(1-k)(1-p)\}$. For $z,h\in[0,1]$ the two closed charts are
+
+$$
+\begin{array}{c|c|c|c}
+ & k & a & \text{inactive determinant minus active determinant}\\ \hline
+ 1 &(1-p)z &4096kp &4096(1-p)(1-z)\\
+ 2 &1-p+pz &4096(1-k)(1-p) &4096pz
+\end{array}
+\qquad o^2=a(1-h^3).
+\tag{37.12}
+$$
+
+The active determinant is $ah^3$ and belongs to $A$ in chart 1 and $B$ in chart 2. The difference of the pre-coherence determinants is $4096(k+p-1)$, giving the two branches and the inactive determinant in the table. For $a>0$ recover $h=(1-o^2/a)^{1/3}$. At $a=0$ positivity forces $o=0$ and any $h$ works. These charts are surjective on the required scaled blocks in the phase gauge, including their common boundary and all determinant-zero faces.
+
+### 37.5. Integer interval verification
+
+The finite certificate proves, on each box, that $M+W D_0\ge I/64$, where $D_0$ is a convex combination of row masks or of column masks. A row mask is diagonal with ones on the two coordinates in that row and zeros elsewhere, and the corresponding column mask uses a column. In edge order the eight masks tested, before division by four, are
+
+$$
+(3,3,1,1),\ (0,4,0,4),\ (4,4,0,0),\ (0,0,4,4),\
+(4,0,4,0),\ (2,2,2,2),\ (3,1,3,1),\ (1,3,1,3).
+$$
+
+For every complex contraction $T$, both $TT^*\le I$ and $T^*T\le I$ give squared row and column norms at most one. Thus $\operatorname{vec}(T)^*D_0\operatorname{vec}(T)\le1$. At rank one, $\|T\|_F^2=\|T\|_{\mathrm{op}}^2=\sigma^2\le1$, so the identity mask would also be valid there. The eight masks apply at every rank. Since $W\ge0$, the verified matrix bound yields
+
+$$
+W+g-\alpha\sum_{i,j}|T_{ij}|^2S(a_i,b_j)\ge\|T\|_F^2/64
+\tag{37.13}
+$$
+
+in scaled units.
+
+The companion C++17 replay evaluates (37.8)–(37.12) on closed intervals with denominator $2^{37}$. Integer addition, multiplication and division enclose with outward floor or ceiling, using the numerator signs for division by a positive interval. Squaring treats a zero crossing explicitly. Widened products use signed 128-bit integers, with checked narrowing. Integer bisection compares $k^n$ to the input endpoint times $2^{37(n-1)}$ for $n=2,3$, and adds one unit at the upper root when the threshold is inexact. The upper trials are $16384\cdot 2^{37}$ for square roots and $32\cdot 2^{37}$ for cube roots, with cube inputs at most $4097$. The largest trial cube is $2^{126}$.
+
+To enclose $\log x$, powers of two reduce each positive endpoint to an interval in $[1,2]$. With $y=(x-1)/(x+1)$, evaluate the first $13$ terms of $2\sum_{j\ge0}y^{2j+1}/(2j+1)$ and add the interval from zero to an upper bound on $2y^{27}/[27(1-y^2)]$. Monotonicity gives enclosures on input intervals. For diagonal entries $u_0,v_0$ with $v_0>u_0$, set $\delta=\sqrt{(v_0-u_0)^2+4o^2}$. The upper eigenvalue is $(u_0+v_0+\delta)/2$, the lower eigenvalue is the determinant divided by the upper one, and the nonnegative rotation tangent is $2o/(\delta+v_0-u_0)$. Its sine and cosine give (37.8).
+
+In the one-edge expressions let $m_e=\max(x_i,x_j)$, $x_i=m_e a_0$, $x_j=m_e b_0$. At positive $m_e$ one ratio is one and both lie in $[0,1]$, hence $d_0=a_0^2+a_0b_0+b_0^2\ge1$. Use
+
+$$
+\ell_e=m_e a_0b_0\sqrt{a_0b_0}/d_0,\quad
+q_i=\frac{m_e a_0 b_0^3(2a_0+b_0)}{3d_0^2},\quad
+n_i=\frac{m_e^2a_0^2 b_0^3(a_0+2b_0)}{3d_0^2}
+$$
+
+and the exchanged expressions. If the interval for $m_e$ touches zero, use $[0,1]$ for both ratios and intersect the interval for $d_0$ with $[1,\infty)$. The factors of $m_e$ extend the quantities at zero. Shared-vertex denominators contain the strictly positive upper root of a block.
+
+For each edge, monotonicity of $S$, with derivative $\log(1+b/a)$ in the first argument and the exchanged derivative in the second, lets the right eigenvalue endpoints supply an upper bound $U_e$ for $S$. The surrogate matrix using $U_e$ in place of $S$ is below $M$ in the positive semidefinite order. The maximum of the binary relative entropy on the weight interval is bounded using its two endpoints by convexity. The resulting lower bound $W_{\mathrm{low}}$ can be clipped at zero. For each mask the intervals enclose the surrogate matrix plus $W_{\mathrm{low}}D_0-I/64$. Strictly positive lower endpoints of all four pivots in the interval Schur complements, in order $(3,2,0,1)$, certify positive definiteness for every point of the box. Since $D_0$ is positive semidefinite, this implies the claimed bound for $M+W D_0$.
+
+The initial $p$ interval rounds $31/1000$ down and $43/100$ up on the dyadic grid, and the other two coordinates start at $[0,1]$. A box is accepted only when one mask passes all pivots. Otherwise split the axis of largest width weighted by $(4,1,1)$ in $(p,z,h)$ order, breaking ties by first axis, at the integer midpoint rounded down. Both closed children are mandatory. The replay rejects unresolved depth $54$. Thus a successful finite recursion proves coverage by induction from the leaves on each chart. The final leaf counts record that execution.
+
+Run the companion verifier with a C++17 compiler supporting signed 128-bit integers and with assertions enabled. The command used for the independent replay is equivalent to the following, with the SDK path supplied explicitly on the audit host. [Complete replay source][wu37-replay]
+
+```sh
+clang++ -std=c++17 -O3 -Wall -Wextra -fsanitize=undefined \
+  -fno-sanitize-recover=undefined replay.cpp -o replay-bin
+./replay-bin
+```
+
+```text
+occupation tail inequalities verified
+chart 1: 6176 positive boxes, maximum depth 22
+chart 2: 7736 positive boxes, maximum depth 23
+```
+
+Only the unresolved-box diagnostic uses floating point. The 13,912 accepted boxes establish (37.13) with the absolute matrix margin $1/64$ in scaled units.
+
+### 37.6. Singular states, equality and physical deficit
+
+Combining (37.6), (37.7) and (37.13) and dividing the scaled margin by $4097$ gives (37.3). The two occupation tails give strictness there because $W-\alpha H(s)>0$ and $g\ge0$. At $T=0$, equality is decided by $W$, whose only zero is $P=D$.
+
+For singular $P$ use $\rho_\epsilon=(1-\epsilon)\rho+\epsilon D$. Its pinched blocks are faithful and it fixes the cold marginal. The support of $P$ contains the support of $\rho$ because $2P\ge\rho$. The identity $H(1)=S_{\mathrm{vN}}(P)-S_{\mathrm{vN}}(\rho)$ is continuous through this boundary and the energy is continuous by its trace expression. For interior middle occupations use $\|C_\epsilon\|_F\le\sqrt{\|A_\epsilon\|_{\mathrm{op}}\|B_\epsilon\|_{\mathrm{op}}}\|T_\epsilon\|_F\le\|T_\epsilon\|_F/2$ in trace-one units. The lower bound $4\|C\|_F^2/(64\cdot4097)$ therefore passes to the limit. The closed tails cover the thresholds using continuity of the energy comparison $E(ho_s)\ge E(P)$ and their scalar bounds. If $C=0$, the comparison reduces to $W$. This proves (37.2) with its claimed equality case at all ranks.
+
+The entropy against $D$ splits into $H(1)$, the binary relative entropy against the warm Gibbs weights, and $\sum_{i:w_i>0} w_i D_{\mathrm{rel}}(A_i/w_i\Vert d_{16})$, with $(A_0,A_1)=(A,B)$ and $w_i=\operatorname{Tr}A_i$. The sign inside the second cold block cancels in $E_{16}(P)$. Hence the full deficit equals the surplus in (37.2) plus
+
+$$
+\sum_{i:w_i>0} w_i\left[E_{16}(A_i/w_i;e)-\alpha D_{\mathrm{rel}}(A_i/w_i\Vert d_{16})\right].
+$$
+
+Each bracket is nonnegative by Wu's qubit theorem at exponent $3$, extended to singular qubit states by continuity. At $D$ every term vanishes. For nonzero $X$ the condition $\rho=D$ is equivalent to $GXG=cD^{1/3}$ for $c>0$, which gives $X=cI$. At $X=0$ both sides of the physical inequality vanish by homogeneity. $\square$
+
+### 37.7. Scope and provenance
+
+This theorem fixes both odds and the full cold marginal. The unrestricted unequal-odds two-mode inequality and Wu's Conjecture 3.14 remain open. Section 36 instead gives a spectral region for varying odds, including states off this slice. Its jumps are carried into the present convention by conjugation with $\operatorname{diag}(1,1,1,-1)$. That conjugation fixes $D$ and transports the marginal condition on warm blocks from $A+B=d_{16}$ to $A+ZBZ=d_{16}$. At Gibbs the cold cell $|11\rangle\to|10\rangle$ alone contributes $70\gamma_{16}$ to the mixed reward dropped in (36.4), so that transfer lower bound is strictly negative there. The same strict difference persists for sufficiently small faithful warm coherences between $|01\rangle$ and $|11\rangle$ added to $D$. These states preserve the cold Gibbs marginal and (37.2) is strict on them. [Theory #182][wu37-pr36] · [Wu v1, Remark 3.15][wu37-wu]
+
+Wu v1 supplies the single-mode inequality, coefficient and physical signed-spin normalization. The fixed-marginal extension is adapted from the original proof of 2 December 2026 and is derived here from the warm-pinch comparison, the endpoint determinant envelope and the signed energy matrix. The independent audit re-derived those steps, proved the two rational tail bounds, checked the interval coverage argument, and ran the replay with assertions and undefined-behavior checks enabled. Its corrections for general rank-one contractions are incorporated in §§37.1 and 37.5.
+
+- Author proof SHA-256 b334c0d6d1b1a075c1c6dee6ad3a162afe9846780fe46ed12a9a0dfff4c1df9c.
+- Author result SHA-256 912680f0fbf74df8a04df6d87db69044ed63abe66f24df18fcbfee0508e62a0e.
+- Independent audit SHA-256 7d49156ee952a3461493f69ad494169d3f18b7454622424ac6fbf04f0d382f08.
+- Independent audit result SHA-256 f8efde4593a15f2c96146a171e9ee20b9a8c5a3312dd2c122701d3b738a9d725.
+- Replay SHA-256 a2e40d844a0d3d707e0b45561c573e0566bbaf6109328aba1cfabccea8c4a5e7. [Replay][wu37-replay]
+
+[wu37-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu37-pr36]: https://github.com/the-omega-institute/trureturing-source-theories/pull/182
+[wu37-replay]: ../../wu-cold-gibbs-marginal-20261202/replay.cpp
+
+
+
+PINNED WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+## 38. Uniform cold-marginal neighborhood for Wu’s cubic CAR inequality
+
+We extend the fixed cold Gibbs marginal theorem of [Theory #187][wu38-pr37] using its all-contraction certificate. We use the warm-first signed convention of §37, occupation order $00,01,10,11$, $e=|0\rangle\langle1|$, and $Z=\operatorname{diag}(1,-1)$. For cube-root odds $1<r<R$ put
+
+$$
+d_t=\frac{\operatorname{diag}(1,t^3)}{1+t^3},\qquad D=d_r\otimes d_R,\qquad G=D^{1/6},\qquad J_r=e\otimes I,\qquad J_R=Z\otimes e.
+$$
+
+Write $\rho$ for a complex density on $\mathbb C^4$ with warm blocks $A,C;C^\ast,B$. Its warm pinch is $P=\operatorname{diag}(A,B)$, its cold marginal is $\tau=A+B$, and its empty warm probability is $w=\operatorname{Tr}A$. Use $\phi(S)=\operatorname{Tr}S\log S$, $k_r(w)=D_{\mathrm{KL}}((w,1-w)\Vert\operatorname{diag}d_r)$, and the continuous zero convention. All logarithms are natural and $\|\cdot\|_F$ is the unnormalized Frobenius norm.
+
+**Theorem 38.1 (Uniform cold-marginal neighborhood).** Set $\varepsilon=2^{-720}$. For every complex density $\rho$ such that
+
+$$
+|r-2|\le\varepsilon,\qquad |R-16|\le\varepsilon,\qquad \|\tau-d_{16}\|_{\mathrm{op}}\le\varepsilon, \tag{38.3}
+$$
+
+one has
+
+$$
+F_{r,R}(\rho):=E_r(\rho)+E_R(\rho)-E_R(P)-\alpha(R)[\phi(\rho)-\phi(P)+k_r(w)]
+\ \ge\ 2^{-37}\|\rho-d_r\otimes\tau\|_F^2. \tag{38.4}
+$$
+
+Here $E_t$ is the directed mode energy (38.2) below, with $\gamma_t=9/[4(1+t^3)]$ and $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. The zero set of $F_{r,R}$ is exactly the moving product $\rho=d_r\otimes\tau$. The full deficit $\Delta_{r,R}(\rho)=E_r(\rho)+E_R(\rho)-\alpha(R)D_{\mathrm{rel}}(\rho\Vert D)$ is nonnegative and vanishes exactly at $D$. In observable coordinates $Y=GXG$, $\rho=Y^3/\operatorname{Tr}Y^3$ for nonzero $X\ge0$, the physical Wu v1 deficit at exponent $3$ and cap $3\log R$ is $(\operatorname{Tr}Y^3)\Delta_{r,R}(\rho)$. Its equality set is $X=cI$, $c\ge0$, including zero by direct evaluation. Condition (38.3) also follows if $|r-2|$, $|R-16|$ and $\|\tau-d_R\|_{\mathrm{op}}$ are each at most $\varepsilon/4$. The comparison holds at all Gibbs distances, all warm occupations, every positivity-allowed complex coherence, and every rank within the marginal domain.
+
+**Proof.** The directed energy gives the physical normalization. We first bound the comparison on the benchmark slice, then use fixed-marginal curvature near the moving product and a uniform transfer estimate at greater distances.
+
+### 38.1. Physical normalization
+
+For $S\ge0$ with root eigenvalues $x_i$ and orthonormal root eigenvectors $v_i$,
+
+$$
+E_t(S)=\gamma_t\sum_{i,j}(t x_i-x_j)^2(t x_i+x_j)|\langle v_i,J_t v_j\rangle|^2. \tag{38.2}
+$$
+
+Set $K_J(X)=\{J^\ast J,X\}/2-J^\ast XJ$. Wu's positive generator on this mode is $L_t=2(K_{J_t}+t^3K_{J_t^\ast})/(1+t^3)$. The sandwich satisfies $GJ_tG^{-1}=t^{-1/2}J_t$. The two jump projections commute with $G$ and sum to $I$. Expanding $(9/8)\operatorname{Tr}(Y^2GL_t(X)G)$ gives the pure terms $\gamma_t\operatorname{Tr}[Y^3(t^3J_tJ_t^\ast+J_t^\ast J_t)]$ and mixed coefficients $-\gamma_t t^2,-\gamma_t t$. After division by $\operatorname{Tr}Y^3$, the energy is
+
+$$
+E_t(S)=\gamma_t\big[\operatorname{Tr}S(t^3J_tJ_t^\ast+J_t^\ast J_t)-t^2\operatorname{Tr}(S^{2/3}J_tS^{1/3}J_t^\ast)-t\operatorname{Tr}(S^{1/3}J_tS^{2/3}J_t^\ast)\big]. \tag{38.5}
+$$
+
+The polynomial identity $t^3x^3+y^3-t^2x^2y-txy^2=(tx-y)^2(tx+y)$ gives (38.2). The physical entropy is $\operatorname{Tr}Y^3$ times $D_{\mathrm{rel}}(\rho\Vert D)$, and substituting exponent $3$ and cap $3\log t$ into (3.55) gives $\alpha(t)$. In (38.5) the cold jump retains the relative minus sign for complex warm coherences. The inverse sandwich $X=G^{-1}\rho^{1/3}G^{-1}$ realizes every density at unit cubic mass and preserves its rank. [Wu v1, Theorem 3.1 and Remark 3.15][wu38-wu]
+
+### 38.2. A quadratic bound on the benchmark slice
+
+Let $\tau_0=d_{16}$, $D_0=d_2\otimes\tau_0$, and $m=1/(64\cdot4097)$. For $\tau=\tau_0$, faithful $A,B$ and $1/32\le w\le3/7$, write $C=A^{1/2}TB^{1/2}$ with $\|T\|_{\mathrm{op}}\le1$, let $u=\operatorname{vec}(T)$ in the block eigenbases, and put $W=E_2(P)-\alpha(16)k_2(w)$. The signed quadratic energy increase along $P+s(\rho-P)$ minus the entropy envelope has Hermitian matrix $M$. Equations (37.3), (37.6), (37.7) and the mask certificate in §37.5 give
+
+$$
+F_{2,16}(\rho)\ge W+u^\ast M u,\qquad M+W D_{\mathrm{mask}}\succeq m I. \tag{38.6}
+$$
+
+The mask is a convex combination of row masks or column masks, with quadratic form at $u$ at most $\|T\|_{\mathrm{op}}^2$. The absolute interval matrix margin is $1/64$ at mass $4097$. On the two closed occupation tails §37 gives $F_{2,16}>9/16000$ for $w\le1/32$ and $F_{2,16}>11/11200$ for $w\ge3/7$, including singular states.
+
+For general $r<R$ and block-diagonal $P$, the warm mixed traces in (38.5) are $\operatorname{Tr}(A^pB^{1-p})$ for $p=1/3,2/3$. For $0<w<1$, apply scalar weighted Young to the eigenvalues of $A/w$ and $B/(1-w)$, weighted by squared eigenvector overlaps. The traces are at most $w^p(1-w)^{1-p}$, so $E_r(P)$ is at least the binary diagonal qubit energy. The endpoints follow by continuity. Wu's Theorem 3.1 gives
+
+$$
+W_{r,R}(P):=E_r(P)-\alpha(R)k_r(w)\ge(\alpha(r)-\alpha(R))k_r(w)\ge0. \tag{38.7}
+$$
+
+Indeed $1/\alpha(t)=(2\beta/9)[\coth(\beta/6)+\coth(\beta/3)]$ at $\beta=3\log t$, strictly increasing by the monotonicity of $x\coth x$ on $x>0$.
+
+For benchmark middle occupations put $V=A/w-B/(1-w)$. If $x,y$ are normalized block eigenvalues and $a=x^{1/3}$, $b=y^{1/3}$, the $p=2/3$ Young gap is
+
+$$
+2x/3+y/3-x^{2/3}y^{1/3}=(a-b)^2(2a+b)/3\ge (x-y)^2/27.
+$$
+
+For a nonzero pair use $2a+b\ge\max(a,b)$ and $a^2+ab+b^2\le3\max(a,b)^2$ with $\max(a,b)\le1$. At zero the gap vanishes. Summing the squared differences with the overlaps gives $\|V\|_F^2$. Its gap coefficient before division by $27$ is $\gamma_2\,2^2 w^{2/3}(1-w)^{1/3}\ge1/32$. Also $\alpha(2)-\alpha(16)=213/(1456\log 2)>1/8$ and $k_2(w)\ge2(w-1/9)^2$ by the binary entropy curvature. Thus
+
+$$
+W\ge \|V\|_F^2/864+(w-1/9)^2/4\ge \|P-D_0\|_F^2/3456. \tag{38.8}
+$$
+
+Use $A-w\tau_0=w(1-w)V$, $B=\tau_0-A$ and $\|\tau_0\|_F\le1$ for the last inequality. The pure terms of $E_2(P)$ are bounded by $9/4$ and its mixed terms subtract nonnegative traces, so $W\le3$.
+
+With $b=\|T\|_{\mathrm{op}}^2$, (38.6) gives $F_{2,16}\ge(1-b)W+m\|T\|_F^2$. Since $\|T\|_F^2\ge b$, this is at least $\min(W,m)\ge mW/3$. Independently it is at least $m\|T\|_F^2\ge4m\|C\|_F^2$, using $\|A\|_{\mathrm{op}}\|B\|_{\mathrm{op}}\le w(1-w)\le1/4$. Average the two bounds. Since $m>2^{-19}$, $6\cdot3456<2^{15}$ and $\|\rho-D_0\|_F^2=\|P-D_0\|_F^2+2\|C\|_F^2$, we obtain
+
+$$
+F_{2,16}(\rho)\ge2^{-34}\|\rho-D_0\|_F^2\qquad (\tau=\tau_0). \tag{38.9}
+$$
+
+For a singular pinch at an interior middle occupation take the limit from $(1-v)\rho+vD_0$ as $v\downarrow0$. These states preserve the cold marginal and eventually stay in the middle interval. Formula (38.5) and $\phi$ are continuous at zero eigenvalues. The two closed tails cover the remaining occupations since the squared Frobenius distance between densities is at most $2$.
+
+### 38.3. Physical curvature on fixed-marginal directions
+
+Let $\eta=2^{-93}$. On the real density and odds neighborhood given by $\max(\|\rho-D_0\|_{\mathrm{op}},|r-2|,|R-16|)\le\eta$, every Hermitian $K$ with $\operatorname{Tr}_{\mathrm{warm}}K=0$ satisfies
+
+$$
+D_\rho^2 F_{r,R}(\rho)[K,K]\ge 2^{-18}\|K\|_F^2. \tag{38.11}
+$$
+
+At $(D_0,2,16)$ the bound is $2^{-17}\|K\|_F^2$. At a moving product $\rho_\ast=d_r\otimes\tau$ in this neighborhood the homogeneous physical comparison, on unit-cubic-mass observable tangents whose normalized density derivative fixes the cold marginal, has Hessian at least $2^{-52}\|V\|_F^2$.
+
+At $D_0$, conjugation by $Z\otimes I$ fixes the diagonal warm tangent $K_d$ and negates its off-diagonal part $K_o$. This conjugation changes the sign of $J_r$ and fixes $J_R$, so the mixed Hessian is zero. On the diagonal line (38.8) gives quadratic coefficient at least $\|K_d\|_F^2/3456$. On the off-diagonal line $P=D_0$ and $W=0$, so (38.6) gives at least $4m\|C_K\|_F^2=2m\|K_o\|_F^2$ with $C_K$ the upper-right warm block of $K$. The lines are faithful near the origin and the first derivatives vanish at this fiber minimum. Doubling the coefficients gives
+$
+D_\rho^2 F_{2,16}(D_0)[K,K]\ge2^{-17}\|K\|_F^2. \tag{38.10}
+$
+
+Complexify $\operatorname{Tr}\rho=1$ and $r,R$ with directional norm $\max(\|V\|_{\mathrm{op}},|h|,|k|)$. On $\|\rho-D_0\|_{\mathrm{op}}\le2^{-18}$ and $|r-2|,|R-16|\le1/4$, the Hermitian real parts of $\rho$, $P$ and $\operatorname{diag}(w,1-w)$ are at least $\lambda I$ with $\lambda=2^{-17}$. Use $\lambda_{\min}(D_0)=1/(9\cdot4097)>2^{-16}$, contractivity of pinching also on complex matrices, and $|w-1/9|\le2\|\rho-D_0\|_{\mathrm{op}}$. Their norms are at most $2$ and the accretive resolvent is bounded by $(\lambda+u)^{-1}$ for $u\ge0$. The principal matrix functions for $p=1/3,2/3$ are
+
+$$
+S^p=\frac{\sin(\pi p)}{\pi}\int_0^\infty u^{p-1}S(S+uI)^{-1}\,du,\qquad
+\log S=\int_0^\infty\left[\frac I{1+u}-(S+uI)^{-1}\right]du .
+$$
+
+The integrals converge locally uniformly and give the principal matrix functions by the scalar identities and holomorphic functional calculus. In the power integral the matrix factor is bounded by $2$ on $(0,1)$ using $I-u(S+uI)^{-1}$ and by $2/u$ on $(1,\infty)$. Thus $\|S^p\|\le3$ since $\sin(\pi p)/\pi<1/3$. For the logarithm the integral over $(0,1)$ is bounded by $1+\log(1+1/\lambda)$, and that over $(1,\infty)$ by $3$ using $(S-I)(S+uI)^{-1}/(1+u)$. Hence $\|\log S\|<32$ and $|\phi(S)|\le256$ in dimension four and $\le128$ in dimension two.
+
+In either odds disk $|t-t_0|\le1/4$, $t_0=2,16$, we have $|t^3-t_0^3|<t_0^3/2$, $|t|^j<3t_0^3/2$ for $0\le j\le3$, and $|\gamma_t t^j|<8$. In the cold disk, $|t|\ge15$, $|\log t|>2$ and $|t^2+t+1|>(9/10)|t|^2$, giving $|\alpha(t)|<1$. For the warm disk use
+
+$$
+k_r(w)=\phi(\operatorname{diag}(w,1-w))+\log(1+r^3)-3(1-w)\log r .
+$$
+
+The principal logs of $r$ and $1+r^3$ have modulus at most $4$ and $8$, respectively, by the positive real parts and the modulus bounds $[1,3]$ and $[1,20]$. Hence $|k_r(w)|\le160$. In (38.5) each energy is bounded by $8(2\cdot8+2\cdot36)=704$ by splitting the two pure and two mixed traces. Altogether $|F|\le2^{12}$ on the complex domain.
+
+For a base point within $2^{-20}$ of $(D_0,2,16)$ use three directional complex variables of radius $2^{-21}$ in directions of norm at most one. The polydisc is contained in that domain, so Cauchy's formula bounds the mixed third derivative by $2^{12}2^{63}=2^{75}$. Integration from the center gives a Hessian change at most $2^{75}\eta\|K\|_{\mathrm{op}}^2\le2^{-18}\|K\|_F^2$, proving (38.11).
+
+At the faithful moving product $\rho_\ast=d_r\otimes\tau$, $F$ is zero and stationary on the trace-one affine space. For warm off-diagonal tangents use the sign symmetry. For diagonal ones use $F=W_{r,R}$ and (38.7). Under (38.3), $\|\rho_\ast-D_0\|_F\le8\varepsilon$ by $|(1/(1+r^3))'|\le3$ for $r\ge1$ and $\|\tau-\tau_0\|_F\le\sqrt2\|\tau-\tau_0\|_{\mathrm{op}}$. If $\|\rho-D_0\|_F\le\eta$, the segment from $\rho_\ast$ to $\rho$ stays in (38.11). This also holds whenever both odds deviations and the operator-norm distances of $\rho$ and $\rho_\ast$ from $D_0$ are at most $\eta$. The segment direction fixes the cold marginal, so Taylor's formula with integral remainder gives
+
+$$
+F_{r,R}(\rho)\ge2^{-19}\|\rho-\rho_\ast\|_F^2. \tag{38.12}
+$$
+
+For the observable bound set $S=\rho_\ast^{1/3}$, $X_\ast=G^{-1}SG^{-1}$ and $U=GVG$ for a Hermitian observable tangent $V$ with $\operatorname{Tr}(S^2 U)=0$. The normalized density derivative is $K=S^2 U+SUS+US^2$. If it fixes the cold marginal, the Hessian of the homogeneous comparison $(\operatorname{Tr}(GXG)^3)F_{r,R}((GXG)^3/\operatorname{Tr}(GXG)^3)$ is $D_\rho^2 F[K,K]$ at $X_\ast$ by stationarity, $F(\rho_\ast)=0$, and $\operatorname{Tr}S^3=1$. Both $D$ and $\rho_\ast$ have least eigenvalue at least $2^{-17}$, using $\|D-D_0\|_{\mathrm{op}}\le3(|r-2|+|R-16|)$ for $D$. The cube differential multiplies entries in the eigenbasis of $S$ by $s_i^2+s_i s_j+s_j^2\ge3\lambda_{\min}(S)^2$, and the sandwich stretches Frobenius norms by at least $\lambda_{\min}(G)^2$. Thus $\|K\|_F\ge2^{-17}\|V\|_F$ and (38.11) gives the stated observable bound. $\square$
+
+### 38.4. Transfer through singular states
+
+For densities $S,U$ at $h=\|S-U\|_{\mathrm{op}}\le1$, operator monotonicity of the fractional power follows from the positive resolvent formula. Applying it to $S\preceq U+hI$ and $U\preceq S+hI$ and using $(x+h)^p-x^p\le h^p$ gives $\|S^p-U^p\|_{\mathrm{op}}\le h^p$ for $p=1/3,2/3$. The same bound holds after pinching. For real $t\ge1$, $\gamma_t t^j\le9/4<3$ for $0\le j\le3$. In (38.5) the pure traces change by at most $24h$, and telescoping the mixed products costs at most $48h^{1/3}$, since the other factors have norm at most one and dimension is four. Thus each energy changes by at most $72h^{1/3}$.
+
+On $[0,1]$, $x\log x$ changes by at most $h(2-\log h)\le4h^{1/3}$ at separations at most $h$. Integrate $|1+\log x|\le1-\log x$ starting at zero, and use $v e^{-2v/3}\le3/(2e)$ at $v=\log(1/h)$. Weyl's inequality now bounds each trace entropy change by $16h^{1/3}$. The two $x\log x$ terms in $k_r$ cost at most $8\min(2h,1)^{1/3}$ because the warm mass changes by at most $2h$. The field costs at most $6h$ since $\log r<1$ for $|r-2|\le1/8$. Consequently, for both odds within $1/8$ of the benchmark, with $h=0$ by continuity,
+
+$$
+|F_{r,R}(S)-F_{r,R}(U)|\le2^9h^{1/3}. \tag{38.13}
+$$
+
+For each fixed density, of any rank, $F$ is analytic in the two odds disks of radius $1/4$ with $|F|\le2^{12}$ by the same bounds as in §38.3. The matrix powers now have norm at most one and the entropy is finite by continuity. Cauchy's formula with radii $1/8$ bounds both odds derivatives by $2^{15}$. Integrating from the benchmark for $\delta=\max(|r-2|,|R-16|)\le1/8$ gives
+
+$$
+|F_{r,R}(S)-F_{2,16}(S)|\le2^{16}\delta. \tag{38.14}
+$$
+
+Set $s=2^{13}\|\tau-\tau_0\|_{\mathrm{op}}$. If $0<s\le1$, put
+
+$$
+\tau'=\tau_0-\frac{1-s}{s}(\tau-\tau_0),\qquad \sigma=(1-s)\rho+s(d_2\otimes\tau').
+$$
+
+The corrector $\tau'$ is a density since its distance from $\tau_0$ is at most $2^{-13}<1/4097=\lambda_{\min}(\tau_0)$. The mixture has cold marginal $\tau_0$. The two inputs lie between $0$ and $I$, so $\|\sigma-\rho\|_{\mathrm{op}}\le s$ and $\|\sigma-\rho\|_F\le2s$. For $s=0$ use $\sigma=\rho$. Under (38.3), (38.13) and (38.14) give
+
+$$
+|F_{r,R}(\rho)-F_{2,16}(\sigma)|\le 2^9(2^{13}\varepsilon)^{1/3}+2^{16}\varepsilon\le2^{15}\varepsilon^{1/3}=2^{-225}. \tag{38.15}
+$$
+
+Write $d=\|\rho-D_0\|_F$. If $d\ge\eta$, both $\|\sigma-\rho\|_F$ and $\|\rho_\ast-D_0\|_F$ are at most $\eta/4$. Thus $\|\sigma-D_0\|_F\ge3d/4\ge\eta/2$, and (38.9) gives at least $2^{-34}(\eta/2)^2=2^{-222}$. The cost in (38.15) is less than half the benchmark bound. Also $\|\rho-\rho_\ast\|_F\le5d/4$, so $\|\sigma-D_0\|_F\ge\|\rho-\rho_\ast\|_F/2$. This proves
+
+$$
+F_{r,R}(\rho)\ge 2^{-35}\|\sigma-D_0\|_F^2\ge2^{-37}\|\rho-\rho_\ast\|_F^2. \tag{38.16}
+$$
+
+Equations (38.12) and (38.16) cover every distance and prove (38.4). The warm energy, coherence entropy and $k_r$ vanish at $\rho_\ast$, giving its exact zero family. For the version centered at the actual marginal use $\|d_R-d_{16}\|_{\mathrm{op}}\le3|R-16|$.
+
+The same argument also applies with $\delta\le1/8$, $s\le1$ outside the uniform box. By $\|\sigma-D_0\|_F\ge\max(d-2s,0)$, a sufficient condition for strict positivity is
+
+$$
+2^9 s^{1/3}+2^{16}\delta<2^{-34}\max(d-2s,0)^2. \tag{38.17}
+$$
+
+### 38.5. Gibbs equality and the exact kernel
+
+For every rank, $2P\ge\rho$ gives the support inclusion needed for $D_{\mathrm{rel}}(\rho\Vert P)=\phi(\rho)-\phi(P)$. Put $(A_0,A_1)=(A,B)$ and $w_i=\operatorname{Tr}A_i$. Expanding the Gibbs product field and tracing $\log P$ against the diagonal blocks yields
+
+$$
+\Delta_{r,R}(\rho)=F_{r,R}(\rho)+\sum_{i:w_i>0}w_i\big[E_R(A_i/w_i;e)-\alpha(R)D_{\mathrm{rel}}(A_i/w_i\Vert d_R)\big]. \tag{38.18}
+$$
+
+The cold jump is $e$ in one warm block and $-e$ in the other, with the sign cancelling in each block energy. Wu v1 Theorem 3.1 makes every conditional bracket nonnegative, including singular qubits by continuity. Strict cubic equality is supplied by Theory Lemma 35.3, equations (35.7)–(35.9), via the completed square and the strictly increasing scalar secant slope. Its equality condition is that the conditional density is $d_R$. When (38.4) vanishes both conditional states equal $\tau$ and both weights are positive. Hence $\Delta$ vanishes exactly at $D$. The inverse sandwich yields the claimed scalar ray. $\square$
+
+**Proposition 38.2 (Exact Hessian kernel).** For every odds pair of (38.3), the Hessian of $\Delta_{r,R}$ at $D$ on the trace-one Hermitian tangent space is positive semidefinite, with real two-dimensional kernel
+
+$$
+\ker D_\rho^2\Delta_{r,R}(D)=\{d_r\otimes H:H=H^\ast,\ H_{00}=H_{11}=0\}. \tag{38.19}
+$$
+
+On the product line $d_r\otimes(d_R+vH)$ the deficit reduces to the cold qubit deficit. Put $t=R$, $x=(1+t^3)^{-1/3}$ and $Y_0=\operatorname{diag}(x,tx)$. For $H$ off diagonal, the cube differential gives the first root variation $L_{01}=H_{01}/[x^2(1+t+t^2)]$ and $L_{10}=\overline{L_{01}}$. If $M_t=tYe-eY$, the directed energy is $\gamma_t[t\operatorname{Tr}(YM_tM_t^\ast)+\operatorname{Tr}(YM_t^\ast M_t)]$. At Gibbs $M_t=0$, with first variation $\operatorname{diag}(-\overline{L_{01}},t\overline{L_{01}})$. The coefficient of $v^2$ is $(9/4)(1+t)x|L_{01}|^2$. The entropy coefficient is
+
+$$
+\frac{\log((tx)^3)-\log(x^3)}{(tx)^3-x^3}|H_{01}|^2
+=\frac{3x(1+t+t^2)\log t}{t-1}|L_{01}|^2 .
+$$
+
+Differentiating $\operatorname{Tr}\rho\log\rho$ gives the divided difference of the logarithm from the resolvent integral $\int_0^\infty[(x^3+u)((tx)^3+u)]^{-1}\,du$. The two matrix entries give equal contributions and cancel the factor $1/2$ for the quadratic coefficient. Multiplication by $\alpha(t)$ gives the energy coefficient exactly. Cubic rigidity gives positive deficit for nonzero sufficiently small $v$ on each nonzero off-diagonal line.
+
+For $H=\operatorname{diag}(h,-h)$ both energy and entropy have quadratic coefficient $h^2/[2a(1-a)]$ at $a=1/(1+t^3)$. For energy use the derivative of $t w^{1/3}-(1-w)^{1/3}$ at $w=a$, which is $(1+t^3)/(3t^2x^2)$, and square it in the directed cell. For entropy use binary KL curvature. The deficit coefficient is positive for $h\ne0$ since $\alpha(t)<1$. The diagonal sign flip removes the qubit mixed quadratic term.
+
+For any Hermitian trace-zero $K$, the difference from the moving product on the Gibbs line is $v(K-d_r\otimes\operatorname{Tr}_{\mathrm{warm}}K)$. The line stays in the marginal domain for small $v$ even at the odds boundary because $|(1/(1+t^3))'|<1$ for $15\le t\le17$. Hence (38.4) bounds the $F$ quadratic coefficient below by $2^{-37}\|K-d_r\otimes\operatorname{Tr}_{\mathrm{warm}}K\|_F^2$. The smooth nonnegative sum in (38.18) is zero at $D$, so it also has positive semidefinite Hessian. This restricts any null direction to the product form, and the qubit coefficients give exactly (38.19). $\square$
+
+### 38.6. Singular examples and prior overlap
+
+Let $a=1/4097$, $b=1-a$, and start from the rank-three density $\operatorname{diag}(0,b/9,a,8b/9)$. For $0<q\le\varepsilon/4$ use the cold unitary
+
+$$
+U_q=\frac1{1+q^2}\begin{pmatrix}1-q^2&2iq\\2iq&1-q^2\end{pmatrix}.
+$$
+
+Conjugating by $V\otimes U_q$ at $(r,R)=(2,16)$, with $V=(I+i(e+e^\ast))/\sqrt2$, gives nonzero warm coherence because the starting warm blocks differ, and genuinely cold-coherent marginal $U_qd_{16}U_q^\ast$ at operator distance $(b-a)2q/(1+q^2)\le\varepsilon/2$ from $d_{16}$. The warm mass is $w=1/2$, within the already certified variable-marginal tail $w\ge3/7$ at this pair.
+
+For a middle-occupation witness, rotate only the plane $(01,11)$ by
+
+$$
+\begin{pmatrix}\sqrt{15}/4&i/4\\i/4&\sqrt{15}/4\end{pmatrix}
+$$
+
+and then apply $I\otimes U_q$. With $\psi_j=U_q|j\rangle$, this gives $A=(23b/144)|\psi_1\rangle\langle\psi_1|$, $B=a|\psi_0\rangle\langle\psi_0|+(121b/144)|\psi_1\rangle\langle\psi_1|$, and $C$ proportional to $|\psi_1\rangle\langle\psi_1|$ with coefficient of modulus $7\sqrt{15}b/144$. Thus $1/32<23b/144<3/7$, the warm pinch is singular, the joint density has rank three, and the cold marginal is the same coherent $U_qd_{16}U_q^\ast$. Taking $r=2+\varepsilon/2,\ R=16$ gives a witness with perturbed actual odds. The inverse Gibbs sandwich at these odds yields a positive rank-three observable.
+
+In both examples the ordered eigenvalue ratios relative to the largest are $(0,9/32768,1/8,1)$. The normalized middle cube gap is $4087/32768>1/12$ and the upper middle root is $1/2$. These spectra miss the repeated-middle theorem, the uniform width and explicit cone of Theorem 36.1, and the upper slab in Theorem 34.3. The raw transfer bound (36.2) is strictly negative at $(2,16)$ because its $\mu$ is at most $36\cdot3/(2\cdot16^7)$ while the gap cost exceeds $3/8$. The same crude estimate applies at the perturbed pair using $2\le r\le2+\varepsilon/2$ and $\delta$ in (36.2) at most $\log 8<3$. The states have a non-Gibbs cold marginal and lie outside the positive relative observable Gibbs ball. A small mixture with the faithful moving product yields faithful examples with the same marginal and the strict spectral exclusions.
+
+The separated-odds pinching proof at $(2,16)$ already gives the comparison for sufficiently near-Gibbs warm pinches with variable cold marginal, every permitted amplitude over sufficiently near-Gibbs warm, cold and parity pinches on the exact cold Gibbs slice, and both warm occupation tails with variable marginals. Its conditional cold-occupation bound also uses the exact cold Gibbs slice. Section 37 covers the entire exact cold Gibbs slice at the benchmark pair. The middle-occupation witness above has a singular warm pinch, a perturbed odds pair and a coherent cold marginal. The previously derived local Wick-degree and Bohr-sector Hessian already identifies the two cold first-chaos flat directions at strictly unequal caps and positive transverse curvature. See §§24, 32.8, 34.6 and 36.3 and the local proof cited below. Under the normalized cube differential at Gibbs those cold directions have the density form (38.19). Conjugation by $\operatorname{diag}(1,1,1,-1)$ relates the two signed conventions of §§35–37, fixes $D$, and transports the constraint $A+B=\tau$ to $A+ZBZ=\tau$. The continuation here uses the quantitative physical comparison Hessian (38.11), the global benchmark margin (38.9), and rank-independent transfer to a full cold-marginal neighborhood around the moving product, with independently varying odds and arbitrary distance, occupation, complex amplitude and rank.
+
+Outside (38.3), the unrestricted two-mode inequality remains open where the local certificate (38.12), pointwise test (38.17), and independent prior regions give no conclusion. This includes general cold marginals at $(2,16)$ with four separated weighted roots outside the prior bounds. The full unequal-odds problem and Wu's Conjecture 3.14 remain open.
+
+### 38.7. Sources and independent verification
+
+Wu v1 supplies the single-mode inequality, coefficient and signed-spin normalization through (2.1), (2.4), (3.20)–(3.27) and (3.54)–(3.55). The $v1$ source archive SHA-256 is `c21f5c50a7f197d48a582e16707e83f89af9116d67a988d405962592fff4ffb0` and its `Arakiv2_copy.tex` SHA-256 is `c7b5362c6e6fa7ade9cb1364acbfca9a14ddcb8e0eaddafbe18c77647406d80c`. Cubic rigidity uses Lemma 35.3 and its pinned prior audit. The fixed-marginal benchmark uses the merge-pinned §37 all-contraction certificate. The independent auditor accepted the theorem, equality, exact kernel and constants, and reran the checked integer replay with both occupation tails passing and $6176+7736$ accepted boxes at depths $22,23$. The audit's attribution and overlap repairs are included above along with its middle-occupation witness. [Wu v1 source][wu38-source] · [Pinned §37][wu38-benchmark] · [Pinned interval replay][wu38-replay]
+
+- Continuation proof SHA-256 `160eeae99927ed41aff8565bbcc6c6f233e0bdcfef878275f1ad4c130011141f`.
+- Continuation result SHA-256 `54a92f4629307e26b880919cb37914dc49bcd4ac09f177dc5687546cf61f1c2c`.
+- Independent audit SHA-256 `1f61eab38cb64f7ad74e2f7a0d07da931c322704ff1bd2434f3b156943a8f720`.
+- Independent audit result SHA-256 `f8c448ae7d3ab8c7470cdd5e69bb859ad4b18801b33763432999c1aca4056a20`.
+- Separated-odds pinching proof, 1 December 2026, §§1, 3, 4, SHA-256 `9ffc96bbdffac89f55310846dc3c38455c8a9407958f3882466b2360a6c9fc73`.
+- Unequal-odds local Gibbs proof SHA-256 `aa399c3828c26cb3319bdcc9d058211d28a4f55f6e3c1782c1a9afe955ffdf39`, with full-temperature result SHA-256 `8cb78694ed4e95ccd7b36ec95e3f2e55e513de17235bbf6e8eb180d382994f27`.
+
+[wu38-wu]: https://arxiv.org/html/2610.33686v1#S3.E54
+[wu38-source]: https://arxiv.org/src/2610.33686v1
+[wu38-pr37]: https://github.com/the-omega-institute/trureturing-source-theories/pull/187
+[wu38-benchmark]: https://github.com/the-omega-institute/trureturing-source-theories/blob/ae742cda5fc3d4c39571766703dd4dc5c7c8255a/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#37-wu-cubic-inequality-on-the-cold-gibbs-marginal-slice
+[wu38-replay]: https://github.com/the-omega-institute/trureturing-source-theories/blob/ae742cda5fc3d4c39571766703dd4dc5c7c8255a/docs/develop/wu-cold-gibbs-marginal-20261202/replay.cpp
+
+
+
+PINNED WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+## 80. Signed Wick generator and the two occupation gauges
+
+This batch extends the fixed-phase cold circles of §§77–79 to every one-site phase, any chosen site, all finite signed-spin systems and every real exponent $s>1$. It also gives an exact block-product parity correction and the sharp local constant within a fixed singleton product class. The baseline is Theory revision `ab6067ec2666ebc7bdac3eaa59abc7b9e71044b6`. Existing statements and their ledger statuses are unchanged. All references to Wu below mean [arXiv:2610.33686v1](https://arxiv.org/html/2610.33686v1), especially (3.20)–(3.27), (3.54)–(3.55), and Conjecture 3.14.
+
+**Definition 80.1 (finite signed occupation data).** Let $n\ge1$, let $\varepsilon_{jk}=\varepsilon_{kj}\in\{-1,1\}$ for distinct sites, and let $0\le\beta_j=\log(\mu_j^4)\le\beta<\infty$. Tensor factors are in increasing site order. Set
+
+$$
+\begin{aligned}
+e&=|0\rangle\langle1|,& Z&=\operatorname{diag}(1,-1),\\
+a_j&=(1+e^{\beta_j})^{-1},&b_j&=1-a_j,\\
+d_j&=\operatorname{diag}(a_j,b_j),&D&=\bigotimes_{j=1}^n d_j,\\
+A_j&=e_j\prod_{k>j,\ \varepsilon_{jk}=-1}Z_k,
+&J_j&=e_j\prod_{k<j,\ \varepsilon_{jk}=-1}Z_k,\\
+K_C(X)&=\tfrac12(C^\ast CX+XC^\ast C)-C^\ast XC.
+\end{aligned} \tag{80.1}
+$$
+
+Call $A_j$ the backward-string jumps and $J_j$ the forward-string jumps. These names refer to the opposite directions from which the strings enter a jump, as specified by the inequalities in (80.1).
+
+**Theorem 80.2 (source recursion, Wick identification and diagonal gauge).** In the occupation realization obtained recursively from Wu (3.22), the positive generator $L=-\left.\frac{d}{dt}\Phi_t^{(n)}\right|_{t=0}$ is
+
+$$
+L_A=\sum_j\bigl(2a_jK_{A_j}+2b_jK_{A_j^\ast}\bigr). \tag{80.2}
+$$
+
+Up to a scalar sign on each normalized generator, Wu's $\gamma_j$ is
+$\sqrt{\mu_j^2+\mu_j^{-2}}\,e_j^\ast\prod_{k<j,\ \varepsilon_{jk}=-1}Z_k$.
+Let
+
+$$
+W|x_1,\ldots,x_n\rangle
+=(-1)^{\sum_{j<k,\ \varepsilon_{jk}=-1}x_jx_k}|x_1,\ldots,x_n\rangle.
+\tag{80.3}
+$$
+
+Then $W=W^\ast=W^{-1}$, $WD=DW$, $WA_jW=J_j$, and conjugation by $W$ transports (80.2) to the same formula with jumps $J_j$. It preserves the physical deficit in Wu (3.54) with its original Gibbs reference. The results below hold separately in either gauge, with that gauge's parity supports and actual normalized density.
+
+Proof. For one site the negative derivative of Wu (3.26) is $2a_1K_e+2b_1K_{e^\ast}$. For the induction step, move Wu's last factor, written first in the source, to increasing order. The source's controlled unitary from (3.24) becomes
+
+$$
+W_n=I\otimes|0\rangle\langle0|+u_n\otimes|1\rangle\langle1|.
+$$
+
+In (3.22), $u_n$ is the product of $1-2(\mu_k^2+\mu_k^{-2})^{-1}\gamma_k^\ast\gamma_k$ over earlier negative neighbors. Here the normalized $\gamma_k^\ast\gamma_k$ is $Q_k=|0\rangle\langle0|_k$, so each factor is $1-2Q_k=-Z_k$. Thus $u_n$ is the product of the corresponding $Z_k$ times the scalar sign $(-1)^{\#\{k<n:\varepsilon_{kn}=-1\}}$. This scalar accounts for the harmless site sign in the displayed normalized $\gamma_n$; it cancels in conjugations and dissipators.
+
+An earlier $A_j^{(n-1)}$ has its only off-diagonal factor at $j$ and otherwise has factors $Z$ or $I$. Consequently $u_nA_j^{(n-1)}u_n=\varepsilon_{jn}A_j^{(n-1)}$. Conjugating its extension by $W_n$ gives
+
+$$
+W_n(A_j^{(n-1)}\otimes I)W_n
+=A_j^{(n-1)}\otimes\bigl(|0\rangle\langle0|+\varepsilon_{jn}|1\rangle\langle1|\bigr).
+$$
+
+Conjugation of a dissipator conjugates its jump. The negative derivative of $S_tT_t$ in (3.27) is the sum of the conjugated previous generator and the independent last-site generator from (3.26). This adds $Z_n$ to each earlier negative-neighbor jump and leaves the last jump $e_n$, proving (80.2) by induction.
+
+One can independently verify the identification on Wu's ordered Wick basis. For $k\ne j$, both $A_j$ and $A_j^\ast$ commute with $\gamma_k$ and $\gamma_k^\ast$: for $k<j$ their supports are disjoint, while a negative pair with $k>j$ supplies two anticommutation signs, at $j$ and $k$, which cancel. The $j$-th dissipator has eigenvalues $0,1,1,2$ on $I,e_j,e_j^\ast,Q_j-a_jI$, respectively, by direct two-by-two multiplication. All other factors of an ordered Wick word factor out of this dissipator. Hence (80.2) multiplies the word by its degree, which is Wu's positive Wick generator.
+
+Finally, changing $x_j$ from one to zero in (80.3) gives
+
+$$
+We_jW=e_j\prod_{k\ne j,\ \varepsilon_{jk}=-1}Z_k,
+\qquad WA_jW=J_j.
+$$
+
+The diagonal $W$ commutes with $D$, every occupation projection, all powers of $D$, and the reference logarithm. Functional calculus and trace invariance therefore transport the entire weighted energy and entropy, not merely the jumps. Ordinary reduced density matrices need not be preserved by this change of gauge; they must be computed from the density in the gauge being used. $\square$
+
+
+
+PINNED WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+## 81. Exact all-phase physical one-site quadratic
+
+**Definition 81.1 (normalized physical deficit).** For the data of §80 and real $s>1$, put
+
+$$
+\begin{aligned}
+s'&=s/(s-1),&t_j&=e^{\beta_j/s},&c_j&=\frac{ss'}{2(1+t_j^s)},\\
+\alpha=A_s(\beta)&=\frac{ss'\sinh(\beta/(2s))\sinh(\beta/(2s'))}
+{\beta\sinh(\beta/2)},& A_s(0)&=\tfrac12.
+\end{aligned} \tag{81.1}
+$$
+
+For nonzero physical $X\ge0$ set $G=D^{1/(2s)}$, $T=\operatorname{Tr}(GXG)^s$, and $R=(GXG)^s/T$. Write $C_j$ for the chosen jump, either $A_j$ for every site or $J_j$ for every site, and $Q_j=I-C_j^\ast C_j$. The normalized deficit and energy are
+
+$$
+\begin{aligned}
+F(R)&=\sum_jE_j(R)-\alpha D_{\rm rel}(R\Vert D),\\
+E_j(R)&=c_j[1+(t_j^s-1)\operatorname{Tr}(RQ_j)]\\
+&\quad-c_jt_j^{s-1}\operatorname{Tr}(R^{1-1/s}C_jR^{1/s}C_j^\ast)
+-c_jt_j\operatorname{Tr}(R^{1/s}C_jR^{1-1/s}C_j^\ast),\\
+D_{\rm rel}(R\Vert D)&=\operatorname{Tr}R(\log R-\log D),
+\end{aligned} \tag{81.2}
+$$
+
+with $0\log0=0$. The original homogeneous deficit is $TF(R)$. Every trace-one $R\ge0$ arises from $X=G^{-1}R^{1/s}G^{-1}$ at $T=1$. The entropy in (81.2) retains all Gibbs and normalization terms.
+
+**Theorem 81.2 (complex Gram and spectator parity quadratic).** Fix any site $i$ and any complex density $R\ge0$ of any rank. For a unitary $V$ at site $i$ let $U=V_i$ and $R_V=URU^\ast$. Use Pauli matrices $\sigma_1,\sigma_2,\sigma_3=Z$, with $e=(\sigma_1+i\sigma_2)/2$, and define $m_k=\operatorname{Tr}(R\sigma_k^{(i)})$. If $V^\ast ZV=\nu\cdot\sigma$, then every $\nu\in S^2$ occurs and
+
+$$
+x_i(\nu)=\operatorname{Tr}(R_VQ_i)=\tfrac12(1+m\cdot\nu).
+\tag{81.3}
+$$
+
+Define a positive sesquilinear form, linear in its first argument, by
+
+$$
+H_j(B,C)=c_jt_j^{s-1}\operatorname{Tr}(R^{1-1/s}BR^{1/s}C^\ast)
++c_jt_j\operatorname{Tr}(R^{1/s}BR^{1-1/s}C^\ast).
+\tag{81.4}
+$$
+
+Write $C_i=e_iP_i$, where $P_i$ is its parity on other sites, and put
+
+$$
+\begin{aligned}
+G_i^{(k)}&=\sigma_k^{(i)}P_i,&
+(S_i)_{kl}&=\operatorname{Re}H_i(G_i^{(k)},G_i^{(l)}),\\
+(I_i)_{kl}&=\operatorname{Im}H_i(G_i^{(k)},G_i^{(l)}),&
+a_i^{\rm im}&=((I_i)_{23},(I_i)_{31},(I_i)_{12}).
+\end{aligned}
+$$
+
+For each $j\ne i$ whose parity string contains $Z_i$, let $C_j^{(k)}$ replace that $Z_i$ by $\sigma_k^{(i)}$ and let $(S_{j|i})_{kl}=\operatorname{Re}H_j(C_j^{(k)},C_j^{(l)})$. These real Gram matrices are positive semidefinite. The exact deficit is the real three-dimensional quadratic
+
+$$
+\begin{aligned}
+F(R_V)&=\kappa+h^\top\nu+\nu^\top B\nu,\\
+h&=\tfrac12\bigl[(c_i(t_i^s-1)-\alpha\beta_i)m-a_i^{\rm im}\bigr],\\
+B&=\tfrac14S_i-\sum_{j\ne i:\ Z_i\text{ in the parity of }C_j}S_{j|i}.
+\end{aligned} \tag{81.5}
+$$
+
+The constant is fixed uniquely by evaluating (81.2) at the unrotated direction $\nu=e_3$. These formulas require no division by any joint or marginal eigenvalue. At mass $T$ the corresponding physical input is $G^{-1}(TR_V)^{1/s}G^{-1}$ and the entire deficit is multiplied by $T$.
+
+Proof. Expanding the weighted energy in a spectral basis of $GXG$, the directed cell from root $v$ to root $u$ is
+
+$$
+c_j[(t_ju)^s+v^s-(t_ju)^{s-1}v-t_juv^{s-1}].
+$$
+
+This is the calculation of Lemma 3.2 in [the all-real repeated-middle volume](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#3-coefficient-order-and-directed-cell-formula). Its row and column sums use $C_jC_j^\ast=Q_j$ and $C_j^\ast C_j=I-Q_j$, giving (81.2); homogeneity gives the factor $T$. Both mixed traces in (81.4) at $B=C$ are squared Hilbert–Schmidt norms with positive coefficients. Thus $H_j$ is Hermitian positive and its real Gram matrix is real positive semidefinite, while its imaginary Gram matrix is skew-symmetric.
+
+Let $p,q,\nu$ be the real orthonormal Pauli frame under $V^\ast(\cdot)V$, oriented by $p\times q=\nu$. Pullback gives $U^\ast C_iU=(p\cdot G_i+iq\cdot G_i)/2$, so the linear-first convention yields
+
+$$
+\begin{aligned}
+H_i(U^\ast C_iU,U^\ast C_iU)
+&=\tfrac14\bigl(p^\top S_ip+q^\top S_iq+2p^\top I_iq\bigr)\\
+&=\tfrac14[\operatorname{tr}S_i-\nu^\top S_i\nu+2a_i^{\rm im}\cdot\nu].
+\end{aligned} \tag{81.6}
+$$
+
+Here $pp^\top+qq^\top=I-\nu\nu^\top$ and $p^\top I_iq=a_i^{\rm im}\cdot(p\times q)$. Frames with the same $\nu$ differ by a rotation of $p,q$ and hence by a scalar phase on the pulled-back lowering jump. The form at equal arguments is invariant under this phase. Thus the entire physical energy depends only on $\nu$, although the density orbit itself may have additional invariances.
+
+For a spectator jump containing $Z_i$, its pullback is $\sum_k\nu_kC_j^{(k)}$, and its nonlinear term is exactly $\nu^\top S_{j|i}\nu$. Every other spectator jump and every occupation term at $j\ne i$ is unchanged. The intrinsic entropy is unitary invariant. The $i$-th Gibbs contribution to $D_{\rm rel}$ is $\log(1+e^{\beta_i})-\beta_i(1-x_i)$; its varying part is $\beta_i m\cdot\nu/2$. Combining it with the linear energy and (81.6) proves (81.5). In the forward warm-first two-CAR gauge, a cold-site rotation leaves the warm jump unchanged; a warm-site rotation includes the cold spectator parity quadratic. Both cases are covered.
+
+The calculation is direct for faithful $R$. For a singular density use $(R+\epsilon I)/(1+2^n\epsilon)$ and pass to the limit: all positive powers in the mixed traces are continuous, as is $\operatorname{Tr}R\log R$. Equivalently the finite spectral cell identity itself holds at zero roots. This preserves every rank, repeated spectrum and phase. $\square$
+
+
+
+PINNED WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+## 85. Exact block-product parity penalty and a many-mode class
+
+**Theorem 85.1 (block-product identity and equality condition).** Keep the signed data, real exponent and chosen gauge of §§80–81. Partition the sites into tensor blocks $\Lambda$ and assume $R=\bigotimes_\Lambda R_\Lambda$ for arbitrary complex trace-one $R_\Lambda\ge0$, including singular factors. For the jump at $j\in\Lambda$, split $C_j$ into its internal jump $C_j^\Lambda$ and the Hermitian parity unitaries $W_{j,\Gamma}$ on other blocks. Put $\theta=1/s$ and
+
+$$
+f_\theta(A,W)=\operatorname{Tr}(A^\theta WA^{1-\theta}W),
+\qquad P_j=\prod_{\Gamma\ne\Lambda}f_\theta(R_\Gamma,W_{j,\Gamma}).
+\tag{85.1}
+$$
+
+For a density $A$ and Hermitian unitary $W$, $f_\theta=f_{1-\theta}$, $0\le f_\theta\le1$, and $f_\theta=1$ exactly when $[A,W]=0$. Let $B_j\ge0$ be the sum of the two nonlinear terms from (81.2) computed on $R_\Lambda$ with $C_j^\Lambda$, with their same positive coefficients $c_jt_j^{s-1}$ and $c_jt_j$. Then
+
+$$
+F(R)=\sum_\Lambda F_\Lambda(R_\Lambda;\alpha)+\sum_jB_j(1-P_j).
+\tag{85.2}
+$$
+
+Each block uses its induced signs, actual temperatures and the common global coefficient $\alpha$. Equality on dropping the last nonnegative sum holds exactly when every external $W_{j,\Gamma}$ commutes with $R_\Gamma$ for each $j$ with $B_j>0$; a zero $B_j$ imposes no such condition. The identity at arbitrary original mass is multiplied by $T$.
+
+Proof. In an eigenbasis of $A$, with eigenvalues $x_k\ge0$,
+
+$$
+f_\theta(A,W)=\sum_{k,l}x_k^\theta x_l^{1-\theta}|W_{kl}|^2.
+$$
+
+Hermiticity gives the symmetry under $\theta\leftrightarrow1-\theta$ and nonnegativity is immediate. The matrix $|W_{kl}|^2$ is bistochastic. Apply Young's scalar bound $x_k^\theta x_l^{1-\theta}\le\theta x_k+(1-\theta)x_l$ and sum to obtain $f_\theta\le1$. Scalar equality holds exactly when $x_k=x_l$ at every nonzero $W_{kl}$, including zero eigenvalues, which is precisely commutation.
+
+Functional calculus on tensor products and trace factorization multiply each directed nonlinear term at $j$ by the same $P_j$, by the symmetry just proved. Its linear occupation term is the internal one, because every other factor has trace one. Relative entropy to the product reference adds, including at rank loss. Substitution in (81.2) proves (85.2). Since every factor is in $[0,1]$, $P_j=1$ exactly when each factor equals one. This proves the equality condition. The normalized physical input is itself the corresponding tensor product, up to the scalar $T^{1/s}$, because $D$ is a product. $\square$
+
+**Corollary 85.2 (products of one-site and repeated-middle CAR blocks).** Suppose every block is either a singleton or a two-site negative-sign CAR pair whose $R_\Lambda^{1/s}$ has repeated middle roots, namely a positive scalar multiple of $U\operatorname{diag}(m,n,n,1)U^\ast$ with $0\le m\le n\le1$ and arbitrary complex $U\in U(4)$. Then Wu (3.54) holds for this product class, for any number of sites, all signs between distinct blocks, every finite unequal temperature and every real $s>1$.
+
+Proof. Wu v1 Theorem 3.1 gives the singleton inequality at its actual cap, with the source basis interchange described in the proof of Lemma 4.3 of [the all-real repeated-middle volume](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#4-exact-repeated-middle-decomposition). For each pair use that volume's **Theorem 4.4**, which permits arbitrary complex eigenvectors, all endpoint ties and singular cases. If the colder site comes first in a pair, swap its factors and apply the pair controlled-phase gauge to reach the inherited warm-first convention. These operations transport the Gibbs reference and preserve the repeated-root property; Theorem 4.4 permits every complex eigenframe. The gauge change inside a block is a unitary commuting with its Gibbs density and does not change its roots. Lemma 3.1 there proves that $A_s$ decreases with the cap, so replacing each block's own cap coefficient by the common $\alpha=A_s(\beta)$ preserves its inequality, since relative entropy is nonnegative. Equation (85.2) then adds the nonnegative cross-block parity penalties. Continuity includes all singular factors. This statement concerns products in the declared gauge; changing gauge can change product membership. $\square$
+

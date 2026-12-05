@@ -1,0 +1,24 @@
+**Proposition 146.1 (physical isospectral obstruction at positive cap).** For three commuting modes, $p=3$, all three exchange signs positive, and common root odds $t$, let $u_E,u_O$ be the uniform unit vectors in the two occupation-parity subspaces and $P=|u_E\rangle\langle u_E|+|u_O\rangle\langle u_O|$. The faithful parity-even state $\rho=(I+7P)/22$ has a strictly smaller original deficit than every diagonal state of the same spectrum, both at $t=1$ and at $t=101/100$. The exact best diagonal minus coherent deficits are respectively
+
+$$
+\frac{27}{176},\qquad \frac{1166951475}{8128788668}.
+\tag{146.1}
+$$
+
+Proof. The projection $P$ has rank two, so the eigenvalues are $8/22$ twice and $1/22$ six times. For each physical commuting jump direct multiplication gives high-high squared weight $1/2$, total high-target weight $1$, total high-source weight $1$, and total edge weight $4$. For a diagonal placement of the two high roots at vertices $r,s$, the high-high weight in mode $j$ is $1$ precisely if $r\oplus s=e_j$, and high-target/source counts are their zero/one bit counts.
+
+All placements have the same spectral entropy. Before division by $22$, the remaining energy plus original Gibbs-field score per mode for weights $(h,a,b)$ is exactly
+
+$$
+\begin{aligned}
+F_t(h,a,b)&=hC_t(2,2)+(a-h)C_t(2,1)+(b-h)C_t(1,2)\\
+&\quad +(4-a-b+h)C_t(1,1)+k_t(4+7b),\\
+C_t(u,w)&=\frac9{4(1+t^3)}(tu-w)^2(tu+w),\qquad
+k_t=\frac{9(t^2-1)}{4(t^2+t+1)}.
+\end{aligned} \tag{146.2}
+$$
+
+Indeed $k_t=A_3(3\log t)(3\log t)$, with the continuous value zero at $t=1$, and the sign is positive because the deficit subtracts relative entropy. The coherent score is $3F_t(1/2,1,1)$. Enumerate the $\binom82=28$ high-vertex placements, using $h=\mathbf1_{r\oplus s=e_j}$, $a=\mathbf1_{r_j=0}+\mathbf1_{s_j=0}$ and $b=2-a$ per mode. This is the complete finite minimum, using rational arithmetic at the two stated odds. At $t=1$ adjacent pairs minimize: coherent total cross weight is $3$, diagonal minimum is $4$, and each cross cost is $27/8$, giving $27/176$. At $101/100$ the minimizing unordered vertex pairs, in ordinary binary numbering, are $\{3,7\},\{5,7\},\{6,7\}$; substitution in (146.2) gives the second fraction in (146.1). The exact 28-case enumeration is reproduced in the archived unchanged `three-mode-comparison.py` and independently by the matrix audit. $\square$
+
+This disproves unrestricted isospectral diagonal minimization for the signed-spin three-mode parity class, at an actual strictly positive finite cap. It is not a negative Wu-deficit witness, and it uses commuting signs, not CAR. The state joins several occupation differences and lies outside Theorem 145.1. The later CAR theorem is consistent with this obstruction.
+

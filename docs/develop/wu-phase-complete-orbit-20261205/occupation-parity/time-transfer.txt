@@ -1,0 +1,77 @@
+Hypercontractivity on the invariant occupation sectors
+
+Use the sharp energy coefficient b_*(q) of proof.txt for a single
+nonzero occupation difference with support at least two. The
+positive semigroup P_t is the actual signed-spin semigroup of
+Wu v1. It preserves this algebra since both jump actions shift
+the two indices by the same occupation bit whenever they are
+nonzero. The parity algebra in three-mode CAR is likewise
+invariant, and at zero cap its best coefficient is the same
+diagonal one by three-mode-car.txt.
+
+For 1<p<r<infinity define the contraction time T(p,r) on positive
+members of the declared algebra using the ordinary physical
+weighted norm ||X||_{q,D}=||D^(1/(2q)) X D^(1/(2q))||_q.
+It obeys
+  T(p,r) <= integral_p^r dq/[4(q-1)b_*(q)],
+and for every p it has the exact right slope
+  lim_{r down to p} T(p,r)/(r-p) = 1/[4(p-1)b_*(p)].
+
+Indeed for a strictly positive input evolving by Y=P_t X and a
+smooth increasing exponent q=q(t), set M=D^(1/(2q))Y D^(1/(2q))
+and mass B=Tr M^q. With H and E in the original homogeneous
+normalizations,
+  d log ||Y||_{q,D}/dt = [q'(t) H-4(q-1) E]/(q^2 B).
+To verify the q derivative, use cyclicity, the derivative of
+D^(1/(2q)), and Tr M^q log M for the derivative of the
+matrix exponent. This gives partial_q log ||Y||=H/(q^2 B).
+For t at fixed q the derivative comes from -L(Y) and the physical
+prefactor qq'/4 with q'=q/(q-1) in the energy, giving
+partial_t log ||Y||=-4(q-1)E/(q^2 B). Positivity and invariance
+permit integration at q'(t)=4(q-1)b_*(q). The diagonal
+one-site ratio is jointly continuous near its Gibbs point by
+smooth scalar Taylor expansion (uniform in q on compact
+subintervals of (1,infinity)), so b_* is continuous. Singular
+positive inputs follow by adding a scalar epsilon I and continuity.
+
+For the lower slope, fix a faithful diagonal product input with
+nonzero H at p and E/H arbitrarily close to b_*(p), which is
+available by the sharpness construction. Taylor expand the output
+log norm at (p,0). For this input any admissible t<=O(r-p) must
+satisfy
+  (r-p) H - 4(p-1) t E <= o(r-p).
+The upper time is O(r-p) and the admissible times form a closed
+upper interval. The latter follows from contractivity at fixed
+exponent, also furnished by the derivative with E>=0. Take
+r down to p and then take the diagonal ratio down to b_*(p).
+The inequality also follows for nonfaithful competitors by
+approximating the two binary masses from inside (0,1).
+
+For all beta_j=0 the exact diagonal coefficient is 1 at every
+real q>1. In a binary fiber set u=|2a-1| where a is the empty
+probability of the test law. The normalized quadratic energy is
+1-sqrt(1-u^2), while binary relative entropy to the fair law
+has derivative atanh(u) in u. Since atanh(u)<=u/sqrt(1-u^2),
+the entropy is at most this energy, including endpoints.
+For general exponent q, Cauchy–Schwarz on the integrals of the
+two power derivatives gives
+  (x^(1/q)-y^(1/q))(x^(1-1/q)-y^(1-1/q))
+    >= 4/(q q') (sqrt(x)-sqrt(y))^2.
+It follows b_diag(q,0)>=1 and the diagonal quadratic Gibbs
+expansion gives equality. The upper time on the above sectors is
+thus (1/4) log[(r-1)/(p-1)]. Necessity follows from the diagonal
+positive perturbation I+epsilon Z_j, whose occupation direction
+has semigroup eigenvalue e^(-2t), with norm expansion
+||I+epsilon Z_j||_q=1+(q-1)epsilon^2/2+o(epsilon^2).
+This proves the exact if-and-only-if time for positive inputs in
+both invariant sectors, with arbitrary signs for the single
+difference sector and true CAR signs for the three-mode parity
+sector. The conclusion includes p=r by continuity and same-norm
+contractivity. At positive caps the integral is an upper time and
+its right derivative is exact.
+
+Sources: Wu v1 equations (3.53)–(3.55) and Remark 3.15 for
+the original generator, sandwiched norms and Gross framework.
+The diagonal extremality and sector invariance are proved in the
+two neighboring research artifacts. Prior Theory (16.13) and
+§§88–89 track different local restrictions in the same norms.

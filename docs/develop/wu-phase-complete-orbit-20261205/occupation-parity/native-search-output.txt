@@ -1,0 +1,11 @@
+dotnet build "src/TheoryDigestion/TheoryDigestion.csproj" -c Release -p:RestoreLockedMode=true --nologo
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  TheoryDigestion -> /Users/macstudio/omega/trureturing-source-theories-wu-occupation-parity-20261205/src/TheoryDigestion/bin/Release/net10.0/TheoryDigestion.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:01.04
+ATOM source_id=wu-cubic-signed-cold-spectral-transfer-continuation-iii atom_id=b890086384e8fcb3c3aeb8c5a6b307b8fa1536165b1331ab0df283a87daa2280 state=residual-open path=Meta/Digestion/backfill/wu-cubic-signed-cold-spectral-transfer-continuation-iii/residual-open/b890086384e8fcb3c3aeb8c5a6b307b8fa1536165b1331ab0df283a87daa2280.yaml

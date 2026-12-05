@@ -1,0 +1,98 @@
+Three-mode parity for actual CAR signs at zero temperature parameter
+
+This result concerns three genuine CAR modes with all three signs
+negative. Use either signed occupation gauge in Theory §80.2. All
+inverse-temperature parameters beta_j equal zero, so D=I/8. With
+all temperatures equal, a second statement concerns the exact average
+of a state and its particle-hole conjugate. Source formulas are Wu
+arXiv:2610.33686v1 (3.54)-(3.55) and the directed cells in Theory
+Lemma 3.2, as used in proof.txt.
+
+Let H_E,H_O be the even and odd four-dimensional occupation
+subspaces. Write six Hermitian Majoranas
+  g_(2j-1) = J_j + J_j^*,
+  g_(2j)   = i (J_j^* - J_j).
+They satisfy g_a g_b+g_b g_a=2 delta_ab I and exchange H_E,H_O.
+The odd-indexed matrices are real and the even-indexed ones purely
+imaginary. Let K denote occupation-basis conjugation and put
+  C = g_1 g_3 g_5 K.
+C is antiunitary, exchanges physical parity, commutes with each
+g_a and has C^2=-I. In fact the real product commutes with the
+other two real-indexed generators and anticommutes with each
+imaginary-indexed one. Complex conjugation supplies the second
+sign in the latter case. The square of the product of three distinct
+anticommuting involutions is -I. Also C J_j C^(-1)=J_j^* because
+the linear combination recovering J_j from the Majoranas contains i.
+In the occupation basis C maps a vertex to its bitwise complement
+with a phase of modulus one.
+
+For every unit x in H_E and every unit y in H_O, one has the exact
+transition identity
+  sum_{j=1}^3 (|<y,J_j x>|^2+|<y,J_j^* x>|^2)
+     = 1-|<y,Cx>|^2.                                    (1)
+Use the convention inner products are conjugate-linear in the
+first variable. The complex-bilinear form b(u,v)=<Cu,v> is
+skew since C is antiunitary and C^2=-I. For a Hermitian g_a
+commuting with C, b(x,g_a x)=b(g_a x,x)=-b(x,g_a x).
+Thus g_a x is orthogonal to Cx. The six vectors g_a x form a
+real orthonormal system under Re<.,.> by the CAR relations.
+They form a real basis of the three-complex-dimensional hyperplane
+in H_O perpendicular to Cx. Applying real Parseval to the
+projections of y and iy yields
+  sum_a |<y,g_a x>|^2 = 2(1-|<y,Cx>|^2).
+The elementary J_j,J_j^* pair expansion then gives (1).
+
+Suppose rho commutes with occupation parity. Choose separate spectral
+bases x_i,y_k in H_E,H_O with nonnegative eigenvalues lambda_i,mu_k,
+respecting arbitrary multiplicities. P_ik=|<y_k,Cx_i>|^2 is a
+doubly stochastic 4x4 matrix. At beta_j=0 the directed cost is
+symmetric in target and source and independent of j. Its total
+energy is therefore
+  sum_{i,k} C_0(lambda_i^(1/p),mu_k^(1/p)) (1-P_ik).
+Here C_0 is the cost C_j with root odds t=1, including gamma_j,
+so this is the actual physical sum of the three energies. All
+same-parity jump entries vanish. The relative entropy to I/8
+depends only on the total spectrum. By Birkhoff, the actual
+deficit equals a convex combination of diagonal deficits.
+To realize a permutation pi from the decomposition, assign the
+even masses to the four even occupation vertices in the fixed
+order and assign mu_pi(i) to the complement of the i-th vertex.
+In the three-cube an even and an odd vertex are adjacent precisely
+when they are not complementary. This realizes precisely 1-P
+for that permutation without any change in spectra or entropy.
+Thus the minimum over all frames at the fixed two parity spectra
+is attained by a diagonal state. It yields the exact global
+constant b_diag(p,0) for all three-mode CAR parity-even states at
+zero parameters by the diagonal tensorization in proof.txt.
+The diagonal single-site family attains or approaches that constant.
+In particular it strictly exceeds Wu's coefficient 1/2, and only
+the Gibbs density has equality at Wu's coefficient.
+
+Now allow every beta_j to have the same finite positive value beta.
+For any parity-even rho let rho^C=C rho C^(-1). The spectrum is
+unchanged. Conjugation by C maps each physical jump to its adjoint,
+so averaging E_j(rho), E_j(rho^C) replaces the directed cost by
+  [C_beta(u,v)+C_beta(v,u)]/2
+with the original gamma_j. The Gibbs occupation of every site
+is averaged to 1/2, and hence this averaged entropy is spectral
+plus a constant. The same argument with (1) and Birkhoff now writes
+the averaged positive-temperature deficit of (rho,rho^C) exactly
+as a convex combination of the averaged deficits of diagonal
+states and their complemented partners. The argument works with
+any common entropy coefficient. It gives
+  (sum_j E_j(rho)+sum_j E_j(rho^C))/2
+   >= b_diag(p,beta) [D_rel(rho||D)+D_rel(rho^C||D)]/2.
+If rho=rho^C, this proves the same lower bound for that actual
+state at finite positive caps. In that special case the two
+parity spectra match and the eigenbases can be chosen so that
+P=I. Then every diagonal placement respecting the complementary
+pairs reproduces the individual physical deficit. Best-constant
+attainment on the particle-hole invariant slice itself is not
+asserted. Outside that slice the positive-temperature conclusion
+concerns the paired average.
+
+The sign hypothesis is essential for the exact zero-parameter
+diagonal interpolation. The commuting physical fixture and its
+exact 27/176 gap are in proof.txt §4 and three-mode-comparison.py.
+All sign, positive cap, and occupation assumptions above refer to
+the actual three-mode source generator.

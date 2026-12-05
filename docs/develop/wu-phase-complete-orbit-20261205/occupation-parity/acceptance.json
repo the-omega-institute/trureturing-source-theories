@@ -1,0 +1,86 @@
+{
+  "final_layout": "docs/develop/wu-phase-complete-orbit-20261205/occupation-parity",
+  "replays": {
+    "three-mode-comparison.py": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "cbb8e252e10d903f1800fda31c5b293984e113ea7205c8426395fae59a8b7aac"
+    },
+    "three-mode-car-replay.py": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "6b2a5e784b84ab78cfa7bb0bd118a5c312451b9e955aed90c454bad691469c84"
+    },
+    "core-independent-replay.py": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "21273ba43cc252476c1bb3d0e130e6eaa13122031e0bc91f24d6094e8c30a431"
+    },
+    "time-independent-exact-checks.py": {
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "729e50198778d1b2e8149c4ff5a4e8b64a8d75a71b3cb93e517a08d6b373dfe1"
+    }
+  },
+  "author_companions_byte_exact": true,
+  "authors_sha256": {
+    "proof.txt": "f2a8108419bf62ffae08925052d897f5a3f21971a74ba7bd7f57615193780ab1",
+    "three-mode-car.txt": "8649bbd142798dd63773d3528d4dc09092ba4025a0747f0f0a78a5f423ac4dd3",
+    "time-transfer.txt": "08ec78abc0a383c4405fb61bbf6c8bb56ce630542f90dc54b350d6605d10d892",
+    "three-mode-sign-switching.txt": "44e73d5b4c9e5dafaa162981f1281c01bf7188be439ac4e98f33c84e21c53085",
+    "three-mode-comparison.py": "ecb7d8560999b9058ee7f7ba9b7e7bd6857f2d7a0ad15ef616ce881dd890dae8",
+    "three-mode-car-replay.py": "03b1e7d1d5a8e7d790ed779364f48497b5cc8f2355e9592a1f7682c0ac65f4ca"
+  },
+  "independent_terminal_audits": {
+    "core": {
+      "verdict": "approve",
+      "carrier_exit": 0,
+      "result_sha256": "f98b95a4f920484ad1897db7b382f759bf45c3a34f84b69d5ae11e1162f4f969"
+    },
+    "time": {
+      "verdict": "approve",
+      "carrier_exit": 0,
+      "result_sha256": "5ebc3c23dab5998bb027e5000713d02c479ce7e211e6e6e2c00cb185185f9453"
+    }
+  },
+  "continuum_proofs": "numbered manuscript \u00a7\u00a7143\u2013151 and two independent audits",
+  "main_trureturing_mutated": false,
+  "lean_jobs_started": 0,
+  "core_replay_results_byte_exact_to_terminal_audit": true,
+  "time_replay_checks_equal_to_terminal_audit": true,
+  "files_sha256": {
+    "integration-notes.txt": "fa65a64d9eaf4e01d887b6882a04428575cc0772bf491560197f147cfd07ef8e",
+    "time-terminal.json": "4432133257a1d39a23193c8bd04765403e85f5cd6b71f6278a32e3893f32b682",
+    "three-mode-car.txt": "8649bbd142798dd63773d3528d4dc09092ba4025a0747f0f0a78a5f423ac4dd3",
+    "core-pinned-excerpts.txt": "6268e88ed853bc51d4b3ef2533a91834494d70d8f567cd3e1099609a56b86440",
+    "native-intake-output.txt": "ccb274cad6871dd8043d6cc23728d8ecc80bda7828bd9ac6dc5deb72a9b42a60",
+    "three-mode-comparison.py": "ecb7d8560999b9058ee7f7ba9b7e7bd6857f2d7a0ad15ef616ce881dd890dae8",
+    "supplied-time-independent-checks.json": "220489dd31bb0fa23b8ed4923937f9552ca9b0c5319ca22f295c0a2f9461f52a",
+    "core-terminal.json": "d494a9df3e0f9d830524a6e5c626dd5c184feefdcd1406089548f02a66484c34",
+    "source-pins.json": "649f884e68620c66deda5edd4e1639b3d39092f351d2c60813e7e866785374c9",
+    "time-transfer.txt": "08ec78abc0a383c4405fb61bbf6c8bb56ce630542f90dc54b350d6605d10d892",
+    "time-independent-exact-checks.py": "ddad5086b8f6d74ebc3825deb3ab36f977cb779bb6fc07e8b059d5069aa32adb",
+    "core-audit.txt": "181eae283f1440236509563e0910c6667ab5588a4169658064c255496a931fad",
+    "core-independent-replay-output.txt": "21273ba43cc252476c1bb3d0e130e6eaa13122031e0bc91f24d6094e8c30a431",
+    "three-mode-comparison-output.txt": "cbb8e252e10d903f1800fda31c5b293984e113ea7205c8426395fae59a8b7aac",
+    "independent-results.json": "21273ba43cc252476c1bb3d0e130e6eaa13122031e0bc91f24d6094e8c30a431",
+    "time-independent-exact-checks-original.py": "318e9c7f0824340d1455e9e378d48b2a76078959a19673232dfca8dd4019aacc",
+    "three-mode-car-replay-output.txt": "6b2a5e784b84ab78cfa7bb0bd118a5c312451b9e955aed90c454bad691469c84",
+    "wu-v1.html": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892",
+    "core-result.json": "f98b95a4f920484ad1897db7b382f759bf45c3a34f84b69d5ae11e1162f4f969",
+    "three-mode-sign-switching.txt": "44e73d5b4c9e5dafaa162981f1281c01bf7188be439ac4e98f33c84e21c53085",
+    "core-independent-replay.py": "50dcdf3e8b68bdcbdce1be4c68f84c651e49dd5aec3546bf2e2403c10bb1532f",
+    "wu-source-excerpts.txt": "dee06980c06e402fb8012e8f41e2ce877c2a26ea06771f856c19c24d14df8cc5",
+    "supplied-core-independent-results.json": "21273ba43cc252476c1bb3d0e130e6eaa13122031e0bc91f24d6094e8c30a431",
+    "native-search-output.txt": "ba47215d88bebc73f0e08c79815d0449d60cd5685b28e42ca7706ec2377f8961",
+    "prior-theory-fixed.txt": "72e651cbd94c568c26ab726dfe95e4b65b4ba6aa1389b621951bc40a63dc637c",
+    "core-source-pins.json": "43c94094efa5f8e93da933011eb62c958fcfed2d5dbca792cee50998f75ef3d2",
+    "supplied-core-independent-replay-output.txt": "21273ba43cc252476c1bb3d0e130e6eaa13122031e0bc91f24d6094e8c30a431",
+    "native-acceptance.json": "abd3c44053d06a417b2d0fac65f3411d680a3f210deeef79190dc8fb32b98027",
+    "three-mode-car-replay.py": "03b1e7d1d5a8e7d790ed779364f48497b5cc8f2355e9592a1f7682c0ac65f4ca",
+    "proof.txt": "f2a8108419bf62ffae08925052d897f5a3f21971a74ba7bd7f57615193780ab1",
+    "time-independent-exact-checks-output.txt": "729e50198778d1b2e8149c4ff5a4e8b64a8d75a71b3cb93e517a08d6b373dfe1",
+    "time-switching-audit.txt": "af768ddc2f8bb009da6b13f45a75f00c8e37b020c1fb1d7327366227a6fd3ba2",
+    "time-result.json": "5ebc3c23dab5998bb027e5000713d02c479ce7e211e6e6e2c00cb185185f9453"
+  }
+}

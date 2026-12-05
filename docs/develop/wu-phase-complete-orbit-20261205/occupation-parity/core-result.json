@@ -1,0 +1,55 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "theory_sha": "73722774e7aa582fce9d21b4cc21c357dccb5873",
+    "core_theorem": {
+      "status": "proved and audited; no mathematical repair required",
+      "scope": "Every finite signed-spin system, every real p>1, every finite cap beta>=max_j beta_j>=0, every complex PSD density whose off-diagonal support has one fixed XOR difference v of Hamming weight at least two; all ranks and ties included.",
+      "interpolation": "Exact independent random spectral permutations on the active pair blocks; spectator contributions bounded by Schatten Holder on whole active blocks. Full exact isospectral interpolation is asserted on active coordinates, not across spectator terms.",
+      "sharp_coefficient": "c_* = min_j min_(q in [0,1]) C_j(q^(1/p),(1-q)^(1/p))/D_KL((q,1-q)||d_j), with removable ratio 1 at q=a_j. This variational coefficient is exactly sharp and strictly exceeds A_p(beta).",
+      "equality": "The original Wu deficit vanishes exactly at rho=D, equivalently scalar X>=0, including zero X.",
+      "two_mode_scope": "The entire parity-commuting density class v=11; the other two matching classes follow from the inherited occupation-block argument."
+    },
+    "three_mode_commuting_fixture": {
+      "status": "verified directly with physical 8 by 8 matrices and all 28 diagonal placements",
+      "signs": "all pair signs +1",
+      "state": "rho=(I+7P)/22, P the sum of the two uniform parity-line projections; faithful spectrum 8/22 twice and 1/22 six times",
+      "zero_cap_gap": "27/176",
+      "root_odds_101_over_100_gap": "1166951475/8128788668",
+      "meaning": "Strict obstruction to isospectral diagonal minimization for general parity-even states; it is not a counterexample to Wu (3.54), and does not extend this obstruction to CAR."
+    },
+    "supplementary_CAR_zero_cap": {
+      "status": "complete additional reduction proved and exactly replayed",
+      "scope": "Three pairwise anticommuting physical modes, beta=0, arbitrary parity-commuting complex PSD density, all real p>1, all ranks and ties.",
+      "identity": "For u in the even chiral block and v in the odd block, sum_(a=1)^6 |<v,c_a u>|^2 = 2(||u||^2||v||^2-|<v,C u>|^2), C=(c_1 c_3 c_5)K.",
+      "reduction": "W_ij=|<o_j,C e_i>|^2 is bistochastic; E=pp'/4 [3-sum H_ij+sum H_ij W_ij]. Birkhoff decomposition gives exact convex interpolation by diagonal states with the same chiral spectra. Reverse-order complement matching attains the exact fixed-chiral-spectrum minimum.",
+      "sharp_constant": 1,
+      "Wu_margin": "E_p(rho)>=D_rel(rho||I/8), hence the original Wu deficit is at least D_rel(rho||I/8)/2.",
+      "limitation": "No complete nonzero-cap general three-mode CAR parity reduction is claimed."
+    },
+    "overlap": {
+      "finding": "No identical fixed-difference global theorem found in the pinned Wu volumes; existing diagonal tensorization, one-qubit strictness, single-flip occupation-block comparisons, normalization, repeated-middle/rank sectors and block-product results are explicit inherited inputs or intersections.",
+      "boundary": "The beta=0 Wu inequality is already inherited from tracial hypercontractivity. The supplemental finite-dimensional chiral reduction and coefficient 1 are given without an external-literature priority claim."
+    },
+    "verification": {
+      "command": "python3 independent-replay.py",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "exact_active_interpolations": 288,
+      "exact_expected_diagonal_power_entries": 1024,
+      "CAR_Fierz_coefficients": 256,
+      "CAR_complex_frame_reductions": 2,
+      "author_script": "Executed unchanged; both rational fixture gaps agree.",
+      "continuum_proof": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/antipodal-occupation-audit/audit.txt",
+      "replay": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/antipodal-occupation-audit/independent-replay.py",
+      "output": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/antipodal-occupation-audit/independent-replay-output.txt",
+      "pins": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/antipodal-occupation-audit/source-pins.json",
+      "formal_acceptance": "No Lean build or formal acceptance claimed."
+    },
+    "constraints_and_cleanup": "Only this audit directory and the authorized runner terminal artifacts were written. No worktree, download, repository edit, GitHub operation, Lean process, worker spawning or retained temporary build was created. All retained audit files are the persistent proof/replay evidence.",
+    "integration_owner": "root",
+    "review_owner": "this independent Codex CLI review attempt"
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/antipodal-occupation-audit/audit.txt"
+}

@@ -1,0 +1,33 @@
+**Theorem 145.1 (sharp fixed-difference Wu inequality).** Under the data of §142 and the support condition of Theorem 144.1, every density satisfies
+
+$$
+\sum_jE_j(\rho)\ge c_*(p)D_{\rm rel}(\rho\Vert D),\qquad
+\Delta(\rho)\ge(c_*(p)-A_p(\beta))D_{\rm rel}(\rho\Vert D).
+\tag{145.1}
+$$
+
+For every fixed $v$ of weight at least two, $c_*(p)$ is the exact best coefficient on the entire class. Equality in the original Wu inequality is precisely $\rho=D$, or $X=\lambda I$ with $\lambda\ge0$ in physical coordinates. In two modes $v=11$ is exactly the full total-occupation-parity commuting class, including arbitrary complex faithful states, unequal finite caps, and the cubic root odds $(2,16)$.
+
+Proof. Write $\rho=\bigoplus_zm_z\rho_z$ using the outside occupations. For active modes Theorem 144.1 and Lemma 143.1 on the active cube imply
+
+$$
+\sum_{j\in S}E_j(\rho)\ge c_*\sum_zm_zD(\rho_z\Vert D_S).
+$$
+
+Here the active optimum is at least the global minimum $c_*$. For a spectator mode $j\notin S$, freeze its other outside bits. Its jump transfers a whole active block $B$ to $A$ with a diagonal unitary $V$ of the actual signs. Put $x=\operatorname{Tr}A$, $y=\operatorname{Tr}B$. Schatten Hölder gives
+
+$$
+\operatorname{Tr}(A^\theta VB^{1-\theta}V^*)\le x^\theta y^{1-\theta},\qquad
+\operatorname{Tr}(A^{1-\theta}VB^\theta V^*)\le x^{1-\theta}y^\theta.
+$$
+
+The pure term is $\gamma_j(t_j^px+y)$ and the mixed coefficients in (142.1) are negative. Therefore that fiber energy is at least $C_j(x^\theta,y^\theta)$. Diagonal tensorization on the outside block-mass law gives $\sum_{j\notin S}E_j(\rho)\ge c_*D(m\Vert D_{S^c})$. Finally,
+
+$$
+D(\rho\Vert D)=D(m\Vert D_{S^c})+\sum_zm_zD(\rho_z\Vert D_S).
+$$
+
+Zero masses drop out. This proves (145.1). The faithful diagonal product minimizing sequences from Lemma 143.1 lie in every fixed-difference class, including when the minimizing site is a spectator; hence the coefficient is sharp. The strict gap $c_*>A_p(\beta)$ forces $\rho=D$ at equality. Translating by §142 gives exactly scalar $X$, including zero. No real-frame, simple-spectrum, rank, integer-exponent or positive-temperature restriction entered the proof. $\square$
+
+The two single-flip matching classes $v=01,10$ in two modes are occupation-block states covered by the prior block comparison in [the rank-two volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md), §§37–38, especially (38.7); its Hölder argument and the strict all-real one-qubit bound extend the original Wu inequality to real exponents. Swapping the physical sites transports the signs and reference. Their sharp coefficient is not identified here with $c_*$. Every matching of off-diagonal support on four occupation vertices has one common XOR difference, so these prior classes together with $v=11$ cover precisely the matching-support cases. They do not cover states joining multiple differences, and no general two-mode faithful interior conclusion follows.
+

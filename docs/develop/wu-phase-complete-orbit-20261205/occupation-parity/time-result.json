@@ -1,0 +1,158 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "summary": "Verified the zero-cap signed three-mode parity classification, CAR/particle-hole transfer, physical Gross normalization, sharp positive time witnesses, and the distinction between full-sector exact times and subalgebra obstructions.",
+    "theory_revision": "73722774e7aa582fce9d21b4cc21c357dccb5873",
+    "source": {
+      "version": "arXiv:2610.33686v1",
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892"
+    },
+    "edge_order": [
+      "epsilon_12",
+      "epsilon_13",
+      "epsilon_23"
+    ],
+    "sign_classes": [
+      {
+        "triangle_product": -1,
+        "sign_patterns": [
+          [
+            -1,
+            -1,
+            -1
+          ],
+          [
+            -1,
+            1,
+            1
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            1,
+            1,
+            -1
+          ]
+        ],
+        "temperature_scope": "All beta_j=0",
+        "input_scope": "Positive inputs in the full parity-even algebra",
+        "exact_2_to_4_time": "log(3)/4",
+        "decimal": "0.274653072167027423",
+        "sharpness": "I+epsilon Z_j is faithful and violates every smaller time for sufficiently small nonzero epsilon."
+      },
+      {
+        "triangle_product": 1,
+        "sign_patterns": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            -1,
+            1,
+            -1
+          ],
+          [
+            1,
+            -1,
+            -1
+          ]
+        ],
+        "temperature_scope": "All beta_j=0",
+        "input_scope": "Positive inputs in the full parity-even algebra",
+        "full_sector_time_lower_bound": "log((4*sqrt(3)+3)/3)/4",
+        "decimal": "0.299191807359803973",
+        "exact_scope": "Exact positive 2-to-4 time on an actual invariant four-point abelian subalgebra; the full-sector exact time is not determined.",
+        "attained_witness": {
+          "alpha": "(4*sqrt(3)-3)/13",
+          "c": "4*alpha^(3/2)/(3-7*alpha^2)",
+          "observable": "I+c*(X1*X2+X1*X3+X2*X3), transported by the diagonal switching gauge",
+          "properties": "Strictly positive; norm equality at the subalgebra threshold; the same witness fails at every smaller nonnegative time."
+        },
+        "strict_gap_at_CAR_time": {
+          "observable_coefficient": "sqrt(3)/5",
+          "output_norm4_fourth": "1216/625",
+          "input_norm2_fourth": "1156/625",
+          "difference": "12/125"
+        }
+      }
+    ],
+    "verified": [
+      "Parity cut switching preserves both dissipator orientations on the even algebra; diagonal gauge preserves D, entropy, sandwiched norms and the actual semigroup at all finite site temperatures.",
+      "All eight sign patterns preserve every occupation XOR-difference sector.",
+      "C is antiunitary with C^2=-I and C J_j C^-1=J_j^*; transition weights sum to 1-|<y,Cx>|^2 without an extra factor 2.",
+      "Zero-cap CAR deficits interpolate exactly over complementary diagonal assignments; common-positive-cap statements are paired averages, or individual statements for C-invariant densities.",
+      "Gross derivative is [q_dot H-4(q-1)E]/(q^2 B) with the original Wu ordinary-trace entropy and mass subtraction.",
+      "Single-difference sectors at finite caps have the stated integral upper time and exact right slope; at zero cap b_diag(q,0)=1 gives the exact log((r-1)/(p-1))/4 time.",
+      "The p=2 commuting fixture has E=1/2 and entropy=log(3)/2, so its full even-sector energy constant is at most 1/log(3), compared with CAR value 1."
+    ],
+    "clarifications_for_integration": [
+      "Make the positive-cap time-transfer domain explicitly the single-occupation-difference algebra. The full three-mode parity time result here is zero-cap and negative-triangle only.",
+      "Use q_dot for dq/dt and q_star for q/(q-1) to remove prime overloading.",
+      "The requested old WuParityOrbit.lean staging snapshot uses occupation-bit blocks and an orbit-identity hypothesis. The existing canonical.delivery snapshot has the physical parity index and actual cubic orbit theorem. Neither supplies the new three-mode all-real time inference."
+    ],
+    "limitations": [
+      "No exact full positive-triangle parity-even time is claimed.",
+      "No general unpaired positive-temperature CAR parity inequality or time is inferred from particle-hole pairing.",
+      "No positive-cap finite-interval equality is inferred from an exact infinitesimal slope.",
+      "No Lean/kernel verification, GitHub write, or unrestricted Wu conjecture resolution is claimed."
+    ],
+    "validation": {
+      "supplied_replay": {
+        "command": "python3 -B three-mode-car-replay.py",
+        "cwd": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/antipodal-occupation",
+        "exit_code": 0,
+        "output": "PASS — all eight signed gauges, physical CAR amplitudes, exact four-point moments"
+      },
+      "independent_replay": {
+        "command": "python3 -B independent-exact-checks.py > independent-checks.json",
+        "exit_code": 0,
+        "status": "PASS",
+        "python": "3.9.6",
+        "sympy": "1.14.0"
+      },
+      "reviewed_input_sha256": {
+        "../antipodal-occupation/proof.txt": "f2a8108419bf62ffae08925052d897f5a3f21971a74ba7bd7f57615193780ab1",
+        "../antipodal-occupation/three-mode-car.txt": "8649bbd142798dd63773d3528d4dc09092ba4025a0747f0f0a78a5f423ac4dd3",
+        "../antipodal-occupation/three-mode-sign-switching.txt": "44e73d5b4c9e5dafaa162981f1281c01bf7188be439ac4e98f33c84e21c53085",
+        "../antipodal-occupation/time-transfer.txt": "08ec78abc0a383c4405fb61bbf6c8bb56ce630542f90dc54b350d6605d10d892",
+        "../antipodal-occupation/three-mode-car-replay.py": "03b1e7d1d5a8e7d790ed779364f48497b5cc8f2355e9592a1f7682c0ac65f4ca"
+      }
+    },
+    "artifacts": {
+      "audit.txt": {
+        "research_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/parity-time-audit/audit.txt",
+        "runner_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/audit.txt",
+        "sha256": "af768ddc2f8bb009da6b13f45a75f00c8e37b020c1fb1d7327366227a6fd3ba2"
+      },
+      "independent-exact-checks.py": {
+        "research_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/parity-time-audit/independent-exact-checks.py",
+        "runner_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/independent-exact-checks.py",
+        "sha256": "318e9c7f0824340d1455e9e378d48b2a76078959a19673232dfca8dd4019aacc"
+      },
+      "independent-checks.json": {
+        "research_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/parity-time-audit/independent-checks.json",
+        "runner_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/independent-checks.json",
+        "sha256": "220489dd31bb0fa23b8ed4923937f9552ca9b0c5319ca22f295c0a2f9461f52a"
+      }
+    },
+    "cleanup": {
+      "worktree_created": false,
+      "downloads_created": false,
+      "source_directory_modified": false,
+      "bytecode_created": false,
+      "background_jobs_remaining": false,
+      "retained_files": "Audit and exact checker/results are reproducibility deliverables; atomic temporary files are consumed by rename."
+    }
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/audit.txt"
+}

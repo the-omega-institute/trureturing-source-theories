@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "flight_id": "wu-three-mode-parity-time-audit-01a1da1d-20261205",
+  "attempt": 1,
+  "stage": "review",
+  "status": "COMPLETE",
+  "reason_code": "COMPLETE",
+  "carrier_exit": 0,
+  "run_dir": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1",
+  "result_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/result.json",
+  "completion_sentinel_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/completion.sentinel",
+  "log_refs": {
+    "stdout": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/worker.stdout.log",
+    "stderr": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/worker.stderr.log",
+    "last_message": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/last-message.txt"
+  },
+  "verdict": "approve",
+  "started_at": "2026-12-05T05:34:55Z",
+  "finished_at": "2026-12-05T05:46:28Z",
+  "duration_seconds": 693,
+  "work_target": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/parity-time-audit",
+  "sandbox": "danger-full-access",
+  "brief_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-three-mode-parity-time-audit-01a1da1d-20261205/attempt-1/brief.md"
+}
