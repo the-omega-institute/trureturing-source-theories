@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "exact_checks": 35,
+  "checks": [
+    "CAR creators 0,0",
+    "CAR mixed 0,0",
+    "CAR creators 0,1",
+    "CAR mixed 0,1",
+    "CAR creators 1,0",
+    "CAR mixed 1,0",
+    "CAR creators 1,1",
+    "CAR mixed 1,1",
+    "four exterior minors",
+    "complex exterior norm identity",
+    "Gram-Schur determinant",
+    "joint creator kernel is occupied line",
+    "vacuum term cancels without dropping phases",
+    "remaining one-particle functional",
+    "sharp support orthonormality",
+    "sharp support projector",
+    "sharp C2 psi equals chi",
+    "both individual leaks equal s^4",
+    "actual-rank-two sharp leakage",
+    "sharp dual trace witness",
+    "exact complex fixture vacuum discarded mass",
+    "exact complex fixture one-particle discarded mass",
+    "exact complex fixture L >= q mu",
+    "exact complex fixture mu <= q",
+    "occupied rank-one leakage zero",
+    "one-particle rank-one leakage one",
+    "complex signed compression J1",
+    "complex signed compression J2",
+    "actual empty occupation mode 1",
+    "actual empty occupation mode 2",
+    "full signed energy split",
+    "full joint Gibbs entropy split",
+    "denominator difference identity",
+    "occupation cancellation produces weighted leakage",
+    "2 alpha/P <= r",
+    "600 complex rank-one/two stress tests"
+  ],
+  "sources": [
+    {
+      "pin": "32617536d6231a24a8eb72298d11c45b2fd46d2c",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+      "sha256": "a89742b187025387556da9b3eb9dc861d115a90efeb9a9a21489490bb8302256"
+    },
+    {
+      "pin": "32617536d6231a24a8eb72298d11c45b2fd46d2c",
+      "path": "docs/develop/wu-phase-complete-orbit-20261205/occupation-parity/wu-v1.html",
+      "sha256": "c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892"
+    }
+  ],
+  "exact_complex_fixture": {
+    "L": "14233/23625",
+    "a": "83/525",
+    "mu": "359/1050 - sqrt(28921)/1050",
+    "q": "31/45"
+  },
+  "floating_stress": {
+    "cases": 600,
+    "minimum_margins": {
+      "L-a2": 0.061622625085191576,
+      "L-mu2": 0.05816389046505388,
+      "L-qmu": 0.044174370983206084,
+      "q-mu": 0.021846716953842507,
+      "weighted-bound": 0.0010984439155947749
+    }
+  },
+  "scope": "two physical CAR modes; rank <= 2; 1 < p < infinity; finite beta_j >= 0"
+}

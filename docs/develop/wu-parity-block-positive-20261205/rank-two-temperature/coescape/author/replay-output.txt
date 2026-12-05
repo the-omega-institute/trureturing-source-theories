@@ -1,0 +1,6 @@
+Exact signed CAR and four exterior minors: PASS
+Bidirectional 1/2 saturation at actual rank two: PASS
+Sharp rank-two leakage/witness fixtures and rank-one distinction: PASS
+Complex invariant-plane directed traces, physical energies and entropy split: PASS
+Finite-cap and weighted thermal cancellation identities: PASS
+ALL_FINITE_CHECKS_PASSED

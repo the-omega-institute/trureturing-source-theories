@@ -1,0 +1,33 @@
+**Theorem 221.2 (all-frame rank-at-most-two sign at the exponent ends).** Fix a finite cap $B\ge0$. For every real $p>1$, every $\beta_1,\beta_2\in[0,B]$, and every physical two-mode density of rank at most two, with no parity or eigenframe restriction,
+
+$$
+\Delta(\rho)\ge\frac{pp'}{4(1+e^B)}-10-\log(1+e^B).
+\tag{221.2}
+$$
+
+In particular $\Delta(\rho)>0$ uniformly throughout this rank-restricted domain whenever
+
+$$
+pp'>4(1+e^B)\,[10+\log(1+e^B)].
+\tag{221.3}
+$$
+
+Proof. For $0<\lambda\le1$, $\sup_\lambda(-\lambda^t\log\lambda)=1/[\exp(1)t]$. Integration over $b\le t\le1$ and $b\ge1/2$ give $0\le\lambda^b-\lambda\le r/[\exp(1)b]\le r$; the zero eigenvalue is immediate. Hence $\|\rho^b-\rho\|_1\le2r$, while $0\le\rho^r\le P_S$. Put
+
+$$
+\begin{gathered}
+u_j=\operatorname{Tr}(\rho J_jP_SJ_j^\ast),\qquad
+v_j=\operatorname{Tr}(\rho J_j^\ast P_SJ_j),\\
+\ell_j^+=\operatorname{Tr}(\rho J_jQJ_j^\ast)=z_j-u_j,\qquad
+\ell_j^-=\operatorname{Tr}(\rho J_j^\ast QJ_j)=1-z_j-v_j.
+\end{gathered}
+$$
+
+Positivity, cyclicity and $\|J_j\|=1$ bound the two directed traces in (220.1) above by $u_j+2r$ and $v_j+2r$, respectively. Since $X_j\ge1$, $X_j^b\le X_j$, $X_j^r\le1+r(X_j-1)$ by concavity, and $v_j\le1$, it follows that
+
+$$
+E_j/\gamma_j\ge X_j\ell_j^++\ell_j^--4X_jr-r(X_j-1).
+$$
+
+The last two terms, multiplied by $\gamma_j$, have magnitude at most $5Pr/2$. Since $Pr=1/b\le2$, their sum over the two modes is at most ten. Also $\gamma_j\ge P/[2(1+e^B)]$ and $X_j\ge1$. Lemma 221.1 averaged in $\rho$ therefore gives $E_1+E_2\ge P/[4(1+e^B)]-10$. The least eigenvalue of $d_1\otimes d_2$ is at least $(1+e^B)^{-2}$, so $D(\rho\Vert d_1\otimes d_2)\le2\log(1+e^B)$, using $S(\rho)\ge0$. Apply $\alpha\le1/2$ to finish. This includes rank one and all complex supports; no limiting support-power substitution was used. $\square$
+

@@ -1,0 +1,14 @@
+**Theorem 223.1 (physical sign on every raising-invariant two-plane).** For every $\rho\in\mathcal I$, every real $p>1$ and every finite $\beta_1,\beta_2\ge0$, the original physical deficit (220.1) satisfies $\Delta(\rho)\ge0$. This includes every rank-one density belonging to $\mathcal I$, regardless of its actual-support leakage.
+
+Proof. Write $u=a_1|01\rangle+a_2|10\rangle$, $|a_1|^2+|a_2|^2=1$, and identify $\rho$ on the ordered basis $(u,g)$ with a qubit density $\tau$. Put $z=\tau_{00}$ and $P_1=|1\rangle\langle1|$. The compressed jumps are $\overline{a_1}e$ and $-\overline{a_2}e$, while the actual empty occupations are $z_1=|a_1|^2z$, $z_2=|a_2|^2z$. The powers of $\rho$ stay on this plane, so both directed traces have the same respective factors $|a_j|^2$. Consequently each physical energy equals $|a_j|^2 E_j^{(1)}(\tau)+(1-|a_j|^2)E_j^{(1)}(P_1)$, with its original $\beta_j,p$.
+
+For the joint entropy, $S(\rho)=S(\tau)$ and the Gibbs logarithmic expectation in (220.1) is affine in the two specified occupations. Thus, writing $\delta_j(\eta)=E_j^{(1)}(\eta)-\alpha D(\eta\Vert d_j)$ with the common absolute $\alpha=A_p(\beta_*)$, the exact identity is
+
+$$
+\Delta(\rho)=|a_1|^2[\delta_1(\tau)+\delta_2(P_1)]
++|a_2|^2[\delta_1(P_1)+\delta_2(\tau)].
+\tag{223.1}
+$$
+
+Each bracket contains the intrinsic entropy $S(\tau)$ once; no marginal entropy or freely chosen marginal was substituted. Wu's sharp one-mode Theorem 3.1 gives $E_j^{(1)}(\eta)\ge A_p(\beta_j)D(\eta\Vert d_j)$ for every qubit density, including pure states by continuity at fixed positive exponents. Since $\alpha\le A_p(\beta_j)$ and relative entropy is nonnegative, each $\delta_j\ge0$. Apply (223.1). $\square$
+

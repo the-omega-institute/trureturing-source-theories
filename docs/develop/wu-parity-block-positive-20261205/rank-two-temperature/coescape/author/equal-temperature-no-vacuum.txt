@@ -1,0 +1,136 @@
+Original Wu sign on the no-vacuum rank-two stratum at equal temperatures
+
+Keep the physical signed two-mode CAR jumps of Theory #463.
+Let β_1=β_2=β≥0 be finite, p>1 real, and use the original
+coefficient α=A_p(β). Every density ρ of rank at most two
+supported in the three-dimensional space f^⊥, where f=|00〉,
+satisfies the original Wu deficit inequality.
+
+Proof. Rank one belongs to a plane span{g,u}, where g=|11〉
+and u is a one-particle vector. The original sign on that
+plane is section 2 of proof.txt. Suppose rank is two, and
+write its nonzero eigenvalues as λ,μ>0 with λ+μ=1. Let x,y
+be the squared overlaps of g with the corresponding unit
+eigenvectors. They lie in the whole closed triangle
+x≥0, y≥0, x+y≤1. Conversely every such point is realizable:
+take a unit vector of coordinates (√x,√y,√(1−x−y)) as the
+g row of a unitary on f^⊥. The rows other than g are irrelevant
+to the equal-temperature objective.
+
+Indeed both compressed signed jumps have the form
+ε_j |u_j〉〈g| with u_1=|01〉 and u_2=|10〉, and phases ε_1=1,
+ε_2=−1. The exact occupied and mixed terms therefore sum
+using complementary diagonals on the one-particle sector.
+Put r=1/p, b=1−r, X=e^β, t=e^(β/p), γ=pp'/[2(1+X)],
+U=γ(t^(p−1)+t) and H=γ(X−1)−αβ. Define
+
+  a=λ^r x+μ^r y, c=λ^b x+μ^b y, q=λx+μy,
+  S_r=λ^r+μ^r, S_b=λ^b+μ^b.
+
+The temperature-dependent occupation part of the true
+relative entropy is β(1−q). The mode sums of the original
+directed traces are a(S_b−c) and c(S_r−a). Thus the deficit
+as a function of the g row is
+
+  C+H(1−q)−γ[t^(p−1)a S_b+t c S_r]+U ac,                 (1)
+
+where C=2γ−2α log(1+e^(−β))+α S(ρ) is constant over the
+whole fixed spectrum. The quadratic part is precisely a
+positive multiple of a product of the two linear forms a,c.
+If the forms are independent, its Hessian has a negative
+direction in the interior, so the minimum is on the triangle
+boundary. If they are dependent, variation along their common
+null direction leaves an affine function, whose minimum on
+the segment is at an endpoint on the triangle boundary.
+This also handles repeated spectra and p=2.
+
+On x+y=1, g belongs to the actual support. The support is
+one of the planes of section 2 of proof.txt, and its sign holds.
+On either remaining edge, denote the eigenvalue whose vector
+overlaps g by L, the other by M, and the squared overlap by s.
+Then (1) is a convex quadratic F(s), s∈[0,1]. Its quadratic
+coefficient is U L, and
+
+  F'(1)=L(U−H)−γ[t^(p−1)L^r M^b+t L^b M^r] ≤ L(U−H).
+
+Write d_1 for the one-mode occupied-state deficit at coefficient
+α. At s=1 the density lies on a plane span{g,u}. Its deficit
+is δ(diag(M,L))+d_1≥d_1 by the exact plane reduction.
+At the sharp thermal coefficient,
+
+  H/γ=[(X+1)(t^(p−1)+t)−4X]/(X−1)  (β>0).
+
+This lies between 0 and U/γ since
+2√X≤t^(p−1)+t≤X+1. The inequalities persist at β=0 where H=0.
+The actual one-mode pure deficit at empty occupation z is
+d_1−(U−H)z+Uz². Since (U−H)/(2U)∈[0,1/2], the one-mode
+theorem at that physical pure state gives
+
+  d_1 ≥ (U−H)²/(4U).
+
+The convex polynomial F(s) has the exact expansion
+F(1)−F'(1)(1−s)+UL(1−s)². If F'(1)≤0 it is at least F(1).
+Otherwise completing the square bounds it below by
+F(1)−L(U−H)²/(4U)≥(1−L)d_1≥0. This treats both remaining
+edges, so (1) is nonnegative over the whole triangle.
+
+All phases and complex orientations are allowed. Neither the
+physical condition f^⊥ nor the equal-temperature hypothesis
+is replaced by an unweighted entropy comparison.
+
+Extension to every rank on the three-dimensional subspace.
+
+The equal-temperature conclusion holds for all densities
+supported on f^⊥, including rank three. There is a direct
+downstream use of occupation conditioning which also gives
+a shorter proof of the rank-two edges above.
+
+First consider any two-mode state block diagonal in the cold
+occupation. The same signed jumps give the following exact
+conditional decomposition and lower bound. Write
+ρ=qτ_0⊗P_0+(1−q)τ_1⊗P_1, with τ_i warm densities in nonzero
+blocks. The warm energy is the weighted average of the
+one-mode warm energies. The cold occupation is q. The two
+cold mixed traces are
+
+  q^b(1−q)^r Tr(τ_0^b Z τ_1^r Z),
+  q^r(1−q)^b Tr(τ_0^r Z τ_1^b Z),
+
+and each extra trace is at most one by Schatten Hölder and
+unitary invariance. Both occur with negative coefficients,
+so the cold energy is at least the one-mode energy of
+diag(q,1−q). The actual joint Gibbs entropy splits into
+the two weighted conditional relative entropies and the
+classical cold relative entropy. Hence the whole deficit
+is at least the weighted warm one-mode deficits plus the
+cold diagonal one-mode deficit, at the actual common α.
+Each term is nonnegative by Wu Theorem 3.1. Zero block
+probabilities are included by continuity. The argument
+also covers unequal temperatures on this occupation-
+diagonal algebra, since α≤A_p(β_j) on each mode.
+
+Now take any three eigenvalues λ_1,λ_2,λ_3 on f^⊥, including
+zero or repeated values. With x_i the squared overlaps of
+g with the three orthonormal eigenvectors, replace a,c,q
+in (1) by Σ_i λ_i^r x_i, Σ_i λ_i^b x_i, and Σ_i λ_i x_i.
+The sums S_r,S_b are over these three eigenvalues. Exactly
+the same signed trace and occupation proof gives (1) on
+the full probability simplex of x. Every x is physically
+realizable. On its two-dimensional affine tangent, if
+the two linear parts of a,c are independent, their product
+has a negative quadratic direction. If dependent, their
+common null direction leaves an affine variation. In
+either case a minimum is attainable at the boundary, as
+in the rank-two proof above.
+
+At any boundary point at most two x_i are nonzero. Realize
+this row by placing those two eigenvectors in span{g,|01〉}
+with the prescribed weights of g. The remaining eigenvector
+is |10〉. In this state all coherences stay within the cold
+occupied block, so the occupation conditioning argument
+applies. Its deficit equals the value of (1) at the
+chosen boundary row, because the equal-temperature expression
+depends only on that row and the eigenvalues. It follows
+that the whole original no-vacuum orbit has nonnegative
+deficit. All its temperatures and real exponent quantifiers
+are exactly as in the rank-two statement.

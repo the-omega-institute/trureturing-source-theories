@@ -1,0 +1,38 @@
+## 220. Rank-two support leakage in the original physical normalization
+
+This append follows §219 at Theory pin `32617536d6231a24a8eb72298d11c45b2fd46d2c` ([Theory #465](https://github.com/the-omega-institute/trureturing-source-theories/pull/465)). It adds a finite-temperature-cap exponent-end theorem for every two-mode density of rank at most two, a classification with a sharp stability exponent for raising-invariant supports, their all-temperature physical sign, and localization in a specified joint exponent/temperature limit. The signed normalization remains that of [Theory #463](https://github.com/the-omega-institute/trureturing-source-theories/pull/463), §§203–205. Existing claims and source bytes are unchanged.
+
+Use physical occupation order $00,01,10,11$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, $J_1=e\otimes I$, $J_2=Z\otimes e$, and $C_j=J_j^\ast$. Put $f=|00\rangle$, $g=|11\rangle$ and $R=|10\rangle\langle10|+|01\rangle\langle01|$. All supports and subspaces are complex. For a density $\rho$, let $P_S$ be its actual support projection and $Q=I-P_S$; powers at zero eigenvalues are zero for every positive exponent. Write
+
+$$
+\begin{gathered}
+p'=p/(p-1),\qquad r=\min(1/p,1/p')\in(0,1/2],\qquad b=1-r,\qquad P=pp'=1/(rb),\\
+X_j=e^{\beta_j},\qquad \gamma_j=\frac{P}{2(1+X_j)},\qquad
+d_j=\frac{\operatorname{diag}(1,X_j)}{1+X_j},\qquad
+z_j=\operatorname{Tr}(\rho J_jJ_j^\ast),\qquad \beta_*=\max_j\beta_j,\\
+\alpha=A_p(\beta_*),\qquad
+A_p(\beta)=\frac{P(1-e^{-r\beta})(1-e^{-b\beta})}{2\beta(1-e^{-\beta})}\quad(\beta>0),\qquad A_p(0)=\tfrac12.
+\end{gathered}
+$$
+
+Exchanging $p,p'$ swaps the two directed terms and leaves the original expression invariant, so using the smaller reciprocal exponent does not change it. Wu v1 (3.54)–(3.55) becomes exactly
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[1+(X_j-1)z_j
+-X_j^b\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)
+-X_j^r\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)\right],\\
+\Delta(\rho)&=E_1(\rho)+E_2(\rho)-\alpha D(\rho\Vert d_1\otimes d_2),\\
+D(\rho\Vert d_1\otimes d_2)&=-S(\rho)+\sum_{j=1}^2\left[\beta_jz_j+\log(1+e^{-\beta_j})\right].
+\end{aligned}
+\tag{220.1}
+$$
+
+The coefficient is the original absolute coefficient: $0<\alpha\le1/2$ at finite temperatures. Indeed
+
+$$
+A_p(\beta)=\frac{P}{\beta[\coth(r\beta/2)+\coth(b\beta/2)]}.
+$$
+
+For $c>0$, $\beta\coth(c\beta)$ increases, because $\sinh x\cosh x>x$ for $x>0$ (differentiate their difference). Its limit at zero is $1/c$. Thus $A_p$ is nonincreasing from $1/2$, and $\alpha\le A_p(\beta_j)$. No coefficient renormalization or commuting replacement for $J_2$ is made.
+

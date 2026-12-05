@@ -1,0 +1,50 @@
+**Theorem 224.1 (uniform weighted physical bound).** For every real $p>1$, every finite nonnegative temperature pair and every density of rank at most two, retain the original absolute coefficient $\alpha=A_p(\beta_*)\le1/2$ and put
+
+$$
+s_j=e^{-\beta_j},\qquad A_j=e^{-r\beta_j},\qquad B_j=e^{-b\beta_j},\qquad
+\ell_j=\operatorname{Tr}(\rho J_jQJ_j^\ast).
+$$
+
+Then
+
+$$
+\frac{\Delta(\rho)}P\ge\frac12\sum_{j=1}^2[A_j\ell_j-2rA_j-3B_j].
+\tag{224.1}
+$$
+
+In particular, a negative deficit entails
+
+$$
+L(\rho)\le\sum_{j=1}^2e^{r(\beta_*-\beta_j)}
+\left[2r+3e^{-(b-r)\beta_j}\right].
+\tag{224.2}
+$$
+
+Proof. For $\beta_*>0$, the exact coefficient gives
+
+$$
+\frac{\alpha\beta_j}P
+=\frac{\beta_j}{\beta_*}\frac{(1-e^{-r\beta_*})(1-e^{-b\beta_*})}{2(1-e^{-\beta_*})}
+\le\frac{\beta_j}{2\beta_*}(1-e^{-r\beta_*})
+\le\frac{1-e^{-r\beta_j}}2.
+\tag{224.3}
+$$
+
+The first inequality uses $b\le1$; the second uses concavity of $1-e^{-rx}$ and its zero value at zero. At $\beta_*=0$ both temperature-field sides vanish.
+
+Set $T_j=\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)$ and $V_j=\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)$. The rank-two power estimate used in Theorem 221.2 yields
+
+$$
+0\le T_j\le\operatorname{Tr}(\rho J_jP_SJ_j^\ast)+2r,
+\qquad 0\le V_j\le1.
+$$
+
+For the second bound, Schatten Hölder with reciprocal exponents $r,b$ gives $|\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)|\le\|\rho^r\|_{1/r}\|J_j\rho^bJ_j^\ast\|_{1/b}\le1$; positivity gives its sign. Divide the exact energy (220.1) by $P/2$ to obtain
+
+$$
+\frac{2E_j}P=\frac{z_j+s_j(1-z_j)-A_jT_j-B_jV_j}{1+s_j}
+\ge z_j-A_j\operatorname{Tr}(\rho J_jP_SJ_j^\ast)-2rA_j-B_j-s_j.
+$$
+
+Indeed dropping $s_j(1-z_j)$ is harmless, and division of a numerator at most one by $1+s_j$ loses at most $s_j$. On subtracting the exact joint relative entropy, (224.3) bounds its occupation field by $(1-A_j)z_j$. Its intrinsic contribution is nonnegative. The absolute bound $\alpha\le1/2$ gives $2\alpha/P\le1/P=rb\le r$, so its logarithmic term costs at most $rs_j$. Since $z_j-\operatorname{Tr}(\rho J_jP_SJ_j^\ast)=\ell_j$ and $s_j\le B_j$, the total remaining error $B_j+(1+r)s_j$ is at most $3B_j$. This proves (224.1). If $\Delta<0$, divide the resulting weighted leakage bound by $\min_jA_j=e^{-r\beta_*}$ to obtain (224.2). $\square$
+

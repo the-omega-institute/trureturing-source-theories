@@ -1,0 +1,51 @@
+**Theorem 222.1 (raising classification with optimal distance exponent).** Every density of rank at most two satisfies
+
+$$
+d_1(\rho,\mathcal I)\le2\sqrt2\,L(\rho)^{1/4}.
+\tag{222.1}
+$$
+
+The exponent $1/4$ cannot be increased, even restricting to actual rank two; no optimality of the displayed prefactor is asserted. The two-dimensional subspaces invariant under both $C_1,C_2$ are exactly $\operatorname{span}\{g,u\}$ with unit one-particle $u$. Thus at rank two, $L=0$ is equivalent to $\rho\in\mathcal I$. At rank one, $L=0$ holds only for $|g\rangle\langle g|$.
+
+Proof. Put $a=\langle f,\rho f\rangle$, $\mu=\lambda_{\min}(R\rho R|_{\operatorname{ran}R})$ and $q=\|Qg\|^2$. We first prove $a^2\le L$ and $\mu^2\le L$.
+
+For a unit $\psi\in\operatorname{ran}P_S$, temporarily order its coordinates as $(f,|10\rangle,|01\rangle,g)$ and write $\psi=(s,u_1,u_2,z)$. The signed creation columns are $C_1\psi=(0,s,0,u_2)$ and $C_2\psi=(0,0,s,-u_1)$. The four three-row minors of $[\psi,C_1\psi,C_2\psi]$ are $s^3,-s^2u_1,-s^2u_2,s^2z$. Their squared absolute values sum to $|s|^4$. By the Gram determinant identity this is the determinant of the two-column Gram matrix after projecting the creation columns off $\psi$. That Gram matrix is at most $I$: the CAR relation bounds $\|c_1C_1+c_2C_2\|\le\|(c_1,c_2)\|_2$. Its smaller eigenvalue is consequently at least $|s|^4$, including determinant zero. The support has at most one additional line orthogonal to $\psi$, which can remove at most the larger eigenvalue from the total squared column norms. Thus $\sum_j\|QC_j\psi\|^2\ge|s|^4$. Averaging in the eigenvectors and Jensen yield $L\ge\sum_i\lambda_i|\langle f,\psi_i\rangle|^4\ge a^2$.
+
+If $q>0$, take the unit $\xi=Qg/\sqrt q\in\operatorname{ran}Q$, so $\langle\xi,g\rangle=\sqrt q$. Its two creation overlaps form the row
+
+$$
+s(\langle\xi,10\rangle,\langle\xi,01\rangle)+\sqrt q\,(u_2,-u_1).
+$$
+
+Apply this row to a unit column annihilated by its first fixed row. The resulting squared absolute value is $q$ times a squared overlap of $R\psi$ with a fixed unit one-particle vector. It is bounded above by $\sum_j\|QC_j\psi\|^2$. Averaging shows $L\ge q\mu$.
+
+Also $\mu\le q$. At rank one $\mu=0$, and at $q=1$ the assertion follows from $\rho\le I$. At rank two with $q<1$, let $p_g=P_Sg/\sqrt{1-q}$ and choose unit $\chi\in\operatorname{ran}P_S$ orthogonal to $p_g$; then $\chi\perp g$. Choose a unit one-particle vector $v$ perpendicular to $R\chi$. Since $\rho\le P_S$,
+
+$$
+\mu\le\langle v,\rho v\rangle\le\|P_Sv\|^2
+=|\langle p_g,v\rangle|^2\le q,
+$$
+
+the last inequality following because the component of $p_g$ perpendicular to $g$ has squared norm $q$. This includes $q=0$, where $\mu=0$. Combining the cases proves $\mu^2\le L$.
+
+Let $\Pi$ project onto $g$ and a largest eigenvector of $R\rho R$. Its discarded mass is $\delta=1-\operatorname{Tr}(\Pi\rho)=a+\mu\le2\sqrt L$. If $\delta<1$, the density $\Pi\rho\Pi/(1-\delta)$ belongs to $\mathcal I$. Projecting and normalizing a purification of $\rho$ gives overlap $\sqrt{1-\delta}$, hence trace distance at most $2\sqrt\delta$ after partial trace. If $\delta=1$, any density in $\mathcal I$ has distance at most two. This proves (222.1).
+
+Every plane $\operatorname{span}\{g,u\}$ is creation-invariant. Conversely $L=0$ makes each positive-eigenvalue support vector leak zero, so its actual support is creation-invariant; the discarded-mass argument places $\rho$ in $\mathcal I$. At rank two its actual support must be the whole indicated plane. Applying this argument to the normalized projection onto any invariant two-plane proves the claimed classification of planes. An invariant line is killed by both creations, since each is nilpotent; their joint kernel is exactly $\mathbb Cg$, proving the rank-one assertion.
+
+For optimality let $0<s<1$, $b_s=\sqrt{1-s^2}$ and
+
+$$
+\psi_s=sf+b_s|10\rangle,\qquad \chi_s=s|01\rangle-b_sg,\qquad
+\rho_s=(1-s^4)|\psi_s\rangle\langle\psi_s|+s^4|\chi_s\rangle\langle\chi_s|.
+$$
+
+These support vectors are orthonormal and both weights are positive. Here $C_2\psi_s=\chi_s$, $C_1\psi_s=s|10\rangle$ has leakage $s^4$, $C_2\chi_s=0$, and $C_1\chi_s=sg$ has leakage $s^4$, because $\|Qg\|^2=s^2$. Thus $L(\rho_s)=s^4$. Every $\sigma\in\mathcal I$ has zero vacuum row. The norm-one Hermitian test $|f\rangle\langle10|+|10\rangle\langle f|$ gives
+
+$$
+\|\rho_s-\sigma\|_1\ge2(1-s^4)s\sqrt{1-s^2}.
+$$
+
+As $s\downarrow0$ this excludes any bound $C L^\theta$ with fixed $C$ and $\theta>1/4$. $\square$
+
+Membership in $\mathcal I$ does not itself imply zero actual-support leakage at rank one. For a unit $v=cu+dg$ in one of the planes, $|c|^2+|d|^2=1$, direct creation gives $L(|v\rangle\langle v|)=|c|^4$. For example $|10\rangle\langle10|\in\mathcal I$ has $L=1$. Its containing two-plane is invariant; its actual one-dimensional support is not.
+
