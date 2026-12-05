@@ -1,0 +1,16 @@
+## 399. Sources, analytic checks and remaining scope
+
+This appendix is attributed to the supplied research and its editorial proof checking, with literature status repo-derived and no external priority claim. The principal proof is *interpolation-proof.txt* in the persistent research directory
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-optimized-rotated-benchmark-20261205/.
+The matching general witness is *coherent-proof.txt*; the commuting-pool estimate and witness are *proof.txt* in that same directory. Their exact input SHA-256 values are, respectively:
+
+- interpolation-proof.txt: 0ceee8055b3c7e4f55710eb8e344e688696f824adbc4d5c2d27e918cbe527abd.
+- coherent-proof.txt: 53bf259faf5139ed646fbeb8e59dc9512376cf64383ff08860f7cd2575a18ef2.
+- proof.txt: 6ef97619e165bfe211bd7c5b0e78d5b9ca2e3087f54bfa3aa6d3cf32c2190f4e.
+
+The Theory intake revision is 5e00f85b558746c7663cff2d9ea3b7429713e37b; the research records main revision 1d3c3c318f006f3a68b0b2b80353d8bf1ee6d04c. The published universal source-recovery input is precisely [arXiv:1509.07127v3, Theorem 2.1 and Remark 2.2](https://arxiv.org/abs/1509.07127v3). The sign reversal of its half-parameter rotations is accounted for in §391. First-volume §§11–12 supply the already published forward comparison and obstructions, not the reverse theorem proved here. Existing authorship and source licensing remain in force.
+
+The evidence here is analytic. Transcription checks include the right-support GNS space, the singular-strip convention, the exact amplitude identity, Harnack's factor, the exponential half-moment, the qubit fidelity denominator, true retained marginals, the exact entropy equalities, and both physical collective tests. The older open-step sentences at the ends of the two witness inputs describe their earlier state: Theorem 393.1 supplies the general upper bound they leave open, and Theorem 396.1 supplies the matching commuting-class upper bound. No numerical replay, independent review approval, Lean verification, frozen coverage or formal acceptance is claimed for this appendix; independent review is in progress.
+
+The sharp powers concern the actual specified averaged decoder on the recomputed ordinary benchmark. They neither assert optimal constants nor force the same error on an optimized decoder. In fact the lower witnesses have a single ordinary decoder exact on both hypotheses. The shared-time and independent-average experiment bounds are separate statements with the exact source prior $\pi$, benchmark prior $1-\pi$, and bounded physical window $N\Delta=O(1)$; the positive lower limits use $N\Delta\to\lambda\in(0,\infty)$. No strict-excess score witness is supplied. Constructing bounded-output compressors with the budgets in Proposition 395.1 for every strict input, and deciding unrestricted $C(2)=6$, remain open.
+

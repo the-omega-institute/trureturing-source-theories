@@ -1,0 +1,19 @@
+**Lemma 392.2 (the strip values are the actual decoder amplitudes).** In the setting of Lemma 392.1 let $U_X(t)$ be $X^{it/2}$ on its support, extended by the identity on its kernel. Then
+
+$$
+\begin{aligned}
+F(1/2+it)
+&=\sigma^{1/4}U_\sigma(t)U_S(t)^\dagger
+L\,U_S(t)U_\sigma(t)^\dagger\sigma^{1/4},\\
+\mathcal R_t(Y_1)-Y
+&=\sigma^{1/4}\bigl(F(1/2+it)-F_0\bigr)\sigma^{1/4},\\
+\|\mathcal R_t(Y_1)-Y\|_1
+&\le\|F(1/2+it)-F_0\|_2.
+\end{aligned}
+\tag{392.6}
+$$
+
+Proof. In (392.2), $B^{-(1/2+it)/2}\xi=B^{-it/2}v$. This is
+$\sigma'^{-it/2}\Pi'L\Pi'\sigma'^{it/2}\sqrt{\sigma'}$.
+Apply $J$ and then $A^{1/4+it/2}$, whose right inverse is supported. The end factors and $\Pi\le\Pi_S$ remove the implicit $\Pi_S$ projections, giving the first identity. In (391.2) the two square roots in $Y_1$ cancel the supported inverse square roots of $\sigma'$. Partial-trace adjunction then gives the second identity. Schatten Hölder with exponents $4,2,4$ gives the last inequality, since $\|\sigma^{1/4}\|_4^2=1$. In particular $\mathcal R_0(Y_1)=Y$ exactly. $\square$
+

@@ -1,0 +1,43 @@
+**Definition 391.1 (actual states, loss and decoder).** Let $E,F,R$ be arbitrary nonzero finite-dimensional Hilbert spaces. Let $\rho,\sigma$ be densities on $E\otimes R$ with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Put $P=\operatorname{Tr}_E\rho$, $Q=\operatorname{Tr}_E\sigma$, and let $T:E\to F$ be CPTP, with $\Phi=T\otimes\mathrm{id}_R$. Write
+
+$$
+\begin{aligned}
+\rho'&=\Phi(\rho),&\sigma'&=\Phi(\sigma),&L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt{\sigma}(I_E\otimes L)\sqrt{\sigma},&
+Y_0&=\Phi(Y),&
+Y_1&=\sqrt{\sigma'}(I_F\otimes L)\sqrt{\sigma'},\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),&
+\Delta_T&=D(\rho'\Vert\sigma')-D(P\Vert Q),&
+a&=\Delta-\Delta_T,\\
+\Gamma&=\operatorname{Tr}(I_F\otimes L)(Y_1-Y_0).
+\end{aligned}
+\tag{391.1}
+$$
+
+All inverse powers are on supports. In particular one may restrict $R$ to $\operatorname{supp}Q$, which also contains $\operatorname{supp}P$. Thus $L$ need not be faithful, and neither joint reference needs to be faithful. The quantities $Y,Y_0,Y_1$ are densities, $0\le\Delta_T\le\Delta$, and $a$ is the actual discarded joint relative entropy. Throughout this appendix $N$ is a positive integer copy number, $\|\cdot\|_1$ is unhalved, $d_1(U,V)=\|U-V\|_1/2$, $f(U,V)=\|\sqrt U\sqrt V\|_1$, and $d_{\rm B}^2(U,V)=2(1-f(U,V))$ for densities.
+
+On the support $\Pi'=\operatorname{supp}\sigma'$ define
+
+$$
+\begin{aligned}
+\mathcal R_t(X)
+&=\sigma^{(1+it)/2}\Phi^\dagger\!
+\left(\sigma'^{-(1+it)/2}X\sigma'^{-(1-it)/2}\right)
+\sigma^{(1-it)/2},\\
+\beta(t)&=\frac{\pi}{2(\cosh(\pi t)+1)},&
+\overline{\mathcal R}&=\int_{\mathbb R}\beta(t)\mathcal R_t\,dt.
+\end{aligned}
+\tag{391.2}
+$$
+
+These maps are CP and trace preserving on $\Pi'$. Fix a density $\omega$ on the input and extend each map to the whole output carrier by adding $\operatorname{Tr}((I-\Pi')X)\omega$; the displayed formula already discards the cross terms. This gives CPTP maps and does not change any state used here. The decoder is precisely the universal average in Junge, Renner, Sutter, Wilde and Winter, [arXiv:1509.07127v3](https://arxiv.org/abs/1509.07127v3), Theorem 2.1 and Remark 2.2. Our $\mathcal R_t$ is their $\mathcal R_{\sigma,\Phi}^{-t/2}$; the change $t\mapsto-t$ leaves the average unchanged because $\beta$ is even.
+
+In particular, the cited theorem and Remark 2.2 imply
+
+$$
+f(\rho,\overline{\mathcal R}(\rho'))\ge e^{-a/2}.
+\tag{391.3}
+$$
+
+Only this source recovery inequality and the specified averaging density are imported from that paper. The benchmark estimates below are proved here.
+

@@ -1,0 +1,104 @@
+**Theorem 396.1 (sharp $2/3$ power for the actual averaged reverse).** Restrict $R$ to a qubit. Suppose $\sigma$ is block diagonal on classical environmental labels $j$ and $T$ pinches and pools those labels into $g$. In each pool the reference qubit blocks commute; their common eigenbasis may depend on $g$. The source may be any supported state. Then
+
+$$
+d_{\rm B}^2(Y,\overline{\mathcal R}(Y_1))
+\le\min\{2,2\Gamma^{2/3}\}.
+\tag{396.1}
+$$
+
+The exponent $2/3$ is optimal in this class with faithful pairs, uniformly faithful $Q$, and a fixed three-to-two flag pooling. Consequently the benchmark bound for $\mathcal A_N$ in Theorem 394.1 improves to $\min\{1,\sqrt{2N\Gamma^{2/3}}\}$, and its reverse error vanishes if $a=o(\Delta)$ and $\Gamma=o(\Delta^{3/2})$ in the bounded $N\Delta$ window. The general shared-time bound (394.3) still applies. The stronger forward estimate for these sector erasures is first-volume Theorem 11.4.
+
+Proof. Ignore zero reference weights. In one pool write its reference mass as $w>0$, its conditional weights as $u_j$, and
+
+$$
+A_j=\operatorname{diag}(p_j,1-p_j),\quad
+A=\operatorname{diag}(p,1-p),\quad p=\sum_j u_jp_j.
+$$
+
+In this pool's eigenbasis put $L=\left(\begin{smallmatrix}l_0&l\\\bar l&l_1\end{smallmatrix}\right)$ and
+
+$$
+\mu=l_0p+l_1(1-p),\quad
+m_j=l_0p_j+l_1(1-p_j),\quad
+c_j=l\sqrt{p_j(1-p_j)}.
+$$
+
+The original branch benchmark is $wu_j B_j$, with diagonal $(l_0p_j,l_1(1-p_j))$, off-diagonal $c_j$, and trace $m_j$. The ordinary branch recovery Kraus matrix is $\sqrt{u_j}\sqrt{A_j}A^{-1/2}$. Hence the branch of $\mathcal R_t(Y_1)/(wu_j)$ fixes this diagonal and multiplies $c_j$ by
+
+$$
+\exp\left[\frac{it}{2}\log\frac{p_j(1-p)}{(1-p_j)p}\right].
+\tag{396.2}
+$$
+
+Scalar reference weights cancel. If $p_j\in\{0,1\}$ this off-diagonal is zero. If $p\in\{0,1\}$ every positive-weight block has the same one-dimensional support, and both error and defect vanish. Otherwise set $a_j=p_j/p$, $b_j=(1-p_j)/(1-p)$. For $a_jb_j>0$, averaging (396.2) gives the multiplier
+
+$$
+\kappa_j=\varphi\left(\tfrac12\log(a_j/b_j)\right),\qquad
+\varphi(v)=v/\sinh v,\quad\varphi(0)=1.
+\tag{396.3}
+$$
+
+Indeed $z=e^{\pi t}$ transforms the Fourier integral of $\beta$ into
+$\int_0^\infty z^{iv/\pi}(1+z)^{-2}\,dz$; the Euler beta integral and reflection identity give $v/\sinh v$. Thus $0<\kappa_j\le1$. The pool Gram defect is exactly
+
+$$
+\Gamma_g=w|l|^2\sqrt{p(1-p)}
+\sum_j u_j(\sqrt{a_j}-\sqrt{b_j})^2.
+\tag{396.4}
+$$
+
+To see this, the diagonal contribution cancels and the off-diagonal contribution is
+$2w|l|^2[\sqrt{p(1-p)}-\sum_j u_j\sqrt{p_j(1-p_j)}]$.
+Use $\sum u_ja_j=\sum u_jb_j=1$.
+
+For positive $2$ by $2$ matrices $B,\bar B$ of equal trace $m$, with $\bar B$ multiplying the off-diagonal $c$ by $\kappa\in[0,1]$, the exact identity
+$f(B,\bar B)^2=\operatorname{Tr}(B\bar B)+2\sqrt{\det B\det\bar B}$
+and $\det\bar B\ge\det B$ imply, with $k=1-\kappa$,
+
+$$
+2(m-f(B,\bar B))
+\le\frac{4k|c|^2}{m(1+\sqrt{1-2k|c|^2/m^2})}.
+\tag{396.5}
+$$
+
+This includes singular $B$. Zero $m$, $l$, or $\mu$ contributes zero; a branch with $a_jb_j=0$ also contributes zero. For a remaining branch omit $j$ and, by swapping the two coordinates if necessary, let $r=\sqrt{a/b}>1$. Put
+
+$$
+\theta=l_0p/\mu,\qquad z=\frac{\theta a}{\theta a+(1-\theta)b}.
+$$
+
+Positivity of $L$ gives $|c|^2/m^2\le z(1-z)$. Also
+
+$$
+\begin{aligned}
+k&\le\frac{(r-1)^2}{r^2+1},&
+1+\sqrt{1-2kz(1-z)}&\ge 2-kz,\\
+\frac{ab}{(\theta a+(1-\theta)b)(\sqrt a-\sqrt b)^2}
+&=\frac{r^2(1-z)+z}{(r-1)^2},&
+1-r^{-2}&\ge k/2.
+\end{aligned}
+\tag{396.6}
+$$
+
+The first inequality is $\sinh v\le v\cosh v$ for $v=\log r\ge0$; the second follows by squaring $1-kz$. The last follows directly from the first. Since
+$r^2(1-z)+z\le r^2(1-kz/2)$ and $kr^2/(r-1)^2\le1$, substituting (396.6) into (396.5) gives
+
+$$
+2(m_j-f(B_j,\bar B_j))
+\le\frac{2p(1-p)}{\mu}|l|^2
+(\sqrt{a_j}-\sqrt{b_j})^2.
+\tag{396.7}
+$$
+
+The case $a=b$ is exact equality of the states. Multiply (396.7) by $wu_j$ and sum. Additivity and homogeneity of root fidelity on subnormalized direct-sum blocks bound the pool contribution by $2\sqrt{p(1-p)}\Gamma_g/\mu$. Since $\operatorname{Tr}QL=1$ and $Q\le I$, $\operatorname{Tr}L\ge1$. Hence
+$\mu\ge\min(p,1-p)\operatorname{Tr}L\ge\min(p,1-p)\ge p(1-p)$.
+The contribution is therefore at most $2\Gamma_g/\sqrt\mu$, and trivially at most $2w\mu$. Thus it is at most
+
+$$
+(2w\mu)^{1/3}(2\Gamma_g/\sqrt\mu)^{2/3}
+=2w^{1/3}\Gamma_g^{2/3}.
+\tag{396.8}
+$$
+
+Hölder, $\sum_gw_g=1$, and $\sum_g\Gamma_g=\Gamma$ prove (396.1). If $Q$ has rank one, restriction to its support makes the retained system one dimensional and $L=I$, so the assertion is immediate. Section 398 supplies the faithful sharpness family. $\square$
+

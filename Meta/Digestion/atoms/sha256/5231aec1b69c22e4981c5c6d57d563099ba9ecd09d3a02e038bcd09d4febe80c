@@ -1,0 +1,86 @@
+**Theorem 398.1 (sharp commuting-pool order at the actual loss scale).** A fixed three-to-two environmental flag pooling has faithful pairs with uniformly faithful retained $Q$ and
+
+$$
+\Delta_T=\Delta\sim\tfrac32e,\qquad
+\Gamma\sim g_*e^{3/2},\quad
+g_*=1-\frac{\sqrt{1/2}+\sqrt{3/2}}2>0,
+\qquad
+d_{\rm B}^2(Y,\overline{\mathcal R}(Y_1))\asymp e.
+\tag{398.1}
+$$
+
+For every $N\Delta\to\lambda\in(0,\infty)$, $\mathcal A_N$ has benchmark half-trace error bounded away from zero. The ordinary decoder recovers the source and benchmark exactly. Thus $a=o(\Delta)$ and $\Gamma=o(\Delta)$ alone do not suffice for this averaged decoder, even in the commuting-pool class.
+
+Proof. Write $e=x^2$ with $0<x<1/2$, $a_+=1/2$, $a_-=3/2$, and
+
+$$
+A_s=\operatorname{diag}(a_se,1-a_se),\qquad
+v=(\sqrt{1-e},\sqrt e)^{\mathsf T},\qquad P=vv^\dagger.
+$$
+
+On flags $B,+,-$ let the reference blocks be $P/2,A_+/4,A_-/4$ and the source be $P$ on $B$, zero elsewhere. Keep $B$ and pool $+,-$ into one rare label. The rare output reference is $\operatorname{diag}(e,1-e)/2$ and the actual retained reference is
+
+$$
+Q=(I+sX_R)/2,\qquad s=\sqrt{e(1-e)}.
+\tag{398.2}
+$$
+
+Both joint divergences equal $\log2$, so $a=0$. Since $\langle v,X_Rv\rangle=2s$,
+
+$$
+\Delta=\Delta_T=\tfrac12\log(1-s^2)+2s\operatorname{artanh}s
+=\tfrac32e+O(e^2).
+\tag{398.3}
+$$
+
+For the actual likelihood $L=uu^\dagger$, $u=Q^{-1/2}v$, binomial expansion gives
+$L_{00}\to2$, $L_{11}/e\to1/2$, and $L_{01}/x\to1$.
+Formula (396.4), with rare mass $1/2$, gives
+
+$$
+\Gamma=|L_{01}|^2\sqrt e\left[
+\sqrt{1-e}-\frac{\sqrt{a_+(1-a_+e)}+\sqrt{a_-(1-a_-e)}}2
+\right]\sim g_*e^{3/2}.
+\tag{398.4}
+$$
+
+Let $M_s$ and $C_s$ be the trace and off-diagonal entry of the actual subnormalized original rare benchmark branch $Y_s=\sqrt{A_s}L\sqrt{A_s}/4$. Then
+
+$$
+M_s/e\longrightarrow(2a_s+1/2)/4,\qquad
+C_s/e\longrightarrow\sqrt{a_s}/4.
+\tag{398.5}
+$$
+
+Its averaged decoded branch has the same diagonal and attenuates $C_s$ by $\kappa_s\to\kappa_s^*=\varphi(\tfrac12\log a_s)<1$. Since $Y_s$ is rank one, its support complement has zero original mass and decoded mass
+$\ell_s=2(1-\kappa_s)|C_s|^2/M_s$. Thus
+
+$$
+\ell/e\longrightarrow
+L_*=\sum_{s=\pm}\frac{(1-\kappa_s^*)a_s}{2(2a_s+1/2)}>0,
+\qquad\ell=\sum_s\ell_s.
+\tag{398.6}
+$$
+
+The bright benchmark is fixed. The direct-sum root-fidelity identity is
+
+$$
+d_{\rm B}^2(Y,\overline{\mathcal R}(Y_1))
+=\sum_s2M_s\left(1-\sqrt{1-\ell_s/M_s}\right).
+\tag{398.7}
+$$
+
+It lies between $\ell$ and $2\ell$, proving the one-copy order and divergence of $d_{\rm B}^2/\Gamma^\alpha$ for every $\alpha>2/3$. On each copy measure the two rare support complements and declare a hit in either. The input benchmark never hits, while the averaged decoded benchmark hits with probability $\ell$. Therefore
+
+$$
+\liminf d_1\bigl(Y^{\otimes N},\mathcal A_N(Y_1^{\otimes N})\bigr)
+\ge1-e^{-2\lambda L_*/3}>0
+\quad\text{if }N\Delta\to\lambda\in(0,\infty).
+\tag{398.8}
+$$
+
+For faithfulness, replace the bright reference $P$ by
+$(1-x^8)P+x^8(I-P)$, retaining its weight. This leaves $a=0$, changes $Q,L$ by $O(x^8)$, and gives a uniformly positive marginal floor. Rare reference blocks and phases are unchanged, so rare benchmarks and their decoded blocks change by $O(x^8)$. The bright benchmark is still exactly fixed and changes by $O(x^4)$ by the square-root inequality. Now mix the source with weight $x^8$ of the new reference. Its rare blocks are proportional to their references, so the direct-sum entropy formula still gives $a=0$ exactly. The new reference has least eigenvalue at least $c x^8$ for small $x$, and entropy continuity bounds the change in $\Delta$ by $O(x^8|\log x|)$. Adding the identity to the likelihood multiplies the new Gram form by $(1-x^8)^2$ and changes each benchmark by $O(x^8)$.
+
+These bounds preserve (398.1): the preliminary Gram change is $O(x^4)=o(x^3)$, and Bures distances change by $O(x^2)=o(x)$. They also preserve the product test, since $N x^4\to0$ at bounded $N\Delta$. Ordinary recovery is exact on the bright block and on every rare source block proportional to the reference; $\mathcal R_0(Y_1)=Y$ holds as before. The positive lower bound is consequently an error of this universal averaging operation, not a lower bound against all possible common decoders. $\square$
+

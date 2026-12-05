@@ -1,0 +1,29 @@
+**Proposition 395.1 (specified-compressor score transfer).** Let $\eta>0$, $\Delta>0$, and
+$\|\rho-Y\|_1^2>(6+\eta)\Delta$. If the actual compressor satisfies
+
+$$
+2\sqrt{1-e^{-a}}+C\sqrt{\Gamma}
+<
+\bigl(\sqrt{6+\eta}-\sqrt{6+\eta/2}\bigr)\sqrt{\Delta},
+\tag{395.1}
+$$
+
+then $\Delta_T>0$ and
+
+$$
+\frac{\|\rho'-Y_1\|_1^2}{\Delta_T}>6+\eta/2.
+\tag{395.2}
+$$
+
+For fixed $\eta$, $a=o(\Delta)$ and $\Gamma=o(\Delta)$ suffice along a strict-excess sequence with $\Delta\to0$. This is a criterion for a chosen compressor; it does not construct a bounded-dimensional compressor for all strict inputs.
+
+Proof. Apply the triangle inequality through the same $\overline{\mathcal R}$ and use contraction:
+
+$$
+\|\rho-Y\|_1
+\le 2\sqrt{1-e^{-a}}+\|\rho'-Y_1\|_1+C\sqrt{\Gamma}.
+\tag{395.3}
+$$
+
+The premise gives $\|\rho'-Y_1\|_1>\sqrt{6+\eta/2}\sqrt{\Delta}$. If $\Delta_T=0$, ordinary Petz equality for the retained partial trace gives $\rho'=Y_1$, a contradiction. Now $0<\Delta_T\le\Delta$ proves (395.2). The little-oh assertion follows from $1-e^{-a}\le a$. This one-copy score criterion demands less Gram control than the collective window (394.6). $\square$
+
