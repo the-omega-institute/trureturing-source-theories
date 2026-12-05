@@ -123,5 +123,11 @@
   "append_anchor": true,
   "old_source_lines": 4871,
   "all_existing_source_atom_metadata_bytes_unchanged": true,
-  "all_changed_paths_are_new": true
+  "all_changed_paths_are_new": true,
+  "capacity": "PASS; native 5000-line gate",
+  "reader_build": "PASS; new source in catalogue",
+  "reader_main_read_only_revision": "0400a316c14cdef6b9efd756f2ddab9d91cbbd1e",
+  "editor_complex_orbit": "PASS; 27 exact Gaussian-rational frames and independently evaluated signed spectral cells",
+  "povm_independent_replay": "PASS; byte-identical output",
+  "phase_independent_replay": "PASS; exact mathematical fields identical"
 }

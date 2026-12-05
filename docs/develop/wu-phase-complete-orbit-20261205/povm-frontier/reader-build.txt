@@ -1,0 +1,4 @@
+
+> build
+> node build.mjs /Users/macstudio/omega/trureturing
+
