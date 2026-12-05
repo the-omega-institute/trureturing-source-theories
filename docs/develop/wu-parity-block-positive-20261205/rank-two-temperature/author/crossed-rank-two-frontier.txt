@@ -1,0 +1,133 @@
+First-order obstruction to the common-spectrum optimizing families
+
+Consider the fixed assigned spectra (λ_e,0), (λ_o,0), where
+λ_e=(1+h)/2 and λ_o=(1−h)/2. The real variable h is near zero.
+The allowed eigenframes and local cold rotations are exactly
+those of Theory #463. Keep its signed jumps and full entropy.
+Set r=1/p, b=1−r, T_j=t_j^(p−1)+t_j, and
+
+  M=λ_e^b λ_o^r+λ_e^r λ_o^b,
+  D=λ_e^b λ_o^r−λ_e^r λ_o^b,
+  H_j=γ_j(t_j^p−1)−αβ_j,
+  b_j=H_j/2, d_j=[γ_j(t_j^(p−1)−t_j) D−h H_j]/2,
+  k_j(h)=γ_j T_j M/8, J_c(h)=γ_c T_c(1−M)/4.
+
+In coordinates z=cos m, q=sin m, w=1−2v, s=sin δ,
+c=cos δ≥0, u=wq, the exact phase-minimized objective is
+
+  C_0(h)−2k_c(h)−J_c(h)(1−w²)
+  +2k_w(h)z²+2k_c(h)u²−2(k_w(h)−k_c(h))s²
+  +b_w z c−b_c u s+d_w q s−d_c w z c.                      (1)
+
+For example, the two warm trace coefficients before a cold
+rotation are [M(1−xy)±D(x−y)]/4, and the cold ones are
+[M(1+xy)±D(x+y)]/4. Rotation multiplies their respective
+cold differences by w, and adds v(1−v)(1−M/2) to the average
+cold constant. The signed corner term is
+−γ_c T_c M v(1−v)√(1−x²)√(1−y²)/2.
+Occupations are 1/2+(λ_e x+λ_o y)/2 and
+1/2+w(λ_e x−λ_o y)/2. These formulas give (1) by substitution,
+with the entropy of the fixed spectrum in C_0(h).
+They apply to genuinely rank-two densities. All changing
+variables in (1) are physical and can attain the phase optimum.
+
+At h=0 the common-spectrum result applies with
+a_j=b_j/2, k_j=k_j(0). Take the strictly positive cubic
+example t_w=25/16, t_c=5/4. The exact values are
+  (a_w,k_w)=(1404675/8420867,225/1924),
+  (a_c,k_c)=(4121/40992,15/112).
+Both a_j/(2k_j) lie strictly between zero and one, and k_w<k_c.
+In particular G=a_w²/(2k_w)−a_c²/(2k_c)−2(k_w−k_c)>0,
+since a_w>a_c>0. The symmetric Hadamard family uniquely
+minimizes among the two common-spectrum attaining branches.
+Its gap above the global minimum is zero, whereas the other
+branch has the strict gap G.
+
+For small h, the best equal-frame cold Hadamard value is
+attained at z_h=−b_w/(4k_w(h)), with s=w=0. Put q_0=sqrt(1−z_0²)>0.
+With w=0, vary s while retaining z_h. The objective difference
+from that best symmetric value is exactly
+
+  b_w z_h(√(1−s²)−1)
+    −2(k_w(h)−k_c(h))s² + d_w sqrt(1−z_h²) s.
+
+Here M=1+O(h²) and D=(b−r)h+O(h³), so d_w=D_w h+O(h³) with
+  D_w=[γ_w(t_w²−t_w)/3−H_w]/2=−2232900/8420867 ≠ 0.
+Set B=a_w²/(2k_w)−2(k_w−k_c)>0, and choose
+  s=−D_w q_0 h/(2B).
+For all sufficiently small |h| this is physical with the
+same real phase as above and (z_h^2+s^2<1).
+The change is
+  −D_w² q_0² h²/(4B) + O(h⁴).
+In particular the whole unrestricted parity-frame family
+has a strictly smaller value than its best equal-frame
+Hadamard state when h is nonzero and sufficiently small.
+The opposite-diagonal family lies a positive amount above
+this value by continuity and the gap G at h=0. Thus the
+two attaining families from the common-spectrum problem
+fail to attain the minimum after an arbitrarily small
+split between these two rank-one block spectra.
+
+The original sign in this small neighborhood holds by the
+positive margin estimate in unequal-temperature-minimum.txt.
+This construction separates attaining mechanisms within
+the original physical family.
+
+A uniform crossed rank-two sign sector
+
+There is a larger sign sector that includes the whole assigned
+crossed rank-two spectrum range. It holds for every real p>1,
+every 0≤β_w≤log 3, every finite β_c≥0, every physical pair
+of complex block frames, and every local cold rotation.
+
+Write δ_j for the actual one-mode deficit at reference d_j
+and common coefficient α. For the four diagonal frame choices,
+the states after cold rotation O are
+
+  P_0 ⊗ O diag(λ_e,λ_o) O*,
+  P_1 ⊗ O diag(λ_o,λ_e) O*,
+  diag(λ_e,λ_o) ⊗ O P_0 O*,
+  diag(λ_o,λ_e) ⊗ O P_1 O*.
+
+Here the order is (++),(--),(+-),(-+), and P_i is the i-th
+occupation projection. Each warm factor commutes with Z.
+Thus the two-mode deficit at each of these products is
+δ_w of the warm factor plus δ_c of the cold factor. Wu's
+one-mode theorem and α≤A_p(β_j) make all four nonnegative.
+If g_++ and g_-- are the first and second deficits, then
+
+  sqrt(g_++ g_--) ≥ sqrt(δ_w(P_0) δ_w(P_1)).
+
+Let P=pp'≥4 and X=e^(β_w)∈[1,3]. Since 0<α≤1/2,
+
+  δ_w(P_0)/P ≥ f_0(X)=X/[2(1+X)]−log(1+X)/8,
+  δ_w(P_1)/P ≥ f_1(X)=1/[2(1+X)]−log(1+1/X)/8.
+
+The derivatives are (3−X)/[8(1+X)²] and
+(1−3X)/[8X(1+X)²], respectively. On [1,2], use
+log 2<7/10 and log(3/2)<1/2 to get
+
+  f_0(X)>13/80,  f_1(X)>5/48.
+
+On [2,3], use log 3<9/8 and log(4/3)<1/3 to get
+
+  f_0(X)>37/192,  f_1(X)>1/12.
+
+The bounds log 2<7/10 and log 3<9/8 follow by truncating
+their positive exponential series at degrees three and four.
+The other logarithm bounds are strict log(1+s)<s.
+The products 65/3840 and 37/2304 both exceed 1/64,
+so sqrt(g_++ g_--)>P/8 throughout the sector.
+
+By weighted AM–GM, M≤λ_e+λ_o=1, and
+  γ_c T_c ≤ P/2
+because (t_c−1)(t_c^(p−1)−1)≥0. With v(1−v)≤1/4,
+the actual signed interference is bounded by
+
+  2L(v)=γ_c T_c M v(1−v) ≤ P/8.
+
+The exact geometric-mean criterion in proof.txt now proves
+the desired sign. This proof uses only one of its two
+geometric means and retains the true mixed-state corner
+deficits at the other two vertices to ensure nonnegativity.
+The compact sign argument includes λ_e=0 or λ_o=0 by continuity.

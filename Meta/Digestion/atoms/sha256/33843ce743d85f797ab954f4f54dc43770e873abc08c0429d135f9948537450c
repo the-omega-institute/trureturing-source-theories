@@ -1,0 +1,36 @@
+**Lemma 215.1 (exact nonnegative complementary pure shortfall).** Fix any real $p>1$, finite $\beta\ge0$, and $0\le\alpha\le\alpha_*$. A pure state of empty occupation $z$ has deficit
+
+$$
+q(z)=D_1+Hz-Uz(1-z),\quad
+D_1=\gamma-\alpha\log(1+X^{-1}),\quad
+D_0=\gamma X-\alpha\log(1+X),\quad H=D_0-D_1.
+$$
+
+Its complementary pair has the exact nonnegative maximal shortfall
+
+$$
+\begin{aligned}
+\max\left(0,\max_{0\le z\le1}\{Uz(1-z)-\sqrt{q(z)q(1-z)}\}\right)
+&=B_\alpha:=\max\{0,U/4-q(1/2)\}\\
+&=\max\left\{0,\alpha_*S(d)-(\alpha_*-\alpha)\log(2\cosh(\beta/2))\right\}.
+\end{aligned}
+$$
+
+In particular $B_{\alpha_*}=\alpha_*S(d)$.
+
+Proof. For a rank-one projection both directed traces equal $z(1-z)$, and its relative entropy is $\log(1+X)-\beta(1-z)$. This gives $q$. All its values are nonnegative by the one-mode theorem. Put $h_0=z(1-z)\in[0,1/4]$. Exact multiplication gives
+
+$$
+q(z)q(1-z)=D_0D_1+[H^2-U(D_0+D_1)]h_0+U^2h_0^2.
+$$
+
+Write $B=B_\alpha$. If $B\ge U/4$, or if $h_0\le B/U$, then $Uh_0-\sqrt{q(z)q(1-z)}\le B$ immediately. Otherwise subtract $(Uh_0-B)^2$ from the displayed product. The difference is affine in $h_0$; at $h_0=B/U$ it is the nonnegative product, and at $h_0=1/4$ it is $q(1/2)^2-(U/4-B)^2\ge0$ by the definition of $B$. It is therefore nonnegative between them, and squaring is reversible since $Uh_0-B\ge0$. This proves the upper bound. When $B>0$, $z=1/2$ attains it; when $B=0$, the external maximum with zero is necessary and gives the stated exact quantity.
+
+The midpoint is $q(1/2)=P/4-U/4-\alpha\log(2\cosh(\beta/2))$. Using the identities preceding the lemma and
+
+$$
+S(d)=\log(2\cosh(\beta/2))-(\beta/2)\tanh(\beta/2)
+$$
+
+gives the second formula. All quantities extend continuously to $\beta=0$. $\square$
+

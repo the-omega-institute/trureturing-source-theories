@@ -1,0 +1,111 @@
+**Theorem 218.1 (fixed-exponent high-spectator coverage).** For every fixed real $p>1$ there is a finite sufficient cutoff $B(p)$ such that, for every $\beta_w\ge B(p)$ and every finite $\beta_c\ge0$, the entire physical crossed family of §214 has $\Delta\ge0$, uniformly for $\lambda\in[0,1]$ and all its complex frames and cold unitaries. This is a compactification of the remaining temperature domain at fixed $p$.
+
+A cutoff can be chosen by the following explicit scalar conditions. Put $s=\min(r,b)>0$, $A=P/4$, and
+
+$$
+\varepsilon=[8(P+4)]^{-1/2},\qquad
+R=\max\{\varepsilon,(\log8)/s\},\qquad
+\eta=\min_{\varepsilon\le x\le R}\{P/4-U(x)/2\}>0.
+$$
+
+Here $U(x)=P(e^{rx}+e^{bx})/[2(1+e^x)]$. Choose $B$ large enough that
+
+$$
+\begin{gathered}
+B\ge\max\{2R,2,8\ell,2/s\},\qquad
+A_p(B)\le\min\{1/(16\ell),P/(32\ell)\},\\
+P^2e^{-2sB}\le P/128,\qquad
+A_p(B)\log(2\cosh(R/2))\le\eta,\\
+2e^{-B/2}+2Be^{-sB/2}\le1,\qquad
+\sqrt{1/4+y_Bz_B}\ge3\exp(1)/2,\\
+y_B=e^{B/2},\qquad z_B=(y_B-1)/(y_B+1).
+\end{gathered}
+$$
+
+Every condition is attainable at fixed $p$. This is a sufficient cutoff, with no claim of optimality or uniformity as $p\downarrow1$ or $p\to\infty$.
+
+Proof. The bound $U(x)\le Pe^{-sx}$ follows immediately by bounding the two numerator terms separately. Moreover $U(x)<P/2$ for $x>0$, since $(e^{rx}-1)(e^{bx}-1)>0$; thus $\eta>0$. The coefficient $A_p$ decreases to zero, and $y_Bz_B\to\infty$. The exponential conditions hold on the entire tail: $Be^{-sB/2}$ is nonincreasing for $B\ge2/s$. Hence the displayed inequalities hold for every spectator inverse temperature $W\ge B$ after replacing $B$ by $W$, with $U_w^2\le P^2e^{-2sW}\le P/128$.
+
+Theorem 216.2 already treats $\beta_c\ge W$. It remains to take $x=\beta_c\le W$, so the common coefficient is $\alpha=\alpha_w$.
+
+First consider $0\le x\le\varepsilon$. For every $\alpha\in[0,1/2]$,
+
+$$
+\gamma(X-1)=\frac P2\tanh(x/2)\le Px/4,\qquad
+\gamma|t^{p-1}-t|\le\gamma(X-1)\le Px/4.
+$$
+
+Since $|a-b|\le\max(a,b)$ for $a,b\ge0$, these imply $|H|\le Px/4$, $|H|/2\le Ax$, and $(|H|+\gamma|t^{p-1}-t|)/2\le Ax$. Also $\varepsilon<1<\log3$, so $U_c\ge P/(1+e^x)\ge P/4$, and
+
+$$
+(16+64/P)A^2\varepsilon^2=P/8.
+$$
+
+Use the exact mixed and pure means $m_c,m_P$ and half differences $\eta_c,\eta_P$ from §217. They obey
+
+$$
+|\eta_c|\le Ax|hw|,\qquad |\eta_P|\le Ax|w|,\qquad
+m_c\ge h^2/16,\qquad m_P\ge P/32,\qquad m_w\ge0.
+$$
+
+Indeed $m_c\ge[U_c/(2P)-\alpha\ell]h^2\ge h^2/16$ by Lemma 217.1 and $\phi_c\ge0$. Likewise $m_P\ge U_c/4-\alpha\ell\ge P/32$. The spectator mixed mean is nonnegative by the one-mode theorem.
+
+For $h\ne0$, the difference-of-squares inequality of §217 gives $\sqrt{m_c^2-\eta_c^2}\ge m_c-16A^2x^2w^2$. At $h=0$, $\eta_c=0$ and the same bound holds directly, without division. Applying the product inequality to the first pair of physical corners yields
+
+$$
+\sqrt{g_{++}g_{--}}\ge G_w+m_c-16A^2x^2w^2.
+$$
+
+For the second pair the mean is $m_P+m_w\ge P/32$, and its half difference is $\eta_P+\eta_w$. Thus
+
+$$
+\sqrt{g_{+-}g_{-+}}\ge m_P+m_w-\frac{32}P\left(2A^2x^2w^2+\frac{U_w^2h^2}{2}\right).
+$$
+
+Substitute the exact means before estimating. Subtracting the actual threshold $U_cM(1-w^2)/4$ leaves at least
+
+$$
+\begin{aligned}
+&G_w-\alpha S(d_w)+2\phi_c\\
+&\quad+\frac{U_c+U_w}{2}(1-M)-2\alpha e(h)-\frac{16U_w^2}P h^2\\
+&\quad+\left[\frac{U_c}{2}-(16+64/P)A^2x^2\right]w^2.
+\end{aligned}
+$$
+
+The first line is nonnegative by Lemma 215.2. In the second line the three terms are bounded below respectively by $h^2/4$, $-h^2/8$, and $-h^2/8$. The final coefficient is nonnegative by the choice of $\varepsilon$. This proves the sign uniformly for $x\in[0,\varepsilon]$, retaining both actual corner sums.
+
+Next consider intermediate $x$. Lemma 215.1 writes the pure-cold shortfall as $B_{c,\alpha}=\max(0,B^{\rm raw})$, where
+
+$$
+B^{\rm raw}=\alpha\log(2\cosh(x/2))-P/4+U_c/2.
+$$
+
+It suffices to show $B^{\rm raw}\le0$, because the sufficient condition following Theorem 216.2 then applies. On $[\varepsilon,R]$ this follows from $\alpha\log(2\cosh(R/2))\le\eta$. On $[R,W/2]$, use $U_c\le P/8$, $\alpha\le P/(2W)$, and $\log(2\cosh(x/2))\le x/2+\ell$ to obtain
+
+$$
+\alpha\log(2\cosh(x/2))\le P/8+P\ell/(2W)\le3P/16\le P/4-U_c/2.
+$$
+
+On $[W/2,W-1]$, which is nonempty when $W\ge2$, the sharper inequality $\log(2\cosh(x/2))\le x/2+e^{-x}$ gives
+
+$$
+B^{\rm raw}\le-\frac{P}{4W}+\frac{Pe^{-W/2}}{2W}+\frac P2e^{-sW/2}\le0.
+$$
+
+The last step is precisely the exponential cutoff condition. The interval requirements are consistent because $W\ge2R$ and $W\ge2$.
+
+Finally take $W-1\le x\le W$. Since $\alpha\le\alpha_c$, Lemma 215.1 and the proof of Lemma 215.2 give
+
+$$
+B_{c,\alpha}\le\alpha_cS(d_c)\le\tfrac32\gamma_c\le\tfrac32\exp(1)\gamma_w.
+$$
+
+Here $(X_c+1-T_c)/(X_c-1)+u_c\le z_c+u_c\le3/2$, and $\gamma_c/\gamma_w=(1+e^W)/(1+e^x)\le\exp(1)$. The lower bound in Lemma 215.2, with $u_w\le1/2$, gives
+
+$$
+\frac{G_w}{\gamma_w}\ge\sqrt{(1-u_w)(1-u_w+2y_wz_w)}
+\ge\sqrt{1/4+y_wz_w}\ge3\exp(1)/2.
+$$
+
+Thus $G_w\ge B_{c,\alpha}$ on this last interval. All intervals have now been covered, and the four-gap test proves the theorem. Every estimate is uniform in $\lambda,v$; endpoints are included directly or by the continuous formulas already specified. $\square$
+

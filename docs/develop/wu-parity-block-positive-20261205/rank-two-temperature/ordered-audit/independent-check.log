@@ -1,0 +1,10 @@
+EXACT: complementary product, midpoint, affine shortfall proof: PASS
+EXACT: sharp Gibbs entropy shortfall and diagonal identities: PASS
+EXACT: monotone-u comparison and nonnegative factored remainder: PASS
+EXACT: all six physical occupation/trace fields at all four endpoints: PASS
+EXACT: signed parity-corner phase coefficient: PASS
+EXACT: independent-odds four-gap reduction: PASS
+DIAGNOSTIC: complementary one-mode samples: 1029 PASS
+DIAGNOSTIC: 144 complex rank-two physical states, including lambda endpoints: PASS
+DIAGNOSTIC: explicit opposite-order zero-shortfall region: PASS
+All exact assertions and diagnostics passed.

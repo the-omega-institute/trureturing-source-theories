@@ -1,0 +1,87 @@
+{
+  "pin": "45d1468f4aeb1ae131b21011f2fe0ca6d4030d6b",
+  "canonical_source": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+  "canonical_source_sha256": "c098abb19b1f031e92dff71848b0f43a5bd6c78c05a96f2b48d309319fe78092",
+  "proof_sha256": "e828392fa5c7186040f50c099398fead44123b6624da2021fbf27ff7da320b99",
+  "official_source_excerpt_sha256": "6c9a3abf2e018375a44267fa8f1c2abcf77acf65808f5f245ee4205b26fca09a",
+  "exact_checks": "complementary polynomial; midpoint; entropy shortfall; diagonal product bound; factored remainder; all four signed CAR endpoints; signed corner interference; independent odds reduction",
+  "endpoint_trace_table": [
+    {
+      "endpoint": "++",
+      "z_w,z_c,F_w,G_w,F_c,G_c": [
+        "1",
+        "-2*lam*v + lam + v",
+        "0",
+        "0",
+        "lambda_b*mu_r*v**2 - 2*lambda_b*mu_r*v + lambda_b*mu_r + lambda_r*mu_b*v**2 - v**2 + v",
+        "lambda_b*mu_r*v**2 + lambda_r*mu_b*v**2 - 2*lambda_r*mu_b*v + lambda_r*mu_b - v**2 + v"
+      ]
+    },
+    {
+      "endpoint": "--",
+      "z_w,z_c,F_w,G_w,F_c,G_c": [
+        "0",
+        "2*lam*v - lam - v + 1",
+        "0",
+        "0",
+        "lambda_b*mu_r*v**2 + lambda_r*mu_b*v**2 - 2*lambda_r*mu_b*v + lambda_r*mu_b - v**2 + v",
+        "lambda_b*mu_r*v**2 - 2*lambda_b*mu_r*v + lambda_b*mu_r + lambda_r*mu_b*v**2 - v**2 + v"
+      ]
+    },
+    {
+      "endpoint": "+-",
+      "z_w,z_c,F_w,G_w,F_c,G_c": [
+        "lam",
+        "1 - v",
+        "lambda_b*mu_r",
+        "lambda_r*mu_b",
+        "-v*(v - 1)",
+        "-v*(v - 1)"
+      ]
+    },
+    {
+      "endpoint": "-+",
+      "z_w,z_c,F_w,G_w,F_c,G_c": [
+        "1 - lam",
+        "v",
+        "lambda_r*mu_b",
+        "lambda_b*mu_r",
+        "-v*(v - 1)",
+        "-v*(v - 1)"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "one_mode_shortfall_samples": 1029,
+    "complex_states": 144,
+    "maximum_phase_identity_error": 9.769962616701378e-15,
+    "minimum_sampled_physical_deficit": 0.18179632426170222,
+    "minimum_sampled_four_gap_margin": 0.39988802039406285,
+    "maximum_entropy_identity_error_80dps": "1.268979236e-77",
+    "minimum_sampled_diagonal_bound_margin": "7.538352612e-33",
+    "opposite_order_examples": [
+      {
+        "p": "3",
+        "beta_c": "0.2",
+        "beta_w": "512.0",
+        "alpha_w": "0.00439453125",
+        "zero_shortfall_threshold": "0.007132838599265287607"
+      },
+      {
+        "p": "3",
+        "beta_c": "1.0",
+        "beta_w": "32.0",
+        "alpha_w": "0.070310861040625888707",
+        "zero_shortfall_threshold": "0.13948782681242372526"
+      },
+      {
+        "p": "3",
+        "beta_c": "3.0",
+        "beta_w": "6.0",
+        "alpha_w": "0.31910140958282553931",
+        "zero_shortfall_threshold": "0.37823633704560475294"
+      }
+    ],
+    "scope": "finite diagnostics supplement the analytic universal proof; not interval certificates"
+  }
+}

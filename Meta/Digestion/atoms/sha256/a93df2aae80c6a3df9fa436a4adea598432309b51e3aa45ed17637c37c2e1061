@@ -1,0 +1,4 @@
+## 217. Two scalar inequalities and the tracial rotated-mode prototype
+
+Put $h=2\lambda-1$, $S_\lambda=-\lambda\log\lambda-(1-\lambda)\log(1-\lambda)$ and $\ell=\log2$. Use $D=\lambda^b(1-\lambda)^r-\lambda^r(1-\lambda)^b$ and $e(h)=\ell-S_\lambda$.
+

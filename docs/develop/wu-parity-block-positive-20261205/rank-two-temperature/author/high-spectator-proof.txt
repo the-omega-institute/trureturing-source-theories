@@ -1,0 +1,139 @@
+Uniform finite-temperature coverage for a sufficiently large spectator inverse temperature
+
+Fix real p>1. There is a finite B(p) such that the exact
+crossed-rank-two sign of ordered-proof.txt holds whenever
+β_w≥B(p) and β_c≥0 is any finite inverse temperature. The
+threshold can be chosen by the explicit inequalities below.
+There is no restriction on the two assigned rank-one masses
+or their complex block frames and cold rotation. Together
+with the ordered sector, any remaining temperature gap is
+bounded for each p.
+
+Keep the notation r,b,P,α_j,γ_j,T_j,U_j from ordered-proof.txt.
+By that result it suffices to consider β_c≤β_w, so α=α_w.
+Write L=log2 and
+
+  h=2λ−1,  M=λ^r(1−λ)^b+λ^b(1−λ)^r,
+  e(h)=L−S(diag(λ,1−λ)),  w=1−2v.
+
+The inequalities 1−M≥2h²/P and e(h)≤L h² were proved in
+reverse-proof.txt. Let G_w be the geometric mean of the
+spectator occupation deficits, which is at least α S(d_w)
+by ordered-proof.txt section 2.
+
+1. A small rotated-mode inverse temperature.
+
+Let U=U_c, H=γ_c(X_c−1)−αβ_c, and
+φ=P/4−U/2−α log cosh(β_c/2). The quantity φ is the actual
+deficit at I/2 and is nonnegative. For the rotated
+complementary mixed pair of Bloch length |h| and the rotated
+complementary pure pair, denote the mean deficits by m_c
+and m_P and the half differences by d_c and d_P. Exact
+one-qubit trace substitution yields
+
+  m_c=φ+U(1−M)(1+w²)/4−α e(h),
+  d_c = w[Hh−γ_c(t_c^(p−1)−t_c)D]/2,
+  m_P=φ+U/4−α L+U w²/4,  |d_P|=|H w|/2,
+
+where D=λ^b(1−λ)^r−λ^r(1−λ)^b. The sign convention
+in d_c takes the first mixed state O diag(λ,1−λ) O*.
+The first pure state O P_0 O* uses d_P=H w/2.
+For the warm diagonal mixed pair the mean m_w and half
+difference d_w obey
+
+  m_w=α(L−S(d_w^G))+U_w(1−M)/2−α e(h),
+  |d_w|≤U_w|h|/2,
+
+where d_w^G denotes the spectator Gibbs state, to distinguish
+it from the half difference. These are the warm identities in
+reverse-proof.txt. No additional entropy comparison is used.
+
+Fix A=A(p)>0 so that, for β_c∈[0,1] and α∈[0,1/2],
+|H|/2≤Aβ_c and
+(|H|+γ_c|t_c^(p−1)−t_c|)/2≤Aβ_c. Such an A is finite
+by the explicit smooth functions at zero, uniformly in α.
+Since |D|≤|h|, it follows that
+|d_P|≤Aβ_c|w| and |d_c|≤Aβ_c|hw|.
+Choose ε∈(0,1] so that U_c≥P/4 for β_c≤ε and
+
+  (16+64/P)A² ε² ≤ P/8.
+
+These conditions can be attained because U_c(0)=P/2.
+For now require α≤min(1/(16L),P/(32L)) and
+U_w²≤P/128. These hold once β_w is sufficiently large.
+Then
+
+  m_c≥h²/16,   m_P≥P/32,   m_w≥0.
+
+At h=0 the mixed half difference is zero. In all cases its
+geometric mean is at least m_c−16A² β_c²w², by
+sqrt(m²−d²)≥m−d²/m when m>0 and the zero case by continuity.
+The first four-gap geometric mean is therefore at least
+G_w+m_c−16A² β_c²w² by sqrt((a+b)(c+d))≥sqrt(ac)+sqrt(bd).
+The second, that of the cold pure pair plus the warm mixed
+pair, is at least
+
+  m_P+m_w − (32/P)[U_w² h²/2+2A² β_c²w²].
+
+This follows from the same difference-of-squares inequality,
+using m_P+m_w≥P/32 and (d_P+d_w)²≤2d_P²+2d_w².
+Subtracting the actual required U M(1−w²)/4 leaves at least
+
+  G_w−α S(d_w^G)+2φ
+  +(U+U_w)(1−M)/2−2α e(h)−16U_w² h²/P
+  + [U/2−(16+64/P)A² β_c²]w².
+
+The constant is nonnegative. The three h terms are
+nonnegative in sum, since their respective bounds are
+h²/4, −h²/8, and −h²/8. The w coefficient is also
+nonnegative by the choice of ε. The exact four-gap criterion
+now proves sign uniformly for β_c∈[0,ε].
+
+2. Intermediate inverse temperatures.
+
+At any β_c the nonnegative pure-cold shortfall is
+the positive part of
+  B_c^raw=α log(2 cosh(β_c/2))−P/4+U_c/2.
+It suffices to prove B_c^raw≤0, or to dominate it by G_w.
+Choose R≥ε with U_c≤P/8 for every β_c≥R. This follows
+from U_c≤P exp(−min(r,b)β_c). For ε≤β_c≤R,
+the quantity P/4−U_c/2 has a positive minimum because
+T_c<X_c+1 at β_c>0. Therefore B_c^raw≤0 on this compact
+interval as soon as α_w is small enough.
+
+For R≤β_c≤β_w/2, use
+α_w≤P/(2β_w) from its hyperbolic cotangent formula and
+log(2 cosh(β_c/2))≤β_c/2+log2. Their product is at most
+P/8+P log2/(2β_w), below 3P/16 for β_w≥8log2, while
+P/4−U_c/2≥3P/16.
+
+For β_w/2≤β_c≤β_w−1, use the sharper
+log(2 cosh(β_c/2))≤β_c/2+e^(−β_c). It gives
+
+  B_c^raw ≤ −P/(4β_w)
+           + P e^(−β_w/2)/(2β_w)
+           + (P/2)e^(−min(r,b)β_w/2).
+
+The right side is nonpositive for all sufficiently large
+β_w, since the two positive terms are exponential.
+
+3. Near equality of inverse temperatures.
+
+For β_w−1≤β_c≤β_w, the shortfall bound at its own sharp
+coefficient gives B_c≤α_c S(d_c^G), at most (3/2)γ_c
+by z+u≤3/2 in ordered-proof.txt section 2. Also
+γ_c≤e γ_w. The same section gives
+
+  G_w/γ_w ≥ sqrt((1−u_w)(1−u_w+2 y_w z_w)).
+
+Here y_w=e^(β_w/2), z_w=(y_w−1)/(y_w+1), and
+u_w≤1/2. Its lower bound with u_w replaced by 1/2 tends
+to infinity. In particular it exceeds 3e/2 for all
+sufficiently large β_w. Thus G_w dominates the full
+pure-cold shortfall. The ordered proof covered β_c≥β_w.
+
+Taking β_w large enough to satisfy every stated scalar
+condition and β_w≥2R, β_w≥2 gives a finite B(p). The
+continuity and tail arguments here involve only explicit
+one-variable functions. The same threshold applies at all
+spectral endpoints, physical frames and cold rotations.

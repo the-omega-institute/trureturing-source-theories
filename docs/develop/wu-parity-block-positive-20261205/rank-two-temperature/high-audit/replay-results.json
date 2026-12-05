@@ -1,0 +1,78 @@
+{
+  "pin": "45d1468f4aeb1ae131b21011f2fe0ca6d4030d6b",
+  "precision_decimal_digits": 100,
+  "source_sha256": {
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-block-positive-20261205/rank-two-temperature/high-spectator-proof.txt": "c36fac774fef565506e9a5129d425ebe14bb453720787bc87526f941f39f42ca",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-block-positive-20261205/rank-two-temperature/ordered-proof.txt": "e828392fa5c7186040f50c099398fead44123b6624da2021fbf27ff7da320b99",
+    "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-block-positive-20261205/rank-two-temperature/reverse-proof.txt": "cfa827fd4c7d496ad62c91c385ea8d7b068a26fd9b37084ca214bb5dd7a54adb",
+    "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md": "c098abb19b1f031e92dff71848b0f43a5bd6c78c05a96f2b48d309319fe78092"
+  },
+  "check_counts": {
+    "ordered_pure_entropy_bound": 25,
+    "sharp_midpoint_identity": 25,
+    "overlap_bound": 500,
+    "entropy_bound": 500,
+    "D_bound": 500,
+    "cold_mixed_mean": 2500,
+    "cold_mixed_half_difference": 2500,
+    "cold_pure_mean": 2500,
+    "cold_pure_half_difference": 2500,
+    "pure_shortfall_bound": 2500,
+    "warm_mean": 2500,
+    "warm_half_difference_bound": 2500,
+    "near_tracial_exact_cancellation": 2500,
+    "pure_shortfall_midpoint_saturation": 450,
+    "physical_deficit_real": 90,
+    "signed_phase_lower_bound": 90,
+    "attained_signed_phase": 45,
+    "diagnostic_four_gap_sign": 50
+  },
+  "maximum_identity_errors": {
+    "sharp_midpoint_identity": "2.8574685e-101",
+    "cold_mixed_mean": "4.2862027e-101",
+    "cold_mixed_half_difference": "2.1431014e-101",
+    "cold_pure_mean": "5.714937e-101",
+    "cold_pure_half_difference": "2.1431014e-101",
+    "warm_mean": "2.6788767e-101",
+    "near_tracial_exact_cancellation": "5.714937e-101",
+    "pure_shortfall_midpoint_saturation": "2.8574685e-101",
+    "physical_deficit_real": "3.0348141e-102",
+    "attained_signed_phase": "3.5718356e-101"
+  },
+  "symbolic_checks": [
+    "ordered entropy factorization residual = 0",
+    "overlap differential equation residual = 0"
+  ],
+  "physical_witness": {
+    "p": "1.3",
+    "beta_w": "2.0",
+    "beta_c": "0.0",
+    "lam": "0.37",
+    "v": "0.41",
+    "x": "-0.97107726744114342",
+    "y": "-0.18430843020619214",
+    "signed_deficit": "0.3571711198687420389408016776478053041404",
+    "phase_minimum": "0.3571711198687420389408016776478053041404",
+    "four_gap_margin": "0.5326753225720438277218715877539196166695"
+  },
+  "conservative_threshold_witness": {
+    "p": "3",
+    "B": "4096",
+    "epsilon": "0.125",
+    "A": "0.9375",
+    "R": "6.23832462503950778475508909312",
+    "positive_margins": {
+      "small_cold_U": "1.1210999567150833601",
+      "small_cold_difference_cost": "0.1474609375",
+      "alpha_bound_1": "0.08961912364931021296",
+      "alpha_bound_2": "0.20232967371876047916",
+      "warm_U_squared": "0.03515625",
+      "compact_interval": "0.00023554277320422200425",
+      "middle_tail": "0.28086924288177249098",
+      "far_tail": "0.000274658203125",
+      "near_equality": "5.2185454343674342011e+444",
+      "range_cover": "4083.5233507499209844"
+    },
+    "qualification": "Finite diagnostic checks supplement the analytic audit; they do not certify the universal theorem."
+  }
+}

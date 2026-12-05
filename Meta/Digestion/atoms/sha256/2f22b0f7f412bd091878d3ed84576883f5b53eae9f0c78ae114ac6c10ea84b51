@@ -1,0 +1,59 @@
+## 214. Crossed rank two: pinned family and actual endpoint deficits
+
+This append continues [Theory #463](https://github.com/the-omega-institute/trureturing-source-theories/pull/463), §§203–207, at source revision `36b6d7d4169f01483e1db267221c04631df4d306`, and [Theory #464](https://github.com/the-omega-institute/trureturing-source-theories/pull/464), §§208–213, at release `45d1468f4aeb1ae131b21011f2fe0ca6d4030d6b`. It extends the sign to crossed rank-two spectra in two temperature sectors and bounds the remaining temperature domain for each fixed exponent. It leaves all predecessor bytes and claims intact. The earlier small-spectator sector, previously recorded only in Requests, is proved in Theorem 216.1. The new main statements are Lemmas 215.1–215.2, Theorem 216.2 and Theorem 218.1.
+
+Use Jinsong Wu, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Theorem 3.1 and [(3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), with exactly the density normalization of §203. Put
+
+$$
+\begin{gathered}
+p>1,\quad p'=p/(p-1),\quad r=1/p,\quad b=1-r,\quad P=pp'=1/(rb)\ge4,\\
+0\le\beta_w,\beta_c<\infty,\quad X_j=e^{\beta_j},\quad t_j=e^{\beta_j/p},\quad
+\gamma_j=\frac{P}{2(1+X_j)},\quad T_j=t_j^{p-1}+t_j,\quad U_j=\gamma_jT_j,\\
+d_j=\frac{\operatorname{diag}(1,X_j)}{1+X_j},\qquad
+\alpha_j=A_p(\beta_j),\quad \alpha=\min(\alpha_w,\alpha_c),\\
+A_p(\beta)=\frac{P}{\beta[\coth(r\beta/2)+\coth(b\beta/2)]}\quad(\beta>0),\qquad A_p(0)=\frac12.
+\end{gathered}
+$$
+
+The labels $w,c$ mean spectator and subsequently rotated mode; both are actual finite inverse temperatures. The signed jumps in warm-first order $00,01,10,11$ are $J_w=e\otimes I=E_{02}+E_{13}$ and $J_c=Z\otimes e=E_{01}-E_{23}$, with $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. For a normalized density $\rho$, actual empty occupation $z_j$, ordinary traces, and natural logarithms, retain
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[1+(X_j-1)z_j-t_j^{p-1}\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)-t_j\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast)\right],\\
+\Delta(\rho)&=E_w(\rho)+E_c(\rho)-\alpha D_{\rm rel}(\rho\Vert d_w\otimes d_c).
+\end{aligned}
+$$
+
+Assign spectrum $(\lambda,0)$ to the even block $(00,11)$ and $(1-\lambda,0)$ to the odd block $(01,10)$, for every $\lambda\in[0,1]$. Allow every complex eigenframe within each block and every subsequent physical $I\otimes O$, $O\in U(2)$. This is the entire family used below. Write $P_i=|i\rangle\langle i|$, $\tau=\operatorname{diag}(\lambda,1-\lambda)$, $\sigma=O\tau O^\ast$, $Q_i=OP_iO^\ast$, and $v=|O_{01}|^2$. The four actual frame endpoints, in order $(++),(--),(+-),(-+)$, are
+
+$$
+P_0\otimes\sigma,\quad P_1\otimes(I-\sigma),\quad
+\tau\otimes Q_0,\quad (I-\tau)\otimes Q_1.
+$$
+
+For a qubit state $a$, let $\delta_{j,\alpha}(a)=E_j^{(1)}(a)-\alpha D_{\rm rel}(a\Vert d_j)$ use the same energy formula with jump $e$. Wu's one-mode Theorem 3.1 and $\alpha\le\alpha_j$ give $\delta_{j,\alpha}\ge0$. Each displayed warm factor commutes with $Z$. Thus the cold directed trace factors with $\operatorname{Tr}(a^bZa^rZ)=\operatorname{Tr}a=1$; the warm trace factors with the unit trace of the cold factor. Joint relative entropy is additive on these products. Consequently the physical corner gaps are exactly
+
+$$
+\begin{aligned}
+g_{++}&=\delta_w(P_0)+\delta_c(\sigma),&
+g_{--}&=\delta_w(P_1)+\delta_c(I-\sigma),\\
+g_{+-}&=\delta_w(\tau)+\delta_c(Q_0),&
+g_{-+}&=\delta_w(I-\tau)+\delta_c(Q_1),
+\end{aligned}
+$$
+
+where $\delta_j=\delta_{j,\alpha}$. In particular all four are nonnegative, including at $\lambda=0,1$. Set
+
+$$
+M=\lambda^r(1-\lambda)^b+\lambda^b(1-\lambda)^r\le1.
+$$
+
+The actual interference in Theorem 204.1 satisfies $2L(v)=U_cMv(1-v)$. The exact, physically attained four-gap criterion of Theorem 208.1 says that the entire frame family has $\Delta\ge0$ if and only if
+
+$$
+\mathcal G(v):=\sqrt{g_{++}g_{--}}+\sqrt{g_{+-}g_{-+}}\ \ge\ U_cMv(1-v)
+\qquad(0\le v\le1).
+$$
+
+This uses actual corners and the full joint Gibbs entropy. The auxiliary product/PPT criterion supplies an exact test, with no enlarged physical rotation domain. Rank loss uses $0^a=0$ for $a>0$ and $0\log0=0$. Positive homogeneous input mass multiplies $\Delta$ by that mass.
+

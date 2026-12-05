@@ -1,0 +1,10 @@
+**Corollary 218.2 (bounded residual temperature triangle at fixed $p$).** At each fixed real $p>1$, any temperature pair in the crossed family not covered by Theorems 216.1, 216.2 and 218.1 lies in
+
+$$
+\log7<\beta_w<B(p),\qquad 0\le\beta_c<\beta_w.
+$$
+
+Its closure is compact in the temperature plane. This does not assert the sign throughout that remaining domain.
+
+Proof. Exclude in turn the small-spectator sector, the ordered sector, and the sufficient high-spectator tail. $\square$
+
