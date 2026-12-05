@@ -1,0 +1,32 @@
+### Theorem 24.1. Exact characteristic identity at every frequency
+
+For the reflection twins, including dynamic vertex masses, arbitrary common calibrated edges, and coincident edge poles,
+$$
+F_+(z)=\left(\frac{\sin\sqrt{\nu z}}{\sqrt{\nu z}}\right)^3F_-(z).
+$$
+The zero order of $F_G$ is the physical multiplicity. If $J$ is the resonant edge set at $\lambda$, $r=|J|$, $\sigma_e=\cos\sqrt{\nu_e\lambda}$, $b_e=-e_a+\sigma_e e_b$, $B_\lambda=[b_e]$, $X_\lambda=\ker B_\lambda^{\mathsf T}$, and $K_\lambda$ is the finite vertex matrix from nonresonant edges plus $\operatorname{diag}(g_v-\lambda m_v)$, then
+$$
+\operatorname{mult}_G(\lambda)=r-\operatorname{rank}B_\lambda+
+\dim\ker(P_{X_\lambda}K_\lambda P_{X_\lambda}|_{X_\lambda}).
+$$
+
+**Proof.** Put $C_e(z)=\cos\sqrt{\nu_ez}$ and $S_e(z)=\sin\sqrt{\nu_ez}/\sqrt{\nu_ez}$. With endpoint values $x_v$ and initial fluxes $p_e=c_eu'_e(0)$, the entire system is
+$$
+x_b-C_ex_a-\frac{S_e}{c_e}p_e=0,
+$$
+$$
+(g_v-zm_v)x_v+\sum_{e:a=v}(-p_e)
++\sum_{e:b=v}(-c_e\nu_ezS_ex_a+C_ep_e)=0.
+$$
+Its determinant is, up to $(-1)^E\prod_ec_e$, $\prod_eS_e(z)\det M(-z)$, so it remains entire at simultaneous poles and its real kernel is the physical eigenspace. On the negative axis, differentiating $\log S_e(-s)$ gives the edge Dirichlet trace; (18.1) therefore yields
+$$
+F_G'(z)/F_G(z)=-\operatorname{Tr}(L_G-z)^{-1}.
+$$
+Meromorphic continuation and residues identify zero orders with physical multiplicities.
+
+For the twins, the hidden constant vector and its orthogonal complement block diagonalize the full matrix: identical attachments, masses, grounds and regular degree make the complement independent of $A$, while the hidden zero-sum block is $a(-z)I-b(-z)A|_{\mathbf1^\perp}$. Thus
+$$
+F_A(z)=G(z)\prod_\ell(a(-z)-b(-z)\xi_\ell),
+$$
+with $G$ independent of $A$ at fixed hidden edge count. The reflection conjugates the complementary block and changes the hidden edge count by three, proving the identity. The finite system above handles every coincident resonance. ∎
+

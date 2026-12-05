@@ -1,0 +1,18 @@
+### Theorem 24.2. Normalized collapse in both Hodge degrees
+
+With zero grounds, scale every present hidden edge's conductivity and density by $\epsilon$ and identify hidden fields by multiplication by $\sqrt\epsilon$. Then for $s>0$
+$$
+(s+L_{0,\epsilon})^{-1}\to(s+L_{0,B})^{-1}\oplus\bigoplus_{e\in H}(s+D_e)^{-1},
+$$
+$$
+(s+L_{1,\epsilon})^{-1}\to(s+L_{1,B})^{-1}\oplus\bigoplus_{e\in H}(s+N_e)^{-1},
+$$
+in norm with error $O_s(\sqrt\epsilon)$ and signed trace error $O_s(\epsilon)$. Heat traces converge in trace norm, and the supertrace is $V-E$.
+
+**Proof.** Degree zero has normalized extension $(P_B,\sqrt\epsilon P_H)$ and current matrix $M_B+\epsilon K_H$. In degree one, with $\delta=\sqrt\epsilon$, integration by parts gives the form
+$$
+b_\delta(z)=\sum_e(c_e^2/\rho_e)\int|z'_e|^2+
+\|M_v^{-1/2}(B_Bz_B+\delta B_Hz_H)\|^2.
+$$
+The resolvent is a fixed coercive form inverse plus $\delta$ and $\delta^2$ finite-rank terms. Its first-order term is off diagonal between base and hidden blocks, so its signed trace vanishes; the remainder is $O_s(\epsilon)$. The limits are Dirichlet in degree zero and Neumann in degree one. Uniform quadratic eigenvalue bounds and compact norm-resolvent convergence imply trace-norm heat convergence. Positive spectra of $d^*d$ and $dd^*$ pair, while incidence ranks give $\dim\ker d=1$ and $\dim\ker d^*=E-V+1$, so the supertrace is $V-E$ and hidden Neumann constants remain. ∎
+

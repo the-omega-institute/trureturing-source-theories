@@ -1,0 +1,8 @@
+## 27. Sources, scope, and exact verification for §§23–26
+
+The proofs are ordinary mathematics based on the §18 trace lemma, the §21 determinant formula, and the source files arbitrary-spectrum-frequencies.txt (SHA-256 ca6f8826b4951a7cb6ad94013a30866798dc255501fac04f06de151b050e9734), all-sizes-spectrum-chart.txt (SHA-256 39df84424eb28f154b06c9474604bfa066309d0dc78eb1b0e8c1aa43ffc616ef), finite-spectrum-recovery.txt (SHA-256 75f6ad2a64d20d0bea2da4513cdda9add7a2629f9a79c21323ad49cbeb7259c0), and spectral-transfer/proof.txt (SHA-256 278857b21ed2b71c8135d29bf26860632a44092bfaa93a172192dc6c363c3ff9).
+
+The noisy proof is noisy-spectrum-recovery.txt (SHA-256 68622d9958848518218e2c27b819bc5ed2290ed3050f0dda3210e95e40717640) together with noisy-oracle-audit.txt (SHA-256 b1e16f4591d8e9cb8edad67d510ff7695d23f43de76f8c41625b041518e4626e). The exact replays were run with python3 spectrum-replay.py and python3 noisy-spectrum-replay.py: the first reports exact current, derivative, inverse, and log-determinant agreement for twelve instances, chart ranks for $6\le k\le13$, and arbitrary-shift recovery; the second reports positive physical alternatives and exact $\delta^7$ separation at $\delta=1/2,1/3,1/5$. These are finite arithmetic checks, not Lean claims.
+
+The diffusivity theorem is staged only if the independent review in ../diffusivity-audit returns no blocking gap; its source is unknown-diffusivity-spectrum.txt (SHA-256 11ed081a579575599e35b1e038422a87e7c081d78575c8d08583ebb14d187516). This continuation makes no first-solve or universal claim, does not alter the pinned calibration, and does not assert Lean or Blueprint acceptance. Requests #1179 and the prior sections provide the source linkage.
+

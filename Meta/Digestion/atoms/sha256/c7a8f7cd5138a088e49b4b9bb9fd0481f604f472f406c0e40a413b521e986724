@@ -1,0 +1,23 @@
+### Theorem 23.1. Full-dimensional charts and the exact \(k-2\) count
+
+For every $k\ge6$ the positive complete hidden graphs contain a nonempty open chart of the $k-2$-dimensional affine space of monic degree-$n$ polynomials with second coefficient $d$. Exactly $k-2=n-1$ scalar global resolvent traces at distinct positive shifts recover the hidden edge count and $P_A$, hence the complete scalar spectrum. Any Borel causal randomized policy with at most $k-3$ readings has zero exact-success probability under a fixed independent physical prior.
+
+**Proof.** Let $C$ be the weighted $k$-cycle with weights $d/2$, $h=k^{-1/2}\mathbf1$, and $P=I-hh^{\mathsf T}$. If $X$ is diagonal and $P[C,X]P=0$, every skew matrix with $PSP=0$ is $hv^{\mathsf T}-vh^{\mathsf T}$ with $v\perp h$. The commutator is zero on the connected complement of the cycle, so $v=0$; its cycle entries then force $X$ scalar. For
+$$
+A_*=(1-\varepsilon)C+\varepsilon\frac d{k-1}(J-I)
+$$
+all off-diagonal entries are positive, $A_*h=dh$, and the same annihilator statement holds. The derivative of $R\mapsto\operatorname{diag}(RA_*R^{\mathsf T})$ on orthogonal matrices fixing $h$ has pairing $\operatorname{Tr}([A_*,X]K)$ with a skew $K$. Hence it is onto the zero-sum diagonal space. Applying the analytic implicit function theorem in an eigenbasis, while varying lower eigenvalues with sum $-d$, produces a positive zero-diagonal chart. The simple-root part maps locally diffeomorphically to the lower coefficients.
+
+For distinct shifts, equality of the corrected traces gives
+$$
+r'(z_i)-\frac{q'(z_i)}{q(z_i)}r(z_i)=0,\qquad
+r=P-q,\quad\deg r\le n-2.
+$$
+With $t=z-d$, $u=t^{-1}$ and $q(d+t)=\prod_s(t+s)^{m_s}$, partial fractions reduce this to a combination of
+$$
+u^{\ell-1}(1+su)^{-\ell-1}.
+$$
+Their prefix Wronskians are nonzero: distinct parameters give a Vandermonde in $s/(1+su)$, and repeated parameters are consecutive divided differences. Rolle induction gives the extended Chebyshev zero bound. The $n-1$ query zeros and the zero at $u=0$ force $r=0$, proving invertibility even with repeated hidden eigenvalues.
+
+For the lower bound choose an absolutely continuous prior in the chart. Condition on the private seed and a transcript. Each new response is a nonconstant linear-fractional function on the current affine fibre, with positive denominator. Coarea lowers dimension by one and preserves absolute continuity; the first nonzero affine minor gives a measurable Gaussian-elimination chart. After $n-1$ readings the fibre still has dimension one, hence is atomless, so any transcript-measurable proposed polynomial is hit with conditional probability zero. Integrating over the seed proves the claim. ∎
+

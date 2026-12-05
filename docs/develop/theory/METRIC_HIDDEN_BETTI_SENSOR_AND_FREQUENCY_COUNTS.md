@@ -1135,3 +1135,161 @@ The independent Codex audit (`audit/result.json`, SHA-256 `4366815ddc1b4a61ffae4
 The exact source replay (`replay.py`, SHA-256 `1b26d87dfc12c202f2ad77358c466eca6852799b6c9791792189acb2ab37b9a0`) was executed again for this append. It uses $k=6,7,8,11$, $d=\nu=1$, one port with identical unit attachments, zero grounds and vertex masses $1/\log2$. At each $s=(j\log2)^2$, $j=1,2,3$, it assembles $M/\log2$ and the rational coefficient matrices of $M'$ and verifies the orthogonal reflection, both physical current matrices and derivatives, equality of the full measured inverses, equality of $\operatorname{Tr}(M^{-1}M')$, regularity, and the three-edge difference. The edge counts are $(15,12),(18,15),(16,13),(25,22)$ respectively. Using the rational bounds $69/100<\log2<70/100$ from its positive power series, the replay additionally certifies $B(s)<r_\nu(s)/4$ at $s=9\log^2 2$ for all four sizes (indeed for $k\le11$ in this calibration), with $r_1(s)=(\sqrt{s}\coth\sqrt{s}-1)/(2s)$, obtained by the Dirichlet sine expansion. These twelve exact calibrated instances and the rounding inequality check the fixture and determinant cancellation; the proofs above establish all-frequency multiplicities, collapse limits and uniform recovery. The results and review provenance are linked in [Requests #1179](https://github.com/the-omega-institute/trureturing-requests/issues/1179#issuecomment-7427444682). This is an ordinary proof contribution, without a Lean formalization or a claim to resolve an external universal open conjecture.
 
 ## 追加锚（本行以下为增补区）
+
+## 23. Exact global trace counts for every hidden size
+
+This continuation preserves the calibration and all source bytes through §22. It uses the pinned Theory revision
+[22a421d4bdf03b9f0c782827cd828ed485f65d7e](https://github.com/the-omega-institute/trureturing-source-theories/tree/22a421d4bdf03b9f0c782827cd828ed485f65d7e)
+and main source pin
+[72f05fcf8ac325627b584d0ff2432ec0dce87562](https://github.com/the-omega-institute/trureturing-source-theories/tree/72f05fcf8ac325627b584d0ff2432ec0dce87562).
+Put $n=k-1$ and let $P_A$ denote the monic characteristic polynomial on $\mathbf1^\perp$.
+
+### Theorem 23.1. Full-dimensional charts and the exact \(k-2\) count
+
+For every $k\ge6$ the positive complete hidden graphs contain a nonempty open chart of the $k-2$-dimensional affine space of monic degree-$n$ polynomials with second coefficient $d$. Exactly $k-2=n-1$ scalar global resolvent traces at distinct positive shifts recover the hidden edge count and $P_A$, hence the complete scalar spectrum. Any Borel causal randomized policy with at most $k-3$ readings has zero exact-success probability under a fixed independent physical prior.
+
+**Proof.** Let $C$ be the weighted $k$-cycle with weights $d/2$, $h=k^{-1/2}\mathbf1$, and $P=I-hh^{\mathsf T}$. If $X$ is diagonal and $P[C,X]P=0$, every skew matrix with $PSP=0$ is $hv^{\mathsf T}-vh^{\mathsf T}$ with $v\perp h$. The commutator is zero on the connected complement of the cycle, so $v=0$; its cycle entries then force $X$ scalar. For
+$$
+A_*=(1-\varepsilon)C+\varepsilon\frac d{k-1}(J-I)
+$$
+all off-diagonal entries are positive, $A_*h=dh$, and the same annihilator statement holds. The derivative of $R\mapsto\operatorname{diag}(RA_*R^{\mathsf T})$ on orthogonal matrices fixing $h$ has pairing $\operatorname{Tr}([A_*,X]K)$ with a skew $K$. Hence it is onto the zero-sum diagonal space. Applying the analytic implicit function theorem in an eigenbasis, while varying lower eigenvalues with sum $-d$, produces a positive zero-diagonal chart. The simple-root part maps locally diffeomorphically to the lower coefficients.
+
+For distinct shifts, equality of the corrected traces gives
+$$
+r'(z_i)-\frac{q'(z_i)}{q(z_i)}r(z_i)=0,\qquad
+r=P-q,\quad\deg r\le n-2.
+$$
+With $t=z-d$, $u=t^{-1}$ and $q(d+t)=\prod_s(t+s)^{m_s}$, partial fractions reduce this to a combination of
+$$
+u^{\ell-1}(1+su)^{-\ell-1}.
+$$
+Their prefix Wronskians are nonzero: distinct parameters give a Vandermonde in $s/(1+su)$, and repeated parameters are consecutive divided differences. Rolle induction gives the extended Chebyshev zero bound. The $n-1$ query zeros and the zero at $u=0$ force $r=0$, proving invertibility even with repeated hidden eigenvalues.
+
+For the lower bound choose an absolutely continuous prior in the chart. Condition on the private seed and a transcript. Each new response is a nonconstant linear-fractional function on the current affine fibre, with positive denominator. Coarea lowers dimension by one and preserves absolute continuity; the first nonzero affine minor gives a measurable Gaussian-elimination chart. After $n-1$ readings the fibre still has dimension one, hence is atomless, so any transcript-measurable proposed polynomial is hit with conditional probability zero. Integrating over the seed proves the claim. ∎
+
+### Theorem 23.2. One high shift and arbitrary other shifts
+
+If $N(A)$ is unknown, one shift can be chosen so that
+$$
+B(s)=\frac{nd^2z'(s)}{z(s)^2(z(s)-d)}<\frac14r_\nu(s),
+\qquad r_\nu(s)=\sum_{j\ge1}(s+\pi^2j^2/\nu)^{-1}.
+$$
+The corrected trace then rounds to $N(A)$, and the remaining $n-2$ arbitrary distinct positive shifts recover $P_A$. Thus exactly $k-2$ traces suffice for all $k\ge6.
+
+**Proof.** The roots lie in $[-d,d]$ and sum to $-d$. Expanding $(z-\xi)^{-1}=z^{-1}+\xi z^{-2}+\xi^2/[z^2(z-\xi)]$ gives the residual $B(s)$. Calibrated $z(s)$ grows exponentially in $\sqrt s$ while $r_\nu(s)\asymp s^{-1/2}$, so one high shift satisfies the inequality; integer counts are separated by $r_\nu(s)$. ∎
+
+## 24. Entire characteristic functions, resonances, and Hodge collapse
+
+### Theorem 24.1. Exact characteristic identity at every frequency
+
+For the reflection twins, including dynamic vertex masses, arbitrary common calibrated edges, and coincident edge poles,
+$$
+F_+(z)=\left(\frac{\sin\sqrt{\nu z}}{\sqrt{\nu z}}\right)^3F_-(z).
+$$
+The zero order of $F_G$ is the physical multiplicity. If $J$ is the resonant edge set at $\lambda$, $r=|J|$, $\sigma_e=\cos\sqrt{\nu_e\lambda}$, $b_e=-e_a+\sigma_e e_b$, $B_\lambda=[b_e]$, $X_\lambda=\ker B_\lambda^{\mathsf T}$, and $K_\lambda$ is the finite vertex matrix from nonresonant edges plus $\operatorname{diag}(g_v-\lambda m_v)$, then
+$$
+\operatorname{mult}_G(\lambda)=r-\operatorname{rank}B_\lambda+
+\dim\ker(P_{X_\lambda}K_\lambda P_{X_\lambda}|_{X_\lambda}).
+$$
+
+**Proof.** Put $C_e(z)=\cos\sqrt{\nu_ez}$ and $S_e(z)=\sin\sqrt{\nu_ez}/\sqrt{\nu_ez}$. With endpoint values $x_v$ and initial fluxes $p_e=c_eu'_e(0)$, the entire system is
+$$
+x_b-C_ex_a-\frac{S_e}{c_e}p_e=0,
+$$
+$$
+(g_v-zm_v)x_v+\sum_{e:a=v}(-p_e)
++\sum_{e:b=v}(-c_e\nu_ezS_ex_a+C_ep_e)=0.
+$$
+Its determinant is, up to $(-1)^E\prod_ec_e$, $\prod_eS_e(z)\det M(-z)$, so it remains entire at simultaneous poles and its real kernel is the physical eigenspace. On the negative axis, differentiating $\log S_e(-s)$ gives the edge Dirichlet trace; (18.1) therefore yields
+$$
+F_G'(z)/F_G(z)=-\operatorname{Tr}(L_G-z)^{-1}.
+$$
+Meromorphic continuation and residues identify zero orders with physical multiplicities.
+
+For the twins, the hidden constant vector and its orthogonal complement block diagonalize the full matrix: identical attachments, masses, grounds and regular degree make the complement independent of $A$, while the hidden zero-sum block is $a(-z)I-b(-z)A|_{\mathbf1^\perp}$. Thus
+$$
+F_A(z)=G(z)\prod_\ell(a(-z)-b(-z)\xi_\ell),
+$$
+with $G$ independent of $A$ at fixed hidden edge count. The reflection conjugates the complementary block and changes the hidden edge count by three, proving the identity. The finite system above handles every coincident resonance. ∎
+
+### Theorem 24.2. Normalized collapse in both Hodge degrees
+
+With zero grounds, scale every present hidden edge's conductivity and density by $\epsilon$ and identify hidden fields by multiplication by $\sqrt\epsilon$. Then for $s>0$
+$$
+(s+L_{0,\epsilon})^{-1}\to(s+L_{0,B})^{-1}\oplus\bigoplus_{e\in H}(s+D_e)^{-1},
+$$
+$$
+(s+L_{1,\epsilon})^{-1}\to(s+L_{1,B})^{-1}\oplus\bigoplus_{e\in H}(s+N_e)^{-1},
+$$
+in norm with error $O_s(\sqrt\epsilon)$ and signed trace error $O_s(\epsilon)$. Heat traces converge in trace norm, and the supertrace is $V-E$.
+
+**Proof.** Degree zero has normalized extension $(P_B,\sqrt\epsilon P_H)$ and current matrix $M_B+\epsilon K_H$. In degree one, with $\delta=\sqrt\epsilon$, integration by parts gives the form
+$$
+b_\delta(z)=\sum_e(c_e^2/\rho_e)\int|z'_e|^2+
+\|M_v^{-1/2}(B_Bz_B+\delta B_Hz_H)\|^2.
+$$
+The resolvent is a fixed coercive form inverse plus $\delta$ and $\delta^2$ finite-rank terms. Its first-order term is off diagonal between base and hidden blocks, so its signed trace vanishes; the remainder is $O_s(\epsilon)$. The limits are Dirichlet in degree zero and Neumann in degree one. Uniform quadratic eigenvalue bounds and compact norm-resolvent convergence imply trace-norm heat convergence. Positive spectra of $d^*d$ and $dd^*$ pair, while incidence ranks give $\dim\ker d=1$ and $\dim\ker d^*=E-V+1$, so the supertrace is $V-E$ and hidden Neumann constants remain. ∎
+
+## 25. Gaussian minimax rates and an actual low spectral cluster
+
+### Theorem 25.1. Sharp causal Gaussian rates
+
+For $m\ge2(n-1)$ readings
+$$
+Y_j=\operatorname{Tr}(s_j+L_A)^{-1}+\sigma Z_j,\qquad\epsilon=\sigma/\sqrt m,
+$$
+the minimax coefficient risk is $\asymp\epsilon$ in every fixed norm, and the expected maximum matching error of the hidden zero-sum eigenvalues is $\asymp\epsilon^{1/n}$. One high shift and any other $n-2$ distinct shifts, repeated, attain the rates; edge-count error is $O(e^{-c/\epsilon^2})$.
+
+**Proof.** On the compact real-rooted surrogate, the corrected high trace has residual at most $nd^2z'/(z^2(z-d))<r_\nu/4$. The Chebyshev matrix is uniformly invertible, so averaging repeated readings and choosing the first member of a countable dense parameter set within the least-fit tolerance gives a Borel estimator with coefficient error $O(\epsilon)$. If coefficient error is $e$, disks of radius $(C_0e)^{1/n}$ around the roots and Rouché's theorem give matching error $O(e^{1/n})$; Jensen gives the upper rate.
+
+For the lower bound choose strictly positive complete graphs $B_0,B_1$ with disjoint simple spectra in the physical chart and set
+$$
+A_i(\delta)=(1-\delta)\frac d n(J-I)+\delta B_i.
+$$
+The edge count and visible response are common, root separation is proportional to $\delta$, and the polynomial difference is $c_0\delta^n$. Uniformly in every $s>0$, trace separation is at most $C\delta^n$ because $z'/(z-d)^{n+1}$ is bounded at zero, on compact intervals, and at infinity. The adaptive Gaussian transcript KL is at most $Cm\delta^{2n}/\sigma^2$. Taking $\delta=a\epsilon^{1/n}$ and using Pinsker–Le Cam gives both lower rates, with the alternatives fixed before the seed.
+
+For the actual low cluster, near the uniform graph
+$$
+F_A(\lambda)=G(\lambda)\prod_\ell f_{\xi_\ell}(\lambda),\qquad
+f_\xi(\lambda)=a(-\lambda)-b(-\lambda)\xi.
+$$
+The common analytic factor includes all fixed edge and external-pole multiplicities. At $\xi=-d/n$, $f_\xi$ decreases through a simple zero before the first hidden/attachment Dirichlet level, so its branch is bi-Lipschitz on a small interval. Clipping estimated roots to that interval and applying the branch gives the upper rate. The moving roots of the two alternatives stay separated from one another and the common atoms by $c\delta$, so every matching has the lower rate; in zero grounds this also applies to the positive degree-one cluster. ∎
+
+## 26. Jointly unknown diffusivity
+
+### Theorem 26.1. \(k-1\) traces recover topology, diffusivity, and the full spectrum
+
+Let $\nu$ lie in a known nontrivial compact interval $I\subset(0,\infty)$, with all other parameters known and $N>0$. Then $n=k-1$ fixed exact scalar traces identify $(N,\nu,P_A)$. Any Borel causal randomized policy with at most $n-1=k-2$ readings has zero exact success under a fixed independent prior in the positive physical chart. The complete scalar heat spectrum identifies the same triple; with zero grounds it identifies the degree-one spectrum and index.
+
+**Proof.** Subtracting the known fixed-edge trace gives, uniformly on $I$,
+$$
+U(s)=\frac{N\sqrt\nu}{2\sqrt s}+\frac{V-N/2}{s}+O(s^{-3/2}),
+$$
+including the $\nu$ derivative. This follows from
+$$
+r_\nu(s)=\frac{\sqrt{\nu s}\coth\sqrt{\nu s}-1}{2s}
+$$
+and $M(s)=sD+\sqrt s\,C+E(s)$, where $D$ is the positive vertex-capacity diagonal, each hidden vertex contributes $d\sqrt\nu$ to $C$, and the differentiated remainder is $O(s^{-3/2})$. The two coefficients recover $N$ and $\nu$.
+
+For a finite design choose the first $n-1$ distinct shifts, including $s_0$, and fix their compact inverse constant. Then choose the last shift $s_1$ larger than every previous shift and with $s_1\ge4s_0$. The combination
+$$
+\frac{\sqrt{s_0}U(s_0)-\sqrt{s_1}U(s_1)}
+{1/\sqrt{s_0}-1/\sqrt{s_1}}
+$$
+differs from $V-N/2$ by at most $5K/(2\sqrt{s_0})$ when the uniform remainder is bounded by $K s^{-3/2}$. Choose $\sqrt{s_0}>10K$ and recover $N$ by $N=2V-\operatorname{round}(2Q)$, where $Q$ denotes the displayed quotient. At fixed $N$, the first $n-1$ shifts give a uniformly invertible Chebyshev system; equality of those readings implies $\|P_1-P_2\|\le C|\nu_1-\nu_2|$. At the high shift, varying $\nu$ with $P$ fixed changes the trace by $N/(4\sqrt\nu\sqrt{s_1})+O(s_1^{-3/2})$, whereas changing $P$ contributes $O(z'(s_1)\|P_1-P_2\|/z(s_1)^3)=o(s_1^{-1/2})$. Thus $\nu_1=\nu_2$, then $P_1=P_2$. The trace map on the compact surrogate is continuous and injective, so its inverse on its compact image is continuous and gives a Borel exact estimator.
+
+For the lower bound, take an absolutely continuous coefficient prior in an interior positive chart and push it through the analytic physical adjacency section furnished by the simple-root chart; take its product with an absolutely continuous prior in the interior of $I$, fixed before the policy and private seed. After $r<n-1$ distinct shifts, the fibre equations
+$$
+P'(z_i(\nu))-h_i(\nu)P(z_i(\nu))=0
+$$
+are independent affine equations in the $n-1$ polynomial coefficients by the Chebyshev nonsingularity. Partition by the first nonzero affine minor and the first nonzero free-coordinate derivative on a countable local cover. Coarea for the restricted densities preserves an absolutely continuous conditional law on a fibre of dimension $n-r\ge1$; stopping before any reading is handled directly by the initial atomless prior. A proposed triple is therefore hit with conditional probability zero; integrate over seed. Distinct triples have distinct scalar spectra by the finite recovery argument, and Hodge pairing applies in zero grounds. ∎
+
+## 27. Sources, scope, and exact verification for §§23–26
+
+The proofs are ordinary mathematics based on the §18 trace lemma, the §21 determinant formula, and the source files arbitrary-spectrum-frequencies.txt (SHA-256 ca6f8826b4951a7cb6ad94013a30866798dc255501fac04f06de151b050e9734), all-sizes-spectrum-chart.txt (SHA-256 39df84424eb28f154b06c9474604bfa066309d0dc78eb1b0e8c1aa43ffc616ef), finite-spectrum-recovery.txt (SHA-256 75f6ad2a64d20d0bea2da4513cdda9add7a2629f9a79c21323ad49cbeb7259c0), and spectral-transfer/proof.txt (SHA-256 278857b21ed2b71c8135d29bf26860632a44092bfaa93a172192dc6c363c3ff9).
+
+The noisy proof is noisy-spectrum-recovery.txt (SHA-256 68622d9958848518218e2c27b819bc5ed2290ed3050f0dda3210e95e40717640) together with noisy-oracle-audit.txt (SHA-256 b1e16f4591d8e9cb8edad67d510ff7695d23f43de76f8c41625b041518e4626e). The exact replays were run with python3 spectrum-replay.py and python3 noisy-spectrum-replay.py: the first reports exact current, derivative, inverse, and log-determinant agreement for twelve instances, chart ranks for $6\le k\le13$, and arbitrary-shift recovery; the second reports positive physical alternatives and exact $\delta^7$ separation at $\delta=1/2,1/3,1/5$. These are finite arithmetic checks, not Lean claims.
+
+The diffusivity theorem is staged only if the independent review in ../diffusivity-audit returns no blocking gap; its source is unknown-diffusivity-spectrum.txt (SHA-256 11ed081a579575599e35b1e038422a87e7c081d78575c8d08583ebb14d187516). This continuation makes no first-solve or universal claim, does not alter the pinned calibration, and does not assert Lean or Blueprint acceptance. Requests #1179 and the prior sections provide the source linkage.
+
+## 追加锚（本行以下为增补区）

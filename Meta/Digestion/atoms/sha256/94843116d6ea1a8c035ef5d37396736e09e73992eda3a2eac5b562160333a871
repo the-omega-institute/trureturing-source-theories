@@ -1,0 +1,23 @@
+### Theorem 25.1. Sharp causal Gaussian rates
+
+For $m\ge2(n-1)$ readings
+$$
+Y_j=\operatorname{Tr}(s_j+L_A)^{-1}+\sigma Z_j,\qquad\epsilon=\sigma/\sqrt m,
+$$
+the minimax coefficient risk is $\asymp\epsilon$ in every fixed norm, and the expected maximum matching error of the hidden zero-sum eigenvalues is $\asymp\epsilon^{1/n}$. One high shift and any other $n-2$ distinct shifts, repeated, attain the rates; edge-count error is $O(e^{-c/\epsilon^2})$.
+
+**Proof.** On the compact real-rooted surrogate, the corrected high trace has residual at most $nd^2z'/(z^2(z-d))<r_\nu/4$. The Chebyshev matrix is uniformly invertible, so averaging repeated readings and choosing the first member of a countable dense parameter set within the least-fit tolerance gives a Borel estimator with coefficient error $O(\epsilon)$. If coefficient error is $e$, disks of radius $(C_0e)^{1/n}$ around the roots and Rouché's theorem give matching error $O(e^{1/n})$; Jensen gives the upper rate.
+
+For the lower bound choose strictly positive complete graphs $B_0,B_1$ with disjoint simple spectra in the physical chart and set
+$$
+A_i(\delta)=(1-\delta)\frac d n(J-I)+\delta B_i.
+$$
+The edge count and visible response are common, root separation is proportional to $\delta$, and the polynomial difference is $c_0\delta^n$. Uniformly in every $s>0$, trace separation is at most $C\delta^n$ because $z'/(z-d)^{n+1}$ is bounded at zero, on compact intervals, and at infinity. The adaptive Gaussian transcript KL is at most $Cm\delta^{2n}/\sigma^2$. Taking $\delta=a\epsilon^{1/n}$ and using Pinsker–Le Cam gives both lower rates, with the alternatives fixed before the seed.
+
+For the actual low cluster, near the uniform graph
+$$
+F_A(\lambda)=G(\lambda)\prod_\ell f_{\xi_\ell}(\lambda),\qquad
+f_\xi(\lambda)=a(-\lambda)-b(-\lambda)\xi.
+$$
+The common analytic factor includes all fixed edge and external-pole multiplicities. At $\xi=-d/n$, $f_\xi$ decreases through a simple zero before the first hidden/attachment Dirichlet level, so its branch is bi-Lipschitz on a small interval. Clipping estimated roots to that interval and applying the branch gives the upper rate. The moving roots of the two alternatives stay separated from one another and the common atoms by $c\delta$, so every matching has the lower rate; in zero grounds this also applies to the positive degree-one cluster. ∎
+
