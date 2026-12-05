@@ -1,0 +1,71 @@
+**定理 87.1 (Critical Pell lattice limits, including the exact-zero boundary).** Let $p_j/q_j$ be the convergents of $\theta$, starting with $p_0/q_0=0/1$ and $p_1/q_1=1/2$. They satisfy
+
+$$
+q_j=\frac{\lambda^{j+1}-(-\theta)^{j+1}}{2\sqrt2},\qquad
+q_j\theta-p_j=(-1)^j\theta^{j+1}.
+\tag{87.1}
+$$
+
+For $j=j(n)$ chosen by $q_j\le N<q_{j+1}$, take any subsequence on which $(-1)^j=e\in\{-1,1\}$ is fixed and $N/q_j\to\sigma$. Necessarily $1\le\sigma\le\lambda$. Define the lattice
+
+$$
+\mathcal L_{e,\sigma}=M\mathbb Z^2,\qquad
+M=\begin{pmatrix}
+e\kappa\sigma&-e\kappa\lambda\sigma\\
+1/\sigma&\theta/\sigma
+\end{pmatrix}.
+\tag{87.2}
+$$
+
+For every fixed pair of real numbers $a<d$ such that neither endpoint belongs to the first-coordinate projection of $\mathcal L_{e,\sigma}$, and every $a_n\to a,d_n\to d$,
+
+$$
+n\Pr\left\{W\in\left[x_n+\frac{a_n}{N},x_n+\frac{d_n}{N}\right)\right\}
+\longrightarrow
+\sum_{\substack{(s,y)\in\mathcal L_{e,\sigma}\\a\le s<d}}
+ g_H(-\theta y,y).
+\tag{87.3}
+$$
+
+The series is finite in value and converges absolutely. An endpoint equal to zero is also allowed if that endpoint is exactly zero in the rescaled coordinates for every sufficiently large $n$, and its inclusion or exclusion is copied into the limiting interval. All other endpoints retain the stated projection-avoidance condition. In particular this convention applies along $n=q_j^2$, for either parity, where $\sigma=1$; it also applies to every subsequence just described.
+
+*Proof.* The convergent recurrences are $p_{j+1}=2p_j+p_{j-1}$ and $q_{j+1}=2q_j+q_{j-1}$. The characteristic roots are $\lambda,-\theta$, and the displayed denominator formula follows from $q_0=1,q_1=2$. The errors $q_j\theta-p_j$ obey the same recurrence and start at $\theta,-\theta^2$, giving the second formula in (87.1). In particular $q_{j+1}/q_j\to\lambda$, which proves the bounds on $\sigma$.
+
+Consecutive convergents have determinant of absolute value one: the recurrence reverses the sign of $p_jq_{j-1}-p_{j-1}q_j$, starting with $1$ at $j=1$. Thus, for all sufficiently large $n$, the vectors $(-p_j,q_j),(-p_{j-1},q_{j-1})$ form an integer basis. For a coefficient difference $(u,v)\in\mathbb Z^2$, use its integer coordinates $h\in\mathbb Z^2$ in this basis and map it to
+
+$$
+(s_n,y_n)=\left(N(u+\theta v),\frac vN\right)=M_nh,
+\quad
+M_n=\begin{pmatrix}
+N(q_j\theta-p_j)&N(q_{j-1}\theta-p_{j-1})\\
+q_j/N&q_{j-1}/N
+\end{pmatrix}.
+\tag{87.4}
+$$
+
+The linear map $(u,v)\mapsto(N(u+\theta v),v/N)$ has determinant one, so $|\det M_n|=1$. By (87.1), $q_j\theta^{j+1}\to\kappa$, and $q_{j-1}/q_j\to\theta$. Consequently $M_n\to M$ with the signs and columns in (87.2); also $\det M=e\kappa(\lambda+\theta)=e$. In particular the inverse matrices are uniformly bounded.
+
+Every physical coefficient vector is $k=k_n^0+(u,v)$ for exactly one $h$. Its score belongs to the event in (87.3) exactly when $s_n\in[a_n,d_n)$. For each fixed $h$, write $(s,y)=Mh$. Then
+
+$$
+\frac{k-nm}{N}
+=\frac{k_n^0-nm}{N}+\left(\frac{s_n}{n}-\theta y_n,y_n\right)
+\longrightarrow(-\theta y,y).
+\tag{87.5}
+$$
+
+Theorem 86.1 therefore gives convergence of $n$ times that point probability to $g_H(-\theta y,y)$.
+
+On any fixed rectangle in $(s_n,y_n)$, uniform boundedness of $M_n^{-1}$ restricts possible $h$ to a fixed finite set. The same holds for $M^{-1}$. Membership in the horizontal interval stabilizes for each of these $h$ because its limiting first coordinate is not either endpoint. Choose a vertical truncation $|y|\le D$ whose boundaries avoid all limiting lattice heights. Finite summation using (87.5) proves (87.3) within this truncation.
+
+To remove the truncation, note that $|M_nh|\ge c_5|h|$. Distinct points of $M_n\mathbb Z^2$ have uniform positive Euclidean separation. In any bounded-width horizontal strip, disk packing bounds the number of such points in each vertical unit band by a constant independent of the band's height and of $n$. On the score strip under consideration, (86.5) gives
+
+$$
+n\Pr\{X=k\}\le C\exp\{-c_6(|y_n|-1)_+^2\},
+\tag{87.6}
+$$
+
+since $(k_2-nm_2)/N=y_n+O(N^{-1})$. Thus the sum over $|y_n|>D$ is bounded by a constant times a Gaussian tail series, tending to zero uniformly as $D\to\infty$. The limiting lattice has the same separation and Gaussian bound, so its series also converges absolutely and has vanishing tails. This proves the full limit, including moving generic endpoints.
+
+Both coordinate projections of $M\mathbb Z^2$ are injective: $s=e\kappa\sigma(h_1-\lambda h_2)$ and $y=(h_1+\theta h_2)/\sigma$, and $\lambda,\theta$ are irrational. Hence the only limiting point on $s=0$ is the origin. At every finite $n$, irrationality also makes the only point with $s_n=0$ the exact origin. If the boundary is exactly zero, the membership of this point is therefore fixed by the selected inclusion or exclusion, while all other points in each finite truncation have stable membership. The same tail argument proves the exact-zero convention. It would not justify replacing such a boundary by an arbitrary nonzero sequence merely tending to zero, which is why exactness is required. $\square$
+

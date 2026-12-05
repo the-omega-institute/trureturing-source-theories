@@ -1,0 +1,14 @@
+## 85. Rare-score conditioning and the literal conditional block law
+
+This append starts at `f36db9a465a15fde09cb128b4fa0431556c711b2`, after §84. It concerns the same eight-letter physical game of Definition 66.1. For every original Alice word $w$, $W(w)$ is the minimum cost of an entire physical Bob walk with both endpoints free, computed from $A(\varepsilon)=(0,0,0)$; each Alice word has weight $e^{\beta W(w)}$ exactly once. Retain the finite law $\pi_{n,\beta}$, pressure $P$, residue $c$, and $J=P''>0$ of §§71–83. All temperatures in §§85–88 are fixed finite real numbers unless a sequence is explicitly specified. The three supplied proof inputs and their exact digests are recorded at the end of §88. No previous source statement is rewritten.
+
+For a literal first-probe block $C=up_i$, with $u\in\mathcal M^*$, write
+
+$$
+L(C)=|u|+1,\qquad U(C)=A_i(u)-32=W(C),\qquad
+q_b(C)=\exp\{bU(C)-P(b)L(C)\}.
+\tag{85.1}
+$$
+
+Thus $U$ is exactly the block score denoted $S$ in §72, and $q_b$ is its normalized reset law. The strict reset identity (71.2) gives $W(Cv)=U(C)+W(v)$ for every suffix $v$, without restricting either Bob endpoint.
+

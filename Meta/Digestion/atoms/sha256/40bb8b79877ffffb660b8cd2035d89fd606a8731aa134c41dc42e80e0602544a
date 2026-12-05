@@ -1,0 +1,119 @@
+**定理 88.1 (Finite-volume binning identity and the critical excess-risk constant).** Fix any $\beta_0<\beta_1$. Let $b_*\in(\beta_0,\beta_1)$ be the Chernoff tilt of Theorem 83.1, and set
+
+$$
+D=\beta_1-\beta_0,\quad u=b_*-\beta_0>0,\quad v=\beta_1-b_*>0,\quad
+\rho=u/D,\quad
+C=(1-\rho)P(\beta_0)+\rho P(\beta_1)-P(b_*)>0.
+\tag{88.1}
+$$
+
+Use the coefficient mean $m$ and covariance $H$ at physical temperature $b_*$, and the resulting $k_n^0,x_n,N$ from §87. Fix real $a<\tau<d$. Partition the real score line into adjacent half-open bins of width $(d-a)/N$, one of which is
+
+$$
+\mathcal B_n=[x_n+a/N,x_n+d/N).
+$$
+
+Choose the prior $p_n$ on $\beta_0$ by the exact likelihood threshold $T_n=x_n+\tau/N$, that is,
+
+$$
+\frac{p_n}{1-p_n}=e^{DT_n}\frac{Z_n(\beta_0)}{Z_n(\beta_1)}.
+\tag{88.2}
+$$
+
+This uniquely defines $p_n\in(0,1)$, and all these priors lie in a compact subinterval of $(0,1)$. Let $R_{\rm full}$ be the optimal Bayes risk on the full score, equivalently on the original words, and $R_{\rm bin}$ the optimal risk on the observed bin index. Define the equal normalizations
+
+$$
+K_n=p_n\frac{Z_n(b_*)}{Z_n(\beta_0)}e^{-uT_n}
+=(1-p_n)\frac{Z_n(b_*)}{Z_n(\beta_1)}e^{vT_n}.
+\tag{88.3}
+$$
+
+Let $\mu_n$ be the law of the actual score under $\pi_{n,b_*}$, and put
+
+$$
+f_n(W)=e^{-u(W-T_n)}-e^{v(W-T_n)}.
+$$
+
+The exact loss, at every finite $n$, is
+
+$$
+R_{\rm bin}-R_{\rm full}
+=K_n\min\left\{\int_{\mathcal B_n}(f_n)_+\,d\mu_n,
+                    \int_{\mathcal B_n}(-f_n)_+\,d\mu_n\right\}.
+\tag{88.4}
+$$
+
+Along every subsequence of Theorem 87.1 with limiting lattice $\mathcal L=\mathcal L_{e,\sigma}$ and with $a,d$ outside its first-coordinate projection,
+
+$$
+\begin{aligned}
+\frac{n^{3/2}}{K_n}(R_{\rm bin}-R_{\rm full})\longrightarrow D\min\Bigg\{&
+\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(\tau-s)_+g_H(-\theta y,y),\\
+&\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(s-\tau)_+g_H(-\theta y,y)\Bigg\}.
+\end{aligned}
+\tag{88.5}
+$$
+
+The two sums converge and are strictly positive for every such $a<\tau<d$. Moreover $K_n\asymp e^{-nC}$. Consequently the binning loss is of order $n^{-3/2}e^{-nC}$ along each stated subsequence, with the exact positive normalized constant (88.5).
+
+*Proof.* Since $\ell\cdot m=P'(b_*)=[P(\beta_1)-P(\beta_0)]/D$ and $k_n^0-nm$ is bounded, $T_n-nP'(b_*)$ is bounded. The pole asymptotics imply
+
+$$
+\log\frac{p_n}{1-p_n}
+=D[T_n-nP'(b_*)]+\log\frac{c(\beta_0)}{c(\beta_1)}+o(1).
+\tag{88.6}
+$$
+
+Thus the log odds are bounded, proving the asserted compact range; finitely many initial $n$ cause no difficulty. Equation (88.2) is precisely (83.2), so it also proves (88.3). In terms of $c_{h,n}=Z_n(h)e^{-nP(h)}$, direct substitution gives the exact identity
+
+$$
+K_n=e^{-nC}
+\frac{c_{b_*,n}}{c_{\beta_0,n}^{1-\rho}c_{\beta_1,n}^{\rho}}
+ p_n^{1-\rho}(1-p_n)^\rho.
+\tag{88.7}
+$$
+
+All three $c_{h,n}$ converge to positive residues, and $p_n$ stays in the compact interior interval. This proves $K_n\asymp e^{-nC}$ without assuming that the rounding-dependent priors converge.
+
+At a word with score $W$, the prior-weighted $\beta_0$ and $\beta_1$ masses, relative to the tilted word law, are exactly $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. These densities depend only on the physical score, so summing over equal-score words preserves both densities and shows sufficiency of the full score. Their difference has the sign of $T_n-W$, with zero at a likelihood tie. On each bin other than $\mathcal B_n$, the sign is constant, and minimizing before or after summing that bin gives the same Bayes error.
+
+In $\mathcal B_n$, write $A=\int e^{-u(W-T_n)}\,d\mu_n$ and $B=\int e^{v(W-T_n)}\,d\mu_n$, with these integrals restricted to the bin. The full-score contribution is $K_n\int\min\{e^{-u(W-T_n)},e^{v(W-T_n)}\}\,d\mu_n$; the bin contribution is $K_n\min(A,B)$. The identity $\min(A,B)=(A+B-|A-B|)/2$ shows their difference is
+
+$$
+\frac{K_n}{2}\left[\int|f_n|\,d\mu_n-\left|\int f_n\,d\mu_n\right|\right]
+=K_n\min\left\{\int(f_n)_+\,d\mu_n,\int(-f_n)_+\,d\mu_n\right\}.
+$$
+
+This is (88.4), including arbitrary assignment or randomization at a likelihood tie.
+
+For the critical limit, use exactly the lattice coordinates $s_n=N(W-x_n)$ of (87.4). On the crossing bin, $a\le s_n<d$ and $W-T_n=(s_n-\tau)/N$. Taylor's formula on this fixed bounded interval gives the uniform limits
+
+$$
+\begin{aligned}
+N f_n(W)&=D(\tau-s_n)+O(N^{-1}),\\
+N(f_n(W))_+&=D(\tau-s_n)_++O(N^{-1}),\\
+N(-f_n(W))_+&=D(s_n-\tau)_++O(N^{-1}).
+\end{aligned}
+\tag{88.8}
+$$
+
+The positive-part map is Lipschitz, which justifies the last two lines also at $s_n=\tau$. For each fixed lattice coordinate pair, (87.5) and (86.4) give convergence of $n$ times its tilted mass. In a bounded vertical truncation, only finitely many pairs occur; the endpoint assumption stabilizes bin membership and the weights in (88.8) converge at each pair. Outside the truncation, these weights are uniformly bounded on $[a,d]$, and (87.6) together with the uniform strip count gives a summable Gaussian bound. Thus the finite-sum and tail argument of Theorem 87.1 applies to both weighted sums and yields
+
+$$
+\begin{aligned}
+nN\int_{\mathcal B_n}(f_n)_+\,d\mu_n
+&\longrightarrow D\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(\tau-s)_+g_H(-\theta y,y),\\
+nN\int_{\mathcal B_n}(-f_n)_+\,d\mu_n
+&\longrightarrow D\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(s-\tau)_+g_H(-\theta y,y).
+\end{aligned}
+\tag{88.9}
+$$
+
+Since $nN=n^{3/2}$ and minimum is continuous, (88.4) proves (88.5). A point with $s=\tau$ has zero limiting weight in both sums, so no nonresonance assumption on $\tau$ is needed.
+
+Finally the first projection $e\kappa\sigma(\mathbb Z-\lambda\mathbb Z)$ is dense in $\mathbb R$. Indeed irrationality gives nonzero elements of $\mathbb Z-\lambda\mathbb Z$ arbitrarily close to zero by the pigeonhole principle applied to fractional parts of multiples of $\lambda$; integer multiples of such an element meet every prescribed open interval once it is sufficiently small. Thus there is a lattice point with $a<s<\tau$ and another with $\tau<s<d$. Each has positive Gaussian weight and a strictly positive factor in its respective sum. Both sums are strictly positive, and their convergence follows from the same bounded-weight Gaussian tail estimate. Combining the positive limit with (88.7) gives the claimed order of the physical binning risk. $\square$
+
+The proof inputs supplied for this append are `rare-score-renewal-conditioning.txt` (SHA-256 `6302921b5c304971bf6d4ca15b62230acd28d59155d3a41d8c18060713b4503d`) for §85; `arithmetic-score-resolution.txt` (SHA-256 `586389e4ab24f678116c65fe6cbd5b77fd8ec113e87d03f63e2984201111913d`) for §86; and `critical-score-window.txt` (SHA-256 `1643650574947169b2814c31be554b9d8102be00ef7d1935ef9e307455126a0b`) for §§87–88. They were read from the explicitly assigned `q61-finite-temperature-renewal-20261205` input directory; no neighboring research output was consulted. The arguments above expand those inputs using the physical reset identity and previously proved analytic and sharp-tail estimates. This is a repo-derived continuation for Definition 66.1, preserving the supplied results' quantifiers, both tail signs, and both free Bob endpoints.
+
+The present append used the local Theory writing and intake skills, without additional agents, oracle calls or Lean. Its new formalizable claims remain outstanding in the intake ledger. Earlier manuscript and atom bytes, source authorship and licenses, and all earlier context versions are retained. Further corrections, checks, acceptance and publication belong to the owning session. The append makes no universal Q6.1 claim, no universal quadratic-field membership claim, and no Q6.2 claim.
+

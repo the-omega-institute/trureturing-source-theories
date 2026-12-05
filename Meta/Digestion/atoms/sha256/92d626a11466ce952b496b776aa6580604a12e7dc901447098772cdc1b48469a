@@ -1,0 +1,44 @@
+**定理 86.3 (Exact algebraic atoms and the matching mesoscopic law).** Continue at any fixed real $\beta$, with $m,H,J$ as above. Let $k_n^0$ be any integer vector nearest to $nm$, and put $x_n=\ell\cdot k_n^0$. For all sufficiently large $n$, $x_n$ is an actual score, $x_n-nP'(\beta)=O(1)$, and
+
+$$
+n\Pr\{W=x_n\}\longrightarrow g_H(0)>0.
+\tag{86.13}
+$$
+
+More generally every exact score $A+\theta B$ has exactly the point probability in (86.4), retaining both coefficient displacements. If $h_n>0$ and $h_n=o(n^{-1/2})$, then
+
+$$
+\frac{\Pr\{W\in[x_n,x_n+h_n)\}}{h_n/\sqrt n}\longrightarrow+\infty.
+\tag{86.14}
+$$
+
+Conversely, for every sequence $0<h_n\le1$ with $h_n\sqrt n\to\infty$ and every fixed $M<\infty$,
+
+$$
+\sup_{|x-nP'(\beta)|\le M\sqrt n}
+\left|\frac{\sqrt n}{h_n}\Pr\{W\in[x,x+h_n)\}
+-g_J\left(\frac{x-nP'(\beta)}{\sqrt n}\right)\right|\longrightarrow0,
+\quad g_J(y)=\frac{e^{-y^2/(2J)}}{\sqrt{2\pi J}}.
+\tag{86.15}
+$$
+
+*Proof.* Irrationality makes $k\mapsto\ell\cdot k$ injective. Since $|k_n^0-nm|$ is bounded, (86.4) gives (86.13), and its positive limit proves eventual reachability. The window in (86.14) contains that atom, so its ratio is at least $(g_H(0)+o(1))/(h_n\sqrt n)$, which diverges.
+
+For (86.15), set $N=\sqrt n$, $y=(x-n\ell\cdot m)/N$ and $v_j=(j-nm_2)/N$. For each integer second coefficient $j$, the strip $x\le k_1+\theta j<x+h_n$ contains at most one integer $k_1$, since $h_n\le1$. Existence is exactly a half-open circle-arc condition of length $h_n$ on $\{j\theta+\alpha\}$ for an appropriate phase $\alpha$ depending on $x$. For every admissible $j$,
+
+$$
+\frac{(k_1,j)-nm}{N}=(y-\theta v_j,v_j)+(O(N^{-1}),0).
+\tag{86.16}
+$$
+
+The error is uniform in $x,j$ because the score lies within $h_n\le1$ of $x$.
+
+In a fixed band $|v_j|\le D$, Lemma 86.2 gives $O(h_nN)$ admissible $j$: indeed $h_nN\to\infty$ and $\log(1+h_nN)=o(h_nN)$. The uniform lattice error (86.4), summed over these points, is $o(h_n/N)$. Uniform continuity of $g_H$ on the relevant compact set also allows the error in (86.16) to be removed with the same accuracy. Partition $[-D,D]$ into finitely many intervals of a fixed positive mesh. In each interval the number of admissible $j$ is $h_n$ times the total integer count plus $o(h_nN)$ by (86.11), uniformly in $x$ and in the initial phase. Uniform continuity of $g_H(y-\theta v,v)$ for $|y|\le M$ now shows, first letting $n\to\infty$ and then the mesh tend to zero, that the band's probability multiplied by $N/h_n$ converges uniformly to
+
+$$
+\int_{-D}^Dg_H(y-\theta v,v)\,dv.
+\tag{86.17}
+$$
+
+For the omitted bands $D+l\le|v_j|<D+l+1$, each of their at most two integer segments has $O(N)$ indices. Lemma 86.2 bounds its admissible count by $O(h_nN)$ uniformly in $l,x$. By (86.5), each point in it has mass at most $C n^{-1}e^{-c_4(D+l)^2}$. Hence the omitted probability after multiplication by $N/h_n$ is at most $C\sum_{l\ge0}e^{-c_4(D+l)^2}$, uniformly in $n$ large and $x$. Let $D\to\infty$. The full integral in (86.17) is $g_J(y)$: the map $(z_1,z_2)\mapsto(z_1+\theta z_2,z_2)$ has determinant one, and the first Gaussian marginal has variance $\ell H\ell^{\mathsf T}=J$. This proves (86.15) with all its quantifiers. The critical scale $h_nN$ of constant order is treated separately in §87. $\square$
+

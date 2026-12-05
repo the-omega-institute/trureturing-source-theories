@@ -1,0 +1,20 @@
+**引理 86.2 (Short-arc count with its actual starting phase).** There is a constant $C$ such that, for every integer $N\ge1$, every segment of $N$ consecutive integers $j$, every $\alpha\in\mathbb R$ and every half-open circle arc $I$ of length $0<h\le1$,
+
+$$
+\left|\#\{j:\{j\theta+\alpha\}\in I\}-Nh\right|
+\le C\bigl(1+\log(1+Nh)\bigr).
+\tag{86.11}
+$$
+
+*Proof.* The convergents of $\theta=[0;2,2,\ldots]$ have denominators $q$ with next denominator $q_{\rm next}$ satisfying $2q\le q_{\rm next}<3q$, and $|\theta-p/q|<1/(qq_{\rm next})$. In a block of $q$ consecutive orbit points, retain the actual initial phase and replace its successive increments by $p/q$. The resulting points form a shifted uniform $q$-grid, and each point moves by less than $1/q$. Only $O(1)$ grid points near each endpoint of an arc can change membership; the grid itself counts the arc as $qh+O(1)$. Thus every such block has discrepancy $O(1)$ uniformly in the starting phase, including wrapping half-open arcs.
+
+Greedily subtract the largest convergent denominator not exceeding the remaining length, while that denominator is at least $1/h$. Each denominator is used at most twice, and the denominators grow by factors between $2$ and $3$. The number of blocks removed is $O(1+\log(1+Nh))$. The remainder has fewer than $3/h$ points. To control it, for $m\ne0$ and an integer $r$ nearest $m\theta$, put $l=m+r$. Then
+
+$$
+\|m\theta\|=|m\sqrt2-l|=
+\frac{|2m^2-l^2|}{|m\sqrt2+l|}\ge\frac{c_3}{|m|}.
+\tag{86.12}
+$$
+
+The integer numerator is nonzero, and $|l|\le\sqrt2|m|+1/2$ bounds the denominator. Distinct points in the remainder therefore have circular separation at least a constant times $h$. An arc of length $h$ contains only $O(1)$ of them, and their expected count is also $O(1)$ because the remainder length is below $3/h$. Its discrepancy is bounded. Adding the block discrepancies proves (86.11). For $h=1$, the count is exactly $N$, so that endpoint case holds as well. $\square$
+

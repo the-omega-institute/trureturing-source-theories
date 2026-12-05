@@ -1,0 +1,84 @@
+**定理 86.1 (Analytic vector pressure, uniform lattice limit and Gaussian point bound).** Fix any real $\beta$ and $\mathbf b=(\beta,\beta\theta)$. In a neighborhood of $\mathbf b$, the renewal root defines an analytic pressure $P(\mathbf b')$ and residue $c(\mathbf b')$, agreeing with $P(\beta),c(\beta)$ on the temperature line, and a uniform complex pole expansion
+
+$$
+Z_n(\mathbf b')=c(\mathbf b')e^{nP(\mathbf b')}+O(s^{-n}),\qquad s>r(\mathbf b).
+\tag{86.2}
+$$
+
+For nearby real $\mathbf b'$ the root and residue are positive. At $\mathbf b$, set $m=\nabla P(\mathbf b)$ and $H=\nabla^2P(\mathbf b)$. With $q(C)=e^{\mathbf b\cdot X(C)-P(\mathbf b)L(C)}$, one has
+
+$$
+m=\frac{\mathbb E_qX}{\mathbb E_qL},\qquad
+H=\frac{\mathbb E_q[(X-mL)(X-mL)^{\mathsf T}]}{\mathbb E_qL},\qquad H>0.
+\tag{86.3}
+$$
+
+Let $g_H(z)=(2\pi\sqrt{\det H})^{-1}e^{-z^{\mathsf T}H^{-1}z/2}$. Under the original $\pi_{n,\beta}$,
+
+$$
+\sup_{k\in\mathbb Z^2}\left|n\Pr\{X=k\}-g_H\left(\frac{k-nm}{\sqrt n}\right)\right|\longrightarrow0.
+\tag{86.4}
+$$
+
+There are constants $C,c_1>0$ such that, for every $n\ge1$ and every $k\in\mathbb Z^2$,
+
+$$
+\Pr\{X=k\}\le\frac Cn\exp\left(-c_1\frac{|k-nm|^2}{n}\right).
+\tag{86.5}
+$$
+
+The point bound $\sup_k\Pr_{\mathbf b'}\{X=k\}\le C/n$ also holds uniformly over a sufficiently small closed real ball about $\mathbf b$.
+
+*Proof.* The vector reset gives the exact series identity $\sum_nZ_n(\mathbf b')z^n=B_{\mathbf b'}(z)/(1-R_{\mathbf b'}(z))$. Choose $r(\mathbf b)<s<\rho$ below the scalar move-series radius, with $r(\mathbf b)$ the only denominator zero on the closed $s$-disk as in §71. From (86.1), changing the vector parameter by $\delta$ multiplies absolute length-$n$ weights by at most $e^{n(32|\delta_1|+|\delta_2|)}$. Thus $B,R$ are jointly holomorphic on a neighborhood of this closed disk for all sufficiently small $\delta$. The positive derivative $\partial_zR_{\mathbf b}(r)$ gives an analytic simple root. Rouché's theorem on $|z|=s$ keeps it the only zero there. Subtracting its pole and applying Cauchy's coefficient bound proves (86.2), uniformly in a smaller complex neighborhood. Shrink this neighborhood so $|r(\mathbf b')|<s$, $c$ stays nonzero, and real $r,c$ stay positive. The relative error is then uniformly exponential.
+
+Normalization of $q$ is $R_{\mathbf b}(r)=1$. Differentiation in vector directions is justified by the same convergence bounds and the exponential length tail. The first derivative gives $\mathbb E_q(X-mL)=0$; the second gives (86.3). If $v^{\mathsf T}Hv=0$, the nonnegative square formula forces $v\cdot X(C)=(v\cdot m)L(C)$ for every positive-mass literal block. From the free initial row, the three blocks $Ip_1,X^+p_1,X^-p_1$ have respectively
+
+$$
+(L,X)=(2,(-32,0)),\quad(2,(-32,1)),\quad(2,(-33,1)).
+\tag{86.6}
+$$
+
+Indeed their first-move endpoint costs are $(0,0,0),(0,\theta,0),(0,\theta-1,0)$, and the designated probe row strictly wins. The equal-length differences $(0,1)$ and $(-1,1)$ generate $\mathbb Z^2$, so $v=0$. This proves positive definiteness. In particular
+
+$$
+\ell\cdot m=P'(\beta),\qquad J=\ell H\ell^{\mathsf T}=P''(\beta)>0.
+\tag{86.7}
+$$
+
+For completeness, the Fourier separation is on the whole coefficient torus, rather than an unbounded real score-frequency line. Fix a nearby real $\mathbf b'$ and $t\in\mathbb R^2/(2\pi\mathbb Z)^2$. Absolute majorization by $R_{\mathbf b'}(|z|)$ excludes denominator zeros for $|z|<r(\mathbf b')$. A zero on its circle, writing $z=r(\mathbf b')e^{i\phi}$, would require
+
+$$
+e^{i(t\cdot X(C)+\phi L(C))}=1\quad\hbox{for every literal block }C.
+\tag{86.8}
+$$
+
+The equal-length blocks (86.6) force $t_2=0$ and $-t_1+t_2=0$ modulo $2\pi$. Hence $t=0$ on the torus, and the length-one block $p_1$, with $X=(-32,0)$, then forces $\phi=0$. For frequencies outside any fixed neighborhood of zero there are therefore no zeros on the closed normalized disk $|z/r(\mathbf b')|\le1$. On a small closed real parameter ball, continuity and compactness, using a common absolute-convergence disk, extend this to $|z/r(\mathbf b')|\le1+\eta_0$ for a uniform $\eta_0>0$. Cauchy's estimate and the positive real partition asymptotics imply exponential decay of $Z_n(\mathbf b'+it)/Z_n(\mathbf b')$ on that compact frequency set, uniformly in $\mathbf b'$.
+
+Near zero, the centered characteristic function satisfies
+
+$$
+\varphi_n(t)=\frac{c(\mathbf b+it)}{c(\mathbf b)}
+\exp\{n[P(\mathbf b+it)-P(\mathbf b)-it\cdot m]\}+O(\rho_0^n),
+\qquad \rho_0<1.
+\tag{86.9}
+$$
+
+Taylor expansion and $H>0$ give $|\varphi_n(t)|\le C e^{-c_2n|t|^2}+C\rho_0^n$ on a fixed sufficiently small neighborhood. All these constants may be chosen uniformly on a smaller real ball, since its Hessians remain positive definite. Put $N=\sqrt n$ and extend $\varphi_n(u/N)$ by zero from the rescaled torus $[-\pi N,\pi N]^2$ to $\mathbb R^2$. It converges pointwise to $e^{-u^{\mathsf T}Hu/2}$. On the origin neighborhood the Gaussian bound is integrable and the integrated pole error is $O(n\rho_0^n)$; outside it the preceding compact-torus separation gives another $O(n\rho_1^n)$. Dominated convergence and these estimates prove convergence in $L^1(\mathbb R^2)$.
+
+Fourier inversion writes $n\Pr\{X=k\}$ as the integral of this rescaled characteristic function times $e^{-iu\cdot(k-nm)/N}/(2\pi)^2$. The same formula for the Gaussian has that phase of modulus one. The $L^1$ difference bounds the error uniformly in $k$, giving (86.4). The uniform integral bounds also give $\sup_k\Pr_{\mathbf b'}\{X=k\}\le C/n$, with finitely many small $n$ absorbed into $C$.
+
+If $k$ is reachable, (86.1) gives $d=k-nm$ with $|d|\le C_0n$. Choose a fixed small $\eta>0$ and tilt to $\mathbf b'=\mathbf b+\eta d/n$, inside that real ball. Exact change of weights and the uniform partition bounds give
+
+$$
+\begin{aligned}
+\Pr_{\mathbf b}\{X=k\}
+&=\frac{Z_n(\mathbf b')}{Z_n(\mathbf b)}
+ e^{-(\mathbf b'-\mathbf b)\cdot k}\Pr_{\mathbf b'}\{X=k\}\\
+&\le\frac Cn\exp\{n[P(\mathbf b')-P(\mathbf b)]-(\mathbf b'-\mathbf b)\cdot k\}\\
+&\le\frac Cn\exp\{(-\eta+O(\eta^2))|d|^2/n\}.
+\end{aligned}
+\tag{86.10}
+$$
+
+The linear Taylor term is $\eta m\cdot d$ and cancels the corresponding term from $k=nm+d$. Bounded Hessians control the displayed remainder. Choosing $\eta$ small proves (86.5); unreachable points have zero mass. All these probabilities remain probabilities on the original physical words with the prescribed free endpoints. $\square$
+

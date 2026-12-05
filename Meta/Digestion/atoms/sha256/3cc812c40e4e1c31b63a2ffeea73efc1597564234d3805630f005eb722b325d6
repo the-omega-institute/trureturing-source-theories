@@ -1,0 +1,49 @@
+**定理 85.1 (Both signed conditional block laws and the independent excess).** Fix $\beta,b\in\mathbb R$ with $b\ne\beta$, put $a=P'(b)$, $u=b-\beta$ and $\epsilon=\operatorname{sgn}(u)$, and let $t_n\to t\in\mathbb R$. Condition $\pi_{n,\beta}$ on
+
+$$
+E_n=\{\epsilon(W-na-t_n)\ge0\}.
+\tag{85.2}
+$$
+
+For every fixed integer $k\ge0$, the first $k$ successive literal first-probe blocks, jointly with $V_n=\epsilon(W-na-t_n)$, converge in law under this conditioning to
+
+$$
+q_b^{\otimes k}\otimes\operatorname{Exp}(|b-\beta|).
+\tag{85.3}
+$$
+
+The conditional probability of having fewer than $k$ probes tends to zero. The conclusion also holds if the conditioning inequality is strict. In particular, $b>\beta$ gives the overshoot $W-na-t_n$ with rate $b-\beta$, whereas $b<\beta$ gives the undershoot $na+t_n-W$ with rate $\beta-b$.
+
+*Proof.* Fix a list $\mathcal C=(C_1,\ldots,C_k)$, and put $L=\sum L(C_i)$, $U=\sum U(C_i)$. For $n\ge L$, the event that these are the first $k$ blocks leaves an arbitrary original suffix of length $n-L$. Its unconditioned prefix factor is exactly
+
+$$
+e^{\beta U}\frac{Z_{n-L}(\beta)}{Z_n(\beta)}.
+\tag{85.4}
+$$
+
+For $x\ge0$, the additional requirement $V_n\ge x$ is equivalent, on that prefix, to
+
+$$
+\epsilon\bigl(W_{\rm suffix}-(n-L)a-[t_n+La-U+\epsilon x]\bigr)\ge0.
+\tag{85.5}
+$$
+
+Apply Theorem 82.1 at length $n-L$ to the shift in brackets, and at length $n$ to $t_n$. Write $I=ua-P(b)+P(\beta)$. The square-root ratio tends to one and all common tail constants cancel. Combining (85.4) with the ratio of these tails gives
+
+$$
+\begin{aligned}
+&\pi_{n,\beta}\{\text{first blocks }\mathcal C,\ V_n\ge x\mid E_n\}\\
+&\quad\longrightarrow
+\exp\{\beta U-LP(\beta)+LI-u(La-U+\epsilon x)\}\\
+&\quad=\exp\{bU-LP(b)\}\,e^{-|u|x}
+=\left(\prod_{i=1}^kq_b(C_i)\right)e^{-|u|x}.
+\end{aligned}
+\tag{85.6}
+$$
+
+This calculation includes $k=0$. For $u<0$, (85.5) is explicitly the suffix upper bound $(n-L)a+t_n+La-U-x$, so the limiting exponential has the positive rate $-u$.
+
+At $x=0$, sum (85.6) over any finite set of lists. Since the probability measure $q_b^{\otimes k}$ has total mass one by §72, finite sets with limiting mass arbitrarily close to one show that neither lists escaping to infinity nor words with fewer than $k$ probes retain conditional mass. The $k=0$ calculation gives $\Pr(V_n\ge x\mid E_n)\to e^{-|u|x}$ and hence tightness of $V_n$. On a finite set of lists, differences of the survival probabilities in (85.6) give convergence for intervals whose endpoints are continuity points of the exponential law. The tightness just proved extends this to the product of the discrete list space and $[0,\infty)$, establishing (85.3) and independence.
+
+The strict and weak tail asymptotics of Theorem 82.1 have ratio tending to one. Consequently their difference, which is the mass of the conditioning tie, is negligible relative to $\pi_{n,\beta}(E_n)$. Conditioning on the strict event changes the joint law by a total variation amount tending to zero. This proves every assertion with either inequality and with both signs. $\square$
+
