@@ -1,0 +1,32 @@
+{
+  "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+  "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+  "full_sha256": "f6cdb3669605ae4682062f3fd90a0675ca19a9c3a408ae8376b23338ad0097df",
+  "excerpt_sha256": "5539df50473bb9492da1b82019fbfe949ce60034608725e8ba922a722c949d8b",
+  "inputs": {
+    "exact-finite-recovery.txt": {
+      "sha256": "e1fc112c871a932c2fdf86a36d40f4302bdcc2b12a0e8e3993d7d5c8a62feb99",
+      "bytes": 8229
+    },
+    "finite-recovery-correction.txt": {
+      "sha256": "8d058c1028eb6990dc9e79d534db3264101ae2aa2646d471d9bcd544ba55c4ae",
+      "bytes": 1755
+    },
+    "recovery-sharp-audit/audit.txt": {
+      "sha256": "216163b781c8f40a5d5233c2fd8dba77c2caaa316b0b4e0adb505f0d8b70413c",
+      "bytes": 12342
+    },
+    "recovery-sharp-audit/appendix-draft.txt": {
+      "sha256": "2b569ded454871ceb3f0458280a2154e30af67e98b8aca1b9c2ac3fcefc56174",
+      "bytes": 9232
+    },
+    "spectator-recovery-criterion.txt": {
+      "sha256": "fd68e766640f137864ecfea7a3c0f5a16f4ea6a805bdee2dc78aa02b5525e050",
+      "bytes": 2692
+    },
+    "reverse-deficiency-slope.txt": {
+      "sha256": "7b20b93f54f24fe3b5cd80afb4e2c3ad126583609c422784869c47aa12227a9b",
+      "bytes": 3416
+    }
+  }
+}

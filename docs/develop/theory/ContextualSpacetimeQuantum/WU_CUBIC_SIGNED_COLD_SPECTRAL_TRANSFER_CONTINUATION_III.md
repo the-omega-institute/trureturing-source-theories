@@ -1666,3 +1666,286 @@ The existing formalization thread is [Requests #1256](https://github.com/the-ome
 This is an analytic physical slice of the original cubic problem. Other joint spectra and the remaining thermal sector with $s<11/2000$ and $q-s>1/400$ are not settled by these new estimates. Complete occupation fibers may remain incomplete even when this rank-two slice is certified. The unrestricted unequal-odds two-mode inequality (3.54) and full Conjecture 3.14 remain open. The independent reverse-deficiency problem and other searches are outside this appendix.
 
 ## 追加锚（本行以下为增补区）
+
+## 105. Exact finite recovery after erasing the Wu spectator
+
+This append follows [Theory #444](https://github.com/the-omega-institute/trureturing-source-theories/pull/444), revision `753c3a24943c8df6eacb7d277811482ed49fd5c2`, and preserves §§1–104. It quantitatively sharpens the reverse-deficiency bounds for the identical physical endpoint of §99: the answer below is the exact minimum over unrestricted common CPTP recovery maps. Its phase version uses the same generator, diagonal correction and contrast. The marginal spectral problem of §§101–104 is separate.
+
+Write $X=E_{01}+E_{10}$ and $Z=\operatorname{diag}(1,-1)$. First take $d=\operatorname{diag}(a,b)$, $0<a\le b$, $a+b=1$, $0<p<1$, and $0\le H\le p\sqrt{ab}$. The erased input and resolved target are
+
+$$
+\tau_\pm=d\pm HX\in M_2,\qquad
+\rho_\pm=[(1-p)d]\oplus[pd\pm HX]\in M_2\otimes M_2,
+\qquad
+\epsilon=\min_{R\ {\rm CPTP}}\max_{s=\pm}\tfrac12\|R(\tau_s)-\rho_s\|_1.
+\tag{105.1}
+$$
+
+The direct sum orders inactive and active output flags. There is one normalized qubit input and no input flag. In particular $pd\pm HX$ is an output target block, never an input to the active branch. The bound on $H$ is exactly target positivity, and equality is allowed. Compactness of the finite-dimensional Choi set and continuity give the minimum. No output-marginal preservation is imposed.
+
+**Theorem 105.1 (exact CP capacity and unrestricted binary minimum).** For $u,v\ge0$, $m=u+v\le1$, the largest possible real coefficient $(A(X))_{01}$ of a CP trace-nonincreasing map with $A(d)=\operatorname{diag}(u,v)$ is
+
+$$
+C(u,v)=\begin{cases}
+\sqrt{uv/(ab)},&\min(u,v)\le a,\\
+\sqrt{a(m-a)/(ab)},&\min(u,v)\ge a.
+\end{cases}
+\tag{105.2}
+$$
+
+These branches agree at their boundary; $C$ is concave and $0\le C\le1$. The exact arbitrary-CPTP answer is the attained convex minimum
+
+$$
+\epsilon=\min_{u,v\ge0,\ u+v\le1}\frac12\left\{|m-p|+
+\max\left[|m-p|,\sqrt{(u-v-p(a-b))^2+4H^2(1-C(u,v))^2}\right]\right\}.
+\tag{105.3}
+$$
+
+Proof. Pinch the output by its two flag projections. The targets are fixed, so contractivity cannot increase either error. Every resulting channel has CP block maps
+$`A_j(T)=(I\otimes\langle j|)R(T)(I\otimes|j\rangle)`$ with $`A_0^*(I)+A_1^*(I)=I`$; conversely every such pair gives a CPTP flagged channel. Average with simultaneous input/output $Z$ conjugation, which exchanges the labels, and then with the map obtained by entrywise conjugating all Kraus matrices. Both averages remain CPTP and cannot increase the maximum error. Each branch is now real and parity covariant. The active branch has $A(d)=\operatorname{diag}(u,v)$ and $A(X)=qX$.
+
+Parity splits its Choi matrix into diagonal and antidiagonal Kraus sectors. Let $U,W$ be the active output populations supplied by the input column of mass $a$, and $L=u-U$, $B=v-W$ those supplied by the column of mass $b$. With $n=U+W$, trace nonincrease requires
+
+$$
+\max(0,m-b)\le n\le\min(a,m),\qquad U,W,L,B\ge0.
+\tag{105.4}
+$$
+
+Cauchy–Schwarz within the Choi sectors gives $q\le(\sqrt{UB}+\sqrt{WL})/\sqrt{ab}$. Equality is attained by
+
+$$
+K_d=\operatorname{diag}(\sqrt{U/a},\sqrt{B/b}),\qquad
+K_a=\begin{pmatrix}0&\sqrt{L/b}\\\sqrt{W/a}&0\end{pmatrix},
+\qquad K_d^*K_d+K_a^*K_a=\operatorname{diag}(n/a,(m-n)/b)\le I.
+\tag{105.5}
+$$
+
+Row and column Cauchy bounds on the numerator are respectively $\sqrt{uv}$ and $\sqrt{n(m-n)}$. If $\min(u,v)\le a$, the intervals $[\min(u,v),\max(u,v)]$ and $[\max(0,m-b),\min(a,m)]$ intersect. Indeed $m\le a+b$ and $\min(u,v)\le a\le b$ give all cross-endpoint inequalities. Choose an intersection point $n=tu+(1-t)v$, $0\le t\le1$, and set $U=tu$, $W=(1-t)v$, $L=(1-t)u$, $B=tv$. This attains $\sqrt{uv}$. When $u=v$ one may take $t=1/2$; zero populations follow directly or by continuity. If $\min(u,v)>a$, then $a<m/2$ and the column bound increases up to $n=a$. Set
+
+$$
+U=\frac{a(v-a)}{m-2a},\qquad W=a-U,\qquad L=u-U,\qquad B=v-W.
+$$
+
+These are nonnegative and attain $\sqrt{a(m-a)}$. This proves (105.2), including both kink lines, their intersection and masses zero and one. The column bound and (105.4) imply $C\le1$. Mixing attaining branches proves concavity under affine mixing of $(u,v)$.
+
+For any such active branch replace the inactive branch by
+
+$$
+B_0(T)=\operatorname{Tr}[(I-A^*(I))T]d.
+\tag{105.6}
+$$
+
+It is CP and completes $A$ to a trace-preserving flagged map. Its effect is diagonal by parity, so its output on either $\tau_\pm$ is $(1-m)d$. Its error norm is $|m-p|$, the minimum permitted by its trace. Explicit inactive Kraus operators, for $I-A^*(I)=\operatorname{diag}(e_0,e_1)$, are $\sqrt{d_{ii}e_j}|i\rangle\langle j|$, embedded in flag zero. No cancellation of the entire active population-error vector is required.
+
+For a Hermitian $2\times2$ matrix of trace $t$, diagonal difference $y$ and off-diagonal entry $z$, the trace norm is $\max(|t|,\sqrt{y^2+4|z|^2})$. Since $q\le C\le1$, the active coherence error is minimized by $q=C$. Equations (105.5)–(105.6) therefore attain precisely (105.3), while the preceding inequalities give its lower bound for every channel. Finally $1-C\ge0$ is convex. Its Euclidean norm with an affine first coordinate is convex, as are the displayed maximum and sum. This proves the convexity assertion. $\square$
+
+## 106. The globally optimal scalar filter and its cubic improvement
+
+**Theorem 106.1 (one-variable solution throughout the positivity domain).** Under (105.1), put
+
+$$
+U_{\max}=\min(a,p/2),\qquad
+C_p(u)=\sqrt{\frac{u(p-u)}{ab}},\qquad
+F(u)=(u-pa)^2+H^2(1-C_p(u))^2,\quad pa\le u\le U_{\max}.
+\tag{106.1}
+$$
+
+There is a unique minimizer $u_*$. The exact value (105.3) and an attaining common CPTP map are
+
+$$
+\epsilon=\sqrt{F(u_*)},\qquad
+K=\operatorname{diag}\left(\sqrt{u_*/a},\sqrt{(p-u_*)/b}\right),\qquad
+R(T)=[\operatorname{Tr}((I-K^*K)T)d]\oplus[KTK^*].
+\tag{106.2}
+$$
+
+At $H=0$, $u_*=pa$ and $\epsilon=0$. At $a=b$, $u_*=pa=p/2$ and $\epsilon=H(1-p)$. Otherwise $u_*>pa$, and with
+
+$$
+Q(u)=u-pa-H^2(1-C_p(u))C_p'(u),\qquad
+C_p'(u)=\frac{p-2u}{2abC_p(u)},
+\tag{106.3}
+$$
+
+$u_*$ is the unique interior zero of $Q$ if $Q(U_{\max})>0$, and is $U_{\max}=a$ if $Q(U_{\max})\le0$. The latter case requires $p>2a$; equality in the endpoint test is included. This theorem has no small-$H$ restriction beyond positivity and includes singular active targets $H=p\sqrt{ab}$.
+
+Proof. First fix $m=p$ in (105.3). Values $u<pa$ are dominated by $pa$, since capacity increases and diagonal error decreases toward $pa$. If $p/2\le a$, every $u>p/2$ is dominated by $p/2$. If $a<p/2$, every $u>a$ is dominated by $a$: capacity is constant on $[a,p-a]$ and smaller beyond it, whereas diagonal error increases. The remaining problem is (106.1). Here $C_p$ is nondecreasing, concave and strictly below one. The first summand makes $F$ strictly convex, and
+
+$$
+Q(pa)=-H^2(1-p)\frac{b-a}{2ab}<0\quad(a<b,\ H>0).
+\tag{106.4}
+$$
+
+If $U_{\max}=p/2$, its derivative test is $Q(U_{\max})=p(1/2-a)>0$ for $a<b$. Hence the only upper endpoint possible in the biased nonzero case is $a<p/2$. This proves the scalar rule and uniqueness on $m=p$.
+
+To certify global optimality with free active mass, write $v=m-u$ and
+
+$$
+g(m,u)=\frac12\sqrt{(2u-m-p(a-b))^2+4H^2(1-C(u,m-u))^2}.
+$$
+
+This is convex by Theorem 105.1. For $H>0$, at $(p,u_*)$ put $x=u_*-pa$, $D=H(1-C_p(u_*))>0$, $r=x/D$. Positivity ensures $D>0$: if $U_{\max}=a<p/2$, then $C_p(a)=\sqrt{(p-a)/b}<\sqrt p<1$; if $U_{\max}=p/2\le a$, then $C_p(u)\le p/(2\sqrt{ab})\le\sqrt{a/b}\le1$, with strictness also when $a=b$ since $p<1$. Near this point the objective (105.3) is $|m-p|/2+g(m,u)$.
+
+On the product-capacity side let
+
+$$
+C_m=\frac{u_*}{2abC_p(u_*)},\qquad
+C_u^L=\frac{p-2u_*}{2abC_p(u_*)},\qquad h=HC_u^L,\quad k=2HC_m.
+$$
+
+Interior stationarity says $r=h$. At the saturation kink $u_*=a<p/2$, the plateau side has $C_u^R=0$, its $m$ derivative agrees with $C_m$, and the endpoint test gives $0\le r\le h$. Thus in either case a subgradient of $g$ has zero $u$ component and
+
+$$
+g_m=-\frac{r+k}{2\sqrt{1+r^2}}.
+\tag{106.5}
+$$
+
+The balanced case has $x=r=h=0$ and the same formula. The exact identity
+
+$$
+(h+k)^2-(1+h^2)=\frac{H^2}{ab}-1\le p^2-1<0
+\tag{106.6}
+$$
+
+gives $h+k<\sqrt{1+h^2}$. Since $0\le r\le h$ and $t\mapsto\sqrt{1+t^2}-t$ decreases, $r+k<\sqrt{1+r^2}$. Therefore $-1/2<g_m\le0$. Choose $-g_m$ in the $m$ subgradient $[-1/2,1/2]$ of $|m-p|/2$. The resulting full subgradient is zero, proving global optimality over the entire feasible triangle, including the capacity kink. In fact for $H>0$ the strict inequality $|g_m|<1/2$ and the supporting hyperplane show every $m\ne p$ has strictly larger objective; the scalar minimum then fixes the optimal populations.
+
+Finally $u_*\le a$ and $p-u_*\le pb\le b$, so $K^*K\le I$. Direct multiplication on the actual normalized input gives
+
+$$
+K(d\pm HX)K^*=\operatorname{diag}(u_*,p-u_*)\pm HC_p(u_*)X.
+\tag{106.7}
+$$
+
+Its trace is $p$, and the inactive output is exactly $(1-p)d$. Its active error is $\operatorname{diag}(x,-x)\pm H(C_p(u_*)-1)X$, whose half trace norm is (106.2). The $H=0$ case is direct. $\square$
+
+For fixed faithful $d$, the implicit equation (106.3), whose $u$ derivative at $(H,u)=(0,pa)$ is one, gives
+
+$$
+\begin{aligned}
+u_*-pa&=H^2(1-p)C_p'(pa)+O(H^4),\\
+\epsilon&=H(1-p)-\tfrac12H^3(1-p)[C_p'(pa)]^2+O(H^5),\qquad
+C_p'(pa)=\frac{b-a}{2ab}.
+\end{aligned}\tag{106.8}
+$$
+
+When $a<b$, (106.4) proves strict improvement over $H(1-p)$ at every $H>0$, however small. If $d$ moves smoothly by $O(H^2)$, the cubic coefficient is evaluated at its limiting diagonal. Degenerate parameters excluded from (105.1) have direct zero-error answers: $p=0$ or $ab=0$ forces $H=0$, while $p=1$ uses the identity in the active flag.
+
+## 107. Identical curved Wu endpoints and simultaneous phase recovery
+
+**Corollary 107.1 (exact physical endpoint and three-phase optimum).** Retain §99's actual Gibbs data, jumps and curved path. To distinguish its initial diagonal from the diagonal in Theorem 106.1, write
+
+$$
+\begin{gathered}
+c=1/49727,\quad a_0b_0=c^2,\quad a_0<b_0,\quad a_0+b_0=1,\quad p=4/7,\quad d_2=\operatorname{diag}(3/7,4/7),\\
+D=\operatorname{diag}(a_0,b_0)\otimes d_2,\quad J_1=e\otimes I,\quad J_2=Z\otimes e,\quad t_0=\log8/2,\\
+X_\phi=e^{i\phi}E_{01}+e^{-i\phi}E_{10},\qquad
+\omega_{r,\phi}=D^{1/2}[(I+rX_\phi+r^2\operatorname{diag}(b_0,-a_0))\otimes I]D^{1/2},\quad 0\le r\le1.
+\end{gathered}\tag{107.1}
+$$
+
+The literal outputs at $t_0$ have erased and resolved forms
+
+$$
+\tau_\phi=d_r+H_rX_\phi,\qquad
+\rho_\phi=[(1-p)d_r]\oplus[pd_r+H_rX_\phi],\qquad
+d_r=\operatorname{diag}(a_r,b_r),\quad
+a_r=a_0+c^2r^2/8,\quad b_r=1-a_r,\quad H_r=\frac{cr}{14\sqrt2}.
+\tag{107.2}
+$$
+
+For an antipodal pair, any cyclic $n$-phase set with $n\ge3$, and the whole phase circle, the exact minimum of the maximum half trace error over one common CPTP recovery is the same value (106.2), with $a=a_r$, $b=b_r$, $H=H_r$. The same map (106.2) attains it on every phase simultaneously. In particular this supplies an actual three-label physical experiment at every $r=|\delta|\le1$.
+
+Proof. Conjugating by $U_\phi=\operatorname{diag}(e^{i\phi/2},e^{-i\phi/2})$ rotates $X$ to $X_\phi$. The jump $J_1$ gains a scalar phase and $J_2$ is fixed, so every dissipator, $D$ and the diagonal correction respect this conjugation. Thus the real-quadrature propagation of (99.1) gives (107.2) in both quadratures. These remain the faithful physical outputs of (107.1), including $r=1$. Also $a_r<2c^2$, $2a_r<p$ and $a_rb_r\ge c^2$, so $H_r\le p\sqrt{a_rb_r}$ for every stated contrast. The binary theorem therefore applies without an additional contrast cutoff.
+
+The diagonal filter $K$ commutes with every $U_\phi$, and its inactive trace-and-prepare branch is phase covariant. Its error is independent of $\phi$, giving the common upper bound. For the lower bound on a cyclic set, first pinch output flags and twirl any recovery over that cyclic group; maximum error cannot increase over the phase orbit. In each flag, the characters on the diagonal subspace, $E_{01}$ and $E_{10}$ are $1,e^{2\pi i/n},e^{-2\pi i/n}$, distinct for $n\ge3$. A complex-linear equivariant branch therefore preserves these three subspaces and commutes with every continuous phase rotation. Its error is constant on the full circle and hence on an antipodal pair, where Theorem 106.1 supplies the lower bound. The full-circle problem contains the cyclic experiment and has the same attaining map. $\square$
+
+For every $0<r\le1$, the exact physical value obeys
+
+$$
+0<\epsilon_r<H_r(1-p),\qquad
+\lim_{r\downarrow0}\frac{\epsilon_r}{r}=\frac{3c}{98\sqrt2}.
+\tag{107.3}
+$$
+
+Its cubic improvement is (106.8) with $C_p'(pa_0)=(b_0-a_0)/(2c^2)$. The common diagonal changes by $O(H_r^2)$, so the expansion applies to this same curved path. This exact optimization sharpens §99's linear-order bounds; it does not substitute a different pair of states.
+
+At $r=1$ the optimal filter is saturated, $u_*=A=a_1$. For an algebraic endpoint check put $B=1-A$ and $C_A=\sqrt{(p-A)/B}<\sqrt p<4/5$. The inequalities $A<2c^2$ and $p-2A>p/2$ give $C_p'(A)>p/(4A)$, hence
+
+$$
+H_1^2(1-C_A)C_p'(A)>\frac{c^2p}{7840A}>\frac p{15680}>A(1-p).
+$$
+
+The final strict rational comparison follows from $c=1/49727$ and $A<2c^2$. This is precisely $Q(A)<0$. Consequently the exact optimizer and value are
+
+$$
+K=\operatorname{diag}(1,\sqrt{(p-A)/B}),\qquad
+\epsilon_1=\sqrt{A^2(1-p)^2+H_1^2[1-\sqrt{(p-A)/B}]^2}.
+\tag{107.4}
+$$
+
+Numerical diagnostics give $\epsilon_1\approx2.4790262093100427494\times10^{-7}$ versus $H_1(1-p)\approx4.3529925301526796989\times10^{-7}$, ratio approximately $0.5694993024081968198$. These decimal values illustrate the algebraic formula and do not certify the general minimum.
+
+## 108. Flagged recovery locus, weak-amplitude limit and provenance
+
+**Proposition 108.1 (finite reversibility and sharp weak-amplitude limit).** Let $p_w>0$ be a finite probability law, $d=\operatorname{diag}(a,b)>0$ of trace one, $V_w\in\mathbb R$, and $\ell>0$ with $\ell|V_w|\le\sqrt{ab}$. Set
+
+$$
+\rho_\pm=\bigoplus_w p_w(d\pm\ell V_wX),\quad
+\tau_\pm=d\pm\ell m_VX,\quad m_V=\sum_wp_wV_w,\quad
+S=\sum_wp_w(|V_w|-|m_V|)_+,\quad\eta=\min(a,b).
+$$
+
+For the common-channel minimax half trace error,
+
+$$
+\frac{\ell S}{1+\ell|m_V|/(2\eta)}\le\epsilon(\ell;d)\le\ell S.
+\tag{108.1}
+$$
+
+Thus finite exact recovery at nonzero $\ell$ holds iff $V_w$ is constant on the flag support. If $d=d_\ell\to d_0>0$, then $\epsilon(\ell;d_\ell)/\ell\to S$, with deficit from $\ell S$ at most $\ell^2|m_V|S/(2\eta_\ell+\ell|m_V|)$. If every $|V_w|\ge|m_V|$, the exact finite value is $\ell(\mathbb E|V|-|m_V|)=\ell S$, including zero mean, arbitrary signs, ties and singular conditional targets.
+
+Proof. Let $g_w=\operatorname{clip}(V_w/m_V,-1,1)$ when $m_V\ne0$, and $g_w=0$ otherwise. The common CPTP map
+
+$$
+R_*(T)=\bigoplus_wp_w[(1+g_w)T/2+(1-g_w)ZTZ/2]
+\tag{108.2}
+$$
+
+attains error $\ell S$ on both labels. For the lower bound pinch the flags and parity-average, writing branches $A_w(d)=\operatorname{diag}(x_w,y_w)$. If their error is $e$, diagonal pinching and total trace preservation give exactly
+
+$$
+\Delta x_w=x_w-p_wa,\quad\Delta y_w=y_w-p_wb,\qquad
+\sum_w(\Delta x_w+\Delta y_w)=0,\qquad
+\sum_w(|\Delta x_w|+|\Delta y_w|)\le2e.
+\tag{108.3}
+$$
+
+Kraus Cauchy–Schwarz gives $|(A_w(X))_{01}|\le\sqrt{x_wy_w/(ab)}\le p_w+\Delta x_w/(2a)+\Delta y_w/(2b)$. The norm is at least twice the modulus of an off-diagonal entry. Summing over $\mathcal H=\{w:|V_w|>|m_V|\}$ therefore yields
+
+$$
+e\ge\ell S-\frac{\ell|m_V|}{2}\sum_{w\in\mathcal H}(\Delta x_w/a+\Delta y_w/b).
+$$
+
+Regard all deviations in (108.3) as one zero-sum list. Its positive part sums to at most $e$; the coefficients in this subset sum lie in $[0,1/\eta]$. Thus that sum is at most $e/\eta$, proving (108.1) and its stated remainder. This uses total trace only, without separate population conservation. Also $S=0$ forces $|m_V|\le\mathbb E|V|\le|m_V|$ with equality, a common weak sign and constant absolute value; hence $V$ is constant. A constant family is recovered by appending its flag law. Finally contractivity and the triangle inequality imply $4e\ge4\ell(\mathbb E|V|-|m_V|)$, matching (108.2) when all $|V_w|\ge|m_V|$. $\square$
+
+For the finite signed-spin dynamics and actual weighted inputs $\Gamma_D(I\pm\delta X_i)$, $0<|\delta|<1$, the inherited transport in §88 gives $\ell=|\delta|\sqrt{a_ib_i}$, the product Gibbs flag law, and
+
+$$
+V(w)=e^{-t}\prod_{j>i,\,\varepsilon_{ij}=-1}[z+(1-z)m_jZ_j(w)],\qquad z=e^{-2t},\quad m_j=a_j-b_j.
+$$
+
+At $0<t<\infty$, exact recovery holds precisely when every later negative neighbor is unbiased. Each bracket pair sums to $2z>0$; fix nonzero outcomes of the other brackets and vary any biased neighbor to prove nonconstancy. At $t=0$ the multiplier is constant. The weak-amplitude limit requires a faithful limiting $d_0$ and is not asserted uniformly in a singular cold limit.
+
+There is also a signed finite-exact example with exactly (107.1)'s Gibbs data, jumps and curved path, changing only time to $\log64/2$. Its common diagonal is $\operatorname{diag}(a_0,b_0)+r^2c^2Z/64$ and $(V_0,V_1)=(-1/64,5/256)$, of mean $1/224$. Both absolute amplitudes exceed the absolute mean, so Proposition 108.1 gives $\epsilon_r=3cr/224$ for $0\le r\le1$. Appending the original flags and applying $Z$ on flag zero and identity on flag one attains it; the equal-prior trace-contractivity bound is exact.
+
+The unpublished finite-threshold proposal in the earlier working draft is withdrawn. It incorrectly identified the inactive population-error vector with the negative of the whole active vector, imposing an extra output-marginal constraint. Trace preservation gives only the total-trace statement (108.3). The admissible branch (105.6) removes that constraint, and (106.4) disproves any nonzero interval of exact optimality for the linear-order channel in the biased experiment. The capacity saturation in (107.4) is an endpoint of the correct optimizer, not such a threshold.
+
+Wu [arXiv:2610.33686v1, (3.20)–(3.27)](https://arxiv.org/html/2610.33686v1) supplies the signed-spin physical model. The fixed inherited source is [§§99–100 at Theory #443](https://github.com/the-omega-institute/trureturing-source-theories/blob/dec8be9f58a8731f6506329d1f9d3af944efc3f1/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#99-operational-statistics-of-the-same-faithful-curved-endpoint-pair); this append derives the CP capacity, global convex certificate, exact scalar/phase recovery and weak-amplitude estimates. These are repository-derived analytic contributions, without an exhaustive literature novelty assertion. Authorship and Apache-2.0 provenance follow §98; the cited article retains its arXiv license.
+
+The retained author sources are [exact-finite-recovery.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery.txt), [phase-family-recovery.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/phase-family-recovery.txt), [reverse-deficiency-slope.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/reverse-deficiency-slope.txt), [spectator-recovery-criterion.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/spectator-recovery-criterion.txt) and [finite-recovery-correction.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/finite-recovery-correction.txt). A fresh run of the author's [exact replay](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery-replay.py) reproduces its [output](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery-replay-output.txt), including the symbolic capacity and active-mass identities.
+
+The [independent CLI audit](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-audit.txt) approved the replacement theorem and supplied the full-positivity certificate (106.6); its [corrected draft](../../wu-phase-complete-orbit-20261205/recovery-finite/corrected-append.txt), [replay code](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-check.py), [source manifest](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-source-manifest.json) and [results](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-results.json) are retained. The independent run checks Kraus completeness and both capacity branches/kinks, singular targets, literal $16\times16$ physical evolution and contrasts down to $10^{-40}$. Its finite numerical searches and high-precision matrix values are diagnostics; unrestricted optimality rests on the proofs above. The phase extension is proved here by cyclic-character covariance. The publication [phase replay](../../wu-phase-complete-orbit-20261205/recovery-finite/phase-replay.py) and [output](../../wu-phase-complete-orbit-20261205/recovery-finite/phase-replay-output.txt) check normalized filter multiplication, all 16 literal generator covariance identities, exact trine characters and the rational saturation comparisons. The archived independent replay code and manifest preserve the reviewer's original research-directory execution layout; its recorded run is not a fresh run from this publication checkout. The [earlier Pro audit](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery-oracle-audit.txt) accepted the capacity geometry and scalar optimization conditionally, but treated the active output block as an input in its alleged factor-$p$ mismatch. Equations (105.1), (105.6) and (106.7) explicitly settle the input/output normalization and block-channel question. That audit predates the strengthened certificate; no later Pro approval is asserted.
+
+The existing formalization thread is [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256). A focused formalization candidate is (105.2)–(105.6), then the global subgradient certificate and phase-covariant attainment (106.2), (106.6), (107.2). No Lean/kernel verification or frozen membership is asserted; native intake retains new claims as outstanding. The unrestricted all-density Wu Conjecture 3.14 and cubic inequality (3.54) remain open.
+
+## 追加锚（本行以下为增补区）

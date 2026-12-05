@@ -1,0 +1,34 @@
+Exact simultaneous recovery for the three-phase and continuous phase experiments
+
+In the physical Wu family of Theory §99, replace the off-diagonal
+Pauli direction by X_phi=e^(i phi) E_01+e^(−i phi) E_10, preserving
+the common second-order diagonal correction and |δ|. The literal
+jump propagation applies to its real and imaginary quadratures.
+Consequently the retained hypothesis is d+H X_phi and the resolved
+hypothesis is the direct sum of (1−p)d and pd+H X_phi, with the
+same d,p,H as exact-finite-recovery.txt.
+
+For any cyclic phase set phi=phi_0+2πj/n, n≥3, and for the full
+phase circle, the exact common-channel maximum half trace
+deficiency equals the antipodal pair's value (3) in the physical
+parameter range. The same active diagonal filter and inactive
+Gibbs re-preparation attain this value simultaneously on every
+phase. Both agree with all phase conjugations, so their errors
+are independent of phi.
+
+For the lower bound, take any recovery for the n-label set and
+twirl it by the cyclic phase group on input and output. Dephasing
+the output flags preserves targets and can only help. Twirling
+cannot increase maximum error over this phase orbit. In each
+flag component the twirled complex-linear map fixes the diagonal
+subspace and sends E_01 and E_10 into their respective one-dimensional
+subspaces: the three characters 1, exp(2πi/n), exp(−2πi/n) on
+these subspaces are distinct for n≥3. The twirled map therefore
+commutes with ALL phase rotations. Its error is identical on
+the full phase circle and in particular on an antipodal pair.
+The exact lower bound already proved for that pair applies.
+The full-circle problem also contains the cyclic set and shares
+the same attainment. In particular the trine gives a genuine
+three-label experiment with one optimal channel and the same
+exact finite deficiency, including the nonlinear correction
+to the linear tangent value.

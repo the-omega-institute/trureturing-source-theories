@@ -1,0 +1,424 @@
+Exact finite CPTP recovery for the same physical spectator-erasure experiment
+
+Append-only Theory draft. Source anchor: revision
+dec8be9f58a8731f6506329d1f9d3af944efc3f1, §§99–100 of
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md. The results
+below use the physical pair of §99.1 and do not depend on the separate
+marginal spectral extension. Section numbers can be assigned at integration;
+the theorem labels below are local. No claim of Lean/kernel verification is
+made. The source pin, not a moving branch, fixes all inherited statements.
+
+A. General signed families: finite reversibility and the correct slope
+
+Let X=|0><1|+|1><0| and Z=diag(1,−1). Let (p_w) be a finite probability
+law, with zero-weight flags omitted, and let d=diag(a,b)>0, a+b=1. For
+real V_w and ℓ>0 assume ℓ|V_w|≤sqrt(ab), including equality. Set
+
+  m_V=Σ_w p_w V_w,
+  ρ_±=⊕_w p_w(d±ℓV_w X),       τ_±=d±ℓm_V X,
+  ε(ℓ;d)=min_{R CPTP} max_{s=±} ||R(τ_s)−ρ_s||_1/2,
+  S=Σ_w p_w(|V_w|−|m_V|)_+,     η=min(a,b).
+
+Every channel in this minimum is one common map for both labels. Minima
+exist: the finite-dimensional Choi set J≥0, Tr_out J=I is compact and the
+objective is continuous. There is no marginal-preservation restriction on R.
+
+Proposition A (finite bounds, exact slope, and signed finite equality).
+For every allowed contrast,
+
+  ℓS/[1+ℓ|m_V|/(2η)] ≤ ε(ℓ;d) ≤ ℓS.                 (A1)
+
+If the common diagonal varies with ℓ and d_ℓ→d_0>0, then
+
+  lim_{ℓ→0} ε(ℓ;d_ℓ)/ℓ=S,
+  0≤ℓS−ε(ℓ;d_ℓ)≤ℓ²|m_V|S/[2η_ℓ+ℓ|m_V|].          (A2)
+
+If all |V_w|≥|m_V|, the exact finite answer is
+
+  ε(ℓ;d)=ℓ(E|V|−|m_V|)=ℓS.                          (A3)
+
+In particular ε=ℓE|V| when m_V=0. These statements allow arbitrary signs,
+ties, zeros, and singular conditional target states.
+
+Proof. For m_V≠0 set g_w=clip(V_w/m_V,−1,1), and set g_w=0 when
+m_V=0. The common CPTP map
+
+  R_*(T)=⊕_w p_w[(1+g_w)T/2+(1−g_w)ZTZ/2]           (A4)
+
+has both half trace errors equal to ℓS. Its Kraus operators are the flag
+embeddings of sqrt(p_w(1+g_w)/2)I and sqrt(p_w(1−g_w)/2)Z; their adjoint
+products sum to I. This proves the upper bound without a label-dependent map.
+
+For a lower bound, pinch the output flags, then average under simultaneous
+input and output conjugation by Z, which interchanges the two labels. These
+operations cannot increase the maximum error e. Write the resulting branch
+maps as A_w. They are CP, their sum is TP, A_w(d)=diag(x_w,y_w), and A_w(X)
+is off diagonal. The two errors have equal norm. Put
+  Δx_w=x_w−p_w a,       Δy_w=y_w−p_w b.
+Diagonal pinching of an error and total trace preservation give exactly
+
+  Σ_w(Δx_w+Δy_w)=0,       Σ_w(|Δx_w|+|Δy_w|)≤2e.     (A5)
+
+Separate conservation of the two output populations is not asserted.
+For arbitrary complex Kraus matrices [[u_k,v_k],[w_k,z_k]], complex
+Cauchy–Schwarz gives
+
+  |(A_w(X))_01|²
+   =|Σ_k(u_k conj(z_k)+v_k conj(w_k))|²
+   ≤[Σ_k(a|u_k|²+b|v_k|²)]
+      [Σ_k(|z_k|²/a+|w_k|²/b)]
+   =x_w y_w/(ab).
+
+Arithmetic–geometric mean consequently gives
+  |(A_w(X))_01|≤p_w+Δx_w/(2a)+Δy_w/(2b).              (A6)
+Trace norm is at least twice the modulus of an off-diagonal entry, and
+norms add over flags. Summing over H={w:|V_w|>|m_V|} yields
+
+  e≥ℓS−(ℓ|m_V|/2) Σ_{w∈H}(Δx_w/a+Δy_w/b).          (A7)
+
+Regard all Δx_w and Δy_w as a single list of real numbers of sum zero.
+Their positive part sums to half their absolute sum, hence at most e by
+(A5). The coefficients in the last sum in (A7) belong to [0,1/η]. That
+sum is therefore at most e/η. Rearrangement proves (A1) and (A2).
+This argument uses total trace alone and remains valid for freely chosen
+output populations. If all |V_w|≥|m_V|, contractivity and the triangle
+inequality give
+
+  4e≥||ρ_+−ρ_-||_1−||τ_+−τ_-||_1
+     =4ℓ(E|V|−|m_V|)=4ℓS.
+
+Together with (A4), this proves (A3). □
+
+Corollary A (finite exact reversal iff constant). At ℓ≠0 there is one
+CPTP R with R(τ_±)=ρ_± iff V_w is constant on the flag support.
+
+Proof. A constant family is recovered by appending its flag law. If S=0,
+all |V_w|≤|m_V|, so |m_V|≤E|V|≤|m_V|. Equality forces a common weak
+sign and constant absolute value. Thus S>0 for every nonconstant family,
+and the strictly positive lower bound (A1) forbids exact recovery.
+
+An explicit operational obstruction is also available. When both signs
+occur, equal-prior trace norm already separates the two experiments. For
+a nonconstant family with one weak sign choose |m_V|<h<max|V_w| and
+q=ℓh/sqrt(ab), π=(1+q)/2. Positivity gives 0<q<1 even at a singular
+target. The conditional prior-weighted difference has norm
+
+  f(V)=||q d+ℓV X||_1
+      =max{q,sqrt(q²(a−b)²+4ℓ²V²)}.
+
+Here f(m_V)=q while Σ p_w f(V_w)>q, so
+  ε≥[Σ p_w f(V_w)−f(m_V)]/2>0.
+The prior is fixed before reading the flag. □
+
+For the finite signed-spin dynamics inherited in the pin, the actual inputs
+Γ_D(I±δX_i), 0<|δ|<1, give ℓ=|δ|sqrt(a_i b_i), d=d_i, product Gibbs
+flag law, and
+
+  V(w)=e^(−t) Π_{j>i, ε_ij=−1}[z+(1−z)m_jZ_j(w)],
+  z=e^(−2t),       m_j=a_j−b_j.
+
+These are faithful physical outputs: the unital observable semigroup
+preserves I±δX_i≥(1−|δ|)I, and Γ_D preserves strict positivity. At
+0<t<∞, exact recovery holds iff all later negative neighbors are unbiased.
+Each bracket pair sums to 2z>0, so one may fix all other brackets at
+nonzero values and vary a biased neighbor to prove nonconstancy without
+division by a possibly zero bracket. At t=0 the multiplier is constant.
+No t=∞ or singular-reference slope assertion is needed. The slope requires
+a faithful limiting d_0; it is not claimed uniformly in a cold limit.
+
+B. Exact finite capacity and the unconstrained two-scalar reduction
+
+Take 0<a≤b, a+b=1, 0<p<1, and 0≤H≤p sqrt(ab). Consider the binary
+inactive/active experiment
+
+  τ_±=d±H X,
+  ρ_±=[(1−p)d] ⊕ [p d±H X].                           (B1)
+
+The displayed bound on H is exactly target positivity. Changing the sign
+of H only relabels the hypotheses. The labels are physical states even
+at equality H=p sqrt(ab). Write ε for their common-CPTP minimax half
+trace error, with the same convention as in Proposition A.
+
+The excluded degenerate endpoints have direct answers: p=0 forces H=0,
+p=1 is recovered by the identity in the active flag, and ab=0 forces H=0.
+Their error is zero, without using formulas that divide by ab. In the
+general signed family, ab=0 and ℓ≠0 force every V_w=0 by positivity.
+The faithful-limit hypothesis of the slope theorem is unchanged.
+
+Theorem B (exact capacity and two-scalar optimum). On u,v≥0, m=u+v≤1,
+define
+
+  C(u,v)=sqrt(uv/(ab))                       if min(u,v)≤a,
+          sqrt(a(m−a)/(ab))                  if min(u,v)≥a.   (B2)
+
+The two formulas agree at their common boundary. C is the exact maximum
+active coherence coefficient (A(X))_01 for a CP trace-nonincreasing branch
+with A(d)=diag(u,v). It is concave and 0≤C≤1. The unrestricted optimum is
+
+  ε=min_{u,v≥0, u+v≤1} 1/2 { |m−p|+
+      max[|m−p|,sqrt((u−v−p(a−b))²+4H²(1−C(u,v))²)] }.       (B3)
+
+This is a convex minimization, and every value in it is attained by an
+actual common CPTP instrument.
+
+Proof. Output flag pinching, simultaneous Z covariance averaging, and
+averaging a map with its entrywise conjugate preserve CPTP and cannot
+increase the maximum error. The latter operation is legitimate because
+the two inputs and targets are real. The active branch A can therefore
+be taken real and parity covariant. It sends d to diag(u,v) and X to qX.
+
+Parity splits its Choi matrix into diagonal and antidiagonal Kraus blocks.
+Let U,W be the active output populations supplied by the input column
+of mass a, and L=u−U, B=v−W those supplied by the input column of mass b.
+For n=U+W, trace nonincrease is precisely
+
+  max(0,m−b)≤n≤min(a,m),       U,W,L,B≥0.             (B4)
+
+Choi positivity bounds q by
+  q≤[sqrt(UB)+sqrt(WL)]/sqrt(ab).
+This bound is attained jointly by the two Kraus matrices
+
+  K_d=diag(sqrt(U/a),sqrt(B/b)),
+  K_a=[[0,sqrt(L/b)],[sqrt(W/a),0]].                  (B5)
+
+Their summed adjoint product is diag(n/a,(m−n)/b)≤I. Cauchy–Schwarz
+in the output rows and input columns bounds the numerator respectively
+by sqrt(uv) and sqrt(n(m−n)).
+
+If min(u,v)≤a, the intervals [min(u,v),max(u,v)] and
+[max(0,m−b),min(a,m)] intersect. Indeed m≤a+b implies m−b≤a,
+and m−b≤max(u,v) follows from min(u,v)≤a≤b. For any n in the
+intersection choose t∈[0,1] with n=t u+(1−t)v and set
+  U=t u,       W=(1−t)v.
+Then L=(1−t)u, B=t v, and the row bound sqrt(uv) is attained.
+This also handles u=v by choosing t=1/2, and zero populations by continuity.
+
+If min(u,v)>a, then a<m/2, and sqrt(n(m−n)) increases for n≤a.
+Choose n=a and
+  U=a(v−a)/(m−2a),       W=a−U.
+All four populations are nonnegative; the column bound sqrt(a(m−a))
+is attained. This proves (B2), including both kink lines u=a and v=a,
+their intersection, m=0, and m=1. The column bound and (B4) give C≤1.
+Mixing two attaining CP branches proves concavity of C under affine
+mixing of their output populations.
+
+For a fixed parity-covariant active branch, its complementary effect
+E=I−A*(I)≥0 is diagonal. Replace its inactive branch by
+
+  B(T)=Tr(E T)d.                                      (B6)
+
+This CP replacement completes A to a TP flagged map. For both input
+labels its inactive output is (1−m)d and its inactive error norm is
+|m−p|, the smallest possible norm for that trace. In particular (B6)
+does not require the inactive population error to cancel the active
+population vector. If E=diag(e_0,e_1), its explicit Kraus operators are
+sqrt(d_ii e_j)|i><j|, i,j∈{0,1}, embedded in flag zero.
+
+For the active block, q≤C≤1 makes q=C optimal. A Hermitian 2×2 matrix
+with trace t, diagonal difference y, and off-diagonal z has norm
+max{|t|,sqrt(y²+4|z|²)}. Thus (B5) and (B6) attain exactly (B3),
+and the preceding inequalities give its lower bound for every channel.
+Finally 1−C is nonnegative and convex. Its Euclidean norm with an affine
+first coordinate is convex; maxima with |m−p| and addition of |m−p|
+preserve convexity. This proves global convexity, including the kinks. □
+
+C. A one-scalar global solution throughout the entire physical range
+
+Theorem C (globally optimal scalar filter). Under all the hypotheses of
+Theorem B, without a small-contrast or 2a<p assumption, let
+
+  U_max=min(a,p/2),
+  C_p(u)=sqrt(u(p−u)/(ab)),       pa≤u≤U_max,
+  F(u)=(u−pa)²+H²(1−C_p(u))².                         (C1)
+
+There is a unique minimizing u_*. The exact answer and an attaining
+common CPTP recovery are
+
+  ε=sqrt(F(u_*)),
+  K=diag(sqrt(u_*/a),sqrt((p−u_*)/b)),
+  R(T)=[Tr((I−K* K)T)d] ⊕ [K T K*].                  (C2)
+
+For H=0, u_*=pa and ε=0. For a=b, u_*=pa=p/2 and
+ε=H(1−p). Otherwise H>0 and a<b imply u_*>pa. Define
+
+  Q(u)=u−pa−H²(1−C_p(u))C_p'(u),
+  C_p'(u)=(p−2u)/(2ab C_p(u)).                        (C3)
+
+If Q(U_max)>0, u_* is the unique interior zero of Q. If Q(U_max)≤0,
+then u_*=U_max=a; this saturation case requires p>2a. Equality in
+this endpoint test is included. In particular the optimum is fully
+specified for singular active targets H=p sqrt(ab).
+
+Proof. First restrict (B3) to m=p. Values u<pa are dominated by u=pa:
+their diagonal error is larger and their capacity is smaller. If p/2≤a,
+all u>p/2 are dominated by p/2. If a<p/2, all u>a are dominated by a:
+the capacity is constant on [a,p−a] and smaller outside, while the
+diagonal error strictly increases. Thus the restricted problem is (C1).
+On this interval C_p is concave, nondecreasing and strictly below 1.
+The term H²(1−C_p)² is convex; (u−pa)² makes F strictly convex.
+For a<b and H>0,
+
+  Q(pa)=−H²(1−p)(b−a)/(2ab)<0.                       (C4)
+
+At U_max=p/2, Q(U_max)=p(1/2−a)>0 when a<b. Hence the only
+possible constrained upper endpoint is u=a<p/2, and (C3) is the
+complete scalar test. This proves the asserted uniqueness on m=p.
+
+It remains to certify global optimality in the free active mass. Put
+v=m−u and
+
+  g(m,u)=1/2 sqrt((2u−m−p(a−b))²+4H²(1−C(u,m−u))²).
+
+It is convex by Theorem B. At (p,u_*) put
+  x=u_*−pa,       D=H(1−C_p(u_*)),       r=x/D.
+For H>0, D>0. Since g(p,u_*)>0, locally the objective (B3) is
+|m−p|/2+g. In the row-capacity branch, at this point let
+
+  C_m=u_*/(2ab C_p(u_*)),
+  C_u^L=(p−2u_*)/(2ab C_p(u_*)).
+
+For an interior optimum its stationarity is r=H C_u^L. At the
+saturation kink u_*=a<p/2, the plateau side has C_u^R=0, and its
+m derivative is the SAME C_m as on the row side. Scalar endpoint
+optimality gives 0≤r≤H C_u^L. Consequently in both cases a
+subgradient of g can be chosen with u component zero and m component
+
+  g_m=−[r+2H C_m]/[2sqrt(1+r²)].                     (C5)
+
+This includes the exact saturation transition, where the chosen
+subgradient is the row-side derivative. At a=b the scalar interval
+is a point, x=r=C_u^L=0, and (C5) still applies.
+
+The decisive identity, with h=H C_u^L and k=2H C_m, is
+
+  (h+k)²−(1+h²)=H²/(ab)−1.                           (C6)
+
+The physical positivity bound gives H²/(ab)≤p²<1, so h+k<sqrt(1+h²).
+Since h≥r≥0 and t↦sqrt(1+t²)−t decreases on [0,∞), this implies
+r+k<sqrt(1+r²). Thus −1/2<g_m≤0. Choose the m subgradient −g_m
+of |m−p|/2. Together with the zero u component this gives a zero
+subgradient for (B3). Convexity proves global optimality over the
+whole feasible triangle, without any differentiability assumption at
+the capacity kink.
+
+In fact, all optimal population pairs have m=p. For any (m,u), the
+objective is at least |m−p|/2+g(m,u), and the supporting hyperplane
+just constructed makes this strictly larger than g(p,u_*) if m≠p,
+because |g_m|<1/2. At m=p the unique scalar minimum fixes u=u_*.
+Finally u_*≤a and p−u_*≤pb≤b, so K* K≤I. Formula (C2) is a
+common CPTP map with exact inactive output and the stated active
+error. H=0 is checked directly. □
+
+For fixed faithful d with a<b, the small-H expansion is
+
+  u_*−pa=H²(1−p)C_p'(pa)+O(H⁴),
+  ε=H(1−p)−H³(1−p)[C_p'(pa)]²/2+O(H⁵),
+  C_p'(pa)=(b−a)/(2ab).                               (C7)
+
+It follows from the implicit equation (C3) near (H,u)=(0,pa), where
+its u derivative is 1. The channel attaining the first-order
+coefficient is strictly suboptimal at EVERY H>0 when a<b, as follows
+already from the negative derivative (C4). If d varies by O(H²),
+the cubic coefficient in (C7) is evaluated at its limiting diagonal.
+
+D. Application to the identical curved physical Wu CAR pair
+
+Retain exactly the Gibbs state, signed jumps, and path of pinned §99:
+
+  c=1/49727,       a_0 b_0=c²,       a_0<b_0,
+  d_2=diag(3/7,4/7),       p=4/7,
+  J_1=e⊗I,       J_2=Z⊗e,
+  ω_δ=D^{1/2}[(I+δX+δ²diag(b_0,−a_0))⊗I]D^{1/2},
+  |δ|≤1,       D=diag(a_0,b_0)⊗d_2.
+
+At t_0=log(8)/2 the literal Schrödinger evolution gives §99.1 with
+
+  a_δ=a_0+c²δ²/8,       b_δ=1−a_δ,
+  V_0=0,       M=V_1=1/(8sqrt(2)),
+  H_δ=c|δ|pM=c|δ|/(14sqrt(2)).                        (D1)
+
+The resolved experiment is precisely (B1), with d=diag(a_δ,b_δ).
+These are faithful physical states including |δ|=1; no auxiliary
+binary state experiment is substituted. One has a_δ<2c², 2a_δ<p,
+and H_δ≤p sqrt(a_δ b_δ). Hence its exact unrestricted recovery is
+Theorem C with pa_δ≤u_*≤a_δ, for every 0≤|δ|≤1 and both signs.
+
+At every nonzero contrast,
+
+  0<ε_δ<H_δ(1−p),
+  lim_{δ→0} ε_δ/|δ|=3c/(98sqrt(2)).                   (D2)
+
+Thus the original positive first-order coefficient is preserved,
+but there is no nonzero finite interval on which its linear-order
+attaining map is exactly optimal. Formula (C7), with
+C_p'(pa_0)=(b_0−a_0)/(2c²) and H=H_δ, gives the cubic improvement
+along this very same curved physical path.
+
+For |δ|=1 the filter is saturated: u_*=a_1. To verify the endpoint
+test analytically put A=a_1, B=1−A and C_A=sqrt((p−A)/B)<sqrt(p)<4/5.
+As A<2c² and p−2A>p/2, one has C_p'(A)>p/(4A). Therefore
+
+  H_1²(1−C_A)C_p'(A)>c²p/(7840A)>p/15680>A(1−p).
+
+The last inequality holds directly for c=1/49727 and A<2c². This is
+strictly the saturation condition Q(A)<0. The exact optimal map is
+
+  K=diag(1,sqrt((p−A)/B)),
+  R(T)=[Tr((I−K* K)T)diag(A,B)] ⊕ [K T K*],
+  ε_1=sqrt(A²(1−p)²+H_1²[1−sqrt((p−A)/B)]²).          (D3)
+
+Its inactive branch prepares diag(A,B); its second active entry is
+sqrt((p−A)/B), which is essential to the optimal mass p. Numerical
+scales, obtained independently from the literal 16×16 generator, are
+
+  H_1(1−p)=4.35299253015267969891635490249×10^(−7),
+  ε_1      =2.47902620931004274943918902695×10^(−7),
+  ε_1/[H_1(1−p)]=0.56949930240819681981269822810... .
+
+The small-contrast endpoint is also resolved, rather than truncated by
+floating-point precision. At |δ|=10^(−40), the positive population
+shift u_*−pa_δ is about 5.46647229878567016×10^(−84), and the relative
+improvement over H_δ(1−p) is about 7.88512284757653061×10^(−75).
+The strict inequality for every nonzero contrast rests on (C4), not
+on this finite numerical sample.
+
+There remains a signed finite-exact example in the same physical model.
+Keep the same Gibbs states, jumps, and curved input path, and change only
+the finite evolution time to log(64)/2. Its common diagonal is
+diag(a_0,b_0)+δ²c²Z/64, and its conditional amplitudes and mean are
+
+  (V_0,V_1)=(−1/64,5/256),       m_V=1/224.
+
+Both |V_w| exceed |m_V|. Proposition A therefore gives the exact finite
+answer, for every |δ|≤1,
+
+  ε_δ=3c|δ|/224.                                     (D4)
+
+It is attained by appending the original flags and applying parity Z
+on flag zero and identity on flag one. Equal-prior contractivity is
+the matching lower bound. These are the same physical generator and
+path, with a different stated finite time; no sign, positivity boundary,
+or common-channel condition is silently excluded.
+
+Correction and provenance. The unpublished finite threshold previously
+proposed for this recovery problem is withdrawn. Trace preservation
+conserves the total trace, not each output population. Its assertion
+that the inactive diagonal error is the negative of the entire active
+diagonal error imposed an extra marginal constraint. The admissible
+inactive trace-and-prepare branch (B6) explicitly removes that constraint.
+The proof of (A1) likewise uses the corrected total-trace argument (A5).
+The valid first-order coefficient, finite reversibility criterion, and
+same-experiment signed finite-exact example are retained above.
+
+The model and weighted transport are inherited from the pinned Theory
+§§99–100 and their stated earlier dependencies, with Wu
+arXiv:2610.33686v1 supplying the physical signed-spin model. The capacity
+formula, convex certificate, recovery construction, and finite-error
+calculations are derived here. Independent local replay in
+independent-check.py verifies source hashes, symbolic identities,
+explicit Kraus completeness and matrix errors, both capacity branches
+and kinks, singular targets, contrast 10^(−40), and
+both signs of the physical curved outputs. Floating-point optimization
+and high-precision matrix exponentiation are diagnostic evidence; the
+general exact statements rest on the proofs above. The all-density Wu
+problem and formal Lean verification remain outside this appendix.

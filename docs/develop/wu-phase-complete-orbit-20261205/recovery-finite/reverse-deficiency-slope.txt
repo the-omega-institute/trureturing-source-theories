@@ -1,0 +1,62 @@
+The exact first-order reverse deficiency of the physical endpoint pair
+
+Use the two output labels at ±δ from endpoint-decision-transfer.txt.
+Put p=p_1=4/7 and v=p V_1. Define
+  ε(δ)=inf_R max_(±) (1/2)||R(σ_(±δ))−ρ_(±δ)||_1
+over CPTP recovery channels from the retained qubit to both modes.
+Then
+  lim_(δ→0) ε(δ)/|δ| = c p(V_1−v) = c p(1−p)V_1.
+
+For an upper bound, attach the true flags with their Gibbs probabilities.
+On flag 0, completely dephase the input qubit in its occupation basis.
+On flag 1, do nothing to it. Both flagged diagonals are then exactly
+d̃_δ. On flag 0 the target is diagonal and attained; on flag 1 its
+off-diagonal entry differs by ±δc(v−V_1). The half trace error is
+therefore exactly |δ|c p (V_1−v).
+
+For the lower bound, dephase recovered outputs in the flags, which
+cannot increase the error since the targets already have this form.
+Write R_1 for the CP component landing in flag 1. Put
+E_±=R(σ_(±δ))−ρ_(±δ). The active block of E_+−E_- is
+2δc[v R_1(σ)−p V_1 σ]. Its trace norm is at most
+||E_+||_1+||E_-||_1≤4 max_(±) (1/2)||E_±||_1. A two-dimensional
+Hermitian matrix has trace norm at least twice the absolute value of
+its off-diagonal entry, by duality against a phased Pauli matrix.
+Thus the maximum half trace error is at least
+  |δ|c |p V_1−v (R_1(σ))_01|.
+
+The set of finite dimensional channels is compact in Choi coordinates.
+Along a sequence δ→0 approaching the lower limit, take convergent
+optimal channels R. Their errors are O(|δ|) by the explicit upper
+bound. Averaging the two labels and passing to the limit gives
+the active component R_(1,0)(d_1)=p d_1. For any CP map A with
+A(diag(a,b))=p diag(a,b), its Kraus operators K_l satisfy
+  |(A(σ))_01|
+   = |Σ_l [(K_l)_00 conj((K_l)_11) + (K_l)_01 conj((K_l)_10)]|
+  ≤ [(Σ_l a |(K_l)_00|² + b |(K_l)_01|²)
+     (Σ_l |(K_l)_11|²/a + |(K_l)_10|²/b)]^(1/2)
+  = [(p a)(p/a)]^(1/2) = p.
+The first inequality is Cauchy--Schwarz and the equality uses
+the two diagonal entries of the exact baseline condition.
+Apply this to the limiting active component. The liminf error
+coefficient is at least c(p V_1−pv), which matches the channel above.
+This leading constant uses a common physical recovery channel and
+the same curved endpoints whose two-copy risks separate.
+
+The same proof also gives an exact slope for every finite flagged
+coherence family in spectator-recovery-criterion.txt when the common
+diagonal d=d_λ converges to a faithful d_0 as λ→0:
+  lim_(λ→0) ε(λ)/|λ| = Σ_w p_w (|V(w)|−|EV|)_+.
+Here λ includes any fixed factor c used to define the encoding. For
+the lower bound take the full sum of the block norms in E_+−E_−
+and apply the Kraus bound |(R_w(σ))_01|≤p_w to every limiting branch.
+For the upper bound append the Gibbs flag law and in branch w apply
+the mixture of I and parity conjugation whose coherence multiplier
+is V(w)/(EV) clipped to [−1,1]. This preserves the common diagonal.
+When EV=0, output the common diagonal in each branch, which gives
+the same formula. The fixed channel when EV≠0 attains the stated
+upper bound for every λ, and compactness proves its first-order
+optimality. In particular, the slope vanishes exactly in the
+constant-multiplier case, since E|V|≥|EV| with strict inequality
+if both signs occur, and if V has one weak sign the strict upper
+tail is nonempty unless V is constant.

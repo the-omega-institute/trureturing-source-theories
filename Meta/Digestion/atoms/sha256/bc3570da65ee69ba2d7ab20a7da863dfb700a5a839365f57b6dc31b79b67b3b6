@@ -1,0 +1,56 @@
+**Theorem 105.1 (exact CP capacity and unrestricted binary minimum).** For $u,v\ge0$, $m=u+v\le1$, the largest possible real coefficient $(A(X))_{01}$ of a CP trace-nonincreasing map with $A(d)=\operatorname{diag}(u,v)$ is
+
+$$
+C(u,v)=\begin{cases}
+\sqrt{uv/(ab)},&\min(u,v)\le a,\\
+\sqrt{a(m-a)/(ab)},&\min(u,v)\ge a.
+\end{cases}
+\tag{105.2}
+$$
+
+These branches agree at their boundary; $C$ is concave and $0\le C\le1$. The exact arbitrary-CPTP answer is the attained convex minimum
+
+$$
+\epsilon=\min_{u,v\ge0,\ u+v\le1}\frac12\left\{|m-p|+
+\max\left[|m-p|,\sqrt{(u-v-p(a-b))^2+4H^2(1-C(u,v))^2}\right]\right\}.
+\tag{105.3}
+$$
+
+Proof. Pinch the output by its two flag projections. The targets are fixed, so contractivity cannot increase either error. Every resulting channel has CP block maps
+$`A_j(T)=(I\otimes\langle j|)R(T)(I\otimes|j\rangle)`$ with $`A_0^*(I)+A_1^*(I)=I`$; conversely every such pair gives a CPTP flagged channel. Average with simultaneous input/output $Z$ conjugation, which exchanges the labels, and then with the map obtained by entrywise conjugating all Kraus matrices. Both averages remain CPTP and cannot increase the maximum error. Each branch is now real and parity covariant. The active branch has $A(d)=\operatorname{diag}(u,v)$ and $A(X)=qX$.
+
+Parity splits its Choi matrix into diagonal and antidiagonal Kraus sectors. Let $U,W$ be the active output populations supplied by the input column of mass $a$, and $L=u-U$, $B=v-W$ those supplied by the column of mass $b$. With $n=U+W$, trace nonincrease requires
+
+$$
+\max(0,m-b)\le n\le\min(a,m),\qquad U,W,L,B\ge0.
+\tag{105.4}
+$$
+
+Cauchy–Schwarz within the Choi sectors gives $q\le(\sqrt{UB}+\sqrt{WL})/\sqrt{ab}$. Equality is attained by
+
+$$
+K_d=\operatorname{diag}(\sqrt{U/a},\sqrt{B/b}),\qquad
+K_a=\begin{pmatrix}0&\sqrt{L/b}\\\sqrt{W/a}&0\end{pmatrix},
+\qquad K_d^*K_d+K_a^*K_a=\operatorname{diag}(n/a,(m-n)/b)\le I.
+\tag{105.5}
+$$
+
+Row and column Cauchy bounds on the numerator are respectively $\sqrt{uv}$ and $\sqrt{n(m-n)}$. If $\min(u,v)\le a$, the intervals $[\min(u,v),\max(u,v)]$ and $[\max(0,m-b),\min(a,m)]$ intersect. Indeed $m\le a+b$ and $\min(u,v)\le a\le b$ give all cross-endpoint inequalities. Choose an intersection point $n=tu+(1-t)v$, $0\le t\le1$, and set $U=tu$, $W=(1-t)v$, $L=(1-t)u$, $B=tv$. This attains $\sqrt{uv}$. When $u=v$ one may take $t=1/2$; zero populations follow directly or by continuity. If $\min(u,v)>a$, then $a<m/2$ and the column bound increases up to $n=a$. Set
+
+$$
+U=\frac{a(v-a)}{m-2a},\qquad W=a-U,\qquad L=u-U,\qquad B=v-W.
+$$
+
+These are nonnegative and attain $\sqrt{a(m-a)}$. This proves (105.2), including both kink lines, their intersection and masses zero and one. The column bound and (105.4) imply $C\le1$. Mixing attaining branches proves concavity under affine mixing of $(u,v)$.
+
+For any such active branch replace the inactive branch by
+
+$$
+B_0(T)=\operatorname{Tr}[(I-A^*(I))T]d.
+\tag{105.6}
+$$
+
+It is CP and completes $A$ to a trace-preserving flagged map. Its effect is diagonal by parity, so its output on either $\tau_\pm$ is $(1-m)d$. Its error norm is $|m-p|$, the minimum permitted by its trace. Explicit inactive Kraus operators, for $I-A^*(I)=\operatorname{diag}(e_0,e_1)$, are $\sqrt{d_{ii}e_j}|i\rangle\langle j|$, embedded in flag zero. No cancellation of the entire active population-error vector is required.
+
+For a Hermitian $2\times2$ matrix of trace $t$, diagonal difference $y$ and off-diagonal entry $z$, the trace norm is $\max(|t|,\sqrt{y^2+4|z|^2})$. Since $q\le C\le1$, the active coherence error is minimized by $q=C$. Equations (105.5)–(105.6) therefore attain precisely (105.3), while the preceding inequalities give its lower bound for every channel. Finally $1-C\ge0$ is convex. Its Euclidean norm with an affine first coordinate is convex, as are the displayed maximum and sum. This proves the convexity assertion. $\square$
+

@@ -1,0 +1,89 @@
+**Theorem 106.1 (one-variable solution throughout the positivity domain).** Under (105.1), put
+
+$$
+U_{\max}=\min(a,p/2),\qquad
+C_p(u)=\sqrt{\frac{u(p-u)}{ab}},\qquad
+F(u)=(u-pa)^2+H^2(1-C_p(u))^2,\quad pa\le u\le U_{\max}.
+\tag{106.1}
+$$
+
+There is a unique minimizer $u_*$. The exact value (105.3) and an attaining common CPTP map are
+
+$$
+\epsilon=\sqrt{F(u_*)},\qquad
+K=\operatorname{diag}\left(\sqrt{u_*/a},\sqrt{(p-u_*)/b}\right),\qquad
+R(T)=[\operatorname{Tr}((I-K^*K)T)d]\oplus[KTK^*].
+\tag{106.2}
+$$
+
+At $H=0$, $u_*=pa$ and $\epsilon=0$. At $a=b$, $u_*=pa=p/2$ and $\epsilon=H(1-p)$. Otherwise $u_*>pa$, and with
+
+$$
+Q(u)=u-pa-H^2(1-C_p(u))C_p'(u),\qquad
+C_p'(u)=\frac{p-2u}{2abC_p(u)},
+\tag{106.3}
+$$
+
+$u_*$ is the unique interior zero of $Q$ if $Q(U_{\max})>0$, and is $U_{\max}=a$ if $Q(U_{\max})\le0$. The latter case requires $p>2a$; equality in the endpoint test is included. This theorem has no small-$H$ restriction beyond positivity and includes singular active targets $H=p\sqrt{ab}$.
+
+Proof. First fix $m=p$ in (105.3). Values $u<pa$ are dominated by $pa$, since capacity increases and diagonal error decreases toward $pa$. If $p/2\le a$, every $u>p/2$ is dominated by $p/2$. If $a<p/2$, every $u>a$ is dominated by $a$: capacity is constant on $[a,p-a]$ and smaller beyond it, whereas diagonal error increases. The remaining problem is (106.1). Here $C_p$ is nondecreasing, concave and strictly below one. The first summand makes $F$ strictly convex, and
+
+$$
+Q(pa)=-H^2(1-p)\frac{b-a}{2ab}<0\quad(a<b,\ H>0).
+\tag{106.4}
+$$
+
+If $U_{\max}=p/2$, its derivative test is $Q(U_{\max})=p(1/2-a)>0$ for $a<b$. Hence the only upper endpoint possible in the biased nonzero case is $a<p/2$. This proves the scalar rule and uniqueness on $m=p$.
+
+To certify global optimality with free active mass, write $v=m-u$ and
+
+$$
+g(m,u)=\frac12\sqrt{(2u-m-p(a-b))^2+4H^2(1-C(u,m-u))^2}.
+$$
+
+This is convex by Theorem 105.1. For $H>0$, at $(p,u_*)$ put $x=u_*-pa$, $D=H(1-C_p(u_*))>0$, $r=x/D$. Positivity ensures $D>0$: if $U_{\max}=a<p/2$, then $C_p(a)=\sqrt{(p-a)/b}<\sqrt p<1$; if $U_{\max}=p/2\le a$, then $C_p(u)\le p/(2\sqrt{ab})\le\sqrt{a/b}\le1$, with strictness also when $a=b$ since $p<1$. Near this point the objective (105.3) is $|m-p|/2+g(m,u)$.
+
+On the product-capacity side let
+
+$$
+C_m=\frac{u_*}{2abC_p(u_*)},\qquad
+C_u^L=\frac{p-2u_*}{2abC_p(u_*)},\qquad h=HC_u^L,\quad k=2HC_m.
+$$
+
+Interior stationarity says $r=h$. At the saturation kink $u_*=a<p/2$, the plateau side has $C_u^R=0$, its $m$ derivative agrees with $C_m$, and the endpoint test gives $0\le r\le h$. Thus in either case a subgradient of $g$ has zero $u$ component and
+
+$$
+g_m=-\frac{r+k}{2\sqrt{1+r^2}}.
+\tag{106.5}
+$$
+
+The balanced case has $x=r=h=0$ and the same formula. The exact identity
+
+$$
+(h+k)^2-(1+h^2)=\frac{H^2}{ab}-1\le p^2-1<0
+\tag{106.6}
+$$
+
+gives $h+k<\sqrt{1+h^2}$. Since $0\le r\le h$ and $t\mapsto\sqrt{1+t^2}-t$ decreases, $r+k<\sqrt{1+r^2}$. Therefore $-1/2<g_m\le0$. Choose $-g_m$ in the $m$ subgradient $[-1/2,1/2]$ of $|m-p|/2$. The resulting full subgradient is zero, proving global optimality over the entire feasible triangle, including the capacity kink. In fact for $H>0$ the strict inequality $|g_m|<1/2$ and the supporting hyperplane show every $m\ne p$ has strictly larger objective; the scalar minimum then fixes the optimal populations.
+
+Finally $u_*\le a$ and $p-u_*\le pb\le b$, so $K^*K\le I$. Direct multiplication on the actual normalized input gives
+
+$$
+K(d\pm HX)K^*=\operatorname{diag}(u_*,p-u_*)\pm HC_p(u_*)X.
+\tag{106.7}
+$$
+
+Its trace is $p$, and the inactive output is exactly $(1-p)d$. Its active error is $\operatorname{diag}(x,-x)\pm H(C_p(u_*)-1)X$, whose half trace norm is (106.2). The $H=0$ case is direct. $\square$
+
+For fixed faithful $d$, the implicit equation (106.3), whose $u$ derivative at $(H,u)=(0,pa)$ is one, gives
+
+$$
+\begin{aligned}
+u_*-pa&=H^2(1-p)C_p'(pa)+O(H^4),\\
+\epsilon&=H(1-p)-\tfrac12H^3(1-p)[C_p'(pa)]^2+O(H^5),\qquad
+C_p'(pa)=\frac{b-a}{2ab}.
+\end{aligned}\tag{106.8}
+$$
+
+When $a<b$, (106.4) proves strict improvement over $H(1-p)$ at every $H>0$, however small. If $d$ moves smoothly by $O(H^2)$, the cubic coefficient is evaluated at its limiting diagonal. Degenerate parameters excluded from (105.1) have direct zero-error answers: $p=0$ or $ab=0$ forces $H=0$, while $p=1$ uses the identity in the active flag.
+

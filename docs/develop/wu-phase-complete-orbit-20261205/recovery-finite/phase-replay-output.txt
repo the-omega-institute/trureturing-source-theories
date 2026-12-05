@@ -1,0 +1,5 @@
+PASS exact K(d+H X_phi)K*: normalized qubit input, active mass p, inactive target.
+PASS all 16 literal signed-generator phase-covariance identities.
+PASS exact trine characters 1,zeta,zeta^-1 are distinct.
+PASS exact rational saturated-endpoint comparisons at |delta|=1.
+PASS analytic phase proof uses character distinctness for every cyclic n>=3.

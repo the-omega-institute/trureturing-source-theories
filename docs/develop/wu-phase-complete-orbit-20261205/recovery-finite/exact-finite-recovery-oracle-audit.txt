@@ -1,0 +1,129 @@
+VerdictThe proposed argument contains a substantial correct convex-analytic core, including the finite-dimensional coherence optimization, the scalar minimization, the active-mass subgradient argument, and the small- $H$  expansion.However, there is a potentially fatal normalization inconsistency between the resolved hypotheses, the CP-map optimization, and the claimed attaining Kraus operator. It must be resolved before (2) can be accepted as the exact minimax value for the stated physical states.The issue is not the earlier population-error objection. The new trace-and-prepare construction is mathematically sound. The problem is the factor  $p$  in the active input.1. The coherence capacity (1)I find the proposed capacity formula correct, provided  $u,v$  are the output populations of a CP map evaluated on the normalized reference state  $d$ .Write the two Kraus sectors as
+$$K_0=
+\begin{pmatrix}
+\sqrt{U/a}&0\\
+0&\sqrt{B/b}
+\end{pmatrix},
+\qquad
+K_1=
+\begin{pmatrix}
+0&\sqrt{L/b}\\
+\sqrt{W/a}&0
+\end{pmatrix}.$$
+The output populations and trace constraints are
+$$u=U+L,\qquad v=W+B,$$
+
+$$U+W\leq a,\qquad L+B\leq b.$$
+The coherence response is
+$$C=\frac{\sqrt{UB}+\sqrt{WL}}{\sqrt{ab}}.$$
+Cauchy–Schwarz gives both bounds
+$$C\leq \sqrt{\frac{uv}{ab}},
+\qquad
+C\leq \sqrt{\frac{n(m-n)}{ab}},
+\quad n=U+W.$$
+The two regimes in (1) follow from optimizing these bounds over the admissible interval for  $n$ .In particular:If  $\min(u,v)\leq a$ , the column bound is attainable.If  $\min(u,v)>a$ , the row bound is attained at  $n=a$ .The displayed choices of  $U,W,L,B$  in the second regime are nonnegative and attain the bound.The boundary formulas agree. The zero-population cases follow by continuity or direct substitution.I accept (1).There is also a useful point about the subsequent convexity argument: mixing two attaining CP maps gives
+$$C(\theta z_1+(1-\theta)z_2)
+\geq \theta C(z_1)+(1-\theta)C(z_2).$$
+Thus  $C$  is concave in the output populations. This justifies the convexity argument for the square-root objective.2. The finite minimax formula (2)The trace-norm identity is correct.For a Hermitian matrix
+$$M=\begin{pmatrix}r&z\\\bar z&s\end{pmatrix},$$
+one has
+$$\|M\|_1
+=
+\max\left\{|r+s|,
+\sqrt{(r-s)^2+4|z|^2}\right\}.$$
+The trace-and-prepare construction is also correct as a CP construction.For a TNI active branch  $A$ , define
+$$\mathcal R(S)
+=\operatorname{Tr}[(I-A^*(I))S]\,d.$$
+The effect  $I-A^*(I)$  is positive, so this is CP. It produces the desired reference state in the inactive output, and its trace discrepancy is precisely the discrepancy forced by the active branch's mass.This is a genuine improvement over the earlier proposal: the inactive population errors need not be constrained to be equal and opposite.There are nevertheless two points requiring explicit attention.First, the normalization of the active input.The stated resolved active hypothesis is
+$$pd\pm HX.$$
+But (1) optimizes a CP map satisfying
+$$A(d)=\operatorname{diag}(u,v),
+\qquad
+A(X)_{01}=C(u,v).$$
+The proposed Kraus operator is
+$$K=\operatorname{diag}
+\left(\sqrt{\frac ua},
+\sqrt{\frac{p-u}{b}}\right).$$
+Applying it to the stated active input gives
+$$K(pd)K^*
+=
+\operatorname{diag}(pu,p(p-u)),$$
+and
+$$K(HX)K^*=HC_p(u)X.$$
+Thus the proposed Kraus operator produces the claimed coherence but does not produce the claimed diagonal populations.Alternatively, if one uses the conditional normalized active input
+$$d\pm \frac Hp X,$$
+then the same Kraus operator produces the claimed diagonal populations, but its coherence output is
+$$\frac Hp C_p(u)X,$$
+not  $HC_p(u)X$ .These are different physical maps.This is not a cosmetic notation issue: the two normalizations produce different finite minimax problems.Required repair: specify precisely whether  $A$  acts on the normalized conditional state or the subnormalized active block, and recompute the CP coherence capacity and active diagonal error using that convention. The displayed formula (2) and the displayed optimizer (3) cannot both follow from the stated hypotheses without resolving this factor.Second, symmetrization.The parity twirl is legitimate because it exchanges the two hypotheses and preserves their maximum error. Entrywise conjugation can also be implemented by averaging a CP map with its conjugated CP map, since conjugating its Kraus operators preserves complete positivity.However, the proof should explicitly establish the flagged-channel decomposition and show that no off-diagonal flag blocks can improve the objective. Output dephasing alone does not establish that every relevant input-flag coherence is irrelevant.This is a proof-completion requirement rather than an identified counterexample.3. The one-dimensional optimizerSetting aside the normalization issue, I checked the scalar optimization independently. Its mathematics is correct.Under
+$$2a<p,$$
+the fixed-mass coherence function is
+$$C_p(u)=\sqrt{\frac{u(p-u)}{ab}},
+\qquad pa\leq u\leq a.$$
+It satisfies
+$$C_p(pa)=p,
+\qquad
+C_p'(pa)=\frac{b-a}{2ab},$$
+and is strictly increasing and strictly concave on this interval.Consequently,
+$$f(u)^2=(u-pa)^2+H^2(1-C_p(u))^2$$
+is strictly convex.The derivative is
+$$\frac12(f^2)'=
+u-pa-H^2(1-C_p(u))C_p'(u).$$
+At  $u=pa$ , it is negative when  $a<b$  and  $H>0$ .At  $u=a$ , the correct boundary rule is:If the derivative expression is positive, the minimizer is the unique interior root.If it is nonpositive, the minimizer is  $a$ .This is exactly the rule stated in (3).The domination arguments outside  $[pa,a]$  also work:For  $u<pa$ , the coherence capacity increases toward  $pa$ , while the diagonal error decreases.For  $u>a$ , the capacity cannot exceed  $C_p(a)$ , while the diagonal error is larger.Thus the scalar minimizer is unique.4. The active-mass subgradient argumentThis is the strongest part of the new proof. I independently checked its factors.Write
+$$x=u_*-pa,\qquad
+D=H(1-C_p(u_*)).$$
+Half the square-root term in (2), in coordinates  $(m,u)$ , is
+$$g(m,u)=
+\sqrt{
+\left(u-pa-\frac{m-p}{2}\right)^2
++H^2(1-C(m,u))^2
+}.$$
+At  $m=p$ ,
+$$g_m
+=
+-\frac{x+2DH C_m}{2\sqrt{x^2+D^2}}.$$
+The proposed estimates give
+$$0\leq C_m\leq \frac1{2(p-a)}.$$
+Moreover,
+$$\frac{x}{D}\leq 1+\sqrt p<2.$$
+Therefore
+$$\frac{D}{\sqrt{x^2+D^2}+x}
+>
+\frac1{\sqrt5+2}
+>
+\frac15.$$
+Since
+$$2HC_m\leq \frac{H}{p-a}\leq\frac15,$$
+one obtains
+$$-\frac12\leq g_m\leq0.$$
+At an interior scalar minimizer,  $g_u=0$ .At  $u=a$ , the left and right derivatives are
+$$g_u^-=
+\frac{a(1-p)-H^2(1-C_p(a))C_p'(a)}
+{g},
+\qquad
+g_u^+=\frac{a(1-p)}{g}.$$
+The boundary-minimizer condition gives
+$$g_u^-\leq0\leq g_u^+.$$
+Thus zero belongs to the  $u$ -subdifferential, including at the kink.Finally, the full objective locally is
+$$\frac{|m-p|}{2}+g(m,u).$$
+The interval of subgradients of the first term at  $m=p$  is
+$$[-1/2,1/2].$$
+It cancels  $g_m$ . Hence
+$$(0,0)\in\partial\left(
+\frac{|m-p|}{2}+g(m,u)
+\right).$$
+By convexity, this proves global optimality.I accept the active-mass argument as an abstract convex optimization proof, assuming the finite objective (2) is correctly derived from the physical channel.5. Small- $H$  expansionThe expansion is also correct for the scalar problem.Let
+$$c_1=C_p'(pa)=\frac{b-a}{2ab}.$$
+The stationary equation gives
+$$u_*-pa
+=
+H^2(1-p)c_1+O(H^4).$$
+Expanding the objective then gives
+$$\boxed{
+\varepsilon
+=
+H(1-p)
+-\frac12H^3(1-p)c_1^2
++O(H^5).
+}$$
+In particular, the cubic coefficient has the correct factor  $1/2$  and negative sign.For a reference state varying by  $O(H^2)$ , the cubic coefficient obtained from its limiting value is unchanged, provided the dependence is sufficiently smooth and the expansion is uniform.6. Remaining genuine gapsClaimAssessmentCP coherence capacity (1)AcceptedConcavity of  $C$ AcceptedTrace-and-prepare inactive branchAccepted as a CP constructionTrace-norm identityAcceptedArbitrary-channel symmetrizationNeeds explicit flagged-block argumentExact physical minimax formula (2)Not established until normalization is repairedScalar optimizer (3)Accepted conditional on (2)Global active-mass optimalityAccepted conditional on (2)Small- $H$  expansionAccepted for the scalar problemFinal mathematical conclusionThere is a meaningful and substantially correct result here: the proposed one-dimensional minimizer is globally optimal for the displayed two-variable convex objective, not merely a good candidate at fixed active mass. The subgradient proof successfully addresses the main objection to the earlier threshold proposal.But I would not certify the claimed unconditional physical minimax theorem yet.The outstanding issue is the factor- $p$  mismatch between  $pd\pm HX$ , the definition of the active CP map, and the proposed Kraus operator. It affects the coherence capacity and the diagonal populations simultaneously. Until that is repaired, the exact value (2), the physical attaining instrument, and consequently the claimed physical cubic correction remain unproved.The most useful next step is to derive the flagged channel from its actual input and output spaces, retaining the subnormalized blocks throughout, and then redo the CP optimization without changing normalization midway.
+{"task_id": "c9915812-b3e4-407d-859a-353c77047771", "observed_model_switcher": "gpt_6_pro", "observed_model_effort": "pro"}

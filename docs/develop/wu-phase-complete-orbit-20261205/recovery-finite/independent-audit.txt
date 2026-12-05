@@ -1,0 +1,152 @@
+Independent review: exact finite unrestricted CPTP recovery
+
+Verdict: APPROVE the replacement theorem, with the strengthened full-range
+scalar theorem proved in corrected-append.txt. The obsolete finite threshold
+is rejected and must not be published. The new exact-finite-recovery.txt is
+valid on its stated domain; its small-H and 2a<p restrictions on the scalar
+solution can both be removed. There is no unresolved mathematical condition
+for the experiment and parameter range stated in the corrected draft.
+
+The key answer to the iteration question is YES for the replacement
+reduction. It accounts for unrestricted recovery, including free inactive
+output populations. An optimal inactive branch is trace-and-prepare with
+the complementary effect, rather than a population-wise complement.
+
+Source and independence
+
+Read the exact Git object at canonical Theory revision
+dec8be9f58a8731f6506329d1f9d3af944efc3f1, path
+docs/develop/theory/ContextualSpacetimeQuantum/
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md.
+The independently read full-source SHA256 is
+f6cdb3669605ae4682062f3fd90a0675ca19a9c3a408ae8376b23338ad0097df.
+The independently extracted §§99–100 agree byte-for-byte with the earlier
+audit excerpt; their SHA256 is
+5539df50473bb9492da1b82019fbfe949ce60034608725e8ba922a722c949d8b.
+No moving branch or separate marginal spectral PR is used as an input.
+Input hashes are in source-manifest.json. The literal physical generator
+was rebuilt directly in this audit; the prior replay was read, not rerun
+or treated as a certificate of finite optimality.
+
+Findings and repairs
+
+1. Fatal error in the old finite threshold. TP only conserves total trace.
+It does not imply that the inactive diagonal population-error vector equals
+the negative of the active one. For K_x=diag(sqrt(p+x/a),sqrt(p−x/b)),
+use the active filter and inactive map T↦Tr((I−K_x*K_x)T)d. The active
+mass is p for both labels, and the inactive output is EXACTLY its target.
+The half trace error is sqrt(x²+H²(1−C(x))²), with C(0)=p and
+C'(0)=(b−a)/(2ab)>0. Its right derivative at x=0 is −H C'(0)<0.
+Consequently every H>0 with a<b admits a strict improvement over the
+linear-order attaining channel, including arbitrarily small contrast.
+The old number 0.0003981537248... has no finite-optimality meaning.
+
+2. Related issue in the prior general finite-bound proof. The assertions
+ΣΔx=ΣΔy=0 also imposed marginal population conservation. Nevertheless its
+stated finite bound survives. The actual identities are Σ(Δx+Δy)=0 and
+Σ(|Δx|+|Δy|)≤2e. Regard the deviations as one zero-sum list; the positive
+part sums to at most e. The weighted subset sum used in that proof has
+coefficients in [0,1/η], so it is at most e/η. This gives the SAME bound
+ℓS/(1+ℓ|m_V|/(2η))≤ε≤ℓS. The corrected append supplies this proof.
+The faithful-limit first-order coefficient, finite reversal iff constant,
+and signed finite-exact statement remain valid.
+
+3. Exact capacity. The parity-covariant Choi problem gives
+C(u,v)=sqrt(uv/(ab)) if min(u,v)≤a, and
+C(u,v)=sqrt(a(u+v−a)/(ab)) otherwise. Row and column Cauchy bounds are
+jointly attained by explicit diagonal/antidiagonal Kraus matrices. Their
+column effects obey TNI. Both kink lines, their intersection, zero output
+populations, zero active mass, balanced d, and unit active mass are covered.
+No unjustified differentiability is used at a kink.
+
+4. Exact two-scalar reduction. Pinching, Z covariance and reality averaging
+are legitimate CPTP symmetrizations for the actual two labels. For a fixed
+active branch, complementary-effect trace-and-prepare attains the minimal
+inactive error |m−p| for both labels. The active norm is the exact Hermitian
+2×2 trace norm, and maximizing C is optimal since C≤1. Thus the supplied
+two-scalar formula is a lower bound for ALL CPTP maps and is attained by
+one common instrument at every feasible population pair. Capacity is
+concave by mixing attaining branches; the objective is globally convex.
+
+5. Stronger global scalar theorem. For EVERY physical parameter
+0<a≤1/2, 0<p<1, 0≤H≤p sqrt(a(1−a)), one may, and at H>0 must, take
+active mass m=p. The unique scalar optimizer is on
+pa≤u≤min(a,p/2), with objective
+sqrt((u−pa)²+H²(1−sqrt(u(p−u)/(ab)))²).
+It is the unique interior stationary point or the endpoint u=a selected
+by the explicit one-sided derivative test. The exact saturation transition
+is included. A diagonal active filter and the inactive preparation attain
+the optimum. The proof is a global supporting-hyperplane certificate,
+not merely a filter comparison or local stationarity calculation.
+
+At the scalar minimizer let x=u−pa, D=H(1−C), r=x/D,
+h=H C_u^L, k=2H C_m. Interior stationarity gives r=h; at saturation
+0≤r≤h. The row and plateau sides have the same C_m at u=a. The exact
+identity
+  (h+k)²−(1+h²)=H²/(ab)−1<0
+implies −1/2<g_m=−(r+k)/(2sqrt(1+r²))≤0. The kink subgradient can
+have zero u component; the subgradient of |m−p|/2 cancels g_m. This
+certifies global optimality over the entire feasible triangle. It also
+excludes a minimizing mass m≠p. This removes both unnecessary restrictions
+2a<p and H≤(p−a)/5 in the submitted scalar theorem.
+
+6. Physical application. The physical curved pair of pinned §99 has
+a_δ=a_0+c²δ²/8, c=1/49727, p=4/7, H=c|δ|/(14sqrt(2)). Its optimum
+is exactly the scalar formula for every |δ|≤1, simultaneously for both
+signs. The first-order coefficient is still 3c/(98sqrt(2)), with the
+negative cubic correction stated in the replacement theorem. At |δ|=1
+the optimal filter is saturated, K=diag(1,sqrt((p−a_1)/(1−a_1))), and
+uses inactive trace-and-prepare. The exact optimum is
+2.47902620931004274943918902695e−7, versus the linear-order channel's
+4.35299253015267969891635490249e−7, ratio
+0.56949930240819681981269822810... .
+The old saturated filter diag(1,sqrt(p)) with dephased complement has
+larger error and is not claimed optimal.
+
+7. Same-experiment signed finite-exact case. With the same jumps, Gibbs
+data, and curved input path, at finite time log(64)/2 the amplitudes are
+(−1/64,5/256), weights (3/7,4/7), and mean 1/224. Both absolute
+amplitudes exceed the absolute mean. The exact finite answer is
+3c|δ|/224 for all |δ|≤1; the parity/identity flagged channel attains
+the equal-prior trace-contractivity lower bound. This example survives
+the correction without modification.
+
+Independent replay and its limits
+
+independent-check.py passed at 180 decimal digits. The replay includes:
+- exact symbolic global-certificate and equal m-derivative identities;
+- 11 explicit capacity Kraus cases, covering both branches and kinks;
+- 70 independent numerical optimizations over original Choi populations,
+  largest numerator discrepancy below 4.8e−14;
+- 35 independent global two-scalar optimizations over free active mass,
+  largest error discrepancy below 1.2e−12;
+- 8 independent four-variable original instrument optimizations, with
+  largest discrepancy below 2.8e−11, without substituting C or fixing m;
+- 8 positivity-boundary cases H=p sqrt(ab), including p<2a, p=2a,
+  p>2a, and a=b, checked as actual matrix errors of CPTP instruments;
+- an algebraically specified exact saturation transition, with zero
+  left u derivative, positive right u derivative, and agreeing m derivatives;
+- direct 16×16 literal Schrödinger propagation of 10 physical contrasts
+  0, 10^(−40), 10^(−12), 10^(−7), 0.0001, 0.0008, 0.0009, 0.001,
+  0.1, 1, for both signs; Kraus completeness and optimal error checked;
+- the signed physical example at 10^(−40), 1/2 and 1 for both signs;
+- negative-mean and zero-mean signed families with singular target states.
+
+At |δ|=10^(−40), u_*−pa_δ≈5.46647229878567016e−84, and the
+relative improvement is ≈7.88512284757653061e−75. The general strict
+improvement follows analytically, independently of sample resolution.
+
+The finite numerical searches are diagnostics, not an SDP or formal proof.
+The exact lower bounds and global optimum are established by the written
+proof, which covers all stated branches and boundary parameters. The
+degenerate endpoints p=0, p=1 and ab=0 are described directly; the
+faithful-limit slope is not extrapolated to a singular cold limit.
+
+Delivery and storage
+
+One corrected publishable append draft is corrected-append.txt. The replay,
+source manifest, independently pinned excerpt, and machine-readable results
+are retained in this target as requested evidence. No worktree, Lean run,
+remote write, separate PR modification, or dependency installation occurred.
+No other owner's work was edited. Generated Python bytecode is removed;
+there are no remaining worker jobs or disposable download/staging trees.

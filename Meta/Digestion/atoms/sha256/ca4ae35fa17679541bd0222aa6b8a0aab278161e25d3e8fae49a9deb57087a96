@@ -1,0 +1,53 @@
+**Corollary 107.1 (exact physical endpoint and three-phase optimum).** Retain §99's actual Gibbs data, jumps and curved path. To distinguish its initial diagonal from the diagonal in Theorem 106.1, write
+
+$$
+\begin{gathered}
+c=1/49727,\quad a_0b_0=c^2,\quad a_0<b_0,\quad a_0+b_0=1,\quad p=4/7,\quad d_2=\operatorname{diag}(3/7,4/7),\\
+D=\operatorname{diag}(a_0,b_0)\otimes d_2,\quad J_1=e\otimes I,\quad J_2=Z\otimes e,\quad t_0=\log8/2,\\
+X_\phi=e^{i\phi}E_{01}+e^{-i\phi}E_{10},\qquad
+\omega_{r,\phi}=D^{1/2}[(I+rX_\phi+r^2\operatorname{diag}(b_0,-a_0))\otimes I]D^{1/2},\quad 0\le r\le1.
+\end{gathered}\tag{107.1}
+$$
+
+The literal outputs at $t_0$ have erased and resolved forms
+
+$$
+\tau_\phi=d_r+H_rX_\phi,\qquad
+\rho_\phi=[(1-p)d_r]\oplus[pd_r+H_rX_\phi],\qquad
+d_r=\operatorname{diag}(a_r,b_r),\quad
+a_r=a_0+c^2r^2/8,\quad b_r=1-a_r,\quad H_r=\frac{cr}{14\sqrt2}.
+\tag{107.2}
+$$
+
+For an antipodal pair, any cyclic $n$-phase set with $n\ge3$, and the whole phase circle, the exact minimum of the maximum half trace error over one common CPTP recovery is the same value (106.2), with $a=a_r$, $b=b_r$, $H=H_r$. The same map (106.2) attains it on every phase simultaneously. In particular this supplies an actual three-label physical experiment at every $r=|\delta|\le1$.
+
+Proof. Conjugating by $U_\phi=\operatorname{diag}(e^{i\phi/2},e^{-i\phi/2})$ rotates $X$ to $X_\phi$. The jump $J_1$ gains a scalar phase and $J_2$ is fixed, so every dissipator, $D$ and the diagonal correction respect this conjugation. Thus the real-quadrature propagation of (99.1) gives (107.2) in both quadratures. These remain the faithful physical outputs of (107.1), including $r=1$. Also $a_r<2c^2$, $2a_r<p$ and $a_rb_r\ge c^2$, so $H_r\le p\sqrt{a_rb_r}$ for every stated contrast. The binary theorem therefore applies without an additional contrast cutoff.
+
+The diagonal filter $K$ commutes with every $U_\phi$, and its inactive trace-and-prepare branch is phase covariant. Its error is independent of $\phi$, giving the common upper bound. For the lower bound on a cyclic set, first pinch output flags and twirl any recovery over that cyclic group; maximum error cannot increase over the phase orbit. In each flag, the characters on the diagonal subspace, $E_{01}$ and $E_{10}$ are $1,e^{2\pi i/n},e^{-2\pi i/n}$, distinct for $n\ge3$. A complex-linear equivariant branch therefore preserves these three subspaces and commutes with every continuous phase rotation. Its error is constant on the full circle and hence on an antipodal pair, where Theorem 106.1 supplies the lower bound. The full-circle problem contains the cyclic experiment and has the same attaining map. $\square$
+
+For every $0<r\le1$, the exact physical value obeys
+
+$$
+0<\epsilon_r<H_r(1-p),\qquad
+\lim_{r\downarrow0}\frac{\epsilon_r}{r}=\frac{3c}{98\sqrt2}.
+\tag{107.3}
+$$
+
+Its cubic improvement is (106.8) with $C_p'(pa_0)=(b_0-a_0)/(2c^2)$. The common diagonal changes by $O(H_r^2)$, so the expansion applies to this same curved path. This exact optimization sharpens §99's linear-order bounds; it does not substitute a different pair of states.
+
+At $r=1$ the optimal filter is saturated, $u_*=A=a_1$. For an algebraic endpoint check put $B=1-A$ and $C_A=\sqrt{(p-A)/B}<\sqrt p<4/5$. The inequalities $A<2c^2$ and $p-2A>p/2$ give $C_p'(A)>p/(4A)$, hence
+
+$$
+H_1^2(1-C_A)C_p'(A)>\frac{c^2p}{7840A}>\frac p{15680}>A(1-p).
+$$
+
+The final strict rational comparison follows from $c=1/49727$ and $A<2c^2$. This is precisely $Q(A)<0$. Consequently the exact optimizer and value are
+
+$$
+K=\operatorname{diag}(1,\sqrt{(p-A)/B}),\qquad
+\epsilon_1=\sqrt{A^2(1-p)^2+H_1^2[1-\sqrt{(p-A)/B}]^2}.
+\tag{107.4}
+$$
+
+Numerical diagnostics give $\epsilon_1\approx2.4790262093100427494\times10^{-7}$ versus $H_1(1-p)\approx4.3529925301526796989\times10^{-7}$, ratio approximately $0.5694993024081968198$. These decimal values illustrate the algebraic formula and do not certify the general minimum.
+

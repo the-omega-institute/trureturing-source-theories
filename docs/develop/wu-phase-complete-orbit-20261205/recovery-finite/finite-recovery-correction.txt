@@ -1,0 +1,34 @@
+Correction before publication on the same binary zero/active flag experiment.
+
+The proposed finite threshold in recovery-sharp-audit/appendix-draft.txt
+Proposition 3 is false for unrestricted CPTP recovery. Trace preservation
+forces the two flag trace errors to sum to zero, but does not force the
+two diagonal population-error vectors individually to sum to zero.
+In particular the proof's sentence "The inactive baseline error is
+its negative" assumes that the recovered qubit marginal equals the
+input qubit marginal. That assumption is absent from the minimax
+deficiency.
+
+Let d=diag(a,b), a<b, p=4/7, and H=|ell|pM>0 be the input
+coherence magnitude. For any sufficiently small x>0 set
+  K_x=diag(sqrt(p+x/a),sqrt(p−x/b)).
+Choose x≤min(a(1−p),bp) so that K_x^*K_x≤I.
+Use K_x in the active flag. In the inactive flag, use the
+measure-and-prepare CP map T↦Tr((I−K_x^*K_x)T) d.
+The flagged channel is one CPTP map for both labels. The active
+mass on both inputs is exactly p, so the inactive output is exactly
+its target (1−p)d. The active baseline error is diag(x,−x),
+and active coherence is ±H C(x), where
+  C(x)=sqrt[(p+x/a)(p−x/b)], C(0)=p.
+Thus its exact half trace error is
+  E(x)=sqrt[x²+H²(1−C(x))²].
+At zero C'(0)=(1/a−1/b)/2>0 and E'(0+)=-H C'(0)<0. The
+first-order attaining channel is strictly suboptimal at every
+nonzero contrast in the actual biased #443 family, including
+below the alleged threshold.
+
+This changes no compactness-based exact first-order coefficient,
+finite exact reversal criterion, or the signed finite-exact example
+where equal-prior trace norm already gives the lower bound. Any
+claimed quantitative lower bound that used cancellation of the
+whole population vector requires the same check.
