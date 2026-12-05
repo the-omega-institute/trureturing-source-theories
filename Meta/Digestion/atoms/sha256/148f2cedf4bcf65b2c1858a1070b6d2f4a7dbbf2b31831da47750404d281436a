@@ -1,0 +1,73 @@
+**Lemma 131.1 (localized warm comparison).** Suppose
+
+$$
+\frac74\le r\le\frac73,\qquad0\le c\le\frac{31r}{100}.
+\tag{131.1}
+$$
+
+Choose any complex orthonormal eigenframe of $\rho$, and put $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$, with indices target, source, and $S_w=W_{12}+W_{21}$. Set
+
+$$
+D_c=4\gamma(256r^2+16r),\quad\beta=\frac{3-a_f}{2}>0,\quad
+\mu_1=k(1,r)-a_f+D_c,\quad\mu_2=\mu_4=0.
+\tag{131.2}
+$$
+
+For $c\le7/20$ let $w_{\rm use}=w$ and $\mu_3=\beta c^3$. For $c\ge7/20$ let $w_{\rm use}=w_h=T^{-1}\sum_{i=1}^2r_i^3\sum_jW_{ij}$ and $\mu_3=0$. Each branch, including their shared boundary, gives
+
+$$
+E_w-m_{\rm hi}\ge
+f(w_{\rm use}-1/T)+\frac{D_c(1-S_w)}{4T}+\frac{\mu_3}{4T}.
+\tag{131.3}
+$$
+
+Proof. The actual directed CAR identities, including loops counted twice, give
+
+$$
+4TE_w=\sum_{ij}k(r_i,r_j)W_{ij},\qquad
+\sum_j(W_{ij}+W_{ji})=1.
+\tag{131.4}
+$$
+
+Form the raw costs by subtracting $a_fr_i^3$ on rows $1,2$, adding $D_c$ on cells $12,21$, and, only in the small branch, subtracting $a_fc^3$ on row $3$. Subtract the degree price $\mu_i+\mu_j$ on each cell. Every resulting slack is nonnegative, as the following checks show.
+
+Cell $21$ has zero slack. On $12$ the slack is
+
+$$
+(r-1)\big[7r^2+5r+7-a_f(r^2+r+1)\big]>0.
+\tag{131.5}
+$$
+
+On the whole interval, $k(1,r)\le13/27$, $D_c\le12880/4097$, and hence $\mu_1<7/4$. Since $r^3>5$ and $3-a_f>7/10$, the diagonal slacks $(3-a_f)r^3-2\mu_1$ and $3-a_f$ are positive. For cell $13$, (131.1) gives $k(r,c)\ge2(169/100)^2r^3$. The exact inequality
+
+$$
+2(169/100)^2\,5>5a_f+7/4+\beta(7/20)^3
+\tag{131.6}
+$$
+
+pays its row subtraction and both prices. For cell $23$, use $c\le217/300$ and $k(1,c)\ge2(2-217/300)^2>a_f+\beta(7/20)^3$. These bounds also apply in the large branch, where $\mu_3=0$. High-to-null cells have coefficients $(8-a_f)r_i^3$ and null-to-high cells have coefficients $r_i^3$, which cover the respective prices by the same strict bounds.
+
+In the small branch, $c/r\le1/5$ and $c\le7/20$. Since $k(x,1)$ decreases on $[0,1/2]$,
+
+$$
+\begin{aligned}
+k(c,r)&\ge k(1/5,1)r^3,&
+k(1/5,1)(7/4)^3&>7/4+(a_f+\beta)(7/20)^3,\\
+k(c,1)&\ge k(7/20,1),&
+k(7/20,1)&>(a_f+\beta)(7/20)^3.
+\end{aligned}\tag{131.7}
+$$
+
+These pay cells $31,32$. Cell $33$ has zero slack because $2\beta=3-a_f$; cells $34,43$ have slacks $(8-a_f-\beta)c^3,(1-\beta)c^3\ge0$. Cell $44$ is zero.
+
+In the large branch there is no row-$3$ field subtraction and no $\mu_3$. Its only nonzero price to cover is $\mu_1$ on cell $31$. The physical ratio restriction $c/r\le31/100$ gives $k(c,r)\ge\kappa r^3$, where $\kappa=k(31/100,1)=29241/125000$. If $r\le2$, then
+
+$$
+\mu_1\le13/27-a_f+9504/4097<\kappa(7/4)^3.
+\tag{131.8}
+$$
+
+If $r\ge2$, then $\mu_1<7/4<8\kappa$. All other low-to-high and low-to-low slacks are nonnegative. This exhausts all sixteen directed cells in either branch, without requiring the prices themselves to be positive.
+
+Summing the raw costs against the actual $W_{ij}$ and using (131.4) gives at least $\mu_1+\mu_3$. Rearranging and dividing by $4T$ proves (131.3). In the large branch, $0\le w-w_h\le L$ follows from the actual row sum $\sum_jW_{3j}\le1$. The warm proof applies on (131.1); it does not assert these slacks on every point of the larger scalar rectangles used later. $\square$
+

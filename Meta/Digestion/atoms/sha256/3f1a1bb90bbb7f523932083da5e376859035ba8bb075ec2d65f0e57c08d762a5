@@ -1,0 +1,51 @@
+## 130. Every complex rank-three state at the original Wu odds
+
+This append follows [Theory #449](https://github.com/the-omega-institute/trureturing-source-theories/pull/449). It proves strict positivity of the original Wu v1 (3.54) deficit for every physical complex rank-three two-mode density at exact cube-root Gibbs odds $(2,16)$ and every actual occupation. On an explicitly localized spectral region it proves the stronger uniform floor $1/100000$. The continuous rank-two boundary $c=0$ is included in that local theorem. All earlier manuscript bytes and ledger dispositions remain intact; earlier open-rank descriptions refer to their original scope.
+
+Keep exactly (124.1): ordinary trace, natural logs, warm-first order $00,01,10,11$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, literal signed jumps $J_w=e\otimes I$, $J_c=Z\otimes e$, $D=d_2\otimes d_{16}$, and
+
+$$
+\Delta=E_2(\rho;J_w)+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+\alpha=\frac{255}{1456\log2},\quad\gamma=\frac9{16388}.
+\tag{130.1}
+$$
+
+No jump, energy normalization, Gibbs field or marginal is replaced. Every state is a complex trace-one PSD $4\times4$ matrix. For a rank-three spectrum, divide all cube roots by the middle positive root, writing
+
+$$
+\begin{gathered}
+(r_1,r_2,r_3,r_4)=(r,1,c,0),\quad r\ge1,\quad0<c\le1,\quad
+T=1+r^3+c^3,\quad\lambda_i=r_i^3/T,\quad L=\lambda_3,\\
+\omega_r=\operatorname{diag}(1,r^3)/(1+r^3),\quad
+m_r=\frac{k(1,r)}{4(1+r^3)},\quad m_{\rm hi}=\frac{k(1,r)}{4T}=(1-L)m_r,\\
+G_w(r)=m_r-\alpha D_{\rm rel}(\omega_r\Vert d_2),\quad
+f=\alpha\log8=\frac{765}{1456},\quad a_f=4f=\frac{765}{364},\\
+\theta=\frac{71}{156},\quad\lambda_{\rm field}=\frac{352}{91},\quad
+F(q)=\gamma-\alpha\log(4097/4096)+\gamma(272q^2-\lambda_{\rm field}q).
+\end{gathered}\tag{130.2}
+$$
+
+Here $k(u,v)=(2u-v)^2(2u+v)$, $q=\operatorname{Tr}\rho J_cJ_c^\ast$ is the actual cold empty occupation, and $w=\operatorname{Tr}\rho J_wJ_w^\ast$ is the actual warm empty occupation. The true spectral entropy, including its continuous value at $L=0$, is
+
+$$
+S_{\rm vN}(\rho)=h(L)+(1-L)S_{\rm vN}(\omega_r),\qquad
+h(L)=-L\log L-(1-L)\log(1-L).
+\tag{130.3}
+$$
+
+Wu's one-mode Theorem 3.1 gives $m_r\ge\alpha(2)D_{\rm rel}(\omega_r\Vert d_2)$, where $\alpha(2)=9/(28\log2)$ and $\alpha/\alpha(2)=1-\theta$. Consequently $G_w(r)\ge\theta m_r$.
+
+The inherited inputs are [§§40,42 high occupations, §44 bulk bound and §45 marginal floor](https://github.com/the-omega-institute/trureturing-source-theories/blob/7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md), and [§109 six costs and §118 triangle floor](https://github.com/the-omega-institute/trureturing-source-theories/blob/7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md), pinned at `7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab`. At these odds they imply
+
+$$
+\begin{gathered}
+q\ge1/5\Longrightarrow\Delta>0,\qquad
+q\le1/5\Longrightarrow\Delta>\theta E_w-\frac{243}{64000},\\
+q\le1/5,\quad s=\lambda_{\min}(\operatorname{Tr}_w\rho)\ge\frac{23}{1000}
+\Longrightarrow\Delta>\frac{72}{512125},\qquad
+\frac{H_i}{4T}\ge\frac1{96}.
+\end{gathered}\tag{130.4}
+$$
+
+These statements cover complex frames, all ranks and endpoints. As in §124, the cold-first occupation results transport by the physical fermionic swap; the ordinary cold marginal and the signed energies are preserved. The transition inequality used below is the literal all-complex identity (125.1), proved before orthogonality and normalization, and not a real-frame assumption.
+

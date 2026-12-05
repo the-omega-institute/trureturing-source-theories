@@ -2946,3 +2946,325 @@ The supplied Pro broker completed task `3fb75504-40a3-42da-9b3f-8e1514bf521d`, o
 Wu's [arXiv abstract page](https://arxiv.org/abs/2610.33686), checked 5 December 2026, still advertises v1. The physical model, coefficient and one-mode inequality are from [Wu v1, (3.54)–(3.55), Theorem 3.1 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54). The inherited Theory results and source licenses are pinned in §124. The complex transition certificate, thermal fixed-$q$ minimum, variable-ratio degree certificate and all-rank-two exclusion are repository-derived deductions from those exact inputs; no exhaustive literature-priority claim is made. The worker proof, independent CLI review and supplied Pro review retain their distinct scopes and attribution. The new formalization candidates for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Lemma 125.1, Theorem 126.1, the supported coefficients and complete adjusted slack certificate of Theorem 127.1, and Theorem 128.1's exact all-ratio exclusion. Native intake retains these as outstanding claims. No main trureturing mutation, Lean proof, frozen membership or official all-density Wu acceptance is asserted; the unrestricted original conclusion remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 130. Every complex rank-three state at the original Wu odds
+
+This append follows [Theory #449](https://github.com/the-omega-institute/trureturing-source-theories/pull/449). It proves strict positivity of the original Wu v1 (3.54) deficit for every physical complex rank-three two-mode density at exact cube-root Gibbs odds $(2,16)$ and every actual occupation. On an explicitly localized spectral region it proves the stronger uniform floor $1/100000$. The continuous rank-two boundary $c=0$ is included in that local theorem. All earlier manuscript bytes and ledger dispositions remain intact; earlier open-rank descriptions refer to their original scope.
+
+Keep exactly (124.1): ordinary trace, natural logs, warm-first order $00,01,10,11$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, literal signed jumps $J_w=e\otimes I$, $J_c=Z\otimes e$, $D=d_2\otimes d_{16}$, and
+
+$$
+\Delta=E_2(\rho;J_w)+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+\alpha=\frac{255}{1456\log2},\quad\gamma=\frac9{16388}.
+\tag{130.1}
+$$
+
+No jump, energy normalization, Gibbs field or marginal is replaced. Every state is a complex trace-one PSD $4\times4$ matrix. For a rank-three spectrum, divide all cube roots by the middle positive root, writing
+
+$$
+\begin{gathered}
+(r_1,r_2,r_3,r_4)=(r,1,c,0),\quad r\ge1,\quad0<c\le1,\quad
+T=1+r^3+c^3,\quad\lambda_i=r_i^3/T,\quad L=\lambda_3,\\
+\omega_r=\operatorname{diag}(1,r^3)/(1+r^3),\quad
+m_r=\frac{k(1,r)}{4(1+r^3)},\quad m_{\rm hi}=\frac{k(1,r)}{4T}=(1-L)m_r,\\
+G_w(r)=m_r-\alpha D_{\rm rel}(\omega_r\Vert d_2),\quad
+f=\alpha\log8=\frac{765}{1456},\quad a_f=4f=\frac{765}{364},\\
+\theta=\frac{71}{156},\quad\lambda_{\rm field}=\frac{352}{91},\quad
+F(q)=\gamma-\alpha\log(4097/4096)+\gamma(272q^2-\lambda_{\rm field}q).
+\end{gathered}\tag{130.2}
+$$
+
+Here $k(u,v)=(2u-v)^2(2u+v)$, $q=\operatorname{Tr}\rho J_cJ_c^\ast$ is the actual cold empty occupation, and $w=\operatorname{Tr}\rho J_wJ_w^\ast$ is the actual warm empty occupation. The true spectral entropy, including its continuous value at $L=0$, is
+
+$$
+S_{\rm vN}(\rho)=h(L)+(1-L)S_{\rm vN}(\omega_r),\qquad
+h(L)=-L\log L-(1-L)\log(1-L).
+\tag{130.3}
+$$
+
+Wu's one-mode Theorem 3.1 gives $m_r\ge\alpha(2)D_{\rm rel}(\omega_r\Vert d_2)$, where $\alpha(2)=9/(28\log2)$ and $\alpha/\alpha(2)=1-\theta$. Consequently $G_w(r)\ge\theta m_r$.
+
+The inherited inputs are [§§40,42 high occupations, §44 bulk bound and §45 marginal floor](https://github.com/the-omega-institute/trureturing-source-theories/blob/7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md), and [§109 six costs and §118 triangle floor](https://github.com/the-omega-institute/trureturing-source-theories/blob/7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md), pinned at `7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab`. At these odds they imply
+
+$$
+\begin{gathered}
+q\ge1/5\Longrightarrow\Delta>0,\qquad
+q\le1/5\Longrightarrow\Delta>\theta E_w-\frac{243}{64000},\\
+q\le1/5,\quad s=\lambda_{\min}(\operatorname{Tr}_w\rho)\ge\frac{23}{1000}
+\Longrightarrow\Delta>\frac{72}{512125},\qquad
+\frac{H_i}{4T}\ge\frac1{96}.
+\end{gathered}\tag{130.4}
+$$
+
+These statements cover complex frames, all ranks and endpoints. As in §124, the cold-first occupation results transport by the physical fermionic swap; the ordinary cold marginal and the signed energies are preserved. The transition inequality used below is the literal all-complex identity (125.1), proved before orthogonality and normalization, and not a real-frame assumption.
+
+## 131. Exact warm degree prices paying the high-high cold charge
+
+**Lemma 131.1 (localized warm comparison).** Suppose
+
+$$
+\frac74\le r\le\frac73,\qquad0\le c\le\frac{31r}{100}.
+\tag{131.1}
+$$
+
+Choose any complex orthonormal eigenframe of $\rho$, and put $W_{ij}=|\langle\psi_i,J_w\psi_j\rangle|^2$, with indices target, source, and $S_w=W_{12}+W_{21}$. Set
+
+$$
+D_c=4\gamma(256r^2+16r),\quad\beta=\frac{3-a_f}{2}>0,\quad
+\mu_1=k(1,r)-a_f+D_c,\quad\mu_2=\mu_4=0.
+\tag{131.2}
+$$
+
+For $c\le7/20$ let $w_{\rm use}=w$ and $\mu_3=\beta c^3$. For $c\ge7/20$ let $w_{\rm use}=w_h=T^{-1}\sum_{i=1}^2r_i^3\sum_jW_{ij}$ and $\mu_3=0$. Each branch, including their shared boundary, gives
+
+$$
+E_w-m_{\rm hi}\ge
+f(w_{\rm use}-1/T)+\frac{D_c(1-S_w)}{4T}+\frac{\mu_3}{4T}.
+\tag{131.3}
+$$
+
+Proof. The actual directed CAR identities, including loops counted twice, give
+
+$$
+4TE_w=\sum_{ij}k(r_i,r_j)W_{ij},\qquad
+\sum_j(W_{ij}+W_{ji})=1.
+\tag{131.4}
+$$
+
+Form the raw costs by subtracting $a_fr_i^3$ on rows $1,2$, adding $D_c$ on cells $12,21$, and, only in the small branch, subtracting $a_fc^3$ on row $3$. Subtract the degree price $\mu_i+\mu_j$ on each cell. Every resulting slack is nonnegative, as the following checks show.
+
+Cell $21$ has zero slack. On $12$ the slack is
+
+$$
+(r-1)\big[7r^2+5r+7-a_f(r^2+r+1)\big]>0.
+\tag{131.5}
+$$
+
+On the whole interval, $k(1,r)\le13/27$, $D_c\le12880/4097$, and hence $\mu_1<7/4$. Since $r^3>5$ and $3-a_f>7/10$, the diagonal slacks $(3-a_f)r^3-2\mu_1$ and $3-a_f$ are positive. For cell $13$, (131.1) gives $k(r,c)\ge2(169/100)^2r^3$. The exact inequality
+
+$$
+2(169/100)^2\,5>5a_f+7/4+\beta(7/20)^3
+\tag{131.6}
+$$
+
+pays its row subtraction and both prices. For cell $23$, use $c\le217/300$ and $k(1,c)\ge2(2-217/300)^2>a_f+\beta(7/20)^3$. These bounds also apply in the large branch, where $\mu_3=0$. High-to-null cells have coefficients $(8-a_f)r_i^3$ and null-to-high cells have coefficients $r_i^3$, which cover the respective prices by the same strict bounds.
+
+In the small branch, $c/r\le1/5$ and $c\le7/20$. Since $k(x,1)$ decreases on $[0,1/2]$,
+
+$$
+\begin{aligned}
+k(c,r)&\ge k(1/5,1)r^3,&
+k(1/5,1)(7/4)^3&>7/4+(a_f+\beta)(7/20)^3,\\
+k(c,1)&\ge k(7/20,1),&
+k(7/20,1)&>(a_f+\beta)(7/20)^3.
+\end{aligned}\tag{131.7}
+$$
+
+These pay cells $31,32$. Cell $33$ has zero slack because $2\beta=3-a_f$; cells $34,43$ have slacks $(8-a_f-\beta)c^3,(1-\beta)c^3\ge0$. Cell $44$ is zero.
+
+In the large branch there is no row-$3$ field subtraction and no $\mu_3$. Its only nonzero price to cover is $\mu_1$ on cell $31$. The physical ratio restriction $c/r\le31/100$ gives $k(c,r)\ge\kappa r^3$, where $\kappa=k(31/100,1)=29241/125000$. If $r\le2$, then
+
+$$
+\mu_1\le13/27-a_f+9504/4097<\kappa(7/4)^3.
+\tag{131.8}
+$$
+
+If $r\ge2$, then $\mu_1<7/4<8\kappa$. All other low-to-high and low-to-low slacks are nonnegative. This exhausts all sixteen directed cells in either branch, without requiring the prices themselves to be positive.
+
+Summing the raw costs against the actual $W_{ij}$ and using (131.4) gives at least $\mu_1+\mu_3$. Rearranging and dividing by $4T$ proves (131.3). In the large branch, $0\le w-w_h\le L$ follows from the actual row sum $\sum_jW_{3j}\le1$. The warm proof applies on (131.1); it does not assert these slacks on every point of the larger scalar rectangles used later. $\square$
+
+## 132. One physical cold row budget for diagonal and mixed off entries
+
+**Lemma 132.1 (common cold budget).** Under (131.1), set $C_{ij}=|\langle\psi_i,J_c\psi_j\rangle|^2$, $q_i=\sum_j C_{ij}$, $a=\sum_i\lambda_iC_{ii}$, $x=\lambda_1C_{13}+\lambda_2C_{23}$, and
+
+$$
+A=\frac{256c^2r+16cr^2}{T},\qquad b=256c+16c^2<272.
+\tag{132.1}
+$$
+
+The actual cold mixed quantity satisfies
+
+$$
+\begin{aligned}
+\mathcal M_c&=256\operatorname{Tr}(\rho^{2/3}J_c\rho^{1/3}J_c^\ast)
++16\operatorname{Tr}(\rho^{1/3}J_c\rho^{2/3}J_c^\ast)\\
+&\le272q-(272-b)q^2+A+\frac{D_c(1-S_w)}{4T\gamma}.
+\end{aligned}\tag{132.2}
+$$
+
+Proof. The physical partial isometry has $J_cJ_c^\ast=P_0$, $J_c^\ast J_c=I-P_0$. Cauchy–Schwarz between its actual empty and occupied components gives $C_{ii}\le q_i(1-q_i)$. Also $C_{ii}\le q_i-C_{i3}$ for $i=1,2$ by that same row sum. Since $q=\sum_i\lambda_iq_i$, weighted Jensen and the row sum imply simultaneously
+
+$$
+a\le q-q^2,\qquad a\le q-x,\qquad
+a\le q-\max(q^2,x).
+\tag{132.3}
+$$
+
+Thus the diagonal contribution to $\mathcal M_c$ is $272a$. By (125.1) on the two high eigenvectors, $C_{12}+C_{21}\le1-S_w$. The larger high-high coefficient is $(256r^2+16r)/T=D_c/(4T\gamma)$, giving the last term of (132.2). For target $3$ and source $1$ or $2$, the coefficients are $(256c^2r_j+16cr_j^2)/T$, increasing with $r_j$; the combined weights $C_{31}+C_{32}\le1$ give the bound $A$. In the reverse direction, dividing the target-$i$, source-$3$ coefficient by $\lambda_i$ gives
+
+$$
+256c/r_i+16c^2/r_i^2\le b,\qquad i=1,2.
+\tag{132.4}
+$$
+
+Their contribution is at most $bx$. The zero fourth root makes every remaining mixed coefficient zero. Because $c\le217/300$, $b<272$, and for every $x\ge0$,
+
+$$
+bx-272\max(q^2,x)\le-(272-b)q^2.
+\tag{132.5}
+$$
+
+For $x\le q^2$ use $bx\le bq^2$; for $x\ge q^2$ use $(b-272)x\le(b-272)q^2$. Combining these estimates proves (132.2). All bounds spend the same actual row masses; there is no independent maximization of the diagonal and off-diagonal cold data. $\square$
+
+## 133. The actual Gibbs entropy and a strict exact scalar floor
+
+**Theorem 133.1 (localized original rank-three floor).** Every physical complex density with spectrum $(r^3,1,c^3,0)/T$ in (131.1), including $c=0$, satisfies $\Delta>1/100000$ at every actual cold occupation.
+
+Proof. The exact relative entropy in (130.1) is
+
+$$
+D_{\rm rel}(\rho\Vert D)=\log(9/8)+w\log8+\log(4097/4096)+q\log4096-S_{\rm vN}(\rho).
+\tag{133.1}
+$$
+
+The cold linear term is $\gamma(1+4095q)$. Insert (132.2); its high-high loss is exactly paid by (131.3). In the small branch the row-$3$ field is charged through $w_{\rm use}=w$ and $\mu_3/(4T)=\beta L/4$; in the large branch, replacing $w$ by $w_h$ costs at most $fL$. Using (130.3) and $m_{\rm hi}=(1-L)m_r$ therefore gives
+
+$$
+\begin{aligned}
+\Delta\ge{}&\gamma-\alpha\log(4097/4096)+(1-L)G_w(r)+\alpha h(L)+M(L)\\
+&-\gamma A+\gamma[(272-b)q^2-\lambda_{\rm field}q],\\
+M(L)={}&
+\begin{cases}
+[(3-a_f)/8-\alpha\log(9/8)]L,&0\le c\le7/20,\\
+-\alpha L\log9,&7/20\le c.
+\end{cases}
+\end{aligned}\tag{133.2}
+$$
+
+For clarity, the constant warm field splits as
+$\log(9/8)=(1-L)\log(9/8)+L\log(9/8)$; in the small branch the additional $L$ charge is $\beta L/4-\alpha L\log(9/8)$. In the large branch it is $-fL-\alpha L\log(9/8)=-\alpha L\log9$. This derives (133.2) from the true joint entropy rather than a comparison entropy.
+
+Use $(1-L)G_w(r)\ge\theta k(1,r)/(4T)$, complete the $q$ square over all real numbers, and use
+
+$$
+h(L)\ge g(L):=L(1-L+\log(1/L)),\quad g(0)=0,
+\qquad g'(L)=\log(1/L)-2L>0\quad(0<L\le1/10).
+\tag{133.3}
+$$
+
+The entropy inequality follows from $-\log(1-L)\ge L$. It is enough to certify
+
+$$
+\gamma-\alpha\log(4097/4096)+\frac{\theta k(1,r)}{4T}
++\alpha g(L)+M(L)-\gamma A
+-\frac{\gamma\lambda_{\rm field}^2}{4(272-b)}
+>\frac1{100000}.
+\tag{133.4}
+$$
+
+The byte-preserved [exact replay](../../wu-phase-complete-orbit-20261205/rank-three/rank-three-replay.py) proves this inequality on the two closed rectangles $[7/4,7/3]\times[0,7/20]$ and $[7/4,7/3]\times[7/20,217/300]$, using their respective expressions for $M$. These rectangles contain (131.1), since $31(7/3)/100=217/300$. Certifying the scalar expression on those rectangles does not extend the warm lemma beyond its physical ratio hypothesis.
+
+Here is the exact arithmetic certificate underlying that replay. For each box $[r_-,r_+]\times[c_-,c_+]$, use
+
+$$
+\begin{gathered}
+T_-=1+r_-^3+c_-^3,\quad T_+=1+r_+^3+c_+^3,\\
+L_- =\frac{c_-^3}{1+r_+^3+c_-^3},\quad
+L_+ =\frac{c_+^3}{1+r_-^3+c_+^3},\quad
+A_+=\frac{256c_+^2r_++16c_+r_+^2}{T_-},\\
+d_-=272-256c_+-16c_+^2>0,\quad
+\delta=\max(0,r_--2,2-r_+),\quad k(1,r)\ge\delta^2(2+r_-).
+\end{gathered}\tag{133.5}
+$$
+
+All boxes have $L_+<1/10$. Enclose $\log2$ outwards by a rational grid of denominator $10^{16}$, using 24 terms of the positive atanh series. Enclose $\log(9/8)$ and $\log(4097/4096)$ from above by 10 and 5 terms respectively, with the exact geometric tail
+
+$$
+\log x=2\sum_{j=0}^{n-1}\frac{z^{2j+1}}{2j+1}+R_n,\quad
+z=\frac{x-1}{x+1},\quad
+0\le R_n\le\frac{2z^{2n+1}}{(2n+1)(1-z^2)}.
+\tag{133.6}
+$$
+
+This gives rational $\alpha_-\le\alpha\le\alpha_+$. For the variable logarithm $x=1/L_->10$, reduce exactly by $2^e$ to $[1,2)$ and use 18 positive atanh terms on the integer grid $2^{52}$, rounding each multiplication and division down. The exponent $e$ is nonnegative, so $e(\log2)_-$ remains a lower bound. Denote the resulting lower bound for $g(L_-)$ by $g_-$. When $L_-=0$, take $g_-=0$ without evaluating a logarithm. A box is accepted only if the following rational quantity is strictly greater than $1/100000$:
+
+$$
+\begin{gathered}
+\gamma-\alpha_+\log(4097/4096)_+
++\frac{\theta\delta^2(2+r_-)}{4T_+}
++\alpha_-g_-+M_- -\gamma\left(A_++\frac{\lambda_{\rm field}^2}{4d_-}\right),\\
+M_-=
+\begin{cases}
+[(3-a_f)/8-\alpha_+\log(9/8)_+]L_-,&\text{small branch},\\
+-[f+\alpha_+\log(9/8)_+]L_+,&\text{large branch}.
+\end{cases}
+\end{gathered}\tag{133.7}
+$$
+
+The small-branch coefficient is positive, checked rationally. The endpoint choices in (133.5) and monotonicity in (133.3) make (133.7) a lower bound on (133.4). If a box is not accepted, the algorithm bisects its longer side at its rational midpoint and checks both closed children; their union is the parent, including the common edge. Starting from each full rectangle therefore proves coverage once all leaves pass. The [fresh output](../../wu-phase-complete-orbit-20261205/rank-three/rank-three-replay-output.txt) accepts exactly 723 closed boxes at maximum depth 16 in the small branch, and 1036 at depth 14 in the large branch. It also checks the rational warm slack and localization constants in §§131 and 134. Every decision uses integers and rational arithmetic, with no floating-point acceptance criterion. Both formulas apply at $c=7/20$, and the $c=0$ edge is directly included. This proves the theorem. $\square$
+
+## 134. Exhaustion of every rank-three spectrum and occupation
+
+**Theorem 134.1 (original Wu inequality for every complex rank-three state).** At exactly (130.1)'s root odds $(2,16)$, every complex trace-one PSD two-mode density of rank three satisfies $\Delta(\rho)>0$, at every physical occupation. Under $Y=D^{1/6}XD^{1/6}$, $\rho=Y^3/\operatorname{Tr}Y^3$, the observable deficit in the continuous PSD extension of Wu v1 (3.54) is $(\operatorname{Tr}Y^3)\Delta(\rho)$ and rank is preserved. Thus the same strict statement holds for each nonzero positive rank-three observable, with the original coefficient and signed physical jumps.
+
+Proof. The high-occupation implication in (130.4) covers $q\ge1/5$. Suppose $q\le1/5$ and $\Delta\le0$. The bulk and marginal bounds give
+
+$$
+E_w<h_*:=\frac{9477}{1136000},\qquad
+s<\frac{23}{1000}.
+\tag{134.1}
+$$
+
+Ky Fan applied to the rank-two projection onto the least-eigenvalue cold line gives $\lambda_3+\lambda_4=L\le s$; it does not identify the cold eigenbasis with the joint eigenframe. The six-cost bound (109.2)–(109.4) and the triangle floor exclude all four triangular costs, since $1/96>h_*$. For roots $(r,1,c,0)$, the other paired cost is $B=k(c,r)+k(0,1)=k(c,r)+1$. For nonnegative $x=a^2,y=b^2$, the exact identity
+
+$$
+(x-y)^2(x+y)-\frac89(x^{3/2}-y^{3/2})^2
+=\frac{(a-b)^4(a^2+4ab+b^2)}9\ge0
+$$
+
+gives $k(c,r)\ge(8/9)(\sqrt{8c^3}-\sqrt{r^3})^2$. Together with $1\ge8/9$ and the reverse Euclidean triangle inequality on $(\sqrt{r^3},1)$ and $(\sqrt{8c^3},0)$, this proves
+
+$$
+\begin{aligned}
+\frac{B}{4T}
+&\ge\frac2{9T}\big[(\sqrt{r^3}-\sqrt{8c^3})^2+1\big]\\
+&\ge\frac29\big(\sqrt{1-L}-\sqrt{8L}\big)^2
+>\frac{121}{1800}>h_*.
+\end{aligned}\tag{134.2}
+$$
+
+Indeed $L<23/1000$ gives $\sqrt{1-L}>49/50$ and $\sqrt{8L}<43/100$, so their difference is greater than $11/20$, proving the strict rational comparison in (134.2).
+
+Thus the A pairing is uniquely cheapest among the six candidates. Its cost $A_{\rm pair}=k(1,r)+k(0,c)$ contains the nonnegative extra $c^3$, so
+
+$$
+\frac{A_{\rm pair}}{4T}\ge(1-L)f_A(1/r),\qquad
+f_A(x)=\frac{(2x-1)^2(2x+1)}{4(1+x^3)},\qquad
+f_A'(x)=\frac{(2x-1)(2x^3+3x^2+12x+2)}{4(1+x^3)^2}.
+\tag{134.3}
+$$
+
+This function decreases on $[0,1/2]$ and increases on $[1/2,1]$. The exact endpoint inequalities $(977/1000)f_A(3/7)>h_*$ and $(977/1000)f_A(4/7)>h_*$, checked by the replay, force $7/4<r<7/3$. Finally,
+
+$$
+\frac{1+r^{-3}}{1-L}<\frac{1+(4/7)^3}{977/1000}<\frac54,\qquad
+\left(\frac cr\right)^3=L\frac{1+r^{-3}}{1-L}
+<\frac{23}{1000}\frac54<\left(\frac{31}{100}\right)^3.
+\tag{134.4}
+$$
+
+The hypothetical state lies in (131.1), where Theorem 133.1 gives $\Delta>1/100000$, a contradiction. Repeated positive eigenvalues, arbitrary complex phases, singular marginals and $q=1/5$ cause no loss in these inherited or local bounds. No common $1/100000$ floor outside the localized ratios is asserted. $\square$
+
+## 135. Rank-three provenance, replay and independent review
+
+The byte-preserved author input is [all-rank-three.txt](../../wu-phase-complete-orbit-20261205/rank-three/all-rank-three.txt), with its [original exact script](../../wu-phase-complete-orbit-20261205/rank-three/rank-three-replay.py), [supplied output](../../wu-phase-complete-orbit-20261205/rank-three/supplied-replay-output.txt), and a [fresh matching replay](../../wu-phase-complete-orbit-20261205/rank-three/rank-three-replay-output.txt). The source proof and its integration amendments retain distinct provenance. The certificate supports the scalar and elementary rational steps; the analytic physical reductions and global quantifiers are proved above using the explicitly inherited results.
+
+The completed [Pro review](../../wu-phase-complete-orbit-20261205/rank-three/oracle-audit.txt), task `b56d3a5f-49b2-4efd-abf4-18496d002941`, reached terminal `stop` and `[DONE]`, observed model `gpt_6_pro`, effort `pro`. It validates the analytic route conditional on the inherited results and actual replay, and expressly does not claim to have executed the certificate. The [audit receipt](../../wu-phase-complete-orbit-20261205/rank-three/audit-receipt.json) pins the complete local stream and request hashes, input hashes, terminal metadata and evidence bytes. The actual replay closes that computational qualification. The [integration expansions](../../wu-phase-complete-orbit-20261205/rank-three/amendments.txt) spell out the physical wedge restriction, B-pairing coercivity, the nonnegative second A-pair term and the exact entropy field.
+
+The separate [independent Codex review](../../wu-phase-complete-orbit-20261205/rank-three/independent-audit.txt) completed with exit $0$, verdict `approve`, no findings and no required repairs. Its terminal result and all recorded replay hashes were verified after exit. Its [independent implementation](../../wu-phase-complete-orbit-20261205/rank-three/independent-replay.py) imports no author checker; it expands the literal signed CAR identity in sixteen real variables, checks both raw warm duals and every slack family, and derives the cold exponents, Jensen credit, Gibbs field and exhaustion constants. Its different logarithm implementation, decimal rounding and ternary partition give 1075 and 1483 closed cells, at depths 10 and 9. The exact minimum accepted lower bounds are $1002396293803922099/10^{23}$ and $10231275718197170559/10^{24}$, each greater than $1/100000$. The [cells](../../wu-phase-complete-orbit-20261205/rank-three/independent-cells.json), [statistics](../../wu-phase-complete-orbit-20261205/rank-three/independent-statistics.json) and [output](../../wu-phase-complete-orbit-20261205/rank-three/independent-replay-output.txt) retain that independent certificate. A fresh publication replay reproduces these bytes. The [verification manifest](../../wu-phase-complete-orbit-20261205/rank-three/independent-verification.json) records the author's 723/1036 boxes and the inherited native replays: both occupation ranges, 198 bulk cells and 4071 marginal cells all pass. These exact scripts and outputs are retained alongside it; green replay output supports, rather than replaces, the inherited analytic proofs reread by the auditor.
+
+The physical normalization, exact coefficient and one-mode inequality are from [Wu v1 (3.54)–(3.55), Theorem 3.1 and Remark 3.15](https://arxiv.org/html/2610.33686v1#S3.E54). The printed universal problem quantifies over positive invertible observables; the present theorem addresses its continuous rank-three PSD boundary. The common cold row budget, warm degree-price construction, scalar rectangle certificate and all-rank-three exclusion are repository-derived deductions. No exhaustive literature-priority claim is made. These are outstanding formalization candidates for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256); native intake does not constitute Lean or kernel acceptance.
+
+The sign for unrestricted full-rank two-mode densities remains open. General higher-rank, other odds, regrouped multimode and filter results are outside this append. No main trureturing mutation, Lean job, frozen membership or official all-density Wu acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

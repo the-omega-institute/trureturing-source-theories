@@ -1,0 +1,85 @@
+**Theorem 133.1 (localized original rank-three floor).** Every physical complex density with spectrum $(r^3,1,c^3,0)/T$ in (131.1), including $c=0$, satisfies $\Delta>1/100000$ at every actual cold occupation.
+
+Proof. The exact relative entropy in (130.1) is
+
+$$
+D_{\rm rel}(\rho\Vert D)=\log(9/8)+w\log8+\log(4097/4096)+q\log4096-S_{\rm vN}(\rho).
+\tag{133.1}
+$$
+
+The cold linear term is $\gamma(1+4095q)$. Insert (132.2); its high-high loss is exactly paid by (131.3). In the small branch the row-$3$ field is charged through $w_{\rm use}=w$ and $\mu_3/(4T)=\beta L/4$; in the large branch, replacing $w$ by $w_h$ costs at most $fL$. Using (130.3) and $m_{\rm hi}=(1-L)m_r$ therefore gives
+
+$$
+\begin{aligned}
+\Delta\ge{}&\gamma-\alpha\log(4097/4096)+(1-L)G_w(r)+\alpha h(L)+M(L)\\
+&-\gamma A+\gamma[(272-b)q^2-\lambda_{\rm field}q],\\
+M(L)={}&
+\begin{cases}
+[(3-a_f)/8-\alpha\log(9/8)]L,&0\le c\le7/20,\\
+-\alpha L\log9,&7/20\le c.
+\end{cases}
+\end{aligned}\tag{133.2}
+$$
+
+For clarity, the constant warm field splits as
+$\log(9/8)=(1-L)\log(9/8)+L\log(9/8)$; in the small branch the additional $L$ charge is $\beta L/4-\alpha L\log(9/8)$. In the large branch it is $-fL-\alpha L\log(9/8)=-\alpha L\log9$. This derives (133.2) from the true joint entropy rather than a comparison entropy.
+
+Use $(1-L)G_w(r)\ge\theta k(1,r)/(4T)$, complete the $q$ square over all real numbers, and use
+
+$$
+h(L)\ge g(L):=L(1-L+\log(1/L)),\quad g(0)=0,
+\qquad g'(L)=\log(1/L)-2L>0\quad(0<L\le1/10).
+\tag{133.3}
+$$
+
+The entropy inequality follows from $-\log(1-L)\ge L$. It is enough to certify
+
+$$
+\gamma-\alpha\log(4097/4096)+\frac{\theta k(1,r)}{4T}
++\alpha g(L)+M(L)-\gamma A
+-\frac{\gamma\lambda_{\rm field}^2}{4(272-b)}
+>\frac1{100000}.
+\tag{133.4}
+$$
+
+The byte-preserved [exact replay](../../wu-phase-complete-orbit-20261205/rank-three/rank-three-replay.py) proves this inequality on the two closed rectangles $[7/4,7/3]\times[0,7/20]$ and $[7/4,7/3]\times[7/20,217/300]$, using their respective expressions for $M$. These rectangles contain (131.1), since $31(7/3)/100=217/300$. Certifying the scalar expression on those rectangles does not extend the warm lemma beyond its physical ratio hypothesis.
+
+Here is the exact arithmetic certificate underlying that replay. For each box $[r_-,r_+]\times[c_-,c_+]$, use
+
+$$
+\begin{gathered}
+T_-=1+r_-^3+c_-^3,\quad T_+=1+r_+^3+c_+^3,\\
+L_- =\frac{c_-^3}{1+r_+^3+c_-^3},\quad
+L_+ =\frac{c_+^3}{1+r_-^3+c_+^3},\quad
+A_+=\frac{256c_+^2r_++16c_+r_+^2}{T_-},\\
+d_-=272-256c_+-16c_+^2>0,\quad
+\delta=\max(0,r_--2,2-r_+),\quad k(1,r)\ge\delta^2(2+r_-).
+\end{gathered}\tag{133.5}
+$$
+
+All boxes have $L_+<1/10$. Enclose $\log2$ outwards by a rational grid of denominator $10^{16}$, using 24 terms of the positive atanh series. Enclose $\log(9/8)$ and $\log(4097/4096)$ from above by 10 and 5 terms respectively, with the exact geometric tail
+
+$$
+\log x=2\sum_{j=0}^{n-1}\frac{z^{2j+1}}{2j+1}+R_n,\quad
+z=\frac{x-1}{x+1},\quad
+0\le R_n\le\frac{2z^{2n+1}}{(2n+1)(1-z^2)}.
+\tag{133.6}
+$$
+
+This gives rational $\alpha_-\le\alpha\le\alpha_+$. For the variable logarithm $x=1/L_->10$, reduce exactly by $2^e$ to $[1,2)$ and use 18 positive atanh terms on the integer grid $2^{52}$, rounding each multiplication and division down. The exponent $e$ is nonnegative, so $e(\log2)_-$ remains a lower bound. Denote the resulting lower bound for $g(L_-)$ by $g_-$. When $L_-=0$, take $g_-=0$ without evaluating a logarithm. A box is accepted only if the following rational quantity is strictly greater than $1/100000$:
+
+$$
+\begin{gathered}
+\gamma-\alpha_+\log(4097/4096)_+
++\frac{\theta\delta^2(2+r_-)}{4T_+}
++\alpha_-g_-+M_- -\gamma\left(A_++\frac{\lambda_{\rm field}^2}{4d_-}\right),\\
+M_-=
+\begin{cases}
+[(3-a_f)/8-\alpha_+\log(9/8)_+]L_-,&\text{small branch},\\
+-[f+\alpha_+\log(9/8)_+]L_+,&\text{large branch}.
+\end{cases}
+\end{gathered}\tag{133.7}
+$$
+
+The small-branch coefficient is positive, checked rationally. The endpoint choices in (133.5) and monotonicity in (133.3) make (133.7) a lower bound on (133.4). If a box is not accepted, the algorithm bisects its longer side at its rational midpoint and checks both closed children; their union is the parent, including the common edge. Starting from each full rectangle therefore proves coverage once all leaves pass. The [fresh output](../../wu-phase-complete-orbit-20261205/rank-three/rank-three-replay-output.txt) accepts exactly 723 closed boxes at maximum depth 16 in the small branch, and 1036 at depth 14 in the large branch. It also checks the rational warm slack and localization constants in §§131 and 134. Every decision uses integers and rational arithmetic, with no floating-point acceptance criterion. Both formulas apply at $c=7/20$, and the $c=0$ edge is directly included. This proves the theorem. $\square$
+

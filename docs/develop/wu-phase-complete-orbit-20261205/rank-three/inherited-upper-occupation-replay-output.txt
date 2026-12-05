@@ -1,0 +1,1 @@
+All rational occupation, faithful example and likelihood checks passed.

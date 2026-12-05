@@ -1,0 +1,1 @@
+PASS: both uniform cold cuts, 198 bulk cells, warm cuts, and Gibbs-pinch obstruction
