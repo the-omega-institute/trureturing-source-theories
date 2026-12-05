@@ -1,0 +1,63 @@
+**Theorem 120.1 (exact fixed cold marginal and quantitative uniqueness).** For every qubit density $\sigma$ with $\|\sigma-d_{16}\|_{\rm op}\le2^{-720}$ and every two-mode density $\rho$ with $\operatorname{Tr}_w\rho=\sigma$,
+
+$$
+\Delta(\rho)\ge\delta_{16}(\sigma)+2^{-38}\|\rho-d_2\otimes\sigma\|_{\rm HS}^2.
+\tag{120.3}
+$$
+
+Consequently the minimum on this entire physical marginal fiber is exactly $\delta_{16}(\sigma)$, attained uniquely by $\rho=d_2\otimes\sigma$.
+
+Proof. Write $K=\rho-d_2\otimes\sigma$, and let $w_i$ and $\tau_i$ be the masses and normalized conditional cold densities of the positive-mass diagonal warm blocks. Theorem 38.1, (38.4), and the exact pinching identity (38.18) in [the source volume, §38](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#38-uniform-cold-marginal-neighborhood-for-wus-cubic-car-inequality) give
+
+$$
+\Delta(\rho)=F_{2,16}(\rho)+\sum_{i:w_i>0}w_i\delta_{16}(\tau_i),\qquad
+F_{2,16}(\rho)\ge2^{-37}\|K\|_{\rm HS}^2,\qquad
+\sum_iw_i\tau_i=\sigma.
+\tag{120.4}
+$$
+
+These are inherited statements for all positivity-allowed coherences and ranks; the support convention and passage through singular states are included there. Lemma 35.3 of that volume gives $\delta_{16}(\tau_i)\ge0$.
+
+Here are explicit local derivative estimates for the scalar qubit deficit. Complexify the trace-one affine qubit space in the closed operator-norm ball $\|S-d_{16}\|_{\rm op}\le2^{-16}$. Since $1/4097>2^{-13}$, its Hermitian real parts exceed $2^{-14}I$, and $\|S\|<2$. The accretive resolvent formulas in source §38.3 give holomorphic principal powers and logarithm, with $\|S^p\|<3$ for $p=1/3,2/3$ and $\|\log S\|<32$. For completeness, bound $\|S(S+uI)^{-1}\|$ by $2$ on $(0,1)$ and $2/u$ on $(1,\infty)$ in the power integral. For the logarithm integrate $1/(1+u)+1/(2^{-14}+u)$ below $1$, and bound $(S-I)(S+uI)^{-1}/(1+u)$ by $3/u^2$ above $1$.
+
+Each coefficient $\gamma_{16}16^j$, $0\le j\le3$, is at most $9/4$. The two pure occupation traces in (120.1) have modulus at most $4$ each and the two mixed traces at most $18$ each. Also $\alpha(16)<1$, $\|\log d_{16}\|<32$, and the two entropy traces have total modulus at most $256$. Thus $|\delta_{16}(S)|<2^{12}$. This holomorphic extension uses the literal fixed $e,e^\ast$ in (120.1) and $\operatorname{Tr}S(\log S-\log d_{16})$; it takes no adjoint of the variable $S$.
+
+At bases within $2^{-18}$ of $d_{16}$ use three complex directional variables of radius $2^{-18}$ and directions of operator norm at most one. Their polydisc fits in the preceding ball. Cauchy's formula, first in three variables and then in one, yields
+
+$$
+\begin{aligned}
+|D^3\delta_{16}(S)[H_1,H_2,H_3]|&\le2^{66}\prod_j\|H_j\|_{\rm op},\\
+|D\delta_{16}(S)[H]|&\le2^{30}\|H\|_{\rm op}.
+\end{aligned}\tag{120.5}
+$$
+
+The faithful $d_{16}$ is a nonnegative minimum, so its real Hessian on trace-zero Hermitian directions is positive semidefinite. Integrating the third derivative along a real line from $d_{16}$ gives
+
+$$
+D^2\delta_{16}(S)[H,H]\ge-2^{-48}\|H\|_{\rm HS}^2
+\quad\text{if }\|S-d_{16}\|_{\rm op}\le2^{-114},\qquad
+0\le\delta_{16}(\sigma)\le2^{-690}.
+\tag{120.6}
+$$
+
+If $\|K\|_{\rm HS}\ge2^{-121}$, the surplus between the coefficient $2^{-37}$ in (120.4) and $2^{-38}$ in (120.3) is at least $2^{-280}>2^{-690}$. Nonnegativity of the conditional deficits proves (120.3) in this case.
+
+If $\|K\|_{\rm HS}<2^{-121}$, let $K_i$ be its diagonal warm blocks. Since $\min_i(d_2)_{ii}=1/9$ and $|\operatorname{Tr}K_i|\le\sqrt2\|K_i\|_{\rm HS}$, both $w_i\ge1/18$. Moreover
+
+$$
+\tau_i-\sigma=\frac{K_i-(\operatorname{Tr}K_i)\sigma}{w_i},\qquad
+\|\tau_i-\sigma\|_{\rm HS}\le18(1+\sqrt2)\|K_i\|_{\rm HS}<2^{-115},
+\qquad
+\sum_iw_i\|\tau_i-\sigma\|_{\rm HS}^2\le108\|K\|_{\rm HS}^2.
+\tag{120.7}
+$$
+
+The last inequality uses $w_i^{-1}\le18$, $\|\sigma\|_{\rm HS}\le1$, $(1+\sqrt2)^2<6$, and $\sum_i\|K_i\|_{\rm HS}^2\le\|K\|_{\rm HS}^2$. All segments from $\sigma$ to $\tau_i$ lie in the ball of (120.6). Taylor's formula and $\sum_iw_i(\tau_i-\sigma)=0$ therefore give
+
+$$
+\sum_iw_i\delta_{16}(\tau_i)\ge\delta_{16}(\sigma)-54\cdot2^{-48}\|K\|_{\rm HS}^2.
+\tag{120.8}
+$$
+
+Since $54\cdot2^{-48}<2^{-38}$, (120.4) proves (120.3). At $d_2\otimes\sigma$ the warm energy vanishes. In the cold mixed traces $Z$ commutes with $d_2$, so the warm factors trace to one and the cold energy is exactly $E_{16}(\sigma;e)$. Entropy is additive, giving $\Delta(d_2\otimes\sigma)=\delta_{16}(\sigma)$. The strictly positive quadratic term proves uniqueness. $\square$
+

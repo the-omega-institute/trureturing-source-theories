@@ -1,0 +1,23 @@
+## 120. Exact minimum on a fixed physical cold-marginal fiber
+
+This append follows [Theory #447](https://github.com/the-omega-institute/trureturing-source-theories/pull/447). It uses the actual cube-root odds $(r,R)=(2,16)$, ordinary trace, natural logarithms and the warm-first signed jumps $J_w=e\otimes I$, $J_c=Z\otimes e$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. Put $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$, $D=d_2\otimes d_{16}$ and $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. The density-normalized energies are (38.2), (38.5) of [the rank-two and unequal-temperatures volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#381-physical-normalization):
+
+$$
+E_t(S;J)=\gamma_t\left\{\operatorname{Tr}S[t^3JJ^\ast+J^\ast J]
+-t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^\ast)
+-t\operatorname{Tr}(S^{1/3}JS^{2/3}J^\ast)\right\},\qquad
+\gamma_t=\frac9{4(1+t^3)}.
+\tag{120.1}
+$$
+
+For a complex two-mode density $\rho$ and a qubit density $\sigma$, define
+
+$$
+\begin{aligned}
+\Delta(\rho)&=E_2(\rho;J_w)+E_{16}(\rho;J_c)-\alpha(16)D_{\rm rel}(\rho\Vert D),\\
+\delta_{16}(\sigma)&=E_{16}(\sigma;e)-\alpha(16)D_{\rm rel}(\sigma\Vert d_{16}).
+\end{aligned}\tag{120.2}
+$$
+
+Powers and entropy at zero eigenvalues use their continuous values. All Hilbert–Schmidt norms below are unnormalized. This is the original signed physical model, with every complex frame and every admissible rank retained.
+

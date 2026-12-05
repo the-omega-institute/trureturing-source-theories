@@ -2469,3 +2469,217 @@ Wu [arXiv:2610.33686v1, (3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) supp
 The precise next formalization candidate for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) is Theorem 115.1 for $K=U^\ast(e\otimes I)U$, including its literal $(K^2)_{43}$ identity and complex square, then the exact rational matrices (116.3), (117.4), inherited Lemma 117.1, same-state (117.5), and the three-case polynomial bound (118.2) with signed transfer (118.3). Existing atoms and statuses are preserved; newly ingested claims remain outstanding. No main trureturing write, Lean proof, frozen membership or official conjecture acceptance is claimed. The exact physical minimum on most triangular spectra remains a separate orbit question, and the unrestricted Wu (3.54)/Conjecture 3.14 remains open.
 
 ## 追加锚（本行以下为增补区）
+
+## 120. Exact minimum on a fixed physical cold-marginal fiber
+
+This append follows [Theory #447](https://github.com/the-omega-institute/trureturing-source-theories/pull/447). It uses the actual cube-root odds $(r,R)=(2,16)$, ordinary trace, natural logarithms and the warm-first signed jumps $J_w=e\otimes I$, $J_c=Z\otimes e$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. Put $d_t=\operatorname{diag}(1,t^3)/(1+t^3)$, $D=d_2\otimes d_{16}$ and $\alpha(t)=3(t^2-1)/[4(t^2+t+1)\log t]$. The density-normalized energies are (38.2), (38.5) of [the rank-two and unequal-temperatures volume](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#381-physical-normalization):
+
+$$
+E_t(S;J)=\gamma_t\left\{\operatorname{Tr}S[t^3JJ^\ast+J^\ast J]
+-t^2\operatorname{Tr}(S^{2/3}JS^{1/3}J^\ast)
+-t\operatorname{Tr}(S^{1/3}JS^{2/3}J^\ast)\right\},\qquad
+\gamma_t=\frac9{4(1+t^3)}.
+\tag{120.1}
+$$
+
+For a complex two-mode density $\rho$ and a qubit density $\sigma$, define
+
+$$
+\begin{aligned}
+\Delta(\rho)&=E_2(\rho;J_w)+E_{16}(\rho;J_c)-\alpha(16)D_{\rm rel}(\rho\Vert D),\\
+\delta_{16}(\sigma)&=E_{16}(\sigma;e)-\alpha(16)D_{\rm rel}(\sigma\Vert d_{16}).
+\end{aligned}\tag{120.2}
+$$
+
+Powers and entropy at zero eigenvalues use their continuous values. All Hilbert–Schmidt norms below are unnormalized. This is the original signed physical model, with every complex frame and every admissible rank retained.
+
+**Theorem 120.1 (exact fixed cold marginal and quantitative uniqueness).** For every qubit density $\sigma$ with $\|\sigma-d_{16}\|_{\rm op}\le2^{-720}$ and every two-mode density $\rho$ with $\operatorname{Tr}_w\rho=\sigma$,
+
+$$
+\Delta(\rho)\ge\delta_{16}(\sigma)+2^{-38}\|\rho-d_2\otimes\sigma\|_{\rm HS}^2.
+\tag{120.3}
+$$
+
+Consequently the minimum on this entire physical marginal fiber is exactly $\delta_{16}(\sigma)$, attained uniquely by $\rho=d_2\otimes\sigma$.
+
+Proof. Write $K=\rho-d_2\otimes\sigma$, and let $w_i$ and $\tau_i$ be the masses and normalized conditional cold densities of the positive-mass diagonal warm blocks. Theorem 38.1, (38.4), and the exact pinching identity (38.18) in [the source volume, §38](WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md#38-uniform-cold-marginal-neighborhood-for-wus-cubic-car-inequality) give
+
+$$
+\Delta(\rho)=F_{2,16}(\rho)+\sum_{i:w_i>0}w_i\delta_{16}(\tau_i),\qquad
+F_{2,16}(\rho)\ge2^{-37}\|K\|_{\rm HS}^2,\qquad
+\sum_iw_i\tau_i=\sigma.
+\tag{120.4}
+$$
+
+These are inherited statements for all positivity-allowed coherences and ranks; the support convention and passage through singular states are included there. Lemma 35.3 of that volume gives $\delta_{16}(\tau_i)\ge0$.
+
+Here are explicit local derivative estimates for the scalar qubit deficit. Complexify the trace-one affine qubit space in the closed operator-norm ball $\|S-d_{16}\|_{\rm op}\le2^{-16}$. Since $1/4097>2^{-13}$, its Hermitian real parts exceed $2^{-14}I$, and $\|S\|<2$. The accretive resolvent formulas in source §38.3 give holomorphic principal powers and logarithm, with $\|S^p\|<3$ for $p=1/3,2/3$ and $\|\log S\|<32$. For completeness, bound $\|S(S+uI)^{-1}\|$ by $2$ on $(0,1)$ and $2/u$ on $(1,\infty)$ in the power integral. For the logarithm integrate $1/(1+u)+1/(2^{-14}+u)$ below $1$, and bound $(S-I)(S+uI)^{-1}/(1+u)$ by $3/u^2$ above $1$.
+
+Each coefficient $\gamma_{16}16^j$, $0\le j\le3$, is at most $9/4$. The two pure occupation traces in (120.1) have modulus at most $4$ each and the two mixed traces at most $18$ each. Also $\alpha(16)<1$, $\|\log d_{16}\|<32$, and the two entropy traces have total modulus at most $256$. Thus $|\delta_{16}(S)|<2^{12}$. This holomorphic extension uses the literal fixed $e,e^\ast$ in (120.1) and $\operatorname{Tr}S(\log S-\log d_{16})$; it takes no adjoint of the variable $S$.
+
+At bases within $2^{-18}$ of $d_{16}$ use three complex directional variables of radius $2^{-18}$ and directions of operator norm at most one. Their polydisc fits in the preceding ball. Cauchy's formula, first in three variables and then in one, yields
+
+$$
+\begin{aligned}
+|D^3\delta_{16}(S)[H_1,H_2,H_3]|&\le2^{66}\prod_j\|H_j\|_{\rm op},\\
+|D\delta_{16}(S)[H]|&\le2^{30}\|H\|_{\rm op}.
+\end{aligned}\tag{120.5}
+$$
+
+The faithful $d_{16}$ is a nonnegative minimum, so its real Hessian on trace-zero Hermitian directions is positive semidefinite. Integrating the third derivative along a real line from $d_{16}$ gives
+
+$$
+D^2\delta_{16}(S)[H,H]\ge-2^{-48}\|H\|_{\rm HS}^2
+\quad\text{if }\|S-d_{16}\|_{\rm op}\le2^{-114},\qquad
+0\le\delta_{16}(\sigma)\le2^{-690}.
+\tag{120.6}
+$$
+
+If $\|K\|_{\rm HS}\ge2^{-121}$, the surplus between the coefficient $2^{-37}$ in (120.4) and $2^{-38}$ in (120.3) is at least $2^{-280}>2^{-690}$. Nonnegativity of the conditional deficits proves (120.3) in this case.
+
+If $\|K\|_{\rm HS}<2^{-121}$, let $K_i$ be its diagonal warm blocks. Since $\min_i(d_2)_{ii}=1/9$ and $|\operatorname{Tr}K_i|\le\sqrt2\|K_i\|_{\rm HS}$, both $w_i\ge1/18$. Moreover
+
+$$
+\tau_i-\sigma=\frac{K_i-(\operatorname{Tr}K_i)\sigma}{w_i},\qquad
+\|\tau_i-\sigma\|_{\rm HS}\le18(1+\sqrt2)\|K_i\|_{\rm HS}<2^{-115},
+\qquad
+\sum_iw_i\|\tau_i-\sigma\|_{\rm HS}^2\le108\|K\|_{\rm HS}^2.
+\tag{120.7}
+$$
+
+The last inequality uses $w_i^{-1}\le18$, $\|\sigma\|_{\rm HS}\le1$, $(1+\sqrt2)^2<6$, and $\sum_i\|K_i\|_{\rm HS}^2\le\|K\|_{\rm HS}^2$. All segments from $\sigma$ to $\tau_i$ lie in the ball of (120.6). Taylor's formula and $\sum_iw_i(\tau_i-\sigma)=0$ therefore give
+
+$$
+\sum_iw_i\delta_{16}(\tau_i)\ge\delta_{16}(\sigma)-54\cdot2^{-48}\|K\|_{\rm HS}^2.
+\tag{120.8}
+$$
+
+Since $54\cdot2^{-48}<2^{-38}$, (120.4) proves (120.3). At $d_2\otimes\sigma$ the warm energy vanishes. In the cold mixed traces $Z$ commutes with $d_2$, so the warm factors trace to one and the cold energy is exactly $E_{16}(\sigma;e)$. Entropy is additive, giving $\Delta(d_2\otimes\sigma)=\delta_{16}(\sigma)$. The strictly positive quadratic term proves uniqueness. $\square$
+
+## 121. The physical cube-root normalization
+
+**Lemma 121.1 (normalized physical scalar identity).** Use $c,e_0,d,A,N,Q,g_{16}$ from source Lemma 35.3, (35.7)–(35.9), at $t=16$. To distinguish the scalar square center from the matrix root, write
+
+$$
+\mathcal B(x)=\frac{N(x)}{2c(x^2-1)},\qquad
+b(x)=\frac{A(x)}{2(1+x^3)},\qquad s(x)=\frac1{1+x^3},\qquad g(x)=1-2s(x).
+\tag{121.1}
+$$
+
+For a nearby physical qubit $\sigma$, let $B=\sigma^{1/3}$ have roots $0<v<w$ and ratio $x=w/v$. Let $P$ be the upper eigenprojection, $P_0=|1\rangle\langle1|$, and $\nu=1-\operatorname{Tr}(PP_0)$ its empty occupation. Then
+
+$$
+\begin{gathered}
+v^3+w^3=1,\qquad v=(1+x^3)^{-1/3},\qquad w=x(1+x^3)^{-1/3},\\
+\sigma=s(x)I+g(x)P,\qquad z=2\nu-1,\\
+\delta_{16}(\sigma)=g_{16}(x)+b(x)[z+\mathcal B(x)]^2,
+\qquad \mathcal B(16)=1,\quad g_{16}(16)=0.
+\end{gathered}\tag{121.2}
+$$
+
+In particular there is no additional $4097/4913$ multiplier in this physical identity.
+
+Proof. The matrix $B$ in Lemma 35.3 is the weighted root matrix. Its entropy is defined on $B^3$. Substitution of $B=\sigma^{1/3}$ gives $\operatorname{Tr}B^3=\operatorname{Tr}\sigma=1$, and hence the first line of (121.2) directly by the spectral theorem. Formula (35.3) evaluated at $B$ is exactly (120.1) evaluated at $\sigma$, and $H_{16}(B)=D_{\rm rel}(\sigma\Vert d_{16})$, so $F_{16}(B)=\delta_{16}(\sigma)$. The denominator $v^3+w^3$ on the left of (35.8) is therefore exactly one. The source occupation is the occupied probability of the upper line, $1-\nu$, giving $z=1-2(1-\nu)$. The last two source identities are explicitly proved after (35.9).
+
+If one instead imposed $\operatorname{Tr}B=v+w=1$, then $v^3+w^3=(1+x^3)/(1+x)^3$, which equals $4097/4913$ at $x=16$. That is a different normalization of the root matrix. It does not apply to the physical density normalization $\operatorname{Tr}B^3=1$ used here. $\square$
+
+## 122. Sharp quartic minimum at a fixed physical cold radius
+
+**Theorem 122.1 (optimized physical coefficient and realizing spectrum).** Define
+
+$$
+\begin{aligned}
+a_\ast&=\tfrac12 g_{16}''(16)>0,& b_\ast&=b(16)>0,& L_\ast&=\mathcal B'(16),&g_\ast&=g(16)=\frac{4095}{4097},\\
+y_\ast&=-\frac{2b_\ast L_\ast}{g_\ast^2(a_\ast+b_\ast L_\ast^2)},&&
+\kappa_\ast&=\frac4{g_\ast^4}\frac{a_\ast b_\ast}{a_\ast+b_\ast L_\ast^2}.
+\end{aligned}\tag{122.1}
+$$
+
+For sufficiently small $h>0$, within $h\le2^{-720}$, the full physical two-mode minimum obeys
+
+$$
+\begin{aligned}
+\min_{\rho\ge0,\ \operatorname{Tr}\rho=1,\ \|\operatorname{Tr}_w\rho-d_{16}\|_{\rm op}=h}\Delta(\rho)
+&=\min_{\sigma\ge0,\ \operatorname{Tr}\sigma=1,\ \|\sigma-d_{16}\|_{\rm op}=h}\delta_{16}(\sigma)\\
+&=\kappa_\ast h^4+O(h^6),\\
+\kappa_\ast&\approx0.136842952206,
+\qquad \frac{4b_\ast}{g_\ast^4}\approx0.139733058529,\\
+x(h)&=16+y_\ast h^2,\qquad y_\ast\approx30.026199152694.
+\end{aligned}\tag{122.2}
+$$
+
+The last line gives an asymptotically optimal upper-to-lower cube-root spectral ratio, and the middle comparison is the larger unadjusted coefficient obtained by keeping $x=16$. Actual qubits with ratio $x(h)$ and arbitrary off-diagonal phase realize $\kappa_\ast h^4+O(h^6)$; their products with $d_2$ realize the same expansion in the original signed two-mode model. Every exact minimizer at radius $h$ is such a same-marginal product, with its cold qubit minimizing the qubit problem.
+
+Proof. All scalar functions are smooth near $16$. By (35.9), $D_0(\log16)=9\alpha(16)\log16$, and
+
+$$
+\frac{d}{du}\frac{D_0(u)}u=\frac1{u^2}\int_0^u vD_0''(v)\,dv>0\quad(u>0).
+\tag{122.3}
+$$
+
+Thus $D_0'(\log16)>9\alpha(16)$, and differentiating $g_{16}'$ at $16$ gives
+
+$$
+a_\ast=\frac{16}{2(1+16^3)^2}[D_0'(\log16)-9\alpha(16)]>0.
+\tag{122.4}
+$$
+
+In particular $g_{16}(x)\ge(a_\ast/2)(x-16)^2$ locally. For the qubit of Lemma 121.1, the exact physical norm-sphere constraint is
+
+$$
+h^2=(s(x)-s(16))^2+g(x)g_\ast\nu.
+\tag{122.5}
+$$
+
+Indeed, $\sigma-d_{16}$ is traceless Hermitian, so its operator-norm square is half its Hilbert–Schmidt square; use $\|P-P_0\|_{\rm HS}^2=2\nu$ and $g(x)-g_\ast=-2(s(x)-s(16))$. The cancellation gives exactly (122.5). Every feasible $0\le\nu\le1$ is realized by
+
+$$
+P=|\psi_\theta\rangle\langle\psi_\theta|,\qquad
+|\psi_\theta\rangle=\sqrt{1-\nu}|1\rangle+e^{i\theta}\sqrt\nu|0\rangle,
+\quad\theta\in\mathbb R.
+\tag{122.6}
+$$
+
+This proves physical feasibility, including every phase, without relaxing to an independent occupation variable.
+
+The compact qubit norm sphere has a minimizer. The comparison family $x=16$, $\nu=h^2/g_\ast^2$ has deficit $4b_\ast h^4/g_\ast^4$. Weyl's inequality forces spectra on the sphere toward the distinct spectrum of $d_{16}$. The nonnegative completed square and the local lower bound for $g_{16}$ therefore force $x-16=O(h^2)$ uniformly over minimizers. Equation (122.5) then gives $\nu=h^2/g_\ast^2+O(h^4)$. Set $y=(x-16)/h^2$; it stays bounded. Lemma 121.1 now gives uniformly
+
+$$
+\frac{\delta_{16}(\sigma)}{h^4}
+=a_\ast y^2+b_\ast\left(\frac2{g_\ast^2}+L_\ast y\right)^2+O(h^2).
+\tag{122.7}
+$$
+
+Minimizing this strictly convex quadratic gives exactly $y_\ast$ and $\kappa_\ast$ in (122.1). For the matching family take $x=16+y_\ast h^2$ and solve
+
+$$
+\nu=\frac{h^2-(s(x)-s(16))^2}{g(x)g_\ast}.
+\tag{122.8}
+$$
+
+Its numerator is $h^2+O(h^4)>0$ and its denominator tends to $g_\ast^2>0$, so $0<\nu<1$ for small $h$. Equations (122.6)–(122.8) give actual PSD trace-one qubits attaining the leading coefficient with an $O(h^6)$ remainder. The bounded-$y$ expansion supplies the matching lower bound for all minimizers. Theorem 120.1 proves the exact reduction from all two-mode states at the given cold radius to this qubit minimum, as well as the product characterization. Since $b_\ast>0$, $a_\ast>0$, and the exact derivative in §123 has $L_\ast<0$, the adjustment is nonzero and $\kappa_\ast<4b_\ast/g_\ast^4$. $\square$
+
+## 123. Fixed-cold sources, certified replay and the two audit verdicts
+
+The byte-preserved author inputs are the [fixed-marginal proof](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/proof.txt), [rational replay and physical-cell diagnostic](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/replay.py), and [exact replay output](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/replay-output.txt). For an explicit reproducible coefficient, the source constants at $t=16$ give
+
+$$
+\begin{aligned}
+D_0'(\log16)&=2p_0(16^2+16^{-2})+q_0(16+16^{-1})-\frac{32k_0}{17^2},\\
+L_\ast&=-\frac{4(d+2e_0)16+(d-4e_0)(16^2+1)}{2c(16^2-1)^2}<0,\\
+b_\ast&=\frac{c(16-1)^2(16+1)}{2(1+16^3)},\qquad
+\alpha(16)\log2=\frac{255}{1456}.
+\end{aligned}\tag{123.1}
+$$
+
+Here $p_0,q_0,k_0,c,d,e_0$ are exactly (35.7)–(35.9). The replay bounds $\log2=2\operatorname{atanh}(1/3)$ with 24 rational terms and a geometric tail, then propagates rational intervals monotonically through (122.1), (122.4). It proves positive $a_\ast,b_\ast$, negative $L_\ast$, strict improvement over the unadjusted coefficient, interval width less than $10^{-20}$ for $\kappa_\ast$, and less than $10^{-19}$ for $y_\ast$. It also checks the strict Taylor and large-$K$ slack inequalities used in Theorem 120.1. Its separate 75-digit decimal diagnostic evaluates the original directed physical cells at $h=10^{-5}$ with $v^3+w^3=1$, obtaining $\Delta/h^4\approx0.136842952208$ and excluding the extra $4097/4913$ multiplier. This finite-radius diagnostic corroborates the normalization; the analytic proof supplies the asymptotic and the all-state assertions.
+
+The first [independent Pro audit](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/oracle-audit.txt), its [raw terminal stream](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/oracle.sse), and [supplied request](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/oracle.request.json) preserve task `f5bae7fe-60ee-4d00-8994-63102990d12f`. It approves the fiber proof, its constants, complex and rank treatment, physical norm-sphere geometry, uniform remainder and quadratic optimization, conditional on the cited upstream statements. It raises a normalization objection by imposing $v+w=1$, and under that alternative obtains the extra $4097/4913$ factor. That objection and its proposed alternative coefficient are retained accurately; this is not represented as an unqualified approval of the supplied physical coefficient. The extracted first audit ends in an incomplete displayed formula; the raw stream records terminal `stop` and `[DONE]`.
+
+The separate [normalization follow-up verdict](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/oracle-normalization-audit.txt), [raw terminal stream](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/oracle-normalization.sse) and [supplied source excerpt](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/oracle-normalization.request.json) preserve task `e2f19aff-5048-4234-953d-43545cf8fdcf`. It explicitly confirms $B=\sigma^{1/3}$, $v^3+w^3=1$, and the correct normalized substitution in (35.7), rejecting $v+w=1$ for this application. It qualifies that this normalization check alone does not re-prove the strict equality and endpoint cases in Lemma 35.3. Both tasks report observed model `gpt_6_pro`, effort `pro`, terminal `stop` and `[DONE]`; their [compact audit receipt](../../wu-phase-complete-orbit-20261205/fixed-cold-marginal/audit-receipt.json) records their separate scopes. Lemma 121.1 resolves the objection directly from the published source definitions, and the physical-cell diagnostic independently corroborates that substitution. Neither verdict is presented as an independent re-proof of all upstream Theory results.
+
+Wu [arXiv:2610.33686v1, (3.54) and Theorem 3.1](https://arxiv.org/html/2610.33686v1#S3.E54) supplies the physical model and basic qubit inequality. The inherited strict scalar calculation is Theory §§35.1–35.2, and the quantified all-rank comparison and pinching identity are Theory §§38.1–38.5. The fixed physical marginal minimum, quantitative uniqueness and optimized physical-radius coefficient here are repository-derived deductions from those inputs. The author proof and audit artifacts retain their original attribution and applicable source licenses; the append and native ledger readbacks preserve previous manuscript bytes, atom identities and statuses. The exact formalization candidate for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) is Theorem 120.1 with the literal signed jumps, followed by Lemma 121.1 and Theorem 122.1 with (122.1), (122.5), and the realizing family (122.6), (122.8).
+
+The scope is fixed odds $(2,16)$ and the stated local cold-marginal domain. New claims remain outstanding in the Theory ledger; no Lean proof, frozen membership, main-repository write or official unrestricted Wu solution is claimed. `decision-transfer.txt` and paired-branch results provide no content or premise to this independent step. The unrestricted Wu (3.54)/Conjecture 3.14 remains open.
+
+## 追加锚（本行以下为增补区）

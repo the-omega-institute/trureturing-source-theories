@@ -1,0 +1,25 @@
+**Lemma 121.1 (normalized physical scalar identity).** Use $c,e_0,d,A,N,Q,g_{16}$ from source Lemma 35.3, (35.7)–(35.9), at $t=16$. To distinguish the scalar square center from the matrix root, write
+
+$$
+\mathcal B(x)=\frac{N(x)}{2c(x^2-1)},\qquad
+b(x)=\frac{A(x)}{2(1+x^3)},\qquad s(x)=\frac1{1+x^3},\qquad g(x)=1-2s(x).
+\tag{121.1}
+$$
+
+For a nearby physical qubit $\sigma$, let $B=\sigma^{1/3}$ have roots $0<v<w$ and ratio $x=w/v$. Let $P$ be the upper eigenprojection, $P_0=|1\rangle\langle1|$, and $\nu=1-\operatorname{Tr}(PP_0)$ its empty occupation. Then
+
+$$
+\begin{gathered}
+v^3+w^3=1,\qquad v=(1+x^3)^{-1/3},\qquad w=x(1+x^3)^{-1/3},\\
+\sigma=s(x)I+g(x)P,\qquad z=2\nu-1,\\
+\delta_{16}(\sigma)=g_{16}(x)+b(x)[z+\mathcal B(x)]^2,
+\qquad \mathcal B(16)=1,\quad g_{16}(16)=0.
+\end{gathered}\tag{121.2}
+$$
+
+In particular there is no additional $4097/4913$ multiplier in this physical identity.
+
+Proof. The matrix $B$ in Lemma 35.3 is the weighted root matrix. Its entropy is defined on $B^3$. Substitution of $B=\sigma^{1/3}$ gives $\operatorname{Tr}B^3=\operatorname{Tr}\sigma=1$, and hence the first line of (121.2) directly by the spectral theorem. Formula (35.3) evaluated at $B$ is exactly (120.1) evaluated at $\sigma$, and $H_{16}(B)=D_{\rm rel}(\sigma\Vert d_{16})$, so $F_{16}(B)=\delta_{16}(\sigma)$. The denominator $v^3+w^3$ on the left of (35.8) is therefore exactly one. The source occupation is the occupied probability of the upper line, $1-\nu$, giving $z=1-2(1-\nu)$. The last two source identities are explicitly proved after (35.9).
+
+If one instead imposed $\operatorname{Tr}B=v+w=1$, then $v^3+w^3=(1+x^3)/(1+x)^3$, which equals $4097/4913$ at $x=16$. That is a different normalization of the root matrix. It does not apply to the physical density normalization $\operatorname{Tr}B^3=1$ used here. $\square$
+
