@@ -1,0 +1,22 @@
+**推论 87.2 (Every fixed critical width has translation-dependent limits).** For every $c>0$, the prediction $c\,g_J(0)$ cannot be the limit of $n\Pr\{W\in[x_n+a/N,x_n+(a+c)/N)\}$ for all generic fixed shifts $a$, already along either fixed parity of $n=q_j^2$. Thus (86.15) has a genuine arithmetic obstruction at widths $c/\sqrt n$, for each $c>0$, in addition to the subcritical atomic obstruction (86.14).
+
+*Proof.* Fix any one limiting lattice $\mathcal L$ in Theorem 87.1, and for generic $a$ put
+
+$$
+F_c(a)=\sum_{\substack{(s,y)\in\mathcal L\\a\le s<a+c}}g_H(-\theta y,y).
+\tag{87.7}
+$$
+
+Its one-sided limits as $a$ approaches zero through generic values exist. To see this despite the dense first projection, first restrict $|y|\le D$. Only finitely many points then lie in a fixed bounded-width horizontal strip, so the one-sided membership limits exist term by term. The Gaussian tail estimate is uniform for $a$ near zero, allowing $D\to\infty$ afterwards. The only points whose membership changes between the two sides are the origin leaving at the left endpoint and, if it exists, the unique point $(c,y_c)$ entering at the right endpoint. Hence
+
+$$
+F_c(0-)-F_c(0+)=
+\begin{cases}
+g_H(0,0)-g_H(-\theta y_c,y_c),&(c,y_c)\in\mathcal L,\\
+g_H(0,0),&c\notin\operatorname{proj}_1\mathcal L.
+\end{cases}
+\tag{87.8}
+$$
+
+If the point at $c$ exists, injectivity of the second projection gives $y_c\ne0$, since $c>0$. Positive definiteness of $H$ then makes its Gaussian weight strictly smaller than $g_H(0,0)$. The jump is therefore strictly positive for every $c>0$. In particular $F_c$ is not constant on generic shifts and cannot equal $c\,g_J(0)$ for all of them. Take $\sigma=1$ and either parity to obtain the stated physical subsequences. Since $(x_n+a/N-nP'(\beta))/N\to0$, the Gaussian window prediction on this normalization is exactly $c\,g_J(0)$. This proves the obstruction on the same ensemble as the mesoscopic theorem. $\square$
+

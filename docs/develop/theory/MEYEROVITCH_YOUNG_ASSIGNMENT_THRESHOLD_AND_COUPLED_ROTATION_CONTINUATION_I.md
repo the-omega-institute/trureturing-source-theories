@@ -2123,3 +2123,452 @@ The supplied `sharp-temperature-testing.txt` (SHA-256 `826e9165792c89385ecd6e1da
 The present author used the Theory writing and intake skills directly, without peers, oracle calls or Lean. Exact finite replay of the three two-letter blocks checks (81.1); the all-length conclusions rest on the arguments above. Earlier authorship, source licenses, atom identities and context versions are retained. The new formalizable claims remain outstanding; parent-owned merge, required checks and acceptance are separate. Universal Q6.1 and universal quadratic-field membership remain open, and no Q6.2 conclusion is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 85. Rare-score conditioning and the literal conditional block law
+
+This append starts at `f36db9a465a15fde09cb128b4fa0431556c711b2`, after §84. It concerns the same eight-letter physical game of Definition 66.1. For every original Alice word $w$, $W(w)$ is the minimum cost of an entire physical Bob walk with both endpoints free, computed from $A(\varepsilon)=(0,0,0)$; each Alice word has weight $e^{\beta W(w)}$ exactly once. Retain the finite law $\pi_{n,\beta}$, pressure $P$, residue $c$, and $J=P''>0$ of §§71–83. All temperatures in §§85–88 are fixed finite real numbers unless a sequence is explicitly specified. The three supplied proof inputs and their exact digests are recorded at the end of §88. No previous source statement is rewritten.
+
+For a literal first-probe block $C=up_i$, with $u\in\mathcal M^*$, write
+
+$$
+L(C)=|u|+1,\qquad U(C)=A_i(u)-32=W(C),\qquad
+q_b(C)=\exp\{bU(C)-P(b)L(C)\}.
+\tag{85.1}
+$$
+
+Thus $U$ is exactly the block score denoted $S$ in §72, and $q_b$ is its normalized reset law. The strict reset identity (71.2) gives $W(Cv)=U(C)+W(v)$ for every suffix $v$, without restricting either Bob endpoint.
+
+**定理 85.1 (Both signed conditional block laws and the independent excess).** Fix $\beta,b\in\mathbb R$ with $b\ne\beta$, put $a=P'(b)$, $u=b-\beta$ and $\epsilon=\operatorname{sgn}(u)$, and let $t_n\to t\in\mathbb R$. Condition $\pi_{n,\beta}$ on
+
+$$
+E_n=\{\epsilon(W-na-t_n)\ge0\}.
+\tag{85.2}
+$$
+
+For every fixed integer $k\ge0$, the first $k$ successive literal first-probe blocks, jointly with $V_n=\epsilon(W-na-t_n)$, converge in law under this conditioning to
+
+$$
+q_b^{\otimes k}\otimes\operatorname{Exp}(|b-\beta|).
+\tag{85.3}
+$$
+
+The conditional probability of having fewer than $k$ probes tends to zero. The conclusion also holds if the conditioning inequality is strict. In particular, $b>\beta$ gives the overshoot $W-na-t_n$ with rate $b-\beta$, whereas $b<\beta$ gives the undershoot $na+t_n-W$ with rate $\beta-b$.
+
+*Proof.* Fix a list $\mathcal C=(C_1,\ldots,C_k)$, and put $L=\sum L(C_i)$, $U=\sum U(C_i)$. For $n\ge L$, the event that these are the first $k$ blocks leaves an arbitrary original suffix of length $n-L$. Its unconditioned prefix factor is exactly
+
+$$
+e^{\beta U}\frac{Z_{n-L}(\beta)}{Z_n(\beta)}.
+\tag{85.4}
+$$
+
+For $x\ge0$, the additional requirement $V_n\ge x$ is equivalent, on that prefix, to
+
+$$
+\epsilon\bigl(W_{\rm suffix}-(n-L)a-[t_n+La-U+\epsilon x]\bigr)\ge0.
+\tag{85.5}
+$$
+
+Apply Theorem 82.1 at length $n-L$ to the shift in brackets, and at length $n$ to $t_n$. Write $I=ua-P(b)+P(\beta)$. The square-root ratio tends to one and all common tail constants cancel. Combining (85.4) with the ratio of these tails gives
+
+$$
+\begin{aligned}
+&\pi_{n,\beta}\{\text{first blocks }\mathcal C,\ V_n\ge x\mid E_n\}\\
+&\quad\longrightarrow
+\exp\{\beta U-LP(\beta)+LI-u(La-U+\epsilon x)\}\\
+&\quad=\exp\{bU-LP(b)\}\,e^{-|u|x}
+=\left(\prod_{i=1}^kq_b(C_i)\right)e^{-|u|x}.
+\end{aligned}
+\tag{85.6}
+$$
+
+This calculation includes $k=0$. For $u<0$, (85.5) is explicitly the suffix upper bound $(n-L)a+t_n+La-U-x$, so the limiting exponential has the positive rate $-u$.
+
+At $x=0$, sum (85.6) over any finite set of lists. Since the probability measure $q_b^{\otimes k}$ has total mass one by §72, finite sets with limiting mass arbitrarily close to one show that neither lists escaping to infinity nor words with fewer than $k$ probes retain conditional mass. The $k=0$ calculation gives $\Pr(V_n\ge x\mid E_n)\to e^{-|u|x}$ and hence tightness of $V_n$. On a finite set of lists, differences of the survival probabilities in (85.6) give convergence for intervals whose endpoints are continuity points of the exponential law. The tightness just proved extends this to the product of the discrete list space and $[0,\infty)$, establishing (85.3) and independence.
+
+The strict and weak tail asymptotics of Theorem 82.1 have ratio tending to one. Consequently their difference, which is the mass of the conditioning tie, is negligible relative to $\pi_{n,\beta}(E_n)$. Conditioning on the strict event changes the joint law by a total variation amount tending to zero. This proves every assertion with either inequality and with both signs. $\square$
+
+## 86. Bivariate lattice resolution and the mesoscopic score scale
+
+Write $\theta=\sqrt2-1$ and $\ell=(1,\theta)$. Every actual physical edge cost has the form $A+\theta B$ with integer $A$ and $B\in\{0,1\}$. A minimizing walk exists among finitely many walks; its total score therefore has unique coefficients
+
+$$
+X(w)=(A(w),B(w))\in\mathbb Z^2,\qquad W(w)=\ell\cdot X(w),\qquad
+|A(w)|\le32|w|,\quad 0\le B(w)\le |w|.
+\tag{86.1}
+$$
+
+Here $A(w)$ inside $X$ is a scalar coefficient, distinct from the three-component endpoint-cost row used in (66.1). The bounds follow from the literal edge integer parts, which lie between $-32$ and $15$, and their $0$ or $1$ coefficients of $\theta$. Irrationality makes the coefficients independent of the choice of a minimizing walk. Applying uniqueness to (71.2) gives the exact vector reset identity $X(Cv)=X(C)+X(v)$.
+
+For a vector parameter $\mathbf b\in\mathbb C^2$, define $Z_n(\mathbf b)$ by weighting each original word with $e^{\mathbf b\cdot X(w)}$. Define $B_{\mathbf b}$ by the move-only terminal words and $R_{\mathbf b}$ by the literal first-probe blocks with the same vector weights. These weights use the already minimized physical score coefficients; they do not redefine the physical minimizing walk. At $\mathbf b=(\beta,\beta\theta)$ they are precisely the original temperature-$\beta$ weights.
+
+**定理 86.1 (Analytic vector pressure, uniform lattice limit and Gaussian point bound).** Fix any real $\beta$ and $\mathbf b=(\beta,\beta\theta)$. In a neighborhood of $\mathbf b$, the renewal root defines an analytic pressure $P(\mathbf b')$ and residue $c(\mathbf b')$, agreeing with $P(\beta),c(\beta)$ on the temperature line, and a uniform complex pole expansion
+
+$$
+Z_n(\mathbf b')=c(\mathbf b')e^{nP(\mathbf b')}+O(s^{-n}),\qquad s>r(\mathbf b).
+\tag{86.2}
+$$
+
+For nearby real $\mathbf b'$ the root and residue are positive. At $\mathbf b$, set $m=\nabla P(\mathbf b)$ and $H=\nabla^2P(\mathbf b)$. With $q(C)=e^{\mathbf b\cdot X(C)-P(\mathbf b)L(C)}$, one has
+
+$$
+m=\frac{\mathbb E_qX}{\mathbb E_qL},\qquad
+H=\frac{\mathbb E_q[(X-mL)(X-mL)^{\mathsf T}]}{\mathbb E_qL},\qquad H>0.
+\tag{86.3}
+$$
+
+Let $g_H(z)=(2\pi\sqrt{\det H})^{-1}e^{-z^{\mathsf T}H^{-1}z/2}$. Under the original $\pi_{n,\beta}$,
+
+$$
+\sup_{k\in\mathbb Z^2}\left|n\Pr\{X=k\}-g_H\left(\frac{k-nm}{\sqrt n}\right)\right|\longrightarrow0.
+\tag{86.4}
+$$
+
+There are constants $C,c_1>0$ such that, for every $n\ge1$ and every $k\in\mathbb Z^2$,
+
+$$
+\Pr\{X=k\}\le\frac Cn\exp\left(-c_1\frac{|k-nm|^2}{n}\right).
+\tag{86.5}
+$$
+
+The point bound $\sup_k\Pr_{\mathbf b'}\{X=k\}\le C/n$ also holds uniformly over a sufficiently small closed real ball about $\mathbf b$.
+
+*Proof.* The vector reset gives the exact series identity $\sum_nZ_n(\mathbf b')z^n=B_{\mathbf b'}(z)/(1-R_{\mathbf b'}(z))$. Choose $r(\mathbf b)<s<\rho$ below the scalar move-series radius, with $r(\mathbf b)$ the only denominator zero on the closed $s$-disk as in §71. From (86.1), changing the vector parameter by $\delta$ multiplies absolute length-$n$ weights by at most $e^{n(32|\delta_1|+|\delta_2|)}$. Thus $B,R$ are jointly holomorphic on a neighborhood of this closed disk for all sufficiently small $\delta$. The positive derivative $\partial_zR_{\mathbf b}(r)$ gives an analytic simple root. Rouché's theorem on $|z|=s$ keeps it the only zero there. Subtracting its pole and applying Cauchy's coefficient bound proves (86.2), uniformly in a smaller complex neighborhood. Shrink this neighborhood so $|r(\mathbf b')|<s$, $c$ stays nonzero, and real $r,c$ stay positive. The relative error is then uniformly exponential.
+
+Normalization of $q$ is $R_{\mathbf b}(r)=1$. Differentiation in vector directions is justified by the same convergence bounds and the exponential length tail. The first derivative gives $\mathbb E_q(X-mL)=0$; the second gives (86.3). If $v^{\mathsf T}Hv=0$, the nonnegative square formula forces $v\cdot X(C)=(v\cdot m)L(C)$ for every positive-mass literal block. From the free initial row, the three blocks $Ip_1,X^+p_1,X^-p_1$ have respectively
+
+$$
+(L,X)=(2,(-32,0)),\quad(2,(-32,1)),\quad(2,(-33,1)).
+\tag{86.6}
+$$
+
+Indeed their first-move endpoint costs are $(0,0,0),(0,\theta,0),(0,\theta-1,0)$, and the designated probe row strictly wins. The equal-length differences $(0,1)$ and $(-1,1)$ generate $\mathbb Z^2$, so $v=0$. This proves positive definiteness. In particular
+
+$$
+\ell\cdot m=P'(\beta),\qquad J=\ell H\ell^{\mathsf T}=P''(\beta)>0.
+\tag{86.7}
+$$
+
+For completeness, the Fourier separation is on the whole coefficient torus, rather than an unbounded real score-frequency line. Fix a nearby real $\mathbf b'$ and $t\in\mathbb R^2/(2\pi\mathbb Z)^2$. Absolute majorization by $R_{\mathbf b'}(|z|)$ excludes denominator zeros for $|z|<r(\mathbf b')$. A zero on its circle, writing $z=r(\mathbf b')e^{i\phi}$, would require
+
+$$
+e^{i(t\cdot X(C)+\phi L(C))}=1\quad\hbox{for every literal block }C.
+\tag{86.8}
+$$
+
+The equal-length blocks (86.6) force $t_2=0$ and $-t_1+t_2=0$ modulo $2\pi$. Hence $t=0$ on the torus, and the length-one block $p_1$, with $X=(-32,0)$, then forces $\phi=0$. For frequencies outside any fixed neighborhood of zero there are therefore no zeros on the closed normalized disk $|z/r(\mathbf b')|\le1$. On a small closed real parameter ball, continuity and compactness, using a common absolute-convergence disk, extend this to $|z/r(\mathbf b')|\le1+\eta_0$ for a uniform $\eta_0>0$. Cauchy's estimate and the positive real partition asymptotics imply exponential decay of $Z_n(\mathbf b'+it)/Z_n(\mathbf b')$ on that compact frequency set, uniformly in $\mathbf b'$.
+
+Near zero, the centered characteristic function satisfies
+
+$$
+\varphi_n(t)=\frac{c(\mathbf b+it)}{c(\mathbf b)}
+\exp\{n[P(\mathbf b+it)-P(\mathbf b)-it\cdot m]\}+O(\rho_0^n),
+\qquad \rho_0<1.
+\tag{86.9}
+$$
+
+Taylor expansion and $H>0$ give $|\varphi_n(t)|\le C e^{-c_2n|t|^2}+C\rho_0^n$ on a fixed sufficiently small neighborhood. All these constants may be chosen uniformly on a smaller real ball, since its Hessians remain positive definite. Put $N=\sqrt n$ and extend $\varphi_n(u/N)$ by zero from the rescaled torus $[-\pi N,\pi N]^2$ to $\mathbb R^2$. It converges pointwise to $e^{-u^{\mathsf T}Hu/2}$. On the origin neighborhood the Gaussian bound is integrable and the integrated pole error is $O(n\rho_0^n)$; outside it the preceding compact-torus separation gives another $O(n\rho_1^n)$. Dominated convergence and these estimates prove convergence in $L^1(\mathbb R^2)$.
+
+Fourier inversion writes $n\Pr\{X=k\}$ as the integral of this rescaled characteristic function times $e^{-iu\cdot(k-nm)/N}/(2\pi)^2$. The same formula for the Gaussian has that phase of modulus one. The $L^1$ difference bounds the error uniformly in $k$, giving (86.4). The uniform integral bounds also give $\sup_k\Pr_{\mathbf b'}\{X=k\}\le C/n$, with finitely many small $n$ absorbed into $C$.
+
+If $k$ is reachable, (86.1) gives $d=k-nm$ with $|d|\le C_0n$. Choose a fixed small $\eta>0$ and tilt to $\mathbf b'=\mathbf b+\eta d/n$, inside that real ball. Exact change of weights and the uniform partition bounds give
+
+$$
+\begin{aligned}
+\Pr_{\mathbf b}\{X=k\}
+&=\frac{Z_n(\mathbf b')}{Z_n(\mathbf b)}
+ e^{-(\mathbf b'-\mathbf b)\cdot k}\Pr_{\mathbf b'}\{X=k\}\\
+&\le\frac Cn\exp\{n[P(\mathbf b')-P(\mathbf b)]-(\mathbf b'-\mathbf b)\cdot k\}\\
+&\le\frac Cn\exp\{(-\eta+O(\eta^2))|d|^2/n\}.
+\end{aligned}
+\tag{86.10}
+$$
+
+The linear Taylor term is $\eta m\cdot d$ and cancels the corresponding term from $k=nm+d$. Bounded Hessians control the displayed remainder. Choosing $\eta$ small proves (86.5); unreachable points have zero mass. All these probabilities remain probabilities on the original physical words with the prescribed free endpoints. $\square$
+
+**引理 86.2 (Short-arc count with its actual starting phase).** There is a constant $C$ such that, for every integer $N\ge1$, every segment of $N$ consecutive integers $j$, every $\alpha\in\mathbb R$ and every half-open circle arc $I$ of length $0<h\le1$,
+
+$$
+\left|\#\{j:\{j\theta+\alpha\}\in I\}-Nh\right|
+\le C\bigl(1+\log(1+Nh)\bigr).
+\tag{86.11}
+$$
+
+*Proof.* The convergents of $\theta=[0;2,2,\ldots]$ have denominators $q$ with next denominator $q_{\rm next}$ satisfying $2q\le q_{\rm next}<3q$, and $|\theta-p/q|<1/(qq_{\rm next})$. In a block of $q$ consecutive orbit points, retain the actual initial phase and replace its successive increments by $p/q$. The resulting points form a shifted uniform $q$-grid, and each point moves by less than $1/q$. Only $O(1)$ grid points near each endpoint of an arc can change membership; the grid itself counts the arc as $qh+O(1)$. Thus every such block has discrepancy $O(1)$ uniformly in the starting phase, including wrapping half-open arcs.
+
+Greedily subtract the largest convergent denominator not exceeding the remaining length, while that denominator is at least $1/h$. Each denominator is used at most twice, and the denominators grow by factors between $2$ and $3$. The number of blocks removed is $O(1+\log(1+Nh))$. The remainder has fewer than $3/h$ points. To control it, for $m\ne0$ and an integer $r$ nearest $m\theta$, put $l=m+r$. Then
+
+$$
+\|m\theta\|=|m\sqrt2-l|=
+\frac{|2m^2-l^2|}{|m\sqrt2+l|}\ge\frac{c_3}{|m|}.
+\tag{86.12}
+$$
+
+The integer numerator is nonzero, and $|l|\le\sqrt2|m|+1/2$ bounds the denominator. Distinct points in the remainder therefore have circular separation at least a constant times $h$. An arc of length $h$ contains only $O(1)$ of them, and their expected count is also $O(1)$ because the remainder length is below $3/h$. Its discrepancy is bounded. Adding the block discrepancies proves (86.11). For $h=1$, the count is exactly $N$, so that endpoint case holds as well. $\square$
+
+**定理 86.3 (Exact algebraic atoms and the matching mesoscopic law).** Continue at any fixed real $\beta$, with $m,H,J$ as above. Let $k_n^0$ be any integer vector nearest to $nm$, and put $x_n=\ell\cdot k_n^0$. For all sufficiently large $n$, $x_n$ is an actual score, $x_n-nP'(\beta)=O(1)$, and
+
+$$
+n\Pr\{W=x_n\}\longrightarrow g_H(0)>0.
+\tag{86.13}
+$$
+
+More generally every exact score $A+\theta B$ has exactly the point probability in (86.4), retaining both coefficient displacements. If $h_n>0$ and $h_n=o(n^{-1/2})$, then
+
+$$
+\frac{\Pr\{W\in[x_n,x_n+h_n)\}}{h_n/\sqrt n}\longrightarrow+\infty.
+\tag{86.14}
+$$
+
+Conversely, for every sequence $0<h_n\le1$ with $h_n\sqrt n\to\infty$ and every fixed $M<\infty$,
+
+$$
+\sup_{|x-nP'(\beta)|\le M\sqrt n}
+\left|\frac{\sqrt n}{h_n}\Pr\{W\in[x,x+h_n)\}
+-g_J\left(\frac{x-nP'(\beta)}{\sqrt n}\right)\right|\longrightarrow0,
+\quad g_J(y)=\frac{e^{-y^2/(2J)}}{\sqrt{2\pi J}}.
+\tag{86.15}
+$$
+
+*Proof.* Irrationality makes $k\mapsto\ell\cdot k$ injective. Since $|k_n^0-nm|$ is bounded, (86.4) gives (86.13), and its positive limit proves eventual reachability. The window in (86.14) contains that atom, so its ratio is at least $(g_H(0)+o(1))/(h_n\sqrt n)$, which diverges.
+
+For (86.15), set $N=\sqrt n$, $y=(x-n\ell\cdot m)/N$ and $v_j=(j-nm_2)/N$. For each integer second coefficient $j$, the strip $x\le k_1+\theta j<x+h_n$ contains at most one integer $k_1$, since $h_n\le1$. Existence is exactly a half-open circle-arc condition of length $h_n$ on $\{j\theta+\alpha\}$ for an appropriate phase $\alpha$ depending on $x$. For every admissible $j$,
+
+$$
+\frac{(k_1,j)-nm}{N}=(y-\theta v_j,v_j)+(O(N^{-1}),0).
+\tag{86.16}
+$$
+
+The error is uniform in $x,j$ because the score lies within $h_n\le1$ of $x$.
+
+In a fixed band $|v_j|\le D$, Lemma 86.2 gives $O(h_nN)$ admissible $j$: indeed $h_nN\to\infty$ and $\log(1+h_nN)=o(h_nN)$. The uniform lattice error (86.4), summed over these points, is $o(h_n/N)$. Uniform continuity of $g_H$ on the relevant compact set also allows the error in (86.16) to be removed with the same accuracy. Partition $[-D,D]$ into finitely many intervals of a fixed positive mesh. In each interval the number of admissible $j$ is $h_n$ times the total integer count plus $o(h_nN)$ by (86.11), uniformly in $x$ and in the initial phase. Uniform continuity of $g_H(y-\theta v,v)$ for $|y|\le M$ now shows, first letting $n\to\infty$ and then the mesh tend to zero, that the band's probability multiplied by $N/h_n$ converges uniformly to
+
+$$
+\int_{-D}^Dg_H(y-\theta v,v)\,dv.
+\tag{86.17}
+$$
+
+For the omitted bands $D+l\le|v_j|<D+l+1$, each of their at most two integer segments has $O(N)$ indices. Lemma 86.2 bounds its admissible count by $O(h_nN)$ uniformly in $l,x$. By (86.5), each point in it has mass at most $C n^{-1}e^{-c_4(D+l)^2}$. Hence the omitted probability after multiplication by $N/h_n$ is at most $C\sum_{l\ge0}e^{-c_4(D+l)^2}$, uniformly in $n$ large and $x$. Let $D\to\infty$. The full integral in (86.17) is $g_J(y)$: the map $(z_1,z_2)\mapsto(z_1+\theta z_2,z_2)$ has determinant one, and the first Gaussian marginal has variance $\ell H\ell^{\mathsf T}=J$. This proves (86.15) with all its quantifiers. The critical scale $h_nN$ of constant order is treated separately in §87. $\square$
+
+## 87. Pell subsequences at the critical score-window scale
+
+Retain a fixed real physical inverse temperature $\beta$, the coefficient law $m,H$ of §86, $k_n^0$ nearest to $nm$, $x_n=\ell\cdot k_n^0$ and $N=\sqrt n$. Set
+
+$$
+\lambda=1/\theta=1+\sqrt2,\qquad \kappa=\frac1{2\sqrt2}.
+$$
+
+**定理 87.1 (Critical Pell lattice limits, including the exact-zero boundary).** Let $p_j/q_j$ be the convergents of $\theta$, starting with $p_0/q_0=0/1$ and $p_1/q_1=1/2$. They satisfy
+
+$$
+q_j=\frac{\lambda^{j+1}-(-\theta)^{j+1}}{2\sqrt2},\qquad
+q_j\theta-p_j=(-1)^j\theta^{j+1}.
+\tag{87.1}
+$$
+
+For $j=j(n)$ chosen by $q_j\le N<q_{j+1}$, take any subsequence on which $(-1)^j=e\in\{-1,1\}$ is fixed and $N/q_j\to\sigma$. Necessarily $1\le\sigma\le\lambda$. Define the lattice
+
+$$
+\mathcal L_{e,\sigma}=M\mathbb Z^2,\qquad
+M=\begin{pmatrix}
+e\kappa\sigma&-e\kappa\lambda\sigma\\
+1/\sigma&\theta/\sigma
+\end{pmatrix}.
+\tag{87.2}
+$$
+
+For every fixed pair of real numbers $a<d$ such that neither endpoint belongs to the first-coordinate projection of $\mathcal L_{e,\sigma}$, and every $a_n\to a,d_n\to d$,
+
+$$
+n\Pr\left\{W\in\left[x_n+\frac{a_n}{N},x_n+\frac{d_n}{N}\right)\right\}
+\longrightarrow
+\sum_{\substack{(s,y)\in\mathcal L_{e,\sigma}\\a\le s<d}}
+ g_H(-\theta y,y).
+\tag{87.3}
+$$
+
+The series is finite in value and converges absolutely. An endpoint equal to zero is also allowed if that endpoint is exactly zero in the rescaled coordinates for every sufficiently large $n$, and its inclusion or exclusion is copied into the limiting interval. All other endpoints retain the stated projection-avoidance condition. In particular this convention applies along $n=q_j^2$, for either parity, where $\sigma=1$; it also applies to every subsequence just described.
+
+*Proof.* The convergent recurrences are $p_{j+1}=2p_j+p_{j-1}$ and $q_{j+1}=2q_j+q_{j-1}$. The characteristic roots are $\lambda,-\theta$, and the displayed denominator formula follows from $q_0=1,q_1=2$. The errors $q_j\theta-p_j$ obey the same recurrence and start at $\theta,-\theta^2$, giving the second formula in (87.1). In particular $q_{j+1}/q_j\to\lambda$, which proves the bounds on $\sigma$.
+
+Consecutive convergents have determinant of absolute value one: the recurrence reverses the sign of $p_jq_{j-1}-p_{j-1}q_j$, starting with $1$ at $j=1$. Thus, for all sufficiently large $n$, the vectors $(-p_j,q_j),(-p_{j-1},q_{j-1})$ form an integer basis. For a coefficient difference $(u,v)\in\mathbb Z^2$, use its integer coordinates $h\in\mathbb Z^2$ in this basis and map it to
+
+$$
+(s_n,y_n)=\left(N(u+\theta v),\frac vN\right)=M_nh,
+\quad
+M_n=\begin{pmatrix}
+N(q_j\theta-p_j)&N(q_{j-1}\theta-p_{j-1})\\
+q_j/N&q_{j-1}/N
+\end{pmatrix}.
+\tag{87.4}
+$$
+
+The linear map $(u,v)\mapsto(N(u+\theta v),v/N)$ has determinant one, so $|\det M_n|=1$. By (87.1), $q_j\theta^{j+1}\to\kappa$, and $q_{j-1}/q_j\to\theta$. Consequently $M_n\to M$ with the signs and columns in (87.2); also $\det M=e\kappa(\lambda+\theta)=e$. In particular the inverse matrices are uniformly bounded.
+
+Every physical coefficient vector is $k=k_n^0+(u,v)$ for exactly one $h$. Its score belongs to the event in (87.3) exactly when $s_n\in[a_n,d_n)$. For each fixed $h$, write $(s,y)=Mh$. Then
+
+$$
+\frac{k-nm}{N}
+=\frac{k_n^0-nm}{N}+\left(\frac{s_n}{n}-\theta y_n,y_n\right)
+\longrightarrow(-\theta y,y).
+\tag{87.5}
+$$
+
+Theorem 86.1 therefore gives convergence of $n$ times that point probability to $g_H(-\theta y,y)$.
+
+On any fixed rectangle in $(s_n,y_n)$, uniform boundedness of $M_n^{-1}$ restricts possible $h$ to a fixed finite set. The same holds for $M^{-1}$. Membership in the horizontal interval stabilizes for each of these $h$ because its limiting first coordinate is not either endpoint. Choose a vertical truncation $|y|\le D$ whose boundaries avoid all limiting lattice heights. Finite summation using (87.5) proves (87.3) within this truncation.
+
+To remove the truncation, note that $|M_nh|\ge c_5|h|$. Distinct points of $M_n\mathbb Z^2$ have uniform positive Euclidean separation. In any bounded-width horizontal strip, disk packing bounds the number of such points in each vertical unit band by a constant independent of the band's height and of $n$. On the score strip under consideration, (86.5) gives
+
+$$
+n\Pr\{X=k\}\le C\exp\{-c_6(|y_n|-1)_+^2\},
+\tag{87.6}
+$$
+
+since $(k_2-nm_2)/N=y_n+O(N^{-1})$. Thus the sum over $|y_n|>D$ is bounded by a constant times a Gaussian tail series, tending to zero uniformly as $D\to\infty$. The limiting lattice has the same separation and Gaussian bound, so its series also converges absolutely and has vanishing tails. This proves the full limit, including moving generic endpoints.
+
+Both coordinate projections of $M\mathbb Z^2$ are injective: $s=e\kappa\sigma(h_1-\lambda h_2)$ and $y=(h_1+\theta h_2)/\sigma$, and $\lambda,\theta$ are irrational. Hence the only limiting point on $s=0$ is the origin. At every finite $n$, irrationality also makes the only point with $s_n=0$ the exact origin. If the boundary is exactly zero, the membership of this point is therefore fixed by the selected inclusion or exclusion, while all other points in each finite truncation have stable membership. The same tail argument proves the exact-zero convention. It would not justify replacing such a boundary by an arbitrary nonzero sequence merely tending to zero, which is why exactness is required. $\square$
+
+**推论 87.2 (Every fixed critical width has translation-dependent limits).** For every $c>0$, the prediction $c\,g_J(0)$ cannot be the limit of $n\Pr\{W\in[x_n+a/N,x_n+(a+c)/N)\}$ for all generic fixed shifts $a$, already along either fixed parity of $n=q_j^2$. Thus (86.15) has a genuine arithmetic obstruction at widths $c/\sqrt n$, for each $c>0$, in addition to the subcritical atomic obstruction (86.14).
+
+*Proof.* Fix any one limiting lattice $\mathcal L$ in Theorem 87.1, and for generic $a$ put
+
+$$
+F_c(a)=\sum_{\substack{(s,y)\in\mathcal L\\a\le s<a+c}}g_H(-\theta y,y).
+\tag{87.7}
+$$
+
+Its one-sided limits as $a$ approaches zero through generic values exist. To see this despite the dense first projection, first restrict $|y|\le D$. Only finitely many points then lie in a fixed bounded-width horizontal strip, so the one-sided membership limits exist term by term. The Gaussian tail estimate is uniform for $a$ near zero, allowing $D\to\infty$ afterwards. The only points whose membership changes between the two sides are the origin leaving at the left endpoint and, if it exists, the unique point $(c,y_c)$ entering at the right endpoint. Hence
+
+$$
+F_c(0-)-F_c(0+)=
+\begin{cases}
+g_H(0,0)-g_H(-\theta y_c,y_c),&(c,y_c)\in\mathcal L,\\
+g_H(0,0),&c\notin\operatorname{proj}_1\mathcal L.
+\end{cases}
+\tag{87.8}
+$$
+
+If the point at $c$ exists, injectivity of the second projection gives $y_c\ne0$, since $c>0$. Positive definiteness of $H$ then makes its Gaussian weight strictly smaller than $g_H(0,0)$. The jump is therefore strictly positive for every $c>0$. In particular $F_c$ is not constant on generic shifts and cannot equal $c\,g_J(0)$ for all of them. Take $\sigma=1$ and either parity to obtain the stated physical subsequences. Since $(x_n+a/N-nP'(\beta))/N\to0$, the Gaussian window prediction on this normalization is exactly $c\,g_J(0)$. This proves the obstruction on the same ensemble as the mesoscopic theorem. $\square$
+
+## 88. Exact binning risk at the Chernoff threshold
+
+**定理 88.1 (Finite-volume binning identity and the critical excess-risk constant).** Fix any $\beta_0<\beta_1$. Let $b_*\in(\beta_0,\beta_1)$ be the Chernoff tilt of Theorem 83.1, and set
+
+$$
+D=\beta_1-\beta_0,\quad u=b_*-\beta_0>0,\quad v=\beta_1-b_*>0,\quad
+\rho=u/D,\quad
+C=(1-\rho)P(\beta_0)+\rho P(\beta_1)-P(b_*)>0.
+\tag{88.1}
+$$
+
+Use the coefficient mean $m$ and covariance $H$ at physical temperature $b_*$, and the resulting $k_n^0,x_n,N$ from §87. Fix real $a<\tau<d$. Partition the real score line into adjacent half-open bins of width $(d-a)/N$, one of which is
+
+$$
+\mathcal B_n=[x_n+a/N,x_n+d/N).
+$$
+
+Choose the prior $p_n$ on $\beta_0$ by the exact likelihood threshold $T_n=x_n+\tau/N$, that is,
+
+$$
+\frac{p_n}{1-p_n}=e^{DT_n}\frac{Z_n(\beta_0)}{Z_n(\beta_1)}.
+\tag{88.2}
+$$
+
+This uniquely defines $p_n\in(0,1)$, and all these priors lie in a compact subinterval of $(0,1)$. Let $R_{\rm full}$ be the optimal Bayes risk on the full score, equivalently on the original words, and $R_{\rm bin}$ the optimal risk on the observed bin index. Define the equal normalizations
+
+$$
+K_n=p_n\frac{Z_n(b_*)}{Z_n(\beta_0)}e^{-uT_n}
+=(1-p_n)\frac{Z_n(b_*)}{Z_n(\beta_1)}e^{vT_n}.
+\tag{88.3}
+$$
+
+Let $\mu_n$ be the law of the actual score under $\pi_{n,b_*}$, and put
+
+$$
+f_n(W)=e^{-u(W-T_n)}-e^{v(W-T_n)}.
+$$
+
+The exact loss, at every finite $n$, is
+
+$$
+R_{\rm bin}-R_{\rm full}
+=K_n\min\left\{\int_{\mathcal B_n}(f_n)_+\,d\mu_n,
+                    \int_{\mathcal B_n}(-f_n)_+\,d\mu_n\right\}.
+\tag{88.4}
+$$
+
+Along every subsequence of Theorem 87.1 with limiting lattice $\mathcal L=\mathcal L_{e,\sigma}$ and with $a,d$ outside its first-coordinate projection,
+
+$$
+\begin{aligned}
+\frac{n^{3/2}}{K_n}(R_{\rm bin}-R_{\rm full})\longrightarrow D\min\Bigg\{&
+\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(\tau-s)_+g_H(-\theta y,y),\\
+&\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(s-\tau)_+g_H(-\theta y,y)\Bigg\}.
+\end{aligned}
+\tag{88.5}
+$$
+
+The two sums converge and are strictly positive for every such $a<\tau<d$. Moreover $K_n\asymp e^{-nC}$. Consequently the binning loss is of order $n^{-3/2}e^{-nC}$ along each stated subsequence, with the exact positive normalized constant (88.5).
+
+*Proof.* Since $\ell\cdot m=P'(b_*)=[P(\beta_1)-P(\beta_0)]/D$ and $k_n^0-nm$ is bounded, $T_n-nP'(b_*)$ is bounded. The pole asymptotics imply
+
+$$
+\log\frac{p_n}{1-p_n}
+=D[T_n-nP'(b_*)]+\log\frac{c(\beta_0)}{c(\beta_1)}+o(1).
+\tag{88.6}
+$$
+
+Thus the log odds are bounded, proving the asserted compact range; finitely many initial $n$ cause no difficulty. Equation (88.2) is precisely (83.2), so it also proves (88.3). In terms of $c_{h,n}=Z_n(h)e^{-nP(h)}$, direct substitution gives the exact identity
+
+$$
+K_n=e^{-nC}
+\frac{c_{b_*,n}}{c_{\beta_0,n}^{1-\rho}c_{\beta_1,n}^{\rho}}
+ p_n^{1-\rho}(1-p_n)^\rho.
+\tag{88.7}
+$$
+
+All three $c_{h,n}$ converge to positive residues, and $p_n$ stays in the compact interior interval. This proves $K_n\asymp e^{-nC}$ without assuming that the rounding-dependent priors converge.
+
+At a word with score $W$, the prior-weighted $\beta_0$ and $\beta_1$ masses, relative to the tilted word law, are exactly $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. These densities depend only on the physical score, so summing over equal-score words preserves both densities and shows sufficiency of the full score. Their difference has the sign of $T_n-W$, with zero at a likelihood tie. On each bin other than $\mathcal B_n$, the sign is constant, and minimizing before or after summing that bin gives the same Bayes error.
+
+In $\mathcal B_n$, write $A=\int e^{-u(W-T_n)}\,d\mu_n$ and $B=\int e^{v(W-T_n)}\,d\mu_n$, with these integrals restricted to the bin. The full-score contribution is $K_n\int\min\{e^{-u(W-T_n)},e^{v(W-T_n)}\}\,d\mu_n$; the bin contribution is $K_n\min(A,B)$. The identity $\min(A,B)=(A+B-|A-B|)/2$ shows their difference is
+
+$$
+\frac{K_n}{2}\left[\int|f_n|\,d\mu_n-\left|\int f_n\,d\mu_n\right|\right]
+=K_n\min\left\{\int(f_n)_+\,d\mu_n,\int(-f_n)_+\,d\mu_n\right\}.
+$$
+
+This is (88.4), including arbitrary assignment or randomization at a likelihood tie.
+
+For the critical limit, use exactly the lattice coordinates $s_n=N(W-x_n)$ of (87.4). On the crossing bin, $a\le s_n<d$ and $W-T_n=(s_n-\tau)/N$. Taylor's formula on this fixed bounded interval gives the uniform limits
+
+$$
+\begin{aligned}
+N f_n(W)&=D(\tau-s_n)+O(N^{-1}),\\
+N(f_n(W))_+&=D(\tau-s_n)_++O(N^{-1}),\\
+N(-f_n(W))_+&=D(s_n-\tau)_++O(N^{-1}).
+\end{aligned}
+\tag{88.8}
+$$
+
+The positive-part map is Lipschitz, which justifies the last two lines also at $s_n=\tau$. For each fixed lattice coordinate pair, (87.5) and (86.4) give convergence of $n$ times its tilted mass. In a bounded vertical truncation, only finitely many pairs occur; the endpoint assumption stabilizes bin membership and the weights in (88.8) converge at each pair. Outside the truncation, these weights are uniformly bounded on $[a,d]$, and (87.6) together with the uniform strip count gives a summable Gaussian bound. Thus the finite-sum and tail argument of Theorem 87.1 applies to both weighted sums and yields
+
+$$
+\begin{aligned}
+nN\int_{\mathcal B_n}(f_n)_+\,d\mu_n
+&\longrightarrow D\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(\tau-s)_+g_H(-\theta y,y),\\
+nN\int_{\mathcal B_n}(-f_n)_+\,d\mu_n
+&\longrightarrow D\sum_{\substack{(s,y)\in\mathcal L\\a\le s<d}}(s-\tau)_+g_H(-\theta y,y).
+\end{aligned}
+\tag{88.9}
+$$
+
+Since $nN=n^{3/2}$ and minimum is continuous, (88.4) proves (88.5). A point with $s=\tau$ has zero limiting weight in both sums, so no nonresonance assumption on $\tau$ is needed.
+
+Finally the first projection $e\kappa\sigma(\mathbb Z-\lambda\mathbb Z)$ is dense in $\mathbb R$. Indeed irrationality gives nonzero elements of $\mathbb Z-\lambda\mathbb Z$ arbitrarily close to zero by the pigeonhole principle applied to fractional parts of multiples of $\lambda$; integer multiples of such an element meet every prescribed open interval once it is sufficiently small. Thus there is a lattice point with $a<s<\tau$ and another with $\tau<s<d$. Each has positive Gaussian weight and a strictly positive factor in its respective sum. Both sums are strictly positive, and their convergence follows from the same bounded-weight Gaussian tail estimate. Combining the positive limit with (88.7) gives the claimed order of the physical binning risk. $\square$
+
+The proof inputs supplied for this append are `rare-score-renewal-conditioning.txt` (SHA-256 `6302921b5c304971bf6d4ca15b62230acd28d59155d3a41d8c18060713b4503d`) for §85; `arithmetic-score-resolution.txt` (SHA-256 `586389e4ab24f678116c65fe6cbd5b77fd8ec113e87d03f63e2984201111913d`) for §86; and `critical-score-window.txt` (SHA-256 `1643650574947169b2814c31be554b9d8102be00ef7d1935ef9e307455126a0b`) for §§87–88. They were read from the explicitly assigned `q61-finite-temperature-renewal-20261205` input directory; no neighboring research output was consulted. The arguments above expand those inputs using the physical reset identity and previously proved analytic and sharp-tail estimates. This is a repo-derived continuation for Definition 66.1, preserving the supplied results' quantifiers, both tail signs, and both free Bob endpoints.
+
+The present append used the local Theory writing and intake skills, without additional agents, oracle calls or Lean. Its new formalizable claims remain outstanding in the intake ledger. Earlier manuscript and atom bytes, source authorship and licenses, and all earlier context versions are retained. Further corrections, checks, acceptance and publication belong to the owning session. The append makes no universal Q6.1 claim, no universal quadratic-field membership claim, and no Q6.2 claim.
+
+## 追加锚（本行以下为增补区）

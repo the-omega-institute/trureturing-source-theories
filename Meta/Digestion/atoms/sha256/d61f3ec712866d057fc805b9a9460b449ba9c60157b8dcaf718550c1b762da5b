@@ -1,0 +1,14 @@
+## 86. Bivariate lattice resolution and the mesoscopic score scale
+
+Write $\theta=\sqrt2-1$ and $\ell=(1,\theta)$. Every actual physical edge cost has the form $A+\theta B$ with integer $A$ and $B\in\{0,1\}$. A minimizing walk exists among finitely many walks; its total score therefore has unique coefficients
+
+$$
+X(w)=(A(w),B(w))\in\mathbb Z^2,\qquad W(w)=\ell\cdot X(w),\qquad
+|A(w)|\le32|w|,\quad 0\le B(w)\le |w|.
+\tag{86.1}
+$$
+
+Here $A(w)$ inside $X$ is a scalar coefficient, distinct from the three-component endpoint-cost row used in (66.1). The bounds follow from the literal edge integer parts, which lie between $-32$ and $15$, and their $0$ or $1$ coefficients of $\theta$. Irrationality makes the coefficients independent of the choice of a minimizing walk. Applying uniqueness to (71.2) gives the exact vector reset identity $X(Cv)=X(C)+X(v)$.
+
+For a vector parameter $\mathbf b\in\mathbb C^2$, define $Z_n(\mathbf b)$ by weighting each original word with $e^{\mathbf b\cdot X(w)}$. Define $B_{\mathbf b}$ by the move-only terminal words and $R_{\mathbf b}$ by the literal first-probe blocks with the same vector weights. These weights use the already minimized physical score coefficients; they do not redefine the physical minimizing walk. At $\mathbf b=(\beta,\beta\theta)$ they are precisely the original temperature-$\beta$ weights.
+
