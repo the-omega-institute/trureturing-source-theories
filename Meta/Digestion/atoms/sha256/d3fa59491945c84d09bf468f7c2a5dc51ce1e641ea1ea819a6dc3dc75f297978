@@ -1,0 +1,39 @@
+**Proposition 108.1 (Finite separation and a strict reset witness).** In (106.1), let $N\ge M$ be an integer such that
+
+$$
+\operatorname{dist}(bq,p\mathbb Z)>r
+\quad\hbox{for every integer }M\le b<N.
+\tag{108.1}
+$$
+
+Put $h=1+q/p$ and
+
+$$
+\begin{gathered}
+D_N=2+h\frac{(M-1)N}{N-1},\qquad
+H_N=h\frac{MN}{N-1}+L/p,\\
+\alpha_N=C/D_N,\qquad
+K_{0,N}=\alpha_NH_N+|c_A-c_B|/2.
+\end{gathered}
+\tag{108.2}
+$$
+
+Every uncut segment satisfies $D(w)\ge\alpha_N|w|-K_{0,N}$. Given any closed physical word containing a strict clip and having rate $\mu<\alpha_N$, Lemma 100.1 computes the exact value and an eventually periodic optimizer by the cutoff
+
+$$
+\left\lfloor
+\frac{2(K_{0,N}+\alpha_N)}{\alpha_N-\mu}
+\right\rfloor.
+\tag{108.3}
+$$
+
+Proof. Call a maximal nonempty $B$ run full when it has $M$ loops. Every uncut $B$ run has at most $M$ loops, and every full run starts in $[Mq,L]=[L-r,L]$. Between the starts of two consecutive full runs, the loop displacement is $ap-bq$ of absolute value at most $r$, and at least the first full run's $M$ negative loops have occurred. Condition (108.1) forces $b\ge N$ in each such gap. These gaps are disjoint, so for $J$ full runs and $b$ total negative loops, $J\le1+b/N$. There are at most $s/2+1$ nonempty $B$ runs when there are $s$ switches. Thus
+
+$$
+b\le(M-1)(s/2+1)+J
+\le(M-1)s/2+M+b/N.
+\tag{108.4}
+$$
+
+Together with $a\le(q/p)b+L/p$, this gives $|w|\le D_Ns/2+H_N$. The switch-cost estimate used in (107.8) proves the uncut bound. Each distance is exactly computable: with $a_b=\lfloor bq/p\rfloor$, compare $bq-a_bp$ and $(a_b+1)p-bq$. Finally apply the existing Lemma 100.1, with no bound imposed on an uncut flight or on total physical reachability. $\square$
+
