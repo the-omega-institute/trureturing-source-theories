@@ -1,0 +1,102 @@
+**Lemma 354.1 (Uniform finite-amplitude fidelity bound).** For every parameter choice in §353,
+
+$$
+\ell>0,\qquad F(\Omega,Y)^2\ge e^{-\ell}.
+$$
+
+Proof. Both $\Omega$ and $Y$ depend affinely on $P$ in this family. Joint concavity of root fidelity reduces the lower bound to $r=\pm1$. These endpoint fidelities agree: conjugation by retained $Z$ together with the environmental flag swap preserves $\sigma$ and exchanges the endpoints.
+
+At $r=1$ set $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ and $L_\pm=\sqrt{S_\pm}Q^{-1/2}$. The $Y$ blocks are $|L_\pm+\rangle\langle L_\pm+|/2$. The two-dimensional square-root identity
+
+$$
+\sqrt{S_\pm}=\frac{S_\pm+\sqrt{\det S_\pm}I}{\sqrt{1+2\sqrt{\det S_\pm}}}
+$$
+
+gives, with $L=\sqrt{(1+a)/(1+at)}$,
+
+$$
+\langle+|L_\pm|+\rangle=\frac L2(1+t\pm\sqrt{1-t^2})>0.
+$$
+
+Taking the fidelity of the two direct sums, whose $\Omega$ weights are $e^{\pm b}/(2\cosh b)$, gives
+
+$$
+F(\Omega,Y)=\frac{L}{2\sqrt{\cosh b}}
+\left[(1+t)\cosh(b/2)+\sqrt{1-t^2}\sinh(b/2)\right].
+$$
+
+Since $t=\operatorname{sech}b_0$, this simplifies to
+
+$$
+\frac{F(\Omega,Y)^2}{e^{-\ell}}
+=K\left[\frac{\cosh((b+b_0)/2)}{\cosh b}\right]^2,
+\qquad K=\frac{(1+a)(1+t)}{2(1+at)}.
+\tag{354.1}
+$$
+
+We prove that the right side is at least one throughout the physical range. Define
+
+$$
+m(x)=\frac{x\operatorname{atanh}\sqrt{1-x^2}}{\sqrt{1-x^2}},\qquad 0<x\le1,
+$$
+
+with the continuous value at one. For $v=\sqrt{1-x^2}$,
+
+$$
+\frac{d\log m(x)}{d\log x}
+=\frac1{v^2}-\frac1{v\operatorname{atanh}v}\ge\frac13.
+$$
+
+Indeed, the convergent series satisfies
+
+$$
+\frac{\operatorname{atanh}v}{v}
+=\sum_{j\ge0}\frac{v^{2j}}{2j+1}
+\ge\frac1{1-v^2/3},
+$$
+
+as $3^j\ge2j+1$; the case $v=0$ is obtained by continuity. Since $b/b_0=m(at)/m(t)$, integration yields $b/b_0\le a^{1/3}<1$. Consequently $t\cosh b<t\cosh b_0=1$, proving $\ell>0$.
+
+Put $u=a^{1/3}$ and $T_0=\tanh(b_0/2)$, so $b_0=2\operatorname{atanh}T_0$ and $t=\operatorname{sech}b_0$. The logarithm of the right side of (354.1), regarded as a function of $b$ with $a,t$ fixed, has second derivative
+
+$$
+\tfrac12\operatorname{sech}^2((b+b_0)/2)-2\operatorname{sech}^2 b
+\le-\tfrac32\operatorname{sech}^2b\quad(0\le b\le b_0).
+$$
+
+Its minimum on $[0,ub_0]$ is therefore at an endpoint. At zero the right side of (354.1) is $L^2(1+t)^2/(4t)\ge1$. At $b=ub_0$ its logarithm apart from $\log K$ is
+
+$$
+2\int_{ub_0}^{(1+u)b_0/2}\tanh z\,dz.
+$$
+
+Concavity of $\tanh$ on the positive half-line bounds this below by
+
+$$
+\frac{(1-u)b_0}{2}
+\left[\tanh(ub_0)+\tanh((1+u)b_0/2)\right]
+\ge(1-u)(1+\min(2u,1))T_0^2.
+$$
+
+Here the upper endpoint's hyperbolic tangent is at least $T_0$, the lower endpoint's is at least $\min(2u,1)T_0$, and $b_0\ge2T_0$. On the other hand,
+
+$$
+-\log K
+=\log\left(1+\frac{1-a}{1+a}\frac{1-t}{1+t}\right)
+\le\frac{(1-u)(1+u+u^2)}{1+u^3}T_0^2.
+$$
+
+For $0\le u\le1/2$, comparison of these coefficients reduces to
+
+$$
+(1+2u)(1+u^3)-(1+u+u^2)=u-u^2+u^3+2u^4\ge0;
+$$
+
+for $1/2\le u\le1$ it reduces to
+
+$$
+2(1+u^3)-(1+u+u^2)=(1-u)+(2u-1)u^2\ge0.
+$$
+
+Thus (354.1) is at least one at both endpoints and throughout the interval containing the physical $b$. Joint concavity now proves the asserted fidelity bound for every $r$. $\square$
+

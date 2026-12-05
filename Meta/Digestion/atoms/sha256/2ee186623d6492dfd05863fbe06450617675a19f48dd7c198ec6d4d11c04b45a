@@ -1,0 +1,31 @@
+## 353. An exact matched Gibbs fibre at every transverse amplitude
+
+This append follows §§350–352 at `d05e1a454a33ca0f4d41737b6309bb2f1910a773`. Those sections concern source tangents and boundary jets. Here an explicit symmetric two-flag reference permits a finite-amplitude result for every source with the prescribed transverse marginal, including sources coherent between the environmental flags. The retained system and environment are both two-dimensional. Logarithms are natural, the trace norm is unhalved, and root fidelity is $F(A,B)=\|\sqrt A\sqrt B\|_1$.
+
+Let $X,Z$ be the Pauli matrices and put
+
+$$
+Q=\frac{I-\alpha Z}{2},\qquad P=\frac{I+rX}{2},\qquad
+S_\pm=Q\pm eX,\qquad \sigma=\frac{S_+}{2}\oplus\frac{S_-}{2},
+\quad 0<\alpha<1,\quad |r|\le1,\quad 0<e<\frac{\sqrt{1-\alpha^2}}2.
+$$
+
+The direct sum uses the actual environmental flag basis; thus $\sigma>0$ and $\operatorname{Tr}_E\sigma=Q$. Allow every joint density $\rho$ with $\operatorname{Tr}_E\rho=P$, without a flag-diagonality hypothesis. Keep the ordinary return and true loss
+
+$$
+Y=\sqrt\sigma\bigl(Q^{-1/2}PQ^{-1/2}\otimes I_E\bigr)\sqrt\sigma,
+\qquad \Delta=D(\rho\|\sigma)-D(P\|Q).
+$$
+
+For $r\ne0$ the retained pair $P,Q$ does not commute. Define
+
+$$
+R_e=\sqrt{\alpha^2+4e^2},\quad a=\sqrt{1-\alpha^2},\quad
+s=\sqrt{1-R_e^2},\quad t=s/a,\quad
+b=\frac{2e\operatorname{atanh}R_e}{R_e},\quad
+b_0=\operatorname{atanh}(2e/a),\quad
+\ell=-\log(t\cosh b).
+$$
+
+In this range $0<a,t<1$ and $b_0>0$.
+
