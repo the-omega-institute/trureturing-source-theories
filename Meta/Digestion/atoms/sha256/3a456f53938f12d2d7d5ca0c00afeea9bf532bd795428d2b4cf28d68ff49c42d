@@ -1,0 +1,6 @@
+### 98.5. Source, replay and scope
+
+The owner-approved source inputs are exact-width.txt (SHA-256 e8be335383c04125645ae765c7c344cd729873fa377b6433803f8a92869c0f43), replay.py (5948cd615e457894ce693f1bc311c7bd34765c21e080af608caabbdb7d98c7dd), and replay-output.txt (fd07f44b5ee5a5794172970cc60208f200e59467dd36a51fa7ac329fa0eb8143). The replay was executed with exact $a+b\sqrt2$ arithmetic and its stdout matched the supplied output byte for byte. It checks the 400-round uncut sector, the clipped nine-edge cycle, 231 literal physical words through horizon five, and 1,001 distinct mixed phases. Those finite checks corroborate the recurrence; (98.2), the periodic exclusion, and the strict gap are the all-word arguments above.
+
+This is an ordinary mathematics append. It preserves the earlier manuscript bytes, authorship, numbering, source metadata, and licenses. It does not assert Lean verification, universal quadratic-field membership, or a solution of unrestricted Q6.1/Q6.2. The new claims remain outstanding for owner review.
+

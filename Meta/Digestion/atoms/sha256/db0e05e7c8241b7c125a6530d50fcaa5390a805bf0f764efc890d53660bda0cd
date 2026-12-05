@@ -1,0 +1,19 @@
+## 98. Exact finite-width two-speed relaxation and the irrational plateau
+
+Fix $K=\mathbb Q(\sqrt2)$, two positive loop speeds $p\le q$, width $L=2R>0$, and positive switch costs $c_A,c_B$ with $C=c_A+c_B$. Alice has a $+p$ loop at $A$, a $-q$ loop at $B$, and the two zero-displacement switches. Bob has the original complete two-vertex graph, with both endpoints free. The Alice start is a prescribed vertex $v_0\in\{A,B\}$ and the initial physical difference is $x=0$; the terminal Alice vertex and terminal Bob vertex remain free. A loop loses half its actual clipping, a switch loses its displayed cost, and the physical terminal correction is $|x|/2$. Write $V_R(v_0)$ for the limiting literal payoff per edge, and write $\mathcal L(w)$ for the negative of the literal payoff of a word $w$.
+
+Put
+
+$$
+M=\left\lfloor\frac Lq\right\rfloor,\qquad r=L-Mq,\qquad\epsilon=q-r,\qquad
+D_0=2+\left(1+\frac qp\right)M,\qquad D_1=2+\frac Lp+M+1,
+$$
+
+and
+
+$$
+v_0^*=\frac C{D_0},\qquad v_1^*=\frac{C+\epsilon/2}{D_1},\qquad
+v^*=\min\left(\frac p2,v_0^*,v_1^*\right).
+\tag{98.1}
+$$
+

@@ -1,0 +1,20 @@
+**Proposition 98.3 (Irrational periodic exclusion on the strict plateau).** Assume $M\ge1$, $p/q\notin\mathbb Q$, $r\ge p$, and
+
+$$
+v_0^*<\min(p/2,v_1^*).
+\tag{98.6}
+$$
+
+No ultimately periodic original Alice word, with either prescribed starting vertex and the literal free-endpoint Bob objective, has rate $-v_0^*$.
+
+**Proof.** A period without both switches is eventually one-directional and has loss rate at least $p/2>v_0^*$. For a period containing switches, remove the telescoping term in (98.4). Every round deficit is nonnegative and is zero only if $b=M$ and $z_A=z_B=0$: for $b<M$ its slack is at least $v_0^*(1+q/p)$, while for $b>M$ its minimum is at least $(v_1^*-v_0^*)D_1>0$. If one cyclic round has $b\ne M$, repetition has a fixed positive density of slack. Otherwise every round has $b=M$; then a period with no clipping has displacement $pa-qM$, which is nonzero by irrationality. Repeating it therefore forces clipping linearly, and the positive coefficient of clipping in (98.4) again gives a strict excess over $v_0^*$. A finite prefix and the terminal correction do not alter the rate. $\square$
+
+For the exact example $p=1$, $q=\sqrt2$, $L=4$, one has
+
+$$
+M=2,\quad r=4-2\sqrt2,\quad\epsilon=3\sqrt2-4,\quad
+D_0=4+2\sqrt2,\quad D_1=9.
+$$
+
+Thus $v_0^*=C/(4+2\sqrt2)$ and $v_1^*=(C+(3\sqrt2-4)/2)/9$. For $C=1/4$, $v_0^*<v_1^*$ and the strict plateau is aperiodic; for $C=1$, $v_1^*<v_0^*$ and the nine-edge clipped cycle is periodic and attains $-v_1^*$.
+
