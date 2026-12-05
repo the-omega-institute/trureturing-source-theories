@@ -1,0 +1,438 @@
+Ordinary Petz: two independent flat scales, supported chemical coherences,
+and the logarithmic cost of an extra source coherence
+2026-12-05. Ordinary finite-dimensional analytic proof, not Lean evidence.
+
+RESULT AND FIRST REMAINING GAP
+
+No physical score above six is obtained and unrestricted C(2)=6 is not
+proved. The new scoped result below extends the specified flat family of
+Continuation IV §§360–361 in two ways: independent lower-block source
+and reference chemical directions, and ALL joint rates of the retained
+boundary t and reference deformation e. Neither t/e nor e/t is bounded.
+An additional arbitrary complex source-coherence direction is also
+included and its first failure is identified by the true Umegaki loss.
+
+For the explicit physical family (1) below, with fixed faithful A and
+fixed matrix directions, and tau=(te)^12:
+
+* If the extra source-coherence matrix Z is nonzero, then
+  Delta/[t^2 e^2 log(t^-2)] -> Tr Z A^-1 Z* > 0,
+  ||rho-Y||_1=O(te), and the actual score tends to zero.
+* If Z=0 and G>0, then Delta/(t^2 e^2)->G and the actual score tends to
+  ||[[0,-T],[-T*,V-U]]||_1^2/G <= 4+2 beta_A(D) <= 6.
+  If D=0 the upper coefficient is four. If [A,D] is nonzero, beta<1;
+  there is a neighborhood containing EVERY joint t,e path in which
+  the actual finite-state score is at most 5+beta<6.
+* In the sharp commuting two-flag branch, the already published
+  two-variable expansions imply, without any comparability of t,e,
+  score=6-6e^2-4(1-k^2)t^2+o(e^2+t^2)<6.
+  Thus even its vanishing leading gap does not permit an excess on
+  any joint rate in this branch.
+
+All finite states and their actual retained marginals are faithful.
+All source/reference coherences below are entries of these very states.
+No Gibbs comparator is identified with the source, and no proxy score
+or entropy with a rank-one reference is evaluated.
+
+The first gap after these results is explicit. With commuting D the
+extended coherent family has only a leading upper bound six; its
+higher nonlinear coefficient for general U,V,C,W is not established.
+Also not controlled are parameter-dependent directions (including a
+shrinking Z tuned to log t), a degenerating environmental A, or arbitrary
+higher jets. The fixed nonzero-Z logarithmic theorem is not asserted
+uniform in Z approaching zero. These gaps leave the unrestricted
+physical strict-seed problem open.
+
+PROVENANCE AND COMPARISON
+
+The shared checkout identities were read, with GIT_NO_LAZY_FETCH=1 and
+GIT_OPTIONAL_LOCKS=0, and matched exactly:
+  main   9421942dbd5dc6c552c260985ac3447ff267ed5b
+  Theory 79d29999d346bd10620123527cfc1f872f3936d2.
+No checkout was changed and no Git write or network call was made.
+
+Sources actually opened before the proof:
+  Theory/docs/develop/theory/
+    ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md,
+    particularly §§318–319, 350–355, 360–362 and the exact-score scope
+    in §§366–370;
+  ../petz-strict-excess-hierarchy-20261205/proof.txt and check.py;
+  ../petz-conditional-modular-frontier-20261205/coherence/proof.txt;
+  ../next-petz-direct-gibbs-trace-20261205/proof.txt §§5b–5c;
+  ../wu-phase-complete-orbit-20261205/wu-discord-frontier-20261205/
+    petz-exact-score-twins.txt and petz-same-data-twin.txt;
+  main/D5/S3/Quantum/Recovery/ReferencePetzChannel.lean,
+    completed_reference_petz_channel, read only, not compiled.
+
+The hierarchy's local/fixed-P and iterated-boundary optima are inherited,
+not new claims. The latest exact-score twin remains conditional on one
+actual above-six seed. It supplies no seed for the present argument.
+The fixed-faithful graph collapse, resolvent entropy method, beta
+inequality and the sharp scalar bivariate expansions are inherited from
+§§360–362 and their authored coherence companion. The additions here
+are the physical family with independent U,V and an actual extra Z,
+the uniform two-scale analysis, the joint contraction bound including
+V-U, and the all-relative-rate consequences. This is a scope comparison
+against those read sources, not a historical-priority claim.
+
+The existing main declaration supplies the supported/completed channel
+convention. Here Q is faithful at every finite parameter, so its
+completion term vanishes. All estimates below are proved as ordinary
+matrix mathematics; no fresh formal/kernel or official acceptance is
+claimed. Hashes of source bytes read are in provenance.json.
+
+1. THE EXACT PHYSICAL OBJECTS
+
+Use retained-first order on C^2 tensor E, for fixed finite E. Fix a
+faithful environmental density A, Hermitian trace-zero matrices
+C,D,U,V, arbitrary complex matrices W,Z with Tr W=Tr Z=0, and 0<k<1.
+Put q=1-k^2, s=sqrt(1-t^2). For small positive t,e set
+
+  A_t=A+te V,   C_e=A+e C,   B_e=A+e D,
+  P_t=[[t^2,kts],[kts,s^2]], Q_tau=diag(1-tau,tau),
+
+  rho=[[t^2(k^2 A_t+q C_e), kts A_t+te Z],
+       [kts A_t+te Z*,          s^2 A_t]],
+  M  =[[B_e,te W],[te W*,A+te U]],
+  sigma=(sqrt(Q_tau) tensor I) M (sqrt(Q_tau) tensor I),
+  tau=(te)^12.                                               (1)
+
+In (1), the lower-left block is the adjoint of the upper-right block:
+kts A_t+te Z*. All densities are normalized and
+
+  Tr_E rho=P_t, Tr_E sigma=Q_tau, det P_t=q t^2 s^2>0          (2)
+
+EXACTLY. This uses the stated traces, not a numerical correction.
+The bottom pivot of rho is positive; its Schur complement divided by
+t^2 is exactly
+
+  q C_e-(ke/s)(Z+Z*)-(e^2/s^2)Z A_t^-1 Z*.                   (3)
+
+The reference Schur complement is
+
+  F=A+te U-t^2e^2 W* B_e^-1 W.                               (4)
+
+For all sufficiently small t,e, (3) is close to qA and (4) to A,
+uniformly for t in a small interval. They are positive. Hence rho,M,
+sigma,P_t,Q_tau are faithful physical states at finite parameters.
+The channel is the genuine environmental partial trace. Define ONLY
+
+  Y=sqrt(sigma)(Q_tau^-1/2 P_t Q_tau^-1/2 tensor I)sqrt(sigma),
+  Delta=Tr rho(log rho-log sigma)
+                   -Tr P_t(log P_t-log Q_tau).              (5)
+
+The directions U,V permit noncommuting supported environmental density
+changes independently in source and reference. They also represent
+arbitrary normalized chemical log-field tangents: for traceless V,
+H=D log_A[V] obeys Tr AH=Tr V=0 and
+D exp_logA[H]=V. Thus the coherences are actual physical tangent
+entries; a chemical field is not substituted for an actual marginal.
+
+2. REFERENCE COLLAPSE WITH A SAFE EXPLICIT SCHEDULE
+
+On the fixed faithful neighborhood containing M, the graph/root
+calculation of §360 gives uniformly
+
+  K_0=[[sqrt(B_e), B_e^-1/2 te W],[0,sqrt(F)]],
+  sqrt(sigma)(Q_tau^-1/2 tensor I)=K_0+O(sqrt(tau)).           (6)
+
+The collapsed logarithm has diagonal blocks log B_e and log F after
+subtracting the scalar low log tau. Its operator-norm error is
+O(sqrt(tau)(1+|log tau|)). To recall why: write a=sqrt(tau/(1-tau))
+and divide the reference by 1-tau. The low invariant graph [aL;I]
+solves B_e L+te W=a^2 L(te W*L+A+te U), with
+L=-B_e^-1 te W+O(a^2), uniformly. Orthogonal graph compression gives
+high block B_e+O(a^2) and low block a^2(F+O(a^2)). The projection
+rotation is O(a); log calculus costs O(a(1+|log a|)); the root block
+equations give (6). All environmental spectral floors used here
+are fixed positive constants. They are not asserted when A degenerates.
+
+Using (2) to cancel the scalar logarithm exactly, define
+
+  N_0=||rho-K_0(P_t tensor I)K_0*||_1,
+  Delta_0=Tr rho log rho-Tr P_t log P_t
+     -t^2 Tr(k^2 A_t+q C_e)log B_e-s^2 Tr A_t log F.          (7)
+
+Then the true quantities (5) satisfy
+
+  |N-N_0|=O(sqrt(tau)),
+  |Delta-Delta_0|=O(sqrt(tau)(1+|log tau|)).                  (8)
+
+The symbols (7) denote limits of faithful finite-reference expressions,
+not entropies at tau=0. For tau=(te)^12,
+
+  sqrt(tau)(1+|log tau|)/(t^2e^2)
+       =(te)^4(1+12|log(te)|)->0                            (9)
+
+on EVERY joint t,e->0. No relative-rate assumption was made.
+
+3. UNIFORM ENTROPY EXPANSION; WHY A NEW SOURCE COHERENCE FAILS
+
+At e=0 put rho_0=P_t tensor A. The source in (1) is exactly affine:
+
+  rho=rho_0+e H_t,
+  H_t=t P_t tensor V+q t^2 |0><0| tensor(C-tV)
+                        +t[[0,Z],[Z*,0]].                 (10)
+
+There is a constant c independent of small t with
+-c rho_0 <= H_t <= c rho_0. A useful exact verification uses
+L_t=[[t sqrt(q),kt],[0,s]], P_t=L_t L_t*. Under congruence by L_t^-1,
+the first two terms in (10) become t I tensor V and
+|0><0| tensor(C-tV). The last becomes
+
+  [[-k(Z+Z*)/(qs), Z/(s sqrt(q))],
+   [Z*/(s sqrt(q)),                0]].                    (11)
+
+These matrices are uniformly bounded relative to I tensor A.
+Consequently the entropy Taylor estimate is uniform even though
+lambda_min(rho_0) tends to zero:
+
+  Tr rho log rho=Tr rho_0 log rho_0
+       +e Tr H_t log rho_0+(e^2/2) Hcal_t
+       +O(e^3 Hcal_t),
+  Hcal_t=Tr H_t D log_(rho_0)[H_t].                         (12)
+
+For completeness, the Hessian is the integral of
+Tr H_t(X+xI)^-1 H_t(X+xI)^-1 for x>0. For X=rho_0+uH_t,
+resolvent comparison bounds the associated positive quadratic form
+between (1+O(|u|)) times its value at rho_0. This is valid for
+indefinite H_t: vectorization gives the positive tensor product of
+one resolvent transpose and the other resolvent. Integrating twice
+proves the remainder in (12), with no inverse small-eigenvalue loss.
+All first derivatives in Delta_0 cancel exactly. The source term is
+paired with log P_t tensor I+I tensor log A; trace-zero C,U,V,Z kill
+the marginal terms. The remaining source derivative cancels its
+pairing with log A in the two reference terms. Derivatives of log B
+and log F paired with A give Tr D=Tr U=0.
+
+Diagonalize P_t. Its eigenvalues and 0-coordinate weights obey
+lambda_-=qt^2+O(t^4), lambda_+=1+O(t^2),
+w_-=1+O(t^2), w_+=O(t^2). In a common environmental eigenbasis of A,
+use the exact logarithmic divided difference
+
+  l(x,y)=(log x-log y)/(x-y), l(x,x)=1/x.                   (13)
+
+If Z=0, the low-low, high-high and off-diagonal retained blocks of
+H_t in this basis are respectively
+
+  qt^2 C+O(t^4),   tV+O(t^3),   O(t^3).
+
+The corresponding terms in (12) give
+
+  Hcal_t/t^2 -> q b_A(C)+b_A(V),
+  b_A(H)=Tr H D log_A[H].                                 (14)
+
+For example the cross contribution is O(t^6(1+|log t|));
+the low-low denominator contributes 1/(qt^2) and the high-high
+denominator has a fixed floor. Thus Hcal_t=O(t^2), uniformly.
+
+If Z is nonzero, the retained low-high block instead has leading
+t Z+O(t^3). Its divided difference is
+log(t^-2)/a_j+O(1), for fixed environmental eigenvalues a_j>0.
+The two adjoint cross blocks therefore give
+
+  Hcal_t=2t^2 h_Z log(t^-2)+O(t^2),
+  h_Z=Tr Z A^-1 Z*=||Z A^-1/2||_HS^2>0.                   (15)
+
+The new low-low block is still O(t^2), hence costs only O(t^2).
+The reference's e^2 coefficient is O(t^2), with remainder O(t^2e^3);
+there is no log t in it. Combining (12), (15), and the exact first
+cancellation proves uniformly
+
+  Delta_0/(t^2e^2)=h_Z log(t^-2)+O(1)+O(e(1+|log t|)).      (16)
+
+After division by log(t^-2), (8)–(9) give the first result claimed.
+This proves a positive true entropy penalty, not merely a failure
+of an approximate Schur inequality.
+
+4. THE ALIGNED COEFFICIENT WITH INDEPENDENT CHEMICAL COHERENCES
+
+Assume Z=0. Define S_A(D)=D sqrt_A[D], so
+sqrt(A)S_A(D)+S_A(D)sqrt(A)=D, and set
+
+  E_W=Tr W* A^-1 W,
+  G=(k^2/2)b_A(D)+(q/2)b_A(C-D)+E_W+(1/2)b_A(V-U),
+  T=k S_A(D)sqrt(A)+A^-1/2 W sqrt(A).                      (17)
+
+We claim the uniform two-variable limit
+
+  Delta/(t^2e^2)->G.                                      (18)
+
+Here is the coefficient calculation, including the new lower blocks.
+In -t^2 Tr(k^2 A_t+q C_e)log B_e, the e^2 coefficient divided by
+t^2 is
+
+  b_A(D)/2-Tr(k^2 tV+q C) D log_A[D].
+
+In -s^2 Tr A_t log F it is
+
+  s^2[E_W+b_A(U)/2-Tr V D log_A[U]].
+
+These identities use Tr A D log_A[H]=Tr H and
+Tr A D^2 log_A[H,H]=-b_A(H). The latter follows by twice
+differentiating Tr(A+xH)log(A+xH). The first terms of (12) cancel
+as already checked, and (14) supplies the source e^2 coefficient.
+Taking t->0 yields exactly G after completing the two BKM squares.
+The uniform source remainder is O(t^2e^3) by (12)–(14). The upper
+reference remainder is O(t^2e^3). For the lower reference, its
+nonlinearity is te U-t^2e^2 W* B_e^-1 W; its third-order remainder,
+including the varying A_t, is also O(t^2e^3), uniformly. Thus
+Delta_0/(t^2e^2)=G+o_t(1)+O(e), proving (18) by (8)–(9).
+If G>0 this also proves positivity of the ACTUAL loss uniformly
+for small positive t,e.
+
+Multiplication of the ACTUAL triangular return (6) gives, for the
+residual divided by te,
+
+  (rho-K_0(P_t tensor I)K_0*)/(te)
+        -> R=[[0,-T],[-T*,V-U]].                           (19)
+
+Indeed sqrt(B_e)=sqrt(A)+e S_A(D)+O(e^2),
+sqrt(F)=sqrt(A)+te S_A(U)+O(t^2e^2), and A_t=A+te V.
+The upper-right leading residual is -te T; the lower-right is
+te(V-U)+O(t^2e^2); the upper-left residual is O(t^2e).
+All other off-diagonal terms are O(t^2e+te^2). These vanish after
+dividing by te, for arbitrary relative t,e. Equations (8)–(9)
+prove (19) for the genuine finite-tau return as well.
+When Z is nonzero, its upper-right contribution simply adds Z in
+(19); in particular N=O(te). Together with (16) this proves score->0.
+For Z=0 and G>0, (18)–(19) prove the asserted exact score limit.
+
+5. JOINT HELSTROM/FEASIBILITY BOUND; THE NEW LOWER BLOCK DOES NOT ADD TWO
+
+For D nonzero set beta=4 Tr S_A(D)^2/b_A(D). In an eigenbasis of A,
+the two quadratic coefficients are 1/(sqrt(a)+sqrt(b))^2 and
+(log a-log b)/(a-b). The exact scalar inequality
+
+  4/(sqrt(a)+sqrt(b))^2 <= (log a-log b)/(a-b)               (20)
+
+is strict at a!=b. For x=sqrt(a/b)>1 it is
+log x>=2(x-1)/(x+1); the difference has derivative
+(x-1)^2/[x(x+1)^2]>0 and vanishes at one. Symmetry handles x<1.
+Thus 0<beta<=1, with beta<1 exactly when [A,D] is nonzero.
+
+Test R of (19) against an arbitrary Hermitian contraction
+H=[[H00,B],[B*,J]]. Its lower-right contraction condition gives
+
+  x=Tr A B*B>=0, y=Tr A J^2>=0, x+y<=1.                   (21)
+
+Schatten Cauchy–Schwarz gives
+
+  |Tr B* S_A(D)sqrt(A)| <= sqrt(x Tr S_A(D)^2),
+  |Tr B* A^-1/2 W sqrt(A)| <= sqrt(x E_W).
+
+For Hdiff=V-U, the BKM dual inequality and logarithmic mean <=
+arithmetic mean give
+
+  |Tr J Hdiff| <= sqrt(b_A(Hdiff) Tr J K_A(J))
+               <= sqrt(b_A(Hdiff) y),
+  K_A(J)=integral_0^1 A^u J A^(1-u) du.
+
+Put d=k^2 b_A(D)/2, j=b_A(Hdiff)/2. Consequently
+
+  |Tr H R| <= sqrt(2 beta x d)+sqrt(4x E_W)+sqrt(2y j),
+  |Tr H R|^2 <= [(4+2 beta)x+2y](d+E_W+j)
+             <= (4+2 beta)G.                              (22)
+
+The last step includes the unused nonnegative q b_A(C-D)/2.
+Take the supremum over H to get ||R||_1^2<= (4+2beta)G.
+If D=0 the first term is absent and the same proof gives four.
+This calculation uses the SAME joint contraction for the off-diagonal
+return error and lower chemical mismatch. Adding their separately
+optimized norms would produce a spurious larger coefficient.
+
+If [A,D]!=0, (18) and (22) give a uniform finite-state consequence:
+there exists r>0 such that, for EVERY 0<t,e<r with tau=(te)^12,
+Delta>0 and score<=5+beta<6. This is a nonlinear physical bound in
+an entire two-dimensional neighborhood, not a surrogate tangent score.
+The existence of r follows from the uniform limits proved above; no
+numerical value of r is certified. The case D=0,G>0 similarly has a
+uniform eventual upper bound five. When beta=1 the limit alone does
+not provide a signed finite-state conclusion.
+
+6. THE SHARP COMMUTING BRANCH: EVERY JOINT RATE IS STILL BELOW SIX
+
+Take E=C^2, A=I/2, C=D=diag(-1,1), W=kD, U=V=Z=0.
+Then (1) is, after permutation, exactly (362.1), with p=t^2.
+It has G=6k^2 and ||R||_1^2=36k^2, so its limiting score is six.
+The following inherited bivariate expansions from (362.3) are what
+supply a strict finite sign, rather than an invalid division at G=0:
+
+  Delta_0/(k^2 p e^2)
+    =6+20e^2-(4+2q)p+O(e^4+pe^2+p^2(1+|log p|)),
+  N_0^2/(k^2 p e^2)
+    =36+84e^2-(24+36q)p+O(e^4+pe^2+p^2).                  (23)
+
+These estimates hold on a two-variable neighborhood, not only on the
+published specialization p=re^2. Their source and exact coefficients
+were checked as follows. For flags j=+/-1 let a=1/2,
+b_j=a-je, c_j=-jk sqrt(p)e, h=k sqrt(p(1-p)). Their actual source
+blocks have diagonal p(a-jqe), a(1-p), and off-diagonal ah.
+Their traces/determinants are a-jqpe and qp(1-p)ab_j.
+The small eigenvalue of P is lambda=qp-qk^2p^2+O(p^3).
+The source small eigenvalues differ from b_j lambda by
+p^3 R_j(p,e); R_j(p,0)=0 and the summed difference is O(p^3e^2).
+Therefore the summed x log x remainder is
+O(p^3e^2(1+|log p|)), with an ACTUAL e^2 factor. The source entropy
+increment is
+lambda sum_j b_j log(b_j/a)+O(p^3e^2(1+|log p|)).
+Here sum b_j log(b_j/a)=2e^2+4e^4/3+O(e^6).
+Adding the exact log b_j and log(a-k^2pe^2/b_j) terms of (7)
+gives the first line of (23), without discarding a p log p term.
+
+For the norm, each block residual has negative determinant for all
+small p,e>0 after normalization by k sqrt(p)e. Its squared norm is
+therefore determined by the diagonal difference and off-diagonal
+entry, and the normalized total squared norm is analytic and even in
+e. Its e-axis is
+4T(e)^2/e^2=36+84e^2+O(e^4), where
+T(e)=sqrt(a)[(a+2e)/sqrt(a+e)-(a-2e)/sqrt(a-e)].
+Its p-axis is 4(1+2sqrt(1-p))^2(1-qp)
+=36-(24+36q)p+O(p^2). This proves the second line of (23).
+check.py independently checks these two axes, source determinants,
+marginal identities and the exact Schur complement symbolically.
+
+Dividing (23), now with p=t^2, yields
+
+  N_0^2/Delta_0=6-6e^2-4qt^2
+        +O(e^4+t^2e^2+t^4(1+|log t|)).                    (24)
+
+The remainder in (24) is o(e^2+t^2) on EVERY joint t,e->0.
+By (8), reference collapse changes the score by
+O((te)^4(1+|log(te)|))+O((te)^5), also o(e^2+t^2),
+since e^2+t^2>=2te. Hence the ACTUAL score is
+
+  N^2/Delta=6-6e^2-4qt^2+o(e^2+t^2)<6                   (25)
+
+uniformly in the joint neighborhood. Delta~6k^2t^2e^2>0.
+This excludes all relative rates in this specified sharp branch;
+it does not optimize extra source/coupling directions depending on t,e.
+The bivariate coefficients themselves are inherited; removing the
+comparability restriction and combining them with the explicit
+uniform physical schedule are the consequences established here.
+
+VALIDATION AND SIDE EFFECTS
+
+check.py was executed with /opt/homebrew/bin/python3.12 (Python 3.12.13).
+Its exact symbolic checks passed. check-output.txt and checks.json also
+contain direct full-matrix logarithms and roots at 200 decimal digits,
+using genuinely complex source/reference directions, exact specified
+marginals, positive spectra and the recomputed ordinary return.
+These finite decimal replays corroborate the formulas; they are not
+outward-rounded certificates and do not prove the uniform estimates.
+The proof of those estimates is the analytic calculation above.
+
+The general coherent example has limit 4.2244807920... and bound
+5.9511829255...; its lower chemical mismatch is nonzero and complex.
+For the sharp branch, the three different schedules t=sqrt(e), t=e,
+and t=e^2 at e=0.01 have actual scores below six and agree with (25).
+Nonzero-Z replays show the positive logarithmic cost. The last digits
+of numerical values carry no certified rounding claim.
+
+Only this assigned durable directory and the assigned runner attempt
+outputs were written. No worker, worktree, download, Lean job, Git
+mutation or publication was created. There is no background computation
+left running. The proof, checker and evidence are retained in this
+durable directory as the worker-owned deliverable; no temporary source
+tree or downloaded package requires cleanup. The runner result and
+sentinel are published atomically at the specified attempt path.

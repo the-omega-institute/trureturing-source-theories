@@ -1,0 +1,20 @@
+**Definition 372.1 (physical family and actual score).** Let $E$ be finite dimensional, $A>0$ a density on $E$, $0<k<1$, $q=1-k^2$, and $s=\sqrt{1-t^2}$. Fix Hermitian traceless $C,D,U,V$, complex traceless $W,Z$, and positive $t,e$. Set
+
+$$
+\begin{aligned}
+A_t&=A+teV,& C_e&=A+eC,& B_e&=A+eD,\\
+P_t&=\begin{pmatrix}t^2&kts\\kts&s^2\end{pmatrix},&
+Q_\tau&=\operatorname{diag}(1-\tau,\tau),&\tau&=(te)^{12},\\
+\rho&=\begin{pmatrix}t^2(k^2A_t+qC_e)&ktsA_t+teZ\\ktsA_t+teZ^*&s^2A_t\end{pmatrix},\\
+M&=\begin{pmatrix}B_e&teW\\teW^*&A+teU\end{pmatrix},&
+\sigma&=(\sqrt{Q_\tau}\otimes I)M(\sqrt{Q_\tau}\otimes I),\\
+Y&=\sqrt\sigma(Q_\tau^{-1/2}P_tQ_\tau^{-1/2}\otimes I)\sqrt\sigma,\\
+\Delta&=\operatorname{Tr}\rho(\log\rho-\log\sigma)
+-\operatorname{Tr}P_t(\log P_t-\log Q_\tau),&
+N&=\|\rho-Y\|_1.
+\end{aligned}
+\tag{372.1}
+$$
+
+The actual score is $N^2/\Delta$ when $\Delta>0$; $M$ is a positive block matrix, not itself a normalized joint density.
+

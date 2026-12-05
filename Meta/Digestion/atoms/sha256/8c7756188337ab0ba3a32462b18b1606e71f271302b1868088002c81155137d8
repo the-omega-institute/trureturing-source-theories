@@ -1,0 +1,33 @@
+**Lemma 374.1 (relative entropy Taylor control).** Put $\rho_*=P_t\otimes A$ and $\rho=\rho_*+eH_t$. Then
+
+$$
+H_t=tP_t\otimes V+qt^2|0\rangle\langle0|\otimes(C-tV)
++t\begin{pmatrix}0&Z\\Z^*&0\end{pmatrix},
+$$
+
+and, uniformly in small $t$ and bounded $Z$,
+
+$$
+\operatorname{Tr}\rho\log\rho=\operatorname{Tr}\rho_*\log\rho_*
++e\operatorname{Tr}H_t\log\rho_*+\tfrac12e^2\mathcal H_t+O(e^3\mathcal H_t),
+\quad \mathcal H_t=\operatorname{Tr}H_tD\log_{\rho_*}[H_t].
+\tag{374.1}
+$$
+
+Proof. For $L_t=\left(\begin{smallmatrix}t\sqrt q&kt\\0&s\end{smallmatrix}\right)$, $P_t=L_tL_t^*$. Congruence by $L_t^{-1}\otimes I$ sends the first two terms of $H_t$ to $tI\otimes V$ and $|0\rangle\langle0|\otimes(C-tV)$; the third becomes
+
+$$
+\begin{pmatrix}-k(Z+Z^*)/(qs)&Z/(s\sqrt q)\\Z^*/(s\sqrt q)&0\end{pmatrix}.
+\tag{374.2}
+$$
+
+Consequently $-c\rho_*\le H_t\le c\rho_*$ uniformly. The Hessian of $\operatorname{Tr}X\log X$ is
+
+$$
+\operatorname{Tr}H D\log_X[H]
+=\int_0^\infty\operatorname{Tr}H(X+xI)^{-1}H(X+xI)^{-1}\,dx.
+\tag{374.3}
+$$
+
+For $X=\rho_*+uH_t$, resolvent comparison bounds this quadratic form by $1+O(|u|)$ times its value at $\rho_*$. This remains valid for indefinite $H_t$: vectorization makes the integrand the positive tensor product of one resolvent transpose and the other resolvent. Integrating twice proves (374.1) without inverse small-eigenvalue losses. $\square$
+

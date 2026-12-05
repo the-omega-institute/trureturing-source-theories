@@ -1,0 +1,32 @@
+**Theorem 375.1 (all-relative-rate aligned limit).** In §372 set $Z=0$. Define $S=D\sqrt{\phantom A}_A[D]$, so $\sqrt A S+S\sqrt A=D$, and
+
+$$
+\begin{aligned}
+b_A(H)&=\operatorname{Tr}H D\log_A[H],&E_W&=\operatorname{Tr}W^*A^{-1}W,\\
+G&=\tfrac{k^2}{2}b_A(D)+\tfrac q2b_A(C-D)+E_W+\tfrac12b_A(V-U),\\
+T&=kS\sqrt A+A^{-1/2}W\sqrt A,&
+R&=\begin{pmatrix}0&-T\\-T^*&V-U\end{pmatrix}.
+\end{aligned}
+\tag{375.1}
+$$
+
+Then $\Delta/(t^2e^2)\to G$ and $(\rho-Y)/(te)\to R$ jointly, without comparability between $t,e$. If $G>0$, the actual loss is positive throughout a sufficiently small positive rectangle and the actual score tends to $\|R\|_1^2/G$.
+
+Proof. In the basis used in §374, the low-low, high-high and off-diagonal retained blocks of $H_t$ are $qt^2C+O(t^4)$, $tV+O(t^3)$ and $O(t^3)$. Their divided differences give
+
+$$
+\mathcal H_t/t^2\longrightarrow qb_A(C)+b_A(V),\qquad \mathcal H_t=O(t^2).
+\tag{375.2}
+$$
+
+The cross contribution is $O(t^6(1+|\log t|))$. The low-low denominator is of order $t^2$, and the high-high denominator has a fixed floor. After division by $t^2$, the upper and lower reference $e^2$ coefficients are respectively
+
+$$
+\tfrac12b_A(D)-\operatorname{Tr}(k^2tV+qC)D\log_A[D],\quad
+s^2\bigl(E_W+\tfrac12b_A(U)-\operatorname{Tr}V D\log_A[U]\bigr).
+$$
+
+Here $\operatorname{Tr}AD^2\log_A[H,H]=-b_A(H)$, obtained by twice differentiating $\operatorname{Tr}(A+xH)\log(A+xH)$. Adding half of (375.2) and completing the BKM squares gives $G$. The source remainder is $O(t^2e^3)$ by (374.1). The upper reference remainder has the same bound. For the lower reference, its perturbation is $teU-t^2e^2W^*B_e^{-1}W$; its third-order terms, including the weight $A_t$, also have this bound. Thus $\Delta_0/(t^2e^2)=G+o_t(1)+O(e)$.
+
+Expand $\sqrt{B_e}=\sqrt A+eS+O(e^2)$ and $\sqrt F=\sqrt A+teD\sqrt{\phantom A}_A[U]+O(t^2e^2)$. The upper-left residual is $O(t^2e)$, the upper-right is $-teT+O(t^2e+te^2)$, and the lower-right is $te(V-U)+O(t^2e^2)$. Division by $te$ and (373.2)–(373.3) prove both limits. $\square$
+

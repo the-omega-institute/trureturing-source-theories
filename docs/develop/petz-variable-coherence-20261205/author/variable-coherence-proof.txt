@@ -1,0 +1,165 @@
+No strict excess from variable extra coherence in the sharp two-flag Petz branch
+
+Fix 0<k<1 and any finite constant M. In the faithful physical family
+(1) of ../petz-strict-physical-direction-20261205/proof.txt, take
+
+  E=C^2, A=I/2, C=D=diag(-1,1), W=kD, U=V=0,
+  tau=(t e)^12, q=1-k^2, s=sqrt(1-t^2).
+
+Here t,e>0 tend to zero independently. Allow the source-coherence
+matrix Z to be arbitrary complex and traceless with ||Z||_HS<=M,
+and to vary freely with t and e. Then for all sufficiently small
+positive t,e, uniformly over this range of Z, the actual ordinary
+Petz score is strictly less than six.
+
+Both finite states and their actual retained qubit marginals are
+faithful in this range by the positive Schur complements (3)-(4)
+of the preceding proof. We keep these actual states and the positive
+finite tau throughout. In particular the reference and the returned
+state Y are independent of Z, because the retained P_t stays fixed.
+The true loss is Delta(Z)=D(rho(Z)||sigma)-D(P_t||Q_tau)>0 whenever
+the resulting residual is nonzero, by equality in data processing
+and the ordinary Petz recovery theorem. The strict estimate below
+also proves Delta(Z)>0 directly even if the residual vanishes.
+
+1. Exact baseline and comparison function
+
+Use the inherited sharp commuting branch (25) at Z=0, for all
+joint rates. Write
+
+  R(Z)=(rho(Z)-Y)/(te)=R(0)+J_Z,
+  J_Z=[[0,Z],[Z*,0]],
+  F(Z)=Delta(Z)/(t^2e^2)-||R(Z)||_1^2/6.
+
+That baseline gives, for every sufficiently small t,e,
+
+  F(0)>=c_k(e^2+t^2),
+  R(0)=[[0,-3kD/2],[-3kD/2,0]]+O_k(t+e).               (1)
+
+For the first estimate, Delta(0)/(t^2 e^2) tends to 6k^2 and
+1-score(0)/6=e^2+(2q/3)t^2+o(e^2+t^2). For the second, the
+collapsed return in (6) of the preceding proof gives the displayed
+matrix by expanding the environmental square roots around I/2.
+Its O(sqrt(tau)) difference from the actual return, divided by te,
+is O((te)^5). This proves the rate in both parameters, used below.
+
+2. The linear signs at the sharp face cancel
+
+Let Z have real diagonal part z D; z is one real coordinate.
+Both rho(0) and sigma are block diagonal by the environmental
+label, with real symmetric retained blocks. Therefore the derivative
+of Delta in direction J_Z is sensitive only to this real diagonal
+part. The actual derivative of scaled loss is
+
+  D[Delta/(t^2e^2)](0)[Z]
+     = 2 z/(te) sum_(d=±1) d (log rho_d-log sigma_d)_01.   (2)
+
+This is the trace derivative of x log x, with the linear identity
+part zero and both retained marginals fixed. Here the source block
+has diagonals t^2(a+q e d), a s^2, off-diagonal a k t s, and a=1/2.
+Its trace is a+q t^2 e d and determinant q t^2 s^2 a(a+e d).
+The two positive eigenvalues are
+
+  lambda_+=a+O_k(t^2),  lambda_-=t^2 L_-(t^2,e d),
+  L_-(0,h)=q(a+h).
+
+To interpret the errors uniformly and differentiate in h, lambda_+
+is analytic near (t^2,h)=(0,0) by the two-by-two quadratic formula
+with discriminant a^2>0 at t=0. The function L_- is analytic and
+has a positive floor because lambda_-=det/lambda_+. In particular
+the divided log coefficient of the source block is
+
+  (log lambda_+-log lambda_-)/(lambda_+-lambda_-)
+    = [log(a)-log(q(a+h))+log(t^-2)]/a
+       + O_k(t^2(1+log(t^-2))),
+
+where the remainder and its h derivative obey the same bound
+uniformly near h=0. This follows by factoring the positive eigenvalues
+as above and differentiating the analytic bounded coefficients.
+The off-diagonal entry of log rho_d is a k t s times this coefficient.
+Thus its d-weighted sum equals
+
+  -k t s log((a+e)/(a-e)) + O_k(te t^2(1+log(t^-2))).       (3)
+
+Each actual reference block has off-diagonal entry O_k(sqrt(tau) te)
+and eigenvalues separated by a fixed positive gap, with smallest
+eigenvalue comparable to tau. The corresponding logarithmic divided
+difference is O_k(1+|log tau|). Its contribution in (2) is consequently
+O_k(|z| sqrt(tau)(1+|log tau|)). With tau=(te)^12 this is O_k(|z|(t+e)).
+Equations (2)-(3) and log((a+e)/(a-e))=4e+O(e^3) now give
+
+  D[Delta/(t^2e^2)](0)[Z]=-8k z+O_k((t+e)||Z||_HS),       (4)
+
+using t^2(1+log(t^-2))=O(t).
+
+The first derivative of the trace norm at an invertible Hermitian
+matrix R is Tr(sign(R) J_Z). The limiting R in (1) has trace norm
+6k, and its sign is [[0,-D],[-D,0]]. Thus the derivative of
+||R||_1^2/6 at the limit is also -8k z. The sign and trace norm
+are smooth with bounded derivatives in a fixed neighborhood of
+this invertible R. By (1), their actual derivative differs by
+O_k((t+e)||Z||_HS). We obtain the uniform cancellation bound
+
+  |DF(0)[Z]|<=C_k(t+e)||Z||_HS.                           (5)
+
+There is no e-dependent or t-dependent restriction on the direction Z.
+
+3. A uniform logarithmic lower bound for the loss Hessian
+
+Put rho_*=P_t tensor I/2. The comparison (11) of the preceding
+proof applies uniformly to all ||Z||_HS<=M. Thus
+
+  (1-C_{k,M} e) rho_* <= rho(Z) <= (1+C_{k,M} e) rho_*.
+
+The Hessian in any Z direction H, of Delta normalized by t^2e^2,
+is Tr J_H D log_(rho(Z))[J_H], because the reference terms are
+linear in rho. Uniform resolvent comparison in vectorized form
+gives a lower bound (1+C_{k,M}e)^(-2) times the same Hessian
+form at rho_*. The exponent -2 suffices by comparing both
+resolvents at each positive shift under the trace integral.
+
+The eigenvalues of the retained P_t are comparable to t^2 and 1,
+respectively. Its diagonalizing real rotation tends to the
+identity in the low-first coordinates, with angle O_k(t).
+The low-high block of J_H in that frame differs from H by
+O_k(t^2)||H||_HS. This follows by multiplying a two-by-two real
+rotation, which gives cos^2(angle) H-sin^2(angle)H*. The
+divided difference of log between the two eigenvalues of
+rho_* is bounded below by c_k log(t^-2) since both environmental
+eigenvalues are a. The two retained cross blocks alone give
+
+  D^2[Delta/(t^2e^2)](Z)[H,H]
+      >= c_k log(t^-2)||H||_HS^2                         (6)
+
+uniformly for all bounded Z and small e,t. All other Hessian
+terms are nonnegative.
+
+4. Uniform strict finite-state conclusion
+
+In a fixed sufficiently small ball ||Z||_HS<=delta_k, the matrices
+R(Z) remain uniformly invertible by (1). The Hessian of
+||R(Z)||_1^2/6 is uniformly bounded in this ball. Subtracting
+this bound in (6), taking t smaller if necessary, and integrating
+along [0,Z] gives
+
+  F(Z)>= c_k'(t^2+e^2)
+             -C_k(t+e)||Z||_HS+c_k'' log(t^-2)||Z||_HS^2.
+
+Completing the square lowers the first term by at most a constant
+times (t+e)^2/log(t^-2), which is o(t^2+e^2) uniformly in e.
+Thus F(Z)>0 throughout the small ball. For delta_k<=||Z||_HS<=M,
+integrate (6) for the loss alone. Its derivative at zero is
+bounded by (4), its value tends to 6k^2, and the integrated
+positive logarithmic term diverges uniformly on this annulus.
+The residual norms remain uniformly bounded by their explicit
+affine formula. Hence F(Z)>0 there as well.
+
+This proves Delta(Z)>0 and the score strictly below six for
+every bounded variable extra coherence in the stated sharp
+physical family. It includes arbitrary inverse-logarithmic
+tuning, arbitrary relative rates of t and e, and follows the
+same actual faithful states. The starting strict baseline and
+reference collapse are supplied by the credited two-flag proof.
+The new ingredients are the finite-rate cancellation (5) and
+the uniform logarithmic Hessian (6). Other varying reference or
+chemical directions and the unrestricted C(2) remain open.

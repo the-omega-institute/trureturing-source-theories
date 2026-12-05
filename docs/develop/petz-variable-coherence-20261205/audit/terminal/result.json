@@ -1,0 +1,100 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "stage": "review",
+    "finding": "All decisive premises of the assigned bounded-variable-Z theorem survive independent derivation; no invalid inherited assumption or missing decisive remainder was found.",
+    "approved_claim": {
+      "quantifier": "For every fixed k in (0,1) and finite M>=0 there exists r(k,M)>0 such that for all 0<t,e<r and all complex traceless 2-by-2 Z with HS norm at most M, the true loss is positive and the actual ordinary Petz score is strictly below six.",
+      "family": "A=I/2; C=D=diag(-1,1); W=kD; U=V=0; tau=(te)^12; Z may vary arbitrarily with t,e.",
+      "relative_rate_restrictions": false,
+      "faithful_physical_states_and_actual_marginals_preserved": true
+    },
+    "decisive_checks": {
+      "baseline_margin": "F(0)=6k^2 e^2+4k^2(1-k^2)t^2+o(e^2+t^2), uniformly on the joint neighborhood.",
+      "entropy_remainder": "The low-root discrepancy is p^3 R(p,h); its flag sum is O(p^3 e^2), retaining the e^2 factor in the logarithmic entropy remainder.",
+      "loss_slope_at_zero": "-8kz+O_k((t+e)||Z||_HS), using a uniform h-derivative bound on the factored divided log.",
+      "squared_trace_norm_over_six_slope": "-8kz+O_k((t+e)||Z||_HS).",
+      "uniform_hessian": "D^2[Delta/(t^2e^2)](Z)[H,H] >= c(k,M) log(t^-2)||H||_HS^2 in all complex traceless directions.",
+      "true_reference_error": "With tau=(te)^12, the normalized loss and residual errors are o(e^2+t^2), without a t/e restriction.",
+      "strict_sign": "Square completion loses only O((e^2+t^2)/log(t^-2)) locally; uniform loss coercivity handles the remaining bounded annulus."
+    },
+    "original_manuscript_review": "The physical Schur complements, fixed-nonzero-Z logarithmic coefficient, aligned G coefficient, and joint contraction bound were also checked. Its G>0 and fixed-direction scope is retained.",
+    "first_unsettled_quantifier": "A uniform strict finite-state sign when the other commuting reference/coupling/chemical directions C,D,W,U,V vary, including saturation or vanishing-G cases, is not established. Unbounded Z, endpoint-varying k, degenerating A, arbitrary higher jets, and unrestricted C(2)=6 remain outside this result.",
+    "validation": {
+      "command": "/opt/homebrew/bin/python3.12 check_audit.py > check-output.txt 2>&1",
+      "exit_code": 0,
+      "exact_symbolic_identities": 28,
+      "complete_finite_physical_cases": 26,
+      "precision_decimal_digits": [
+        140,
+        274
+      ],
+      "six_dimensional_complex_traceless_hessian_checked": true,
+      "true_loss_roots_marginals_and_return_recomputed": true,
+      "numerical_scope": "Arbitrary-precision corroboration, not interval certificates. Uniformity is established analytically in audit.txt.",
+      "Lean_or_official_acceptance_claimed": false
+    },
+    "source_pins": {
+      "Main": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "Theory": "79d29999d346bd10620123527cfc1f872f3936d2"
+    },
+    "sources": [
+      {
+        "repository": "/Users/macstudio/omega/trureturing",
+        "pin": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+        "file": "D5/S3/Quantum/Recovery/ReferencePetzChannel.lean",
+        "sha256": "4234b51641421985a60effc013cafe40496303efac95fa43476be24a37d100aa",
+        "read_method": "pinned git show; lazy fetch disabled"
+      },
+      {
+        "repository": "/Users/macstudio/omega/trureturing-source-theories",
+        "pin": "79d29999d346bd10620123527cfc1f872f3936d2",
+        "file": "docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+        "sha256": "c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1",
+        "read_method": "pinned git show; lazy fetch disabled"
+      },
+      {
+        "file": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-variable-coherence-no-excess-20261205/proof.txt",
+        "sha256": "29cb6722989c7b728f85501933cbfc86f67f9d9bd8be835788237d4aa38dc530"
+      },
+      {
+        "file": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-physical-direction-20261205/proof.txt",
+        "sha256": "7753333a3896dfd2d098f7067742384ea912806baa25684ed371d814b6aab24c"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-variable-coherence-audit-20261205/audit.txt",
+        "bytes": 20061,
+        "sha256": "fdeaf593a750ad5a8999c47eb4620b7e7e52b9f7caa6c135be5141ba8b7fc3c8"
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-variable-coherence-audit-20261205/check_audit.py",
+        "bytes": 15706,
+        "sha256": "4e18ea2c28fedb0f08adf46db7c0c099a6608a314bef9d2e56fd40114356ada9"
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-variable-coherence-audit-20261205/check-output.txt",
+        "bytes": 2855,
+        "sha256": "3311aa844f092211129e1390024a9f4511a6b72fce1e68baf46581a31f3b59bd"
+      },
+      {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-variable-coherence-audit-20261205/check-results.json",
+        "bytes": 29087,
+        "sha256": "b9632c072530fba48f9f4008aa424abf27f40687c19da59629f4f00a7f9b167f"
+      }
+    ],
+    "side_effects": {
+      "shared_checkouts_modified": false,
+      "Git_writes": false,
+      "Lean": false,
+      "network_or_external_publication": false,
+      "messages_to_others": false,
+      "extra_seats": false,
+      "worktrees_created": false,
+      "background_jobs_remaining": false,
+      "temporary_material_cleanup": "No disposable tree, download, or cache was created. Requested audit and test evidence retained in the durable research directory; publication .tmp files are removed by atomic rename."
+    }
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-variable-coherence-audit-20261205/audit.txt"
+}

@@ -1,0 +1,9 @@
+{
+  "author_fresh_exit": 0,
+  "author_fresh_exact_symbolic_pass": true,
+  "author_fresh_200_digit_results_match_original": true,
+  "author_fresh_stdout_sha256": "1074d0b15cb7b6f8e201a7f16e5169e476659732632bba43b17717db487dbbef",
+  "audit_fresh_symbolic_count": 28,
+  "audit_exact_names_match_original": true,
+  "audit_fresh_stdout": "EXACT ALGEBRA PASS: 28 identities\n"
+}

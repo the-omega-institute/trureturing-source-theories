@@ -1,0 +1,26 @@
+**Theorem 374.2 (fixed nonzero extra coherence has a true logarithmic cost).** For fixed data of §372 with $Z\ne0$, on every joint path $t,e\downarrow0$,
+
+$$
+\frac{\Delta}{t^2e^2\log(t^{-2})}\longrightarrow
+h_Z=\operatorname{Tr}ZA^{-1}Z^*>0,\qquad N=O(te),\qquad N^2/\Delta\longrightarrow0.
+\tag{374.4}
+$$
+
+Proof. Diagonalize $P_t$, whose eigenvalues are $\lambda_-=qt^2+O(t^4)$, $\lambda_+=1+O(t^2)$, with $0$-coordinate weights $1+O(t^2)$ and $O(t^2)$. In an environmental eigenbasis of $A$, use
+
+$$
+\ell(x,y)=\frac{\log x-\log y}{x-y},\quad \ell(x,x)=x^{-1}.
+$$
+
+The retained low-high block of $H_t$ is $tZ+O(t^3)$ and its divided difference is $\log(t^{-2})/a_j+O(1)$ for high environmental eigenvalue $a_j$. The two adjoint cross blocks contribute $2t^2h_Z\log(t^{-2})+O(t^2)$; the low-low and high-high blocks cost $O(t^2)$. Thus $\mathcal H_t=2t^2h_Z\log(t^{-2})+O(t^2)$.
+
+All first derivatives of $\Delta_0$ cancel exactly: $\log\rho_*=\log P_t\otimes I+I\otimes\log A$, the retained marginal derivative is zero, the remaining source pairing with $\log A$ cancels the reference weights, and $\operatorname{Tr}AD\log_A[D]=\operatorname{Tr}D=0$, likewise for $U$. The reference second coefficient is $O(t^2)$ and its remainder $O(t^2e^3)$, with no $\log t$. Therefore
+
+$$
+\frac{\Delta_0}{t^2e^2}=h_Z\log(t^{-2})+O(1)+O(e(1+|\log t|)).
+$$
+
+Divide by $\log(t^{-2})$ and use (373.3). Multiplication of $K_0(P_t\otimes I)K_0^*$ gives residual $O(te)$, including the added $teZ$. Equation (373.2) transfers it to $Y$. $\square$
+
+This fixed-direction limit is not asserted uniformly as $Z\to0$; §§378–380 handle variable $Z$ in the sharp branch separately.
+

@@ -1,0 +1,18 @@
+**Lemma 379.1 (exact true-loss Hessian).** For fixed $k,M_0$, all sufficiently small positive $t,e$, every $\|Z\|_{\rm HS}\le M_0$ and every complex traceless $H$,
+
+$$
+D^2[\Delta/(t^2e^2)](Z)[H,H]
+\ge c_k\log(t^{-2})\|H\|_{\rm HS}^2.
+\tag{379.1}
+$$
+
+Proof. By the uniform congruence (374.2), with $\rho_*=P_t\otimes I/2$,
+
+$$
+(1-C_{k,M_0}e)\rho_*\le\rho(Z)\le(1+C_{k,M_0}e)\rho_*.
+$$
+
+Both actual marginals remain fixed; the reference contribution is affine in $\rho$. Since $D\rho[H]=teJ_H$, the normalized Hessian is exactly $\operatorname{Tr}J_HD\log_{\rho(Z)}[J_H]$. In (374.3), the resolvent of $\rho(Z)$ dominates $(1+C_{k,M_0}e)^{-1}$ times that of $\rho_*$ at each positive shift. Tensor-product comparison after vectorization gives a factor $(1+C_{k,M_0}e)^{-2}$ in the quadratic form, valid for every Hermitian $J_H$.
+
+The eigenvalues of $P_t$ are comparable to $t^2$ and one. A real rotation of angle $O_k(t)$ diagonalizes it. The low-high block of $J_H$ in that frame is $\cos^2\theta H-\sin^2\theta H^*$, which differs from $H$ by $O_k(t^2)\|H\|_{\rm HS}$. Since both environmental eigenvalues are $a=1/2$, the low-high log divided difference is at least $c_k\log(t^{-2})$. The two adjoint cross blocks alone prove (379.1); all other terms in the spectral Hessian sum are nonnegative. $\square$
+
