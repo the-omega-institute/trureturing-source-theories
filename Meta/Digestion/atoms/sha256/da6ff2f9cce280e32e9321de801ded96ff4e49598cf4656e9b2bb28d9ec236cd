@@ -1,0 +1,14 @@
+## 101. Exact terminating algorithm throughout the residual range $r\ge p$
+
+Put, with exact floor and endpoint equality,
+
+$$
+\begin{gathered}
+M=\lfloor L/q\rfloor,\quad r=L-Mq\in[0,q),\quad
+D_0=2+M(1+q/p),\quad G=1+r/p,\\
+\beta=(q-r)/2,\quad \lambda_0=C/D_0,\quad
+C_*=D_0\beta/G,\quad H=M(1+q/p)+L/p.
+\end{gathered}
+\tag{101.1}
+$$
+

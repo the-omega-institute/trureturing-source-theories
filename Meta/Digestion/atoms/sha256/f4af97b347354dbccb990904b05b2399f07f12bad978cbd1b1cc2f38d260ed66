@@ -1,0 +1,14 @@
+## 100. Physical conventions and a common reset-cycle cutoff
+
+Use the literal matrices and horizon convention of [§99](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#99-sharp-physical-profile-threshold-for-two-constant-speed-components) and the loss relaxation of [§98](MEYEROVITCH_YOUNG_ASSIGNMENT_THRESHOLD_AND_COUPLED_ROTATION_CONTINUATION_I.md#98-exact-finite-width-two-speed-relaxation-and-the-irrational-plateau). Thus $K=\mathbb Q(\sqrt2)$ has its positive real embedding, $0<p\le q$, $c_A,c_B,R>0$ belong to $K$, $L=2R$, and $C=c_A+c_B$. Alice has the two loops and two switches of §99, all of duration one; her initial vertex is prescribed and her terminal vertex is free. Bob's original complete two-state graph has both loops and **two free Bob endpoints**: his entire path is minimized offline, starting its min-plus row at $(0,0)$ and taking the minimum of its two final entries.
+
+Write $y=x+R\in[0,L]$, initially $L/2$. The physical loop updates are $y\mapsto\min(L,y+p)$ at $A$ and $y\mapsto\max(0,y-q)$ at $B$; switches preserve $y$. If $Z_A,Z_B$ are actual total overshoots, the additive mean loss and literal payoff are
+
+$$
+D(w)=c_As_{AB}+c_Bs_{BA}+\frac{Z_A+Z_B}{2},\qquad
+F(w)=-D(w)-\frac{|y_{\rm end}-L/2|}{2}.
+\tag{100.1}
+$$
+
+The correction is at most $L/4$. The original objective takes $n\to\infty$ at this fixed width, maximizing $F(w)$ over legal words of exactly $n$ edges. A turn, an endpoint contact or a reset supplies no additional stopping option. A reset below means a **strict physical clip**: its output profile is $u=(A,L)$ or $v=(B,0)$. Landing exactly at an endpoint is uncut. A reset fixes the projective difference, retaining the accumulated mean score; it does not restart Bob's minimization. Enumeration uses these actual width-$L$ transitions and both actual switches, with no instantaneous transport or substituted guard width.
+

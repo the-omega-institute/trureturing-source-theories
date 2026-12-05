@@ -1,0 +1,5 @@
+**Theorem 101.1 (All residuals $r\ge p$).** For every parameter choice above with $r\ge p$, a terminating exact algorithm computes $V_R\in K$ and decides eventual periodic attainment. Rational $p/q$, and $M=0$, use the finite physical-profile algorithm of Theorem 99.1. For irrational $p/q$ and $M\ge1$ the remaining algorithm is:
+
+1. If $\lambda_0\le p/2$ and $C\le C_*$, return $V_R=-\lambda_0$. An eventually periodic optimizer exists when $\lambda_0=p/2$; when $\lambda_0<p/2$, its existence is exactly the criterion of Theorem 102.1.
+2. Otherwise obtain a strict reset witness $\mu<\lambda_0$ as below and apply Lemma 100.1 with $\rho=\lambda_0$ and
+

@@ -1,0 +1,6 @@
+## 105. Source and remaining parameter range
+
+Meyerovitch and Young pose the original offline problem in §4 equation (6) and Question 6.1 of *Rationality and computability of the covering radius for sofic shifts*. [arXiv:2603.21449v1](https://arxiv.org/abs/2603.21449v1)
+
+For $r=0$ and $M=1$, the width is $L=q<p+q$ and §99 provides an exact finite solver. The remaining two-component range for the exact solver is irrational $p/q$ with $L\ge p+q$ and $0<r<p$ outside the previously computed sectors. General Q6.1 allows arbitrary primitive graph pairs.
+

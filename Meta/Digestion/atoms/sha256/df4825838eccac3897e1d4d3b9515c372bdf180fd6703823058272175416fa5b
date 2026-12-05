@@ -1,0 +1,32 @@
+**Lemma 100.1 (One-sided uncut estimate implies a finite reset cutoff).** Suppose $\rho>0$ and $K_0\ge0$ in $K$ satisfy
+
+$$
+D(w)\ge\rho |w|-K_0
+\tag{100.2}
+$$
+
+for every uncut segment from every physical profile. Given a legal closed physical word containing a strict clip, with witnessed loss rate $\mu<\rho$, put
+
+$$
+\kappa=K_0+\rho,\qquad
+N=\left\lfloor\frac{2\kappa}{\rho-\mu}\right\rfloor.
+\tag{100.3}
+$$
+
+Enumerate all positive-length legal physical words of length at most $N$ from $u$ and $v$ that return to their own starting profile, and minimize $D(w)/|w|$. This finite minimum $\lambda$ exists, belongs to $K$, is at most $\mu$, and is the global optimal loss rate. In particular $V_R=-\lambda$, and an eventually periodic original Alice word attains it from either prescribed start.
+
+**Proof.** A first-reset arrow starts at $u$ or $v$, has no strict clip before its last edge, and ends with that clip. Applying (100.2) before the last edge, whose loss is nonnegative, gives
+
+$$
+D(\text{arrow})\ge\rho\ell-\kappa.
+\tag{100.4}
+$$
+
+These arrows form a possibly infinite directed multigraph on exactly two reset profiles. A simple directed cycle has at most two arrows. If its duration is $T$ and rate at most $\mu$, summing (100.4) gives $(\rho-\mu)T\le2\kappa$, hence $T\le N$.
+
+Rotate the witnessed word at a strict-clip output. It is a closed reset walk, so a simple cycle in its decomposition has rate at most $\mu$ and is included in the enumeration. Every simple reset cycle of rate at most $\mu$ is included; every other one has rate greater than $\mu\ge\lambda$. Thus every reset cycle has loss at least $\lambda$ times its duration. Closed uncut words also have rate at least $\rho$, by applying (100.2) to arbitrary repetitions.
+
+For any word, separate the prefix through its first reset, its intervening reset walk, and its final uncut tail. Delete simple cycles from the reset walk. Its remaining path has at most one arrow, to which (100.4) applies; no bound on that arrow's duration is needed. The prefix satisfies the same estimate from its arbitrary initial profile, and the tail satisfies (100.2). Since $\lambda\le\mu<\rho$, all three remaining pieces cost at least $\lambda$ times their durations minus a uniform constant. If there is no reset, use (100.2) directly. Hence $D(w)\ge\lambda|w|-O(1)$ for every word.
+
+Each enumerated reset profile is accessible by finitely many switches and saturating loops from either prescribed start. Repeat a minimizing word after such a prefix. Its unfinished period and (100.1) have bounded error at every horizon. This gives the matching value and attainment. Finite enumeration, exact comparison and division by positive integer lengths return an element of $K$. $\square$
+
