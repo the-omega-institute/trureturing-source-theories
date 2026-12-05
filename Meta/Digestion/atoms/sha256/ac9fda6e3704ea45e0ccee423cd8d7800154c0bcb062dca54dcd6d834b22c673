@@ -1,0 +1,26 @@
+**Theorem 356.1 (Sharp midpoint and reverse interpolation).** Fix $0<\theta<1$ and put
+
+$$
+x=\frac{d_{\rm cut}(\theta)}{\theta^2},\qquad
+a=d_{\rm cut}(1),\qquad b=h_C.
+$$
+
+If $b<\infty$, then
+
+$$
+a^2\le x[\theta a+(1-\theta)b],\qquad
+a\le\frac{\theta x+\sqrt{\theta^2x^2+4(1-\theta)xb}}2.
+\tag{356.4}
+$$
+
+If $x=0$, positivity gives $a=b=0$ even without assuming $b<\infty$. For a sequence with $D_j=d_{TC,j}(1)>0$, $x_j/D_j\to0$ and $b_j/D_j=O(1)$, one has $a_j/D_j\to0$ and $d_{{\rm keep},j}(1)/D_j\to1$. It suffices to bound $h_{TC,j}/D_j$ instead of $b_j/D_j$. The coefficient and square-root order in (356.4) are asymptotically sharp for actual fixed-dimensional CPTP data, as proved in §358.
+
+Proof. On $(-1,q]$ put $y=(1+\lambda)^{-1}>0$. There is no excluded endpoint mass. By (356.1) and (356.3),
+
+$$
+x=\int\frac{y}{\theta+(1-\theta)y}\,d\nu_C,\qquad
+a=\int y\,d\nu_C,\qquad b=\int y^2\,d\nu_C.
+$$
+
+Apply Cauchy–Schwarz to $[y/(\theta+(1-\theta)y)]^{1/2}$ and $[y(\theta+(1-\theta)y)]^{1/2}$, whose product is $y$. This proves the first inequality; solving its quadratic in $a\ge0$ proves the second. The integrand defining $x$ is strictly positive everywhere off the null endpoint, so $x=0$ forces $\nu_C=0$ and then $a=b=0$. For $x>0$, $b=+\infty$ only gives a vacuous extended bound. For finite $b$ divide (356.4) by $D_j^2$ and use $h_C\le h_{TC}$. The chain rule gives the retained-loss conclusion. If $a>0$ and $b<\infty$, equality in Cauchy–Schwarz requires $y$ to be constant $\nu_C$-almost everywhere. The inherited continuous physical density excludes a nonzero point mass, so finite positive-loss equality is impossible; sharpness is a limiting statement. $\square$
+

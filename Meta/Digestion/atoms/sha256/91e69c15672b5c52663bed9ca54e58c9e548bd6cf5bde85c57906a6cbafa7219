@@ -1,0 +1,41 @@
+**Proposition 358.1 (Physical sharpness under bounded reverse loss).** For (358.1), with $D=d_{TC}(1)$ and $x,a,b$ as in Theorem 356.1,
+
+$$
+D=\mathcal D(u),\quad h_{TC}=\mathcal H(u),\quad
+a=\tfrac\varepsilon2\mathcal D(u),\quad b=\tfrac12\mathcal H(u),\quad
+x=\frac{1-\theta+\theta\varepsilon}{2\theta^2}
+\mathcal D\!\left(\frac{\theta\varepsilon u}{1-\theta+\theta\varepsilon}\right).
+\tag{358.2}
+$$
+
+Along every joint $\varepsilon,u\downarrow0$, for fixed $0<\theta<1$,
+
+$$
+\frac aD=\frac\varepsilon2,\qquad
+\frac xD\sim\frac{\varepsilon^2}{2(1-\theta)},\qquad
+\frac bD\to\frac12,\qquad\frac{h_{TC}}D\to1,\qquad
+\frac{x[\theta a+(1-\theta)b]}{a^2}\to1.
+\tag{358.3}
+$$
+
+The same channel transports the original ordinary Petz benchmark exactly to its actual recomputation. A common environmental reverse recovers that benchmark exactly and reconstructs the source with unhalved trace error at most $\sqrt{\varepsilon ND}$ on $N$ copies.
+
+Proof. Classical relative entropy splits into marginal entropy plus the source-weighted conditional entropies. Both source conditionals have bias $u$ relative to uniform, giving $D=\mathcal D(u)$; reversed conditionals give $h_{TC}=\mathcal H(u)$. Only the rare fibre is merged, giving $a,b$. At $t=\theta$ that fibre has mass $(1-\theta+\theta\varepsilon)/2$ and bias $\theta\varepsilon u/(1-\theta+\theta\varepsilon)$, which proves $x$. Since $\mathcal D(u)=u^2/2+O(u^4)$ and $\mathcal H(u)=u^2/2+O(u^4)$, (358.3) follows with no restriction on the relative rates. In particular the right side of (356.4) cannot have its leading coefficient reduced; no uniform bound $a/D=O((x/D)^\gamma)$ with $\gamma>1/2$ holds even when $h_{TC}/D$ stays bounded.
+
+For clarity the supported ordinary Petz state is always
+
+$$
+Y_\sigma(P)=\sqrt\sigma\,(I_E\otimes Q^{-1/2}PQ^{-1/2})\sqrt\sigma,
+$$
+
+with supported inverses. Here it has fibre probabilities $P$ and uniform conditionals on both fibres. The compressed reference has its actual merged conditional on fibre zero and uniform conditional on fibre one. Directly applying the same formula to $C\sigma$ gives $Y_C=CY_\sigma(P)$. The reverse $\mathcal U$ inserts a uniform split on the merged symbol and leaves the other symbols unchanged; its environmental Kraus operators are $|0+\rangle\langle0|/\sqrt2$, $|0-\rangle\langle0|/\sqrt2$, $|1+\rangle\langle1+|$, and $|1-\rangle\langle1-|$. Consequently $\mathcal UY_C=Y_\sigma(P)$ and $D(\rho\|\mathcal UC\rho)=a$. Pinsker's inequality on products gives
+
+$$
+\|\rho^{\otimes N}-(\mathcal UC\rho)^{\otimes N}\|_1
+\le\sqrt{2Na}=\sqrt{\varepsilon ND}.
+$$
+
+The exact root fidelity is $1-(\varepsilon/2)(1-c(u))$, where $c(u)=(\sqrt{1+u}+\sqrt{1-u})/2$. Its loss is $\sim\varepsilon u^2/16\sim a/4$. Thus this is also a direct common reverse for the actual source/Petz experiment in a bounded $ND$ window. The reference retained rank is two, but these commuting examples have no score above six: their full-trace ordinary residual is $u$ and $u^2/\mathcal D(u)\le2$. $\square$
+
+If full product faithfulness is desired in (358.1), mix both inputs with $\tau=I_{E\otimes R}/8$ by the same sufficiently small positive coefficient at each fixed $\varepsilon,u$. Each of the finitely many finite relative entropies converges by joint convexity and lower semicontinuity, also after $C$ and $TC$. Therefore the coefficient can be chosen so the errors in every ratio of (358.3) are $o(\varepsilon^2)$. The retained reference remains $I_R/2$, and the source uses its true mixed marginal. Ordinary Petz labels are recomputed, not retained artificially. The classical grouping still transports the recomputed benchmark exactly, and uniform splitting still gives the ordinary reverse of $C$ for this diagonal reference. Hence the endpoint identity $D(\rho\|\mathcal UC\rho)=a$ and its copy bound persist with the mixed data; in particular $a/D=\varepsilon/2+o(\varepsilon^2)$. The next proposition gives the stronger product-state stability statement needed for an obstruction.
+

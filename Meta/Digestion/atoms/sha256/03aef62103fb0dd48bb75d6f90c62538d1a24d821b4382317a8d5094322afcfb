@@ -1,0 +1,4 @@
+## 359. Exact many-copy obstruction for the recomputed ordinary Petz pair
+
+Change only the last two source weights in (358.1) to $(2-\varepsilon)/4$ each. Thus fibre one is uniform; only the rare fibre has bias $u$. Retain the same actual $\sigma,C,T$, and let $Y=Y_\sigma(P)$ and $Y_C=Y_{C\sigma}(P)$ be the two genuinely computed ordinary Petz states.
+

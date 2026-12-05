@@ -1,0 +1,14 @@
+**Proposition 359.2 (Quantified faithful smoothing of the actual four-label experiment).** The limit (359.3), $x/D\to0$, $a/D\to1$, and $b/D\sim1/\varepsilon$ can hold with both physical inputs faithful on the full product at every index. The compressed ordinary label must be recomputed after smoothing. Coincidence of the two encoded hypotheses is needed for the exact supported formula (359.2), but is not required to transfer its positive limiting value.
+
+Proof. Index the supported family by $j$, with $N_jD_j\to\ell$, and choose $\kappa_j\downarrow0$. For each fixed $j$ mix $\rho_j,\sigma_j$ with the same $\tau=I/8$, obtaining $\rho'_j,\sigma'_j$. Recompute $P'_j,Q'_j,Y'_j=Y_{\sigma'_j}(P'_j)$ and $Y'_{C,j}=Y_{C\sigma'_j}(P'_j)$. Choose the positive mixing coefficient so that every relative entropy entering $D_j,a_j,b_j,x_j$ changes by at most $\kappa_jD_j\varepsilon_j$ (after division by $\theta^2$ when applicable), and each of the four one-copy labels $\rho_j,Y_j,C\rho_j,Y_{C,j}$ moves in full trace norm by at most $\kappa_j/N_j$.
+
+These simultaneous finite conditions are possible: all entropies before mixing are finite for their respective common-support pairs. Joint convexity with the common mixing state bounds each mixed relative entropy above by $(1-\eta)$ times the original; lower semicontinuity gives the matching lower limit as $\eta\downarrow0$. The same applies to reverse pairs, channel images and the affine midpoint. The retained $P_j,Q_j$ and compressed reference marginal are strictly positive for each fixed $j$, so square-root continuity on positive semidefinite matrices and inverse-square-root continuity on these retained marginals give continuity of both actual ordinary Petz labels, even though their joint supports grow. Therefore all entropy and trace bounds can be met with one sufficiently small coefficient. No uniform spectral continuity modulus is assumed.
+
+The finite sum of entropy errors is $O(\kappa_jD_j\varepsilon_j)$. Consequently $D'_j/D_j\to1$, $a'_j/D'_j\to1$, $x'_j/D'_j\to0$, and $b'_j/D'_j\sim1/\varepsilon_j$, with $N_jD'_j\to\ell$. For density matrices the telescope inequality gives
+
+$$
+\|U^{\otimes N}-V^{\otimes N}\|_1\le N\|U-V\|_1.
+$$
+
+All four block labels therefore move by at most $\kappa_j$. For any decoder, trace contractivity and triangle inequality bound the change of each reconstruction error by the input-label change plus target-label change, hence by $2\kappa_j$. Taking maxima and then infima over the same class of CPTP decoders gives $|e'_{N_j}-e_{N_j}|\le2\kappa_j$. This proves the same limit (359.3) for faithful physical inputs and the actual recomputed labels. The exact forward map is still $C^{\otimes N_j}$; the positive reverse obstruction survives its small encoded-label discrepancy. $\square$
+

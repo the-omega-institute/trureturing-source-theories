@@ -1,0 +1,19 @@
+**Proposition 356.2 (Necessary and sufficient endpoint tail control).** For any sequence as above satisfying only $x_j/D_j\to0$, without a reverse bound,
+
+$$
+\frac{a_j}{D_j}\longrightarrow0
+\quad\Longleftrightarrow\quad
+\lim_{\delta\downarrow0}\limsup_{j\to\infty}
+\frac1{D_j}\int_{[-1,-1+\delta]}\frac{d\nu_{C,j}(\lambda)}{1+\lambda}=0.
+\tag{356.5}
+$$
+
+Proof. Necessity follows by positivity since the tail is at most $a_j$. Off the displayed interval, $y\le1/\delta$, so
+
+$$
+\int_{\rm off}y\,d\nu_{C,j}
+\le[\theta+(1-\theta)/\delta]x_j.
+$$
+
+For fixed $\delta$ this vanishes after division by $D_j$. Taking the sequence upper limit and then $\delta\downarrow0$ proves sufficiency. On the tail $y\le\delta y^2$; hence $\sup_j b_j/D_j<\infty$ implies (356.5). Escape toward an unbounded positive likelihood ratio needs no separate bound: the displayed off-tail estimate already controls it. $\square$
+

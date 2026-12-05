@@ -1,0 +1,15 @@
+**Corollary 357.1 (Source/reference simulation in a bounded copy window).** Under the sequence hypotheses of Theorem 356.1, let $N_j$ be positive integers with $N_jD_j=O(1)$. The actual binary experiments $\{A_j^{\otimes N_j},B_j^{\otimes N_j}\}$ and $\{(C_jA_j)^{\otimes N_j},(C_jB_j)^{\otimes N_j}\}$ have an exact common forward channel and a common reverse with worst unhalved trace error tending to zero. For each fixed datum a single CPTP reverse $\mathcal R$ works simultaneously for the whole affine path and obeys
+
+$$
+\mathcal R(CA)=A,\qquad
+\max\!\left\{
+\|\mathcal R^{\otimes N}((CA)^{\otimes N})-A^{\otimes N}\|_1,
+\|\mathcal R^{\otimes N}((CB)^{\otimes N})-B^{\otimes N}\|_1
+\right\}\le2\sqrt{1-e^{-Na}}.
+\tag{357.1}
+$$
+
+Proof. The universal averaged rotated recovery theorem of Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, [arXiv:1509.07127](https://arxiv.org/abs/1509.07127), supplies a channel depending only on $A,C$, with exact reference recovery and $F(A_t,\mathcal R C A_t)\ge e^{-d_C(t)/2}$ simultaneously for all supported inputs. Complete the map on the orthogonal complement of $\operatorname{supp}CA$ by a fixed state preparation; this changes none of the actual images. Fidelity multiplicativity gives $F(B^{\otimes N},(\mathcal R CB)^{\otimes N})\ge e^{-Na/2}$. The Fuchs–van de Graaf bound gives (357.1). Since $a_j/D_j\to0$ and $N_jD_j$ is bounded, $N_ja_j\to0$. The forward channel is exactly $C_j^{\otimes N_j}$. The same reverse works for a finite family of endpoints with common $A,C$ if the small-loss bounds hold uniformly for every endpoint in that family. $\square$
+
+For environmental compression this reverse may act jointly on the retained system and compressed environment. The experiment here is $\{\sigma,\rho\}$ and its actual forward images. It does not assert common recovery for the different experiment $\{\rho,Y_\sigma(P)\}$ versus $\{C\rho,Y_{C\sigma}(P)\}$ with a recomputed ordinary Petz label. Exact reference recovery by the averaged rotated map does not imply exact recovery of that additional label. The latter experiment is checked directly in the two classical families below.
+

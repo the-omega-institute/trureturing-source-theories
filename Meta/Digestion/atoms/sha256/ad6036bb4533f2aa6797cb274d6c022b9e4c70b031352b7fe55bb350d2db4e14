@@ -1,0 +1,26 @@
+## 358. Physical saturation with bounded reverse loss and an actual ordinary return
+
+Use the $E\otimes R$ order, where $R$ is a qubit and $E$ has basis $0+,0-,1+,1-$. The common occupied support consists of $(0+,0),(0-,0),(1+,1),(1-,1)$. On it take reference weights $1/4$ each and source weights
+
+$$
+\sigma:\ (1/4,1/4,1/4,1/4),\qquad
+\rho:\ \left(\frac{\varepsilon(1+u)}4,\frac{\varepsilon(1-u)}4,
+\frac{(2-\varepsilon)(1+u)}4,\frac{(2-\varepsilon)(1-u)}4\right),
+\quad 0<\varepsilon,u<1.
+\tag{358.1}
+$$
+
+Their actual retained marginals are $Q=(1/2,1/2)$ and $P=(\varepsilon/2,1-\varepsilon/2)$. The environmental encoder has Kraus operators
+
+$$
+|0\rangle\langle0+|,\quad |0\rangle\langle0-|,\quad
+|1+\rangle\langle1+|,\quad |1-\rangle\langle1-|,
+$$
+
+with three-dimensional output environment. Their adjoint products sum to $I_E$. Put $C=\Lambda\otimes\mathrm{id}_R$, $T=\operatorname{Tr}_{E'}$, and $A=\sigma,B=\rho$. Thus both true retained marginals are exactly preserved at every affine parameter. Define
+
+$$
+\mathcal D(u)=\frac{(1+u)\log(1+u)+(1-u)\log(1-u)}2,
+\qquad \mathcal H(u)=-\tfrac12\log(1-u^2).
+$$
+
