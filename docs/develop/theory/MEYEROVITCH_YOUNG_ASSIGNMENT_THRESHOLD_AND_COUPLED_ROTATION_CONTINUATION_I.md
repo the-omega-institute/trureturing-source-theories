@@ -3302,3 +3302,224 @@ At any fixed finite $\gamma$, $w_n/h_n\to0$ for $h_n=n^{-(d-1)/2}$ and $d\ge2$. 
 The exact supplied proof input for §92 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/number-field-binning-saturation.txt`, SHA-256 `bc940c1db19cbb76322642cf9be4cae346379fca5ae96add0bb4dd05710e25a2`. Its four parts are expanded above using only the literal physical identities and the previously established §§89–91 estimates. This is a repo-derived continuation; the finite-conductor, entropy-duality and null-boundary arguments are supplied explicitly rather than assumed as new physical hypotheses. The local writing and intake skills were used without neighboring research, other agents, oracle calls or Lean. Earlier manuscript and atom bytes, authorship, source licenses and prior context versions are preserved. The new formalizable claims remain outstanding in the source ledger; no Lean verification, frozen coverage, universal Q6.1 claim or Q6.2 claim is asserted.
 
 ## 追加锚（本行以下为增补区）
+
+## 93. Threshold and bin-end resonance at finite score separation
+
+This append starts at `30a7573dcdc7ab65bea7c1206b8185429f049c3f`, after §92. Retain the literal two-state real-number-field witness of §89 and the coefficient entropy of §92. The number field has degree $d\ge2$, its specified real embedding and rational basis $\ell=(1,\theta_2,\ldots,\theta_d)$ with $0<\theta_j<1$; it need not be totally real. Bob is complete on $0,1$, including loops. Alice has the same $2d+1$ distinct idle, shift and probe loops, with move matrices (89.1) and probe $p_i$ having row $i$ constantly $-32$ and the other row constantly $1$. The physical recurrence starts at $A(\varepsilon)=(0,0)$ and ends with $W(w)=\min_k A(w)_k=\ell\cdot X(w)$: both original Bob endpoints are free, the minimum precedes temperature weighting, and each original Alice word is counted once. All following assertions concern this witness and preserve these endpoint conventions.
+
+Fix finite $\beta_0<\beta_1$ and retain the Chernoff tilt $b_*$, $u=b_*-\beta_0$, $v=\beta_1-b_*$, $D=u+v$, $\mathbf b=b_*\ell$, $m=\nabla\mathcal P(\mathbf b)$, $a_*=\ell\cdot m$, the tilted law $\mu_n$, and the exact prior-dependent $T_n,K_n$ of (91.1). Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$. Assume the central threshold $|T_n-na_*|\le M\sqrt n$ and the half-open crossing bin $\mathcal B_n=[T_n-l_nw_n,T_n+r_nw_n)$ with $0<E\le l_n,r_n\le B<\infty$. At positive finite separation take
+
+$$
+ w_nn^{d-1}\longrightarrow\gamma\in(0,\infty),\qquad
+ Q_n=w_n^{-1/(d-1)},\qquad Q_n/n\longrightarrow\rho=\gamma^{-1/(d-1)}.
+\tag{93.1}
+$$
+
+Use the affine coordinates
+
+$$
+ s_n=\frac{\ell\cdot k-T_n}{w_n},\qquad
+ y_n=\frac{k_\perp-nm_\perp}{Q_n},\qquad
+ x(y)=m+\rho(-\theta\cdot y,y).
+\tag{93.2}
+$$
+
+Pass to a subsequence where the affine lattices converge by bases and shifts and $l_n\to l$, $r_n\to r$. As in 92.5, the physical $O(n)$ coefficient bound confines all reachable candidates in the bounded horizontal strip to a fixed vertical cutoff; take that cutoff strictly enclosing the section $x(y)\in\mathcal K$ and avoiding limiting heights. Convergent bases and bounded shifts give one fixed finite set of integer labels containing every candidate that can enter the bin. For each such label write $(s,y)$ for its limit. Identity (92.13) gives $k_n/n\to x(y)$. Here $\mathcal K$ and $h$ are exactly the attainable convex body and entropy of (92.2)–(92.6), and
+
+$$
+ I(x)=\Phi(\mathbf b)-\mathbf b\cdot x-h(x),\qquad x\in\mathcal K.
+\tag{93.3}
+$$
+
+In particular $I\ge0$, with its unique zero on this slice at $m$, as proved in 92.5.
+
+**定理 93.1 (Finite-label status and the extended resonance exponent).** First assume that every candidate with limiting $s\in[-l,r]$ has $x(y)$ either in $\operatorname{int}\mathcal K$ or outside $\mathcal K$. Refine the subsequence so that each label has one constant exact finite-$n$ status: outside the half-open bin; exactly tied at $T_n$; inside the bin with $s_n<0$; or inside the bin with $s_n>0$. The last two statuses are called active on their respective sides. For every active label refine further so that the extended limit
+
+$$
+ \lambda(s,y)=\lim_{n\to\infty}-\frac1n\log|s_n|\in[0,\infty]
+\tag{93.4}
+$$
+
+exists. It is zero whenever $s\ne0$. These refinements always exist and require no tuning assumption on the actual priors or bins. Let $D_-$ and $D_+$ be the active negative and positive labels, respectively, whose limiting slopes are interior to $\mathcal K$.
+
+If either $D_-$ or $D_+$ is empty, then $\mathcal E_n=0$ for all sufficiently large $n$ on this subsequence. If both are nonempty, then $\mathcal E_n>0$ eventually and
+
+$$
+ -\lim_{n\to\infty}\frac1n\log\frac{\mathcal E_n}{K_nw_n}
+ =\max\left\{
+       \min_{(s,y)\in D_-}\bigl[I(x(y))+\lambda(s,y)\bigr],
+       \min_{(s,y)\in D_+}\bigl[I(x(y))+\lambda(s,y)\bigr]
+       \right\}.
+\tag{93.5}
+$$
+
+The value $+\infty$ in (93.5) allows positive loss with superexponential decay relative to $K_nw_n$. An exact tie contributes zero. At a limiting bin endpoint, membership is decided by the actual inequalities $-l_n\le s_n<r_n$, not by a replacement inequality for its limit.
+
+*Proof.* There are finitely many labels and four statuses, so successive subsequence extraction stabilizes them all. On an active label $0<|s_n|\le B$. The sequence in (93.4) is bounded below by $-\log B/n$, so its extended accumulation points belong to $[0,\infty]$; compactness of this extended interval gives a common further subsequence for all finitely many active labels. If $s\ne0$, then $|s_n|\to|s|>0$, giving $\lambda=0$.
+
+Exterior slopes are eventually unreachable by 92.4. Every interior integer label is eventually reachable, and (92.6) together with the tilted partition limit gives
+
+$$
+ \lim_n\frac1n\log\mu_n\{X=k_n\}=-I(x(y)).
+\tag{93.6}
+$$
+
+At an active label the exact likelihood difference is
+$f_n=e^{-uw_ns_n}-e^{vw_ns_n}$. For $F(t)=e^{-ut}-e^{vt}$, $F(0)=0$ and $F'(t)=-D+O(w_n)$ uniformly for $|t|\le Bw_n$. The mean value theorem therefore gives the relative estimate
+
+$$
+ \frac{|f_n|}{w_n}=(D+O(w_n))|s_n|.
+\tag{93.7}
+$$
+
+Its error is relative even when $|s_n|$ is exponentially or superexponentially small. Combining (93.6) and (93.7), each active interior term $\mu_n\{X=k_n\}|f_n|/w_n$ has extended logarithmic rate $I(x(y))+\lambda(s,y)$. A finite sum of positive terms has the minimum of their extended rates, including the case that all rates are infinite. The exact sign-min identity (91.2) takes the smaller of the negative-side and positive-side sums, hence the maximum of these two rates. Inactive labels contribute zero and exterior labels eventually have zero mass. Consequently an empty side gives eventual exact zero, whereas two nonempty sides give eventual positivity and (93.5). $\square$
+
+**命题 93.2 (Support-boundary squeeze).** Permit limiting slopes on $\partial\mathcal K$, and keep the same finite-label status and extended-rate refinement. Let $A_\pm$ consist of all active labels on the indicated side with $x(y)\in\mathcal K$, and let $D_\pm\subset A_\pm$ retain only those with interior slopes. With an empty minimum defined as $+\infty$, put
+
+$$
+ \begin{aligned}
+ L&=\max\left\{\min_{A_-}(I+\lambda),\ \min_{A_+}(I+\lambda)\right\},\\
+ U&=\max\left\{\min_{D_-}(I+\lambda),\ \min_{D_+}(I+\lambda)\right\},\\
+ q_n&=-\frac1n\log\frac{\mathcal E_n}{K_nw_n},\qquad -\log0=+\infty.
+ \end{aligned}
+\tag{93.8}
+$$
+
+Then
+
+$$
+ L\le\liminf_n q_n\le\limsup_n q_n\le U.
+\tag{93.9}
+$$
+
+Thus equality $L=U$ gives an exact extended exponent even in the presence of support-boundary labels. If on one side every potentially contributing label is inactive or exterior, then positive loss is impossible there for all sufficiently large $n$.
+
+*Proof.* For a boundary label 92.4 supplies the upper entropy estimate
+$\limsup n^{-1}\log C(n,k_n)\le h(x(y))$, allowing zero counts. Tilting and (93.7) bound its contribution from above with lower decay exponent at least $I(x(y))+\lambda(s,y)$. The same upper bound holds for interior labels by (93.6). Sum over the finite set $A_\pm$ and discard the eventually unreachable exterior labels. Each side sum consequently has lower limiting decay exponent at least its $A_\pm$ minimum. Applying (91.2) gives the lower bound $L$ in (93.9).
+
+For the opposite bound, every interior label is eventually reachable and has exactly the rate in 93.1. Each full sign sum is at least the sum over $D_\pm$, so its upper limiting exponent is at most the corresponding interior minimum. The maximum of these two upper bounds gives $U$. If an interior set is empty this assertion simply uses the bound $+\infty$. When there are no active nonexterior labels on a side, its sign sum is eventually zero exactly. No lower entropy estimate on arbitrary boundary layers is assumed. $\square$
+
+**定理 93.3 (Tuned physical priors with identical limiting geometry).** For every sufficiently large fixed finite $\gamma$ there exist a physical subsequence, a limiting linear lattice and positive fixed margins $l,r$ such that priors in a fixed compact subinterval of $(0,1)$ realize, at those same limiting lattice, margins and coefficient slopes, the normalized loss exponents
+
+$$
+ \max\{\tau,I_+\}\quad\text{for every }\tau\in[0,\infty],
+ \qquad 0<I_+<\infty.
+\tag{93.10}
+$$
+
+For $\tau=\infty$ the loss is nonzero and superexponentially small relative to $K_nw_n$. An exact tie of the chosen central score instead gives eventual zero loss at the same limiting geometry.
+
+*Proof.* Set $w_n=\gamma n^{-(d-1)}$. Choose a nearest integer vector $k_n^0$ to $nm$ and its actual score $x_n^0=\ell\cdot k_n^0$. Theorem 89.1 gives
+$\mu_n\{X=k_n^0\}\sim n^{-d/2}g_H(0)$, so this is physically attained for every large $n$ and has exponential rate zero. Take the exact threshold
+
+$$
+ T_n=x_n^0+\epsilon_nw_n,\qquad \epsilon_n>0,\quad\epsilon_n\to0.
+\tag{93.11}
+$$
+
+The unique prior producing it is determined by
+
+$$
+ \frac{p_n}{1-p_n}
+ =\exp(DT_n)\frac{Z_n(\beta_0)}{Z_n(\beta_1)}.
+\tag{93.12}
+$$
+
+Since $x_n^0-na_*=O(1)$ and $P(\beta_1)-P(\beta_0)=Da_*$, the positive pole coefficients in (89.2) keep these odds bounded above and away from zero. Thus all these priors, including the exact-tie choice $\epsilon_n=0$, stay in a fixed compact subinterval of $(0,1)$.
+
+At threshold $x_n^0$ the central point is $(0,(k_{n,\perp}^0-nm_\perp)/Q_n)\to(0,0)$. By 89.2 pass to convergent bases, representing the affine lattice as its linear lattice translated by this central point. Its limit is a linear lattice $\mathcal L$. Replacing the threshold by (93.11) translates the horizontal coordinate by $-\epsilon_n$, so every choice $\epsilon_n\to0$ has the same limit. There is no nonzero vertical vector in $\mathcal L$, hence its origin is the unique point with $s=0$.
+
+For this fixed $\gamma$, the physical coefficient bound gives a finite support cutoff and a finite candidate list in $-1\le s\le3$. Choose $l\in(0,1)$ so small that no limiting negative point in this cutoff lies in $[-l,0)$, and avoid equality at $-l$. Then the central point, with $s_n=-\epsilon_n$, is the sole negative contributor for all large $n$. For $\epsilon_n=0$ it is exactly tied and there is no negative contribution, proving eventual zero in the tie case.
+
+We next prove that the right side has a fixed finite positive exponent without assuming that every right candidate avoids $\partial\mathcal K$. First apply the uniform covering of 91.3, at threshold $x_n^0$, to the interval $(1,2)$. It supplies a point with $|y_n|$ bounded by a constant depending only on the field-lattice family and that interval, uniformly over affine translations and independently of $\gamma$. Pass to a further subsequence to fix its lattice label. Its limit has $s\in[1,2]$ and bounded $|y|$. Retain this very label for every $\epsilon_n\to0$. Choose $r\in(2,3)$ avoiding the first coordinates of the finitely many limiting points in the support cutoff. The covering label stays strictly on the right and inside the bin.
+
+For small $\rho=\gamma^{-1/(d-1)}$, the covering label has limiting slope in an interior neighborhood of $m$. Its saddle lower bound (91.9) gives a right contribution with exponential rate at most $C\rho^2$, with $C$ independent of large $\gamma$. The Gaussian upper point bound (89.3), and $|k_n-nm|\ge Q_n|y_n|$, give decay rate at least $c\rho^2R^2$ for every candidate with $|y_n|>R$. Choose a fixed large $R$, independently of $\gamma$, with $cR^2>2C$, also enclosing the covering label. For each fixed $\gamma$, all reachable points in the bin lie in a fixed bounded rectangle, since $Q_n/n\to\rho>0$. The common systole bounds their number uniformly in $n$. Summing their Gaussian upper bounds therefore retains a rate strictly greater than $2C\rho^2$ outside this cutoff; multiplication by $|f_n|/w_n\le C'$ changes no rate.
+
+Only after choosing this $R$ take $\gamma$ sufficiently large that every $x(y)$ with $|y|\le R+1$ is interior to $\mathcal K$, using $m\in\operatorname{int}\mathcal K$ from 92.6. Perturb the cutoff radius within this extra unit to avoid limiting heights. The finitely many positive labels inside it are then eventually reachable, have nonzero limiting $s$, and have the entropy rates (93.6). Their least rate $I_+$ is the full right-side exponent, since it is at most $C\rho^2$ whereas omitted labels decay strictly faster. No positive point of the linear lattice can have $y=0$: that would be a nonzero horizontal vector, excluded by 89.2. Thus none has $x(y)=m$, and the unique-zero property of $I$ gives $I_+>0$. It is finite by the covering label. All choices of $l,r,I_+$ depend only on the fixed $\gamma$ and chosen subsequence, and are independent of the vanishing threshold perturbation.
+
+For $0<\tau<\infty$ set $\epsilon_n=e^{-\tau n}$; for $\tau=0$ set $\epsilon_n=1/n$; and for $\tau=\infty$ set $\epsilon_n=e^{-n^2}$. The sole negative atom has mass of rate zero, and (93.7) gives its divided likelihood factor the rate $\tau$. The right sum has rate $I_+$ as just proved. The exact sign-min identity yields (93.10), with positive loss for every nonzero perturbation. The same lattice, margins and limiting slopes also hold for the exact tie. Consequently the unweighted limiting lattice alone cannot determine the loss at threshold resonance. $\square$
+
+**定理 93.4 (One fixed prior and algebraic leading threshold).** Now fix the two temperatures and a single $p\in(0,1)$, independent of $n$. Define the exact log partition remainders by
+
+$$
+ \delta_{i,n}=\log Z_n(\beta_i)-nP(\beta_i)-\log c(\beta_i),
+ \qquad i=0,1.
+$$
+
+The pole estimate gives
+
+$$
+ \begin{aligned}
+ T_n&=na_*+t_*+e_n,\\
+ t_*&=\frac{\log(c(\beta_1)/c(\beta_0))+\log(p/(1-p))}{D},\\
+ e_n&=\frac{\delta_{1,n}-\delta_{0,n}}D=O(e^{-cn})
+ \end{aligned}
+\tag{93.13}
+$$
+
+for some $c>0$. Suppose both $a_*$ and $t_*$ are algebraic. There are constants $C,c_0>0$, independent of $n$ and the active physical label, such that whenever its score $W_n$ fails the nominal equality $W_n=na_*+t_*$,
+
+$$
+ |W_n-T_n|\ge c_0n^{-C}
+\tag{93.14}
+$$
+
+for all sufficiently large $n$. Thus every such active label has $\lambda=0$ in the finite-separation regime (93.1), even if $a_*,t_*$ lie in a larger algebraic field than the physical one.
+
+If either $a_*$ or $t_*$ is outside the physical field, nominal equality is possible for at most one integer $n$. If both are in that field, let $\alpha=\operatorname{coeff}(a_*)$, $\zeta=\operatorname{coeff}(t_*)\in\mathbb Q^d$ in the fixed physical basis, and choose a common positive denominator $q$. A nominal hit of the coefficient lattice exists exactly when
+
+$$
+ n(q\alpha)+q\zeta\equiv0\pmod q
+ \quad\text{coordinatewise}.
+\tag{93.15}
+$$
+
+On every satisfying residue class its unique candidate is $k_n=n\alpha+\zeta$. If $\alpha\in\operatorname{int}\mathcal K$, it is physically attained for all sufficiently large $n$ in that class. There $W_n-T_n=-e_n$: a nonzero $e_n$ decides its strict side by the sign of $-e_n$, and its additional threshold-distance rate is the extended log rate of $|e_n|$, after the subsequence refinement of 93.1 if needed. If $e_n=0$, the label is exactly tied and contributes zero.
+
+*Proof.* Formula (93.13) follows by substituting the two exact log partition expansions into (91.1); their errors are exponentially small in absolute value. Put the physical field and $a_*,t_*$ in one finite number field $F$, and choose a fixed positive integer denominator $L$ making every physical basis element and both parameters integral after multiplication by $L$. If $\Delta_n=W_n-na_*-t_*\ne0$, then $L\Delta_n$ is a nonzero algebraic integer. Its norm is a nonzero rational integer and has absolute value at least one. The physical coefficient bound $|X|=O(n)$ makes every other conjugate of $L\Delta_n$ of size at most $C_1n$. Hence, in the specified real embedding,
+
+$$
+ |\Delta_n|\ge c_1n^{-([F:\mathbb Q]-1)}.
+\tag{93.16}
+$$
+
+The exponentially small $e_n$ is eventually at most half this bound. Since $W_n-T_n=\Delta_n-e_n$, (93.14) follows with uniform constants. Dividing by the polynomial width $w_n\sim\gamma n^{-(d-1)}$ preserves zero logarithmic rate for an active label: its $|s_n|$ is bounded above and bounded below by a power of $n$.
+
+If nominal equality held at two distinct integers $n_1,n_2$, subtracting the two scores would give $(n_1-n_2)a_*$ in the physical field, hence $a_*$ in it; either equality would then put $t_*$ there too. This proves the outside-field assertion. Within the field, uniqueness of basis coordinates makes the nominal coefficient vector exactly $n\alpha+\zeta$. Integrality is precisely (93.15). Its limiting slope is $\alpha$, so 92.4 proves eventual physical attainment on each satisfying class when $\alpha$ is interior. At a nominal hit (93.13) gives the stated side and tie alternatives. Since $e_n/w_n\to0$, every sufficiently large such hit lies in the bin, and for nonzero $e_n$,
+
+$$
+ -\frac1n\log\left|\frac{W_n-T_n}{w_n}\right|
+ =-\frac1n\log|e_n|+\frac1n\log w_n.
+\tag{93.17}
+$$
+
+The final summand tends to zero. Thus any positive extra rate at these algebraic nominal hits comes from the exact partition remainders; existence of a rate without refinement, a particular nonzero tail, or a particular sign is not assumed. $\square$
+
+**命题 93.5 (A genuinely fixed-prior nominal resonance construction).** The algebraic hypotheses and infinitely many interior physical nominal hits of 93.4 can be realized with both temperatures and one prior fixed independently of $n$.
+
+*Proof.* Choose an initial finite scalar $\beta$. Its vector mean $\nabla\mathcal P(\beta\ell)$ is interior to $\mathcal K$ by 92.6. Choose an interior rational coefficient slope $x_0$ sufficiently close to this mean and put $a_*=\ell\cdot x_0$, an element of the physical number field. Strict positivity and continuity of $P''$ make $P'$ locally invertible. Thus this closeness can ensure a nearby $b_*$ with $P'(b_*)=a_*$. The strictly convex function
+
+$$
+ G(b)=P(b)-a_*b
+$$
+
+has a strict local minimum at $b_*$. Take one level just above $G(b_*)$, small enough that it has one solution $\beta_0<b_*$ and one solution $\beta_1>b_*$ in this neighborhood. Equality of their levels gives
+
+$$
+ \frac{P(\beta_1)-P(\beta_0)}{\beta_1-\beta_0}=a_*.
+\tag{93.18}
+$$
+
+These are two fixed finite temperatures whose Chernoff tilt is this $b_*$. Choose the single fixed prior by
+
+$$
+ \frac p{1-p}=\frac{c(\beta_0)}{c(\beta_1)},\qquad
+ p=\frac{c(\beta_0)}{c(\beta_0)+c(\beta_1)}\in(0,1).
+\tag{93.19}
+$$
+
+Its $t_*$ in (93.13) is exactly zero. If $q$ clears the coordinates of $x_0$, every sufficiently large multiple of $q$ has the integer vector $nx_0$, and the interior coefficient theorem 92.4 makes $na_*=\ell\cdot(nx_0)$ an actual score at that length. Thus the temperatures and prior remain fixed throughout an infinite nominally resonant subsequence. The actual threshold is still $na_*+e_n$; its sign, exact ties and nonzero decay depend on the partition tails as in 93.4. This construction establishes fixed-prior nominal resonance and does not prescribe an arbitrary rate for those tails. $\square$
+
+The exact supplied proof input for §93 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/number-field-binning-resonance.txt`, SHA-256 `9c846a6a77b94241dfb71d105841618934055a9fdcf71dd33af5d75f77951ed1`. Its part 1 supplies 93.1–93.2, part 2 supplies 93.3, and part 3 supplies 93.4–93.5. This repo-derived append uses the established physical identities and estimates of §§89–92 under the exact hypotheses above. The local Theory writing and intake skills were used directly, without surrounding research, other agents, oracle calls or Lean. Existing manuscript bytes, atom identities, authorship, source licenses and all old context versions are retained. The new formalizable claims remain outstanding; no frozen coverage, formal verification, universal Q6.1 conclusion or Q6.2 conclusion is asserted.
+
+## 追加锚（本行以下为增补区）

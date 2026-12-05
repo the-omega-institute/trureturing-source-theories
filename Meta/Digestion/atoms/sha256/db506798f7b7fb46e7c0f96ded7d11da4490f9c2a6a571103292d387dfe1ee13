@@ -1,0 +1,41 @@
+**定理 93.1 (Finite-label status and the extended resonance exponent).** First assume that every candidate with limiting $s\in[-l,r]$ has $x(y)$ either in $\operatorname{int}\mathcal K$ or outside $\mathcal K$. Refine the subsequence so that each label has one constant exact finite-$n$ status: outside the half-open bin; exactly tied at $T_n$; inside the bin with $s_n<0$; or inside the bin with $s_n>0$. The last two statuses are called active on their respective sides. For every active label refine further so that the extended limit
+
+$$
+ \lambda(s,y)=\lim_{n\to\infty}-\frac1n\log|s_n|\in[0,\infty]
+\tag{93.4}
+$$
+
+exists. It is zero whenever $s\ne0$. These refinements always exist and require no tuning assumption on the actual priors or bins. Let $D_-$ and $D_+$ be the active negative and positive labels, respectively, whose limiting slopes are interior to $\mathcal K$.
+
+If either $D_-$ or $D_+$ is empty, then $\mathcal E_n=0$ for all sufficiently large $n$ on this subsequence. If both are nonempty, then $\mathcal E_n>0$ eventually and
+
+$$
+ -\lim_{n\to\infty}\frac1n\log\frac{\mathcal E_n}{K_nw_n}
+ =\max\left\{
+       \min_{(s,y)\in D_-}\bigl[I(x(y))+\lambda(s,y)\bigr],
+       \min_{(s,y)\in D_+}\bigl[I(x(y))+\lambda(s,y)\bigr]
+       \right\}.
+\tag{93.5}
+$$
+
+The value $+\infty$ in (93.5) allows positive loss with superexponential decay relative to $K_nw_n$. An exact tie contributes zero. At a limiting bin endpoint, membership is decided by the actual inequalities $-l_n\le s_n<r_n$, not by a replacement inequality for its limit.
+
+*Proof.* There are finitely many labels and four statuses, so successive subsequence extraction stabilizes them all. On an active label $0<|s_n|\le B$. The sequence in (93.4) is bounded below by $-\log B/n$, so its extended accumulation points belong to $[0,\infty]$; compactness of this extended interval gives a common further subsequence for all finitely many active labels. If $s\ne0$, then $|s_n|\to|s|>0$, giving $\lambda=0$.
+
+Exterior slopes are eventually unreachable by 92.4. Every interior integer label is eventually reachable, and (92.6) together with the tilted partition limit gives
+
+$$
+ \lim_n\frac1n\log\mu_n\{X=k_n\}=-I(x(y)).
+\tag{93.6}
+$$
+
+At an active label the exact likelihood difference is
+$f_n=e^{-uw_ns_n}-e^{vw_ns_n}$. For $F(t)=e^{-ut}-e^{vt}$, $F(0)=0$ and $F'(t)=-D+O(w_n)$ uniformly for $|t|\le Bw_n$. The mean value theorem therefore gives the relative estimate
+
+$$
+ \frac{|f_n|}{w_n}=(D+O(w_n))|s_n|.
+\tag{93.7}
+$$
+
+Its error is relative even when $|s_n|$ is exponentially or superexponentially small. Combining (93.6) and (93.7), each active interior term $\mu_n\{X=k_n\}|f_n|/w_n$ has extended logarithmic rate $I(x(y))+\lambda(s,y)$. A finite sum of positive terms has the minimum of their extended rates, including the case that all rates are infinite. The exact sign-min identity (91.2) takes the smaller of the negative-side and positive-side sums, hence the maximum of these two rates. Inactive labels contribute zero and exterior labels eventually have zero mass. Consequently an empty side gives eventual exact zero, whereas two nonempty sides give eventual positivity and (93.5). $\square$
+

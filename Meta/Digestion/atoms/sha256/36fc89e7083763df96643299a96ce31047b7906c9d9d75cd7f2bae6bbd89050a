@@ -1,0 +1,40 @@
+**定理 93.3 (Tuned physical priors with identical limiting geometry).** For every sufficiently large fixed finite $\gamma$ there exist a physical subsequence, a limiting linear lattice and positive fixed margins $l,r$ such that priors in a fixed compact subinterval of $(0,1)$ realize, at those same limiting lattice, margins and coefficient slopes, the normalized loss exponents
+
+$$
+ \max\{\tau,I_+\}\quad\text{for every }\tau\in[0,\infty],
+ \qquad 0<I_+<\infty.
+\tag{93.10}
+$$
+
+For $\tau=\infty$ the loss is nonzero and superexponentially small relative to $K_nw_n$. An exact tie of the chosen central score instead gives eventual zero loss at the same limiting geometry.
+
+*Proof.* Set $w_n=\gamma n^{-(d-1)}$. Choose a nearest integer vector $k_n^0$ to $nm$ and its actual score $x_n^0=\ell\cdot k_n^0$. Theorem 89.1 gives
+$\mu_n\{X=k_n^0\}\sim n^{-d/2}g_H(0)$, so this is physically attained for every large $n$ and has exponential rate zero. Take the exact threshold
+
+$$
+ T_n=x_n^0+\epsilon_nw_n,\qquad \epsilon_n>0,\quad\epsilon_n\to0.
+\tag{93.11}
+$$
+
+The unique prior producing it is determined by
+
+$$
+ \frac{p_n}{1-p_n}
+ =\exp(DT_n)\frac{Z_n(\beta_0)}{Z_n(\beta_1)}.
+\tag{93.12}
+$$
+
+Since $x_n^0-na_*=O(1)$ and $P(\beta_1)-P(\beta_0)=Da_*$, the positive pole coefficients in (89.2) keep these odds bounded above and away from zero. Thus all these priors, including the exact-tie choice $\epsilon_n=0$, stay in a fixed compact subinterval of $(0,1)$.
+
+At threshold $x_n^0$ the central point is $(0,(k_{n,\perp}^0-nm_\perp)/Q_n)\to(0,0)$. By 89.2 pass to convergent bases, representing the affine lattice as its linear lattice translated by this central point. Its limit is a linear lattice $\mathcal L$. Replacing the threshold by (93.11) translates the horizontal coordinate by $-\epsilon_n$, so every choice $\epsilon_n\to0$ has the same limit. There is no nonzero vertical vector in $\mathcal L$, hence its origin is the unique point with $s=0$.
+
+For this fixed $\gamma$, the physical coefficient bound gives a finite support cutoff and a finite candidate list in $-1\le s\le3$. Choose $l\in(0,1)$ so small that no limiting negative point in this cutoff lies in $[-l,0)$, and avoid equality at $-l$. Then the central point, with $s_n=-\epsilon_n$, is the sole negative contributor for all large $n$. For $\epsilon_n=0$ it is exactly tied and there is no negative contribution, proving eventual zero in the tie case.
+
+We next prove that the right side has a fixed finite positive exponent without assuming that every right candidate avoids $\partial\mathcal K$. First apply the uniform covering of 91.3, at threshold $x_n^0$, to the interval $(1,2)$. It supplies a point with $|y_n|$ bounded by a constant depending only on the field-lattice family and that interval, uniformly over affine translations and independently of $\gamma$. Pass to a further subsequence to fix its lattice label. Its limit has $s\in[1,2]$ and bounded $|y|$. Retain this very label for every $\epsilon_n\to0$. Choose $r\in(2,3)$ avoiding the first coordinates of the finitely many limiting points in the support cutoff. The covering label stays strictly on the right and inside the bin.
+
+For small $\rho=\gamma^{-1/(d-1)}$, the covering label has limiting slope in an interior neighborhood of $m$. Its saddle lower bound (91.9) gives a right contribution with exponential rate at most $C\rho^2$, with $C$ independent of large $\gamma$. The Gaussian upper point bound (89.3), and $|k_n-nm|\ge Q_n|y_n|$, give decay rate at least $c\rho^2R^2$ for every candidate with $|y_n|>R$. Choose a fixed large $R$, independently of $\gamma$, with $cR^2>2C$, also enclosing the covering label. For each fixed $\gamma$, all reachable points in the bin lie in a fixed bounded rectangle, since $Q_n/n\to\rho>0$. The common systole bounds their number uniformly in $n$. Summing their Gaussian upper bounds therefore retains a rate strictly greater than $2C\rho^2$ outside this cutoff; multiplication by $|f_n|/w_n\le C'$ changes no rate.
+
+Only after choosing this $R$ take $\gamma$ sufficiently large that every $x(y)$ with $|y|\le R+1$ is interior to $\mathcal K$, using $m\in\operatorname{int}\mathcal K$ from 92.6. Perturb the cutoff radius within this extra unit to avoid limiting heights. The finitely many positive labels inside it are then eventually reachable, have nonzero limiting $s$, and have the entropy rates (93.6). Their least rate $I_+$ is the full right-side exponent, since it is at most $C\rho^2$ whereas omitted labels decay strictly faster. No positive point of the linear lattice can have $y=0$: that would be a nonzero horizontal vector, excluded by 89.2. Thus none has $x(y)=m$, and the unique-zero property of $I$ gives $I_+>0$. It is finite by the covering label. All choices of $l,r,I_+$ depend only on the fixed $\gamma$ and chosen subsequence, and are independent of the vanishing threshold perturbation.
+
+For $0<\tau<\infty$ set $\epsilon_n=e^{-\tau n}$; for $\tau=0$ set $\epsilon_n=1/n$; and for $\tau=\infty$ set $\epsilon_n=e^{-n^2}$. The sole negative atom has mass of rate zero, and (93.7) gives its divided likelihood factor the rate $\tau$. The right sum has rate $I_+$ as just proved. The exact sign-min identity yields (93.10), with positive loss for every nonzero perturbation. The same lattice, margins and limiting slopes also hold for the exact tie. Consequently the unweighted limiting lattice alone cannot determine the loss at threshold resonance. $\square$
+

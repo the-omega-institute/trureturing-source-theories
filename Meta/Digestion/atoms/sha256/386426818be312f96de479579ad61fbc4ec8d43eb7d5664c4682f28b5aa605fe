@@ -1,0 +1,30 @@
+## 93. Threshold and bin-end resonance at finite score separation
+
+This append starts at `30a7573dcdc7ab65bea7c1206b8185429f049c3f`, after §92. Retain the literal two-state real-number-field witness of §89 and the coefficient entropy of §92. The number field has degree $d\ge2$, its specified real embedding and rational basis $\ell=(1,\theta_2,\ldots,\theta_d)$ with $0<\theta_j<1$; it need not be totally real. Bob is complete on $0,1$, including loops. Alice has the same $2d+1$ distinct idle, shift and probe loops, with move matrices (89.1) and probe $p_i$ having row $i$ constantly $-32$ and the other row constantly $1$. The physical recurrence starts at $A(\varepsilon)=(0,0)$ and ends with $W(w)=\min_k A(w)_k=\ell\cdot X(w)$: both original Bob endpoints are free, the minimum precedes temperature weighting, and each original Alice word is counted once. All following assertions concern this witness and preserve these endpoint conventions.
+
+Fix finite $\beta_0<\beta_1$ and retain the Chernoff tilt $b_*$, $u=b_*-\beta_0$, $v=\beta_1-b_*$, $D=u+v$, $\mathbf b=b_*\ell$, $m=\nabla\mathcal P(\mathbf b)$, $a_*=\ell\cdot m$, the tilted law $\mu_n$, and the exact prior-dependent $T_n,K_n$ of (91.1). Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$. Assume the central threshold $|T_n-na_*|\le M\sqrt n$ and the half-open crossing bin $\mathcal B_n=[T_n-l_nw_n,T_n+r_nw_n)$ with $0<E\le l_n,r_n\le B<\infty$. At positive finite separation take
+
+$$
+ w_nn^{d-1}\longrightarrow\gamma\in(0,\infty),\qquad
+ Q_n=w_n^{-1/(d-1)},\qquad Q_n/n\longrightarrow\rho=\gamma^{-1/(d-1)}.
+\tag{93.1}
+$$
+
+Use the affine coordinates
+
+$$
+ s_n=\frac{\ell\cdot k-T_n}{w_n},\qquad
+ y_n=\frac{k_\perp-nm_\perp}{Q_n},\qquad
+ x(y)=m+\rho(-\theta\cdot y,y).
+\tag{93.2}
+$$
+
+Pass to a subsequence where the affine lattices converge by bases and shifts and $l_n\to l$, $r_n\to r$. As in 92.5, the physical $O(n)$ coefficient bound confines all reachable candidates in the bounded horizontal strip to a fixed vertical cutoff; take that cutoff strictly enclosing the section $x(y)\in\mathcal K$ and avoiding limiting heights. Convergent bases and bounded shifts give one fixed finite set of integer labels containing every candidate that can enter the bin. For each such label write $(s,y)$ for its limit. Identity (92.13) gives $k_n/n\to x(y)$. Here $\mathcal K$ and $h$ are exactly the attainable convex body and entropy of (92.2)–(92.6), and
+
+$$
+ I(x)=\Phi(\mathbf b)-\mathbf b\cdot x-h(x),\qquad x\in\mathcal K.
+\tag{93.3}
+$$
+
+In particular $I\ge0$, with its unique zero on this slice at $m$, as proved in 92.5.
+

@@ -1,0 +1,56 @@
+**定理 93.4 (One fixed prior and algebraic leading threshold).** Now fix the two temperatures and a single $p\in(0,1)$, independent of $n$. Define the exact log partition remainders by
+
+$$
+ \delta_{i,n}=\log Z_n(\beta_i)-nP(\beta_i)-\log c(\beta_i),
+ \qquad i=0,1.
+$$
+
+The pole estimate gives
+
+$$
+ \begin{aligned}
+ T_n&=na_*+t_*+e_n,\\
+ t_*&=\frac{\log(c(\beta_1)/c(\beta_0))+\log(p/(1-p))}{D},\\
+ e_n&=\frac{\delta_{1,n}-\delta_{0,n}}D=O(e^{-cn})
+ \end{aligned}
+\tag{93.13}
+$$
+
+for some $c>0$. Suppose both $a_*$ and $t_*$ are algebraic. There are constants $C,c_0>0$, independent of $n$ and the active physical label, such that whenever its score $W_n$ fails the nominal equality $W_n=na_*+t_*$,
+
+$$
+ |W_n-T_n|\ge c_0n^{-C}
+\tag{93.14}
+$$
+
+for all sufficiently large $n$. Thus every such active label has $\lambda=0$ in the finite-separation regime (93.1), even if $a_*,t_*$ lie in a larger algebraic field than the physical one.
+
+If either $a_*$ or $t_*$ is outside the physical field, nominal equality is possible for at most one integer $n$. If both are in that field, let $\alpha=\operatorname{coeff}(a_*)$, $\zeta=\operatorname{coeff}(t_*)\in\mathbb Q^d$ in the fixed physical basis, and choose a common positive denominator $q$. A nominal hit of the coefficient lattice exists exactly when
+
+$$
+ n(q\alpha)+q\zeta\equiv0\pmod q
+ \quad\text{coordinatewise}.
+\tag{93.15}
+$$
+
+On every satisfying residue class its unique candidate is $k_n=n\alpha+\zeta$. If $\alpha\in\operatorname{int}\mathcal K$, it is physically attained for all sufficiently large $n$ in that class. There $W_n-T_n=-e_n$: a nonzero $e_n$ decides its strict side by the sign of $-e_n$, and its additional threshold-distance rate is the extended log rate of $|e_n|$, after the subsequence refinement of 93.1 if needed. If $e_n=0$, the label is exactly tied and contributes zero.
+
+*Proof.* Formula (93.13) follows by substituting the two exact log partition expansions into (91.1); their errors are exponentially small in absolute value. Put the physical field and $a_*,t_*$ in one finite number field $F$, and choose a fixed positive integer denominator $L$ making every physical basis element and both parameters integral after multiplication by $L$. If $\Delta_n=W_n-na_*-t_*\ne0$, then $L\Delta_n$ is a nonzero algebraic integer. Its norm is a nonzero rational integer and has absolute value at least one. The physical coefficient bound $|X|=O(n)$ makes every other conjugate of $L\Delta_n$ of size at most $C_1n$. Hence, in the specified real embedding,
+
+$$
+ |\Delta_n|\ge c_1n^{-([F:\mathbb Q]-1)}.
+\tag{93.16}
+$$
+
+The exponentially small $e_n$ is eventually at most half this bound. Since $W_n-T_n=\Delta_n-e_n$, (93.14) follows with uniform constants. Dividing by the polynomial width $w_n\sim\gamma n^{-(d-1)}$ preserves zero logarithmic rate for an active label: its $|s_n|$ is bounded above and bounded below by a power of $n$.
+
+If nominal equality held at two distinct integers $n_1,n_2$, subtracting the two scores would give $(n_1-n_2)a_*$ in the physical field, hence $a_*$ in it; either equality would then put $t_*$ there too. This proves the outside-field assertion. Within the field, uniqueness of basis coordinates makes the nominal coefficient vector exactly $n\alpha+\zeta$. Integrality is precisely (93.15). Its limiting slope is $\alpha$, so 92.4 proves eventual physical attainment on each satisfying class when $\alpha$ is interior. At a nominal hit (93.13) gives the stated side and tie alternatives. Since $e_n/w_n\to0$, every sufficiently large such hit lies in the bin, and for nonzero $e_n$,
+
+$$
+ -\frac1n\log\left|\frac{W_n-T_n}{w_n}\right|
+ =-\frac1n\log|e_n|+\frac1n\log w_n.
+\tag{93.17}
+$$
+
+The final summand tends to zero. Thus any positive extra rate at these algebraic nominal hits comes from the exact partition remainders; existence of a rate without refinement, a particular nonzero tail, or a particular sign is not assumed. $\square$
+
