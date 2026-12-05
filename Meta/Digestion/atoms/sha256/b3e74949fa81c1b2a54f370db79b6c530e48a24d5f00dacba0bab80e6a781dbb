@@ -1,0 +1,21 @@
+**命题 92.6 (Haar genericity at a fixed limiting linear lattice).** Fix any limiting linear lattice $\mathcal L\in\mathcal O$ from 89.2 and fixed $l,r,\rho>0$. For Haar-almost every affine phase in $\mathbb R^d/\mathcal L$, both nonresonance conditions of 92.5 hold, with a strict enclosing cutoff chosen as there. This is a statement about Haar phase; it asserts no equidistribution of the actual phases arising at a fixed prior.
+
+*Proof.* First $m\in\operatorname{int}\mathcal K$. The first-probe law of (89.5) has $q(C)>0$ for every first-probe block and finite mean length. Hence
+
+$$
+ m=\sum_C\frac{q(C)L(C)}{\mathbb E_qL}\frac{X(C)}{L(C)}
+$$
+
+is a convex average of slopes in $\mathcal K$, with every displayed weight positive and total weight one. If $m$ belonged to a supporting hyperplane of $\mathcal K$, all these slopes would have to lie in that hyperplane, since their signed distances from it have one sign and weighted mean zero. The length-two slopes in 92.1 affinely span $\mathbb R^d$, a contradiction.
+
+Let $H_0=\{x:\ell\cdot x=\ell\cdot m\}$, an affine hyperplane of dimension $d-1$. Its section $\mathcal K\cap H_0$ contains a relative neighborhood of $m$, and
+
+$$
+ \partial_{H_0}(\mathcal K\cap H_0)=H_0\cap\partial\mathcal K.
+\tag{92.15}
+$$
+
+Indeed a point interior to $\mathcal K$ is relative interior in the section. Conversely, at a point of $H_0\cap\partial\mathcal K$ choose a nonzero supporting functional of $\mathcal K$. Its restriction to the tangent space of $H_0$ cannot vanish: otherwise its normal is parallel to $\ell$ and its supporting plane is $H_0$, which contains the interior point $m$. Its nonzero restriction supports the section properly, proving (92.15). The relative boundary of this compact convex body has $(d-1)$-dimensional Lebesgue measure zero. For example, contracting the body about a relative interior point places it in its relative interior; the boundary lies in the difference between the body and every such contraction, whose volumes tend to zero.
+
+Represent Haar phase by Lebesgue-uniform $v$ in a fundamental parallelepiped for $\mathcal L$. For each integer lattice label, $s=-l,0,r$ restricts $v$ to one of three affine hyperplanes, all null. The map $y\mapsto m+\rho(-\theta\cdot y,y)$ is an affine isomorphism from $\mathbb R^{d-1}$ to $H_0$. Thus the $y$ for which $x(y)\in\partial\mathcal K$ form a null set by (92.15). Its product with the horizontal coordinate is null by Fubini, and translating by the fixed label preserves nullity. Taking the countable union over labels proves simultaneous avoidance of these events, even before imposing the finite cutoff. For each remaining phase a cutoff boundary can avoid the countable set of point heights as in 92.5. $\square$
+

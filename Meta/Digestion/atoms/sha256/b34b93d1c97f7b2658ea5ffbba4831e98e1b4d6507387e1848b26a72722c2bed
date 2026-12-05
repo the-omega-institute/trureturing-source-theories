@@ -1,0 +1,71 @@
+**定理 92.5 (Nonresonant finite-gap saturation, eventual zero and exact strict exponent).** Pass to a subsequence on which $l_n\to l$, $r_n\to r$ and the affine lattices with coordinates
+
+$$
+ s=\frac{\ell\cdot k-T_n}{w_n},\qquad
+ y=\frac{k_\perp-nm_\perp}{Q_n},\qquad k\in\mathbb Z^d,
+\tag{92.9}
+$$
+
+converge by bases and reduced shifts to $\mathcal L^{\rm aff}$. Their linear parts are $\mathcal L_{Q_n}$ of (91.4), so such subsequences exist. Choose $R<\infty$ so that every physically reachable candidate in $|s|\le B+1$ has $|y|<R$ for all large $n$, and every $y$ with
+
+$$
+ x(y)=m+\rho(-\theta\cdot y,y)\in\mathcal K
+\tag{92.10}
+$$
+
+also has $|y|<R$. Choose its boundary to contain no limiting point with $|s|\le B+1$. Impose precisely the following nonresonance conditions inside this cutoff: no limiting point has $s=-l,0,r$; and every limiting point with $-l<s<r$ has $x(y)\notin\partial\mathcal K$. Define the finite sets
+
+$$
+ \begin{aligned}
+ S_-&=\{(s,y)\in\mathcal L^{\rm aff}:-l<s<0,\ x(y)\in\operatorname{int}\mathcal K\},\\
+ S_+&=\{(s,y)\in\mathcal L^{\rm aff}:0<s<r,\ x(y)\in\operatorname{int}\mathcal K\},\\
+ I(x)&=\Phi(\mathbf b)-\mathbf b\cdot x-h(x)\quad(x\in\mathcal K).
+ \end{aligned}
+\tag{92.11}
+$$
+
+If either side set is empty, $\mathcal E_n=0$ for every sufficiently large $n$ in this subsequence. If both are nonempty, $\mathcal E_n>0$ eventually and
+
+$$
+ -\lim_{n\to\infty}\frac1n
+ \log\frac{\mathcal E_n}{K_nw_n}
+ =\max\left\{\min_{(s,y)\in S_-}I(x(y)),\
+                 \min_{(s,y)\in S_+}I(x(y))\right\}>0.
+\tag{92.12}
+$$
+
+*Proof.* The coefficient bound, centrality and $Q_n/n\to\rho>0$ bound $y$ for all reachable vectors in the bounded horizontal strip. Compactness of $\mathcal K$ bounds the $y$ satisfying (92.10). Thus the required strict enclosing cutoff exists. There are only countably many limiting point heights, so increase $R$ if necessary to avoid them. Mahler precompactness in 89.2 gives convergent linear bases; reducing each affine shift in its basis to $[0,1]^d$ and extracting a further subsequence gives the stated affine convergence.
+
+The strip and cutoff are compact. In convergent bases with bounded reduced shifts, every point there has a label in one fixed finite subset of $\mathbb Z^d$. Cutoff and endpoint avoidance stabilize relevant label membership and its strict sign. At a persisting label, the identity
+
+$$
+ \frac{k}{n}=m+\left(\frac{T_n}{n}-a_*+\frac{w_ns}{n}
+             -\frac{Q_n}{n}\theta\cdot y,\ \frac{Q_n}{n}y\right)
+ \longrightarrow x(y)
+\tag{92.13}
+$$
+
+uses $T_n/n\to a_*$ and $w_n/n\to0$. By support nonresonance a candidate is either exterior, and eventually unreachable by 92.4, or interior, and eventually reachable by that same theorem. At an interior label,
+
+$$
+ \frac1n\log\mu_n\{X=k\}
+ =\frac1n\log C(n,k)+\mathbf b\cdot\frac{k}{n}
+       -\frac1n\log Z_n(\mathbf b)
+ \longrightarrow-I(x(y)).
+\tag{92.14}
+$$
+
+For a negative $s$, $f_n/w_n\to-Ds>0$, while for a positive $s$, $-f_n/w_n\to Ds>0$, by (91.2). Each strictly positive limiting likelihood factor adds zero logarithmic rate. All physically reachable points of either strict sign have been included in the finite label list. An empty side set therefore makes its exact sign sum eventually zero, proving eventual equality of full and binned Bayes risks. If both sets are nonempty, each sign sum is positive eventually, and its rate after division by $w_n$ is the least $I$ among its finite set. The exact sign-min identity (91.2) chooses the smaller of the two sums, hence the larger of their exponents, proving the equality in (92.12).
+
+For strictness, (92.5) gives $I\ge0$. Differentiability of $\Phi=\mathcal P$ at $\mathbf b$ gives, for $x\ne m$ and small $t>0$,
+
+$$
+ \begin{aligned}
+ I(x)&\ge\Phi(\mathbf b)-\Phi(\mathbf b+t(x-m))
+                   +t(x-m)\cdot x\\
+     &=t|x-m|^2+o(t)>0.
+ \end{aligned}
+$$
+
+In fact the maximizing slope in (92.5) must be $m$ by this argument, so $I(m)=0$. In (92.10), $x(y)=m$ exactly when $y=0$. Lemma 89.2 excludes a nonzero horizontal vector from the limiting linear lattice; therefore its affine coset contains at most one point with $y=0$. At least one of the two nonempty finite side sets contains no such point, and its minimum $I$ is strictly positive. This proves the final strict inequality. Limiting endpoints, a limiting tie at zero, and slopes on $\partial\mathcal K$ are excluded exactly as stated; (92.6) supplies no general lower boundary rate for them. $\square$
+

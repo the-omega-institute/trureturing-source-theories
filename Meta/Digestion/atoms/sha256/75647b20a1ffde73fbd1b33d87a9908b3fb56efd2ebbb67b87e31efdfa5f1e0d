@@ -1,0 +1,22 @@
+**定理 92.2 (Globally defined vector pressure).** For every $\mathbf b\in\mathbb R^d$ the finite limit
+
+$$
+ \Phi(\mathbf b)=\lim_{n\to\infty}\frac1n
+ \log\sum_k A(n,k)e^{\mathbf b\cdot k}
+ =\lim_{n\to\infty}\frac1n
+ \log\sum_k C(n,k)e^{\mathbf b\cdot k}
+\tag{92.3}
+$$
+
+exists. It is convex and globally Lipschitz. On every scalar point $\mathbf b=\beta\ell$ it equals $P(\beta)$, and on a neighborhood of that point it equals the analytic vector pressure $\mathcal P$ of 89.1.
+
+*Proof.* Write $U_n(\mathbf b)=\sum_k A(n,k)e^{\mathbf b\cdot k}>0$. Multiplying the convolution by $e^{\mathbf b\cdot t}$ and summing gives $U_{n+m}\ge U_nU_m$. There is at least one probe-ended word of every positive length, and the coefficient bound gives
+
+$$
+ -C_X|\mathbf b|\le n^{-1}\log U_n(\mathbf b)
+ \le\log a+C_X|\mathbf b|.
+$$
+
+Fekete's lemma proves the first finite limit. Summing the completion comparison gives
+$U_n(\mathbf b)\le Z_n(\mathbf b)\le e^{32\mathbf b\cdot e_1}U_{n+1}(\mathbf b)$, proving the second. The finite normalized log sums are convex and $C_X$-Lipschitz, so their limit has both properties. For $\mathbf b=\beta\ell$, $Z_n(\mathbf b)$ is the literal scalar partition. On the neighborhood supplied by (89.2) its normalized logarithm tends to $\mathcal P$; thus (92.3) identifies the two pressures there. This construction does not assume global analyticity away from those neighborhoods. $\square$
+

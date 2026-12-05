@@ -1,0 +1,25 @@
+**定理 92.7 (All-phase small- and large-finite-gap regimes).** Fix the physical graph, temperatures and $E,B,M$ above. There is $\gamma_0>0$ such that for every $0<\gamma<\gamma_0$ in (92.8), $\mathcal E_n=0$ for all sufficiently large $n$, uniformly over all bin phases and all threshold locations, including noncentral ones and all priors in $(0,1)$. There is $\Gamma<\infty$ such that for every fixed $\gamma>\Gamma$, all sufficiently large $n$ have strictly positive loss uniformly over the stated central thresholds and all phases. More precisely, there are positive constants $c,C$ such that
+
+$$
+ cK_nw_nn^{-d/2}e^{-CQ_n^2/n}
+ \le\mathcal E_n\le
+ CK_nw_nn^{-d/2}e^{-cQ_n^2/n}
+\tag{92.16}
+$$
+
+for all sufficiently large $n$ in this large-gap regime. For each fixed $\gamma>\Gamma$, $Q_n^2/n\sim\gamma^{-2/(d-1)}n$, so these are upper and lower exponentials in $-n$ with strictly positive exponent constants. Neither regime requires endpoint or support nonresonance.
+
+*Proof.* The field-norm separation in 91.7 supplies $c_{\rm sep}>0$ such that any two distinct reachable length-$n$ scores differ by at least $c_{\rm sep}n^{-(d-1)}$. Set $\gamma_0=c_{\rm sep}/(2B)$. For $\gamma<\gamma_0$, the threshold bin has width at most $2Bw_n<c_{\rm sep}n^{-(d-1)}$ eventually. It contains at most one actual score, irrespective of its location. Thus at most one strict likelihood sign occurs, and (91.2) gives exact zero. This proof uses neither centrality nor a distributional approximation.
+
+For the large-gap assertion apply 91.3 at $q=Q_n$ to the fixed intervals $(-3E/4,-E/4)$ and $(E/4,3E/4)$. Every affine phase has an integer coefficient vector in each interval with $|y|\le R_E$, where $R_E$ is fixed independently of $\gamma$ and phase. Both intervals lie strictly inside the respective margins. The exact coordinates (92.9), centrality and bounded $s,y$ give
+
+$$
+ |k-nm|\le C_1Q_n+C_2\sqrt n
+$$
+
+for fixed constants independent of $\gamma$ and phase. Let $\eta>0$ be the radius of the exact saddle neighborhood in 91.6 where (91.9) holds. Choose $\Gamma$ large enough that $C_1\Gamma^{-1/(d-1)}<\eta/2$. For every fixed $\gamma>\Gamma$, both vectors have $|k/n-m|<\eta$ for all sufficiently large $n$. They are physically reachable, with masses at least $cn^{-d/2}\exp(-CQ_n^2/n)$ by (91.9), since $\sqrt n/Q_n\to0$. Each is separated from the threshold by at least $Ew_n/4$, so its strict signed likelihood magnitude is at least $cw_n$. Both sign sums in (91.2) have this lower bound, proving the left side of (92.16).
+
+At any fixed finite $\gamma$, $w_n/h_n\to0$ for $h_n=n^{-(d-1)/2}$ and $d\ge2$. The upper bound of 91.5 therefore gives the right side of (92.16), without nonresonance. Finally (92.8) gives the asserted linear-in-$n$ scale of $Q_n^2/n$. These are sufficient small and large ranges; this theorem makes no claim of a single sharp critical $\gamma$ between them. $\square$
+
+The exact supplied proof input for §92 is `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/q61-finite-temperature-renewal-20261205/number-field-binning-saturation.txt`, SHA-256 `bc940c1db19cbb76322642cf9be4cae346379fca5ae96add0bb4dd05710e25a2`. Its four parts are expanded above using only the literal physical identities and the previously established §§89–91 estimates. This is a repo-derived continuation; the finite-conductor, entropy-duality and null-boundary arguments are supplied explicitly rather than assumed as new physical hypotheses. The local writing and intake skills were used without neighboring research, other agents, oracle calls or Lean. Earlier manuscript and atom bytes, authorship, source licenses and prior context versions are preserved. The new formalizable claims remain outstanding in the source ledger; no Lean verification, frozen coverage, universal Q6.1 claim or Q6.2 claim is asserted.
+

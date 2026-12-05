@@ -1,0 +1,46 @@
+**定理 92.4 (Finite conductor and every interior integer layer).** If $k_n\in\mathbb Z^d$ and $k_n/n\to x\in\operatorname{int}\mathcal K$, then both counts are positive for all sufficiently large $n$, and
+
+$$
+ \lim_{n\to\infty}\frac1n\log A(n,k_n)
+ =\lim_{n\to\infty}\frac1n\log C(n,k_n)=h(x).
+\tag{92.6}
+$$
+
+For a limiting slope outside $\mathcal K$, both counts are eventually zero. At a boundary slope, the unconditional assertion here is only the upper limiting rate at most $h(x)$.
+
+*Proof.* Choose finitely many realized pairs $v_j=(n_j,k_j)\in S$, $n_j>0$, whose slope hull contains a ball about $x$. To obtain them, take the vertices of a small full-dimensional simplex about $x$ inside $\mathcal K$ and approximate them by realized slopes sufficiently closely to retain a smaller ball. Enlarge this family by the length-one and length-two witnesses in 92.1, so its integer span is $\mathbb Z^{d+1}$. Let $S_0=\sum_j\mathbb Z_{\ge0}v_j$ and $\mathcal C_0=\sum_j\mathbb R_{\ge0}v_j$.
+
+There is a finite conductor $z\in S_0$ such that
+
+$$
+ z+(\mathcal C_0\cap\mathbb Z^{d+1})\subset S_0.
+\tag{92.7}
+$$
+
+Indeed, represent $p\in\mathcal C_0\cap\mathbb Z^{d+1}$ as $\sum_jt_jv_j$, $t_j\ge0$, and round each $t_j$ down. The residual $r=p-\sum_j\lfloor t_j\rfloor v_j$ is an integer point of the bounded set $\{\sum_j\alpha_jv_j:0\le\alpha_j\le1\}$, so only finitely many residuals occur. Since the integer span is full, write each such $r=u_r-v_r$ with $u_r,v_r\in S_0$. Put $z=\sum_rv_r$. Then $z+r=u_r+\sum_{r'\ne r}v_{r'}\in S_0$ for every residual, which proves (92.7) after adding the rounded part. Every member of $S_0$ is physically attainable by probe-ended concatenation.
+
+Choose a closed ball about $x$ strictly inside the slope hull. All sufficiently long integer pairs $(N,k)$ with $k/N$ in this ball belong to $S_0$: after subtracting the fixed $z$, the length remains positive and the slope remains in the larger hull, hence the difference is in $\mathcal C_0\cap\mathbb Z^{d+1}$. Apply (92.7). This establishes actual saturation of these integer layers, not merely density of slopes.
+
+Fix $0<\delta<1$. Definition (92.4) supplies a single length $m$ and vector $k_0$ with a family of $A(m,k_0)$ words of rate at least $h(x)-\delta$, and with $x_0=k_0/m$ so close to $x$ that
+
+$$
+ x+\frac{1-\delta}{\delta}(x-x_0)
+$$
+
+lies strictly in the smaller ball just chosen. Put $j_n=\lfloor(1-\delta)n/m\rfloor$. The residual pair $(n-j_nm,k_n-j_nk_0)$ has length asymptotic to $\delta n$ and slope tending to the displayed point. The conductor therefore supplies one probe-ended realization of this residual for each sufficiently large $n$. Append it to $j_n$ freely chosen blocks from the fixed family. Splitting at the first $j_n$ prescribed length-$m$ positions recovers all choices. Thus
+
+$$
+ \liminf_n\frac1n\log A(n,k_n)
+ \ge(1-\delta)(h(x)-\delta).
+$$
+
+Let $\delta\downarrow0$. The upper limit is at most $h(x)$ directly from (92.4), proving the first equality in (92.6). The comparison (92.1) bounds $C(n,k_n)$ between $A(n,k_n)$ and $A(n+1,k_n-32e_1)$; the latter also has limiting slope $x$ and normalization $(n+1)/n\to1$. This proves the second equality and eventual positivity. The same comparison gives the boundary upper bound. If the limiting slope is outside $\mathcal K$, an infinite subsequence with $C(n,k_n)>0$ would, by completion, give realized slopes $(k_n-32e_1)/(n+1)$ converging outside the closed set $\mathcal K$, a contradiction. $\square$
+
+For the testing results retain exactly the notation and hypotheses preceding 91.1: finite $\beta_0<\beta_1$, their Chernoff tilt $b_*$, $\mathbf b=b_*\ell$, $m=\nabla\mathcal P(\mathbf b)$, $a_*=\ell\cdot m$, $D=\beta_1-\beta_0=u+v$, the exact prior-dependent $T_n,K_n$ in (91.1), and $\mu_n=\Pr_{\mathbf b}$. The observed partition has half-open interval bins and crossing bin $\mathcal B_n=[T_n-l_nw_n,T_n+r_nw_n)$ with $0<E\le l_n,r_n\le B$. Write $\mathcal E_n=R_{\rm bin}-R_{\rm full}$. Except for the small-gap zero assertion below, assume $|T_n-na_*|\le M\sqrt n$. We now take
+
+$$
+ w_nn^{d-1}\longrightarrow\gamma\in(0,\infty),\qquad
+ Q_n=w_n^{-1/(d-1)},\qquad Q_n/n\longrightarrow\rho=\gamma^{-1/(d-1)}>0.
+\tag{92.8}
+$$
+
