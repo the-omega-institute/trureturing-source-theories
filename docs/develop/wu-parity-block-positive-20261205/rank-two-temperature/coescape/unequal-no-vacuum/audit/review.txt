@@ -1,0 +1,312 @@
+Independent review / fidelity audit
+Flight: wu-unequal-no-vacuum-audit-01a1da1d-20261205
+Stage: review; attempt: 1
+Verdict: APPROVE under the opening hypotheses, with the scope qualifications below.
+
+All three substantive claims survive independent proof: the exact compression
+criterion, the strict boundary-minimization obstruction, and the repeated-qutrit-
+spectrum sign theorem. No mathematical correction is required. The last theorem
+uses Wu's established one-qubit theorem, not the conjectural arbitrary-sign LSI.
+
+1. Evidence and exact hypotheses
+
+Reviewed ../proof.txt. All supplied deductions were treated as conjectural.
+No Pro/oracle answer, stream, request, or argument was used. The replay was
+written independently in this audit directory, without reading a supplied replay.
+
+All source reads for mathematical premises were pinned Git reads from
+/Users/macstudio/omega/trureturing-source-theories at
+9eec8dcdb5a15d714772ed846a6810514860648c, specifically:
+
+* docs/develop/theory/ContextualSpacetimeQuantum/
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md,
+  sections 196, 203 and 225: physical normalization, actual jumps, and the
+  equal-temperature antecedent whose proof strategy is being tested.
+* docs/develop/theory/ContextualSpacetimeQuantum/
+  WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md,
+  sections 2-3: coefficient and source conventions. Its repeated-middle theorem
+  was not used to prove the new repeated-qutrit-spectrum claim.
+* docs/develop/wu-real-exponents-20261203/
+  nontracial-ou-primary-source-check-20261117/source-evidence.json,
+  the retained Wu v1 primary-source passages, especially Theorem 3.1, the
+  generator, entropy/energy definitions and Remark 3.15.
+
+These are local pinned sources and retained primary-source excerpts, not a fresh
+official-source retrieval. Hashes of these pinned bytes and the reviewed proof
+are in replay-output.json. Existing review conclusions in the Theory prose are
+not premises of this review.
+
+Required assumptions throughout: p is finite real with p>1, beta_1,beta_2 are
+finite and nonnegative, rho is a trace-one PSD density on
+H0=span(u_1=01,u_2=10,g=11), and lambda_i>=0 sum to one. The ambient space remains
+the actual two-mode CAR space with J_1=e tensor I and J_2=Z tensor e.
+The Gibbs state is d_1 tensor d_2, d_j=diag(1,exp(beta_j))/(1+exp(beta_j)),
+and alpha=A_p(max(beta_1,beta_2)). Zero beta is the continuous endpoint.
+
+Wu's literal LSI input domain is positive invertible. Singular densities here
+refer to its continuous PSD extension: d_j is faithful at finite temperature,
+positive matrix powers are continuous for these exponents, and x log x is
+continuous at zero. This distinction is necessary because every no-vacuum
+four-dimensional density is singular. The corresponding positive input is
+X=D^(-1/(2p)) rho^(1/p) D^(-1/(2p)); faithful approximations justify the extension.
+
+For completeness, the source one-qubit parameter is h=beta_j/2. Interchanging
+its two occupation labels carries its reference diag(exp(beta_j),1)/(1+exp(beta_j))
+to the d_j used here. Theorem 3.1 then supplies exactly A_p(beta_j), for every
+real p>1 and complex positive input. No restriction to diagonal qubits is used.
+
+2. Re-derivation of the actual deficit and compression
+
+Put r=1/p, b=1-r, P=pp', t_j=exp(beta_j/p), X_j=t_j^p and
+gamma_j=P/[2(1+X_j)]. With K_J(X)={J*J,X}/2-J*XJ, the physical generator is
+L_j=2a_j K_Jj+2b_j K_Jj*, a_j=1/(1+X_j), b_j=X_j/(1+X_j).
+If M=rho^r and G=D^(1/(2p)), then GJ_jG^-1=t_j^(-1/2)J_j. Sandwiching L_j gives
+
+ G L_j(G^-1 M G^-1) G
+ = a_j{J_j*J_j,M}+b_j{J_jJ_j*,M}
+   -2a_j t_j J_j* M J_j -2a_j t_j^(p-1) J_j M J_j*.
+
+Contract with (P/4)M^(p-1), use trace cyclicity, and retain the full occupation
+projections. This yields exactly
+
+ E_j=gamma_j[1+(X_j-1)z_j
+       -t_j^(p-1) Tr(rho^b J_j rho^r J_j*)
+       -t_j Tr(rho^r J_j rho^b J_j*)],
+
+where z_1=rho_(u1,u1), z_2=rho_(u2,u2) on H0. In particular the pure terms
+were NOT replaced by products of compressed jumps: that would discard leakage
+through the absent vacuum and change the energy.
+
+Since rho^a vanishes on the vacuum for a>0, the mixed terms may be compressed.
+The compressions are |u_1><g| and -|u_2><g|, so, writing
+a=<g,rho^r g> and c=<g,rho^b g>, the two directed traces are
+a<u_j,rho^b u_j> and c<u_j,rho^r u_j>. The minus sign occurs twice and cancels.
+This is a consequence of the literal CAR jumps on this support, not an
+assumption of commuting jumps.
+
+The actual joint relative entropy is
+
+ D_rel(rho||D)=-S(rho)+sum_j[beta_j z_j+log(1+exp(-beta_j))].
+
+Let x_i=|<g,v_i>|^2 and y_i=|<u_1,v_i>|^2 in a spectral eigenframe. Then
+|<u_2,v_i>|^2=1-x_i-y_i. Substituting the two directed traces and this joint
+entropy proves exactly the submitted F(x)+sum_i D_i(x)y_i and the submitted
+constant C, with A_j=gamma_j t_j^(p-1), B_j=gamma_j t_j and
+H_j=gamma_j(X_j-1)-alpha beta_j. Thus the temperature-dependent coefficients,
+the orientation-independent offset, and both power orders have been checked.
+
+The physical orbit is not relaxed. Eigenvector column phases make the g row
+w=(sqrt(x_1),sqrt(x_2),sqrt(x_3)). Every simplex point has such a unit row.
+Every unit vector perpendicular to w can be chosen as the u_1 row and completed
+by a third row to a unitary. This remains true on faces, at vertices and with
+zero or repeated eigenvalues. At fixed x, minimizing the last term is precisely
+the Rayleigh minimum of diag(D_i) on w-perp. If V is any orthonormal 3-by-2 basis
+matrix for that plane, M_x=V*diag(D_i)V, and the attained minimum is
+
+ F+(s-sqrt(s^2-4d))/2,
+ s=sum_i(1-x_i)D_i,
+ d=x_1 D_2D_3+x_2 D_1D_3+x_3 D_1D_2.
+
+Indeed s=Tr(diag(D_i)(I-ww*)). For d, Cauchy-Binet gives the sum of D_jD_k
+times the squared 2-row minors of V. Complete [w,V] to the displayed unitary;
+its cofactor identities give each complementary squared minor |w_i|^2=x_i.
+This derivation works for arbitrary signs of D_i as well.
+
+Consequently Tr(FI+M_x)=2F+s and det(FI+M_x)=F^2+Fs+d. A 2-by-2 Hermitian
+matrix is PSD iff its real eigenvalues have nonnegative sum and product.
+Thus the two claimed inequalities are necessary and sufficient, including all
+degenerate cases. F has degree at most 2, D_i degree at most 1, s degree at most
+2 and d degree at most 3; the displayed tests have degrees at most 2 and 4.
+The replay also independently checks the trace/determinant identities as
+polynomial identities, rather than just evaluating the stated formulas.
+
+3. Six boundary quadratics and the strict rational fixture
+
+On x_k=0 set x_i=v, x_j=1-v. The plane w-perp splits as the k coordinate
+plus the line inside the i,j plane. The two compression eigenvalues are
+D_k and (1-v)D_i+vD_j. Thus all physical boundary values are bounded below
+by the minima of the following SIX actual quadratics:
+
+ Q_k,coordinate(v)=F(x)+D_k(x),
+ Q_k,in_plane(v)=F(x)+(1-v)D_i(x)+vD_j(x), 0<=v<=1.
+
+Each branch is itself physically attained by the corresponding u_1 row.
+Arbitrary complex combinations of these two directions cannot fall below
+their lesser eigenvalue. Endpoints include every simplex vertex.
+
+Independently set p=6, t_1=33/32, t_2=(33/32)^2, roots (0,2,3), N=793.
+The spectral density has eigenvalues root_i^6/N=(0,64,729)/793. Since
+
+ alpha beta_2=(P/2)(1+t_2^6-t_2^5-t_2)/(t_2^6-1),
+ alpha beta_1=(alpha beta_2)/2,
+
+all coefficients are rational. Let a_hat=sum root_i x_i and
+c_hat=sum root_i^5 x_i. Products of the two power moments have denominator N;
+for example a(S_b-c)=a_hat(sum root_i^5-c_hat)/N. This reproduces each
+quadratic directly without numerical roots or logarithms.
+
+replay-output.json records every exact rational coefficient in ascending order,
+each exact minimizing v, every exact minimum and its exact margin above
+-2879/2000. Minima were computed by the complete interval rule: endpoints,
+plus the vertex -q_1/(2q_2) only if q_2>0 and that vertex is inside (0,1).
+The following are strict RATIONAL enclosures, certified by exact comparisons;
+the endpoints displayed here have denominator 10^6:
+
+ zero x_k   branch       exact minimum is strictly between
+ x_1        coordinate   -1.318206 and -1.318205
+ x_1        in_plane     -1.439453 and -1.439452
+ x_2        coordinate   -1.434748 and -1.434747
+ x_2        in_plane     -1.430889 and -1.430888
+ x_3        coordinate   -1.152310 and -1.152309
+ x_3        in_plane     -0.981399 and -0.981398
+
+In particular all six minima exceed -2879/2000=-1.4395. Their exact lowest
+value, attained by the in-plane branch on x_1=0, is
+
+ -5745546460341937459544825655897980433 /
+  3991481773633667569956013700344614656
+ = -1.43945200960079729331956739776... .
+
+For the supplied matrix O, exact multiplication gives OO^T=I and det O=1.
+Its rows are in the required u_1,u_2,g order. The overlap rows are
+
+ x=(576,144,1681)/2401,
+ y=(529,1296,576)/2401.
+
+All three x coordinates are strictly positive. The exact value of Delta-C is
+
+ -15043138756190306756089657377076229048247744 /
+  10424910094839187764311995373025617523390605
+ = -1.44299937547061970242876057679... .
+
+As an independent check on the compression derivation, embed O into the
+actual four-dimensional occupation basis, construct rho and the numerator
+matrices of rho^r,rho^b, and evaluate both literal signed J matrices. The
+directed mixed trace pairs (b,r),(r,b) are exactly
+
+ mode 1: (138179520,254936160)/653069599,
+ mode 2: (50068752,138916602)/653069599.
+
+The resulting physical Delta-C equals the compression value exactly. It is
+strictly below -14429/10000 and strictly above -29/20. Subtracting it from the
+exact boundary minimum gives 0.00354736586982240910919317902697... >17/5000.
+Thus the boundary-minimum argument fails strictly for this physical rank-two
+orbit. Compactness also means a global orbit minimizer cannot lie on a simplex
+face. No claim that the supplied interior matrix is the global minimizer is
+needed or proved.
+
+This is NOT a negative-deficit example. Exact arithmetic gives gamma_1+gamma_2>3.
+Coefficient ordering below gives 0<alpha<=1/2, and S(rho)>=0. Moreover log 2<7/10:
+the rational sum of (7/10)^k/k! for k=0,...,4 already exceeds 2, hence exp(7/10)>2.
+Therefore C>3-7/10=23/10 and Delta>C-29/20>17/20>0.
+
+4. Repeated-spectrum sign, including both physical orientations
+
+Take 2lambda+mu=1 with lambda,mu>=0 and
+rho=lambda I_H0+(mu-lambda)|v><v|. For every positive a,
+
+ rho^a=lambda^a I_H0+(mu^a-lambda^a)|v><v|.
+
+Fix theta=|<g,v>|^2 and put eta=|<u_1,v>|^2, so that
+|<u_2,v>|^2=1-theta-eta with 0<=eta<=1-theta. The g power moments are fixed.
+Each other power diagonal, and each actual empty occupation, is affine in eta.
+The joint entropy is fixed by lambda,mu. Section 2 therefore shows that the
+ENTIRE physical deficit is affine in eta; all phases drop out. Its minimum
+at fixed theta is attained at eta=0 or eta=1-theta, regardless of the signs of
+mu-lambda and of the corresponding differences of powers.
+
+First endpoint: v in span(g,u_1), with arbitrary complex relative phase.
+The actual state is diagonal in the cold occupation, so write
+
+ rho=q_0 tau_0 tensor P_0 + q_1 tau_1 tensor P_1,
+ q_0+q_1=1,
+
+with normalized warm densities when q_i>0. Its powers split blockwise.
+For J_1=e tensor I this gives the exact conditional identity
+
+ E_1(rho)=q_0 E_1^(1)(tau_0)+q_1 E_1^(1)(tau_1).
+
+For the ACTUAL signed J_2=Z tensor e the first directed trace is
+
+ Tr(rho^b J_2 rho^r J_2*)
+ =q_0^b q_1^r Tr(tau_0^b Z tau_1^r Z).
+
+The inner trace is nonnegative (a trace of the product of two PSD matrices).
+Schatten Holder, with conjugate exponents 1/b and 1/r, gives
+
+ |Tr(tau_0^b Z tau_1^r Z)|
+ <= ||tau_0^b||_(1/b) ||Z tau_1^r Z||_(1/r)=1.
+
+The exchanged power order gives the analogous bound q_0^r q_1^b. Their energy
+coefficients are negative, and the actual cold empty occupation is q_0. Thus
+
+ E_2(rho)>=E_2^(1)(diag(q_0,q_1)).
+
+The JOINT Gibbs relative entropy splits exactly as
+
+ D_rel(rho||d_1 tensor d_2)
+ =D_rel(diag(q_0,q_1)||d_2)
+  +q_0 D_rel(tau_0||d_1)+q_1 D_rel(tau_1||d_1).
+
+This uses blockwise logarithms and the actual Gibbs reference; neither a
+marginal spectral substitution nor an entropy inequality is involved.
+
+To compare coefficients independently, for beta>0 the hyperbolic addition
+formula gives
+
+ 1/A_p(beta)=beta/(pp') [coth(beta/(2p))+coth(beta/(2p'))].
+
+For each k>0, beta coth(beta/k) has positive derivative, since its derivative
+has the sign of sinh(beta/k)cosh(beta/k)-beta/k>0. The reciprocal tends to 2
+at beta=0. Hence A_p is positive, decreases on [0,infinity), and is at most
+1/2. In particular alpha<=A_p(beta_j) for both actual temperatures.
+
+Apply Wu Theorem 3.1 to each tau_i at beta_1 and to diag(q_0,q_1) at beta_2.
+Subtract alpha times the exact entropy split. Every remaining term is
+(A_p(beta_j)-alpha) times a nonnegative one-qubit relative entropy, plus a
+nonnegative one-qubit deficit. This proves Delta>=0 at the first endpoint.
+If q_i=0 or a conditional density is singular, approximate by faithful
+conditional densities and use the continuity already described.
+
+Second endpoint: v in span(g,u_2). Define the fermionic swap
+
+ U|ij>=(-1)^(ij)|ji>.
+
+Direct multiplication of the literal 4-by-4 matrices, also asserted in the
+replay, gives UJ_1U*=J_2 and UJ_2U*=J_1, with no residual sign. Further,
+U(d_1 tensor d_2)U*=d_2 tensor d_1, and the two occupation projections swap.
+The transformed state has its exceptional vector in span(g,u_1). The first
+endpoint proof applies with beta_1,beta_2 exchanged. Alpha is unchanged, since
+it uses their maximum. Unitary covariance of all traces and relative entropy
+then proves Delta>=0 at this second endpoint as well.
+
+Both endpoints are physical; an affine function on their eta interval is
+nonnegative throughout if it is nonnegative at both endpoints. This completes
+the sign proof for every complex exceptional vector, not just real vectors.
+It includes lambda=0 (rank one), mu=0 (equal nonzero eigenvalues on a rank-two
+support), mu=lambda=1/3, and both orderings of the simple and repeated root.
+
+5. Scope and delivery
+
+The phrase "any finite beta_1,beta_2" in part 3 is read subject to the opening
+beta_j>=0 assumption. An eventual standalone theorem should repeat that
+assumption. No endpoint p=1 or infinity, infinite inverse temperature, or
+negative inverse temperature has been added.
+
+"Boundary" means the boundary of the g-overlap simplex at fixed qutrit
+spectrum. It does not mean the boundary of all density matrices: every member
+of the rational fixture already has rank two. The strict obstruction concerns
+a minimization strategy; it does not disprove the Wu sign.
+
+The compression tests are an exact criterion, not a proof that those two
+polynomials are nonnegative for all unequal-temperature spectra. The new sign
+theorem concerns repeated eigenvalues in the specified no-vacuum qutrit, not
+arbitrary four-dimensional repeated spectra. General distinct-spectrum
+unequal-temperature no-vacuum sign, arbitrary mode count and signs in (3.54),
+and the original full time iff in Conjecture 3.14 remain unproved by this work.
+
+The requested independent sshx review is this flight/attempt; no extra review
+agent or model-consensus claim is introduced. No Lean, worktree, source edit,
+Git write, publication or external message was performed. Retained deliverables
+are this review and its independently executable replay/evidence. No temporary
+builds, downloads, clones or worktrees were created, so none require cleanup.

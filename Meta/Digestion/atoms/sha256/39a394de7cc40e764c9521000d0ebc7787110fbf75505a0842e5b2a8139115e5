@@ -1,0 +1,25 @@
+**Theorem 230.1 (face strip at the same spectrum).** Define
+
+$$
+K=H_1+H_2+2(U_1+U_2)\bigl(3^{1-r}+3^{1-b}\bigr).
+$$
+
+For an actual eigenframe of any no-vacuum density, if $\sqrt{2x_k}\,K\le m$ for some $k$, then $\Delta(\rho)\ge0$.
+
+Proof. Align the spectral phases so that the $g$ row is $\sqrt x$. If $x_k<1$, project this unit row to the coordinate plane $k=0$ and normalize. Its inner product with the original row is $\sqrt{1-x_k}$. A real rotation in the plane of these two rows maps one to the other, is the identity on its orthogonal complement, and has operator distance
+
+$$
+d=\sqrt{2-2\sqrt{1-x_k}}\le\sqrt{2x_k}
+$$
+
+from the identity. If $x_k=1$, choose any unit row in that coordinate plane and a right-angle rotation, giving $d=\sqrt2$ and the same bound. Rotate the entire eigenframe on its spectral coordinates. This constructs a physical density $\sigma$ with the same spectrum and a boundary row.
+
+For any positive exponent $a$, telescoping the conjugation gives $\|\rho^a-\sigma^a\|_1\le2dS_a$. In particular $\|\rho-\sigma\|_1\le2d$. A traceless Hermitian difference has pairing with any projection bounded by half its trace norm, so each actual occupation changes by at most $d$. For either directed trace, telescoping its two power factors and using $\|J_j\|_\infty\le1$, $\|\rho^a\|_\infty,\|\sigma^a\|_\infty\le1$ gives a change at most $2d(S_r+S_b)$. Intrinsic entropy is identical at this fixed spectrum; the Gibbs occupation change has already been combined with the energy in $H_j$. Hence
+
+$$
+|\Delta(\rho)-\Delta(\sigma)|
+\le d[H_1+H_2+2(U_1+U_2)(S_r+S_b)]\le dK,
+$$
+
+where $S_a\le3^{1-a}$ for $0<a<1$ by concavity and trace one. Theorem 229.3 gives $\Delta(\sigma)\ge m$, proving the assertion. $\square$
+

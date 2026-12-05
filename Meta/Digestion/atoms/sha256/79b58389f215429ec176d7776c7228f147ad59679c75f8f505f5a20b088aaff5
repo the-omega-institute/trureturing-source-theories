@@ -1,0 +1,10 @@
+## 229. Repeated spectra and a uniform positive boundary margin
+
+Use the same $\alpha$ in every one-mode deficit $\delta_j(\tau)=E_j^{(1)}(\tau)-\alpha D_{\rm rel}(\tau\Vert G_j)$. Wu v1 Theorem 3.1 gives $\delta_j\ge0$: indeed
+
+$$
+A_p(\beta)=\frac{pp'}{\beta[\coth(r\beta/2)+\coth(b\beta/2)]}
+$$
+
+is nonincreasing on $\beta\ge0$, with value $1/2$ at zero. To check this, for $c>0$ the derivative of $\beta\coth(c\beta)$ has the sign of $\sinh(c\beta)\cosh(c\beta)-c\beta\ge0$. Thus $0<\alpha\le A_p(\beta_j)\le1/2$, and lowering the sharp one-mode coefficient preserves nonnegativity by $D_{\rm rel}\ge0$.
+

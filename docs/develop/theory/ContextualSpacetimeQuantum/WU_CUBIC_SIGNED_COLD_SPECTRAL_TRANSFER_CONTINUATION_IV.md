@@ -1801,3 +1801,268 @@ The independent raising-leakage and no-vacuum reviews both returned `APPROVE` wi
 The proof targets are Lemma 221.1, Theorem 221.2, Theorems 222.1 and 223.1, Theorem 224.1, Corollary 224.2 and Theorem 225.1. The finite-cap sign covers arbitrary complex rank-at-most-two densities; the all-temperature sign is restricted to $\mathcal I$; the joint-escape assertion has exactly (224.4) and the original absolute coefficient. The sign at higher rank outside the equal-temperature no-vacuum subspace, uniform sign in the shrinking neighborhood, unbounded scaled-temperature separation, arbitrary-mode/all-sign (3.54), and Conjecture 3.14 are not proved here. Neither an endpoint exponent nor an infinite inverse temperature is included in the theorems. No Lean/kernel verification, frozen membership or official Wu acceptance is claimed.
 
 ## 追加锚（本行以下为增补区）
+
+## 227. Unequal-temperature no-vacuum compression with physical attainment
+
+This append continues §§220–226 at shared Theory revision `9eec8dcdb5a15d714772ed846a6810514860648c`, without changing their statements or bytes. It extends the spectral-row reduction of §225 to unequal temperatures, proves sign on every repeated-spectrum orbit, and gives explicit positive margins and sufficient neighborhoods. Section 228 gives an exact obstruction to minimizing the deficit on a spectral boundary. Section 229 reduces the remaining sign to one quartic inequality.
+
+Retain Wu's original signed normalization from §§196, 203 and 220. In occupation order $00,01,10,11$, the actual jumps are $J_1=e\otimes I=E_{02}+E_{13}$ and $J_2=Z\otimes e=E_{01}-E_{23}$, where $e=|0\rangle\langle1|$ and $Z=\operatorname{diag}(1,-1)$. Fix real $p>1$, $p'=p/(p-1)$, $r=1/p$, $b=1-r$, and finite $\beta_1,\beta_2\ge0$. Set
+
+$$
+\begin{gathered}
+X_j=e^{\beta_j},\qquad t_j=e^{\beta_j/p},\qquad
+\gamma_j=\frac{pp'}{2(1+X_j)},\qquad
+G_j=\frac{\operatorname{diag}(1,X_j)}{1+X_j},\qquad D=G_1\otimes G_2,\\
+\alpha=A_p(\max_j\beta_j),\qquad
+A_p(\beta)=\frac{pp'\sinh(r\beta/2)\sinh(b\beta/2)}{\beta\sinh(\beta/2)}\quad(\beta>0),\qquad A_p(0)=\tfrac12,\\
+A_j=\gamma_jt_j^{p-1},\qquad B_j=\gamma_jt_j,\qquad
+U_j=A_j+B_j,\qquad H_j=\gamma_j(X_j-1)-\alpha\beta_j.
+\end{gathered}
+$$
+
+All states below are trace-one PSD matrices supported on the fixed three-dimensional space $\mathcal H_{\rm nv}=\operatorname{span}\{u_1,u_2,g\}$, with $u_1=|01\rangle$, $u_2=|10\rangle$, $g=|11\rangle$. There is no vacuum row or column. All complex coherences and ranks one, two and three on this space are allowed unless a further condition is stated. With actual empty occupations $z_j=\operatorname{Tr}(\rho J_jJ_j^\ast)$, ordinary traces and natural logarithms, the deficit is exactly
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j[1+(X_j-1)z_j]
+-A_j\operatorname{Tr}(\rho^bJ_j\rho^rJ_j^\ast)
+-B_j\operatorname{Tr}(\rho^rJ_j\rho^bJ_j^\ast),\\
+D_{\rm rel}(\rho\Vert D)&=-S(\rho)+\sum_j[\log(1+e^{-\beta_j})+\beta_jz_j],\\
+\Delta(\rho)&=E_1(\rho)+E_2(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+Use $0^a=0$ for $a>0$ and $0\log0=0$. The entropy in the deficit is the joint Gibbs relative entropy.
+
+**Theorem 227.1 (exact fixed-spectrum compression and sign test).** Fix any triple $\lambda_i\ge0$, $\sum_i\lambda_i=1$, including zero and repeated eigenvalues. For $x_i=|\langle g,v_i\rangle|^2$ in an orthonormal eigenframe, put
+
+$$
+\begin{gathered}
+a=\sum_i\lambda_i^r x_i,\quad c=\sum_i\lambda_i^b x_i,\quad q=\sum_i\lambda_i x_i,\quad
+S_r=\sum_i\lambda_i^r,\quad S_b=\sum_i\lambda_i^b,\\
+C=\gamma_1+\gamma_2+\alpha S(\rho)-\alpha\sum_j\log(1+e^{-\beta_j}),\\
+F(x)=C+H_2(1-q)-A_2a(S_b-c)-B_2c(S_r-a),\\
+D_i(x)=(H_1-H_2)\lambda_i-(A_1-A_2)a\lambda_i^b-(B_1-B_2)c\lambda_i^r.
+\end{gathered}
+$$
+
+Every $x$ in the closed probability simplex is physical. Let $M_x$ be the compression of $\operatorname{diag}(D_1(x),D_2(x),D_3(x))$ to $(\sqrt x)^\perp\subset\mathbb C^3$. The minimum deficit at this $x$ is attained and equals $F(x)+\lambda_{\min}(M_x)$. Its nonnegativity on the entire fixed-spectrum orbit is equivalent to the following inequalities at every point of the closed simplex:
+
+$$
+\begin{gathered}
+2F(x)+s(x)\ge0,\qquad F(x)^2+F(x)s(x)+d(x)\ge0,\\
+s(x)=\sum_i(1-x_i)D_i(x),\qquad
+d(x)=\sum_i x_iD_j(x)D_k(x),\quad \{i,j,k\}=\{1,2,3\}.
+\end{gathered}
+$$
+
+These are real polynomial inequalities in $x$ of degrees at most two and four, respectively, for the fixed spectrum and parameters.
+
+Proof. On $\mathcal H_{\rm nv}$ the jumps compress to $|u_1\rangle\langle g|$ and $-|u_2\rangle\langle g|$. The sign of the second jump cancels against its adjoint in each directed trace. Thus the two directed traces for mode $j$ are exactly $a\langle u_j,\rho^bu_j\rangle$ and $c\langle u_j,\rho^ru_j\rangle$. Write $y_i=|\langle u_1,v_i\rangle|^2$; the $u_2$ row has squares $1-x_i-y_i$. The actual occupations are the corresponding $u_j$ diagonals of $\rho$. Substitution in the physical energy and joint entropy gives $\Delta=F(x)+\sum_iD_i(x)y_i$.
+
+Choose spectral-column phases so that the $g$ row is $\sqrt x$. Every unit vector perpendicular to this row can be the $u_1$ row, because the two rows complete to a complex unitary. This also proves that every simplex point occurs, including its boundary. The Rayleigh minimum is therefore exactly the stated compression eigenvalue and is physically attained. Degenerate eigenvalues cause only redundant frames.
+
+The compression trace is the full diagonal trace minus the $\sqrt x$ Rayleigh quotient, giving $s$. For its determinant choose a $3\times2$ orthonormal basis matrix for $(\sqrt x)^\perp$. Cauchy–Binet expands the determinant as the sum of $D_jD_k$ times the squared modulus of the complementary two-row minor. Completing the basis by $\sqrt x$ to a unitary shows, by its cofactor identities, that this squared modulus is $x_i$. This proves $d$, without requiring the $D_i$ to be positive. Finally $F I_2+M_x$ is Hermitian. Both its eigenvalues are nonnegative exactly when their sum and product are nonnegative, which gives the two tests. $F$ has degree at most two, each $D_i$ at most one, and $s,d$ at most two and three, proving the degree bounds. $\square$
+
+On a face $x_k=0$ (an edge of this two-dimensional simplex), the compression plane is the orthogonal sum of the $k$ coordinate and the line in the other two coordinates perpendicular to $\sqrt x$. Its eigenvalues are exactly $D_k$ and $x_jD_i+x_iD_j$. Consequently the edge minimum is the minimum of the two physical quadratics $F+D_k$ and $F+x_jD_i+x_iD_j$. The attaining frames put the omitted eigenvector on $u_1$ or $u_2$, respectively, with the other two eigenvectors in the plane containing $g$ and the remaining one-particle direction.
+
+## 228. A rational strict obstruction to spectral-boundary minimization
+
+**Proposition 228.1 (an interior row beats every boundary row).** At $p=6$, take $t_1=33/32$, $t_2=t_1^2$, $\beta_j=6\log t_j$, and spectrum $(0,64,729)/793$ on $\mathcal H_{\rm nv}$. There is a physical interior spectral row whose deficit is strictly less than that of every physical boundary row by more than $17/5000$. The exhibited state's original deficit is nevertheless greater than $17/20$.
+
+Proof. Here $pp'=36/5$ and the actual common coefficient satisfies
+
+$$
+\alpha\beta_2=\frac{pp'(1+t_2^6-t_2^5-t_2)}{2(t_2^6-1)},\qquad
+\alpha\beta_1=\frac{\alpha\beta_2}{2}.
+$$
+
+For the rational orientation-dependent coefficients, use root vectors $R=(0,2,3)$ and $B=(0,32,243)$, whose complementary-power products have denominator $793$. For rows of squares $x,y,z=1-x-y$, define the exact shifted deficit
+
+$$
+W(x,y)=\sum_{j=1}^2\left[H_j\sum_i\lambda_iw_{ji}
+-\frac{\gamma_jt_j^5}{793}(R\cdot x)(B\cdot w_j)
+-\frac{\gamma_jt_j}{793}(B\cdot x)(R\cdot w_j)\right],\qquad (w_1,w_2)=(y,z).
+$$
+
+Then $\Delta=C+W$. The real matrix with rows $u_1,u_2,g$ and spectral columns
+
+$$
+V=\frac1{49}\begin{pmatrix}23&-36&24\\36&31&12\\-24&12&41\end{pmatrix}
+$$
+
+has pairwise orthonormal rows. Its $g$ row squares are $(576,144,1681)/2401$, all positive. Substitution of its squared rows gives
+
+$$
+W_{\rm int}=-\frac{15043138756190306756089657377076229048247744}{10424910094839187764311995373025617523390605},\qquad
+-\frac{29}{20}<W_{\rm int}<-\frac{14429}{10000}.
+$$
+
+Six exact rational edge quadratics give the entire boundary comparison. For each omitted index $k$, let $i<j$ be the other two indices and set $x_i=s$, $x_j=1-s$. The two branches have either $y_k=1$ or $(y_i,y_j)=(1-s,s)$. Evaluate each resulting quadratic at $s=0,1/2,1$, obtaining $L,M,R_1$. Its coefficients are $a_2=2(L+R_1-2M)$, $a_1=R_1-L-a_2$, $a_0=L$. Its minimum is the smaller endpoint value, also compared with $L-a_1^2/(4a_2)$ precisely when $a_2>0$ and $0<-a_1<2a_2$. Exact substitution gives the lower bounds in the table.
+
+| Omitted index $k$ | $y_k=1$ | $(y_i,y_j)=(1-s,s)$ |
+| --- | --- | --- |
+| 1 | $-1318206/10^6$ | $-1439453/10^6$ |
+| 2 | $-1434748/10^6$ | $-1430889/10^6$ |
+| 3 | $-1152310/10^6$ | $-981399/10^6$ |
+
+In particular $W_{\rm boundary}\ge-2879/2000$. Theorem 227.1's edge eigenvalues show that these six branches exhaust all complex physical boundary orientations. Therefore $W_{\rm boundary}-W_{\rm int}>17/5000$. The same fixed-spectrum $C$ applies throughout. The rational formulas and comparisons are reproduced by the archived [exact replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/replay.py).
+
+Finally $\gamma_1+\gamma_2>3$ by rational arithmetic. The coefficient obeys $0<\alpha\le1/2$, $S(\rho)\ge0$, and $\log(1+e^{-\beta_j})\le\log2<7/10$; the last bound follows from $1+7/10+(7/10)^2/2+(7/10)^3/6>2$. Hence $C>23/10$ and $\Delta(\rho_{\rm int})>23/10-29/20=17/20$. $\square$
+
+Thus the equal-temperature boundary-minimum method of §225 cannot simply be extended to unequal temperatures. Compactness implies that a global minimizer for this fixture has an interior row; the displayed frame need not itself be a minimizer. This fixture has rank two and strictly positive physical deficit.
+
+## 229. Repeated spectra and a uniform positive boundary margin
+
+Use the same $\alpha$ in every one-mode deficit $\delta_j(\tau)=E_j^{(1)}(\tau)-\alpha D_{\rm rel}(\tau\Vert G_j)$. Wu v1 Theorem 3.1 gives $\delta_j\ge0$: indeed
+
+$$
+A_p(\beta)=\frac{pp'}{\beta[\coth(r\beta/2)+\coth(b\beta/2)]}
+$$
+
+is nonincreasing on $\beta\ge0$, with value $1/2$ at zero. To check this, for $c>0$ the derivative of $\beta\coth(c\beta)$ has the sign of $\sinh(c\beta)\cosh(c\beta)-c\beta\ge0$. Thus $0<\alpha\le A_p(\beta_j)\le1/2$, and lowering the sharp one-mode coefficient preserves nonnegativity by $D_{\rm rel}\ge0$.
+
+**Lemma 229.1 (two-temperature occupation conditioning).** A state block diagonal in occupation of either mode $j$, with other mode $i$, satisfies
+
+$$
+\Delta(\rho)\ge q\delta_i(\tau_0)+(1-q)\delta_i(\tau_1)
++\delta_j(\operatorname{diag}(q,1-q)),
+$$
+
+where $q$ is its empty-block weight and $\tau_0,\tau_1$ are its conditional other-mode densities. In $\mathcal H_{\rm nv}$, $\tau_0=P_1$ whenever $q>0$.
+
+Proof. First condition on the second mode, writing $\rho=q\tau_0\otimes P_0+(1-q)\tau_1\otimes P_1$. Since $r+b=1$, the first-mode energy is the weighted sum of its conditional one-mode energies. Each second-mode mixed trace is bounded above by the corresponding diagonal marginal trace: for example it is
+
+$$
+q^b(1-q)^r\operatorname{Tr}(\tau_0^b Z\tau_1^r Z)
+\le q^b(1-q)^r.
+$$
+
+Schatten Hölder gives the bound since $\|\tau_0^b\|_{1/b}=\|Z\tau_1^rZ\|_{1/r}=1$; the other order exchanges $r,b$. The occupations are unchanged. The exact block entropy identity is
+
+$$
+D_{\rm rel}(\rho\Vert G_i\otimes G_j)
+=qD_{\rm rel}(\tau_0\Vert G_i)+(1-q)D_{\rm rel}(\tau_1\Vert G_i)
++D_{\rm rel}(\operatorname{diag}(q,1-q)\Vert G_j).
+$$
+
+Combining these facts proves the inequality. The fermionic swap $|ab\rangle\mapsto(-1)^{ab}|ba\rangle$ interchanges the two actual jumps and the two Gibbs factors, proving the other conditioning order. No-vacuum support forces the empty conditioned block onto the occupied projection of the other mode. Empty blocks are handled by continuity, without choosing a conditional density there. $\square$
+
+**Theorem 229.2 (all-real two-temperature repeated-spectrum sign).** For every real $p>1$ and finite nonnegative temperature pair, every density on $\mathcal H_{\rm nv}$ whose three eigenvalues contain a repetition has $\Delta\ge0$, on its entire complex physical orbit.
+
+Proof. Write $\rho=\lambda I_{\mathcal H_{\rm nv}}+(\mu-\lambda)|v\rangle\langle v|$, where $2\lambda+\mu=1$ and $\lambda,\mu\ge0$. Every positive power has the same form, with powered eigenvalues. At fixed $|\langle g,v\rangle|^2$, the $g$ power diagonals are fixed, and the actual deficit is affine in $|\langle u_1,v\rangle|^2$ and $|\langle u_2,v\rangle|^2$, whose sum is fixed. All these splits occur physically, including the endpoints. The minimum is attained with one of these two moduli zero. Then the state has a two-dimensional block on $\operatorname{span}\{g,u_i\}$ and a scalar on the remaining one-particle vector, hence is block diagonal in occupation of the other mode. Lemma 229.1 and the one-mode sign prove nonnegativity at both endpoints, and therefore throughout. The argument uses squared moduli only and includes complex $v$, rank one, the maximally mixed rank-two support, the fully scalar state and every positive rank-three spectrum with a repeated value. $\square$
+
+**Theorem 229.3 (explicit positive margin).** Put
+
+$$
+\begin{gathered}
+r_0=\min(r,b),\qquad d_j=\delta_j(P_1)=\gamma_j-\alpha\log(1+e^{-\beta_j}),\\
+q_j=\left(\frac{d_j}{2U_j}\right)^{1/r_0},\qquad
+m=\min\{d_1/2,d_2/2,q_1d_2,q_2d_1\}.
+\end{gathered}
+$$
+
+Then $m>0$. Every physical boundary row $x_k=0$, for every spectrum on $\mathcal H_{\rm nv}$, has $\Delta\ge m$. The same margin holds on every repeated-spectrum orbit of Theorem 229.2.
+
+Proof. Since $X_j\ge1$, $pp'\ge4$, $\alpha\le1/2$ and $\log(1+s)\le s$,
+
+$$
+d_j\ge(pp'/4-1/2)e^{-\beta_j}>0.
+$$
+
+Also $d_j\le\gamma_j$ and $U_j\ge2\gamma_j$, so $0<q_j\le1$. The combined occupation field is nonnegative. At the local sharp coefficient $\alpha_j=A_p(\beta_j)$, direct substitution gives, for $\beta_j>0$,
+
+$$
+\frac{\gamma_j(X_j-1)-\alpha_j\beta_j}{\gamma_j}
+=\frac{(X_j+1)(t_j^{p-1}+t_j)-4X_j}{X_j-1}\ge0.
+$$
+
+Indeed $t_j^{p-1}+t_j\ge2\sqrt{X_j}$ makes the numerator at least $2\sqrt{X_j}(\sqrt{X_j}-1)^2$. Lowering the coefficient to $\alpha$ increases this field. At $\beta_j=0$, $H_j=0$. Thus $H_j\ge0$ in all cases.
+
+Writing $h_2(q)=-q\log q-(1-q)\log(1-q)$, the exact diagonal one-mode formula is
+
+$$
+\delta_j(\operatorname{diag}(q,1-q))
+=d_j+H_jq+\alpha h_2(q)-A_jq^b(1-q)^r-B_jq^r(1-q)^b
+\ge d_j-U_jq^{r_0}.
+$$
+
+For a no-vacuum state conditioned in mode $j$, Lemma 229.1 therefore gives $\Delta\ge qd_i+\delta_j(\operatorname{diag}(q,1-q))$, after discarding only the nonnegative occupied-block conditional deficit. If $q\le q_j$, this is at least $d_j/2$. If $q\ge q_j$, use instead $\delta_j\ge0$ to obtain $q_jd_i$. Both conditioning orders consequently give the common lower bound $m$.
+
+The two attaining edge frames from §227 have exactly these conditioning forms. Every other physical orientation of the same boundary row has at least their minimum, so also has deficit at least $m$. The repeated-spectrum proof likewise minimizes over two states of precisely these forms; its affine interpolation gives the same margin on the full repeated orbit. Nothing in this argument imposes a rank-two restriction. $\square$
+
+**Corollary 229.4 (strictly positive trace and one quartic test).** At every physical parameter pair and fixed spectrum of Theorem 227.1,
+$$
+2F(x)+s(x)\ge2m>0
+$$
+on the entire simplex. The original sign on the fixed-spectrum orbit is equivalent to $F^2+Fs+d\ge0$ on that simplex. For distinct eigenvalues this is a quartic test on the triangle with vertices $(\lambda_i,\lambda_i^r)$ in the $(q,a)$ plane, for every real $p>1$.
+
+Proof. The exact fields and the normalization $\sum_i\lambda_i=1$ give
+$$
+2F+s=2C+(H_1+H_2)(1-q)
+-(A_1+A_2)a(S_b-c)-(B_1+B_2)c(S_r-a).
+$$
+The only quadratic term is $(U_1+U_2)ac$, with a positive coefficient. If the linear parts of $a,c$ are independent on the simplex tangent, choose a direction in which $a$ increases and $c$ decreases at unit rate. The second derivative is strictly negative, ruling out an interior minimum. If the linear parts are dependent, choose a common nonzero null direction. The trace is affine along that direction. At least one endpoint of the maximal segment through any interior point has trace no larger than its initial value. In all cases an edge attains the global minimum. Both eigenvalues of $F I_2+M_x$ on an edge are at least $m$ by physical attainment and Theorem 229.3. Their sum bounds the trace below by $2m$ throughout. A Hermitian two-dimensional matrix with positive trace has a positive larger eigenvalue, so the determinant decides the sign of the smaller eigenvalue.
+
+For the last assertion, strict concavity of $z^r$ makes the three vertices $(\lambda_i,\lambda_i^r)$ noncollinear, including when an eigenvalue is zero. Thus $x\mapsto(q,a)$ is an affine bijection onto their triangle. At the vertices, interpolate $\lambda_i^b$ by an affine function of $(\lambda_i,\lambda_i^r)$. Averaging with $x$ gives $c$ as the same affine function of $(q,a)$. The degree bound follows from Theorem 227.1 and the affine inverse. $\square$
+
+## 230. Explicit neighborhoods of faces and repeated spectra
+
+**Theorem 230.1 (face strip at the same spectrum).** Define
+
+$$
+K=H_1+H_2+2(U_1+U_2)\bigl(3^{1-r}+3^{1-b}\bigr).
+$$
+
+For an actual eigenframe of any no-vacuum density, if $\sqrt{2x_k}\,K\le m$ for some $k$, then $\Delta(\rho)\ge0$.
+
+Proof. Align the spectral phases so that the $g$ row is $\sqrt x$. If $x_k<1$, project this unit row to the coordinate plane $k=0$ and normalize. Its inner product with the original row is $\sqrt{1-x_k}$. A real rotation in the plane of these two rows maps one to the other, is the identity on its orthogonal complement, and has operator distance
+
+$$
+d=\sqrt{2-2\sqrt{1-x_k}}\le\sqrt{2x_k}
+$$
+
+from the identity. If $x_k=1$, choose any unit row in that coordinate plane and a right-angle rotation, giving $d=\sqrt2$ and the same bound. Rotate the entire eigenframe on its spectral coordinates. This constructs a physical density $\sigma$ with the same spectrum and a boundary row.
+
+For any positive exponent $a$, telescoping the conjugation gives $\|\rho^a-\sigma^a\|_1\le2dS_a$. In particular $\|\rho-\sigma\|_1\le2d$. A traceless Hermitian difference has pairing with any projection bounded by half its trace norm, so each actual occupation changes by at most $d$. For either directed trace, telescoping its two power factors and using $\|J_j\|_\infty\le1$, $\|\rho^a\|_\infty,\|\sigma^a\|_\infty\le1$ gives a change at most $2d(S_r+S_b)$. Intrinsic entropy is identical at this fixed spectrum; the Gibbs occupation change has already been combined with the energy in $H_j$. Hence
+
+$$
+|\Delta(\rho)-\Delta(\sigma)|
+\le d[H_1+H_2+2(U_1+U_2)(S_r+S_b)]\le dK,
+$$
+
+where $S_a\le3^{1-a}$ for $0<a<1$ by concavity and trace one. Theorem 229.3 gives $\Delta(\sigma)\ge m$, proving the assertion. $\square$
+
+**Theorem 230.2 (repeated-spectrum strip, including rank loss).** For any two eigenvalues of a no-vacuum density put $\varepsilon=|\lambda_i-\lambda_j|$. The original deficit is nonnegative whenever
+
+$$
+\frac\varepsilon2(H_1+H_2)
++(U_1+U_2)\bigl[2^{1-r}\varepsilon^r+2^{1-b}\varepsilon^b\bigr]
++\alpha\bigl[h_2(\varepsilon/2)+(\varepsilon/2)\log2\bigr]\le m.
+$$
+
+Proof. Average those two eigenvalues in the actual eigenbasis, leaving the third fixed, to obtain a repeated-spectrum density $\sigma$ on the same space. The unhalved norm is $\|\rho-\sigma\|_1=\varepsilon$, so each occupation changes by at most $\varepsilon/2$. The scalar inequality $|s^a-t^a|\le|s-t|^a$ for $0<a<1$ gives
+
+$$
+\|\rho^a-\sigma^a\|_1\le2(\varepsilon/2)^a=2^{1-a}\varepsilon^a.
+$$
+
+Telescoping each directed trace, as in Theorem 230.1, bounds its change by the sum of these errors for $a=r,b$. Its two coefficients sum to $U_j$.
+
+The eigenvalue distributions have total variation $q=\varepsilon/2$. Couple them maximally, with disagreement probability $q$. The disagreement indicator has entropy $h_2(q)$; on disagreement, given either outcome there are at most two possible values for the other, since there are three spectral coordinates. Thus both conditional entropies are at most $h_2(q)+q\log2$. Their difference is the difference of the two marginal entropies, proving $|S(\rho)-S(\sigma)|\le h_2(q)+q\log2$. This includes zero eigenvalues. Combining this with the occupation coefficients $H_j\ge0$ proves that the displayed left side bounds $|\Delta(\rho)-\Delta(\sigma)|$. Apply $\Delta(\sigma)\ge m$ from Theorem 229.3. $\square$
+
+The constants depend on the fixed finite temperatures and fixed $p>1$, not on the spectrum, its smallest eigenvalue or the frame. They are valid for rank three as well as ranks one and two, within $\mathcal H_{\rm nv}$. Both neighborhood error bounds tend to zero at their respective loci, so they give positive-width sufficient neighborhoods at every such fixed parameter pair. They do not supply a uniform radius as temperatures or exponents escape.
+
+## 231. Separate sources, proof scopes and outstanding sign
+
+Jinsong Wu retains authorship of the original problem, its coefficient and the one-mode input: *Sharp Logarithmic Sobolev Inequalities for q-Araki-Woods Ornstein-Uhlenbeck Semigroups*, [arXiv:2610.33686v1](https://arxiv.org/abs/2610.33686v1), Theorem 3.1 and (3.54)–(3.55). Theory #463 supplies the signed density normalization; Theory #466, §§220–226, supplies the preceding support/localization results and equal-temperature no-vacuum theorem. The results in this append are `repo-derived` deductions, without an exhaustive literature-priority claim.
+
+The supplied first local [proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/proof.txt) supplies the exact physical compression, rational boundary obstruction and repeated-spectrum sign. The distinct supplemental local [margin proof](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/uniform-margins.txt) supplies the common positive margin and the face and repeated-spectrum neighborhoods. These are two local mathematical contributions, not two independent-review approvals. The [rational replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/replay.py) verifies the fixture, its orthogonal frame, all six complete boundary quadratics, the strict comparison and the positive original deficit. It does not by itself verify the continuum margin or repeated-spectrum theorems.
+
+The drafting Codex editor used the native `theory-volume-template` and `codex-theory-ingest` instructions at the shared pin and reran the exact replay. Separately, the editor evaluated the rational witness using the full signed four-dimensional matrices, reproduced all six boundary minima by a separate diagonal calculation, and checked every rational lower bound printed above. The editor independently checked the supplemental derivation: the exact conditioning entropy identity, $H_j\ge0$, positivity of $d_j$ and $m$, physical face projection and its operator-distance bound, half-trace-norm occupation constants, the two scalar power errors, the three-outcome entropy constant $\log2$, and rank-three applicability. These are local editorial checks, with no claim to be the primary native independent audit. No repository mutation, ingestion, Lean run, new seat or publication was performed by this drafting task.
+
+The native independent Codex review returned APPROVE for the attained compression, the strict boundary obstruction and the repeated-spectrum sign. It derived those claims independently from the pinned Theory revision and replayed the signed four-dimensional jump matrices. See the [review](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/audit/review.txt), [independent replay](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/audit/replay.py) and [exact output](../../wu-parity-block-positive-20261205/rank-two-temperature/coescape/unequal-no-vacuum/audit/replay-output.json). The drafting Codex independently checked the positive-margin and continuity estimates. The NyxID Pro review confirmed the compression and supplied the two-moment interpolation used in Corollary 229.4. The owner proved the positive trace bound from the occupation-conditioned margin.
+
+The substantive proof targets are Theorem 227.1, Proposition 228.1, Lemma 229.1, Theorems 229.2–229.3 and Theorems 230.1–230.2. The exact reduction covers every spectrum on the fixed no-vacuum space; original sign is established for repeated spectra, all boundary rows and the two stated sufficient neighborhoods, as well as the inherited equal-temperature theorem. A general rank-three state with vacuum support is outside this family. The global distinct-spectrum unequal-temperature sign outside the proved subsets remains open, as do unrestricted signed multi-mode (3.54) and Conjecture 3.14. No Lean/kernel verification, frozen membership or official acceptance is asserted.
+
+## 追加锚（本行以下为增补区）

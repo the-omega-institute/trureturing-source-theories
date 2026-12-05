@@ -1,0 +1,32 @@
+**Theorem 227.1 (exact fixed-spectrum compression and sign test).** Fix any triple $\lambda_i\ge0$, $\sum_i\lambda_i=1$, including zero and repeated eigenvalues. For $x_i=|\langle g,v_i\rangle|^2$ in an orthonormal eigenframe, put
+
+$$
+\begin{gathered}
+a=\sum_i\lambda_i^r x_i,\quad c=\sum_i\lambda_i^b x_i,\quad q=\sum_i\lambda_i x_i,\quad
+S_r=\sum_i\lambda_i^r,\quad S_b=\sum_i\lambda_i^b,\\
+C=\gamma_1+\gamma_2+\alpha S(\rho)-\alpha\sum_j\log(1+e^{-\beta_j}),\\
+F(x)=C+H_2(1-q)-A_2a(S_b-c)-B_2c(S_r-a),\\
+D_i(x)=(H_1-H_2)\lambda_i-(A_1-A_2)a\lambda_i^b-(B_1-B_2)c\lambda_i^r.
+\end{gathered}
+$$
+
+Every $x$ in the closed probability simplex is physical. Let $M_x$ be the compression of $\operatorname{diag}(D_1(x),D_2(x),D_3(x))$ to $(\sqrt x)^\perp\subset\mathbb C^3$. The minimum deficit at this $x$ is attained and equals $F(x)+\lambda_{\min}(M_x)$. Its nonnegativity on the entire fixed-spectrum orbit is equivalent to the following inequalities at every point of the closed simplex:
+
+$$
+\begin{gathered}
+2F(x)+s(x)\ge0,\qquad F(x)^2+F(x)s(x)+d(x)\ge0,\\
+s(x)=\sum_i(1-x_i)D_i(x),\qquad
+d(x)=\sum_i x_iD_j(x)D_k(x),\quad \{i,j,k\}=\{1,2,3\}.
+\end{gathered}
+$$
+
+These are real polynomial inequalities in $x$ of degrees at most two and four, respectively, for the fixed spectrum and parameters.
+
+Proof. On $\mathcal H_{\rm nv}$ the jumps compress to $|u_1\rangle\langle g|$ and $-|u_2\rangle\langle g|$. The sign of the second jump cancels against its adjoint in each directed trace. Thus the two directed traces for mode $j$ are exactly $a\langle u_j,\rho^bu_j\rangle$ and $c\langle u_j,\rho^ru_j\rangle$. Write $y_i=|\langle u_1,v_i\rangle|^2$; the $u_2$ row has squares $1-x_i-y_i$. The actual occupations are the corresponding $u_j$ diagonals of $\rho$. Substitution in the physical energy and joint entropy gives $\Delta=F(x)+\sum_iD_i(x)y_i$.
+
+Choose spectral-column phases so that the $g$ row is $\sqrt x$. Every unit vector perpendicular to this row can be the $u_1$ row, because the two rows complete to a complex unitary. This also proves that every simplex point occurs, including its boundary. The Rayleigh minimum is therefore exactly the stated compression eigenvalue and is physically attained. Degenerate eigenvalues cause only redundant frames.
+
+The compression trace is the full diagonal trace minus the $\sqrt x$ Rayleigh quotient, giving $s$. For its determinant choose a $3\times2$ orthonormal basis matrix for $(\sqrt x)^\perp$. Cauchy–Binet expands the determinant as the sum of $D_jD_k$ times the squared modulus of the complementary two-row minor. Completing the basis by $\sqrt x$ to a unitary shows, by its cofactor identities, that this squared modulus is $x_i$. This proves $d$, without requiring the $D_i$ to be positive. Finally $F I_2+M_x$ is Hermitian. Both its eigenvalues are nonnegative exactly when their sum and product are nonnegative, which gives the two tests. $F$ has degree at most two, each $D_i$ at most one, and $s,d$ at most two and three, proving the degree bounds. $\square$
+
+On a face $x_k=0$ (an edge of this two-dimensional simplex), the compression plane is the orthogonal sum of the $k$ coordinate and the line in the other two coordinates perpendicular to $\sqrt x$. Its eigenvalues are exactly $D_k$ and $x_jD_i+x_iD_j$. Consequently the edge minimum is the minimum of the two physical quadratics $F+D_k$ and $F+x_jD_i+x_iD_j$. The attaining frames put the omitted eigenvector on $u_1$ or $u_2$, respectively, with the other two eigenvectors in the plane containing $g$ and the remaining one-particle direction.
+

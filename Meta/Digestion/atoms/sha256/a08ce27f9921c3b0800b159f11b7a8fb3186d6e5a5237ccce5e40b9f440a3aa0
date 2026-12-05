@@ -1,0 +1,20 @@
+**Theorem 230.2 (repeated-spectrum strip, including rank loss).** For any two eigenvalues of a no-vacuum density put $\varepsilon=|\lambda_i-\lambda_j|$. The original deficit is nonnegative whenever
+
+$$
+\frac\varepsilon2(H_1+H_2)
++(U_1+U_2)\bigl[2^{1-r}\varepsilon^r+2^{1-b}\varepsilon^b\bigr]
++\alpha\bigl[h_2(\varepsilon/2)+(\varepsilon/2)\log2\bigr]\le m.
+$$
+
+Proof. Average those two eigenvalues in the actual eigenbasis, leaving the third fixed, to obtain a repeated-spectrum density $\sigma$ on the same space. The unhalved norm is $\|\rho-\sigma\|_1=\varepsilon$, so each occupation changes by at most $\varepsilon/2$. The scalar inequality $|s^a-t^a|\le|s-t|^a$ for $0<a<1$ gives
+
+$$
+\|\rho^a-\sigma^a\|_1\le2(\varepsilon/2)^a=2^{1-a}\varepsilon^a.
+$$
+
+Telescoping each directed trace, as in Theorem 230.1, bounds its change by the sum of these errors for $a=r,b$. Its two coefficients sum to $U_j$.
+
+The eigenvalue distributions have total variation $q=\varepsilon/2$. Couple them maximally, with disagreement probability $q$. The disagreement indicator has entropy $h_2(q)$; on disagreement, given either outcome there are at most two possible values for the other, since there are three spectral coordinates. Thus both conditional entropies are at most $h_2(q)+q\log2$. Their difference is the difference of the two marginal entropies, proving $|S(\rho)-S(\sigma)|\le h_2(q)+q\log2$. This includes zero eigenvalues. Combining this with the occupation coefficients $H_j\ge0$ proves that the displayed left side bounds $|\Delta(\rho)-\Delta(\sigma)|$. Apply $\Delta(\sigma)\ge m$ from Theorem 229.3. $\square$
+
+The constants depend on the fixed finite temperatures and fixed $p>1$, not on the spectrum, its smallest eigenvalue or the frame. They are valid for rank three as well as ranks one and two, within $\mathcal H_{\rm nv}$. Both neighborhood error bounds tend to zero at their respective loci, so they give positive-width sufficient neighborhoods at every such fixed parameter pair. They do not supply a uniform radius as temperatures or exponents escape.
+

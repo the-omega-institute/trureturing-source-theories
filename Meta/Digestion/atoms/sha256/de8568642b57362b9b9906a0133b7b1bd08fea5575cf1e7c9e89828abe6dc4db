@@ -1,0 +1,37 @@
+**Proposition 228.1 (an interior row beats every boundary row).** At $p=6$, take $t_1=33/32$, $t_2=t_1^2$, $\beta_j=6\log t_j$, and spectrum $(0,64,729)/793$ on $\mathcal H_{\rm nv}$. There is a physical interior spectral row whose deficit is strictly less than that of every physical boundary row by more than $17/5000$. The exhibited state's original deficit is nevertheless greater than $17/20$.
+
+Proof. Here $pp'=36/5$ and the actual common coefficient satisfies
+
+$$
+\alpha\beta_2=\frac{pp'(1+t_2^6-t_2^5-t_2)}{2(t_2^6-1)},\qquad
+\alpha\beta_1=\frac{\alpha\beta_2}{2}.
+$$
+
+For the rational orientation-dependent coefficients, use root vectors $R=(0,2,3)$ and $B=(0,32,243)$, whose complementary-power products have denominator $793$. For rows of squares $x,y,z=1-x-y$, define the exact shifted deficit
+
+$$
+W(x,y)=\sum_{j=1}^2\left[H_j\sum_i\lambda_iw_{ji}
+-\frac{\gamma_jt_j^5}{793}(R\cdot x)(B\cdot w_j)
+-\frac{\gamma_jt_j}{793}(B\cdot x)(R\cdot w_j)\right],\qquad (w_1,w_2)=(y,z).
+$$
+
+Then $\Delta=C+W$. The real matrix with rows $u_1,u_2,g$ and spectral columns
+
+$$
+V=\frac1{49}\begin{pmatrix}23&-36&24\\36&31&12\\-24&12&41\end{pmatrix}
+$$
+
+has pairwise orthonormal rows. Its $g$ row squares are $(576,144,1681)/2401$, all positive. Substitution of its squared rows gives
+
+$$
+W_{\rm int}=-\frac{15043138756190306756089657377076229048247744}{10424910094839187764311995373025617523390605},\qquad
+-\frac{29}{20}<W_{\rm int}<-\frac{14429}{10000}.
+$$
+
+Six exact rational edge quadratics give the entire boundary comparison. For each omitted index $k$, let $i<j$ be the other two indices and set $x_i=s$, $x_j=1-s$. The two branches have either $y_k=1$ or $(y_i,y_j)=(1-s,s)$. Evaluate each resulting quadratic at $s=0,1/2,1$, obtaining $L,M,R_1$. Its coefficients are $a_2=2(L+R_1-2M)$, $a_1=R_1-L-a_2$, $a_0=L$. Its minimum is the smaller endpoint value, also compared with $L-a_1^2/(4a_2)$ precisely when $a_2>0$ and $0<-a_1<2a_2$. Exact substitution gives the lower bounds in the table.
+
+| Omitted index $k$ | $y_k=1$ | $(y_i,y_j)=(1-s,s)$ |
+| --- | --- | --- |
+| 1 | $-1318206/10^6$ | $-1439453/10^6$ |
+| 2 | $-1434748/10^6$ | $-1430889/10^6$ |
+| 3 | $-1152310/10^6$ | $-981399/10^6$ |
