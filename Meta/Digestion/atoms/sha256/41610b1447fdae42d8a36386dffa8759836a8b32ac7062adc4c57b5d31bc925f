@@ -1,0 +1,39 @@
+**Theorem 452.1 (optimal normalized trace score in the geometric family).** Keep the physical two-flag partial trace of §446 and the geometric reference matrices $A_m,S_m$. Allow any complex unit source vector $v$ with $g_m^*v=0$, and denote its actual conditional entropy loss by $\Delta_m(v)$. Write $w=\sqrt{A_m}S_m^{-1/2}v$. At every rate $k_m\to0$ with $k_m>0$,
+
+$$
+\lim_{m\to\infty}
+\sup_{\|v\|=1,\ g_m^*v=0}
+\frac{\|vv^*-ww^*\|_1^2}{m k_m\Delta_m(v)}
+=\frac{4}{\pi^2 K}.
+$$
+
+The projected real cosine vectors described below attain the limit.
+
+Proof. Let $U_m$ have entries $m^{-1}\mathbf1_{i<j}$. The uniform triangular estimates in §447 give
+$\|(I-\sqrt{A_m}S_m^{-1/2})/k_m-U_m\|=O(k_m+m^{-1})$.
+The same log resolvent bounds, with $g_i/\sqrt{k_m/m}=1+O(k_m)$ uniformly, give
+$\Delta_m(v)/(k_m/m)=\langle v,G_m v\rangle+O(k_m)$ uniformly for unit $v$. Here $G_m$ is the kernel matrix of §447. It has a uniformly positive lower bound. By the logistic Fourier identity (396.3),
+
+$$
+\langle v,G_m v\rangle=\int_{\mathbb R}\beta(t)
+\left|\sum_i v_i e^{it i\omega}\right|^2dt
+\ge \frac{2\pi}{\omega}\min_{|t|\le\pi/\omega}\beta(t)\,\|v\|^2.
+$$
+
+The lower bound follows by restricting the positive integral to one period and using Fourier orthogonality. In particular $\Delta_m(v)>0$ for sufficiently large $m$. Both $v,w$ are unit, so with $d=v-w$ one has
+$1-|\langle v,w\rangle|^2=\|d\|^2-|\langle v,d\rangle|^2\le\|d\|^2$.
+For real $v$ the subtracted term is $\|d\|^4/4$.
+
+Identify each unit vector $v_m$ with the unit step function $f_m$ of value $\sqrt m\,v_{m,i}$ on the $i$-th mesh cell. Under this isometry the kernels of $U_m$ converge in Hilbert–Schmidt norm to the Volterra kernel $\mathbf1_{x<y}$. The kernels differ only on the diagonal cells, of total area $1/m$. Let $\mathcal V f(x)=\int_x^1 f(y)\,dy$. From any sequence of admissible $v_m$ extract a weakly convergent subsequence $f_m\rightharpoonup f$. The no-leakage constraint and the uniform estimate on $g_m$ give $\int_0^1 f_m=O(k_m)$, hence $\int_0^1 f=0$. Compactness of $\mathcal V$ shows $\|U_m v_m\|^2\to\|\mathcal V f\|_2^2$.
+
+Transport $G_m$ to the step subspace and compose it with cell averaging on $L^2(0,1)$, giving positive operators $B_m$. They converge strongly to $K I$. For each fixed mesh shift indexed by $n$, cell averaging followed by translation by $n/m$ converges strongly to the identity, using continuity of translations of the zero extension. Sum the shifts with coefficients $G(n\omega)$, which are absolutely summable. For fixed $h\in L^2(0,1)$, positivity gives
+
+$$
+\langle f_m,B_m f_m\rangle
+\ge 2\operatorname{Re}\langle f_m,B_m h\rangle-\langle h,B_m h\rangle .
+$$
+
+Pass to the lower limit and set $h=f$ to get $\liminf_m\langle v_m,G_m v_m\rangle\ge K\|f\|_2^2$. When $f=0$, the uniform spectral floor and the vanishing numerator give zero normalized score. Otherwise $u=\mathcal V f$ has both boundary values zero and $u'=-f$. The sharp interval Dirichlet Poincaré inequality gives $\|\mathcal V f\|_2^2\le \|f\|_2^2/\pi^2$. Apply this to a subsequence of near maximizers to obtain the upper limit.
+
+For attainment, take cell averages of $\sqrt2\cos(\pi x)$, convert to vectors and orthogonally project onto $g_m^\perp$ before normalizing. The projection has vanishing cost because $g_m/\|g_m\|$ converges in the step representation to the constant function one. These real vectors converge strongly to the cosine in the same representation and attain the Poincaré constant. Thus $\|v-w\|^2/k_m^2\to1/\pi^2$ and $\Delta_m(v)/(k_m/m)\to K$. The real pure-state formula gives equality in the limiting score. $\square$
+

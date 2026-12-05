@@ -1,0 +1,67 @@
+**Proposition 446.1 (physical erasure and the recomputed benchmarks).** On $H_m=\mathbb C^m$, put
+
+$$
+\begin{gathered}
+Z_m=\sum_{j=0}^{m-1}2^{-j},\qquad s_i=2^{-i}/Z_m,\qquad S=\operatorname{diag}(s_i),\qquad
+\delta=k/m,\qquad c=1-\delta,\\
+z_i^2=\delta s_i\prod_{j\ne i}\frac{s_i-cs_j}{s_i-s_j},\qquad z_i>0,\qquad
+A=S-zz^*,\qquad g=S^{-1/2}z,\\
+G_+=\sum_{i<m/2}g_i^2,\qquad G_-=\sum_{i\ge m/2}g_i^2,\qquad
+y_i=\begin{cases}g_i,&i<m/2,\\-(G_+/G_-)g_i,&i\ge m/2,\end{cases}\qquad
+v=y/\|y\|,\qquad w=\sqrt A S^{-1/2}v.
+\end{gathered}
+\tag{446.1}
+$$
+
+Identify $H_m\otimes E$, $E=\mathbb C^2$, with the two physical environment flags $H_m\oplus H_m$. Define
+
+$$
+\sigma=A\oplus zz^*,\qquad \rho=vv^*\oplus0,\qquad
+\Phi=\operatorname{Tr}_E,\qquad
+P=\Phi(\rho)=vv^*,\qquad Q=\Phi(\sigma)=S.
+\tag{446.2}
+$$
+
+These are densities with $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. The ordinary Petz map and its actual return are
+
+$$
+\begin{aligned}
+\mathcal R_{\sigma,\Phi}(X)
+&=\sqrt A S^{-1/2}XS^{-1/2}\sqrt A
+\ \oplus\ \sqrt{zz^*}S^{-1/2}XS^{-1/2}\sqrt{zz^*},\\
+Y:=\mathcal R_{\sigma,\Phi}(P)&=ww^*\oplus0,\\
+\Delta:=D(\rho\Vert\sigma)-D(P\Vert Q)
+&=\langle v,(\log S-\log A)v\rangle.
+\end{aligned}
+\tag{446.3}
+$$
+
+On the retained system, recomputing the ordinary benchmark at reference $Q$ for the identity map gives $Y_1=\mathcal R_{Q,\mathrm{id}}(P)=P$. Thus the recomputed retained experiment has labels $(P,P)$, whereas the original experiment has labels $(\rho,Y)$. In particular, $Y_1$ is a recomputed benchmark: the actual forward image of $Y$ is $\Phi(Y)=ww^*$, generally different from $P$.
+
+Proof. The interlacing $s_i>cs_i>s_{i+1}$ makes the products positive. The determinant identity from (418.3), with the rank-one vector now named $z$, reads
+
+$$
+1+\sum_i\frac{z_i^2}{\zeta-s_i}
+=\frac{\det(\zeta I-A)}{\det(\zeta I-S)}
+=\prod_i\frac{\zeta-cs_i}{\zeta-s_i}.
+\tag{446.4}
+$$
+
+Indeed the two rational functions have the same simple residues and the same value at infinity. Consequently $\operatorname{spec}A=\{cs_i\}$, $A>0$, $\operatorname{Tr}A=c$, $\|z\|^2=\delta$, and $\|g\|^2=1-c^m\le k$. This proves normalization and support inclusion in (446.2). The signed definition gives $g^*v=0$ exactly, and
+
+$$
+(\sqrt A S^{-1/2})^*(\sqrt A S^{-1/2})=I-gg^*
+\tag{446.5}
+$$
+
+makes $w$ a real unit vector. The displayed Petz formula follows from $\Phi^*(X)=X\otimes I_E$. Its second block on $P$ has trace
+
+$$
+\langle v,S^{-1/2}zz^*S^{-1/2}v\rangle=|g^*v|^2=0,
+\tag{446.6}
+$$
+
+so that positive block is zero. The angular displacement occurs entirely in the common first flag. The pure-state relative entropies on their actual supports give (446.3), without assigning a logarithm to the kernel of the second reference flag. Finally $Q>0$ implies $\sqrt Q Q^{-1/2}P Q^{-1/2}\sqrt Q=P$, proving the recomputed identity benchmark. $\square$
+
+Here the retained reference has rank $m$, and the retained system dimension grows with $m$; the unrounded source marginal has rank one. The environment dimension remains exactly two. The joint reference has rank $m+1$. These rank statements differ from the retained-qubit tensor extension in Theorem 418.1.
+

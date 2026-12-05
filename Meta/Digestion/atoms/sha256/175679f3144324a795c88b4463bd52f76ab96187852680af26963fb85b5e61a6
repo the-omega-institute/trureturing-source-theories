@@ -1,0 +1,49 @@
+**Theorem 450.1 (simultaneous faithful approximation).** The states in Proposition 446.1 admit faithful approximations, with the same $H_m$ and two-dimensional environment, retaining the entropy and one-copy trace norm asymptotics of (447.1) and the actual trace score (449.2). Their optimal binary risks differ from the unrounded risks by $o(1)$ uniformly in the prior and in $N\Delta\le B$, for each fixed finite $B$; their common minimax values also differ by $o(1)$ uniformly on that window. Consequently the limits in §§448–449 hold with the actual rounded entropy loss in place of $\Delta$. The positive rounding parameters may be chosen as functions of $m,k_m$ alone, independently of $N$ and $p$.
+
+Proof. For each fixed $m$ let $J=I_{2m}/(2m)$ and take positive parameters $\alpha,\varepsilon<1$. Set
+
+$$
+\begin{gathered}
+\widehat\sigma=(1-\alpha)\sigma+\alpha J=A_\alpha\oplus B_\alpha,\qquad
+A_\alpha=(1-\alpha)A+\alpha I_m/(2m),\quad
+B_\alpha=(1-\alpha)zz^*+\alpha I_m/(2m),\\
+\widehat\rho=(1-\varepsilon)\rho+\varepsilon J,\qquad
+\widehat P=\Phi(\widehat\rho)=(1-\varepsilon)P+\varepsilon I_m/m,\qquad
+\widehat Q=\Phi(\widehat\sigma)=(1-\alpha)S+\alpha I_m/m,\\
+C_{\alpha,\varepsilon}=\widehat Q^{-1/2}\widehat P\widehat Q^{-1/2},\qquad
+\widehat Y=\mathcal R_{\widehat\sigma,\Phi}(\widehat P)
+=\sqrt{A_\alpha}C_{\alpha,\varepsilon}\sqrt{A_\alpha}
+\ \oplus\ \sqrt{B_\alpha}C_{\alpha,\varepsilon}\sqrt{B_\alpha},\\
+\widehat\Delta=D(\widehat\rho\Vert\widehat\sigma)-D(\widehat P\Vert\widehat Q),\qquad
+\widehat Y_1=\mathcal R_{\widehat Q,\mathrm{id}}(\widehat P)=\widehat P.
+\end{gathered}
+\tag{450.1}
+$$
+
+These formulas recompute both benchmarks from the actual rounded reference and marginal. Both joint inputs are faithful of rank $2m$, and both marginals have rank $m$; normalization and the physical channel are unchanged.
+
+First keep $\rho$ fixed and let $\alpha\downarrow0$. Diagonalizing $\sigma$ shows $D(\rho\Vert(1-\alpha)\sigma+\alpha J)\to D(\rho\Vert\sigma)$: the source has no mass on the kernel of $\sigma$, and every positive reference eigenvalue converges to its original value. Also $D(P\Vert\widehat Q)\to D(P\Vert S)$ since $S>0$ at this fixed $m$. The actual Petz return converges in trace norm to $Y$ by continuity of the square roots in (450.1) and of $\widehat Q^{-1/2}$ near $S$. Next fix this positive $\alpha$ and let $\varepsilon\downarrow0$. Entropy is continuous in the source at a fixed faithful reference, using $x\log x\to0$ at zero; the Petz return is linear and continuous in the source marginal.
+
+Consequently, for any chosen $r_m\downarrow0$, first choose $\alpha_m>0$ and then $\varepsilon_m>0$ sufficiently small that, simultaneously,
+
+$$
+|\widehat\Delta-\Delta|\le r_m\Delta,\qquad
+\|\widehat\rho-\rho\|_1\le r_m\min(\Delta,k),\qquad
+\|\widehat Y-Y\|_1\le r_m\min(\Delta,k).
+\tag{450.2}
+$$
+
+For sufficiently large $m$, Theorem 447.1 gives $\Delta>0$, so these are positive tolerances. This is a separate finite-dimensional continuity choice at each $m$; it imposes no uniform lower spectral floor and no restriction on how fast $k_m$ tends to zero. It gives $\widehat\Delta/\Delta\to1$ and
+$\|\widehat\rho-\widehat Y\|_1=\|\rho-Y\|_1+o(k)$, proving the entropy and actual trace score assertions.
+
+For any two density matrices $U,V$, telescoping their tensor products gives $h(U^{\otimes N},V^{\otimes N})\le Nh(U,V)$. Thus (450.2) implies
+
+$$
+h(\widehat\rho^{\otimes N},\rho^{\otimes N})
++h(\widehat Y^{\otimes N},Y^{\otimes N})
+\le N r_m\min(\Delta,k)\le r_m N\Delta=o(1)
+\tag{450.3}
+$$
+
+uniformly on each window $N\Delta\le B<\infty$. The optimal binary risk changes by at most the prior-weighted sum of these two half-trace errors, hence by $o(1)$ uniformly in $p$. The rounded retained risk is still exactly $\min(p,1-p)$ because both recomputed labels equal $\widehat P^{\otimes N}$. For the rounded original states, which need not be pure, the same triangle and midpoint proof still gives the exact common minimax value $\tfrac12h(\widehat\rho^{\otimes N},\widehat Y^{\otimes N})$. Equation (450.3) transfers its limit as well. Finally $\widehat\Delta/\Delta\to1$ makes $N\widehat\Delta\to\lambda$ equivalent to $N\Delta\to\lambda$, and bounded rounded windows equivalent to bounded original ones. This proves all the collective limits with the actual rounded entropy. $\square$
+

@@ -1,0 +1,34 @@
+**Proposition 449.1 (midpoint comparison and growing-rank scores).** Define half-trace distance by $h(U,V)=\|U-V\|_1/2$. The common minimax simulation error from the recomputed retained experiment to the original one is exactly
+
+$$
+\begin{aligned}
+\eta_m(N)&:=\inf_{\Lambda\ {\rm CPTP}}
+\max\{h(\Lambda(P^{\otimes N}),\rho^{\otimes N}),
+h(\Lambda(P^{\otimes N}),Y^{\otimes N})\}\\
+&=\frac12h(\rho^{\otimes N},Y^{\otimes N})
+=\frac12\sqrt{1-a^{2N}}.
+\end{aligned}
+\tag{449.1}
+$$
+
+At the scaling of Theorem 448.1 it tends respectively to $0$, $\tfrac12\sqrt{1-\exp[-\lambda\gamma/(12K)]}$, and $1/2$ in the three regimes. The actual one-copy trace score satisfies
+
+$$
+\frac{\|\rho-Y\|_1^2}{\Delta}
+=\left(\frac1{3K}+o(1)\right)mk.
+\tag{449.2}
+$$
+
+In particular $k_m=\gamma/m$ with any fixed $\gamma>18K$ gives strict scores above six for all sufficiently large $m$, even though both $\Delta$ and $\|\rho-Y\|_1$ tend to zero. If $mk\to\infty$, the score diverges while the one-copy residual still vanishes.
+
+Proof. Both compressed labels equal $P^{\otimes N}$, so a common channel has a single output $Z$. The triangle inequality gives $\max\{h(Z,\rho^{\otimes N}),h(Z,Y^{\otimes N})\}\ge h(\rho^{\otimes N},Y^{\otimes N})/2$. The constant preparation channel
+
+$$
+\Lambda(X)=\operatorname{Tr}(X)\,\frac{\rho^{\otimes N}+Y^{\otimes N}}2
+\tag{449.3}
+$$
+
+attains this lower bound exactly. This channel is common to both labels and independent of the prior. The pure-state distance and Theorem 448.1 prove (449.1) and its limits. Dividing the two relative asymptotics in (447.1) proves (449.2) and its consequences. $\square$
+
+The minimax comparison is specifically for the original experiment and the retained experiment with its recomputed identity benchmark. It does not identify that retained experiment with the forward image $(P,ww^*)$ of the original pair. The above-six consequence uses growing retained reference rank $m$ and a fixed two-dimensional environment. It qualifies the outstanding strict-example scope recorded in §444 in this growing-rank setting; it does not settle the fixed retained-qubit coefficient $C(2)$ discussed earlier in this volume.
+

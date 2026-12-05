@@ -1,0 +1,95 @@
+**Theorem 447.1 (joint angular and entropy constants).** For every sequence $k_m>0$ tending to zero, including rates faster than any prescribed function of $1/m$, the actual states in Proposition 446.1 satisfy
+
+$$
+\begin{gathered}
+\omega=(\log2)/2,\qquad G(x)=x/\sinh x,\quad G(0)=1,\qquad
+K=\sum_{n\in\mathbb Z}G(n\omega)\in(0,\infty),\\
+\Delta=(K+o(1))\frac{k}{m},\qquad
+\|v-w\|^2=\left(\frac1{12}+o(1)\right)k^2,\qquad
+\|\rho-Y\|_1^2=\left(\frac13+o(1)\right)k^2.
+\end{gathered}
+\tag{447.1}
+$$
+
+Proof. Let $H=\sum_{\ell\ge1}(2^\ell-1)^{-1}<\infty$. Factoring the products in (446.1) above and below $i$ gives, as in (418.4),
+
+$$
+\delta c^i e^{-2\delta H/c}\le g_i^2\le\delta c^i e^{\delta H}.
+\tag{447.2}
+$$
+
+For $j>i$ the factor is $1+\delta/(2^{j-i}-1)$, and for $j<i$ it is $c[1-\delta/(c(2^{i-j}-1))]$. The bounds follow from $\log(1+x)\le x$ and $\log(1-x)\ge-2x$ for $0\le x\le1/2$. Their constants are independent of $m,k$. Since $1-k\le c^i\le1$, uniformly in $i$ one obtains
+
+$$
+g_i=\sqrt{k/m}\,(1+O(k)),\qquad
+G_+/G_-=1+O(k),\qquad
+v_i=\frac{\epsilon_i}{\sqrt m}(1+O(k)),\qquad
+\epsilon_i=\begin{cases}1,&i<m/2,\\-1,&i\ge m/2.\end{cases}
+\tag{447.3}
+$$
+
+Put $D=I-\sqrt A S^{-1/2}$. The square-root resolvent identity used in (441.5) gives
+
+$$
+D_{ij}=\frac1\pi\int_0^\infty\frac{\sqrt t}{d(t)}
+\frac{z_i z_j}{(s_i+t)(s_j+t)\sqrt{s_j}}\,dt,
+\qquad d(t)=1-z^*(S+tI)^{-1}z\in[c^m,1]\subset[1-k,1].
+\tag{447.4}
+$$
+
+In particular the right-column normalization $\sqrt{s_j}$ is retained; $D$ need not be symmetric. Removing the denominator gives
+
+$$
+(D_0)_{ij}=g_i g_j\frac{\sqrt{s_i}}{\sqrt{s_i}+\sqrt{s_j}},\qquad
+0\le(D-D_0)_{ij}\le\frac{k}{1-k}g_i g_j.
+\tag{447.5}
+$$
+
+The integral evaluation here is $\pi^{-1}\int_0^\infty\sqrt t/[(a+t)(b+t)]\,dt=(\sqrt a+\sqrt b)^{-1}$. Domination on absolute values by the rank-one matrix $gg^*$ proves $\|D-D_0\|\le k^2/(1-k)$ and $\|D\|\le k/(1-k)$. For $T_{ij}=g_i g_j\mathbf1_{i<j}$, geometric spacing gives
+
+$$
+|(D_0-T)_{ij}|\le g_i g_j2^{-|i-j|/2},\qquad
+\|D-T\|\le\frac{k^2}{1-k}+C_T\frac{k}{m}.
+\tag{447.6}
+$$
+
+The last estimate is the row and column Schur bound, using $g_i g_j\le2k/m$ and the fixed summable geometric kernel; one may take the same absolute $C_T=5+4\sqrt2$ as in (441.8). It is valid uniformly for small positive $k$, with no lower bound on $mk$.
+
+Set $e_i=\epsilon_i/\sqrt m$ and $U_{ij}=m^{-1}\mathbf1_{i<j}$. Equation (447.3) and an entrywise rank-one majorant give $\|T-kU\|=O(k^2)$, while $\|v-e\|=O(k)$ and $\|T\|\le\|g\|^2\le k$. Thus
+
+$$
+\left\|\frac{Dv}{k}-Ue\right\|=O(k+m^{-1}),\qquad
+\|Ue\|^2=\frac1m\sum_{i=0}^{m-1}
+\left(\frac1m\sum_{j>i}\epsilon_j\right)^2
+\longrightarrow\int_0^1\left(\int_x^1\epsilon(y)\,dy\right)^2dx=\frac1{12}.
+\tag{447.7}
+$$
+
+Here $\epsilon(y)=1$ on $[0,1/2)$ and $-1$ on $[1/2,1]$; the inner integral is $-x$ on the first half and $x-1$ on the second. The discrete sum excludes $j=i$ exactly as $T$ does. This proves the angular constant. As $v,w$ are real unit vectors, with $d=\|Dv\|$, their overlap is $a:=\langle v,w\rangle=1-d^2/2>0$. The exact pure-state formula then yields
+
+$$
+\|\rho-Y\|_1^2=4(1-a^2)=4d^2-d^4,
+\tag{447.8}
+$$
+
+proving the trace constant.
+
+For the entropy, the rank-one log resolvent (418.5), used for signed vectors in (441.12), gives the nonnegative integral
+
+$$
+\Delta=\int_0^\infty\frac{|v^*(S+tI)^{-1}z|^2}{d(t)}\,dt.
+\tag{447.9}
+$$
+
+Without the denominator this is $Q_0=u^*G_m u$, where $u_i=g_i v_i$ and $(G_m)_{ij}=G((i-j)\omega)$, because
+$\sqrt{s_i s_j}\int_0^\infty[(s_i+t)(s_j+t)]^{-1}dt=G((i-j)\omega)$, including the diagonal value one. The kernel is summable and its Schur bound is $\|G_m\|\le K$. By (447.3), replacing $u$ by $u_i^0=\sqrt k\,\epsilon_i/m$ changes $Q_0$ by $O(k^2/m)$. More explicitly, $\|u-u^0\|=O(k)\sqrt{k/m}$ and $\|u^0\|=\sqrt{k/m}$. Moreover
+
+$$
+\frac{(u^0)^*G_m u^0}{k/m}
+=\sum_{n\in\mathbb Z}G(n\omega)C_m(n),\qquad
+C_m(n)=\frac1m\sum_{\substack{0\le i<m\\0\le i+n<m}}\epsilon_i\epsilon_{i+n}.
+\tag{447.10}
+$$
+
+For each fixed $n$, only $O(|n|)$ sites lie at an endpoint or cross the sign change, so $C_m(n)\to1$; also $|C_m(n)|\le1$. Dominated convergence against the summable kernel proves $Q_0/(k/m)\to K$. The positive integral gives $Q_0\le\Delta\le Q_0/(1-k)$, completing (447.1). No positivity of the entries of $v$ is assumed and no subtraction of separately approximated entropies is used. Every error above tends to zero whenever $k\to0$ and $m\to\infty$, irrespective of their relative rate. $\square$
+
