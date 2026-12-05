@@ -1,0 +1,8 @@
+Exact symbolic conference and involution identities: PASS
+Toy seed score=1.9399079064633; below six, NOT a strict seed
+d=1: gap=0.24441292158925, score=1.917421451, tensor/marginal/modular identities PASS
+d=2: gap=0.24441292158925, score=1.913517568, tensor/marginal/modular identities PASS
+d=3: gap=0.24441292158925, score=1.913650505, tensor/marginal/modular identities PASS
+d=5: gap=0.24441292158925, score=1.913633248, tensor/marginal/modular identities PASS
+Largest displayed identity discrepancy: 1.08e-15
+PASS. Algebra checks only; no numerical strict seed or numerical expander claim.

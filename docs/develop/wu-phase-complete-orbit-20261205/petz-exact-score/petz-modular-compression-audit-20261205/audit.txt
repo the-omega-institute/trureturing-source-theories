@@ -1,0 +1,334 @@
+INDEPENDENT MATHEMATICAL REVIEW — 5 DECEMBER 2026
+
+Verdict: APPROVE, with exactly the conditional and unconditional scopes
+stated below. No substantive proof gap was found in the supplied fixed-law
+construction or its easy twin. This is an ordinary finite-dimensional
+mathematical audit, not Lean compilation, official acceptance, a newly
+verified external expander theorem, or evidence of an above-six seed.
+
+Answer to the iteration question: the specified full binary-pair modular
+spectral information cannot distinguish uniform environmental recovery.
+The hard and easy sequences have the same information at each dimension,
+the same actual retained pair, and exactly the same positive Umegaki loss.
+Their environmental recovery costs differ. This statement holds
+unconditionally at score at most two; its extension inside a genuine
+strict-excess class is conditional on existence of one score-above-six
+seed. The unrestricted assertion C(2)=6 remains open here.
+
+1. Inputs, pins, and attribution
+
+The three reviewed inputs are:
+ ../petz-strict-excess-worker-20261205/proof.txt
+ SHA256 f57d46c147685deaf1babf2cedc98186f6ee8dde370564dedc9152f8c8fa7376
+ ../petz-strict-excess-worker-20261205/check.py
+ SHA256 573cf38eea2b6ef52004a8c228c3aceb03de8307292107fb833950e080b90656
+ ../wu-discord-frontier-20261205/petz-same-data-twin.txt
+ SHA256 11504b82fd630a1a44b32e7d4d584482073c0a8f4cd185be0a0c84b4bf2352f1
+
+The read-only Theory checkout was clean and had the required HEAD
+ e8b6a13f30565ab3808f57664a5ca8c1f51775ab.
+I inspected Definition 2.1, Open Problem 8.1 and Theorem 10.1 in
+ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md; the relevant
+statements in Continuation II §§168, 183–184, 187, 192; Continuation III
+Lemma 201.1; and Continuation IV Proposition 294.1. In particular the
+classical-label localization hypotheses in §187 are conditions on the
+physical source as well as the reference. A product reference alone does
+not put a coherent spectator into that class. Proposition 294.1 retains
+its fixed-chart hypotheses; it is not a universal compression theorem.
+
+Main was inspected read-only at observed HEAD
+ ff5cc20af238d94fae6537e4e06d3f1e61112957.
+The actual declarations inspected in
+D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean were
+completed_petz_transitivity, compression_recovers_benchmark and
+strict_score_of_decoder_residual. The latter two require preservation of
+the retained trace for every input matrix and use the physical loss.
+File SHA256:
+ a496b9d1e2dc66703eee222a078e39ab586e9c2acae44f23bb41f8be8014f3b9.
+PetzRetainedQubitPairing.ordinary_petz_traceNorm_sq_le_of_qubit_output
+has coefficient 8+2 sqrt(2), not six, with reference-output rank <=2.
+Its file SHA256:
+ 6a3bf16bfb913dcb7620f53537f464d845a4c768d54e9e517534592c094da0a6.
+These were source reads, not a fresh build or axiom audit.
+At closeout I read all four Theory source files and both main source
+files directly from their exact commits and checked their SHA256 values
+against the working bytes inspected. All six matched. The three reviewed
+research inputs also remained unchanged through the completed review.
+
+The expander input is reused from
+ ../../next-petz-excess-expander-audit-20261203/proof.txt, §§2–3,
+ SHA256 07ee7e5e0ef849b5afbadbd6ddcc8662fe09dde9479f1602e42ff849ddc0f618.
+That audit attributes existence to Hastings, arXiv:0706.0556v1, the
+even-degree Hermitian random-unitary model. I checked its use and the
+channel-bound calculation; I did not rebuild the construction or make a
+new external literature check. The strict-block/norm-contrast mechanism
+is also inherited, as the manuscript acknowledges.
+
+The exact joint untwisting into four environmental labels is already
+present in §7 of
+ ../../petz-expander-finite-copy-independent-proof-audit.txt,
+ SHA256 93c40fea587bb1ca9454373e3341f0a8b7370d4a3734003d129ef919b2eb1ee5.
+The unconditional four-label twin is consequently an antecedent/corollary,
+not a new expander or a claimed literature-first construction.
+
+2. Actual completed decoder and actual loss
+
+Use retained-first order R tensor E, R=C^2, natural logarithms and the
+unhalved trace norm. For supported densities put
+ P=Tr_E rho, Q=Tr_E sigma>0, L=Q^(-1/2)P Q^(-1/2),
+ Y=sqrt(sigma)(L tensor I)sqrt(sigma),
+ Delta=D(rho||sigma)-D(P||Q), e=||rho-Y||_1.
+Y is a density since Tr Y=Tr QL=1.
+
+For every environmental CPTP T, M=id_R tensor T preserves Tr_E for
+EVERY matrix. Let sigma_T=M sigma and s=supp sigma_T. The actual reverse
+ D_sigma(Z)=sqrt(sigma) M*(sigma_T^(-1/2) Z sigma_T^(-1/2))
+             sqrt(sigma)+Tr[(I-s)Z]sigma
+is CP and TP: the first branch has trace Tr(sZ), and the reset supplies
+the complementary trace. If K_a are Kraus operators of M, positivity of
+the summands of sigma_T implies s K_a sqrt(sigma)=K_a sqrt(sigma).
+This both proves D_sigma(sigma_T)=sigma and removes the support
+projections when the formula is applied to the recomputed
+Y_T=sqrt(sigma_T)(L tensor I)sqrt(sigma_T). Finally
+M*(L tensor I)=L tensor I, so D_sigma(Y_T)=Y exactly. No assertion of
+the generally false forward identity M(Y)=Y_T is needed.
+
+Support containment is preserved. Data processing through M and then
+the retained partial trace gives exactly 0<=Delta_T<=Delta. There is no
+quadratic replacement for the denominator. For any CPTP D exact on the
+reference, contraction and the triangle inequality give
+ ||rho-DM rho||_1 >= ||rho-sigma||_1-||M(rho-sigma)||_1.       (A)
+For an arbitrary CPTP D, the sum of its two reconstruction errors is
+at least the right-hand side. Exact reference recovery is essential to
+the source-only version; an unconstrained decoder could simply prepare
+rho. All these identities survive a singular encoded reference.
+
+3. Inherited universal bound and its constants
+
+For an unbounded sequence of d, the inherited construction gives the
+specified S_n, n=4d, with S_n=S_n*, S_n^2=I and Tr_E S_n=0, and the
+complex-matrix block gap
+ sum_ij ||[X,(S_n)_ij]||_2^2 >= gamma (||X||_2^2-|Tr X|^2/n),
+ gamma=1/80000.
+The supplied derivation obtains the stronger intermediate constant
+7/486876>1/80000. Its gap is for all COMPLEX X, so it applies to Kraus
+products, rather than just Hermitian tests.
+
+For T:M_n->M_k let G=T(I_n), work on supp G, and compose T with
+T*(G^(-1/2)(.)G^(-1/2)). The composite Kraus products K_l have
+rank <=k and sum_l ||K_l||_2^2=n. With F=(id_2 tensor T)S_n and
+E=Tr S_n(id_2 tensor reverse(T)T)S_n, supported Holder gives
+ ||F||_1^2<=2n E.
+The exact commutator identity and |Tr K_l|^2<=k||K_l||_2^2 give
+ 4n-2E>=gamma(n-k).
+Consequently
+ ||F||_1^2<=4n^2-gamma n(n-k),
+ ||(id_2 tensor T)(S_n/(2n))||_1<=1-g when n>=2k,
+ g=gamma/16=1/1280000.                                    (B)
+All constants and normalizations agree with the reviewed proof.
+The bound holds for every environmental CPTP T, including one depending
+on the pair and d, with unrestricted Kraus count and singular output.
+No toy matrices in either replay establish this universal expander fact.
+
+4. Fixed core, physical marginals, and exact entropy
+
+Write Q=diag(q0,q1), epsilon=min(q0,q1)>0, and retain the manuscript's
+D4,R4,J4. On R tensor C^4 put
+ K=Q tensor I4/4,
+ H=K+(epsilon/8)[[D4,R4 J4],[J4 R4,-D4]].
+The added unscaled block matrix is a traceless Hermitian involution.
+Since K>=epsilon I/4, one has K/2<=H<=3K/2 and H>0. Its retained
+marginal is Q: both Tr D4 and Tr R4 J4 vanish. The latter cancellation
+uses the equal first/fourth and second/third radii.
+
+For W_d^h=diag(I_n,U_d*(J4 tensor I_d)) and omega_d=I_d/d,
+ rho_d^h=W_d^h(H tensor omega_d)(W_d^h)*
+        =Q tensor I_n/n+epsilon S_n/(2n),
+ sigma_d^h=K tensor omega_d.
+W_d^h commutes with sigma_d^h. The zero diagonal of the conference
+matrix gives Tr R_n U_d=0, so both ACTUAL hard marginals are Q.
+This joint controlled unitary preserves the marginal for these selected
+states; it does not preserve it for all inputs and is not environmental.
+
+Thus h_*=D(H||K)=D(rho_d^h||sigma_d^h)>0 is exactly independent of d,
+and ||rho_d^h-sigma_d^h||_1=epsilon. The manuscript's eight eigenvalues
+ lambda_(t,+/-)=(1+/-sqrt((q0-q1)^2+2epsilon(q0-q1)t+epsilon^2))/8
+are correct for t=-3/4,-1/4,1/4,3/4. Since Tr_E H=Q,
+ h_*=sum lambda log lambda-sum_i q_i log(q_i/4).
+Pinsker gives h_*>=epsilon^2/2. Along the state segment parameterized
+by s in [0,epsilon], the spectral floor is (epsilon-s/2)/n and
+||S_n/(2n)||_2^2=1/(2n). The log-Hessian bound is therefore at most
+1/[2(epsilon-s/2)]<=1/epsilon. Integrating twice, with initial value
+and derivative zero, gives h_*<=epsilon/2. This is an upper estimate
+on the exact entropy, not a surrogate definition of it.
+
+5. Conditional strict-excess theorem: approved quantifiers
+
+Assume ONE finite supported ordinary-Petz seed with 0<Delta0<infinity
+and e0^2/Delta0>6 exists. A rank-one reference marginal would imply
+score <=2, so a strict seed genuinely has a rank-two retained support.
+Common full-rank smoothing preserves strictness for sufficiently small
+parameter: joint convexity and lower semicontinuity give convergence of
+both relative entropies, while roots and the retained inverse root are
+continuous. Fix the resulting faithful seed rho0,sigma0 and diagonalize
+its Q. Put delta0=e0^2/Delta0-6>0. No such seed is supplied by this audit
+or by check.py, and none is inferred from below-six examples.
+
+For a single sufficiently small theta>0, define on the fixed core
+R tensor (E0 direct-sum C^4)
+ A=(1-theta)rho0 direct-sum theta H,
+ B=(1-theta)sigma0 direct-sum theta K.
+Replicate the SEED as well as the hard block. Then with W_d equal to
+identity on the seed block and W_d^h on the hard block,
+ sigma_d=B tensor omega_d,
+ rho_d=W_d(A tensor omega_d)W_d*, [W_d,B tensor I_d]=0.       (C)
+All states are faithful. Their actual retained pair is the fixed
+ P_theta=(1-theta)P0+theta Q, Q.
+The exact direct-sum entropy formula gives the fixed positive true loss
+ Delta_bar=(1-theta)Delta0+theta h_*+chi_theta,
+ chi_theta=S(P_theta)-(1-theta)S(P0)-theta S(Q),
+ 0<=chi_theta<=h(theta).
+In particular Delta_bar<=M_*=Delta0+theta epsilon/2+h(theta).
+
+The actual likelihood is (1-theta)L0+theta I. Its actual seed return
+block is (1-theta)[(1-theta)Y0+theta sigma0] tensor omega_d.
+Since Y0 and sigma0 are densities and e0<=2, its residual alone gives
+ e_d>=(1-theta)(e0-2theta)>=e0-4theta.
+Choose theta<min(1/4,e0/8) and
+ (e0-4theta)^2>(6+delta0/2)M_*.
+Continuity at theta=0 proves such a choice exists. Every actual score
+then exceeds 6+delta0/2, with the SAME positive Delta_bar for all d.
+
+Restrict any environmental T to either input summand by isometric
+inclusion. Both restrictions are CPTP even if T mixes summands and the
+spectator. With c0=||rho0-sigma0||_1, the input contrast is
+ (1-theta)c0+theta epsilon,
+and contraction plus (B) bounds the output contrast by
+ (1-theta)c0+theta epsilon(1-g), when 4d>=2k.
+Using (A), every reference-exact reverse, including the actual completed
+one, therefore incurs source error
+ q_d>=b_*:=theta epsilon g>0.                              (D)
+For every CPTP reverse the sum of source/reference errors is >=b_*,
+and hence its larger error is >=b_*/2.
+
+Fix once and for all
+ 0<eta<min(delta0/2,4sqrt(6)b_*/sqrt(M_*)).
+For a_eta=sqrt(6+eta)-sqrt(6+eta/2), rationalization gives
+ a_eta=(eta/2)/(sqrt(6+eta)+sqrt(6+eta/2))<=eta/(4sqrt(6)).
+It follows strictly that q_d>=b_*>a_eta sqrt(Delta_bar).
+
+The order is: one strict seed implies existence of fixed A,B,theta,eta,
+P_theta,Q,Delta_bar,b_*>0; for every integer cap k>=1 choose an available
+d with 4d>=2k; then EVERY environmental CPTP compressor to dimension
+<=k fails that residual budget. The same d works for all such T.
+The constants do not depend on k or d. This proves existence of a
+strict margin eta; it does not assert failure for every prescribed eta.
+It defeats every smaller useful budget 0<a<a_eta as well. It obstructs
+this decoder-residual mechanism, not all score-preserving compression.
+
+6. Exactly what spectral information is fixed
+
+For Au_i=a_i u_i and Bv_j=b_j v_j, the source-weighted relative modular
+law is
+ nu_(A,B)=sum_ij a_i |<u_i,v_j>|^2 delta_(a_i/b_j).
+The weights sum to one. In the HS eigenbasis |u_i><v_j|, the coefficient
+of sqrt(A) is sqrt(a_i)<u_i,v_j>, so this is precisely the spectral law
+of L_A R_(B^-1) at sqrt(A), with integral log x dnu=D(A||B).
+Joint conjugation preserves it. Tensoring a common maximally mixed
+factor preserves it exactly: only equal spectator indices contribute,
+ratios cancel 1/d, and the d weights a_i/d sum to a_i.
+
+Equation (C), and the fact that W_d fixes B tensor omega_d, therefore
+give nu_(rho_d,sigma_d)=nu_(A,B) for every available d. If N=dim A,
+the law has <=N^2 atoms in [a_min/b_max,a_max/b_min], with a positive
+lower endpoint. The same interval contains the full modular operator
+spectrum, including atoms with zero vector weight. Every filtered tail
+of the displayed nonnegative log-energy integrand is zero outside that
+fixed window, also after division by Delta_bar.
+
+The spectrum of d rho_d is the spectrum of A repeated d times; likewise
+for B. The full modular operator spectrum is {a_i/b_j}, with its core
+multiplicities multiplied by d^2. Thus spectral VALUES and normalized
+weighted laws are fixed across d; the raw eigenvalue MULTISETS do grow
+in multiplicity. This is the precise reading of the manuscript's
+shorthand 'fixed scaled spectra'. It is not a claim of fixed total
+operator dimension. Also
+ sigma_d^(-1/2)rho_d sigma_d^(-1/2)
+is jointly conjugate to (B^(-1/2)AB^(-1/2)) tensor I_d. Its minimum and
+maximum eigenvalues give the optimal fixed m,M in m sigma_d<=rho_d<=M
+sigma_d. The retained pair and its own modular law are fixed as well.
+No spectral projections relative to the environmental tensor factor,
+or other channel-orientation information, have been fixed by this claim.
+
+7. Exact twin and unconditional scope
+
+The easy pair is (A tensor omega_d,B tensor omega_d) on the SAME
+carrier, with the SAME partial trace as the hard pair. Both actual
+marginals are P_theta,Q. Since (C) is joint unitary equivalence, every
+ordinary spectrum, the complete modular operator multiset, the full
+weighted law, and the optimal m,M agree EXACTLY between twins at each
+d, including multiplicities. Both have true loss Delta_bar.
+
+Discarding only the d-factor is environmental with output dimension
+m=dim E0+4. Its forward pair is A,B. As B is faithful, its actual
+reference Petz reverse has no completion contribution and equals
+ X -> (sqrt(B) tensor sqrt(omega_d))
+      (B^(-1/2)X B^(-1/2) tensor I_d)
+      (sqrt(B) tensor sqrt(omega_d))=X tensor omega_d.
+It recovers BOTH easy states exactly and preserves the true loss
+exactly. The easy seed block is identical to the hard seed block, so
+the same theta and eta put both in the strict class, conditionally on
+the seed. Their exact strict scores are NOT asserted equal: W_d need
+not commute with the lifted likelihood, so the actual hard return can
+have a different residual. Their common strict lower threshold is
+all that is used. In particular (D) defeats cap m on sufficiently large
+hard instances although the easy twin always has exact recovery at m.
+
+Unconditionally take just A=H,B=K. Both marginals are Q, so L=I and
+the actual ordinary returns are the references for BOTH twins.
+Their errors are exactly epsilon, their common true loss is h_*, and
+their identical scores are epsilon^2/h_*<=2. The easy family has exact
+environmental recovery at dimension four, while for every fixed k all
+available hard instances with 4d>=2k have source error >=epsilon g
+under every reference-exact CPTP reverse. This is an unconditional
+same-data separation even after fixing the actual numerical score.
+It supplies no strict-excess seed. The inherited joint untwisting is
+outside the environmental encoder class; its selected-state marginal
+identity does not evade this distinction.
+
+8. Minimal added result and verification limits
+
+The minimal substantive addition relative to the identified antecedents
+is the replicated strict-seed assembly (C): the conditional strict
+obstruction can be put into one fixed finite-core binary-pair experiment
+with a maximally mixed spectator, keeping the full weighted modular law
+and true loss EXACTLY fixed. The easy fixed-core twin is its immediate
+recovery corollary. The expander, norm contrast, completed decoder,
+strict-seed hypothesis, and four-label untwisting are inherited. No
+external novelty or priority claim is approved.
+
+The supplied unmodified check.py replay passed: its toy seed score was
+1.9399079064633, its fixed loss was 0.24441292158925 at d=1,2,3,5, and
+its largest displayed discrepancy was 1.08e-15. These are algebra tests
+only. In particular its toy unitaries are not certified expanders.
+
+This audit's independent replay.py uses an additional correlated,
+noncommuting reference core. It checks complete atom weights rather
+than only selected modular moments, full modular spectral multiplicities,
+true losses and marginals, exact easy Petz recovery, and explicit Kraus
+completion with a deliberately singular encoded reference. It also
+checks reference/benchmark reverse identities, the loss inequalities,
+the norm contrast, and the unconditional equal-score twin at d=1,3.
+It passed with largest discrepancy 1.17e-11, below tolerance 2e-10.
+It does not numerically prove universal quantifiers or produce a strict
+seed; those statements have the analytic/inherited scope above.
+Reproduce with:
+ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B replay.py
+Output: replay-output.txt.
+
+Only this assigned research directory and the specified runner attempt
+paths were written. No repositories, Lean files, goal state, branches,
+worktrees, dependencies, or other owners' artifacts were changed. No
+workers, external messages, downloads or background jobs were used.
+No disposable worktree or computation scratch was created; retained
+audit, replay source/output and runner result are the requested evidence.

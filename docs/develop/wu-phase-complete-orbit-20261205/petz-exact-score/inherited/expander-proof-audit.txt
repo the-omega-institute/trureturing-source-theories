@@ -1,0 +1,788 @@
+INDEPENDENT REFEREE AUDIT: THE STRICT-EXCESS EXPANDER OBSTRUCTION
+3 December 2026. Ordinary finite-dimensional mathematics; no Lean claim.
+
+VERDICT
+
+Parts A and sections 1--4 of next-petz-uniform-decoder-20261203/proof.txt
+are correct with their stated conditional scope. In particular, the
+expander-to-channel estimate, its constants, faithful reduction of a
+supported seed, normalization of the block mixture, true Umegaki
+denominator, and order of quantifiers all check. There is no rigorous
+refutation of those steps in this audit. The seed with score >6 remains
+an assumption, not a constructed example.
+
+I give the complete proof below rather than rely on the preceding audit
+or its oracle provenance. I also strengthen the obstruction: all members
+of the obstructing sequence can have EXACTLY the same positive gap,
+as well as the same retained marginals. This defeats even a dimension
+bound allowed to depend on the exact gap and those marginals.
+
+Environmental Stinespring implementations, bounded tensor ancillas, and
+bounded quantum memory with a finite free classical record do not evade
+the proof. A tensor product retaining another qubit changes the reference
+output rank and hence leaves the C(2) problem. Moving that extra qubit
+into the compressible environment destroys the expander premise; an
+explicit two-outcome exact compression in that variation is given below.
+
+The converse is a valid equivalence with the absence of strict excess.
+Its forward direction is vacuous on an empty excess class. It supplies
+no finite-dimensional algorithm or new upper bound for C(2). A weaker
+score-preserving compression theorem is still logically possible.
+
+0. SOURCES, PIN, AND THE PRECISE QUESTION
+
+Research root:
+ /Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d
+This audit's directory:
+ next-petz-excess-expander-audit-20261203
+Audited manuscript:
+ next-petz-uniform-decoder-20261203/proof.txt
+SHA256 of that manuscript when read:
+ 74c5359e383ebafcaa7769bf121fd769c6901643f470c14b1bc23953cb138bc0
+
+I read the operator-algebra/noncommutative-probability direction in
+goal.json.original_problem_decisive_tests_and_transfers_20261126.directions.
+It asks for a bounded environmental CPTP compression within the actual
+strict >6+eta class, preserving the retained marginal and satisfying an
+ordinary-Petz decoder residual <=a sqrt(Delta), on the useful branch
+
+ a_eta=sqrt(6+eta)-sqrt(6+eta/2),  0<a<a_eta.             (0.1)
+
+It expressly permits an honestly conditional obstruction in that class.
+Its downstream N Delta question concerns the SAME physical experiment;
+a one-copy obstruction must not silently be advertised as its solution.
+
+Main library reads used GIT_NO_LAZY_FETCH=1, GIT_OPTIONAL_LOCKS=0 and
+git show at the requested pin, never a branch switch:
+ f6f0beb1b0de8950b47af44c9a172afcff280a07.
+The checkout's observed HEAD was already
+ 4d152232ab290cd28adb06cae71c2a590ec75f8d;
+it was not used as a substitute pin and was not changed by me.
+
+Pinned declarations inspected, including hypotheses and conclusions:
+ D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean
+   completed_petz_transitivity (line 200),
+   compression_recovers_benchmark (line 355),
+   strict_score_of_decoder_residual (line 418).
+File SHA256:
+ a496b9d1e2dc66703eee222a078e39ab586e9c2acae44f23bb41f8be8014f3b9
+The benchmark theorem assumes retained marginal preservation for EVERY
+input matrix. The residual theorem assumes supported densities and
+uses the actual Umegaki loss, not a quadratic surrogate.
+
+ D5/S3/Quantum/Recovery/PetzRetainedQubitPairing.lean
+   ordinary_petz_traceNorm_sq_le_of_qubit_output (line 875).
+File SHA256:
+ 6a3bf16bfb913dcb7620f53537f464d845a4c768d54e9e517534592c094da0a6
+This statement has coefficient 8+2 sqrt(2), not 6, and reference-output
+support rank <=2. Reading it is not a fresh compilation or axiom audit.
+
+ D5/S3/Quantum/Recovery/LocalCompression/SignedTestRecordDimension.lean
+   sum_signLeakage_eq (line 56),
+   signed_test_record_dimension (line 406).
+The latter needs auxiliary label, domination and reconstruction data;
+it is not an already packaged proof of the expander construction.
+
+The internal source is Definition 2.1 and Open Problem 8.1 in
+trureturing-source-theories/docs/develop/theory/
+ ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md.
+The separately inspected source-theories checkout had HEAD
+ 704344f3bd05eb21625b94035446b73ca47a3508
+and no modifications to the two theory files read. The main source file
+SHA256 was
+ 62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8.
+Its definition uses finite nonzero environments, supported states,
+natural logarithms, full trace norm, and the actual retained marginal.
+Open Problem 8.1 states equality of the partial-trace supremum and the
+supremum for arbitrary finite CPTP channels of reference-output rank two.
+Its factor order E tensor R is unitarily equivalent to R tensor E here.
+The continuation's sections 111--112 and 116--118 were also inspected:
+their Schur/bright-floor and binary-effect conditions are sufficient
+exclusions under additional hypotheses, not existence of a >6 seed.
+
+Primary external source actually read:
+ Hastings, Random Unitaries Give Quantum Expanders,
+ arXiv:0706.0556v1, 5 June 2007, pp.1--2 and 10, Eqs.(1)--(3),(43)--(44).
+The cached PDF identifies v1 on its first page and has SHA256
+ 695121c5b85c2816f940e02ed47eb0e2ee86b089249722a0bca125a3e10e68f2.
+I extracted and read those pages with pypdf. The existence input used
+below is exactly the Hermitian even-degree model in that version.
+
+Yang, Quantum data processing equality, arXiv:2609.33815v2,
+4 October 2026: the cached HTML explicitly identifies that version.
+SHA256:
+ 0f168c7fb0180e349f5ab1583ed07c7596f8f517dc216f5ea0709081e2e99a5d.
+I inspected section II.1, Eqs.(II.1),(II.9)--(II.11), and section V.3.
+The pinned Library/Divergence/yang2026quantumdataprocessing.md links v2.
+Yang's tau in (II.1) is the logistic average of rotated recoveries;
+it is not in general the ordinary s=0 recovery. Nothing below makes
+that substitution. Yang states faithful finite-dimensional results;
+V.3 explicitly leaves the full supported and von Neumann-algebra
+extensions for future work. The supported reduction below is proved
+independently, not attributed to Yang. No claim that these are the
+latest online versions is necessary or made.
+
+1. RECOVERY, COMPLETION, AND THE NORM CONTRAST
+
+Let R=C^2, E finite, Phi=Tr_E, and let rho,sigma be densities with
+supp rho contained in supp sigma. Restrict R to supp Q when necessary,
+where P=Phi(rho), Q=Phi(sigma). For the rank-two problem Q>0. Set
+
+ L=Q^(-1/2) P Q^(-1/2),
+ Y=sqrt(sigma)(L tensor I_E)sqrt(sigma),
+ Delta=D(rho||sigma)-D(P||Q), e=||rho-Y||_1.               (1.1)
+
+All trace norms here are unhalved. Y is positive, has trace
+Tr(QL)=Tr P=1, and is supported in sigma. Let T:E->F be CPTP,
+M=id_R tensor T, rho'=M(rho), sigma'=M(sigma). Marginals P,Q
+are unchanged. Positivity preserves support containment, so all
+relative entropies in the finite supported setting are finite, and
+
+ 0<=Delta'=D(rho'||sigma')-D(P||Q)<=Delta.                 (1.2)
+
+Write M(X)=sum_i L_i X L_i^*, Pi=supp sigma', and W=sigma'^(-1/2)
+on Pi, zero outside. The completed reverse is
+
+ D_sigma(X)=sqrt(sigma) M^*(W X W)sqrt(sigma)
+                +Tr((I-Pi)X) sigma.                       (1.3)
+
+This is CP, including the positive functional times sigma. Its first
+term has trace Tr(Pi X), so the sum is TP. Every L_i sqrt(sigma)
+has range in Pi: the nonnegative matrices L_i sigma L_i^* sum to
+sigma', so each annihilates its kernel. This gives
+
+ D_sigma(sigma')=sigma.                                  (1.4)
+
+For Y'=sqrt(sigma')(L tensor I_F)sqrt(sigma'), cancellation of the
+supported roots gives W Y' W=Pi(L tensor I_F)Pi. In each Kraus term
+the Pi's disappear against L_i sqrt(sigma). Finally
+M^*(L tensor I_F)=L tensor I_E because T is TP. Hence
+
+ D_sigma(Y')=Y.                                          (1.5)
+
+The completion term is zero on both supported inputs. This proves
+the required transitivity directly, including singular sigma'.
+
+Consequently e<=||rho-D_sigma(rho')||_1+||rho'-Y'||_1. If
+e>sqrt(6+eta)sqrt(Delta) and the first term is <=a sqrt(Delta)
+with 0<a<a_eta, then
+
+ e'>sqrt(6+eta/2)sqrt(Delta)>=sqrt(6+eta/2)sqrt(Delta').    (1.6)
+
+If Delta'=0, supported Petz equality implies rho'=Y', contrary to
+(1.6). Thus the compressed true score exceeds 6+eta/2. The positive
+branch (0.1) is essential: squaring after passing below zero would
+not justify this implication.
+
+A different consequence of (1.4) is the decisive obstruction lemma.
+For ANY CPTP D with D(M(sigma))=sigma,
+
+ ||rho-DM(rho)||_1
+ >=||rho-sigma||_1-||M(rho-sigma)||_1.                      (1.7)
+
+Indeed rho-sigma=(rho-DM(rho))+DM(rho-sigma), and the trace norm
+contracts under D on Hermitian matrices. This contrast is rho-sigma,
+not rho-Y. Thus no forward transport identity M(Y)=Y' is required.
+More generally, without exact reference recovery, the right side of
+(1.7) is bounded above by
+ ||rho-DM(rho)||_1+||sigma-DM(sigma)||_1.                   (1.8)
+
+2. THE EXPANDER AND ITS BLOCK COMMUTATOR CONSTANT
+
+Hastings v1 supplies the following existence statement. For all
+sufficiently large d there are two unitaries V_1,V_2 on C^d such
+that the self-adjoint HS operator
+
+ H(X)=(V_1 X V_1^*+V_1^* X V_1+V_2 X V_2^*+V_2^* X V_2)/4
+
+has nontrivial absolute spectral radius <15/16. In that version its
+limiting radius is 2 sqrt(D-1)/D for even degree D; for D=4 this is
+sqrt(3)/2<15/16. This gives existence for arbitrarily large d, not
+an explicit size threshold or deterministic family.
+
+For every COMPLEX X, with X^o=X-(Tr X/d)I, the exact Dirichlet identity is
+
+ sum_(j=1,2)||[X,V_j]||_2^2
+   =4 <X^o,(I-H)X^o> >=(1/4)||X^o||_2^2.                 (2.1)
+
+The quadratic form is real since H is self-adjoint. No restriction
+to Hermitian X can be inserted here: later X will be a Kraus matrix.
+
+Put n=4d, define D,R,U on C^n by
+
+ D=diag(-3/4,-1/4,1/4,3/4) tensor I_d, R=sqrt(I-D^2),
+ C=(1/sqrt(3))*[[0,1,1,1],[-1,0,1,-1],[-1,-1,0,1],[-1,1,-1,0]],
+ U=(C tensor I_d) diag(I_d,V_1,V_2,I_d),
+ S=[[D,RU],[U^*R,-U^*DU]] on R tensor C^n.                (2.2)
+
+The rows of C have norm one and zero pairwise inner products, so U
+is unitary. Conjugating [[D,R],[R,-D]] by diag(I,U^*) gives S.
+Since D commutes with R and D^2+R^2=I, S=S^*, S^2=I.
+Tr D=0; the four diagonal environmental blocks of U are zero, so
+Tr RU=0. Therefore Tr_E S=0 as a 2-by-2 matrix. In particular S
+has n eigenvalues +1 and n eigenvalues -1, and ||S/(2n)||_1=1.
+
+Here and subsequently ||.||_2 is unnormalized Hilbert--Schmidt norm.
+For every complex n-by-n X let Var_n(X)=||X||_2^2-|Tr X|^2/n.
+I now prove the block gap
+
+ sum_(i,j=0,1)||[X,S_ij]||_2^2 >=gamma Var_n(X),
+ gamma=1/80000.                                           (2.3)
+
+Write X_d=diag(X_0,X_1,X_2,X_3), X_o=X-X_d, and
+a=||[X,D]||_2^2, b=||[X,U]||_2^2, v=||[X_d,U]||_2^2.
+The distinct eigenvalues of D are separated by at least 1/2, giving
+
+ ||X_o||_2^2<=4a,
+ v<=2b+2||[X_o,U]||_2^2<=2b+8||X_o||_2^2<=2b+32a.        (2.4)
+
+Let W_0=W_3=I, W_1=V_1, W_2=V_2. The exact formula
+v=(1/3)sum_(i!=j)||X_i W_j-W_j X_j||_2^2 gives, from column j=0,
+sum_i||X_i-X_0||_2^2<=3v. Combining this with the entries (0,1)
+and (0,2), and ||A+B||_2^2<=2||A||_2^2+2||B||_2^2, yields
+
+ sum_(j=1,2)||[X_0,V_j]||_2^2<=12v.
+
+By (2.1), Var_d(X_0)<=48v. Choosing the scalar Tr X_0/d for all
+four diagonal blocks gives
+
+ Var_n(X)<=4a+2 sum_i||X_i-X_0||_2^2+8 Var_d(X_0)
+          <=4a+390v<=12484a+780b<=12484(a+b).              (2.5)
+
+The eigenvalues of R are sqrt(7)/4,sqrt(15)/4,sqrt(15)/4,sqrt(7)/4.
+For every pair of the corresponding D eigenvalues the R difference
+has absolute value <=the D difference; hence ||[X,R]||_2^2<=a.
+Also ||R^(-1)||_infty^2=16/7. The identity
+
+ R[X,U]=[X,RU]-[X,R]U
+
+therefore implies
+
+ a+b<= (39/7)a+(32/7)||[X,RU]||_2^2
+     <=(39/7)(a+||[X,RU]||_2^2).                           (2.6)
+
+Both energies on the last line occur among the four energies in
+(2.3). Equations (2.5)--(2.6) give gap at least
+7/(39*12484)=7/486876, which is greater than 1/80000 because
+560000>486876. This verifies, with slack, every block-gap constant.
+
+3. FINITE-RANK CHANNEL BOUND, INCLUDING SUPPORTS
+
+Let T:M_n->M_k be any CPTP map, and write T(X)=sum_a A_a X A_a^*.
+Let G=T(I_n) and restrict its output to supp G of dimension r<=k.
+All A_a have range there. Define
+
+ A(Z)=T^*(G^(-1/2) Z G^(-1/2)),
+ N=A T, K_(b,a)=A_b^* G^(-1/2) A_a.                       (3.1)
+
+A is TP on that output support, since its trace on Z is Tr Z.
+Also A(G)=T^*(supp G)=I_n. Thus N is TP (and unital),
+each K_(b,a) has rank <=r<=k, and
+
+ sum_l K_l^*K_l=I_n, sum_l||K_l||_2^2=n.                 (3.2)
+
+Put F=(id_2 tensor T)(S), G_0=I_2 tensor G, and
+
+ E=Tr S(id_2 tensor N)(S)
+  =Tr F G_0^(-1/2) F G_0^(-1/2)
+  =||G_0^(-1/4) F G_0^(-1/4)||_2^2>=0.                  (3.3)
+
+The last expression also proves E real. Supported Schatten Holder,
+with indices 4,2,4, gives
+
+ ||F||_1<=||G_0^(1/4)||_4^2
+                 ||G_0^(-1/4) F G_0^(-1/4)||_2,
+ ||F||_1^2<= (Tr G_0)E=2n E.                             (3.4)
+
+Expanding squared commutators and using S^2=I gives the EXACT identity
+
+ sum_l||[I_2 tensor K_l,S]||_2^2=4n-2E.                  (3.5)
+
+For completeness the two square terms each sum to
+2 sum_l Tr K_l^* K_l=2n; the cross terms together equal 2E.
+Now |Tr K_l|^2<=rank(K_l)||K_l||_2^2, by HS Cauchy--Schwarz
+against its range projection. Applying (2.3) to each K_l gives
+
+ 4n-2E>=gamma sum_l Var_n(K_l)>=gamma(n-k).               (3.6)
+
+Hence the finite-rank channel estimate, in unnormalized form, is
+
+ ||(id_2 tensor T)(S)||_1^2<=4n^2-gamma*n*(n-k).           (3.7)
+
+It is useful for k<=n; for larger k it remains a true weaker inequality.
+For u=||F||_1/(2n)<=1 (trace norm contractivity), (3.7) implies
+
+ 1-u^2>=gamma(1-k/n)/4,
+ 1-u>=(1-u^2)/2>=gamma(1-k/n)/8.
+
+In particular n>=2k gives
+
+ ||(id_2 tensor T)(S/(2n))||_1<=1-g,
+ g=gamma/16=1/1280000.                                   (3.8)
+
+No choice of decoder or recovery benchmark occurs in this lemma.
+All inverse roots in (3.1)--(3.4) were on supp G, so a singular
+compressed reference or an unused output coordinate is harmless.
+
+Finite classical-record extension. Suppose the output is a direct
+sum over arbitrary finitely many classical labels j, each quantum
+fiber of dimension <=k. Use the same formulas blockwise with
+G_j=T_j(I). The composite Kraus matrices are
+A_(j,b)^* G_j^(-1/2) A_(j,a), all of rank <=k. Their squared HS
+norms still sum to n; Tr G_0 is still 2n. Thus (3.7)--(3.8) hold
+independently of the number of classical labels. A large free
+classical record does not invalidate this finite-fiber proof.
+
+4. EVERY SUPPORTED >6 SEED CAN BE MADE FAITHFUL
+
+Assume there exists a finite supported pair of rank-two reference
+output and 0<Delta_0<infinity, with e_0^2/Delta_0>6. By the usual
+Stinespring embedding, it may be treated as a partial-trace pair.
+In detail, for a channel Phi with isometry V, the joint return is
+V Y V^*, since V^*(H tensor I)V=Phi^*(H). Roots and supported
+logarithms commute with the isometric embedding on its range.
+Both relative entropies and the residual trace norm are preserved.
+
+If the reference output has rank one, support containment puts both
+joint states on that one retained line. Then P=Q, Y=sigma and
+Delta=D(rho||sigma); Pinsker gives score <=2. Thus a >6 seed in
+a retained qubit genuinely has faithful Q on a two-dimensional support.
+
+On the finite joint space of dimension m, let tau=I_m/m and
+rho_lambda=(1-lambda)rho+lambda tau,
+sigma_lambda=(1-lambda)sigma+lambda tau, 0<lambda<1.
+Both states are faithful. Joint convexity gives
+D(rho_lambda||sigma_lambda)<=(1-lambda)D(rho||sigma),
+and lower semicontinuity gives the opposite limiting inequality.
+Hence the joint relative entropy converges to its finite original
+value. Apply the same argument to the retained pair to get
+D(P_lambda||Q_lambda)->D(P||Q). Therefore Delta_lambda->Delta_0>0.
+
+Positive square roots are norm continuous; Q>0 makes the retained
+inverse root continuous too. Thus Y_lambda->Y, e_lambda->e_0,
+and the strict score persists for sufficiently small lambda. Fix
+ONE such faithful seed and rename it rho_0,sigma_0, on R tensor E_0.
+Write its marginals P,Q, return Y_0, residual r_0 and gap Delta_0.
+Set
+
+ delta_0=r_0^2/Delta_0-6>0, q_*=lambda_min(Q)>0.
+
+This regularization may change P,Q, which the source permits. Once
+the faithful seed is fixed, the construction below fixes its data.
+It does not claim arbitrary prescribed original marginals survive
+this particular common-maximally-mixed regularization.
+
+5. NORMALIZED HARD BRICK AND ITS TRUE ENTROPY
+
+For S=S_n from (2.2), and 0<epsilon<=q_*, define
+
+ sigma_n=Q tensor I_n/n,
+ rho_n(epsilon)=sigma_n+epsilon*S/(2n).                    (5.1)
+
+Both traces are one, both retained marginals are Q, and both states
+are faithful: rho_n>=(q_*-epsilon/2)I_(2n)/n>=q_* I_(2n)/(2n).
+Its source-reference norm is EXACTLY epsilon, since S is an involution.
+Its true partial-trace loss is
+
+ f_n(epsilon)=D(rho_n(epsilon)||sigma_n),
+ epsilon^2/2<=f_n(epsilon)
+       <=epsilon^2/[4(q_*-epsilon/2)].                     (5.2)
+
+The lower bound is Pinsker with the full trace norm. To verify the
+upper bound, put H=S/(2n), so Tr H=0 and ||H||_2^2=1/(2n).
+The relative entropy function f_n(s) has f_n(0)=f_n'(0)=0 and
+
+ f_n''(s)=integral_0^infinity
+  Tr H(rho_n(s)+uI)^(-1) H(rho_n(s)+uI)^(-1) du.
+
+If rho_n(s)>=ell I, its integrand is <=||H||_2^2/(ell+u)^2,
+as seen by diagonalizing the positive resolvent. With
+ell=(q_*-epsilon/2)/n, integrate u and then s twice on [0,epsilon]
+to obtain exactly the upper bound in (5.2). For epsilon=q_*,
+
+ epsilon^2/2<=d_n:=f_n(q_*)<=U:=q_*/2.                    (5.3)
+
+The loss is a finite strictly positive number. No BKM approximation
+has replaced it: BKM was used only to prove a uniform upper bound.
+
+6. STRICT-EXCESS BLOCK MIXTURE: EXACT BENCHMARK AND DENOMINATOR
+
+Take epsilon=q_* for now. For 0<theta<1, on
+R tensor (E_0 direct_sum C^n), define the environmental block sum
+
+ rho_theta=(1-theta)rho_0 direct_sum theta rho_n,
+ sigma_theta=(1-theta)sigma_0 direct_sum theta sigma_n.     (6.1)
+
+This notation identifies R tensor (E_0 direct_sum C^n) with
+(R tensor E_0) direct_sum (R tensor C^n); it does not put a new
+retained flag into the output. Both states have trace one and are
+faithful. Their marginals, independently of n, are exactly
+
+ P_theta=(1-theta)P+theta Q, Q_theta=Q.                    (6.2)
+
+Let L_0=Q^(-1/2)P Q^(-1/2). The actual new likelihood is
+L_theta=(1-theta)L_0+theta I. Its return is exactly
+
+ Y_theta=(1-theta)[(1-theta)Y_0+theta sigma_0]
+                 direct_sum theta[P_theta tensor I_n/n]. (6.3)
+
+In particular the normalized hard-block return is P_theta tensor I/n,
+not sigma_n unless P_theta=Q. The proof does not assume otherwise.
+Discarding that block in a trace-norm lower bound gives
+
+ e_theta>= (1-theta)||rho_0-(1-theta)Y_0-theta sigma_0||_1
+          >=(1-theta)(r_0-theta||Y_0-sigma_0||_1)
+          >=r_0-4theta,                                  (6.4)
+
+because r_0<=2 and ||Y_0-sigma_0||_1<=2.
+
+The joint relative entropy is EXACTLY
+(1-theta)D(rho_0||sigma_0)+theta d_n; the log block weights cancel.
+Consequently the ACTUAL denominator is
+
+ Delta_theta=(1-theta)Delta_0+theta d_n+chi_theta,           (6.5)
+ chi_theta=S(P_theta)-(1-theta)S(P)-theta S(Q).
+
+Here 0<=chi_theta<=h(theta), where
+h(theta)=-theta log theta-(1-theta)log(1-theta).
+Indeed chi_theta=sum_i w_i D(P_i||P_theta) for the ensemble
+(w_0,P_0)=(1-theta,P), (w_1,P_1)=(theta,Q). Concavity of entropy
+gives its nonnegativity. Since P_theta>=w_i P_i, logarithm
+monotonicity, or its positive regularization at a singular P_i,
+gives D(P_i||P_theta)<=-log w_i and the upper bound. Therefore
+
+ 0<(1-theta)Delta_0+theta d_n<=Delta_theta<=M_*,
+ M_*=Delta_0+theta U+h(theta).                            (6.6)
+
+Choose a single theta>0 with
+
+ theta<min(1/4,r_0/8),
+ (r_0-4theta)^2>(6+delta_0/2)M_*.                         (6.7)
+
+This is possible because at theta=0 the excess is
+r_0^2-(6+delta_0/2)Delta_0=delta_0 Delta_0/2>0.
+It is also a quantitative effective prescription: test successive
+theta=2^(-j) until the displayed finite scalar inequalities hold.
+It terminates, since theta U+h(theta)->0. For an explicit sufficient
+test one may require
+theta[8r_0+(6+delta_0/2)U+(6+delta_0/2)(1+log(1/theta))]
+ <delta_0 Delta_0/2, using h(theta)<=theta(1+log(1/theta)).
+The choice depends on the fixed seed, never on n or k.
+Equations (6.4)--(6.7) prove
+
+ e_theta^2/Delta_theta>6+delta_0/2.                         (6.8)
+
+7. NO BOUNDED ENVIRONMENT DECODER ON SOME FIXED STRICT SLICE
+
+Let k be arbitrary and choose an available expander size n>=2k.
+For ANY environment T:E_0 direct_sum C^n ->F, dim F<=k, its
+restriction to either input summand is CPTP: precompose with that
+summand's isometric inclusion. Let A=rho_0-sigma_0 and
+B=rho_n-sigma_n. Orthogonal input supports give
+
+ ||rho_theta-sigma_theta||_1=(1-theta)||A||_1+theta epsilon.
+
+The output blocks need not remain distinguishable; the triangle
+inequality, contraction on A, and (3.8) on B give
+
+ ||M(rho_theta-sigma_theta)||_1
+ <=(1-theta)||A||_1+theta epsilon(1-g).
+
+Thus (1.7) implies, for every reference-exact decoder D, in
+particular the completed ordinary decoder D_sigma_theta,
+
+ ||rho_theta-DM(rho_theta)||_1>=theta epsilon g=:b_*>0.     (7.1)
+
+There is no benchmark correction hidden in this step. The contrast
+used is exactly source minus reference. Pooling the two environment
+summands at output cannot invalidate the triangle inequality.
+
+Fix ANY eta with
+
+ 0<eta<min(delta_0/2,4 sqrt(6)*b_*/sqrt(M_*)).              (7.2)
+
+Rationalizing (0.1) gives
+
+ a_eta=(eta/2)/(sqrt(6+eta)+sqrt(6+eta/2))
+       <=eta/(4 sqrt(6)).                                (7.3)
+
+Then e_theta^2/Delta_theta>6+eta, whereas, uniformly over all T,
+
+ ||rho_theta-D_sigma_theta M(rho_theta)||_1
+ >=b_*>a_eta sqrt(M_*)>=a_eta sqrt(Delta_theta).            (7.4)
+
+This defeats EVERY a in (0,a_eta), not just one preassigned a.
+The order of quantifiers is
+
+ one >6 supported seed
+ => there exist fixed theta,eta,P_theta,Q
+ => for every finite k there exists a finite faithful pair
+ => for every environment CPTP T with output dimension <=k,
+    (7.4) holds.
+
+The pair can depend on k; theta,eta and the two retained marginals
+cannot and do not. The dimension bound could even depend on these
+fixed marginals without helping. This proves Part A as stated.
+
+8. INDEPENDENT STRENGTHENING: MATCH THE TRUE GAP EXACTLY
+
+This refinement is not needed to validate the manuscript. It rules
+out a possible escape in which the proposed k depends on the exact
+gap value, rather than being uniform on a gap interval.
+
+Keep the faithful seed. For each expander choose its brick amplitude
+epsilon_n so that
+
+ d_*=q_*^2/8, f_n(epsilon_n)=d_*.
+
+This is possible and unique: f_n is strictly convex on [0,q_*],
+its derivative starts at zero, and its second derivative in section 5
+is strictly positive for H!=0. By Pinsker, f_n(q_*/2)>=d_*.
+At epsilon_min=q_*^(3/2)/2, the upper bound in (5.2) gives
+f_n(epsilon_min)<epsilon_min^2/(2q_*)=d_*, since epsilon_min<q_*.
+Thus
+
+ epsilon_min<epsilon_n<=q_*/2,                            (8.1)
+
+with endpoints independent of n. Monotone bisection defines these
+numbers from actual finite matrix logarithms; no approximate entropy
+substitution is involved. The same normalized states and marginals
+are valid. Use the SAME theta satisfying (6.7). Now their gaps are
+EXACTLY the constant
+
+ Delta_bar=(1-theta)Delta_0+theta d_*+chi_theta>0,           (8.2)
+
+and Delta_bar<=M_* because d_*<=U. The residual lower bound remains
+(6.4), while (7.1) holds uniformly with
+
+ b_bar=theta epsilon_min g.
+
+Choose eta as in (7.2) with b_bar replacing b_*. This gives the
+same obstruction with all of eta,P_theta,Q,Delta_bar fixed. It
+even defeats a bound k(eta,P_theta,Q,Delta_bar). By (1.8), every
+CPTP reverse D, without exact reference recovery, satisfies
+
+ max(||rho_theta-DM(rho_theta)||_1,
+     ||sigma_theta-DM(sigma_theta)||_1)>=b_bar/2.           (8.3)
+
+Equation (8.3) is a one-copy binary experiment obstruction for
+(rho,sigma). It is not automatically an obstruction for (rho,Y)
+with an arbitrary reverse, nor a critical N Delta result.
+
+9. TENSOR AND STINESPRING VARIATIONS: WHAT IS COMPATIBLE
+
+(a) Environmental Stinespring maps are already quantified over.
+If T(X)=Tr_G(V X V^*) with V:E->F tensor G isometric and dim F<=k,
+section 3 applies with no bound on dim G, Kraus count, or choice
+of V. Source-dependent choices of T are also allowed in the
+universal quantifier. Bounding the discarded ancilla as well would
+only impose an extra restriction; an isometry requires dim E<=dim F
+times dim G, so bounded F and G cannot embed our unbounded input.
+
+(b) A common tensor ancilla entirely inside the environment does
+not help. If omega is fixed, any encoder on E tensor A induces
+T_eff(X)=T(X tensor omega) on E with the same output cap. Thus
+the norm bound on S/(2n) remains applicable. For the full pair,
+rho->rho tensor omega, sigma->sigma tensor omega leaves P,Q,
+Y->Y tensor omega, e and Delta unchanged. This works for any
+finite ancillary dimension, in particular any bounded one.
+
+(c) An equivalent dilation of the SAME channel does not help.
+Minimal Stinespring uniqueness relates dilations by environmental
+isometries, up to unused coordinates. Precomposing an alleged
+small-output encoder with that environmental isometry gives an
+encoder already covered above. The isometric embedding identities
+in section 4 verify equality of the original channel's score.
+This distinguishes actual channel equivalence from merely finding
+a new representation of two chosen states.
+
+(d) There is no extra freedom in a CPTP map N:R tensor E->R tensor F
+that preserves the retained state for EVERY input. Such a map must
+be id_R tensor T. Here is a direct proof. Its unital adjoint Psi
+satisfies Psi(A tensor I_F)=A tensor I_E for every A. Equality
+holds in Schwarz on that subalgebra, so it is in the multiplicative
+domain. More concretely, for Kraus maps K_l, expand
+
+ sum_l ||[(A tensor I_F)K_l-K_l(A tensor I_E)]x||^2.
+
+The first term is <x,Psi(A^*A tensor I)x>; each cross term uses
+Psi(A tensor I)=A tensor I; and the last uses sum K_l^*K_l=I.
+They cancel exactly. Thus every summand vanishes for every x,A.
+The intertwiners of the full matrix algebra M_2 are exactly
+K_l=I_2 tensor L_l (check matrix units). Their completeness gives
+sum L_l^*L_l=I_E. Hence this stronger-sounding Stinespring variation
+is exactly the original encoder class. Preserving P and Q only
+for the two selected states is a weaker condition; this proof then
+fails, and Part A makes no assertion about that larger class.
+
+(e) Tensoring a hard brick while retaining its qubit yields retained
+system R_0 tensor R_h. If both reference marginals have rank two,
+the new reference output has rank four. Even one extra retained
+qubit changes C(2) to a different source problem. Likewise, m-copy
+tensor powers normally have reference output rank 2^m. A bounded
+m does not keep the problem at rank two.
+
+(f) Moving R_h into the compressible environment, so only R_0
+is retained, invalidates the expander estimate at its first step.
+For the now fully environmental S, let Pi_+,Pi_- be its two sign
+projections. The environmental measurement
+T_H(X)=diag(Tr Pi_+ X,Tr Pi_- X) has
+
+ T_H(S/(2n))=diag(1/2,-1/2), trace norm 1.                 (9.1)
+
+Thus a claimed version of (3.8) without the protected retained
+qubit has this exact counterexample with output dimension two.
+There is even an exact two-state compression for the symmetric
+brick sigma_h=I_(2n)/(2n), rho_h=(I+epsilon S)/(2n), 0<epsilon<1.
+The same measurement gives sigma probabilities (1/2,1/2) and rho
+probabilities ((1+epsilon)/2,(1-epsilon)/2). Preparing Pi_+/n or
+Pi_-/n conditional on the bit recovers BOTH states exactly.
+Tensoring this brick with any seed while retaining only the seed
+qubit therefore has no unbounded-memory obstruction of this kind.
+This refutes that variation, not the actual direct-sum argument.
+
+(g) For the downstream tensorized experiment, a direct telescoping
+argument from trace error <=a sqrt(Delta) gives N a sqrt(Delta).
+It need not vanish for N Delta bounded. The inadequacy of that
+one-copy budget alone is exact even for pure states: if the angle
+between two unit vectors is (a/2)sqrt(Delta), their trace distance
+is <=a sqrt(Delta), whereas their N-copy distance tends to
+2 sqrt(1-exp(-a^2 Lambda/4)) when N Delta->Lambda>0.
+This is an error-budget example, not an additional Petz witness.
+A squared Bures error o(Delta), or another genuinely tensorizable
+estimate, would suffice instead. Our fixed-gap strengthening has
+Delta_bar>0 fixed;
+it does not manufacture a sequence Delta->0 of >6 seeds. Part B's
+separate critical-copy analysis cannot be inferred just from Part A.
+
+10. THE CONVERSE AND THE PRECISE REMAINING GAP
+
+Define U to be this uniform certificate assertion:
+for every eta>0 there are k(eta)<infinity and a(eta) in (0,a_eta)
+such that EVERY finite supported pair with 0<Delta<infinity and
+e^2>(6+eta)Delta admits an environmental T of dimension <=k(eta)
+with completed ordinary decoder error <=a(eta)sqrt(Delta).
+The automatic loss inequality (1.2) may be appended without change.
+
+Then
+
+ U <=> there is NO finite supported score above 6
+   <=> C(2)<=6.                                          (10.1)
+
+If there is no strict seed, every antecedent in U is false; choose
+any finite k and any a in the nonempty interval (0,a_eta).
+Conversely a seed produces a fixed eta in section 7 violating U
+for every k, indeed for every permitted a. The same proof applies
+to the stronger form with k depending on P,Q and Delta by section 8.
+
+The quantifier 'every eta' matters. One certificate at a single
+large eta is not enough to rule out smaller strict excesses. The
+construction produces failure for all sufficiently small eta
+depending on the seed. No a independent of eta has been assumed.
+
+For completeness, the usual lower value 6 is also visible without
+using an excess witness. Here is a direct two-flag specialization
+of the audited manuscript's Part B; it is enough to justify
+replacing C(2)<=6 by C(2)=6 once that lower value is wanted.
+Let flags +/- have weights 1/2, fix 0<c<1, let t->0, and put
+
+ alpha=2t^2-2t^4, k_t=(1-2t^2)sqrt(1-t^2),
+ n_+=(1-alpha)(1-tc), n_-=(1-alpha)(1+tc),
+ k_+=k_t+c, k_-=k_t-c,
+ b=alpha/t^2-(k_+^2/n_++k_-^2/n_-)/2,
+ rho_+/-=(1/2)[[n_+/-,t k_+/-],
+                  [t k_+/-,t^2(k_+/-^2/n_+/-+b)]],
+ sigma_+/-=(1/2)[[1-t^2,+/-t sqrt(1-t^2)c],
+                    [+/-t sqrt(1-t^2)c,t^2]].
+
+Their block sum is normalized and faithful for sufficiently small t:
+b->1-c^2>0, and both Schur complements are positive. Its exact
+retained marginals are the matrices (5.2) in the target manuscript.
+They have the same eigenvalues (1-t^2,t^2), with dominant source
+eigenvector (sqrt(1-t^2),t). Set s=sqrt(1-c^2). The exact formula
+sqrt(X)=(X+sqrt(det X)I)/sqrt(Tr X+2sqrt(det X)) gives for each
+normalized residual block, with u=+/-c, the leading matrix
+t[[-3u,1-s],[1-s,0]]. Thus
+
+ e/t ->sqrt(9c^2+4(1-s)^2).
+
+To verify the denominator independently, the reference eigenvalues
+are 1-t^2 s^2+O(t^4), t^2 s^2+O(t^4). The normalized source block
+has high coefficient 1-tu+t^2[-2+(1+u)^2]+O(t^3), low eigenvalue
+t^2 b(1+O(t)), and population on the low reference line
+t^2(1+b+O(t)). Summing the two flags cancels the linear coefficient
+and gives joint entropy
+
+ D(rho||sigma)=-t^2 log(t^2)
+                +t^2[c^2/2-log(1-c^2)]+o(t^2).
+
+The exact retained entropy is
+(1-2t^2)t^2 log((1-t^2)/t^2)=-t^2 log(t^2)+o(t^2).
+Therefore
+
+ Delta/t^2 ->c^2/2-log(1-c^2)>0,
+ lim_(c->0) lim_(t->0) e^2/Delta=6.                       (10.2)
+
+Each fixed c limit is below 6. This is an attaining sequence,
+not a seed for the conditional theorem. A diagonal selection in
+t and c gives an ordinary single sequence if desired. The full
+uniform-in-growing-rank claims of Part B have not been certified
+merely by this two-flag calculation; sections 5--9 of that part
+are outside this audit's full referee verdict.
+
+What (10.1) does and does not reduce:
+it is a correct logical equivalence, but its easy direction is
+vacuity on the strict slice. Proving U would already settle the
+global inequality. It does not bound the minimal size of a
+hypothetical >6 witness, produce a seed, turn the open question
+into a finite check, or make the present 8+2 sqrt(2) library bound
+sharp. The expander obstruction proves necessity of failing this
+strong decoder proposal if any seed exists. It supplies no
+contradiction with quantum-channel axioms or with Yang's theorem.
+
+A weaker compression preserving only the compressed score can
+still exist. Its source-reference norm may drop, and its gap may
+drop even faster; (7.1) alone does not compare these two changes.
+Nor does failure of the proposed reverse map prove that the actual
+compressed >6 score is lost. Remaining concrete mathematical work
+is an unconditional global e^2<=6Delta proof, an actual >6 seed,
+or a weaker reduction with sufficient control of the recomputed
+benchmark and the TRUE compressed loss. Technical availability of
+a carrier or a different model is irrelevant to those gaps.
+
+11. REPRODUCTION, STATUS, AND CLEANUP
+
+replay.py is newly written, independent of the target's replay. It
+uses seeded NumPy/SciPy calculations, with BLAS threads set to one,
+on sampled expander sizes d=3,5 (n=12,20), never on large caches.
+It checks S^2=I and Tr_E S=0; the full complex block-gap spectrum;
+the auxiliary Kraus normalization, weighted Holder inequality and
+exact 4n-2E identity; the hard-brick entropy bounds; numerical
+solution of the exact common-gap amplitude; the normalized block
+mixture and exact Umegaki denominator; exact ordinary benchmark
+decoding and the reference-exact norm inequality. All passed:
+
+ /opt/homebrew/bin/python3.12 -B replay.py > replay-output.txt
+ exit code 0.
+
+Representative results: sampled actual block gaps .118484180273
+and .104264376808 exceed gamma=.0000125. The commutator identity
+errors were 2.13e-14 and 1.28e-13. The two exactly matched-gap
+mixtures agreed with .7197906141007435 within 1.2e-15; benchmark
+decode errors were <=3.7e-15. The algebra-check seed's score was
+1.4636997685490507. It was explicitly NOT a >6 seed. These samples
+check formulas; the universal proof rests on the arguments above
+and Hastings' stated existence theorem, not floating-point search.
+An additional mpmath calculation at 65 digits checks the two-flag
+entropy and residual coefficients in (10.2) directly at t=1e-12
+and c=.2,.05,.01. The actual scores approach 6 from below; all
+coefficient checks passed. No numerical assertion of strict excess
+enters either verification.
+
+No repository writes, branch changes, Lean compilations, workers,
+Pro calls, or external messages occurred. Sources were read locally
+at their exact versions; no downloads or temporary projects remain.
+No worktree was created. The only files created by this audit are
+proof.txt, summary.txt, replay.py and replay-output.txt in the own
+durable directory stated in section 0. The carrier's pre-existing
+logs were left alone. There are no own disposable trees to clean.

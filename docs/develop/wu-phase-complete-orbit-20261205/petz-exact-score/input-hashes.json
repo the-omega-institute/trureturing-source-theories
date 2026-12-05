@@ -1,0 +1,67 @@
+{
+  "petz-strict-excess-worker-20261205/proof.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/petz-strict-excess-worker-20261205/proof.txt",
+    "bytes": 14328,
+    "sha256": "f57d46c147685deaf1babf2cedc98186f6ee8dde370564dedc9152f8c8fa7376"
+  },
+  "petz-strict-excess-worker-20261205/check.py": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/petz-strict-excess-worker-20261205/check.py",
+    "bytes": 5837,
+    "sha256": "573cf38eea2b6ef52004a8c228c3aceb03de8307292107fb833950e080b90656"
+  },
+  "petz-strict-excess-worker-20261205/check-output.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/petz-strict-excess-worker-20261205/check-output.txt",
+    "bytes": 593,
+    "sha256": "7432a495abd7f6843e6ef3b628e612964093b05a443762471f99a7891c756ba0"
+  },
+  "author/petz-same-data-twin.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-discord-frontier-20261205/petz-same-data-twin.txt",
+    "bytes": 2884,
+    "sha256": "11504b82fd630a1a44b32e7d4d584482073c0a8f4cd185be0a0c84b4bf2352f1"
+  },
+  "author/petz-exact-score-twins.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-discord-frontier-20261205/petz-exact-score-twins.txt",
+    "bytes": 7342,
+    "sha256": "bbfd2817b92df144cd9aab4f406bc520d439dad8bd3119bd019b176cb1b73864"
+  },
+  "petz-modular-compression-audit-20261205/audit.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/petz-modular-compression-audit-20261205/audit.txt",
+    "bytes": 17921,
+    "sha256": "cd301ba87ca841f278e9c14b8327afc129edd991b27c66881d95c2d8679936bf"
+  },
+  "petz-modular-compression-audit-20261205/replay.py": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/petz-modular-compression-audit-20261205/replay.py",
+    "bytes": 7513,
+    "sha256": "56c0f08f7a07a74549e70418af0b72a1a02c7dfa7340cfed18d6c644c7b6330f"
+  },
+  "petz-modular-compression-audit-20261205/replay-output.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/petz-modular-compression-audit-20261205/replay-output.txt",
+    "bytes": 1093,
+    "sha256": "1b72a69eb3bdc43b50718a1a324a1541476b1599f6f0cf9ee2ff1a295fde4413"
+  },
+  "inherited/expander-proof-audit.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-excess-expander-audit-20261203/proof.txt",
+    "bytes": 35274,
+    "sha256": "07ee7e5e0ef849b5afbadbd6ddcc8662fe09dde9479f1602e42ff849ddc0f618"
+  },
+  "inherited/four-label-audit.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-expander-finite-copy-independent-proof-audit.txt",
+    "bytes": 17949,
+    "sha256": "93c40fea587bb1ca9454373e3341f0a8b7370d4a3734003d129ef919b2eb1ee5"
+  },
+  "exact-score-audit/audit.txt": {
+    "original_path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/petz-exact-score-twins-audit-20261205/audit.txt",
+    "bytes": 6723,
+    "sha256": "c35c7d79167afa858213bb79e0165bf54a2a904980feab23e09a676f28dc491a"
+  },
+  "exact-score-audit/result.json": {
+    "original_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/petz-exact-score-twins-audit-01a1da1d-20261205/attempt-1/result.json",
+    "bytes": 1427,
+    "sha256": "bef33c9aa6d525062c9fef312e079ae97befadd30f94c06ecb6776a7faf28949"
+  },
+  "exact-score-audit/completion.sentinel": {
+    "original_path": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/petz-exact-score-twins-audit-01a1da1d-20261205/attempt-1/completion.sentinel",
+    "bytes": 9,
+    "sha256": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1"
+  }
+}
