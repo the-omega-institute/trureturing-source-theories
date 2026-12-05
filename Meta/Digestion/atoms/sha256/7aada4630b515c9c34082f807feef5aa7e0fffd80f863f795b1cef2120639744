@@ -1,0 +1,51 @@
+**Proposition 443.1 (fixed retained dimension for the $q$-only obstruction).** Without the commuting block-reference hypothesis, $q\to0$ alone need not make either distance between the full and blockwise ordinary returns vanish, even with a retained qubit and the same two-and-one likelihood partition. This proposition makes no claim that $b\to0$.
+
+Proof. All matrices below are real. Set
+
+$$
+M=\begin{pmatrix}3/5&12/25\\0&4/5\end{pmatrix},\qquad
+H=\begin{pmatrix}1&-12/5\\-12/5&6\end{pmatrix},\quad
+F=HM,\quad G=H^{-1},\quad \bar S=F^{-2},\quad\bar U=G^2.
+\tag{443.1}
+$$
+
+$H>0$ has trace $7$ and determinant $6/25$. Direct multiplication makes $F$ symmetric with positive leading minor and determinant, so $F>0$. Moreover
+
+$$
+I-M^*M=\begin{pmatrix}16/25&-36/125\\-36/125&81/625\end{pmatrix}\ge0,
+\qquad M=GF,
+\tag{443.2}
+$$
+
+and congruence by $F^{-1}$ gives $\bar U\le\bar S$. The unit vectors $v=(9,20)^{\mathsf T}/\sqrt{481}$ and $w=(15,16)^{\mathsf T}/\sqrt{481}$ satisfy $Mv=w$ and $(I-M^*M)v=0$. Put $\varepsilon_0=1/100$, $Z=\operatorname{Tr}\bar S$, and
+
+$$
+T_1=\varepsilon_0vv^*/Z,\qquad
+T_2=(\bar U-\varepsilon_0vv^*)/Z,\qquad
+T_3=(\bar S-\bar U)/Z.
+\tag{443.3}
+$$
+
+These are nonzero positive semidefinite matrices: $\bar U\ge I/49$ because the largest eigenvalue of $H$ is less than its trace $7$, and $\varepsilon_0<1/49$; (443.2) also shows $T_3$ has rank one. Use the three-flag physical reference $\sigma=\bigoplus_iT_i$ and source
+$\rho_e=(1-e)vv^*\oplus0\oplus eT_3/\operatorname{Tr}T_3$, with $\Phi=\operatorname{Tr}_E$. These supported inputs commute. For sufficiently small positive $e$ the likelihoods $(1-e)Z/\varepsilon_0$, $0$ and $e/\operatorname{Tr}T_3$ are distinct. Use blocks $C=\{1,2\}$ and $D=\{3\}$, so $S=\bar S/Z$, $S_C=\bar U/Z$ and $S_C^{1/2}S^{-1/2}=GF=M$.
+
+The first block's exact outgoing source flow is
+
+$$
+q_C=(1-e)\langle v,S^{-1/2}T_3S^{-1/2}v\rangle
+=(1-e)\langle v,(I-M^*M)v\rangle=0.
+\tag{443.4}
+$$
+
+The other block contributes at most $e$, so $q\le e\to0$. Measure the first physical environment flag of the returned states. At $e=0$ its blockwise and global probabilities are respectively
+
+$$
+p_{\rm blk}=\varepsilon_0|v^*Hv|^2,\qquad
+p_{\rm full}=\varepsilon_0|v^*Fv|^2
+=\varepsilon_0|v^*Hw|^2,
+\quad v^*Hv=\frac{1617}{481},\quad v^*Hw=\frac{4947}{5\cdot481}.
+\tag{443.5}
+$$
+
+Their difference $d_0=|p_{\rm blk}-p_{\rm full}|$ is strictly positive. The physical measurement bounds the unhalved trace norm below by $2d_0$ at $e=0$, and hence the squared Bures distance below by $d_0^2$. Both decoder maps are fixed and linear as $e\to0$, so the lower bounds persist in the limit. This independently verifies the stated fixed-qubit witness by exact matrix identities. It controls only the scope of a $q$-only estimate; the stronger joint small-$(q,b)$ obstruction is Theorem 442.1 with growing retained dimension. $\square$
+

@@ -1,0 +1,8 @@
+**Corollary 445.2 (matching difference-count order on the retained family).** The joint-obstruction family gives $D_*=4m-3$, $b=\Theta(1/m)$ and $d_{\mathrm B}^2(\Gamma,\Gamma_{\mathrm{blk}})/b=\Theta(D_*)$.
+
+Proof. The actual flag partial trace annihilates the off-block matrices. Its geometric block and global spectra are $\{cs_i\}$ and $\{s_i\}$, so their modular differences form one arithmetic progression of $2m-1$ values with difference count $4m-3$. The rank-one block has counts $m$ and $2m-1$. Theorem 445.1 applies without a coherence term. The joint-obstruction proof gives an upper bound of order $1/m$ on the actual $b$ and a positive lower bound on the squared Bures separation. The same upper estimate of Theorem 445.1 gives the matching lower order $1/m$ for $b$. $\square$
+
+If each block contains at most two likelihoods, combine the estimate with Corollary 440.1. The full squared trace score is eventually below six at fixed retained dimension whenever $q=o(a)$ and $b=o(a)$ along positive losses.
+
+The source argument is `fixed-retained-block-entropy-bound.txt` in the research directory cited in §444. Its spectral comparison uses the supported logistic input of Lemma 415.2 and the point evaluation of Lemma 417.1.
+

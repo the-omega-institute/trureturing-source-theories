@@ -1,0 +1,30 @@
+**Proposition 438.2 (exact physical entropy decomposition).** For $p_C>0$, define the actual normalized block loss
+
+$$
+\begin{aligned}
+a_C&=D(\rho_C/p_C\Vert\sigma_C/s_C)
+       -D(X_C/p_C\Vert S_C/s_C),\\
+a_{\rm in}&=\sum_{C:p_C>0}p_Ca_C,\qquad
+b=D\left(\bigoplus_C X_C\,\middle\Vert\,\bigoplus_C S_C\right)-D(X\Vert S).
+\end{aligned}
+\tag{438.3}
+$$
+
+Then $a_C\ge0$, $b\ge0$, and $a=a_{\rm in}+b$. In particular $b$ is exactly the entropy discarded by forgetting the output block label; it is not the full discarded entropy $a$.
+
+Proof. Orthogonal-block relative entropy gives
+
+$$
+\begin{aligned}
+D(\rho\Vert\sigma)
+ &=\sum_{p_C>0}p_CD(\rho_C/p_C\Vert\sigma_C/s_C)
+   +\sum_{p_C>0}p_C\log(p_C/s_C),\\
+D\left(\bigoplus_C X_C\,\middle\Vert\,\bigoplus_C S_C\right)
+ &=\sum_{p_C>0}p_CD(X_C/p_C\Vert S_C/s_C)
+   +\sum_{p_C>0}p_C\log(p_C/s_C).
+\end{aligned}
+\tag{438.4}
+$$
+
+Subtracting cancels the same mass term. The restricted channels give $a_C\ge0$, and the CPTP map summing the output flags gives $b\ge0$ by data processing. This proves the exact split, including zero source-mass blocks with the usual zero convention. All these finite supported relative entropies are finite. $\square$
+

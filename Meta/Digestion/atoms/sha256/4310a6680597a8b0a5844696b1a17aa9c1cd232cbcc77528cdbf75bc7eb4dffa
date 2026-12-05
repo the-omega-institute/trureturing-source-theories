@@ -1,0 +1,30 @@
+**Definition 438.1 (physical blocks and ordinary maps).** Let $\rho,\sigma$ be finite-dimensional density matrices with $[\rho,\sigma]=0$ and $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and let $\Phi$ be a CPTP channel. Work on $\mathcal H=\operatorname{supp}\sigma$ and $\operatorname{supp}S$, where
+
+$$
+\begin{gathered}
+A_{\rm lik}=\sigma^{-1/2}\rho\sigma^{-1/2}=\sum_i\lambda_iP_i,
+\qquad S=\Phi(\sigma),\quad X=\Phi(\rho),\\
+\sigma_i=\sigma P_i,\quad T_i=\Phi(\sigma_i),\qquad
+J_{ij}=\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2},\\
+a=D(\rho\Vert\sigma)-D(X\Vert S),\qquad
+\mathcal R_0(Y)=\sqrt\sigma\,\Phi^*(S^{-1/2}YS^{-1/2})\sqrt\sigma.
+\end{gathered}
+\tag{438.1}
+$$
+
+The $\lambda_i$ are distinct, include zero when present, and the $P_i$ sum to $I_{\mathcal H}$. All negative powers are supported inverse powers. Partition the likelihood indices into nonempty classes $C$, and put
+
+$$
+\begin{gathered}
+P_C=\sum_{i\in C}P_i,\quad \sigma_C=\sigma P_C,\quad \rho_C=\rho P_C,
+\quad s_C=\operatorname{Tr}\sigma_C>0,\quad p_C=\operatorname{Tr}\rho_C,\\
+S_C=\Phi(\sigma_C),\quad X_C=\Phi(\rho_C),\quad
+M_C=\max_{i\in C}\lambda_i,\quad \Pi_C=\operatorname{supp}S_C,\\
+\mathcal R_C(Y)=\sqrt{\sigma_C}\,\Phi^*(S_C^{-1/2}YS_C^{-1/2})\sqrt{\sigma_C},\\
+\Gamma=\mathcal R_0(X),\qquad \Gamma_{\rm blk}=\sum_C\mathcal R_C(X_C).
+\end{gathered}
+\tag{438.2}
+$$
+
+Here $\mathcal R_C$ is the ordinary Petz map of the physical restricted channel from $P_C\mathcal H$ to $\Pi_C$, at reference $\sigma_C/s_C$. Indeed, if $K_\ell$ are Kraus matrices of $\Phi$, positivity of $S_C=\sum_\ell K_\ell\sigma_CK_\ell^*$ gives $\Pi_CK_\ell P_C=K_\ell P_C$. The restricted channel is CPTP, and the factors $s_C$ cancel from its ordinary inverse. It is trace preserving on $\Pi_C$; hence both returns in (438.2) have trace one. When $p_C=0$, positivity gives $\rho_C=X_C=0$ and that block contributes zero to the return.
+

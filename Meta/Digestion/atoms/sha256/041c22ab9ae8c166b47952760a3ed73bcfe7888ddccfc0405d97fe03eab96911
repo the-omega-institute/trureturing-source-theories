@@ -1,0 +1,15 @@
+**Theorem 445.1 (per-block modular difference count).** In Definition 438.1, let $\mathcal P$ pinch by the input projections $P_C$. For each block let $\Omega_C$ consist of the real numbers $(\log r-\log s)/2$ with $r\in\operatorname{spec}_+(S_C)$ and $s\in\operatorname{spec}_+(S)$. Put $D_* = \max_C |\Omega_C-\Omega_C|$. Then
+
+$$
+d_{\mathrm B}(\Gamma,\Gamma_{\mathrm{blk}})
+\le \sqrt{2q}+\sqrt{48D_* b}.
+$$
+
+The unhalved trace distance is at most twice the right-hand side. If $\Phi=\Phi\mathcal P$, both bounds hold with the term $\sqrt{2q}$ deleted. If the output dimension is $d$, then $D_*\le[d(d-1)+1]^2\le d^4$ independently of the number of blocks.
+
+Proof. Flag the input blocks by the channel $\Phi_+(Z)=\bigoplus_C\Phi(P_C ZP_C)$ and let $\Pi$ forget this flag by summing the blocks. The actual flagged outputs are $X_+=\bigoplus_C X_C$ and $S_+=\bigoplus_C S_C$. The actual discard under $\Pi$ is $b=D(X_+\Vert S_+)-D(X\Vert S)$. Since $\Pi\Phi_+=\Phi\mathcal P$, the ordinary Petz map of $\Pi\Phi_+$ at $\sigma$ is $\mathcal P\mathcal R_0$. Composition makes its return on $X$ equal to $\mathcal R_{\sigma,\Phi_+}\mathcal R_{S_+,\Pi}(X)$. The same map $\mathcal R_{\sigma,\Phi_+}$ applied to $X_+$ gives $\Gamma_{\mathrm{blk}}$. Monotonicity of fidelity therefore bounds $d_{\mathrm B}(\mathcal P\Gamma,\Gamma_{\mathrm{blk}})$ by $d_{\mathrm B}(\mathcal R_{S_+,\Pi}(X),X_+)$.
+
+For each $C$ the rotated Petz block for the flag-forgetting map has amplitude $S_C^{(1+it)/2}S^{-(1+it)/2}\sqrt X$. Choose a single fidelity-attaining measurement at $t=0$ in each block. To find it, normalize the two operators in that block separately when they both have positive trace. The measured affinity rescales by the square root of the product of their masses. A zero-mass block permits any measurement. Label the outcomes by $C$ to obtain a fixed measurement attaining the fidelity of the direct sums. Its outcome probabilities in block $C$ have frequencies in $\Omega_C-\Omega_C$. The integrated Hellinger square under the logistic law is at most $b$ by (415.3) for $\Pi$ and fidelity monotonicity. Lemma 417.1 applies to every outcome. Summing gives $d_{\mathrm B}^2(\mathcal R_{S_+,\Pi}(X),X_+)\le48D_* b$. The count bound follows by taking a difference of two differences: the input log spectrum and the output log spectrum each have at most $d(d-1)+1$ distinct differences.
+
+For the coherence term use the tagged global amplitudes $V_{C,\ell m}=W_{\ell m}P_C\sqrt{A_{\rm lik}}$. Add a tag $D$ to the purifying carrier. A purification of $\mathcal P\Gamma$ has components $P_DV_{C,\ell m}$ under the tag $(D,C,\ell,m)$. A purification of $\Gamma$ places the whole $V_{C,\ell m}$ in the matching tag $(C,C,\ell,m)$, leaving the other components zero. Both have squared norm one. Their overlap is $\sum_{C,\ell,m}\|P_C V_{C,\ell m}\|_2^2=1-q$. Hence $d_{\mathrm B}^2(\Gamma,\mathcal P\Gamma)\le2q$. If $\Phi=\Phi\mathcal P$, its adjoint has block-diagonal image and the coherence term is zero. Apply the Bures triangle inequality and the trace–fidelity inequality. $\square$
+

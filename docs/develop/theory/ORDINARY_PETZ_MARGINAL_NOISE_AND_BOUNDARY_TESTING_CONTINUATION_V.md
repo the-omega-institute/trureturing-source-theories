@@ -3580,3 +3580,521 @@ Sections 433–435 use `two-likelihood-small-loss-trace.txt`, SHA-256 `0b8c07ae5
 Section 436 uses the second, low-affinity construction in `quadratic-energy-small-loss-obstruction.txt`, SHA-256 `0c33065387985c778bcc82317db580af3134ca9aad689c4da12d48c2d96576df`. These sections integrate the supplied source arguments; no new external literature priority or formal verification is asserted. The bounds concern actual channels and full ordinary returns, and the two-level small-loss estimate imposes no order of limits on its physical parameters. The normal extension requires the stated separable type-I, supported and finite-relative-entropy setup; it assigns no meaning to an infinite-minus-infinite entropy difference. The unrestricted optimal trace coefficient and the existence of an unrestricted strict above-six counterexample remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 438. Approximate likelihood blocks and the true entropy split
+
+This batch appends to Theory `7e0ac43d222f1b858fc888254898e7b001a83475`. Sections 438–440 extend the exactly separated blocks of §435 to a quantitative comparison with the full ordinary return. Sections 441–442 give a joint obstruction to controlling that comparison by source cross flow and flag-forgetting entropy alone. Section 443 separately gives a retained-qubit obstruction for source flow alone. Existing statements and manuscript bytes are preserved.
+
+**Definition 438.1 (physical blocks and ordinary maps).** Let $\rho,\sigma$ be finite-dimensional density matrices with $[\rho,\sigma]=0$ and $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$, and let $\Phi$ be a CPTP channel. Work on $\mathcal H=\operatorname{supp}\sigma$ and $\operatorname{supp}S$, where
+
+$$
+\begin{gathered}
+A_{\rm lik}=\sigma^{-1/2}\rho\sigma^{-1/2}=\sum_i\lambda_iP_i,
+\qquad S=\Phi(\sigma),\quad X=\Phi(\rho),\\
+\sigma_i=\sigma P_i,\quad T_i=\Phi(\sigma_i),\qquad
+J_{ij}=\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2},\\
+a=D(\rho\Vert\sigma)-D(X\Vert S),\qquad
+\mathcal R_0(Y)=\sqrt\sigma\,\Phi^*(S^{-1/2}YS^{-1/2})\sqrt\sigma.
+\end{gathered}
+\tag{438.1}
+$$
+
+The $\lambda_i$ are distinct, include zero when present, and the $P_i$ sum to $I_{\mathcal H}$. All negative powers are supported inverse powers. Partition the likelihood indices into nonempty classes $C$, and put
+
+$$
+\begin{gathered}
+P_C=\sum_{i\in C}P_i,\quad \sigma_C=\sigma P_C,\quad \rho_C=\rho P_C,
+\quad s_C=\operatorname{Tr}\sigma_C>0,\quad p_C=\operatorname{Tr}\rho_C,\\
+S_C=\Phi(\sigma_C),\quad X_C=\Phi(\rho_C),\quad
+M_C=\max_{i\in C}\lambda_i,\quad \Pi_C=\operatorname{supp}S_C,\\
+\mathcal R_C(Y)=\sqrt{\sigma_C}\,\Phi^*(S_C^{-1/2}YS_C^{-1/2})\sqrt{\sigma_C},\\
+\Gamma=\mathcal R_0(X),\qquad \Gamma_{\rm blk}=\sum_C\mathcal R_C(X_C).
+\end{gathered}
+\tag{438.2}
+$$
+
+Here $\mathcal R_C$ is the ordinary Petz map of the physical restricted channel from $P_C\mathcal H$ to $\Pi_C$, at reference $\sigma_C/s_C$. Indeed, if $K_\ell$ are Kraus matrices of $\Phi$, positivity of $S_C=\sum_\ell K_\ell\sigma_CK_\ell^*$ gives $\Pi_CK_\ell P_C=K_\ell P_C$. The restricted channel is CPTP, and the factors $s_C$ cancel from its ordinary inverse. It is trace preserving on $\Pi_C$; hence both returns in (438.2) have trace one. When $p_C=0$, positivity gives $\rho_C=X_C=0$ and that block contributes zero to the return.
+
+**Proposition 438.2 (exact physical entropy decomposition).** For $p_C>0$, define the actual normalized block loss
+
+$$
+\begin{aligned}
+a_C&=D(\rho_C/p_C\Vert\sigma_C/s_C)
+       -D(X_C/p_C\Vert S_C/s_C),\\
+a_{\rm in}&=\sum_{C:p_C>0}p_Ca_C,\qquad
+b=D\left(\bigoplus_C X_C\,\middle\Vert\,\bigoplus_C S_C\right)-D(X\Vert S).
+\end{aligned}
+\tag{438.3}
+$$
+
+Then $a_C\ge0$, $b\ge0$, and $a=a_{\rm in}+b$. In particular $b$ is exactly the entropy discarded by forgetting the output block label; it is not the full discarded entropy $a$.
+
+Proof. Orthogonal-block relative entropy gives
+
+$$
+\begin{aligned}
+D(\rho\Vert\sigma)
+ &=\sum_{p_C>0}p_CD(\rho_C/p_C\Vert\sigma_C/s_C)
+   +\sum_{p_C>0}p_C\log(p_C/s_C),\\
+D\left(\bigoplus_C X_C\,\middle\Vert\,\bigoplus_C S_C\right)
+ &=\sum_{p_C>0}p_CD(X_C/p_C\Vert S_C/s_C)
+   +\sum_{p_C>0}p_C\log(p_C/s_C).
+\end{aligned}
+\tag{438.4}
+$$
+
+Subtracting cancels the same mass term. The restricted channels give $a_C\ge0$, and the CPTP map summing the output flags gives $b\ge0$ by data processing. This proves the exact split, including zero source-mass blocks with the usual zero convention. All these finite supported relative entropies are finite. $\square$
+
+## 439. Actual full-versus-blockwise Bures and trace bounds
+
+**Theorem 439.1 (cap-weighted approximate blocks).** In Definition 438.1, without a bound on the number of likelihoods in a block, set
+
+$$
+\begin{aligned}
+\ell_C&=\operatorname{Tr}S_C-\operatorname{Tr}S_CS^{-1/2}S_CS^{-1/2}
+       =\sum_{i\in C,\,j\notin C}J_{ij},\\
+q_C&=\sum_{i\notin C,\,j\in C}\lambda_jJ_{ij}
+    =\operatorname{Tr}X_CS^{-1/2}(S-S_C)S^{-1/2},\\
+q&=\sum_Cq_C,\qquad L=\sum_CM_C\ell_C.
+\end{aligned}
+\tag{439.1}
+$$
+
+These are nonnegative, $q\le L$, and the actual two states in (438.2) satisfy
+
+$$
+d_{\rm B}^2(\Gamma,\Gamma_{\rm blk})\le q+L\le2L,\qquad
+\|\Gamma-\Gamma_{\rm blk}\|_1\le2\sqrt{q+L}.
+\tag{439.2}
+$$
+
+Here $d_{\rm B}^2(U,V)=2(1-\|\sqrt U\sqrt V\|_1)$ and the trace norm is unhalved. The global state $\Gamma$ is the full original ordinary return, with its actual coherences.
+
+Proof. On the positive supports define
+
+$$
+\begin{aligned}
+W_{\ell r}&=\sqrt\sigma K_\ell^*S^{-1/2}K_r\sqrt\sigma,\\
+W^C_{\ell r}&=\sqrt{\sigma_C}K_\ell^*S_C^{-1/2}K_r\sqrt{\sigma_C},\\
+V&=[W_{\ell r}P_C\sqrt{A_{\rm lik}}]_{C,\ell,r},\qquad
+U=[W^C_{\ell r}P_C\sqrt{A_{\rm lik}}]_{C,\ell,r}.
+\end{aligned}
+\tag{439.3}
+$$
+
+Kraus substitution gives $VV^*=\Gamma$, $UU^*=\Gamma_{\rm blk}$ and $\|V\|_2^2=\|U\|_2^2=1$. The source tags $C$ are in a common purification environment; they do not pinch the output state $VV^*$. The same substitution gives the physical identity
+
+$$
+\sum_{\ell,r}\|P_iW_{\ell r}P_j\|_2^2=J_{ij}.
+\tag{439.4}
+$$
+
+Moreover $J_{ij}=J_{ji}\ge0$ and $\sum_jJ_{ij}=\operatorname{Tr}T_i$. These facts prove (439.1) and $q_C\le M_C\ell_C$ without a factor of two.
+
+Split each tagged amplitude difference by the orthogonal left projections $P_C$ and $I-P_C$. The outside squared norm sums to exactly $q$ by (439.4). On $\Pi_C$ put
+
+$$
+\begin{gathered}
+D_C=S_C^{-1/2}-\Pi_CS^{-1/2}\Pi_C,\qquad
+E_C=\operatorname{Tr}X_CD_CS_CD_C,\\
+G_C=\sqrt{S_C},\qquad H_C=\sqrt{S_C}S^{-1/2}\sqrt{S_C}.
+\end{gathered}
+\tag{439.5}
+$$
+
+Summing the inside squared norm first over $\ell$ and then over $r$ gives exactly $E_C$. Thus
+
+$$
+\|V-U\|_2^2=q+\sum_CE_C.
+\tag{439.6}
+$$
+
+The singular inverse comparison needed here is only $0\le H_C\le G_C$. To prove it, apply inverse square-root order to $S+\varepsilon I\ge S_C+\varepsilon I$, sandwich by $\sqrt{S_C}$, then let $\varepsilon\downarrow0$. Both sandwiched limits exist on $\Pi_C$. This does not assert uncompressed order between the two Moore–Penrose inverse powers. Consequently
+
+$$
+\begin{aligned}
+\operatorname{Tr}S_CD_CS_CD_C
+ &=\operatorname{Tr}(G_C-H_C)^2\\
+ &\le\operatorname{Tr}G_C^2-\operatorname{Tr}H_C^2=\ell_C,
+\end{aligned}
+\tag{439.7}
+$$
+
+because the difference of the right and left sides is $2\operatorname{Tr}H_C(G_C-H_C)\ge0$. Since $X_C\le M_CS_C$ and $D_CS_CD_C\ge0$, it follows that $E_C\le M_C\ell_C$. Now (439.6) is at most $q+L$. Vectorizing the two unit row amplitudes gives purifications, so Uhlmann's inequality gives $d_{\rm B}^2\le\|V-U\|_2^2$. Finally
+$VV^*-UU^*=(V-U)V^*+U(V-U)^*$ and the Schatten Cauchy–Schwarz inequality give the trace bound in (439.2). No final source or return pinching enters either estimate. $\square$
+
+## 440. The coefficient-six sector and commuting block references
+
+**Corollary 440.1 (two likelihood values per block under small weighted flow).** Suppose every class $C$ contains at most two distinct likelihood values. With $C_*=(8/3)(1+4/\sqrt{13})<6$ from Theorem 431.3,
+
+$$
+\|\rho-\Gamma_{\rm blk}\|_1\le\sqrt{C_*a_{\rm in}},\qquad
+\|\rho-\Gamma\|_1\le\sqrt{C_*a_{\rm in}}+2\sqrt{q+L}.
+\tag{440.1}
+$$
+
+For $a>0$, either of the sufficient tests
+
+$$
+\begin{gathered}
+\sqrt{C_*a_{\rm in}/a}+2\sqrt{(q+L)/a}\le\sqrt6,\\
+\frac{q+L}{a}\le\eta_6,\qquad
+\eta_6=\frac{(\sqrt6-\sqrt{C_*})^2}{4}
+\end{gathered}
+\tag{440.2}
+$$
+
+implies $\|\rho-\Gamma\|_1^2\le6a$. Strict inequality in either test gives a strictly below-six score. In particular $L\le\eta_6a/2$ suffices, and along every positive-loss sequence with $L=o(a)$,
+
+$$
+\limsup\frac{\|\rho-\Gamma\|_1^2}{a}\le C_*<6.
+\tag{440.3}
+$$
+
+The number of blocks and the total number of distinct likelihood values may grow without bound. Each block still contains at most two distinct likelihood values for this trace application. Its Hilbert-space dimension and its positive likelihood ratio need not be bounded.
+
+Proof. On each positive-mass block the normalized likelihoods are $(s_C/p_C)\lambda_i$, still at most two. Theorem 431.3 therefore bounds its normalized residual by $\sqrt{C_*a_C}$. The residual $\rho-\Gamma_{\rm blk}$ is an orthogonal input-block sum, whence
+
+$$
+\|\rho-\Gamma_{\rm blk}\|_1
+\le\sqrt{C_*}\sum_{p_C>0}p_C\sqrt{a_C}
+\le\sqrt{C_*\sum_{p_C>0}p_Ca_C}.
+\tag{440.4}
+$$
+
+Use the triangle inequality and Theorem 439.1, then $a_{\rm in}\le a$ and $q\le L$. This proves all the asserted tests and the limit. They are additional small-flow hypotheses, not consequences of the mere existence of a two-likelihood-block partition. At $a=0$ ordinary Petz equality gives zero residual; the quotient tests are not used. At $L=0$, (439.6) gives $\Gamma=\Gamma_{\rm blk}$. In that case all cross $J_{ij}$ vanish: positive-cap blocks have $\ell_C=0$, and symmetry handles the possible single zero-only likelihood block. Thus §435 is recovered. For $\Phi=\operatorname{Tr}_E$, $a=\Delta$ and $\Gamma$ is exactly the actual ordinary benchmark of §431. $\square$
+
+**Proposition 440.2 (source-flow-only estimate for commuting block references).** If $[S_C,S]=0$ for every $C$, then, without any assumption that $X_C$ commutes with $S$,
+
+$$
+E_C\le q_C,\qquad
+d_{\rm B}^2(\Gamma,\Gamma_{\rm blk})\le2q,\qquad
+\|\Gamma-\Gamma_{\rm blk}\|_1\le2\sqrt{2q}.
+\tag{440.5}
+$$
+
+For blocks with at most two likelihoods, (440.1) correspondingly improves to $\|\rho-\Gamma\|_1\le\sqrt{C_*a_{\rm in}}+2\sqrt{2q}$.
+
+Proof. On $\Pi_C$, set $R_C=S_C^{1/2}S^{-1}S_C^{1/2}$. Commutation and $S_C\le S$ give $0\le R_C\le I_{\Pi_C}$ and
+
+$$
+D_CS_CD_C=(I_{\Pi_C}-\sqrt{R_C})^2\le I_{\Pi_C}-R_C,
+\tag{440.6}
+$$
+
+by the scalar inequality $(1-\sqrt r)^2\le1-r$ for $0\le r\le1$. The support of $X_C$ is contained in $\Pi_C$, and the exact flow in (439.1) is
+
+$$
+q_C=\operatorname{Tr}X_C(I_{\Pi_C}-R_C).
+\tag{440.7}
+$$
+
+Taking the trace against the positive $X_C$ in (440.6) proves $E_C\le q_C$. Trace against a positive operator preserves this order without any commutation of $X_C$ with $S$ or $R_C$. Apply (439.6) and the same purification and trace arguments. $\square$
+
+## 441. A signed zero-leakage direction with a square-root angle defect
+
+The geometric ratio in this section is fixed at $1/2$; it is distinct from the physical source-flow quantity $q$. Here $A$ denotes the retained block reference constructed below, not $A_{\rm lik}$ in (438.1).
+
+**Lemma 441.1 (interlacing, triangular square-root defect and signed log bound).** Fix $0<\kappa\le1/1000$ sufficiently small, independently of $m$, and let $m$ tend to infinity through multiples of eight. There are real $S>0$, $A=S-zz^*>0$ with $\operatorname{Tr}S=1$, and real unit vectors $v,w$, such that, with $g=S^{-1/2}z$ and $M=\sqrt A S^{-1/2}$,
+
+$$
+\begin{gathered}
+g^*v=0,\qquad w=Mv,\qquad
+\|vv^*-ww^*\|_1\ge\beta,\qquad \beta=\frac{\kappa}{32\sqrt{10}}>0,\\
+0\le\langle v,(\log S-\log A)v\rangle\le\frac{C'\kappa}{m}.
+\end{gathered}
+\tag{441.1}
+$$
+
+Here $C'$ is absolute, and the trace separation holds for all sufficiently large $m$ after fixing $\kappa$.
+
+Proof. Use exactly the interlacing products of published Theorem 418.1, rather than an approximation to its rank-one vector:
+
+$$
+\begin{gathered}
+Z_m=\sum_{j=0}^{m-1}2^{-j},\quad s_j=2^{-j}/Z_m,\quad
+S=\operatorname{diag}(s_j),\quad \delta=\kappa/m,\quad c=1-\delta,\\
+z_j^2=\delta s_j\prod_{k\ne j}\frac{s_j-cs_k}{s_j-s_k},\quad z_j>0,
+\qquad A=S-zz^*.
+\end{gathered}
+\tag{441.2}
+$$
+
+Interlacing $s_j>cs_j>s_{j+1}$ and $s_{m-1}>cs_{m-1}>0$ makes all the product ratios positive. The determinant identity (418.3) gives
+
+$$
+\frac{\det(\zeta I-A)}{\det(\zeta I-S)}
+=\prod_j\frac{\zeta-cs_j}{\zeta-s_j},\qquad
+\operatorname{spec}A=\{cs_j\},\quad
+\operatorname{Tr}A=c,\quad \|z\|^2=\delta,\quad
+\|g\|^2=1-c^m\le\kappa.
+\tag{441.3}
+$$
+
+The uniform product bounds (418.4), with $H=\sum_{\ell\ge1}(2^\ell-1)^{-1}<\infty$, read
+
+$$
+\delta c^j e^{-2\delta H/c}\le g_j^2\le\delta c^j e^{\delta H}.
+\tag{441.4}
+$$
+
+Since $c^j\ge1-\kappa$, they imply $\kappa/(2m)\le g_j^2\le2\kappa/m$ for sufficiently large $m$, with the stated fixed small $\kappa$.
+
+Put $D=I-M$. The square-root resolvent formula, followed by Sherman–Morrison, gives the explicit nonsymmetric matrix
+
+$$
+D_{ij}=\frac1\pi\int_0^\infty
+\frac{\sqrt t}{d(t)}
+\frac{z_iz_j}{(s_i+t)(s_j+t)\sqrt{s_j}}\,dt,
+\qquad d(t)=1-z^*(S+tI)^{-1}z\in[c^m,1]\subset[1-\kappa,1].
+\tag{441.5}
+$$
+
+The right column normalization $\sqrt{s_j}$ is part of this formula. Removing $d(t)$ gives, by $\pi^{-1}\int_0^\infty\sqrt t/[(a+t)(b+t)]\,dt=(\sqrt a+\sqrt b)^{-1}$,
+
+$$
+(D_0)_{ij}=g_ig_j\frac{\sqrt{s_i}}{\sqrt{s_i}+\sqrt{s_j}},\qquad
+0\le(D-D_0)_{ij}\le\frac{\kappa}{1-\kappa}g_ig_j.
+\tag{441.6}
+$$
+
+For arbitrary vectors, domination by the positive rank-one matrix on their absolute values gives
+
+$$
+\|D-D_0\|\le\frac{\kappa^2}{1-\kappa},\qquad
+\|D\|\le\frac{\kappa}{1-\kappa}.
+\tag{441.7}
+$$
+
+This argument applies to these nonsymmetric matrices. Define the explicit triangular matrix $T_{ij}=g_ig_j\mathbf1_{i<j}$. Geometric spacing gives $|(D_0-T)_{ij}|\le g_ig_j2^{-|i-j|/2}$, including the diagonal. Because $g_ig_j\le2\kappa/m$, row and column Schur bounds yield
+
+$$
+\|D_0-T\|\le C_T\kappa/m
+\tag{441.8}
+$$
+
+with an absolute $C_T$ (for example $C_T=5+4\sqrt2$). Only this explicit exponentially decaying error estimate is used; no general triangular-truncation norm bound is assumed.
+
+Let $G_+=\sum_{j<m/2}g_j^2$ and $G_-=\sum_{j\ge m/2}g_j^2$. Each is at least $\kappa/4$, and $G_++G_-\le\kappa$. Define the signed vector
+
+$$
+y_j=\begin{cases}g_j,&j<m/2,\\-(G_+/G_-)g_j,&j\ge m/2,\end{cases}
+\qquad v=y/\|y\|.
+\tag{441.9}
+$$
+
+Then $g^*v=0$ exactly and $\|y\|^2=G_++G_+^2/G_-\le5\kappa$. For $m/4\le i<m/2$, the exact vanishing signed sum gives
+
+$$
+(Tv)_i=-\frac{g_i}{\|y\|}\sum_{j\le i}g_j^2,\qquad
+|(Tv)_i|\ge\frac{\kappa}{8\sqrt{10m}},\qquad
+\|Tv\|\ge\frac{\kappa}{16\sqrt{10}}.
+\tag{441.10}
+$$
+
+Choose $\kappa$ fixed sufficiently small and then $m$ sufficiently large so that $\kappa/(1-\kappa)+C_T/m\le1/(32\sqrt{10})$. Equations (441.7)–(441.10) give $d:=\|Dv\|\ge\beta$. Exactly $M^*M=I-gg^*$, so $w=Mv$ is unit. Everything is real, and $\langle v,w\rangle=1-d^2/2>0$ since $\|D\|<1$. Thus
+
+$$
+\|vv^*-ww^*\|_1=2d\sqrt{1-d^2/4}\ge d\ge\beta.
+\tag{441.11}
+$$
+
+Finally apply the log resolvent (418.5) to this signed $v$:
+
+$$
+b_0:=\langle v,(\log S-\log A)v\rangle
+=\int_0^\infty\frac{|v^*(S+tI)^{-1}z|^2}{d(t)}\,dt\ge0.
+\tag{441.12}
+$$
+
+After removing the denominator, the integral is $u^*G_mu$, where $u_j=g_jv_j$ and, exactly as in (418.6),
+
+$$
+(G_m)_{ij}=G((i-j)\omega),\quad
+G(x)=x/\sinh x,\quad G(0)=1,\quad \omega=(\log2)/2.
+\tag{441.13}
+$$
+
+Its operator norm is at most the finite row sum $C_G=\sum_{n\in\mathbb Z}G(n\omega)$. Since $\|u\|^2\le(2\kappa/m)\|v\|^2=2\kappa/m$,
+
+$$
+0\le b_0\le\frac{2C_G\kappa}{m(1-\kappa)}.
+\tag{441.14}
+$$
+
+This proves (441.1). The integrand remains an absolute square for signed $v$; no entrywise-positive-vector lower estimate from §418 is being applied to that vector. $\square$
+
+## 442. Joint small source flow and flag entropy with constant actual separation
+
+**Theorem 442.1 (joint obstruction for the fixed ordinary map).** There are supported commuting finite input states, the actual environmental partial trace, and partitions into one block with two distinct likelihoods and one block with one, such that
+
+$$
+q_m\longrightarrow0,\qquad b_m\longrightarrow0,\qquad
+\|\Gamma_m-\Gamma_{{\rm blk},m}\|_1\ge\beta/4,\qquad
+d_{\rm B}^2(\Gamma_m,\Gamma_{{\rm blk},m})\ge\beta^2/64
+\tag{442.1}
+$$
+
+for all sufficiently large $m$, with the fixed positive $\beta$ of Lemma 441.1. The retained dimension is $m$ and grows. Thus no dimension-independent modulus vanishing as $(q,b)\to(0,0)$ controls the comparison of these two actual ordinary returns.
+
+Proof. Fix $\kappa$ and then take the sufficiently large multiples of eight from Lemma 441.1. Write $V=vv^*$, $W=ww^*$. For each fixed $m$ choose $h>0$ sufficiently small that $T_2=A-hV>0$, and set
+
+$$
+\begin{gathered}
+T_1=hV,\quad T_2=A-hV,\quad T_3=zz^*,\qquad t=z/\sqrt\delta,\\
+\sigma=T_1\oplus T_2\oplus T_3,\qquad
+\rho_e=(1-e)V\oplus0\oplus e\,tt^*,\qquad \Phi=\operatorname{Tr}_E,
+\end{gathered}
+\tag{442.2}
+$$
+
+on a three-flag environment tensored with $\mathbb C^m$. The direct sum is the physical environment flag, not a new decoder. Both inputs are normalized, commute, and $\operatorname{supp}\rho_e\subseteq\operatorname{supp}\sigma$. The first and third reference flags use their actual rank-one supports. The retained reference is $S$ and the source image is $X_e=(1-e)V+e\,tt^*$. On the reference support the likelihoods are exactly
+
+$$
+\lambda_1=(1-e)/h,\qquad\lambda_2=0,\qquad\lambda_3=e/\delta.
+\tag{442.3}
+$$
+
+They are distinct whenever $0<e<\delta/(h+\delta)$. Use $C=\{1,2\}$ and $D=\{3\}$. Then $S_C=A$, $X_C=(1-e)V$, $S_D=zz^*$ and $X_D=e\,tt^*$. The exact source flow from $C$ to $D$ is
+
+$$
+q_C=(1-e)\langle v,S^{-1/2}zz^*S^{-1/2}v\rangle
+=(1-e)|g^*v|^2=0.
+\tag{442.4}
+$$
+
+The other block has source mass $e$ and can leak at most that mass, so $0\le q\le e$. This is precisely the physical $J$-flow (439.1); total $q$ need not be identically zero when $e>0$.
+
+At $e=0$, the flag-forgetting entropy in (438.3) is exactly
+
+$$
+b(0)=D(V\Vert A)-D(V\Vert S)
+=\langle v,(\log S-\log A)v\rangle=b_0\le C'\kappa/m.
+\tag{442.5}
+$$
+
+For each fixed $m$ this entropy is continuous in $e\downarrow0$ on the fixed reference supports, including the vanishing source eigenvalues with $0\log0=0$. This continuity is used separately at each $m$, not uniformly across dimensions.
+
+The normalized block map, whose reference mass cancels as in (438.2), is
+
+$$
+\mathcal R_C(Y)=\bigoplus_{i=1,2}\sqrt{T_i}A^{-1/2}YA^{-1/2}\sqrt{T_i}.
+\tag{442.6}
+$$
+
+At $e=0$, the global ordinary return is exactly $\mathcal R_C(W)\oplus0$, while the blockwise ordinary return is $\mathcal R_C(V)\oplus0$. Indeed $A^{-1/2}w=S^{-1/2}v$, and (442.4) makes the global third-flag block zero. Thus the angle defect is present in actual returned density matrices.
+
+It remains to retain that defect through the physical $\mathcal R_C$. Its second-flag component is $F_hYF_h^*$ with $F_h=\sqrt{A-hV}A^{-1/2}$. At each fixed $m$, $F_h\to I$ as $h\downarrow0$. Therefore choose and fix a strictly positive $h_m$ small enough that $T_2>0$ and
+
+$$
+\|F_{h_m}(W-V)F_{h_m}^*\|_1\ge\tfrac12\|W-V\|_1\ge\beta/2.
+\tag{442.7}
+$$
+
+The complete returned states are direct sums in these physical flags, so their full trace norm difference is at least the norm of this second-flag block. This uses an actual measurement retaining its quantum register, with no normalized postselection. Consequently the two actual returns at $e=0$ have trace separation at least $\beta/2$.
+
+Now choose $e_m>0$, after $h_m$, small enough to satisfy all of
+
+$$
+e_m\le m^{-2},\qquad e_m<\frac{\delta}{h_m+\delta},\qquad
+|b(e_m)-b(0)|\le m^{-2},\qquad
+\|\Gamma_{e_m}-\Gamma_{{\rm blk},e_m}\|_1\ge\beta/4.
+\tag{442.8}
+$$
+
+Such a choice exists by the fixed-$m$ entropy continuity just stated and continuity of the two fixed linear decoder maps in the source. Explicitly, their trace-preserving contractivity gives
+$\|(\Gamma_e-\Gamma_{{\rm blk},e})-(\Gamma_0-\Gamma_{{\rm blk},0})\|_1\le4e$, so a further bound $e_m\le\beta/16$ already preserves (442.8)'s last inequality. There is no exchange of limits: fix small $\kappa$, then sufficiently large $m$, then $h_m$, then these finitely many continuity choices for $e_m$.
+
+It follows that $q_m\le e_m\to0$ and $0\le b_m\le C'\kappa/m+m^{-2}\to0$, while the trace separation persists. For any two states, $\|U-V\|_1/2\le\sqrt{1-f(U,V)^2}$ and $d_{\rm B}^2(U,V)=2(1-f(U,V))\ge1-f(U,V)^2$. Hence $d_{\rm B}^2\ge\|U-V\|_1^2/4$, proving the last bound in (442.1). $\square$
+
+The theorem concerns the original ordinary map at each physical reference and channel. It does not optimize over other reverse channels. Its $b$ is only the output flag-forgetting loss, and $a_{\rm in}$ is unrestricted; no conclusion that the full loss $a=a_{\rm in}+b$ tends to zero is asserted. The reference spectral floor and $h_m$ shrink, the source is supported but not faithful, and the retained dimension grows. These hypotheses do not refute a modulus allowed to depend on that dimension or on additional reference control. In contrast, the cap-weighted $L$ in Theorem 439.1 supplies control of the within-block angular change missing from $q,b$ alone. Proposition 440.2 remains valid under its commuting-reference hypothesis.
+
+## 443. A separate retained-qubit source-flow-only witness
+
+**Proposition 443.1 (fixed retained dimension for the $q$-only obstruction).** Without the commuting block-reference hypothesis, $q\to0$ alone need not make either distance between the full and blockwise ordinary returns vanish, even with a retained qubit and the same two-and-one likelihood partition. This proposition makes no claim that $b\to0$.
+
+Proof. All matrices below are real. Set
+
+$$
+M=\begin{pmatrix}3/5&12/25\\0&4/5\end{pmatrix},\qquad
+H=\begin{pmatrix}1&-12/5\\-12/5&6\end{pmatrix},\quad
+F=HM,\quad G=H^{-1},\quad \bar S=F^{-2},\quad\bar U=G^2.
+\tag{443.1}
+$$
+
+$H>0$ has trace $7$ and determinant $6/25$. Direct multiplication makes $F$ symmetric with positive leading minor and determinant, so $F>0$. Moreover
+
+$$
+I-M^*M=\begin{pmatrix}16/25&-36/125\\-36/125&81/625\end{pmatrix}\ge0,
+\qquad M=GF,
+\tag{443.2}
+$$
+
+and congruence by $F^{-1}$ gives $\bar U\le\bar S$. The unit vectors $v=(9,20)^{\mathsf T}/\sqrt{481}$ and $w=(15,16)^{\mathsf T}/\sqrt{481}$ satisfy $Mv=w$ and $(I-M^*M)v=0$. Put $\varepsilon_0=1/100$, $Z=\operatorname{Tr}\bar S$, and
+
+$$
+T_1=\varepsilon_0vv^*/Z,\qquad
+T_2=(\bar U-\varepsilon_0vv^*)/Z,\qquad
+T_3=(\bar S-\bar U)/Z.
+\tag{443.3}
+$$
+
+These are nonzero positive semidefinite matrices: $\bar U\ge I/49$ because the largest eigenvalue of $H$ is less than its trace $7$, and $\varepsilon_0<1/49$; (443.2) also shows $T_3$ has rank one. Use the three-flag physical reference $\sigma=\bigoplus_iT_i$ and source
+$\rho_e=(1-e)vv^*\oplus0\oplus eT_3/\operatorname{Tr}T_3$, with $\Phi=\operatorname{Tr}_E$. These supported inputs commute. For sufficiently small positive $e$ the likelihoods $(1-e)Z/\varepsilon_0$, $0$ and $e/\operatorname{Tr}T_3$ are distinct. Use blocks $C=\{1,2\}$ and $D=\{3\}$, so $S=\bar S/Z$, $S_C=\bar U/Z$ and $S_C^{1/2}S^{-1/2}=GF=M$.
+
+The first block's exact outgoing source flow is
+
+$$
+q_C=(1-e)\langle v,S^{-1/2}T_3S^{-1/2}v\rangle
+=(1-e)\langle v,(I-M^*M)v\rangle=0.
+\tag{443.4}
+$$
+
+The other block contributes at most $e$, so $q\le e\to0$. Measure the first physical environment flag of the returned states. At $e=0$ its blockwise and global probabilities are respectively
+
+$$
+p_{\rm blk}=\varepsilon_0|v^*Hv|^2,\qquad
+p_{\rm full}=\varepsilon_0|v^*Fv|^2
+=\varepsilon_0|v^*Hw|^2,
+\quad v^*Hv=\frac{1617}{481},\quad v^*Hw=\frac{4947}{5\cdot481}.
+\tag{443.5}
+$$
+
+Their difference $d_0=|p_{\rm blk}-p_{\rm full}|$ is strictly positive. The physical measurement bounds the unhalved trace norm below by $2d_0$ at $e=0$, and hence the squared Bures distance below by $d_0^2$. Both decoder maps are fixed and linear as $e\to0$, so the lower bounds persist in the limit. This independently verifies the stated fixed-qubit witness by exact matrix identities. It controls only the scope of a $q$-only estimate; the stronger joint small-$(q,b)$ obstruction is Theorem 442.1 with growing retained dimension. $\square$
+
+## 444. Source attribution and remaining quantifiers
+
+The supplied proof sources are in `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206`. Sections 438–440 use `approximate-likelihood-blocks.txt`, SHA-256 `3142e8e23945a727ec14d6f72c9e18d2813c8aadb2de85b8932a307dddbdb0a9`, with its independently audited support conventions, exact entropy split and endpoint qualification for the coefficient-six test. Proposition 440.2 records the commuting-block-reference specialization using the exact source flow; it imposes no commutation on $X_C$.
+
+Sections 441–442 use the independently audited `joint-flow-entropy-obstruction.txt`, SHA-256 `cd826d12638a13368cd972d170fce744a0660fa8183ea3eece8ff36de0bbc83f`, preserving the signed direction, square-root triangular proof, exact products and determinant identity of Theorem 418.1, uniform product estimates (418.4), and log convolution (418.5)–(418.6). Section 443 uses the independently verified `source-flow-only-obstruction.txt`, SHA-256 `01864cefca285bc286eb3c7c8f8893e59f5d650f24869f4436ae5d3fad2d5b70`; its exact identities are also given above. No separate entropy-only witness is needed for the joint conclusion.
+
+All these arguments have status `repo-derived`, with no external priority claim. This batch integrates the supplied proof sources in the assigned Theory worktree. The positive trace application keeps at most two distinct likelihood values in each block, even as the total count of blocks and likelihood values grows. The joint obstruction concerns $q$ and the flag-forgetting $b$, not a small full discarded entropy or an optimized recovery map. The unrestricted optimal trace coefficient and existence of a true strict above-six example remain outstanding. No Lean/kernel verification, frozen coverage or official formal acceptance is asserted; these are active ledger claims. The parent owns integration and publication.
+
+## 追加锚（本行以下为增补区）
+
+## 445. Entropy control at bounded retained dimension
+
+**Theorem 445.1 (per-block modular difference count).** In Definition 438.1, let $\mathcal P$ pinch by the input projections $P_C$. For each block let $\Omega_C$ consist of the real numbers $(\log r-\log s)/2$ with $r\in\operatorname{spec}_+(S_C)$ and $s\in\operatorname{spec}_+(S)$. Put $D_* = \max_C |\Omega_C-\Omega_C|$. Then
+
+$$
+d_{\mathrm B}(\Gamma,\Gamma_{\mathrm{blk}})
+\le \sqrt{2q}+\sqrt{48D_* b}.
+$$
+
+The unhalved trace distance is at most twice the right-hand side. If $\Phi=\Phi\mathcal P$, both bounds hold with the term $\sqrt{2q}$ deleted. If the output dimension is $d$, then $D_*\le[d(d-1)+1]^2\le d^4$ independently of the number of blocks.
+
+Proof. Flag the input blocks by the channel $\Phi_+(Z)=\bigoplus_C\Phi(P_C ZP_C)$ and let $\Pi$ forget this flag by summing the blocks. The actual flagged outputs are $X_+=\bigoplus_C X_C$ and $S_+=\bigoplus_C S_C$. The actual discard under $\Pi$ is $b=D(X_+\Vert S_+)-D(X\Vert S)$. Since $\Pi\Phi_+=\Phi\mathcal P$, the ordinary Petz map of $\Pi\Phi_+$ at $\sigma$ is $\mathcal P\mathcal R_0$. Composition makes its return on $X$ equal to $\mathcal R_{\sigma,\Phi_+}\mathcal R_{S_+,\Pi}(X)$. The same map $\mathcal R_{\sigma,\Phi_+}$ applied to $X_+$ gives $\Gamma_{\mathrm{blk}}$. Monotonicity of fidelity therefore bounds $d_{\mathrm B}(\mathcal P\Gamma,\Gamma_{\mathrm{blk}})$ by $d_{\mathrm B}(\mathcal R_{S_+,\Pi}(X),X_+)$.
+
+For each $C$ the rotated Petz block for the flag-forgetting map has amplitude $S_C^{(1+it)/2}S^{-(1+it)/2}\sqrt X$. Choose a single fidelity-attaining measurement at $t=0$ in each block. To find it, normalize the two operators in that block separately when they both have positive trace. The measured affinity rescales by the square root of the product of their masses. A zero-mass block permits any measurement. Label the outcomes by $C$ to obtain a fixed measurement attaining the fidelity of the direct sums. Its outcome probabilities in block $C$ have frequencies in $\Omega_C-\Omega_C$. The integrated Hellinger square under the logistic law is at most $b$ by (415.3) for $\Pi$ and fidelity monotonicity. Lemma 417.1 applies to every outcome. Summing gives $d_{\mathrm B}^2(\mathcal R_{S_+,\Pi}(X),X_+)\le48D_* b$. The count bound follows by taking a difference of two differences: the input log spectrum and the output log spectrum each have at most $d(d-1)+1$ distinct differences.
+
+For the coherence term use the tagged global amplitudes $V_{C,\ell m}=W_{\ell m}P_C\sqrt{A_{\rm lik}}$. Add a tag $D$ to the purifying carrier. A purification of $\mathcal P\Gamma$ has components $P_DV_{C,\ell m}$ under the tag $(D,C,\ell,m)$. A purification of $\Gamma$ places the whole $V_{C,\ell m}$ in the matching tag $(C,C,\ell,m)$, leaving the other components zero. Both have squared norm one. Their overlap is $\sum_{C,\ell,m}\|P_C V_{C,\ell m}\|_2^2=1-q$. Hence $d_{\mathrm B}^2(\Gamma,\mathcal P\Gamma)\le2q$. If $\Phi=\Phi\mathcal P$, its adjoint has block-diagonal image and the coherence term is zero. Apply the Bures triangle inequality and the trace–fidelity inequality. $\square$
+
+**Corollary 445.2 (matching difference-count order on the retained family).** The joint-obstruction family gives $D_*=4m-3$, $b=\Theta(1/m)$ and $d_{\mathrm B}^2(\Gamma,\Gamma_{\mathrm{blk}})/b=\Theta(D_*)$.
+
+Proof. The actual flag partial trace annihilates the off-block matrices. Its geometric block and global spectra are $\{cs_i\}$ and $\{s_i\}$, so their modular differences form one arithmetic progression of $2m-1$ values with difference count $4m-3$. The rank-one block has counts $m$ and $2m-1$. Theorem 445.1 applies without a coherence term. The joint-obstruction proof gives an upper bound of order $1/m$ on the actual $b$ and a positive lower bound on the squared Bures separation. The same upper estimate of Theorem 445.1 gives the matching lower order $1/m$ for $b$. $\square$
+
+If each block contains at most two likelihoods, combine the estimate with Corollary 440.1. The full squared trace score is eventually below six at fixed retained dimension whenever $q=o(a)$ and $b=o(a)$ along positive losses.
+
+The source argument is `fixed-retained-block-entropy-bound.txt` in the research directory cited in §444. Its spectral comparison uses the supported logistic input of Lemma 415.2 and the point evaluation of Lemma 417.1.
+
+## 追加锚（本行以下为增补区）
