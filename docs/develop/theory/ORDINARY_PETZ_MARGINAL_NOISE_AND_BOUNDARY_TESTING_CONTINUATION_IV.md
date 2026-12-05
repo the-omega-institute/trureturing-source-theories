@@ -4132,3 +4132,486 @@ The physical Helstrom/Stieltjes law, its uniqueness, and the positive factorizat
 A scoped Lean candidate is Theorem 356.1's finite-positive-measure Cauchy–Schwarz inequality, followed by Proposition 356.2's normalized tail equivalence; the matrix and recovery conclusions depend on their separately stated suppliers. This append claims no Lean compilation, kernel coverage, freezing or official entropy-score acceptance. It supplies no encoder existence theorem, no general transport theorem for recomputed noncommutative ordinary Petz benchmarks, no new strict score above six, and no resolution of the unrestricted retained-qubit $C(2)=6$ problem. The zero-leading-loss and general strict-excess boundaries retained by §§349–352 remain outstanding.
 
 ## 追加锚（本行以下为增补区）
+
+## 360. Actual quartic loss in a flat coherent environmental family
+
+This batch continues §§353–359 without changing prior text. The retained space is $R=\mathbb C^2$; all spaces are finite dimensional, all logarithms are natural, and
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+Y=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\quad
+\Delta=D(\rho\|\sigma)-D(P\|Q).
+$$
+
+The entropy score is $\|\rho-Y\|_1^2/\Delta$ with the **full** trace norm. Root fidelity is $F(X,Y)=\|\sqrt X\sqrt Y\|_1$, squared Bures distance is $d_B^2=2(1-F)$, and statistical distance is $d_{\rm tr}=\|X-Y\|_1/2$. These conventions also apply to the recomputed experiments below.
+
+Fix a faithful environmental density $A$, Hermitian trace-zero $D,C$, a complex matrix $W$ with $\operatorname{Tr}W=0$, and $0<k<1$. Put $q=1-k^2$, $s=\sqrt{1-t^2}$, and
+
+$$
+\begin{aligned}
+P_t&=\begin{pmatrix}t^2&kts\\kts&s^2\end{pmatrix},\qquad B_e=A+eD,\\
+\rho_{t,e}&=\begin{pmatrix}t^2(A+qeC)&ktsA\\ktsA&s^2A\end{pmatrix},\quad
+M_{t,e}=\begin{pmatrix}B_e&teW\\teW^*&A\end{pmatrix},\\
+Q_\tau&=\operatorname{diag}(1-\tau,\tau),\quad
+\sigma_{t,e,\tau}=(\sqrt{Q_\tau}\otimes I)M_{t,e}(\sqrt{Q_\tau}\otimes I).
+\end{aligned}
+\tag{360.1}
+$$
+
+Block order is retained coordinate first. The marginals are exactly $P_t,Q_\tau$ and both traces are one. The source Schur complement is $qt^2(A+eC)$; that of $M$ is
+
+$$
+F_{t,e}=A-t^2e^2W^*B_e^{-1}W.
+\tag{360.2}
+$$
+
+Consequently all four states are faithful for sufficiently small positive $t,\tau$ and $|e|$, since $\det P_t=qt^2(1-t^2)>0$.
+
+Write $\mathcal T_A=D\log_A$, and let $\mathcal S_A$ be the square-root derivative, characterized by $\sqrt A\mathcal S_A(H)+\mathcal S_A(H)\sqrt A=H$. Set
+
+$$
+\begin{aligned}
+b_A(H)&=\operatorname{Tr}H\mathcal T_A(H),\qquad E_W=\operatorname{Tr}W^*A^{-1}W,\\
+G&=\frac{k^2}{2}b_A(D)+\frac q2 b_A(C-D)+E_W,\\
+T&=k\mathcal S_A(D)\sqrt A+A^{-1/2}W\sqrt A.
+\end{aligned}
+\tag{360.3}
+$$
+
+**Theorem 360.1 (Nonzero actual quartic loss in a flat family).** Unless $C=D=W=0$, one has $G>0$, and the actual faithful states (360.1) on $e=t$, $\tau=t^{20}$ satisfy
+
+$$
+\Delta=Gt^4+o(t^4)>0,\qquad
+\|\rho-Y\|_1=2\|T\|_1t^2+o(t^2),\qquad
+\frac{\|\rho-Y\|_1^2}{\Delta}\longrightarrow\frac{4\|T\|_1^2}{G}.
+\tag{360.4}
+$$
+
+These are aligned jets with quadratic coefficient $g=0$ in Theorem 351.1: its leading data are $B=A$, $R=A$, $Z=kA$, $U=V=W_{\rm leading}=0$, and $L=qA$. Its positive-$g$ conclusion cannot be divided by this vanishing coefficient.
+
+Proof. First justify the reference collapse with $A$ fixed faithful. Uniformly in a small fixed neighborhood of $\operatorname{diag}(A,A)$,
+
+$$
+\sqrt\sigma(Q_\tau^{-1/2}\otimes I)=K_0+O(\sqrt\tau),\qquad
+K_0=\begin{pmatrix}\sqrt{B_e}&B_e^{-1/2}teW\\0&\sqrt{F_{t,e}}\end{pmatrix}.
+\tag{360.5}
+$$
+
+For $a=\sqrt{\tau/(1-\tau)}$, the low invariant graph of $\begin{psmallmatrix}B_e&ateW\\ateW^*&a^2A\end{psmallmatrix}$ is $[aL;I]$, where
+$B_eL+teW=a^2L(teW^*L+A)$. Uniform invertibility gives $L=-B_e^{-1}teW+O(a^2)$. Orthogonal graph compression gives high block $B_e+O(a^2)$, low block $a^2(F_{t,e}+O(a^2))$, and projection rotation $O(a)$. Square-root calculus, or its block equations, proves (360.5). Logarithm calculus has error $O(a(1+|\log a|))$ after subtracting the limiting diagonal logarithms. The exact marginal cancels the scalar low logarithm against $\log Q_\tau$. Hence, writing $N_0=\|\rho-K_0(P_t\otimes I)K_0^*\|_1$,
+
+$$
+\begin{aligned}
+|\|\rho-Y\|_1-N_0|&=O(\sqrt\tau),\quad
+|\Delta-\Delta_0|=O(\sqrt\tau(1+|\log\tau|)),\\
+\Delta_0&=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P_t\log P_t
+-t^2\operatorname{Tr}(A+qeC)\log B_e-s^2\operatorname{Tr}A\log F_{t,e}.
+\end{aligned}
+\tag{360.6}
+$$
+
+Here $\Delta_0$ is a limit of physical losses, not relative entropy evaluated at $\tau=0$.
+
+The singular source needs a uniform entropy expansion. Put $\rho_0=P_t\otimes A$ and $H_t=qt^2|0\rangle\langle0|\otimes C$. Since $qt^2|0\rangle\langle0|\le P_t$,
+$-c_0\rho_0\le H_t\le c_0\rho_0$ for $c_0=\|A^{-1/2}CA^{-1/2}\|$. For $|e|c_0<1/2$, resolvents of $\rho_0+uH_t$ compare to those of $\rho_0$ by factors $1+O(|u|)$. Their tensor products compare the Hessian quadratic forms, even for indefinite $C$. Twice integrating the Hessian therefore gives remainder $O(|e|^3\mathcal H_t)$, uniformly in $t$, where
+
+$$
+\mathcal H_t=\operatorname{Tr}H_tD\log_{\rho_0}(H_t).
+$$
+
+Indeed, if $\lambda_\pm,u_\pm$ are the eigenpairs of $P_t$, $w_i=|\langle0,u_i\rangle|^2$, and $a_j$ are the eigenvalues of $A$, then
+
+$$
+\mathcal H_t=t^4q^2\sum_{i,l,j,m}w_iw_l|C_{jm}|^2
+\frac{\log(\lambda_i a_j)-\log(\lambda_l a_m)}{\lambda_i a_j-\lambda_l a_m}.
+\tag{360.7}
+$$
+
+Divided differences take continuous values. Since $\lambda_-=qt^2+O(t^4)$, $w_-=1+O(t^2)$ and $w_+=O(t^2)$, the low-low part divided by $t^2$ tends to $q b_A(C)$; the cross and high-high parts are $O(t^6(1+|\log t|))$ and $O(t^8)$. Thus
+
+$$
+\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho_0\log\rho_0
+=eqt^2\operatorname{Tr}C\log A+\tfrac12e^2t^2[qb_A(C)+o(1)]+O(t^2|e|^3).
+\tag{360.8}
+$$
+
+The first derivative's $\log P_t$ term vanishes because $\operatorname{Tr}C=0$. Faithful environmental calculus gives
+
+$$
+\begin{aligned}
+\operatorname{Tr}(A+qeC)\log(A+eD)
+&=\operatorname{Tr}A\log A+qe\operatorname{Tr}C\log A
++e^2[q\operatorname{Tr}C\mathcal T_A(D)-b_A(D)/2]+O(e^3),\\
+\operatorname{Tr}A\log F_{t,e}
+&=\operatorname{Tr}A\log A-t^2e^2E_W+O(t^2|e|^3+t^4e^4).
+\end{aligned}
+\tag{360.9}
+$$
+
+Here $\operatorname{Tr}A\mathcal T_A(D)=\operatorname{Tr}D=0$ and $\operatorname{Tr}A D^2\log_A[D,D]=-b_A(D)$, by twice differentiating $\operatorname{Tr}(A+eD)\log(A+eD)$. Using $\operatorname{Tr}\rho_0\log\rho_0=\operatorname{Tr}P_t\log P_t+\operatorname{Tr}A\log A$, all linear terms cancel. Equations (360.6)–(360.9) give $\Delta_0/(t^2e^2)\to G$.
+
+Multiplication of the actual triangular return gives upper-right residual
+$kts[A-\sqrt{B_e}\sqrt F]-s^2B_e^{-1/2}teW\sqrt F=-teT+o(te)$.
+The diagonal residuals are $O(t^2|e|)$ and $O(t^2e^2)$, so the residual divided by $te$ tends to $\begin{psmallmatrix}0&-T\\-T^*&0\end{psmallmatrix}$ with norm $2\|T\|_1$. On $e=t,\tau=t^{20}$ the loss error is $O(t^{10}(1+|\log t|))=o(t^4)$ and the norm error is $o(t^2)$. Positive definiteness of $b_A$ and $k,q>0$ prove the assertion about $G$. This proves the theorem.
+
+## 361. A strict noncommuting gap and sharp limiting six
+
+**Corollary 361.1 (Coherent obstruction and sharpness in the flat class).** For $D\ne0$ define
+
+$$
+\beta_A(D)=\frac{4\operatorname{Tr}\mathcal S_A(D)^2}{b_A(D)}.
+$$
+
+Then $0<\beta_A(D)\le1$, with $\beta_A(D)<1$ exactly when $[A,D]\ne0$, and
+
+$$
+\frac{4\|T\|_1^2}{G}\le4+2\beta_A(D)\le6.
+\tag{361.1}
+$$
+
+For $D=0$ the bound is four, or zero if also $W=0$ and $G>0$. Each fixed noncommuting choice has actual finite score below six eventually on the path of Theorem 360.1. Six is the sharp limiting constant for this entire specified flat family.
+
+Proof. Schatten Cauchy–Schwarz and $\operatorname{Tr}A=1$ give
+$\|\mathcal S_A(D)\sqrt A\|_1\le\sqrt{\operatorname{Tr}\mathcal S_A(D)^2}$ and $\|A^{-1/2}W\sqrt A\|_1\le\sqrt{E_W}$.
+Scalar Cauchy–Schwarz with denominator $k^2b_A(D)/2+E_W\le G$ proves (361.1). In an eigenbasis of $A$, the coefficients of the two quadratic forms are $1/(\sqrt a+\sqrt b)^2$ and $(\log a-\log b)/(a-b)$. The inequality
+
+$$
+\frac4{(\sqrt a+\sqrt b)^2}\le\frac{\log a-\log b}{a-b}
+\tag{361.2}
+$$
+
+has equality exactly at $a=b$. For $x=\sqrt{a/b}>1$ it is $\log x\ge2(x-1)/(x+1)$, whose difference has derivative $(x-1)^2/[x(x+1)^2]>0$; symmetry handles $x<1$. This proves strictness exactly on noncommuting entries.
+
+For sharpness choose $A=I/2$, $C=D=\operatorname{diag}(-1,1)$ and $W=kD$. Then $b_A(D)=4$, $E_W=4k^2$, $G=6k^2$ and $T=(3k/2)D$, giving limit six. Thus the coefficient-four positive-$g$, $A=B$ branch does not extend to all flat jets. A genuinely noncommuting example is $A=\operatorname{diag}(3/4,1/4)$, $C=D=\begin{psmallmatrix}0&1/4\\1/4&0\end{psmallmatrix}$, $W=kD$. Direct substitution gives
+
+$$
+\frac{4\|T\|_1^2}{G}=\frac{4(1+4/\sqrt3)^2}{2\log3+16/3}
+=5.81743643260905\ldots,\qquad
+\beta_A(D)=\frac4{(2+\sqrt3)\log3}<1.
+$$
+
+All these examples are physical states (360.1), completing the proof.
+
+## 362. The signed correction when the retained mass is proportional to the squared perturbation
+
+For $a=1/2$, $h=k\sqrt{p(1-p)}$, $j\in\{+1,-1\}$, define
+
+$$
+\begin{aligned}
+b_j&=a-je,\quad c_j=-jk\sqrt p\,e,\quad
+M_j=\begin{pmatrix}b_j&c_j\\c_j&a\end{pmatrix},\\
+X_j&=\begin{pmatrix}p(a-jqe)&ah\\ah&a(1-p)\end{pmatrix},\quad
+P=\begin{pmatrix}p&h\\h&1-p\end{pmatrix},\\
+B_j&=\sqrt{Q_\tau}M_j\sqrt{Q_\tau},\qquad
+\rho=X_+\oplus X_-,\quad\sigma=B_+\oplus B_-.
+\end{aligned}
+\tag{362.1}
+$$
+
+These are (360.1), after permutation, with $t=\sqrt p$, $A=I/2$, $C=D=\operatorname{diag}(-1,1)$, $W=kD$. Exactly $\sum X_j=P$, $\sum M_j=I$, and
+
+$$
+\det X_j=qp(1-p)ab_j,\quad\det M_j=ab_j-k^2pe^2,\quad
+\det P=qp(1-p),\quad\det B_j=\tau(1-\tau)\det M_j.
+$$
+
+**Proposition 362.1 (Strict signed critical-window correction).** For fixed $r>0$, $0<k<1$, put $p=re^2$ and $\tau=e^{20}$. All states and marginals are faithful with positive actual loss for sufficiently small $e>0$, and
+
+$$
+\frac{\|\rho-Y\|_1^2}{\Delta}
+=6-[6+4r(1-k^2)]e^2+O(e^4(1+|\log e|))<6.
+\tag{362.2}
+$$
+
+The remainder is uniform for $r$ in a positive compact interval and $k$ in a compact subinterval of $(0,1)$.
+
+Proof. With $f_j=a-k^2pe^2/b_j$ and $K_j=\begin{psmallmatrix}\sqrt{b_j}&c_j/\sqrt{b_j}\\0&\sqrt{f_j}\end{psmallmatrix}$, let $\Delta_0,N_0$ be the collapsed quantities from (360.6). We establish the uniform two-variable expansions
+
+$$
+\begin{aligned}
+\frac{\Delta_0}{k^2pe^2}
+&=6+20e^2-(4+2q)p+O(e^4+pe^2+p^2(1+|\log p|)),\\
+\frac{N_0^2}{k^2pe^2}
+&=36+84e^2-(24+36q)p+O(e^4+pe^2+p^2).
+\end{aligned}
+\tag{362.3}
+$$
+
+Let $\lambda$ be the small eigenvalue of $P$. Then $\lambda=qp-qk^2p^2+O(p^3)$. For $X_j$, its trace and determinant are $T_j=a-jqpe$, $H_j=qp(1-p)ab_j$, so its small eigenvalue obeys
+
+$$
+\lambda_j=H_j/T_j+H_j^2/T_j^3+O(p^3)
+=qpb_j-qk^2p^2b_j+O(p^3).
+$$
+
+After factoring out $p$, these are jointly analytic near $p=e=0$. Thus $\delta_j=\lambda_j-b_j\lambda=p^3R_j(p,e)$ with bounded first two $e$ derivatives. At $e=0$ it vanishes exactly, and flag symmetry gives $\delta_j=O(p^3|e|)$, $\sum_j\delta_j=O(p^3e^2)$. For $f(x)=x\log x$, expansion at $b_j\lambda$ now gives summed low-entropy error $O(p^3e^2(1+|\log p|))$: the common $\log\lambda$ multiplies the summed $\delta_j$, and $\log b_j-\log a=O(e)$. The quadratic error is $O(p^5e^2)$. The large eigenvalues are $a(1-\lambda)+je(\lambda-qp)-\delta_j$; smoothness near $a$ gives summed error $O(p^3e^2)$. Therefore the exact source entropy increment is
+
+$$
+\begin{aligned}
+S_{\rm src}(p,e)-S_{\rm src}(p,0)
+&=\lambda H(e)+O(p^3e^2(1+|\log p|)),\\
+H(e)&=\sum_jb_j\log(b_j/a)=2e^2+\tfrac43e^4+O(e^6),\\
+S_{\rm src}(p,e)-S_{\rm src}(p,0)
+&=2qpe^2+\tfrac43qpe^4-2qk^2p^2e^2
++O(pe^6+p^2e^4+p^3e^2(1+|\log p|)).
+\end{aligned}
+\tag{362.4}
+$$
+
+Here $S_{\rm src}=\operatorname{Tr}\rho\log\rho$. In particular the $p\log p$ cancellation has been retained. The remaining terms in
+$\Delta_0=S_{\rm src}-\operatorname{Tr}P\log P-\sum_j[p(a-jqe)\log b_j+a(1-p)\log f_j]$
+vanish jointly with the source increment at $e=0$, and their scalar expansions are
+
+$$
+\begin{aligned}
+-\sum_jp(a-jqe)\log(b_j/a)
+&=p[(2-4q)e^2+(4-16q/3)e^4+O(e^6)],\\
+-a(1-p)\sum_j\log(f_j/a)
+&=4k^2pe^2+16k^2pe^4-4k^2p^2e^2+O(pe^6+p^2e^4).
+\end{aligned}
+$$
+
+Adding proves the loss expansion in (362.3).
+
+For the actual residual $E_j=X_j-K_jPK_j^*$, the entries are exactly
+
+$$
+\begin{aligned}
+(E_j)_{00}&=p(a-jqe)-pb_j-2hc_j-(1-p)c_j^2/b_j,\\
+(E_j)_{11}&=(1-p)(a-f_j),\\
+(E_j)_{01}&=ah-\sqrt{f_j}(\sqrt{b_j}h+c_j(1-p)/\sqrt{b_j}).
+\end{aligned}
+\tag{362.5}
+$$
+
+For small positive $p,e$, each determinant is negative: after division by $k\sqrt p\,e$, its off-diagonal tends to $3j/2$ and its diagonal entries tend to zero. Thus $\|E_j\|_1=\sqrt{((E_j)_{00}-(E_j)_{11})^2+4(E_j)_{01}^2}$. The normalized squared total norm $N_0^2/(k^2pe^2)$ is analytic in $p,e$, even in $e$: the normalized off-diagonal is analytic, the normalized diagonal difference is $\sqrt p$ times an analytic function, and the outer roots have positive value at the origin. Its two axes determine the required coefficients. At $p=0$ it is $4T(e)^2/e^2$, where
+
+$$
+T(e)=\sqrt a\left(\frac{a+2e}{\sqrt{a+e}}-\frac{a-2e}{\sqrt{a-e}}\right)
+=3e+\tfrac72e^3+O(e^5).
+$$
+
+At $e=0$, differentiating (362.5) gives diagonal derivatives $jk^2p(1+2\sqrt{1-p}),0$ and off-diagonal derivative $jk\sqrt p[1-p+\sqrt{1-p}/2]$. The resulting normalized squared norm is
+$4(1+2\sqrt{1-p})^2(1-qp)=36-(24+36q)p+O(p^2)$.
+This proves the second expansion, including diagonal errors.
+
+Division in (362.3) gives $N_0^2/\Delta_0=6-6e^2-4qp+O(e^4+pe^2+p^2(1+|\log p|))$. At $p=re^2,\tau=e^{20}$, (360.6) changes the score through the loss by $O(e^6(1+|\log e|))$ and through the norm by $O(e^8)$, since $\Delta_0\sim6k^2re^4$, $N_0\sim6k\sqrt r\,e^2$. This proves (362.2), faithfulness, positivity and compact uniformity. For $k^2=1/2,r=1$ the correction is $-8e^2$. This does not optimize the other free parameters of Theorem 350.2 in this critical window.
+
+## 363. Sharp physical flag amplification under genuine recomputation
+
+Let $a_i,b_i>0$ be probability vectors and put
+
+$$
+c=\sum_i\sqrt{a_ib_i},\quad D_H=1-c,\quad
+w_i=\sqrt{a_ib_i}-cb_i,\quad H_i=w_i/\sqrt{b_i}.
+$$
+
+Then $\sum w_i=\sum\sqrt{b_i}H_i=0$, $\sum H_i^2=1-c^2$. For $s=\sqrt{1-t^2}$, $p_t=(t,s)^T$, $P_t=p_tp_t^*$, use the physical flag blocks
+
+$$
+\rho_i=a_iP_t,\quad M_i=\begin{pmatrix}b_i&tw_i\\tw_i&a_i\end{pmatrix},\quad
+\sigma_i=\sqrt{Q_\tau}M_i\sqrt{Q_\tau}.
+\tag{363.1}
+$$
+
+Exactly $\sum\rho_i=P_t$, $\sum M_i=I$, $\sum\sigma_i=Q_\tau$; reference positivity follows from $a_ib_i-t^2w_i^2>0$ for small $t$. Write $\mathcal M=\mathrm{id}_R\otimes\mathcal K$ for a classical flag channel, and distinguish the genuinely recomputed benchmark $Z=R_{\mathcal M\sigma,Q_\tau}(P_t)$ from $\mathcal M Y$.
+
+**Theorem 363.1 (Sharp output-mass Bures amplification).** For $a\ne b$, let the flag channel have at least two positive output masses, discarding every zero-mass output row. Define
+
+$$
+A_g=\sum_iK_{g|i}a_i,\quad B_g=\sum_iK_{g|i}b_i,\quad
+C_g=\sum_iK_{g|i}\sqrt{a_ib_i},\quad
+d_g=\sqrt{A_gB_g}-C_g,\quad p_{\min}=\min_gB_g>0.
+$$
+
+Here $K_{g|i}\ge0$, $\sum_gK_{g|i}=1$; its CPTP Kraus operators are $\sqrt{K_{g|i}}|g\rangle\langle i|$. With superscript zero denoting the controlled $\tau\downarrow0$ return,
+
+$$
+\Xi=\lim_{t\to0}\frac{d_B(\rho,Y^0)^2}{t^2}=D_H^2,\quad
+\Xi_{\mathcal K}=\lim_{t\to0}\frac{d_B(\mathcal M\rho,Z^0)^2}{t^2}
+=\sum_g\left(D_H\sqrt{B_g}-\frac{d_g}{\sqrt{B_g}}\right)^2,
+\quad\frac{\Xi_{\mathcal K}}\Xi\le\frac{1-p_{\min}}{p_{\min}}.
+\tag{363.2}
+$$
+
+For each $p_{\min}=r\in(0,1/2]$, deterministic three-to-two grouping attains equality. These coefficients are limits of faithful finite states, for example using $\tau=t^{12}$ and replacing $P_t$ by $(1-t^{30})P_t+t^{30}I/2$ for fixed positive $a,b$.
+
+Proof. The limiting amplitude and return at flag $i$ are
+
+$$
+K_i^0=\begin{pmatrix}\sqrt{b_i}&tH_i\\0&\sqrt{a_i-t^2H_i^2}\end{pmatrix},\quad
+y_i^0=K_i^0p_t=(t\sqrt{b_i}+tsH_i,\ s\sqrt{a_i-t^2H_i^2})^T.
+$$
+
+Exactly $\sum_i(K_i^0)^*K_i^0=I$ and $\sum_i\|y_i^0\|^2=1$. All overlaps with $\sqrt{a_i}p_t$ are positive for small $t$, so
+
+$$
+d_B(\rho,Y^0)^2=\sum_i\|y_i^0-\sqrt{a_i}p_t\|^2.
+\tag{363.3}
+$$
+
+Its component differences are $t[D_H\sqrt{b_i}+(s-1)H_i]$ and $s\sqrt{a_i}[\sqrt{1-t^2H_i^2/a_i}-1]$, proving $\Xi=D_H^2$. The actual grouped effect is $\begin{psmallmatrix}B_g&tW_g\\tW_g&A_g\end{psmallmatrix}$ with $W_g=C_g-cB_g$. Applying the same amplitude computation gives (363.2). Weighted Cauchy–Schwarz gives $d_g\ge0$, and $S=\sum_gd_g\le D_H$, because $\sum_g\sqrt{A_gB_g}\le1$ and $\sum_gC_g=c$. Also $\sum_gd_g^2/B_g\le S^2/p_{\min}$. With $x=S/D_H\in[0,1]$,
+
+$$
+\Xi_{\mathcal K}/D_H^2\le1-2x+x^2/p_{\min}\le1/p_{\min}-1,
+$$
+
+the last step being convexity and $p_{\min}\le1/2$. Zero-mass rows are discarded before any division or minimum; since every $b_i>0$, such a row is identically zero and its deletion loses no mass.
+
+For sharpness group the last two coordinates of
+
+$$
+\begin{aligned}
+a&=(1-r,3r/4,r/4),\qquad b=(1-r,r/4,3r/4),\\
+f&=\sqrt3/2,\quad d=1-f,\quad\ell=\tfrac12\log3,\quad c=1-rd.
+\end{aligned}
+\tag{363.4}
+$$
+
+Then $A=B=(1-r,r)$, $d_0=0$, $d_1=rd=D_H$, $W_0=rd(1-r)=-W_1$, and
+
+$$
+G_r=D(a\|b)+1-c^2=r\ell+2rd-r^2d^2,\quad
+E_r=\sum_gW_g^2/B_g=rd^2(1-r),\quad
+\Xi=r^2d^2,\quad\Xi_{\mathcal K}=E_r.
+\tag{363.5}
+$$
+
+The ratio is $(1-r)/r$, hence unbounded with fixed output dimension two. The finite-parameter realization follows from the square-root and smoothing estimates proved next, which give Bures error $O(t^6+t^{15})=o(t)$ on the stated fixed-$a,b$ path. This is a sharp coefficient law for this cancellation family of classical flag channels, not a general finite-parameter bound for quantum encoders.
+
+## 364. A faithful path and exact directional statistical deficiencies
+
+Use (363.4), its fixed three-to-two grouping, and the single path
+
+$$
+r=1/m,\quad t=r^2,\quad\tau=r^{24},\quad\mu=r^{60},\quad
+P_\mu=(1-\mu)P_t+\mu I/2,\quad\rho_i=a_iP_\mu,
+\qquad m\ge2.
+\tag{364.1}
+$$
+
+The reference remains (363.1). All full states and actual marginals are faithful at every finite $m$. Define $K=\ell+2d>0$, $\alpha=d^2/K=0.02196277176013114\ldots$, and let $\Delta'$ be the actual compressed loss.
+
+**Theorem 364.1 (Physical amplification and a nonvanishing agreement scale).** Along (364.1),
+
+$$
+\begin{aligned}
+\Delta&\sim t^2G_r\sim r^5K,&\Delta'&\sim t^2E_r,\\
+d_B(\rho,Y)^2&\sim t^2r^2d^2,&d_B(\mathcal M\rho,Z)^2&\sim t^2E_r,\\
+\frac{1-F(\mathcal M\rho,Z)}{1-F(\rho,Y)}&\sim\frac{1-r}{r}\to\infty,&
+\frac{1-F(\mathcal M Y,Z)}\Delta&\longrightarrow\alpha/2.
+\end{aligned}
+\tag{364.2}
+$$
+
+Both actual losses are positive eventually. For $N=\lfloor\lambda/\Delta\rfloor$, $\lambda>0$,
+
+$$
+F(\rho^{\otimes N},Y^{\otimes N})\to1,\qquad
+F((\mathcal M\rho)^{\otimes N},Z^{\otimes N})\to e^{-\alpha\lambda/2},\qquad
+F((\mathcal M Y)^{\otimes N},Z^{\otimes N})\to e^{-\alpha\lambda/2}.
+\tag{364.3}
+$$
+
+Proof. Divide the common input flag by $1-r$, each rare flag by $r$, and the grouped flags by $(1-r,r)$. The normalized $a,b$ coordinates are in $\{1,1/4,3/4\}$ and normalized $w$ stay in a compact set with a positive effect determinant floor for small $t$. For each such normalized block $S=\sqrt{Q_\tau}\begin{psmallmatrix}b&tw\\tw&a\end{psmallmatrix}\sqrt{Q_\tau}$, the identity
+
+$$
+\sqrt S=\frac{S+\sqrt{\det S}I}{\sqrt{\operatorname{Tr}S+2\sqrt{\det S}}}
+$$
+
+gives $\|\sqrt S Q_\tau^{-1/2}-K^0\|\le C\sqrt\tau$ uniformly. Its high and low eigenvalues are $(1-\tau)b+O(\tau)$ and $\tau(a-t^2w^2/b)(1+O(\tau))$, with projection rotation $O(\sqrt\tau)$. Logarithm calculus therefore has error $O(\sqrt\tau(1+|\log\tau|))$ after subtracting diagonal limiting logarithms. Scalar flag logarithms cancel exactly, as do the retained scalar logarithms by the exact marginal. Thus
+
+$$
+|\Delta_\tau(P_t)-\Delta_0(P_t)|\le C\sqrt\tau(1+|\log\tau|),\quad
+d_B(Y_\tau(P_t),Y^0(P_t))\le C\sqrt\tau,
+\tag{364.4}
+$$
+
+also for the grouped family. The Bures estimate follows by summing squared errors of normalized amplitudes with their flag masses.
+
+For the product source, even after smoothing, the retained entropy cancels exactly:
+$\Delta(P_\mu)=\sum_i a_i\log a_i-\sum_i a_i\operatorname{Tr}P_\mu\log\sigma_i+\operatorname{Tr}P_\mu\log Q_\tau$.
+Since $\lambda_{\min}(\sigma)\ge C^{-1}r\tau$, smoothing costs $O(\mu(1+|\log(r\tau)|))$ in loss. Source and return each change by full trace at most $2\mu$, hence by $O(\sqrt\mu)$ in Bures distance, also after recomputation.
+
+Before smoothing, direct logarithm collapse gives the exact formula
+
+$$
+\Delta_0=t^2D(a\|b)-(1-t^2)\sum_i a_i\log(1-t^2H_i^2/a_i).
+\tag{364.5}
+$$
+
+Now $\sum H_i^2=O(r)$, $\max H_i^2/a_i\le C$ and $\sum H_i^4/a_i=O(r)$, so
+$\Delta_0=t^2G_r+O(rt^4)$, $\Delta'_0=t^2E_r+O(rt^4)$.
+In (363.3) the first-component cross terms cancel by $\sum\sqrt{b_i}H_i=0$; their squared sum is $t^2[D_H^2+(s-1)^2(1-c^2)]$, while the second-component sum is $O(rt^4)$. For the grouped family $A=B$ its first component is $tsW_g/\sqrt{B_g}$. Consequently
+
+$$
+d_B(\rho,Y^0)^2=t^2r^2d^2+O(rt^4),\qquad
+d_B(\mathcal M\rho,Z^0)^2=t^2E_r+O(rt^4).
+\tag{364.6}
+$$
+
+On (364.1), the leading loss is order $r^5$, the remainder $rt^4=r^9$, the collapse error is $O(r^{12}|\log r|)$, and the smoothing loss error is $O(r^{60}|\log r|)$. The Bures perturbation $O(r^{12}+r^{30})$ is negligible against the original scale $tr=r^3$. This proves the first two lines of (364.2). Contractivity gives $d_B(\mathcal M\rho,\mathcal M Y)=O(tr)=o(t\sqrt r)$, so the triangle inequality identifies $d_B(\mathcal M Y,Z)\sim t\sqrt{E_r}$. Division by $\Delta$ proves the agreement limit; exact tensorization proves (364.3).
+
+In particular $N d_B(\mathcal M Y,Z)^2\to\alpha\lambda$, rather than zero. Thus the extra benchmark-agreement condition in Corollary 349.1 does not follow merely from exact marginals, fixed dimensions, faithful finite parameters and vanishing genuine loss. Its strict-excess extension is not decided by this example.
+
+**Theorem 364.2 (Exact half-trace and directional deficiency limits).** Define the binary experiments $\mathcal E_m=(\rho^{\otimes N},Y^{\otimes N})$ and $\mathcal E'_m=((\mathcal M\rho)^{\otimes N},Z^{\otimes N})$. For ordered binary experiments define $\delta(\mathcal A\to\mathcal B)=\inf_L\max_{i=1,2}d_{\rm tr}(L A_i,B_i)$ over one common CPTP channel on all registers. Then
+
+$$
+\begin{aligned}
+d_{\rm tr}(\mathcal E_{m,1},\mathcal E_{m,2})&\to0,\qquad
+d_{\rm tr}(\mathcal E'_{m,1},\mathcal E'_{m,2})\to T_\lambda=\sqrt{1-e^{-\alpha\lambda}},\\
+\delta(\mathcal E_m\to\mathcal E'_m)&\to T_\lambda/2,\qquad
+\delta(\mathcal E'_m\to\mathcal E_m)\to0.
+\end{aligned}
+\tag{364.7}
+$$
+
+The equal-prior optimal testing errors tend respectively to $1/2$ and $(1-T_\lambda)/2$. In particular $T_1/2=0.07369420959066195\ldots$.
+
+Proof. The original trace limit follows from (364.3) and Fuchs–van de Graaf. To prove the compressed trace limit, remove smoothing at full trace cost $O(N\mu)\to0$, and finite $\tau$ at tensor Bures cost $O(\sqrt{N\tau})\to0$ by (364.4). In the resulting pure two-flag model put $b'=(1-r,r)$, $w'=(rd(1-r),-rd(1-r))$, $h_g=w'_g/b'_g$. The source has flag weights $b'$ and conditional vector $p_t$; the benchmark's exact flag weights are $v_g=b'_g+2t^2s w'_g$.
+
+Replacing $v^{\otimes N}$ by $(b')^{\otimes N}$ changes trace distance by $o(1)$, because its one-copy classical chi-square divergence is $4t^4s^2E_r=O(rt^4)$ and the product divergence is $(1+\chi^2)^N-1\to0$; total variation is at most half its square root. Normalize the benchmark vector to $\gamma_g=y_g^0/\sqrt{v_g}$ and put $u_g=|\langle p_t,\gamma_g\rangle|$. Taking its component along $(s,-t)$ gives the exact identity
+
+$$
+1-u_g^2=\frac{t^2s^2[1+sh_g-\sqrt{1-t^2h_g^2}]^2}{1+2t^2sh_g}
+=t^2h_g^2(1+O(t^2)),
+\tag{364.8}
+$$
+
+uniformly for these bounded $h_g$, with value zero when $h_g=0$. Under the common product flag law, $t^2\sum_{j=1}^Nh_{g_j}^2$ has mean $Nt^2E_r\to\alpha\lambda$ and variance at most $Nt^4\sum_gb'_gh_g^4=O(Nrt^4)\to0$. Equation (364.8) and the quadratic logarithm remainder therefore imply $\prod_j u_{g_j}^2\to e^{-\alpha\lambda}$ in probability. Conditional states at each flag string are pure, so their exact half trace distance is $\sqrt{1-\prod_j u_{g_j}^2}$. Boundedness gives convergence of its expectation to $T_\lambda$. The physical perturbations remain negligible since $N\mu=O(r^{55})$ and $\sqrt{N\tau}=O(r^{19/2})$.
+
+For any common forward simulator $L$, trace contraction and the triangle inequality give
+
+$$
+d_{\rm tr}(\mathcal E'_{m,1},\mathcal E'_{m,2})
+\le2\max_i d_{\rm tr}(L\mathcal E_{m,i},\mathcal E'_{m,i})
++d_{\rm tr}(\mathcal E_{m,1},\mathcal E_{m,2}).
+$$
+
+This proves the forward lower bound. A constant channel preparing $(\mathcal E'_{m,1}+\mathcal E'_{m,2})/2$ has error exactly half the target half trace distance and attains the matching limit. A reverse constant channel preparing $Y^{\otimes N}$ has benchmark error zero and source error tending to zero. This proves both deficiencies, including their directions and factors of two.
+
+For completeness, the full-trace entropy scores on this path satisfy
+
+$$
+\|\rho-Y\|_1^2/\Delta\sim(4d^2/K)r\to0,\qquad
+\|\mathcal M\rho-Z\|_1^2/\Delta'\sim16r\to0.
+\tag{364.9}
+$$
+
+Indeed the ungrouped collapsed residual has off-diagonal $-tD_H\sqrt{a_ib_i}+O(t^3)$ and diagonal $O(t^2)$, hence total norm $2tD_Hc+O(t^2)=2trd+o(tr)$. Grouped residuals have off-diagonal $-tW_g$ and norm $2t\sum_g|W_g|+O(t^2)=4trd(1-r)+o(tr)$. The estimates are uniform after the flag normalization above; finite $\tau$ and smoothing cost $O(\sqrt\tau+\mu)=o(tr)$. Division by (364.2) proves (364.9).
+
+There is no conflict with the established exact ordinary reverse decoder. On grouped block $X_g$ its flag-$i$ output is $\sqrt{\sigma_i}(\sigma'_g)^{-1/2}X_g(\sigma'_g)^{-1/2}\sqrt{\sigma_i}$, where $\sigma'_g=\sum_{i\in g}\sigma_i$. Summing its Kraus squares gives the identity. Substituting the actual recomputed $Z_g=\sqrt{\sigma'_g}Q^{-1/2}P_\mu Q^{-1/2}\sqrt{\sigma'_g}$ gives $R_{\mathcal M}(Z)=Y$ exactly at every finite parameter. This reverse identity does not assert $Z=\mathcal M Y$, nor simultaneous source recovery.
+
+## 365. Attribution, validation evidence and remaining scope
+
+The supplied proof authors retain attribution for the local manuscripts `coherence/proof.txt` (SHA-256 `905bb42e03ff43e6170361796e68b50a4877a3f3de487a0d57e4d8f059f5ea66`) and `experiment/proof.txt` (SHA-256 `1c3f66cd8d047513ab9f4f91bc4caed6d5dec1382e7d08f299e1d65508a72277`). This append is the publication editor's synthesis of those complete ordinary analytic arguments. The independently supplied `boundary-audit/audit.txt` found no substantive proof defect and requested the positive-output-support convention explicitly included in Theorem 363.1. No audit consensus beyond that recorded review is asserted.
+
+The proofs and audit compared [Theory revision d05e1a454a33](https://github.com/the-omega-institute/trureturing-source-theories/tree/d05e1a454a33ca0f4d41737b6309bb2f1910a773), especially IV §§344–352 and [II §167](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_II.md#167-exact-benchmark-and-fidelity-gaps-at-a-fixed-faithful-reference). Theorem 351.1 already treats arbitrary coherent fixed-faithful positive-$g$ boundary jets; the new §360 treats a specified excluded $g=0$ family. Theorem 350.2 already optimizes its iterated collapse, and Proposition 350.3 has a signed $p=e^8$ path. Its $\sqrt p/e$ error is order one on $p=re^2$ and does not imply §362. Section 167 already proves qualitative noncovariance, fidelity/testing increase and directional deficiency in another faithful family; the increment in §§363–364 is the sharp mass law and the faithful sequence with exactly matched forward deficiency. Theorem 352.1 does not identify a generic Helstrom limit: §364 supplies the additional conditional-pure concentration proof for this example.
+
+At [main revision 45fcb9bb987d](https://github.com/the-omega-institute/trureturing/blob/45fcb9bb987d2f56d5c1c149d3a6fb364ae110d4/D5/S3/Quantum/Recovery/LocalCompression/PetzBenchmarkDecoder.lean), `completed_petz_transitivity` and `compression_recovers_benchmark` already establish reverse benchmark transport. Their source was read, not rebuilt here; §364 also verifies its finite flag identity directly. The external problem provenance is Yang, [Quantum data processing equality, arXiv:2609.33815v2](https://arxiv.org/abs/2609.33815v2), Theorem II.1 and (II.4)–(II.6). No ordinary pointwise coefficient six is inferred from that averaged rotated-recovery identity. The additions are repository-derived mathematics, with no historical-priority claim.
+
+The author's `coherence/verify.py` and `verification.txt` provide exact symbolic determinants, marginals, low-eigenvalue and norm-axis expansions, and 180-digit direct physical replays including a complex three-dimensional environment. The author's `experiment/check.py`, `check-output.json` and `evidence.json` provide six 190-digit direct finite-state replays, $m=4,8,16,32,64,128$, with actual matrix logarithms, square roots, losses, recomputed benchmarks, decoder transport and tensor fidelities. At $m=128$ the Bures amplification is $126.9999192665\ldots$ against target $127$; the conditional-pure Chebyshev bracket for compressed half trace distance is $[0.1431408940,0.1504268241]$, consistent with $T_1=0.1473884192\ldots$. These symbolic and high-precision records corroborate the analytic proofs; their decimal evaluations are not outward-rounded interval certificates.
+
+All singular formulas in this batch are controlled limits along positive-$\tau$ paths. They are not evaluations of an infinite-minus-infinite entropy difference at $\tau=0$, and the triangular limiting return need not be the supported/completed return of the limiting reference. The flat result does not classify all higher jets, moving or singular $A$, arbitrary degeneration rates or vanishing environmental spectra. The flag law is not a universal quantum-channel amplification bound. The statistical path has scores tending to zero, so it supplies neither a strict-excess seed nor a counterexample under the strict-excess hypotheses of Corollary 349.1. Unrestricted $C(2)=6$ remains unsettled. This batch claims ordinary analytic proofs only: no new Lean/kernel verification, frozen coverage or official formal acceptance.
+
+## 追加锚（本行以下为增补区）

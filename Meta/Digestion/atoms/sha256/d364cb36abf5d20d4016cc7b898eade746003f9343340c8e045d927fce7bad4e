@@ -1,0 +1,19 @@
+## 363. Sharp physical flag amplification under genuine recomputation
+
+Let $a_i,b_i>0$ be probability vectors and put
+
+$$
+c=\sum_i\sqrt{a_ib_i},\quad D_H=1-c,\quad
+w_i=\sqrt{a_ib_i}-cb_i,\quad H_i=w_i/\sqrt{b_i}.
+$$
+
+Then $\sum w_i=\sum\sqrt{b_i}H_i=0$, $\sum H_i^2=1-c^2$. For $s=\sqrt{1-t^2}$, $p_t=(t,s)^T$, $P_t=p_tp_t^*$, use the physical flag blocks
+
+$$
+\rho_i=a_iP_t,\quad M_i=\begin{pmatrix}b_i&tw_i\\tw_i&a_i\end{pmatrix},\quad
+\sigma_i=\sqrt{Q_\tau}M_i\sqrt{Q_\tau}.
+\tag{363.1}
+$$
+
+Exactly $\sum\rho_i=P_t$, $\sum M_i=I$, $\sum\sigma_i=Q_\tau$; reference positivity follows from $a_ib_i-t^2w_i^2>0$ for small $t$. Write $\mathcal M=\mathrm{id}_R\otimes\mathcal K$ for a classical flag channel, and distinguish the genuinely recomputed benchmark $Z=R_{\mathcal M\sigma,Q_\tau}(P_t)$ from $\mathcal M Y$.
+

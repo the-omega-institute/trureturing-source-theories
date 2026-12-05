@@ -1,0 +1,36 @@
+**Corollary 361.1 (Coherent obstruction and sharpness in the flat class).** For $D\ne0$ define
+
+$$
+\beta_A(D)=\frac{4\operatorname{Tr}\mathcal S_A(D)^2}{b_A(D)}.
+$$
+
+Then $0<\beta_A(D)\le1$, with $\beta_A(D)<1$ exactly when $[A,D]\ne0$, and
+
+$$
+\frac{4\|T\|_1^2}{G}\le4+2\beta_A(D)\le6.
+\tag{361.1}
+$$
+
+For $D=0$ the bound is four, or zero if also $W=0$ and $G>0$. Each fixed noncommuting choice has actual finite score below six eventually on the path of Theorem 360.1. Six is the sharp limiting constant for this entire specified flat family.
+
+Proof. Schatten Cauchy–Schwarz and $\operatorname{Tr}A=1$ give
+$\|\mathcal S_A(D)\sqrt A\|_1\le\sqrt{\operatorname{Tr}\mathcal S_A(D)^2}$ and $\|A^{-1/2}W\sqrt A\|_1\le\sqrt{E_W}$.
+Scalar Cauchy–Schwarz with denominator $k^2b_A(D)/2+E_W\le G$ proves (361.1). In an eigenbasis of $A$, the coefficients of the two quadratic forms are $1/(\sqrt a+\sqrt b)^2$ and $(\log a-\log b)/(a-b)$. The inequality
+
+$$
+\frac4{(\sqrt a+\sqrt b)^2}\le\frac{\log a-\log b}{a-b}
+\tag{361.2}
+$$
+
+has equality exactly at $a=b$. For $x=\sqrt{a/b}>1$ it is $\log x\ge2(x-1)/(x+1)$, whose difference has derivative $(x-1)^2/[x(x+1)^2]>0$; symmetry handles $x<1$. This proves strictness exactly on noncommuting entries.
+
+For sharpness choose $A=I/2$, $C=D=\operatorname{diag}(-1,1)$ and $W=kD$. Then $b_A(D)=4$, $E_W=4k^2$, $G=6k^2$ and $T=(3k/2)D$, giving limit six. Thus the coefficient-four positive-$g$, $A=B$ branch does not extend to all flat jets. A genuinely noncommuting example is $A=\operatorname{diag}(3/4,1/4)$, $C=D=\begin{psmallmatrix}0&1/4\\1/4&0\end{psmallmatrix}$, $W=kD$. Direct substitution gives
+
+$$
+\frac{4\|T\|_1^2}{G}=\frac{4(1+4/\sqrt3)^2}{2\log3+16/3}
+=5.81743643260905\ldots,\qquad
+\beta_A(D)=\frac4{(2+\sqrt3)\log3}<1.
+$$
+
+All these examples are physical states (360.1), completing the proof.
+

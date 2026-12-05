@@ -1,0 +1,48 @@
+**Theorem 364.2 (Exact half-trace and directional deficiency limits).** Define the binary experiments $\mathcal E_m=(\rho^{\otimes N},Y^{\otimes N})$ and $\mathcal E'_m=((\mathcal M\rho)^{\otimes N},Z^{\otimes N})$. For ordered binary experiments define $\delta(\mathcal A\to\mathcal B)=\inf_L\max_{i=1,2}d_{\rm tr}(L A_i,B_i)$ over one common CPTP channel on all registers. Then
+
+$$
+\begin{aligned}
+d_{\rm tr}(\mathcal E_{m,1},\mathcal E_{m,2})&\to0,\qquad
+d_{\rm tr}(\mathcal E'_{m,1},\mathcal E'_{m,2})\to T_\lambda=\sqrt{1-e^{-\alpha\lambda}},\\
+\delta(\mathcal E_m\to\mathcal E'_m)&\to T_\lambda/2,\qquad
+\delta(\mathcal E'_m\to\mathcal E_m)\to0.
+\end{aligned}
+\tag{364.7}
+$$
+
+The equal-prior optimal testing errors tend respectively to $1/2$ and $(1-T_\lambda)/2$. In particular $T_1/2=0.07369420959066195\ldots$.
+
+Proof. The original trace limit follows from (364.3) and Fuchs–van de Graaf. To prove the compressed trace limit, remove smoothing at full trace cost $O(N\mu)\to0$, and finite $\tau$ at tensor Bures cost $O(\sqrt{N\tau})\to0$ by (364.4). In the resulting pure two-flag model put $b'=(1-r,r)$, $w'=(rd(1-r),-rd(1-r))$, $h_g=w'_g/b'_g$. The source has flag weights $b'$ and conditional vector $p_t$; the benchmark's exact flag weights are $v_g=b'_g+2t^2s w'_g$.
+
+Replacing $v^{\otimes N}$ by $(b')^{\otimes N}$ changes trace distance by $o(1)$, because its one-copy classical chi-square divergence is $4t^4s^2E_r=O(rt^4)$ and the product divergence is $(1+\chi^2)^N-1\to0$; total variation is at most half its square root. Normalize the benchmark vector to $\gamma_g=y_g^0/\sqrt{v_g}$ and put $u_g=|\langle p_t,\gamma_g\rangle|$. Taking its component along $(s,-t)$ gives the exact identity
+
+$$
+1-u_g^2=\frac{t^2s^2[1+sh_g-\sqrt{1-t^2h_g^2}]^2}{1+2t^2sh_g}
+=t^2h_g^2(1+O(t^2)),
+\tag{364.8}
+$$
+
+uniformly for these bounded $h_g$, with value zero when $h_g=0$. Under the common product flag law, $t^2\sum_{j=1}^Nh_{g_j}^2$ has mean $Nt^2E_r\to\alpha\lambda$ and variance at most $Nt^4\sum_gb'_gh_g^4=O(Nrt^4)\to0$. Equation (364.8) and the quadratic logarithm remainder therefore imply $\prod_j u_{g_j}^2\to e^{-\alpha\lambda}$ in probability. Conditional states at each flag string are pure, so their exact half trace distance is $\sqrt{1-\prod_j u_{g_j}^2}$. Boundedness gives convergence of its expectation to $T_\lambda$. The physical perturbations remain negligible since $N\mu=O(r^{55})$ and $\sqrt{N\tau}=O(r^{19/2})$.
+
+For any common forward simulator $L$, trace contraction and the triangle inequality give
+
+$$
+d_{\rm tr}(\mathcal E'_{m,1},\mathcal E'_{m,2})
+\le2\max_i d_{\rm tr}(L\mathcal E_{m,i},\mathcal E'_{m,i})
++d_{\rm tr}(\mathcal E_{m,1},\mathcal E_{m,2}).
+$$
+
+This proves the forward lower bound. A constant channel preparing $(\mathcal E'_{m,1}+\mathcal E'_{m,2})/2$ has error exactly half the target half trace distance and attains the matching limit. A reverse constant channel preparing $Y^{\otimes N}$ has benchmark error zero and source error tending to zero. This proves both deficiencies, including their directions and factors of two.
+
+For completeness, the full-trace entropy scores on this path satisfy
+
+$$
+\|\rho-Y\|_1^2/\Delta\sim(4d^2/K)r\to0,\qquad
+\|\mathcal M\rho-Z\|_1^2/\Delta'\sim16r\to0.
+\tag{364.9}
+$$
+
+Indeed the ungrouped collapsed residual has off-diagonal $-tD_H\sqrt{a_ib_i}+O(t^3)$ and diagonal $O(t^2)$, hence total norm $2tD_Hc+O(t^2)=2trd+o(tr)$. Grouped residuals have off-diagonal $-tW_g$ and norm $2t\sum_g|W_g|+O(t^2)=4trd(1-r)+o(tr)$. The estimates are uniform after the flag normalization above; finite $\tau$ and smoothing cost $O(\sqrt\tau+\mu)=o(tr)$. Division by (364.2) proves (364.9).
+
+There is no conflict with the established exact ordinary reverse decoder. On grouped block $X_g$ its flag-$i$ output is $\sqrt{\sigma_i}(\sigma'_g)^{-1/2}X_g(\sigma'_g)^{-1/2}\sqrt{\sigma_i}$, where $\sigma'_g=\sum_{i\in g}\sigma_i$. Summing its Kraus squares gives the identity. Substituting the actual recomputed $Z_g=\sqrt{\sigma'_g}Q^{-1/2}P_\mu Q^{-1/2}\sqrt{\sigma'_g}$ gives $R_{\mathcal M}(Z)=Y$ exactly at every finite parameter. This reverse identity does not assert $Z=\mathcal M Y$, nor simultaneous source recovery.
+

@@ -1,0 +1,23 @@
+## 362. The signed correction when the retained mass is proportional to the squared perturbation
+
+For $a=1/2$, $h=k\sqrt{p(1-p)}$, $j\in\{+1,-1\}$, define
+
+$$
+\begin{aligned}
+b_j&=a-je,\quad c_j=-jk\sqrt p\,e,\quad
+M_j=\begin{pmatrix}b_j&c_j\\c_j&a\end{pmatrix},\\
+X_j&=\begin{pmatrix}p(a-jqe)&ah\\ah&a(1-p)\end{pmatrix},\quad
+P=\begin{pmatrix}p&h\\h&1-p\end{pmatrix},\\
+B_j&=\sqrt{Q_\tau}M_j\sqrt{Q_\tau},\qquad
+\rho=X_+\oplus X_-,\quad\sigma=B_+\oplus B_-.
+\end{aligned}
+\tag{362.1}
+$$
+
+These are (360.1), after permutation, with $t=\sqrt p$, $A=I/2$, $C=D=\operatorname{diag}(-1,1)$, $W=kD$. Exactly $\sum X_j=P$, $\sum M_j=I$, and
+
+$$
+\det X_j=qp(1-p)ab_j,\quad\det M_j=ab_j-k^2pe^2,\quad
+\det P=qp(1-p),\quad\det B_j=\tau(1-\tau)\det M_j.
+$$
+

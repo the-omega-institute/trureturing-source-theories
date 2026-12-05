@@ -1,0 +1,76 @@
+**Theorem 360.1 (Nonzero actual quartic loss in a flat family).** Unless $C=D=W=0$, one has $G>0$, and the actual faithful states (360.1) on $e=t$, $\tau=t^{20}$ satisfy
+
+$$
+\Delta=Gt^4+o(t^4)>0,\qquad
+\|\rho-Y\|_1=2\|T\|_1t^2+o(t^2),\qquad
+\frac{\|\rho-Y\|_1^2}{\Delta}\longrightarrow\frac{4\|T\|_1^2}{G}.
+\tag{360.4}
+$$
+
+These are aligned jets with quadratic coefficient $g=0$ in Theorem 351.1: its leading data are $B=A$, $R=A$, $Z=kA$, $U=V=W_{\rm leading}=0$, and $L=qA$. Its positive-$g$ conclusion cannot be divided by this vanishing coefficient.
+
+Proof. First justify the reference collapse with $A$ fixed faithful. Uniformly in a small fixed neighborhood of $\operatorname{diag}(A,A)$,
+
+$$
+\sqrt\sigma(Q_\tau^{-1/2}\otimes I)=K_0+O(\sqrt\tau),\qquad
+K_0=\begin{pmatrix}\sqrt{B_e}&B_e^{-1/2}teW\\0&\sqrt{F_{t,e}}\end{pmatrix}.
+\tag{360.5}
+$$
+
+For $a=\sqrt{\tau/(1-\tau)}$, the low invariant graph of $\begin{psmallmatrix}B_e&ateW\\ateW^*&a^2A\end{psmallmatrix}$ is $[aL;I]$, where
+$B_eL+teW=a^2L(teW^*L+A)$. Uniform invertibility gives $L=-B_e^{-1}teW+O(a^2)$. Orthogonal graph compression gives high block $B_e+O(a^2)$, low block $a^2(F_{t,e}+O(a^2))$, and projection rotation $O(a)$. Square-root calculus, or its block equations, proves (360.5). Logarithm calculus has error $O(a(1+|\log a|))$ after subtracting the limiting diagonal logarithms. The exact marginal cancels the scalar low logarithm against $\log Q_\tau$. Hence, writing $N_0=\|\rho-K_0(P_t\otimes I)K_0^*\|_1$,
+
+$$
+\begin{aligned}
+|\|\rho-Y\|_1-N_0|&=O(\sqrt\tau),\quad
+|\Delta-\Delta_0|=O(\sqrt\tau(1+|\log\tau|)),\\
+\Delta_0&=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P_t\log P_t
+-t^2\operatorname{Tr}(A+qeC)\log B_e-s^2\operatorname{Tr}A\log F_{t,e}.
+\end{aligned}
+\tag{360.6}
+$$
+
+Here $\Delta_0$ is a limit of physical losses, not relative entropy evaluated at $\tau=0$.
+
+The singular source needs a uniform entropy expansion. Put $\rho_0=P_t\otimes A$ and $H_t=qt^2|0\rangle\langle0|\otimes C$. Since $qt^2|0\rangle\langle0|\le P_t$,
+$-c_0\rho_0\le H_t\le c_0\rho_0$ for $c_0=\|A^{-1/2}CA^{-1/2}\|$. For $|e|c_0<1/2$, resolvents of $\rho_0+uH_t$ compare to those of $\rho_0$ by factors $1+O(|u|)$. Their tensor products compare the Hessian quadratic forms, even for indefinite $C$. Twice integrating the Hessian therefore gives remainder $O(|e|^3\mathcal H_t)$, uniformly in $t$, where
+
+$$
+\mathcal H_t=\operatorname{Tr}H_tD\log_{\rho_0}(H_t).
+$$
+
+Indeed, if $\lambda_\pm,u_\pm$ are the eigenpairs of $P_t$, $w_i=|\langle0,u_i\rangle|^2$, and $a_j$ are the eigenvalues of $A$, then
+
+$$
+\mathcal H_t=t^4q^2\sum_{i,l,j,m}w_iw_l|C_{jm}|^2
+\frac{\log(\lambda_i a_j)-\log(\lambda_l a_m)}{\lambda_i a_j-\lambda_l a_m}.
+\tag{360.7}
+$$
+
+Divided differences take continuous values. Since $\lambda_-=qt^2+O(t^4)$, $w_-=1+O(t^2)$ and $w_+=O(t^2)$, the low-low part divided by $t^2$ tends to $q b_A(C)$; the cross and high-high parts are $O(t^6(1+|\log t|))$ and $O(t^8)$. Thus
+
+$$
+\operatorname{Tr}\rho\log\rho-\operatorname{Tr}\rho_0\log\rho_0
+=eqt^2\operatorname{Tr}C\log A+\tfrac12e^2t^2[qb_A(C)+o(1)]+O(t^2|e|^3).
+\tag{360.8}
+$$
+
+The first derivative's $\log P_t$ term vanishes because $\operatorname{Tr}C=0$. Faithful environmental calculus gives
+
+$$
+\begin{aligned}
+\operatorname{Tr}(A+qeC)\log(A+eD)
+&=\operatorname{Tr}A\log A+qe\operatorname{Tr}C\log A
++e^2[q\operatorname{Tr}C\mathcal T_A(D)-b_A(D)/2]+O(e^3),\\
+\operatorname{Tr}A\log F_{t,e}
+&=\operatorname{Tr}A\log A-t^2e^2E_W+O(t^2|e|^3+t^4e^4).
+\end{aligned}
+\tag{360.9}
+$$
+
+Here $\operatorname{Tr}A\mathcal T_A(D)=\operatorname{Tr}D=0$ and $\operatorname{Tr}A D^2\log_A[D,D]=-b_A(D)$, by twice differentiating $\operatorname{Tr}(A+eD)\log(A+eD)$. Using $\operatorname{Tr}\rho_0\log\rho_0=\operatorname{Tr}P_t\log P_t+\operatorname{Tr}A\log A$, all linear terms cancel. Equations (360.6)–(360.9) give $\Delta_0/(t^2e^2)\to G$.
+
+Multiplication of the actual triangular return gives upper-right residual
+$kts[A-\sqrt{B_e}\sqrt F]-s^2B_e^{-1/2}teW\sqrt F=-teT+o(te)$.
+The diagonal residuals are $O(t^2|e|)$ and $O(t^2e^2)$, so the residual divided by $te$ tends to $\begin{psmallmatrix}0&-T\\-T^*&0\end{psmallmatrix}$ with norm $2\|T\|_1$. On $e=t,\tau=t^{20}$ the loss error is $O(t^{10}(1+|\log t|))=o(t^4)$ and the norm error is $o(t^2)$. Positive definiteness of $b_A$ and $k,q>0$ prove the assertion about $G$. This proves the theorem.
+

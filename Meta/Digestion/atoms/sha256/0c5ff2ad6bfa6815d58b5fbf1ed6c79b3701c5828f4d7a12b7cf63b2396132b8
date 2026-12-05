@@ -1,0 +1,45 @@
+## 360. Actual quartic loss in a flat coherent environmental family
+
+This batch continues §§353–359 without changing prior text. The retained space is $R=\mathbb C^2$; all spaces are finite dimensional, all logarithms are natural, and
+
+$$
+P=\operatorname{Tr}_E\rho,\quad Q=\operatorname{Tr}_E\sigma,\quad
+Y=\sqrt\sigma(Q^{-1/2}PQ^{-1/2}\otimes I_E)\sqrt\sigma,\quad
+\Delta=D(\rho\|\sigma)-D(P\|Q).
+$$
+
+The entropy score is $\|\rho-Y\|_1^2/\Delta$ with the **full** trace norm. Root fidelity is $F(X,Y)=\|\sqrt X\sqrt Y\|_1$, squared Bures distance is $d_B^2=2(1-F)$, and statistical distance is $d_{\rm tr}=\|X-Y\|_1/2$. These conventions also apply to the recomputed experiments below.
+
+Fix a faithful environmental density $A$, Hermitian trace-zero $D,C$, a complex matrix $W$ with $\operatorname{Tr}W=0$, and $0<k<1$. Put $q=1-k^2$, $s=\sqrt{1-t^2}$, and
+
+$$
+\begin{aligned}
+P_t&=\begin{pmatrix}t^2&kts\\kts&s^2\end{pmatrix},\qquad B_e=A+eD,\\
+\rho_{t,e}&=\begin{pmatrix}t^2(A+qeC)&ktsA\\ktsA&s^2A\end{pmatrix},\quad
+M_{t,e}=\begin{pmatrix}B_e&teW\\teW^*&A\end{pmatrix},\\
+Q_\tau&=\operatorname{diag}(1-\tau,\tau),\quad
+\sigma_{t,e,\tau}=(\sqrt{Q_\tau}\otimes I)M_{t,e}(\sqrt{Q_\tau}\otimes I).
+\end{aligned}
+\tag{360.1}
+$$
+
+Block order is retained coordinate first. The marginals are exactly $P_t,Q_\tau$ and both traces are one. The source Schur complement is $qt^2(A+eC)$; that of $M$ is
+
+$$
+F_{t,e}=A-t^2e^2W^*B_e^{-1}W.
+\tag{360.2}
+$$
+
+Consequently all four states are faithful for sufficiently small positive $t,\tau$ and $|e|$, since $\det P_t=qt^2(1-t^2)>0$.
+
+Write $\mathcal T_A=D\log_A$, and let $\mathcal S_A$ be the square-root derivative, characterized by $\sqrt A\mathcal S_A(H)+\mathcal S_A(H)\sqrt A=H$. Set
+
+$$
+\begin{aligned}
+b_A(H)&=\operatorname{Tr}H\mathcal T_A(H),\qquad E_W=\operatorname{Tr}W^*A^{-1}W,\\
+G&=\frac{k^2}{2}b_A(D)+\frac q2 b_A(C-D)+E_W,\\
+T&=k\mathcal S_A(D)\sqrt A+A^{-1/2}W\sqrt A.
+\end{aligned}
+\tag{360.3}
+$$
+
