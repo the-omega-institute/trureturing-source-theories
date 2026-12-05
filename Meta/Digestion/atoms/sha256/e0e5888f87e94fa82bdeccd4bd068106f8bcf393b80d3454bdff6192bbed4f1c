@@ -1,0 +1,22 @@
+**Theorem 380.1 (all bounded variable complex extra coherences stay below six).** For each fixed $0<k<1$ and finite $M_0$, there exists $r=r(k,M_0)>0$ such that for every $0<t,e<r$ and every complex traceless $Z\in M_2(\mathbb C)$ with $\|Z\|_{\rm HS}\le M_0$, the actual states of §372 with the sharp data of §377 are faithful, their actual loss is positive, and
+
+$$
+\Delta(Z)>\frac{\|\rho(Z)-Y\|_1^2}{6},\qquad
+\frac{\|\rho(Z)-Y\|_1^2}{\Delta(Z)}<6.
+\tag{380.1}
+$$
+
+No condition on $t/e$ or $e/t$, or on how $Z$ varies within the bounded ball, is imposed. In particular this includes inverse-logarithmic tuning toward zero.
+
+Proof. Lemma 372.2 gives a common faithful rectangle and fixes the actual $Y$ for all $Z$. Choose a fixed small $\delta_k>0$ such that $R(Z)$ is uniformly invertible whenever $\|Z\|_{\rm HS}\le\delta_k$, using $R(0)=R_*+O_k(t+e)$. The Hessian of $\|R(Z)\|_1^2/6$ is bounded there. Subtracting it from (379.1), integrating on the real segment from zero to $Z$, and using §§377–378 gives constants $a,b,c>0$ with
+
+$$
+F(Z)\ge a(t^2+e^2)-b(t+e)\|Z\|_{\rm HS}
++c\log(t^{-2})\|Z\|_{\rm HS}^2.
+\tag{380.2}
+$$
+
+Completing the square loses at most $b^2(t+e)^2/[4c\log(t^{-2})]$, which is $o(t^2+e^2)$ uniformly in $e$, since $(t+e)^2\le2(t^2+e^2)$. Hence $F(Z)>0$ throughout this ball.
+
+For $\delta_k\le\|Z\|_{\rm HS}\le M_0$, integrate the loss Hessian alone along the same segment. Its gradient at zero is uniformly bounded by §378, and its value at zero tends to $6k^2$. Thus its normalized value grows at least as $c\delta_k^2\log(t^{-2})-C_{k,M_0}$, uniformly on this annulus. Meanwhile $R(Z)=R(0)+J_Z$ has uniformly bounded trace norm. It follows that $F(Z)>0$ there too. If $M_0<\delta_k$ this second step is unnecessary. Since $\Delta/(t^2e^2)=F(Z)+\|R(Z)\|_1^2/6$, strict positivity also follows even if the residual vanishes. $\square$
+

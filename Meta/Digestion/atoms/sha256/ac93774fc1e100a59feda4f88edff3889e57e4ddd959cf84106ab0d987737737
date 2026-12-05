@@ -1,0 +1,20 @@
+**Lemma 372.2 (normalization, faithfulness and fixed marginal).** For all sufficiently small positive $t,e$, the two joint states and $P_t,Q_\tau$ are faithful densities, with exactly $\operatorname{Tr}_E\rho=P_t$ and $\operatorname{Tr}_E\sigma=Q_\tau$. The assertion is uniform for $\|Z\|_{\rm HS}\le M_0$ for any fixed finite $M_0$, with the other data fixed. The actual $Y$ is independent of $Z$.
+
+Proof. Trace-zero directions give the two marginal identities exactly, hence both normalizations. Also $\det P_t=qt^2s^2>0$. With the bottom pivot $s^2A_t$, the source Schur complement divided by $t^2$ is exactly
+
+$$
+qC_e-\frac{ke}{s}(Z+Z^*)-\frac{e^2}{s^2}ZA_t^{-1}Z^*.
+\tag{372.2}
+$$
+
+The reference Schur complement with top pivot $B_e$ is
+
+$$
+F=A+teU-t^2e^2W^*B_e^{-1}W.
+\tag{372.3}
+$$
+
+These converge uniformly to $qA$ and $A$, respectively; the pivots remain positive. Congruence by the invertible $\sqrt{Q_\tau}\otimes I$ proves reference faithfulness. Finally $P_t$ and $\sigma$ are independent of $Z$, so their actual Petz return is too. This uses trace-zero $Z$, not a marginal relaxation. $\square$
+
+The lower directions are independent normalized chemical tangents: for traceless Hermitian $V$, $H=D\log_A[V]$ has $\operatorname{Tr}AH=0$ and $D\exp_{\log A}[H]=V$. Thus $U,V$ are changes of the actual environmental blocks, including noncommuting changes; chemical fields are not substituted for densities.
+

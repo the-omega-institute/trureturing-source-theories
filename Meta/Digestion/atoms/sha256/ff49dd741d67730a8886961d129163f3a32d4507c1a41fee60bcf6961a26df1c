@@ -1,0 +1,44 @@
+**Theorem 376.1 (branch coefficient and noncommuting strictness).** If $D\ne0$, set $\beta_A(D)=4\operatorname{Tr}S^2/b_A(D)$. Then $0<\beta_A(D)\le1$, with strict inequality exactly when $[A,D]\ne0$, and
+
+$$
+\|R\|_1^2\le(4+2\beta_A(D))G.
+\tag{376.1}
+$$
+
+If $D=0$, the coefficient is four. In particular, when $G>0$ and $[A,D]\ne0$, there is $r>0$ such that for every $0<t,e<r$ the actual score is at most $5+\beta_A(D)<6$ on the faithful reference schedule of §372. When $D=0,G>0$, it is eventually at most five.
+
+Proof. In an eigenbasis of $A$, the square-root and BKM coefficients satisfy
+
+$$
+\frac4{(\sqrt a+\sqrt b)^2}\le\frac{\log a-\log b}{a-b},
+\tag{376.2}
+$$
+
+strictly for $a\ne b$. For $x=\sqrt{a/b}>1$ this is $\log x\ge2(x-1)/(x+1)$; the difference has derivative $(x-1)^2/[x(x+1)^2]>0$ and is zero at one. Symmetry handles $x<1$. Summing proves the assertion about $\beta$.
+
+Test $R$ against any Hermitian contraction $H=\left(\begin{smallmatrix}H_{00}&B\\B^*&J\end{smallmatrix}\right)$. Its lower-right contraction condition implies
+
+$$
+x=\operatorname{Tr}AB^*B\ge0,\quad y=\operatorname{Tr}AJ^2\ge0,\quad x+y\le1.
+$$
+
+Hilbert–Schmidt Cauchy–Schwarz bounds the two $T$ terms by $\sqrt{x\operatorname{Tr}S^2}$ and $\sqrt{xE_W}$. For $H_d=V-U$, BKM duality and logarithmic mean at most arithmetic mean give
+
+$$
+|\operatorname{Tr}JH_d|\le\sqrt{b_A(H_d)\operatorname{Tr}J\mathcal K_A(J)}
+\le\sqrt{b_A(H_d)y},\quad
+\mathcal K_A(J)=\int_0^1 A^uJA^{1-u}\,du.
+$$
+
+With $d=k^2b_A(D)/2$, $j=b_A(H_d)/2$, one obtains
+
+$$
+\begin{aligned}
+|\operatorname{Tr}HR|&\le\sqrt{2\beta xd}+\sqrt{4xE_W}+\sqrt{2yj},\\
+|\operatorname{Tr}HR|^2&\le[(4+2\beta)x+2y](d+E_W+j)
+\le(4+2\beta)G.
+\end{aligned}
+$$
+
+The unused $qb_A(C-D)/2$ is nonnegative. Supremize over $H$. If $D=0$, omit the first term and use $4x+2y\le4$. The true finite-state consequences follow from the uniform limits of §375, leaving a gap of $1-\beta>0$, or one when $D=0$. No numerical radius is certified. The same joint contraction controls both lower chemical mismatch and off-diagonal return error; separately optimizing them would overcount. $\square$
+

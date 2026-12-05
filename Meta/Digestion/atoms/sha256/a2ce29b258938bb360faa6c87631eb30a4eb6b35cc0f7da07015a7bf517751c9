@@ -1,0 +1,41 @@
+**Lemma 373.1 (controlled collapse).** In the fixed faithful neighborhood of §372, put
+
+$$
+K_0=\begin{pmatrix}\sqrt{B_e}&B_e^{-1/2}teW\\0&\sqrt F\end{pmatrix},\qquad
+N_0=\|\rho-K_0(P_t\otimes I)K_0^*\|_1,
+$$
+
+$$
+\Delta_0=\operatorname{Tr}\rho\log\rho-\operatorname{Tr}P_t\log P_t
+-t^2\operatorname{Tr}(k^2A_t+qC_e)\log B_e-s^2\operatorname{Tr}A_t\log F.
+\tag{373.1}
+$$
+
+Uniformly for small $t,e$ and bounded $Z$,
+
+$$
+\sqrt\sigma(Q_\tau^{-1/2}\otimes I)=K_0+O(\sqrt\tau),\quad
+|N-N_0|=O(\sqrt\tau),\quad
+|\Delta-\Delta_0|=O(\sqrt\tau(1+|\log\tau|)).
+\tag{373.2}
+$$
+
+Proof. The graph/root argument in IV §360 applies to $M$ with lower block $A+teU$. Write $a_0=\sqrt{\tau/(1-\tau)}$ and divide $\sigma$ by $1-\tau$. The low invariant graph $[a_0L;I]$ solves
+
+$$
+B_eL+teW=a_0^2L(teW^*L+A+teU),\qquad
+L=-B_e^{-1}teW+O(a_0^2).
+$$
+
+All environmental inverses have fixed spectral floors. Orthogonal graph compression gives high block $B_e+O(a_0^2)$, low block $a_0^2(F+O(a_0^2))$, and projection rotation $O(a_0)$. Logarithm calculus costs $O(a_0(1+|\log a_0|))$ after subtracting the low scalar logarithm. The root block equations give the first estimate. The exact marginal identities cancel the scalar low logarithm against $\log Q_\tau$, giving the last estimate. Multiplication and trace-norm continuity give the middle one. The same constants work on every bounded $Z$ set. $\square$
+
+In particular,
+
+$$
+\frac{\sqrt\tau(1+|\log\tau|)}{t^2e^2}
+=(te)^4(1+12|\log(te)|)\longrightarrow0
+\tag{373.3}
+$$
+
+on every joint path $t,e\downarrow0$. The collapsed expressions are controlled limits of positive-reference quantities, not entropy evaluations at $\tau=0$.
+

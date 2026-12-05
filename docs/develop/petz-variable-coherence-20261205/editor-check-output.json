@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "exact_checks": [
+    "small-root coefficient identity through p^2",
+    "strict beta scalar derivative",
+    "trace-norm derivative -8kz"
+  ],
+  "physical_decimal_cases": [
+    {
+      "t": "0.02",
+      "e": "0.03",
+      "scale": "0.0",
+      "score": "5.9935636418439374014030062990766458",
+      "positive_F": "0.002323246714233397739953",
+      "hessian_over_log_HS2": "4.461740912172",
+      "gradient_cancellation_over_t_plus_e": "0.025389323423163"
+    },
+    {
+      "t": "0.02",
+      "e": "0.03",
+      "scale": "0.127811109318",
+      "score": "5.7645856642873518104190400744405518",
+      "positive_F": "0.09351164508245474847143",
+      "hessian_over_log_HS2": "4.46214020456",
+      "gradient_cancellation_over_t_plus_e": "0.025389323423163"
+    },
+    {
+      "t": "0.02",
+      "e": "0.03",
+      "scale": "1.0",
+      "score": "2.2658139214309045039196206112050605",
+      "positive_F": "5.564060162880700003395",
+      "hessian_over_log_HS2": "4.4677468066504",
+      "gradient_cancellation_over_t_plus_e": "0.025389323423163"
+    },
+    {
+      "t": "0.00001",
+      "e": "0.01",
+      "scale": "0.0",
+      "score": "5.9993999197258781516309451574199058",
+      "positive_F": "0.0002161009351917141843867",
+      "hessian_over_log_HS2": "4.1551067402311",
+      "gradient_cancellation_over_t_plus_e": "0.0015982648995967"
+    },
+    {
+      "t": "0.00001",
+      "e": "0.01",
+      "scale": "0.0434294481903",
+      "score": "5.9197617497959695502296714826806741",
+      "positive_F": "0.02985488692812681100187",
+      "hessian_over_log_HS2": "4.1551113787516",
+      "gradient_cancellation_over_t_plus_e": "0.0015982648995967"
+    },
+    {
+      "t": "0.00001",
+      "e": "0.01",
+      "scale": "1.0",
+      "score": "1.062071429713599937175472939487224",
+      "positive_F": "15.68053446200723243611",
+      "hessian_over_log_HS2": "4.1553310178645",
+      "gradient_cancellation_over_t_plus_e": "0.0015982648995967"
+    },
+    {
+      "t": "0.01",
+      "e": "0.000001",
+      "scale": "0.0",
+      "score": "5.9997438742414490263535552055349219",
+      "positive_F": "0.00009219716094303190339402",
+      "hessian_over_log_HS2": "4.3868831000353",
+      "gradient_cancellation_over_t_plus_e": "0.043845719157195"
+    },
+    {
+      "t": "0.01",
+      "e": "0.000001",
+      "scale": "0.108573620476",
+      "score": "5.803456515367091092981486784128557",
+      "positive_F": "0.07676004037286936640278",
+      "hessian_over_log_HS2": "4.3868831000356",
+      "gradient_cancellation_over_t_plus_e": "0.043845719157195"
+    },
+    {
+      "t": "0.01",
+      "e": "0.000001",
+      "scale": "1.0",
+      "score": "2.0543010428328873573235767993531925",
+      "positive_F": "6.475958862085223893054",
+      "hessian_over_log_HS2": "4.3868831000409",
+      "gradient_cancellation_over_t_plus_e": "0.043845719157195"
+    },
+    {
+      "t": "0.0003",
+      "e": "0.00002",
+      "scale": "0.0",
+      "score": "5.9999997671998046830302170087426477",
+      "positive_F": "8.380806378825675922362e-8",
+      "hessian_over_log_HS2": "4.2194511431579",
+      "gradient_cancellation_over_t_plus_e": "0.0024447319799346"
+    },
+    {
+      "t": "0.0003",
+      "e": "0.00002",
+      "scale": "0.0616391470307",
+      "score": "5.8873496603741742626439005480974543",
+      "positive_F": "0.04247825315166510735475",
+      "hessian_over_log_HS2": "4.219451143196",
+      "gradient_cancellation_over_t_plus_e": "0.0024447319799346"
+    },
+    {
+      "t": "0.0003",
+      "e": "0.00002",
+      "scale": "1.0",
+      "score": "1.3934731395858352430951510497996163",
+      "positive_F": "11.14719144431002443907",
+      "hessian_over_log_HS2": "4.2194511444273",
+      "gradient_cancellation_over_t_plus_e": "0.0024447319799346"
+    }
+  ],
+  "decimal_precision": 240,
+  "scope": "Diagnostics only; no interval, Lean or universal numerical proof"
+}

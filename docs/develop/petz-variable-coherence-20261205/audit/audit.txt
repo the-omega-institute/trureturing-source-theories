@@ -1,0 +1,434 @@
+INDEPENDENT MATHEMATICAL AUDIT — 2026-12-05
+Verdict: APPROVE the bounded-variable-Z theorem in its stated sharp branch.
+
+The decisive premises survive independent derivation. I found no invalid
+inherited assumption or omitted remainder that invalidates this theorem.
+The approval is ordinary finite-dimensional mathematics, not Lean/kernel
+verification, official acceptance, a strict-excess example, or a proof of
+the unrestricted C(2)=6 conjecture.
+
+EXACT SCOPE APPROVED
+
+For every FIXED k in (0,1) and every fixed finite M>=0, there is a radius
+r=r(k,M)>0 such that for ALL 0<t,e<r and ALL complex 2-by-2 matrices Z with
+Tr Z=0 and ||Z||_HS<=M, the actual faithful physical family in the original
+proof, specialized to
+
+  A=I/2, C=D=diag(-1,1), W=kD, U=V=0, tau=(te)^12,
+
+has true loss Delta(Z)>0 and actual full-trace-norm ordinary Petz score
+||rho(Z)-Y||_1^2/Delta(Z)<6. Z can be an arbitrary function of t,e, with
+no regularity or relative-rate restriction. The radius is uniform in Z.
+Neither uniformity as k tends to an endpoint nor a common radius for
+unbounded M is asserted.
+
+1. MATERIAL READ AND PRIMARY-SOURCE RECONCILIATION
+
+Both assigned manuscripts were read in full:
+  ../petz-variable-coherence-no-excess-20261205/proof.txt
+  SHA256 29cb6722989c7b728f85501933cbfc86f67f9d9bd8be835788237d4aa38dc530.
+  ../petz-strict-physical-direction-20261205/proof.txt
+  SHA256 7753333a3896dfd2d098f7067742384ea912806baa25684ed371d814b6aab24c.
+The original check.py and provenance.json were also inspected, but were
+not imported or executed: importing that checker would write its own
+checks.json outside this audit's write root.
+
+Read-only git show, with GIT_NO_LAZY_FETCH=1 and GIT_OPTIONAL_LOCKS=0,
+read the specified objects; neither repository was synchronized or changed:
+  Main 9421942dbd5dc6c552c260985ac3447ff267ed5b
+  Theory 79d29999d346bd10620123527cfc1f872f3936d2.
+Both observed HEADs matched these pins. All source conclusions here refer
+to pinned bytes, independent of a subsequent checkout advance.
+
+Pinned primary sources checked:
+* Theory ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md,
+  Definition 2.1: actual marginal, natural logarithm, full unhalved norm,
+  ordinary return, and true relative-entropy deficit. Its factor order
+  differs by a tensor permutation only.
+  SHA256 62dc6d586d3401efda8804165990de1eb2cf9bd31974cad63f6af8d4b57b5de8.
+* Theory ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md,
+  especially sections 360-362, pinned lines 4136-4398. In particular,
+  (362.3) explicitly states a UNIFORM TWO-VARIABLE expansion, even though
+  the proposition applies it to p=re^2. This is not inferred merely from
+  a one-path theorem. Its proof's crucial e^2 remainder factor is rederived
+  below. Sections 318-319 and 366-370 supply context and retain the open
+  general strict-seed/C(2) target; they do not supply an above-six seed.
+  SHA256 c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1.
+* Main D5/S3/Quantum/Recovery/ReferencePetzChannel.lean,
+  completed_reference_petz_channel, pinned lines 108-125: the completed
+  channel uses the usual supported inverse-root formula. Here Q is
+  faithful at every finite t,e, so its completion term is zero. This
+  declaration was read, not compiled; it is not being used as an asserted
+  formal verification of the present analytic estimates.
+  SHA256 4234b51641421985a60effc013cafe40496303efac95fa43476be24a37d100aa.
+
+The baseline coefficients, graph collapse and entropy method retain the
+attribution in the original manuscript and pinned sections 360-362. The
+finite-rate cancellation and bounded-variable-Z argument belong to the
+new manuscript. This audit independently checks them; it does not reassign
+their authorship or claim an external literature-priority search.
+
+2. THE PHYSICAL FAMILY AND THE EXACT COMPARISON FUNCTION
+
+Write a=1/2, q=1-k^2, p=t^2, s=sqrt(1-p), and retained-first block order.
+The ACTUAL source and reference are
+
+  rho(Z)=[[p(aI+qeD), a k t s I+teZ],
+          [a k t s I+teZ*,       a s^2 I]],
+  M=[[aI+eD, kteD],[kteD,aI]],
+  Q=diag(1-tau,tau), sigma=(sqrt(Q) tensor I)M(sqrt(Q) tensor I).
+
+Their actual partial traces are exactly P=[[p,kts],[kts,1-p]] and Q.
+Tr Z=0 is essential here; it includes both real and imaginary trace.
+All traces are one. det P=q p(1-p)>0. The source bottom-pivot Schur
+complement, divided by p, is EXACTLY
+
+  q(aI+eD) - (ke/s)(Z+Z*) - (e^2/s^2) Z(aI)^-1 Z*.
+
+For ||Z||_HS<=M and t bounded away from 1, this tends uniformly to qaI
+as e->0. The reference Schur complement is
+
+  F=aI-k^2 p e^2 D(aI+eD)^-1 D,
+
+uniformly close to aI. Thus rho,sigma,P,Q are all faithful for sufficiently
+small positive t,e, uniformly in Z. The actual return
+
+  Y=sqrt(sigma)(Q^-1/2 P Q^-1/2 tensor I)sqrt(sigma)
+
+is also a faithful normalized density and is independent of Z. No claim
+that its retained marginal equals P is needed or made. The loss used is
+
+  Delta(Z)=Tr rho(Z)(log rho(Z)-log sigma)-Tr P(log P-log Q).
+
+In particular, the reference term is linear in rho as Z changes, and the
+retained entropy term is constant. With
+
+  J_Z=[[0,Z],[Z*,0]], R(Z)=(rho(Z)-Y)/(te)=R0+J_Z,
+  L(Z)=Delta(Z)/(t^2e^2), Fcomp(Z)=L(Z)-||R(Z)||_1^2/6,
+
+these are exact finite-parameter identities. Fcomp>0 implies Delta>0
+directly, including any point where R happens to vanish. The proof's
+mention of equality in data processing is therefore dispensable.
+
+3. REFERENCE COLLAPSE DOES NOT LOSE UNIFORMITY IN t/e
+
+In flag d=+/-1 let b=a+de, c=d k t e, f=a-c^2/b. The scalar reference
+block is S_d=[[u b,sqrt(u tau)c],[sqrt(u tau)c,tau a]], u=1-tau.
+The elementary exact square-root formula is
+
+  sqrt(S_d)=(S_d+sqrt(det S_d)I)/sqrt(Tr S_d+2sqrt(det S_d)),
+  det S_d=u tau b f.
+
+Multiplying by diag(u^-1/2,tau^-1/2) gives, uniformly on b,f>=c0>0,
+
+  K_d=K_d^0+O(sqrt(tau)),
+  K_d^0=[[sqrt(b),c/sqrt(b)],[0,sqrt(f)]].
+
+The logarithmic divided difference for S_d is O(1+|log tau|); its
+off-diagonal log entry is O(sqrt(tau) te(1+|log tau|)). Its diagonal
+entries, after subtraction of log u and log tau, tend to log b and
+log f, with a safe matrix error O(sqrt(tau)(1+|log tau|)). Exact
+marginals cancel both scalar log Q terms. Consequently the original
+collapsed N0,Delta0 have the stated safe errors
+
+  |N-N0|=O(sqrt(tau)),
+  |Delta-Delta0|=O(sqrt(tau)(1+|log tau|)).
+
+For tau=(te)^12 their errors in Fcomp are bounded by
+O((te)^4(1+|log(te)|))+O((te)^5). These are o(e^2+p) on the entire
+joint neighborhood: e^2+p>=2te and x^3|log x|->0 as x=te->0.
+Also R0 differs from its collapsed version by O((te)^5).
+No comparison of t and e, or singular-reference entropy evaluation, occurs.
+
+4. INDEPENDENT BASELINE: THE POSITIVE e^2+p MARGIN
+
+The source flag X(h), h=de, has trace a+qph and determinant
+q p(1-p)a(a+h). Its low eigenvalue is p times a positive analytic
+function of p,h. Solving its characteristic polynomial gives
+
+  lambda_X(h)=q(a+h)p-qk^2(a+h)p^2
+      -q^2 k^2(a+h)(2a+h)p^3/a+O(p^4).
+
+The small eigenvalue of P is
+  lambda_P=qp-qk^2p^2-2q^2k^2p^3+O(p^4).
+It follows EXACTLY at the analytic-function level that
+
+  delta(h)=lambda_X(h)-(a+h)lambda_P=p^3 R(p,h), R(p,0)=0,
+  delta(+e)+delta(-e)=O(p^3e^2), delta(+/-e)=O(p^3|e|).
+
+The explicit leading p^3 difference is
+  -q^2 k^2(a+h)h p^3/a,
+whose flag sum is -2q^2k^2 e^2p^3/a. Thus a log p error really is
+present at higher order, but only with p^3e^2, not p^2e^2 or p^3 alone.
+
+For x log x, the common log lambda_P multiplies the summed delta;
+the differing log(a+h) multiplies delta times an additional O(e).
+The quadratic low-eigenvalue Taylor error is O(p^5e^2). The large
+eigenvalues are
+  a(1-lambda_P)+h(qp-lambda_P)-delta(h).
+Their summed smooth error is O(p^3e^2), since qp-lambda_P=O(p^2)
+and the opposite linear h terms cancel. Therefore
+
+  Ssrc(p,e)-Ssrc(p,0)
+    =lambda_P H(e)+O(p^3e^2(1+|log p|)),
+  H(e)=sum_(d=+/-1)(a+de)log((a+de)/a)
+      =2e^2+(4/3)e^4+O(e^6).
+
+This justifies the essential e^2 factor on every joint rate. Combining
+with the exact upper and lower reference terms yields
+
+  Delta0/(k^2 p e^2)
+    =6+20e^2-(4+2q)p+O(e^4+pe^2+p^2(1+|log p|)).
+
+For completeness, the separate reference contributions start as
+  -p sum(a+qde)log((a+de)/a)
+     =p[(2-4q)e^2+(4-16q/3)e^4+O(e^6)],
+  -a(1-p)sum log((a-k^2pe^2/(a+de))/a)
+     =4k^2pe^2+16k^2pe^4-4k^2p^2e^2
+        +O(pe^6+p^2e^4).
+
+The exact residual entries are obtained by multiplying K_d^0 P K_d^0*.
+After division by kte, their diagonal difference is sqrt(p) times an
+analytic function of p,e, and their off-diagonal entry is analytic.
+Its limit at p=e=0 is -3d/2; each normalized determinant is strictly
+negative in a neighborhood. Thus the squared total normalized norm
+is analytic in p,e and even in e, with positive radicands for the
+two flag trace norms. The actual axes, computed from these entries, are
+
+  at e=0: 4(1+2sqrt(1-p))^2(1-qp),
+  at p=0: 4T(e)^2/e^2,
+  T(e)=sqrt(a)[(a+2e)/sqrt(a+e)-(a-2e)/sqrt(a-e)]
+      =3e+(7/2)e^3+O(e^5).
+
+Consequently
+  N0^2/(k^2pe^2)=36+84e^2-(24+36q)p+O(e^4+pe^2+p^2).
+
+Subtracting rather than dividing is particularly transparent:
+
+  Fcomp(0)=6k^2e^2+4k^2q p
+    +O_k(e^4+pe^2+p^2(1+|log p|))
+    +O_k((te)^4(1+|log(te)|)+(te)^5).
+
+Each remainder divided by e^2+p tends uniformly to zero. In particular
+p^2|log p|/(e^2+p)<=p|log p|. For fixed k in (0,1), the positive
+coefficients 6k^2 and 4k^2q give Fcomp(0)>=c_k(e^2+t^2).
+Also direct residual expansion gives
+  R0=[[0,-3kD/2],[-3kD/2,0]]+O_k(t+e).
+These are the two baseline premises needed by the new proof.
+
+5. INDEPENDENT DIVIDED-LOG SLOPE AND TRACE-NORM DERIVATIVE
+
+Let the real diagonal part of Z be zD, i.e.
+z=Re(Z_11-Z_00)/2. At Z=0 the source and reference are real and
+block diagonal in the environmental label. Off-diagonal environmental
+entries and imaginary diagonal entries therefore pair to zero in the
+loss derivative. The exact scaled derivative is
+
+  DL(0)[Z]=(2z/(te)) sum_d d(log rho_d-log sigma_d)_01.
+
+Put mu_+=a+O(p), mu_-=p L_-(p,h) for the source flag, with
+L_-(0,h)=q(a+h). Both mu_+ and L_- are positive analytic functions
+with uniform floors near p=h=0. The logarithmic divided difference
+has the factored representation
+
+  phi(p,h)=(log mu_+-log L_-+log(p^-1))/(mu_+-pL_-).
+
+It follows, including its h derivative, that
+  phi(p,h)=[log a-log(q(a+h))+log(p^-1)]/a
+      +O_k(p(1+|log p|)).
+The bound for the h derivative is what permits subtracting opposite
+flags before division by e. Without that derivative bound a claimed
+all-relative-rate slope would have an unjustified 1/e loss. It is
+valid here by analyticity of the factored coefficients.
+
+Since (log rho_d)_01=a k t s phi(p,de),
+  sum_d d(log rho_d)_01
+    =-kts log((a+e)/(a-e))+O_k(te p(1+|log p|)).
+The actual reference contribution to the scaled slope is
+O_k(|z|sqrt(tau)(1+|log tau|)), as checked above. Therefore
+
+  DL(0)[Z]=-8kz
+    +O_k((e^2+p(1+|log p|)+sqrt(tau)(1+|log tau|))|z|)
+    =-8kz+O_k((t+e)||Z||_HS).
+
+For the limiting residual Rinf, ||Rinf||_1=6k and
+  sign(Rinf)=[[0,-D],[-D,0]].
+Thus D||Rinf||_1[J_Z]=Tr sign(Rinf)J_Z=-4z and
+  D(||Rinf||_1^2/6)[J_Z]=(6k/3)(-4z)=-8kz.
+Rinf is invertible, with eigenvalues +/-3k/2. The sign function,
+trace norm and squared norm are smooth with bounded derivatives in
+a fixed neighborhood; repeated nonzero eigenvalues cause no problem.
+The O(t+e) residual estimate therefore proves
+
+  |DFcomp(0)[Z]|<=C_k(t+e)||Z||_HS.
+
+Both slopes have the same sign and factor; there is no surviving
+order-one linear advantage that a shrinking Z could exploit.
+
+6. UNIFORM LOGARITHMIC HESSIAN IN EVERY COMPLEX DIRECTION
+
+Let rho_star=P tensor aI and L_t=[[t sqrt(q),kt],[0,s]], so P=L_t L_t*.
+Under congruence by L_t^-1 tensor I, the coefficient of e in rho(Z)
+is EXACTLY
+
+  [[D-k(Z+Z*)/(qs), Z/(s sqrt(q))],
+   [Z*/(s sqrt(q)),                       0]],
+
+while rho_star becomes I tensor aI. This is uniformly bounded for
+||Z||_HS<=M and small t. Hence
+  (1-C_{k,M}e)rho_star<=rho(Z)<=(1+C_{k,M}e)rho_star.
+This also verifies physical positivity on every segment [0,Z].
+
+For any complex traceless direction H the EXACT Hessian is
+  D^2 L(Z)[H,H]=Tr J_H Dlog_(rho(Z))[J_H].
+The reference and marginal terms add no Hessian. Use the log resolvent
+integral. If X<=b A with b>=1, then for every u>0,
+  (X+uI)^-1 >= b^-1(A+uI)^-1.
+Vectorization writes the quadratic integrand as a positive tensor
+product of these two resolvents. Tensor-product order yields a factor
+b^-2. This argument is valid for INDEFINITE J_H; it does not assume
+that a product of noncommuting positive matrices preserves order.
+
+Diagonalize P by a real rotation through theta=O_k(t), with the low
+coordinate first. The low-high block of J_H becomes EXACTLY
+  B=cos(theta)^2 H-sin(theta)^2 H*.
+Thus ||B||_HS>=(1-O_k(t^2))||H||_HS, for every complex H.
+At rho_star the two retained eigenvalues are lambda_-/2 and lambda_+/2,
+each repeated twice, and their logarithmic divided difference is
+  2 log(lambda_+/lambda_-)/(lambda_+-lambda_-)
+    =2log(p^-1)+O_k(1+p|log p|).
+The two adjoint low-high blocks contribute twice this value times
+||B||_HS^2; all other Hessian terms are nonnegative. Consequently
+
+  D^2 L(Z)[H,H] >= c_{k,M}log(t^-2)||H||_HS^2
+
+uniformly over the full bounded Z ball, for sufficiently small t,e.
+The leading lower coefficient can in fact approach 4 as t,e->0;
+only a fixed positive coefficient is needed. This proves the claimed
+coercivity on all six real dimensions of traceless complex 2-by-2 H,
+not just Hermitian, commuting or real diagonal perturbations.
+
+7. THE UNIFORM STRICT SIGN FOLLOWS
+
+Choose delta_k>0 small enough that R0+J_Z stays uniformly invertible
+for ||Z||_HS<=delta_k. In this ball D^2(||R||_1^2/6) is bounded.
+For sufficiently small t its subtraction from the logarithmic loss
+Hessian leaves a positive multiple of log(t^-2). Taylor integration
+along the actual physical segment therefore gives, u=||Z||_HS,
+
+  Fcomp(Z)>=c_k(e^2+t^2)-C_k(t+e)u+c'_k log(t^-2)u^2.
+
+Completing the square costs at most
+  C_k^2(t+e)^2/(4c'_k log(t^-2))
+  <=C''_k(e^2+t^2)/log(t^-2).
+This is uniformly o(e^2+t^2), so Fcomp>0 throughout the ball for all
+small positive t,e, without any rule restricting u to a selected rate.
+
+If delta_k<=||Z||_HS<=M, integrate the LOSS Hessian alone. Its value
+at zero tends to 6k^2 and its gradient there is bounded, so
+  L(Z)>=-C_{k,M}+c_{k,M}delta_k^2 log(t^-2).
+Meanwhile ||R0+J_Z||_1<=C_k+2sqrt(2)M, uniformly. Thus Fcomp>0
+on the outer annulus for all sufficiently small t,e as well. If M is
+smaller than delta_k this annulus is simply empty. These two regions
+prove exactly the uniform quantifier stated at the start of this audit.
+
+8. REVIEW OF THE REST OF THE ORIGINAL MANUSCRIPT
+
+No additional invalid premise was found in its stated conditional
+claims. The general source Schur complement and fixed marginal
+identities are exact. Its source relative-bound congruence is valid
+for arbitrary complex Z. The resolvent tensor argument controls the
+entropy Taylor remainder even for indefinite perturbations and a
+vanishing retained eigenvalue; no inverse small-eigenvalue Taylor
+remainder is silently assumed bounded.
+
+For FIXED nonzero Z, rotating P makes the source perturbation's
+low-high block tZ+O(t^3). At environmental eigenvalues a_i,a_j the
+log divided difference has leading log(t^-2)/a_j. Summing the two
+adjoint blocks gives Hessian 2t^2 Tr(ZA^-1Z*)log(t^-2)+O(t^2).
+The Taylor factor 1/2 gives exactly the original claimed positive
+loss coefficient, with relative remainder O(e)+O(1/log(t^-2)).
+That fixed-Z argument alone would NOT treat shrinking Z; the new
+gradient/Hessian argument above genuinely fills that gap in the sharp
+branch rather than asserting uniformity of the fixed-Z asymptotic.
+
+For Z=0, the low-low and high-high source Hessian limits are
+q b_A(C) and b_A(V). Expanding both reference logarithms gives the
+original coefficient
+  G=(k^2/2)b_A(D)+(q/2)b_A(C-D)+Tr(W^* A^-1 W)
+       +(1/2)b_A(V-U).
+The residual limit is [[0,-T],[-T*,V-U]] with the stated T.
+
+The bound 4+2 beta is consistent with a SINGLE Hermitian contraction:
+its lower-right condition is B*B+J^2<=I, hence
+x=Tr A B*B, y=Tr A J^2 satisfy x+y<=1. The three source/reference
+terms are bounded by sqrt(2 beta x d), sqrt(4x E_W), sqrt(2y j).
+Cauchy-Schwarz yields (4+2 beta)x+2y<=4+2 beta, with no spurious
+independent optimization of off-diagonal and chemical terms. The
+logarithmic-mean/arithmetic-mean bound and beta<=1 have the correct
+normalization. The finite noncommuting conclusion is conditioned on
+G>0; no conclusion is obtained by division when G=0. These checks
+support the original scoped claims without extending them to arbitrary
+varying reference directions or to a degenerating A.
+
+9. INDEPENDENT EXECUTABLE EVIDENCE
+
+check_audit.py was authored here and run with
+  /opt/homebrew/bin/python3.12 check_audit.py > check-output.txt 2>&1
+Exit status: 0. Python 3.12.13, SymPy 1.14.0, mpmath 1.3.0.
+No predecessor's output was used as a substitute for these tests.
+
+28 exact symbolic identities passed. They include characteristic
+polynomial coefficients through p^3, the flag-summed p^3e^2 discrepancy,
+the factored divided-log slope, all three baseline loss coefficients,
+both norm axes derived from physical residual entries, the positive
+comparison margin, arbitrary-complex source congruence and Schur
+complement, trace preservation, the norm derivative, and the full
+rotated complex low-high block.
+
+26 complete finite-state arbitrary-precision cases passed at 140-274
+decimal digits. For k=0.6 the schedules included (t,e)=(.02,.02),
+(.0001,.01), (.01,.0001), (10^-12,.003), (.003,10^-12), with Z=0,
+a small loss-Hessian Newton correction to reduce Fcomp, complex
+inverse-logarithmic Z, and a fixed bounded non-Hermitian complex Z.
+Further fixed k=0.2 and k=0.9 cases were checked. Each recomputed
+the ACTUAL finite tau reference root/logarithm, actual P,Q and Y,
+positive source/reference spectra, positive true loss, and Fcomp>0.
+The complete 6-by-6 real Hessian was checked, as was its comparison
+to the rho_star Hessian divided by the actual relative bound b^2.
+Analytic loss and norm slopes were cross-checked by finite differences.
+
+Examples: at k=.6,t=e=.02, source slope in direction D is
+-4.79389194414674 and squared-norm/6 slope is -4.80064091781103,
+both approaching -8k=-4.8. On the two extreme relative-rate cases,
+Fcomp(0)/(6k^2e^2+4k^2q t^2) is 1.0000420016 and 1.0000501454.
+Across all cases the smallest Hessian eigenvalue divided by
+log(t^-2) exceeded 4.013. Largest finite-difference loss/norm slope
+errors were below 7.5e-23 and 3.1e-27, respectively.
+
+The numerical values are corroboration only, not outward-rounded
+certificates or a substitute for the uniform analytic proof above.
+Machine-readable outcomes and exact source hashes are retained in
+check-results.json; stdout is retained in check-output.txt.
+
+10. FIRST UNSETTLED QUANTIFIER AND HANDOFF
+
+What survives is a uniform strict exclusion of excess throughout this
+specific bounded-variable-source-coherence family, for each fixed k.
+The first nearby unproved extension is a strict finite-state sign for
+the OTHER commuting reference/coupling/chemical directions of the
+original family (general C,D,W,U,V), especially leading-saturation or
+vanishing-G cases and directions that themselves depend on t,e.
+This audit gives no radius uniform over those varying directions.
+Unbounded Z, endpoint-varying k, degenerating environmental A and
+arbitrary higher jets are also outside its quantifiers. The original
+unrestricted physical strict-seed problem and C(2)=6 remain open.
+
+All writes were confined to this durable audit directory and the
+assigned native runner attempt. No Lean, Git mutation, network request,
+message to another participant, publication, worktree, extra seat,
+download or background job was created. The completed checker process
+was collected with exit 0. No disposable tree/cache requires cleanup;
+the audit, exact checker and evidence are intentionally retained as
+the requested deliverable. Runner JSON and completion sentinel are
+published using temporary files followed by atomic rename.

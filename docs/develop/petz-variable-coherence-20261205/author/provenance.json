@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-05",
+  "kind": "ordinary analytic proof, not Lean/kernel evidence",
+  "sources": [
+    {
+      "repository": "main",
+      "pin": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "/Users/macstudio/omega/trureturing/D5/S3/Quantum/Recovery/ReferencePetzChannel.lean",
+      "sha256": "4234b51641421985a60effc013cafe40496303efac95fa43476be24a37d100aa",
+      "checkout_bytes_equal_pinned_git_blob": true
+    },
+    {
+      "repository": "Theory",
+      "pin": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_IV.md",
+      "sha256": "c1aef273c43136d3e1515c66bd0a7daf571b7e05b7ba8abe5b84c0991305adb1",
+      "checkout_bytes_equal_pinned_git_blob": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-excess-hierarchy-20261205/proof.txt",
+      "sha256": "a880e52862fb52755cf0102bd3fc53d4c96c1338d74b9be5eaa732be094b58f4",
+      "status": "read-only local predecessor"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-excess-hierarchy-20261205/check.py",
+      "sha256": "8457f36b23418cea0cc506026c4eccbee26f93dc5c2fa2048752710d9b401c00",
+      "status": "read-only local predecessor"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-conditional-modular-frontier-20261205/coherence/proof.txt",
+      "sha256": "905bb42e03ff43e6170361796e68b50a4877a3f3de487a0d57e4d8f059f5ea66",
+      "status": "read-only local predecessor"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-petz-direct-gibbs-trace-20261205/proof.txt",
+      "sha256": "c1908ed5c896484b0771849c6b1fbcb628864a42efc52f9c5c6a4afd01926963",
+      "status": "read-only local predecessor"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-discord-frontier-20261205/petz-exact-score-twins.txt",
+      "sha256": "bbfd2817b92df144cd9aab4f406bc520d439dad8bd3119bd019b176cb1b73864",
+      "status": "read-only local predecessor"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-discord-frontier-20261205/petz-same-data-twin.txt",
+      "sha256": "11504b82fd630a1a44b32e7d4d584482073c0a8f4cd185be0a0c84b4bf2352f1",
+      "status": "read-only local predecessor"
+    }
+  ],
+  "validation": {
+    "python_executable": "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "python_version": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "command": "/opt/homebrew/bin/python3.12 check.py > check-output.txt 2>&1",
+    "numerical_precision_digits": 200,
+    "numerical_scope": "corroboration only, no interval certificate",
+    "exit_code": 0,
+    "exact_symbolic_checks": "PASS: physical marginals, Schur complement, source congruence, scalar source/effect determinants, actual residual derivatives and both squared-norm axes",
+    "direct_physical_cases": 12,
+    "finite_replay_assertions": "positive source/reference spectra and actual loss, actual retained marginals, normalized recomputed ordinary return"
+  },
+  "side_effects": {
+    "shared_checkouts_written": false,
+    "git_writes": false,
+    "worktrees_created": false,
+    "workers_spawned": false,
+    "network_or_publication": false,
+    "Lean_jobs": false,
+    "only_write_roots": [
+      "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-physical-direction-20261205",
+      "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/petz-strict-physical-direction-01a1da1d-20261205/attempt-1"
+    ],
+    "background_jobs_remaining": false
+  },
+  "retained_artifacts": [
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-physical-direction-20261205/proof.txt",
+      "sha256": "7753333a3896dfd2d098f7067742384ea912806baa25684ed371d814b6aab24c"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-physical-direction-20261205/check.py",
+      "sha256": "e996c87f3c5b44208a37d5505ffe75dde2a889ed57f06788146e090fc18f8c63"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-physical-direction-20261205/check-output.txt",
+      "sha256": "1074d0b15cb7b6f8e201a7f16e5169e476659732632bba43b17717db487dbbef"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-strict-physical-direction-20261205/checks.json",
+      "sha256": "897828055b3c8f9294a074ff12f3291560aa66e3091a8fb135aab13427f520a6"
+    }
+  ]
+}

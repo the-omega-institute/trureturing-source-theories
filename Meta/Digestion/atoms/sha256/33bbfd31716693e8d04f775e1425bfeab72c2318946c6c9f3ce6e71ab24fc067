@@ -1,0 +1,51 @@
+**Proposition 377.1 (true strict baseline).** Fix $0<k<1$ and take $E=\mathbb C^2$, $A=I/2$, $C=D=\operatorname{diag}(-1,1)$, $W=kD$, $U=V=Z=0$ in §372. Then, uniformly as $t,e\downarrow0$ independently,
+
+$$
+\frac{N^2}{\Delta}=6-6e^2-4qt^2+o(e^2+t^2)<6,\qquad
+\Delta/(t^2e^2)\longrightarrow6k^2.
+\tag{377.1}
+$$
+
+Consequently $F(0)=\Delta/(t^2e^2)-\|R(0)\|_1^2/6\ge c_k(t^2+e^2)$, where $R(0)=(\rho(0)-Y)/(te)$, on a sufficiently small rectangle.
+
+Proof. The bivariate coefficients are inherited from IV (362.3), not new coefficient claims. To retain the complete remainder argument, put $p=t^2$, $a=1/2$, $h=k\sqrt{p(1-p)}$, $b_j=a-je$, $c_j=-jk\sqrt p\,e$ for $j=\pm1$. After permutation the source blocks are $X_j=\left(\begin{smallmatrix}p(a-jqe)&ah\\ah&a(1-p)\end{smallmatrix}\right)$, and the effect blocks are $M_j=\left(\begin{smallmatrix}b_j&c_j\\c_j&a\end{smallmatrix}\right)$. Their traces and determinants are $a-jqpe$, $qp(1-p)ab_j$ and $ab_j-k^2pe^2$.
+
+The small eigenvalue of $P_t$ is $\lambda=qp-qk^2p^2+O(p^3)$. Those of $X_j$ are $b_j\lambda+p^3R_j(p,e)$, with bounded first two $e$ derivatives. This follows by expanding the quadratic root from trace and determinant; the roots divided by $p$ are analytic. At $e=0$ the differences vanish exactly. Flag symmetry makes their sum $O(p^3e^2)$, whereas each is $O(p^3|e|)$. Expanding $x\log x$ about $b_j\lambda$ therefore gives summed low-entropy error $O(p^3e^2(1+|\log p|))$: the common $\log\lambda$ multiplies the summed difference, and $\log b_j-\log a=O(e)$. The quadratic error is $O(p^5e^2)$. Large eigenvalues stay near $a$, so their summed error is $O(p^3e^2)$. Hence the source entropy increment is
+
+$$
+\lambda\sum_jb_j\log(b_j/a)+O(p^3e^2(1+|\log p|)),\quad
+\sum_jb_j\log(b_j/a)=2e^2+\tfrac43e^4+O(e^6).
+$$
+
+The exact remaining terms are $-\sum_jp(a-jqe)\log b_j-a(1-p)\sum_j\log f_j$, where $f_j=a-k^2pe^2/b_j$. Expanding after subtracting their values at $e=0$ gives respectively $p[(2-4q)e^2+(4-16q/3)e^4+O(e^6)]$ and $4k^2pe^2+16k^2pe^4-4k^2p^2e^2+O(pe^6+p^2e^4)$. Thus
+
+$$
+\frac{\Delta_0}{k^2pe^2}=6+20e^2-(4+2q)p+O(e^4+pe^2+p^2(1+|\log p|)).
+\tag{377.2}
+$$
+
+For the norm, set $E_j=X_j-K_jP_tK_j^*$, $K_j=\left(\begin{smallmatrix}\sqrt{b_j}&c_j/\sqrt{b_j}\\0&\sqrt{f_j}\end{smallmatrix}\right)$. Direct multiplication gives
+
+$$
+\begin{aligned}
+(E_j)_{00}&=p(a-jqe)-pb_j-2hc_j-(1-p)c_j^2/b_j,\\
+(E_j)_{11}&=(1-p)(a-f_j),\\
+(E_j)_{01}&=ah-\sqrt{f_j}(\sqrt{b_j}h+c_j(1-p)/\sqrt{b_j}).
+\end{aligned}
+$$
+
+Its determinant is negative for all small positive $p,e$: after division by $k\sqrt p\,e$, the off-diagonal tends to $3j/2$ and the diagonals to zero. Thus $\|E_j\|_1^2=((E_j)_{00}-(E_j)_{11})^2+4(E_j)_{01}^2$. The normalized total squared norm is analytic in $p,e$ and even in $e$. Its $p=0$ axis is $4T(e)^2/e^2=36+84e^2+O(e^4)$, with
+
+$$
+T(e)=\sqrt a\left(\frac{a+2e}{\sqrt{a+e}}-\frac{a-2e}{\sqrt{a-e}}\right).
+$$
+
+Its $e=0$ axis is $4(1+2\sqrt{1-p})^2(1-qp)=36-(24+36q)p+O(p^2)$, found by differentiating the entries above. Consequently
+
+$$
+\frac{N_0^2}{k^2pe^2}=36+84e^2-(24+36q)p+O(e^4+pe^2+p^2).
+\tag{377.3}
+$$
+
+Division yields $6-6e^2-4qp+O(e^4+pe^2+p^2(1+|\log p|))$. The remainder is $o(e^2+t^2)$ on every relative rate. By §373, replacing collapsed quantities by the actual finite-reference ones changes the score by $O((te)^4(1+|\log(te)|))+O((te)^5)$, also $o(e^2+t^2)$ since $e^2+t^2\ge2te$. This proves (377.1) and the positive margin, with no comparability restriction. $\square$
+

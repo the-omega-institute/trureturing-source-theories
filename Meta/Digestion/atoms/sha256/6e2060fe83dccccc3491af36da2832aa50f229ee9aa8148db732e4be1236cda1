@@ -1,0 +1,11 @@
+## 378. Exact cancellation of the linear directions at the sharp face
+
+Retain the sharp data of §377 but allow every complex traceless $Z$ with $\|Z\|_{\rm HS}\le M_0$, varying arbitrarily with $t,e$. By §372 all these states are faithful on a common small rectangle. Define
+
+$$
+J_Z=\begin{pmatrix}0&Z\\Z^*&0\end{pmatrix},\quad
+R(Z)=\frac{\rho(Z)-Y}{te}=R(0)+J_Z,\quad
+F(Z)=\frac{\Delta(Z)}{t^2e^2}-\frac{\|R(Z)\|_1^2}{6}.
+\tag{378.1}
+$$
+

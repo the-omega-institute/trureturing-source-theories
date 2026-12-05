@@ -1,0 +1,40 @@
+**Lemma 378.1 (finite-rate gradient cancellation).** If the real diagonal part of $Z$ is $zD$, then the derivatives at zero of both terms defining $F$ equal $-8kz+O_k((t+e)\|Z\|_{\rm HS})$. In particular
+
+$$
+|DF(0)[Z]|\le C_k(t+e)\|Z\|_{\rm HS}.
+\tag{378.2}
+$$
+
+Proof. The actual zero-coherence states are diagonal by environmental label, with real symmetric retained blocks. Thus the loss derivative sees only the real diagonal part $zD$. With label $d=\pm1$, the source block has diagonal $t^2(a+qed),as^2$, off-diagonal $akts$, trace $a+qt^2ed$ and determinant $qt^2s^2a(a+ed)$. Therefore
+
+$$
+D[\Delta/(t^2e^2)](0)[Z]=\frac{2z}{te}\sum_{d=\pm1}d(\log\rho_d-\log\sigma_d)_{01}.
+\tag{378.3}
+$$
+
+Write its eigenvalues as $\lambda_+=a+O_k(t^2)$, $\lambda_-=t^2L_-(t^2,h)$ with $h=ed$, $L_-(0,h)=q(a+h)$. The quadratic formula has discriminant $a^2>0$ at $t=0$, so $\lambda_+$ and $L_-$ are analytic near $(t^2,h)=(0,0)$ and $L_-$ has a positive floor. The logarithmic divided difference is
+
+$$
+\frac{\log\lambda_+-\log\lambda_-}{\lambda_+-\lambda_-}
+=\frac{\log a-\log(q(a+h))+\log(t^{-2})}{a}
++O_k(t^2(1+\log(t^{-2}))),
+$$
+
+with the same bound after an $h$ derivative. Multiplying by $akts$ and taking the label-weighted difference gives
+
+$$
+\sum_d d(\log\rho_d)_{01}
+=-kts\log\frac{a+e}{a-e}+O_k(te\,t^2(1+\log(t^{-2}))).
+$$
+
+For the actual reference blocks, the off-diagonal is $O_k(\sqrt\tau\,te)$ and the log divided difference is $O_k(1+|\log\tau|)$, since the low eigenvalue is comparable to $\tau$ and the high one has a fixed positive floor. Its contribution to (378.3) is $O_k(|z|\sqrt\tau(1+|\log\tau|))$. With $\log((a+e)/(a-e))=4e+O(e^3)$, $t^2(1+\log(t^{-2}))=O(t)$ and $\tau=(te)^{12}$, (378.3) is $-8kz+O_k((t+e)\|Z\|_{\rm HS})$.
+
+Expansion of the exact return gives
+
+$$
+R(0)=R_*+O_k(t+e),\quad
+R_*=\begin{pmatrix}0&-3kD/2\\-3kD/2&0\end{pmatrix}.
+$$
+
+The finite-reference error divided by $te$ is $O((te)^5)$. The matrix $R_*$ is invertible, $\|R_*\|_1=6k$, and its sign is $\left(\begin{smallmatrix}0&-D\\-D&0\end{smallmatrix}\right)$. Since $D\|R\|_1[J_Z]=\operatorname{Tr}(\operatorname{sign}R)J_Z$, differentiating $\|R\|_1^2/6$ at $R_*$ gives exactly $-8kz$. Smoothness with bounded derivatives in an invertible neighborhood transfers this with error $O_k((t+e)\|Z\|_{\rm HS})$. Subtracting proves the lemma. $\square$
+
