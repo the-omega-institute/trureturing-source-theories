@@ -1,0 +1,76 @@
+{
+  "inherited_theory_pin": "7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab",
+  "independent_audit": {
+    "verdict": "approve",
+    "exit_code": 0,
+    "findings": [],
+    "required_repairs": [],
+    "terminal_status_sha256": "8278aab7ca0838cb6632885c0ae798982d444285048e042f063642d8969b8902",
+    "result_sha256": "e84aeeb8f5362b19fd66f2364d3cc5204adee4b323cf75e7f53aaee6075f7fb2",
+    "verification_hashes_checked_after_exit": true,
+    "independent_cells": [
+      1075,
+      1483
+    ]
+  },
+  "pro": {
+    "terminal": {
+      "id": "chatcmpl_b56d3a5f-49b2-4efd-abf4-18496d002941",
+      "object": "chat.completion.chunk",
+      "created": 1796445792,
+      "model": "oracle/chrono-chatgpt-pro-pool",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {},
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3492,
+        "completion_tokens": 2522,
+        "total_tokens": 6014
+      },
+      "oracle": {
+        "task_id": "b56d3a5f-49b2-4efd-abf4-18496d002941",
+        "conversation_id": null,
+        "pool": "chrono-chatgpt-pro-pool",
+        "model_label": "chatgpt-6-pro",
+        "observed_model_switcher": "gpt_6_pro",
+        "observed_model_effort": "pro",
+        "chatgpt_url": "https://chatgpt.com/c/6b139669-484c-83ec-ab59-e2cbde013887",
+        "usage_estimated": true
+      }
+    },
+    "raw_sha256": "8106a0d8db62e6af42bac7a07c2d847845df56eb32648c5b01af4c660abd584f",
+    "request_sha256": "510488ca535931b8f05be8e4e386c52dd28d147d8418765864f5d6d5e205aafe"
+  },
+  "evidence_sha256": {
+    "all-rank-three.txt": "79df203d3de6a978bb3ba6b1fac9714041d197b73c4aae4c4756920c6d90e248",
+    "amendments.txt": "c19578756192ea3888adc2b9b793b61ab1bc46d52c34e586efd964963caa9a1e",
+    "check-exhaustion-output.txt": "7f51732f3db76567a869519342952b312e83835f91c3cd335bdeff0febce7f3e",
+    "check-exhaustion.py": "5960a2e67c5bc6c926820e38c1f2f28d9ed7fb66e406fb6245f2dd6764c62239",
+    "independent-audit.txt": "1493efb01d69dd645221ed79bca8e77d1dfd4f4f5d35c7cbee77cc91b6141763",
+    "independent-cells.json": "fdb0c38efd4ef873f1180e6f6a00e6f9261014c27ba7bf8af2d82d2a16928894",
+    "independent-input-pins.json": "c443648685bd7d1775b38c2e42c67176f8d49b8fda47e4fbadc469d50ef4143f",
+    "independent-replay-output.txt": "34808703aee7e49a913e7062621782d3d80badadd8f6dcabe4504defcd91e333",
+    "independent-replay.py": "7ed201a42cf4d74f6e79a642058c0926a8b9d57b2fe8ee84d7bb52f802a2d08b",
+    "independent-result.json": "e84aeeb8f5362b19fd66f2364d3cc5204adee4b323cf75e7f53aaee6075f7fb2",
+    "independent-statistics.json": "22cdd368a47379d48cdad86b8b865a6899568af5536c55d6808d72984262cd6a",
+    "independent-status.json": "8278aab7ca0838cb6632885c0ae798982d444285048e042f063642d8969b8902",
+    "independent-verification.json": "06e2df6c15cdf7db30994ef8246e6d4b20d31ef6e4924d5321bbe400ddd31f3f",
+    "inherited-bulk-replay-output.txt": "3d19ca37e931a046278ff576785d488f8e4ffee9d8f8a0067d97cd39e094f82c",
+    "inherited-marginal-replay-output.txt": "b490daea818dec77ac1b45ea860cc36e2aa229ac5aa9cbea48e57c5163d87e60",
+    "inherited-occupation-replay-output.txt": "f5534b859604906421cac8b822ada435ac4d2616ea70da4ca4706572d13f8210",
+    "inherited-upper-occupation-replay-output.txt": "9450943016622c5ef385ce5683ae574074cd1b96a093e365698731e24885ad07",
+    "oracle-audit.txt": "89019aa40c37f3ba4bccab25794a13393e27890d4963bee713f6cfca4e5001e4",
+    "pinned-wu-auxiliary-cubic-bound-20261202-replay.py": "9b181855f84a5ac4694555617264b943dd056a73b9ca8f955f128ccd31d2861c",
+    "pinned-wu-cold-small-occupation-20261202-replay.py": "e5d85bd5828d645572c6adc9bd0a9c323bd76b0c79f9224e3f0d715d986f10b3",
+    "pinned-wu-interior-low-warm-occupation-20261202-replay.py": "627a5521cab41935464d4eeb99fd02410d386a23459171fc51855883efdf8bcc",
+    "pinned-wu-interior-remaining-20261202-replay.py": "18a7981f74a747d69add0eb9737fa9416f037e3a162d7ddc45832d9aa05134d2",
+    "rank-three-replay-output.txt": "5c4458c23786fc919618dde4f4ee242d8fbf499cb6f251cab456ce5af95de96c",
+    "rank-three-replay.py": "ac1423c00f3aa1a6320d58d550984382063170bec01f8134ea803a4f4fedfbd6",
+    "supplied-replay-output.txt": "5c4458c23786fc919618dde4f4ee242d8fbf499cb6f251cab456ce5af95de96c"
+  },
+  "formalization": "outstanding; no Lean/kernel acceptance"
+}

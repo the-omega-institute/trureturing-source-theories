@@ -1,0 +1,87 @@
+{
+  "theory_pin": "7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab",
+  "checks": [
+    {
+      "name": "author_scalar_replay",
+      "script": "audited-rank-three-replay.py",
+      "exit_code": 0,
+      "closed_cells": [
+        723,
+        1036
+      ],
+      "stdout": "author-replay-output.txt",
+      "script_sha256": "ac1423c00f3aa1a6320d58d550984382063170bec01f8134ea803a4f4fedfbd6",
+      "stdout_sha256": "5c4458c23786fc919618dde4f4ee242d8fbf499cb6f251cab456ce5af95de96c"
+    },
+    {
+      "name": "independent_algebra_and_scalar_replay",
+      "script": "independent-replay.py",
+      "exit_code": 0,
+      "closed_cells": [
+        1075,
+        1483
+      ],
+      "stdout": "independent-replay-output.txt",
+      "script_sha256": "7ed201a42cf4d74f6e79a642058c0926a8b9d57b2fe8ee84d7bb52f802a2d08b",
+      "stdout_sha256": "34808703aee7e49a913e7062621782d3d80badadd8f6dcabe4504defcd91e333"
+    },
+    {
+      "name": "inherited_upper_occupation",
+      "script": "pinned-wu-auxiliary-cubic-bound-20261202-replay.py",
+      "exit_code": 0,
+      "stdout": "inherited-upper-occupation-replay-output.txt",
+      "script_sha256": "9b181855f84a5ac4694555617264b943dd056a73b9ca8f955f128ccd31d2861c",
+      "stdout_sha256": "9450943016622c5ef385ce5683ae574074cd1b96a093e365698731e24885ad07"
+    },
+    {
+      "name": "inherited_closed_occupation_interval",
+      "script": "pinned-wu-interior-low-warm-occupation-20261202-replay.py",
+      "exit_code": 0,
+      "stdout": "inherited-occupation-replay-output.txt",
+      "script_sha256": "627a5521cab41935464d4eeb99fd02410d386a23459171fc51855883efdf8bcc",
+      "stdout_sha256": "f5534b859604906421cac8b822ada435ac4d2616ea70da4ca4706572d13f8210"
+    },
+    {
+      "name": "inherited_bulk",
+      "script": "pinned-wu-cold-small-occupation-20261202-replay.py",
+      "exit_code": 0,
+      "bulk_cells": 198,
+      "stdout": "inherited-bulk-replay-output.txt",
+      "script_sha256": "e5d85bd5828d645572c6adc9bd0a9c323bd76b0c79f9224e3f0d715d986f10b3",
+      "stdout_sha256": "3d19ca37e931a046278ff576785d488f8e4ffee9d8f8a0067d97cd39e094f82c"
+    },
+    {
+      "name": "inherited_marginal_floor",
+      "script": "pinned-wu-interior-remaining-20261202-replay.py",
+      "exit_code": 0,
+      "marginal_cells": 4071,
+      "stdout": "inherited-marginal-replay-output.txt",
+      "script_sha256": "18a7981f74a747d69add0eb9737fa9416f037e3a162d7ddc45832d9aa05134d2",
+      "stdout_sha256": "b490daea818dec77ac1b45ea860cc36e2aa229ac5aa9cbea48e57c5163d87e60"
+    }
+  ],
+  "independent_statistics": [
+    {
+      "small": true,
+      "c_interval": [
+        "0",
+        "7/20"
+      ],
+      "cells": 1075,
+      "maximum_depth": 10,
+      "area": "49/240",
+      "minimum_lower": "1002396293803922099/100000000000000000000000"
+    },
+    {
+      "small": false,
+      "c_interval": [
+        "7/20",
+        "217/300"
+      ],
+      "cells": 1483,
+      "maximum_depth": 9,
+      "area": "49/225",
+      "minimum_lower": "10231275718197170559/1000000000000000000000000"
+    }
+  ]
+}

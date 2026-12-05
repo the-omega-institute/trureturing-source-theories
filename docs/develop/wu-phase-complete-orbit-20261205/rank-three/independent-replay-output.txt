@@ -1,0 +1,10 @@
+PASS literal signed all-complex CAR identity (16 real variables)
+PASS physical diagonal square, cold exponent comparisons, Jensen and both row-credit branches
+PASS both warm raw dual/degree identities and directed coefficients
+PASS inclusive warm slack endpoints in both regimes
+PASS full entropy identity, both low-mass charges, alpha ratio and cold field
+PASS exhaustive localization, exact coercivity and all inclusive endpoint comparisons
+PASS independent ternary partition {"area": "49/240", "c_interval": ["0", "7/20"], "cells": 1075, "maximum_depth": 10, "minimum_lower": "1002396293803922099/100000000000000000000000", "small": true}
+PASS independent ternary partition {"area": "49/225", "c_interval": ["7/20", "217/300"], "cells": 1483, "maximum_depth": 9, "minimum_lower": "10231275718197170559/1000000000000000000000000", "small": false}
+PASS independent exact scalar floor > 1/100000 on both closed rectangles
+cells sha256 fdb0c38efd4ef873f1180e6f6a00e6f9261014c27ba7bf8af2d82d2a16928894

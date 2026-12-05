@@ -1,0 +1,122 @@
+VerdictNo decisive mathematical defect found, conditional on the inherited resultsThe proposed argument has a coherent route to the full rank-three conclusion, including complex eigenframes and the boundary  $c=0$ . In particular, the same-cold-row estimate is mathematically important and appears to avoid the usual invalid maneuver of independently maximizing diagonal and off-diagonal cold contributions.I do, however, distinguish three levels of verification:Algebraic and analytic inequalities: independently checked below.Python certificate: the arithmetic strategy is sound, but the claimed 723 and 1036 leaf counts are not independently established merely by inspecting the supplied source.Global exhaustion: conditional on the exact statements and applicability of §§40, 42, 44, 45, 109 and 118, as requested.I would not describe this as an unconditional independent verification of the entire theorem without the underlying CAR identities and inherited theorem statements.1. Spectral parameterization and quantifiersFor a rank-three density, ordering its three positive eigenvalues and normalizing the middle cube root gives
+$$(r_1,r_2,r_3,r_4)=(r,1,c,0),
+\qquad r\geq1,\quad 0<c\leq1.$$
+Thus
+$$T=1+r^3+c^3,\qquad
+\lambda_1=\frac{r^3}{T},\quad
+\lambda_2=\frac1T,\quad
+\lambda_3=\frac{c^3}{T}.$$
+The parametrization does not assume a real eigenframe. All subsequent estimates involving matrix entries must therefore be invariant under arbitrary complex unitary changes of eigenbasis.The entropy decomposition is correct:
+$$S(\rho)=h(L)+(1-L)S(\omega_r),
+\qquad L=\frac{c^3}{T}.$$
+It extends continuously to  $c=0$ .There is no apparent loss of a spectral multiplicity or a restriction to nondegenerate eigenvalues in this parametrization.2. Warm slack comparisonsI checked the numerical and algebraic structure of the proposed degree-price argument.The constants are
+$$a_f=\frac{765}{364}\approx2.101648,
+\qquad
+\beta=\frac{3-a_f}{2}>0.$$
+The important price satisfies
+$$\mu_1=k(1,r)-a_f+D_c.$$
+At the worst endpoint  $r=7/3$ ,
+$$D_c=4\gamma(256r^2+16r)
+=\frac{12880}{4097}.$$
+Consequently,
+$$\mu_1
+\leq \frac{13}{27}-\frac{765}{364}
++\frac{12880}{4097}
+<\frac74.$$
+The resulting 11 and 22 diagonal slacks are indeed positive:
+$$(3-a_f)r^3-2\mu_1>0,
+\qquad
+3-a_f>0.$$
+The small- $c$  branch also has the correct monotonicity. In particular,
+$$k(x,1)=8x^3-4x^2-6x+1$$
+is decreasing on  $0\leq x\leq1/2$ . This justifies the lower estimates used for cells 31 and 32.The larger- $c$  branch requires particular attention. Its estimate
+$$k(c,r)\geq \kappa r^3,\qquad
+\kappa=k(31/100,1),$$
+is justified on the stated physical localized region because
+$$\frac cr\leq\frac{31}{100}.$$
+It would not be justified on the entire rectangular arithmetic box without that physical restriction. The proof must retain the localized-region hypothesis when invoking this inequality.This is an important distinction: the scalar certificate may cover a larger rectangle, but that does not enlarge the domain on which the preceding warm inequality has been proved.Result: the warm slack calculations are consistent on the stated physical region. I find no counterexample to the claimed comparisons there.3. Same-cold-row mixed trace/occupation creditThis is the strongest structural part of the argument.Write
+$$a=\sum_i\lambda_i C_{ii},
+\qquad
+x=\lambda_1C_{13}+\lambda_2C_{23}.$$
+The two physical inequalities give
+$$a\leq q-q^2,
+\qquad
+a\leq q-x.$$
+Therefore,
+$$\boxed{a\leq q-\max(q^2,x).}$$
+The important feature is that the two inequalities use the same actual cold-row masses. They are not estimates obtained by replacing the physical occupation matrix with an independently optimized matrix.The mixed quantity has diagonal contribution  $272a$ . The two off-diagonal contributions have the bounds
+$$A=\frac{256c^2r+16cr^2}{T}$$
+and
+$$bx,\qquad b=256c+16c^2.$$
+The orientations of the two powers are important here. For example, the low-target contribution from a high source has coefficient
+$$256c^2r_i+16cr_i^2,$$
+which gives the stated  $A$ . Conversely, the high-target contribution from the low source, after division by the corresponding physical row mass, is bounded by
+$$256\frac{c}{r_i}
++16\frac{c^2}{r_i^2}
+\leq b.$$
+Thus the proposed estimates respect the two different source-target orientations.Since  $b<272$ , the elementary inequality
+$$bx-272\max(q^2,x)
+\leq -(272-b)q^2$$
+holds for every  $x,q\geq0$ .It follows that
+$$\boxed{
+\text{cold mixed quantity}
+\leq
+272q-(272-b)q^2+A+
+\frac{D_c(1-S_w)}{4T\gamma}.
+}$$
+This is valid without requiring real matrix entries.I find no mathematical defect in this same-row argument.4. Entropy field and scalar minimizationThe warm high-high charge cancels the corresponding cold contribution after multiplication by  $\gamma$ :
+$$\gamma\frac{D_c(1-S_w)}{4T\gamma}
+=
+\frac{D_c(1-S_w)}{4T}.$$
+This matches the term in the warm lower bound.The remaining field term is
+$$F(q)=\gamma-\alpha\log(4097/4096)
++\gamma(272q^2-\lambda_{\rm field}q).$$
+After incorporating the  $b$ -dependent diagonal credit, the quadratic minimization is
+$$\inf_{q\in\mathbb R}
+\left((272-b)q^2-\lambda_{\rm field}q\right)
+=
+-\frac{\lambda_{\rm field}^2}{4(272-b)}.$$
+The sign and denominator are correct.The entropy estimate is also correct:
+$$h(L)\geq L\left(1-L+\log\frac1L\right).$$
+Indeed,
+$$-(1-L)\log(1-L)\geq L(1-L).$$
+Furthermore, the lower-bound function
+$$g(L)=L\left(1-L+\log\frac1L\right)$$
+has derivative
+$$g'(L)=\log\frac1L-2L,$$
+which is positive throughout  $0<L\leq1/10$ .The two low-mass charges also have the correct signs:Small branch:
+\[
+M(L)=
+\left(\frac{3-a_f}{8}
+-\alpha\log\frac98\right)L.
+\]Large branch:
+\[
+M(L)=-\alpha L\log9.
+\]The second expression includes both the  $fL$  loss from replacing  $w$  by  $w_h$ , and the entropy-field loss  $\alpha L\log(9/8)$ .I find no missing factor of four in these conversions.5. Exact Python certificateThe certificate has several good features.Logarithmic enclosures. The atanh expansion
+$$\log x=2\sum_{j\geq0}
+\frac{z^{2j+1}}{2j+1},
+\qquad z=\frac{x-1}{x+1},$$
+has the stated positive tail bound. The rational grid rounding of  $\log2$  is outward.Variable logarithm. The integer-power reduction in lower_log places the reduced argument in  $[1,2)$ , so the atanh variable is in  $[0,1/3)$ . Flooring the dyadic products and series terms produces a lower bound, not an upper bound.Box estimates. The directions of the endpoint substitutions are appropriate:QuantityBound usedDirection $L$  $L_{\rm lo}$ ,  $L_{\rm hi}$ Both directions correctEntropy $g(L_{\rm lo})$ Lower $A$ Numerator high, denominator lowUpper $272-b$  $272-b_{\rm hi}$ LowerWarm marginDistance to 2, denominator highLowerSmall-branch  $M$ Coefficient lower, mass lowerLowerLarge-branch  $M$ Charge and mass upperLowerThe dyadic subdivision uses closed children sharing their common boundary. Consequently, a successful leaf comparison covers its entire closed cell. There is no uncovered boundary between the two branches at  $c=7/20$ .The scalar certificate also correctly uses
+$$\alpha_{\rm low}\leq\alpha\leq\alpha_{\rm high}.$$
+Limitation of the replay claimThe source shown is a plausible exact rational certificate algorithm. But the printed statementsCodePASS c in [0,7/20] on 723 exact closed boxes
+PASS c in [7/20,217/300] on 1036 exact closed boxesare assertions about a particular execution, not facts established by reading the algorithm.A complete computational audit should retain the actual execution transcript, including leaf counts, maximum depth, and minimum accepted rational lower bound.I therefore accept the method of certification but do not independently certify the two reported counts here.6. Global exhaustion and the original quantifierThe final reduction is logically coherent under the inherited results.For  $q\geq1/5$ , §§40 and 42 supply the strict positivity.For  $q\leq1/5$ , the inherited bulk estimate supplies
+$$E_w<h_*=\frac{9477}{1136000}.$$
+The six-cost and triangle arguments eliminate the B pairing using
+$$\frac{121}{1800}>h_*.$$
+For the remaining A pairing, the endpoint comparisons reduce to
+$$\frac{977}{1000}
+\frac{k(3/7,1)}{4(1+(3/7)^3)}>h_*,$$
+and
+$$\frac{977}{1000}
+\frac{k(4/7,1)}{4(1+(4/7)^3)}>h_*.$$
+These imply the required strict localization
+$$\frac74<r<\frac73.$$
+Then  $L\leq s<23/1000$  gives
+$$\left(\frac cr\right)^3
+=
+L\frac{1+r^{-3}}{1-L}
+<
+\frac{23}{1000}\frac54
+<
+\left(\frac{31}{100}\right)^3.$$
+This is exactly the physical ratio restriction required by the localized warm argument.There is no apparent circularity between the localization and the rank-three scalar estimate: the inherited results first localize a hypothetical nonpositive-deficit state, and the new estimate then excludes it.7. Final assessmentComponentAssessmentRank-three spectral normalizationSoundComplex eigenframe quantifierPreserved by the stated physical estimatesWarm degree-price methodSound on the localized physical regionSame-row cold creditSoundMixed trace coefficients 256 and 16ConsistentEntropy fieldSoundQuadratic minimizationExactRational logarithm enclosureSoundClosed-cell subdivisionSound in principleReported 723/1036 countsNot independently replayedInherited global cutsAccepted conditionallyFinal mathematical verdict: I have not found a real mathematical counterexample or an internal algebraic contradiction in the proposed rank-three argument. The same-row cold estimate, which is its most delicate new component, survives independent examination.The conclusion is therefore credible conditional on the inherited theorem statements and the exact CAR degree identities. The remaining verification gap is documentary/computational rather than an identified mathematical obstruction: independently replay the certificate and check the precise inherited hypotheses at the rank-three boundary.If those checks pass, the argument establishes strict positivity for every trace-one rank-three complex PSD state at the specified root odds, including the continuous  $c=0$  boundary. It does not, by itself, establish the corresponding result for rank four or higher.

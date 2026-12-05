@@ -1,0 +1,9 @@
+R >=   96, r in [2,4], s >= 7/500: eta <= 975206/10^6
+R >=  128, r in [2,4], s >= 9/1000: eta <= 977425/10^6
+R >=  256, r in [2,4], s >= 1/250: eta <= 952629/10^6
+R >=  512, r in [2,4], s >= 1/800: eta <= 978708/10^6
+R >= 1024, r in [2,4], s >= 1/1800: eta <= 963792/10^6
+R >= 2048, r in [2,4], s >= 1/4000: eta <= 951683/10^6
+Checked 768 closed warm-odds cells.
+Joint bound passed on 4071 closed cells. Floor >= 2017/10^6.
+Faithful fixture: positive deficit and signed warm gain, negative #221 test.

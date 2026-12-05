@@ -1,0 +1,8 @@
+q*=1/5: tangent minimum > 7/5000.
+q*=21/100: tangent minimum > 1/50.
+Faithful complex fixture verified, including both pinches.
+Theory #206 signed test < -0.0029.
+Theory #194 statewise warm-ray test > 0.01.
+New signed test with row Pinsker > 0.0058.
+New signed test with mutual information > 0.0072.
+Direct CAR deficit > 0.023.

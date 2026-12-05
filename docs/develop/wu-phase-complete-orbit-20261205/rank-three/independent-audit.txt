@@ -1,0 +1,340 @@
+Independent review of all-complex rank-three original Wu positivity
+5 December 2026. Verdict: APPROVE. No mathematical repair is required.
+
+Conclusion and scope
+
+For the literal two-mode CAR jumps J_w=e tensor I and J_c=Z tensor e,
+at actual root odds (2,16), every complex trace-one PSD density of rank
+three has strictly positive ORIGINAL cubic Wu deficit. No rank-three
+state remains in the original open band. On the closed localized region
+7/4 <= r <= 7/3, 0 <= c <= 31r/100, roots (r,1,c,0), the stronger
+bound Delta > 1/100000 holds at every actual cold occupation q. This
+also includes c=0. This is an analytic and exact-arithmetic review, not
+Lean/kernel acceptance. The result makes no assertion for all rank-four
+states, other odds, all spin signs, all mode counts, or other exponents.
+
+Inputs and independence
+
+The audited author text has SHA256
+79df203d3de6a978bb3ba6b1fac9714041d197b73c4aae4c4756920c6d90e248.
+Its checker has SHA256
+ac1423c00f3aa1a6320d58d550984382063170bec01f8134ea803a4f4fedfbd6.
+Both byte-exact inputs are retained here with prefix audited-.
+Theory sources were read as immutable Git blobs at
+7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab, with lazy fetching and
+optional locks disabled; no mutable-HEAD assertion or repository write
+was used. input-pins.json records their hashes. The rank-two publication
+amendments were consulted: the signed CAR identity is independently
+rederived below, and no erroneous earlier triangle cost is used.
+
+The independent-replay.py checker imports no author checker. It expands
+the physical identities symbolically, checks the exact constants, then
+uses a separate rational logarithm implementation and ternary partition.
+Sampling, a real-frame restriction, and an unsigned cold replacement
+are not premises of this review.
+
+1. Original normalization and physical weights
+
+Put d_t=diag(1,t^3)/(1+t^3), D=d_2 tensor d_16, and
+  gamma=9/16388, alpha=255/(1456 log 2),
+  f=alpha log 8=765/1456, a_f=4f=765/364,
+  theta=71/156, lambda_field=352/91.
+The energy is exactly
+  E_t=9/[4(1+t^3)] {Tr rho(t^3 JJ*+J*J)
+       -t^2 Tr(rho^(2/3) J rho^(1/3) J*)
+       -t Tr(rho^(1/3) J rho^(2/3) J*)}.
+This is pinned Theory (109.1), occupation-transfer (1), and the cubic
+normalization of Wu v1 (3.54)-(3.55), with ordinary trace. In observable
+coordinates, Y=D^(1/6) X D^(1/6), rho=Y^3/Tr Y^3, the physical deficit
+is (Tr Y^3) Delta(rho). Rank and complex-frame quantifiers are preserved.
+
+Take any full complex orthonormal spectral frame U, with decreasing roots
+(r,1,c,0), T=1+r^3+c^3. W_ij=|(U*J_w U)_ij|^2 and
+C_ij=|(U*J_c U)_ij|^2 always mean TARGET i, SOURCE j.
+Complementary initial/final projections give sum_j(W_ij+W_ji)=1.
+Direct spectral insertion gives
+  4T E_w=sum_ij k(r_i,r_j) W_ij,
+  k(u,v)=8u^3+v^3-4u^2v-2uv^2=(2u-v)^2(2u+v).
+The cold mixed-trace coefficient is, in this same order,
+  [256 r_i^2 r_j+16 r_i r_j^2]/T.
+Thus its 31 coefficient is (256c^2 r+16cr^2)/T; its 13 coefficient
+is (256r^2 c+16rc^2)/T. There is no exponent reversal in the proof.
+
+For arbitrary complex u=(a,b,c,d), v=(x,y,z,t), direct polynomial
+expansion of the literal signed jumps gives
+  ||u||^2 ||v||^2
+   -sum_{J=J_w,J_c} (|u*Jv|^2+|v*Ju|^2)
+  =|at-dx-bz+cy|^2+|conj(a)x+conj(d)t|^2
+       +|conj(b)y+conj(c)z|^2 >=0.
+The independent replay verifies this in all sixteen real component
+variables. Hence on the top two unit eigenvectors,
+  C_12+C_21 <= 1-W_12-W_21.
+This remains a signed physical statement in every complex eigenframe.
+
+2. Both warm dual certificates, including all cells and endpoints
+
+Let D_c=4 gamma(256r^2+16r), p=k(1,r)-a_f+D_c,
+beta=(3-a_f)/2>0. Let delta=1 for c<=7/20 and delta=0 for c>=7/20;
+at the common endpoint either choice is valid. Put t=delta beta c^3.
+Subtract a_f r_i^3 from high rows i=1,2, and delta a_f c^3 from
+row 3; add D_c on cells 12 and 21. Subtract degree prices (p,0,t,0).
+The complete remaining slack matrix, in row order, is
+  [(3-a_f)r^3-2p,
+   (r-1)((7-a_f)r^2+(5-a_f)r+7-a_f),
+   k(r,c)-a_f r^3-p-t, (8-a_f)r^3-p];
+  [0, 3-a_f, k(1,c)-a_f-t, 8-a_f];
+  [k(c,r)-delta a_f c^3-p-t,
+   k(c,1)-delta a_f c^3-t,
+   (3-delta a_f)c^3-2t, (8-delta a_f)c^3-t];
+  [r^3-p, 1, c^3-t, 0].
+
+Here is a closed-domain proof of every sign. Throughout the physical
+wedge r in [7/4,7/3], c/r<=31/100, hence c<=217/300. The derivative
+of k(1,r) is (r-2)(3r+2), so its maximum is 13/27. D_c increases
+with r and has endpoint value 12880/4097. Consequently p<7/4.
+Also 3-a_f>7/10 and r^3>5. These prove s11>0 and s22>0;
+5-a_f>0 proves s12>0. The high-to-null and null-to-high cells are
+positive since (8-a_f)r^3>7/4, r^3>7/4, and 8-a_f>0.
+
+For s13, k(r,c)>=2(169/100)^2 r^3. Its coefficient after subtraction
+is positive, and the exact endpoint comparison
+  [2(169/100)^2-a_f](7/4)^3 > 7/4+beta(7/20)^3
+pays both prices. For s23, k(1,c)>=2(2-217/300)^2 and
+  2(2-217/300)^2 > a_f+beta(7/20)^3.
+These bounds apply in either regime (the large regime has t=0).
+
+When delta=1, c/r<=1/5. The derivative of k(x,1) is
+2(2x-1)(6x+1), so this function decreases on [0,1/2]. Thus
+k(c,r)>=k(1/5,1)r^3 and k(c,1)>=k(7/20,1). The exact comparisons
+  k(1/5,1)(7/4)^3 > 7/4+(a_f+beta)(7/20)^3,
+  k(7/20,1) > (a_f+beta)(7/20)^3
+prove s31,s32>0. In this regime s33=0,
+s34=(8-a_f-beta)c^3>=0 and s43=(1-beta)c^3>=0.
+
+When delta=0, only s31 needs an additional check. Set
+kappa=k(31/100,1)=29241/125000. Monotonicity gives
+k(c,r)>=kappa r^3. If r<=2, D_c<=9504/4097, and
+  13/27-a_f+9504/4097 < kappa(7/4)^3.
+If r>=2, p<7/4<8 kappa<=kappa r^3. All other row-3
+and column-3 cells in this regime are already nonnegative, even if
+k(c,1)=0. s21 and s44 vanish. These arguments include r=7/4,
+r=7/3, r=2, c=0 and c=7/20; none requires a strict parameter cut.
+Every rational comparison above is checked independently.
+
+Summing the nonnegative slacks against the actual W and using the four
+degree equations gives exactly
+  E_w-k(1,r)/(4T) >= f(w_use-1/T)
+          +D_c(1-W_12-W_21)/(4T)+t/(4T).
+Here w_use=w in the small regime; in the large regime it is the
+high-line contribution w_h to the actual warm empty occupation.
+Indeed w=sum_i (r_i^3/T) sum_j W_ij. Thus 0<=w-w_h<=L,
+where L=c^3/T. The independent checker verifies the raw polynomial
+identity even before imposing the degree equations.
+
+3. Cold row credit: both bounds use the same actual occupation
+
+Let q_i=sum_j C_ij=<psi_i,J_c J_c* psi_i>. Since J_c J_c*
+is the actual cold-empty projection, q=sum_i lambda_i q_i.
+Writing an eigenvector as physical cold columns X_i,Y_i gives
+<psi_i,J_c psi_i>=X_i* Z Y_i. Cauchy-Schwarz therefore gives
+C_ii<=q_i(1-q_i), including all complex phases. It is also the
+two-coordinate square identity verified by the independent checker.
+
+Put a=sum_i lambda_i C_ii and x=lambda_1 C_13+lambda_2 C_23.
+Weighted Jensen gives a<=q-q^2, with exact difference
+sum_{i<j} lambda_i lambda_j(q_i-q_j)^2. Independently the row sums give
+C_ii<=q_i-C_i3 for i=1,2 and C_33<=q_3, so a<=q-x.
+They apply simultaneously to this same a,q,x; hence
+  a<=q-max(q^2,x).
+No diagonal/cross credit is taken from two unrelated states.
+
+The diagonal cold mixed contribution is 272a. The high-high off-diagonal
+contribution is at most (256r^2+16r)(1-S_w)/T, by Section 1 and
+256r^2+16r >=256r+16r^2 for r>=1. The low-target row 3 contributes
+at most A=(256c^2r+16cr^2)/T: C_31+C_32<=1 and the coefficients
+increase with the high source root. The high-target/source-3 cells
+contribute at most b x, b=256c+16c^2, since their coefficient divided
+by lambda_i is 256c/r_i+16c^2/r_i^2<=b for r_i>=1.
+Every cell involving root 4 has zero mixed coefficient. Thus all cells
+have been counted exactly once. On c<=217/300 one has 0<=b<272.
+
+For x<=q^2, bx-272max(q^2,x)+(272-b)q^2=b(x-q^2)<=0.
+For x>=q^2 the same expression is -(272-b)(x-q^2)<=0.
+Consequently the full cold mixed quantity is bounded by
+  272q-(272-b)q^2+A+D_c(1-S_w)/(4T gamma),
+and therefore
+  E_c>=gamma[1+3823q+(272-b)q^2-A]-D_c(1-S_w)/(4T).
+All the source exponent comparisons, Jensen identity and both credit
+branches are independently checked algebraically.
+
+4. Entropy identity and the scalar bound
+
+Write omega=diag(1,r^3)/(1+r^3), D_omega=D_rel(omega||d_2).
+At the actual joint spectrum S(rho)=h(L)+(1-L)S(omega).
+Direct expansion against the ORIGINAL product reference gives
+  D_rel(rho||D)=(1-L)D_omega-h(L)+L log(9/8)
+       +(w-1/T)log8+log(4097/4096)+q log4096.
+The independent replay checks this symbolic field identity. The low
+mass coefficient log(9/8), including its sign, is essential.
+
+Combine this identity with Sections 2-3. The warm high-high payment
+cancels the cold high-high loss. Because
+4f/gamma-3823=352/91, the result is exactly
+  Delta >= gamma-alpha log(4097/4096)+(1-L)G_w(r)
+       +alpha h(L)+M(L)-gamma A
+       +gamma[(272-b)q^2-lambda_field q],
+where G_w=m_r-alpha D_omega, m_r=k(1,r)/[4(1+r^3)], and
+  M(L)=[(3-a_f)/8-alpha log(9/8)]L  (small regime),
+  M(L)=-alpha L log9                    (large regime).
+In the first case t/(4T)=beta L/4; in the second case the extra cost
+is f(w-w_h)<=fL. These prove precisely both M formulas, with the
+actual occupation retained throughout.
+
+Wu's one-mode theorem gives m_r>=alpha(2) D_omega. Here
+alpha/alpha(2)=85/156=1-theta, so G_w>=theta m_r. Also b<272,
+so minimizing in all real q, which only relaxes the physical problem,
+replaces the last quadratic by -gamma lambda_field^2/[4(272-b)].
+Finally -log(1-L)>=L proves
+  h(L)>=L[1-L+log(1/L)],
+with value zero by continuity at L=0. Its derivative is log(1/L)-2L>0
+on 0<L<=1/10. The entire rectangles have L<1/10 because even
+(217/300)^3/[1+(7/4)^3]<1/10.
+
+5. Exact logarithms, scalar cells and coverage
+
+The author checker is mathematically sound. For z=(x-1)/(x+1)>=0,
+log x=2 sum_{j>=0} z^(2j+1)/(2j+1). Its omitted tail is at most
+2z^(2n+1)/[(2n+1)(1-z^2)]. Thus its constant brackets, then outward
+floor/ceiling rounding, contain the true logarithms. Reciprocal bounds
+for alpha have the right direction. The small L coefficient is proved
+positive; multiplying its lower bound by L_lo is valid. The large
+negative coefficient uses its upper magnitude and L_hi.
+
+For variable log(1/L_lo), 1/L_lo>10 whenever L_lo>0, so its bit-length
+range-reduction exponent is positive. The mantissa is in [1,2) and the
+atanh argument in [0,1/3). Each dyadic floor in the positive recurrence
+preserves a lower bound, including squaring, power multiplication and
+division by the positive odd integer. Dropping the positive tail also
+preserves a lower bound. The positive exponent multiplies log2_low in
+the correct direction. L_lo=0 is handled directly, without a logarithm.
+
+For each box, the bounds used for T, L, A, b and (2-r)^2(2+r)
+have the correct independent endpoint direction. In particular
+L increases in c and decreases in r; its entropy surrogate increases
+throughout the relevant L range. T_hi belongs in the warm denominator,
+T_lo in the negative A denominator, and the smallest positive 272-b
+in the negative quadratic minimum. The subdivisions partition every
+parent into two closed children. Every accepted leaf is tested by exact
+rational comparison with 1/100000. No floating-point decision, open-cell
+gap, depth-exhausted acceptance, or unsupported endpoint extrapolation
+occurs. The two rectangles meet at c=7/20. They enclose the entire
+physical wedge; positivity of the scalar expression outside the wedge
+is merely a convenient stronger arithmetic check, not an assertion
+that the physical warm dual holds outside its hypotheses.
+
+Fresh execution of the byte-exact author checker exits 0:
+  small regime: 723 closed boxes, maximum depth 16;
+  large regime: 1036 closed boxes, maximum depth 14.
+
+The separate independent certificate uses exact rational atanh sums
+after range reduction, a 10^24 decimal rounding grid and ternary splits.
+It gives:
+  small regime: 1075 closed boxes, maximum depth 10, area 49/240;
+  large regime: 1483 closed boxes, maximum depth 9, area 49/225.
+The exact minimum accepted lower bounds are respectively
+  1002396293803922099/100000000000000000000000,
+  10231275718197170559/1000000000000000000000000,
+both strictly above 1/100000. Each ternary split is checked to preserve
+the exact parent area, and the accepted leaves have the full root area.
+Their construction gives disjoint interiors and full closed coverage.
+The explicit cells are retained in independent-cells.json, SHA256
+fdb0c38efd4ef873f1180e6f6a00e6f9261014c27ba7bf8af2d82d2a16928894.
+
+6. Exhaustion of the original all-rank-three quantifier
+
+For q in [1/5,7/20], pinned Theorem 42.2 is strict at both endpoints.
+For q in [7/20,1], Theorem 40.1 is strict. The conditional one-mode
+deficits and signed warm gain are nonnegative, so these exclude every
+complex state of every rank on q>=1/5. The fermionic swap transporting
+the cold-first statements preserves the actual cold occupation and
+transports both jumps together; it does not delete the parity sign.
+
+On q<=1/5, the strict bulk bound in Section 44 and the one-mode warm
+conditional bound imply
+  Delta>theta E_w-243/64000.
+Thus Delta<=0 forces E_w<h_*=9477/1136000. Theorem 45.2 excludes
+s>=23/1000 at all ranks with the same ordinary cold marginal used here.
+Consequently s<23/1000. Ky Fan applied to the rank-two projection
+I tensor |v><v| gives L=lambda_3+lambda_4<=s. At rank three lambda_4=0.
+
+For completeness, the inherited six-cost and triangle reductions are
+consistent with the original directed cells. The fractional degree
+polytope has extreme components single edges, loops, or odd cycles;
+even cycles admit an alternating perturbation. Two loops can be replaced
+by their joining cheaper edge. The third pairing C is redundant since
+C-B=(a-b)(c-d)[2(a+b)+4(c+d)]>=0. Hence only A,B and the four
+triangle-plus-loop H_i remain, with the exact pinned (109.2) costs.
+This argument uses inequalities valid also at zeros and spectral ties.
+
+The uniform triangle floor can be rederived directly. For triangle roots
+u>=v>=w>=0, put K=k(v,u)+k(w,u)+k(w,v). If w<=u/3, K>=5u^3/27
+and the cube sum is at most 55u^3/27. If v>=2u/3, K>=7u^3/27
+and the cube sum is at most 3u^3. Otherwise u/3<=w<=v<=2u/3;
+the identity (2v-u)-2(2w-u)+2(2w-v)=u and weighted Cauchy-Schwarz
+give K>=u^3/7, while the cube sum is at most 43u^3/27. In each case
+K is at least one twelfth of that cube sum. The isolated root contributes
+3z^3 to 2H_i, proving H_i/(4T)>=1/96>h_*.
+
+The raw B cost at rank three is k(c,r)+k(0,1). The exact identity
+  9(s^2-t^2)^2(s^2+t^2)-8(s^3-t^3)^2
+    =(s-t)^4(s^2+4st+t^2)>=0
+proves directed square-root coercivity. Apply it to the two B cells
+and use the reverse Euclidean triangle inequality to obtain
+  B/(4T)>=(2/9)(sqrt(1-L)-sqrt(8L))^2.
+Since L<23/1000, sqrt(1-L)>49/50 and sqrt(8L)<43/100;
+the last floor is strictly greater than 121/1800>h_*.
+Therefore a hypothetical nonpositive state must have A as its unique
+cheapest pairing, with A/(4T)<h_*.
+
+The first A pair alone contributes (1-L)f_A(1/r), where
+  f_A(x)=(2x-1)^2(2x+1)/[4(1+x^3)].
+Its derivative is
+  (2x-1)(2x^3+3x^2+12x+2)/[4(1+x^3)^2].
+It decreases up to x=1/2 and increases afterwards on the ordered
+domain 0<x<=1. Both exact comparisons
+  (977/1000)f_A(3/7)>h_*,
+  (977/1000)f_A(4/7)>h_*
+exclude the inclusive outer endpoints and everything beyond them.
+Hence 7/4<r<7/3. Moreover
+  T/r^3=(1+r^(-3))/(1-L)
+       <(1+(4/7)^3)/(977/1000)<5/4.
+It follows that (c/r)^3=L T/r^3<(23/1000)(5/4)<(31/100)^3.
+This puts the original physical state strictly inside the wedge already
+certified, at its unchanged actual q, contradicting Delta<=0.
+All rank-three densities admit this decreasing-root normalization since
+their second eigenvalue is positive. Degeneracies or phases do not
+remove any state from the argument.
+
+7. Replays, disposition and cleanup
+
+The author replay and independent replay both pass. Inherited scripts
+were read byte-exactly from the same Theory pin and executed here:
+  Section 40 rational occupation replay: pass;
+  Section 42 strict interval replay: pass;
+  Section 44 bulk replay: 198 closed bulk cells and endpoint cuts pass;
+  Section 45 marginal replay: 4071 closed cells, floor >=2017/10^6, pass.
+The Section 45 script also passes its 768 additional warm-odds cells
+and signed faithful fixture. The proof dependencies were reread rather
+than treating the green arithmetic output as a substitute for them.
+Output files and hashes are retained in this audit directory.
+
+No correctness revision, counterexample, or quantifier gap was found.
+There is no remaining rank-three state in the original band at (2,16).
+Rank four remains outside this proof's conclusion.
+
+No worktree, build, Lean run, other worker, publication, or external
+message was used. No repository files were written. Only text, replay
+source, exact cells and audit evidence are retained in this persistent
+research directory; the result envelope and sentinel are written only
+to the expressly assigned runner attempt directory. There is no created
+worktree or expendable download/extraction staging to clean up.

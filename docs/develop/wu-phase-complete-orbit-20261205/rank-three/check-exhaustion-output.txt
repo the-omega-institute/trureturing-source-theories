@@ -1,0 +1,1 @@
+PASS exact square-root coercivity factorization, strict B-pairing exclusion and original Gibbs q coefficient

@@ -1,0 +1,60 @@
+{
+  "theory_pin": "7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab",
+  "theory_files": {
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": {
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+      "bytes": 304582,
+      "evidence": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-three-audit/pinned-WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.txt"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md": {
+      "sha256": "b285f4dbe4fb858092c1053d3c3121a7faaa77d5437a8d68771bb60e8d20df30",
+      "bytes": 214461,
+      "evidence": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-three-audit/pinned-WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.txt"
+    },
+    "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md": {
+      "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+      "bytes": 440207,
+      "evidence": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-three-audit/pinned-WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.txt"
+    }
+  },
+  "research_inputs": {
+    "all-rank-three.txt": {
+      "sha256": "79df203d3de6a978bb3ba6b1fac9714041d197b73c4aae4c4756920c6d90e248",
+      "bytes": 8387
+    },
+    "rank-three-replay.py": {
+      "sha256": "ac1423c00f3aa1a6320d58d550984382063170bec01f8134ea803a4f4fedfbd6",
+      "bytes": 5351
+    },
+    "all-rank-two.txt": {
+      "sha256": "fe052c5538736e0e1847c3142a33eec1d5bfd162e34fc4c09f2fd6c815604030",
+      "bytes": 6245
+    },
+    "proof.txt": {
+      "sha256": "e23d3f2e55fb1c8cd09d430b395315b54da35540b938564fd7d9e1a4c3d3f4b2",
+      "bytes": 10914
+    }
+  },
+  "pinned_replays": {
+    "docs/develop/wu-auxiliary-cubic-bound-20261202/replay.py": {
+      "sha256": "9b181855f84a5ac4694555617264b943dd056a73b9ca8f955f128ccd31d2861c",
+      "bytes": 3072,
+      "evidence": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-three-audit/pinned-wu-auxiliary-cubic-bound-20261202-replay.py"
+    },
+    "docs/develop/wu-cold-small-occupation-20261202/replay.py": {
+      "sha256": "e5d85bd5828d645572c6adc9bd0a9c323bd76b0c79f9224e3f0d715d986f10b3",
+      "bytes": 7051,
+      "evidence": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-three-audit/pinned-wu-cold-small-occupation-20261202-replay.py"
+    },
+    "docs/develop/wu-interior-remaining-20261202/replay.py": {
+      "sha256": "18a7981f74a747d69add0eb9737fa9416f037e3a162d7ddc45832d9aa05134d2",
+      "bytes": 12946,
+      "evidence": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-three-audit/pinned-wu-interior-remaining-20261202-replay.py"
+    },
+    "docs/develop/wu-interior-low-warm-occupation-20261202/replay.py": {
+      "sha256": "627a5521cab41935464d4eeb99fd02410d386a23459171fc51855883efdf8bcc",
+      "bytes": 11497,
+      "evidence": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/rank-three-audit/pinned-wu-interior-low-warm-occupation-20261202-replay.py"
+    }
+  }
+}

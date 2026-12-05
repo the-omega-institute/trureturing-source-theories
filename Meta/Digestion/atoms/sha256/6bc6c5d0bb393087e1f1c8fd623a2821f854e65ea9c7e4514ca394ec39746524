@@ -1,0 +1,50 @@
+**Theorem 134.1 (original Wu inequality for every complex rank-three state).** At exactly (130.1)'s root odds $(2,16)$, every complex trace-one PSD two-mode density of rank three satisfies $\Delta(\rho)>0$, at every physical occupation. Under $Y=D^{1/6}XD^{1/6}$, $\rho=Y^3/\operatorname{Tr}Y^3$, the observable deficit in the continuous PSD extension of Wu v1 (3.54) is $(\operatorname{Tr}Y^3)\Delta(\rho)$ and rank is preserved. Thus the same strict statement holds for each nonzero positive rank-three observable, with the original coefficient and signed physical jumps.
+
+Proof. The high-occupation implication in (130.4) covers $q\ge1/5$. Suppose $q\le1/5$ and $\Delta\le0$. The bulk and marginal bounds give
+
+$$
+E_w<h_*:=\frac{9477}{1136000},\qquad
+s<\frac{23}{1000}.
+\tag{134.1}
+$$
+
+Ky Fan applied to the rank-two projection onto the least-eigenvalue cold line gives $\lambda_3+\lambda_4=L\le s$; it does not identify the cold eigenbasis with the joint eigenframe. The six-cost bound (109.2)–(109.4) and the triangle floor exclude all four triangular costs, since $1/96>h_*$. For roots $(r,1,c,0)$, the other paired cost is $B=k(c,r)+k(0,1)=k(c,r)+1$. For nonnegative $x=a^2,y=b^2$, the exact identity
+
+$$
+(x-y)^2(x+y)-\frac89(x^{3/2}-y^{3/2})^2
+=\frac{(a-b)^4(a^2+4ab+b^2)}9\ge0
+$$
+
+gives $k(c,r)\ge(8/9)(\sqrt{8c^3}-\sqrt{r^3})^2$. Together with $1\ge8/9$ and the reverse Euclidean triangle inequality on $(\sqrt{r^3},1)$ and $(\sqrt{8c^3},0)$, this proves
+
+$$
+\begin{aligned}
+\frac{B}{4T}
+&\ge\frac2{9T}\big[(\sqrt{r^3}-\sqrt{8c^3})^2+1\big]\\
+&\ge\frac29\big(\sqrt{1-L}-\sqrt{8L}\big)^2
+>\frac{121}{1800}>h_*.
+\end{aligned}\tag{134.2}
+$$
+
+Indeed $L<23/1000$ gives $\sqrt{1-L}>49/50$ and $\sqrt{8L}<43/100$, so their difference is greater than $11/20$, proving the strict rational comparison in (134.2).
+
+Thus the A pairing is uniquely cheapest among the six candidates. Its cost $A_{\rm pair}=k(1,r)+k(0,c)$ contains the nonnegative extra $c^3$, so
+
+$$
+\frac{A_{\rm pair}}{4T}\ge(1-L)f_A(1/r),\qquad
+f_A(x)=\frac{(2x-1)^2(2x+1)}{4(1+x^3)},\qquad
+f_A'(x)=\frac{(2x-1)(2x^3+3x^2+12x+2)}{4(1+x^3)^2}.
+\tag{134.3}
+$$
+
+This function decreases on $[0,1/2]$ and increases on $[1/2,1]$. The exact endpoint inequalities $(977/1000)f_A(3/7)>h_*$ and $(977/1000)f_A(4/7)>h_*$, checked by the replay, force $7/4<r<7/3$. Finally,
+
+$$
+\frac{1+r^{-3}}{1-L}<\frac{1+(4/7)^3}{977/1000}<\frac54,\qquad
+\left(\frac cr\right)^3=L\frac{1+r^{-3}}{1-L}
+<\frac{23}{1000}\frac54<\left(\frac{31}{100}\right)^3.
+\tag{134.4}
+$$
+
+The hypothetical state lies in (131.1), where Theorem 133.1 gives $\Delta>1/100000$, a contradiction. Repeated positive eigenvalues, arbitrary complex phases, singular marginals and $q=1/5$ cause no loss in these inherited or local bounds. No common $1/100000$ floor outside the localized ratios is asserted. $\square$
+

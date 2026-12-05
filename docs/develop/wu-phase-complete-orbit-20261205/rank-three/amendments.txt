@@ -1,0 +1,34 @@
+Integration expansions for the rank-three original Wu proof, 5 December 2026.
+
+The original author input and exact replay remain byte-preserved. The append
+uses the same exact original deficit and all of the original quantifiers.
+
+1. The warm degree-price proof is valid on the physical localized region
+7/4 <= r <= 7/3, 0 <= c <= 31r/100. In particular its large-c estimate of
+k(c,r) uses c/r <= 31/100. The larger scalar rectangles certify only the
+resulting scalar expression; they do not enlarge the warm lemma's domain.
+
+2. The B-pairing exclusion is expanded using the literal inherited costs:
+B=k(c,r)+k(0,1)=k(c,r)+1. For x=a^2,y=b^2 the exact difference
+9(x-y)^2(x+y)-8(x^(3/2)-y^(3/2))^2 equals
+(a-b)^4(a^2+4ab+b^2). Consequently
+B/(4T) >= (2/9)(sqrt(1-L)-sqrt(8L))^2 > 121/1800,
+because L<23/1000 gives sqrt(1-L)>49/50 and sqrt(8L)<43/100.
+The supplemental exhaustion checker verifies that factorization and all
+three rational comparisons. The A pairing contains the nonnegative c^3
+term in addition to its first pair; keeping only that first pair is a lower
+bound used for localization, not an equality for the whole A cost.
+
+3. The entropy and Gibbs coefficients are derived from the actual joint
+spectrum. Both c regimes share the very same physical cold diagonal and
+off-diagonal row budget. No spectral product substitution for q is made.
+
+4. Pro task b56d3a5f-49b2-4efd-abf4-18496d002941 reached stop and [DONE]
+with observed model gpt_6_pro, effort pro. Its analytic verdict is conditional
+on inherited suppliers and actual replay. It expressly did not execute the
+certificate. The fresh exact author replay reproduces its 723/1036 cells.
+The separate terminal Codex audit and independently implemented replay are
+recorded separately in audit-receipt.json, with their actual scopes.
+
+All claims remain outstanding for formalization. Rank four, other odds,
+multimode regrouping and filter transfer are separate problems.
