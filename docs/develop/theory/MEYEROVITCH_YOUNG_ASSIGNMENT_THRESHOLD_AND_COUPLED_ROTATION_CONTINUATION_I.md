@@ -4172,3 +4172,297 @@ $$
 Here $I_0\ge0$ and $w_n$ is polynomial. Both coordinate-side sums are strictly positive on every sufficiently large paired odd horizon, and the exact minimum in (95.23) is eventually $S_n^{\mathrm{below}}$. Restoring the exact factor $K_n$ proves (95.16), including strict positivity and the full constant $C_{x_0}d_{\beta_0}$; the likelihood factor $D$ cancels the $1/D$ in the threshold remainder. Thus the paired behavior is realized by one primitive physical graph, one fixed prior and fixed margins, with no parity-dependent parameter choices. $\square$
 
 ## 追加锚（本行以下为增补区）
+
+## 96. Arbitrary periodic losses, common nominal bins and matched transfer data
+
+At pinned base `27f8f06bf789725c5395e2a8724b2d7c29f8e52b`, this append follows §95. Fix the degree-$d$ physical number-field witness of §89, $d\ge2$, with its specified real embedding, coefficient basis $\ell=(1,\theta)$, original one-vertex Alice, and complete two-state Bob with both Bob endpoints free. Total reality is unnecessary. All products below retain that Bob graph and take the literal Bob minimum before introducing a temperature. We use §§89, 91, 94 and 95 within their stated hypotheses.
+
+**定理 96.1 (Finite legal cycle product, exact partition and unchanged maximin).** Fix $m\ge2$, write indices in $\mathbb Z/m\mathbb Z$, and let $h_i>0$ be rational. Put
+
+$$
+ H_0=\frac1m\sum_i h_i,\qquad S=\operatorname{diag}(1/h_i),\qquad
+ P_{ij}=\mathbf1_{j=i+1},\qquad J=\mathbf1\mathbf1^{\mathsf T},\qquad U=J/m.
+\tag{96.1}
+$$
+
+Choose positive integers $a,M$ such that $aS_{ii}/S_{jj}$ and $MS_{ii}/S_{jj}$ are positive integers for every $i,j$. The auxiliary Alice graph has $aS_{ii}/S_{jj}$ distinct cost-zero edges from $i$ to $j$ when $j\ne i+1$, and $MS_{ii}/S_{jj}$ distinct cost-$-1$ edges when $j=i+1$. Start at $0$ and leave the terminal auxiliary vertex free. Pair every auxiliary edge with every original Alice edge, adding its cost to every original Bob-edge payoff. Every resulting Alice path, including parallel-edge choices, is counted once. Both physical graphs are primitive, all multiplicities are finite integers, and for each length-$n$ product path $(w,\alpha)$,
+
+$$
+ \widetilde W(w,\alpha)=W(w)-j(\alpha),\qquad
+ \widetilde X(w,\alpha)=X(w)-j(\alpha)e_1\in\mathbb Z^d,
+ \qquad |\widetilde X(w,\alpha)|\le Ln,
+\tag{96.2}
+$$
+
+where $j(\alpha)$ counts successor edges. The original finite-horizon offline maximin value is preserved exactly for every $n$ and every specified original Alice start; the same holds with a prescribed original Alice terminal vertex whenever a path exists, keeping auxiliary endpoints as specified.
+
+The scalar convention is the actual $Z_n(\beta)=\sum_w\exp(+\beta W(w))$. Thus a unit negative auxiliary payoff has weight $e^{-\beta}$. With $t_\beta=Me^{-\beta}$, the auxiliary matrix, start/free-end partition and normalized mode coefficients are exactly
+
+$$
+ \begin{aligned}
+ A_\beta&=S[aJ+(t_\beta-a)P]S^{-1},\\
+ \lambda_\beta&=t_\beta+(m-1)a,\qquad \mu_\beta=t_\beta-a,
+ \qquad r_\beta=\mu_\beta/\lambda_\beta,\qquad c_j=h_j/H_0-1,\\
+ F_n(\beta)&=e_0^{\mathsf T}A_\beta^n\mathbf1
+       =\frac{H_0}{h_0}\lambda_\beta^n[1+c_{n\bmod m}r_\beta^n],\\
+ \widetilde Z_n(\mathbf b)&=Z_n(\mathbf b)F_n(b_1),\qquad
+ \widetilde Z_n(\beta)=Z_n(\beta)F_n(\beta).
+ \end{aligned}
+\tag{96.3}
+$$
+
+Here $\mathbf b=\beta\ell$ gives exactly the scalar convention. On any fixed compact scalar interval $B$ of positive length, one can first fix $a$ and then take $M$ in sufficiently large allowed multiples so that, uniformly on $B$,
+
+$$
+ 0<\sigma<r_\beta<1,\qquad
+ r_\beta'=-\frac{ma t_\beta}{\lambda_\beta^2}<0,\qquad
+ \widetilde Z_n(\beta)=\widetilde c(\beta)e^{n\widetilde P(\beta)}
+                 [1+c_{n\bmod m}r_\beta^n+O(\sigma^n)],
+\tag{96.4}
+$$
+
+where $Z_n(\beta)=c(\beta)e^{nP(\beta)}[1+O(\sigma^n)]$ is the original uniform expansion,
+$\widetilde P=P+\log\lambda_\beta$, and $\widetilde c=cH_0/h_0>0$.
+
+*Proof.* All ratios are positive rational numbers; clearing their finitely many denominators permits these integer choices and arbitrarily large allowed $M$. Every ordered pair, including each loop, has positive multiplicity. Alice's product adjacency is therefore positive, as is Bob's unchanged adjacency. For a fixed actual product path the auxiliary cost is independent of Bob, so it comes outside the original free-endpoint minimum and gives (96.2), including ties. The coefficient bound follows from §89 and $0\le j(\alpha)\le n$. The sum of auxiliary costs is always nonpositive, and an all-loop cost-zero path exists from every auxiliary start. Hence for each fixed original Alice walk, maximization over its auxiliary companion adds exactly zero to the original Bob minimum. Maximizing over the allowed original walks proves the maximin assertions, including the stated original terminal constraint.
+
+The matrix entries are precisely the finite edge multiplicities times their Gibbs weights. Since $UP=PU=U$ and $P^m=I$,
+
+$$
+ [aJ+\mu_\beta P]^n
+   =\lambda_\beta^n U+\mu_\beta^nP^n(I-U).
+\tag{96.5}
+$$
+
+Also $e_0^{\mathsf T}S=h_0^{-1}e_0^{\mathsf T}$, $S^{-1}\mathbf1=h$, $Uh=H_0\mathbf1$, and $(P^nh)_0=h_{n\bmod m}$. This proves the exact start/free-end formula, not a trace partition. Independence of the two Alice coordinates and (96.2) prove both factorizations. A finite cover of the original pole neighborhoods in 89.1 supplies one $\sigma<1$ on $B$, independent of $M$. As $M\to\infty$ in allowed multiples, $t_\beta>a$ and $r_\beta\to1$ uniformly there. Differentiation gives (96.4); multiplication by the original relative remainder keeps its mixed term $O(\sigma^n)$ uniformly. $\square$
+
+**定理 96.2 (Instantiation of the full-torus saddle proof).** For this cycle product the coefficient span is $\mathbb Z^d$ at every length $n\ge2$. On a sufficiently small real neighborhood of any $\beta\ell$, $\beta\in B$, put
+
+$$
+ G(\mathbf b)=\mathcal P(\mathbf b)+\log\lambda_{b_1},\qquad
+ \widetilde c(\mathbf b)=c(\mathbf b)H_0/h_0,\qquad
+ \mathsf H(\mathbf b)=\nabla^2G(\mathbf b)>0.
+\tag{96.6}
+$$
+
+The uniform coefficient local limit (95.8) holds with this $G,\widetilde c,\mathsf H$. In particular, for fixed $\mathbf b$ and a sufficiently small closed saddle neighborhood $V$ of $\nabla G(\mathbf b)$, let $\nabla G(\mathbf b(y))=y$. Then
+
+$$
+ \begin{aligned}
+ I_{\mathbf b}(y)&=G(\mathbf b)-G(\mathbf b(y))
+                    +(\mathbf b(y)-\mathbf b)\cdot y\ge0,\\
+ C_y&=\frac{\widetilde c(\mathbf b(y))}{\widetilde c(\mathbf b)}
+       \frac1{(2\pi)^{d/2}\sqrt{\det\mathsf H(\mathbf b(y))}}>0,\\
+ \widetilde\mu_{n,\mathbf b}\{\widetilde X=k\}
+   &=C_{k/n}n^{-d/2}e^{-nI_{\mathbf b}(k/n)}(1+o(1))
+    \ge c_*n^{-d/2}e^{-nI_{\mathbf b}(k/n)}
+ \quad(k\in\mathbb Z^d,\ k/n\in V).
+ \end{aligned}
+\tag{96.7}
+$$
+
+The relative error and positive lower bound are uniform over these moving integer slopes for all sufficiently large $n$. Every such integer vector is physically attained; the lattice normalization is one.
+
+*Proof.* Fix one zero-cost auxiliary loop at $0$. Pair its all-loop path with the original length-two probe-ended words used in 89.1 and append identical probes to reach length $n$. Their unchanged differences $e_j,-e_1+e_j$ generate $\mathbb Z^d$, exactly as in 95.2. The torus is consequently the full coefficient torus, rather than a torus of separately retained auxiliary coordinates. Formula (96.5) is analytic in a complex first parameter. Near each real parameter with $t>a$, $|\mu/\lambda|<1$ remains uniformly strict on a smaller complex neighborhood, and the leading coefficient $H_0/h_0$ is nonzero. Thus the analytic leading product expansion required by the proof of 95.2 holds locally uniformly. Further,
+$\log\lambda_t=\log((m-1)a+Me^{-t})$ is convex, so its added Hessian is positive semidefinite and the original positive definite Hessian stays positive definite.
+
+At every real coefficient frequency $z$, the normalized auxiliary factor $F_n(b_1+iz_1)/F_n(b_1)$ is a characteristic function of positive real path weights and has modulus at most one. The original uniform exponential torus gap from 89.1 therefore bounds the product outside every fixed zero neighborhood. These are exactly the span, analytic pole, Hessian and Fourier hypotheses of the proof of 95.2 (equivalently 94.3). Its near-zero Gaussian inversion gives the parameter-uniform local limit with covolume one; its inverse-function and exact-tilt argument gives (96.7), including the residue ratio, uniform relative error and attainability. No additional Fourier assertion about an enlarged auxiliary-coordinate torus is needed. $\square$
+
+**定理 96.3 (Arbitrary period on the entire synchronized progression and a common nominal readout).** Fix $m\ge2$, a nonempty proper subset $H\subset\mathbb Z/m\mathbb Z$, and any prescribed positive rational magnitudes $v_j$, $j\in H$. Choose rational $\epsilon>0$ with $\epsilon\max_{j\in H}v_j<1$ and set
+
+$$
+ c_j=\begin{cases}-\epsilon v_j,&j\in H,\\
+ \displaystyle\frac{\epsilon\sum_{i\in H}v_i}{m-|H|},&j\notin H,
+ \end{cases}
+ \qquad h_j=1+c_j.
+\tag{96.8}
+$$
+
+Then $H_0=1$, every $c_j>-1$, $\sum_jc_j=0$, and 96.1 gives a single primitive physical product. Fix its allowed $a,M$ and interval $B$ so that (96.4) holds. There exist one rational vector $x\in\mathbb Q^d$ with a positive common denominator $q$ coprime to $m$, fixed temperatures $\beta_0<b_*<\beta_1$ in $\operatorname{int}B$, and one fixed prior $p\in(0,1)$ on $\beta_0$, satisfying
+
+$$
+ a_*:=\ell\cdot x=\widetilde P'(b_*)
+       =\frac{\widetilde P(\beta_1)-\widetilde P(\beta_0)}{D},\qquad
+ D=\beta_1-\beta_0,\qquad
+ \frac p{1-p}=\frac{\widetilde c(\beta_0)}{\widetilde c(\beta_1)}.
+\tag{96.9}
+$$
+
+Put $\mathbf b=b_*\ell$, $I_0=I_{\mathbf b}(x)$, $\alpha=b_*-\beta_0>0$, $\eta=\beta_1-b_*>0$, and $\tau=-\log r_{\beta_0}>0$. There is $\Gamma<\infty$ such that for every fixed finite $\gamma>\Gamma$ one may then choose a fixed left margin $l\in(0,1)$ so that the following holds for every sufficiently large multiple $n$ of $q$. Set $w_n=\gamma n^{-(d-1)}$, $Q_n=w_n^{-1/(d-1)}=\rho n$, $\rho=\gamma^{-1/(d-1)}$. The observation is the integer bin index of the actual score $\widetilde W$ in the uniform half-open partition
+
+$$
+ [\,na_*-lw_n+h(l+3)w_n,\ na_*-lw_n+(h+1)(l+3)w_n\,),
+ \qquad h\in\mathbb Z.
+\tag{96.10}
+$$
+
+Thus its actual width is $(l+3)w_n$, and its distinguished bin is the nominal common bin $\mathcal B_n=[na_*-lw_n,na_*+3w_n)$. The offset uses the publicly fixed nominal slope, with no adjustment to an exact threshold. Full observation means the full product Alice path, or equivalently its exact score for these two likelihoods. With the same prior and temperatures, let $\mathcal E_n=R_{\rm bin}-R_{\rm full}$. Define the exact threshold and exact tilt factor by
+
+$$
+ \begin{aligned}
+ T_n&=\frac{\log\widetilde Z_n(\beta_1)-\log\widetilde Z_n(\beta_0)
+                           +\log(p/(1-p))}{D}=na_*+e_n,\\
+ K_n&=p\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_0)}e^{-\alpha T_n}
+      =(1-p)\frac{\widetilde Z_n(b_*)}{\widetilde Z_n(\beta_1)}e^{\eta T_n}.
+ \end{aligned}
+\tag{96.11}
+$$
+
+Writing $j=n\bmod m$, the full-progression loss law and its full prefactor are
+
+$$
+ \begin{aligned}
+ &\mathcal E_n=0 &&(j\notin H),\\
+ &\mathcal E_n>0,\qquad
+ \mathcal E_n\sim K_n C_x(-c_j)n^{-d/2}e^{-n(I_0+\tau)}
+       \sim\mathcal A_j n^{-d/2}e^{-n(\mathcal C+I_0+\tau)}
+       &&(j\in H),\\
+ &\mathcal C=\widetilde P(\beta_0)+\alpha a_*-\widetilde P(b_*)
+             =\widetilde P(\beta_1)-\eta a_*-\widetilde P(b_*)>0,\\
+ &\mathcal A_j=
+ \frac{(-c_j)\widetilde c(\mathbf b(x))}
+      {\widetilde c(\beta_0)+\widetilde c(\beta_1)}
+ \frac1{(2\pi)^{d/2}\sqrt{\det\mathsf H(\mathbf b(x))}}>0.
+ \end{aligned}
+\tag{96.12}
+$$
+
+Equivalents here are along each residue within $q\mathbb N$; the zero law holds at every sufficiently large synchronized horizon outside $H$. Moreover there are $m$ paired subsequences, covering every residue, on which the full ambient affine coefficient lattices centered at the respective true thresholds have the same limiting lattice, and the nominal coefficient layer has the same limiting origin. For example, the unscaled choices $h=(1,1/2,1/2)$ and $h=(1,1/2,1/4)$ give normalized coefficients $(1/2,-1/4,-1/4)$ and $(5/7,-1/7,-4/7)$, hence positive-loss profiles proportional to $(0,1/4,1/4)$ and $(0,1/7,4/7)$ respectively.
+
+*Proof.* First fix the graph and $B$, hence the endpoint-independent constant
+$\tau_{\min}=\min_{\beta\in B}(-\log r_\beta)>0$. Choose $\beta\in\operatorname{int}B$. Rational grids with common denominator $q=km+1$ are dense. Fit $x$ on one sufficiently fine such grid near $\nabla G(\beta\ell)$, before choosing either endpoint. Strict scalar convexity gives a nearby $b_*$ with $\widetilde P'(b_*)=\ell\cdot x$. Continuity of the local saddle inverse and of its nonnegative rate, which vanishes at the mean, permits this fit so that a closed neighborhood $V_0$ of $x$ lies in the saddle chart at $\mathbf b=b_*\ell$ and
+
+$$
+ \sup_{y\in V_0}I_{\mathbf b}(y)<\tau_{\min}/2.
+\tag{96.13}
+$$
+
+Only now choose two endpoints on a common level slightly above the strict minimum of $\widetilde P(t)-a_*t$, inside $\operatorname{int}B$. This gives (96.9), and then fixes the displayed prior. From (96.4) its leading residues cancel exactly in (96.11). For $r_i=r_{\beta_i}$ and $j=n\bmod m$,
+
+$$
+ \begin{aligned}
+ e_n&=\frac1D\bigl[\log\{1+c_jr_1^n+O(\sigma^n)\}
+                    -\log\{1+c_jr_0^n+O(\sigma^n)\}\bigr]\\
+     &=-\frac{c_j}{D}r_0^n+O(r_1^n+r_0^{2n}+\sigma^n)
+      =-\frac{c_j}{D}e^{-n\tau}(1+o(1)).
+ \end{aligned}
+\tag{96.14}
+$$
+
+The logarithms denote the exact positive partition remainders. Since $r_0>\max(r_1,\sigma)$ and every $c_j\ne0$, the relative equivalent and strict sign are uniform over the finite set of residues: eventually $e_n>0$ exactly on $H$. Equation (96.7) physically attains $nx$ for every sufficiently large multiple of $q$, with mass $C_xn^{-d/2}e^{-nI_0}(1+o(1))$.
+
+Apply 91.3 in coordinates centered at $nx$ to the interval $(1,2)$. Its constant $R_{12}$ is independent of the affine phase and of $\gamma$. For every sufficiently large synchronized $n$ it gives an ambient integer $k$ such that
+
+$$
+ 1<s:=\frac{\ell\cdot k-na_*}{w_n}<2,\qquad
+ y:=\frac{k_\perp-nx_\perp}{Q_n},\quad |y|<R_{12},\qquad
+ \frac kn=x+\rho(-\theta\cdot y,y)+\frac{w_ns}{n}e_1.
+\tag{96.15}
+$$
+
+Choose $\Gamma$ so large that for every fixed finite $\gamma>\Gamma$ these slopes lie in $V_0$ for all sufficiently large $n$. They are then physically attained by (96.7), with mass at least $c n^{-d/2}e^{-n\tau/2}$ by (96.13). This step uses a positive physical point estimate, beyond merely finding an ambient lattice label.
+
+Fix that $\gamma$ before selecting the left margin. For any physically reachable $k\ne nx$, the integral difference $k-nx$ has norm at most $(L+|x|)n$. Equation (89.10), applied to this difference, gives the uniform isolation
+
+$$
+ \frac{|\ell\cdot k-na_*|}{w_n}
+ \ge\delta:=\frac{c_{\rm field}}
+                  {\gamma\max(1,L+|x|)^{d-1}}>0.
+\tag{96.16}
+$$
+
+Choose once $0<l<\min(1,\delta/2)$. Since $e_n=o(w_n)$, the true threshold lies strictly inside $\mathcal B_n$ eventually. A nonnominal score in that bin cannot have negative nominal displacement, since its magnitude would be at least $\delta w_n>lw_n$; its positive displacement is at least $\delta w_n>|e_n|$. Thus no nonnominal point in the bin lies weakly below $T_n$. This argument holds on the entire synchronized progression, without taking a lattice subsequence. In particular the only below-threshold mass is the nominal point when $j\in H$, and there is none when $j\notin H$. Every other bin lies wholly on one side of the true threshold. The candidates (96.15) are above it and strictly inside the same nominal bin.
+
+The two prior-weighted path densities relative to $\widetilde\mu_{n,\mathbf b}$ are exactly $K_ne^{-\alpha(W-T_n)}$ and $K_ne^{\eta(W-T_n)}$. Put $f_n(W)=e^{-\alpha(W-T_n)}-e^{\eta(W-T_n)}$ and let $S_-$ and $S_+$ be the integrals of $(f_n)_+$ and $(-f_n)_+$ over $\mathcal B_n$. The finite sign-min identity 91.1 gives $\mathcal E_n/K_n=\min(S_-,S_+)$; ties contribute zero. For $j\notin H$, $S_-=0$ exactly. For $j\in H$, (96.14) yields the relative, exponentially small-distance estimate
+
+$$
+ \begin{aligned}
+ f_n(na_*)&=e^{\alpha e_n}-e^{-\eta e_n}=De_n(1+o(1))
+                =(-c_j)e^{-n\tau}(1+o(1)),\\
+ S_-&\sim C_x(-c_j)n^{-d/2}e^{-n(I_0+\tau)},\\
+ S_+&\ge c w_n n^{-d/2}e^{-n\tau/2},\qquad
+ S_-/S_+\le Cw_n^{-1}e^{-n(I_0+\tau/2)}(1+o(1))\longrightarrow0.
+ \end{aligned}
+\tag{96.17}
+$$
+
+The last lower bound uses the attained candidate (96.15) and the likelihood derivative bound from 91.1, since its distance above $T_n$ is between $w_n/2$ and $3w_n$ eventually. Hence the minimum is eventually the strictly positive $S_-$ on $H$, proving the first equivalent with no residual $D$ factor. Also
+$K_n\sim[\widetilde c(b_*)/(\widetilde c(\beta_0)+\widetilde c(\beta_1))]e^{-n\mathcal C}$ by (96.4), $e_n\to0$ and (96.11). Strict convexity gives $\mathcal C>0$; substituting $C_x$ from (96.7) proves the full prefactor in (96.12).
+
+For the additional common geometry, use 89.2 to take increasing multiples $n_k$ of $mq$ with converging bases of $\mathcal L_{Q_{n_k}}$. Pair them with $n_k+tq$, $0\le t<m$. Since $\gcd(q,m)=1$, these cover all residues, and all nominal vectors remain integral. The exact basis transformation is
+
+$$
+ \mathcal L_{Q_{n_k+tq}}=
+ \operatorname{diag}\bigl((1+tq/n_k)^{d-1},(1+tq/n_k)^{-1}I_{d-1}\bigr)
+ \mathcal L_{Q_{n_k}}.
+\tag{96.18}
+$$
+
+It tends to the identity. The full ambient coordinates centered at each true threshold are exactly
+$\mathcal L_{Q_n}+(-e_n/w_n,0)$, whose extra translation tends to zero. Thus all $m$ paired affine lattices converge by bases to the same linear lattice, and the nominal layer tends to its origin. This final subsequence choice adds the common limiting geometry; the bin and loss law already hold on the full progression. $\square$
+
+**定理 96.4 (Exactly matched Q6.1 data and spectra with genuinely different losses).** There are two three-state auxiliary products preserving the original Q6.1 finite-horizon maximin values exactly and having identical vector pressure, leading partition amplitude, and normalized subsidiary transfer eigenvalues with their multiplicities on a common real neighborhood. They admit exactly the same slope $x$, synchronized horizons, temperatures, prior, width and actual bin boundaries (96.10), while their losses differ. Take
+
+$$
+ h=(5/4,1/2,5/4),\qquad h'=(5/4,5/4,1/2).
+\tag{96.19}
+$$
+
+With common admissible integers $a,M$, both have $H_0=1$, $h_0=h'_0=5/4$, $\lambda_\beta=Me^{-\beta}+2a$, leading auxiliary amplitude $4/5$, and normalized auxiliary spectrum
+
+$$
+ \{1,r_\beta\zeta,r_\beta\zeta^2\},\qquad
+ \zeta=e^{2\pi i/3},\qquad r_\beta=\frac{Me^{-\beta}-a}{Me^{-\beta}+2a},
+\tag{96.20}
+$$
+
+each eigenvalue with multiplicity one. Their boundary coefficient profiles are respectively $(1/4,-1/2,1/4)$ and $(1/4,1/4,-1/2)$. For every sufficiently large synchronized $n\equiv1\pmod3$, the first loss satisfies
+
+$$
+ \mathcal E_n\sim\tfrac12K_n C_x n^{-d/2}e^{-n(I_0+\tau)}>0,
+ \qquad \mathcal E'_n=0.
+\tag{96.21}
+$$
+
+For $n\equiv2\pmod3$ their roles reverse; for $n\equiv0\pmod3$ both losses are exactly zero eventually. The point prefactor $C_x$, rates and full leading loss prefactor formula are common apart from the displayed boundary coefficient. Exact $K_n,K'_n$ need not coincide, but their leading equivalents do.
+
+*Proof.* Clear all ratio denominators for both $h$ vectors with the same $a,M$, then increase the common allowed $M$ to dominate the same original pole error on $B$. The maximin statement follows from 96.1. Both matrices are similar to the identical $aJ+(Me^{-b_1}-a)P$, so their entire auxiliary transfer spectra and multiplicities, before and after normalization, coincide for every vector parameter in the neighborhood. On $\operatorname{ran}U$ its eigenvalue is $\lambda$; on $\ker U$ the two eigenvalues are $\mu\zeta,\mu\zeta^2$. Formula (96.3) gives the same leading amplitude $4/5$, so $G,\widetilde c,\mathsf H$, the saddle inverse and $C_x$ agree identically as functions, not only at the selected endpoints.
+
+These spectra also give identical normalized first subsidiary pole ratios $r\zeta,r\zeta^2$ in the physical product partition. Indeed, writing $\widehat c_k=3^{-1}\sum_jc_j\zeta^{-kj}$ and $\mathscr Z(z)=\sum_{n\ge0}Z_n(\mathbf b)z^n$, the exact product generating function is
+
+$$
+ \sum_{n\ge0}\widetilde Z_n(\mathbf b)z^n
+ =\frac45\left[\mathscr Z(\lambda z)
+                 +\sum_{k=1}^2\widehat c_k\mathscr Z(\mu\zeta^k z)\right].
+\tag{96.22}
+$$
+
+For each displayed profile both nonzero-frequency Fourier coefficients are nonzero. Since $r>\sigma$, the original remainder is analytic beyond all three displayed simple poles; their distinct locations preclude cancellation. Relative to the common leading base $e^{\mathcal P}\lambda$, the subsidiary bases are precisely $r\zeta,r\zeta^2$, with simple poles in both products. The start/free-end projections, and hence their residues, differ.
+
+Choose the rational grid, fitted slope, saddle neighborhood and endpoint pair as in 96.3 using their common $G,\widetilde c,r$. The prior is therefore identical. Use the larger physical bound $L$ for the two supports; first fix a common sufficiently large $\gamma$, then use its common $\delta$ in (96.16) to choose one $l$. Consequently (96.10) is literally the same observation function of the scalar score for both experiments at every synchronized horizon and under both temperatures. No bin is recentered at either true threshold. Apply the full-progression proof of 96.3 to their two displayed profiles: one has $H=\{1\}$ and coefficient $-c_1=1/2$, the other $H'=\{2\}$. This gives (96.21) and the reversed and zero cases. Common lattice subsequences from (96.18) may also be used for both, since both threshold translations vanish. Finally (96.11) and the common leading partition functions give the common leading equivalent of $K_n,K'_n$. Thus exactly matched maximin, pressure, leading and normalized subsidiary spectral data leave different losses under the same nominal observation rule. $\square$
+
+**定理 96.5 (Sharp auxiliary-state bound for the full partition profile).** For any $m\ge2$ choose a residue $j_0$ and rational $0<v<1$, and set $c_{j_0}=-v$, $c_j=v/(m-1)$ otherwise, $h_j=1+c_j$. At any one fixed real temperature with $t>a$, the exact auxiliary start/free-end partition of 96.1 has minimum linear realization dimension $m$. In particular no weighted finite graph with fewer than $m$ vertices, a specified start and free terminal vertex, realizes this full sequence. The same lower bound holds for any finite-dimensional rival sequence agreeing with it through its full first periodic term up to $o(\mu^n)$:
+
+$$
+ Y_n=A\lambda^n+A c_{n\bmod m}\mu^n+o(\mu^n),\qquad
+ A=H_0/h_0>0,\quad \lambda=t+(m-1)a,\quad \mu=t-a>0.
+\tag{96.23}
+$$
+
+The positive finite $m$-state graph constructed above attains the bound.
+
+*Proof.* With $\zeta=e^{2\pi i/m}$ and the Fourier normalization $\widehat c_k=m^{-1}\sum_jc_j\zeta^{-kj}$,
+
+$$
+ \widehat c_0=0,\qquad
+ \widehat c_k=-\frac{v}{m-1}\zeta^{-kj_0}\ne0\quad(1\le k<m).
+\tag{96.24}
+$$
+
+Thus the exact $F_n$ is a sum of $m$ exponentials with nonzero amplitudes and pairwise distinct bases $\lambda,\mu\zeta,\ldots,\mu\zeta^{m-1}$; $0<\mu<\lambda$. Its $m\times m$ Hankel matrix $(F_{i+j})_{0\le i,j<m}$ factors as $VDV^{\mathsf T}$, where $V$ is the Vandermonde matrix on these bases and $D$ is the diagonal matrix of nonzero amplitudes. Both are invertible, so the Hankel rank is $m$. Any realization $u^{\mathsf T}B^n v_*$ of dimension $s$ factors that same matrix through the $s$ columns $(u^{\mathsf T}B^i)$ and rows $(B^jv_*)$, hence $s\ge m$. A graph with $s$ vertices is such a realization, including the specified-start/free-end case $u=e_i$, $v_*=\mathbf1$.
+
+For the asymptotic assertion let $Q(z)=\sum_{k=0}^s q_kz^k$ be the monic characteristic polynomial of a dimension-$s$ rival. Cayley–Hamilton gives $\sum_kq_kY_{n+k}=0$. Insert (96.23), divide first by $\lambda^n$ and let $n\to\infty$ to obtain $Q(\lambda)=0$. This cancels its leading term exactly. Next divide by $\mu^n$ and take limits along each residue $j$ to obtain $\sum_kq_k\mu^kc_{j+k}=0$. Fourier transformation in $j$ gives $\widehat c_lQ(\mu\zeta^l)=0$ for every $1\le l<m$. By (96.24) all these roots occur. Together with $\lambda$ they are $m$ distinct roots, so $s\ge m$. This bound concerns the full signed periodic partition profile; a Bayes zero/nonzero sign pattern alone is a different realization problem and is not assigned this bound. $\square$
+
+The four fixed proof inputs for this repo-derived append are `fixed-prior-periodic-binning.txt` (SHA-256 `9190e53400707f7d6809aecb22d4a0891cb1725d6759a4c6151eddf49e4263a5`), `periodic-binning-uniform-nominal-bin.txt` (`d1927a2c8f7f685a2d55d71caddc38591095a182095c20e328c7e6de4cf98d0d`), `periodic-binning-matched-transfer.txt` (`9ba6f8a2054b026c59d33a8ecee25693f6c0efe48c9a1698ddff515ffd01b426`), and `periodic-binning-transfer-dimension.txt` (`6180d76d81960f07edb69fab8c22aab039bc7bdea221134116cf5e9edb265c77`). The second input supplies the actual nominal-bin refinement used throughout 96.3–96.4. All new arguments are included above, using only the permitted preceding results and repository instructions. The local writing and ingestion skills were used directly, without other agents, oracle calls, neighboring research or Lean. Earlier text, atom identities, source metadata, authorship, licenses and context versions are retained. The new claims remain outstanding in the source ledger, with no assertion of formal verification, frozen coverage, or a universal Q6.1 or Q6.2 conclusion.
+
+## 追加锚（本行以下为增补区）

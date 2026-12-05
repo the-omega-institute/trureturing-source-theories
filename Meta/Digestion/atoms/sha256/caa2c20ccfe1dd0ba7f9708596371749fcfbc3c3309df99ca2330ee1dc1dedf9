@@ -1,0 +1,40 @@
+**定理 96.4 (Exactly matched Q6.1 data and spectra with genuinely different losses).** There are two three-state auxiliary products preserving the original Q6.1 finite-horizon maximin values exactly and having identical vector pressure, leading partition amplitude, and normalized subsidiary transfer eigenvalues with their multiplicities on a common real neighborhood. They admit exactly the same slope $x$, synchronized horizons, temperatures, prior, width and actual bin boundaries (96.10), while their losses differ. Take
+
+$$
+ h=(5/4,1/2,5/4),\qquad h'=(5/4,5/4,1/2).
+\tag{96.19}
+$$
+
+With common admissible integers $a,M$, both have $H_0=1$, $h_0=h'_0=5/4$, $\lambda_\beta=Me^{-\beta}+2a$, leading auxiliary amplitude $4/5$, and normalized auxiliary spectrum
+
+$$
+ \{1,r_\beta\zeta,r_\beta\zeta^2\},\qquad
+ \zeta=e^{2\pi i/3},\qquad r_\beta=\frac{Me^{-\beta}-a}{Me^{-\beta}+2a},
+\tag{96.20}
+$$
+
+each eigenvalue with multiplicity one. Their boundary coefficient profiles are respectively $(1/4,-1/2,1/4)$ and $(1/4,1/4,-1/2)$. For every sufficiently large synchronized $n\equiv1\pmod3$, the first loss satisfies
+
+$$
+ \mathcal E_n\sim\tfrac12K_n C_x n^{-d/2}e^{-n(I_0+\tau)}>0,
+ \qquad \mathcal E'_n=0.
+\tag{96.21}
+$$
+
+For $n\equiv2\pmod3$ their roles reverse; for $n\equiv0\pmod3$ both losses are exactly zero eventually. The point prefactor $C_x$, rates and full leading loss prefactor formula are common apart from the displayed boundary coefficient. Exact $K_n,K'_n$ need not coincide, but their leading equivalents do.
+
+*Proof.* Clear all ratio denominators for both $h$ vectors with the same $a,M$, then increase the common allowed $M$ to dominate the same original pole error on $B$. The maximin statement follows from 96.1. Both matrices are similar to the identical $aJ+(Me^{-b_1}-a)P$, so their entire auxiliary transfer spectra and multiplicities, before and after normalization, coincide for every vector parameter in the neighborhood. On $\operatorname{ran}U$ its eigenvalue is $\lambda$; on $\ker U$ the two eigenvalues are $\mu\zeta,\mu\zeta^2$. Formula (96.3) gives the same leading amplitude $4/5$, so $G,\widetilde c,\mathsf H$, the saddle inverse and $C_x$ agree identically as functions, not only at the selected endpoints.
+
+These spectra also give identical normalized first subsidiary pole ratios $r\zeta,r\zeta^2$ in the physical product partition. Indeed, writing $\widehat c_k=3^{-1}\sum_jc_j\zeta^{-kj}$ and $\mathscr Z(z)=\sum_{n\ge0}Z_n(\mathbf b)z^n$, the exact product generating function is
+
+$$
+ \sum_{n\ge0}\widetilde Z_n(\mathbf b)z^n
+ =\frac45\left[\mathscr Z(\lambda z)
+                 +\sum_{k=1}^2\widehat c_k\mathscr Z(\mu\zeta^k z)\right].
+\tag{96.22}
+$$
+
+For each displayed profile both nonzero-frequency Fourier coefficients are nonzero. Since $r>\sigma$, the original remainder is analytic beyond all three displayed simple poles; their distinct locations preclude cancellation. Relative to the common leading base $e^{\mathcal P}\lambda$, the subsidiary bases are precisely $r\zeta,r\zeta^2$, with simple poles in both products. The start/free-end projections, and hence their residues, differ.
+
+Choose the rational grid, fitted slope, saddle neighborhood and endpoint pair as in 96.3 using their common $G,\widetilde c,r$. The prior is therefore identical. Use the larger physical bound $L$ for the two supports; first fix a common sufficiently large $\gamma$, then use its common $\delta$ in (96.16) to choose one $l$. Consequently (96.10) is literally the same observation function of the scalar score for both experiments at every synchronized horizon and under both temperatures. No bin is recentered at either true threshold. Apply the full-progression proof of 96.3 to their two displayed profiles: one has $H=\{1\}$ and coefficient $-c_1=1/2$, the other $H'=\{2\}$. This gives (96.21) and the reversed and zero cases. Common lattice subsequences from (96.18) may also be used for both, since both threshold translations vanish. Finally (96.11) and the common leading partition functions give the common leading equivalent of $K_n,K'_n$. Thus exactly matched maximin, pressure, leading and normalized subsidiary spectral data leave different losses under the same nominal observation rule. $\square$
+

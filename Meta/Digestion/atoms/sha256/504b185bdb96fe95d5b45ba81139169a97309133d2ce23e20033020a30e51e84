@@ -1,0 +1,59 @@
+**定理 96.1 (Finite legal cycle product, exact partition and unchanged maximin).** Fix $m\ge2$, write indices in $\mathbb Z/m\mathbb Z$, and let $h_i>0$ be rational. Put
+
+$$
+ H_0=\frac1m\sum_i h_i,\qquad S=\operatorname{diag}(1/h_i),\qquad
+ P_{ij}=\mathbf1_{j=i+1},\qquad J=\mathbf1\mathbf1^{\mathsf T},\qquad U=J/m.
+\tag{96.1}
+$$
+
+Choose positive integers $a,M$ such that $aS_{ii}/S_{jj}$ and $MS_{ii}/S_{jj}$ are positive integers for every $i,j$. The auxiliary Alice graph has $aS_{ii}/S_{jj}$ distinct cost-zero edges from $i$ to $j$ when $j\ne i+1$, and $MS_{ii}/S_{jj}$ distinct cost-$-1$ edges when $j=i+1$. Start at $0$ and leave the terminal auxiliary vertex free. Pair every auxiliary edge with every original Alice edge, adding its cost to every original Bob-edge payoff. Every resulting Alice path, including parallel-edge choices, is counted once. Both physical graphs are primitive, all multiplicities are finite integers, and for each length-$n$ product path $(w,\alpha)$,
+
+$$
+ \widetilde W(w,\alpha)=W(w)-j(\alpha),\qquad
+ \widetilde X(w,\alpha)=X(w)-j(\alpha)e_1\in\mathbb Z^d,
+ \qquad |\widetilde X(w,\alpha)|\le Ln,
+\tag{96.2}
+$$
+
+where $j(\alpha)$ counts successor edges. The original finite-horizon offline maximin value is preserved exactly for every $n$ and every specified original Alice start; the same holds with a prescribed original Alice terminal vertex whenever a path exists, keeping auxiliary endpoints as specified.
+
+The scalar convention is the actual $Z_n(\beta)=\sum_w\exp(+\beta W(w))$. Thus a unit negative auxiliary payoff has weight $e^{-\beta}$. With $t_\beta=Me^{-\beta}$, the auxiliary matrix, start/free-end partition and normalized mode coefficients are exactly
+
+$$
+ \begin{aligned}
+ A_\beta&=S[aJ+(t_\beta-a)P]S^{-1},\\
+ \lambda_\beta&=t_\beta+(m-1)a,\qquad \mu_\beta=t_\beta-a,
+ \qquad r_\beta=\mu_\beta/\lambda_\beta,\qquad c_j=h_j/H_0-1,\\
+ F_n(\beta)&=e_0^{\mathsf T}A_\beta^n\mathbf1
+       =\frac{H_0}{h_0}\lambda_\beta^n[1+c_{n\bmod m}r_\beta^n],\\
+ \widetilde Z_n(\mathbf b)&=Z_n(\mathbf b)F_n(b_1),\qquad
+ \widetilde Z_n(\beta)=Z_n(\beta)F_n(\beta).
+ \end{aligned}
+\tag{96.3}
+$$
+
+Here $\mathbf b=\beta\ell$ gives exactly the scalar convention. On any fixed compact scalar interval $B$ of positive length, one can first fix $a$ and then take $M$ in sufficiently large allowed multiples so that, uniformly on $B$,
+
+$$
+ 0<\sigma<r_\beta<1,\qquad
+ r_\beta'=-\frac{ma t_\beta}{\lambda_\beta^2}<0,\qquad
+ \widetilde Z_n(\beta)=\widetilde c(\beta)e^{n\widetilde P(\beta)}
+                 [1+c_{n\bmod m}r_\beta^n+O(\sigma^n)],
+\tag{96.4}
+$$
+
+where $Z_n(\beta)=c(\beta)e^{nP(\beta)}[1+O(\sigma^n)]$ is the original uniform expansion,
+$\widetilde P=P+\log\lambda_\beta$, and $\widetilde c=cH_0/h_0>0$.
+
+*Proof.* All ratios are positive rational numbers; clearing their finitely many denominators permits these integer choices and arbitrarily large allowed $M$. Every ordered pair, including each loop, has positive multiplicity. Alice's product adjacency is therefore positive, as is Bob's unchanged adjacency. For a fixed actual product path the auxiliary cost is independent of Bob, so it comes outside the original free-endpoint minimum and gives (96.2), including ties. The coefficient bound follows from §89 and $0\le j(\alpha)\le n$. The sum of auxiliary costs is always nonpositive, and an all-loop cost-zero path exists from every auxiliary start. Hence for each fixed original Alice walk, maximization over its auxiliary companion adds exactly zero to the original Bob minimum. Maximizing over the allowed original walks proves the maximin assertions, including the stated original terminal constraint.
+
+The matrix entries are precisely the finite edge multiplicities times their Gibbs weights. Since $UP=PU=U$ and $P^m=I$,
+
+$$
+ [aJ+\mu_\beta P]^n
+   =\lambda_\beta^n U+\mu_\beta^nP^n(I-U).
+\tag{96.5}
+$$
+
+Also $e_0^{\mathsf T}S=h_0^{-1}e_0^{\mathsf T}$, $S^{-1}\mathbf1=h$, $Uh=H_0\mathbf1$, and $(P^nh)_0=h_{n\bmod m}$. This proves the exact start/free-end formula, not a trace partition. Independence of the two Alice coordinates and (96.2) prove both factorizations. A finite cover of the original pole neighborhoods in 89.1 supplies one $\sigma<1$ on $B$, independent of $M$. As $M\to\infty$ in allowed multiples, $t_\beta>a$ and $r_\beta\to1$ uniformly there. Differentiation gives (96.4); multiplication by the original relative remainder keeps its mixed term $O(\sigma^n)$ uniformly. $\square$
+

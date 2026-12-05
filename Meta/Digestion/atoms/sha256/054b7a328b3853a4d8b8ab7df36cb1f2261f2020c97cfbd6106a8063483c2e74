@@ -1,0 +1,24 @@
+**定理 96.5 (Sharp auxiliary-state bound for the full partition profile).** For any $m\ge2$ choose a residue $j_0$ and rational $0<v<1$, and set $c_{j_0}=-v$, $c_j=v/(m-1)$ otherwise, $h_j=1+c_j$. At any one fixed real temperature with $t>a$, the exact auxiliary start/free-end partition of 96.1 has minimum linear realization dimension $m$. In particular no weighted finite graph with fewer than $m$ vertices, a specified start and free terminal vertex, realizes this full sequence. The same lower bound holds for any finite-dimensional rival sequence agreeing with it through its full first periodic term up to $o(\mu^n)$:
+
+$$
+ Y_n=A\lambda^n+A c_{n\bmod m}\mu^n+o(\mu^n),\qquad
+ A=H_0/h_0>0,\quad \lambda=t+(m-1)a,\quad \mu=t-a>0.
+\tag{96.23}
+$$
+
+The positive finite $m$-state graph constructed above attains the bound.
+
+*Proof.* With $\zeta=e^{2\pi i/m}$ and the Fourier normalization $\widehat c_k=m^{-1}\sum_jc_j\zeta^{-kj}$,
+
+$$
+ \widehat c_0=0,\qquad
+ \widehat c_k=-\frac{v}{m-1}\zeta^{-kj_0}\ne0\quad(1\le k<m).
+\tag{96.24}
+$$
+
+Thus the exact $F_n$ is a sum of $m$ exponentials with nonzero amplitudes and pairwise distinct bases $\lambda,\mu\zeta,\ldots,\mu\zeta^{m-1}$; $0<\mu<\lambda$. Its $m\times m$ Hankel matrix $(F_{i+j})_{0\le i,j<m}$ factors as $VDV^{\mathsf T}$, where $V$ is the Vandermonde matrix on these bases and $D$ is the diagonal matrix of nonzero amplitudes. Both are invertible, so the Hankel rank is $m$. Any realization $u^{\mathsf T}B^n v_*$ of dimension $s$ factors that same matrix through the $s$ columns $(u^{\mathsf T}B^i)$ and rows $(B^jv_*)$, hence $s\ge m$. A graph with $s$ vertices is such a realization, including the specified-start/free-end case $u=e_i$, $v_*=\mathbf1$.
+
+For the asymptotic assertion let $Q(z)=\sum_{k=0}^s q_kz^k$ be the monic characteristic polynomial of a dimension-$s$ rival. Cayley–Hamilton gives $\sum_kq_kY_{n+k}=0$. Insert (96.23), divide first by $\lambda^n$ and let $n\to\infty$ to obtain $Q(\lambda)=0$. This cancels its leading term exactly. Next divide by $\mu^n$ and take limits along each residue $j$ to obtain $\sum_kq_k\mu^kc_{j+k}=0$. Fourier transformation in $j$ gives $\widehat c_lQ(\mu\zeta^l)=0$ for every $1\le l<m$. By (96.24) all these roots occur. Together with $\lambda$ they are $m$ distinct roots, so $s\ge m$. This bound concerns the full signed periodic partition profile; a Bayes zero/nonzero sign pattern alone is a different realization problem and is not assigned this bound. $\square$
+
+The four fixed proof inputs for this repo-derived append are `fixed-prior-periodic-binning.txt` (SHA-256 `9190e53400707f7d6809aecb22d4a0891cb1725d6759a4c6151eddf49e4263a5`), `periodic-binning-uniform-nominal-bin.txt` (`d1927a2c8f7f685a2d55d71caddc38591095a182095c20e328c7e6de4cf98d0d`), `periodic-binning-matched-transfer.txt` (`9ba6f8a2054b026c59d33a8ecee25693f6c0efe48c9a1698ddff515ffd01b426`), and `periodic-binning-transfer-dimension.txt` (`6180d76d81960f07edb69fab8c22aab039bc7bdea221134116cf5e9edb265c77`). The second input supplies the actual nominal-bin refinement used throughout 96.3–96.4. All new arguments are included above, using only the permitted preceding results and repository instructions. The local writing and ingestion skills were used directly, without other agents, oracle calls, neighboring research or Lean. Earlier text, atom identities, source metadata, authorship, licenses and context versions are retained. The new claims remain outstanding in the source ledger, with no assertion of formal verification, frozen coverage, or a universal Q6.1 or Q6.2 conclusion.
+
