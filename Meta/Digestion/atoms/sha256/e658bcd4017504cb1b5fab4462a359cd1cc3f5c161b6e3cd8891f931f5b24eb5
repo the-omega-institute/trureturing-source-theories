@@ -1,0 +1,39 @@
+**Lemma 106.2 (Effective regular-window rank and invariant image).** A finite coding word is regular if some realizing phase has all its samples outside $\{0,r\}$. There is an effective integer $H\ge1$ and an effective $d\ge1$ such that every regular word of length at least $H$ has rank $d$, where rank is the cardinality of the image of $E$ under its successive countdown maps. At phases whose preceding $H$ samples are regular, the image
+
+$$
+S(\theta)=G_{c(\theta-q)}\circ\cdots\circ
+G_{c(\theta-Hq)}(E)
+\tag{106.4}
+$$
+
+has $d$ elements. If the current sample is also regular, $G_{c(\theta)}$ maps $S(\theta)$ bijectively onto $S(\theta+q)$.
+
+Proof. For length $h$, sort and deduplicate the exact circle endpoints
+
+$$
+\{-kq,\ r-kq\pmod p:0\le k<h\},
+\tag{106.5}
+$$
+
+using $0,p$ to cut the circle. Evaluate the coding at one midpoint of every nonempty open cell. These give precisely all regular words: a regular phase has an open neighborhood with the same word, and that word is constant on its partition cell. Endpoints and midpoints lie in $K$. Compute each rank by applying the maps to the finite set $E$.
+
+Let $d_*$ be the minimum rank over all nonempty regular words. It exists because ranks are integers between $1$ and $m+1$. Choose a word $w_*$ attaining it; it is realized throughout a nonempty open interval $I$. Irrational rotation visits $I$ from every phase. The open sets $I-kq$, $k\ge0$, cover the compact circle, so finitely many suffice. There is therefore a uniform finite bound on the time to hit $I$. Any sufficiently long regular word contains the whole word $w_*$ after such a hit. Composing maps before or after that subword cannot increase its rank, so every sufficiently long regular word has rank exactly $d_*$.
+
+The following stopping test needs neither $w_*$ nor that bound. Enumerate $h=1,2,\ldots$ using (106.5), until all regular words of lengths $h$ and $h+1$ have one common rank $d$. Set $H=h$. The preceding argument proves termination. For soundness of the first passing test, the image of a regular $(H+1)$-word is contained in the image of its last $H$ maps; both have $d$ elements, hence these images coincide. Applying this equality successively proves that the image of every longer regular word equals the image of its final $H$ maps. No shorter regular word can have smaller rank: its open realization interval permits a regular extension to length at least $H$, which would then also have smaller rank. Thus $d=d_*$.
+
+Apply the suffix-image equality to the $H+1$ samples from $\theta-Hq$ through $\theta$. It gives $G_{c(\theta)}S(\theta)=S(\theta+q)$. Both sets have cardinality $d$, so this is a bijection. No assertion that $d=1$ is needed. $\square$
+
+Define $U(\theta)=\mathbf1_{\{0\in S(\theta)\}}$ wherever the preceding $H$ samples are regular, and define $U(\theta)=0$ at all other phases. This is an exactly computable $0$–$1$ step function. Its possible exceptional points are
+
+$$
+\mathcal E_H=\{e+jq\pmod p:e\in\{0,r\},\ 1\le j\le H\}.
+\tag{106.6}
+$$
+
+Compute its open-cell values by (106.4); its values at these finitely many points have just been specified. In particular
+
+$$
+\alpha=\frac1p\int_0^pU(\theta)\,d\theta\in K.
+\tag{106.7}
+$$
+

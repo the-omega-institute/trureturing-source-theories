@@ -1,0 +1,16 @@
+**Lemma 106.3 (Cyclic fairness and all endpoint landings).** For any initial phase, any initial countdown state in $E$, and any $N\ge0$, let $T_N$ count its zero states at positions $0,\ldots,N-1$. Then
+
+$$
+\left|T_N-\frac1d\sum_{k=0}^{N-1}U(\theta+kq)\right|
+\le3H+5.
+\tag{106.8}
+$$
+
+Proof. First take a segment for which the preceding $H$ samples and all current samples are regular. Start one path from each of the $d$ elements of its initial $S$. Bijectivity keeps their states distinct and makes them exhaust every subsequent $S$. Their total number of visits at each position is therefore $U$.
+
+Order the paths by their countdown states. If none is at zero, subtracting one preserves the order. If a path visits, it is first. Its new state is $m$ when $c=1$, or $m-1$ when $c=0$; all other new states are at most $m-1$. The only possible tie is $c=0$ with another old state $m$, which would be a collision, excluded by bijectivity. The visiting path moves to the end and the others retain their order. Visits consequently follow a fixed cyclic order of the $d$ paths. Each path's total differs from the aggregate divided by $d$ by at most one over the whole segment.
+
+An irrational rotation hits each of $0,r$ at most once: two hits of the same point would give a nonzero integer multiple of $q$ in $p\mathbb Z$. Thus there are at most two exceptional current positions. Remove them and split into at most three regular segments. Remove the first $H$ positions of each segment, or the whole segment if shorter. On each surviving segment the actual countdown lies in the image of its preceding $H$ maps, so the cyclic estimate applies to that path. There are at most $3H+2$ removed positions and at most three surviving segments. Each removed position contributes at most one to the difference, since its visit indicator and $U/d$ both lie in $[0,1]$. This proves (106.8).
+
+At exceptional current positions the actual map still uses $c(0)=c(r)=1$; only their contributions to the estimate were set aside. Points in (106.6) following them are covered by the discarded initial $H$ samples. No guard contact has been reclassified as a strict clip. $\square$
+

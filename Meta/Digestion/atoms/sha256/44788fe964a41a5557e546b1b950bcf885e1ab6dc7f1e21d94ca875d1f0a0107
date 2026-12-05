@@ -1,0 +1,25 @@
+**Lemma 106.1 (Greedy dominance and the countdown).** Fix any initial phase $y\in[0,L]$ at $A$. Alternating maximal uncut $A$ and $B$ runs maximizes the cumulative number of $B$ loops after any specified number of complete rounds, among all uncut words with that many rounds. Empty runs are allowed. If $b_i$ is its cumulative $B$ count, with $b_0=0$, then
+
+$$
+\begin{gathered}
+\mathcal A(b)=\left\lfloor\frac{L-y+bq}{p}\right\rfloor,
+\qquad \mathcal B(a)=\left\lfloor\frac{y+pa}{q}\right\rfloor,\\
+a_i=\mathcal A(b_{i-1}),\quad b_i=\mathcal B(a_i),\qquad
+d_b=(L-y+bq)\bmod p,\\
+b_{i+1}=b_i+m+c(d_{b_i}),\qquad
+c(\theta)=\begin{cases}1&0\le\theta\le r,\\0&r<\theta<p.\end{cases}
+\end{gathered}
+\tag{106.2}
+$$
+
+The visited integer positions $b_i$ are exactly the zero states of the countdown driven by the rotation $\theta\mapsto\theta+q\bmod p$ on $E=\{0,\ldots,m\}$:
+
+$$
+G_c(0)=m-1+c,\qquad G_c(j)=j-1\quad(j>0).
+\tag{106.3}
+$$
+
+Proof. If $a,b$ are cumulative uncut loop counts, the phase is $y+pa-qb$. The upper guard bounds the next cumulative $A$ count by $\mathcal A(b)$, and the lower guard bounds the next cumulative $B$ count by $\mathcal B(a)$. Both functions are nondecreasing. Induction on the rounds bounds both counts of any competitor by the greedy counts: from $\widehat b_{i-1}\le b_{i-1}$ obtain $\widehat a_i\le\mathcal A(\widehat b_{i-1})\le a_i$ and then $\widehat b_i\le\mathcal B(\widehat a_i)\le b_i$. Truncating the final $B$ run preserves this bound.
+
+After a maximal ascent the phase is $L-d_b$. Since $0\le d_b<p\le q$, the following maximal descent has $M$ loops if $d_b\le r$ and $M-1$ otherwise. This proves (106.2), including its weak endpoint inequality. A visit followed by a jump of $m+c$ positions is represented by (106.3), with initial countdown zero; between visits it counts down. A word beginning at $B$ has an initial partial $B$ run of at most $M$ loops. Remove that run and, if present, its following switch before applying dominance at the new $A$ phase. A final partial $A$ run is covered by the displacement identity and needs no change to the round comparison. $\square$
+

@@ -1,0 +1,12 @@
+## 106. Low remainders: greedy dominance and a finite countdown image
+
+Retain exactly the physical game, prescribed Alice start, offline free Bob endpoints, loss $D$, and strict-reset convention of §100. Every switch has duration one, endpoint contact is uncut, and (100.1) supplies the bounded terminal correction. Write
+
+$$
+L=Mq+r,\qquad M\ge2,\qquad 0<r<p\le q,\qquad
+p/q\notin\mathbb Q,\qquad m=M-1.
+\tag{106.1}
+$$
+
+All physical parameters belong to $K=\mathbb Q(\sqrt2)$ in its positive real embedding. The construction below allows more than one persistent countdown state; it requires no synchronization or mixing hypothesis.
+

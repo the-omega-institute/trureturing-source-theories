@@ -1,0 +1,23 @@
+**Theorem 107.2 (Field membership and closed comparison at every two-component width).** For the physical two-component family of §100, at every width $L>0$ in $K$ the horizon value exists, belongs to $K$, and the predicate $V_R\ge z$ is decidable for every $z\in K$, including equality. In (106.1), exact field-coordinate output and an eventually periodic optimizer are computable conditional on $V_R>-\rho_U$. That output search is not asserted to terminate when $V_R=-\rho_U$.
+
+Proof. First consider (106.1). If no simple reset cycle has rate below $\rho_U$, fix any $\varepsilon$ from Theorem 107.1. Every simple reset cycle has rate at least $\rho_\varepsilon$. The cycle-deletion proof of Lemma 100.1, using its first-reset-arrow estimate and (107.3), gives $D(w)\ge\rho_\varepsilon|w|-O(1)$ for every word. The remaining reset walk has at most one arrow, and its prefix and uncut tail obey the same uniform estimates. Greedy attainment followed by $\varepsilon\downarrow0$ proves existence of the value and $V_R=-\rho_U$.
+
+If some simple reset cycle has rate $\mu<\rho_U$, choose exact $0<\varepsilon<a_0$ with $\mu<\rho_\varepsilon$, by successively decreasing $\varepsilon$. Apply Lemma 100.1 with $\rho=\rho_\varepsilon$, $K_0=K_\varepsilon$. It gives existence of the value, its exact field coordinates, and a periodic optimizer after a finite access prefix. Thus these alternatives prove $V_R\in K$ without assuming an algorithm can first distinguish them.
+
+For a threshold $z\le-\rho_U$, answer yes using the greedy word, including equality. Otherwise put $t=-z<\rho_U$, and compute $0<\varepsilon<a_0$ with $\rho_\varepsilon>t$. Enumerate all positive-length legal closed physical words from $u=(A,L)$ and $v=(B,0)$ up to
+
+$$
+N_z=\left\lfloor
+\frac{2(K_\varepsilon+\rho_\varepsilon)}{\rho_\varepsilon-t}
+\right\rfloor.
+\tag{107.9}
+$$
+
+If $N_z<1$, the enumeration is empty. Answer yes precisely when a word in it has loss rate at most $t$, using a weak exact inequality in $K$. A passing word is directly repeatable from a reachable reset seed and proves the answer.
+
+Conversely suppose $V_R\ge z$. If every simple reset cycle had rate at least $\rho_\varepsilon$, cycle deletion would force $V_R\le-\rho_\varepsilon<z$, a contradiction. A strict witness below $\rho_\varepsilon$ therefore exists, so Lemma 100.1 supplies a global minimum loss rate $\lambda=-V_R\le t$. Decompose an attaining closed reset word into simple reset cycles. Since none can improve the global minimum, one has rate exactly $\lambda$. It has at most two first-reset arrows, each of loss at least $\rho_\varepsilon\ell-(K_\varepsilon+\rho_\varepsilon)$. Its rate at most $t$ forces its duration to be at most (107.9). The enumeration finds it even when $\lambda=t$. This proves comparison at exact ties without a strict threshold-gap assumption.
+
+For conditional coordinate output, enumerate $\varepsilon\downarrow0$ and legal closed reset words in a dovetailed search, until a word has rate below $\rho_\varepsilon$, then invoke Lemma 100.1. If $V_R>-\rho_U$, such a simple cycle exists by the first alternative above, so the search terminates. Under a supplied equality promise the coordinates are those of $-\rho_U$; the search itself supplies no finite equality-branch termination certificate. Deciding a single closed comparison at any given field threshold is not here identified with a terminating procedure that always outputs the unknown rational coefficients of $V_R$.
+
+To cover all widths, rational $p/q$ and irrational widths $L<p+q$ use Theorem 99.1. For the other irrational widths write $M=\lfloor L/q\rfloor$, $r=L-Mq$. If $r\ge p$, apply Theorem 101.1. If $r=0$, $M\ge2$, apply Theorem 103.1. When $M=0$, or $M=1$ and $r<p$, the width is below $p+q$ and §99 applies. The only remaining case is (106.1). The critical equality $L=p+q$ has $M=1$, $r=p$ and belongs to Theorem 101.1. This proves the all-width assertion. $\square$
+
