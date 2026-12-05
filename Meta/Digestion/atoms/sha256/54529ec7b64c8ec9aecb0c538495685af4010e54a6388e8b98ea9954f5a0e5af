@@ -1,0 +1,40 @@
+**Proposition 403.1 (actual numerator and actual smaller denominator).** For $a,\Gamma>0$ choose $r=\min\{1/4,(a/\Gamma)^{1/5}\}$ and put
+
+$$
+E(a,\Gamma)=4\sqrt a+(2+K)a^{2/5}\Gamma^{1/10}.
+\tag{403.1}
+$$
+
+There is a common decoder for which the sum of the unhalved source and benchmark trace errors is at most $E(a,\Gamma)$. If $\eta>0$, $\Delta>0$, $\|\rho-Y\|_1^2>(6+\eta)\Delta$, and
+
+$$
+E(a,\Gamma)<\bigl(\sqrt{6+\eta}-\sqrt{6+\eta/2}\bigr)\sqrt\Delta,
+\tag{403.2}
+$$
+
+then $\Delta_T>0$ and the true recomputed score satisfies
+
+$$
+\frac{\|\rho'-Y_1\|_1^2}{\Delta_T}>6+\eta/2.
+\tag{403.3}
+$$
+
+Use the endpoint decoders of Corollary 402.1 when a parameter is zero. For fixed $\eta$, along $\Delta\to0$ it suffices that
+
+$$
+a=o(\Delta),\qquad a^4\Gamma=o(\Delta^5).
+\tag{403.4}
+$$
+
+Proof. The source unhalved trace error is at most $2\sqrt{a/r}$ by (401.1) and the fidelity–trace inequality; the benchmark trace error is at most $Kr^2\sqrt\Gamma$. Below the cap their sum is $(2+K)a^{2/5}\Gamma^{1/10}$. At the cap the source term is $4\sqrt a$, and $a/\Gamma\ge4^{-5}$ gives $\sqrt\Gamma/16\le a^{2/5}\Gamma^{1/10}$. This proves (403.1). The endpoint source error at $\Gamma=0$ is at most $2\sqrt a$, while both errors vanish at $a=0$.
+
+Contraction through this one map and the triangle inequality give
+
+$$
+\|\rho'-Y_1\|_1\ge\|\rho-Y\|_1-E(a,\Gamma)
+>\sqrt{6+\eta/2}\sqrt\Delta.
+\tag{403.5}
+$$
+
+If $\Delta_T=0$, the ordinary equality theorem for the actual retained partial trace gives $\rho'=Y_1$, a contradiction. Divide the squared inequality by $0<\Delta_T\le\Delta$. The tenth power of the mixed error divided by $\sqrt\Delta$ is proportional to $a^4\Gamma/\Delta^5$, proving (403.4). This is a certificate for a specified compressor, with its actual output benchmark and true denominator. It constructs neither a uniform finite output dimension nor a strict above-six input. $\square$
+

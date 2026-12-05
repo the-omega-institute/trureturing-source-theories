@@ -1,0 +1,52 @@
+**Theorem 401.1 (common reverse bounds with quadratic window gain).** For every supported finite physical pair in Definition 400.1, without dimension or uniform spectral-floor assumptions, put $K=16\sqrt6/3$. Then
+
+$$
+\begin{aligned}
+d_{\rm B}^2(\rho,\mathcal R^{(h)}(\rho'))&\le a/r,\\
+\|Y-\mathcal R^{(h)}(Y_1)\|_1&\le K r^2\sqrt\Gamma,\\
+d_{\rm B}^2(Y,\mathcal R^{(h)}(Y_1))&\le K r^2\sqrt\Gamma.
+\end{aligned}
+\tag{401.1}
+$$
+
+Thus the worst half-trace error of the single common reverse channel $\mathcal A_{N,h}$ on the two actual hypotheses is at most
+
+$$
+\min\left\{1,\sqrt{N\max\{a/r,K r^2\sqrt\Gamma\}}\right\}.
+\tag{401.2}
+$$
+
+Proof. The stronger integrated source statement in Junge–Renner–Sutter–Wilde–Winter, [arXiv:1509.07127v3, Eq. (17)](https://arxiv.org/abs/1509.07127v3), with the even-law sign conversion in §391, is
+
+$$
+\int_{\mathbb R}\beta(t)[-2\log f(\rho,\mathcal R_t(\rho'))]dt\le a.
+\tag{401.3}
+$$
+
+The integrand is nonnegative and at least $2(1-f)$. Restrict the integral to $[-h,h]$, divide by $r$, and use convexity of $d_{\rm B}^2$ in the recovered state. This proves the first line of (401.1); using only the full-average fidelity bound (391.3) would not justify this truncation.
+
+For the benchmark use the supported strip in §§392–393, initially for a partial trace, with vector-valued strip function $F$, center $F_0$, and nonnegative harmonic function $H(z)=M-\operatorname{Re}\langle F_0,F(z)\rangle$. In the disk coordinate
+
+$$
+w=\tanh[-i\pi(z-1/2)/2],\qquad g(w)=F(z),
+$$
+
+we have $H(0)=\Gamma$, $\|g(w)-g(0)\|_2^2\le2H(w)-\Gamma$, and disk Harnack gives $H(w)\le3\Gamma$ for $|w|\le1/2$. In particular $\|g(w)-g(0)\|_2\le\sqrt{6\Gamma}$ there. Write $g(w)-g(0)=\sum_{j\ge1}c_jw^j$. The vector Cauchy integral on $|w|=1/2$ yields
+
+$$
+\|c_j\|_2\le2^j\sqrt{6\Gamma}.
+\tag{401.4}
+$$
+
+On the centered vertical line $z=1/2+it$, $w=\tanh(\pi t/2)$ is real and odd in $t$. The symmetric normalized law kills every odd coefficient. Absolute convergence for $|w|\le r\le1/4$ gives
+
+$$
+\left\|\frac1r\int_{-h}^h\beta(t)[F(1/2+it)-F_0]dt\right\|_2
+\le\sqrt{6\Gamma}\sum_{j\ge1}(2r)^{2j}
+=\frac{4r^2\sqrt{6\Gamma}}{1-4r^2}
+\le K r^2\sqrt\Gamma.
+\tag{401.5}
+$$
+
+Sandwich the averaged amplitude difference by $\sigma^{1/4}$ using Lemma 392.2. Schatten Hölder gives the same trace bound because $\|\sigma^{1/4}\|_4^2=1$; $d_{\rm B}^2\le\|\cdot\|_1$ gives the final line. The environmental Stinespring lift and pullback in §393 preserve all these objects, including singular supports and the fixed CPTP completion. Thus the proof applies to every $T$. Finally use fidelity multiplicativity and (394.7) for each label through the same one-copy map. This proves (401.2). The cancellation is made before the norm; it does not give the same quadratic bound for the average of the individual rotation errors. $\square$
+

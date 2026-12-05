@@ -1,0 +1,15 @@
+## 408. Attribution, review status and the precise remaining limits
+
+The two research inputs were read in the prescribed order. Their persistent paths and exact SHA-256 identities are:
+
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-optimized-rotated-benchmark-20261205/truncated-decoder.txt`: `006ac81fb11246f6ff8dbfcda8ac8e4bbe797c244bdf4864bd33285fab904721`.
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-short-window-sharpness-20261205/rank-one-window.txt`: `4252f809c08664407a3fd02e8d68a4153b0ec9463c2651a40745b4188baafdfa`.
+
+Attribution is repo-derived: the first supplies the short-window estimates, optimized reverse budget and score interpolation; the second supplies the seven-to-four physical witness, sharp order, collective limits and faithful perturbation. The present implementation gives connected statement/proof boundaries and makes the faithful entropies (407.3)–(407.4), exact priors and applicability restrictions explicit. Existing authorship and source licenses are preserved. The intake Theory revision is `7570876522c836c382d6c64d5535ad0ecae9ed10`. No new external priority claim is made.
+
+The inherited analytic input is the supported strip and amplitude identity of §§392–393, especially Theorem 393.1; the external recovery input used for truncation is specifically Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, [arXiv:1509.07127v3, Eq. (17)](https://arxiv.org/abs/1509.07127v3). It bounds the integral of the logarithmic source fidelity, not merely the fidelity of its full average. The benchmark Taylor cancellation and witness calculations are supplied here, not attributed to that paper.
+
+The sharp collective regime in §§405–407 is $N\Delta r^2\to\lambda>0$ with $r\to0$; it is distinct from the bounded physical window $N\Delta=O(1)$ of Corollary 402.1. The independent decoder has the exact limit (405.2); the shared-time decoder has the different full optimum (406.1), whose no-excitation projection is strictly suboptimal. Neither result is a lower bound against optimized common channels, since $a=0$ and the ordinary decoder is exact on both labels. No reverse cancellation is transferred to the raw forward encoder without its own applicable forward estimate.
+
+All new claims remain ordinary mathematical statements, with proof independently under review. This intake asserts no review approval, numerical certification, Lean/kernel verification, frozen coverage or official formal acceptance. The ledger retains new claims as outstanding. Constructing uniformly bounded-output compressors for every strict input, producing a true strict above-six seed, and resolving unrestricted $C(2)=6$ remain open. The user owns scope, the parent owns publication, and this worker implements the append and local scoped ingestion only.
+

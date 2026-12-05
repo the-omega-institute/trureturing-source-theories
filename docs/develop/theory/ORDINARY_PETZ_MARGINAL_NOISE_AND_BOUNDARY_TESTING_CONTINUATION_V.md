@@ -1499,3 +1499,482 @@ The evidence here is analytic. Transcription checks include the right-support GN
 The sharp powers concern the actual specified averaged decoder on the recomputed ordinary benchmark. They neither assert optimal constants nor force the same error on an optimized decoder. In fact the lower witnesses have a single ordinary decoder exact on both hypotheses. The shared-time and independent-average experiment bounds are separate statements with the exact source prior $\pi$, benchmark prior $1-\pi$, and bounded physical window $N\Delta=O(1)$; the positive lower limits use $N\Delta\to\lambda\in(0,\infty)$. No strict-excess score witness is supplied. Constructing bounded-output compressors with the budgets in Proposition 395.1 for every strict input, and deciding unrestricted $C(2)=6$, remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 400. A loss-adapted short modular window on the actual physical pair
+
+This appendix extends §§391–399. Sections 401–403 give a supported common reverse comparison and a strict-score transfer criterion; §§404–407 give the sharp short-window witness, its two distinct optimal collective testing limits, and a simultaneously faithful realization. All earlier bytes, numbering, authorship and qualifications remain in force. The proofs are ordinary mathematics, independently under review.
+
+**Definition 400.1 (specified truncated decoder and its two product rules).** Use exactly the finite physical data, supported powers, CPTP completions and actual quantities of Definition 391.1:
+
+$$
+\begin{aligned}
+\rho'&=\Phi(\rho),&\sigma'&=\Phi(\sigma),&\Phi&=T\otimes\mathrm{id}_R,\\
+P&=\operatorname{Tr}_E\rho,&Q&=\operatorname{Tr}_E\sigma,&L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(I_E\otimes L)\sqrt\sigma,&
+Y_1&=\sqrt{\sigma'}(I_F\otimes L)\sqrt{\sigma'},&Y_0&=\Phi(Y),\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),&
+\Delta_T&=D(\rho'\Vert\sigma')-D(P\Vert Q),&a&=\Delta-\Delta_T,\\
+\Gamma&=\operatorname{Tr}(I_F\otimes L)(Y_1-Y_0).&&&
+\end{aligned}
+\tag{400.1}
+$$
+
+In particular $a=D(\rho\Vert\sigma)-D(\rho'\Vert\sigma')\ge0$ is true discarded entropy, and $\Gamma\ge0$ is the actual Gram defect, not a surrogate based on different states. For $h>0$ and $r=\tanh(\pi h/2)\le1/4$, set
+
+$$
+\begin{aligned}
+\mathcal R^{(h)}&=\frac1r\int_{-h}^h\beta(t)\mathcal R_t\,dt,&
+\beta(t)&=\frac{\pi}{2(\cosh(\pi t)+1)},\\
+\mathcal A_{N,h}&=(\mathcal R^{(h)})^{\otimes N},&
+\mathcal B_{N,h}&=\frac1r\int_{-h}^h\beta(t)\mathcal R_t^{\otimes N}\,dt.
+\end{aligned}
+\tag{400.2}
+$$
+
+Here $\mathcal R_t$ is exactly (391.2), with its half-parameter and sign convention. The change of variable $w=\tanh(\pi t/2)$ gives $\beta(t)dt=dw/2$, so the interval has probability $r$ and its normalized law is $w=ru$ with $u$ uniform on $[-1,1]$. These are CPTP maps and send the respective reference to $\sigma$ or $\sigma^{\otimes N}$ exactly. A chosen $h$ may depend on the specified physical pair, including $a$; once chosen, the same map acts on both labels $\rho'$ and $Y_1$. This is not a source-universal choice of window. Independent averaging $\mathcal A_{N,h}$ and one shared time $\mathcal B_{N,h}$ are different operations.
+
+We retain root fidelity $f$, $d_{\rm B}^2=2(1-f)$, unhalved trace norm $\|\cdot\|_1$, and half trace distance $d_1=\|\cdot\|_1/2$. Every entropy and benchmark below is recomputed from the displayed physical states.
+
+## 401. Supported source and benchmark estimates for the same short-window map
+
+**Theorem 401.1 (common reverse bounds with quadratic window gain).** For every supported finite physical pair in Definition 400.1, without dimension or uniform spectral-floor assumptions, put $K=16\sqrt6/3$. Then
+
+$$
+\begin{aligned}
+d_{\rm B}^2(\rho,\mathcal R^{(h)}(\rho'))&\le a/r,\\
+\|Y-\mathcal R^{(h)}(Y_1)\|_1&\le K r^2\sqrt\Gamma,\\
+d_{\rm B}^2(Y,\mathcal R^{(h)}(Y_1))&\le K r^2\sqrt\Gamma.
+\end{aligned}
+\tag{401.1}
+$$
+
+Thus the worst half-trace error of the single common reverse channel $\mathcal A_{N,h}$ on the two actual hypotheses is at most
+
+$$
+\min\left\{1,\sqrt{N\max\{a/r,K r^2\sqrt\Gamma\}}\right\}.
+\tag{401.2}
+$$
+
+Proof. The stronger integrated source statement in Junge–Renner–Sutter–Wilde–Winter, [arXiv:1509.07127v3, Eq. (17)](https://arxiv.org/abs/1509.07127v3), with the even-law sign conversion in §391, is
+
+$$
+\int_{\mathbb R}\beta(t)[-2\log f(\rho,\mathcal R_t(\rho'))]dt\le a.
+\tag{401.3}
+$$
+
+The integrand is nonnegative and at least $2(1-f)$. Restrict the integral to $[-h,h]$, divide by $r$, and use convexity of $d_{\rm B}^2$ in the recovered state. This proves the first line of (401.1); using only the full-average fidelity bound (391.3) would not justify this truncation.
+
+For the benchmark use the supported strip in §§392–393, initially for a partial trace, with vector-valued strip function $F$, center $F_0$, and nonnegative harmonic function $H(z)=M-\operatorname{Re}\langle F_0,F(z)\rangle$. In the disk coordinate
+
+$$
+w=\tanh[-i\pi(z-1/2)/2],\qquad g(w)=F(z),
+$$
+
+we have $H(0)=\Gamma$, $\|g(w)-g(0)\|_2^2\le2H(w)-\Gamma$, and disk Harnack gives $H(w)\le3\Gamma$ for $|w|\le1/2$. In particular $\|g(w)-g(0)\|_2\le\sqrt{6\Gamma}$ there. Write $g(w)-g(0)=\sum_{j\ge1}c_jw^j$. The vector Cauchy integral on $|w|=1/2$ yields
+
+$$
+\|c_j\|_2\le2^j\sqrt{6\Gamma}.
+\tag{401.4}
+$$
+
+On the centered vertical line $z=1/2+it$, $w=\tanh(\pi t/2)$ is real and odd in $t$. The symmetric normalized law kills every odd coefficient. Absolute convergence for $|w|\le r\le1/4$ gives
+
+$$
+\left\|\frac1r\int_{-h}^h\beta(t)[F(1/2+it)-F_0]dt\right\|_2
+\le\sqrt{6\Gamma}\sum_{j\ge1}(2r)^{2j}
+=\frac{4r^2\sqrt{6\Gamma}}{1-4r^2}
+\le K r^2\sqrt\Gamma.
+\tag{401.5}
+$$
+
+Sandwich the averaged amplitude difference by $\sigma^{1/4}$ using Lemma 392.2. Schatten Hölder gives the same trace bound because $\|\sigma^{1/4}\|_4^2=1$; $d_{\rm B}^2\le\|\cdot\|_1$ gives the final line. The environmental Stinespring lift and pullback in §393 preserve all these objects, including singular supports and the fixed CPTP completion. Thus the proof applies to every $T$. Finally use fidelity multiplicativity and (394.7) for each label through the same one-copy map. This proves (401.2). The cancellation is made before the norm; it does not give the same quadratic bound for the average of the individual rotation errors. $\square$
+
+## 402. Optimized reverse budgets, exact priors and the separate forward direction
+
+**Corollary 402.1 (loss-adapted physical reverse comparison).** For $a,\Gamma>0$, choose
+
+$$
+r=\min\left\{\frac14,\left(\frac{a}{K\sqrt\Gamma}\right)^{1/3}\right\},\qquad
+B(a,\Gamma)=4a+K^{1/3}a^{2/3}\Gamma^{1/6}.
+\tag{402.1}
+$$
+
+Then one common CPTP reverse channel has worst half-trace error at most $\min\{1,\sqrt{NB(a,\Gamma)}\}$ on $(\rho'^{\otimes N},Y_1^{\otimes N})$ relative to $(\rho^{\otimes N},Y^{\otimes N})$. At $a=0$ take the ordinary decoder $\mathcal R_0^{\otimes N}$, which is exact on both labels. At $\Gamma=0$ use $\overline{\mathcal R}^{\otimes N}$, which has benchmark error zero and source Bures square at most $a$ per copy. These choices also satisfy the displayed budget, with $B(0,\Gamma)=0$ and $B(a,0)=4a$.
+
+Along positive-loss sequences with $\Delta\to0$, $N\Delta=O(1)$, the sufficient conditions for this optimized reverse error to vanish are
+
+$$
+a=o(\Delta),\qquad a^2\sqrt\Gamma=o(\Delta^3).
+\tag{402.2}
+$$
+
+In particular $\Gamma=O(\Delta^2)$ is allowed if $a=o(\Delta)$.
+
+Proof. Below the cap the two budgets in (401.2) are both $K^{1/3}a^{2/3}\Gamma^{1/6}$. At the cap, $K\sqrt\Gamma\le64a$, so their maximum is at most $4a$. This proves the bound by $B$. At $a=0$, equality in data processing gives ordinary Petz recovery of the supported source, while §393 proves $\mathcal R_0(Y_1)=Y$ for every environmental channel. At $\Gamma=0$, (393.3) gives exact benchmark recovery for every rotation, and (391.3) gives $d_{\rm B}^2(\rho,\overline{\mathcal R}(\rho'))\le2(1-e^{-a/2})\le a$. Finally the cube of $a^{2/3}\Gamma^{1/6}/\Delta$ is $a^2\sqrt\Gamma/\Delta^3$, proving (402.2). $\square$
+
+**Proposition 402.2 (what the reverse comparison implies for decisions).** Let $\pi$ be the source prior, $1-\pi$ the benchmark prior, and use the experiments $\mathsf O_N,\mathsf C_N$ of (394.1). For arbitrary finite decision problems with losses in $[0,1]$, the short-window product reverse gives
+
+$$
+\begin{aligned}
+r_{\mathsf O}&\le r_{\mathsf C}+\pi\varepsilon_\rho+(1-\pi)\varepsilon_Y,\\
+\varepsilon_\rho&=\min\{1,\sqrt{Na/r}\},\qquad
+\varepsilon_Y=\min\{1,\sqrt{NK r^2\sqrt\Gamma}\}.
+\end{aligned}
+\tag{402.3}
+$$
+
+The optimized endpoint choices in Corollary 402.1 give the corresponding reverse inequality with their actual label errors, each at most $\min\{1,\sqrt{NB}\}$. The prescribed raw forward channel remains $\Phi^{\otimes N}$: it is exact on the source and compares $Y_0^{\otimes N}$ with $Y_1^{\otimes N}$, with
+
+$$
+r_{\mathsf C}\le r_{\mathsf O}+(1-\pi)\min\{1,\sqrt{N\sqrt\Gamma}\}.
+\tag{402.4}
+$$
+
+Proof. Pull back a target decision POVM through the same physical channel and bound each conditional loss by its label's half trace distance, as in §394. Equation (402.4) is exactly the inherited generic forward estimate (394.4), from first-volume Theorem 11.1, and requires no reverse decoder. The new window cancellation concerns $Y-\mathcal R^{(h)}(Y_1)$ and supplies no improved bound on $Y_0-Y_1$. In particular (402.2) alone proves a reverse comparison, not equivalence in both directions; $\Gamma=O(\Delta^2)$ alone need not make the generic raw forward bound vanish. Additional class-specific forward estimates apply only under their own hypotheses. Likewise (401.2) and Corollary 402.1 concern independent averaging; they do not assert the same optimized upper bound for $\mathcal B_{N,h}$. $\square$
+
+## 403. Strict-score transfer through an interpolated one-copy window
+
+**Proposition 403.1 (actual numerator and actual smaller denominator).** For $a,\Gamma>0$ choose $r=\min\{1/4,(a/\Gamma)^{1/5}\}$ and put
+
+$$
+E(a,\Gamma)=4\sqrt a+(2+K)a^{2/5}\Gamma^{1/10}.
+\tag{403.1}
+$$
+
+There is a common decoder for which the sum of the unhalved source and benchmark trace errors is at most $E(a,\Gamma)$. If $\eta>0$, $\Delta>0$, $\|\rho-Y\|_1^2>(6+\eta)\Delta$, and
+
+$$
+E(a,\Gamma)<\bigl(\sqrt{6+\eta}-\sqrt{6+\eta/2}\bigr)\sqrt\Delta,
+\tag{403.2}
+$$
+
+then $\Delta_T>0$ and the true recomputed score satisfies
+
+$$
+\frac{\|\rho'-Y_1\|_1^2}{\Delta_T}>6+\eta/2.
+\tag{403.3}
+$$
+
+Use the endpoint decoders of Corollary 402.1 when a parameter is zero. For fixed $\eta$, along $\Delta\to0$ it suffices that
+
+$$
+a=o(\Delta),\qquad a^4\Gamma=o(\Delta^5).
+\tag{403.4}
+$$
+
+Proof. The source unhalved trace error is at most $2\sqrt{a/r}$ by (401.1) and the fidelity–trace inequality; the benchmark trace error is at most $Kr^2\sqrt\Gamma$. Below the cap their sum is $(2+K)a^{2/5}\Gamma^{1/10}$. At the cap the source term is $4\sqrt a$, and $a/\Gamma\ge4^{-5}$ gives $\sqrt\Gamma/16\le a^{2/5}\Gamma^{1/10}$. This proves (403.1). The endpoint source error at $\Gamma=0$ is at most $2\sqrt a$, while both errors vanish at $a=0$.
+
+Contraction through this one map and the triangle inequality give
+
+$$
+\|\rho'-Y_1\|_1\ge\|\rho-Y\|_1-E(a,\Gamma)
+>\sqrt{6+\eta/2}\sqrt\Delta.
+\tag{403.5}
+$$
+
+If $\Delta_T=0$, the ordinary equality theorem for the actual retained partial trace gives $\rho'=Y_1$, a contradiction. Divide the squared inequality by $0<\Delta_T\le\Delta$. The tenth power of the mixed error divided by $\sqrt\Delta$ is proportional to $a^4\Gamma/\Delta^5$, proving (403.4). This is a certificate for a specified compressor, with its actual output benchmark and true denominator. It constructs neither a uniform finite output dimension nor a strict above-six input. $\square$
+
+## 404. An explicit sharp benchmark witness at a small modular window
+
+**Theorem 404.1 (fixed encoder, true entropy and matching short-window order).** There is one fixed environmental CPTP map $T:\mathbb C^7\to\mathbb C^4$, a retained qubit, and supported physical pairs such that, jointly as $x,r\downarrow0$ with $0<r\le1/4$,
+
+$$
+\begin{aligned}
+a&=0,&\Delta_T=\Delta&\sim\frac23x^2,&
+\Gamma&\sim\frac{2-\sqrt3}{6}x^4,\\
+d_{\rm B}^2(Y,\mathcal R^{(h)}(Y_1))
+&\sim\frac{\omega^2}{12\pi^2}x^2r^2,&
+\omega&=\frac{\log3}{2}.&&
+\end{aligned}
+\tag{404.1}
+$$
+
+The unhalved trace error is also of order $x^2r^2$, hence of order $r^2\sqrt\Gamma$. The simultaneous faithful version in §407 has the same asymptotics. Consequently the order $r^2\sqrt\Gamma$ in Theorem 401.1 is sharp for this specified truncated average, including fully faithful states with uniformly faithful retained reference.
+
+Proof. Put $\epsilon=x^2$, $0<x<1/4$. The environment is $B\oplus F_+\oplus F_-$, with $\dim B=1$ and each $F_s$ a three-dimensional port. Pinch these sectors, keep $B$, and identify and add $F_+,F_-$ into one three-dimensional $F$. The three sector partial isometries have initial projections summing to the identity, so this defines a fixed environmental CPTP map into $B\oplus F$.
+
+For retained basis $e_0,e_1$ set $P=e_0e_0^\dagger$ and define the isometry $J:F\to F\otimes R$ by $Jf_j=f_j\otimes v_j$, where
+
+$$
+v_0=e_1,\qquad v_1=xe_0+\sqrt{1-\epsilon}\,e_1,\qquad
+v_2=-xe_0+\sqrt{1-\epsilon}\,e_1.
+\tag{404.2}
+$$
+
+Let $X$ exchange $f_0,f_1$ on their plane and put
+
+$$
+A_s=\frac{I_2+sX/2}{3}\oplus[1/3],\qquad s=\pm1,\qquad
+A=\frac{A_++A_-}{2}=I_3/3.
+\tag{404.3}
+$$
+
+Each $A_s$ is a faithful density, with active eigenvalues $1/2,1/6$. The input reference blocks and source are
+
+$$
+\sigma_B=P/2,\qquad \sigma_s=JA_sJ^\dagger/4,\qquad
+\rho_B=P,\quad\rho_s=0.
+\tag{404.4}
+$$
+
+The encoded reference blocks are $P/2$ and $JAJ^\dagger/2$, and the encoded source is still $P$ on $B$. Their true joint divergences are both $\log2$. Cancellation of the opposite transverse rays gives the exact retained reference and entropy loss
+
+$$
+Q=\operatorname{diag}(q,1-q),\quad q=\frac12+\frac{\epsilon}{3},\quad
+D(P\Vert Q)=-\log q,\quad
+\Delta_T=\Delta=\log(2q)=\log(1+2x^2/3).
+\tag{404.5}
+$$
+
+Thus these are the physical entropies, not a formal loss assigned to an auxiliary likelihood. The actual $L=P/q$ has compression $J^\dagger(I_F\otimes L)J=\operatorname{diag}(0,b,b)$, where $b=\epsilon/q$. In active input sector $s$, the ordinary benchmark is the rank-one matrix
+
+$$
+\frac b4\,|\sqrt{A_s}f_1\rangle\langle\sqrt{A_s}f_1|,
+\qquad m=b/12
+\tag{404.6}
+$$
+
+of trace $m$; its normalized vector $\psi_s$ has squared eigenbasis coordinates $3/4,1/4$, ordering the eigenvalues as $1/2,1/6$. The bright and inactive benchmark blocks are fixed by every rotation. The scalar pooled $A$ makes $\mathcal R_t(Y_1)$ in the active block equal to its original benchmark conjugated by $A_s^{it/2}$, with the same trace $m$. The relative frequency is $\omega=(\log3)/2$.
+
+In the $X$ eigenbasis, the active likelihood off-diagonal has modulus $b/2$. The pooled and input active geometric-mean coefficients are $1/3$ and $\sqrt3/6$. Pairing both benchmark terms with the actual $L$ gives exactly
+
+$$
+\Gamma=\frac{b^2(2-\sqrt3)}{24}.
+\tag{404.7}
+$$
+
+Indeed the output active coefficient, with its reference weight $1/2$, is $1/6$, whereas the sum of the two input coefficients, each with weight $1/4$, is $\sqrt3/12$. Their difference times $2(b/2)^2$ gives (404.7). Diagonal, bright and inactive terms cancel.
+
+The short-window active average attenuates the eigenbasis off-diagonal by
+
+$$
+k_r=\frac12\int_{-1}^1\cos\left(\frac{2\omega}{\pi}\operatorname{artanh}(ru)\right)du,
+\qquad
+1-k_r=\frac{2\omega^2}{3\pi^2}r^2+O(r^4).
+\tag{404.8}
+$$
+
+Taylor's remainder is uniform for $|u|\le1$, $r\le1/4$. The normalized mass in the complement of $\psi_s$ is $p_r=\frac38(1-k_r)$, so the total leakage is $\ell=2mp_r$. Direct-sum root fidelity and the unchanged block weights give
+
+$$
+\begin{aligned}
+d_{\rm B}^2(Y,\mathcal R^{(h)}(Y_1))&=4m(1-\sqrt{1-p_r})\sim\ell
+\sim\frac{\omega^2}{12\pi^2}x^2r^2,\\
+\|Y-\mathcal R^{(h)}(Y_1)\|_1&=\sqrt3\,m(1-k_r)\asymp x^2r^2.
+\end{aligned}
+\tag{404.9}
+$$
+
+The trace identity follows by diagonalizing the active off-diagonal difference. Alternatively the projection onto the two $\psi_s$ complements gives the trace lower order directly. Equations (404.5), (404.7) and (404.9) prove all supported assertions. $\square$
+
+## 405. Exact optimal testing limit for independent short-window averaging
+
+**Theorem 405.1 (full product half-trace limit).** For the witness of §404, let $x,r\downarrow0$ jointly and let integers $N$ satisfy $N\Delta r^2\to\lambda\in(0,\infty)$. Define
+
+$$
+A^2=\frac{3\omega^2\lambda}{8\pi^2}.
+\tag{405.1}
+$$
+
+Then the actual benchmark states obey
+
+$$
+d_1\bigl(Y^{\otimes N},\mathcal A_{N,h}(Y_1^{\otimes N})\bigr)
+\longrightarrow1-e^{-A^2/3}.
+\tag{405.2}
+$$
+
+This is the optimal collective binary discrimination distance, not merely a lower bound from one POVM. The equal-prior minimum error therefore tends to $e^{-A^2/3}/2$.
+
+Proof. In the basis $\psi_s,\psi_s^\perp$, the normalized averaged active state has diagonal $(1-p_r,p_r)$ and off-diagonal $c_r=O(r^2)$. Compare it with its pinching in this basis. If a qubit density has diagonal $(1-p,p)$ and off-diagonal $c$, its squared root fidelity with this pinching is exactly
+
+$$
+1-2d+2d\sqrt{1-|c|^2/d},\qquad d=p(1-p),
+\tag{405.3}
+$$
+
+with endpoints interpreted continuously. Since $\sqrt{1-z}\ge1-z$ on $[0,1]$, this is at least $1-2|c|^2$. Its Bures square from the pinching is consequently $O(r^4)$. The full one-copy cost, with active weights $m=O(x^2)$, is $O(x^2r^4)$. Tensorization gives a half-trace perturbation tending to zero because $Nx^2r^4\to0$.
+
+The pinched comparison commutes with the original benchmark. Under the original state the two active complement indicators are always zero. On its support every original product probability dominates its decoded counterpart, which has an additional factor $1-p_r$ at each active site. The common probability overlap is exactly $(1-\ell)^N$, so the full half-trace distance is $1-(1-\ell)^N$. Reading whether any active complement occurred attains it. Finally
+
+$$
+N\ell\longrightarrow\frac{\omega^2\lambda}{8\pi^2}=A^2/3
+\tag{405.4}
+$$
+
+by (404.5) and (404.9). The vanishing pinching perturbation proves the actual optimum (405.2), including the physical lifted POVMs. Section 407 transfers this limit to faithful states. $\square$
+
+## 406. The distinct optimal collective limit when all copies share one time
+
+**Theorem 406.1 (coherent shared-time limit and strict readout gap).** In precisely the same joint regime and physical family as Theorem 405.1,
+
+$$
+d_1\bigl(Y^{\otimes N},\mathcal B_{N,h}(Y_1^{\otimes N})\bigr)
+\longrightarrow d_1(P_0,M_A),\qquad
+M_A=\frac12\int_{-1}^1|iAu\rangle\langle iAu|du.
+\tag{406.1}
+$$
+
+Here $P_0=|0\rangle\langle0|$ is the vacuum on $\ell^2(\mathbb N_0)$ and the $k$-th coefficient of $|z\rangle$ is $e^{-|z|^2/2}z^k/\sqrt{k!}$. Thus the equal-prior optimal error tends to $(1-d_1(P_0,M_A))/2$. For every $A>0$ the distance in (406.1) is strictly greater than the value attained by the no-excitation measurement,
+
+$$
+1-\frac12\int_{-1}^1e^{-A^2u^2}du.
+\tag{406.2}
+$$
+
+As $A\downarrow0$, after the fixed-$\lambda$ collective limit,
+
+$$
+d_1(P_0,M_A)=\frac{1+\sqrt3}{6}A^2+O(A^4),\qquad
+1-e^{-A^2/3}=\frac{A^2}{3}+O(A^4).
+\tag{406.3}
+$$
+
+In particular shared-time error exceeds independent-average error for all sufficiently small positive $\lambda$. No ordering of these two full optima at every $\lambda$ is asserted.
+
+Proof. Measure the orthogonal benchmark sectors: bright, the two active planes, and the inactive ports. The states are block diagonal, so retaining the conditional quantum states loses no information. The flag sequence has exactly the same product law under the original benchmark and every fixed-time rotated benchmark. Let $n_s$ count active sector $s$. Its probability per copy is $m$, and $m/\Delta\to1/4$. Hence
+
+$$
+n_s r^2\longrightarrow\lambda/4\quad\hbox{in probability},\qquad
+\operatorname{Var}(n_s r^2)\le Nm r^4\longrightarrow0.
+\tag{406.4}
+$$
+
+On the active plane put $G_s=\frac12\log A_s$ and
+
+$$
+v=\operatorname{Var}_{\psi_s}(G_s)=\frac{3\omega^2}{16},\qquad
+\chi_s=(G_s-\langle G_s\rangle)\psi_s/\sqrt v.
+\tag{406.5}
+$$
+
+Choose a global phase so that $e^{itG_s}\psi_s=a_s(t)\psi_s+b_s(t)\chi_s$ has $a_s(t)$ real positive near zero. The two fixed finite matrices give uniform local expansions
+
+$$
+a_s(t)=1-vt^2/2+O(t^3),\qquad
+b_s(t)=i\sqrt v\,t+O(t^2).
+\tag{406.6}
+$$
+
+For each flag string, embed the active symmetric tensor space isometrically into $\ell^2(\mathbb N_0)$ by its $k$-excitation basis relative to $\psi_s,\chi_s$. The original vector is the vacuum; the rotated $n_s$-copy vector has coefficients
+
+$$
+\sqrt{\binom{n_s}{k}}\,a_s(t)^{n_s-k}b_s(t)^k,
+\qquad t=\frac2\pi\operatorname{artanh}(ru).
+\tag{406.7}
+$$
+
+Along any count sequence with $n_s r^2\to\lambda/4$, uniformly for $|u|\le1$,
+
+$$
+\sqrt{n_s}\,b_s(t)\to i\sqrt{v\lambda}\,u/\pi,\qquad
+n_s\log a_s(t)\to-v\lambda u^2/(2\pi^2).
+\tag{406.8}
+$$
+
+Thus each fixed coefficient converges to that of $|i\sqrt{v\lambda}\,u/\pi\rangle$. The squared norm in excitations above $k$ is at most $n_s|b_s(t)|^2/(k+1)$ by the binomial mean bound, uniformly in $u$. The limiting coherent vector has the same bounded-mean tail bound. First truncate and then increase $k$ to obtain uniform norm convergence, hence trace-norm convergence of projectors and of their shared-time mixtures.
+
+There are two active modes with the same limiting amplitude. Their joint coherent family is isometrically equivalent to one mode $|iAu\rangle$, since $A^2=2v\lambda/\pi^2$. Explicitly, within total excitation $k$, the normalized coefficient vector has entries $\sqrt{\binom{k}{j}}2^{-k/2}$; these vectors are orthonormal across $k$ and preserve the vacuum. Identical inactive conditional states contribute zero distance.
+
+For a direct sum with identical flag probabilities, half trace distance is the expectation of conditional half trace distances. Equation (406.4) suffices to pass to expectations: every subsequence admits a further subsequence with both scaled counts converging almost surely; the conditional limit just proved and bounded convergence apply there. This proves (406.1) for the full collective optimum. The flag and symmetric-space isometries also lift the finite approximations of limiting tests to physical POVMs.
+
+The no-excitation measurement has value (406.2), but
+
+$$
+\langle0|M_A|2\rangle
+=-\frac{A^2}{\sqrt2}\,\frac12\int_{-1}^1u^2e^{-A^2u^2}du\ne0
+\quad(A>0).
+\tag{406.9}
+$$
+
+A projection attaining the trace distance of a Hermitian contrast must commute with that contrast: equality in the positive and negative Jordan trace bounds forces it to be the identity on the positive support and zero on the negative support. The vacuum projection does not commute with $P_0-M_A$ by (406.9), proving its strict suboptimality.
+
+Finally the coherent density Taylor series converges absolutely in trace norm for $|A|\le1$. Odd terms vanish on symmetric integration, and the terms of total degree at least four have trace norm $O(A^4)$. Therefore
+
+$$
+P_0-M_A=\frac{A^2}{3}\left[P_0-P_1+
+\frac{|0\rangle\langle2|+|2\rangle\langle0|}{\sqrt2}\right]+O_1(A^4).
+\tag{406.10}
+$$
+
+The $(0,2)$ block of the bracket has eigenvalues $(1\pm\sqrt3)/2$, and its remaining nonzero eigenvalue is $-1$ on $|1\rangle$. Taking half the trace norm gives (406.3). Strict Jensen instead gives (406.2) strictly below $1-e^{-A^2/3}$; this lower readout value does not describe the shared-time optimum. $\square$
+
+## 407. Simultaneously faithful states, exact discarded entropy and stable limits
+
+**Theorem 407.1 (faithful physical realization on every joint path).** Theorems 404.1, 405.1 and 406.1 hold for faithful sources and references on the same full input and output carriers, using their actual marginals, entropy losses, likelihoods and benchmarks. Their retained references have a uniform positive floor. The ordinary decoder still recovers source and benchmark exactly; the nonzero errors are errors of the specified truncated averages.
+
+Proof. For $0<x<1/4$, $0<r\le1/4$ put $\delta=x^{12}r^8$. Choose $J^\perp f_j=f_j\otimes v_j^\perp$ with a unit retained complement at each port. Define the faithful reference by
+
+$$
+\begin{aligned}
+C_B&=(1-\delta)P+\delta(I-P),&\sigma_{\delta,B}&=C_B/2,\\
+\sigma_{\delta,s}&=\frac14\left[(1-\delta)JA_sJ^\dagger+
+\delta J^\perp A_s(J^\perp)^\dagger\right],&
+\rho_\delta&=(1-\delta)\rho+\delta\sigma_\delta.
+\end{aligned}
+\tag{407.1}
+$$
+
+Each reference eigenvalue on its full carrier is at least $c\delta$ for fixed $c>0$, and $\rho_\delta\ge\delta\sigma_\delta>0$. Pooling gives the same two orthogonal $J,J^\perp$ port supports with scalar $A=I_3/3$ in each. The retained reference and source are exactly
+
+$$
+\begin{aligned}
+Q_\delta&=\operatorname{diag}(q_\delta,1-q_\delta),&
+q_\delta&=\frac12+(1-2\delta)x^2/3,\\
+P_\delta&=(1-\delta)P+\delta Q_\delta
+=\operatorname{diag}(p_\delta,1-p_\delta),&
+p_\delta&=1-\delta+\delta q_\delta.
+\end{aligned}
+\tag{407.2}
+$$
+
+In particular the reference floor is uniform. For completeness, all true entropies here are concrete. Set $\alpha=(1-\delta)(1+\delta/2)$, $\zeta=\delta^2/2$. The source bright eigenvalues are $\alpha,\zeta$; every rare source block is $\delta$ times its reference block. Therefore both input and encoded joint divergences equal
+
+$$
+J_\delta=\alpha\log(2+\delta)+(\zeta+\delta/2)\log\delta.
+\tag{407.3}
+$$
+
+The encoder is identical on $B$ and pools proportional rare blocks with the same proportionality, so this equality is exact. With the actual retained divergence
+
+$$
+d_\delta=p_\delta\log\frac{p_\delta}{q_\delta}
++(1-p_\delta)\log\frac{1-p_\delta}{1-q_\delta},
+\qquad
+\Delta_\delta=\Delta_{T,\delta}=J_\delta-d_\delta,
+\tag{407.4}
+$$
+
+we have $a_\delta=0$ exactly and $\Delta_\delta=\log(2q)+O(\delta|\log\delta|)\sim2x^2/3$. No rank-deficient-reference entropy is used to claim this faithful equality.
+
+We next compare the actual benchmarks and decoded benchmarks with §404. Before mixing the source, changing $Q$ to $Q_\delta$ changes $L$ by $O(\delta)$, since $Q$ has a uniform floor. On the principal $J$ support the reference powers differ by scalar $(1-\delta)$ factors whose modular phases cancel in the decoder; the remaining matrices differ by $O(\delta)$ uniformly in $t$. Complement blocks and cross blocks have trace norm $O(\sqrt\delta)$ by the outer reference square roots. The bright decoder is the identity, and its benchmark has the same perturbation bound. These bounds apply before averaging, so they apply to both product rules. They imply a Gram perturbation $O(\sqrt\delta)=o(x^4)$.
+
+Mixing the source makes the actual likelihood $(1-\delta)L_\delta+\delta I$, where $L_\delta$ denotes the likelihood before mixing but with the new reference. Since the Gram quadratic form annihilates $I$, its defect is multiplied by $(1-\delta)^2$. Benchmarks and recovered benchmarks change by $O(\delta)$ because every rotation fixes $\sigma'_\delta$ to $\sigma_\delta$. Thus the faithful Gram coefficient in (404.1) persists.
+
+Triangle inequalities for the Bures metric and $d_{\rm B}^2\le\|\cdot\|_1$ show that the two-state Bures distance changes by $O(\delta^{1/4})=O(x^3r^2)=o(xr)$. The squared coefficient in (404.9) therefore persists. The trace perturbation is $O(\sqrt\delta)=O(x^6r^4)=o(x^2r^2)$, preserving its matching order too.
+
+At bounded $N\Delta_\delta r^2$, tensor telescoping gives the uniform error
+
+$$
+O(N\sqrt\delta)=O(x^4r^2)\longrightarrow0.
+\tag{407.5}
+$$
+
+For the shared-time rule apply this bound at each $t$ before integration. Hence the full optimal half-trace limits (405.2) and (406.1), as well as their attaining physical tests and the strict readout gap, persist for the faithful states with their true loss scale. Ordinary recovery is exact on the bright block and on proportional rare source blocks; §393 gives its exact benchmark recovery for these actual data. The family establishes sharpness of the specified averaged decoder, not an obstruction to every possible common decoder. $\square$
+
+## 408. Attribution, review status and the precise remaining limits
+
+The two research inputs were read in the prescribed order. Their persistent paths and exact SHA-256 identities are:
+
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-optimized-rotated-benchmark-20261205/truncated-decoder.txt`: `006ac81fb11246f6ff8dbfcda8ac8e4bbe797c244bdf4864bd33285fab904721`.
+- `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-short-window-sharpness-20261205/rank-one-window.txt`: `4252f809c08664407a3fd02e8d68a4153b0ec9463c2651a40745b4188baafdfa`.
+
+Attribution is repo-derived: the first supplies the short-window estimates, optimized reverse budget and score interpolation; the second supplies the seven-to-four physical witness, sharp order, collective limits and faithful perturbation. The present implementation gives connected statement/proof boundaries and makes the faithful entropies (407.3)–(407.4), exact priors and applicability restrictions explicit. Existing authorship and source licenses are preserved. The intake Theory revision is `7570876522c836c382d6c64d5535ad0ecae9ed10`. No new external priority claim is made.
+
+The inherited analytic input is the supported strip and amplitude identity of §§392–393, especially Theorem 393.1; the external recovery input used for truncation is specifically Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, [arXiv:1509.07127v3, Eq. (17)](https://arxiv.org/abs/1509.07127v3). It bounds the integral of the logarithmic source fidelity, not merely the fidelity of its full average. The benchmark Taylor cancellation and witness calculations are supplied here, not attributed to that paper.
+
+The sharp collective regime in §§405–407 is $N\Delta r^2\to\lambda>0$ with $r\to0$; it is distinct from the bounded physical window $N\Delta=O(1)$ of Corollary 402.1. The independent decoder has the exact limit (405.2); the shared-time decoder has the different full optimum (406.1), whose no-excitation projection is strictly suboptimal. Neither result is a lower bound against optimized common channels, since $a=0$ and the ordinary decoder is exact on both labels. No reverse cancellation is transferred to the raw forward encoder without its own applicable forward estimate.
+
+All new claims remain ordinary mathematical statements, with proof independently under review. This intake asserts no review approval, numerical certification, Lean/kernel verification, frozen coverage or official formal acceptance. The ledger retains new claims as outstanding. Constructing uniformly bounded-output compressors for every strict input, producing a true strict above-six seed, and resolving unrestricted $C(2)=6$ remain open. The user owns scope, the parent owns publication, and this worker implements the append and local scoped ingestion only.
+
+## 追加锚（本行以下为增补区）

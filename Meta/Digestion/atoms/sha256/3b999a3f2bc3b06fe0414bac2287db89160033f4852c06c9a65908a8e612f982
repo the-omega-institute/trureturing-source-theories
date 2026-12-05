@@ -1,0 +1,21 @@
+**Corollary 402.1 (loss-adapted physical reverse comparison).** For $a,\Gamma>0$, choose
+
+$$
+r=\min\left\{\frac14,\left(\frac{a}{K\sqrt\Gamma}\right)^{1/3}\right\},\qquad
+B(a,\Gamma)=4a+K^{1/3}a^{2/3}\Gamma^{1/6}.
+\tag{402.1}
+$$
+
+Then one common CPTP reverse channel has worst half-trace error at most $\min\{1,\sqrt{NB(a,\Gamma)}\}$ on $(\rho'^{\otimes N},Y_1^{\otimes N})$ relative to $(\rho^{\otimes N},Y^{\otimes N})$. At $a=0$ take the ordinary decoder $\mathcal R_0^{\otimes N}$, which is exact on both labels. At $\Gamma=0$ use $\overline{\mathcal R}^{\otimes N}$, which has benchmark error zero and source Bures square at most $a$ per copy. These choices also satisfy the displayed budget, with $B(0,\Gamma)=0$ and $B(a,0)=4a$.
+
+Along positive-loss sequences with $\Delta\to0$, $N\Delta=O(1)$, the sufficient conditions for this optimized reverse error to vanish are
+
+$$
+a=o(\Delta),\qquad a^2\sqrt\Gamma=o(\Delta^3).
+\tag{402.2}
+$$
+
+In particular $\Gamma=O(\Delta^2)$ is allowed if $a=o(\Delta)$.
+
+Proof. Below the cap the two budgets in (401.2) are both $K^{1/3}a^{2/3}\Gamma^{1/6}$. At the cap, $K\sqrt\Gamma\le64a$, so their maximum is at most $4a$. This proves the bound by $B$. At $a=0$, equality in data processing gives ordinary Petz recovery of the supported source, while §393 proves $\mathcal R_0(Y_1)=Y$ for every environmental channel. At $\Gamma=0$, (393.3) gives exact benchmark recovery for every rotation, and (391.3) gives $d_{\rm B}^2(\rho,\overline{\mathcal R}(\rho'))\le2(1-e^{-a/2})\le a$. Finally the cube of $a^{2/3}\Gamma^{1/6}/\Delta$ is $a^2\sqrt\Gamma/\Delta^3$, proving (402.2). $\square$
+

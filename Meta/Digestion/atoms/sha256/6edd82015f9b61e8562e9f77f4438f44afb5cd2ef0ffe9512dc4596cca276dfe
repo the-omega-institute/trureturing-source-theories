@@ -1,0 +1,31 @@
+**Definition 400.1 (specified truncated decoder and its two product rules).** Use exactly the finite physical data, supported powers, CPTP completions and actual quantities of Definition 391.1:
+
+$$
+\begin{aligned}
+\rho'&=\Phi(\rho),&\sigma'&=\Phi(\sigma),&\Phi&=T\otimes\mathrm{id}_R,\\
+P&=\operatorname{Tr}_E\rho,&Q&=\operatorname{Tr}_E\sigma,&L&=Q^{-1/2}PQ^{-1/2},\\
+Y&=\sqrt\sigma(I_E\otimes L)\sqrt\sigma,&
+Y_1&=\sqrt{\sigma'}(I_F\otimes L)\sqrt{\sigma'},&Y_0&=\Phi(Y),\\
+\Delta&=D(\rho\Vert\sigma)-D(P\Vert Q),&
+\Delta_T&=D(\rho'\Vert\sigma')-D(P\Vert Q),&a&=\Delta-\Delta_T,\\
+\Gamma&=\operatorname{Tr}(I_F\otimes L)(Y_1-Y_0).&&&
+\end{aligned}
+\tag{400.1}
+$$
+
+In particular $a=D(\rho\Vert\sigma)-D(\rho'\Vert\sigma')\ge0$ is true discarded entropy, and $\Gamma\ge0$ is the actual Gram defect, not a surrogate based on different states. For $h>0$ and $r=\tanh(\pi h/2)\le1/4$, set
+
+$$
+\begin{aligned}
+\mathcal R^{(h)}&=\frac1r\int_{-h}^h\beta(t)\mathcal R_t\,dt,&
+\beta(t)&=\frac{\pi}{2(\cosh(\pi t)+1)},\\
+\mathcal A_{N,h}&=(\mathcal R^{(h)})^{\otimes N},&
+\mathcal B_{N,h}&=\frac1r\int_{-h}^h\beta(t)\mathcal R_t^{\otimes N}\,dt.
+\end{aligned}
+\tag{400.2}
+$$
+
+Here $\mathcal R_t$ is exactly (391.2), with its half-parameter and sign convention. The change of variable $w=\tanh(\pi t/2)$ gives $\beta(t)dt=dw/2$, so the interval has probability $r$ and its normalized law is $w=ru$ with $u$ uniform on $[-1,1]$. These are CPTP maps and send the respective reference to $\sigma$ or $\sigma^{\otimes N}$ exactly. A chosen $h$ may depend on the specified physical pair, including $a$; once chosen, the same map acts on both labels $\rho'$ and $Y_1$. This is not a source-universal choice of window. Independent averaging $\mathcal A_{N,h}$ and one shared time $\mathcal B_{N,h}$ are different operations.
+
+We retain root fidelity $f$, $d_{\rm B}^2=2(1-f)$, unhalved trace norm $\|\cdot\|_1$, and half trace distance $d_1=\|\cdot\|_1/2$. Every entropy and benchmark below is recomputed from the displayed physical states.
+
