@@ -1,0 +1,93 @@
+**Theorem 406.1 (coherent shared-time limit and strict readout gap).** In precisely the same joint regime and physical family as Theorem 405.1,
+
+$$
+d_1\bigl(Y^{\otimes N},\mathcal B_{N,h}(Y_1^{\otimes N})\bigr)
+\longrightarrow d_1(P_0,M_A),\qquad
+M_A=\frac12\int_{-1}^1|iAu\rangle\langle iAu|du.
+\tag{406.1}
+$$
+
+Here $P_0=|0\rangle\langle0|$ is the vacuum on $\ell^2(\mathbb N_0)$ and the $k$-th coefficient of $|z\rangle$ is $e^{-|z|^2/2}z^k/\sqrt{k!}$. Thus the equal-prior optimal error tends to $(1-d_1(P_0,M_A))/2$. For every $A>0$ the distance in (406.1) is strictly greater than the value attained by the no-excitation measurement,
+
+$$
+1-\frac12\int_{-1}^1e^{-A^2u^2}du.
+\tag{406.2}
+$$
+
+As $A\downarrow0$, after the fixed-$\lambda$ collective limit,
+
+$$
+d_1(P_0,M_A)=\frac{1+\sqrt3}{6}A^2+O(A^4),\qquad
+1-e^{-A^2/3}=\frac{A^2}{3}+O(A^4).
+\tag{406.3}
+$$
+
+In particular shared-time error exceeds independent-average error for all sufficiently small positive $\lambda$. No ordering of these two full optima at every $\lambda$ is asserted.
+
+Proof. Measure the orthogonal benchmark sectors: bright, the two active planes, and the inactive ports. The states are block diagonal, so retaining the conditional quantum states loses no information. The flag sequence has exactly the same product law under the original benchmark and every fixed-time rotated benchmark. Let $n_s$ count active sector $s$. Its probability per copy is $m$, and $m/\Delta\to1/4$. Hence
+
+$$
+n_s r^2\longrightarrow\lambda/4\quad\hbox{in probability},\qquad
+\operatorname{Var}(n_s r^2)\le Nm r^4\longrightarrow0.
+\tag{406.4}
+$$
+
+On the active plane put $G_s=\frac12\log A_s$ and
+
+$$
+v=\operatorname{Var}_{\psi_s}(G_s)=\frac{3\omega^2}{16},\qquad
+\chi_s=(G_s-\langle G_s\rangle)\psi_s/\sqrt v.
+\tag{406.5}
+$$
+
+Choose a global phase so that $e^{itG_s}\psi_s=a_s(t)\psi_s+b_s(t)\chi_s$ has $a_s(t)$ real positive near zero. The two fixed finite matrices give uniform local expansions
+
+$$
+a_s(t)=1-vt^2/2+O(t^3),\qquad
+b_s(t)=i\sqrt v\,t+O(t^2).
+\tag{406.6}
+$$
+
+For each flag string, embed the active symmetric tensor space isometrically into $\ell^2(\mathbb N_0)$ by its $k$-excitation basis relative to $\psi_s,\chi_s$. The original vector is the vacuum; the rotated $n_s$-copy vector has coefficients
+
+$$
+\sqrt{\binom{n_s}{k}}\,a_s(t)^{n_s-k}b_s(t)^k,
+\qquad t=\frac2\pi\operatorname{artanh}(ru).
+\tag{406.7}
+$$
+
+Along any count sequence with $n_s r^2\to\lambda/4$, uniformly for $|u|\le1$,
+
+$$
+\sqrt{n_s}\,b_s(t)\to i\sqrt{v\lambda}\,u/\pi,\qquad
+n_s\log a_s(t)\to-v\lambda u^2/(2\pi^2).
+\tag{406.8}
+$$
+
+Thus each fixed coefficient converges to that of $|i\sqrt{v\lambda}\,u/\pi\rangle$. The squared norm in excitations above $k$ is at most $n_s|b_s(t)|^2/(k+1)$ by the binomial mean bound, uniformly in $u$. The limiting coherent vector has the same bounded-mean tail bound. First truncate and then increase $k$ to obtain uniform norm convergence, hence trace-norm convergence of projectors and of their shared-time mixtures.
+
+There are two active modes with the same limiting amplitude. Their joint coherent family is isometrically equivalent to one mode $|iAu\rangle$, since $A^2=2v\lambda/\pi^2$. Explicitly, within total excitation $k$, the normalized coefficient vector has entries $\sqrt{\binom{k}{j}}2^{-k/2}$; these vectors are orthonormal across $k$ and preserve the vacuum. Identical inactive conditional states contribute zero distance.
+
+For a direct sum with identical flag probabilities, half trace distance is the expectation of conditional half trace distances. Equation (406.4) suffices to pass to expectations: every subsequence admits a further subsequence with both scaled counts converging almost surely; the conditional limit just proved and bounded convergence apply there. This proves (406.1) for the full collective optimum. The flag and symmetric-space isometries also lift the finite approximations of limiting tests to physical POVMs.
+
+The no-excitation measurement has value (406.2), but
+
+$$
+\langle0|M_A|2\rangle
+=-\frac{A^2}{\sqrt2}\,\frac12\int_{-1}^1u^2e^{-A^2u^2}du\ne0
+\quad(A>0).
+\tag{406.9}
+$$
+
+A projection attaining the trace distance of a Hermitian contrast must commute with that contrast: equality in the positive and negative Jordan trace bounds forces it to be the identity on the positive support and zero on the negative support. The vacuum projection does not commute with $P_0-M_A$ by (406.9), proving its strict suboptimality.
+
+Finally the coherent density Taylor series converges absolutely in trace norm for $|A|\le1$. Odd terms vanish on symmetric integration, and the terms of total degree at least four have trace norm $O(A^4)$. Therefore
+
+$$
+P_0-M_A=\frac{A^2}{3}\left[P_0-P_1+
+\frac{|0\rangle\langle2|+|2\rangle\langle0|}{\sqrt2}\right]+O_1(A^4).
+\tag{406.10}
+$$
+
+The $(0,2)$ block of the bracket has eigenvalues $(1\pm\sqrt3)/2$, and its remaining nonzero eigenvalue is $-1$ on $|1\rangle$. Taking half the trace norm gives (406.3). Strict Jensen instead gives (406.2) strictly below $1-e^{-A^2/3}$; this lower readout value does not describe the shared-time optimum. $\square$
+

@@ -1,0 +1,35 @@
+**Theorem 405.1 (full product half-trace limit).** For the witness of §404, let $x,r\downarrow0$ jointly and let integers $N$ satisfy $N\Delta r^2\to\lambda\in(0,\infty)$. Define
+
+$$
+A^2=\frac{3\omega^2\lambda}{8\pi^2}.
+\tag{405.1}
+$$
+
+Then the actual benchmark states obey
+
+$$
+d_1\bigl(Y^{\otimes N},\mathcal A_{N,h}(Y_1^{\otimes N})\bigr)
+\longrightarrow1-e^{-A^2/3}.
+\tag{405.2}
+$$
+
+This is the optimal collective binary discrimination distance, not merely a lower bound from one POVM. The equal-prior minimum error therefore tends to $e^{-A^2/3}/2$.
+
+Proof. In the basis $\psi_s,\psi_s^\perp$, the normalized averaged active state has diagonal $(1-p_r,p_r)$ and off-diagonal $c_r=O(r^2)$. Compare it with its pinching in this basis. If a qubit density has diagonal $(1-p,p)$ and off-diagonal $c$, its squared root fidelity with this pinching is exactly
+
+$$
+1-2d+2d\sqrt{1-|c|^2/d},\qquad d=p(1-p),
+\tag{405.3}
+$$
+
+with endpoints interpreted continuously. Since $\sqrt{1-z}\ge1-z$ on $[0,1]$, this is at least $1-2|c|^2$. Its Bures square from the pinching is consequently $O(r^4)$. The full one-copy cost, with active weights $m=O(x^2)$, is $O(x^2r^4)$. Tensorization gives a half-trace perturbation tending to zero because $Nx^2r^4\to0$.
+
+The pinched comparison commutes with the original benchmark. Under the original state the two active complement indicators are always zero. On its support every original product probability dominates its decoded counterpart, which has an additional factor $1-p_r$ at each active site. The common probability overlap is exactly $(1-\ell)^N$, so the full half-trace distance is $1-(1-\ell)^N$. Reading whether any active complement occurred attains it. Finally
+
+$$
+N\ell\longrightarrow\frac{\omega^2\lambda}{8\pi^2}=A^2/3
+\tag{405.4}
+$$
+
+by (404.5) and (404.9). The vanishing pinching perturbation proves the actual optimum (405.2), including the physical lifted POVMs. Section 407 transfers this limit to faithful states. $\square$
+

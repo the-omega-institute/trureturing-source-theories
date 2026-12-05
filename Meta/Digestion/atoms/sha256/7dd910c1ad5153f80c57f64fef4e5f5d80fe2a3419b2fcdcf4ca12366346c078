@@ -1,0 +1,61 @@
+**Theorem 407.1 (faithful physical realization on every joint path).** Theorems 404.1, 405.1 and 406.1 hold for faithful sources and references on the same full input and output carriers, using their actual marginals, entropy losses, likelihoods and benchmarks. Their retained references have a uniform positive floor. The ordinary decoder still recovers source and benchmark exactly; the nonzero errors are errors of the specified truncated averages.
+
+Proof. For $0<x<1/4$, $0<r\le1/4$ put $\delta=x^{12}r^8$. Choose $J^\perp f_j=f_j\otimes v_j^\perp$ with a unit retained complement at each port. Define the faithful reference by
+
+$$
+\begin{aligned}
+C_B&=(1-\delta)P+\delta(I-P),&\sigma_{\delta,B}&=C_B/2,\\
+\sigma_{\delta,s}&=\frac14\left[(1-\delta)JA_sJ^\dagger+
+\delta J^\perp A_s(J^\perp)^\dagger\right],&
+\rho_\delta&=(1-\delta)\rho+\delta\sigma_\delta.
+\end{aligned}
+\tag{407.1}
+$$
+
+Each reference eigenvalue on its full carrier is at least $c\delta$ for fixed $c>0$, and $\rho_\delta\ge\delta\sigma_\delta>0$. Pooling gives the same two orthogonal $J,J^\perp$ port supports with scalar $A=I_3/3$ in each. The retained reference and source are exactly
+
+$$
+\begin{aligned}
+Q_\delta&=\operatorname{diag}(q_\delta,1-q_\delta),&
+q_\delta&=\frac12+(1-2\delta)x^2/3,\\
+P_\delta&=(1-\delta)P+\delta Q_\delta
+=\operatorname{diag}(p_\delta,1-p_\delta),&
+p_\delta&=1-\delta+\delta q_\delta.
+\end{aligned}
+\tag{407.2}
+$$
+
+In particular the reference floor is uniform. For completeness, all true entropies here are concrete. Set $\alpha=(1-\delta)(1+\delta/2)$, $\zeta=\delta^2/2$. The source bright eigenvalues are $\alpha,\zeta$; every rare source block is $\delta$ times its reference block. Therefore both input and encoded joint divergences equal
+
+$$
+J_\delta=\alpha\log(2+\delta)+(\zeta+\delta/2)\log\delta.
+\tag{407.3}
+$$
+
+The encoder is identical on $B$ and pools proportional rare blocks with the same proportionality, so this equality is exact. With the actual retained divergence
+
+$$
+d_\delta=p_\delta\log\frac{p_\delta}{q_\delta}
++(1-p_\delta)\log\frac{1-p_\delta}{1-q_\delta},
+\qquad
+\Delta_\delta=\Delta_{T,\delta}=J_\delta-d_\delta,
+\tag{407.4}
+$$
+
+we have $a_\delta=0$ exactly and $\Delta_\delta=\log(2q)+O(\delta|\log\delta|)\sim2x^2/3$. No rank-deficient-reference entropy is used to claim this faithful equality.
+
+We next compare the actual benchmarks and decoded benchmarks with §404. Before mixing the source, changing $Q$ to $Q_\delta$ changes $L$ by $O(\delta)$, since $Q$ has a uniform floor. On the principal $J$ support the reference powers differ by scalar $(1-\delta)$ factors whose modular phases cancel in the decoder; the remaining matrices differ by $O(\delta)$ uniformly in $t$. Complement blocks and cross blocks have trace norm $O(\sqrt\delta)$ by the outer reference square roots. The bright decoder is the identity, and its benchmark has the same perturbation bound. These bounds apply before averaging, so they apply to both product rules. They imply a Gram perturbation $O(\sqrt\delta)=o(x^4)$.
+
+Mixing the source makes the actual likelihood $(1-\delta)L_\delta+\delta I$, where $L_\delta$ denotes the likelihood before mixing but with the new reference. Since the Gram quadratic form annihilates $I$, its defect is multiplied by $(1-\delta)^2$. Benchmarks and recovered benchmarks change by $O(\delta)$ because every rotation fixes $\sigma'_\delta$ to $\sigma_\delta$. Thus the faithful Gram coefficient in (404.1) persists.
+
+Triangle inequalities for the Bures metric and $d_{\rm B}^2\le\|\cdot\|_1$ show that the two-state Bures distance changes by $O(\delta^{1/4})=O(x^3r^2)=o(xr)$. The squared coefficient in (404.9) therefore persists. The trace perturbation is $O(\sqrt\delta)=O(x^6r^4)=o(x^2r^2)$, preserving its matching order too.
+
+At bounded $N\Delta_\delta r^2$, tensor telescoping gives the uniform error
+
+$$
+O(N\sqrt\delta)=O(x^4r^2)\longrightarrow0.
+\tag{407.5}
+$$
+
+For the shared-time rule apply this bound at each $t$ before integration. Hence the full optimal half-trace limits (405.2) and (406.1), as well as their attaining physical tests and the strict readout gap, persist for the faithful states with their true loss scale. Ordinary recovery is exact on the bright block and on proportional rare source blocks; §393 gives its exact benchmark recovery for these actual data. The family establishes sharpness of the specified averaged decoder, not an obstruction to every possible common decoder. $\square$
+
