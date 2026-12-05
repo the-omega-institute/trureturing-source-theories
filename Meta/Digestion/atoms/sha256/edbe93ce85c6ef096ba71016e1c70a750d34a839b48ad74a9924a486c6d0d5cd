@@ -1,0 +1,76 @@
+**Theorem 439.1 (cap-weighted approximate blocks).** In Definition 438.1, without a bound on the number of likelihoods in a block, set
+
+$$
+\begin{aligned}
+\ell_C&=\operatorname{Tr}S_C-\operatorname{Tr}S_CS^{-1/2}S_CS^{-1/2}
+       =\sum_{i\in C,\,j\notin C}J_{ij},\\
+q_C&=\sum_{i\notin C,\,j\in C}\lambda_jJ_{ij}
+    =\operatorname{Tr}X_CS^{-1/2}(S-S_C)S^{-1/2},\\
+q&=\sum_Cq_C,\qquad L=\sum_CM_C\ell_C.
+\end{aligned}
+\tag{439.1}
+$$
+
+These are nonnegative, $q\le L$, and the actual two states in (438.2) satisfy
+
+$$
+d_{\rm B}^2(\Gamma,\Gamma_{\rm blk})\le q+L\le2L,\qquad
+\|\Gamma-\Gamma_{\rm blk}\|_1\le2\sqrt{q+L}.
+\tag{439.2}
+$$
+
+Here $d_{\rm B}^2(U,V)=2(1-\|\sqrt U\sqrt V\|_1)$ and the trace norm is unhalved. The global state $\Gamma$ is the full original ordinary return, with its actual coherences.
+
+Proof. On the positive supports define
+
+$$
+\begin{aligned}
+W_{\ell r}&=\sqrt\sigma K_\ell^*S^{-1/2}K_r\sqrt\sigma,\\
+W^C_{\ell r}&=\sqrt{\sigma_C}K_\ell^*S_C^{-1/2}K_r\sqrt{\sigma_C},\\
+V&=[W_{\ell r}P_C\sqrt{A_{\rm lik}}]_{C,\ell,r},\qquad
+U=[W^C_{\ell r}P_C\sqrt{A_{\rm lik}}]_{C,\ell,r}.
+\end{aligned}
+\tag{439.3}
+$$
+
+Kraus substitution gives $VV^*=\Gamma$, $UU^*=\Gamma_{\rm blk}$ and $\|V\|_2^2=\|U\|_2^2=1$. The source tags $C$ are in a common purification environment; they do not pinch the output state $VV^*$. The same substitution gives the physical identity
+
+$$
+\sum_{\ell,r}\|P_iW_{\ell r}P_j\|_2^2=J_{ij}.
+\tag{439.4}
+$$
+
+Moreover $J_{ij}=J_{ji}\ge0$ and $\sum_jJ_{ij}=\operatorname{Tr}T_i$. These facts prove (439.1) and $q_C\le M_C\ell_C$ without a factor of two.
+
+Split each tagged amplitude difference by the orthogonal left projections $P_C$ and $I-P_C$. The outside squared norm sums to exactly $q$ by (439.4). On $\Pi_C$ put
+
+$$
+\begin{gathered}
+D_C=S_C^{-1/2}-\Pi_CS^{-1/2}\Pi_C,\qquad
+E_C=\operatorname{Tr}X_CD_CS_CD_C,\\
+G_C=\sqrt{S_C},\qquad H_C=\sqrt{S_C}S^{-1/2}\sqrt{S_C}.
+\end{gathered}
+\tag{439.5}
+$$
+
+Summing the inside squared norm first over $\ell$ and then over $r$ gives exactly $E_C$. Thus
+
+$$
+\|V-U\|_2^2=q+\sum_CE_C.
+\tag{439.6}
+$$
+
+The singular inverse comparison needed here is only $0\le H_C\le G_C$. To prove it, apply inverse square-root order to $S+\varepsilon I\ge S_C+\varepsilon I$, sandwich by $\sqrt{S_C}$, then let $\varepsilon\downarrow0$. Both sandwiched limits exist on $\Pi_C$. This does not assert uncompressed order between the two Moore–Penrose inverse powers. Consequently
+
+$$
+\begin{aligned}
+\operatorname{Tr}S_CD_CS_CD_C
+ &=\operatorname{Tr}(G_C-H_C)^2\\
+ &\le\operatorname{Tr}G_C^2-\operatorname{Tr}H_C^2=\ell_C,
+\end{aligned}
+\tag{439.7}
+$$
+
+because the difference of the right and left sides is $2\operatorname{Tr}H_C(G_C-H_C)\ge0$. Since $X_C\le M_CS_C$ and $D_CS_CD_C\ge0$, it follows that $E_C\le M_C\ell_C$. Now (439.6) is at most $q+L$. Vectorizing the two unit row amplitudes gives purifications, so Uhlmann's inequality gives $d_{\rm B}^2\le\|V-U\|_2^2$. Finally
+$VV^*-UU^*=(V-U)V^*+U(V-U)^*$ and the Schatten Cauchy–Schwarz inequality give the trace bound in (439.2). No final source or return pinching enters either estimate. $\square$
+

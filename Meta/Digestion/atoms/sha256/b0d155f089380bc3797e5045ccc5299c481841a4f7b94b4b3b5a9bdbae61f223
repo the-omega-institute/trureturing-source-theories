@@ -1,0 +1,4 @@
+## 438. Approximate likelihood blocks and the true entropy split
+
+This batch appends to Theory `7e0ac43d222f1b858fc888254898e7b001a83475`. Sections 438–440 extend the exactly separated blocks of §435 to a quantitative comparison with the full ordinary return. Sections 441–442 give a joint obstruction to controlling that comparison by source cross flow and flag-forgetting entropy alone. Section 443 separately gives a retained-qubit obstruction for source flow alone. Existing statements and manuscript bytes are preserved.
+

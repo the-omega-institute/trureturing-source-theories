@@ -1,0 +1,83 @@
+**Theorem 442.1 (joint obstruction for the fixed ordinary map).** There are supported commuting finite input states, the actual environmental partial trace, and partitions into one block with two distinct likelihoods and one block with one, such that
+
+$$
+q_m\longrightarrow0,\qquad b_m\longrightarrow0,\qquad
+\|\Gamma_m-\Gamma_{{\rm blk},m}\|_1\ge\beta/4,\qquad
+d_{\rm B}^2(\Gamma_m,\Gamma_{{\rm blk},m})\ge\beta^2/64
+\tag{442.1}
+$$
+
+for all sufficiently large $m$, with the fixed positive $\beta$ of Lemma 441.1. The retained dimension is $m$ and grows. Thus no dimension-independent modulus vanishing as $(q,b)\to(0,0)$ controls the comparison of these two actual ordinary returns.
+
+Proof. Fix $\kappa$ and then take the sufficiently large multiples of eight from Lemma 441.1. Write $V=vv^*$, $W=ww^*$. For each fixed $m$ choose $h>0$ sufficiently small that $T_2=A-hV>0$, and set
+
+$$
+\begin{gathered}
+T_1=hV,\quad T_2=A-hV,\quad T_3=zz^*,\qquad t=z/\sqrt\delta,\\
+\sigma=T_1\oplus T_2\oplus T_3,\qquad
+\rho_e=(1-e)V\oplus0\oplus e\,tt^*,\qquad \Phi=\operatorname{Tr}_E,
+\end{gathered}
+\tag{442.2}
+$$
+
+on a three-flag environment tensored with $\mathbb C^m$. The direct sum is the physical environment flag, not a new decoder. Both inputs are normalized, commute, and $\operatorname{supp}\rho_e\subseteq\operatorname{supp}\sigma$. The first and third reference flags use their actual rank-one supports. The retained reference is $S$ and the source image is $X_e=(1-e)V+e\,tt^*$. On the reference support the likelihoods are exactly
+
+$$
+\lambda_1=(1-e)/h,\qquad\lambda_2=0,\qquad\lambda_3=e/\delta.
+\tag{442.3}
+$$
+
+They are distinct whenever $0<e<\delta/(h+\delta)$. Use $C=\{1,2\}$ and $D=\{3\}$. Then $S_C=A$, $X_C=(1-e)V$, $S_D=zz^*$ and $X_D=e\,tt^*$. The exact source flow from $C$ to $D$ is
+
+$$
+q_C=(1-e)\langle v,S^{-1/2}zz^*S^{-1/2}v\rangle
+=(1-e)|g^*v|^2=0.
+\tag{442.4}
+$$
+
+The other block has source mass $e$ and can leak at most that mass, so $0\le q\le e$. This is precisely the physical $J$-flow (439.1); total $q$ need not be identically zero when $e>0$.
+
+At $e=0$, the flag-forgetting entropy in (438.3) is exactly
+
+$$
+b(0)=D(V\Vert A)-D(V\Vert S)
+=\langle v,(\log S-\log A)v\rangle=b_0\le C'\kappa/m.
+\tag{442.5}
+$$
+
+For each fixed $m$ this entropy is continuous in $e\downarrow0$ on the fixed reference supports, including the vanishing source eigenvalues with $0\log0=0$. This continuity is used separately at each $m$, not uniformly across dimensions.
+
+The normalized block map, whose reference mass cancels as in (438.2), is
+
+$$
+\mathcal R_C(Y)=\bigoplus_{i=1,2}\sqrt{T_i}A^{-1/2}YA^{-1/2}\sqrt{T_i}.
+\tag{442.6}
+$$
+
+At $e=0$, the global ordinary return is exactly $\mathcal R_C(W)\oplus0$, while the blockwise ordinary return is $\mathcal R_C(V)\oplus0$. Indeed $A^{-1/2}w=S^{-1/2}v$, and (442.4) makes the global third-flag block zero. Thus the angle defect is present in actual returned density matrices.
+
+It remains to retain that defect through the physical $\mathcal R_C$. Its second-flag component is $F_hYF_h^*$ with $F_h=\sqrt{A-hV}A^{-1/2}$. At each fixed $m$, $F_h\to I$ as $h\downarrow0$. Therefore choose and fix a strictly positive $h_m$ small enough that $T_2>0$ and
+
+$$
+\|F_{h_m}(W-V)F_{h_m}^*\|_1\ge\tfrac12\|W-V\|_1\ge\beta/2.
+\tag{442.7}
+$$
+
+The complete returned states are direct sums in these physical flags, so their full trace norm difference is at least the norm of this second-flag block. This uses an actual measurement retaining its quantum register, with no normalized postselection. Consequently the two actual returns at $e=0$ have trace separation at least $\beta/2$.
+
+Now choose $e_m>0$, after $h_m$, small enough to satisfy all of
+
+$$
+e_m\le m^{-2},\qquad e_m<\frac{\delta}{h_m+\delta},\qquad
+|b(e_m)-b(0)|\le m^{-2},\qquad
+\|\Gamma_{e_m}-\Gamma_{{\rm blk},e_m}\|_1\ge\beta/4.
+\tag{442.8}
+$$
+
+Such a choice exists by the fixed-$m$ entropy continuity just stated and continuity of the two fixed linear decoder maps in the source. Explicitly, their trace-preserving contractivity gives
+$\|(\Gamma_e-\Gamma_{{\rm blk},e})-(\Gamma_0-\Gamma_{{\rm blk},0})\|_1\le4e$, so a further bound $e_m\le\beta/16$ already preserves (442.8)'s last inequality. There is no exchange of limits: fix small $\kappa$, then sufficiently large $m$, then $h_m$, then these finitely many continuity choices for $e_m$.
+
+It follows that $q_m\le e_m\to0$ and $0\le b_m\le C'\kappa/m+m^{-2}\to0$, while the trace separation persists. For any two states, $\|U-V\|_1/2\le\sqrt{1-f(U,V)^2}$ and $d_{\rm B}^2(U,V)=2(1-f(U,V))\ge1-f(U,V)^2$. Hence $d_{\rm B}^2\ge\|U-V\|_1^2/4$, proving the last bound in (442.1). $\square$
+
+The theorem concerns the original ordinary map at each physical reference and channel. It does not optimize over other reverse channels. Its $b$ is only the output flag-forgetting loss, and $a_{\rm in}$ is unrestricted; no conclusion that the full loss $a=a_{\rm in}+b$ tends to zero is asserted. The reference spectral floor and $h_m$ shrink, the source is supported but not faithful, and the retained dimension grows. These hypotheses do not refute a modulus allowed to depend on that dimension or on additional reference control. In contrast, the cap-weighted $L$ in Theorem 439.1 supplies control of the within-block angular change missing from $q,b$ alone. Proposition 440.2 remains valid under its commuting-reference hypothesis.
+

@@ -1,0 +1,129 @@
+**Lemma 441.1 (interlacing, triangular square-root defect and signed log bound).** Fix $0<\kappa\le1/1000$ sufficiently small, independently of $m$, and let $m$ tend to infinity through multiples of eight. There are real $S>0$, $A=S-zz^*>0$ with $\operatorname{Tr}S=1$, and real unit vectors $v,w$, such that, with $g=S^{-1/2}z$ and $M=\sqrt A S^{-1/2}$,
+
+$$
+\begin{gathered}
+g^*v=0,\qquad w=Mv,\qquad
+\|vv^*-ww^*\|_1\ge\beta,\qquad \beta=\frac{\kappa}{32\sqrt{10}}>0,\\
+0\le\langle v,(\log S-\log A)v\rangle\le\frac{C'\kappa}{m}.
+\end{gathered}
+\tag{441.1}
+$$
+
+Here $C'$ is absolute, and the trace separation holds for all sufficiently large $m$ after fixing $\kappa$.
+
+Proof. Use exactly the interlacing products of published Theorem 418.1, rather than an approximation to its rank-one vector:
+
+$$
+\begin{gathered}
+Z_m=\sum_{j=0}^{m-1}2^{-j},\quad s_j=2^{-j}/Z_m,\quad
+S=\operatorname{diag}(s_j),\quad \delta=\kappa/m,\quad c=1-\delta,\\
+z_j^2=\delta s_j\prod_{k\ne j}\frac{s_j-cs_k}{s_j-s_k},\quad z_j>0,
+\qquad A=S-zz^*.
+\end{gathered}
+\tag{441.2}
+$$
+
+Interlacing $s_j>cs_j>s_{j+1}$ and $s_{m-1}>cs_{m-1}>0$ makes all the product ratios positive. The determinant identity (418.3) gives
+
+$$
+\frac{\det(\zeta I-A)}{\det(\zeta I-S)}
+=\prod_j\frac{\zeta-cs_j}{\zeta-s_j},\qquad
+\operatorname{spec}A=\{cs_j\},\quad
+\operatorname{Tr}A=c,\quad \|z\|^2=\delta,\quad
+\|g\|^2=1-c^m\le\kappa.
+\tag{441.3}
+$$
+
+The uniform product bounds (418.4), with $H=\sum_{\ell\ge1}(2^\ell-1)^{-1}<\infty$, read
+
+$$
+\delta c^j e^{-2\delta H/c}\le g_j^2\le\delta c^j e^{\delta H}.
+\tag{441.4}
+$$
+
+Since $c^j\ge1-\kappa$, they imply $\kappa/(2m)\le g_j^2\le2\kappa/m$ for sufficiently large $m$, with the stated fixed small $\kappa$.
+
+Put $D=I-M$. The square-root resolvent formula, followed by Sherman–Morrison, gives the explicit nonsymmetric matrix
+
+$$
+D_{ij}=\frac1\pi\int_0^\infty
+\frac{\sqrt t}{d(t)}
+\frac{z_iz_j}{(s_i+t)(s_j+t)\sqrt{s_j}}\,dt,
+\qquad d(t)=1-z^*(S+tI)^{-1}z\in[c^m,1]\subset[1-\kappa,1].
+\tag{441.5}
+$$
+
+The right column normalization $\sqrt{s_j}$ is part of this formula. Removing $d(t)$ gives, by $\pi^{-1}\int_0^\infty\sqrt t/[(a+t)(b+t)]\,dt=(\sqrt a+\sqrt b)^{-1}$,
+
+$$
+(D_0)_{ij}=g_ig_j\frac{\sqrt{s_i}}{\sqrt{s_i}+\sqrt{s_j}},\qquad
+0\le(D-D_0)_{ij}\le\frac{\kappa}{1-\kappa}g_ig_j.
+\tag{441.6}
+$$
+
+For arbitrary vectors, domination by the positive rank-one matrix on their absolute values gives
+
+$$
+\|D-D_0\|\le\frac{\kappa^2}{1-\kappa},\qquad
+\|D\|\le\frac{\kappa}{1-\kappa}.
+\tag{441.7}
+$$
+
+This argument applies to these nonsymmetric matrices. Define the explicit triangular matrix $T_{ij}=g_ig_j\mathbf1_{i<j}$. Geometric spacing gives $|(D_0-T)_{ij}|\le g_ig_j2^{-|i-j|/2}$, including the diagonal. Because $g_ig_j\le2\kappa/m$, row and column Schur bounds yield
+
+$$
+\|D_0-T\|\le C_T\kappa/m
+\tag{441.8}
+$$
+
+with an absolute $C_T$ (for example $C_T=5+4\sqrt2$). Only this explicit exponentially decaying error estimate is used; no general triangular-truncation norm bound is assumed.
+
+Let $G_+=\sum_{j<m/2}g_j^2$ and $G_-=\sum_{j\ge m/2}g_j^2$. Each is at least $\kappa/4$, and $G_++G_-\le\kappa$. Define the signed vector
+
+$$
+y_j=\begin{cases}g_j,&j<m/2,\\-(G_+/G_-)g_j,&j\ge m/2,\end{cases}
+\qquad v=y/\|y\|.
+\tag{441.9}
+$$
+
+Then $g^*v=0$ exactly and $\|y\|^2=G_++G_+^2/G_-\le5\kappa$. For $m/4\le i<m/2$, the exact vanishing signed sum gives
+
+$$
+(Tv)_i=-\frac{g_i}{\|y\|}\sum_{j\le i}g_j^2,\qquad
+|(Tv)_i|\ge\frac{\kappa}{8\sqrt{10m}},\qquad
+\|Tv\|\ge\frac{\kappa}{16\sqrt{10}}.
+\tag{441.10}
+$$
+
+Choose $\kappa$ fixed sufficiently small and then $m$ sufficiently large so that $\kappa/(1-\kappa)+C_T/m\le1/(32\sqrt{10})$. Equations (441.7)–(441.10) give $d:=\|Dv\|\ge\beta$. Exactly $M^*M=I-gg^*$, so $w=Mv$ is unit. Everything is real, and $\langle v,w\rangle=1-d^2/2>0$ since $\|D\|<1$. Thus
+
+$$
+\|vv^*-ww^*\|_1=2d\sqrt{1-d^2/4}\ge d\ge\beta.
+\tag{441.11}
+$$
+
+Finally apply the log resolvent (418.5) to this signed $v$:
+
+$$
+b_0:=\langle v,(\log S-\log A)v\rangle
+=\int_0^\infty\frac{|v^*(S+tI)^{-1}z|^2}{d(t)}\,dt\ge0.
+\tag{441.12}
+$$
+
+After removing the denominator, the integral is $u^*G_mu$, where $u_j=g_jv_j$ and, exactly as in (418.6),
+
+$$
+(G_m)_{ij}=G((i-j)\omega),\quad
+G(x)=x/\sinh x,\quad G(0)=1,\quad \omega=(\log2)/2.
+\tag{441.13}
+$$
+
+Its operator norm is at most the finite row sum $C_G=\sum_{n\in\mathbb Z}G(n\omega)$. Since $\|u\|^2\le(2\kappa/m)\|v\|^2=2\kappa/m$,
+
+$$
+0\le b_0\le\frac{2C_G\kappa}{m(1-\kappa)}.
+\tag{441.14}
+$$
+
+This proves (441.1). The integrand remains an absolute square for signed $v$; no entrywise-positive-vector lower estimate from §418 is being applied to that vector. $\square$
+

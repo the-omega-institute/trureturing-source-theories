@@ -1,0 +1,27 @@
+**Proposition 440.2 (source-flow-only estimate for commuting block references).** If $[S_C,S]=0$ for every $C$, then, without any assumption that $X_C$ commutes with $S$,
+
+$$
+E_C\le q_C,\qquad
+d_{\rm B}^2(\Gamma,\Gamma_{\rm blk})\le2q,\qquad
+\|\Gamma-\Gamma_{\rm blk}\|_1\le2\sqrt{2q}.
+\tag{440.5}
+$$
+
+For blocks with at most two likelihoods, (440.1) correspondingly improves to $\|\rho-\Gamma\|_1\le\sqrt{C_*a_{\rm in}}+2\sqrt{2q}$.
+
+Proof. On $\Pi_C$, set $R_C=S_C^{1/2}S^{-1}S_C^{1/2}$. Commutation and $S_C\le S$ give $0\le R_C\le I_{\Pi_C}$ and
+
+$$
+D_CS_CD_C=(I_{\Pi_C}-\sqrt{R_C})^2\le I_{\Pi_C}-R_C,
+\tag{440.6}
+$$
+
+by the scalar inequality $(1-\sqrt r)^2\le1-r$ for $0\le r\le1$. The support of $X_C$ is contained in $\Pi_C$, and the exact flow in (439.1) is
+
+$$
+q_C=\operatorname{Tr}X_C(I_{\Pi_C}-R_C).
+\tag{440.7}
+$$
+
+Taking the trace against the positive $X_C$ in (440.6) proves $E_C\le q_C$. Trace against a positive operator preserves this order without any commutation of $X_C$ with $S$ or $R_C$. Apply (439.6) and the same purification and trace arguments. $\square$
+

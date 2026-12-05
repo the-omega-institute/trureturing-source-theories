@@ -1,0 +1,39 @@
+**Corollary 440.1 (two likelihood values per block under small weighted flow).** Suppose every class $C$ contains at most two distinct likelihood values. With $C_*=(8/3)(1+4/\sqrt{13})<6$ from Theorem 431.3,
+
+$$
+\|\rho-\Gamma_{\rm blk}\|_1\le\sqrt{C_*a_{\rm in}},\qquad
+\|\rho-\Gamma\|_1\le\sqrt{C_*a_{\rm in}}+2\sqrt{q+L}.
+\tag{440.1}
+$$
+
+For $a>0$, either of the sufficient tests
+
+$$
+\begin{gathered}
+\sqrt{C_*a_{\rm in}/a}+2\sqrt{(q+L)/a}\le\sqrt6,\\
+\frac{q+L}{a}\le\eta_6,\qquad
+\eta_6=\frac{(\sqrt6-\sqrt{C_*})^2}{4}
+\end{gathered}
+\tag{440.2}
+$$
+
+implies $\|\rho-\Gamma\|_1^2\le6a$. Strict inequality in either test gives a strictly below-six score. In particular $L\le\eta_6a/2$ suffices, and along every positive-loss sequence with $L=o(a)$,
+
+$$
+\limsup\frac{\|\rho-\Gamma\|_1^2}{a}\le C_*<6.
+\tag{440.3}
+$$
+
+The number of blocks and the total number of distinct likelihood values may grow without bound. Each block still contains at most two distinct likelihood values for this trace application. Its Hilbert-space dimension and its positive likelihood ratio need not be bounded.
+
+Proof. On each positive-mass block the normalized likelihoods are $(s_C/p_C)\lambda_i$, still at most two. Theorem 431.3 therefore bounds its normalized residual by $\sqrt{C_*a_C}$. The residual $\rho-\Gamma_{\rm blk}$ is an orthogonal input-block sum, whence
+
+$$
+\|\rho-\Gamma_{\rm blk}\|_1
+\le\sqrt{C_*}\sum_{p_C>0}p_C\sqrt{a_C}
+\le\sqrt{C_*\sum_{p_C>0}p_Ca_C}.
+\tag{440.4}
+$$
+
+Use the triangle inequality and Theorem 439.1, then $a_{\rm in}\le a$ and $q\le L$. This proves all the asserted tests and the limit. They are additional small-flow hypotheses, not consequences of the mere existence of a two-likelihood-block partition. At $a=0$ ordinary Petz equality gives zero residual; the quotient tests are not used. At $L=0$, (439.6) gives $\Gamma=\Gamma_{\rm blk}$. In that case all cross $J_{ij}$ vanish: positive-cap blocks have $\ell_C=0$, and symmetry handles the possible single zero-only likelihood block. Thus §435 is recovered. For $\Phi=\operatorname{Tr}_E$, $a=\Delta$ and $\Gamma$ is exactly the actual ordinary benchmark of §431. $\square$
+
