@@ -1,0 +1,69 @@
+**定理 89.1 (Physical renewal, uniform vector Fourier estimates and point masses).** For every fixed finite real $\beta$, put $\mathbf b=\beta\ell$. There are analytic vector pressure $\mathcal P$ and residue $c$ near $\mathbf b$, with $P(\beta)=\mathcal P(\beta\ell)$, and $s>r(\mathbf b)=e^{-\mathcal P(\mathbf b)}$, such that uniformly on a complex neighborhood of $\mathbf b$,
+
+$$
+Z_n(\mathbf b')=c(\mathbf b')e^{n\mathcal P(\mathbf b')}+O(s^{-n}).
+\tag{89.2}
+$$
+
+The relative error is exponentially small; $r,c$ are positive on a smaller real ball. Let $m=\nabla\mathcal P(\mathbf b)$, $H=\nabla^2\mathcal P(\mathbf b)$, and $J=\ell H\ell^{\mathsf T}=P''(\beta)$. Then $H$ is positive definite, and, writing $g_H(z)=(2\pi)^{-d/2}(\det H)^{-1/2}e^{-z^{\mathsf T}H^{-1}z/2}$,
+
+$$
+\begin{aligned}
+&\sup_{k\in\mathbb Z^d}\left|n^{d/2}\pi_{n,\beta}\{X=k\}-g_H\left(\frac{k-nm}{\sqrt n}\right)\right|\longrightarrow0,\\
+&n^{d/2}\pi_{n,\beta}\{X=k\}\le C\exp\left(-c_0\frac{|k-nm|^2}{n}\right).
+\end{aligned}
+\tag{89.3}
+$$
+
+On a small closed real ball about $\mathbf b$, the point bound $\sup_k\Pr_{\mathbf b'}\{X=k\}\le Cn^{-d/2}$ and the partition-ratio bounds from (89.2) are uniform. The centered characteristic functions on the coefficient torus have uniform bounds $Ce^{-cn|t|^2}+C\rho^n$ near zero and $C\rho^n$ outside any fixed neighborhood of zero, with $\rho<1$ (depending on the neighborhood). For $k_n^0$ nearest to $nm$, $\Pr\{X=k_n^0\}\sim n^{-d/2}g_H(0)$.
+
+*Proof.* For any real input row $x$, choose an origin $i$ minimizing output coordinate $j$ under a move. Using the same origin for coordinate $k$ gives $F_M(x)_k-F_M(x)_j\le M_{ik}-M_{ij}\le11$. Interchange $j,k$ to bound the spread by $11$, without assuming a unique minimizer. Probe columns are identical, so their output spread is zero. Every reachable row consequently has spread at most $11$. At a probe, the undesignated candidate exceeds the designated one by at least $33-11>0$. Monotonicity and $F_M(x+t\mathbf1)=F_M(x)+t\mathbf1$ therefore give the exact identities
+
+$$
+F_{p_i}(A(u))=(A_i(u)-32)\mathbf1,\qquad
+W(up_iv)=A_i(u)-32+W(v).
+\tag{89.4}
+$$
+
+Uniqueness of field coordinates gives vector additivity in (89.4). A minimizing physical path exists; each of its finitely many edge types has bounded integer coefficients. Hence $|X(w)|\le C|w|$, even at ties.
+
+For move-only $u,v$, the row after $u$ lies between $W(u)\mathbf1$ and $(W(u)+11)\mathbf1$. Thus $0\le W(uv)-W(u)-W(v)\le11$. If $D_n$ is the move-only scalar partition, $K_0=11|\beta|$ gives $|\log D_{n+m}-\log D_n-\log D_m|\le K_0$. Adding and subtracting $K_0$, Fekete's lemma, and iteration at a fixed block size yield a rate $P_{\rm move}$ with $e^{-K_0}e^{nP_{\rm move}}\le D_n\le e^{K_0}e^{nP_{\rm move}}$. For every length-$n$ move word, $A_i-W\in[0,11]$, so the total first-probe weight at length $n+1$ lies between $2e^{-32\beta-11|\beta|}D_n$ and $2e^{-32\beta+11|\beta|}D_n$.
+
+Let $R_{\mathbf b}(z)$ sum first-probe blocks $C=up_i$ with weights $e^{\mathbf b\cdot X(C)}z^{L(C)}$, and let $B_{\mathbf b}$ sum move-only terminal words, including the empty word. At $\mathbf b=\beta\ell$, $R$ increases from zero to infinity at the move radius $e^{-P_{\rm move}}$, and has a unique simple positive unit root $r$ strictly inside it. On $|z|=r$, equality in the positive majorant and a length-one block force any zero of $1-R$ to have $z=r$. Unique splitting at successive probes and (89.4) give the exact generating series $B/(1-R)$.
+
+Choose $s>r$ below the move radius with no other denominator zero on $|z|\le s$. The coefficient bound $|X|\le CL$ implies joint holomorphy in $z,\mathbf b'$ on a neighborhood of this disk. The implicit function theorem and Rouché on its boundary preserve the unique simple zero under a small complex parameter change. Subtract the simple pole and apply Cauchy's bound on $|z|=s$ to obtain (89.2), with $\mathcal P=-\log r$ on the branch from the real root and $c=B(r)/(r\partial_zR(r))>0$ at real parameters. Shrinking the neighborhood keeps $|r|<s$ and $c$ bounded away from zero, proving the relative and partition-ratio estimates.
+
+The first-probe probability $q(C)=e^{\mathbf b\cdot X(C)-\mathcal P(\mathbf b)L(C)}$ has an exponential length tail. Differentiating its normalization twice gives
+
+$$
+m=\frac{\mathbb E_qX}{\mathbb E_qL},\qquad
+H=\frac{\mathbb E_q[(X-mL)(X-mL)^{\mathsf T}]}{\mathbb E_qL}.
+\tag{89.5}
+$$
+
+From the physical zero row, the length-two blocks idle $p_1$, $M_j^+p_1$, $M_j^-p_1$ have respectively $X=-32e_1,-32e_1+e_j,-33e_1+e_j$. The first move gives endpoint coordinate $1$ equal to $0,\theta_j,\theta_j-1$ respectively, and (89.4) reads it exactly. Their equal-length differences $e_j,-e_1+e_j$ generate $\mathbb Z^d$. Any kernel vector of (89.5) annihilates $X(C)-mL(C)$ for every block, hence these differences, and is zero. Thus $H>0$ and $J>0$.
+
+For nearby real $\mathbf b'$ and $t\in\mathbb R^d/(2\pi\mathbb Z)^d$, absolute majorization by $R_{\mathbf b'}(|z|)$ excludes zeros of $1-R_{\mathbf b'+it}$ inside $r(\mathbf b')$. On the boundary, writing $z=r(\mathbf b')e^{i\phi}$, a zero requires $t\cdot X(C)+\phi L(C)=0$ modulo $2\pi$ for every block. The equal-length differences force $t=0$ on the torus; a length-one probe then forces $\phi=0$. Compactness of a small closed real parameter ball, the torus outside a zero neighborhood, and the closed normalized disk $|z/r(\mathbf b')|\le1$ extends this exclusion to one radius $1+\eta>1$. A common analytic majorant bounds the numerator there. Cauchy's estimate and (89.2) give the uniform exponential Fourier bound away from zero.
+
+Near zero, the pole formula and Taylor expansion give the centered characteristic function
+
+$$
+\varphi_n(t)=\frac{c(\mathbf b+it)}{c(\mathbf b)}
+e^{n[\mathcal P(\mathbf b+it)-\mathcal P(\mathbf b)-it\cdot m]}+O(\rho_0^n),\qquad
+|\varphi_n(t)|\le Ce^{-cn|t|^2}+C\rho_0^n.
+\tag{89.6}
+$$
+
+All constants are uniform on a smaller closed real ball because its Hessians stay positive definite. For $N=\sqrt n$, extend $\varphi_n(u/N)$ by zero from the rescaled torus to $\mathbb R^d$. It tends locally uniformly to $e^{-u^{\mathsf T}Hu/2}$. The Gaussian bound near zero and the two integrated exponential errors $O(N^d\rho_i^n)$ give convergence in $L^1(\mathbb R^d)$. In Fourier inversion the $k$-dependent phase has modulus one, so this $L^1$ convergence proves the first line of (89.3); the uniform integral bounds give the point bound throughout the real ball.
+
+For reachable $k$, put $a=k-nm$, so $|a|\le Cn$, and tilt to $\mathbf b'=\mathbf b+\epsilon a/n$ with a fixed sufficiently small $\epsilon>0$. Exact change of weights, the uniform point bound and partition ratios imply
+
+$$
+\Pr_{\mathbf b}\{X=k\}\le Cn^{-d/2}
+e^{n[\mathcal P(\mathbf b')-\mathcal P(\mathbf b)]-(\mathbf b'-\mathbf b)\cdot k}
+\le Cn^{-d/2}e^{(-\epsilon+O(\epsilon^2))|a|^2/n}.
+\tag{89.7}
+$$
+
+Choose $\epsilon$ small to get (89.3); unreachable $k$ have zero mass. The nearest integer vector has $(k_n^0-nm)/N\to0$, proving the final asymptotic and eventual reachability. $\square$
+

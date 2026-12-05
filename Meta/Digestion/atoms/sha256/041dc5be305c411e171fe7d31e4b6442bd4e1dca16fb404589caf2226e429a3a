@@ -1,0 +1,85 @@
+**定理 90.1 (All large horizons, fixed priors and uniform affine-phase risk).** Fix $0<E\le B<\infty$ and $M>0$. There are $0<c<C_1<\infty$ and $n_0$, depending only on these constants and the fixed temperatures in this fixed game, such that the following holds for every $n\ge n_0$. Take any interior prior with $|T_n-na_*|\le MN$ and any uniform half-open score binning whose threshold bin is
+
+$$
+\mathcal B_n=[T_n-l_n/N,T_n+r_n/N),\qquad E\le l_n,r_n\le B.
+\tag{90.3}
+$$
+
+Then the optimal bin-index and full-word (equivalently full-score) Bayes risks satisfy
+
+$$
+cK_n n^{-3/2}\le R_{\rm bin}-R_{\rm full}\le C_1K_n n^{-3/2}.
+\tag{90.4}
+$$
+
+Thus every fixed interior prior, with bins offset from its actual threshold by positive bounded scaled margins on both sides, has loss of exact order $e^{-nC}n^{-3/2}$ for all sufficiently large $n$. This conclusion is uniform for priors in any compact subinterval of $(0,1)$ and for all bin phases satisfying the same margin bounds.
+
+There is also an exact affine subsequential constant. Use $j=j(n)$, $q_j\le N<q_{j+1}$, and the Pell bases $M_n$ of (87.4). Reduce the translate of the affine lattice
+
+$$
+\{(N[(1,\theta)\cdot k-T_n],(k_2-nm_2)/N):k\in\mathbb Z^2\}
+=M_n(\mathbb Z^2+h_n),\qquad h_n\in[0,1)^2.
+\tag{90.5}
+$$
+
+Along any subsequence on which the Pell parity is fixed, $N/q_j\to\sigma$, $h_n\to h$, $l_n\to l$, $r_n\to r$, and $z_n=(T_n-na_*)/N\to z$, put $\mathcal L=M_*(\mathbb Z^2+h)$ with $M_*$ from (87.2). If $-l,r$ avoid its first projection, then
+
+$$
+\begin{aligned}
+\frac{n^{3/2}}{K_n}(R_{\rm bin}-R_{\rm full})\longrightarrow\Delta\min\Bigg\{&
+\sum_{\substack{(s,y)\in\mathcal L\\-l\le s<r}}(-s)_+g_H(z-\theta y,y),\\
+&\sum_{\substack{(s,y)\in\mathcal L\\-l\le s<r}}s_+g_H(z-\theta y,y)\Bigg\}.
+\end{aligned}
+\tag{90.6}
+$$
+
+Both sums are finite in value and strictly positive. No boundary-avoidance condition is needed for the uniform inequalities (90.4).
+
+*Proof.* The two prior-weighted densities relative to $\mu_n=\pi_{n,b_*}$ are $K_ne^{-u(W-T_n)}$ and $K_ne^{v(W-T_n)}$. Their difference has the sign of $T_n-W$, and is zero at a tie. Every bin except the threshold bin has constant sign. On the threshold bin, minimizing before or after summing, or using $\min(A,B)=(A+B-|A-B|)/2$, gives the exact finite-volume identity
+
+$$
+\begin{aligned}
+R_{\rm bin}-R_{\rm full}
+&=K_n\min\left\{\int_{\mathcal B_n}(f_n)_+\,d\mu_n,
+                        \int_{\mathcal B_n}(-f_n)_+\,d\mu_n\right\},\\
+f_n(W)&=e^{-u(W-T_n)}-e^{v(W-T_n)}.
+\end{aligned}
+\tag{90.7}
+$$
+
+This is the identity of §88 for the present arbitrary prior and offset; it uses no rounding-dependent choice of prior. On writing $s_n=N(W-T_n)$, Taylor's formula and the Lipschitz property of positive part give uniformly for $|s_n|\le B$,
+
+$$
+Nf_n=-\Delta s_n+O(N^{-1}),\qquad
+N(f_n)_+=\Delta(-s_n)_++O(N^{-1}),\qquad
+N(-f_n)_+=\Delta(s_n)_++O(N^{-1}).
+\tag{90.8}
+$$
+
+Reduction of any translation modulo the basis $M_n$ proves (90.5), regardless of the size or phase of $T_n$. By §87 these bases and their inverses are uniformly bounded for all large $n$; every subsequence has a further one with fixed parity and convergent $N/q_j$, $h_n$, $l_n$, $r_n$, $z_n$. Its limit is an affine lattice as stated. For any fixed affine integer label with $(s_n,y_n)\to(s,y)$, the coefficient vector belonging to that label satisfies
+
+$$
+\frac{k-nm}{N}=(z_n+s_n/n-\theta y_n,y_n)\longrightarrow(z-\theta y,y).
+\tag{90.9}
+$$
+
+Theorem 86.1 yields $n\Pr_{b_*}\{X=k\}\to g_H(z-\theta y,y)>0$. The common systole is unaffected by translations, so packing bounds the number of points in each vertical unit band of any fixed bounded horizontal strip. The tilted point bound (86.5) gives $n\Pr\{X=k\}\le Ce^{-c_2y_n^2}$ there. This supplies a uniform summable Gaussian tail, including all phases and $|z_n|\le M$.
+
+On a fixed vertical truncation, only finitely many affine labels occur. Under the endpoint condition their crossing-bin memberships stabilize. Sum the point limits (90.9) with the weights (90.8), and then remove the truncation with the Gaussian tail. Since $nN=n^{3/2}$, (90.7) gives (90.6). The first projection of the affine lattice is a translate of the dense group $e\kappa\sigma(\mathbb Z-\lambda\mathbb Z)$ of §87. It meets each open half of $(-l,r)$, and the corresponding Gaussian weights and signed distances are positive. Both limiting sums are therefore positive, with convergence justified by the same tail bound.
+
+For the upper inequality in (90.4), (90.8) bounds $N|f_n|$ on the bin, and packing and the point estimate bound $n\mu_n(\mathcal B_n)$ uniformly. For the lower inequality suppose instead that the scaled loss $n^{3/2}(R_{\rm bin}-R_{\rm full})/K_n$ tends to zero along some sequence $n\to\infty$. Take a compact affine subsequence just described; no bin-boundary avoidance is imposed. Density of the limiting first projection gives one fixed label with $s\in(-3E/4,-E/4)$ and another with $s\in(E/4,3E/4)$. Both labels are inside every eventual crossing bin and a definite rescaled distance from the threshold. By (90.9) their $n$-scaled masses tend to strictly positive Gaussian values, and by (90.8) their signed $N$-scaled likelihood differences tend respectively to $\Delta(-s)>0$ and $\Delta s>0$. Thus each of the two sign integrals in (90.7), multiplied by $nN$, has a positive lower limit. Their minimum cannot tend to zero, a contradiction. The sequential contradiction proves a uniform positive lower constant and some $n_0$ over the whole stated class, including boundary-resonant bins.
+
+Finally, with $c_{b,n}=Z_n(b)e^{-nP(b)}$, direct substitution of the exact threshold gives
+
+$$
+K_n=e^{-nC}\frac{c_{b_*,n}}{c_{\beta_0,n}^{1-\rho}c_{\beta_1,n}^{\rho}}
+p_n^{1-\rho}(1-p_n)^\rho.
+\tag{90.10}
+$$
+
+Each $c_{b,n}$ tends to a positive residue. For priors in a compact interior interval, (90.2) and the pole estimate give $T_n-na_*=O(1)$ uniformly, so the centrality condition holds for all sufficiently large $n$ and $K_n\asymp e^{-nC}$ uniformly. A fixed interior prior is included, and its exact threshold can be used to set the offset of the uniform bins with any allowed margins. Equations (90.4) and (90.10) prove the claimed all-horizon order. Both decisions and all probabilities throughout are those of the original physical words. $\square$
+
+The exact supplied proof inputs are `number-field-score-resolution.txt` (SHA-256 `e12164e04ecbb67ab6cb9369bd6ba977c7c70214764be5a53c54b358310b8eb1`) for §89 and `affine-score-binning.txt` (SHA-256 `636fbf14028024a4d0fa58902b67f87a627d311809a49a6ca36220998539c297`) for §90, read only from the assigned `q61-finite-temperature-renewal-20261205` directory. Section 89 uses the separate §79 witness over $K$; §90 retains Definition 66.1 and §§86–88. These are repo-derived continuations. The field-norm bound, Mahler compactness, Poisson summation, Fourier inversion and Bayes minimization are the standard ingredients; their required estimates and applications are proved above.
+
+The present author used the local Theory writing and intake skills without additional agents, oracle calls or Lean, and consulted no neighboring research output. Earlier manuscript and atom bytes, source authorship, licenses and context versions are retained. The new formalizable claims remain outstanding in the source ledger; no Lean/kernel verification, main-repository change, universal Q6.1 conclusion, universal quadratic-field membership conclusion or Q6.2 conclusion is asserted.
+
