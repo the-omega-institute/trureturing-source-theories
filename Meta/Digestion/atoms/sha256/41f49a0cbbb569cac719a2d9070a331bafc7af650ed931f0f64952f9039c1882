@@ -1,0 +1,42 @@
+**Theorem 102.1 (Strict plateau and resonance boundary).** Suppose $r\ge p$, $M\ge1$, $p/q\notin\mathbb Q$, and $\lambda_0<p/2$.
+If $C<C_*$, no eventually periodic original Alice word attains $V_R=-\lambda_0$.
+If $C=C_*$, an eventually periodic optimizer exists if and only if
+
+$$
+\exists k\in\mathbb Z_{\ge0}:\qquad L+kMq\in p\mathbb Z.
+\tag{102.1}
+$$
+
+This congruence has at most one candidate $k$ and is decidable by rational arithmetic in the basis $1,\sqrt2$.
+
+**Proof.** First reduce a periodic control to a closed physical profile. Compositions of the clipped translations in §99 have the form $y\mapsto\operatorname{clip}_{[a,b]}(y+D)$, allowing a constant map. If $D>0$ or $D<0$, its iterates reach the respective fixed upper or lower endpoint after finitely many periods; if $D=0$, it is idempotent. Thus every eventually periodic control has an eventually periodic physical profile, without assuming its first period is closed.
+
+Switchless controls must be treated separately: the two rates are $p/2$ and $q/2$, both strictly above $\lambda_0$. A switch-only period has rate $C/2>\lambda_0$, since $D_0>2$. For every remaining closed period containing switches, rotate cyclically to $A$ and parse $k_0\ge1$ complete rounds, allowing zero loop counts. There are exactly $k_0$ negative runs. If their lengths are $b_i$, define
+
+$$
+J=\#\{i:b_i\ge M+1\},\quad
+T=\sum_i\max(b_i-M-1,0),\quad
+d=\sum_i\max(M-b_i,0).
+$$
+
+Then $J\le k_0$, $b=Mk_0+J+T-d$, and
+$Z_B=(q-r)J+qT+E$ with $E\ge0$. Summing (98.4) on this closed profile gives
+
+$$
+\begin{aligned}
+D(w)-\lambda_0|w|
+={}&(\beta-\lambda_0G)J+(q/2-\lambda_0)T
++(1/2-\lambda_0/p)Z_A\\
+&+(1/2+\lambda_0/p)E+\lambda_0(1+q/p)d.
+\end{aligned}
+\tag{102.2}
+$$
+
+This identity and $J\le k_0$ are used only for switched closed periods, not for a $B$-only word. When $C<C_*$ every displayed coefficient is positive. Equality forces $J=T=Z_A=E=d=0$, so each negative run has $M$ loops and the closed displacement is $pa-qMk_0=0$, impossible by irrationality.
+
+When $C=C_*$ only the coefficient of $J$ vanishes. Equality forces $T=Z_A=E=d=0$. Each negative run therefore has $M$ or $M+1$ loops; a long run starts exactly at $L$, clips exactly $q-r$, and ends at $0$. If there is no long run, the same irrational displacement obstruction applies. Between two successive long runs let there be $k$ short negative runs. The intervening uncut motion from $0$ to $L$ satisfies $pa-kMq=L$, proving (102.1). Conversely (102.1) gives $\delta_k=0$ in (101.5), whose actual closed reset period has rate $\lambda_0$.
+
+Finally write $L/p=a+b\sqrt2$ and $Mq/p=c+d\sqrt2$ with rational coefficients. Irrationality gives $d\ne0$. The only candidate is $k=-b/d$; test that it is a nonnegative integer and that $a+kc$ is an integer. This includes nonintegral $L/p$ resonance and completes the exact decision. $\square$
+
+When $N_A=L/p$ is an integer, the literal period $a^{N_A}s_{AB}b^{M+1}s_{BA}$ realizes $(C+\beta)/(D_0+G)$. Together with §§98 and 101 this gives $V_R=-\min\{\lambda_0,(C+\beta)/(D_0+G),p/2\}$ for $r\ge p$, with every tie included. The congruence above explains why integral sweep width is sufficient but unnecessary for periodic boundary attainment.
+

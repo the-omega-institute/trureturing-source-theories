@@ -1,0 +1,21 @@
+**Proposition 104.1 (Enumeration cost conditional on the cutoff).** In either application of Lemma 100.1, let $N\ge1$ be its cutoff and put $J_N=\min\{N+1,\lfloor L/p\rfloor+1\}$. At any layer up to $N$, the number of phase/vertex states from the two reset starts together is at most $4(N+1)J_N$. The minimum closed-word rate is computable in
+
+$$
+O\bigl(N^2J_N\log(N+2)\bigr)
+\tag{104.1}
+$$
+
+exact field arithmetic and comparison operations. These operations have polynomial bit length in the input encoding and $\log(N+2)$, conditional on the supplied cutoff and witness; this gives no polynomial bound on $N$ or on the witness search.
+
+**Proof.** Since the last strict clip, or since the reset start if none occurred, each phase is
+
+$$
+y=y_0+ap-bq\in[0,L],\qquad y_0\in\{0,L\},\quad 0\le a,b\le N.
+$$
+
+Fix $y_0,b$. The permitted integers $a$ lie in an interval of length $L/p$ and in $[0,N]$, giving at most $J_N$ choices. Two seeds and two Alice vertices give the stated bound; multiple representations only reduce it. The number of loops is bounded by the layer, while arbitrarily many switches at a fixed phase give only the two Alice vertices.
+
+For each reset start separately, run dynamic programming over (length, Alice vertex, exact phase), retaining the least accumulated $D$ and a predecessor for each entry. Each state has two outgoing physical edges. At positive layers record entries returning to that same starting profile and minimize their loss divided by the layer. Future legality and incremental loss depend only on the current profile, so discarding larger losses is sound. There are $N$ layers; a balanced dictionary gives (104.1). Predecessors recover an actual minimizing word.
+
+Phases and clipping losses are sums of fixed input field elements with integer coefficients polynomially bounded in $N$; summing at most $N$ losses preserves that property. A common rational denominator for the fixed input bounds their bit lengths polynomially in its encoding and $\log(N+2)$; division by a layer has the same bound. To determine the sign of $a+b\sqrt2$, handle zero coefficients and equal signs directly; for opposite signs compare $a^2$ with $2b^2$ and retain the sign of the larger summand. Equality to zero requires $a=b=0$. Integer floors follow by exact bracketing and binary search. Thus equality, order, endpoint clipping tests, floors and all rate comparisons are exact in $K$. $\square$
+

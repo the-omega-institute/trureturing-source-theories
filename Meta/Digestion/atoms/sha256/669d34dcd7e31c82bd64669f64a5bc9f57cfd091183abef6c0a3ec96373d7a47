@@ -1,0 +1,45 @@
+**Theorem 101.1 (All residuals $r\ge p$).** For every parameter choice above with $r\ge p$, a terminating exact algorithm computes $V_R\in K$ and decides eventual periodic attainment. Rational $p/q$, and $M=0$, use the finite physical-profile algorithm of Theorem 99.1. For irrational $p/q$ and $M\ge1$ the remaining algorithm is:
+
+1. If $\lambda_0\le p/2$ and $C\le C_*$, return $V_R=-\lambda_0$. An eventually periodic optimizer exists when $\lambda_0=p/2$; when $\lambda_0<p/2$, its existence is exactly the criterion of Theorem 102.1.
+2. Otherwise obtain a strict reset witness $\mu<\lambda_0$ as below and apply Lemma 100.1 with $\rho=\lambda_0$ and
+
+$$
+K_0=\lambda_0H+\frac{|c_A-c_B|}{2}.
+\tag{101.2}
+$$
+
+In the second case the returned loss rate is strictly below $\lambda_0$ and an eventually periodic optimizer exists. All comparisons with an arbitrary threshold in $K$, including equality, are thereby decidable.
+
+**Proof.** The finite cases are exactly within §99: rational shifts have finite reachability at every width, and $M=0$ gives $L<q<p+q$. For the other cases, the three-candidate lower bound on loss in Theorem 98.1 and the uncut attainment in Theorem 98.2 agree precisely when $\lambda_0\le p/2$ and $C\le C_*$. If $\lambda_0=p/2$, repeated $A$ loops attain the value.
+
+For (101.2), let $a,b,s$ count the two loop types and switches in any uncut segment. Each $B$ run has at most $M$ loops, and there are at most $s/2+1$ such runs, including partial end runs. Thus $b\le M(s/2+1)$. Uncut displacement gives $pa-qb=y_{m end}-y_{m start}\le L$, so
+
+$$
+|w|\le D_0s/2+H,\qquad
+D(w)\ge Cs/2-|c_A-c_B|/2.
+\tag{101.3}
+$$
+
+These imply (100.2) with the stated constants, uniformly over initial profiles and empty loop runs.
+
+If $\lambda_0>p/2$, the single $A$ loop at $u$ is a strict-reset witness of rate $\mu=p/2$. Otherwise the second case has $C>C_*$. Start at $(A,0)$, make a maximal uncut $A$ ascent, switch, take $M$ uncut $B$ loops, and switch back. At every high turn $y=L-\delta$ with $0\le\delta<p$; since $r\ge p$, all these $M$ negative loops are uncut, including endpoint contacts. After $k$ such short negative stages and the next ascent, the deficit is
+
+$$
+\delta_k=(L+kMq)\bmod p\in[0,p).
+\tag{101.4}
+$$
+
+Now take $M+1$ negative loops and switch back to $A$. The final negative loop strictly clips by $q-r+\delta_k$, closing the physical word at $(A,0)$. For $t=k+1$ its loop counts, physical duration and loss are
+
+$$
+\begin{aligned}
+b&=tM+1,& a&=(tMq+r-\delta_k)/p\in\mathbb Z_{\ge0},\\
+n_t&=tD_0+G-\delta_k/p,& w_t&=tC+\beta+\delta_k/2,\\
+w_t-\lambda_0n_t
+&=\beta-\lambda_0G+(1/2+\lambda_0/p)\delta_k.
+\end{aligned}
+\tag{101.5}
+$$
+
+Here $Mq/p$ is irrational. The elementary irrational-rotation density theorem makes the forward deficits dense modulo $p$; it follows, for example, from pigeonhole approximation by arbitrarily small nonzero circle steps. Since $C>C_*$ makes $\beta-\lambda_0G<0$, sequential exact testing of $k=0,1,\ldots$ finds $w_t/n_t<\lambda_0$ in finite time. Rotate this actual word at its reset output to obtain the witness for Lemma 100.1. This proves termination and exact value computation; no quantitative or polynomial bound on the witness search is asserted. The periodic decision in the first case is proved next. $\square$
+

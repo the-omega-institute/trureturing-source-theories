@@ -1,0 +1,38 @@
+**Theorem 103.1 (Zero remainder, $M\ge2$).** In the same physical game suppose $p/q$ is irrational and $L=Mq$ for an integer $M\ge2$. Put
+
+$$
+m=M-1,\qquad D_*=2+m(1+q/p),\qquad \rho_*=C/D_*.
+$$
+
+Then a terminating exact algorithm computes $V_R\in K$. An eventually periodic original Alice word attains it from either prescribed start, and its optimal loss rate satisfies $-V_R<\rho_*$. This is a separate $r=0$ result; it does not extend Theorem 101.1 by substituting $r<p$ into its uncut baseline.
+
+**Proof.** An uncut $B$ run has at most $M$ loops. A run of $M$ starts at $L$ and ends at $0$. There can be at most one such run in an uncut segment: after it, a second would require uncut transport from $0$ to $L=Mq$, hence $ap-bq=Mq$ for nonnegative integers $a,b$. Irrationality would force $a=0$ and $b=-M$, impossible. This argument includes partial end runs and intervening switch-only stretches.
+
+If $s$ counts switches and $b$ negative loops, it follows that $b\le m(s/2+1)+1$. Using the uncut displacement bound as in (101.3), set
+
+$$
+H_*=(m+1)(1+q/p)+L/p,\qquad
+K_{0,*}=\rho_*H_*+|c_A-c_B|/2.
+$$
+
+Then every uncut segment satisfies $|w|\le D_*s/2+H_*$ and $D(w)\ge\rho_*|w|-K_{0,*}$, uniformly over its initial profile.
+
+For a strict witness start at $(A,0)$. Repeated maximal uncut positive ascents separated by $m$ negative loops and both switches are legal: their high deficits are below $p\le q=L-mq$. After $k$ short negative stages and the next ascent the deficit is
+
+$$
+\delta_k=(L+kmq)\bmod p\in(0,p).
+$$
+
+It is never zero, since $(M+km)q/p$ is irrational, and its forward orbit is dense because $m\ge1$. At this high turn take $M=m+1$ negative loops and switch back. The last loop strictly clips by $\delta_k$ and closes at $(A,0)$. With $t=k+1$ the physical counts and costs are
+
+$$
+\begin{aligned}
+b&=tm+1,& a&=((tm+1)q-\delta_k)/p\in\mathbb Z_{\ge0},\\
+n_t&=tD_*+(1+q/p)-\delta_k/p,& w_t&=tC+\delta_k/2,\\
+w_t-\rho_*n_t&=-\rho_*(1+q/p)+(1/2+\rho_*/p)\delta_k.
+\end{aligned}
+\tag{103.1}
+$$
+
+The last expression is negative for a sufficiently small positive deficit. Exact sequential testing therefore finds a witness $\mu<\rho_*$. Rotate it at the negative reset and apply Lemma 100.1 with $\rho=\rho_*$, $K_0=K_{0,*}$. This proves every assertion, with cutoff $\lfloor2(K_{0,*}+\rho_*)/(\rho_*-\mu)\rfloor$. $\square$
+
