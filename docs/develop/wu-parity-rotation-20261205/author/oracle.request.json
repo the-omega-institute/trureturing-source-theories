@@ -1,0 +1,10 @@
+{
+  "model": "oracle/chrono-chatgpt-pro-pool",
+  "stream": true,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Investigate exact minimization of Wu's original signed two-CAR deficit (arXiv:2610.33686v1 (3.54)) over both complex local rotation gauges for any parity-block (two-corner) density, or find a sharp obstruction to treating the warm and cold polar rotations independently. Use warm-first J_w=e tensor I, J_c=Z tensor e, e=|0><1|, Gibbs d_j=diag(1,t_j^p)/(1+t_j^p), t_j=exp(beta_j/p), real p>1, finite 0<=beta_w<=beta_c. The normalized energy of a jump J is gamma_j [ t_j^p Tr(rho JJ*)+Tr(rho J*J)-t_j^(p-1) Tr(rho^(1-1/p) J rho^(1/p) J*)-t_j Tr(rho^(1/p) J rho^(1-1/p) J*) ], gamma_j=pp'/[2(1+t_j^p)] and minus A_p(beta_c) D(rho||d_w tensor d_c) for total deficit. The seed rho commutes with Z tensor Z, permits arbitrary complex main and secondary corner, including repeated eigenvalues and rank loss. Conjugate the jumps back after U_w tensor U_c. First fix the warm basis and obtain the exact cold azimuth and polar minimum with equality, then examine whether approach extends to two independently rotated factors or exhibits a strict coupled obstruction. It is valuable to settle any entire sign subfamily at cubic (t_w,t_c)=(2,16), with actual marginals and no surrogate sign. Please prioritize rigorous matrix identities, exact scope, and the first meaningful gap. Treat numerical examples as conjectures unless rigorously certified."
+    }
+  ]
+}

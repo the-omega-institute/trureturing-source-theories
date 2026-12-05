@@ -1,0 +1,40 @@
+**Theorem 197.1 (parity-commuting physical last-mode minimum).** Suppose $[\rho,T]=0$. For $O\in U(2)$ put $\rho_O=(I\otimes O)\rho(I\otimes O)^\ast$, $v=|O_{01}|^2$, and $s=(\operatorname{Tr}_{1,\ldots,n-1}\rho)_{00}$. Define
+
+$$
+\begin{gathered}
+B=\operatorname{Tr}(\rho^rJ\rho^{1-r}J^\ast),\quad
+C=\operatorname{Tr}(\rho^{1-r}J\rho^rJ^\ast),\quad
+K=\operatorname{Tr}(\rho^rJ\rho^{1-r}J),\\
+F=[\gamma(t^p-1)-\alpha\beta_n](1-2s),\quad A=1+2|K|,\\
+D_0=\Delta(\rho),\qquad
+D_1=F-\gamma\{t^{p-1}(A-2C)+t(A-2B)\},\qquad
+D_2=\gamma W(A-B-C).
+\end{gathered}
+$$
+
+At each fixed $v\in[0,1]$, $\min_O\Delta(\rho_O)=D_0+D_1v+D_2v^2$, with the minimum taken over the physical azimuths at that $v$. If $D_2>0$, the global minimum is this polynomial at $v_*=\min(1,\max(0,-D_1/(2D_2)))$, uniquely in $v$. If $D_2=0$, the deficit is constant on the entire last-mode orbit. In an interior nonzero-$K$ case, attainment is exactly the phase condition $a\overline bK=|abK|$ below; at the endpoints or $K=0$ every azimuth attains the fixed-$v$ minimum.
+
+Proof. Every earlier physical $J_j$ commutes with $I\otimes O$, so its full energy is invariant. Taking the previous-mode trace of $T\rho T=\rho$ shows the actual last marginal commutes with $Z$. Its rotated zero occupation is exactly $s+(1-2s)v$. All earlier marginals and the joint entropy are invariant. Hence the relative entropy increases by $\beta_n(1-2s)v$, and the affine last-energy term increases by $\gamma(t^p-1)(1-2s)v$.
+
+The literal conjugated jump is
+
+$$
+(I\otimes O)^\ast J(I\otimes O)=hT+aJ+bJ^\ast,\qquad
+|h|^2=v(1-v),\quad |a|=1-v,\quad |b|=v.
+$$
+
+Conjugating a trace by $T$ kills the mixed terms between $T$ and $J$ or $J^\ast$. The $T,T$ mixed trace is $\operatorname{Tr}\rho=1$. Cyclicity identifies $\operatorname{Tr}(\rho^rJ^\ast\rho^{1-r}J)=C$ and identifies $K$ with its $r\leftrightarrow1-r$ version. Thus the first directed mixed trace becomes
+
+$$
+v(1-v)+(1-v)^2B+v^2C+2\operatorname{Re}(a\overline bK),
+$$
+
+and the other exchanges $B,C$ with the same cross term. Their negative coefficients sum to $-\gamma W$. Both are therefore optimized by maximizing the real part. Every required phase is realized by
+
+$$
+O=\begin{pmatrix}\sqrt{1-v}&-e^{-i\chi}\sqrt v\\e^{i\chi}\sqrt v&\sqrt{1-v}\end{pmatrix},
+\quad a=1-v,\quad b=-e^{2i\chi}v,
+$$
+
+choosing $2\chi=\arg K+\pi$ when $K\ne0$. The attained real part is $v(1-v)|K|$. Substitution proves the quadratic; §198 proves its curvature and degenerate clauses. All arguments use positive powers, so zero eigenvalues introduce no inverse or support restriction. $\square$
+

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "multimode": {
+    "exact_orbit_cases": 18,
+    "modes": [
+      1,
+      2,
+      3
+    ],
+    "singular_and_faithful": true,
+    "earlier_physical_jump_invariance": true,
+    "actual_cold_Gibbs_field": true
+  },
+  "strict_common_axis": {
+    "exact_physical_product_cases": 6,
+    "spectator_lift": true,
+    "warm_vertex": "-4605/5096",
+    "joint_unconstrained_vertex": "-1109805/983528",
+    "strict_gap": "241081/80557568"
+  }
+}

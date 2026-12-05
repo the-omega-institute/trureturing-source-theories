@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "symbolic": {
+    "mixed_trace_identity": true,
+    "corner_cross_trace": true,
+    "cross_trace_symmetry": true
+  },
+  "exact_p2": {
+    "literal_signed_deficit_difference_cases": 108,
+    "ranks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "exact_cross_trace_nonzero_seen": true,
+    "rank_two_curvature_equality_fixture": true
+  }
+}

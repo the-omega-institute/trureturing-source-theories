@@ -1,0 +1,17 @@
+**Proposition 200.1 (positive original deficit and strict interior angle).** Let $p=3$, $(t_w,t_c)=(2,16)$, with four positive roots $(3/40,1,1/8,2)$ cubed and normalized by their cube sum. Before the cold unitary, conjugate the even and odd planes by the rational rotations $R(u)=\left(\begin{smallmatrix}(1-u^2)/(1+u^2)&-2u/(1+u^2)\\2u/(1+u^2)&(1-u^2)/(1+u^2)\end{smallmatrix}\right)$ at $u=1/100,3/100$ respectively. For this faithful physical density,
+
+$$
+\frac{247}{10^6}<v_*<\frac{249}{10^6},\qquad
+\frac8{10^9}<\Delta(\rho)-\min_O\Delta(\rho_O)<\frac9{10^9},
+$$
+
+and the actual minimum satisfies
+
+$$
+0.0015373711646266063212<\min_O\Delta(\rho_O)<0.0015373711646266063213.
+$$
+
+For the opposite azimuth the minimum is uniquely at $v=0$. The phase-extreme states at $v_*$ have identical actual marginals and joint spectrum but distinct original deficits, separated by $4\gamma W|K|v_*(1-v_*)>0$.
+
+Proof. The [unaltered author replay](../../wu-parity-rotation-20261205/author/replay.py) computes both powers, both literal jumps, rational $B,C,K,F,D_1,D_2$, and $v_*=-D_1/(2D_2)$. It proves the first two bounds by rational inequalities. Its actual energy evaluation and outward rational logarithm intervals prove the displayed minimum bounds, not merely its positivity. Here $K>0$. Replacing $A=1+2|K|$ by $1-2|K|$ for the opposite azimuth gives strictly positive linear coefficient and nonnegative curvature, so its minimum is at zero. Apply Proposition 199.1 for the shared-marginal statement. Explicitly the local one-particle phases $\pi/2,-\pi/2$ fix the even corner and negate the odd corner; the same optimizing $O$ then realizes the opposite extreme. The replay has been rerun, with its dependency resolved against the exact existing #458 archive. $\square$
+

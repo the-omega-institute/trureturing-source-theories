@@ -1,0 +1,119 @@
+{
+  "conclusion": {
+    "verdict": "propose",
+    "status": "complete_scoped_proof_and_exact_minimum",
+    "finding": "The literal signed Wu cold U(2) orbit of every complex two-corner X density admits exact phase elimination and an attained convex quadratic minimum.",
+    "scope": {
+      "states": "All normalized complex two-qubit X densities, including zero corners, all ranks and spectral multiplicities; their full physical cold-unitary orbits.",
+      "exponents": "Every real p>1.",
+      "temperatures": "Every finite 0<=beta_w<=beta_c, retaining both actual temperatures and alpha=A_p(beta_c).",
+      "jumps": "Jw=e tensor I; Jc=Z tensor e in declared warm-first order 00,01,10,11.",
+      "observable_bridge": "For each orbit density rho_O the actual observable is D^(-1/(2p)) rho_O^(1/p) D^(-1/(2p)); the original homogeneous deficit is T times the normalized result."
+    },
+    "formula": {
+      "definitions": "r=1/p; B=Tr(rho^r J rho^(1-r) J*); C=Tr(rho^r J* rho^(1-r) J); H=Tr(rho^r J rho^(1-r) J); h=|H|; s=rho_00+rho_22; t=exp(beta_c/p); gamma=pp_prime/[2(1+t^p)]; g=gamma(t^(p-1)+t).",
+      "phase_elimination": "With O*eO=[[x,y],[z,-x]], v=|O_01|^2, eta=-y conjugate(z)/[v(1-v)], the phase optimum is eta H=-|H|. Every v and phase are realized by an explicit cold unitary.",
+      "coefficients": "D0=Delta(rho); ell=[gamma(t^p-1)-alpha beta_c](1-2s)-gamma[t^(p-1)(1+2h-2C)+t(1+2h-2B)]; K=g(1-B-C+2h).",
+      "minimum": "min_O Delta(rho_O)=D0+ell v_star+K v_star^2, v_star=clip(-ell/(2K),0,1) when K>0.",
+      "phase_slack": "Delta(rho_O)=D0+ell v+K v^2+2g v(1-v)[h+Re(eta H)].",
+      "corner_formula": "H=-conjugate(k) l [f_r(A) f_(1-r)(Bodd)+f_(1-r)(A) f_r(Bodd)], where f is the positive divided difference of the power on each parity block; H=0 iff one corner vanishes.",
+      "curvature": "B+C+2|H|<=1, with equality iff a=b,c=d,|k|=|l|. Every fixed-phase quadratic is convex. The phase-minimized curvature K is zero iff rho=diag(a,a,c,c), in which case every cold unitary fixes rho and ell=0.",
+      "minimizer_equality": "The mixing parameter is unique for K>0. At an interior minimum with H nonzero the phase condition is y conjugate(z) H=v_star(1-v_star)|H|; at endpoints or H=0 no phase restriction is required."
+    },
+    "original_target_implication": {
+      "settled": "A complete exact sign decision for each specified cold-rotated X orbit, with no auxiliary Gram/marginal relaxation.",
+      "first_gap": "Endpoint deficits are nonnegative by the existing parity-to-diagonal/one-qubit argument. Universal nonnegativity for the whole orbit class still requires 4 K D0>=ell^2 on the interior branch -2K<ell<0.",
+      "arbitrary_faithful_sign": "Even proving that interior scalar inequality would not cover arbitrary faithful densities: this orbit class has the restricted symmetry [rho_O,Z tensor (O Z O*)]=0, and no deficit-decreasing reduction from arbitrary physical states is supplied. Arbitrary multimode signs remain further quantifiers.",
+      "not_claimed": "No negative original Wu state, global Wu proof, Conjecture 3.14 resolution, Lean/kernel acceptance, or official acceptance."
+    },
+    "exact_example": "rho_*=(1/4)[[1,0,0,1],[0,1,1,0],[0,1,1,0],[1,0,0,1]] has B=C=1/4,H=-1/4 for every p>1. At zero temperatures its minimum is pp_prime/8-(log 2)/2>0 at v=1/2; the opposite phase has zero curvature and constant deficit.",
+    "priority": {
+      "inherited": "Wu v1 supplies the original problem, exact coefficient, signed model and one-qubit theorem. Theory III 81-82 already supplies the general complex one-site quadratic/sphere solver. Theory IV 189.2 and the supplied one-corner-real-signed-orbit.txt precede the one-corner case.",
+      "scoped_contribution": "Explicit two-corner common cross trace, physical phase elimination, sharp curvature/equality analysis, closed clipped minimum, and isolated remaining scalar sign obligation.",
+      "literature_boundary": "Local repository and available primary v1 evidence checked. Standard Young/spectral/entropy tools retain attribution. No exhaustive literature novelty or fresh online-version claim."
+    },
+    "suppliers": {
+      "main_pin": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "theory_pin": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "physical_formula": "All-real volume 2-3; Theory III 80-82 and 178-179.",
+      "main_context": "SpectralPower, WuParityOrbit, WuParityCoherence, WuAlignedRealPowerOrbit, WuCubicConditionalTensorization; exact scope limitations recorded in proof.txt.",
+      "validation": "Eight pinned supplier blobs checked byte-for-byte; hashes plus three primary/prior evidence hashes stored in check-output.json. No supplier is asserted to prove this entire new real-p cold-orbit formula."
+    },
+    "verification": {
+      "universal_proof": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/proof.txt",
+      "symbolic": {
+        "mixed_trace_identity": true,
+        "corner_cross_trace": true,
+        "cross_trace_symmetry": true
+      },
+      "exact": {
+        "literal_signed_deficit_difference_cases": 108,
+        "ranks": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "exact_cross_trace_nonzero_seen": true,
+        "rank_two_curvature_equality_fixture": true
+      },
+      "diagnostic_only": {
+        "diagnostic_only": true,
+        "decimal_precision": 80,
+        "orbit_identity_cases": 500,
+        "attained_minima": 100,
+        "strict_interior_minima": 80,
+        "maximum_absolute_error": "2.3192835e-80",
+        "exponents": [
+          "9/8",
+          "sqrt(2)",
+          "2",
+          "pi",
+          "7"
+        ],
+        "temperature_pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            10,
+            30
+          ]
+        ],
+        "ranks": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "command": "python3 -B check.py > check-output.json",
+      "formal_compilation": "None, as instructed."
+    },
+    "artifacts": {
+      "proof.txt": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/proof.txt",
+        "sha256": "7df074196ab549d09817b64f3ec8d4042973936448b4437318ce7764e94fe926"
+      },
+      "check.py": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/check.py",
+        "sha256": "6d0ccb33d323f27fcbda915e2b9c14a08e02305e1a7a65a5fd03021fb3ffd0da"
+      },
+      "check-output.json": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/check-output.json",
+        "sha256": "65b402fbcddd88459a34a5a5300970a91f292422d22484b99cd94ce5fbca9fd2"
+      }
+    },
+    "cleanup": "No worktree, build, download, extra worker, disposable test copy, Git write or external publication was created. Durable proof and verification evidence retained in assigned directory; runner-owned completion artifacts only in the assigned attempt."
+  },
+  "log_ref": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-parity-rotation-audit-01a1da1d-20261205/attempt-1/worker.stdout.log"
+}

@@ -1,0 +1,12 @@
+**Corollary 198.2 (endpoint order and phase effect).** The endpoint difference is
+
+$$
+D_1+D_2=F+\gamma(t^{p-1}-t)(C-B),
+\qquad
+v_*=\operatorname{clip}_{[0,1]}\left(\frac12-\frac{D_1+D_2}{2D_2}\right)\quad(D_2>0).
+$$
+
+It is independent of $K$. At $\beta_n=0$ the positive-curvature optimum is $v_*=1/2$. Relative to deleting the cross term, the exact fixed-$v$ minimum decreases by $2\gamma W|K|v(1-v)$. At fixed $s,B,C$ this brings the optimal $v$ weakly toward $1/2$ as $|K|$ increases.
+
+Proof. Add the two coefficients, then complete the square. The deleted-cross polynomial has $A=1$; subtraction gives the stated improvement. $\square$
+

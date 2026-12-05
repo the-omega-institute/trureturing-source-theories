@@ -1,0 +1,95 @@
+{
+  "source_sha256": "8e85b084f1d6cc4f934ebbfa605db3e21bca01b69bd3dfd9c7c202566ce78a47",
+  "source_prefix_byte_exact": true,
+  "old_source_sha256": "a634efb315ce3b92a34d231a4c0fd6e14b499ed560f7e18f16567061c6761430",
+  "old_source_lines": 310,
+  "source_lines": 484,
+  "new_atoms": [
+    {
+      "atom_id": "2960c4317757fa48d0fd2b198622011dd76d6ebe99c7e08fa04d727e3eab6381",
+      "lead": "## 202. Sources, separate evidence and remaining sign",
+      "formalizable": false,
+      "raw_sha256": "2960c4317757fa48d0fd2b198622011dd76d6ebe99c7e08fa04d727e3eab6381"
+    },
+    {
+      "atom_id": "3c1dd5008f2d0a0eb64f044b94b6a32764090fd5fbea9f5059c80f70888e8d5a",
+      "lead": "## 196. Exact parity-commuting last-mode rotation: physical conventions",
+      "formalizable": false,
+      "raw_sha256": "3c1dd5008f2d0a0eb64f044b94b6a32764090fd5fbea9f5059c80f70888e8d5a"
+    },
+    {
+      "atom_id": "69439b27afce87adcdc985d6ea69a87181b48f130dab3992b5aefe3b7862b656",
+      "lead": "**Theorem 201.1 (strict physical shared-axis gap).** For cubic $p=3$, $(t_w,t_c)=(2,16)$, use the faithful physical product seed $\\tau_w\\otimes I/2$, $\\tau_w=\\operatorname{diag}(512,1)/513$. Allow every warm $U\\in U(2)$ and every cold unitary. Write $x\\in[-1,1]$ for the $Z$ coordinate of $U^\\ast ZU$ in this seed eigenbasis; every $x$ is attained. Split the original product deficit as $F_w=E_w-\\alpha D_{\\rm rel}(U\\tau_wU^\\ast\\Vert d_w)$ and $F_c=E_c-\\alpha D_{\\rm rel}(I/2\\Vert d_c)$. Then",
+      "formalizable": true,
+      "raw_sha256": "69439b27afce87adcdc985d6ea69a87181b48f130dab3992b5aefe3b7862b656"
+    },
+    {
+      "atom_id": "705ea918af43980b5e28992b143faed59770c398256e6b40480dc6f1a2a1932c",
+      "lead": "**Corollary 198.2 (endpoint order and phase effect).** The endpoint difference is",
+      "formalizable": true,
+      "raw_sha256": "705ea918af43980b5e28992b143faed59770c398256e6b40480dc6f1a2a1932c"
+    },
+    {
+      "atom_id": "8aa451202e4079e2a32a04727c453c021e118c1705037bc65de02c3b5cd54db3",
+      "lead": "**Proposition 199.1 (two-corner cross coefficient and complete phase range).** For two modes, write $\\rho$ in physical warm-first order $00,01,10,11$, with parity blocks $(00,11)$ and $(01,10)$, and corners $k=\\rho_{00,11}$, $\\ell=\\rho_{01,10}$. Let $L_a^e,L_a^o$ be the divided differences of $x^a$ on the eigenvalues of the even and odd blocks. Then",
+      "formalizable": true,
+      "raw_sha256": "8aa451202e4079e2a32a04727c453c021e118c1705037bc65de02c3b5cd54db3"
+    },
+    {
+      "atom_id": "ebddf937aff60078a8a49adeec094072017e0ef0a80ed844f7db06f5064604b0",
+      "lead": "**Theorem 197.1 (parity-commuting physical last-mode minimum).** Suppose $[\\rho,T]=0$. For $O\\in U(2)$ put $\\rho_O=(I\\otimes O)\\rho(I\\otimes O)^\\ast$, $v=|O_{01}|^2$, and $s=(\\operatorname{Tr}_{1,\\ldots,n-1}\\rho)_{00}$. Define",
+      "formalizable": true,
+      "raw_sha256": "ebddf937aff60078a8a49adeec094072017e0ef0a80ed844f7db06f5064604b0"
+    },
+    {
+      "atom_id": "f1b78016279a5603188023f6333bf11cc22134943b7fed1206f5bb5d483ab2cc",
+      "lead": "**Theorem 198.1 (sharp phase-curvature bound and degeneracy).** In Theorem 197.1,",
+      "formalizable": true,
+      "raw_sha256": "f1b78016279a5603188023f6333bf11cc22134943b7fed1206f5bb5d483ab2cc"
+    },
+    {
+      "atom_id": "f5ccce43b82fe0d485327784afc6be9a484bbcc5b7b926c1654690cacaf0d877",
+      "lead": "**Proposition 200.1 (positive original deficit and strict interior angle).** Let $p=3$, $(t_w,t_c)=(2,16)$, with four positive roots $(3/40,1,1/8,2)$ cubed and normalized by their cube sum. Before the cold unitary, conjugate the even and odd planes by the rational rotations $R(u)=\\left(\\begin{smallmatrix}(1-u^2)/(1+u^2)&-2u/(1+u^2)\\\\2u/(1+u^2)&(1-u^2)/(1+u^2)\\end{smallmatrix}\\right)$ at $u=1/100,3/100$ respectively. For this faithful physical density,",
+      "formalizable": true,
+      "raw_sha256": "f5ccce43b82fe0d485327784afc6be9a484bbcc5b7b926c1654690cacaf0d877"
+    }
+  ],
+  "formalizable_atom_count": 6,
+  "all_new_CAS_hashes_and_source_occurrence_byte_ranges_exact": true,
+  "old_context_versions_byte_preserved": 16,
+  "native_added_context_versions": 16,
+  "source_metadata_unchanged": true,
+  "old_atoms_and_outstanding_records_unchanged": true,
+  "native_exact_atom_readbacks": 24,
+  "native_exact_context_readbacks": 24,
+  "query_header_tokens_exact": true,
+  "coarse_fallbacks": 0,
+  "ingest_result": "INGEST residual_open_added=8 skipped_existing=16 coarse_fallbacks=0 open_genres=0 cas_objects_written=15 ledger_changed=true",
+  "reader_link_tests": "PASS; 2 tests",
+  "runnable_author_replay": "PASS; exact rational decimal endpoints",
+  "independent_exact_replay": "PASS; symbolic and 108 rational cases",
+  "editor_exact_replay": {
+    "status": "PASS",
+    "multimode": {
+      "exact_orbit_cases": 18,
+      "modes": [
+        1,
+        2,
+        3
+      ],
+      "singular_and_faithful": true,
+      "earlier_physical_jump_invariance": true,
+      "actual_cold_Gibbs_field": true
+    },
+    "strict_common_axis": {
+      "exact_physical_product_cases": 6,
+      "spectator_lift": true,
+      "warm_vertex": "-4605/5096",
+      "joint_unconstrained_vertex": "-1109805/983528",
+      "strict_gap": "241081/80557568"
+    }
+  },
+  "relative_archive_links_resolve": true,
+  "lean_jobs_started": 0,
+  "general_signed_Wu": "outstanding"
+}

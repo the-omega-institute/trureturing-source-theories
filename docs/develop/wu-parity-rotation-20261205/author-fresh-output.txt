@@ -1,0 +1,5 @@
+PASS: v in (247/10^6,249/10^6), improvement in (8/10^9,9/10^9)
+PASS: opposite azimuth attains its best value only at the pole
+Attained minimum: {'lo': '0.0015373711646266063212', 'hi': '0.0015373711646266063213'}
+PASS: strict common-axis gap 241081/80557568
+PASS: both strict decimal endpoints checked as rational numbers

@@ -1,0 +1,23 @@
+## 196. Exact parity-commuting last-mode rotation: physical conventions
+
+This append follows §§187–195 at Theory PR [#458](https://github.com/the-omega-institute/trureturing-source-theories/pull/458), merge `79d29999d346bd10620123527cfc1f872f3936d2`. It preserves every predecessor byte, atom and context version. Theory III §§81–82 already give a general complex one-site quadratic and sphere solver. The local one-corner antecedent is the independently checked orbit in Theorem 189.2; the explicit two-corner cross coefficient, sharp phase-curvature structure and strict shared-axis gap below specialize and extend these inputs. The [author proof](../../wu-parity-rotation-20261205/author/proof.txt) and its replay are retained unedited. The new results optimize the original physical deficit on the stated orbit; the general sign in Wu (3.54) remains outstanding.
+
+Fix any finite $n\ge1$, real $p>1$, $p'=p/(p-1)$, and finite $\beta_j\ge0$. Put $r=1/p$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,t_j^p)/(1+t_j^p)$, $D=\bigotimes_jd_j$, and $\alpha=A_p(\max_j\beta_j)$, where
+
+$$
+A_p(b)=\frac{pp'\sinh(b/(2p))\sinh(b/(2p'))}{b\sinh(b/2)}\quad(b>0),\qquad A_p(0)=\tfrac12.
+$$
+
+Use the actual occupation CAR jumps $J_j=Z^{\otimes(j-1)}\otimes e\otimes I^{\otimes(n-j)}$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and total parity $T=Z^{\otimes n}$. For a trace-one positive semidefinite $\rho$, define
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[\operatorname{Tr}\rho(t_j^pJ_jJ_j^\ast+J_j^\ast J_j)
+-t_j^{p-1}\operatorname{Tr}(\rho^{1-r}J_j\rho^rJ_j^\ast)
+-t_j\operatorname{Tr}(\rho^rJ_j\rho^{1-r}J_j^\ast)\right],\\
+\Delta(\rho)&=\sum_jE_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+These are Wu v1 (3.54)–(3.55) in ordinary-trace density coordinates, as in [the real-power normalization, Definitions 2.1–2.2 and Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md): take $M=\rho^{1/p}$, $\operatorname{Tr}M^p=1$, and $X=D^{-1/(2p)}MD^{-1/(2p)}\ge0$. The directed cell expansion gives the displayed energy, in any mode count, because each jump has the same source/target Gibbs ratio. All logarithms are natural; $0^a=0$ for $a>0$ and $0\log0=0$. Thus arbitrary ranks, complex entries and repeated eigenvalues are included. No ordering of the temperatures is needed. Denote the last mode by $C$, and abbreviate $J=J_n$, $t=t_n$, $\gamma=\gamma_n$, $W=t^{p-1}+t$.
+

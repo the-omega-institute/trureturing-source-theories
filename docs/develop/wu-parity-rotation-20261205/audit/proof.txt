@@ -1,0 +1,450 @@
+EXACT SIGNED WU COLD-UNITARY MINIMUM FOR AN ARBITRARY COMPLEX X STATE
+Independent scoped derivation, 5 December 2026
+
+Result. The entire physical cold U(2) orbit of every two-qubit X density,
+with both complex corners allowed, has an explicit phase-minimized convex
+quadratic. Its minimum and every minimizing unitary are determined below.
+This holds for every real p>1, every finite 0<=beta_w<=beta_c, and all
+ranks and spectral multiplicities. No auxiliary marginal is substituted.
+The general one-site sphere optimization already exists in Theory III
+81--82; this is its explicit X-state specialization, including the new
+two-corner cross coefficient, sharp curvature bound, and equality sets.
+It is not a proof of the unrestricted faithful signed Wu inequality.
+
+1. Original physical problem, normalization, and exact statement
+
+Use the declared forward warm-first occupation order (00,01,10,11),
+ordinary traces, and natural logarithms. Define
+
+  e=|0><1|, Z=diag(1,-1), Jw=e tensor I, J=Jc=Z tensor e,
+  d_j=diag(1,exp(beta_j))/(1+exp(beta_j)), D=d_w tensor d_c,
+  r=1/p in (0,1), p'=p/(p-1), t_j=exp(beta_j/p),
+  gamma_j=pp'/[2(1+t_j^p)], alpha=A_p(beta_c),
+  A_p(b)=pp' sinh(b/(2p)) sinh(b/(2p'))/[b sinh(b/2)] (b>0),
+  A_p(0)=1/2.
+
+For a trace-one PSD density Y, the literal signed energies and deficit are
+
+  E_j(Y)=gamma_j {Tr Y(t_j^p J_j J_j*+J_j*J_j)
+           -t_j^(p-1) Tr(Y^(1-r) J_j Y^r J_j*)
+           -t_j Tr(Y^r J_j Y^(1-r) J_j*)},                 (1)
+  Delta(Y)=E_w(Y)+E_c(Y)-alpha D_rel(Y||D).
+
+The source conventions and their relation to Wu v1 are discussed in 8.
+For a physical observable X>=0, G=D^(1/(2p)), M=GXG and
+T=Tr M^p, its original homogeneous (3.54) deficit is T Delta(M^p/T).
+Conversely every Y occurs at T=1 with X=G^(-1)Y^r G^(-1).
+This is not the assertion that X itself undergoes a cold conjugation:
+the density orbit below corresponds to X_O=G^(-1)rho_O^r G^(-1).
+The zero observable has zero deficit. Finite temperatures make G invertible.
+
+Let the arbitrary initial X density be
+
+           [ a   0    0    k ]
+  rho =    [ 0   b    l    0 ],                           (2)
+           [ 0  bar(l) c   0 ]
+           [bar(k) 0  0    d ]
+
+where a,b,c,d>=0, a+b+c+d=1, |k|^2<=ad, |l|^2<=bc.
+Both corners may be complex, vanish, or saturate positivity. Its actual
+marginals are tau=diag(a+b,c+d) and sigma=diag(s,1-s), s=a+c.
+No ordering s<=1/2 is assumed. For O in U(2) put
+
+  rho_O=(I tensor O)rho(I tensor O)*, v=|O_01|^2.
+
+In the following definitions every power and trace is evaluated at the
+same original rho, using continuous positive powers at zero:
+
+  B=Tr(rho^r J rho^(1-r) J*),
+  C=Tr(rho^r J* rho^(1-r) J),
+  H=Tr(rho^r J rho^(1-r) J), h=|H|,
+  t=t_c, gamma=gamma_c, g=gamma(t^(p-1)+t)>0,
+  L=[gamma(t^p-1)-alpha beta_c](1-2s),
+  D0=Delta(rho), kappa_+=1+2h,
+  ell=L-gamma[t^(p-1)(kappa_+-2C)+t(kappa_+-2B)],
+  K=g(1-B-C+2h).                                         (3)
+
+THEOREM. The exact attained minimum over the full complex cold orbit is
+
+  min_O Delta(rho_O)=min_(0<=v<=1) Q(v),
+  Q(v)=D0+ell v+K v^2.                                  (4)
+
+Always B+C+2h<=1 and K>=0. Unless rho=diag(a,a,c,c), K>0.
+In that case the unique minimizing mixing parameter and the minimum are
+
+  v_* = max(0,min(1,-ell/(2K))),
+
+  minimum = D0                         if ell>=0,
+            D0+ell+K                   if ell<=-2K,
+            D0-ell^2/(4K)              if -2K<ell<0.       (5)
+
+The boundary formulas agree at ell=0,-2K. In the exceptional case
+rho=diag(a,a,c,c), with 2a+2c=1, the cold state is I/2, every O fixes
+rho, K=ell=0, and the minimum is D0.
+
+For the full equality set let B_O=O*eO have entries
+[[x,y],[z,-x]]. If 0<v_*<1 and h>0, a unitary minimizes precisely when
+
+  |O_01|^2=v_*, and y bar(z) H = v_*(1-v_*) h.             (6)
+
+If h=0, no phase condition is needed. At v_*=0 or 1 no phase condition
+is needed either; all unitaries with that mixing parameter minimize.
+The exceptional constant case has all U(2) as equality set. These are
+equality sets for minimization/curvature, not an unsupported classification
+of all zeros of the original Wu deficit.
+
+2. The exact mixed trace, retaining the physical sign
+
+Let P=Z tensor Z=diag(1,-1,-1,1). The X structure is exactly [rho,P]=0.
+Every positive power of rho commutes with P. Since Tr(O*eO)=0,
+
+  (I tensor O*)J(I tensor O)=Z tensor B_O=x P+y J+z J*.    (7)
+
+Here P is the parity operator. On the even plane (00,11) the diagonal
+part is x times identity; on the odd plane (01,10) it is -x times
+identity. This is exactly where the signed Z is used. Substituting an
+unsigned cold jump would change this calculation.
+
+For 0<q<1 write
+  B_q=Tr(rho^q J rho^(1-q) J*),
+  C_q=Tr(rho^q J* rho^(1-q) J),
+  H_q=Tr(rho^q J rho^(1-q) J).
+Hermitian conjugation and cyclic trace give B_(1-q)=C_q,
+C_(1-q)=B_q and H_(1-q)=H_q. The first two traces are real,
+nonnegative squared Hilbert--Schmidt norms. Parity makes every cross
+term involving one P and one J or J* vanish. The P--P term is
+Tr(rho^q P rho^(1-q) P)=Tr rho=1. Consequently the exact identity is
+
+  Tr(rho_O^q J rho_O^(1-q) J*)
+    =|x|^2+B_q |y|^2+C_q |z|^2+2 Re(y bar(z) H_q).         (8)
+
+This proof uses commuting functional calculus only with P, never with
+the actual Gibbs density D. It is valid directly at singular rho.
+
+Unitarity of O gives
+
+  |x|^2=v(1-v), |y|^2=(1-v)^2, |z|^2=v^2.
+
+For 0<v<1 put eta=-y bar(z)/[v(1-v)], so |eta|=1. With
+kappa=1-2 Re(eta H), (8), at q=r and q=1-r, becomes respectively
+
+  F_r   =kappa v(1-v)+B(1-v)^2+C v^2,
+  F_1-r =kappa v(1-v)+C(1-v)^2+B v^2.                    (9)
+
+There is one common phase scalar H, rather than two unrelated phases.
+The entire range kappa in [1-2h,1+2h] is physically attained at each
+v in (0,1). Indeed, for phi real use the explicit cold unitary
+
+  O(v,phi)=[ sqrt(1-v)      exp(i phi)sqrt(v) ]
+           [-exp(-i phi)sqrt(v)  sqrt(1-v)   ].            (10)
+
+Its pullback has y=1-v, z=-v exp(-2i phi), eta=exp(2i phi).
+Choosing eta H=-h gives kappa=kappa_+. This is an actual unitary on
+the declared cold qubit, not a relaxation of eigenvector weights.
+
+3. Exact physical fields and phase elimination
+
+Cold rotation fixes the full entropy, the warm marginal, and the warm
+energy, since Jw commutes with I tensor O. It changes the ACTUAL cold
+marginal to O diag(s,1-s) O*, whose zero occupation is
+
+  q_O=s+(1-2s)v.                                        (11)
+
+The cold linear energy term in (1) is gamma[1+(t^p-1)q_O].
+Since log d_c=-log(1+exp(beta_c)) I+beta_c |1><1|,
+
+  D_rel(rho_O||D)-D_rel(rho||D)=beta_c(1-2s)v.             (12)
+
+The sign in (12) is positive for increasing zero occupation. Thus the
+combined affine slope in the deficit is precisely L in (3).
+
+Substituting (9) into (1) gives, for any admissible eta,
+
+  Delta(rho_O)=D0+d1(kappa)v+d2(kappa)v^2,
+  d1(kappa)=L-gamma[t^(p-1)(kappa-2C)+t(kappa-2B)],
+  d2(kappa)=g(kappa-B-C).                                (13)
+
+In particular an exact decomposition, including the phase slack, is
+
+  Delta(rho_O)
+    =Q(v)+2g v(1-v)[h+Re(eta H)] >= Q(v).                (14)
+
+For endpoints v=0,1 the phase-dependent term is zero. Otherwise
+equality in (14) is precisely eta H=-h if h>0, and automatic if h=0.
+Equations (10) and (14) prove exact phase elimination and attainment.
+No interpolation of numerical values is needed to justify the quadratic.
+
+4. Strong curvature bound and all equality cases
+
+For any unitary U and any PSD density rho, an eigenbasis of rho gives
+
+  Tr(rho^r U rho^(1-r) U*)
+    =sum_ij lambda_i^r lambda_j^(1-r)|U_ij|^2 <=1.         (15)
+
+Indeed scalar weighted Young bounds each factor by
+r lambda_i+(1-r)lambda_j; row and column sums of |U_ij|^2 equal one.
+Young is strict for unequal nonnegative lambda_i,lambda_j, including
+when exactly one is zero. Hence equality in (15) holds exactly when
+every nonzero U_ij connects equal eigenvalues, equivalently [rho,U]=0.
+This proves the equality statement at all ranks without taking inverses.
+
+For |zeta|=1 the physical transverse observable
+
+  A_zeta=bar(zeta) J+zeta J*
+
+is a Hermitian unitary: its square is JJ*+J*J=I, since J^2=0.
+Applying (15) to it yields
+
+  B+C+2 Re(bar(zeta)^2 H)<=1.
+
+Maximize the real part over zeta. Thus
+
+  B+C+2h<=1.                                            (16)
+
+This is stronger than B+C<=1. It proves that EVERY fixed-eta
+quadratic (13) is convex, because
+
+  d2(kappa)=g[1-B-C-2 Re(eta H)]
+       >=g(1-B-C-2h)>=0.                                (17)
+
+Equality in (16) holds iff rho commutes with some A_zeta. A direct
+commutator in the physical coordinates (2), after dropping the harmless
+scalar bar(zeta), gives
+
+  [rho,J+xi J*]=0, |xi|=1
+    iff a=b, c=d, l=-xi k.                              (18)
+
+Therefore equality in (16) is precisely
+
+  a=b, c=d, |k|=|l|.                                    (19)
+
+This includes k=l=0. For a specified eta the curvature in (17) is
+zero iff equality holds in (16) and Re(eta H)=h. When h>0 this is
+the phase opposite to the minimizing phase. Thus zero curvature in
+some other phase does not invalidate strict convexity of Q.
+
+For K in (3), both 1-B-C and 2h are nonnegative. K=0 iff B+C=1
+and h=0. Then (15) is an equality for every A_zeta, so rho commutes
+with J and J*. Equivalently, its off-diagonal corners vanish and its
+cold pairs agree: rho=diag(a,a,c,c). Conversely such a density commutes
+with both jumps and has B=C=1/2, H=0, s=1/2, ell=K=0.
+This proves the strictness and exceptional case in the theorem.
+
+Minimizing the strictly convex quadratic now gives (5). Equation (14)
+and uniqueness of v_* give exactly the equality set (6).
+
+5. Explicit corner formula, phase independence, and boundary treatment
+
+For q>0 let the even and odd blocks of rho be
+
+  A=[[a,k],[bar(k),d]], Bodd=[[b,l],[bar(l),c]].
+
+For distinct block eigenvalues lambda_+>lambda_->=0 put
+
+  f_q(lambda_+,lambda_-)
+     =(lambda_+^q-lambda_-^q)/(lambda_+-lambda_-)>0.
+
+The corresponding off-diagonal entry of the power is k f_q(A) or
+l f_q(Bodd), by the two-dimensional spectral interpolation formula.
+At a scalar block the off-diagonal entry is zero; choose f_q=0 there
+for this off-diagonal formula. In particular no divergent derivative
+at a zero scalar block is used or claimed continuous separately.
+
+Write k_q=(rho^q)_03 and l_q=(rho^q)_12. Expanding the two actual
+nonzero entries of J gives
+
+  H=-(bar(k_r) l_(1-r)+l_r bar(k_(1-r)))
+   =-bar(k) l [f_r(A)f_(1-r)(Bodd)
+                      +f_(1-r)(A)f_r(Bodd)].             (20)
+
+If k l!=0, both blocks have distinct eigenvalues and the bracket is
+strictly positive and finite. Therefore h>0 exactly when both corners
+are nonzero. In that case the explicit minimizing phase in (10) is
+
+  2 phi=arg k-arg l (mod 2 pi).                          (21)
+
+For a one-corner state H=0, and (3), (9), (13) reduce exactly to the
+previous one-corner draft with its B_(1-r)=C, C_(1-r)=B convention.
+Thus that draft's phase independence does not extend literally to two
+nonzero corners: their phase interference must first be optimized.
+
+If R=rho^r and S=rho^(1-r), useful direct formulas are
+
+  B=R_00 S_11+R_22 S_33,
+  C=R_11 S_00+R_33 S_22,
+  B_w=Tr(R Jw S Jw*)=R_00 S_22+R_11 S_33,
+  C_w=Tr(R Jw* S Jw)=R_22 S_00+R_33 S_11.                 (22)
+
+Every diagonal power entry of a two-dimensional Hermitian block depends
+only on its diagonal entries and the modulus of its corner. Therefore
+D0,B,C and h, and hence the exact minimum, depend on (a,b,c,d,|k|,|l|)
+only. The optimizing physical unitary still knows the relative phase
+through (21). Phases have not been erased from individual orbit states.
+
+These arguments include rank-one through rank-four states, zero or
+repeated eigenvalues, pure cold marginals, and the zero-temperature
+value beta_w=beta_c=0. They never divide by an eigenvalue, a corner,
+or a marginal mass. Divisions by v(1-v) were used only for interior
+mixing, whose endpoints were handled separately. All temperature
+weights in (1)--(14) retain their actual values.
+
+6. What this settles about the original inequality; exact remaining gap
+
+For this particular orbit, (5) is an exact sign test, not a lower bound.
+For K>0, the condition Delta(rho_O)>=0 for EVERY O is equivalent to
+
+  D0>=0, D0+ell+K>=0,
+  and, when -2K<ell<0, 4 K D0>=ell^2.                   (23)
+
+The first two inequalities concern unrotated X states: v=0 is rho,
+and v=1 is its actual cold swap, again an X state. Their nonnegativity
+already follows from the parity-to-diagonal mechanism, recalled here
+to isolate the genuine remaining scalar obligation.
+
+Diagonalize A and Bodd independently, keeping their four eigenvalues
+fixed. In a two-dimensional unitary eigenframe the diagonals of every
+power use the same swap weight u in [0,1] for A and w in [0,1] for
+Bodd. Formula (22) and its reversed directions show that each mixed
+trace is bi-affine in (u,w); the fields are affine and the intrinsic
+entropy constant. Thus the unrotated X deficit is the convex bilinear
+interpolation of four diagonal endpoint deficits, with weights
+(1-u)(1-w),(1-u)w,u(1-w),uw. This is the existing parity interpolation
+mechanism, not a new claim of first X-state positivity.
+
+For a diagonal probability table q, the warm energy is the sum of
+the conditional warm one-qubit energies weighted by its cold marginal,
+and similarly for the cold energy. The signed Z factors cancel on
+each diagonal edge. Wu's one-qubit inequality at the actual beta_j,
+and A_p(beta_w)>=A_p(beta_c)=alpha, give
+
+  E_w(q)+E_c(q)
+    >=alpha[ D_rel(q||D)+I_classical(W:C) ].              (24)
+
+Here the sum of the two conditional relative entropies is
+2D_rel(q||D)-D_rel(q_W||d_w)-D_rel(q_C||d_c)
+=D_rel(q||D)+I_classical(W:C). Zero columns/rows have zero mass and
+are omitted. Thus all four diagonal endpoint deficits are nonnegative,
+and so is every unrotated X deficit. This deduction is independently
+proved above from the inherited exact one-qubit bound and is consistent
+with prior parity work; no unverified local Lean draft is needed.
+
+Consequently the first unsettled obligation for proving nonnegativity
+on ALL cold-rotated X states from this reduction is the explicit
+interior-vertex inequality 4 K D0>=ell^2 on -2K<ell<0, for all
+admissible X parameters and ordered finite temperatures. This proof
+does not supply that universal scalar inequality or a counterexample
+to it. The optimization itself, including its equality cases, is complete.
+
+Even a proof of that scalar inequality would settle only this physical
+orbit class, not arbitrary faithful densities. Every state in the
+class commutes with Z tensor (O Z O*). Arbitrary faithful two-qubit
+densities need not have a symmetry of that restricted product form.
+There is no established deficit-decreasing reduction of a general
+state to this class. Arbitrary multimode commutation signs are a
+further original quantifier. Neither a cold unitary nor a gauge change
+licenses changing those signs or discarding the true Gibbs field.
+
+7. Exact two-corner example and independent checks
+
+An explicit rank-two physical state is
+
+  rho_*=(1/4)[[1,0,0,1],[0,1,1,0],[0,1,1,0],[1,0,0,1]].
+
+It has eigenvalues (1/2,1/2,0,0), both corners 1/4, and both marginals
+I/2. For every r in (0,1), B=C=1/4, H=-1/4. It saturates (16).
+At beta_w=beta_c=0, gamma=pp'/4, g=pp'/2, and
+
+  D0=pp'/4-(log 2)/2,
+  Q(v)=D0+(pp'/2)(v^2-v),
+  v_*=1/2,
+  min Delta=pp'/8-(log 2)/2>0.                           (25)
+
+The strict inequality uses pp'>=4 and log 2<1. A real O in (10)
+attains this minimum. With phi=pi/2 instead, eta=-1, kappa=1/2,
+and the entire quadratic is the constant D0. Thus this SAME state
+exhibits a nontrivial phase effect, a strict interior optimum, and
+zero curvature in a nonoptimal phase. It is not a negative Wu state.
+
+Run `python3 -B check.py > check-output.json` in this directory.
+The checker imports no previous replay or oracle implementation.
+It verifies the mixed trace and corner identities symbolically for
+arbitrary Hermitian parity blocks and arbitrary complex x,y,z; checks
+108 exact rational literal signed p=2 deficit differences, all ranks,
+complex phases, and ordered temperature caps; checks the exact
+rank-two fixture and its commuting transverse observable; and compares
+500 direct power/energy evaluations against the orbit identity plus
+100 actual minimizing unitaries at 80 decimal digits, including
+p=9/8,sqrt(2),2,pi,7 and temperature pairs (0,0),(0,2),(1,3),(10,30).
+The latter finite calculations are explicitly diagnostic, not proofs
+of universal quantifiers. The universal proof is sections 1--6.
+The recorded maximum diagnostic absolute discrepancy is below 3e-80.
+
+8. Source provenance, priority, suppliers, and scope of acceptance
+
+The shared checkouts were read only at the exact requested pins:
+  Main   9421942dbd5dc6c552c260985ac3447ff267ed5b,
+  Theory 79d29999d346bd10620123527cfc1f872f3936d2.
+The checker compares each inspected supplier's working bytes against
+`git show` of its EXACT pinned blob, with lazy fetching disabled, and
+records source SHA-256 hashes in check-output.json. No source claim
+rests merely on the checkout's HEAD label.
+
+Primary source read: Jinsong Wu, arXiv:2610.33686v1, original local
+TeX ../next-wu-conditional-power-ancilla-obstruction-20261203/audit/
+wu-v1-Arakiv2_copy.tex, especially qubit:main-theorem, same:spin-lsi,
+same:alpha, and Remark 3.15; compared with the literal HTML equation
+extraction in ../wu-phase-complete-orbit-20261205/all-rank-two-audit/
+wu-v1-equations.txt. The source coefficient, finite signed-spin problem,
+one-mode theorem and warning that one qubit is insufficient are Wu's.
+The literal HTML equations are (3.54)--(3.55). This attempt checked
+the available primary v1 bytes, not a new online version/priority search.
+
+Pinned Theory sources read:
+  WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md,
+    Definitions 2.1--2.2 and Lemmas 3.1--3.2: exact normalization,
+    actual cap ordering, continuous powers and directed energy cells;
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md,
+    80--82: original-source recursion/gauge, general complex one-site
+    quadratic and exact sphere solver; 178--179: same real-p energy
+    and actual marginal conventions;
+  WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md,
+    especially 187,189.2,195: fixed one-corner cubic orbit and its
+    strict actual minimum, attribution and outstanding general sign.
+All are under docs/develop/theory/ContextualSpacetimeQuantum/.
+
+The user-specified one-corner-real-signed-orbit.txt was read before
+deriving (8). Its one-corner all-real trace identity, coefficient
+convention and clipped quadratic minimum retain their priority.
+Its formulas are recovered exactly at H=0. Theory III 81--82 already
+solve the more general cold-unitary problem via a matrix sphere solver;
+no priority is claimed here for existence of that optimization or for
+elementary minimization of a quadratic. New scoped content consists of
+the explicit common two-corner H, its physical phase elimination,
+the sharp B+C+2|H| bound with equality, the specialized complete
+minimizer, and the exact remaining scalar sign condition.
+These are repository-derived deductions; an exhaustive literature
+priority claim is not made. Weighted Young, spectral interpolation,
+unitary functional calculus and classical entropy chains are standard.
+
+Pinned main suppliers inspected, without compiling:
+  D5/S3/Quantum/Matrix/SpectralPower.lean: mpow/CFC interface;
+  D5/S3/Quantum/Semigroups/WuParityOrbit.lean: parityBlocks,
+    signed_mixed_traces and parity interpolation context;
+  WuParityCoherence.lean: literal complex signed-interference context;
+  WuAlignedRealPowerOrbit.lean: mode_mixed_trace_affine and
+    realPowerDeficit_affine at fixed determinant in a DIFFERENT orbit;
+  WuCubicConditionalTensorization.lean: conditional energy/entropy
+    context and occupation_conditional_bound, at exponent THREE.
+These files do not by their names supply a proved arbitrary-real-p
+two-corner cold-unitary minimum. The aligned orbit is not silently
+identified with this cold orbit. No new Lean/kernel or official Wu
+acceptance is claimed. An earlier unpinned local
+WuParityRealPowerPhysical.canonical.lean was read as precedent only;
+its conditional endpoint argument is not used as a frozen supplier.
+
+Storage and cleanup. proof.txt, check.py and check-output.json are the
+worker's durable result. The runner envelope and sentinel are written
+only to the assigned attempt directory, after validation. No worktree,
+build, download, extra worker, external message/publication, Git write,
+or disposable test copy was created. Nothing requires temporary cleanup;
+the durable proof and verification evidence are intentionally retained.
