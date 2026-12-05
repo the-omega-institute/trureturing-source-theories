@@ -1,0 +1,9 @@
+**Corollary 432.2 (four necessary conditions for strict above-six).** For commuting input and positive actual loss, $e^2/a>6$ requires all four conditions
+
+$$
+\#\{\lambda_i\}\ge3,\qquad M>2,\qquad t<t_6,\qquad 0<a<\frac12.
+\tag{432.2}
+$$
+
+Proof. The first three follow from Theorems 431.3, 431.2 and 432.1. For $1/2\le a\le1$, §424 gives $f(\rho,\mathcal R(X))\ge1-a$, whence $e^2\le4(1-f^2)\le4(2a-a^2)\le6a$. For $a\ge1$, $e\le2$ suffices. For $\Phi=\operatorname{Tr}_E$, these are the actual score $\|\rho-Y\|_1^2/\Delta$ and actual discarded entropy $a=\Delta$. The conditions are necessary, not sufficient. $\square$
+

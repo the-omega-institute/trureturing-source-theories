@@ -1,0 +1,10 @@
+## 432. High-affinity trace control without a likelihood cap
+
+This continuation starts from Theory revision `cd4cb644f6df0e3ba439077974053735207ecd89` and uses exactly the supported decoder $\mathcal R$, geometric operator $K$, transitions $J_{ij}$ and actual loss $a$ of §431. Until the normal extension in §434, densities are finite dimensional, $[\rho,\sigma]=0$, $\operatorname{supp}\rho\subseteq p_\sigma$, and $\Phi$ is an arbitrary CPTP map. Inverse powers act on the full positive supports, logarithms are natural, and trace norms are unhalved. Put $e=\|\rho-\mathcal R(X)\|_1$ and
+
+$$
+t=f(\rho,\sigma)=\operatorname{Tr}\sqrt\rho\sqrt\sigma
+ =\operatorname{Tr}\sigma\sqrt A,\qquad
+t_6=\sqrt{\frac{2+\sqrt3}{4}}.
+$$
+

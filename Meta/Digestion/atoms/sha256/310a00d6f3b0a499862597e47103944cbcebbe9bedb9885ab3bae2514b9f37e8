@@ -1,0 +1,52 @@
+**Proposition 436.1 (low affinity and unbounded quadratic-energy ratio).** There are commuting supported physical inputs with faithful reference, a two-dimensional environment and retained qubit, satisfying all four necessary conditions (432.2) for small parameter, for which $\Delta\to0$ and $E_J/\Delta\to\infty$, while the actual trace score tends to zero.
+
+Proof. Let $0<\varepsilon<1$, $p=\sqrt\varepsilon$, $\tau=I_E/2$, $\eta_\varepsilon=\operatorname{diag}(\varepsilon,1-\varepsilon)$ and $\pi=|0\rangle\langle0|_E$. On $E\otimes R$, set
+
+$$
+\begin{aligned}
+\sigma_\varepsilon&=\tfrac12\tau\otimes|0\rangle\langle0|_R
+ +\tfrac12\eta_\varepsilon\otimes|1\rangle\langle1|_R,\\
+\rho_\varepsilon&=(1-p)\tau\otimes|0\rangle\langle0|_R
+ +p\pi\otimes|1\rangle\langle1|_R,\qquad
+\Phi=\operatorname{Tr}_E.
+\end{aligned}
+\tag{436.1}
+$$
+
+These are normalized commuting densities, $\sigma_\varepsilon>0$ and $\operatorname{supp}\rho_\varepsilon\subseteq\operatorname{supp}\sigma_\varepsilon$. The actual output and ordinary return are
+
+$$
+\begin{aligned}
+S&=I_R/2,&X&=\operatorname{diag}(1-p,p),\\
+Y=\mathcal R(X)&=(1-p)\tau\otimes|0\rangle\langle0|_R
+ +p\eta_\varepsilon\otimes|1\rangle\langle1|_R.
+\end{aligned}
+\tag{436.2}
+$$
+
+Both relative entropies are finite. Their exact values, with $d(p)=(1-p)\log(2(1-p))+p\log(2p)$, are
+
+$$
+D(\rho_\varepsilon\Vert\sigma_\varepsilon)=d(p)+p\log(1/\varepsilon),\qquad
+D(X\Vert S)=d(p),\qquad
+\Delta=p\log(1/\varepsilon),\qquad
+\|\rho_\varepsilon-Y\|_1=2p(1-\varepsilon).
+\tag{436.3}
+$$
+
+The three likelihoods on the reference support are $\lambda_0=2(1-p)$, $\lambda_+=2p/\varepsilon$ and $\lambda_-=0$. There is no transition between retained flags. The sole cross edge between distinct likelihood levels is $J_{+-}=\varepsilon(1-\varepsilon)/2$, by the actual definition $J_{ij}=\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2}$. Thus the quadratic energy in (431.1) satisfies
+
+$$
+\begin{aligned}
+E_J&=\tfrac12\sum_{ij}J_{ij}(\lambda_i-\lambda_j)^2
+ =\frac{2p^2(1-\varepsilon)}{\varepsilon}=2(1-\varepsilon),\\
+\frac{E_J}{\Delta}&=\frac{2(1-\varepsilon)}{\sqrt\varepsilon\log(1/\varepsilon)}\longrightarrow\infty,
+&\Delta&=\sqrt\varepsilon\log(1/\varepsilon)\longrightarrow0,\\
+\frac{\|\rho_\varepsilon-Y\|_1^2}{\Delta}
+ &=\frac{4\sqrt\varepsilon(1-\varepsilon)^2}{\log(1/\varepsilon)}\longrightarrow0.
+\end{aligned}
+\tag{436.4}
+$$
+
+Finally $t=\sqrt{(1-p)/2}+\sqrt{p\varepsilon/2}\to1/\sqrt2<t_6$. For sufficiently small $\varepsilon$ there are three distinct levels, $M=2/\sqrt\varepsilon>2$, $t<t_6$ and $0<\Delta<1/2$. The same exact physical family therefore lies inside all four necessary conditions, yet its score vanishes. It obstructs the intermediate estimate $E_J\le C\Delta$ for any uniform $C$, even at small loss and low source-reference affinity. It implies no counterexample to an unrestricted inequality for the actual trace residual; indeed (435.1) applies to its separate one-level and two-level retained blocks. $\square$
+

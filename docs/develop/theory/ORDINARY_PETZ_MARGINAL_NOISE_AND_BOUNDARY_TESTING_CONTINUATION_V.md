@@ -3374,3 +3374,209 @@ When these conditions hold, $\langle P_i,(I-K)P_i\rangle_\sigma=s_i-J_{ii}=0$ an
 For the actual retained partial trace $\Phi=\operatorname{Tr}_E$, put $P_R=\operatorname{Tr}_E\rho$ and $Q_R=\operatorname{Tr}_E\sigma$. Then $a=\Delta=D(\rho\Vert\sigma)-D(P_R\Vert Q_R)$ and the returned state in (431.2)–(431.3) is exactly the ordinary benchmark $Y=\sqrt\sigma[I_E\otimes Q_R^{-1/2}P_RQ_R^{-1/2}]\sqrt\sigma$. Thus both trace bounds and the likelihood sufficiency statement apply to this physical experiment in every retained dimension under the stated commuting-input hypotheses.
 
 ## 追加锚（本行以下为增补区）
+
+## 432. High-affinity trace control without a likelihood cap
+
+This continuation starts from Theory revision `cd4cb644f6df0e3ba439077974053735207ecd89` and uses exactly the supported decoder $\mathcal R$, geometric operator $K$, transitions $J_{ij}$ and actual loss $a$ of §431. Until the normal extension in §434, densities are finite dimensional, $[\rho,\sigma]=0$, $\operatorname{supp}\rho\subseteq p_\sigma$, and $\Phi$ is an arbitrary CPTP map. Inverse powers act on the full positive supports, logarithms are natural, and trace norms are unhalved. Put $e=\|\rho-\mathcal R(X)\|_1$ and
+
+$$
+t=f(\rho,\sigma)=\operatorname{Tr}\sqrt\rho\sqrt\sigma
+ =\operatorname{Tr}\sigma\sqrt A,\qquad
+t_6=\sqrt{\frac{2+\sqrt3}{4}}.
+$$
+
+**Theorem 432.1 (source-reference affinity sector).** If $t\ge1/\sqrt2$, then
+
+$$
+e^2\le C(t)a,\qquad C(t)=4\bigl(t+\sqrt{1-t^2}\bigr)^2.
+\tag{432.1}
+$$
+
+In particular $t\ge t_6$ gives $e^2\le6a$, with no bound on the number of distinct likelihoods or on $M=\max_i\lambda_i$.
+
+Proof. Write $B=\sqrt A$ and $h=\langle B,(I-K)B\rangle_\sigma=H_J\le a$. For a Kraus family $K_\ell$ of $\Phi$, use the supported matrices
+
+$$
+W_{\ell m}=\sqrt\sigma K_\ell^*S^{-1/2}K_m\sqrt\sigma.
+$$
+
+Direct substitution gives $W_{m\ell}=W_{\ell m}^*$, $\sum_{\ell m}W_{\ell m}W_{\ell m}^*=\sigma$ and $\sqrt\sigma K(F)\sqrt\sigma=\sum_{\ell m}W_{\ell m}FW_{\ell m}^*$. For $b\ge0$ let $U=B-bI$. The row amplitudes $V=(UW_{\ell m})_{\ell m}$ and $W=(W_{\ell m}U)_{\ell m}$ have marginals $\sigma U^2$ and $\sqrt\sigma K(U^2)\sqrt\sigma$, equal squared Hilbert–Schmidt norms
+
+$$
+m_b=\operatorname{Tr}\sigma U^2=1-2bt+b^2,
+\qquad \|V-W\|_2^2=2\langle U,(I-K)U\rangle_\sigma=2h.
+$$
+
+Here $K(I)=I$ and $[U,\sigma]=0$. The difference-of-products estimate $\|VV^*-WW^*\|_1\le(\|V\|_2+\|W\|_2)\|V-W\|_2$ bounds the residual of $U^2$ by $\sqrt{8m_bh}$. Lemma 431.1 applied to $B$ bounds its linear residual by $\sqrt h$. Since $A=U^2+2bB-b^2I$,
+
+$$
+e\le\bigl[2b+\sqrt{8(1-2bt+b^2)}\bigr]\sqrt h.
+$$
+
+Choose $b=t-\sqrt{1-t^2}\ge0$. Then $m_b=2(1-t^2)$ and (432.1) follows. At $t=1$, $\rho=\sigma$ and recovery is exact. On $[1/\sqrt2,1]$, $C(t)=4+8t\sqrt{1-t^2}\le6$ precisely when $t\ge t_6$. $\square$
+
+**Corollary 432.2 (four necessary conditions for strict above-six).** For commuting input and positive actual loss, $e^2/a>6$ requires all four conditions
+
+$$
+\#\{\lambda_i\}\ge3,\qquad M>2,\qquad t<t_6,\qquad 0<a<\frac12.
+\tag{432.2}
+$$
+
+Proof. The first three follow from Theorems 431.3, 431.2 and 432.1. For $1/2\le a\le1$, §424 gives $f(\rho,\mathcal R(X))\ge1-a$, whence $e^2\le4(1-f^2)\le4(2a-a^2)\le6a$. For $a\ge1$, $e\le2$ suffices. For $\Phi=\operatorname{Tr}_E$, these are the actual score $\|\rho-Y\|_1^2/\Delta$ and actual discarded entropy $a=\Delta$. The conditions are necessary, not sufficient. $\square$
+
+## 433. A uniform two-likelihood small-loss coefficient
+
+**Theorem 433.1 (two levels at all joint rates).** If $A$ has at most two distinct values, then
+
+$$
+e^2\le\min\left\{C_*,\ 2\left(1+\frac2{\sqrt3}\right)+64\sqrt a\right\}a,
+\qquad C_*=\frac83\left(1+\frac4{\sqrt{13}}\right).
+\tag{433.1}
+$$
+
+The estimate is uniform as $a\to0$, including a zero lower likelihood, an escaping maximum likelihood, and arbitrary joint rates of the masses and transition weights.
+
+Proof. Use precisely the two-level variables of Theorem 431.3: $\alpha>\beta\ge0$, $s=\operatorname{Tr}\sigma P$, $p=\alpha s$, $c=\sqrt{\beta/\alpha}$, $J=\operatorname{Tr}\sigma P(I-K(P))$ and $r=J/s$. Its actual entropy comparison and its two trace estimates, retaining the projected-state expression before maximizing, give
+
+$$
+\begin{aligned}
+a&\ge pr(1-c)^2(1+c),\\
+e^2&\le(1+c)\min\{\alpha,pL(r)\}\,a,\\
+L(r)&=(\sqrt r+\sqrt{4-3r})^2
+ \le\min\{16/3,\ 4+4\sqrt r\}.
+\end{aligned}
+\tag{433.2}
+$$
+
+If $c\ge3/4$, normalization gives $\alpha\le c^{-2}$, so the first coefficient is at most $(1+c)/c^2\le28/9$. If $p\le1/4$, the second coefficient is at most $8/3$. Otherwise $p>1/4$ and $c<3/4$, so (433.2) implies $r\le64a$ and $L(r)\le4+32\sqrt a$.
+
+For $L\ge4$, intersect the two affine expressions in $p$ using $\alpha=p+(1-p)/c^2$ when $c>0$; at $c=0$, $p=1$ and the coefficient is at most $L$. Thus
+
+$$
+\begin{aligned}
+(1+c)\min\{\alpha,Lp\}&\le\frac{L(1+c)}{1+(L-1)c^2},\\
+C(L):=\max_{0\le c\le1}\frac{L(1+c)}{1+(L-1)c^2}
+ &=\frac L2\left(1+\sqrt{\frac L{L-1}}\right).
+\end{aligned}
+$$
+
+The maximum occurs at $c=\sqrt{L/(L-1)}-1$. The derivative of the expression being maximized with respect to $L$ is $(1+c)(1-c^2)/[1+(L-1)c^2]^2\le2$. Hence $C(4+32\sqrt a)\le C(4)+64\sqrt a$, with $C(4)=2(1+2/\sqrt3)$. The other two cases already have smaller coefficients. Combine with (431.3). At $a=0$, Theorem 431.4 gives exact recovery. $\square$
+
+## 434. Two separate tail flags preserve the normal experiment
+
+**Theorem 434.1 (supported normal two-level extension).** Inequality (433.1), including its finite-loss coefficient $C_*$, holds for commuting normal densities on a separable type-I input, separable output, and a trace-class CPTP encoder $\Phi$ with normal unital adjoint, provided $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and $A$ has at most two finite likelihood values on that support. Use the normal supported ordinary Petz map defined by (426.2), without assuming bounded reference inverses. The finite-entropy prerequisite $D(\rho\Vert\sigma)<\infty$ is automatic here since $D(\rho\Vert\sigma)=\sum_i\lambda_i s_i\log\lambda_i$, with $0\log0=0$. Data processing makes $D(X\Vert S)$ finite as well, so $a$ is an actual finite difference.
+
+Proof. For finite input and separable output, use the spectral output corner/flag maps $C_n,J_n$ of §426. They satisfy $J_nC_nS=S$, $J_nC_nX\to X$ in trace norm, and $D(C_nX\Vert C_nS)\to D(X\Vert S)$. The reverse of $C_n\Phi$ is $\mathcal R J_n$. Apply (433.1) to this finite experiment and pass to the limit by trace-norm contractivity and continuity. Neither likelihood value at the input changes.
+
+For general input a single likelihood gives exact recovery; otherwise let $P_1,P_2$ be its nonempty likelihood groups. Inside each choose finite joint spectral corners $F_{i,m}\uparrow P_i$, and put $F_m=\sum_iF_{i,m}$. Compress to the whole kept corner $F_m$, retaining its cross-group matrix entries, and assign a separate flag $|i,\mathrm{tail}\rangle$ to every nonzero reference tail in $P_i-F_{i,m}$. Explicitly, the compression and preparation are
+
+$$
+\begin{aligned}
+C_m(Z)&=F_mZF_m\ \oplus\!\sum_i
+ \operatorname{Tr}((P_i-F_{i,m})Z)|i,\mathrm{tail}\rangle\langle i,\mathrm{tail}|,\\
+J_m(W)&=W_{\mathrm{kept}}+\sum_i
+ \langle i,\mathrm{tail}|W|i,\mathrm{tail}\rangle\,
+ \frac{\sigma(P_i-F_{i,m})}{\operatorname{Tr}\sigma(P_i-F_{i,m})}.
+\end{aligned}
+\tag{434.1}
+$$
+
+Zero reference tails are omitted. These are CPTP maps on the supported carriers. For $\rho_m=C_m\rho$, $\sigma_m=C_m\sigma$ and $\Phi_m=\Phi J_m$, proportionality within each group gives the exact identities
+
+$$
+\begin{gathered}
+J_m\rho_m=\rho,\qquad J_m\sigma_m=\sigma,\qquad
+\Phi_m\rho_m=X,\qquad\Phi_m\sigma_m=S,\\
+D(\rho_m\Vert\sigma_m)=D(\rho\Vert\sigma),\qquad a_m=a.
+\end{gathered}
+\tag{434.2}
+$$
+
+The reduced likelihoods are exactly the original ones, including zero. Supported Petz composition from (426.2) gives $\mathcal R_m=C_m\mathcal R$, since the ordinary reverse of $J_m$ at $\sigma_m$ is $C_m$. Apply the finite-input bound to $\Phi_m$ and then $J_m$ to its residual. Finally $J_mC_mZ\to Z$ in trace norm for every supported trace-class $Z$: $F_mZF_m\to Z$, and the sum of the absolute tail traces is bounded by the trace norm of the complementary compression, which tends to zero. Thus the lifted states tend to $\rho$ and the full $\mathcal R(X)$, with exactly the unchanged entropy $a$ on the right. No final pinching of the returned state is taken. $\square$
+
+## 435. Exactly separated output blocks with two likelihoods each
+
+**Theorem 435.1 (zero cross-flow, arbitrary total likelihood count).** In the finite-dimensional setup of §431, partition the distinct likelihood indices into classes $C$, each containing at most two indices. Suppose $J_{ij}=0$ whenever $i,j$ belong to different classes. Then
+
+$$
+\|\rho-\mathcal R(X)\|_1^2\le C_*a
+\tag{435.1}
+$$
+
+with no bound on the total number of distinct likelihoods or classes. The output blocks may have arbitrary Hilbert-space dimension; the bound of two concerns the number of likelihood levels in each block.
+
+Proof. Put $P_C=\sum_{i\in C}P_i$, $T_C=\sum_{i\in C}T_i$ and $U_C=S^{-1/4}T_CS^{-1/4}\ge0$. For distinct classes, $\operatorname{Tr}U_CU_D=\sum_{i\in C,j\in D}J_{ij}=0$, so $U_CU_D=0$. Since $\sum_CU_C=\sqrt S$, their orthogonal support projections $Q_C$ reduce $\sqrt S$ and its supported powers. Consequently $T_C$ has exactly support $Q_C$. The reference $\sigma P_C$ is faithful on $P_C$, so the Kraus support argument of §423 gives $K_\ell P_C=Q_CK_\ell P_C$. Thus the restriction $\Phi_C$ is a physical CPTP channel from $P_C$ to $Q_C$.
+
+Write $s_C=\operatorname{Tr}\sigma P_C$, $p_C=\operatorname{Tr}\rho P_C$, and, when $p_C>0$, let $\widehat\sigma_C=\sigma P_C/s_C$ and $\widehat\rho_C=\rho P_C/p_C$. The normalized likelihoods are $(s_C/p_C)\lambda_i$, still at most two. The supported formula shows that $\mathcal R$ restricted to $Q_C$ is exactly the ordinary reverse $\mathcal R_C$ of $\Phi_C$ at $\widehat\sigma_C$: the factors $s_C$ in the input reference and output reference cancel. Hence, with $a_C=D(\widehat\rho_C\Vert\widehat\sigma_C)-D(\Phi_C\widehat\rho_C\Vert\Phi_C\widehat\sigma_C)$ and $e_C=\|\widehat\rho_C-\mathcal R_C\Phi_C(\widehat\rho_C)\|_1$,
+
+$$
+a=\sum_{C:p_C>0}p_Ca_C,\qquad
+e=\sum_{C:p_C>0}p_Ce_C.
+\tag{435.2}
+$$
+
+The classical relative entropy between the source masses $p_C$ and reference masses $s_C$ cancels exactly between input and output. Zero source-mass blocks contribute neither loss nor residual. The residual is an orthogonal block sum on the input; coherences inside each block remain intact. Apply $e_C^2\le C_*a_C$ and weighted Cauchy–Schwarz to prove (435.1), uniformly even when some source masses tend to zero. $\square$
+
+## 436. A physical small-loss obstruction with vanishing trace score
+
+**Proposition 436.1 (low affinity and unbounded quadratic-energy ratio).** There are commuting supported physical inputs with faithful reference, a two-dimensional environment and retained qubit, satisfying all four necessary conditions (432.2) for small parameter, for which $\Delta\to0$ and $E_J/\Delta\to\infty$, while the actual trace score tends to zero.
+
+Proof. Let $0<\varepsilon<1$, $p=\sqrt\varepsilon$, $\tau=I_E/2$, $\eta_\varepsilon=\operatorname{diag}(\varepsilon,1-\varepsilon)$ and $\pi=|0\rangle\langle0|_E$. On $E\otimes R$, set
+
+$$
+\begin{aligned}
+\sigma_\varepsilon&=\tfrac12\tau\otimes|0\rangle\langle0|_R
+ +\tfrac12\eta_\varepsilon\otimes|1\rangle\langle1|_R,\\
+\rho_\varepsilon&=(1-p)\tau\otimes|0\rangle\langle0|_R
+ +p\pi\otimes|1\rangle\langle1|_R,\qquad
+\Phi=\operatorname{Tr}_E.
+\end{aligned}
+\tag{436.1}
+$$
+
+These are normalized commuting densities, $\sigma_\varepsilon>0$ and $\operatorname{supp}\rho_\varepsilon\subseteq\operatorname{supp}\sigma_\varepsilon$. The actual output and ordinary return are
+
+$$
+\begin{aligned}
+S&=I_R/2,&X&=\operatorname{diag}(1-p,p),\\
+Y=\mathcal R(X)&=(1-p)\tau\otimes|0\rangle\langle0|_R
+ +p\eta_\varepsilon\otimes|1\rangle\langle1|_R.
+\end{aligned}
+\tag{436.2}
+$$
+
+Both relative entropies are finite. Their exact values, with $d(p)=(1-p)\log(2(1-p))+p\log(2p)$, are
+
+$$
+D(\rho_\varepsilon\Vert\sigma_\varepsilon)=d(p)+p\log(1/\varepsilon),\qquad
+D(X\Vert S)=d(p),\qquad
+\Delta=p\log(1/\varepsilon),\qquad
+\|\rho_\varepsilon-Y\|_1=2p(1-\varepsilon).
+\tag{436.3}
+$$
+
+The three likelihoods on the reference support are $\lambda_0=2(1-p)$, $\lambda_+=2p/\varepsilon$ and $\lambda_-=0$. There is no transition between retained flags. The sole cross edge between distinct likelihood levels is $J_{+-}=\varepsilon(1-\varepsilon)/2$, by the actual definition $J_{ij}=\operatorname{Tr}T_iS^{-1/2}T_jS^{-1/2}$. Thus the quadratic energy in (431.1) satisfies
+
+$$
+\begin{aligned}
+E_J&=\tfrac12\sum_{ij}J_{ij}(\lambda_i-\lambda_j)^2
+ =\frac{2p^2(1-\varepsilon)}{\varepsilon}=2(1-\varepsilon),\\
+\frac{E_J}{\Delta}&=\frac{2(1-\varepsilon)}{\sqrt\varepsilon\log(1/\varepsilon)}\longrightarrow\infty,
+&\Delta&=\sqrt\varepsilon\log(1/\varepsilon)\longrightarrow0,\\
+\frac{\|\rho_\varepsilon-Y\|_1^2}{\Delta}
+ &=\frac{4\sqrt\varepsilon(1-\varepsilon)^2}{\log(1/\varepsilon)}\longrightarrow0.
+\end{aligned}
+\tag{436.4}
+$$
+
+Finally $t=\sqrt{(1-p)/2}+\sqrt{p\varepsilon/2}\to1/\sqrt2<t_6$. For sufficiently small $\varepsilon$ there are three distinct levels, $M=2/\sqrt\varepsilon>2$, $t<t_6$ and $0<\Delta<1/2$. The same exact physical family therefore lies inside all four necessary conditions, yet its score vanishes. It obstructs the intermediate estimate $E_J\le C\Delta$ for any uniform $C$, even at small loss and low source-reference affinity. It implies no counterexample to an unrestricted inequality for the actual trace residual; indeed (435.1) applies to its separate one-level and two-level retained blocks. $\square$
+
+## 437. Sources and precise remaining scope
+
+The independently reviewed source inputs are in `/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-difference-spectrum-20261206`. The affinity sector and four necessary conditions in §432 use `commuting-affinity-trace-sector.txt`, SHA-256 `fdc0872b1a4dee199a41e0336f8b8f557357fac09c50fad26eb0f10a8234a20e`.
+
+Sections 433–435 use `two-likelihood-small-loss-trace.txt`, SHA-256 `0b8c07ae53eda2db40f30946ee74c4816f31388e8e4b0d9f908ea197d053b3b0`, with the supported notation of §431 and normal definition (426.2). The separate input tail flags are essential to (434.2), which preserves both inputs, both encoded states and the exact discarded entropy.
+
+Section 436 uses the second, low-affinity construction in `quadratic-energy-small-loss-obstruction.txt`, SHA-256 `0c33065387985c778bcc82317db580af3134ca9aad689c4da12d48c2d96576df`. These sections integrate the supplied source arguments; no new external literature priority or formal verification is asserted. The bounds concern actual channels and full ordinary returns, and the two-level small-loss estimate imposes no order of limits on its physical parameters. The normal extension requires the stated separable type-I, supported and finite-relative-entropy setup; it assigns no meaning to an infinite-minus-infinite entropy difference. The unrestricted optimal trace coefficient and the existence of an unrestricted strict above-six counterexample remain outstanding.
+
+## 追加锚（本行以下为增补区）

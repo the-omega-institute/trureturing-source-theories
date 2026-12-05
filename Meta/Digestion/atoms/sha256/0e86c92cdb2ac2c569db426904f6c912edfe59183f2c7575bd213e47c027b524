@@ -1,0 +1,30 @@
+**Theorem 434.1 (supported normal two-level extension).** Inequality (433.1), including its finite-loss coefficient $C_*$, holds for commuting normal densities on a separable type-I input, separable output, and a trace-class CPTP encoder $\Phi$ with normal unital adjoint, provided $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$ and $A$ has at most two finite likelihood values on that support. Use the normal supported ordinary Petz map defined by (426.2), without assuming bounded reference inverses. The finite-entropy prerequisite $D(\rho\Vert\sigma)<\infty$ is automatic here since $D(\rho\Vert\sigma)=\sum_i\lambda_i s_i\log\lambda_i$, with $0\log0=0$. Data processing makes $D(X\Vert S)$ finite as well, so $a$ is an actual finite difference.
+
+Proof. For finite input and separable output, use the spectral output corner/flag maps $C_n,J_n$ of §426. They satisfy $J_nC_nS=S$, $J_nC_nX\to X$ in trace norm, and $D(C_nX\Vert C_nS)\to D(X\Vert S)$. The reverse of $C_n\Phi$ is $\mathcal R J_n$. Apply (433.1) to this finite experiment and pass to the limit by trace-norm contractivity and continuity. Neither likelihood value at the input changes.
+
+For general input a single likelihood gives exact recovery; otherwise let $P_1,P_2$ be its nonempty likelihood groups. Inside each choose finite joint spectral corners $F_{i,m}\uparrow P_i$, and put $F_m=\sum_iF_{i,m}$. Compress to the whole kept corner $F_m$, retaining its cross-group matrix entries, and assign a separate flag $|i,\mathrm{tail}\rangle$ to every nonzero reference tail in $P_i-F_{i,m}$. Explicitly, the compression and preparation are
+
+$$
+\begin{aligned}
+C_m(Z)&=F_mZF_m\ \oplus\!\sum_i
+ \operatorname{Tr}((P_i-F_{i,m})Z)|i,\mathrm{tail}\rangle\langle i,\mathrm{tail}|,\\
+J_m(W)&=W_{\mathrm{kept}}+\sum_i
+ \langle i,\mathrm{tail}|W|i,\mathrm{tail}\rangle\,
+ \frac{\sigma(P_i-F_{i,m})}{\operatorname{Tr}\sigma(P_i-F_{i,m})}.
+\end{aligned}
+\tag{434.1}
+$$
+
+Zero reference tails are omitted. These are CPTP maps on the supported carriers. For $\rho_m=C_m\rho$, $\sigma_m=C_m\sigma$ and $\Phi_m=\Phi J_m$, proportionality within each group gives the exact identities
+
+$$
+\begin{gathered}
+J_m\rho_m=\rho,\qquad J_m\sigma_m=\sigma,\qquad
+\Phi_m\rho_m=X,\qquad\Phi_m\sigma_m=S,\\
+D(\rho_m\Vert\sigma_m)=D(\rho\Vert\sigma),\qquad a_m=a.
+\end{gathered}
+\tag{434.2}
+$$
+
+The reduced likelihoods are exactly the original ones, including zero. Supported Petz composition from (426.2) gives $\mathcal R_m=C_m\mathcal R$, since the ordinary reverse of $J_m$ at $\sigma_m$ is $C_m$. Apply the finite-input bound to $\Phi_m$ and then $J_m$ to its residual. Finally $J_mC_mZ\to Z$ in trace norm for every supported trace-class $Z$: $F_mZF_m\to Z$, and the sum of the absolute tail traces is bounded by the trace norm of the complementary compression, which tends to zero. Thus the lifted states tend to $\rho$ and the full $\mathcal R(X)$, with exactly the unchanged entropy $a$ on the right. No final pinching of the returned state is taken. $\square$
+

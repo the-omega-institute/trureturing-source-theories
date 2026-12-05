@@ -1,0 +1,21 @@
+**Theorem 435.1 (zero cross-flow, arbitrary total likelihood count).** In the finite-dimensional setup of §431, partition the distinct likelihood indices into classes $C$, each containing at most two indices. Suppose $J_{ij}=0$ whenever $i,j$ belong to different classes. Then
+
+$$
+\|\rho-\mathcal R(X)\|_1^2\le C_*a
+\tag{435.1}
+$$
+
+with no bound on the total number of distinct likelihoods or classes. The output blocks may have arbitrary Hilbert-space dimension; the bound of two concerns the number of likelihood levels in each block.
+
+Proof. Put $P_C=\sum_{i\in C}P_i$, $T_C=\sum_{i\in C}T_i$ and $U_C=S^{-1/4}T_CS^{-1/4}\ge0$. For distinct classes, $\operatorname{Tr}U_CU_D=\sum_{i\in C,j\in D}J_{ij}=0$, so $U_CU_D=0$. Since $\sum_CU_C=\sqrt S$, their orthogonal support projections $Q_C$ reduce $\sqrt S$ and its supported powers. Consequently $T_C$ has exactly support $Q_C$. The reference $\sigma P_C$ is faithful on $P_C$, so the Kraus support argument of §423 gives $K_\ell P_C=Q_CK_\ell P_C$. Thus the restriction $\Phi_C$ is a physical CPTP channel from $P_C$ to $Q_C$.
+
+Write $s_C=\operatorname{Tr}\sigma P_C$, $p_C=\operatorname{Tr}\rho P_C$, and, when $p_C>0$, let $\widehat\sigma_C=\sigma P_C/s_C$ and $\widehat\rho_C=\rho P_C/p_C$. The normalized likelihoods are $(s_C/p_C)\lambda_i$, still at most two. The supported formula shows that $\mathcal R$ restricted to $Q_C$ is exactly the ordinary reverse $\mathcal R_C$ of $\Phi_C$ at $\widehat\sigma_C$: the factors $s_C$ in the input reference and output reference cancel. Hence, with $a_C=D(\widehat\rho_C\Vert\widehat\sigma_C)-D(\Phi_C\widehat\rho_C\Vert\Phi_C\widehat\sigma_C)$ and $e_C=\|\widehat\rho_C-\mathcal R_C\Phi_C(\widehat\rho_C)\|_1$,
+
+$$
+a=\sum_{C:p_C>0}p_Ca_C,\qquad
+e=\sum_{C:p_C>0}p_Ce_C.
+\tag{435.2}
+$$
+
+The classical relative entropy between the source masses $p_C$ and reference masses $s_C$ cancels exactly between input and output. Zero source-mass blocks contribute neither loss nor residual. The residual is an orthogonal block sum on the input; coherences inside each block remain intact. Apply $e_C^2\le C_*a_C$ and weighted Cauchy–Schwarz to prove (435.1), uniformly even when some source masses tend to zero. $\square$
+

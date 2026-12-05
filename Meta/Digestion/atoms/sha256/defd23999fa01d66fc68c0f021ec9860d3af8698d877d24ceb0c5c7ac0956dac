@@ -1,0 +1,36 @@
+**Theorem 433.1 (two levels at all joint rates).** If $A$ has at most two distinct values, then
+
+$$
+e^2\le\min\left\{C_*,\ 2\left(1+\frac2{\sqrt3}\right)+64\sqrt a\right\}a,
+\qquad C_*=\frac83\left(1+\frac4{\sqrt{13}}\right).
+\tag{433.1}
+$$
+
+The estimate is uniform as $a\to0$, including a zero lower likelihood, an escaping maximum likelihood, and arbitrary joint rates of the masses and transition weights.
+
+Proof. Use precisely the two-level variables of Theorem 431.3: $\alpha>\beta\ge0$, $s=\operatorname{Tr}\sigma P$, $p=\alpha s$, $c=\sqrt{\beta/\alpha}$, $J=\operatorname{Tr}\sigma P(I-K(P))$ and $r=J/s$. Its actual entropy comparison and its two trace estimates, retaining the projected-state expression before maximizing, give
+
+$$
+\begin{aligned}
+a&\ge pr(1-c)^2(1+c),\\
+e^2&\le(1+c)\min\{\alpha,pL(r)\}\,a,\\
+L(r)&=(\sqrt r+\sqrt{4-3r})^2
+ \le\min\{16/3,\ 4+4\sqrt r\}.
+\end{aligned}
+\tag{433.2}
+$$
+
+If $c\ge3/4$, normalization gives $\alpha\le c^{-2}$, so the first coefficient is at most $(1+c)/c^2\le28/9$. If $p\le1/4$, the second coefficient is at most $8/3$. Otherwise $p>1/4$ and $c<3/4$, so (433.2) implies $r\le64a$ and $L(r)\le4+32\sqrt a$.
+
+For $L\ge4$, intersect the two affine expressions in $p$ using $\alpha=p+(1-p)/c^2$ when $c>0$; at $c=0$, $p=1$ and the coefficient is at most $L$. Thus
+
+$$
+\begin{aligned}
+(1+c)\min\{\alpha,Lp\}&\le\frac{L(1+c)}{1+(L-1)c^2},\\
+C(L):=\max_{0\le c\le1}\frac{L(1+c)}{1+(L-1)c^2}
+ &=\frac L2\left(1+\sqrt{\frac L{L-1}}\right).
+\end{aligned}
+$$
+
+The maximum occurs at $c=\sqrt{L/(L-1)}-1$. The derivative of the expression being maximized with respect to $L$ is $(1+c)(1-c^2)/[1+(L-1)c^2]^2\le2$. Hence $C(4+32\sqrt a)\le C(4)+64\sqrt a$, with $C(4)=2(1+2/\sqrt3)$. The other two cases already have smaller coefficients. Combine with (431.3). At $a=0$, Theorem 431.4 gives exact recovery. $\square$
+
