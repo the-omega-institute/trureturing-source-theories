@@ -1,0 +1,33 @@
+## 124. All physical complex rank-two states at the original Wu odds
+
+This append follows [Theory #448](https://github.com/the-omega-institute/trureturing-source-theories/pull/448). It proves strict Wu v1 (3.54) for every physical complex rank-two state at cube-root Gibbs odds $(2,16)$, with no restriction on its eigenframe or actual cold occupation. It also determines the exact fixed-occupation minimum on a closed interval of supported spectral ratios. Earlier statements about unfinished rank-two sectors describe their earlier scope; their bytes and ledger dispositions are preserved.
+
+Use warm-first order $00,01,10,11$, ordinary trace, natural logarithms and the literal matrices
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+d_t=\operatorname{diag}(1,t^3)/(1+t^3),\quad D=d_2\otimes d_{16},\quad
+\alpha=\frac{255}{1456\log2},\quad\gamma=\frac9{16388},\\
+E_t(\rho;J)=\frac9{4(1+t^3)}\left[\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right],\\
+E_w=E_2(\rho;J_w),\quad E_c=E_{16}(\rho;J_c),\quad
+\Delta(\rho)=E_w+E_c-\alpha D_{\rm rel}(\rho\Vert D),\\
+\sigma=\operatorname{Tr}_w\rho,\quad q=\sigma_{00},\quad
+w=\operatorname{Tr}\rho(J_wJ_w^\ast),\quad
+k(u,v)=(2u-v)^2(2u+v).
+\end{gathered}\tag{124.1}
+$$
+
+Every state quantified below is a complex positive semidefinite $4\times4$ matrix of trace one. Fractional powers and $x\log x$ have their continuous values at zero. The ordinary partial trace and its occupation $q$ always belong to that same state. For rank two, write its two positive eigenvalues as $(r^3,1)/T$, $T=r^3+1$, $r\ge1$; the spectral ratio $r$ is distinct from the fixed warm Gibbs odds $2$.
+
+The exact inherited inputs are pinned at [Theory #447, revision `421d8ffe00c880fb37aded0665bc8961088cc540`](https://github.com/the-omega-institute/trureturing-source-theories/tree/421d8ffe00c880fb37aded0665bc8961088cc540): [occupation-transfer Theorems 40.1 and 42.2](https://github.com/the-omega-institute/trureturing-source-theories/blob/421d8ffe00c880fb37aded0665bc8961088cc540/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md), its §44 signed estimate as explicitly recorded in [(112.1)](https://github.com/the-omega-institute/trureturing-source-theories/blob/421d8ffe00c880fb37aded0665bc8961088cc540/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#112-the-original-signed-deficit-and-a-physical-localization-example), Theorem 109.1 and its directed expansion (109.4), and Theorem 118.1 / Corollary 118.2. In the present conventions these give
+
+$$
+q\ge1/5\Longrightarrow\Delta>0,\qquad
+q\le1/5\Longrightarrow\Delta>\frac{71}{156}E_w-\frac{243}{64000},\qquad
+\frac{H_i}{4T}\ge\frac1{96}.
+\tag{124.2}
+$$
+
+The first implication combines the closed interval $[1/5,7/20]$ of Theorem 42.2 with $[7/20,1]$ of Theorem 40.1, including endpoints and nonnegative conditional warm deficits and signed gains. Their cold-first convention transports by the physical fermionic swap; the cold occupation and energy remain those in (124.1). The ordinary cold marginal is not replaced by a signed marginal. The one-qubit bound used below is Wu's Theorem 3.1 at warm odds $2$, with $\alpha(2)=9/(28\log2)>\alpha$.
+

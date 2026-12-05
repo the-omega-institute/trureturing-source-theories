@@ -1,0 +1,83 @@
+**Theorem 127.1 (variable supported spectral ratio).** Let $7/4\le r\le7/3$, $T=r^3+1$ and $\operatorname{spec}(\rho)=(r^3,1,0,0)/T$. Define
+
+$$
+\omega_r=\frac{\operatorname{diag}(1,r^3)}T,\qquad
+m_r=\frac{k(1,r)}{4T},\qquad
+G_w(r)=m_r-\alpha D_{\rm rel}(\omega_r\Vert d_2).
+$$
+
+For every complex physical eigenframe and every actual $q\in[0,1]$,
+
+$$
+E_w\ge m_r,\qquad G_w(r)\ge0,\qquad
+\Delta(\rho)\ge F(q)+G_w(r)+\frac{E_w-m_r}{20}>\frac{19}{40000}.
+\tag{127.1}
+$$
+
+The exact minimum at each fixed $r,q$ is $F(q)+G_w(r)$, attained precisely by $\omega_r\otimes|\xi\rangle\langle\xi|$ with $|\xi_0|^2=q$, including both endpoints of the ratio interval and arbitrary cold phase.
+
+Proof. Use the actual eigenframe and $W,C$ as above, now with roots $(r,1,0,0)$. Put $S=W_{12}+W_{21}$. Lemma 125.1 gives $|C_{12}|^2+|C_{21}|^2\le1-S$. The supported mixed-trace coefficient matrix is
+
+$$
+\frac1T\begin{pmatrix}272r^3&256r^2+16r\\256r+16r^2&272\end{pmatrix}.
+\tag{127.2}
+$$
+
+Writing $q=(r^3q_1+q_2)/T$, the diagonal Jensen difference is $272r^3(q_1-q_2)^2/T^2\ge0$. Since $r\ge1$, the larger off-diagonal coefficient is $(256r^2+16r)/T$. Consequently the literal signed cold energy satisfies
+
+$$
+E_c\ge\gamma[1+3823q+272q^2]-\frac{\gamma(256r^2+16r)}T(1-S).
+\tag{127.3}
+$$
+
+Set $v=19/20$, $a_f=4f=765/364$, $D_c=4\gamma(256r^2+16r)$ and define the adjusted directed costs and degree prices
+
+$$
+\ell_{ij}=v k(r_i,r_j)-a_fr_i^3+D_c\mathbf1_{\{(i,j)=(1,2),(2,1)\}},\qquad
+\mu_1=v k(1,r)-a_f+D_c,\quad\mu_2=\mu_3=\mu_4=0.
+\tag{127.4}
+$$
+
+For $s_{ij}=\ell_{ij}-\mu_i-\mu_j$, the complete list is
+
+$$
+\begin{gathered}
+s_{11}=(3v-a_f)r^3-2\mu_1,\quad s_{22}=3v-a_f,\quad s_{21}=0,\\
+s_{12}=(r-1)[v(7r^2+5r+7)-a_f(r^2+r+1)],\\
+s_{1j}=(8v-a_f)r^3-\mu_1,\quad s_{2j}=8v-a_f\quad(j=3,4),\\
+s_{i1}=vr^3-\mu_1,\quad s_{i2}=v\quad(i=3,4),\qquad
+s_{ij}=0\quad(i,j\ge3).
+\end{gathered}\tag{127.5}
+$$
+
+Every listed nonzero slack is strictly positive throughout the closed ratio interval. Indeed $k(1,r)=(2-r)^2(2+r)\le13/27$ and $D_c\le12880/4097$, whence
+
+$$
+\mu_1\le\frac{150946897}{100663290}<\frac74,\qquad
+3v-a_f=\frac{681}{910}>\frac7{10},\qquad
+r^3\ge\frac{343}{64}>5,\qquad 5v>a_f.
+\tag{127.6}
+$$
+
+These inequalities prove $s_{11}>0$, $s_{22}>0$, $s_{12}>0$ and $s_{i1}>0$ directly. Also $8v-a_f>3v-a_f>0$; the remaining row-one cross slacks are greater than $(7/10)5-7/4>0$. Thus all cells in (127.5) are accounted for.
+
+Taking the four degree sums gives $\sum_{ij}\ell_{ij}W_{ij}\ge\mu_1$. Expanding the actual warm occupation $Tw=r^3\sum_jW_{1j}+\sum_jW_{2j}$ and dividing by $4T$ yields
+
+$$
+v(E_w-m_r)\ge f(w-1/T)+\frac{\gamma(256r^2+16r)}T(1-S).
+\tag{127.7}
+$$
+
+Equality forces every positive-slack cell to vanish. Vertex one's degree equation then forces $W_{21}=1$, hence the two supported vectors are $|1\rangle\xi$, $|0\rangle\xi$ up to phases, by the same physical partial-isometry equality used in Theorem 126.1.
+
+For completeness, Theorem 109.1 gives $E_w\ge m_r$ on this whole interval. Its two paired raw costs are $A=k(1,r)$ and $B=T$, and its four triangle-plus-loop raw costs are exactly
+
+$$
+(H_1,H_2,H_3,H_4)=\left(\frac{3r^3+2}{2},\frac{2r^3+3}{2},\frac{k(1,r)+T}{2},\frac{k(1,r)+T}{2}\right).
+\tag{127.8}
+$$
+
+Since $r^3>5$ and $A\le13/27<1/2$, all five other costs exceed $A$. The exact physical warm minimum is therefore $m_r$, attained by the product stated in the theorem. Applying Wu's one-mode bound to its actual warm factor gives $m_r\ge\alpha(2)D_{\rm rel}(\omega_r\Vert d_2)$, and hence $G_w(r)\ge0$. In fact $G_w(r)=0$ exactly at $r=2$, because $\alpha(2)-\alpha=213/(1456\log2)>0$.
+
+Let $\rho_q=\omega_r\otimes|\xi\rangle\langle\xi|$ have the same cold occupation $q$ as $\rho$. The two states have exactly the same joint spectral entropy. Their logarithmic Gibbs fields therefore differ by $\alpha[D_{\rm rel}(\rho\Vert D)-D_{\rm rel}(\rho_q\Vert D)]=f(w-1/T)$. Direct product evaluation gives $\Delta(\rho_q)=F(q)+G_w(r)$ and $E_w(\rho_q)=m_r$. Subtracting that product value in (127.3), then using (127.7), gives $\Delta(\rho)-\Delta(\rho_q)\ge(1-v)(E_w-m_r)$. This proves (127.1). More precisely the difference after this final lower bound is at least $\sum s_{ij}W_{ij}/(4T)$, so equality at the minimum forces equality in (127.7) and the asserted support product. Those products attain equality directly. This proves the complete equality characterization. $\square$
+

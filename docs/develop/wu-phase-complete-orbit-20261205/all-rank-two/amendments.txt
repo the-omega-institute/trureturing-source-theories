@@ -1,0 +1,46 @@
+Publication integration amendments; 5 December 2026.
+
+1. Preserve proof.txt and all-rank-two.txt byte exactly as author research.
+The publication gives the short valid three-square CAR proof. The supplied
+Pro audit alleges the preceding L-expansion is false, but misquotes it:
+the author has -d*x*conjugate(L), not -conjugate(d)*x*conjugate(L).
+Exact expansion in all sixteen real variables proves the literal original
+formula, as well as the three-square identity. For the Pro example
+u=(0,0,1,i), v=(1,i,0,0), both actual S and the original formula equal 4;
+only the altered conjugation gives 0. The audit objection therefore does
+not identify a source defect. replay.py verifies these assertions exactly.
+No further Pro verdict is invented or required to replace the algebra.
+
+2. The independently audited earlier all-rank-two variant undercounts two
+triangle-plus-loop raw costs. The current supplied all-rank-two.txt already
+contains the exact correction. The exact list from inherited (109.2), for roots (r,1,0,0), is
+(3r^3+2)/2, (2r^3+3)/2, and twice (k(1,r)+r^3+1)/2.
+The audited variant's smaller first entries were still valid lower bounds, so its
+comparison and theorem survive. The publication uses the exact list.
+The replay checks all five differences from the A pairing on the entire
+closed ratio interval using exact positive Bernstein coefficients.
+
+3. The author's replay.py asserts mutable canonical HEAD equals its
+historical pin 421d8ffe00c880fb37aded0665bc8961088cc540. Canonical dev
+has legitimately advanced. thermal-replay-pinned.py retains every math
+check but reads the three immutable git blobs at that exact pin, without
+rewinding, changing, or cloning any repository. Its fresh output is retained.
+The original script/output remain byte-preserved, with this portability
+qualification; no run of the unmodified old-HEAD guard is claimed.
+
+4. The Pro request/answer jointly discusses a thin spectral tail. That
+higher-rank line is reserved for separate review and delivery. Only the
+rank-two audit excerpt is published here, with the complete local raw
+stream hash and terminal metadata in audit-receipt.json. Neither the tail
+proof nor the decision/filter transfers supplies a premise or new claim.
+
+5. Independent review.txt and its runner result name input hash f6012ed2...
+while the final independent replay-output.txt records the current fe052c55...
+input. Replacing only (3r³+2)/2, (3+2r³)/2 in the current author text by
+(3r³+1)/2, (3+r³)/2 reconstructs the claimed audited bytes exactly. Those
+bytes are preserved as audited-ratio-input.txt, verified against the full
+recorded SHA256. The audit review itself calls the smaller triangle list
+exact; that wording is inaccurate, although its >=1/8 lower bound remains
+valid for the exact costs. The publication and its replay independently
+derive all four exact costs from inherited (109.2). The independent verdict
+is retained verbatim, with this precise qualification, not rewritten.

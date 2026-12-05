@@ -1,0 +1,125 @@
+Strict Wu positivity for every rank-two density at root odds (2,16)
+
+Use the two literal complex CAR jumps e⊗I and Z⊗e and original
+cubic deficit Δ in proof.txt. For any trace-one rank-two density
+with supported roots (r,1) up to common scale, write T=r³+1,
+m_r=k(1,r)/(4T) for k(u,v)=(2u−v)²(2u+v), and
+ω_r=diag(1,r³)/T for the warm diagonal spectral law. Put
+  G_w(r)=m_r−α D_rel(ω_r||d_2).
+For every 7/4≤r≤7/3 the full complex orbit satisfies
+  Δ(ρ) ≥ F(q)+G_w(r)+(E_w(ρ)−m_r)/20,                  (1)
+where F(q)=γ−α log(4097/4096)−γ(352/91)q+272γ q²
+is the physical pure-cold deficit at empty occupation q.
+Here E_w≥m_r on the orbit. For every fixed physical q in [0,1]
+the minimum is exactly F(q)+G_w(r). Its minimizing states
+are precisely ω_r⊗|ξ><ξ| with |ξ_0|²=q. In particular this
+entire band of supported ratios has Δ>19/40000. The remaining
+rank-two spectra have Δ>0 by the published spectral and
+occupation reductions. Thus every rank-two state, with
+arbitrary complex entries and arbitrary q, has strict original
+deficit at this exact odds pair.
+
+1. Simultaneous cold cross-amplitude and warm orbit bound
+
+Choose spectral frame with decreasing roots (r,1,0,0).
+For the actual warm jump K let W_ij=|K_ij|² and S=W_12+W_21.
+The exact four equations Σ_j(W_ij+W_ji)=1 hold. The literal
+two-mode CAR inequality (L1) of proof.txt on the two supported
+eigenvectors bounds the off-diagonal signed cold compression:
+  |C_12|²+|C_21|²≤1−S.
+Its all-complex proof is an expansion of the two signed
+amplitudes and Cauchy–Schwarz, including the actual parity sign.
+On support indices, the cold diagonal terms again total
+at most 272q(1−q). Indeed the weights are r³/T and 1/T,
+the diagonal compression obeys |C_ii|²≤q_i(1−q_i),
+and q=(r³q_1+q_2)/T. The larger off-diagonal coefficient
+of the two cold mixed traces is (256r²+16r)/T, since r≥1.
+Consequently
+  E_c(ρ)≥ γ[1+3823 q+272q²]−γ (256r²+16r)(1−S)/T.     (2)
+All weights arise from the fixed supported eigenvalues.
+
+Let f=α log8=765/1456, a_f=4f=765/364,
+v=19/20, and D_c=4γ(256r²+16r).
+The warm adjusted raw cost is
+  l_ij=v k(r_i,r_j)−a_f r_i³+D_c 1_{(i,j)=(1,2) or (2,1)}.
+Here r_i³ is zero in the two null rows. Choose degree prices
+μ_1=v k(1,r)−a_f+D_c and μ_2=μ_3=μ_4=0.
+Define slacks s_ij=l_ij−μ_i−μ_j. They are zero on 21
+and on the bottom-right null group, and strictly positive
+on every other cell throughout the closed ratio interval.
+
+To check this, k(1,r)≤13/27 and D_c≤12880/4097, so
+μ_1<7/4. Also 3v−a_f>7/10 and r³≥(7/4)³>5.
+Thus s_11=(3v−a_f)r³−2μ_1>0, s_22=3v−a_f>0.
+The cells 12 satisfy
+  s_12=(r−1)[v(7r²+5r+7)−a_f(r²+r+1)]>0,
+because 5v>a_f and r>1. On cross entries from rows 1,2
+toward the null group, the coefficients are
+s_1j=(8v−a_f)r³−μ_1 and s_2j=8v−a_f,
+both positive by the 11 and 22 inequalities. In the
+reverse direction s_i1=v r³−μ_1>0 and s_i2=v>0.
+This verifies all possible cells.
+
+The four degree equations give Σ l_ij W_ij≥μ_1. Expanding
+w=(r³ Σ_j W_1j+Σ_j W_2j)/T and dividing by 4T yields
+  v(E_w−m_r) ≥ f(w−1/T)+γ(256r²+16r)(1−S)/T.          (3)
+Equality in (3) forces S=W_21=1 by the first degree equation,
+since every other cell incident on vertex 1 has positive slack.
+The partial isometry equality |<v_support,J_w u_support>|=1
+then gives the two support vectors |1>ξ and |0>ξ up to phases.
+
+2. Exact physical reduction at given r and q
+
+At the actual joint spectrum, the warm-pure-cold product
+ω_r⊗|ξ><ξ| and ρ share the same spectral entropy. Their
+entropy fields differ by f(w−1/T) after multiplication
+by α, since their cold occupation is the same q. The
+product's warm energy is m_r and its cold mixed traces
+reach the diagonal term in (2) with S=1. Combining (2)–(3)
+therefore gives (1), using the direct product entropy split.
+The six-cost result of Theorem 109.1 gives E_w≥m_r throughout
+this interval: the adjusted inequality (3) already gives
+the required fixed-q comparison up to its excess term,
+but for clarity the independent orbit-minimum verification
+is furnished explicitly below.
+
+With r_i=(r,1,0,0) the paired A cost is k(1,r)≤13/27.
+The other pairing costs r³+1≥6. The four normalized triangle
+raw costs are (3r³+2)/2, (3+2r³)/2, and two copies of
+(k(1,r)+r³+1)/2. Each exceeds 13/27. Thus the physical
+six-cost minimum is exactly m_r and is attained at the
+declared product. Equality in (1) requires equality in
+(3), so the support vectors above prove precisely the
+minimizer characterization. Wu's one-mode bound on the
+actual warm qubit gives m_r≥α(2)D_rel(ω_r||d_2) with
+α(2)>α, so G_w(r)≥0. The exact rational lower bound
+F(q)>19/40000 comes from proof.txt.
+
+3. Exhausting all rank-two spectral ratios
+
+For physical q≥1/5, occupation-transfer §§40,42 give strict
+positivity. For q≤1/5, a hypothetical Δ≤0 must have
+E_w<h_* =9477/1136000 by §44, and the uniform triangle floor
+of Theorem 118.1 is 1/96>h_*. The normalized A cost is
+k(1,r)/(4T). The other pairing at rank two has cost 1/4
+after normalization. Thus the six-cost bound forces
+k(1,r)/(4T)<h_* at this very rank-two spectrum.
+Writing x=1/r makes this f_A(x)=(2x−1)²(2x+1)/(4(1+x³)).
+It decreases to x=1/2 and increases afterwards by its exact
+derivative (2x−1)(2x³+3x²+12x+2)/(4(1+x³)²).
+Both endpoints x=3/7 and x=4/7 give f_A(x)>h_*.
+Hence 3/7<x<4/7 and 7/4<r<7/3. The exact theorem (1)
+contradicts Δ≤0 for that state. Rank one is already covered
+by the inherited large-purity cut (Theorem 43.1 in the
+lower occupation range and the same higher-occupation
+theorems). The first unhandled ranks are three and four.
+
+Attribution. The rank-two exact thermal proof and physical
+CAR transition inequality are from paired-rank-two-frontier
+worker proof.txt. The variable-ratio adjusted degree
+certificate and full rank-two exclusion are derived here.
+Original normalization is Wu v1 (3.54)–(3.55) and Theorem 3.1.
+Use theory commit 421d8ffe00c880fb37aded0665bc8961088cc540
+for the inherited occupation, physical spectrum and triangle
+proofs. The full rank-three and rank-four original inequality,
+and the unrestricted unequal-odds conjecture, remain open.

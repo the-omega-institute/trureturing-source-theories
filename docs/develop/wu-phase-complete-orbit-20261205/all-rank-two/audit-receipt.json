@@ -1,0 +1,49 @@
+{
+  "inherited_theory_pin": "421d8ffe00c880fb37aded0665bc8961088cc540",
+  "independent_audit": {
+    "verdict": "approve",
+    "input_sha256": {
+      "all-rank-two.txt": "f6012ed266988b84c3cdd89ac2a34b12e391f6487012618d9038400eae61bffc",
+      "thermal_proof.txt": "e23d3f2e55fb1c8cd09d430b395315b54da35540b938564fd7d9e1a4c3d3f4b2"
+    },
+    "terminal_exit": 0,
+    "normalization_and_all_q_review": true,
+    "source_variant_resolved": "audited-ratio-input.txt reconstructs the audited variant byte-exactly by its hash; current all-rank-two.txt and publication use the exact first two triangle costs; the smaller audited values remain valid lower bounds"
+  },
+  "pro": {
+    "task_id": "3fb75504-40a3-42da-9b3f-8e1514bf521d",
+    "observed_model": "gpt_6_pro",
+    "observed_effort": "pro",
+    "finish_reason": "stop",
+    "stream_DONE": true,
+    "complete_raw_stream_sha256": "c89d179784328cc60490ac337648ea41722504656a185d85138cbe3b834a7f0d",
+    "complete_request_sha256": "cbd4e99d44bc6eb14353aaae10827497a34f6bf4c1432de51ea4feeaea1b8b23",
+    "public_excerpt": "oracle-rank-two-audit.txt",
+    "excerpt_sections": [
+      "introduction and 1-5",
+      "final mathematical conclusion"
+    ],
+    "verdict": "rank-two proof sound conditional on inherited suppliers; alleged CAR defect is a misquotation resolved by exact replay",
+    "reserved_tail_omitted": true
+  },
+  "source_and_evidence_sha256": {
+    "all-rank-two.txt": "fe052c5538736e0e1847c3142a33eec1d5bfd162e34fc4c09f2fd6c815604030",
+    "amendments.txt": "3939a207a6a791e6df5bb75cff80acd585615f49112c5c4ec27105e663c0c848",
+    "audited-ratio-input.txt": "f6012ed266988b84c3cdd89ac2a34b12e391f6487012618d9038400eae61bffc",
+    "independent-audit.txt": "4a63d2f9e5ab556224a62f4fce4a8238a6e15ec90697ac498b48f84deb758b40",
+    "independent-replay-output.txt": "79bde152c2992836deb7d293317e8ef08e4c31d0852a619556e4312435f24400",
+    "independent-replay.py": "51abdae83df535992458b7b9c0e42682398b4407b3ddc80c80fbfa249a2e70e1",
+    "oracle-rank-two-audit.txt": "5f81fd3a6cc83ad48ed80436ca11bba17fcb5f1d561a567cd5b2ffced8ab2307",
+    "pinned-sections.txt": "56c65dd89eaa0496b6bd840f35d5a98f256fd399cd7ac019d9c5fddf5503dcb0",
+    "proof.txt": "e23d3f2e55fb1c8cd09d430b395315b54da35540b938564fd7d9e1a4c3d3f4b2",
+    "replay-output.txt": "417db58fbc4a9cb543426993d59deaf986d6e93fe6251391f7ef209b20f2ac12",
+    "replay.py": "1e4918b3e098d27d6dd4f5821b9f78e5a8844296e02e8a415a502c160c322bc8",
+    "thermal-replay-original-output.txt": "c4c40047c19810f3dcb32a99c6de945eaddbed42ffd34ac1ffadf67a135c11d5",
+    "thermal-replay-original.py": "e6380560db8d4dc5ae01e0a42a8c39e370b2076ba55b6515fba2e5f82bedd366",
+    "thermal-replay-output.txt": "8b6eb2b69519db071c981adbf828dca8244990591693477b0d323fee63244ca3",
+    "thermal-replay-pinned.py": "26a0edde715da3c4e0c97e7a869bc9e46b8ad9778e036b5e9c46f055ae6d71af",
+    "wu-v1-equations.txt": "1e7797925788d4ab3e794066f6962edcebbf26abd09ff780969e2ad159562987"
+  },
+  "replay_scope": "exact symbolic identities, positive Bernstein certificates on the closed ratio interval, rational endpoints; finite fixtures do not replace the universal analytic proofs",
+  "formalization": "outstanding; no Lean or kernel acceptance"
+}

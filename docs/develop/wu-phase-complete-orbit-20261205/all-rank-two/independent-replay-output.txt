@@ -1,0 +1,41 @@
+Immutable Theory pin: 421d8ffe00c880fb37aded0665bc8961088cc540
+Observed mutable checkout HEAD: 7e5c56ff2a8ccf2eeab6236a4d29ae1bf66364ab
+Pinned blob SHA256: WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md 63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6
+Pinned blob SHA256: WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md 4646f1cd059e640a57a81ec896d06fe0d385819c68e3d1a3263d0915241010af
+Pinned blob SHA256: WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511
+Reviewed proof SHA256: proof.txt e23d3f2e55fb1c8cd09d430b395315b54da35540b938564fd7d9e1a4c3d3f4b2
+Reviewed proof SHA256: all-rank-two.txt fe052c5538736e0e1847c3142a33eec1d5bfd162e34fc4c09f2fd6c815604030
+PASS literal CAR jumps and fermionic swap preserve actual cold q
+PASS all-complex transition: full 16-real-variable polynomial = three squares
+PASS adjusted degree certificate: only zero cells are 21 and the null block
+Uniform mu1 upper bound = 150946897/100663290 <7/4; 3v-af = 681/910 >7/10
+PASS independent unadjusted dual certificate Ew >= k(1,r)/(4T)
+PASS thermal W1, W2, signed W3 consequence and B=62189/1491308>0
+PASS physical cold weights and Jensen square; alpha(2)-alpha(16)=213/(1456 log2)>0
+PASS exact F floor: 36097261857/75597528301568 >19/40000; rational excess = 117772446097/47248455188480000
+PASS rank-one warm floor > 2601413/12719616 >1/5, plus cold F(q)>19/40000
+PASS ratio endpoints: 13/1480 and 15/1628 > 9477/1136000
+Endpoint strict gaps: 18551/42032000 402861/462352000
+Rank-two triangles in fact have normalized cost >=1/8 (stronger than inherited 1/96)
+PASS additional uniform all-rank-two floor Delta > 72/2560625
+PASS exact physical fixture: 7/4 product q= 9/25 Ew-m= 0 signed-minus-unsigned= 0 comparison_gap= 0
+PASS exact physical fixture: 7/4 complex q= 4148596528/10690109375 Ew-m= 144371519401/1069010937500 signed-minus-unsigned= -14145357348864/1094934452734375 comparison_gap= 33445682667608169225613651/340848698974383208984375000
+PASS exact physical fixture: 2 product q= 9/25 Ew-m= 0 signed-minus-unsigned= 0 comparison_gap= 0
+PASS exact physical fixture: 2 complex q= 92067536/236390625 Ew-m= 359125493/2626562500 signed-minus-unsigned= -32847593472/2690256640625 comparison_gap= 257848967537559298313/2645558026541015625000
+PASS exact physical fixture: 7/3 product q= 9/25 Ew-m= 0 signed-minus-unsigned= 0 comparison_gap= 0
+PASS exact physical fixture: 7/3 complex q= 379619728/971828125 Ew-m= 6617079683/48591406250 signed-minus-unsigned= -1135418425344/99539495703125 comparison_gap= 33561902463078709457572/352116424560313232421875
+Pinned inherited replay SHA256: docs/develop/wu-cold-small-occupation-20261202/replay.py e5d85bd5828d645572c6adc9bd0a9c323bd76b0c79f9224e3f0d715d986f10b3
+PASS: both uniform cold cuts, 198 bulk cells, warm cuts, and Gibbs-pinch obstruction
+Pinned inherited replay SHA256: docs/develop/wu-interior-low-warm-occupation-20261202/replay.py 627a5521cab41935464d4eeb99fd02410d386a23459171fc51855883efdf8bcc
+q*=1/5: tangent minimum > 7/5000.
+q*=21/100: tangent minimum > 1/50.
+Faithful complex fixture verified, including both pinches.
+Theory #206 signed test < -0.0029.
+Theory #194 statewise warm-ray test > 0.01.
+New signed test with row Pinsker > 0.0058.
+New signed test with mutual information > 0.0072.
+Direct CAR deficit > 0.023.
+PASS exact rational constants in inherited upper-q sector [7/20,1]
+Original local Wu v1 HTML SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892
+ALL INDEPENDENT EXACT AUDIT CHECKS PASSED.
+Universal conclusions additionally use the analytic arguments in review.txt.
