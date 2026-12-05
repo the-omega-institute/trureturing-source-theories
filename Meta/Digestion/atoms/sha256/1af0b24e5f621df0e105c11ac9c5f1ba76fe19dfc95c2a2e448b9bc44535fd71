@@ -1,0 +1,4 @@
+## 237. Chernoff parameter at a newly positive eigenvalue
+
+Use the densities $\rho_+,\rho_-$ of §234 on the fixed no-vacuum space, and put $A_\varepsilon=(1-\varepsilon)\rho_++\varepsilon I_3/3$ and $B_\varepsilon=(1-\varepsilon)\rho_-+\varepsilon I_3/3$. For $0<\varepsilon<1$ both are faithful on this three-dimensional space. The two one-mode marginals still agree between labels. Their common purity is $(1-\varepsilon)^2/2+(2\varepsilon-\varepsilon^2)/3$.
+

@@ -1,0 +1,264 @@
+VERDICT: APPROVE
+
+I independently audited ../joint-support-testing.txt end to end, including
+its dependency ../support-opening-chernoff.txt and the physical pair at the
+requested predecessor pin. I found no substantive mathematical error. The
+finite projection proves the claimed dimension-independent comparison with
+a constant depending on the retained B-layer count. The polynomial order,
+integer thresholds, critical drift, and comparison with the fixed-epsilon
+Chernoff exponent all follow. This is an unrestricted-measurement result;
+the new triangular-array projection is not claimed to preserve parity.
+
+Audited target SHA256:
+aa21611ef8819879a147e86ee5707999be7fee878a1fe2f0826d23631eb3a721
+Dependency support-opening-chernoff.txt SHA256:
+9b2b4b94ee8248e1bd10e5b720bd0b956377a63e917ebed8cd0410c6db047444
+
+1. Predecessor verification and physical pair
+
+The pin belongs to the-omega-institute/trureturing-source-theories, not the
+main trureturing repository. I read its exact committed manuscript through
+local read-only Git with lazy fetching disabled:
+  56a87d571d4a12b1cad77935bbc28ced064cc9f5
+  docs/develop/theory/ContextualSpacetimeQuantum/
+    WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md
+Full pinned manuscript SHA256:
+70c95be20a98aabe7469853e043576468bd85abee8d51e58bf0104837dc35f0a
+
+GitHub PR metadata identifies d99f5dbb254c6bc501481c6615d66e50c25fc233
+as merged Theory #468 and the requested pin as merged Theory #469. The
+pin's sole parent is exactly that #468 merge. Proposition 233.2 defines
+the two equal-purity states with common diagonal 1/3, common u_j,g
+coherences +1/6, and u_1,u_2 coherence +/-1/6. Theorem 234.1 gives
+  rho_+ = I_3/6 + |v_+><v_+|/2,
+  rho_- = (I_3-|v_-><v_-|)/2,
+  v_+=(1,1,1)/sqrt(3), v_-=(1,1,-1)/sqrt(3).
+Thus the squared overlap is exactly 1/9. Section 236, added by #469,
+corrects a malformed temperature symbol in a different marginal-omission
+example to p=2, beta=(0,0); it changes neither this pair nor its testing
+claim. I preserved the relevant pinned text in
+pinned-predecessor-excerpt.txt and did not consult other review seats.
+
+Common mixing with epsilon I_3/3 gives precisely the four displayed
+eigenvalues a_e,b_e,c_e,d_e. An exact symbolic calculation in the embedded
+four-dimensional physical basis verifies that each ordinary qubit
+marginal, for both labels, is
+  [[1/3,(1-e)/6],[(1-e)/6,2/3]].
+The two signed CAR restrictions also agree; the sign on the second jump
+does not change that equality. Both purities are
+  1/2 - e/3 + e^2/6.
+Adaptive selection of one marginal from each independent copy therefore
+has identical conditional laws under both labels, also if the retained
+one-mode registers are subsequently processed together. The error 1/2
+is justified. The pinned physical model expressly permits the input
+coherences between parity sectors; no extra input superselection condition
+should be imposed on this audit.
+
+2. Finite-layer projection and every operator bound (target lines 10-24)
+
+For any effect 0<=T<=I, choose complete eigenbases e_i,f_j and expand
+  <e_i,f_j>=<e_i,T f_j>+<e_i,(I-T)f_j>.
+Weighting the squared-modulus inequality by min(a_i,b_j), then using a_i
+on the first summand and b_j on the second, gives
+  L <= 2 Tr(A T^2)+2 Tr(B(I-T)^2) <= 4 R(T).
+This handles degeneracies and zero eigenvalues by a full eigenbasis and
+then regrouping into spectral projections. No dimension or layer factor
+enters this lower bound.
+
+The compression in the definition of R_j is explicitly on ran Q_j.
+Consequently R_j<=Q_j, and it does not inadvertently include zero
+eigenvectors outside that space. For v_j in its range,
+  ||F_j v_j||^2 <= delta ||v_j||^2.
+Orthogonality between distinct B layers makes the addition map V an
+isometry. The triangle and Cauchy-Schwarz inequalities give
+  ||U-V|| <= sqrt(J delta)=1/4.
+Hence U has smallest nonzero singular value at least 3/4. On its range,
+UU* has eigenvalues at least 9/16, so T<=16 UU*/9 as stated. This remains
+valid for the zero-dimensional domain, when both sides are zero.
+
+The identity needed for the A estimate is
+  UU* = sum_j (I-F_j) R_j (I-F_j).
+Replacing R_j by Q_j is a positive-operator inequality under each
+congruence. Positivity of A preserves it after taking trace. Cyclicity and
+commutation of A with F_j then give exactly
+  Tr(AT) <= (16/9) sum_{j,i:a_i<=b_j} a_i Tr(P_i Q_j).
+No commutation between A and Q_j is used.
+
+For a kept basis vector v, (I-F_j)v is a candidate in ran T. The best
+approximation property of an orthogonal projection gives
+  ||(I-T)v|| <= ||F_j v||,
+with no factor 2. The kept contribution to Tr(Q_j(I-T)) is at most
+Tr(R_j F_j)<=Tr(Q_j F_j). Every removed unit vector contributes at most
+one, and the number removed is at most
+  delta^(-1) Tr(Q_j F_j Q_j)=16J Tr(Q_j F_j).
+This proves the coefficient 1+16J. Equality at an A eigenvalue b_j is
+correctly included on the A-low side by the strict definition of F_j.
+Equality at a compression eigenvalue delta is correctly retained.
+
+Writing L_low and L_high for the retained a_i<=b_j and a_i>b_j terms,
+the construction actually proves the sharper bound
+  R(T) <= [(16/9)L_low+(1+16J)L_high+Tr(B-B')]/2.
+Since J>=1, this implies the printed bound with (1+16J)L(A,B'). Every
+discarded B component costs at most its trace. The claimed comparison is
+therefore valid in arbitrary finite dimension, independently of the
+number of A eigenvalues. T and I-T are genuine orthogonal projections.
+
+3. Exact binomial identity and constants (target lines 28-36)
+
+The physical overlap table, with rows the exceptional A line and its
+rank-two complement and columns P,C, is exactly
+  [[8/9,1/9],[10/9,8/9]].
+In particular the rank-two multiplicities are already included. It yields
+  m_e=(7-e)/9, n_e=(2+e)/9,
+  p_e=8(2-e)/[3(7-e)], q_e=(2-e)/[3(2+e)].
+At e=0 these are 7/9,2/9,16/21,1/3. The A-weighted generating polynomial
+for a fixed arrangement of j C positions is
+  [(8/9)a_e z+(10/9)b_e]^(N-j)
+    [(1/9)a_e z+(8/9)b_e]^j.
+After normalization by m_e^(N-j)n_e^j this is exactly the generating
+function of the sum of the two independent binomials in the text.
+There are binom(N,j) orthogonal arrangements. Weighting each A spectral
+value alpha by min(1,mu/alpha) proves the displayed exact layer formula;
+there is no lost factor 2 or erroneous Bernoulli parameter.
+
+At zero, log(c_0/b_0)=log3 and log(a_0/b_0)=log4; log d_e=-sigma_N N-log3
+is exact. Thus, uniformly over 0<=K<=N for each fixed j,
+  log(mu/alpha)=N(tau-j sigma_N)-(K-Np)log4+j log(2/3)+O(Ne).
+The constant j log(2/3), its sign, and the centering p=16/21 are correct.
+The nonzero coefficients are smooth at e=0, so the remainder is uniform
+for sigma_N>=sigma_min>0, even without an upper bound on sigma_N.
+
+The normalization is
+  binom(N,j)m_e^(N-j)n_e^j
+    ~ (7/9)^N N^j (2/7)^j/j!.
+The n/m ratio is 2/7, not 2/9. The fixed j C trials shift the mean of K
+by j(q-p)+o(1)=-3j/7+o(1). This is O(1) and does not change the centered
+normal limit. The limiting variance per trial is
+  p(1-p)=80/441.
+
+Numerically tau=0.0423880135291457>0, and its positivity follows exactly
+from 3^21-4^16=6165385907>0. For fixed sigma, the expectation tends to one
+if j sigma<tau and is exponentially small if j sigma>tau, by a bounded
+Bernoulli deviation bound away from the mean. At equality it tends to
+1/2. The constant shift and any binomial lattice rounding disappear on
+the sqrt(N) scale, and the normal limit has no atom at the threshold.
+The exponentially damped part of min(1,exp(log(mu/alpha))) on the negative
+side contributes no extra limiting constant.
+
+4. B tail, exact integer thresholds, and uniformity (lines 38-46)
+
+Under B_e the probability of a C position is d_e, while the probability
+of the entire rank-two P space is 2c_e=1-d_e. Accordingly
+  Tr(B Q_j)=binom(N,j)(1-d_e)^(N-j)d_e^j.
+The discarded trace is the probability that at least M+1 independent
+positions are C. The union bound over subsets of size M+1 proves
+  Tr(B-B') <= binom(N,M+1)d_e^(M+1).
+No additional 2^(N-j) belongs on the right: that multiplicity has already
+been absorbed into 1-d_e. Also L(A,B-B')<=Tr(B-B') term by term.
+
+With h=log(9/7)=0.251314428280906 and (M+1)sigma>h, the tail divided by
+(7/9)^N tends to zero exponentially up to a fixed polynomial. Thus only
+finitely many j must be controlled. The leading index is exactly
+  k=floor(tau/sigma).
+At an integer ratio the kth layer survives with the positive factor 1/2;
+the leading power does not drop to k-1. For k=0 the leading layer is j=0
+and its factor is one. The complete classical overlap is therefore
+  L ~ (7/9)^N N^k (2/7)^k/k! times theta,
+with precisely the theta printed in the target. Together with section 2
+this proves the stated Theta_sigma order of the optimal quantum error.
+It does not identify its exact leading constant, and the text correctly
+reserves the displayed asymptotic constant for L.
+
+For arbitrary sigma_N>=sigma_min, choose the fixed M by the printed strict
+inequality. The j=0 layer is uniformly asymptotic to (7/9)^N, because
+Ne<=N exp(-sigma_min N) tends uniformly to zero and its positive threshold
+gap tau persists. If S_N=sum_{j=0}^M L_{N,j}, the tail is eventually at
+most S_N, uniformly in such sequences. In particular explicit valid
+eventual constants are
+  S_N/4 <= R*_N <= [1+8(M+1)] S_N.
+The onset may depend on sigma_min and M; the multiplicative constants
+depend only on M. No moving floor formula outside a critical window is
+silently assumed.
+
+For sigma_N=tau/k+d/sqrt(N)+o(N^(-1/2)),
+  log(mu_{N,k}/alpha)/sqrt(N)
+    =-k d-log4 (K-Np)/sqrt(N)+o(1).
+Consequently the normalized expectation tends to
+  Phi(-k d/[log4 sqrt(p(1-p))]).
+The minus sign and factor k are correct. The denominator is
+  (4 sqrt(5)/21)log4 = 0.590447319674041.
+Positive drift suppresses the kth layer. Every finite d gives a strictly
+positive limit, so the kth power persists throughout the stated window.
+The lower layers remain subleading, and the higher layers retain a fixed
+negative exponential gap.
+
+5. Fixed-epsilon Chernoff comparison (target line 50)
+
+I also checked the dependency rather than assuming its expansion. The
+same overlap table gives its four-term moment exactly. At e=0 its regular
+part is
+  A_0(t)=(16/27)(3/4)^t+(5/27)3^t,
+so A_0(0)=7/9, B_0(0)=2/9, and
+  a=A_0'(0)=[5log3-16log(4/3)]/27=(7/9)tau>0.
+Convexity and uniform convergence of these regular derivatives justify
+the localization t=O(log L/L). The derivative at t=0 is negative for
+small e because of -L B_e(0); the derivative at t=1 is positive (it is
+D(B_e||A_e)). Strict convexity gives a unique interior minimum. The
+displayed stationarity equation and Taylor expansion then give exactly
+  C_e=h-(tau/L)[log L+log(2/(7tau))+1]+o(1/L),
+  L=log(3/e).
+The use of the fixed-epsilon i.i.d. quantum Chernoff theorem for the name
+and interpretation of C_e is standard; the triangular-array risk proof
+does not invoke a uniform version of that theorem.
+
+For e=exp(-sigma N) and fixed sigma>0, N/L tends to 1/sigma. Therefore
+the little-o remainder contributes o(1) after multiplication by N, not
+an uncontrolled power of N. In fact the slightly stronger substitution
+is
+  exp(-N C_{epsilon_N})
+    ~ (7/9)^N N^(tau/sigma)
+       [2 exp(1) sigma/(7tau)]^(tau/sigma).
+This verifies the claimed order and makes its finite positive constant
+explicit. Dividing the proved quantum Theta order by this expression
+gives exactly N^(floor(tau/sigma)-tau/sigma) up to positive finite factors.
+It vanishes at each noninteger ratio and is of constant order at integer
+ratios. This is a comparison with the exponent expression; it makes no
+unjustified claim about an i.i.d. error prefactor.
+
+6. Independent replay and limitations
+
+audit_replay.py uses exact SymPy rationals for the physical pair,
+marginals, purity, overlap table, a/m identity, a compression cutoff tie,
+18 full tensor-projector/layer identities (N=1,2,3; e=1/5,1/100), and
+110 B-tail inequalities. It constructs the finite-layer projection from
+scratch on 108 matrix cases through dimension 32 with up to five retained
+B layers. These include commuting, near-commuting, Haar complex frames,
+degeneracies, exact eigenvalue ties, zero A eigenvalues and six empty
+domains. It checks U*U, the Loewner bound for T, the separate A and B error
+bounds, the combined estimate, and the lower bound against the exact
+finite Helstrom risk. Observed negative numerical slacks were at most
+5e-16, consistent with rounding.
+
+The replay also evaluates binomial expectations at fixed noninteger and
+integer ratios, checks nine finite critical-drift cases (k=1,2,3 and
+d=-0.2,0,0.2), and independently minimizes the exact log Chernoff moment
+to test the substituted constant. Log d=-sigma N-log3 is retained even
+when epsilon underflows in floating point. Complete results are in
+replay-output.json. All checks passed. These finite computations support
+the analytic audit; they are not substitutes for its arbitrary-dimension
+or limiting arguments. No Lean/kernel build or new parity-constrained
+triangular-array theorem is claimed.
+
+One nonblocking editorial point: e_N is used for the risk in the opening
+and appears again as the state-opening parameter in line 28. Using R*_N
+for risk and epsilon_N for the mixing parameter would remove this symbol
+collision. The explicit epsilon_N=exp(-sigma_N N) convention elsewhere
+makes the intended mathematics clear.
+
+I changed no original source, built nothing, started no workers, and made
+no repository publication. All new review and replay files are confined
+to this seat; only the expressly required result envelope and completion
+sentinel are placed in the runner attempt directory. No worktree or
+downloaded package was created. The retained script, JSON, pinned excerpt
+and this review are the requested audit evidence, not disposable build
+or staging artifacts.

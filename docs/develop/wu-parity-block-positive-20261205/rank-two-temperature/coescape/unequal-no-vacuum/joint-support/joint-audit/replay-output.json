@@ -1,0 +1,70 @@
+{
+  "command": "python3 replay.py > replay-output.json",
+  "exact_assertions": 73,
+  "finite_spectral_overlap_cases": [
+    {
+      "L": "17/27",
+      "N": 1,
+      "epsilon": "0"
+    },
+    {
+      "L": "77/117",
+      "N": 1,
+      "epsilon": "1/13"
+    },
+    {
+      "L": "19/27",
+      "N": 1,
+      "epsilon": "1/5"
+    },
+    {
+      "L": "22/27",
+      "N": 1,
+      "epsilon": "1/2"
+    },
+    {
+      "L": "329/729",
+      "N": 2,
+      "epsilon": "0"
+    },
+    {
+      "L": "20747/41067",
+      "N": 2,
+      "epsilon": "1/13"
+    },
+    {
+      "L": "2141/3645",
+      "N": 2,
+      "epsilon": "1/5"
+    },
+    {
+      "L": "61/81",
+      "N": 2,
+      "epsilon": "1/2"
+    },
+    {
+      "L": "6893/19683",
+      "N": 3,
+      "epsilon": "0"
+    },
+    {
+      "L": "2043719/4804839",
+      "N": 3,
+      "epsilon": "1/13"
+    },
+    {
+      "L": "50831/98415",
+      "N": 3,
+      "epsilon": "1/5"
+    },
+    {
+      "L": "56467/78732",
+      "N": 3,
+      "epsilon": "1/2"
+    }
+  ],
+  "scope": "Exact finite identities and a noncommuting filtering fixture. The all-N measurement bound and limit proof are analytic in review.txt.",
+  "source_sha256": "9b2b4b94ee8248e1bd10e5b720bd0b956377a63e917ebed8cd0410c6db047444",
+  "status": "PASS",
+  "sympy_version": "1.14.0"
+}

@@ -1,0 +1,18 @@
+**Lemma 238.1 (finite-layer projection).** Let $A=\sum_i a_i P_i$ and $B=\sum_j b_jQ_j$ be finite-dimensional density matrices. Use positive $B$ layers to form $B'=\sum_{j\in I} b_jQ_j$, with $J=|I|\ge1$. For these decompositions set $\mathcal L(A,B)=\sum_{i,j}\min(a_i,b_j)\operatorname{Tr}(P_iQ_j)$, and define $\mathcal L(A,B')$ by keeping the selected $j$. With the decision for $B$ on effect $T$ and equal-prior risk $R(T)$, there is a binary projection satisfying
+$$
+\frac14\mathcal L(A,B)\ \le\ \inf_T R(T)\ \le\ R(T_{\rm proj})\
+\le\frac12\left[(1+16J)\mathcal L(A,B')+\operatorname{Tr}(B-B')\right].
+$$
+
+Proof. For each pair of eigenvectors split their inner product into the matrix elements of $T$ and of $I-T$. Bound the squared sum by twice the sum of the two squares. Weight each first square by its $A$ eigenvalue and each second by its $B$ eigenvalue, both of which dominate their minimum. Sum and apply $T^2\le T$ and $(I-T)^2\le I-T$ to obtain the left inequality.
+
+For $j\in I$, put $F_j=1_{(b_j,\infty)}(A)$ and let $R_j$ project onto the spectral subspace of $Q_j F_j Q_j$ inside $\operatorname{ran}Q_j$ with eigenvalues at most $\delta=1/(16J)$. On the orthogonal direct sum of the $V_j=\operatorname{ran}R_j$ define $U(v_j)=\sum_j(I-F_j)v_j$. This map differs from the isometric addition map by norm at most $\sqrt{J\delta}=1/4$. Hence $U^\ast U\ge(9/16)I$ and the range projection $T_{\rm proj}$ is bounded above by $(16/9)UU^\ast$. The $A$ cost satisfies
+$$
+\operatorname{Tr}(AT_{\rm proj})
+\le \tfrac{16}{9}\sum_{j\in I}\operatorname{Tr}\bigl(A(I-F_j)Q_j(I-F_j)\bigr)
+=\tfrac{16}{9}\sum_{j\in I,\ i:\,a_i\le b_j}a_i\operatorname{Tr}(P_iQ_j).
+$$
+For each unit basis vector $v\in V_j$, the squared projection error onto $\operatorname{ran}U$ is at most $\|F_jv\|^2$, since $(I-F_j)v\in\operatorname{ran}U$. The removed dimension is at most $\delta^{-1}\operatorname{Tr}(Q_jF_j)$. Summing over a basis of $\operatorname{ran}Q_j$ bounds the $j$th unweighted miss by $(1+16J)\operatorname{Tr}(Q_jF_j)$. The discarded layers cost at most their trace. Together these estimates give the right inequality.
+
+The unrestricted optimal measurement also has dimension-free risk between $\mathcal L(A,B)/4$ and $\mathcal L(A,B)$ by Cheng and Liu's harmonic-mean theorem. Lemma 238.1 gives a direct alternative projection after a specified truncation of $B$. [Cheng–Liu, arXiv:2606.06246v1, equations (59) and (65)](https://arxiv.org/html/2606.06246v1#S4.Thmshadetheorem1)
+

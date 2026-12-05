@@ -1,0 +1,389 @@
+VERDICT: PROPOSE -- the candidate polynomial degree is attained.
+Independent analytic investigation, 2026-12-05.
+
+Let e_N be the minimum UNRESTRICTED equal-prior quantum error for
+rho_{+,epsilon_N}^{tensor N} versus rho_{-,epsilon_N}^{tensor N}, where
+epsilon_N=exp(-sigma N) and sigma>0 is fixed. Put
+
+  m=7/9, C=log(9/7), p=16/21,
+  tau=log 3-p log 4 = 0.042388013529145674... >0,
+  r=tau/sigma, k=floor(r).
+
+Then, with constants allowed to depend on the fixed sigma,
+
+                 e_N = Theta_sigma(N^k m^N).                 (1)
+
+Equivalently -log e_N = N C-k log N+O_sigma(1). The floor includes
+equality: at sigma=tau/j, j=1,2,..., the degree is j, not j-1.
+In particular the degree is zero for sigma>tau and is one at sigma=tau.
+For every j>=1 the degree-j interval is
+
+                 tau/(j+1) < sigma <= tau/j.
+
+This is a matching quantum measurement upper bound, not just a classical
+spectral calculation. The measurement is explicitly specified by spectral
+projections and subspace operations in Sections 3-4 below. Its existence
+does not require implementing an exponentially large numerical matrix.
+
+The proof establishes the optimal polynomial ORDER, not an exact leading
+constant for e_N. It does give an exact asymptotic coefficient for the
+spectral overlap L_N. No total-parity restriction is imposed in (1).
+The construction below is not asserted to commute with total parity.
+
+1. Actual states, conventions, and the exact spectral overlap
+
+All operators act on the fixed no-vacuum qutrit H. In the stated physical
+basis let u=(1,1,1)/sqrt(3), v=(1,1,-1)/sqrt(3). The states are
+
+  rho_{+,e}=a_e |u><u|+b_e(I-|u><u|),
+  rho_{-,e}=c_e(I-|v><v|)+d_e |v><v|,
+
+  a_e=(2-e)/3, b_e=(1+e)/6, c_e=(3-e)/6, d_e=e/3.
+
+Their eigenvectors do not vary with e. A common reducing line is
+w=(1,-1,0)/sqrt(2). Complete the plus basis with
+z=(1,1,-2)/sqrt(6), and the minus basis with h=(1,1,2)/sqrt(6).
+In row order (u,w,z), column order (v,w,h), the squared-overlap matrix is
+
+                 [ 1/9   0   8/9 ]
+                 [  0    1    0  ].
+                 [ 8/9   0   1/9 ]
+
+Let A_N=rho_{+,epsilon_N}^{tensor N}, B_N=rho_{-,epsilon_N}^{tensor N}.
+For any positive A,B, define the spectral min overlap
+
+ L(A,B)=sum_{lambda,mu} min(lambda,mu) Tr(E_lambda F_mu),
+
+where E_lambda,F_mu are their orthogonal spectral projections. Including
+zero eigenvalues is harmless. Set L_N=L(A_N,B_N). The known elementary
+Nussbaum--Szkola comparison, with the equal-prior convention, is
+
+                         e_N >= L_N/4.                     (2)
+
+For completeness, for any minus effect T, decompose each eigenvector
+overlap as <x,y>=<x,Ty>+<x,(I-T)y>. Squaring with the factor-two triangle
+inequality, multiplying by min(lambda,mu), then summing gives
+
+ L(A,B) <= 2 Tr(A T^2)+2 Tr(B(I-T)^2)
+        <= 2[Tr(A T)+Tr(B(I-T))].
+
+For density matrices the expression in square brackets is twice the
+equal-prior risk. This proves (2) without an asymptotic theorem.
+
+Here an exact finite formula is particularly convenient. Define
+
+ H(x,y)=(8x+10+xy+8y)/9,
+ h_{rj}^{(N)}=[x^r y^j] H(x,y)^N.
+
+The variable x counts exceptional plus eigenvectors u; y counts minus
+missing-line eigenvectors v. Thus
+
+ L_N=sum_{j=0}^N sum_{s=0}^N h_{sj}^{(N)}
+       min{a_e^s b_e^{N-s}, c_e^{N-j} d_e^j}, e=epsilon_N.   (3)
+
+No commuting-state assumption enters this formula. It is the actual
+Nussbaum--Szkola overlap of the tensor qutrits, with their actual bases.
+
+2. Exact polynomial asymptotic of L_N, including equality
+
+Write
+
+ m_e=(8a_e+10b_e)/9=(7-e)/9,
+ q_e=(a_e+8b_e)/9=(2+e)/9,
+ p_e=8a_e/(9m_e), z_e=a_e/(9q_e).
+
+Then p_e -> p=16/21 and z_e -> 1/3. Splitting (3) by j yields
+
+ L_{N,j}=binom(N,j) q_e^j m_e^{N-j} F_{N,j},
+
+ F_{N,j}=E[min(1,exp D_{N,j})],
+ R=X+Y, X~Bin(N-j,p_e), Y~Bin(j,z_e), independent,
+ D_{N,j}=N log(c_e/b_e)+j log(d_e/c_e)-R log(a_e/b_e).       (4)
+
+Indeed weighting the overlap coefficients by the plus eigenvalues gives
+the displayed independent binomials. Since e=exp(-sigma N), for fixed j,
+
+ D_{N,j}=N log 3-j sigma N-R log 4+j log(2/3)+O(N e),
+ E[R]=pN+O_j(1)+O(N e),
+ Var(R)=Np(1-p)+O_j(1)+O(N e).
+
+Consequently, for each FIXED j,
+
+ F_{N,j} -> 1       if j sigma < tau,
+ F_{N,j} -> 1/2     if j sigma = tau,
+ F_{N,j} = O(exp(-eta_j N)) for some eta_j>0
+                   if j sigma > tau.                      (5)
+
+For the strict cases use a bounded-Bernoulli large-deviation estimate in
+(4): D has mean N(tau-j sigma)+O_j(1). In the negative-mean case split
+according to whether D exceeds half its negative linear mean. Both pieces
+are exponentially small. The positive-mean case is analogous.
+
+At equality, the triangular-array CLT (or the ordinary binomial CLT,
+using N|p_e-p| -> 0 and bounded Y) gives
+
+  D_{N,j}/[log(4) sqrt(Np(1-p))] => a centered unit normal.
+
+Thus P(D_{N,j}>=0) -> 1/2. The extra expectation
+E[exp(D_{N,j});D_{N,j}<0] tends to zero: for any fixed M>0 it is at most
+P(-M<D_{N,j}<0)+exp(-M), and the first probability tends to zero by the
+CLT. Then let M increase. This proves the equality line of (5), including
+the bounded shift j log(2/3); omitting that shift would not change the half.
+
+It remains to justify that growing j do not upset this argument. Choose
+
+                 J=floor(C/sigma)+1, so J sigma > C.
+
+For j>=J use min(lambda,mu)<=mu, and sum all plus eigenprojections. The
+entire tail is bounded by the minus probability of at least J defects:
+
+ sum_{j>=J} L_{N,j}
+   <= sum_{j>=J} binom(N,j) d_e^j (2c_e)^{N-j}
+   <= binom(N,J) d_e^J
+   = O_sigma(N^J exp(-J sigma N))=o(m^N).                   (6)
+
+The second inequality is the factorial-moment bound for a Bin(N,d_e)
+variable, since 2c_e+d_e=1. This also supplies the tail estimate needed
+for the quantum measurement below. Since C>tau, J>k. For example
+C-tau=(16/21)log4-log(7/3)>0, equivalently 4^16 3^21>7^21.
+One could instead choose any larger fixed J with J sigma>max(C,tau).
+
+Finally m_e^N/m^N -> 1 and q_e/m_e -> 2/7. Equations (4)-(6) give
+
+ L_N ~ alpha_sigma N^k m^N,
+
+ alpha_sigma = (2/7)^k/k!                if tau/sigma is not an integer,
+ alpha_sigma = (1/2)(2/7)^k/k!           if tau/sigma=k is an integer.
+                                                               (7)
+
+Only positive integers occur in the second case. When k=0 the first
+coefficient is one. At sigma=tau the degree-one term is
+L_N ~ (1/7)N m^N. Lower-j terms remain present but are lower degree.
+This proves the candidate degree as a rigorous lower bound via (2).
+
+3. An elementary one-sided spectral comparison for quantum measurements
+
+The following finite-dimensional lemma is enough to turn the lower bound
+into a matching upper bound. Its constants are deliberately loose.
+
+LEMMA. Let A>=0 be arbitrary and
+B=sum_{j=1}^J mu_j P_j, with mu_j>0 and mutually orthogonal projections
+P_j. B may have a kernel and neither operator need have trace one.
+There is a projective minus-decision effect T with
+
+ Tr(A T)+Tr(B(I-T)) <= (1+64J^2)L(A,B).                    (8)
+
+The bound depends only on the number of nonzero eigenvalue levels of B,
+not on the dimension or on the number of spectral levels of A. Repeated
+mu_j can be combined; they need not be distinct for the proof.
+
+PROOF AND MEASUREMENT. Put delta=1/(64J^2). For each j let
+
+  Q_j=1_{(mu_j,infinity)}(A), R_j=I-Q_j,
+  P'_j=the spectral projection of P_j Q_j P_j on [0,delta]
+       INSIDE Ran(P_j),
+  F_j=projection onto R_j Ran(P'_j),
+  T=projection onto the sum of the ranges of the F_j.
+
+The restriction to Ran(P_j) in defining P'_j is essential; one does not
+include the external zero eigenspace. Define
+
+ L_low=sum_j Tr(A R_j P_j),
+ L_high=sum_j mu_j Tr(Q_j P_j).
+
+By spectral calculus on A, L_low+L_high=L(A,B), with eigenvalue equality
+assigned to the low part. Removing the eigenvalues above delta gives
+
+ Tr(P_j-P'_j) <= delta^{-1} Tr(P_j Q_j).                    (9)
+
+On Ran(P'_j), P'_j R_j P'_j has spectrum in [1-delta,1]. Therefore the
+nonzero eigenvalues of R_j P'_j R_j are also in that interval, and
+
+  F_j <= (1-delta)^{-1} R_j P'_j R_j.
+
+Since A commutes with R_j and P'_j<=P_j, this implies
+
+ Tr(A F_j) <= (1-delta)^{-1} Tr(A R_j P_j).                 (10)
+
+The filtered spaces remain uniformly independent. For a unit vector
+f=R_j x in Ran(F_j), with x in Ran(P'_j),
+
+ ||x|| <= (1-delta)^(-1/2),
+ ||(I-P_j)f|| <= ||Q_j x|| <= sqrt(delta/(1-delta))=:eta.
+
+For unit f_i in Ran(F_i), f_j in Ran(F_j), i!=j, the orthogonality
+P_i P_j=0 gives |<f_i,f_j>|<=2eta. Consequently the Gram operator of
+the synthesis map (f_1,...,f_J) -> sum_j f_j has lower bound
+
+  1-2eta(J-1) > 5/7,
+
+because eta=1/sqrt(64J^2-1)<1/(7J). (For J=1 the bound is immediate.)
+The nonzero spectrum of sum_j F_j has the same lower bound on its range.
+It follows that
+
+                       T <= (7/5) sum_j F_j <= 2 sum_j F_j.
+
+Together with (10), this proves
+
+ Tr(A T) <= 2/(1-delta) L_low <= 3 L_low.                  (11)
+
+For the minus loss, T>=F_j as projections. If x_l is an orthonormal
+eigenbasis of P'_j Q_j P'_j with eigenvalues q_l<=delta, the vectors
+
+                 R_j x_l/sqrt(1-q_l)
+
+are an orthonormal basis for Ran(F_j). Their overlaps with the x_l are
+diagonal with squared magnitude 1-q_l. Hence
+
+ Tr(P'_j(I-F_j))=Tr(P'_j Q_j).
+
+Using (9), P_j=P'_j+(P_j-P'_j), and 0<=I-F_j<=I gives
+
+ Tr(P_j(I-T)) <= (delta^{-1}+1) Tr(P_j Q_j).
+
+After weighting by mu_j and summing,
+
+ Tr(B(I-T)) <= (1+64J^2)L_high.                            (12)
+
+Since 1+64J^2>=3, (11)-(12) prove (8). This completes the finite,
+noncommutative measurement construction. No comparison of eigenbases
+as though they were a jointly observable classical variable was used.
+
+4. Applying the lemma to the triangular array
+
+Let P_{N,j} be the minus tensor spectral projection with exactly j copies
+on the v line. Its eigenvalue is mu_{N,j}=c_e^{N-j}d_e^j. Truncate
+
+ B_N^{<J}=sum_{j=0}^{J-1} mu_{N,j}P_{N,j},
+
+with the fixed J from Section 2; for small N keep only existing terms.
+This has at most J nonzero eigenvalue levels. Its omitted trace is the
+tail in (6), hence o(m^N). Apply the lemma to A_N,B_N^{<J}. The resulting
+projector T_N, now used on the ORIGINAL full-rank qutrit preparations,
+satisfies
+
+ e_N <= [Tr(A_N T_N)+Tr(B_N(I-T_N))]/2
+     <= (1+64J^2)L(A_N,B_N^{<J})/2
+          + Tr(B_N-B_N^{<J})/2
+     <= (1+64J^2)L_N/2+o(m^N).                             (13)
+
+The last comparison follows directly by giving the omitted minus
+eigenvalues value zero in the spectral overlap. Thus nothing about
+optimal measurements for a different preparation is substituted for
+the risk on the actual triangular array.
+
+Combining (2), (7), and (13) proves (1). More explicitly,
+
+ liminf e_N/(N^k m^N) >= alpha_sigma/4,
+ limsup e_N/(N^k m^N) <= (1+64J^2)alpha_sigma/2.            (14)
+
+These nonzero finite constants prove that neither an additional positive
+power of N nor a vanishing logarithmic correction is needed to describe
+the optimal polynomial order. They do not prove existence of a limit
+for the normalized optimal quantum error.
+
+5. Why the fixed-parameter Chernoff expansion alone does not solve this
+
+In the supplied note write a_star=A_0'(0) and b_star=2/9. Its exact
+identity is a_star=m tau. Also L=log(3/e). The proved scalar-moment
+expansion in that note implies, along e=exp(-sigma N),
+
+ [min_s Tr(rho_{+,e}^s rho_{-,e}^{1-s})]^N
+   ~ m^N N^r [2 exp(1) sigma/(7 tau)]^r,
+   r=tau/sigma.                                          (15)
+
+To check the remainder: the note has o(1/L) in the moment; here
+N/L -> 1/sigma and N(log L/L)^2 -> 0, so the remainder in its logarithm
+after multiplication by N is o(1). Also L=sigma N+log3. Thus (15) is
+a legitimate expansion of this one-copy Chernoff BOUND along the array.
+The finite Audenaert et al. bound gives e_N at most one half of (15).
+
+It does not establish that e_N is asymptotic to that quantity. For
+noninteger r, that bound has the strictly larger degree r rather than
+floor(r). At positive-integer r the bound itself has the correct degree,
+and the half-Gaussian spectral lower bound already makes it matching
+up to constants. The lemma is needed to close the noninteger gap.
+
+The fixed-state quantum Chernoff theorem concerns, for each fixed e,
+
+ lim_{n->infinity} -(1/n) log e_n(e)=C_e.
+
+It cannot in general be invoked with e=e_N to identify subexponential
+terms of a triangular array. Equation (15) uses only the valid finite
+upper bound; equations (2)-(14) establish the actual joint-limit answer.
+
+All fixed-sigma regimes have the same exponential rate C. Their optimal
+polynomial degrees form the staircase in (1), with the upper endpoint
+sigma=tau/j included in degree j. The constants and required N are not
+asserted uniform as sigma decreases to zero or crosses a threshold.
+There is no further transition at sigma=C; C only sets a convenient
+finite truncation depth in the proof.
+
+For e=0 identically, one instead has Theta(m^N), as follows from the
+support test and the spectral lower bound (and from the earlier parity
+construction if that constraint is imposed). For fixed 0<e<1 the states
+are faithful and distinct and the fixed-state rate is C_e; that is a
+different ordering of limits. If sigma=0 in the literal prescription
+e_N=exp(-sigma N), then e_N=1, both states are I_3/3, and the risk is 1/2.
+Negative sigma does not give the specified convex-mixture family for
+large N. No result for sigma depending on N is implied by (1).
+
+6. Scope, comparison with the literature, and remaining limits
+
+The proof concerns arbitrary binary quantum effects on the ordinary
+matrix tensor copies specified in the source. Embedding by zero on any
+vacuum-containing copy changes none of the error probabilities. It
+does not establish a graded-CAR preparation interpretation or an even
+preparation constraint. It also does not change the separate fact that
+the stated one-marginal-retention experiment has risk 1/2 for every N.
+
+The test from Section 3 uses spectral cuts of A_N and minus subspaces.
+These generally mix total parity. The unrestricted lower bound in (2)
+also applies to parity-constrained tests, but the upper bound in (13)
+does not by itself provide parity-constrained attainment. In particular
+the parity-union projection previously used at e=0 cannot simply be
+reused as a zero-error test when d_e>0. The result here settles the
+unrestricted joint limit requested by the moment C_e in the supplied
+note; a parity-constrained version of its polynomial factor would need
+an additional argument.
+
+For comparison I read Ke Li, "Discriminating quantum states: the multiple
+Chernoff distance", Ann. Statist. 44(4) (2016), 1661-1679,
+arXiv:1508.06624v2, Theorem 2 and Section 5:
+  https://arxiv.org/html/1508.06624
+  https://doi.org/10.1214/16-AOS1436
+Its general one-shot comparison has a factor less than 10(r-1)^2 T^2,
+where T is the maximum number of eigenspaces. Applied without further
+work to this pair, T=N+1; that theorem alone loses two polynomial
+degrees. Even after truncating only B, its stated max-T bound still
+depends on the untruncated A spectrum. Section 3 supplies the needed
+one-sided variant with dependence on J alone. This elementary proof
+is sufficient here; no literature-priority claim about this lemma is
+made, and no unverified universal constant-factor spectral comparison
+is assumed.
+
+The finite Chernoff upper bound cited in Section 5 is from Audenaert
+et al., "Discriminating States: The Quantum Chernoff Bound",
+arXiv:quant-ph/0610027. The NS lower bound is also proved directly here,
+so the main conclusion does not depend on checking a citation for it.
+
+7. Verification and custody
+
+The accompanying replay.py uses exact rational and symbolic arithmetic
+to check the actual spectra, orthonormal bases, overlap matrix, local
+generating polynomial, coefficient-vs-tensor spectral minima for N=1,2,3
+at e=0,1/13,1/5,1/2, the identity a_star=m tau, and the integer positivity
+certificate for tau. It also checks a noncommuting rational fixture of
+the filtering lemma, including the trace-loss identity and domination
+of the union projection. The all-N lemma and CLT/tail arguments are
+analytic proofs above, not consequences of finite replay checks.
+
+The executed command and exact assertion count are in replay-output.json.
+There was no build, dispatched agent, publication, shared-checkout edit,
+Git operation, downloaded dependency, or new worktree. The only network
+reads were public literature retrievals. No downloaded file was kept.
+The requested review and replay are retained in this durable research
+directory and mirrored by this worker into the runner's attempt directory,
+with the structured result and atomic completion artifacts there.
+There are no disposable worktrees, builds, or downloaded temporary
+materials requiring cleanup. A single investigator produced this proof.

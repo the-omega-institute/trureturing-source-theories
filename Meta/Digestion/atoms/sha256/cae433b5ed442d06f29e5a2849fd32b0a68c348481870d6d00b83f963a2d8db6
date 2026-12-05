@@ -1,0 +1,22 @@
+**Theorem 239.1 (sharp joint risk and critical drift).** With the same density matrices, set $\varepsilon_N=e^{-\sigma N}$ for fixed $\sigma>0$ and let $e_N$ be their optimal unrestricted equal-prior risk on $N$ copies. Then
+$$
+e_N=\Theta_\sigma\!\left((7/9)^N N^{\lfloor\tau/\sigma\rfloor}\right).
+$$
+The order is attained by the projection in Lemma 238.1. At $\sigma=\tau/k$ with $k\ge1$, the leading coefficient of the spectral overlap $\mathcal L$ has a factor $1/2$. If instead $\sqrt N(\sigma_N-\tau/k)\to z\in\mathbb R$, that factor is $\Phi(-kz/(\log4\sqrt{p_0(1-p_0)}))$ where $p_0=16/21$ and $\Phi$ is the standard normal CDF. The bounds apply to the physical binary test of the two density matrices. Their marginal and purity equality, and the error $1/2$ under adaptive one-mode retention, hold at each $N$.
+
+Proof. Write $P=I-|v_-\rangle\langle v_-|$ and $D=|v_-\rangle\langle v_-|$. The spectral projection of $B_\varepsilon^{\otimes N}$ for eigenvalue $\mu_j=c^{N-j}d^j$ sums over placements of exactly $j$ copies of $D$. Let $m_\varepsilon=\operatorname{Tr}A_\varepsilon P$, $h_\varepsilon=\operatorname{Tr}A_\varepsilon D$, $p_\varepsilon=(8a/9)/m_\varepsilon$, and $q_\varepsilon=(a/9)/h_\varepsilon$. By weighting each placement with the eigenvalues of $A_\varepsilon^{\otimes N}$ and using the overlap table in §237, the exact contribution from this layer is
+$$
+\mathcal L_{N,j}=\binom Nj m_\varepsilon^{N-j}h_\varepsilon^j
+\mathbb E\min\!\left(1,\frac{\mu_j}{a^K b^{N-K}}\right),\qquad
+K\ \sim\ \operatorname{Bin}(N-j,p_\varepsilon)+\operatorname{Bin}(j,q_\varepsilon)
+$$
+with independent summands. This identity follows from tensoring the two-column spectral overlap table. It also handles equal eigenvalues after collecting their weights.
+
+At $\varepsilon_N=e^{-\sigma_N N}$ with $\sigma_N$ bounded below by a positive constant, for fixed $j$ the factor outside the expectation is asymptotic to $(7/9)^N N^j(2/7)^j/j!$. Since $p_\varepsilon=p_0+O(\varepsilon)$, the log ratio in the expectation has the uniform expansion
+$$
+N(\tau-j\sigma_N)-(K-Np_0)\log4+j\log(2/3)+O(N\varepsilon).
+$$
+For fixed $\sigma$, concentration makes the expectation tend to one when $j\sigma<\tau$. When $j\sigma>\tau$, it is exponentially small by a bounded-Bernoulli tail estimate and the uniformly negative log ratio on the complement of that tail. For $j\sigma=\tau$, use the central limit theorem on $(K-Np_0)/\sqrt N$. Replacing the $N-j$ common-slot Bernoulli variables by ones of parameter $p_0$ changes the joint law by at most $O(N\varepsilon)$. The fixed $j$ rare slots do not affect the centered limit. Splitting on the two sides at distance $\eta\sqrt N$ from the log-ratio threshold, then sending $\eta$ to zero, gives limit $1/2$. Under the specified drift, the threshold is shifted by $-jz/\log4$ on this normalized scale and gives the stated $\Phi$ value.
+
+Retain the layers $0\le j\le M$ for a fixed integer $M$ with $(M+1)\inf_N\sigma_N>\log(9/7)$, increasing it if needed to cover $k=\lfloor\tau/\sigma\rfloor$. The union bound on $M+1$ rare positions gives discarded $B$ trace at most $\binom{N}{M+1}d^{M+1}=o((7/9)^N)$. Each discarded overlap contribution is bounded by its corresponding $B$ trace. The $j=0$ layer alone has order $(7/9)^N$. Thus the layer formula with this finite cutoff gives a constant-factor estimate of the optimal risk for every such sequence. At fixed $\sigma$ its leading layer is $j=k$, with coefficient $(2/7)^k/k!$ in $\mathcal L$, including the additional factor $1/2$ at threshold. Lemma 238.1 gives the claimed matching quantum order. The marginal experiment has identical retained states conditional on the selection of either mode in each copy, so the adaptive error follows as in §234.
+

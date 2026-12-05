@@ -1,0 +1,19 @@
+Matched-marginal Chernoff singularity when the missing eigenvalue is opened
+
+Use the same no-vacuum pair rho_+,rho_- as in marginal-collective-testing.txt, and for 0<epsilon<1 put rho_{±,epsilon}=(1-epsilon)rho_±+epsilon I_3/3 on the fixed no-vacuum subspace. Both qubit marginals and the two purities still agree between labels. Indeed the marginals agree by linearity, and the purity after common mixing is (1-epsilon)^2 Tr rho_±² + (2epsilon-epsilon²)/3. The support changes genuinely: both states now have rank three on the fixed no-vacuum space. The optimal unrestricted Chernoff rate C_epsilon admits the expansion below.
+
+With a_e=(2-epsilon)/3, b_e=(1+epsilon)/6, c_e=(3-epsilon)/6, d_e=epsilon/3, the exact Chernoff moment is
+ M_e(s)=c_e^(1-s)[(8/9)a_e^s+(10/9)b_e^s]
+       +d_e^(1-s)[(1/9)a_e^s+(8/9)b_e^s].
+The factors follow by resolving rho_- into its support and missing line, at overlap squared 1/9 with the exceptional rho_+ direction. Put t=1-s, L=log(3/epsilon) and write M_e(1-t)=A_e(t)+exp(-L t)B_e(t). Here A_e(t)=c_e^t[(8/9)a_e^(1-t)+(10/9)b_e^(1-t)] and B_e(t)=(1/9)a_e^(1-t)+(8/9)b_e^(1-t). Both functions and their first two derivatives on [0,1] converge with O(epsilon) error to the corresponding positive-coefficient formulas at epsilon=0. In particular
+ m=A_0(0)=7/9, b=B_0(0)=2/9,
+ a=A_0'(0)=[5 log 3-16 log(4/3)]/27>0.
+The last sign is equivalent to 4^16<3^21. The function A_e(t) is convex as a positive sum of exponentials, so A_e'(t)>=a/2 uniformly on [0,1] for all sufficiently small epsilon.
+
+The competing value at t=(log L)/L is m+O(log L/L). Since M_e(1-t)>=A_e(t)>=A_e(0)+(a/2)t, every minimizer satisfies t=O(log L/L). For small epsilon its derivative in t at 0 is A_e'(0)+B_e'(0)-L B_e(0)<0 and its derivative at t=1 is positive. The moment in t is a positive sum of exponentials, strictly convex for small epsilon, so the minimizer is unique and interior. Its exact stationarity reads
+ L t_e=log L + log([B_e(t_e)-B_e'(t_e)/L]/A_e'(t_e)).
+Consequently L t_e=log L+log(b/a)+o(1). Moreover exp(-L t_e)B_e(t_e)=A_e'(t_e)/(L-B_e'(t_e)/B_e(t_e))=a/L+o(1/L). Expanding A_e(t_e) at t=0, and using epsilon=o(1/L), t_e²=o(1/L), gives
+ min_s M_e(s)=m+(a/L)[log L+log(b/a)+1]+o(1/L).
+In particular the exact unrestricted equal-prior Chernoff error rate is
+ C_epsilon=log(9/7)-(a/(m L))[log L+log(b/a)+1]+o(1/L).
+All logarithms are natural. The unperturbed exponent is log(9/7), and the positive first loss is of order log log(1/epsilon)/log(1/epsilon). The ordering of limits is fixed: the i.i.d. exponent at each epsilon is taken first, then epsilon goes to zero. The single-marginal retention experiment still gives error 1/2 for every copy number. Attainment of this perturbed exponent under total parity and the joint growing-N/vanishing-epsilon critical regime remain separate questions.

@@ -1,0 +1,30 @@
+**Theorem 237.1 (fixed-parameter Chernoff expansion).** Let $C_\varepsilon$ be the unrestricted equal-prior Chernoff exponent at fixed $\varepsilon$. Write
+$$
+m=\frac79,\qquad h=\frac29,\qquad
+\tau=\log3-\frac{16}{21}\log4>0,\qquad
+g=m\tau,\qquad L=\log(3/\varepsilon).
+$$
+If $s_\varepsilon$ minimizes the Chernoff moment, then, as $\varepsilon\downarrow0$,
+$$
+L(1-s_\varepsilon)=\log L+\log(h/g)+o(1),\qquad
+C_\varepsilon=-\log m-\frac{\tau}{L}\bigl[\log L+\log(h/g)+1\bigr]+o(L^{-1}).
+$$
+
+Proof. Use $a=(2-\varepsilon)/3,b=(1+\varepsilon)/6,c=(3-\varepsilon)/6,d=\varepsilon/3$. The spectral overlap weights in the order $(a,b)$ by $(c,d)$ are
+$$
+\begin{pmatrix}8/9&1/9\\10/9&8/9\end{pmatrix},
+$$
+since the exceptional directions have squared overlap $1/9$ and the complementary spectral projections have rank two. Put $t=1-s$. The moment is $A(t)+e^{-Lt}B(t)$, where
+$$
+A(t)=c^t[(8/9)a^{1-t}+(10/9)b^{1-t}],\qquad
+B(t)=(1/9)a^{1-t}+(8/9)b^{1-t}.
+$$
+These two functions and their first two derivatives approach the $\varepsilon=0$ coefficients uniformly to order $O(\varepsilon)$ for $0\le t\le1$. The limiting values at zero are $A(0)=m$, $B(0)=h$, and $A'(0)=[5\log3-16\log(4/3)]/27=g$. Its strict sign follows from $4^{16}<3^{21}$. Convexity gives $A'(t)\ge g/2$ for all sufficiently small $\varepsilon$.
+
+Comparison with $t=\log L/L$ confines every minimizer to $t=O(\log L/L)$. The derivative at zero is negative for large $L$ and the derivative at one is positive, so the strictly convex moment has a unique interior minimizer. Its stationarity equation is
+$$
+Lt_\varepsilon=\log L+
+\log\!\left(\frac{B(t_\varepsilon)-B'(t_\varepsilon)/L}{A'(t_\varepsilon)}\right).
+$$
+It yields $Lt_\varepsilon=\log L+\log(h/g)+o(1)$ and $e^{-Lt_\varepsilon}B(t_\varepsilon)=g/L+o(L^{-1})$. Taylor expansion of $A$ gives the minimum $m+(g/L)[\log L+\log(h/g)+1]+o(L^{-1})$. Taking the negative logarithm proves the claim by the quantum Chernoff theorem. [Chernoff theorem](https://arxiv.org/abs/quant-ph/0610027) · [Converse](https://arxiv.org/abs/quant-ph/0607216)
+

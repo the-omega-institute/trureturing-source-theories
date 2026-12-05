@@ -1,0 +1,50 @@
+Actual quantum projection and sharp polynomial order when epsilon_N=exp(-sigma N)
+
+Use the matched-marginal, matched-purity states A_e and B_e in support-opening-chernoff.txt. Their optimal unrestricted equal-prior N-copy error obeys
+ e_N = Theta_sigma((7/9)^N N^floor(tau/sigma)),
+ tau = log3-(16/21)log4 >0,
+for each fixed sigma>0, including the exact integer thresholds. The upper bound is attained in order by the binary projection constructed below. Both labels still have identical single-mode marginals and purity at every N, so adaptive single-marginal retention gives error 1/2.
+
+1. A one-sided finite spectral-layer comparison.
+
+Let A and B be density matrices on any common finite-dimensional space, T the effect for deciding B, and R(T)=(Tr(AT)+Tr(B(I-T)))/2. For A=sum_i a_i P_i and B=sum_j b_j Q_j with orthogonal spectral projections, write
+ L(A,B)=sum_ij min(a_i,b_j) Tr(P_i Q_j).
+A spectral expansion in individual eigenvectors, splitting each cross overlap as the matrix element of T plus that of I-T and using |x+y|^2<=2(|x|^2+|y|^2), gives L(A,B)<=4 R(T). The two terms are weighted respectively by a_i and b_j, summed over the eigenvectors, and use T²<=T and (I-T)²<=I-T.
+
+Choose any nonempty subset of J positive B spectral layers, and retain those in B'=sum_{j retained} b_jQ_j. Let F_j=1_{(b_j,infinity)}(A). On ran Q_j take R_j to be the spectral projection of the compression Q_j F_j Q_j for eigenvalues <=delta, delta=1/(16J), viewed as a subprojection of Q_j. The spaces V_j=ran R_j are mutually orthogonal and satisfy ||F_j|V_j||<=sqrt(delta). Map their external orthogonal direct sum into the Hilbert space by U(v_j)=sum_j (I-F_j)v_j. The addition map V(v_j)=sum v_j is an isometry, and
+ ||(U-V)(v_j)|| <= sqrt(delta) sum_j ||v_j|| <= sqrt(J delta)||v||=||v||/4 .
+Consequently U is injective on this domain and U*U >=(9/16)I. Empty individual V_j and an empty total domain are allowed. Let T be the orthogonal projection onto ran U. Then T<= (16/9) UU*, by comparing nonzero singular values. Using R_j<=Q_j and commutation of A with each F_j,
+ Tr(AT) <= (16/9) sum_j Tr(A(I-F_j) Q_j (I-F_j))
+          = (16/9) sum_{j,i:a_i<=b_j} a_i Tr(P_i Q_j).
+
+For the B-side error, an orthonormal basis of ran Q_j can consist of vectors in V_j and its orthogonal complement there. For v in V_j the vector (I-F_j)v lies in ran T, giving ||(I-T)v||²<=||F_jv||². The removed dimension rank(Q_j-R_j) is at most delta^-1 Tr(Q_j F_j Q_j), by its positive eigenvalues above delta. Thus
+ Tr(Q_j(I-T)) <= (1+16J) Tr(Q_j F_j).
+The terms from discarded B layers are bounded by their trace. In particular
+ L(A,B)/4 <= inf R <= R(T) <= [(1+16J)L(A,B')+Tr(B-B')]/2.
+This bound depends on the number J of retained B layers. It applies with no restriction on the dimension or the number of distinct A eigenvalues. The projection T and its complement are an actual binary POVM.
+
+2. Exact layer expression for the qutrit tensors.
+
+Write the positive eigenvalues of A_e as a_e=(2-e)/3 on v_+ and b_e=(1+e)/6 on its complement. Let the two B_e eigenspaces be P=I-|v_-><v_-|, C=|v_-><v_-|, with eigenvalues c_e=(3-e)/6 and d_e=e/3 respectively. For A=A_{e_N}^tensor N and B=B_{e_N}^tensor N, Q_j is the projection onto exactly j C positions, with B eigenvalue mu_{N,j}=c_e^(N-j)d_e^j. Here e=e_N. Put m_e=Tr A_e P, n_e=Tr A_e C, p_e=((8/9)a_e)/m_e, q_e=((1/9)a_e)/n_e. At zero these four values are m=7/9, n=2/9, p=16/21, q=1/3. For each j let K_{N,j} be the sum of independent Bin(N-j,p_e) and Bin(j,q_e) variables. The exact contribution of the jth B layer to L is
+ L_{N,j}=binom(N,j) m_e^(N-j)n_e^j
+         E min{1, mu_{N,j}/[a_e^K_{N,j} b_e^(N-K_{N,j})]}.
+Indeed, use the tensor spectral projections of A_e, resolve Q_j into the orthogonal tensor placements of P and C, and weight the overlap in every placement by the A eigenvalue. The resulting Bernoulli weights are exactly p_e and q_e after division by m_e or n_e per slot. The ratio depends on the placement only through the total K. All noncommutative information used here is the actual |<v_+,v_->|²=1/9 in this physical pair.
+
+For epsilon_N=exp(-sigma_N N) with sigma_N bounded below by a positive constant, set p=16/21. For each fixed j, uniformly in K,
+ log[mu_{N,j}/(a_e^K b_e^(N-K))]
+ = N(tau-j sigma_N) -(K-Np) log4 + j log(2/3)+O(N e).
+The normalization satisfies binom(N,j)m_e^(N-j)n_e^j ~ (7/9)^N N^j (2/7)^j/j!, uniformly for fixed j. If j sigma<tau the expectation tends to one by concentration. If j sigma>tau it is exponentially small, since outside an exponentially small bounded-Bernoulli tail the log ratio is bounded above by a negative constant times N. At j sigma=tau, (K-Np)/sqrt(N) converges to a centered normal with variance p(1-p). Splitting the expectation at distance eta sqrt(N) on both sides of the zero of the log ratio, and then sending eta to zero, gives limit 1/2. The CLT follows either from the binomial CLT or by coupling the p_e trials to fixed p, which loses at most N|p_e-p|=o(1), and adding the fixed number j of other trials.
+
+Truncating B to j=0,...,M loses trace at most binom(N,M+1) d_e^(M+1), by a union bound on M+1 rare positions. Choose constant M with (M+1)sigma>log(9/7) and M>=floor(tau/sigma). Then this trace is exponentially negligible compared with (7/9)^N. A layer contributes at most its full B trace, so the same bound holds for the discarded part of L. Thus if k=floor(tau/sigma), the full L is asymptotic to
+ (7/9)^N N^k [(2/7)^k/k!] times theta,
+ where theta=1 off the integer thresholds and theta=1/2 at k sigma=tau. Section 1 with J=M+1 gives the asserted optimal order for a physical measurement. The asymptotic constant here is for L; the risk is bounded above and below by finite positive factors.
+
+3. Critical drift and a uniform finite formula.
+
+If sigma_N tends to tau/k, k>=1, and sqrt(N)(sigma_N-tau/k) tends to a finite real d, only the kth leading term changes its constant. Its normalized expectation tends to
+ Phi(- k d/(log4 sqrt(p(1-p)))).
+The same CLT proof applies with the moving threshold. In particular the kth power persists in that entire window. For every sigma_N>=sigma_min>0, choose M with (M+1)sigma_min>log(9/7). The finite expression sum_{j=0}^M L_{N,j} then bounds the optimal risk above and below by positive factors depending only on M, for all sufficiently large N, because the j=0 term remains asymptotic to (7/9)^N uniformly in the sequence. This gives matching finite-order estimates even outside a fixed critical window.
+
+4. Nonuniformity of the fixed-epsilon Chernoff formula.
+
+For sigma fixed, the fixed-epsilon expansion in support-opening-chernoff.txt, with a/m=tau and log(3/e)=sigma N+log3, yields exp(-N C_{epsilon_N}) of order (7/9)^N N^(tau/sigma) if substituted along the triangular array. The ratio of the true quantum error to that Chernoff expression has order N^(floor(tau/sigma)-tau/sigma). In particular it vanishes at this polynomial rate at every noninteger point. This comparison uses the exact logarithmic boundary-layer expansion and the separately constructed actual binary projection. It distinguishes the limit in which epsilon is held fixed before N grows from the rare-root triangular array.

@@ -1,0 +1,18 @@
+**Theorem 240.1 (phase opening on the fixed marginal and purity fiber).** In the ordered basis $(u_1,u_2,g)$ put
+$$
+R(\phi)=\frac16\begin{pmatrix}2&e^{i\phi}&1\\ e^{-i\phi}&2&1\\1&1&2\end{pmatrix}.
+$$
+The two signed single-mode restrictions, the purity, and the absolute values of all matrix entries are constant in $\phi$. The states $R(0)$ and $R(\pi)$ are the pair in §234. In the comparison of $R(0)$ to $R(\pi+\delta)$, the Chernoff expansion is that of Theorem 237.1 with $L=\log(54/\delta^2)+O(\delta^2)$. If $\delta_N=e^{-\sigma N}$ for fixed $\sigma>0$, the optimal unrestricted equal-prior risk is
+$$
+\Theta_\sigma\!\left((7/9)^N N^{\lfloor\tau/(2\sigma)\rfloor}\right).
+$$
+The same binary projection after the spectral truncation attains this order. The overlap has the half-normal probability factor $1/2$ at $2k\sigma=\tau$ for integers $k\ge1$. If $\sqrt N(\sigma_N-\tau/(2k))\to z$, the overlap factor is $\Phi(-2kz/(\log4\sqrt{p_0(1-p_0)}))$.
+
+Proof. The only changing entry joins $u_1,u_2$, so it disappears in either one-mode reduction. The eigenvalues are $[1+\cos((\phi+2\pi j)/3)]/3$ for $j=0,1,2$. To see this, the cubic for $6R-2I$ is $x^3-3x-2\cos\phi$ and the stated roots follow by the triple-angle formula. It follows that the states are positive. Directly $\operatorname{Tr}R(\phi)^2=1/2$. For small nonzero $\delta$ the eigenvalue that opens is
+$$
+d_\delta=(1-\cos(\delta/3))/3=\delta^2/54+O(\delta^4).
+$$
+Its unit eigenvector is $v_\delta=(e^{i\delta/3},e^{-i\delta/3},-1)/\sqrt3$, whose squared overlap with $v_+$ is $(2\cos(\delta/3)-1)^2/9$. The two common eigenvalues are $1/2+O(|\delta|)$. In the exact Chernoff moment separate the term with factor $d_\delta^t$ for $t=1-s$. The gapped spectral sum and the coefficient of this rare term, with their first two $t$ derivatives, approach the functions in §237 to order $O(|\delta|)$ on $[0,1]$. This follows by summing the orthogonal projections of the two gapped eigenvalues and comparing their scalar factors to those at $1/2$. The sum of those projections is $I-|v_\delta\rangle\langle v_\delta|$. The stationarity and localization argument from §237 therefore applies unchanged, since $|\delta|=o(L^{-1})$.
+
+For the simultaneous limit, set both common eigenvalues of $R(\pi+\delta)$ equal to $c_\delta=(1-d_\delta)/2$ and retain all its eigenvectors. Call the resulting density $\widetilde R_\delta$. Spectral comparison gives $(1-C|\delta|)\widetilde R_\delta\le R(\pi+\delta)\le(1+C|\delta|)\widetilde R_\delta$ for small $\delta$ and an absolute $C$. Tensoring the inequalities shows that the true risk and the risk of the flattened pair are within factors $1+o(1)$ whenever $N|\delta_N|\to0$, since the null is the same and each alternative error is linear in the alternative. For the flattened pair the proof of §239 applies with column overlap $|\langle v_+,v_\delta\rangle|^2=1/9+O(\delta^2)$ and $\log d_\delta=-2\sigma_N N-\log54+O(\delta^2)$. The error terms are uniform in the count $K$. The constant $j\log(2/3)$ in the log ratio for the mixing path becomes $-j\log27$, which does not enter the normalized central limit. The layer cutoff and all estimates in §239 then give the asserted risk and overlap factors.
+
