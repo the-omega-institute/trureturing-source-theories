@@ -1,0 +1,44 @@
+**Corollary 110.1 (nonempty paired cone).** On the ordered-root domain $T>0$, the relatively closed cone
+
+$$
+b>0,\qquad \frac74b\le a\le\frac94b,\qquad
+\frac74d\le c\le\frac94d,\qquad c\le b/2
+\tag{110.1}
+$$
+
+has $A<B,H_1,H_2,H_3,H_4$. Both inequalities involving $d$ are retained at $d=0$, forcing $c=0$. Adding the excluded origin gives the ambient closed cone. Its interior contains four distinct positive roots. With
+
+$$
+\beta=\min\left(\frac{B-A}{2},H_1-A,H_2-A,H_3-A,H_4-A\right)
+\tag{110.2}
+$$
+
+one has $\beta\ge9675b^3/43904>0$ throughout (110.1).
+
+Proof. Here $d\le2b/7$ and $|2b-a|\le b/4$, $2b+a\le17b/4$, with the corresponding inequalities for $d,c$. Hence
+
+$$
+A\le\frac{17}{64}(b^3+d^3)\le\frac{5967}{21952}b^3.
+\tag{110.3}
+$$
+
+Also $a-2c\ge3b/4$, $a+2c\ge7b/4$ and $a-2d\ge33b/28$ give
+
+$$
+B\ge\frac{63}{64}b^3,\quad
+(H_1,H_2,H_3,H_4)\ge
+\left(\frac{1029}{128},\frac32,\frac{1089}{896},\frac{63}{128}\right)b^3.
+\tag{110.4}
+$$
+
+For $H_1,H_2$ use their loop terms, for $H_3$ use $k(d,a)/2$, and for $H_4$ use $k(c,a)/2$. Every difference in (110.2) is at least $(63/128-5967/21952)b^3=9675b^3/43904$. $\square$
+
+Define the inherited square-root pairing residual explicitly by
+
+$$
+R=\frac1{9T}\min\left\{
+(a^{3/2}-\sqrt8b^{3/2})^2+(c^{3/2}-\sqrt8d^{3/2})^2,
+(a^{3/2}-\sqrt8c^{3/2})^2+(b^{3/2}-\sqrt8d^{3/2})^2\right\}.
+\tag{110.5}
+$$
+

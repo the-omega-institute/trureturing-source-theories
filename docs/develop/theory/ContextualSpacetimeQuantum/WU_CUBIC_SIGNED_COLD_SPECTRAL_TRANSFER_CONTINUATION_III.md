@@ -1949,3 +1949,281 @@ The [independent CLI audit](../../wu-phase-complete-orbit-20261205/recovery-fini
 The existing formalization thread is [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256). A focused formalization candidate is (105.2)–(105.6), then the global subgradient certificate and phase-covariant attainment (106.2), (106.6), (107.2). No Lean/kernel verification or frozen membership is asserted; native intake retains new claims as outstanding. The unrestricted all-density Wu Conjecture 3.14 and cubic inequality (3.54) remain open.
 
 ## 追加锚（本行以下为增补区）
+
+## 109. Exact directed warm minimum on an attained spectral region
+
+This append follows [Theory #445](https://github.com/the-omega-institute/trureturing-source-theories/pull/445), revision `97140d59fa26fb84a52b568958f17d54b171c1e3`, and preserves §§1–108 and their ledger dispositions. It evaluates the original directed warm cubic energy on an explicit region of joint spectra, then couples its lower bound to the cold marginal of the same physical state. The exact triangle-region optimization is a separate remaining problem.
+
+Use warm-first order $00,01,10,11$ and arbitrary complex trace-one positive semidefinite $4\times4$ states. Fix
+
+$$
+\begin{gathered}
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+d_t=\operatorname{diag}(1,t^3)/(1+t^3),\quad D=d_2\otimes d_{16},\quad
+\gamma_t=\frac9{4(1+t^3)},\quad \alpha=\frac{255}{1456\log2},\quad\theta=\frac{71}{156},\\
+E_t(\rho;J)=\gamma_t\left[\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right],\\
+E_w=E_2(\rho;J_w),\quad\Delta=E_w+E_{16}(\rho;J_c)-\alpha D_{\rm rel}(\rho\Vert D),\quad
+\sigma=\operatorname{Tr}_w\rho,\quad q=\sigma_{00},\quad s=\lambda_{\min}(\sigma).
+\end{gathered}\tag{109.1}
+$$
+
+Powers and $x\log x$ have their continuous values at zero; logarithms are natural and traces ordinary. Write the decreasing joint eigenvalues as $(a^3,b^3,c^3,d^3)/T$, where $a\ge b\ge c\ge d\ge0$ and $T=a^3+b^3+c^3+d^3>0$. Put $r=(a,b,c,d)$ and
+
+$$
+\begin{gathered}
+k(u,v)=(2u-v)^2(2u+v),\quad A=k(b,a)+k(d,c),\quad B=k(c,a)+k(d,b),\\
+H_i=\frac12\left(\sum_{\substack{j<\ell\\j,\ell\ne i}}k(r_\ell,r_j)+3r_i^3\right),\quad
+L=\min(A,B,H_1,H_2,H_3,H_4).
+\end{gathered}\tag{109.2}
+$$
+
+**Theorem 109.1 (six-cost bound and exact paired orbit minimum).** Every physical complex state with this joint spectrum satisfies $E_w\ge L/(4T)$. On the entire spectral region $\min(A,B)\le\min_i H_i$ the exact physical orbit minimum is
+
+$$
+\min_{U\in U(4)}E_2\left(U\operatorname{diag}(a^3,b^3,c^3,d^3)U^\ast/T;J_w\right)
+=M:=\frac{\min(A,B)}{4T}.
+\tag{109.3}
+$$
+
+For an $A$ minimum, $\operatorname{diag}(b^3,d^3,a^3,c^3)/T$ attains it; for a $B$ minimum, $\operatorname{diag}(c^3,d^3,a^3,b^3)/T$ attains it. Conjugation by any $I\otimes V$, $V\in U(2)$, preserves attainment. The actual cold marginal has the corresponding two pair sums as eigenvalues, with arbitrary unitary orientation. The statement includes zero eigenvalues, multiplicities and ties, and imposes no occupation restriction.
+
+Proof. In an eigenframe set $K=U^\ast J_wU$ and $W_{ij}=|K_{ij}|^2$. The complementary initial and final projections of $J_w$ give
+
+$$
+\sum_j(W_{ij}+W_{ji})=1,\qquad
+E_w=\frac1{4T}\sum_{i,j}k(r_i,r_j)W_{ij}.
+\tag{109.4}
+$$
+
+The first index is the target, the second the source. Indeed the two mixed traces have summands $r_i^2r_jW_{ij}/T$ and $r_ir_j^2W_{ij}/T$, and the occupation term has $(8r_i^3+r_j^3)W_{ij}/T$. Their expansion is exactly $k(r_i,r_j)$.
+
+Relax to all nonnegative $W$ obeying the degree equations in (109.4). For $0\le u\le v$,
+
+$$
+\begin{aligned}
+k(v,u)-k(u,v)&=(v-u)(7v^2+5uv+7u^2)\ge0,\\
+2k(u,v)-k(u,u)-k(v,v)&=(u-v)(13u^2+5uv+v^2)\le0.
+\end{aligned}\tag{109.5}
+$$
+
+Thus orient every nonloop edge from the higher root to the lower. With $z_{ij}=W_{ij}+W_{ji}$ the equations are $\sum_{j\ne i}z_{ij}+2W_{ii}=1$. Its extreme supports consist of single edges of weight one, loops of weight one half, and odd cycles with edges of weight one half. To prove completeness, a leaf without a loop forces an isolated edge of weight one. After removing these components every graph degree is at least two, with loops counted twice. A component with more edges than vertices has dependent incidence columns, giving a small two-sided perturbation on its positive support. Extremality forbids this. The degree count therefore forces a cycle; an even cycle has an alternating perturbation, whereas an odd cycle has the unique weights one half. A loop is the one-cycle case.
+
+On four vertices the possibilities are two edges, an edge and two loops, four loops, or a triangle and a loop. The second identity in (109.5) replaces two isolated loops by their joining edge without increasing cost. The remaining candidates are three pairings and the four $H_i$. The third pairing $C=k(d,a)+k(c,b)$ is redundant because
+
+$$
+C-B=(a-b)(c-d)[2(a+b)+4(c+d)]\ge0.
+\tag{109.6}
+$$
+
+The relaxed minimum is exactly $L$. This proves the universal lower bound. When $A$ or $B$ is least, its two-edge weights are the literal warm jump weights of the displayed diagonal density. Cold conjugation commutes with $J_w$ and preserves every warm trace. Partial tracing gives precisely the claimed pair sums. This proves physical attainment, including at every stated rank and tie. $\square$
+
+## 110. An explicit cone and strict improvement over the square-root residual
+
+**Corollary 110.1 (nonempty paired cone).** On the ordered-root domain $T>0$, the relatively closed cone
+
+$$
+b>0,\qquad \frac74b\le a\le\frac94b,\qquad
+\frac74d\le c\le\frac94d,\qquad c\le b/2
+\tag{110.1}
+$$
+
+has $A<B,H_1,H_2,H_3,H_4$. Both inequalities involving $d$ are retained at $d=0$, forcing $c=0$. Adding the excluded origin gives the ambient closed cone. Its interior contains four distinct positive roots. With
+
+$$
+\beta=\min\left(\frac{B-A}{2},H_1-A,H_2-A,H_3-A,H_4-A\right)
+\tag{110.2}
+$$
+
+one has $\beta\ge9675b^3/43904>0$ throughout (110.1).
+
+Proof. Here $d\le2b/7$ and $|2b-a|\le b/4$, $2b+a\le17b/4$, with the corresponding inequalities for $d,c$. Hence
+
+$$
+A\le\frac{17}{64}(b^3+d^3)\le\frac{5967}{21952}b^3.
+\tag{110.3}
+$$
+
+Also $a-2c\ge3b/4$, $a+2c\ge7b/4$ and $a-2d\ge33b/28$ give
+
+$$
+B\ge\frac{63}{64}b^3,\quad
+(H_1,H_2,H_3,H_4)\ge
+\left(\frac{1029}{128},\frac32,\frac{1089}{896},\frac{63}{128}\right)b^3.
+\tag{110.4}
+$$
+
+For $H_1,H_2$ use their loop terms, for $H_3$ use $k(d,a)/2$, and for $H_4$ use $k(c,a)/2$. Every difference in (110.2) is at least $(63/128-5967/21952)b^3=9675b^3/43904$. $\square$
+
+Define the inherited square-root pairing residual explicitly by
+
+$$
+R=\frac1{9T}\min\left\{
+(a^{3/2}-\sqrt8b^{3/2})^2+(c^{3/2}-\sqrt8d^{3/2})^2,
+(a^{3/2}-\sqrt8c^{3/2})^2+(b^{3/2}-\sqrt8d^{3/2})^2\right\}.
+\tag{110.5}
+$$
+
+**Proposition 110.2 (strict residual comparison).** On the attained region (109.3), $M\ge2R$, strictly if $R>0$. If $R=0$, $M=0$.
+
+Proof. Cauchy–Schwarz applied to $(3/2)\int_y^x\sqrt t\,dt$ gives
+
+$$
+(x^{3/2}-y^{3/2})^2\le\frac98(x-y)^2(x+y),
+\tag{110.6}
+$$
+
+strict for distinct nonnegative $x,y$. Set $x=2u,y=v$. Each directed paired energy dominates twice its corresponding square-root residual, strictly unless $2u=v$. At the energy-minimizing pairing this dominates twice the minimum of the two residuals, regardless of which residual branch minimizes. If $R>0$ every pairing has a nonresonant term; if $R=0$ a thermal pairing has zero directed energy. $\square$
+
+## 111. Linear correction using the same physical cold marginal
+
+**Theorem 111.1 (same-state spectral leakage correction).** Suppose $A\le B,H_1,H_2,H_3,H_4$ and use (110.2). Put $\lambda_i=r_i^3/T$, $s_*=\lambda_3+\lambda_4$, $x=s-s_*$ and $\mathcal D=\lambda_1-\lambda_4$. For the same physical $\rho$ and its actual $\sigma=\operatorname{Tr}_w\rho$, $x\ge0$ and, if $\mathcal D>0$,
+
+$$
+E_w\ge\frac A{4T}+\frac{\beta x}{4T\mathcal D}
+\ge\frac A{4T}+\frac{\beta x^2}{8T}.
+\tag{111.1}
+$$
+
+If $\mathcal D=0$, the state is $I/4$, $x=\beta=0$, and the constant orbit bound applies. The constant term is attained at $s=s_*$ by Theorem 109.1. No optimal coefficient or attainment for every prescribed marginal is asserted.
+
+Proof. Choose any spectral projection $Q$ onto two lowest joint eigenlines, also at a middle tie, and set $N=\|[Q,J_w]\|_{\rm HS}^2$. In the eigenframe this is exactly the total $W$ mass crossing $\{a,b\}\mid\{c,d\}$. Subtract $\beta$ from every crossing directed cost in (109.4). Orientation differences are unchanged; loop replacement remains valid because a crossing edge only becomes cheaper. The reduced costs are
+
+$$
+A,\quad B-2\beta,\quad H_i-\beta\quad(1\le i\le4).
+$$
+
+The discarded pairing also loses $2\beta$, preserving (109.6). Every displayed cost is at least $A$. The same finite degree-polytope argument, valid even for negative individual modified costs, proves
+
+$$
+E_w\ge\frac{A+\beta N}{4T}.
+\tag{111.2}
+$$
+
+In physical warm blocks write $Q=\left(\begin{smallmatrix}F&C\\C^\ast&G\end{smallmatrix}\right)$ and $Y=(F+G)/2$. Since $Q$ is a rank-two projection, $0\le Y\le I$ and $\operatorname{Tr}Y=1$. Write its eigenvalues as $t,1-t$, $0\le t\le1/2$, and let $P_c$ be any top eigenline projection of $Y$, $P=I\otimes P_c$. Direct multiplication and projection algebra give
+
+$$
+\begin{gathered}
+N=2\|C\|_{\rm HS}^2+\|F-G\|_{\rm HS}^2,\\
+\|Q-I\otimes Y\|_{\rm HS}^2=2\|C\|_{\rm HS}^2+\tfrac12\|F-G\|_{\rm HS}^2=4t(1-t)\le N,\\
+\|Q-P\|_{\rm HS}^2=4t,\qquad
+\ell=\operatorname{Tr}((I-Q)P)=\operatorname{Tr}(Q(I-P))=2t\le N.
+\end{gathered}\tag{111.3}
+$$
+
+The last inequality uses $2t\le4t(1-t)$. Ky Fan's rank-two principle gives $s\ge s_*$ and $s\le\operatorname{Tr}\rho P$. Crucially $Q$ commutes with this same $\rho$ and $\operatorname{Tr}\rho Q=s_*$. Relative to its high and low spectral subspaces, the two positive compressions $(I-Q)P(I-Q)$ and $Q(I-P)Q$ each have trace $\ell$. Therefore
+
+$$
+0\le x\le\operatorname{Tr}\rho(P-Q)
+\le\lambda_1\ell-\lambda_4\ell=\mathcal D\ell\le\mathcal D N.
+\tag{111.4}
+$$
+
+Substitute this in (111.2). Since $0\le x\le1/2$ and $0<\mathcal D\le1$, $x/\mathcal D\ge x^2/2$. The earlier quadratic estimate also follows directly from $\|P-Q\|_{\rm HS}^2\le2N$, Hilbert–Schmidt Cauchy–Schwarz and $\|\rho\|_{\rm HS}\le1$. No eigenvalue or internal spectral gap was divided out; all ranks and spectral ties are covered. $\square$
+
+## 112. Strict all-frame deficit floor inside the unfinished occupation interval
+
+Let $\delta_{16}(\sigma)$ be the original one-mode cold deficit with reference $d_{16}$ and jump $e$, and $h(s)=-s\log s-(1-s)\log(1-s)$. The fixed inherited Theory inputs, occupation-transfer §§44–45 at `dec8be9f58a8731f6506329d1f9d3af944efc3f1`, are
+
+$$
+q\le1/5\ \Longrightarrow\ \Delta>\theta E_w-243/64000,\qquad
+\Delta\ge\delta_{16}(\sigma)+\theta E_w-\alpha h(s).
+\tag{112.1}
+$$
+
+The second inequality holds at every occupation and rank with the actual marginal. It uses the entropy chain and cold eigenbasis pinch, whose entropy cost is at most $h(s)$, and the nonnegative signed cold gain. The literal $J_c=Z\otimes e$ is retained; there is no replacement of its action on the original state by an unsigned tensor jump. Singular marginals are handled on their supports.
+
+**Corollary 112.1 (necessary conditions with the actual marginal).** On the attained region, (112.1) holds with $E_w$ replaced by $M$. In the $A$ region and $\mathcal D>0$ it holds with $E_w$ replaced by
+
+$$
+\mathcal E=\frac A{4T}+\frac{\beta(s-s_*)}{4T\mathcal D}.
+\tag{112.2}
+$$
+
+Consequently a state with $\Delta\le0$, $1/10240<q<2724999/50000000$ and this $A$ spectrum must satisfy both
+
+$$
+\mathcal E<\frac{9477}{1136000},\qquad
+\theta\mathcal E\le\alpha h(s)-\delta_{16}(\sigma).
+\tag{112.3}
+$$
+
+At $\mathcal D=0$ use the constant term. For arbitrary spectra the always-valid six-cost bound can be used simultaneously with $R$ by replacing $E_w$ in (112.1) with $\max(R,L/(4T))$.
+
+Proof. Substitute Theorems 109.1 and 111.1 into (112.1); $(243/64000)/\theta=9477/1136000$. The occupation band is contained in $q\le1/5$, and the first inherited inequality is strict. $\square$
+
+**Proposition 112.2 (exact attained fixture and orbit-wide exclusion).** For $(a,b,c,d)=(14,8,2,1)$, $T=3265$, the cone (110.1) holds and
+
+$$
+\begin{gathered}
+A=120,\quad B=2160,\quad (H_1,H_2,H_3,H_4)=(4392,2820,1404,2115/2),\\
+\beta=1875/2,\quad M=6/653,\quad R=152/653-1792\sqrt{14}/29385,\\
+0<R<9477/1136000<M,\qquad
+\theta M-243/64000=209173/543296000>0.
+\end{gathered}\tag{112.4}
+$$
+
+Every complex physical eigenframe with spectrum $(2744,512,8,1)/3265$ and $q\le1/5$ thus has $\Delta>209173/543296000$. An exact attaining state in the unfinished original occupation band is
+
+$$
+\begin{gathered}
+V=\frac1{101}\begin{pmatrix}99&20i\\20i&99\end{pmatrix},\qquad
+\rho_0=(I\otimes V)\operatorname{diag}(1,512,8,2744)(I\otimes V^\ast)/3265,\\
+\sigma_0=V\operatorname{diag}(9,3256)V^\ast/3265,\qquad
+s_0=9/3265,\quad q_0=1390609/33306265,\quad E_w(\rho_0)=6/653.
+\end{gathered}\tag{112.5}
+$$
+
+It has nonzero imaginary cold coherence, $1/10240<q_0<2724999/50000000$, warm occupation $513/3265\in(1/14,4/25)$ and largest eigenvalue $2744/3265<19/20$. The older spectrum-only floor $\theta R-243/64000$ is negative. With the same actual $\sigma_0$, the bound $\delta_{16}(\sigma_0)+\theta R-\alpha h(s_0)$ is below $-6/10000$, while the bound using $M$ is above $14/10000$.
+
+Proof. Direct substitution gives the rational costs and cone membership. Expanding (110.5) gives the radical formula; outward rational root and logarithm brackets in the exact replay prove the displayed strict comparisons and same-marginal signs. Since $V$ is unitary, (112.5) is physical, with precisely the stated spectrum and marginal. It is the $A$ attaining state of Theorem 109.1, so the constant warm energy follows without a numerical minimization. Its literal signed cold energy is $1393799222394/16376297486573$. The all-frame claim follows from (109.3) and (112.1), independently of this attaining fixture. $\square$
+
+For a physical nonzero-correction example, let $W$ be identity outside the ordered plane $(01,10)$ and have matrix $\left(\begin{smallmatrix}9999&200i\\200i&9999\end{smallmatrix}\right)/10001$ there. Set $\rho_1=(I\otimes V)W\operatorname{diag}(1,512,8,2744)W^\ast(I\otimes V^\ast)/3265$. Direct exact evaluation gives
+
+$$
+\begin{gathered}
+s_1=920340009/326565303265>s_*,\quad
+q_1=139278237730609/3331292658606265,\\
+E_w(\rho_1)=604200006/65313060653,\quad
+N=80000/100020001,\quad\mathcal D=2743/3265,\\
+\frac{\beta(s_1-s_*)}{4T\mathcal D}=945000000/179153725371179>0,\quad
+E_w(\rho_1)\ge M+945000000/179153725371179.
+\end{gathered}\tag{112.6}
+$$
+
+Its $q_1$ remains in the same open band. Both original physical jumps are evaluated exactly in the replays. In particular its signed cold energy differs from the unsigned-jump energy by $-15935135090688000000/16060042141173399884281973$, so the CAR sign is exercised. These finite fixtures substantiate the algebra and certificate comparisons; they do not prove universal quantifiers or assert failure of every earlier statewise certificate.
+
+## 113. Triangle relaxation and the physical orbit are distinct
+
+**Proposition 113.1 (an unattainable triangle floor).** At roots $(1,3/4,1/4,0)$, $T=23/16$, the degree relaxation has minimum $3/32$, but the physical orbit minimum obeys
+
+$$
+\frac3{32}<\min_{U\in U(4)}E_w(U\operatorname{diag}(1,(3/4)^3,(1/4)^3,0)U^\ast/T)\le\frac{41}{368}.
+\tag{113.1}
+$$
+
+This appendix does not determine that physical minimum.
+
+Proof. Here $A=41/64$, $B=51/64$ and $(H_1,H_2,H_3,H_4)=(225/128,85/64,67/64,69/128)$. The uniquely least vertex of the directed degree polytope has $W_{21}=W_{31}=W_{32}=W_{44}=1/2$, all other entries zero. The strict root ordering fixes each orientation; (109.5) makes every loop-replaced alternative strictly dearer, and the displayed pairing and triangle comparisons are strict. Its cost is $H_4/(4T)=3/32$. For any physical $K$, its complementary initial and final projections imply, with $p_i=(KK^\ast)_{ii}$,
+
+$$
+|K_{ii}|^2\le p_i(1-p_i)\le1/4.
+\tag{113.2}
+$$
+
+Indeed $K=(KK^\ast)K(K^\ast K)$ is a norm-one partial isometry, so Cauchy–Schwarz bounds the diagonal by the product of the two projected vector norms. Thus $W_{44}=1/2$ is impossible. Compactness of the unitary orbit and continuity of the energy give the strict lower inequality; the paired physical frame gives the upper one. $\square$
+
+The triangle comparison persists at fourth root $1/1000$, so the failure of this relaxation to be physically attained is not solely a rank-loss issue. Even adding only $W_{ii}\le1/4$ leaves a feasible relaxed point $W_{21}=3/4$, $W_{31}=W_{32}=1/4$, $W_{43}=1/2$, $W_{44}=1/4$, of cost $151/1472<41/368$. It is still unphysical: $p_4=3/4$ makes (113.2) require $W_{44}\le3/16$. Physical $K$ also has $\operatorname{Tr}K=0$ and $K^2=0$; this point has a single nonzero diagonal and a single nonzero summand in $(K^2)_{41}$, independently excluding it at every choice of phases. None of these relaxed points is a physical counterexample to Wu or a proof of a physical minimum below the paired value.
+
+## 114. Directed-orbit sources, evidence and remaining scope
+
+Wu [arXiv:2610.33686v1, Theorem 3.1 and (3.54)](https://arxiv.org/html/2610.33686v1#S3.E54) supplies the CAR model, normalization, coefficient and one-mode theorem. The fixed inherited Theory revision is `dec8be9f58a8731f6506329d1f9d3af944efc3f1`: [occupation-transfer §§44–45](https://github.com/the-omega-institute/trureturing-source-theories/blob/dec8be9f58a8731f6506329d1f9d3af944efc3f1/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#44-cold-and-warm-occupation-cuts-for-wus-cubic-car-deficit) give (112.1), and [all-real Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md) gives the directed-cell identity. The finite fractional matching geometry, Cauchy–Schwarz and Ky Fan principles are standard inputs. The six-cost reduction, attained region, explicit cone, same-state correction and deficit applications are repository-derived analytic contributions; no exhaustive literature-priority claim is made. The marginal-transport results of §§101–104 and the recovery results of §§105–108 are not premises of these proofs.
+
+The retained Codex research inputs, dated 5 December 2026, are the byte-preserved [author proof](../../wu-phase-complete-orbit-20261205/directed-orbit/proof.txt), repaired [exact checker](../../wu-phase-complete-orbit-20261205/directed-orbit/check.py), [result](../../wu-phase-complete-orbit-20261205/directed-orbit/check-results.json), and coordinator's [linear correction proof](../../wu-phase-complete-orbit-20261205/directed-orbit/directed-marginal-linear.txt). A fresh execution of that checker reproduces its [native output](../../wu-phase-complete-orbit-20261205/directed-orbit/author-replay.stdout.txt). It exhausts all 57 directed degree-polytope vertices by exact rational basic solutions, checks the polynomial and cone identities, evaluates the two literal signed fixtures, and proves the witness comparisons with outward rational root/log enclosures. The source binding reads exact fixed Git objects; differences from subsequently appended working files are diagnostics. The strengthened interval assertion compares the lower actual deficit with the upper new-bound endpoint, and the actual linear penalty is checked before the fixtures are accepted.
+
+The separate [independent audit](../../wu-phase-complete-orbit-20261205/directed-orbit/audit.txt), [amendments and strengthening](../../wu-phase-complete-orbit-20261205/directed-orbit/amendments-and-strengthening.txt), [replay code](../../wu-phase-complete-orbit-20261205/directed-orbit/audit-replay.py), [exact result](../../wu-phase-complete-orbit-20261205/directed-orbit/audit-replay.json) and [review receipt](../../wu-phase-complete-orbit-20261205/directed-orbit/review-result.json) are preserved. Its mathematical verdict approves the stated region, verifies independent graph enumeration against all 57 vertices, adds nine rank/tie cases and independent directed spectral-cell evaluations of both physical jumps, and proves the linear correction used in Theorem 111.1. Its overall COMMENT identified the mutable-file pin assertion, weak interval comparison and relative-cone wording; the repaired checker and this text address those findings. That audit predates the checker repairs. Its archived replay retains the original source hashes and research-directory execution layout; the recorded independent output is not claimed as a fresh run against the repaired checker. Universal validity rests on the analytic proofs, rather than finite unitary sampling. This publication pass commissioned no additional reviewer or model consensus.
+
+The existing formalization thread is [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256). A focused candidate is the directed trace identity and degree-polytope reduction (109.4)–(109.6), physical paired attainment (109.3), then the same-projection leakage argument (111.2)–(111.4) and exact orbit-wide fixture (112.4). Authorship and Apache-2.0 provenance follow §98 and the repository [license](../../../../LICENSE); Wu's article retains its [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/). Existing bytes, atom identities, metadata and statuses are preserved; new claims remain outstanding for formalization. No main trureturing mutation, Lean/kernel proof, frozen membership or official conjecture acceptance is asserted.
+
+The full residual cold band is not eliminated. It is not proved that every state surviving earlier tests has a paired attained spectrum, nor that (112.2) makes the signed deficit nonnegative throughout its region. The exact physical triangle minimum and any further physical-gap refinement are left for separate work. The unrestricted all-density Wu inequality (3.54) and Conjecture 3.14 remain open.
+
+## 追加锚（本行以下为增补区）

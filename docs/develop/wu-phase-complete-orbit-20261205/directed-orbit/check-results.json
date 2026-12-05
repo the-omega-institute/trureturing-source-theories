@@ -1,0 +1,319 @@
+{
+  "status": "PASS_EXACT_DIRECTED_MINIMUM_AND_SAME_MARGINAL_CORRECTION",
+  "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+  "symbolic_checks": {
+    "orientation_identity": true,
+    "loop_identity": true,
+    "third_pairing_identity": true,
+    "strict_coercivity_factorization": true,
+    "cone_A_upper_coefficient": "5967/21952",
+    "cone_beta_lower_coefficient": "9675/43904"
+  },
+  "degree_polytope_vertices": 57,
+  "vertex_types": {
+    "triangle_loop": 32,
+    "one_edge_two_loops": 12,
+    "two_edges": 12,
+    "four_loops": 1
+  },
+  "witness": {
+    "A": "120",
+    "B": "2160",
+    "H": [
+      "4392",
+      "2820",
+      "1404",
+      "2115/2"
+    ],
+    "R_A": {
+      "lower": "2296238946760201412862383387591349/500000000000000000000000000000000000",
+      "upper": "4592477893520402825724766775182703/1000000000000000000000000000000000000"
+    },
+    "R_B": {
+      "lower": "8037668012123999079902127901858407/100000000000000000000000000000000000",
+      "upper": "40188340060619995399510639509292037/500000000000000000000000000000000000"
+    },
+    "orbit_minimum": "6/653",
+    "old_global_floor": {
+      "lower": "-341341755846219742786591742259011/200000000000000000000000000000000000",
+      "upper": "-1706708779231098713932958711295051/1000000000000000000000000000000000000"
+    },
+    "new_global_floor": "209173/543296000",
+    "physical_fixtures": [
+      {
+        "label": "attaining",
+        "spectrum": [
+          "2744/3265",
+          "512/3265",
+          "8/3265",
+          "1/3265"
+        ],
+        "rho": [
+          [
+            "214601/33306265",
+            "202356*I/6661253",
+            "0",
+            "0"
+          ],
+          [
+            "-202356*I/6661253",
+            "5018512/33306265",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1176008/33306265",
+            "1083456*I/6661253"
+          ],
+          [
+            "0",
+            "0",
+            "-1083456*I/6661253",
+            "26897144/33306265"
+          ]
+        ],
+        "cold_marginal": [
+          [
+            "1390609/33306265",
+            "1285812*I/6661253"
+          ],
+          [
+            "-1285812*I/6661253",
+            "31915656/33306265"
+          ]
+        ],
+        "q": "1390609/33306265",
+        "s": "9/3265",
+        "warm_occupation": "513/3265",
+        "warm_energy": "6/653",
+        "signed_cold_energy": "1393799222394/16376297486573",
+        "warm_mixed_traces_23_13": [
+          "898/3265",
+          "1572/3265"
+        ],
+        "signed_cold_mixed_traces_23_13": [
+          "19020880464/339757209265",
+          "56613524056/339757209265"
+        ],
+        "spectral_minimum": "6/653",
+        "beta_raw": "1875/2",
+        "crossing_mass_N": "0",
+        "same_marginal_energy_penalty": "0",
+        "cold_qubit_energy": {
+          "lower": "21275799571736273740934695794929141/250000000000000000000000000000000000",
+          "upper": "85103198286945094963738783179716723/1000000000000000000000000000000000000"
+        },
+        "cold_qubit_delta": {
+          "lower": "2093600183429425929279521111522699/1000000000000000000000000000000000000",
+          "upper": "2093600183429425929279521111522863/1000000000000000000000000000000000000"
+        },
+        "old_same_marginal_bound": {
+          "lower": "-308352193073539765197329903095011/500000000000000000000000000000000000",
+          "upper": "-19272012067096235324833118943433/31250000000000000000000000000000000"
+        },
+        "new_same_marginal_bound": {
+          "lower": "1475011829177787589710992979789919/1000000000000000000000000000000000000",
+          "upper": "737505914588893794855496489895041/500000000000000000000000000000000000"
+        },
+        "actual_signed_deficit": {
+          "lower": "2211788368721981847361647034476327/250000000000000000000000000000000000",
+          "upper": "4423576737443963694723294068952659/500000000000000000000000000000000000"
+        }
+      },
+      {
+        "label": "marginal_correction",
+        "spectrum": [
+          "2744/3265",
+          "512/3265",
+          "8/3265",
+          "1/3265"
+        ],
+        "rho": [
+          [
+            "21456328234601/3331292658606265",
+            "20231663962356*I/666258531721253",
+            "3951763200/6596619125953",
+            "-798336000*I/6596619125953"
+          ],
+          [
+            "-20231663962356*I/666258531721253",
+            "501753987098512/3331292658606265",
+            "-19561227840*I/6596619125953",
+            "-3951763200/6596619125953"
+          ],
+          [
+            "3951763200/6596619125953",
+            "19561227840*I/6596619125953",
+            "117821909496008/3331292658606265",
+            "108359286843456*I/666258531721253"
+          ],
+          [
+            "798336000*I/6596619125953",
+            "-3951763200/6596619125953",
+            "-108359286843456*I/666258531721253",
+            "2690260433777144/3331292658606265"
+          ]
+        ],
+        "cold_marginal": [
+          [
+            "139278237730609/3331292658606265",
+            "128590950805812*I/666258531721253"
+          ],
+          [
+            "-128590950805812*I/666258531721253",
+            "3192014420875656/3331292658606265"
+          ]
+        ],
+        "q": "139278237730609/3331292658606265",
+        "s": "920340009/326565303265",
+        "warm_occupation": "51290100513/326565303265",
+        "warm_energy": "604200006/65313060653",
+        "signed_cold_energy": "139593785224167182394/1637957290983328946573",
+        "warm_mixed_traces_23_13": [
+          "89784600898/326565303265",
+          "157186801572/326565303265"
+        ],
+        "signed_cold_mixed_traces_23_13": [
+          "1905680173719520464/33982516410442509265",
+          "5666778170883284056/33982516410442509265"
+        ],
+        "spectral_minimum": "6/653",
+        "beta_raw": "1875/2",
+        "crossing_mass_N": "80000/100020001",
+        "same_marginal_energy_penalty": "381024000000000/2785564717386184281525077",
+        "cold_qubit_energy": {
+          "lower": "85184686449698737225809967834662693/1000000000000000000000000000000000000",
+          "upper": "21296171612424684306452491958665713/250000000000000000000000000000000000"
+        },
+        "cold_qubit_delta": {
+          "lower": "536809168953448210486255509070969/250000000000000000000000000000000000",
+          "upper": "53680916895344821048625550907101/25000000000000000000000000000000000"
+        },
+        "old_same_marginal_bound": {
+          "lower": "-654783364224643425564803402489247/1000000000000000000000000000000000000",
+          "upper": "-654783364224643425564803402489081/1000000000000000000000000000000000000"
+        },
+        "new_same_marginal_bound": {
+          "lower": "1436932913355021850331607940814863/1000000000000000000000000000000000000",
+          "upper": "718466456677510925165803970407513/500000000000000000000000000000000000"
+        },
+        "actual_signed_deficit": {
+          "lower": "2234009370150770759985859050067577/250000000000000000000000000000000000",
+          "upper": "8936037480603083039943436200270319/1000000000000000000000000000000000000"
+        }
+      }
+    ]
+  },
+  "first_obstruction": {
+    "raw_roots": [
+      "1",
+      "3/4",
+      "1/4",
+      "0"
+    ],
+    "A": "41/64",
+    "B": "51/64",
+    "H": [
+      "225/128",
+      "85/64",
+      "67/64",
+      "69/128"
+    ],
+    "unique_relaxed_optimizer": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1/2"
+      ]
+    ],
+    "relaxed_floor": "3/32",
+    "paired_floor": "41/368",
+    "forbidden_diagonal_weight": "1/2 > 1/4",
+    "diagonal_capped_feasible_relaxation_cost": "151/1472",
+    "positive_fourth_root_triangle_obstruction": true,
+    "physical_orbit_minimum_outside_attained_region": "not determined"
+  },
+  "source_bindings": [
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md",
+      "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+      "sha256": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+      "working_bytes_equal_pin": true,
+      "working_bytes_preserve_pin": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER.md",
+      "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+      "sha256": "8aedff959bbee8831d5d6244d22fcca65750cbd3b90408926965524f8081e6f5",
+      "working_bytes_equal_pin": true,
+      "working_bytes_preserve_pin": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION.md",
+      "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+      "sha256": "452aa57493332fc16156d0a9977de0062a650798f1605b1f26a633f414db998d",
+      "working_bytes_equal_pin": true,
+      "working_bytes_preserve_pin": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_II.md",
+      "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+      "sha256": "e779164a504342ba004c6c1fbbb21c6d109b1fed8d4fd3bd47601b5f29d971b1",
+      "working_bytes_equal_pin": true,
+      "working_bytes_preserve_pin": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+      "sha256": "f6cdb3669605ae4682062f3fd90a0675ca19a9c3a408ae8376b23338ad0097df",
+      "working_bytes_equal_pin": false,
+      "working_bytes_preserve_pin": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md",
+      "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+      "sha256": "d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511",
+      "working_bytes_equal_pin": true,
+      "working_bytes_preserve_pin": true
+    },
+    {
+      "path": "/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+      "working_bytes_equal_pin": true,
+      "working_bytes_preserve_pin": true
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/gap/proof.txt",
+      "sha256": "e5ca1e569fd9c2ce558b1d636499fb9261d99bb36a1e5152b6c06589fcaf851a"
+    },
+    {
+      "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/gap/spectral-marginal-stability.txt",
+      "sha256": "77a8176a14145090501ec0994d6ffb52fbaac54940b4949a492448e866c136ba"
+    }
+  ],
+  "universal_proof": "proof.txt sections 2--5; finite checks are not universal sampling",
+  "shared_repository_mutations": false,
+  "lean_or_official_acceptance_claimed": false
+}

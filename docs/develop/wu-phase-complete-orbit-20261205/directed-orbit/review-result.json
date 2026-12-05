@@ -1,0 +1,86 @@
+{
+  "verdict": "comment",
+  "mathematical_verdict": "approve",
+  "pin": "dec8be9f58a8731f6506329d1f9d3af944efc3f1",
+  "summary": "Paired warm cubic minimum is sharp and physically attained on the exact stated A/B spectral region; all-frame cone, rank/tie coverage, same-state cold-marginal quadratic correction and strict residual comparison are valid.",
+  "verified": [
+    "Original directed trace formula with target index first and literal Jw=e tensor I, Jc=Z tensor e",
+    "Exact identities (8)-(10)",
+    "All 57 directed fractional degree-polytope vertices; independent graph enumeration equals exact basic solutions",
+    "Cone constants and beta floor 9675 b^3/43904",
+    "Same-state spectral-projection commutator proof, including rank loss and ties",
+    "M>=2R, strict for R>0",
+    "Both exact complex physical fixtures in the open occupation window",
+    "Strict old/new same-marginal certificate separation",
+    "Triangle relaxed floor 3/32 is unattainable physically"
+  ],
+  "attaining_fixture": {
+    "roots": [
+      14,
+      8,
+      2,
+      1
+    ],
+    "T": 3265,
+    "warm_orbit_minimum": "6/653",
+    "q": "1390609/33306265",
+    "s": "9/3265",
+    "whole_spectral_orbit_deficit_floor_for_q_le_1_5": "209173/543296000"
+  },
+  "findings": [
+    {
+      "severity": "reproducibility",
+      "location": "../cubic-frontier-next/check.py:380",
+      "finding": "Unmodified main mathematics passes, then current-working-file-equals-pin assertion fails on continuation III; current file strictly appends the pinned bytes.",
+      "amendment": "Read exact fixed Git objects, hash them, record current-checkout differences diagnostically. Independent replay does so without appended inputs."
+    },
+    {
+      "severity": "checker_assertion",
+      "location": "../cubic-frontier-next/check.py:306",
+      "finding": "delta.lo > new_same.lo does not alone certify separation of the true quantities.",
+      "amendment": "Compare delta.lo > new_same.hi. Stronger comparison passes both fixtures."
+    },
+    {
+      "severity": "wording",
+      "location": "../cubic-frontier-next/proof.txt:cone (3)",
+      "finding": "Cone is closed relative to T>0 ordered roots; ambient closure adds the excluded zero vertex."
+    }
+  ],
+  "additional_proved_results": {
+    "stronger_same_state_bound": "For D=lambda_1-lambda_4>0 and x=s-s_*>=0, x<=D*N and E_2>=A/(4T)+beta*x/(4T*D); flat spectrum has beta=x=0.",
+    "physical_weight_constraint": "With p_i=sum_j W_ij, W_ii<=p_i(1-p_i). This excludes the capped fractional example (p_4=3/4, W_44=1/4>3/16). Trace-zero and a single-summand nilpotence violation independently exclude it."
+  },
+  "scope_limits": [
+    "Outside attained A/B region physical orbit minimum is not determined. At obstruction roots: 3/32 < physical minimum <=41/368.",
+    "Quadratic and optional linear marginal coefficients are not asserted sharp for prescribed marginals.",
+    "No elimination of the full residual cold band, and no physical counterexample to Wu.",
+    "Competing #444 scalar-envelope proof used as no premise."
+  ],
+  "validation": {
+    "exact_replay": "python3 -B audit-replay.py",
+    "status": "PASS_EXACT_MATHEMATICS_WITH_PIN_READ_DIRECTLY",
+    "vertex_count": 57,
+    "rank_and_tie_examples": 9,
+    "independent_signed_fixture_evaluations": 4,
+    "source_pin_read_directly": true,
+    "lean_compiled": false,
+    "official_acceptance_claimed": false
+  },
+  "artifacts": {
+    "audit": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/directed-orbit-audit/audit.txt",
+    "compact_amendments_and_new_proofs": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/directed-orbit-audit/amendments-and-strengthening.txt",
+    "replay_source": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/directed-orbit-audit/audit-replay.py",
+    "exact_receipt": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/directed-orbit-audit/audit-replay.json",
+    "stdout": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/directed-orbit-audit/audit-replay.stdout.txt",
+    "stderr": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/directed-orbit-audit/audit-replay.stderr.txt"
+  },
+  "storage_and_cleanup": {
+    "all_research_deliverables_in_target": true,
+    "shared_source_mutations": false,
+    "remote_writes": false,
+    "worktrees_created": false,
+    "temporary_tree_remains": false,
+    "intermediate_duplicate_receipt_removed": true,
+    "retained": "Requested audit, proofs, executable checker and exact evidence."
+  }
+}

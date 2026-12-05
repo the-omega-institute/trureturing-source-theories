@@ -1,0 +1,104 @@
+Compact amendments and two additional physical constraints
+The exact author theorem uses proof.txt SHA256
+9a2f962a2c8b9cd2d15456447035165d77d59e7049511364dd7e2bf975b296d0.
+None of these edits is applied to the author or Theory source.
+
+1. Minimal implementation and wording amendments
+
+In check.py:380, bind data obtained by
+  git show dec8be9f58a8731f6506329d1f9d3af944efc3f1:<path>
+to its pinned content hash. Record equality/prefix/difference against
+the current file as a diagnostic, not a precondition of a fixed-pin
+mathematical replay. Do not read a different revision to evade a
+mismatch. audit-replay.py implements this read-only approach.
+
+In check.py:306 replace
+  assert delta.lo > new_same.lo and delta.lo > global_new
+by
+  assert delta.lo > new_same.hi and delta.lo > global_new
+The stronger exact assertion passes for both fixtures.
+
+The cone (3) is relatively closed in the domain of ordered roots
+with T>0; adding the origin yields the ambient closed cone. No
+numerical constant or spectral condition needs weakening.
+
+2. Optional stronger same-state marginal correction
+
+Use exactly the notation of author Theorem 2. Let lambda_i=r_i^3/T,
+Q be ANY rank-two projection onto the lowest two eigenlines of rho,
+N=||[Q,Jw]||_HS^2, x=s-(lambda_3+lambda_4)>=0, and
+D=lambda_1-lambda_4. On the A region, for D>0,
+  E_2(rho;Jw) >= A/(4T) + beta*x/(4T*D).                 (S)
+If D=0, rho=I/4, x=0 and beta=0, so retain just A/(4T).
+This does not assert optimality of the coefficient or attainment
+at arbitrary prescribed s.
+
+Proof. Write Q in warm blocks and Y=(F+G)/2 as in the author proof.
+Let spec Y=(t,1-t), 0<=t<=1/2, and R=I tensor P with P a top
+eigenline of Y. The already verified identities give
+  eta=Tr((I-Q)R)=2-Tr(QR)=2t,
+  ||R-Q||_HS^2=2eta,
+  N>=4t(1-t)>=2t=eta.
+Since rho commutes with Q, it is block diagonal relative to
+Q plus (I-Q). The positive operators
+  (I-Q)R(I-Q),  Q(I-R)Q
+both have trace eta. Bounding rho on their respective spectral
+subspaces therefore gives
+  0<=Tr rho(R-Q)
+    =Tr rho_(high) R_(high)-Tr rho_(low)(I-R)_(low)
+    <=lambda_1 eta-lambda_4 eta=D eta.
+The left inequality is Ky Fan's rank-two principle. As s is the
+minimum over product rank-two projections I tensor P',
+  0<=x<=Tr rho(R-Q)<=D eta<=D N.
+Substitute N>=x/D into the author's already proved (13). This
+proves (S), including all ranks, any internal spectral ties and
+any choice of Q at the middle tie. In particular beta=0 if the
+A and B costs tie, so there is no positive-gap hypothesis hidden
+at that boundary.
+
+The optional bound is at least the original quadratic correction:
+0<=x<=1/2 and 0<D<=1 imply x/D>=x^2/2. For beta>0 and x>0 the
+improvement is strict. In the nonzero-correction fixture,
+  D=2743/3265,
+  x=4032000/65313060653,
+  added linear term=945000000/179153725371179.
+Its exact warm energy exceeds M plus this term. This is checked
+by independent spectral-cell evaluation in audit-replay.py.
+
+3. A row-dependent loop cap and phase constraints
+
+For physical K=U*Jw U, let P=KK*, Q0=K*K. They are complementary
+rank-two orthogonal projections, and K=P K Q0 is a norm-one partial
+isometry. For the i-th coordinate vector v_i, with
+p_i=<v_i,Pv_i>=sum_j |K_ij|^2,
+  |K_ii|=|<Pv_i,K Q0v_i>|
+          <=||Pv_i|| ||Q0v_i||=sqrt(p_i(1-p_i)).
+Thus the necessary weight condition is
+  W_ii<=p_i(1-p_i),                                     (P1)
+which is stronger than the uniform bound W_ii<=1/4 when p_i!=1/2.
+
+At the author's diagonal-capped fractional example,
+  W_21=3/4, W_31=W_32=1/4, W_43=1/2, W_44=1/4,
+the row masses are (0,3/4,1/2,3/4). Equation (P1) forces
+W_44<=3/16, violated by 1/4. The point is not a physical counterexample
+to the pairing value. Neither (P1) nor just the uniform cap is claimed
+to describe the full physical weight set.
+
+There are further coupled constraints. Physical K satisfies
+  Tr K=0, K^2=0, KK*+K*K=I.                              (P2)
+The capped point has exactly one nonzero diagonal modulus, making
+Tr K=0 impossible at every choice of phases. Also (K^2)_41 has
+only K_43 K_31 nonzero, whose squared modulus is 1/8. It cannot
+cancel. Hence nilpotence alone excludes the point independently
+of (P1). In a weight relaxation, every individual nilpotence
+equation sum_j K_ij K_jl=0 at least requires the polygon inequality
+  2 max_j sqrt(W_ij W_jl) <= sum_j sqrt(W_ij W_jl).
+These scalar inequalities are necessary but not asserted sufficient
+for a single consistent global choice of phases.
+
+An exact matrix-level physical description is available: every
+physical K can be written K=L R*, where L and R are 4-by-2 isometries,
+L*R=0 and LL*+RR*=I. Conversely any such pair is conjugate to Jw
+by the unitary whose first two columns are L and last two are R.
+This retains all coupled restrictions. It may support future orbit
+analysis, but it does not evaluate the triangle-region minimum here.

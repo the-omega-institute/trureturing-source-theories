@@ -1,0 +1,349 @@
+An attained directed warm minimum and a same-cold-marginal correction
+Wu v1 (3.54), cubic signed CAR root odds (2,16), 5 December 2026
+
+1. Result, physical conventions, and precise scope
+
+All states are arbitrary complex trace-one PSD 4 by 4 matrices, in
+warm-first order 00,01,10,11. Throughout, literally
+  e=|0><1|, Z=diag(1,-1), Jw=e tensor I, Jc=Z tensor e,
+  d_t=diag(1,t^3)/(1+t^3), D=d_2 tensor d_16,
+  gamma_t=9/[4(1+t^3)], alpha=255/(1456 log 2), theta=71/156,
+  E_t(rho;J)=gamma_t[Tr rho(t^3 JJ*+J*J)
+    -t^2 Tr(rho^(2/3) J rho^(1/3) J*)
+    -t Tr(rho^(1/3) J rho^(2/3) J*)],
+  Delta=E_2(rho;Jw)+E_16(rho;Jc)-alpha D_rel(rho||D).
+Powers and x log x use their continuous definitions at zero. All logs
+are natural and traces ordinary. Put sigma=Tr_w rho, q=sigma_00,
+s=lambda_min(sigma), and let delta_16(sigma) be the original cold
+one-qubit deficit with reference d_16 and jump e.
+
+The NEW main theorem determines the EXACT warm energy minimum on an
+explicit spectral region, including an open cone around separated warm
+thermal pairs. It covers EVERY complex eigenframe of each admitted
+spectrum. A new quadratic correction uses the cold marginal of that
+SAME state. These statements apply throughout the requested incomplete
+interval 1/10240<q<2724999/50000000 and in fact do not require that
+occupation restriction. Applying the inherited deficit bounds below
+requires the stated q range or uses the same actual sigma.
+
+Write the eigenvalues as (a^3,b^3,c^3,d^3)/T, with
+  a>=b>=c>=d>=0, T=a^3+b^3+c^3+d^3>0.
+Define the raw directed cost, without gamma or normalization,
+  k(u,v)=(2u-v)^2(2u+v),
+and the following SIX explicit cubic expressions:
+  A=k(b,a)+k(d,c), B=k(c,a)+k(d,b),
+  H_i=(sum_{j<l, j,l != i} k(r_l,r_j)+3 r_i^3)/2,
+where (r_1,r_2,r_3,r_4)=(a,b,c,d). Thus H_i is a triangle on the
+other three roots plus an isolated loop. Set L=min(A,B,H_1,...,H_4).
+
+THEOREM 1 (six-expression lower bound and attained spectral minimum).
+For EVERY complex state with this spectrum,
+  E_2(rho;Jw) >= L/(4T).                                      (1)
+Whenever min(A,B)<=min_i H_i, its exact physical orbit minimum is
+  min_{U in U(4)} E_2(U diag(a^3,b^3,c^3,d^3) U*/T;Jw)
+      = min(A,B)/(4T).                                        (2)
+An attaining state is obtained by putting the lower member of each
+minimizing pair in warm 0, the higher in warm 1, with the two members
+in the same cold column. Every cold unitary conjugation of that state
+also attains (2). Its actual cold marginal eigenvalues are exactly
+the two pair sums. This is attainment of the ORIGINAL directed cubic
+energy, not just of a square-root residual.
+
+A simple, nonempty CLOSED CONE on which A is strictly least is
+  b>0, 7b/4<=a<=9b/4, 7d/4<=c<=9d/4, c<=b/2.                 (3)
+Both inequalities involving d are retained when d=0, so then c=0.
+No separation, rank, or reality hypothesis beyond the displayed
+conditions is implicit. Four distinct positive roots occur in its
+interior. In particular (2) is a genuine analytic family theorem.
+
+THEOREM 2 (same-marginal energy correction on the A region).
+Assume A<=B and A<=H_i for every i. Define
+  beta=min((B-A)/2,H_1-A,...,H_4-A)>=0,
+  s_*=(c^3+d^3)/T=lambda_3+lambda_4.
+For the SAME rho and its SAME cold marginal,
+  E_2(rho;Jw) >= A/(4T)+beta (s-s_*)^2/(8T).                  (4)
+In particular s>=s_*. On cone (3), beta>=9675 b^3/43904>0.
+Equality in the constant term is physically attained with s=s_* as
+specified in Theorem 1. No assertion that the quadratic correction is
+the sharp coefficient or that every prescribed marginal attains it is
+made.
+
+The square-root pairing residual of ../gap/proof.txt is
+  R=min([(a^(3/2)-sqrt8 b^(3/2))^2
+                 +(c^(3/2)-sqrt8 d^(3/2))^2],
+        [(a^(3/2)-sqrt8 c^(3/2))^2
+                 +(b^(3/2)-sqrt8 d^(3/2))^2])/(9T).
+On the entire attained region of (2), writing M=min(A,B)/(4T),
+  M>=2R, with M>2R whenever R>0.                              (5)
+This strictly strengthens the earlier E_2>=p>=R spectral reduction.
+It does not purport to improve every inherited test using actual E_2.
+
+2. Directed weights and an elementary finite fractional matching lemma
+
+Fix a complex eigenframe U and put K=U*Jw U, W_ij=|K_ij|^2. The
+literal Jw satisfies Jw Jw*+Jw* Jw=I, hence
+  sum_j (W_ij+W_ji)=1 for each i.                             (6)
+The original directed trace identity is exactly
+  E_2=(1/(4T)) sum_ij k(r_i,r_j) W_ij.                        (7)
+In particular i is the target and j the source; reversing these
+indices would give the wrong energy. The identity follows by expanding
+both original mixed traces and the two occupation terms. It is also
+the pinned directed-cell identity in the all-real volume, Lemma 3.2.
+
+First minimize (7) over all nonnegative W satisfying just (6). This
+enlarges the physical set and therefore provides a lower bound.
+For 0<=u<=v, the following exact identities hold:
+  k(v,u)-k(u,v)=(v-u)(7v^2+5uv+7u^2)>=0,                      (8)
+  2k(u,v)-k(u,u)-k(v,v)
+       =(u-v)(13u^2+5uv+v^2)<=0.                             (9)
+Thus each nonloop edge may be oriented from the higher root to the
+lower root without raising the relaxed minimum. Use an undirected
+edge variable z_ij=W_ij+W_ji for i<j and a loop variable W_ii;
+the degree equations are sum_{j != i} z_ij+2W_ii=1.
+
+For completeness, the extreme points of this degree polytope have
+connected components consisting of a single edge of weight 1, a
+single loop of weight 1/2, or an odd cycle with all edge weights 1/2.
+Here is a short proof. A vertex with one positive incident nonloop
+edge and no loop forces that edge to have weight 1; the component is
+then an isolated edge. Remove such components. A remaining support
+component has every graph degree at least two (loops count twice).
+If it has more edges than vertices its incidence columns have a
+kernel, yielding a two-sided perturbation and contradicting
+extremality. It consequently is a cycle. An even cycle has an
+alternating two-sided perturbation. An odd cycle has the unique
+positive solution 1/2. A loop is the length-one case. This also
+proves completeness, rather than only listing feasible points.
+
+With four vertices, the possibilities are two edges, one edge plus
+two loops, four loops, or a triangle plus a loop. Equation (9)
+replaces any two isolated loops by their joining oriented edge at no
+higher cost. Hence the relaxed minimum is the least of the THREE
+pairings and the FOUR triangle-plus-loop costs H_i. The third
+pairing C=k(d,a)+k(c,b) is unnecessary because
+  C-B=(a-b)(c-d)[2(a+b)+4(c+d)]>=0.                           (10)
+This proves that the relaxed minimum is precisely L, including zeros
+and ties, and proves (1).
+
+If A or B is least, its two-edge W is physical: take the matching
+diagonal density described in Theorem 1. Its only nonzero jump
+entries in the eigenframe are exactly those two oriented edges, of
+modulus one. Cold conjugation commutes with Jw and preserves all
+directed warm traces. Its cold marginal is the conjugate of the
+diagonal matrix of pair sums. This proves (2) and all its attainment
+claims at every rank and multiplicity. Arbitrary prescribed cold
+orientations of those two marginal eigenvalues are allowed.
+
+3. Proof of the explicit paired cone
+
+On (3), d<=2b/7 and
+  A<= (17/64)(b^3+d^3)<=5967 b^3/21952=:A_0 b^3.              (11)
+Indeed |2b-a|<=b/4, 2b+a<=17b/4, and the same estimates hold for
+the pair d,c. Since a-2c>=3b/4 and a+2c>=7b/4,
+  B>=k(c,a)>=63 b^3/64.
+The four triangle floors are
+  H_1>=3a^3/2>=1029 b^3/128,
+  H_2>=3b^3/2,
+  H_3>=k(d,a)/2 >= (33/28)^2(7/8)b^3=1089 b^3/896,
+  H_4>=k(c,a)/2>=63 b^3/128.                                (12)
+Here a-2d>=33b/28 for H_3. Every number in (12) exceeds A_0.
+Moreover both (63/64-A_0)/2 and every H_i/b^3-A_0 are at least
+  63/128-A_0=9675/43904.
+This proves strict A minimality and the claimed beta floor. These
+are rational inequalities on the whole cone, not sampled checks.
+
+4. Proof of the correction using the same physical cold marginal
+
+Let Q be the actual spectral projection onto the two low eigenlines
+(c,d) of rho. Choose any such projection at a tie. Put
+  N=||[Q,Jw]||_HS^2.
+In spectral coordinates N is the sum of W_ij on edges joining the
+two groups {a,b} and {c,d}. Subtract beta from the raw cost of EVERY
+such directed edge. This modification is symmetric under orientation,
+so (8) is unaffected; (9) remains valid because a cross edge only
+becomes cheaper. The six relaxed costs from section 2 become
+  A, B-2beta, H_1-beta,...,H_4-beta.
+The discarded third pairing also loses 2beta, so (10) is unaffected.
+By the definition of beta all these modified costs are at least A.
+Applying the SAME finite polytope lemma, even if a modified individual
+cost is negative, proves the simultaneous physical inequality
+  E_2 >= (A+beta N)/(4T).                                    (13)
+
+It remains to compare N to the cold marginal of this very rho.
+In physical warm blocks write
+  Q=[[F,C],[C*,G]], Y=(F+G)/2.
+Then 0<=Y<=I and Tr Y=1, since Q is a rank-two projection. If the
+eigenvalues of Y are t,1-t with t<=1/2, direct multiplication gives
+  N=2||C||_HS^2+||F-G||_HS^2,
+  ||Q-I tensor Y||_HS^2
+       =2||C||_HS^2+||F-G||_HS^2/2=4t(1-t)<=N.
+Let P be a rank-one top spectral projection of Y. Also directly,
+  ||Q-I tensor P||_HS^2=4t<=8t(1-t)<=2N.                     (14)
+This includes t=1/2 and degeneracies, with any top P.
+Ky Fan's elementary rank-two minimum gives
+  s=min_{rank-one P'}Tr rho(I tensor P')>=lambda_3+lambda_4=s_*.
+Since Tr rho Q=s_* and ||rho||_HS<=1, the SAME P in (14) gives
+  0<=s-s_*<=Tr rho(I tensor P-Q)
+       <=||rho||_HS ||I tensor P-Q||_HS<=sqrt(2N).            (15)
+Equations (13)--(15) prove (4). In particular no unconstrained
+ancillary Gram matrix, independent cold eigenvalue, or changed jump
+has been used.
+
+5. Comparison with the square-root residual and use in the original
+   signed deficit
+
+For x,y>=0, Cauchy--Schwarz on (3/2) integral_y^x sqrt(t) dt gives
+  (x^(3/2)-y^(3/2))^2 <= (9/8)(x-y)^2(x+y),
+strict when x!=y. Apply it with x=2u,y=v. Each directed paired
+energy is at least twice its corresponding square-root residual,
+strict unless 2u=v. Minimizing the two paired expressions proves
+(5); if R>0 every pairing has a nonresonant term. If R=0 a thermal
+pairing has zero original energy and M=0. This argument is independent
+of the two-mode conjecture.
+
+The following two inputs are INHERITED from the fixed Theory pin:
+  q<=1/5 ==> Delta>theta E_2-243/64000,                        (16)
+and at every q and rank, with the actual sigma and s,
+  Delta>=delta_16(sigma)+theta E_2-alpha h(s).                 (17)
+Equation (16) drops the nonnegative signed warm gain from section 44.
+Equation (17) is section 45.1's exact entropy chain and cold eigenbasis
+pinching estimate, also restated in ../gap/proof.txt (B5). The signed
+cold gain and conditional warm terms discarded there are nonnegative.
+The original Jc=Z tensor e is retained in these inherited proofs.
+
+Thus on the attained spectral region of Theorem 1,
+  q<=1/5 ==> Delta>theta M-243/64000,                         (18)
+  Delta>=delta_16(sigma)+theta M-alpha h(s).                  (19)
+On the A region M=A/(4T), (19) improves further to
+  Delta>=delta_16(sigma)
+     +theta[A/(4T)+beta(s-(c^3+d^3)/T)^2/(8T)]-alpha h(s).    (20)
+All terms in (20) belong to the same physical density. Consequently
+every nonpositive state in the requested band and in this A region
+must satisfy BOTH
+  A/(4T)+beta(s-(c^3+d^3)/T)^2/(8T)<9477/1136000,
+  theta[A/(4T)+beta(s-(c^3+d^3)/T)^2/(8T)]
+       <=alpha h(s)-delta_16(sigma).                         (21)
+The first comparison is strict because (16) is strict. Negative
+right sides in the second comparison exclude the state.
+For arbitrary spectra the always valid bound (1) can also be combined
+with the older R by replacing E_2 in (16)--(17) with max(R,L/(4T)).
+
+6. Exact physically attained witness inside the incomplete band
+
+Use decreasing UNNORMALIZED cube roots (a,b,c,d)=(14,8,2,1), T=3265.
+Then cone (3) holds, all four roots are positive and distinct, and
+  A=120, B=2160, (H_1,H_2,H_3,H_4)=(4392,2820,1404,2115/2),
+  beta=1875/2, M=6/653,
+  R=152/653-1792 sqrt(14)/29385 <9477/1136000,
+  theta M-243/64000=209173/543296000>0.                        (22)
+The exact checker verifies A,B,H_i, beta, both R branches, and all
+comparisons using rational arithmetic and directed root brackets.
+
+Set V=[[99,20i],[20i,99]]/101, and define the exact rational density
+  rho_0=(I tensor V) diag(1,512,8,2744)(I tensor V*)/3265.
+It has a nonzero imaginary cold coherence, E_2(rho_0)=M exactly, and
+  sigma_0=V diag(9,3256) V*/3265,
+  s_0=9/3265,
+  q_0=1390609/33306265.
+In particular 1/10240<q_0<2724999/50000000, while its warm occupation
+513/3265 is strictly between 1/14 and 4/25 and lambda_max=2744/3265
+is below 19/20. The witness misses the full occupation, high-purity,
+and uniform large/small-marginal cuts discussed in the inputs.
+It is not asserted to miss every historical statewise certificate.
+
+This is also an exact witness for a whole newly certified spectral
+class: EVERY physical complex state with spectrum
+(2744,512,8,1)/3265 and q<=1/5 has Delta>209173/543296000.
+The old spectrum-only bound theta R-243/64000 is NEGATIVE. With the
+SAME sigma_0, the old bound delta_16(sigma_0)+theta R-alpha h(s_0)
+is below -6/10000, whereas (19) is above 14/10000. The checker proves
+these signs using rational cube-root and logarithm enclosures. The
+attaining state is a useful exact physical realization; the universal
+spectral claim follows from the theorem, not from that one state.
+
+For an exact physical example with a NONZERO marginal correction,
+let W act only on the ordered physical plane (01,10), with matrix
+  [[9999,200i],[200i,9999]]/10001,
+and set
+  rho_1=(I tensor V)W diag(1,512,8,2744)W*(I tensor V*)/3265.
+The same spectrum is retained. Its actual cold marginal before V
+is diagonal, with smaller eigenvalue
+  s_1=[9+504(200/10001)^2]/3265>s_*.
+Its q_1 is again inside the incomplete band. The checker verifies
+the exact original signed energies, the strict positive correction,
+and its inequality (4). Neither fixture is meant as evidence for
+universal quantifiers; those are proved in sections 2--5.
+
+7. Concrete first obstruction to extending the pairing minimum globally
+
+The degree relaxation is not physically exact at every spectrum.
+At the exact roots (1,3/4,1/4,0), T=23/16,
+  A=41/64, B=51/64,
+  (H_1,H_2,H_3,H_4)=(225/128,85/64,67/64,69/128).
+The relaxed minimum is H_4, giving 3/32 instead of the paired
+minimum 41/368. Its unique weight optimizer is
+  W_21=W_31=W_32=1/2, W_44=1/2, other W_ij=0,
+where indices refer to decreasing roots. This is IMPOSSIBLE for
+U*Jw U: for any unit vector psi, nilpotence and complementary
+initial/final subspaces give
+  |<psi,Jw psi>|^2<=p(1-p)<=1/4,
+  p=<psi,Jw Jw* psi>.
+In particular W_44=1/2 is forbidden. All other relaxed vertices
+have strictly greater cost, so no physical frame attains 3/32.
+This is an exact failure of the relaxation to be attained, not a
+counterexample to (3.54), not evidence that the physical minimum is
+below the paired value, and not a reason to abandon the original
+problem. The strict triangle comparison persists for sufficiently
+small positive fourth root, so the issue is not merely a zero-rank
+artifact. Already the extra necessary bounds W_ii<=1/4 leave a
+relaxation below the pairing at this example: the exact feasible
+weights W_21=3/4, W_31=W_32=1/4, W_43=1/2, W_44=1/4 give cost
+151/1472<41/368. Nilpotence imposes further coupled restrictions.
+The remaining mathematical step is to use those restrictions or a
+different physical orbit argument on the spectra where H_i<min(A,B).
+
+The full residual cold band is NOT eliminated here. What is settled
+is the exact directed warm minimum on (2), the explicit cone (3),
+the simultaneous same-cold-marginal improvement (4), and the exact
+orbit-wide exclusion (22). The improvement is a spectral analytic
+reduction of the original physical problem, rather than a microscopic
+occupation transport or a new minimum for an unrelated Gram matrix.
+It has not been proved that every state surviving the prior tests lies
+in the attained region, nor that (20) is nonnegative throughout that
+region. Those are separate remaining obligations. The obstruction in
+section 7 diagnoses the proposed relaxation, without claiming that
+its spectrum survives every earlier physical deficit certificate.
+
+8. Fixed inputs, attribution, reproducibility, and storage
+
+The shared Theory repository was read only, at the requested exact pin
+  dec8be9f58a8731f6506329d1f9d3af944efc3f1.
+The checker binds the read manuscript bytes to that Git object. Read:
+  WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md, especially 44--46,
+  the signed spectral continuation volumes, especially 64, 71, 76--79,
+  WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md, especially 34--36,
+  WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md, Lemma 3.2,
+  ../gap/proof.txt and ../gap/spectral-marginal-stability.txt.
+The older parity-orbit optimization (34.7) and the cold-unitary
+optimizations do not themselves evaluate this warm spectral minimum.
+The new fractional matching reduction, attaining region, cone,
+commutator correction, and their applications are derived here.
+The CAR model, original inequality, exact normalization and one-qubit
+theorem are from Jinsong Wu, arXiv:2610.33686v1. Finite fractional
+matching geometry, Cauchy--Schwarz and Ky Fan's principle are standard
+matrix/convex analysis; no literature-priority claim is made for them.
+
+Run python3 -B check.py in this work target. It verifies the symbolic
+identities, exhausts all 57 vertices of the DIRECTED degree polytope
+by exact rational basic solutions, proves the witness comparisons by
+outward rational root/log brackets, evaluates BOTH literal physical
+jumps exactly on the fixtures, and binds the pinned inputs. The
+finite checks substantiate exact witnesses and algebra; the universal
+proofs are the arguments above. No random physical sampling or finite
+cell cover is used as a proof. No Lean/kernel or official acceptance
+is claimed. There was no delegation or external write.
+
+Persistent source/proof/checkpoint files remain in the requested work
+target. Worker-owned copies and the strict result envelope are in the
+specified runner attempt directory. No worktree, build, download,
+shared-repository mutation, or disposable test tree was created.

@@ -1,0 +1,11 @@
+**Proposition 110.2 (strict residual comparison).** On the attained region (109.3), $M\ge2R$, strictly if $R>0$. If $R=0$, $M=0$.
+
+Proof. Cauchy–Schwarz applied to $(3/2)\int_y^x\sqrt t\,dt$ gives
+
+$$
+(x^{3/2}-y^{3/2})^2\le\frac98(x-y)^2(x+y),
+\tag{110.6}
+$$
+
+strict for distinct nonnegative $x,y$. Set $x=2u,y=v$. Each directed paired energy dominates twice its corresponding square-root residual, strictly unless $2u=v$. At the energy-minimizing pairing this dominates twice the minimum of the two residuals, regardless of which residual branch minimizes. If $R>0$ every pairing has a nonresonant term; if $R=0$ a thermal pairing has zero directed energy. $\square$
+

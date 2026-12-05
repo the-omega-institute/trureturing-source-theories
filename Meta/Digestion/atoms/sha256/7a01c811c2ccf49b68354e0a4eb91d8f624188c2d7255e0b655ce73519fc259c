@@ -1,0 +1,41 @@
+**Proposition 112.2 (exact attained fixture and orbit-wide exclusion).** For $(a,b,c,d)=(14,8,2,1)$, $T=3265$, the cone (110.1) holds and
+
+$$
+\begin{gathered}
+A=120,\quad B=2160,\quad (H_1,H_2,H_3,H_4)=(4392,2820,1404,2115/2),\\
+\beta=1875/2,\quad M=6/653,\quad R=152/653-1792\sqrt{14}/29385,\\
+0<R<9477/1136000<M,\qquad
+\theta M-243/64000=209173/543296000>0.
+\end{gathered}\tag{112.4}
+$$
+
+Every complex physical eigenframe with spectrum $(2744,512,8,1)/3265$ and $q\le1/5$ thus has $\Delta>209173/543296000$. An exact attaining state in the unfinished original occupation band is
+
+$$
+\begin{gathered}
+V=\frac1{101}\begin{pmatrix}99&20i\\20i&99\end{pmatrix},\qquad
+\rho_0=(I\otimes V)\operatorname{diag}(1,512,8,2744)(I\otimes V^\ast)/3265,\\
+\sigma_0=V\operatorname{diag}(9,3256)V^\ast/3265,\qquad
+s_0=9/3265,\quad q_0=1390609/33306265,\quad E_w(\rho_0)=6/653.
+\end{gathered}\tag{112.5}
+$$
+
+It has nonzero imaginary cold coherence, $1/10240<q_0<2724999/50000000$, warm occupation $513/3265\in(1/14,4/25)$ and largest eigenvalue $2744/3265<19/20$. The older spectrum-only floor $\theta R-243/64000$ is negative. With the same actual $\sigma_0$, the bound $\delta_{16}(\sigma_0)+\theta R-\alpha h(s_0)$ is below $-6/10000$, while the bound using $M$ is above $14/10000$.
+
+Proof. Direct substitution gives the rational costs and cone membership. Expanding (110.5) gives the radical formula; outward rational root and logarithm brackets in the exact replay prove the displayed strict comparisons and same-marginal signs. Since $V$ is unitary, (112.5) is physical, with precisely the stated spectrum and marginal. It is the $A$ attaining state of Theorem 109.1, so the constant warm energy follows without a numerical minimization. Its literal signed cold energy is $1393799222394/16376297486573$. The all-frame claim follows from (109.3) and (112.1), independently of this attaining fixture. $\square$
+
+For a physical nonzero-correction example, let $W$ be identity outside the ordered plane $(01,10)$ and have matrix $\left(\begin{smallmatrix}9999&200i\\200i&9999\end{smallmatrix}\right)/10001$ there. Set $\rho_1=(I\otimes V)W\operatorname{diag}(1,512,8,2744)W^\ast(I\otimes V^\ast)/3265$. Direct exact evaluation gives
+
+$$
+\begin{gathered}
+s_1=920340009/326565303265>s_*,\quad
+q_1=139278237730609/3331292658606265,\\
+E_w(\rho_1)=604200006/65313060653,\quad
+N=80000/100020001,\quad\mathcal D=2743/3265,\\
+\frac{\beta(s_1-s_*)}{4T\mathcal D}=945000000/179153725371179>0,\quad
+E_w(\rho_1)\ge M+945000000/179153725371179.
+\end{gathered}\tag{112.6}
+$$
+
+Its $q_1$ remains in the same open band. Both original physical jumps are evaluated exactly in the replays. In particular its signed cold energy differs from the unsigned-jump energy by $-15935135090688000000/16060042141173399884281973$, so the CAR sign is exercised. These finite fixtures substantiate the algebra and certificate comparisons; they do not prove universal quantifiers or assert failure of every earlier statewise certificate.
+
