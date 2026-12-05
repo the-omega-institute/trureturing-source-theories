@@ -1293,3 +1293,358 @@ The noisy proof is noisy-spectrum-recovery.txt (SHA-256 68622d9958848518218e2c27
 The diffusivity theorem is staged only if the independent review in ../diffusivity-audit returns no blocking gap; its source is unknown-diffusivity-spectrum.txt (SHA-256 11ed081a579575599e35b1e038422a87e7c081d78575c8d08583ebb14d187516). This continuation makes no first-solve or universal claim, does not alter the pinned calibration, and does not assert Lean or Blueprint acceptance. Requests #1179 and the prior sections provide the source linkage.
 
 ## 追加锚（本行以下为增补区）
+
+## 28. A derivative clarification for jointly unknown inverse diffusivity
+
+This append continues §§23–27 after Theory PR #436, merged at `cf1f904d3f175b18faddcb8f248ffbda61d138b2`. It preserves all earlier source bytes. Here $\nu$ is the hidden density/conductivity ratio, hence inverse diffusivity; the hidden adjacency remains unknown. Sections 29–30 address known physical collapse, §§31–33 a restricted low-frequency experiment, and §§34–35 arbitrary connected graphs with positive dynamic vertex masses.
+
+### Proposition 28.1. The common difference factor in the proof of Theorem 26.1
+
+In the high-shift argument of §26.1, the displayed expression $N/(4\sqrt\nu\sqrt{s_1})+O(s_1^{-3/2})$ is the **partial derivative in $\nu$ at fixed $P$** of the corrected trace. Integrating it gives a lower bound proportional to $|\nu_1-\nu_2|/\sqrt{s_1}$. The competing polynomial change retains the same absolute difference factor.
+
+Proof. Keep the compact interval $I\subset(0,\infty)$ and fixed $N>0$ of §26.1. Uniformly for $\nu\in I$ and the compact polynomial surrogate,
+$$
+\partial_\nu U(s;\nu,P)=\frac{N}{4\sqrt\nu\sqrt s}+O(s^{-3/2}).
+$$
+For sufficiently large $s_1$, integration at fixed $P_1$ therefore gives
+$$
+|U(s_1;\nu_1,P_1)-U(s_1;\nu_2,P_1)|
+\ge c\,s_1^{-1/2}|\nu_1-\nu_2|.
+$$
+Equality at the first $n-1$ shifts, whose inverse constant was fixed before choosing $s_1$, gives $\|P_1-P_2\|\le C|\nu_1-\nu_2|$. The polynomial contribution at fixed $\nu_2$ is at most
+$$
+C\frac{z'(s_1)}{z(s_1)^3}|\nu_1-\nu_2|
+=o(s_1^{-1/2})|\nu_1-\nu_2|,
+$$
+uniformly on $I$. Equality also at the last trace is impossible unless $\nu_1=\nu_2$; the first readings then give $P_1=P_2$. This supplies the explicit difference factor in that proof without changing its theorem or any earlier bytes. ∎
+
+## 29. Sharp Gaussian information through known physical collapse
+
+Use the calibrated family of §1, put $n=k-1\ge5$, and multiply every present hidden edge's conductivity and density by a known $t\in(0,1]$. Its support is unchanged. The unscaled adjacency is $A$, with weighted degree $d$. Let
+$$
+\begin{aligned}
+\tau&=\sqrt{\nu s},& b(s)&=\tau\operatorname{csch}\tau,\\
+a_0(s)&=sm+g+D_{\rm att}(s),&
+w_t(s)&=a_0(s)/b(s)+td\cosh\tau,\\
+H_t(w)&=t^nP_A(w/t).
+\end{aligned}
+$$
+The roots of $H_t$ are $t$ times the hidden zero-sum eigenvalues; its second coefficient is $td$.
+
+### Theorem 29.1. Uniform collapse rates and exponential topological confidence
+
+For $q\ge2(n-1)$ independent scalar global trace readings with Gaussian noise standard deviation $\sigma$, write $e=\sigma/\sqrt q$. Over all Borel causal randomized choices of positive shifts, the sharp minimax expected errors, uniformly for $0<t\le1$ and sufficiently small $e>0$, are
+$$
+\begin{aligned}
+\mathcal R_{\rm coeff}(P_A)&\asymp\min(1,e/t^n),\\
+\mathcal R_{\rm roots}(P_A)&\asymp\min(1,e^{1/n}/t),\\
+\mathcal R_{\rm roots}(H_t)&\asymp\min(t,e^{1/n}).
+\end{aligned}
+$$
+Here coefficient loss uses any fixed norm and root loss is maximum matching distance. Constants depend only on $k$ and the fixed calibration. A fixed design with repetition attains these orders and has edge-count, hence Betti-number, error at most $C\exp(-c/e^2)$ uniformly in $t$. The reflected pair gives a lower error bound $c\exp(-C/e^2)$ uniformly in $t$. All lower alternatives are physical and fixed before the private seed, and their external port data agree.
+
+Proof. The exact physical trace, including the dynamic vertex masses, is
+$$
+T_t(s)=K_t(s)+N r_\nu(s)+w_t'(s)\frac{H_t'(w_t(s))}{H_t(w_t(s))},
+$$
+where $N$ is the hidden support count, $K_t$ is calibrated and includes $nb'/b$, and $r_\nu(s)=\sum_{j\ge1}(s+\pi^2j^2/\nu)^{-1}$. Indeed the hidden zero-sum current block is $b(s)[w_t(s)I-tA]$. In particular there is no prefactor $t$ on $N r_\nu$.
+
+For $0\le t\le1$, $w_t,w_t'>0$ and $w_t-td\ge a_0/b>0$. The positive summands $a_0/b$ and $td\cosh\tau$ give, uniformly at large $s$,
+$$
+w_t\ge c\sqrt s\,e^{\sqrt{\nu s}},\qquad w_t'/w_t=O(s^{-1/2}).
+$$
+Expand the root resolvents through their linear term, using $\sum\xi_j=-d$. After subtracting $w_t'(n/w_t-td/w_t^2)$ the remaining term is at most
+$$
+\frac{n(td)^2w_t'}{w_t^2(w_t-td)}.
+$$
+Its ratio to $r_\nu(s)\asymp s^{-1/2}$ tends uniformly to zero. Thus one sufficiently high fixed shift separates successive $N$ by at least half its fixed positive $r_\nu$ value. Round the averaged reading there to recover $N$ with the stated Gaussian tail.
+
+Choose any other $n-2$ distinct positive shifts. At fixed $N$ differences $R$ of two $H_t$ have degree at most $n-2$, and the exact difference of logarithmic derivatives reduces to the square system
+$$
+R\longmapsto\left(R'(w_t(s_i))-\frac{Q'(w_t(s_i))}{Q(w_t(s_i))}R(w_t(s_i))\right)_{i=1}^{n-1}.
+$$
+The confluent Cauchy zero-count proof of §23.1 makes it invertible. Its inverse is uniformly bounded on the compact real-rooted surrogate and $0\le t\le1$: evaluation gaps stay positive, the nodes remain distinct, and at $t=0$, $Q=w^n$, its coefficient entries are $(j-n)w_i^{j-1}$ for $0\le j\le n-2$, a nonsingular scaled Vandermonde. The exact difference identity therefore bounds $H_t$ coefficient error by a constant times trace error. Repeating the $n-1$ shifts with balanced allocation and using the Borel approximate minimum-distance estimator of §25.1 gives coefficient risk $O(e)$. Dividing its coefficient of $w^j$ by $t^{n-j}$ gives $O(e/t^n)$ for $P_A$; boundedness of the surrogate gives saturation at $O(1)$. Rouché root matching gives $O(e^{1/n})$ for $H_t$, while its root interval $[-td,td]$ gives $O(t)$. Divide by $t$ for $P_A$. On the wrong-$N$ event use these bounded diameters, so its Gaussian tail does not spoil uniformity.
+
+For the matching lower bounds take positive complete physical matrices $B_0,B_1$ in the chart of §23.1 whose zero-sum polynomials differ only by a nonzero constant and have disjoint simple roots. Such a pair exists by a small constant perturbation at an interior simple polynomial. Put
+$$
+A_i(\delta)=(1-\delta)\frac d n(J-I)+\delta B_i,\qquad0<\delta\le1.
+$$
+Their polynomial difference is $c_0\delta^n$ and root maximum matching separation is $c_1\delta$. After physical scaling, the corresponding differences are $c_0(t\delta)^n$ and $c_1t\delta$. Their trace difference at every $s>0$ is bounded by
+$$
+C(t\delta)^n\frac{w_t'(s)}{(w_t(s)-td)^{n+1}}\le C'(t\delta)^n.
+$$
+Uniformity follows at zero from $a_0(0)>0$, on compact intervals by continuity, and at infinity by the exponential bound. The conditional Gaussian chain rule, including the independent seed in the transcript, bounds KL by $C(t\delta)^{2n}/e^2$ for any causal policy. Choose $\delta=c\min(1,e^{1/n}/t)$ with $c$ small and fixed. Two-point testing proves all three orders with alternatives selected independently of the seed.
+
+For topology the original reflected pair has exact mean difference $3r_\nu(s)$ at every $t>0$, bounded by $3r_\nu(0)=\nu/2$. Its KL is at most $C/e^2$ for every policy, and the relative-entropy testing inequality gives $c\exp(-C/e^2)$. The port block depends only on the calibration, $t$ and the fixed degree, so the compared graphs agree in all port observations. ∎
+
+## 30. The complete actual low Hodge cluster through collapse
+
+### Theorem 30.1. Moving visible levels preserve the sharp cluster rate
+
+Suppose the first zero $\lambda_B$ of $a_0(-\lambda)$ below all attachment Dirichlet levels satisfies the pole gap $\lambda_B<\pi^2/\nu$. This holds, for example, if $\nu$ is at most the largest attachment density/conductivity ratio. Fix the complete hidden topology and known $N$ and $t$. For sufficiently small positive $t$, there is a fixed spectral window around $\lambda_B$ containing exactly the $n$ hidden branches, with multiplicity, and a uniformly bounded number of known common visible levels. Its full scalar cluster has minimax expected maximum matching error
+$$
+\asymp\min(t,e^{1/n})
+$$
+under the experiment of Theorem 29.1. With zero grounds the same is true of the complete positive degree-one cluster. Common levels may move with $t$ and coincide with hidden levels.
+
+Proof. The edge extension norm identity gives $a_0'(s)>0$ below the first attachment pole. Thus $a_0(-\lambda)$ decreases from a positive value to minus infinity at that pole, and its first zero is positive and simple. The assumed hidden pole gap keeps $b(-\lambda)$ positive and bounded near that zero. The hidden branch solves
+$$
+f(\lambda,t,\xi)=a_0(-\lambda)+t b(-\lambda)[d\cos\sqrt{\nu\lambda}-\xi]=0.
+$$
+Uniform implicit differentiation for $\xi\in[-d,d]$ gives a strictly decreasing branch $l_t(\xi)$ with
+$$
+\partial_\xi l_t=\frac{t b(-l_t)}{\partial_\lambda f},\qquad
+ct\le|\partial_\xi l_t|\le Ct,
+$$
+since $\partial_\lambda f=-a_0'(-\lambda)+O(t)$ stays negative and bounded away from zero.
+
+To count the entire physical cluster, eliminate hidden and attachment edge fluxes, whose sine factors are nonzero in this neighborhood, but retain endpoint and initial-flux equations for every external edge, including resonant ones, as in §24.1. The resulting finite system splits into the hidden zero-sum block and a visible system $J_{\rm vis}(\lambda,t)$: identical attachments couple the external variables only to the hidden constant vector, and external endpoint rows have no hidden coefficients. Its entries are jointly analytic in $\lambda,t$, and it is independent of $A$. The characteristic normalization cancels any eliminated hidden conductivity factors; the remaining currents are linear in $t$. Thus locally
+$$
+F_{A,t}(\lambda)=G_t(\lambda)\prod_{j=1}^n f(\lambda,t,\xi_j),
+$$
+where $G_t$ is jointly analytic even at external resonances and at $t=0$. It equals a fixed nonzero constant times $\det J_{\rm vis}$ and the nonvanishing hidden and attachment sine factors. At $t=0$ it is not identically zero: continuation to negative $\lambda$ gives a positive definite base current and nonzero sine factors.
+
+Choose a small disk around $\lambda_B$ on whose boundary $G_0$ is nonzero and where the implicit branch bounds hold. Uniform analytic convergence and the argument principle give a fixed finite number $r$ of common visible zeros there for all small $t$. These zeros are real because they belong to the physical characteristic function. The real window therefore contains precisely these levels and the $n$ branches, counted with multiplicity. Clip root estimates to $[-d,d]$, apply $l_t$, and append the known common levels; Theorem 29.1 proves the upper rate.
+
+For the lower rate let $X,Y$ be two $n$-point real multisets and $B$ an identical $r$-point multiset appended to each. The unnormalized one-dimensional matching identity is
+$$
+W_1(X,Y)=\int_{\mathbb R}|F_X(u)-F_Y(u)|\,du,
+$$
+where $F$ is the counting function. Consequently
+$$
+W_1(X+B,Y+B)=W_1(X,Y),\qquad
+ d_\infty(X+B,Y+B)\ge\frac{W_1(X,Y)}{n+r}
+ \ge\frac{d_\infty(X,Y)}{n+r}.
+$$
+For the alternatives in Theorem 29.1, monotonicity and the lower derivative bound give hidden-branch separation at least $ct\delta$. Appending common levels retains this order since $r$ is bounded uniformly in $t$, even if those levels move or coincide. The same KL lower bound proves the claimed rate. The window is positive; with zero grounds positive spectra of $d^*d$ and $dd^*$ agree with multiplicity, giving the degree-one assertion. ∎
+
+## 31. Two physical support classes and four low-band matches
+
+The calibrated $k-2$ trace theorem permits a high shift. The following $k=6$ experiment restricts every exact scalar global trace to $s=u/M$, $u\in[a,b]$, where $0<a<b<\infty$ and the known hidden vertex mass $M$ is sufficiently large but finite. No internal coordinate sensors are available. All external port responses are common.
+
+### Lemma 31.1. Exact sparse and complete analytic physical charts
+
+There are row-regular zero-diagonal hidden adjacencies of degree one with support counts $12$ and $15$, the same degree-five zero-sum polynomial, and analytic physical selectors over a common open ball of its four free coefficients. Take $d=\nu=1$, one external port, unit attachments, zero grounds, and any fixed positive external vertex capacity. Start with the sparse reflection twin of §4 at $k=6$, on labels $0,\ldots,5$ with omitted labels $3,4,5$. Its two triangles have edge weight $3/8$ and its off-diagonal cross edges weight $1/8$; the three matching cross edges are absent. Add alternating perturbations $1/1000$ along $(0,1,2,4,0)$ and $2/1000$ along $(0,1,3,2,0)$, starting positive. Reflect by $\operatorname{diag}(I_3,2J_3/3-I_3)$ to get the complete member. Their common polynomial is
+$$
+P_*(z)=\frac{250000000000z^5+250000000000z^4+15619000000z^3-54691631000z^2-19531286495z-1952860499}{250000000000}.
+$$
+
+Proof. The cycle perturbations are symmetric, zero-diagonal and degree preserving, supported on present edges. Their magnitudes preserve positive weights. Reflection preserves the row sums and characteristic polynomial and gives strictly positive weights on every complete edge; its unperturbed minimum is $1/24$, exceeding the perturbation operator norm. Exact rational calculation gives the polynomial above after removing the constant eigenvalue one.
+
+For a reproducible rank certificate, order present edges $(i,j)$ by $i$ then $j$ for $i>j$. Let $B$ be their unsigned incidence matrix and take its rational elimination basis of $\ker B$ by increasing free coordinate. The derivative rows for $\operatorname{Tr}(A^j)$, $j=2,3,4,5$, before restriction are $2j(A^{j-1})_{ij}$. The first four columns after restriction have determinants
+$$
+\frac{26406677601}{24414062500000000000000},\qquad
+-\frac{56427852450879}{781250000000000000000000}
+$$
+for the sparse and complete members respectively. Thus both have rank four. Newton identities transfer this rank to the four free coefficients of $P$, since its degree and second coefficient are fixed. Freeze the other tangent coordinates and apply the analytic inverse function theorem. In small neighborhoods all present edges remain positive and missing edges stay absent. Intersect the two coefficient neighborhoods to obtain the common ball and its analytic selectors. Every polynomial in its closure, after shrinking, is physically realized and has all roots in $[-1,1]$. ∎
+
+### Theorem 31.2. Uniform exact matching for any four low-band queries
+
+One sufficiently large finite $M$, depending only on the band and fixed nested coefficient balls, works simultaneously for every list of at most four band nodes: every sparse reference in the smaller ball has a complete member in the larger ball with the same exact trace at all those nodes. Their coefficient displacement is $O(1/M)$ uniformly, without a node-spacing condition. Consequently every deterministic causal policy with at most four band queries has a transcript shared by two physical graphs whose Betti numbers differ by three.
+
+Proof. Put $v=1/M$. Direct edge assembly gives
+$$
+Z_v(u)=\frac{u+2\sqrt{vu}\coth\sqrt{vu}}{\sqrt{vu}\operatorname{csch}\sqrt{vu}}
+=u\frac{\sinh\sqrt{vu}}{\sqrt{vu}}+2\cosh\sqrt{vu}.
+$$
+It extends analytically to $v=0$, $Z_0(u)=u+2$, with $Z_v'>0$ uniformly near zero. The derivative with respect to physical $s=vu$ is $z'(s)=Z_v'(u)/v$. After subtracting common calibrated terms and dividing by this known positive derivative, the normalized trace in support class $N$ is
+$$
+F_N(u,x)=\frac{P_x'(Z_v(u))}{P_x(Z_v(u))}+Na_v(u),\qquad
+ a_v(u)=\frac{v r_1(vu)}{Z_v'(u)}=\frac v6+O(v^2).
+$$
+The dynamic vertex masses are retained in $Z_v$ and the common terms. To match sparse $P_-$ with complete $P=P_-+R$, $\deg R\le3$, set
+$$
+H_v(u)=\frac{P_-'(Z_v(u))}{P_-(Z_v(u))}-3a_v(u).
+$$
+The four equations are linear in $R$:
+$$
+R'(Z_v(u_i))-H_v(u_i)R(Z_v(u_i))
+=H_v(u_i)P_-(Z_v(u_i))-P_-'(Z_v(u_i)).
+$$
+Replace their rows by successive Newton divided differences in sorted $u_i$. The integral formula extends entries continuously to coincident nodes, uniformly with their first coefficient derivatives. At $v=0$ the homogeneous matrix is nonsingular on the entire closed node simplex by Lemma 32.1 below. Compactness over that simplex and the larger physical coefficient ball gives a uniform inverse bound for small $v$. The forcing and its first three $u$ derivatives are $O(v)$, hence its divided differences are uniformly $O(v)$. Thus the unique $R$ has coefficients $O(v)$ and lies in the complete physical selector neighborhood. Choose $M$ so this displacement is smaller than the gap between the nested balls. For fewer than four distinct nodes, pad by additional distinct band nodes only to construct the matching alternative.
+
+Run a deterministic causal policy on a sparse reference. Match its visited nodes by this construction. Causal induction then reproduces its choices, every observation, stopping time and answer on the complete member. The support counts differ by three, so at least one answer is wrong. This argument alone concerns deterministic policies; the seed-independent randomized assertion is proved in §33. ∎
+
+## 32. An explicit confluent certificate with no spacing hypothesis
+
+### Lemma 32.1. Hermite nonsingularity throughout the common physical chart
+
+Let $Q$ be a monic degree-five physical polynomial in the compact common chart of §31. For four band nodes with arbitrary repetitions, the Hermite system for
+$$
+R'(u+2)-\frac{Q'(u+2)}{Q(u+2)}R(u+2),\qquad \deg R\le3,
+$$
+has trivial kernel. The normalized divided-difference determinants and their first coefficient derivatives are uniformly controlled on the compact coefficient ball and closed ordered-node simplex. Four distinct normalized trace responses within either support class identify the coefficient point globally on that chart.
+
+Proof. Write the roots of $Q$ as $1-s$, with distinct nonnegative $s$ and multiplicities $m_s$ summing to five. Put $z=1+t$ and expand
+$$
+(R/Q)(1+t)=\sum_s\sum_{\ell=1}^{m_s}\frac{a_{s,\ell}}{(t+s)^\ell}.
+$$
+Since $\deg R\le3$, this is $O(t^{-2})$, hence $\sum_s a_{s,1}=0$. Multiplying its $t$ derivative by $t^2$ and substituting $w=1/t$ gives
+$$
+f(w)=-\sum_s\sum_{\ell=1}^{m_s}\ell a_{s,\ell}
+\frac{w^{\ell-1}}{(1+sw)^{\ell+1}},\qquad f(0)=0.
+$$
+For completeness consider any prefix of $j$ functions in this five-function system, ordered by increasing $s$ and then increasing $\ell$. If its parameters are $s_1<\cdots<s_q$ with multiplicities $m_1,\ldots,m_q$, its basis is $b_{a,k}(w)=w^k/(1+s_aw)^{k+2}$, $0\le k<m_a$, and its Wronskian is
+$$
+W_j(w)=\frac{C_j}{\prod_a(-1)^{m_a(m_a-1)/2}m_a!}
+\prod_{a<b}(s_b-s_a)^{m_am_b}
+\prod_a(1+s_aw)^{-m_a(j+1)},
+\qquad C_j=\prod_{r=0}^{j-1}(-1)^r(r+1)!.
+$$
+For distinct parameters this follows by factoring the derivative matrix into row factors $(-1)^r(r+1)!$, column factors $(1+sw)^{-2}$, and the Vandermonde in $s/(1+sw)$. Divide by within-group parameter Vandermondes and take coincident limits. The new columns are
+$$
+\frac{\partial_s^k(1+sw)^{-2}}{k!}=(-1)^k(k+1)b_{s,k}(w),
+$$
+which gives exactly the displayed constants. Every prefix has this form. All factors are nonzero for $w\ge0$, including $w=0$ and $s=0$.
+
+Nonzero leading Wronskians imply the needed zero count by induction, not merely by dimension. Divide a linear combination by its first nonvanishing basis function and differentiate. A leading Wronskian of $r$ differentiated ratios equals the old leading Wronskian of size $r+1$ divided by the first function to power $r+1$, as follows from triangular product-rule row operations and expansion along the constant first column. Thus the differentiated system has the same property. A zero of multiplicity $m$ contributes $m-1$ derivative zeros there, and Rolle gives one between each pair of distinct zeros. Induction proves at most $j-1$ zeros counting multiplicity for a nonzero combination of $j$ functions, including endpoints.
+
+Four vanishing Hermite data in the band would give four positive zeros of $f$, counted with multiplicity, in addition to $f(0)=0$. The five-function zero bound forbids this unless $f$ vanishes identically. Then $R/Q$ is constant and its decay at infinity forces $R=0$. Multiplication by the nonvanishing denominators and the smooth band coordinate change preserve zero orders. Vanishing successive Newton divided differences means precisely vanishing the corresponding Hermite data, so the same conclusion holds for every partial collision pattern.
+
+The determinants are continuous and nowhere zero on a compact product; their absolute values have a positive minimum. The integral formula for divided differences bounds first coefficient derivatives using ordinary mixed derivatives through order three. This also proves continuity at $v=0$ and extends nonsingularity to small $v$. For two polynomials giving the same four distinct responses in one support class, their difference satisfies the homogeneous equations with one true logarithmic derivative. Apply the same zero argument at their four physical $z>1$ to obtain zero difference. This proves global injectivity on the chart as well as local rank. ∎
+
+## 33. Near-random-guessing risk for four exact Borel causal queries
+
+### Theorem 33.1. A seed-independent physical prior with error at least one half minus order one over mass
+
+Fix the band and common physical chart of §31. Choose one smooth probability density $f$ compactly supported in a smaller coefficient ball contained in both charts, push it through the two analytic physical selectors, and give the support classes $N_-=12$ and $N_+=15$ equal probability. This prior is fixed before the policy and its independent private seed. For every Borel randomized causal procedure with at most four exact global traces at $s=u/M$, $u\in[a,b]$, its Bayes edge-count error satisfies
+$$
+\operatorname{error}\ge\frac12-\frac C M
+$$
+for all sufficiently large finite $M$, with $C$ independent of the policy, its node spacing and seed. The same holds for the binary Betti-number task. Thus the minimax error for deciding between these two support classes tends to $1/2$ as $M\to\infty$.
+
+Proof. Condition on the seed. Simulate repeated queries from stored replies and, after stopping, pad to four distinct nodes using the first unused point of a fixed countable dense band sequence. These are Borel operations; the original output is a Borel function of the enlarged transcript. Subtracting common calibrated terms and dividing by the known $z'(s)>0$ induces a Borel policy in the normalized responses $F_N$ of §31.
+
+For a fixed distinct four-node design let $J_N(x,u)$ be the absolute coefficient Jacobian determinant of its four responses. Its row in coefficient coordinate $x_j$, $j=0,1,2,3$, is
+$$
+\frac{\left[jz^{j-1}-h_x(u)z^j\right]_{z=Z_v(u)}}{P_x(Z_v(u))},\qquad
+ h_x(u)=P_x'(Z_v(u))/P_x(Z_v(u)).
+$$
+It is independent of the label $N$ except through $x$. Divide the determinant by the Vandermonde in the sorted nodes by replacing the rows with successive Newton divided differences. Lemma 32.1 gives a uniform positive lower bound for the resulting absolute determinant and bounds its first coefficient derivatives, also as nodes collide. For the matching points $x_-,x_+$ of §31, $|x_+-x_-|\le Cv$, hence
+$$
+\frac{J_+(x_+,u)}{J_-(x_-,u)}=1+O(v),\qquad v=M^{-1},
+$$
+uniformly even for arbitrarily close nodes. Their small common Vandermonde cancels in this ratio; no lower bound on the raw Jacobian independent of spacing is asserted. Absolute determinants also remove any query-order sign.
+
+We next justify the density formula for arbitrary Borel adaptivity. Fix a transcript prefix $y_{1:i}$. The policy fixes its nodes on that history. For label $N$ the coefficient fibre is the affine slice given by
+$$
+P_x'(Z_v(u_j))-[y_j-Na_v(u_j)]P_x(Z_v(u_j))=0,\qquad1\le j\le i.
+$$
+Its rank is $i$: the corresponding fixed-design derivative rows are independent by completing to four nodes and using Lemma 32.1. Let $J_i$ be their normal Jacobian, $J_0=1$. Conditional coarea gives fibre density proportional to $f(x)/J_i(x)$ relative to affine Hausdorff measure; the integral of this quantity on the fibre is the prefix likelihood density. Inductively, at this prefix the next node is fixed and its tangential gradient satisfies the Gram identity
+$$
+J_{i+1}=J_i\,|\nabla_{\rm fibre}F_N(u_{i+1},x)|.
+$$
+Coarea on this fixed affine fibre divides by precisely this gradient. Multiplication by the preceding likelihood cancels its normalizer, leaving the next fibre density integral of $f/J_{i+1}$. All slice coordinates can be selected by the first nonzero minors followed by Borel elimination and orthonormalization; the kernel integrals are measurable. This argument differentiates only a fixed next response on a fixed history fibre, and never differentiates the policy or assumes the composed adaptive map is smooth.
+
+At $i=4$ the fibre has at most one point in the physical ball by global injectivity. The full transcript density is therefore
+$$
+g_N(y)=\frac{f(x_N(y))}{J_N(x_N(y),u(y))}
+$$
+when its inverse point exists, and zero otherwise. The same calculation holds for every integrable unnormalized prior on the chart.
+
+Take a larger compact common physical ball $K$ containing the support of $f$ and all its matching points for small $v$. For almost every $y$ with $g_-(y)>0$, causal induction shows that its matching complete point reproduces the whole transcript. Extend $f$ by zero; it is globally Lipschitz. The displacement and Jacobian ratio imply
+$$
+(g_-(y)-g_+(y))_+\le\frac{C'v}{J_-(x_-(y),u(y))},
+$$
+also when the matching point lies outside the support of $f$. Apply the density formula to the sparse unnormalized prior $1_K$. Its density on these transcripts is exactly the reciprocal Jacobian on the right and its total mass is $\operatorname{Vol}(K)$. Integrating thus gives $\operatorname{TV}(g_-,g_+)\le C'v\operatorname{Vol}(K)$. This avoids an invalid pointwise bound on inverse Vandermondes. Integrate over the common independent seed law to retain the same bound for seed and transcript jointly. The optimal equal-prior binary testing error is $(1-\operatorname{TV})/2$, proving the result. A fair guess has error $1/2$ on every input, giving the limiting minimax assertion.
+
+This is an exact-observation, four-query, scaled-band result. The fixed prior and physical selectors are not chosen after seeing the seed. It makes no claim about additional queries, internal sensors or shifts outside the band. ∎
+
+## 34. Global scalar topology on arbitrary dynamic-mass metric graphs
+
+Now let $G$ be any connected finite metric graph with at least one edge and no isolated vertices. Loops and multiple edges are permitted. An edge $e$ has length $\ell_e>0$, constant conductivity $c_e>0$ and density $\rho_e>0$; every vertex has positive dynamic mass $m_v$ and zero ground. Continuity and physical vertex flux define $L=d^*d$ in the edge-plus-vertex heat Hilbert space. Put
+$$
+A_e=\ell_e\sqrt{\rho_e/c_e},\qquad C_e=\sqrt{c_e\rho_e},\qquad
+h_v=\frac{\sum_{e\text{ incident to }v}C_e}{m_v},\qquad A=\sum_e A_e.
+$$
+A loop contributes both incidences. Vertex and edge counts and all these parameters may be unknown.
+
+### Theorem 34.1. The scalar spectrum identifies both counts and the impedance multiset
+
+The full scalar spectrum, with multiplicities and its zero eigenvalue, determines $V$, $E$ and the multiset of positive $h_v$, including multiplicities. In particular it determines $\beta_1=E-V+1$. No commensurability, regularity, common edge diffusivity, distinctness of the $h_v$, or known count is assumed.
+
+Proof. For $x=\sqrt s$, an edge contributes the endpoint current matrix
+$$
+x C_e\begin{pmatrix}\coth(A_ex)&-\operatorname{csch}(A_ex)\\-\operatorname{csch}(A_ex)&\coth(A_ex)\end{pmatrix}.
+$$
+Assemble endpoints, including both rows for a loop, and add $x^2D$, $D=\operatorname{diag}(m_v)$, to get $M(x^2)$. Its Dirichlet edge resolvent trace is $(A_ex\coth(A_ex)-1)/(2x^2)$. To see that dynamic masses are fully included, let $P_s$ extend vertex values by homogeneous edge solutions and retain the vertex component. Orthogonality of this extension to zero-endpoint variations for the form $q+s\langle\cdot,\cdot\rangle$ gives
+$$
+(s+L)^{-1}=R_D(s)+P_sM(s)^{-1}P_s^*,\qquad M'(s)=P_s^*P_s.
+$$
+The second identity follows by differentiating the extension form: derivatives of $P_s$ have zero endpoints, so their cross terms vanish. Taking traces yields
+$$
+2x\operatorname{Tr}(x^2+L)^{-1}
+=\sum_e[A_e\coth(A_ex)-1/x]+\frac d{dx}\log\det M(x^2).
+$$
+Normalize the current matrix:
+$$
+D^{-1/2}M(x^2)D^{-1/2}=x^2I+x\operatorname{diag}(h_v)+R(x).
+$$
+Hyperbolic expansions make $R$ and its derivative exponentially small times a polynomial in $x$. For a loop the assembled term is $2xC_e\tanh(A_ex/2)$, with leading incidence $2C_e/m_v$ and the same type of exponential remainder. The leading inverse is $O(x^{-2})$; determinant differentiation and the resolvent identity give
+$$
+\frac d{dx}\log\det M(x^2)=\frac Vx+\sum_v\frac1{x+h_v}+O(e^{-bx}).
+$$
+Consequently
+$$
+2x\operatorname{Tr}(x^2+L)^{-1}
+=A+\frac{V-E}{x}+\sum_v\frac1{x+h_v}+O(e^{-bx}). \tag{34.1}
+$$
+The full spectrum gives the trace for all $x>0$ and its limit gives $A$. If two graphs are isospectral, the difference of the displayed rational parts decays exponentially at positive infinity. A nonzero rational function has a first nonzero Laurent power there and cannot do so; the rational functions must agree. Every $h_v>0$. Thus the residue at zero is $V-E$ and each pole at $-h<0$ has positive integer residue equal to the multiplicity of $h$. There is no cancellation. Sum the negative-pole residues to recover $V$, then recover $E$. ∎
+
+## 35. A fixed finite bounded-error design for arbitrary topology
+
+### Theorem 35.1. Uniform recovery from finitely many high scalar traces
+
+On the class in §34, suppose the following bounds are known:
+$$
+V\le V_{\max},\quad E\le E_{\max},\quad
+0<a_{\min}\le A_e\le a_{\max},\quad
+0<h_{\min}\le h_v\le h_{\max}.
+$$
+There is a finite fixed design of positive scalar global resolvent traces and a positive uniform tolerance for bounded additive reading errors that recovers $V$, $E$ and $\beta_1$. Choose any $J\ge1$ with
+$$
+V_{\max}(1-h_{\min}/h_{\max})^J<1/8.
+$$
+Then $J+2$ readings suffice. Alternatively $V_{\max}+2$ suffice, so one may take two plus the smaller of these degrees. No individual positive lower bound on $m_v$, $c_e$ or $\rho_e$ is required. This is a sufficiency result, without a claim of optimal count for this general class.
+
+Proof. First (34.1) is uniform on this class. Each normalized nonloop off-diagonal coefficient obeys
+$$
+\frac{C_e}{\sqrt{m_vm_w}}\le\sqrt{h_vh_w},
+$$
+and the diagonal incidence sums equal $h_v$. The bounds on $E$, $A_e$ and $h_v$ therefore control the normalized remainder and its derivative uniformly, even as individual masses, conductivities or densities approach zero. The leading inverse remains $O(x^{-2})$ uniformly. Absorb polynomial factors into a smaller positive exponential rate in (34.1).
+
+Let $p_j=\sum_vh_v^j$. The polynomial $Q(h)=1-(1-h/h_{\max})^J=\sum_{j=1}^Jq_jh^j$ has zero constant term and
+$$
+\left|V-\sum_{j=1}^Jq_jp_j\right|<1/8.
+$$
+Uniform finite geometric expansion of (34.1) gives
+$$
+2x\operatorname{Tr}(x^2+L)^{-1}
+=A+\frac Bx+\sum_{j=1}^J\frac{(-1)^jp_j}{x^{j+1}}+O(x^{-J-2}),
+\qquad B=2V-E\in\mathbb Z.
+$$
+Choose $J+2$ fixed distinct $c_i>0$ and $x_i=Rc_i$. Invert the fixed Vandermonde with rows $1,c_i^{-1},\ldots,c_i^{-J-1}$ on the observed values of $2x_i\operatorname{Tr}(x_i^2+L)^{-1}$. Its coefficients estimate $A,B/R,-p_1/R^2,\ldots,(-1)^Jp_J/R^{J+1}$. Rescaling back gives maximum truncation error $O(R^{-1})$. If each original trace has error at most $\delta$, the coefficient error is at most
+$$
+C(R^{-1}+\delta R^{J+2}),\qquad R\ge1.
+$$
+Choose $R$ first, large enough that the $B$ error is below $1/4$ and the error in $\sum q_jp_j$ is below $1/8$, and then choose a sufficiently small fixed $\delta>0$ retaining strict margins. Round $B$ and $\sum q_jp_j$ to obtain the integers $B,V$. The corrected decoder is
+$$
+E=2V-B,\qquad \beta_1=V-B+1.
+$$
+Thus increasing the high shift is not asserted to tolerate a previously prescribed arbitrary noise level; the design and its positive tolerance are chosen in that order from the stated bounds.
+
+For the alternative count use $J=V_{\max}$ and pad the $h$ multiset with zeros to that length. Its first $V_{\max}$ power sums identify the padded polynomial by Newton identities, with repetitions allowed. For each fixed $V$ the moment image of $[h_{\min},h_{\max}]^V$ is compact. Images for different $V$ are disjoint, since the padded polynomial has exactly $V_{\max}-V$ zero roots. Finitely many such compact images have positive separation. The same Vandermonde extraction, with large $R$ and then small positive tolerance, permits a nearest-image decoder for $V$ and rounding for $B$.
+
+The higher terms are necessary information when $V$ is unknown. A single interval of length three and a triangle of three unit intervals, with all $c_e=\rho_e=m_v=1$, both have $A=3$ and $B=3$. Their rational parts in (34.1) are respectively $1/x+2/(x+1)$ and $3/(x+2)$, and their $(V,E,\beta_1)$ are $(2,1,0)$ and $(3,3,1)$. Their next coefficients are $-2/x^2$ and $-6/x^2$. This also directly checks the sign in the decoder. ∎
+
+## 36. Sources, scope and verification for sections 28–35
+
+These sections publish ordinary mathematics derived from the calibrated physical model and the following retained source proofs: `collapse-noise-transition.txt` §§1–3; `low-frequency-spectrum-obstruction.txt` §§1–2 with its rank fixture; `low-frequency-spectrum-quantitative.txt`, including its explicit confluent certificate and sequential coarea proof; and `dynamic-mass-topology-from-spectrum.txt`. The linked clarification in §28 follows `continuation-publication/final-math-readback-note.txt`. These are author-pipeline source artifacts, rather than external literature citations. The earlier source attribution, authorship and license remain in force. No external first-solve or priority claim is made.
+
+The independent `collapse-band-audit/audit.txt` checked the uniform collapse, physical cluster, deterministic matching and conditional Borel coarea arguments. The independent `topology-quantitative-audit/audit.txt` checked the rational asymptotic, finite design and quantitative Borel-risk proof, and requested the Betti sign correction incorporated in §35. Its final confluent verification addresses the explicit-proof request from `low-band-oracle-audit.txt`. The exact source replay `low-frequency-spectrum-replay.py` verifies both physical support counts, the common polynomial and the rank minors. These checks provide ordinary proof and exact-algebra evidence, without a Lean/kernel claim.
+
+For §§29–30, $t>0$ is known and the physical calibration and common $\nu$ are fixed. The value $t=0$ is only a compactification used for uniform estimates. The actual low-cluster conclusion additionally requires the stated pole gap, small positive $t$, complete hidden topology and known $N$; its degree-one transfer requires zero grounds. Sections 31–33 concern at most four exact scalar traces in the prescribed scaled band, without internal coordinate sensors, under one prior fixed independently of the policy and seed. Sections 34–35 require positive dynamic vertex masses, zero grounds, connectedness and at least one edge; finite-design uniformity additionally requires the displayed bounds. There is no conflict between the two frequency conclusions: in the low-band family $h_v=2/M$ at hidden vertices, so no positive $h_{\min}$ persists as $M\to\infty$.
+
+This publication uses Theory's checked-in append and intake skills, source-scoped native ingestion and new-atom readbacks, old-byte preservation, capacity and diff checks, and the ordinary required-check publication path. Lean declarations and freezing are separate future work in the main repository; no such mutation or completed formalization is asserted here.
+
+## 追加锚（本行以下为增补区）

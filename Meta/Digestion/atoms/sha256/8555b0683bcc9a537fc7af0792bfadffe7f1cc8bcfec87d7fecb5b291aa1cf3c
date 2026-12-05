@@ -1,0 +1,44 @@
+### Theorem 35.1. Uniform recovery from finitely many high scalar traces
+
+On the class in §34, suppose the following bounds are known:
+$$
+V\le V_{\max},\quad E\le E_{\max},\quad
+0<a_{\min}\le A_e\le a_{\max},\quad
+0<h_{\min}\le h_v\le h_{\max}.
+$$
+There is a finite fixed design of positive scalar global resolvent traces and a positive uniform tolerance for bounded additive reading errors that recovers $V$, $E$ and $\beta_1$. Choose any $J\ge1$ with
+$$
+V_{\max}(1-h_{\min}/h_{\max})^J<1/8.
+$$
+Then $J+2$ readings suffice. Alternatively $V_{\max}+2$ suffice, so one may take two plus the smaller of these degrees. No individual positive lower bound on $m_v$, $c_e$ or $\rho_e$ is required. This is a sufficiency result, without a claim of optimal count for this general class.
+
+Proof. First (34.1) is uniform on this class. Each normalized nonloop off-diagonal coefficient obeys
+$$
+\frac{C_e}{\sqrt{m_vm_w}}\le\sqrt{h_vh_w},
+$$
+and the diagonal incidence sums equal $h_v$. The bounds on $E$, $A_e$ and $h_v$ therefore control the normalized remainder and its derivative uniformly, even as individual masses, conductivities or densities approach zero. The leading inverse remains $O(x^{-2})$ uniformly. Absorb polynomial factors into a smaller positive exponential rate in (34.1).
+
+Let $p_j=\sum_vh_v^j$. The polynomial $Q(h)=1-(1-h/h_{\max})^J=\sum_{j=1}^Jq_jh^j$ has zero constant term and
+$$
+\left|V-\sum_{j=1}^Jq_jp_j\right|<1/8.
+$$
+Uniform finite geometric expansion of (34.1) gives
+$$
+2x\operatorname{Tr}(x^2+L)^{-1}
+=A+\frac Bx+\sum_{j=1}^J\frac{(-1)^jp_j}{x^{j+1}}+O(x^{-J-2}),
+\qquad B=2V-E\in\mathbb Z.
+$$
+Choose $J+2$ fixed distinct $c_i>0$ and $x_i=Rc_i$. Invert the fixed Vandermonde with rows $1,c_i^{-1},\ldots,c_i^{-J-1}$ on the observed values of $2x_i\operatorname{Tr}(x_i^2+L)^{-1}$. Its coefficients estimate $A,B/R,-p_1/R^2,\ldots,(-1)^Jp_J/R^{J+1}$. Rescaling back gives maximum truncation error $O(R^{-1})$. If each original trace has error at most $\delta$, the coefficient error is at most
+$$
+C(R^{-1}+\delta R^{J+2}),\qquad R\ge1.
+$$
+Choose $R$ first, large enough that the $B$ error is below $1/4$ and the error in $\sum q_jp_j$ is below $1/8$, and then choose a sufficiently small fixed $\delta>0$ retaining strict margins. Round $B$ and $\sum q_jp_j$ to obtain the integers $B,V$. The corrected decoder is
+$$
+E=2V-B,\qquad \beta_1=V-B+1.
+$$
+Thus increasing the high shift is not asserted to tolerate a previously prescribed arbitrary noise level; the design and its positive tolerance are chosen in that order from the stated bounds.
+
+For the alternative count use $J=V_{\max}$ and pad the $h$ multiset with zeros to that length. Its first $V_{\max}$ power sums identify the padded polynomial by Newton identities, with repetitions allowed. For each fixed $V$ the moment image of $[h_{\min},h_{\max}]^V$ is compact. Images for different $V$ are disjoint, since the padded polynomial has exactly $V_{\max}-V$ zero roots. Finitely many such compact images have positive separation. The same Vandermonde extraction, with large $R$ and then small positive tolerance, permits a nearest-image decoder for $V$ and rounding for $B$.
+
+The higher terms are necessary information when $V$ is unknown. A single interval of length three and a triangle of three unit intervals, with all $c_e=\rho_e=m_v=1$, both have $A=3$ and $B=3$. Their rational parts in (34.1) are respectively $1/x+2/(x+1)$ and $3/(x+2)$, and their $(V,E,\beta_1)$ are $(2,1,0)$ and $(3,3,1)$. Their next coefficients are $-2/x^2$ and $-6/x^2$. This also directly checks the sign in the decoder. ∎
+

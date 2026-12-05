@@ -1,0 +1,39 @@
+### Theorem 30.1. Moving visible levels preserve the sharp cluster rate
+
+Suppose the first zero $\lambda_B$ of $a_0(-\lambda)$ below all attachment Dirichlet levels satisfies the pole gap $\lambda_B<\pi^2/\nu$. This holds, for example, if $\nu$ is at most the largest attachment density/conductivity ratio. Fix the complete hidden topology and known $N$ and $t$. For sufficiently small positive $t$, there is a fixed spectral window around $\lambda_B$ containing exactly the $n$ hidden branches, with multiplicity, and a uniformly bounded number of known common visible levels. Its full scalar cluster has minimax expected maximum matching error
+$$
+\asymp\min(t,e^{1/n})
+$$
+under the experiment of Theorem 29.1. With zero grounds the same is true of the complete positive degree-one cluster. Common levels may move with $t$ and coincide with hidden levels.
+
+Proof. The edge extension norm identity gives $a_0'(s)>0$ below the first attachment pole. Thus $a_0(-\lambda)$ decreases from a positive value to minus infinity at that pole, and its first zero is positive and simple. The assumed hidden pole gap keeps $b(-\lambda)$ positive and bounded near that zero. The hidden branch solves
+$$
+f(\lambda,t,\xi)=a_0(-\lambda)+t b(-\lambda)[d\cos\sqrt{\nu\lambda}-\xi]=0.
+$$
+Uniform implicit differentiation for $\xi\in[-d,d]$ gives a strictly decreasing branch $l_t(\xi)$ with
+$$
+\partial_\xi l_t=\frac{t b(-l_t)}{\partial_\lambda f},\qquad
+ct\le|\partial_\xi l_t|\le Ct,
+$$
+since $\partial_\lambda f=-a_0'(-\lambda)+O(t)$ stays negative and bounded away from zero.
+
+To count the entire physical cluster, eliminate hidden and attachment edge fluxes, whose sine factors are nonzero in this neighborhood, but retain endpoint and initial-flux equations for every external edge, including resonant ones, as in §24.1. The resulting finite system splits into the hidden zero-sum block and a visible system $J_{\rm vis}(\lambda,t)$: identical attachments couple the external variables only to the hidden constant vector, and external endpoint rows have no hidden coefficients. Its entries are jointly analytic in $\lambda,t$, and it is independent of $A$. The characteristic normalization cancels any eliminated hidden conductivity factors; the remaining currents are linear in $t$. Thus locally
+$$
+F_{A,t}(\lambda)=G_t(\lambda)\prod_{j=1}^n f(\lambda,t,\xi_j),
+$$
+where $G_t$ is jointly analytic even at external resonances and at $t=0$. It equals a fixed nonzero constant times $\det J_{\rm vis}$ and the nonvanishing hidden and attachment sine factors. At $t=0$ it is not identically zero: continuation to negative $\lambda$ gives a positive definite base current and nonzero sine factors.
+
+Choose a small disk around $\lambda_B$ on whose boundary $G_0$ is nonzero and where the implicit branch bounds hold. Uniform analytic convergence and the argument principle give a fixed finite number $r$ of common visible zeros there for all small $t$. These zeros are real because they belong to the physical characteristic function. The real window therefore contains precisely these levels and the $n$ branches, counted with multiplicity. Clip root estimates to $[-d,d]$, apply $l_t$, and append the known common levels; Theorem 29.1 proves the upper rate.
+
+For the lower rate let $X,Y$ be two $n$-point real multisets and $B$ an identical $r$-point multiset appended to each. The unnormalized one-dimensional matching identity is
+$$
+W_1(X,Y)=\int_{\mathbb R}|F_X(u)-F_Y(u)|\,du,
+$$
+where $F$ is the counting function. Consequently
+$$
+W_1(X+B,Y+B)=W_1(X,Y),\qquad
+ d_\infty(X+B,Y+B)\ge\frac{W_1(X,Y)}{n+r}
+ \ge\frac{d_\infty(X,Y)}{n+r}.
+$$
+For the alternatives in Theorem 29.1, monotonicity and the lower derivative bound give hidden-branch separation at least $ct\delta$. Appending common levels retains this order since $r$ is bounded uniformly in $t$, even if those levels move or coincide. The same KL lower bound proves the claimed rate. The window is positive; with zero grounds positive spectra of $d^*d$ and $dd^*$ agree with multiplicity, giving the degree-one assertion. ∎
+

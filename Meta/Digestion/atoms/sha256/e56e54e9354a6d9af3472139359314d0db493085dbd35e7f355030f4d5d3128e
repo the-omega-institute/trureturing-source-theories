@@ -1,0 +1,16 @@
+### Lemma 31.1. Exact sparse and complete analytic physical charts
+
+There are row-regular zero-diagonal hidden adjacencies of degree one with support counts $12$ and $15$, the same degree-five zero-sum polynomial, and analytic physical selectors over a common open ball of its four free coefficients. Take $d=\nu=1$, one external port, unit attachments, zero grounds, and any fixed positive external vertex capacity. Start with the sparse reflection twin of §4 at $k=6$, on labels $0,\ldots,5$ with omitted labels $3,4,5$. Its two triangles have edge weight $3/8$ and its off-diagonal cross edges weight $1/8$; the three matching cross edges are absent. Add alternating perturbations $1/1000$ along $(0,1,2,4,0)$ and $2/1000$ along $(0,1,3,2,0)$, starting positive. Reflect by $\operatorname{diag}(I_3,2J_3/3-I_3)$ to get the complete member. Their common polynomial is
+$$
+P_*(z)=\frac{250000000000z^5+250000000000z^4+15619000000z^3-54691631000z^2-19531286495z-1952860499}{250000000000}.
+$$
+
+Proof. The cycle perturbations are symmetric, zero-diagonal and degree preserving, supported on present edges. Their magnitudes preserve positive weights. Reflection preserves the row sums and characteristic polynomial and gives strictly positive weights on every complete edge; its unperturbed minimum is $1/24$, exceeding the perturbation operator norm. Exact rational calculation gives the polynomial above after removing the constant eigenvalue one.
+
+For a reproducible rank certificate, order present edges $(i,j)$ by $i$ then $j$ for $i>j$. Let $B$ be their unsigned incidence matrix and take its rational elimination basis of $\ker B$ by increasing free coordinate. The derivative rows for $\operatorname{Tr}(A^j)$, $j=2,3,4,5$, before restriction are $2j(A^{j-1})_{ij}$. The first four columns after restriction have determinants
+$$
+\frac{26406677601}{24414062500000000000000},\qquad
+-\frac{56427852450879}{781250000000000000000000}
+$$
+for the sparse and complete members respectively. Thus both have rank four. Newton identities transfer this rank to the four free coefficients of $P$, since its degree and second coefficient are fixed. Freeze the other tangent coordinates and apply the analytic inverse function theorem. In small neighborhoods all present edges remain positive and missing edges stay absent. Intersect the two coefficient neighborhoods to obtain the common ball and its analytic selectors. Every polynomial in its closure, after shrinking, is physically realized and has all roots in $[-1,1]$. ∎
+

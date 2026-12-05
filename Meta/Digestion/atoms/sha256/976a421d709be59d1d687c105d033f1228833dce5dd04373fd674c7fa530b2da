@@ -1,0 +1,27 @@
+### Theorem 31.2. Uniform exact matching for any four low-band queries
+
+One sufficiently large finite $M$, depending only on the band and fixed nested coefficient balls, works simultaneously for every list of at most four band nodes: every sparse reference in the smaller ball has a complete member in the larger ball with the same exact trace at all those nodes. Their coefficient displacement is $O(1/M)$ uniformly, without a node-spacing condition. Consequently every deterministic causal policy with at most four band queries has a transcript shared by two physical graphs whose Betti numbers differ by three.
+
+Proof. Put $v=1/M$. Direct edge assembly gives
+$$
+Z_v(u)=\frac{u+2\sqrt{vu}\coth\sqrt{vu}}{\sqrt{vu}\operatorname{csch}\sqrt{vu}}
+=u\frac{\sinh\sqrt{vu}}{\sqrt{vu}}+2\cosh\sqrt{vu}.
+$$
+It extends analytically to $v=0$, $Z_0(u)=u+2$, with $Z_v'>0$ uniformly near zero. The derivative with respect to physical $s=vu$ is $z'(s)=Z_v'(u)/v$. After subtracting common calibrated terms and dividing by this known positive derivative, the normalized trace in support class $N$ is
+$$
+F_N(u,x)=\frac{P_x'(Z_v(u))}{P_x(Z_v(u))}+Na_v(u),\qquad
+ a_v(u)=\frac{v r_1(vu)}{Z_v'(u)}=\frac v6+O(v^2).
+$$
+The dynamic vertex masses are retained in $Z_v$ and the common terms. To match sparse $P_-$ with complete $P=P_-+R$, $\deg R\le3$, set
+$$
+H_v(u)=\frac{P_-'(Z_v(u))}{P_-(Z_v(u))}-3a_v(u).
+$$
+The four equations are linear in $R$:
+$$
+R'(Z_v(u_i))-H_v(u_i)R(Z_v(u_i))
+=H_v(u_i)P_-(Z_v(u_i))-P_-'(Z_v(u_i)).
+$$
+Replace their rows by successive Newton divided differences in sorted $u_i$. The integral formula extends entries continuously to coincident nodes, uniformly with their first coefficient derivatives. At $v=0$ the homogeneous matrix is nonsingular on the entire closed node simplex by Lemma 32.1 below. Compactness over that simplex and the larger physical coefficient ball gives a uniform inverse bound for small $v$. The forcing and its first three $u$ derivatives are $O(v)$, hence its divided differences are uniformly $O(v)$. Thus the unique $R$ has coefficients $O(v)$ and lies in the complete physical selector neighborhood. Choose $M$ so this displacement is smaller than the gap between the nested balls. For fewer than four distinct nodes, pad by additional distinct band nodes only to construct the matching alternative.
+
+Run a deterministic causal policy on a sparse reference. Match its visited nodes by this construction. Causal induction then reproduces its choices, every observation, stopping time and answer on the complete member. The support counts differ by three, so at least one answer is wrong. This argument alone concerns deterministic policies; the seed-independent randomized assertion is proved in §33. ∎
+

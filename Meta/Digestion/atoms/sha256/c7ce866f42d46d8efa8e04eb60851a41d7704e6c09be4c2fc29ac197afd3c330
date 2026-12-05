@@ -1,0 +1,32 @@
+### Theorem 34.1. The scalar spectrum identifies both counts and the impedance multiset
+
+The full scalar spectrum, with multiplicities and its zero eigenvalue, determines $V$, $E$ and the multiset of positive $h_v$, including multiplicities. In particular it determines $\beta_1=E-V+1$. No commensurability, regularity, common edge diffusivity, distinctness of the $h_v$, or known count is assumed.
+
+Proof. For $x=\sqrt s$, an edge contributes the endpoint current matrix
+$$
+x C_e\begin{pmatrix}\coth(A_ex)&-\operatorname{csch}(A_ex)\\-\operatorname{csch}(A_ex)&\coth(A_ex)\end{pmatrix}.
+$$
+Assemble endpoints, including both rows for a loop, and add $x^2D$, $D=\operatorname{diag}(m_v)$, to get $M(x^2)$. Its Dirichlet edge resolvent trace is $(A_ex\coth(A_ex)-1)/(2x^2)$. To see that dynamic masses are fully included, let $P_s$ extend vertex values by homogeneous edge solutions and retain the vertex component. Orthogonality of this extension to zero-endpoint variations for the form $q+s\langle\cdot,\cdot\rangle$ gives
+$$
+(s+L)^{-1}=R_D(s)+P_sM(s)^{-1}P_s^*,\qquad M'(s)=P_s^*P_s.
+$$
+The second identity follows by differentiating the extension form: derivatives of $P_s$ have zero endpoints, so their cross terms vanish. Taking traces yields
+$$
+2x\operatorname{Tr}(x^2+L)^{-1}
+=\sum_e[A_e\coth(A_ex)-1/x]+\frac d{dx}\log\det M(x^2).
+$$
+Normalize the current matrix:
+$$
+D^{-1/2}M(x^2)D^{-1/2}=x^2I+x\operatorname{diag}(h_v)+R(x).
+$$
+Hyperbolic expansions make $R$ and its derivative exponentially small times a polynomial in $x$. For a loop the assembled term is $2xC_e\tanh(A_ex/2)$, with leading incidence $2C_e/m_v$ and the same type of exponential remainder. The leading inverse is $O(x^{-2})$; determinant differentiation and the resolvent identity give
+$$
+\frac d{dx}\log\det M(x^2)=\frac Vx+\sum_v\frac1{x+h_v}+O(e^{-bx}).
+$$
+Consequently
+$$
+2x\operatorname{Tr}(x^2+L)^{-1}
+=A+\frac{V-E}{x}+\sum_v\frac1{x+h_v}+O(e^{-bx}). \tag{34.1}
+$$
+The full spectrum gives the trace for all $x>0$ and its limit gives $A$. If two graphs are isospectral, the difference of the displayed rational parts decays exponentially at positive infinity. A nonzero rational function has a first nonzero Laurent power there and cannot do so; the rational functions must agree. Every $h_v>0$. Thus the residue at zero is $V-E$ and each pole at $-h<0$ has positive integer residue equal to the multiplicity of $h$. There is no cancellation. Sum the negative-pole residues to recover $V$, then recover $E$. ∎
+
