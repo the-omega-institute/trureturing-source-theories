@@ -1,0 +1,59 @@
+**Theorem 393.1 (supported reverse estimate with sharp power).** For all data in Definition 391.1, with no bound on any dimension and no uniform spectral or likelihood floor, set
+
+$$
+C=\sqrt2(1+\pi/2).
+$$
+
+Then
+
+$$
+\begin{aligned}
+\int_{\mathbb R}\beta(t)\|\mathcal R_t(Y_1)-Y\|_1\,dt
+&\le\min\{2,C\sqrt{\Gamma}\},\\
+\|Y-\overline{\mathcal R}(Y_1)\|_1
+&\le\min\{2,C\sqrt{\Gamma}\},\\
+d_{\rm B}^2(Y,\overline{\mathcal R}(Y_1))
+&\le\min\{2,C\sqrt{\Gamma}\}.
+\end{aligned}
+\tag{393.1}
+$$
+
+The exponent $1/2$ in each of the last two inequalities is optimal over this physical class, even for faithful pairs with qubit $R$, uniformly faithful retained reference $Q$, exact $\Delta_T=\Delta$, and a fixed five-to-three dimensional environmental channel. The constant $C$ is an upper bound; no optimality of this constant is asserted.
+
+Proof. First use the partial-trace setting. Put $M=\|\xi\|_2^2$ and
+
+$$
+h(z)=M-\operatorname{Re}\langle F_0,F(z)\rangle.
+$$
+
+This is nonnegative harmonic on the strip, because $\|F(z)\|_2\le\sqrt M$ and $\|F_0\|_2\le\sqrt M$. Also $h(1/2)=\Gamma$. Expanding the square gives
+
+$$
+\|F(z)-F_0\|_2^2\le 2h(z)-\Gamma.
+\tag{393.2}
+$$
+
+The conformal map $z\mapsto\tanh[-i\pi(z-1/2)/2]$ takes the strip to the disk, sends $1/2$ to zero, and has modulus $\tanh(\pi|t|/2)$ at $1/2+it$. Disk Harnack therefore gives
+$h(1/2+it)\le e^{\pi|t|}\Gamma$. If $\Gamma=0$, the minimum principle gives $h=0$ and the same conclusion. Lemma 392.2 implies
+
+$$
+\|\mathcal R_t(Y_1)-Y\|_1\le\sqrt{2\Gamma}\,e^{\pi|t|/2}.
+\tag{393.3}
+$$
+
+The exponential half-moment of the specified density is finite and exact:
+
+$$
+\begin{aligned}
+\int_{\mathbb R}\beta(t)e^{\pi|t|/2}\,dt
+&=2\int_1^\infty\frac{\sqrt u}{(1+u)^2}\,du\\
+&=4\int_1^\infty\frac{w^2}{(1+w^2)^2}\,dw
+=1+\pi/2.
+\end{aligned}
+\tag{393.4}
+$$
+
+Here $u=e^{\pi|t|}$ and then $u=w^2$. Integrate (393.3), use convexity of the trace norm, and use $d_{\rm B}^2(U,V)\le\|U-V\|_1$. All recovered states are densities, giving the truncation at two.
+
+For general $T$, choose an environmental Stinespring isometry $V:E\to G\otimes F$. Lift both joint states by $V\otimes I_R$ and then apply the proved partial-trace case. The lifted ordinary benchmark is the isometric image of $Y$, and both $Y_0,Y_1$, $\Gamma$, and the two joint relative entropies agree with their original values. Functional calculus on the image gives the same supported powers. Every recovered state lies in the lifted reference support, because (391.2) has outer powers of that reference. Pulling it back is therefore an isometric equivalence and gives exactly (391.2) for the original $\Phi$. This proves (393.1), including singular references, and also extends $\mathcal R_0(Y_1)=Y$ to every environmental channel. The faithful construction in §397 proves the sharpness assertions. $\square$
+

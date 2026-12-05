@@ -1,0 +1,126 @@
+**Theorem 397.1 (sharp square-root order and collective error for both averages).** There is one fixed environmental CPTP map of dimension five to three, and faithful physical pairs with qubit $R$ and uniformly faithful retained reference $Q$, such that as $x\downarrow0$,
+
+$$
+\Delta_T=\Delta\sim\tfrac32x^2,\qquad
+\Gamma\sim(2-\sqrt3)x^4,\qquad
+d_{\rm B}^2(Y,\overline{\mathcal R}(Y_1))\sim c_Bx^2
+\quad(c_B>0).
+\tag{397.1}
+$$
+
+The unhalved trace error is also of order $x^2$. For every $N\Delta\to\lambda\in(0,\infty)$, each specified reverse channel $\mathcal A_N,\mathcal B_N$ has benchmark half-trace error bounded away from zero. The ordinary decoder $\mathcal R_0$ recovers both $\rho'$ and $Y_1$ exactly, including in the faithful version.
+
+Proof. First construct a supported pair. The input environment is $B\oplus F_+\oplus F_-$, where $B$ is one dimensional and each $F_s$ is a two-dimensional port. The output is $B\oplus F$. Pinch these sectors, keep $B$, and identify and add $F_+,F_-$ into $F$. The three sector partial isometries are Kraus maps whose adjoint products sum to the identity, so this is a fixed physical CPTP map.
+
+For $0<x<1/4$ define an isometry $J_x:F\to F\otimes R$ by
+
+$$
+J_xf_0=f_0\otimes e_1,\qquad
+J_xf_1=f_1\otimes(2xe_0+\sqrt{1-4x^2}e_1).
+$$
+
+Let $P=e_0e_0^\dagger$, $X_F$ exchange $f_0,f_1$, and $A_s=(I+sX_F/2)/2$ for $s=\pm1$. The source equals $P$ on $B$ and zero on the ports. The reference has blocks
+
+$$
+\sigma_B=P/2,\qquad
+\sigma_s=J_xA_sJ_x^\dagger/4.
+\tag{397.2}
+$$
+
+Their traces sum to one. The output rare reference is $J_x(I/2)J_x^\dagger/2$. Both true retained marginals are the actual $P$ and
+
+$$
+2Q=\begin{pmatrix}
+1+2x^2&x\sqrt{1-4x^2}\\
+x\sqrt{1-4x^2}&1-2x^2
+\end{pmatrix}=I+H,\qquad H^2=x^2I.
+\tag{397.3}
+$$
+
+Thus $Q$ has eigenvalues $(1\pm x)/2$. Both joint divergences are exactly $\log2$, and spectral calculus gives
+
+$$
+\Delta=\Delta_T=\log2+\langle e_0,\log Q\,e_0\rangle
+=\tfrac12\log(1-x^2)+2x\operatorname{artanh}x
+\sim\tfrac32x^2.
+\tag{397.4}
+$$
+
+For $u=Q^{-1/2}e_0$, the binomial series gives $u_0=\sqrt2+O(x^2)$ and $u_1=-x/\sqrt2+O(x^2)$. The actual $L=uu^\dagger$ compresses to a diagonal port matrix
+
+$$
+L_{\rm eff}=J_x^\dagger(I_F\otimes L)J_x,\qquad
+x^{-2}L_{\rm eff}\longrightarrow M=\operatorname{diag}(1/2,9/2).
+\tag{397.5}
+$$
+
+Its diagonal entries are the squared overlaps with the two retained rays in $J_x$; the distinct port coordinates kill its off-diagonal. The input rare benchmark is
+$J_x\sqrt{A_s}L_{\rm eff}\sqrt{A_s}J_x^\dagger/4$.
+The output modular phase is scalar on $J_xF$ and cancels. After pulling back by $J_x$ and dividing by $x^2$, the original and averaged recovered rare blocks converge to
+
+$$
+B_s=\tfrac14\sqrt{A_s}M\sqrt{A_s},\qquad
+C_s=\mathcal D_s(B_s),
+\tag{397.6}
+$$
+
+where in the $X_F$ eigenbasis $\mathcal D_s$ fixes the diagonal and multiplies the off-diagonal by $k=\varphi(\tfrac12\log3)\in(0,1)$. Both matrices are positive definite and have equal trace $b_s$, but differ. The bright blocks agree exactly. Direct-sum fidelity therefore gives
+
+$$
+c_B=\sum_{s=\pm}2(b_s-f(B_s,C_s))>0.
+\tag{397.7}
+$$
+
+Strictness is the equality criterion for root fidelity of the two normalized densities. Direct multiplication in the same $X_F$ basis gives the exact Gram formula
+
+$$
+\Gamma=|(L_{\rm eff})_{01}^{(X_F)}|^2
+(\tfrac12-\tfrac{\sqrt3}{4}).
+\tag{397.8}
+$$
+
+Indeed $Y_1=L_{\rm eff}/4$ on the output port, while the off-diagonal coefficient of $\sum_s\sqrt{A_s}L_{\rm eff}\sqrt{A_s}/4$ is $\sqrt3/8$ times that entry. Since $|(M)_{01}^{(X_F)}|=2$, (397.8) proves the Gram coefficient in (397.1). The trace error divided by $x^2$ tends to $\sum_s\|B_s-C_s\|_1>0$.
+
+For the collective lower bound, fix a sign $s$ and the positive spectral projection $F_s$ of $B_s-C_s$. Write
+$b=\operatorname{Tr}B_sF_s>c=\operatorname{Tr}C_sF_s>0$.
+Measure its lift in that input sector on each copy. Under $Y$ and $\overline{\mathcal R}(Y_1)$, the hit probabilities are $x^2b+o(x^2)$ and $x^2c+o(x^2)$. Since $Nx^2\to2\lambda/3$, the difference of the no-hit probabilities tends to
+
+$$
+e^{-2\lambda c/3}-e^{-2\lambda b/3}>0.
+\tag{397.9}
+$$
+
+This is an actual POVM lower bound for $d_1(Y^{\otimes N},\mathcal A_N(Y_1^{\otimes N}))$.
+
+For one shared time, $B_s-C_s$ has zero diagonal and real nonzero off-diagonal in the $X_F$ basis. The same positive eigenprojection gives fixed-time hit coefficient
+
+$$
+b_t=b_{\rm diag}+b_{\rm off}\cos(\omega t),\qquad
+\omega=\tfrac12\log3,\quad b_{\rm off}>0,\quad
+b=b_{\rm diag}+b_{\rm off}.
+$$
+
+Every $b_t$ is positive since the rotated $B_s$ is positive definite. Conditional on $t$, the no-hit limit is $e^{-2\lambda b_t/3}$. Dominated convergence is valid because these probabilities lie in $[0,1]$. Consequently the corresponding lower bound for $\mathcal B_N$ tends to
+
+$$
+\int_{\mathbb R}\beta(t)e^{-2\lambda b_t/3}\,dt
+-e^{-2\lambda b/3}>0.
+\tag{397.10}
+$$
+
+Here $b_t\le b$, with strict inequality outside the discrete set $\cos(\omega t)=1$. This proves strict positivity without replacing the shared-time average by a tensorized average.
+
+To make the pair faithful, put $\delta=x^{12}$. Replace the bright reference $P$ in (397.2) by $(1-\delta)P+\delta(I-P)$, with its weight $1/2$. Choose $J_x^\perp f_j=f_j\otimes v_j^\perp$, where $v_j^\perp$ is a unit complement of the retained ray used by $J_xf_j$. In each port replace $J_xA_sJ_x^\dagger$ by
+
+$$
+(1-\delta)J_xA_sJ_x^\dagger+
+\delta J_x^\perp A_s(J_x^\perp)^\dagger.
+\tag{397.11}
+$$
+
+These references are positive definite on their full assigned carriers and have least eigenvalue at least a fixed positive multiple of $\delta$. Before source mixing, the source is still on the fixed bright block; its two joint divergences both change by $-\log(1-\delta)$, so $a=0$ exactly.
+
+The retained reference and its inverse square root change by $O(\delta)$, because (397.3) has a uniform floor. Both input and output phases preserve the principal $J_x$ range and its orthogonal complement. On the principal range the scalar $\delta$-weights in the decoder cancel; the remaining matrices change by $O(\delta)$ uniformly in $t$. Complement-complement blocks have trace norm $O(\delta)$, and cross blocks are $O(\sqrt\delta)$ uniformly in $t$, by the outer reference square roots. Hence $Y,Y_0,Y_1$ and each recovered benchmark move by $O(\sqrt\delta)$ in trace norm. In particular the Gram change is $O(\sqrt\delta)=o(x^4)$. Each Bures distance moves by at most $O(\delta^{1/4})=O(x^3)=o(x)$, by its triangle inequality and $d_{\rm B}^2\le\|\cdot\|_1$, preserving (397.7).
+
+Finally mix this source with weight $\delta$ of the new reference. This makes the source faithful; its actual likelihood becomes $(1-\delta)L+\delta I$. Its rare blocks are proportional to the reference with the same factor in both flags, and the encoder is the identity on the bright block. The direct-sum entropy formula proves $a=0$ exactly. The Gram defect is multiplied by $(1-\delta)^2$, since its quadratic form annihilates $I$. Benchmark states and recovered states move by $O(\delta)$, using $\mathcal R_t(\sigma')=\sigma$. Finite-dimensional entropy continuity and the reference spectral floor bound the deficit change by $O(\delta|\log x|)=o(x^2)$. Tensor telescoping gives $O(N\sqrt\delta)=o(1)$ at bounded $N\Delta$, uniformly in $t$, so both lower limits (397.9)–(397.10) persist. The ordinary map fixes the bright source and sends each proportional rare block to its reference block; it therefore recovers the faithful source exactly. Its benchmark equality was already proved after (393.4). $\square$
+

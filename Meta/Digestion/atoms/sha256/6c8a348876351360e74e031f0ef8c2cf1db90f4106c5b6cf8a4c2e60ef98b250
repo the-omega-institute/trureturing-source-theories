@@ -1,0 +1,4 @@
+## 391. Appendix: the specified universal reverse on the actual benchmark
+
+This appendix proves a dimension-free reverse estimate for the actual recomputed ordinary Petz benchmark, with sharp exponent $1/2$ over all finite environmental channels. It also proves the stronger sharp exponent $2/3$ for pooling classical flags whose reference blocks commute within each pool. Sections 392–393 give the supported strip proof; §394 compares the physical experiments for two distinct averaging operations; §395 gives a score-preserving criterion; §§396–398 give the stronger class and the matching faithful witnesses. The forward estimates and earlier forward obstructions remain those of [first-volume §§11–12](ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#11-ordinary-petz-benchmark-drift-under-environment-erasure). No prior text or claim is replaced.
+

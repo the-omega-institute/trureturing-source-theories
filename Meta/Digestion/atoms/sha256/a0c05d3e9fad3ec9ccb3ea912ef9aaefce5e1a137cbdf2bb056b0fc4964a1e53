@@ -1,0 +1,8 @@
+This appendix is attributed to the supplied research and its editorial proof checking, with literature status repo-derived and no external priority claim. The principal proof is *interpolation-proof.txt* in the persistent research directory
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-optimized-rotated-benchmark-20261205/.
+The matching general witness is *coherent-proof.txt*; the commuting-pool estimate and witness are *proof.txt* in that same directory. Their exact input SHA-256 values are, respectively:
+
+- interpolation-proof.txt: 0ceee8055b3c7e4f55710eb8e344e688696f824adbc4d5c2d27e918cbe527abd.
+- coherent-proof.txt: 53bf259faf5139ed646fbeb8e59dc9512376cf64383ff08860f7cd2575a18ef2.
+- proof.txt: 6ef97619e165bfe211bd7c5b0e78d5b9ca2e3087f54bfa3aa6d3cf32c2190f4e.
+

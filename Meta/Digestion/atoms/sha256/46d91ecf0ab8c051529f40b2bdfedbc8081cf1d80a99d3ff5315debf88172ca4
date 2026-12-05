@@ -1,0 +1,62 @@
+**Lemma 392.1 (supported strip with the exact Gram gap).** First suppose $\Phi=\operatorname{Tr}_G$, with input $G\otimes F\otimes R$. Let $\Pi=\operatorname{supp}\sigma$, $S=I_G\otimes\sigma'$, and $\Pi_S=I_G\otimes\Pi'$. On the Hilbert–Schmidt spaces
+
+$$
+\mathcal H_A=\{X:X\Pi=X\},\qquad
+\mathcal H_B=\{X:\Pi'X\Pi'=X\},
+$$
+
+define $A(X)=\sigma X\sigma^{-1}$, $B(X)=\sigma'X\sigma'^{-1}$, and
+
+$$
+J(X\sqrt{\sigma'})=(I_G\otimes X)\sqrt{\sigma}
+\quad(\Pi'X\Pi'=X).
+\tag{392.1}
+$$
+
+Then $J$ is an isometry, $A\ge0$, $B>0$, and $J^\dagger A J\le B$. Suppress environmental identities in $L$, and put
+
+$$
+v=\Pi'L\Pi'\sqrt{\sigma'},\qquad
+\xi=B^{1/4}v,\qquad
+F(z)=A^{z/2}JB^{-z/2}\xi,\quad 0\le\operatorname{Re}z\le1.
+\tag{392.2}
+$$
+
+For every power of $A$, set its value on $\ker A$ to zero, including at $\operatorname{Re}z=0$. This convention defines a continuous function on the closed strip, analytic inside. With $F_0=F(1/2)$,
+
+$$
+\|F(z)\|_2\le\|\xi\|_2,\qquad
+F_0=\sigma^{1/4}L\sigma^{1/4},\qquad
+\|\xi\|_2^2-\|F_0\|_2^2=\Gamma\ge0.
+\tag{392.3}
+$$
+
+Proof. Positivity and $\operatorname{Tr}\sigma(I-\Pi_S)=0$ give $\Pi\le\Pi_S$. The partial-trace identity gives
+$\|J(X\sqrt{\sigma'})\|_2^2=\operatorname{Tr}\sigma'X^\dagger X$.
+Left multiplication by $\sigma$ and supported right multiplication by $\sigma^{-1}$ commute and are nonnegative, so $A\ge0$. The corresponding $B$ is positive definite. Direct multiplication gives
+
+$$
+\begin{aligned}
+\langle J(X\sqrt{\sigma'}),AJ(X\sqrt{\sigma'})\rangle
+&=\operatorname{Tr}\sigma(I_G\otimes X)\Pi(I_G\otimes X^\dagger)\\
+&\le\operatorname{Tr}\sigma(I_G\otimes XX^\dagger)
+=\langle X\sqrt{\sigma'},BX\sqrt{\sigma'}\rangle.
+\end{aligned}
+\tag{392.4}
+$$
+
+The inequality uses $\Pi\le\Pi_S$ and the two-sided support of $X$. On the left strip edge, $A^{it/2}$ is a partial unitary and $B^{-it/2}$ is unitary. On the right edge,
+$\|A^{1/2}JB^{-1/2}\|\le1$ by (392.4), and the imaginary powers preserve the same norm bound. The finite-dimensional spectral formula is bounded on the closed strip. Apply the scalar three-lines theorem to its inner product against each unit vector to get the norm bound in (392.3).
+
+Since $\Pi\le\Pi_S$, the output compression of $L$ can be removed in sandwiches by input powers of $\sigma$. Consequently
+
+$$
+\begin{aligned}
+\|\xi\|_2^2&=\operatorname{Tr}\sqrt{\sigma'}L\sqrt{\sigma'}L,\\
+\|F_0\|_2^2&=\operatorname{Tr}\sqrt{\sigma}L\sqrt{\sigma}L.
+\end{aligned}
+\tag{392.5}
+$$
+
+Their difference is (391.1), because the environmental channel preserves expectations of retained observables. This proves the claimed gap and its sign. $\square$
+
