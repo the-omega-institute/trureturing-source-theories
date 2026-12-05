@@ -3876,3 +3876,259 @@ Scope and provenance. The supplied owner proof is `transverse-symmetric-fibre.tx
 All amplitudes in the stated open reference range are covered, with no asymptotic expansion or uniform lower bound on the retained eigenvalues. This does not classify nontransverse targets, nonsymmetric effects, or references coherent between environmental flags. It establishes neither an unrestricted retained-rank-two coefficient nor strict excess above six, and does not claim that six is optimal within this transverse family. No Lean/kernel verification, frozen coverage or official formal acceptance is asserted. The exact source identities and scalar certificate are future formalization candidates, linked through [Requests #1363](https://github.com/the-omega-institute/trureturing-requests/issues/1363).
 
 ## 追加锚（本行以下为增补区）
+
+## 356. Sharp midpoint control and the exact escaping-tail criterion
+
+This append follows the transverse-fibre result in §§353–355. It concerns a specified compression and its actual channel images, rather than an existence theorem for an encoder. All spaces are finite dimensional; logarithms are natural, trace norms are unhalved, and root fidelity is $F(X,Y)=\|\sqrt X\sqrt Y\|_1$. The positive physical measure is inherited from base-volume Theorem 24.1 and Corollary 24.5, together with Theorem 21.1 and (22.4), at [Theory revision d05e1a454a33](https://github.com/the-omega-institute/trureturing-source-theories/blob/d05e1a454a33ca0f4d41737b6309bb2f1910a773/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#24-physical-helstrom-density-and-sharp-bayes-risk-loss). Its construction, dilation independence and channel additivity are not new claims here. The additions are the sharp interpolation, its exact normalized tail criterion, and the two operational applications below.
+
+Let $A,B$ be densities with $\operatorname{supp}B\subseteq\operatorname{supp}A$, let $A_t=(1-t)A+tB$, and let $C,T$ be arbitrary composable CPTP maps. For any channel $S$ define
+
+$$
+d_S(t)=D(A_t\|A)-D(SA_t\|SA),\qquad 0\le t\le1.
+$$
+
+Write $d=d_{TC}$, $d_{\rm cut}=d_C$, and let $d_{\rm keep}$ be the loss of $T$ on the actual path from $CA$ to $CB$. In particular $d=d_{\rm cut}+d_{\rm keep}$. Each fixed datum admits $B\le(q+1)A$ for a finite $q\ge0$, which also bounds every channel image. No common $q$, dimension bound or positive spectral floor is imposed on a sequence of data.
+
+To state the inherited law in shifted coordinates put
+
+$$
+H_S(s)=\operatorname{Tr}(B-sA)_+-\operatorname{Tr}(SB-sSA)_+,
+\qquad d\nu_S(\lambda)=H_S(1+\lambda)\,d\lambda.
+$$
+
+Theorem 24.1 gives a finite positive measure on $[-1,q]$, with continuous density, and
+
+$$
+d_S(t)=t^2\int\frac{d\nu_S(\lambda)}{1+t\lambda},\qquad
+d_S(1)=\int\frac{d\nu_S(\lambda)}{1+\lambda}<\infty.
+\tag{356.1}
+$$
+
+The endpoint is justified by monotone convergence on negative $\lambda$, domination on nonnegative $\lambda$, and entropy continuity on the fixed reference supports. Thus $\nu_S(\{-1\})=0$, although $-1$ may belong to its closed support. Corollary 24.5 applies with $\Gamma=C$, $\mathcal N'=T$ and $\mathcal N=TC$, hence gives, on these actual pairs,
+
+$$
+\nu_{TC}=\nu_C+\nu_{T;CA,CB}.
+\tag{356.2}
+$$
+
+For equal endpoint supports define the reverse loss $h_S=D(A\|B)-D(SA\|SB)$. For possibly unequal supports use instead the unambiguous extension
+
+$$
+h_S^{\rm ext}=\lim_{t\uparrow1}\{D(A\|A_t)-D(SA\|SA_t)\}
+=\int(1+\lambda)^{-2}\,d\nu_S(\lambda)\in[0,\infty].
+\tag{356.3}
+$$
+
+Here and below $h_S$ means this extension when the supports differ. For completeness, with $G(t)=\operatorname{Tr}A_t\log A_t-\operatorname{Tr}(SA_t)\log(SA_t)$, one has $d_S(t)=G(t)-G(0)-tG'(0)$. The supported reverse Bregman difference is $t d'_S(t)-d_S(t)=t^2\int(1+t\lambda)^{-2}\,d\nu_S$. The factor $t/(1+t\lambda)$ increases for $0\le t<1$ and $\lambda\ge-1$, so monotone convergence proves (356.3). Equal supports allow differentiation at $t=1$ and give the ordinary reverse loss. No difference of two infinite endpoint entropies is used. Equation (356.2) implies $h_C\le h_{TC}$, including extended values.
+
+**Theorem 356.1 (Sharp midpoint and reverse interpolation).** Fix $0<\theta<1$ and put
+
+$$
+x=\frac{d_{\rm cut}(\theta)}{\theta^2},\qquad
+a=d_{\rm cut}(1),\qquad b=h_C.
+$$
+
+If $b<\infty$, then
+
+$$
+a^2\le x[\theta a+(1-\theta)b],\qquad
+a\le\frac{\theta x+\sqrt{\theta^2x^2+4(1-\theta)xb}}2.
+\tag{356.4}
+$$
+
+If $x=0$, positivity gives $a=b=0$ even without assuming $b<\infty$. For a sequence with $D_j=d_{TC,j}(1)>0$, $x_j/D_j\to0$ and $b_j/D_j=O(1)$, one has $a_j/D_j\to0$ and $d_{{\rm keep},j}(1)/D_j\to1$. It suffices to bound $h_{TC,j}/D_j$ instead of $b_j/D_j$. The coefficient and square-root order in (356.4) are asymptotically sharp for actual fixed-dimensional CPTP data, as proved in §358.
+
+Proof. On $(-1,q]$ put $y=(1+\lambda)^{-1}>0$. There is no excluded endpoint mass. By (356.1) and (356.3),
+
+$$
+x=\int\frac{y}{\theta+(1-\theta)y}\,d\nu_C,\qquad
+a=\int y\,d\nu_C,\qquad b=\int y^2\,d\nu_C.
+$$
+
+Apply Cauchy–Schwarz to $[y/(\theta+(1-\theta)y)]^{1/2}$ and $[y(\theta+(1-\theta)y)]^{1/2}$, whose product is $y$. This proves the first inequality; solving its quadratic in $a\ge0$ proves the second. The integrand defining $x$ is strictly positive everywhere off the null endpoint, so $x=0$ forces $\nu_C=0$ and then $a=b=0$. For $x>0$, $b=+\infty$ only gives a vacuous extended bound. For finite $b$ divide (356.4) by $D_j^2$ and use $h_C\le h_{TC}$. The chain rule gives the retained-loss conclusion. If $a>0$ and $b<\infty$, equality in Cauchy–Schwarz requires $y$ to be constant $\nu_C$-almost everywhere. The inherited continuous physical density excludes a nonzero point mass, so finite positive-loss equality is impossible; sharpness is a limiting statement. $\square$
+
+**Proposition 356.2 (Necessary and sufficient endpoint tail control).** For any sequence as above satisfying only $x_j/D_j\to0$, without a reverse bound,
+
+$$
+\frac{a_j}{D_j}\longrightarrow0
+\quad\Longleftrightarrow\quad
+\lim_{\delta\downarrow0}\limsup_{j\to\infty}
+\frac1{D_j}\int_{[-1,-1+\delta]}\frac{d\nu_{C,j}(\lambda)}{1+\lambda}=0.
+\tag{356.5}
+$$
+
+Proof. Necessity follows by positivity since the tail is at most $a_j$. Off the displayed interval, $y\le1/\delta$, so
+
+$$
+\int_{\rm off}y\,d\nu_{C,j}
+\le[\theta+(1-\theta)/\delta]x_j.
+$$
+
+For fixed $\delta$ this vanishes after division by $D_j$. Taking the sequence upper limit and then $\delta\downarrow0$ proves sufficiency. On the tail $y\le\delta y^2$; hence $\sup_j b_j/D_j<\infty$ implies (356.5). Escape toward an unbounded positive likelihood ratio needs no separate bound: the displayed off-tail estimate already controls it. $\square$
+
+## 357. One universal reverse for the actual source and reference
+
+**Corollary 357.1 (Source/reference simulation in a bounded copy window).** Under the sequence hypotheses of Theorem 356.1, let $N_j$ be positive integers with $N_jD_j=O(1)$. The actual binary experiments $\{A_j^{\otimes N_j},B_j^{\otimes N_j}\}$ and $\{(C_jA_j)^{\otimes N_j},(C_jB_j)^{\otimes N_j}\}$ have an exact common forward channel and a common reverse with worst unhalved trace error tending to zero. For each fixed datum a single CPTP reverse $\mathcal R$ works simultaneously for the whole affine path and obeys
+
+$$
+\mathcal R(CA)=A,\qquad
+\max\!\left\{
+\|\mathcal R^{\otimes N}((CA)^{\otimes N})-A^{\otimes N}\|_1,
+\|\mathcal R^{\otimes N}((CB)^{\otimes N})-B^{\otimes N}\|_1
+\right\}\le2\sqrt{1-e^{-Na}}.
+\tag{357.1}
+$$
+
+Proof. The universal averaged rotated recovery theorem of Junge, Renner, Sutter, Wilde and Winter, *Universal recovery maps and approximate sufficiency of quantum relative entropy*, [arXiv:1509.07127](https://arxiv.org/abs/1509.07127), supplies a channel depending only on $A,C$, with exact reference recovery and $F(A_t,\mathcal R C A_t)\ge e^{-d_C(t)/2}$ simultaneously for all supported inputs. Complete the map on the orthogonal complement of $\operatorname{supp}CA$ by a fixed state preparation; this changes none of the actual images. Fidelity multiplicativity gives $F(B^{\otimes N},(\mathcal R CB)^{\otimes N})\ge e^{-Na/2}$. The Fuchs–van de Graaf bound gives (357.1). Since $a_j/D_j\to0$ and $N_jD_j$ is bounded, $N_ja_j\to0$. The forward channel is exactly $C_j^{\otimes N_j}$. The same reverse works for a finite family of endpoints with common $A,C$ if the small-loss bounds hold uniformly for every endpoint in that family. $\square$
+
+For environmental compression this reverse may act jointly on the retained system and compressed environment. The experiment here is $\{\sigma,\rho\}$ and its actual forward images. It does not assert common recovery for the different experiment $\{\rho,Y_\sigma(P)\}$ versus $\{C\rho,Y_{C\sigma}(P)\}$ with a recomputed ordinary Petz label. Exact reference recovery by the averaged rotated map does not imply exact recovery of that additional label. The latter experiment is checked directly in the two classical families below.
+
+## 358. Physical saturation with bounded reverse loss and an actual ordinary return
+
+Use the $E\otimes R$ order, where $R$ is a qubit and $E$ has basis $0+,0-,1+,1-$. The common occupied support consists of $(0+,0),(0-,0),(1+,1),(1-,1)$. On it take reference weights $1/4$ each and source weights
+
+$$
+\sigma:\ (1/4,1/4,1/4,1/4),\qquad
+\rho:\ \left(\frac{\varepsilon(1+u)}4,\frac{\varepsilon(1-u)}4,
+\frac{(2-\varepsilon)(1+u)}4,\frac{(2-\varepsilon)(1-u)}4\right),
+\quad 0<\varepsilon,u<1.
+\tag{358.1}
+$$
+
+Their actual retained marginals are $Q=(1/2,1/2)$ and $P=(\varepsilon/2,1-\varepsilon/2)$. The environmental encoder has Kraus operators
+
+$$
+|0\rangle\langle0+|,\quad |0\rangle\langle0-|,\quad
+|1+\rangle\langle1+|,\quad |1-\rangle\langle1-|,
+$$
+
+with three-dimensional output environment. Their adjoint products sum to $I_E$. Put $C=\Lambda\otimes\mathrm{id}_R$, $T=\operatorname{Tr}_{E'}$, and $A=\sigma,B=\rho$. Thus both true retained marginals are exactly preserved at every affine parameter. Define
+
+$$
+\mathcal D(u)=\frac{(1+u)\log(1+u)+(1-u)\log(1-u)}2,
+\qquad \mathcal H(u)=-\tfrac12\log(1-u^2).
+$$
+
+**Proposition 358.1 (Physical sharpness under bounded reverse loss).** For (358.1), with $D=d_{TC}(1)$ and $x,a,b$ as in Theorem 356.1,
+
+$$
+D=\mathcal D(u),\quad h_{TC}=\mathcal H(u),\quad
+a=\tfrac\varepsilon2\mathcal D(u),\quad b=\tfrac12\mathcal H(u),\quad
+x=\frac{1-\theta+\theta\varepsilon}{2\theta^2}
+\mathcal D\!\left(\frac{\theta\varepsilon u}{1-\theta+\theta\varepsilon}\right).
+\tag{358.2}
+$$
+
+Along every joint $\varepsilon,u\downarrow0$, for fixed $0<\theta<1$,
+
+$$
+\frac aD=\frac\varepsilon2,\qquad
+\frac xD\sim\frac{\varepsilon^2}{2(1-\theta)},\qquad
+\frac bD\to\frac12,\qquad\frac{h_{TC}}D\to1,\qquad
+\frac{x[\theta a+(1-\theta)b]}{a^2}\to1.
+\tag{358.3}
+$$
+
+The same channel transports the original ordinary Petz benchmark exactly to its actual recomputation. A common environmental reverse recovers that benchmark exactly and reconstructs the source with unhalved trace error at most $\sqrt{\varepsilon ND}$ on $N$ copies.
+
+Proof. Classical relative entropy splits into marginal entropy plus the source-weighted conditional entropies. Both source conditionals have bias $u$ relative to uniform, giving $D=\mathcal D(u)$; reversed conditionals give $h_{TC}=\mathcal H(u)$. Only the rare fibre is merged, giving $a,b$. At $t=\theta$ that fibre has mass $(1-\theta+\theta\varepsilon)/2$ and bias $\theta\varepsilon u/(1-\theta+\theta\varepsilon)$, which proves $x$. Since $\mathcal D(u)=u^2/2+O(u^4)$ and $\mathcal H(u)=u^2/2+O(u^4)$, (358.3) follows with no restriction on the relative rates. In particular the right side of (356.4) cannot have its leading coefficient reduced; no uniform bound $a/D=O((x/D)^\gamma)$ with $\gamma>1/2$ holds even when $h_{TC}/D$ stays bounded.
+
+For clarity the supported ordinary Petz state is always
+
+$$
+Y_\sigma(P)=\sqrt\sigma\,(I_E\otimes Q^{-1/2}PQ^{-1/2})\sqrt\sigma,
+$$
+
+with supported inverses. Here it has fibre probabilities $P$ and uniform conditionals on both fibres. The compressed reference has its actual merged conditional on fibre zero and uniform conditional on fibre one. Directly applying the same formula to $C\sigma$ gives $Y_C=CY_\sigma(P)$. The reverse $\mathcal U$ inserts a uniform split on the merged symbol and leaves the other symbols unchanged; its environmental Kraus operators are $|0+\rangle\langle0|/\sqrt2$, $|0-\rangle\langle0|/\sqrt2$, $|1+\rangle\langle1+|$, and $|1-\rangle\langle1-|$. Consequently $\mathcal UY_C=Y_\sigma(P)$ and $D(\rho\|\mathcal UC\rho)=a$. Pinsker's inequality on products gives
+
+$$
+\|\rho^{\otimes N}-(\mathcal UC\rho)^{\otimes N}\|_1
+\le\sqrt{2Na}=\sqrt{\varepsilon ND}.
+$$
+
+The exact root fidelity is $1-(\varepsilon/2)(1-c(u))$, where $c(u)=(\sqrt{1+u}+\sqrt{1-u})/2$. Its loss is $\sim\varepsilon u^2/16\sim a/4$. Thus this is also a direct common reverse for the actual source/Petz experiment in a bounded $ND$ window. The reference retained rank is two, but these commuting examples have no score above six: their full-trace ordinary residual is $u$ and $u^2/\mathcal D(u)\le2$. $\square$
+
+If full product faithfulness is desired in (358.1), mix both inputs with $\tau=I_{E\otimes R}/8$ by the same sufficiently small positive coefficient at each fixed $\varepsilon,u$. Each of the finitely many finite relative entropies converges by joint convexity and lower semicontinuity, also after $C$ and $TC$. Therefore the coefficient can be chosen so the errors in every ratio of (358.3) are $o(\varepsilon^2)$. The retained reference remains $I_R/2$, and the source uses its true mixed marginal. Ordinary Petz labels are recomputed, not retained artificially. The classical grouping still transports the recomputed benchmark exactly, and uniform splitting still gives the ordinary reverse of $C$ for this diagonal reference. Hence the endpoint identity $D(\rho\|\mathcal UC\rho)=a$ and its copy bound persist with the mixed data; in particular $a/D=\varepsilon/2+o(\varepsilon^2)$. The next proposition gives the stronger product-state stability statement needed for an obstruction.
+
+## 359. Exact many-copy obstruction for the recomputed ordinary Petz pair
+
+Change only the last two source weights in (358.1) to $(2-\varepsilon)/4$ each. Thus fibre one is uniform; only the rare fibre has bias $u$. Retain the same actual $\sigma,C,T$, and let $Y=Y_\sigma(P)$ and $Y_C=Y_{C\sigma}(P)$ be the two genuinely computed ordinary Petz states.
+
+**Theorem 359.1 (Divergent reverse scale and exact collective obstruction).** In this modified family,
+
+$$
+C\rho=CY=Y_C,\quad
+D=a=\tfrac\varepsilon2\mathcal D(u),\quad b=\tfrac12\mathcal H(u),\quad
+\frac{x}{D}\sim\frac\varepsilon{1-\theta}\to0,\quad
+\frac aD=1,\quad\frac bD\sim\frac1\varepsilon\to\infty
+\tag{359.1}
+$$
+
+along every joint $\varepsilon,u\downarrow0$. In fact $h_{TC}=b$. For any $N$ define the best worst-case common reverse error by
+
+$$
+e_N=\inf_{\mathcal A\ {\rm CPTP}}\max\!\left\{
+\|\mathcal A((C\rho)^{\otimes N})-\rho^{\otimes N}\|_1,
+\|\mathcal A(Y_C^{\otimes N})-Y^{\otimes N}\|_1\right\}.
+$$
+
+Then exactly, at finite parameters,
+
+$$
+e_N=\tfrac12\|\rho^{\otimes N}-Y^{\otimes N}\|_1.
+\tag{359.2}
+$$
+
+For any sequence with $ND\to\ell\in(0,\infty)$,
+
+$$
+e_N\longrightarrow2\Phi(\sqrt{\ell/2})-1>0,
+\tag{359.3}
+$$
+
+where $\Phi$ is the standard normal distribution function. The original equal-prior testing risk tends to $\Phi(-\sqrt{\ell/2})$ while the encoded risk is exactly $1/2$. These testing risks use the usual error probability; $e_N$ uses the unhalved trace norm.
+
+Proof. The ordinary benchmark uses the true marginal $P$ and both uniform reference conditionals. After the encoder the only biased split has disappeared, so $C\rho=CY=Y_C$ exactly. Conditional entropy splitting gives $D=a=\varepsilon\mathcal D(u)/2$ and $h_{TC}=b=\mathcal H(u)/2$. The midpoint formula for $x$ is unchanged from (358.2), proving (359.1). In addition, for every fixed $\delta>0$ the off-tail estimate in Proposition 356.2 and $a/D=1$ imply
+
+$$
+\frac1D\int_{[-1,-1+\delta]}(1+\lambda)^{-1}\,d\nu_C(\lambda)\to1.
+$$
+
+Thus the entire normalized removed endpoint mass escapes toward the negative endpoint, rather than being cancelled by another measure.
+
+Every common decoder sees the same encoded input and produces one state $\omega$. The triangle inequality gives $\max(\|\omega-\rho^{\otimes N}\|_1,\|\omega-Y^{\otimes N}\|_1)\ge\|\rho^{\otimes N}-Y^{\otimes N}\|_1/2$. The constant channel preparing their midpoint attains equality. This proves (359.2) over all quantum CPTP decoders, including collective ones.
+
+To compute its limit, the one-observation log likelihood $L=\log(\rho/Y)$ takes values $\log(1+u),\log(1-u),0$. Under $Y$ the first two probabilities are $\varepsilon/4$ each; under $\rho$ they are $\varepsilon(1+u)/4,\varepsilon(1-u)/4$. Thus
+
+$$
+\mathbb E_\rho L=D,\qquad \mathbb E_Y L=-\tfrac\varepsilon2\mathcal H(u)=-D(1+o(1)),
+\qquad\operatorname{Var}_\rho L\sim\operatorname{Var}_Y L\sim\tfrac\varepsilon2u^2\sim2D.
+$$
+
+The variance identities follow by squaring $\log(1\pm u)=\pm u+O(u^2)$ and subtracting squared means $O(\varepsilon^2u^4)=o(\varepsilon u^2)$. The maximum centered increment is $O(u)\to0$, whereas the sum variance tends to $2\ell>0$. The triangular-array Lindeberg theorem therefore gives normal limits $(+\ell,2\ell)$ under $\rho^{\otimes N}$ and $(-\ell,2\ell)$ under $Y^{\otimes N}$. These limits have no mass at zero; for example the probability of a tie is bounded by the probability of lying in any fixed interval about zero, whose limiting mass tends to zero with the interval. The exact likelihood-threshold test consequently has equal-prior error tending to $\Phi(-\sqrt{\ell/2})$. For diagonal states it is an actual joint projective measurement and also quantum-optimal. The identity between equal-prior error and total variation, together with (359.2), gives (359.3). $\square$
+
+**Proposition 359.2 (Quantified faithful smoothing of the actual four-label experiment).** The limit (359.3), $x/D\to0$, $a/D\to1$, and $b/D\sim1/\varepsilon$ can hold with both physical inputs faithful on the full product at every index. The compressed ordinary label must be recomputed after smoothing. Coincidence of the two encoded hypotheses is needed for the exact supported formula (359.2), but is not required to transfer its positive limiting value.
+
+Proof. Index the supported family by $j$, with $N_jD_j\to\ell$, and choose $\kappa_j\downarrow0$. For each fixed $j$ mix $\rho_j,\sigma_j$ with the same $\tau=I/8$, obtaining $\rho'_j,\sigma'_j$. Recompute $P'_j,Q'_j,Y'_j=Y_{\sigma'_j}(P'_j)$ and $Y'_{C,j}=Y_{C\sigma'_j}(P'_j)$. Choose the positive mixing coefficient so that every relative entropy entering $D_j,a_j,b_j,x_j$ changes by at most $\kappa_jD_j\varepsilon_j$ (after division by $\theta^2$ when applicable), and each of the four one-copy labels $\rho_j,Y_j,C\rho_j,Y_{C,j}$ moves in full trace norm by at most $\kappa_j/N_j$.
+
+These simultaneous finite conditions are possible: all entropies before mixing are finite for their respective common-support pairs. Joint convexity with the common mixing state bounds each mixed relative entropy above by $(1-\eta)$ times the original; lower semicontinuity gives the matching lower limit as $\eta\downarrow0$. The same applies to reverse pairs, channel images and the affine midpoint. The retained $P_j,Q_j$ and compressed reference marginal are strictly positive for each fixed $j$, so square-root continuity on positive semidefinite matrices and inverse-square-root continuity on these retained marginals give continuity of both actual ordinary Petz labels, even though their joint supports grow. Therefore all entropy and trace bounds can be met with one sufficiently small coefficient. No uniform spectral continuity modulus is assumed.
+
+The finite sum of entropy errors is $O(\kappa_jD_j\varepsilon_j)$. Consequently $D'_j/D_j\to1$, $a'_j/D'_j\to1$, $x'_j/D'_j\to0$, and $b'_j/D'_j\sim1/\varepsilon_j$, with $N_jD'_j\to\ell$. For density matrices the telescope inequality gives
+
+$$
+\|U^{\otimes N}-V^{\otimes N}\|_1\le N\|U-V\|_1.
+$$
+
+All four block labels therefore move by at most $\kappa_j$. For any decoder, trace contractivity and triangle inequality bound the change of each reconstruction error by the input-label change plus target-label change, hence by $2\kappa_j$. Taking maxima and then infima over the same class of CPTP decoders gives $|e'_{N_j}-e_{N_j}|\le2\kappa_j$. This proves the same limit (359.3) for faithful physical inputs and the actual recomputed labels. The exact forward map is still $C^{\otimes N_j}$; the positive reverse obstruction survives its small encoded-label discrepancy. $\square$
+
+### 359.3 Sources, validation and formalization boundary
+
+The owner proofs are *Sharp midpoint-to-endpoint control from the inherited physical entropy measure*, `spectral-compression.txt`, and *An exact operational obstruction when the reverse entropy budget diverges*, `reverse-tail-experiment.txt` (5 December 2026). The independent Pro audit `compression-oracle-audit.txt` approved the analytic inequalities and obstruction with explicit singular-reverse, recovery-scope and product-smoothing qualifications. The independent Codex audit `measure-audit/audit.txt` required attribution to base-volume §§21–24 and distinguished the two recovery experiments; those corrections are incorporated here. Its independent physical-channel quadrature replay included noncommuting and singular-supported references, moments through degree three, endpoint and reverse transforms, and 85-digit saturation checks. Floating-point discrepancies were below $9\times10^{-15}$ for transforms and $1.1\times10^{-15}$ for channel additivity. These finite checks corroborate the proofs and do not supply their universal quantifiers.
+
+The publication replay `compression-publication/verify.py` separately checked 54 physical cases at 80 decimal digits, including the two actual Petz recomputations and common full-product smoothing, with maximum entropy-identity discrepancy below $2\times10^{-80}$. It also summed the finite-copy optimal likelihood test through the conditional binomial counts on 15 triangular-array instances at $\ell=1/4,1,4$. At $\varepsilon=u=1/80$ the reverse errors differ from (359.3) by less than $5\times10^{-6}$; the omitted binomial mass was bounded separately below $3\times10^{-14}$. The sums use floating-point arithmetic and are not interval certificates.
+
+The physical Helstrom/Stieltjes law, its uniqueness, and the positive factorization measure are established suppliers from the cited canonical Theory, not claimed as new. The universal recovery channel is literature-attested by the cited theorem; the weighted Cauchy–Schwarz interpolation, its normalized tail application, physical saturation and the exact modified-family obstruction are repository-derived ordinary mathematics. Historical priority beyond these stated sources has not been established. The many-copy limit also uses the classical triangular-array Lindeberg theorem and the elementary total-variation testing identity. The two explicit Petz computations use their actual references and retained marginals.
+
+A scoped Lean candidate is Theorem 356.1's finite-positive-measure Cauchy–Schwarz inequality, followed by Proposition 356.2's normalized tail equivalence; the matrix and recovery conclusions depend on their separately stated suppliers. This append claims no Lean compilation, kernel coverage, freezing or official entropy-score acceptance. It supplies no encoder existence theorem, no general transport theorem for recomputed noncommutative ordinary Petz benchmarks, no new strict score above six, and no resolution of the unrestricted retained-qubit $C(2)=6$ problem. The zero-leading-loss and general strict-excess boundaries retained by §§349–352 remain outstanding.
+
+## 追加锚（本行以下为增补区）

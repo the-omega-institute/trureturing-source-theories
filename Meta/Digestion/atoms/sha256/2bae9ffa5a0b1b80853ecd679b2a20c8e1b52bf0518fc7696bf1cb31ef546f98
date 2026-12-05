@@ -1,0 +1,53 @@
+**Theorem 359.1 (Divergent reverse scale and exact collective obstruction).** In this modified family,
+
+$$
+C\rho=CY=Y_C,\quad
+D=a=\tfrac\varepsilon2\mathcal D(u),\quad b=\tfrac12\mathcal H(u),\quad
+\frac{x}{D}\sim\frac\varepsilon{1-\theta}\to0,\quad
+\frac aD=1,\quad\frac bD\sim\frac1\varepsilon\to\infty
+\tag{359.1}
+$$
+
+along every joint $\varepsilon,u\downarrow0$. In fact $h_{TC}=b$. For any $N$ define the best worst-case common reverse error by
+
+$$
+e_N=\inf_{\mathcal A\ {\rm CPTP}}\max\!\left\{
+\|\mathcal A((C\rho)^{\otimes N})-\rho^{\otimes N}\|_1,
+\|\mathcal A(Y_C^{\otimes N})-Y^{\otimes N}\|_1\right\}.
+$$
+
+Then exactly, at finite parameters,
+
+$$
+e_N=\tfrac12\|\rho^{\otimes N}-Y^{\otimes N}\|_1.
+\tag{359.2}
+$$
+
+For any sequence with $ND\to\ell\in(0,\infty)$,
+
+$$
+e_N\longrightarrow2\Phi(\sqrt{\ell/2})-1>0,
+\tag{359.3}
+$$
+
+where $\Phi$ is the standard normal distribution function. The original equal-prior testing risk tends to $\Phi(-\sqrt{\ell/2})$ while the encoded risk is exactly $1/2$. These testing risks use the usual error probability; $e_N$ uses the unhalved trace norm.
+
+Proof. The ordinary benchmark uses the true marginal $P$ and both uniform reference conditionals. After the encoder the only biased split has disappeared, so $C\rho=CY=Y_C$ exactly. Conditional entropy splitting gives $D=a=\varepsilon\mathcal D(u)/2$ and $h_{TC}=b=\mathcal H(u)/2$. The midpoint formula for $x$ is unchanged from (358.2), proving (359.1). In addition, for every fixed $\delta>0$ the off-tail estimate in Proposition 356.2 and $a/D=1$ imply
+
+$$
+\frac1D\int_{[-1,-1+\delta]}(1+\lambda)^{-1}\,d\nu_C(\lambda)\to1.
+$$
+
+Thus the entire normalized removed endpoint mass escapes toward the negative endpoint, rather than being cancelled by another measure.
+
+Every common decoder sees the same encoded input and produces one state $\omega$. The triangle inequality gives $\max(\|\omega-\rho^{\otimes N}\|_1,\|\omega-Y^{\otimes N}\|_1)\ge\|\rho^{\otimes N}-Y^{\otimes N}\|_1/2$. The constant channel preparing their midpoint attains equality. This proves (359.2) over all quantum CPTP decoders, including collective ones.
+
+To compute its limit, the one-observation log likelihood $L=\log(\rho/Y)$ takes values $\log(1+u),\log(1-u),0$. Under $Y$ the first two probabilities are $\varepsilon/4$ each; under $\rho$ they are $\varepsilon(1+u)/4,\varepsilon(1-u)/4$. Thus
+
+$$
+\mathbb E_\rho L=D,\qquad \mathbb E_Y L=-\tfrac\varepsilon2\mathcal H(u)=-D(1+o(1)),
+\qquad\operatorname{Var}_\rho L\sim\operatorname{Var}_Y L\sim\tfrac\varepsilon2u^2\sim2D.
+$$
+
+The variance identities follow by squaring $\log(1\pm u)=\pm u+O(u^2)$ and subtracting squared means $O(\varepsilon^2u^4)=o(\varepsilon u^2)$. The maximum centered increment is $O(u)\to0$, whereas the sum variance tends to $2\ell>0$. The triangular-array Lindeberg theorem therefore gives normal limits $(+\ell,2\ell)$ under $\rho^{\otimes N}$ and $(-\ell,2\ell)$ under $Y^{\otimes N}$. These limits have no mass at zero; for example the probability of a tie is bounded by the probability of lying in any fixed interval about zero, whose limiting mass tends to zero with the interval. The exact likelihood-threshold test consequently has equal-prior error tending to $\Phi(-\sqrt{\ell/2})$. For diagonal states it is an actual joint projective measurement and also quantum-optimal. The identity between equal-prior error and total variation, together with (359.2), gives (359.3). $\square$
+

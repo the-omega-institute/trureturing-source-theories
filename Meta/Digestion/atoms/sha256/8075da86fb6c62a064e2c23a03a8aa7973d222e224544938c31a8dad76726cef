@@ -1,0 +1,44 @@
+## 356. Sharp midpoint control and the exact escaping-tail criterion
+
+This append follows the transverse-fibre result in §§353–355. It concerns a specified compression and its actual channel images, rather than an existence theorem for an encoder. All spaces are finite dimensional; logarithms are natural, trace norms are unhalved, and root fidelity is $F(X,Y)=\|\sqrt X\sqrt Y\|_1$. The positive physical measure is inherited from base-volume Theorem 24.1 and Corollary 24.5, together with Theorem 21.1 and (22.4), at [Theory revision d05e1a454a33](https://github.com/the-omega-institute/trureturing-source-theories/blob/d05e1a454a33ca0f4d41737b6309bb2f1910a773/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING.md#24-physical-helstrom-density-and-sharp-bayes-risk-loss). Its construction, dilation independence and channel additivity are not new claims here. The additions are the sharp interpolation, its exact normalized tail criterion, and the two operational applications below.
+
+Let $A,B$ be densities with $\operatorname{supp}B\subseteq\operatorname{supp}A$, let $A_t=(1-t)A+tB$, and let $C,T$ be arbitrary composable CPTP maps. For any channel $S$ define
+
+$$
+d_S(t)=D(A_t\|A)-D(SA_t\|SA),\qquad 0\le t\le1.
+$$
+
+Write $d=d_{TC}$, $d_{\rm cut}=d_C$, and let $d_{\rm keep}$ be the loss of $T$ on the actual path from $CA$ to $CB$. In particular $d=d_{\rm cut}+d_{\rm keep}$. Each fixed datum admits $B\le(q+1)A$ for a finite $q\ge0$, which also bounds every channel image. No common $q$, dimension bound or positive spectral floor is imposed on a sequence of data.
+
+To state the inherited law in shifted coordinates put
+
+$$
+H_S(s)=\operatorname{Tr}(B-sA)_+-\operatorname{Tr}(SB-sSA)_+,
+\qquad d\nu_S(\lambda)=H_S(1+\lambda)\,d\lambda.
+$$
+
+Theorem 24.1 gives a finite positive measure on $[-1,q]$, with continuous density, and
+
+$$
+d_S(t)=t^2\int\frac{d\nu_S(\lambda)}{1+t\lambda},\qquad
+d_S(1)=\int\frac{d\nu_S(\lambda)}{1+\lambda}<\infty.
+\tag{356.1}
+$$
+
+The endpoint is justified by monotone convergence on negative $\lambda$, domination on nonnegative $\lambda$, and entropy continuity on the fixed reference supports. Thus $\nu_S(\{-1\})=0$, although $-1$ may belong to its closed support. Corollary 24.5 applies with $\Gamma=C$, $\mathcal N'=T$ and $\mathcal N=TC$, hence gives, on these actual pairs,
+
+$$
+\nu_{TC}=\nu_C+\nu_{T;CA,CB}.
+\tag{356.2}
+$$
+
+For equal endpoint supports define the reverse loss $h_S=D(A\|B)-D(SA\|SB)$. For possibly unequal supports use instead the unambiguous extension
+
+$$
+h_S^{\rm ext}=\lim_{t\uparrow1}\{D(A\|A_t)-D(SA\|SA_t)\}
+=\int(1+\lambda)^{-2}\,d\nu_S(\lambda)\in[0,\infty].
+\tag{356.3}
+$$
+
+Here and below $h_S$ means this extension when the supports differ. For completeness, with $G(t)=\operatorname{Tr}A_t\log A_t-\operatorname{Tr}(SA_t)\log(SA_t)$, one has $d_S(t)=G(t)-G(0)-tG'(0)$. The supported reverse Bregman difference is $t d'_S(t)-d_S(t)=t^2\int(1+t\lambda)^{-2}\,d\nu_S$. The factor $t/(1+t\lambda)$ increases for $0\le t<1$ and $\lambda\ge-1$, so monotone convergence proves (356.3). Equal supports allow differentiation at $t=1$ and give the ordinary reverse loss. No difference of two infinite endpoint entropies is used. Equation (356.2) implies $h_C\le h_{TC}$, including extended values.
+
