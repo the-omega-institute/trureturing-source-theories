@@ -1,0 +1,139 @@
+Exact two-mode deficit at fixed cold marginal near Gibbs
+
+Use the literal two-mode warm-first Wu cubic model with odds (2,16),
+J_w=e⊗I, J_c=Z⊗e, D=d_2⊗d_16, and normalized deficit Δ. Write
+δ(σ)=E_16(σ;e)−α(16)D_rel(σ||d_16) for the one-mode deficit.
+All matrices may be complex. Norms below are operator or unnormalized
+Hilbert–Schmidt norms as indicated. P is physical warm pinching.
+
+1. Exact minimization at a fixed physical cold marginal
+
+For each qubit σ with ||σ−d_16||_op≤2^−720, and every two-mode
+density ρ with Tr_w ρ=σ, including all admissible ranks,
+  Δ(ρ) ≥ δ(σ) + 2^−38 ||ρ−d_2⊗σ||²_HS.                 (1)
+The unique minimizer over the entire physical marginal fiber is
+ρ=d_2⊗σ, which attains δ(σ).
+
+Let K=ρ−d_2⊗σ. Let w_i be the warm occupation masses and τ_i the
+normalized cold states of the pinched warm blocks of positive mass.
+Theorem 38.1 and (38.18) of
+WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES give
+  Δ(ρ)=F(ρ)+Σ_i w_i δ(τ_i),
+  F(ρ)≥2^−37 ||K||²_HS,   Σ_i w_i τ_i=σ.                (2)
+These exact source statements cover every positivity-allowed
+coherence and rank. Lemma 35.3 gives δ(τ_i)≥0.
+
+Here are convenient derivative bounds for δ. Complexify the affine
+trace-one qubit matrices in the closed operator-norm ball of radius
+2^−16 about d=d_16. Hermitian real parts are at least 2^−14 I
+since λ_min(d)=1/4097>2^−13. Norms are at most two. The principal
+powers and logarithm are holomorphic, by the resolvent formulas
+in §38.3. The same integrand bounds give ||S^p||<3 for p=1/3,2/3
+and ||log S||<32. In detail, on [0,1] use
+||S(S+uI)^−1||≤2, and on [1,∞) use 2/u. For the log, integrate
+1/(1+u)+1/(2^−14+u) below 1, and use
+||(S−I)(S+uI)^−1/(1+u)||≤3/u² above 1.
+All coefficients γ_16·16^j for j=0,1,2,3 are at most 9/4.
+The occupation traces are bounded by 4 each and the mixed
+traces by 18 each. α(16)<1 and ||log d||<32, so the entropy terms
+have total absolute bound 256. Thus |δ(S)|<2^12 on the ball.
+The holomorphic function uses the trace energy formula, with
+literal fixed e and e*, and the relative entropy expression
+Tr S(log S−log d). There are no adjoints of S in that expression.
+
+Use three complex directional variables of radii 2^−18 about
+bases within 2^−18 of d. Each direction can have operator norm
+at most one. Cauchy's formula gives
+|D³δ(S)[H_1,H_2,H_3]|≤2^66 Π_i||H_i||_op. Cauchy's formula
+in one variable also gives |Dδ(S)[H]|≤2^30 ||H||_op
+on this smaller ball. Since δ reaches its nonnegative minimum
+at the faithful d, the real Hessian of δ at d is PSD on
+trace-zero Hermitian directions. Integrating the third derivative
+on the line from d gives
+  D²δ(S)[H,H]≥−2^−48 ||H||²_HS
+whenever ||S−d||_op≤2^−114. Also δ(σ)≤2^30||σ−d||_op≤2^−690.
+
+If ||K||_HS≥2^−121, then (2) and nonnegative qubit deficits
+give Δ≥δ(σ)+2^−38||K||²_HS, because
+2^−38||K||²_HS≥2^−280>δ(σ).
+For ||K||_HS<2^−121, write K_i for the two diagonal warm
+blocks of K. The warm masses satisfy w_i≥1/18 because
+|w_i−(d_2)_{ii}|=|Tr K_i|≤√2 ||K||_HS. Formula
+  τ_i−σ=[K_i−(Tr K_i)σ]/w_i
+then gives ||τ_i−σ||_HS≤18(1+√2)||K_i||_HS<2^−115 and
+  Σ_i w_i ||τ_i−σ||²_HS≤108 ||K||²_HS.
+Their whole segments from σ lie within 2^−114 of d in operator
+norm. The first Taylor directions cancel in the weighted sum.
+The Hessian lower bound gives
+Σ_i w_i δ(τ_i) ≥ δ(σ)−54·2^−48||K||²_HS.
+Combining with (2) proves (1) in this case as well. At the
+product ρ=d_2⊗σ the warm energy is zero and the cold mixed
+trace is exactly that of σ since Z commutes with d_2. Entropy
+is additive, so equality is attained in (1) with K=0.
+The positive quadratic term implies uniqueness.
+
+2. Sharp fourth-order minimum as the cold marginal moves
+
+The smallest Δ over the full two-mode model with
+||Tr_w ρ−d_16||_op=h has an exact leading coefficient as h→0.
+The dependence is quartic, and the optimal spectral adjustment
+has order h². To state the coefficient use the completed-square
+notation in (35.8)–(35.9) of the same volume, evaluated at t=16.
+Use x for the upper-to-lower root ratio of the qubit and set
+  B(x)=N(x)/(2c(x²−1)),
+  b(x)=A(x)/(2(1+x³)),
+  a_*=g_16''(16)/2, b_*=b(16), L_*=B'(16),
+  s(x)=1/(1+x³), g_*=1−2s(16).
+The source identities give B(16)=1 and g_16(16)=0.
+To apply (35.8) to a trace-one physical density σ, take its
+weighted matrix B=σ^(1/3). In Lemma 35.3, v,w are eigenvalues
+of this root matrix. The physical eigenvalues are v³,w³, so
+v³+w³=1, w/v=x, and F_16(B)=δ(σ). Therefore (35.8) gives
+exactly δ(σ)=g_16(x)+b(x)[z+B(x)]² in this normalization.
+All functions used in this section are smooth near x=16.
+The number a_*>0 since the derivative of the secant
+D_0(u)/u in (35.9) is positive at u=log 16. Indeed it is
+u^−2 ∫_0^u v D_0''(v)dv, with strictly positive integrand.
+
+If P is the upper eigenprojection of σ and P_0=|1><1|, let
+ν=1−Tr(PP_0), the actual empty occupation of the upper line.
+The z of (35.8) equals 2ν−1. Since σ=s(x)I+(1−2s(x))P,
+the formula for the HS norm of two rank-one projections
+and the trace-zero 2×2 norm identity give
+  h²=(s(x)−s(16))² + (1−2s(x))g_* ν.                    (3)
+In particular the qubit positions realizing any feasible ν
+are actual PSD states, with arbitrary off-diagonal phase.
+
+The comparison family x=16 and ν=h²/g_*² has qubit deficit
+b_* (2h²/g_*²)². Thus every minimizer on the compact norm
+sphere has δ≤O(h⁴). The spectrum converges to d_16 by Weyl,
+and the local lower bound g_16(x)≥(a_*/2)(x−16)²
+forces x−16=O(h²) for such minimizers. Equation (3) gives
+ν=h²/g_*²+O(h⁴) uniformly over them. Substitute in (35.8),
+putting y=(x−16)/h², to obtain
+  δ(σ)/h⁴ = a_* y² + b_* (2/g_*²+L_* y)² + O(h²).
+The bounded y range and smooth scalar functions make the
+remainder uniform. The quadratic is minimized at
+  y_* = −(2/g_*²) b_* L_* /(a_*+b_* L_*²),
+with minimum
+  κ_* = (4/g_*⁴) a_* b_* /(a_*+b_* L_*²) > 0.             (4)
+For the matching family set x=16+y_*h² and solve (3)
+for ν. Its numerator is h²+O(h⁴)>0 and its denominator
+tends to g_*²>0, so ν∈(0,1) for sufficiently small h.
+These actual qubits attain the leading coefficient. Part 1
+applies to every two-mode state at each such cold radius
+h≤2^−720 and gives the exact reduction to the qubit
+minimum. Tensoring the matching qubit with d_2 attains
+the coefficient in the original signed model. Thus the
+two-mode minimum at radius h equals κ_* h⁴+O(h⁶).
+These two-mode examples remain in the original unfinished
+physical cold occupation interval for sufficiently small h
+because 1/4097 lies strictly inside it.
+
+Source attribution. Wu v1 (3.54) and Theorem 3.1 give the
+model and basic qubit input. The quantified F comparison,
+pinching identity and scalar completed square are the cited
+Theory §§35.2 and 38. The exact fixed-marginal minimization
+and optimized quartic coefficient deduced here use their
+existing statements at odds (2,16). The asymptotic does not
+cover arbitrary cold marginal distance or arbitrary odds.

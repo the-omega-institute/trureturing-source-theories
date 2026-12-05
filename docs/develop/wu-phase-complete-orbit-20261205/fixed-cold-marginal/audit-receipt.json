@@ -1,0 +1,41 @@
+{
+  "audits": [
+    {
+      "task_id": "f5bae7fe-60ee-4d00-8994-63102990d12f",
+      "observed_model": "gpt_6_pro",
+      "observed_effort": "pro",
+      "finish_reason": "stop",
+      "stream_DONE": true,
+      "raw_stream": "oracle.sse",
+      "verdict": "fiber proof, physical sphere and quartic optimization approved conditional on inherited source statements; normalization objection asserted v+w=1 and proposed factor 4097/4913"
+    },
+    {
+      "task_id": "e2f19aff-5048-4234-953d-43545cf8fdcf",
+      "observed_model": "gpt_6_pro",
+      "observed_effort": "pro",
+      "finish_reason": "stop",
+      "stream_DONE": true,
+      "raw_stream": "oracle-normalization.sse",
+      "verdict": "actual physical B=σ^(1/3), v³+w³=1 confirmed; v+w=1 rejected for this application; upstream strict equality not independently reproved"
+    }
+  ],
+  "source_sha256": {
+    "proof.txt": "3c0b278368965638936a8c2bfc34da08f3070cb69cb22d2e837d4f94a49af55e",
+    "replay.py": "24dd60980f25765bb95e5bf39a28d4243aaa354ebdfbf18590ad2cec26579174",
+    "replay-output.txt": "f75da57097338d26665fe8421b35e08423a5678fb97d72a6c5b1938e496102f5",
+    "oracle.request.json": "7d06b48e40d58eaa47561f5be5b5a3bb235486c968c02d2c485e662e80d5fd9a",
+    "oracle.sse": "66c13148cd26e863b6077ca43870211d344867b2771b748b01ce0014a8808408",
+    "oracle-audit.txt": "371d44c43d6465e0e54ac5d8c3814bc78bbaa1678f2231c6439ceb3643911177",
+    "oracle-normalization.request.json": "05bf7a014dd5b60152ea8ebbcd89cb695e263b72e92c6bc7791aae41ceafd80d",
+    "oracle-normalization.sse": "5f412f58d11613c0a581cfeee913cde12cbca00cb4e2ab24388069d2f8377b00",
+    "oracle-normalization-audit.txt": "f2dec459e326e7678f2800adb6b5a3c63cd673c5d39030f6be533cd77158c6bd"
+  },
+  "inherited_inputs": [
+    "Wu v1 qubit inequality",
+    "Theory Lemma 35.3 and completed square (35.8)–(35.9)",
+    "Theory Theorem 38.1 bound (38.4) and identity (38.18)"
+  ],
+  "physical_normalization": "B=σ^(1/3); Tr B³=1; v³+w³=1; no 4097/4913 multiplier",
+  "certified_replay": "rational intervals for κ* and y*; byte-exact output",
+  "physical_cell_diagnostic": "75-digit Decimal at h=10^-5; corroboration only, not the universal proof"
+}

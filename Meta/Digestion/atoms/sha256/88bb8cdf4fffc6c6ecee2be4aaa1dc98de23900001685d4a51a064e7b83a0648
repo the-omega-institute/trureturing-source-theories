@@ -1,0 +1,74 @@
+**Theorem 122.1 (optimized physical coefficient and realizing spectrum).** Define
+
+$$
+\begin{aligned}
+a_\ast&=\tfrac12 g_{16}''(16)>0,& b_\ast&=b(16)>0,& L_\ast&=\mathcal B'(16),&g_\ast&=g(16)=\frac{4095}{4097},\\
+y_\ast&=-\frac{2b_\ast L_\ast}{g_\ast^2(a_\ast+b_\ast L_\ast^2)},&&
+\kappa_\ast&=\frac4{g_\ast^4}\frac{a_\ast b_\ast}{a_\ast+b_\ast L_\ast^2}.
+\end{aligned}\tag{122.1}
+$$
+
+For sufficiently small $h>0$, within $h\le2^{-720}$, the full physical two-mode minimum obeys
+
+$$
+\begin{aligned}
+\min_{\rho\ge0,\ \operatorname{Tr}\rho=1,\ \|\operatorname{Tr}_w\rho-d_{16}\|_{\rm op}=h}\Delta(\rho)
+&=\min_{\sigma\ge0,\ \operatorname{Tr}\sigma=1,\ \|\sigma-d_{16}\|_{\rm op}=h}\delta_{16}(\sigma)\\
+&=\kappa_\ast h^4+O(h^6),\\
+\kappa_\ast&\approx0.136842952206,
+\qquad \frac{4b_\ast}{g_\ast^4}\approx0.139733058529,\\
+x(h)&=16+y_\ast h^2,\qquad y_\ast\approx30.026199152694.
+\end{aligned}\tag{122.2}
+$$
+
+The last line gives an asymptotically optimal upper-to-lower cube-root spectral ratio, and the middle comparison is the larger unadjusted coefficient obtained by keeping $x=16$. Actual qubits with ratio $x(h)$ and arbitrary off-diagonal phase realize $\kappa_\ast h^4+O(h^6)$; their products with $d_2$ realize the same expansion in the original signed two-mode model. Every exact minimizer at radius $h$ is such a same-marginal product, with its cold qubit minimizing the qubit problem.
+
+Proof. All scalar functions are smooth near $16$. By (35.9), $D_0(\log16)=9\alpha(16)\log16$, and
+
+$$
+\frac{d}{du}\frac{D_0(u)}u=\frac1{u^2}\int_0^u vD_0''(v)\,dv>0\quad(u>0).
+\tag{122.3}
+$$
+
+Thus $D_0'(\log16)>9\alpha(16)$, and differentiating $g_{16}'$ at $16$ gives
+
+$$
+a_\ast=\frac{16}{2(1+16^3)^2}[D_0'(\log16)-9\alpha(16)]>0.
+\tag{122.4}
+$$
+
+In particular $g_{16}(x)\ge(a_\ast/2)(x-16)^2$ locally. For the qubit of Lemma 121.1, the exact physical norm-sphere constraint is
+
+$$
+h^2=(s(x)-s(16))^2+g(x)g_\ast\nu.
+\tag{122.5}
+$$
+
+Indeed, $\sigma-d_{16}$ is traceless Hermitian, so its operator-norm square is half its Hilbert–Schmidt square; use $\|P-P_0\|_{\rm HS}^2=2\nu$ and $g(x)-g_\ast=-2(s(x)-s(16))$. The cancellation gives exactly (122.5). Every feasible $0\le\nu\le1$ is realized by
+
+$$
+P=|\psi_\theta\rangle\langle\psi_\theta|,\qquad
+|\psi_\theta\rangle=\sqrt{1-\nu}|1\rangle+e^{i\theta}\sqrt\nu|0\rangle,
+\quad\theta\in\mathbb R.
+\tag{122.6}
+$$
+
+This proves physical feasibility, including every phase, without relaxing to an independent occupation variable.
+
+The compact qubit norm sphere has a minimizer. The comparison family $x=16$, $\nu=h^2/g_\ast^2$ has deficit $4b_\ast h^4/g_\ast^4$. Weyl's inequality forces spectra on the sphere toward the distinct spectrum of $d_{16}$. The nonnegative completed square and the local lower bound for $g_{16}$ therefore force $x-16=O(h^2)$ uniformly over minimizers. Equation (122.5) then gives $\nu=h^2/g_\ast^2+O(h^4)$. Set $y=(x-16)/h^2$; it stays bounded. Lemma 121.1 now gives uniformly
+
+$$
+\frac{\delta_{16}(\sigma)}{h^4}
+=a_\ast y^2+b_\ast\left(\frac2{g_\ast^2}+L_\ast y\right)^2+O(h^2).
+\tag{122.7}
+$$
+
+Minimizing this strictly convex quadratic gives exactly $y_\ast$ and $\kappa_\ast$ in (122.1). For the matching family take $x=16+y_\ast h^2$ and solve
+
+$$
+\nu=\frac{h^2-(s(x)-s(16))^2}{g(x)g_\ast}.
+\tag{122.8}
+$$
+
+Its numerator is $h^2+O(h^4)>0$ and its denominator tends to $g_\ast^2>0$, so $0<\nu<1$ for small $h$. Equations (122.6)–(122.8) give actual PSD trace-one qubits attaining the leading coefficient with an $O(h^6)$ remainder. The bounded-$y$ expansion supplies the matching lower bound for all minimizers. Theorem 120.1 proves the exact reduction from all two-mode states at the given cold radius to this qubit minimum, as well as the product characterization. Since $b_\ast>0$, $a_\ast>0$, and the exact derivative in §123 has $L_\ast<0$, the adjustment is nonzero and $\kappa_\ast<4b_\ast/g_\ast^4$. $\square$
+

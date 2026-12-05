@@ -1,0 +1,175 @@
+Independent audit verdictThe fixed-marginal argument in Part 1 is substantially sound, conditional on the inherited Theorem 38.1 and Lemma 35.3 being exactly as stated. The small-coherence Taylor argument has sufficient numerical slack, including for complex states and rank-deficient states.There is, however, a potentially decisive normalization error in Part 2:Equation (35.8) gives the completed-square expression for  $F_t(B)/(v^3+w^3)$ , not for  $F_t(B)$ . The proposed quartic coefficient (4) does not visibly include this factor.If  $v,w$  are the eigenvalues of the trace-one conditional qubit, the missing factor is
+$$m_* = v_*^3+w_*^3
+=\frac{1+16^3}{(1+16)^3}
+=\frac{4097}{4913}.$$
+Under that normalization, the corrected coefficient is
+$$\boxed{\kappa_{\rm physical}
+=\frac{4097}{4913}\,
+\frac{4}{g_*^4}
+\frac{a_*b_*}{a_*+b_*L_*^2}.}$$
+This conclusion is conditional on the eigenvalue convention in the full source. I will distinguish that issue from the parts that can be established directly from the supplied excerpts.1. Part 1: fixed physical cold marginalLet  $d=d_{16}$ ,  $K=\rho-d_2\otimes\sigma$ , and retain the notation of the supplied proof.The exact decomposition (38.18) gives
+$$\Delta(\rho)=F(\rho)+\sum_iw_i\delta(\tau_i).$$
+This is the correct starting point: it separates the genuinely correlated two-mode contribution from the conditional one-mode deficits.1.1 Complex states and arbitrary rankThere is no apparent restriction to real density matrices here.The block decomposition uses  $C,C^*$ , not  $C^T$ .The marginal constraint gives  $\sum_iw_i\tau_i=\sigma$ .The positivity sandwich  $2P\geq\rho$  supplies the support inclusion required for relative entropy.The inherited comparison (38.4) is explicitly stated for complex densities and every rank.Thus the application of (38.4) and (38.18) covers the full physical fiber, not merely its block-diagonal or full-rank subset.The conditional equality condition is also important. Lemma 35.3 gives
+$$\delta(\tau_i)=0\iff \tau_i=d.$$
+The strict quadratic comparison for  $F$  independently forces  $K=0$  at equality. Consequently the unique equality state on the fiber is
+$$\rho=d_2\otimes\sigma.$$
+1.2 Audit of the Cauchy constantsThe stated constants are consistent with the specified holomorphic domain.Write  $M=2^{12}$ ,  $r=2^{-18}$ . For three independent complex directional variables, the mixed Cauchy estimate is
+$$|D^3\delta(S)[H_1,H_2,H_3]|
+\leq \frac{M}{r^3}\prod_j\|H_j\|_{\rm op}
+=2^{66}\prod_j\|H_j\|_{\rm op}.$$
+There is no extra  $3!$ : this is a mixed derivative in three separate variables, not the third derivative in one variable.Similarly,
+$$|D\delta(S)[H]|
+\leq 2^{12+18}\|H\|_{\rm op}
+=2^{30}\|H\|_{\rm op}.$$
+The polydiscs centered within  $2^{-18}$  of  $d$ , with radii  $2^{-18}$ , remain inside the  $2^{-16}$  holomorphic domain.The third-derivative estimate then gives the Hessian variation bound
+$$\|D^2\delta(S)-D^2\delta(d)\|
+\leq 2^{66}2^{-114}=2^{-48}.$$
+Since  $d$  is a minimum on the trace-one Hermitian affine space,
+$$D^2\delta(d)[H,H]\geq0$$
+for every trace-zero Hermitian  $H$ . Hence the asserted negative Hessian allowance is valid.1.3 Audit of the weighted Taylor constantsThe occupation lower bound follows from
+$$(d_2)_{ii}\geq\frac19,\qquad
+|\operatorname{Tr}K_i|\leq\sqrt2\|K_i\|_{\rm HS}.$$
+For the small- $K$  regime, this gives  $w_i\geq1/18$ .The conditional displacement satisfies
+$$\|\tau_i-\sigma\|_{\rm HS}
+\leq\frac{1+\sqrt2}{w_i}\|K_i\|_{\rm HS}.$$
+Therefore
+$$\begin{aligned}
+\sum_iw_i\|\tau_i-\sigma\|_{\rm HS}^2
+&\leq18(1+\sqrt2)^2\sum_i\|K_i\|_{\rm HS}^2\\
+&<108\|K\|_{\rm HS}^2.
+\end{aligned}$$
+The first-order Taylor terms cancel exactly:
+$$\sum_iw_i(\tau_i-\sigma)=0.$$
+The second-order remainder is bounded below by
+$$-\frac12\,2^{-48}\cdot108\|K\|_{\rm HS}^2
+=-54\,2^{-48}\|K\|_{\rm HS}^2.$$
+Combining with  $F\geq2^{-37}\|K\|_{\rm HS}^2$ , the remaining coefficient is
+$$2^{-37}-54\,2^{-48}>2^{-38}.$$
+There is adequate slack.The large- $K$  case is also correct:
+$$2^{-38}\|K\|_{\rm HS}^2\geq2^{-280},
+\qquad
+\delta(\sigma)\leq2^{-690}.$$
+Conclusion for Part 1: Given the inherited source inequalities, (1) follows with the stated constant. I find no defect in the Cauchy estimates, weighted Taylor argument, complex-state treatment, or uniqueness argument.2. Physical norm sphere: independent derivationThis part is worth checking separately because an incorrect factor in the norm conversion would change the quartic coefficient.Set
+$$s_0=s(16)=\frac1{4097},\qquad
+g_*=1-2s_0.$$
+Write
+$$\sigma=s(x)I+g(x)P,\qquad
+g(x)=1-2s(x),$$
+where  $P$  is the upper spectral projection.Let
+$$\nu=1-\operatorname{Tr}(PP_0).$$
+Since both matrices have trace one, their difference is traceless Hermitian. For a traceless Hermitian  $2\times2$  matrix  $T$ ,
+$$\|T\|_{\rm op}^2=\frac12\operatorname{Tr}(T^2).$$
+Using  $P^2=P$ ,  $P_0^2=P_0$ , and
+$$\operatorname{Tr}(PP_0)=1-\nu,$$
+gives
+$$\boxed{
+h^2=(s(x)-s_0)^2+g(x)g_*\nu.
+}
+\tag{5}$$
+Thus equation (3) is correct, including its coefficient. In particular, the physical operator-norm sphere is not the Hilbert–Schmidt sphere: the factor  $1/2$  from the traceless two-dimensional identity is essential.The matching states are genuine complex PSD states. For example, choose
+$$P_\theta=|\psi_\theta\rangle\langle\psi_\theta|,
+\qquad
+|\psi_\theta\rangle
+=\sqrt{1-\nu}|1\rangle+
+e^{i\theta}\sqrt{\nu}|0\rangle.$$
+Then  $s(x)I+g(x)P_\theta$  is positive, trace one, and realizes precisely (5), for every phase  $\theta$ .The geometry and physical feasibility argument are therefore sound.3. The normalization problem in the quartic minimizationThis is the material issue.The inherited formula is
+$$\frac{F_{16}(B)}{v^3+w^3}
+=
+g_{16}(x)+
+b(x)[z+B(x)]^2.
+\tag{6}$$
+The distinction between the normalized scalar expression and the actual physical deficit must be maintained.For a trace-one qubit with eigenvalue ratio  $x=w/v$ ,
+$$v+w=1,\qquad
+v=\frac1{1+x},\qquad
+w=\frac{x}{1+x}.$$
+Consequently,
+$$v^3+w^3
+=\frac{1+x^3}{(1+x)^3}
+=:m(x).$$
+Thus (6) means
+$$\boxed{
+\delta(\sigma)
+=m(x)\left\{
+g_{16}(x)+b(x)[z+B(x)]^2
+\right\}.
+}
+\tag{7}$$
+It does not mean that the expression inside braces is the physical deficit.At the Gibbs point,
+$$m(16)=\frac{4097}{4913}.$$
+This factor is strictly less than one and cannot be discarded when computing a sharp coefficient.There is a useful distinction here:The factor does not change the location of the leading-order minimizing spectral adjustment.It does change the leading-order value of the minimum.That is why the proposed optimizing  $y_*$  can be correct while the proposed  $\kappa_*$  is not.3.1 Independent leading-order calculationThe sign convention for  $z$  deserves care. The supplied excerpt uses occupation of the upper line, whereas the proof uses its complementary empty occupation. These conventions give
+$$z=2\nu-1.$$
+Thus, using  $B(16)=1$ ,
+$$z+B(x)
+=2\nu+L_*(x-16)+O((x-16)^2).$$
+From (5), uniformly for  $x-16=O(h^2)$ ,
+$$\nu=\frac{h^2}{g_*^2}+O(h^4).$$
+Put  $x=16+yh^2$ . Then
+$$\begin{aligned}
+g_{16}(x)
+ &=a_*y^2h^4+O(h^6),\\
+b(x)[z+B(x)]^2
+ &=b_*\left(\frac2{g_*^2}+L_*y\right)^2h^4
+   +O(h^6),\\
+m(x)&=m_*+O(h^2).
+\end{aligned}$$
+It follows that the actual physical deficit has expansion
+$$\boxed{
+\frac{\delta(\sigma)}{h^4}
+=
+\frac{4097}{4913}
+\left[
+a_*y^2+
+b_*\left(\frac2{g_*^2}+L_*y\right)^2
+\right]+O(h^2).
+}
+\tag{8}$$
+The error is uniform on bounded  $y$ -intervals.Minimizing the quadratic gives
+$$y_*=-\frac{2b_*L_*}
+{g_*^2(a_*+b_*L_*^2)}.$$
+This agrees with the proposed  $y_*$ .The minimum of the quadratic is
+$$\begin{aligned}
+\min_y\left[
+a_*y^2+b_*
+\left(\frac2{g_*^2}+L_*y\right)^2
+\right]
+&=\frac4{g_*^4}
+\frac{a_*b_*}{a_*+b_*L_*^2}.
+\end{aligned}$$
+Therefore the independently derived coefficient is
+$$\boxed{
+\kappa_{\rm physical}
+=
+\frac{4097}{4913}\,
+\frac4{g_*^4}
+\frac{a_*b_*}{a_*+b_*L_*^2}.
+}
+\tag{9}$$
+This is my principal finding.3.2 Attainment and uniformityThe correction does not invalidate the attainment argument.For  $x=16+y_*h^2$ , solve the exact norm equation:
+$$\nu=
+\frac{h^2-(s(x)-s_0)^2}{g(x)g_*}.$$
+The numerator is  $h^2+O(h^4)>0$ , and the denominator tends to  $g_*^2>0$ . Hence
+$$0<\nu<1$$
+for sufficiently small positive  $h$ .The projection construction above then gives actual physical density matrices, including arbitrary complex phase.For the lower bound, compactness of the physical norm sphere ensures existence of a minimizer. The comparison family establishes  $\delta=O(h^4)$ . Since  $m(x)$  is bounded away from zero near  $16$ , the scalar lower bound forces
+$$x-16=O(h^2).$$
+Thus the minimizing  $y$ 's are uniformly bounded, and the expansion (8) applies to every minimizer.The upper and lower bounds therefore match. The corrected result is
+$$\boxed{
+\min_{\|\sigma-d_{16}\|_{\rm op}=h}
+\delta(\sigma)
+=
+\kappa_{\rm physical}h^4+O(h^6).
+}$$
+By Part 1, this is also the minimum over the entire two-mode physical fiber at that cold radius, for sufficiently small  $h$ .4. Additional checks and possible overlapsIssueAudit resultComplex PSD statesCovered by the inherited comparisonRank-deficient statesCovered by the stated support convention and continuityCauchy mixed derivative $2^{66}$  is correctFirst derivative bound $2^{30}$  is correctHessian variation $2^{-48}$  is correctWeighted Taylor constant $108$  is validTaylor loss $54\cdot2^{-48}$  is correctLarge-coherence thresholdSufficientPhysical operator-norm sphereEquation (3) is correctSpectral displacement $O(h^2)$  is justifiedOptimal spectral adjustmentCorrectLeading physical coefficientMissing  $4097/4913$ 4.1 Strict positivity of  $a_*$ The positivity argument in the supplied proof is valid, conditional on the inherited derivative identity.Indeed,
+$$D_0(0)=0,\qquad D_0''(u)>0\quad(u>0).$$
+Consequently,
+$$D_0'(u)-\frac{D_0(u)}u
+=\frac1u\int_0^u vD_0''(v)\,dv>0.$$
+This proves positivity of the derivative of the secant slope and hence  $g_{16}''(16)>0$ .4.2 Prior overlapThere are three logically different contributions:Inherited Wu input: nonnegativity of the one-mode cubic deficit.Inherited Theory input: the strict equality characterization, completed square, and two-mode uniform comparison.New deductions: fixed-physical-marginal minimization and the optimization on the physical operator-norm sphere.The third contribution is not a new proof of the Wu inequality or of the two-mode comparison theorem. Its novelty lies in applying those results to a constrained physical marginal problem.The quartic optimization is also not independent of the scalar completed-square identity: its coefficients  $a_*,b_*,L_*$  are inherited quantities. What is independently derived here is the conversion from that scalar identity to the physical norm-sphere minimum.I cannot independently certify the complete upstream derivations of Theorem 38.1 or the numerical trace-energy bounds from the excerpts alone. Those remain inherited premises, as requested.5. Recommended correctionThe minimal mathematical repair is to replace the scalar substitution following (35.8) with the physical expression
+$$\delta(\sigma)
+=(v^3+w^3)
+\left[g_{16}(x)+b(x)(z+B(x))^2\right],$$
+and carry the factor through the asymptotic minimization.The corrected theorem should state:For fixed odds  $(2,16)$ , the minimum two-mode deficit at physical cold marginal operator-norm distance  $h$  from  $d_{16}$  satisfies
+\[
+\min\Delta
+=\frac40974913
+\frac
+{'task_id': 'f5bae7fe-60ee-4d00-8994-63102990d12f', 'observed_model_switcher': 'gpt_6_pro', 'observed_model_effort': 'pro'}

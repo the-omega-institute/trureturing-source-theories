@@ -1,0 +1,4 @@
+PASS optimized quartic coefficient: 0.136842952206
+PASS optimal root-ratio shift per unit squared distance: 30.026199152694
+PASS unadjusted quartic coefficient: 0.139733058529
+PASS physical normalized-cell diagnostic: 0.136842952208
