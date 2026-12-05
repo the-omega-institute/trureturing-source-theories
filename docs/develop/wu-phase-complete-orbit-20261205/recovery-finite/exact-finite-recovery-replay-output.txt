@@ -1,0 +1,7 @@
+PASS exact branch-capacity saturation and strict filter derivative.
+PASS exact active-mass certificate for the full positivity domain.
+delta 1.0e-9 optimum 4.352992530149247311e-16 saturated False relative improvement 7.88512284756e-13
+delta 0.0001 optimum 4.319451066010645164e-11 saturated False relative improvement 0.00770538058811
+delta 0.001 optimum 3.024799500778141636e-10 saturated True relative improvement 0.305121826002
+delta 0.5 optimum 1.239514009827639604e-7 saturated True relative improvement 0.430500281707
+delta 1.0 optimum 2.479026209310042749e-7 saturated True relative improvement 0.430500697592

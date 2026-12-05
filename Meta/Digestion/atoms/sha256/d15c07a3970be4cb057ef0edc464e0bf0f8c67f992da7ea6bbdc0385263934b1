@@ -1,0 +1,61 @@
+**Proposition 108.1 (finite reversibility and sharp weak-amplitude limit).** Let $p_w>0$ be a finite probability law, $d=\operatorname{diag}(a,b)>0$ of trace one, $V_w\in\mathbb R$, and $\ell>0$ with $\ell|V_w|\le\sqrt{ab}$. Set
+
+$$
+\rho_\pm=\bigoplus_w p_w(d\pm\ell V_wX),\quad
+\tau_\pm=d\pm\ell m_VX,\quad m_V=\sum_wp_wV_w,\quad
+S=\sum_wp_w(|V_w|-|m_V|)_+,\quad\eta=\min(a,b).
+$$
+
+For the common-channel minimax half trace error,
+
+$$
+\frac{\ell S}{1+\ell|m_V|/(2\eta)}\le\epsilon(\ell;d)\le\ell S.
+\tag{108.1}
+$$
+
+Thus finite exact recovery at nonzero $\ell$ holds iff $V_w$ is constant on the flag support. If $d=d_\ell\to d_0>0$, then $\epsilon(\ell;d_\ell)/\ell\to S$, with deficit from $\ell S$ at most $\ell^2|m_V|S/(2\eta_\ell+\ell|m_V|)$. If every $|V_w|\ge|m_V|$, the exact finite value is $\ell(\mathbb E|V|-|m_V|)=\ell S$, including zero mean, arbitrary signs, ties and singular conditional targets.
+
+Proof. Let $g_w=\operatorname{clip}(V_w/m_V,-1,1)$ when $m_V\ne0$, and $g_w=0$ otherwise. The common CPTP map
+
+$$
+R_*(T)=\bigoplus_wp_w[(1+g_w)T/2+(1-g_w)ZTZ/2]
+\tag{108.2}
+$$
+
+attains error $\ell S$ on both labels. For the lower bound pinch the flags and parity-average, writing branches $A_w(d)=\operatorname{diag}(x_w,y_w)$. If their error is $e$, diagonal pinching and total trace preservation give exactly
+
+$$
+\Delta x_w=x_w-p_wa,\quad\Delta y_w=y_w-p_wb,\qquad
+\sum_w(\Delta x_w+\Delta y_w)=0,\qquad
+\sum_w(|\Delta x_w|+|\Delta y_w|)\le2e.
+\tag{108.3}
+$$
+
+Kraus Cauchy–Schwarz gives $|(A_w(X))_{01}|\le\sqrt{x_wy_w/(ab)}\le p_w+\Delta x_w/(2a)+\Delta y_w/(2b)$. The norm is at least twice the modulus of an off-diagonal entry. Summing over $\mathcal H=\{w:|V_w|>|m_V|\}$ therefore yields
+
+$$
+e\ge\ell S-\frac{\ell|m_V|}{2}\sum_{w\in\mathcal H}(\Delta x_w/a+\Delta y_w/b).
+$$
+
+Regard all deviations in (108.3) as one zero-sum list. Its positive part sums to at most $e$; the coefficients in this subset sum lie in $[0,1/\eta]$. Thus that sum is at most $e/\eta$, proving (108.1) and its stated remainder. This uses total trace only, without separate population conservation. Also $S=0$ forces $|m_V|\le\mathbb E|V|\le|m_V|$ with equality, a common weak sign and constant absolute value; hence $V$ is constant. A constant family is recovered by appending its flag law. Finally contractivity and the triangle inequality imply $4e\ge4\ell(\mathbb E|V|-|m_V|)$, matching (108.2) when all $|V_w|\ge|m_V|$. $\square$
+
+For the finite signed-spin dynamics and actual weighted inputs $\Gamma_D(I\pm\delta X_i)$, $0<|\delta|<1$, the inherited transport in §88 gives $\ell=|\delta|\sqrt{a_ib_i}$, the product Gibbs flag law, and
+
+$$
+V(w)=e^{-t}\prod_{j>i,\,\varepsilon_{ij}=-1}[z+(1-z)m_jZ_j(w)],\qquad z=e^{-2t},\quad m_j=a_j-b_j.
+$$
+
+At $0<t<\infty$, exact recovery holds precisely when every later negative neighbor is unbiased. Each bracket pair sums to $2z>0$; fix nonzero outcomes of the other brackets and vary any biased neighbor to prove nonconstancy. At $t=0$ the multiplier is constant. The weak-amplitude limit requires a faithful limiting $d_0$ and is not asserted uniformly in a singular cold limit.
+
+There is also a signed finite-exact example with exactly (107.1)'s Gibbs data, jumps and curved path, changing only time to $\log64/2$. Its common diagonal is $\operatorname{diag}(a_0,b_0)+r^2c^2Z/64$ and $(V_0,V_1)=(-1/64,5/256)$, of mean $1/224$. Both absolute amplitudes exceed the absolute mean, so Proposition 108.1 gives $\epsilon_r=3cr/224$ for $0\le r\le1$. Appending the original flags and applying $Z$ on flag zero and identity on flag one attains it; the equal-prior trace-contractivity bound is exact.
+
+The unpublished finite-threshold proposal in the earlier working draft is withdrawn. It incorrectly identified the inactive population-error vector with the negative of the whole active vector, imposing an extra output-marginal constraint. Trace preservation gives only the total-trace statement (108.3). The admissible branch (105.6) removes that constraint, and (106.4) disproves any nonzero interval of exact optimality for the linear-order channel in the biased experiment. The capacity saturation in (107.4) is an endpoint of the correct optimizer, not such a threshold.
+
+Wu [arXiv:2610.33686v1, (3.20)–(3.27)](https://arxiv.org/html/2610.33686v1) supplies the signed-spin physical model. The fixed inherited source is [§§99–100 at Theory #443](https://github.com/the-omega-institute/trureturing-source-theories/blob/dec8be9f58a8731f6506329d1f9d3af944efc3f1/docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md#99-operational-statistics-of-the-same-faithful-curved-endpoint-pair); this append derives the CP capacity, global convex certificate, exact scalar/phase recovery and weak-amplitude estimates. These are repository-derived analytic contributions, without an exhaustive literature novelty assertion. Authorship and Apache-2.0 provenance follow §98; the cited article retains its arXiv license.
+
+The retained author sources are [exact-finite-recovery.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery.txt), [phase-family-recovery.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/phase-family-recovery.txt), [reverse-deficiency-slope.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/reverse-deficiency-slope.txt), [spectator-recovery-criterion.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/spectator-recovery-criterion.txt) and [finite-recovery-correction.txt](../../wu-phase-complete-orbit-20261205/recovery-finite/finite-recovery-correction.txt). A fresh run of the author's [exact replay](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery-replay.py) reproduces its [output](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery-replay-output.txt), including the symbolic capacity and active-mass identities.
+
+The [independent CLI audit](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-audit.txt) approved the replacement theorem and supplied the full-positivity certificate (106.6); its [corrected draft](../../wu-phase-complete-orbit-20261205/recovery-finite/corrected-append.txt), [replay code](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-check.py), [source manifest](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-source-manifest.json) and [results](../../wu-phase-complete-orbit-20261205/recovery-finite/independent-results.json) are retained. The independent run checks Kraus completeness and both capacity branches/kinks, singular targets, literal $16\times16$ physical evolution and contrasts down to $10^{-40}$. Its finite numerical searches and high-precision matrix values are diagnostics; unrestricted optimality rests on the proofs above. The phase extension is proved here by cyclic-character covariance. The publication [phase replay](../../wu-phase-complete-orbit-20261205/recovery-finite/phase-replay.py) and [output](../../wu-phase-complete-orbit-20261205/recovery-finite/phase-replay-output.txt) check normalized filter multiplication, all 16 literal generator covariance identities, exact trine characters and the rational saturation comparisons. The archived independent replay code and manifest preserve the reviewer's original research-directory execution layout; its recorded run is not a fresh run from this publication checkout. The [earlier Pro audit](../../wu-phase-complete-orbit-20261205/recovery-finite/exact-finite-recovery-oracle-audit.txt) accepted the capacity geometry and scalar optimization conditionally, but treated the active output block as an input in its alleged factor-$p$ mismatch. Equations (105.1), (105.6) and (106.7) explicitly settle the input/output normalization and block-channel question. That audit predates the strengthened certificate; no later Pro approval is asserted.
+
+The existing formalization thread is [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256). A focused formalization candidate is (105.2)–(105.6), then the global subgradient certificate and phase-covariant attainment (106.2), (106.6), (107.2). No Lean/kernel verification or frozen membership is asserted; native intake retains new claims as outstanding. The unrestricted all-density Wu Conjecture 3.14 and cubic inequality (3.54) remain open.
+

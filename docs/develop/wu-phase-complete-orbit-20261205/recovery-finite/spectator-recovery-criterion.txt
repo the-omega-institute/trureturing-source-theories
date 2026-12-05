@@ -1,0 +1,48 @@
+Exact reversal criterion for a single physical coherence after spectator erasure
+
+Let (p_w) be a finite faithful probability law. Let d=diag(a,b)>0,
+a+b=1, and let V(w) be real. Consider two genuine trace-one states
+  ρ_±=Σ_w p_w [d±λ V(w) σ] ⊗ |w><w|,
+where λ≠0, σ=E_01+E_10, and both conditional matrices are positive
+semidefinite. The forgotten states are arρ_±=d±λ (EV) σ.
+They recover to ρ_± under one common CPTP map if and only if V is
+constant on the flag support.
+
+The constant case uses the channel that appends the original flag law.
+For nonconstant V, if both signs occur with positive probability,
+the equal-prior trace distance is strict by
+  |EV|<E|V|.
+If V has one weak sign, |EV|<max|V(w)|. Choose any h strictly
+between these two quantities and put r=|λ|h/sqrt(ab), π=(1+r)/2.
+This is a valid prior since positivity gives |λ|max|V|≤sqrt(ab).
+As derived for the physical endpoint in endpoint-decision-transfer.txt,
+the prior-weighted conditional test matrix has trace norm
+  max{r,sqrt(r²(a−b)²+4λ² V(w)²)}.
+It equals r if |V(w)|≤h and is strictly larger if |V(w)|>h.
+Thus the unresolved state's norm is r while the resolved state's
+norm is strictly larger after flag averaging. In both cases a
+valid Helstrom test strictly improves the Bayes risk after reading
+the flag. Trace-norm contractivity forbids common recovery.
+The same proof gives a positive state-simulation deficiency bound
+equal to half the corresponding norm gap.
+
+In the finite signed-spin dynamics at any fixed site i, start from
+the actual weighted predual inputs Γ_D(I±δ σ_i) for 0<|δ|<1.
+At any finite t these produce the displayed physical states with
+d=d_i, λ=δ sqrt(a_i b_i), spectator law the product Gibbs state,
+and V(w)=e^(−t) ∏_(j>i, ε_ij=−1)[z+(1−z)m_j Z_j(w)],
+z=e^(−2t). The predual transport and the signed-jump formula
+are proved in the companion manuscripts. Both input states and
+the outputs are faithful, since the unital observable semigroup
+preserves the strictly positive scalar lower bound of the inputs.
+
+At t=0 the multiplier is constant. For 0<t<∞, the multiplier
+is constant precisely when every later negative neighbor has
+m_j=0. In fact, each bracket takes at least one nonzero value
+because z>0. If m_j≠0 at any spectator, fix all other outcomes
+at nonzero bracket values and vary j. Both configurations have
+positive Gibbs probability and the multiplier differs. Conversely
+if every spectator is unbiased each bracket is the constant z.
+Thus the exact recovery locus in the signed model is determined
+by the same ordered parity support that controls the sharp time,
+together with the actual Gibbs means on that support.

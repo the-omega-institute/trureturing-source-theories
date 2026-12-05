@@ -1,0 +1,16 @@
+## 105. Exact finite recovery after erasing the Wu spectator
+
+This append follows [Theory #444](https://github.com/the-omega-institute/trureturing-source-theories/pull/444), revision `753c3a24943c8df6eacb7d277811482ed49fd5c2`, and preserves §§1–104. It quantitatively sharpens the reverse-deficiency bounds for the identical physical endpoint of §99: the answer below is the exact minimum over unrestricted common CPTP recovery maps. Its phase version uses the same generator, diagonal correction and contrast. The marginal spectral problem of §§101–104 is separate.
+
+Write $X=E_{01}+E_{10}$ and $Z=\operatorname{diag}(1,-1)$. First take $d=\operatorname{diag}(a,b)$, $0<a\le b$, $a+b=1$, $0<p<1$, and $0\le H\le p\sqrt{ab}$. The erased input and resolved target are
+
+$$
+\tau_\pm=d\pm HX\in M_2,\qquad
+\rho_\pm=[(1-p)d]\oplus[pd\pm HX]\in M_2\otimes M_2,
+\qquad
+\epsilon=\min_{R\ {\rm CPTP}}\max_{s=\pm}\tfrac12\|R(\tau_s)-\rho_s\|_1.
+\tag{105.1}
+$$
+
+The direct sum orders inactive and active output flags. There is one normalized qubit input and no input flag. In particular $pd\pm HX$ is an output target block, never an input to the active branch. The bound on $H$ is exactly target positivity, and equality is allowed. Compactness of the finite-dimensional Choi set and continuity give the minimum. No output-marginal preservation is imposed.
+
