@@ -1,0 +1,78 @@
+**Lemma 472.1 (identity, signed budget and fidelity).** In Definition 467.1 put
+
+$$
+L=\sqrt\rho\sqrt C,\qquad
+H=\tfrac12(L+L^*),\qquad
+J=\frac{L-L^*}{2i},\qquad
+B=\sqrt{LL^*}=\sqrt Z.
+\tag{472.1}
+$$
+
+Assume $H>0$ on $\mathcal H_\sigma$. Let $W$ be the unique solution of
+
+$$
+HW+WH=\sqrt\sigma,
+\qquad E=B-H.
+$$
+
+Then $W>0$, and the following are exact identities:
+
+$$
+\begin{aligned}
+W&=\int_0^\infty e^{-uH}\sqrt\sigma e^{-uH}\,du,\\
+HE+EH&=J^2+i[J,H]-E^2,\\
+\operatorname{Tr}\sqrt\sigma(B-H)
+&=\operatorname{Tr}WJ^2+i\operatorname{Tr}[H,W]J
+-\operatorname{Tr}WE^2.
+\end{aligned}
+\tag{472.2}
+$$
+
+The signed real number and its positive part
+
+$$
+b_{\rm Syl}=\operatorname{Tr}WJ^2+i\operatorname{Tr}[H,W]J,
+\qquad \beta=(b_{\rm Syl})_+
+\tag{472.3}
+$$
+
+satisfy
+
+$$
+f(\rho,\Gamma)\ge(e^{-a/2}-\beta)_+.
+\tag{472.4}
+$$
+
+These quantities use the actual $C$. In particular $J$ is the anti-Hermitian part of $\sqrt\rho\sqrt C$, whereas $d$ in Corollary 468.3 contains $[\sqrt\sigma,\sqrt\rho]\sqrt C$.
+
+Proof. In an eigenbasis of $H$ the Sylvester operator $W\mapsto HW+WH$ multiplies entry $(j,k)$ by the positive number $h_j+h_k$, giving uniqueness. The integral converges and solves the equation by differentiation under the integral. It is positive definite because $\sqrt\sigma>0$ on the input reference support.
+
+Since $L=H+iJ$,
+
+$$
+B^2=LL^*=(H+iJ)(H-iJ)=H^2+J^2+i[J,H].
+$$
+
+Expanding $B^2=(H+E)^2$ gives the second identity of (472.2). Trace pairing with $W$ gives the last identity, since
+
+$$
+\operatorname{Tr}W(HE+EH)=\operatorname{Tr}\sqrt\sigma E,
+\qquad \operatorname{Tr}W[J,H]=\operatorname{Tr}[H,W]J.
+$$
+
+The last summand $\operatorname{Tr}WE^2$ is nonnegative. Also the second term defining $b_{\rm Syl}$ is real: $[H,W]$ is anti-Hermitian and $J$ is Hermitian. Thus
+
+$$
+\operatorname{Tr}\sqrt\sigma(B-H)\le b_{\rm Syl}\le\beta.
+$$
+
+The actual fidelity amplitude (468.7), cyclicity and taking a real part give
+
+$$
+f(\rho,\Gamma)
+\ge\operatorname{Re}\operatorname{Tr}\sqrt\rho\sqrt\sigma\sqrt C
+=\operatorname{Tr}\sqrt\sigma H.
+$$
+
+Lemma 468.2 gives $\operatorname{Tr}\sqrt\sigma B\ge e^{-a/2}$. Subtracting the preceding budget proves (472.4), with the positive part justified by nonnegativity of fidelity. $\square$
+

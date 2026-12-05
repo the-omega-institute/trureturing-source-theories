@@ -1,0 +1,102 @@
+**Proposition 469.2 (sharp four with faithful noncommuting physical inputs and a retained qubit).** The supremum of the actual squared trace score in Theorem 469.1 is four. It is already four when $\Phi=\operatorname{Tr}_E$, $\dim E=\dim R=2$, and $\rho,\sigma$ are faithful on the entire product and noncommuting.
+
+Proof. First use the actual diagonal pinching channel $\Phi_0$ on one qubit. For $0<u<1/4$ let
+
+$$
+\rho_u=\begin{pmatrix}1-u&0\\0&u\end{pmatrix},
+\qquad
+\sigma_u=\begin{pmatrix}u&u^2\\u^2&1-u\end{pmatrix}.
+\tag{469.3}
+$$
+
+Their determinants are positive and their commutator is nonzero. Their actual outputs and likelihood are
+
+$$
+X_u=\rho_u,\quad S_u=\operatorname{diag}(u,1-u),\quad
+C_u=\operatorname{diag}((1-u)/u,u/(1-u)).
+$$
+
+In particular $[\rho_u,C_u]=0$, although $[\rho_u,\sigma_u]\ne0$. Let $a_u$ and $\Gamma_u$ be the actual loss and return for this pinching channel.
+
+Here is the required small-parameter estimate, with the reference positive throughout. The smaller eigenvalue of $\sigma_u$ is
+
+$$
+\lambda_-=u-\frac{u^4}{1-2u}+O(u^8),
+$$
+
+and the squared first-coordinate component of its larger-eigenvalue eigenvector is $O(u^4)$. Thus the diagonal entries of the logarithm satisfy
+
+$$
+\begin{aligned}
+(\log\sigma_u)_{11}&=\log u-u^3+O(u^4|\log u|),\\
+(\log\sigma_u)_{22}&=\log(1-u)+O(u^4|\log u|).
+\end{aligned}
+$$
+
+These assertions follow directly by expanding
+$\sqrt{(1-2u)^2+4u^4}$ in the two eigenvalues and using the spectral projection formula for a two-by-two Hermitian matrix. Since $\rho_u=X_u$ is diagonal,
+
+$$
+a_u=\operatorname{Tr}\rho_u(\log S_u-\log\sigma_u)
+=u^3(1+o(1)).
+\tag{469.4}
+$$
+
+For any positive two-by-two density $B$,
+
+$$
+\sqrt B=\frac{B+\sqrt{\det B}\,I}{\sqrt{1+2\sqrt{\det B}}}.
+\tag{469.5}
+$$
+
+The two diagonal entries of $\sqrt{\sigma_u}$ are asymptotic to $\sqrt u$ and $1$, and its off-diagonal entry is asymptotic to $u^2$. Consequently
+
+$$
+(\Gamma_u)_{12}
+=(\sqrt{\sigma_u})_{12}
+\left[\frac{1-u}{u}(\sqrt{\sigma_u})_{11}
++\frac{u}{1-u}(\sqrt{\sigma_u})_{22}\right]
+=u^{3/2}(1+o(1)).
+$$
+
+A traceless Hermitian two-by-two matrix with diagonal entries $v,-v$ and off-diagonal entry $z$ has squared trace norm $4(v^2+|z|^2)$. Therefore the ratio $\|\rho_u-\Gamma_u\|_1^2/a_u$ has lower limit at least four. Theorem 469.1 supplies upper limit at most four, so the ratio tends to four.
+
+We now make the channel a literal partial trace with faithful ambient inputs. In $E\otimes R$ use
+
+$$
+V_0|j\rangle=|j\rangle_E|j\rangle_R,
+\qquad V_1|j\rangle=|1-j\rangle_E|j\rangle_R,
+\qquad j=0,1.
+$$
+
+Their ranges are orthogonal and exhaust the four-dimensional product. For $0<\varepsilon<1$ set
+
+$$
+\begin{aligned}
+\widehat\rho_{u,\varepsilon}
+&=(1-\varepsilon)V_0\rho_uV_0^*
++\varepsilon V_1X_uV_1^*,\\
+\widehat\sigma_{u,\varepsilon}
+&=(1-\varepsilon)V_0\sigma_uV_0^*
++\varepsilon V_1S_uV_1^*.
+\end{aligned}
+\tag{469.6}
+$$
+
+Both are faithful and noncommuting on all of $E\otimes R$. Partial trace on either block is diagonal pinching, so their actual retained states are exactly $X_u,S_u$, independent of $\varepsilon$. The actual pulled-back likelihood is $I_E\otimes C_u$, which commutes with the diagonal source $\widehat\rho_{u,\varepsilon}$. It preserves both ranges and restricts to $C_u$ on each. Direct evaluation therefore gives
+
+$$
+\begin{aligned}
+\widehat\Gamma_{u,\varepsilon}
+&=(1-\varepsilon)V_0\Gamma_uV_0^*
++\varepsilon V_1X_uV_1^*,\\
+\widehat a_{u,\varepsilon}&=(1-\varepsilon)a_u,\\
+\|\widehat\rho_{u,\varepsilon}-\widehat\Gamma_{u,\varepsilon}\|_1
+&=(1-\varepsilon)\|\rho_u-\Gamma_u\|_1.
+\end{aligned}
+$$
+
+The entropy identity uses identical block weights in source and reference and subtracts the unchanged output entropy $D(X_u\Vert S_u)$. The score is exactly $(1-\varepsilon)\|\rho_u-\Gamma_u\|_1^2/a_u$. Taking, for example, $\varepsilon=u$ and then $u\downarrow0$ proves physical sharpness with fixed dimensions. Every evaluated state has $u,\varepsilon>0$. $\square$
+
+The same-output completion in (469.6) is an exact version of the support-completion argument in `likelihood-centralizer.txt`. Its block mechanism will also be used, with different seed states, in §476.
+

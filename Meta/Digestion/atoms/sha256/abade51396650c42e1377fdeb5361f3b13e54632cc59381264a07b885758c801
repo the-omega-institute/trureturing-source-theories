@@ -1,0 +1,69 @@
+**Theorem 476.1 (faithful retained-qubit realization).** Fix the seed of §475. On $E\otimes R=\mathbb C^2\otimes\mathbb C^2$ let
+
+$$
+V_0|j\rangle=|j\rangle_E\otimes|j\rangle_R,
+\qquad
+V_1|j\rangle=|1-j\rangle_E\otimes|j\rangle_R,
+\qquad j=0,1.
+\tag{476.1}
+$$
+
+For every $0<t<1$ define the actual physical input densities
+
+$$
+\begin{aligned}
+\rho_t&=tV_0\rho_0V_0^*+(1-t)V_1X_0V_1^*,\\
+\sigma_t&=tV_0\sigma_0V_0^*+(1-t)V_1S_0V_1^*.
+\end{aligned}
+\tag{476.2}
+$$
+
+Use the fixed physical channel $\Phi=\operatorname{Tr}_E$. The states are faithful on the whole four-dimensional carrier and are noncommuting. Their actual retained states are exactly $X_0,S_0$ for every $t$, so the actual adjoint likelihood is
+
+$$
+C_t=I_E\otimes T_0.
+\tag{476.3}
+$$
+
+Their actual ordinary return, entropy loss, fidelity and root-commutator budget obey
+
+$$
+\begin{aligned}
+\Gamma_t
+&=\sqrt{\sigma_t}(I_E\otimes T_0)\sqrt{\sigma_t}
+=tV_0\Gamma_0V_0^*+(1-t)V_1X_0V_1^*,\\
+a_t=\Delta_t
+&=D(\rho_t\Vert\sigma_t)-D(X_0\Vert S_0)=t a_0,\\
+f_t:=f(\rho_t,\Gamma_t)&=1-t+t f_0=1-tb_0,\\
+d_t:=\|[\sqrt{\sigma_t},\sqrt{\rho_t}]\sqrt{C_t}\|_1&=t d_0,\\
+\|\rho_t-\Gamma_t\|_1&=t\|\rho_0-\Gamma_0\|_1.
+\end{aligned}
+\tag{476.4}
+$$
+
+Thus this is a fixed retained qubit and a fixed environment qubit with faithful ambient inputs, not only a supported realization of a three-coordinate channel.
+
+Proof. The ranges of $V_0,V_1$ are the orthogonal subspaces spanned by $\{|00\rangle,|11\rangle\}$ and $\{|10\rangle,|01\rangle\}$. They exhaust the product. For either isometry and every two-by-two matrix $B$,
+
+$$
+\operatorname{Tr}_E(V_iBV_i^*)=\operatorname{diag}(B_{00},B_{11}).
+\tag{476.5}
+$$
+
+Indeed an off-diagonal $|j\rangle\langle k|$ has orthogonal environment coordinates for $j\ne k$. In particular the first source block and the second source block have the same output $X_0$, while the two reference blocks have the same output $S_0$. This proves the actual marginal identities without an approximation or a limiting reset.
+
+Each seed block and each diagonal block is positive definite, and both weights are positive. Thus $\rho_t,\sigma_t$ are faithful on the full product. Their commutator on the first block is $t^2V_0[\rho_0,\sigma_0]V_0^*\ne0$; the second block commutes.
+
+Because $T_0$ is diagonal, $I_E\otimes T_0$ preserves both block ranges and restricts to $T_0$ on each. Applying the block square-root formula to $\sigma_t$ proves the first line of (476.4), since $\sqrt{S_0}T_0\sqrt{S_0}=X_0$ on the second block.
+
+For positive blocks with the same source and reference weight $w$, the two $\log w$ terms in relative entropy cancel. Therefore
+
+$$
+D(\rho_t\Vert\sigma_t)
+=tD(\rho_0\Vert\sigma_0)+(1-t)D(X_0\Vert S_0).
+$$
+
+Subtracting the unchanged actual output entropy proves $a_t=ta_0$. Here $\Phi$ is the retained partial trace itself, so its compression loss is precisely the true physical loss $\Delta_t$.
+
+Root fidelity of equally weighted orthogonal block pairs is the weighted sum of their root fidelities. The second block in the return is exactly $X_0$, so this gives $f_t=tf_0+(1-t)$. The two physical square roots have factors $\sqrt t$ on the first block and $\sqrt{1-t}$ on the second. Their commutator is consequently $tV_0[\sqrt{\sigma_0},\sqrt{\rho_0}]V_0^*$, with zero second block. Multiplication by $\sqrt{C_t}$ restricts to $\sqrt{T_0}$ and preserves that block, giving $d_t=td_0$. Finally the residual has only its first block, equal to $tV_0(\rho_0-\Gamma_0)V_0^*$. Trace-norm additivity on orthogonal blocks proves the last identity. $\square$
+

@@ -1,0 +1,26 @@
+**Corollary 468.3 (the separate weighted root-commutator budget).** Define the actual quantity
+
+$$
+d=\|[\sqrt\sigma,\sqrt\rho]\sqrt C\|_1.
+$$
+
+Then, writing $x_+=\max\{x,0\}$,
+
+$$
+\begin{aligned}
+f(\rho,\Gamma)&\ge(e^{-a/2}-d)_+,\\
+\|\rho-\Gamma\|_1^2
+&\le4\left[1-(e^{-a/2}-d)_+^2\right].
+\end{aligned}
+\tag{468.6}
+$$
+
+Proof. The ordinary return has square amplitude $\sqrt\sigma\sqrt C$, so
+
+$$
+f(\rho,\Gamma)=\|\sqrt\rho\sqrt\sigma\sqrt C\|_1.
+\tag{468.7}
+$$
+
+The difference between this amplitude and the last amplitude in (468.5) is $[\sqrt\sigma,\sqrt\rho]\sqrt C$. The trace-norm triangle inequality proves the fidelity bound, and (467.3) proves the trace bound. The $d$ in this corollary is different from the Sylvester budget introduced in §472. $\square$
+

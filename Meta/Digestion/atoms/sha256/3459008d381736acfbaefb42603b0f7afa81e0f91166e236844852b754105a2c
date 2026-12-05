@@ -1,0 +1,17 @@
+**Proposition 477.3 (the squared trace score tends to zero).** In this same obstruction,
+
+$$
+\frac{\|\rho_t-\Gamma_t\|_1^2}{\Delta_t}
+=t\frac{\|\rho_0-\Gamma_0\|_1^2}{a_0}
+\longrightarrow0.
+\tag{477.6}
+$$
+
+Consequently this family does not give a positive limiting trace score, a score above six, or an unrestricted conclusion about $C(2)$ or $C(3)$.
+
+Proof. Substitute the last and second identities of (476.4). The finite seed residual has trace norm at most two, and $a_0>0$. $\square$
+
+The order of limits is part of these assertions. First fix the exact faithful seed (475.1), its actual binary measurement outputs and its actual ordinary return. Next form (476.2) for each positive $t$ and evaluate its actual partial-trace map, entropy and fidelity. Only then send $t\downarrow0$; in the product assertion simultaneously choose integers with $Nta_0\to\Lambda$. No entropy or inverse is evaluated at the singular endpoint $t=0$, and no limiting Petz map at that endpoint replaces the actual maps at positive $t$. There is no extra ambient-faithfulness regularization parameter in this obstruction. For $K=1$ the finite rational choice is made before any limit.
+
+This is an obstruction to the entropy–fidelity coefficient with a uniform sublinear-in-$d$ correction. It does not refute a criterion that assumes both $a=o(\Delta)$ and $d^2=o(\Delta)$: in this family $a=\Delta$ exactly. It also does not refute the conditional Sylvester estimate, whose budget is $\beta$ under $H>0$, not the square of $d$. The product fidelity gap and the vanishing one-copy squared trace score are simultaneous features of the same actual states.
+

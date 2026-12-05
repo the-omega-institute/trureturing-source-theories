@@ -1,0 +1,49 @@
+**Theorem 477.1 (failure of a uniform quadratic fidelity correction).** For the faithful physical family in Theorem 476.1,
+
+$$
+\begin{gathered}
+\Delta_t=a_t\downarrow0,\qquad
+d_t^2=o(\Delta_t),\qquad
+\frac{d_t}{\Delta_t}=\frac{d_0}{a_0},\\
+e^{-\Delta_t/2}-f_t>t/40,\qquad
+-2\log f_t-\Delta_t>t/20.
+\end{gathered}
+\tag{477.1}
+$$
+
+For every fixed $K\ge0$, all sufficiently small positive $t$ violate both proposed bounds
+
+$$
+f_t\ge e^{-\Delta_t/2}-K d_t^2,
+\qquad
+-2\log f_t\le\Delta_t+K d_t^2.
+\tag{477.2}
+$$
+
+More generally either proposed bound fails with its correction replaced by any function $\omega(d_t)=o(d_t)$. At $K=1$, $t=1/20000$ is an explicit rational physical counterexample for both bounds in (477.2).
+
+Proof. All scaling identities are exact in (476.4), and $a_0>0$. Since $e^{-x}\ge1-x$,
+
+$$
+e^{-ta_0/2}-(1-tb_0)
+\ge t(b_0-a_0/2)>t/40.
+$$
+
+Also $-\log(1-y)\ge y$ for $0\le y<1$, so
+
+$$
+-2\log(1-tb_0)-ta_0
+\ge t(2b_0-a_0)>t/20.
+$$
+
+Here $0<b_0<1$ and $0<t<1$. Since $d_0<16$, $Kd_t^2<256Kt^2$. For $K>0$ it suffices to take
+
+$$
+0<t<\min\{1,1/(10240K)\}.
+\tag{477.3}
+$$
+
+This makes the quadratic correction smaller than $t/40$ and hence smaller than both strict gaps. The case $K=0$ follows directly from the gaps. The rational value $t=1/20000$ meets (477.3) for $K=1$. Its two input densities in (476.2) have exact rational entries and remain faithful on the entire product.
+
+Finally $d_t=td_0$ with $d_0>0$, so $\omega(d_t)/t\to0$. The two positive lower bounds proportional to $t$ therefore also exclude every correction $o(d_t)$. $\square$
+

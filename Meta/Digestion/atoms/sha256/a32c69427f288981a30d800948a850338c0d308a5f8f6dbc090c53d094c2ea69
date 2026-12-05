@@ -1,0 +1,29 @@
+**Theorem 469.1 (actual likelihood centralizes the source).** In Definition 467.1 suppose
+
+$$
+[\rho,C]=0
+\quad\hbox{on }\mathcal H_\sigma.
+\tag{469.1}
+$$
+
+There is no assumption that $\rho$ commutes with $\sigma$, that $C$ commutes with $\sigma$, or that $X$ commutes with $S$. Then
+
+$$
+-2\log f(\rho,\Gamma)\le a,
+\qquad
+\|\rho-\Gamma\|_1^2\le4(1-e^{-a})\le4a.
+\tag{469.2}
+$$
+
+Proof. Commutation gives $\sqrt Z=\sqrt C\sqrt\rho$. Lemma 468.2 and cyclicity yield
+
+$$
+e^{-a/2}
+\le\operatorname{Tr}\sqrt\sigma\sqrt C\sqrt\rho
+=\operatorname{Tr}\sqrt\rho\sqrt\sigma\sqrt C
+\le\|\sqrt\rho\sqrt\sigma\sqrt C\|_1
+=f(\rho,\Gamma).
+$$
+
+The middle trace is nonnegative because it equals the positive trace in Lemma 468.2. Fuchs–van de Graaf proves (469.2). The trace lemma was already proved for singular sources; the proof therefore does not require a faithful perturbation preserving the single commutation (469.1). $\square$
+

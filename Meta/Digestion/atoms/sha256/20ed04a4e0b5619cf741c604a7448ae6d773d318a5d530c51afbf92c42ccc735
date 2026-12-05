@@ -1,0 +1,43 @@
+## 478. Sources, mathematical boundaries and verification status
+
+The supplied mathematical contributions are attributed to their source manuscripts. The present text supplies statement boundaries, supported-channel details, connected ordinary proofs and the explicitly stated limits. No literature-priority claim is made. In the template's terminology, these deductions are `repo-derived`; the standard inequalities listed below are `literature-attested` within their stated scopes.
+
+The persistent source root is
+`/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/petz-q61-exact-scales-20261206/petz-proof`.
+
+| Source under that root | Precise use in this continuation |
+| --- | --- |
+| `likelihood-centralizer.txt`, “Proof of the upper bound” and “Sharpness” | Theorem 469.1, the pinching asymptotics in Proposition 469.2, and the supported physical realization. The same-output faithful completion in (469.6) is proved explicitly here. |
+| `worker-proof.txt`, §1 | Proposition 468.1, the preparation-channel proof, the singular-source extension, and Corollary 468.3. That manuscript also credits continuation V, Theorem 462.1 and continuation I, Theorem 59.2. |
+| `worker-proof.txt`, §2, Theorem A | Theorem 470.1, the measure-and-prepare sector, and the fixed-reverse product consequence. |
+| `worker-proof.txt`, §3, Theorem B | Theorem 471.1 and the mixed-output erasure condition extending continuation V, Theorem 464.1. |
+| `quadratic-budget.txt` | The exact identities in §472, the conditional coefficient-six estimate and the rational noncommuting fixture in §473. |
+| `worker-proof.txt`, §4, equations (8)–(11) | The exact rational seed, exact return, interval bounds and positive fidelity surplus in §475. |
+| `physical-coescape-qubit.txt` | The two complementary physical blocks, identical marginals, faithful ambient realization and exact dilution identities in §476; the obstruction, product limit and vanishing trace score in §477. |
+| `worker-proof.txt`, §5, equations (12)–(15) | The earlier three-coordinate dilution and its limit logic. Its retained-dimension-three and supported-faithfulness limitations are not attributed to that construction as if they were qubit conclusions; the qubit strengthening is proved in §476 from the separate supplied manuscript. |
+| `rational-certificate.py`, `exact_certificate()` and its scalar interval routines | The finite rational assertions (475.3), the seed surplus, and the $K=1$ finite margin. Its separate `numerical_sector()` is not a proof of the general theorems. |
+
+The filenames in the older worker's prose use `replay.py` for its certificate. In the supplied current directory the exact certificate used here is `rational-certificate.py`; the current `replay.py` is a separate high-precision sharp-four pinching replay. The exact function cited above removes that filename ambiguity.
+
+The source fingerprints read for this draft are:
+
+| File | SHA-256 |
+| --- | --- |
+| `likelihood-centralizer.txt` | `f9e3d50394f19fc5a06ef5de37644c4c02147cb7db707c6b7e98e26216a3efbe` |
+| `quadratic-budget.txt` | `557b5abcb0010997612c470ffe3a1cddaa103b802383c24d705b28cbc3a915e6` |
+| `worker-proof.txt` | `ba57ef45a5554215a85d8750d61241e6bb50a59e8eb01c200ea78453fa028a5c` |
+| `physical-coescape-qubit.txt` | `aa650b3ccedca008469e97fce6df35bdbf7eb53ce2aeb7ac89ebbcd18339eeb3` |
+| `rational-certificate.py` | `d8e3b0f194e8c0f1acfd539c94d3dc5c10278c5049df0dc3438abebf1144a9ed` |
+
+The prior published-theory input is
+`/Users/macstudio/omega/trureturing-source-theories/docs/develop/theory/ORDINARY_PETZ_MARGINAL_NOISE_AND_BOUNDARY_TESTING_CONTINUATION_V.md`,
+with 4,985 lines and SHA-256
+`03a191f9a8420c80f75ee6f9b89c41348f65b8a2d529c2445fcb567b03c8fa47`.
+The older worker identifies its theory snapshot as `0642486f811acdb9457f158e973b59d0ca438b46`; that is its recorded source pin, not a new repository operation by this writer. The relevant published statements are Theorem 462.1, Proposition 463.1, Theorem 464.1, Corollary 465.1 and the decoder identity in §421. All new deductions needed here have been written out, so their proofs do not require the reader to reconstruct those earlier proofs.
+
+| Standard reference | Exact mathematical role |
+| --- | --- |
+| G. Lindblad, “Completely positive maps and entropy inequalities,” Communications in Mathematical Physics 40 (1975), 147–151, DOI: `10.1007/BF01609396` | Finite-dimensional CPTP data processing for Umegaki relative entropy, used twice in Proposition 468.1. Unnormalized-reference use follows by the normalization argument stated here. |
+| P. J. Forrester and C. J. Thompson, “The Golden–Thompson inequality,” arXiv:`1408.2008` | The two-Hermitian-matrix trace inequality used in Lemma 468.2. It does not by itself identify the trace with the actual ordinary fidelity. |
+| C. A. Fuchs and J. van de Graaf, “Cryptographic distinguishability measures for quantum-mechanical states,” IEEE Transactions on Information Theory 45 (1999), 1216–1227, DOI: `10.1109/18.761271`; arXiv:`quant-ph/9712042`, Theorem 1 | $1-f\le\|A-B\|_1/2\le\sqrt{1-f^2}$ in the root-fidelity convention, used for the actual ordinary return and its products. |
+| J. Watrous, The Theory of Quantum Information, Cambridge University Press (2018), Theorem 5.38; `https://cs.uwaterloo.ca/~watrous/TQI/TQI.pdf` | Quantum Pinsker, converted to natural logarithms as in (467.3). The entropy–fidelity bound used here has also been proved directly in Lemma 467.2. |

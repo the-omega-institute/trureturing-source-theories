@@ -1,0 +1,26 @@
+**Lemma 467.2 (standard inequalities in the conventions used here).** For densities $A,B$,
+
+$$
+\begin{gathered}
+D(A\Vert B)\ge\tfrac12\|A-B\|_1^2,\qquad
+-2\log f(A,B)\le D(A\Vert B),\\
+1-f(A,B)\le h(A,B)\le\sqrt{1-f(A,B)^2}.
+\end{gathered}
+\tag{467.3}
+$$
+
+Relative entropy decreases under CPTP maps. The same data-processing inequality holds with a positive unnormalized reference: normalize that reference and cancel its logarithmic mass on both sides. For Hermitian $U,V$, Golden–Thompson gives $\operatorname{Tr}e^{U+V}\le\operatorname{Tr}e^Ue^V$.
+
+Proof and reference boundary. Data processing, Golden–Thompson and the two Fuchs–van de Graaf inequalities are the standard finite-dimensional results cited in §478. The normalization of Pinsker can also be checked by measuring in the positive spectral projection of $A-B$ and applying binary classical Pinsker. For that binary inequality the second derivative of binary relative entropy as a function of its first probability is $1/[u(1-u)]\ge4$, so integration from its minimizer gives $D\ge2(u-v)^2$; the measured trace distance is $2|u-v|$.
+
+For the entropy–fidelity inequality, diagonalize $A=\sum_i a_i|u_i\rangle\langle u_i|$ and $B=\sum_j b_j|v_j\rangle\langle v_j|$. The numbers $a_i|\langle u_i,v_j\rangle|^2$ are probability weights on the terms with $a_i>0$. Exponential Jensen gives
+
+$$
+\operatorname{Tr}\sqrt A\sqrt B
+=\sum_{i,j}a_i|\langle u_i,v_j\rangle|^2
+\exp\!\left[-\tfrac12\log(a_i/b_j)\right]
+\ge e^{-D(A\Vert B)/2}.
+$$
+
+The trace is nonnegative and at most $f(A,B)$. The infinite-relative-entropy case is immediate; the remaining singular cases follow by restriction or continuity. This proves the middle assertion with root, rather than squared, fidelity. $\square$
+

@@ -1,0 +1,32 @@
+**Proposition 473.2 (the quadratic branch permits both noncommutations).** For qubit diagonal pinching take
+
+$$
+\sqrt\rho=\begin{pmatrix}7/10&1/10\\1/10&7/10\end{pmatrix},
+\qquad
+\sigma=\begin{pmatrix}4/5&-9/70\\-9/70&1/5\end{pmatrix}.
+\tag{473.4}
+$$
+
+These are faithful densities after squaring the displayed $\sqrt\rho$. Their actual likelihood satisfies $[\rho,C]\ne0$ and their inputs satisfy $[\rho,\sigma]\ne0$. Nevertheless $H>0$, $[H,\sigma]=0$ and $J\ne0$ in (472.1). Thus the exact quadratic branch (472.5) is not restricted to either input commutation or source–likelihood commutation.
+
+Proof. Squaring gives $\rho_{11}=\rho_{22}=1/2$ and $\rho_{12}=7/50$. Its eigenvalues are $16/25,9/25$. Also $\det\sigma=703/4900>0$. For this actual channel,
+
+$$
+X=\operatorname{diag}(1/2,1/2),\quad
+S=\operatorname{diag}(4/5,1/5),\quad
+\sqrt C=\sqrt{5/8}\operatorname{diag}(1,2).
+$$
+
+Writing $k=\sqrt{5/8}$ gives
+
+$$
+H=k\begin{pmatrix}7/10&3/20\\3/20&7/5\end{pmatrix},
+\qquad
+J=k\begin{pmatrix}0&-i/20\\i/20&0\end{pmatrix}.
+$$
+
+The determinant of $H/k$ is $383/400>0$, so $H>0$. Its commutator with $\sigma$ has off-diagonal entry
+$(-7/10)(-9/70)+(3/20)(-3/5)=0$, and diagonal entries zero. The nonzero off-diagonal of $\rho$ and the distinct diagonals of $C$ give $[\rho,C]\ne0$. Also $[\rho,\sigma]_{12}=-21/250\ne0$.
+
+The basis-copy isometry $V_0$ from §469 realizes this same pinching as a partial trace on the reference support and preserves the actual $C$ and all these quantities. This fixture verifies the hypotheses of (472.5). Application of the numerical coefficient six still requires its separate budget condition (473.1), or another sufficient estimate for that condition; the fixture alone is not a replacement for the budget. $\square$
+

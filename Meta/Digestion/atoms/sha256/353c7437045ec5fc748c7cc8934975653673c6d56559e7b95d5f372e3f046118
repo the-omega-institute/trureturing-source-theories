@@ -1,0 +1,29 @@
+**Corollary 477.2 (the product limit uses the actual loss).** Fix $\Lambda\in(0,\infty)$ and choose integers $N=N(t)$ such that $N\Delta_t\to\Lambda$ as $t\downarrow0$. Then
+
+$$
+\begin{aligned}
+f(\rho_t^{\otimes N},\Gamma_t^{\otimes N})
+&=(1-tb_0)^N\longrightarrow
+\exp[-\Lambda b_0/a_0]
+<e^{-\Lambda/2},\\
+Nd_t^2&\longrightarrow0.
+\end{aligned}
+\tag{477.4}
+$$
+
+In particular the same ordinary reverse has a positive limiting lower bound on its product half trace error:
+
+$$
+\liminf_{t\downarrow0}h(\rho_t^{\otimes N},\Gamma_t^{\otimes N})
+\ge1-\exp[-\Lambda b_0/a_0]>0.
+\tag{477.5}
+$$
+
+Proof. The hypothesis gives $Nt\to\Lambda/a_0$ and $Nt^2\to0$. Thus
+
+$$
+N\log(1-tb_0)=-Ntb_0+O(Nt^2)\longrightarrow-\Lambda b_0/a_0.
+$$
+
+Root fidelity multiplies, and $b_0/a_0>1/2$ by (475.4), proving the strict comparison. Also $Nd_t^2=Nt^2d_0^2\to0$. The lower Fuchs–van de Graaf inequality gives (477.5). $\square$
+

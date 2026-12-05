@@ -1,0 +1,25 @@
+**Corollary 474.1 (the same reverse at every copy count).** Let $\mathcal R$ be the actual ordinary map in Definition 467.1. If Theorem 469.1 or Theorem 471.1 applies, then for every positive integer $N$,
+
+$$
+h(\rho^{\otimes N},\mathcal R^{\otimes N}(X^{\otimes N}))
+\le\sqrt{1-e^{-Na}}.
+\tag{474.1}
+$$
+
+Under Theorem 470.1 the right side can be replaced by
+
+$$
+\min\{1,\sqrt{Na/2},\sqrt{1-e^{-Na}}\}.
+\tag{474.2}
+$$
+
+Under Lemma 472.1, put $q=(e^{-a/2}-\beta)_+$. Then the corresponding bound is
+
+$$
+h(\rho^{\otimes N},\mathcal R^{\otimes N}(X^{\otimes N}))
+\le\sqrt{1-q^{2N}}.
+\tag{474.3}
+$$
+
+Proof. The recovered source is exactly $\Gamma^{\otimes N}$. Root fidelity is multiplicative, so Fuchs–van de Graaf proves (474.1) and (474.3). In the double-centralizer sector, relative entropy is additive and $D(\rho^{\otimes N}\Vert\Gamma^{\otimes N})\le Na$; Pinsker supplies the extra bound in (474.2). The one-copy map is the same throughout. $\square$
+

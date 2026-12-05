@@ -1,0 +1,6 @@
+## 467. Scope, actual objects and finite-dimensional conventions
+
+Continuation V has 4,985 lines and ends its numbered text at §466. The present continuation isolates the part of its complementary-entropy argument that precedes every commutation assumption, and uses that part in three further sectors. The hypotheses concern the actual pulled-back likelihood or its compression. A separate Sylvester identity gives a conditional quadratic estimate. Finally an exact rational seed is placed on two complementary physical blocks with the same two output marginals, producing a faithful two-qubit obstruction to a universal quadratic fidelity correction.
+
+The source arguments are `likelihood-centralizer.txt`, `quadratic-budget.txt`, `worker-proof.txt` and `physical-coescape-qubit.txt` in the persistent `petz-q61-exact-scales-20261206/petz-proof` directory. Section 478 identifies their precise paths, roles and fingerprints. The new statements below extend the input-commuting result of Theorem 462.1 and the invariant-support result of Theorem 464.1; they do not replace those statements. The physical decoder is the same ordinary map as in §421 and Corollary 465.1.
+

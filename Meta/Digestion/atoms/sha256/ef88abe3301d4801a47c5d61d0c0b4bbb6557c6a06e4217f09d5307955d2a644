@@ -1,0 +1,22 @@
+**Proposition 471.2 (a sufficient erasure condition, including pure output).** A sufficient condition for $PCP=cP$ is
+
+$$
+\Phi(A)=\operatorname{Tr}(A)X
+\quad\hbox{for every operator }A=PAP.
+\tag{471.3}
+$$
+
+Under this condition,
+
+$$
+P\Phi^*(B)P=\operatorname{Tr}(XB)P,\qquad
+c=\operatorname{Tr}(X S^{-1/2}X S^{-1/2})>0.
+\tag{471.4}
+$$
+
+If the actual $X$ is pure, (471.3) follows automatically. Thus, under the same invariant-support assumption $[P,\sigma]=0$, Theorem 471.1 contains Theorem 464.1 and also covers mixed outputs under the explicit condition (471.1) or (471.3).
+
+Proof. Equation (471.4) is trace duality applied to (471.3), followed by $B=M$. Positivity of $c$ follows because $S^{-1/4}XS^{-1/4}$ is a nonzero positive matrix and $c$ is the trace of its square.
+
+For the pure-output assertion, each positive $A=PAP$ obeys $A\le k\rho$ for some finite $k$, because $\rho$ is faithful on $P$. Positivity gives $0\le\Phi(A)\le kX$. A positive matrix dominated by a rank-one matrix is a nonnegative multiple of it, and trace preservation fixes that multiple to $\operatorname{Tr}A$. Linearity gives (471.3) for all supported operators. For mixed $X$, (471.3) is a genuine additional condition; the rank of $X$ alone does not imply it. A channel preparing any fixed mixed density on all inputs provides the simplest mixed-output example. $\square$
+
