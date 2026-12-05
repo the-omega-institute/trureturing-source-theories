@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "arithmetic": "fractions.Fraction; 28-term positive atanh series with geometric tail",
+  "fixtures": 9,
+  "physical_slice_cases": 225,
+  "strict_entropy_and_trace_separation_cases": 216,
+  "all_three_optimizer_branches_checked": [
+    0,
+    1,
+    2
+  ],
+  "uniform_lower_bound_for_replayed_positive_entropy_gaps": "28619354192940799/100000000000000000000000000000",
+  "minimum_certified_entropy_gap_decimal_diagnostic": 2.86193541929408e-13,
+  "coverage": "central Gibbs roots and eight CLOSED root-box corners; all thresholds, cap, tiny positive displacement, and fixed rational grid",
+  "limits": "Finite replay supports the independent analytic continuum proof; it is not a numerical optimization or Lean/kernel acceptance.",
+  "theory_pin": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+  "pinned_source_sha256": {
+    "WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md": "63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6",
+    "WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md": "bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58"
+  },
+  "reviewed_input_sha256": {
+    "exact-entropy-envelope.txt": "c027ce3485b6afeb0066b11cbd582aa15bf1fd6af8fc5cd7d770226c2f69fa35",
+    "trace-distance-transfer.txt": "a599f9d5c9b90eefc20fcf00d4528f6ab2b91719204bad2c78bdc912279c4c44",
+    "entropy-transverse.txt": "060f15eed44da4f9c042aff038240a3a6a354c00614012e06cdd4e6eddbba355"
+  }
+}

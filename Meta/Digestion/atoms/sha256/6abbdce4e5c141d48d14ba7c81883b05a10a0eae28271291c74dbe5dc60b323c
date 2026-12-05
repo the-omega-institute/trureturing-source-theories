@@ -1,0 +1,56 @@
+**Theorem 168.1 (full faithful-box entropy envelope).** Take $m=2$, a prescribed strictly decreasing positive joint spectrum of sum one, and any prescribed actual cold marginal with least mass $s$. Assume
+
+$$
+\lambda_1>22/25,\quad 21/200<\lambda_2<59/500,\quad
+L=\lambda_3+\lambda_4<3/2000,\quad L\le s\le9/1000.
+\tag{168.1}
+$$
+
+These inequalities include the faithful residual box localized in #451. Put $k=\lambda_2+\lambda_3$ and define
+
+$$
+(x_*,y_*)=
+\begin{cases}
+(s-\lambda_3,\lambda_2),&s\le2\lambda_3,\\
+(\max\{\lambda_3,sk\},\ k-\max\{\lambda_3,sk\}),&s>2\lambda_3.
+\end{cases}
+\tag{168.2}
+$$
+
+The exact largest entropy increase over states with that spectrum and that literal marginal is
+
+$$
+F_\lambda(s)=h(s-x_*)+h(x_*)+h(1-s-y_*)+h(y_*)
+-\sum_{i=1}^4h(\lambda_i).
+\tag{168.3}
+$$
+
+Every value is physically attained in the prescribed cold eigenbasis. The formula includes $s=L$, where it is zero, and is increasing as a function of $s$ on this interval.
+
+Proof. Write $x=l_2$, $y=u_2$ for the smaller eigenvalues of the actual low and high compressions. Interlacing, their traces and Lemma 167.1 give
+
+$$
+\lambda_4\le x\le\min\{s/2,s-\lambda_3\},\qquad
+y\le\min\{\lambda_2,k-x\}.
+\tag{168.4}
+$$
+
+At a fixed positive trace $t$, $h(t-v)+h(v)$ increases with $v\le t/2$, since its derivative is $\log((t-v)/v)$. Here $\lambda_2<(1-s)/2$, by (168.1). We may therefore replace $y$ by its displayed upper bound when bounding the entropy above. If $s\le2\lambda_3$, every allowed $x$ is at most $s-\lambda_3\le\lambda_3$; hence that upper bound is $\lambda_2$, and the low entropy is maximized at $x=s-\lambda_3$.
+
+If $s>2\lambda_3$, the part $x\le\lambda_3$ cannot improve on $x=\lambda_3$. On $\lambda_3\le x\le s/2$, set $y=k-x$. The derivative of the resulting entropy is
+
+$$
+\log\frac{s-x}{x}-\log\frac{1-s-y}{y}.
+\tag{168.5}
+$$
+
+All denominators are positive and its sign is the sign of $sk-x$: cross multiplication subtracts $x$ from $sk$. Since $k<1/2$, the unconstrained maximum $sk$ is below $s/2$. This proves (168.2)–(168.3) as an upper bound. It uses a joint constraint on complementary compressions, rather than assuming that independent block entropy optima are jointly realizable.
+
+Here is a physical realization. Choose warm basis $w_1,w_2$ and the given $f_0,f_1$. Initially assign $\lambda_1,\lambda_4$ to $w_1f_1,w_2f_0$, and $\lambda_2,\lambda_3$ to $w_2f_1,w_1f_0$, respectively. These are two orthogonal two-planes. Rotating a high/low pair with original masses $a>b$ by squared sine $t$ changes its low diagonal mass to $b+(a-b)t$ and its high mass to $a-(a-b)t$. Each cross entry has distinct warm labels, so its warm partial trace is zero. The state retains its exact joint spectrum and has marginal $s|f_0\rangle\langle f_0|+(1-s)|f_1\rangle\langle f_1|$ when the low masses sum to $s$.
+
+In the first regime transfer $z=s-L$ only from $\lambda_1$ to $\lambda_4$. Its squared sine is $z/(\lambda_1-\lambda_4)$, and the compression spectra are $(\lambda_3,\lambda_4+z)$ and $(\lambda_1-z,\lambda_2)$. Their ordering follows from $s\le2\lambda_3$ and $\lambda_1-s>\lambda_2$.
+
+In the second regime transfer $x_*-\lambda_3$ from $\lambda_2$ to $\lambda_3$ and $s-x_*-\lambda_4$ from $\lambda_1$ to $\lambda_4$. Both transfers are nonnegative: $x_*\ge\lambda_3$ and $s-x_*\ge s/2>\lambda_3$. They are at most $s\le9/1000$, whereas both original gaps exceed $9/1000$ by (168.1). Thus both rotation angles exist. The low masses are $s-x_*\ge x_*$; the high masses are $\lambda_1-s+x_*+\lambda_4$ and $\lambda_2+\lambda_3-x_*=y_*$, in that order since $\lambda_1-s>\lambda_2$. This proves exact attainment for every prescribed marginal, including its arbitrary complex eigenbasis.
+
+Finally the derivative of the attained entropy is $\log((\lambda_1-z)/(\lambda_4+z))>0$ in the first regime, $\log((1-s-\lambda_2)/(s-\lambda_3))>0$ when $x_*=\lambda_3$, and $\log((1-s)/s)>0$ when $x_*=sk$. In the last case the entropy before subtracting $S(\rho)$ is $H_b(s)+H_b(k)$. The formulas agree at the regime boundaries. $\square$
+

@@ -1,0 +1,97 @@
+Exact cold pinching entropy across the full remaining spectral box
+
+Let lambda_1>lambda_2>lambda_3>lambda_4>0 be the ordered joint
+spectrum in the Wu (2,16) faithful box, with lambda_i normalized
+to sum one. Put L=lambda_3+lambda_4 and let sigma be the actual
+cold marginal, of least mass s in [L,9/1000]. A declared cold
+eigenbasis defines the block pinching P. For fixed joint spectrum
+and any prescribed sigma with that least mass, the largest
+possible S(P)-S(rho) is given below exactly and attained by a
+physical state for every such s. The proof only needs
+  lambda_1>22/25, 21/200<lambda_2<59/500, L<3/2000,
+so it covers the entire box and actual marginal bound of #451.
+
+Use the low-compression eigenvalues l_1>=l_2 and high-compression
+eigenvalues u_1>=u_2. Put k=lambda_2+lambda_3. Define
+  (x,y)=(s-lambda_3,lambda_2)             if s<=2 lambda_3,
+and otherwise
+  x=max(lambda_3,s k),   y=k-x.
+Then the exact maximum is
+  h(s-x)+h(x)+h(1-s-y)+h(y)-sum_i h(lambda_i),            (1)
+where h(v)=-v log v. All reference marginals here are actual.
+
+1. The spectral constraint coupling the two compression minima
+
+For any Hermitian matrix on the sum of two two-dimensional
+spaces, one has
+  l_2+u_2 <= lambda_2+lambda_3.                         (2)
+Indeed, intersect each of the two spaces with the orthogonal
+complement of a chosen largest eigenvector v_1. The intersections
+each contain a unit vector, and those two vectors are orthogonal.
+Their Rayleigh quotients are at least l_2 and u_2. Their trace
+as an orthogonal pair inside v_1^perp is at most lambda_2+lambda_3
+by the Ky Fan maximum in that three-dimensional space. This
+proves (2), including at ties. It is independent of the
+individual Cauchy interlacing caps.
+
+For fixed masses s and 1-s, the entropy of each two-dimensional
+compression increases with its smaller eigenvalue. Interlacing
+and (2) give
+  lambda_4<=l_2<=min(s/2,s-lambda_3),
+  u_2<=min(lambda_2,k-l_2).
+The high-block minimum entropy argument uses its lower
+eigenvalue, and the upper bound lambda_2 is already below
+(1-s)/2 by the box estimates. Thus for fixed l_2 one may bound
+above by substituting the largest allowed upper bound for u_2.
+
+If s<=2 lambda_3, the largest low minimum is s-lambda_3<=lambda_3,
+and then y=lambda_2 is allowed. This yields (1).
+If s>2 lambda_3, for x=l_2<=lambda_3 both entropies increase
+with x or stay constant, so the maximum starts at x=lambda_3.
+For x>=lambda_3, set y=k-x. The derivative of the sum of the
+two entropies with respect to x is
+  log((s-x)/x) - log((1-s-y)/y).
+It has the sign of s k-x. Since k<1/2, s k<s/2 and the maximizer
+is x=max(lambda_3,s k). No independent-block water-filling
+assumption from the complementary compressions is used.
+
+2. Attainment with the actual cold marginal
+
+Use any spectral basis f_0,f_1 of the given sigma and a warm
+orthonormal pair. Place lambda_1,lambda_2 in the high physical
+cold block, and lambda_4,lambda_3 respectively in the low block
+at the OTHER warm occupation of their paired high vectors.
+This gives two orthogonal two-planes with jumps between opposite
+warm labels upon rotation. Rotating a high/low pair transfers
+an arbitrary mass v between zero and its original gap, with
+the squared sine v divided by that gap. The off-diagonal pair
+entries have warm partial trace zero, so the actual sigma has
+exactly the achieved masses in its declared basis.
+
+For s<=2lambda_3, transfer z=s-L entirely from lambda_1
+to lambda_4. The exact new spectra are as claimed, since
+lambda_4+z<=lambda_3 and lambda_1-z>lambda_2. For s>2lambda_3,
+transfer x-lambda_3 from lambda_2 to lambda_3 and s-x-lambda_4
+from lambda_1 to lambda_4. Both are nonnegative, as x>=lambda_3
+and s-x>=s/2>lambda_3. Their upper bounds s<=9/1000 are less
+than both original gaps by the box inequalities. The high
+remaining lambda_1 contribution exceeds the high remaining
+lambda_2 contribution because lambda_1-s>lambda_2. The low
+masses are ordered since x<=s/2. All target compression
+eigenvalues are therefore achieved by actual joint states of
+the required spectrum and sigma. The maximum in (1) is exact.
+
+3. Relation to the faithful interior
+
+Equation (1) replaces the entropy upper bound in
+entropy-transverse.txt, Eq. (2), throughout the full remaining
+physical box. The simple linear and floor-free bounds in
+that paper remain useful when a closed rational strip is
+needed. This calculation keeps the exact joint eigenvalues
+and genuine cold eigenbasis. It does not assert that the
+state maximizing entropy also minimizes the signed Wu deficit.
+The trace-distance and physical phase discrimination transfer
+in trace-distance-transfer.txt provides an independent objective
+on the same actual constraints. Their strict incompatible
+optima for small positive s-L follow from the top-bottom
+uniqueness argument there.

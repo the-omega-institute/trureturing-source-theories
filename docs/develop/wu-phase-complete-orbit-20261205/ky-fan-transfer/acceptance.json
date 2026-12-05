@@ -1,0 +1,75 @@
+{
+  "preceding_pr": "https://github.com/the-omega-institute/trureturing-source-theories/pull/453",
+  "preceding_merge_sha": "f21d5467dc46229b23484b42864153382466b79e",
+  "preceding_completed_receipt_sha256": "774ed1d3b5aa245edcbd0e7457c8f5cdd74d76c81a4b2b4650cf699d096c78f7",
+  "base_sha": "f21d5467dc46229b23484b42864153382466b79e",
+  "append_sections": "166\u2013176",
+  "source_path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+  "source_id": "wu-cubic-signed-cold-spectral-transfer-continuation-iii",
+  "author_bytes_preserved": true,
+  "source_prefix_sha256": "8ca7d886bfcb99d8ae5a1e18aba1af169115d54a0b92009f26238fe336263776",
+  "source_prefix_bytes": 342938,
+  "all_files_sha256": {
+    "review-resolution.json": "ecf2ecdc7362d77ecd0a1fe2d3a118d502d7b5115829b58a6b4f646c1a7cc096",
+    "reuse-input-hashes.json": "09ac0b1d31ec65f7ca467d6cfbca135b0a7f7eeb68055f7bc6bfcb07254afc5c",
+    "pro-receipt.json": "6a0b38de2b9e2e751f0b56513b1b91b4e89c1c10828e61fb620bd9a1cdaf470f",
+    "general-space-replay.py": "a19ed9e94c10e3594f345026e0bda73dda3cb4b64fb6a57c6f146977eb4d274d",
+    "general-space-replay.json": "96c4198008782a4e62374d639b7c436bf077dc1d16579f5f7329339e8d316791",
+    "pro-envelope-review.txt": "85de7a3aa6c4422ac8645eaa1611d0f2d23f124d0a2888aecb0dd324ef10aa6a",
+    "variance-review/audit.txt": "8ce7c01bd1965a9c9cc891e3e2ba025f378cc093624800230719e0d4ab6cfe36",
+    "variance-review/terminal-status.json": "9ec801fd1c90bd52d79f27d7d0faabf862dbcea1504b74d8e6fa6cd972e98252",
+    "variance-review/independent-replay-output.txt": "ffd2686967c3d283b9e0e0fcfbb4e6873f626356020b8e6d6d9167ce287f1b25",
+    "variance-review/independent_replay.py": "c8099350921849aea88e74cd193b00dbb3f385551bec00a70d3cd7b436d9de78",
+    "variance-review/terminal-result.json": "19528c4da2cf9281dd04d57ed01da776822908c867cd5b7921ac0b83417c15f0",
+    "author/trace-distance-transfer.txt": "a599f9d5c9b90eefc20fcf00d4528f6ab2b91719204bad2c78bdc912279c4c44",
+    "author/trace-distance-minimum.txt": "b3b16c10c308e46ff8938f1fa71ca005a581dbfc15f7c33f700a5b862681aff7",
+    "author/exact-entropy-envelope.txt": "c027ce3485b6afeb0066b11cbd582aa15bf1fd6af8fc5cd7d770226c2f69fa35",
+    "envelope-review/audit.txt": "ec8ef04e01b82976cfe3b1abfa0435de0b856f1f948f327f946158800ef6371e",
+    "envelope-review/terminal-status.json": "d08f1181714a1ef5ed37f05d06938a3404e50560b1a9c745b59e0ecd922c88cf",
+    "envelope-review/audit-replay.py": "3cf8684492166048c829646cf783dee9fc420def1fac8f94dee8f27787027d91",
+    "envelope-review/terminal-result.json": "3794355ec5ad7035ff8ab0f1b29b0cddb0b875f1bf0b0fd7bdba32de95b211e0",
+    "envelope-review/audit-replay.json": "81afd7152d7957d1d947549855b6d7ffcd10763c8df9976625b7fe50c5bd739b"
+  },
+  "review_terminals": [
+    {
+      "flight_id": "wu-ky-fan-exact-envelope-01a1da1d-20261205",
+      "verdict": "approve",
+      "finished_at": "2026-12-05T06:30:26Z",
+      "carrier_exit": 0
+    },
+    {
+      "flight_id": "wu-ky-fan-exterior-variance-01a1da1d-20261205",
+      "verdict": "approve",
+      "finished_at": "2026-12-05T06:36:55Z",
+      "carrier_exit": 0
+    }
+  ],
+  "inherited_public_inputs": [
+    {
+      "revision": "a298f116fcf631c13c0d9f90a8a667b2d88639ae",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "sha256": "64b41bf1c8e80819754cdbeafcde142eb0deb7d976d168de70c11e1dd4233179",
+      "PR": 451
+    },
+    {
+      "revision": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "sha256": "bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58",
+      "PR": 452
+    },
+    {
+      "revision": "f21d5467dc46229b23484b42864153382466b79e",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "sha256": "8ca7d886bfcb99d8ae5a1e18aba1af169115d54a0b92009f26238fe336263776",
+      "PR": 453
+    }
+  ],
+  "lean_jobs_started": 0,
+  "main_trureturing_mutated": false,
+  "fresh_final_layout_replays": {
+    "general-space-replay-fresh.json": "96c4198008782a4e62374d639b7c436bf077dc1d16579f5f7329339e8d316791",
+    "variance-replay-fresh.txt": "ffd2686967c3d283b9e0e0fcfbb4e6873f626356020b8e6d6d9167ce287f1b25",
+    "envelope-replay-fresh.json": "81afd7152d7957d1d947549855b6d7ffcd10763c8df9976625b7fe50c5bd739b"
+  },
+  "native_acceptance": "native-acceptance.json"
+}

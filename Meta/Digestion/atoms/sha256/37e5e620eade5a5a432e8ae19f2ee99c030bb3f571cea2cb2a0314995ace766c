@@ -1,0 +1,28 @@
+**Theorem 173.1 (strict small-displacement separation).** For $m=2$, any strictly decreasing joint spectrum and prescribed actual marginal satisfying
+
+$$
+0<z<\min\{\lambda_3-\lambda_4,\lambda_1-\lambda_2\},\qquad s=L+z\le1/2,
+\tag{173.1}
+$$
+
+every maximizer of $S(P)-S(\rho)$ has
+
+$$
+b_{\rm ent}=\sqrt{z(\lambda_1-\lambda_4-z)}
+<\sqrt{z(C-z)}=b_{\max}.
+\tag{173.2}
+$$
+
+Thus no state simultaneously maximizes the entropy increase and any of the optimal binary/cyclic successes (or minimizes the continuous loss) at these data. The squared gap is
+
+$$
+b_{\max}^2-b_{\rm ent}^2=z(\lambda_2-\lambda_3)>0.
+\tag{173.3}
+$$
+
+Proof. The small-displacement exact entropy theorem (158.4) applies. Strict monotonicity of the two entropy allocations before their entries meet forces the compression spectra $(\lambda_3,\lambda_4+z)$ and $(\lambda_1-z,\lambda_2)$. This conclusion uses the same interlacing argument as §158 and holds beyond the special numerical box.
+
+The low plane intersects the span of the top three spectral vectors. Any unit vector there has Rayleigh quotient at least $\lambda_3$, while its low-compression Rayleigh quotient is at most $\lambda_3$. With strictly decreasing joint eigenvalues, equality in the first statement forces that vector to be the third eigenline. Thus $Q$ contains that joint eigenline. Similarly the high plane intersects the bottom three spectral vectors; its minimum quotient is $\lambda_2$, so it contains the second eigenline. The remaining two-dimensional space is the span of the first and fourth eigenlines, split into one line in each cold plane. Its low mass is $\lambda_4+z$, fixing the squared sine $z/(\lambda_1-\lambda_4)$. Hence $X$ has exactly one nonzero singular value as in (173.2).
+
+The top-bottom rotation physically realizes this entropy maximum for every prescribed cold eigenbasis. Theorem 169.1 realizes the larger trace maximum at the same actual data. Subtraction uses $C=(\lambda_1-\lambda_4)+(\lambda_2-\lambda_3)$ and proves (173.3). Theorem 171.1 translates the gap into an exact finite-cyclic success gap $2(b_{\max}-b_{\rm ent})/k$ and continuous-loss gap $b_{\max}-b_{\rm ent}$. $\square$
+

@@ -1,0 +1,11 @@
+minimum spectrum exact; positive; true marginal exact; Helstrom exact
+  trace cross norm = sqrt(4087)/36873 HS squared = 4087/1359618129
+  determinant variance = 4087/1359618129
+  rotated common marginal = Matrix([[873130/22125969, 8107660*I/41793497], [-8107660*I/41793497, 21252839/22125969]])
+maximum spectrum exact; positive; true marginal exact; Helstrom exact
+  trace cross norm = sqrt(36854)/36873 HS squared = 820105317718/37688920449959025
+  determinant variance = 820105317718/37688920449959025
+  rotated common marginal = Matrix([[873130/22125969, 8107660*I/41793497], [-8107660*I/41793497, 21252839/22125969]])
+inverse branch counterexample: z=g, b=0, s=1/9; outside the faithful box
+cold tie example: spectrum (1/2,1/2,0,0), L=0, g=1/2, z=1/2, cross norm=0
+all exact assertions passed

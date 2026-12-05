@@ -1,0 +1,18 @@
+## 166. Fixed actual cold marginals and the scope of the two extremization problems
+
+This append continues [the Ky Fan positivity-strip delivery #453](https://github.com/the-omega-institute/trureturing-source-theories/pull/453), following [#452](https://github.com/the-omega-institute/trureturing-source-theories/pull/452), and preserves every earlier byte. The precise preceding merge is recorded in the accompanying acceptance manifest. We use the actual cold-marginal decomposition (153.4), the support-aware entropy identity (154.3), and the original normalized thermal deficit (153.1)–(153.2). The entropy formula in §§167–168 concerns the specified two-warm-line faithful box. The trace, exterior-variance and phase-decision results in §§169–172 concern general finite complex warm spaces; they do not assert the same entropy formula in higher dimension.
+
+For these general results let $\rho\ge0$, $\operatorname{Tr}\rho=1$, on $\mathbb C^m\otimes\mathbb C^2$, $m\ge2$. All traces are ordinary, unnormalized matrix traces. Fix the actual marginal $\sigma=\operatorname{Tr}_w\rho$ and a declared orthonormal eigenbasis $f_0,f_1$ with least eigenvalue $s\le1/2$ at $f_0$. At a tie choose either line. Write
+
+$$
+\begin{gathered}
+Q=I_m\otimes|f_0\rangle\langle f_0|,\quad Q^\perp=I-Q,\quad
+P=Q\rho Q+Q^\perp\rho Q^\perp,\quad X=Q\rho Q^\perp,\\
+R=2Q-I,\quad \lambda_1\ge\cdots\ge\lambda_{2m}\ge0,\quad
+L=\sum_{i=m+1}^{2m}\lambda_i,\quad z=s-L,\quad C=1-2L,\\
+b=\|X\|_1=\tfrac12\|\rho-P\|_1,\qquad h(t)=-t\log t,\quad h(0)=0.
+\end{gathered}\tag{166.1}
+$$
+
+The nonzero singular values of $\rho-P=\left(\begin{smallmatrix}0&X\\X^\ast&0\end{smallmatrix}\right)$ are those of $X$ twice, proving the identity for $b$, including kernels. Ky Fan gives $z\ge0$. The pinch has both original physical marginals. As in §154, $\operatorname{supp}\rho\subseteq\operatorname{supp}P$, and $S(P)-S(\rho)=D_{\rm rel}(\rho\Vert P)$ uses logarithms only on that support. The optimization fixes the entire joint spectrum and the full cold marginal matrix; different optimizing states can have different warm marginals. The exterior power below is a mathematical auxiliary space; the input state remains this physical bipartite density.
+

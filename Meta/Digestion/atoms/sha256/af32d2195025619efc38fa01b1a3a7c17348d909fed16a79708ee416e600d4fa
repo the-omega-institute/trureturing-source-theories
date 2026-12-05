@@ -1,0 +1,9 @@
+**Lemma 167.1 (coupled compression minima).** Let a Hermitian operator on a four-dimensional complex Hilbert space have eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3\ge\lambda_4$. For any orthogonal decomposition into two planes, let $l_1\ge l_2$ and $u_1\ge u_2$ be its two compression spectra. Then
+
+$$
+l_2+u_2\le\lambda_2+\lambda_3.
+\tag{167.1}
+$$
+
+Proof. Choose a unit largest eigenvector $v_1$. Each plane intersects $v_1^\perp$ in dimension at least one. Choose unit vectors $q,r$ in these respective intersections; they are orthogonal. The compression minima give $l_2\le\langle q,\rho q\rangle$ and $u_2\le\langle r,\rho r\rangle$. In the three-dimensional space $v_1^\perp$, Ky Fan's maximum principle bounds the sum of these two Rayleigh quotients by $\lambda_2+\lambda_3$. The argument also covers repeated eigenvalues and needs no positivity. Equality requires both vectors to minimize their respective compressions and their span to maximize the rank-two trace in $v_1^\perp$; degeneracies allow the corresponding tied spectral subspaces. $\square$
+

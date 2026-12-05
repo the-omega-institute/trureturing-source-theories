@@ -1,0 +1,168 @@
+The exact marginal-displacement trace distance and Helstrom experiment
+
+Let rho be any density on C^m tensor C^2, m>=2. The chosen physical
+qubit is the cold one. Let sigma=Tr_w rho, with least mass s<=1/2,
+and fix a low eigenline f_0 and its orthogonal complement f_1, including
+an arbitrary declared choice at a tie. Set Q=I_m tensor |f_0><f_0|,
+P=Q rho Q+(I-Q)rho(I-Q), R=2Q-I, and L the sum of the m smallest
+joint eigenvalues. Write z=s-L>=0. Then
+  (1/2)||rho-P||_1 <= sqrt(z(1-2L-z)).                (1)
+The inequality is sharp at every admitted s for every prescribed joint
+spectrum and every physical cold marginal sigma with that spectrum.
+It also proves precisely which cold marginals are physically feasible:
+they are those with s>=L.
+
+Proof. Write X=Q rho (I-Q) as a map from the high cold space to the
+low cold space. Its singular value decomposition gives a unitary
+identification V from the high space to the low space such that
+Re Tr(V^* X)=||X||_1. For any angle theta there is a rank-m projection
+Q_theta whose blocks in the physical low/high ordering are
+    [ cos^2(theta) I,  -cos(theta)sin(theta) V   ;
+      -cos(theta)sin(theta) V^*,  sin^2(theta) I ].
+It is the projection onto the image of the isometry sending a low
+vector x to (cos(theta) x, -sin(theta) V^* x).
+Ky Fan gives Tr(rho Q_theta)>=L for every theta. The left expression
+is s cos^2(theta)+(1-s)sin^2(theta)-2||X||_1 cos(theta)sin(theta).
+Its minimum is the least eigenvalue of the real 2x2 matrix with
+diagonal (s,1-s) and off-diagonal -||X||_1. Subtract L I.
+Positive semidefiniteness gives
+  ||X||_1^2 <=(s-L)(1-s-L).
+The singular values of the off-block Hermitian matrix rho-P are
+the singular values of X duplicated, giving (1). This argument
+uses ordinary trace, and no restriction on rank or on the complex
+space embeddings.
+
+For attainment, sort the joint masses lambda_1>=...>=lambda_(2m)
+and write a_i=lambda_i, b_i=lambda_(m+i), i=1,...,m. Use any warm
+orthonormal basis w_i and a permutation pi without fixed points.
+Start with mass a_i on w_i tensor f_1 and mass b_i on w_pi(i)
+tensor f_0. If L=1/2 the full spectrum is uniform and z=0.
+Otherwise rotate each such pair independently by the same squared
+sine u=z/(1-2L), which is in [0,1/2]. The m pairs are orthogonal.
+The low cold mass becomes sum_i[b_i+(a_i-b_i)u]=L+z. All joint
+off-block entries have warm matrix units |w_pi(i)><w_i|, so their
+partial trace vanishes. This realizes the specified physical sigma,
+with arbitrary cold basis. The singular values of X are exactly
+(a_i-b_i)sqrt(u(1-u)). Their sum is (1-2L)sqrt(u(1-u)),
+which attains (1) at every admitted s.
+
+The same actual state and physical cold reflection define a binary
+experiment with uniform prior on rho and R rho R. The exact largest
+Helstrom success probability at prescribed joint spectrum and
+prescribed sigma is
+  1/2 + sqrt((s-L)(1-s-L)).                            (2)
+Indeed their difference equals 2(rho-P), so the usual Helstrom
+formula gives 1/2+(1/2)||rho-P||_1, and the above state attains it.
+For this state the signed differences split on the m orthogonal
+pairs, and the measurement chooses their plus and minus lines
+according to the sign of each nonzero off-diagonal matrix cell.
+Any pair of equal masses contributes zero and allows either
+decision. Conversely any observed uniform-prior success 1/2+b
+with b>=0 for this fixed binary experiment implies
+  s-L >= [ (1-2L)-sqrt((1-2L)^2-4 b^2) ]/2
+because z is on the increasing half of the parabola. The converse
+bound is attained by the same construction.
+
+In the two-CAR Wu localization this result quantifies experimental
+distinguishability of coherences in the actual cold marginal eigenbasis
+without altering the warm/cold jump conventions. The Hilbert–Schmidt
+estimate in proof.txt is different and has the top-bottom rotation
+as its nearly attaining sequence. The success bound (2) uses rotations
+of every paired pair with the same angle and is exact for every z.
+The entropy bound in entropy-transverse.txt also retains the original
+s,L and follows from the distinct spectral comparison of P with rho.
+
+Simultaneous attainment and strict separation for two warm lines
+
+Take m=2 and strictly decreasing joint eigenvalues. Suppose
+  0<z<min(lambda_3-lambda_4,lambda_1-lambda_2),  s<=1/2.
+The maximum entropy cost S(P)-S(rho) at this same physical sigma
+is (4) of entropy-transverse.txt. Every maximizer has Helstrom
+advantage exactly
+  sqrt(z(lambda_1-lambda_4-z)).
+This is strictly below the available advantage in (2).
+
+To see necessity, strict concavity in the mass transfers in
+the two blocks forces the maximizing compression spectra
+  (lambda_3,lambda_4+z),   (lambda_1-z,lambda_2).
+Since Q has rank two, its range intersects the span of the
+three top spectral vectors. A unit vector in the intersection
+has Rayleigh quotient at least lambda_3, and the first listed
+compression has maximum exactly lambda_3. Thus it equals the
+actual third spectral vector up to phase. Likewise the range
+of I-Q contains the actual second spectral vector, by taking
+the intersection with the three bottom vectors and using its
+minimum compression eigenvalue lambda_2. The remaining
+two-dimensional space spanned by the top and bottom vectors
+is split by two one-dimensional projections. Its unique
+squared sine is z/(lambda_1-lambda_4). Its single nonzero
+cross-block singular value is the claimed advantage. The
+strict difference follows from
+1-2L=(lambda_1-lambda_4)+(lambda_2-lambda_3).
+The top-bottom rotated family attains both displayed values
+in their respective entropy-maximizing slice.
+
+There is also an exact largest entropy cost inside the
+trace-distance maximizing family for every 0<z<=1/2-L,
+at the same fixed spectrum and actual sigma. Set
+u=z/(1-2L). Its value is
+  h((1-u)lambda_3+u lambda_2)+h((1-u)lambda_4+u lambda_1)
+ +h((1-u)lambda_1+u lambda_4)+h((1-u)lambda_2+u lambda_3)
+ -sum_i h(lambda_i).
+Indeed equality in (1) forces the optimizing Q_theta above
+to be the exact bottom joint projection by the strict gap
+lambda_2>lambda_3. Rotating back using the same identification V
+gives the actual low and high cold compressions in common
+warm coordinates as (1-u)B+u A and u B+(1-u)A, with arbitrary
+relative eigenbasis and spectra (lambda_1,lambda_2) for A and
+(lambda_3,lambda_4) for B. The rotation angle is fixed by
+s=L+u(1-2L). Represent A,B as scalar terms plus traceless
+real Bloch vectors. Each compression has its prescribed trace
+and a Bloch vector that is a positive linear combination of
+their vectors. The squared lengths of both combinations are
+increasing functions of the dot product, with nonnegative
+coefficients. At fixed trace the two-eigenvalue entropy
+decreases with that length. Antiparallel Bloch directions
+therefore maximize both block entropies simultaneously. This
+is exactly opposite pairing of the high and low eigenvalues
+in the attaining physical construction. The two objectives
+use the same literal state and measurement and have explicit
+incompatible optima in the small-displacement range above.
+
+Uniform phase experiments with the same marginal and spectrum
+
+For k>=2 set U_j=Q+exp(2 pi i j/k)(I-Q), j=0,...,k-1, and take
+the equiprobable k physical states U_j rho U_j^*. Their cold
+marginals and joint spectra agree exactly. The optimal common
+POVM has success probability
+  (1+2||X||_1)/k.
+For any POVM averaging over the cyclic group preserves success
+and makes it covariant. It then has effects U_j M_0 U_j^* and
+the sum-to-I condition is precisely that each diagonal block
+of M_0 is I/k. Positivity of M_0=[[I/k,B],[B*,I/k]] is equivalent
+to ||B||_op<=1/k. Its success is Tr(rho M_0)=1/k+
+2 Re Tr(B^* X). Taking B=V/k for the unitary polar identification
+above attains the trace-norm dual bound. The group order two case
+is exactly (2). At fixed joint spectrum and true cold marginal
+this gives the sharp success (1+2sqrt(z(1-2L-z)))/k, attained
+by one and the same state for all k. It gives a single optimal
+measurement for all labels of each experiment.
+
+For a uniformly distributed continuous phase, with loss
+1-cos(hat_phi-phi), the exact minimum average loss is
+1-||X||_1 for the given state. Haar averaging permits a covariant
+POVM. To see that its seed is of the same form, every covariant
+POVM is absolutely continuous with respect to Haar measure in
+this finite-dimensional representation. Indeed its scalar
+trace measure is invariant and equals the dimension times
+Haar. Positivity then implies absolute continuity of each
+matrix entry. Covariance implies the density is U_phi M_0 U_phi^*
+almost everywhere, as is seen by conjugating away the orbit
+and using translation invariance of the matrix measure. Haar
+normalization fixes each diagonal block of M_0 to I. Positivity
+allows precisely ||B||_op<=1 for its off-diagonal block. Under
+the reference phase the density of the estimation error is
+1+2 Re(exp(i theta)Tr(B^* X)), up to the sign convention for
+theta. Its average cosine is Re Tr(B^* X), maximized at B=V.
+Thus the same physical family attains the optimal loss
+1-sqrt(z(1-2L-z)) under the original spectral and marginal data.

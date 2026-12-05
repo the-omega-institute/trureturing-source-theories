@@ -1,0 +1,351 @@
+Independent audit: sharp minimum physical cold coherence by exterior variance
+Date: 2026-12-05
+Verdict: APPROVE the stated minimum theorem and its faithful-box operational inverse.
+No blocking mathematical defect found. The inverse's small-displacement branch
+and the distinction between optimal and observed measurement success are essential.
+
+1. Exact scope
+
+For every density rho on C^m tensor C^2, m>=2, let sigma=Tr_w rho,
+s=lambda_min(sigma)<=1/2, Q=I_m tensor a DECLARED least-eigenline
+projection of sigma, X=Q rho(I-Q), and L=sum of the m smallest joint
+eigenvalues. Write z=s-L and g=lambda_m-lambda_(m+1), in decreasing
+joint spectral order. The minimization holds over all physical densities
+with this fixed joint spectrum and this exact fixed matrix sigma.
+
+If 0<=z<=g and g>0, the exact minima are
+  min ||X||_1 = min ||X||_HS = sqrt(z(g-z)).
+The minima are achieved, rather than approached. A common minimizer
+works for both norms and every equally spaced phase experiment. At
+g=0 the stated interval consists only of z=0 and the minimum is zero.
+No faithfulness, simple spectrum, real eigenframe, CAR superselection,
+or fermionic exterior-power input state is required for this theorem.
+The exterior power is an auxiliary Hilbert space for a matrix argument.
+
+The same spectrum and sigma also admit the trace-norm maximum
+sqrt(z(1-2L-z)) from the companion transfer note. The two extrema are
+generally achieved by DIFFERENT states. No assertion is made that
+either extremizer preserves an additionally specified warm marginal,
+energy cap, deficit sign, or every other candidate-localization test.
+In particular, this is not a solution of the remaining Wu inequality,
+nor a minimum restricted to states already satisfying Delta<=0.
+The entropy-maximizer classifications in the longer transfer note
+were not the subject of this independent audit.
+
+2. Exterior operator, spectral gap, and determinant normalization
+
+Use H=dGamma(rho)=sum of rho acting on the m tensor slots, restricted
+to wedge^m(C^(2m)). This is the ADDITIVE exterior operator, not the
+multiplicative map wedge^m rho. In a joint orthonormal eigenbasis its
+eigenvalues are sums of m DISTINCT eigenvalues of rho. The bottom
+sum is L. With g>0 every different m-subset exchanges k>=1 bottom
+lines for k top lines and increases the sum by at least k*g. Swapping
+lambda_(m+1) for lambda_m attains the first increase g. Internal
+ties on either side of the middle do not change this argument. The
+bottom m-dimensional joint spectral space is unique; its top exterior
+power is a one-dimensional ground space, even with internal ties.
+Consequently (H-LI)^2 >= g(H-LI) by finite spectral calculus.
+
+Equip the exterior power with the Gram-determinant inner product.
+For orthonormal q_1,...,q_m spanning Q, psi=q_1 wedge ... wedge q_m
+has norm 1. In the antisymmetric tensor realization this means
+psi=(1/sqrt(m!))*sum_pi sign(pi) q_pi(1) tensor ... tensor q_pi(m).
+Using an unnormalized antisymmetrization would introduce a spurious
+factor m!; the submitted proof explicitly uses the normalized vector.
+
+Applying H replaces exactly one occupied line at a time. Replacements
+by a different occupied Q line vanish. Replacements along that same
+line sum to Tr(Q rho)*psi=s*psi. The remaining vector is the sum of
+m single-replacement terms with replacement (I-Q)rho q_i. Terms with
+different missing occupied lines are orthogonal, including when their
+replacement vectors are not mutually orthogonal. The squared norm
+of each term is exactly ||(I-Q)rho q_i||^2. Therefore
+  <psi,H psi>=s,
+  Var_psi(H)=||(H-sI)psi||^2
+            =sum_i ||(I-Q)rho q_i||^2
+            =Tr(Q rho^2 Q)-Tr((Q rho Q)^2)=||X||_HS^2.
+There is no factor 2, m, or m! here. Taking the gap inequality's
+expectation yields Var_psi(H)+z^2 >= g*z, hence the lower bound.
+Finally ||X||_1>=||X||_HS by the singular-value inequalities.
+Equality of these last two norms requires rank X<=1.
+
+3. Actual marginal feasibility and physical attainment
+
+Necessity s>=L is Ky Fan applied to the rank-m PHYSICAL projection Q,
+since Tr(Q rho)=Tr(sigma times its least-line projection)=s. This is
+an ordinary partial trace, not a substituted spectral compression.
+For m>=2 the companion derangement construction proves sufficiency
+for every s in [L,1/2] and every cold eigenbasis: its off-block warm
+matrix units have zero trace. Thus no missing quantum marginal
+constraint obstructs these statements when only sigma is fixed.
+
+For the minimum, place lambda_(m+1) in w_2 tensor f_0 and lambda_m
+in w_1 tensor f_1 with w_1 perpendicular to w_2. Put the other bottom
+masses in the remaining low-cold slots and the other top masses in
+the remaining high-cold slots. Rotate only that middle pair with
+squared sine u=z/g in [0,1]. The low mass increases by exactly g*u=z.
+The sole cross-block matrix entry has modulus g*sqrt(u(1-u)). Its
+warm matrix unit is |w_2><w_1| and its partial trace is ZERO. The
+actual sigma is exactly s|f_0><f_0|+(1-s)|f_1><f_1|, including any
+prescribed complex eigenbasis. The cross block has rank at most one
+and attains both norm minima. This proves physical attainability.
+
+At z=0 or z=g the rotation is respectively an identity or a complete
+swap, and the minimum is zero. A cold tie s=1/2 is handled by first
+declaring its eigenline; the marginal is invariant under any cold
+basis change. A concrete tied endpoint is spectrum (1/2,1/2,0,0)
+and rho=diag(1/2,1/2,0,0) in warm-first order: sigma=I/2, L=0,
+g=z=1/2, X=0. Internal joint ties do not require selecting unique
+individual eigenvectors. At g=0,z=0 a bottom-space assignment still
+attains zero, and equality in the minimum-energy expectation also
+implies X=0 for any feasible minimizing projection.
+
+4. All norm and measurement factors
+
+Put P=Q rho Q+(I-Q)rho(I-Q) and R=2Q-I. Then
+  rho-P = [[0,X],[X*,0]],
+  ||rho-P||_1=2||X||_1,   ||rho-P||_HS^2=2||X||_HS^2,
+  rho-R rho R=2(rho-P),   ||rho-R rho R||_1=4||X||_1.
+The uniform-prior Helstrom success is therefore 1/2+||X||_1.
+The Helstrom advantage above 1/2 is b=||X||_1, whereas the usual
+half-trace distance between the two reflected states is 2b.
+
+The companion upper envelope also checks directly. A unitary polar
+identification V for X and the rank-m graph projections with blocks
+[[cos^2(theta) I,-cos(theta)sin(theta)V],
+ [-cos(theta)sin(theta)V*,sin^2(theta) I]] give by Ky Fan
+  s cos^2(theta)+(1-s)sin^2(theta)
+    -2||X||_1 cos(theta)sin(theta) >= L
+for every theta. Hence [[s-L,-||X||_1],[-||X||_1,1-s-L]] is PSD
+and ||X||_1^2<=(s-L)(1-s-L)=z(1-2L-z). To attain it, pair each
+top mass a_i with a bottom mass b_i across opposite cold labels
+using a derangement of the warm labels, and use the common squared
+sine u=z/(1-2L). Every off-block warm matrix unit has zero trace;
+the singular values are (a_i-b_i)sqrt(u(1-u)) and sum to the claimed
+maximum. The degenerate case 1-2L=0 is the uniform spectrum and z=0.
+
+For k>=2 equally spaced phases, covariance reduces the POVM seed to
+[[I/k,B],[B*,I/k]] with ||B||op<=1/k. Its success is
+1/k+2 Re Tr(B*X), whose maximum is (1+2||X||_1)/k by polar duality.
+Unitary extension of the polar partial isometry also covers singular
+X. Thus at the least/greatest distinguishable states the exact OPTIMAL
+successes are (1+2sqrt(z(g-z)))/k and
+(1+2sqrt(z(1-2L-z)))/k. Their states can each be held fixed as k
+changes; the measurement is chosen for each phase alphabet.
+The continuous uniform-phase cosine-loss formula 1-||X||_1 has the
+same normalization: the Fourier cosine average of 1+2b cos(theta)
+is b, not 2b. No phase-coherence norm factor is missing.
+
+5. Exact original-Gibbs-spectrum example with NONZERO displacement
+
+In warm-first occupation order (00,01,10,11), the original (2,16)
+Gibbs density is D=diag(1,4096,8,32768)/T, T=36873. Its decreasing
+eigenvalues are (32768,4096,8,1)/T. Hence L=9/T=1/4097 and g=4088/T.
+Choose z=1/T and s=10/T. These obey 0<z<3/400<g/2 and g>207/2000.
+
+Rotate only the original 01 and 10 lines with sin^2(theta)=1/4088:
+  rho_min=(1/T)*[[1, 0, 0, 0],
+                 [0, 4095, sqrt(4087), 0],
+                 [0, sqrt(4087), 9, 0],
+                 [0, 0, 0, 32768]].
+The middle block has trace 4104 and determinant
+4095*9-4087=32768=4096*8, hence eigenvalues 4096 and 8 exactly.
+The state is full rank with precisely the ORIGINAL Gibbs joint spectrum.
+Its actual cold marginal is
+  sigma=diag(10,36863)/36873,
+and its warm marginal is diag(4096,32777)/36873. In particular it
+does not retain the original Gibbs cold marginal: z>0 makes that
+impossible with the original spectrum and s=L at Gibbs.
+The only cross singular value is sqrt(4087)/T=sqrt(z(g-z)); the
+determinant variance is 4087/T^2. Its reflected and phase-shifted
+states all have exactly the displayed common sigma and joint spectrum.
+The binary optimal effect uses the plus line (|01>+|10>)/sqrt(2),
+with arbitrary fair decisions on the inactive coordinates. Its success
+is 1/2+sqrt(4087)/T.
+
+For an explicit maximum at that SAME sigma and joint spectrum put
+v=1/36855 and h=sqrt(v(1-v)). In the same order take diagonal
+  (1+32767v, 4096-4088v, 8+4088v, 32768-32767v)/T
+and positive off-diagonal entries
+  (rho_max)_(00,11)=32767h/T, (rho_max)_(01,10)=4088h/T,
+with their adjoints and every other off-diagonal entry zero. Its two
+rotated pairs preserve their eigenvalues; its low cold mass is
+(9+36855v)/T=10/T. The singular values sum to
+36855h/T=sqrt(36854)/T=sqrt(z(1-2L-z)). Both matrices are real
+physical examples, and the same construction gives genuinely complex
+examples with a nondiagonal ACTUAL common marginal as follows.
+
+Let O=[[99,20i],[20i,99]]/101 and conjugate both states by I tensor O.
+For both states, and all their correspondingly declared phase labels,
+the common marginal is EXACTLY
+  O sigma O* = (1/(10201*T))*
+    [[9801*10+400*36863, 1980i*(36863-10)],
+     [-1980i*(36863-10), 400*10+9801*36863]].
+Equivalently it has entries
+  [[873130/22125969, 8107660i/41793497],
+   [-8107660i/41793497, 21252839/22125969]].
+Its least eigenvalue is 10/T; its physical occupation sigma_00 is
+about 0.03946177453 and is NOT identified with s. The original
+CAR jumps, if subsequently evaluated, need not be changed: these
+are simply other physical input densities with the same joint spectrum.
+
+6. The inverse: exact hypotheses and a failure outside them
+
+At fixed spectrum let A=1-2L. For optimal advantage b, the maximum
+bound gives z>=[A-sqrt(A^2-4b^2)]/2, since 0<=z<=A/2. The minimum
+bound gives b^2>=z(g-z). On the separately known branch z<g/2,
+if b<g/2 it follows that
+  z <= [g-sqrt(g^2-4b^2)]/2.
+The root is real and the function increases in z on this branch.
+The middle-pair family attains equality; in the exact example its
+discriminant square root is 4086/T, recovering z=1/T exactly.
+An upper bound b<=B<g/2 similarly gives z<=root_g(B).
+For finite k labels one may use b=(k*p_opt-1)/2. A suboptimal observed
+success only supplies a LOWER bound on b and cannot support this
+upper bound on z. A random decision has observed advantage zero
+even at the explicit state above with positive z and positive b.
+
+The faithful candidate box supplies the branch: the pinned source has
+lambda_2>21/200 and L<3/2000, so lambda_3<L<3/2000 gives
+g=lambda_2-lambda_3>207/2000; separately its necessary candidate
+condition is z<3/400. Thus 2z<3/200<207/2000<g. The marginal cutoff
+is a necessary condition for nonpositive candidates, not a theorem
+about every orientation in the root-only spectral box.
+
+The bare assumptions 0<=z<=g and b<g/2 DO NOT imply the inverse.
+At the same original Gibbs spectrum rho=diag(1,8,4096,32768)/T has
+sigma=diag(4097,32776)/T, s=1/9, z=g and b=0. It is outside the
+faithful candidate marginal band and would contradict the upper-root
+inverse if the small-z branch were dropped. The submitted text does
+explicitly retain that branch in its root-box application.
+If the downstream goal only needs the transverse HS norm, the directly
+known b already gives ||rho-P||_HS^2<=2b^2; the new inverse concerns
+the distinct quantity z. Other statewise terms in a Wu sufficient
+criterion must still be retained or bounded for that same state.
+
+7. Source review and obvious overlap
+
+Shared Theory pin was verified as
+99886e73f04d3a8632ef2b42f9ba67cc85b964a0 in
+/Users/macstudio/omega/trureturing-source-theories. Pinned reads used
+GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 git show, with no fetch,
+checkout, repository edit, or build. Under
+docs/develop/theory/ContextualSpacetimeQuantum/ the reviewed sources are:
+
+WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md
+  SHA256 bd03af39b18cc588c75e8ca2f54b041a6660dc6caf888cb4f9321d0eb50fcc58
+  Sections 136--140 supply the root and actual-marginal localization;
+  (140.1)--(140.2), source lines 3407--3425 and 3467--3475, give the
+  precise constants used above. Section 141 explicitly leaves the
+  faithful interior sign and its formalization outstanding. Sections
+  111 and 117 already use physical rank-two projection comparisons,
+  Ky Fan, spectral spread and overlap; they are substantive antecedents,
+  but do not state this exact middle-gap coherence minimum. Section 99
+  already uses trace-norm/Helstrom operational interpretations.
+
+WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md
+  SHA256 63e42a31ee4b8dd33af09f532dbcb5520a6015f956c7d7189a049d78d3bdecd6
+  Sections 45--47 provide prior signed marginal/conditional comparisons,
+  coherence-energy control and binary pinching entropy. Theorem 47.1
+  and its exact factor 1/4 are prior work; they are not premises needed
+  for the new short variance proof and must not be reclaimed as new.
+
+WU_CUBIC_RANK_TWO_AND_UNEQUAL_TEMPERATURES.md
+  SHA256 d2047bbd334c0595677f9f6f2077ecd32a7d8542b64fe18eb852a3dcb6a92511
+  Existing spectral, signed-jump and binary-pinch work is background,
+  not a literal proof of this minimum at fixed joint spectrum and sigma.
+
+The original Wu v1 source was checked locally at
+/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/next-wu-exceptional-gibbs-four-root-20261203/wu-v1.html
+  SHA256 c768edadc718c7dfeb924329388d0e4998c4abb45e113db4ca398b6ea13b1892.
+Its literal (3.54)--(3.55) retain the original signed-spin conjectural
+inequality and coefficient. They are not a source for the present
+exterior-variance minimum, and this audit does not promote the minimum
+into a proof of (3.54).
+
+There is OBVIOUS classical overlap with the Kato--Temple residual
+inequality, not a new general spectral variance principle. A publicly
+read source is Cape--Tang--Priebe, "The Kato--Temple inequality and
+eigenvalue concentration with applications to graph inference",
+https://arxiv.org/html/1603.06100, especially Lemma 2.2 and Theorem 2.3.
+Its eta=<Hw,w>, epsilon=||(H-eta)w|| and beta the next spectral level
+give epsilon^2>=(eta-L)(beta-eta) when L is the sole spectral point
+below beta. Setting eta=L+z and beta=L+g is exactly the scalar
+variance inequality used here. The direct polynomial spectral proof
+also includes both endpoints without denominators. The one-body
+Slater-determinant variance Tr(Q rho(I-Q)rho Q), exterior sum spectra,
+Schatten norm comparison, polar duality, and Helstrom/covariant POVM
+arguments are standard ingredients. The result's narrower contribution
+is their use for the physical cold projection, an exact fixed-marginal
+minimum with a rank-one attaining construction, and its branch-aware
+operational inverse. This was a targeted overlap review, not an
+exhaustive literature search or a global priority certification.
+
+8. Lean reuse inspected; no Lean run or formal acceptance claimed
+
+The shared Theory pin belongs to the source-theory repository, not
+the main Lean repository. Main read-only HEAD observed during this
+audit was f625a55ee678d8aca3a2faf857b59494ae75132f. Relevant inspected
+local main files and precise reuse limits are:
+
+D5/S3/Quantum/Foundation/FiniteTraceDistance.lean:
+  traceNorm (line 272), exists_svd_sqrt_eigenvalues (303),
+  traceNorm_eq_max_re_tr_U (384), traceNorm_sub_orthogonal (558).
+  These supply concrete complex trace-norm, SVD, duality and orthogonal
+  positive-part infrastructure. File SHA256:
+  94185aeb4d22aefb167eda85b0492a17c5f4d8665166a7cb81d7a043784d2dbd.
+
+D5/S3/Quantum/Measurement/WuGibbs/WuGibbsThreeCopyDiscrimination.lean:
+  private effect_optimality (480) and threeCopy_helstrom (601) are
+  concrete prior discrimination work. The private generic helper
+  assumes S*D positive DEFINITE, whereas the present rank-one minimum
+  has a kernel. Its uniqueness assertion must not be reused literally
+  here; only the positive/negative-part optimality argument transfers.
+  File SHA256:
+  aa3f25bc8fe0dc8aa9d8036644a4e6f419dcde6d7cad85b38a83a5d92c677d62.
+
+Mathlib/Analysis/InnerProductSpace/ExteriorPower.lean in the existing
+main donor has inner_ιMulti_ιMulti, inner_ιMulti_self and
+OrthonormalBasis.exteriorPower, but its inner-product construction is
+currently over REAL spaces; the header explicitly lists extension to
+RCLike as future work. Thus it is not an immediately applicable
+complex Hilbert exterior-power formalization. File SHA256:
+  5b908fd9b2e9f429431b7f38171d6e532bdb1b64f298fb51031c83344a50774a.
+The algebraic ExteriorPower/Basis and Basic modules can help with
+alternating coordinates. Their map is the multiplicative exterior map,
+not already the needed additive dGamma operator.
+D5/S3/Algebra/ExteriorSquareTrace.lean proves a cubic pair-sum trace
+identity; its name alone does not supply the present variance theorem.
+WuColdPinchingLocalization uses spectator pinching in a different
+Gibbs-neighborhood setup, so it is not this actual-cold minimum.
+No exact existing exterior-variance minimum was located in the targeted
+Lean search; this is not an exhaustive absence claim. No Lean command
+was executed and no kernel, CI, or official acceptance is claimed.
+
+9. Independent checks and retained artifacts
+
+The assigned input bytes were read directly:
+../ky-fan-face-20261205/trace-distance-minimum.txt
+  SHA256 b3b16c10c308e46ff8938f1fa71ca005a581dbfc15f7c33f700a5b862681aff7
+../ky-fan-face-20261205/trace-distance-transfer.txt
+  SHA256 a599f9d5c9b90eefc20fcf00d4528f6ab2b91719204bad2c78bdc912279c4c44.
+
+independent_replay.py was written independently, without importing any
+author checker, and ran with Python 3.9.6 and SymPy 1.14.0, exit 0.
+It checks both exact characteristic polynomials, positive spectra,
+ordinary partial traces, complex basis change, explicit Helstrom
+effects, cross norms, normalized additive exterior-square variance,
+the exact inverse equality, cold tie, and inverse-branch counterexample.
+independent-replay-output.txt ends "all exact assertions passed".
+These finite checks supplement the analytic proof above; they do not
+claim to enumerate all complex states or replace that proof.
+
+Replay SHA256 c8099350921849aea88e74cd193b00dbb3f385551bec00a70d3cd7b436d9de78
+Output SHA256 ffd2686967c3d283b9e0e0fcfbb4e6873f626356020b8e6d6d9167ce287f1b25
+
+All worker-created files are inside this assigned runner attempt
+directory. No repository was modified; no worktree, build cache,
+download package, external message, or worker was created. Public-source
+HTML was read into memory only. The audit and exact replay evidence
+are deliberately retained for runner collection; no disposable staging
+files or running audit jobs remain.

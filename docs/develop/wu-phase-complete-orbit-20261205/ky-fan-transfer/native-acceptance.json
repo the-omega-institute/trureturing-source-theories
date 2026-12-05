@@ -1,0 +1,89 @@
+{
+  "immutable_prefix_bytes": 342938,
+  "immutable_prefix_sha256": "8ca7d886bfcb99d8ae5a1e18aba1af169115d54a0b92009f26238fe336263776",
+  "source_sha256": "4c663a42006d5aca0b2516e68f3b5f071ca0838fb3b58aad4ef91fe5e326377f",
+  "source_lines": 4629,
+  "coarse_fallbacks": 0,
+  "old_context_files_extended_once": 127,
+  "old_context_versions_preserved": 996,
+  "old_atom_bytes_and_metadata_dispositions_unchanged": true,
+  "native_exact_atom_readbacks": 11,
+  "native_exact_current_context_readbacks": 11,
+  "new_atoms": [
+    {
+      "atom_id": "416b8d581f09f123ed3aa6fecf0be6b0bc9661e4afd2e558101673c667b6f3e2",
+      "lead": "## 166. Fixed actual cold marginals and the scope of the two extremization problems",
+      "start_byte": 342939,
+      "end_byte": 345168
+    },
+    {
+      "atom_id": "af32d2195025619efc38fa01b1a3a7c17348d909fed16a79708ee416e600d4fa",
+      "lead": "**Lemma 167.1 (coupled compression minima).** Let a Hermitian operator on a four-dimensional complex Hilbert space have eigenvalues $\\lambda_1\\ge\\lambda_2\\ge\\lambda_3\\ge\\lambda_4$. For any orthogonal decomposition into two planes, let $l_1\\ge l_2$ and $u_1\\ge u_2$ be its two compression spectra. Then",
+      "start_byte": 345228,
+      "end_byte": 346292
+    },
+    {
+      "atom_id": "6abbdce4e5c141d48d14ba7c81883b05a10a0eae28271291c74dbe5dc60b323c",
+      "lead": "**Theorem 168.1 (full faithful-box entropy envelope).** Take $m=2$, a prescribed strictly decreasing positive joint spectrum of sum one, and any prescribed actual cold marginal with least mass $s$. Assume",
+      "start_byte": 346359,
+      "end_byte": 350408
+    },
+    {
+      "atom_id": "b9dfe297844a2a08a5330b1da779dbbd767dbcd4a2c27cf8cfadd525902212c9",
+      "lead": "**Theorem 169.1 (trace envelope and exact marginal feasibility).** For every $m\\ge2$, every joint density spectrum, and every actual marginal in (166.1),",
+      "start_byte": 350472,
+      "end_byte": 352570
+    },
+    {
+      "atom_id": "a12832c4c2b93e583f18976fa20b604d8d26bf07be53c059cffa39fff233dea0",
+      "lead": "**Theorem 170.1 (middle-gap minimum and equality).** Let $g=\\lambda_m-\\lambda_{m+1}>0$ and $0\\le z\\le g$, with $s=L+z\\le1/2$. At the same prescribed joint spectrum and prescribed actual cold marginal,",
+      "start_byte": 352629,
+      "end_byte": 356251
+    },
+    {
+      "atom_id": "3062d0abe1acc0ab0d1f9baee5731fc3c793267a5cb98e3e88265a868825dfe6",
+      "lead": "**Theorem 171.1 (one physical phase family and its optimal measurements).** For the fixed state in (166.1), let $U_\\phi=Q+e^{i\\phi}Q^\\perp$. Every phase state $U_\\phi\\rho U_\\phi^\\ast$ has the same joint spectrum and the same actual marginal $\\sigma$. With equal priors on $\\rho$ and $R\\rho R$, the optimal success is $1/2+b$. For the $k\\ge2$ equally spaced phases, the optimal success with one common POVM is",
+      "start_byte": 356312,
+      "end_byte": 359519
+    },
+    {
+      "atom_id": "24bdc02b48f00a4540979f80379055b069d89ba51db526dfd253a5ad27aa7078",
+      "lead": "**Corollary 172.1 (certified success and displacement).** If any uniform-prior binary measurement on the declared reflection experiment has success $1/2+b_0$, $b_0\\ge0$, then, for $C>0$,",
+      "start_byte": 359575,
+      "end_byte": 361078
+    },
+    {
+      "atom_id": "37e5e620eade5a5a432e8ae19f2ee99c030bb3f571cea2cb2a0314995ace766c",
+      "lead": "**Theorem 173.1 (strict small-displacement separation).** For $m=2$, any strictly decreasing joint spectrum and prescribed actual marginal satisfying",
+      "start_byte": 361153,
+      "end_byte": 363310
+    },
+    {
+      "atom_id": "44bdada9c9ca59e4a4d53edb63cb4ed988a582906fb11ae73ff5c909f9683402",
+      "lead": "**Theorem 174.1 (opposite pairing on the trace equality slice).** For $m=2$, a strictly decreasing joint density spectrum, and any prescribed actual marginal with $0<z\\le1/2-L$, set $u=z/C$. Among the states attaining the trace maximum of Theorem 169.1, the exact largest entropy increase is",
+      "start_byte": 363367,
+      "end_byte": 366585
+    },
+    {
+      "atom_id": "17e34c221e3c32e405377ab55b539b7d78885bbf6deb96510d3336216b5a0575",
+      "lead": "**Corollary 175.1 (exact-envelope substitution in the inherited Wu bound).** In the faithful cubic $(t_w,t_c)=(2,16)$ residual box, keep the literal jumps, normalization, conditionals $\\tau_i$ and deficits of \u00a7\u00a7153\u2013154. Then",
+      "start_byte": 366647,
+      "end_byte": 368492
+    },
+    {
+      "atom_id": "2e43bc877a8d7a2a6418c18b03384ac56a72295e3bf46c8e478d236fe80cea9a",
+      "lead": "## 176. Sources, review scope and exact outstanding targets",
+      "start_byte": 368492,
+      "end_byte": 375669
+    }
+  ],
+  "formalizable_outstanding_claims": 9,
+  "native_build": "PASS",
+  "capacity": "PASS",
+  "reader_link_tests": "PASS",
+  "fresh_replays": "envelope, variance and general complex spaces PASS; exact supplied outputs match",
+  "all_relative_archive_links_resolve": true,
+  "lean_jobs_started": 0,
+  "main_repository_mutated": false,
+  "whitespace_validation": "All paths pass; native raw CAS terminal blank lines are preserved and only blank-at-eof is excluded for CAS bytes."
+}

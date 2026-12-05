@@ -1,0 +1,61 @@
+{
+  "conclusion": {
+    "verdict": "approve",
+    "answer": "Both explicit extremization formulas and the stated strict incompatibility hold on the same prescribed joint-spectrum and actual-cold-marginal fiber.",
+    "theory_pin": "99886e73f04d3a8632ef2b42f9ba67cc85b964a0",
+    "validated": [
+      "Coupled compression constraint l2+u2<=lambda2+lambda3, exact full-box pinching entropy maximum and physical attainment.",
+      "Exact trace-distance maximum sqrt((s-L)(1-s-L)) for every warm dimension m>=2, including rank loss, ties, z=0 and the tracial marginal endpoint.",
+      "Common-angle equality characterization under a strict middle spectral gap and exact maximum entropy within that trace-maximizing family.",
+      "Sharp binary Helstrom, uniform cyclic common-POVM, and continuous cosine-loss transfer with unchanged joint spectrum and full actual marginal."
+    ],
+    "additional_exact_results": [
+      "The entropy value has only one genuine transition, sc=lambda3/(lambda2+lambda3)=c^3/(1+c^3); 2lambda3 only changes low-eigenvalue order.",
+      "Every entropy maximizer has the two paired rotations specified in audit.txt and therefore the same trace advantage C_E(s).",
+      "Strict incompatibility extends from the stated small-z range to EVERY L<s<=9/1000. The exact angle mismatch in the proportional tail is -(1-2s)(lambda1*lambda3-lambda2*lambda4)<0."
+    ],
+    "required_mathematical_repairs": [],
+    "physical_clarification": "The arbitrary-basis trace-maximizer parametrization must retain Tr[(A-B)V]=0 after undoing the polar identification. Distinct warm labels satisfy it, so no extremal value changes.",
+    "validation": {
+      "command": "python3 -B audit-replay.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "spectra": 9,
+      "physical_slices": 225,
+      "strict_separation_cases": 216,
+      "closed_root_box_corners": 8,
+      "arithmetic": "fractions.Fraction; 28-term positive atanh series with geometric tail",
+      "lean_invoked": false,
+      "official_acceptance_claimed": false
+    },
+    "known_overlap": "Pinned Theory occupation-transfer \u00a7\u00a745-47,50-52 already supply actual-marginal entropy/energy and binary-pinch machinery; continuation III \u00a7\u00a799,103,105-108,111,117,136-141 supply related operational, same-state Ky Fan and localization results. The exact extremal values here concern a different complete fixed-spectrum/fixed-marginal optimization. No exhaustive novelty claim.",
+    "limits": [
+      "No minimization of the signed Wu deficit or full faithful-interior sign proof.",
+      "The later occupation/coercivity interval certificates in entropy-transverse.txt were outside this focused audit.",
+      "Finite rational replay supports the independent continuum proof and is not a substitute for it."
+    ],
+    "artifacts": {
+      "audit.txt": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-exact-envelope-audit-20261205/audit.txt",
+        "sha256": "ec8ef04e01b82976cfe3b1abfa0435de0b856f1f948f327f946158800ef6371e"
+      },
+      "audit-replay.py": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-exact-envelope-audit-20261205/audit-replay.py",
+        "sha256": "3cf8684492166048c829646cf783dee9fc420def1fac8f94dee8f27787027d91"
+      },
+      "audit-replay.json": {
+        "path": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-exact-envelope-audit-20261205/audit-replay.json",
+        "sha256": "81afd7152d7957d1d947549855b6d7ffcd10763c8df9976625b7fe50c5bd739b"
+      }
+    },
+    "cleanup": {
+      "repositories_read_only": true,
+      "github_writes": false,
+      "spawned_agents": false,
+      "worktrees_created": false,
+      "disposable_material_remaining": false,
+      "retained": "Requested audit, independent replay source and exact receipt in the assigned persistent audit directory."
+    }
+  },
+  "log_ref": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/ky-fan-exact-envelope-audit-20261205/audit.txt"
+}

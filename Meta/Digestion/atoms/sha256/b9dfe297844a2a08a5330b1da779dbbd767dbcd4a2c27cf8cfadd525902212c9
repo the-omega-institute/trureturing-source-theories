@@ -1,0 +1,40 @@
+**Theorem 169.1 (trace envelope and exact marginal feasibility).** For every $m\ge2$, every joint density spectrum, and every actual marginal in (166.1),
+
+$$
+b\le\sqrt{z(C-z)}=\sqrt{(s-L)(1-s-L)}.
+\tag{169.1}
+$$
+
+For every prescribed qubit marginal of least mass $s\in[L,1/2]$, a physical state with that marginal and the prescribed joint spectrum attains equality. Consequently $s\ge L$ is the exact feasibility condition. Singular spectra and repeated masses are allowed.
+
+Proof. An SVD extends the polar partial isometry of $X$ to a unitary identification $V:Q^\perp\mathcal H\to Q\mathcal H$, with $\operatorname{Re}\operatorname{Tr}(V^\ast X)=b$. For every real $\theta$, the following is a rank-$m$ orthogonal projection:
+
+$$
+Q_\theta=
+\begin{pmatrix}
+\cos^2\theta I&-\cos\theta\sin\theta V\\
+-\cos\theta\sin\theta V^\ast&\sin^2\theta I
+\end{pmatrix}.
+\tag{169.2}
+$$
+
+It projects onto $x\mapsto(\cos\theta x,-\sin\theta V^\ast x)$. Ky Fan gives
+
+$$
+L\le\operatorname{Tr}(\rho Q_\theta)
+=s\cos^2\theta+(1-s)\sin^2\theta-2b\cos\theta\sin\theta.
+\tag{169.3}
+$$
+
+Thus the real matrix $\left(\begin{smallmatrix}z&-b\\-b&C-z\end{smallmatrix}\right)$ is positive semidefinite. Its determinant proves (169.1); no rank assumption on $X$ was used.
+
+For attainment let $a_i=\lambda_i$, $d_i=\lambda_{m+i}$, $1\le i\le m$. If $L=1/2$, ordering and sum one force the uniform spectrum; $s=1/2$, $z=b=0$ and the assertion is immediate. Otherwise set $u=z/C\in[0,1/2]$. Choose a warm basis $w_i$ and any derangement $\pi$ of its $m$ labels. Put mass $a_i$ at $w_if_1$ and mass $d_i$ at $w_{\pi(i)}f_0$. Rotate all these mutually orthogonal pairs by the same squared sine $u$. The low mass becomes $L+u\sum_i(a_i-d_i)=L+uC=s$. All off-block warm matrix units have zero trace, so the actual marginal is exactly the specified $\sigma$. The cross singular values are
+
+$$
+(a_i-d_i)\sqrt{u(1-u)},\qquad
+b=C\sqrt{u(1-u)}=\sqrt{z(C-z)}.
+\tag{169.4}
+$$
+
+Zero gaps give zero singular values. The construction includes $s=1/2$ and a chosen tied marginal eigenbasis. Necessity of $s\ge L$ was already Ky Fan. $\square$
+

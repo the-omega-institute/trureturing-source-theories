@@ -1,0 +1,22 @@
+{
+  "stream_sha256": "ad36ff15766fb58b51c56918e3bbb1fe6ba22badff0d95b5f55afd7e10b6919e",
+  "request_sha256": "994a99d0d3f361d4e208e46622b1f62ede57327cee7324fb46bd5d3ae2454f49",
+  "response_text_sha256": "85de7a3aa6c4422ac8645eaa1611d0f2d23f124d0a2888aecb0dd324ef10aa6a",
+  "finish_reason": [
+    "stop"
+  ],
+  "DONE": true,
+  "observed_route_and_model": {
+    "task_id": "feddbeb1-83ac-48ee-ad6e-130850c13aa7",
+    "conversation_id": null,
+    "pool": "chrono-chatgpt-pro-pool",
+    "model_label": "chatgpt-6-pro",
+    "observed_model_switcher": "gpt_6_pro",
+    "observed_model_effort": "pro",
+    "chatgpt_url": "https://chatgpt.com/c/6b13ad94-5fcc-83ec-902a-fefd59b103ae",
+    "usage_estimated": true
+  },
+  "scope": "Requested m=2 full-box entropy maximum, m=2 trace maximum, small-z equality/separation and finite cyclic common POVM. No exterior minimum, continuous phase proof, arbitrary-m trace theorem or entropy on trace equality slice was submitted.",
+  "qualification": "The original request is correct. Response equations (5),(6) drop L on rewriting the trace maximum. Use b_max^2=z(1-2L-z), not z(lambda1+lambda2-z); the squared gap is z(lambda2-lambda3), not z(lambda2+lambda4). Corresponding response equations (8),(10) must use this corrected b_max. The response is preserved without alteration and is not adopted wholesale.",
+  "raw_stream_retention": "Original durable author folder; only hashes and exact extracted response are archived."
+}

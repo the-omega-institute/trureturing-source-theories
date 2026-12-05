@@ -1,0 +1,15 @@
+{
+  "main_pin": "d88b530b95e8551898fe614562c01b31faf13202",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "all_inspected_bytes_equal_committed_paths": true,
+  "files_sha256": {
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/ExteriorPower.lean": "5b908fd9b2e9f429431b7f38171d6e532bdb1b64f298fb51031c83344a50774a",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/ExteriorPower/Basic.lean": "644d86167e9c02ae3c37268cb058f5af8482119c786f172d321238def7a44207",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/ExteriorPower/Basis.lean": "33515146d2295c52e52bf491ed4d36ed95252e8822f1846df1321b5bf925f3de",
+    ".lake/packages/mathlib/Mathlib/Analysis/Matrix/Hermitian.lean": "6fe06862990b4a3c64722bf1e7f2e36e5f654e7f00b51d052447ace71ada6130",
+    ".lake/packages/mathlib/Mathlib/Analysis/Matrix/Spectrum.lean": "c7e4c9dbf23bfa0254fd0fb5627a736738844c188ee357f00f72e641cfac7636",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/SingularValues.lean": "42770f3e9951cc467e0dbbc54f03810427edd07f975fbe7fed3ca3b9e0f42d21",
+    "D5/S3/Quantum/Information/PartialTraceMutualInformation.lean": "11b72a8290ea23f821c747a81bee1a3860490ddbae7101cbe529259a4aace762",
+    "D5/S3/Quantum/Foundation/FiniteTraceDistance.lean": "94185aeb4d22aefb167eda85b0492a17c5f4d8665166a7cb81d7a043784d2dbd"
+  }
+}

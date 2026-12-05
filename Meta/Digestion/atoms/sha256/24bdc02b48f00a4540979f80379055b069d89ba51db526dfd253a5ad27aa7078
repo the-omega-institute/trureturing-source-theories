@@ -1,0 +1,18 @@
+**Corollary 172.1 (certified success and displacement).** If any uniform-prior binary measurement on the declared reflection experiment has success $1/2+b_0$, $b_0\ge0$, then, for $C>0$,
+
+$$
+z\ge B_C(b_0),\qquad B_d(t)=\frac{d-\sqrt{d^2-4t^2}}2.
+\tag{172.1}
+$$
+
+If also $g>0$, $z<g/2$, and the *optimal* binary advantage is certified to be $b<g/2$, then
+
+$$
+B_C(b)\le z\le B_g(b).
+\tag{172.2}
+$$
+
+Each bound is separately sharp, at the uniform-pair and middle-pair rotations respectively. A certified upper bound $b_+<g/2$ on the optimal advantage also gives $z\le B_g(b_+)$. A single suboptimal measurement success supplies no such upper bound. Optimal cyclic success yields $b=(kp_{k,\rm opt}-1)/2$, and optimal continuous loss yields $b=1-\ell_{\rm opt}$, so the same inverses apply.
+
+Proof. Observed success cannot exceed the optimum, so $b_0\le b\le\sqrt{z(C-z)}$. The physical interval is $0\le z\le C/2$, on which this parabola increases, giving (172.1). Theorem 170.1 gives $z(g-z)\le b^2$; its increasing branch $z<g/2$ yields the upper inverse. The square roots are real under the stated certificates. Each physical attaining construction proves its claimed sharpness. Under (168.1), $g>207/2000$ and $z\le s\le9/1000<g/2$, so the required displacement branch already holds. The stronger necessary cutoff $z<3/400$ from #451 applies to its nonpositive candidates. The additional certificate $b<g/2$ is still required for the displayed upper inverse. If $C=0$ then $z=b=0$ directly. $\square$
+
