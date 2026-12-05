@@ -1,0 +1,8 @@
+## 23. Exact global trace counts for every hidden size
+
+This continuation preserves the calibration and all source bytes through §22. It uses the pinned Theory revision
+[22a421d4bdf03b9f0c782827cd828ed485f65d7e](https://github.com/the-omega-institute/trureturing-source-theories/tree/22a421d4bdf03b9f0c782827cd828ed485f65d7e)
+and main source pin
+[72f05fcf8ac325627b584d0ff2432ec0dce87562](https://github.com/the-omega-institute/trureturing-source-theories/tree/72f05fcf8ac325627b584d0ff2432ec0dce87562).
+Put $n=k-1$ and let $P_A$ denote the monic characteristic polynomial on $\mathbf1^\perp$.
+

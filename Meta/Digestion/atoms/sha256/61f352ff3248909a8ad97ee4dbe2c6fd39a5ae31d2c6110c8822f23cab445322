@@ -1,0 +1,27 @@
+### Theorem 26.1. \(k-1\) traces recover topology, diffusivity, and the full spectrum
+
+Let $\nu$ lie in a known nontrivial compact interval $I\subset(0,\infty)$, with all other parameters known and $N>0$. Then $n=k-1$ fixed exact scalar traces identify $(N,\nu,P_A)$. Any Borel causal randomized policy with at most $n-1=k-2$ readings has zero exact success under a fixed independent prior in the positive physical chart. The complete scalar heat spectrum identifies the same triple; with zero grounds it identifies the degree-one spectrum and index.
+
+**Proof.** Subtracting the known fixed-edge trace gives, uniformly on $I$,
+$$
+U(s)=\frac{N\sqrt\nu}{2\sqrt s}+\frac{V-N/2}{s}+O(s^{-3/2}),
+$$
+including the $\nu$ derivative. This follows from
+$$
+r_\nu(s)=\frac{\sqrt{\nu s}\coth\sqrt{\nu s}-1}{2s}
+$$
+and $M(s)=sD+\sqrt s\,C+E(s)$, where $D$ is the positive vertex-capacity diagonal, each hidden vertex contributes $d\sqrt\nu$ to $C$, and the differentiated remainder is $O(s^{-3/2})$. The two coefficients recover $N$ and $\nu$.
+
+For a finite design choose the first $n-1$ distinct shifts, including $s_0$, and fix their compact inverse constant. Then choose the last shift $s_1$ larger than every previous shift and with $s_1\ge4s_0$. The combination
+$$
+\frac{\sqrt{s_0}U(s_0)-\sqrt{s_1}U(s_1)}
+{1/\sqrt{s_0}-1/\sqrt{s_1}}
+$$
+differs from $V-N/2$ by at most $5K/(2\sqrt{s_0})$ when the uniform remainder is bounded by $K s^{-3/2}$. Choose $\sqrt{s_0}>10K$ and recover $N$ by $N=2V-\operatorname{round}(2Q)$, where $Q$ denotes the displayed quotient. At fixed $N$, the first $n-1$ shifts give a uniformly invertible Chebyshev system; equality of those readings implies $\|P_1-P_2\|\le C|\nu_1-\nu_2|$. At the high shift, varying $\nu$ with $P$ fixed changes the trace by $N/(4\sqrt\nu\sqrt{s_1})+O(s_1^{-3/2})$, whereas changing $P$ contributes $O(z'(s_1)\|P_1-P_2\|/z(s_1)^3)=o(s_1^{-1/2})$. Thus $\nu_1=\nu_2$, then $P_1=P_2$. The trace map on the compact surrogate is continuous and injective, so its inverse on its compact image is continuous and gives a Borel exact estimator.
+
+For the lower bound, take an absolutely continuous coefficient prior in an interior positive chart and push it through the analytic physical adjacency section furnished by the simple-root chart; take its product with an absolutely continuous prior in the interior of $I$, fixed before the policy and private seed. After $r<n-1$ distinct shifts, the fibre equations
+$$
+P'(z_i(\nu))-h_i(\nu)P(z_i(\nu))=0
+$$
+are independent affine equations in the $n-1$ polynomial coefficients by the Chebyshev nonsingularity. Partition by the first nonzero affine minor and the first nonzero free-coordinate derivative on a countable local cover. Coarea for the restricted densities preserves an absolutely continuous conditional law on a fibre of dimension $n-r\ge1$; stopping before any reading is handled directly by the initial atomless prior. A proposed triple is therefore hit with conditional probability zero; integrate over seed. Distinct triples have distinct scalar spectra by the finite recovery argument, and Hodge pairing applies in zero grounds. ∎
+

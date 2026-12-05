@@ -1,0 +1,11 @@
+### Theorem 23.2. One high shift and arbitrary other shifts
+
+If $N(A)$ is unknown, one shift can be chosen so that
+$$
+B(s)=\frac{nd^2z'(s)}{z(s)^2(z(s)-d)}<\frac14r_\nu(s),
+\qquad r_\nu(s)=\sum_{j\ge1}(s+\pi^2j^2/\nu)^{-1}.
+$$
+The corrected trace then rounds to $N(A)$, and the remaining $n-2$ arbitrary distinct positive shifts recover $P_A$. Thus exactly $k-2$ traces suffice for all $k\ge6.
+
+**Proof.** The roots lie in $[-d,d]$ and sum to $-d$. Expanding $(z-\xi)^{-1}=z^{-1}+\xi z^{-2}+\xi^2/[z^2(z-\xi)]$ gives the residual $B(s)$. Calibrated $z(s)$ grows exponentially in $\sqrt s$ while $r_\nu(s)\asymp s^{-1/2}$, so one high shift satisfies the inequality; integer counts are separated by $r_\nu(s)$. ∎
+
