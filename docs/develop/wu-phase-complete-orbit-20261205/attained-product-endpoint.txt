@@ -1,0 +1,58 @@
+An attained product endpoint at a strictly improved time
+
+Use normalized positive singleton products and the finite signed-spin
+semigroup in the forward gauge of product-time.txt. Let t*=t_prod.
+Call a site critical if its coherence inequality in (1) is equality
+at t*. The diagonal inequality is always strict at t*. The last
+site has no later negative neighbor, so its coherence crossing
+is at least (log((r−1)/(p−1)))/2, whereas the diagonal crossing is
+half that or smaller. Consequently the critical set C is nonempty.
+
+If every critical site has no later negative neighbor, then the
+sharp product time t* is attained, with strict local contraction
+away from scalars. The conclusion allows t*<T_full.
+
+Proof. Write X=⊗_i (I+H_i) with Tr(d_i H_i)=0. Regard the normalized
+log-norm difference F(H)=log||X||_(p,D)−log||P_t* X||_(r,D) as an
+analytic function of Hermitian factor coordinates near 0. Let H_C
+and H_B be the coordinates in C and its complement.
+
+On the algebra arbitrary at C and diagonal on B, the full
+generator agrees with a sum of one-site generators. To check
+this, the earlier string of any jump can contain no site of C,
+because such a site has no later negative edge. Every earlier
+string therefore commutes with all observables of the specified
+algebra and squares to I, so each jump term loses its string.
+The algebra is invariant under the local sum, giving equality of
+the corresponding semigroups. It follows by tensor multiplicativity
+of the sandwiched norms that F(H_C,H_B) is a sum of normalized
+one-site log-norm differences whenever each H_i on B is diagonal.
+
+For each i in C its scalar crossing is its one-qubit sharp time.
+The inherited Theory Theorem 16.1 for one qubit gives F(H_C,0)≥0
+near 0, with strictness unless H_C=0. Also the factorization
+proves that every derivative in a diagonal B direction vanishes
+at (H_C,0), since the one-qubit first derivatives vanish at I.
+For every off-diagonal direction at a site in B, conjugate by the
+local parity Z at that site. The jumps each pick up at most a scalar
+sign, so F is invariant. The conjugation fixes (H_C,0) and negates
+that off-diagonal direction. Its derivative vanishes as well.
+
+At (0,0) the Hessian on the B coordinates is positive definite
+by the strict coherence inequalities on B and the strict diagonal
+inequality. By continuity it stays bounded below by a positive
+constant on a small neighborhood. Taylor's formula in the B
+coordinates gives F(H_C,H_B)≥F(H_C,0)+c||H_B||² there with c>0.
+This proves the claimed local endpoint, including strictness. If
+B is empty, the one-site factorization already proves the result.
+
+For a strict time improvement use two negative-sign modes and
+p=2, r=4. Take the second site unbiased and choose the first site's
+bias β so B_β(4)=8. The first site has one unbiased later neighbor,
+so its coherence crossing is (log 8)/6. The second site crosses at
+(log 3)/2. This is the strictly larger crossing and t*= (log 3)/2.
+Only the second site is critical and it has no later neighbor, so
+there is strict local contraction at this time. The unrestricted
+time is T_full=(log 8)/2>t*. Together with the separate two-mode
+endpoint violation this shows that within the strict product/full
+time gap, both endpoint outcomes occur on physical CAR pairs.

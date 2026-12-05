@@ -1291,3 +1291,130 @@ This contribution is under the repository's [Apache-2.0 license](../../../../LIC
 The conclusions are local at the scalar identity for fixed finite data and a declared physical occupation product gauge. The endpoint counterexamples and fixed-spectator cold persistence are at $2\to4$; pure-coherence-ray minimality and curved-product-path minimality are distinct. No assertion is made about every strict intermediate endpoint, arbitrary entangled inputs, convex hulls, dimension-uniform neighborhoods, or global contraction on products. The full all-exponent unrestricted Conjecture 3.14 remains open. The counterexamples occur below the unrestricted time and do not refute that conjecture. The singleton energy inequality is not integrated along an evolution that can leave its product domain.
 
 ## 追加锚（本行以下为增补区）
+
+## 99. Operational statistics of the same faithful curved endpoint pair
+
+This appendix follows [PR #442](https://github.com/the-omega-institute/trureturing-source-theories/pull/442), revision `288c3121c0ea4a4c61c849695feb10b90ce77d79`. It uses exactly Theorem 96.1's physical two-mode model and path, rather than replacing its output by an auxiliary experiment. Put $Z=\operatorname{diag}(1,-1)$, $e=|0\rangle\langle1|$, $\sigma=e+e^\ast$, $d_1=\operatorname{diag}(a,b)$, $c=\sqrt{ab}=1/49727$, $H=\operatorname{diag}(b,-a)$, $d_2=\operatorname{diag}(p_0,p_1)$ with $(p_0,p_1)=(3/7,4/7)$, and $D=d_1\otimes d_2$. The actual signed jumps are $J_1=e\otimes I$, $J_2=Z\otimes e$. With $t_0=\log8/2$ and $|\delta|\le1$, use the trace-one faithful input $\omega_\delta=D^{1/2}[(I+\delta\sigma+\delta^2H)\otimes I]D^{1/2}$ and its literal Schrödinger output $\rho_\delta=P_{t_0}^\ast\omega_\delta$. Write $\tau_\delta=\operatorname{Tr}_2\rho_\delta$ for erasing the spectator. These are the same matrices throughout the following two propositions.
+
+**Proposition 99.1 (Fisher loss, one-copy equality and reverse deficiency).** The output and its marginal are
+
+$$
+\begin{gathered}
+\widetilde d_\delta=\operatorname{diag}(a,b)+\delta^2zabZ,\qquad z=1/8,\qquad
+V_0=0,\quad V_1=1/(8\sqrt2),\quad v=p_1V_1,\\
+A_\pm(V)=\widetilde d_\delta\pm\delta cV\sigma,\qquad
+\rho_{\pm\delta}=\sum_{w=0}^1p_wA_\pm(V_w)\otimes|w\rangle\langle w|,
+\qquad\tau_{\pm\delta}=A_\pm(v).
+\end{gathered}\tag{99.1}
+$$
+
+At $\delta=0$ their attainable scalar SLD Fisher informations are $4c^2\mathbb EV^2$ and $4c^2v^2$, with ratio $7/4$. The single-copy equal-prior optimal errors are equal for every $|\delta|\le1$. For each fixed $0<|\delta|\le1$, however, a prior chosen before measurement gives a strict error advantage to the spectator-resolved output, and the reverse channel deficiency
+
+$$
+\epsilon_\delta=\inf_{R\ {\rm CPTP}}\max_{s\in\{+,-\}}
+\tfrac12\|R(\tau_{s\delta})-\rho_{s\delta}\|_1
+\tag{99.2}
+$$
+
+is positive and of order $|\delta|$ as $\delta\to0$ at this fixed model.
+
+Proof. For $\Gamma_D(X)=D^{1/2}XD^{1/2}$ the one weighted intertwining needed here is
+
+$$
+P_t^\ast\Gamma_D=\Gamma_DP_t.\tag{99.3}
+$$
+
+Indeed every jump projection commutes with $D$, while $D^{1/2}J_jD^{-1/2}=\sqrt{a_j/b_j}\,J_j$. Hence $\Gamma_D(J_j^\ast XJ_j)=(b_j/a_j)J_j^\ast\Gamma_D(X)J_j$, and the adjoint gain has the reciprocal factor. They exchange the actual gain coefficients $2a_j,2b_j$; the anticommutators keep their coefficients and projections, giving $L^\ast\Gamma_D=\Gamma_DL$ and then (99.3). The exact propagation in §96 gives (99.1). In particular these are actual faithful positive physical outputs, including at $|\delta|=1$.
+
+At zero, the block SLD is $2cV_w\sigma$, since $d_1\sigma+\sigma d_1=\sigma$; the marginal SLD is $2cv\sigma$. Reading the spectator and measuring the $\sigma$ basis gives probabilities $p_w(1/2\pm\delta cV_w)$ and attains the first Fisher value at zero. Measuring $\sigma$ alone attains the second. The SLD Cauchy–Schwarz bound on each POVM effect bounds every measurement of $\tau_\delta$ by $4c^2v^2$ at zero. Since $\mathbb EV^2=1/224$ and $v^2=1/392$, the attainable information ratio is exactly $7/4$.
+
+The differences in (99.1) have trace norms $4|\delta|cv$ both before and after erasure, because all $V_w\ge0$. Helstrom's equal-prior error $(1-\|\rho_+-\rho_-\|_1/2)/2$ is therefore preserved. For unequal priors fix $\delta\ne0$, put $u=\operatorname{Tr}(\widetilde d_\delta Z)$, $\widetilde c=\sqrt{\det\widetilde d_\delta}$ and
+
+$$
+r=\frac{|\delta|c}{\widetilde c}\frac{v+V_1}{2},\qquad
+\pi=(1+r)/2,\qquad
+f(V)=\max\{r,\sqrt{r^2u^2+4\delta^2c^2V^2}\}.
+\tag{99.4}
+$$
+
+Here $\widetilde c\ge c$, since $a<1/16$ and $a+\delta^2zab<1/2$, so $0<r<1$. The trace and eigenvalue difference of the Hermitian matrix $\pi A_+(V)-(1-\pi)A_-(V)=r\widetilde d_\delta+\delta cV\sigma$ give its trace norm $f(V)$. Its threshold is $|\delta|cV=r\widetilde c$. Thus $f(v)=f(0)=r$, whereas $f(V_1)>r$. The fixed-prior error deficit of erasure is
+
+$$
+\Delta_\pi=\frac{p_1}{2}\left[\sqrt{r^2u^2+4\delta^2c^2V_1^2}-r\right]>0,
+\qquad
+\Delta_\pi\le\epsilon_\delta\le2p_0p_1|\delta|cV_1.
+\tag{99.5}
+$$
+
+Reading $w$ and using the positive/negative spectral projections of that decision matrix attains the resolved optimum, with deterministic guessing on a positive block. The lower bound follows from trace-norm contractivity under $R$ and the triangle inequality for the prior-weighted combination. The upper bound is attained as an error bound by the explicit channel $R(\tau)=\tau\otimes d_2$: its half trace error is $|\delta|c\mathbb E|V-v|=2p_0p_1|\delta|cV_1$ for either label. For $k=(v+V_1)/(2V_1)\in(0,1)$, the difference of the squared root argument in (99.5) and $r^2$ is $4\delta^2c^2V_1^2(1-k^2)>0$. Rationalizing proves that $\Delta_\pi/|\delta|$ has a positive finite limit, since $\widetilde c\to c>0$. More explicitly, with $k=11/14$,
+
+$$
+\lim_{\delta\to0}\frac{\Delta_\pi}{|\delta|}
+=\frac{p_1V_1}{2}\left[\sqrt{k^2+4c^2(1-k^2)}-k\right]>0.
+$$
+
+This proves the matching linear order, and excludes simultaneous exact CPTP recovery of this pair. $\square$
+
+**Proposition 99.2 (first collective gap and fixed-pair Chernoff exponent).** Fix $0<|\delta|\le1$ and keep the states (99.1) and equal priors. The first strict collective testing advantage of retaining the spectator occurs at exactly two copies. If $e_k(V)$ is the optimal equal-prior error for $A_\pm(V)^{\otimes k}$, with $e_0(V)=1/2$, the exact $N$-copy errors are
+
+$$
+E_N^{\rm resolved}=\sum_{k=0}^N\binom Nk p_1^k p_0^{N-k}e_k(V_1),
+\qquad E_N^{\rm erased}=e_N(v).
+\tag{99.6}
+$$
+
+Their optimal iid collective error exponents are strictly ordered:
+
+$$
+\begin{gathered}
+g(V)=\frac{4\delta^2c^2V^2}{1+2\sqrt{\widetilde c^2-\delta^2c^2V^2}},\\
+\xi_{\rm resolved}=-\log[1-p_1g(V_1)]>
+\xi_{\rm erased}=-\log[1-g(v)].
+\end{gathered}\tag{99.7}
+$$
+
+Proof. Conditional on two spectator amplitudes $V,W$, the hypothesis difference is $2\delta c(V\sigma\otimes\widetilde d_\delta+W\widetilde d_\delta\otimes\sigma)$. In occupation order $00,11,01,10$ its parenthesis has off-diagonal block
+
+$$
+C=\begin{pmatrix}\widetilde aW&\widetilde aV\\\widetilde bV&\widetilde bW\end{pmatrix},\qquad
+\widetilde d_\delta=\operatorname{diag}(\widetilde a,\widetilde b).
+$$
+
+The sum of its two singular values has square $\operatorname{Tr}(CC^\ast)+2|\det C|=\max(V^2,W^2)+u^2\min(V^2,W^2)$. Averaging the trace norms over both flags, and comparing with $V=W=v$, gives
+
+$$
+\|\rho_\delta^{\otimes2}-\rho_{-\delta}^{\otimes2}\|_1-
+\|\tau_\delta^{\otimes2}-\tau_{-\delta}^{\otimes2}\|_1
+=4|\delta|cV_1p_1p_0[2-\sqrt{1+u^2}]>0.
+\tag{99.8}
+$$
+
+The equal-prior error advantage is one quarter of (99.8). An attaining collective POVM first reads both flags, then measures the positive/negative spectral projections of the displayed Hermitian difference; the erased experiment uses its spectral projections at $V=W=v$. Proposition 99.1 proves equality at one copy. For $N$ copies, reading the entire classical flag record leaves $K$ active factors $A_\pm(V_1)$, with $K\sim\operatorname{Binomial}(N,p_1)$. The other factors are the label-independent $\widetilde d_\delta$. Given the record, permutation and discarding of these factors are reversible for the experiment by appending the fixed states. Conditional Helstrom POVMs give (99.6) exactly.
+
+For a trace-one qubit $A_\pm(V)$, Cayley–Hamilton gives $\sqrt{A_\pm}=(A_\pm+h_VI)/\sqrt{1+2h_V}$, where $h_V=\sqrt{\widetilde c^2-\delta^2c^2V^2}$. Therefore $\operatorname{Tr}(\sqrt{A_+}\sqrt{A_-})=1-g(V)$. Since $A_-=ZA_+Z$, the Chernoff overlap $\operatorname{Tr}(A_+^sA_-^{1-s})$ is symmetric under $s\leftrightarrow1-s$. Expansion in eigenbases expresses it as a nonnegative weighted sum of exponentials, proving convexity; its minimum is at $s=1/2$. The resolved direct sum has the same symmetry and midpoint overlap $1-p_1g(V_1)$. Now $g(V)/V^2$ increases for $V>0$, so $g(v)\le p_1^2g(V_1)<p_1g(V_1)$. The quantum Chernoff theorem of Audenaert et al., [arXiv:quant-ph/0610027v1, §II, equations (1)–(2)](https://arxiv.org/html/quant-ph/0610027v1#S2), identifies these overlaps with the optimal collective exponents and proves (99.7). These are fixed-pair iid exponents. Their small-$\delta$ leading coefficients are respectively $4c^2\mathbb EV^2/(1+2c)$ and $4c^2v^2/(1+2c)$, again with ratio $7/4$; the Fisher-attaining one-copy measurement above does not assert attainment of the collective exponent. $\square$
+
+## 100. A sufficient condition for attainment at a smaller product time
+
+**Proposition 100.1 (no external negative neighbor at critical sites).** Fix the finite physical data of §88 and $1<p<r<\infty$, and let $t_*=t_{\rm prod}$ be Theorem 89.2's singleton product time. Call a site critical when its coherence inequality (89.3) is equality at $t_*$. If every critical site has no later negative neighbor, then a neighborhood of the identity in normalized faithful positive singleton products satisfies $\|P_{t_*}X\|_{r,D}\le\|X\|_{p,D}$, strictly off the scalar identity. This sufficient condition allows $t_*<T_{\rm full}$.
+
+Proof. The last site has no later negative neighbor and its coherence crossing is at least $\tfrac12\log[(r-1)/(p-1)]$, by $B_\beta(r)/B_\beta(p)\ge(r-1)/(p-1)$. The diagonal crossing is $\tfrac14\log[(r-1)/(p-1)]$. Thus the diagonal inequalities are strict at $t_*$ and the critical set $C$ is nonempty. Write $B$ for its complement and $X=\bigotimes_i(I+H_i)$ with $\operatorname{Tr}(d_iH_i)=0$. The function $F(H)=\log\|X\|_{p,D}-\log\|P_{t_*}X\|_{r,D}$ is real analytic near zero.
+
+On the algebra arbitrary at $C$ and diagonal at $B$, no earlier jump string can contain a critical site: that would give it a later negative neighbor. Every remaining string commutes with this algebra and squares to $I$. Each actual dissipator consequently agrees there with its one-site dissipator; the algebra is invariant under their local sum. Norm multiplicativity gives $F$ as the sum of one-site log-norm differences on this algebra. For $i\in C$, its scalar crossing is exactly its one-qubit sharp time. The inherited [Theorem 16.1](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md#16-the-exact-sharp-local-time-for-positive-inputs) applied to one site gives $F(H_C,0)\ge0$, strictly unless $H_C=0$, near zero.
+
+Factorization also makes every diagonal $B$ derivative vanish at $(H_C,0)$, since each centered one-site first derivative at $I$ vanishes. For an off-diagonal direction at a site of $B$, local conjugation by $Z$ fixes $(H_C,0)$ and negates that direction. Each jump acquires at most a scalar sign, so both the semigroup and the weighted norms respect this conjugation and that derivative vanishes too. For the centered coordinates $H_i=x_i\operatorname{diag}(b_i,-a_i)+\zeta_i e_i+\overline\zeta_i e_i^\ast$, Lemma 89.1 and Theorem 89.2 give the $i\in B$ Hessian block in $(x_i,\Re\zeta_i,\Im\zeta_i)$ as
+
+$$
+\operatorname{diag}\!\left(a_ib_i\Delta_d,\;2\sqrt{a_ib_i}\Delta_i,\;2\sqrt{a_ib_i}\Delta_i\right),\quad
+\Delta_d=(p-1)-(r-1)e^{-4t_*}>0,\quad
+\Delta_i=B_{\beta_i}(p)-B_{\beta_i}(r)T_i(t_*)>0,
+$$
+
+with $T_i$ from (88.4). Thus the $B$ Hessian is positive definite. Continuity preserves a positive lower bound near zero. Taylor's formula in $H_B$ therefore gives $F(H_C,H_B)\ge F(H_C,0)+\kappa\|H_B\|^2$ for some $\kappa>0$ in a small neighborhood. This proves the result. If $B$ is empty, factorization suffices.
+
+For an explicit strictly improved attained time use two modes with $\varepsilon_{12}=-1$, $p=2$, $r=4$, unbiased second site, and finite first bias satisfying $B_{\beta_1}(4)=8$. Site 1's crossing is $\log8/6$ and site 2's is $\log3/2$, so $t_*=\log3/2<T_{\rm full}=\log8/2$. Only site 2 is critical, and it has no later neighbor. Thus this model attains its smaller local product endpoint, whereas the different faithful pair of §96 violates at its own endpoint. This is a sufficient condition, not a classification of all product endpoints. $\square$
+
+The calculations in §§99–100 are repository-derived consequences of the literal Wu model; no exhaustive literature novelty claim is made. Wu [arXiv:2610.33686v1, (3.20)–(3.27)](https://arxiv.org/html/2610.33686v1) supplies the model, and Audenaert et al. supply the cited collective Chernoff theorem. The inherited one-qubit endpoint is attributed separately above. Author proofs are [endpoint-decision-transfer.txt](../../wu-phase-complete-orbit-20261205/endpoint-decision-transfer.txt) and [attained-product-endpoint.txt](../../wu-phase-complete-orbit-20261205/attained-product-endpoint.txt); the fresh [exact replay](../../wu-phase-complete-orbit-20261205/endpoint-decision-replay.py) reproduces its [output](../../wu-phase-complete-orbit-20261205/endpoint-decision-replay-output.txt). Its 16 symbolic dual identities, curved output, Fisher threshold, two-copy block and Chernoff polynomial checks are finite exact evidence; the general attainment condition rests on the proof above. Independent sshx CLI review checked the literal recursive source and a separate exact $16\times16$ dual identity, both singular-value branches and a positive exact transverse Hessian; its high-precision physical-pair diagnostics are numerical evidence. The research coordinator authorized this scoped appendix after review. Authorship and Apache-2.0 provenance follow §98, with the cited articles retaining their source licenses.
+
+These are ordinary mathematical claims about actual positive physical inputs. All-density Wu Conjecture 3.14 and (3.54) remain open. The existing [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) remains the formalization thread; no Lean/kernel verification or frozen status is asserted, and prior atom dispositions are preserved.
+
+## 追加锚（本行以下为增补区）

@@ -1,0 +1,38 @@
+**Proposition 99.2 (first collective gap and fixed-pair Chernoff exponent).** Fix $0<|\delta|\le1$ and keep the states (99.1) and equal priors. The first strict collective testing advantage of retaining the spectator occurs at exactly two copies. If $e_k(V)$ is the optimal equal-prior error for $A_\pm(V)^{\otimes k}$, with $e_0(V)=1/2$, the exact $N$-copy errors are
+
+$$
+E_N^{\rm resolved}=\sum_{k=0}^N\binom Nk p_1^k p_0^{N-k}e_k(V_1),
+\qquad E_N^{\rm erased}=e_N(v).
+\tag{99.6}
+$$
+
+Their optimal iid collective error exponents are strictly ordered:
+
+$$
+\begin{gathered}
+g(V)=\frac{4\delta^2c^2V^2}{1+2\sqrt{\widetilde c^2-\delta^2c^2V^2}},\\
+\xi_{\rm resolved}=-\log[1-p_1g(V_1)]>
+\xi_{\rm erased}=-\log[1-g(v)].
+\end{gathered}\tag{99.7}
+$$
+
+Proof. Conditional on two spectator amplitudes $V,W$, the hypothesis difference is $2\delta c(V\sigma\otimes\widetilde d_\delta+W\widetilde d_\delta\otimes\sigma)$. In occupation order $00,11,01,10$ its parenthesis has off-diagonal block
+
+$$
+C=\begin{pmatrix}\widetilde aW&\widetilde aV\\\widetilde bV&\widetilde bW\end{pmatrix},\qquad
+\widetilde d_\delta=\operatorname{diag}(\widetilde a,\widetilde b).
+$$
+
+The sum of its two singular values has square $\operatorname{Tr}(CC^\ast)+2|\det C|=\max(V^2,W^2)+u^2\min(V^2,W^2)$. Averaging the trace norms over both flags, and comparing with $V=W=v$, gives
+
+$$
+\|\rho_\delta^{\otimes2}-\rho_{-\delta}^{\otimes2}\|_1-
+\|\tau_\delta^{\otimes2}-\tau_{-\delta}^{\otimes2}\|_1
+=4|\delta|cV_1p_1p_0[2-\sqrt{1+u^2}]>0.
+\tag{99.8}
+$$
+
+The equal-prior error advantage is one quarter of (99.8). An attaining collective POVM first reads both flags, then measures the positive/negative spectral projections of the displayed Hermitian difference; the erased experiment uses its spectral projections at $V=W=v$. Proposition 99.1 proves equality at one copy. For $N$ copies, reading the entire classical flag record leaves $K$ active factors $A_\pm(V_1)$, with $K\sim\operatorname{Binomial}(N,p_1)$. The other factors are the label-independent $\widetilde d_\delta$. Given the record, permutation and discarding of these factors are reversible for the experiment by appending the fixed states. Conditional Helstrom POVMs give (99.6) exactly.
+
+For a trace-one qubit $A_\pm(V)$, Cayley–Hamilton gives $\sqrt{A_\pm}=(A_\pm+h_VI)/\sqrt{1+2h_V}$, where $h_V=\sqrt{\widetilde c^2-\delta^2c^2V^2}$. Therefore $\operatorname{Tr}(\sqrt{A_+}\sqrt{A_-})=1-g(V)$. Since $A_-=ZA_+Z$, the Chernoff overlap $\operatorname{Tr}(A_+^sA_-^{1-s})$ is symmetric under $s\leftrightarrow1-s$. Expansion in eigenbases expresses it as a nonnegative weighted sum of exponentials, proving convexity; its minimum is at $s=1/2$. The resolved direct sum has the same symmetry and midpoint overlap $1-p_1g(V_1)$. Now $g(V)/V^2$ increases for $V>0$, so $g(v)\le p_1^2g(V_1)<p_1g(V_1)$. The quantum Chernoff theorem of Audenaert et al., [arXiv:quant-ph/0610027v1, §II, equations (1)–(2)](https://arxiv.org/html/quant-ph/0610027v1#S2), identifies these overlaps with the optimal collective exponents and proves (99.7). These are fixed-pair iid exponents. Their small-$\delta$ leading coefficients are respectively $4c^2\mathbb EV^2/(1+2c)$ and $4c^2v^2/(1+2c)$, again with ratio $7/4$; the Fisher-attaining one-copy measurement above does not assert attainment of the collective exponent. $\square$
+

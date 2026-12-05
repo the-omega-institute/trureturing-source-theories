@@ -1,0 +1,59 @@
+**Proposition 99.1 (Fisher loss, one-copy equality and reverse deficiency).** The output and its marginal are
+
+$$
+\begin{gathered}
+\widetilde d_\delta=\operatorname{diag}(a,b)+\delta^2zabZ,\qquad z=1/8,\qquad
+V_0=0,\quad V_1=1/(8\sqrt2),\quad v=p_1V_1,\\
+A_\pm(V)=\widetilde d_\delta\pm\delta cV\sigma,\qquad
+\rho_{\pm\delta}=\sum_{w=0}^1p_wA_\pm(V_w)\otimes|w\rangle\langle w|,
+\qquad\tau_{\pm\delta}=A_\pm(v).
+\end{gathered}\tag{99.1}
+$$
+
+At $\delta=0$ their attainable scalar SLD Fisher informations are $4c^2\mathbb EV^2$ and $4c^2v^2$, with ratio $7/4$. The single-copy equal-prior optimal errors are equal for every $|\delta|\le1$. For each fixed $0<|\delta|\le1$, however, a prior chosen before measurement gives a strict error advantage to the spectator-resolved output, and the reverse channel deficiency
+
+$$
+\epsilon_\delta=\inf_{R\ {\rm CPTP}}\max_{s\in\{+,-\}}
+\tfrac12\|R(\tau_{s\delta})-\rho_{s\delta}\|_1
+\tag{99.2}
+$$
+
+is positive and of order $|\delta|$ as $\delta\to0$ at this fixed model.
+
+Proof. For $\Gamma_D(X)=D^{1/2}XD^{1/2}$ the one weighted intertwining needed here is
+
+$$
+P_t^\ast\Gamma_D=\Gamma_DP_t.\tag{99.3}
+$$
+
+Indeed every jump projection commutes with $D$, while $D^{1/2}J_jD^{-1/2}=\sqrt{a_j/b_j}\,J_j$. Hence $\Gamma_D(J_j^\ast XJ_j)=(b_j/a_j)J_j^\ast\Gamma_D(X)J_j$, and the adjoint gain has the reciprocal factor. They exchange the actual gain coefficients $2a_j,2b_j$; the anticommutators keep their coefficients and projections, giving $L^\ast\Gamma_D=\Gamma_DL$ and then (99.3). The exact propagation in §96 gives (99.1). In particular these are actual faithful positive physical outputs, including at $|\delta|=1$.
+
+At zero, the block SLD is $2cV_w\sigma$, since $d_1\sigma+\sigma d_1=\sigma$; the marginal SLD is $2cv\sigma$. Reading the spectator and measuring the $\sigma$ basis gives probabilities $p_w(1/2\pm\delta cV_w)$ and attains the first Fisher value at zero. Measuring $\sigma$ alone attains the second. The SLD Cauchy–Schwarz bound on each POVM effect bounds every measurement of $\tau_\delta$ by $4c^2v^2$ at zero. Since $\mathbb EV^2=1/224$ and $v^2=1/392$, the attainable information ratio is exactly $7/4$.
+
+The differences in (99.1) have trace norms $4|\delta|cv$ both before and after erasure, because all $V_w\ge0$. Helstrom's equal-prior error $(1-\|\rho_+-\rho_-\|_1/2)/2$ is therefore preserved. For unequal priors fix $\delta\ne0$, put $u=\operatorname{Tr}(\widetilde d_\delta Z)$, $\widetilde c=\sqrt{\det\widetilde d_\delta}$ and
+
+$$
+r=\frac{|\delta|c}{\widetilde c}\frac{v+V_1}{2},\qquad
+\pi=(1+r)/2,\qquad
+f(V)=\max\{r,\sqrt{r^2u^2+4\delta^2c^2V^2}\}.
+\tag{99.4}
+$$
+
+Here $\widetilde c\ge c$, since $a<1/16$ and $a+\delta^2zab<1/2$, so $0<r<1$. The trace and eigenvalue difference of the Hermitian matrix $\pi A_+(V)-(1-\pi)A_-(V)=r\widetilde d_\delta+\delta cV\sigma$ give its trace norm $f(V)$. Its threshold is $|\delta|cV=r\widetilde c$. Thus $f(v)=f(0)=r$, whereas $f(V_1)>r$. The fixed-prior error deficit of erasure is
+
+$$
+\Delta_\pi=\frac{p_1}{2}\left[\sqrt{r^2u^2+4\delta^2c^2V_1^2}-r\right]>0,
+\qquad
+\Delta_\pi\le\epsilon_\delta\le2p_0p_1|\delta|cV_1.
+\tag{99.5}
+$$
+
+Reading $w$ and using the positive/negative spectral projections of that decision matrix attains the resolved optimum, with deterministic guessing on a positive block. The lower bound follows from trace-norm contractivity under $R$ and the triangle inequality for the prior-weighted combination. The upper bound is attained as an error bound by the explicit channel $R(\tau)=\tau\otimes d_2$: its half trace error is $|\delta|c\mathbb E|V-v|=2p_0p_1|\delta|cV_1$ for either label. For $k=(v+V_1)/(2V_1)\in(0,1)$, the difference of the squared root argument in (99.5) and $r^2$ is $4\delta^2c^2V_1^2(1-k^2)>0$. Rationalizing proves that $\Delta_\pi/|\delta|$ has a positive finite limit, since $\widetilde c\to c>0$. More explicitly, with $k=11/14$,
+
+$$
+\lim_{\delta\to0}\frac{\Delta_\pi}{|\delta|}
+=\frac{p_1V_1}{2}\left[\sqrt{k^2+4c^2(1-k^2)}-k\right]>0.
+$$
+
+This proves the matching linear order, and excludes simultaneous exact CPTP recovery of this pair. $\square$
+
