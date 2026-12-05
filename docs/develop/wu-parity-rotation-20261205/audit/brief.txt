@@ -1,0 +1,12 @@
+GoalArtifact
+raw_user_input: Continue the active full trureturing open-problem goal, theory first with explicit true physical objects.
+normalized_goal: Derive independently the physical signed Wu (3.54) cold-unitary minimum on arbitrary complex two-corner X states for real p>1, all finite temperatures and all ranks. Read previous one-corner draft at ../wu-phase-complete-orbit-20261205/wu-discord-frontier-20261205/one-corner-real-signed-orbit.txt and current Theory Vol IV. Preserve actual jump and temperatures. Seek phase elimination, curvature, equality and exact minimum. Check priority and supplier. Save proof.txt. Distinguish what still controls arbitrary faithful sign.
+constraints: Read-only pinned shared checkouts. Main 9421942dbd5dc6c552c260985ac3447ff267ed5b, Theory 79d29999d346bd10620123527cfc1f872f3936d2. Write only the assigned durable research directory and runner outputs. No Lean, Git writes, external publication or extra workers. Read existing repository and primary evidence before proving.
+success_criteria: A technically complete scoped proof, exact counterexample, or verified decisive reduction with hypotheses and first gap. State source provenance.
+iteration_question: Which exact implication of the original physical target can be settled from the available mathematics?
+harness:
+  provided_capabilities: Codex CLI through sshx, shell, pinned shared source checkouts, and isolated writable research.
+  trust_boundary: repo-prior-exposed; all precedent and numerical evidence may contain errors.
+  decision_ownership: The user owns research scope, parent owns integration/publication, worker owns its independent finding.
+revisions: []
+Provide result and sentinel in the runner's native format. Do not duplicate the parent deliverable or publish.

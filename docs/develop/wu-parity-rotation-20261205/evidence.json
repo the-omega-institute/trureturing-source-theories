@@ -1,0 +1,191 @@
+{
+  "raw_inputs": [
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/author/proof.txt",
+      "sha256": "4224571bfc92615709e12452a7317282e53f843d88e6494d03a28e2ca6e72723",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-20261205/proof.txt"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/author/replay.py",
+      "sha256": "5598576d2c3e922f3a4c6f22b3901e0555f20b7f9fd1210b212a0c0d35050f10",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-20261205/replay.py"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/author/oracle.request.json",
+      "sha256": "5f94ad147550762675725d449b5def1cd6414247853a97a8768b34b854f7284a",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-20261205/oracle.request.json"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/author/oracle.sse",
+      "sha256": "dcc3e8c9689e1a7232ff4dd0a4ea7f40d4e7ada27d1777796c6d834e8cb3fb4e",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-20261205/oracle.sse"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/author/oracle-answer.txt",
+      "sha256": "40c314139ba513a404ef1726eae865d56484e07c395814d5128011108e775bfb",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-20261205/oracle-answer.txt"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/proof.txt",
+      "sha256": "7df074196ab549d09817b64f3ec8d4042973936448b4437318ce7764e94fe926",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/proof.txt"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/check.py",
+      "sha256": "6d0ccb33d323f27fcbda915e2b9c14a08e02305e1a7a65a5fd03021fb3ffd0da",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/check.py"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/check-output.json",
+      "sha256": "65b402fbcddd88459a34a5a5300970a91f292422d22484b99cd94ce5fbca9fd2",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/check-output.json"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/brief.txt",
+      "sha256": "3cb9762835120f97db10bcc7cbfd824086849d0d35d2402f20eee4a5756d09cc",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-parity-rotation-audit-20261205/brief.txt"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/terminal/result.json",
+      "sha256": "f72442831455af4e2ae1be8cb7a924ddc0bcd34a597731c0737fab9c4ffbfd8e",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-parity-rotation-audit-01a1da1d-20261205/attempt-1/result.json"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/terminal/status.json",
+      "sha256": "88b5137bfaa94f18651c0f0e5ffe09429144b3b324c77d218f695df6b6388ac6",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-parity-rotation-audit-01a1da1d-20261205/attempt-1/status.json"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/terminal/completion.sentinel",
+      "sha256": "a4bccf5c13ef5ff8311e59b34d492bc7072a55298723601a6a9c127053aee8fc",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-parity-rotation-audit-01a1da1d-20261205/attempt-1/completion.sentinel"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/audit/terminal/carrier.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "input": "/var/folders/w7/2vgtbgdx5r3fvfw0gj82s1hc0000gp/T/consensus-rnd/sshx/wu-parity-rotation-audit-01a1da1d-20261205/attempt-1/carrier.exit"
+    },
+    {
+      "path": "docs/develop/wu-parity-rotation-20261205/prior/one-corner-real-signed-orbit.txt",
+      "sha256": "0da1ca34c624d4e248224b9cd106626e1e8413bed8013faddf6d51a959cf686a",
+      "input": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/wu-discord-frontier-20261205/one-corner-real-signed-orbit.txt"
+    }
+  ],
+  "source_pins": [
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "revision": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Semigroups/WuParityOrbit.lean",
+      "sha256": "2d99411eafb37b6185193314add76710d9c8fc3148cdf172b22814b4f154a69f",
+      "bytes": 21766
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "revision": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Semigroups/WuParityCoherence.lean",
+      "sha256": "05b79a352c500b3c72b69385b065b42c771fa4095fc686b66a949dc1ef059792",
+      "bytes": 14944
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "revision": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Semigroups/WuAlignedRealPowerOrbit.lean",
+      "sha256": "aefbd709dcb6f20965c05c4c26281315b3db51a258435e4c128921762e5a5485",
+      "bytes": 14605
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "revision": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Semigroups/WuCubicConditionalTensorization.lean",
+      "sha256": "c8b9386d9add6dbeffa21af2b21e636b91e569580993cf2e21cd5a4a8b98747c",
+      "bytes": 33530
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing",
+      "revision": "9421942dbd5dc6c552c260985ac3447ff267ed5b",
+      "path": "D5/S3/Quantum/Matrix/SpectralPower.lean",
+      "sha256": "c7222d9f8d24f68459d7e320208f28a13576f53197a9d476c59b6f27e974e087",
+      "bytes": 2669
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "revision": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_IV.md",
+      "sha256": "a634efb315ce3b92a34d231a4c0fd6e14b499ed560f7e18f16567061c6761430",
+      "bytes": 36364
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "revision": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md",
+      "sha256": "b5545ec6bf9f114a938ef4618297ac93cf031ab5f1ba8f3a9464e99aa20cef40",
+      "bytes": 400899
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "revision": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "path": "docs/develop/theory/ContextualSpacetimeQuantum/WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md",
+      "sha256": "a5663347c8d36839c3ab93d2613a83d40563b8687ba7f778a8933f8bf8bbfa43",
+      "bytes": 75867
+    },
+    {
+      "repository": "/Users/macstudio/omega/trureturing-source-theories",
+      "revision": "79d29999d346bd10620123527cfc1f872f3936d2",
+      "path": "docs/develop/wu-phase-complete-orbit-20261205/povm-frontier/wu-discord-worker-20261205/replay.py",
+      "sha256": "f4fd4468736e79cc0a96b5cbeb56c3a408da5de902932623a1b19565a88b1386",
+      "bytes": 12528
+    }
+  ],
+  "prior_dependency": {
+    "path": "docs/develop/wu-phase-complete-orbit-20261205/povm-frontier/wu-discord-worker-20261205/replay.py",
+    "sha256": "f4fd4468736e79cc0a96b5cbeb56c3a408da5de902932623a1b19565a88b1386",
+    "predecessor_pr": 458
+  },
+  "independent_terminal": {
+    "status": "COMPLETE",
+    "verdict": "propose",
+    "carrier_exit": 0,
+    "scope": "two-mode fixed warm basis; independent inquiry, not a review of the editorial append"
+  },
+  "editorial": {
+    "universal_n_mode_proof_checked": true,
+    "strict_common_axis_and_spectator_lift_checked": true,
+    "finite_checks": {
+      "status": "PASS",
+      "multimode": {
+        "exact_orbit_cases": 18,
+        "modes": [
+          1,
+          2,
+          3
+        ],
+        "singular_and_faithful": true,
+        "earlier_physical_jump_invariance": true,
+        "actual_cold_Gibbs_field": true
+      },
+      "strict_common_axis": {
+        "exact_physical_product_cases": 6,
+        "spectator_lift": true,
+        "warm_vertex": "-4605/5096",
+        "joint_unconstrained_vertex": "-1109805/983528",
+        "strict_gap": "241081/80557568"
+      }
+    }
+  },
+  "runnable": [
+    "python3 -B docs/develop/wu-parity-rotation-20261205/run-author.py (standard library only)",
+    "python3 -m pip install -r docs/develop/wu-parity-rotation-20261205/requirements.txt (for independent/editor replays)",
+    "python3 -B docs/develop/wu-parity-rotation-20261205/run-audit.py",
+    "python3 -B docs/develop/wu-parity-rotation-20261205/editor-replay.py"
+  ],
+  "recorded_diagnostics": "audit/check-output.json high-precision cases are diagnostic; portable entry point reruns the exact algebra only",
+  "normalization": "Wu arXiv:2610.33686v1; Theory III 80-82; all-real volume Definitions 2.1-2.2, Lemma 3.2",
+  "license": "Repository-derived contributions under the repository Apache-2.0 license; cited Wu source retains its arXiv license. No full primary TeX reprint.",
+  "scope": "No Lean, kernel acceptance, full (3.54) sign, or literature-priority claim",
+  "oracle_observation": {
+    "route_model": "oracle/chrono-chatgpt-pro-pool",
+    "observed_model_switcher": "gpt_6_pro",
+    "finish_reason": "stop",
+    "DONE": true
+  }
+}

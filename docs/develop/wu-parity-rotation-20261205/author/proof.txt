@@ -1,0 +1,258 @@
+Exact cold-axis minimization of the original signed Wu deficit
+
+Let the last of n CAR modes be C, and put P=Z^(tensor (n-1)) on
+the preceding modes. Its physical lowering jump is J=P tensor e,
+e=|0><1|. Write T=P tensor Z for total parity. Fix a trace-one
+density rho commuting with T. It may be complex and singular, with
+arbitrary repeated eigenvalues. In particular, when n=2 it is any
+two-corner X state in the physical warm-first basis. Use the actual
+Wu energy deficit
+
+  Delta(rho)=sum_j E_j(rho) - alpha D(rho||tensor_j d_j),
+
+for a finite nonnegative vector of inverse temperatures and real
+p>1. The coefficient alpha is A_p(max_j beta_j) in Wu's conventions.
+For the last mode write t=exp(beta_C/p), r=1/p,
+gamma=pp'/[2(1+t^p)], and d_C=diag(1,t^p)/(1+t^p).
+
+1. Exact minimum over the entire last-mode unitary
+
+For every O in U(2) let rho_O=(I tensor O)rho(I tensor O)*.
+Set v=|O_01|^2, and let s=(Tr_previous rho)_00. Define
+
+  B_a=Tr(rho^a J rho^(1-a) J*),
+  K=Tr(rho^r J rho^(1-r) J).
+
+Here B_(1-r)=Tr(rho^r J* rho^(1-r) J), and by cyclicity K has
+the same value when r and 1-r are exchanged. Put
+
+  F=(gamma(t^p-1)-alpha beta_C)(1-2s),
+  A=1+2|K|,   W=t^(p-1)+t,
+  D0=Delta(rho),
+  D1=F-gamma[ t^(p-1)(A-2B_(1-r))+t(A-2B_r) ],
+  D2=gamma W [ A-B_r-B_(1-r) ].
+
+At each fixed v, the minimum over all physical cold azimuths
+is exactly D0+D1 v+D2 v^2. In particular, when D2>0 the global
+minimum is this polynomial at v equal to -D1/(2D2) clipped to
+[0,1]. When D2=0 the deficit is constant on the full orbit.
+These are formulas for the original signed deficit with its
+actual marginals and physical jumps.
+
+2. Physical calculation of the two coefficients
+
+For every earlier mode its physical jump commutes with I tensor O,
+so its entire energy is invariant. The full entropy is invariant.
+The actual cold marginal of rho commutes with Z by taking the
+preceding-mode trace of T rho T=rho. Therefore the new physical
+cold zero occupation is s+(1-2s)v. Its linear Gibbs entropy field
+has slope beta_C(1-2s). The last energy's affine contribution has
+slope gamma(t^p-1)(1-2s).
+
+Write the conjugated lowering jump in the original frame as
+
+  (I tensor O*) J (I tensor O) = h T + a J + b J*.
+
+The matrix O* e O has trace zero, and unitarity gives
+|h|^2=v(1-v), |a|=1-v and |b|=v. The mixed trace between the
+first term and either last term vanishes. Its argument inside
+the trace changes sign under conjugation by T, which commutes
+with both powers of rho and anticommutes with J and J*. The
+diagonal term has mixed trace mass Tr rho=1. The remaining
+two cross terms are conjugates, so the entire mixed trace is
+
+  v(1-v)+(1-v)^2 B_r+v^2 B_(1-r)+2 Re(a conjugate(b) K).
+
+This identity also holds replacing r by 1-r. The coefficients
+of the two trace terms in the energy are negative and their
+sum is -gamma W. At fixed v both are minimized together by
+maximizing the real part. A concrete realizing SU(2) matrix is
+
+  [[sqrt(1-v), -exp(-i chi) sqrt(v)],
+   [exp(i chi) sqrt(v), sqrt(1-v)]].
+
+Here a=1-v and b=-exp(2i chi)v, so the maximum real part is
+v(1-v)|K|. In the interior when K is nonzero the maximizing
+relative phase is exactly a conjugate(b) K=|a b K|. When K
+vanishes all azimuths attain the cold minimum. Substituting
+the attained mixed traces in the Wu formula proves the stated
+quadratic, with all equalities valid at zero eigenvalues by
+positive-power functional calculus.
+
+3. Curvature and the degenerate case
+
+In an eigenbasis of rho, apply x^r y^(1-r)<=r x+(1-r)y
+to all terms in B_r+B_(1-r). The squared-entry matrices of
+J and J* sum to a doubly stochastic matrix because
+JJ*+J*J=I. Their weighted sum is consequently at most Tr rho=1.
+Equality holds exactly when all nonzero jump elements connect
+equal eigenvalues, which is equivalent to [rho,J]=0. Therefore
+D2>=0. If D2=0 then the same commutation holds and K=0.
+Indeed, commutation yields K=Tr(rho J^2)=0 and
+B_r=Tr(rho JJ*)=Tr(rho J*J)=B_(1-r)=1/2 by cyclicity.
+In particular s=1/2 and D1=0. Conversely these commutation
+conditions imply D2=0. The minimizer is otherwise unique in v.
+
+There is a quantitative scale in the phase correction as well.
+The operator J+exp(i eta)J* is unitary for every eta. Choose eta
+to maximize its mixed trace and apply the same scalar bound to
+its doubly stochastic squared-entry matrix. This gives
+B_r+B_(1-r)+2|K|<=1, hence
+
+  D2 >= 4 gamma W |K|.
+
+This bound has the indicated plus sign from optimizing the phase
+in the negative term of the energy. Equality holds precisely when
+rho commutes with a maximizing unitary J+exp(i eta)J*. The bound
+is attained with |K|>0 in the faithful two-mode example with all
+diagonals 1/4 and two real corners k,-k for 0<k<1/4. The state is
+I/4-k Y tensor Y, commutes with J+J*=Z tensor X, and has K>0 by
+the two-block calculation in Section 4.
+
+The endpoint ordering has a separate exact description. The sum
+D1+D2 is
+
+  F+gamma(t^(p-1)-t)(B_(1-r)-B_r),
+
+independent of K. At positive curvature the optimum is therefore
+the clipped value 1/2-(D1+D2)/(2D2). At beta_C=0 the sum is zero
+and the unique optimal v is 1/2. At fixed occupation and fixed
+B_r,B_(1-r), increasing |K| increases D2 linearly and brings the
+optimal v weakly toward 1/2. The azimuth
+correction lowers the minimum pointwise by 2 gamma W |K| v(1-v).
+
+4. Two physical corners and the one-corner antecedent
+
+In the two-mode case order the parity blocks as (00,11) and
+(01,10). Put k=rho_00,11 and l=rho_01,10. Let
+L_a^even and L_a^odd denote the divided differences of x^a on
+the two corresponding block eigenvalues. When a block is
+scalar its corner vanishes and the off-diagonal power is zero.
+Direct expansion of J gives
+
+  K= -conjugate(k) l [L_r^even L_(1-r)^odd
+                                  +L_(1-r)^even L_r^odd].
+
+One may equivalently compute this from literal matrix power
+entries, which also covers the zero scalar block. Thus the exact
+azimuth depends on the relative phase of the two complex corners.
+If either corner vanishes the phase term vanishes, recovering the
+earlier one-corner formula. The derived result optimizes the
+physical last mode at fixed initial parity-block density. In
+the full signed Wu question that density and possible gauge
+rotations of its preceding modes vary as well.
+
+The energy formula and normalization are from Wu, arXiv:2610.33686v1,
+(3.54)–(3.55), and Theory WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING
+Lemma 3.2. The rational one-corner cold orbit is in Theory continuation IV
+of WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER at 79d29999d346bd.
+
+5. Faithful cubic witness with indispensable azimuth
+
+Take the four roots (3/40,1,1/8,2), cubed and normalized. Rotate
+the (00,11) and (01,10) planes before the cold unitary by the rational
+rotations with parameters 1/100 and 3/100. Here the rotation has
+cosine (1-u^2)/(1+u^2) and signed sine 2u/(1+u^2) in the conventions
+of replay.py. This leaves all four joint eigenvalues strictly
+positive. Use the original cubic temperatures (2,16) of Theory IV.
+The exact replay gives
+
+  247/10^6 < v_min < 249/10^6,
+  8/10^9 < Delta(rho)-min_O Delta(rho_O) < 9/10^9,
+  0.0015373711646266063212 < min_O Delta(rho_O)
+                           < 0.0015373711646266063213.
+
+For the opposite azimuth, substituting 1-2|K| for A gives a
+positive linear coefficient and nonnegative quadratic coefficient.
+Its minimum is exactly at v=0. This supplies a case where the
+optimal cold angle is strictly interior and depends on the
+relative phase.
+
+One can realize the phase difference at the exact same actual
+marginals and joint spectrum. First conjugate the seed by
+diagonal warm and cold phases that fix the (00,11) corner and
+negate the (01,10) corner. For example the two one-particle
+phases pi/2 and -pi/2 have the required sum and difference.
+The seed marginal diagonals, joint spectrum and both seed
+energies are invariant under these physical phase changes.
+Then apply the SAME last-mode O at the minimizing v, with the
+original maximizing azimuth, to both seeds. The rotated states
+have identical actual marginals and joint spectrum. Their
+deficits differ by the strictly positive quantity
+4 gamma W |K| v(1-v). Each is a genuine signed Wu state.
+
+In fact the full interval between these extrema is attained
+continuously by varying the relative phase of the two corners
+at the same fixed O and v. Both seed marginals and seed parity
+block spectra remain fixed. In the two-mode X class, fixing
+these marginals and the two assigned parity block spectra also
+fixes the four diagonal entries (the block traces give the
+fourth linear equation) and both corner magnitudes (by the
+block determinants). The entire deficit interval across these
+fixed data is therefore centered at the zero cross-term value
+and has half-width 2 gamma W |K| v(1-v).
+
+6. Exact strict coupling of the warm jump and the cold parity axis
+
+The shared warm axis matters even for a faithful diagonal product
+seed. Use cubic p=3 with (t_w,t_c)=(2,16), warm eigenvalues
+512/513 and 1/513, and cold seed I/2. This gives an exact strict
+gap between the joint physical minimum of the full deficit and
+the sum of the separately minimized warm and cold contributions.
+
+For a physical warm unitary U let x be the Z-coordinate of
+U* Z U in the warm seed eigenbasis, so x is in [-1,1]. Every x
+is attained. The actual warm zero occupation is (1+m x)/2, where
+m=511/513. The cold marginal is always flat. Since the state is
+a product, the Gibbs relative entropy separates exactly, so put
+the warm entropy term in F_w and the cold entropy term in F_c.
+At r=1/3 the two directed warm cross weights are B=8/513 and
+C=64/513. Let G=B+C. In the warm mixed traces the squared diagonal
+modulus of U*eU is (1-x^2)/4 and the squared off-diagonal moduli
+are (1+x)^2/4 and (1-x)^2/4. Substitution gives
+
+  F_w(x) = const_w + L x + A_w x^2,
+  L = [m(gamma_w(t_w^p-1)-alpha beta_w)
+         -gamma_w(t_w^(p-1)-t_w)(C-B)]/2 = 4605/7904,
+  A_w = gamma_w(t_w^(p-1)+t_w)(1-G)/4 = 49/152.
+
+The notation A_w here denotes this coefficient of x^2.
+It is unrelated to Wu's one-mode logarithmic Sobolev coefficient.
+For the physical cold jump the warm factor is U* Z U. The warm
+mixed moment of this factor is
+
+  Tr(tau_w^r (U* Z U) tau_w^(1-r) (U* Z U))
+       = x^2+(1-x^2)G.
+
+The cold mixed moment is 1/2 from I/2 in either direction. Thus
+
+  F_c(x)=const_c - T x^2,
+  T=gamma_c(t_c^(p-1)+t_c)(1-G)/2=294/4579.
+
+Separately, F_w is minimized at the interior point -4605/5096,
+and F_c is minimized at both poles. The physical sum has quadratic
+coefficient A_w-T>0 and vertex -1109805/983528 below -1,
+so its unique minimizing warm polar coordinate is x=-1.
+Consequently
+
+  min_x (F_w(x)+F_c(x)) - min F_w - min F_c
+     = A_w (1-4605/5096)^2
+     = 241081/80557568 > 0.
+
+In the relaxed sum the same physical warm axis is effectively
+used at two distinct values. The exact positive gap uses the
+actual cold Jordan-Wigner factor and entropy normalization. A
+cold unitary has no effect on this product example.
+
+7. Scope of the Pro response
+
+The terminal Pro response correctly identified the exact gauge
+constraint U* Z U=(U* e U)(U* e U)*-(U* e U)*(U* e U).
+Its displayed general conjugated cold jump in equation (2)
+omits the diagonal term h Z. At an equatorial angle the omitted
+entry has modulus 1/2, and the proposed matrix is then invertible,
+whereas the actual conjugated lowering jump has rank one. The
+associated affine occupations and claimed polar formula therefore
+do not compute the original deficit. Sections 1-6 derive the
+physical formulas independently and exhibit a strict gap in the
+common positive-temperature instance.

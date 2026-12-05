@@ -308,3 +308,177 @@ The new substantive proof targets for [Requests #1256](https://github.com/the-om
 The general faithful original signed Wu deficit, the full arbitrary-sign/multimode (3.54), and Conjecture 3.14 remain open. Both finite signed fixtures here have positive actual deficit. The measured warm information estimates, phase decisions and recovery obstructions do not settle that remaining general sign.
 
 ## 追加锚（本行以下为增补区）
+
+## 196. Exact parity-commuting last-mode rotation: physical conventions
+
+This append follows §§187–195 at Theory PR [#458](https://github.com/the-omega-institute/trureturing-source-theories/pull/458), merge `79d29999d346bd10620123527cfc1f872f3936d2`. It preserves every predecessor byte, atom and context version. Theory III §§81–82 already give a general complex one-site quadratic and sphere solver. The local one-corner antecedent is the independently checked orbit in Theorem 189.2; the explicit two-corner cross coefficient, sharp phase-curvature structure and strict shared-axis gap below specialize and extend these inputs. The [author proof](../../wu-parity-rotation-20261205/author/proof.txt) and its replay are retained unedited. The new results optimize the original physical deficit on the stated orbit; the general sign in Wu (3.54) remains outstanding.
+
+Fix any finite $n\ge1$, real $p>1$, $p'=p/(p-1)$, and finite $\beta_j\ge0$. Put $r=1/p$, $t_j=e^{\beta_j/p}$, $\gamma_j=pp'/[2(1+t_j^p)]$, $d_j=\operatorname{diag}(1,t_j^p)/(1+t_j^p)$, $D=\bigotimes_jd_j$, and $\alpha=A_p(\max_j\beta_j)$, where
+
+$$
+A_p(b)=\frac{pp'\sinh(b/(2p))\sinh(b/(2p'))}{b\sinh(b/2)}\quad(b>0),\qquad A_p(0)=\tfrac12.
+$$
+
+Use the actual occupation CAR jumps $J_j=Z^{\otimes(j-1)}\otimes e\otimes I^{\otimes(n-j)}$, $e=|0\rangle\langle1|$, $Z=\operatorname{diag}(1,-1)$, and total parity $T=Z^{\otimes n}$. For a trace-one positive semidefinite $\rho$, define
+
+$$
+\begin{aligned}
+E_j(\rho)&=\gamma_j\left[\operatorname{Tr}\rho(t_j^pJ_jJ_j^\ast+J_j^\ast J_j)
+-t_j^{p-1}\operatorname{Tr}(\rho^{1-r}J_j\rho^rJ_j^\ast)
+-t_j\operatorname{Tr}(\rho^rJ_j\rho^{1-r}J_j^\ast)\right],\\
+\Delta(\rho)&=\sum_jE_j(\rho)-\alpha D_{\rm rel}(\rho\Vert D).
+\end{aligned}
+$$
+
+These are Wu v1 (3.54)–(3.55) in ordinary-trace density coordinates, as in [the real-power normalization, Definitions 2.1–2.2 and Lemma 3.2](WU_ALL_REAL_REPEATED_MIDDLE_AND_FOUR_ROOT_THICKENING.md): take $M=\rho^{1/p}$, $\operatorname{Tr}M^p=1$, and $X=D^{-1/(2p)}MD^{-1/(2p)}\ge0$. The directed cell expansion gives the displayed energy, in any mode count, because each jump has the same source/target Gibbs ratio. All logarithms are natural; $0^a=0$ for $a>0$ and $0\log0=0$. Thus arbitrary ranks, complex entries and repeated eigenvalues are included. No ordering of the temperatures is needed. Denote the last mode by $C$, and abbreviate $J=J_n$, $t=t_n$, $\gamma=\gamma_n$, $W=t^{p-1}+t$.
+
+## 197. Exact azimuth elimination and last-mode minimum
+
+**Theorem 197.1 (parity-commuting physical last-mode minimum).** Suppose $[\rho,T]=0$. For $O\in U(2)$ put $\rho_O=(I\otimes O)\rho(I\otimes O)^\ast$, $v=|O_{01}|^2$, and $s=(\operatorname{Tr}_{1,\ldots,n-1}\rho)_{00}$. Define
+
+$$
+\begin{gathered}
+B=\operatorname{Tr}(\rho^rJ\rho^{1-r}J^\ast),\quad
+C=\operatorname{Tr}(\rho^{1-r}J\rho^rJ^\ast),\quad
+K=\operatorname{Tr}(\rho^rJ\rho^{1-r}J),\\
+F=[\gamma(t^p-1)-\alpha\beta_n](1-2s),\quad A=1+2|K|,\\
+D_0=\Delta(\rho),\qquad
+D_1=F-\gamma\{t^{p-1}(A-2C)+t(A-2B)\},\qquad
+D_2=\gamma W(A-B-C).
+\end{gathered}
+$$
+
+At each fixed $v\in[0,1]$, $\min_O\Delta(\rho_O)=D_0+D_1v+D_2v^2$, with the minimum taken over the physical azimuths at that $v$. If $D_2>0$, the global minimum is this polynomial at $v_*=\min(1,\max(0,-D_1/(2D_2)))$, uniquely in $v$. If $D_2=0$, the deficit is constant on the entire last-mode orbit. In an interior nonzero-$K$ case, attainment is exactly the phase condition $a\overline bK=|abK|$ below; at the endpoints or $K=0$ every azimuth attains the fixed-$v$ minimum.
+
+Proof. Every earlier physical $J_j$ commutes with $I\otimes O$, so its full energy is invariant. Taking the previous-mode trace of $T\rho T=\rho$ shows the actual last marginal commutes with $Z$. Its rotated zero occupation is exactly $s+(1-2s)v$. All earlier marginals and the joint entropy are invariant. Hence the relative entropy increases by $\beta_n(1-2s)v$, and the affine last-energy term increases by $\gamma(t^p-1)(1-2s)v$.
+
+The literal conjugated jump is
+
+$$
+(I\otimes O)^\ast J(I\otimes O)=hT+aJ+bJ^\ast,\qquad
+|h|^2=v(1-v),\quad |a|=1-v,\quad |b|=v.
+$$
+
+Conjugating a trace by $T$ kills the mixed terms between $T$ and $J$ or $J^\ast$. The $T,T$ mixed trace is $\operatorname{Tr}\rho=1$. Cyclicity identifies $\operatorname{Tr}(\rho^rJ^\ast\rho^{1-r}J)=C$ and identifies $K$ with its $r\leftrightarrow1-r$ version. Thus the first directed mixed trace becomes
+
+$$
+v(1-v)+(1-v)^2B+v^2C+2\operatorname{Re}(a\overline bK),
+$$
+
+and the other exchanges $B,C$ with the same cross term. Their negative coefficients sum to $-\gamma W$. Both are therefore optimized by maximizing the real part. Every required phase is realized by
+
+$$
+O=\begin{pmatrix}\sqrt{1-v}&-e^{-i\chi}\sqrt v\\e^{i\chi}\sqrt v&\sqrt{1-v}\end{pmatrix},
+\quad a=1-v,\quad b=-e^{2i\chi}v,
+$$
+
+choosing $2\chi=\arg K+\pi$ when $K\ne0$. The attained real part is $v(1-v)|K|$. Substitution proves the quadratic; §198 proves its curvature and degenerate clauses. All arguments use positive powers, so zero eigenvalues introduce no inverse or support restriction. $\square$
+
+## 198. Sharp curvature, equality and endpoint order
+
+**Theorem 198.1 (sharp phase-curvature bound and degeneracy).** In Theorem 197.1,
+
+$$
+B+C+2|K|\le1,\qquad D_2\ge4\gamma W|K|\ge0.
+$$
+
+Equality in the first inequality, equivalently in the sharp curvature bound, holds precisely when $\rho$ commutes with a maximizing unitary $V_\eta=J+e^{i\eta}J^\ast$, where $\operatorname{Re}(e^{-i\eta}K)=|K|$. Moreover $D_2=0$ holds exactly when $[\rho,J]=0$; then $K=0$, $B=C=s=1/2$ and $D_1=0$. Sharpness with $|K|>0$ occurs for every $p>1$ on the faithful two-mode states $\rho=I/4-kY\otimes Y$, $0<k<1/4$, with corners $k,-k$ and $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$.
+
+Proof. For any unitary $V$, diagonalize $\rho$ and apply $x^ry^{1-r}\le rx+(1-r)y$ to $\sum_{i,j}\lambda_i^r\lambda_j^{1-r}|V_{ij}|^2$. Both squared-entry sums are one, so the result is at most $\operatorname{Tr}\rho=1$. Since $0<r<1$, equality holds exactly when every nonzero $V_{ij}$ connects equal eigenvalues, that is, $[\rho,V]=0$, including zero eigenvalues. The CAR identities $J^2=0$ and $JJ^\ast+J^\ast J=I$ make $V_\eta$ unitary, and its mixed trace is $B+C+2\operatorname{Re}(e^{-i\eta}K)$. Maximizing proves the bound and its equality assertion.
+
+The same scalar argument applied to the combined squared entries of $J,J^\ast$ gives $B+C\le1$, with equality exactly when $[\rho,J]=0$: the combined row and column sums are one. Since $D_2=\gamma W(1-B-C+2|K|)$, zero curvature forces this commutation and $K=0$. Conversely commutation gives $K=\operatorname{Tr}(\rho J^2)=0$, and cyclicity gives $B=C=1/2$. Also $s=\operatorname{Tr}(\rho JJ^\ast)=1/2$, proving $D_1=0$ and full-orbit constancy. In the faithful sharpness example, $\rho$ commutes with $V_0=Z\otimes X$, and the two-block formula in §199 gives $K>0$, proving equality with a nonzero cross coefficient. $\square$
+
+**Corollary 198.2 (endpoint order and phase effect).** The endpoint difference is
+
+$$
+D_1+D_2=F+\gamma(t^{p-1}-t)(C-B),
+\qquad
+v_*=\operatorname{clip}_{[0,1]}\left(\frac12-\frac{D_1+D_2}{2D_2}\right)\quad(D_2>0).
+$$
+
+It is independent of $K$. At $\beta_n=0$ the positive-curvature optimum is $v_*=1/2$. Relative to deleting the cross term, the exact fixed-$v$ minimum decreases by $2\gamma W|K|v(1-v)$. At fixed $s,B,C$ this brings the optimal $v$ weakly toward $1/2$ as $|K|$ increases.
+
+Proof. Add the two coefficients, then complete the square. The deleted-cross polynomial has $A=1$; subtraction gives the stated improvement. $\square$
+
+## 199. Two physical corners and the exact shared-marginal phase interval
+
+**Proposition 199.1 (two-corner cross coefficient and complete phase range).** For two modes, write $\rho$ in physical warm-first order $00,01,10,11$, with parity blocks $(00,11)$ and $(01,10)$, and corners $k=\rho_{00,11}$, $\ell=\rho_{01,10}$. Let $L_a^e,L_a^o$ be the divided differences of $x^a$ on the eigenvalues of the even and odd blocks. Then
+
+$$
+K=-\overline k\ell\,[L_r^eL_{1-r}^o+L_{1-r}^eL_r^o].
+$$
+
+For a scalar zero block use its zero off-diagonal matrix-power entry directly rather than an undefined derivative. If either corner vanishes, $K=0$, recovering the one-corner antecedent. Writing the four diagonal entries as $a,b,c,d$ in occupation order, equality in Theorem 198.1 is exactly $a=b$, $c=d$, $|k|=|\ell|$, while $D_2=0$ is exactly $\rho=\operatorname{diag}(a,a,c,c)$. Fix the actual two seed marginals, the two assigned parity-block spectra, and one physical last-mode $O$ with parameter $v$. Across all such seeds, the actual rotated marginals and joint spectrum agree, and their full deficits fill exactly the interval of half-width $2\gamma W|K|v(1-v)$ centered at the zero-cross value. In particular the full interval width is $4\gamma W|K|v(1-v)$.
+
+Proof. Direct expansion of $\operatorname{Tr}(\rho^rJ\rho^{1-r}J)$ gives the displayed expression, or its literal matrix-entry form at a zero block. The direct commutator condition $[\rho,J+\xi J^\ast]=0$, $|\xi|=1$, is $a=b$, $c=d$, $\ell=-\xi k$, giving the equality sets. The sharp trace bound also makes every fixed-phase quadratic convex: its curvature is $\gamma W[1-B-C-2\operatorname{Re}(\eta K)]\ge0$, where $|\eta|=1$. The marginal diagonals, total trace and one parity-block trace determine the four diagonal entries. The block determinants then fix $|k|,|\ell|$, so every diagonal entry of both powers, $s,B,C$ and $|K|$ is fixed. The seed energies and entropy are also fixed: the directed mixed traces of both physical jumps use only those diagonal power entries. Independent local diagonal phases vary the relative phase of $k,\ell$ through a full circle while preserving these data. Applying the same $O$ leaves the warm marginal unchanged and conjugates the same cold marginal, so both actual output marginals agree throughout. Theorem 197.1's unoptimized cross term is $-2\gamma W\operatorname{Re}(a\overline bK)$, whose range is exactly the claimed interval. This is a phase range at fixed assigned block spectra and fixed $O$, not an optimization over unrelated marginals. $\square$
+
+## 200. Faithful cubic fixture with an indispensable azimuth
+
+**Proposition 200.1 (positive original deficit and strict interior angle).** Let $p=3$, $(t_w,t_c)=(2,16)$, with four positive roots $(3/40,1,1/8,2)$ cubed and normalized by their cube sum. Before the cold unitary, conjugate the even and odd planes by the rational rotations $R(u)=\left(\begin{smallmatrix}(1-u^2)/(1+u^2)&-2u/(1+u^2)\\2u/(1+u^2)&(1-u^2)/(1+u^2)\end{smallmatrix}\right)$ at $u=1/100,3/100$ respectively. For this faithful physical density,
+
+$$
+\frac{247}{10^6}<v_*<\frac{249}{10^6},\qquad
+\frac8{10^9}<\Delta(\rho)-\min_O\Delta(\rho_O)<\frac9{10^9},
+$$
+
+and the actual minimum satisfies
+
+$$
+0.0015373711646266063212<\min_O\Delta(\rho_O)<0.0015373711646266063213.
+$$
+
+For the opposite azimuth the minimum is uniquely at $v=0$. The phase-extreme states at $v_*$ have identical actual marginals and joint spectrum but distinct original deficits, separated by $4\gamma W|K|v_*(1-v_*)>0$.
+
+Proof. The [unaltered author replay](../../wu-parity-rotation-20261205/author/replay.py) computes both powers, both literal jumps, rational $B,C,K,F,D_1,D_2$, and $v_*=-D_1/(2D_2)$. It proves the first two bounds by rational inequalities. Its actual energy evaluation and outward rational logarithm intervals prove the displayed minimum bounds, not merely its positivity. Here $K>0$. Replacing $A=1+2|K|$ by $1-2|K|$ for the opposite azimuth gives strictly positive linear coefficient and nonnegative curvature, so its minimum is at zero. Apply Proposition 199.1 for the shared-marginal statement. Explicitly the local one-particle phases $\pi/2,-\pi/2$ fix the even corner and negate the odd corner; the same optimizing $O$ then realizes the opposite extreme. The replay has been rerun, with its dependency resolved against the exact existing #458 archive. $\square$
+
+## 201. Strict common warm-axis gap and its spectator lift
+
+**Theorem 201.1 (strict physical shared-axis gap).** For cubic $p=3$, $(t_w,t_c)=(2,16)$, use the faithful physical product seed $\tau_w\otimes I/2$, $\tau_w=\operatorname{diag}(512,1)/513$. Allow every warm $U\in U(2)$ and every cold unitary. Write $x\in[-1,1]$ for the $Z$ coordinate of $U^\ast ZU$ in this seed eigenbasis; every $x$ is attained. Split the original product deficit as $F_w=E_w-\alpha D_{\rm rel}(U\tau_wU^\ast\Vert d_w)$ and $F_c=E_c-\alpha D_{\rm rel}(I/2\Vert d_c)$. Then
+
+$$
+F_w(x)=c_w+Lx+A_wx^2,\quad F_c(x)=c_c-T_cx^2,\qquad
+L=\frac{4605}{7904},\quad A_w=\frac{49}{152},\quad T_c=\frac{294}{4579},
+$$
+
+and the exact strict relaxation gap is
+
+$$
+\min_x(F_w+F_c)-\min_xF_w-\min_xF_c
+=A_w\left(1-\frac{4605}{5096}\right)^2
+=\frac{241081}{80557568}>0.
+$$
+
+The separate warm optimum has $x=-4605/5096$, whereas the physical sum is uniquely minimized in polar coordinate at $x=-1$. A cold unitary has no effect. For every $n\ge2$, prepend $n-2$ maximally mixed spectators at $\beta_j=0$, and place these warm and cold modes last. The same gap holds over product local rotations, with the spectators remaining flat and the physical CAR parity strings retained.
+
+Proof. Put $m=511/513$, $B_w=8/513$, $C_w=64/513$, $G=B_w+C_w$. The actual warm zero occupation is $(1+mx)/2$. The squared diagonal modulus of $U^\ast eU$ is $(1-x^2)/4$ and its directed off-diagonal squared moduli are $(1+x)^2/4,(1-x)^2/4$. Substitute these into the two directed warm mixed traces and retain the Gibbs field. This gives
+
+$$
+L=\frac{m[\gamma_w(t_w^p-1)-\alpha\beta_w]-\gamma_w(t_w^{p-1}-t_w)(C_w-B_w)}2,
+\qquad A_w=\frac{\gamma_w(t_w^{p-1}+t_w)(1-G)}4.
+$$
+
+In these units $\gamma_w=1/4$, $\alpha\log2=255/1456$, $\beta_w=3\log2$, and the displayed fractions follow. The notation $A_w$ here is only the quadratic coefficient, not Wu's one-mode logarithmic Sobolev coefficient.
+
+The physical cold jump contains the same warm axis: in the seed frame it is $(U^\ast ZU)\otimes e$, and
+
+$$
+\operatorname{Tr}\bigl(\tau_w^r(U^\ast ZU)\tau_w^{1-r}(U^\ast ZU)\bigr)=x^2+(1-x^2)G.
+$$
+
+The flat cold factor gives $1/2$ in either directed mixed trace, its occupation is $1/2$, and its entropy field is constant. Thus $T_c=\gamma_c(t_c^{p-1}+t_c)(1-G)/2=294/4579$. Here $A_w-T_c>0$, and the unconstrained vertex of the sum is $-L/[2(A_w-T_c)]=-1109805/983528<-1$, proving its endpoint minimum. The separate warm vertex is interior, and $F_c$ is minimized at both poles. Subtract the minima to obtain the exact gap.
+
+For the lift, each flat spectator contributes mixed moment $\operatorname{Tr}((I/2)^rZ(I/2)^{1-r}Z)=1$. The earlier zero-temperature jumps commute with the product state, hence have zero energy, and the spectators have zero relative entropy to their flat Gibbs states. Both active energies and entropy terms are consequently exactly the two-mode quantities. This proves the lift for every $n$ without a dimension-dependent approximation. The statement concerns these product local rotations, not arbitrary entangling rotations of the preceding modes. $\square$
+
+## 202. Sources, separate evidence and remaining sign
+
+Wu, [arXiv:2610.33686v1, Theorem 3.1 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3), retains credit for the signed problem, normalization, coefficient and one-mode theorem. The repository normalization cited in §196 and the one-corner Theorem 189.2 at #458 are the checked local antecedents. The general one-site sphere solver in Theory III §§81–82 retains its antecedent status. The explicit $n$-mode parity-commuting quadratic, two-corner phase range and strict shared-axis deductions are `repo-derived`; no exhaustive literature-priority claim is made.
+
+Proof credit for the general last-mode formula, faithful cubic fixture and strict gap belongs to the supplied author task `wu-parity-rotation-20261205`. The separate native sshx inquiry `wu-parity-rotation-audit-01a1da1d-20261205` reached a genuine `COMPLETE` terminal with carrier exit zero and verdict `propose`, reporting a complete scoped independent two-corner proof in a fixed warm basis, not an approval of this later editorial append. Its [proof](../../wu-parity-rotation-20261205/audit/proof.txt), original checker, recorded output and native terminal envelope are preserved separately. It independently derives the same real-$p$ two-mode coefficients, phase and equality conditions, and isolates the interior sign obligation. Its symbolic identities and 108 exact signed rational cases have been rerun through the portable entry point; its 500 high-precision orbit identities and 100 attained minima remain explicitly diagnostic evidence. The editor integrated those supported fixed-basis conclusions and directly checked the general $n$-mode parity proof and the strict common-axis lift, which are outside that inquiry’s stated two-mode scope. No new worker or review seat was dispatched, and no blind multi-model consensus is claimed.
+
+The unedited [Oracle SSE](../../wu-parity-rotation-20261205/author/oracle.sse), request and parsed answer have observed model `gpt_6_pro`, terminal `stop` and `[DONE]`. Its structural observation $U^\ast ZU=(U^\ast eU)(U^\ast eU)^\ast-(U^\ast eU)^\ast(U^\ast eU)$ is valid and explains the shared-axis constraint. Its displayed equation (2) omits the necessary diagonal $hZ$ term and misnormalizes the conjugated lowering jump: at an equatorial angle its displayed off-diagonal matrix is invertible, while an actual conjugate of $e$ has rank one. Consequently its subsequent affine occupation and polar formula do not calculate the original physical deficit. Only the checked shared-axis direction is used; the physical minimization and strict gap above are independently derived.
+
+The [evidence manifest and runnable instructions](../../wu-parity-rotation-20261205/evidence.json) bind raw inputs, prior dependency bytes, read-only source comparisons and exact outputs. The author replay uses Python's standard library and the existing #458 rational-interval module, reached by a small relative forwarding module; the original replay bytes are unchanged. The portable independent replay entry point and editor's finite $n=1,2,3$ CAR calculations use SymPy and mpmath as specified in the archive. The editor directly checked the universal parity argument and the exact strict product/spectator lift. Finite checks supplement those proofs; decimal diagnostic agreement is not a universal certificate. Main was inspected read only at `9421942dbd5dc6c552c260985ac3447ff267ed5b`. Existing `WuParityOrbit`, `WuParityCoherence`, `WuAlignedRealPowerOrbit`, `WuCubicConditionalTensorization` and `Matrix/SpectralPower` supply prior orbit and matrix context, not formal coverage of these new targets.
+
+The substantive new proof candidates for [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) are Theorems 197.1 and 198.1, Corollary 198.2, Propositions 199.1 and 200.1, and Theorem 201.1, with exact atom IDs supplied by native scoped ingestion. On an interior positive-curvature branch, the still-needed sign inequality is $4D_2D_0\ge D_1^2$; the exact minimizer does not prove it universally. These are mathematical prose and exact finite replay results, not Lean/kernel or official Wu acceptance. The general faithful signed deficit, full arbitrary-sign/multimode (3.54), and Conjecture 3.14 remain open; optimizing this fixed last-mode orbit does not establish their sign.
+
+## 追加锚（本行以下为增补区）

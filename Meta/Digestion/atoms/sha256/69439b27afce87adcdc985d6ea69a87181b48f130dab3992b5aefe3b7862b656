@@ -1,0 +1,36 @@
+**Theorem 201.1 (strict physical shared-axis gap).** For cubic $p=3$, $(t_w,t_c)=(2,16)$, use the faithful physical product seed $\tau_w\otimes I/2$, $\tau_w=\operatorname{diag}(512,1)/513$. Allow every warm $U\in U(2)$ and every cold unitary. Write $x\in[-1,1]$ for the $Z$ coordinate of $U^\ast ZU$ in this seed eigenbasis; every $x$ is attained. Split the original product deficit as $F_w=E_w-\alpha D_{\rm rel}(U\tau_wU^\ast\Vert d_w)$ and $F_c=E_c-\alpha D_{\rm rel}(I/2\Vert d_c)$. Then
+
+$$
+F_w(x)=c_w+Lx+A_wx^2,\quad F_c(x)=c_c-T_cx^2,\qquad
+L=\frac{4605}{7904},\quad A_w=\frac{49}{152},\quad T_c=\frac{294}{4579},
+$$
+
+and the exact strict relaxation gap is
+
+$$
+\min_x(F_w+F_c)-\min_xF_w-\min_xF_c
+=A_w\left(1-\frac{4605}{5096}\right)^2
+=\frac{241081}{80557568}>0.
+$$
+
+The separate warm optimum has $x=-4605/5096$, whereas the physical sum is uniquely minimized in polar coordinate at $x=-1$. A cold unitary has no effect. For every $n\ge2$, prepend $n-2$ maximally mixed spectators at $\beta_j=0$, and place these warm and cold modes last. The same gap holds over product local rotations, with the spectators remaining flat and the physical CAR parity strings retained.
+
+Proof. Put $m=511/513$, $B_w=8/513$, $C_w=64/513$, $G=B_w+C_w$. The actual warm zero occupation is $(1+mx)/2$. The squared diagonal modulus of $U^\ast eU$ is $(1-x^2)/4$ and its directed off-diagonal squared moduli are $(1+x)^2/4,(1-x)^2/4$. Substitute these into the two directed warm mixed traces and retain the Gibbs field. This gives
+
+$$
+L=\frac{m[\gamma_w(t_w^p-1)-\alpha\beta_w]-\gamma_w(t_w^{p-1}-t_w)(C_w-B_w)}2,
+\qquad A_w=\frac{\gamma_w(t_w^{p-1}+t_w)(1-G)}4.
+$$
+
+In these units $\gamma_w=1/4$, $\alpha\log2=255/1456$, $\beta_w=3\log2$, and the displayed fractions follow. The notation $A_w$ here is only the quadratic coefficient, not Wu's one-mode logarithmic Sobolev coefficient.
+
+The physical cold jump contains the same warm axis: in the seed frame it is $(U^\ast ZU)\otimes e$, and
+
+$$
+\operatorname{Tr}\bigl(\tau_w^r(U^\ast ZU)\tau_w^{1-r}(U^\ast ZU)\bigr)=x^2+(1-x^2)G.
+$$
+
+The flat cold factor gives $1/2$ in either directed mixed trace, its occupation is $1/2$, and its entropy field is constant. Thus $T_c=\gamma_c(t_c^{p-1}+t_c)(1-G)/2=294/4579$. Here $A_w-T_c>0$, and the unconstrained vertex of the sum is $-L/[2(A_w-T_c)]=-1109805/983528<-1$, proving its endpoint minimum. The separate warm vertex is interior, and $F_c$ is minimized at both poles. Subtract the minima to obtain the exact gap.
+
+For the lift, each flat spectator contributes mixed moment $\operatorname{Tr}((I/2)^rZ(I/2)^{1-r}Z)=1$. The earlier zero-temperature jumps commute with the product state, hence have zero energy, and the spectators have zero relative entropy to their flat Gibbs states. Both active energies and entropy terms are consequently exactly the two-mode quantities. This proves the lift for every $n$ without a dimension-dependent approximation. The statement concerns these product local rotations, not arbitrary entangling rotations of the preceding modes. $\square$
+

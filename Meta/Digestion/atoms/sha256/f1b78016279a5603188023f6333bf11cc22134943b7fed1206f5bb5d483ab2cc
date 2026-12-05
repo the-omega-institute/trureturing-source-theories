@@ -1,0 +1,12 @@
+**Theorem 198.1 (sharp phase-curvature bound and degeneracy).** In Theorem 197.1,
+
+$$
+B+C+2|K|\le1,\qquad D_2\ge4\gamma W|K|\ge0.
+$$
+
+Equality in the first inequality, equivalently in the sharp curvature bound, holds precisely when $\rho$ commutes with a maximizing unitary $V_\eta=J+e^{i\eta}J^\ast$, where $\operatorname{Re}(e^{-i\eta}K)=|K|$. Moreover $D_2=0$ holds exactly when $[\rho,J]=0$; then $K=0$, $B=C=s=1/2$ and $D_1=0$. Sharpness with $|K|>0$ occurs for every $p>1$ on the faithful two-mode states $\rho=I/4-kY\otimes Y$, $0<k<1/4$, with corners $k,-k$ and $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$.
+
+Proof. For any unitary $V$, diagonalize $\rho$ and apply $x^ry^{1-r}\le rx+(1-r)y$ to $\sum_{i,j}\lambda_i^r\lambda_j^{1-r}|V_{ij}|^2$. Both squared-entry sums are one, so the result is at most $\operatorname{Tr}\rho=1$. Since $0<r<1$, equality holds exactly when every nonzero $V_{ij}$ connects equal eigenvalues, that is, $[\rho,V]=0$, including zero eigenvalues. The CAR identities $J^2=0$ and $JJ^\ast+J^\ast J=I$ make $V_\eta$ unitary, and its mixed trace is $B+C+2\operatorname{Re}(e^{-i\eta}K)$. Maximizing proves the bound and its equality assertion.
+
+The same scalar argument applied to the combined squared entries of $J,J^\ast$ gives $B+C\le1$, with equality exactly when $[\rho,J]=0$: the combined row and column sums are one. Since $D_2=\gamma W(1-B-C+2|K|)$, zero curvature forces this commutation and $K=0$. Conversely commutation gives $K=\operatorname{Tr}(\rho J^2)=0$, and cyclicity gives $B=C=1/2$. Also $s=\operatorname{Tr}(\rho JJ^\ast)=1/2$, proving $D_1=0$ and full-orbit constancy. In the faithful sharpness example, $\rho$ commutes with $V_0=Z\otimes X$, and the two-block formula in §199 gives $K>0$, proving equality with a nonzero cross coefficient. $\square$
+

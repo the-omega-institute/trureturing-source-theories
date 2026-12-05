@@ -1,0 +1,65 @@
+Exact cold-rotation minimization of the signed Wu deficit for a one-corner state
+
+Let rho be any normalized warm-first two-qubit density whose only
+off-diagonal entries are (00,11) and its adjoint. Write sigma=Tr_W rho
+for its diagonal cold marginal and s=sigma_00. Keep the actual signed
+cold jump J=Z tensor e with e=|0><1| and warm jump e tensor I.
+Fix any real exponent p>1 and finite 0<=beta_w<=beta_c. Put
+t=exp(beta_c/p), alpha=A_p(beta_c), and gamma=pp'/[2(1+t^p)] with
+p'=p/(p-1), as in the all-real directed cell identity.
+
+For every complex cold unitary O let rho_O=(I tensor O)rho(I tensor O)*,
+and v=|O_01|^2. The physical deficit is exactly D0+D1 v+D2 v^2.
+All its coefficients are evaluated at the original rho, with no
+optimization over auxiliary warm/cold marginals. Define
+
+  B_r = Tr(rho^r J rho^(1-r) J*),
+  C_r = Tr(rho^r J* rho^(1-r) J),  r=1/p,
+  B_(1-r)=C_r, C_(1-r)=B_r.
+
+Then
+
+  D0=Delta(rho),
+  D1=(gamma(t^p-1)-alpha beta_c)(1-2s)
+       -gamma[t^(p-1)(1-2 B_(1-r))+t(1-2 B_r)],
+  D2=gamma[t^(p-1)+t](1-B_r-C_r)>=0.
+
+To see the exact power trace formula, conjugate the jump back to
+the original frame, obtaining Z tensor X with X=O* e O of trace zero.
+On the active plane span(|00>,|11>) its compression is X_00 I
+because X_11=-X_00. On each inactive eigenvector the compression is
+-X_00. Each active-to-inactive or inactive-to-active matrix entry
+contains only its one nonzero warm-sector component. Thus the three
+classes of squared entries have factors v(1-v), (1-v)^2 and v^2,
+respectively, and the diagonal class has total power mass Tr rho=1.
+This holds in an eigenbasis adapted to the active plane even at
+spectral multiplicities and at the boundary of the positive cone.
+Consequently each mixed trace is
+
+  Tr(rho_O^r J rho_O^(1-r) J*)
+    =v(1-v)+B_r(1-v)^2+C_r v^2.
+
+The cold affine energy and Gibbs entropy field depend affinely on
+the actual occupation s+(1-2s)v. The warm energy and the full entropy
+are invariant under the cold unitary. Substituting the mixed trace
+identity and these affine slopes into the directed Wu power formula
+gives D1,D2 above.
+
+For B_r+C_r, use an eigenbasis rho to apply
+x^r y^(1-r)<=r x+(1-r)y to every mixed scalar term. The sum of the
+squared-entry matrices for J,J* has all row and column sums one,
+because JJ*+J*J=I. Thus B_r+C_r<=Tr rho=1, with equality precisely
+when every nonzero entry connects equal eigenvalues. Equivalently,
+rho commutes with J and J*. A nonzero corner rules out this
+commutation, since [rho,J]_(11,01)=rho_(11,00). Therefore D2>0
+for every nonzero corner. For D2>0 the exact minimizing v is
+-D1/(2D2) clipped to [0,1], and the attained deficit is the stated
+quadratic there. If D2=0, minimize the remaining affine expression
+at the appropriate endpoint. Every v in [0,1] is physically
+realized by a cold unitary.
+
+This extends the rational, fixed-spectrum orbit in
+x-state-complex-cold-orbit.txt to arbitrary one-corner densities,
+real powers, and finite positive or zero temperatures. It reduces
+the entire cold-unitary search to its exact scalar minimizer.
+It uses the signed jump crucially for the diagonal compression.
