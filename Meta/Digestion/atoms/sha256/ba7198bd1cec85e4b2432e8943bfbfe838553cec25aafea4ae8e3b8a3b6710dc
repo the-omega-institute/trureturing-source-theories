@@ -1,0 +1,20 @@
+**Theorem 102.2 (all-frame thermal sector above a marginal floor).** Every complex trace-one PSD state with $\operatorname{spec}\rho=(8/9,1/9,0,0)$ and $s\ge11/2000$ has $\Delta>0$, at every physical cold occupation $q$ and every eigenframe.
+
+Proof. The actual conditional warm estimate and bulk cold estimate of [occupation-transfer §44, Theorems 44.1–44.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#44-cold-and-warm-occupation-cuts-for-wus-cubic-car-deficit) give, for $q\le1/5$,
+
+$$
+\Delta>(1-\theta)J_w^{\rm gain}+\theta E_w-\frac{243}{64000}
+\ge\theta E_w-\frac{243}{64000},\qquad
+J_w^{\rm gain}=E_w(\rho)-E_w(P_c\rho)\ge0.\tag{102.2}
+$$
+
+Here $P_c$ is pinching in the physical cold occupation basis. Explicitly the source conditional term satisfies $C_w(P_c\rho)+J_w^{\rm gain}\ge\theta E_w+(1-\theta)J_w^{\rm gain}$, while its signed remainder exceeds $-(27/1000)\gamma16^2\ge-243/64000$. This is the source's $\theta$ and conditional entropy estimate, with its actual gain retained before being dropped as nonnegative.
+
+On $11/2000\le s\le23/1000$ the polynomial $(77/50)s-3s^2$ is increasing and
+
+$$
+\theta\left[\frac{77}{50}\frac{11}{2000}-3\left(\frac{11}{2000}\right)^2\right]>\frac{243}{64000}.
+$$
+
+Thus (102.1)–(102.2) give positivity. For $s\ge23/1000$, use [Theorem 45.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain). For $q\ge1/5$, use the complete occupation sectors [Theorems 42.2 and 40.1, as combined in Corollary 44.3](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#442-warm-bounds-and-the-remaining-window). The sectors cover all ranks and phases on those domains, so they apply to the present spectrum without an eigenframe restriction. $\square$
+

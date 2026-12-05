@@ -1,0 +1,43 @@
+## 101. Marginal-coupled scalar bounds for the physical cubic deficit
+
+This appendix follows [Theory #443](https://github.com/the-omega-institute/trureturing-source-theories/pull/443), revision `dec8be9f58a8731f6506329d1f9d3af944efc3f1`, and preserves §§1–100. It returns to the original two-mode cubic inequality of [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). Use warm-first occupation order $00,01,10,11$, ordinary traces and tensor partial traces, and
+
+$$
+\begin{gathered}
+a=1/9,\quad b=8/9,\quad d_w=\operatorname{diag}(a,b),\quad d_c=\operatorname{diag}(1,4096)/4097,\quad D=d_w\otimes d_c,\\
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+\alpha=\frac{255}{1456\log2},\quad \theta=\frac{71}{156}=1-\frac{\alpha(16)}{\alpha(2)},\quad \gamma=\frac9{4\cdot4097}.
+\end{gathered}\tag{101.1}
+$$
+
+For a complex trace-one PSD state $\rho$, let $E_w=E_2(\rho;J_w)$, $E_c=E_{16}(\rho;J_c)$ and
+
+$$
+\begin{aligned}
+E_t(\rho;J)&=\frac9{4(1+t^3)}\left[\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right],\\
+\Delta&=E_w+E_c-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+\sigma=\operatorname{Tr}_{w}\rho,\quad s=\lambda_{\min}(\sigma),\quad q=\sigma_{00},\quad
+\tau=\operatorname{Tr}_{c}\rho,\quad w=\tau_{00}.
+\end{aligned}\tag{101.2}
+$$
+
+Here $q$ is the physical cold empty occupation; $s$ is a marginal eigenvalue and is not substituted for $q$. Logarithms are natural and spectral powers include zero eigenvalues. For a nonzero PSD observable $H$, $Y=D^{1/6}HD^{1/6}$ and $\rho=Y^3/T$, $T=\operatorname{Tr}Y^3$, identify the original homogeneous Wu deficit with $T\Delta$; conversely $H=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every state. At $H=0$ the homogeneous deficit is zero.
+
+The inherited square-root identities are those of [occupation-transfer §45.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain). In warm blocks put
+
+$$
+X=\sqrt\rho=\begin{pmatrix}A&C\\C^\ast&B\end{pmatrix},\quad
+T_0=\sqrt a A+\sqrt b B,\quad W=\sqrt b A-\sqrt a B,\quad
+p=1-\operatorname{Tr}T_0^2.
+$$
+
+Then $T_0,W$ are Hermitian, $T_0\succeq0$, and
+
+$$
+\sigma=T_0^2+W^2+CC^\ast+C^\ast C,\qquad
+p=\|W\|_{\rm HS}^2+2\|C\|_{\rm HS}^2,\qquad
+E_w\ge2(\|C\|_{\rm HS}^2+\|W\|_{\rm HS}^2)\ge p.\tag{101.3}
+$$
+

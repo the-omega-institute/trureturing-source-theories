@@ -1,0 +1,29 @@
+**Proposition 102.1 (exact closed slice of the scalar optimization).** If $\operatorname{spec}\rho=(b,a,0,0)$ and $0\le s\le23/1000$, then for $k=(9-\sqrt8)/8$ the maximum in Theorem 101.1 is exactly
+
+$$
+M(x;s)=s^2+(1-ks)^2,\qquad d=2ks-(1+k^2)s^2,\qquad
+E_w\ge\frac{77}{50}s-3s^2.\tag{102.1}
+$$
+
+Proof. The permutation first coordinates are $0,a,b,1$. At these four levels the coordinatewise maxima of the nonnegative pair $(u_0,u_1)$ are, respectively,
+
+$$
+(0,1),\quad(\sqrt8/9,8/9),\quad(8/9,\sqrt8/9),\quad(1,0).
+$$
+
+Each maximum pair is one allowed placement. Since $s<a$, a section vertex with two distinct first coordinates has level zero as its lower endpoint. Replacing endpoints by their coordinatewise maxima can only increase the objective. The three possible upper levels give the attainable intersection points
+
+$$
+(\sqrt8s,1-s),\qquad(s,1-ks),\qquad(s,1-s).
+$$
+
+The middle dominates the third because $k<1$. Its squared norm minus the first's is $2(1-k)s-(8-k^2)s^2\ge0$: $3/4<k<4/5$ and $8s\le184/1000<2/5$. At $s=0$ the result follows from the level-zero maximum. This proves the exact $M$. Now $77/100<k<4/5$, $d\le2ks$, and (101.4) gives
+
+$$
+E_w\ge d-d^2/2\ge2ks-(1+3k^2)s^2\ge(77/50)s-3s^2.
+$$
+
+This is an exact solution of the specified scalar slice, with a certified energy consequence. $\square$
+
+A bound using only this thermal joint spectrum cannot force positive warm energy: $d_w\otimes|v\rangle\langle v|$ has the same spectrum and exactly $E_w=0$, for every pure cold vector $v$, while $E_w\ge0$ for all states. Its minimum warm energy over the isospectral orbit is therefore zero. No unpublished predecessor result is needed for this observation.
+

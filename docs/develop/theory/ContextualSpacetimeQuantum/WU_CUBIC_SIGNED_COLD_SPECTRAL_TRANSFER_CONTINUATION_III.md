@@ -1418,3 +1418,251 @@ The calculations in §§99–100 are repository-derived consequences of the lite
 These are ordinary mathematical claims about actual positive physical inputs. All-density Wu Conjecture 3.14 and (3.54) remain open. The existing [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256) remains the formalization thread; no Lean/kernel verification or frozen status is asserted, and prior atom dispositions are preserved.
 
 ## 追加锚（本行以下为增补区）
+
+## 101. Marginal-coupled scalar bounds for the physical cubic deficit
+
+This appendix follows [Theory #443](https://github.com/the-omega-institute/trureturing-source-theories/pull/443), revision `dec8be9f58a8731f6506329d1f9d3af944efc3f1`, and preserves §§1–100. It returns to the original two-mode cubic inequality of [Wu v1, (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54). Use warm-first occupation order $00,01,10,11$, ordinary traces and tensor partial traces, and
+
+$$
+\begin{gathered}
+a=1/9,\quad b=8/9,\quad d_w=\operatorname{diag}(a,b),\quad d_c=\operatorname{diag}(1,4096)/4097,\quad D=d_w\otimes d_c,\\
+e=|0\rangle\langle1|,\quad Z=\operatorname{diag}(1,-1),\quad J_w=e\otimes I,\quad J_c=Z\otimes e,\\
+\alpha=\frac{255}{1456\log2},\quad \theta=\frac{71}{156}=1-\frac{\alpha(16)}{\alpha(2)},\quad \gamma=\frac9{4\cdot4097}.
+\end{gathered}\tag{101.1}
+$$
+
+For a complex trace-one PSD state $\rho$, let $E_w=E_2(\rho;J_w)$, $E_c=E_{16}(\rho;J_c)$ and
+
+$$
+\begin{aligned}
+E_t(\rho;J)&=\frac9{4(1+t^3)}\left[\operatorname{Tr}\rho(t^3JJ^\ast+J^\ast J)
+-t^2\operatorname{Tr}(\rho^{2/3}J\rho^{1/3}J^\ast)
+-t\operatorname{Tr}(\rho^{1/3}J\rho^{2/3}J^\ast)\right],\\
+\Delta&=E_w+E_c-\alpha D_{\rm rel}(\rho\Vert D),\qquad
+\sigma=\operatorname{Tr}_{w}\rho,\quad s=\lambda_{\min}(\sigma),\quad q=\sigma_{00},\quad
+\tau=\operatorname{Tr}_{c}\rho,\quad w=\tau_{00}.
+\end{aligned}\tag{101.2}
+$$
+
+Here $q$ is the physical cold empty occupation; $s$ is a marginal eigenvalue and is not substituted for $q$. Logarithms are natural and spectral powers include zero eigenvalues. For a nonzero PSD observable $H$, $Y=D^{1/6}HD^{1/6}$ and $\rho=Y^3/T$, $T=\operatorname{Tr}Y^3$, identify the original homogeneous Wu deficit with $T\Delta$; conversely $H=D^{-1/6}\rho^{1/3}D^{-1/6}$ realizes every state. At $H=0$ the homogeneous deficit is zero.
+
+The inherited square-root identities are those of [occupation-transfer §45.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain). In warm blocks put
+
+$$
+X=\sqrt\rho=\begin{pmatrix}A&C\\C^\ast&B\end{pmatrix},\quad
+T_0=\sqrt a A+\sqrt b B,\quad W=\sqrt b A-\sqrt a B,\quad
+p=1-\operatorname{Tr}T_0^2.
+$$
+
+Then $T_0,W$ are Hermitian, $T_0\succeq0$, and
+
+$$
+\sigma=T_0^2+W^2+CC^\ast+C^\ast C,\qquad
+p=\|W\|_{\rm HS}^2+2\|C\|_{\rm HS}^2,\qquad
+E_w\ge2(\|C\|_{\rm HS}^2+\|W\|_{\rm HS}^2)\ge p.\tag{101.3}
+$$
+
+**Theorem 101.1 (all-rank marginal-coupled finite bound).** Let $x_1,\ldots,x_4\ge0$ be the eigenvalues of $X$, with $\sum_i x_i^2=1$. For each of the 24 permutations $\pi$ placing them in slots $(w,c)\in\{0,1\}^2$, put
+
+$$
+s_\pi=x_{\pi(0,0)}^2+x_{\pi(1,0)}^2,\qquad
+u_{\pi,c}=\sqrt a\,x_{\pi(0,c)}+\sqrt b\,x_{\pi(1,c)}.
+$$
+
+In the convex hull of $(s_\pi,u_{\pi,0},u_{\pi,1})$, intersect the first coordinate with the actual $s$. Let $M(x;s)$ be the maximum of $u_0^2+u_1^2$ on this nonempty section and put $d=1-M(x;s)$. Then $0\le d\le1$ and every such state, including ranks 1–4, repeated eigenvalues and complex eigenframes, satisfies
+
+$$
+E_w\ge p\ge1+d-\sqrt{1+d^2}\ge d-d^2/2.\tag{101.4}
+$$
+
+The maximum is obtained among the input points with $s_\pi=s$ and all pair-segment intersections whose first coordinates bracket $s$. If the actual warm occupation is retained by adjoining $w_\pi=x_{\pi(0,0)}^2+x_{\pi(0,1)}^2$ and sectioning at $(s,w)$, the same bound holds with the resulting smaller maximum; at most three placements are needed for each candidate vertex.
+
+Proof. Choose a cold eigenbasis of the same $\sigma$, with $s$ first, and keep the original warm occupation basis. If $v_i$ is an orthonormal eigenbasis of $X$, the squared overlaps $B_{(w,c),i}=|\langle w,c|v_i\rangle|^2$ are doubly stochastic. The diagonals of $X$ and $\rho=X^2$ are respectively $Bx$ and $Bx^2$ with the same $B$. Birkhoff's theorem expresses $B$ as a convex combination of permutation matrices. With the same weights the actual point $(s,(T_0)_{00},(T_0)_{11})$ belongs to the stated section. This also proves nonemptiness at spectral ties and $s=1/2$, for any chosen marginal eigenbasis. Weighted Cauchy–Schwarz gives $u_{\pi,0}^2+u_{\pi,1}^2\le\sum_i x_i^2=1$; convexity gives the same on their hull, so $d\in[0,1]$.
+
+The simplex weights have constraints $\sum t_\pi=1$ and $\sum t_\pi s_\pi=s$. A vertex has support at most two: with three positive weights the corresponding two-row columns are linearly dependent, giving a nonzero feasible perturbation in both signs. The compact weight polytope is the convex hull of its vertices, and the objective is convex. Thus its maximum occurs at an image of a vertex. Equal first coordinates at $s$ need only their endpoints. With the extra warm constraint the same argument has three rows and support at most three.
+
+In this cold eigenbasis let $u_c=(T_0)_{cc}$ and $R=\sigma-T_0^2\succeq0$, $\operatorname{Tr}R=p$. Since $\sigma$ is diagonal,
+
+$$
+(u_0+u_1)|(T_0)_{01}|=|(T_0^2)_{01}|=|R_{01}|\le p/2,
+\qquad (u_0+u_1)^2\ge\operatorname{Tr}T_0^2=1-p.
+$$
+
+The second inequality follows from $u_0u_1\ge|(T_0)_{01}|^2$, by positivity of $T_0$. For $p<1$,
+
+$$
+1-p=u_0^2+u_1^2+2|(T_0)_{01}|^2\le1-d+\frac{p^2}{2(1-p)}.
+$$
+
+Hence $p^2-2(1+d)p+2d\le0$, yielding the lower root in (101.4). Finally $\sqrt{1+d^2}\le1+d^2/2$. The case $p=1$ is immediate. $\square$
+
+Birkhoff is an inherited result, already provided by Mathlib's `doublyStochastic_eq_convexHull_permMatrix` in [Mathlib/Analysis/Convex/Birkhoff.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Analysis/Convex/Birkhoff.lean). This appendix supplies the coupled use of the same overlap matrix and the subsequent bounds as analytic proofs; it supplies no new Lean declaration. The convex hull relaxes physical compatibility, so its exact scalar maximum is not an assertion that each maximizing point is physically realizable with the full marginal.
+
+## 102. Exact scalar slice and a thermal rank-two spectral sector
+
+**Proposition 102.1 (exact closed slice of the scalar optimization).** If $\operatorname{spec}\rho=(b,a,0,0)$ and $0\le s\le23/1000$, then for $k=(9-\sqrt8)/8$ the maximum in Theorem 101.1 is exactly
+
+$$
+M(x;s)=s^2+(1-ks)^2,\qquad d=2ks-(1+k^2)s^2,\qquad
+E_w\ge\frac{77}{50}s-3s^2.\tag{102.1}
+$$
+
+Proof. The permutation first coordinates are $0,a,b,1$. At these four levels the coordinatewise maxima of the nonnegative pair $(u_0,u_1)$ are, respectively,
+
+$$
+(0,1),\quad(\sqrt8/9,8/9),\quad(8/9,\sqrt8/9),\quad(1,0).
+$$
+
+Each maximum pair is one allowed placement. Since $s<a$, a section vertex with two distinct first coordinates has level zero as its lower endpoint. Replacing endpoints by their coordinatewise maxima can only increase the objective. The three possible upper levels give the attainable intersection points
+
+$$
+(\sqrt8s,1-s),\qquad(s,1-ks),\qquad(s,1-s).
+$$
+
+The middle dominates the third because $k<1$. Its squared norm minus the first's is $2(1-k)s-(8-k^2)s^2\ge0$: $3/4<k<4/5$ and $8s\le184/1000<2/5$. At $s=0$ the result follows from the level-zero maximum. This proves the exact $M$. Now $77/100<k<4/5$, $d\le2ks$, and (101.4) gives
+
+$$
+E_w\ge d-d^2/2\ge2ks-(1+3k^2)s^2\ge(77/50)s-3s^2.
+$$
+
+This is an exact solution of the specified scalar slice, with a certified energy consequence. $\square$
+
+A bound using only this thermal joint spectrum cannot force positive warm energy: $d_w\otimes|v\rangle\langle v|$ has the same spectrum and exactly $E_w=0$, for every pure cold vector $v$, while $E_w\ge0$ for all states. Its minimum warm energy over the isospectral orbit is therefore zero. No unpublished predecessor result is needed for this observation.
+
+**Theorem 102.2 (all-frame thermal sector above a marginal floor).** Every complex trace-one PSD state with $\operatorname{spec}\rho=(8/9,1/9,0,0)$ and $s\ge11/2000$ has $\Delta>0$, at every physical cold occupation $q$ and every eigenframe.
+
+Proof. The actual conditional warm estimate and bulk cold estimate of [occupation-transfer §44, Theorems 44.1–44.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#44-cold-and-warm-occupation-cuts-for-wus-cubic-car-deficit) give, for $q\le1/5$,
+
+$$
+\Delta>(1-\theta)J_w^{\rm gain}+\theta E_w-\frac{243}{64000}
+\ge\theta E_w-\frac{243}{64000},\qquad
+J_w^{\rm gain}=E_w(\rho)-E_w(P_c\rho)\ge0.\tag{102.2}
+$$
+
+Here $P_c$ is pinching in the physical cold occupation basis. Explicitly the source conditional term satisfies $C_w(P_c\rho)+J_w^{\rm gain}\ge\theta E_w+(1-\theta)J_w^{\rm gain}$, while its signed remainder exceeds $-(27/1000)\gamma16^2\ge-243/64000$. This is the source's $\theta$ and conditional entropy estimate, with its actual gain retained before being dropped as nonnegative.
+
+On $11/2000\le s\le23/1000$ the polynomial $(77/50)s-3s^2$ is increasing and
+
+$$
+\theta\left[\frac{77}{50}\frac{11}{2000}-3\left(\frac{11}{2000}\right)^2\right]>\frac{243}{64000}.
+$$
+
+Thus (102.1)–(102.2) give positivity. For $s\ge23/1000$, use [Theorem 45.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain). For $q\ge1/5$, use the complete occupation sectors [Theorems 42.2 and 40.1, as combined in Corollary 44.3](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#442-warm-bounds-and-the-remaining-window). The sectors cover all ranks and phases on those domains, so they apply to the present spectrum without an eigenframe restriction. $\square$
+
+## 103. Same-marginal entropy and the low thermal rank-two sector
+
+**Theorem 103.1 (physical near-diagonal thermal sector).** For the same thermal joint spectrum, every state with $0\le s\le11/2000$ and $0\le q-s\le1/400$ has $\Delta>0$, including $q=s=0$. Together with Theorem 102.2 this certifies every such thermal rank-two state with $q-s\le1/400$, and every physical $q$ when $s\ge11/2000$.
+
+Proof. Let $h(t)=-t\log t-(1-t)\log(1-t)$ and $x=\lambda_{\min}(\tau)$. In a cold eigenbasis the two warm diagonal blocks of $\rho$ are PSD matrices $A_0,A_1$ of traces $s,1-s$. Min–max for the two-dimensional compression gives $\lambda_{\min}(A_1)\le\lambda_2(\rho)=a$, hence
+
+$$
+x=\lambda_{\min}(A_1+A_0)\le\lambda_{\min}(A_1)+\|A_0\|\le a+s.
+$$
+
+Concavity and the tangent to $h$ at $a$ give the same-marginal entropy estimate
+
+$$
+S(\tau)-S(\rho)=h(x)-h(a)\le h'(a)(x-a)=\log8(x-a)\le s\log8.\tag{103.1}
+$$
+
+For $r=1/3,2/3$, Lieb's joint trace concavity makes $\operatorname{Tr}(U^rJ_wV^{1-r}J_w^\ast)$ concave in the positive pair $(U,V)$. Restricting to $U=V=\rho$ proves concavity of both actual mixed traces in (101.2). The linear term and their negative coefficients make the actual $E_w$ convex; continuity extends this to singular PSD matrices. Every cold conjugation commutes with $J_w$ and its two projections, so it preserves this functional. In particular, for the four Pauli unitaries $\mathcal P=\{I,\sigma_x,\sigma_y,Z\}$,
+
+$$
+\frac14\sum_{U\in\mathcal P}(I\otimes U)\rho(I\otimes U^\ast)=\tau\otimes I/2.
+$$
+
+On this tensor product the linear term factors by $\operatorname{Tr}(I/2)=1$. The cold factors in each mixed trace multiply to $(I/2)^r(I/2)^{1-r}=I/2$, again of trace one. Thus $E_w(\tau\otimes I/2)=E_w(\tau)$ with the same warm coefficient $9/[4(1+2^3)]$. Jensen gives $E_w(\rho)\ge E_w(\tau)$. Wu's one-mode inequality at the same actual $\tau$ and reference $d_w$ therefore yields
+
+$$
+\alpha D_{\rm rel}(\tau\Vert d_w)\le(1-\theta)E_w(\tau)\le(1-\theta)E_w(\rho).
+$$
+
+Since $D_{\rm rel}(\tau\Vert d_w)=(w-a)\log8-[S(\tau)-h(a)]$, (103.1) implies
+
+$$
+E_w-\alpha(w-a)\log8\ge\theta E_w-\alpha s\log8.\tag{103.2}
+$$
+
+The full entropy at this spectrum is exactly
+
+$$
+D_{\rm rel}(\rho\Vert D)=(w-a)\log8+\log(1+16^{-3})+3q\log16.\tag{103.3}
+$$
+
+No marginal has been replaced by a diagonal surrogate in (103.1)–(103.3).
+
+For the literal signed cold jump put $P=J_cJ_c^\ast=I\otimes|0\rangle\langle0|$. In the actual two-dimensional support eigenbasis write $u_i=\langle\psi_i,P\psi_i\rangle$ with masses $\lambda_i\in\{a,b\}$. The squared $J_c$ row restricted to this support is at most $u_i$, because summing it over a full orthonormal basis gives $\langle\psi_i,J_cJ_c^\ast\psi_i\rangle=u_i$. Therefore
+
+$$
+\begin{aligned}
+\operatorname{Tr}(\rho^{2/3}J_c\rho^{1/3}J_c^\ast)&\le b^{1/3}\sum_i\lambda_i^{2/3}u_i\le2\sum_i\lambda_i u_i=2q,\\
+\operatorname{Tr}(\rho^{1/3}J_c\rho^{2/3}J_c^\ast)&\le b^{2/3}\sum_i\lambda_i^{1/3}u_i\le4\sum_i\lambda_i u_i=4q.
+\end{aligned}
+$$
+
+Here $(b/a)^{1/3}=2$ and $(b/a)^{2/3}=4$; the row sums keep the physical parity sign inside $J_c$. Thus
+
+$$
+E_c\ge\gamma[1+4095q-256(2q)-16(4q)]=\gamma(1+3519q).
+$$
+
+Set $c_0=\gamma-\alpha\log(1+1/4096)$ and $\kappa=12\alpha\log2-3519\gamma$. Combining this with (103.2)–(103.3) and (102.1) gives
+
+$$
+\Delta\ge c_0-\kappa(q-s)+\left[\theta\frac{77}{50}-\alpha\log8-\kappa\right]s-3\theta s^2.\tag{103.4}
+$$
+
+All coefficients except $c_0$ reduce to rationals, since $\alpha\log2=255/1456$. Direct rational comparisons give
+
+$$
+0<\kappa<17/100,\qquad \theta(77/50)-3(255/1456)-\kappa>0.
+$$
+
+Also $\log2>2/3$ and $\log(1+t)<t$ give $c_0>\gamma-(3/2)(255/1456)/4096>48/100000$. Consequently throughout the asserted closed rectangle,
+
+$$
+\Delta>\frac{48}{100000}-\frac{17}{100}\frac1{400}-3\theta\left(\frac{11}{2000}\right)^2>0.
+$$
+
+This includes all complex phases and the singular marginal endpoint. $\square$
+
+## 104. Exact signed fixture, sources and scope
+
+**Proposition 104.1 (coherent fixture beyond the energy-only threshold).** Put $s=1/1000$ and
+
+$$
+|\psi\rangle=i\sqrt{s/b}|00\rangle+\sqrt{1-s/b}|11\rangle,\qquad
+\rho=b|\psi\rangle\langle\psi|+a|01\rangle\langle01|.
+$$
+
+This is a physical complex rank-two state with joint spectrum $(b,a,0,0)$, cold marginal $\operatorname{diag}(s,1-s)$, and warm occupation $w=a+s$. It obeys $E_w=9s/4$, $E_c=\gamma(1+3963s)$ and $\theta E_w<243/64000$, but (103.4) certifies $\Delta>0$. It lies inside the previously incomplete full occupation-fiber range $1/10240<q<271/4000$ of occupation-transfer §64.
+
+Proof. In support order $(|01\rangle,|\psi\rangle)$, the restricted physical jumps are
+
+$$
+J_w\big|_{\rm supp}=\begin{pmatrix}0&\sqrt{1-s/b}\\0&0\end{pmatrix},\qquad
+J_c\big|_{\rm supp}=\begin{pmatrix}0&0\\-i\sqrt{s/b}&0\end{pmatrix}.
+$$
+
+The orthogonal support vectors have masses $a,b$, respectively. Substitution in (101.2), with cube-root mass ratio two, gives
+
+$$
+\begin{aligned}
+E_w&=\tfrac14[1+7(a+s)-16a(1-s/b)]=9s/4,\\
+E_c&=\gamma[1+4095s-256(4a)(s/b)-16(2a)(s/b)]=\gamma(1+3963s).
+\end{aligned}
+$$
+
+The marginals follow directly from the displayed state, and the strict rational energy-threshold comparison is checked in the replay. Its $q=s$ meets Theorem 103.1, although (102.2) alone with the actual energy does not certify it. The spectrum-only zero bound follows from the direct thermal-product construction after Proposition 102.1; Theorem 101.1 instead gives a positive lower bound at this $s$. $\square$
+
+Wu, [arXiv:2610.33686v1, Theorem 3.1 and (3.54)–(3.55)](https://arxiv.org/html/2610.33686v1#S3.E54), supplies the original coefficient, normalization and one-mode inequality. The published repository inputs are [occupation-transfer §44](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#44-cold-and-warm-occupation-cuts-for-wus-cubic-car-deficit), including the actual $\theta$ and conditional warm entropy estimate; [§45.2](WU_CUBIC_DIMENSION_FREE_OCCUPATION_TRANSFER.md#452-joint-bound-with-the-physical-warm-gain), including the square-root energy and marginal identities; and its §§40.1,42.2,44.3 occupation sectors. Birkhoff, min–max and entropy concavity are inherited mathematical inputs. The new coupled scalar bound, exact scalar slice, same-marginal thermal entropy certificate and fixture are repository-derived research contributions, with no exhaustive literature novelty assertion.
+
+The retained [author proof](../../wu-phase-complete-orbit-20261205/marginal-transport/proof.txt) is self-contained for these new steps. Its publication version replaces an unpublished predecessor pointer by the explicit thermal-product zero argument and spells out the compression step. The author's [exact replay](../../wu-phase-complete-orbit-20261205/marginal-transport/replay.py) is retained byte for byte and a fresh Python 3/SymPy execution reproduces the [output](../../wu-phase-complete-orbit-20261205/marginal-transport/replay-output.txt). It verifies all 12 distinct permutation placements, the rational coefficient and strict-margin comparisons, the literal complex support jumps and both exact signed fixture energies. The general quantifiers rest on the analytic proofs above.
+
+An [independent ChatGPT Pro audit](../../wu-phase-complete-orbit-20261205/marginal-transport/oracle-audit.txt) checked the initial proof's common-overlap hull, exact scalar slice, entropy compression, signed cold traces and rational margins. It left the near-diagonal theorem conditional on explicit convexity, cold twirling and tensor normalization for the actual warm functional, and requested the literal fixture-energy substitution. The revised author proof and the proof of Theorem 103.1 supply all three averaging steps directly by Lieb concavity, the four Pauli conjugations and trace-one cold factors; Proposition 104.1 displays the exact energy substitutions. The research coordinator supplied the averaging repair, which was checked in this publication pass. The retained audit predates that repair; no later Pro approval is asserted.
+
+The existing formalization thread is [Requests #1256](https://github.com/the-omega-institute/trureturing-requests/issues/1256). A focused candidate starts with the same-overlap Birkhoff coupling and the two-/three-support section bound, reusing Mathlib's existing Birkhoff theorem, then formalizes (101.4), (102.1) and the same-marginal entropy/rank-two estimates (103.1)–(103.4). The author artifacts and new contributions are under the repository's [Apache-2.0 license](../../../../LICENSE); Wu's article retains its [arXiv distribution license](https://arxiv.org/licenses/nonexclusive-distrib/1.0/). No new Lean/kernel proof or frozen membership is asserted; native intake leaves the new claims outstanding for formalization.
+
+This is an analytic physical slice of the original cubic problem. Other joint spectra and the remaining thermal sector with $s<11/2000$ and $q-s>1/400$ are not settled by these new estimates. Complete occupation fibers may remain incomplete even when this rank-two slice is certified. The unrestricted unequal-odds two-mode inequality (3.54) and full Conjecture 3.14 remain open. The independent reverse-deficiency problem and other searches are outside this appendix.
+
+## 追加锚（本行以下为增补区）

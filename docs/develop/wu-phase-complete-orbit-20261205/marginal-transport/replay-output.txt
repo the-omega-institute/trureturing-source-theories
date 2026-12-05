@@ -1,0 +1,1 @@
+PASS exact permutation maxima, both rational strict margins, and literal signed complex rank-two fixture.

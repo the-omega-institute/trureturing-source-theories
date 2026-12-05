@@ -1,0 +1,75 @@
+**Theorem 103.1 (physical near-diagonal thermal sector).** For the same thermal joint spectrum, every state with $0\le s\le11/2000$ and $0\le q-s\le1/400$ has $\Delta>0$, including $q=s=0$. Together with Theorem 102.2 this certifies every such thermal rank-two state with $q-s\le1/400$, and every physical $q$ when $s\ge11/2000$.
+
+Proof. Let $h(t)=-t\log t-(1-t)\log(1-t)$ and $x=\lambda_{\min}(\tau)$. In a cold eigenbasis the two warm diagonal blocks of $\rho$ are PSD matrices $A_0,A_1$ of traces $s,1-s$. Min–max for the two-dimensional compression gives $\lambda_{\min}(A_1)\le\lambda_2(\rho)=a$, hence
+
+$$
+x=\lambda_{\min}(A_1+A_0)\le\lambda_{\min}(A_1)+\|A_0\|\le a+s.
+$$
+
+Concavity and the tangent to $h$ at $a$ give the same-marginal entropy estimate
+
+$$
+S(\tau)-S(\rho)=h(x)-h(a)\le h'(a)(x-a)=\log8(x-a)\le s\log8.\tag{103.1}
+$$
+
+For $r=1/3,2/3$, Lieb's joint trace concavity makes $\operatorname{Tr}(U^rJ_wV^{1-r}J_w^\ast)$ concave in the positive pair $(U,V)$. Restricting to $U=V=\rho$ proves concavity of both actual mixed traces in (101.2). The linear term and their negative coefficients make the actual $E_w$ convex; continuity extends this to singular PSD matrices. Every cold conjugation commutes with $J_w$ and its two projections, so it preserves this functional. In particular, for the four Pauli unitaries $\mathcal P=\{I,\sigma_x,\sigma_y,Z\}$,
+
+$$
+\frac14\sum_{U\in\mathcal P}(I\otimes U)\rho(I\otimes U^\ast)=\tau\otimes I/2.
+$$
+
+On this tensor product the linear term factors by $\operatorname{Tr}(I/2)=1$. The cold factors in each mixed trace multiply to $(I/2)^r(I/2)^{1-r}=I/2$, again of trace one. Thus $E_w(\tau\otimes I/2)=E_w(\tau)$ with the same warm coefficient $9/[4(1+2^3)]$. Jensen gives $E_w(\rho)\ge E_w(\tau)$. Wu's one-mode inequality at the same actual $\tau$ and reference $d_w$ therefore yields
+
+$$
+\alpha D_{\rm rel}(\tau\Vert d_w)\le(1-\theta)E_w(\tau)\le(1-\theta)E_w(\rho).
+$$
+
+Since $D_{\rm rel}(\tau\Vert d_w)=(w-a)\log8-[S(\tau)-h(a)]$, (103.1) implies
+
+$$
+E_w-\alpha(w-a)\log8\ge\theta E_w-\alpha s\log8.\tag{103.2}
+$$
+
+The full entropy at this spectrum is exactly
+
+$$
+D_{\rm rel}(\rho\Vert D)=(w-a)\log8+\log(1+16^{-3})+3q\log16.\tag{103.3}
+$$
+
+No marginal has been replaced by a diagonal surrogate in (103.1)–(103.3).
+
+For the literal signed cold jump put $P=J_cJ_c^\ast=I\otimes|0\rangle\langle0|$. In the actual two-dimensional support eigenbasis write $u_i=\langle\psi_i,P\psi_i\rangle$ with masses $\lambda_i\in\{a,b\}$. The squared $J_c$ row restricted to this support is at most $u_i$, because summing it over a full orthonormal basis gives $\langle\psi_i,J_cJ_c^\ast\psi_i\rangle=u_i$. Therefore
+
+$$
+\begin{aligned}
+\operatorname{Tr}(\rho^{2/3}J_c\rho^{1/3}J_c^\ast)&\le b^{1/3}\sum_i\lambda_i^{2/3}u_i\le2\sum_i\lambda_i u_i=2q,\\
+\operatorname{Tr}(\rho^{1/3}J_c\rho^{2/3}J_c^\ast)&\le b^{2/3}\sum_i\lambda_i^{1/3}u_i\le4\sum_i\lambda_i u_i=4q.
+\end{aligned}
+$$
+
+Here $(b/a)^{1/3}=2$ and $(b/a)^{2/3}=4$; the row sums keep the physical parity sign inside $J_c$. Thus
+
+$$
+E_c\ge\gamma[1+4095q-256(2q)-16(4q)]=\gamma(1+3519q).
+$$
+
+Set $c_0=\gamma-\alpha\log(1+1/4096)$ and $\kappa=12\alpha\log2-3519\gamma$. Combining this with (103.2)–(103.3) and (102.1) gives
+
+$$
+\Delta\ge c_0-\kappa(q-s)+\left[\theta\frac{77}{50}-\alpha\log8-\kappa\right]s-3\theta s^2.\tag{103.4}
+$$
+
+All coefficients except $c_0$ reduce to rationals, since $\alpha\log2=255/1456$. Direct rational comparisons give
+
+$$
+0<\kappa<17/100,\qquad \theta(77/50)-3(255/1456)-\kappa>0.
+$$
+
+Also $\log2>2/3$ and $\log(1+t)<t$ give $c_0>\gamma-(3/2)(255/1456)/4096>48/100000$. Consequently throughout the asserted closed rectangle,
+
+$$
+\Delta>\frac{48}{100000}-\frac{17}{100}\frac1{400}-3\theta\left(\frac{11}{2000}\right)^2>0.
+$$
+
+This includes all complex phases and the singular marginal endpoint. $\square$
+
