@@ -1,0 +1,265 @@
+Independent audit of the exact directed warm cubic spectral minimum
+5 December 2026
+
+Verdict: mathematical claims approved on their stated region; overall review
+COMMENT because the exact checker no longer completes its current source-binding
+step and two interval assertions should be strengthened. No mathematical
+counterexample or proof-invalidating defect was found in Theorems 1--2. The
+triangle-relaxation example does not determine a physical minimum.
+
+Audited immutable bytes:
+  ../cubic-frontier-next/proof.txt
+  SHA256 9a2f962a2c8b9cd2d15456447035165d77d59e7049511364dd7e2bf975b296d0
+  ../cubic-frontier-next/check.py
+  SHA256 d7a10029ddd33adb2e25c5c44751fe949bb98956474067bb224ca61c56deaf4b
+Theory pin: dec8be9f58a8731f6506329d1f9d3af944efc3f1.
+Literal physical jumps throughout: Jw=e tensor I, Jc=Z tensor e,
+e=|0><1|, Z=diag(1,-1), physical order 00,01,10,11.
+
+1. Directed identity and fractional degree geometry
+
+Writing K=U*Jw U and W_ij=|K_ij|^2, the row sums are the diagonal of
+KK*, the column sums the diagonal of K*K, and their sum at each index
+is one. Expanding the two mixed traces gives respectively
+T^(-1) sum r_i^2 r_j W_ij and T^(-1) sum r_i r_j^2 W_ij.
+The occupation term gives T^(-1) sum (8r_i^3+r_j^3)W_ij.
+Since gamma_2=1/4, this proves (7) with
+k(u,v)=8u^3-4u^2v-2uv^2+v^3=(2u-v)^2(2u+v).
+The first index is the target. No transposed or unsigned replacement
+of the physical jump is used.
+
+All three displayed polynomial identities (8)--(10) are exact, with
+their stated signs for a>=b>=c>=d>=0. In particular, after choosing
+the cheaper direction of each edge, a pair of half-loops costs at
+least its full joining edge by (9). The cross pairing C is at least
+B by (10), including zeros and ties.
+
+The support argument for the undirected degree polytope is complete.
+A leaf without a loop forces an isolated edge of weight one. In any
+other connected component every degree is at least two, counting a
+loop twice. Extremality requires independent incidence columns, so
+the number of edges is at most the number of vertices. Summing the
+degrees forces equality and makes the component a cycle. An even
+cycle has an alternating kernel vector; an odd cycle uniquely has
+weights one half. A loop is a one-cycle. Positive support permits
+small perturbations in both directions, which justifies the kernel
+criterion even for components attached to zero edges.
+
+For the DIRECTED polytope antiparallel columns coincide, so an extreme
+point cannot use both directions of an edge. There are exactly
+1 four-loop vertex, 12 one-edge/two-loop vertices, 12 two-edge vertices,
+and 32 triangle/loop vertices: 57 in total. The independent graph
+enumeration in audit-replay.py agrees as an exact SET with the author's
+rational basic-feasible-solution enumeration. With four vertices the
+loop replacement and (10) therefore reduce the optimum exactly to
+L=min(A,B,H_1,H_2,H_3,H_4). This proves the universal lower bound (1),
+not merely a list of feasible candidate costs.
+
+2. Sharp physical region, attaining cone, ranks and ties
+
+When min(A,B)<=min H_i, a two-edge optimizer is physically realizable.
+For A take rho=diag(b^3,d^3,a^3,c^3)/T, pairing (a,b),(c,d).
+For B take rho=diag(c^3,d^3,a^3,b^3)/T, pairing (a,c),(b,d).
+Their warm energies are A/(4T) and B/(4T), respectively.
+Cold conjugation I tensor V commutes with Jw and preserves every warm
+trace. The actual cold marginal has precisely the corresponding pair
+sums, with any unitary orientation. Thus the lower bound is attained
+on the full physical complex orbit, without an occupation restriction.
+
+No proof step divides by an eigenvalue or by a spectral gap. Repeated
+roots may be assigned any orthonormal eigenlines. If b=c, the chosen
+two-low-eigenline projection can split that eigenspace; it still
+commutes with rho and has the stated trace. The correction coefficient
+is zero at an A=B tie. Other multiplicities are harmless. Rank one,
+two, three, and four are included whenever their spectrum satisfies
+the displayed region. The nine exact rank/tie replays in the receipt
+include a strict B case, A=B, pair/triangle ties, a flat spectrum, and
+all four ranks. The universal justification is the algebra above,
+not the finite examples.
+
+The cone constants in (11)--(12) check exactly. Its assumptions give
+d<=2b/7, A<=5967 b^3/21952, B>=63 b^3/64, and the four H floors
+1029/128, 3/2, 1089/896, 63/128 times b^3. Consequently A is strictly
+least and beta>=9675 b^3/43904. At d=0 the cone forces c=0;
+the rank-two edge is retained without a limiting argument. The phrase
+"closed cone" is accurate relative to the nonzero ordered-root domain;
+as an ambient closed set it should include the zero vertex and then
+exclude that vertex when normalizing T. This is a wording clarification.
+
+3. Same-state marginal correction
+
+In the eigenbasis, [Q,K]_ij=(Q_ii-Q_jj)K_ij, so its squared HS norm
+is exactly the total directed mass crossing {a,b}|{c,d}. Subtracting
+beta from each crossing cost leaves the orientation difference (8)
+unchanged. Loop replacement remains valid because it only becomes
+cheaper on a crossing edge. The two cross pairings lose 2beta each;
+each triangle has exactly two crossing half-edges and loses beta.
+The resulting six minima are A, B-2beta, H_i-beta, all at least A.
+Negative individual modified costs cause no problem on this compact
+polytope. Thus (13) is valid, including beta=0 and spectral ties.
+
+For Q=[[F,C],[C*,G]], direct multiplication gives
+  [Q,Jw]=[[-C*,F-G],[0,C*]],
+  N=2||C||_HS^2+||F-G||_HS^2.
+Rank(Q)=2 and Y=(F+G)/2 imply Tr Y=1 and 0<=Y<=I. If spec Y=(t,1-t),
+t<=1/2, projection algebra gives
+  ||Q-I tensor Y||_HS^2=2-2Tr Y^2=4t(1-t)<=N.
+For any top eigenline P of Y,
+  ||Q-I tensor P||_HS^2=4-2Tr(Q(I tensor P))=4t<=2N.
+These formulas are valid at t=0 and t=1/2, including degeneracies.
+
+The minimum of Tr rho(I tensor P') over cold rank-one P' is the
+actual s. Every I tensor P' has rank two, so Ky Fan gives s>=s_*.
+Since Tr rho Q=s_*, the SAME constructed P yields
+  0<=s-s_*<=Tr rho(I tensor P-Q)<=sqrt(2N).
+The last step uses HS Cauchy--Schwarz and ||rho||_HS<=1. This proves
+(4) exactly as stated. It does not optimize at a freely prescribed
+marginal. Equality of the constant term is achieved at the actual
+matching marginal s=s_*. No sharpness claim for the correction
+coefficient or constrained-marginal minimum is justified or made.
+
+A strictly stronger valid optional bound is derived in
+amendments-and-strengthening.txt: for D=lambda_1-lambda_4>0,
+  s-s_*<=D N,
+  E_2>=A/(4T)+beta(s-s_*)/(4T D).
+It uses spectral commutation of rho with Q, not another physical state.
+
+4. Strict comparison and inherited signed-deficit implications
+
+Cauchy--Schwarz applied to (3/2)integral_y^x sqrt(t)dt gives
+  (x^(3/2)-y^(3/2))^2<=(9/8)(x-y)^2(x+y),
+strict for distinct nonnegative x,y. Each term k(u,v)/(4T) therefore
+dominates 2( (2u)^(3/2)-v^(3/2) )^2/(9T), strictly unless 2u=v.
+For the energy-minimizing pairing j, M>=2R_j>=2R, strictly if R>0.
+If R=0, a completely thermal matching has raw energy zero and M=0.
+This proves (5); it does not depend on an ordering of the A and B
+residual branches agreeing with the ordering of the energy branches.
+
+The inherited inputs are verified at the requested Theory pin,
+dimension-free §§44--45, and the directed identity agrees with the
+pinned all-real volume Lemma 3.2. At (2,16), gamma_2=1/4,
+alpha=255/(1456 log2), theta=71/156. Section 44 gives the strict bound
+Delta>theta E_2-243/64000 for q<=1/5, retaining the literal CAR signs
+under the fermionic swap. Section 45's entropy chain and cold
+eigenbasis pinch give, for the SAME actual sigma,
+  Delta>=delta_16(sigma)+theta E_2-alpha h(s).
+The signed cold energy gain is nonnegative: warm occupation pinching
+preserves the signed energy under parity conjugation, and the two
+remaining signed cold block energies equal the ordinary one-qubit
+energies before convexity is applied. This is not replacement of
+Jc by I tensor e on the original state. The entropy pinching cost
+is <=h(s) by the copying isometry and Araki--Lieb. Singular marginals
+are handled on their supports. These arguments do not require the
+small-eigenvalue or q hypotheses used later in the published Theorem
+45.1; hence (17) has the broader scope asserted here.
+
+Equations (18)--(21) now follow with their stated strictness. In
+particular (243/64000)/theta=9477/1136000 exactly. None proves that
+all residual physical spectra are in the attained region, or that
+every lower bound in that region is nonnegative. The competing #444
+scalar-envelope proof was inspected for context but is used as NO
+premise for this audit or the optional strengthening.
+
+5. Exact physical fixtures and separation from old certificates
+
+All author's mathematical checks replay successfully, using rational
+arithmetic and outward root/log brackets. In particular for
+(a,b,c,d)=(14,8,2,1), T=3265,
+  A=120, B=2160, H=(4392,2820,1404,2115/2), beta=1875/2,
+  M=6/653, R=152/653-1792 sqrt(14)/29385,
+  0<R<9477/1136000<M, M>2R,
+  theta M-243/64000=209173/543296000>0.
+
+V*V=I for V=[[99,20i],[20i,99]]/101. The attaining density is
+(I tensor V)diag(1,512,8,2744)(I tensor V*)/3265, PSD with the
+stated spectrum, imaginary coherence, actual s=9/3265 and
+q=1390609/33306265. Its actual warm occupation is 513/3265 and
+largest eigenvalue 2744/3265. All requested strict occupation and
+purity comparisons hold. Warm energy is exactly 6/653; the literal
+signed cold energy is 1393799222394/16376297486573.
+On the same sigma the old residual-based bound is <-6/10000 while
+the new bound is >14/10000. The actual Delta is above the latter
+bound; lower(actual) > upper(bound) is explicitly verified in the
+independent replay, with positive rational gap recorded.
+
+For the 01,10 mixing fixture the actual quantities replay as
+  s=920340009/326565303265,
+  q=139278237730609/3331292658606265,
+  E_2=604200006/65313060653,
+  N=80000/100020001,
+  original quadratic penalty=381024000000000/2785564717386184281525077>0.
+Its signed cold energy is
+139593785224167182394/1637957290983328946573. Independent directed
+spectral-cell evaluation agrees with the author's original mixed
+trace evaluation for BOTH jumps and BOTH fixtures. For this second
+fixture replacing Jc by I tensor e changes the energy by a nonzero
+amount: signed minus unsigned is
+-15935135090688000000/16060042141173399884281973. Thus the sign is
+actually exercised, not merely displayed in the code. The occupation
+window is still strict, and both the original quadratic and the new
+optional linear same-state corrections are verified exactly.
+
+6. Triangle relaxation versus the physical orbit
+
+At (1,3/4,1/4,0), T=23/16, the unique optimizer of the DEGREE
+relaxation has W_21=W_31=W_32=W_44=1/2 and cost 3/32.
+Its diagonal W_44=1/2 exceeds the physical cap 1/4. The physical
+orbit is compact and its energy continuous; uniqueness of the
+relaxed minimizer and exclusion of that minimizer imply that the
+physical minimum is STRICTLY GREATER than 3/32. A paired physical
+frame attains 41/368, so the justified interval is
+  3/32 < physical minimum <=41/368.
+Neither equality with 41/368 nor a physical value below 41/368
+is proved. For fourth root 1/1000 the triangle remains strictly
+least; strict orientation and the other vertex comparisons also
+leave a unique forbidden half-loop optimizer. This is not merely
+a rank-loss artifact, and is not a counterexample to Wu's deficit.
+
+The diagonal-capped fractional point at cost 151/1472 is feasible
+only for that weaker relaxation. Additional necessary physical
+constraints exclude it immediately: if p_i=sum_j W_ij, then
+W_ii<=p_i(1-p_i). Here p_4=3/4 gives W_44<=3/16, violated by 1/4.
+It also has just one nonzero diagonal, incompatible with Tr K=0,
+and its (K^2)_41 has exactly one nonzero summand of squared modulus
+1/8, incompatible with K^2=0 for ANY choices of phases. These extra
+obstructions and their proofs are in the companion text. They do
+not by themselves solve the remaining global orbit minimum.
+
+7. Checker amendments and reproducibility scope
+
+The author's main() was invoked unchanged except for redirecting
+its HERE output location into this research target. All mathematical
+routines passed; source_binding() then raised AssertionError at
+check.py:380 on WU_CUBIC_SIGNED_COLD_SPECTRAL_TRANSFER_CONTINUATION_III.md.
+The current file is a strict append to the pinned bytes, so equality
+with a mutable checkout is not a reliable pinned-source requirement.
+The independent replay reads all seven EXACT Git objects with lazy
+fetch disabled, records their hashes and current-file comparison,
+and does not use appended material. The pinned continuation III hash
+is f6cdb3669605ae4682062f3fd90a0675ca19a9c3a408ae8376b23338ad0097df.
+The inherited source files actually needed for the two inequalities
+and directed identity still match their pin, and were also read
+directly at that pin. This is a reproducibility amendment, not a
+mathematical refutation or a reason to change the research problem.
+
+At check.py:306, delta.lo>new_same.lo alone does not certify that
+the exact Delta exceeds the exact new bound: compare with
+new_same.hi instead. The strengthened assertion passes for both
+fixtures. The branch cross-check RA versus RA_direct currently
+checks overlap, which is only a consistency check; the exact
+displayed formula follows independently by expanding the squared
+roots. No false sign conclusion relies on this overlap test.
+
+The independent replay is audit-replay.py; exact terminal evidence
+is audit-replay.json, audit-replay.stdout.txt and audit-replay.stderr.txt.
+It exhausts all 57 relaxed vertices and adds the nine rank/tie
+fixtures and independent directed evaluations. Universal claims
+remain analytic proofs; neither replay claims to exhaust physical
+unitaries. No Lean/kernel or official acceptance is asserted.
+
+All audit prose, code and evidence stay in directed-orbit-audit.
+Only the required result envelope and completion sentinel are
+published in the runner-owned attempt directory. No shared source
+mutation, worktree, build, download, remote write or delegation was
+performed. No temporary tree remains; durable audit evidence and
+the executable replay are retained as the requested deliverables.

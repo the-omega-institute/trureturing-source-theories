@@ -1,0 +1,19 @@
+**Corollary 112.1 (necessary conditions with the actual marginal).** On the attained region, (112.1) holds with $E_w$ replaced by $M$. In the $A$ region and $\mathcal D>0$ it holds with $E_w$ replaced by
+
+$$
+\mathcal E=\frac A{4T}+\frac{\beta(s-s_*)}{4T\mathcal D}.
+\tag{112.2}
+$$
+
+Consequently a state with $\Delta\le0$, $1/10240<q<2724999/50000000$ and this $A$ spectrum must satisfy both
+
+$$
+\mathcal E<\frac{9477}{1136000},\qquad
+\theta\mathcal E\le\alpha h(s)-\delta_{16}(\sigma).
+\tag{112.3}
+$$
+
+At $\mathcal D=0$ use the constant term. For arbitrary spectra the always-valid six-cost bound can be used simultaneously with $R$ by replacing $E_w$ in (112.1) with $\max(R,L/(4T))$.
+
+Proof. Substitute Theorems 109.1 and 111.1 into (112.1); $(243/64000)/\theta=9477/1136000$. The occupation band is contained in $q\le1/5$, and the first inherited inequality is strict. $\square$
+

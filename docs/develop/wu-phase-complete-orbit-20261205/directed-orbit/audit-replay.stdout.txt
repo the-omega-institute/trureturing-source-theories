@@ -1,0 +1,7 @@
+{
+  "status": "PASS_EXACT_MATHEMATICS_WITH_PIN_READ_DIRECTLY",
+  "vertices": 57,
+  "mathematical_verdict": "approve",
+  "rank_and_tie_examples": 9,
+  "result": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/directed-orbit-audit/audit-replay.json"
+}

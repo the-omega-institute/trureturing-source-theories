@@ -1,0 +1,44 @@
+**Theorem 111.1 (same-state spectral leakage correction).** Suppose $A\le B,H_1,H_2,H_3,H_4$ and use (110.2). Put $\lambda_i=r_i^3/T$, $s_*=\lambda_3+\lambda_4$, $x=s-s_*$ and $\mathcal D=\lambda_1-\lambda_4$. For the same physical $\rho$ and its actual $\sigma=\operatorname{Tr}_w\rho$, $x\ge0$ and, if $\mathcal D>0$,
+
+$$
+E_w\ge\frac A{4T}+\frac{\beta x}{4T\mathcal D}
+\ge\frac A{4T}+\frac{\beta x^2}{8T}.
+\tag{111.1}
+$$
+
+If $\mathcal D=0$, the state is $I/4$, $x=\beta=0$, and the constant orbit bound applies. The constant term is attained at $s=s_*$ by Theorem 109.1. No optimal coefficient or attainment for every prescribed marginal is asserted.
+
+Proof. Choose any spectral projection $Q$ onto two lowest joint eigenlines, also at a middle tie, and set $N=\|[Q,J_w]\|_{\rm HS}^2$. In the eigenframe this is exactly the total $W$ mass crossing $\{a,b\}\mid\{c,d\}$. Subtract $\beta$ from every crossing directed cost in (109.4). Orientation differences are unchanged; loop replacement remains valid because a crossing edge only becomes cheaper. The reduced costs are
+
+$$
+A,\quad B-2\beta,\quad H_i-\beta\quad(1\le i\le4).
+$$
+
+The discarded pairing also loses $2\beta$, preserving (109.6). Every displayed cost is at least $A$. The same finite degree-polytope argument, valid even for negative individual modified costs, proves
+
+$$
+E_w\ge\frac{A+\beta N}{4T}.
+\tag{111.2}
+$$
+
+In physical warm blocks write $Q=\left(\begin{smallmatrix}F&C\\C^\ast&G\end{smallmatrix}\right)$ and $Y=(F+G)/2$. Since $Q$ is a rank-two projection, $0\le Y\le I$ and $\operatorname{Tr}Y=1$. Write its eigenvalues as $t,1-t$, $0\le t\le1/2$, and let $P_c$ be any top eigenline projection of $Y$, $P=I\otimes P_c$. Direct multiplication and projection algebra give
+
+$$
+\begin{gathered}
+N=2\|C\|_{\rm HS}^2+\|F-G\|_{\rm HS}^2,\\
+\|Q-I\otimes Y\|_{\rm HS}^2=2\|C\|_{\rm HS}^2+\tfrac12\|F-G\|_{\rm HS}^2=4t(1-t)\le N,\\
+\|Q-P\|_{\rm HS}^2=4t,\qquad
+\ell=\operatorname{Tr}((I-Q)P)=\operatorname{Tr}(Q(I-P))=2t\le N.
+\end{gathered}\tag{111.3}
+$$
+
+The last inequality uses $2t\le4t(1-t)$. Ky Fan's rank-two principle gives $s\ge s_*$ and $s\le\operatorname{Tr}\rho P$. Crucially $Q$ commutes with this same $\rho$ and $\operatorname{Tr}\rho Q=s_*$. Relative to its high and low spectral subspaces, the two positive compressions $(I-Q)P(I-Q)$ and $Q(I-P)Q$ each have trace $\ell$. Therefore
+
+$$
+0\le x\le\operatorname{Tr}\rho(P-Q)
+\le\lambda_1\ell-\lambda_4\ell=\mathcal D\ell\le\mathcal D N.
+\tag{111.4}
+$$
+
+Substitute this in (111.2). Since $0\le x\le1/2$ and $0<\mathcal D\le1$, $x/\mathcal D\ge x^2/2$. The earlier quadratic estimate also follows directly from $\|P-Q\|_{\rm HS}^2\le2N$, Hilbert–Schmidt Cauchy–Schwarz and $\|\rho\|_{\rm HS}\le1$. No eigenvalue or internal spectral gap was divided out; all ranks and spectral ties are covered. $\square$
+

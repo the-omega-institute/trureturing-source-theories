@@ -1,0 +1,8 @@
+{
+  "status": "PASS_EXACT_DIRECTED_MINIMUM_AND_SAME_MARGINAL_CORRECTION",
+  "vertices": 57,
+  "warm_orbit_minimum": "6/653",
+  "whole_spectral_orbit_deficit_floor": "209173/543296000",
+  "first_obstruction": "1/2 > 1/4",
+  "result": "/Users/macstudio/omega/research/crossdomain-open-anchor-01a1da1d/wu-phase-complete-orbit-20261205/cubic-frontier-next/check-results.json"
+}

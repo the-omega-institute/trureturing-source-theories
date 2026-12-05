@@ -1,0 +1,12 @@
+## 112. Strict all-frame deficit floor inside the unfinished occupation interval
+
+Let $\delta_{16}(\sigma)$ be the original one-mode cold deficit with reference $d_{16}$ and jump $e$, and $h(s)=-s\log s-(1-s)\log(1-s)$. The fixed inherited Theory inputs, occupation-transfer §§44–45 at `dec8be9f58a8731f6506329d1f9d3af944efc3f1`, are
+
+$$
+q\le1/5\ \Longrightarrow\ \Delta>\theta E_w-243/64000,\qquad
+\Delta\ge\delta_{16}(\sigma)+\theta E_w-\alpha h(s).
+\tag{112.1}
+$$
+
+The second inequality holds at every occupation and rank with the actual marginal. It uses the entropy chain and cold eigenbasis pinch, whose entropy cost is at most $h(s)$, and the nonnegative signed cold gain. The literal $J_c=Z\otimes e$ is retained; there is no replacement of its action on the original state by an unsigned tensor jump. Singular marginals are handled on their supports.
+

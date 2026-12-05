@@ -1,0 +1,40 @@
+**Theorem 109.1 (six-cost bound and exact paired orbit minimum).** Every physical complex state with this joint spectrum satisfies $E_w\ge L/(4T)$. On the entire spectral region $\min(A,B)\le\min_i H_i$ the exact physical orbit minimum is
+
+$$
+\min_{U\in U(4)}E_2\left(U\operatorname{diag}(a^3,b^3,c^3,d^3)U^\ast/T;J_w\right)
+=M:=\frac{\min(A,B)}{4T}.
+\tag{109.3}
+$$
+
+For an $A$ minimum, $\operatorname{diag}(b^3,d^3,a^3,c^3)/T$ attains it; for a $B$ minimum, $\operatorname{diag}(c^3,d^3,a^3,b^3)/T$ attains it. Conjugation by any $I\otimes V$, $V\in U(2)$, preserves attainment. The actual cold marginal has the corresponding two pair sums as eigenvalues, with arbitrary unitary orientation. The statement includes zero eigenvalues, multiplicities and ties, and imposes no occupation restriction.
+
+Proof. In an eigenframe set $K=U^\ast J_wU$ and $W_{ij}=|K_{ij}|^2$. The complementary initial and final projections of $J_w$ give
+
+$$
+\sum_j(W_{ij}+W_{ji})=1,\qquad
+E_w=\frac1{4T}\sum_{i,j}k(r_i,r_j)W_{ij}.
+\tag{109.4}
+$$
+
+The first index is the target, the second the source. Indeed the two mixed traces have summands $r_i^2r_jW_{ij}/T$ and $r_ir_j^2W_{ij}/T$, and the occupation term has $(8r_i^3+r_j^3)W_{ij}/T$. Their expansion is exactly $k(r_i,r_j)$.
+
+Relax to all nonnegative $W$ obeying the degree equations in (109.4). For $0\le u\le v$,
+
+$$
+\begin{aligned}
+k(v,u)-k(u,v)&=(v-u)(7v^2+5uv+7u^2)\ge0,\\
+2k(u,v)-k(u,u)-k(v,v)&=(u-v)(13u^2+5uv+v^2)\le0.
+\end{aligned}\tag{109.5}
+$$
+
+Thus orient every nonloop edge from the higher root to the lower. With $z_{ij}=W_{ij}+W_{ji}$ the equations are $\sum_{j\ne i}z_{ij}+2W_{ii}=1$. Its extreme supports consist of single edges of weight one, loops of weight one half, and odd cycles with edges of weight one half. To prove completeness, a leaf without a loop forces an isolated edge of weight one. After removing these components every graph degree is at least two, with loops counted twice. A component with more edges than vertices has dependent incidence columns, giving a small two-sided perturbation on its positive support. Extremality forbids this. The degree count therefore forces a cycle; an even cycle has an alternating perturbation, whereas an odd cycle has the unique weights one half. A loop is the one-cycle case.
+
+On four vertices the possibilities are two edges, an edge and two loops, four loops, or a triangle and a loop. The second identity in (109.5) replaces two isolated loops by their joining edge without increasing cost. The remaining candidates are three pairings and the four $H_i$. The third pairing $C=k(d,a)+k(c,b)$ is redundant because
+
+$$
+C-B=(a-b)(c-d)[2(a+b)+4(c+d)]\ge0.
+\tag{109.6}
+$$
+
+The relaxed minimum is exactly $L$. This proves the universal lower bound. When $A$ or $B$ is least, its two-edge weights are the literal warm jump weights of the displayed diagonal density. Cold conjugation commutes with $J_w$ and preserves every warm trace. Partial tracing gives precisely the claimed pair sums. This proves physical attainment, including at every stated rank and tie. $\square$
+

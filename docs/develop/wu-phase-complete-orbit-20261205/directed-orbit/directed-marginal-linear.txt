@@ -1,0 +1,35 @@
+A linear same-cold-marginal correction to the attained warm orbit theorem
+
+Use the actual spectral projection Q onto the two low joint eigenlines
+in cubic-frontier-next/proof.txt. In particular Q commutes with the
+physical state ρ, including ties, and Tr ρ Q=s_*:=λ_3+λ_4.
+Let P=I⊗P_c for the rank-one top projection P_c of Y=(F+G)/2
+constructed there. Both P and Q have rank two. The proof's exact
+norm estimate gives ||P−Q||_HS²≤2N, N=||[Q,J_w]||_HS².
+Set leakage l=Tr(Q^⊥ P)=Tr(Q(I−P))=||P−Q||_HS²/2. Then l≤N.
+
+Because Q commutes with ρ, the trace difference splits into its
+two spectral blocks. Use λ_1 and λ_4 as the extreme eigenvalues:
+  Tr ρ(P−Q)
+   = Tr(ρ|_(Q^⊥) · Q^⊥P Q^⊥) − Tr(ρ|_Q · Q(I−P)Q)
+   ≤ (λ_1−λ_4) l.
+Both compressed factors are PSD. By Ky Fan's principle for the
+actual cold marginal σ, s=λ_min(σ)≤Tr ρ P and s≥s_*.
+Consequently
+  0≤s−s_*≤(λ_1−λ_4)N.
+In the same attained A-pairing region as the earlier proof, combine
+this with E_w≥(A+βN)/(4T) to obtain
+  E_w ≥ A/(4T) + [β/(4T)] (s−s_*)/(λ_1−λ_4).
+When λ_1=λ_4 the joint state is scalar, s=s_*=1/2, and the
+constant orbit bound holds directly. Every spectral tie in the
+two groups, rank loss and arbitrary complex eigenframe is covered.
+
+This replaces the quadratic mismatch term by a linear term in the
+direction of the actual cold excitation. At the same attained
+block-diagonal basis the mismatch is zero, matching the orbit value.
+For the thermal rank-two roots (2,1,0,0), A=0, β=9/2 and T=9,
+giving the algebraic estimate E_w≥(9/64)s. The separate marginal Birkhoff
+bound is stronger on parts of that thermal slice and may be used
+simultaneously. The new linear correction is useful on the full
+paired region with a nonzero spectral minimum. No constant is
+claimed optimal away from the matching marginal.
